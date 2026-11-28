@@ -49,7 +49,78 @@ void func_86100120(void) {
     ((Context86100120 *)(u32)D_8610AD20)->current = ((Context86100120 *)(u32)D_8610AD20)->entries[index];
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/49/fragment49_code/func_861001A0.s")
+extern u32 func_8003570C(void);
+extern s32 D_8610A7A0[];
+void func_861001A0(void) {
+    typedef struct {
+        u8 pad[0x8F24];
+        f32 timer;
+        s32 entries[42];
+        s32 current;
+        s32 index;
+    } Context861001A0;
+    s32 *tbl = D_8610A7A0;
+    s32 t;
+    s32 c0;
+    s32 c1;
+    s32 c3;
+    s32 c2;
+    s32 c5;
+    s32 c4;
+    s32 c6;
+    s32 i;
+    s32 j;
+    u16 b;
+    s32 v;
+
+    c0 = c1 = c3 = c2 = c5 = c4 = c6 = 0;
+    for (i = 0; i < 7; i++) {
+        for (j = 0; j < 64; j++) {
+            if (tbl == 0) {} // FAKE
+            t = (func_8003570C() % 6) + (i * 6);
+            b = func_8003570C();
+            b = t;
+        }
+        if (tbl) {} // FAKE
+        if (tbl) {} // FAKE
+    }
+
+    for (i = 0; i < 42; i++) {
+        if ((f32)(b == 0)) {} // FAKE
+        if (i < 4) {
+            if (i % 2) {
+                v = c0++;
+            } else {
+                v = c1 + 6;
+                c1++;
+            }
+        } else if (i < 8) {
+            if (i % 2) {
+                v = c2++ + 0x12;
+            } else {
+                v = c3 + 0xC;
+                c3++;
+            }
+        } else if (i < 12) {
+            if (i % 2) {
+                v = c4++ + 0x1E;
+            } else {
+                v = c5 + 0x18;
+                c5++;
+            }
+        } else {
+            v = c6++ + 0x24;
+        }
+        ((Context861001A0 *)(u32)D_8610AD20)->entries[i] = tbl[v];
+    }
+
+    goto end; // FAKE: the jump to the next statement keeps the retail register allocation.
+end:
+    ((Context861001A0 *)(u32)D_8610AD20)->index = 42;
+    if (c6 == 0) {} // FAKE
+    func_86100120();
+}
+
 
 extern void func_86105C30(f32);
 extern s32 D_8610AD20;
@@ -3075,7 +3146,7 @@ void func_861086AC(void) {
 extern s32 D_8610AD20;
 extern void func_87F026E8(s32, s32);
 extern void func_86106044(f32);
-extern s32 func_861001A0();
+extern void func_861001A0();
 extern void func_86105508();
 extern void func_86109F58();
 extern void func_87F01F34(void *);
