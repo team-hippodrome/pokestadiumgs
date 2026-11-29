@@ -11,7 +11,7 @@ US bucket totals are retained from this table; open function sizes are counted f
 | Original instructions | C upstream | Open | Total | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | 0–99 | 8,400 | 0 | 8,400 | 100.0% |
-| 100–199 | 1,303 | 6 | 1,309 | 99.5% |
+| 100–199 | 1,304 | 5 | 1,309 | 99.6% |
 | 200–299 | 419 | 1 | 420 | 99.7% |
 | 300–399 | 178 | 0 | 178 | 100.0% |
 | 400–499 | 79 | 0 | 79 | 100.0% |
@@ -23,8 +23,8 @@ US bucket totals are retained from this table; open function sizes are counted f
 | Unknown | 0 | 0 | 0 | — |
 
 <!-- AUTO_COVERAGE:START -->
-- US functions with C implementations: **10,522 / 10,532 (99.9%)**
-- Remaining `GLOBAL_ASM` owners: **10**
+- US functions with C implementations: **10,523 / 10,532 (99.9%)**
+- Remaining `GLOBAL_ASM` owners: **9**
 - Baseline: **10,532** US `GLOBAL_ASM` owners in the original pragma snapshot
 <!-- AUTO_COVERAGE:END -->
 
@@ -36,7 +36,6 @@ US bucket totals are retained from this table; open function sizes are counted f
 | `src/fragments/21/fragment21_140B40.c` | 1 | 2 | 50.0% |
 | `src/fragments/31/fragment31_189760.c` | 1 | 5 | 80.0% |
 | `src/fragments/32/fragment32_1B1330.c` | 1 | 22 | 95.4% |
-| `src/fragments/49/fragment49_code.c` | 1 | 116 | 99.1% |
 | `src/fragments/59/fragment59_code.c` | 1 | 44 | 97.7% |
 | `src/fragments/69/fragment69_code.c` | 1 | 46 | 97.8% |
 | `src/fragments/7/fragment7_BA250.c` | 1 | 100 | 99.0% |

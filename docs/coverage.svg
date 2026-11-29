@@ -29,13 +29,13 @@
 <text x="114" y="436" text-anchor="middle" fill="#ffc35c">0 open</text>
 </g>
 <g>
-<title>100–199: 1,303 C upstream; 6 open; 1,309 total</title>
-<rect x="172" y="296.70" width="64" height="33.30" fill="#41a657"/>
-<rect x="172" y="296.55" width="64" height="0.15" fill="#f5a416"/>
+<title>100–199: 1,304 C upstream; 5 open; 1,309 total</title>
+<rect x="172" y="296.68" width="64" height="33.32" fill="#41a657"/>
+<rect x="172" y="296.55" width="64" height="0.13" fill="#f5a416"/>
 <text x="204" y="355" text-anchor="middle">100–199</text>
 <text x="204" y="388" text-anchor="middle" font-weight="bold">1,309</text>
-<text x="204" y="412" text-anchor="middle" fill="#73d18a">1,303 C</text>
-<text x="204" y="436" text-anchor="middle" fill="#ffc35c">6 open</text>
+<text x="204" y="412" text-anchor="middle" fill="#73d18a">1,304 C</text>
+<text x="204" y="436" text-anchor="middle" fill="#ffc35c">5 open</text>
 </g>
 <g>
 <title>200–299: 419 C upstream; 1 open; 420 total</title>
