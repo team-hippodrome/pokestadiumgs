@@ -3,13 +3,13 @@
 # Undocumented code
 
 <!-- AUTO_UNDOCUMENTED:START -->
-- Functions defined in `src/` with a `/* ... */` comment: **72 / 10,521 (0.7%)**
+- Functions defined in `src/` with a `/* ... */` comment: **72 / 10,522 (0.7%)**
 - Functions with a real name: **1,937 / 10,904 (17.8%)** (8,967 still `func_XXXXXXXX`)
-- Variables with a real name: **248 / 9,202 (2.7%)** (8,954 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
+- Variables with a real name: **248 / 9,203 (2.7%)** (8,955 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
 - Functions still using m2c `temp_*` / `var_*` locals: **1,181**
-- Functions with generic `arg0`, `arg1`, ... parameters: **6,292 / 10,521 (59.8%)**
-- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,492 / 2,676**
-- Struct fields with a real name: **7,296 / 12,118 (60.2%)**
+- Functions with generic `arg0`, `arg1`, ... parameters: **6,292 / 10,522 (59.8%)**
+- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,493 / 2,677**
+- Struct fields with a real name: **7,300 / 12,123 (60.2%)**
 - Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **19,063**
 <!-- AUTO_UNDOCUMENTED:END -->
 
@@ -28,7 +28,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/20/fragment20_12C460.c` | 144 | 144 | 194 | 165 | 34 | 134 | 674 |
 | `src/fragments/79/fragment79_3ADCA0.c` | 164 | 164 | 206 | 300 | 23 | 135 | 315 |
 | `src/fragments/61/fragment61_code.c` | 63 | 63 | 148 | 144 | 7 | 29 | 728 |
-| `src/fragments/49/fragment49_code.c` | 119 | 119 | 204 | 36 | 23 | 60 | 563 |
+| `src/fragments/49/fragment49_code.c` | 120 | 120 | 204 | 37 | 23 | 60 | 563 |
 | `src/fragments/52/fragment52_27E4E0.c` | 58 | 56 | 167 | 57 | 7 | 29 | 619 |
 | `src/fragments/79/fragment79_37A6E0.c` | 83 | 82 | 75 | 27 | 16 | 75 | 615 |
 | `src/fragments/79/fragment79_393CA0.c` | 275 | 275 | 222 | 65 | 19 | 77 | 134 |
