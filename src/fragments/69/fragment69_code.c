@@ -33,14 +33,14 @@ s32 D_8F103988 = -1;
 u8 D_8F10398C[] = "\xA4\xC0\xA4\xDF\xA1\xBC\xA4\xAF\xA4\xF3";
 u8 D_8F103998[] = "DummyMon";
 s32 D_8F1039A4 = 0;
-s32 D_8F1039A8 = 0;
-s32 D_8F1039AC = 0;
-s32 D_8F1039B0 = 0;
+u32 D_8F1039A8 = 0;
+u32 D_8F1039AC = 0;
+u32 D_8F1039B0 = 0;
 s32 D_8F1039B4 = 0;
 s32 D_8F1039B8 = 0;
-s32 D_8F1039BC = 0;
-s32 D_8F1039C0 = 0;
-s32 D_8F1039C4 = 0;
+u32 D_8F1039BC = 0;
+u32 D_8F1039C0 = 0;
+u32 D_8F1039C4 = 0;
 s16 D_8F1039C8[][5] = {
     { 50, 50, 130, 180, 1 },
     { 50, 50, 180, 74, 2 },
@@ -1676,7 +1676,123 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/69/fragment69_code/func_8F103194.s")
+extern s32 D_8F1DEE20;
+extern u16 D_8F1DEE26;
+extern u8 D_8F1DECA8;
+extern s32 func_8003F2C4(s32, u8 *, s32);
+extern void func_8F102FB4(s32, s32);
+
+typedef struct {
+    u8 unk0[4];
+    u8 unk4;
+} Unk8F103194_Res;
+
+typedef struct {
+    u8 unk0[0x2C];
+    Unk8F103194_Res *(*unk2C)(s32, s32);
+} Unk8F103194_Obj;
+
+s32 func_8F103194(void)
+{
+  Unk8F103194_Obj *obj;
+  Unk8F103194_Res *res;
+  s32 done = 0;
+  Unk8F101318_AnimRec *anim;
+  s32 cur;
+  u32 sum;
+  s32 *pc;
+  s32 *pq;
+  if (D_8F1DEE28 == 0)
+  {
+    D_8F1DEE44 = 0;
+    D_8F1DEE5C = D_8F1DEE24 * 0; // FAKE: a plain D_8F1DEE24 use for path 1's address register
+    func_80041FD0(D_8F1DECA0, D_8F1DEE26, *((Fragment69PackedState *) (&D_8F1DEE44)), 0);
+    func_8F102FB4(1, 1);
+    obj = D_8F1DECB4;
+    res = obj->unk2C(0, 0);
+    anim = D_8F1DECA0;
+    D_8F1039A8 = anim->unk2C;
+    if (D_8F1039BC < D_8F1039A8)
+    {
+      D_8F1039BC = D_8F1039A8;
+      D_8F1039B4 = D_8F1DEE24;
+    }
+    D_8F1039C4 = 0;
+    if (res->unk4 > 0)
+    {
+      func_8003F2C4(anim, &D_8F1DECA8, D_8F1DEE28);
+      D_8F1039AC = D_8F1DECA0->unk34;
+      if (D_8F1DEE24 == 0) // FAKE
+      {
+      }
+      if (D_8F1039C0 < D_8F1039AC)
+      {
+        D_8F1039C0 = D_8F1039AC;
+        D_8F1039B8 = (&D_8F1DEE20)[1]; // D_8F1DEE24 via its neighbour (keeps the address out of the CSE)
+      }
+      if (D_8F1039C4 < D_8F1039AC)
+      {
+        D_8F1039C4 = D_8F1039AC;
+      }
+      D_8F1DEE28++;
+    }
+    else
+    {
+      sum = D_8F1039A8 + D_8F1039C4;
+      if (D_8F1039B0 < sum)
+      {
+        D_8F1039B0 = sum;
+        D_8F1039A4 = D_8F1DEE24;
+      }
+      D_8F1DEE24++;
+      if (D_8F1DEE24 >= 0x119)
+      {
+        done = 1;
+      }
+    }
+  }
+  else
+  {
+    obj = D_8F1DECB4;
+    res = obj->unk2C(0, 0);
+    func_8003F2C4(D_8F1DECA0, &D_8F1DECA8, D_8F1DEE28);
+    D_8F1039AC = D_8F1DECA0->unk34;
+    if (D_8F1039C0 < D_8F1039AC)
+    {
+      D_8F1039C0 = D_8F1039AC;
+      D_8F1039B8 = (&D_8F1DEE20)[1];
+    }
+    if (D_8F1039C4 < D_8F1039AC)
+    {
+      D_8F1039C4 = D_8F1039AC;
+    }
+    D_8F1DEE28++;
+    if (D_8F1DEE28 >= res->unk4)
+    {
+      pc = &D_8F1DEE24;
+      pq = &D_8F1DEE24;
+      cur = (&D_8F1DEE18)[3]; // FAKE: D_8F1DEE24 through a neighbour, so this load gets its own lui
+      if (D_8F1039B0 < (D_8F1039A8 + D_8F1039C4))
+      {
+        D_8F1039B0 = D_8F1039A8 + D_8F1039C4;
+        D_8F1039A4 = cur;
+      }
+      D_8F1DEE28 = 0;
+      if (cur == 0) // FAKE
+      {
+      }
+      *pc = cur + 1;
+      if (cur == 0) // FAKE
+      {
+      }
+      if (D_8F1DEE24 >= 0x119)
+      {
+        done = 1;
+      }
+    }
+  }
+  return done;
+}
 #endif
 
 #ifdef VERSION_US
@@ -1699,13 +1815,13 @@ extern s32 D_8F1DEE58;
 extern s32 D_8F1DEE5C;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 D_8F1039A4;
-extern s32 D_8F1039A8;
-extern s32 D_8F1039AC;
-extern s32 D_8F1039B0;
+extern u32 D_8F1039A8;
+extern u32 D_8F1039AC;
+extern u32 D_8F1039B0;
 extern s32 D_8F1039B4;
 extern s32 D_8F1039B8;
-extern s32 D_8F1039BC;
-extern s32 D_8F1039C0;
+extern u32 D_8F1039BC;
+extern u32 D_8F1039C0;
 // One step of the main-menu state machine: returns the state to run next, and the
 // caller loops until it reports 8 (the state that leaves the menu). States 0 and 6
 // wait for the stage fade, 1 handles a menu input result, 5 arms a fixed camera
