@@ -227,7 +227,10 @@ SECTIONS
         build/src/fragments/11/fragment11_D9DE0.o(.bss)
     }
 
-    .fragment77_list_cursor_bss 0x8F809FC8 (NOLOAD) : SUBALIGN(4)
+    /* fragment77_code.c defines D_8F809FC0 (36 bytes) ahead of func_8F801FC4's
+     * statics; the symbol itself stays pinned at 0x8F809FC0 by undefined_syms_auto.ld,
+     * so the section starts 36 bytes early to keep the statics at 0x8F809FC8. */
+    .fragment77_list_cursor_bss 0x8F809FA4 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/77/fragment77_code.o(.bss)
     }
