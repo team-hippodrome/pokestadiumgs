@@ -16,10 +16,7 @@ name: Refresh coverage after merge
 # produce, and branch protection rejects a direct push regardless of who
 # or what makes it (confirmed the hard way -- see the GH006 failures on
 # earlier runs of this workflow). So this opens a PR on a fixed branch
-# instead and lets the normal pipeline take it from there: pr-rom-gate.yml
-# and pr-integration.yml's integrate job both trust this specific bot on
-# this specific branch name (see the comments there) and arm auto-merge
-# exactly as they would for any other eligible PR.
+# instead. The PR goes through the normal ROM gate and a maintainer merges it.
 on:
   # Hourly instead of after every merge: each refresh is a PR that needs a
   # "Validate ROM against master" run, and a busy day merges dozens of
