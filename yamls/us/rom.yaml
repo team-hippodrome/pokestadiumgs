@@ -1510,7 +1510,8 @@
     subsegments:
     - [0x2CD3B0, textbin, fragments/59/fragment59_header]
     - [0x2CD3D0, c,       fragments/59/fragment59_code]
-    - [0x2DB460, data,    fragments/59/fragment59_data]
+    - [0x2DB460, .data,   fragments/59/fragment59_code] # D_8690E0B0..D_8690E19C: camera tables, two flags and the widget scripts that hold func_8690D000/func_8690DF90
+    - [0x2DB580, data,    fragments/59/fragment59_data]
     - [0x2DC370, .rodata, fragments/59/fragment59_code] # Jump tables, float literals, double literals.
     - [0x2DCCC0, rodata]
   

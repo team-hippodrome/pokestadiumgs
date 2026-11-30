@@ -41,7 +41,9 @@ typedef struct unk_D_8691AB78 {
 } unk_D_8691AB78; // size = 0xC
 
 // fragment59's .bss (0x8691A2A0..0x8691AD98), defined in address order so the
-// object's .bss matches retail (func_86909FAC's two counters follow it).
+// object's .bss matches retail. The function statics follow it, up to 0x8691ADBC:
+// func_86909FAC's four words, then D_8691ADA8 (func_869004AC), D_8691ADB0
+// (func_86900698) and D_8691ADB8 (func_8690073C).
 // D_8691A2A0 is the start of a state block that runs past D_8691A2C8; defining
 // its head here lets as1 share one lui between func_8690941C's two stores to it.
 u8 D_8691A2A0[0x28];
@@ -64,6 +66,53 @@ u8 D_8691AD60[0x20];
 s32 D_8691AD80[4];
 s32 D_8691AD90;
 s32 D_8691AD94;
+
+void func_8690D000(s32 arg0, s32 arg1);
+void func_8690DF90(s32 arg0, s32 arg1);
+extern u8 D_8690F920[];
+extern s32 D_1000000;
+
+// The head of fragment59's .data (0x8690E0B0..0x8690E1D0), defined in address order.
+//
+// The widget scripts D_8690E124 and D_8690E19C hold the addresses of func_8690D000 and
+// func_8690DF90, so they have to be defined in this file. When a function's address is taken in its
+// own translation unit, IDO's as1 treats the function entry as a possible target of every jump-table
+// `jr` in that function. For func_8690D000 that makes the two inner switches look like a loop, and
+// as1 then moves the `case 1` jump-table shift into the delay slot of the outer dispatch branch.
+//
+// These definitions also have to stay above func_869004AC. ugen lays out the function statics by
+// symbol number modulo 256, and a symbol gets its number where it is first used, so moving these
+// (or the first use of any other symbol) can reorder D_8691AD98..D_8691ADB8.
+f32 D_8690E0B0[15] = {
+    -1575.0f, -263.0f, 596.0f, -525.0f, -263.0f, 596.0f, 525.0f, -263.0f,
+    596.0f,   1575.0f, -263.0f, 596.0f, 0.0f,    -481.0f, 2112.0f,
+};
+
+f32 D_8690E0EC[12] = {
+    -1575.0f, 2395.0f, 300.0f, -525.0f, 2395.0f, 300.0f, 525.0f, 2395.0f, 300.0f, 1575.0f, 2395.0f, 300.0f,
+};
+
+s32 D_8690E11C = 0;
+s32 D_8690E120 = 0;
+
+void *D_8690E124[13] = {
+    (void *)0x17000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    (void *)0x05000000, (void *)0x22090000, (void *)0x00000000, (void *)0x08000000, (void *)func_8690D000,
+    (void *)0x00000000, (void *)0x06000000, (void *)&D_1000000,
+};
+
+void *D_8690E158[17] = {
+    (void *)0x0B00001E, (void *)0x00000000, (void *)0x014000F0, (void *)0x00000000, (void *)0x00000000,
+    (void *)0x000003E8, (void *)0x05000000, (void *)0x0D000000, (void *)0x05000000, (void *)0x0F000000,
+    (void *)0x05000000, (void *)0x0A000000, (void *)D_8690F920, (void *)0x06000000, (void *)0x06000000,
+    (void *)0x06000000, (void *)0x04000000,
+};
+
+void *D_8690E19C[13] = {
+    (void *)0x17000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000, (void *)0x00000000,
+    (void *)0x05000000, (void *)0x22090000, (void *)0x00000000, (void *)0x08000000, (void *)func_8690DF90,
+    (void *)0x00000000, (void *)0x06000000, (void *)&D_1000000,
+};
 #endif
 
 
@@ -261,12 +310,12 @@ void func_869004A4(void) {
 extern void func_81900164(s32, f32, f32, f32, s32);
 extern u8 D_8691A2A0[];
 extern s32 D_8691AB68[];
-extern u16 D_8691ADA8[];
 extern u16 D_80094904;
 
 
 
 s32 func_869004AC(s32 arg0, u8 *arg1) {
+    static u16 D_8691ADA8[4];
     s32 idx;
     u8 *state;
     f32 scaled;
@@ -311,10 +360,10 @@ s32 func_869004AC(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_8691ADB0[];
 extern u16 D_80094904;
 extern u8 D_86919D00[];
 s32 func_86900698(s32 arg0, u8 *arg1) {
+    static u16 D_8691ADB0[4];
     s32 idx;
     u8 *rec;
 
@@ -406,8 +455,8 @@ extern s32 D_8690FC94;
 extern s32 D_8690FE3C;
 extern s32 D_8690FFE4;
 extern s32 D_86919CF0[];
-extern u8 D_8690E124[];
-extern u8 D_8690E19C[];
+extern void *D_8690E124[];
+extern void *D_8690E19C[];
 extern u8 D_8690E1D0[];
 extern s32 D_86911290;
 extern s32 D_8691143C;
@@ -458,8 +507,8 @@ extern s32 D_8690F998;
 
 void func_8690073C(void) {
     // Function-scope static: retail reloads it with its own lui every time.
-    // Zero-initialized so it is the object's .data, pinned at 0x8691ADB8.
-    static u8 *D_8691ADB8 = 0;
+    // The last word of the object's .bss (0x8691ADB8).
+    static u8 *D_8691ADB8;
     s32 pool;
     s32 i;
     u8 *p;
@@ -3915,8 +3964,6 @@ void func_86909EAC(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8691ADA0;
-extern s32 D_8691ADA4;
 extern u8 D_8690EBA6[];
 extern s32 func_869053B4(s32);
 extern void func_8690B89C(void);
@@ -3945,9 +3992,11 @@ extern void func_87F0C930(void *);
 #define D_8691A2D8 (D_8691A2C8 + 4)
 #define D_8691A2F0 (D_8691A2C8 + 10)
 void func_86909FAC(void) {
-    // The last two words of the object's .bss (0x8691AD98/0x8691AD9C).
+    // The first four function statics of the object's .bss (0x8691AD98..0x8691ADA4).
     static s32 D_8691AD98;
     static s32 D_8691AD9C;
+    static s32 D_8691ADA0;
+    static s32 D_8691ADA4;
     s32 frame;
     s32 i;
     s32 flag;
@@ -5130,7 +5179,174 @@ void func_8690CF8C(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/59/fragment59_code/func_8690D000.s")
+extern s32 D_8690EF94[];
+void func_8690D000(s32 arg0, s32 arg1) {
+    s32 tex;
+    u8 *base;
+    s32 value;
+    s32 index;
+
+    if (arg0 != 5) {
+        return;
+    }
+    base = D_8009491C;
+    index = *(s32 *)(base + 0x14);
+    switch (*(s32 *)(D_8691A2A0 + 0x70)) {
+        case 0:
+            switch (index) {
+                case 0:
+                    value = *(s32 *)(D_8691A2A0 + 0x28) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 1:
+                    value = *(s32 *)(D_8691A2A0 + 0x28);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 2:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x28) % 10]);
+                    break;
+                case 3:
+                    value = *(s32 *)(D_8691A2A0 + 0x2C) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 4:
+                    value = *(s32 *)(D_8691A2A0 + 0x2C);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 5:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x2C) % 10]);
+                    break;
+                case 6:
+                    value = *(s32 *)(D_8691A2A0 + 0x30) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 7:
+                    value = *(s32 *)(D_8691A2A0 + 0x30);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 8:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x30) % 10]);
+                    break;
+                case 9:
+                    value = *(s32 *)(D_8691A2A0 + 0x34) / 100;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 10:
+                    value = *(s32 *)(D_8691A2A0 + 0x34);
+                    if (value / 100 == 0 && value / 10 % 10 == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value / 10 % 10]);
+                    break;
+                case 11:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x34) % 10]);
+                    break;
+            }
+            break;
+        case 1:
+            switch (index) {
+                case 0:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 1:
+                    value = *(s32 *)(D_8691A2A0 + 0x10) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 2:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x10) % 10]);
+                    break;
+                case 3:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 4:
+                    value = *(s32 *)(D_8691A2A0 + 0x14) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 5:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x14) % 10]);
+                    break;
+                case 6:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 7:
+                    value = *(s32 *)(D_8691A2A0 + 0x18) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 8:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x18) % 10]);
+                    break;
+                case 9:
+                    tex = func_8004C990(415, 10);
+                    break;
+                case 10:
+                    value = *(s32 *)(D_8691A2A0 + 0x1C) / 10 % 10;
+                    if (value == 0) {
+                        goto end;
+                    }
+                    tex = func_8004C990(415, D_8690EF94[value]);
+                    break;
+                case 11:
+                    tex = func_8004C990(415, D_8690EF94[*(s32 *)(D_8691A2A0 + 0x1C) % 10]);
+                    break;
+            }
+            break;
+        case 2:
+            goto end;
+    }
+    index = (s32)D_800D0510++; // FAKE: gDPPipeSync through `index`; a block-scoped Gfx pointer takes one more stack slot
+    ((Gfx *)index)->words.w1 = 0;
+    ((Gfx *)index)->words.w0 = 0xE7000000;
+    switch (*(s32 *)(D_8691A2A0 + 0x70)) {
+        case 0:
+            gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
+            gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255);
+            gDPSetCombine(D_800D0510++, 0x30FFFF, 0xFFFFF238);
+            break;
+        case 1:
+            gDPSetPrimColor(D_800D0510++, 0, 0, 255, 200, 0, 255);
+            gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255);
+            gDPSetCombine(D_800D0510++, 0x30FFFF, 0xFFFFF238);
+            break;
+    }
+    {
+        Gfx *segment = D_800D0510++;
+        segment->words.w0 = 0xDB06003C;
+        segment->words.w1 = (u32)func_8004CA60(tex);
+    }
+    gSPDisplayList(D_800D0510++, D_86911294);
+end:
+    func_8003CD84();
+}
 #endif
 
 #ifdef VERSION_US
