@@ -114,11 +114,11 @@ s16 func_84105E9C(s16 sign, u16 range) {
     }
 }
 
-extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
-void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale) {
-    ParticleVec3f rotated;
+extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
+void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale) {
+    Vec3f rotated;
 
-    ParticleMath_RotateVec3fY(&rotated, velocity, *(ParticleVec3s *)((u8 *)D_84190194 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, velocity, *(Vec3s *)((u8 *)D_84190194 + 0x1E));
     pos->x += rotated.x * scale;
     pos->y += rotated.y * scale;
     pos->z += rotated.z * scale;
@@ -293,8 +293,8 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
   u8 *root;
   u16 index;
   u16 scale;
-  ParticleVec3f vel;
-  ParticleVec3f padA;
+  Vec3f vel;
+  Vec3f padA;
   u8 *c0;
   u8 *c1;
   u8 *c2;
@@ -345,15 +345,15 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
       c2 += func_84106540(arg1, root, index, arg2) * 6;
       if (func_84100074(arg0, 0x2000))
       {
-        vel.x = ((ParticleVec3s_ *) c2)->x;
-        vel.y = ((ParticleVec3s_ *) c2)->y;
-        vel.z = ((ParticleVec3s_ *) c2)->z;
-        func_84105F10((ParticleVec3f *) (arg0 + 0x2C), vel, arg3);
+        vel.x = ((Vec3s *) c2)->x;
+        vel.y = ((Vec3s *) c2)->y;
+        vel.z = ((Vec3s *) c2)->z;
+        func_84105F10((Vec3f *) (arg0 + 0x2C), vel, arg3);
       }
       else
       {
-        *((f32 *) (arg0 + 0x2C)) += (f32) ((ParticleVec3s_ *) c2)->x;
-        *((f32 *) (arg0 + 0x30)) += (f32) ((ParticleVec3s_ *) c2)->y;
+        *((f32 *) (arg0 + 0x2C)) += (f32) ((Vec3s *) c2)->x;
+        *((f32 *) (arg0 + 0x30)) += (f32) ((Vec3s *) c2)->y;
       }
     }
   }
@@ -373,7 +373,7 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
 void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
     extern void func_84100020(u8 *, s32);
     extern s16 D_84190160[2], D_84190164;
-    ParticleVec3f velocity;
+    Vec3f velocity;
     u8 *range;
     s32 tmp;
 
@@ -397,7 +397,7 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
                 u8 *euler = *(u8 **)(*(u8 **)((*(u8 **)(arg1 + 16)) + 4) + 8);
                 if (euler != NULL) {
                     func_84105FC8(&velocity.x, *(s16 *)euler, *(ParticleEulerRange *)(euler + 2), arg0);
-                    func_84105F10((ParticleVec3f *)(arg0 + 44), velocity, arg3);
+                    func_84105F10((Vec3f *)(arg0 + 44), velocity, arg3);
                 }
             }
         }
@@ -591,8 +591,8 @@ extern s32 func_8411EE6C(u8 *arg0);
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
     u8 *child;
     u8 *node;
-    ParticleVec3f offset;
-    ParticleVec3f rotated;
+    Vec3f offset;
+    Vec3f rotated;
     s32 index;
     f32 scale;
 
@@ -627,7 +627,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                     offset.z = (f32)(s8)func_8411ED40(D_84190194, *(u16 *)(root + 0xA));
                 }
                 ParticleMath_RotateVec3fY(&rotated, offset,
-                    *(ParticleVec3s *)((u8 *)D_84190194 + 0x1E));
+                    *(Vec3s *)((u8 *)D_84190194 + 0x1E));
                 *(f32 *)(node + 0x2C) += rotated.x;
                 *(f32 *)(node + 0x30) += rotated.y;
                 *(f32 *)(node + 0x34) += rotated.z;

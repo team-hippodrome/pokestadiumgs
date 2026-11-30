@@ -59,8 +59,8 @@ void func_8290E2A8(void)
 // One table entry: the x, y, z of a single control point. func_8290E2FC blends four
 // consecutive entries, so the 12-byte size is what scales the arg2 index.
 
-extern SplineControlPoint D_829168AC[];
-extern SplineControlPoint D_829169A8[];
+extern Vec3f D_829168AC[];
+extern Vec3f D_829169A8[];
 
 // Blends four consecutive control points of the table chosen by arg3 with the basis
 // weights arg0 that func_8290E438 filled from func_8290E040 / func_8290E0FC /
@@ -69,8 +69,8 @@ extern SplineControlPoint D_829169A8[];
 // held in the halfword array D_8291BC00.
 
 
-void func_8290E2FC(f32 *arg0, SplineControlPoint *arg1, s16 arg2, s32 arg3) {
-    SplineControlPoint *table;
+void func_8290E2FC(f32 *arg0, Vec3f *arg1, s16 arg2, s32 arg3) {
+    Vec3f *table;
 
     if (arg3 == 0) {
         table = D_829168AC;

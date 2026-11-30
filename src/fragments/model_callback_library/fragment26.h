@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct { u8 pad_00[4]; s16 count; u8 pad_06[2]; s16 *values; } Func810006C4Table;
 
 typedef struct {
@@ -111,13 +110,11 @@ typedef struct { u8 pad[0x44]; void *flag; s32 value; } Func810023ACContextA;
 
 typedef struct { u8 pad[0x7F]; u8 value; } Func810023ACInputA;
 
-typedef struct { u8 r; u8 g; u8 b; u8 a; } DispatchEnv26;
-
 typedef struct { u8 r; u8 g; u8 b; u8 a; u8 lod; } DispatchPrim26;
 
-typedef struct { ParticleCombineFields26 *combine; DispatchPrim26 *prim; DispatchEnv26 *env; } DispatchColor26;
+typedef struct { ParticleCombineFields26 *combine; DispatchPrim26 *prim; Color_RGBA8 *env; } DispatchColor26;
 
-typedef struct { s16 type; s16 count; s16 keys; s16 pad; s16 *times; DispatchPrim26 *prim; DispatchEnv26 *env; } DispatchTrack26;
+typedef struct { s16 type; s16 count; s16 keys; s16 pad; s16 *times; DispatchPrim26 *prim; Color_RGBA8 *env; } DispatchTrack26;
 
 typedef struct { s16 selector; s16 mode; void *tile; DispatchTrack26 *track; void *sequence; } DispatchAnimation26;
 
@@ -137,22 +134,6 @@ typedef struct {
     unsigned char pad_04[0x10];
     void *unk_14;
 } Func8100338CStateK;
-
-typedef struct { unsigned char pad_00[3]; u8 unk_03; unsigned char pad_04[0x10]; void *unk_14; } Func810033DCStateG2;
-
-typedef struct {
-    unsigned char pad_00[3];
-    u8 unk_03;
-    unsigned char pad_04[0x10];
-    void *unk_14;
-} Func8100343CState;
-
-typedef struct {
-    unsigned char pad_00[3];
-    u8 unk_03;
-    unsigned char pad_04[0x10];
-    void *unk_14;
-} Func810034C0StateD;
 
 typedef union { s16 packed; struct { s8 red, green, blue; u8 alpha; } color; } ParticleVertexTail26;
 
@@ -245,15 +226,6 @@ typedef struct {
 } Func81003D50TableAlt;
 
 typedef struct {
-    u8 pad_00[0x14];
-    void *unk_14;
-    u8 pad_18[4];
-    u16 unk_1C;
-    u8 pad_1E[2];
-    s16 unk_20;
-} Func81003DACStateAlt;
-
-typedef struct {
     u8 pad_00[0x10];
     void *unk_10;
 } Func81003DACResultAlt;
@@ -268,11 +240,9 @@ typedef struct {
     s32 (*callback)(s32, s32);
 } Func81003DACGlobalAlt;
 
-typedef struct { f32 x; f32 y; f32 z; } Vec3Local;
-
 typedef struct {
     s16 active; u8 pad_02[2];
-    Vec3Local position; Vec3Local velocity; Vec3Local scale;
+    Vec3f position; Vec3f velocity; Vec3f scale;
     s16 misc; u8 pad_2A[2];
 } Func81003E60State;
 
@@ -299,7 +269,7 @@ typedef struct {
     u8 unknown_1C;
     u8 opacity;
     u8 unknown_1E[0x12];
-    Vec3Local scale;
+    Vec3f scale;
     u8 unknown_3C[4];
     s16 animation_id;
     u8 unknown_42[6];
@@ -314,8 +284,6 @@ typedef struct { s16 active; u8 data[0x2A]; } Func81005480Slot;
 
 typedef struct { f32 mf[4][4]; } ParticleMatrixF26;
 
-typedef struct { u8 r, g, b; } ParticleRgb26;
-
 typedef struct { u32 setup, geometry; u32 textures[8]; } ParticleRenderResources26;
 
 typedef struct { u8 unknown[2]; u8 flags; } ParticleRenderFlags26;
@@ -329,27 +297,9 @@ typedef struct {
 } ParticleDisplayListState26;
 
 typedef struct {
-    u32 segments[2];
-    u32 textures[1];
-} Func810059D0Addresses;
-
-typedef struct {
-    unsigned char pad[0x14];
-    u32 *addresses;
-    Gfx *gfx;
-} ScrollingDualTextureState26;
-
-typedef struct {
     /* 0x00 */ s16 unk_00;
     /* 0x04 */ u32 unk_04[8];
 } unk_func_81005E00;
-
-typedef struct Func81005F38State {
-    unsigned char pad[0x14];
-    u32 *addresses;
-    Gfx *gfx;
-} Func81005F38State;
-
 
 /* Function prototypes */
 u32 ParticleGfx_GetFrameDivisor(s32 arg0);
@@ -370,10 +320,10 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2);
 s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector);
 void func_8100338C(s32 arg0, Func8100338CStateK *state);
-void func_810033DC(s32 arg0, Func810033DCStateG2 *state);
-void func_8100343C(s32 arg0, Func8100343CState *state);
+void func_810033DC(s32 arg0, Func8100338CStateK *state);
+void func_8100343C(s32 arg0, Func8100338CStateK *state);
 void func_8100348C(s32 arg0, s32 arg1);
-void func_810034C0(s32 arg0, Func810034C0StateD *state);
+void func_810034C0(s32 arg0, Func8100338CStateK *state);
 void func_81003510(s32 arg0);
 void func_81003524(s32 arg0, s32 arg1);
 void func_81003680(s32 event, ParticleNode26 *node);
@@ -390,7 +340,7 @@ void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState81003B78h2 *st
 void DisplayList_SetFlagInRange(s32 arg0, Func81003CC0State *arg1);
 void DisplayList_SetFlagOutOfRange(s32 arg0, Func81003CC0State *arg1);
 void func_81003D50(Func81003D50StateAlt *arg0, s32 arg1, Func81003D50TableAlt *arg2);
-void func_81003DAC(s32 arg0, Func81003DACStateAlt *arg1);
+void func_81003DAC(s32 arg0, Func81003D50StateAlt *arg1);
 void func_81003ECC(void *context);
 void func_81003F44(void);
 void Particle31_SpawnSpeciesEffect(Func81003E60State *slot);
@@ -400,9 +350,9 @@ void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state
 void func_81005628(u8 *arg0);
 void func_81005758(ParticleEffectModel26 *model, u8 *data);
 void DisplayList_BuildScrollingDualTexture(Gfx *gfx, u32 *textures);
-void DisplayList_InitScrollingDualTexture(s32 phase, ScrollingDualTextureState26 *state);
+void DisplayList_InitScrollingDualTexture(s32 phase, Func81003A74State *state);
 void func_81005E00(Gfx *gfx, u32 *arg1);
-void func_81005F38(s32 arg0, Func81005F38State *state);
+void func_81005F38(s32 arg0, Func81003A74State *state);
 s32 func_81005F80(s32 arg0, void *arg1);
 void func_81005FB0(u8 *arg0, s32 arg1);
 void func_81005FBC(u8 *arg0, s32 arg1);

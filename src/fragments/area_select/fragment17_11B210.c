@@ -539,7 +539,7 @@ void func_8220CB34(s32 x, s32 y, s32 width, s32 height) {
 
 void func_8220CE10(Fragment17Panel *panel) {
     s32 resource;
-    Fragment17HalfPair position;
+    Vec2s position;
     struct {
         u8 r;
         u8 g;
@@ -581,7 +581,7 @@ extern s32 func_8004C874(s32, s32);
 
 s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
     s8 *text;
-    Fragment17HalfPair position;
+    Vec2s position;
     s32 i;
     u8 *data = (u8 *)D_82210C40;
     s32 unused; // FAKE: keeps retail's frame slot
@@ -644,7 +644,7 @@ extern s32 func_8004C874(s32, s32);
 
 s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
     s16 *D_82210C3C_ptr = &D_82210C3C;
-    Fragment17HalfPair position;
+    Vec2s position;
     s16 *var_s1;
     s32 var_s0;
     s32 var_s2;

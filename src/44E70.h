@@ -3,15 +3,6 @@
 
 #include "global.h"
 
-
-typedef struct S1_unk_D_800A7440 {
-    /* 0x00: left   */ s16 x1;
-    /* 0x02: right  */ s16 y1;
-    /* 0x04: bottom */ s16 x2;
-    /* 0x06: top    */ s16 y2;
-} S1_unk_D_800A7440;
-
-
 /* Function prototypes */
 void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 void func_80044424(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle, s32 tile);

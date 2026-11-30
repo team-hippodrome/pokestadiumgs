@@ -28,16 +28,16 @@ void SceneAux_UpdatePosition(s32 event, u8 *node) {
         index = *(u32 *)(node + 20);
         switch (index) {
             case 0:
-                *(AuxPosition3 *)(node + 36) = *(AuxPosition3 *)(D_8620E198 + 466576);
+                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466576);
                 break;
             case 1:
-                *(AuxPosition3 *)(node + 36) = *(AuxPosition3 *)(D_8620E198 + 466560);
+                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466560);
                 break;
             case 2:
-                *(AuxPosition3 *)(node + 36) = *(AuxPosition3 *)(D_8620E198 + 466608);
+                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466608);
                 break;
             case 3:
-                *(AuxPosition3 *)(node + 36) = *(AuxPosition3 *)(D_8620E198 + 466592);
+                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466592);
                 break;
         }
         *(f32 *)(node + 40) += 1.0f;

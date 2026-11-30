@@ -35,7 +35,7 @@ void LabPC_DrawInColumnSwapEntries(void) {
     s16 alpha;
     s16 x;
     s16 y;
-    LabPCAnimationPair saved;
+    LabPCBytePair saved;
 
     func_88230D80(&half, &alpha);
     if (half >= *(s16 *)(D_8800EF50 + 8)) {
@@ -82,7 +82,7 @@ void LabPC_DrawCrossColumnSwapEntries(void) {
     s16 alpha;
     s16 x;
     s16 y;
-    LabPCAnimationPair saved;
+    LabPCBytePair saved;
 
     func_88230D80(&half, &alpha);
     if (half >= *(s16 *)(D_8800EF50 + 8)) {

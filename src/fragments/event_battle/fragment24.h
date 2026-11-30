@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct F82B00098_Entry {
     /* 0x0000 */ u8 unk_00; /* func_8005D8CC(port) */
     /* 0x0001 */ u8 unk_01; /* func_8005D92C(port) */
@@ -37,8 +36,6 @@ typedef struct RuleFlag82B0128C {
     u32 unk_low : 26;
 } RuleFlag82B0128C;
 
-typedef struct CupPanelPoint { s16 x; s16 y; } CupPanelPoint;
-
 typedef struct CupPanelFade { s16 active; s16 tick; } CupPanelFade;
 
 typedef struct CupPanelInitState {
@@ -47,13 +44,13 @@ typedef struct CupPanelInitState {
     u16 flags;
     s16 state;
     u8 unknown_08[4];
-    CupPanelPoint slide_delta;
-    CupPanelPoint position;
-    CupPanelPoint entry_offset;
-    CupPanelPoint exit_offset;
-    CupPanelPoint entry_offsets[4];
-    CupPanelPoint exit_offsets[4];
-    CupPanelPoint base_position;
+    Vec2s slide_delta;
+    Vec2s position;
+    Vec2s entry_offset;
+    Vec2s exit_offset;
+    Vec2s entry_offsets[4];
+    Vec2s exit_offsets[4];
+    Vec2s base_position;
     u8 unknown_40[8];
     s16 width;
     s16 height;
@@ -65,13 +62,9 @@ typedef struct CupPanelInitState {
 struct PackedWord82B01BB8 { s32 value; };
 #pragma pack(0)
 
-struct Color82B01BB8 { u8 r, g, b; };
-
 #pragma pack(1)
 struct PackedUnsigned82B01BB8 { u32 value; };
 #pragma pack(0)
-
-typedef struct Pair02198 { s16 x; s16 y; } Pair02198;
 
 typedef struct State02198 {
     s16 unk_00;
@@ -79,13 +72,13 @@ typedef struct State02198 {
     u16 flags;
     s16 unk_06;
     u8 pad08[4];
-    Pair02198 delta;
-    Pair02198 pos;
-    Pair02198 a;
-    Pair02198 b;
-    Pair02198 a0[4];
-    Pair02198 b0[4];
-    Pair02198 poscopy;
+    Vec2s delta;
+    Vec2s pos;
+    Vec2s a;
+    Vec2s b;
+    Vec2s a0[4];
+    Vec2s b0[4];
+    Vec2s poscopy;
     u8 pad40[8];
     s16 width;
     s16 height;
@@ -98,11 +91,9 @@ typedef struct unk_D_82B126A8 {
 } unk_D_82B126A8; // size = 0x70
 
 #pragma pack(1)
-struct PackedWord82B02924 { s32 value; };
 #pragma pack(0)
 
 #pragma pack(1)
-struct PackedWord82B02A34 { s32 value; };
 #pragma pack(0)
 
 typedef struct F24Menu {
@@ -119,7 +110,6 @@ typedef struct F24Menu {
     /* 0xB18 */ void *list[20];
     /* 0xB68 */ void *items[20];
 } F24Menu;
-
 
 /* Function prototypes */
 s32 func_82B00020(u8 *arg0);

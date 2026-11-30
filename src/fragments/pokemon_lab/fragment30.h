@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_func_881000B8 {
     s16 unk_00;
     s16 unk_02;
@@ -11,14 +10,6 @@ typedef struct unk_func_881000B8 {
     u8 unk_05;
     u8 unk_06;
 } unk_func_881000B8;
-
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 typedef struct Unk881024F8 {
     u8 unk00[4];
@@ -53,7 +44,6 @@ typedef struct {
 typedef struct {
     u8 unk_00[0x4C];
 } unk_D_8800ED50;
-
 
 /* Function prototypes */
 void func_881000B8(void);

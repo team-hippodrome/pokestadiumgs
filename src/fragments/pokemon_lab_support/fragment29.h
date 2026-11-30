@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
 
 typedef struct {
@@ -11,13 +10,6 @@ typedef struct {
     u8 green;
     u8 blue;
 } Color_88000510;
-
-typedef struct {
-    s16 x1;
-    s16 y1;
-    s16 x2;
-    s16 y2;
-} S1_unk_D_800A7440;
 
 typedef struct { u8 pad0[4]; s16 mode; u8 pad6[2]; s32 status; u8 padC[4]; u16 x; u16 alt; s16 out; } Fragment29Node;
 
@@ -65,7 +57,6 @@ typedef struct {
     s16 count, limit;
     void (*update)(void), (*tick)(void), (*done)(void);
 } F29Callbacks;
-
 
 /* Function prototypes */
 s32 func_8800005C(void);

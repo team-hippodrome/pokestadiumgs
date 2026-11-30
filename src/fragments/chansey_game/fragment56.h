@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct Fragment56PointGroupView {
     u8 unk_000[8];
     s32 difficulty;
@@ -55,15 +54,6 @@ typedef struct Fragment56PointRecord {
     f32 unk_014;
 } Fragment56PointRecord;
 
-typedef union Fragment56Tint {
-    struct {
-        s16 unk_00;
-        s8 unk_02;
-        s8 unk_03;
-    };
-    u32 raw;
-} Fragment56Tint;
-
 typedef struct Fragment56MovingModel {
     u8 unk_000[36];
     f32 position[3];
@@ -83,9 +73,6 @@ typedef struct Fragment56MotionRecord {
 } Fragment56MotionRecord;
 
 typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
-
-typedef struct Func3EC34 { u8 pad[0x44]; u8 *value44; s32 value48; } Func3EC34;
-
 
 /* Function prototypes */
 s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);

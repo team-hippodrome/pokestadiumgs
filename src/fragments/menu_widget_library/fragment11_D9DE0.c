@@ -1629,7 +1629,7 @@ extern s32 func_8004CA24(void *);
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-void func_816098B0(void *arg0, struct Color098 *arg1) {
+void func_816098B0(void *arg0, Color_RGB8 *arg1) {
     s32 x;
     s32 y;
     gSPDisplayList(GFX_DL++, D_80094E38);

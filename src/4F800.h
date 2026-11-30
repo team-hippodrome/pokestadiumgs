@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 
 typedef void (*CallbackNode_8004ECD4)();
@@ -15,16 +14,6 @@ typedef struct Node_8004ECD4 {
     struct Node_8004ECD4 *next; u8 pad18[4]; CallbackNode_8004ECD4 callback;
 } Node_8004ECD4;
 
-typedef struct Copy4_8004ECD4 { u8 bytes[4]; } Copy4_8004ECD4;
-
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
-
 typedef union UiPanelImageKey {
     struct { u16 archive, entry; } id;
     u32 packed;
@@ -35,10 +24,6 @@ typedef union UiPanelTint {
     u8 rgba[4];
     struct { u8 r, g, b, a; } channels;
 } UiPanelTint;
-
-typedef struct UiImageStateColor {
-    u8 r, g, b, a;
-} UiImageStateColor;
 
 typedef void (*Callback_800503A4)();
 
@@ -55,9 +40,6 @@ typedef void (*CallbackThread_80050700)();
 typedef void (*CallbackThread_800507B8)();
 
 typedef struct Copy8_80050994 { u8 bytes[8]; } Copy8_80050994;
-
-typedef struct Copy8_80050B40 { u8 bytes[8]; } Copy8_80050B40;
-
 
 /* Function prototypes */
 s32 func_8004EC7C(s16 x, s16 y);

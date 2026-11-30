@@ -27,15 +27,11 @@ typedef struct unk_func_8AC049A8_Node {
     unk_func_8AC049A8_State *state;
 } unk_func_8AC049A8_Node;
 
-    struct Fragment43Color3AFC {
-        u8 r, g, b, a;
-    };
-
     struct Fragment43Quad3AFC {
         u8 pad00[8];
         s16 x, y, w, h;
         u8 pad10[0x18];
-        struct Fragment43Color3AFC color;
+        Color_RGBA8 color;
     };
 
 typedef struct unk_func_8AC0202C_draw {
@@ -49,7 +45,6 @@ typedef struct unk_D_8AC099C8 {
     void *unk_00;
     u8 unk_04;
 } unk_D_8AC099C8;
-
 
 typedef struct {
     s32 tag_before;
@@ -90,13 +85,9 @@ typedef struct Render43StripOwner {
     Render43Strip draw;
 } Render43StripOwner;
 
-typedef struct { u8 pad[8]; s16 x, y; } F43_1B74Node;
+typedef struct { F43RectParent16A8 *parent; s16 x, y, left, top, width, height; u8 prim[4]; u8 env[4]; void *texture; } F43_1B74Draw;
 
-typedef struct { u8 pad[0xE]; s16 x, y; } F43_1B74Parent;
-
-typedef struct { F43_1B74Parent *parent; s16 x, y, left, top, width, height; u8 prim[4]; u8 env[4]; void *texture; } F43_1B74Draw;
-
-typedef struct { F43_1B74Node *node; u8 pad[0x10]; F43_1B74Draw draw; } F43_1B74Owner;
+typedef struct { F43RectDest16A8 *node; u8 pad[0x10]; F43_1B74Draw draw; } F43_1B74Owner;
 
 typedef struct F43D88COutput { u8 pad00[8]; s16 x; s16 y; } F43D88COutput;
 
@@ -186,13 +177,9 @@ typedef struct Sprite43Quad {
     Sprite43Tile *tile;
 } Sprite43Quad;
 
-typedef struct { u8 r, g, b, a; } F43AFCColor;
-
 typedef struct {
     s32 value;
 } Fragment43Word;
-
-typedef struct F43D24Color { u8 r, g, b, a; } F43D24Color;
 
 typedef struct F43D24State {
     u8 pad00[2];
@@ -202,10 +189,8 @@ typedef struct F43D24State {
     u8 pad10[0x14];
     u16 id, index;
     u8 pad28[4];
-    F43D24Color prim, env;
+    Color_RGBA8 prim, env;
 } F43D24State;
-
-typedef struct { u8 r; u8 g; u8 b; u8 a; } Fragment43Color405C;
 
 typedef struct Fragment43Color { u8 bytes[4]; } Fragment43Color;
 
@@ -388,12 +373,6 @@ typedef struct {
     Particle_8AC075A8 particles[16];
 } Entry_8AC07A8C;
 
-typedef struct {
-    f32 x;
-    f32 y;
-} Scale_8AC075A8;
-
-
 /* Function prototypes */
 void fragment43_main(void);
 void Fragment43_CopyMenuColors(void);
@@ -440,7 +419,7 @@ s32 func_8AC033B8(s32 arg0, void *arg1);
 s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1);
 s32 func_8AC03AFC(s32 arg0, void *arg1);
 s32 func_8AC03C28(s32 arg0, void *arg1);
-void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color);
+void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Color_RGBA8 color);
 void func_8AC043E0(s32 arg0, s32 arg1, s32 arg2);
 void func_8AC04418(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8AC0444C(s32 arg0, void *arg1);

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct { void *record; u8 reason; u8 flags[3]; } Fragment7CheckResult;
 
 typedef struct { u8 header[16]; u8 entries[6][88]; } Fragment7RuleDeck;
@@ -68,8 +67,6 @@ typedef struct {
     s32 blend;
     void *styles[3];
 } Fragment7TextRecord;
-
-typedef struct { s16 x, y; } Fragment7DrawOrigin;
 
 typedef struct { s16 x, y, width, height; } Fragment7ListRect;
 
@@ -136,11 +133,7 @@ typedef struct { u8 capacity, count; u16 flags; Fragment7ProfileDisplayRecord re
 
 typedef struct { u8 unk_00[31]; u8 mode; u8 unk_20[31]; u8 bank; u8 unk_40[0x3D958-64]; Fragment7ProfileDisplayBank banks[2]; } Fragment7ProfileDisplayState;
 
-typedef struct { u32 w : 16; u32 h : 16; } F7Desc;
-
 typedef struct { s32 value; s8 unk4[4]; } F7TextSlot;
-
-typedef struct { u32 pad : 5; u32 flag : 1; u32 rest : 26; } F7TeamFlags;
 
 typedef struct { u8 b[0x490]; } T490;
 
@@ -372,13 +365,11 @@ typedef struct {
 
 typedef struct { u8 data[5][8]; } Table088A0;
 
-typedef struct { u32 words[17]; } Fragment7SavedRecord;
-
 typedef struct {
     u8 capacity;
     u8 count;
     u16 flags;
-    Fragment7SavedRecord records[8];
+    Fragment7ActionRule records[8];
 } Fragment7SavedRecordList;
 
 typedef struct {
@@ -387,7 +378,7 @@ typedef struct {
     u8 unk_0001F[0x39E48 - 31];
     Fragment7SavedRecordList lists[2];
     u8 unk_3A290[0x3FE84 - 0x3A290];
-    Fragment7SavedRecord selected_record;
+    Fragment7ActionRule selected_record;
     s32 action;
     u8 active;
 } Fragment7RecordSelectionState;
@@ -496,15 +487,9 @@ typedef struct {
     Fragment7ProfilePokemon pokemon[6];
 } Fragment7ProfileRecord;
 
-typedef union {
-    struct { s16 unk_00; s8 unk_02; s8 unk_03; };
-    u32 raw;
-} Fragment7ProfileTintResult;
-
 typedef struct { Fragment7BankHeader header; Fragment7TeamRecord records[6]; } Fragment7TeamBank;
 
 typedef struct { Fragment7BankHeader header; Fragment7ProfileRecord records[8]; } Fragment7ProfileBank;
-
 
 /* Function prototypes */
 void func_83000020(s32 arg0);
@@ -515,20 +500,20 @@ void func_83000F98(s32 arg0, s32 arg1, s32 arg2);
 void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state);
 void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state);
 void func_8300136C(s32 arg0, s32 arg1, s32 arg2);
-void Fragment7_DrawModeHeader(s32 definition, u8 *state, Fragment7DrawOrigin *origin);
+void Fragment7_DrawModeHeader(s32 definition, u8 *state, Vec2s *origin);
 void func_830016BC(void *arg0, s32 arg1);
 void func_83001788(void *arg0, s32 arg1);
 void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight);
-void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Fragment7DrawOrigin *origin);
-void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Fragment7DrawOrigin *origin);
+void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *origin);
+void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *origin);
 void func_83001DAC(void *arg0, s32 arg1);
 void func_83001E78(void *arg0, s32 arg1);
 void func_83001FA4(void *arg0, s32 arg1);
 s32 Fragment7_HandleTeamGridScroll(void *definition, Fragment7GridScrollState *state);
 void func_83002424(s32 arg0, void *arg1, void *arg2);
-void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Fragment7DrawOrigin *origin);
-void Fragment7_DrawRecordSummary(void *definition, u8 *state, Fragment7DrawOrigin *origin);
-void func_83002ADC(s32 arg0, void *arg1, Fragment7DrawOrigin *arg2);
+void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Vec2s *origin);
+void Fragment7_DrawRecordSummary(void *definition, u8 *state, Vec2s *origin);
+void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2);
 void func_83002F50(void *arg0, s32 arg1);
 void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_memory);
 void func_83003320(void *arg0, void *arg1);
@@ -536,8 +521,8 @@ void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, v
 void func_83004218(s32 a,u8 *b,u8 *c);
 void func_830042F0(s32 arg0, void *arg1, u8 *arg2);
 void Fragment7_DrawTeamListRows(s32 definition, Fragment7TeamRenderState *state, void *origin_memory);
-void func_83004FC0(s32 definition, void *memory, Fragment7DrawOrigin *origin);
-void func_83005740(s32 definition, void *memory, Fragment7DrawOrigin *origin);
+void func_83004FC0(s32 definition, void *memory, Vec2s *origin);
+void func_83005740(s32 definition, void *memory, Vec2s *origin);
 void Fragment7_RefreshRecordCompatibility(s32 definition, void *memory);
 void func_83006308(s32 arg0, s32 arg1);
 void func_83006330(void *arg0, s32 arg1);

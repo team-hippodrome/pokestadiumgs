@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     u8 pad[0x18];
     f32 unk_18;
@@ -15,20 +14,12 @@ typedef struct {
     f32 unk_00;
 } unk_D_86416C00;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
-
 struct Func86405CB4State {
     u8 pad0[0xCDFC];
     s32 unk_CDFC;
     u8 pad1[0xCEAC - 0xCE00];
     s32 unk_CEAC;
 };
-
-typedef union S1_arg1_func_80010CA8 { struct { s16 unk_00; s8 unk_02; s8 unk_03; }; u32 raw; } ColorAdjustment;
 
 typedef struct unk_func_86407290_1 {
     f32 unk_00;
@@ -54,15 +45,13 @@ typedef struct unk_func_86407290 {
     u16 unk_64;
 } unk_func_86407290;
 
-typedef struct { f32 x, y, z; } V3;
-
 typedef struct {
-    V3 cur0;
-    V3 cur1;
-    V3 from;
-    V3 unk38;
-    V3 to;
-    V3 unk50;
+    Vec3f cur0;
+    Vec3f cur1;
+    Vec3f from;
+    Vec3f unk38;
+    Vec3f to;
+    Vec3f unk50;
     s32 f5C;
     s32 f60;
 } POSE;
@@ -114,12 +103,6 @@ typedef struct F52Node {
 
 typedef struct { u8 pad[0xCEB8]; s32 a,b,c,d; } BE0State;
 
-typedef struct unk_func_86408D4C_vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} unk_func_86408D4C_vec3;
-
 typedef struct unk_func_86409280_item {
     /* 0x000 */ u8 unk_000[0x38];
     /* 0x038 */ void *unk_038;
@@ -138,7 +121,6 @@ typedef struct unk_func_86409280 {
     /* 0x12A4 */ unk_func_86409280_record unk_12A4[12];
     /* 0x1364 */ s32 unk_1364;
 } unk_func_86409280;
-
 
 /* Function prototypes */
 void func_86400020(void);

@@ -16,14 +16,6 @@ typedef struct S1_JpegMarkerState4420 {
     u8 *start_of_scan;
 } S1_JpegMarkerState4420;
 
-typedef struct S1_UnkStruct80001380jpeg {
-    OSMesg mesg;
-    OSMesgQueue queue;
-    u16 state;
-    u16 notifyFlag;
-    OSTask task;
-} S1_UnkStruct80001380jpeg;
-
 typedef struct PresJpegHeader {
     /* 0x00 */ u32 magic[2]; // 'PRES', 'JPEG'
     /* 0x08 */ s32 dataOffset; // offset of the JPEG data from the header start
@@ -47,7 +39,7 @@ typedef struct { u32 raw0; u32 romStart; u32 total_size; u32 num_files; BinFile 
 /* Function prototypes */
 u16 Jpeg_ReadBigEndianU16(const u8 *arg0);
 void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1);
-void func_800039C8(S1_UnkStruct80001380jpeg *arg0, void *arg1);
+void func_800039C8(S1_UnkStruct80001380 *arg0, void *arg1);
 void func_80003A78(u8 *arg0, u8 *arg1, u8 *arg2);
 void Dma_InitializeCompletionQueue(void);
 void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);

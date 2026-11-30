@@ -147,7 +147,7 @@ f64 func_86008038(u8 *arg0, u8 *arg1, void *arg2, s32 arg3, f64 arg4, f64 coeffi
 extern f64 func_87C006B4(void *, void *);
 extern f64 func_87C006F0(void *, void *);
 extern f64 func_87C0068C(void *);
-f64 func_86008224(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second, f64 divisor, Fragment47Point *point) {
+f64 func_86008224(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second, f64 divisor, Fragment47SteeringVector *point) {
     f64 projection;
     f64 radial_length;
     f64 result;
@@ -373,18 +373,18 @@ extern void *func_87C002A8(void *, void *, f64);
 extern void *func_87C00160(u8 *, s32, u8 *);
 extern f64 func_86008BB4(Fragment47MotionPrefix *, s32, u8 *, void *, f64, f64, f64);
 
-// Fragment47MotionPrefix and Fragment47Point are declared at the top of
+// Fragment47MotionPrefix and Fragment47SteeringVector are declared at the top of
 // src/fragments/47/fragment47_24E0A0.c. The caller func_86009260 declared this
 // function `extern void func_86008D2C(void *, s32, void *, void *, f64, void *)`
 // while it was still a GLOBAL_ASM stub; that prototype is retyped to this
 // definition. The retype leaves func_86009260's object code unchanged.
 
 
-f64 func_86008D2C(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47Point *normal, f64 divisor, void *contact) {
+f64 func_86008D2C(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47SteeringVector *normal, f64 divisor, void *contact) {
     f64 unused0[3]; // FAKE: unreferenced locals pin retail's frame layout; diff score 1060 without all four
     f64 scratch[3];
     f64 unused1[6]; // FAKE: frame slot, as above; diff score 1060
-    Fragment47Point copy;
+    Fragment47SteeringVector copy;
     f64 unused2[6]; // FAKE: frame slot, as above; diff score 1060
     f64 result;
     f64 unused3; // FAKE: frame slot, as above; diff score 1060
@@ -410,12 +410,12 @@ f64 func_86008D2C(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment
 
 extern f64 func_87C007DC(const f64 *, const f64 *);
 extern void func_87C00814(void *, void *, f64 *);
-s32 func_86008E64(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47Point *normal) {
+s32 func_86008E64(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47SteeringVector *normal) {
     f64 contact[3];
     f64 unused[3]; // FAKE: unreferenced locals pin retail's frame layout
     f64 offset[3];
     f64 unused2[6]; // FAKE
-    Fragment47Point copy;
+    Fragment47SteeringVector copy;
     f64 unused3[8]; // FAKE
     f64 distance;
 
@@ -433,11 +433,11 @@ s32 func_86008E64(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment
     return 1;
 }
 
-f64 func_86008F4C(Fragment47MotionPrefix *object, s32 flag, f64 divisor, Fragment47CurvePrefix *config, f64 threshold, Fragment47Point *point) {
+f64 func_86008F4C(Fragment47MotionPrefix *object, s32 flag, f64 divisor, Fragment47CurvePrefix *config, f64 threshold, Fragment47SteeringVector *point) {
     f64 difference[3];
     f64 adjustment[3];
     f64 radius;
-    Fragment47Point origin;
+    Fragment47SteeringVector origin;
     f64 length;
     f64 penetration;
     f64 dx;
@@ -465,7 +465,7 @@ f64 func_86008F4C(Fragment47MotionPrefix *object, s32 flag, f64 divisor, Fragmen
     return 1.0;
 }
 
-f64 func_860091F4(Fragment47MotionPrefix *arg0, f64 arg1, Fragment47CurvePrefix *arg2, f64 arg3, Fragment47Point *arg4) {
+f64 func_860091F4(Fragment47MotionPrefix *arg0, f64 arg1, Fragment47CurvePrefix *arg2, f64 arg3, Fragment47SteeringVector *arg4) {
     f64 result = func_86008F4C(arg0, 1, arg1, arg2, arg3, arg4);
     if (result > 0.0) {
         return result;
@@ -473,7 +473,7 @@ f64 func_860091F4(Fragment47MotionPrefix *arg0, f64 arg1, Fragment47CurvePrefix 
     return 0.0;
 }
 
-extern f64 func_86008D2C(Fragment47MotionPrefix *, s32, f64 *, Fragment47Point *, f64, void *);
+extern f64 func_86008D2C(Fragment47MotionPrefix *, s32, f64 *, Fragment47SteeringVector *, f64, void *);
 void func_86009260(void *arg0, f64 arg1, void *arg2, s32 arg3, void *arg4) {
     s32 i;
 
@@ -484,13 +484,13 @@ void func_86009260(void *arg0, f64 arg1, void *arg2, s32 arg3, void *arg4) {
     }
 }
 
-extern s32 func_86008E64(Fragment47MotionPrefix *, s32, f64 *, Fragment47Point *);
+extern s32 func_86008E64(Fragment47MotionPrefix *, s32, f64 *, Fragment47SteeringVector *);
 void func_86009318(void *arg0, void *arg1, s32 arg2) {
     s32 i;
 
     for (i = 0; i < arg2; i++) {
         if (func_87C00664((u8 *)arg1 + i * 0x40) > 0.0) {
-            func_86008E64(arg0, 1, arg0, (Fragment47Point *)((u8 *)arg1 + i * 0x40));
+            func_86008E64(arg0, 1, arg0, (Fragment47SteeringVector *)((u8 *)arg1 + i * 0x40));
         }
     }
 }
@@ -498,10 +498,10 @@ void func_86009318(void *arg0, void *arg1, s32 arg2) {
 s32 func_860093AC(Fragment47MotionPrefix *object, Fragment47CurvePrefix *config, f64 threshold) {
     f64 length;
     f64 difference[3];
-    Fragment47Point point;
+    Fragment47SteeringVector point;
     f64 adjustment[3];
     f64 radius;
-    Fragment47Point origin;
+    Fragment47SteeringVector origin;
     f64 dx;
     f64 penetration;
     f64 dz;
@@ -538,7 +538,7 @@ void* func_860095DC(void* arg0, f64* arg1, f64* arg2, f64* arg3) {
                         (arg2[2] + (arg3[0] - arg3[1]) * arg1[0] * arg1[1]) / arg3[2]);
 }
 
-extern Fragment47Point D_8600D3D0;
+extern Fragment47SteeringVector D_8600D3D0;
 extern void *func_87C004C4(void *, void *, void *);
 extern void func_87C00628(s32 arg0, s32 arg1, s32 arg2);
 extern void * func_87C00C80(void *arg0, void *arg1);
@@ -547,7 +547,7 @@ void func_86009674(Fragment47MotionPrefix *object, void *vector, f64 step) {
     f64 local_torque[3];
     f64 derivative[3];
     f64 local_omega[3];
-    Fragment47Point local_delta;
+    Fragment47SteeringVector local_delta;
     f64 world_delta[3];
 
     func_86007EB4(object);
@@ -725,7 +725,7 @@ s32 func_86009EF8(void *arg0, f64 arg1) {
     return (arg1 < *(f64 *)((u8 *)arg0 + 0x18)) ^ *(s32 *)((u8 *)arg0 + 0x48);
 }
 
-s32 func_86009F28(void *arg0, Fragment47Point *arg1, Fragment47Point *arg2) {
+s32 func_86009F28(void *arg0, Fragment47SteeringVector *arg1, Fragment47SteeringVector *arg2) {
     if (func_86009C08(arg0, arg1) != 0) {
         *arg2 = *arg1;
         arg2->y = func_86009C98(arg0, arg1->x, arg1->z);
@@ -751,11 +751,11 @@ s32 func_86009FB8(void *arg0, void *arg1, void *arg2) {
     return 0;
 }
 
-extern Fragment47Point D_8600D970;
+extern Fragment47SteeringVector D_8600D970;
 extern void func_87C010AC(void *, void *, void *);
 s32 func_8600A04C(void *arg0, void *arg1, void *arg2) {
-    Fragment47Point sp30;
-    Fragment47Point sp18;
+    Fragment47SteeringVector sp30;
+    Fragment47SteeringVector sp18;
 
     if (func_86009FB8(arg0, arg1, &sp30) != 0) {
         sp18 = D_8600D970;

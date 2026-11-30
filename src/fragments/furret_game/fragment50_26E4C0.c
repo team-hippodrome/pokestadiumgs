@@ -2,7 +2,7 @@
 #include "fragment50.h"
 
 
-extern GeometryVec3 *func_80035A10(GeometryVec3 *);
+extern Vec3f *func_80035A10(Vec3f *);
 
 s32 Geometry_IsPointInTriangleXZ(f32 point_x, f32 point_z, f32 first_x, f32 first_z, f32 second_x, f32 second_z, f32 third_x, f32 third_z) {
     f32 ax, az, bx, bz, cx, cz;
@@ -25,7 +25,7 @@ s32 Geometry_IsPointInTriangleXZ(f32 point_x, f32 point_z, f32 first_x, f32 firs
     return result;
 }
 
-void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *distance, f32 *parameter, GeometryVec3 *closest) {
+void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *distance, f32 *parameter, Vec3f *closest) {
     f32 px;
     f32 py;
     f32 pz;
@@ -63,7 +63,7 @@ void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *dista
     }
 }
 
-s32 Geometry_TestSphereContact(f32 *first, f32 radius, f32 *second, GeometryVec3 *normal, f32 *depth) {
+s32 Geometry_TestSphereContact(f32 *first, f32 radius, f32 *second, Vec3f *normal, f32 *depth) {
     s32 result;
     f32 distance;
     result = 0;
@@ -94,7 +94,7 @@ f32 Geometry_ComputePlaneParameter(f32 *plane, f32 *point, f32 *direction) {
                          (plane[1] * point[1] + point[0] * plane[0]))) / denominator;
 }
 
-s32 Geometry_TestSegmentContact(f32 *point, f32 radius, f32 *start, f32 *end, GeometryVec3 *normal, f32 *depth) {
+s32 Geometry_TestSegmentContact(f32 *point, f32 radius, f32 *start, f32 *end, Vec3f *normal, f32 *depth) {
     f32 distance;
     f32 parameter;
     s32 result;

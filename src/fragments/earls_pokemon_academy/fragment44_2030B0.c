@@ -9,9 +9,9 @@ extern u8 D_80094F50[];
 
 
 // arg4 is a packed RGBA color word (red in the high byte); func_8AF15AD8 passes
-// constants such as 0xFF000040, and the body reads the bytes through a Color alias.
+// constants such as 0xFF000040, and the body reads the bytes through a Color_RGBA8 alias.
 void func_8AF14E40(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u32 arg4) {
-    Color *color = (Color *)&arg4; // FAKE: the alias makes the draw-list cursor spill at four packet sites instead of two; diff score 1466 without it.
+    Color_RGBA8 *color = (Color_RGBA8 *)&arg4; // FAKE: the alias makes the draw-list cursor spill at four packet sites instead of two; diff score 1466 without it.
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, color->r, color->g, color->b, color->a);
     gDPLoadTextureBlock(D_800D0510++, D_8AF27140, G_IM_FMT_IA, G_IM_SIZ_16b, 4, 2, 0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);

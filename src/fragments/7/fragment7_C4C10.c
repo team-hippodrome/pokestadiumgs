@@ -19,7 +19,7 @@ void func_8300A9E0(void *arg0) {
 }
 
 typedef struct { u32 words[17]; } Fragment7RuleRecord;
-extern Fragment7ProfileTintResult func_8003F5AC(u8 *);
+extern ColorAdjustment func_8003F5AC(u8 *);
 
 typedef struct { Fragment7BankHeader header; Fragment7RuleRecord records[8]; } Fragment7RuleBank;
 extern u8 *func_8006218C(s32, s32, s32, s32);

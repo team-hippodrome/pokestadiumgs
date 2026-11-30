@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     u8 unk_00[0x74];
     s8 sides[4];
@@ -25,10 +24,6 @@ typedef struct {
     s16 defaults[22][2];
     Func826002BCDescriptor descs[2];
 } Func826002BCContext;
-
-typedef struct {
-    u8 r, g, b;
-} Fragment20Color;
 
 typedef struct { u8 pad_00[4]; void *unk_04; } Func82615340StateX;
 
@@ -154,17 +149,7 @@ typedef struct Hdr_82602FE8 {
 
 typedef struct PokeIconList44300 PokeIconList44300;
 
-typedef struct {
-    s16 width;
-    s16 height;
-} RecordSelectionTextDimensions;
-
-typedef char RecordSelectionTextDimensionsSize[sizeof(RecordSelectionTextDimensions) == 4 ? 1 : -1];
-
-typedef struct {
-    f32 x;
-    f32 y;
-} RecordTrailPoint;
+typedef char RecordSelectionTextDimensionsSize[sizeof(RecordSelectionTextSize) == 4 ? 1 : -1];
 
 typedef struct {
     s16 index;
@@ -172,12 +157,11 @@ typedef struct {
     s16 count;
     s16 unk_06;
     f32 step;
-    RecordTrailPoint velocity;
-    RecordTrailPoint points[256];
+    Vec2f velocity;
+    Vec2f points[256];
 } RecordTrail;
 
 typedef char RecordTrailSize[sizeof(RecordTrail) == 2068 ? 1 : -1];
-
 
 typedef struct Func82604D40Pair {
     s16 unk_00;
@@ -190,7 +174,6 @@ typedef struct unk_func_8260F108 {
     u32 phase, speed;
     Func82604D40Pair position, origin, target;
 } unk_func_8260F108;
-
 
 typedef struct unk_func_82604C98 {
     s16 unk_00;
@@ -214,20 +197,15 @@ typedef struct Func82604D40Desc {
     /* 0x30 */ s16 unk_30[2];
 } Func82604D40Desc;
 
-typedef struct unk_func_82605110_pair {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-} unk_func_82605110_pair;
-
 typedef struct unk_func_82605110 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
     /* 0x04 */ u16 unk_04;
     /* 0x06 */ u8 unk_06[0xA];
-    /* 0x10 */ unk_func_82605110_pair unk_10;
+    /* 0x10 */ Func82604D40Pair unk_10;
     /* 0x14 */ s16 unk_14;
     /* 0x16 */ s16 unk_16;
-    /* 0x18 */ unk_func_82605110_pair unk_18;
+    /* 0x18 */ Func82604D40Pair unk_18;
     /* 0x1C */ u8 unk_1C[8];
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ s16 unk_26;
@@ -237,17 +215,15 @@ typedef struct unk_func_82605110 {
     /* 0x3C */ s16 unk_3C[2];
 } unk_func_82605110;
 
-typedef struct { s16 unk_00; s16 unk_02; } unk_pair_826057A8;
-
 typedef struct {
     s16 unk_00;
     s16 unk_02;
     u16 unk_04;
     u8 unk_06[0xA];
-    unk_pair_826057A8 unk_10;
+    Func82604D40Pair unk_10;
     s16 unk_14;
     s16 unk_16;
-    unk_pair_826057A8 unk_18;
+    Func82604D40Pair unk_18;
     u8 unk_1C[8];
     s16 unk_24;
     s16 unk_26;
@@ -275,8 +251,6 @@ typedef struct {
     s16 unk_38[0x10];
 } unk_res_826057A8;
 
-typedef struct { u8 b[4]; } B4;                        /* 4-byte copy source/destination */
-
 typedef struct { u8 pad[0x1C]; u8 q[4][0x16]; } QT;    /* state + 0x1C, 4 x 0x16 */
 
 typedef struct { u8 pad[0xB0]; u8 r[4][0x428]; } RT;   /* root + 0xB0, 4 x 0x428 */
@@ -290,11 +264,6 @@ typedef struct { u8 pad[0x74]; s8 f[4]; } ST;          /* state + 0x74, 4 x s8 *
 typedef struct { s8 f[4]; } ZT;                        /* state + 0, 4 x s8 */
 
 typedef struct { u8 pad[0x8D0]; u8 m[4][12]; } MT;     /* state + 0x8D0, 4 x 12 */
-
-typedef struct {
-  s16 unk_00;
-  s16 unk_02;
-} Pair16_5FE4;
 
 typedef struct {
   s16 unk_00;
@@ -340,64 +309,25 @@ typedef struct Self_82606B28 {
     s16 unk_8;
 } Self_82606B28;
 
-typedef struct unk_func_82606E90 {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-} unk_func_82606E90;
-
-typedef struct { s16 a; s16 b; } Pair16_7734;
-
-typedef struct unk_func_82607790_pair {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-} unk_func_82607790_pair;
-
 typedef struct unk_func_82607790 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02[2];
     /* 0x06 */ s16 unk_06;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A[5];
-    /* 0x14 */ unk_func_82607790_pair unk_14;
+    /* 0x14 */ Func82604D40Pair unk_14;
     /* 0x18 */ s16 unk_18[2];
-    /* 0x1C */ unk_func_82607790_pair unk_1C;
-    /* 0x20 */ unk_func_82607790_pair unk_20;
+    /* 0x1C */ Func82604D40Pair unk_1C;
+    /* 0x20 */ Func82604D40Pair unk_20;
     /* 0x24 */ s16 unk_24[7];
     /* 0x32 */ s16 unk_32;
 } unk_func_82607790;
-
-typedef struct { u8 r; u8 g; u8 b; } Color82608270;
-
-typedef struct unk_func_826082C0_rgb {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-} unk_func_826082C0_rgb;
 
 typedef struct unk_func_8260850C {
     /* 0x00 */ u8 unk_00[0x24];
     /* 0x24 */ s16 unk_24;
     /* 0x26 */ s16 unk_26;
 } unk_func_8260850C;
-
-typedef struct Color {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} Color;
-
-typedef struct unk_func_82609584_rgb {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-} unk_func_82609584_rgb;
-
-typedef struct GfxColor { u8 r, g, b, a; } GfxColor;
 
 typedef struct unk_func_8260DB98 {
     /* 0x00 */ u8 unk_00[0x04];
@@ -408,15 +338,6 @@ typedef struct unk_func_8260DB98 {
     /* 0x14 */ s16 unk_14;
 } unk_func_8260DB98;
 
-typedef struct unk_func_8260DD84_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-} unk_func_8260DD84_entry; // size = 0xC
-
 typedef struct unk_func_8260DD84 {
     /* 0x00 */ u8 unk_00[0x16];
     /* 0x16 */ s16 unk_16;
@@ -424,7 +345,7 @@ typedef struct unk_func_8260DD84 {
     /* 0x1A */ s16 unk_1A;
     /* 0x1C */ s16 unk_1C;
     /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ unk_func_8260DD84_entry unk_20[40];
+    /* 0x20 */ Entry5FE4 unk_20[40];
 } unk_func_8260DD84;
 
 typedef struct {
@@ -481,7 +402,6 @@ typedef struct Root826 {
     /* 0x16 */ u8 pad16[0xB0 - 0x16];
     /* 0xB0 */ Rec826 unkB0[4];
 } Root826;
-
 
 /* Function prototypes */
 void func_82600020(u8 *arg0);
@@ -544,14 +464,14 @@ void func_8260675C(u8 *arg0);
 void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3);
 void func_82606B28(Self_82606B28 *arg0);
 void func_82606CE8(u8 *arg0);
-unk_func_82606E90* func_82606E90(unk_func_82606E90* arg0);
+Entry5FE4* func_82606E90(Entry5FE4* arg0);
 void func_82606EC8(u8 *arg0);
 void func_82607790(unk_func_82607790 *arg0);
 void func_826078B4(void *arg0);
 void func_82607AA0(s16 *arg0);
 void func_82607B74(void *arg0);
 void func_82608054(u8 *arg0, u8 *arg1, s32 arg2);
-void func_82608270(Color82608270 *arg0, Color82608270 *arg1, s32 arg2);
+void func_82608270(Color_RGB8 *arg0, Color_RGB8 *arg1, s32 arg2);
 void func_82609584(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_82609730(void *arg0, s32 arg1);
 void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);

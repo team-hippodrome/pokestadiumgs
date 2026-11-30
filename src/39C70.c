@@ -2,7 +2,7 @@
 #include "39C70.h"
 
 
-void func_80039070(s32 arg0) { *(s32 *)((u8 *)&D_80124F68 + 0x10A0) = 0; *((u8 *)&D_80124F68 + 0x1080) = 0; MtxF_Identity((f32 *)&D_80124F68); if (arg0 == 0) { *(s32 *)((u8 *)&D_80124F68 + 0x1000) = (s32)Gfx_AllocDisplayList(0x40); } else { *(s32 *)((u8 *)&D_80124F68 + 0x1000) = arg0; } MtxF_ToFixed((void *)*(s32 *)((u8 *)&D_80124F68 + 0x1000), (S1_MtxF *)&D_80124F68); }
+void func_80039070(s32 arg0) { *(s32 *)((u8 *)&D_80124F68 + 0x10A0) = 0; *((u8 *)&D_80124F68 + 0x1080) = 0; MtxF_Identity((f32 *)&D_80124F68); if (arg0 == 0) { *(s32 *)((u8 *)&D_80124F68 + 0x1000) = (s32)Gfx_AllocDisplayList(0x40); } else { *(s32 *)((u8 *)&D_80124F68 + 0x1000) = arg0; } MtxF_ToFixed((void *)*(s32 *)((u8 *)&D_80124F68 + 0x1000), (MtxF *)&D_80124F68); }
 
 void GeoRender_CommitMatrix(Mtx *fixed) {
     ((SceneTransformPool *)&D_80124F68)->flags[((SceneTransformPool *)&D_80124F68)->top] = 0;
@@ -14,7 +14,7 @@ void GeoRender_CommitMatrix(Mtx *fixed) {
     MtxF_ToFixed(((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top], &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top]);
 }
 
-Mtx *GeoRender_SetMatrix(S1_MtxF *matrix, Mtx *fixed) {
+Mtx *GeoRender_SetMatrix(MtxF *matrix, Mtx *fixed) {
     MtxF_Copy((u32 *)(&((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top]), (u32 *)matrix);
     ((SceneTransformPool *)&D_80124F68)->flags[((SceneTransformPool *)&D_80124F68)->top] = 0;
     if (fixed == NULL) {
@@ -26,7 +26,7 @@ Mtx *GeoRender_SetMatrix(S1_MtxF *matrix, Mtx *fixed) {
     return ((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top];
 }
 
-void GeoRender_PushMultipliedMatrix(S1_MtxF *matrix, Mtx *fixed) {
+void GeoRender_PushMultipliedMatrix(MtxF *matrix, Mtx *fixed) {
     ((SceneTransformPool *)&D_80124F68)->top++;
     MtxF_Multiply(&((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top], matrix, &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top - 1]);
     ((SceneTransformPool *)&D_80124F68)->flags[((SceneTransformPool *)&D_80124F68)->top] = 0;
@@ -320,7 +320,7 @@ void Geo_NodeReference(void *arg0) {
 }
 
 void func_8003A4CC(S1_GraphNode *arg0) {
-    UNUSED S1_MtxF pad_mtx;
+    UNUSED MtxF pad_mtx;
     S1_unk_D_86002F34_00C *arg = (S1_unk_D_86002F34_00C *)arg0;
     S1_unk_D_86002F34_00C_040 *temp_s2 = &arg->unk_40;
     S1_unk_D_86002F34_00C_060 *temp_s1 = &arg->unk_60;
@@ -329,8 +329,8 @@ void func_8003A4CC(S1_GraphNode *arg0) {
 
     temp_s0->vp = Gfx_AllocDisplayList(sizeof(Vp) * 1);
     temp_s2->mtx = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
-    sp48->mtx = Gfx_AllocDisplayList(sizeof(S1_MtxF) * 1);
-    temp_s1->p_mtxf = Gfx_AllocDisplayList(sizeof(S1_MtxF) * 1);
+    sp48->mtx = Gfx_AllocDisplayList(sizeof(MtxF) * 1);
+    temp_s1->p_mtxf = Gfx_AllocDisplayList(sizeof(MtxF) * 1);
     temp_s1->lookat = Gfx_AllocDisplayList(sizeof(LookAt) * 1);
 
     temp_s0->vp->vp.vtrans[0] = (temp_s0->x * 4) + (temp_s0->width * 2);
@@ -532,9 +532,9 @@ extern void func_8003A370(s32);
 
 void func_8003B350(u8 *arg0) {
     s32 pad[2];
-    S1_MtxF *matrix;
-    Vec3f35784 position;
-    Vec3s35AA0 rotation;
+    MtxF *matrix;
+    Vec3f position;
+    Vec3s rotation;
     s32 index;
 
     matrix = &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top];
@@ -562,7 +562,7 @@ void func_8003B350(u8 *arg0) {
 
 void Geo_NodeCullDistance(S1_GraphNode *root) {
     S1_unk_D_86002F34_alt3 *range = (S1_unk_D_86002F34_alt3 *)root;
-    S1_MtxF *view = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf;
+    MtxF *view = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf;
     f32 x = ((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top].mf[3][0];
     f32 y = ((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top].mf[3][1];
     f32 z = ((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top].mf[3][2];
@@ -592,8 +592,8 @@ void func_8003B5AC(u8 *arg0) {
         f32 matrix[4][4];
     } scratch;
 
-    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f35784 *)(arg0 + 0x18), (Vec3s35AA0 *)(arg0 + 0x24));
-    GeoRender_PushMultipliedMatrix((S1_MtxF *)scratch.matrix, NULL);
+    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f *)(arg0 + 0x18), (Vec3s *)(arg0 + 0x24));
+    GeoRender_PushMultipliedMatrix((MtxF *)scratch.matrix, NULL);
     Geo_ProcessNodeChildren(arg0);
     *(s32 *)((u8 *)&D_80124F68 + 0x10A0) -= 1;
 }
@@ -622,7 +622,7 @@ void Geo_NodeAnimatedPart(s32 root) {
     S1_Vec3s rotation;
     S1_Vec3f position;
     S1_Vec3f scaling;
-    S1_MtxF matrix;
+    MtxF matrix;
     S1_unk_D_86002F34_alt6 *node = (S1_unk_D_86002F34_alt6 *)root;
     s32 pushed;
     s32 reuse;
@@ -633,7 +633,7 @@ void Geo_NodeAnimatedPart(s32 root) {
     }
     rotation = node->unk_1E;
     scaling = node->unk_24;
-    Vec3f_FromVec3s((Vec3f358AC *)&position, (Vec3s358AC *)&node->unk_18);
+    Vec3f_FromVec3s((Vec3f *)&position, (Vec3s *)&node->unk_18);
     func_8003E8C8(&position, &rotation, &scaling, node->unk_32 * 3);
     if (node->unk_31 & 2) {
         MtxF_BuildTransform(&matrix, &position, &rotation, &scaling, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top]);
@@ -682,13 +682,13 @@ void Geo_PrepareAnimatedPart(s32 root) {
     S1_Vec3s rotation;
     S1_Vec3f position;
     S1_Vec3f scaling;
-    S1_MtxF matrix;
+    MtxF matrix;
     S1_unk_D_86002F34_alt6 *node = (S1_unk_D_86002F34_alt6 *)root;
     s32 pushed;
     pushed = 0;
     rotation = node->unk_1E;
     scaling = node->unk_24;
-    Vec3f_FromVec3s((Vec3f358AC *)&position, (Vec3s358AC *)&node->unk_18);
+    Vec3f_FromVec3s((Vec3f *)&position, (Vec3s *)&node->unk_18);
     func_8003E8C8(&position, &rotation, &scaling, node->unk_32 * 3);
     if (node->unk_31 & 2) {
         MtxF_BuildTransform(&matrix, &position, &rotation, &scaling, &((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top]);
@@ -728,7 +728,7 @@ void func_8003BC48(void *arg0) {
 }
 
 void Geo_NodeModelPart(void *root) {
-    S1_MtxF matrix;
+    MtxF matrix;
     S1_Color_RGBA8_u32 reset_color;
     S1_unk_D_86002F58_004_000 *node = (S1_unk_D_86002F58_004_000 *)root;
     if (node->animType == *(s16 *)((u8 *)D_80094910 + 0x18) || node->animType == 10) {
@@ -740,10 +740,10 @@ void Geo_NodeModelPart(void *root) {
         } else if (node->unk_000.unk_02 & 8) {
             func_80036714(&matrix, (s32)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, (s32)&((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top], (s32)&node->unk_024, 1.0f);
         } else if (node->unk_000.unk_02 & 0x80) {
-            MtxF_SetRotationAndTransformTranslation(matrix.mf, (Vec3f35784 *)&node->unk_024, (Vec3s35AA0 *)&node->unk_01E);
+            MtxF_SetRotationAndTransformTranslation(matrix.mf, (Vec3f *)&node->unk_024, (Vec3s *)&node->unk_01E);
             MtxF_Multiply(&matrix, &matrix, &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top]);
         } else {
-            MtxF_SetRotationTranslationF(matrix.mf, (Vec3f35784 *)&node->unk_024, (Vec3s35AA0 *)&node->unk_01E);
+            MtxF_SetRotationTranslationF(matrix.mf, (Vec3f *)&node->unk_024, (Vec3s *)&node->unk_01E);
             MtxF_Multiply(&matrix, &matrix, &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top]);
         }
         MtxF_ScaleRows(&((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top + 1], &matrix, &node->unk_030);
@@ -772,7 +772,7 @@ void Geo_NodeModelPart(void *root) {
 void func_8003BEF0(void *arg0) { s32 *counter = &D_80126008; GeoRender_PushMultipliedMatrix((u8 *)arg0 + 0x1C, 0); if (*(s32 *)((u8 *)arg0 + 0x18) != 0 || *(s32 *)((u8 *)arg0 + 0x10) != 0) { GeoRender_SubmitMaterial(*((u8 *)arg0 + 3), ((s32 *)&D_80124F68)[*(s32 *)((u8 *)&D_80124F68 + 0x10A0) + 0x400]); if (*(void **)((u8 *)arg0 + 0x10) != 0) ((void (*)(s32, void *))(*(void **)((u8 *)arg0 + 0x10)))(5, arg0); func_8003DA20(*(s32 *)((u8 *)arg0 + 0x18), (*((u8 *)arg0 + 2) & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
 
 void func_8003BF9C(void *arg0) {
-    S1_MtxF sp30;
+    MtxF sp30;
     u8 (*pool)[0x40] = (u8 (*)[0x40])(void *)&D_80124F68;
     func_80036714(&sp30, (s32)((u8 *)D_80094908 + 0x64), (s32)pool[*(s32 *)((u8 *)&D_80124F68 + 0x10A0)], (s32)((u8 *)arg0 + 0x1C), *(f32 *)((u8 *)arg0 + 0x28));
     (*(s32 *)((u8 *)&D_80124F68 + 0x10A0))++;
@@ -799,7 +799,7 @@ void Geo_NodeDisplayList(void *arg0) {
 }
 
 void Geo_NodeShadowTexture(void *root) {
-    CandidateColor color;
+    Color_RGBA8_u32 color;
     S1_unk_D_86002F34_alt10 *node = (S1_unk_D_86002F34_alt10 *)root;
     s32 texture;
     s32 material;
@@ -829,7 +829,7 @@ void Geo_NodeShadowTexture(void *root) {
 }
 
 void func_8003C2D8(s32 id) {
-    S1_MtxF *matrix;
+    MtxF *matrix;
     SceneAnchorPosition *anchor;
     if (((SceneDisplayObjectAnchors *)D_8009491C) != NULL) {
         if (((SceneDisplayObjectAnchors *)D_8009491C)->anchorCount < 12) {
@@ -853,12 +853,12 @@ void Geo_NodeAnchor(void *arg0) {
  void Geo_NodeGroup(void *arg0) { Geo_ProcessNodeChildren(arg0); }
 
 void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
-    Vec3f35784 position;
-    Vec3f35784 up;
+    Vec3f position;
+    Vec3f up;
     S1_Vec3f scale;
     f32 height_scale;
-    S1_MtxF basis;
-    S1_MtxF *current;
+    MtxF basis;
+    MtxF *current;
     Gfx *commands;
 
     current = &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top];

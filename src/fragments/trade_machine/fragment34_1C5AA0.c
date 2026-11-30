@@ -352,7 +352,7 @@ void func_88509290(void) {
 
 void func_885093F0(void) { s32 i = 0; u8 *ptr = D_88523050; do { i += 1; ptr += 0x50; *(s32 *)(ptr - 0x50) = 0; } while (i != 2); }
 
-// Same layout as unk_D_88523050 (declared further down in this file): one ball
+// Same layout as unk_func_88509418 (declared further down in this file): one ball
 // record = state word, seven s16 fields, ten 6-byte trail ghosts. Declaring an
 // equivalent type here keeps this function self-contained ahead of that typedef.
 
@@ -439,9 +439,9 @@ void func_885095EC(unk_func_88509418 *ball) {
 }
 
 
-void TradeCable_SpawnBallTrailGhost(unk_D_88523050 *arg0) {
+void TradeCable_SpawnBallTrailGhost(unk_func_88509418 *arg0) {
     s32 i;
-    unk_D_88523050_012 *var_v0 = NULL;
+    unk_func_88509418_012 *var_v0 = NULL;
 
     for (i = 0; i < 10; i++) {
         if (arg0->unk_12[i].unk_04 == 0) {
@@ -464,9 +464,9 @@ void TradeCable_SpawnBallTrailGhost(unk_D_88523050 *arg0) {
 // ghost count unk_10. Same body as Pokemon Stadium 1 TradeCable_UpdateBallTrailGhosts
 // (src/fragments/trade_machine/trade_machine_2942C0.c there).
 void func_8850974C(u8 *arg0) {
-    unk_D_88523050 *ball = (unk_D_88523050 *)arg0;
+    unk_func_88509418 *ball = (unk_func_88509418 *)arg0;
     s32 i;
-    unk_D_88523050_012 *ptr;
+    unk_func_88509418_012 *ptr;
 
     for (i = 0, ptr = &ball->unk_12[0]; i < 10; i++, ptr++) {
         if (ptr->unk_04 != 0) {
@@ -500,7 +500,7 @@ void func_88509870(u8 *arg0) {
         temp_v0_2 = *(s16 *)(arg0 + 8);
         if (temp_v0_2 == 0) {
             if (*(s16 *)(arg0 + 0x10) < 0xA) {
-                TradeCable_SpawnBallTrailGhost((unk_D_88523050 *)arg0);
+                TradeCable_SpawnBallTrailGhost((unk_func_88509418 *)arg0);
                 *(s16 *)(arg0 + 8) = 2;
             }
         }
@@ -549,11 +549,11 @@ void func_88509A38(void) {
     s32 j;
     s32 k;
     s16 dx;
-    unk_D_88523050 *ball;
+    unk_func_88509418 *ball;
 
     k = 60;
     func_80006F70(&D_800D0510, 0xF0, 0x50, 0xA2, 0x50);
-    ball = (unk_D_88523050 *)D_88523050;
+    ball = (unk_func_88509418 *)D_88523050;
     for (i = 0; i < 2; i++, ball++) {
         if (ball->unk_00 == 0) {
             continue;

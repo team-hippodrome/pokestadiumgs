@@ -1,13 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
 typedef struct S1_DoubleTextureTrail S1_DoubleTextureTrail;
 typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
 typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
 typedef struct S1_unk_D_843C2C00_0B0 S1_unk_D_843C2C00_0B0;
-typedef struct S1_Vec3f S1_Vec3f;
+typedef Vec3f S1_Vec3f;
 struct S1_unk_D_843C2C00_064 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -27,13 +26,8 @@ struct S1_unk_D_843C2C00_024 {
     /* 0x1C */ s32 unk_1C;
 };
 struct S1_unk_D_84389CE0 {
-    /* 0x00 */ S1_Color_RGBA8 unk_00;
+    /* 0x00 */ Color_RGBA8 unk_00;
     /* 0x04 */ u8 unk_04;
-};
-struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
 };
 struct S1_unk_D_843C2C00_0B0 {
     /* 0x00 */ s32 unk_00;
@@ -63,7 +57,7 @@ struct S1_DoubleTextureTrail {
     /* 0x070 */ S1_unk_D_843C2C00_064 unk_070;
     /* 0x07C */ S1_unk_D_84389CE0 unk_07C;
     /* 0x081 */ S1_unk_D_84389CE0 unk_081;
-    /* 0x086 */ S1_Color_RGBA8 unk_086;
+    /* 0x086 */ Color_RGBA8 unk_086;
     /* 0x08C */ f32 unk_08C;
     /* 0x090 */ f32 unk_090;
     /* 0x094 */ s16 unk_094;
@@ -75,14 +69,14 @@ struct S1_DoubleTextureTrail {
 //@src/fragments/79/fragment79_3C60B0.c
 extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
-extern u8 *func_84109B88(AnchorTrailVec3f, u8);
-extern void func_84109BA4(u8 *, AnchorTrailVec3f);
+extern u8 *func_84109B88(Vec3f, u8);
+extern void func_84109BA4(u8 *, Vec3f);
 
 void OwnerAnchoredFourStream_Init(void) {
     s32 i;
     s32 j;
     AnchorTrailStream* var_v0 = (AnchorTrailStream *)D_84187BD0;
-    AnchorTrailSample* var_a0;
+    TrailSample* var_a0;
 
     for (i = 0; i < 4; i++, var_v0++) {
         var_v0->active = 0;
@@ -110,9 +104,9 @@ void OwnerAnchoredFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
     s32 i;
     s32 j;
     AnchorTrailStream* var_v1;
-    AnchorTrailSample* var_s0;
-    AnchorTrailVec3f sp64;
-    AnchorTrailVec3f sp58;
+    TrailSample* var_s0;
+    Vec3f sp64;
+    Vec3f sp58;
 
     sp64.x = arg0;
     sp64.y = arg1;
@@ -171,7 +165,7 @@ void OwnerAnchoredFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
 void OwnerAnchoredFourStream_UpdateNodeChain(u8 *data) {
     AnchorTrailStream *arg0 = (AnchorTrailStream *)data;
     s32 i;
-    AnchorTrailSample* var_s0 = &arg0->samples[0];
+    TrailSample* var_s0 = &arg0->samples[0];
 
     for (i = 0; i < 15; i++, var_s0++) {
         if (i == 0) {
@@ -246,10 +240,10 @@ Gfx *func_84165CC0(Gfx *arg0) {
     s32 i;
     s32 j;
     s32 k;
-    AnchorTrailSample *temp_s0;
+    TrailSample *temp_s0;
     AnchorTrailStream *var_s5;
     Vtx *var_s0;
-    AnchorTrailVec3f sp154;
+    Vec3f sp154;
     UNUSED s32 pad[15]; // FAKE: unused stack space (also in Stadium 1); sets the frame layout.
     Mtx *temp_v0;
     Mtx sp100;

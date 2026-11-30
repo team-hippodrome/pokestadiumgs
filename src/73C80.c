@@ -74,6 +74,6 @@ void func_80073394(u8 *arg0, u8 *arg1, u8 arg2, u8 arg3) {
 
     src = (u8 *)((u32)arg1 + (arg3 * 0x1DC));
     dst = (u8 *)((u32)arg0 + (arg2 * 0x4E0));
-    *(Copy73394 *)(dst + 0x49C) = *(Copy73394 *)(src + 0x190);
+    *(RosterCopy730BC *)(dst + 0x49C) = *(RosterCopy730BC *)(src + 0x190);
     dst[0x49A] = 0xFF;
 }

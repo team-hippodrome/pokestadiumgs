@@ -1166,7 +1166,7 @@ extern void func_8600AB6C(s32, s32, void *);
 extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
 extern void func_86000CCC(u8 *);
-extern Vec3 D_8600D2C0;
+extern Vec3f D_8600D2C0;
 extern f64 D_8600DF20;
 extern s32 D_8600E03C;
 extern void func_8600B474(s32, s32);
@@ -1183,7 +1183,7 @@ void func_86006F20(u8 *arg0) {
     Gfx *g;
     f32 alpha;
     s32 delta;
-    Vec3 vec;
+    Vec3f vec;
     f32 pos[4];
 
 

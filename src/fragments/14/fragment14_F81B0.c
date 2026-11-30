@@ -312,7 +312,7 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 resource;
     void *model;
     s32 i;
-    Fragment14Position position;
+    B220J4Bytes position;
     s8 value;
 
     _bzero(arg0, 0x1A170);
@@ -336,9 +336,9 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     }
     ((State *)arg0)->unk1A13C = 0;
     ((State *)arg0)->mode = 0;
-    position = *(Fragment14Position *)func_81609530(7);
-    *(Fragment14Position *)((u8 *)arg0 + 0x1A15C) = position;
-    *(Fragment14Position *)((u8 *)arg0 + 0x1A154) = *(Fragment14Position *)&position;
+    position = *(B220J4Bytes *)func_81609530(7);
+    *(B220J4Bytes *)((u8 *)arg0 + 0x1A15C) = position;
+    *(B220J4Bytes *)((u8 *)arg0 + 0x1A154) = *(B220J4Bytes *)&position;
     ((State *)arg0)->active = -1;
     ((State *)arg0)->requested = -1;
     ((State *)arg0)->unk1A150 = arg3;
@@ -914,7 +914,7 @@ void Fragment14_EnterSelectionState(void *arg0, s32 arg1) {
     ((Fragment14SetupState *)arg0)->pending = 0;
     ((Fragment14SetupState *)arg0)->requested = arg1;
     ((Fragment14SetupState *)arg0)->active = arg1;
-    *(Fragment14Position *)((u8 *)arg0 + 0x1A15C) = *(Fragment14Position *)((u8 *)arg0 + 0x1A154);
+    *(B220J4Bytes *)((u8 *)arg0 + 0x1A15C) = *(B220J4Bytes *)((u8 *)arg0 + 0x1A154);
     switch (((Fragment14SetupState *)arg0)->active) {
     case 0: func_81300E34(arg0); break;
     case 1: Fragment14_InitSelectionAdvance(arg0); break;

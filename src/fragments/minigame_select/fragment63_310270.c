@@ -762,9 +762,9 @@ void func_87E0E3EC(u8 *arg0) {
                 node = func_87E12070(arg0 + 0x3D8, (s32)func_87E0E32C, i);
                 if (node != NULL) {
                     *(u8 **)(node + 0x20) = arg0;
-                    *(Vec3t *)(node + 0x48) = *(Vec3t *)(entry + 0x48);
+                    *(Vec3f *)(node + 0x48) = *(Vec3f *)(entry + 0x48);
                     *(f32 *)(node + 0x48) += 160.0f;
-                    *(Vec3t *)(node + 0x54) = *(Vec3t *)(entry + 0x54);
+                    *(Vec3f *)(node + 0x54) = *(Vec3f *)(entry + 0x54);
                     *(f32 *)(node + 0x54) = *(f32 *)(node + 0x54);
                     *(f32 *)(node + 0x58) = *(f32 *)(node + 0x58);
                     *(f32 *)(node + 0x5C) = *(f32 *)(node + 0x5C);

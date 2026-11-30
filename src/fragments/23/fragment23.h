@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     /* 0x00 */ s16 angle;
     /* 0x02 */ s16 unk_02;
@@ -13,11 +12,6 @@ typedef struct {
     /* 0x0A */ s16 dy;
     /* 0x0C */ u8 unk_0C[4];
 } Node_82A005D8; // size = 0x10
-
-typedef struct F23TextOrigin {
-    /* 0x00 */ s16 x;
-    /* 0x02 */ s16 y;
-} F23TextOrigin; // size = 0x4
 
 typedef struct Unk82A01990 {
     /* 0x00 */ s32 sel;
@@ -32,7 +26,6 @@ typedef struct Unk82A01990 {
     /* 0x2C */ u8 *sceneB;
     /* 0x30 */ u8 *sceneC;
 } Unk82A01990; // size = 0x34
-
 
 /* Function prototypes */
 s32 func_82A00178(s32 arg0, u8 *arg1);

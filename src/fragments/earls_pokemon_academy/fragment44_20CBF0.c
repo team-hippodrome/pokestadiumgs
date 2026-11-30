@@ -2,8 +2,8 @@
 #include "fragment44.h"
 
 
-extern Snapshot_8AF1E9D4 *D_8AF27960;
-extern Snapshot_8AF1E9D4 D_8AF388C0;
+extern Snapshot_8AF09B60 *D_8AF27960;
+extern Snapshot_8AF09B60 D_8AF388C0;
 void func_8AF1E980(void) {
     *D_8AF27960 = D_8AF388C0;
     D_8AF3779A = D_8AF388BA;
@@ -16,7 +16,7 @@ void func_8AF1E9D4(void) {
 
 void func_8AF1EA34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
-                    s32 arg11, s32 arg12, const Payload_8AF1EA34 *arg13) {
+                    s32 arg11, s32 arg12, const Payload_8AF09C34 *arg13) {
     *(s32 *)(arg0 + 0x18) = arg1;
     *(s32 *)(arg0 + 8) = arg2;
     *(s32 *)(arg0 + 0xC) = arg3;
@@ -30,12 +30,12 @@ void func_8AF1EA34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)arg0 = arg11;
     *(s32 *)(arg0 + 0x14) = -1;
     *(s32 *)(arg0 + 0x1C) = arg12;
-    *(Payload_8AF1EA34 *)(arg0 + 0x28) = *arg13;
+    *(Payload_8AF09C34 *)(arg0 + 0x28) = *arg13;
 }
 
-extern Hdr14_8AF1EAC8 D_8AF39190; extern s32 D_8AF27968; void func_8AF1EAC8(void) { _bzero(&D_8AF39190, 0xE); D_8AF27968 = 0; }
+extern Blob14_8AF1DCD4 D_8AF39190; extern s32 D_8AF27968; void func_8AF1EAC8(void) { _bzero(&D_8AF39190, 0xE); D_8AF27968 = 0; }
 
-extern Hdr14_8AF1EAC8 D_8AF391A0;
+extern Blob14_8AF1DCD4 D_8AF391A0;
 extern void *D_8AF263C0;
 extern s16 D_8AF2D302;
 extern u8 D_8AF2BDC4[];
@@ -85,7 +85,7 @@ void func_8AF1EAF4(void) {
     s32 pad0[4]; // FAKE: preserves the original frame size.
     s32 page;
     s32 height;
-    Payload_8AF1EA34 payload;
+    Payload_8AF09C34 payload;
     s32 visible;
     s16 *sel;
     s32 w1;
@@ -161,7 +161,7 @@ void func_8AF1EAF4(void) {
 }
 s16 func_8AF1EEA8(void) {
     s16 result;
-    Snapshot_8AF1E9D4 *snapshot;
+    Snapshot_8AF09B60 *snapshot;
     u8 *bytes; // FAKE: u8 * copy of snapshot; without it the frame shrinks and result moves.
     u8 *sub;
     u8 *cfg;
@@ -212,7 +212,7 @@ extern s32 func_8AC0672C(void *, s16);
 // list D_8AF39190 and strings D_8AF38DF0/D_8AF38E68.
 //@src/fragments/44/fragment44_20BDB0.c
 void func_8AF1F038(void) {
-    Snapshot_8AF1E9D4 *snapshot;
+    Snapshot_8AF09B60 *snapshot;
     u8 *bytes; // FAKE: a u8 * copy of snapshot; diff score 24 without it.
     u8 *sub;
     s32 x;

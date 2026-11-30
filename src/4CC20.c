@@ -3,7 +3,6 @@
 #include <stdarg.h>
 #include "4CC20.h"
 
-
 s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_800049B8(s32);
 void *func_80004B4C(s32, s32);
@@ -354,13 +353,6 @@ extern Gfx *D_800D0510;
 extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 s32 func_8004CB7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHeader *arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 result;
@@ -670,9 +662,6 @@ void PokeIcon_AdjustImageColors(u16* arg0, s32 a1, S1_arg1_func_80010CA8 arg2) {
     // clang-format on
 }
 
-typedef struct Result_8004B9E0 {
-    s32 value;
-} Result_8004B9E0;
 typedef union ResourceIconTint {
     S1_arg1_func_80010CA8 tint;
     Result_8004B9E0 result;

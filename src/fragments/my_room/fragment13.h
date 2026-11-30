@@ -3,19 +3,6 @@
 
 #include "global.h"
 
-
-struct S1_Vec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct S1_Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-};
-
 typedef struct { s32 a, b, c; } Unk12;
 
 typedef struct { s16 a, b, c, d, e, f; } Rec12;
@@ -34,15 +21,11 @@ struct Fragment13GroupItem {
     s16 value;
 };
 
-struct Fragment13MotionVector {
-    f32 x, y, z;
-};
-
 struct Fragment13GroupAnchor {
     f32 x, y, z;
     u8 opaque[16];
-    struct Fragment13MotionVector eye;
-    struct Fragment13MotionVector target;
+    Vec3f eye;
+    Vec3f target;
     struct Fragment13GroupItem *items;
     s16 defaultValue;
     u16 count;
@@ -58,8 +41,6 @@ struct Fragment13GroupedList {
     s16 counts[8];
     s16 starts[8];
 };
-
-struct Fragment13Rgb { u8 r, g, b; };
 
 struct Fragment13GroupCountSpan { u16 count; u8 rest[58]; };
 
@@ -93,8 +74,8 @@ typedef struct {
 
 struct Fragment13CameraState {
     u8 prefix[0x174];
-    struct Fragment13MotionVector eye;
-    struct Fragment13MotionVector target;
+    Vec3f eye;
+    Vec3f target;
     u8 gap[0x50];
     s32 group;
     u8 gap1[0x18];
@@ -105,8 +86,8 @@ struct Fragment13CameraState {
 struct Fragment13GroupState {
     u8 prefix[0x54];
     struct Fragment13GroupedList list;
-    struct Fragment13MotionVector eye;
-    struct Fragment13MotionVector target;
+    Vec3f eye;
+    Vec3f target;
     s32 field18C;
     s32 handle;
     s32 current[8];
@@ -131,7 +112,6 @@ struct Fragment13GroupState {
     s8 name[16];
     u8 panel[0x24];
 };
-
 
 /* Function prototypes */
 void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5);
@@ -197,7 +177,7 @@ void Fragment13_UpdateClockMinuteHand(s32 arg0, void *arg1);
 void func_82405BAC(s32 arg0, void *arg1);
 void Fragment13_ResetGroupCamera(struct Fragment13CameraState *arg0);
 s32 func_82405EE0(s32 arg0, void *arg1);
-s32 Fragment13_StepVectorToward(struct Fragment13MotionVector *arg0, struct Fragment13MotionVector *arg1, f32 step);
+s32 Fragment13_StepVectorToward(Vec3f *arg0, Vec3f *arg1, f32 step);
 void func_82406060(void *arg0);
 void func_8240641C(void *arg0);
 void Fragment13_UpdateGroupListTransition(void *arg0, void *arg1);
@@ -206,6 +186,6 @@ s32 func_82406CCC(u8 *arg0);
 void func_82406CDC(void *arg0, s32 arg1);
 f32 func_82407088(void *arg0);
 f32 Fragment13_GetInterpolatedListPosition(void *arg0);
-s32 Fragment13_FindNearestGroup(struct Fragment13MotionVector *arg0);
+s32 Fragment13_FindNearestGroup(Vec3f *arg0);
 
 #endif // _FRAGMENT13_H_

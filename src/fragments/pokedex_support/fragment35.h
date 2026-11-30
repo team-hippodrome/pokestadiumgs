@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     u16 values[3];
 } Value_88600020;
@@ -15,10 +14,6 @@ typedef struct Fragment35MembershipState {
     u8 unk_389[11];
 } Fragment35MembershipState;
 
-typedef struct Fragment35Rgba {
-    u8 r, g, b, a;
-} Fragment35Rgba;
-
 typedef struct Fragment35TexturePair {
     s32 first;
     s32 second;
@@ -28,25 +23,18 @@ typedef struct Fragment35TypePreview {
     s32 unk_00;
     /* Low command-byte parameter of gDPSetPrimColor in func_88600D64. */
     u8 lod_fraction;
-    Fragment35Rgba primary;
-    Fragment35Rgba secondary;
+    Color_RGBA8 primary;
+    Color_RGBA8 secondary;
     s8 unk_0D, unk_0E, unk_0F, unk_10, unk_11, unk_12, unk_13, unk_14;
     f32 scale_x, scale_y;
     Fragment35TexturePair *textures;
 } Fragment35TypePreview;
-
-typedef struct Fragment35TextureHeader {
-    u16 width, height;
-    u8 format, size;
-    u16 unk_06;
-} Fragment35TextureHeader;
 
 typedef struct {
     u8 pad[4];
     s16 unk4;
     s16 unk6;
 } Func886013BCRecord;
-
 
 /* Function prototypes */
 void func_88600020(u8 *arg0);

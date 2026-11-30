@@ -60,8 +60,8 @@ void func_87C037C0(u8 *arg0, F48Camera *camera) {
 // Multiplies the point arg1 (as a row vector with w = 1) by the 4x4 float
 // matrix at arg0 + 0x40, writes x, y and z divided by the resulting w to arg2,
 // and returns the matrix's first element times x, divided by w.
-f32 func_87C039D4(u8 *arg0, unk_func_87C039D4 *arg1, f32 *arg2) {
-    unk_func_87C039D4 point;
+f32 func_87C039D4(u8 *arg0, Vec3f *arg1, f32 *arg2) {
+    Vec3f point;
     f64 w;
 
     point = *arg1;
@@ -95,8 +95,8 @@ f32 func_87C03B10(u8 *arg0, f32 *arg1) {
 // +0x24.
 
 
-void func_87C03B60(u8 *arg0, unk_func_87C039D4 *arg1, s8 *arg2) {
-    unk_func_87C039D4 point;
+void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2) {
+    Vec3f point;
     f64 det;
     f64 quot_x;
     f64 quot_y;

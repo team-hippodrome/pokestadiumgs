@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct MemPoolBlock3A00 {
     struct MemPoolBlock3A00 *next;
     u32 size;
@@ -17,11 +16,6 @@ typedef struct MemPool3A00 {
     MemPoolBlock3A00 freeList;
 } MemPool3A00;
 
-typedef struct S1_MemoryBlock {
-    /* 0x00 */ struct S1_MemoryBlock *next;
-    /* 0x04 */ u32 size;
-} S1_MemoryBlock;
-
 typedef unsigned int	S1_size_t;
 
 typedef struct S1_MemoryPool {
@@ -31,9 +25,6 @@ typedef struct S1_MemoryPool {
     /* 0x20 */ struct S1_MemoryBlock *firstBlock;
     /* 0x24 */ struct S1_MemoryBlock freeList;
 } S1_MemoryPool;
-
-typedef struct { s32 freeSpace; s32 listHeadL; s32 listHeadR; s32 prev; } MainPoolState;
-
 
 /* Function prototypes */
 s32 mem_pool_try_init(s32 arg0, s32 arg1);

@@ -233,7 +233,7 @@ extern u8 D_88234630[];
 
 
 void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
-    unk_882017F8_rec *p;
+    unk_88201420_rec *p;
     void **list;
     void *cur;
     void *saved;
@@ -248,7 +248,7 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
     }
     if (((*(u8 **)arg1))[8] == 0) {
         i = ((LabPCStorageList *)D_88234630)->capacity - 1;
-        p = (unk_882017F8_rec *)((LabPCStorageList *)D_88234630)->entries + i;
+        p = (unk_88201420_rec *)((LabPCStorageList *)D_88234630)->entries + i;
         for (; i > arg2; i--) {
             *p = *(p - 1);
             p--;

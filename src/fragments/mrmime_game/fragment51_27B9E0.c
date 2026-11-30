@@ -1,22 +1,17 @@
 #include "global.h"
 #include "fragment51.h"
 
-
 void func_86305BC0(u8 *arg0, u8 *arg1, u8 *arg2, f32 scale) {
-    struct V {
-        f32 x;
-        f32 y;
-    };
-    f32 dot = ((struct V *)arg1)->x * ((struct V *)arg2)->x + ((struct V *)arg1)->y * ((struct V *)arg2)->y;
+    f32 dot = ((Vec2f *)arg1)->x * ((Vec2f *)arg2)->x + ((Vec2f *)arg1)->y * ((Vec2f *)arg2)->y;
 
     if (dot >= 0.0f) {
-        *(f32 *)(arg0 + 0x48) += ((struct V *)arg1)->x * scale;
-        *(f32 *)(arg0 + 0x4C) += ((struct V *)arg1)->y * scale;
+        *(f32 *)(arg0 + 0x48) += ((Vec2f *)arg1)->x * scale;
+        *(f32 *)(arg0 + 0x4C) += ((Vec2f *)arg1)->y * scale;
         return;
     }
-    *(f32 *)(arg0 + 0x48) -= ((struct V *)arg1)->x * scale;
+    *(f32 *)(arg0 + 0x48) -= ((Vec2f *)arg1)->x * scale;
     //!bug: subtracts the x component from 0x4C; the branch above adds y.
-    *(f32 *)(arg0 + 0x4C) -= ((struct V *)arg1)->x * scale;
+    *(f32 *)(arg0 + 0x4C) -= ((Vec2f *)arg1)->x * scale;
 }
 
 void func_86305C48(void *arg0, void *arg1, f32 arg2) {
@@ -32,7 +27,6 @@ extern u32 func_8003570C(void);
 // uniform value in [-0.0025, 0.0025) (func_8003570C returns the next LCG word,
 // divided by 2^32, times 0.005, minus 0.0025). The caller then rescales the
 // resulting vector with func_86305D88.
-
 
 void func_86305C78(u8* arg0, f32* arg1) {
     // FAKE: the two reserved slots keep the frame at 0x28 and put dir_x's spill
@@ -97,7 +91,6 @@ typedef struct {
 extern Unk_86307254 D_86307254[];
 extern s32 func_86304CA8(void *, void *, void *, void *, void *, void *, void *);
 
-
 s32 func_86305E70(arg0)
 u8 *arg0;
 {
@@ -144,7 +137,7 @@ u8 *arg0;
 // arg1 is the position the delta is measured from, arg3 receives that delta
 // and arg4 its length, replaced by 21 - length when it returns 1.
 //@src/fragments/51/fragment51_27A740.c
-s32 func_86304ACC(void *, unk_func_86304ACC *, unk_func_86304ACC *, unk_func_86304ACC *, f32 *);
+s32 func_86304ACC(void *, Vec2f *, Vec2f *, Vec2f *, f32 *);
 
 // 8-byte positions; the D_863072B8 entries index this table.
 
@@ -162,16 +155,15 @@ extern unk_D_863072B8 D_863072B8[];
 // the actor velocity at +0x10/+0x14 about the step direction, func_86305D88
 // rescales it and func_86305E20 queues the effect.
 
-
 void func_86305FD8(s32 arg0) {
     // FAKE: 12 bytes reserved above the other locals set the frame to 0x68.
     // Scores by pad size: none 24, 1 10, 2 14, 3 (this) 0, 4 24, 5 10, 6 24;
     // at pad[1] only the two `addiu sp` lines differ.
     s32 pad[3];
     s32 i;
-    unk_func_86304ACC *entry_dir;
+    Vec2f *entry_dir;
     unk_D_863072B8 *entry;
-    unk_func_86304ACC step_dir;
+    Vec2f step_dir;
     f32 step_length;
 
     entry = D_863072B8;
@@ -179,7 +171,7 @@ void func_86305FD8(s32 arg0) {
     if (D_863072E8 > 0) {
         do {
             entry_dir = &entry->dir;
-            if (func_86304ACC(arg0, (unk_func_86304ACC *) &D_863071F0[entry->vector_index * 8], entry_dir,
+            if (func_86304ACC(arg0, (Vec2f *) &D_863071F0[entry->vector_index * 8], entry_dir,
                                &step_dir, &step_length) != 0) {
                 func_86305BC0((u8 *) arg0, (u8 *) &step_dir, (u8 *) entry_dir, step_length);
                 func_86305C78(arg0, &step_dir);
@@ -229,7 +221,6 @@ extern void func_800277F0(u16, void *);
 // pushed through func_87C03B60. Once the counter reaches 0 the vector is zeroed
 // instead, and the angle-override/speed block that follows keeps the angle at +0x46 and
 // the speed at +0x54/+0x58/+0x5C progressing.
-
 
 void func_863060FC(void **arg0) {
     s16 angle;
@@ -365,7 +356,6 @@ void func_86306638(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (4))) = (f32) (*(f32 *)((u8 *)(D_87F119DC) + (0x4C)));
 }
 
-
 void func_8630665C(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (8))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x48))) - (*(f32 *)((u8 *)(arg0) + (0))));
     (*(f32 *)((u8 *)(arg0) + (0xC))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) - (*(f32 *)((u8 *)(arg0) + (4))));
@@ -472,7 +462,6 @@ extern f32 D_863075AC;
 extern f32 D_863075B0;
 extern f32 D_863075B4;
 extern void func_87D0059C(void *, void *);
-
 
 void func_86306AC0(void **arg0) {
     f32 k;

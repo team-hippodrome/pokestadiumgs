@@ -100,10 +100,10 @@ extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
-    Fragment64TextureSize *texture;
+    F64TextureExtent *texture;
     if (state->mode != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        texture = (Fragment64TextureSize *)func_8004C990(444, 0);
+        texture = (F64TextureExtent *)func_8004C990(444, 0);
         func_8004D1FC((u8 *)texture);
         GfxRect_DrawTextured(
             ((state->x >= 20.0f) ? (s32)(((state->x - 20.0f)) + 0.5f) : (s32)(((state->x - 20.0f)) - 0.5f)),

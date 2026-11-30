@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 y;
@@ -17,16 +16,10 @@ typedef struct unk_func_8006E1C8 {
 } unk_func_8006E1C8;
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} ModelVec3f;
-
-typedef struct {
     /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ ModelVec3f base;
-    /* 0x18 */ ModelVec3f offset;
-    /* 0x24 */ ModelVec3f color;
+    /* 0x0C */ Vec3f base;
+    /* 0x18 */ Vec3f offset;
+    /* 0x24 */ Vec3f color;
     /* 0x30 */ u8 unk_30[0x8];
     /* 0x38 */ u16 drawGroup;
 } VertexPosBlend;
@@ -68,9 +61,9 @@ typedef struct ModelVertex6E850 {
 } ModelVertex6E850; // size = 0x50
 
 typedef struct {
-    /* 0x00 */ ModelVec3f base;
-    /* 0x0C */ ModelVec3f offset;
-    /* 0x18 */ ModelVec3f color;
+    /* 0x00 */ Vec3f base;
+    /* 0x0C */ Vec3f offset;
+    /* 0x18 */ Vec3f color;
     /* 0x24 */ s16 texS;
     /* 0x26 */ s16 texT;
     /* 0x28 */ u8 alpha;
@@ -102,15 +95,9 @@ typedef struct S1_SomeStruct {
     u32 padding[0x0C];
 } S1_SomeStruct;
 
-typedef struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} S1_Vec3f;
-
 typedef struct S1_PosBlend {
-    /* 0x00 */ S1_Vec3f base;
-    /* 0x0C */ S1_Vec3f offset;
+    /* 0x00 */ Vec3f base;
+    /* 0x0C */ Vec3f offset;
 } S1_PosBlend;
 
 typedef struct S1_ModelSegment {
@@ -125,18 +112,6 @@ typedef struct S1_ModelSegment {
     /* 0x18 */ u32 vertexSegment;
     /* 0x1C */ Gfx* displayList;
 } S1_ModelSegment;
-
-typedef float S1_MtxF_t[4][4];
-
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
 
 typedef struct S1_StadiumTransform {
     /* 0x00 */ s32  unk_00;
@@ -153,23 +128,15 @@ typedef struct S1_StadiumTransform {
     /* 0x2C */ f32  x3;
     /* 0x30 */ f32  y3;
     /* 0x34 */ f32  z3;
-    /* 0x38 */ S1_MtxF* mtx;
+    /* 0x38 */ MtxF* mtx;
 } S1_StadiumTransform;
-
-typedef struct S1_ModelTransformCmd {
-    /* 0x00 */ s16 targetIndex;
-    /* 0x02 */ s16 sourceIndex;
-    /* 0x04 */ s16 enableFrom;
-    /* 0x06 */ s16 enableTo;
-    /* 0x08 */ f32 blendWeight;
-} S1_ModelTransformCmd;
 
 typedef struct S1_ModelVertex {
     /* 0x00 */ s16 jointIndex;      // bone / transform index
     /* 0x02 */ s16 parentIndex;     // parent bone index
     /* 0x04 */ s16 childIndex;      // child / next transform
     /* 0x06 */ u16  pad06;
-    /* 0x08 */ S1_ModelTransformCmd cmd;
+    /* 0x08 */ ModelTransformCmd6E850 cmd;
     /* 0x14 */ u8   pad14[0xC];
     /* 0x20 */ f32 linkDistance; // Model_LinkNearestVertices: compared against a distance threshold to find nextIndex
     /* 0x24 */ u8  pad24[0x40];
@@ -192,11 +159,10 @@ typedef struct S1_StadiumModel {
     /* 0x04 */  S1_StadiumTransform transforms[5];
     /* 0x130 */ u32 modelSegment;
     /* 0x134 */ s8 pad134[0x24];
-    /* 0x158 */ S1_Vec3f position;
+    /* 0x158 */ Vec3f position;
     /* 0x164 */ s8 pad164[0xC];
     /* 0x170 */ S1_ModelVertex mvtx;
 } S1_StadiumModel;
-
 
 /* Function prototypes */
 s32 func_8006DC50(s32 arg0);

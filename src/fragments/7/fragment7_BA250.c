@@ -451,7 +451,7 @@ extern f32 func_818055E0(void *, u8 *);
 extern void WidgetTexture_DrawRecord(u8 *, u8 *, f32, s32);
 extern void WidgetText_DrawRecordWithSetup(void *, void *, f32, s32);
 extern void func_81800020(f32, f32, f32, f32, s32, s32, f32, f32);
-void Fragment7_DrawModeHeader(s32 definition, u8 *state, Fragment7DrawOrigin *origin) {
+void Fragment7_DrawModeHeader(s32 definition, u8 *state, Vec2s *origin) {
     Gfx *command;
     f32 weight;
     Fragment7TextRecord record;
@@ -579,7 +579,7 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void WidgetResources_DrawRecords(s32, s32, s32);
-extern void func_830043F0(void *, void *, void *, Fragment7DrawOrigin *, f32, s32);
+extern void func_830043F0(void *, void *, void *, Vec2s *, f32, s32);
 extern void func_81800C18(s32, s32, s32, s32);
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
 extern void func_800498C4();
@@ -607,7 +607,7 @@ extern Fragment7ListRect D_8300C0FC;
 extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_81801854(void *, void *, void *);
 extern void func_8180567C(s32, void *, void *);
-void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Fragment7DrawOrigin *origin) {
+void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *origin) {
     u8 *state = memory;
     f32 weight;
     Fragment7ListRect rect;
@@ -628,7 +628,7 @@ void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Fragment7D
     func_8180567C(definition, state, origin);
 }
 
-void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Fragment7DrawOrigin *origin) {
+void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *origin) {
     u8 *state = memory;
     f32 weight;
     Fragment7ListRect rect;
@@ -817,7 +817,7 @@ extern void func_818017A8(void);
 extern void WidgetResources_DrawSelection(s32, s32, s32);
 extern void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4);
 extern Gfx * D_800D0510;
-void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Fragment7DrawOrigin *origin) {
+void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Vec2s *origin) {
     Fragment7SecondTeamPanelState *state = memory;
     f32 weight;
     f32 position;
@@ -869,11 +869,11 @@ void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Fragment7Dr
 
 extern void func_81803964(void *, void *, f32, s32);
 extern void func_81805644(s32, s32, s32);
-void Fragment7_DrawRecordSummary(void *definition, u8 *state, Fragment7DrawOrigin *origin) {
+void Fragment7_DrawRecordSummary(void *definition, u8 *state, Vec2s *origin) {
     void *entry;
     f32 weight;
     s32 alpha;
-    Fragment7DrawOrigin position;
+    Vec2s position;
 
     weight = func_818055E0(definition, state);
     entry = NULL;
@@ -900,13 +900,13 @@ void Fragment7_DrawRecordSummary(void *definition, u8 *state, Fragment7DrawOrigi
 extern Rect02424 D_8300C45C;
 
 
-void func_83002ADC(s32 arg0, void *arg1, Fragment7DrawOrigin *arg2) {
+void func_83002ADC(s32 arg0, void *arg1, Vec2s *arg2) {
     s32 pad9;
     u8 *state = arg1;
     s32 padA;
     f32 scale;
     s32 i;
-    Fragment7DrawOrigin rect2;
+    Vec2s rect2;
     s32 padB;
     Rect02424 rect;
 
@@ -990,7 +990,7 @@ void func_83002F50(void *arg0, s32 arg1) {
 extern void *func_8004C874(s32, s32);
 extern void WidgetResources_DrawSelection(s32,s32,s32);
 void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_memory) {
-    Fragment7DrawOrigin *origin = origin_memory;
+    Vec2s *origin = origin_memory;
     Fragment7RuleDrawState *state = memory;
     f32 weight;
     s32 index;
@@ -1087,7 +1087,7 @@ extern u8 D_8300F8A0[], D_8300F8A8[], D_8300CEC0[], D_8300CEE0[], D_8300CF20[], 
 extern u8 *WidgetTexture_GetDescriptor(void *);
 extern s32 func_8004D1FC(u8 *);
 #define ENT(o) (record + j * 0x58)[o]
-void func_830034C8(u8 *state, u8 *record, Fragment7DrawOrigin *origin, f32 weight) {
+void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
     u8 *flags = state + 0x3FF20;
     s32 j;
 
@@ -1109,7 +1109,7 @@ void func_830034C8(u8 *state, u8 *record, Fragment7DrawOrigin *origin, f32 weigh
     func_818011EC(origin->x + 11, origin->y + 15, 56, 56, state + 0x32128);
     gSPDisplayList(D_800D0510++, D_80094F50);
     for (j = 0; j < 6; j++) {
-        Fragment7DrawOrigin rect;
+        Vec2s rect;
         rect = *origin;
         if (ENT(0x10) != 0) {
             rect.x += (j % 2) * 82 + 52;
@@ -1196,11 +1196,11 @@ void func_830034C8(u8 *state, u8 *record, Fragment7DrawOrigin *origin, f32 weigh
 extern u8 D_8300CD00[];
 extern u8 D_8300F8B0[], D_8300CEA0[];
 extern Gfx D_80094F50[];
-extern void func_830034C8(u8 *, u8 *, Fragment7DrawOrigin *, f32);
+extern void func_830034C8(u8 *, u8 *, Vec2s *, f32);
 extern void func_818011EC(s16, s16, u16, u16, void *);
 void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, void *memory, void *origin_memory) {
     Fragment7ProfileDisplayState *state = memory;
-    Fragment7DrawOrigin *origin = origin_memory;
+    Vec2s *origin = origin_memory;
 
     s32 row;
     f32 weight;
@@ -1272,7 +1272,7 @@ extern u8 D_8300F82C[];
 extern u8 D_8300BC40[], D_8300BC80[], D_8300BCC0[];
 extern void func_800495F8(s32, s32, s32, void *);
 extern void func_81800C18(s32, s32, s32, s32);
-void func_830043F0(void *state, void *team, void *visual, Fragment7DrawOrigin *origin, f32 weight, s32 compact) {
+void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 weight, s32 compact) {
     static F7TextSlot D_8300F8D8;
     static F7TextSlot D_8300F8E0;
     static F7TextSlot D_8300F8E8;
@@ -1302,13 +1302,13 @@ void func_830043F0(void *state, void *team, void *visual, Fragment7DrawOrigin *o
         return;
     }
     for (i = 0; i < 2; i++) {
-        Fragment7DrawOrigin rect;
+        Vec2s rect;
         rect = *origin;
         rect.x += i * 246 + 106;
         rect.y += 88;
         WidgetTexture_DrawRecord(D_8300BCC0, (u8 *)&rect, weight, 0);
         for (j = 0; j < 6; j++) {
-            Fragment7DrawOrigin rect2;
+            Vec2s rect2;
             rect2 = *origin;
             if (((F7Slot *)team)[i].mons[j].species != 0) {
                 rect2.x += (j % 2) * 82 + i * 246 + 11;
@@ -1341,9 +1341,9 @@ void func_830043F0(void *state, void *team, void *visual, Fragment7DrawOrigin *o
         }
     }
     if (compact == 0) {} // FAKE
-    if (((F7TeamFlags *)((u8 *)team + 0x464))->flag) {
-        F7Desc *desc;
-        desc = (F7Desc *)WidgetTexture_GetDescriptor(D_8300F82C);
+    if (((F7TeamFlagsA *)((u8 *)team + 0x464))->flag) {
+        F7DescA *desc;
+        desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
         func_8004D1FC((u8 *)desc);
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 6; j++) {
@@ -1422,18 +1422,18 @@ extern u8 *WidgetTexture_GetDescriptor(void *);
 #define ENTS ((u8 *)((T1DC *)team + slot))
 #define SL ((F7Slot *)team + slot)
 #define M (SL->mons[i])
-void func_83004FC0(s32 definition, void *memory, Fragment7DrawOrigin *origin) {
+void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
     static F7TextSlot D_8300F8F8;
     static F7TextSlot D_8300F900;
     u8 *state = memory;
     s32 slot;
     u8 *bank;
-    F7Desc *desc;
+    F7DescA *desc;
     s32 i;
     u8 *team;
     f32 weight;
-    Fragment7DrawOrigin rect;
-    Fragment7DrawOrigin rect2;
+    Vec2s rect;
+    Vec2s rect2;
     if (i == 0) {} // FAKE
 
     weight = func_818055E0((void *)definition, state);
@@ -1481,8 +1481,8 @@ void func_83004FC0(s32 definition, void *memory, Fragment7DrawOrigin *origin) {
             func_81800C18(x, y, digits, M.level);
         }
     }
-    if (((F7TeamFlags *)(team + 0x464))->flag) {
-        desc = (F7Desc *)WidgetTexture_GetDescriptor(D_8300F82C);
+    if (((F7TeamFlagsA *)(team + 0x464))->flag) {
+        desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
         func_8004D1FC((u8 *)desc);
         for (i = 0; i < 6; i++) {
             s32 x = (i % 2) * 82 + origin->x + 71;
@@ -1524,17 +1524,17 @@ extern f32 func_818014A8(void);
 extern u8 D_8300CF20[];
 /* Byte `o` of party entry i in the 0x58-stride table at state + 0x38000. */
 #define ENTRY(o) (state + 0x38000 + i * 0x58)[o]
-void func_83005740(s32 definition, void *memory, Fragment7DrawOrigin *origin) {
+void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     s32 pad; // FAKE: frame slot
     static F7TextSlot D_8300F908;
     static F7TextSlot D_8300F910;
     u8 *state = memory;
     u8 *flags = state + 0x3FF18;
-    F7Desc *desc;
+    F7DescA *desc;
     s32 i;
     f32 weight;
-    Fragment7DrawOrigin rect;
-    Fragment7DrawOrigin rect2;
+    Vec2s rect;
+    Vec2s rect2;
 
     if (desc == 0) {} // FAKE
     weight = func_818055E0((void *)definition, state);
@@ -1592,8 +1592,8 @@ void func_83005740(s32 definition, void *memory, Fragment7DrawOrigin *origin) {
             func_81800C18(x, y, digits, ENTRY(0x7B7D));
         }
     }
-    if (*(u8 **)flags == NULL || ((F7TeamFlags *)(*(u8 **)flags + 0x40))->flag) {
-        desc = (F7Desc *)WidgetTexture_GetDescriptor(D_8300F82C);
+    if (*(u8 **)flags == NULL || ((F7TeamFlagsA *)(*(u8 **)flags + 0x40))->flag) {
+        desc = (F7DescA *)WidgetTexture_GetDescriptor(D_8300F82C);
         func_8004D1FC((u8 *)desc);
         for (i = 0; i < 6; i++) {
             f32 f = weight;

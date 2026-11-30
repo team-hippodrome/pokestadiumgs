@@ -2,7 +2,7 @@
 #include "fragment19.h"
 
 
-typedef struct { s16 x; s16 y; } Vec2s; void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2) { arg0->x = arg1->x + arg2->x; arg0->y = arg1->y + arg2->y; }
+void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2) { arg0->x = arg1->x + arg2->x; arg0->y = arg1->y + arg2->y; }
 
 s32 func_82303D84(u32 arg0) {
     s32 value = arg0 % 45;
@@ -234,8 +234,8 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
     s32 right_edge;
     u8 *base;
 
-    width = ((UnkStruct19 *) texture)->width;
-    remaining_height = ((UnkStruct19 *) texture)->height;
+    width = ((TextureRenderHeader *) texture)->width;
+    remaining_height = ((TextureRenderHeader *) texture)->height;
     rows_per_chunk = func_80046540(width, 0x1000);
     chunk_count = func_800464F8(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
@@ -257,7 +257,7 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
                                     (s16) (chunk_height << 5), 0xFF, 0xFF, 0xFF, 0xFF);
             Gfx_SetVertexAttributes(vertices + 3, (s16) right_edge, (s16) y, 0, (s16) (width << 5), 0, 0xFF, 0xFF,
                                     0xFF, 0xFF);
-            func_800459AC(chunk, ((UnkStruct19 *) texture)->format, ((UnkStruct19 *) texture)->size,
+            func_800459AC(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
                           width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);

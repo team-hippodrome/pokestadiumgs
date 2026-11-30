@@ -362,7 +362,7 @@ void func_822094C4(void) {
             if (sel) {
                 rec->transition.state = 5;
                 rec->transition.unk_02 = 0;
-                *(F17ScreenPair *)&D_822106D4 = *(F17ScreenPair *)&rec->unk_1C;
+                *(Vec2s *)&D_822106D4 = *(Vec2s *)&rec->unk_1C;
                 rec->unk_14 = 0.75f;
                 rec->unk_18 = 0.75f;
             }
@@ -401,7 +401,7 @@ void func_8220980C(void) {
     pt = &D_822106D4;
     if (state[2] < 5) {
         progress = D_822106B4 / 5.0f;
-        v = (entry[6] - ((F17Point *)&D_822106D4)->x) * progress + ((F17Point *)pt)->x;
+        v = (entry[6] - ((Vec2s *)&D_822106D4)->x) * progress + ((Vec2s *)pt)->x;
         (&sTransitionRecord)[z].unk_1C = ((v > 0.0f) ? 0.5f : -0.5f) + v;
         v2 = *(s16 *)((u8 *)rec + 0x26) + (entry[7] - *(s16 *)((u8 *)rec + 0x26)) * progress;
         (&sTransitionRecord)[z].unk_1E = ((v2 > 0.0f) ? 0.5f : -0.5f) + v2;

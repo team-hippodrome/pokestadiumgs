@@ -37,10 +37,10 @@ void func_82100020(s32 x, s32 y, s32 width, s32 height, u8 *prim, u8 *env) {
     scale = (f32)w / (f32)(u32)*(u16 *)tex;
     if (scale > 0.0f && w > 0 && h > 0) {
         gDPPipeSync(D_800D0510++);
-        gDPSetEnvColor(D_800D0510++, ((Color *)env)->r, ((Color *)env)->g, ((Color *)env)->b,
-                       ((Color *)env)->a);
-        gDPSetPrimColor(D_800D0510++, 0, 0, ((Color *)prim)->r, ((Color *)prim)->g,
-                        ((Color *)prim)->b, ((Color *)prim)->a);
+        gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)env)->r, ((Color_RGBA8 *)env)->g, ((Color_RGBA8 *)env)->b,
+                       ((Color_RGBA8 *)env)->a);
+        gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)prim)->r, ((Color_RGBA8 *)prim)->g,
+                        ((Color_RGBA8 *)prim)->b, ((Color_RGBA8 *)prim)->a);
         func_8004D1FC(tex);
         step = 1024.0f / scale;
         // FAKE: the unsigned 16U keeps IDO from reusing w and h across the call (diff score

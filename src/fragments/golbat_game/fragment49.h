@@ -3,16 +3,9 @@
 
 #include "global.h"
 
-
 typedef union { f32 f; s32 i; } Coord86100F1C;
 
 typedef struct { u8 pad[0x48]; Coord86100F1C x; Coord86100F1C y; Coord86100F1C z; } Object86100F1C;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Delta86101BD8;
 
 typedef struct {
     char pad0[0x10];
@@ -72,10 +65,6 @@ typedef struct {
     s8 s97D8;
 } Context86107360;
 
-typedef union { s32 word; s8 bytes[4]; } Func86107A20Tint;
-
-typedef struct { f32 x, y, z; } Vec_86109AE0;
-
 typedef struct {
     u8 prim_r;
     u8 prim_g;
@@ -86,7 +75,6 @@ typedef struct {
     u8 env_b;
     u8 env_a;
 } Func86109D64Color;
-
 
 /* Function prototypes */
 void func_86100020(s8 *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4);

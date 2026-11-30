@@ -10,7 +10,6 @@ typedef struct F66OutputBounds {
     F66DimensionPair dimensions;
 } F66OutputBounds;
 
-
 typedef struct F66ViewState {
     s32 value;
     s32 x;
@@ -46,15 +45,6 @@ typedef struct F66TimerTable {
 } F66TimerTable;
 
 typedef struct F66Phase { s32 start, rise, hold, fall, w10, w14; } F66Phase;
-
-typedef struct F66Record {
-    s32 state;
-    s32 x;
-    s32 adjusted;
-    s32 old;
-    s32 source;
-} F66Record;
-
 
 /* Function prototypes */
 s32 func_82E00020(s32 arg0, u8 *arg1);

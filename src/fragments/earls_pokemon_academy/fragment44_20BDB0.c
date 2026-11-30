@@ -2,8 +2,8 @@
 #include "fragment44.h"
 
 
-extern Snapshot_8AF1DB40 *D_8AF27930;
-extern Snapshot_8AF1DB40 D_8AF37868;
+extern Snapshot_8AF09B60 *D_8AF27930;
+extern Snapshot_8AF09B60 D_8AF37868;
 extern s16 D_8AF37798;
 
 void func_8AF1DB40(void) {
@@ -23,7 +23,7 @@ void func_8AF1DBA4(void) {
 
 void func_8AF1DC14(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
-                   s32 arg11, s32 arg12, const unk_func_8AF1DC14 *arg13) {
+                   s32 arg11, s32 arg12, const unk_func_8AF145B4 *arg13) {
     *(s32 *)(arg0 + 0x18) = arg1;
     *(s32 *)(arg0 + 8) = arg2;
     *(s32 *)(arg0 + 0xC) = arg3;
@@ -37,7 +37,7 @@ void func_8AF1DC14(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)arg0 = arg11;
     *(s32 *)(arg0 + 0x14) = -1;
     *(s32 *)(arg0 + 0x1C) = arg12;
-    *(unk_func_8AF1DC14 *)(arg0 + 0x28) = *arg13;
+    *(unk_func_8AF145B4 *)(arg0 + 0x28) = *arg13;
 }
 
 
@@ -153,7 +153,7 @@ extern void func_8AC063AC(void *, u16);
 
 s16 func_8AF1E034(void) {
     s16 result;
-    Snapshot_8AF1DB40 *snapshot;
+    Snapshot_8AF09B60 *snapshot;
     u8 *sub;
     u8 *cfg;
     unsigned long buttons;
@@ -201,7 +201,7 @@ extern void func_8AC00738(void);
 extern s32 func_8AC0665C(s16 *, s16);
 extern s32 func_8AC0672C(void *, s16);
 void func_8AF1E1F4(void) {
-    Snapshot_8AF1DB40 *snapshot;
+    Snapshot_8AF09B60 *snapshot;
     u8 *bytes; // FAKE: a u8 * copy of snapshot; diff score 24 without it.
     u8 *sub;
     s32 x;

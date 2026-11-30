@@ -39,9 +39,9 @@ void func_8822AE04(void) {
 }
 
 // RGB text colors; the format strings push them as <COL1,PUSH,r,g,b,255>.
-extern unk_D_88233700 D_88233700[];
+extern Color_RGB8 D_88233700[];
 char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
-    unk_D_88233700 *color = &D_88233700[arg1];
+    Color_RGB8 *color = &D_88233700[arg1];
 
     if (arg1 == 0) {
         sprintf(arg0, "<COL1,PUSH,%d,%d,%d,255>%s<COL1,POP>", color->r, color->g, color->b, func_8004C874(37, 9));

@@ -3,13 +3,6 @@
 
 #include "global.h"
 
-
-struct Func80050CACEntry {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-
 typedef struct Func80051780Entry {
     s32 unk0;
     s32 unk4;
@@ -25,27 +18,6 @@ struct pair { u8 a; u8 b; };
 
 typedef struct { s32 a, b; } Pair80054210;
 
-typedef struct Func80054248Pair {
-    s32 a;
-    s32 b;
-} Func80054248Pair;
-
-typedef struct { s32 a, b, c, d; } Quad8005487C;
-
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-} Quad800548C4;
-
-typedef struct { s32 a, b; } Pair8005493C;
-
-typedef struct Func80054974Pair {
-    s32 a;
-    s32 b;
-} Func80054974Pair;
-
 typedef struct { u8 bytes[0x20]; } Header54B7C;
 
 typedef struct {
@@ -53,7 +25,6 @@ typedef struct {
     u8 value;
     u8 padding[8];
 } Temp80055DC4;
-
 
 /* Function prototypes */
 void func_80050BE0(void);
@@ -108,7 +79,7 @@ void func_80053E08(u8 *arg0, u8 *arg1);
 void func_80053E8C(u8 *arg0, u8 *arg1);
 void func_80053ECC(u8 *arg0, u8 *arg1);
 void func_80054210(Pair80054210 *arg0);
-void func_80054248(Func80054248Pair *arg0);
+void func_80054248(Pair80054210 *arg0);
 u8 func_800542B0(s32 arg0);
 void func_800542E4(s32 arg0, u8 arg1);
 u8 func_8005431C(void);
@@ -122,8 +93,8 @@ s32 func_800546E0(s32 arg0, u8 arg1);
 u8 func_80054794(void);
 u8 func_800547F4(u8 arg0);
 void func_800548C4(Quad800548C4 *arg0);
-void func_8005493C(Pair8005493C *arg0);
-void func_80054974(Func80054974Pair *arg0);
+void func_8005493C(Pair80054210 *arg0);
+void func_80054974(Pair80054210 *arg0);
 u8 func_800549DC(s32 arg0);
 void func_80054A24(s32 arg0, u8 arg1);
 s32 func_80054AA0(s32 arg0);

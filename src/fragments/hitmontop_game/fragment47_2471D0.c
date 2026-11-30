@@ -240,8 +240,8 @@ void func_86001BFC(u8 *arg0) {
 
 extern void *func_87C00718(void *, void *, f64);
 void func_86001CE8(u8 *arg0, f32 *arg1, f32 *arg2) {
-    Fragment47CallbackVector normalized;
-    Fragment47CallbackVector delta;
+    Fragment47SteeringVector normalized;
+    Fragment47SteeringVector delta;
 
     *arg1 = 0.0f;
     *arg2 = 0.0f;
@@ -393,14 +393,14 @@ extern void func_86002070(void *, s32, f32, void *, void *);
 //@src/229E0.c
 struct S1_MainPoolState;
 struct S1_unk_D_86002F58_004_000;
-extern struct S1_unk_D_86002F58_004_000 *func_80038894(struct S1_MainPoolState *, void *, s16, struct S1_Vec3f *, struct S1_Vec3s *, struct S1_Vec3f *);
-extern struct S1_Vec3f D_8600D1E8;
-extern struct S1_Vec3s D_8600D1F4;
-extern struct S1_Vec3f D_8600D1FC;
+extern struct S1_unk_D_86002F58_004_000 *func_80038894(struct S1_MainPoolState *, void *, s16, Vec3f *, Vec3s *, Vec3f *);
+extern Vec3f D_8600D1E8;
+extern Vec3s D_8600D1F4;
+extern Vec3f D_8600D1FC;
 void func_86002234(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
-    struct S1_Vec3f position;
-    struct S1_Vec3s rotation;
-    struct S1_Vec3f scale;
+    Vec3f position;
+    Vec3s rotation;
+    Vec3f scale;
 
     position = D_8600D1E8;
     rotation = D_8600D1F4;
@@ -1270,7 +1270,7 @@ extern void *func_87C008B0(void *);
 extern void func_87C00814(void *, void *, void *);
 extern void func_87C013CC(void *, void *);
 void func_860043B4(register u8 *arg0, void *arg1) {
-    V3 sp40;
+    Fragment47SteeringVector sp40;
     V4 sp20;
     if (func_86009F28(*(u8 **)(arg0 + 0x1870) + 0x66B8, arg0, &sp40) != 0) {
         func_8600A04C(*(u8 **)(arg0 + 0x1870) + 0x66B8, arg0, &sp20);

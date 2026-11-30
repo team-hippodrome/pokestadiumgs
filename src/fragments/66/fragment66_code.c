@@ -12,8 +12,8 @@ extern s32 D_82E05650;
 
 
 #ifndef CC_CHECK
-struct F66Record;
-extern struct F66Record D_82E05968[100];
+F66RecView;
+extern F66RecView D_82E05968[100];
 #define F66_RECS ((F66RecView *)D_82E05968)
 #else
 #define F66_RECS ((F66RecView *)0)
@@ -1281,7 +1281,7 @@ void func_82E0424C(s32 arg0) {
     }
 }
 
-extern F66Record D_82E05968[100];
+extern F66RecView D_82E05968[100];
 extern s32 D_82E05948, D_82E0594C;
 void func_82E04734(void) {
     s32 i;

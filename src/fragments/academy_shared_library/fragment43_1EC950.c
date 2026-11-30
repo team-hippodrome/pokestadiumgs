@@ -73,7 +73,7 @@ void func_8AC075A8(void) {
     s32 width, height;
     s16 x, y, dsdx, dtdy, x2, y2;
     f32 fw, fh;
-    Scale_8AC075A8 *s;
+    Vec2f *s;
     unk_func_8AC07AF4_00C *prim;
     unk_func_8AC07AF4_00C *env;
 
@@ -97,7 +97,7 @@ void func_8AC075A8(void) {
         gDPSetEnvColor(D_800D0510++, env->unk_00, env->unk_01, env->unk_02, 0xFF);
         func_8004D1FC(tex);
         for (j = 0; j < 16; j++, p++) {
-            s = (Scale_8AC075A8 *)&p->scale_x;
+            s = (Vec2f *)&p->scale_x;
             fw = (f32)(u32)tex[0] * p->scale_x;
             fh = (f32)(u32)tex[1] * p->scale_y;
             width = (s32)ROUND_HALF_43(fw);

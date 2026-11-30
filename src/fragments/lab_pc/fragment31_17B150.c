@@ -943,7 +943,7 @@ void func_8820ACD0(u8 slot, u8 limit) {
 
     if (!(func_88201ED0(((u8 *)D_88234700)[((u32)slot) * 2 + 0xA], ((u8 *)D_88234700)[((u32)slot) * 2 + 0xB])[0x15] == 0)) {
         {
-            Color8820ACD0 gray;
+            Color88217F70 gray;
             u8 **entry;
 
             entry = (u8 **)(*(u32 *)(func_88201ED0(((u8 *)D_88234700)[((u32)slot) * 2 + 0xA], ((u8 *)D_88234700)[((u32)slot) * 2 + 0xB]) + 0x10) + D_88234700->records[slot].unk_12 * 4);

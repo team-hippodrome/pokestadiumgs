@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_D_884017E0 {
     /* 0x00 */ u16 flags;
     /* 0x02 */ u16 clearColor;
@@ -34,13 +33,6 @@ typedef struct unk_D_884017E0 {
     /* 0x46 */ s16 unk_46;
     /* 0x48 */ s16 unk_48; // func_884001CC reloads countdown from this after manual rotation
 } unk_D_884017E0; // size = 0x4C
-
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} PreviewRotation;
-
 
 /* Function prototypes */
 s32 func_88400020(s32 arg0, s32 arg1);

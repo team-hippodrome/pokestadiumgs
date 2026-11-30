@@ -100,7 +100,7 @@ void func_88213530(void)
   for (column = 0; column < 2; column++)
   {
     *((s32 *) ((D_88234730 + column * 4) + 0x68)) = 0;
-    func_88001C6C((u8 *) &(((StorageListScrollRecord *) (D_88234730 + 12))[column]), ((LabPCStorageList186690 *) D_88234630)[column * 2 + 1].count, 6, 0x7D, 0x1B, 0xE, (s32) ((600.0f / ((f32) func_80001FF0())) + ((600.0f / ((f32) func_80001FF0())) > 0.0f ? 0.5f : -0.5f)), 0x20, 0x20, 0xC, 0x46);
+    func_88001C6C((u8 *) &(((StorageListScrollRecord *) (D_88234730 + 12))[column]), ((LabPCStorageList *) D_88234630)[column * 2 + 1].count, 6, 0x7D, 0x1B, 0xE, (s32) ((600.0f / ((f32) func_80001FF0())) + ((600.0f / ((f32) func_80001FF0())) > 0.0f ? 0.5f : -0.5f)), 0x20, 0x20, 0xC, 0x46);
   }
   Input_SetRepeatController(D_80087200);
   D_882346F0 = 0;
@@ -708,7 +708,7 @@ done:
 extern unk_D_8823463C D_88234630[];
 extern Gfx *D_800D0510;
 
-// Storage list header; same layout as StorageList186690, which is declared
+// Storage list header; same layout as LabPCStorageList, which is declared
 // further down this file, after this function.
 
 // Emits the display-list packets for one storage list column: for each row, a
@@ -744,7 +744,7 @@ void func_88215420(u8 column, u8 count) {
         // Empty columns and rows past the stored record count use 0x39CF39CF;
         // the row at the column's scroll cursor (func_882152F4) uses 0x2AFF2AFF
         // in the active column and 0x39D739D7 otherwise.
-        if (((ListHeader186690 *)D_88234630)[column * 2 + 1].count == 0 ||
+        if (((LabPCStorageList *)D_88234630)[column * 2 + 1].count == 0 ||
             row >= ((StorageListScrollRecord *)(D_88234730 + 12))[column].count) {
             gDPSetFillColor(D_800D0510++, 0x39CF39CF);
         } else if (func_882152F4(column, row) != 0) {
@@ -802,7 +802,7 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
 extern void func_800496A4(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 D_8800687C; extern s32 func_80048E30(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
 void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { func_800496A4(4, 1); func_80049064(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (func_8003514C() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); func_800496A4(8, 2); func_80047634(1); func_80048E30((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
 
-extern RowColor186690 *Color_SetRGB(RowColor186690 *, u8, u8, u8);
+extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern void func_880006E0(Color88217F70 *);
 extern Color88217F70 D_88005FA0;
 extern s32 func_88005CC0(s32, void *);
@@ -834,7 +834,7 @@ void StorageList_DrawRows(u8 column, u8 limit) {
             if (D_882346F0 == 1 || D_882346F0 == 3 || column == *D_88234730) {
                 func_880006E0(&D_88005FA0);
             } else {
-                func_880006E0((Color88217F70 *)Color_SetRGB((RowColor186690 *)&gray, 150, 150, 150));
+                func_880006E0((Color88217F70 *)Color_SetRGB((Color_RGBA8 *)&gray, 150, 150, 150));
             }
             if (func_88005CC0(15, entry) == 0 &&
                 func_88005CC0(16, entry) == 0 &&
@@ -860,8 +860,8 @@ void func_88215BCC(void) {
 
     for (i = 0; i < 2; i++) {
         func_8004D5B8(269 + i * 311, 287, 2, "%d/%d",
-                      ((StorageList186690 *)D_88234630)[i * 2 + 1].count,
-                      ((StorageList186690 *)D_88234630)[i * 2 + 1].capacity);
+                      ((LabPCStorageList *)D_88234630)[i * 2 + 1].count,
+                      ((LabPCStorageList *)D_88234630)[i * 2 + 1].capacity);
     }
 }
 extern void func_800496A4(s32, s32); extern void *func_8004C874(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s16 D_8800EF58; extern s32 D_882346F0; extern u8 *D_88234730;

@@ -4,7 +4,6 @@
 #include "global.h"
 #include "color_adjustment.h"
 
-
 typedef struct unk_func_87E00D54_Record {
     /* 0x000 */ u8 unk_000[0x6B8];
     /* 0x6B8 */ u32 unk_6B8_31 : 1;
@@ -40,12 +39,6 @@ typedef struct unk_func_87E03470 {
 } unk_func_87E03470;
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3F_87E035E4;
-
-typedef struct {
     u32 unk_00_31 : 1;
     u32 unk_00_30 : 1;
     u32 unk_00_29 : 30;
@@ -56,26 +49,6 @@ typedef struct unk_func_87E04400 {
     s32 unk_04;
     s32 unk_08;
 } unk_func_87E04400;
-
-typedef struct unk_87E044B8_pos {
-    s32 x;
-    s32 y;
-    s32 z;
-} unk_87E044B8_pos;
-
-typedef struct { f32 x, y, z; } Func87E05458Vec3;
-
-typedef struct { f32 x, y, z; } Vec3_87E055B0;
-
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
-
-typedef struct { f32 x, y, z; } Vec3f_87E05D74;
-
-typedef struct { s16 x, y, z; } Vec3s_87E05D74;
-
-typedef struct {
-    f32 x, y, z;
-} Vec3;
 
 typedef struct { s32 id; u8 pad[0x12]; u8 flags; u8 tail; } F98UnsignedRecord;
 
@@ -172,11 +145,7 @@ typedef struct unk_func_87E0E2C8 {
     unk_func_87E0E2C8_2190 unk_2190[4];
 } unk_func_87E0E2C8;
 
-typedef struct { f32 x, y, z; } Vec3t;
-
 typedef struct { s32 count; u32 pad_04[4]; u32 pad14:16; s32 marked:1; u32 rest:15; } SlotRecord;
-
-typedef struct S1_MemoryBlock S1_MemoryBlock;
 
 typedef struct TreeNode_80050428 TreeNode_80050428;
 
@@ -193,13 +162,6 @@ typedef struct unk_func_87E11E48_item {
     unk_func_87E11E48_record *unk_38;
     u8 unk_3C[336];
 } unk_func_87E11E48_item;
-
-typedef struct {
-    s32 freeSpace;
-    s32 listHeadL;
-    s32 listHeadR;
-    s32 prev;
-} MainPoolState;
 
 typedef struct unk_func_87E13558 {
     f32 unk_00;
@@ -252,8 +214,6 @@ typedef struct { void *head; u8 pad[0x84]; F155E8I7Record records[1]; } F155E8I7
 
 typedef struct { void *head; u8 pad[0x84]; u32 color; u32 data; F155E8I7Flags flags; u8 tail[3]; } F155E8I7Overlay;
 
-typedef struct { u8 r; u8 g; u8 b; u8 a; } F155E8I7Color;
-
 typedef struct {
     u8 pad0[6];
     u16 buttonsHeld;
@@ -262,16 +222,6 @@ typedef struct {
     f32 stickYNorm;
     u8 pad2[8];
 } CtrlTemp;
-
-typedef struct {
-    f32 x, y, z;
-} Vec3f_87E18504;
-
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} UnkVec3s;
 
 typedef struct {
     s8 used;
@@ -296,7 +246,6 @@ typedef struct {
     u32 enabled : 1;
     u32 rest : 31;
 } F87E1921C_State;
-
 
 /* Function prototypes */
 void func_87E00020(void);

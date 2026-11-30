@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     s16 id;
     s16 unk2;
@@ -27,17 +26,6 @@ typedef struct {
     s16 selected;
 } Fragment69MenuState;
 
-typedef struct {
-    u8 r, g, b;
-} Fragment69Rgb;
-
-typedef struct { f32 x; f32 y; f32 z; } Func8F100D58Vec3f;
-
-typedef union {
-    s32 word;
-    s8 bytes[4];
-} Fragment69PackedState;
-
 typedef struct Unk8F101318_AnimRec {
     u8 unk00[0x20];
     s32 unk20;
@@ -46,8 +34,6 @@ typedef struct Unk8F101318_AnimRec {
     u8 unk30[4];
     s32 unk34;
 } Unk8F101318_AnimRec;
-
-typedef struct { s16 x; s16 y; s16 z; } Frag69Vec3s;
 
 typedef struct {
     s16 unk00;
@@ -64,7 +50,6 @@ typedef struct {
     u8 unk0[0x2C];
     Unk8F103194_Res *(*unk2C)(s32, s32);
 } Unk8F103194_Obj;
-
 
 /* Function prototypes */
 s32 func_8F100020(s32 arg0, u8 *arg1);

@@ -114,16 +114,16 @@ void func_841113F8(s32 arg0, s32 arg1) {
     (*(s32 *)((u8 *)(D_841911E4) + (0x34))) = arg0;
 }
 
-extern BattleAudioPoint D_841839C0;
-extern BattleAudioPoint D_841839CC;
+extern Vec3f D_841839C0;
+extern Vec3f D_841839CC;
 extern void func_8002421C(s32, f32, s32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern u8 * D_84193DD0;
 void BattleAnim_UpdateAudioProjections(u8 *arg0, u8 *arg1) {
-    BattleAudioPoint origin = D_841839C0;
-    BattleAudioPoint reference = D_841839CC;
+    Vec3f origin = D_841839C0;
+    Vec3f reference = D_841839CC;
     f32 distance;
     s16 angle;
     s16 pitch;
@@ -740,8 +740,8 @@ void func_84112EDC(u8 *arg0) {
     *(s16 *)(arg0 + 0x7F4) = 0;
 }
 
-extern s32 func_80041FD0(u8 *, u16, F12State, s32);
-void func_84112FD0(u8 *arg0, u16 arg1, F12State arg2, s32 arg3) {
+extern s32 func_80041FD0(u8 *, u16, Func80041FA0State, s32);
+void func_84112FD0(u8 *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     func_80041FD0(arg0, arg1, arg2, arg3);
 }
 
@@ -1894,7 +1894,7 @@ void func_84116460(u8 *arg0) {
     *(u16 *)(arg0 + 0x65C) = *(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8(arg0)] + 0xC);
     index = func_8411E1F8(arg0);
     value = func_8006456C(*(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8(arg0)] + 0x14));
-    func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(F12State *)(((u8 (*)[0x10])D_84193DD0)[index] + 0x18), value);
+    func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(Func80041FA0State *)(((u8 (*)[0x10])D_84193DD0)[index] + 0x18), value);
     func_84108A10(arg0);
     func_841126C8((s32)arg0);
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
@@ -3649,7 +3649,7 @@ void BattleAnim_ResetPackedModelState(u8 *arg0) {
     model.format_input = ((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2];
     variant = func_8006456C(model.format_input);
     func_84112FD0(*(u8 **)(arg0 + 1472), *(u16 *)(arg0 + 1628),
-        *(F12State *)(((u8 (*)[16])(D_84193DD0 + 16))[model.side] + 8), variant);
+        *(Func80041FA0State *)(((u8 (*)[16])(D_84193DD0 + 16))[model.side] + 8), variant);
     *(s32 *)(arg0 + D_841911F4 * 4 + 1480) = D_84183D50;
 }
 
@@ -3695,7 +3695,7 @@ void func_8411A964(u8 *arg0) {
     saved = (u8)func_8411E1F8((s32)arg0);
     second = func_8411E1F8((s32)arg0);
     result = func_8006456C(*(u16 *)((u8 *)D_84193DD0 + (second << 4) + 0x14));
-    func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(F12State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result);
+    func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(Func80041FA0State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result);
     func_841126C8((s32)arg0);
     *(s32 *)((u8 *)arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
@@ -3796,7 +3796,7 @@ void BattleAnim_Dispatch_101(u8 *arg0) {
 
 extern s32 func_8006456C(s32);
 extern u8 * D_84193DD0;
-void BattleAnim_Dispatch_099(u8 *arg0) { s32 first; s32 second; u8 saved; s32 result; first = func_8411E1F8((s32)arg0); *(u16 *)(arg0 + 0x65C) = *(u16 *)((u8 *)D_84193DD0 + (first << 4) + 0xC); saved = (u8)func_8411E1F8((s32)arg0); second = func_8411E1F8((s32)arg0); result = func_8006456C(*(u16 *)((u8 *)D_84193DD0 + (second << 4) + 0x14)); func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(F12State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result); *(u8 *)(arg0 + 0x7F6) = 3; }
+void BattleAnim_Dispatch_099(u8 *arg0) { s32 first; s32 second; u8 saved; s32 result; first = func_8411E1F8((s32)arg0); *(u16 *)(arg0 + 0x65C) = *(u16 *)((u8 *)D_84193DD0 + (first << 4) + 0xC); saved = (u8)func_8411E1F8((s32)arg0); second = func_8411E1F8((s32)arg0); result = func_8006456C(*(u16 *)((u8 *)D_84193DD0 + (second << 4) + 0x14)); func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(Func80041FA0State *)((u8 *)D_84193DD0 + (saved << 4) + 0x18), result); *(u8 *)(arg0 + 0x7F6) = 3; }
 
 extern void func_800231A0(int, s16, s32, ...);
 extern s32 func_800427B8(s32);
@@ -4070,7 +4070,7 @@ void func_8411B75C(u8 *arg0) {
     *(s16 *)(arg0 + 0x7E8) = 0;
     index = func_8411E1F8((s32)arg0);
     value = func_8006456C(*(u16 *)(((u8 (*)[0x10])D_84193DD0)[func_8411E1F8((s32)arg0)] + 0x14));
-    func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(F12State *)(((u8 (*)[0x10])D_84193DD0)[index] + 0x18), value);
+    func_84112FD0(*(u8 **)(arg0 + 0x5C0), *(u16 *)(arg0 + 0x65C), *(Func80041FA0State *)(((u8 (*)[0x10])D_84193DD0)[index] + 0x18), value);
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
 
@@ -4222,7 +4222,7 @@ void BattleAnim_InitializePackedModelState(u8 *arg0) {
     model.format_input = ((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2];
     variant = func_8006456C(model.format_input);
     func_84112FD0(*(u8 **)(arg0 + 1472), *(u16 *)(arg0 + 1628),
-        *(F12State *)(((u8 (*)[16])(D_84193DD0 + 16))[model.side] + 8), variant);
+        *(Func80041FA0State *)(((u8 (*)[16])(D_84193DD0 + 16))[model.side] + 8), variant);
     *(s32 *)(arg0 + D_841911F4 * 4 + 1480) = D_84183D50;
 }
 
@@ -4989,7 +4989,7 @@ void BattleAnim_InitializeActorFromSide(u8 *arg0) {
     *(s16 *)(arg0 + 1628) = *(s16 *)(arg0 + 1624) = ((s16 (*)[8])D_84193DD0)[func_8411E1F8((s32)arg0)][6];
     side = func_8411E1F8((s32)arg0);
     variant = func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]);
-    func_84112FD0(*(u8 **)(arg0 + 1472), *requested_species, *(F12State *)(((u8 (*)[16])(D_84193DD0 + 16))[side] + 8), variant);
+    func_84112FD0(*(u8 **)(arg0 + 1472), *requested_species, *(Func80041FA0State *)(((u8 (*)[16])(D_84193DD0 + 16))[side] + 8), variant);
     func_800428F8(*(s32 *)(arg0 + 1472));
     func_8411281C(arg0);
     func_84113014(arg0);

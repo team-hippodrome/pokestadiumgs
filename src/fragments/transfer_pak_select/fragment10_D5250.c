@@ -23,9 +23,8 @@ void func_82800620(s32 arg0, s32 arg1, f32 arg2) {
     func_8004D19C(D_82802890[arg1][arg0][0], D_82802890[arg1][arg0][1], func_8004C990(0x36, 0), 0, 0);
 }
 void func_82800864(f32 arg0, s16* arg1) {
-    typedef struct { s16 x; s16 y; } Point;
     extern f32 D_82802830;
-    extern Point D_828028C0[];
+    extern Vec2s D_828028C0[];
 
     s32 index;
     f32 fraction;

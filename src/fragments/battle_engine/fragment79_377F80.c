@@ -551,18 +551,18 @@ f32 func_841095DC(void) {
     return var_ft1 * D_84188E2C;
 }
 
-extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
+extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 extern s32 func_8411EE5C(u8 *arg0);
 extern s32 func_8411EE64(u8 *arg0);
 extern s32 func_8411EE6C(u8 *arg0);
-void func_84109630(u8 *arg0, ParticleVec3f *pos) {
-    ParticleVec3f offset;
-    ParticleVec3f rotated;
+void func_84109630(u8 *arg0, Vec3f *pos) {
+    Vec3f offset;
+    Vec3f rotated;
 
     offset.x = (s8)func_8411EE5C(arg0);
     offset.y = (s8)func_8411EE64(arg0);
     offset.z = (s8)func_8411EE6C(arg0);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(ParticleVec3s *)(arg0 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)(arg0 + 0x1E));
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;
@@ -609,12 +609,12 @@ void func_841098C0(s32 arg0) {
 }
 
 /* mkdraft:func_841098FC begin */
-extern s32 func_8003C9B8(u8 *, s16, ParticleVec3f *);
+extern s32 func_8003C9B8(u8 *, s16, Vec3f *);
 extern f32 func_8411E1BC(u8 *);
 extern s32 func_8411E1F8(s32);
 
 
-void func_841098FC(ParticleVec3f *arg0) {
+void func_841098FC(Vec3f *arg0) {
     if (func_8003C9B8(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
         arg0->x = *(f32 *)(D_8419019C + 0x24);
         arg0->z = *(f32 *)(D_8419019C + 0x2C);
@@ -638,14 +638,14 @@ void func_841098FC(ParticleVec3f *arg0) {
 extern s32 func_8411E46C(u8 *, s32);
 extern s32 func_8411E580(u8 *, s32);
 extern s32 func_8411ED40(u8 *, s32);
-void func_84109A18(u8 *arg0, ParticleVec3f *pos) {
-    ParticleVec3f offset;
-    ParticleVec3f rotated;
+void func_84109A18(u8 *arg0, Vec3f *pos) {
+    Vec3f offset;
+    Vec3f rotated;
 
     offset.x = (s8)func_8411E46C(arg0, D_8419018C);
     offset.y = (s8)func_8411E580(arg0, D_8419018C);
     offset.z = (s8)func_8411ED40(arg0, D_8419018C);
-    ParticleMath_RotateVec3fY(&rotated, offset, *(ParticleVec3s *)(arg0 + 0x1E));
+    ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)(arg0 + 0x1E));
     pos->x += rotated.x;
     pos->y += rotated.y;
     pos->z += rotated.z;
@@ -662,10 +662,10 @@ void func_84109B1C(s32 arg0) {
 // OwnerLinkedFourStream_Start passes position by value and consumes a particle handle.
 //@src/fragments/79/fragment79_3D4060.c
 //!bug Retail stub falls through without defining its return value.
-u8 *func_84109B88(ParticleStubPosition position, u8 kind) {
+u8 *func_84109B88(Vec3f position, u8 kind) {
 }
 
 void func_84109B9C(u8 *arg0) {}
 
-void func_84109BA4(u8 *particle, ParticleStubPosition position) {
+void func_84109BA4(u8 *particle, Vec3f position) {
 }

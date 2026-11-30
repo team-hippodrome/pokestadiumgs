@@ -3127,7 +3127,7 @@ void func_83306D0C(void) {
         M2C_FIELD(&D_8330AA70, f32 *, 0x38) = (f32) M2C_FIELD(&D_8330AA70, f32 *, 0x34);
         M2C_FIELD(&D_8330A2B0, s32 *, 0) = 7;
         M2C_FIELD(&D_8330AA70, f32 *, 0x30) = (f32) M2C_FIELD(&D_8330AA70, f32 *, 0x38);
-        *(unk_D_8330907C *) &D_8330AC08 = *(unk_D_8330907C *) D_8330907C;
+        *(Func833003B0Blob *) &D_8330AC08 = *(Func833003B0Blob *) D_8330907C;
         func_800225C4(10);
         StageContext_SetClearColor(1);
         StageFade_StartFromTransparent(20);

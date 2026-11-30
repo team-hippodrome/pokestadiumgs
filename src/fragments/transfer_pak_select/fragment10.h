@@ -3,20 +3,13 @@
 
 #include "global.h"
 
-
 typedef struct {
-    s16 x;
-    s16 y;
-} Point;
-
-typedef struct {
-    Point p[4];
+    Vec2s p[4];
 } PointRow;
 
 typedef struct {
     PointRow row[2];
 } PointGrid;
-
 
 /* Function prototypes */
 void func_82800020(u8 *arg0, s16 *arg1, s32 arg2);

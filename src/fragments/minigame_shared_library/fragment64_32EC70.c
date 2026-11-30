@@ -37,13 +37,13 @@ void func_87F0C094(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5,
 //@src/fragments/64/fragment64_32EC70.c
 
 
-extern void func_80035A10(Vec3f_87F0C0FC *arg0);
+extern void func_80035A10(Vec3f *arg0);
 
 
 void func_87F0C0FC(unk_87F0C0FC *arg0) {
-    Vec3f_87F0C0FC dir;
-    Vec3f_87F0C0FC lateral;
-    Vec3f_87F0C0FC up;
+    Vec3f dir;
+    Vec3f lateral;
+    Vec3f up;
 
     up.x = 0.0f;
     up.y = 1.0f;

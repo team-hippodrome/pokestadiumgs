@@ -247,7 +247,7 @@ extern void MainPool_FinalizeAllocation(void *);
 /* Camera prefix shared with the geometry renderer. */
 //@src/229E0.c
 
-extern void Camera_ComputeEyeFromAngles(Fragment22Vec3f *, Fragment22Vec3f *, f32, s16, s16);
+extern void Camera_ComputeEyeFromAngles(Vec3f *, Vec3f *, f32, s16, s16);
 void func_82700604(void) {
     Fragment22Camera *camera;
     void *pool;
@@ -287,13 +287,13 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {
-    Fragment22BackgroundTexture *texture;
+    TextureRenderHeader *texture;
     s32 slice;
     s32 row;
     s32 offset;
     s32 y;
 
-    texture = (Fragment22BackgroundTexture *)func_8004C990(339, 0);
+    texture = (TextureRenderHeader *)func_8004C990(339, 0);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
     gDPSetEnvColor(D_800D0510++, 255, 255, 230, 255);

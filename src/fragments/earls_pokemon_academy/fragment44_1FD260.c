@@ -687,8 +687,8 @@ void func_8AF10944(void) {
 }
 
 extern void _bzero(s32 *, s32);
-extern struct MenuRGBA D_8AF26A50;
-extern struct MenuRGBA D_8AF26A54;
+extern Color_RGBA8 D_8AF26A50;
+extern Color_RGBA8 D_8AF26A54;
 
 void func_8AF10AB8(void) {
     u8 *bank;
@@ -712,8 +712,8 @@ void func_8AF10AB8(void) {
             *(s16 *)(record + 4) = i * 0x18;
             *(s32 *)(record + 8) = 0x3B;
             *(s32 *)(record + 0xC) = first + i;
-            *(struct MenuRGBA *)(record + 0x16) = D_8AF26A50;
-            *(struct MenuRGBA *)(record + 0x1A) = D_8AF26A54;
+            *(Color_RGBA8 *)(record + 0x16) = D_8AF26A50;
+            *(Color_RGBA8 *)(record + 0x1A) = D_8AF26A54;
             record += 0x20;
         }
         descriptor += 2;
@@ -1698,13 +1698,13 @@ extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
 extern void func_8AC05F00(void *);
 extern void func_8004B314(s32, s32, s32, s32);
-extern F8AF13718_Color D_8AC081B0[];
+extern Color_RGBA8 D_8AC081B0[];
 extern u32 D_8AF2BDC4;
 
 void func_8AF13718(void) {
     s32 pad;
     s16 *top;
-    F8AF13718_Color *color;
+    Color_RGBA8 *color;
     struct MenuGridEntry *entry;
     s32 col;
     s16 x;
@@ -1716,8 +1716,8 @@ void func_8AF13718(void) {
     u8 alpha;
     s16 py;
     s16 px;
-    F8AF13718_Color *p;
-    F8AF13718_Color tmp;
+    Color_RGBA8 *p;
+    Color_RGBA8 tmp;
     s32 row;
 
     rows = (D_8AF31C40 - 1) / 4 + 1;

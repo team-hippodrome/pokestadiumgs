@@ -650,7 +650,7 @@ void func_8821811C(void) {
     s16 sel;
     Gfx *gx;
     s32 w;
-    Col3 col;
+    Color_RGB8 col;
     s32 c;
     s16 ty;
     s8 buf1DC[8];
@@ -1022,7 +1022,7 @@ void func_8821811C(void) {
         GW(0xE3000C00, 0);
         if (D_88234746 == 3) {
 
-            f32 f; u8 **pq; Col3 colAC;
+            f32 f; u8 **pq; Color_RGB8 colAC;
 
             if (func_880032C4() == 0 || D_889041B4 == 1 || D_889041B4 == 2) {
                 s3 = Envelope_Advance(SB->envAC) & 0xFF; s0 = Envelope_Advance(SB->envB8) & 0xFF; } else { s3 = SB->envAC[3]; s0 = SB->envB8[3];

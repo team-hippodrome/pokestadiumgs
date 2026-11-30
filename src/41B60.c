@@ -205,7 +205,7 @@ void func_800416C8(SceneWorkerMessageLoad *message) {
     MainPool_FinalizeAllocation(pool);
 }
 
-void PokeIcon_LoadResourceList(SceneWorkerMessage *message) {
+void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     s32 fragment;
     S1_MemoryBlock *pool;
     s32 count = 0;
@@ -250,8 +250,8 @@ void func_8004186C(void *arg0)
     s32 size;
     s32 used;
     // func_80041A78 receives an OSMesg and passes it through this void*
-    // parameter; name the SceneWorkerMessage layout for the field accesses.
-    SceneWorkerMessage *message = (SceneWorkerMessage *)arg0;
+    // parameter; name the SceneWorkerMessageLoad layout for the field accesses.
+    SceneWorkerMessageLoad *message = (SceneWorkerMessageLoad *)arg0;
 
     base = (u8 *)D_80126F1C;
     table = ((u8 (*)[0x10])base)[message->id] + 0x10;

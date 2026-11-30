@@ -1200,7 +1200,7 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
         if (selection != 0) {
             *(s16 *)(context + 24) = ((s16 *)(context + 24))[selection];
             *(s16 *)(context + 56) = ((s16 *)(context + 56))[*(s16 *)(state + 136)];
-            *(RecordSelectionTextDimensions *)(context + 88) = ((RecordSelectionTextDimensions *)(context + 88))[*(s16 *)(state + 136)];
+            *(RecordSelectionTextSize *)(context + 88) = ((RecordSelectionTextSize *)(context + 88))[*(s16 *)(state + 136)];
             *(s16 *)(state + 136) = 0;
         }
         break;
@@ -1209,7 +1209,7 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
         if (*(s16 *)(state + 136) != 0) {
             *(s16 *)(context + 24) = ((s16 *)(context + 28))[*(s16 *)(*(u8 **)context + 12)];
             *(s16 *)(context + 56) = ((s16 *)(context + 60))[*(s16 *)(*(u8 **)context + 12)];
-            *(RecordSelectionTextDimensions *)(context + 88) = ((RecordSelectionTextDimensions *)(context + 96))[*(s16 *)(*(u8 **)context + 12)];
+            *(RecordSelectionTextSize *)(context + 88) = ((RecordSelectionTextSize *)(context + 96))[*(s16 *)(*(u8 **)context + 12)];
             *(s16 *)(state + 136) = 0;
         }
         break;
@@ -1217,7 +1217,7 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
         *(s16 *)(context + 20) = 1;
             *(s16 *)(context + 24) = ((s16 *)(context + 28))[*(s16 *)(*(u8 **)context + 12)];
             *(s16 *)(context + 56) = ((s16 *)(context + 60))[*(s16 *)(*(u8 **)context + 12)];
-            *(RecordSelectionTextDimensions *)(context + 88) = ((RecordSelectionTextDimensions *)(context + 96))[*(s16 *)(*(u8 **)context + 12)];
+            *(RecordSelectionTextSize *)(context + 88) = ((RecordSelectionTextSize *)(context + 96))[*(s16 *)(*(u8 **)context + 12)];
         *(s16 *)(state + 136) = 0;
         break;
     }

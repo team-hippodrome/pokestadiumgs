@@ -159,7 +159,7 @@ void func_87D00648(void *arg0, void *arg1, void *arg2) {
     (*(f32 *)((u8 *)(arg0) + (4))) = (f32) ((*(f32 *)((u8 *)(arg2) + (0))) - (*(f32 *)((u8 *)(arg1) + (0))));
 }
 
-s32 func_87D00670(f32 *a, f32 *b, f32 *second, f32 *c, F65Vec2 *d, f32 *first)
+s32 func_87D00670(f32 *a, f32 *b, f32 *second, f32 *c, Vec2f *d, f32 *first)
 {
   f32 p;
   f32 q;
@@ -178,7 +178,7 @@ s32 func_87D00670(f32 *a, f32 *b, f32 *second, f32 *c, F65Vec2 *d, f32 *first)
   return result;
 }
 
-void func_87D00720(f32* a, f32* b, F65Vec2* direction, f32* out, f32* length)
+void func_87D00720(f32* a, f32* b, Vec2f* direction, f32* out, f32* length)
 {
     f32 dx;
     f32 dy;

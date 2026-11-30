@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     s16 x;
     s16 y;
@@ -21,18 +20,6 @@ typedef struct {
     u32 unk8;
     u16 unkC;
 } Func88B003B0State;
-
-typedef float S1_MtxF_t[4][4];
-
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
 
 typedef struct {
     u16 unk_0;
@@ -55,7 +42,6 @@ typedef struct {
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 entries[50][0x14];
 } DeckList_88B052B0;
-
 
 /* Function prototypes */
 void func_88B00020(s16 arg0);

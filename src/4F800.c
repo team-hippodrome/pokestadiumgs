@@ -42,7 +42,7 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
     Node_8004ECD4 *head;
     Node_8004ECD4 *node;
     CallbackNode_8004ECD4 callback;
-    Copy4_8004ECD4 pair;
+    Pair4EC00G pair;
     s16 *coords;
     head = *(Node_8004ECD4 **)((u8 *)arg0 + 0x18);
     node = head;
@@ -55,7 +55,7 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
                 if (callback != NULL) {
                     callback(1, node);
                 }
-                pair = *(Copy4_8004ECD4 *)(D_80128128 + D_80128120 * 4);
+                pair = *(Pair4EC00G *)(D_80128128 + D_80128120 * 4);
                 coords[0] += node->x;
                 coords[1] += node->y;
                 D_80097200[node->type](node, coords[0], coords[1]);
@@ -317,11 +317,11 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
 // Selects the image combiner and render mode, then loads primary and environment colors.
 void UiImageNode_SetRenderState(u8 *node) {
     s32 enabled;
-    UiImageStateColor *primary;
-    UiImageStateColor *environment;
+    Color_RGBA8 *primary;
+    Color_RGBA8 *environment;
 
-    primary = (UiImageStateColor *)(node + 44);
-    environment = (UiImageStateColor *)(node + 48);
+    primary = (Color_RGBA8 *)(node + 44);
+    environment = (Color_RGBA8 *)(node + 48);
     enabled = 1;
     switch (node[40] & 0xF) {
     case 1:
@@ -815,7 +815,7 @@ extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();
 extern void main_pool_pop_state();
 void func_80050B40(void *arg0) {
-    *(Copy8_80050B40 *)arg0 = *(Copy8_80050B40 *)((u8 *)D_801281B0 + 0x2208);
+    *(Copy8_80050994 *)arg0 = *(Copy8_80050994 *)((u8 *)D_801281B0 + 0x2208);
     GbTower_SetPollMask(D_801281B8);
     osViBlack(1);
     Display_ApplyPendingVideoMode();

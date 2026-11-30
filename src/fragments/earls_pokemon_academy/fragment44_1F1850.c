@@ -687,7 +687,7 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 s32 func_8AF04A54(s32 arg0, u8 *arg1) {
     s32 pad; // FAKE: never read or written; as the first auto it moves c from sp+0xC
              // to sp+0x10 and the frame from 0x10 to 0x18. Score 31 without it.
-    Func8AF04A54RGBA c;
+    Color_RGBA8 c;
     u8 *cur = &D_8AF2C590;
     u8 *tgt = &D_8AF2C594;
 
@@ -702,8 +702,8 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
         c.b = (tgt[2] * 217 + cur[2] * 75) / 292;
         c.a = (tgt[3] * 217 + cur[3] * 75) / 292;
         arg1[0x28] = 0x22;
-        *(Func8AF04A54RGBA *)(arg1 + 0x2C) = c;
-        *(Func8AF04A54RGBA *)(arg1 + 0x30) = c;
+        *(Color_RGBA8 *)(arg1 + 0x2C) = c;
+        *(Color_RGBA8 *)(arg1 + 0x30) = c;
         break;
     case 1: // karodo: empty arm; without it the switch compiles as an if
         break;

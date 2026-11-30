@@ -632,7 +632,7 @@ void func_83502BFC(void)
 {
   s32 timer;
   s32 table[4];
-  *((Table4 *) table) = *((Table4 *) D_83503D34);
+  *((Quad800548C4 *) table) = *((Quad800548C4 *) D_83503D34);
   func_800498C4();
   func_800496A4(0x10, 1);
   Font_EnableTwoCycleTexturing();

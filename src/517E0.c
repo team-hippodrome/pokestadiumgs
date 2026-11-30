@@ -35,9 +35,9 @@ void func_80050BE0(void) {
 }
 
 s32 func_80050CAC(s32 arg0, s32 arg1) {
-    struct Func80050CACEntry *temp_v0;
+    Func80051780Entry *temp_v0;
     s32 var_v1 = 0;
-    temp_v0 = (struct Func80050CACEntry *)((u8 *)&D_801281C0 + (arg0 * 0xC));
+    temp_v0 = (Func80051780Entry *)((u8 *)&D_801281C0 + (arg0 * 0xC));
     if ((temp_v0->unk0 & 1) != 0) {
         if (arg1 == 0) {
             var_v1 = temp_v0->unk4;
@@ -1370,10 +1370,10 @@ void func_80054210(Pair80054210 *arg0) {
 }
 
 extern s32 _bcmp(const void *, const void *, s32);
-void func_80054248(Func80054248Pair *arg0) {
-    Func80054248Pair *temp_v0;
-    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x14, sizeof(Func80054248Pair)) != 0) {
-        temp_v0 = (Func80054248Pair *)((u8 *)func_80051138(0) + 0x14);
+void func_80054248(Pair80054210 *arg0) {
+    Pair80054210 *temp_v0;
+    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x14, sizeof(Pair80054210)) != 0) {
+        temp_v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x14);
         *temp_v0 = *arg0;
         func_80051BF0(0x14, 0, 2);
     }
@@ -1509,8 +1509,8 @@ u8 func_800547F4(u8 arg0) {
 }
 
 
-void func_8005487C(Quad8005487C *arg0) {
-    Quad8005487C *v0 = (Quad8005487C *)((u8 *)func_80051138(0) + 0x4);
+void func_8005487C(Quad800548C4 *arg0) {
+    Quad800548C4 *v0 = (Quad800548C4 *)((u8 *)func_80051138(0) + 0x4);
     *arg0 = *v0;
 }
 
@@ -1529,16 +1529,16 @@ void func_800548C4(Quad800548C4 *arg0) {
 }
 
 
-void func_8005493C(Pair8005493C *arg0) {
-    Pair8005493C *v0 = (Pair8005493C *)((u8 *)func_80051138(0) + 0x4C);
+void func_8005493C(Pair80054210 *arg0) {
+    Pair80054210 *v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x4C);
     *arg0 = *v0;
 }
 
 extern s32 _bcmp(const void *, const void *, s32);
-void func_80054974(Func80054974Pair *arg0) {
-    Func80054974Pair *temp_v0;
-    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x4C, sizeof(Func80054974Pair)) != 0) {
-        temp_v0 = (Func80054974Pair *)((u8 *)func_80051138(0) + 0x4C);
+void func_80054974(Pair80054210 *arg0) {
+    Pair80054210 *temp_v0;
+    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x4C, sizeof(Pair80054210)) != 0) {
+        temp_v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x4C);
         *temp_v0 = *arg0;
         func_80051BF0(0x14, 0, 2);
     }
@@ -1655,12 +1655,12 @@ extern void _bcopy(void *, void *, s32);
 
 
 s32 func_80054E48(s32 arg0) {
-    struct Func80050CACEntry *entry;
+    Func80051780Entry *entry;
     s32 result;
     s32 temp;
     s32 count;
     s32 offset;
-    entry = (struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC);
+    entry = (Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC);
     temp = (u32)D_800972B0[arg0] >> 7;
     result = 0;
     if ((entry->unk0 & 1) && (entry->unk0 & 2)) {
@@ -1735,14 +1735,14 @@ s32 func_800550E8(s32 arg0) {
     s32 size;
     void *data;
     size = D_800972B0[arg0];
-    if (((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk4 == 0) {
+    if (((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk4 == 0) {
         data = (void *)main_pool_alloc_with_func(size * 2, 0, arg0 + 0x424E4B30, (s32)Save_ResetBank);
         if (data != 0) {
             _bzero(data, size * 2);
-            ((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk4 = (s32)data;
-            ((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8 = (s32)data + size;
+            ((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk4 = (s32)data;
+            ((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8 = (s32)data + size;
             func_80003E84((s32)data, arg0 << 7, (u32)size >> 7, 0);
-            func_80003E84(((struct Func80050CACEntry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8, (arg0 << 7) + 0x200, (u32)size >> 7, 0);
+            func_80003E84(((Func80051780Entry *)((u8 *)&D_801281C0 + arg0 * 0xC))->unk8, (arg0 << 7) + 0x200, (u32)size >> 7, 0);
             result = 1;
         }
     }

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     u8 *pc;
     u8 *stack[4];
@@ -25,8 +24,6 @@ typedef struct { AudioLayerDisableFlags flags; u8 unknown01[95]; AudioChannelPre
 typedef struct { u32 enabled:1; u32 finished:1; u32 stop:1; u32 continuous_notes:1; u32 low:28; } AudioLayerUpdateWordFlags;
 
 typedef struct { AudioLayerUpdateWordFlags flags; u8 unknown04[22]; s16 delay; s16 gate; u8 unknown1E[30]; void *note; } AudioLayerUpdatePrefix;
-
-typedef struct { u32 enabled:1; u32 finished:1; u32 stop:1; u32 continuous_notes:1; u32 low:28; } AudioLayerPrepareFlags;
 
 typedef struct {
     /* 0x0 */ u16 vibratoRateStart;
@@ -257,7 +254,6 @@ typedef struct {
 } AudioPreallocatedChannel;
 
 typedef struct { u8 unknown00[56]; AudioPreallocatedChannel *channels[16]; } AudioPreallocatePlayer;
-
 
 /* Function prototypes */
 s32 func_8001C1C0(u8 **arg0, u8 arg1);

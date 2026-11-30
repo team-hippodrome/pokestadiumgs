@@ -9,13 +9,6 @@ typedef struct unk_D_86A443F0_108 {
     /* 0x08 */ s32 values[5];
 } unk_D_86A443F0_108; // size = 0x1C
 
-typedef union Fragment60Color {
-    struct {
-        u8 r, g, b, a;
-    };
-    u32 rgba;
-} Fragment60Color;
-
 typedef struct unk_D_86A443F0 {
     /* 0x0000 */ s32 unk_0000; // func_86A06D04 compares it against multiples of D_86A0F8E4
     /* 0x0004 */ f32 position[4][2]; // ground-plane x, z; func_86A0B7F0 and func_86A0BA80 copy them to object x and z
@@ -42,8 +35,8 @@ typedef struct unk_D_86A443F0 {
     /* 0x0E38 */ s32 unk_0E38[4]; // effect timer; func_86A095A0 draws the effect while nonzero and counts it down
     /* 0x0E48 */ u8 unk_0E48[4][2]; // func_86A0B5CC passes the player's pair to func_8002781C
     /* 0x0E50 */ char unk_0E50[4];
-    /* 0x0E54 */ Fragment60Color unk_0E54; // func_86A07334 blends from this color to unk_0E58
-    /* 0x0E58 */ Fragment60Color unk_0E58; // both are refilled from D_86A464C0 every 10 frames
+    /* 0x0E54 */ Color_RGBA8_u32 unk_0E54; // func_86A07334 blends from this color to unk_0E58
+    /* 0x0E58 */ Color_RGBA8_u32 unk_0E58; // both are refilled from D_86A464C0 every 10 frames
     /* 0x0E5C */ s32 unk_0E5C; // frame counter 0-59 that func_86A07334 advances
     /* 0x0E60 */ char unk_0E60[4];
     /* 0x0E64 */ s16 unk_0E64[4]; // func_86A06400 stores the heading from MathUtil_Atan2s
@@ -58,7 +51,6 @@ typedef struct unk_D_86A443F0 {
     /* 0x16A4 */ s32 unk_16A4;
     /* 0x16A8 */ f32 unk_16A8[5][2]; // x, z pairs; five entries reach D_86A45AC0, the next symbol
 } unk_D_86A443F0; // size = 0x16D0
-
 
 typedef struct {
     s32 count;
@@ -113,8 +105,6 @@ typedef struct {
     s32 pad[2];
 } F60Ent;
 
-typedef struct { f32 x; f32 y; } F60C7Pair;
-
 typedef struct {
     f32 x;
     f32 z;
@@ -132,7 +122,6 @@ typedef struct {
     s32 pad;
     Pair pair;
 } Local;
-
 
 /* Function prototypes */
 s32 func_86A00020(s32 arg0, void *camera);

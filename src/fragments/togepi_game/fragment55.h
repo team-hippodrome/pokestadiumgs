@@ -82,7 +82,6 @@ typedef struct State86703DF4 {
     u8 padA8[4];
 } State86703DF4;
 
-
 typedef struct {
     u8 unk00[0x24];
     s32 count;
@@ -116,10 +115,7 @@ typedef struct { s32 index; u8 unk04[0xA8]; } Stage55VariantIndex;
 
 typedef struct { u8 pad38[0x38]; s32 index; u8 pad3C[0x0C]; f32 out48; f32 out4C; f32 out50; f32 in54; f32 out58; } State86706A30;
 
-typedef union S1_arg1_func_80010CA8 { struct { s16 unk_00; s8 unk_02; s8 unk_03; }; u32 raw; } ColorAdjustment;
-
 typedef struct { u8 pad00[0x30]; f32 sx; f32 sy; f32 sz; u8 tail[0x12C]; } Model86726A48;
-
 
 /* Function prototypes */
 void func_86700020(s32 arg0, s32 arg1);

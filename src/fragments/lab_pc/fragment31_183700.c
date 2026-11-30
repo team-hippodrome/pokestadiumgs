@@ -921,9 +921,9 @@ extern s32 func_8800005C(void);
 // unk_00 is a pointer, unk_04 and unk_15 are the bytes this function reads. The
 // remaining fields are not identified.
 
-extern Color183700 D_88005FA0;
-extern void func_880006E0(Color183700 *);
-extern Color183700 *Color_SetRGB(Color183700 *, s32, s32, s32);
+extern Color88217F70 D_88005FA0;
+extern void func_880006E0(Color88217F70 *);
+extern Color88217F70 *Color_SetRGB(Color88217F70 *, s32, s32, s32);
 
 // Draw the rows of one column's scroll window that are visible in the list: each row is
 // 27 pixels tall, the first row sits at y = 128 above the window's residual offset, and
@@ -932,7 +932,7 @@ void func_88212A94(u8 column, u8 limit) {
     s16 x;
     s16 y;
     u32 row;
-    Color183700 gray;
+    Color88217F70 gray;
     unk_func_88212A94 **entry;
 
     entry = (unk_func_88212A94 **)(((unk_D_88A01C30_20 *)(D_88A01C30 + 0x20))[column].unk_00 +

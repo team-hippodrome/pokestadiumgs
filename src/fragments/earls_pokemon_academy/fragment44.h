@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_func_8AF0007C {
     u32 unk_00;
     s16 unk_04;
@@ -67,8 +66,6 @@ struct UnkEntry8 {
 };
 
 typedef struct { s32 unk_0; } unk_D_8AF2BFB4;
-
-typedef struct { u8 r, g, b, a; } Func8AF04A54RGBA;
 
 typedef struct {
     u8 unk_000[0x4B0];
@@ -135,13 +132,6 @@ typedef struct R2Obj {
     /* 0x32 */ u16 y;
 } R2Obj;
 
-struct MenuRGBA {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-};
-
 struct MenuGridEntry {
     u8 kind;
     u8 palette;
@@ -154,27 +144,12 @@ struct MenuScrollState {
 };
 
 typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} F8AF13718_Color;
-
-typedef struct {
     u32 w;
 } F8AF13718_Word;
 
 typedef struct {
     u32 unk_00[321];
 } unk_func_8AF145B4;
-
-typedef struct {
-    u8 r, g, b, a;
-} Color;
-
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF166E0;
 
 typedef struct Unk8AF19CB0 {
     u8 unk0;
@@ -190,12 +165,6 @@ typedef struct {
     /* 0x4 */ s16 dir;
     /* 0x6 */ s16 unk[4];
 } ScrollState; // size = 0xE
-
-typedef struct { u32 words[0x52C / 4]; } Snapshot_8AF1DB40;
-
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF1DC14;
 
 typedef struct { u16 h[7]; } Blob14_8AF1DCD4;
 
@@ -219,24 +188,6 @@ typedef struct {
     u8 padB8[0x4B8];
 } Buf8AF1DCD4;
 
-typedef struct Snapshot_8AF1E45C {
-    u32 words[0x52C / 4];
-} Snapshot_8AF1E45C;
-
-typedef struct Payload_8AF1E4B8 {
-    u32 words[0x504 / 4];
-} Payload_8AF1E4B8;
-
-typedef struct {
-    u32 words[0x52C / 4];
-} Snapshot_8AF1E9D4;
-
-typedef struct Payload_8AF1EA34 {
-    u32 words[0x504 / 4];
-} Payload_8AF1EA34;
-
-typedef struct { u16 h[7]; } Hdr14_8AF1EAC8;
-
 typedef struct {
     u8 pad0[4];
     s32 type;
@@ -246,31 +197,15 @@ typedef struct {
     s16 w;
 } Func8AF1F130Arg;
 
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF1F378;
-
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF209E4;
-
-
 typedef struct Fragment44ImageReference {
     s32 value;
 } Fragment44ImageReference;
-
-
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF20F64;
 
 typedef struct unk_func_8AF21C58 {
     u8 unk_00[64];
     s16 unk_40;
     u8 unk_42[2];
 } unk_func_8AF21C58;
-
-struct RGB { u8 r, g, b; };
 
 typedef struct {
     u16 unused;
@@ -298,7 +233,6 @@ typedef struct {
     /* 0x2 */ u8 b : 8;
     /* 0x3 */ u8 c : 8;
 } unk_func_8AF25A84;
-
 
 /* Function prototypes */
 s32 func_8AF00020(void);

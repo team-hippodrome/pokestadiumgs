@@ -581,7 +581,7 @@ extern u8 *D_86416C00;
 
 
 void func_86401920(void *arg0, void *arg1) {
-    Vec3 v;
+    Vec3f v;
     f32 dist;
     f32 diff;
     u8 *pa;

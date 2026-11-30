@@ -2,9 +2,9 @@
 #include "fragment26.h"
 
 
-extern Vec3Local D_8100614C;
-extern Vec3Local D_81006158;
-extern Vec3Local D_81006164;
+extern Vec3f D_8100614C;
+extern Vec3f D_81006158;
+extern Vec3f D_81006164;
 void func_81003E60(Func81003E60State *arg0) {
     arg0->active = 0;
     arg0->position = D_8100614C;
@@ -40,18 +40,18 @@ void func_81003F44(void) {
 
 extern ParticleEffectModel26 *D_8009491C;
 extern ParticleTriggerFrames26 D_81006020[];
-extern Vec3Local D_81006188;
+extern Vec3f D_81006188;
 extern void *func_8003936C(s32);
 // Initializes an inactive slot from the current and parent matrix origins.
 // Species select particle scale, position jitter, velocity, and slot count.
 void Particle31_SpawnSpeciesEffect(Func81003E60State *slot) {
     s32 i;
-    Vec3Local origin;
-    Vec3Local position;
-    Vec3Local direction;
+    Vec3f origin;
+    Vec3f position;
+    Vec3f direction;
     s32 limit;
     f32 length;
-    Vec3Local scale = D_81006188;
+    Vec3f scale = D_81006188;
     f32 sx;
     f32 sy;
     f32 sz;
@@ -245,7 +245,7 @@ void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot) {
 // Rendering consumes the first eight texture frames (particle age 0 through 15).
 // This view describes the accessed prefix of the callback's resource table.
 extern u8 *D_80094920;
-extern ParticleRgb26 D_81006194, D_81006198, D_8100619C, D_810061A0;
+extern Color_RGB8 D_81006194, D_81006198, D_8100619C, D_810061A0;
 extern u8 *D_80094908;
 extern void func_80070DEC(f32 [4][4], void *);
 extern void MtxF_Copy(u32 *, u32 *);
@@ -265,12 +265,12 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
     f32 y;
     f32 x;
     ParticleEffectModel26 *model;
-    ParticleRgb26 primary = D_81006194;
-    ParticleRgb26 environment = D_81006198;
-    ParticleRgb26 alternate_primary = D_8100619C;
-    ParticleRgb26 alternate_environment = D_810061A0;
-    ParticleRgb26 *primary_color;
-    ParticleRgb26 *environment_color;
+    Color_RGB8 primary = D_81006194;
+    Color_RGB8 environment = D_81006198;
+    Color_RGB8 alternate_primary = D_8100619C;
+    Color_RGB8 alternate_environment = D_810061A0;
+    Color_RGB8 *primary_color;
+    Color_RGB8 *environment_color;
     Func81003E60State *slot;
     ParticleRenderResources26 *resources;
 

@@ -426,7 +426,7 @@ void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, 
     }
 }
 
-extern struct Fragment13Rgb D_82407870;
+extern Color_RGB8 D_82407870;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800496A4(s32, s32);
@@ -441,7 +441,7 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
     s32 x;
     s32 index;
     f32 fraction;
-    struct Fragment13Rgb tint;
+    Color_RGB8 tint;
     f32 pulse;
     s32 clip_y;
     s32 clip_height;
@@ -1287,8 +1287,8 @@ void func_82405BAC(s32 arg0, void *arg1) {
     }
 }
 
-extern struct Fragment13MotionVector D_82408F20;
-extern struct Fragment13MotionVector D_82408F2C;
+extern Vec3f D_82408F20;
+extern Vec3f D_82408F2C;
 
 void Fragment13_ResetGroupCamera(struct Fragment13CameraState *arg0) {
     arg0->target = D_82407370[arg0->group].target;
@@ -1317,9 +1317,9 @@ extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_80006158(void);
 void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s32 arg2, s32 arg3) {
     s32 i;
-    struct Fragment13MotionVector *target;
+    Vec3f *target;
     s32 info[4];
-    struct Fragment13MotionVector position;
+    Vec3f position;
     arg0->handle = handle;
     Fragment13_InitGroupedList(&arg0->list);
     Fragment13_InitAvailableGroupedList(&arg0->list, handle);
@@ -1376,7 +1376,7 @@ s32 func_82405EE0(s32 arg0, void *arg1) {
     return 1;
 }
 
-s32 Fragment13_StepVectorToward(struct Fragment13MotionVector *arg0, struct Fragment13MotionVector *arg1, f32 step) {
+s32 Fragment13_StepVectorToward(Vec3f *arg0, Vec3f *arg1, f32 step) {
     f32 dx, dy, dz;
     f32 distance;
 
@@ -1419,9 +1419,9 @@ void func_82406060(void *arg0) {
     f32 time_scale;
     f32 x_step;
     f32 z_step;
-    struct Fragment13MotionVector position;
-    struct Fragment13MotionVector target_position;
-    struct Fragment13MotionVector target_velocity;
+    Vec3f position;
+    Vec3f target_position;
+    Vec3f target_velocity;
     // FAKE: declared, never referenced. Retail reserves 0x3C bytes of locals,
     // and without this word the 0x20 spill slot moves to 0x1C (score 28).
     f32 pad_a;
@@ -1449,7 +1449,7 @@ void func_82406060(void *arg0) {
         func_800226C0(3);
         result = 1;
     } else if ((*(u16 *)((u8 *)&D_800CE050 + 0x1C)) & 0x8000) {
-        position = *((struct Fragment13MotionVector *)((u8 *)arg0 + 0x180));
+        position = *((Vec3f *)((u8 *)arg0 + 0x180));
         result = func_82407170(&position);
         *((s32 *)((u8 *)arg0 + 0x1E0)) = result;
         *((s32 *)((u8 *)arg0 + 0x1DC)) = result;
@@ -1886,7 +1886,7 @@ f32 Fragment13_GetInterpolatedListPosition(void *arg0) {
     return ((f32)end - base) * factor + base;
 }
 
-s32 Fragment13_FindNearestGroup(struct Fragment13MotionVector *arg0) {
+s32 Fragment13_FindNearestGroup(Vec3f *arg0) {
     s32 best = 100000000;
     s32 nearest = 0;
     s32 i;

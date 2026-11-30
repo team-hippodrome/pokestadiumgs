@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment49.h"
 
-
 void func_86100020(s8 *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 value;
 
@@ -119,7 +118,6 @@ end:
     func_86100120();
 }
 
-
 extern void func_86105C30(f32);
 void func_861003A4(void) {
     func_86105C30(-((f32)*(u8 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)D_8610AD20 + 0x8FD0) + 1) / 255.0f) * 444.18225f + 213.68527f);
@@ -231,7 +229,6 @@ void func_86100728(void) {
 /* mkdraft:func_86100790 begin */
 extern s32 StageContext_GetFadeMode(void);
 extern void func_87F0277C(s32);
-
 
 void func_86100790(void) {
     if (StageContext_GetFadeMode() == 0) {
@@ -502,14 +499,13 @@ extern f32 func_87D005E8(f32 *, f32 *, f32 *);
 void func_8610109C(void *arg0, void *arg1) {
 #define a ((u8 *)arg0)
 #define b ((u8 *)arg1)
-    typedef struct { f32 x, y, z; } Vec;
-    Vec delta;
+    Vec3f delta;
     f32 dist;
-    Vec normal;
-    Vec vel;
+    Vec3f normal;
+    Vec3f vel;
     f32 dot;
-    Vec aa;
-    Vec bb;
+    Vec3f aa;
+    Vec3f bb;
     s32 flagA;
     f32 scale;
     f32 factorA;
@@ -537,9 +533,9 @@ void func_8610109C(void *arg0, void *arg1) {
     factorB = 0.6f;
     goto done_special;
 special:
-        aa = *(Vec *)(a + 0x10);
+        aa = *(Vec3f *)(a + 0x10);
         func_87D005E8((f32 *)&aa, &aa.y, &aa.z);
-        bb = *(Vec *)(b + 0x10);
+        bb = *(Vec3f *)(b + 0x10);
         scale = func_87D005E8((f32 *)&bb, &bb.y, &bb.z);
         factorA = 0.8f;
         factorB = 0.8f;
@@ -669,7 +665,6 @@ extern f32 func_861015AC(f32, f32);
 extern f32 func_86101758(f32, f32);
 extern float sqrtf(float);
 
-
 s32 func_86101964(f32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     u8 *node;
     u8 *result;
@@ -738,7 +733,6 @@ f32 func_86101AEC(s32 arg0, f32 *arg1, f32 *arg2) {
 /* mkdraft:func_86101BD8 begin */
 extern void *D_87F119DC;
 
-
 // Every node of the D_8610AD20 + 0xD38 list is pulled toward the D_87F119DC actor
 // when its x/y distance stays under the actor's limit radius
 // (700 * 0.04 * scale + 19.2) * 0.65 * 1.7, where scale is the f32 at
@@ -756,11 +750,10 @@ extern void *D_87F119DC;
 // the later occurrence, so a comma in the second comparison alone also scores 0
 // while one in the first comparison alone scores 440.
 
-
 void func_86101BD8(f32 *arg0, f32 *arg1) {
     f32 distance;
     f32 limit;
-    Delta86101BD8 delta;
+    Vec3f delta;
     void *node;
 
     node = *(void **)((u8 *)D_8610AD20 + 0xD38);
@@ -959,7 +952,6 @@ s32 *func_86102630(s32 arg0) {
 extern void *D_87F119DC;
 extern s32 func_86101F60(f32 *, f32 *, s32);
 
-
 void func_86102720(void *arg0, void *arg1, f32 arg2) {
     s32 *handle;
     f32 velX;
@@ -992,7 +984,6 @@ void func_86102720(void *arg0, void *arg1, f32 arg2) {
         ((void (*)(void *))arg1)(arg0);
     }
 }
-
 
 void func_86102908(void *arg0, void *arg1) {
     void **entry;
@@ -1076,7 +1067,6 @@ extern void func_86104B2C();
 // delta is applied by func_86101E04 and clamped by func_861023D4. When the target sits within
 // 700 * 0.04 * D_8610AD20[0x9768] of the camera position (+0x48/+0x4C) on both axes,
 // func_86104B2C picks a new random target and the function returns 1, else 0.
-
 
 s32 func_86102C08(void *arg0, s32 arg1) {
     f32 x_delta;
@@ -1322,7 +1312,6 @@ void func_86103384(void)
     }
 }
 
-
 extern u32 func_8003570C(void);
 void func_861034A8(Struct861034A8 *arg0, s32 arg1) {
     f32 scale;
@@ -1463,7 +1452,6 @@ void func_8610362C(void) {
     *(u16 *)(entry + 0x26) = (s32)v;
 }
 
-
 extern void * D_87F119DC;
 void func_86103B74(void) {
     void *temp_v1 = (void *)((u8 *)D_87F119DC + 0x24);
@@ -1577,7 +1565,6 @@ void func_86103C48(void) {
 extern void * D_87F119DC;
 s16 MathUtil_Atan2s(f32 y, f32 x);
 
-
 s32 func_861044EC(void *arg0) {
     f32 x_delta;
     f32 y_delta;
@@ -1666,7 +1653,6 @@ void func_861048FC(void **p) {
     *(f32 *)((u8 *)sp1C + 0x10) = 0;
     *(f32 *)((u8 *)sp1C + 0x50) = 0;
 }
-
 
 void func_86104948(void) {
     typedef struct {
@@ -1834,13 +1820,8 @@ void func_86105204(void) {
         f32 y;
         f32 z;
     } Record86105204;
-    typedef struct {
-        f32 x;
-        f32 y;
-        f32 z;
-    } Vec86105204;
     Record86105204 *target;
-    Vec86105204 delta;
+    Vec3f delta;
     s8 data[2];
     f32 limit;
     f32 dz;
@@ -1903,7 +1884,6 @@ extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern s32 func_8003F210(void *, s32);
 extern void func_87F06430(void *, s32);
-
 
 void func_86105508(void) {
     f32 *pool;
@@ -2086,7 +2066,6 @@ extern s32 func_80001FF0(void);
 extern void func_800279C4(s32);
 extern void func_861072AC(f32);
 
-
 void func_86105CD8(void) {
     struct StageContext {
         u8 pad0[0x708];
@@ -2220,7 +2199,6 @@ void func_86106044(f32 arg0) {
 // Retail builds this threshold as `0.04f * D_8610AD20[0x9768] * 700.0f + 30.0f`; the 0.04f
 // factor is the float word the retail disassembly labels D_8610AC68.
 
-
 s32 func_861060F8(void *arg0, void *arg1) {
     f32 temp_fa0;
     f32 temp_fv0;
@@ -2252,7 +2230,6 @@ s32 func_861060F8(void *arg0, void *arg1) {
 extern void *D_87F119DC;
 extern u32 func_8003570C(void);
 extern void *func_87F0328C(u8 *, s32, f32, f32, f32, f32, s32);
-
 
 void func_861061B0(s32 arg0) {
     /* Typed views of D_8610AD20 and D_87F119DC. Member access is load-bearing
@@ -2461,7 +2438,6 @@ extern s32 func_86106784(void);
 // node in fragment 52.
 //@{src/fragments/52/fragment52_27E4E0.c}
 
-
 void func_86106C54(void) {
     // Flags word +0xC; its four high bits select the stage.
     s32 flags;
@@ -2661,7 +2637,6 @@ void func_861072AC(f32 arg0) {
 
 /* mkdraft:func_86107360 begin */
 
-
 void func_86107360(void) {
     ((Context86107360 *)(u32)D_8610AD20)->s97D8 = 0;
     ((Context86107360 *)(u32)D_8610AD20)->f9768 = 1.0f;
@@ -2733,7 +2708,6 @@ void func_861075DC(void) {
 void func_86107A10(void) {}
 void func_86107A10_padding(void) {}
 
-
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -2743,14 +2717,14 @@ extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_87F08E3C(void *, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern Func86107A20Tint func_87F0AD50(s32, s32, s32);
-extern void *func_8004DFEC(s32, s32, Func86107A20Tint);
+extern Func80041FA0State func_87F0AD50(s32, s32, s32);
+extern void *func_8004DFEC(s32, s32, Func80041FA0State);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_80037E9C(s32, void *);
 extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
-extern Func86107A20Tint D_8610A1E4;
-extern void func_80041FA0(s32, s32, Func86107A20Tint);
+extern Func80041FA0State D_8610A1E4;
+extern void func_80041FA0(s32, s32, Func80041FA0State);
 extern void func_800428F8(s32);
 extern void func_87F024CC(void);
 extern void func_87F0252C(void *, void *, void *, s32);
@@ -2768,7 +2742,6 @@ extern void func_87F00688(void);
 extern void func_800225C4(s32);
 extern u8 D_87F15B70[];
 extern u8 D_87F119C0[];
-
 
 void func_86107A20(void) {
     void *pool;
@@ -2991,7 +2964,6 @@ extern void func_86109F58();
 extern void func_87F01F34(void *);
 extern void func_87F034CC(void *);
 
-
 void func_8610880C(void) {
     s32 var_s0;
     s32 var_s1;
@@ -3124,7 +3096,6 @@ void func_86108BE0(s32 arg0, u32 arg1)
     while (var_s0 != (arg1 * 3));
   }
 }
-
 
 // Same code as func_86108EE4 with the flags table D_8610A0A0; GS marks records from
 // rank 5, and when the active record's value at 4 is at least 9 and above three times
@@ -3497,7 +3468,7 @@ void func_86109AE0(s32 arg0, u8 *arg1) {
         }
         q = *(u8 **)(p + 8);
         dist = sqrtf(*(f32 *)(q + 0x14) * *(f32 *)(q + 0x14) + *(f32 *)(q + 0x10) * *(f32 *)(q + 0x10)) / sqrtf(450.0f);
-        *(Vec_86109AE0 *)(arg1 + 0x24) = *(Vec_86109AE0 *)(q + 0xD0);
+        *(Vec3f *)(arg1 + 0x24) = *(Vec3f *)(q + 0xD0);
         *(f32 *)(arg1 + 0x2C) = *(f32 *)(arg1 + 0x2C) - 20.0f;
         *(f32 *)(arg1 + 0x30) = *(f32 *)(arg1 + 0x34) = *(f32 *)(arg1 + 0x38) = (0.1f * sinv + 2.25f) + (2.25f * dist * 0.5f);
     }

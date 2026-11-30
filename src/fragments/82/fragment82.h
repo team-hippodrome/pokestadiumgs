@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct Fragment82DeckEntryFlags {
     u8 bit7 : 1;
     u8 bit6 : 1;
@@ -83,8 +82,6 @@ typedef struct Fragment82GlobalState {
     u16 width, height;
 } Fragment82GlobalState;
 
-typedef struct Fragment82MenuColor { u8 r, g, b, a; } Fragment82MenuColor;
-
 typedef struct Fragment82MenuRow {
     u8 kind, index;
     s16 start_x, start_y, delta_x, delta_y;
@@ -93,7 +90,7 @@ typedef struct Fragment82MenuRow {
     s16 x, y;
     u16 width, height;
     u8 unk_1C[4];
-    Fragment82MenuColor primary, secondary;
+    Color_RGBA8 primary, secondary;
 } Fragment82MenuRow;
 
 typedef struct {
@@ -136,7 +133,6 @@ typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 co
 typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[0x16]; u8 output23; } Fragment82RateState;
 
 typedef struct { u8 pad0[2]; s16 value2; u8 pad4[2]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; u8 pad16[2]; s16 value18; } Fragment82OffsetState;
-
 
 /* Function prototypes */
 void SpeciesMask_Invert_fragment82(u8 *mask);

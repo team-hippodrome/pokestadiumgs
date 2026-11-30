@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct RosterCopy730BC { s32 words[17]; } RosterCopy730BC;
 
 typedef struct { u32 words[22]; } WholeCopySource88;
@@ -42,11 +41,6 @@ typedef struct {
 typedef char WholeCopySourceSizeCheck[sizeof(WholeCopySource2200)==2200?1:-1];
 
 typedef char WholeCopyDestinationSizeCheck[sizeof(WholeCopyDestination1128)==1128?1:-1];
-
-typedef struct Copy73394 {
-    s32 words[17];
-} Copy73394;
-
 
 /* Function prototypes */
 void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);

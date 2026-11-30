@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 void func_84100020(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x14) |= arg1;
 }
@@ -122,7 +121,6 @@ void func_84100174(u8 *arg0) {
     *(f32 *)(arg0 + 0x1C) = 1.0f;
 }
 
-
 u8 *func_84100260(void) {
     s32 var_v1;
     s32 var_v0;
@@ -194,7 +192,6 @@ extern s32 D_84193DD0;
 // D_84193DD0+8 is one of 0x27/0x2B/0x86/0xB8, silences the 9 channel bytes of D_84190218, and then
 // walks the 300 0x9C-byte records func_84100260 claims from D_8418C950, freeing (func_84104818) the
 // object at 0xC and ticking (func_84100350) each active record that is not muted by its flags.
-
 
 void func_841003AC(s32 arg0) {
     s32 flag;
@@ -384,7 +381,6 @@ u8 *func_841009D8(u8 *out, Func84100688Table **anim, s32 time) {
 
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
 
-
 void func_84100B3C(u8 *arg0) {
     u32 mode;
     u8 *result;
@@ -426,7 +422,6 @@ void func_84100B3C(u8 *arg0) {
         }
     }
 }
-
 
 void func_84100C68(u8 *arg0) {
     u32 frame;
@@ -486,7 +481,6 @@ extern u8 D_84190218[];
 // bytes 8-10. The entry is looked up by the frame time against the layer's
 // count and mode byte, and a layer whose count is already exhausted uses its
 // last entry and leaves `ended` set.
-
 
 void func_84100DE4(u8 *arg0) {
     u16 end_time;
@@ -616,7 +610,6 @@ extern s32 ParticleMath_RandomRange(s32 arg0);
 // either the table entry itself or a func_841005E0 interpolation of the s16 pair, then
 // scaled by arg0[0x64]. All 0.01f factors convert hundredths to a fraction.
 
-
 void func_8410119C(u8 *arg0, u8 *arg1) {
     s16 index;
     Func84100688Table *table;
@@ -667,17 +660,16 @@ void func_8410119C(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
+extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern u32 func_8411E358(s32 arg0, s32 arg1);
 extern u32 func_8411EE54(u8 *arg0);
 
-
 void func_841013F4(u8 *arg0, s16 arg1) {
-    ParticleVec3f velocity;
-    ParticleVec3f rotated;
-    ParticleVec3s angles;
+    Vec3f velocity;
+    Vec3f rotated;
+    Vec3s angles;
     f32 scale;
     void *obj;
 
@@ -714,7 +706,7 @@ void func_841013F4(u8 *arg0, s16 arg1) {
         rotated.y = -velocity.z;
         break;
     case 6:
-        ParticleMath_RotateVec3fY(&rotated, velocity, *(ParticleVec3s *)(arg0 + 0x6A));
+        ParticleMath_RotateVec3fY(&rotated, velocity, *(Vec3s *)(arg0 + 0x6A));
         break;
     case 7:
         rotated.x = (*(f32 *)(arg0 + 0x5C) * D_80088E50[(s32)(*(u16 *)(arg0 + 0x6A)) >> 4]) *
@@ -762,7 +754,6 @@ extern s32 func_81100144(u32, s32);
 // `or a0,v0,zero` at each call. With an s32 first formal IDO loads step straight into a0 instead
 // (diff score 695).
 //@src/fragments/27/fragment27_code.c
-
 
 void func_84101888(s16 *arg0, void *arg1, u8 arg2, s16 *arg3) {
     typedef struct {
@@ -867,7 +858,6 @@ extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 // 0.001f factor twice (retail folds both uses into one load of .late_rodata float
 // D_84188B94). func_84101084 performs the same sampling into s16 0x66 with no scaling.
 
-
 void func_84101C00(u8 *arg0, Func84100688Table **arg1, u8 *arg2) {
     Func84100688Table *table;
     s16 index;
@@ -896,7 +886,6 @@ void func_84101C00(u8 *arg0, Func84100688Table **arg1, u8 *arg2) {
 }
 /* mkdraft:func_84101C00 end */
 
-
 extern void fragment27_main(u32 *,u32);
 
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
@@ -914,7 +903,7 @@ void func_84101D54(u8 *arg0) {
     u8 **rotation;
     u8 **position;
     Func84100688Table **velocity;
-    ParticleVec3f vector;
+    Vec3f vector;
     u32 frame;
     u32 raw;
     Func84100688Table **colors;
@@ -973,7 +962,7 @@ void func_84101D54(u8 *arg0) {
                     vector.x=vector.y=vector.z=0.0f;
                     func_84101084(velocity,arg0);
                     vector.z=*(s16 *)(arg0+102)*scale;
-                    ParticleMath_RotateVec3fY((ParticleVec3f *)(arg0+80),vector,*(ParticleVec3s *)(arg0+106));
+                    ParticleMath_RotateVec3fY((Vec3f *)(arg0+80),vector,*(Vec3s *)(arg0+106));
                 }
                 if(dynamics) {
                     if(dynamics[0]) {
@@ -1093,7 +1082,6 @@ void func_84102750(s32 arg0, void *arg1) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-
 void func_841027B4(u8 *arg0) {
     void *sp24;
     s32 temp_v0_2;
@@ -1201,19 +1189,13 @@ void func_841029DC(void) {
     }
 }
 
-typedef struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} S1_Vec3f;
-
 extern void func_841039AC(s16, s16, s16, f32);
 extern void func_841039F4(s16, s16, s16, f32);
-extern void func_841043AC(S1_Vec3f, S1_Vec3s, f32);
-extern void func_84104428(S1_Vec3f, S1_Vec3s, f32);
-extern void func_84104528(void *, S1_Vec3f, f32);
-extern void func_84104590(void *, S1_Vec3f, f32, s16);
-extern void func_84104668(void *, S1_Vec3f, f32, s16);
+extern void func_841043AC(Vec3f, Vec3s, f32);
+extern void func_84104428(Vec3f, Vec3s, f32);
+extern void func_84104528(void *, Vec3f, f32);
+extern void func_84104590(void *, Vec3f, f32, s16);
+extern void func_84104668(void *, Vec3f, f32, s16);
 
 // Passes the record's position (0x20), rotation (0x6A) and scale (0x18) to the
 // handler for type, all defined in fragment79_372DE0.
@@ -1221,19 +1203,19 @@ extern void func_84104668(void *, S1_Vec3f, f32, s16);
 void func_84102B3C(u8 *record, void *matrix, s32 type) {
     switch (type) {
         case 0:
-            func_841043AC(*(S1_Vec3f *)(record + 0x20), *(S1_Vec3s *)(record + 0x6A), *(f32 *)(record + 0x18));
+            func_841043AC(*(Vec3f *)(record + 0x20), *(Vec3s *)(record + 0x6A), *(f32 *)(record + 0x18));
             break;
         case 1:
-            func_84104528(matrix, *(S1_Vec3f *)(record + 0x20), *(f32 *)(record + 0x18));
+            func_84104528(matrix, *(Vec3f *)(record + 0x20), *(f32 *)(record + 0x18));
             break;
         case 2:
-            func_84104428(*(S1_Vec3f *)(record + 0x20), *(S1_Vec3s *)(record + 0x6A), *(f32 *)(record + 0x18));
+            func_84104428(*(Vec3f *)(record + 0x20), *(Vec3s *)(record + 0x6A), *(f32 *)(record + 0x18));
             break;
         case 3:
-            func_84104668(matrix, *(S1_Vec3f *)(record + 0x20), *(f32 *)(record + 0x18), *(s16 *)(record + 0x6E));
+            func_84104668(matrix, *(Vec3f *)(record + 0x20), *(f32 *)(record + 0x18), *(s16 *)(record + 0x6E));
             break;
         case 4:
-            func_84104590(matrix, *(S1_Vec3f *)(record + 0x20), *(f32 *)(record + 0x18), *(s16 *)(record + 0x6E));
+            func_84104590(matrix, *(Vec3f *)(record + 0x20), *(f32 *)(record + 0x18), *(s16 *)(record + 0x6E));
             break;
         case 5:
             func_841039AC(*(f32 *)(record + 0x20), *(f32 *)(record + 0x24), *(s16 *)(record + 0x6E), *(f32 *)(record + 0x18));
@@ -1243,7 +1225,6 @@ void func_84102B3C(u8 *record, void *matrix, s32 type) {
             break;
     }
 }
-
 
 extern s32 func_8411E164(s32);
 extern s32 func_8411EF64(s32);
@@ -1271,7 +1252,6 @@ Gfx *func_84102D38(Gfx *arg0, Gfx **arg1) {
 
 /* mkdraft:func_84102E84 begin */
 extern Gfx *D_800D0510;
-
 
 void func_84102E84(u16 arg0, u8 *arg1) {
     u16 flags = arg0;

@@ -117,7 +117,7 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
 }
 
 
-extern unk_D_80128C5C D_80128C5C;
+extern Color_RGBA8 D_80128C5C;
 
 
 s32 func_8410A2C8(s32 arg0) {

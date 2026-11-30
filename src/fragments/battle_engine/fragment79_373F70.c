@@ -244,28 +244,28 @@ u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
         } else {
             func_84104A00(arg1);
         }
-        *(f32 *)(obj + 0x24) = ((unk_func_84104D28_Vec3f *)(arg1 + 0x38))->x +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x2C))->x +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x44))->x +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x50))->x;
-        *(f32 *)(obj + 0x28) = ((unk_func_84104D28_Vec3f *)(arg1 + 0x38))->y +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x2C))->y +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x44))->y +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x50))->y;
-        *(f32 *)(obj + 0x2C) = ((unk_func_84104D28_Vec3f *)(arg1 + 0x38))->z +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x2C))->z +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x44))->z +
-            ((unk_func_84104D28_Vec3f *)(arg1 + 0x50))->z;
+        *(f32 *)(obj + 0x24) = ((Vec3f *)(arg1 + 0x38))->x +
+            ((Vec3f *)(arg1 + 0x2C))->x +
+            ((Vec3f *)(arg1 + 0x44))->x +
+            ((Vec3f *)(arg1 + 0x50))->x;
+        *(f32 *)(obj + 0x28) = ((Vec3f *)(arg1 + 0x38))->y +
+            ((Vec3f *)(arg1 + 0x2C))->y +
+            ((Vec3f *)(arg1 + 0x44))->y +
+            ((Vec3f *)(arg1 + 0x50))->y;
+        *(f32 *)(obj + 0x2C) = ((Vec3f *)(arg1 + 0x38))->z +
+            ((Vec3f *)(arg1 + 0x2C))->z +
+            ((Vec3f *)(arg1 + 0x44))->z +
+            ((Vec3f *)(arg1 + 0x50))->z;
         if (ParticleMath_HasBits(model + 8, 0x10)) {
             *(f32 *)(D_84190020 + 0) =
-                ((unk_func_84104D28_Vec3f *)(arg1 + 0x38))->x +
-                ((unk_func_84104D28_Vec3f *)(arg1 + 0x2C))->x;
+                ((Vec3f *)(arg1 + 0x38))->x +
+                ((Vec3f *)(arg1 + 0x2C))->x;
             *(f32 *)(D_84190020 + 4) =
-                ((unk_func_84104D28_Vec3f *)(arg1 + 0x38))->y +
-                ((unk_func_84104D28_Vec3f *)(arg1 + 0x2C))->y;
+                ((Vec3f *)(arg1 + 0x38))->y +
+                ((Vec3f *)(arg1 + 0x2C))->y;
             *(f32 *)(D_84190020 + 8) =
-                ((unk_func_84104D28_Vec3f *)(arg1 + 0x38))->z +
-                ((unk_func_84104D28_Vec3f *)(arg1 + 0x2C))->z;
+                ((Vec3f *)(arg1 + 0x38))->z +
+                ((Vec3f *)(arg1 + 0x2C))->z;
         }
         func_84102750(*(u8 **)(arg1 + 0xC), model);
         if (*(s16 *)(*(u8 **)(model + 0x14))) {

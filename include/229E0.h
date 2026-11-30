@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 extern void func_80021ED8(s32);
 extern u8 D_800D2B58;
 extern void GbAudio_UpdateSquare1Registers(u8);
@@ -970,62 +969,46 @@ void func_80035700(u32 seed) ;
 
 u32 func_8003570C(void) ;
 
-typedef struct { u8 r, g, b, a; } Color3573C;
-Color3573C *Color_SetRGB(Color3573C *arg0, u8 r, u8 g, u8 b) ;
+Color_RGBA8 *Color_SetRGB(Color_RGBA8 *arg0, u8 r, u8 g, u8 b) ;
 
-typedef struct { u8 r, g, b, a; } Color3575C;
-Color3575C *Color_SetRGBA(Color3575C *arg0, u8 r, u8 g, u8 b, u8 a) ;
+Color_RGBA8 *Color_SetRGBA(Color_RGBA8 *arg0, u8 r, u8 g, u8 b, u8 a) ;
 
-typedef struct { f32 x, y, z; } Vec3f35784;
-Vec3f35784 *Vec3f_SetComponents(Vec3f35784 *arg0, f32 x, f32 y, f32 z) ;
+Vec3f *Vec3f_SetComponents(Vec3f *arg0, f32 x, f32 y, f32 z) ;
 
-typedef Vec3f35784 Vec3f357A8;
+typedef Vec3f Vec3f357A8;
 Vec3f357A8 *Vec3f_SetComponentsDuplicate(Vec3f357A8 *arg0, f32 x, f32 y, f32 z) ;
 
-typedef struct { f32 x, y, z; } Vec3f357CC;
-Vec3f357CC *Vec3f_AddInPlace(Vec3f357CC *arg0, Vec3f357CC *arg1) ;
+Vec3f *Vec3f_AddInPlace(Vec3f *arg0, Vec3f *arg1) ;
 
-typedef struct { f32 x, y, z; } Vec3f35804;
-Vec3f35804 *Vec3f_Add(Vec3f35804 *arg0, Vec3f35804 *arg1, Vec3f35804 *arg2) ;
+Vec3f *Vec3f_Add(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) ;
 
-typedef struct { f32 x, y, z; } Vec3f3583C;
-Vec3f3583C *Vec3f_SubtractInPlace(Vec3f3583C *arg0, Vec3f3583C *arg1) ;
+Vec3f *Vec3f_SubtractInPlace(Vec3f *arg0, Vec3f *arg1) ;
 
-typedef struct { f32 x, y, z; } Vec3f35874;
-Vec3f35874 *Vec3f_Subtract(Vec3f35874 *arg0, Vec3f35874 *arg1, Vec3f35874 *arg2) ;
+Vec3f *Vec3f_Subtract(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) ;
 
-typedef struct { f32 x, y, z; } Vec3f358AC;
-typedef struct { s16 x, y, z; } Vec3s358AC;
-Vec3f358AC *Vec3f_FromVec3s(Vec3f358AC *arg0, Vec3s358AC *arg1) ;
+Vec3f *Vec3f_FromVec3s(Vec3f *arg0, Vec3s *arg1) ;
 
-typedef struct { f32 x, y, z; } Vec3f358F0;
-Vec3f358F0 *Vec3f_CrossProductFromPoints(Vec3f358F0 *arg0, Vec3f358F0 *arg1, Vec3f358F0 *arg2, Vec3f358F0 *arg3) ;
+Vec3f *Vec3f_CrossProductFromPoints(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3) ;
 
-typedef Vec3f35784 Vec3f359A0;
+typedef Vec3f Vec3f359A0;
 
 Vec3f359A0 *Vec3f_CrossProduct(Vec3f359A0 *out, Vec3f359A0 *a, Vec3f359A0 *b) ;
 
-typedef Vec3f35784 Vec3f35A10;
+typedef Vec3f Vec3f35A10;
 Vec3f35A10 *func_80035A10(Vec3f35A10 *arg0) ;
 
 void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3) ;
 
-typedef struct { s16 x, y, z; } Vec3s35AA0;
-Vec3s35AA0 *Vec3s_AddInPlace(Vec3s35AA0 *arg0, Vec3s35AA0 *arg1) ;
+Vec3s *Vec3s_AddInPlace(Vec3s *arg0, Vec3s *arg1) ;
 
-typedef struct { s16 x, y, z; } Vec3s35AD8;
-Vec3s35AD8 *Vec3s_Add(Vec3s35AD8 *arg0, Vec3s35AD8 *arg1, Vec3s35AD8 *arg2) ;
+Vec3s *Vec3s_Add(Vec3s *arg0, Vec3s *arg1, Vec3s *arg2) ;
 
-typedef struct { s16 x, y, z; } Vec3s35B10;
-Vec3s35B10 *Vec3s_SubtractInPlace(Vec3s35B10 *arg0, Vec3s35B10 *arg1) ;
+Vec3s *Vec3s_SubtractInPlace(Vec3s *arg0, Vec3s *arg1) ;
 
-typedef struct { s16 x, y, z; } Vec3s35B48;
-Vec3s35B48 *Vec3s_Subtract(Vec3s35B48 *arg0, Vec3s35B48 *arg1, Vec3s35B48 *arg2) ;
+Vec3s *Vec3s_Subtract(Vec3s *arg0, Vec3s *arg1, Vec3s *arg2) ;
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
-typedef struct { s16 x, y, z; } Vec3s35B80;
-typedef struct { f32 x, y, z; } Vec3f35B80;
-Vec3s35B80 *Vec3s_FromVec3f(Vec3s35B80 *arg0, Vec3f35B80 *arg1) ;
+Vec3s *Vec3s_FromVec3f(Vec3s *arg0, Vec3f *arg1) ;
 
 void MtxF_Copy(u32 *dest, u32 *src) ;
 
@@ -1034,46 +1017,26 @@ void MtxF_Identity(f32 *arg0) ;
 extern void MtxF_Identity(f32 *arg0);
 void MtxF_SetTranslation(f32 *dest, f32 *source) ;
 
-typedef struct S1_Vec3s S1_Vec3s;
-struct S1_Vec3s {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-};
-typedef float S1_MtxF_t[4][4];
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
-typedef struct S1_Vec3f S1_Vec3f;
-struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-};
+typedef Vec3s S1_Vec3s;
+typedef Vec3f S1_Vec3f;
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
-void MtxF_SetLookAt(S1_MtxF *matrix, S1_Vec3f *from, S1_Vec3f *to, s16 view_angle) ;
+void MtxF_SetLookAt(MtxF *matrix, S1_Vec3f *from, S1_Vec3f *to, s16 view_angle) ;
 
-void MtxF_SetRotationTranslation(f32 matrix[4][4], Vec3s35AA0 *position, Vec3s35AA0 *rotation) ;
+void MtxF_SetRotationTranslation(f32 matrix[4][4], Vec3s *position, Vec3s *rotation) ;
 
-void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f35784 *position, Vec3s35AA0 *rotation) ;
+void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f *position, Vec3s *rotation) ;
 
-void MtxF_SetRotationAndTransformTranslation(f32 matrix[4][4], Vec3f35784 *position, Vec3s35AA0 *rotation) ;
+void MtxF_SetRotationAndTransformTranslation(f32 matrix[4][4], Vec3f *position, Vec3s *rotation) ;
 
-void MtxF_SetRotationScaleTranslation(S1_MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
+void MtxF_SetRotationScaleTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
-void MtxF_SetRotationAndScaledTranslation(S1_MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
+void MtxF_SetRotationAndScaledTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) ;
 
 void func_80036714(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
 
-void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f35784 *up_direction, Vec3f35784 *position, s32 rotation_y) ;
+void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
@@ -1086,13 +1049,7 @@ union S1_Vec2s_s32 {
     };
     s32 xy;
 };
-typedef union S1_Color_RGBA8_u32 S1_Color_RGBA8_u32;
-union S1_Color_RGBA8_u32 {
-    struct {
-        u8 r, g, b, a;
-    };
-    u32 rgba;
-};
+typedef Color_RGBA8_u32 S1_Color_RGBA8_u32;
 typedef struct S1_GraphNode S1_GraphNode;
 typedef struct S1_unk_D_86002F34_00C S1_unk_D_86002F34_00C;
 typedef struct S1_unk_D_86002F34_00C_040 S1_unk_D_86002F34_00C_040;
@@ -1149,8 +1106,8 @@ struct S1_unk_D_86002F34_00C_024 {
     /* 0x18 */ f32 scale;
 };
 struct S1_unk_D_86002F34_00C_060 {
-    /* 0x00 */ S1_MtxF* p_mtxf;
-    /* 0x04 */ S1_MtxF mtxf;
+    /* 0x00 */ MtxF* p_mtxf;
+    /* 0x04 */ MtxF mtxf;
     /* 0x44 */ LookAt* lookat;
     /* 0x48 */ S1_Vec3f eye;
     /* 0x54 */ S1_Vec3f at;
@@ -1193,11 +1150,6 @@ struct S1_unk_D_86002F34_alt2 {
     /* 0x00 */ S1_GraphNode unk_00;
     /* 0x18 */ S1_GraphNode* unk_18;
 };
-typedef struct S1_MemoryBlock S1_MemoryBlock;
-struct S1_MemoryBlock {
-    /* 0x00 */ struct S1_MemoryBlock *next;
-    /* 0x04 */ u32 size;
-};
 typedef struct S1_unk_D_86002F34_alt13 S1_unk_D_86002F34_alt13;
 struct S1_unk_D_86002F34_alt13 {
     /* 0x00 */ S1_GraphNode unk_00;
@@ -1217,10 +1169,7 @@ typedef struct S1_unk_D_86002F34_alt14 S1_unk_D_86002F34_alt14;
 struct S1_unk_D_86002F34_alt14 {
     /* 0x00 */ S1_GraphNode unk_00;
 };
-typedef struct S1_unk_D_86002F34_alt15 S1_unk_D_86002F34_alt15;
-struct S1_unk_D_86002F34_alt15 {
-    /* 0x00 */ S1_GraphNode unk_00;
-};
+typedef struct S1_unk_D_86002F34_alt14 S1_unk_D_86002F34_alt15;
 typedef struct S1_unk_D_86002F34_alt16 S1_unk_D_86002F34_alt16;
 struct S1_unk_D_86002F34_alt16 {
     /* 0x00 */ S1_GraphNode unk_00;
@@ -1228,83 +1177,15 @@ struct S1_unk_D_86002F34_alt16 {
 };
 typedef struct S1_unk_D_8690A610 S1_unk_D_8690A610;
 typedef struct S1_unk_D_8690A610_018 S1_unk_D_8690A610_018;
-typedef struct S1_unk_D_86002F58_004_000_000 S1_unk_D_86002F58_004_000_000;
-typedef struct S1_unk_D_86002F58_004_000_00C S1_unk_D_86002F58_004_000_00C;
-typedef struct S1_unk_D_86002F58_004_000_010 S1_unk_D_86002F58_004_000_010;
-typedef struct S1_unk_D_86002F58_004_000_010_024 S1_unk_D_86002F58_004_000_010_024;
-typedef union S1_arg1_func_80010CA8 S1_arg1_func_80010CA8;
-typedef struct S1_unk_D_86002F58_004_000_004 S1_unk_D_86002F58_004_000_004;
-typedef struct S1_unk_D_86002F58_004_000_00C_028 S1_unk_D_86002F58_004_000_00C_028;
+typedef ColorAdjustment S1_arg1_func_80010CA8;
 struct S1_unk_D_8690A610_018 {
     /* 0x00 */ s16 fogNear; // GeoNode_CreateFog's arg2
     /* 0x02 */ s16 fogFar; // GeoNode_CreateFog's arg3
     /* 0x04 */ S1_Color_RGBA8_u32 fogColor;
 };
-struct S1_unk_D_86002F58_004_000_000 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ struct S1_unk_D_86002F58_004_000_000* unk_04;
-    /* 0x08 */ struct S1_unk_D_86002F58_004_000_000* unk_08;
-    /* 0x0C */ S1_unk_D_86002F58_004_000_00C* unk_0C;
-    /* 0x10 */ S1_unk_D_86002F58_004_000_010* unk_10;
-    /* 0x14 */ s32 unk_14;
-};
 struct S1_unk_D_8690A610 {
     /* 0x00 */ S1_unk_D_86002F58_004_000_000 unk_00;
     /* 0x18 */ S1_unk_D_8690A610_018 unk_18;
-};
-struct S1_unk_D_86002F58_004_000_004 {
-    /* 0x00 */ struct S1_unk_D_86002F58_004_000_004* unk_00[4];
-    /* 0x10 */ struct S1_unk_D_86002F58_004_000_00C* unk_10;
-    /* 0x14 */ S1_unk_D_86002F58_004_000_010* unk_14;
-};
-typedef S1_unk_D_86002F58_004_000_00C_028* (*S1_unk_D_86002F58_004_000_00C_028_func)(s32, s32);
-struct S1_unk_D_86002F58_004_000_00C {
-    /* 0x00 */ S1_unk_D_86002F58_004_000_004 unk_00;
-    /* 0x18 */ char unk_18[0x10];
-    /* 0x28 */ S1_unk_D_86002F58_004_000_00C_028_func unk_28;
-};
-union S1_arg1_func_80010CA8 {
-    struct {
-        /* 0x00 */ s16 unk_00;
-        /* 0x02 */ s8 unk_02;
-        /* 0x03 */ s8 unk_03;
-    };
-    u32 raw;
-};
-struct S1_unk_D_86002F58_004_000_010 {
-    /* 0x00 */ u8 configFlags; // PokeIcon_AllocFramebuffers's arg0: bit0=frame-load enabled, bit1=background-load enabled, bit2=double-buffered, bit3=quad-buffered
-    /* 0x01 */ u8 pendingFlags; // bit0=frame load pending, bit1=background load pending (PokeIcon_RequestFrameLoad/RequestBackgroundLoad/ApplyLoadResult)
-    /* 0x02 */ u8 activeVariant; // index into framebuffers[], flipped by configFlags bit2 in PokeIcon_RequestFrameLoad
-    /* 0x04 */ s32 framebuffers[1]; // declared size undersells - up to 5 entries when configFlags bit3 is set (PokeIcon_AllocFramebuffers)
-    /* 0x08 */ char pad8[0x10];
-    /* 0x18 */ s32 backgroundBuffer; // PokeIcon_RequestBackgroundLoad's poolPtr
-    /* 0x1C */ s32 frameResultSize; // PokeIcon_ApplyLoadResult's case 1: poolSize
-    /* 0x20 */ s32 backgroundResultSize; // case 2: poolSize
-    /* 0x24 */ S1_unk_D_86002F58_004_000_010_024* lastLoadedFragment; // case 1: result; PokeIcon_RequestFrameLoad reuses the load if this matches the requested species
-    /* 0x28 */ s32 backgroundResult; // case 2: result
-    /* 0x2C */ S1_arg1_func_80010CA8 colorAdjust; // cached alongside lastLoadedFragment for the reuse check
-    /* 0x30 */ OSMesgQueue frameQueue;
-    /* 0x48 */ OSMesg frameMsgBuf;
-    /* 0x4C */ char pad4C[0x4];
-    /* 0x50 */ OSMesgQueue backgroundQueue;
-    /* 0x68 */ OSMesg backgroundMsgBuf;
-    /* 0x6C */ char pad6C[0x4];
-};
-struct S1_unk_D_86002F58_004_000_010_024 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ char unk02[0x6];
-    /* 0x08 */ struct S1_unk_D_86002F58_004_000_004* unk_08;
-};
-struct S1_unk_D_86002F58_004_000_00C_028 {
-    /* 0x00 */ char pad0[4];
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ char pad6[6];
-    /* 0x0C */ s32* unk_0C;
-    /* 0x10 */ s32* unk_10;
 };
 typedef struct S1_unk_D_86002F34_alt19 S1_unk_D_86002F34_alt19;
 struct S1_unk_D_86002F34_alt19 {
@@ -1327,12 +1208,7 @@ struct S1_unk_D_86002F34_alt20 {
     /* 0x18 */ s16 unk_18;
     /* 0x1A */ s16 unk_1A;
 };
-typedef struct S1_unk_D_86002F34_alt21 S1_unk_D_86002F34_alt21;
-struct S1_unk_D_86002F34_alt21 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-};
+typedef struct S1_unk_D_86002F34_alt20 S1_unk_D_86002F34_alt21;
 typedef struct S1_unk_D_86002F34_alt5 S1_unk_D_86002F34_alt5;
 struct S1_unk_D_86002F34_alt5 {
     /* 0x00 */ S1_GraphNode unk_00;
@@ -1364,7 +1240,7 @@ typedef struct S1_unk_D_86002F34_alt8 S1_unk_D_86002F34_alt8;
 struct S1_unk_D_86002F34_alt8 {
     /* 0x00 */ S1_GraphNode unk_00;
     /* 0x18 */ Gfx* unk_18;
-    /* 0x1C */ S1_MtxF unk_1C;
+    /* 0x1C */ MtxF unk_1C;
 };
 typedef struct S1_unk_D_86002F34_alt9 S1_unk_D_86002F34_alt9;
 struct S1_unk_D_86002F34_alt9 {
@@ -1388,11 +1264,7 @@ struct S1_unk_D_86002F34_alt10 {
     /* 0x22 */ u8 unk_22;
     /* 0x24 */ S1_Color_RGBA8_u32 unk_24;
 };
-typedef struct S1_unk_D_86002F34_alt23 S1_unk_D_86002F34_alt23;
-struct S1_unk_D_86002F34_alt23 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-};
+typedef struct S1_unk_D_86002F34_alt13 S1_unk_D_86002F34_alt23;
 typedef struct S1_unk_D_86002F34_alt24 S1_unk_D_86002F34_alt24;
 struct S1_unk_D_86002F34_alt24 {
     /* 0x00 */ S1_GraphNode unk_00;
@@ -1416,7 +1288,6 @@ struct S1_unk_D_86002F34_alt3 {
 };
 typedef struct S1_unk_D_800ABCC0_008 S1_unk_D_800ABCC0_008;
 typedef struct S1_unk_D_800ABCC0 S1_unk_D_800ABCC0;
-typedef struct S1_unk_D_86002F58_004_000_040_004 S1_unk_D_86002F58_004_000_040_004;
 struct S1_unk_D_800ABCC0_008 {
     /* 0x00 */ u8 translationKeyCount; // ModelAnim_EvaluateTranslationChannel: ==1 means a static (non-animated) value
     /* 0x01 */ u8 rotationKeyCount;
@@ -1435,18 +1306,6 @@ struct S1_unk_D_800ABCC0 {
     /* 0x0C */ s16* translationValues; // raw keyframe values, scaled by /1000.0f
     /* 0x10 */ s16* rotationValues; // PackedBits_ReadSigned source
     /* 0x14 */ s16* scaleValues; // PackedBits_ReadSigned source
-};
-struct S1_unk_D_86002F58_004_000_040_004 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk02[0x2];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ u32 unk_0C;
-    /* 0x10 */ u32 unk_10;
-    /* 0x14 */ u32 unk_14;
-    /* 0x18 */ u32 unk_18;
 };
 typedef struct S1_unk_func_80016B30_arg0 S1_unk_func_80016B30_arg0;
 struct S1_unk_func_80016B30_arg0 {
@@ -1506,7 +1365,7 @@ struct S1_unk_D_86002F58_004_000 {
     /* 0x03C */ S1_Color_RGBA8_u32 unk_03C;
     /* 0x040 */ S1_unk_D_86002F58_004_000_040 unk_040;
     /* 0x054 */ S1_unk_D_86002F58_004_000_054 unk_054;
-    /* 0x060 */ S1_MtxF unk_060;
+    /* 0x060 */ MtxF unk_060;
     /* 0x0A0 */ S1_Color_RGBA8_u32 unk_0A0;    //  vertex color ?
     /* 0x0A4 */ char unk0A4[2];
     /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
@@ -1570,21 +1429,9 @@ struct S1_unk_D_800ABE00_cmdC {
     /* 0x00 */ u8 cmd;
     /* 0x02 */ s16 unk_02;
 };
-typedef struct S1_unk_D_800ABE00_cmdD S1_unk_D_800ABE00_cmdD;
-struct S1_unk_D_800ABE00_cmdD {
-    /* 0x00 */ u8 cmd;
-    /* 0x02 */ s16 unk_02;
-};
-typedef struct S1_unk_D_800ABE00_cmdE S1_unk_D_800ABE00_cmdE;
-struct S1_unk_D_800ABE00_cmdE {
-    /* 0x00 */ u8 cmd;
-    /* 0x02 */ s16 unk_02;
-};
-typedef struct S1_unk_D_800ABE00_cmdF S1_unk_D_800ABE00_cmdF;
-struct S1_unk_D_800ABE00_cmdF {
-    /* 0x00 */ u8 cmd;
-    /* 0x02 */ s16 unk_02;
-};
+typedef struct S1_unk_D_800ABE00_cmdC S1_unk_D_800ABE00_cmdD;
+typedef struct S1_unk_D_800ABE00_cmdC S1_unk_D_800ABE00_cmdE;
+typedef struct S1_unk_D_800ABE00_cmdC S1_unk_D_800ABE00_cmdF;
 typedef struct S1_unk_D_800ABE00_cmd10 S1_unk_D_800ABE00_cmd10;
 struct S1_unk_D_800ABE00_cmd10 {
     /* 0x00 */ u8 cmd;
@@ -1741,25 +1588,19 @@ struct S1_unk_D_800ABE00_cmd26 {
     /* 0x12 */ u8 b;
     /* 0x13 */ u8 a;
 };
-typedef struct S1_arg1_func_80019420 S1_arg1_func_80019420;
-struct S1_arg1_func_80019420 {
-    /* 0x00 */ s8 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ void* unk_04;
-};
-void MtxF_Multiply(S1_MtxF* arg0, S1_MtxF* arg1, S1_MtxF* arg2) ;
+void MtxF_Multiply(MtxF* arg0, MtxF* arg1, MtxF* arg2) ;
 
-void MtxF_ScaleRows(S1_MtxF* dest, S1_MtxF* mtx, S1_Vec3f* s) ;
+void MtxF_ScaleRows(MtxF* dest, MtxF* mtx, S1_Vec3f* s) ;
 
 void func_80036D8C(f32 *arg0, f32 *arg1) ;
 
-void MtxF_TransformVec3s(S1_MtxF* arg0, S1_Vec3s* arg1) ;
+void MtxF_TransformVec3s(MtxF* arg0, S1_Vec3s* arg1) ;
 
-void MtxF_ToFixed(void *destination, S1_MtxF *source) ;
+void MtxF_ToFixed(void *destination, MtxF *source) ;
 
 extern void func_80036714(void *, s32, s32, s32, f32);
-extern void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f35784 *position, Vec3s35AA0 *rotation);
-void MtxF_BuildTransform(S1_MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, S1_MtxF *arg4, S1_MtxF *arg5) ;
+extern void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f *position, Vec3s *rotation);
+void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, MtxF *arg4, MtxF *arg5) ;
 
 extern s16 MathUtil_Atan2s(f32 y, f32 x);
 void func_80037120(S1_Vec3f *arg0, S1_Vec3f *arg1, f32 *arg2, s16 *arg3, s16 *arg4) ;
@@ -1932,10 +1773,10 @@ typedef struct unk_func_80039018 {
 unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) ;
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void MtxF_ToFixed(void *, S1_MtxF *);
+extern void MtxF_ToFixed(void *, MtxF *);
 extern u8 D_80124F68;
 typedef struct {
-    S1_MtxF matrices[64];
+    MtxF matrices[64];
     Mtx *stack[32];
     s8 flags[32];
     s32 top;
@@ -1944,9 +1785,9 @@ void func_80039070(s32 arg0) ;
 
 void GeoRender_CommitMatrix(Mtx *fixed) ;
 
-Mtx *GeoRender_SetMatrix(S1_MtxF *matrix, Mtx *fixed) ;
+Mtx *GeoRender_SetMatrix(MtxF *matrix, Mtx *fixed) ;
 
-void GeoRender_PushMultipliedMatrix(S1_MtxF *matrix, Mtx *fixed) ;
+void GeoRender_PushMultipliedMatrix(MtxF *matrix, Mtx *fixed) ;
 
 Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *scale, Mtx *fixed) ;
 
@@ -2094,7 +1935,7 @@ void Geo_NodeCullDistance(S1_GraphNode *root) ;
 extern void * D_80094924[];
 void Geo_NodeSwitchCase(S1_GraphNode *root) ;
 
-extern void GeoRender_PushMultipliedMatrix(S1_MtxF *, Mtx *);
+extern void GeoRender_PushMultipliedMatrix(MtxF *, Mtx *);
 void func_8003B5AC(u8 *arg0) ;
 
 extern u8 *D_80094920;
@@ -2109,8 +1950,8 @@ extern s32 D_8009499C;
 void func_8003B690(s32 arg0) ;
 
 extern void func_8003E8C8(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
-extern void MtxF_SetRotationScaleTranslation(S1_MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
-extern void MtxF_SetRotationAndScaledTranslation(S1_MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
+extern void MtxF_SetRotationScaleTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
+extern void MtxF_SetRotationAndScaledTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern void func_800393F0(S1_Vec3f *);
 extern s32 D_80124D68[];
 extern s32 D_80126190;
@@ -2149,7 +1990,7 @@ extern void Geo_ProcessNodeChildren(void *);
 extern u8 D_80124F68;
 void Geo_NodeModelPart(void *root) ;
 
-extern void GeoRender_PushMultipliedMatrix(S1_MtxF *, Mtx *);
+extern void GeoRender_PushMultipliedMatrix(MtxF *, Mtx *);
 extern void GeoRender_SubmitMaterial(s16, Mtx *);
 extern void func_8003DA20(s32, s32);
 extern s32 D_80126008;
@@ -2157,7 +1998,7 @@ extern void Geo_ProcessNodeChildren(void *);
 extern u8 D_80124F68;
 void func_8003BEF0(void *arg0) ;
 
-extern Mtx *GeoRender_SetMatrix(S1_MtxF *, Mtx *);
+extern Mtx *GeoRender_SetMatrix(MtxF *, Mtx *);
 extern void Geo_ProcessNodeChildren(void *);
 extern void * D_80094908;
 extern u8 D_80124F68;
@@ -2167,14 +2008,10 @@ extern void Geo_ProcessNodeChildren(void *);
 extern u8 D_80124F68;
 void Geo_NodeDisplayList(void *arg0) ;
 
-typedef union CandidateColor {
-    struct { u8 r, g, b, a; };
-    u32 rgba;
-} CandidateColor;
 extern u8 *D_80094920;
 extern void *D_8009491C;
 extern void func_8003EE20(s32 *, s32, s32);
-extern void GeoRender_SetMaterialTexture(s32, CandidateColor, void *, void *, s32);
+extern void GeoRender_SetMaterialTexture(s32, Color_RGBA8_u32, void *, void *, s32);
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeShadowTexture(void *root) ;
 
@@ -2197,7 +2034,7 @@ typedef struct {
     S1_Color_RGBA8_u32 tint;
     S1_unk_D_86002F58_004_000_040 transform;
     S1_unk_D_86002F58_004_000_054 events;
-    S1_MtxF matrix;
+    MtxF matrix;
     S1_Color_RGBA8_u32 color;
     u16 unknownA4;
     u8 poolIndex;
@@ -2392,7 +2229,7 @@ void func_8003DA20(s32 arg0, s32 arg1) ;
 
 void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) ;
 
-void GeoRender_SetMaterialTexture(s32 arg0, CandidateColor arg1, void *arg2, void *arg3, s32 arg4) ;
+void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) ;
 
 extern Gfx* D_800D0510;
 extern void * D_801263A8;
@@ -2442,7 +2279,6 @@ s32 ModelAnim_HasCrossedFrame(ModelAnim *arg0, s16 arg1) ;
 typedef struct { s16 flags; char pad2[4]; s16 fallback; char pad8[2]; u16 frameCount; } EventData;
 s32 ModelAnim_IsAnimationDone(ModelAnim *arg0) ;
 
-typedef struct { u8 pad[0x44]; u8 *value44; s32 value48; } Func3EC34;
 s32 ModelAnim_IsFinished(Func3EC34 *arg0) ;
 
 typedef struct { u8 pad[0x48]; s32 value48; s32 value4C; } Func3EC54;
@@ -2673,13 +2509,7 @@ void geo_layout_cmd_29(void) ;
 
 extern s32 D_80126520; void geo_layout_cmd_skip(void) ;
 
-typedef struct S1_unk_D_800ABE00_cmd16 S1_unk_D_800ABE00_cmd16;
-struct S1_unk_D_800ABE00_cmd16 {
-      u8 cmd;
-      u8 r;
-      u8 g;
-      u8 b;
-};
+typedef struct S1_unk_D_800ABE00_cmd10 S1_unk_D_800ABE00_cmd16;
 void geo_layout_cmd_create_ambient_light(void) ;
 
 void geo_layout_cmd_17(void) ;
@@ -2817,23 +2647,10 @@ extern OSThread D_80126530;
 void func_800416C8(SceneWorkerMessageLoad *message) ;
 /* mkdraft:func_800416C8 end */
 
-typedef struct {
-    s16 kind;
-    s16 id;
-    s16 buffer;
-    s8 variant;
-    u8 unknown07;
-    OSMesgQueue *reply;
-    void *data;
-    s32 source;
-    u8 *destination;
-    s32 size;
-    S1_arg1_func_80010CA8 adjustment;
-} SceneWorkerMessage;
 extern u8 *MainPool_InitState(u8 *, s32);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
 extern OSThread D_80126530;
-void PokeIcon_LoadResourceList(SceneWorkerMessage *message) ;
+void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) ;
 
 s32 func_80041430(s32, s32, s32, s32, s32, s32);
 extern OSThread D_80126530;
@@ -2845,7 +2662,7 @@ extern void __osSetFpcCsr(s32);
 // Dispatcher passes an OSMesg (void*) that this handler reads as a
 // SceneWorkerMessageLoad (the typedef above func_800416C8's splice).
 extern void func_800416C8(SceneWorkerMessageLoad *);
-extern void PokeIcon_LoadResourceList(SceneWorkerMessage *);
+extern void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *);
 extern void func_8004186C(void *);
 extern void func_80041A18(void *arg0);
 extern OSMesgQueue D_80126F00;
@@ -2908,7 +2725,6 @@ void func_80041F14(void) ;
 extern s16 D_8009F428[];
 s32 func_80041F60(s16 *arg0) ;
 
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 typedef Func80041FA0State Func80041FA0Packed;
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) ;
@@ -2971,6 +2787,5 @@ extern s32 D_80126F24;
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) ;
 
 s32 func_80042ADC(u8 *arg0) ;
-
 
 #endif

@@ -3,16 +3,6 @@
 
 #include "global.h"
 
-
-typedef union unk_func_8003F5AC {
-    struct {
-        /* 0x00 */ s16 unk_00;
-        /* 0x02 */ s8 unk_02;
-        /* 0x03 */ s8 unk_03;
-    };
-    u32 raw;
-} unk_func_8003F5AC;
-
 typedef struct unk_func_8003F5AC_arg1 {
     /* 0x00 */ u8 species;
     /* 0x01 */ u8 unk_01[5];
@@ -24,8 +14,7 @@ typedef struct unk_func_8003F5AC_arg1 {
 
 typedef union { struct { s16 value; s16 pad; }; u32 raw; } SizeResult;
 
-
 /* Function prototypes */
-unk_func_8003F5AC * func_8003F5AC(unk_func_8003F5AC *arg0, unk_func_8003F5AC_arg1 *arg1);
+ColorAdjustment * func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1);
 
 #endif // _3FBE0_H_

@@ -951,14 +951,14 @@ void func_81309394(void *arg0) {
     start = ((struct S *)arg0)->index;
     do {
         next = (next + 0xF) % 16;
-    } while (next != start && ((unk_81309394_entry *)arg0)[next].flag == 0);
+    } while (next != start && ((unk_8130924C_entry *)arg0)[next].flag == 0);
 
     if (next != start) {
         ((struct S *)arg0)->index = next;
         func_800226C0(10);
         ((struct S *)arg0)->resource = func_81307204(((struct S *)arg0)->resource, 3);
-        ((unk_81309394_entry *)arg0)[start].data = ((struct S *)arg0)->current;
-        ((struct S *)arg0)->current = ((unk_81309394_entry *)arg0)[next].data;
+        ((unk_8130924C_entry *)arg0)[start].data = ((struct S *)arg0)->current;
+        ((struct S *)arg0)->current = ((unk_8130924C_entry *)arg0)[next].data;
         func_81307C94(arg0);
         ((struct S *)arg0)->timer = 0;
         ((struct S *)arg0)->state = -0x12;

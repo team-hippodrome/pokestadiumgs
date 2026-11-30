@@ -49,9 +49,9 @@ void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
     TrailPoolSample* var_s0;
     s32 i;
     s32 j;
-    AnchorTrailVec3f sp7C;
-    AnchorTrailVec3f sp70;
-    AnchorTrailVec3f sp64;
+    Vec3f sp7C;
+    Vec3f sp70;
+    Vec3f sp64;
     f32 temp_fv1;
 
     if (D_841A4DB4 == 2) {
@@ -115,7 +115,7 @@ void func_8416654C(f32 arg0, f32 *arg1, f32 arg2) {
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
-extern void func_841098FC(AnchorTrailVec3f *);
+extern void func_841098FC(Vec3f *);
 extern f32 Math_AbsF32(f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
@@ -127,7 +127,7 @@ void func_841665D4(TrailPoolRecord *arg0) {
     TrailPoolSample *var_s0 = &arg0->samples[0];
     f32 denom;
     f32 dy;
-    AnchorTrailVec3f anchor;
+    Vec3f anchor;
     UNUSED f32 pad2[3]; // FAKE: unreferenced local slots between the anchor and the frame bottom.
 
     for (i = 0; i < 10; i++, var_s0++) {
@@ -244,7 +244,7 @@ Gfx *func_84166A64(Gfx *arg0, s32 arg1) {
     TrailPoolSample *temp_s0;
     TrailPoolRecord *var_s5;
     Vtx *var_s0;
-    AnchorTrailVec3f sp184;
+    Vec3f sp184;
     UNUSED s32 pad[15]; // FAKE: unused stack space (also in Stadium 1); sets the frame layout.
     Mtx *temp_v0;
     Mtx sp100;

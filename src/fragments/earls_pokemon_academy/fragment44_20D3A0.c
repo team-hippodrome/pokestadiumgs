@@ -102,7 +102,7 @@ s32 func_8AF1F294(s32 arg0, Func8AF1F130Arg *arg1) {
 
 void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
-                   s32 arg11, s32 arg12, const unk_func_8AF1F378 *arg13) {
+                   s32 arg11, s32 arg12, const unk_func_8AF145B4 *arg13) {
     *(s32 *)(arg0 + 0x18) = arg1;
     *(s32 *)(arg0 + 8) = arg2;
     *(s32 *)(arg0 + 0xC) = arg3;
@@ -116,7 +116,7 @@ void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)arg0 = arg11;
     *(s32 *)(arg0 + 0x14) = -1;
     *(s32 *)(arg0 + 0x1C) = arg12;
-    *(unk_func_8AF1F378 *)(arg0 + 0x28) = *arg13;
+    *(unk_func_8AF145B4 *)(arg0 + 0x28) = *arg13;
 }
 
 /* mkdraft:func_8AF1F40C begin */
@@ -353,7 +353,7 @@ void func_8AF1F898(void) {
 /* mkdraft:func_8AF1F978 begin */
 extern void func_8AC00FFC(s32);
 extern void _bzero(s32 *, s32);
-void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF1F378 *arg13);
+void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4 *arg13);
 extern void func_8AF02C28(u8 *, s16 *, s32 *, s32);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern s32 func_8004C594(s32, s32);
@@ -365,7 +365,7 @@ s32 func_8AF1F978(void) {
     s32 x;
     s32 y;
     // Filled below, then copied whole into D_8AF27970 + 0x28 by func_8AF1F378, whose
-    // last statement is *(unk_func_8AF1F378 *)(arg0 + 0x28) = *arg13 (0x504 bytes).
+    // last statement is *(unk_func_8AF145B4 *)(arg0 + 0x28) = *arg13 (0x504 bytes).
     u8 area[0x504];
     // Set to D_8AF27970 + 0x28 after the func_8AF02C28 call; its +0x18 and +0x20
     // fields are read below.
@@ -397,7 +397,7 @@ s32 func_8AF1F978(void) {
     *(s32 *)(buf + 0x34) = 5;
     *(s32 *)(buf + 0x38) = 0;
     *(s16 *)(buf + 0x4A) = 0x41;
-    func_8AF1F378(D_8AF27970, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF1F378 *)buf);
+    func_8AF1F378(D_8AF27970, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF145B4 *)buf);
     // D_8AF39430 is the mode. Each of the four objects D_8AF39488/8C/90/94 has a
     // 16-bit field at +0x2: bit 1 of the 88/8C pair and bit 0 of the 90/94 pair
     // are assigned here, and mode 3 leaves the 90/94 bit-0 bits clear.
@@ -639,7 +639,7 @@ void func_8AF1FCA4(void) {
         *(s16 *)(buf + 0xE) = 0;
         *(s16 *)(buf + 0x12) = 0;
         *(s32 *)(buf + 0x38) = 0;
-        func_8AF1F378(D_8AF27970 + 0x52C, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF1F378 *)buf);
+        func_8AF1F378(D_8AF27970 + 0x52C, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF145B4 *)buf);
         func_8AF02C28(D_8AF27970 + 0x52C, D_8AF27984, D_8AF2BE48, 0x45474932);
         *(s16 *)(D_8AF27970 + 0x56C) = 2;
     }
@@ -678,7 +678,7 @@ void func_8AF1FCA4(void) {
         *(s16 *)(pb + 0xE) = 0;
         *(s16 *)(pb + 0x12) = 0;
         *(s32 *)(pb + 0x38) = 0;
-        func_8AF1F378(p, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF1F378 *)buf);
+        func_8AF1F378(p, 0xA, x, y, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB, (const unk_func_8AF145B4 *)buf);
         func_8AF1F898();
         func_8AF02C28(p, D_8AF27974, &D_8AF2BE60, 0x45474933);
         *(s16 *)(p + 0x40) = 2;

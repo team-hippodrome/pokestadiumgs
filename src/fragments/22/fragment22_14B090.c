@@ -2,7 +2,6 @@
 #include "controller.h"
 #include "fragment22.h"
 
-
 extern void func_800226C0(s32);
 extern void func_800548C4(Quad800548C4 *);
 extern void func_80051D64(s32, s32);
@@ -69,13 +68,12 @@ void *func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
 }
 
 void func_82700EC8(void *arg0) {
-    struct Pair { s16 x, y; };
     struct State {
         u8 pad[0xA];
         s16 width;
         s16 unused;
-        struct Pair current;
-        struct Pair previous;
+        Vec2s current;
+        Vec2s previous;
     };
     struct State *state = arg0;
     state->width = 0xC0;
@@ -152,7 +150,6 @@ s32 D_827032B8 = 8;
 /* mkdraft:func_82701188 begin */
 extern s32 D_827032B8;
 
-
 void func_82701188(void* arg0) {
     Fragment22RowEntry* entry;
     s32 total;
@@ -198,7 +195,6 @@ void func_82701278(void* arg0) {
 }
 
 /* mkdraft:func_82701300 begin */
-
 
 void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
     s32 index;
@@ -305,7 +301,6 @@ s32 func_827015A4(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8270160C begin */
-
 
 void func_8270160C(void *arg0) {
     s32 pad[2];
@@ -623,7 +618,6 @@ void func_82701DF4(Fragment22Menu *menu) {
     }
 }
 
-
 void func_82701F7C(Fragment22Menu *menu) {
     s32 previous;
     s32 confirmed;
@@ -767,7 +761,6 @@ void func_82702220(Fragment22Menu *menu) {
     }
 }
 /* mkdraft:func_82702220 end */
-
 
 void func_82702364(Fragment22Menu *menu) {
     s32 previous;
@@ -945,7 +938,7 @@ extern void func_800496A4(s32, s32);
 extern void func_800499EC(void);
 
 void func_82702810(Fragment22RowEntry *entry) {
-    Fragment22TextureHeader *texture;
+    TextureRenderHeader *texture;
     struct RowColor {
         u8 red;
         u8 green;
@@ -953,7 +946,7 @@ void func_82702810(Fragment22RowEntry *entry) {
     } *color;
     s32 alpha;
 
-    texture = (Fragment22TextureHeader *)func_8004C990(247, 0);
+    texture = (TextureRenderHeader *)func_8004C990(247, 0);
     alpha = entry->alpha * 160 / 255;
     color = (struct RowColor *)&D_827032C0[entry->kind * 3];
     if (texture != NULL) {
@@ -983,7 +976,6 @@ void func_82702954(void *record, s32 selected) {
 }
 
 /* mkdraft:func_82702A2C begin */
-
 
 void func_82702A2C(void *arg0, s32 arg1) {
     struct Panel {
@@ -1026,7 +1018,6 @@ void func_82702A2C(void *arg0, s32 arg1) {
     func_800499EC();
 }
 /* mkdraft:func_82702A2C end */
-
 
 void func_82702BC8(arg0, arg1)
 void *arg0;
@@ -1138,7 +1129,6 @@ void func_82702E78(void *record) {
 /* mkdraft:func_82702F70 begin */
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 
-
 s32 func_82702F70(void) {
     s32 i;
     s32 selected;
@@ -1180,7 +1170,6 @@ s32 func_82702F70(void) {
 /* mkdraft:func_82702F70 end */
 
 /* mkdraft:func_827030D0 begin */
-
 
 s32 func_827030D0(s32 arg0) {
     s32 var_v1;

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_D_8130AEF4_entry {
     /* 0x000 */ u8 unk_000[0x944];
     /* 0x944 */ s8 unk_944;
@@ -88,7 +87,6 @@ typedef struct unk_D_8130EB04 {
     /* 0x00 */ s32 unk_00[8];
 } unk_D_8130EB04; // size = 0x20
 
-
 typedef struct unk_D_81312944 {
     /* 0x0 */ char unk_0;
 } unk_D_81312944;
@@ -103,7 +101,6 @@ typedef struct unk_D_813120E0 {
     /* 0x18 */ s16 unk_18[4];
     /* 0x20 */ const s16 *unk_20;
 } unk_D_813120E0; // size = 0x24
-
 
 typedef struct unk_D_8130FD10 {
     /* 0x0 */ s16 unk_0[4];
@@ -195,11 +192,6 @@ typedef struct {
     s32 pending;
 } Fragment14SetupState;
 
-typedef struct {
-    u8 bytes[8];
-} Fragment14Position;
-
-
 typedef struct unk_D_81327800 {
     /* 0x0000 */ u8 unk_0000[0xA170];
     /* 0xA170 */ u8 *unk_A170;
@@ -209,11 +201,9 @@ typedef struct unk_D_81327800 {
     /* 0xA180 */ s32 unk_A180;
 } unk_D_81327800;
 
-
 typedef struct F14SelectionByte {
     u8 value;
 } F14SelectionByte;
-
 
 typedef struct unk_D_81303648_record {
     /* 0x00 */ u8 unk_00[0x40];
@@ -283,7 +273,6 @@ typedef struct unk_func_81303648 {
     /* 0x4DBE */ u8 unk_4DBE[6];
 } unk_func_81303648;
 
-
 typedef struct unk_func_81304A08_20 {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01[3];
@@ -307,23 +296,10 @@ typedef struct {
     s16 height;
 } Fragment14PanelRect;
 
-struct Fragment14GridRectangle {
-    s16 x, y, width, height;
-};
-
 struct Fragment14GridOrigin {
     u32 header;
     s16 x, y;
 };
-
-typedef struct unk_D_813064E8 {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-} unk_D_813064E8;
-
-typedef struct Fragment14GridEntrySet {
-    s32 unk_00[8];
-} Fragment14GridEntrySet;
 
 typedef struct unk_D_81306F74_owner {
     /* 0x00000 */ u8 unk_00000[0x15370];
@@ -403,15 +379,7 @@ typedef struct unk_8130924C_entry {
     u8 pad1[0xE];
 } unk_8130924C_entry;
 
-typedef struct unk_81309394_entry {
-    u8 pad0[8];
-    u8 flag;
-    u8 data;
-    u8 pad1[0xE];
-} unk_81309394_entry;
-
 typedef struct F8130A044_State { u8 pad[0x137BC]; f32 unk_137BC; u8 pad2[0x137E4 - 0x137C0]; s32 unk_137E4; } F8130A044_State;
-
 
 /* Function prototypes */
 void func_8130A5D0(u8 *arg0);

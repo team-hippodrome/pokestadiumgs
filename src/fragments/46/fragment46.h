@@ -5,7 +5,6 @@
 
 typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;
 
-
 typedef struct {
     u32 x;
     u32 y;
@@ -32,8 +31,6 @@ typedef struct { u8 pad0[0x20]; void *unk20; u8 pad24[4]; u8 unk28; u8 pad29[3];
 
 typedef struct { u16 unk0; u8 pad2[2]; void *unk4; } State028F8;
 
-typedef struct Fragment46CandidatePosition { s16 x; s16 y; } Fragment46CandidatePosition;
-
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -46,7 +43,6 @@ typedef struct {
     Fragment46Entry *result;
     u8 tail[4];
 } Fragment46SearchLocals16;
-
 
 /* Function prototypes */
 void func_8AE00040(void);

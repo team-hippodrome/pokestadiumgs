@@ -315,7 +315,7 @@ void func_825050EC(void *arg0, void *arg1) {
     *(s16 *)((u8 *)arg1 + 8) = 2;
     *(s16 *)((u8 *)arg1 + 0xC) = 0;
     // pos = target; the copy must stay 4 bytes wide and unaligned (lwl/lwr/swl/swr, with the lwl in the beqzl delay slot). A *(u32 *) copy emits lw/sw and scores 805.
-    *(Func825050ECPair *)((u8 *)arg1 + 0x18) = *(Func825050ECPair *)((u8 *)arg1 + 0x20);
+    *(Vec2s *)((u8 *)arg1 + 0x18) = *(Vec2s *)((u8 *)arg1 + 0x20);
 }
 
 /* mkdraft:func_825052A0 begin */
@@ -728,8 +728,8 @@ void func_82506AA4(s16 *arg0, s32 arg1, s32 arg2) {
 
 // func_82505A64 packs these bytes into the RDP environment color.
 // func_82505420 interpolates the current color from a saved start and target.
-void Fragment21_CreateType1Record(s32 arg0, Fragment21Color *arg1, s16 arg2, s16 arg3, s32 arg4) {
-    Fragment21Color *value;
+void Fragment21_CreateType1Record(s32 arg0, Fragment21Rgba *arg1, s16 arg2, s16 arg3, s32 arg4) {
+    Fragment21Rgba *value;
     u8 *node;
 
     node = Fragment21_FindFreeRecord();
@@ -750,15 +750,15 @@ void Fragment21_CreateType1Record(s32 arg0, Fragment21Color *arg1, s16 arg2, s16
         *(s16 *)(node + 44) = arg2;
         *(s16 *)(node + 46) = arg3;
         *(s16 *)(node + 48) = arg2;
-        value = (Fragment21Color *)(node + 72);
+        value = (Fragment21Rgba *)(node + 72);
         *(s32 *)(node + 52) = arg4;
         *(s32 *)(node + 68) = 0;
         *(s32 *)(node + 64) = 0;
         *(s32 *)(node + 60) = 0;
         *(s32 *)(node + 56) = 0;
         *value = *arg1;
-        *(Fragment21Color *)(node + 80) = *value;
-        *(Fragment21Color *)(node + 84) = *value;
+        *(Fragment21Rgba *)(node + 80) = *value;
+        *(Fragment21Rgba *)(node + 84) = *value;
         D_82508FFA = ((Fragment21Header *)&D_82508FF0)->primary_record_count + 1;
     }
 }
@@ -776,7 +776,7 @@ void func_82506BEC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
     u16 step = 1;
     u8 *node;
     u8 *source;
-    Fragment21Color *value;
+    Fragment21Rgba *value;
     f32 delta;
     f32 scaled;
     f32 bias;
@@ -802,13 +802,13 @@ void func_82506BEC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
         *(s16 *)(node + 44) = arg2;
         *(s16 *)(node + 46) = arg3;
         *(s16 *)(node + 48) = arg2;
-        value = (Fragment21Color *)(node + 72);
+        value = (Fragment21Rgba *)(node + 72);
         *(s32 *)(node + 52) = arg4;
         *(s32 *)(node + 68) = 0;
         *(s32 *)(node + 64) = 0;
         *(s32 *)(node + 60) = 0;
         *(s32 *)(node + 56) = 0;
-        *value = *(Fragment21Color *)(source + 72);
+        *value = *(Fragment21Rgba *)(source + 72);
 
         diff = (f32)(arg1 - arg0);
         delta = 25.0f * diff;
@@ -837,15 +837,15 @@ void func_82506BEC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
         result = (s32)(bias + scaled);
         node[74] = result;
 
-        *(Fragment21Color *)(node + 80) = *value;
-        *(Fragment21Color *)(node + 84) = *value;
+        *(Fragment21Rgba *)(node + 80) = *value;
+        *(Fragment21Rgba *)(node + 84) = *value;
         D_82508FFC += step;
     }
 }
 /* mkdraft:func_82506BEC end */
 
-void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Color *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-    Fragment21Color *value;
+void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Rgba *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    Fragment21Rgba *value;
     u8 *node;
     s32 record_value;
 
@@ -867,7 +867,7 @@ void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Color *arg1, s16
         *(s16 *)(node + 44) = arg2;
         *(s16 *)(node + 46) = -1;
         *(s16 *)(node + 48) = arg2;
-        value = (Fragment21Color *)(node + 72);
+        value = (Fragment21Rgba *)(node + 72);
         record_value = arg6;
         *(s32 *)(node + 52) = record_value;
         *(s32 *)(node + 56) = arg3;
@@ -875,8 +875,8 @@ void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Color *arg1, s16
         *(s32 *)(node + 64) = arg5;
         *(s32 *)(node + 68) = record_value;
         *value = *arg1;
-        *(Fragment21Color *)(node + 80) = *value;
-        *(Fragment21Color *)(node + 84) = *value;
+        *(Fragment21Rgba *)(node + 80) = *value;
+        *(Fragment21Rgba *)(node + 84) = *value;
         D_82508FFA = ((Fragment21Header *)&D_82508FF0)->primary_record_count + 1;
     }
 }
@@ -1330,8 +1330,8 @@ s32 Fragment21_SetRecordColorTransition(s32 record_id, void *target_color, s16 a
 
     record = Fragment21_FindRecord(1, record_id);
     if (record != NULL) {
-        *(Fragment21Color *)(record + 0x50) = *(Fragment21Color *)(record + 0x48);
-        *(Fragment21Color *)(record + 0x54) = *(Fragment21Color *)target_color;
+        *(Fragment21Rgba *)(record + 0x50) = *(Fragment21Rgba *)(record + 0x48);
+        *(Fragment21Rgba *)(record + 0x54) = *(Fragment21Rgba *)target_color;
         *(s16 *)(record + 0x30) = arg2;
         *(s16 *)(record + 0x58) = arg3;
         *(s16 *)(record + 0x5A) = arg4;

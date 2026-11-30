@@ -9,7 +9,6 @@ typedef struct Fragment57DialogContext {
     f32 fraction;
 } Fragment57DialogContext;
 
-
 typedef struct Func833003B0Blob {
     s32 words[12];
 } Func833003B0Blob;
@@ -80,10 +79,6 @@ typedef struct unk_func_833018E8 {
     u16 unk_16;
 } unk_func_833018E8;
 
-typedef struct unk_D_8330907C {
-    s32 words[12];
-} unk_D_8330907C;
-
 typedef struct {
     u8 unk_00[0x24];
     s32 counter;
@@ -94,7 +89,6 @@ typedef struct {
 typedef struct { s32 w[12]; } Func83307C7CBlob48;
 
 typedef struct { s32 w[68]; } Func83307C7CBlob110;
-
 
 /* Function prototypes */
 s32 func_83300398(s32 arg0, s32 arg1);

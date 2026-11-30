@@ -3,10 +3,6 @@
 
 #include "global.h"
 
-
-typedef struct F65Vec2 { f32 x; f32 y; } F65Vec2;
-
-
 /* Function prototypes */
 void fragment65_main(f32* m, f32 angle, f32 x, f32 y, f32 z);
 void func_87D001A4(f32* m, f32 angle, f32 x, f32 y, f32 z);

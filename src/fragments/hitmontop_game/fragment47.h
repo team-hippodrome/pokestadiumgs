@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     f64 x;
     f64 y;
@@ -54,27 +53,7 @@ typedef struct {
     Fragment47TrailColorPair colors[4];
 } Fragment47TrailColorTable;
 
-typedef struct {
-    f64 x;
-    f64 y;
-    f64 z;
-} Fragment47CallbackVector;
-
-struct S1_Vec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-struct S1_Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-};
-
 typedef struct { f64 x; f64 y; f64 z; f64 w; } V4;
-
-typedef struct { f64 x; f64 y; f64 z; } V3;
 
 typedef struct {
     u8 pad0[1];
@@ -137,8 +116,6 @@ typedef struct {
     u32 bits_24_0 : 25;
 } Fragment47DispatchFlags;
 
-typedef struct { f32 x, y, z; } Vec3;
-
 typedef struct Func8600734CRecord {
     u8 pad000[0x198];
     f64 value198;
@@ -160,16 +137,14 @@ typedef struct {
     s32 flag;
 } Fragment47CurvePrefix;
 
-typedef struct { f64 x, y, z; } Fragment47Point;
-
 typedef struct {
-    Fragment47Point position;
+    Fragment47SteeringVector position;
     f64 unk_18[3];
     f64 unk_30[3];
     f64 unk_48[3];
     f64 unk_60[3];
     f64 unk_78[4];
-    Fragment47Point unk_98;
+    Fragment47SteeringVector unk_98;
     f64 unk_B0[3];
     f64 radius;
     f64 unk_D0;
@@ -194,7 +169,6 @@ typedef struct {
     u32 skip : 1;
     u32 rest : 25;
 } Fragment47StageFlagBits;
-
 
 /* Function prototypes */
 f64 func_86000020(u8 *arg0, u8 *arg1, f64 horizon);
@@ -279,10 +253,10 @@ void func_86007EB4(void *arg0);
 f64 func_86007F50(void *arg0, s32 arg1, s32 arg2);
 f64 func_86007F6C(void *arg0, void *arg1, f64 coefficient, void *arg4, s32 arg5, f64 arg6);
 f64 func_86008038(u8 *arg0, u8 *arg1, void *arg2, s32 arg3, f64 arg4, f64 coefficient, f64 arg7);
-f64 func_86008224(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second, f64 divisor, Fragment47Point *point);
+f64 func_86008224(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second, f64 divisor, Fragment47SteeringVector *point);
 s32 func_86008820(f64 *arg0, f64 *arg1, void *arg2, void *arg3, void *arg4);
 f64 func_86008904(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second, f64 divisor, void *point);
-f64 func_86008F4C(Fragment47MotionPrefix *object, s32 flag, f64 divisor, Fragment47CurvePrefix *config, f64 threshold, Fragment47Point *point);
+f64 func_86008F4C(Fragment47MotionPrefix *object, s32 flag, f64 divisor, Fragment47CurvePrefix *config, f64 threshold, Fragment47SteeringVector *point);
 void func_86009260(void *arg0, f64 arg1, void *arg2, s32 arg3, void *arg4);
 void func_86009318(void *arg0, void *arg1, s32 arg2);
 s32 func_860093AC(Fragment47MotionPrefix *object, Fragment47CurvePrefix *config, f64 threshold);
