@@ -3,7 +3,6 @@
 #include "fragment42.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_88A01C64;
 extern void func_800226C0(s32);
 extern void func_88A01990(void);
@@ -216,4 +215,3 @@ s32 fragment42_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4946554C);
     return 0;
 }
-#endif

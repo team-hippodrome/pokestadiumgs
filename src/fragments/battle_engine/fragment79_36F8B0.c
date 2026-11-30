@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 void func_84100020(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x14) |= arg1;
 }
@@ -386,8 +385,6 @@ u8 *func_841009D8(u8 *out, Func84100688Table **anim, s32 time) {
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
 
 
-
-
 void func_84100B3C(u8 *arg0) {
     u32 mode;
     u8 *result;
@@ -429,8 +426,6 @@ void func_84100B3C(u8 *arg0) {
         }
     }
 }
-
-
 
 
 void func_84100C68(u8 *arg0) {
@@ -679,7 +674,6 @@ extern u32 func_8411E358(s32 arg0, s32 arg1);
 extern u32 func_8411EE54(u8 *arg0);
 
 
-
 void func_841013F4(u8 *arg0, s16 arg1) {
     ParticleVec3f velocity;
     ParticleVec3f rotated;
@@ -903,9 +897,6 @@ void func_84101C00(u8 *arg0, Func84100688Table **arg1, u8 *arg2) {
 /* mkdraft:func_84101C00 end */
 
 
-
-
-
 extern void fragment27_main(u32 *,u32);
 
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
@@ -1103,10 +1094,6 @@ void func_84102750(s32 arg0, void *arg1) {
 #endif
 
 
-
-
-
-
 void func_841027B4(u8 *arg0) {
     void *sp24;
     s32 temp_v0_2;
@@ -1286,7 +1273,6 @@ Gfx *func_84102D38(Gfx *arg0, Gfx **arg1) {
 extern Gfx *D_800D0510;
 
 
-
 void func_84102E84(u16 arg0, u8 *arg1) {
     u16 flags = arg0;
 
@@ -1442,4 +1428,3 @@ void func_84103478(s32 arg0) {
         }
     }
 }
-#endif

@@ -4,7 +4,6 @@
 #include "global.h"
 #include "color_adjustment.h"
 
-#ifdef VERSION_US
 
 typedef struct { f32 x, y, z; } Fragment51ScaleVector;
 
@@ -154,18 +153,13 @@ typedef struct unk_D_863072B8 {
     unk_func_86304ACC dir;
 } unk_D_863072B8;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 Fragment51_CountTopScorers(s32 *top_score);
 void func_86300120(void);
 void Fragment51_UpdateScores(void);
 void func_86300494(void);
-#endif
 void func_863004E8(void);
-#ifdef VERSION_US
 void func_863004F0(s32 arg0, s32 arg1);
 s32 func_863005B8(void);
 s32 func_863006F8(void);
@@ -215,6 +209,5 @@ void func_86305C78(u8* arg0, f32* arg1);
 void func_86305D88(u8 *arg0);
 void func_86305E20(u8 *arg0);
 void func_863060CC(s32 arg0);
-#endif
 
 #endif // _FRAGMENT51_H_

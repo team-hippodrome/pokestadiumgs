@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern s32 func_8002806C(void);
 extern void func_800225C4(s32);
 s32 func_87F0F480(State_87F0F480 *arg0) {
@@ -19,4 +18,3 @@ s32 func_87F0F480(State_87F0F480 *arg0) {
     }
     return result;
 }
-#endif

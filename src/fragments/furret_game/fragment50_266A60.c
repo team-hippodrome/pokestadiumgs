@@ -2,7 +2,6 @@
 #include "fragment50.h"
 
 
-#ifdef VERSION_US
 extern void *D_8620E198;
 extern void *D_87F119DC;
 extern void StageContext_SetClearColor(s32);
@@ -16,11 +15,8 @@ void func_86200020(s32 arg0) {
     StageFade_StartFromTransparent(0xA);
 }
 void func_86200020_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86200080 begin */
-
 
 
 void func_86200080(s32 arg0, u8 *arg1) {
@@ -50,9 +46,7 @@ void func_86200080(s32 arg0, u8 *arg1) {
     }
 }
 /* mkdraft:func_86200080 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_86200080(s32, u8 *);
 extern void * D_8620E198;
 void func_862002A4(void) {
@@ -69,14 +63,11 @@ void func_862002A4(void) {
         } while (i < D_8620DF90);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86200344 begin */
 extern Gfx *D_800D0510;
 extern void *D_8620E198;
 extern void func_8003CD84(void);
-
 
 
 void func_86200344(s32 arg0, s32 arg1) {
@@ -108,9 +99,7 @@ void func_86200344(s32 arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_86200344 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_87F0277C(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
@@ -129,9 +118,7 @@ void SceneMotion_CreateThreeModels(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void Vec3f_CrossProductFromPoints(f32 *, f32 *, f32 *, f32 *);
 extern void func_80035A10(f32 *);
 
@@ -166,9 +153,7 @@ void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
         } while (i != arg2);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_862006C8(void) {
     s32 *var_s0;
     s32 var_s1;
@@ -183,18 +168,14 @@ void func_862006C8(void) {
         } while (var_s1 < D_8620DF90);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
 extern void *D_8620E198;
 s32 func_86200738(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(D_8620E198) + (0x70))), (*(s32 *)((u8 *)(D_8620E198) + (0x74))), (*(s32 *)((u8 *)(D_8620E198) + (0x78))), (*(f32 *)((u8 *)(D_8620E198) + (0x7C))), (*(f32 *)((u8 *)(D_8620E198) + (0x80))), (*(f32 *)((u8 *)(D_8620E198) + (0x84))), 0);
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_86200794(s32 a, void *p) {
@@ -216,9 +197,7 @@ s32 func_86200794(s32 a, void *p) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_80094908;
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 s32 func_862007FC(s32 arg0, void *arg1) {
@@ -234,11 +213,8 @@ s32 func_862007FC(s32 arg0, void *arg1) {
     return 0;
 }
 void func_862007FC_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern s32 Geometry_IsPointInTriangleXZ(f32, f32, f32, f32, f32, f32, f32, f32);
-
 
 
 s32 func_86200870(void *arg0) {
@@ -287,9 +263,7 @@ s32 func_86200870(void *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 func_86207EB0(f32 *, f32 *, f32 *);
 extern s32 func_86207A80(f32, f32, f32, f32, f32, f32, f32, f32);
 s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third) {
@@ -309,9 +283,7 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800277F0(u32, void *);
 extern void * D_8620E198;
 void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Candidate86200AD4Vec *arg2, Candidate86200AD4Vec *arg3, f32 arg4) {
@@ -330,9 +302,7 @@ void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Cand
         func_800277F0(0xBF03U, (u8 *)arg1 + 0x38);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 Geometry_TestSphereContact(f32 *, f32, f32 *, f32 *, f32 *);
 extern s32 Geometry_TestSegmentContact(f32 *, f32, f32 *, f32 *, f32 *, f32 *);
 void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) {
@@ -412,12 +382,10 @@ void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) 
 #undef KA
 #undef KC
 
-#endif
 
 void func_862012F8(void) {
 }
 
-#ifdef VERSION_US
 extern void func_86200C30(s32, void *, void *, s32 *, f32 *);
 void func_86201300(void *arg0, void *arg1) {
     s32 i;
@@ -444,9 +412,7 @@ void func_86201300(void *arg0, void *arg1) {
         *(f32 *)((u8 *)arg0 + 0x18) += v[2] / (f32)count;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 func_86207EB0();
 void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     struct Point { f32 x; f32 y; f32 z; };
@@ -462,18 +428,14 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     *(f32 *)((u8 *)arg1 + 0x4C) = ((struct Point *)arg2)->y + direction.y * distance;
     *(f32 *)((u8 *)arg1 + 0x50) = ((struct Point *)arg2)->z;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119D8;
 extern void *D_87F119DC;
 extern void func_87F026E8(void *, void *);
 void func_8620148C(void) {
     func_87F026E8(D_87F119D8, D_87F119DC);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -488,9 +450,7 @@ void func_862014B8(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
@@ -509,9 +469,7 @@ s32 func_8620157C(s32 arg0) {
     }
     return (s32)result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8620E198;
 extern s32 func_8620157C(s32);
 extern void func_86201418(s32, s32, void *);
@@ -535,9 +493,7 @@ void func_86201620(void) {
         } while (var_s0 != NULL);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 
 
@@ -563,9 +519,7 @@ void func_8620169C(void) {
     }
     ((unk_func_8620169C *)D_8620E198)->unk73BB8 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_87F119DC;
 s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 end_z) {
     OrientedSideDelta start;
@@ -581,15 +535,12 @@ s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 en
     if (start.x * end.z >= end.x * start.z) result = 1;
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_862017F8 begin */
 extern void *D_8620E198;
 extern void *D_87F119DC;
 extern s32 SceneMotion_IsCrossXZNonnegative(f32, f32, f32, f32);
 extern void func_80027A28(u16, u8);
-
 
 
 void func_862017F8(void *arg0) {
@@ -634,9 +585,7 @@ void func_862017F8(void *arg0) {
     }
 }
 /* mkdraft:func_862017F8 end */
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119D8;
 extern void func_87C03B60(void *, void *, void *);
 extern void func_87F026E8(void *, void *);
@@ -726,9 +675,7 @@ void func_86201A58(void) {
 #undef G
 #undef O
 #undef F
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState(void);
 void func_86201DE4(s32 arg0, s32 arg1) {
@@ -739,9 +686,7 @@ void func_86201DE4(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86201E70 begin */
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
@@ -832,9 +777,7 @@ void func_86201E70(s32 arg0) {
     }
 }
 /* mkdraft:func_86201E70 end */
-#endif
 
-#ifdef VERSION_US
 
 void func_8620218C(void *a0, void *a1) {
     u8 *arg0 = a0;
@@ -897,9 +840,7 @@ void func_8620218C(void *a0, void *a1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_8620E198;
 void func_86202574(void) {
     void *outer;
@@ -916,9 +857,7 @@ void func_86202574(void) {
         outer = *(void **)((u8 *)outer + 4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // For each node in the list at D_8620E198 + 0x180, picks one of the four 12-byte D_8620DF60
 // entries from the signs of the node's floats at +0x48 and +0x50 rotated by 45 degrees
 // (a quadrant test on what are likely the x and z coordinates).
@@ -944,9 +883,7 @@ void func_862025E0(void) {
         } while (node != NULL);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8620E198;
 
 // Fills word +0xC of records that func_862028F0 marks with 0x20000000. That function
@@ -1019,9 +956,7 @@ void func_862026C8(void) {
         p += 24;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_862028F0 begin */
 extern u8 D_86208F28[];
 
@@ -1070,9 +1005,7 @@ void func_862028F0(void) {
     }
 }
 /* mkdraft:func_862028F0 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_80035700(u32);
 extern OSTime osGetTime(void);
 extern s32 func_80001FF0(void);
@@ -1115,9 +1048,7 @@ void func_86202AC4(void) {
     func_862028F0();
     func_87F0C094((u8 *)D_8620E198 + 0x70, 56.0f, 47.0f, 56.0f, 2708.0f, -0x23E1, 0x2000);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern void *D_8620E198;
 // Initializes the scene parameters at the start of D_8620E198: clears bit 0x80 of the byte at
@@ -1169,17 +1100,6 @@ void func_86202C14(void) {
     *(f32 *)((u8 *)D_8620E198 + 0xDC) = 0.1f;
     *(f32 *)((u8 *)D_8620E198 + 0xE0) = 10.0f;
 }
-#endif
-
-#ifdef VERSION_US
-
-
-
-
-
-
-
-
 
 
 extern void func_87F0C650(void *);
@@ -1222,7 +1142,6 @@ extern void func_87F0252C(void *,void *,void *,s32);
 extern void func_87F029B8(void *,s32);
 
 extern void func_87F0D48C(void *,void *,s32);
-
 
 
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
@@ -1312,9 +1231,7 @@ StageFade_StartFromOpaque(20);
 func_87F00688();
 }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8620E198;
 
 extern void func_800225C4(s32);
@@ -1322,7 +1239,6 @@ extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
 // Entry in the array at D+0x728BC; the flag word sits at +0xC and consecutive
 // entries are 0x18C apart.
-
 
 
 s32 func_8620392C(void) {
@@ -1368,9 +1284,7 @@ s32 func_8620392C(void) {
     e3->flags |= 0x10000000;
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87D00354(void *, f32 *);
 typedef struct F86203B08Node F86203B08Node;
 struct F86203B08Node {
@@ -1409,9 +1323,7 @@ void func_86203B08(void) {
         } while (p != NULL);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_8620E198;
 void SceneMotion_CopyNodePositionsToModels(void) {
     u8 *node;
@@ -1423,9 +1335,7 @@ void SceneMotion_CopyNodePositionsToModels(void) {
         node = *(u8 **)(node + 4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86203BEC(void) {
     f32 temp_fa0;
     f32 temp_fa1;
@@ -1445,9 +1355,7 @@ void func_86203BEC(void) {
         } while (var_v0 != NULL);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_8620E198;
 void SceneMotion_RunSubsteps(void) {
     s32 i;
@@ -1464,17 +1372,13 @@ void SceneMotion_RunSubsteps(void) {
     }
     func_86203BEC();
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void func_87F0C000(f32 *);
 extern void * D_8620E198;
 void func_86203D50(void) { if (*(s32 *)((u8 *)D_8620E198 + 0x90) == 0) { *(s16 *)((u8 *)D_8620E198 + 0x8E) += 0x2E; *(f32 *)((u8 *)D_8620E198 + 0x7C) = D_80087E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; *(f32 *)((u8 *)D_8620E198 + 0x84) = D_80088E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; func_87F0C000((f32 *)((u8 *)D_8620E198 + 0x70)); } }
-#endif
 
-#ifdef VERSION_US
 extern void * D_8620E198;
 void SceneFlags_MarkWhenCountsMatch(void) {
     s32 offset;
@@ -1493,9 +1397,7 @@ void SceneFlags_MarkWhenCountsMatch(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8620E198;
 extern void *func_87F0A3E8(void *);
 void func_86203ED8(void) {
@@ -1509,9 +1411,7 @@ void func_86203ED8(void) {
     SceneFlags_MarkWhenCountsMatch();
     SceneMotion_RunSubsteps();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern Gfx * D_800D0510;
 void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2) {
@@ -1524,9 +1424,7 @@ void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2
     func_87F06240(x + 0x1C, y + 2, 0.57f, 0.57f, n / 10);
     func_87F06240(x + 0x29, y + 2, 0.57f, 0.57f, n % 10);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004D1FC(void *);
 extern void func_80044270(s32, s32, s16, s16, s32, s32, s32, s32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
@@ -1607,9 +1505,7 @@ void func_862040AC(void) {
     func_87F06240(0xFD, 0xC0, 0.82f, 0.82f, amount % 10);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
@@ -1652,9 +1548,7 @@ void func_862048B0(void) {
     func_87F0C88C((u8 *)D_8620E198 + 0x120);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F08208(void *);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
@@ -1678,9 +1572,7 @@ void func_86204A00(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86204A9C begin */
 extern void *D_8620E198;
 extern u32 func_8003570C(void);
@@ -1691,8 +1583,6 @@ extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void func_80028118(s32);
 extern void func_800279C4(s32);
-
-
 
 
 void func_86204A9C(void) {
@@ -1761,9 +1651,7 @@ void func_86204A9C(void) {
     }
 }
 /* mkdraft:func_86204A9C end */
-#endif
 
-#ifdef VERSION_US
 extern void func_86206334();
 void func_86204EB8(void) {
     if (StageContext_GetFadeMode() == 1) {
@@ -1776,9 +1664,7 @@ void func_86204EB8(void) {
     }
     func_8620739C();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F01A40(void);
 extern u32 func_87F006AC(void);
 extern void Audio_PlayDefaultSound(s32);
@@ -1812,9 +1698,7 @@ void func_86204F20(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C037C0(void *, void *);
 extern void func_87F0C3EC(void *);
 extern void func_87F006BC(void);
@@ -1896,9 +1780,7 @@ void func_86204FEC(void) {
         *(s32 *)((u8 *)D_8620E198 + 0xE8) = 8;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_862048B0();
 extern void func_86204FEC();
 void func_862052A0(void) {
@@ -1910,9 +1792,7 @@ void func_862052A0(void) {
         func_862048B0();
     } while ((*(s32 *)((u8 *)(D_8620E198) + (0xE8))) != 8);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -1959,4 +1839,3 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     func_80027EE0(4094);
     return *(s32 *)((u8 *)D_8620E198 + 0x73CC0);
 }
-#endif

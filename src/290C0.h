@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct AudioHistorySelection {
     u8 active_slot[2];
@@ -32,11 +31,8 @@ typedef struct {
 
 typedef struct { u8 unk00[38]; u16 hp; u8 unk28[48]; } PartyCountMember;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_800289B0(u16 arg0);
 void func_80028D9C(void *arg0);
 void func_80028ECC(void);
@@ -50,6 +46,5 @@ void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3);
 void func_80030AD4(u8 arg0, u32 arg1, u32 arg2);
 void func_8003121C(u8 arg0, u32 arg1, u32 arg2);
 s32 Party_CountLivingGroupMembers(u8 *party);
-#endif
 
 #endif // _290C0_H_

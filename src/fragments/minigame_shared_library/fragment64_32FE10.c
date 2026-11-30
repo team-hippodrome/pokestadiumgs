@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 u8 *func_87F0D1A0(u8 *arg0) {
     return arg0 + 8;
 }
@@ -109,7 +108,6 @@ extern s32 func_8004D1FC(u8 *arg0);
 extern Gfx *D_800D0510;
 
 
-
 void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     s32 sp6C;
     u8 *sp68;
@@ -174,9 +172,6 @@ void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
 // Prefix views for the callback's model node and its three-word callback data.
 // GeoNode_CreateModelPart initializes the same vector and color field layouts.
 //@src/229E0.c
-
-
-
 
 
 s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
@@ -259,4 +254,3 @@ void func_87F0DB3C(u8 *arg0, s32 arg1, unk_func_87F0D96C *source) {
         }
     }
 }
-#endif

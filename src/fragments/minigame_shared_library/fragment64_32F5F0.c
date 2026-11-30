@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 void func_87F0C980(void) {
     D_87F15B90 = D_87F15B98;
@@ -48,7 +47,6 @@ void func_87F0CB24(void) {
 void func_87F0CB58(void) {
     *(s32 *)(D_87F15B90 + 0x14) = 0;
 }
-
 
 
 extern Gfx D_80094E38[];
@@ -118,4 +116,3 @@ void func_87F0CB68(void) {
         gSPDisplayList(D_800D0510++,D_80094F50);
     }
 }
-#endif

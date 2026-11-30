@@ -5,7 +5,6 @@
 void func_86400020(void) {
 }
 
-#ifdef VERSION_US
 extern void func_87D00648(void *, void *, void *);
 extern f32 func_87D0059C(f32 *, f32 *);
 void func_86400028(void)
@@ -41,9 +40,7 @@ void func_86400028(void)
   }
   while (var_s1 != 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 func_87D00720(void *, void *, void *, f32 *, f32 *);
 extern s32 func_87D00670(void *, void *, f32 *, void *, void *, f32 *);
 
@@ -64,9 +61,7 @@ s32 func_86400114(void *arg0, f32 arg1, void *arg2, void *arg3, void *arg4, f32 
     }
     return sp28;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_864001E0 begin */
 s32 func_864001E0(f32 *arg0, f32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
     f32 normal_x;
@@ -105,9 +100,7 @@ s32 func_864001E0(f32 *arg0, f32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg
     return within_radius;
 }
 /* mkdraft:func_864001E0 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern s32 func_87F026E8(s32, void *);
 extern s32 D_87F119D8;
@@ -152,9 +145,7 @@ void func_864002CC(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 void * func_8004C990();
 extern void *func_8004CA60(void *);
@@ -208,9 +199,7 @@ void func_864004B4(s32 arg0, s32 arg1) {
     gSPDisplayList(D_800D0510++, D_864098C0);
     func_8003CD84();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F05FB0(s32, s32, s32, s32, s32);
 extern s32 D_80094908;
 void func_864007B8(s32 arg0, s32 arg1) {
@@ -218,9 +207,7 @@ void func_864007B8(s32 arg0, s32 arg1) {
         func_87F05FB0(arg1 + 0x60, D_80094908 + 0x64, arg1 + 0x24, arg1 + 0x1E, arg1 + 0x30);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern u32 func_8003570C(void);
 extern void func_80037E3C(void *, void *, void *);
@@ -261,9 +248,7 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         *(s32 *)(object + 0xC) = *(s32 *)(object + 0xC) | arg7;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_864009D4 begin */
 extern s32 func_80001FF0(void);
 extern s32 func_87F026E8(s32, void *);
@@ -344,15 +329,12 @@ void func_864009D4(void) {
     }
 }
 /* mkdraft:func_864009D4 end */
-#endif
 
-#ifdef VERSION_US
 extern float sqrtf(float value);
 extern s32 func_80001FF0(void);
 extern u8 *D_86416C00;
 extern void func_8003CD84(void);
 extern u8 D_864095D0;
-
 
 
 void func_86400DDC(s32 arg0, s32 arg1)
@@ -431,9 +413,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     func_8003CD84();
   }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern u8 *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
@@ -470,9 +450,7 @@ void func_864012A0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
 }
 void func_864012A0_padding(void) {
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_864013A8 begin */
 
 
@@ -508,10 +486,6 @@ void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
     }
 }
 /* mkdraft:func_864013A8 end */
-#endif
-
-#ifdef VERSION_US
-
 
 
 void func_86401550(void) {
@@ -588,9 +562,7 @@ void func_86401550(void) {
         state += 0x18C;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8002781C(s32, u8, void *);
 void func_864018B0(u8 *arg0, u8 *arg1) {
     if (!(*(s32 *)(arg0 + 0xC) & 0x20000000)) {
@@ -601,15 +573,11 @@ void func_864018B0(u8 *arg0, u8 *arg1) {
         func_8002781C(0x5F03, *(u8 *)(arg1 + 3), arg1 + 0x58);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 extern f32 sqrtf(f32);
 extern f32 func_87D005E8(f32 *, f32 *, f32 *);
 extern u8 *D_86416C00;
-
-
 
 
 void func_86401920(void *arg0, void *arg1) {
@@ -657,9 +625,7 @@ void func_86401920(void *arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_86416C00;
 void func_86401D1C(void) {
     u8 *base = D_86416C00 + 0x7D0;
@@ -676,9 +642,7 @@ void func_86401D1C(void) {
         base += 0x18C;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86401DBC begin */
 extern u32 func_8003570C(void);
 extern u8 *D_86416C00;
@@ -719,9 +683,7 @@ void func_86401DBC(void *arg0, void *arg1, f32 arg2) {
     }
 }
 /* mkdraft:func_86401DBC end */
-#endif
 
-#ifdef VERSION_US
 s32 func_86401F60(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv1;
@@ -764,9 +726,7 @@ s32 func_86401F60(void *arg0) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 
 // arg1 holds direction bits 0x100-0x800. The bits func_86401F60 returns for the position limits
 // and the bits the mode at state + 4 excludes are cleared; the highest remaining bit selects a
@@ -826,15 +786,12 @@ void func_86402158(u8 *arg0, u16 arg1) {
         *(f32 *)(arg0 + 0x18) = *(f32 *)(record + 4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86402304 begin */
 extern float sqrtf(float value);
 extern s32 func_80001FF0(void);
 extern void func_8002781C(s32, u8, void *);
 extern u8 *D_86416C00;
-
 
 
 void func_86402304(u8 *arg0) {
@@ -904,9 +861,7 @@ void func_86402304(u8 *arg0) {
     }
 }
 /* mkdraft:func_86402304 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 void func_86402688(u8 *arg0, u16 arg1) {
     u8 *state;
@@ -935,12 +890,9 @@ void func_86402688(u8 *arg0, u16 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_864028B8 begin */
 extern void func_8002781C(s32, u8, void *);
-
 
 
 s32 func_864028B8(u8 *arg0, u8 *arg1, u16 *arg2) {
@@ -987,9 +939,7 @@ s32 func_864028B8(u8 *arg0, u8 *arg1, u16 *arg2) {
     return ret;
 }
 /* mkdraft:func_864028B8 end */
-#endif
 
-#ifdef VERSION_US
 
 void func_86402A2C(u8 *arg0) {
     s32 flags = *(s32 *)(arg0 + 0xC);
@@ -1012,9 +962,7 @@ void func_86402A2C(u8 *arg0) {
         *(f32 *)(arg0 + 0x14) = *(f32 *)(arg0 + 0x14) * -0.75f;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern s32 func_80001FF0(void);
 extern void func_864094BC(u8 *, u8 *, s32);
@@ -1022,7 +970,6 @@ extern void func_87C03B60(u8 *, void *, void *);
 void func_864012A0(void *, f32, f32, f32);
 void func_86402158(u8 *, u16);
 void func_86402688(u8 *, u16);
-
 
 
 void func_86402B1C(u8 *arg0, u16 arg1) {
@@ -1177,9 +1124,7 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_864033AC begin */
 extern u8 *D_86416C00;
 
@@ -1215,9 +1160,7 @@ void func_864033AC(void) {
     }
 }
 /* mkdraft:func_864033AC end */
-#endif
 
-#ifdef VERSION_US
 // Stores at arg0 + 0x50 the frame count of 175 frames at 60 Hz, converted to the rate
 // func_80001FF0 reports, times a random factor whose range depends on the byte at +0x2181:
 // [1, 2), [0.3, 0.5), [0.2, 0.5) or 0.
@@ -1245,9 +1188,7 @@ void func_86403550(u8 *arg0) {
                                                        : func_80001FF0() / 60.0f * 175.0f - 0.5f;
     *(s32 *)(arg0 + 0x50) = value * scale;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 func_87D0059C(f32 *, f32 *);
 f32 func_8640377C(void *arg0, void *arg1) {
     f32 values[2];
@@ -1258,9 +1199,7 @@ f32 func_8640377C(void *arg0, void *arg1) {
     *second = *(f32 *)((u8 *)arg0 + 0x50) - *(f32 *)((u8 *)arg1 + 4);
     return func_87D0059C(first, second);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern s32 func_87D00670(void *, void *, f32 *, void *, void *, f32 *);
 extern float sqrtf(float value);
@@ -1357,11 +1296,8 @@ s32 func_864037C0(void *arg0, u8 *arg1, f32 arg2, f32 *arg3, f32 *arg4, void *ar
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86403B3C begin */
-
 
 
 f32 func_86403B3C(u8 *arg0, void *arg1, f32 arg2, f32 *arg3, void *arg4) {
@@ -1400,9 +1336,7 @@ f32 func_86403B3C(u8 *arg0, void *arg1, f32 arg2, f32 *arg3, void *arg4) {
     return result;
 }
 /* mkdraft:func_86403B3C end */
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 // Walks the list at D_86416C00 + 0xE0C to its end. There is no return statement:
 // the walk leaves the final (NULL) link in v0, and func_86403CDC tests that value.
@@ -1415,9 +1349,7 @@ s32 func_86403CB4() {
         node = *(void **)((u8 *)node + 4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     s32 result;
     s32 mode;
@@ -1458,14 +1390,11 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     }
     return (u16)result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern u32 func_8003570C(void);
 extern s32 func_80001FF0(void);
 extern s32 func_86403CDC(void *, void *, f32);
-
 
 
 u16 func_86403F5C(u8 *arg0) {
@@ -1664,9 +1593,7 @@ u16 func_86403F5C(u8 *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_86404724(void) {
     s8 kind;
     f32 result;
@@ -1687,9 +1614,7 @@ f32 func_86404724(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 // Classifies the x/z position at 0x48/0x50 into a zone: corners 0-3 (each also sets one
 // flag bit at 0xC), then edges 4-7, and stores it at child + 4. When the zone changes,
 // child + 0x54 receives a new value from func_86404724.
@@ -1727,12 +1652,9 @@ s32 func_86404824(u8 *arg0) {
         *(f32 *)(child + 0x54) = func_86404724();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86404A0C begin */
 extern void func_8003F210(u8 *, s16);
-
 
 
 void func_86404A0C(u8 *arg0) {
@@ -1803,9 +1725,7 @@ void func_86404A0C(u8 *arg0) {
     }
 }
 /* mkdraft:func_86404A0C end */
-#endif
 
-#ifdef VERSION_US
 void func_86404D48(u8 *arg0, u8 *arg1) {
     *(f32 *)(arg0 + 0x48) += *(f32 *)(arg1 + 0x2C);
     *(f32 *)(arg0 + 0x4C) += *(f32 *)(arg1 + 0x30);
@@ -1814,9 +1734,7 @@ void func_86404D48(u8 *arg0, u8 *arg1) {
     *(f32 *)(arg1 + 0x30) = 0.0f;
     *(f32 *)(arg1 + 0x34) = 0.0f;
 }
-#endif
 
-#ifdef VERSION_US
 // Per-frame update of the four 0x18C-byte records at D_86416C00 + 0x7D0. Pass 1 classifies
 // each record's zone, feeds it controller input (pad buttons for human players, func_86403F5C
 // otherwise) and counts frames. Pass 2 moves the record, takes the angle from the zone offset
@@ -1927,9 +1845,7 @@ void func_86404D8C(void) {
         state += 0x18C;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86407290(f32, f32, f32, f32, f32, f32, s32); //@src/fragments/52/fragment52_285750.c
 
 // Averages the positions (+0x48/+0x4C/+0x50) of the four 0x18C-byte records from
@@ -1977,9 +1893,7 @@ void func_86405138(void) {
     }
     func_86407290(x - 200.0f, y + 450.0f, z + 80.0f, x + 90.0f, y - 40.0f, z, 60);
 }
-#endif
 
-#ifdef VERSION_US
 // Sine and cosine tables indexed by a 16-bit angle >> 4, as in SINS/COSS. //@include/229E0.h
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
@@ -2041,9 +1955,7 @@ void func_8640533C(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 // For each of the four 0x18C-byte records from D_86416C00 + 0x7D0, decays the node scale at
 // +0x18 by 0.8 and advances +0x48 by +0x10 times that scale. Once the scale drops below 1 it
 // is cleared (record 0 first calls func_86407290 while it is still positive) and, when +0x64
@@ -2079,9 +1991,7 @@ void func_864055CC(void) {
         func_86401DBC(state, child, *(f32 *)(child + 0x18));
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86404D8C();
 extern void func_8640533C();
 extern void func_864055CC();
@@ -2101,9 +2011,7 @@ void func_86405778(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_864057E0 begin */
 extern u32 func_8003570C(void);
 extern u8 *func_87F025B8(void *, void *);
@@ -2112,8 +2020,6 @@ extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_86407D58(u8 *, u8 *);
 extern void func_8640912C(u8 *, u8 *);
 extern u8 *D_86416C00;
-
-
 
 
 void func_864057E0(void) {
@@ -2209,9 +2115,7 @@ void func_864057E0(void) {
     }
 }
 /* mkdraft:func_864057E0 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F03C(void *, void *);
 extern void func_8003F018(void *);
 extern u8 D_86409C70[];
@@ -2221,9 +2125,7 @@ extern u8 * D_86416C00;
 // The three 0.37f stores are separate literals: the ROM holds three 0.37f words at
 // 0x86409B78-0x86409B80 even though the compiled code loads only one of them.
 void func_86405BEC(void) { u8 *obj; f32 value; obj = D_86416C00 + 0xC8BC; func_8003F03C(obj, D_86409C70); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)(D_86416C00 + 0x7A8)); *(f32 *)(obj + 0x38) = 0.37f; *(f32 *)(obj + 0x34) = 0.37f; *(f32 *)(obj + 0x30) = 0.37f; obj = D_86416C00 + 0xCA24; func_8003F018(obj); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)(D_86416C00 + 0x7AC)); value = 0.37f; *(f32 *)(obj + 0x38) = value; *(f32 *)(obj + 0x34) = value; *(f32 *)(obj + 0x30) = value; }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern void func_80035700(u32);
 extern s32 func_87F026E8(s32, void *);
@@ -2272,9 +2174,7 @@ void func_86405CB4(void) {
     func_86408BE0();
     func_87F0CB58();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern void func_87F0277C(u8 *);
 extern s32 func_87F08208(u8 *);
@@ -2303,9 +2203,7 @@ void func_86405E08(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern void func_87C037C0(u8 *, s32);
 extern s32 StageContext_GetFadeMode(void);
@@ -2324,9 +2222,7 @@ void func_86405EA4(void) {
     }
     func_87F0277C(D_86416C00 + 0xE0);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86416C00;
 extern u8 D_86409C70[];
 extern u8 D_87F15B70[];
@@ -2479,15 +2375,12 @@ void func_86405F28(void)
     func_87F00688();
   }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8640633C begin */
 extern u8 *D_86416C00;
 extern void func_80027774(s32, s32);
 extern void func_800279C4(s32);
 extern void func_87F0CA58(void);
-
 
 
 s32 func_8640633C(void) {
@@ -2545,9 +2438,7 @@ s32 func_8640633C(void) {
     return result;
 }
 /* mkdraft:func_8640633C end */
-#endif
 
-#ifdef VERSION_US
 extern void *func_87F0A3E8(void *);
 extern void func_8002781C(s32, u8, void *);
 extern void func_86406660(s32 arg0);
@@ -2566,9 +2457,7 @@ void func_864064DC(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
@@ -2611,9 +2500,7 @@ void func_86406544(void) {
     func_87F0C88C(D_86416C00 + 0x9C);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromTransparent(s32);
 extern void StageContext_SetClearColor(s32);
 void func_86406660(s32 arg0) {
@@ -2623,9 +2510,7 @@ void func_86406660(s32 arg0) {
     StageContext_SetClearColor(0xFFFF);
     StageFade_StartFromTransparent(0xA);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F0277C(u8 *);
 extern void func_86409260(u8 *);
 void func_864066B4(void) {
@@ -2635,9 +2520,7 @@ void func_864066B4(void) {
     func_86409260(D_86416C00 + 0xB554);
     func_86401550();
 }
-#endif
 
-#ifdef VERSION_US
 void func_86406710(void) {
     u8 *node;
     s32 i;
@@ -2674,9 +2557,7 @@ void func_86406710(void) {
         func_864081E8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_800CE060[];
 extern s32 func_87F01A40(void);
 extern s32 func_87F006AC(void);
@@ -2725,9 +2606,7 @@ void func_864068A4(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
 extern void StageContext_SetClearColor(s32);
@@ -2810,9 +2689,7 @@ void func_864069DC(void) {
     }
     func_87F0C9D0(func_87F00930());
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
@@ -2837,9 +2714,7 @@ void func_86406C6C(void)
   }
   while (((struct Func86406C6CState *)D_86416C00)->status != 8);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -2897,4 +2772,3 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     func_80027EE0(4094);
     return *(s32 *)(D_86416C00 + 0xCEB4);
 }
-#endif

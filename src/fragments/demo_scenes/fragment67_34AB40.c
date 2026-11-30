@@ -2,7 +2,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
 void func_8290E040(f32* arg0, f32 arg1) {
     static f32 D_8291BC14;
     static f32 D_8291BC18;
@@ -119,4 +118,3 @@ s32 func_8290E438(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif

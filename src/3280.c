@@ -2,7 +2,6 @@
 #include "3280.h"
 
 
-#ifdef VERSION_US
 typedef struct PoolBlock3280 PoolBlock3280;
 struct PoolBlock3280 { PoolBlock3280 *prev; PoolBlock3280 *next; PoolFunc3280 func; s32 arg; };
 typedef struct PoolState3280 { s32 freeSpace; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; struct PoolState3280 *prev; } PoolState3280;
@@ -267,4 +266,3 @@ u8 *main_pool_set_func(u8 *arg0, s32 arg1, s32 arg2) {
 s32 MainPool_GetAllocationSize(u8 *arg0) { return *(s32 *)(arg0 - 0xC) - (s32)arg0; }
 
 extern u8 D_800CCDB0[]; u8 *func_80002DF0(void) { return D_800CCDB0; }
-#endif

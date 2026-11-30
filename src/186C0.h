@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { u32 enabled : 1; u32 finished : 1; u32 muted : 1; u32 seqDmaInProgress : 1; u32 fontDmaInProgress : 1; u32 recalculateVolume : 1; u32 stopScript : 1; u32 applyBend : 1; } F78Flags;
 
@@ -41,11 +40,8 @@ typedef struct SequenceChannelFlags {
     /* 0x01 */ u8 changePan : 1;
 } SequenceChannelFlags;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_80017AC0(void);
 s32 func_80017B00(void);
 void func_80018620(void);
@@ -66,6 +62,5 @@ s32 func_800191FC(s32 arg0, s32 arg1, s32 arg2);
 void func_80019398(void);
 u32 func_800194A0(void);
 void func_8001951C(void);
-#endif
 
 #endif // _186C0_H_

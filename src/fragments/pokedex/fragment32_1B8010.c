@@ -2,7 +2,6 @@
 #include "fragment32.h"
 
 
-#ifdef VERSION_US
 extern u8 func_800637C0(u8);
 s32 func_88306D00(u16 *arg0, u16 *arg1) {
     struct { u8 pad[3]; u8 first; u32 unused; } result;
@@ -187,7 +186,6 @@ void func_88307468(void) {
 extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 
 
-
 void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3) {
     u16 sp40;
     s16 sp44;
@@ -209,8 +207,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 
 
-
-
 void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
     GfxRect_DrawTextured(arg2, arg3, (s16)((F32TextureSize *)arg0)->width, (s16)(arg4 - ((F32TextureSize *)arg1)->height),
                          -0x10, -0x10, 0x400, 0x400, 0);
@@ -228,9 +224,6 @@ void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
 /* mkdraft:func_8830780C begin */
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 *func_8004CA60(u8 *arg0);
-
-
-
 
 
 void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
@@ -278,4 +271,3 @@ void func_88307938(s32 x, s32 y, s32 width, s32 height, s16 clip_x, s16 clip_y, 
     }
     func_80006F70(&D_800D0510, 0, 0, 640, 480);
 }
-#endif

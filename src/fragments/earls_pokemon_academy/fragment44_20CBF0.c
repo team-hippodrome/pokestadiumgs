@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 extern Snapshot_8AF1E9D4 *D_8AF27960;
 extern Snapshot_8AF1E9D4 D_8AF388C0;
 void func_8AF1E980(void) {
@@ -58,9 +57,6 @@ extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC03C28(void);
 
 extern void func_8004E308(s32, void *, void *);
-
-
-
 
 
 extern void *D_8AF2BA90;
@@ -238,4 +234,3 @@ void func_8AF1F038(void) {
         func_8AC05F00(D_8AF38E68);
     }
 }
-#endif

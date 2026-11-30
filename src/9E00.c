@@ -3,7 +3,6 @@
 #include "9E00.h"
 
 
-#ifdef VERSION_US
 void crash_screen_sleep(s32 ms) {
     u64 cycles = OS_USEC_TO_CYCLES(ms * 1000LL); // why not just do OS_NSEC_TO_CYCLES and not multiply by 1000LL?
 
@@ -321,4 +320,3 @@ void crash_screen_printf_with_bg(s16 x, s16 y, const char* fmt, ...) {
 
     va_end(args);
 }
-#endif

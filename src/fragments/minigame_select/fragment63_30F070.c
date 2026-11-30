@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 void func_87E0B700(void) {
@@ -60,7 +59,6 @@ extern void func_87F0ADE0(void *, u32);
 extern u8 *func_87F0AEC0(void *, void *, s32, s32, s32, void *, u8 *);
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern s32 main_pool_alloc(s32, s32);
-
 
 
 void func_87E0B884(void *arg0) {
@@ -135,7 +133,6 @@ void func_87E0B9F0(void *arg0) {
         var_s3 += 3;
     } while (var_s1 != 6);
 }
-
 
 
 void func_87E0BB5C(arg0)
@@ -467,7 +464,6 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 
 
-
 void func_87E0C6CC(void *arg0) {
     void *temp_s1;
     s32 sp30;
@@ -505,4 +501,3 @@ extern void func_87F0AF4C(s32);
 void func_87E0C8DC(s32 arg0) {
     func_87F0AF4C(arg0 + 12);
 }
-#endif

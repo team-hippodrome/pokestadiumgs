@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern s32 D_880068B8;
 void func_8822C2F0(void) {
     D_880068B8 = 0;
@@ -198,7 +197,6 @@ extern s8 D_88234934;
 extern s32 Input_GetRepeatedDPad(void);
 
 
-
 void func_8822C93C(void)
 {
   s16 temp_t1;
@@ -337,7 +335,6 @@ extern void func_88002BA0(u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
-
 void func_8822CC50(void) {
     s32 x;
     s32 i;
@@ -431,4 +428,3 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     D_88234718 = 1;
     return *(u8 **)D_88234930;
 }
-#endif

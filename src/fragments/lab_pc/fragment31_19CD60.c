@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B8;
 
@@ -112,4 +111,3 @@ void func_88229CB0(void) {
     *(void **)((u8 *)D_882348C0) = (void *)(index * 0x4C + (s32)D_8800ED50);
     D_880068B4 = 0;
 }
-#endif

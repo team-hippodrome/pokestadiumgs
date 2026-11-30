@@ -2,7 +2,6 @@
 #include "69650.h"
 
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 void func_80068A50(void *arg0, void *arg1) {
     if (arg0 != NULL) {
@@ -66,7 +65,6 @@ void func_80068AB0(u32 arg0) {
     func_8006A3B8(id);
     func_8006A400(level);
 }
-
 
 
 extern SceneConfig69650 D_8009DF30;
@@ -306,4 +304,3 @@ void func_80068E14(void) {
     main_pool_pop_state(0x62747063);
     Game_SetState(3);
 }
-#endif

@@ -2,7 +2,6 @@
 #include "8470.h"
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
@@ -381,4 +380,3 @@ s32 StageContext_GetCurrentImage(void) {
 s32 func_80008970(void) { s32 value = 0; if (D_800D0554 != 0) { value = *(s8 *)((u8 *)(u32)D_800D0554 + 0x17); } return value; }
 
 s32 StageContext_IsHighResolution(void) { extern s32 D_800D0554; s32 value = 0; if (D_800D0554 != 0) { value = ((s8 *)((u8 *)(u32)D_800D0554))[0xC] == 1; } return value; }
-#endif

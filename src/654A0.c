@@ -2,7 +2,6 @@
 #include "654A0.h"
 
 
-#ifdef VERSION_US
 extern u8 D_8009DE50[]; u8 func_800648A0(u8 index) { return D_8009DE50[index]; }
 
 s32 func_800648B8(u8 arg0) {
@@ -121,4 +120,3 @@ void func_80064B84(u8 arg0) {
     }
 }
 
-#endif

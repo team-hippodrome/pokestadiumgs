@@ -2,7 +2,6 @@
 #include "fragment48.h"
 
 
-#ifdef VERSION_US
 void func_87C02080(u8 *arg0, f64 arg3, u8 *arg4) {
     f64 *out = (f64 *)arg0;
     f64 *in = (f64 *)arg4;
@@ -55,7 +54,6 @@ extern void func_87C00628(s32, s32, s32);
 extern f64 func_87C00438(void *, void *, void *, void *);
 
 
-
 f64 func_87C022A0(void *arg0, void *arg1, void *arg2, f64 arg3, f64 arg4, f64 arg5, f64 arg6) {
     f64 clip_distance;
     f64 scale;
@@ -89,7 +87,6 @@ f64 func_87C022A0(void *arg0, void *arg1, void *arg2, f64 arg3, f64 arg4, f64 ar
     }
     return scale;
 }
-
 
 
 void func_87C02488(void* arg0, s32 arg1, void* arg2) {
@@ -201,7 +198,6 @@ void* func_87C0288C(void* arg0, f64* arg1, f64* arg2, f64* arg3) {
 extern void *func_87C002A8(void *, void *, f64);
 
 
-
 void func_87C02924(f64 *arg0, f64 *arg1, f64 *arg2, f64 *arg3, f64 arg4) {
     f64 var_spA8[3];
     f64 var_sp90[3];
@@ -287,4 +283,3 @@ void func_87C02D1C(u8 *arg0, u8 *arg1) {
     *(f32 *)(arg1 + 0x34) = *(f64 *)(arg0 + 0x10);
     *(f32 *)(arg1 + 0x38) = *(f64 *)(arg0 + 0x18);
 }
-#endif

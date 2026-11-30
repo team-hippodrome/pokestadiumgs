@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "24610.h"
 
-#ifdef VERSION_US
 
 s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
@@ -305,4 +304,3 @@ void func_8002421C(s32 arg0, f32 arg1, s32 arg2) {
     }
 }
 
-#endif

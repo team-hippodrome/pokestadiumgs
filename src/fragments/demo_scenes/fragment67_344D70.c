@@ -15,7 +15,6 @@
 // func_82908270 and func_8290894C address 0x1068 from the D_8291A7C0 base, so the fields after the
 // records belong to the same object.
 
-#ifdef VERSION_US
 
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
@@ -39,9 +38,7 @@ s32 func_82908270(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82908370(s32 arg0, u8 *arg1) {
     s16 pad0;
     s16 pad1;
@@ -60,9 +57,7 @@ s32 func_82908370(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82908470(s32 arg0, u8 *arg1) {
     if (arg0 == 2) {
         *(u8 *)(arg1 + 0x18) = D_82916B80[D_8291A7C0.unk_1068].unk6[0];
@@ -71,12 +66,10 @@ s32 func_82908470(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
 void func_829084DC(void) {
 }
 
-#ifdef VERSION_US
 
 void func_829084E4(s32 arg0) {
     void *temp_v0;
@@ -87,37 +80,29 @@ void func_829084E4(s32 arg0) {
     (*(s32 *)((u8 *)(&D_8291B838) + (8))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (8)));
     (*(s32 *)((u8 *)(&D_8291B838) + (0xC))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (0xC)));
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_82908520(void) {
     for (D_8291B858 = 0; D_8291B858 < 4; D_8291B858++) {
         ((void (*)(void)) *(s32 *)((u8 *)&D_8291B838 + D_8291B858 * 4))();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_8003F018(s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
 void func_82908594(void) { u8 *temp_s0; u8 *temp_s1; PokeIcon_InitResourceArchives(); temp_s0 = (u8 *)&D_8291A7C0.records[0].model; temp_s1 = (u8 *)&D_8291A7C0.records[10].model; do { func_8003F018((s32)temp_s0); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 < temp_s1); temp_s0 = (u8 *)&D_8291A7C0.records[0]; temp_s1 = (u8 *)&D_8291A7C0.records[4]; do { ((unk_D_8291A7C0_000 *)temp_s0)->loadContext = PokeIcon_AllocLoadContext(5); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 != temp_s1); }
-#endif
 
-#ifdef VERSION_US
 extern void func_82908520();
 
 void func_82908608(void) {
     func_82908520();
     D_8291B862 += 1;
 }
-#endif
 
 void func_82908638(void) {
 }
 
-#ifdef VERSION_US
 
 void func_82908640(s32 arg0) {
     void *temp_v0;
@@ -128,21 +113,17 @@ void func_82908640(s32 arg0) {
     (*(s32 *)((u8 *)(&D_8291B848) + (8))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (8)));
     (*(s32 *)((u8 *)(&D_8291B848) + (0xC))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (0xC)));
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8290867C(void) {
     for (D_8291B858 = 0; D_8291B858 < 4; D_8291B858++) {
         ((void (*)(void)) *(s32 *)((u8 *)&D_8291B848 + D_8291B858 * 4))();
     }
 }
-#endif
 
 void func_829086F0(void) {
 }
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 extern s32 D_8291A380;
@@ -162,21 +143,15 @@ void func_829086F8(void) {
     *(f32 *)(D_8291A380 + 0x34) = 10.0f;
     *(f32 *)(D_8291A380 + 0x38) = 6400.0f;
 }
-#endif
 
-#ifdef VERSION_US
 void func_829087C0(void) {
     func_8290867C();
 }
-#endif
 
-#ifdef VERSION_US
 void func_829087E0(void) {
     func_8290E014();
 }
-#endif
 
-#ifdef VERSION_US
 extern void GfxImage_FillCurrent(s32 *, s32);
 extern void func_80008648();
 extern void BgStage_DrawFrame();
@@ -191,9 +166,7 @@ void func_82908800(void) {
     func_829087E0();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800086A4(s32);
 extern void func_800355E4(s32);
 extern void StageFade_StartFromOpaque(s32);
@@ -203,9 +176,7 @@ void func_82908854(void) {
     StageFade_StartFromOpaque(0x10);
     D_8291B864 = 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80064D28();
 void func_8290888C(void) {
     if (D_8291B864 != 0) {
@@ -217,9 +188,7 @@ void func_8290888C(void) {
         } while (D_8291B864 != 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 void func_829088EC(void) {
@@ -235,9 +204,7 @@ void func_829088EC(void) {
         var_s0 += 1;
     } while (var_s0 != 0x10);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_829084E4(s32);
 extern void func_82908640(s32);
 extern u8 *MainPool_AllocState(s32, s32);
@@ -265,9 +232,7 @@ void func_8290894C(void) {
     func_829086F8();
     func_82908640(((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][16]);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
@@ -315,9 +280,7 @@ s32 func_82908A54(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x454E44);
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 // File-scope bss, pinned at 0x8291B880 by linker_scripts/us/datamig_bss.ld.
 static unk_D_8291B880 D_8291B880[14];
@@ -331,9 +294,7 @@ void func_82908B60(void) {
         D_8291B880[i].unk_04 = 10.0f;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82908BD8(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     f32 stepX;
@@ -350,9 +311,7 @@ void func_82908BD8(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     arg0[1] = Math_StepToF(arg0[1], arg1[1], stepY, stepY);
     arg0[2] = Math_StepToF(arg0[2], arg1[2], stepZ, stepZ);
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82908CF4(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     f32 stepX;
@@ -373,22 +332,16 @@ void func_82908CF4(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     arg0[2] = Math_StepToF(arg0[2], arg1[2], stepZ, stepZ);
     arg0[3] = Math_StepToF(arg0[3], arg1[3], stepW, stepW);
 }
-#endif
 
-#ifdef VERSION_US
 void func_82908E50(f32 *arg0, f32 *arg1) { arg0[0] = arg1[0]; arg0[1] = arg1[1]; arg0[2] = arg1[2]; }
-#endif
 
-#ifdef VERSION_US
 void func_82908E6C(f32 *arg0, const f32 *arg1) {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
     arg0[3] = arg1[3];
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82908E90(s32 arg0, s32 arg1) {
     D_8291B880[arg1].unk_04 = Math_StepToF(D_8291B880[arg1].unk_04, 0.0f, 0.66f, 0.66f);
@@ -409,9 +362,7 @@ void func_82908E90(s32 arg0, s32 arg1) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_82908F60(s32 arg0, s32 arg1) {
     switch (arg0) {
@@ -454,9 +405,7 @@ void func_82908F60(s32 arg0, s32 arg1) {
             return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_829090A0(s32 arg0, s32 arg1) {
     switch (arg0) {
@@ -485,9 +434,7 @@ void func_829090A0(s32 arg0, s32 arg1) {
             return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82909170(s32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
@@ -527,9 +474,7 @@ void func_82909170(s32 arg0, s32 arg1) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_829092AC begin */
 extern s32 func_80001FF0(void);
 extern void func_829090A0(s32, s32);
@@ -615,9 +560,7 @@ void func_829092AC(void)
   }
 }
 /* mkdraft:func_829092AC end */
-#endif
 
-#ifdef VERSION_US
 extern char *func_8004B7A4(s32);
 extern s32 func_80049148(s32, s32, char *);
 extern void func_800498C4(void);
@@ -667,16 +610,12 @@ void func_8290954C(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 extern void func_8004B7E0(s32, f32 *);
 void func_8290A0B0(s32 model_id, f32 *offset) {
     func_8004B7E0(model_id, offset);
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 void func_8290A0D0(f32 *arg0, u16 *arg1) {
@@ -715,9 +654,7 @@ void func_8290A0D0(f32 *arg0, u16 *arg1) {
     arg0[14] = 0.0f;
     arg0[15] = 1.0f;
 }
-#endif
 
-#ifdef VERSION_US
 typedef union {
     S1_MtxF_t mf;
     struct { float xx, yx, zx, wx, xy, yy, zy, wy, xz, yz, zz, wz, xw, yw, zw, ww; };
@@ -747,9 +684,7 @@ void Scene67_UpdateRecordTransform(s32 index) {
 }
 void Scene67_DefaultCallback(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F1DC(void *);
 void func_8290A2FC(void) {
     s32 i;
@@ -759,18 +694,14 @@ void func_8290A2FC(void) {
         D_8291A7C0.records[i].active = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F1DC(void *);
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 void func_8290A358(s32 arg0, u16 arg1) {
     func_8003F1DC(&D_8291A7C0.records[arg0].model);
     func_80041FA0(D_8291A7C0.records[arg0].loadContext, (u16)arg1, *(Func80041FA0State *)(&D_82912F10));
 }
-#endif
 
-#ifdef VERSION_US
 extern unk_D_829139C0 D_829139C0[];
 extern void func_8003F114(unk_D_8291A7C0_000_004 *, s16, s16, s32);
 extern s32 ModelAnim_SetResourceAnimation(s32, unk_D_8291A7C0_000_004 *, s32);
@@ -788,9 +719,7 @@ void func_8290A3C4(s32 arg0, s32 arg1) {
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].model.scale, scale, scale, scale);
     D_8291A7C0.records[arg0].unk_198 = D_829139C0[D_8291A7C0.unk_1068].unk_0FC[arg1];
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800428F8(s32);
 extern void Scene67_UpdateRecordTransform(s32);
 void func_8290A5B0(s32 arg0) {
@@ -820,9 +749,7 @@ void func_8290A5B0(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern unk_D_82913820 D_82913820[];
 void func_8290A6F4(s32 arg0, s32 arg1) {
     f32 scale;
@@ -837,9 +764,7 @@ void func_8290A6F4(s32 arg0, s32 arg1) {
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].model.scale, scale, scale, scale);
     D_8291A7C0.records[arg0].unk_198 = 0.0f;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290A81C(s32 arg0) {
     s32 i;
 
@@ -865,9 +790,7 @@ void func_8290A81C(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290A920(s32 arg0, s32 arg1) {
     f32 scale;
 
@@ -881,9 +804,7 @@ void func_8290A920(s32 arg0, s32 arg1) {
     Vec3f_SetComponentsDuplicate(D_8291A7C0.records[arg0].model.scale, scale, scale, scale);
     D_8291A7C0.records[arg0].unk_198 = D_829139C0[D_8291A7C0.unk_1068].unk_0FC[arg1];
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8290A920(s32, s32);
 extern void Scene67_UpdateRecordTransform(s32);
 void func_8290AB10(s32 arg0) {
@@ -905,9 +826,7 @@ void func_8290AB10(s32 arg0) {
         } while (i != arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void Scene67_UpdateRecordTransform(s32);
 void func_8290ABB0(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].active = 1;
@@ -916,9 +835,7 @@ void func_8290ABB0(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].model.unk_002 |= 0x10;
     D_8291A7C0.unk_1071++;
 }
-#endif
 
-#ifdef VERSION_US
 extern void Scene67_UpdateRecordTransform(s32);
 void func_8290AC2C(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].active = 1;
@@ -927,9 +844,7 @@ void func_8290AC2C(s32 arg0, s32 arg1) {
     D_8291A7C0.records[arg0].model.unk_002 |= 0x10;
     D_8291A7C0.unk_1071++;
 }
-#endif
 
-#ifdef VERSION_US
 extern unk_D_8291A7C0_000_004 D_8291A388[3];
 
 void func_8290ACA8(void) {
@@ -955,9 +870,7 @@ void func_8290ACA8(void) {
         position += sizeof(unk_D_8291A7C0_000_004);
     } while (origin != D_829139E4);
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8290E2A8(void);
 extern void func_8290A5B0(s32);
@@ -974,9 +887,7 @@ void func_8290ADD0(void) {
     D_8291AE4C = 0;
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290AE3C(void) {
     StageFade_StartFromOpaque(8);
     func_8290E2A8();
@@ -988,18 +899,14 @@ void func_8290AE3C(void) {
     D_8291AE4C = 0;
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8290A5B0(s32);
 void func_8290AEA8(void) {
     StageFade_StartFromOpaque(8);
     func_8290A5B0(2);
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8290A5B0(s32);
 // D_8291A7C0.records[0..3].model.alpha, named separately for the same reason as in func_8290ADD0.
@@ -1013,9 +920,7 @@ void func_8290AEEC(void) {
     D_8291ACCD = 0;
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290AF50(void) {
     s32 i;
 
@@ -1039,9 +944,7 @@ void func_8290AF50(void) {
     }
     *(s32 *)(&D_8291B838 + D_8291B858 * 4) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290B004(void) {
     s32 i;
 
@@ -1059,9 +962,7 @@ void func_8290B004(void) {
     D_8291A7C0.records[2].unk_1A0 = 0;
     *(s32 *)(&D_8291B838 + D_8291B858 * 4) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8290A5B0(s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -1091,9 +992,7 @@ void func_8290B098(void) {
     *(s16 *)&D_8291B878 = *(s16 *)(config + 8);
     *(s32 *)((u8 *)&D_8291B838 + D_8291B858 * 4) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8290A5B0(s32);
 void func_8290B184(void) {
@@ -1111,18 +1010,14 @@ void func_8290B184(void) {
     D_8291A7C0.records[2].model.alpha = 0;
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8290A81C(s32);
 void func_8290B220(void) {
     StageFade_StartFromOpaque(8);
     func_8290A81C(3);
     *(s32 *)((u8 *)&D_8291B838 + (D_8291B858 * 4)) = D_82912F80;
 }
-#endif
 
-#ifdef VERSION_US
 extern unk_D_8291A7C0_000_004 D_8291A388[3];
 void func_8290B264(void) {
     s32 frame;
@@ -1149,9 +1044,7 @@ void func_8290B264(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_8290B3BC(void) {
     if (D_8291A7C0.unk_1071 == 0xE) {
@@ -1159,9 +1052,7 @@ s32 func_8290B3BC(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_8290B3E4(void) {
     if (D_8291A7C0.unk_1071 == 0x1A) {
@@ -1169,9 +1060,7 @@ s32 func_8290B3E4(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8290B40C(void) {
     if (((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][D_8291A7C0.unk_1071] != 0) {
         if (func_8290B3BC() == 0) {
@@ -1180,9 +1069,7 @@ s32 func_8290B40C(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern s32 Math_StepToS32(s32, s32, s32, s32);
 void func_8290B478(void) {
@@ -1212,9 +1099,7 @@ void func_8290B478(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_800427B8(s32);
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
@@ -1244,9 +1129,7 @@ void Scene67_UpdateSpinningMotionNegativeX(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_800427B8(s32);
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
@@ -1276,9 +1159,7 @@ void Scene67_UpdateSpinningMotionPositiveX(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_800427B8(s32);
 void Scene67_UpdateModelMotionPositiveX(void) {
     s32 i;
@@ -1304,9 +1185,7 @@ void Scene67_UpdateModelMotionPositiveX(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateModelMotionNegativeX(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1331,9 +1210,7 @@ void Scene67_UpdateModelMotionNegativeX(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern void ModelAnim_SetFrame(u8 *, s16);
 void func_8290BC84(u8 *arg0, s32 arg1) {
     s32 temp_v0;
@@ -1341,9 +1218,7 @@ void func_8290BC84(u8 *arg0, s32 arg1) {
     temp_v0 = *(u16 *)(*(u8 **)(arg0 + 0x44) + 0xA);
     ModelAnim_SetFrame(arg0, (s16)((((arg1 / temp_v0) + 1) * temp_v0) - arg1));
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_800371B4(f32 *, f32 *, f32, s16, s16);
@@ -1393,9 +1268,7 @@ void func_8290BCF0(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateAlternatingAnimationMotion(void) {
     s32 i;
     u8 *model;
@@ -1426,9 +1299,7 @@ void Scene67_UpdateAlternatingAnimationMotion(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
 void Scene67_UpdateSpinningMotionPositiveY(void) {
@@ -1456,9 +1327,7 @@ void Scene67_UpdateSpinningMotionPositiveY(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
 void Scene67_UpdateSpinningMotionNegativeY(void) {
@@ -1486,9 +1355,7 @@ void Scene67_UpdateSpinningMotionNegativeY(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateDepthMotion(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1519,9 +1386,7 @@ void Scene67_UpdateDepthMotion(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateHeadingMotion(void) {
     f32 position[3];
     s32 i;
@@ -1545,9 +1410,7 @@ void Scene67_UpdateHeadingMotion(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateSpinningHeadingMotion(void) {
     f32 position[3];
     s32 i;
@@ -1573,9 +1436,7 @@ void Scene67_UpdateSpinningHeadingMotion(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateCountdownFade(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1609,9 +1470,7 @@ void Scene67_UpdateCountdownFade(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateStaggeredAnimations(void) {
     u8 *config;
     unk_D_8291A7C0_000 *record;
@@ -1656,9 +1515,7 @@ void Scene67_UpdateStaggeredAnimations(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
 extern void Scene67_UpdateRecordTransform(s32);
@@ -1691,9 +1548,7 @@ void func_8290CFD8(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 void Scene67_UpdateFadeOutSequence(void) {
     s32 i;
     f32 distance;
@@ -1730,9 +1585,7 @@ void Scene67_UpdateFadeOutSequence(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 extern Scene67Direction D_829137E0[];
 void Scene67_UpdateDirectionalMotion(void) {
     s32 i;
@@ -1792,16 +1645,12 @@ void Scene67_UpdateDirectionalMotion(void) {
     }
     func_8290B264();
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8290D72C(void) {
     D_8291B864 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8291A380;
 extern s16 D_8291B85C;
 extern s16 D_8291B85E;
@@ -1815,9 +1664,7 @@ void BattleAnim_Fragment67Dispatch_045(void) {
     D_8291B860 = 0xBE;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_001(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1826,9 +1673,7 @@ void BattleAnim_Fragment67Dispatch_001(void) {
     D_8291B860 = 0x96;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_005(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1837,9 +1682,7 @@ void BattleAnim_Fragment67Dispatch_005(void) {
     D_8291B860 = 0x5A;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_009(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1848,9 +1691,7 @@ void BattleAnim_Fragment67Dispatch_009(void) {
     D_8291B860 = 0x5A;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_013(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1859,9 +1700,7 @@ void BattleAnim_Fragment67Dispatch_013(void) {
     D_8291B860 = 0x8C;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_017(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1870,9 +1709,7 @@ void BattleAnim_Fragment67Dispatch_017(void) {
     D_8291B860 = 0x82;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_021(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1881,9 +1718,7 @@ void BattleAnim_Fragment67Dispatch_021(void) {
     D_8291B860 = 0x96;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_025(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1892,9 +1727,7 @@ void BattleAnim_Fragment67Dispatch_025(void) {
     D_8291B860 = 0x8C;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_029(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1903,9 +1736,7 @@ void BattleAnim_Fragment67Dispatch_029(void) {
     D_8291B860 = 0x96;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_033(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1914,9 +1745,7 @@ void BattleAnim_Fragment67Dispatch_033(void) {
     D_8291B860 = 0xB4;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_037(void) {
     Vec3f_SetComponentsDuplicate((f32 *)(D_8291A380 + 0xB4), 0.0f, 15.0f, 0.0f);
@@ -1925,14 +1754,10 @@ void BattleAnim_Fragment67Dispatch_037(void) {
     D_8291B860 = 0x78;
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8291A380; extern s16 D_8291B85C; extern s16 D_8291B85E; extern s16 D_8291B860; extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32); extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 void BattleAnim_Fragment67Dispatch_041(void) { s16 mode; mode = D_8291A7C0.unk_1068; switch (mode) { case 0x24: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x400; D_8291B85E = 0x3A00; D_8291B860 = 0x78; break; case 0x25: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x800; D_8291B85E = 0x4500; D_8291B860 = 0x96; break; case 0x26: Vec3f_SetComponentsDuplicate(D_8291A380 + 0xB4, 0.0f, 30.0f, 0.0f); D_8291B85C = -0x400; D_8291B85E = 0x3700; D_8291B860 = 0x96; break; } Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E); }
-#endif
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(s32, s32, f32, s16, s32);
 extern s32 D_8291A380;
@@ -1947,9 +1772,7 @@ void func_8290DED4(void) {
     Camera_ComputeEyeFromAngles(D_8291A380 + 0xB4, D_8291A380 + 0xA8, (f32)D_8291B860, D_8291B85C, (s32)D_8291B85E);
 }
 void func_8290DED4_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_80094E38[];
@@ -1965,11 +1788,8 @@ void func_8290DF6C(void) {
         }
     } while (0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290E014(void) {
     func_8290DF6C();
     func_8290954C();
 }
-#endif

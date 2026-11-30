@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_8AF20950 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC007B8(s32, s32, s32, s32);
@@ -108,7 +107,6 @@ extern void func_8AF00504(s32);
 extern u8 func_8AF01654(u8);
 extern void func_8AF02C28(u8 *, s32 *, s32 *, s32);
 extern void func_8AF1E32C(s16 *, u8);
-
 
 
 void func_8AF20B7C(void) {
@@ -228,4 +226,3 @@ void func_8AF20E4C(void) {
         func_8AC05F00(&D_8AF398B8);
     }
 }
-#endif

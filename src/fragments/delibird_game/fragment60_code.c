@@ -2,9 +2,7 @@
 #include "color_adjustment.h"
 #include "fragment60.h"
 
-#ifdef VERSION_US
 extern u8 D_800CE060[];
-#endif
 
 // Five-entry ring queue for one player in D_86A443F0. ItemQueue_TryPush appends at head + count;
 // func_86A0405C removes the entry at head, wraps head at five entries, and returns the value.
@@ -19,7 +17,6 @@ extern u8 D_800CE060[];
 extern unk_D_86A443F0 D_86A443F0;
 
 
-#ifdef VERSION_US
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
@@ -31,9 +28,7 @@ s32 func_86A00020(s32 arg0, void *camera) {
     func_80038E14(camera, 0, (__sinf(D_86A0D4DC) * D_86A0D4D8) + 400.0f + D_86A0D4E0, (__cosf(D_86A0D4DC) * D_86A0D4D8) + D_86A0D4E4, 0.0f, D_86A0D4E0, D_86A0D4E4, roll);
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_86A000DC(s32 arg0, void *arg1) {
@@ -49,9 +44,7 @@ s32 func_86A000DC(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86A00144(s32 arg0, void *arg1) {
     s16 pad;
     s32 sp28;
@@ -65,9 +58,7 @@ s32 func_86A00144(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F02684(StagePoolResetState *);
 extern void func_87F02328(void);
 extern unk_D_86A443F0 D_86A0D924;
@@ -124,9 +115,7 @@ void StageState_ResetPoolsAndDefaults(void) {
     }
     func_87F02328();
 }
-#endif
 
-#ifdef VERSION_US
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void StageContext_SetClearColor(s32);
@@ -167,12 +156,10 @@ void func_86A003A8(void) {
             break;
     }
 }
-#endif
 
 void func_86A004AC(void) {
 }
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern u8 *D_86A464E0[10]; extern s32 D_86A46510[4]; extern u8 *D_86A46520[10];
 extern u8 *D_86A464D8; extern s32 D_86A464DC; extern u8 *D_86A46508;
@@ -489,9 +476,7 @@ void func_86A004B4(void) {
         func_800225C4(0x28);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_800088DC(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
@@ -555,9 +540,7 @@ void func_86A012D4(void) {
     func_87F0C88C(D_86A46548 + 0x1C);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 void func_86A01480(s32 arg0) {
@@ -567,9 +550,7 @@ void func_86A01480(s32 arg0) {
     StageContext_SetClearColor((u16)0xFFFF);
     StageFade_StartFromTransparent(0xA);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80028118(u8);
 extern void func_86A05DCC(void);
 
@@ -607,9 +588,7 @@ void StageCountdown_UpdateAndCheckExit(void) {
         *(s32 *)D_86A46548 = 5;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 StageContext_GetFadeMode(void);
 extern void func_87F0277C(s32 *);
 extern s32 func_87F0C6F4();
@@ -775,9 +754,7 @@ void func_86A0167C(void) {
         *(s32 *)D_86A46548 = 9;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
@@ -790,9 +767,7 @@ void func_86A01C5C(void) {
         func_86A012D4();
     } while (*(s32 *)D_86A46548 != 9);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -846,9 +821,7 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
     return *(s32 *)(D_86A46548 + 0x18);
 }
 
-#endif
 
-#ifdef VERSION_US
 extern u16 D_80094904;
 extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_8002781C(s32, s32, void *);
@@ -1058,9 +1031,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
 
 void func_86A02A94(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern s32 D_87F119D8;
 extern void func_87F026E8(s32, void *);
@@ -1070,8 +1041,6 @@ extern s32 func_86A05AAC(s32, f32, f32);
 extern void func_86A0638C(s32, f32, f32);
 extern void func_86A06400(s32, f32, f32);
 extern s32 ItemQueue_TryPush();
-
-
 
 
 void func_86A02A9C(void) {
@@ -1226,9 +1195,7 @@ void func_86A02A9C(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
@@ -1369,9 +1336,7 @@ void func_86A03234(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80027A28(s32, s32);
 void func_86A036F4(void) {
     u8 *use;
@@ -1481,9 +1446,7 @@ void func_86A036F4(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86A0FD0C;
 void func_86A03B10(s32 arg0, s32 arg1) {
     s32 pad[2];
@@ -1549,9 +1512,7 @@ loop:
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F026E8(s32, void *);
 extern s32 D_87F119D8;
 extern void * D_87F119DC;
@@ -1571,9 +1532,7 @@ void func_86A03D0C(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_86A2DD40;
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
@@ -1621,9 +1580,7 @@ void func_86A03DDC(f32 x, f32 z, f32 px, f32 pz, s32 kind) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Each 24-byte entry supplies queue cost and collision dimensions.
 // func_86A0405C subtracts cost and unk_08 when removing an item.
 extern void func_86A0BA80(s32);
@@ -1660,9 +1617,7 @@ s32 ItemQueue_TryPush(s32 player, s32 item) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86A0405C(s32 arg0) {
     s32 count;
     s32 index;
@@ -1684,9 +1639,7 @@ s32 func_86A0405C(s32 arg0) {
     D_86A443F0.unk_00D8[arg0] -= *(f32 *)(D_86A0D560 + value * 0x18 + 8);
     return value;
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_86A04100(void) {
     s32 count = 0;
@@ -1714,9 +1667,7 @@ s32 func_86A04100(void) {
     return count;
 }
 
-#endif
 
-#ifdef VERSION_US
 void func_86A041D8(void) {
     extern s32 D_86A0EFF4[], D_86A452B0;
     extern u8 D_86A45274[], D_86A45278[], D_86A4527C[], D_86A45280[];
@@ -1802,9 +1753,7 @@ void func_86A041D8(void) {
     }
     *(f32 *)((u8 *)D_87F119DC + 0x50) += 5.0;
 }
-#endif
 
-#ifdef VERSION_US
 extern unk_D_86A443F0 D_86A443F0;
 extern u8 D_86A40FA0;
 extern void func_86A0B6F8(f32, f32, f32);
@@ -1812,7 +1761,6 @@ extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern s32 func_86A04C04(s32);
-
 
 
 void func_86A046A4(void) {
@@ -1935,9 +1883,7 @@ void func_86A046A4(void) {
     }
     *(u8 *)(sp28 + 0x26) |= 8;
 }
-#endif
 
-#ifdef VERSION_US
 #define E60(i) (((F60Ent *)((u8 *)&D_86A443F0 + 0xE84))[i])
 extern s32 D_86A452B0;
 extern f32 D_86A0F2AC, D_86A0F2B0, D_86A0F2B4, D_86A0F2B8;
@@ -2064,9 +2010,7 @@ void func_86A05334(void) {
 
 void func_86A0533C(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86A0EFF4[];
 // Returns the OR of the D_86A0EFF4 bits for each of the four D_86A443F0.position points
 // that lies strictly inside the square of half-width D_86A0F62C around (arg0, arg1).
@@ -2086,9 +2030,7 @@ s32 func_86A05344(f32 arg0, f32 arg1) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86A452B0;
 
 // Tests active centers using a square for modes 0-2 and wider bounds for mode 3.
@@ -2119,9 +2061,7 @@ s32 CollisionBounds_ContainsPoint(f32 point_x, f32 point_z) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 PlayerBounds_ContainsPointExceptPlayer(s32 excluded_player, f32 point_x, f32 point_z) {
     s32 player;
     f32 half_size;
@@ -2142,18 +2082,14 @@ s32 PlayerBounds_ContainsPointExceptPlayer(s32 excluded_player, f32 point_x, f32
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86A0585C(f32 arg0, f32 arg1) {
     if (arg1 < -140.0f) {
         return 1;
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 MathUtil_Atan2s(f32, f32);
 extern F60C7Pair D_86A0F2D4[6];
 extern f32 D_80088E50[];
@@ -2187,9 +2123,7 @@ s32 ItemBounds_ContainsRotatedOffset(s32 player, f32 point_x, f32 point_z) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 // Tests the player's position against the item's bounds around (arg1, arg2).
 // The upper vertical extent is zero; the lower extent spans the scaled height.
@@ -2215,9 +2149,7 @@ s32 ItemBounds_ContainsPlayerPosition(s32 arg0, f32 arg1, f32 arg2, s32 arg3) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 MathUtil_Atan2s(f32, f32);
 s32 func_86A05AAC(s32 arg0, f32 arg1, f32 arg2) {
     f32 *pos;
@@ -2236,9 +2168,7 @@ s32 func_86A05AAC(s32 arg0, f32 arg1, f32 arg2) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 // Active collision records have a 20-byte stride and select a queue-entry footprint.
 
 // Sums item costs for active footprints containing (point_x, point_z).
@@ -2265,9 +2195,7 @@ s32 ItemBounds_SumCostsAtPoint(f32 point_x, f32 point_z) {
     }
     return total;
 }
-#endif
 
-#ifdef VERSION_US
 // Returns 1 when (point_x, point_z) lies inside any active item footprint.
 // The upper edge has zero extent; the lower edge spans the scaled item height.
 s32 ItemBounds_AnyContainsPoint(f32 point_x, f32 point_z) {
@@ -2292,18 +2220,13 @@ s32 ItemBounds_AnyContainsPoint(f32 point_x, f32 point_z) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86A05DCC begin */
 extern unk_D_86A443F0 D_86A443F0;
 extern void func_86A0638C(s32 arg0, f32 arg1, f32 arg2);
 extern void func_86A06474();
 void func_86A06A1C(s32 arg0);
 extern s32 func_86A0BD34();
-
-
-
 
 
 void func_86A05DCC(void)
@@ -2557,27 +2480,21 @@ void func_86A05DCC(void)
   func_86A06C3C();
 }
 /* mkdraft:func_86A05DCC end */
-#endif
 
-#ifdef VERSION_US
 extern s16 MathUtil_Atan2s(f32, f32);
 void func_86A0638C(s32 arg0, f32 arg1, f32 arg2) {
     if ((arg1 != 0.0f) || (arg2 != 0.0f)) {
         D_86A443F0.unk_0E74[arg0] = (s16)((MathUtil_Atan2s(arg1, -arg2) + 0x3FFF) % 0xFFFF);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 MathUtil_Atan2s(f32, f32);
 void func_86A06400(s32 arg0, f32 arg1, f32 arg2) {
     if ((arg1 != 0.0f) || (arg2 != 0.0f)) {
         D_86A443F0.unk_0E64[arg0] = (s16)((MathUtil_Atan2s(arg1, -arg2) + 0x3FFF) % 0xFFFF);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 // Eases two 16-bit per-player heading slots toward each other. Slot 0xE6C moves
 // toward slot 0xE64 in steps that shrink as func_86A066F4's angular distance
@@ -2624,9 +2541,7 @@ void func_86A06474(s32 arg0) {
     step = (s16)(s32)(1638.0f * length);
     ((s16 *)((u8 *)&D_86A443F0 + arg0 * 2))[0xE64 / 2] = func_86A06650(field_e74, field_e64_copy, step);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86A06650(s16 arg0, s16 arg1, s16 arg2) {
     s16 pad;
     s16 distance;
@@ -2647,9 +2562,7 @@ s32 func_86A06650(s16 arg0, s16 arg1, s16 arg2) {
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86A066F4(s16 arg0, s16 arg1) {
     s32 diff;
     if (arg0 >= arg1) {
@@ -2662,9 +2575,7 @@ s32 func_86A066F4(s16 arg0, s16 arg1) {
     }
     return (s16)diff;
 }
-#endif
 
-#ifdef VERSION_US
 extern unk_D_86A443F0 D_86A443F0;
 extern s32 PlayerBounds_ContainsPointExceptPlayer(s32, f32, f32);
 extern s32 ItemBounds_SumCostsAtPoint(f32, f32);
@@ -2736,9 +2647,6 @@ s32 func_86A06740(s32 arg0, f32 arg1, f32 arg2) {
 
     return 0;
 }
-#endif
-
-#ifdef VERSION_US
 
 
 void func_86A06A1C(s32 arg0)
@@ -2784,9 +2692,7 @@ void func_86A06A1C(s32 arg0)
     }
   }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86A06BDC(s32 arg0) {
     if (D_86A443F0.unk_0064[arg0]) {
         D_86A443F0.unk_0044[arg0][0] += D_86A443F0.unk_0074[arg0][0] + D_86A443F0.unk_0094[arg0][0];
@@ -2794,9 +2700,7 @@ void func_86A06BDC(s32 arg0) {
         D_86A443F0.unk_0064[arg0] = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86A06C3C(void) {
     s32 i;
     s32 x;
@@ -2813,9 +2717,7 @@ void func_86A06C3C(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86A03234();
 extern void func_86A046A4();
 void func_86A06D04(void) {
@@ -2826,9 +2728,7 @@ void func_86A06D04(void) {
         func_86A046A4();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F0277C(s32 *);
 extern u8 D_86A11190;
 extern u8 D_86A1AAD0;
@@ -2846,15 +2746,12 @@ void func_86A06D88(void) {
     func_87F0277C(&D_86A0FEA0);
     func_87F0277C(&D_86A10B38);
 }
-#endif
 
 void func_86A06E0C(void) {
 }
 
-#ifdef VERSION_US
 extern u8 StageContext_GetFadeMode(void);
 extern void func_87F00688();
-
 
 
 void func_86A06E14(void) {
@@ -2936,9 +2833,6 @@ void func_86A06E14(void) {
         } while (model != (u8 *)&D_86A43E50);
     }
 }
-#endif
-
-#ifdef VERSION_US
 
 
 extern void func_87F0C930(void *);
@@ -3000,9 +2894,7 @@ void func_86A07124(void) {
         (*counter)++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094E78[];
@@ -3219,9 +3111,7 @@ void func_86A07334(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86A464D8;
 extern s32 D_86A464DC;
 extern u8 *D_86A464E0[10];
@@ -3461,9 +3351,7 @@ void func_86A095A0(void) {
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86A0B49C begin */
 
 // Scans the four player values at D_86A443F0.unk_00B4 (the same addresses as D_86A444A4..B0) for the
@@ -3499,9 +3387,7 @@ void func_86A0B49C(void) {
     }
 }
 /* mkdraft:func_86A0B49C end */
-#endif
 
-#ifdef VERSION_US
 extern s32 func_86A0405C(s32);
 extern void func_86A03B10();
 extern void func_8002781C(s32, s32, void *);
@@ -3515,9 +3401,7 @@ void func_86A0B5CC(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F026E8(s32, void *);
 extern s32 D_87F119D8;
 extern void *D_87F119DC;
@@ -3535,9 +3419,7 @@ void func_86A0B66C(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void * func_87F025B8(void *, void *);
@@ -3558,9 +3440,7 @@ void func_86A0B6F8(f32 arg0, f32 arg1, f32 arg2) {
         func_8003F114(temp_v0 + 0x24, 0, -1, D_86A104E8);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 void func_86A0B7A0(void)
 {
@@ -3571,9 +3451,7 @@ void func_86A0B7A0(void)
   *((f32 *) (((u8 *) D_87F119DC) + 0x48)) = (f32) (*((f32 *) (((u8 *) temp_a0) + 0x24)));
   *((f32 *) (((u8 *) D_87F119DC) + 0x50)) = (f32) (*((f32 *) (((u8 *) temp_a0) + 0x2C)));
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
@@ -3596,9 +3474,7 @@ void func_86A0B7F0(s32 arg0) {
         func_8003F114(temp_v0 + 0x24, 0, -1, D_86A104E8);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -3617,9 +3493,7 @@ void func_86A0B8A4(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86A0B98C(void) {
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -3650,9 +3524,7 @@ void func_86A0B98C(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void * func_87F025B8(void *, void *);
@@ -3677,9 +3549,7 @@ void func_86A0BA80(s32 arg0) {
         obj[0x26] |= 8;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8009491C;
 void func_86A0BB40(s32 arg0, s32 arg1) {
     void *context;
@@ -3712,9 +3582,7 @@ void func_86A0BB40(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86A0BD34(s32 player_index, f32 *stick_x, f32 *stick_y) {
     s32 mode;
 
@@ -3971,9 +3839,7 @@ s32 func_86A0BD34(s32 player_index, f32 *stick_x, f32 *stick_y) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 func_86A0CF80(f32 *, f32 *, s32);
 extern s32 func_86A0C9B4(s32, s32);
 extern u8 D_800CE060[];
@@ -3998,9 +3864,7 @@ void func_86A0C7B4(s32 arg0) {
         func_86A0CED8((f32 *)(D_800CE060 + arg0 * 0x28 + 0x18), (f32 *)(D_800CE060 + arg0 * 0x28 + 0x1C), value.x, value.y);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_800CE060[];
 extern s32 func_86A0C9B4(s32, s32);
 void func_86A0C8DC(s32 arg0) {
@@ -4020,13 +3884,9 @@ void func_86A0C8DC(s32 arg0) {
         local.pair.unk4
     );
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86A0C9AC(s32 arg0) {} // The retail stub leaves the return register unset.
-#endif
 
-#ifdef VERSION_US
 // Marches nine directions from the player's position while the unk_0E84 entries move, dropping a
 // direction once it hits CollisionBounds_ContainsPoint. Returns the first direction still clear.
 // lane is only set for arg1 == 0 or 1; retail reads it uninitialised for other values.
@@ -4130,9 +3990,7 @@ s32 func_86A0C9B4(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_86A0CED8(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3) {
     f32 var_fv1;
     f64 temp_fv0;
@@ -4150,9 +4008,7 @@ void func_86A0CED8(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3) {
     *arg0 = (f32) (((f64) arg2 * 64.0) / temp_fv0);
     *arg1 = (f32) -(((f64) arg3 * 64.0) / temp_fv0);
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_86A0CF80(f32 *arg0, f32 *arg1, s32 arg2) {
     s32 i, best, priority, preferred;
     s32 queued = *(s32 *)((u8 *)&D_86A443F0 + arg2 * 4 + 3608);
@@ -4260,4 +4116,3 @@ f32 func_86A0CF80(f32 *arg0, f32 *arg1, s32 arg2) {
         return distance;
     }
 }
-#endif

@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern s32 D_880068B8;
 void func_8822AD40(void) {
     D_880068B8 = 0;
@@ -64,7 +63,6 @@ s32 func_8004C54C(s32, s32);
 s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern char *func_8822AE2C(char *, u8, u8);
-
 
 
 void func_8822AF00(s32 arg0) {
@@ -217,4 +215,3 @@ void func_8822B43C(u8 arg0)
   *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234900) + 0)))) + 0x12)) = 0x81;
   D_880068B4 = 0;
 }
-#endif

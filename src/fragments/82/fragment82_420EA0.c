@@ -2,7 +2,6 @@
 #include "fragment82.h"
 
 
-#ifdef VERSION_US
 void func_82D00020(u8 arg0) {
     D_82D06F80 = arg0;
 }
@@ -258,9 +257,6 @@ void DeckName_CommitEdit_fragment82(void) {
 extern void func_88700364(u32, u8 *, u32);
 
 
-
-
-
 void func_82D0087C(void)
 {
   int c;
@@ -370,7 +366,6 @@ void DeckMenu_HandleSettingsInput_fragment82(void) {
 }
 
 extern s32 func_82D00030(u8 *, u8);
-
 
 
 void func_82D00C34(void) {
@@ -515,7 +510,6 @@ extern void func_800226C0(s32);
 extern void func_82D000A0(u8 *, u8);
 extern void func_82D00590(u8);
 extern void func_82D06B34(u8, u8, s32);
-
 
 
 void func_82D0125C(void)
@@ -911,7 +905,6 @@ void func_82D01E4C(void) {
 extern void _bzero(void *, s32);
 
 
-
 void func_82D01EB8(void) {
     s32 i;
 
@@ -1221,4 +1214,3 @@ s32 fragment82_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x524C4544);
     return _bcmp(&D_82D23938, D_82D23B60, 0x224) != 0;
 }
-#endif

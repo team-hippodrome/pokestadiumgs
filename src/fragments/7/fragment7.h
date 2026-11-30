@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { void *record; u8 reason; u8 flags[3]; } Fragment7CheckResult;
 
@@ -506,17 +505,12 @@ typedef struct { Fragment7BankHeader header; Fragment7TeamRecord records[6]; } F
 
 typedef struct { Fragment7BankHeader header; Fragment7ProfileRecord records[8]; } Fragment7ProfileBank;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_83000020(s32 arg0);
 s32 func_83000058(void *arg0);
 s32 func_83000BC0(u8 arg0, u8 arg1);
-#endif
 void func_83000E38(void);
-#ifdef VERSION_US
 void func_83000F98(s32 arg0, s32 arg1, s32 arg2);
 void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state);
 void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state);
@@ -619,6 +613,5 @@ void Fragment7_SwapProfileRecords(void *bank, s32 first, s32 second);
 void Fragment7_SaveProfileBank(void *bank);
 void Fragment7_LoadProfileBank(void *bank);
 s32 func_8300B988(void *arg0);
-#endif
 
 #endif // _FRAGMENT7_H_

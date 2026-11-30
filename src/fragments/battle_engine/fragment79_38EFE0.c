@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern s32 D_84191208;
 extern s32 D_8419120C;
 s32 func_8411F750(s32 arg0) {
@@ -409,4 +408,3 @@ void func_8411FF1C(void) {
         break;
     }
 }
-#endif

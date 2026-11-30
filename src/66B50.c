@@ -2,7 +2,6 @@
 #include "66B50.h"
 
 
-#ifdef VERSION_US
 extern u8 D_81600000[];
 extern u8 D_81800000[];
 extern u8 D_82800000[];
@@ -38,8 +37,6 @@ extern void func_8005A364(s32);
 extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
 extern void Game_SetState(s32);
-
-
 
 
 void func_80065F50(void) {
@@ -118,4 +115,3 @@ void func_80065F50(void) {
 
     Game_SetState(3);
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 unk_00[0x14];
@@ -51,11 +50,8 @@ typedef struct {
     s32 x[10];
 } Rec40;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_86B00020(s32 arg0, void *camera);
 s32 func_86B000F0(s32 arg0, void *arg1);
 s32 func_86B00158(s32 arg0, void *arg1);
@@ -85,25 +81,15 @@ f32 func_86B08120(f32 arg0, f32 arg1);
 void func_86B081B4(void);
 void func_86B08978(void);
 void func_86B08B74(void);
-#endif
 void func_86B08CEC(void);
-#ifdef VERSION_US
 void func_86B08CF4(void);
-#endif
 void func_86B08E08(void);
-#ifdef VERSION_US
 void func_86B08E10(void);
-#endif
 void func_86B08F18(void);
-#ifdef VERSION_US
 void func_86B08F20(void);
-#endif
 void func_86B09378(void);
-#ifdef VERSION_US
 void func_86B09380(void);
-#endif
 void func_86B09478(void);
-#ifdef VERSION_US
 void func_86B09480(void);
 void func_86B0952C(void);
 void func_86B095B4(s32 arg0, Gfx *arg1);
@@ -115,6 +101,5 @@ void func_86B0B6CC(s32 arg0, s32 arg1);
 void func_86B0B9A0(void);
 void func_86B0BA28(s32 arg0, s32 arg1);
 void func_86B0BB24(s32 arg0);
-#endif
 
 #endif // _FRAGMENT61_H_

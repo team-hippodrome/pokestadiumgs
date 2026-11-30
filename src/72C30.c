@@ -2,7 +2,6 @@
 #include "72C30.h"
 
 
-#ifdef VERSION_US
 extern s32 func_87F0EFA0;
 extern s32 (*func_80003240(s32 *))(s32 *);
 void Minigame_ProcessPlayerEvents(u8 *arg0, u8 arg1, s32 arg2) {
@@ -13,8 +12,6 @@ extern s32 func_87F0EDDC;
 void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
     ((void (*)(u8 *, u8))(void *)func_80003240(&func_87F0EDDC))(arg0, arg1);
 }
-
-
 
 
 void func_800720A8(unk_func_800720A8 *arg0) {
@@ -69,7 +66,6 @@ void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1) {
     if (arg0[0x2182] & 4) arg1[0xE] |= 4;
     if (arg0[0x2182] & 8) arg1[0xE] |= 8;
 }
-
 
 
 void func_80072264(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -133,7 +129,6 @@ extern unk_func_800720A8 D_8012B368;
 extern void func_80072264(u8 *, u8 *, s32);
 extern void Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-
 
 
 void func_800723FC(s32 arg0, s32 *arg1)
@@ -245,7 +240,6 @@ void func_800723FC(s32 arg0, s32 *arg1)
 /* mkdraft:func_80072650 begin */
 
 extern unk_D_8012B3E8 D_8012B3E8;
-
 
 
 void func_80072650(u8 *arg0) {
@@ -434,4 +428,3 @@ loop:
     main_pool_pop_state(0x6D696E69);
 }
 
-#endif

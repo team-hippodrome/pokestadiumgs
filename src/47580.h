@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 struct FontHeightRecord {
     s16 unk00;
@@ -45,11 +44,8 @@ struct FontItemGroup {
     u8 unk08[8];
 };
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 u8 * func_80046980(void);
 s32 func_80046AC0(u8 *arg0, s32 arg1, s32 arg2);
 void func_80046B14(u8 *arg0);
@@ -102,6 +98,5 @@ void func_80049BDC(void);
 void Font_EndTexturedTextRendering(void);
 void func_80049C70(s32 *first, s32 *second, u8 *text);
 void func_80049D9C(u8 *first, u8 *second, u8 *third, u8 *text);
-#endif
 
 #endif // _47580_H_

@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "3D630.h"
 
-#ifdef VERSION_US
 
 void func_8003CA30(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) {
     gDPSetCombine(arg0++,
@@ -338,4 +337,3 @@ void GeoRender_FlushMaterialSlots(void) {
     D_800949A0 = 0;
 }
 
-#endif

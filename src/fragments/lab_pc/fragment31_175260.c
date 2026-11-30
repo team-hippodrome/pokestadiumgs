@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_88201FE0 begin */
 u8 func_80062F68(u8);
 u8 func_80063014(u8);
@@ -314,8 +313,6 @@ extern void func_88A014C8(s32 arg0, u8 arg1, s8 arg2);
 extern void func_88A015A0(s32 arg0);
 
 
-
-
 void func_88202AA0(u8 *arg0, s16 arg1) {
     u32 i;
     u16 total;
@@ -441,7 +438,6 @@ extern u8 func_8890311C(u8 arg0);
 extern u8 func_889031EC(u8 arg0);
 
 
-
 s32 func_88202FD4(u8 *arg0, u8 *arg1) {
     s32 i;
     u8 value;
@@ -532,7 +528,6 @@ extern s32 func_8800005C(void);
 extern s8 D_889041A0;
 
 
-
 void func_882033B0(u8 *arg0, u8 *arg1) {
     u16 value;
     /* Unused locals: retail addresses `type` at 0x22(sp), and this 3-byte
@@ -609,4 +604,3 @@ void func_882033B0(u8 *arg0, u8 *arg1) {
     func_88202F0C(arg1);
 }
 /* mkdraft:func_882033B0 end */
-#endif

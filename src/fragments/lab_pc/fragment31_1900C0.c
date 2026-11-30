@@ -2,9 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
-
-
 extern s32 func_80055948(s32);
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
@@ -44,7 +41,6 @@ extern s32 D_8800ED00;
 extern s32 D_8800ED04;
 extern s32 D_8800ED08;
 extern s8 D_88006868;
-
 
 
 void func_8821CE40(s32 arg0) {
@@ -332,4 +328,3 @@ s32 func_8821D848(s32 arg0, M2C_UNK arg1) {
     main_pool_pop_state(0x50435445);
     return 7;
 }
-#endif

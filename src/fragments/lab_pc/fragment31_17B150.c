@@ -2,13 +2,11 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Util_Free(s32);
 extern void func_888002DC(void);
 extern void main_pool_pop_state(s32);
 extern void func_8821CE40(s32);
 extern s32 D_88234564;
-
 
 
 extern unk_D_88234700 *D_88234700;
@@ -101,7 +99,6 @@ extern void func_88205EB0(s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
 #define RAND_OFFSET(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
 
 
-
 void func_88208174(void) {
     u32 i;
     s32 pool;
@@ -185,7 +182,6 @@ void func_882089E4(u8 arg0, s32 arg1) {
 }
 
 
-
 extern s32 func_80063754();
 extern s32 func_8800005C();
 extern s32 func_880007B0();
@@ -194,7 +190,6 @@ extern s32 func_88203FB4();
 extern s32 func_88207F18(s32, u8);
 extern s32 D_882346F0;
 extern unk_D_88234700 *D_88234700;
-
 
 
 s32 func_88208B38(u8 *arg0) {
@@ -772,7 +767,6 @@ extern s32 D_882346F0;
 extern unk_D_88234700 *D_88234700;
 
 
-
 void func_8820A638(u8 arg0, u8 arg1)
 {
   s16 x;
@@ -878,7 +872,6 @@ s32 func_8004C874(s32, s32);
 extern unk_D_88234700 *D_88234700;
 
 
-
 void func_8820AAD0(s16 arg0, s16 arg1, u8 *arg2) {
     s8 buffer[8]; // FAKE: func_88000EC0 writes only buffer[0..2]; the 8-byte object puts it at sp+0x50, a 3- or 4-byte declaration at sp+0x54, diff score 10.
     s32 i;
@@ -931,8 +924,6 @@ void func_8820AAD0(s16 arg0, s16 arg1, u8 *arg2) {
 }
 
 
-
-
 extern unk_D_88234700 *D_88234700;
 extern u8 *func_88201ED0(u8, u8);
 extern s32 func_88005CC0(s32, void *);
@@ -942,7 +933,6 @@ extern void func_880006E0(void *);
 extern void *Color_SetRGB(void *, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, u8 *);
 extern u8 D_88005FA0[];
-
 
 
 void func_8820ACD0(u8 slot, u8 limit) {
@@ -1051,7 +1041,6 @@ extern void *func_88000510(void *, s8);
 extern void func_880006E0(void *);
 extern s32 func_880007B0(u8 *);
 extern void func_88000EC0(s8 *, s16, s32);
-
 
 
 void func_8820B124(void) {
@@ -1277,4 +1266,3 @@ void func_8820B6C8(void) {
         }
     }
 }
-#endif

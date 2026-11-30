@@ -2,7 +2,6 @@
 #include "62E0.h"
 
 
-#ifdef VERSION_US
 void SoftReset_ClearLines320(u16* buf) {
     int i, j;
 
@@ -109,4 +108,3 @@ void SoftReset_CreateThread(void) {
     osCreateThread((OSThread *)D_800CDA60, 0x15, func_800058B4, NULL, &D_800CE040, 0x1E);
     osStartThread((OSThread *)D_800CDA60);
 }
-#endif

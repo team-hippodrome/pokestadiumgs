@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { u8 b[0x58]; } MonRec58;
 
@@ -17,11 +16,8 @@ typedef struct {
     s32 unk_00[0x16];
 } unk_func_82F01A5C;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_82F00020(u32 arg0);
 s32 func_82F00460(u8 *arg0);
 void func_82F00580(u8 *arg0);
@@ -47,6 +43,5 @@ void func_82F019CC(void *arg0, void *arg1, s16 *arg2);
 s32 func_82F01A5C(void *arg0);
 void func_82F01D38(s32 arg0);
 s32 fragment8_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT8_H_

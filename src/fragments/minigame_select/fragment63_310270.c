@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 int ListSlots_FindSelectedRecord(void *context) {
     typedef struct { s32 count; u8 unk_04[16]; u32 upper : 16; u32 selected : 1; u32 lower : 15; } SlotSelectionRecord;
     typedef struct { u8 unk_0000[8592]; SlotSelectionRecord records[4]; } SlotSelectionData;
@@ -702,7 +701,6 @@ s32 func_87E0E110(void *arg0) {
 }
 
 
-
 void func_87E0E2C8(void *arg0) {
     s32 *var_v1 = *(s32 **)((u8 *)arg0 + 56);
     u8 *var_a2 = *(u8 **)((u8 *)arg0 + 32);
@@ -718,7 +716,6 @@ void func_87E0E2C8(void *arg0) {
 /* mkdraft:func_87E0E32C begin */
 extern void func_8002781C(s32, u8, void *);
 extern s32 func_800279C4(s32);
-
 
 
 void func_87E0E32C(void) {
@@ -748,8 +745,6 @@ void func_87E0E32C(void) {
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void *func_87E12070(void *, s32, s32);
 extern s32 func_80001FF0(void);
-
-
 
 
 void func_87E0E3EC(u8 *arg0) {
@@ -1013,4 +1008,3 @@ s32 func_87E0F144(void *arg0, s32 arg1) {
     new_var = *((s32 *) (((u8 *) arg0) + 0x18));
     return (arg1 * 0x18C) + new_var;
 }
-#endif

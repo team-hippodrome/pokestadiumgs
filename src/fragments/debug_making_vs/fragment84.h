@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u16 x;
@@ -17,11 +16,8 @@ typedef struct {
     u16 cap;
 } Fragment84TextEntryState;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void ParticleGfx_SetPrimColor_fragment84(u8 r, u8 g, u8 b, u8 a);
 void func_8FC00078(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 void func_8FC000F4(s32 arg0, s32 arg1);
@@ -52,15 +48,12 @@ void func_8FC01530(void);
 void func_8FC015AC(void);
 s32 func_8FC019B8(void);
 s32 func_8FC01E28(void);
-#endif
 void func_8FC01FBC(void);
-#ifdef VERSION_US
 void func_8FC01FC4(u8 *arg0);
 void func_8FC02248(void);
 void func_8FC0229C(void);
 void func_8FC022F4(void);
 void func_8FC0231C(s32 arg0);
 s32 fragment84_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT84_H_

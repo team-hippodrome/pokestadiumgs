@@ -3,8 +3,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
-
 s32 func_82900BA0(s32 arg0, void *arg1) {
     if (arg0 == 2) {
         (*(s16 *)((u8 *)(arg1) + (0x1C))) = (s16) (D_829188A8 + 0x2000);
@@ -12,9 +10,7 @@ s32 func_82900BA0(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_82900BD0(s32 arg0, void *arg1) {
     if (arg0 == 2) {
@@ -23,9 +19,7 @@ s32 func_82900BD0(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_8003F018(s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
@@ -34,9 +28,6 @@ void func_82900C04(s32 arg0) {
     func_8003F018((s32)((u8 *)(u32)arg0 + 4));
     *(s32 *)(u32)arg0 = PokeIcon_AllocLoadContext(5);
 }
-#endif
-
-#ifdef VERSION_US
 
 
 extern void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3);
@@ -46,7 +37,6 @@ extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void func_800428F8(s32 arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8003F2C4(s32, s32, s32);
-
 
 
 void func_82900C40(s32 arg0) {
@@ -72,9 +62,7 @@ void func_82900C40(s32 arg0) {
     *(u8 *)((u8 *)((void *)arg0) + 0x1A2) = 0;
     D_829188C8 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern Fragment67CameraPreset D_82911B80[];
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_800371B4(void *, void *, f32, s16, s32);
@@ -86,18 +74,14 @@ void func_82900D78(void) {
     D_829188AC = D_82911B80[D_82918858].dist;
     func_800371B4((u8 *)D_829188A0 + 0xB4, (u8 *)D_829188A0 + 0xA8, D_829188AC, D_829188A8, D_829188AA);
 }
-#endif
 
-#ifdef VERSION_US
 void func_82900E54(void) {
     *(s16 *)(D_829188C0 + 0) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 0);
     *(s16 *)(D_829188C0 + 2) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 2);
     *(s16 *)(D_829188C0 + 4) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 4);
     *(s16 *)(D_829188C0 + 6) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 6);
 }
-#endif
 
-#ifdef VERSION_US
 void func_82900E98(void) {
     D_829188B0[0] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[0];
     D_829188B0[1] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[1];
@@ -107,9 +91,7 @@ void func_82900E98(void) {
     D_829188B0[5] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[5];
     D_829188B0[6] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[6];
 }
-#endif
 
-#ifdef VERSION_US
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(void *, s32, f32, f32);
 extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
@@ -135,9 +117,7 @@ void func_82900EFC(void) {
         *(f32 *)((u8 *)D_829188A0 + 0xBC),
         0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82900EFC();
 void func_82900F80(void) {
     (*(s16 *)((u8 *)(D_829188A0) + (0x1C))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (0)));
@@ -146,9 +126,7 @@ void func_82900F80(void) {
     (*(s16 *)((u8 *)(D_829188A0) + (0x22))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (6)));
     func_82900EFC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82900D78();
 extern void func_82900E98();
 extern void func_8290299C(u8);
@@ -161,9 +139,7 @@ void func_82900FDC(void) {
     func_82900F80();
     func_8290299C(D_82918859);
 }
-#endif
 
-#ifdef VERSION_US
 extern void ModelAnim_SetFrame(s32, s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
@@ -190,9 +166,7 @@ void func_8290102C(void) {
         D_829188C8 = D_829188C8 + 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 ModelAnim_IsAnimationDone(s32);
 extern s32 ModelAnim_IsEventTrackDone(s32);
 extern void ModelAnim_SetEventFrame(s32, s32);
@@ -228,9 +202,7 @@ void func_829011D0(void) {
         D_829188C8 += 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_829012E4 begin */
 /* mkdraft:func_829012E4 begin */
 
@@ -259,9 +231,7 @@ s32 func_829012E4(void) {
     *(f32 *) (D_82918868 + 0x1C) = 0.0f;
 }
 /* mkdraft:func_829012E4 end */
-#endif
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_82900E98(void);
@@ -281,17 +251,13 @@ void func_829013F8(void) {
     func_82900E54();
     func_82900F80();
 }
-#endif
 
-#ifdef VERSION_US
 void func_829014F4(void) {
     D_82918868[0x32] = 0;
     D_82918868[0x30] = 0;
     D_82918868[0x31] = 3;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82900C04(s32);
 void func_82901510(u8 *arg0) {
     D_829188EC = 1;
@@ -299,9 +265,7 @@ void func_82901510(u8 *arg0) {
     func_82900C04(D_8291889C);
     func_82900C40(D_8291889C);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_82900AFC(s16, s16, u16, u16, s32);
@@ -319,9 +283,7 @@ void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_82900AFC(arg0, arg1, arg2, arg3, var_v0);
     func_82900254(arg0, arg1, arg2, arg3, D_829188B0[3], D_829188B0[4], D_829188B0[1], D_829188B0[2]);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094D90[];
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, s32, s32, s32);
@@ -330,9 +292,7 @@ void func_82901628(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     Gfx_FillRectRgb(arg0, arg1, arg2, arg3, 0, 0, 0);
 }
 void func_82901628_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_829016B0 begin */
 extern void func_82901554(s16, s16, u16, u16);
 extern void func_82901628(s16, s16, s16, s16);
@@ -375,9 +335,7 @@ void func_829016B0(void) {
     }
 }
 /* mkdraft:func_829016B0 end */
-#endif
 
-#ifdef VERSION_US
 extern void Geo_RenderRootNode(s32);
 extern void func_82902EC0(u8, s16, s16, s16, s32);
 extern s32 D_829188A4;
@@ -387,9 +345,7 @@ void func_82901A6C(void) {
         Geo_RenderRootNode(D_829188A4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82901AE0 begin */
 extern s32 func_800061EC(void);
 extern void *func_8004C874(s32 arg0, s32 arg1);
@@ -398,8 +354,6 @@ extern void func_800498C4(void);
 extern void func_800496A4(s32 a0, s32 a1);
 extern void func_800499EC(void);
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
-
-
 
 
 void func_82901AE0(void) {
@@ -428,9 +382,7 @@ void func_82901AE0(void) {
     }
 }
 /* mkdraft:func_82901AE0 end */
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
@@ -454,9 +406,7 @@ void func_82901BA8(void) {
     func_82901AE0();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 f32 Math_StepToF(f32, f32, f32, f32);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -505,9 +455,7 @@ void func_82901C98(void) {
     }
     func_829012E4();
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82901DD4(void) {
     f32 temp_fv0;
@@ -552,9 +500,7 @@ void func_82901DD4(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82902024(void) {
     f32 temp_fv0;
     f32 target;
@@ -599,12 +545,10 @@ void func_82902024(void) {
         break;
     }
 }
-#endif
 
 void func_82902260(void) {
 }
 
-#ifdef VERSION_US
 void func_82902268(void) {
     switch (D_82918899) {
     case 0:
@@ -621,13 +565,10 @@ void func_82902268(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_829022E8 begin */
 extern void func_8002596C(s32);
 extern void func_80025ACC(s32);
-
 
 
 void func_829022E8(s32 arg0) {
@@ -692,9 +633,7 @@ void func_829022E8(s32 arg0) {
     }
 }
 /* mkdraft:func_829022E8 end */
-#endif
 
-#ifdef VERSION_US
 
 void func_82902554(void) {
     switch (D_82918858) {
@@ -724,19 +663,15 @@ void func_82902554(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290260C(void) {
     func_82902554();
     func_82902268();
 }
-#endif
 
 void func_82902634(void) {
 }
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void StageContext_SetClearColor(s32);
 extern void func_80064D28();
@@ -753,9 +688,7 @@ void func_8290263C(void) {
         var_s0 += 1;
     } while (var_s0 != 0x10);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80064D28(void);
 extern void func_82901BA8(void);
 void func_82902694(void) {
@@ -771,9 +704,7 @@ void func_82902694(void) {
         } while (D_829188EC != 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82902714(void) {
     s32 var_s0;
 
@@ -788,9 +719,7 @@ void func_82902714(void) {
     } while (var_s0 != 0xA);
     func_80025CBC(1);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8290277C begin */
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
@@ -813,9 +742,7 @@ s32 func_8290277C(void) {
     func_8290299C(D_82918859);
 }
 /* mkdraft:func_8290277C end */
-#endif
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -874,4 +801,3 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     main_pool_pop_state(0x4F50454E);
     return 0;
 }
-#endif

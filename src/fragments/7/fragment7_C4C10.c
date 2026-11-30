@@ -2,7 +2,6 @@
 #include "fragment7.h"
 
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 void func_8300A9E0(void *arg0) {
     s32 index;
@@ -351,4 +350,3 @@ void Fragment7_LoadProfileBank(void *bank) {
 s32 func_8300B988(void *arg0) {
     return (s32) (*(u8 *)((u8 *)(arg0) + (1))) >= (s32) (*(u8 *)((u8 *)(arg0) + (0)));
 }
-#endif

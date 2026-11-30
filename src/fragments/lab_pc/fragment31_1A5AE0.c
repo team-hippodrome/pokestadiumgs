@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void func_88220AD0(s32, s32);
 extern s32 D_88234660;
@@ -88,4 +87,3 @@ extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 void func_88232B50(void) {
     func_88005B60(0xE, LabPC_DrawFieldSwapHighlights, LabPC_DrawFieldSwapLabels, func_88232860);
 }
-#endif

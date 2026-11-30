@@ -4,7 +4,6 @@
 #include "global.h"
 #include "color_adjustment.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_func_87E00D54_Record {
     /* 0x000 */ u8 unk_000[0x6B8];
@@ -298,11 +297,8 @@ typedef struct {
     u32 rest : 31;
 } F87E1921C_State;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_87E00020(void);
 void func_87E00030(void);
 void func_87E00044(void);
@@ -591,6 +587,5 @@ s32 func_87E18F08(u8 *arg0);
 void func_87E191B0(u8 *arg0, s32 arg1);
 void func_87E191C4(void *arg0);
 void func_87E1921C(F87E1921C_State *state);
-#endif
 
 #endif // _FRAGMENT63_H_

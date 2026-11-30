@@ -2,7 +2,6 @@
 #include "78D0.h"
 
 
-#ifdef VERSION_US
 extern s32 D_800D0510;
 extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
@@ -56,4 +55,3 @@ u32 Gfx_AllocDisplayList(s32 arg0) {
 
 extern s32 D_800D0510;
 s32 Gfx_GetDisplayListRemaining(void) { return D_800D0520 - D_800D0510; }
-#endif

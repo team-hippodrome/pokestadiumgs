@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_8009491C;
 void DisplayList_BuildOptionalPlusSegment(Gfx *gfx, u32 *addresses) {
     if (((u8 *)D_8009491C)[0x1C] == 0) {
@@ -23,4 +22,3 @@ void func_81003A74(s32 arg0, Func81003A74State *state) {
         DisplayList_BuildOptionalPlusSegment(gfx, addresses);
     }
 }
-#endif

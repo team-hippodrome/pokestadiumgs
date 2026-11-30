@@ -3,7 +3,6 @@
 #include "fragment38.h"
 
 
-#ifdef VERSION_US
 extern void func_80049064(s16, s16, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
@@ -222,4 +221,3 @@ void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 
         D_889041B4 = 4;
     }
 }
-#endif

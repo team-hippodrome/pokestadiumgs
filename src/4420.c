@@ -2,7 +2,6 @@
 #include "4420.h"
 
 
-#ifdef VERSION_US
 u16 Jpeg_ReadBigEndianU16(const u8 *arg0) {
     return (u16)((arg0[0] << 8) | arg0[1]);
 }
@@ -680,4 +679,3 @@ s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number) {
     if ((u32)file_number < archive->num_files) result = archive->files[file_number].cachedPtr;
     return result;
 }
-#endif

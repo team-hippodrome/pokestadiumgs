@@ -2,7 +2,6 @@
 #include "fragment29.h"
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 Envelope_Advance(void *);
 extern s32 func_8004C8C0();
@@ -168,4 +167,3 @@ void func_88005740(void) {
     func_800499EC();
 }
 
-#endif

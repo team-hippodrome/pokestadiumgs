@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(s32);
 extern s32 D_80087200;
 extern s32 D_880068B8;
@@ -330,4 +329,3 @@ void func_88221F54(s8 arg0, s8 arg1) {
     M31->unk130 = 1;
 }
 
-#endif

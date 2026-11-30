@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment21.h"
 
-#ifdef VERSION_US
 s32 func_82500020(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_82508F6E != 0) {
@@ -12,14 +11,10 @@ s32 func_82500020(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82508F80;
 s32 func_82500064(s32 arg0, s32 arg1) { switch (arg0) { case 0: D_82508F80 = arg1; break; case 1: break; default: break; } return 0; }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80088E50[];
 s32 func_8250008C(s32 arg0, u8 *arg1) {
     u16 *state;
@@ -49,9 +44,7 @@ s32 func_8250008C(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80088E50[];
 s32 func_82500120(s32 arg0, u8 *arg1) {
     u16 *state;
@@ -80,9 +73,7 @@ s32 func_82500120(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_825001B4(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_82508F6C != 0) {
@@ -93,9 +84,7 @@ s32 func_825001B4(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_825001F8 begin */
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
@@ -175,9 +164,7 @@ s32 func_825001F8(s32 arg0, void *arg1)
   return 0;
 }
 /* mkdraft:func_825001F8 end */
-#endif
 
-#ifdef VERSION_US
 f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
     s32 end1;
     s32 end2;
@@ -202,9 +189,7 @@ f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_825004A4 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
@@ -247,4 +232,3 @@ void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, 
     }
 }
 /* mkdraft:func_825004A4 end */
-#endif

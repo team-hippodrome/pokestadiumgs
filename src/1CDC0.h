@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 *pc;
@@ -259,11 +258,8 @@ typedef struct {
 
 typedef struct { u8 unknown00[56]; AudioPreallocatedChannel *channels[16]; } AudioPreallocatePlayer;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8001C1C0(u8 **arg0, u8 arg1);
 s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg);
 void func_8001C804(void *arg0, u16 arg1);
@@ -288,6 +284,5 @@ void func_8001F7F0(void *arg0);
 void AudioSequence_AllocateChannels(s32 player_index);
 void func_8001F9B0(void *arg0);
 void func_8001FA80(void);
-#endif
 
 #endif // _1CDC0_H_

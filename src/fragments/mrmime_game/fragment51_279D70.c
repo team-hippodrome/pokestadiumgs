@@ -2,7 +2,6 @@
 #include "fragment51.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_86303F50 begin */
 extern Gfx *D_800D0510;
 extern u8 *D_8009491C;
@@ -10,7 +9,6 @@ extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
 extern void func_8003CD84(void);
-
 
 
 void func_86303F50(s32 arg0, s32 arg1) {
@@ -49,7 +47,6 @@ extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
 extern void func_8003CD84(void);
-
 
 
 void func_863040C4(s32 arg0, s32 arg1) {
@@ -126,8 +123,6 @@ extern s32 func_87F026E8(s32, void *);
 extern void func_86304318(f32, f32, f32, f32, u8);
 
 
-
-
 void func_863043E4(void)
 {
     void *parent;
@@ -194,4 +189,3 @@ void func_86304544(u8 *parent) {
         object[0x26] |= 8;
     }
 }
-#endif

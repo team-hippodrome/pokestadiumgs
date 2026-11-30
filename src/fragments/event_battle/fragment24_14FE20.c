@@ -2,7 +2,6 @@
 #include "fragment24.h"
 
 
-#ifdef VERSION_US
 s32 func_82B00020(u8 *arg0) {
     s32 result;
 
@@ -108,9 +107,6 @@ void func_82B00098(void) {
 /* mkdraft:func_82B00098 end */
 
 
-
-
-
 extern void func_8004C09C(s32);
 
 extern void func_8004C4B0(s32);
@@ -134,8 +130,6 @@ extern void func_82B05920(void);
 extern void func_82B05E3C(s32);
 
 extern void func_82B002B8(u32, s32, s32, s32);
-
-
 
 
 void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -189,7 +183,6 @@ void func_82B004FC(s32 arg0) {
 s32 func_8006A600(u16, s32, s32);
 void *func_800718B8(s32);
 s32 func_82B084D4(void);
-
 
 
 s32 func_82B0052C(void) {
@@ -256,7 +249,6 @@ extern s32 func_81700C0C(s32 arg0);
 // return only re-colors the case-3 tail. Score without it: 110.
 extern s32 func_80035424(s32 arg0);
 // func_82B0069C is defined above this function in src/fragments/24/fragment24_14FE20.c.
-
 
 
 s32 func_82B006D8(s32 arg0, s32 arg1) {
@@ -530,7 +522,6 @@ extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern u8 D_82C00000[], fragment83_ROM_START[], fragment84_ROM_START[];
 
 
-
 u32 func_82B00BE0(u32 arg0, s32 arg1) {
     // FAKE: unused frame padding. Without it the frame is 0x50 instead of 0x60 and
     // only the prologue/epilogue stack adjust differs (diff score 10).
@@ -596,4 +587,3 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     return result;
 }
 /* mkdraft:func_82B00BE0 end */
-#endif

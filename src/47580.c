@@ -3,8 +3,6 @@
 #include "47580.h"
 
 
-#ifdef VERSION_US
-
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
@@ -1558,4 +1556,3 @@ void func_80049D9C(u8 *first, u8 *second, u8 *third, u8 *text) {
         } while ((character = *cursor++) != 0);
     }
 }
-#endif

@@ -3,7 +3,6 @@
 #include "fragment45.h"
 
 
-#ifdef VERSION_US
 const char D_8AB11BC0[] = "\n";
 const char D_8AB11BC4[] = "player[%d] otetuki_flg = %d  otetuki_cnt = %d\n";
 const char D_8AB11BF4[] = "[%2d] operator %d  result %d\n";
@@ -1027,4 +1026,3 @@ s32 func_8AB0F5F8(s32 arg0) {
     }
     return sp1C;
 }
-#endif

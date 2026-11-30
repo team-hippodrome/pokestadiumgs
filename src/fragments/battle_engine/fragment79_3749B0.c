@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_84105120 begin */
 extern s32 D_84190188;
 extern s32 D_841901A8;
@@ -220,7 +219,6 @@ extern Gfx *D_800D0510;
 extern s32 D_84190074;
 
 
-
 void func_84105630(u8 *arg0, s32 arg1) {
     // Active scene transform state. Geo_NodePerspective reads the same
     // projection (0x24, 0x28) and camera (0x60) fields.
@@ -272,4 +270,3 @@ s32 func_8410580C(s32 arg0, u8 *arg1, s32 arg2) {
     }
     return 0;
 }
-#endif

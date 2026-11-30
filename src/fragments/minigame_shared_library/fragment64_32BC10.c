@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 
 // D_87F11190 is the mode-setting Gfx display list in this fragment's data
@@ -142,4 +141,3 @@ void func_87F09504(Gfx **displayList, u8 *image, s32 format, s32 size, u32 width
     *displayList = cmd;
 }
 /* mkdraft:func_87F09504 end */
-#endif

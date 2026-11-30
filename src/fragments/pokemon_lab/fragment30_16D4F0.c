@@ -2,7 +2,6 @@
 #include "fragment30.h"
 
 
-#ifdef VERSION_US
 s32 func_88100020(void)
 {
   unsigned int new_var2;
@@ -91,7 +90,6 @@ extern u32 Credits_RandomRange(u32 arg0);
 extern s32 Input_GetRepeatedDPad(void);
 extern void func_800226C0(s32 arg0);
 extern s32 D_880068B4;
-
 
 
 void func_88100264(void) {
@@ -453,7 +451,6 @@ extern Gfx *D_800D0510;
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
-
 void func_881015A8(u32 texture, s32 clipX, s32 clipY, s32 clipWidth, s32 clipHeight) {
     s32 tileX;
     s32 tileY;
@@ -686,7 +683,6 @@ extern void func_80064D28(void);
 extern void func_8810179C(s32);
 
 
-
 void func_881023CC(void) {
     s32 count;
     s32 i;
@@ -910,4 +906,3 @@ s32 func_88102E78(s32 arg0, M2C_UNK arg1) {
     main_pool_pop_state(0x4C41424F);
     return D_88006860;
 }
-#endif

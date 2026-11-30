@@ -2,8 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
-
 Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* addresses, s32 index) {
     gSPDisplayList(gfx++, addresses->segments[0]);
     gDPSetTextureImage(gfx++, G_IM_FMT_I, G_IM_SIZ_16b, 1, addresses->textures[index]);
@@ -73,4 +71,3 @@ void func_810039CC(s32 arg0, Func810038BCState* state) {
         DisplayList_BuildConditionalSegment(gfx, addresses);
     }
 }
-#endif

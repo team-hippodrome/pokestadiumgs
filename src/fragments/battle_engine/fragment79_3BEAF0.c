@@ -5,7 +5,6 @@
 void func_8414F260(void) {
 }
 
-#ifdef VERSION_US
 extern u8 func_84154B24(void);
 void func_8414F268(void *arg0) {
     s32 value;
@@ -27,9 +26,7 @@ void func_8414F268(void *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8414F2F4 begin */
 extern u8 func_84154B24(void);
 extern u8 *func_8414C960(u8);
@@ -76,9 +73,7 @@ void func_8414F2F4(void *arg0) {
     }
 }
 /* mkdraft:func_8414F2F4 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 func_84154B24(void);
 void func_8414F3FC(void *arg0) {
     u8 value = func_84154B24();
@@ -86,9 +81,7 @@ void func_8414F3FC(void *arg0) {
         *(u8 *)arg0 |= 0x10;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_84154B64(u8);
 extern s32 func_841556C4(u8 *, u8);
 void func_8414F444(u8 *arg0, u8 arg1) {
@@ -97,14 +90,11 @@ void func_8414F444(u8 *arg0, u8 arg1) {
         *(s32 *)(arg0 + 0x18) = *(s32 *)(arg0 + 0x18) - *(s32 *)(arg0 + 0x14);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8414F4A0 begin */
 extern u8 *func_8414C960(u8 arg0);
 extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8 arg0);
-
 
 
 void func_8414F4A0(s32 arg0, s32 arg1) {
@@ -144,16 +134,12 @@ void func_8414F4A0(s32 arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_8414F4A0 end */
-#endif
 
-#ifdef VERSION_US
 void func_8414F5F0(void *arg0) {
     func_8414F268(arg0);
     func_8414F2F4(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8414F618(void *arg0) {
     u8 value;
     u8 *ptr;
@@ -164,9 +150,7 @@ void func_8414F618(void *arg0) {
         func_8414F3FC(arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_8414A3A0(u8);
 extern void func_8414F444(u8 *, u8);
 void func_8414F668(u8 *arg0) {
@@ -179,9 +163,7 @@ void func_8414F668(u8 *arg0) {
         func_8414F444(arg0, 0x71);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8414F6D0(void *arg0) {
     u8 value;
     u8 *ptr;
@@ -195,9 +177,7 @@ void func_8414F6D0(void *arg0) {
         func_8414F444(arg0, 0x71);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8414F748 begin */
 extern u8 *D_841951F8[];
 extern u8 *D_84195208[];
@@ -242,16 +222,12 @@ void func_8414F748(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x18) += total;
 }
 /* mkdraft:func_8414F748 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_8414F4A0(s32, s32);
 void func_8414F894(s32 arg0) {
     func_8414F4A0(arg0, 83);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8414F8B4(s32 arg0) {
     u8 temp_v0;
     u8 temp_t7;
@@ -265,13 +241,10 @@ void func_8414F8B4(s32 arg0) {
         *(s32 *)((u8 *)arg0 + 0x18) += *(s32 *)((u8 *)arg0 + 0x14) * *(u16 *)((u8 *)arg0 + temp_t7 * 2 + 2) / 128;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8414F93C begin */
 extern s32 func_8414C924(u8 arg0, u8 arg1);
 extern u8 *func_8414C960(u8 arg0);
-
 
 
 void func_8414F93C(void *arg0) {
@@ -309,9 +282,7 @@ void func_8414F93C(void *arg0) {
     }
 }
 /* mkdraft:func_8414F93C end */
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_84154B30(u8);
 void func_8414FA3C(void *arg0) {
     u8 side = func_84154B24();
@@ -343,9 +314,7 @@ void func_8414FA3C(void *arg0) {
         func_8414F268(arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062D20(u8);
 
 void func_8414FB24(u8 *arg0) {
@@ -452,4 +421,3 @@ void func_8414FB24(u8 *arg0) {
             break;
     }
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_func_88200320_record {
     u16 halfwords[59];
@@ -713,11 +712,8 @@ typedef struct LabPCStatFieldMotion {
     u16 new_values[2];
 } LabPCStatFieldMotion;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 u8 func_882002F8(u8 *arg0, u8 *arg1);
 u32 func_8820030C(u32 *arg0, u32 *arg1);
 void func_88200320(void *arg0, void *arg1);
@@ -1085,6 +1081,5 @@ void LabPC_FinishStatChangeAnimation(void);
 void LabPC_DrawStatChangeHighlights(void);
 void LabPC_DrawStatChangeValues(void);
 void LabPC_StartStatChangeAnimation(void);
-#endif
 
 #endif // _FRAGMENT31_H_

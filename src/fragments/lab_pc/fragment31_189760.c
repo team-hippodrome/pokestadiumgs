@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_88234564;
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
@@ -62,7 +61,6 @@ extern s32 func_88227224();
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-
 
 
 void func_88216544(void) {
@@ -621,12 +619,6 @@ extern s32 D_8800ED04;
 extern u16 D_88234758;
 
 
-
-
-
-
-
-
 #define GX(a, b) { gx = D_800D0510++; gx->words.w0 = (a); gx->words.w1 = (b); }
 #define GW(a, b) { Gfx *_g = (Gfx *)(D_800D0510++); _g->words.w0 = (a); _g->words.w1 = (b); }
 extern u8 D_88233B6C, D_88233B6D, D_88233B6E, D_88233B6F, D_88233B70, D_88233B71, D_88233B72, D_88233B73, D_88233B74, D_88233B75, D_88233B76, D_88233B77;
@@ -1122,4 +1114,3 @@ void func_8821811C(void) {
 }
 
 
-#endif

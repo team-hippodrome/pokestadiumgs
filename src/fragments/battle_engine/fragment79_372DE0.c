@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern u8* D_8418CA20[256];
 extern Gfx* D_800D0510;
 extern f32 D_80087E50[];
@@ -493,4 +492,3 @@ void func_84104668(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2, s16 arg3) {
     ParticleGfx_BuildBillboardRotatedMatrixYScaled(&mat, (S1_MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
     func_841037A0(&mat);
 }
-#endif

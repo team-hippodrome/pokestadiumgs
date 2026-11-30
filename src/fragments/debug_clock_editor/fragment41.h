@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { u16 unk00; u8 unk02; u8 unk03; u8 unk04; } Frag41_Input;
 
@@ -91,11 +90,8 @@ typedef struct {
     u16 unk2E;      // 0x1FF plus the elapsed days; the day text's printf value
 } Frag41_SaveState;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_88C00020(Frag41_Input *arg0);
 s32 func_88C00084(void);
 void func_88C006B8(void);
@@ -105,6 +101,5 @@ void func_88C01398(void);
 void func_88C01494(void);
 void func_88C014D8(void);
 s32 fragment41_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT41_H_

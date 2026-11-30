@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 void func_81005FB0(u8 *arg0, s32 arg1) {}
 
 void func_81005FBC(u8 *arg0, s32 arg1) {}
@@ -20,4 +19,3 @@ void func_81005FF8(u8 *arg0, s32 arg1) {
 }
 
 void func_8100600C(u8 *arg0, s32 arg1) { arg0 = arg0; arg1 = arg1; }
-#endif

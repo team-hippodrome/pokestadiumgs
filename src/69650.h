@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 #pragma pack(1)
 typedef struct { s32 a; s32 b; u8 c; } Copy9Layout;
@@ -36,16 +35,12 @@ typedef struct SceneContext69650 {
     void *unk_2C;
 } SceneContext69650;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_80068A50(void *arg0, void *arg1);
 void func_80068AB0(u32 arg0);
 void func_80068B78(Unk68B78 *arg0);
 s32 func_80068CBC(void *arg0);
 void func_80068E14(void);
-#endif
 
 #endif // _69650_H_

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_D_884017E0 {
     /* 0x00 */ u16 flags;
@@ -42,11 +41,8 @@ typedef struct {
     s16 z;
 } PreviewRotation;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_88400020(s32 arg0, s32 arg1);
 s32 func_88400034(s32 arg0, u8 *arg1);
 void ModelPreview_UpdateAutoRotation_fragment33(void *state);
@@ -58,6 +54,5 @@ void func_88400F48(void);
 void func_8840104C(void);
 void func_88401200(void);
 s32 fragment33_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT33_H_

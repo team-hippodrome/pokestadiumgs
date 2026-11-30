@@ -2,8 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
-
 // Resets two flag halfwords (bit 0 of +0x02 in *D_8AF2C638/*D_8AF2C63C) and the two RGBA colors at
 // +0x28/+0x2C of *D_8AF2C640/*D_8AF2C644, then highlights the pair selected by D_8AF2C654:
 // 0 sets the *D_8AF2C63C flag and turns *D_8AF2C640's colors yellow, 1 does the same for
@@ -235,4 +233,3 @@ s16 func_8AF0769C(void) {
 /* mkdraft:func_8AF0769C end */
 
 void func_8AF07954(void) { }
-#endif

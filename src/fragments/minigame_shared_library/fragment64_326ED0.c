@@ -6,7 +6,6 @@ void func_87F05CE0(s32, s32, s32, s32);
 void func_87F05D34(s32, s32, s32, f32, s32);
 
 
-#ifdef VERSION_US
 s32 func_87F04260(s32 arg0, s32 arg1) {
     arg0++;
     arg1++;
@@ -24,8 +23,6 @@ s32 func_87F042D0(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87F04314 begin */
-
-
 
 
 s32 func_87F04314(s16 arg0, s8 arg1, s8 arg2, s32 arg3, s8 arg4, s8 arg5, s8 arg6, s8 arg7, s8 arg8,
@@ -558,4 +555,3 @@ void func_87F05D34(s32 arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
         func_87F05954(arg0, arg1 - count * 7, arg2, (s32)D_87F11534);
     }
 }
-#endif

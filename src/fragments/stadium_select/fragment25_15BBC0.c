@@ -2,7 +2,6 @@
 #include "fragment25.h"
 
 
-#ifdef VERSION_US
 /* C-owned .rodata slice [0x82104110, 0x82104130), the yaml subsegment
  * [0x15E150, .rodata, fragments/25/fragment25_15BBC0] at the end of the
  * fragment25 segment. This file provides the u16 table as the only named
@@ -121,7 +120,6 @@ extern f32 func_82102D10(f32 *);
 extern void func_82102B94(u8 *, f32, f32);
 
 
-
 void func_82101FB4(u8 *arg0, f32 *arg1, f32 arg2) {
     f32 temp_ft5; // FAKE: unused stack slot at 0x3C; diff score 102 without it.
     f32 sp38;
@@ -184,7 +182,6 @@ extern void func_82102B80(f32 *, f32, f32);
 extern f32 func_82102C78(f32 *);
 extern f32 func_82102D10(f32 *);
 extern void func_82101FB4(u8 *, f32 *, f32);
-
 
 
 s32 func_82102190(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -316,4 +313,3 @@ void func_82102444(s32 arg0, s32 arg1) {
 
 u8 *D_82103DC8[3] = { NULL, NULL, NULL };
 u8 *D_82103DD4[3] = { NULL, NULL, NULL };
-#endif

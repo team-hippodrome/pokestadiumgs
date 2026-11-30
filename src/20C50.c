@@ -2,7 +2,6 @@
 #include "20C50.h"
 
 
-#ifdef VERSION_US
 extern void func_80021834(void *, s32, s32);
 void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, s32 arg2, s32 arg3) {
     AnimBlock *dst = &arg0->blocks[arg0->index];
@@ -153,4 +152,3 @@ s32 func_800205C0(GS_DecodeState* state, void* arg1) {
     state->unk_25BC = (pos & ~0x1F) - bitsLeft + 32;
     return 0;
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 void fragment64_main(s32 value) {
     *(s32 *)D_87F11768 = value;
 }
@@ -39,8 +38,6 @@ extern void func_87F026E8(void *, void *);
 extern void *D_87F119DC;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-
-
 
 
 void func_87F00138(void) {
@@ -107,7 +104,6 @@ void func_87F00138(void) {
 extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
-
 
 
 void func_87F003F8(s32 arg0, s32 arg1) {
@@ -243,4 +239,3 @@ void func_87F0085C(void) {
         func_800495BC(0x90, 0x6E, &D_87F11434, temp_a3);
     }
 }
-#endif

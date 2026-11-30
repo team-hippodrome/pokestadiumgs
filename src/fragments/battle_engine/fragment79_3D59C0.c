@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 // Translation unit for the 26-record trail pool (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_354CD0.c). Its .text starts at 0x84166130 and its
 // .rodata at the 16-byte-aligned 0x8418C8E0; the three zero words that end
@@ -330,4 +329,3 @@ Gfx *func_84166A64(Gfx *arg0, s32 arg1) {
     return arg0;
 }
 
-#endif

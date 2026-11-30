@@ -3,7 +3,6 @@
 #include "fragment41.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(void *);
 extern Frag41_State *D_88C01A60;
 void func_88C00020(Frag41_Input *arg0) {
@@ -24,7 +23,6 @@ extern u32 D_800CDA34;
 // View of the play clock at the top of Frag41_State: days/hours/minutes/seconds at
 // 0x0-0x4, the last tick at 0x8, the sub-second frame counter at 0xC, and the edit
 // copies at 0x20 plus the day range at 0x2C/0x2E.
-
 
 
 s32 func_88C00084(void) {
@@ -219,7 +217,6 @@ extern void func_800226C0(s32);
 // through 60 seconds, 60 minutes, 24 hours and a day count that wraps at unk2E.
 
 
-
 void func_88C00AB0(s32 arg0) {
     Frag41_Clock *clk = (Frag41_Clock *)D_88C01A60;
     // The frame counter at D_800CDA34 + 0x20 has no symbol of its own.
@@ -300,7 +297,6 @@ extern s32 func_8004D1FC(u8 *);
 extern void MathUtil_BuildTransformMtx_fragment41(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 
-
 void func_88C00CE4(f32 arg0, s32 arg1) {
     s32 pad;
     s32 sp50;
@@ -360,7 +356,6 @@ extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 extern Frag41_ColorRGB D_88C01890[7];
 extern Frag41_ColorRGB D_88C018A8[7];
-
 
 
 void func_88C0107C(s32 arg0) {
@@ -535,4 +530,3 @@ s32 fragment41_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x434C4544);
     return 0;
 }
-#endif

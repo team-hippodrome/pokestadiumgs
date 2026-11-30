@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef u8 *(*Func87C01730Callback)(s32, s32);
 
@@ -73,11 +72,8 @@ typedef struct unk_func_87C039D4 {
     f32 z;
 } unk_func_87C039D4;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 f64 func_87C00090(f64 arg0, f64 arg1, f64 arg4);
 void func_87C000E4(f64 arg0, f64 arg1);
 void * func_87C00144(void *arg0);
@@ -167,6 +163,5 @@ void func_87C037B0_padding(void);
 f32 func_87C039D4(u8 *arg0, unk_func_87C039D4 *arg1, f32 *arg2);
 f32 func_87C03B10(u8 *arg0, f32 *arg1);
 void func_87C03B60(u8 *arg0, unk_func_87C039D4 *arg1, s8 *arg2);
-#endif
 
 #endif // _FRAGMENT48_H_

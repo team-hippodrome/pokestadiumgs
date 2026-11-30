@@ -3,7 +3,6 @@
 #include "fragment74.h"
 
 
-#ifdef VERSION_US
 // The initializer and fragment loader clear this complete runtime block.
 // The image view starts 24 bytes after its context and halfword state.
 static F74RuntimeState sRuntimeState;
@@ -377,4 +376,3 @@ s32 fragment74_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x54524E56);
     return 0;
 }
-#endif

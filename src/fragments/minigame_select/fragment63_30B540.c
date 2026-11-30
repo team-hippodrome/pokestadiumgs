@@ -11,7 +11,6 @@ extern void func_87E10F2C(s32);
 extern void func_87E0168C(s32, s32, s32);
 
 
-#ifdef VERSION_US
 extern void func_80051D64(s32, s32);
 extern void func_8005493C(u16 *);
 extern void func_80054974(u16 *);
@@ -63,7 +62,6 @@ extern void func_800279C4(s32);
 extern void func_87E07C90();
 extern void func_87E07CB0();
 extern void *D_80087200;
-
 
 
 void func_87E07CD0(void) {
@@ -293,7 +291,6 @@ void func_87E08168(void *arg0) {
 }
 
 /* mkdraft:func_87E081A0 begin */
-
 
 
 void func_87E081A0(void *arg0) {
@@ -762,8 +759,6 @@ extern void func_87E06D8C(u8 *, s32);
 extern void func_87E07AC4(u8 *, s32);
 
 
-
-
 void func_87E08EF0(void *arg0) {
     s32 mode;
     s32 selected;
@@ -948,7 +943,6 @@ extern void func_87E10F2C(s32);
 extern void func_87E11B30(s32);
 
 
-
 void func_87E09514(F63_088E0_Owner *arg0) {
     s32 temp_v0;
     s32 sp18;
@@ -999,7 +993,6 @@ extern void func_87E11B30(s32);
 extern void func_87E12C1C(s32);
 extern void func_87E12C50(s32);
 extern void func_87E12C84(s32);
-
 
 
 void func_87E09654(u8 *arg0) {
@@ -1536,4 +1529,3 @@ void func_87E0A918(s32 arg0) {
             break;
     }
 }
-#endif

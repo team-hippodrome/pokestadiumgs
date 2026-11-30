@@ -3,7 +3,6 @@
 #include "fragment29.h"
 
 
-#ifdef VERSION_US
 extern s8 D_8800ED30; extern s8 D_8800ED31;
 void func_88001900(void) { D_8800ED30 = 10; D_8800ED31 = 1; }
 
@@ -194,7 +193,6 @@ void func_88001D0C(void *arg0) {
 // and the sum comes out as `addu a1,t1,v1`.
 
 
-
 void func_88001EBC(void *arg0) {
     s16 temp_a1;
     s16 temp_a1_2;
@@ -377,4 +375,3 @@ void func_880022B4(void *arg0, s16 arg1, s32 arg2) {
     }
     (*(s16 *)((u8 *)(arg0) + (0x24))) = (s16) ((*(s16 *)((u8 *)(arg0) + (0x24))) | arg1);
 }
-#endif

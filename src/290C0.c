@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "290C0.h"
 
-#ifdef VERSION_US
 extern void func_8002AAFC(s32);
 extern u32 func_800194A0(void);
 extern void func_800314D4(s32);
@@ -21,8 +20,6 @@ s32 gAudioCommandQueue[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 AudioHistorySelection gAudioHistorySelection;
 
 extern BattleMetadata84 D_800D1B98[];
-
-
 
 
 extern AudioBattleState *D_800D1B70;
@@ -403,7 +400,6 @@ s32 func_80028CE8(void *arg0, s32 arg1) {
 /* mkdraft:func_80028D9C begin */
 extern s32 func_80028CE8(void *arg0, s32 arg1);
 extern void func_80028CA8(const void *sound_candidates);
-
 
 
 void func_80028D9C(void *arg0) {
@@ -1265,7 +1261,6 @@ extern void func_800314D4(s32);
 extern void func_80031530(u16);
 
 
-
 void func_8002B1CC(void) {
     s32 index;
     s32 sel;
@@ -1388,7 +1383,6 @@ void Audio_RequestSlot(u8 slot) {
     }
     D_80091AC8 = 1;
 }
-
 
 
 u32 func_800194A0(void);
@@ -2894,7 +2888,6 @@ tail:
 }
 
 
-
 /* mkdraft:func_80030420 begin */
 extern u8 D_80091A3C, D_80091AAC, D_80091AB0, D_80091AE4, D_80091AEC, D_80091AE0;
 extern u8 D_80091B00, D_80091AF0, D_80091A40, D_80091AFC, D_80091A4C;
@@ -2904,7 +2897,6 @@ extern u8 D_800D1AD2;
 extern u8 D_80091DB4[], D_80091EA0[], D_80091E90[], D_80091DFC[];
 extern u8 D_80091E98[], D_80091DD0[], D_80091E04[], D_80092010[], D_80091F90[];
 u8 func_80062D20(u8 arg0);
-
 
 
 void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
@@ -3443,4 +3435,3 @@ s32 Party_CountLivingGroupMembers(u8 *party) {
     return count;
 }
 
-#endif

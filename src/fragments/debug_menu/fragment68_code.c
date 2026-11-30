@@ -3,7 +3,6 @@
 #include "fragment68.h"
 
 
-#ifdef VERSION_US
 extern void* PokeIcon_AllocLoadContext(s32 arg0);
 extern void PokeIcon_InitResourceArchives(void);
 extern u16* func_80042C68(void* arg0, s32 arg1, s32 arg2);
@@ -265,4 +264,3 @@ s32 fragment68_main(s32 selection, s32 unused) {
     main_pool_pop_state(0x4442534C);
     return func_8F0007C8();
 }
-#endif

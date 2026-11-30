@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     s16 width, height, left, right, top, bottom;
@@ -19,11 +18,8 @@ typedef struct {
     s8 index16;
 } Func80008944State;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void StageFade_Update(void);
 s32 StageFade_Start(s32 duration);
 s32 StageFade_StartFromOpaque(s32 duration);
@@ -50,6 +46,5 @@ void BgStage_DrawFrame(void);
 s32 StageContext_GetCurrentImage(void);
 s32 func_80008970(void);
 s32 StageContext_IsHighResolution(void);
-#endif
 
 #endif // _8470_H_

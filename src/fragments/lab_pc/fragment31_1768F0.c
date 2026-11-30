@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 void func_88203670(s32 type, u8 *entries, u8 count) {
     u32 i;
@@ -167,8 +166,6 @@ extern LabPCStorageList D_88234648;
 extern s32 D_88234660;
 
 
-
-
 void func_88203BE4(u8 *arg0, void *arg1, s8 arg2) {
     struct Record0 src;
     struct Record0 temp;
@@ -280,4 +277,3 @@ void func_88204080(void *arg0) {
         } while (var_s1 != var_s6);
     }
 }
-#endif

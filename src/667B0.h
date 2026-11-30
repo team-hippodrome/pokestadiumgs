@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     /* 0x00 */ s16 unk_00;
@@ -14,12 +13,8 @@ typedef struct {
     /* 0x0A */ u8 pad_0A[0x1E];
 } Unk667B0; /* size = 0x28 */
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void Game_State02_Run(void);
-#endif
 
 #endif // _667B0_H_

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     s16 x;
@@ -18,11 +17,8 @@ typedef struct {
     PointRow row[2];
 } PointGrid;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_82800020(u8 *arg0, s16 *arg1, s32 arg2);
 void func_828000CC(u8 *arg0);
 void func_8280018C(u8 *arg0, s32 arg1);
@@ -43,6 +39,5 @@ void func_82801A08(u8 *arg0);
 void func_82802224(u8 *arg0, void *arg1);
 s32 func_8280276C(u8 *arg0);
 void func_828027C0(u8 *arg0);
-#endif
 
 #endif // _FRAGMENT10_H_

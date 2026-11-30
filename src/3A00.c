@@ -2,7 +2,6 @@
 #include "3A00.h"
 
 
-#ifdef VERSION_US
 s32 main_pool_alloc(s32, s32);
 s32 mem_pool_init(s32, s32);
 s32 mem_pool_try_init(s32 arg0, s32 arg1) {
@@ -166,4 +165,3 @@ void MainPool_ResetState(u8 *arg0) {
     *(u8 **)(arg0 + 8) = ptr;
     *(u8 **)(arg0 + 0xC) = ptr;
 }
-#endif

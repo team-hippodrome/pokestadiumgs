@@ -2,7 +2,6 @@
 #include "fragment4.h"
 
 
-#ifdef VERSION_US
 void func_81800020(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale, f32 vscale) {
     extern u32 D_800D0510;
     enum { ZERO = 0 };
@@ -23,9 +22,7 @@ void func_81800020(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale
                             (s16)((hscale * 1024.0f) + ((hscale * 1024.0f > 0.0f) ? 0.5f : -0.5f)),
                             (s16)((vscale * 1024.0f) + ((vscale * 1024.0f > 0.0f) ? 0.5f : -0.5f)));
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_80001FF0();
 s32 func_80008970();
 
@@ -35,9 +32,7 @@ f32 func_818006B4(void) {
     sp1C = func_80008970();
     return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 D_800D0510;
 extern u8 D_80094D90[];
 extern u8 D_80094DB8[];
@@ -58,9 +53,7 @@ void func_818006FC(s32 arg0, s32 arg1, s32 arg2, f32 alpha, s16 arg4, s16 arg5) 
         Gfx_FillRectRgba(arg0, arg1 + 1, arg2, 1, 0xFF, 0xFF, 0xFF, (u32)(255.0f * alpha));
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8004C990(s32, s32);
 
 s32 func_818008E4(s32 arg0) {
@@ -106,9 +99,7 @@ s32 func_818008E4(s32 arg0) {
         return func_8004C990(0x14C, 12);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:Gfx_SetupOrthoProjection begin */
 extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
@@ -130,9 +121,7 @@ void Gfx_SetupOrthoProjection(void) {
     gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }
 /* mkdraft:Gfx_SetupOrthoProjection end */
-#endif
 
-#ifdef VERSION_US
 extern void func_8004D1FC(s32);
 extern void func_81800020(f32, f32, f32, f32, s16, s16, f32, f32);
 
@@ -146,28 +135,22 @@ void func_81800C18(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         arg3 /= 10;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_81800D70(s32 arg0, s32 arg1) {
     func_8004D1FC(func_8004C990(0xEF, 0));
     func_81800020((f32) arg0, (f32) arg1, 8.0f, 14.0f, 0x50, 0, 1.0f, 1.0f);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_81800DE4(f32 arg0) {
     s32 temp_v1;
 
     temp_v1 = (s32) arg0 & 0x1F;
     return ((temp_v1 << 0xA) + (s32) (((arg0 - (f32) temp_v1) + D_81805CD4) * 1024.0f)) & 0xFFFF;
 }
-#endif
 
 void func_81800E30(void) {
 }
 
-#ifdef VERSION_US
 extern void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
                           s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
@@ -245,9 +228,7 @@ void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_818011EC begin */
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
@@ -270,9 +251,7 @@ void func_818011EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     func_81800E38(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, func_8004CA4C((u8 *)arg4), sp24);
 }
 /* mkdraft:func_818011EC end */
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004CA4C(u8 *);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
@@ -297,9 +276,7 @@ s32 func_8180128C(u8 *arg0) {
     value = func_8004CA10((u16 *)arg0);
     return func_8004CA24((u16 *)arg0) * scale * value;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 s32 func_8180132C(s32 arg0) {
@@ -313,9 +290,7 @@ s32 func_8180132C(s32 arg0) {
         return 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 extern void func_80025CBC(s32);
@@ -342,9 +317,7 @@ s32 func_81801388(s32 duration, s32 audio_fade) {
         return 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 f32 D_81805920 = 0.5f;
 extern f32 __sinf(f32);
 
@@ -359,11 +332,8 @@ void func_81801420(void) {
     }
     D_81805920 = __sinf((sPhase + sPhase) * D_81805CD8) * 0.5f + 0.5f;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_81805920;
 f32 func_818014A8(void) {
     return D_81805920;
 }
-#endif

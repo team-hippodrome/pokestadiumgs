@@ -2,9 +2,6 @@
 #include "fragment32.h"
 
 
-#ifdef VERSION_US
-
-
 void func_88307FB0(Struct_88307FB0 *arg0) {
     s32 diff = arg0->unk_0C - arg0->unk_0E;
     s16 old = D_88308F10;
@@ -20,4 +17,3 @@ void func_88307FB0(Struct_88307FB0 *arg0) {
         D_88308E0F = 2;
     }
 }
-#endif

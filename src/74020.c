@@ -2,7 +2,6 @@
 #include "74020.h"
 
 
-#ifdef VERSION_US
 u8 func_80073420(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
 
 u8 func_80073450(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
@@ -267,4 +266,3 @@ s8 *func_800739EC(u8 *arg0, s8 *arg1) {
 }
 /* mkdraft:func_800739EC end */
 
-#endif

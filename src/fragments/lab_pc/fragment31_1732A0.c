@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_88234564;
 void func_88200020(u8 count) {
     u32 i;
@@ -60,7 +59,6 @@ extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8004D1FC(u8 *);
 extern Gfx *D_800D0510;
 extern u8 *D_8823457C;
-
 
 
 void func_882001E8(void) {
@@ -124,4 +122,3 @@ u32 func_88200458(u32 *arg0, u32 *arg1) {
     *arg1 = value;
     return value;
 }
-#endif

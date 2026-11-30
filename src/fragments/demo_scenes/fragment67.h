@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 
@@ -247,7 +246,6 @@ typedef struct {
     /* 0x6C */ f32 f6C; // alpha of the top text
 } F67TextBlock;
 
-#endif
 
 typedef struct unk_D_8291A7C0_000_004 {
     /* 0x000 */ u8 unk_000;
@@ -288,7 +286,6 @@ typedef struct unk_D_8291A7C0 {
     /* 0x1071 */ u8 unk_1071; // count of records activated by func_8290A5B0 and func_8290ABB0
 } unk_D_8291A7C0; // size = 0x1074
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 unk0;
@@ -332,7 +329,6 @@ typedef struct {
     f32 z;
 } SplineControlPoint;
 
-#endif
 
 typedef struct unk_D_8291BC50 {
     /* 0x00 */ s16 unk_00;
@@ -356,7 +352,6 @@ typedef struct unk_D_8291BC68 {
     s8 revealed[255];
 } unk_D_8291BC68;
 
-#ifdef VERSION_US
 
 typedef struct F67DisplayRecord {
     /* 0x00 */ s16 x, y;
@@ -402,19 +397,14 @@ typedef struct F67TextRow {
     u8 padding[0x40];
 } F67TextRow;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_82900020(s32 arg0, s32 arg1);
 void func_829000A0(void);
 void func_829000CC(void);
 void func_82900168(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 s32 func_8290074C(f32 arg0);
-#endif
 void func_82900798(void);
-#ifdef VERSION_US
 s32 func_82900BA0(s32 arg0, void *arg1);
 s32 func_82900BD0(s32 arg0, void *arg1);
 void func_82900E54(void);
@@ -432,16 +422,12 @@ void func_82901AE0(void);
 void func_82901C98(void);
 void func_82901DD4(void);
 void func_82902024(void);
-#endif
 void func_82902260(void);
-#ifdef VERSION_US
 void func_82902268(void);
 void func_829022E8(s32 arg0);
 void func_82902554(void);
 void func_8290260C(void);
-#endif
 void func_82902634(void);
-#ifdef VERSION_US
 void func_8290263C(void);
 void func_82902694(void);
 void func_82902714(void);
@@ -467,9 +453,7 @@ void func_82904208(void);
 void func_829042A4(f32 *arg0, f32 arg1, f32 arg2);
 void func_8290430C(u8 *arg0);
 void func_829043B4(u8 *arg0);
-#endif
 void func_82904554(void);
-#ifdef VERSION_US
 s32 func_829045E4(void *arg0, s16 arg1, s16 arg2);
 void func_829046A8(void);
 void func_82904794(void);
@@ -512,18 +496,12 @@ void func_82907188(void);
 s32 func_82908270(s32 arg0, u8 *arg1);
 s32 func_82908370(s32 arg0, u8 *arg1);
 s32 func_82908470(s32 arg0, u8 *arg1);
-#endif
 void func_829084DC(void);
-#ifdef VERSION_US
 void func_82908594(void);
 void func_82908608(void);
-#endif
 void func_82908638(void);
-#ifdef VERSION_US
 void func_8290867C(void);
-#endif
 void func_829086F0(void);
-#ifdef VERSION_US
 void func_829086F8(void);
 void func_829087C0(void);
 void func_829087E0(void);
@@ -610,9 +588,7 @@ s32 func_8290E81C(void);
 void func_8290E8D8(void);
 void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u8 arg6);
-#endif
 void func_8290F36C(void);
-#ifdef VERSION_US
 void func_8290F42C(void);
 void func_8290FA00(void);
 void func_8290FA30(void);
@@ -632,6 +608,5 @@ void func_82911880(void);
 void func_829118D4(void);
 void func_8291192C(void);
 void func_82911974(s16 arg0);
-#endif
 
 #endif // _FRAGMENT67_H_

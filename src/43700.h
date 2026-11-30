@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct ModelPreviewState {
     u16 flags, clearColor;
@@ -44,11 +43,8 @@ typedef struct PreviewSelectionView {
     PreviewSelectionPair selection;
 } PreviewSelectionView;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_80042B00(s32 arg0, s32 arg1);
 void func_80042B14(u8 *arg0);
 void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4);
@@ -70,6 +66,5 @@ void ModelPreview_UpdateAutoRotation(u8 *state);
 s32 func_80043678(u8 *arg0);
 void func_800436CC(s32 value);
 s32 func_800436E8(void);
-#endif
 
 #endif // _43700_H_

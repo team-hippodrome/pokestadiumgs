@@ -1,7 +1,6 @@
 #include "global.h"
 #include "672F0.h"
 
-#ifdef VERSION_US
 extern u8 D_81600000[];
 extern u8 D_81800000[];
 extern u8 D_82800000[];
@@ -54,5 +53,4 @@ void func_800666F0(void) {
     main_pool_pop_state(0x6D79726D);
     Game_SetState(3);
 }
-#endif
 

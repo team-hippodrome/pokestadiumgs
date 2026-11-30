@@ -2,7 +2,6 @@
 #include "fragment25.h"
 
 
-#ifdef VERSION_US
 f32 func_821028E0(f32 arg0, f32 arg1) {
     f32 ratio;
     f32 reduced;
@@ -49,4 +48,3 @@ f32 func_821028E0(f32 arg0, f32 arg1) {
 
     return reduced - D_82104150;
 }
-#endif

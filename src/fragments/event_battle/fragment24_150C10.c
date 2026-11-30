@@ -2,7 +2,6 @@
 #include "fragment24.h"
 
 
-#ifdef VERSION_US
 // State and selection parameters occupy this loader-cleared runtime prefix.
 //@src/2CA0.c
 static F24State12450 sState12450;
@@ -18,9 +17,7 @@ void func_82B00E10(void) {
     }
 }
 /* mkdraft:func_82B00E10 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0();
 extern u8 D_82B12450[0xFF8];
 s32 func_82B00E34(s32 arg0) {
@@ -40,9 +37,7 @@ s32 func_82B00E34(s32 arg0) {
     }
     return var_a1;
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_82B00EA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s16 *count;
@@ -67,9 +62,7 @@ void func_82B00EA4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 void *func_82B00F14(s32 arg0) {
     s32 i;
     void *result = NULL;
@@ -82,9 +75,7 @@ void *func_82B00F14(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_82B00F14(s32);
 extern void Gfx_SetScissorRect();
 extern Gfx * D_800D0510;
@@ -121,9 +112,7 @@ s32 func_82B00F68(s32 arg0)
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void *func_82B00F14(s32);
 
 void func_82B01054(s32 arg0) {
@@ -134,9 +123,7 @@ void func_82B01054(s32 arg0) {
         (*(s16 *)((u8 *)(temp_v0) + (4))) = (s16) arg0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void *func_82B00F14(s32);
 
 s16 func_82B01088(void) {
@@ -150,9 +137,7 @@ s16 func_82B01088(void) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B010BC begin */
 extern void *func_82B02800(s32, s32);
 
@@ -181,9 +166,7 @@ s32 func_82B010BC(void) {
     return var_a3;
 }
 /* mkdraft:func_82B010BC end */
-#endif
 
-#ifdef VERSION_US
 s32 func_82B01130(void) {
     s32 index;
     s32 result;
@@ -216,9 +199,7 @@ s32 func_82B01130(void) {
     } while ((u8 *)&D_82B12454 != (u8 *)((s16 *)D_82B12450 + index));
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B011C0(s32 arg0, s32 arg1) {
     s32 var_a2;
     s32 var_v1;
@@ -234,9 +215,7 @@ s32 func_82B011C0(s32 arg0, s32 arg1) {
     else if (var_a2 == -2) var_v1 = ((s32 *)&D_82B12674)[arg1];
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B01254(void *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -249,9 +228,7 @@ s32 func_82B01254(void *arg0, s32 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80071CD0(s32, s32);
 extern s32 func_80071210(u8 *);
 extern s32 func_80071230(u8 *);
@@ -331,9 +308,7 @@ s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 co
     if (result == 0) result = total_error != 0;
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_8004C874(s32, s32);
 
 s32 func_82B0173C(s32 arg0, s32 arg1) {
@@ -375,9 +350,7 @@ s32 func_82B0173C(s32 arg0, s32 arg1) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_82B0173C(s32, s32);
 void func_82B01850(s32 arg0, s32 arg1) {
     s32 mode;
@@ -403,9 +376,7 @@ void func_82B01850(s32 arg0, s32 arg1) {
     }
     func_82B0173C(arg0, mode);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B018CC begin */
 void *func_82B018CC(void *arg0, s32 arg1) {
     s32 i;
@@ -430,9 +401,7 @@ void *func_82B018CC(void *arg0, s32 arg1) {
     return result;
 }
 /* mkdraft:func_82B018CC end */
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 extern s32 func_82B011C0(s32, s32);
 extern s32 func_82B0128C(s16 *, s16 *, u8 *, s32, u8 *);
@@ -501,9 +470,7 @@ void Panel_InitCupSelection(void *context) {
     fade->active = 0;
     fade->tick = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Color82B01BB8 D_82B085BC;
 void func_82B01BB8(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0xC) = -0x280;
@@ -528,9 +495,7 @@ void func_82B01BB8(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x4A) = 0x5A;
     *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Color82B01BB8 D_82B085D4;
 void func_82B01CE0(void *arg0)
 {
@@ -562,9 +527,7 @@ void func_82B01CE0(void *arg0)
   tail[4] = 0;
   tail[2] = tail[3];
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B01E0C(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0xC) = 0;
     *(s16 *)((u8 *)arg0 + 0xE) = -480;
@@ -585,9 +548,7 @@ void func_82B01E0C(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x4A) = 46;
     *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B01F14(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0xC) = 0;
     *(s16 *)((u8 *)arg0 + 0xE) = -480;
@@ -608,9 +569,7 @@ void func_82B01F14(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x4A) = 166;
     *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80049148(s32, s32, void *);
 extern void *func_8004C874(s32, s32);
 
@@ -650,9 +609,7 @@ void func_82B0201C(void *arg0)
   p->b0[1].x = 0;
   p->b0[1].y = -480;
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B02198(void *arg0)
 {
   u8 *cursor;
@@ -687,9 +644,7 @@ void func_82B02198(void *arg0)
   p->b0[1].x = 0;
   p->b0[1].y = -0x1E0;
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Color82B01BB8 D_82B085C0;
 extern struct Color82B01BB8 D_82B085C4;
 void Panel_InitializeAlternatingSlide(void *context) {
@@ -732,9 +687,7 @@ void Panel_InitializeAlternatingSlide(void *context) {
         *(struct Color82B01BB8 *)((u8 *)p + 0x4C) = *odd_color;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Color82B01BB8 D_82B085D8;
 
 // Initializes a panel like func_82B01E0C, through func_82B02198's State02198 view:
@@ -759,9 +712,7 @@ void func_82B024B4(State02198 *p) {
     p->height = 54;
     *(struct Color82B01BB8 *)((u8 *)p + 0x4C) = D_82B085D8;
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Color82B01BB8 D_82B085C8;
 // Close to func_82B01F14; differs only in the halfwords stored at 0x10 (120), 0x48 (404) and
 // 0x4A (160) and in copying color D_82B085C8.
@@ -785,9 +736,7 @@ void func_82B025E0(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x4A) = 160;
     *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085C8;
 }
-#endif
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 void func_82B026E8(State02198 *arg0, s32 arg1, s32 arg2) {
     _bzero(arg0, 112);
@@ -829,9 +778,7 @@ void func_82B026E8(State02198 *arg0, s32 arg1, s32 arg2) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 extern unk_D_82B126A8 D_82B126A8[20];
 
@@ -852,16 +799,12 @@ void *func_82B02800(s32 arg0, s32 arg1) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B0284C(u8 *arg0, u8 *arg1) {
     *(s16 *)(arg1 + 0) = *(s16 *)(arg0 + 0x10) + *(s16 *)(arg0 + 0xC);
     *(s16 *)(arg1 + 2) = *(s16 *)(arg0 + 0x12) + *(s16 *)(arg0 + 0xE);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B02870(void) {
     s32 i;
     s32 result = 1;
@@ -877,9 +820,7 @@ s32 func_82B02870(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B028CC(void) {
     u8 *base = (u8 *)&D_82B12450;
     s32 result = 1;
@@ -895,9 +836,7 @@ s32 func_82B028CC(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_82B00E34(s32);
 void func_82B02924(void *arg0, s32 arg1) {
     struct PackedWord82B02924 *src;
@@ -923,9 +862,7 @@ void func_82B02924(void *arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Pair02198 D_82B085DC;
 void func_82B029B8(u8 *arg0, s32 arg1) {
     if (arg0 != NULL && *(u16 *)(arg0 + 6) == 2) {
@@ -940,9 +877,7 @@ void func_82B029B8(u8 *arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_82B00E34(s32 arg0);
 void func_82B02A34(void *arg0, s32 arg1) {
     struct PackedWord82B02A34 *src;
@@ -967,9 +902,7 @@ void func_82B02A34(void *arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 /**
  * Per-frame animation stepper (fragment 24). Increments the counter at
@@ -1013,9 +946,7 @@ void func_82B02ABC(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0xE) = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B02BA4(void *arg0) {
     s32 result;
     s32 counter;
@@ -1043,9 +974,7 @@ void func_82B02BA4(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0x12) = *(s16 *)((u8 *)arg0 + 0x46);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 // Same code as func_82B02ABC with limit D_82B085E8, but GS grows the offsets at
 // 0xC/0xE from 0 toward the targets at 0x18/0x1A and, at the limit, clears the state
@@ -1076,9 +1005,7 @@ void func_82B02CA0(void *arg0) {
         *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0xC) = *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x14);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B02D84(void *arg0) {
     s32 count;
     s32 limit;
@@ -1101,9 +1028,7 @@ void func_82B02D84(void *arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B02E50(void *arg0) {
     u16 temp_v0;
 
@@ -1123,9 +1048,7 @@ void func_82B02E50(void *arg0) {
         func_82B02D84(arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Color82B01BB8 D_82B085F0;
 extern struct Color82B01BB8 D_82B085F4;
 void func_82B02EDC(void *arg0) {
@@ -1144,9 +1067,7 @@ void func_82B02EDC(void *arg0) {
         *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = saved_b;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_80094E38[];
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern s32 func_8004D1FC(u8 *arg0);
@@ -1193,9 +1114,7 @@ void func_82B02F78(u8 *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_80094E38[];
@@ -1223,9 +1142,7 @@ void func_82B0341C(u8 *arg0, s32 arg1) {
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
     func_8004D19C(coords[0] + 6, coords[1] + 0xE, value, 0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82B0341C(u8 *, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
@@ -1264,9 +1181,7 @@ void Panel_DrawHeadingAndOptions(u8 *panel, s32 animate) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
@@ -1288,9 +1203,7 @@ void func_82B03688(u8 *arg0) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_8004989C(s32);
 extern void func_800496A4(s32, s32);
@@ -1298,7 +1211,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void *func_8004C874(s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_800499EC(void);
-
 
 
 void func_82B0373C(void *arg0) {
@@ -1334,9 +1246,7 @@ void func_82B0373C(void *arg0) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -1354,15 +1264,11 @@ void func_82B038BC(void *arg0) {
     func_800495F8(pair.x + 0xE3, pair.y + 9, 1, color);
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_8004B35C(s32, s32, s32, s32, s32);
 void func_82B03934(s32 arg0, s32 arg1) { s32 temp = func_8004C990(0x156, 0); func_8004B35C(arg0, arg1, 0x78, 0x20, temp); }
-#endif
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -1507,9 +1413,7 @@ if (off) {} // FAKE
     func_800499EC();
     D_82B08644 += 0x1000;
 }
-#endif
 
-#ifdef VERSION_US
 // Draws the four option rows, highlighting the selected one. Old-style definition: the
 // caller passes no argument and arg0 just flows through a0. sSelected is the selection
 // word at 0x82B1246C (D_82B1246C elsewhere); as an in-unit static IDO reloads it each row.
@@ -1535,9 +1439,7 @@ void func_82B03F38(arg0)
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 // Draws the eight list rows from the 0x40-byte strings at D_82B12472. Old-style
 // definition: the caller passes no argument. The selection and count are statics of
 // this function (0x82B1246E/0x82B12470), so IDO reloads them each row.
@@ -1578,9 +1480,7 @@ void func_82B04008(arg0)
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
@@ -1601,9 +1501,7 @@ void func_82B041C8(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
         func_8004D19C(arg0, arg1, func_8004C990(0x50, 0), 0, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_82B042D8(arg0, arg1, arg2, arg3, arg4, arg5)
@@ -1625,9 +1523,7 @@ void func_82B042D8(arg0, arg1, arg2, arg3, arg4, arg5)
         func_80044270(arg0, arg1, coords[0], coords[1], 0, 0, 0x400, 0x400, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
@@ -1645,9 +1541,7 @@ void func_82B04430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_8004972C(var_v0[0], var_v0[1], var_v0[2], var_a3);
     func_800495F8(arg0, arg1, 0, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004C594(s32, s32);
@@ -1672,9 +1566,7 @@ void func_82B044B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     alpha = func_8004C8A0(buffer, 0x20, 0x1B, 0x2A);
     func_800495F8(arg0, arg1, 0, alpha);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void *func_8004C874(s32, s32);
@@ -1700,9 +1592,7 @@ void func_82B04558(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx D_80094DB8[];
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, s32, s32, s32, s32);
 extern void func_8004989C(s32);
@@ -1727,9 +1617,7 @@ void func_82B04624(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
     func_800495F8(a0 + 0xBF, a1 + 0x14, 1, func_8004C8A0(b, 0x80, 0x1B, 0x38));
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -1850,9 +1738,7 @@ void func_82B04718(arg0)
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -1874,9 +1760,7 @@ void func_82B0504C(void *arg0) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 /* Panel kind 10: two rows of textures (three passes with different env colors), a marker
  * for each nonzero row kind at arg0 + 0x50, then each row's label text by kind.
  * K&R definition: func_82B05494 calls it with no arguments, but it reads arg0. */
@@ -1932,9 +1816,7 @@ void func_82B050E8(arg0)
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void Panel_DrawHeadingAndOptions(u8 *, s32);
 extern void func_82B03F38();
 extern void func_82B04008();
@@ -1954,9 +1836,7 @@ void func_82B05494(void *arg0, s32 arg1) {
     case 10: func_82B050E8(); break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82B0556C(void) {
     s32 result;
     result = 1;
@@ -1968,13 +1848,9 @@ void func_82B0556C(void) {
     D_82B12466 = result;
     D_82B12468 = result;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B055A0 begin */
 extern u8 D_82B12450[0xFF8];
-
-
 
 
 void func_82B055A0(void) {
@@ -1992,9 +1868,7 @@ void func_82B055A0(void) {
     func_82B0556C();
 }
 /* mkdraft:func_82B055A0 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 void func_82B0560C(void) {
     u8 *base;
@@ -2004,9 +1878,7 @@ void func_82B0560C(void) {
     *(s16 *)((u8 *)(*(void **)(base + 0x254)) + 8) = *(s16 *)(base + 0x12);
     func_82B0556C();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 extern s32 func_8004C8C0(s32);
 extern void HAL_Strcpy(void *, s32);
@@ -2064,9 +1936,7 @@ s32 func_82B05654(void *arg0, u32 arg1, s16 arg2, u8 *arg3, s32 arg4, s32 arg5) 
     }
     return (st->flags & 1) != 0;
 }
-#endif
 
-#ifdef VERSION_US
 #define BLK(kind, idx, tag) obj = func_82B018CC(D_82B126A8, 0x14); if (obj != NULL) { func_82B026E8((State02198 *)obj, kind, idx); func_82B0284C(obj, (u8 *)xy); func_82B00EA4(tag, 0, xy[0], xy[1], *(s16 *)((u8 *)obj + 0x48) + 8, *(s16 *)((u8 *)obj + 0x4A) + 8); }
 s32 func_82B05920(void) {
     u8 *obj;
@@ -2107,9 +1977,7 @@ s32 func_82B05920(void) {
     return (state->flags & 1) != 0;
 }
 #undef BLK
-#endif
 
-#ifdef VERSION_US
 extern void func_82B06360(s32);
 extern s32 func_82B060A0(s32);
 void func_82B05E3C(s32 arg0) {
@@ -2125,9 +1993,7 @@ void func_82B05E3C(s32 arg0) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 void func_82B05E98(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
     u8 *base;
@@ -2143,9 +2009,7 @@ void func_82B05E98(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5, u
         *(s16 *)(half + 0xBDC) = arg6;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void *func_82B02800(s32, s32);
 
 void func_82B05EF0(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -2162,12 +2026,9 @@ void func_82B05EF0(s32 arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_81700B8C(s32 arg0, s32 arg1);
 extern void func_81700CDC(s32 arg0);
-
 
 
 void func_82B05F60(void) {
@@ -2190,9 +2051,7 @@ void func_82B05F60(void) {
         func_82B02924(*(void **)(entry + 0xB18 + index * 4), 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B060A0 begin */
 extern u8 D_82B12450[0xFF8];
 extern void func_82B05F60(void);
@@ -2292,9 +2151,6 @@ s32 func_82B060A0(s32 arg0) {
     return result;
 }
 /* mkdraft:func_82B060A0 end */
-#endif
-
-#ifdef VERSION_US
 
 
 void func_82B062BC(void) {
@@ -2306,9 +2162,7 @@ void func_82B062BC(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 extern void *func_8004C874(s32, s32);
 extern void HAL_Strcpy(void *, s32);
@@ -2320,9 +2174,7 @@ void func_82B062F8(void *arg0, s32 arg1) {
         HAL_Strcpy((u8 *)arg0 + 0x34, func_8004C874(0x1B, 0x30));
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 extern s32 func_82B0173C(s32, s32);
 extern s32 func_81700B8C(s32, s32);
@@ -2417,10 +2269,6 @@ void func_82B06360(s32 arg0) {
         func_82B02924(*(void **)(D_82B12450 + i * 4 + 0xB18), mode);
     }
 }
-#endif
-
-#ifdef VERSION_US
-
 
 
 extern void *D_80087200;
@@ -2561,9 +2409,7 @@ void func_82B0671C(void) {
         func_82B01054(-1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 extern void *D_80087200;
 extern void func_82B02A34(void *, s32);
@@ -2684,9 +2530,7 @@ void func_82B06C98(void) {
 #undef BTN
 #undef OPT
 #undef ENABLED
-#endif
 
-#ifdef VERSION_US
 /* func_82B070B8 uses F24State12450, func_81700B8C and func_81700CDC, declared earlier in this file. */
 extern u8 D_82B12450[0xFF8];
 
@@ -2696,9 +2540,6 @@ extern void *func_82B02800(s32, s32);
 extern void func_82B02924(void *, s32);
 extern void func_82B029B8(u8 *, s32);
 extern void func_82B02A34(void *, s32);
-
-
-
 
 
 void func_82B070B8(s32 arg0, s32 arg1) {
@@ -2772,9 +2613,7 @@ void func_82B070B8(s32 arg0, s32 arg1) {
         } while (i < *(s16 *)(base + 0x250));
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B072DC begin */
 
 extern void *D_80087200;
@@ -2830,9 +2669,7 @@ void func_82B072DC(void) {
     }
 }
 /* mkdraft:func_82B072DC end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B07454 begin */
 extern void *D_80087200;
 extern void *func_82B02800(s32, s32);
@@ -2893,9 +2730,7 @@ void func_82B07454(void) {
     }
 }
 /* mkdraft:func_82B07454 end */
-#endif
 
-#ifdef VERSION_US
 extern void *D_80087200;
 extern void func_800226C0();
 extern void func_82B02A34(void *, s32);
@@ -3002,9 +2837,7 @@ void func_82B0760C(void) {
         func_82B01054(-1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B07960 begin */
 extern u8 D_82B12450[4088];
 extern void func_800226C0();
@@ -3048,9 +2881,7 @@ void func_82B07960(void) {
     }
 }
 /* mkdraft:func_82B07960 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 
 /* mkdraft:func_82B07A5C begin */
@@ -3065,12 +2896,10 @@ void func_82B07A5C(void) {
     }
 }
 /* mkdraft:func_82B07A5C end */
-#endif
 
 void func_82B07AB4(void) {
 }
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 
 /* mkdraft:func_82B07ABC begin */
@@ -3121,9 +2950,7 @@ s32 func_82B07ABC(void) {
     return (*(u16 *)((u8 *)&D_82B12452 + 2) & 1) != 0;
 }
 /* mkdraft:func_82B07ABC end */
-#endif
 
-#ifdef VERSION_US
 extern void func_8004B314(s32, s32, s32, s32);
 extern u8 D_82B12450[0xFF8];
 void func_82B07BEC(void) {
@@ -3149,18 +2976,14 @@ void func_82B07BEC(void) {
         func_8004B314(sp24[0], sp24[1], *(s16 *)((u8 *)var_s0 + 0x48), *(s16 *)((u8 *)var_s0 + 0x4A));
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_80094E38[];
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern Gfx * D_800D0510;
 void func_82B07C88(void) { s32 var_s0; s32 var_s5; s32 temp_v0; s32 var_s1; s32 var_s4; temp_v0 = func_8004C990(0x152, 0); gSPDisplayList(D_800D0510++, D_80094E38); gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0); gDPSetEnvColor(D_800D0510++, 0xC8, 0xBE, 0xA0, 0xFF); var_s4 = 0; var_s5 = 0; do { func_800459AC(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 + func_8004CA60((u8 *)temp_v0), *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5), *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0); var_s1 = 0; var_s0 = var_s5; loop_2: if (var_s0 < 0x1E0) func_80044270(0, var_s0, 0x280, 0x20, 0, 0, 0x400, 0x400, 0); var_s1 += 0x80; var_s0 += 0x80; if (var_s1 != 0x200) goto loop_2; var_s4 += 1; var_s5 += 0x20; } while (var_s4 != 4); }
-#endif
 
-#ifdef VERSION_US
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 // Advance archive image 333 opacity and draw it; zero also redraws the clipped background.
@@ -3194,9 +3017,7 @@ void ImageFade_UpdateAndDraw(s32 skip_background) {
         func_8004D19C(328, 199, (s32)image, 1, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B07F84 begin */
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 
@@ -3243,9 +3064,7 @@ void func_82B07F84(s32 arg0) {
     }
 }
 /* mkdraft:func_82B07F84 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82B080D0 begin */
 extern u8 D_82B12450[0xFF8];
 extern Gfx *D_800D0510;
@@ -3381,21 +3200,15 @@ s32 func_82B080D0(void) {
     return (D_82B12454 & 1) != 0;
 }
 /* mkdraft:func_82B080D0 end */
-#endif
 
-#ifdef VERSION_US
 void func_82B084AC(void) {
     func_82B060A0(0);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B084CC(void) {
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 
 s16 func_82B084D4(void) {
@@ -3407,22 +3220,15 @@ s16 func_82B084D4(void) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B084FC(void) {
     return D_82B12452;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B08508(void) {
     return D_82B1246C;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82B08514(void) {
     return D_82B1246E;
 }
-#endif

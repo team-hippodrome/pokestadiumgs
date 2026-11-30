@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 MainPool_AllocAligned(void *, s32, s32);
@@ -193,4 +192,3 @@ extern void func_87F02684(void);
 void func_87F03B8C(void) {
     func_87F02684();
 }
-#endif

@@ -2,15 +2,12 @@
 #include "controller.h"
 #include "fragment69.h"
 
-#ifdef VERSION_US
 // 0x81-entry table, DMA-loaded by func_8F1027F8 and given defaults by
 // func_8F100E78. This TU owns it: as1 shares one lui for
 // stores within its first 8 bytes, which only happens for TU-defined objects.
 static Frag69Entry D_8F1DEE68[0x81];
-#endif
 
 
-#ifdef VERSION_US
 extern u8 D_80126420;
 extern u8 D_1000000[];
 
@@ -65,9 +62,7 @@ s32 func_8F100020(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_8F10008C(s32 arg0, void *arg1) {
@@ -83,9 +78,7 @@ s32 func_8F10008C(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8F1000F4(s32 arg0, void *arg1) {
     s16 pad;
     s32 sp28;
@@ -99,9 +92,7 @@ s32 func_8F1000F4(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8F100160(void) {
     s32 i;
@@ -112,9 +103,7 @@ void func_8F100160(void) {
         *(s16 *)(D_8F1DF270 + i * 6 + 4) = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8F10018C(s32 arg0)
 {
   s16 *entry = (s16 *) (D_8F1DF270 + (arg0 * 6));
@@ -127,9 +116,7 @@ s32 func_8F10018C(s32 arg0)
   }
   return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8F1001D0(s32 arg0)
 {
   s16 *temp_v0;
@@ -145,12 +132,10 @@ s32 func_8F1001D0(s32 arg0)
   }
   return var_v1;
 }
-#endif
 
 void func_8F100218(void) {
 }
 
-#ifdef VERSION_US
 s32 func_8F100220(s32 arg0) {
     s16 *entry = (s16 *)(D_8F1DF270 + arg0 * 6);
     s32 result = -2;
@@ -165,13 +150,9 @@ s32 func_8F100220(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F100274(s32 arg0) { struct Rec { s16 value[3]; }; ((struct Rec *)D_8F1DF274)[arg0].value[0] = 0; }
-#endif
 
-#ifdef VERSION_US
 void func_8F100290(void *arg0) {
     (*(s16 *)((u8 *)(arg0) + (2))) = (s16) ((*(s16 *)((u8 *)(arg0) + (2))) + 1);
     if ((*(s16 *)((u8 *)(arg0) + (2))) >= 8) {
@@ -179,9 +160,7 @@ void func_8F100290(void *arg0) {
         (*(s16 *)((u8 *)(arg0) + (2))) = 8;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F1002C4(void *arg0) {
     (*(s16 *)((u8 *)(arg0) + (2))) = (s16) ((*(s16 *)((u8 *)(arg0) + (2))) - 1);
     if ((*(s16 *)((u8 *)(arg0) + (2))) <= 0) {
@@ -189,9 +168,7 @@ void func_8F1002C4(void *arg0) {
         (*(s16 *)((u8 *)(arg0) + (2))) = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F1002F0(void *arg0) {
     Fragment69MenuRecord *record = (Fragment69MenuRecord *)arg0;
     s32 rowIndex;
@@ -217,9 +194,7 @@ void func_8F1002F0(void *arg0) {
     }
     if ((D_80087200->buttonsRepeat) & 0x4000) record->state = 4;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F1003EC(void)
 {
   u8 *ptr;
@@ -244,12 +219,8 @@ void func_8F1003EC(void)
   }
   while (ptr != D_8F1DF282);
 }
-#endif
 
-#ifdef VERSION_US
-#endif
 
-#ifdef VERSION_US
 extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 // The two colors are initialized locals: IDO copies them from anonymous .data templates, which
 // is why their bytes sit between func_8F100020's static and the tables below.
@@ -282,9 +253,7 @@ extern u8 D_8F103B64[], D_8F103B78[], D_8F103B88[], D_8F103B9C[], D_8F103BB8[], 
 u8 *D_8F103A6C[] = { D_8F103B64, D_8F103B78, D_8F103B88, D_8F103B9C, D_8F103BB8, D_8F103BC4, D_8F103BCC, D_8F103BD4, D_8F103BDC, D_8F103BE8, D_8F103C00, D_8F103C10 };
 extern u8 D_8F103C1C[], D_8F103C2C[], D_8F103C38[], D_8F103C4C[], D_8F103C60[], D_8F103C64[], D_8F103C70[], D_8F103C7C[], D_8F103C84[], D_8F103C8C[], D_8F103C98[], D_8F103CA8[];
 u8 *D_8F103A9C[] = { D_8F103C1C, D_8F103C2C, D_8F103C38, D_8F103C4C, D_8F103C60, D_8F103C64, D_8F103C70, D_8F103C7C, D_8F103C84, D_8F103C8C, D_8F103C98, D_8F103CA8, NULL };
-#endif
 
-#ifdef VERSION_US
 extern s16 D_8F1039C8[][5];
 extern u8 D_8F1039E8[];
 extern u8 D_8F103A04[];
@@ -338,9 +307,7 @@ void func_8F100594(Fragment69MenuState *arg0) {
     } while (item != 2);
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8F103A30[];
 extern u8 D_8F103A48[];
 void func_8F100740(Fragment69MenuState *arg0) {
@@ -382,9 +349,7 @@ void func_8F100740(Fragment69MenuState *arg0) {
     } while (item != 2);
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80073420(s32);
 extern void *func_8004B7A4(s32);
 void func_8F1008EC(Fragment69MenuState *arg0) {
@@ -435,9 +400,7 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
     func_800495BC(position[0] + 0xA, position[1] + 0xA0, (func_8003514C() == 0) ? D_8F103B38 : D_8F103B50);
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8F100B54 begin */
 void func_8F100B54(void) {
     u32 index;
@@ -460,9 +423,7 @@ void func_8F100B54(void) {
     } while ((Fragment69MenuState *)D_8F1DF282 != (Fragment69MenuState *)D_8F1DF270 + index);
 }
 /* mkdraft:func_8F100B54 end */
-#endif
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(f32 *, s32 *, f32, s16, s32);
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -476,9 +437,7 @@ void func_8F100C64(f32 arg0, void *arg1) {
     func_80038E14(*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), output[0], output[1], output[2], position[0], position[1], position[2], 0);
     GeoCamera_SetPerspective((void *)(u32)*(s32 *)((u8 *)(u32)D_8F1DECA4 + 0xC), 30.0f, 100.0f / arg0, 12800.0f / arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004B7E0(s32, void *);
 extern s32 func_8004B8E4(s32);
 
@@ -492,9 +451,7 @@ void func_8F100D58(s32 arg0, void *arg1) {
     }
     *(f32 *)((u8 *)arg1 + 4) = 0.0f;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004D1FC(u8 *);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8F100DCC(void *arg0, void *arg1) {
@@ -508,13 +465,8 @@ void func_8F100DCC(void *arg0, void *arg1) {
     func_80044270(*(s16 *)((u8 *)temp_s0 + 0), *(s16 *)((u8 *)temp_s0 + 2),
         (s16)(*(u16 *)(u32)sp3C / 2), (s16)(*(u16 *)((u8 *)sp3C + 2) / 2), 0, 0, 0x800, 0x800, 0);
 }
-#endif
 
-#ifdef VERSION_US
 // Four signed bytes passed to func_80041FD0 as one word.
-#endif
-
-#ifdef VERSION_US
 
 
 extern Frag69Vec3s D_8F1DEE50;
@@ -601,9 +553,7 @@ void func_8F100E78(void) {
     func_80047738(8, func_8004C990(0x32, 0), cb, 0);
     func_8F100160();
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
@@ -614,10 +564,6 @@ void func_8F10128C(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     Gfx_DrawTextureRgba16(0xA0, 0x1E, 0x28, 0x28, texture, 0x28, 0);
 }
-#endif
-
-#ifdef VERSION_US
-
 
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
@@ -631,7 +577,6 @@ extern s16 ModelAnim_AdvanceEventFrame(void *, u16);
 extern void *func_8004B7A4(s32);
 extern s16 func_8004B920(s32, s32);
 extern Unk8F101318_Mode func_8004B9E0(s32);
-
 
 
 void func_8F101318(void) {
@@ -859,9 +804,7 @@ void func_8F101318(void) {
     func_800495BC(0x1E, 0xD8, text);
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
@@ -889,16 +832,12 @@ void func_8F101CDC(void) {
     func_8F100B54();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8F101DA0 begin */
 extern Frag69Vec3s D_8F1DEE50;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern s32 func_8003F3BC(u8 *, s32);
-
-
 
 
 void func_8F101DA0(void) {
@@ -947,9 +886,7 @@ void func_8F101DA0(void) {
     }
 }
 /* mkdraft:func_8F101DA0 end */
-#endif
 
-#ifdef VERSION_US
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
 void func_8F101FF4(void) {
@@ -973,9 +910,7 @@ void func_8F101FF4(void) {
         func_80041FD0(D_8F1DECA0, D_8F1DEE24, *(Fragment69PackedState *)&D_8F1DEE44, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
 extern s32 ModelAnim_IsFinished(u8 *);
@@ -1050,9 +985,7 @@ void func_8F1020A4(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void ModelAnim_SetEventTrack(u8 *, s32);
 void func_8F102394(void) {
     void *object;
@@ -1075,9 +1008,7 @@ void func_8F102394(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8F102488 begin */
 
 // Fragment69PackedState (union of the four state bytes) is declared above
@@ -1125,9 +1056,7 @@ void func_8F102488(void) {
     }
 }
 /* mkdraft:func_8F102488 end */
-#endif
 
-#ifdef VERSION_US
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
 void func_8F102618(void) {
@@ -1151,9 +1080,7 @@ void func_8F102618(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F102708(void) {
     if (D_80087200->buttonsRepeat & 0x200) {
         D_8F1DEE48[2]--;
@@ -1175,9 +1102,7 @@ void func_8F102708(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void Dma_CopyChunks(s32 *, s32, s32);
 s32 func_800356CC(s32);
 
@@ -1187,9 +1112,7 @@ void func_8F1027F8(void) {
     temp_v0 = func_800356CC(9);
     Dma_CopyChunks((s32 *)D_8F1DEE68, temp_v0, temp_v0 + 0x408);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_80094BB0;
 
 void func_8F10282C(void)
@@ -1249,9 +1172,7 @@ void func_8F10282C(void)
     *((s16 *) (((u8 *) D_80094BB0) + 0x1C)) = (s16) (*((s16 *) (((u8 *) temp_v0) + 6)));
   }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F1029CC(void) {
     if ((D_80087200->buttonsRepeat) & 0x200) {
         (*(u8 *)((u8 *)(&D_8F1DECA8) + (0x1D))) = (u8) ((*(u8 *)((u8 *)(&D_8F1DECA8) + (0x1D))) - 1);
@@ -1260,9 +1181,7 @@ void func_8F1029CC(void) {
         (*(u8 *)((u8 *)(&D_8F1DECA8) + (0x1D))) = (u8) ((*(u8 *)((u8 *)(&D_8F1DECA8) + (0x1D))) + 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F102A20(void) {
     if (D_80087200->buttonsRepeat & 0x200) {
         ((u8*)&D_8F1DECA8)[28]--;
@@ -1278,9 +1197,7 @@ void func_8F102A20(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
 void func_8F102A98(void) {
     s32 previous;
@@ -1308,9 +1225,7 @@ void func_8F102A98(void) {
         func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Fragment69PackedState *)&D_8F1DEE44, var_a3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F102B48(void) {
     if ((D_80087200->buttonsRepeat) & 0x200) {
         (*(s8 *)((u8 *)(&D_8F1DECA8) + (0xA6))) = (s8) ((*(s8 *)((u8 *)(&D_8F1DECA8) + (0xA6))) - 1);
@@ -1325,9 +1240,7 @@ void func_8F102B48(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8F102BC8(void) {
     s32 result = 0;
 
@@ -1368,9 +1281,7 @@ s32 func_8F102BC8(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80073420(s32);
 s32 func_8F102D98(void) {
     s32 old_state;
@@ -1420,9 +1331,7 @@ s32 func_8F102D98(void) {
     return state;
 }
 
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8F100220(s32);
 extern void func_8004BE50(void);
 s32 func_8F102F58(void) {
@@ -1434,9 +1343,7 @@ s32 func_8F102F58(void) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8F100220(s32 arg0);
 // Returns the callee's value: the photo sub-screen result that state 7 of
 // func_8F103478 switches on (-2/-1/0/1). func_8F100220 already leaves it in
@@ -1444,9 +1351,7 @@ extern s32 func_8F100220(s32 arg0);
 s32 func_8F102F94(void) {
     return func_8F100220(2);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_80094BB0;
 
 extern void func_8003F1DC(void *);
@@ -1455,9 +1360,6 @@ extern f32 func_8004B888(s32);
 extern s32 func_800428F8(s32);
 extern s32 func_800427B8(s32);
 extern void func_8F100D58(s32, void *);
-
-
-
 
 
 void func_8F102FB4(s32 arg0, s32 arg1) {
@@ -1511,12 +1413,9 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern void func_8F102FB4(s32, s32);
-
 
 
 s32 func_8F103194(void)
@@ -1620,9 +1519,7 @@ s32 func_8F103194(void)
   }
   return done;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8F103478 begin */
 extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
@@ -1749,9 +1646,7 @@ s32 func_8F103478(s32 arg0) {
     return result;
 }
 /* mkdraft:func_8F103478 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
@@ -1781,9 +1676,7 @@ void func_8F1036F4(void) {
         var_s0 = temp_v0;
     } while (temp_v0 != 8);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -1817,4 +1710,3 @@ s32 func_8F1037C4(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4D444C56); // 'MDLV'
     return 0;
 }
-#endif

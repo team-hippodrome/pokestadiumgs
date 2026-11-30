@@ -2,9 +2,7 @@
 #include "fragment51.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_86304DF0 begin */
-
 
 
 void func_86304DF0(f32 *arg0, f32 *arg1, f32 *arg2, u8 *arg3, u8 *arg4) {
@@ -150,8 +148,6 @@ extern s32 func_86304CA8(u8 *, f32 *, u8 *, u8 *, f32 *, u8 *, u8 *);
 extern void func_86305144(u8 *, s32);
 
 
-
-
 s32 func_86305448(u8 *arg0) {
     s32 result;
     Vec2_5448 anchor;
@@ -294,8 +290,6 @@ extern f32 func_87D0059C(f32 *, f32 *);
 extern s32 func_87D00670(f32 *, f32 *, f32 *, f32 *, void *, f32 *);
 
 
-
-
 void func_86305840(u8 *arg0) {
     Vec2 vector;
     Vec2 point;
@@ -393,4 +387,3 @@ void func_86305B44(void) {
         state.entry += 396;
     } while (state.index < 4);
 }
-#endif

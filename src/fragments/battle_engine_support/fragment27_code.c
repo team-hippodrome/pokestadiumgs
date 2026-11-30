@@ -2,7 +2,6 @@
 #include "fragment27.h"
 
 
-#ifdef VERSION_US
 void fragment27_main(u32 *arg0, u32 arg1) {
     *arg0 |= arg1;
 }
@@ -76,4 +75,3 @@ void func_81100228(s16 *arg0, const s16 *arg1) {
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
 }
-#endif

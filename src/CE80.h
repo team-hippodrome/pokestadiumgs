@@ -50,7 +50,6 @@ typedef struct {
     /* 0x270 */ u8 unk_270[0x2D0 - 0x270];
 } SynthesisReverb; // size = 0x2D0
 
-#ifdef VERSION_US
 
 typedef struct {
     /* 0x00 */ u8 *apu;
@@ -215,11 +214,8 @@ typedef struct {
     /* 0x16 */ s16 curVolRight;
 } NoteSynthesisState;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8000C6D8(void);
 s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8000D7B8_padding(void);
@@ -237,13 +233,9 @@ void func_8000D948(void);
 void func_8000D948_padding(void);
 void func_8000D948_padding2(void);
 void func_8000D948_padding3(void);
-#endif
 void func_8000D9C0(void);
-#ifdef VERSION_US
 void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-#endif
 void func_8000D9F0(void);
-#ifdef VERSION_US
 void func_8000DA14(void);
 void func_8000DA14_padding(void);
 void func_8000DA14_padding2(void);
@@ -259,7 +251,6 @@ void func_8000DAA8_padding6(void);
 void func_8000DAA8_padding7(void);
 void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2);
-#endif
 void func_8000DEA0(void);
 
 #endif // _CE80_H_

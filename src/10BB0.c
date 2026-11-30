@@ -2,7 +2,6 @@
 #include "10BB0.h"
 
 
-#ifdef VERSION_US
 // Reverb buffer sample header, laid out like Majora's Mask Sample
 // (include/audio/soundfont.h).
 
@@ -13,9 +12,6 @@
 // (include/audio/reverb.h); D_8011BE90 + 0x18 holds an array of these.
 // src/CE80.c declares the synthesis-side view of the same records.
 //@src/CE80.c
-
-
-
 
 
 extern AudioContext D_8011BE90;
@@ -378,7 +374,6 @@ void func_800109F8(void *arg0) {
 
 
 // Caches at D_8011EC50 (sequences), D_8011ED60 (fonts) and D_8011EE70 (sample banks).
-
 
 
 // Bit 31 of a word: the enabled flag of a sequence player (+0x346C) or of a
@@ -1696,4 +1691,3 @@ void func_800137AC(s32 reverb_index, ReverbSettings *settings, s32 is_first_init
     func_80013210(reverb_index, 7, settings->lowPassFilterCutoffLeft, is_first_init);
     func_80013210(reverb_index, 8, settings->lowPassFilterCutoffRight, is_first_init);
 }
-#endif

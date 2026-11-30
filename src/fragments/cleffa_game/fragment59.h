@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_D_8691A448_entry {
     /* 0x00 */ f32 x;
@@ -99,20 +98,15 @@ typedef struct { s32 unk_00[4][6][7]; } unk_D_8690ECD8_type;
 
 typedef struct { s32 unk_00[7]; } unk_D_8690EF78_type;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 GeoCallback_InitCamera(s32 arg0, void *arg1);
 s32 func_869000D0(s32 arg0, void *arg1);
 s32 func_86900138(s32 arg0, void *arg1);
 void func_86900138_padding(void);
 void func_869001AC(void);
 void func_869003C8(void);
-#endif
 void func_869004A4(void);
-#ifdef VERSION_US
 void func_8690073C(void);
 void func_86901414(void);
 void func_86901640(void);
@@ -122,14 +116,10 @@ s32 func_86902134(s32 arg0, s32 arg1);
 void func_8690241C(void);
 void func_86902640(void);
 s32 func_86904D48(void);
-#endif
 void func_869054CC(void);
-#ifdef VERSION_US
 void func_869054D4(void);
 void func_86905630(void);
-#endif
 void func_86905804(void);
-#ifdef VERSION_US
 void func_8690580C(void);
 void func_86907614(void);
 void func_8690941C(void);
@@ -150,6 +140,5 @@ void func_8690D000(s32 arg0, s32 arg1);
 void func_8690DC88(void);
 void func_8690DF18(void);
 void func_8690DF90(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT59_H_

@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B8;
 
@@ -194,7 +193,6 @@ void func_882235CC(void) {
         func_880020CC(*(u8 **)&D_88234850 + 4);
     }
 }
-
 
 
 extern Gfx *D_800D0510;
@@ -404,4 +402,3 @@ void func_882241B8(void) {
 /* Retail carries three zero words after the epilogue (882243B4-882243BC);
  * fragment31_1965A0.o .text must stay 0x10A0 bytes so fragment31_197640.o
  * keeps starting at 0x882243C0 (same class as fragment31_1A43F0.c). */
-#endif

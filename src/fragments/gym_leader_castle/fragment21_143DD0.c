@@ -12,11 +12,8 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
 void func_82502EBC(s32 arg0, s32 arg1);
 s32 func_82503DDC(void);
 
-#ifdef VERSION_US
 s32 func_82503E50(void) { s32 result; result = 0; if (func_82502104() != 0) { if (func_82502114() == 0x201) { result = 2; } else { result = 1; } } return result; }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_82507CF4();
 s32 func_82503E98(void) {
     s32 result = 0;
@@ -25,9 +22,7 @@ s32 func_82503E98(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82503EC8(void) {
     s32 result = 0;
     if (func_82507CF4() != 0) {
@@ -35,9 +30,7 @@ s32 func_82503EC8(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82503EF8(void) {
     s32 result = 0;
     if (func_82507CF4() != 0) {
@@ -45,9 +38,7 @@ s32 func_82503EF8(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82507B6C(s32, s16);
 extern s32 StageContext_GetFadeMode(void);
 extern s32 func_82507AF4(void);
@@ -219,9 +210,7 @@ end:
     return state;
 }
 
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C09C();
 extern void func_8004C4B0();
 extern void func_8004C398();
@@ -273,9 +262,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
     func_800226C0(0x122);
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 s32 func_800718B8(s32);
 extern u8 D_82C00000;
@@ -285,9 +272,7 @@ extern u8 fragment84_ROM_START;
 void func_825044D0(void) {
     Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x300, func_800718B8(6));
 }
-#endif
 
-#ifdef VERSION_US
 void func_82504524(void) {
     u8 *state;
     u8 *node;
@@ -314,9 +299,7 @@ void func_82504524(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Returns D_82508D0E + 1 when it is non-negative, 100 when it is -2 and 0 otherwise.
 s32 func_825045EC(void) {
     s32 result = 0;
@@ -329,9 +312,7 @@ s32 func_825045EC(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -406,4 +387,3 @@ void func_82504628(s32 arg0, u8 *arg1) {
     main_pool_pop_state(0x47594D4C);
     func_825045EC();
 }
-#endif

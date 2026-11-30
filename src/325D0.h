@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u32 time;
@@ -50,6 +49,5 @@ typedef struct {
     u32 size;
 } GbNoiseSample;
 
-#endif
 
 #endif // _325D0_H_

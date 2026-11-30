@@ -2,7 +2,6 @@
 #include "fragment29.h"
 
 
-#ifdef VERSION_US
 void PointerList_SwapRange(void** arg0, void** arg1, s32 arg2) {
     s32 i;
 
@@ -153,4 +152,3 @@ void func_88004B60(void** base, s32 n, s32 (*cmp)(s32, s32)) {
         func_88004B60(var_s6 - temp_s2, temp_s2, cmp);
     }
 }
-#endif

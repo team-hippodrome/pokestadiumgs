@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 void OwnerLinkedFourStream_Init(void) {
     OwnerTrailStream *stream;
     OwnerTrailSample *sample;
@@ -270,4 +269,3 @@ Gfx *func_841650A8(Gfx *arg0) {
 
     return arg0;
 }
-#endif

@@ -3,7 +3,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 void func_87E191B0(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
     arg0[4] &= 0xFF7F;
@@ -32,8 +31,6 @@ extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
 extern s32 func_8005DED8(s32);
 extern s32 func_80060368(s32);
-
-
 
 
 void func_87E1921C(F87E1921C_State *state) {
@@ -118,4 +115,3 @@ void func_87E1921C(F87E1921C_State *state) {
     }
 }
 
-#endif

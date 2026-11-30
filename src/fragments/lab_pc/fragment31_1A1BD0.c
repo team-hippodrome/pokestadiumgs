@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -91,9 +90,6 @@ extern s32 D_880068B8;
 extern s32 D_882345F4;
 extern void func_800226C0(s32);
 extern void func_88004990(u8, s32);
-
-
-
 
 
 void func_8822EB78(void) {
@@ -351,7 +347,6 @@ extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 
 #define RAND_OFFSET(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
 
 
-
 void func_8822FA58(void *arg0) {
     u32 i;
     u8 **src;
@@ -434,7 +429,6 @@ extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s1
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 
-
 void func_8823010C(s32 arg0) {
     s32 var_s0;
     u32 var_s1;
@@ -456,4 +450,3 @@ void func_8823010C(s32 arg0) {
     D_88234724 = 1;
 }
 /* mkdraft:func_8823010C end */
-#endif

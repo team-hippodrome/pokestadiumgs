@@ -2,7 +2,6 @@
 #include "fragment25.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_82100020 begin */
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
@@ -322,7 +321,6 @@ extern s32 func_80025CBC(s32);
 extern s32 func_80064D28();
 
 
-
 s32 func_82100D9C(void *arg0) {
     s32 sp24;
     f32 var_fv0;
@@ -457,7 +455,6 @@ extern f32 func_82101AB4();
 extern f32 func_82101AFC();
 extern f32 func_82101B44();
 extern void func_82101D88(void *, f32, f32, f32);
-
 
 
 void func_82101094(void *arg0, s32 arg1, s32 arg2) {
@@ -678,7 +675,6 @@ extern void *func_8005049C(void *, s32);
 extern void *MainPool_AllocAligned(void *, s32, s32);
 
 
-
 void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4) {
     u8 *table;
     s32 count;
@@ -859,4 +855,3 @@ f32 func_82101B44(void **arg0) {
     Func82101B44Record *p = *arg0;
     return sqrtf((f32)p->x * (f32)p->y) * 0.5f;
 }
-#endif

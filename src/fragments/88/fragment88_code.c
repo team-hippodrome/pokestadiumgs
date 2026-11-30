@@ -2,7 +2,6 @@
 #include "fragment88.h"
 
 
-#ifdef VERSION_US
 u16 fragment88_main(u8 arg0) {
     u16 result;
     if (arg0 < 0x29) {
@@ -250,4 +249,3 @@ void func_81C007A4(u8 arg0, u16 arg1) {
     }
 }
 /* mkdraft:func_81C007A4 end */
-#endif

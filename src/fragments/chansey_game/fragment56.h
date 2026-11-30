@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Fragment56PointGroupView {
     u8 unk_000[8];
@@ -87,11 +86,8 @@ typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
 
 typedef struct Func3EC34 { u8 pad[0x44]; u8 *value44; s32 value48; } Func3EC34;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void Fragment56_TextureFadeCallback(s32 event, void *arg1);
 void Fragment56_AnimatedTextureCallback(s32 event, void *node);
@@ -132,6 +128,5 @@ void Fragment56_UpdateModelGridTransforms(void);
 void Fragment56_UpdateModelAnimations(void);
 void Fragment56_RunSceneLoop(void);
 s32 func_8680729C(s32 arg0, void *arg1);
-#endif
 
 #endif // _FRAGMENT56_H_

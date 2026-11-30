@@ -24,8 +24,6 @@ const s16 D_81312378[12] = { 26, 147, 2, 0, 28, 149, 4, 0, 29, 150, 5, 0 };
 const s16 D_81312390[12] = { 26, 147, 1, 0, 28, 149, 4, 0, 29, 150, 5, 0 };
 
 
-
-#ifdef VERSION_US
 s32 func_81302BB0(const u8 *arg0) {
     return *(const s8 *)(arg0 + 0x4DBC) >= 0;
 }
@@ -170,7 +168,6 @@ extern void func_8160B8A8(u8 *arg0, s32 arg1, s32 arg2);
 extern u8 *func_8004D878(u8 *arg0, s32 arg1, u8 *arg2);
 
 
-
 void func_81302EE4(unk_func_81303648 *arg0, u8 *arg1, const u8 *arg2, s32 arg3, unk_D_81302EE4_party *arg4, s32 arg5) {
     unk_D_81303648_slot *slot;
     unk_D_81302EE4_party *party;
@@ -221,7 +218,6 @@ extern s32 func_81600DA8(void *, void *);
 extern void func_8160955C(s32, s32, s32);
 extern void func_8160B5BC(void *, s16 *);
 extern void func_8160B3E0(u8 *, s32, s32, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, u8 *);
-
 
 
 void func_8130302C(unk_func_81303648 *arg0, s32 arg1) {
@@ -976,7 +972,6 @@ void func_813049AC(u8 *arg0, s16 *arg1) {
 }
 
 
-
 s32 func_81304A08(u8 *arg0, unk_func_81304A08_20 *out) {
     s32 count;
     s32 i;
@@ -1004,4 +999,3 @@ s32 func_81304AD0(u8 *arg0) {
     }
     return 0;
 }
-#endif

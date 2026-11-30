@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 extern void func_80021ED8(s32);
 extern u8 D_800D2B58;
@@ -2973,6 +2972,5 @@ S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) ;
 
 s32 func_80042ADC(u8 *arg0) ;
 
-#endif
 
 #endif

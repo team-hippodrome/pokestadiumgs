@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 extern void func_87F0277C(s32);
 
@@ -198,7 +197,6 @@ void func_87E134E8(void) {
 }
 
 
-
 void func_87E13558(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     if ((*(u32 *)D_87E1EBD8 & 1) && !(*(u32 *)D_87E1EBD8 & 2)) {
         if (*(u8 **)(D_87E1EBD8 + 12) == NULL) {
@@ -239,4 +237,3 @@ s32 func_87E1369C(void) {
     }
     return result;
 }
-#endif

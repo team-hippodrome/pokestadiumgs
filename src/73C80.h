@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct RosterCopy730BC { s32 words[17]; } RosterCopy730BC;
 
@@ -48,15 +47,11 @@ typedef struct Copy73394 {
     s32 words[17];
 } Copy73394;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1);
 void func_80073208(u8 *arg0, u8 *arg1);
 void func_80073394(u8 *arg0, u8 *arg1, u8 arg2, u8 arg3);
-#endif
 
 #endif // _73C80_H_

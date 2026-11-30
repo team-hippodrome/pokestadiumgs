@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 void func_87F061D0(void) {
     func_8004C8C0(429);
@@ -61,4 +60,3 @@ void func_87F06240(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 digit) {
     GfxRect_DrawTextured(x, y, (s16) metrics.width, (s16) metrics.height, 0, 0, (s16) metrics.stepX, (s16) metrics.stepY, 0);
 }
 /* mkdraft:func_87F06240 end */
-#endif

@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern void GraphNode_RemoveChild(F2340State *, F2340Node *);
 void func_87F02340(F2340State *arg0) {
     F2340Node *node;
@@ -335,4 +334,3 @@ void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
     *(s32 *)(*(u8 **)(arg1 + 24) + 72) = 0;
     Vec3f_SetComponentsDuplicate(*(u8 **)(arg1 + 24) + 76, 0.0f, 0.0f, 0.0f);
 }
-#endif

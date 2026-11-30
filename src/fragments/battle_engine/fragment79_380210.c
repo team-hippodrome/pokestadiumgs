@@ -15,7 +15,6 @@ extern s32 D_84184148;
 extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
 extern void BattleAnim_UpdateCameraWave(u8 *, s32);
 
-#ifdef VERSION_US
 extern void func_8410DFC4(u8 *, void *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
@@ -33,9 +32,7 @@ void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
         func_8410E688(arg0, arg1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8411EF20(u8 *);
 extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
 extern void func_8411EF08(u8 *arg0);
@@ -49,9 +46,7 @@ void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1) {
  func_8410C934(arg0,arg1,*(s16 *)(D_841911E8+0x98));
  *(s32 *)(D_841911E8+D_841911EC*8+8)=D_84184148;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
 extern void func_8411EF08(u8 *arg0);
 extern void func_8411EF20(u8 *arg0);
@@ -69,9 +64,7 @@ void BattleAnim_ModelDispatch_141(u8 *arg0, s32 arg1) {
     func_8410C934(arg0, arg1, *(s16 *)(D_841911E8 + 0x98));
     *(s32 *)(D_841911E8 + (D_841911EC * 8) + 8) = D_84184148;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80088E50[];
 extern f32 D_80087E50[];
 extern u8 *D_841911E4;
@@ -95,9 +88,7 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
         *(f32 *)(arg0 + 180) += offset * D_80087E50[(u16)(angle + 16384) >> 4];
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
 extern s32 D_8419120C;
@@ -133,9 +124,7 @@ void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
     func_800371B4(*(u8 **)D_841911E8 + 180, *(u8 **)D_841911E8 + 168,
         *(f32 *)(D_841911E8 + 116), *(s16 *)(D_841911E8 + 144), *(s16 *)(D_841911E8 + 146));
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleAnim_UpdateCameraWave(u8 *, s32);
 extern void func_8410DFC4(u8 *, void *);
 extern s32 func_8411DC80(u16, s32 *, s32);
@@ -154,17 +143,13 @@ void BattleAnim_ModelDispatch_009(u8 *arg0, s32 arg1) {
     }
     BattleAnim_UpdateCameraWave(arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84108940(u8 *, s32);
 void BattleAnim_ModelDispatch_176(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84108940(arg0 + 0xB4, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8411EFE4(s32);
 void BattleAnim_ModelDispatch_022(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
@@ -173,16 +158,12 @@ void BattleAnim_ModelDispatch_022(u8 *arg0, s32 arg1) {
     func_8410C934(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
     (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32) D_84184148;
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_ModelDispatch_023(u8 *arg0, u8 *arg1) {
     *(f32 *)(arg0 + 0x2C) = 45.0f;
     BattleAnim_UpdateCameraHeightTarget(arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_ModelDispatch_015(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);
@@ -191,4 +172,3 @@ void BattleAnim_ModelDispatch_015(u8 *arg0, s32 arg1) {
     func_8411EF08((u8 *) arg1);
     (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32) D_84184148;
 }
-#endif

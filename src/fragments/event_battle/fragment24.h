@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct F82B00098_Entry {
     /* 0x0000 */ u8 unk_00; /* func_8005D8CC(port) */
@@ -121,11 +120,8 @@ typedef struct F24Menu {
     /* 0xB68 */ void *items[20];
 } F24Menu;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_82B00020(u8 *arg0);
 void func_82B00098(void);
 void func_82B004FC(s32 arg0);
@@ -181,9 +177,7 @@ void func_82B07454(void);
 void func_82B0760C(void);
 void func_82B07960(void);
 void func_82B07A5C(void);
-#endif
 void func_82B07AB4(void);
-#ifdef VERSION_US
 s32 func_82B07ABC(void);
 void func_82B07BEC(void);
 void func_82B07C88(void);
@@ -192,6 +186,5 @@ s32 func_82B084CC(void);
 s32 func_82B084FC(void);
 s32 func_82B08508(void);
 s32 func_82B08514(void);
-#endif
 
 #endif // _FRAGMENT24_H_

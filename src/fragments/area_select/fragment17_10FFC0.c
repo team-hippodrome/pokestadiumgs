@@ -2,7 +2,6 @@
 #include "fragment17.h"
 
 
-#ifdef VERSION_US
 s32 func_82200600(u8 *arg0, u16 arg1) {
     typedef struct { u8 a, b, c; } Color;
     u8 *src = NULL;
@@ -123,7 +122,6 @@ void func_82200C3C(u8* arg0) {
 }
 
 /* mkdraft:func_82200C60 begin */
-
 
 
 s32 func_82200C60(void) {
@@ -271,7 +269,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 /* Image header returned by func_8004C990 for the 0x95 archive entry. */
 
 
-
 void func_822011AC(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     Func822011ACSprite *sprite;
     s32 width;
@@ -413,8 +410,6 @@ void func_822017B0(u8* arg0) {
 }
 
 /* mkdraft:func_82201834 begin */
-
-
 
 
 s32 func_82201834(s16 *arg0) {
@@ -695,7 +690,6 @@ extern s32 func_8004D1FC(u8 *);
 //@src/fragments/30/fragment30_16D4F0.c
 
 
-
 void func_82201FBC(s32 x0, s32 y0, s32 x1, s32 y1) {
     // func_8000731C returns the screen dimensions; only the width at +4 and height at +6
     // are read here, as s16.
@@ -898,11 +892,6 @@ extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
 extern s32 func_82200E04(Func82201460Record *, s32, s32, u8, s32);
 
 
-
-
-
-
-
 s32 func_82202718(s32 arg0, u8 *arg1)
 {
   typedef struct
@@ -1088,7 +1077,6 @@ s32 func_82202B80(s32 arg0, u8 *arg1) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
 
 
 s32 func_82202BE4(s32 arg0, F82201C70_Input *arg1) {
@@ -1293,7 +1281,6 @@ s32 func_822031D0(s32 arg0, u8 *arg1) {
 /* mkdraft:func_82203210 begin */
 
 
-
 s32 func_82203210(s32 arg0, u8 *arg1) {
     s32 index = *(s32 *)(arg1 + 0x20);
     u8 *p = (u8 *)&D_8220E378 + index * 0x3C;
@@ -1359,7 +1346,6 @@ extern s32 func_82203210(s32, u8 *);
 extern s32 func_8220336C(s32, s32);
 
 
-
 void func_822033BC(void *arg0)
 {
   u8 *state; // FAKE: unused pad local, reserves a stack word; diff score 28 without it.
@@ -1398,7 +1384,6 @@ void func_822033BC(void *arg0)
 /* mkdraft:func_822037E4 begin */
 extern void Font_EnableTwoCycleTexturing();
 extern void func_8004972C();
-
 
 
 void func_822037E4(void) {
@@ -1678,4 +1663,3 @@ void func_8220402C(void) {
         var_s0 = temp_v0;
     } while (temp_v0 != 5);
 }
-#endif

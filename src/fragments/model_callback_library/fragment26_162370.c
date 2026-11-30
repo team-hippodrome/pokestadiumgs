@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 Gfx *DisplayList_BuildSelectedTextureSegment(Gfx *gfx, u32 *textures, s32 index) {
     gDPLoadTextureBlock(gfx++, textures[index + 1], G_IM_FMT_RGBA, G_IM_SIZ_16b, 32, 32, 0,
         G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_CLAMP,
@@ -31,4 +30,3 @@ void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState81003B78h2 *st
         DisplayList_BuildSelectedTextureSegment(state->gfx, textures, index);
     }
 }
-#endif

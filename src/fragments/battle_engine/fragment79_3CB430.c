@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern Strip400State_79 *D_84187498;
 void Strip400_Initialize(f32 x, f32 y, f32 z, f32 scale, u8 r, u8 g, u8 b, u8 er, u8 eg, u8 eb) {
     Strip400State_79 *state;
@@ -920,4 +919,3 @@ Gfx *Radial20_Draw(Gfx *display_list) {
 
     return display_list;
 }
-#endif

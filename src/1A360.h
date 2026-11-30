@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Copy32_1A360 {
     s32 unk0;
@@ -77,11 +76,8 @@ typedef struct ListNode1A360 {
     u8 *data;
 } ListNode1A360;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1);
 void func_80019CC0(void *arg0);
 void func_80019D80(u8 *arg0);
@@ -111,6 +107,5 @@ void * func_8001B0B0(void *arg0, void *arg1);
 void * func_8001B1A8(void *arg0, void *arg1);
 void * AudioVoice_AcquireForRequest(u8 *request);
 void AudioVoicePool_Init(void);
-#endif
 
 #endif // _1A360_H_

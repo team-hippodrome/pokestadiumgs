@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct S1_unk_D_800A7440 {
 	/* 0x00 */ s16 x1;
@@ -23,11 +22,8 @@ typedef struct S1_unk_D_80068BB0 {
 
 typedef struct { u16 fmt; u16 size; u16 width; u16 height; u8 *img_p; void *depth_p; } GfxImage;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 S1_unk_D_800A7440* GfxRect_SetBounds(S1_unk_D_800A7440* arg0, s16 x1, s16 y1, s16 x2, s16 y2);
 s32 GfxRect_ClipToScissor(S1_unk_D_800A7440 *arg0);
 void Gfx_SetScissorRect(Gfx **displayList, s16 x, s16 y, s16 width, s16 height);
@@ -38,6 +34,5 @@ void GfxImage_ResetCurrent(void);
 s32 func_8000731C(void);
 void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);
 void GfxImage_FillCurrent(void *arg0, u16 arg1);
-#endif
 
 #endif // _7A50_H_

@@ -3,7 +3,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_87F01DA0 begin */
 extern u8 *D_87F11980;
 
@@ -97,7 +96,6 @@ extern void MainPool_FinalizeAllocation(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void func_87F0AB08(s32, s32, void (*)(s32, u8 *), s32);
 extern void func_87F0AA80(s32, s32, void *);
-
 
 
 void func_87F01F34(s32 arg0) {
@@ -203,4 +201,3 @@ s32 func_87F02104(void) {
 extern u8 *D_87F11980; extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(D_87F11980[0x28]); func_800503A4(*(void **)(D_87F11980 + 4)); }
 
 extern u8 *D_87F11980; void func_87F02328(void) { D_87F11980[0x28] = 0; }
-#endif

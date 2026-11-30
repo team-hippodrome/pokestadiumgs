@@ -2,8 +2,6 @@
 #include "69F70.h"
 
 
-#ifdef VERSION_US
-
 extern SceneConfig69900 D_8009DF40;
 extern SceneContext69900 *BattleScene_ResetParticipantModelFlags(s32);
 extern s32 func_8006A3B8(u16);
@@ -345,4 +343,3 @@ void func_80069900(void) {
         Game_SetState(3);
     }
 }
-#endif

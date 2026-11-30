@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 extern void func_800504BC(s16 *);
 
 s32 func_8AF1B960(s32 arg0, u8 *arg1) {
@@ -116,7 +115,6 @@ extern void func_8AC05ED4(s32, s32, s32);
 extern void func_8AC05E40(s32, s32, s32*);
 
 
-
 void func_8AF1BB9C(void) {
     void *node;
 
@@ -182,8 +180,6 @@ extern void func_8AC06220(u8 *, u16);
 extern void func_8AC063AC(void *, u16);
 extern void func_8AC06D70(void *arg0, s32 arg1, s32 arg2, u16 arg3);
 extern void func_8AF00130(s32 code);
-
-
 
 
 s16 func_8AF1BF38(void) {
@@ -270,4 +266,3 @@ void func_8AF1C31C(void) {
         func_8AC05F00(D_8AF372F0);
     }
 }
-#endif

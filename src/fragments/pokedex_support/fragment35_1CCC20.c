@@ -2,8 +2,6 @@
 #include "fragment35.h"
 
 
-#ifdef VERSION_US
-
 extern u8 *D_88601890;
 void func_88600020(u8 *arg0) {
     *(s32 *)(D_88601890 + 8) = *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0x48);
@@ -112,4 +110,3 @@ void func_88600170(s32 x, s32 y, s8 type) {
     }
     func_8004D19C(x, y, func_8004C990(332, texture_index), 0, 0);
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Copy831005F0 { s32 words[17]; } Copy831005F0;
 
@@ -47,11 +46,8 @@ typedef struct {
     u8 bytes[9];
 } Fragment6SelectionConfiguration;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_83100020(void);
 void func_831000FC(void *arg0);
 void func_831001A8(u8 *arg0);
@@ -84,6 +80,5 @@ void func_83101D74(void *arg0);
 void func_83101EB0(void);
 void func_831021E8(s32 arg0, s32 arg1);
 s32 fragment6_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT6_H_

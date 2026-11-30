@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern s32 func_80063754();
 extern s16 func_88A00248(void *, s32 *, u8 **, void *, s32, s8);
 extern void _bcopy(void *, void *, s32);
@@ -90,7 +89,6 @@ extern u8 D_88234630[];
 // 0x76-byte Lab PC storage entry
 
 
-
 void func_88201420(s32 arg0, s32 arg1) {
     u8 *state;
     s32 value;
@@ -141,7 +139,6 @@ extern void *func_8820137C(void *);
 extern u8 D_88234630[];
 
 
-
 void func_88201628(u8 *arg0, u8 *arg1)
 {
     struct
@@ -185,7 +182,6 @@ extern s32 func_88204050(void);
 extern void func_88203BE4(void *, void *, s8);
 extern void *func_8820137C(void *arg0);
 extern u8 D_88234630[];
-
 
 
 void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2) {
@@ -310,7 +306,6 @@ void func_88201A74(u8 *a, u8 *b) {
 }
 
 /* mkdraft:func_88201B74 begin */
-
 
 
 void func_88201B74(void *arg0, void *arg1) {
@@ -441,4 +436,3 @@ s32 func_88201F7C(void *arg0) {
     }
     return result;
 }
-#endif

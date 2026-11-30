@@ -2,10 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
-
-
-
 extern unk_D_841833E0 D_841833E0[];
 extern unk_D_84190218 D_84190218;
 extern void *D_80094908;
@@ -124,7 +120,6 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
 extern unk_D_80128C5C D_80128C5C;
 
 
-
 s32 func_8410A2C8(s32 arg0) {
     u8 alpha;
     s32 r;
@@ -184,4 +179,3 @@ void func_8410A524(s32 arg0, s32 arg1, s32 (*arg2)(s32, s32)) {
 void func_8410A5BC(s32 arg0, s32 arg1, s32 arg2) {
     D_84190210 = process_geo_layout(arg1, D_84183610);
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_8AF2A480[] = "ogMedalCheck() : Congratulation !!!  clear  Class (%d) !! \n";
 const char D_8AF2A4BC[] = "ogMedalCheckReigai() MORAISOKONE !!! \n";
@@ -193,8 +192,6 @@ void func_8AF24A7C(void) {
 }
 
 
-
-
 void func_8AF24AE0(void) {
     // FAKE: occupies 0x1C(sp) so that v is placed at 0x18(sp).
     s32 pad;
@@ -318,16 +315,6 @@ extern void func_8004E308(void *,void (*)(void),void *);
 extern void func_8AF013D8(void), func_8AC03AFC(void), func_8AC03C28(void), func_8AC00270(void);
 
 extern s32 Fragment43_TryGrantCompletionReward(s16);
-
-
-
-
-
-
-
-
-
-
 
 
 extern void *D_8AF3A664;
@@ -500,8 +487,6 @@ extern void *D_8AF263C0;
 extern u8 *D_8AF2BDD8;
 extern void func_8AF00130(s32);
 extern s32 func_8AC004E0(s16);
-
-
 
 
 s16 func_8AF25A84(s16 arg0) {
@@ -789,4 +774,3 @@ void func_8AF26324(void) {
 
 void func_8AF263AC(void) {
 }
-#endif

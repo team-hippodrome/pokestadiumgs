@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "23D10.h"
 
-#ifdef VERSION_US
 
 extern s32 func_800265B0(u32 arg0, s32 arg1);
 
@@ -30,4 +29,3 @@ void func_80023110(s32 arg0, s32 arg1) {
     }
 }
 
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct PokeIconSlot44300 {
     /* 0x00 */ s16 unk_00;
@@ -60,11 +59,8 @@ typedef struct unk_func_80044144_arg0 {
     unk_func_80044144* unk_0C;
 } unk_func_80044144_arg0;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_80043714(void *arg0, s32 arg1, s32 arg2);
 PokeIconList44300 * func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -78,6 +74,5 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1);
 s32 func_80043E70(u8 *arg0, s32 arg1);
 s32 func_80044144(unk_func_80044144_arg0* arg0);
 s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-#endif
 
 #endif // _44300_H_

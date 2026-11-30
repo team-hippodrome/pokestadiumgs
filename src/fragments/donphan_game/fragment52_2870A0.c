@@ -2,7 +2,6 @@
 #include "fragment52.h"
 
 
-#ifdef VERSION_US
 extern BE0State *D_86416C00;
 void func_86408BE0(void) {
     D_86416C00->a = 0;
@@ -31,4 +30,3 @@ void func_86408CA0(s32 arg0, s32 arg1) {
     D_86416C00->c = 0;
     D_86416C00->d = arg1;
 }
-#endif

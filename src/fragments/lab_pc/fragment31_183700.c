@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Util_Free(s32);
 extern void func_8821CE40(s32);
 extern void func_8822EA80();
@@ -65,7 +64,6 @@ extern s32 D_80087200;
 extern s32 D_88000E4C;
 extern s32 D_880068B4;
 extern s32 D_880068B8;
-
 
 
 void func_882105B0(void)
@@ -310,7 +308,6 @@ s32 func_88210ECC(void *arg0) {
 extern s32 D_88A01C30;
 
 
-
 s32 func_88210FAC(void) {
     s32 *list;
     s32 count;
@@ -333,7 +330,6 @@ s32 func_88210FAC(void) {
 }
 
 extern s32 D_88A01C30;
-
 
 
 s32 func_88211018(void) {
@@ -414,7 +410,6 @@ extern s8 **D_8823466C[];
 s32 Util_Malloc(s32);
 extern void func_800226C0(s32);
 extern void func_88232820(s32);
-
 
 
 void func_88211168(s32 arg0, s8 *arg1) {
@@ -809,7 +804,6 @@ extern s32 D_882346F0;
 extern s32 D_88A01C30;
 
 
-
 void func_882125C0(u8 arg0, u8 arg1)
 {
   s16 x;
@@ -1095,4 +1089,3 @@ void func_88212EA0(void)
     func_88207D80(*((u8 *) (((u8 *) ((u32) D_88234720)) + 0)), *((s32 *) (((u8 *) ((u32) D_88234720)) + 4)), *((s16 *) (((u8 *) ((u32) D_88234720)) + 8)), ((u8 *) ((u32) D_88234720)) + 0xC, ((u8 *) ((u32) D_88234720)) + 0x38, func_880032C4() == 0);
   }
 }
-#endif

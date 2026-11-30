@@ -2,7 +2,6 @@
 #include "AC80.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:profiler_log_worker_time begin */
 void profiler_log_worker_time(s32 arg0) {
     typedef struct {
@@ -309,4 +308,3 @@ u32 func_8000B2A4(s32 arg0) {
     }
     return ret;
 }
-#endif

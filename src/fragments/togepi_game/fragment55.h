@@ -82,7 +82,6 @@ typedef struct State86703DF4 {
     u8 padA8[4];
 } State86703DF4;
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 unk00[0x24];
@@ -121,11 +120,8 @@ typedef union S1_arg1_func_80010CA8 { struct { s16 unk_00; s8 unk_02; s8 unk_03;
 
 typedef struct { u8 pad00[0x30]; f32 sx; f32 sy; f32 sz; u8 tail[0x12C]; } Model86726A48;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_86700020(s32 arg0, s32 arg1);
 void func_867000C8(s32 arg0, s32 arg1);
 void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1);
@@ -146,18 +142,14 @@ void func_867068DC(void);
 void D_867068E4(void);
 void func_86706A30(void);
 void func_86707E2C(void);
-#endif
 void func_867086E4(void);
-#ifdef VERSION_US
 void func_867086EC(void);
 void func_86708720(void);
 void func_86708944(void);
 void Stage55_UpdateTransition(void);
 void func_86709040(void);
 s32 func_867090A8(void);
-#endif
 void func_86709128(void);
-#ifdef VERSION_US
 void func_86709130(void);
 void func_8670972C(void);
 void func_867097D8(void);
@@ -167,6 +159,5 @@ void func_8670A07C(void);
 void func_8670A404(void);
 void Stage55_RunStage(void);
 s32 func_8670A96C(s32 arg0, u8 *arg1);
-#endif
 
 #endif // _FRAGMENT55_H_

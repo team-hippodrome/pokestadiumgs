@@ -2,7 +2,6 @@
 #include "fragment75.h"
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern s32 func_8004CA10(u8 *);
@@ -43,14 +42,11 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     gDPSetTileSize(D_800D0510++, 1, D_8FA0208E, D_8FA02090, D_8FA0208E + width - 1, D_8FA02090 + height - 1);
     gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + w) << 2, (y + h) << 2, 0, 0, 0, 0x200, 0x400);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FA00380 begin */
 u8 func_8005453C(s32);
 u8 func_80054794();
 s32 func_800547F4(u8);
-
 
 
 void func_8FA00380(void) {
@@ -94,9 +90,7 @@ void func_8FA00380(void) {
     func_800547F4(D_8FA01990);
 }
 /* mkdraft:func_8FA00380 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_8FA004CC(s32 arg0, void *arg1) {
@@ -111,9 +105,7 @@ s32 func_8FA004CC(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8FA00534(s32 arg0, void *arg1) {
     s16 pad;
     s32 sp28;
@@ -126,9 +118,7 @@ s32 func_8FA00534(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_800371B4(f32 *, s32 *, f32, s16, s32);
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -144,9 +134,7 @@ void func_8FA005A0(f32 arg0, void *arg1) {
 }
 
 void func_8FA00694_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern s32 main_pool_alloc(s32, s32);
 extern u8* func_8004D878(u8*, s32, u8*);
 extern s32 D_8FA01950[], D_8FA01958[];
@@ -157,12 +145,10 @@ void func_8FA0069C(void) {
     /* Keep this loop and its initialization on one physical line: IDO's
      * source-line scheduling otherwise delays the end-table address load. */
     asset = D_8FA01950; offset = 0; do { func_8004D878(offset + D_8FA020A0, *asset, 0); asset++; offset += 0xC80; } while (asset != D_8FA01958); }
-#endif
 
 void func_8FA0071C(void) {
 }
 
-#ifdef VERSION_US
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
@@ -254,12 +240,10 @@ void func_8FA00724(void) {
     func_800476FC(D_8FA02058, 2);
 }
 
-#endif
 
 void func_8FA00AC0(void) {
 }
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);
@@ -317,9 +301,7 @@ const char D_8FA01C9C[] = "KIRAKIRA_KARTEN_TAPE_WK_TYPE\t%d\n";
 const char D_8FA01CC0[] = "TAPE_WK_TYPE\t%d * %d = %d\n";
 const char D_8FA01CDC[] = "--- Ogawa No Yu   GameProc() start ---\n";
 
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void func_800088DC(void);
@@ -330,8 +312,6 @@ extern void func_8003F2C4(s32, s32, s32);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern s32 ModelAnim_IsFinished(void *);
 extern void func_8FA00020(s16, s16, s16, s16);
-
-
 
 
 void func_8FA00E2C(void) {
@@ -364,14 +344,11 @@ void func_8FA00E2C(void) {
     func_80008648();
     D_8FA02024 += 1;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FA00F4C begin */
 extern u8 *D_80087200;
 extern V3s D_8FA02048;
 extern void func_8FA005A0(f32, void *);
-
 
 
 void func_8FA00F4C(void)
@@ -424,9 +401,7 @@ void func_8FA00F4C(void)
   func_8FA005A0(D_8FA02044[0], &D_8FA02048);
 }
 /* mkdraft:func_8FA00F4C end */
-#endif
 
-#ifdef VERSION_US
 u8 func_800542B0(s32);
 extern void func_800542E4(s16, s32);
 void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
@@ -442,9 +417,7 @@ void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2) {
     }
     func_800542E4(arg1, var_a1);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FA01110 begin */
 extern u8 func_800542B0(s32);
 extern s32 func_800545B4(s32, u8);
@@ -485,9 +458,7 @@ void func_8FA01110(s16 arg0) {
     }
 }
 /* mkdraft:func_8FA01110 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FA0125C begin */
 extern u8 func_8005431C(void);
 extern s32 func_8005437C(u8 arg0);
@@ -629,9 +600,7 @@ s32 func_8FA0125C(void) {
     return pressed;
 }
 /* mkdraft:func_8FA0125C end */
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 
@@ -668,9 +637,7 @@ s32 func_8FA01718(s32 arg0) {
 // Empty function at 0x8FA017B0, inside the asm file of func_8FA01718.
 void func_8FA017B0(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void func_800086A4(s32);
@@ -706,9 +673,7 @@ void func_8FA017B8(void) {
         state = func_8FA01718(state);
     } while (state != 3);
 }
-#endif
 
-#ifdef VERSION_US
 s32 fragment75_main(s32 arg0, s32 arg1) {
     s32 configuration;
     main_pool_push_state(0x4D444C56);
@@ -731,4 +696,3 @@ s32 fragment75_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4D444C56);
     return 0;
 }
-#endif

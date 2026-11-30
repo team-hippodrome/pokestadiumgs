@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     s16 x;
@@ -57,11 +56,8 @@ typedef struct {
     /* 0x02 */ u8 entries[50][0x14];
 } DeckList_88B052B0;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_88B00020(s16 arg0);
 void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2);
 void func_88B00690(s16 *arg0);
@@ -89,6 +85,5 @@ void func_88B04FB0(u16 arg0);
 void func_88B052B0(u16 arg0);
 void func_88B05494(u16 arg0);
 void func_88B05650(s16 *arg0);
-#endif
 
 #endif // _FRAGMENT40_H_

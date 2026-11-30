@@ -3,47 +3,37 @@
 #include "fragment85.h"
 
 
-#ifdef VERSION_US
 s32 func_8FD00020(f32 arg0) {
     s32 temp_v1;
 
     temp_v1 = (s32) arg0 & 0x1F;
     return ((temp_v1 << 0xA) + (s32) (((arg0 - (f32) temp_v1) + 0.000488f) * 1024.0f)) & 0xFFFF;
 }
-#endif
 
 void func_8FD0006C(void) {
 }
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 void func_8FD00074(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     gDPPipeSync(D_800D0510++);
     gDPSetPrimColor(D_800D0510++, 0, 0, arg0, arg1, arg2, arg3);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8FD00074(u8, u8, u8, u8);
 void func_8FD000E4(u8 *arg0, u8 arg1) {
     func_8FD00074(arg0[0], arg0[1], arg0[2], arg1);
 }
 void func_8FD000E4_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 value = func_8004C990((s32)arg2, (s32)arg3);
     func_8004D19C((s32)arg0, (s32)arg1, value, 0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800459AC(s32, s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-
 
 
 void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9) {
@@ -116,9 +106,7 @@ void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern u8 *func_8004CA60(u8 *);
@@ -136,12 +124,9 @@ void func_8FD00514(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {
     sp3C = func_8004CA38((u8 *)arg4);
     func_8FD00170(arg0, arg1, arg2, arg3, sp44, sp40, sp34, sp3C, func_8004CA4C((u8 *)arg4), sp24);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FD005B4 begin */
 u8 *func_8004E0F0(u8 *, s32, s32);
-
 
 
 void func_8FD005B4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
@@ -167,21 +152,16 @@ void func_8FD005B4(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     }
 }
 /* mkdraft:func_8FD005B4 end */
-#endif
 
-#ifdef VERSION_US
 s32 func_8004C990(s32, s32);
 extern void func_8004D1FC(s32);
 
 void func_8FD00654(void) {
     func_8004D1FC(func_8004C990(0x21, 3));
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FD00680 begin */
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-
 
 
 void func_8FD00680(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
@@ -201,17 +181,13 @@ void func_8FD00680(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     GfxRect_DrawTextured((s16)(arg0 + 2), (s16)(arg1 - 2), (s16)(arg2 - 7), 4, 0x80, 0, 0, 0x400, 0);
 }
 /* mkdraft:func_8FD00680 end */
-#endif
 
-#ifdef VERSION_US
 s32 func_8004C990(s32, s32);
 
 void func_8FD008BC(void) {
     func_8004D1FC(func_8004C990(0x1F, 0));
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 temp_v0;
@@ -224,9 +200,7 @@ void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
         func_80044270((s16)(arg0 + 2), (s16)(arg1 + 2), (s16)temp_v0, (s16)(temp_a3 - 6), 0, 0, (0x10000 / temp_v0) & 0xFFFF, 0, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_8FD00680(s16, s16, u16, u16);
 void func_8FD009B4(void) {
@@ -237,9 +211,7 @@ void func_8FD009B4(void) {
     func_8FD00654();
     func_8FD00680(D_8FD020B0, D_8FD020B4, D_8FD020B8, D_8FD020BC);
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -275,9 +247,7 @@ void func_8FD00A5C(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_8FD005B4(s16, s16, u16, u16);
 void func_8FD00B28(void) {
@@ -286,9 +256,7 @@ void func_8FD00B28(void) {
         func_8FD005B4(D_8FD020D6, D_8FD020D8, D_8FD020DC, D_8FD020E0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // While the byte at D_8FD02188 + 1 equals 2, steps the frame counter D_8FD020E8
 // through an 11-frame cycle that passes 0, 1, 2, 1 as func_8FD00124's last argument.
 void func_8FD00BA4(void) {
@@ -311,9 +279,7 @@ void func_8FD00BA4(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FD00CD0 begin */
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -338,8 +304,6 @@ extern void func_8004989C(s32 arg0);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void *func_8004C874(s32, s32);
-
-
 
 
 void func_8FD00CD0(void) {
@@ -403,9 +367,7 @@ void func_8FD00CD0(void) {
     func_800499EC();
 }
 /* mkdraft:func_8FD00CD0 end */
-#endif
 
-#ifdef VERSION_US
 extern void GfxImage_FillCurrent(s32 *, s32);
 extern void func_80008648();
 extern void BgStage_DrawFrame();
@@ -425,17 +387,12 @@ void func_8FD01120(void) {
     func_8FD00CD0();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FD01180 begin */
 extern void func_80049C70(u8 *, u8 *, u8 *);
 extern void func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
 extern void func_8004C8A0(u8 *, s32, s32, s16);
-
-
-
 
 
 void func_8FD01180(void) {
@@ -475,15 +432,12 @@ void func_8FD01180(void) {
     }
 }
 /* mkdraft:func_8FD01180 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FD01310 begin */
 extern void func_80049C70(u8 *, u8 *, u8 *);
 extern void func_8004C4B0(s32);
 extern s32 func_8004C504(s32 value);
 extern void func_8004C8A0(u8 *, s32, s32, s16);
-
 
 
 void func_8FD01310(void) {
@@ -523,9 +477,7 @@ void func_8FD01310(void) {
     }
 }
 /* mkdraft:func_8FD01310 end */
-#endif
 
-#ifdef VERSION_US
 
 void func_8FD014A0(void) {
     if ((*(u8 *)((u8 *)(&D_8FD02188) + (0))) == 2) {
@@ -533,9 +485,7 @@ void func_8FD014A0(void) {
         (*(s16 *)((u8 *)(&D_8FD02188) + (2))) = (s16) ((*(s16 *)((u8 *)(&D_8FD02188) + (2))) & 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8FD014D8(void) {
     if ((*(u8 *)((u8 *)(&D_8FD02188) + (0))) == 2) {
@@ -543,9 +493,7 @@ void func_8FD014D8(void) {
         (*(s16 *)((u8 *)(&D_8FD02188) + (2))) = (s16) ((*(s16 *)((u8 *)(&D_8FD02188) + (2))) & 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8FD01510(void) {
     switch (*(&D_8FD02188 + 0)) {
     case 0:
@@ -559,9 +507,7 @@ void func_8FD01510(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C4B0(s32);
 extern void func_8004C8A0(u8 *, s32, s32, s16);
 extern void func_80049C70(u8 *, u8 *, u8 *);
@@ -606,9 +552,7 @@ void func_8FD01554(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8FD01180();
 extern void func_8FD01310();
 extern void func_8FD01510();
@@ -631,9 +575,7 @@ void func_8FD016E4(void) {
         func_8FD01510();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8FD01794 begin */
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_8004C504(s32);
@@ -687,9 +629,7 @@ void func_8FD01794(void) {
     }
 }
 /* mkdraft:func_8FD01794 end */
-#endif
 
-#ifdef VERSION_US
 void func_8FD01964(void) {
     func_80064D28();
     if (D_8FD020E4 != 0) {
@@ -702,9 +642,7 @@ void func_8FD01964(void) {
     D_8FD02182 = 0;
     D_8FD02184 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8FD016E4();
 extern void func_8FD01794();
 extern void func_8FD01964();
@@ -716,9 +654,7 @@ void func_8FD019DC(void) {
         func_8FD01120();
     } while (D_8FD02188 != 5);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 
 void func_8FD01A38(void) {
@@ -728,9 +664,7 @@ void func_8FD01A38(void) {
     func_8004C8C0(0x164);
     func_8004C8C0(0x7A);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C4B0(s32);
 
 void func_8FD01A78(void) {
@@ -740,9 +674,7 @@ void func_8FD01A78(void) {
     func_8004C4B0(8);
     func_8004C4B0(0xC);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_8004C874(s32, s32);
 
 void *func_8FD01AB8(u8 arg0) {
@@ -766,9 +698,7 @@ void *func_8FD01AB8(u8 arg0) {
     }
     //!bug Indices outside 0..7 leave the result unspecified.
 }
-#endif
 
-#ifdef VERSION_US
 // Initializes message slots 25-30 and 42-44 using measured lookup-table entries.
 // The final type lookup uses the completed scan index, 18, as in the retail code.
 extern void *func_8004C874(s32, s32);
@@ -852,9 +782,7 @@ void func_8FD01B90(void) {
     value = func_80063270(value);
     func_8004C54C(44, value);
 }
-#endif
 
-#ifdef VERSION_US
 // Centers the rendered widths (func_80049148) of texts (74, 7) and (74, 8) from
 // func_8004C874, plus 110, on x = 160. The left x goes to D_8FD02188 + 0xC and
 // the second x (left x + width of (74, 7) + 80) to D_8FD02188 + 0xE.
@@ -869,9 +797,7 @@ void func_8FD01DA8(u8 *arg0) {
     M2C_FIELD(&D_8FD02188, s16 *, 0xE) =
         M2C_FIELD(&D_8FD02188, u16 *, 0xC) + func_80049148(2, -1, func_8004C874(74, 7)) + 80;
 }
-#endif
 
-#ifdef VERSION_US
 extern void _bzero(u8 *, s32);
 extern void func_8FD01B90();
 void func_8FD01E58(s32 arg0) {
@@ -884,9 +810,7 @@ void func_8FD01E58(s32 arg0) {
     (*(s16 *)((u8 *)(&D_8FD02188) + (0xA))) = 3;
     func_8FD01DA8(&D_8FD02188);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
@@ -913,4 +837,3 @@ s32 fragment85_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x52434544);
     return 0;
 }
-#endif

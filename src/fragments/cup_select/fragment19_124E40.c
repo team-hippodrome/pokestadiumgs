@@ -2,7 +2,6 @@
 #include "fragment19.h"
 
 
-#ifdef VERSION_US
 typedef struct { s16 x; s16 y; } Vec2s; void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2) { arg0->x = arg1->x + arg2->x; arg0->y = arg1->y + arg2->y; }
 
 s32 func_82303D84(u32 arg0) {
@@ -91,7 +90,6 @@ void func_82303E14(u8 *arg0) {
 /* mkdraft:func_82304260 begin */
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern Vec2s D_82306AF4;
-
 
 
 s32 func_82304260(s32 arg0, u8 *arg1) {
@@ -223,7 +221,6 @@ extern u8 *func_8004CA60();
 #define gDPEnv2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
 
-
 void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s32 alpha) {
     s32 width;
     Vtx *vertices;
@@ -278,7 +275,6 @@ extern s32 func_82303D84(u32);
 extern void *func_8004C990(s32, s32);
 extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
 extern void func_8003CD84(void);
-
 
 
 s32 func_823049A8(s32 arg0, s32 arg1) {
@@ -541,7 +537,6 @@ void func_823053A8(void) {
 extern void func_800226C0(s32);
 
 
-
 void func_823055DC(u8 *arg0) {
     s32 var_s1;
     s32 var_s2;
@@ -737,4 +732,3 @@ s32 func_82305A4C(void) {
     if (D_82306AFA == 0) result = 1;
     return result;
 }
-#endif

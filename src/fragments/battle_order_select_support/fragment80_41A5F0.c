@@ -2,7 +2,6 @@
 #include "fragment80.h"
 
 
-#ifdef VERSION_US
 /* Original debug text preceding this translation unit's jump table. */
 const char D_84203790[] = "SetPower...";
 const char D_8420379C[] = "end\n";
@@ -191,4 +190,3 @@ void MoveAccuracy_AdjustLevelDifference_fragment80(u8 *arg0) {
 }
 
 void func_84201794(u8 *arg0) { if (arg0[1] == 0x26) { MoveAccuracy_AdjustLevelDifference_fragment80(arg0); } }
-#endif

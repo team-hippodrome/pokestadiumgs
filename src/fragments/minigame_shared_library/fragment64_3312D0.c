@@ -2,10 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
-
-
-
 void func_87F0E660(unk_func_87F0E660 *arg0) {
     s32 i;
     s32 j;
@@ -156,7 +152,6 @@ void func_87F0E9D8(void *arg0, void *arg1, s32 arg2) {
 
 extern u32 func_8003570C(void);
 extern u8 D_800CE060[];
-
 
 
 void func_87F0EA40(Elem *arg0, u8 arg1)
@@ -339,8 +334,6 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 
 
-
-
 void func_87F0EFA0(unk_func_87F0EFA0 *arg0, u8 arg1, s32 arg2) {
     s32 i;
     u8 *port;
@@ -484,4 +477,3 @@ void StageLoader_UpdateSegments(void) {
 u32 func_87F0F468(void) {
     return D_87F15BB8;
 }
-#endif

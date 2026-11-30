@@ -2,7 +2,6 @@
 #include "fragment52.h"
 
 
-#ifdef VERSION_US
 extern void func_87F05FB0(s32, s32, s32, s32, s32);
 extern s32 D_80094908;
 void func_86408D00(s32 arg0, s32 arg1) {
@@ -13,8 +12,6 @@ void func_86408D00(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_86408D4C begin */
 extern u8 *D_87F119DC;
-
-
 
 
 void func_86408D4C(void)
@@ -74,8 +71,6 @@ extern void *func_8004C990(s32, s32);
 extern void *func_8004CA60(void *);
 extern void func_8003CD84(void);
 extern u8 D_864095D0[];
-
-
 
 
 void func_86408F84(s32 arg0, s32 arg1) {
@@ -212,4 +207,3 @@ void func_864094BC(u8 *arg0, s32 arg1, s32 arg2) {
         *(s32 *)(entry + 0x1C) = 0;
     }
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment51.h"
 
 
-#ifdef VERSION_US
 void func_86305BC0(u8 *arg0, u8 *arg1, u8 *arg2, f32 scale) {
     struct V {
         f32 x;
@@ -97,7 +96,6 @@ typedef struct {
 
 extern Unk_86307254 D_86307254[];
 extern s32 func_86304CA8(void *, void *, void *, void *, void *, void *, void *);
-
 
 
 s32 func_86305E70(arg0)
@@ -476,7 +474,6 @@ extern f32 D_863075B4;
 extern void func_87D0059C(void *, void *);
 
 
-
 void func_86306AC0(void **arg0) {
     f32 k;
     f32 dy;
@@ -587,4 +584,3 @@ void func_86306D3C(void) {
         func_800277F0(0x6F02, position);
     }
 }
-#endif

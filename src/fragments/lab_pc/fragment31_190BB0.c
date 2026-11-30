@@ -25,7 +25,6 @@ extern u8 *D_8800687C;
 extern u8 D_88233700[];
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
 extern void func_880008B0(s16, s16, s16);
@@ -37,7 +36,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_88002820(s16, s16, s8, u8 **, u16, s16, void *);
 extern void func_800499EC(void);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
-
 
 
 void func_8821D930(u8 *arg0) {
@@ -186,9 +184,6 @@ void func_8821DE58(void) {
 }
 
 
-
-
-
 extern void *D_88234620;
 void func_8821E0BC(void) {
     unk_func_8821E0BC *state;
@@ -249,7 +244,6 @@ extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_88903B00(void);
 
 
-
 void func_8821E21C(u8 arg0, s32 arg1) {
     s8 sp150[0x80];
     u8 sp50[0x100];
@@ -285,7 +279,6 @@ extern u8 D_889041A0;
 extern s32 func_88202158();
 extern void func_882033B0(void *, void *);
 extern void func_8821E21C(u8, s32);
-
 
 
 void func_8821E4B4(void)
@@ -501,7 +494,6 @@ void func_8821E964(void) {
 }
 
 
-
 extern void func_889035FC(s32);
 void func_8821EAD8(void) {
     func_889035FC((D_882347F0 + 88));
@@ -594,8 +586,6 @@ void func_8821EC34(void) {
 
 /* mkdraft:func_8821EE00 begin */
 extern s32 func_880020CC();
-
-
 
 
 // `pressed` is set in both branches of the guard: IDO 7.1 then leaves the
@@ -851,7 +841,6 @@ extern s32 func_800735A0(u8);
 extern s32 func_80073600(u8);
 
 
-
 void func_88220050(s32 arg0, u8 *arg1) {
     u32 pass;
     s32 pad[4];
@@ -1065,7 +1054,6 @@ extern void func_88001C24(void *, u16, u8);
 extern void func_88001D0C(void *);
 
 
-
 void func_882206A0(s32 arg0) {
     u32 *global;
     s32 result;
@@ -1160,4 +1148,3 @@ void func_882206A0(s32 arg0) {
     D_880068B4 = 0;
 }
 /* mkdraft:func_882206A0 end */
-#endif

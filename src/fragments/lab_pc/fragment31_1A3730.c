@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern F31TextMask D_88006020;
 extern void *func_8004C874(s32, s32);
 extern s32 func_882025B4(s32, u8);
@@ -54,4 +53,3 @@ s32 func_882304B0(u8 *node, u8 index) {
     *(s16 *)(node + 0x12) = 4;
     return 1;
 }
-#endif

@@ -2,16 +2,13 @@
 #include "controller.h"
 #include "fragment76.h"
 
-#ifdef VERSION_US
 /* The title ends across the aligned data/rodata boundary. Preserve its
  * final eight bytes before this file's jump tables. */
 const u32 D_8F7022E0[2] = { 0xA1C1A4EB, 0 };
-#endif
 
 void func_8F700020(void) {
 }
 
-#ifdef VERSION_US
 extern u16 D_8F702288, D_8F70228C;
 extern char D_8F7022A0[], D_8F7022A4[], D_8F7022AC[], D_8F7022B4[], D_8F7022BC[], D_8F7022C4[], D_8F7022CC[];
 extern void func_800495F8(s32, s32, s32, const char*, ...);
@@ -54,9 +51,7 @@ void func_8F700028(void* opaque) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern F76MenuEntry D_8F701358[];
 extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 extern s32 D_8F701350, D_8F701354;
@@ -86,9 +81,7 @@ void func_8F700420(void) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_15833A0[];
 extern void Dma_CopyChunks(u8 *, u8 *, u8 *);
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
@@ -107,9 +100,7 @@ void func_8F70058C(u8 arg0) {
         Dma_CopyChunks(&D_8F702368, temp_a2 - 0x44, temp_a2);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F7005D8(void* opaque, s32* result) {
     F76MenuEntry* entry = opaque;
     switch (entry->kind) {
@@ -121,9 +112,7 @@ void func_8F7005D8(void* opaque, s32* result) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F700624(void* opaque, s32* value, u8 action) {
     F76MenuEntry* entry = opaque;
     switch (entry->kind) {
@@ -142,9 +131,7 @@ void func_8F700624(void* opaque, s32* value, u8 action) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F7006F0(void* opaque, s32 value) {
     F76MenuEntry* entry = opaque;
     switch (entry->kind) {
@@ -165,9 +152,7 @@ void func_8F7006F0(void* opaque, s32 value) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 
 void func_8F7007B8(u8 arg0) {
@@ -178,9 +163,7 @@ void func_8F7007B8(u8 arg0) {
     func_8F700624((D_8F7023B4 * 0x30) + ((u8*)D_8F701358), &sp1C, arg0);
     func_8F7006F0((D_8F7023B4 * 0x30) + ((u8*)D_8F701358), sp1C);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8F700858(void *arg0) {
     if (*(u16 *)((u8 *)arg0 + 8) & 0x200) {
         D_8F7023BC = 0xB;
@@ -252,9 +235,7 @@ s32 func_8F700858(void *arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8F702295, D_8F702291;
 void func_8F700A54(void) {
     s32 index;
@@ -295,9 +276,7 @@ void func_8F700A54(void) {
     }
     D_8F7023B4 = bestIndex;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F700B78(void) {
     s32 index;
     u8 column;
@@ -337,9 +316,7 @@ void func_8F700B78(void) {
     }
     D_8F7023B4 = bestIndex;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F700CA4(void) {
     s32 index;
     u8 column;
@@ -379,9 +356,7 @@ void func_8F700CA4(void) {
     }
     D_8F7023B4 = bestIndex;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F700DC8(void) {
     s32 index;
     u8 column;
@@ -421,9 +396,7 @@ void func_8F700DC8(void) {
     }
     D_8F7023B4 = bestIndex;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F700EF4(void) {
     s32 index = 0;
     if (((u8*)D_8F701358)[0] != 8) {
@@ -436,9 +409,7 @@ void func_8F700EF4(void) {
         } while (((u8*)D_8F701358)[index * 0x30] != 8);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F700F48(void) {
     func_800226C0(1);
     D_8F7023B0 = D_8F7023B0 + 1;
@@ -447,9 +418,7 @@ void func_8F700F48(void) {
     }
     func_8F700EF4();
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F700F90(void) {
     func_800226C0(1);
     D_8F7023B0 = D_8F7023B0 - 1;
@@ -458,9 +427,7 @@ void func_8F700F90(void) {
     }
     func_8F700EF4();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8F70058C(u8);
 void func_8F700FD8(void) {
     s32 temp_v0;
@@ -475,18 +442,14 @@ void func_8F700FD8(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8F70104C(void) {
     func_800226C0(3);
     D_8F7023B0 = 0;
     D_8F7023B4 = 2;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8F7007B8(u8);
 void func_8F70107C(void) {
     s32 temp_v0;
@@ -553,9 +516,7 @@ common_tail:
         func_8F700F48();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_80064D28();
@@ -570,9 +531,7 @@ void func_8F7011C8(void) {
         func_80008648();
     } while (D_8F7023B8 != 0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8F701224(void) {
     u8 value;
     D_8F7023B0 = 0;
@@ -584,9 +543,7 @@ void func_8F701224(void) {
     D_8F7023B8 = 1;
     func_8F700538(D_8F702360);
 }
-#endif
 
-#ifdef VERSION_US
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
@@ -617,4 +574,3 @@ s32 fragment76_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x41494544);
     return 0;
 }
-#endif

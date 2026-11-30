@@ -2,7 +2,6 @@
 #include "controller.h"
 #include "fragment34.h"
 
-#ifdef VERSION_US
 /* Runtime menu allocated by func_88507FA8 (48 bytes). */
 
 
@@ -69,7 +68,6 @@ extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
 extern void func_8005B140(s32);
 extern void GbSave_SetSeenOwnedBits(s32, s32, u16, s32);
-
 
 
 s32 func_88506B2C(void) {
@@ -224,7 +222,6 @@ extern MenuResult D_88523018;
 
 s32 func_8005A228(s8);
 s32 func_88506B2C();
-
 
 
 void func_8850716C(void) {
@@ -583,8 +580,6 @@ void func_8850779C(void) {
 extern u8 D_8800ED50[];
 
 
-
-
 void func_88507FA8(s32 arg0) {
     s32 i;
     u8 color[3];
@@ -639,4 +634,3 @@ void func_88507FA8(s32 arg0) {
     }
     D_880068B4 = 0;
 }
-#endif

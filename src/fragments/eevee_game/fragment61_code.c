@@ -2,7 +2,6 @@
 #include "fragment61.h"
 
 
-#ifdef VERSION_US
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
@@ -18,9 +17,7 @@ s32 func_86B00020(s32 arg0, void *camera) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_86B000F0(s32 arg0, void *arg1) {
@@ -36,9 +33,7 @@ s32 func_86B000F0(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_86B00158(s32 arg0, void *arg1) {
@@ -53,9 +48,7 @@ s32 func_86B00158(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86B0D160;
 extern u8 *D_86B181C0;
 extern s32 D_86B18118[];
@@ -120,9 +113,7 @@ s32 func_86B001C4(s32 arg0, s32 arg1) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F02684(void *);
 extern void func_87F02328(void);
 extern u8 D_86B0E9A0, D_86B0EE60, D_86B12AD0, D_86B13A68, D_86B0E1A8, D_86B0E7F8;
@@ -171,9 +162,7 @@ void func_86B007D0(void) {
     }
     func_87F02328();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86B0D160; extern s32 D_86B0D164; extern void *D_86B0E0A8; extern u8 *D_86B181C0; extern s32 func_87F08208(void *); extern void StageContext_SetClearColor(s32); extern void StageFade_StartFromTransparent(s32); extern void func_800225C4(s32); extern void Audio_PlayDefaultSound(s32); extern void func_800226C0(s32); extern void func_86B01720(s32);
 void func_86B00994(void) {
     s32 temp_v0;
@@ -196,9 +185,7 @@ void func_86B00994(void) {
     }
 }
 void func_86B00994_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern u8 *D_86B181C0;
 extern void func_87F0C650(void *);
@@ -439,9 +426,7 @@ void func_86B00A3C(void) {
         func_800225C4(0x28);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800088DC(void);
 extern void func_800468A0(s32);
 extern Gfx *D_800D0510;
@@ -527,9 +512,7 @@ void func_86B014E8(void) {
     func_87F0C88C(D_86B181C0 + 0x1C);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86B181C0;
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -540,9 +523,7 @@ void func_86B01720(s32 arg0) {
     StageContext_SetClearColor((u16)0xFFFF);
     StageFade_StartFromTransparent(0xA);
 }
-#endif
 
-#ifdef VERSION_US
 #include "PR/ultratypes.h"
 extern u8 *D_86B181C0;
 extern void func_86B0CB1C(s32);
@@ -633,9 +614,7 @@ void func_86B01770(counter)
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -881,15 +860,10 @@ void func_86B01A94(void) {
 }
 
 
-#endif
-
-#ifdef VERSION_US
 extern void func_800086A4(s32);
 extern u8 * D_86B181C0;
 void func_86B02180(void) { s32 mode; u8 **state; func_800086A4(2); StageFade_StartFromOpaque(0xA); mode = 0xD; state = (u8 **)((u8 *)&D_86B181C0 + 0); do { func_80064D28(); func_86B01A94(); func_86B014E8(); } while (*(s32 *)*state != mode); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -939,8 +913,6 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
     return *(s32 *)((u8 *)D_86B181C0 + 0x18);
 }
 
-#endif
-#ifdef VERSION_US
 extern u16 D_80094904;
 extern u8 D_86B16DA0[];
 extern u8 *D_86B181C0;
@@ -1165,9 +1137,7 @@ s32 func_86B023FC(s32 arg0, u8 *arg1) {
     D_86B12AE8[idx] = D_80094904;
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 func_8003EC54(s32 *);
 extern u16 D_80094904;
@@ -1259,9 +1229,7 @@ s32 func_86B03228(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#endif
 
-#ifdef VERSION_US
 extern u8 D_86B16DA0[];
 extern s32 func_8003EC54(s32 *);
 s32 func_86B0355C(s32 arg0, u8 *arg1) {
@@ -1281,9 +1249,7 @@ s32 func_86B0355C(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
@@ -1639,9 +1605,7 @@ void func_86B03628(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86B04500 begin */
 extern s32 D_86B0E188;
 extern s32 D_86B0E190;
@@ -1654,8 +1618,6 @@ extern void func_8003F3BC(void *, s32);
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F1DC(u8 *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
-
-
 
 
 void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -1716,9 +1678,7 @@ void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 /* mkdraft:func_86B04500 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_87F026E8(void *, void *);
 extern void *D_87F119D8;
 extern void * D_87F119DC;
@@ -1740,9 +1700,7 @@ void func_86B04870(void) {
     if (*(s32 *)(obj + 0x1C) >= 25) result = 1;
     if (result) func_87F026E8(D_87F119D8, obj);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F1DC(u8 *);
@@ -1753,7 +1711,6 @@ extern s32 D_86B0E188;
 extern s32 D_86B0E18C;
 extern s32 D_86B0E194;
 extern s32 D_86B0E198;
-
 
 
 void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
@@ -1937,9 +1894,7 @@ void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
@@ -1988,9 +1943,7 @@ void func_86B05194(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
@@ -2037,9 +1990,7 @@ void func_86B052BC(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F026E8(void *, void *);
 extern void *D_87F119D8;
 extern void *D_87F119DC;
@@ -2055,9 +2006,7 @@ void func_86B05428(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
@@ -2086,9 +2035,7 @@ void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
         ModelAnim_SetAnimation(base, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 // ORs into *arg0 the D_86B0D838 flag word of each of the four D_86B17AC0 thresholds that are at
 // most 45.0f, and returns how many passed.
@@ -2106,9 +2053,7 @@ s32 func_86B05548(s32 *arg0) {
     }
     return count;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 s32 func_86B05610(f32 arg0) {
@@ -2134,9 +2079,7 @@ s32 func_86B05610(f32 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_86B05738(f32 arg0) { f32 angle = arg0;
     f32 limit = 6.2831855f;
     f64 step = 0.016;
@@ -2147,9 +2090,7 @@ f32 func_86B05738(f32 arg0) { f32 angle = arg0;
     } while (1);
     return angle;
 }
-#endif
 
-#ifdef VERSION_US
 extern int guRandom(void);
 extern u8 D_800CE060[];
 extern u8 *D_86B181C0;
@@ -2780,16 +2721,11 @@ void func_86B057B0(void) {
 }
 
 
-#endif
-
-#ifdef VERSION_US
 s16 MathUtil_Atan2s(f32 y, f32 x);
 s16 func_86B07D58(f32 arg0, f32 arg1) {
     return (s16) ((s32) (MathUtil_Atan2s(arg0, -arg1) + 0x3FFF) % 65535);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86B07D94 begin */
 
 // Writes func_86B07FB0's result back over the s16 at 0xE8 of the arg0-th entry of
@@ -2854,9 +2790,7 @@ void func_86B07D94(s32 arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_86B07D94 end */
-#endif
 
-#ifdef VERSION_US
 s16 func_86B07FB0(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
     s16 up;
     s16 upValue;
@@ -2879,9 +2813,7 @@ s16 func_86B07FB0(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
     }
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86B08088(s16 arg0, s16 arg1) {
     s32 diff;
     if (arg0 >= arg1) {
@@ -2894,9 +2826,7 @@ s32 func_86B08088(s16 arg0, s16 arg1) {
     }
     return (s16)diff;
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_86B080D4(f32 arg0, f32 arg1) {
     f32 var_fv1;
 
@@ -2910,9 +2840,7 @@ f32 func_86B080D4(f32 arg0, f32 arg1) {
     }
     return var_fv1;
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_86B08120(f32 arg0, f32 arg1) {
     f32 wrap;
     f32 delta;
@@ -2928,9 +2856,7 @@ f32 func_86B08120(f32 arg0, f32 arg1) {
     if (wrap < result) result -= wrap;
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F0277C(s32 *);
 extern u8 D_86B0E1A8;
 extern u8 D_86B0E7F8;
@@ -2946,9 +2872,7 @@ void func_86B081B4(void) {
     func_87F0277C(&D_86B0E1A8);
     func_87F0277C(&D_86B0E7F8);
 }
-#endif
 
-#ifdef VERSION_US
 
 /* mkdraft:func_86B08214 begin */
 extern u8 D_80094E78[];
@@ -2957,7 +2881,6 @@ extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16
 extern s32 func_8004D1FC(u8 *arg0);
 extern u16 D_80094904;
 extern Gfx *D_800D0510;
-
 
 
 void func_86B08214(void)
@@ -2988,9 +2911,7 @@ void func_86B08214(void)
   D_86B18210 = D_80094904;
 }
 /* mkdraft:func_86B08214 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F210(void *, s32);
 extern void func_86B0B608(s32);
 extern void func_87F00688(void);
@@ -3041,9 +2962,7 @@ void func_86B08978(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Reaches the state record through the in-unit sStateHead (as func_86B007D0
 // does): the stores alias the +0x284 counter and the 2-stores share one lui.
 void func_86B08B74(void) {
@@ -3077,12 +2996,10 @@ void func_86B08B74(void) {
     func_86B0B04C();
     *(s32 *)D_86B181C0 = 5;
 }
-#endif
 
 void func_86B08CEC(void) {
 }
 
-#ifdef VERSION_US
 extern void func_87F02684(void *);
 extern u8 D_86B0E9A0;
 extern u8 D_86B0EE60;
@@ -3111,12 +3028,10 @@ void func_86B08CF4(void) {
         *(s32 *)D_86B181C0 = 6;
     }
 }
-#endif
 
 void func_86B08E08(void) {
 }
 
-#ifdef VERSION_US
 extern void func_87F02684(void *);
 extern u8 D_86B0E9A0;
 extern u8 D_86B0EE60;
@@ -3143,12 +3058,10 @@ void func_86B08E10(void) {
         *(s32 *)(D_86B17A78 + 0x44) = 2;
     }
 }
-#endif
 
 void func_86B08F18(void) {
 }
 
-#ifdef VERSION_US
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 void func_86B08F20(void) {
@@ -3241,14 +3154,11 @@ void func_86B08F20(void) {
     }
 }
 
-#endif
 
 void func_86B09378(void) {
 }
 
-#ifdef VERSION_US
 /* mkdraft:func_86B09380 begin */
-
 
 
 void func_86B09380(void) {
@@ -3282,12 +3192,10 @@ void func_86B09380(void) {
     func_86B081B4();
 }
 /* mkdraft:func_86B09380 end */
-#endif
 
 void func_86B09478(void) {
 }
 
-#ifdef VERSION_US
 void func_86B09480(void) {
     s32 frame;
     s32 done = 0;
@@ -3308,9 +3216,7 @@ void func_86B09480(void) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_86B17F30;
 extern s32 D_86B180D4;
 extern void func_8003F114(u8 *, s32, s32, s32);
@@ -3334,13 +3240,10 @@ void func_86B0952C(void) {
         func_8003F114(base, 0, -1, D_86B180D4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
-
 
 
 void func_86B095B4(s32 arg0, Gfx *arg1) {
@@ -3383,9 +3286,7 @@ void func_86B095B4(s32 arg0, Gfx *arg1) {
         func_8003CD84();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86B09834 begin */
 
 void func_86B09834(void) {
@@ -3418,9 +3319,7 @@ void func_86B09834(void) {
     }
 }
 /* mkdraft:func_86B09834 end */
-#endif
 
-#ifdef VERSION_US
 #define F61_RND(f) (((f) > 0.0f) ? 0.5f : -0.5f)
 #define F61_W(tex, sc) ((f32)(u32)((u16 *)(tex))[0] * (sc))
 #define F61_H(tex, sc) ((f32)(u32)((u16 *)(tex))[1] * (sc))
@@ -3557,11 +3456,8 @@ void func_86B0990C(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 extern s32 func_86B0BF2C(u8 *);
-
 
 
 void func_86B0B04C(void) {
@@ -3714,9 +3610,7 @@ void func_86B0B04C(void) {
         i++;
     } while (D_86B17DA4 != D_86B17D04 + i * 0x28);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86B0B500 begin */
 
 
@@ -3746,7 +3640,6 @@ void func_86B0B500(void) {
     }
 }
 /* mkdraft:func_86B0B500 end */
-#endif
 
 // The retail func_86B0B500.s also holds the two-instruction glabel D_86B0B600
 // (a bare `jr ra; nop`), so the fragment keeps its size only with this definition
@@ -3755,7 +3648,6 @@ void func_86B0B500(void) {
 void D_86B0B600(void) {
 }
 
-#ifdef VERSION_US
 extern void func_80037E3C(u8 *, void *, s32);
 extern s32 func_86B0355C(s32, u8 *);
 extern void D_86B0B600();
@@ -3782,9 +3674,7 @@ void func_86B0B608(s32 arg0) {
         func_8003F114(object + 0x24, 0, -1, D_86B0E7F0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -3802,9 +3692,7 @@ void func_86B0B6CC(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8003EC54(s32 *);
 
 void func_86B0B7B4(void)
@@ -3853,9 +3741,7 @@ void func_86B0B7B4(void)
 }
 
 extern void func_86B0B7B4(void);
-#endif
 
-#ifdef VERSION_US
 extern void func_86B0B7B4(void);
 extern s32 D_86B0E99C;
 extern void func_8003F114(u8 *, s32, s32, s32);
@@ -3880,9 +3766,7 @@ void func_86B0B9A0(void) {
         func_8003F114(base, 0, -1, D_86B0E99C);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_8004C990(s32, s32);
@@ -3907,9 +3791,7 @@ void func_86B0BA28(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_86B181C0;
 extern u8 D_800CE060[];
 
@@ -4010,9 +3892,7 @@ void func_86B0BB24(s32 arg0) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86B0BF2C begin */
 
 
@@ -4373,12 +4253,9 @@ s32 func_86B0BF2C(u8 *arg0)
   return arg0;
 }
 /* mkdraft:func_86B0BF2C end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86B0CB1C begin */
 extern u8 *D_86B181C0;
-
 
 
 void func_86B0CB1C(s32 arg0) {
@@ -4515,4 +4392,3 @@ void func_86B0CB1C(s32 arg0) {
     }
 }
 /* mkdraft:func_86B0CB1C end */
-#endif

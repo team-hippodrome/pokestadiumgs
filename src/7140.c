@@ -2,7 +2,6 @@
 #include "7140.h"
 
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 
 OSPiHandle *func_80006540(void) {
@@ -245,4 +244,3 @@ s32 Storage_QueueFlashTransfer(s32 arg0, s32 arg1, s16 arg2, void *arg3, s32 arg
     }
     return p == NULL;
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_func_8AF0007C {
     u32 unk_00;
@@ -255,13 +254,11 @@ typedef struct {
     u32 unk_00[321];
 } unk_func_8AF209E4;
 
-#endif
 
 typedef struct Fragment44ImageReference {
     s32 value;
 } Fragment44ImageReference;
 
-#ifdef VERSION_US
 
 typedef struct {
     u32 unk_00[321];
@@ -302,11 +299,8 @@ typedef struct {
     /* 0x3 */ u8 c : 8;
 } unk_func_8AF25A84;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8AF00020(void);
 u8 * func_8AF00240(s16 arg0);
 void func_8AF00620(void);
@@ -540,9 +534,7 @@ void func_8AF1DCD4(void);
 s16 func_8AF1E034(void);
 void func_8AF1E1F4(void);
 void func_8AF1E45C(void);
-#endif
 void func_8AF1E4B0(void);
-#ifdef VERSION_US
 void func_8AF1E54C(void);
 s16 func_8AF1E840(void);
 void func_8AF1E8E4(void);
@@ -604,6 +596,5 @@ void func_8AF26234(void);
 void func_8AF262AC(void);
 void func_8AF26324(void);
 void func_8AF263AC(void);
-#endif
 
 #endif // _FRAGMENT44_H_

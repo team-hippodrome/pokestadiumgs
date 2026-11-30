@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     s32 unk00;
@@ -78,11 +77,8 @@ typedef struct {
     s32 unk00[41];
 } Fragment58StageRecord;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_83400020(s32 arg0, s32 arg1);
 void func_8340010C(Fragment58State *arg0);
 s32 func_834006A8(s32 arg0, u8 *arg1);
@@ -106,6 +102,5 @@ void func_83402DA8(void);
 void func_83402F08(void);
 void func_834034CC(void);
 s32 func_83403560(s32 arg0, s16 *arg1);
-#endif
 
 #endif // _FRAGMENT58_H_

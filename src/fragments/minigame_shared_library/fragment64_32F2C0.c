@@ -3,7 +3,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 extern void func_8004C4B0(s32);
 void func_87F0C650(void *arg0) {
@@ -105,4 +104,3 @@ void func_87F0C930(FadeTimer* timer) {
         StageFade_StartFromTransparent(0x14);
     }
 }
-#endif

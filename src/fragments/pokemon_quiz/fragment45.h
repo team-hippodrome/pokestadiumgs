@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Copy34 { s32 words[13]; } Copy34;
 
@@ -36,11 +35,8 @@ typedef struct TextMode8AnswerRow {
     s16 correct_chance;
 } TextMode8AnswerRow;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8AB00020(void);
 void func_8AB00084(void);
 s32 func_8AB0019C(void);
@@ -71,9 +67,7 @@ void * func_8AB02EF8(void);
 void func_8AB02FE0(u16 arg0, u8 *arg1, u16 arg2);
 void func_8AB03064(u8 *arg0, u16 arg1, u16 arg2);
 void func_8AB030BC(u8 *arg0, u16 arg1, u16 arg2, u16 arg3);
-#endif
 void func_8AB0318C(void);
-#ifdef VERSION_US
 s32 func_8AB03194(void);
 void func_8AB0322C(void);
 void func_8AB03394(void);
@@ -113,7 +107,6 @@ void TextMode8_HandleAnswerInput(void);
 s32 func_8AB0EED8(s32 arg0);
 s32 func_8AB0F760(s32 arg0, u8 *arg1);
 void * func_8AB0F87C(void);
-#endif
 void func_8AB0FE08(void);
 
 #endif // _FRAGMENT45_H_

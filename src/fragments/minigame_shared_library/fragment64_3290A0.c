@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_87F06430 begin */
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
@@ -340,48 +339,6 @@ void func_87F06D24(s32 kind, u8 *node) {
 extern u32 D_87F15B70[];
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern void func_80055948(s32);
 
 extern void func_8005493C(u16 *);
@@ -587,7 +544,6 @@ extern void func_800499EC(void);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
-
 void func_87F0785C(u8 *arg0) {
     f32 alpha;
     f32 value;
@@ -691,7 +647,6 @@ extern void func_800503A4(s32);
 extern void func_8003C6B8(s32);
 
 
-
 void func_87F07FE8(u8 *arg0) {
     D_87F15B88 = arg0;
     *(s32 *)(D_87F15B88 + 0x28) = *(s32 *)(D_87F15B88 + 0x28) + 1;
@@ -731,4 +686,3 @@ s32 func_87F08208(u8 *arg0) {
     }
     return result;
 }
-#endif

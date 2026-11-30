@@ -3,7 +3,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
@@ -364,10 +363,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern u8 D_800CE060[];
 
 
-
-
-
-
 void func_87E16B50(void *arg0) {
     f32 direction[3];
     // FAKE: no source object. The 56 bytes leave frame bytes 0x4C-0x8B unreferenced
@@ -537,7 +532,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 f32 sqrtf(f32);
 
 
-
 s32 func_87E17484(void *arg0) {
     f32 *p;
     s32 result;
@@ -679,7 +673,6 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
 extern u8 D_800CE060[];
 extern void func_800279C4(s32);
 extern void func_87F0277C(void *);
-
 
 
 s32 func_87E17B34(void *arg0) {
@@ -1010,4 +1003,3 @@ void func_87E183A0(void *arg0) {
         break;
     }
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment29.h"
 
 
-#ifdef VERSION_US
 extern F29Callbacks D_8800EF50;
 extern void Util_Free(void *);
 
@@ -105,4 +104,3 @@ void func_88005F08(void) {
         }
     }
 }
-#endif

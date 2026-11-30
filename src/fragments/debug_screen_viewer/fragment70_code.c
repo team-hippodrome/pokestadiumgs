@@ -3,8 +3,6 @@
 #include "fragment70.h"
 
 
-#ifdef VERSION_US
-
 s32 func_8F200020(s32 kind, TargetGraphNode* node) {
     switch (kind) {
     case 0:
@@ -43,9 +41,7 @@ s32 func_8F200020(s32 kind, TargetGraphNode* node) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_get_available(void);
@@ -71,9 +67,7 @@ void func_8F20015C(void) {
         func_8004E308((TargetGraphNode*)(u32)D_8F20090C, func_8F200020, NULL);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8F200214(void) {
     D_8F200904 = 0;
@@ -83,12 +77,10 @@ void func_8F200214(void) {
     D_8F200870 = 1;
     D_8F200874 = 1;
 }
-#endif
 
 void func_8F200250(void) {
 }
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void Font_EnableTwoCycleTexturing(void);
@@ -149,9 +141,7 @@ void func_8F200258(void) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void func_800503A4(u8 *);
@@ -171,9 +161,7 @@ void func_8F200424(void) {
     }
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_8F200494(void) {
     u8* table = *(u8**)((u8*)(u32)D_8F200900 + 0x1C);
@@ -201,9 +189,7 @@ s32 func_8F200494(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode();
 extern void StageFade_StartFromTransparent();
 extern s32 func_8F200494();
@@ -236,9 +222,7 @@ s32 func_8F200588(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
@@ -294,9 +278,7 @@ void func_8F20063C(void) {
         }
     } while (running);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 func_8004C09C(s32);
@@ -321,4 +303,3 @@ s32 fragment70_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x53435256);
     return 0;
 }
-#endif

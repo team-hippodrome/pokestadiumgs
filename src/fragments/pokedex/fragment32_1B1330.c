@@ -2,7 +2,6 @@
 #include "fragment32.h"
 
 
-#ifdef VERSION_US
 extern void func_8004300C();
 extern void func_88600020();
 extern void func_88600074();
@@ -1193,8 +1192,6 @@ L_tail:
     if ((0 != D_88308E0D && 1 != D_88308930) || (D_88308E10 != 0 && D_88308E50 == 1)) {
 
 
-
-
     func_800498C4();
     if (0 != D_88308E10 && ENT[1].unk0 == 1) {
         s32 txtId;
@@ -1363,7 +1360,6 @@ extern void StageFade_StartFromTransparent(s32);
 extern void func_88600020();
 
 
-
 void func_88305020(void) {
     u8 *ptr;
     u8 *end;
@@ -1449,9 +1445,6 @@ extern s32 D_88308EA8;
 extern s32 D_88308EAC;
 extern M2C_UNK func_88005714;
 extern M2C_UNK func_886014D8;
-
-
-
 
 
 void func_883051E4(s32 arg0, s32 arg1) {
@@ -1651,4 +1644,3 @@ s32 func_883059F0(s32 arg0, s32 arg1) {
     D_80128C60 = D_88006860;
     return sp20;
 }
-#endif

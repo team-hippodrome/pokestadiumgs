@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 s32 func_87E05400(u32 arg0) {
     s32 var_v1;
     void *temp_v0;
@@ -306,7 +305,6 @@ extern void func_87F0AFD0(void *, void *, void *, void *);
 extern s32 func_8004C990(s32, s32);
 
 
-
 void func_87E06100(void *arg0) {
     f32 temp_fs0;
     s32 temp_v0_2;
@@ -543,7 +541,6 @@ extern s32 func_8004C990(s32, s32);
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
 
-
 void func_87E069A4(u8 *arg0) {
     s32 state;
     s32 sp28;
@@ -607,7 +604,6 @@ extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-
 
 
 void func_87E06BCC(u8 *arg0) {
@@ -846,8 +842,6 @@ void func_87E07330(void *arg0) {
 s32 func_800279C4();
 
 
-
-
 void func_87E0736C(void *arg0) {
     u8 buffer[4];
     u16 mask;
@@ -953,7 +947,6 @@ extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
 extern void func_800226C0(s32);
 extern u8 D_800CE060[];
-
 
 
 void func_87E076E0(void *arg0) {
@@ -1126,4 +1119,3 @@ void func_87E07B74(s32 arg0) {
     func_87E01628();
     main_pool_pop_state(0x4D474753);
 }
-#endif

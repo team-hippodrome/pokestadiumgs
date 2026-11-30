@@ -2,7 +2,6 @@
 #include "6E850.h"
 
 
-#ifdef VERSION_US
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_800A5900[] = "og_monster_eff_init() err!  og_init_kemuri_eff_all = NULL\n";
 const char D_800A593C[] = "0x%08x ";
@@ -15,23 +14,15 @@ s32 func_8006DC50(s32 arg0) {
     s32 sp4;
     return ((((u8 *)&sp4) + (arg0 * 0x50)) - ((u8 *)&sp4)) + 0x40;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8006DC78(s32 arg0) { u8 local[1]; return (local + (arg0 << 4)) - local; }
-#endif
 
-#ifdef VERSION_US
 f32 Math_FAbs(f32 arg0) { if (arg0 < 0.0f) { arg0 = -arg0; } return arg0; }
-#endif
 
-#ifdef VERSION_US
 void func_8006DCB8(void) {}
 void func_8006DCB8_padding(void) {}
 void func_8006DCB8_padding2(void) {}
-#endif
 
-#ifdef VERSION_US
 s16 Model_GetVertexClass(s16 *arg0, s32 arg1) {
     s16 index;
     s16 value;
@@ -46,35 +37,25 @@ s16 Model_GetVertexClass(s16 *arg0, s32 arg1) {
     value = D_8009EFE0[index]; if (value > 0) return 6;
     return index;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=arg0[arg1]; s16 r=*(s16*)(D_8009E1C4+(v<<1)); if(r>0)return r; return 0;}
-#endif
 
-#ifdef VERSION_US
 s16 func_8006DDE8(s16 *arg0, s32 arg1) {
     s16 *table = D_8009DFC0;
     s16 value = arg0[arg1];
     s16 result = table[value];
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s16 func_8006DE08(s16 *arg0, s32 arg1) { s16 index = arg0[arg1]; u16 *table = D_8009E3C8 + index; s16 result = (s16)(*table - 1); return result; }
-#endif
 
-#ifdef VERSION_US
 s16 func_8006DE34(s16 *arg0, s32 arg1) {
     s16 *table = D_8009E7D0;
     s16 value = arg0[arg1];
     s16 result = table[value];
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s16 func_8006DE54(s16 *arg0, s32 arg1)
 {
   s16 value = arg0[arg1];
@@ -82,9 +63,7 @@ s16 func_8006DE54(s16 *arg0, s32 arg1)
   new_var = D_8009E9D4[value];
   return new_var;
 }
-#endif
 
-#ifdef VERSION_US
 s16 func_8006DE74(s16 *arg0, s32 arg1)
 {
   s16 new_var;
@@ -92,12 +71,10 @@ s16 func_8006DE74(s16 *arg0, s32 arg1)
   new_var = D_8009EBD8[value];
   return new_var;
 }
-#endif
 
 void func_8006DE94(void) {
 }
 
-#ifdef VERSION_US
 s16 func_8006DE9C(s16 *arg0, s32 arg1)
 {
   s16 new_var;
@@ -105,12 +82,9 @@ s16 func_8006DE9C(s16 *arg0, s32 arg1)
   new_var = D_8009EFE0[value];
   return new_var;
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern void guMtxXFMF(f32 (*arg0)[4], f32, f32, f32, f32 *, f32 *, f32 *);
-
 
 
 void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
@@ -213,9 +187,7 @@ loop_16:
         var_s1 += 0x50;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern VertexNormalCounter *D_80128C70;
@@ -239,16 +211,12 @@ void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     func_8006DEBC(arg0, arg2, arg4);
     func_8006F23C(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8006E2D0(void *arg0, void *arg1, void *arg2) {
     func_8006DEBC(arg0, arg1, arg2);
     func_8006F23C(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern VertexNormalCounter *D_80128C70;
 /* mkdraft:func_8006E2F8 begin */
@@ -377,9 +345,7 @@ void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
 
 }
 /* mkdraft:func_8006E2F8 end */
-#endif
 
-#ifdef VERSION_US
 void func_8006E7DC(f32 (*arg0)[4], void *arg1) {
     f32 sp3C;
     f32 sp38;
@@ -393,9 +359,7 @@ void func_8006E7DC(f32 (*arg0)[4], void *arg1) {
     (*(f32 *)((u8 *)(arg1) + (0x10))) = sp38;
     (*(f32 *)((u8 *)(arg1) + (0x14))) = sp34;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
     f32 x;
     f32 y;
@@ -422,9 +386,7 @@ void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
     (*(f32 *)((u8 *)(arg1) + (0x1C))) += dy * 0.5f;
     (*(f32 *)((u8 *)(arg1) + (0x20))) += dz * 0.5f;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8006E944 begin */
 
 void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
@@ -446,9 +408,7 @@ void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
     (*(f32 *)((u8 *)(arg1) + (0x20))) += dz * (f32) 1;
 }
 /* mkdraft:func_8006E944 end */
-#endif
 
-#ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern s16 func_8006DE74(s16 *arg0, s32 arg1);
 void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
@@ -482,16 +442,12 @@ void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void Model_CopyPositionBuffer(void *arg0, void *arg1) {
     *(Copy60 *)arg1 = *(Copy60 *)arg0;
 }
 void func_8006EB14_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern Copy60 D_80128C78[];
 void func_8006EB54(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s16 *classes;
@@ -531,9 +487,7 @@ void func_8006EB54(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAni
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8006E944_weight(f32 (*)[4], void *, f32);
 
 void func_8006ED10(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
@@ -577,9 +531,7 @@ void func_8006ED10(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAni
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_8006EF04(f32 *arg0, f32 *arg1) {
     f32 x = arg0[3] - arg1[3];
     f32 y = arg0[4] - arg1[4];
@@ -590,9 +542,7 @@ f32 func_8006EF04(f32 *arg0, f32 *arg1) {
     if (Math_FAbs(z) < 0.0001f) z = 0.0f;
     return sqrtf((x * x) + (y * y) + (z * z));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8006EFF0(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness) {
     f32 dx;
     f32 dy;
@@ -616,9 +566,7 @@ void func_8006EFF0(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
     dst[4] += dy * stiffness;
     dst[5] += dz * stiffness;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness) {
     f32 dx;
     f32 dy;
@@ -655,9 +603,7 @@ void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
     dst[7] += dy * stiffness;
     dst[8] += dz * stiffness;
 }
-#endif
 
-#ifdef VERSION_US
 // Transform command built by func_8006F23C and applied by func_8006F438 and
 // func_8006F548; a targetIndex of -1 ends the list.
 
@@ -738,9 +684,7 @@ void func_8006F23C(void *arg0) {
     mvtx->cmd.sourceIndex = -1;
     mvtx->cmd.blendWeight = -1.0f;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8006EFF0(f32 *, f32 *, f32, f32, f32);
 void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
@@ -792,9 +736,7 @@ void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
   }
 
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8006F0A8(f32 *, f32 *, f32, f32, f32);
 void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
@@ -846,9 +788,7 @@ void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
   }
 
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
 void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
     s16 *classes;
@@ -873,9 +813,7 @@ void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
         indices++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
 void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2) {
     s16 *classes;
@@ -914,9 +852,7 @@ void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2) {
         indices++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
 {
   s16 *classes;
@@ -987,9 +923,7 @@ void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
   }
 
 }
-#endif
 
-#ifdef VERSION_US
 // Close to Pokemon Stadium's Model_IntegrateVertexOffsets; GS vertices are 0x50
 // bytes with the blend block at 0x14, and the vertex count is read once before the loop.
 // D_800A59B0 is the near-zero cutoff (1e-4f) and D_800A59B4 the per-frame offset decay
@@ -1052,9 +986,7 @@ void func_8006F9B0(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices) {
         } while (++i != count);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
     ModelSegmentAnimDesc *segment;
     s32 pad; // FAKE: preserves the original stack layout.
@@ -1161,9 +1093,7 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Stadium 1 Model_WriteVtxBuffer. The per-iteration `v` copy (block-scoped) is what lets
 // IDO unroll the loop 4x as retail does; the hoisted count `n` keeps it from being reloaded.
 void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
@@ -1195,9 +1125,7 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
         mvtx++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern void func_8006FF80();
 Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
@@ -1213,9 +1141,7 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     gSPPopMatrixN(arg0++, G_MTX_MODELVIEW, 1);
     return arg0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 *func_80003240(s32);
 extern s32 D_8009491C;
 s16 ModelRenderer_GetObjectType(void) {
@@ -1223,9 +1149,7 @@ s16 ModelRenderer_GetObjectType(void) {
     result = *func_80003240(D_8009491C + 0x1A);
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u16 *func_8003F54C(void *);
 extern s16 D_80129078;
 extern void func_81003ECC(void *);
@@ -1255,9 +1179,7 @@ void func_8007074C(void *arg0)
     }
   }
 }
-#endif
 
-#ifdef VERSION_US
 extern u16 *func_8003F54C(void *);
 extern u16 D_80094904[];
 extern void func_81003F44(void);
@@ -1276,13 +1198,9 @@ void func_800707D0(void *arg0) {
         ((void (*)(void))func_80003240((s32)func_81003F44))();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 D_80129078; void func_80070860(s32 arg0) { D_80129078++; }
-#endif
 
-#ifdef VERSION_US
 extern void MtxF_Copy(u32 *, u32 *);
 extern u32 *func_8003936C(s32);
 extern void func_8006E1C8();
@@ -1308,9 +1226,7 @@ void func_8007087C(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern Gfx *Model_Draw(Gfx *, void *, s32);
 Gfx *func_80070974(Gfx *arg0) {
@@ -1333,9 +1249,7 @@ Gfx *func_80070974(Gfx *arg0) {
     (*state)++;
     return gfx;
 }
-#endif
 
-#ifdef VERSION_US
 Gfx *func_80070A4C(Gfx *gfx) {
     u8 material_alpha;
 
@@ -1357,26 +1271,18 @@ Gfx *func_80070A4C(Gfx *gfx) {
     }
     return gfx;
 }
-#endif
 
-#ifdef VERSION_US
 f32 Math_AbsF32(f32 arg0) { if ((f64)arg0 < 0.0) { arg0 = -arg0; } return arg0; }
-#endif
 
-#ifdef VERSION_US
 void Vec3f_CrossProductComponents(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5,
                    f32 *o0, f32 *o1, f32 *o2) {
     *o0 = (a1 * a5) - (a2 * a4);
     *o1 = (a2 * a3) - (a0 * a5);
     *o2 = (a0 * a4) - (a1 * a3);
 }
-#endif
 
-#ifdef VERSION_US
 void func_80070C14(f32 *arg0, f32 *arg1, f32 *arg2) { f32 x = *arg0; f32 y = *arg1; f32 z = *arg2; f32 length = sqrtf(x * x + y * y + z * z); if (length > 0.0f) { x /= length; y /= length; z /= length; } *arg0 = x; *arg1 = y; *arg2 = z; }
-#endif
 
-#ifdef VERSION_US
 extern s16 MathUtil_Atan2s(f32, f32);
 extern void guTranslate(Mtx *, f32, f32, f32);
 extern void guMtxCatL(Mtx *, Mtx *, Mtx *);
@@ -1406,9 +1312,7 @@ void func_80070C68(Mtx *mtx, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     guMtxCatL(&sp38, &spB8, &spB8);
     *mtx = spB8;
 }
-#endif
 
-#ifdef VERSION_US
 void func_80070DEC(f32 *arg0, f32 *arg1) {
     f32 r0;
     f32 r1;
@@ -1434,9 +1338,7 @@ void func_80070DEC(f32 *arg0, f32 *arg1) {
     arg0[14] = 0;
     arg0[15] = 1.0f;
 }
-#endif
 
-#ifdef VERSION_US
 void func_80070F30(f32 *arg0, f32 *arg1) {
     f32 x0 = arg0[0];
     f32 y0 = arg0[1];
@@ -1451,9 +1353,7 @@ void func_80070F30(f32 *arg0, f32 *arg1) {
     arg1[1] = sqrtf((x1 * x1) + (y1 * y1) + (z1 * z1));
     arg1[2] = sqrtf((x2 * x2) + (y2 * y2) + (z2 * z2));
 }
-#endif
 
-#ifdef VERSION_US
 void func_80070FDC(f32 arg0[4][4]) {
     u8 pad[12];
     f32 x;
@@ -1469,40 +1369,30 @@ void func_80070FDC(f32 arg0[4][4]) {
     guTranslateF(translateMtx, x, y, z);
     guMtxCatF(scaleMtx, translateMtx, arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_80094908;
 void func_80071068(float arg0[4][4]) {
     float temp[18];
     func_80070DEC((float (*)[4])(temp + 1), D_80094908 + 0x64);
     guMtxCatF((float (*)[4])(temp + 1), arg0, arg0);
 }
-#endif
 
-#ifdef VERSION_US
 void Gfx_SetCombineMode(Gfx* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16) {
     gDPSetCombine(arg0++, GCCc0w0(arg1, arg3, arg5, arg7) | GCCc1w0(arg9, arg11), GCCc0w1(arg2, arg4, arg6, arg8) | GCCc1w1(arg10, arg13, arg15, arg12, arg14, arg16));
 }
-#endif
 
 void func_800711A8(void) {
 }
 
-#ifdef VERSION_US
 s32 func_800711B0(void) { return 0; }
-#endif
 
-#ifdef VERSION_US
 void func_800711B8(s32 arg0)
 {
   s32 var_v0;
   s32 var_v1;
  do { var_v0 = 0; do { var_v1 = 8 * 0; loop_2: var_v1 += 1; if (var_v1 != 2) { goto loop_2; } var_v0 += 1; } while (var_v0 != 8); } while (0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_800711EC(s32 arg0) {
     s32 var_v0;
 
@@ -1514,4 +1404,3 @@ loop_1:
     }
     return;
 }
-#endif

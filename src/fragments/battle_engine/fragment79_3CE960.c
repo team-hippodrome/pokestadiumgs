@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-#ifdef VERSION_US
 extern Fragment79GridState *D_84187630;
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_80070C14(f32 *, f32 *, f32 *);
@@ -336,4 +335,3 @@ Gfx* RippleGrid16_Draw(Gfx* display_list) {
     gSPPopMatrix(display_list++, G_MTX_MODELVIEW);
     return display_list;
 }
-#endif

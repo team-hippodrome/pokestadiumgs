@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_D_8130AEF4_entry {
     /* 0x000 */ u8 unk_000[0x944];
@@ -89,7 +88,6 @@ typedef struct unk_D_8130EB04 {
     /* 0x00 */ s32 unk_00[8];
 } unk_D_8130EB04; // size = 0x20
 
-#endif
 
 typedef struct unk_D_81312944 {
     /* 0x0 */ char unk_0;
@@ -106,7 +104,6 @@ typedef struct unk_D_813120E0 {
     /* 0x20 */ const s16 *unk_20;
 } unk_D_813120E0; // size = 0x24
 
-#ifdef VERSION_US
 
 typedef struct unk_D_8130FD10 {
     /* 0x0 */ s16 unk_0[4];
@@ -202,7 +199,6 @@ typedef struct {
     u8 bytes[8];
 } Fragment14Position;
 
-#endif
 
 typedef struct unk_D_81327800 {
     /* 0x0000 */ u8 unk_0000[0xA170];
@@ -213,13 +209,11 @@ typedef struct unk_D_81327800 {
     /* 0xA180 */ s32 unk_A180;
 } unk_D_81327800;
 
-#ifdef VERSION_US
 
 typedef struct F14SelectionByte {
     u8 value;
 } F14SelectionByte;
 
-#endif
 
 typedef struct unk_D_81303648_record {
     /* 0x00 */ u8 unk_00[0x40];
@@ -289,7 +283,6 @@ typedef struct unk_func_81303648 {
     /* 0x4DBE */ u8 unk_4DBE[6];
 } unk_func_81303648;
 
-#ifdef VERSION_US
 
 typedef struct unk_func_81304A08_20 {
     /* 0x00 */ u8 unk_00;
@@ -419,11 +412,8 @@ typedef struct unk_81309394_entry {
 
 typedef struct F8130A044_State { u8 pad[0x137BC]; f32 unk_137BC; u8 pad2[0x137E4 - 0x137C0]; s32 unk_137E4; } F8130A044_State;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8130A5D0(u8 *arg0);
 s32 func_8130A708(u8 *arg0);
 s32 func_8130A760(const u8 *arg0);
@@ -482,9 +472,7 @@ void func_8130F184(u8 *arg0);
 void func_8130F218(u8 *arg0);
 void func_8130F270(u8 *arg0);
 s32 func_8130F630(u8 *arg0);
-#endif
 void func_8130F69C(void);
-#ifdef VERSION_US
 f32 func_8130F6A4(u8 *arg0, s16 *arg1, u8 *arg2);
 f32 func_8130F794(u8 *arg0, s16 *arg1);
 void func_8130F8B4(u8 *arg0, s32 arg1);
@@ -495,9 +483,7 @@ void func_8130FBC0(void *arg0);
 void func_8130FE28(u8 *arg0);
 s32 func_8130FE8C(u8 *arg0);
 s32 func_8130FE9C(u8 *arg0);
-#endif
 void func_8130FEB8(void);
-#ifdef VERSION_US
 void func_8130FEC0(u8 *arg0, f32 arg1);
 s32 func_8130FF18(u8 *arg0);
 f32 func_8130FF70(f32 arg0);
@@ -665,6 +651,5 @@ void func_81309D34(void *arg0);
 void func_81309DD8(void *arg0);
 f32 func_81309E80(f32 arg0);
 void func_81309EB0(void *arg0);
-#endif
 
 #endif // _FRAGMENT14_H_

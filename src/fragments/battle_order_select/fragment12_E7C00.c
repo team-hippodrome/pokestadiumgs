@@ -2,9 +2,6 @@
 #include "fragment12.h"
 
 
-
-
-
 // This file's .rodata tables, in retail order (D_81407954 is an alias for D_81407950[0][1]).
 const s32 D_81407950[2][3] = { { 0, 220, 497 }, { 480, 230, -17 } };
 const s16 D_81407968[2][5][4][2] = { 339, 31, 339, 31, 43, 301, 43, 301, 339, 110, 339, 110, 82, 240, 82, 240, 339, 110, 339, 110, 130, 254, 130, 254, 339, 31, 339, 31, 43, 301, 43, 301, 339, 110, 339, 110, 82, 240, 82, 240, 82, 67, 339, 67, 43, 265, 300, 265, 82, 67, 339, 67, 43, 265, 300, 265, 125, 83, 382, 83, 86, 281, 343, 281, 82, 67, 339, 67, 43, 265, 300, 265, 82, 67, 339, 67, 43, 265, 300, 265 };
@@ -25,7 +22,6 @@ const char D_81407A80[4] = "%d";
 const char D_81407A84[4] = "%d";
 const char D_81407A88[8] = "%s%d";
 
-#ifdef VERSION_US
 f32 MathUtil_Random_ZeroOne();
 
 s32 func_814028F0(void) {
@@ -263,7 +259,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern s32 func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3);
-
 
 
 void func_81403400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -691,7 +686,6 @@ s32 func_81404040(void *arg0) {
 // other side. 0x8000 and 0x4000 store 3 into the 0xC state, call func_800226C0
 // with a sub-state-dependent id (0xA1/0xA2 from the 0x10 latch for cases 0-2,
 // else 2) and re-read the 0xE sub-state, which the return value compares to 2.
-
 
 
 s32 func_814040D8(void *arg0) {
@@ -1426,7 +1420,6 @@ extern void func_8140487C(void *arg0, void *arg1, s32 arg2);
 extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 
-
 void func_81405514(void *arg0, void *arg1) {
     s32 result;
     u8 *record;
@@ -1798,7 +1791,6 @@ extern u8 *func_8004E0F0(u8 *, s32, s32);
 void func_81404A08(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, void *arg6, s32 arg7, s32 arg8, s32 arg9, char *arg10, s32 arg11, s32 arg12);
 
 
-
 // Set up the four side banks of the store at arg0 from the configuration at arg1.
 // arg1->0x848 != 0 takes the per-side path, which walks the four entries of
 // arg1->0x84C/0x84D and their 0x210-byte parameter blocks; otherwise one wide
@@ -1808,7 +1800,6 @@ void func_81404A08(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5,
 // register assignment dst=$s2 / cursor=$s0 / bound=$s1; the per-side arm
 // walks arg1 through `row`=$s4. The empty tests marked FAKE below do not
 // change the result; they change IDO's register allocation.
-
 
 
 void func_81406AAC(void *arg0, void *arg1)
@@ -2129,4 +2120,3 @@ void func_81407310(u8 *arg0) {
         func_800730BC(*(u8 **)(MGR + 0x88C), MGR);
     }
 }
-#endif

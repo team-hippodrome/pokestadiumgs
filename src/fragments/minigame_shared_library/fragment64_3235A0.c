@@ -3,7 +3,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 // This file's .data (16-byte section at 0x87F0F600): two prim/env colour
 // endpoint pairs blended by func_87F00944, D_87F0F610, and func_87F00944's
 // pulse timer static.
@@ -283,7 +282,6 @@ extern u8 *MainPool_AllocState(s32 size, s32 align);
 extern s32 main_pool_get_available(void);
 
 
-
 void func_87F014C4(s32 arg0, s32 arg1) {
     u8 *pool_block;
     s32 pad[8]; // FAKE: named-local area; without it the callback pointer spills to 0x24 instead of 0x20 (score 202)
@@ -507,4 +505,3 @@ void func_87F01D44(void) {
         func_800503A4(((s32 *)(D_87F0F610 + 0x20))[*(s32 *)(D_87F0F610 + 0x10)]);
     }
 }
-#endif

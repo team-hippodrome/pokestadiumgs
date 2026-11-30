@@ -3,7 +3,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
 
@@ -19,7 +18,6 @@ extern ColorAdjustment func_8003F5AC(u8 *arg0);
 extern s32 func_8006456C(s32 arg0);
 extern s32 func_8004B98C(s32 arg0);
 extern ColorAdjustment func_8004B9E0(s32 arg0);
-
 
 
 ColorAdjustment func_87F0ABA4(u8 *arg0, s32 mode) {
@@ -182,4 +180,3 @@ void func_87F0AF4C(u8 *arg0) {
     }
     func_800088DC();
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment52.h"
 
 
-#ifdef VERSION_US
 void func_86407E00(u8 *arg0, f32 arg1, f32 arg2) {
     *(s32 *)(arg0 + 0x18) = 0;
     *(s32 *)(arg0 + 0x1C) = 0;
@@ -230,4 +229,3 @@ void func_864082A8(void) {
     }
     func_87F0CB68();
 }
-#endif

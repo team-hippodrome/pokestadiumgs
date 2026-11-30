@@ -2,7 +2,6 @@
 #include "fragment25.h"
 
 
-#ifdef VERSION_US
 void func_82102B80(u8 *arg0, f32 arg1, f32 arg2) {
     *(f32 *)arg0 = arg1;
     *(f32 *)(arg0 + 4) = arg2;
@@ -81,4 +80,3 @@ void func_82102DB8(V82102 *arg0, V82102 *arg1, f32 arg2) {
     arg0->x = arg0->x * arg2 + t * arg1->x;
     arg0->y = arg0->y * arg2 + t * arg1->y;
 }
-#endif

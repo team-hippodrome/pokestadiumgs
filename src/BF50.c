@@ -2,7 +2,6 @@
 #include "BF50.h"
 
 
-#ifdef VERSION_US
 u16 MathUtil_Atan2Lookup(f32 y, f32 x) {
     u16 ret;
 
@@ -55,4 +54,3 @@ s16 MathUtil_Atan2s(f32 y, f32 x) {
 s32 MathUtil_Random16(void) { return guRandom() & 0xFFFF; }
 
 f32 MathUtil_Random_ZeroOne(void) { return (f32)MathUtil_Random16() / 65536.0f; }
-#endif

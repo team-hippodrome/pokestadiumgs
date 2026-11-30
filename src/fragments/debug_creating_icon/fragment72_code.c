@@ -2,8 +2,6 @@
 #include "fragment72.h"
 
 
-
-#ifdef VERSION_US
 /* Playback resources used by func_8F400C58 and released by case 3 below. */
 
 
@@ -103,8 +101,6 @@ extern void func_8004BE84(s32, s32, f32);
 extern void func_8004BEEC(s32, s32, s16);
 extern void func_8004BF3C(s32, s32, void *);
 extern void func_8004BFC4(s32, s32, s16);
-
-
 
 
 void func_8F4001CC(void)
@@ -453,7 +449,6 @@ extern s32 func_80044144();
 extern void func_80044250(s8 value);
 
 
-
 void func_8F400C58(void) {
     s16 state;
     s16* state_ptr;
@@ -512,7 +507,6 @@ extern void func_80041E2C(void);
 
 /* The fragment's 0x48-byte runtime block is sState, which
  * linker_scripts/us/datamig_bss.ld pins at 0x8F4020C0. */
-
 
 
 void func_8F400DE8(void) {
@@ -997,4 +991,3 @@ s32 fragment72_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x49434D4B);
     return 0;
 }
-#endif

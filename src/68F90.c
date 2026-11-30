@@ -2,7 +2,6 @@
 #include "68F90.h"
 
 
-#ifdef VERSION_US
 extern s32 func_8006A3B8(u16);
 extern s32 func_8006A400(s32);
 void func_80068390(s32 arg0) {
@@ -235,4 +234,3 @@ void func_800684F0(void) {
     main_pool_pop_state(0x62747063);
     Game_SetState(2);
 }
-#endif

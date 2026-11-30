@@ -26,7 +26,6 @@ extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8004B2CC(s32, s32, s32, s32, u8, u8, u8, s32);
 
 
-#ifdef VERSION_US
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_8AF2A0F0[] = "ogSetPage_EGG_NAME_S1() target = [%s]\n";
 const char D_8AF2A118[] = "size of OG_WIN_TYPE = %d\n";
@@ -122,8 +121,6 @@ void func_8AF20FF8(s32 arg0, u8 *destination) {
 /* mkdraft:func_8AF210FC begin */
 extern void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 extern s32 func_8AF02C28();
-
-
 
 
 void func_8AF210FC(s16 arg0) {
@@ -504,7 +501,6 @@ extern u8 *D_8AF3A198;
 extern u8 func_80054410(s32 arg0);
 
 
-
 void func_8AF21D14(void) {
     s16 value;
     u8 *entry;
@@ -715,7 +711,6 @@ s32 func_8AF22384(void) {
 extern u8 func_80054410(s32 arg0);
 extern u8 *D_8AF2BDD8;
 extern u8 *D_8AF3A198;
-
 
 
 s32 func_8AF223C8(void) {
@@ -1506,4 +1501,3 @@ void func_8AF2447C(void) {
     func_800498C4();
     func_800499EC();
 }
-#endif

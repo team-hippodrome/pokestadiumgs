@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     f64 x;
@@ -196,16 +195,11 @@ typedef struct {
     u32 rest : 25;
 } Fragment47StageFlagBits;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 f64 func_86000020(u8 *arg0, u8 *arg1, f64 horizon);
 s32 func_86000170(u8 *object, s32 flag_a, s32 flag_b, f64 horizon);
-#endif
 void func_860002A0(void);
-#ifdef VERSION_US
 u8 * func_860002A8(u8 *arg0, s32 flag_a, s32 flag_b, f64 horizon);
 u8 * func_860003DC(u8 *arg0, s32 flag_a, s32 flag_b);
 f32 func_860004C8(void *arg0, void *arg1);
@@ -321,6 +315,5 @@ void func_8600CDD0(s32 arg0);
 void func_8600CE2C(s32 arg0);
 void func_8600CF80(void);
 s32 func_8600CFDC(s32 arg0, void *arg1);
-#endif
 
 #endif // _FRAGMENT47_H_

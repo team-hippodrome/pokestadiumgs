@@ -3,7 +3,6 @@
 #include "fragment14.h"
 
 
-#ifdef VERSION_US
 extern void func_81609A90(u8 *, u8 *);
 void func_81304BB0(u8 *arg0, s32 arg1) {
     u8 sp30[8];
@@ -299,4 +298,3 @@ s32 Fragment14_GetPanelResult(u8 *arg0) {
     index = arg0[0x18];
     return index >= 3 ? -1 : index + 1;
 }
-#endif

@@ -2,31 +2,21 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 void func_84105CA0(u8 *arg0) {}
-#endif
 
 void func_84105CA8(void) {
 }
 
-#ifdef VERSION_US
 void func_84105CB0(u8 *arg0) {}
-#endif
 
-#ifdef VERSION_US
 void func_84105CB8(u8 *arg0) {}
-#endif
 
-#ifdef VERSION_US
 void func_84105CC0(u8 *arg0) {}
-#endif
 
-#ifdef VERSION_US
 void func_84105CC8(void) {}
 void func_84105CC8_padding(void) {}
 void func_84105CC8_padding2(void) {}
 void func_84105CC8_padding3(void) {}
-#endif
 
 void func_84105CE8(void) {
 }
@@ -34,20 +24,15 @@ void func_84105CE8(void) {
 void func_84105CF0(void) {
 }
 
-#ifdef VERSION_US
 void func_84105CF8(u8 *arg0) {}
-#endif
 
-#ifdef VERSION_US
 extern u8 *main_pool_alloc(s32, s32);
 void func_84105D00(void) {
     D_84190150 = main_pool_alloc(0x300, 0);
     _bzero(D_84190150, 0x300);
     D_84190154 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_84105D40(void) {
     s32 i;
     s32 index;
@@ -69,9 +54,7 @@ u8 *func_84105D40(void) {
     }
     return ptr;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_84105DD0(void) {
     u8 *entry;
 
@@ -88,9 +71,7 @@ u8 *func_84105DD0(void) {
     }
     return entry;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84105E20(u8 *arg0)
 {
   *((s8 *) (((u8 *) arg0) + 7)) = 0;
@@ -99,9 +80,7 @@ void func_84105E20(u8 *arg0)
   *((s8 *) (((u8 *) arg0) + 4)) = 0;
   *((s8 *) (((u8 *) arg0) + 6)) = ((s8) (*((s8 *) (((u8 *) arg0) + 7)))) & 0xFF;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84105E20(u8 *);
 void func_84105E3C(void) {
     u8 *ptr = D_84190150;
@@ -114,9 +93,7 @@ void func_84105E3C(void) {
         ptr += 0xC;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 ParticleMath_RandomRange(s32 arg0);
 extern s32 ParticleMath_RandomSigned(s32 arg0);
 s16 func_84105E9C(s16 sign, u16 range) {
@@ -136,9 +113,7 @@ s16 func_84105E9C(s16 sign, u16 range) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
 void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale) {
     ParticleVec3f rotated;
@@ -148,9 +123,7 @@ void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale) {
     pos->y += rotated.y * scale;
     pos->z += rotated.z * scale;
 }
-#endif
 
-#ifdef VERSION_US
 
 extern s32 ParticleMath_RandomRange(s32 arg0);
 extern f32 D_80087E50[];
@@ -206,9 +179,6 @@ void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
         arg0[2] = 0.0f;
     }
 }
-#endif
-
-#ifdef VERSION_US
 
 
 // Adds func_84105E9C offsets to rect's first three halfwords: mode 0 draws them
@@ -235,9 +205,7 @@ void func_841063D8(s16 *rect, s16 mode, RectJitterRange range, s16 keep) {
         rect[2] += D_84190158[2];
     }
 }
-#endif
 
-#ifdef VERSION_US
 s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3) {
     s16 result;
 
@@ -266,9 +234,7 @@ s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841065E0(void *arg0, void *arg1, void *arg2, s16 arg3, f32 arg4) {
     u8 *p;
 
@@ -284,9 +250,7 @@ void func_841065E0(void *arg0, void *arg1, void *arg2, s16 arg3, f32 arg4) {
         *(f32 *)arg0 += (f32)(*(s16 *)(p + 6) + *(s16 *)arg2) * arg4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8410668C(u8 *arg0) {
     u8 *record;
     u8 *found;
@@ -319,12 +283,9 @@ void func_8410668C(u8 *arg0) {
         *(f32 *)(arg0 + 0x34) += *(f32 *)(found + 0x28);
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 ParticleMath_LacksBits();
 extern void fragment27_main(u32 *, u32);
-
 
 
 void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
@@ -408,9 +369,7 @@ void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
     }
   }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
     extern void func_84100020(u8 *, s32);
     extern s16 D_84190160[2], D_84190164;
@@ -507,11 +466,8 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void fragment27_main(u32 *, u32);
-
 
 
 void func_84106F34(u8 *arg0, u8 *arg1) {
@@ -557,9 +513,7 @@ void func_84106F34(u8 *arg0, u8 *arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -618,9 +572,7 @@ void func_84107170(u8 *arg0, u8 *arg1) {
         D_841901A4 = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_841072BC begin */
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern void func_84100020(u8 *arg0, s32 arg1);
@@ -634,7 +586,6 @@ extern u32 func_8411EE54(u8 *arg0);
 extern s32 func_8411EE5C(u8 *arg0);
 extern s32 func_8411EE64(u8 *arg0);
 extern s32 func_8411EE6C(u8 *arg0);
-
 
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
@@ -713,9 +664,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
     }
 }
 /* mkdraft:func_841072BC end */
-#endif
 
-#ifdef VERSION_US
 void func_841076B8(u8 *root) {
     u8 *child;
     u8 *node;
@@ -741,9 +690,7 @@ void func_841076B8(u8 *root) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_841077E8(u8 *arg0) {
     u8 *obj;
 
@@ -757,9 +704,7 @@ s32 func_841077E8(u8 *arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void fragment27_main(u32 *, u32);
 s32 func_84107838(u8 *arg0) {
     u8 *obj;
@@ -777,9 +722,7 @@ s32 func_84107838(u8 *arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_841078B8(u8 *arg0) {
     u8 *obj;
 
@@ -798,9 +741,7 @@ s32 func_841078B8(u8 *arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84107948(u8 *arg0) {
     u8 *obj;
 
@@ -814,9 +755,7 @@ s32 func_84107948(u8 *arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841072BC();
 extern s32 func_8411E21C(u8 *arg0);
 extern s32 func_8411E224(u8 *arg0);
@@ -888,9 +827,7 @@ s32 func_84107998(u8 *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84107B68(void) {
     s32 i;
     u8 *entry;
@@ -932,4 +869,3 @@ loop:
     entry += 0xC;
     if (i != 64) goto loop;
 }
-#endif

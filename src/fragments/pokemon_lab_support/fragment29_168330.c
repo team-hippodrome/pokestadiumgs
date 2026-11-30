@@ -2,11 +2,6 @@
 #include "fragment29.h"
 
 
-#ifdef VERSION_US
-
-
-
-
 extern u8 D_8800ED50[];
 extern void func_880046EC(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32*,s32*,s32*,s32*,u8,u8,void*);
 extern void func_80044424(s16,s16,s16,s16,s16,s16,s16,s16,s32,s32);
@@ -151,7 +146,6 @@ done:
 // truncate the call result for the s16 local and the frame becomes 0x28; retail keeps the
 // result unreduced in $v0 and a 0x20 frame.
 extern s16 Input_GetRepeatedDPad(void); // FAKE: declared s16 (real return type s32, //@src/4AAD0.c); diff score 58 with the s32 prototype.
-
 
 
 void func_88002720(s16 *arg0, u16 arg1, s32 *arg2) {
@@ -704,7 +698,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_88005740(void);
 
 
-
 void func_88004180(void)
 {
   u8 *node;
@@ -890,4 +883,3 @@ void func_88004990(u8 slot, u8 amount) {
         *(s8 *)(inner + 0x20) += amount + 1;
     }
 }
-#endif

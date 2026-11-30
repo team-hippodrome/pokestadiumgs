@@ -2,10 +2,8 @@
 #include "fragment14.h"
 
 
-#ifdef VERSION_US
 /* Keep the original named rodata ahead of this file's seven switch tables. */
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/14/fragment14_F81B0/D_81312180.s")
-
 
 
 extern void func_81310894(void *, s32);
@@ -287,7 +285,6 @@ extern void *func_81609530(s32);
 extern void func_8130E99C(u8 *, s32, s32, u8 *);
 extern void func_81300730(void *, s32);
 extern void func_81311CFC(void *);
-
 
 
 void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
@@ -1038,4 +1035,3 @@ s32 func_813022F4(void *arg0, void *arg1) {
     }
     return 0;
 }
-#endif

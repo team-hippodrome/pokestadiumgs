@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
@@ -434,11 +433,8 @@ typedef struct {
     u8 pad_21D8[0x16]; u16 unk_21EE;
 } State_87F0F480;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void fragment64_main(s32 value);
 void func_87F00030(void);
 void func_87F00138(void);
@@ -593,6 +589,5 @@ void func_87F0F3E4(void *arg0);
 void StageLoader_UpdateSegments(void);
 u32 func_87F0F468(void);
 s32 func_87F0F480(State_87F0F480 *arg0);
-#endif
 
 #endif // _FRAGMENT64_H_

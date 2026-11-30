@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_func_80067300 {
     s16 unk_00;
@@ -50,11 +49,8 @@ typedef struct UnkCAE0 {
     s16 unk_0E;
 } UnkCAE0;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_80067300(u8 *arg0);
 void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1);
 void func_800675F8(void *arg0);
@@ -62,6 +58,5 @@ s32 func_800678CC(s32 arg0);
 void func_80067AE0(s32 arg0, s32 *arg1, s32 *arg2);
 s32 func_80067B48(s32 arg0);
 void func_80067B8C(void);
-#endif
 
 #endif // _67F00_H_

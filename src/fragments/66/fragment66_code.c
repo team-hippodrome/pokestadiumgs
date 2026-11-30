@@ -4,13 +4,11 @@
 static F66OutputBounds sFirstBounds;
 static F66OutputBounds sSecondBounds;
 
-#ifdef VERSION_US
 static u8 sBoundsToViewGap[0x7D0];
 static F66OwnedViewPrefix sOwnedView;
 static u8 sViewToEventGap[0x2918];
 extern F66ViewState D_82E06138;
 extern s32 D_82E05650;
-
 
 
 #ifndef CC_CHECK
@@ -23,7 +21,6 @@ extern struct F66Record D_82E05968[100];
 #define F66_TIMERS ((F66Timer *)&D_82E07130)
 extern F66TimerTable D_82E04F84;
 extern s32 func_82E00E5C(s32, u8 *);
-
 
 
 s32 func_82E00020(s32 arg0, u8 *arg1) {
@@ -65,9 +62,7 @@ s32 func_82E00020(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80087E50[];
 // Depends on the file's existing func_82E00020 declarations: F66RecView,
 // F66Timer, D_82E05968, F66_RECS and F66_TIMERS (fragment66_code.c).
@@ -115,9 +110,7 @@ s32 func_82E0048C(s32 phase, u8 *memory) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* Same storage as D_82E06138 (aliases.ld), with the callback's coordinate view.
  * Keep the direct scalar store separate from the following structured accesses. */
 extern F66ViewState D_82E06138_view;
@@ -147,9 +140,7 @@ s32 func_82E00700(s32 kind, u8* event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E05650;
 s32 func_82E007F0(s32 arg0, u8 *arg1) {
     switch (arg0) {
@@ -165,9 +156,7 @@ s32 func_82E007F0(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E00868 begin */
 extern s32 D_82E05650;
 extern s32 D_82E05948;
@@ -230,9 +219,7 @@ s32 func_82E00868(s32 kind, void *data) {
     return 0;
 }
 /* mkdraft:func_82E00868 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E07C60[], D_82E07DF0[], D_82E07F80[], D_82E08110[], D_82E082A0[], D_82E08430[], D_82E088E0[], D_82E08750[];
 extern F66ViewState D_82E06138;
 extern s32 func_8004C874(s32, s32);
@@ -359,9 +346,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E0710C, D_82E07110, D_82E07114, D_82E07118, D_82E0711C, D_82E07120, D_82E07124;
 s32 func_82E017E0(s32 kind, u8* event) {
     switch (kind) {
@@ -391,9 +376,7 @@ s32 func_82E017E0(s32 kind, u8* event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E05650;
 s32 func_82E01898(s32 kind, u8* event) {
     s32 numerator = 5;
@@ -413,9 +396,7 @@ s32 func_82E01898(s32 kind, u8* event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82E019B0(s32 arg0, u8 *arg1) {
     switch (arg0) {
         case 0:
@@ -428,9 +409,7 @@ s32 func_82E019B0(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E01A00 begin */
 extern F66ViewState D_82E06138;
 extern s32 D_82E05650;
@@ -479,9 +458,7 @@ s32 func_82E01A00(s32 kind, u8 *state)
   return 0;
 }
 /* mkdraft:func_82E01A00 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_80087200;
 s32 func_82E01CE8(s32 kind, u8 *event) {
     static s32 D_82E05444 = 1;
@@ -614,9 +591,7 @@ s32 func_82E01CE8(s32 kind, u8 *event) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82E02378(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
@@ -654,9 +629,7 @@ s32 func_82E02378(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82E05650;
 s32 func_82E0248C(s32 arg0, u8 *arg1) {
     s32 mode;
@@ -674,9 +647,7 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern s32 main_pool_get_available(void);
 extern void* MainPool_AllocState(s32, s32);
@@ -713,9 +684,7 @@ void func_82E02508(void) {
     func_82E04040(D_82E0543C++);
     func_80021ED8(0x52);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
@@ -766,9 +735,7 @@ void func_82E02658(void) {
     func_800503A4(D_82E0760C);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
@@ -797,9 +764,7 @@ s32 func_82E02828(s32 arg0) {
     }
     return state;
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_800086A4(s32);
 extern void func_80064D28();
@@ -817,9 +782,7 @@ void func_82E028D0(void) {
         func_82E02658();
     } while (var_s0 != 3);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E0292C begin */
 extern s32 func_80055948(s32);
 extern void func_80055EF0(void *, s32);
@@ -865,17 +828,13 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     return D_82E07610;
 }
 /* mkdraft:func_82E0292C end */
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 void Font_EndTexturedTextRendering_fragment66(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82E05450; }
-#endif
 
 void func_82E02A9C(void) {
 }
 
-#ifdef VERSION_US
 /* mkdraft:func_82E02AA4 begin */
 void func_82E02AA4(s32 arg0) {
     s32 i;
@@ -898,9 +857,7 @@ void func_82E02AA4(s32 arg0) {
     }
 }
 /* mkdraft:func_82E02AA4 end */
-#endif
 
-#ifdef VERSION_US
 extern void Font_EndTexturedTextRendering_fragment66();
 extern void func_82E02AA4(s32);
 
@@ -908,9 +865,6 @@ void func_82E02CA4(s32 arg0) {
     Font_EndTexturedTextRendering_fragment66();
     func_82E02AA4(arg0);
 }
-#endif
-
-#ifdef VERSION_US
 
 
 void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2)
@@ -921,9 +875,7 @@ void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2)
   s32 c0;
  do { c0 = arg0; height = 0xF0; for (var_t4 = arg1; var_t4 < (arg1 + height); var_t4 += 6) { temp_t5 = var_t4 + 6; { Gfx *_g = D_800D0510++; _g->words.w1 = (u32) arg2; _g->words.w0 = 0xFD10013F; } { Gfx *_g = D_800D0510++; _g->words.w1 = 0x07080200; _g->words.w0 = 0xF510A000; } arg2 += 0xF00; { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE6000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF4000000; _g->words.w1 = 0x074FC014; } gDPPipeSync(D_800D0510++); { Gfx *_g = D_800D0510++; _g->words.w1 = 0x80200; _g->words.w0 = 0xF510A000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF2000000; _g->words.w1 = 0x4FC014; } { Gfx *_g = D_800D0510++; _g->words.w0 = (((((c0 + 0x140) << 2) & 0xFFF) << 0xC) | 0xE4000000) | ((temp_t5 << 2) & 0xFFF); _g->words.w1 = (((c0 << 2) & 0xFFF) << 0xC) | ((var_t4 << 2) & 0xFFF); } { Gfx *_g = D_800D0510++; _g->words.w1 = 0; _g->words.w0 = 0xE1000000; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xF1000000; _g->words.w1 = 0x04000400; } } } while (0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Font_EndTexturedTextRendering_fragment66(void);
 extern void func_82E02CCC(s32, s32, s32);
 void func_82E02EB0(s32 arg0, s32 arg1, s32 arg2) {
@@ -933,9 +885,7 @@ void func_82E02EB0(s32 arg0, s32 arg1, s32 arg2) {
 void func_82E02EB0_padding(void) {}
 void func_82E02EB0_padding2(void) {}
 void func_82E02EB0_padding3(void) {}
-#endif
 
-#ifdef VERSION_US
 void func_82E02F00(s32 x, s32 y, u8 opacity) {
     gSPDisplayList(D_800D0510++, D_82E05500);
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255 - opacity);
@@ -943,9 +893,7 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
                            (x + 320) << 2, (y + 240) << 2,
                            G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
 }
-#endif
 
-#ifdef VERSION_US
 #define PH82E05950 ((F66Phase *)&D_82E05950)
 extern void func_8003F114(u8*, s32, s32, s32);
 extern void func_8003F1DC(void*);
@@ -1104,9 +1052,6 @@ void func_82E030B0(void) {
     *(s16 *)(D_82E057C8 + 0x20) = rot;
     *(s16 *)(D_82E05660 + 0x20) = *(s16 *)(D_82E057C8 + 0x20);
 }
-#endif
-
-#ifdef VERSION_US
 
 
 void func_82E0393C(void) {
@@ -1212,9 +1157,7 @@ void func_82E0393C(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F1DC(void*);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
@@ -1280,9 +1223,7 @@ void func_82E04040(s32 scene) {
     func_82E0424C(scene);
     func_82E04734();
 }
-#endif
 
-#ifdef VERSION_US
 void func_82E0424C(s32 arg0) {
     s32 pad[5];
     s32 i;
@@ -1339,9 +1280,7 @@ void func_82E0424C(s32 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern F66Record D_82E05968[100];
 extern s32 D_82E05948, D_82E0594C;
 void func_82E04734(void) {
@@ -1353,13 +1292,10 @@ void func_82E04734(void) {
         D_82E05968[i].old = D_82E05968[i].source;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-
 
 
 void func_82E047C4(s32 arg0) {
@@ -1414,9 +1350,7 @@ void func_82E047C4(s32 arg0) {
         if (count == 0xF510A000) { }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void GeoRender_ApplyMaterialState();
 extern void func_82E047C4(s32);
 s32 func_82E04AE4(s32 arg0, s32 arg1) {
@@ -1426,9 +1360,7 @@ s32 func_82E04AE4(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82E04B28 begin */
 extern Gfx *D_800D0510;
 extern Gfx *Gfx_AllocDisplayList(s32);
@@ -1485,9 +1417,7 @@ void func_82E04B28(s32 arg0) {
     }
 }
 /* mkdraft:func_82E04B28 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_82E04B28(s32);
 s32 func_82E04E60(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5)) {
@@ -1496,4 +1426,3 @@ s32 func_82E04E60(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif

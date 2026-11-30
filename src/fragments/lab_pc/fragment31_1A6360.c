@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 // Coordinate prefix; func_8800225C updates y from the active row and row height.
 //@src/fragments/29/fragment29_167940.c
 extern void *D_8800EF54;
@@ -155,4 +154,3 @@ void LabPC_StartStatChangeAnimation(void) {
     D_8800EF54 = motion;
     D_88234746 = 1;
 }
-#endif

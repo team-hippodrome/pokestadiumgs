@@ -2,7 +2,6 @@
 #include "fragment50.h"
 
 
-#ifdef VERSION_US
 struct S1_GraphNode;
 struct S1_MemoryBlock;
 
@@ -91,4 +90,3 @@ void SceneAux_LoadResources(void) {
     func_87F024F4(D_8620E198 + 472380, D_8620E198 + 472400, 4);
     SceneAux_CreateModels();
 }
-#endif

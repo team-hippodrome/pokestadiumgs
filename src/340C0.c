@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "340C0.h"
 
-#ifdef VERSION_US
 
 void GbAudio_UpdateSquare1Registers(u8 channel) {
     if ((&D_800D2B78 + channel * 0x3C)[0x14] & 8) {
@@ -165,7 +164,6 @@ void func_80033ACC(u8 arg0) {
 /* mkdraft:func_80033B04 begin */
 extern u8 D_800D2B78;
 extern u16 D_800D2B44;
-
 
 
 void func_80033B04(u8 arg0) {
@@ -555,7 +553,6 @@ u8 func_800347E8(u8 arg0) {
 /* mkdraft:func_80034838 begin */
 
 
-
 s32 func_80034838(u8 arg0, u8 arg1, u8 arg2)
 {
   u8 shift;
@@ -778,4 +775,3 @@ u8 GbAudio_GetActiveChannelMask(void) {
     return mask;
 }
 
-#endif

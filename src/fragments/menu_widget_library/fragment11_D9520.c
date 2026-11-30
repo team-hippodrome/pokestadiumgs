@@ -2,7 +2,6 @@
 #include "fragment11.h"
 
 
-#ifdef VERSION_US
 s32 func_81601980(s32 *arg0, s32 arg1) {
     return arg0[arg1 / 32] & (1 << (arg1 % 32));
 }
@@ -33,8 +32,6 @@ extern s32 GbSave_GetPortAvailability(s32);
 extern s32 func_8005CB38(s32, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_80062304(u8 *);
-
-
 
 
 void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
@@ -225,4 +222,3 @@ s32 func_816021E8(u8 *arg0, u8 arg1) {
     }
     return 0;
 }
-#endif

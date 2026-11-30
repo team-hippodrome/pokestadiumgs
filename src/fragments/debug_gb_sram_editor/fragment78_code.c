@@ -2,7 +2,6 @@
 #include "fragment78.h"
 
 
-#ifdef VERSION_US
 // Hex number editor state, laid out like the numeric view of fragment77's
 // F77EditorState; func_8F90083C clamps the entered value (words[5]) to 0-255.
 //@src/fragments/77/fragment77_code.c
@@ -72,7 +71,6 @@ extern u8 func_80060AAC(u8 arg0);
 /* The five format strings are function-local static arrays. Block-scope statics emit
    into .rodata at this point of the translation unit, before func_8F901078's switch
    table, which is retail's order: these strings at 0x00..0x28, the table at 0x28..0x68. */
-
 
 
 void func_8F900284(void)
@@ -276,7 +274,6 @@ s32 func_8F9009E8(void) {
 }
 
 /* mkdraft:func_8F900A6C begin */
-
 
 
 u16 func_8F900A6C(s32 arg0) {
@@ -640,4 +637,3 @@ s32 fragment78_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x53524544);
     return 0;
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 codeOffs[16];
@@ -33,14 +32,10 @@ typedef struct {
     s16 chromaDcPred2;
 } JpegMcuState;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 Jpeg_DecodeMcus(JpegMcuConfig* config, s16* output, u32 mcuCount, u8 resume, JpegMcuState* state);
 s32 Jpeg_DecodeBlock(JpegHuffmanTable* dcTable, JpegHuffmanTable* acTable, s16* coefficients, s16* dcPredictor);
 s32 Jpeg_DecodeHuffmanSymbol(JpegHuffmanTable* hTable, s16* outCoeff, s8* outZeroCount);
-#endif
 
 #endif // _C890_H_

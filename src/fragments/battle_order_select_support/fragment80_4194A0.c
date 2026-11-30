@@ -2,7 +2,6 @@
 #include "fragment80.h"
 
 
-#ifdef VERSION_US
 s32 fragment80_main(const u8 *arg0) {
     return *(u16 *)(*(u8 **)(arg0 + 0x1C) + 0x2E) < *(u16 *)(*(u8 **)(arg0 + 0x18) + 0x2E);
 }
@@ -215,7 +214,6 @@ void func_84200968(u8 *arg0) {}
 
 /* mkdraft:func_84200970 begin */
 extern u8 func_80062F2C(u8);
-
 
 
 void func_84200970(u8 *arg0) {
@@ -514,4 +512,3 @@ void func_84200970(u8 *arg0) {
     }
 }
 /* mkdraft:func_84200970 end */
-#endif

@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_8418B780[] = "maxHitWaza = %11s\n";
 const char D_8418B794[] = "now %11s atk %d dmg %d aph %d dph %d\n";
@@ -386,7 +385,6 @@ extern s32 func_8414A3C0(s32, u32);
 extern s32 func_84156800(u8 *, s32);
 
 
-
 void func_84149294(u8 arg0) {
     // IDO assigns spill slots in declaration order: idx -> 0x20(sp),
     // add -> 0x28(sp), ptr -> 0x1c(sp). Declaring add after ptr moves it to
@@ -705,7 +703,6 @@ extern s8 func_80062D5C(u8);
 extern u8 func_80062D98(u8);
 
 
-
 void func_84149D54(void *arg0, u8 arg1, u8 arg2) {
     u8 *records;
     s32 *info;
@@ -794,7 +791,6 @@ void func_84149F74(u8 *arg0) {
 
 /* mkdraft:func_84149FB8 begin */
 extern u8 func_80063660(u8);
-
 
 
 void func_84149FB8(u8 *arg0) {
@@ -936,4 +932,3 @@ u8 func_8414A2D0(void) {
 u8 func_8414A2DC(void) {
     return D_84187064;
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment3.h"
 
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 s32 func_8004C4B0(s32 value);
 void fragment3_main(void *arg0) {
@@ -253,4 +252,3 @@ void func_81A005FC(s32 x, s32 y, s32 width, s32 height) {
                              (tile_width * 3) << 5, 0, 1024, 0, 0);
     }
 }
-#endif

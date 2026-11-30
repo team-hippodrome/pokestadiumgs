@@ -2,7 +2,6 @@
 #include "fragment65.h"
 
 
-#ifdef VERSION_US
 extern f32 D_87D007D0, D_87D007D4, D_87D007E0;
 extern void MtxF_Identity(f32*);
 extern void MtxF_Copy(void*, void*);
@@ -202,4 +201,3 @@ void func_87D00720(f32* a, f32* b, F65Vec2* direction, f32* out, f32* length)
     *length = sqrtf((out[1] * out[1]) + (out[0] * out[0]));
 }
 
-#endif

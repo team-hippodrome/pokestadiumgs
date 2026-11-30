@@ -2,7 +2,6 @@
 #include "fragment28.h"
 
 
-#ifdef VERSION_US
 extern void main_pool_push_state(s32 arg0);
 extern void main_pool_pop_state(s32 arg0);
 extern void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1);
@@ -30,4 +29,3 @@ s32 fragment28_main(UNUSED s32 arg0, UNUSED s32 arg1) {
     main_pool_pop_state(0x4241544C);
     return 0;
 }
-#endif

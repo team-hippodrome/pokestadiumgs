@@ -4,7 +4,6 @@
 extern s32 D_8800687C;
 
 
-#ifdef VERSION_US
 s32 func_88400020(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         D_884017E4 = arg1;
@@ -475,4 +474,3 @@ s32 fragment33_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x5A4F4F4D);
     return 0;
 }
-#endif

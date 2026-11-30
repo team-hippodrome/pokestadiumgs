@@ -2,7 +2,6 @@
 #include "fragment13.h"
 
 
-#ifdef VERSION_US
 struct S1_MainPoolState;
 struct S1_unk_D_86002F58_004_000;
 extern struct S1_unk_D_86002F58_004_000 *func_80038894(struct S1_MainPoolState *, void *, s16, struct S1_Vec3f *, struct S1_Vec3s *, struct S1_Vec3f *);
@@ -56,8 +55,6 @@ void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5)
 /* mkdraft:func_824001C0 begin */
 extern u8 D_82407370[];
 extern s32 func_80071ADC(s32 arg0, s32 arg1);
-
-
 
 
 void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -127,4 +124,3 @@ void *func_82400520(void *arg0, void *arg1) {
     *(void **)((u8 *)target + 0xCA8) = arg1;
     return target;
   }
-#endif

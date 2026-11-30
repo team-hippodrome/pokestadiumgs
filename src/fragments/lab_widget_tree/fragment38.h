@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct ModelPreviewState ModelPreviewState;
 
@@ -66,11 +65,8 @@ typedef struct LabPCMoveDetailsColor {
     u8 red, green, blue;
 } LabPCMoveDetailsColor;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 u8 * fragment38_main(void);
 void LabPC_InitEvolutionView(void);
 void func_88900494(void);
@@ -104,6 +100,5 @@ void func_88903B00(void);
 void LabPC_CloseMessageDialog(void);
 void func_88903BB4(void);
 void func_88903C28(void);
-#endif
 
 #endif // _FRAGMENT38_H_

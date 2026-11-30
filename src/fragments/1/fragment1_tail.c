@@ -2,7 +2,6 @@
 #include "controller.h"
 #include "fragment1.h"
 
-#ifdef VERSION_US
 extern void func_83503048(void);
 extern void func_835034A8(void);
 void func_835035F0(void) {
@@ -99,7 +98,6 @@ extern void func_80047610(void);
 extern void func_8004C398(void);
 
 
-
 s32 func_83503918(s32 arg0, void *arg1) {
     s32 sp24;
 
@@ -135,4 +133,3 @@ s32 func_83503918(s32 arg0, void *arg1) {
     return 0;
 }
 /* mkdraft:func_83503918 end */
-#endif

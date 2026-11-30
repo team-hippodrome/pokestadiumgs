@@ -2,7 +2,6 @@
 #include "3E40.h"
 
 
-#ifdef VERSION_US
 u32 Memmap_GetFragmentVaddr(u32);
 u32 Memmap_GetSegmentVaddr(u32);
 u32 func_8000339C(void);
@@ -152,4 +151,3 @@ s32 Util_CheckStubMemArea(u64 *ptr) {
     }
     return ret * sizeof(*ptr);
 }
-#endif

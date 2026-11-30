@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u32 index;
@@ -35,8 +34,6 @@ extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87E13558(void *, f32, f32, f32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-
-
 
 
 void func_87E01868(void) {
@@ -113,8 +110,6 @@ extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B24C(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-
-
 
 
 void func_87E01B50(void *arg0)
@@ -298,8 +293,6 @@ extern void func_87E0168C(s32, s32, s32);
 extern s32 func_87E01F0C(u32);
 extern void func_87F0277C(void *);
 extern s32 func_87F0E610(u8 *, u8 *);
-
-
 
 
 s32 func_87E021CC(u32 arg0) {
@@ -486,4 +479,3 @@ void func_87E02794(void *arg0, s32 arg1) {
     func_87E02470(arg0);
     func_87E01DB4(arg0);
 }
-#endif

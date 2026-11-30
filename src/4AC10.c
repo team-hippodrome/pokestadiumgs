@@ -2,7 +2,6 @@
 #include "4AC10.h"
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_80044270(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
@@ -333,4 +332,3 @@ void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     GfxRect_DrawTextured(arg0 + arg2 - *(u16 *)(arg4 + 0), arg1 + arg3 - *(u16 *)(arg4 + 2), *(u16 *)(arg4 + 0),
                          *(u16 *)(arg4 + 2), tex_s, 0, -0x400, 0x400, 0);
 }
-#endif

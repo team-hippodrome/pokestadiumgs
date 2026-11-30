@@ -3,7 +3,6 @@
 #include "fragment47.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_86004840 begin */
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
@@ -620,7 +619,6 @@ extern s32 D_8600E0DC;
 extern f64 D_8600E100;
 
 
-
 void func_86005B3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4) {
     u8 *base;
     u8 *node;
@@ -1179,7 +1177,6 @@ extern void func_87F022F0(void);
 extern void func_87F0C88C(void *);
 
 
-
 void func_86006F20(u8 *arg0) {
     s32 i;
     u8 *p;
@@ -1321,7 +1318,6 @@ extern void func_860021C4(s32, s32, f32, void *, s32);
 // func_86003EFC(ptr, 7) still has to run on, and 0x6660 is 4 slots.
 
 
-
 void func_86007428(s32 arg0) {
     s32 i;
     s32 offset;
@@ -1448,4 +1444,3 @@ void func_860076EC(s32 arg0) {
     }
 }
 /* mkdraft:func_860076EC end */
-#endif

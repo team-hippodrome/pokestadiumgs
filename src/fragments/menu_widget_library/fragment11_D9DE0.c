@@ -2,7 +2,6 @@
 #include "fragment11.h"
 
 
-#ifdef VERSION_US
 extern u32 D_800D0510;
 
 // 640x480 sprite rectangle clipper: clips the caller's logical rectangle to the
@@ -648,7 +647,6 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 
 
-
 void func_81605598(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
     gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x119623, 0xFF2FFFFF);
@@ -758,7 +756,6 @@ extern void func_800495BC();
 extern const char D_8160C0C0[];
 
 
-
 void func_8160615C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
     gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 255, 255, 255, 255.0f * arg3);
@@ -829,7 +826,6 @@ void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 extern u32 D_800D0510;
 
 
-
 void func_81606694(s32 arg0, s32 arg1, s32 arg2) {
     // FAKE: the u16 narrowing of s is invisible in the target code: _SHIFTL takes s - corr
     // and masks it to 16 bits, so truncating s here changes no instruction. It decides only
@@ -870,7 +866,6 @@ extern void func_816077B8(u16, u16, u16);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-
 
 
 void func_816068C0(s32 arg0, s32 arg1, u16 arg2, u16 arg3) {
@@ -1541,7 +1536,6 @@ extern void func_800499EC(void);
 extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 
 
-
 void func_81609170(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 arg7, s32 arg8) {
     s32 temp_t0;
     s32 temp_v0;
@@ -1598,7 +1592,6 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(u8, u8, u8, s32);
 extern void func_800495F8(s32, s32, s32, s32);
 extern void func_800499EC(void);
-
 
 
 void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
@@ -1775,4 +1768,3 @@ void func_81609DC0(void (*arg0)(s32, s32, s32 *, s32 *, s32), u8 *arg1, s32 arg2
     }
 }
 
-#endif

@@ -2,8 +2,6 @@
 #include "fragment20.h"
 
 
-#ifdef VERSION_US
-
 // The free-slot scan advances by 2068 bytes; update wraps the point index at 256.
 extern void func_82603D70(RecordTrail *, s32, s32);
 extern s32 func_8004C990(s32, s32);
@@ -74,7 +72,6 @@ void TrailEffect_Advance(RecordTrail *arg0, s32 arg1) {
 
 /* mkdraft:func_82603D70 begin */
 extern Gfx *D_800D0510;
-
 
 
 void func_82603D70(RecordTrail *arg0, s32 arg1, s32 arg2)
@@ -220,4 +217,3 @@ s32 TrailEffect_DrawAll(void) {
     }
     return (((u16 *)D_826163E0)[0] & 1) != 0;
 }
-#endif

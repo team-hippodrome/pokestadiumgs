@@ -2,8 +2,6 @@
 #include "fragment47.h"
 
 
-#ifdef VERSION_US
-
 extern s32 func_87F04314(s16, s8, s8, s32, s8, s8, s8, s8, s8, void *, void *, void *);
 void func_8600B610(void) {
     *(s32 *)(D_8600DE30 + 0x0) = 6;
@@ -204,4 +202,3 @@ void func_8600CD10(void **arg0, s32 arg1) {
         MainPool_FinalizeAllocation(pool);
     }
 }
-#endif

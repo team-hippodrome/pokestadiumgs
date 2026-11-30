@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 void FourStreamTrail_Init(void) {
     f32 scale;
     TrailStream *stream;
@@ -269,4 +268,3 @@ Gfx* FourStreamTrail_Draw(Gfx* arg0) {
 
     return arg0;
 }
-#endif

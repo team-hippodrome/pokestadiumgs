@@ -3,7 +3,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
 s32 func_87E136F0(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(&D_87E1EC10) + (0))), (*(s32 *)((u8 *)(&D_87E1EC10) + (4))), (*(s32 *)((u8 *)(&D_87E1EC10) + (8))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0xC))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x10))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x14))), 0);
@@ -164,8 +163,6 @@ extern void func_8003F114(void *, s32, s32, s32);
 extern u32 func_8003570C(void);
 
 
-
-
 void func_87E13F84(s32 arg0, s32 arg1) {
     s32 i;
     u8 *item;
@@ -200,7 +197,6 @@ void func_87E13F84(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_87E1425C begin */
 extern f32 D_80088E50[];
-
 
 
 void func_87E1425C(s32 arg0) {
@@ -289,7 +285,6 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
 }
 
 
-
 s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
     u8 *base;
     u8 *entry;
@@ -344,7 +339,6 @@ s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
 /* mkdraft:func_87E146DC begin */
 extern s32 func_87E14578();
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
-
 
 
 s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
@@ -436,7 +430,6 @@ void func_87E14984(void *arg0) {
 /* mkdraft:func_87E14A60 begin */
 extern void * D_87F119DC;
 extern s32 func_87E146DC(void *, s32, s32);
-
 
 
 void func_87E14A60(void) {
@@ -792,4 +785,3 @@ void WidgetTree_OpenMessagePanel_fragment63(u8 *arg0) {
 s32 func_87E15698(u8 *arg0) {
     return *(s32 *)(arg0 + 0x164);
 }
-#endif

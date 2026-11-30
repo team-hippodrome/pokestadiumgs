@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern Vec3f84105880 *func_80035A10(Vec3f84105880 *);
 Vec3f84105880 *func_84105880(Vec3f84105880 *arg0, Vec3f84105880 arg1, Vec3f84105880 arg2) {
     arg0->x = arg2.x - arg1.x;
@@ -94,4 +93,3 @@ void func_84105B90(u8 *arg0) {
     func_84105880((Vec3f84105880 *)(var_s0 + 100),
                   *(Vec3f84105880 *)(var_s0 + 76), *(Vec3f84105880 *)(var_s0 + 64));
 }
-#endif

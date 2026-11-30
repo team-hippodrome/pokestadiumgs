@@ -2,7 +2,6 @@
 #include "4C2E0.h"
 
 
-#ifdef VERSION_US
 extern void _bcopy(u8 *, u8 *, s32);
 extern void main_pool_pop_state(s32);
 extern void main_pool_push_state(s32);
@@ -294,4 +293,3 @@ void func_8004BFC4(s32 arg0, s32 arg1, s16 arg2) {
         (*(s8 *)((u8 *)(((temp_v0 * 0xC) + arg0)) + (8))) = (s8) arg2;
     }
 }
-#endif

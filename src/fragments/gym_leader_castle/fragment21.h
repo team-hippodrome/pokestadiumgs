@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { u8 r, g, b, a; } Func825001F8RGBA;
 
@@ -156,11 +155,8 @@ typedef struct F21Transition9680 {
     u16 flags;
 } F21Transition9680;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_82500020(s32 arg0, void *arg1);
 s32 func_82500064(s32 arg0, s32 arg1);
 s32 func_8250008C(s32 arg0, u8 *arg1);
@@ -188,9 +184,7 @@ void func_82502528(void);
 void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5);
 s16 func_82502924(u8 *arg0);
 void func_82502960(void);
-#endif
 void func_82503748(void);
-#ifdef VERSION_US
 void func_82503840(void);
 void func_825038A4(u8 *arg0);
 s32 func_82503988(void);
@@ -239,6 +233,5 @@ void func_82508268(void);
 void func_825082C8(s16 *arg0);
 void CellularTransition_Draw(void);
 s32 func_82508670(void);
-#endif
 
 #endif // _FRAGMENT21_H_

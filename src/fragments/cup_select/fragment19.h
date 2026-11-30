@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct F19WipeSetup {
     /* 0x00 */ s16 unk_00;
@@ -148,11 +147,8 @@ typedef struct Rec_823053A8 {
     s16 unk_2EE;
 } Rec_823053A8;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8230009C(void);
 s32 func_823000E8(void);
 s32 func_823000F8(void);
@@ -204,6 +200,5 @@ void func_823059D4(void);
 void func_823059F0(void);
 void func_82305A0C(void);
 s32 func_82305A4C(void);
-#endif
 
 #endif // _FRAGMENT19_H_

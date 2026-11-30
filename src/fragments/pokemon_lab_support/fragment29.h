@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
 
@@ -67,11 +66,8 @@ typedef struct {
     void (*update)(void), (*tick)(void), (*done)(void);
 } F29Callbacks;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8800005C(void);
 void func_880002F4(u8 *arg0, s16 arg1);
 u8 * func_88000308(u8 *arg0, s16 arg1);
@@ -123,6 +119,5 @@ void func_8800528C(s32 mode);
 void func_88005C7C(void);
 s32 func_88005CC0(s32 mode, void *value);
 void func_88005F08(void);
-#endif
 
 #endif // _FRAGMENT29_H_

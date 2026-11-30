@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { s16 unk0,unk2,unk4,unk6,unk8,unkA,unkC,unkE; } AnimBlock;
 
@@ -51,15 +50,11 @@ typedef struct { GS_DecodeInner unk_0000; char pad_190[0x1408]; u32 unk_1598[0x4
 
 typedef struct { s16 xRotA; s16 xRotB; s16 flag0; s16 yRotA; s16 yRotB; s16 flag1; s16 zRotA; s16 zRotB; s16 flag2; s16 unkA; s16 unkB; s16 unkC; s16 unkD; } GS_XMc;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, s32 arg2, s32 arg3);
 void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func_80045A80* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, s32 arg7);
 s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, s32 arg2);
 s32 func_800205C0(GS_DecodeState* state, void* arg1);
-#endif
 
 #endif // _20C50_H_

@@ -1,8 +1,5 @@
 #include "229E0.h"
 
-#ifdef VERSION_US
-
-
 
 f32 func_80021DE0(s32 arg0) {
     u8 value = D_80090137[arg0];
@@ -18,7 +15,6 @@ extern u8 D_80090BA8;
 extern s8 D_80090BAC;
 extern void func_80025294();
 extern s32 func_800265B0(u32 arg0, s32 arg1);
-
 
 
 void func_80021ED8(s32 arg0) {
@@ -240,5 +236,3 @@ void func_80022644(u32 arg0) {
 }
 
 
-
-#endif

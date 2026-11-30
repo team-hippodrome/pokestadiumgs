@@ -2,7 +2,6 @@
 #include "fragment51.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_86304920 begin */
 // Point-in-convex-quad test on the XZ plane for the quad point-first-second-third-fourth;
 // ab, bc, cd, da are the 2D cross products of consecutive edge vectors, and the point is
@@ -114,4 +113,3 @@ s32 func_86304CA8(void *arg0, unk_func_86304ACC *arg1, unk_func_86304ACC *arg2,
     return result;
 }
 /* mkdraft:func_86304CA8 end */
-#endif

@@ -5,7 +5,6 @@ extern void *D_80087200;
 extern void func_8AB00B78(s32);
 
 
-#ifdef VERSION_US
 // Quiz debug strings. No retail code references them.
 const char D_8AB11810[] = "Clear ReTest_koumoku[] !!!!!!!!!!!!!\n";
 const char D_8AB11838[] = "InitQuizKentei() start\n";
@@ -99,7 +98,6 @@ extern s32 func_8AC0444C(s32, u8 *);
 extern s32 func_8AC0456C(s32, u8 *);
 extern s32 func_8AB05A6C(s32, u8 *);
 extern s32 func_8AC03D24(s32, u8 *);
-
 
 
 void *func_8AB05B88(void) {
@@ -573,7 +571,6 @@ extern u8 *D_8AB12670;
 extern u8 *D_8AB12674;
 
 
-
 s32 func_8AB06D78(s32 arg0) {
     u16 temp_v0;
     s32 sp20;
@@ -911,7 +908,6 @@ extern s32 func_8AC07AF4(s32, s32, u8 *, u8 *);
 extern void func_8AC075A8(void);
 
 
-
 s32 func_8AB07A34(s32 arg0) {
     static s16 D_8AB16A32;
     s32 result = 0xE;
@@ -1094,7 +1090,6 @@ s32 func_8AB07E6C(s32 arg0) {
 extern void func_8AB00BA4(s32, s32, s32);
 
 
-
 s32 func_8AB07F80(s32 arg0) {
     s16 *D_8AB16A3A_ptr = &D_8AB16A3A;
     s32 result;
@@ -1127,4 +1122,3 @@ s32 func_8AB07F80(s32 arg0) {
     return result;
 }
 /* mkdraft:func_8AB07F80 end */
-#endif

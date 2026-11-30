@@ -2,8 +2,6 @@
 #include "56F90.h"
 
 
-#ifdef VERSION_US
-
 extern void Game_ShutdownAndLoadFragment(s32, s32);
 s32 GbPak_EnableRamAccess(u8 port) {
     s32 result;
@@ -598,4 +596,3 @@ void func_80057970(u8 arg0) {
     D_80128557 &= mask;
     D_80128558 &= mask;
 }
-#endif

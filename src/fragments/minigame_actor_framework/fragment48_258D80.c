@@ -2,7 +2,6 @@
 #include "fragment48.h"
 
 
-#ifdef VERSION_US
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 s32 func_87C02D80(s32 arg0, void *camera) {
@@ -23,8 +22,6 @@ void func_87C02DF0(u8 *arg0, s32 arg1, void *arg2, f32 arg3) {
 extern void func_8003F03C(s32 arg0, void *arg1);
 extern void func_8003F1DC(void *arg0);
 extern void func_8003F114(u8 *arg0, s16 arg1, s16 arg2, void *arg3);
-
-
 
 
 void func_87C02E24(u8 *arg0, void *arg1, void *arg2, void *arg3) {
@@ -141,7 +138,6 @@ void func_87C031B8(u8 *arg0) {
         func_87C00120(arg0 + 0x338 + i * 0x390, 0.1, 0.2, 1.3);
     }
 }
-
 
 
 void *func_87C03370(s32 arg0, s32 arg1) {
@@ -274,4 +270,3 @@ if (k == 240) { }         func_87C02FEC((arg0 + 0x48) + offset, (arg0 + 0x3D8) +
 s32 func_87C0379C(u8 *arg0) {
     return *(s32 *)(arg0 + 0x548);
 }
-#endif

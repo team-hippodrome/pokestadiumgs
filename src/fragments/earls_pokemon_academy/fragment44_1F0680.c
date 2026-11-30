@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 extern struct Fragment44RowJob D_8AF2BDF8;
 
 extern Gfx *D_800D0510;
@@ -41,7 +40,6 @@ void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index
     func_800495F8((s32)*(u16 *)(image + 4) / 2, *(u16 *)(image + 6) - font_height, 1, D_8AF28940, (char *)func_8004B7A4((s16)code));
     func_800499EC();
 }
-
 
 
 s32 func_8AF02584(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, s16 arg4) {
@@ -337,7 +335,6 @@ void func_8AF02DA4(s32 arg0, s32 arg1) {
 extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 
-
 void func_8AF02DD0(void *arg0) {
     u8 *image;
     s32 width;
@@ -476,8 +473,6 @@ extern void func_8AC007FC(void);
 extern void func_8AF00130(s32);
 extern void *D_8AF263C0;
 extern void Fragment44_ShiftActiveScrollRecords(void *, s16);
-
-
 
 
 s32 func_8AF0326C(s32 *arg0)
@@ -623,4 +618,3 @@ s32 func_8AF0326C(s32 *arg0)
   return 0;
 }
 /* mkdraft:func_8AF0326C end */
-#endif

@@ -2,7 +2,6 @@
 #include "fragment21.h"
 
 
-#ifdef VERSION_US
 // The transition state and flags share this loader-cleared runtime record.
 //@src/2CA0.c
 static F21Transition9680 sTransition9680;
@@ -53,7 +52,6 @@ s32 CellularTransition_FindEmptyNeighbors(s32 *arg0, u8 *arg1, s32 arg2, s16 *ar
 }
 
 /* mkdraft:func_82508014 begin */
-
 
 
 void func_82508014(s16 *arg0) {
@@ -247,7 +245,6 @@ s32 func_825085E4(void) {
 /* mkdraft:func_82508620 begin */
 
 
-
 s32 func_82508620(void) {
     F21Transition9680 *fields = &sTransition9680;
     s32 result = 0;
@@ -269,4 +266,3 @@ s32 func_8250865C(void) {
 s32 func_82508670(void) {
     return D_82509680 == 0;
 }
-#endif

@@ -2,7 +2,6 @@
 #include "44300.h"
 
 
-#ifdef VERSION_US
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
 
 extern s32 main_pool_get_available(void);
@@ -301,7 +300,6 @@ extern s32 func_80041FD0(s32, u16, Adj44300, s32);
 extern Adj44300 func_8003F5AC(u8 *);
 
 
-
 s32 func_80043E70(u8 *arg0, s32 arg1) {
     s32 result = -1;
 
@@ -388,7 +386,6 @@ typedef struct B4410Value B4410Value; typedef struct B4410Entry B4410Entry; type
 s32 func_8004410C(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
 
 
-
 s32 func_80044144(unk_func_80044144_arg0* arg0) {
     s32 var_v1 = 1;
     s32 var_v0;
@@ -423,4 +420,3 @@ s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern s8 D_80094CF4; void func_80044250(s8 value) { D_80094CF4 = value; }
-#endif

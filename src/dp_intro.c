@@ -2,7 +2,6 @@
 #include "dp_intro.h"
 
 
-#ifdef VERSION_US
 #define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
 typedef struct S1_UnkStruct80001380 S1_UnkStruct80001380;
 struct S1_UnkStruct80001380 {
@@ -32,9 +31,7 @@ void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {
     arg0->task.t.output_buff_size = D_800CC5B0;
     osCreateMesgQueue(&arg0->queue, &arg0->mesg, 1);
 }
-#endif
 
-#ifdef VERSION_US
 
 extern void Sched_SubmitTask(void *, s32);
 void func_80001684(void *arg0, void *arg1, s32 arg2) {
@@ -42,9 +39,7 @@ void func_80001684(void *arg0, void *arg1, s32 arg2) {
     *(u32 *)((u8 *)arg0 + 0x54) = *(u32 *)((u8 *)arg1 + 8);
     Sched_SubmitTask(arg0, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 
 extern s32 osTvType;
 extern OSViMode osViModeTable[];
@@ -66,9 +61,7 @@ void Vi_SelectMode(s8 arg0, s8 arg1) {
         osViSetYScale(*(f32 *)(leoDiskID + 0xA8C));
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8000177C(u8 *arg0) {
     if (arg0 == NULL) {
@@ -88,11 +81,6 @@ void func_8000177C(u8 *arg0) {
         leoDiskID[0xA93] = arg0[3];
     }
 }
-#endif
-
-#ifdef VERSION_US
-
-
 
 
 extern FourWords D_800AB470;
@@ -196,9 +184,7 @@ s32 func_800017F8(void) {
 }
 
 #undef ctx
-#endif
 
-#ifdef VERSION_US
 
 extern s32 func_80004F34(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
@@ -212,7 +198,6 @@ void DisplayWorker_DrainEvents(void) {
     }
     func_80004F34(leoDiskID);
 }
-#endif
 
 extern void __osSetFpcCsr(u32);
 extern void func_80001FA8(u8 *, u8, u8, u8, u8, s32, s32, s32);
@@ -251,7 +236,6 @@ void func_80001B20(UNUSED void *arg0) {
 void func_80001CA8(void) {
 }
 
-#ifdef VERSION_US
 
 s32 func_80001CB0(arg0)
 s32 arg0;
@@ -268,16 +252,12 @@ set_result:
 done:
     return result;
 }
-#endif
 
 void func_80001CD4(void) {
 }
 
-#ifdef VERSION_US
 s32 func_80001CDC(s32 arg0) { return func_80001CB0(arg0); }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001CDC(s32);
 extern void func_80001B20(void *);
 extern s32 func_800071A4(s32, s32, s32, s32, s32);
@@ -303,13 +283,9 @@ void Thread5_CreateThread(void) {
     Display_ClearFramebufferLine(1);
     func_80003F74(D_800AB4A0, (u8 *)0xB0000B70, (u8 *)0xB0000C70, 0);
 }
-#endif
 
-#ifdef VERSION_US
 void Display_ClearFramebufferLine(u16 color) { s32 width = 640; u16 *buf = *(u16 **)(*(u8 **)(leoDiskID + 0x9E0) + 8); while (width-- > 0) { *buf++ = color; } osWritebackDCache(*(void **)(*(u8 **)(leoDiskID + 0x9E0) + 8), 0x500); }
-#endif
 
-#ifdef VERSION_US
 
 extern u8 *D_800AB3C0;
 s32 func_80001E70(void) {
@@ -325,38 +301,26 @@ s32 func_80001E70(void) {
     } while (count-- > 0);
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 Display_GetFramebufferClearColor(void) { u8 *ptr = *(u8 **)(D_800AB3C0 + 8); return *(u16 *)ptr; }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_800AB3C0; extern void *osViGetCurrentFramebuffer(void);
 s32 Display_IsCurrentFramebuffer(void) { s32 result = 0; if (osViGetCurrentFramebuffer() == *(void **)(D_800AB3C0 + 8)) result = 1; return result; }
-#endif
 
-#ifdef VERSION_US
 void Display_WaitForCompletion(void) { extern OSMesgQueue D_800AB3E4; osRecvMesg(&D_800AB3E4, NULL, OS_MESG_BLOCK); }
-#endif
 
-#ifdef VERSION_US
 
 void Display_QueueFramebufferRequest(s32 arg0) {
     osSendMesg(&D_800AB3CC, (OSMesg)arg0, NULL);
 }
-#endif
 
-#ifdef VERSION_US
 void Display_WaitForFrames(s32 arg0) {
     while (arg0-- > 0) {
         Display_QueueFramebufferRequest(0);
         Display_WaitForCompletion();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7) {
     arg0[1] = arg1;
     arg0[2] = arg2;
@@ -366,47 +330,30 @@ void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 a
     *(s32 *)(arg0 + 8) = arg6;
     *(s32 *)(arg0 + 0xC) = arg7;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_80001FE4(void) {
     return D_800AB49C;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
-#endif
 
-#ifdef VERSION_US
 u8 func_80002014(void) {
     return D_800AB46B;
 }
-#endif
 
-#ifdef VERSION_US
 void Display_ApplyPendingVideoMode(void) { extern u8 leoDiskID[]; Vi_SelectMode(*(s8 *)(leoDiskID + 0xAB1), *(s8 *)(leoDiskID + 0xAB2)); }
-#endif
 
-#ifdef VERSION_US
 s32 func_8000204C(void) { extern u8 leoDiskID[]; s32 ready = 1; if (*(s32 *)(leoDiskID + 0xAA4) != 0) ready = *(s32 *)(leoDiskID + 0xA2C) > 0; return ready; }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_800871D0;
 void Display_EnableBlackout(void) {
     D_800871D0 = 1;
 }
-#endif
 
-#ifdef VERSION_US
 void func_80002084(void) {
     D_800871D0 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_80002090(void) {
     return D_800AB46C;
 }
-#endif

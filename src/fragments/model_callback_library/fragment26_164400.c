@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_8009491C;
 extern u16 D_80094904;
 // Configures two wrapping RGBA16 tiles with offsets derived from the frame counter.
@@ -41,4 +40,3 @@ void DisplayList_InitScrollingDualTexture(s32 phase, ScrollingDualTextureState26
         DisplayList_BuildScrollingDualTexture(gfx, addresses);
     }
 }
-#endif

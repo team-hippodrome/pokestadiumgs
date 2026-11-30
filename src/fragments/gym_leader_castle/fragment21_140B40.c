@@ -3,7 +3,6 @@
 
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
-#ifdef VERSION_US
 extern s32 D_82508F80;
 extern f32 D_80088E50[];
 extern Gfx *D_800D0510;
@@ -17,9 +16,7 @@ s32 func_825001F8(s32 arg0, void *arg1);
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
-#endif
 
-#ifdef VERSION_US
 extern u8 D_82508798[];
 s32 func_82500BC0(s32 arg0, u8 *arg1) {
     s32 index;
@@ -66,17 +63,11 @@ s32 func_82500BC0(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); if (arg0 != 0) { if (arg0 != 1) { } } else { D_82508FA4[index] = arg1; } return 0; }
-#endif
 
-#ifdef VERSION_US
 s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern s32 func_8004C990(s32, s32);
@@ -122,9 +113,7 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern u8 D_80094F50[];
@@ -139,9 +128,7 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
     func_8004D19C(x, y, tex, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 void func_82500EF4(s32, s32, s32, u8 *, u8 *);
 
@@ -171,9 +158,7 @@ s32 func_82501034(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_825010F8(s32 arg0, u8 *arg1) {
     s32 index;
     s32 dx;
@@ -211,13 +196,9 @@ s32 func_825010F8(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)((u8 *)arg1 + 0x20); if ((arg0 != 0) && (arg0 == 1)) { entry = (u8 *)&D_82508F88 + index * 2; if ((*(s16 *)(entry + 0x34) == D_82508F96) && (*(s16 *)(entry + 0x38) == D_82508F98)) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern s32 main_pool_get_available(void);
@@ -261,9 +242,7 @@ void func_825012B4(void) {
         cfg += 2;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82501490 begin */
 //
 // Fragment21 (0x82501490) cursor/selection result query. `mode` selects one of
@@ -361,9 +340,7 @@ finished:
     return result;
 }
 /* mkdraft:func_82501490 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_825085E4(void);
 extern void func_800355E4(s32);
 void func_825015D8(u16 arg0)
@@ -430,9 +407,7 @@ void func_825015D8(u16 arg0)
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82501754(u16 *arg0) {
     s32 mask = 0;
     s32 i = 0; // FAKE: constant index into D_82508FD8; diff score 355 without it.
@@ -461,9 +436,7 @@ void func_82501754(u16 *arg0) {
         func_80054E48(3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern s32 func_8250865C(void);
 extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
@@ -571,9 +544,7 @@ void func_82501814(u16 *arg0_) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_80087200;
 
 void func_82501CDC(void *arg0) {
@@ -585,9 +556,7 @@ void func_82501CDC(void *arg0) {
         (*(s16 *)((u8 *)(arg0) + (0xA))) = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 extern void func_800226C0(s32);
 extern void func_800225C4(s32);
@@ -662,16 +631,12 @@ void func_82501D18(Fragment21Fade *fade) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* Filler for D_825087E0..D_82508D07, which stay in the fragment21 data blob.
  * It keeps func_82502854's D_82508D08 at its retail offset from the
  * timing statics above (this .data is pinned in datamig_bss.ld). */
 static u8 sFragment21DataGap[0x528] = { 0 };
-#endif
 
-#ifdef VERSION_US
 void func_8250202C(void) {
     func_82508268();
     switch (D_82508F8C) {                           /* irregular */
@@ -686,29 +651,21 @@ void func_8250202C(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8250850C(void);
 extern s32 func_8250865C(void);
 extern void func_800503A4(s32);
 void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { func_8250850C(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_82502104(void) {
     return D_82508F8C == 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82502114(void) {
     return D_82508F88;
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
@@ -751,9 +708,7 @@ void func_82502120(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
         *((u32 *) arg1) = 0xFF;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s32 arg6) {
     s32 result;
     s32 enabled;
@@ -807,9 +762,6 @@ s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s
     *arg1 = enabled;
     return result;
 }
-#endif
-
-#ifdef VERSION_US
 
 
 void func_82502528(void) {
@@ -837,9 +789,7 @@ void func_82502528(void) {
         func_82502404(p0, (s16 *)(D_82508D12 + index * 0x3C), *(s16 *)state, flags, *(u8 *)(state + 0x70), index, *(s16 *)(rp + 0x26));
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
 extern void *func_8004C874(s32, s32);
@@ -894,9 +844,7 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Archive handle and two state halfwords at 0x82508D08 in the fragment's
 // loaded data. IDO shares one lui across the three stores, so the record is
 // defined here and pinned by datamig_bss.ld.
@@ -915,9 +863,7 @@ void func_82502854(s32 arg0) {
     enabled = (*(s16 *)D_82508680 != 0) ? 1 : 0;
     func_80055EF0(D_82508FCC, enabled);
 }
-#endif
 
-#ifdef VERSION_US
 s16 func_825028E8(u8 *arg0)
 {
   s16 var_v1;
@@ -932,9 +878,7 @@ s16 func_825028E8(u8 *arg0)
   }
   return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s16 func_82502924(u8 *arg0) {
     s16 result = -1;
     u8 index;
@@ -947,20 +891,15 @@ s16 func_82502924(u8 *arg0) {
     }
     return result;
 }
-#endif
-
-#ifdef VERSION_US
 
 
 extern void Fragment21_SetRecordDefaults(void *arg0, s32 arg1, s32 arg2, s32 arg3,
                                          void *arg4, void *arg5, void *arg6, s32 arg7, s32 arg8);
 
 
-
 extern void Fragment21_CreateType1Record(s32 arg0, void *arg1, s16 arg2, s16 arg3, s32 arg4);
 
 extern void Fragment21_CreateType1RecordWithValues(s32 arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-
 
 
 void func_82502960(void) {
@@ -1094,9 +1033,7 @@ void func_82502960(void) {
     }
     func_82507D90();
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82502DDC(void *arg0, s32 arg1, u16 arg2)
 {
   void *new_var;
@@ -1124,9 +1061,7 @@ s32 func_82502DDC(void *arg0, s32 arg1, u16 arg2)
   done:
   return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82502E20(void *arg0, s32 arg1, s32 arg2)
 {
   s32 result = 0;
@@ -1145,9 +1080,7 @@ s32 func_82502E20(void *arg0, s32 arg1, s32 arg2)
   }
   return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
     s32 result = 0;
     if (arg0 == 1 && arg2 != -1) {
@@ -1157,12 +1090,8 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
-#endif
 
-#ifdef VERSION_US
 extern void func_82500780();
 extern s32 func_8004D690(s32);
 extern void func_800226C0(s32);
@@ -1384,12 +1313,10 @@ void func_82502EBC(s32 arg0, s32 arg1) {
     func_82502960();
     func_825012B4();
 }
-#endif
 
 void func_82503748(void) {
 }
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_82502120();
 extern void func_80046634();
@@ -1404,9 +1331,7 @@ void func_82503750(void) {
     gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 0xFF);
     func_80046634(D_82508D00);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_800503A4(s32);
@@ -1427,9 +1352,7 @@ void func_82503840(void) {
     func_825020A8();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_82506BEC(s32, s32, s16, s16, void *);
 void func_825038A4(u8 *arg0) {
     s32 var_s3 = **(u8 **)(arg0 + 12) - 1;
@@ -1442,9 +1365,7 @@ void func_825038A4(u8 *arg0) {
                       (s16)(var_v0[1] - 1), *(void **)(arg0 + 28 + var_s0 * 4));
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82503954(s32 arg0) {
     s32 result = arg0;
     if ((arg0 >= 0) && (*(s16 *)(D_82508D10 + arg0 * 0x3C) == 0)) {
@@ -1452,9 +1373,7 @@ s32 func_82503954(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_82503954(s32);
 extern s32 func_82501490(s32, s32, void *, u8, s32);
 extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
@@ -1591,9 +1510,7 @@ s32 func_82503988(void) {
     }
     return ret;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82503DDC(void)
 {
   s32 sp1C;
@@ -1617,4 +1534,3 @@ s32 func_82503DDC(void)
   }
   return sp1C;
 }
-#endif

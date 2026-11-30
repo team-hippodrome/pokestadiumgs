@@ -5,7 +5,6 @@
 
 typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;
 
-#ifdef VERSION_US
 
 typedef struct {
     u32 x;
@@ -48,11 +47,8 @@ typedef struct {
     u8 tail[4];
 } Fragment46SearchLocals16;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8AE00040(void);
 void func_8AE000C8(void);
 void func_8AE0014C(void);
@@ -95,14 +91,11 @@ void Fragment46_UpdateSelectionVisibility(void);
 void func_8AE05910(s16 arg0);
 void func_8AE05964(void);
 void func_8AE059A8(void *arg0, void *arg1);
-#endif
 void func_8AE05B1C(void);
-#ifdef VERSION_US
 Fragment46LookupEntry * func_8AE05B24(void);
 Fragment46Entry * func_8AE05BF0(void);
 void func_8AE06118(void);
 void * func_8AE06198(s32 arg0, s32 arg1, u16 arg2);
 s32 func_8AE0626C(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT46_H_

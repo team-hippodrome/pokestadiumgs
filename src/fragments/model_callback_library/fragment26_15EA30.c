@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 u32 ParticleGfx_GetFrameDivisor(s32 arg0) {
     u32 ret = D_80128C00;
     switch (arg0) {
@@ -407,9 +406,6 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
 }
 
 
-
-
-
 s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) {
     DispatchContext26 *context;
     Gfx *gfx;
@@ -711,4 +707,3 @@ s32 func_81003768(s32 event, u8 *node) {
     }
     return 0;
 }
-#endif

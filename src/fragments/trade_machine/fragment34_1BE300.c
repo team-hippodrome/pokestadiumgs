@@ -2,7 +2,6 @@
 #include "fragment34.h"
 
 
-#ifdef VERSION_US
 extern u8 D_8850D6D8;
 u8 *func_88500CF0(u8 arg0) {
     typedef struct {
@@ -119,7 +118,6 @@ void func_885010EC(void) {
 }
 
 
-
 extern s32 func_88802DCC(s32 arg0, u8* arg1, void (*arg2)(void), void (*arg3)(void),
                         void (*arg4)(void), void* arg5, u8 arg6, u8 arg7);
 
@@ -181,8 +179,6 @@ s32 func_8850130C(u8 *arg0, s32 arg1, s32 arg2) {
 extern u8 D_8850D6D8;
 extern void _bcopy(void *, void *, s32);
 u8 *func_88500CF0(u8 arg0);
-
-
 
 
 s32 func_88501380(void) {
@@ -973,4 +969,3 @@ void func_88503830(u8 arg0, s8 arg1) {
 
 #undef FRAMES_AT_60HZ
 #undef STATE_S16
-#endif

@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 u16 func_84148520(u16 arg0, u16 arg1, u8 arg2) {
     s32 result;
     arg1 >>= arg2;
@@ -29,4 +28,3 @@ void func_841485A4(u8 *arg0, u16 arg1, u16 arg2) {
     }
     *arg0 = result;
 }
-#endif

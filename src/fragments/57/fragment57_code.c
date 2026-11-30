@@ -28,7 +28,6 @@ static f32 D_8330ACD8;
 static f32 D_8330ACDC;
 
 
-#ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
@@ -119,8 +118,6 @@ s32 func_83300398(s32 arg0, s32 arg1) {
 
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-
-
 
 
 void func_833003B0(s32 arg0) {
@@ -492,7 +489,6 @@ struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
 
-
 s32 func_833015C8(s32 arg0, u8 *arg1) {
     typedef struct {
         u8 unk_00[0xE4];
@@ -541,7 +537,6 @@ extern void *D_80094908;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-
 
 
 s32 func_8330173C(s32 arg0, u8 *arg1) {
@@ -861,7 +856,6 @@ void func_83302088(void *arg0) {
 /* mkdraft:func_83302180 begin */
 
 
-
 void func_83302180(void *arg0) {
     f32 *D_833091EC_ptr = &D_833091EC;
     f32 temp_fv0;
@@ -1128,7 +1122,6 @@ extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
 extern u8 func_80062E10(u8);
-
 
 
 void func_8330309C(s32 arg0) {
@@ -2553,7 +2546,6 @@ void func_83303AB0(s32 arg0) {
 }
 
 
-
 /* mkdraft:func_83305C1C begin */
 
 
@@ -3701,7 +3693,6 @@ s32 func_83307C2C(s32 arg0) {
 }
 
 
-
 extern s32 D_8330AC58;
 extern s32 D_83308E84[];
 extern s32 StageContext_GetFadeMode(void);
@@ -3957,7 +3948,6 @@ extern void func_80064D28(void);
 extern s32 func_83307C7C();
 
 
-
 s32 func_833084B0(void) {
     s32 value;
     s32 var_s0;
@@ -4054,4 +4044,3 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     main_pool_pop_state(0x4D525357);
     return 0;
 }
-#endif

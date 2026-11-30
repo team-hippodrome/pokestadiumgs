@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct F86200080Vec { f32 x, y, z; } F86200080Vec;
 
@@ -100,11 +99,8 @@ typedef s32 (*AuxGraphCallback)(s32, struct S1_GraphNode *);
 
 typedef struct { f32 x, y, z; } GeometryVec3;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_86200020(s32 arg0);
 void func_86200020_padding(void);
 void func_862002A4(void);
@@ -118,9 +114,7 @@ void func_862007FC_padding(void);
 s32 func_86200870(void *arg0);
 s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third);
 void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Candidate86200AD4Vec *arg2, Candidate86200AD4Vec *arg3, f32 arg4);
-#endif
 void func_862012F8(void);
-#ifdef VERSION_US
 void func_86201300(void *arg0, void *arg1);
 void func_8620148C(void);
 void func_862014B8(s32 arg0, s32 arg1);
@@ -154,9 +148,7 @@ void func_86204F20(void);
 void func_862052A0(void);
 s32 func_86205308(s32 arg0, s32 arg1);
 void SceneModel_InitPlayerAttachment(u8 *source, s32 player_index);
-#endif
 void func_862055E8(void);
-#ifdef VERSION_US
 void func_86205724(s32 index);
 void func_8620572C(s32 index, f32 *origin, f32 *direction);
 void func_8620573C(f32 *arg0, f32 *arg1);
@@ -187,6 +179,5 @@ void SceneAux_CreateModels(void);
 void SceneAux_LoadResources(void);
 void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *distance, f32 *parameter, GeometryVec3 *closest);
 f32 Geometry_ComputePlaneParameter(f32 *plane, f32 *point, f32 *direction);
-#endif
 
 #endif // _FRAGMENT50_H_

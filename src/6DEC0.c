@@ -2,7 +2,6 @@
 #include "6DEC0.h"
 
 
-#ifdef VERSION_US
 extern u16 D_80094904;
 extern u32 D_80128C54;
 
@@ -40,7 +39,6 @@ s32 func_8006D424(void) { return D_80128C00; }
 void func_8006D430(s32 arg0) {}
 
 void func_8006D438(s32 arg0) {}
-
 
 
 extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u8 D_81C00000[]; extern u8 D_88000000[]; extern u8 D_88B00000[]; extern u8 D_8009DFB0[]; extern u8 D_437610[];
@@ -189,4 +187,3 @@ void Game_State19_Run(void) {
         main_pool_pop_state(0x4C414243);
     }
 }
-#endif

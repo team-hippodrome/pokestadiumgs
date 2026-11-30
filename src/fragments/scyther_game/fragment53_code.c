@@ -1,18 +1,14 @@
 #include "global.h"
 #include "fragment53.h"
 
-#ifdef VERSION_US
 extern struct Fragment53ActorState D_86511698[];
 extern struct Fragment53Model D_8650E120[];
-#endif
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void *Gfx_AllocDisplayList(s32 arg0);
 extern void func_8003CD84(void);
 extern s32 D_8650C5E0;
-
 
 
 void func_86500020(s32 arg0, void *arg1)
@@ -37,13 +33,10 @@ void func_86500020(s32 arg0, void *arg1)
     func_8003CD84();
   }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 extern void *Gfx_AllocDisplayList(s32 arg0);
-
 
 
 void func_86500354(s32 arg0, void *arg1)
@@ -113,9 +106,7 @@ void func_86500354(s32 arg0, void *arg1)
     func_8003CD84();
   }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8650C84C[], D_8650C868[];
 
 
@@ -158,14 +149,11 @@ void func_86500780(s32 arg0, void *arg1) {
   func_8003CD84();
  }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86500D5C begin */
 extern Gfx *D_800D0510;
 extern void *Gfx_AllocDisplayList(s32 arg0);
 extern void func_8003CD84(void);
-
 
 
 void func_86500D5C(s32 arg0, void *arg1) {
@@ -200,15 +188,12 @@ void func_86500D5C(s32 arg0, void *arg1) {
     }
 }
 /* mkdraft:func_86500D5C end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86500EF8 begin */
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
-
 
 
 void func_86500EF8(s32 arg0, u8 *arg1)
@@ -262,9 +247,7 @@ void func_86500EF8(s32 arg0, u8 *arg1)
     }
 }
 /* mkdraft:func_86500EF8 end */
-#endif
 
-#ifdef VERSION_US
 s32 func_8650123C(s32 arg0, s32 arg1) {
     s32 var_v1;
 
@@ -277,9 +260,7 @@ s32 func_8650123C(s32 arg0, s32 arg1) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8650C5E0;
 extern u32 func_8003570C(void);
 // Words of the per-player actor records, addressed through D_86511698 so that
@@ -463,9 +444,7 @@ s32 func_86501280(void) {
 #undef ACT_F1C
 #undef ACT_F90
 #undef ACT_F94
-#endif
 
-#ifdef VERSION_US
 void Fragment53_CountTrajectorySamplesInRange(void) {
     s32 i;
     f32 position;
@@ -479,9 +458,7 @@ void Fragment53_CountTrajectorySamplesInRange(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 void Fragment53_SelectDifficultyOffset(void) {
     s32 maximum;
@@ -512,12 +489,10 @@ void Fragment53_SelectDifficultyOffset(void) {
     }
     D_8650C4DC = func_8003570C() % (maximum + 1) + minimum;
 }
-#endif
 
 void func_86501F98(void) {
 }
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
@@ -536,9 +511,7 @@ void Fragment53_UpdateTrajectoryPosition(void) {
     D_8650C4D8 = (f32)(92.0 - ((f64)D_8650C4AC - 4.9 * (f64)D_8650C4B8 * (f64)D_8650C4B8 * (f64)(D_8650D9D4 + D_8650C4DC + 2) * (f64)(D_8650D9D4 + D_8650C4DC + 2)));
     D_8650C620 = (s32)(D_8650C4D8 / (f32)D_8650C4CC * 2000.0f + -1000.0f);
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Fragment53ModelPos D_8650F200[];
 
 // F53Model: view of the 0x168-byte model records (D_8650DB80; D_8650F200 is record 16).
@@ -597,9 +570,7 @@ void func_865020D8(void) {
     }
     Fragment53_UpdateTrajectoryPosition();
 }
-#endif
 
-#ifdef VERSION_US
 // Four loader-cleared 0x168-byte models (scale at +0x30). Retail shares one
 // lui between the +0x34/+0x30 stores, which only a section-relative static
 // gives; datamig_bss.ld pins this object's .bss at 0x86510010.
@@ -618,9 +589,7 @@ void func_86502524(void) {
         *(f32 *)(D_86510010 + i * 0x168 + 0x30) = D_8650C4F4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86502620(void) {
     if (D_8650C634 == 0) {
         D_8650D0A4 = 2;
@@ -642,9 +611,7 @@ void func_86502620(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_8650D0A0;
 extern f32 D_8650D09C;
 extern f32 D_8650D094;
@@ -718,9 +685,7 @@ void Fragment53_InitRoundState(void) {
     }
     D_8650D9D8 = -70;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8650C49C[];
 extern s32 D_8650C5E0;
 extern u32 func_8003570C(void);
@@ -769,9 +734,7 @@ void Fragment53_InitActorStateAndOrder(void) {
     *(s32 *)((u8 *)&D_8650C5E0 + 0x58) = 0;
     Fragment53_InitRoundState();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8650C5E0;
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
@@ -831,9 +794,7 @@ void func_86502B88(void)
   }
 
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
 
@@ -897,9 +858,7 @@ void func_86502D80(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_8650D094, D_8650D098, D_8650D09C, D_8650D0A0;
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_80027A28(u16, u8);
@@ -1002,9 +961,7 @@ void func_86503178(s32 arg0) {
 #undef ACTOR_S32
 #undef ACTOR_F32
 #undef ENTITY_F32
-#endif
 
-#ifdef VERSION_US
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 void Fragment53_ApplyPendingPrimaryAnimation(s32 arg0) {
@@ -1014,9 +971,7 @@ void Fragment53_ApplyPendingPrimaryAnimation(s32 arg0) {
         D_86511698[arg0].pending = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8650C5E0;
 extern void func_80027A28(u16,u8);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -1089,9 +1044,7 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Fragment53ControllerRecord D_800CE060[];
 extern u8 D_86510010[];
 extern u32 func_8003570C(void);
@@ -1200,9 +1153,7 @@ void func_86503B98(s32 arg0, u8 *arg1) {
 // unreferenced empty function compiles to the retail jr ra/nop pair
 // there and keeps the fragment layout.
 void func_86503B98_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 // Fragment 53 .data from 0x8650D130 (16-aligned) starts here; D_8650D130 is
 // not referenced.
 s32 D_8650D130 = 20;
@@ -1307,9 +1258,7 @@ void func_865040E4(s32 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8650C49C[];
 extern void func_865040E4(s32);
 void Fragment53_UpdateActorModelHeights(s32 arg0, void *arg1) {
@@ -1338,9 +1287,7 @@ void Fragment53_UpdateActorModelHeights(s32 arg0, void *arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState();
 s32 func_865046A8(s32 arg0, s32 arg1) {
@@ -1352,9 +1299,7 @@ s32 func_865046A8(s32 arg0, s32 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 // D_8650D13C follows func_865040E4's function statics in .data.
 s32 D_8650D13C[23] = {
     688, 698, 705, 710, 714, 717, 718, 717,
@@ -1424,4 +1369,3 @@ void func_86504740(s32 arg0, F53Obj *arg1) {
         break;
     }
 }
-#endif

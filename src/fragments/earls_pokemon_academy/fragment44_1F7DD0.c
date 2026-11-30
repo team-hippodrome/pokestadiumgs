@@ -2,8 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
-
 extern Snapshot_8AF09B60 D_8AF2CC38;
 extern Snapshot_8AF09B60 *D_8AF26930;
 
@@ -62,8 +60,6 @@ s32 func_8AF01718(s32 *, s16);
 extern s32 *D_8AF2BA90;
 extern s32 D_8AF2BAD0;
 extern Hdr14_8AF09CF4 D_8AF2D2E8;
-
-
 
 
 void func_8AF09CF4(void) {
@@ -156,7 +152,6 @@ extern void func_8AF00130(s32 code);
 extern s32 func_8AF0326C(void *);
 
 
-
 s16 func_8AF0A0B4(void) {
     s16 result;
     Snapshot_8AF09B60 *snapshot;
@@ -233,4 +228,3 @@ void func_8AF0A244(void) {
         func_8AC05F00(D_8AF2D1E0);
     }
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_84154820 begin */
 extern s32 func_84154FC4(u8 *, u8, u8);
 
@@ -258,7 +257,6 @@ extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 
 
-
 s32 func_84154FC4(u8 *arg0, u8 arg1, u8 arg2) {
     u8 *side;
     u8 *state;
@@ -329,7 +327,6 @@ s32 func_84154FC4(u8 *arg0, u8 arg1, u8 arg2) {
 /* mkdraft:func_841551D4 begin */
 extern u8 *func_84156590(u8, u8);
 extern u8 *func_841565E0(u8 arg0);
-
 
 
 void func_841551D4(u8 *arg0, u8 arg1, u8 arg2) {
@@ -528,4 +525,3 @@ void func_841557B0(void)
   temp_v0 = ((*D_8419E920) - 1) & 0xFF;
  *D_8419E920 = temp_v0; _bcopy((D_8419E920 + (temp_v0 * 0x19C)) + 4, D_8419E780, 0x19C);
 }
-#endif

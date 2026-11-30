@@ -2,7 +2,6 @@
 #include "fragment32.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_88308530 begin */
 // Texture-page descriptor with the header func_8004CA60 expects: the compressed pixel data starts
 // at the end of the header. Same layout as TextureRenderHeader in 4F800.c.
@@ -66,4 +65,3 @@ void func_8830865C(s32 x, s32 y, s32 align, s8 *str) {
         x += 19;
     }
 }
-#endif

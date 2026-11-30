@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 extern void Ui_DrawGradientQuad(s32, s32, u16, u16, s32 *, s32 *);
 s32 func_8AF0EFF0(void *arg0) {
     void *temp_v0;
@@ -1235,7 +1234,6 @@ u8 *func_8AF12410(u8 *pixels, s16 count) {
 extern struct MenuGridEntry D_8AF316C8[];
 
 
-
 void func_8AF124A8(s16 category) {
     u8 *destination;
     s16 *entry;
@@ -1789,4 +1787,3 @@ void func_8AF13718(void) {
     func_8004B314(D_8AF31E06, D_8AF31E08, 130, 36);
 }
 
-#endif

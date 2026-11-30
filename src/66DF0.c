@@ -2,7 +2,6 @@
 #include "66DF0.h"
 
 
-#ifdef VERSION_US
 extern SceneConfig661F0 D_8009DED0;
 extern void _bzero(void *, s32);
 extern s32 main_pool_push_state(s32);
@@ -152,4 +151,3 @@ void func_800661F0(void) {
     main_pool_pop_state(0x706D7063);
     Game_SetState(3);
 }
-#endif

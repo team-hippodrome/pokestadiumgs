@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct NodeA1FC { s32 pad0; s32 next; s32 value; } NodeA1FC;
 
@@ -97,11 +96,8 @@ typedef struct CopyCC18Phase2B { s32 words[22]; } CopyCC18Phase2B;
 
 typedef struct CopyCDA0C { s32 words[22]; } CopyCDA0C;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_80069E80(void);
 void * BattleScene_ResetParticipantModelFlags(s32 arg0);
 void func_8006A180(void);
@@ -160,6 +156,5 @@ s32 func_8006CDA0(u8 *arg0,u8 *arg1);
 s32 func_8006CEE8(u16 arg0);
 s32 func_8006CF70(s16 arg0);
 void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5);
-#endif
 
 #endif // _6AA80_H_

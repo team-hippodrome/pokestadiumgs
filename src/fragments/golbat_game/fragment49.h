@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef union { f32 f; s32 i; } Coord86100F1C;
 
@@ -88,11 +87,8 @@ typedef struct {
     u8 env_a;
 } Func86109D64Color;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_86100020(s8 *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4);
 void func_861000B8_padding(void);
 void func_86100120(void);
@@ -182,6 +178,5 @@ s32 fragment49_main(s32 arg0, s32 arg1);
 void func_86109AE0(s32 arg0, u8 *arg1);
 void func_86109D64(s32 arg0, s32 arg1);
 void func_86109F78(void *arg0, void *arg1);
-#endif
 
 #endif // _FRAGMENT49_H_

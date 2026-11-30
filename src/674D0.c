@@ -1,7 +1,6 @@
 #include "global.h"
 #include "674D0.h"
 
-#ifdef VERSION_US
 s32 func_800668D0(s32 a) {
     s32 r = (u32)0xFFFF;
 
@@ -39,7 +38,6 @@ s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
     }
     return result;
 }
-
 
 
 extern SceneConfig674D0 D_8009DEF8;
@@ -316,4 +314,3 @@ void func_80066D24(void) {
         func_80065D90(1);
     }
 }
-#endif

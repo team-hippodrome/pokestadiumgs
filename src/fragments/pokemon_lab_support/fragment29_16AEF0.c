@@ -3,8 +3,6 @@
 #include "fragment29.h"
 
 
-#ifdef VERSION_US
-
 void func_88004EB0(void) {
     D_8800EF20 = 10;
 }
@@ -51,4 +49,3 @@ s32 func_88004EC0(void) {
     }
     return 0;
 }
-#endif

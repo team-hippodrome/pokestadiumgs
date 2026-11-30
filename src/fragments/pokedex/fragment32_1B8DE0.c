@@ -2,7 +2,6 @@
 #include "fragment32.h"
 
 
-#ifdef VERSION_US
 extern s8 D_88601894;
 // Returns the entry at (base + offset) wrapped into the table length: list 0 uses base
 // D_88601894 with the 17-entry D_883087C0, list 1 uses D_88601895 with the 18-entry D_883087D4.
@@ -153,4 +152,3 @@ s32 func_88307F28(void) {
     }
     return result;
 }
-#endif

@@ -3,7 +3,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
@@ -13,9 +12,7 @@ void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
     arg0[0] = arg1[0] * D_80088E50[index] + arg1[2] * D_80087E50[index];
     arg0[2] = -arg1[0] * D_80087E50[index] + arg1[2] * D_80088E50[index];
 }
-#endif
 
-#ifdef VERSION_US
 
 // Record of the D_82912DB8 table, one entry per model slot (stride 0x1C). Same
 // layout as the Rec28_82912DB8 typedef already in the file.
@@ -58,9 +55,7 @@ void func_82903058(u8 *arg0, s32 arg1) {
     *(f32 *)((u8 *)&D_82919C38 + 0x88) = recordScale;
     func_800371B4((u8 *)*(void **)((u8 *)&D_82919C38) + 0xB4, (u8 *)*(void **)((u8 *)&D_82919C38) + 0xA8, *(f32 *)((u8 *)&D_82919C38 + 0x74), *(s16 *)((u8 *)&D_82919C38 + 0x90), *(s16 *)((u8 *)&D_82919C38 + 0x92));
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_49B780;
 void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 extern void func_829034D8();
@@ -74,9 +69,7 @@ void func_829031F4(void *arg0) {
     temp_a1 = ((s32) (((*(s16 *)((u8 *)(arg0) + (0x106C))) * 0x30) - 0x30 + &D_22E0) & 0xFFFFFF) + &D_49B780;
     func_80003F74(&D_82919CE0, temp_a1, temp_a1 + 0x30, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_8003F018(s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
@@ -85,9 +78,7 @@ void func_8290325C(void *arg0) {
     func_8003F018((s32)((u8 *)arg0 + 4));
     *(s32 *)arg0 = PokeIcon_AllocLoadContext(5);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82903298 begin */
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern void func_8003F1DC(void *);
@@ -105,7 +96,6 @@ extern void func_8003F5AC(Func80041FA0State *, u8 *);
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
-
 
 
 void func_82903298(void *arg0) {
@@ -131,9 +121,7 @@ void func_82903298(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x2C) += D_82919CE8;
 }
 /* mkdraft:func_82903298 end */
-#endif
 
-#ifdef VERSION_US
 void func_829033DC(f32 *arg0, f32 arg1, f32 arg2) {
     f32 temp_fv0;
     f64 temp_fv1;
@@ -144,9 +132,7 @@ void func_829033DC(f32 *arg0, f32 arg1, f32 arg2) {
         *arg0 = 0.0f;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 main_pool_get_available();
 s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
@@ -165,25 +151,19 @@ void func_82903444(void) {
     func_829061CC(D_82919D24, (void *)temp_v0, (s32 (*)(s32, s32))sp18);
     MainPool_FinalizeAllocation(sp1C);
 }
-#endif
 
-#ifdef VERSION_US
 void func_829034B0(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (0x34))) = 20.0f;
     (*(f32 *)((u8 *)(arg0) + (0x38))) = 6400.0f;
     (*(f32 *)((u8 *)(arg0) + (0x2C))) = 45.0f;
 }
-#endif
 
-#ifdef VERSION_US
 void func_829034D8(void) {
     D_82919C38 = *(void **)((u8 *)D_82919DC4 + 0xC);
     func_829034B0(D_82919C38);
     func_82903058(D_82918990, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_800371B4(void *, void *, f32, s16, s32);
 void func_8290351C(void) {
@@ -194,9 +174,7 @@ void func_8290351C(void) {
     D_82919D30 = -0x4000;
     func_800371B4((u8 *)D_82919C38 + 0xB4, (u8 *)D_82919C38 + 0xA8, D_82919D34, D_82919D2E, D_82919D30);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F114(void *, s32, s32, s32);
 extern void Vec3s_SetComponents(void *, s16, s16, s16);
 void func_829035C4(u8 *arg0) {
@@ -209,12 +187,8 @@ void func_829035C4(u8 *arg0) {
     *(s16 *)((u8 *)&D_82919A08 + 0x38) = 0;
     *(f32 *)((u8 *)&D_82919A08 + 0x30) = 0.0f;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8290367C begin */
-
-
 
 
 void func_8290367C(void) {
@@ -284,9 +258,7 @@ void func_8290367C(void) {
     D_82919BF0 = 0;
 }
 /* mkdraft:func_8290367C end */
-#endif
 
-#ifdef VERSION_US
 void func_8290379C(void *arg0) {
     func_829035C4(arg0);
     (*(s16 *)((u8 *)(arg0) + (0x1068))) = 0;
@@ -301,9 +273,7 @@ void func_8290379C(void *arg0) {
     func_8290367C();
     func_829034D8();
 }
-#endif
 
-#ifdef VERSION_US
 // Close to Pokemon Stadium's GalleryUI_DrawGradientQuad; GS takes the alpha as u8, does not
 // clear G_FOG, and adds G_SHADING_SMOOTH to the geometry mode.
 extern GfxImage *func_8000731C(void);
@@ -341,9 +311,7 @@ void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     gSPVertex(D_800D0510++, (u32)temp_s2 & 0x1FFFFFFF, 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094DB8[];
 extern u8 D_80094D90[];
@@ -359,9 +327,7 @@ void func_82903BA4(void) {
     Gfx_FillRectRgb(0, 0, 0x140, 0x1E, 0, 0, 0);
     Gfx_FillRectRgb(0, 0xD2, 0x140, 0x1E, 0, 0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
@@ -375,9 +341,7 @@ void func_82903CDC(void *arg0) {
         func_8004D19C((s16)(s32)*(f32 *)((u8 *)arg0 + 0xC) - ((s32)*(u16 *)D_82919D18 / 2), 0x10, D_82919D18, 0, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
@@ -393,9 +357,7 @@ void func_82903DC0(void *arg0) {
         func_8004D19C(0x1A, 9, D_82919D18, 0, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
 extern void func_829000F8(u8, u8, u8, u8);
@@ -409,9 +371,7 @@ void func_82903E70(void *arg0) {
         func_8004D19C((s16)(s32)*(f32 *)((u8 *)arg0 + 0xC) - ((s32)*(u16 *)D_82919D18 / 2), 0x2C, D_82919D18, 0, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
 extern void func_829000F8(u8, u8, u8, u8);
@@ -429,9 +389,7 @@ void func_82903F54(void *arg0) {
         func_8004D19C((s16)(s32)*(f32 *)((u8 *)arg0 + 0xC) - ((s32)*(u16 *)D_82919D18 / 2), 0xAC, D_82919D18, 0, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C594(s32, s32);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80049148(s32, s32, s32);
@@ -454,9 +412,7 @@ void func_82904070(void) {
         func_800499EC();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82904160(void) {
     u8 *end;
     u8 *p1;
@@ -471,9 +427,7 @@ void func_82904160(void) {
     } while (p3 != end);
     func_82903DC0(end);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
@@ -501,9 +455,7 @@ void func_82904208(void) {
     }
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
     f32 temp_fv0;
     f64 temp_fv1;
@@ -514,9 +466,7 @@ void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
         *arg0 = 0.0f;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 extern Rec28_82912DB8 D_82912DB8[];
 
@@ -529,9 +479,7 @@ void func_8290430C(u8 *arg0) {
     (*(f32 *)((u8 *)&D_82919C38 + 0x48)) = D_82912DB8[arg0[0x1070]].unk_18;
 }
 /* mkdraft:func_8290430C end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_829043B4 begin */
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern f32 Math_StepToF(f32, f32, f32, f32);
@@ -543,7 +491,6 @@ extern f32 Math_StepToF(f32, f32, f32, f32);
 // then calls func_800371B4 again with &position, pointee+0xA8 and the scale
 // distance * 0x44 * 0.7f. The trailing blocks decay 0xAC 0.85 of the way back to
 // 6.0 from the captured speed[0], the second one only while 6.0 < 0xAC <= 7.0.
-
 
 
 void func_829043B4(u8 *arg0) {
@@ -580,12 +527,10 @@ void func_829043B4(u8 *arg0) {
     }
 }
 /* mkdraft:func_829043B4 end */
-#endif
 
 void func_82904554(void) {
 }
 
-#ifdef VERSION_US
 typedef union {
     S1_MtxF_t mf;
         float xx, yx, zx, wx,
@@ -633,9 +578,7 @@ s32 Intro_StepRotationOvershoot(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s16 a
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_829045E4(void *arg0, s16 arg1, s16 arg2) {
     s16 current;
     s16 after;
@@ -663,9 +606,7 @@ s32 func_829045E4(void *arg0, s16 arg1, s16 arg2) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_829046A8(void) {
     void *ptr;
@@ -688,9 +629,7 @@ void func_829046A8(void) {
     }
     *(f32 *)((u8 *)D_82919A08 + 0x28) = Math_StepToF(*(f32 *)((u8 *)ptr + 0x28), 0.0f, *(f32 *)((u8 *)&D_82919A08 + 0x30), *(f32 *)((u8 *)&D_82919A08 + 0x30));
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_82904794(void) {
     func_829033DC((f32 *)((u8 *)D_82919C38 + 0xB8),
@@ -700,9 +639,7 @@ void func_82904794(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 void func_82904824(void *arg0) {
     ((u8 *)arg0)[5] &= 0xFFFE;
@@ -714,16 +651,13 @@ void func_82904824(void *arg0) {
         func_800226C0(0x7B);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 /* mkdraft:func_829048A0 begin */
 #include "global.h"
 
 extern Vec4 D_829120A8;
 extern void func_800226C0(s32);
-
 
 
 void func_829048A0(void *arg0) {
@@ -788,9 +722,7 @@ void func_829048A0(void *arg0) {
     }
 }
 /* mkdraft:func_829048A0 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 Math_StepToS32(s32 current, s32 target, s32 inc, s32 dec);
 
 // Steps the six halfwords at arg1 toward arg2-arg7 by up to step each call; once all six
@@ -813,9 +745,7 @@ void func_82904AC8(u8 *arg0, u16 *arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, 
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82904C28 begin */
 extern void func_82904AC8(u8 *, u16 *, u16, u16, u16, u16, u16, u16, s16);
 // The three 0x70-byte blocks at D_82919A88, D_82919AF8 and D_82919B68 each hold four
@@ -841,9 +771,7 @@ void func_82904C28(void *arg0) {
     }
 }
 /* mkdraft:func_82904C28 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_82904AC8(u8 *, u16 *, u16, u16, u16, u16, u16, u16, s16);
 void func_82904D78(s32 arg0) {
     func_82904AC8(D_82919A88, (u16 *)D_82919A88, 0xFF, 0xFF, 0xFF, 0, 0x64, 0xFF, 0x14);
@@ -854,9 +782,7 @@ void func_82904D78(s32 arg0) {
     }
     func_82904AC8(D_82919B68, (u16 *)D_82919B68, 0xFF, 0xFF, 0xFF, 0, 0x64, 0xFF, 0x14);
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 void func_82904E9C(u8 *arg0) {
@@ -884,9 +810,7 @@ void func_82904E9C(u8 *arg0) {
     }
     func_829043B4(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern u8 D_82919D48;
 void func_82904F78(u8 *arg0) {
@@ -921,9 +845,7 @@ void func_82904F78(u8 *arg0) {
         StageFade_StartFromOpaque(12);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82905078(u8 *arg0) {
     s32 active;
 
@@ -936,9 +858,7 @@ void func_82905078(u8 *arg0) {
         *(s16 *)(arg0 + 0x1068) = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_829050C8(void *arg0) {
     switch (*(u16 *)((u8 *)arg0 + 0x1068)) {
         case 0:
@@ -968,9 +888,7 @@ void func_829050C8(void *arg0) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_829051AC begin */
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
@@ -979,7 +897,6 @@ extern void func_80055F6C(void *, s32);
 extern void func_80051D64(s32, s32);
 extern void func_80055028(void);
 extern void func_80021ED8(s32);
-
 
 
 void func_829051AC(void) {
@@ -1053,9 +970,7 @@ void func_829051AC(void) {
     func_80021ED8(0x46);
 }
 /* mkdraft:func_829051AC end */
-#endif
 
-#ifdef VERSION_US
 extern void func_80064D28(void);
 void func_829053F8(void) {
     s32 var_s0;
@@ -1069,9 +984,7 @@ void func_829053F8(void) {
         func_82904208();
     } while (var_s0 != 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 extern void func_80064D28(void);
@@ -1086,9 +999,7 @@ void func_82905488(void) {
         func_82904208();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_829054F8 begin */
 extern s32 func_8004DDF4(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
@@ -1145,9 +1056,7 @@ void func_829054F8(void) {
     func_80055948(3);
 }
 /* mkdraft:func_829054F8 end */
-#endif
 
-#ifdef VERSION_US
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
@@ -1191,4 +1100,3 @@ s32 func_829056A4(void *arg0, void *arg1) {
     main_pool_pop_state(0x434150);
     return 0;
 }
-#endif

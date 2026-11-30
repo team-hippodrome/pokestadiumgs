@@ -2,7 +2,6 @@
 #include "6DDA0.h"
 
 
-#ifdef VERSION_US
 extern u8 D_80128BF0[];
 u8 *func_8006D1A0(u16 arg0) {
     u8 *result = NULL;
@@ -30,4 +29,3 @@ s32 func_8006D268(u16 arg0) {
     }
     return result;
 }
-#endif

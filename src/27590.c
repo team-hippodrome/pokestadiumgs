@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "27590.h"
 
-#ifdef VERSION_US
 
 // Sounds per bank, summed by Audio_BuildAndDispatchSoundEvent.
 const u8 D_800A3990[] = { 8, 15, 18, 12, 8, 11, 13, 6, 26, 12, 12, 7, 25 };
@@ -345,7 +344,6 @@ extern void func_80027F4C(void);
 #endif
 
 
-
 void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
     AudioChannelEvent event;
 
@@ -369,8 +367,6 @@ void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
             return;
     }
 }
-
-
 
 
 void func_800278C0(u16 channel, u8 type, void *resource, f32 pitch) {
@@ -592,4 +588,3 @@ void func_80028118(u8 arg0) {
     D_80090BB4 = arg0 + 1;
 }
 
-#endif

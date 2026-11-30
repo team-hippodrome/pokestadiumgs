@@ -15,7 +15,6 @@
 #undef func_80033864
 #undef func_8003386C
 
-#ifdef VERSION_US
 
 void func_80032E40(u8 arg0) {
     u8 *p = &D_800D2B78 + (arg0 * 3 * 4 * 5);
@@ -110,7 +109,6 @@ void func_80033188(void) {
 #define REC(i) (((GbAudioStreamRecord *)&D_800D2B78)[i])
 
 
-
 void func_800331D4(void) {
     u32 i;
     u8 channel;
@@ -171,7 +169,6 @@ extern void func_8003386C(u8 arg0);
 // what the top of this file does. No other function in this file calls them.
 
 
-
 void func_800333CC(u8 arg0) {
     u8 v;
     v = arg0 & 7;
@@ -194,4 +191,3 @@ void GbAudio_UpdateChannelIfEnabled(u8 channel) {
     }
 }
 
-#endif

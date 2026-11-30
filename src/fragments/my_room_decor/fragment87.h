@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Fragment87MapObjectTemplate {
     u8 bytes[16];
@@ -13,11 +12,8 @@ typedef struct Fragment87ActorTemplate {
     u8 bytes[40];
 } Fragment87ActorTemplate;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void RoomDecor_SetBed_fragment87(u8 slot, u8 decoration, s32 update_map);
 void RoomDecor_SetCarpet_fragment87(u8 slot, u8 decoration, s32 update_map);
 void RoomDecor_SetPlant_fragment87(u8 slot, u8 decoration, s32 update_map);
@@ -32,6 +28,5 @@ s32 func_81B00764(u8 arg0);
 void RoomDecor_RestoreSavedView_fragment87(u8 slot);
 void RoomDecor_SetByCategory_fragment87(u8 slot, u8 category, u8 decoration);
 void func_81B00F78(u8 arg0);
-#endif
 
 #endif // _FRAGMENT87_H_

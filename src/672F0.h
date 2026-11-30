@@ -5,8 +5,6 @@
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_800666F0(void);
-#endif
 
 #endif // _672F0_H_

@@ -2,7 +2,6 @@
 #include "fragment18.h"
 
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(s32);
 void fragment18_main(u8 *arg0) {
@@ -122,7 +121,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // addu comes out as t9,t8,v0. Re-reading arg0[0] here keeps the load as the
 // right-hand operand (tie -> right operand first), which reproduces retail's
 // t9,v0,t8. Same value, CSE'd to the single lh v0.
-
 
 
 s32 func_8170031C(u8 *arg0) {
@@ -341,4 +339,3 @@ s32 func_81700C70(s32 arg0) { s32 result = 0; if (arg0 < 4) { u8 *ptr = D_81700D
 s32 func_81700CDC(s32 arg0) { s32 result=0; if(arg0<4) { u8 *ptr=D_81700DB0+arg0*36; if((*(u16 *)(ptr+12)&1)!=0 && *(s16 *)(ptr+4)==2) { result=1; *(s16 *)(ptr+4)=1; *(s16 *)(ptr+14)=0; *(s16 *)(ptr+28)=0; *(s16 *)(ptr+22)=*(s16 *)(ptr+16); } } return result; }
 
 s32 func_81700D44(s32 arg0) { s32 result=0; if(arg0<4) { u8 *ptr=&D_81700DB0[arg0*36]; if((*(u16 *)(ptr+12)&1)!=0 && *(s16 *)(ptr+4)==2) { result=1; *(s16 *)(ptr+4)=3; *(s16 *)(ptr+14)=0; } } return result; }
-#endif

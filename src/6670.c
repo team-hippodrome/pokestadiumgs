@@ -3,7 +3,6 @@
 #include "6670.h"
 
 
-#ifdef VERSION_US
 // Defined in this file so IDO's assembler can give each port's status and pad
 // stores in func_80005A70 one shared lui; with an extern declaration it
 // emits a lui per store.
@@ -268,4 +267,3 @@ u8 func_8000644C(void)
   func_80005A70();
   return D_800CE118;
 }
-#endif

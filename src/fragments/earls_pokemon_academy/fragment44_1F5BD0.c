@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 // 0x34-stride entry tables shared with the matched sibling func_8AF079FC
 // (unk_04 is the entry payload read via table[-1] after the materialized
 // decrement; the three tables are the switch's arg0 selections).
@@ -89,7 +88,6 @@ extern s32 func_8004C990(s32, s32);
 // the entry's 0x4B4 field.
 
 
-
 void func_8AF07AAC(s32 arg0)
 {
   u8 *object;
@@ -164,4 +162,3 @@ extern void func_8AF06EA4(void *);
 void func_8AF07C84(void) {
     func_8AF06EA4(D_8AF26560);
 }
-#endif

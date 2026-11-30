@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u32 top : 1;
@@ -14,6 +13,5 @@ typedef struct {
     u32 low : 24;
 } unk_D_800D1930;
 
-#endif
 
 #endif // _269B0_H_

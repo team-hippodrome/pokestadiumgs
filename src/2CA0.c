@@ -1,7 +1,6 @@
 #include "global.h"
 #include "2CA0.h"
 
-#ifdef VERSION_US
 extern u8 D_800CC5B0[]; void Memmap_SetSegmentMap(s32 index, s32 value1, s32 value2) { *(s32 *)(D_800CC5B0 + index * 8) = value1; *(s32 *)(D_800CC5B0 + index * 8 + 4) = value2; }
 
 extern u8 D_800CC5B0[]; s32 Memmap_GetSegmentBaseVaddr(s32 index) { return *(s32 *)(D_800CC5B0 + index * 8); }
@@ -152,4 +151,3 @@ u32 Memmap_GetLoadedFragmentVaddr(u32 addr) {
     }
     return 0;
 }
-#endif

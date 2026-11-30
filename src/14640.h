@@ -77,7 +77,6 @@ typedef struct AudioPreloadReq {
 } AudioPreloadReq; // size = 0x14
 
 
-#ifdef VERSION_US
 typedef struct SampleDma {
     /* 0x00 */ u8 *ramAddr;
     /* 0x04 */ u32 devAddr;
@@ -219,8 +218,6 @@ typedef struct AudioFrameDmaReq {
 
 extern AudioFrameDmaReq D_800D13B8[64];
 
-#endif
-
 
 typedef struct { u32 unk_7 : 1; u32 unk_6 : 1; u32 unk_0 : 6; } unk_func_80014AA8;
 
@@ -268,7 +265,6 @@ typedef struct SoundEffect {
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_80013A8C(void);
 void func_80013B54(void);
 void * func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium);
@@ -310,6 +306,5 @@ void func_800179B4_padding(void);
 void func_800179B4_padding2(void);
 void func_800179CC(s32 arg0, s32 arg1, s8 *arg2);
 void func_80017A38(void);
-#endif
 
 #endif

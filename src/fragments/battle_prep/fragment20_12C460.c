@@ -12,7 +12,6 @@ extern s32 func_8004418C(void *, s32, s32, s32);
 extern s32 func_80043BD4(void *, s32, s32);
 extern f32 D_80087E50[], D_80088E50[];
 
-#ifdef VERSION_US
 extern u32 osSetIntMask(u32 arg0);
 
 s32 func_82604390(s32 arg0) {
@@ -469,13 +468,9 @@ s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* mkdraft:func_82604D40 begin */
 
 
-
 extern s16 D_82615504[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_82604CF0(s32, s32, s32, s32);
-
-
-
 
 
 void func_82604D40(void *arg0, void *arg1)
@@ -720,7 +715,6 @@ extern s16 D_82615504[];
 extern s32 func_8004C874(s32, s32);
 
 
-
 void func_826053A4(void *arg0, void *arg1) {
     // Declared first: IDO lays named-local home slots top-down in declaration
     // order, and the target spills this function's entry copy to 0x3C(sp).
@@ -841,8 +835,6 @@ void func_826053A4(void *arg0, void *arg1) {
 extern s32 func_8004C874(s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_800472E0(u8 *);
-
-
 
 
 void func_826057A8(void *arg0, void *arg1) {
@@ -1291,7 +1283,6 @@ extern void func_826150A4(s8 *, s32, u16, s32, s32, int);
 extern s16 D_82615504[];
 
 
-
 void func_826063AC(void *arg0, void *arg1) {
     u8 *state;
     char *text;
@@ -1496,8 +1487,6 @@ void func_826067D4(arg0)
         }
     }
 }
-
-
 
 
 void func_82606B28(Self_82606B28 *arg0) {
@@ -2288,7 +2277,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 
-
 void func_8260933C(u8 *arg0, s32 arg1) {
     s32 i;
     u8 *border;
@@ -2531,7 +2519,6 @@ void func_82609A88(void *arg0, s32 arg1)
 extern s32 func_8004410C();
 
 
-
 void func_82609D84(void *arg0, s32 arg1) {
     s32 pad; // FAKE: unused slot above the locals; diff score 76 without it.
     u8 *base;
@@ -2590,7 +2577,6 @@ extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
-
 
 
 void func_8260A0B8(void *arg0, s32 arg1) {
@@ -2975,7 +2961,6 @@ extern GfxColor D_826156F4;
 extern GfxColor D_826156F8;
 
 
-
 void func_8260BEF4(u8 *arg0, s32 arg1) {
     s32 pad0;   // FAKE: holds the frame at 0x90 so sp88/sp8A sit at 0x88/0x8A
     s16 sp8A;
@@ -3235,7 +3220,6 @@ extern s32 func_80008494(void);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 
 
-
 void func_8260CF84(u8 *arg0, s32 arg1)
 {
   u8 *base;
@@ -3454,7 +3438,6 @@ extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_80008494(void);
 
 
-
 void func_8260D820(u8 *arg0, s32 arg1) {
     u8 *base;
     u8 *tex;
@@ -3525,7 +3508,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 
-
 void func_8260DB98(u8 *arg0, s32 arg1) {
     s32 tex;
     Color *env;
@@ -3575,7 +3557,6 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_8260DB98 end */
-
 
 
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
@@ -4269,7 +4250,6 @@ s32 func_8260F7C4(s32 arg0, s32 arg1) {
 }
 
 
-
 #define sState8261A490 (*(State8261A490 *)&D_8261A490)
 
 extern u8 D_8261A5A4[];
@@ -4468,7 +4448,6 @@ s32 func_8260F7FC(s32 arg0) {
 }
 
 
-
 void func_8260FFE8(void *arg0, u32 arg1)
 {
   u8 *state;
@@ -4527,8 +4506,6 @@ void func_8260FFE8(void *arg0, u32 arg1)
     }
   }
 }
-
-
 
 
 s32 func_826101B4(s32 arg0) {
@@ -4891,7 +4868,6 @@ s16 *arg0;
     }
     return result;
 }
-
 
 
 void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
@@ -5927,7 +5903,6 @@ extern s32 func_80054E10(void *);
 extern void func_8006CC18(s32, s32);
 
 
-
 void func_82612E1C(u8 *arg0) {
     u8 *first;
     u8 *second;
@@ -6912,7 +6887,6 @@ extern s32 func_8004C990(s32, s32);
 extern void func_826082C0(u8 *, u8 *, s32, s32);
 
 
-
 void func_82614630(void *arg0) {
     struct State { u8 pad[2]; s16 alpha; };
     s32 result;
@@ -7301,4 +7275,3 @@ void func_826150A4(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, int arg5) {
     }
 }
 /* mkdraft:func_826150A4 end */
-#endif
