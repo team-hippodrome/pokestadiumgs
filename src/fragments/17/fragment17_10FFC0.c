@@ -1670,7 +1670,77 @@ void func_82203B98(void) {
     D_8220D784 = 1;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/17/fragment17_10FFC0/func_82203BD8.s")
+extern f32 D_8220D78C;
+extern f32 D_8220D790;
+extern s32 func_82200C60(void);
+
+#define F17_EASE(n) (((n) > 0 ? (n) : 0))
+
+extern s16 D_8220E3B2;
+extern s16 D_8220E3EE;
+extern s16 D_8220E42A;
+extern s16 D_8220E466;
+typedef struct { s16 f0; s16 f2; } E368;
+typedef struct { u8 pad[0x36]; s16 f36; s16 f38; s16 f3A; } E378;
+#define TBL_A ((E368 *)D_8220E368)
+#define TBL_B ((E378 *)&D_8220E378)
+
+s32 func_82203BD8(void)
+{
+  s32 result;
+  s32 t;
+  s32 n;
+  s32 lim;
+  float new_var3;
+  s32 new_var;
+  int new_var2;
+  s16 a;
+  s16 b;
+  s16 c;
+  s32 v;
+  f32 f;
+  f32 x;
+  f32 yy;
+  f32 scale;
+  f32 offset;
+  u8 *p;
+  t = D_8220E4BC;
+  if (t < 0x400)
+  {
+    D_8220E4BC = t + 1;
+    t = D_8220E4BC;
+  }
+  scale = D_8220D790;
+  offset = D_8220D78C;
+  p = D_8220E368;
+ f = t; new_var3 = (f * scale) + offset; if (new_var3 > 0.0f) { } x = f * new_var3; v = ((x > 0.0f) ? (0.5f) : (-0.5f)) + x; lim = D_8220D788; a = v; new_var = lim; if (((s16) v) < new_var) { a = new_var; } do { *((s16 *) (p + 2)) = a; p += 4; } while (p < (D_8220E368 + 8)); result = 0; n = t - 4; if (n < 0) { if (1) /* FAKE */ { n = 0; } } f = n; yy = (f * scale) + offset; if (yy) { } new_var2 = 0x36; x = f * yy; v = ((x > 0.0f) ? (0.5f) : (-0.5f)) + x; b = v; if (0) { } if (((s16) v) < new_var) { b = new_var; } p = (u8 *) (&D_8220E378); if (p != 0) { } do { *((s16 *) (p + new_var2)) = b; p += 0x3C; } while (p < D_8220E468); n = t - 4; t ^= 0; /* FAKE */ if (n < 0) { n = 0; } f = n; yy = (f * scale) + offset; if (yy) { } x = f * yy; v = ((x > 0.0f) ? (0.5f) : (-0.5f)) + x;
+  c = v;
+  {
+    if (1)
+    {
+    }
+  }
+  if (((s16) v) < new_var)
+  {
+    c = new_var;
+  }
+  D_8220E3B2 = c;
+  D_8220E3EE = c;
+  if (!v)
+  {
+  }
+  D_8220E42A = c;
+  D_8220E466 = c;
+  if ((((a == new_var) && (b == new_var)) && (c == new_var)) && ((*((s16 *) D_8220E490)) == 3))
+  {
+    D_8220E4BC = t - 1;
+    if (func_82200C60() != 0)
+    {
+      result = 1;
+    }
+  }
+  return result;
+}
 
 extern void func_822014D8();
 extern void StageFade_StartFromTransparent();
