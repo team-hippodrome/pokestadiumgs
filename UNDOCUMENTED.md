@@ -3,14 +3,14 @@
 # Undocumented code
 
 <!-- AUTO_UNDOCUMENTED:START -->
-- Functions defined in `src/` with a `/* ... */` comment: **72 / 10,522 (0.7%)**
+- Functions defined in `src/` with a `/* ... */` comment: **72 / 10,530 (0.7%)**
 - Functions with a real name: **1,937 / 10,904 (17.8%)** (8,967 still `func_XXXXXXXX`)
-- Variables with a real name: **248 / 9,203 (2.7%)** (8,955 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
+- Variables with a real name: **248 / 9,244 (2.7%)** (8,996 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
 - Functions still using m2c `temp_*` / `var_*` locals: **1,181**
-- Functions with generic `arg0`, `arg1`, ... parameters: **6,292 / 10,522 (59.8%)**
-- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,493 / 2,677**
-- Struct fields with a real name: **7,300 / 12,123 (60.2%)**
-- Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **19,063**
+- Functions with generic `arg0`, `arg1`, ... parameters: **6,294 / 10,530 (59.8%)**
+- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,500 / 2,689**
+- Struct fields with a real name: **7,327 / 12,166 (60.2%)**
+- Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **19,153**
 <!-- AUTO_UNDOCUMENTED:END -->
 
 A function counts as commented when a `/* ... */` block ends on the line directly above its definition.
@@ -32,8 +32,8 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/52/fragment52_27E4E0.c` | 58 | 56 | 167 | 57 | 7 | 29 | 619 |
 | `src/fragments/79/fragment79_37A6E0.c` | 83 | 82 | 75 | 27 | 16 | 75 | 615 |
 | `src/fragments/79/fragment79_393CA0.c` | 275 | 275 | 222 | 65 | 19 | 77 | 134 |
+| `src/fragments/59/fragment59_code.c` | 48 | 48 | 147 | 141 | 6 | 16 | 396 |
 | `src/fragments/55/fragment55_code.c` | 59 | 58 | 137 | 256 | 5 | 25 | 259 |
-| `src/fragments/59/fragment59_code.c` | 47 | 47 | 147 | 139 | 6 | 15 | 373 |
 | `src/fragments/60/fragment60_code.c` | 72 | 72 | 146 | 162 | 9 | 33 | 281 |
 | `src/fragments/47/fragment47_2471D0.c` | 61 | 61 | 116 | 43 | 5 | 57 | 412 |
 | `src/585D0.c` | 221 | 221 | 203 | 21 | 10 | 139 | 86 |
@@ -42,7 +42,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/56/fragment56_code.c` | 46 | 46 | 127 | 132 | 8 | 15 | 277 |
 | `src/fragments/79/fragment79_3A4030.c` | 159 | 159 | 202 | 72 | 5 | 117 | 48 |
 | `src/fragments/24/fragment24_150C10.c` | 88 | 85 | 127 | 68 | 15 | 51 | 214 |
-| `src/fragments/7/fragment7_BA250.c` | 99 | 99 | 188 | 85 | 14 | 57 | 100 |
+| `src/fragments/7/fragment7_BA250.c` | 100 | 100 | 188 | 87 | 14 | 57 | 103 |
 | `src/fragments/46/fragment46_code.c` | 81 | 81 | 122 | 215 | 7 | 54 | 48 |
 | `src/fragments/57/fragment57_code.c` | 33 | 33 | 104 | 116 | 5 | 18 | 244 |
 | `src/fragments/43/fragment43_1E5A10.c` | 114 | 114 | 139 | 75 | 21 | 99 | 62 |
@@ -53,7 +53,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/45/fragment45_2251A0.c` | 79 | 78 | 144 | 125 | 9 | 30 | 81 |
 | `src/fragments/9/fragment9_code.c` | 34 | 34 | 86 | 60 | 9 | 28 | 230 |
 | `src/fragments/44/fragment44_1F1850.c` | 46 | 46 | 100 | 101 | 3 | 36 | 158 |
-| `src/fragments/17/fragment17_10FFC0.c` | 55 | 54 | 96 | 63 | 13 | 38 | 172 |
+| `src/fragments/17/fragment17_10FFC0.c` | 56 | 55 | 96 | 69 | 13 | 38 | 172 |
 | `src/517E0.c` | 113 | 113 | 123 | 6 | 30 | 98 | 64 |
 | `src/fragments/47/fragment47_24AE60.c` | 42 | 42 | 129 | 45 | 3 | 33 | 162 |
 | `src/290C0.c` | 49 | 48 | 50 | 275 | 0 | 28 | 0 |
@@ -73,9 +73,10 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/66/fragment66_code.c` | 37 | 34 | 67 | 89 | 3 | 16 | 109 |
 | `src/fragments/58/fragment58_code.c` | 26 | 26 | 97 | 97 | 3 | 11 | 82 |
 | `src/fragments/63/fragment63_317060.c` | 32 | 32 | 61 | 15 | 4 | 26 | 178 |
-| `src/fragments/69/fragment69_code.c` | 46 | 45 | 99 | 119 | 11 | 20 | 18 |
+| `src/fragments/69/fragment69_code.c` | 47 | 46 | 99 | 119 | 11 | 20 | 18 |
 | `src/fragments/31/fragment31_197640.c` | 38 | 38 | 110 | 34 | 3 | 10 | 113 |
 | `src/fragments/21/fragment21_144790.c` | 46 | 45 | 60 | 42 | 8 | 25 | 127 |
+| `src/fragments/31/fragment31_189760.c` | 16 | 16 | 106 | 74 | 1 | 7 | 99 |
 | `src/fragments/44/fragment44_20F140.c` | 25 | 25 | 83 | 120 | 4 | 8 | 62 |
 | `src/fragments/44/fragment44_1EE290.c` | 39 | 39 | 181 | 51 | 8 | 20 | 1 |
 | `src/fragments/31/fragment31_190BB0.c` | 32 | 32 | 101 | 25 | 3 | 12 | 125 |
@@ -88,6 +89,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/14/fragment14_F81B0.c` | 55 | 55 | 110 | 5 | 7 | 54 | 50 |
 | `src/fragments/14/fragment14_FAD40.c` | 46 | 46 | 91 | 22 | 9 | 46 | 67 |
 | `src/340C0.c` | 83 | 83 | 80 | 35 | 4 | 59 | 11 |
+| `src/fragments/32/fragment32_1B1330.c` | 22 | 22 | 133 | 90 | 1 | 9 | 16 |
 | `src/fragments/4/fragment4_AFAA0.c` | 74 | 74 | 82 | 28 | 2 | 61 | 23 |
 | `src/fragments/17/fragment17_118870.c` | 30 | 30 | 121 | 79 | 3 | 14 | 21 |
 | `src/fragments/79/fragment79_3C60B0.c` | 114 | 114 | 80 | 54 | 2 | 5 | 13 |
@@ -121,9 +123,9 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/79/fragment79_3C40B0.c` | 23 | 23 | 29 | 9 | 3 | 15 | 151 |
 | `src/fragments/14/fragment14_1077C0.c` | 30 | 28 | 63 | 19 | 1 | 28 | 87 |
 | `src/fragments/84/fragment84_code.c` | 49 | 49 | 77 | 38 | 6 | 9 | 47 |
+| `src/fragments/77/fragment77_code.c` | 30 | 30 | 81 | 81 | 0 | 4 | 26 |
 | `src/fragments/14/fragment14_FD770.c` | 31 | 31 | 54 | 6 | 4 | 30 | 96 |
 | `src/fragments/51/fragment51_27B9E0.c` | 16 | 16 | 29 | 24 | 2 | 14 | 136 |
-| `src/fragments/77/fragment77_code.c` | 29 | 29 | 81 | 81 | 0 | 4 | 26 |
 | `src/fragments/34/fragment34_1C5AA0.c` | 52 | 52 | 64 | 34 | 9 | 25 | 33 |
 | `src/fragments/47/fragment47_251C30.c` | 3 | 3 | 7 | 106 | 0 | 1 | 100 |
 | `src/fragments/79/fragment79_38D510.c` | 36 | 36 | 38 | 9 | 2 | 35 | 93 |
@@ -131,7 +133,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/22/fragment22_14B090.c` | 38 | 38 | 60 | 25 | 6 | 20 | 61 |
 | `src/1CDC0.c` | 36 | 36 | 50 | 24 | 5 | 18 | 76 |
 | `src/fragments/10/fragment10_D5250.c` | 28 | 28 | 65 | 25 | 0 | 25 | 66 |
-| `src/fragments/32/fragment32_1B1330.c` | 21 | 21 | 99 | 73 | 1 | 8 | 4 |
 | `src/fragments/79/fragment79_375530.c` | 36 | 36 | 52 | 11 | 1 | 19 | 86 |
 | `src/fragments/48/fragment48_256020.c` | 51 | 49 | 49 | 12 | 1 | 50 | 40 |
 | `src/fragments/79/fragment79_3BC290.c` | 36 | 36 | 43 | 1 | 3 | 19 | 98 |
@@ -153,7 +154,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/30/fragment30_16D4F0.c` | 16 | 16 | 78 | 36 | 2 | 8 | 35 |
 | `src/fragments/80/fragment80_4194A0.c` | 55 | 55 | 58 | 1 | 0 | 54 | 7 |
 | `src/fragments/34/fragment34_1BE300.c` | 16 | 14 | 66 | 26 | 0 | 6 | 62 |
-| `src/fragments/31/fragment31_189760.c` | 15 | 15 | 68 | 31 | 1 | 7 | 49 |
 | `src/fragments/44/fragment44_1F0680.c` | 18 | 18 | 22 | 12 | 0 | 16 | 103 |
 | `src/fragments/44/fragment44_212740.c` | 22 | 22 | 52 | 83 | 2 | 4 | 8 |
 | `src/fragments/31/fragment31_186690.c` | 22 | 22 | 85 | 34 | 5 | 3 | 20 |
@@ -307,6 +307,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/69650.c` | 5 | 5 | 35 | 12 | 3 | 4 | 3 |
 | `src/fragments/16/fragment16_code.c` | 14 | 14 | 23 | 20 | 0 | 5 | 0 |
 | `src/fragments/17/fragment17_10F9E0.c` | 5 | 5 | 28 | 14 | 0 | 4 | 11 |
+| `src/fragments/79/fragment79_377570.c` | 20 | 20 | 24 | 10 | 1 | 1 | 6 |
 | `src/69F70.c` | 5 | 5 | 34 | 14 | 3 | 1 | 4 |
 | `src/fragments/4/fragment4_AE600.c` | 16 | 16 | 28 | 8 | 1 | 8 | 0 |
 | `src/3D630.c` | 22 | 22 | 9 | 15 | 1 | 10 | 3 |
@@ -314,7 +315,6 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/67/fragment67_3422F0.c` | 12 | 12 | 14 | 14 | 0 | 11 | 9 |
 | `src/fragments/67/fragment67_342DB0.c` | 7 | 7 | 11 | 7 | 3 | 5 | 26 |
 | `src/fragments/64/fragment64_32C420.c` | 9 | 9 | 18 | 5 | 1 | 5 | 20 |
-| `src/fragments/79/fragment79_377570.c` | 19 | 19 | 24 | 9 | 1 | 1 | 4 |
 | `src/4AC10.c` | 16 | 16 | 13 | 10 | 1 | 16 | 0 |
 | `src/fragments/2/fragment2_code.c` | 7 | 7 | 22 | 20 | 1 | 6 | 0 |
 | `src/fragments/79/fragment79_379450.c` | 12 | 12 | 13 | 14 | 0 | 11 | 6 |
