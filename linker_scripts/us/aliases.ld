@@ -56,7 +56,7 @@ Jpeg_LastByteWasFF = D_800D1218 + 1;
  * This alias allocates no storage and preserves the original overlapping view. */
 D_82E06138_view = D_82E06138;
 /* Original data name aliases the counter's C-owned data slot. */
-D_87F112A0 = fragments_64_fragment64_32F2C0;
+D_87F112A0 = fragments_minigame_shared_library_fragment64_32F2C0;
 Audio_RequestEvent = Audio_RequestIfChanged;
 func_8005805C = GbSave_IdentifyFormat;
 func_8005A228 = GbTower_PollPortState;
@@ -132,13 +132,13 @@ D_80128C5C = D_80128C54 + 0x8;
 /* Fragment16 fade-state fields retain their original addresses inside the
  * C-owned data block (func_82000794's mode/counter/alpha words; the three
  * still-asm fade users and the in-file C externs keep these spellings). */
-D_82001EA0 = fragments_16_fragment16_code;
-D_82001EA2 = fragments_16_fragment16_code + 0x2;
-D_82001EA4 = fragments_16_fragment16_code + 0x4;
-D_82001EA6 = fragments_16_fragment16_code + 0x6;
-D_82001EA8 = fragments_16_fragment16_code + 0x8;
-D_82001EAA = fragments_16_fragment16_code + 0xA;
-D_82001EAC = fragments_16_fragment16_code + 0xC;
+D_82001EA0 = fragments_title_screen_fragment16_code;
+D_82001EA2 = fragments_title_screen_fragment16_code + 0x2;
+D_82001EA4 = fragments_title_screen_fragment16_code + 0x4;
+D_82001EA6 = fragments_title_screen_fragment16_code + 0x6;
+D_82001EA8 = fragments_title_screen_fragment16_code + 0x8;
+D_82001EAA = fragments_title_screen_fragment16_code + 0xA;
+D_82001EAC = fragments_title_screen_fragment16_code + 0xC;
 func_87D00020 = fragment65_main;
 func_8F2007B4 = fragment70_main;
 func_8F0007E8 = fragment68_main;
