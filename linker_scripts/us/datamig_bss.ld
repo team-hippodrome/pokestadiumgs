@@ -150,18 +150,11 @@ SECTIONS
         build/src/fragments/61/fragment61_code.o(.bss)
     }
 
-    /* Fragment 59's .bss, D_8691A2A0..D_8691AD9C, defined in fragment59_code.c
-     * in address order (func_86909FAC's frame counters are its last two words). */
+    /* Fragment 59's .bss, D_8691A2A0..D_8691ADB8, defined in fragment59_code.c
+     * in address order (the function statics D_8691AD98..D_8691ADB8 are its last words). */
     .fragment59_bss_vars 0x8691A2A0 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/59/fragment59_code.o(.bss)
-    }
-
-    /* func_8690073C's zero-initialized function static D_8691ADB8 (the
-     * object's only .data). */
-    .fragment59_adb8_data 0x8691ADB8 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/59/fragment59_code.o(.data)
     }
 
     /* The random byte buffer is part of fragment 79's loaded state. */
