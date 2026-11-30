@@ -921,7 +921,90 @@ void func_8F802324(u8 character) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/77/fragment77_code/func_8F8023B8.s")
+F77EditorState D_8F809FC0;
+#define CX (*(s16 *)&st->text.fields[4])
+#define CY (*(s16 *)&st->text.fields[5])
+s32 func_8F8023B8(void)
+{
+  F77EditorState *st = &D_8F809FC0;
+  s32 result = 0;
+  s16 input;
+  s32 raw;
+  u8 ch;
+  s32 buttons;
+  s32 i;
+  raw = Input_GetRepeatedDPad();
+  input = raw;
+  if (raw)
+  {
+    func_800226C0(1);
+    switch (input)
+    {
+      case 0x200:
+        CX -= 1;
+        if (CX < 0) CX = 14;
+        break;
+      case 0x100:
+        CX += 1;
+        if (CX >= 15) CX = 0;
+        break;
+      case 0x800:
+        CY -= 1;
+        if (CY < 0) CY = 6;
+        break;
+      case 0x400:
+        CY += 1;
+        if (CY >= 7) CY = 0;
+        break;
+    }
+  }
+  buttons = D_80087200->buttonsPressed;
+  if (buttons & 0x8000)
+  {
+    ch = D_8F8037DC[CX + CY * 15];
+    func_800226C0(2);
+    if (ch != 0xA5)
+    {
+      func_8F802324(ch);
+    }
+    else
+    {
+      result = 1;
+    }
+  }
+  else if (buttons & 0x4000)
+  {
+    result = 2;
+  }
+  else if (buttons & 0x1000)
+  {
+    CY = 6;
+    CX = 14;
+  }
+  else if (buttons & 8)
+  {
+    st->text.buffer[0] = 0;
+    st->text.cursor = 0;
+  }
+  else if (buttons & 4)
+  {
+    if (st->text.cursor > 0) st->text.cursor--;
+  }
+  else if (buttons & 2)
+  {
+    if (st->text.cursor > 0)
+    {
+      st->text.cursor--;
+      for (i = st->text.cursor; i < st->text.capacity; i++)
+        st->text.buffer[i] = st->text.buffer[i + 1];
+    }
+  }
+  else if (buttons & 1)
+  {
+    if (st->text.cursor < st->text.capacity - 1) st->text.cursor++;
+  }
+  return result;
+}
 
 extern s32 func_8F8023B8(void);
 extern s32 func_8F8006B0(void);
