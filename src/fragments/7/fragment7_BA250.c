@@ -2087,18 +2087,93 @@ void func_83006330(void *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/7/fragment7_BA250/func_83006798.s")
+extern Fragment7TextRecord D_8300D4CC;
+extern u8 D_8300D4EC[];
+typedef struct { u8 b[4]; } F7Head4;
+void func_83006798(s32 definition, u8 *state, s32 origin) {
+    f32 weight;
+    s32 pad;
+    Fragment7TextRecord record;
+    F7Head4 (*tab)[4] = (F7Head4 (*)[4])D_8300D4EC;
+
+    weight = func_818055E0((void *)definition, state);
+    func_81805644(definition, (s32)state, origin);
+    pad = (s32)&D_8300D4CC + state[0] * 0;
+    if (state[0x46] > 0 && state[0x46] < 5) {
+        state += (s32)D_8300D4EC * 0 + (s32)&record * 0;
+        do {
+            record = D_8300D4CC;
+        } while (record.blend * 0);
+        *(F7Head4 *)&record = tab[state[0x45]][state[0x46] - 5];
+        switch (state[0x1F]) {
+    case 26:
+        *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 19];
+        if (state[0x46] == 1 && *(s32 *)(state + 0x4E040) != 0) {
+            record.entry = 0x53;
+        }
+        record.blend = 1;
+        break;
+    case 33:
+        *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 19];
+        if (state[0x46] == 1 && *(s32 *)(state + 0x4E040) != 0) {
+            record.entry = 0x53;
+        }
+        record.blend = 1;
+        break;
+    case 41:
+        *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 19];
+        if (state[0x46] == 1 && *(s32 *)(state + 0x4E040) != 0) {
+            record.entry = 0x53;
+        }
+        record.blend = 1;
+        break;
+    case 21:
+        if (state[0x46] == 1 && !(state[0x3A291] > 0)) {
+            record.entry = 0x33;
+        } else {
+            *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 7];
+        }
+        record.blend = 1;
+        break;
+    case 29:
+        if (state[0x46] == 1 && !(state[0x3D959] > 0)) {
+            record.entry = 0x33;
+        } else {
+            *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 7];
+        }
+        record.blend = 1;
+        break;
+    case 36:
+        if (state[0x46] == 1 && !(state[0x39E49] > 0)) {
+            record.entry = 0x33;
+        } else {
+            *(F7Head4 *)&record = tab[state[0x45]][state[0x46] + 7];
+        }
+        record.blend = 1;
+        break;
+    case 25:
+    case 32:
+    case 40:
+        if (state[0x46] == 1) {
+            record.entry = 0x52 + pad * 0;
+            record.blend = 1;
+        }
+        break;
+        }
+        WidgetText_DrawRecordWithSetup(&record, (void *)origin, weight, 0);
+    }
+}
 #endif
 
 #ifdef VERSION_US
 extern void func_818042E4(s32 *, s32, s32, f32, s32);
-extern void func_83006798(s32, s32, s32);
+
 extern u8 D_8300D4B4;
 void func_83006AF0(s32 arg0, s32 arg1, s32 arg2) {
     f32 sp24;
 
     sp24 = func_818055E0((void *)arg0, (u8 *)arg1);
-    func_83006798(arg0, arg1, arg2);
+    func_83006798(arg0, (u8 *)arg1, arg2);
     func_818042E4(&D_8300D4B4, arg2, arg1, sp24, 0);
 }
 #endif
