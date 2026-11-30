@@ -504,9 +504,9 @@
     start: 0xAD260
     vram: 0x81900000
     subsegments:
-    - [0xAD260, textbin, fragments/2/fragment2_header]
-    - [0xAD280, c,       fragments/2/fragment2_code]
-    - [0xAD970, data,    fragments/2/fragment2_data]
+    - [0xAD260, textbin, fragments/minigame_shared_graphics/fragment2_header]
+    - [0xAD280, c,       fragments/minigame_shared_graphics/fragment2_code]
+    - [0xAD970, data,    fragments/minigame_shared_graphics/fragment2_data]
 
   # unk fragment
   - name: fragment3
@@ -515,9 +515,9 @@
     start: 0xADCA0
     vram: 0x81A00000
     subsegments:
-    - [0xADCA0, textbin, fragments/3/fragment3_header]
-    - [0xADCC0, c,       fragments/3/fragment3_code]
-    - [0xAE5D0, data,    fragments/3/fragment3_data]
+    - [0xADCA0, textbin, fragments/minigame_shared_math/fragment3_header]
+    - [0xADCC0, c,       fragments/minigame_shared_math/fragment3_code]
+    - [0xAE5D0, data,    fragments/minigame_shared_math/fragment3_data]
 
   # unk fragment
   - name: fragment4
@@ -526,14 +526,14 @@
     start: 0xAE5E0
     vram: 0x81800000
     subsegments:
-    - [0xAE5E0, textbin, fragments/4/fragment4_header]
-    - [0xAE600, c,       fragments/4/fragment4_AE600]
-    - [0xAFAA0, c,       fragments/4/fragment4_AFAA0]
-    - [0xB2D00, c,       fragments/4/fragment4_B2D00]
-    - [0xB3F00, .data,   fragments/4/fragment4_AE600] # D_81805920 and func_81801420's phase
-    - [0xB3F10, data,    fragments/4/fragment4_data]
-    - [0xB4580, .rodata, fragments/4/fragment4_B2D00]
-    - [0xB45B0, rodata,  fragments/4/fragment4_rodata_tail]
+    - [0xAE5E0, textbin, fragments/menu_ui_support/fragment4_header]
+    - [0xAE600, c,       fragments/menu_ui_support/fragment4_AE600]
+    - [0xAFAA0, c,       fragments/menu_ui_support/fragment4_AFAA0]
+    - [0xB2D00, c,       fragments/menu_ui_support/fragment4_B2D00]
+    - [0xB3F00, .data,   fragments/menu_ui_support/fragment4_AE600] # D_81805920 and func_81801420's phase
+    - [0xB3F10, data,    fragments/menu_ui_support/fragment4_data]
+    - [0xB4580, .rodata, fragments/menu_ui_support/fragment4_B2D00]
+    - [0xB45B0, rodata,  fragments/menu_ui_support/fragment4_rodata_tail]
 
   # unk fragment
   - name: fragment5
@@ -553,10 +553,10 @@
     start: 0xB5DA0
     vram: 0x83100000
     subsegments:
-    - [0xB5DA0, textbin, fragments/6/fragment6_header]
-    - [0xB5DC0, c,       fragments/6/fragment6_code]
-    - [0xB8030, data,    fragments/6/fragment6_data]
-    - [0xB9680, .rodata, fragments/6/fragment6_code] # Jump tables.
+    - [0xB5DA0, textbin, fragments/free_battle_rules/fragment6_header]
+    - [0xB5DC0, c,       fragments/free_battle_rules/fragment6_code]
+    - [0xB8030, data,    fragments/free_battle_rules/fragment6_data]
+    - [0xB9680, .rodata, fragments/free_battle_rules/fragment6_code] # Jump tables.
     - [0xB9750, rodata]
 
   # unk fragment
@@ -593,10 +593,10 @@
     start: 0xD0480
     vram: 0x8FB00000 # unk vram. probably 8FB00000?
     subsegments:
-    - [0xD0480, textbin, fragments/9/fragment9_header]
-    - [0xD04A0, c,       fragments/9/fragment9_code]
-    - [0xD3910, data,    fragments/9/fragment9_data]
-    - [0xD3D50, .rodata, fragments/9/fragment9_code] # const table, strings and jump tables of fragment9_code
+    - [0xD0480, textbin, fragments/debug_registered_pokemon_editor/fragment9_header]
+    - [0xD04A0, c,       fragments/debug_registered_pokemon_editor/fragment9_code]
+    - [0xD3910, data,    fragments/debug_registered_pokemon_editor/fragment9_data]
+    - [0xD3D50, .rodata, fragments/debug_registered_pokemon_editor/fragment9_code] # const table, strings and jump tables of fragment9_code
     - [0xD4260, rodata]
   
   # unk fragment
@@ -606,11 +606,11 @@
     start: 0xD4C30
     vram: 0x82800000
     subsegments:
-    - [0xD4C30, textbin, fragments/10/fragment10_header]
-    - [0xD4C50, c,       fragments/10/fragment10_D4C50]
-    - [0xD5250, c,       fragments/10/fragment10_D5250]
-    - [0xD7460, data,    fragments/10/fragment10_data]
-    - [0xD7550, .rodata, fragments/10/fragment10_D5250] # Strings, jump tables, float literals.
+    - [0xD4C30, textbin, fragments/transfer_pak_select/fragment10_header]
+    - [0xD4C50, c,       fragments/transfer_pak_select/fragment10_D4C50]
+    - [0xD5250, c,       fragments/transfer_pak_select/fragment10_D5250]
+    - [0xD7460, data,    fragments/transfer_pak_select/fragment10_data]
+    - [0xD7550, .rodata, fragments/transfer_pak_select/fragment10_D5250] # Strings, jump tables, float literals.
     - [0xD75D0, rodata]
 
   - name: fragment11
@@ -619,19 +619,19 @@
     start: 0xD7BA0
     vram: 0x81600000
     subsegments:
-    - [0xD7BA0, textbin, fragments/11/fragment11_header]
-    - [0xD7BC0, c,       fragments/11/fragment11_D7BC0]
-    - [0xD9520, c,       fragments/11/fragment11_D9520]
-    - [0xD9DE0, c,       fragments/11/fragment11_D9DE0] # Separate compilation unit: its strings start at 0x8160C0C0, after
+    - [0xD7BA0, textbin, fragments/menu_widget_library/fragment11_header]
+    - [0xD7BC0, c,       fragments/menu_widget_library/fragment11_D7BC0]
+    - [0xD9520, c,       fragments/menu_widget_library/fragment11_D9520]
+    - [0xD9DE0, c,       fragments/menu_widget_library/fragment11_D9DE0] # Separate compilation unit: its strings start at 0x8160C0C0, after
                                                        # fragment11_D9520's jump table, so the two cannot share one .rodata.
                                                        # Text split at the first 16-byte-aligned function after func_816020BC;
                                                        # func_81602940 (0xDA4E0) is the other possible start.
-    - [0xE1E10, c,       fragments/11/fragment11_E1E10]
-    - [0xE35C0, c,       fragments/11/fragment11_E35C0]
-    - [0xE3850, c,       fragments/11/fragment11_E3850]
-    - [0xE38A0, data,    fragments/11/fragment11_data]
-    - [0xE3BB0, .rodata, fragments/11/fragment11_D9520] # func_816020BC's empty-string default and func_81601FA0's jump table.
-    - [0xE3C60, .rodata, fragments/11/fragment11_D9DE0] # all of this object's strings, tables and jump tables, then the float literals of func_81603598 through func_81609A90
+    - [0xE1E10, c,       fragments/menu_widget_library/fragment11_E1E10]
+    - [0xE35C0, c,       fragments/menu_widget_library/fragment11_E35C0]
+    - [0xE3850, c,       fragments/menu_widget_library/fragment11_E3850]
+    - [0xE38A0, data,    fragments/menu_widget_library/fragment11_data]
+    - [0xE3BB0, .rodata, fragments/menu_widget_library/fragment11_D9520] # func_816020BC's empty-string default and func_81601FA0's jump table.
+    - [0xE3C60, .rodata, fragments/menu_widget_library/fragment11_D9DE0] # all of this object's strings, tables and jump tables, then the float literals of func_81603598 through func_81609A90
     - [0xE3E80, rodata]
 
   - name: fragment12
@@ -640,15 +640,15 @@
     start: 0xE5310
     vram: 0x81400000
     subsegments:
-    - [0xE5310, textbin, fragments/12/fragment12_header]
-    - [0xE5330, c,       fragments/12/fragment12_E5330]
-    - [0xE7C00, c,       fragments/12/fragment12_E7C00]
-    - [0xECAB0, data,    fragments/12/fragment12_data]
-    - [0xECB80, .data,   fragments/12/fragment12_E5330] # Animation counters, footer state, and the following initialized word.
-    - [0xECBB0, .data,   fragments/12/fragment12_E7C00] # func_81402D08's function statics (D_814078A0..AC)
-    - [0xECBC0, data,    fragments/12/fragment12_data_tail]
-    - [0xECBE0, .rodata, fragments/12/fragment12_E5330] # Strings, jump tables, float literals.
-    - [0xECC60, .rodata, fragments/12/fragment12_E7C00] # all of this object's tables, strings-free: C const tables, asm-owned tables, then late rodata (jump tables, D_81407B8C, jtbl_81407B94)
+    - [0xE5310, textbin, fragments/battle_order_select/fragment12_header]
+    - [0xE5330, c,       fragments/battle_order_select/fragment12_E5330]
+    - [0xE7C00, c,       fragments/battle_order_select/fragment12_E7C00]
+    - [0xECAB0, data,    fragments/battle_order_select/fragment12_data]
+    - [0xECB80, .data,   fragments/battle_order_select/fragment12_E5330] # Animation counters, footer state, and the following initialized word.
+    - [0xECBB0, .data,   fragments/battle_order_select/fragment12_E7C00] # func_81402D08's function statics (D_814078A0..AC)
+    - [0xECBC0, data,    fragments/battle_order_select/fragment12_data_tail]
+    - [0xECBE0, .rodata, fragments/battle_order_select/fragment12_E5330] # Strings, jump tables, float literals.
+    - [0xECC60, .rodata, fragments/battle_order_select/fragment12_E7C00] # all of this object's tables, strings-free: C const tables, asm-owned tables, then late rodata (jump tables, D_81407B8C, jtbl_81407B94)
     - [0xECEC0, rodata]
 
   - name: fragment13
@@ -657,12 +657,12 @@
     start: 0xEE080
     vram: 0x82400000
     subsegments:
-    - [0xEE080, textbin, fragments/13/fragment13_header]
-    - [0xEE0A0, c,       fragments/13/fragment13_EE0A0]
-    - [0xEE5B0, c,       fragments/13/fragment13_EE5B0]
-    - [0xEEC50, c,       fragments/13/fragment13_EEC50]
-    - [0xF53D0, data,    fragments/13/fragment13_data]
-    - [0xF6F80, .rodata, fragments/13/fragment13_EEC50] # Both jump tables and their surrounding constants
+    - [0xEE080, textbin, fragments/my_room/fragment13_header]
+    - [0xEE0A0, c,       fragments/my_room/fragment13_EE0A0]
+    - [0xEE5B0, c,       fragments/my_room/fragment13_EE5B0]
+    - [0xEEC50, c,       fragments/my_room/fragment13_EEC50]
+    - [0xF53D0, data,    fragments/my_room/fragment13_data]
+    - [0xF6F80, .rodata, fragments/my_room/fragment13_EEC50] # Both jump tables and their surrounding constants
     - [0xF7120, rodata]
   
   - name: fragment14
@@ -707,10 +707,10 @@
     start: 0x10CF70
     vram: 0x83F00000
     subsegments:
-    - [0x10CF70, textbin, fragments/15/fragment15_header]
-    - [0x10CF90, c,       fragments/15/fragment15_code]
-    - [0x10D360, data,    fragments/15/fragment15_data]
-    - {vram: 0x83F00400, type: .bss, name: fragments/15/fragment15_code}
+    - [0x10CF70, textbin, fragments/n64_logo/fragment15_header]
+    - [0x10CF90, c,       fragments/n64_logo/fragment15_code]
+    - [0x10D360, data,    fragments/n64_logo/fragment15_data]
+    - {vram: 0x83F00400, type: .bss, name: fragments/n64_logo/fragment15_code}
 
   # The loader consumes this table, then clears its first 16 bytes as BSS.
   - name: fragment15_relocations
@@ -724,20 +724,20 @@
     start: 0x10D470
     vram: 0x82000000
     subsegments:
-    - [0x10D470, textbin, fragments/16/fragment16_header]
-    - [0x10D490, c,       fragments/16/fragment16_code]
-    - [0x10E250, c,       fragments/16/fragment16_10E250]
-    - [0x10F080, data,    fragments/16/fragment16_data]
-    - [0x10F170, .data,   fragments/16/fragment16_10E250] # func_82001344's ticker static.
-    - [0x10F180, data,    fragments/16/fragment16_10F180]
-    - [0x10F1A0, .rodata, fragments/16/fragment16_10E250] # Jump tables.
+    - [0x10D470, textbin, fragments/title_screen/fragment16_header]
+    - [0x10D490, c,       fragments/title_screen/fragment16_code]
+    - [0x10E250, c,       fragments/title_screen/fragment16_10E250]
+    - [0x10F080, data,    fragments/title_screen/fragment16_data]
+    - [0x10F170, .data,   fragments/title_screen/fragment16_10E250] # func_82001344's ticker static.
+    - [0x10F180, data,    fragments/title_screen/fragment16_10F180]
+    - [0x10F1A0, .rodata, fragments/title_screen/fragment16_10E250] # Jump tables.
     - [0x10F1C0, rodata]
     # The fade state's load image (0x82001EA0) and the trailing data blob
     # follow the constant pool; keep them in the .rodata group, as fragments
     # 86-88 do for their tails.
     - start: 0x10F310
       type: data
-      name: fragments/16/fragment16_tail
+      name: fragments/title_screen/fragment16_tail
       linker_section_order: .rodata
   
   - name: fragment17
@@ -746,23 +746,23 @@
     start: 0x10F9C0
     vram: 0x82200000
     subsegments:
-    - [0x10F9C0, textbin, fragments/17/fragment17_header]
-    - [0x10F9E0, c,       fragments/17/fragment17_10F9E0]
-    - [0x10FFC0, c,       fragments/17/fragment17_10FFC0]
-    - [0x113A60, c,       fragments/17/fragment17_113A60]
-    - [0x1154C0, c,       fragments/17/fragment17_1154C0]
-    - [0x1162A0, c,       fragments/17/fragment17_1162A0] # scene fade, clipping and scene callbacks
-    - [0x118870, c,       fragments/17/fragment17_118870] # scene transition record and its callbacks
-    - [0x11A7F0, c,       fragments/17/fragment17_11A7F0]
-    - [0x11B210, c,       fragments/17/fragment17_11B210]
-    - [0x11D0B0, .data, fragments/17/fragment17_10F9E0] # animation key tables and slide state
-    - [0x11D130, data,    fragments/17/fragment17_data]
-    - [0x11DA40, .rodata, fragments/17/fragment17_10F9E0] # Jump tables.
+    - [0x10F9C0, textbin, fragments/area_select/fragment17_header]
+    - [0x10F9E0, c,       fragments/area_select/fragment17_10F9E0]
+    - [0x10FFC0, c,       fragments/area_select/fragment17_10FFC0]
+    - [0x113A60, c,       fragments/area_select/fragment17_113A60]
+    - [0x1154C0, c,       fragments/area_select/fragment17_1154C0]
+    - [0x1162A0, c,       fragments/area_select/fragment17_1162A0] # scene fade, clipping and scene callbacks
+    - [0x118870, c,       fragments/area_select/fragment17_118870] # scene transition record and its callbacks
+    - [0x11A7F0, c,       fragments/area_select/fragment17_11A7F0]
+    - [0x11B210, c,       fragments/area_select/fragment17_11B210]
+    - [0x11D0B0, .data, fragments/area_select/fragment17_10F9E0] # animation key tables and slide state
+    - [0x11D130, data,    fragments/area_select/fragment17_data]
+    - [0x11DA40, .rodata, fragments/area_select/fragment17_10F9E0] # Jump tables.
     - [0x11DA80, rodata]
-    - [0x11DA90, .rodata, fragments/17/fragment17_10FFC0] # Compiler-generated jump tables.
-    - [0x11DAE0, .rodata, fragments/17/fragment17_1162A0] # "%02d", func_82208A1C's jump tables, IDO pad to 16
-    - [0x11DB30, .rodata, fragments/17/fragment17_118870] # float literals and jump tables
-    - [0x11DB80, .rodata, fragments/17/fragment17_11A7F0] # float literal
+    - [0x11DA90, .rodata, fragments/area_select/fragment17_10FFC0] # Compiler-generated jump tables.
+    - [0x11DAE0, .rodata, fragments/area_select/fragment17_1162A0] # "%02d", func_82208A1C's jump tables, IDO pad to 16
+    - [0x11DB30, .rodata, fragments/area_select/fragment17_118870] # float literals and jump tables
+    - [0x11DB80, .rodata, fragments/area_select/fragment17_11A7F0] # float literal
     - [0x11DB90, rodata]
 
   - name: fragment18
@@ -771,10 +771,10 @@
     start: 0x120260
     vram: 0x81700000
     subsegments:
-    - [0x120260, textbin, fragments/18/fragment18_header]
-    - [0x120280, c,       fragments/18/fragment18_code]
+    - [0x120260, textbin, fragments/battle_setup_ui_support/fragment18_header]
+    - [0x120280, c,       fragments/battle_setup_ui_support/fragment18_code]
     - [0x121000, pad]
-    - [0x121010, data,    fragments/18/fragment18_data]
+    - [0x121010, data,    fragments/battle_setup_ui_support/fragment18_data]
   
   - name: fragment19
     type: code
@@ -782,13 +782,13 @@
     start: 0x1210E0
     vram: 0x82300000
     subsegments:
-    - [0x1210E0, textbin, fragments/19/fragment19_header]
-    - [0x121100, c,       fragments/19/fragment19_121100]
-    - [0x124E40, c,       fragments/19/fragment19_124E40]
-    - [0x126B50, data,    fragments/19/fragment19_data]
-    - [0x126DF0, .rodata, fragments/19/fragment19_121100] # jtbl_82305D10 and jtbl_82305D30
-    - [0x126E30, .rodata, fragments/19/fragment19_124E40]
-    - [0x126E50, rodata,  fragments/19/fragment19_tail]
+    - [0x1210E0, textbin, fragments/cup_select/fragment19_header]
+    - [0x121100, c,       fragments/cup_select/fragment19_121100]
+    - [0x124E40, c,       fragments/cup_select/fragment19_124E40]
+    - [0x126B50, data,    fragments/cup_select/fragment19_data]
+    - [0x126DF0, .rodata, fragments/cup_select/fragment19_121100] # jtbl_82305D10 and jtbl_82305D30
+    - [0x126E30, .rodata, fragments/cup_select/fragment19_124E40]
+    - [0x126E50, rodata,  fragments/cup_select/fragment19_tail]
   
   - name: fragment20
     type: code
@@ -796,16 +796,16 @@
     start: 0x1280D0
     vram: 0x82600000
     subsegments:
-    - [0x1280D0, textbin, fragments/20/fragment20_header]
-    - [0x1280F0, c,       fragments/20/fragment20_1280F0]
-    - [0x1286C0, c,       fragments/20/fragment20_1286C0]
-    - [0x128B10, c,       fragments/20/fragment20_128B10]
-    - [0x12BB60, c,       fragments/20/fragment20_12BB60]
-    - [0x12C460, c,       fragments/20/fragment20_12C460]
-    - [0x13D3F0, data,    fragments/20/fragment20_data]
-    - [0x13D400, .data,   fragments/20/fragment20_1286C0] # D_82615330, func_826005FC's two color templates, D_8261533C
-    - [0x13D410, data,    fragments/20/fragment20_data_13D410]
-    - [0x13D8B0, .rodata, fragments/20/fragment20_12C460] # jtbl_826157E0 (+2 more)
+    - [0x1280D0, textbin, fragments/battle_prep/fragment20_header]
+    - [0x1280F0, c,       fragments/battle_prep/fragment20_1280F0]
+    - [0x1286C0, c,       fragments/battle_prep/fragment20_1286C0]
+    - [0x128B10, c,       fragments/battle_prep/fragment20_128B10]
+    - [0x12BB60, c,       fragments/battle_prep/fragment20_12BB60]
+    - [0x12C460, c,       fragments/battle_prep/fragment20_12C460]
+    - [0x13D3F0, data,    fragments/battle_prep/fragment20_data]
+    - [0x13D400, .data,   fragments/battle_prep/fragment20_1286C0] # D_82615330, func_826005FC's two color templates, D_8261533C
+    - [0x13D410, data,    fragments/battle_prep/fragment20_data_13D410]
+    - [0x13D8B0, .rodata, fragments/battle_prep/fragment20_12C460] # jtbl_826157E0 (+2 more)
     - [0x13DB50, rodata]
 
   - name: fragment21
@@ -814,14 +814,14 @@
     start: 0x13FF80
     vram: 0x82500000
     subsegments:
-    - [0x13FF80, textbin, fragments/21/fragment21_header]
-    - [0x13FFA0, c,       fragments/21/fragment21_13FFA0]
-    - [0x140700, c,       fragments/21/fragment21_140700]
-    - [0x140B40, c,       fragments/21/fragment21_140B40]
-    - [0x143DD0, c,       fragments/21/fragment21_143DD0]
-    - [0x144790, c,       fragments/21/fragment21_144790]
-    - [0x147D10, c,       fragments/21/fragment21_147D10]
-    - [0x148600, data,    fragments/21/fragment21_data]
+    - [0x13FF80, textbin, fragments/gym_leader_castle/fragment21_header]
+    - [0x13FFA0, c,       fragments/gym_leader_castle/fragment21_13FFA0]
+    - [0x140700, c,       fragments/gym_leader_castle/fragment21_140700]
+    - [0x140B40, c,       fragments/gym_leader_castle/fragment21_140B40]
+    - [0x143DD0, c,       fragments/gym_leader_castle/fragment21_143DD0]
+    - [0x144790, c,       fragments/gym_leader_castle/fragment21_144790]
+    - [0x147D10, c,       fragments/gym_leader_castle/fragment21_147D10]
+    - [0x148600, data,    fragments/gym_leader_castle/fragment21_data]
 
   - name: fragment22
     type: code
@@ -856,13 +856,13 @@
     start: 0x14FE00
     vram: 0x82B00000
     subsegments:
-    - [0x14FE00, textbin, fragments/24/fragment24_header]
-    - [0x14FE20, c,       fragments/24/fragment24_14FE20]
-    - [0x150C10, c,       fragments/24/fragment24_150C10]
-    - [0x158320, data,    fragments/24/fragment24_data]
-    - [0x158450, .data,   fragments/24/fragment24_150C10] # D_82B08650, func_82B04718 statics, D_82B0865C
-    - [0x158470, .rodata, fragments/24/fragment24_14FE20] # Jump tables.
-    - [0x158490, .rodata, fragments/24/fragment24_150C10] # D_82B08690, jtbl_82B08698 (+7 more)
+    - [0x14FE00, textbin, fragments/event_battle/fragment24_header]
+    - [0x14FE20, c,       fragments/event_battle/fragment24_14FE20]
+    - [0x150C10, c,       fragments/event_battle/fragment24_150C10]
+    - [0x158320, data,    fragments/event_battle/fragment24_data]
+    - [0x158450, .data,   fragments/event_battle/fragment24_150C10] # D_82B08650, func_82B04718 statics, D_82B0865C
+    - [0x158470, .rodata, fragments/event_battle/fragment24_14FE20] # Jump tables.
+    - [0x158490, .rodata, fragments/event_battle/fragment24_150C10] # D_82B08690, jtbl_82B08698 (+7 more)
     - [0x1585C0, rodata]
   
   - name: fragment25
@@ -871,22 +871,22 @@
     start: 0x15A040
     vram: 0x82100000
     subsegments:
-    - [0x15A040, textbin, fragments/25/fragment25_header]
-    - [0x15A060, c,       fragments/25/fragment25_15A060]
-    - [0x15BBC0, c,       fragments/25/fragment25_15BBC0]
-    - [0x15C920, c,       fragments/25/fragment25_15C920]
-    - [0x15CBC0, c,       fragments/25/fragment25_15CBC0]
-    - [0x15CE40, data,    fragments/25/fragment25_data]  # [0x15CE40, 0x15DDF0)
-    - [0x15DDF0, .data,   fragments/25/fragment25_15BBC0] # D_82103DB0/DB4, func_82102444's colour statics, D_82103DC8/DD4 (16-byte IDO section)
+    - [0x15A040, textbin, fragments/stadium_select/fragment25_header]
+    - [0x15A060, c,       fragments/stadium_select/fragment25_15A060]
+    - [0x15BBC0, c,       fragments/stadium_select/fragment25_15BBC0]
+    - [0x15C920, c,       fragments/stadium_select/fragment25_15C920]
+    - [0x15CBC0, c,       fragments/stadium_select/fragment25_15CBC0]
+    - [0x15CE40, data,    fragments/stadium_select/fragment25_data]  # [0x15CE40, 0x15DDF0)
+    - [0x15DDF0, .data,   fragments/stadium_select/fragment25_15BBC0] # D_82103DB0/DB4, func_82102444's colour statics, D_82103DC8/DD4 (16-byte IDO section)
     - [0x15DE20, data]   # [0x15DE20, 0x15E150): from D_82103DE0 through D_82104104's u16 table
-    - [0x15E150, .rodata, fragments/25/fragment25_15BBC0] # [0x15E150, 0x15E170): D_82104110's u16 table, pi/2 (D_82104118), then the 2*pi/1.01 words migrated as .late_rodata into func_82101D88/func_82101E70/func_82102190's .s files
+    - [0x15E150, .rodata, fragments/stadium_select/fragment25_15BBC0] # [0x15E150, 0x15E170): D_82104110's u16 table, pi/2 (D_82104118), then the 2*pi/1.01 words migrated as .late_rodata into func_82101D88/func_82101E70/func_82102190's .s files
   - name: fragment25_data2
     type: code
     bss_size: 0x0
     start: 0x15E170
     vram: 0x82104130
     subsegments:
-    - [0x15E170, data,    fragments/25/fragment25_data2] # [0x15E170, 0x15E8B0): from D_82104130 (pi/2) through the mutable fragment data
+    - [0x15E170, data,    fragments/stadium_select/fragment25_data2] # [0x15E170, 0x15E8B0): from D_82104130 (pi/2) through the mutable fragment data
   
   - name: fragment26
     type: code
@@ -894,21 +894,21 @@
     start: 0x15E8B0
     vram: 0x81000000
     subsegments:
-    - [0x15E8B0, textbin, fragments/26/fragment26_header]
-    - [0x15E8D0, textbin, fragments/26/fragment26_unk_table] # what is this?
-    - [0x15EA30, c,       fragments/26/fragment26_15EA30]
-    - [0x162090, c,       fragments/26/fragment26_162090]
-    - [0x1622D0, c,       fragments/26/fragment26_1622D0]
-    - [0x162370, c,       fragments/26/fragment26_162370]
-    - [0x1624E0, c,       fragments/26/fragment26_1624E0]
-    - [0x162710, c,       fragments/26/fragment26_162710]
-    - [0x164280, c,       fragments/26/fragment26_164280]
-    - [0x164400, c,       fragments/26/fragment26_164400]
-    - [0x1646B0, c,       fragments/26/fragment26_1646B0]
-    - [0x164860, c,       fragments/26/fragment26_164860]
-    - [0x1648D0, data,    fragments/26/fragment26_data]
-    - [0x164A80, .rodata, fragments/26/fragment26_162710] # Particle switch tables and their float constants.
-    - [0x165030, rodata,  fragments/26/fragment26_reloc] # Overlay relocation records; runtime BSS starts at the same VRAM.
+    - [0x15E8B0, textbin, fragments/model_callback_library/fragment26_header]
+    - [0x15E8D0, textbin, fragments/model_callback_library/fragment26_unk_table] # what is this?
+    - [0x15EA30, c,       fragments/model_callback_library/fragment26_15EA30]
+    - [0x162090, c,       fragments/model_callback_library/fragment26_162090]
+    - [0x1622D0, c,       fragments/model_callback_library/fragment26_1622D0]
+    - [0x162370, c,       fragments/model_callback_library/fragment26_162370]
+    - [0x1624E0, c,       fragments/model_callback_library/fragment26_1624E0]
+    - [0x162710, c,       fragments/model_callback_library/fragment26_162710]
+    - [0x164280, c,       fragments/model_callback_library/fragment26_164280]
+    - [0x164400, c,       fragments/model_callback_library/fragment26_164400]
+    - [0x1646B0, c,       fragments/model_callback_library/fragment26_1646B0]
+    - [0x164860, c,       fragments/model_callback_library/fragment26_164860]
+    - [0x1648D0, data,    fragments/model_callback_library/fragment26_data]
+    - [0x164A80, .rodata, fragments/model_callback_library/fragment26_162710] # Particle switch tables and their float constants.
+    - [0x165030, rodata,  fragments/model_callback_library/fragment26_reloc] # Overlay relocation records; runtime BSS starts at the same VRAM.
 
   - name: fragment27
     type: code
@@ -916,9 +916,9 @@
     start: 0x165C50
     vram: 0x81100000
     subsegments:
-    - [0x165C50, textbin, fragments/27/fragment27_header]
-    - [0x165C70, c,       fragments/27/fragment27_code]
-    - [0x165EA0, data,    fragments/27/fragment27_data]
+    - [0x165C50, textbin, fragments/battle_engine_support/fragment27_header]
+    - [0x165C70, c,       fragments/battle_engine_support/fragment27_code]
+    - [0x165EA0, data,    fragments/battle_engine_support/fragment27_data]
   
   - name: fragment28
     type: code
@@ -936,18 +936,18 @@
     start: 0x166040
     vram: 0x88000000
     subsegments:
-    - [0x166040, textbin, fragments/29/fragment29_header]
-    - [0x166060, c,       fragments/29/fragment29_166060]
-    - [0x167940, c,       fragments/29/fragment29_167940]
-    - [0x168330, c,       fragments/29/fragment29_168330]
-    - [0x16AA30, c,       fragments/29/fragment29_16AA30]
-    - [0x16AEF0, c,       fragments/29/fragment29_16AEF0]
-    - [0x16B030, c,       fragments/29/fragment29_16B030]
-    - [0x16BBA0, c,       fragments/29/fragment29_16BBA0]
-    - [0x16BFE0, data,    fragments/29/fragment29_data]
-    - [0x16C0A0, .rodata, fragments/29/fragment29_166060] # Jump tables.
-    - [0x16C800, .rodata, fragments/29/fragment29_168330] # jtbl_880067C0 / jtbl_880067E0
-    - [0x16C840, .rodata, fragments/29/fragment29_16BBA0] # jtbl_88006800
+    - [0x166040, textbin, fragments/pokemon_lab_support/fragment29_header]
+    - [0x166060, c,       fragments/pokemon_lab_support/fragment29_166060]
+    - [0x167940, c,       fragments/pokemon_lab_support/fragment29_167940]
+    - [0x168330, c,       fragments/pokemon_lab_support/fragment29_168330]
+    - [0x16AA30, c,       fragments/pokemon_lab_support/fragment29_16AA30]
+    - [0x16AEF0, c,       fragments/pokemon_lab_support/fragment29_16AEF0]
+    - [0x16B030, c,       fragments/pokemon_lab_support/fragment29_16B030]
+    - [0x16BBA0, c,       fragments/pokemon_lab_support/fragment29_16BBA0]
+    - [0x16BFE0, data,    fragments/pokemon_lab_support/fragment29_data]
+    - [0x16C0A0, .rodata, fragments/pokemon_lab_support/fragment29_166060] # Jump tables.
+    - [0x16C800, .rodata, fragments/pokemon_lab_support/fragment29_168330] # jtbl_880067C0 / jtbl_880067E0
+    - [0x16C840, .rodata, fragments/pokemon_lab_support/fragment29_16BBA0] # jtbl_88006800
     - [0x16C8A0, rodata]
   
   - name: fragment30
@@ -956,11 +956,11 @@
     start: 0x16D4D0
     vram: 0x88100000
     subsegments:
-    - [0x16D4D0, textbin, fragments/30/fragment30_header]
-    - [0x16D4F0, c,       fragments/30/fragment30_16D4F0]
-    - [0x170430, c,       fragments/30/fragment30_170430]
-    - [0x170D70, c,       fragments/30/fragment30_170D70]
-    - [0x172230, data,    fragments/30/fragment30_data]
+    - [0x16D4D0, textbin, fragments/pokemon_lab/fragment30_header]
+    - [0x16D4F0, c,       fragments/pokemon_lab/fragment30_16D4F0]
+    - [0x170430, c,       fragments/pokemon_lab/fragment30_170430]
+    - [0x170D70, c,       fragments/pokemon_lab/fragment30_170D70]
+    - [0x172230, data,    fragments/pokemon_lab/fragment30_data]
 
   - name: fragment31
     type: code
@@ -968,81 +968,81 @@
     start: 0x173280
     vram: 0x88200000
     subsegments:
-    - [0x173280, textbin, fragments/31/fragment31_header]
-    - [0x1732A0, c,       fragments/31/fragment31_1732A0]
-    - [0x1736F0, c,       fragments/31/fragment31_1736F0]
-    - [0x174460, c,       fragments/31/fragment31_174460]
-    - [0x175260, c,       fragments/31/fragment31_175260]
-    - [0x1768F0, c,       fragments/31/fragment31_1768F0]
-    - [0x177430, c,       fragments/31/fragment31_177430]
-    - [0x179030, c,       fragments/31/fragment31_179030]
-    - [0x17B150, c,       fragments/31/fragment31_17B150]
-    - [0x17F280, c,       fragments/31/fragment31_17F280]
-    - [0x183700, c,       fragments/31/fragment31_183700]
-    - [0x186690, c,       fragments/31/fragment31_186690]
-    - [0x189760, c,       fragments/31/fragment31_189760]
-    - [0x18E660, c,       fragments/31/fragment31_18E660]
-    - [0x18F6D0, c,       fragments/31/fragment31_18F6D0]
-    - [0x1900C0, c,       fragments/31/fragment31_1900C0]
-    - [0x190BB0, c,       fragments/31/fragment31_190BB0]
-    - [0x193D50, c,       fragments/31/fragment31_193D50]
-    - [0x194450, c,       fragments/31/fragment31_194450]
-    - [0x194C30, c,       fragments/31/fragment31_194C30]
-    - [0x195910, c,       fragments/31/fragment31_195910]
-    - [0x1965A0, c,       fragments/31/fragment31_1965A0]
-    - [0x197640, c,       fragments/31/fragment31_197640]
-    - [0x19BCA0, c,       fragments/31/fragment31_19BCA0]
-    - [0x19C000, c,       fragments/31/fragment31_19C000]
-    - [0x19C390, c,       fragments/31/fragment31_19C390]
-    - [0x19CD60, c,       fragments/31/fragment31_19CD60]
-    - [0x19D160, c,       fragments/31/fragment31_19D160]
-    - [0x19DCA0, c,       fragments/31/fragment31_19DCA0]
-    - [0x19DFC0, c,       fragments/31/fragment31_19DFC0]
-    - [0x19E800, c,       fragments/31/fragment31_19E800]
-    - [0x19F570, c,       fragments/31/fragment31_19F570]
-    - [0x1A03C0, c,       fragments/31/fragment31_1A03C0]
-    - [0x1A1AF0, c,       fragments/31/fragment31_1A1AF0]
-    - [0x1A1BD0, c,       fragments/31/fragment31_1A1BD0]
-    - [0x1A3540, c,       fragments/31/fragment31_1A3540]
-    - [0x1A3730, c,       fragments/31/fragment31_1A3730]
-    - [0x1A3960, c,       fragments/31/fragment31_1A3960]
-    - [0x1A4160, c,       fragments/31/fragment31_1A4160]
-    - [0x1A43F0, c,       fragments/31/fragment31_1A43F0]
-    - [0x1A46B0, c,       fragments/31/fragment31_1A46B0]
-    - [0x1A4B70, c,       fragments/31/fragment31_1A4B70]
-    - [0x1A4FF0, c,       fragments/31/fragment31_1A4FF0]
-    - [0x1A51E0, c,       fragments/31/fragment31_1A51E0]
-    - [0x1A53B0, c,       fragments/31/fragment31_1A53B0]
-    - [0x1A5AE0, c,       fragments/31/fragment31_1A5AE0]
-    - [0x1A5E10, c,       fragments/31/fragment31_1A5E10]
-    - [0x1A60F0, c,       fragments/31/fragment31_1A60F0]
-    - [0x1A6360, c,       fragments/31/fragment31_1A6360]
-    - [0x1A6980, data,    fragments/31/fragment31_data]
-    - [0x1A6E00, .rodata, fragments/31/fragment31_1736F0] # jtbl_88233B80
-    - [0x1A6E60, .rodata, fragments/31/fragment31_175260] # D_88233BE0..BF8 constants and jtbl_88233C00/C14/D3C/D50, all referenced only by this file
+    - [0x173280, textbin, fragments/lab_pc/fragment31_header]
+    - [0x1732A0, c,       fragments/lab_pc/fragment31_1732A0]
+    - [0x1736F0, c,       fragments/lab_pc/fragment31_1736F0]
+    - [0x174460, c,       fragments/lab_pc/fragment31_174460]
+    - [0x175260, c,       fragments/lab_pc/fragment31_175260]
+    - [0x1768F0, c,       fragments/lab_pc/fragment31_1768F0]
+    - [0x177430, c,       fragments/lab_pc/fragment31_177430]
+    - [0x179030, c,       fragments/lab_pc/fragment31_179030]
+    - [0x17B150, c,       fragments/lab_pc/fragment31_17B150]
+    - [0x17F280, c,       fragments/lab_pc/fragment31_17F280]
+    - [0x183700, c,       fragments/lab_pc/fragment31_183700]
+    - [0x186690, c,       fragments/lab_pc/fragment31_186690]
+    - [0x189760, c,       fragments/lab_pc/fragment31_189760]
+    - [0x18E660, c,       fragments/lab_pc/fragment31_18E660]
+    - [0x18F6D0, c,       fragments/lab_pc/fragment31_18F6D0]
+    - [0x1900C0, c,       fragments/lab_pc/fragment31_1900C0]
+    - [0x190BB0, c,       fragments/lab_pc/fragment31_190BB0]
+    - [0x193D50, c,       fragments/lab_pc/fragment31_193D50]
+    - [0x194450, c,       fragments/lab_pc/fragment31_194450]
+    - [0x194C30, c,       fragments/lab_pc/fragment31_194C30]
+    - [0x195910, c,       fragments/lab_pc/fragment31_195910]
+    - [0x1965A0, c,       fragments/lab_pc/fragment31_1965A0]
+    - [0x197640, c,       fragments/lab_pc/fragment31_197640]
+    - [0x19BCA0, c,       fragments/lab_pc/fragment31_19BCA0]
+    - [0x19C000, c,       fragments/lab_pc/fragment31_19C000]
+    - [0x19C390, c,       fragments/lab_pc/fragment31_19C390]
+    - [0x19CD60, c,       fragments/lab_pc/fragment31_19CD60]
+    - [0x19D160, c,       fragments/lab_pc/fragment31_19D160]
+    - [0x19DCA0, c,       fragments/lab_pc/fragment31_19DCA0]
+    - [0x19DFC0, c,       fragments/lab_pc/fragment31_19DFC0]
+    - [0x19E800, c,       fragments/lab_pc/fragment31_19E800]
+    - [0x19F570, c,       fragments/lab_pc/fragment31_19F570]
+    - [0x1A03C0, c,       fragments/lab_pc/fragment31_1A03C0]
+    - [0x1A1AF0, c,       fragments/lab_pc/fragment31_1A1AF0]
+    - [0x1A1BD0, c,       fragments/lab_pc/fragment31_1A1BD0]
+    - [0x1A3540, c,       fragments/lab_pc/fragment31_1A3540]
+    - [0x1A3730, c,       fragments/lab_pc/fragment31_1A3730]
+    - [0x1A3960, c,       fragments/lab_pc/fragment31_1A3960]
+    - [0x1A4160, c,       fragments/lab_pc/fragment31_1A4160]
+    - [0x1A43F0, c,       fragments/lab_pc/fragment31_1A43F0]
+    - [0x1A46B0, c,       fragments/lab_pc/fragment31_1A46B0]
+    - [0x1A4B70, c,       fragments/lab_pc/fragment31_1A4B70]
+    - [0x1A4FF0, c,       fragments/lab_pc/fragment31_1A4FF0]
+    - [0x1A51E0, c,       fragments/lab_pc/fragment31_1A51E0]
+    - [0x1A53B0, c,       fragments/lab_pc/fragment31_1A53B0]
+    - [0x1A5AE0, c,       fragments/lab_pc/fragment31_1A5AE0]
+    - [0x1A5E10, c,       fragments/lab_pc/fragment31_1A5E10]
+    - [0x1A60F0, c,       fragments/lab_pc/fragment31_1A60F0]
+    - [0x1A6360, c,       fragments/lab_pc/fragment31_1A6360]
+    - [0x1A6980, data,    fragments/lab_pc/fragment31_data]
+    - [0x1A6E00, .rodata, fragments/lab_pc/fragment31_1736F0] # jtbl_88233B80
+    - [0x1A6E60, .rodata, fragments/lab_pc/fragment31_175260] # D_88233BE0..BF8 constants and jtbl_88233C00/C14/D3C/D50, all referenced only by this file
     - [0x1A6FF0, rodata]
-    - [0x1A7090, .rodata, fragments/31/fragment31_177430] # labels in this range are referenced only by this file
-    - [0x1A7120, .rodata, fragments/31/fragment31_17B150] # Strings, jump tables.
-    - [0x1A71D0, .rodata, fragments/31/fragment31_17F280] # labels in this range are referenced only by this file
-    - [0x1A71E0, .rodata, fragments/31/fragment31_183700] # labels in this range are referenced only by this file
-    - [0x1A7200, .rodata, fragments/31/fragment31_186690] # strings + jtbl_88233F90..jtbl_88233FD4
-    - [0x1A7270, .rodata, fragments/31/fragment31_189760] # Strings, floats, and renderer jump tables.
-    - [0x1A72D0, .rodata, fragments/31/fragment31_18E660] # Storage-list filter jump table.
-    - [0x1A7350, .rodata, fragments/31/fragment31_18F6D0] # Jump tables.
-    - [0x1A73D0, .rodata, fragments/31/fragment31_1900C0] # jtbl_88234150/jtbl_88234170 + 0.3f constants
-    - [0x1A7410, .rodata, fragments/31/fragment31_190BB0] # strings, jtbl_882341A0, jtbl_882341B8 (whole), jtbl_882341D0..jtbl_882342EC
-    - [0x1A7590, .rodata, fragments/31/fragment31_194450] # Jump tables.
-    - [0x1A75C0, .rodata, fragments/31/fragment31_194C30] # labels in this range are referenced only by this file
-    - [0x1A7610, .rodata, fragments/31/fragment31_195910] # labels in this range are referenced only by this file
-    - [0x1A7620, .rodata, fragments/31/fragment31_1965A0] # labels in this range are referenced only by this file
-    - [0x1A7630, .rodata, fragments/31/fragment31_197640] # labels in this range are referenced only by this file
-    - [0x1A7660, .rodata, fragments/31/fragment31_19C390] # labels in this range are referenced only by this file
-    - [0x1A76A0, .rodata, fragments/31/fragment31_19DFC0] # Strings, jump tables.
+    - [0x1A7090, .rodata, fragments/lab_pc/fragment31_177430] # labels in this range are referenced only by this file
+    - [0x1A7120, .rodata, fragments/lab_pc/fragment31_17B150] # Strings, jump tables.
+    - [0x1A71D0, .rodata, fragments/lab_pc/fragment31_17F280] # labels in this range are referenced only by this file
+    - [0x1A71E0, .rodata, fragments/lab_pc/fragment31_183700] # labels in this range are referenced only by this file
+    - [0x1A7200, .rodata, fragments/lab_pc/fragment31_186690] # strings + jtbl_88233F90..jtbl_88233FD4
+    - [0x1A7270, .rodata, fragments/lab_pc/fragment31_189760] # Strings, floats, and renderer jump tables.
+    - [0x1A72D0, .rodata, fragments/lab_pc/fragment31_18E660] # Storage-list filter jump table.
+    - [0x1A7350, .rodata, fragments/lab_pc/fragment31_18F6D0] # Jump tables.
+    - [0x1A73D0, .rodata, fragments/lab_pc/fragment31_1900C0] # jtbl_88234150/jtbl_88234170 + 0.3f constants
+    - [0x1A7410, .rodata, fragments/lab_pc/fragment31_190BB0] # strings, jtbl_882341A0, jtbl_882341B8 (whole), jtbl_882341D0..jtbl_882342EC
+    - [0x1A7590, .rodata, fragments/lab_pc/fragment31_194450] # Jump tables.
+    - [0x1A75C0, .rodata, fragments/lab_pc/fragment31_194C30] # labels in this range are referenced only by this file
+    - [0x1A7610, .rodata, fragments/lab_pc/fragment31_195910] # labels in this range are referenced only by this file
+    - [0x1A7620, .rodata, fragments/lab_pc/fragment31_1965A0] # labels in this range are referenced only by this file
+    - [0x1A7630, .rodata, fragments/lab_pc/fragment31_197640] # labels in this range are referenced only by this file
+    - [0x1A7660, .rodata, fragments/lab_pc/fragment31_19C390] # labels in this range are referenced only by this file
+    - [0x1A76A0, .rodata, fragments/lab_pc/fragment31_19DFC0] # Strings, jump tables.
     - [0x1A7770, rodata]
-    - [0x1A7780, .rodata, fragments/31/fragment31_19E800] # labels in this range are referenced only by this file
-    - [0x1A77B0, .rodata, fragments/31/fragment31_19F570] # labels in this range are referenced only by this file
+    - [0x1A7780, .rodata, fragments/lab_pc/fragment31_19E800] # labels in this range are referenced only by this file
+    - [0x1A77B0, .rodata, fragments/lab_pc/fragment31_19F570] # labels in this range are referenced only by this file
     - [0x1A77C0, rodata]
-    - [0x1A77D0, .rodata, fragments/31/fragment31_1A1BD0] # labels in this range are referenced only by this file
+    - [0x1A77D0, .rodata, fragments/lab_pc/fragment31_1A1BD0] # labels in this range are referenced only by this file
     - [0x1A77E0, rodata]
 
   - name: fragment32
@@ -1051,16 +1051,16 @@
     start: 0x1B1310
     vram: 0x88300000
     subsegments:
-    - [0x1B1310, textbin, fragments/32/fragment32_header]
-    - [0x1B1330, c,       fragments/32/fragment32_1B1330]
-    - [0x1B6E40, c,       fragments/32/fragment32_1B6E40]
-    - [0x1B8010, c,       fragments/32/fragment32_1B8010]
-    - [0x1B8DE0, c,       fragments/32/fragment32_1B8DE0]
-    - [0x1B92C0, c,       fragments/32/fragment32_1B92C0]
-    - [0x1B9390, c,       fragments/32/fragment32_1B9390]
-    - [0x1B9840, c,       fragments/32/fragment32_1B9840]
-    - [0x1B9A50, data,    fragments/32/fragment32_data]
-    - [0x1B9C00, .rodata, fragments/32/fragment32_1B1330] # Strings, jump tables, float literals.
+    - [0x1B1310, textbin, fragments/pokedex/fragment32_header]
+    - [0x1B1330, c,       fragments/pokedex/fragment32_1B1330]
+    - [0x1B6E40, c,       fragments/pokedex/fragment32_1B6E40]
+    - [0x1B8010, c,       fragments/pokedex/fragment32_1B8010]
+    - [0x1B8DE0, c,       fragments/pokedex/fragment32_1B8DE0]
+    - [0x1B92C0, c,       fragments/pokedex/fragment32_1B92C0]
+    - [0x1B9390, c,       fragments/pokedex/fragment32_1B9390]
+    - [0x1B9840, c,       fragments/pokedex/fragment32_1B9840]
+    - [0x1B9A50, data,    fragments/pokedex/fragment32_data]
+    - [0x1B9C00, .rodata, fragments/pokedex/fragment32_1B1330] # Strings, jump tables, float literals.
     - [0x1B9C30, rodata]
   
   - name: fragment33
@@ -1079,23 +1079,23 @@
     start: 0x1BD610
     vram: 0x88500000
     subsegments:
-    - [0x1BD610, textbin, fragments/34/fragment34_header]
-    - [0x1BD630, c,       fragments/34/fragment34_1BD630]
-    - [0x1BE300, c,       fragments/34/fragment34_1BE300]
-    - [0x1C1BC0, c,       fragments/34/fragment34_1C1BC0]
-    - [0x1C3FA0, c,       fragments/34/fragment34_1C3FA0]
-    - [0x1C5AA0, c,       fragments/34/fragment34_1C5AA0]
-    - [0x1CA690, data,    fragments/34/fragment34_data]
-    - [0x1CA8E0, .data,   fragments/34/fragment34_1C3FA0] # func_8850779C function static D_8850D2D0.
-    - [0x1CA8F0, data,    fragments/34/fragment34_1CA8F0]
-    - [0x1CA980, .data,   fragments/34/fragment34_1C5AA0] # Four persistent texture-coordinate floats.
-    - [0x1CA990, data,    fragments/34/fragment34_D380]
-    - [0x1CA9C0, .rodata, fragments/34/fragment34_1BD630] # Jump tables, float literals.
-    - [0x1CAA60, .rodata, fragments/34/fragment34_1BE300] # Strings, jump tables, float literals.
-    - [0x1CAA90, .rodata, fragments/34/fragment34_1C1BC0] # strings, jump tables, float literals: referenced only by this file
-    - [0x1CAB20, .rodata, fragments/34/fragment34_1C3FA0] # strings: referenced only by this file
-    - [0x1CAB40, .rodata, fragments/34/fragment34_1C5AA0] # Debug string, light/sequence jump tables and their float constants. Extended to 0x1CAB40-0x1CAC80: jump tables.
-    - [0x1CAC80, rodata, fragments/34/fragment34_tail]
+    - [0x1BD610, textbin, fragments/trade_machine/fragment34_header]
+    - [0x1BD630, c,       fragments/trade_machine/fragment34_1BD630]
+    - [0x1BE300, c,       fragments/trade_machine/fragment34_1BE300]
+    - [0x1C1BC0, c,       fragments/trade_machine/fragment34_1C1BC0]
+    - [0x1C3FA0, c,       fragments/trade_machine/fragment34_1C3FA0]
+    - [0x1C5AA0, c,       fragments/trade_machine/fragment34_1C5AA0]
+    - [0x1CA690, data,    fragments/trade_machine/fragment34_data]
+    - [0x1CA8E0, .data,   fragments/trade_machine/fragment34_1C3FA0] # func_8850779C function static D_8850D2D0.
+    - [0x1CA8F0, data,    fragments/trade_machine/fragment34_1CA8F0]
+    - [0x1CA980, .data,   fragments/trade_machine/fragment34_1C5AA0] # Four persistent texture-coordinate floats.
+    - [0x1CA990, data,    fragments/trade_machine/fragment34_D380]
+    - [0x1CA9C0, .rodata, fragments/trade_machine/fragment34_1BD630] # Jump tables, float literals.
+    - [0x1CAA60, .rodata, fragments/trade_machine/fragment34_1BE300] # Strings, jump tables, float literals.
+    - [0x1CAA90, .rodata, fragments/trade_machine/fragment34_1C1BC0] # strings, jump tables, float literals: referenced only by this file
+    - [0x1CAB20, .rodata, fragments/trade_machine/fragment34_1C3FA0] # strings: referenced only by this file
+    - [0x1CAB40, .rodata, fragments/trade_machine/fragment34_1C5AA0] # Debug string, light/sequence jump tables and their float constants. Extended to 0x1CAB40-0x1CAC80: jump tables.
+    - [0x1CAC80, rodata, fragments/trade_machine/fragment34_tail]
 
   - name: fragment35
     type: code
@@ -1103,13 +1103,13 @@
     start: 0x1CCC00
     vram: 0x88600000
     subsegments:
-    - [0x1CCC00, textbin, fragments/35/fragment35_header]
-    - [0x1CCC20, c,       fragments/35/fragment35_1CCC20]
-    - [0x1CCE70, c,       fragments/35/fragment35_1CCE70]
-    - [0x1CE100, data,    fragments/35/fragment35_data]
-    - [0x1CE3E0, .rodata, fragments/35/fragment35_1CCC20] # Dispatcher table, 112 bytes.
-    - [0x1CE450, .rodata, fragments/35/fragment35_1CCE70] # Preview dispatch tables, 64 bytes.
-    - [0x1CE490, rodata,  fragments/35/fragment35_tail]
+    - [0x1CCC00, textbin, fragments/pokedex_support/fragment35_header]
+    - [0x1CCC20, c,       fragments/pokedex_support/fragment35_1CCC20]
+    - [0x1CCE70, c,       fragments/pokedex_support/fragment35_1CCE70]
+    - [0x1CE100, data,    fragments/pokedex_support/fragment35_data]
+    - [0x1CE3E0, .rodata, fragments/pokedex_support/fragment35_1CCC20] # Dispatcher table, 112 bytes.
+    - [0x1CE450, .rodata, fragments/pokedex_support/fragment35_1CCE70] # Preview dispatch tables, 64 bytes.
+    - [0x1CE490, rodata,  fragments/pokedex_support/fragment35_tail]
   
   - name: fragment36
     type: code
@@ -1117,11 +1117,11 @@
     start: 0x1CE9F0
     vram: 0x88700000
     subsegments:
-    - [0x1CE9F0, textbin, fragments/36/fragment36_header]
-    - [0x1CEA10, c,       fragments/36/fragment36_code]
-    - [0x1D04F0, data,    fragments/36/fragment36_data]
-    - [0x1D07D0, .rodata, fragments/36/fragment36_code]
-    - [0x1D07F0, rodata,  fragments/36/fragment36_reloc]
+    - [0x1CE9F0, textbin, fragments/lab_pc_support/fragment36_header]
+    - [0x1CEA10, c,       fragments/lab_pc_support/fragment36_code]
+    - [0x1D04F0, data,    fragments/lab_pc_support/fragment36_data]
+    - [0x1D07D0, .rodata, fragments/lab_pc_support/fragment36_code]
+    - [0x1D07F0, rodata,  fragments/lab_pc_support/fragment36_reloc]
   
   - name: fragment37
     type: code
@@ -1129,10 +1129,10 @@
     start: 0x1D0960
     vram: 0x88800000
     subsegments:
-    - [0x1D0960, textbin, fragments/37/fragment37_header]
-    - [0x1D0980, c,       fragments/37/fragment37_code]
-    - [0x1D4850, data,    fragments/37/fragment37_data]
-    - [0x1D4860, .rodata, fragments/37/fragment37_code] # Strings, jump tables, float literals.
+    - [0x1D0960, textbin, fragments/lab_ui_support/fragment37_header]
+    - [0x1D0980, c,       fragments/lab_ui_support/fragment37_code]
+    - [0x1D4850, data,    fragments/lab_ui_support/fragment37_data]
+    - [0x1D4860, .rodata, fragments/lab_ui_support/fragment37_code] # Strings, jump tables, float literals.
     - [0x1D49B0, rodata]
   
   - name: fragment38
@@ -1141,13 +1141,13 @@
     start: 0x1D55F0
     vram: 0x88900000
     subsegments:
-    - [0x1D55F0, textbin, fragments/38/fragment38_header]
-    - [0x1D5610, c,       fragments/38/fragment38_1D5610]
-    - [0x1D8160, c,       fragments/38/fragment38_1D8160]
-    - [0x1D8990, c,       fragments/38/fragment38_1D8990]
-    - [0x1D9400, data,    fragments/38/fragment38_data]
-    - [0x1D9450, .rodata, fragments/38/fragment38_1D5610] # jtbl_88903E60..jtbl_88903FB8 plus float literals D_88903EB0 and D_88903F74..7C, all referenced only by this file's functions.
-    - [0x1D95D0, .rodata, fragments/38/fragment38_1D8160] # D_88903FE0, jtbl_88904008, jtbl_88904020, jtbl_8890403C
+    - [0x1D55F0, textbin, fragments/lab_widget_tree/fragment38_header]
+    - [0x1D5610, c,       fragments/lab_widget_tree/fragment38_1D5610]
+    - [0x1D8160, c,       fragments/lab_widget_tree/fragment38_1D8160]
+    - [0x1D8990, c,       fragments/lab_widget_tree/fragment38_1D8990]
+    - [0x1D9400, data,    fragments/lab_widget_tree/fragment38_data]
+    - [0x1D9450, .rodata, fragments/lab_widget_tree/fragment38_1D5610] # jtbl_88903E60..jtbl_88903FB8 plus float literals D_88903EB0 and D_88903F74..7C, all referenced only by this file's functions.
+    - [0x1D95D0, .rodata, fragments/lab_widget_tree/fragment38_1D8160] # D_88903FE0, jtbl_88904008, jtbl_88904020, jtbl_8890403C
     - [0x1D9760, rodata]
 
   - name: fragment39
@@ -1156,10 +1156,10 @@
     start: 0x1DA2E0
     vram: 0x88A00000
     subsegments:
-    - [0x1DA2E0, textbin, fragments/39/fragment39_header]
-    - [0x1DA300, c,       fragments/39/fragment39_1DA300]
-    - [0x1DA9F0, c,       fragments/39/fragment39_1DA9F0]
-    - [0x1DBE50, data,    fragments/39/fragment39_data]
+    - [0x1DA2E0, textbin, fragments/lab_common_support/fragment39_header]
+    - [0x1DA300, c,       fragments/lab_common_support/fragment39_1DA300]
+    - [0x1DA9F0, c,       fragments/lab_common_support/fragment39_1DA9F0]
+    - [0x1DBE50, data,    fragments/lab_common_support/fragment39_data]
 
   - name: fragment40
     type: code
@@ -1180,9 +1180,9 @@
     start: 0x1E2E90
     vram: 0x88C00000 # unk vram, guessed
     subsegments:
-    - [0x1E2E90, textbin, fragments/41/fragment41_header]
-    - [0x1E2EB0, c,       fragments/41/fragment41_code]
-    - [0x1E46C0, data,    fragments/41/fragment41_data]
+    - [0x1E2E90, textbin, fragments/debug_clock_editor/fragment41_header]
+    - [0x1E2EB0, c,       fragments/debug_clock_editor/fragment41_code]
+    - [0x1E46C0, data,    fragments/debug_clock_editor/fragment41_data]
   
   - name: fragment42
     type: code
@@ -1190,9 +1190,9 @@
     start: 0x1E4D70
     vram: 0x88D00000 # unk vram, guessed
     subsegments:
-    - [0x1E4D70, textbin, fragments/42/fragment42_header]
-    - [0x1E4D90, c,       fragments/42/fragment42_code]
-    - [0x1E54B0, data,    fragments/42/fragment42_data]
+    - [0x1E4D70, textbin, fragments/debug_item_editor/fragment42_header]
+    - [0x1E4D90, c,       fragments/debug_item_editor/fragment42_code]
+    - [0x1E54B0, data,    fragments/debug_item_editor/fragment42_data]
   
   - name: fragment43
     type: code
@@ -1200,13 +1200,13 @@
     start: 0x1E59F0
     vram: 0x8AC00000
     subsegments:
-    - [0x1E59F0, textbin, fragments/43/fragment43_header]
-    - [0x1E5A10, c,       fragments/43/fragment43_1E5A10]
-    - [0x1EC950, c,       fragments/43/fragment43_1EC950]
-    - [0x1ED590, data,    fragments/43/fragment43_data]
-    - [0x1ED840, .rodata, fragments/43/fragment43_1E5A10] # D_8AC08170..D_8AC0818C (0.05f x2, 0.3f x6), 16-byte aligned. Extended to 0x1ED840-0x1EDB90: strings, jump tables, float literals.
-    - [0x1EDB90, .rodata, fragments/43/fragment43_1EC950] # D_8AC081A0 (0.001f) for func_8AC075A8, 16-byte aligned.
-    - [0x1EDBA0, rodata, fragments/43/fragment43_rodata_tail]
+    - [0x1E59F0, textbin, fragments/academy_shared_library/fragment43_header]
+    - [0x1E5A10, c,       fragments/academy_shared_library/fragment43_1E5A10]
+    - [0x1EC950, c,       fragments/academy_shared_library/fragment43_1EC950]
+    - [0x1ED590, data,    fragments/academy_shared_library/fragment43_data]
+    - [0x1ED840, .rodata, fragments/academy_shared_library/fragment43_1E5A10] # D_8AC08170..D_8AC0818C (0.05f x2, 0.3f x6), 16-byte aligned. Extended to 0x1ED840-0x1EDB90: strings, jump tables, float literals.
+    - [0x1EDB90, .rodata, fragments/academy_shared_library/fragment43_1EC950] # D_8AC081A0 (0.001f) for func_8AC075A8, 16-byte aligned.
+    - [0x1EDBA0, rodata, fragments/academy_shared_library/fragment43_rodata_tail]
   
   - name: fragment44
     type: code
@@ -1214,53 +1214,53 @@
     start: 0x1EE270
     vram: 0x8AF00000
     subsegments:
-    - [0x1EE270, textbin, fragments/44/fragment44_header]
-    - [0x1EE290, c,       fragments/44/fragment44_1EE290]
-    - [0x1F0680, c,       fragments/44/fragment44_1F0680]
-    - [0x1F1850, c,       fragments/44/fragment44_1F1850]
-    - [0x1F53D0, c,       fragments/44/fragment44_1F53D0]
-    - [0x1F5480, c,       fragments/44/fragment44_1F5480]
-    - [0x1F5BD0, c,       fragments/44/fragment44_1F5BD0]
-    - [0x1F5F20, c,       fragments/44/fragment44_1F5F20]
-    - [0x1F6BF0, c,       fragments/44/fragment44_1F6BF0]
-    - [0x1F7DD0, c,       fragments/44/fragment44_1F7DD0]
-    - [0x1F85B0, c,       fragments/44/fragment44_1F85B0]
-    - [0x1F9DB0, c,       fragments/44/fragment44_1F9DB0]
-    - [0x1FD260, c,       fragments/44/fragment44_1FD260]
-    - [0x201DA0, c,       fragments/44/fragment44_201DA0]
-    - [0x2030B0, c,       fragments/44/fragment44_2030B0]
-    - [0x204950, c,       fragments/44/fragment44_204950]
-    - [0x205C30, c,       fragments/44/fragment44_205C30]
-    - [0x207AF0, c,       fragments/44/fragment44_207AF0]
-    - [0x209BD0, c,       fragments/44/fragment44_209BD0]
-    - [0x20A610, c,       fragments/44/fragment44_20A610]
-    - [0x20BDB0, c,       fragments/44/fragment44_20BDB0]
-    - [0x20C560, c,       fragments/44/fragment44_20C560]
-    - [0x20CBF0, c,       fragments/44/fragment44_20CBF0]
-    - [0x20D3A0, c,       fragments/44/fragment44_20D3A0]
-    - [0x20EBC0, c,       fragments/44/fragment44_20EBC0]
-    - [0x20F140, c,       fragments/44/fragment44_20F140]
-    - [0x212740, c,       fragments/44/fragment44_212740]
-    - [0x214630, data,    fragments/44/fragment44_data]
-    - [0x2169D0, .rodata, fragments/44/fragment44_1EE290] # Strings, jump tables.
+    - [0x1EE270, textbin, fragments/earls_pokemon_academy/fragment44_header]
+    - [0x1EE290, c,       fragments/earls_pokemon_academy/fragment44_1EE290]
+    - [0x1F0680, c,       fragments/earls_pokemon_academy/fragment44_1F0680]
+    - [0x1F1850, c,       fragments/earls_pokemon_academy/fragment44_1F1850]
+    - [0x1F53D0, c,       fragments/earls_pokemon_academy/fragment44_1F53D0]
+    - [0x1F5480, c,       fragments/earls_pokemon_academy/fragment44_1F5480]
+    - [0x1F5BD0, c,       fragments/earls_pokemon_academy/fragment44_1F5BD0]
+    - [0x1F5F20, c,       fragments/earls_pokemon_academy/fragment44_1F5F20]
+    - [0x1F6BF0, c,       fragments/earls_pokemon_academy/fragment44_1F6BF0]
+    - [0x1F7DD0, c,       fragments/earls_pokemon_academy/fragment44_1F7DD0]
+    - [0x1F85B0, c,       fragments/earls_pokemon_academy/fragment44_1F85B0]
+    - [0x1F9DB0, c,       fragments/earls_pokemon_academy/fragment44_1F9DB0]
+    - [0x1FD260, c,       fragments/earls_pokemon_academy/fragment44_1FD260]
+    - [0x201DA0, c,       fragments/earls_pokemon_academy/fragment44_201DA0]
+    - [0x2030B0, c,       fragments/earls_pokemon_academy/fragment44_2030B0]
+    - [0x204950, c,       fragments/earls_pokemon_academy/fragment44_204950]
+    - [0x205C30, c,       fragments/earls_pokemon_academy/fragment44_205C30]
+    - [0x207AF0, c,       fragments/earls_pokemon_academy/fragment44_207AF0]
+    - [0x209BD0, c,       fragments/earls_pokemon_academy/fragment44_209BD0]
+    - [0x20A610, c,       fragments/earls_pokemon_academy/fragment44_20A610]
+    - [0x20BDB0, c,       fragments/earls_pokemon_academy/fragment44_20BDB0]
+    - [0x20C560, c,       fragments/earls_pokemon_academy/fragment44_20C560]
+    - [0x20CBF0, c,       fragments/earls_pokemon_academy/fragment44_20CBF0]
+    - [0x20D3A0, c,       fragments/earls_pokemon_academy/fragment44_20D3A0]
+    - [0x20EBC0, c,       fragments/earls_pokemon_academy/fragment44_20EBC0]
+    - [0x20F140, c,       fragments/earls_pokemon_academy/fragment44_20F140]
+    - [0x212740, c,       fragments/earls_pokemon_academy/fragment44_212740]
+    - [0x214630, data,    fragments/earls_pokemon_academy/fragment44_data]
+    - [0x2169D0, .rodata, fragments/earls_pokemon_academy/fragment44_1EE290] # Strings, jump tables.
     - [0x216BB0, rodata]
-    - [0x216FC0, .rodata, fragments/44/fragment44_1F1850] # Jump tables.
+    - [0x216FC0, .rodata, fragments/earls_pokemon_academy/fragment44_1F1850] # Jump tables.
     - [0x217140, rodata]
-    - [0x217300, .rodata, fragments/44/fragment44_1F5F20] # labels in this range are referenced only by this file
-    - [0x217360, .rodata, fragments/44/fragment44_1F6BF0] # Float literals and func_8AF09130's jump table.
-    - [0x2173A0, .rodata, fragments/44/fragment44_1F85B0] # Debug strings, format string and jump tables.
+    - [0x217300, .rodata, fragments/earls_pokemon_academy/fragment44_1F5F20] # labels in this range are referenced only by this file
+    - [0x217360, .rodata, fragments/earls_pokemon_academy/fragment44_1F6BF0] # Float literals and func_8AF09130's jump table.
+    - [0x2173A0, .rodata, fragments/earls_pokemon_academy/fragment44_1F85B0] # Debug strings, format string and jump tables.
     - [0x2174A0, rodata]
-    - [0x217750, .rodata, fragments/44/fragment44_1FD260] # Strings, jump tables.
-    - [0x217930, rodata,  fragments/44/fragment44_rodata_tail]
-    - [0x217A40, .rodata, fragments/44/fragment44_2030B0] # Jump tables.
+    - [0x217750, .rodata, fragments/earls_pokemon_academy/fragment44_1FD260] # Strings, jump tables.
+    - [0x217930, rodata,  fragments/earls_pokemon_academy/fragment44_rodata_tail]
+    - [0x217A40, .rodata, fragments/earls_pokemon_academy/fragment44_2030B0] # Jump tables.
     - [0x217AF0, rodata]
-    - [0x217BB0, .rodata, fragments/44/fragment44_205C30] # Debug strings, jump tables, float literals.
+    - [0x217BB0, .rodata, fragments/earls_pokemon_academy/fragment44_205C30] # Debug strings, jump tables, float literals.
     - [0x217E20, rodata]
-    - [0x2180D0, .rodata, fragments/44/fragment44_20A610] # Jump tables, float literals.
+    - [0x2180D0, .rodata, fragments/earls_pokemon_academy/fragment44_20A610] # Jump tables, float literals.
     - [0x218130, rodata]
-    - [0x218230, .rodata, fragments/44/fragment44_20D3A0] # Jump tables.
-    - [0x218360, .rodata, fragments/44/fragment44_20F140] # Strings, jump tables, float literals.
-    - [0x2186F0, .rodata, fragments/44/fragment44_212740] # Strings, jump tables, float literals.
+    - [0x218230, .rodata, fragments/earls_pokemon_academy/fragment44_20D3A0] # Jump tables.
+    - [0x218360, .rodata, fragments/earls_pokemon_academy/fragment44_20F140] # Strings, jump tables, float literals.
+    - [0x2186F0, .rodata, fragments/earls_pokemon_academy/fragment44_212740] # Strings, jump tables, float literals.
     - [0x218800, rodata]
   
   - name: fragment45
@@ -1269,20 +1269,20 @@
     start: 0x225180
     vram: 0x8AB00000
     subsegments:
-    - [0x225180, textbin, fragments/45/fragment45_header]
-    - [0x2251A0, c,       fragments/45/fragment45_2251A0]
-    - [0x22AB80, c,       fragments/45/fragment45_22AB80]
-    - [0x22D220, c,       fragments/45/fragment45_22D220]
-    - [0x22FAD0, c,       fragments/45/fragment45_22FAD0]
-    - [0x2324B0, c,       fragments/45/fragment45_2324B0]
-    - [0x2348E0, c,       fragments/45/fragment45_2348E0]
-    - [0x2361E0, data,    fragments/45/fragment45_data]
-    - [0x2367E0, .rodata, fragments/45/fragment45_2251A0] # Tail literals and jump tables, 16-byte aligned.
-    - [0x236990, .rodata, fragments/45/fragment45_22AB80] # Quiz debug strings, then literals and jump tables.
-    - [0x236B80, .rodata, fragments/45/fragment45_22D220] # Strings, jump tables.
-    - [0x236C00, .rodata, fragments/45/fragment45_22FAD0] # Strings, jump tables.
-    - [0x236D40, .rodata, fragments/45/fragment45_2324B0] # Existing strings and the two phase-dispatch tables.
-    - [0x236E10, .rodata, fragments/45/fragment45_2348E0] # Strings, jump tables.
+    - [0x225180, textbin, fragments/pokemon_quiz/fragment45_header]
+    - [0x2251A0, c,       fragments/pokemon_quiz/fragment45_2251A0]
+    - [0x22AB80, c,       fragments/pokemon_quiz/fragment45_22AB80]
+    - [0x22D220, c,       fragments/pokemon_quiz/fragment45_22D220]
+    - [0x22FAD0, c,       fragments/pokemon_quiz/fragment45_22FAD0]
+    - [0x2324B0, c,       fragments/pokemon_quiz/fragment45_2324B0]
+    - [0x2348E0, c,       fragments/pokemon_quiz/fragment45_2348E0]
+    - [0x2361E0, data,    fragments/pokemon_quiz/fragment45_data]
+    - [0x2367E0, .rodata, fragments/pokemon_quiz/fragment45_2251A0] # Tail literals and jump tables, 16-byte aligned.
+    - [0x236990, .rodata, fragments/pokemon_quiz/fragment45_22AB80] # Quiz debug strings, then literals and jump tables.
+    - [0x236B80, .rodata, fragments/pokemon_quiz/fragment45_22D220] # Strings, jump tables.
+    - [0x236C00, .rodata, fragments/pokemon_quiz/fragment45_22FAD0] # Strings, jump tables.
+    - [0x236D40, .rodata, fragments/pokemon_quiz/fragment45_2324B0] # Existing strings and the two phase-dispatch tables.
+    - [0x236E10, .rodata, fragments/pokemon_quiz/fragment45_2348E0] # Strings, jump tables.
     - [0x236E80, rodata]
 
   - name: fragment46
@@ -1303,27 +1303,27 @@
     start: 0x246620
     vram: 0x86000000
     subsegments:
-    - [0x246620, textbin, fragments/47/fragment47_header]
-    - [0x246640, c,       fragments/47/fragment47_246640]
-    - [0x2471D0, c,       fragments/47/fragment47_2471D0]
-    - [0x24AE60, c,       fragments/47/fragment47_24AE60]
-    - [0x24E0A0, c,       fragments/47/fragment47_24E0A0]
-    - [0x2507E0, c,       fragments/47/fragment47_2507E0]
-    - [0x251C30, c,       fragments/47/fragment47_251C30]
-    - [0x2533F0, c,       fragments/47/fragment47_2533F0]
-    - [0x253770, .data,   fragments/47/fragment47_246640] # steering threshold, default vectors and configuration
-    - [0x2537C0, data,    fragments/47/fragment47_data]
-    - [0x253A10, .data,   fragments/47/fragment47_2507E0] # slot colors, animation counters and retained initialization tables
-    - [0x253A70, data,    fragments/47/fragment47_data_tail]
-    - [0x253AF0, .rodata, fragments/47/fragment47_246640] # D_8600D4D0, then the steering literals
-    - [0x253B60, .rodata, fragments/47/fragment47_2471D0] # animation tables D_8600D540..D_8600D61C, the unused debug string, then literals and jump tables
-    - [0x253D40, rodata,  fragments/47/fragment47_data_tail_rodata]
-    - [0x253EF0, .rodata, fragments/47/fragment47_24AE60] # jtbl_8600D910 (func_86006F20, still GLOBAL_ASM) + jtbl_8600D92C (func_86007648), widened to 16-byte boundary. Extended to 0x253EF0-0x253F70: jump tables, double literals.
-    - [0x253F70, .rodata, fragments/47/fragment47_24E0A0] # four double constants at D_8600D950..D_8600D968
+    - [0x246620, textbin, fragments/hitmontop_game/fragment47_header]
+    - [0x246640, c,       fragments/hitmontop_game/fragment47_246640]
+    - [0x2471D0, c,       fragments/hitmontop_game/fragment47_2471D0]
+    - [0x24AE60, c,       fragments/hitmontop_game/fragment47_24AE60]
+    - [0x24E0A0, c,       fragments/hitmontop_game/fragment47_24E0A0]
+    - [0x2507E0, c,       fragments/hitmontop_game/fragment47_2507E0]
+    - [0x251C30, c,       fragments/hitmontop_game/fragment47_251C30]
+    - [0x2533F0, c,       fragments/hitmontop_game/fragment47_2533F0]
+    - [0x253770, .data,   fragments/hitmontop_game/fragment47_246640] # steering threshold, default vectors and configuration
+    - [0x2537C0, data,    fragments/hitmontop_game/fragment47_data]
+    - [0x253A10, .data,   fragments/hitmontop_game/fragment47_2507E0] # slot colors, animation counters and retained initialization tables
+    - [0x253A70, data,    fragments/hitmontop_game/fragment47_data_tail]
+    - [0x253AF0, .rodata, fragments/hitmontop_game/fragment47_246640] # D_8600D4D0, then the steering literals
+    - [0x253B60, .rodata, fragments/hitmontop_game/fragment47_2471D0] # animation tables D_8600D540..D_8600D61C, the unused debug string, then literals and jump tables
+    - [0x253D40, rodata,  fragments/hitmontop_game/fragment47_data_tail_rodata]
+    - [0x253EF0, .rodata, fragments/hitmontop_game/fragment47_24AE60] # jtbl_8600D910 (func_86006F20, still GLOBAL_ASM) + jtbl_8600D92C (func_86007648), widened to 16-byte boundary. Extended to 0x253EF0-0x253F70: jump tables, double literals.
+    - [0x253F70, .rodata, fragments/hitmontop_game/fragment47_24E0A0] # four double constants at D_8600D950..D_8600D968
     - [0x253F90, rodata]
-    - [0x253FB0, .rodata, fragments/47/fragment47_2507E0] # image positions, texture indices, fixed-point bias and draw scales
+    - [0x253FB0, .rodata, fragments/hitmontop_game/fragment47_2507E0] # image positions, texture indices, fixed-point bias and draw scales
     - [0x254010, rodata]
-    - [0x2542F0, .rodata, fragments/47/fragment47_251C30] # func_8600B610 double literals
+    - [0x2542F0, .rodata, fragments/hitmontop_game/fragment47_251C30] # func_8600B610 double literals
     - [0x254430, rodata]
 
   - name: fragment48
@@ -1332,15 +1332,15 @@
     start: 0x256000
     vram: 0x87C00000
     subsegments:
-    - [0x256000, textbin, fragments/48/fragment48_header]
-    - [0x256020, c,       fragments/48/fragment48_256020]
-    - [0x257730, c,       fragments/48/fragment48_257730]
-    - [0x258080, c,       fragments/48/fragment48_258080]
-    - [0x258D80, c,       fragments/48/fragment48_258D80]
-    - [0x2597B0, c,       fragments/48/fragment48_2597B0]
-    - [0x259CD0, data,    fragments/48/fragment48_data]
-    - [0x25A180, .rodata, fragments/48/fragment48_258D80] # Compiler-generated double constants.
-    - [0x25A1D0, data,    fragments/48/fragment48_data_tail]
+    - [0x256000, textbin, fragments/minigame_actor_framework/fragment48_header]
+    - [0x256020, c,       fragments/minigame_actor_framework/fragment48_256020]
+    - [0x257730, c,       fragments/minigame_actor_framework/fragment48_257730]
+    - [0x258080, c,       fragments/minigame_actor_framework/fragment48_258080]
+    - [0x258D80, c,       fragments/minigame_actor_framework/fragment48_258D80]
+    - [0x2597B0, c,       fragments/minigame_actor_framework/fragment48_2597B0]
+    - [0x259CD0, data,    fragments/minigame_actor_framework/fragment48_data]
+    - [0x25A180, .rodata, fragments/minigame_actor_framework/fragment48_258D80] # Compiler-generated double constants.
+    - [0x25A1D0, data,    fragments/minigame_actor_framework/fragment48_data_tail]
   
   - name: fragment49
     type: code
@@ -1348,10 +1348,10 @@
     start: 0x25A670
     vram: 0x86100000
     subsegments:
-    - [0x25A670, textbin, fragments/49/fragment49_header]
-    - [0x25A690, c,       fragments/49/fragment49_code]
-    - [0x264710, data,    fragments/49/fragment49_data]
-    - [0x265080, .rodata, fragments/49/fragment49_code] # Strings, jump tables, float literals.
+    - [0x25A670, textbin, fragments/golbat_game/fragment49_header]
+    - [0x25A690, c,       fragments/golbat_game/fragment49_code]
+    - [0x264710, data,    fragments/golbat_game/fragment49_data]
+    - [0x265080, .rodata, fragments/golbat_game/fragment49_code] # Strings, jump tables, float literals.
     - [0x265360, rodata]
     - [0x266A40, rodata]
   
@@ -1361,18 +1361,18 @@
     start: 0x266A40
     vram: 0x86200000
     subsegments:
-    - [0x266A40, textbin, fragments/50/fragment50_header]
-    - [0x266A60, c,       fragments/50/fragment50_266A60]
-    - [0x26BF40, c,       fragments/50/fragment50_26BF40]
-    - [0x26D1D0, c,       fragments/50/fragment50_26D1D0]
-    - [0x26DCC0, c,       fragments/50/fragment50_26DCC0]
-    - [0x26E090, c,       fragments/50/fragment50_26E090]
-    - [0x26E4C0, c,       fragments/50/fragment50_26E4C0]
-    - [0x26EA70, data,    fragments/50/fragment50_data]
-    - [0x2749E0, .rodata, fragments/50/fragment50_266A60] # Strings, jump tables, float literals.
-    - [0x274B40, .rodata, fragments/50/fragment50_26BF40] # motion/model constants and state jump table
-    - [0x274B70, .rodata, fragments/50/fragment50_26D1D0] # pooled CPU selection thresholds
-    - [0x274B80, .rodata, fragments/50/fragment50_26DCC0] # pooled model scale
+    - [0x266A40, textbin, fragments/furret_game/fragment50_header]
+    - [0x266A60, c,       fragments/furret_game/fragment50_266A60]
+    - [0x26BF40, c,       fragments/furret_game/fragment50_26BF40]
+    - [0x26D1D0, c,       fragments/furret_game/fragment50_26D1D0]
+    - [0x26DCC0, c,       fragments/furret_game/fragment50_26DCC0]
+    - [0x26E090, c,       fragments/furret_game/fragment50_26E090]
+    - [0x26E4C0, c,       fragments/furret_game/fragment50_26E4C0]
+    - [0x26EA70, data,    fragments/furret_game/fragment50_data]
+    - [0x2749E0, .rodata, fragments/furret_game/fragment50_266A60] # Strings, jump tables, float literals.
+    - [0x274B40, .rodata, fragments/furret_game/fragment50_26BF40] # motion/model constants and state jump table
+    - [0x274B70, .rodata, fragments/furret_game/fragment50_26D1D0] # pooled CPU selection thresholds
+    - [0x274B80, .rodata, fragments/furret_game/fragment50_26DCC0] # pooled model scale
     - [0x274B90, rodata] # original overlay relocation records
 
   - name: fragment51
@@ -1381,19 +1381,19 @@
     start: 0x275E20
     vram: 0x86300000
     subsegments:
-    - [0x275E20, textbin, fragments/51/fragment51_header]
-    - [0x275E40, c,       fragments/51/fragment51_275E40]
-    - [0x279A20, c,       fragments/51/fragment51_279A20]
-    - [0x279D70, c,       fragments/51/fragment51_279D70]
-    - [0x27A440, c,       fragments/51/fragment51_27A440]
-    - [0x27A740, c,       fragments/51/fragment51_27A740]
-    - [0x27AC10, c,       fragments/51/fragment51_27AC10]
-    - [0x27B9E0, c,       fragments/51/fragment51_27B9E0]
-    - [0x27CCC0, data,    fragments/51/fragment51_data]
-    - [0x27D2B0, .rodata, fragments/51/fragment51_275E40]
+    - [0x275E20, textbin, fragments/mrmime_game/fragment51_header]
+    - [0x275E40, c,       fragments/mrmime_game/fragment51_275E40]
+    - [0x279A20, c,       fragments/mrmime_game/fragment51_279A20]
+    - [0x279D70, c,       fragments/mrmime_game/fragment51_279D70]
+    - [0x27A440, c,       fragments/mrmime_game/fragment51_27A440]
+    - [0x27A740, c,       fragments/mrmime_game/fragment51_27A740]
+    - [0x27AC10, c,       fragments/mrmime_game/fragment51_27AC10]
+    - [0x27B9E0, c,       fragments/mrmime_game/fragment51_27B9E0]
+    - [0x27CCC0, data,    fragments/mrmime_game/fragment51_data]
+    - [0x27D2B0, .rodata, fragments/mrmime_game/fragment51_275E40]
     - [0x27D330, rodata]
-    - [0x27D370, .rodata, fragments/51/fragment51_27A440] # D_86307550 (func_8630470C's 0.1f literal)
-    - [0x27D380, .rodata, fragments/51/fragment51_27AC10]
+    - [0x27D370, .rodata, fragments/mrmime_game/fragment51_27A440] # D_86307550 (func_8630470C's 0.1f literal)
+    - [0x27D380, .rodata, fragments/mrmime_game/fragment51_27AC10]
     - [0x27D3A0, rodata]
   
   - name: fragment52
@@ -1402,21 +1402,21 @@
     start: 0x27E4C0
     vram: 0x86400000
     subsegments:
-    - [0x27E4C0, textbin, fragments/52/fragment52_header]
-    - [0x27E4E0, c,       fragments/52/fragment52_27E4E0]
-    - [0x2853B0, c,       fragments/52/fragment52_2853B0]
-    - [0x285750, c,       fragments/52/fragment52_285750]
-    - [0x285F60, c,       fragments/52/fragment52_285F60]
-    - [0x2862C0, c,       fragments/52/fragment52_2862C0]
-    - [0x2870A0, c,       fragments/52/fragment52_2870A0]
-    - [0x2871C0, c,       fragments/52/fragment52_2871C0]
-    - [0x287A90, data,    fragments/52/fragment52_data]
-    - [0x287E50, .rodata, fragments/52/fragment52_27E4E0] # Jump tables, float literals, double literals.
-    - [0x288070, .rodata, fragments/52/fragment52_2853B0] # Float literals of func_8640708C.
+    - [0x27E4C0, textbin, fragments/donphan_game/fragment52_header]
+    - [0x27E4E0, c,       fragments/donphan_game/fragment52_27E4E0]
+    - [0x2853B0, c,       fragments/donphan_game/fragment52_2853B0]
+    - [0x285750, c,       fragments/donphan_game/fragment52_285750]
+    - [0x285F60, c,       fragments/donphan_game/fragment52_285F60]
+    - [0x2862C0, c,       fragments/donphan_game/fragment52_2862C0]
+    - [0x2870A0, c,       fragments/donphan_game/fragment52_2870A0]
+    - [0x2871C0, c,       fragments/donphan_game/fragment52_2871C0]
+    - [0x287A90, data,    fragments/donphan_game/fragment52_data]
+    - [0x287E50, .rodata, fragments/donphan_game/fragment52_27E4E0] # Jump tables, float literals, double literals.
+    - [0x288070, .rodata, fragments/donphan_game/fragment52_2853B0] # Float literals of func_8640708C.
     - [0x288080, rodata]
-    - [0x288100, .rodata, fragments/52/fragment52_285F60] # Float literals of func_86407CE0 and func_86407D58.
-    - [0x288120, .rodata, fragments/52/fragment52_2862C0] # Float literals of func_86407E58 and func_864082A8.
-    - [0x288130, rodata,  fragments/52/fragment52_data_tail]
+    - [0x288100, .rodata, fragments/donphan_game/fragment52_285F60] # Float literals of func_86407CE0 and func_86407D58.
+    - [0x288120, .rodata, fragments/donphan_game/fragment52_2862C0] # Float literals of func_86407E58 and func_864082A8.
+    - [0x288130, rodata,  fragments/donphan_game/fragment52_data_tail]
 
   - name: fragment53
     type: code
@@ -1424,15 +1424,15 @@
     start: 0x2894B0
     vram: 0x86500000
     subsegments:
-    - [0x2894B0, textbin, fragments/53/fragment53_header]
-    - [0x2894D0, c,       fragments/53/fragment53_code]
-    - [0x28E360, c,       fragments/53/fragment53_28E360] # Second TU from func_86504EB0 (text and rodata both start 16-aligned).
-    - [0x293A90, data,    fragments/53/fragment53_data]
-    - [0x2965E0, .data,   fragments/53/fragment53_code] # D_8650D130-D_8650D13C, then func_86504740's statics D_8650D198-D_8650D1A8.
-    - [0x296660, .data,   fragments/53/fragment53_28E360] # D_8650D1B0, func_8650515C's table initializer, its static D_8650D1DC, the data tables D_8650D1E0-D_8650D3D8, func_86507AFC's statics D_8650D3DC/D_8650D3E0, then D_8650D3E4-D_8650D42C.
+    - [0x2894B0, textbin, fragments/scyther_game/fragment53_header]
+    - [0x2894D0, c,       fragments/scyther_game/fragment53_code]
+    - [0x28E360, c,       fragments/scyther_game/fragment53_28E360] # Second TU from func_86504EB0 (text and rodata both start 16-aligned).
+    - [0x293A90, data,    fragments/scyther_game/fragment53_data]
+    - [0x2965E0, .data,   fragments/scyther_game/fragment53_code] # D_8650D130-D_8650D13C, then func_86504740's statics D_8650D198-D_8650D1A8.
+    - [0x296660, .data,   fragments/scyther_game/fragment53_28E360] # D_8650D1B0, func_8650515C's table initializer, its static D_8650D1DC, the data tables D_8650D1E0-D_8650D3D8, func_86507AFC's statics D_8650D3DC/D_8650D3E0, then D_8650D3E4-D_8650D42C.
     - [0x2968E0, data]
-    - [0x296B30, .rodata, fragments/53/fragment53_code] # Jump tables, float literals, double literals.
-    - [0x296CA0, .rodata, fragments/53/fragment53_28E360]
+    - [0x296B30, .rodata, fragments/scyther_game/fragment53_code] # Jump tables, float literals, double literals.
+    - [0x296CA0, .rodata, fragments/scyther_game/fragment53_28E360]
     - [0x296E50, rodata]
 
   - name: fragment54
@@ -1441,12 +1441,12 @@
     start: 0x299920
     vram: 0x86600000
     subsegments:
-    - [0x299920, textbin, fragments/54/fragment54_header]
-    - [0x299940, c,       fragments/54/fragment54_code]
-    - [0x29FE40, data,    fragments/54/fragment54_data]  # [0x29FE40, 0x2A0010)
-    - [0x2A0010, .data,   fragments/54/fragment54_code] # all of [0x2A0010, 0x2A0800), incl. func_866049D4's statics
-    - [0x2A0800, .rodata, fragments/54/fragment54_code] # strings, jump tables, float literals
-    - [0x2A0AC0, rodata, fragments/54/fragment54_tail] # tables after the code object's rodata
+    - [0x299920, textbin, fragments/pichu_game/fragment54_header]
+    - [0x299940, c,       fragments/pichu_game/fragment54_code]
+    - [0x29FE40, data,    fragments/pichu_game/fragment54_data]  # [0x29FE40, 0x2A0010)
+    - [0x2A0010, .data,   fragments/pichu_game/fragment54_code] # all of [0x2A0010, 0x2A0800), incl. func_866049D4's statics
+    - [0x2A0800, .rodata, fragments/pichu_game/fragment54_code] # strings, jump tables, float literals
+    - [0x2A0AC0, rodata, fragments/pichu_game/fragment54_tail] # tables after the code object's rodata
   
   - name: fragment55
     type: code
@@ -1454,12 +1454,12 @@
     start: 0x2A24E0
     vram: 0x86700000
     subsegments:
-    - [0x2A24E0, textbin, fragments/55/fragment55_header]
-    - [0x2A2500, c,       fragments/55/fragment55_code]
-    - [0x2AD040, data,    fragments/55/fragment55_data]
-    - [0x2AE2A0, .data,   fragments/55/fragment55_code] # 0x8670BDC0..0x8670C10F: func_86702E50's counter static (0x8670BE68), its neighbours, D_8670C100/D_8670C104 and func_8670A07C's frame counter
-    - [0x2AE5F0, .rodata, fragments/55/fragment55_code] # strings, jump tables, float literals
-    - [0x2AEBB0, rodata, fragments/55/fragment55_tail] # tables after the code object's rodata
+    - [0x2A24E0, textbin, fragments/togepi_game/fragment55_header]
+    - [0x2A2500, c,       fragments/togepi_game/fragment55_code]
+    - [0x2AD040, data,    fragments/togepi_game/fragment55_data]
+    - [0x2AE2A0, .data,   fragments/togepi_game/fragment55_code] # 0x8670BDC0..0x8670C10F: func_86702E50's counter static (0x8670BE68), its neighbours, D_8670C100/D_8670C104 and func_8670A07C's frame counter
+    - [0x2AE5F0, .rodata, fragments/togepi_game/fragment55_code] # strings, jump tables, float literals
+    - [0x2AEBB0, rodata, fragments/togepi_game/fragment55_tail] # tables after the code object's rodata
 
   - name: fragment56
     type: code
@@ -1467,11 +1467,11 @@
     start: 0x2B1540
     vram: 0x86800000
     subsegments:
-    - [0x2B1540, textbin, fragments/56/fragment56_header]
-    - [0x2B1560, c,       fragments/56/fragment56_code]
-    - [0x2B8A00, data,    fragments/56/fragment56_data]
-    - [0x2B95C0, .rodata, fragments/56/fragment56_code] # strings, jump tables, float literals
-    - [0x2B9A10, rodata, fragments/56/fragment56_tail] # geo layouts and tables after the code object's rodata
+    - [0x2B1540, textbin, fragments/chansey_game/fragment56_header]
+    - [0x2B1560, c,       fragments/chansey_game/fragment56_code]
+    - [0x2B8A00, data,    fragments/chansey_game/fragment56_data]
+    - [0x2B95C0, .rodata, fragments/chansey_game/fragment56_code] # strings, jump tables, float literals
+    - [0x2B9A10, rodata, fragments/chansey_game/fragment56_tail] # geo layouts and tables after the code object's rodata
   
   - name: fragment57
     type: code
@@ -1508,11 +1508,11 @@
     start: 0x2CD3B0
     vram: 0x86900000
     subsegments:
-    - [0x2CD3B0, textbin, fragments/59/fragment59_header]
-    - [0x2CD3D0, c,       fragments/59/fragment59_code]
-    - [0x2DB460, .data,   fragments/59/fragment59_code] # D_8690E0B0..D_8690E19C: camera tables, two flags and the widget scripts that hold func_8690D000/func_8690DF90
-    - [0x2DB580, data,    fragments/59/fragment59_data]
-    - [0x2DC370, .rodata, fragments/59/fragment59_code] # Jump tables, float literals, double literals.
+    - [0x2CD3B0, textbin, fragments/cleffa_game/fragment59_header]
+    - [0x2CD3D0, c,       fragments/cleffa_game/fragment59_code]
+    - [0x2DB460, .data,   fragments/cleffa_game/fragment59_code] # D_8690E0B0..D_8690E19C: camera tables, two flags and the widget scripts that hold func_8690D000/func_8690DF90
+    - [0x2DB580, data,    fragments/cleffa_game/fragment59_data]
+    - [0x2DC370, .rodata, fragments/cleffa_game/fragment59_code] # Jump tables, float literals, double literals.
     - [0x2DCCC0, rodata]
   
   - name: fragment60
@@ -1521,10 +1521,10 @@
     start: 0x2E1080
     vram: 0x86A00000
     subsegments:
-    - [0x2E1080, textbin, fragments/60/fragment60_header]
-    - [0x2E10A0, c,       fragments/60/fragment60_code]
-    - [0x2EE550, data,    fragments/60/fragment60_data]
-    - [0x2F0430, .rodata, fragments/60/fragment60_code] # Jump tables, float literals, double literals.
+    - [0x2E1080, textbin, fragments/delibird_game/fragment60_header]
+    - [0x2E10A0, c,       fragments/delibird_game/fragment60_code]
+    - [0x2EE550, data,    fragments/delibird_game/fragment60_data]
+    - [0x2F0430, .rodata, fragments/delibird_game/fragment60_code] # Jump tables, float literals, double literals.
     - [0x2F0900, rodata]
 
   - name: fragment61
@@ -1533,11 +1533,11 @@
     start: 0x2F2F50
     vram: 0x86B00000
     subsegments:
-    - [0x2F2F50, textbin, fragments/61/fragment61_header]
-    - [0x2F2F70, c,       fragments/61/fragment61_code]
-    - [0x3000B0, data,    fragments/61/fragment61_data]
-    - [0x300B80, .rodata, fragments/61/fragment61_code] # jump tables and float literals
-    - [0x300FC0, rodata, fragments/61/fragment61_tail] # tables after the code object's rodata
+    - [0x2F2F50, textbin, fragments/eevee_game/fragment61_header]
+    - [0x2F2F70, c,       fragments/eevee_game/fragment61_code]
+    - [0x3000B0, data,    fragments/eevee_game/fragment61_data]
+    - [0x300B80, .rodata, fragments/eevee_game/fragment61_code] # jump tables and float literals
+    - [0x300FC0, rodata, fragments/eevee_game/fragment61_tail] # tables after the code object's rodata
 
   - name: fragment62
     type: code
@@ -1555,36 +1555,36 @@
     start: 0x303970
     vram: 0x87E00000
     subsegments:
-    - [0x303970, textbin, fragments/63/fragment63_header]
-    - [0x303990, c,       fragments/63/fragment63_303990]
-    - [0x305090, c,       fragments/63/fragment63_305090]
-    - [0x306150, c,       fragments/63/fragment63_306150]
-    - [0x307D60, c,       fragments/63/fragment63_307D60]
-    - [0x308D70, c,       fragments/63/fragment63_308D70]
-    - [0x30B540, c,       fragments/63/fragment63_30B540]
-    - [0x30E370, c,       fragments/63/fragment63_30E370]
-    - [0x30F070, c,       fragments/63/fragment63_30F070]
-    - [0x310270, c,       fragments/63/fragment63_310270]
-    - [0x312AE0, c,       fragments/63/fragment63_312AE0]
-    - [0x315A90, c,       fragments/63/fragment63_315A90]
-    - [0x3166F0, c,       fragments/63/fragment63_3166F0]
-    - [0x317060, c,       fragments/63/fragment63_317060]
-    - [0x319010, c,       fragments/63/fragment63_319010]
-    - [0x31BD80, c,       fragments/63/fragment63_31BD80]
-    - [0x31CB20, c,       fragments/63/fragment63_31CB20]
-    - [0x31CFE0, data,    fragments/63/fragment63_data]
-    - [0x31EDF0, .rodata, fragments/63/fragment63_303990] # Jump tables.
-    - [0x31EE70, .rodata, fragments/63/fragment63_306150] # func_87E02B60 literals (D_87E1B500-D_87E1B524), jtbl_87E1B528, D_87E1B548
-    - [0x31EED0, .rodata, fragments/63/fragment63_308D70] # func_87E055B0, func_87E05D74 and func_87E06100's literals
-    - [0x31EEF0, .rodata, fragments/63/fragment63_30B540] # jtbl_87E1B580 (func_87E08564) + jtbl_87E1B59C/D_87E1B5A0/jtbl_87E1B5BC/D_87E1B5D4../jtbl_87E1B610/jtbl_87E1B628 (still-unmatched func_87E08EF0/func_87E09654/func_87E09C20/func_87E0A620's own late rodata, auto-extracted by splat into their regenerated .s files now that this subsegment spans them too) + jtbl_87E1B650 + jtbl_87E1B664 (+ trailing pad word) (func_87E0A724/func_87E0A918). Kept as a single subsegment spanning all of it: IDO pools all late rodata for a compilation unit together in declaration order regardless of ordinary code in between, so once func_87E08564 and func_87E0A724/func_87E0A918 are matched C in the same file, fragment63_30B540.o's .rodata can't be split into two separate linker-script placements with unrelated data physically between them (an input section can only be consumed once).
+    - [0x303970, textbin, fragments/minigame_select/fragment63_header]
+    - [0x303990, c,       fragments/minigame_select/fragment63_303990]
+    - [0x305090, c,       fragments/minigame_select/fragment63_305090]
+    - [0x306150, c,       fragments/minigame_select/fragment63_306150]
+    - [0x307D60, c,       fragments/minigame_select/fragment63_307D60]
+    - [0x308D70, c,       fragments/minigame_select/fragment63_308D70]
+    - [0x30B540, c,       fragments/minigame_select/fragment63_30B540]
+    - [0x30E370, c,       fragments/minigame_select/fragment63_30E370]
+    - [0x30F070, c,       fragments/minigame_select/fragment63_30F070]
+    - [0x310270, c,       fragments/minigame_select/fragment63_310270]
+    - [0x312AE0, c,       fragments/minigame_select/fragment63_312AE0]
+    - [0x315A90, c,       fragments/minigame_select/fragment63_315A90]
+    - [0x3166F0, c,       fragments/minigame_select/fragment63_3166F0]
+    - [0x317060, c,       fragments/minigame_select/fragment63_317060]
+    - [0x319010, c,       fragments/minigame_select/fragment63_319010]
+    - [0x31BD80, c,       fragments/minigame_select/fragment63_31BD80]
+    - [0x31CB20, c,       fragments/minigame_select/fragment63_31CB20]
+    - [0x31CFE0, data,    fragments/minigame_select/fragment63_data]
+    - [0x31EDF0, .rodata, fragments/minigame_select/fragment63_303990] # Jump tables.
+    - [0x31EE70, .rodata, fragments/minigame_select/fragment63_306150] # func_87E02B60 literals (D_87E1B500-D_87E1B524), jtbl_87E1B528, D_87E1B548
+    - [0x31EED0, .rodata, fragments/minigame_select/fragment63_308D70] # func_87E055B0, func_87E05D74 and func_87E06100's literals
+    - [0x31EEF0, .rodata, fragments/minigame_select/fragment63_30B540] # jtbl_87E1B580 (func_87E08564) + jtbl_87E1B59C/D_87E1B5A0/jtbl_87E1B5BC/D_87E1B5D4../jtbl_87E1B610/jtbl_87E1B628 (still-unmatched func_87E08EF0/func_87E09654/func_87E09C20/func_87E0A620's own late rodata, auto-extracted by splat into their regenerated .s files now that this subsegment spans them too) + jtbl_87E1B650 + jtbl_87E1B664 (+ trailing pad word) (func_87E0A724/func_87E0A918). Kept as a single subsegment spanning all of it: IDO pools all late rodata for a compilation unit together in declaration order regardless of ordinary code in between, so once func_87E08564 and func_87E0A724/func_87E0A918 are matched C in the same file, fragment63_30B540.o's .rodata can't be split into two separate linker-script placements with unrelated data physically between them (an input section can only be consumed once).
     - [0x31F000, rodata]
-    - [0x31F010, .rodata, fragments/63/fragment63_30F070] # func_87E0BB5C and func_87E0BFFC literals
-    - [0x31F020, .rodata, fragments/63/fragment63_310270] # labels in this range are referenced only by this file
-    - [0x31F050, .rodata, fragments/63/fragment63_312AE0] # labels in this range are referenced only by this file
-    - [0x31F150, .rodata, fragments/63/fragment63_315A90] # jtbl_87E1B7E0..D_87E1B844 (D_87E1B848 pad)
-    - [0x31F1C0, .rodata, fragments/63/fragment63_3166F0] # D_87E1B850/D_87E1B854 (D_87E1B858 pad)
-    - [0x31F1D0, .rodata, fragments/63/fragment63_317060] # jtbl_87E1B864..D_87E1B8C4 (D_87E1B8C8 pad): referenced only by this file
-    - [0x31F240, .rodata, fragments/63/fragment63_319010] # string literals + jtbl_87E1B91C..D_87E1B978: referenced only by this file
+    - [0x31F010, .rodata, fragments/minigame_select/fragment63_30F070] # func_87E0BB5C and func_87E0BFFC literals
+    - [0x31F020, .rodata, fragments/minigame_select/fragment63_310270] # labels in this range are referenced only by this file
+    - [0x31F050, .rodata, fragments/minigame_select/fragment63_312AE0] # labels in this range are referenced only by this file
+    - [0x31F150, .rodata, fragments/minigame_select/fragment63_315A90] # jtbl_87E1B7E0..D_87E1B844 (D_87E1B848 pad)
+    - [0x31F1C0, .rodata, fragments/minigame_select/fragment63_3166F0] # D_87E1B850/D_87E1B854 (D_87E1B858 pad)
+    - [0x31F1D0, .rodata, fragments/minigame_select/fragment63_317060] # jtbl_87E1B864..D_87E1B8C4 (D_87E1B8C8 pad): referenced only by this file
+    - [0x31F240, .rodata, fragments/minigame_select/fragment63_319010] # string literals + jtbl_87E1B91C..D_87E1B978: referenced only by this file
     - [0x31F2F0, rodata]
 
   - name: fragment64
@@ -1593,41 +1593,41 @@
     start: 0x322C70
     vram: 0x87F00000
     subsegments:
-    - [0x322C70, textbin, fragments/64/fragment64_header]
-    - [0x322C90, c,       fragments/64/fragment64_322C90]
-    - [0x3235A0, c,       fragments/64/fragment64_3235A0]
-    - [0x324A10, c,       fragments/64/fragment64_324A10]
-    - [0x324FB0, c,       fragments/64/fragment64_324FB0]
-    - [0x325920, c,       fragments/64/fragment64_325920]
-    - [0x326160, c,       fragments/64/fragment64_326160]
-    - [0x326820, c,       fragments/64/fragment64_326820]
-    - [0x326ED0, c,       fragments/64/fragment64_326ED0]
-    - [0x328C20, c,       fragments/64/fragment64_328C20]
-    - [0x328E40, c,       fragments/64/fragment64_328E40]
-    - [0x3290A0, c,       fragments/64/fragment64_3290A0]
-    - [0x32AEF0, c,       fragments/64/fragment64_32AEF0]
-    - [0x32BC10, c,       fragments/64/fragment64_32BC10]
-    - [0x32C420, c,       fragments/64/fragment64_32C420]
-    - [0x32D260, c,       fragments/64/fragment64_32D260]
-    - [0x32D7D0, c,       fragments/64/fragment64_32D7D0]
-    - [0x32DC40, c,       fragments/64/fragment64_32DC40]
-    - [0x32EC70, c,       fragments/64/fragment64_32EC70]
-    - [0x32F2C0, c,       fragments/64/fragment64_32F2C0]
-    - [0x32F5F0, c,       fragments/64/fragment64_32F5F0]
-    - [0x32FE10, c,       fragments/64/fragment64_32FE10]
-    - [0x330850, c,       fragments/64/fragment64_330850]
-    - [0x331000, c,       fragments/64/fragment64_331000]
-    - [0x3312D0, c,       fragments/64/fragment64_3312D0]
-    - [0x3320F0, c,       fragments/64/fragment64_3320F0]
-    - [0x3321A0, data,    fragments/64/fragment64_data]  # [0x3321A0, 0x332270)
-    - [0x332270, .data,   fragments/64/fragment64_3235A0] # D_87F0F600..60C colour endpoints, D_87F0F610, func_87F00944's frame counter static (16-byte IDO section)
+    - [0x322C70, textbin, fragments/minigame_shared_library/fragment64_header]
+    - [0x322C90, c,       fragments/minigame_shared_library/fragment64_322C90]
+    - [0x3235A0, c,       fragments/minigame_shared_library/fragment64_3235A0]
+    - [0x324A10, c,       fragments/minigame_shared_library/fragment64_324A10]
+    - [0x324FB0, c,       fragments/minigame_shared_library/fragment64_324FB0]
+    - [0x325920, c,       fragments/minigame_shared_library/fragment64_325920]
+    - [0x326160, c,       fragments/minigame_shared_library/fragment64_326160]
+    - [0x326820, c,       fragments/minigame_shared_library/fragment64_326820]
+    - [0x326ED0, c,       fragments/minigame_shared_library/fragment64_326ED0]
+    - [0x328C20, c,       fragments/minigame_shared_library/fragment64_328C20]
+    - [0x328E40, c,       fragments/minigame_shared_library/fragment64_328E40]
+    - [0x3290A0, c,       fragments/minigame_shared_library/fragment64_3290A0]
+    - [0x32AEF0, c,       fragments/minigame_shared_library/fragment64_32AEF0]
+    - [0x32BC10, c,       fragments/minigame_shared_library/fragment64_32BC10]
+    - [0x32C420, c,       fragments/minigame_shared_library/fragment64_32C420]
+    - [0x32D260, c,       fragments/minigame_shared_library/fragment64_32D260]
+    - [0x32D7D0, c,       fragments/minigame_shared_library/fragment64_32D7D0]
+    - [0x32DC40, c,       fragments/minigame_shared_library/fragment64_32DC40]
+    - [0x32EC70, c,       fragments/minigame_shared_library/fragment64_32EC70]
+    - [0x32F2C0, c,       fragments/minigame_shared_library/fragment64_32F2C0]
+    - [0x32F5F0, c,       fragments/minigame_shared_library/fragment64_32F5F0]
+    - [0x32FE10, c,       fragments/minigame_shared_library/fragment64_32FE10]
+    - [0x330850, c,       fragments/minigame_shared_library/fragment64_330850]
+    - [0x331000, c,       fragments/minigame_shared_library/fragment64_331000]
+    - [0x3312D0, c,       fragments/minigame_shared_library/fragment64_3312D0]
+    - [0x3320F0, c,       fragments/minigame_shared_library/fragment64_3320F0]
+    - [0x3321A0, data,    fragments/minigame_shared_library/fragment64_data]  # [0x3321A0, 0x332270)
+    - [0x332270, .data,   fragments/minigame_shared_library/fragment64_3235A0] # D_87F0F600..60C colour endpoints, D_87F0F610, func_87F00944's frame counter static (16-byte IDO section)
     - [0x332290, data]   # [0x332290, 0x333F10)
-    - [0x333F10, .data,   fragments/64/fragment64_32F2C0]
-    - [0x333F20, data,    fragments/64/fragment64_data_tail]
-    - [0x334100, .rodata, fragments/64/fragment64_326ED0] # Strings, jump tables, float literals, double literals.
+    - [0x333F10, .data,   fragments/minigame_shared_library/fragment64_32F2C0]
+    - [0x333F20, data,    fragments/minigame_shared_library/fragment64_data_tail]
+    - [0x334100, .rodata, fragments/minigame_shared_library/fragment64_326ED0] # Strings, jump tables, float literals, double literals.
     - [0x3341A0, rodata]
-    - [0x3341B0, .rodata, fragments/64/fragment64_3290A0] # Jump tables, float literals.
-    - [0x334310, .rodata, fragments/64/fragment64_32C420] # Jump table and float literals.
+    - [0x3341B0, .rodata, fragments/minigame_shared_library/fragment64_3290A0] # Jump tables, float literals.
+    - [0x334310, .rodata, fragments/minigame_shared_library/fragment64_32C420] # Jump table and float literals.
     - [0x334340, rodata]
 
   - name: fragment65
@@ -1636,9 +1636,9 @@
     start: 0x335DC0
     vram: 0x87D00000
     subsegments:
-    - [0x335DC0, textbin, fragments/65/fragment65_header]
-    - [0x335DE0, c,       fragments/65/fragment65_code]
-    - [0x336590, data,    fragments/65/fragment65_data]
+    - [0x335DC0, textbin, fragments/minigame_physics_support/fragment65_header]
+    - [0x335DE0, c,       fragments/minigame_physics_support/fragment65_code]
+    - [0x336590, data,    fragments/minigame_physics_support/fragment65_data]
 
   - name: fragment66
     type: code
@@ -1658,31 +1658,31 @@
     start: 0x33CB00
     vram: 0x82900000
     subsegments:
-    - [0x33CB00, textbin, fragments/67/fragment67_header]
-    - [0x33CB20, c,       fragments/67/fragment67_33CB20]
-    - [0x33D6A0, c,       fragments/67/fragment67_33D6A0]
-    - [0x33F420, c,       fragments/67/fragment67_33F420]
-    - [0x33FAE0, c,       fragments/67/fragment67_33FAE0]
-    - [0x3422F0, c,       fragments/67/fragment67_3422F0]
-    - [0x342DB0, c,       fragments/67/fragment67_342DB0]
-    - [0x343510, c,       fragments/67/fragment67_343510]
-    - [0x344D70, c,       fragments/67/fragment67_344D70]
-    - [0x34AB40, c,       fragments/67/fragment67_34AB40]
-    - [0x34B0F0, c,       fragments/67/fragment67_34B0F0]
-    - [0x34C8B0, c,       fragments/67/fragment67_34C8B0]
-    - [0x34E600, data,    fragments/67/fragment67_data]
-    - [0x353EB0, .rodata, fragments/67/fragment67_33CB20] # jtbl_829173B0
+    - [0x33CB00, textbin, fragments/demo_scenes/fragment67_header]
+    - [0x33CB20, c,       fragments/demo_scenes/fragment67_33CB20]
+    - [0x33D6A0, c,       fragments/demo_scenes/fragment67_33D6A0]
+    - [0x33F420, c,       fragments/demo_scenes/fragment67_33F420]
+    - [0x33FAE0, c,       fragments/demo_scenes/fragment67_33FAE0]
+    - [0x3422F0, c,       fragments/demo_scenes/fragment67_3422F0]
+    - [0x342DB0, c,       fragments/demo_scenes/fragment67_342DB0]
+    - [0x343510, c,       fragments/demo_scenes/fragment67_343510]
+    - [0x344D70, c,       fragments/demo_scenes/fragment67_344D70]
+    - [0x34AB40, c,       fragments/demo_scenes/fragment67_34AB40]
+    - [0x34B0F0, c,       fragments/demo_scenes/fragment67_34B0F0]
+    - [0x34C8B0, c,       fragments/demo_scenes/fragment67_34C8B0]
+    - [0x34E600, data,    fragments/demo_scenes/fragment67_data]
+    - [0x353EB0, .rodata, fragments/demo_scenes/fragment67_33CB20] # jtbl_829173B0
     - [0x353ED0, rodata] # D_829173D0 through D_829173D8
-    - [0x353EE0, .rodata, fragments/67/fragment67_33D6A0] # jtbl_82917410
+    - [0x353EE0, .rodata, fragments/demo_scenes/fragment67_33D6A0] # jtbl_82917410
                                                           # start moved down from 0x353F10 to cover jtbl_829173E0 (func_829011D0's switch table; jtbl_datamig.py)
     - [0x353F30, rodata] # D_82917430 through D_82917438
-    - [0x353F40, .rodata, fragments/67/fragment67_33FAE0] # D_82917440 through jtbl_8291744C and D_82917478
+    - [0x353F40, .rodata, fragments/demo_scenes/fragment67_33FAE0] # D_82917440 through jtbl_8291744C and D_82917478
                                                           # end moved up from 0x353F80 to cover D_82917480..D_82917494 and jtbl_82917498 (func_829050C8's switch table)
     - [0x353FD0, rodata]
-    - [0x354000, .rodata, fragments/67/fragment67_344D70] # jtbl_82917590 (func_82908F60's switch table; jtbl_datamig.py). Extended to 0x354000-0x354230: strings, jump tables, float literals.
-    - [0x354230, .rodata, fragments/67/fragment67_34AB40] # spline trio literals (datamig)
-    - [0x354240, .rodata, fragments/67/fragment67_34B0F0] # D_82917740/D_82917744 format strings and jtbl_82917748..jtbl_829177A4, all referenced only by this file
-    - [0x3542C0, .rodata, fragments/67/fragment67_34C8B0] # format strings and jtbl_829177CC
+    - [0x354000, .rodata, fragments/demo_scenes/fragment67_344D70] # jtbl_82917590 (func_82908F60's switch table; jtbl_datamig.py). Extended to 0x354000-0x354230: strings, jump tables, float literals.
+    - [0x354230, .rodata, fragments/demo_scenes/fragment67_34AB40] # spline trio literals (datamig)
+    - [0x354240, .rodata, fragments/demo_scenes/fragment67_34B0F0] # D_82917740/D_82917744 format strings and jtbl_82917748..jtbl_829177A4, all referenced only by this file
+    - [0x3542C0, .rodata, fragments/demo_scenes/fragment67_34C8B0] # format strings and jtbl_829177CC
     - [0x3542F0, rodata]
 
   - name: fragment68
@@ -1691,9 +1691,9 @@
     start: 0x357D20
     vram: 0x8F000000 # unk vram, guessed
     subsegments:
-    - [0x357D20, textbin, fragments/68/fragment68_header]
-    - [0x357D40, c,       fragments/68/fragment68_code]
-    - [0x358610, data,    fragments/68/fragment68_data]
+    - [0x357D20, textbin, fragments/debug_menu/fragment68_header]
+    - [0x357D40, c,       fragments/debug_menu/fragment68_code]
+    - [0x358610, data,    fragments/debug_menu/fragment68_data]
 
   - name: fragment69
     type: code
@@ -1701,11 +1701,11 @@
     start: 0x358830
     vram: 0x8F100000 # unk vram, guessed
     subsegments:
-    - [0x358830, textbin, fragments/69/fragment69_header]
-    - [0x358850, c,       fragments/69/fragment69_code]
-    - [0x35C130, .data,   fragments/69/fragment69_code] # file-scope tables + func_8F100020's static (D_8F103A50) through D_8F103A9C
-    - [0x35C300, data,    fragments/69/fragment69_data]
-    - [0x35C5A0, .rodata, fragments/69/fragment69_code] # Jump tables, float literals. Extended to 0x35C5A0-0x35C8D0: strings.
+    - [0x358830, textbin, fragments/debug_model_viewer/fragment69_header]
+    - [0x358850, c,       fragments/debug_model_viewer/fragment69_code]
+    - [0x35C130, .data,   fragments/debug_model_viewer/fragment69_code] # file-scope tables + func_8F100020's static (D_8F103A50) through D_8F103A9C
+    - [0x35C300, data,    fragments/debug_model_viewer/fragment69_data]
+    - [0x35C5A0, .rodata, fragments/debug_model_viewer/fragment69_code] # Jump tables, float literals. Extended to 0x35C5A0-0x35C8D0: strings.
     - [0x35C8D0, rodata]
   
   - name: fragment70
@@ -1714,9 +1714,9 @@
     start: 0x35DD90
     vram: 0x8F200000 # unk vram, guessed
     subsegments:
-    - [0x35DD90, textbin, fragments/70/fragment70_header]
-    - [0x35DDB0, c,       fragments/70/fragment70_code]
-    - [0x35E600, data,    fragments/70/fragment70_data]
+    - [0x35DD90, textbin, fragments/debug_screen_viewer/fragment70_header]
+    - [0x35DDB0, c,       fragments/debug_screen_viewer/fragment70_code]
+    - [0x35E600, data,    fragments/debug_screen_viewer/fragment70_data]
 
   - name: fragment71
     type: code
@@ -1724,10 +1724,10 @@
     start: 0x35E900
     vram: 0x8F300000 # unk vram, guessed
     subsegments:
-    - [0x35E900, textbin, fragments/71/fragment71_header]
-    - [0x35E920, c,       fragments/71/fragment71_code]
-    - [0x35F710, data,    fragments/71/fragment71_data]
-    - [0x35F7B0, .rodata, fragments/71/fragment71_code] # Jump tables.
+    - [0x35E900, textbin, fragments/debug_backup_editor/fragment71_header]
+    - [0x35E920, c,       fragments/debug_backup_editor/fragment71_code]
+    - [0x35F710, data,    fragments/debug_backup_editor/fragment71_data]
+    - [0x35F7B0, .rodata, fragments/debug_backup_editor/fragment71_code] # Jump tables.
     - [0x35F820, rodata]
 
   - name: fragment72
@@ -1736,11 +1736,11 @@
     start: 0x35FC90
     vram: 0x8F400000 # unk vram, guessed
     subsegments:
-    - [0x35FC90, textbin, fragments/72/fragment72_header]
-    - [0x35FCB0, c,       fragments/72/fragment72_code]
-    - [0x361CC0, data,    fragments/72/fragment72_data]
-    - [0x361CE0, .rodata, fragments/72/fragment72_code] # strings and jump tables
-    - [0x361D50, rodata, fragments/72/fragment72_tail] # tables after the code object's rodata
+    - [0x35FC90, textbin, fragments/debug_creating_icon/fragment72_header]
+    - [0x35FCB0, c,       fragments/debug_creating_icon/fragment72_code]
+    - [0x361CC0, data,    fragments/debug_creating_icon/fragment72_data]
+    - [0x361CE0, .rodata, fragments/debug_creating_icon/fragment72_code] # strings and jump tables
+    - [0x361D50, rodata, fragments/debug_creating_icon/fragment72_tail] # tables after the code object's rodata
 
   - name: fragment73
     type: code
@@ -1748,10 +1748,10 @@
     start: 0x362890
     vram: 0x8F500000 # unk vram, guessed
     subsegments:
-    - [0x362890, textbin, fragments/73/fragment73_header]
-    - [0x3628B0, c,       fragments/73/fragment73_code]
-    - [0x363210, .data,   fragments/73/fragment73_code]
-    - [0x363230, data,    fragments/73/fragment73_data]
+    - [0x362890, textbin, fragments/debug_music_room/fragment73_header]
+    - [0x3628B0, c,       fragments/debug_music_room/fragment73_code]
+    - [0x363210, .data,   fragments/debug_music_room/fragment73_code]
+    - [0x363230, data,    fragments/debug_music_room/fragment73_data]
   
   - name: fragment74
     type: code
@@ -1759,9 +1759,9 @@
     start: 0x363590
     vram: 0x8F600000 # unk vram, guessed
     subsegments:
-    - [0x363590, textbin, fragments/74/fragment74_header]
-    - [0x3635B0, c,       fragments/74/fragment74_code]
-    - [0x364150, data,    fragments/74/fragment74_data]
+    - [0x363590, textbin, fragments/debug_trainer_viewer/fragment74_header]
+    - [0x3635B0, c,       fragments/debug_trainer_viewer/fragment74_code]
+    - [0x364150, data,    fragments/debug_trainer_viewer/fragment74_data]
   
   - name: fragment75
     type: code
@@ -1769,11 +1769,11 @@
     start: 0x364500
     vram: 0x8FA00000 # unk vram, guessed
     subsegments:
-    - [0x364500, textbin, fragments/75/fragment75_header]
-    - [0x364520, c,       fragments/75/fragment75_code]
-    - [0x365E50, data,    fragments/75/fragment75_data]
-    - [0x365FB0, .rodata, fragments/75/fragment75_code] # strings, float literals, jump table
-    - [0x366230, rodata, fragments/75/fragment75_tail] # tables after the code object's rodata
+    - [0x364500, textbin, fragments/debug_ogawanoyu/fragment75_header]
+    - [0x364520, c,       fragments/debug_ogawanoyu/fragment75_code]
+    - [0x365E50, data,    fragments/debug_ogawanoyu/fragment75_data]
+    - [0x365FB0, .rodata, fragments/debug_ogawanoyu/fragment75_code] # strings, float literals, jump table
+    - [0x366230, rodata, fragments/debug_ogawanoyu/fragment75_tail] # tables after the code object's rodata
   
   - name: fragment76
     type: code
@@ -1781,11 +1781,11 @@
     start: 0x3667F0
     vram: 0x8F700000 # unk vram, guessed
     subsegments:
-    - [0x3667F0, textbin, fragments/76/fragment76_header]
-    - [0x366810, c,       fragments/76/fragment76_code]
-    - [0x367B40, data,    fragments/76/fragment76_data]
-    - [0x368AD0, .rodata, fragments/76/fragment76_code]
-    - [0x368B50, rodata,  fragments/76/fragment76_tail]
+    - [0x3667F0, textbin, fragments/debug_ai_editor/fragment76_header]
+    - [0x366810, c,       fragments/debug_ai_editor/fragment76_code]
+    - [0x367B40, data,    fragments/debug_ai_editor/fragment76_data]
+    - [0x368AD0, .rodata, fragments/debug_ai_editor/fragment76_code]
+    - [0x368B50, rodata,  fragments/debug_ai_editor/fragment76_tail]
   
   - name: fragment77
     type: code
@@ -1793,11 +1793,11 @@
     start: 0x3690C0
     vram: 0x8F800000 # unk vram, guessed
     subsegments:
-    - [0x3690C0, textbin, fragments/77/fragment77_header]
-    - [0x3690E0, c,       fragments/77/fragment77_code]
-    - [0x36C530, data,    fragments/77/fragment77_data]
-    - [0x36CA50, .rodata, fragments/77/fragment77_code]
-    - [0x36CCA0, rodata,  fragments/77/fragment77_tail]
+    - [0x3690C0, textbin, fragments/debug_pokemon_editor/fragment77_header]
+    - [0x3690E0, c,       fragments/debug_pokemon_editor/fragment77_code]
+    - [0x36C530, data,    fragments/debug_pokemon_editor/fragment77_data]
+    - [0x36CA50, .rodata, fragments/debug_pokemon_editor/fragment77_code]
+    - [0x36CCA0, rodata,  fragments/debug_pokemon_editor/fragment77_tail]
   
   - name: fragment78
     type: code
@@ -1805,11 +1805,11 @@
     start: 0x36DD90
     vram: 0x8F900000 # unk vram, guessed
     subsegments:
-    - [0x36DD90, textbin, fragments/78/fragment78_header]
-    - [0x36DDB0, c,       fragments/78/fragment78_code]
-    - [0x36F2C0, data,    fragments/78/fragment78_data]
-    - [0x36F340, .rodata, fragments/78/fragment78_code] # strings and jump table
-    - [0x36F3B0, rodata, fragments/78/fragment78_tail] # tables after the code object's rodata
+    - [0x36DD90, textbin, fragments/debug_gb_sram_editor/fragment78_header]
+    - [0x36DDB0, c,       fragments/debug_gb_sram_editor/fragment78_code]
+    - [0x36F2C0, data,    fragments/debug_gb_sram_editor/fragment78_data]
+    - [0x36F340, .rodata, fragments/debug_gb_sram_editor/fragment78_code] # strings and jump table
+    - [0x36F3B0, rodata, fragments/debug_gb_sram_editor/fragment78_tail] # tables after the code object's rodata
   
   - name: fragment79
     type: code
@@ -1817,102 +1817,102 @@
     start: 0x36F890
     vram: 0x84100000
     subsegments:
-    - [0x36F890, textbin, fragments/79/fragment79_header]
-    - [0x36F8B0, c,       fragments/79/fragment79_36F8B0]
-    - [0x372DE0, c,       fragments/79/fragment79_372DE0]
-    - [0x373F70, c,       fragments/79/fragment79_373F70]
-    - [0x374840, c,       fragments/79/fragment79_374840]
-    - [0x3749B0, c,       fragments/79/fragment79_3749B0]
-    - [0x375110, c,       fragments/79/fragment79_375110]
-    - [0x375530, c,       fragments/79/fragment79_375530]
-    - [0x377570, c,       fragments/79/fragment79_377570]
-    - [0x377F80, c,       fragments/79/fragment79_377F80]
-    - [0x379450, c,       fragments/79/fragment79_379450]
-    - [0x379E90, c,       fragments/79/fragment79_379E90]
-    - [0x37A6E0, c,       fragments/79/fragment79_37A6E0]
-    - [0x380210, c,       fragments/79/fragment79_380210]
-    - [0x380A00, c,       fragments/79/fragment79_380A00]
-    - [0x38D510, c,       fragments/79/fragment79_38D510]
-    - [0x38EBD0, c,       fragments/79/fragment79_38EBD0]
-    - [0x38EFA0, c,       fragments/79/fragment79_38EFA0]
-    - [0x38EFE0, c,       fragments/79/fragment79_38EFE0]
-    - [0x38FB60, c,       fragments/79/fragment79_38FB60] # 16-aligned object boundary: the rodata zero-pads after jtbl_84189A80 before the 0x3F94C0 doubles.
-    - [0x393B40, c,       fragments/79/fragment79_393B40]
-    - [0x393BF0, c,       fragments/79/fragment79_393BF0]
-    - [0x393CA0, c,       fragments/79/fragment79_393CA0]
-    - [0x3A4030, c,       fragments/79/fragment79_3A4030] # Aligned boundary after early command dispatcher tables.
-    - [0x3ADCA0, c,       fragments/79/fragment79_3ADCA0]
-    - [0x3B7DB0, c,       fragments/79/fragment79_3B7DB0]
-    - [0x3B7EA0, c,       fragments/79/fragment79_3B7EA0]
-    - [0x3B9B80, c,       fragments/79/fragment79_3B9B80]
-    - [0x3BC290, c,       fragments/79/fragment79_3BC290]
-    - [0x3BE6B0, c,       fragments/79/fragment79_3BE6B0]
-    - [0x3BEAF0, c,       fragments/79/fragment79_3BEAF0]
-    - [0x3BF4C0, c,       fragments/79/fragment79_3BF4C0]
-    - [0x3BFC40, c,       fragments/79/fragment79_3BFC40]
-    - [0x3C40B0, c,       fragments/79/fragment79_3C40B0]
-    - [0x3C50B0, c,       fragments/79/fragment79_3C50B0]
-    - [0x3C60B0, c,       fragments/79/fragment79_3C60B0]
-    - [0x3CB430, c,       fragments/79/fragment79_3CB430]
-    - [0x3CE960, c,       fragments/79/fragment79_3CE960]
-    - [0x3CFAE0, c,       fragments/79/fragment79_3CFAE0]
-    - [0x3D0D70, c,       fragments/79/fragment79_3D0D70]
-    - [0x3D2C10, c,       fragments/79/fragment79_3D2C10]
-    - [0x3D3260, c,       fragments/79/fragment79_3D3260]
-    - [0x3D4060, c,       fragments/79/fragment79_3D4060]
-    - [0x3D4DA0, c,       fragments/79/fragment79_3D4DA0]
-    - [0x3D59C0, c,       fragments/79/fragment79_3D59C0]
-    - [0x3D67F0, c,       fragments/79/fragment79_3D67F0]
-    - [0x3D7DD0, c,       fragments/79/fragment79_3D7DD0]
-    - [0x3D9410, c,       fragments/79/fragment79_3D9410]
-    - [0x3D99F0, c,       fragments/79/fragment79_3D99F0]
-    - [0x3D9A00, data,    fragments/79/fragment79_data]
-    - [0x3D9AA0, .data,   fragments/79/fragment79_377570] # D_8416A210, D_8416A214 and the command table D_8416A218
-    - [0x3D9B40, data,    fragments/79/fragment79_data_3D9B40]
-    - [0x3F83E0, .rodata, fragments/79/fragment79_36F8B0] # Jump tables, float literals.
-    - [0x3F8480, .rodata, fragments/79/fragment79_373F70] # labels in this range are referenced only by this file
-    - [0x3F84C0, .rodata, fragments/79/fragment79_3749B0] # labels in this range are referenced only by this file
-    - [0x3F84E0, .rodata, fragments/79/fragment79_375530] # Jump tables, float literals.
-    - [0x3F8530, .rodata, fragments/79/fragment79_377570] # jtbl_84188CA0, jtbl_84188D08, jtbl_84188D74 (func_841083B0's switches)
+    - [0x36F890, textbin, fragments/battle_engine/fragment79_header]
+    - [0x36F8B0, c,       fragments/battle_engine/fragment79_36F8B0]
+    - [0x372DE0, c,       fragments/battle_engine/fragment79_372DE0]
+    - [0x373F70, c,       fragments/battle_engine/fragment79_373F70]
+    - [0x374840, c,       fragments/battle_engine/fragment79_374840]
+    - [0x3749B0, c,       fragments/battle_engine/fragment79_3749B0]
+    - [0x375110, c,       fragments/battle_engine/fragment79_375110]
+    - [0x375530, c,       fragments/battle_engine/fragment79_375530]
+    - [0x377570, c,       fragments/battle_engine/fragment79_377570]
+    - [0x377F80, c,       fragments/battle_engine/fragment79_377F80]
+    - [0x379450, c,       fragments/battle_engine/fragment79_379450]
+    - [0x379E90, c,       fragments/battle_engine/fragment79_379E90]
+    - [0x37A6E0, c,       fragments/battle_engine/fragment79_37A6E0]
+    - [0x380210, c,       fragments/battle_engine/fragment79_380210]
+    - [0x380A00, c,       fragments/battle_engine/fragment79_380A00]
+    - [0x38D510, c,       fragments/battle_engine/fragment79_38D510]
+    - [0x38EBD0, c,       fragments/battle_engine/fragment79_38EBD0]
+    - [0x38EFA0, c,       fragments/battle_engine/fragment79_38EFA0]
+    - [0x38EFE0, c,       fragments/battle_engine/fragment79_38EFE0]
+    - [0x38FB60, c,       fragments/battle_engine/fragment79_38FB60] # 16-aligned object boundary: the rodata zero-pads after jtbl_84189A80 before the 0x3F94C0 doubles.
+    - [0x393B40, c,       fragments/battle_engine/fragment79_393B40]
+    - [0x393BF0, c,       fragments/battle_engine/fragment79_393BF0]
+    - [0x393CA0, c,       fragments/battle_engine/fragment79_393CA0]
+    - [0x3A4030, c,       fragments/battle_engine/fragment79_3A4030] # Aligned boundary after early command dispatcher tables.
+    - [0x3ADCA0, c,       fragments/battle_engine/fragment79_3ADCA0]
+    - [0x3B7DB0, c,       fragments/battle_engine/fragment79_3B7DB0]
+    - [0x3B7EA0, c,       fragments/battle_engine/fragment79_3B7EA0]
+    - [0x3B9B80, c,       fragments/battle_engine/fragment79_3B9B80]
+    - [0x3BC290, c,       fragments/battle_engine/fragment79_3BC290]
+    - [0x3BE6B0, c,       fragments/battle_engine/fragment79_3BE6B0]
+    - [0x3BEAF0, c,       fragments/battle_engine/fragment79_3BEAF0]
+    - [0x3BF4C0, c,       fragments/battle_engine/fragment79_3BF4C0]
+    - [0x3BFC40, c,       fragments/battle_engine/fragment79_3BFC40]
+    - [0x3C40B0, c,       fragments/battle_engine/fragment79_3C40B0]
+    - [0x3C50B0, c,       fragments/battle_engine/fragment79_3C50B0]
+    - [0x3C60B0, c,       fragments/battle_engine/fragment79_3C60B0]
+    - [0x3CB430, c,       fragments/battle_engine/fragment79_3CB430]
+    - [0x3CE960, c,       fragments/battle_engine/fragment79_3CE960]
+    - [0x3CFAE0, c,       fragments/battle_engine/fragment79_3CFAE0]
+    - [0x3D0D70, c,       fragments/battle_engine/fragment79_3D0D70]
+    - [0x3D2C10, c,       fragments/battle_engine/fragment79_3D2C10]
+    - [0x3D3260, c,       fragments/battle_engine/fragment79_3D3260]
+    - [0x3D4060, c,       fragments/battle_engine/fragment79_3D4060]
+    - [0x3D4DA0, c,       fragments/battle_engine/fragment79_3D4DA0]
+    - [0x3D59C0, c,       fragments/battle_engine/fragment79_3D59C0]
+    - [0x3D67F0, c,       fragments/battle_engine/fragment79_3D67F0]
+    - [0x3D7DD0, c,       fragments/battle_engine/fragment79_3D7DD0]
+    - [0x3D9410, c,       fragments/battle_engine/fragment79_3D9410]
+    - [0x3D99F0, c,       fragments/battle_engine/fragment79_3D99F0]
+    - [0x3D9A00, data,    fragments/battle_engine/fragment79_data]
+    - [0x3D9AA0, .data,   fragments/battle_engine/fragment79_377570] # D_8416A210, D_8416A214 and the command table D_8416A218
+    - [0x3D9B40, data,    fragments/battle_engine/fragment79_data_3D9B40]
+    - [0x3F83E0, .rodata, fragments/battle_engine/fragment79_36F8B0] # Jump tables, float literals.
+    - [0x3F8480, .rodata, fragments/battle_engine/fragment79_373F70] # labels in this range are referenced only by this file
+    - [0x3F84C0, .rodata, fragments/battle_engine/fragment79_3749B0] # labels in this range are referenced only by this file
+    - [0x3F84E0, .rodata, fragments/battle_engine/fragment79_375530] # Jump tables, float literals.
+    - [0x3F8530, .rodata, fragments/battle_engine/fragment79_377570] # jtbl_84188CA0, jtbl_84188D08, jtbl_84188D74 (func_841083B0's switches)
     - [0x3F86B0, rodata]
-    - [0x3F86C0, .rodata, fragments/79/fragment79_37A6E0]
-    - [0x3F8830, .rodata, fragments/79/fragment79_380210]
-    - [0x3F8850, .rodata, fragments/79/fragment79_380A00]
-    - [0x3F8CE0, .rodata, fragments/79/fragment79_38D510] # Jump tables, float literals.
+    - [0x3F86C0, .rodata, fragments/battle_engine/fragment79_37A6E0]
+    - [0x3F8830, .rodata, fragments/battle_engine/fragment79_380210]
+    - [0x3F8850, .rodata, fragments/battle_engine/fragment79_380A00]
+    - [0x3F8CE0, .rodata, fragments/battle_engine/fragment79_38D510] # Jump tables, float literals.
     - [0x3F90B0, rodata]
-    - [0x3F9310, .rodata, fragments/79/fragment79_38EFE0] # jtbl_84189A80 (func_8411FF1C's switch).
+    - [0x3F9310, .rodata, fragments/battle_engine/fragment79_38EFE0] # jtbl_84189A80 (func_8411FF1C's switch).
     - [0x3F94C0, rodata]
-    - [0x3F95D0, .rodata, fragments/79/fragment79_38FB60] # Movement setup/update dispatch tables, 192 bytes.
+    - [0x3F95D0, .rodata, fragments/battle_engine/fragment79_38FB60] # Movement setup/update dispatch tables, 192 bytes.
     - [0x3F9690, rodata]
-    - [0x3FA610, .rodata, fragments/79/fragment79_393CA0] # Existing SendFightThread literal, then AD94/ADAC/ADCC/AECC tables.
+    - [0x3FA610, .rodata, fragments/battle_engine/fragment79_393CA0] # Existing SendFightThread literal, then AD94/ADAC/ADCC/AECC tables.
     - [0x3FA770, rodata]
-    - [0x3FA810, .rodata, fragments/79/fragment79_3A4030] # jtbl_8418AF80, jtbl_8418AFB0, jtbl_8418AFEC, jtbl_8418B008, jtbl_8418B020, jtbl_8418B0C0, jtbl_8418B0D8, jtbl_8418B0F4, jtbl_8418B10C, jtbl_8418B124, jtbl_8418B150, jtbl_8418B174, jtbl_8418B194
+    - [0x3FA810, .rodata, fragments/battle_engine/fragment79_3A4030] # jtbl_8418AF80, jtbl_8418AFB0, jtbl_8418AFEC, jtbl_8418B008, jtbl_8418B020, jtbl_8418B0C0, jtbl_8418B0D8, jtbl_8418B0F4, jtbl_8418B10C, jtbl_8418B124, jtbl_8418B150, jtbl_8418B174, jtbl_8418B194
     - [0x3FAA50, rodata]
-    - [0x3FAA60, .rodata, fragments/79/fragment79_3ADCA0] # jtbl_8418B1D0 (+13 more, incl. jtbl_8418B738/jtbl_8418B74C)
-    - [0x3FB010, .rodata, fragments/79/fragment79_3B7EA0] # Strings, jump tables, double literals.
+    - [0x3FAA60, .rodata, fragments/battle_engine/fragment79_3ADCA0] # jtbl_8418B1D0 (+13 more, incl. jtbl_8418B738/jtbl_8418B74C)
+    - [0x3FB010, .rodata, fragments/battle_engine/fragment79_3B7EA0] # Strings, jump tables, double literals.
     - [0x3FB230, rodata]
-    - [0x3FB2A0, .rodata, fragments/79/fragment79_3B9B80] # labels in this range are referenced only by this file
-    - [0x3FB2B0, .rodata, fragments/79/fragment79_3BC290] # labels in this range are referenced only by this file
-    - [0x3FB760, .rodata, fragments/79/fragment79_3BEAF0] # labels in this range are referenced only by this file
-    - [0x3FB9D0, .rodata, fragments/79/fragment79_3BF4C0] # func_8414FC30 double literals, padded to 16.
-    - [0x3FBA00, .rodata, fragments/79/fragment79_3BFC40] # All three jump tables.
-    - [0x3FBCA0, .rodata, fragments/79/fragment79_3C50B0] # Both selected-state jump tables,176 bytes.
+    - [0x3FB2A0, .rodata, fragments/battle_engine/fragment79_3B9B80] # labels in this range are referenced only by this file
+    - [0x3FB2B0, .rodata, fragments/battle_engine/fragment79_3BC290] # labels in this range are referenced only by this file
+    - [0x3FB760, .rodata, fragments/battle_engine/fragment79_3BEAF0] # labels in this range are referenced only by this file
+    - [0x3FB9D0, .rodata, fragments/battle_engine/fragment79_3BF4C0] # func_8414FC30 double literals, padded to 16.
+    - [0x3FBA00, .rodata, fragments/battle_engine/fragment79_3BFC40] # All three jump tables.
+    - [0x3FBCA0, .rodata, fragments/battle_engine/fragment79_3C50B0] # Both selected-state jump tables,176 bytes.
     - [0x3FBD50, rodata]
-    - [0x3FBDC0, .rodata, fragments/79/fragment79_3C60B0] # Per-file float constants,192 bytes.
+    - [0x3FBDC0, .rodata, fragments/battle_engine/fragment79_3C60B0] # Per-file float constants,192 bytes.
     - [0x3FBE80, rodata]
-    - [0x3FBEB0, .rodata, fragments/79/fragment79_3CB430] # Strip/radial constants and jump tables,288 bytes.
-    - [0x3FBFD0, .rodata, fragments/79/fragment79_3CE960]
-    - [0x3FBFF0, .rodata, fragments/79/fragment79_3CFAE0]
+    - [0x3FBEB0, .rodata, fragments/battle_engine/fragment79_3CB430] # Strip/radial constants and jump tables,288 bytes.
+    - [0x3FBFD0, .rodata, fragments/battle_engine/fragment79_3CE960]
+    - [0x3FBFF0, .rodata, fragments/battle_engine/fragment79_3CFAE0]
     - [0x3FC010, rodata]
-    - [0x3FC030, .rodata, fragments/79/fragment79_3D0D70]
-    - [0x3FC070, .rodata, fragments/79/fragment79_3D2C10] # D_8418C7E0..D_8418C80C
-    - [0x3FC0A0, .rodata, fragments/79/fragment79_3D3260] # Trail constants, D_8418C810..D_8418C840
-    - [0x3FC0E0, .rodata, fragments/79/fragment79_3D4060] # Owner-linked trail constants, D_8418C850..D_8418C89C
-    - [0x3FC130, .rodata, fragments/79/fragment79_3D4DA0] # Owner-anchored trail constants, D_8418C8A0..D_8418C8D0
-    - [0x3FC170, .rodata, fragments/79/fragment79_3D59C0] # Trail pool constants, D_8418C8E0..D_8418C900
-    - [0x3FC1A0, .rodata, fragments/79/fragment79_3D67F0] # Double-texture trail constants, D_8418C910..D_8418C91C
-    - [0x3FC1B0, .rodata,  fragments/79/fragment79_3D7DD0]
-    - [0x3FC1D0, .rodata,  fragments/79/fragment79_3D9410]
+    - [0x3FC030, .rodata, fragments/battle_engine/fragment79_3D0D70]
+    - [0x3FC070, .rodata, fragments/battle_engine/fragment79_3D2C10] # D_8418C7E0..D_8418C80C
+    - [0x3FC0A0, .rodata, fragments/battle_engine/fragment79_3D3260] # Trail constants, D_8418C810..D_8418C840
+    - [0x3FC0E0, .rodata, fragments/battle_engine/fragment79_3D4060] # Owner-linked trail constants, D_8418C850..D_8418C89C
+    - [0x3FC130, .rodata, fragments/battle_engine/fragment79_3D4DA0] # Owner-anchored trail constants, D_8418C8A0..D_8418C8D0
+    - [0x3FC170, .rodata, fragments/battle_engine/fragment79_3D59C0] # Trail pool constants, D_8418C8E0..D_8418C900
+    - [0x3FC1A0, .rodata, fragments/battle_engine/fragment79_3D67F0] # Double-texture trail constants, D_8418C910..D_8418C91C
+    - [0x3FC1B0, .rodata,  fragments/battle_engine/fragment79_3D7DD0]
+    - [0x3FC1D0, .rodata,  fragments/battle_engine/fragment79_3D9410]
     - [0x3FC1E0, rodata]
 
   - name: fragment80
@@ -1921,15 +1921,15 @@
     start: 0x419480
     vram: 0x84200000
     subsegments:
-    - [0x419480, textbin, fragments/80/fragment80_header]
-    - [0x4194A0, c,       fragments/80/fragment80_4194A0]
-    - [0x41A5F0, c,       fragments/80/fragment80_41A5F0]
-    - [0x41AC50, c,       fragments/80/fragment80_41AC50]
-    - [0x41C930, c,       fragments/80/fragment80_41C930]
-    - [0x41C940, data,    fragments/80/fragment80_data]
-    - [0x41C9A0, .rodata, fragments/80/fragment80_4194A0] # Jump tables.
-    - [0x41CC10, .rodata, fragments/80/fragment80_41A5F0] # original debug strings followed by the 37-entry damage-effect table
-    - [0x41CD10, .rodata, fragments/80/fragment80_41AC50] # original debug text followed by the 37-entry move-effect table
+    - [0x419480, textbin, fragments/battle_order_select_support/fragment80_header]
+    - [0x4194A0, c,       fragments/battle_order_select_support/fragment80_4194A0]
+    - [0x41A5F0, c,       fragments/battle_order_select_support/fragment80_41A5F0]
+    - [0x41AC50, c,       fragments/battle_order_select_support/fragment80_41AC50]
+    - [0x41C930, c,       fragments/battle_order_select_support/fragment80_41C930]
+    - [0x41C940, data,    fragments/battle_order_select_support/fragment80_data]
+    - [0x41C9A0, .rodata, fragments/battle_order_select_support/fragment80_4194A0] # Jump tables.
+    - [0x41CC10, .rodata, fragments/battle_order_select_support/fragment80_41A5F0] # original debug strings followed by the 37-entry damage-effect table
+    - [0x41CD10, .rodata, fragments/battle_order_select_support/fragment80_41AC50] # original debug text followed by the 37-entry move-effect table
     - [0x41CEC0, rodata] # preserve the following live configuration, score and candidate state plus overlay relocations
 
   - name: fragment81
@@ -1977,10 +1977,10 @@
     start: 0x42F160
     vram: 0x8FC00000 # unk vram, guessed
     subsegments:
-    - [0x42F160, textbin, fragments/84/fragment84_header]
-    - [0x42F180, c,       fragments/84/fragment84_code]
-    - [0x431590, data,    fragments/84/fragment84_data]
-    - [0x431930, .rodata, fragments/84/fragment84_code] # D_8FC027D0, D_8FC027D8, jtbl_8FC027DC, jtbl_8FC027F8, jtbl_8FC02814, 16-byte aligned
+    - [0x42F160, textbin, fragments/debug_making_vs/fragment84_header]
+    - [0x42F180, c,       fragments/debug_making_vs/fragment84_code]
+    - [0x431590, data,    fragments/debug_making_vs/fragment84_data]
+    - [0x431930, .rodata, fragments/debug_making_vs/fragment84_code] # D_8FC027D0, D_8FC027D8, jtbl_8FC027DC, jtbl_8FC027F8, jtbl_8FC02814, 16-byte aligned
     - [0x431990, rodata]
 
   - name: fragment85
@@ -1989,10 +1989,10 @@
     start: 0x4320C0
     vram: 0x8FD00000 # unk vram, guessed
     subsegments:
-    - [0x4320C0, textbin, fragments/85/fragment85_header]
-    - [0x4320E0, c,       fragments/85/fragment85_code]
-    - [0x434040, data,    fragments/85/fragment85_data]
-    - [0x4341B0, .rodata, fragments/85/fragment85_code] # Strings, jump tables, float literals.
+    - [0x4320C0, textbin, fragments/debug_message_debug/fragment85_header]
+    - [0x4320E0, c,       fragments/debug_message_debug/fragment85_code]
+    - [0x434040, data,    fragments/debug_message_debug/fragment85_data]
+    - [0x4341B0, .rodata, fragments/debug_message_debug/fragment85_code] # Strings, jump tables, float literals.
     - [0x434240, rodata]
 
   - name: fragment86
@@ -2001,14 +2001,14 @@
     start: 0x434720
     vram: 0x84400000
     subsegments:
-    - [0x434720, textbin, fragments/86/fragment86_header]
-    - [0x434740, c,       fragments/86/fragment86_code]
-    - [0x435140, data,    fragments/86/fragment86_data]
-    - [0x435360, .rodata, fragments/86/fragment86_code]
+    - [0x434720, textbin, fragments/demo_battle_driver/fragment86_header]
+    - [0x434740, c,       fragments/demo_battle_driver/fragment86_code]
+    - [0x435140, data,    fragments/demo_battle_driver/fragment86_data]
+    - [0x435360, .rodata, fragments/demo_battle_driver/fragment86_code]
     # Mutable state follows the constant pool; retain the .data input section.
     - start: 0x435650
       type: data
-      name: fragments/86/fragment86_tail
+      name: fragments/demo_battle_driver/fragment86_tail
       linker_section_order: .rodata
   
   - name: fragment87
@@ -2017,14 +2017,14 @@
     start: 0x435A70
     vram: 0x81B00000
     subsegments:
-    - [0x435A70, textbin, fragments/87/fragment87_header]
-    - [0x435A90, c,       fragments/87/fragment87_code]
-    - [0x436A20, data,    fragments/87/fragment87_data]
-    - [0x436B20, .rodata, fragments/87/fragment87_code]
+    - [0x435A70, textbin, fragments/my_room_decor/fragment87_header]
+    - [0x435A90, c,       fragments/my_room_decor/fragment87_code]
+    - [0x436A20, data,    fragments/my_room_decor/fragment87_data]
+    - [0x436B20, .rodata, fragments/my_room_decor/fragment87_code]
     # The overlay relocation stream follows the table in its original .data section.
     - start: 0x436B40
       type: data
-      name: fragments/87/fragment87_tail
+      name: fragments/my_room_decor/fragment87_tail
       linker_section_order: .rodata
 
   - name: fragment88

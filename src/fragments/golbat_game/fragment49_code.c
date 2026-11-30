@@ -2442,7 +2442,7 @@ void func_86106710(void) {
     *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14);
 }
 
-#pragma GLOBAL_ASM("hand_asm/fragments/49/func_86106784_rodata_manual.s")
+#pragma GLOBAL_ASM("hand_asm/fragments/golbat_game/func_86106784_rodata_manual.s")
 
 extern void func_86106688();
 extern s32 func_86106504();

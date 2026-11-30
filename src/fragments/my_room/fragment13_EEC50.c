@@ -5,17 +5,17 @@
 
 #ifdef VERSION_US
 /* Shared named constants precede this file's compiler-owned switch tables. */
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F00.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F04.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F08.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F0C.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F10.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F14.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F20.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F2C.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F38.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F40.s")
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F78.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F00.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F04.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F08.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F0C.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F10.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F14.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F20.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F2C.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F38.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F40.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F78.s")
 
 
 

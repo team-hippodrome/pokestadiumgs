@@ -424,20 +424,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment2_TEXT_START = .;
-        build/asm/jp/data/fragments/2/fragment2_header.o(.text);
-        build/asm/jp/fragments/2/fragment2_code.o(.text);
+        build/asm/jp/data/fragments/minigame_shared_graphics/fragment2_header.o(.text);
+        build/asm/jp/fragments/minigame_shared_graphics/fragment2_code.o(.text);
         fragment2_TEXT_END = .;
         fragment2_TEXT_SIZE = ABSOLUTE(fragment2_TEXT_END - fragment2_TEXT_START);
         fragment2_DATA_START = .;
-        fragments_2_fragment2_header = .;
-        build/asm/jp/data/fragments/2/fragment2_header.o(.data);
-        fragments_2_fragment2_code = .;
-        build/asm/jp/fragments/2/fragment2_code.o(.data);
+        fragments_minigame_shared_graphics_fragment2_header = .;
+        build/asm/jp/data/fragments/minigame_shared_graphics/fragment2_header.o(.data);
+        fragments_minigame_shared_graphics_fragment2_code = .;
+        build/asm/jp/fragments/minigame_shared_graphics/fragment2_code.o(.data);
         fragment2_DATA_END = .;
         fragment2_DATA_SIZE = ABSOLUTE(fragment2_DATA_END - fragment2_DATA_START);
         fragment2_RODATA_START = .;
-        build/asm/jp/data/fragments/2/fragment2_header.o(.rodata);
-        build/asm/jp/fragments/2/fragment2_code.o(.rodata);
+        build/asm/jp/data/fragments/minigame_shared_graphics/fragment2_header.o(.rodata);
+        build/asm/jp/fragments/minigame_shared_graphics/fragment2_code.o(.rodata);
         fragment2_RODATA_END = .;
         fragment2_RODATA_SIZE = ABSOLUTE(fragment2_RODATA_END - fragment2_RODATA_START);
     }
@@ -446,8 +446,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment2_BSS_START = .;
-        build/asm/jp/data/fragments/2/fragment2_header.o(.bss);
-        build/asm/jp/fragments/2/fragment2_code.o(.bss);
+        build/asm/jp/data/fragments/minigame_shared_graphics/fragment2_header.o(.bss);
+        build/asm/jp/fragments/minigame_shared_graphics/fragment2_code.o(.bss);
         fragment2_BSS_END = .;
         fragment2_BSS_SIZE = ABSOLUTE(fragment2_BSS_END - fragment2_BSS_START);
     }
@@ -463,18 +463,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment3_TEXT_START = .;
-        build/asm/jp/data/fragments/3/fragment3_header.o(.text);
+        build/asm/jp/data/fragments/minigame_shared_math/fragment3_header.o(.text);
         fragment3_TEXT_END = .;
         fragment3_TEXT_SIZE = ABSOLUTE(fragment3_TEXT_END - fragment3_TEXT_START);
         fragment3_DATA_START = .;
-        fragments_3_fragment3_header = .;
-        build/asm/jp/data/fragments/3/fragment3_header.o(.data);
-        fragments_3_fragment3_code = .;
-        build/assets/jp/fragments/3/fragment3_code.o(.data);
+        fragments_minigame_shared_math_fragment3_header = .;
+        build/asm/jp/data/fragments/minigame_shared_math/fragment3_header.o(.data);
+        fragments_minigame_shared_math_fragment3_code = .;
+        build/assets/jp/fragments/minigame_shared_math/fragment3_code.o(.data);
         fragment3_DATA_END = .;
         fragment3_DATA_SIZE = ABSOLUTE(fragment3_DATA_END - fragment3_DATA_START);
         fragment3_RODATA_START = .;
-        build/asm/jp/data/fragments/3/fragment3_header.o(.rodata);
+        build/asm/jp/data/fragments/minigame_shared_math/fragment3_header.o(.rodata);
         fragment3_RODATA_END = .;
         fragment3_RODATA_SIZE = ABSOLUTE(fragment3_RODATA_END - fragment3_RODATA_START);
     }
@@ -483,7 +483,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment3_BSS_START = .;
-        build/asm/jp/data/fragments/3/fragment3_header.o(.bss);
+        build/asm/jp/data/fragments/minigame_shared_math/fragment3_header.o(.bss);
         fragment3_BSS_END = .;
         fragment3_BSS_SIZE = ABSOLUTE(fragment3_BSS_END - fragment3_BSS_START);
     }
@@ -499,20 +499,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment4_TEXT_START = .;
-        build/asm/jp/data/fragments/4/fragment4_header.o(.text);
-        build/asm/jp/fragments/4/fragment4_code.o(.text);
+        build/asm/jp/data/fragments/menu_ui_support/fragment4_header.o(.text);
+        build/asm/jp/fragments/menu_ui_support/fragment4_code.o(.text);
         fragment4_TEXT_END = .;
         fragment4_TEXT_SIZE = ABSOLUTE(fragment4_TEXT_END - fragment4_TEXT_START);
         fragment4_DATA_START = .;
-        fragments_4_fragment4_header = .;
-        build/asm/jp/data/fragments/4/fragment4_header.o(.data);
-        fragments_4_fragment4_code = .;
-        build/asm/jp/fragments/4/fragment4_code.o(.data);
+        fragments_menu_ui_support_fragment4_header = .;
+        build/asm/jp/data/fragments/menu_ui_support/fragment4_header.o(.data);
+        fragments_menu_ui_support_fragment4_code = .;
+        build/asm/jp/fragments/menu_ui_support/fragment4_code.o(.data);
         fragment4_DATA_END = .;
         fragment4_DATA_SIZE = ABSOLUTE(fragment4_DATA_END - fragment4_DATA_START);
         fragment4_RODATA_START = .;
-        build/asm/jp/data/fragments/4/fragment4_header.o(.rodata);
-        build/asm/jp/fragments/4/fragment4_code.o(.rodata);
+        build/asm/jp/data/fragments/menu_ui_support/fragment4_header.o(.rodata);
+        build/asm/jp/fragments/menu_ui_support/fragment4_code.o(.rodata);
         fragment4_RODATA_END = .;
         fragment4_RODATA_SIZE = ABSOLUTE(fragment4_RODATA_END - fragment4_RODATA_START);
     }
@@ -521,8 +521,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment4_BSS_START = .;
-        build/asm/jp/data/fragments/4/fragment4_header.o(.bss);
-        build/asm/jp/fragments/4/fragment4_code.o(.bss);
+        build/asm/jp/data/fragments/menu_ui_support/fragment4_header.o(.bss);
+        build/asm/jp/fragments/menu_ui_support/fragment4_code.o(.bss);
         fragment4_BSS_END = .;
         fragment4_BSS_SIZE = ABSOLUTE(fragment4_BSS_END - fragment4_BSS_START);
     }
@@ -577,20 +577,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment6_TEXT_START = .;
-        build/asm/jp/data/fragments/6/fragment6_header.o(.text);
-        build/asm/jp/fragments/6/fragment6_code.o(.text);
+        build/asm/jp/data/fragments/free_battle_rules/fragment6_header.o(.text);
+        build/asm/jp/fragments/free_battle_rules/fragment6_code.o(.text);
         fragment6_TEXT_END = .;
         fragment6_TEXT_SIZE = ABSOLUTE(fragment6_TEXT_END - fragment6_TEXT_START);
         fragment6_DATA_START = .;
-        fragments_6_fragment6_header = .;
-        build/asm/jp/data/fragments/6/fragment6_header.o(.data);
-        fragments_6_fragment6_code = .;
-        build/asm/jp/fragments/6/fragment6_code.o(.data);
+        fragments_free_battle_rules_fragment6_header = .;
+        build/asm/jp/data/fragments/free_battle_rules/fragment6_header.o(.data);
+        fragments_free_battle_rules_fragment6_code = .;
+        build/asm/jp/fragments/free_battle_rules/fragment6_code.o(.data);
         fragment6_DATA_END = .;
         fragment6_DATA_SIZE = ABSOLUTE(fragment6_DATA_END - fragment6_DATA_START);
         fragment6_RODATA_START = .;
-        build/asm/jp/data/fragments/6/fragment6_header.o(.rodata);
-        build/asm/jp/fragments/6/fragment6_code.o(.rodata);
+        build/asm/jp/data/fragments/free_battle_rules/fragment6_header.o(.rodata);
+        build/asm/jp/fragments/free_battle_rules/fragment6_code.o(.rodata);
         fragment6_RODATA_END = .;
         fragment6_RODATA_SIZE = ABSOLUTE(fragment6_RODATA_END - fragment6_RODATA_START);
     }
@@ -599,8 +599,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment6_BSS_START = .;
-        build/asm/jp/data/fragments/6/fragment6_header.o(.bss);
-        build/asm/jp/fragments/6/fragment6_code.o(.bss);
+        build/asm/jp/data/fragments/free_battle_rules/fragment6_header.o(.bss);
+        build/asm/jp/fragments/free_battle_rules/fragment6_code.o(.bss);
         fragment6_BSS_END = .;
         fragment6_BSS_SIZE = ABSOLUTE(fragment6_BSS_END - fragment6_BSS_START);
     }
@@ -694,20 +694,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment9_TEXT_START = .;
-        build/asm/jp/data/fragments/9/fragment9_header.o(.text);
-        build/asm/jp/fragments/9/fragment9_code.o(.text);
+        build/asm/jp/data/fragments/debug_registered_pokemon_editor/fragment9_header.o(.text);
+        build/asm/jp/fragments/debug_registered_pokemon_editor/fragment9_code.o(.text);
         fragment9_TEXT_END = .;
         fragment9_TEXT_SIZE = ABSOLUTE(fragment9_TEXT_END - fragment9_TEXT_START);
         fragment9_DATA_START = .;
-        fragments_9_fragment9_header = .;
-        build/asm/jp/data/fragments/9/fragment9_header.o(.data);
-        fragments_9_fragment9_code = .;
-        build/asm/jp/fragments/9/fragment9_code.o(.data);
+        fragments_debug_registered_pokemon_editor_fragment9_header = .;
+        build/asm/jp/data/fragments/debug_registered_pokemon_editor/fragment9_header.o(.data);
+        fragments_debug_registered_pokemon_editor_fragment9_code = .;
+        build/asm/jp/fragments/debug_registered_pokemon_editor/fragment9_code.o(.data);
         fragment9_DATA_END = .;
         fragment9_DATA_SIZE = ABSOLUTE(fragment9_DATA_END - fragment9_DATA_START);
         fragment9_RODATA_START = .;
-        build/asm/jp/data/fragments/9/fragment9_header.o(.rodata);
-        build/asm/jp/fragments/9/fragment9_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_registered_pokemon_editor/fragment9_header.o(.rodata);
+        build/asm/jp/fragments/debug_registered_pokemon_editor/fragment9_code.o(.rodata);
         fragment9_RODATA_END = .;
         fragment9_RODATA_SIZE = ABSOLUTE(fragment9_RODATA_END - fragment9_RODATA_START);
     }
@@ -716,8 +716,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment9_BSS_START = .;
-        build/asm/jp/data/fragments/9/fragment9_header.o(.bss);
-        build/asm/jp/fragments/9/fragment9_code.o(.bss);
+        build/asm/jp/data/fragments/debug_registered_pokemon_editor/fragment9_header.o(.bss);
+        build/asm/jp/fragments/debug_registered_pokemon_editor/fragment9_code.o(.bss);
         fragment9_BSS_END = .;
         fragment9_BSS_SIZE = ABSOLUTE(fragment9_BSS_END - fragment9_BSS_START);
     }
@@ -733,20 +733,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment10_TEXT_START = .;
-        build/asm/jp/data/fragments/10/fragment10_header.o(.text);
-        build/asm/jp/fragments/10/fragment10_code.o(.text);
+        build/asm/jp/data/fragments/transfer_pak_select/fragment10_header.o(.text);
+        build/asm/jp/fragments/transfer_pak_select/fragment10_code.o(.text);
         fragment10_TEXT_END = .;
         fragment10_TEXT_SIZE = ABSOLUTE(fragment10_TEXT_END - fragment10_TEXT_START);
         fragment10_DATA_START = .;
-        fragments_10_fragment10_header = .;
-        build/asm/jp/data/fragments/10/fragment10_header.o(.data);
-        fragments_10_fragment10_code = .;
-        build/asm/jp/fragments/10/fragment10_code.o(.data);
+        fragments_transfer_pak_select_fragment10_header = .;
+        build/asm/jp/data/fragments/transfer_pak_select/fragment10_header.o(.data);
+        fragments_transfer_pak_select_fragment10_code = .;
+        build/asm/jp/fragments/transfer_pak_select/fragment10_code.o(.data);
         fragment10_DATA_END = .;
         fragment10_DATA_SIZE = ABSOLUTE(fragment10_DATA_END - fragment10_DATA_START);
         fragment10_RODATA_START = .;
-        build/asm/jp/data/fragments/10/fragment10_header.o(.rodata);
-        build/asm/jp/fragments/10/fragment10_code.o(.rodata);
+        build/asm/jp/data/fragments/transfer_pak_select/fragment10_header.o(.rodata);
+        build/asm/jp/fragments/transfer_pak_select/fragment10_code.o(.rodata);
         fragment10_RODATA_END = .;
         fragment10_RODATA_SIZE = ABSOLUTE(fragment10_RODATA_END - fragment10_RODATA_START);
     }
@@ -755,8 +755,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment10_BSS_START = .;
-        build/asm/jp/data/fragments/10/fragment10_header.o(.bss);
-        build/asm/jp/fragments/10/fragment10_code.o(.bss);
+        build/asm/jp/data/fragments/transfer_pak_select/fragment10_header.o(.bss);
+        build/asm/jp/fragments/transfer_pak_select/fragment10_code.o(.bss);
         fragment10_BSS_END = .;
         fragment10_BSS_SIZE = ABSOLUTE(fragment10_BSS_END - fragment10_BSS_START);
     }
@@ -772,20 +772,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment11_TEXT_START = .;
-        build/asm/jp/data/fragments/11/fragment11_header.o(.text);
-        build/asm/jp/fragments/11/fragment11_code.o(.text);
+        build/asm/jp/data/fragments/menu_widget_library/fragment11_header.o(.text);
+        build/asm/jp/fragments/menu_widget_library/fragment11_code.o(.text);
         fragment11_TEXT_END = .;
         fragment11_TEXT_SIZE = ABSOLUTE(fragment11_TEXT_END - fragment11_TEXT_START);
         fragment11_DATA_START = .;
-        fragments_11_fragment11_header = .;
-        build/asm/jp/data/fragments/11/fragment11_header.o(.data);
-        fragments_11_fragment11_code = .;
-        build/asm/jp/fragments/11/fragment11_code.o(.data);
+        fragments_menu_widget_library_fragment11_header = .;
+        build/asm/jp/data/fragments/menu_widget_library/fragment11_header.o(.data);
+        fragments_menu_widget_library_fragment11_code = .;
+        build/asm/jp/fragments/menu_widget_library/fragment11_code.o(.data);
         fragment11_DATA_END = .;
         fragment11_DATA_SIZE = ABSOLUTE(fragment11_DATA_END - fragment11_DATA_START);
         fragment11_RODATA_START = .;
-        build/asm/jp/data/fragments/11/fragment11_header.o(.rodata);
-        build/asm/jp/fragments/11/fragment11_code.o(.rodata);
+        build/asm/jp/data/fragments/menu_widget_library/fragment11_header.o(.rodata);
+        build/asm/jp/fragments/menu_widget_library/fragment11_code.o(.rodata);
         fragment11_RODATA_END = .;
         fragment11_RODATA_SIZE = ABSOLUTE(fragment11_RODATA_END - fragment11_RODATA_START);
     }
@@ -794,8 +794,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment11_BSS_START = .;
-        build/asm/jp/data/fragments/11/fragment11_header.o(.bss);
-        build/asm/jp/fragments/11/fragment11_code.o(.bss);
+        build/asm/jp/data/fragments/menu_widget_library/fragment11_header.o(.bss);
+        build/asm/jp/fragments/menu_widget_library/fragment11_code.o(.bss);
         fragment11_BSS_END = .;
         fragment11_BSS_SIZE = ABSOLUTE(fragment11_BSS_END - fragment11_BSS_START);
     }
@@ -811,20 +811,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment12_TEXT_START = .;
-        build/asm/jp/data/fragments/12/fragment12_header.o(.text);
-        build/asm/jp/fragments/12/fragment12_code.o(.text);
+        build/asm/jp/data/fragments/battle_order_select/fragment12_header.o(.text);
+        build/asm/jp/fragments/battle_order_select/fragment12_code.o(.text);
         fragment12_TEXT_END = .;
         fragment12_TEXT_SIZE = ABSOLUTE(fragment12_TEXT_END - fragment12_TEXT_START);
         fragment12_DATA_START = .;
-        fragments_12_fragment12_header = .;
-        build/asm/jp/data/fragments/12/fragment12_header.o(.data);
-        fragments_12_fragment12_code = .;
-        build/asm/jp/fragments/12/fragment12_code.o(.data);
+        fragments_battle_order_select_fragment12_header = .;
+        build/asm/jp/data/fragments/battle_order_select/fragment12_header.o(.data);
+        fragments_battle_order_select_fragment12_code = .;
+        build/asm/jp/fragments/battle_order_select/fragment12_code.o(.data);
         fragment12_DATA_END = .;
         fragment12_DATA_SIZE = ABSOLUTE(fragment12_DATA_END - fragment12_DATA_START);
         fragment12_RODATA_START = .;
-        build/asm/jp/data/fragments/12/fragment12_header.o(.rodata);
-        build/asm/jp/fragments/12/fragment12_code.o(.rodata);
+        build/asm/jp/data/fragments/battle_order_select/fragment12_header.o(.rodata);
+        build/asm/jp/fragments/battle_order_select/fragment12_code.o(.rodata);
         fragment12_RODATA_END = .;
         fragment12_RODATA_SIZE = ABSOLUTE(fragment12_RODATA_END - fragment12_RODATA_START);
     }
@@ -833,8 +833,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment12_BSS_START = .;
-        build/asm/jp/data/fragments/12/fragment12_header.o(.bss);
-        build/asm/jp/fragments/12/fragment12_code.o(.bss);
+        build/asm/jp/data/fragments/battle_order_select/fragment12_header.o(.bss);
+        build/asm/jp/fragments/battle_order_select/fragment12_code.o(.bss);
         fragment12_BSS_END = .;
         fragment12_BSS_SIZE = ABSOLUTE(fragment12_BSS_END - fragment12_BSS_START);
     }
@@ -850,20 +850,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment13_TEXT_START = .;
-        build/asm/jp/data/fragments/13/fragment13_header.o(.text);
-        build/asm/jp/fragments/13/fragment13_code.o(.text);
+        build/asm/jp/data/fragments/my_room/fragment13_header.o(.text);
+        build/asm/jp/fragments/my_room/fragment13_code.o(.text);
         fragment13_TEXT_END = .;
         fragment13_TEXT_SIZE = ABSOLUTE(fragment13_TEXT_END - fragment13_TEXT_START);
         fragment13_DATA_START = .;
-        fragments_13_fragment13_header = .;
-        build/asm/jp/data/fragments/13/fragment13_header.o(.data);
-        fragments_13_fragment13_code = .;
-        build/asm/jp/fragments/13/fragment13_code.o(.data);
+        fragments_my_room_fragment13_header = .;
+        build/asm/jp/data/fragments/my_room/fragment13_header.o(.data);
+        fragments_my_room_fragment13_code = .;
+        build/asm/jp/fragments/my_room/fragment13_code.o(.data);
         fragment13_DATA_END = .;
         fragment13_DATA_SIZE = ABSOLUTE(fragment13_DATA_END - fragment13_DATA_START);
         fragment13_RODATA_START = .;
-        build/asm/jp/data/fragments/13/fragment13_header.o(.rodata);
-        build/asm/jp/fragments/13/fragment13_code.o(.rodata);
+        build/asm/jp/data/fragments/my_room/fragment13_header.o(.rodata);
+        build/asm/jp/fragments/my_room/fragment13_code.o(.rodata);
         fragment13_RODATA_END = .;
         fragment13_RODATA_SIZE = ABSOLUTE(fragment13_RODATA_END - fragment13_RODATA_START);
     }
@@ -872,8 +872,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment13_BSS_START = .;
-        build/asm/jp/data/fragments/13/fragment13_header.o(.bss);
-        build/asm/jp/fragments/13/fragment13_code.o(.bss);
+        build/asm/jp/data/fragments/my_room/fragment13_header.o(.bss);
+        build/asm/jp/fragments/my_room/fragment13_code.o(.bss);
         fragment13_BSS_END = .;
         fragment13_BSS_SIZE = ABSOLUTE(fragment13_BSS_END - fragment13_BSS_START);
     }
@@ -928,18 +928,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment15_TEXT_START = .;
-        build/asm/jp/data/fragments/15/fragment15_header.o(.text);
+        build/asm/jp/data/fragments/n64_logo/fragment15_header.o(.text);
         fragment15_TEXT_END = .;
         fragment15_TEXT_SIZE = ABSOLUTE(fragment15_TEXT_END - fragment15_TEXT_START);
         fragment15_DATA_START = .;
-        fragments_15_fragment15_header = .;
-        build/asm/jp/data/fragments/15/fragment15_header.o(.data);
-        fragments_15_fragment15_code = .;
-        build/assets/jp/fragments/15/fragment15_code.o(.data);
+        fragments_n64_logo_fragment15_header = .;
+        build/asm/jp/data/fragments/n64_logo/fragment15_header.o(.data);
+        fragments_n64_logo_fragment15_code = .;
+        build/assets/jp/fragments/n64_logo/fragment15_code.o(.data);
         fragment15_DATA_END = .;
         fragment15_DATA_SIZE = ABSOLUTE(fragment15_DATA_END - fragment15_DATA_START);
         fragment15_RODATA_START = .;
-        build/asm/jp/data/fragments/15/fragment15_header.o(.rodata);
+        build/asm/jp/data/fragments/n64_logo/fragment15_header.o(.rodata);
         fragment15_RODATA_END = .;
         fragment15_RODATA_SIZE = ABSOLUTE(fragment15_RODATA_END - fragment15_RODATA_START);
     }
@@ -948,7 +948,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment15_BSS_START = .;
-        build/asm/jp/data/fragments/15/fragment15_header.o(.bss);
+        build/asm/jp/data/fragments/n64_logo/fragment15_header.o(.bss);
         fragment15_BSS_END = .;
         fragment15_BSS_SIZE = ABSOLUTE(fragment15_BSS_END - fragment15_BSS_START);
     }
@@ -964,18 +964,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment16_TEXT_START = .;
-        build/asm/jp/data/fragments/16/fragment16_header.o(.text);
+        build/asm/jp/data/fragments/title_screen/fragment16_header.o(.text);
         fragment16_TEXT_END = .;
         fragment16_TEXT_SIZE = ABSOLUTE(fragment16_TEXT_END - fragment16_TEXT_START);
         fragment16_DATA_START = .;
-        fragments_16_fragment16_header = .;
-        build/asm/jp/data/fragments/16/fragment16_header.o(.data);
-        fragments_16_fragment16_code = .;
-        build/assets/jp/fragments/16/fragment16_code.o(.data);
+        fragments_title_screen_fragment16_header = .;
+        build/asm/jp/data/fragments/title_screen/fragment16_header.o(.data);
+        fragments_title_screen_fragment16_code = .;
+        build/assets/jp/fragments/title_screen/fragment16_code.o(.data);
         fragment16_DATA_END = .;
         fragment16_DATA_SIZE = ABSOLUTE(fragment16_DATA_END - fragment16_DATA_START);
         fragment16_RODATA_START = .;
-        build/asm/jp/data/fragments/16/fragment16_header.o(.rodata);
+        build/asm/jp/data/fragments/title_screen/fragment16_header.o(.rodata);
         fragment16_RODATA_END = .;
         fragment16_RODATA_SIZE = ABSOLUTE(fragment16_RODATA_END - fragment16_RODATA_START);
     }
@@ -984,7 +984,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment16_BSS_START = .;
-        build/asm/jp/data/fragments/16/fragment16_header.o(.bss);
+        build/asm/jp/data/fragments/title_screen/fragment16_header.o(.bss);
         fragment16_BSS_END = .;
         fragment16_BSS_SIZE = ABSOLUTE(fragment16_BSS_END - fragment16_BSS_START);
     }
@@ -1000,18 +1000,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment17_TEXT_START = .;
-        build/asm/jp/data/fragments/17/fragment17_header.o(.text);
+        build/asm/jp/data/fragments/area_select/fragment17_header.o(.text);
         fragment17_TEXT_END = .;
         fragment17_TEXT_SIZE = ABSOLUTE(fragment17_TEXT_END - fragment17_TEXT_START);
         fragment17_DATA_START = .;
-        fragments_17_fragment17_header = .;
-        build/asm/jp/data/fragments/17/fragment17_header.o(.data);
-        fragments_17_fragment17_code = .;
-        build/assets/jp/fragments/17/fragment17_code.o(.data);
+        fragments_area_select_fragment17_header = .;
+        build/asm/jp/data/fragments/area_select/fragment17_header.o(.data);
+        fragments_area_select_fragment17_code = .;
+        build/assets/jp/fragments/area_select/fragment17_code.o(.data);
         fragment17_DATA_END = .;
         fragment17_DATA_SIZE = ABSOLUTE(fragment17_DATA_END - fragment17_DATA_START);
         fragment17_RODATA_START = .;
-        build/asm/jp/data/fragments/17/fragment17_header.o(.rodata);
+        build/asm/jp/data/fragments/area_select/fragment17_header.o(.rodata);
         fragment17_RODATA_END = .;
         fragment17_RODATA_SIZE = ABSOLUTE(fragment17_RODATA_END - fragment17_RODATA_START);
     }
@@ -1020,7 +1020,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment17_BSS_START = .;
-        build/asm/jp/data/fragments/17/fragment17_header.o(.bss);
+        build/asm/jp/data/fragments/area_select/fragment17_header.o(.bss);
         fragment17_BSS_END = .;
         fragment17_BSS_SIZE = ABSOLUTE(fragment17_BSS_END - fragment17_BSS_START);
     }
@@ -1036,18 +1036,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment18_TEXT_START = .;
-        build/asm/jp/data/fragments/18/fragment18_header.o(.text);
+        build/asm/jp/data/fragments/battle_setup_ui_support/fragment18_header.o(.text);
         fragment18_TEXT_END = .;
         fragment18_TEXT_SIZE = ABSOLUTE(fragment18_TEXT_END - fragment18_TEXT_START);
         fragment18_DATA_START = .;
-        fragments_18_fragment18_header = .;
-        build/asm/jp/data/fragments/18/fragment18_header.o(.data);
-        fragments_18_fragment18_code = .;
-        build/assets/jp/fragments/18/fragment18_code.o(.data);
+        fragments_battle_setup_ui_support_fragment18_header = .;
+        build/asm/jp/data/fragments/battle_setup_ui_support/fragment18_header.o(.data);
+        fragments_battle_setup_ui_support_fragment18_code = .;
+        build/assets/jp/fragments/battle_setup_ui_support/fragment18_code.o(.data);
         fragment18_DATA_END = .;
         fragment18_DATA_SIZE = ABSOLUTE(fragment18_DATA_END - fragment18_DATA_START);
         fragment18_RODATA_START = .;
-        build/asm/jp/data/fragments/18/fragment18_header.o(.rodata);
+        build/asm/jp/data/fragments/battle_setup_ui_support/fragment18_header.o(.rodata);
         fragment18_RODATA_END = .;
         fragment18_RODATA_SIZE = ABSOLUTE(fragment18_RODATA_END - fragment18_RODATA_START);
     }
@@ -1056,7 +1056,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment18_BSS_START = .;
-        build/asm/jp/data/fragments/18/fragment18_header.o(.bss);
+        build/asm/jp/data/fragments/battle_setup_ui_support/fragment18_header.o(.bss);
         fragment18_BSS_END = .;
         fragment18_BSS_SIZE = ABSOLUTE(fragment18_BSS_END - fragment18_BSS_START);
     }
@@ -1072,18 +1072,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment19_TEXT_START = .;
-        build/asm/jp/data/fragments/19/fragment19_header.o(.text);
+        build/asm/jp/data/fragments/cup_select/fragment19_header.o(.text);
         fragment19_TEXT_END = .;
         fragment19_TEXT_SIZE = ABSOLUTE(fragment19_TEXT_END - fragment19_TEXT_START);
         fragment19_DATA_START = .;
-        fragments_19_fragment19_header = .;
-        build/asm/jp/data/fragments/19/fragment19_header.o(.data);
-        fragments_19_fragment19_code = .;
-        build/assets/jp/fragments/19/fragment19_code.o(.data);
+        fragments_cup_select_fragment19_header = .;
+        build/asm/jp/data/fragments/cup_select/fragment19_header.o(.data);
+        fragments_cup_select_fragment19_code = .;
+        build/assets/jp/fragments/cup_select/fragment19_code.o(.data);
         fragment19_DATA_END = .;
         fragment19_DATA_SIZE = ABSOLUTE(fragment19_DATA_END - fragment19_DATA_START);
         fragment19_RODATA_START = .;
-        build/asm/jp/data/fragments/19/fragment19_header.o(.rodata);
+        build/asm/jp/data/fragments/cup_select/fragment19_header.o(.rodata);
         fragment19_RODATA_END = .;
         fragment19_RODATA_SIZE = ABSOLUTE(fragment19_RODATA_END - fragment19_RODATA_START);
     }
@@ -1092,7 +1092,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment19_BSS_START = .;
-        build/asm/jp/data/fragments/19/fragment19_header.o(.bss);
+        build/asm/jp/data/fragments/cup_select/fragment19_header.o(.bss);
         fragment19_BSS_END = .;
         fragment19_BSS_SIZE = ABSOLUTE(fragment19_BSS_END - fragment19_BSS_START);
     }
@@ -1108,20 +1108,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment20_TEXT_START = .;
-        build/asm/jp/data/fragments/20/fragment20_header.o(.text);
-        build/asm/jp/fragments/20/fragment20_code.o(.text);
+        build/asm/jp/data/fragments/battle_prep/fragment20_header.o(.text);
+        build/asm/jp/fragments/battle_prep/fragment20_code.o(.text);
         fragment20_TEXT_END = .;
         fragment20_TEXT_SIZE = ABSOLUTE(fragment20_TEXT_END - fragment20_TEXT_START);
         fragment20_DATA_START = .;
-        fragments_20_fragment20_header = .;
-        build/asm/jp/data/fragments/20/fragment20_header.o(.data);
-        fragments_20_fragment20_code = .;
-        build/asm/jp/fragments/20/fragment20_code.o(.data);
+        fragments_battle_prep_fragment20_header = .;
+        build/asm/jp/data/fragments/battle_prep/fragment20_header.o(.data);
+        fragments_battle_prep_fragment20_code = .;
+        build/asm/jp/fragments/battle_prep/fragment20_code.o(.data);
         fragment20_DATA_END = .;
         fragment20_DATA_SIZE = ABSOLUTE(fragment20_DATA_END - fragment20_DATA_START);
         fragment20_RODATA_START = .;
-        build/asm/jp/data/fragments/20/fragment20_header.o(.rodata);
-        build/asm/jp/fragments/20/fragment20_code.o(.rodata);
+        build/asm/jp/data/fragments/battle_prep/fragment20_header.o(.rodata);
+        build/asm/jp/fragments/battle_prep/fragment20_code.o(.rodata);
         fragment20_RODATA_END = .;
         fragment20_RODATA_SIZE = ABSOLUTE(fragment20_RODATA_END - fragment20_RODATA_START);
     }
@@ -1130,8 +1130,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment20_BSS_START = .;
-        build/asm/jp/data/fragments/20/fragment20_header.o(.bss);
-        build/asm/jp/fragments/20/fragment20_code.o(.bss);
+        build/asm/jp/data/fragments/battle_prep/fragment20_header.o(.bss);
+        build/asm/jp/fragments/battle_prep/fragment20_code.o(.bss);
         fragment20_BSS_END = .;
         fragment20_BSS_SIZE = ABSOLUTE(fragment20_BSS_END - fragment20_BSS_START);
     }
@@ -1147,18 +1147,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment21_TEXT_START = .;
-        build/asm/jp/data/fragments/21/fragment21_header.o(.text);
+        build/asm/jp/data/fragments/gym_leader_castle/fragment21_header.o(.text);
         fragment21_TEXT_END = .;
         fragment21_TEXT_SIZE = ABSOLUTE(fragment21_TEXT_END - fragment21_TEXT_START);
         fragment21_DATA_START = .;
-        fragments_21_fragment21_header = .;
-        build/asm/jp/data/fragments/21/fragment21_header.o(.data);
-        fragments_21_fragment21_code = .;
-        build/assets/jp/fragments/21/fragment21_code.o(.data);
+        fragments_gym_leader_castle_fragment21_header = .;
+        build/asm/jp/data/fragments/gym_leader_castle/fragment21_header.o(.data);
+        fragments_gym_leader_castle_fragment21_code = .;
+        build/assets/jp/fragments/gym_leader_castle/fragment21_code.o(.data);
         fragment21_DATA_END = .;
         fragment21_DATA_SIZE = ABSOLUTE(fragment21_DATA_END - fragment21_DATA_START);
         fragment21_RODATA_START = .;
-        build/asm/jp/data/fragments/21/fragment21_header.o(.rodata);
+        build/asm/jp/data/fragments/gym_leader_castle/fragment21_header.o(.rodata);
         fragment21_RODATA_END = .;
         fragment21_RODATA_SIZE = ABSOLUTE(fragment21_RODATA_END - fragment21_RODATA_START);
     }
@@ -1167,7 +1167,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment21_BSS_START = .;
-        build/asm/jp/data/fragments/21/fragment21_header.o(.bss);
+        build/asm/jp/data/fragments/gym_leader_castle/fragment21_header.o(.bss);
         fragment21_BSS_END = .;
         fragment21_BSS_SIZE = ABSOLUTE(fragment21_BSS_END - fragment21_BSS_START);
     }
@@ -1258,20 +1258,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment24_TEXT_START = .;
-        build/asm/jp/data/fragments/24/fragment24_header.o(.text);
-        build/asm/jp/fragments/24/fragment24_code.o(.text);
+        build/asm/jp/data/fragments/event_battle/fragment24_header.o(.text);
+        build/asm/jp/fragments/event_battle/fragment24_code.o(.text);
         fragment24_TEXT_END = .;
         fragment24_TEXT_SIZE = ABSOLUTE(fragment24_TEXT_END - fragment24_TEXT_START);
         fragment24_DATA_START = .;
-        fragments_24_fragment24_header = .;
-        build/asm/jp/data/fragments/24/fragment24_header.o(.data);
-        fragments_24_fragment24_code = .;
-        build/asm/jp/fragments/24/fragment24_code.o(.data);
+        fragments_event_battle_fragment24_header = .;
+        build/asm/jp/data/fragments/event_battle/fragment24_header.o(.data);
+        fragments_event_battle_fragment24_code = .;
+        build/asm/jp/fragments/event_battle/fragment24_code.o(.data);
         fragment24_DATA_END = .;
         fragment24_DATA_SIZE = ABSOLUTE(fragment24_DATA_END - fragment24_DATA_START);
         fragment24_RODATA_START = .;
-        build/asm/jp/data/fragments/24/fragment24_header.o(.rodata);
-        build/asm/jp/fragments/24/fragment24_code.o(.rodata);
+        build/asm/jp/data/fragments/event_battle/fragment24_header.o(.rodata);
+        build/asm/jp/fragments/event_battle/fragment24_code.o(.rodata);
         fragment24_RODATA_END = .;
         fragment24_RODATA_SIZE = ABSOLUTE(fragment24_RODATA_END - fragment24_RODATA_START);
     }
@@ -1280,8 +1280,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment24_BSS_START = .;
-        build/asm/jp/data/fragments/24/fragment24_header.o(.bss);
-        build/asm/jp/fragments/24/fragment24_code.o(.bss);
+        build/asm/jp/data/fragments/event_battle/fragment24_header.o(.bss);
+        build/asm/jp/fragments/event_battle/fragment24_code.o(.bss);
         fragment24_BSS_END = .;
         fragment24_BSS_SIZE = ABSOLUTE(fragment24_BSS_END - fragment24_BSS_START);
     }
@@ -1297,20 +1297,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment25_TEXT_START = .;
-        build/asm/jp/data/fragments/25/fragment25_header.o(.text);
-        build/asm/jp/fragments/25/fragment25_code.o(.text);
+        build/asm/jp/data/fragments/stadium_select/fragment25_header.o(.text);
+        build/asm/jp/fragments/stadium_select/fragment25_code.o(.text);
         fragment25_TEXT_END = .;
         fragment25_TEXT_SIZE = ABSOLUTE(fragment25_TEXT_END - fragment25_TEXT_START);
         fragment25_DATA_START = .;
-        fragments_25_fragment25_header = .;
-        build/asm/jp/data/fragments/25/fragment25_header.o(.data);
-        fragments_25_fragment25_code = .;
-        build/asm/jp/fragments/25/fragment25_code.o(.data);
+        fragments_stadium_select_fragment25_header = .;
+        build/asm/jp/data/fragments/stadium_select/fragment25_header.o(.data);
+        fragments_stadium_select_fragment25_code = .;
+        build/asm/jp/fragments/stadium_select/fragment25_code.o(.data);
         fragment25_DATA_END = .;
         fragment25_DATA_SIZE = ABSOLUTE(fragment25_DATA_END - fragment25_DATA_START);
         fragment25_RODATA_START = .;
-        build/asm/jp/data/fragments/25/fragment25_header.o(.rodata);
-        build/asm/jp/fragments/25/fragment25_code.o(.rodata);
+        build/asm/jp/data/fragments/stadium_select/fragment25_header.o(.rodata);
+        build/asm/jp/fragments/stadium_select/fragment25_code.o(.rodata);
         fragment25_RODATA_END = .;
         fragment25_RODATA_SIZE = ABSOLUTE(fragment25_RODATA_END - fragment25_RODATA_START);
     }
@@ -1319,8 +1319,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment25_BSS_START = .;
-        build/asm/jp/data/fragments/25/fragment25_header.o(.bss);
-        build/asm/jp/fragments/25/fragment25_code.o(.bss);
+        build/asm/jp/data/fragments/stadium_select/fragment25_header.o(.bss);
+        build/asm/jp/fragments/stadium_select/fragment25_code.o(.bss);
         fragment25_BSS_END = .;
         fragment25_BSS_SIZE = ABSOLUTE(fragment25_BSS_END - fragment25_BSS_START);
     }
@@ -1336,18 +1336,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment26_TEXT_START = .;
-        build/asm/jp/data/fragments/26/fragment26_header.o(.text);
+        build/asm/jp/data/fragments/model_callback_library/fragment26_header.o(.text);
         fragment26_TEXT_END = .;
         fragment26_TEXT_SIZE = ABSOLUTE(fragment26_TEXT_END - fragment26_TEXT_START);
         fragment26_DATA_START = .;
-        fragments_26_fragment26_header = .;
-        build/asm/jp/data/fragments/26/fragment26_header.o(.data);
-        fragments_26_fragment26_code = .;
-        build/assets/jp/fragments/26/fragment26_code.o(.data);
+        fragments_model_callback_library_fragment26_header = .;
+        build/asm/jp/data/fragments/model_callback_library/fragment26_header.o(.data);
+        fragments_model_callback_library_fragment26_code = .;
+        build/assets/jp/fragments/model_callback_library/fragment26_code.o(.data);
         fragment26_DATA_END = .;
         fragment26_DATA_SIZE = ABSOLUTE(fragment26_DATA_END - fragment26_DATA_START);
         fragment26_RODATA_START = .;
-        build/asm/jp/data/fragments/26/fragment26_header.o(.rodata);
+        build/asm/jp/data/fragments/model_callback_library/fragment26_header.o(.rodata);
         fragment26_RODATA_END = .;
         fragment26_RODATA_SIZE = ABSOLUTE(fragment26_RODATA_END - fragment26_RODATA_START);
     }
@@ -1356,7 +1356,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment26_BSS_START = .;
-        build/asm/jp/data/fragments/26/fragment26_header.o(.bss);
+        build/asm/jp/data/fragments/model_callback_library/fragment26_header.o(.bss);
         fragment26_BSS_END = .;
         fragment26_BSS_SIZE = ABSOLUTE(fragment26_BSS_END - fragment26_BSS_START);
     }
@@ -1372,20 +1372,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment27_TEXT_START = .;
-        build/asm/jp/data/fragments/27/fragment27_header.o(.text);
-        build/asm/jp/fragments/27/fragment27_code.o(.text);
+        build/asm/jp/data/fragments/battle_engine_support/fragment27_header.o(.text);
+        build/asm/jp/fragments/battle_engine_support/fragment27_code.o(.text);
         fragment27_TEXT_END = .;
         fragment27_TEXT_SIZE = ABSOLUTE(fragment27_TEXT_END - fragment27_TEXT_START);
         fragment27_DATA_START = .;
-        fragments_27_fragment27_header = .;
-        build/asm/jp/data/fragments/27/fragment27_header.o(.data);
-        fragments_27_fragment27_code = .;
-        build/asm/jp/fragments/27/fragment27_code.o(.data);
+        fragments_battle_engine_support_fragment27_header = .;
+        build/asm/jp/data/fragments/battle_engine_support/fragment27_header.o(.data);
+        fragments_battle_engine_support_fragment27_code = .;
+        build/asm/jp/fragments/battle_engine_support/fragment27_code.o(.data);
         fragment27_DATA_END = .;
         fragment27_DATA_SIZE = ABSOLUTE(fragment27_DATA_END - fragment27_DATA_START);
         fragment27_RODATA_START = .;
-        build/asm/jp/data/fragments/27/fragment27_header.o(.rodata);
-        build/asm/jp/fragments/27/fragment27_code.o(.rodata);
+        build/asm/jp/data/fragments/battle_engine_support/fragment27_header.o(.rodata);
+        build/asm/jp/fragments/battle_engine_support/fragment27_code.o(.rodata);
         fragment27_RODATA_END = .;
         fragment27_RODATA_SIZE = ABSOLUTE(fragment27_RODATA_END - fragment27_RODATA_START);
     }
@@ -1394,8 +1394,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment27_BSS_START = .;
-        build/asm/jp/data/fragments/27/fragment27_header.o(.bss);
-        build/asm/jp/fragments/27/fragment27_code.o(.bss);
+        build/asm/jp/data/fragments/battle_engine_support/fragment27_header.o(.bss);
+        build/asm/jp/fragments/battle_engine_support/fragment27_code.o(.bss);
         fragment27_BSS_END = .;
         fragment27_BSS_SIZE = ABSOLUTE(fragment27_BSS_END - fragment27_BSS_START);
     }
@@ -1447,20 +1447,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment29_TEXT_START = .;
-        build/asm/jp/data/fragments/29/fragment29_header.o(.text);
-        build/asm/jp/fragments/29/fragment29_code.o(.text);
+        build/asm/jp/data/fragments/pokemon_lab_support/fragment29_header.o(.text);
+        build/asm/jp/fragments/pokemon_lab_support/fragment29_code.o(.text);
         fragment29_TEXT_END = .;
         fragment29_TEXT_SIZE = ABSOLUTE(fragment29_TEXT_END - fragment29_TEXT_START);
         fragment29_DATA_START = .;
-        fragments_29_fragment29_header = .;
-        build/asm/jp/data/fragments/29/fragment29_header.o(.data);
-        fragments_29_fragment29_code = .;
-        build/asm/jp/fragments/29/fragment29_code.o(.data);
+        fragments_pokemon_lab_support_fragment29_header = .;
+        build/asm/jp/data/fragments/pokemon_lab_support/fragment29_header.o(.data);
+        fragments_pokemon_lab_support_fragment29_code = .;
+        build/asm/jp/fragments/pokemon_lab_support/fragment29_code.o(.data);
         fragment29_DATA_END = .;
         fragment29_DATA_SIZE = ABSOLUTE(fragment29_DATA_END - fragment29_DATA_START);
         fragment29_RODATA_START = .;
-        build/asm/jp/data/fragments/29/fragment29_header.o(.rodata);
-        build/asm/jp/fragments/29/fragment29_code.o(.rodata);
+        build/asm/jp/data/fragments/pokemon_lab_support/fragment29_header.o(.rodata);
+        build/asm/jp/fragments/pokemon_lab_support/fragment29_code.o(.rodata);
         fragment29_RODATA_END = .;
         fragment29_RODATA_SIZE = ABSOLUTE(fragment29_RODATA_END - fragment29_RODATA_START);
     }
@@ -1469,8 +1469,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment29_BSS_START = .;
-        build/asm/jp/data/fragments/29/fragment29_header.o(.bss);
-        build/asm/jp/fragments/29/fragment29_code.o(.bss);
+        build/asm/jp/data/fragments/pokemon_lab_support/fragment29_header.o(.bss);
+        build/asm/jp/fragments/pokemon_lab_support/fragment29_code.o(.bss);
         fragment29_BSS_END = .;
         fragment29_BSS_SIZE = ABSOLUTE(fragment29_BSS_END - fragment29_BSS_START);
     }
@@ -1486,20 +1486,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment30_TEXT_START = .;
-        build/asm/jp/data/fragments/30/fragment30_header.o(.text);
-        build/asm/jp/fragments/30/fragment30_code.o(.text);
+        build/asm/jp/data/fragments/pokemon_lab/fragment30_header.o(.text);
+        build/asm/jp/fragments/pokemon_lab/fragment30_code.o(.text);
         fragment30_TEXT_END = .;
         fragment30_TEXT_SIZE = ABSOLUTE(fragment30_TEXT_END - fragment30_TEXT_START);
         fragment30_DATA_START = .;
-        fragments_30_fragment30_header = .;
-        build/asm/jp/data/fragments/30/fragment30_header.o(.data);
-        fragments_30_fragment30_code = .;
-        build/asm/jp/fragments/30/fragment30_code.o(.data);
+        fragments_pokemon_lab_fragment30_header = .;
+        build/asm/jp/data/fragments/pokemon_lab/fragment30_header.o(.data);
+        fragments_pokemon_lab_fragment30_code = .;
+        build/asm/jp/fragments/pokemon_lab/fragment30_code.o(.data);
         fragment30_DATA_END = .;
         fragment30_DATA_SIZE = ABSOLUTE(fragment30_DATA_END - fragment30_DATA_START);
         fragment30_RODATA_START = .;
-        build/asm/jp/data/fragments/30/fragment30_header.o(.rodata);
-        build/asm/jp/fragments/30/fragment30_code.o(.rodata);
+        build/asm/jp/data/fragments/pokemon_lab/fragment30_header.o(.rodata);
+        build/asm/jp/fragments/pokemon_lab/fragment30_code.o(.rodata);
         fragment30_RODATA_END = .;
         fragment30_RODATA_SIZE = ABSOLUTE(fragment30_RODATA_END - fragment30_RODATA_START);
     }
@@ -1508,8 +1508,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment30_BSS_START = .;
-        build/asm/jp/data/fragments/30/fragment30_header.o(.bss);
-        build/asm/jp/fragments/30/fragment30_code.o(.bss);
+        build/asm/jp/data/fragments/pokemon_lab/fragment30_header.o(.bss);
+        build/asm/jp/fragments/pokemon_lab/fragment30_code.o(.bss);
         fragment30_BSS_END = .;
         fragment30_BSS_SIZE = ABSOLUTE(fragment30_BSS_END - fragment30_BSS_START);
     }
@@ -1525,18 +1525,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment31_TEXT_START = .;
-        build/asm/jp/data/fragments/31/fragment31_header.o(.text);
+        build/asm/jp/data/fragments/lab_pc/fragment31_header.o(.text);
         fragment31_TEXT_END = .;
         fragment31_TEXT_SIZE = ABSOLUTE(fragment31_TEXT_END - fragment31_TEXT_START);
         fragment31_DATA_START = .;
-        fragments_31_fragment31_header = .;
-        build/asm/jp/data/fragments/31/fragment31_header.o(.data);
-        fragments_31_fragment31_code = .;
-        build/assets/jp/fragments/31/fragment31_code.o(.data);
+        fragments_lab_pc_fragment31_header = .;
+        build/asm/jp/data/fragments/lab_pc/fragment31_header.o(.data);
+        fragments_lab_pc_fragment31_code = .;
+        build/assets/jp/fragments/lab_pc/fragment31_code.o(.data);
         fragment31_DATA_END = .;
         fragment31_DATA_SIZE = ABSOLUTE(fragment31_DATA_END - fragment31_DATA_START);
         fragment31_RODATA_START = .;
-        build/asm/jp/data/fragments/31/fragment31_header.o(.rodata);
+        build/asm/jp/data/fragments/lab_pc/fragment31_header.o(.rodata);
         fragment31_RODATA_END = .;
         fragment31_RODATA_SIZE = ABSOLUTE(fragment31_RODATA_END - fragment31_RODATA_START);
     }
@@ -1545,7 +1545,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment31_BSS_START = .;
-        build/asm/jp/data/fragments/31/fragment31_header.o(.bss);
+        build/asm/jp/data/fragments/lab_pc/fragment31_header.o(.bss);
         fragment31_BSS_END = .;
         fragment31_BSS_SIZE = ABSOLUTE(fragment31_BSS_END - fragment31_BSS_START);
     }
@@ -1561,18 +1561,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment32_TEXT_START = .;
-        build/asm/jp/data/fragments/32/fragment32_header.o(.text);
+        build/asm/jp/data/fragments/pokedex/fragment32_header.o(.text);
         fragment32_TEXT_END = .;
         fragment32_TEXT_SIZE = ABSOLUTE(fragment32_TEXT_END - fragment32_TEXT_START);
         fragment32_DATA_START = .;
-        fragments_32_fragment32_header = .;
-        build/asm/jp/data/fragments/32/fragment32_header.o(.data);
-        fragments_32_fragment32_code = .;
-        build/assets/jp/fragments/32/fragment32_code.o(.data);
+        fragments_pokedex_fragment32_header = .;
+        build/asm/jp/data/fragments/pokedex/fragment32_header.o(.data);
+        fragments_pokedex_fragment32_code = .;
+        build/assets/jp/fragments/pokedex/fragment32_code.o(.data);
         fragment32_DATA_END = .;
         fragment32_DATA_SIZE = ABSOLUTE(fragment32_DATA_END - fragment32_DATA_START);
         fragment32_RODATA_START = .;
-        build/asm/jp/data/fragments/32/fragment32_header.o(.rodata);
+        build/asm/jp/data/fragments/pokedex/fragment32_header.o(.rodata);
         fragment32_RODATA_END = .;
         fragment32_RODATA_SIZE = ABSOLUTE(fragment32_RODATA_END - fragment32_RODATA_START);
     }
@@ -1581,7 +1581,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment32_BSS_START = .;
-        build/asm/jp/data/fragments/32/fragment32_header.o(.bss);
+        build/asm/jp/data/fragments/pokedex/fragment32_header.o(.bss);
         fragment32_BSS_END = .;
         fragment32_BSS_SIZE = ABSOLUTE(fragment32_BSS_END - fragment32_BSS_START);
     }
@@ -1636,18 +1636,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment34_TEXT_START = .;
-        build/asm/jp/data/fragments/34/fragment34_header.o(.text);
+        build/asm/jp/data/fragments/trade_machine/fragment34_header.o(.text);
         fragment34_TEXT_END = .;
         fragment34_TEXT_SIZE = ABSOLUTE(fragment34_TEXT_END - fragment34_TEXT_START);
         fragment34_DATA_START = .;
-        fragments_34_fragment34_header = .;
-        build/asm/jp/data/fragments/34/fragment34_header.o(.data);
-        fragments_34_fragment34_code = .;
-        build/assets/jp/fragments/34/fragment34_code.o(.data);
+        fragments_trade_machine_fragment34_header = .;
+        build/asm/jp/data/fragments/trade_machine/fragment34_header.o(.data);
+        fragments_trade_machine_fragment34_code = .;
+        build/assets/jp/fragments/trade_machine/fragment34_code.o(.data);
         fragment34_DATA_END = .;
         fragment34_DATA_SIZE = ABSOLUTE(fragment34_DATA_END - fragment34_DATA_START);
         fragment34_RODATA_START = .;
-        build/asm/jp/data/fragments/34/fragment34_header.o(.rodata);
+        build/asm/jp/data/fragments/trade_machine/fragment34_header.o(.rodata);
         fragment34_RODATA_END = .;
         fragment34_RODATA_SIZE = ABSOLUTE(fragment34_RODATA_END - fragment34_RODATA_START);
     }
@@ -1656,7 +1656,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment34_BSS_START = .;
-        build/asm/jp/data/fragments/34/fragment34_header.o(.bss);
+        build/asm/jp/data/fragments/trade_machine/fragment34_header.o(.bss);
         fragment34_BSS_END = .;
         fragment34_BSS_SIZE = ABSOLUTE(fragment34_BSS_END - fragment34_BSS_START);
     }
@@ -1672,18 +1672,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment35_TEXT_START = .;
-        build/asm/jp/data/fragments/35/fragment35_header.o(.text);
+        build/asm/jp/data/fragments/pokedex_support/fragment35_header.o(.text);
         fragment35_TEXT_END = .;
         fragment35_TEXT_SIZE = ABSOLUTE(fragment35_TEXT_END - fragment35_TEXT_START);
         fragment35_DATA_START = .;
-        fragments_35_fragment35_header = .;
-        build/asm/jp/data/fragments/35/fragment35_header.o(.data);
-        fragments_35_fragment35_code = .;
-        build/assets/jp/fragments/35/fragment35_code.o(.data);
+        fragments_pokedex_support_fragment35_header = .;
+        build/asm/jp/data/fragments/pokedex_support/fragment35_header.o(.data);
+        fragments_pokedex_support_fragment35_code = .;
+        build/assets/jp/fragments/pokedex_support/fragment35_code.o(.data);
         fragment35_DATA_END = .;
         fragment35_DATA_SIZE = ABSOLUTE(fragment35_DATA_END - fragment35_DATA_START);
         fragment35_RODATA_START = .;
-        build/asm/jp/data/fragments/35/fragment35_header.o(.rodata);
+        build/asm/jp/data/fragments/pokedex_support/fragment35_header.o(.rodata);
         fragment35_RODATA_END = .;
         fragment35_RODATA_SIZE = ABSOLUTE(fragment35_RODATA_END - fragment35_RODATA_START);
     }
@@ -1692,7 +1692,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment35_BSS_START = .;
-        build/asm/jp/data/fragments/35/fragment35_header.o(.bss);
+        build/asm/jp/data/fragments/pokedex_support/fragment35_header.o(.bss);
         fragment35_BSS_END = .;
         fragment35_BSS_SIZE = ABSOLUTE(fragment35_BSS_END - fragment35_BSS_START);
     }
@@ -1708,20 +1708,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment36_TEXT_START = .;
-        build/asm/jp/data/fragments/36/fragment36_header.o(.text);
-        build/asm/jp/fragments/36/fragment36_code.o(.text);
+        build/asm/jp/data/fragments/lab_pc_support/fragment36_header.o(.text);
+        build/asm/jp/fragments/lab_pc_support/fragment36_code.o(.text);
         fragment36_TEXT_END = .;
         fragment36_TEXT_SIZE = ABSOLUTE(fragment36_TEXT_END - fragment36_TEXT_START);
         fragment36_DATA_START = .;
-        fragments_36_fragment36_header = .;
-        build/asm/jp/data/fragments/36/fragment36_header.o(.data);
-        fragments_36_fragment36_code = .;
-        build/asm/jp/fragments/36/fragment36_code.o(.data);
+        fragments_lab_pc_support_fragment36_header = .;
+        build/asm/jp/data/fragments/lab_pc_support/fragment36_header.o(.data);
+        fragments_lab_pc_support_fragment36_code = .;
+        build/asm/jp/fragments/lab_pc_support/fragment36_code.o(.data);
         fragment36_DATA_END = .;
         fragment36_DATA_SIZE = ABSOLUTE(fragment36_DATA_END - fragment36_DATA_START);
         fragment36_RODATA_START = .;
-        build/asm/jp/data/fragments/36/fragment36_header.o(.rodata);
-        build/asm/jp/fragments/36/fragment36_code.o(.rodata);
+        build/asm/jp/data/fragments/lab_pc_support/fragment36_header.o(.rodata);
+        build/asm/jp/fragments/lab_pc_support/fragment36_code.o(.rodata);
         fragment36_RODATA_END = .;
         fragment36_RODATA_SIZE = ABSOLUTE(fragment36_RODATA_END - fragment36_RODATA_START);
     }
@@ -1730,8 +1730,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment36_BSS_START = .;
-        build/asm/jp/data/fragments/36/fragment36_header.o(.bss);
-        build/asm/jp/fragments/36/fragment36_code.o(.bss);
+        build/asm/jp/data/fragments/lab_pc_support/fragment36_header.o(.bss);
+        build/asm/jp/fragments/lab_pc_support/fragment36_code.o(.bss);
         fragment36_BSS_END = .;
         fragment36_BSS_SIZE = ABSOLUTE(fragment36_BSS_END - fragment36_BSS_START);
     }
@@ -1747,20 +1747,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment37_TEXT_START = .;
-        build/asm/jp/data/fragments/37/fragment37_header.o(.text);
-        build/asm/jp/fragments/37/fragment37_code.o(.text);
+        build/asm/jp/data/fragments/lab_ui_support/fragment37_header.o(.text);
+        build/asm/jp/fragments/lab_ui_support/fragment37_code.o(.text);
         fragment37_TEXT_END = .;
         fragment37_TEXT_SIZE = ABSOLUTE(fragment37_TEXT_END - fragment37_TEXT_START);
         fragment37_DATA_START = .;
-        fragments_37_fragment37_header = .;
-        build/asm/jp/data/fragments/37/fragment37_header.o(.data);
-        fragments_37_fragment37_code = .;
-        build/asm/jp/fragments/37/fragment37_code.o(.data);
+        fragments_lab_ui_support_fragment37_header = .;
+        build/asm/jp/data/fragments/lab_ui_support/fragment37_header.o(.data);
+        fragments_lab_ui_support_fragment37_code = .;
+        build/asm/jp/fragments/lab_ui_support/fragment37_code.o(.data);
         fragment37_DATA_END = .;
         fragment37_DATA_SIZE = ABSOLUTE(fragment37_DATA_END - fragment37_DATA_START);
         fragment37_RODATA_START = .;
-        build/asm/jp/data/fragments/37/fragment37_header.o(.rodata);
-        build/asm/jp/fragments/37/fragment37_code.o(.rodata);
+        build/asm/jp/data/fragments/lab_ui_support/fragment37_header.o(.rodata);
+        build/asm/jp/fragments/lab_ui_support/fragment37_code.o(.rodata);
         fragment37_RODATA_END = .;
         fragment37_RODATA_SIZE = ABSOLUTE(fragment37_RODATA_END - fragment37_RODATA_START);
     }
@@ -1769,8 +1769,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment37_BSS_START = .;
-        build/asm/jp/data/fragments/37/fragment37_header.o(.bss);
-        build/asm/jp/fragments/37/fragment37_code.o(.bss);
+        build/asm/jp/data/fragments/lab_ui_support/fragment37_header.o(.bss);
+        build/asm/jp/fragments/lab_ui_support/fragment37_code.o(.bss);
         fragment37_BSS_END = .;
         fragment37_BSS_SIZE = ABSOLUTE(fragment37_BSS_END - fragment37_BSS_START);
     }
@@ -1786,20 +1786,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment38_TEXT_START = .;
-        build/asm/jp/data/fragments/38/fragment38_header.o(.text);
-        build/asm/jp/fragments/38/fragment38_code.o(.text);
+        build/asm/jp/data/fragments/lab_widget_tree/fragment38_header.o(.text);
+        build/asm/jp/fragments/lab_widget_tree/fragment38_code.o(.text);
         fragment38_TEXT_END = .;
         fragment38_TEXT_SIZE = ABSOLUTE(fragment38_TEXT_END - fragment38_TEXT_START);
         fragment38_DATA_START = .;
-        fragments_38_fragment38_header = .;
-        build/asm/jp/data/fragments/38/fragment38_header.o(.data);
-        fragments_38_fragment38_code = .;
-        build/asm/jp/fragments/38/fragment38_code.o(.data);
+        fragments_lab_widget_tree_fragment38_header = .;
+        build/asm/jp/data/fragments/lab_widget_tree/fragment38_header.o(.data);
+        fragments_lab_widget_tree_fragment38_code = .;
+        build/asm/jp/fragments/lab_widget_tree/fragment38_code.o(.data);
         fragment38_DATA_END = .;
         fragment38_DATA_SIZE = ABSOLUTE(fragment38_DATA_END - fragment38_DATA_START);
         fragment38_RODATA_START = .;
-        build/asm/jp/data/fragments/38/fragment38_header.o(.rodata);
-        build/asm/jp/fragments/38/fragment38_code.o(.rodata);
+        build/asm/jp/data/fragments/lab_widget_tree/fragment38_header.o(.rodata);
+        build/asm/jp/fragments/lab_widget_tree/fragment38_code.o(.rodata);
         fragment38_RODATA_END = .;
         fragment38_RODATA_SIZE = ABSOLUTE(fragment38_RODATA_END - fragment38_RODATA_START);
     }
@@ -1808,8 +1808,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment38_BSS_START = .;
-        build/asm/jp/data/fragments/38/fragment38_header.o(.bss);
-        build/asm/jp/fragments/38/fragment38_code.o(.bss);
+        build/asm/jp/data/fragments/lab_widget_tree/fragment38_header.o(.bss);
+        build/asm/jp/fragments/lab_widget_tree/fragment38_code.o(.bss);
         fragment38_BSS_END = .;
         fragment38_BSS_SIZE = ABSOLUTE(fragment38_BSS_END - fragment38_BSS_START);
     }
@@ -1825,20 +1825,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment39_TEXT_START = .;
-        build/asm/jp/data/fragments/39/fragment39_header.o(.text);
-        build/asm/jp/fragments/39/fragment39_code.o(.text);
+        build/asm/jp/data/fragments/lab_common_support/fragment39_header.o(.text);
+        build/asm/jp/fragments/lab_common_support/fragment39_code.o(.text);
         fragment39_TEXT_END = .;
         fragment39_TEXT_SIZE = ABSOLUTE(fragment39_TEXT_END - fragment39_TEXT_START);
         fragment39_DATA_START = .;
-        fragments_39_fragment39_header = .;
-        build/asm/jp/data/fragments/39/fragment39_header.o(.data);
-        fragments_39_fragment39_code = .;
-        build/asm/jp/fragments/39/fragment39_code.o(.data);
+        fragments_lab_common_support_fragment39_header = .;
+        build/asm/jp/data/fragments/lab_common_support/fragment39_header.o(.data);
+        fragments_lab_common_support_fragment39_code = .;
+        build/asm/jp/fragments/lab_common_support/fragment39_code.o(.data);
         fragment39_DATA_END = .;
         fragment39_DATA_SIZE = ABSOLUTE(fragment39_DATA_END - fragment39_DATA_START);
         fragment39_RODATA_START = .;
-        build/asm/jp/data/fragments/39/fragment39_header.o(.rodata);
-        build/asm/jp/fragments/39/fragment39_code.o(.rodata);
+        build/asm/jp/data/fragments/lab_common_support/fragment39_header.o(.rodata);
+        build/asm/jp/fragments/lab_common_support/fragment39_code.o(.rodata);
         fragment39_RODATA_END = .;
         fragment39_RODATA_SIZE = ABSOLUTE(fragment39_RODATA_END - fragment39_RODATA_START);
     }
@@ -1847,8 +1847,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment39_BSS_START = .;
-        build/asm/jp/data/fragments/39/fragment39_header.o(.bss);
-        build/asm/jp/fragments/39/fragment39_code.o(.bss);
+        build/asm/jp/data/fragments/lab_common_support/fragment39_header.o(.bss);
+        build/asm/jp/fragments/lab_common_support/fragment39_code.o(.bss);
         fragment39_BSS_END = .;
         fragment39_BSS_SIZE = ABSOLUTE(fragment39_BSS_END - fragment39_BSS_START);
     }
@@ -1903,20 +1903,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment41_TEXT_START = .;
-        build/asm/jp/data/fragments/41/fragment41_header.o(.text);
-        build/asm/jp/fragments/41/fragment41_code.o(.text);
+        build/asm/jp/data/fragments/debug_clock_editor/fragment41_header.o(.text);
+        build/asm/jp/fragments/debug_clock_editor/fragment41_code.o(.text);
         fragment41_TEXT_END = .;
         fragment41_TEXT_SIZE = ABSOLUTE(fragment41_TEXT_END - fragment41_TEXT_START);
         fragment41_DATA_START = .;
-        fragments_41_fragment41_header = .;
-        build/asm/jp/data/fragments/41/fragment41_header.o(.data);
-        fragments_41_fragment41_code = .;
-        build/asm/jp/fragments/41/fragment41_code.o(.data);
+        fragments_debug_clock_editor_fragment41_header = .;
+        build/asm/jp/data/fragments/debug_clock_editor/fragment41_header.o(.data);
+        fragments_debug_clock_editor_fragment41_code = .;
+        build/asm/jp/fragments/debug_clock_editor/fragment41_code.o(.data);
         fragment41_DATA_END = .;
         fragment41_DATA_SIZE = ABSOLUTE(fragment41_DATA_END - fragment41_DATA_START);
         fragment41_RODATA_START = .;
-        build/asm/jp/data/fragments/41/fragment41_header.o(.rodata);
-        build/asm/jp/fragments/41/fragment41_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_clock_editor/fragment41_header.o(.rodata);
+        build/asm/jp/fragments/debug_clock_editor/fragment41_code.o(.rodata);
         fragment41_RODATA_END = .;
         fragment41_RODATA_SIZE = ABSOLUTE(fragment41_RODATA_END - fragment41_RODATA_START);
     }
@@ -1925,8 +1925,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment41_BSS_START = .;
-        build/asm/jp/data/fragments/41/fragment41_header.o(.bss);
-        build/asm/jp/fragments/41/fragment41_code.o(.bss);
+        build/asm/jp/data/fragments/debug_clock_editor/fragment41_header.o(.bss);
+        build/asm/jp/fragments/debug_clock_editor/fragment41_code.o(.bss);
         fragment41_BSS_END = .;
         fragment41_BSS_SIZE = ABSOLUTE(fragment41_BSS_END - fragment41_BSS_START);
     }
@@ -1942,20 +1942,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment42_TEXT_START = .;
-        build/asm/jp/data/fragments/42/fragment42_header.o(.text);
-        build/asm/jp/fragments/42/fragment42_code.o(.text);
+        build/asm/jp/data/fragments/debug_item_editor/fragment42_header.o(.text);
+        build/asm/jp/fragments/debug_item_editor/fragment42_code.o(.text);
         fragment42_TEXT_END = .;
         fragment42_TEXT_SIZE = ABSOLUTE(fragment42_TEXT_END - fragment42_TEXT_START);
         fragment42_DATA_START = .;
-        fragments_42_fragment42_header = .;
-        build/asm/jp/data/fragments/42/fragment42_header.o(.data);
-        fragments_42_fragment42_code = .;
-        build/asm/jp/fragments/42/fragment42_code.o(.data);
+        fragments_debug_item_editor_fragment42_header = .;
+        build/asm/jp/data/fragments/debug_item_editor/fragment42_header.o(.data);
+        fragments_debug_item_editor_fragment42_code = .;
+        build/asm/jp/fragments/debug_item_editor/fragment42_code.o(.data);
         fragment42_DATA_END = .;
         fragment42_DATA_SIZE = ABSOLUTE(fragment42_DATA_END - fragment42_DATA_START);
         fragment42_RODATA_START = .;
-        build/asm/jp/data/fragments/42/fragment42_header.o(.rodata);
-        build/asm/jp/fragments/42/fragment42_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_item_editor/fragment42_header.o(.rodata);
+        build/asm/jp/fragments/debug_item_editor/fragment42_code.o(.rodata);
         fragment42_RODATA_END = .;
         fragment42_RODATA_SIZE = ABSOLUTE(fragment42_RODATA_END - fragment42_RODATA_START);
     }
@@ -1964,8 +1964,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment42_BSS_START = .;
-        build/asm/jp/data/fragments/42/fragment42_header.o(.bss);
-        build/asm/jp/fragments/42/fragment42_code.o(.bss);
+        build/asm/jp/data/fragments/debug_item_editor/fragment42_header.o(.bss);
+        build/asm/jp/fragments/debug_item_editor/fragment42_code.o(.bss);
         fragment42_BSS_END = .;
         fragment42_BSS_SIZE = ABSOLUTE(fragment42_BSS_END - fragment42_BSS_START);
     }
@@ -1981,20 +1981,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment43_TEXT_START = .;
-        build/asm/jp/data/fragments/43/fragment43_header.o(.text);
-        build/asm/jp/fragments/43/fragment43_code.o(.text);
+        build/asm/jp/data/fragments/academy_shared_library/fragment43_header.o(.text);
+        build/asm/jp/fragments/academy_shared_library/fragment43_code.o(.text);
         fragment43_TEXT_END = .;
         fragment43_TEXT_SIZE = ABSOLUTE(fragment43_TEXT_END - fragment43_TEXT_START);
         fragment43_DATA_START = .;
-        fragments_43_fragment43_header = .;
-        build/asm/jp/data/fragments/43/fragment43_header.o(.data);
-        fragments_43_fragment43_code = .;
-        build/asm/jp/fragments/43/fragment43_code.o(.data);
+        fragments_academy_shared_library_fragment43_header = .;
+        build/asm/jp/data/fragments/academy_shared_library/fragment43_header.o(.data);
+        fragments_academy_shared_library_fragment43_code = .;
+        build/asm/jp/fragments/academy_shared_library/fragment43_code.o(.data);
         fragment43_DATA_END = .;
         fragment43_DATA_SIZE = ABSOLUTE(fragment43_DATA_END - fragment43_DATA_START);
         fragment43_RODATA_START = .;
-        build/asm/jp/data/fragments/43/fragment43_header.o(.rodata);
-        build/asm/jp/fragments/43/fragment43_code.o(.rodata);
+        build/asm/jp/data/fragments/academy_shared_library/fragment43_header.o(.rodata);
+        build/asm/jp/fragments/academy_shared_library/fragment43_code.o(.rodata);
         fragment43_RODATA_END = .;
         fragment43_RODATA_SIZE = ABSOLUTE(fragment43_RODATA_END - fragment43_RODATA_START);
     }
@@ -2003,8 +2003,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment43_BSS_START = .;
-        build/asm/jp/data/fragments/43/fragment43_header.o(.bss);
-        build/asm/jp/fragments/43/fragment43_code.o(.bss);
+        build/asm/jp/data/fragments/academy_shared_library/fragment43_header.o(.bss);
+        build/asm/jp/fragments/academy_shared_library/fragment43_code.o(.bss);
         fragment43_BSS_END = .;
         fragment43_BSS_SIZE = ABSOLUTE(fragment43_BSS_END - fragment43_BSS_START);
     }
@@ -2020,18 +2020,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment44_TEXT_START = .;
-        build/asm/jp/data/fragments/44/fragment44_header.o(.text);
+        build/asm/jp/data/fragments/earls_pokemon_academy/fragment44_header.o(.text);
         fragment44_TEXT_END = .;
         fragment44_TEXT_SIZE = ABSOLUTE(fragment44_TEXT_END - fragment44_TEXT_START);
         fragment44_DATA_START = .;
-        fragments_44_fragment44_header = .;
-        build/asm/jp/data/fragments/44/fragment44_header.o(.data);
-        fragments_44_fragment44_code = .;
-        build/assets/jp/fragments/44/fragment44_code.o(.data);
+        fragments_earls_pokemon_academy_fragment44_header = .;
+        build/asm/jp/data/fragments/earls_pokemon_academy/fragment44_header.o(.data);
+        fragments_earls_pokemon_academy_fragment44_code = .;
+        build/assets/jp/fragments/earls_pokemon_academy/fragment44_code.o(.data);
         fragment44_DATA_END = .;
         fragment44_DATA_SIZE = ABSOLUTE(fragment44_DATA_END - fragment44_DATA_START);
         fragment44_RODATA_START = .;
-        build/asm/jp/data/fragments/44/fragment44_header.o(.rodata);
+        build/asm/jp/data/fragments/earls_pokemon_academy/fragment44_header.o(.rodata);
         fragment44_RODATA_END = .;
         fragment44_RODATA_SIZE = ABSOLUTE(fragment44_RODATA_END - fragment44_RODATA_START);
     }
@@ -2040,7 +2040,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment44_BSS_START = .;
-        build/asm/jp/data/fragments/44/fragment44_header.o(.bss);
+        build/asm/jp/data/fragments/earls_pokemon_academy/fragment44_header.o(.bss);
         fragment44_BSS_END = .;
         fragment44_BSS_SIZE = ABSOLUTE(fragment44_BSS_END - fragment44_BSS_START);
     }
@@ -2056,18 +2056,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment45_TEXT_START = .;
-        build/asm/jp/data/fragments/45/fragment45_header.o(.text);
+        build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.text);
         fragment45_TEXT_END = .;
         fragment45_TEXT_SIZE = ABSOLUTE(fragment45_TEXT_END - fragment45_TEXT_START);
         fragment45_DATA_START = .;
-        fragments_45_fragment45_header = .;
-        build/asm/jp/data/fragments/45/fragment45_header.o(.data);
-        fragments_45_fragment45_code = .;
-        build/assets/jp/fragments/45/fragment45_code.o(.data);
+        fragments_pokemon_quiz_fragment45_header = .;
+        build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.data);
+        fragments_pokemon_quiz_fragment45_code = .;
+        build/assets/jp/fragments/pokemon_quiz/fragment45_code.o(.data);
         fragment45_DATA_END = .;
         fragment45_DATA_SIZE = ABSOLUTE(fragment45_DATA_END - fragment45_DATA_START);
         fragment45_RODATA_START = .;
-        build/asm/jp/data/fragments/45/fragment45_header.o(.rodata);
+        build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.rodata);
         fragment45_RODATA_END = .;
         fragment45_RODATA_SIZE = ABSOLUTE(fragment45_RODATA_END - fragment45_RODATA_START);
     }
@@ -2076,7 +2076,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment45_BSS_START = .;
-        build/asm/jp/data/fragments/45/fragment45_header.o(.bss);
+        build/asm/jp/data/fragments/pokemon_quiz/fragment45_header.o(.bss);
         fragment45_BSS_END = .;
         fragment45_BSS_SIZE = ABSOLUTE(fragment45_BSS_END - fragment45_BSS_START);
     }
@@ -2128,20 +2128,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment47_TEXT_START = .;
-        build/asm/jp/data/fragments/47/fragment47_header.o(.text);
-        build/asm/jp/fragments/47/fragment47_code.o(.text);
+        build/asm/jp/data/fragments/hitmontop_game/fragment47_header.o(.text);
+        build/asm/jp/fragments/hitmontop_game/fragment47_code.o(.text);
         fragment47_TEXT_END = .;
         fragment47_TEXT_SIZE = ABSOLUTE(fragment47_TEXT_END - fragment47_TEXT_START);
         fragment47_DATA_START = .;
-        fragments_47_fragment47_header = .;
-        build/asm/jp/data/fragments/47/fragment47_header.o(.data);
-        fragments_47_fragment47_code = .;
-        build/asm/jp/fragments/47/fragment47_code.o(.data);
+        fragments_hitmontop_game_fragment47_header = .;
+        build/asm/jp/data/fragments/hitmontop_game/fragment47_header.o(.data);
+        fragments_hitmontop_game_fragment47_code = .;
+        build/asm/jp/fragments/hitmontop_game/fragment47_code.o(.data);
         fragment47_DATA_END = .;
         fragment47_DATA_SIZE = ABSOLUTE(fragment47_DATA_END - fragment47_DATA_START);
         fragment47_RODATA_START = .;
-        build/asm/jp/data/fragments/47/fragment47_header.o(.rodata);
-        build/asm/jp/fragments/47/fragment47_code.o(.rodata);
+        build/asm/jp/data/fragments/hitmontop_game/fragment47_header.o(.rodata);
+        build/asm/jp/fragments/hitmontop_game/fragment47_code.o(.rodata);
         fragment47_RODATA_END = .;
         fragment47_RODATA_SIZE = ABSOLUTE(fragment47_RODATA_END - fragment47_RODATA_START);
     }
@@ -2150,8 +2150,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment47_BSS_START = .;
-        build/asm/jp/data/fragments/47/fragment47_header.o(.bss);
-        build/asm/jp/fragments/47/fragment47_code.o(.bss);
+        build/asm/jp/data/fragments/hitmontop_game/fragment47_header.o(.bss);
+        build/asm/jp/fragments/hitmontop_game/fragment47_code.o(.bss);
         fragment47_BSS_END = .;
         fragment47_BSS_SIZE = ABSOLUTE(fragment47_BSS_END - fragment47_BSS_START);
     }
@@ -2167,18 +2167,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment48_TEXT_START = .;
-        build/asm/jp/data/fragments/48/fragment48_header.o(.text);
+        build/asm/jp/data/fragments/minigame_actor_framework/fragment48_header.o(.text);
         fragment48_TEXT_END = .;
         fragment48_TEXT_SIZE = ABSOLUTE(fragment48_TEXT_END - fragment48_TEXT_START);
         fragment48_DATA_START = .;
-        fragments_48_fragment48_header = .;
-        build/asm/jp/data/fragments/48/fragment48_header.o(.data);
-        fragments_48_fragment48_code = .;
-        build/assets/jp/fragments/48/fragment48_code.o(.data);
+        fragments_minigame_actor_framework_fragment48_header = .;
+        build/asm/jp/data/fragments/minigame_actor_framework/fragment48_header.o(.data);
+        fragments_minigame_actor_framework_fragment48_code = .;
+        build/assets/jp/fragments/minigame_actor_framework/fragment48_code.o(.data);
         fragment48_DATA_END = .;
         fragment48_DATA_SIZE = ABSOLUTE(fragment48_DATA_END - fragment48_DATA_START);
         fragment48_RODATA_START = .;
-        build/asm/jp/data/fragments/48/fragment48_header.o(.rodata);
+        build/asm/jp/data/fragments/minigame_actor_framework/fragment48_header.o(.rodata);
         fragment48_RODATA_END = .;
         fragment48_RODATA_SIZE = ABSOLUTE(fragment48_RODATA_END - fragment48_RODATA_START);
     }
@@ -2187,7 +2187,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment48_BSS_START = .;
-        build/asm/jp/data/fragments/48/fragment48_header.o(.bss);
+        build/asm/jp/data/fragments/minigame_actor_framework/fragment48_header.o(.bss);
         fragment48_BSS_END = .;
         fragment48_BSS_SIZE = ABSOLUTE(fragment48_BSS_END - fragment48_BSS_START);
     }
@@ -2203,20 +2203,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment49_TEXT_START = .;
-        build/asm/jp/data/fragments/49/fragment49_header.o(.text);
-        build/asm/jp/fragments/49/fragment49_code.o(.text);
+        build/asm/jp/data/fragments/golbat_game/fragment49_header.o(.text);
+        build/asm/jp/fragments/golbat_game/fragment49_code.o(.text);
         fragment49_TEXT_END = .;
         fragment49_TEXT_SIZE = ABSOLUTE(fragment49_TEXT_END - fragment49_TEXT_START);
         fragment49_DATA_START = .;
-        fragments_49_fragment49_header = .;
-        build/asm/jp/data/fragments/49/fragment49_header.o(.data);
-        fragments_49_fragment49_code = .;
-        build/asm/jp/fragments/49/fragment49_code.o(.data);
+        fragments_golbat_game_fragment49_header = .;
+        build/asm/jp/data/fragments/golbat_game/fragment49_header.o(.data);
+        fragments_golbat_game_fragment49_code = .;
+        build/asm/jp/fragments/golbat_game/fragment49_code.o(.data);
         fragment49_DATA_END = .;
         fragment49_DATA_SIZE = ABSOLUTE(fragment49_DATA_END - fragment49_DATA_START);
         fragment49_RODATA_START = .;
-        build/asm/jp/data/fragments/49/fragment49_header.o(.rodata);
-        build/asm/jp/fragments/49/fragment49_code.o(.rodata);
+        build/asm/jp/data/fragments/golbat_game/fragment49_header.o(.rodata);
+        build/asm/jp/fragments/golbat_game/fragment49_code.o(.rodata);
         fragment49_RODATA_END = .;
         fragment49_RODATA_SIZE = ABSOLUTE(fragment49_RODATA_END - fragment49_RODATA_START);
     }
@@ -2225,8 +2225,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment49_BSS_START = .;
-        build/asm/jp/data/fragments/49/fragment49_header.o(.bss);
-        build/asm/jp/fragments/49/fragment49_code.o(.bss);
+        build/asm/jp/data/fragments/golbat_game/fragment49_header.o(.bss);
+        build/asm/jp/fragments/golbat_game/fragment49_code.o(.bss);
         fragment49_BSS_END = .;
         fragment49_BSS_SIZE = ABSOLUTE(fragment49_BSS_END - fragment49_BSS_START);
     }
@@ -2242,20 +2242,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment50_TEXT_START = .;
-        build/asm/jp/data/fragments/50/fragment50_header.o(.text);
-        build/asm/jp/fragments/50/fragment50_code.o(.text);
+        build/asm/jp/data/fragments/furret_game/fragment50_header.o(.text);
+        build/asm/jp/fragments/furret_game/fragment50_code.o(.text);
         fragment50_TEXT_END = .;
         fragment50_TEXT_SIZE = ABSOLUTE(fragment50_TEXT_END - fragment50_TEXT_START);
         fragment50_DATA_START = .;
-        fragments_50_fragment50_header = .;
-        build/asm/jp/data/fragments/50/fragment50_header.o(.data);
-        fragments_50_fragment50_code = .;
-        build/asm/jp/fragments/50/fragment50_code.o(.data);
+        fragments_furret_game_fragment50_header = .;
+        build/asm/jp/data/fragments/furret_game/fragment50_header.o(.data);
+        fragments_furret_game_fragment50_code = .;
+        build/asm/jp/fragments/furret_game/fragment50_code.o(.data);
         fragment50_DATA_END = .;
         fragment50_DATA_SIZE = ABSOLUTE(fragment50_DATA_END - fragment50_DATA_START);
         fragment50_RODATA_START = .;
-        build/asm/jp/data/fragments/50/fragment50_header.o(.rodata);
-        build/asm/jp/fragments/50/fragment50_code.o(.rodata);
+        build/asm/jp/data/fragments/furret_game/fragment50_header.o(.rodata);
+        build/asm/jp/fragments/furret_game/fragment50_code.o(.rodata);
         fragment50_RODATA_END = .;
         fragment50_RODATA_SIZE = ABSOLUTE(fragment50_RODATA_END - fragment50_RODATA_START);
     }
@@ -2264,8 +2264,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment50_BSS_START = .;
-        build/asm/jp/data/fragments/50/fragment50_header.o(.bss);
-        build/asm/jp/fragments/50/fragment50_code.o(.bss);
+        build/asm/jp/data/fragments/furret_game/fragment50_header.o(.bss);
+        build/asm/jp/fragments/furret_game/fragment50_code.o(.bss);
         fragment50_BSS_END = .;
         fragment50_BSS_SIZE = ABSOLUTE(fragment50_BSS_END - fragment50_BSS_START);
     }
@@ -2281,20 +2281,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment51_TEXT_START = .;
-        build/asm/jp/data/fragments/51/fragment51_header.o(.text);
-        build/asm/jp/fragments/51/fragment51_code.o(.text);
+        build/asm/jp/data/fragments/mrmime_game/fragment51_header.o(.text);
+        build/asm/jp/fragments/mrmime_game/fragment51_code.o(.text);
         fragment51_TEXT_END = .;
         fragment51_TEXT_SIZE = ABSOLUTE(fragment51_TEXT_END - fragment51_TEXT_START);
         fragment51_DATA_START = .;
-        fragments_51_fragment51_header = .;
-        build/asm/jp/data/fragments/51/fragment51_header.o(.data);
-        fragments_51_fragment51_code = .;
-        build/asm/jp/fragments/51/fragment51_code.o(.data);
+        fragments_mrmime_game_fragment51_header = .;
+        build/asm/jp/data/fragments/mrmime_game/fragment51_header.o(.data);
+        fragments_mrmime_game_fragment51_code = .;
+        build/asm/jp/fragments/mrmime_game/fragment51_code.o(.data);
         fragment51_DATA_END = .;
         fragment51_DATA_SIZE = ABSOLUTE(fragment51_DATA_END - fragment51_DATA_START);
         fragment51_RODATA_START = .;
-        build/asm/jp/data/fragments/51/fragment51_header.o(.rodata);
-        build/asm/jp/fragments/51/fragment51_code.o(.rodata);
+        build/asm/jp/data/fragments/mrmime_game/fragment51_header.o(.rodata);
+        build/asm/jp/fragments/mrmime_game/fragment51_code.o(.rodata);
         fragment51_RODATA_END = .;
         fragment51_RODATA_SIZE = ABSOLUTE(fragment51_RODATA_END - fragment51_RODATA_START);
     }
@@ -2303,8 +2303,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment51_BSS_START = .;
-        build/asm/jp/data/fragments/51/fragment51_header.o(.bss);
-        build/asm/jp/fragments/51/fragment51_code.o(.bss);
+        build/asm/jp/data/fragments/mrmime_game/fragment51_header.o(.bss);
+        build/asm/jp/fragments/mrmime_game/fragment51_code.o(.bss);
         fragment51_BSS_END = .;
         fragment51_BSS_SIZE = ABSOLUTE(fragment51_BSS_END - fragment51_BSS_START);
     }
@@ -2320,20 +2320,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment52_TEXT_START = .;
-        build/asm/jp/data/fragments/52/fragment52_header.o(.text);
-        build/asm/jp/fragments/52/fragment52_code.o(.text);
+        build/asm/jp/data/fragments/donphan_game/fragment52_header.o(.text);
+        build/asm/jp/fragments/donphan_game/fragment52_code.o(.text);
         fragment52_TEXT_END = .;
         fragment52_TEXT_SIZE = ABSOLUTE(fragment52_TEXT_END - fragment52_TEXT_START);
         fragment52_DATA_START = .;
-        fragments_52_fragment52_header = .;
-        build/asm/jp/data/fragments/52/fragment52_header.o(.data);
-        fragments_52_fragment52_code = .;
-        build/asm/jp/fragments/52/fragment52_code.o(.data);
+        fragments_donphan_game_fragment52_header = .;
+        build/asm/jp/data/fragments/donphan_game/fragment52_header.o(.data);
+        fragments_donphan_game_fragment52_code = .;
+        build/asm/jp/fragments/donphan_game/fragment52_code.o(.data);
         fragment52_DATA_END = .;
         fragment52_DATA_SIZE = ABSOLUTE(fragment52_DATA_END - fragment52_DATA_START);
         fragment52_RODATA_START = .;
-        build/asm/jp/data/fragments/52/fragment52_header.o(.rodata);
-        build/asm/jp/fragments/52/fragment52_code.o(.rodata);
+        build/asm/jp/data/fragments/donphan_game/fragment52_header.o(.rodata);
+        build/asm/jp/fragments/donphan_game/fragment52_code.o(.rodata);
         fragment52_RODATA_END = .;
         fragment52_RODATA_SIZE = ABSOLUTE(fragment52_RODATA_END - fragment52_RODATA_START);
     }
@@ -2342,8 +2342,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment52_BSS_START = .;
-        build/asm/jp/data/fragments/52/fragment52_header.o(.bss);
-        build/asm/jp/fragments/52/fragment52_code.o(.bss);
+        build/asm/jp/data/fragments/donphan_game/fragment52_header.o(.bss);
+        build/asm/jp/fragments/donphan_game/fragment52_code.o(.bss);
         fragment52_BSS_END = .;
         fragment52_BSS_SIZE = ABSOLUTE(fragment52_BSS_END - fragment52_BSS_START);
     }
@@ -2359,20 +2359,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment53_TEXT_START = .;
-        build/asm/jp/data/fragments/53/fragment53_header.o(.text);
-        build/asm/jp/fragments/53/fragment53_code.o(.text);
+        build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.text);
+        build/asm/jp/fragments/scyther_game/fragment53_code.o(.text);
         fragment53_TEXT_END = .;
         fragment53_TEXT_SIZE = ABSOLUTE(fragment53_TEXT_END - fragment53_TEXT_START);
         fragment53_DATA_START = .;
-        fragments_53_fragment53_header = .;
-        build/asm/jp/data/fragments/53/fragment53_header.o(.data);
-        fragments_53_fragment53_code = .;
-        build/asm/jp/fragments/53/fragment53_code.o(.data);
+        fragments_scyther_game_fragment53_header = .;
+        build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.data);
+        fragments_scyther_game_fragment53_code = .;
+        build/asm/jp/fragments/scyther_game/fragment53_code.o(.data);
         fragment53_DATA_END = .;
         fragment53_DATA_SIZE = ABSOLUTE(fragment53_DATA_END - fragment53_DATA_START);
         fragment53_RODATA_START = .;
-        build/asm/jp/data/fragments/53/fragment53_header.o(.rodata);
-        build/asm/jp/fragments/53/fragment53_code.o(.rodata);
+        build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.rodata);
+        build/asm/jp/fragments/scyther_game/fragment53_code.o(.rodata);
         fragment53_RODATA_END = .;
         fragment53_RODATA_SIZE = ABSOLUTE(fragment53_RODATA_END - fragment53_RODATA_START);
     }
@@ -2381,8 +2381,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment53_BSS_START = .;
-        build/asm/jp/data/fragments/53/fragment53_header.o(.bss);
-        build/asm/jp/fragments/53/fragment53_code.o(.bss);
+        build/asm/jp/data/fragments/scyther_game/fragment53_header.o(.bss);
+        build/asm/jp/fragments/scyther_game/fragment53_code.o(.bss);
         fragment53_BSS_END = .;
         fragment53_BSS_SIZE = ABSOLUTE(fragment53_BSS_END - fragment53_BSS_START);
     }
@@ -2398,20 +2398,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment54_TEXT_START = .;
-        build/asm/jp/data/fragments/54/fragment54_header.o(.text);
-        build/asm/jp/fragments/54/fragment54_code.o(.text);
+        build/asm/jp/data/fragments/pichu_game/fragment54_header.o(.text);
+        build/asm/jp/fragments/pichu_game/fragment54_code.o(.text);
         fragment54_TEXT_END = .;
         fragment54_TEXT_SIZE = ABSOLUTE(fragment54_TEXT_END - fragment54_TEXT_START);
         fragment54_DATA_START = .;
-        fragments_54_fragment54_header = .;
-        build/asm/jp/data/fragments/54/fragment54_header.o(.data);
-        fragments_54_fragment54_code = .;
-        build/asm/jp/fragments/54/fragment54_code.o(.data);
+        fragments_pichu_game_fragment54_header = .;
+        build/asm/jp/data/fragments/pichu_game/fragment54_header.o(.data);
+        fragments_pichu_game_fragment54_code = .;
+        build/asm/jp/fragments/pichu_game/fragment54_code.o(.data);
         fragment54_DATA_END = .;
         fragment54_DATA_SIZE = ABSOLUTE(fragment54_DATA_END - fragment54_DATA_START);
         fragment54_RODATA_START = .;
-        build/asm/jp/data/fragments/54/fragment54_header.o(.rodata);
-        build/asm/jp/fragments/54/fragment54_code.o(.rodata);
+        build/asm/jp/data/fragments/pichu_game/fragment54_header.o(.rodata);
+        build/asm/jp/fragments/pichu_game/fragment54_code.o(.rodata);
         fragment54_RODATA_END = .;
         fragment54_RODATA_SIZE = ABSOLUTE(fragment54_RODATA_END - fragment54_RODATA_START);
     }
@@ -2420,8 +2420,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment54_BSS_START = .;
-        build/asm/jp/data/fragments/54/fragment54_header.o(.bss);
-        build/asm/jp/fragments/54/fragment54_code.o(.bss);
+        build/asm/jp/data/fragments/pichu_game/fragment54_header.o(.bss);
+        build/asm/jp/fragments/pichu_game/fragment54_code.o(.bss);
         fragment54_BSS_END = .;
         fragment54_BSS_SIZE = ABSOLUTE(fragment54_BSS_END - fragment54_BSS_START);
     }
@@ -2437,20 +2437,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment55_TEXT_START = .;
-        build/asm/jp/data/fragments/55/fragment55_header.o(.text);
-        build/asm/jp/fragments/55/fragment55_code.o(.text);
+        build/asm/jp/data/fragments/togepi_game/fragment55_header.o(.text);
+        build/asm/jp/fragments/togepi_game/fragment55_code.o(.text);
         fragment55_TEXT_END = .;
         fragment55_TEXT_SIZE = ABSOLUTE(fragment55_TEXT_END - fragment55_TEXT_START);
         fragment55_DATA_START = .;
-        fragments_55_fragment55_header = .;
-        build/asm/jp/data/fragments/55/fragment55_header.o(.data);
-        fragments_55_fragment55_code = .;
-        build/asm/jp/fragments/55/fragment55_code.o(.data);
+        fragments_togepi_game_fragment55_header = .;
+        build/asm/jp/data/fragments/togepi_game/fragment55_header.o(.data);
+        fragments_togepi_game_fragment55_code = .;
+        build/asm/jp/fragments/togepi_game/fragment55_code.o(.data);
         fragment55_DATA_END = .;
         fragment55_DATA_SIZE = ABSOLUTE(fragment55_DATA_END - fragment55_DATA_START);
         fragment55_RODATA_START = .;
-        build/asm/jp/data/fragments/55/fragment55_header.o(.rodata);
-        build/asm/jp/fragments/55/fragment55_code.o(.rodata);
+        build/asm/jp/data/fragments/togepi_game/fragment55_header.o(.rodata);
+        build/asm/jp/fragments/togepi_game/fragment55_code.o(.rodata);
         fragment55_RODATA_END = .;
         fragment55_RODATA_SIZE = ABSOLUTE(fragment55_RODATA_END - fragment55_RODATA_START);
     }
@@ -2459,8 +2459,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment55_BSS_START = .;
-        build/asm/jp/data/fragments/55/fragment55_header.o(.bss);
-        build/asm/jp/fragments/55/fragment55_code.o(.bss);
+        build/asm/jp/data/fragments/togepi_game/fragment55_header.o(.bss);
+        build/asm/jp/fragments/togepi_game/fragment55_code.o(.bss);
         fragment55_BSS_END = .;
         fragment55_BSS_SIZE = ABSOLUTE(fragment55_BSS_END - fragment55_BSS_START);
     }
@@ -2476,20 +2476,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment56_TEXT_START = .;
-        build/asm/jp/data/fragments/56/fragment56_header.o(.text);
-        build/asm/jp/fragments/56/fragment56_code.o(.text);
+        build/asm/jp/data/fragments/chansey_game/fragment56_header.o(.text);
+        build/asm/jp/fragments/chansey_game/fragment56_code.o(.text);
         fragment56_TEXT_END = .;
         fragment56_TEXT_SIZE = ABSOLUTE(fragment56_TEXT_END - fragment56_TEXT_START);
         fragment56_DATA_START = .;
-        fragments_56_fragment56_header = .;
-        build/asm/jp/data/fragments/56/fragment56_header.o(.data);
-        fragments_56_fragment56_code = .;
-        build/asm/jp/fragments/56/fragment56_code.o(.data);
+        fragments_chansey_game_fragment56_header = .;
+        build/asm/jp/data/fragments/chansey_game/fragment56_header.o(.data);
+        fragments_chansey_game_fragment56_code = .;
+        build/asm/jp/fragments/chansey_game/fragment56_code.o(.data);
         fragment56_DATA_END = .;
         fragment56_DATA_SIZE = ABSOLUTE(fragment56_DATA_END - fragment56_DATA_START);
         fragment56_RODATA_START = .;
-        build/asm/jp/data/fragments/56/fragment56_header.o(.rodata);
-        build/asm/jp/fragments/56/fragment56_code.o(.rodata);
+        build/asm/jp/data/fragments/chansey_game/fragment56_header.o(.rodata);
+        build/asm/jp/fragments/chansey_game/fragment56_code.o(.rodata);
         fragment56_RODATA_END = .;
         fragment56_RODATA_SIZE = ABSOLUTE(fragment56_RODATA_END - fragment56_RODATA_START);
     }
@@ -2498,8 +2498,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment56_BSS_START = .;
-        build/asm/jp/data/fragments/56/fragment56_header.o(.bss);
-        build/asm/jp/fragments/56/fragment56_code.o(.bss);
+        build/asm/jp/data/fragments/chansey_game/fragment56_header.o(.bss);
+        build/asm/jp/fragments/chansey_game/fragment56_code.o(.bss);
         fragment56_BSS_END = .;
         fragment56_BSS_SIZE = ABSOLUTE(fragment56_BSS_END - fragment56_BSS_START);
     }
@@ -2587,20 +2587,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment59_TEXT_START = .;
-        build/asm/jp/data/fragments/59/fragment59_header.o(.text);
-        build/asm/jp/fragments/59/fragment59_code.o(.text);
+        build/asm/jp/data/fragments/cleffa_game/fragment59_header.o(.text);
+        build/asm/jp/fragments/cleffa_game/fragment59_code.o(.text);
         fragment59_TEXT_END = .;
         fragment59_TEXT_SIZE = ABSOLUTE(fragment59_TEXT_END - fragment59_TEXT_START);
         fragment59_DATA_START = .;
-        fragments_59_fragment59_header = .;
-        build/asm/jp/data/fragments/59/fragment59_header.o(.data);
-        fragments_59_fragment59_code = .;
-        build/asm/jp/fragments/59/fragment59_code.o(.data);
+        fragments_cleffa_game_fragment59_header = .;
+        build/asm/jp/data/fragments/cleffa_game/fragment59_header.o(.data);
+        fragments_cleffa_game_fragment59_code = .;
+        build/asm/jp/fragments/cleffa_game/fragment59_code.o(.data);
         fragment59_DATA_END = .;
         fragment59_DATA_SIZE = ABSOLUTE(fragment59_DATA_END - fragment59_DATA_START);
         fragment59_RODATA_START = .;
-        build/asm/jp/data/fragments/59/fragment59_header.o(.rodata);
-        build/asm/jp/fragments/59/fragment59_code.o(.rodata);
+        build/asm/jp/data/fragments/cleffa_game/fragment59_header.o(.rodata);
+        build/asm/jp/fragments/cleffa_game/fragment59_code.o(.rodata);
         fragment59_RODATA_END = .;
         fragment59_RODATA_SIZE = ABSOLUTE(fragment59_RODATA_END - fragment59_RODATA_START);
     }
@@ -2609,8 +2609,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment59_BSS_START = .;
-        build/asm/jp/data/fragments/59/fragment59_header.o(.bss);
-        build/asm/jp/fragments/59/fragment59_code.o(.bss);
+        build/asm/jp/data/fragments/cleffa_game/fragment59_header.o(.bss);
+        build/asm/jp/fragments/cleffa_game/fragment59_code.o(.bss);
         fragment59_BSS_END = .;
         fragment59_BSS_SIZE = ABSOLUTE(fragment59_BSS_END - fragment59_BSS_START);
     }
@@ -2626,20 +2626,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment60_TEXT_START = .;
-        build/asm/jp/data/fragments/60/fragment60_header.o(.text);
-        build/asm/jp/fragments/60/fragment60_code.o(.text);
+        build/asm/jp/data/fragments/delibird_game/fragment60_header.o(.text);
+        build/asm/jp/fragments/delibird_game/fragment60_code.o(.text);
         fragment60_TEXT_END = .;
         fragment60_TEXT_SIZE = ABSOLUTE(fragment60_TEXT_END - fragment60_TEXT_START);
         fragment60_DATA_START = .;
-        fragments_60_fragment60_header = .;
-        build/asm/jp/data/fragments/60/fragment60_header.o(.data);
-        fragments_60_fragment60_code = .;
-        build/asm/jp/fragments/60/fragment60_code.o(.data);
+        fragments_delibird_game_fragment60_header = .;
+        build/asm/jp/data/fragments/delibird_game/fragment60_header.o(.data);
+        fragments_delibird_game_fragment60_code = .;
+        build/asm/jp/fragments/delibird_game/fragment60_code.o(.data);
         fragment60_DATA_END = .;
         fragment60_DATA_SIZE = ABSOLUTE(fragment60_DATA_END - fragment60_DATA_START);
         fragment60_RODATA_START = .;
-        build/asm/jp/data/fragments/60/fragment60_header.o(.rodata);
-        build/asm/jp/fragments/60/fragment60_code.o(.rodata);
+        build/asm/jp/data/fragments/delibird_game/fragment60_header.o(.rodata);
+        build/asm/jp/fragments/delibird_game/fragment60_code.o(.rodata);
         fragment60_RODATA_END = .;
         fragment60_RODATA_SIZE = ABSOLUTE(fragment60_RODATA_END - fragment60_RODATA_START);
     }
@@ -2648,8 +2648,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment60_BSS_START = .;
-        build/asm/jp/data/fragments/60/fragment60_header.o(.bss);
-        build/asm/jp/fragments/60/fragment60_code.o(.bss);
+        build/asm/jp/data/fragments/delibird_game/fragment60_header.o(.bss);
+        build/asm/jp/fragments/delibird_game/fragment60_code.o(.bss);
         fragment60_BSS_END = .;
         fragment60_BSS_SIZE = ABSOLUTE(fragment60_BSS_END - fragment60_BSS_START);
     }
@@ -2665,20 +2665,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment61_TEXT_START = .;
-        build/asm/jp/data/fragments/61/fragment61_header.o(.text);
-        build/asm/jp/fragments/61/fragment61_code.o(.text);
+        build/asm/jp/data/fragments/eevee_game/fragment61_header.o(.text);
+        build/asm/jp/fragments/eevee_game/fragment61_code.o(.text);
         fragment61_TEXT_END = .;
         fragment61_TEXT_SIZE = ABSOLUTE(fragment61_TEXT_END - fragment61_TEXT_START);
         fragment61_DATA_START = .;
-        fragments_61_fragment61_header = .;
-        build/asm/jp/data/fragments/61/fragment61_header.o(.data);
-        fragments_61_fragment61_code = .;
-        build/asm/jp/fragments/61/fragment61_code.o(.data);
+        fragments_eevee_game_fragment61_header = .;
+        build/asm/jp/data/fragments/eevee_game/fragment61_header.o(.data);
+        fragments_eevee_game_fragment61_code = .;
+        build/asm/jp/fragments/eevee_game/fragment61_code.o(.data);
         fragment61_DATA_END = .;
         fragment61_DATA_SIZE = ABSOLUTE(fragment61_DATA_END - fragment61_DATA_START);
         fragment61_RODATA_START = .;
-        build/asm/jp/data/fragments/61/fragment61_header.o(.rodata);
-        build/asm/jp/fragments/61/fragment61_code.o(.rodata);
+        build/asm/jp/data/fragments/eevee_game/fragment61_header.o(.rodata);
+        build/asm/jp/fragments/eevee_game/fragment61_code.o(.rodata);
         fragment61_RODATA_END = .;
         fragment61_RODATA_SIZE = ABSOLUTE(fragment61_RODATA_END - fragment61_RODATA_START);
     }
@@ -2687,8 +2687,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment61_BSS_START = .;
-        build/asm/jp/data/fragments/61/fragment61_header.o(.bss);
-        build/asm/jp/fragments/61/fragment61_code.o(.bss);
+        build/asm/jp/data/fragments/eevee_game/fragment61_header.o(.bss);
+        build/asm/jp/fragments/eevee_game/fragment61_code.o(.bss);
         fragment61_BSS_END = .;
         fragment61_BSS_SIZE = ABSOLUTE(fragment61_BSS_END - fragment61_BSS_START);
     }
@@ -2743,20 +2743,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment63_TEXT_START = .;
-        build/asm/jp/data/fragments/63/fragment63_header.o(.text);
-        build/asm/jp/fragments/63/fragment63_code.o(.text);
+        build/asm/jp/data/fragments/minigame_select/fragment63_header.o(.text);
+        build/asm/jp/fragments/minigame_select/fragment63_code.o(.text);
         fragment63_TEXT_END = .;
         fragment63_TEXT_SIZE = ABSOLUTE(fragment63_TEXT_END - fragment63_TEXT_START);
         fragment63_DATA_START = .;
-        fragments_63_fragment63_header = .;
-        build/asm/jp/data/fragments/63/fragment63_header.o(.data);
-        fragments_63_fragment63_code = .;
-        build/asm/jp/fragments/63/fragment63_code.o(.data);
+        fragments_minigame_select_fragment63_header = .;
+        build/asm/jp/data/fragments/minigame_select/fragment63_header.o(.data);
+        fragments_minigame_select_fragment63_code = .;
+        build/asm/jp/fragments/minigame_select/fragment63_code.o(.data);
         fragment63_DATA_END = .;
         fragment63_DATA_SIZE = ABSOLUTE(fragment63_DATA_END - fragment63_DATA_START);
         fragment63_RODATA_START = .;
-        build/asm/jp/data/fragments/63/fragment63_header.o(.rodata);
-        build/asm/jp/fragments/63/fragment63_code.o(.rodata);
+        build/asm/jp/data/fragments/minigame_select/fragment63_header.o(.rodata);
+        build/asm/jp/fragments/minigame_select/fragment63_code.o(.rodata);
         fragment63_RODATA_END = .;
         fragment63_RODATA_SIZE = ABSOLUTE(fragment63_RODATA_END - fragment63_RODATA_START);
     }
@@ -2765,8 +2765,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment63_BSS_START = .;
-        build/asm/jp/data/fragments/63/fragment63_header.o(.bss);
-        build/asm/jp/fragments/63/fragment63_code.o(.bss);
+        build/asm/jp/data/fragments/minigame_select/fragment63_header.o(.bss);
+        build/asm/jp/fragments/minigame_select/fragment63_code.o(.bss);
         fragment63_BSS_END = .;
         fragment63_BSS_SIZE = ABSOLUTE(fragment63_BSS_END - fragment63_BSS_START);
     }
@@ -2782,20 +2782,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment64_TEXT_START = .;
-        build/asm/jp/data/fragments/64/fragment64_header.o(.text);
-        build/asm/jp/fragments/64/fragment64_code.o(.text);
+        build/asm/jp/data/fragments/minigame_shared_library/fragment64_header.o(.text);
+        build/asm/jp/fragments/minigame_shared_library/fragment64_code.o(.text);
         fragment64_TEXT_END = .;
         fragment64_TEXT_SIZE = ABSOLUTE(fragment64_TEXT_END - fragment64_TEXT_START);
         fragment64_DATA_START = .;
-        fragments_64_fragment64_header = .;
-        build/asm/jp/data/fragments/64/fragment64_header.o(.data);
-        fragments_64_fragment64_code = .;
-        build/asm/jp/fragments/64/fragment64_code.o(.data);
+        fragments_minigame_shared_library_fragment64_header = .;
+        build/asm/jp/data/fragments/minigame_shared_library/fragment64_header.o(.data);
+        fragments_minigame_shared_library_fragment64_code = .;
+        build/asm/jp/fragments/minigame_shared_library/fragment64_code.o(.data);
         fragment64_DATA_END = .;
         fragment64_DATA_SIZE = ABSOLUTE(fragment64_DATA_END - fragment64_DATA_START);
         fragment64_RODATA_START = .;
-        build/asm/jp/data/fragments/64/fragment64_header.o(.rodata);
-        build/asm/jp/fragments/64/fragment64_code.o(.rodata);
+        build/asm/jp/data/fragments/minigame_shared_library/fragment64_header.o(.rodata);
+        build/asm/jp/fragments/minigame_shared_library/fragment64_code.o(.rodata);
         fragment64_RODATA_END = .;
         fragment64_RODATA_SIZE = ABSOLUTE(fragment64_RODATA_END - fragment64_RODATA_START);
     }
@@ -2804,8 +2804,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment64_BSS_START = .;
-        build/asm/jp/data/fragments/64/fragment64_header.o(.bss);
-        build/asm/jp/fragments/64/fragment64_code.o(.bss);
+        build/asm/jp/data/fragments/minigame_shared_library/fragment64_header.o(.bss);
+        build/asm/jp/fragments/minigame_shared_library/fragment64_code.o(.bss);
         fragment64_BSS_END = .;
         fragment64_BSS_SIZE = ABSOLUTE(fragment64_BSS_END - fragment64_BSS_START);
     }
@@ -2821,20 +2821,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment65_TEXT_START = .;
-        build/asm/jp/data/fragments/65/fragment65_header.o(.text);
-        build/asm/jp/fragments/65/fragment65_code.o(.text);
+        build/asm/jp/data/fragments/minigame_physics_support/fragment65_header.o(.text);
+        build/asm/jp/fragments/minigame_physics_support/fragment65_code.o(.text);
         fragment65_TEXT_END = .;
         fragment65_TEXT_SIZE = ABSOLUTE(fragment65_TEXT_END - fragment65_TEXT_START);
         fragment65_DATA_START = .;
-        fragments_65_fragment65_header = .;
-        build/asm/jp/data/fragments/65/fragment65_header.o(.data);
-        fragments_65_fragment65_code = .;
-        build/asm/jp/fragments/65/fragment65_code.o(.data);
+        fragments_minigame_physics_support_fragment65_header = .;
+        build/asm/jp/data/fragments/minigame_physics_support/fragment65_header.o(.data);
+        fragments_minigame_physics_support_fragment65_code = .;
+        build/asm/jp/fragments/minigame_physics_support/fragment65_code.o(.data);
         fragment65_DATA_END = .;
         fragment65_DATA_SIZE = ABSOLUTE(fragment65_DATA_END - fragment65_DATA_START);
         fragment65_RODATA_START = .;
-        build/asm/jp/data/fragments/65/fragment65_header.o(.rodata);
-        build/asm/jp/fragments/65/fragment65_code.o(.rodata);
+        build/asm/jp/data/fragments/minigame_physics_support/fragment65_header.o(.rodata);
+        build/asm/jp/fragments/minigame_physics_support/fragment65_code.o(.rodata);
         fragment65_RODATA_END = .;
         fragment65_RODATA_SIZE = ABSOLUTE(fragment65_RODATA_END - fragment65_RODATA_START);
     }
@@ -2843,8 +2843,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment65_BSS_START = .;
-        build/asm/jp/data/fragments/65/fragment65_header.o(.bss);
-        build/asm/jp/fragments/65/fragment65_code.o(.bss);
+        build/asm/jp/data/fragments/minigame_physics_support/fragment65_header.o(.bss);
+        build/asm/jp/fragments/minigame_physics_support/fragment65_code.o(.bss);
         fragment65_BSS_END = .;
         fragment65_BSS_SIZE = ABSOLUTE(fragment65_BSS_END - fragment65_BSS_START);
     }
@@ -2899,18 +2899,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment67_TEXT_START = .;
-        build/asm/jp/data/fragments/67/fragment67_header.o(.text);
+        build/asm/jp/data/fragments/demo_scenes/fragment67_header.o(.text);
         fragment67_TEXT_END = .;
         fragment67_TEXT_SIZE = ABSOLUTE(fragment67_TEXT_END - fragment67_TEXT_START);
         fragment67_DATA_START = .;
-        fragments_67_fragment67_header = .;
-        build/asm/jp/data/fragments/67/fragment67_header.o(.data);
-        fragments_67_fragment67_code = .;
-        build/assets/jp/fragments/67/fragment67_code.o(.data);
+        fragments_demo_scenes_fragment67_header = .;
+        build/asm/jp/data/fragments/demo_scenes/fragment67_header.o(.data);
+        fragments_demo_scenes_fragment67_code = .;
+        build/assets/jp/fragments/demo_scenes/fragment67_code.o(.data);
         fragment67_DATA_END = .;
         fragment67_DATA_SIZE = ABSOLUTE(fragment67_DATA_END - fragment67_DATA_START);
         fragment67_RODATA_START = .;
-        build/asm/jp/data/fragments/67/fragment67_header.o(.rodata);
+        build/asm/jp/data/fragments/demo_scenes/fragment67_header.o(.rodata);
         fragment67_RODATA_END = .;
         fragment67_RODATA_SIZE = ABSOLUTE(fragment67_RODATA_END - fragment67_RODATA_START);
     }
@@ -2919,7 +2919,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment67_BSS_START = .;
-        build/asm/jp/data/fragments/67/fragment67_header.o(.bss);
+        build/asm/jp/data/fragments/demo_scenes/fragment67_header.o(.bss);
         fragment67_BSS_END = .;
         fragment67_BSS_SIZE = ABSOLUTE(fragment67_BSS_END - fragment67_BSS_START);
     }
@@ -2935,20 +2935,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment68_TEXT_START = .;
-        build/asm/jp/data/fragments/68/fragment68_header.o(.text);
-        build/asm/jp/fragments/68/fragment68_code.o(.text);
+        build/asm/jp/data/fragments/debug_menu/fragment68_header.o(.text);
+        build/asm/jp/fragments/debug_menu/fragment68_code.o(.text);
         fragment68_TEXT_END = .;
         fragment68_TEXT_SIZE = ABSOLUTE(fragment68_TEXT_END - fragment68_TEXT_START);
         fragment68_DATA_START = .;
-        fragments_68_fragment68_header = .;
-        build/asm/jp/data/fragments/68/fragment68_header.o(.data);
-        fragments_68_fragment68_code = .;
-        build/asm/jp/fragments/68/fragment68_code.o(.data);
+        fragments_debug_menu_fragment68_header = .;
+        build/asm/jp/data/fragments/debug_menu/fragment68_header.o(.data);
+        fragments_debug_menu_fragment68_code = .;
+        build/asm/jp/fragments/debug_menu/fragment68_code.o(.data);
         fragment68_DATA_END = .;
         fragment68_DATA_SIZE = ABSOLUTE(fragment68_DATA_END - fragment68_DATA_START);
         fragment68_RODATA_START = .;
-        build/asm/jp/data/fragments/68/fragment68_header.o(.rodata);
-        build/asm/jp/fragments/68/fragment68_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_menu/fragment68_header.o(.rodata);
+        build/asm/jp/fragments/debug_menu/fragment68_code.o(.rodata);
         fragment68_RODATA_END = .;
         fragment68_RODATA_SIZE = ABSOLUTE(fragment68_RODATA_END - fragment68_RODATA_START);
     }
@@ -2957,8 +2957,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment68_BSS_START = .;
-        build/asm/jp/data/fragments/68/fragment68_header.o(.bss);
-        build/asm/jp/fragments/68/fragment68_code.o(.bss);
+        build/asm/jp/data/fragments/debug_menu/fragment68_header.o(.bss);
+        build/asm/jp/fragments/debug_menu/fragment68_code.o(.bss);
         fragment68_BSS_END = .;
         fragment68_BSS_SIZE = ABSOLUTE(fragment68_BSS_END - fragment68_BSS_START);
     }
@@ -2974,20 +2974,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment69_TEXT_START = .;
-        build/asm/jp/data/fragments/69/fragment69_header.o(.text);
-        build/asm/jp/fragments/69/fragment69_code.o(.text);
+        build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.text);
+        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.text);
         fragment69_TEXT_END = .;
         fragment69_TEXT_SIZE = ABSOLUTE(fragment69_TEXT_END - fragment69_TEXT_START);
         fragment69_DATA_START = .;
-        fragments_69_fragment69_header = .;
-        build/asm/jp/data/fragments/69/fragment69_header.o(.data);
-        fragments_69_fragment69_code = .;
-        build/asm/jp/fragments/69/fragment69_code.o(.data);
+        fragments_debug_model_viewer_fragment69_header = .;
+        build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.data);
+        fragments_debug_model_viewer_fragment69_code = .;
+        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.data);
         fragment69_DATA_END = .;
         fragment69_DATA_SIZE = ABSOLUTE(fragment69_DATA_END - fragment69_DATA_START);
         fragment69_RODATA_START = .;
-        build/asm/jp/data/fragments/69/fragment69_header.o(.rodata);
-        build/asm/jp/fragments/69/fragment69_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.rodata);
+        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.rodata);
         fragment69_RODATA_END = .;
         fragment69_RODATA_SIZE = ABSOLUTE(fragment69_RODATA_END - fragment69_RODATA_START);
     }
@@ -2996,8 +2996,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment69_BSS_START = .;
-        build/asm/jp/data/fragments/69/fragment69_header.o(.bss);
-        build/asm/jp/fragments/69/fragment69_code.o(.bss);
+        build/asm/jp/data/fragments/debug_model_viewer/fragment69_header.o(.bss);
+        build/asm/jp/fragments/debug_model_viewer/fragment69_code.o(.bss);
         fragment69_BSS_END = .;
         fragment69_BSS_SIZE = ABSOLUTE(fragment69_BSS_END - fragment69_BSS_START);
     }
@@ -3013,20 +3013,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment70_TEXT_START = .;
-        build/asm/jp/data/fragments/70/fragment70_header.o(.text);
-        build/asm/jp/fragments/70/fragment70_code.o(.text);
+        build/asm/jp/data/fragments/debug_screen_viewer/fragment70_header.o(.text);
+        build/asm/jp/fragments/debug_screen_viewer/fragment70_code.o(.text);
         fragment70_TEXT_END = .;
         fragment70_TEXT_SIZE = ABSOLUTE(fragment70_TEXT_END - fragment70_TEXT_START);
         fragment70_DATA_START = .;
-        fragments_70_fragment70_header = .;
-        build/asm/jp/data/fragments/70/fragment70_header.o(.data);
-        fragments_70_fragment70_code = .;
-        build/asm/jp/fragments/70/fragment70_code.o(.data);
+        fragments_debug_screen_viewer_fragment70_header = .;
+        build/asm/jp/data/fragments/debug_screen_viewer/fragment70_header.o(.data);
+        fragments_debug_screen_viewer_fragment70_code = .;
+        build/asm/jp/fragments/debug_screen_viewer/fragment70_code.o(.data);
         fragment70_DATA_END = .;
         fragment70_DATA_SIZE = ABSOLUTE(fragment70_DATA_END - fragment70_DATA_START);
         fragment70_RODATA_START = .;
-        build/asm/jp/data/fragments/70/fragment70_header.o(.rodata);
-        build/asm/jp/fragments/70/fragment70_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_screen_viewer/fragment70_header.o(.rodata);
+        build/asm/jp/fragments/debug_screen_viewer/fragment70_code.o(.rodata);
         fragment70_RODATA_END = .;
         fragment70_RODATA_SIZE = ABSOLUTE(fragment70_RODATA_END - fragment70_RODATA_START);
     }
@@ -3035,8 +3035,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment70_BSS_START = .;
-        build/asm/jp/data/fragments/70/fragment70_header.o(.bss);
-        build/asm/jp/fragments/70/fragment70_code.o(.bss);
+        build/asm/jp/data/fragments/debug_screen_viewer/fragment70_header.o(.bss);
+        build/asm/jp/fragments/debug_screen_viewer/fragment70_code.o(.bss);
         fragment70_BSS_END = .;
         fragment70_BSS_SIZE = ABSOLUTE(fragment70_BSS_END - fragment70_BSS_START);
     }
@@ -3052,20 +3052,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment71_TEXT_START = .;
-        build/asm/jp/data/fragments/71/fragment71_header.o(.text);
-        build/asm/jp/fragments/71/fragment71_code.o(.text);
+        build/asm/jp/data/fragments/debug_backup_editor/fragment71_header.o(.text);
+        build/asm/jp/fragments/debug_backup_editor/fragment71_code.o(.text);
         fragment71_TEXT_END = .;
         fragment71_TEXT_SIZE = ABSOLUTE(fragment71_TEXT_END - fragment71_TEXT_START);
         fragment71_DATA_START = .;
-        fragments_71_fragment71_header = .;
-        build/asm/jp/data/fragments/71/fragment71_header.o(.data);
-        fragments_71_fragment71_code = .;
-        build/asm/jp/fragments/71/fragment71_code.o(.data);
+        fragments_debug_backup_editor_fragment71_header = .;
+        build/asm/jp/data/fragments/debug_backup_editor/fragment71_header.o(.data);
+        fragments_debug_backup_editor_fragment71_code = .;
+        build/asm/jp/fragments/debug_backup_editor/fragment71_code.o(.data);
         fragment71_DATA_END = .;
         fragment71_DATA_SIZE = ABSOLUTE(fragment71_DATA_END - fragment71_DATA_START);
         fragment71_RODATA_START = .;
-        build/asm/jp/data/fragments/71/fragment71_header.o(.rodata);
-        build/asm/jp/fragments/71/fragment71_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_backup_editor/fragment71_header.o(.rodata);
+        build/asm/jp/fragments/debug_backup_editor/fragment71_code.o(.rodata);
         fragment71_RODATA_END = .;
         fragment71_RODATA_SIZE = ABSOLUTE(fragment71_RODATA_END - fragment71_RODATA_START);
     }
@@ -3074,8 +3074,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment71_BSS_START = .;
-        build/asm/jp/data/fragments/71/fragment71_header.o(.bss);
-        build/asm/jp/fragments/71/fragment71_code.o(.bss);
+        build/asm/jp/data/fragments/debug_backup_editor/fragment71_header.o(.bss);
+        build/asm/jp/fragments/debug_backup_editor/fragment71_code.o(.bss);
         fragment71_BSS_END = .;
         fragment71_BSS_SIZE = ABSOLUTE(fragment71_BSS_END - fragment71_BSS_START);
     }
@@ -3091,20 +3091,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment72_TEXT_START = .;
-        build/asm/jp/data/fragments/72/fragment72_header.o(.text);
-        build/asm/jp/fragments/72/fragment72_code.o(.text);
+        build/asm/jp/data/fragments/debug_creating_icon/fragment72_header.o(.text);
+        build/asm/jp/fragments/debug_creating_icon/fragment72_code.o(.text);
         fragment72_TEXT_END = .;
         fragment72_TEXT_SIZE = ABSOLUTE(fragment72_TEXT_END - fragment72_TEXT_START);
         fragment72_DATA_START = .;
-        fragments_72_fragment72_header = .;
-        build/asm/jp/data/fragments/72/fragment72_header.o(.data);
-        fragments_72_fragment72_code = .;
-        build/asm/jp/fragments/72/fragment72_code.o(.data);
+        fragments_debug_creating_icon_fragment72_header = .;
+        build/asm/jp/data/fragments/debug_creating_icon/fragment72_header.o(.data);
+        fragments_debug_creating_icon_fragment72_code = .;
+        build/asm/jp/fragments/debug_creating_icon/fragment72_code.o(.data);
         fragment72_DATA_END = .;
         fragment72_DATA_SIZE = ABSOLUTE(fragment72_DATA_END - fragment72_DATA_START);
         fragment72_RODATA_START = .;
-        build/asm/jp/data/fragments/72/fragment72_header.o(.rodata);
-        build/asm/jp/fragments/72/fragment72_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_creating_icon/fragment72_header.o(.rodata);
+        build/asm/jp/fragments/debug_creating_icon/fragment72_code.o(.rodata);
         fragment72_RODATA_END = .;
         fragment72_RODATA_SIZE = ABSOLUTE(fragment72_RODATA_END - fragment72_RODATA_START);
     }
@@ -3113,8 +3113,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment72_BSS_START = .;
-        build/asm/jp/data/fragments/72/fragment72_header.o(.bss);
-        build/asm/jp/fragments/72/fragment72_code.o(.bss);
+        build/asm/jp/data/fragments/debug_creating_icon/fragment72_header.o(.bss);
+        build/asm/jp/fragments/debug_creating_icon/fragment72_code.o(.bss);
         fragment72_BSS_END = .;
         fragment72_BSS_SIZE = ABSOLUTE(fragment72_BSS_END - fragment72_BSS_START);
     }
@@ -3130,18 +3130,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment73_TEXT_START = .;
-        build/asm/jp/data/fragments/73/fragment73_header.o(.text);
+        build/asm/jp/data/fragments/debug_music_room/fragment73_header.o(.text);
         fragment73_TEXT_END = .;
         fragment73_TEXT_SIZE = ABSOLUTE(fragment73_TEXT_END - fragment73_TEXT_START);
         fragment73_DATA_START = .;
-        fragments_73_fragment73_header = .;
-        build/asm/jp/data/fragments/73/fragment73_header.o(.data);
-        fragments_73_fragment73_code = .;
-        build/assets/jp/fragments/73/fragment73_code.o(.data);
+        fragments_debug_music_room_fragment73_header = .;
+        build/asm/jp/data/fragments/debug_music_room/fragment73_header.o(.data);
+        fragments_debug_music_room_fragment73_code = .;
+        build/assets/jp/fragments/debug_music_room/fragment73_code.o(.data);
         fragment73_DATA_END = .;
         fragment73_DATA_SIZE = ABSOLUTE(fragment73_DATA_END - fragment73_DATA_START);
         fragment73_RODATA_START = .;
-        build/asm/jp/data/fragments/73/fragment73_header.o(.rodata);
+        build/asm/jp/data/fragments/debug_music_room/fragment73_header.o(.rodata);
         fragment73_RODATA_END = .;
         fragment73_RODATA_SIZE = ABSOLUTE(fragment73_RODATA_END - fragment73_RODATA_START);
     }
@@ -3150,7 +3150,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment73_BSS_START = .;
-        build/asm/jp/data/fragments/73/fragment73_header.o(.bss);
+        build/asm/jp/data/fragments/debug_music_room/fragment73_header.o(.bss);
         fragment73_BSS_END = .;
         fragment73_BSS_SIZE = ABSOLUTE(fragment73_BSS_END - fragment73_BSS_START);
     }
@@ -3166,18 +3166,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment74_TEXT_START = .;
-        build/asm/jp/data/fragments/74/fragment74_header.o(.text);
+        build/asm/jp/data/fragments/debug_trainer_viewer/fragment74_header.o(.text);
         fragment74_TEXT_END = .;
         fragment74_TEXT_SIZE = ABSOLUTE(fragment74_TEXT_END - fragment74_TEXT_START);
         fragment74_DATA_START = .;
-        fragments_74_fragment74_header = .;
-        build/asm/jp/data/fragments/74/fragment74_header.o(.data);
-        fragments_74_fragment74_code = .;
-        build/assets/jp/fragments/74/fragment74_code.o(.data);
+        fragments_debug_trainer_viewer_fragment74_header = .;
+        build/asm/jp/data/fragments/debug_trainer_viewer/fragment74_header.o(.data);
+        fragments_debug_trainer_viewer_fragment74_code = .;
+        build/assets/jp/fragments/debug_trainer_viewer/fragment74_code.o(.data);
         fragment74_DATA_END = .;
         fragment74_DATA_SIZE = ABSOLUTE(fragment74_DATA_END - fragment74_DATA_START);
         fragment74_RODATA_START = .;
-        build/asm/jp/data/fragments/74/fragment74_header.o(.rodata);
+        build/asm/jp/data/fragments/debug_trainer_viewer/fragment74_header.o(.rodata);
         fragment74_RODATA_END = .;
         fragment74_RODATA_SIZE = ABSOLUTE(fragment74_RODATA_END - fragment74_RODATA_START);
     }
@@ -3186,7 +3186,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment74_BSS_START = .;
-        build/asm/jp/data/fragments/74/fragment74_header.o(.bss);
+        build/asm/jp/data/fragments/debug_trainer_viewer/fragment74_header.o(.bss);
         fragment74_BSS_END = .;
         fragment74_BSS_SIZE = ABSOLUTE(fragment74_BSS_END - fragment74_BSS_START);
     }
@@ -3202,18 +3202,18 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment75_TEXT_START = .;
-        build/asm/jp/data/fragments/75/fragment75_header.o(.text);
+        build/asm/jp/data/fragments/debug_ogawanoyu/fragment75_header.o(.text);
         fragment75_TEXT_END = .;
         fragment75_TEXT_SIZE = ABSOLUTE(fragment75_TEXT_END - fragment75_TEXT_START);
         fragment75_DATA_START = .;
-        fragments_75_fragment75_header = .;
-        build/asm/jp/data/fragments/75/fragment75_header.o(.data);
-        fragments_75_fragment75_code = .;
-        build/assets/jp/fragments/75/fragment75_code.o(.data);
+        fragments_debug_ogawanoyu_fragment75_header = .;
+        build/asm/jp/data/fragments/debug_ogawanoyu/fragment75_header.o(.data);
+        fragments_debug_ogawanoyu_fragment75_code = .;
+        build/assets/jp/fragments/debug_ogawanoyu/fragment75_code.o(.data);
         fragment75_DATA_END = .;
         fragment75_DATA_SIZE = ABSOLUTE(fragment75_DATA_END - fragment75_DATA_START);
         fragment75_RODATA_START = .;
-        build/asm/jp/data/fragments/75/fragment75_header.o(.rodata);
+        build/asm/jp/data/fragments/debug_ogawanoyu/fragment75_header.o(.rodata);
         fragment75_RODATA_END = .;
         fragment75_RODATA_SIZE = ABSOLUTE(fragment75_RODATA_END - fragment75_RODATA_START);
     }
@@ -3222,7 +3222,7 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment75_BSS_START = .;
-        build/asm/jp/data/fragments/75/fragment75_header.o(.bss);
+        build/asm/jp/data/fragments/debug_ogawanoyu/fragment75_header.o(.bss);
         fragment75_BSS_END = .;
         fragment75_BSS_SIZE = ABSOLUTE(fragment75_BSS_END - fragment75_BSS_START);
     }
@@ -3238,20 +3238,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment76_TEXT_START = .;
-        build/asm/jp/data/fragments/76/fragment76_header.o(.text);
-        build/asm/jp/fragments/76/fragment76_code.o(.text);
+        build/asm/jp/data/fragments/debug_ai_editor/fragment76_header.o(.text);
+        build/asm/jp/fragments/debug_ai_editor/fragment76_code.o(.text);
         fragment76_TEXT_END = .;
         fragment76_TEXT_SIZE = ABSOLUTE(fragment76_TEXT_END - fragment76_TEXT_START);
         fragment76_DATA_START = .;
-        fragments_76_fragment76_header = .;
-        build/asm/jp/data/fragments/76/fragment76_header.o(.data);
-        fragments_76_fragment76_code = .;
-        build/asm/jp/fragments/76/fragment76_code.o(.data);
+        fragments_debug_ai_editor_fragment76_header = .;
+        build/asm/jp/data/fragments/debug_ai_editor/fragment76_header.o(.data);
+        fragments_debug_ai_editor_fragment76_code = .;
+        build/asm/jp/fragments/debug_ai_editor/fragment76_code.o(.data);
         fragment76_DATA_END = .;
         fragment76_DATA_SIZE = ABSOLUTE(fragment76_DATA_END - fragment76_DATA_START);
         fragment76_RODATA_START = .;
-        build/asm/jp/data/fragments/76/fragment76_header.o(.rodata);
-        build/asm/jp/fragments/76/fragment76_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_ai_editor/fragment76_header.o(.rodata);
+        build/asm/jp/fragments/debug_ai_editor/fragment76_code.o(.rodata);
         fragment76_RODATA_END = .;
         fragment76_RODATA_SIZE = ABSOLUTE(fragment76_RODATA_END - fragment76_RODATA_START);
     }
@@ -3260,8 +3260,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment76_BSS_START = .;
-        build/asm/jp/data/fragments/76/fragment76_header.o(.bss);
-        build/asm/jp/fragments/76/fragment76_code.o(.bss);
+        build/asm/jp/data/fragments/debug_ai_editor/fragment76_header.o(.bss);
+        build/asm/jp/fragments/debug_ai_editor/fragment76_code.o(.bss);
         fragment76_BSS_END = .;
         fragment76_BSS_SIZE = ABSOLUTE(fragment76_BSS_END - fragment76_BSS_START);
     }
@@ -3277,20 +3277,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment77_TEXT_START = .;
-        build/asm/jp/data/fragments/77/fragment77_header.o(.text);
-        build/asm/jp/fragments/77/fragment77_code.o(.text);
+        build/asm/jp/data/fragments/debug_pokemon_editor/fragment77_header.o(.text);
+        build/asm/jp/fragments/debug_pokemon_editor/fragment77_code.o(.text);
         fragment77_TEXT_END = .;
         fragment77_TEXT_SIZE = ABSOLUTE(fragment77_TEXT_END - fragment77_TEXT_START);
         fragment77_DATA_START = .;
-        fragments_77_fragment77_header = .;
-        build/asm/jp/data/fragments/77/fragment77_header.o(.data);
-        fragments_77_fragment77_code = .;
-        build/asm/jp/fragments/77/fragment77_code.o(.data);
+        fragments_debug_pokemon_editor_fragment77_header = .;
+        build/asm/jp/data/fragments/debug_pokemon_editor/fragment77_header.o(.data);
+        fragments_debug_pokemon_editor_fragment77_code = .;
+        build/asm/jp/fragments/debug_pokemon_editor/fragment77_code.o(.data);
         fragment77_DATA_END = .;
         fragment77_DATA_SIZE = ABSOLUTE(fragment77_DATA_END - fragment77_DATA_START);
         fragment77_RODATA_START = .;
-        build/asm/jp/data/fragments/77/fragment77_header.o(.rodata);
-        build/asm/jp/fragments/77/fragment77_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_pokemon_editor/fragment77_header.o(.rodata);
+        build/asm/jp/fragments/debug_pokemon_editor/fragment77_code.o(.rodata);
         fragment77_RODATA_END = .;
         fragment77_RODATA_SIZE = ABSOLUTE(fragment77_RODATA_END - fragment77_RODATA_START);
     }
@@ -3299,8 +3299,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment77_BSS_START = .;
-        build/asm/jp/data/fragments/77/fragment77_header.o(.bss);
-        build/asm/jp/fragments/77/fragment77_code.o(.bss);
+        build/asm/jp/data/fragments/debug_pokemon_editor/fragment77_header.o(.bss);
+        build/asm/jp/fragments/debug_pokemon_editor/fragment77_code.o(.bss);
         fragment77_BSS_END = .;
         fragment77_BSS_SIZE = ABSOLUTE(fragment77_BSS_END - fragment77_BSS_START);
     }
@@ -3316,20 +3316,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment78_TEXT_START = .;
-        build/asm/jp/data/fragments/78/fragment78_header.o(.text);
-        build/asm/jp/fragments/78/fragment78_code.o(.text);
+        build/asm/jp/data/fragments/debug_gb_sram_editor/fragment78_header.o(.text);
+        build/asm/jp/fragments/debug_gb_sram_editor/fragment78_code.o(.text);
         fragment78_TEXT_END = .;
         fragment78_TEXT_SIZE = ABSOLUTE(fragment78_TEXT_END - fragment78_TEXT_START);
         fragment78_DATA_START = .;
-        fragments_78_fragment78_header = .;
-        build/asm/jp/data/fragments/78/fragment78_header.o(.data);
-        fragments_78_fragment78_code = .;
-        build/asm/jp/fragments/78/fragment78_code.o(.data);
+        fragments_debug_gb_sram_editor_fragment78_header = .;
+        build/asm/jp/data/fragments/debug_gb_sram_editor/fragment78_header.o(.data);
+        fragments_debug_gb_sram_editor_fragment78_code = .;
+        build/asm/jp/fragments/debug_gb_sram_editor/fragment78_code.o(.data);
         fragment78_DATA_END = .;
         fragment78_DATA_SIZE = ABSOLUTE(fragment78_DATA_END - fragment78_DATA_START);
         fragment78_RODATA_START = .;
-        build/asm/jp/data/fragments/78/fragment78_header.o(.rodata);
-        build/asm/jp/fragments/78/fragment78_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_gb_sram_editor/fragment78_header.o(.rodata);
+        build/asm/jp/fragments/debug_gb_sram_editor/fragment78_code.o(.rodata);
         fragment78_RODATA_END = .;
         fragment78_RODATA_SIZE = ABSOLUTE(fragment78_RODATA_END - fragment78_RODATA_START);
     }
@@ -3338,8 +3338,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment78_BSS_START = .;
-        build/asm/jp/data/fragments/78/fragment78_header.o(.bss);
-        build/asm/jp/fragments/78/fragment78_code.o(.bss);
+        build/asm/jp/data/fragments/debug_gb_sram_editor/fragment78_header.o(.bss);
+        build/asm/jp/fragments/debug_gb_sram_editor/fragment78_code.o(.bss);
         fragment78_BSS_END = .;
         fragment78_BSS_SIZE = ABSOLUTE(fragment78_BSS_END - fragment78_BSS_START);
     }
@@ -3355,22 +3355,22 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment79_TEXT_START = .;
-        build/asm/jp/data/fragments/79/fragment79_header.o(.text);
-        build/asm/jp/fragments/79/fragment79_code.o(.text);
+        build/asm/jp/data/fragments/battle_engine/fragment79_header.o(.text);
+        build/asm/jp/fragments/battle_engine/fragment79_code.o(.text);
         fragment79_TEXT_END = .;
         fragment79_TEXT_SIZE = ABSOLUTE(fragment79_TEXT_END - fragment79_TEXT_START);
         fragment79_DATA_START = .;
-        fragments_79_fragment79_header = .;
-        build/asm/jp/data/fragments/79/fragment79_header.o(.data);
-        fragments_79_fragment79_code = .;
-        build/asm/jp/fragments/79/fragment79_code.o(.data);
-        fragments_79_fragment79_data_data = .;
-        build/asm/jp/data/fragments/79/fragment79_data.data.o(.data);
+        fragments_battle_engine_fragment79_header = .;
+        build/asm/jp/data/fragments/battle_engine/fragment79_header.o(.data);
+        fragments_battle_engine_fragment79_code = .;
+        build/asm/jp/fragments/battle_engine/fragment79_code.o(.data);
+        fragments_battle_engine_fragment79_data_data = .;
+        build/asm/jp/data/fragments/battle_engine/fragment79_data.data.o(.data);
         fragment79_DATA_END = .;
         fragment79_DATA_SIZE = ABSOLUTE(fragment79_DATA_END - fragment79_DATA_START);
         fragment79_RODATA_START = .;
-        build/asm/jp/data/fragments/79/fragment79_header.o(.rodata);
-        build/asm/jp/fragments/79/fragment79_code.o(.rodata);
+        build/asm/jp/data/fragments/battle_engine/fragment79_header.o(.rodata);
+        build/asm/jp/fragments/battle_engine/fragment79_code.o(.rodata);
         fragment79_RODATA_END = .;
         fragment79_RODATA_SIZE = ABSOLUTE(fragment79_RODATA_END - fragment79_RODATA_START);
     }
@@ -3379,8 +3379,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment79_BSS_START = .;
-        build/asm/jp/data/fragments/79/fragment79_header.o(.bss);
-        build/asm/jp/fragments/79/fragment79_code.o(.bss);
+        build/asm/jp/data/fragments/battle_engine/fragment79_header.o(.bss);
+        build/asm/jp/fragments/battle_engine/fragment79_code.o(.bss);
         fragment79_BSS_END = .;
         fragment79_BSS_SIZE = ABSOLUTE(fragment79_BSS_END - fragment79_BSS_START);
     }
@@ -3396,20 +3396,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment80_TEXT_START = .;
-        build/asm/jp/data/fragments/80/fragment80_header.o(.text);
-        build/asm/jp/fragments/80/fragment80_code.o(.text);
+        build/asm/jp/data/fragments/battle_order_select_support/fragment80_header.o(.text);
+        build/asm/jp/fragments/battle_order_select_support/fragment80_code.o(.text);
         fragment80_TEXT_END = .;
         fragment80_TEXT_SIZE = ABSOLUTE(fragment80_TEXT_END - fragment80_TEXT_START);
         fragment80_DATA_START = .;
-        fragments_80_fragment80_header = .;
-        build/asm/jp/data/fragments/80/fragment80_header.o(.data);
-        fragments_80_fragment80_code = .;
-        build/asm/jp/fragments/80/fragment80_code.o(.data);
+        fragments_battle_order_select_support_fragment80_header = .;
+        build/asm/jp/data/fragments/battle_order_select_support/fragment80_header.o(.data);
+        fragments_battle_order_select_support_fragment80_code = .;
+        build/asm/jp/fragments/battle_order_select_support/fragment80_code.o(.data);
         fragment80_DATA_END = .;
         fragment80_DATA_SIZE = ABSOLUTE(fragment80_DATA_END - fragment80_DATA_START);
         fragment80_RODATA_START = .;
-        build/asm/jp/data/fragments/80/fragment80_header.o(.rodata);
-        build/asm/jp/fragments/80/fragment80_code.o(.rodata);
+        build/asm/jp/data/fragments/battle_order_select_support/fragment80_header.o(.rodata);
+        build/asm/jp/fragments/battle_order_select_support/fragment80_code.o(.rodata);
         fragment80_RODATA_END = .;
         fragment80_RODATA_SIZE = ABSOLUTE(fragment80_RODATA_END - fragment80_RODATA_START);
     }
@@ -3418,8 +3418,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment80_BSS_START = .;
-        build/asm/jp/data/fragments/80/fragment80_header.o(.bss);
-        build/asm/jp/fragments/80/fragment80_code.o(.bss);
+        build/asm/jp/data/fragments/battle_order_select_support/fragment80_header.o(.bss);
+        build/asm/jp/fragments/battle_order_select_support/fragment80_code.o(.bss);
         fragment80_BSS_END = .;
         fragment80_BSS_SIZE = ABSOLUTE(fragment80_BSS_END - fragment80_BSS_START);
     }
@@ -3549,20 +3549,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment84_TEXT_START = .;
-        build/asm/jp/data/fragments/84/fragment84_header.o(.text);
-        build/asm/jp/fragments/84/fragment84_code.o(.text);
+        build/asm/jp/data/fragments/debug_making_vs/fragment84_header.o(.text);
+        build/asm/jp/fragments/debug_making_vs/fragment84_code.o(.text);
         fragment84_TEXT_END = .;
         fragment84_TEXT_SIZE = ABSOLUTE(fragment84_TEXT_END - fragment84_TEXT_START);
         fragment84_DATA_START = .;
-        fragments_84_fragment84_header = .;
-        build/asm/jp/data/fragments/84/fragment84_header.o(.data);
-        fragments_84_fragment84_code = .;
-        build/asm/jp/fragments/84/fragment84_code.o(.data);
+        fragments_debug_making_vs_fragment84_header = .;
+        build/asm/jp/data/fragments/debug_making_vs/fragment84_header.o(.data);
+        fragments_debug_making_vs_fragment84_code = .;
+        build/asm/jp/fragments/debug_making_vs/fragment84_code.o(.data);
         fragment84_DATA_END = .;
         fragment84_DATA_SIZE = ABSOLUTE(fragment84_DATA_END - fragment84_DATA_START);
         fragment84_RODATA_START = .;
-        build/asm/jp/data/fragments/84/fragment84_header.o(.rodata);
-        build/asm/jp/fragments/84/fragment84_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_making_vs/fragment84_header.o(.rodata);
+        build/asm/jp/fragments/debug_making_vs/fragment84_code.o(.rodata);
         fragment84_RODATA_END = .;
         fragment84_RODATA_SIZE = ABSOLUTE(fragment84_RODATA_END - fragment84_RODATA_START);
     }
@@ -3571,8 +3571,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment84_BSS_START = .;
-        build/asm/jp/data/fragments/84/fragment84_header.o(.bss);
-        build/asm/jp/fragments/84/fragment84_code.o(.bss);
+        build/asm/jp/data/fragments/debug_making_vs/fragment84_header.o(.bss);
+        build/asm/jp/fragments/debug_making_vs/fragment84_code.o(.bss);
         fragment84_BSS_END = .;
         fragment84_BSS_SIZE = ABSOLUTE(fragment84_BSS_END - fragment84_BSS_START);
     }
@@ -3588,20 +3588,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment85_TEXT_START = .;
-        build/asm/jp/data/fragments/85/fragment85_header.o(.text);
-        build/asm/jp/fragments/85/fragment85_code.o(.text);
+        build/asm/jp/data/fragments/debug_message_debug/fragment85_header.o(.text);
+        build/asm/jp/fragments/debug_message_debug/fragment85_code.o(.text);
         fragment85_TEXT_END = .;
         fragment85_TEXT_SIZE = ABSOLUTE(fragment85_TEXT_END - fragment85_TEXT_START);
         fragment85_DATA_START = .;
-        fragments_85_fragment85_header = .;
-        build/asm/jp/data/fragments/85/fragment85_header.o(.data);
-        fragments_85_fragment85_code = .;
-        build/asm/jp/fragments/85/fragment85_code.o(.data);
+        fragments_debug_message_debug_fragment85_header = .;
+        build/asm/jp/data/fragments/debug_message_debug/fragment85_header.o(.data);
+        fragments_debug_message_debug_fragment85_code = .;
+        build/asm/jp/fragments/debug_message_debug/fragment85_code.o(.data);
         fragment85_DATA_END = .;
         fragment85_DATA_SIZE = ABSOLUTE(fragment85_DATA_END - fragment85_DATA_START);
         fragment85_RODATA_START = .;
-        build/asm/jp/data/fragments/85/fragment85_header.o(.rodata);
-        build/asm/jp/fragments/85/fragment85_code.o(.rodata);
+        build/asm/jp/data/fragments/debug_message_debug/fragment85_header.o(.rodata);
+        build/asm/jp/fragments/debug_message_debug/fragment85_code.o(.rodata);
         fragment85_RODATA_END = .;
         fragment85_RODATA_SIZE = ABSOLUTE(fragment85_RODATA_END - fragment85_RODATA_START);
     }
@@ -3610,8 +3610,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment85_BSS_START = .;
-        build/asm/jp/data/fragments/85/fragment85_header.o(.bss);
-        build/asm/jp/fragments/85/fragment85_code.o(.bss);
+        build/asm/jp/data/fragments/debug_message_debug/fragment85_header.o(.bss);
+        build/asm/jp/fragments/debug_message_debug/fragment85_code.o(.bss);
         fragment85_BSS_END = .;
         fragment85_BSS_SIZE = ABSOLUTE(fragment85_BSS_END - fragment85_BSS_START);
     }
@@ -3627,20 +3627,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment86_TEXT_START = .;
-        build/asm/jp/data/fragments/86/fragment86_header.o(.text);
-        build/asm/jp/fragments/86/fragment86_code.o(.text);
+        build/asm/jp/data/fragments/demo_battle_driver/fragment86_header.o(.text);
+        build/asm/jp/fragments/demo_battle_driver/fragment86_code.o(.text);
         fragment86_TEXT_END = .;
         fragment86_TEXT_SIZE = ABSOLUTE(fragment86_TEXT_END - fragment86_TEXT_START);
         fragment86_DATA_START = .;
-        fragments_86_fragment86_header = .;
-        build/asm/jp/data/fragments/86/fragment86_header.o(.data);
-        fragments_86_fragment86_code = .;
-        build/asm/jp/fragments/86/fragment86_code.o(.data);
+        fragments_demo_battle_driver_fragment86_header = .;
+        build/asm/jp/data/fragments/demo_battle_driver/fragment86_header.o(.data);
+        fragments_demo_battle_driver_fragment86_code = .;
+        build/asm/jp/fragments/demo_battle_driver/fragment86_code.o(.data);
         fragment86_DATA_END = .;
         fragment86_DATA_SIZE = ABSOLUTE(fragment86_DATA_END - fragment86_DATA_START);
         fragment86_RODATA_START = .;
-        build/asm/jp/data/fragments/86/fragment86_header.o(.rodata);
-        build/asm/jp/fragments/86/fragment86_code.o(.rodata);
+        build/asm/jp/data/fragments/demo_battle_driver/fragment86_header.o(.rodata);
+        build/asm/jp/fragments/demo_battle_driver/fragment86_code.o(.rodata);
         fragment86_RODATA_END = .;
         fragment86_RODATA_SIZE = ABSOLUTE(fragment86_RODATA_END - fragment86_RODATA_START);
     }
@@ -3649,8 +3649,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment86_BSS_START = .;
-        build/asm/jp/data/fragments/86/fragment86_header.o(.bss);
-        build/asm/jp/fragments/86/fragment86_code.o(.bss);
+        build/asm/jp/data/fragments/demo_battle_driver/fragment86_header.o(.bss);
+        build/asm/jp/fragments/demo_battle_driver/fragment86_code.o(.bss);
         fragment86_BSS_END = .;
         fragment86_BSS_SIZE = ABSOLUTE(fragment86_BSS_END - fragment86_BSS_START);
     }
@@ -3666,20 +3666,20 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment87_TEXT_START = .;
-        build/asm/jp/data/fragments/87/fragment87_header.o(.text);
-        build/asm/jp/fragments/87/fragment87_code.o(.text);
+        build/asm/jp/data/fragments/my_room_decor/fragment87_header.o(.text);
+        build/asm/jp/fragments/my_room_decor/fragment87_code.o(.text);
         fragment87_TEXT_END = .;
         fragment87_TEXT_SIZE = ABSOLUTE(fragment87_TEXT_END - fragment87_TEXT_START);
         fragment87_DATA_START = .;
-        fragments_87_fragment87_header = .;
-        build/asm/jp/data/fragments/87/fragment87_header.o(.data);
-        fragments_87_fragment87_code = .;
-        build/asm/jp/fragments/87/fragment87_code.o(.data);
+        fragments_my_room_decor_fragment87_header = .;
+        build/asm/jp/data/fragments/my_room_decor/fragment87_header.o(.data);
+        fragments_my_room_decor_fragment87_code = .;
+        build/asm/jp/fragments/my_room_decor/fragment87_code.o(.data);
         fragment87_DATA_END = .;
         fragment87_DATA_SIZE = ABSOLUTE(fragment87_DATA_END - fragment87_DATA_START);
         fragment87_RODATA_START = .;
-        build/asm/jp/data/fragments/87/fragment87_header.o(.rodata);
-        build/asm/jp/fragments/87/fragment87_code.o(.rodata);
+        build/asm/jp/data/fragments/my_room_decor/fragment87_header.o(.rodata);
+        build/asm/jp/fragments/my_room_decor/fragment87_code.o(.rodata);
         fragment87_RODATA_END = .;
         fragment87_RODATA_SIZE = ABSOLUTE(fragment87_RODATA_END - fragment87_RODATA_START);
     }
@@ -3688,8 +3688,8 @@ SECTIONS
     {
         FILL(0x00000000);
         fragment87_BSS_START = .;
-        build/asm/jp/data/fragments/87/fragment87_header.o(.bss);
-        build/asm/jp/fragments/87/fragment87_code.o(.bss);
+        build/asm/jp/data/fragments/my_room_decor/fragment87_header.o(.bss);
+        build/asm/jp/fragments/my_room_decor/fragment87_code.o(.bss);
         fragment87_BSS_END = .;
         fragment87_BSS_SIZE = ABSOLUTE(fragment87_BSS_END - fragment87_BSS_START);
     }
