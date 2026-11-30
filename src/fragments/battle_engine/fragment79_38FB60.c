@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-#ifdef VERSION_US
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern u8 *D_84193DD0;
@@ -710,8 +709,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 
 
-
-
 void func_84121CAC(u8 *arg0) {
     s32 i;
     ActorOscillationStep angles = D_84183CB8;
@@ -728,12 +725,6 @@ void func_84121CAC(u8 *arg0) {
         func_8003F2C4(*(s32 *)(arg0 + 0x5C0), (s32)(arg0 + 0x2D8 + i * 0x170), *(s16 *)(arg0 + 0x40));
     }
 }
-
-
-
-
-
-
 
 
 void func_84121DE8(u8 *arg0) {
@@ -805,9 +796,6 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void BattleAnim_Vec3fSetPolarXZ(void *, f32, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
-
-
-
 
 
 void func_84122448(u8 *arg0) {
@@ -892,7 +880,6 @@ void func_84122A78(void *arg0) {
 
 /* mkdraft:func_84122AB8 begin */
 extern f32 D_80087E50[];
-
 
 
 void func_84122AB8(u8 *arg0) {
@@ -1283,7 +1270,6 @@ extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
 extern void func_841204BC(void *, s32, s32, s32, f32);
 
 
-
 void func_84123B08(u8 *arg0) {
     f32 sp44[3];
     f32 temp_fv0;
@@ -1377,7 +1363,6 @@ void func_84123EB0(u8 *arg0) {
             *(f32 *)(arg0 + 0x60C), *(f32 *)(arg0 + 0x60C));
     }
 }
-
 
 
 void BattleAnim_InitMovementByType(u8 *arg0, s32 arg1) {
@@ -1527,4 +1512,3 @@ void BattleAnim_UpdateMovementByType(u8 *arg0, s32 arg1) {
             break;
     }
 }
-#endif

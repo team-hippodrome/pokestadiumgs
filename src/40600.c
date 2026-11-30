@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "40600.h"
 
-#ifdef VERSION_US
 
 void geo_layout_cmd_branch_and_link(void)
 {
@@ -444,4 +443,3 @@ void *process_geo_layout(S1_MemoryBlock *pool, void *script) {
     return D_80126454;
 }
 
-#endif

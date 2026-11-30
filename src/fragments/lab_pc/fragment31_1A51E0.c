@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
 
-#ifdef VERSION_US
 
 extern void *D_8800EF54;
 extern s16 D_8800EF58;
@@ -46,4 +45,3 @@ extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 void func_882320F0(void) {
     func_88005B60(8, LabPC_DrawCrossColumnListMoveHighlights, LabPC_DrawCrossColumnListMoveEntry, func_8820908C);
 }
-#endif

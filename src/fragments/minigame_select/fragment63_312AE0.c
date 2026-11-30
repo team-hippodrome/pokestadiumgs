@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 void func_87E0F170(void) {
     extern u32 D_87E1EBB8;
     u8 *base = (u8 *)(u32)D_87E1EBB8;
@@ -15,7 +14,6 @@ extern u32 D_87E1EBB8;
 void func_87E0F188(s32 arg0) { u8 *base = (u8 *)(u32)D_87E1EBB8; if ((*(s32 *)base != arg0) && ((*(s8 *)(base + 4) & 1) == 0)) { *(s32 *)base = arg0; *(s16 *)(base + 6) = 0; *(u8 *)(base + 4) = 1; } }
 
 extern u32 D_87E1EBB8;
-
 
 
 s32 func_87E0F1C4(void)
@@ -90,7 +88,6 @@ void func_87E0F288(void *arg0, s32 arg1) {
 extern void *D_87F119DC;
 extern f32 D_80088E50[];
 extern void func_87E0F288(void *, s32);
-
 
 
 void func_87E0F33C(void) {
@@ -216,7 +213,6 @@ extern u8 D_800CE060[];
 extern void func_87E0F288(void *, s32);
 extern void func_87E0F740(u8 *, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-
 
 
 void func_87E0F74C(s32 arg0, void *arg1)
@@ -996,7 +992,6 @@ s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec) {
 /* mkdraft:func_87E1162C begin */
 
 
-
 void func_87E1162C(s32 *arg0, s32 *arg1, s32 *arg2) {
     s32 advance;
     u8 *node;
@@ -1300,4 +1295,3 @@ extern void func_87F0277C(void);
 void func_87E120F8(void) {
     func_87F0277C();
 }
-#endif

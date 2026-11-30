@@ -1,8 +1,6 @@
 #include "229E0.h"
 #include "26CC0.h"
 
-#ifdef VERSION_US
-
 
 extern s32 func_80018B78(s32 arg0);
 extern void func_8002AAFC(s32);
@@ -315,4 +313,3 @@ void func_80026938(u16 arg0) {
     D_80090B70 = entry->first;
 }
 
-#endif

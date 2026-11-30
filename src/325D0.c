@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "325D0.h"
 
-#ifdef VERSION_US
 
 void GbAudio_QueueRegisterWrite(u16 address, u8 value, u16 delay) {
     u8 index = address;
@@ -23,9 +22,7 @@ u8 GbAudio_GetRegisterValue(u16 arg0)
 extern GbPulse1State D_800D26B0;
 
 
-
 extern GbNoiseState D_800D2730;
-
 
 
 void func_80031A6C(s32 arg0, void *arg1)
@@ -103,7 +100,6 @@ void func_80031A6C(s32 arg0, void *arg1)
 s16 func_80031F00();                                /* extern */
 s16 func_80032A28();                                /* extern */
 void func_80031E6C(u16);                            /* extern */
-
 
 
 s32 func_80031C84(s16 *arg0, s32 arg1) {
@@ -648,4 +644,3 @@ s16 func_80032A28(void) {
     return sample;
 }
 
-#endif

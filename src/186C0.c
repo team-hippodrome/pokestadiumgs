@@ -5,7 +5,6 @@
 // Audio thread update (Majora's Mask audio_thread.c order) onwards; split from 14640.c at
 // func_80017AC0, which starts 16-aligned right after 14640.c's .data and .rodata end padding.
 
-#ifdef VERSION_US
 extern u8 D_8011BE90[];
 extern u8 *D_80121EDC[];
 extern void *D_80122A28;
@@ -447,8 +446,6 @@ void func_80018810(void) {
     D_8011BE90[0x6315] = D_8011BE90[0x6314];
     D_8011BE90[0x6316] = 0;
 }
-
-
 
 
 extern void func_80018078(AudioCmd *);
@@ -1008,4 +1005,3 @@ u32 func_800194A0(void) {
 void func_8001951C(void) {
     func_80018620();
 }
-#endif

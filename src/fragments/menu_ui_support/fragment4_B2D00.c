@@ -3,7 +3,6 @@
 #include "fragment4.h"
 
 
-#ifdef VERSION_US
 // Named bits in the selection script's flag word at offset 16.
 
 extern u8 *func_818054D0(void *, u8);
@@ -562,4 +561,3 @@ void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-#endif

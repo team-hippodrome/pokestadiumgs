@@ -2,7 +2,6 @@
 #include "728D0.h"
 
 
-#ifdef VERSION_US
 s32 func_80071CD0(s32 arg0, s32 arg1) {
     return *((u8 *)arg0 + (arg1 / 8)) & (1 << (7 - (arg1 % 8)));
 }
@@ -115,4 +114,3 @@ void func_80071E48(u8 *dst, u8 *src) {
 
     *(u16 *)(dst + 0x26) = *(u16 *)(dst + 0x28);
 }
-#endif

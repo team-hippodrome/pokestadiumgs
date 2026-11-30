@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "39C70.h"
 
-#ifdef VERSION_US
 
 void func_80039070(s32 arg0) { *(s32 *)((u8 *)&D_80124F68 + 0x10A0) = 0; *((u8 *)&D_80124F68 + 0x1080) = 0; MtxF_Identity((f32 *)&D_80124F68); if (arg0 == 0) { *(s32 *)((u8 *)&D_80124F68 + 0x1000) = (s32)Gfx_AllocDisplayList(0x40); } else { *(s32 *)((u8 *)&D_80124F68 + 0x1000) = arg0; } MtxF_ToFixed((void *)*(s32 *)((u8 *)&D_80124F68 + 0x1000), (S1_MtxF *)&D_80124F68); }
 
@@ -531,7 +530,6 @@ extern void func_8003D888(s16, Mtx *);
 extern void func_8003A370(s32);
 
 
-
 void func_8003B350(u8 *arg0) {
     s32 pad[2];
     S1_MtxF *matrix;
@@ -982,4 +980,3 @@ S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out) {
     return NULL;
 }
 
-#endif

@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Util_Free(s32);
 extern void func_8821CE40(s32);
 extern void main_pool_pop_state(s32);
@@ -889,7 +888,6 @@ void func_8820ECE8(u8 arg0, u8 *arg1) {
 }
 
 
-
 // Draws the arg1 visible rows of the record list for `slot`: each row covers x..x+222
 // and is 25 pixels tall, plus a 1-pixel separator line drawn just below it.
 
@@ -1192,7 +1190,6 @@ void func_8820F74C(s16 arg0, s16 arg1, u8 *arg2, u8 arg3) {
 extern s32 func_88005CC0(s32, void*);
 
 
-
 void func_8820F7EC(u8 slot, u8 limit) {
     u8* item;
     s16 x;
@@ -1439,4 +1436,3 @@ void func_8820FDF8(void) {
     }
 }
 
-#endif

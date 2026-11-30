@@ -2,7 +2,6 @@
 #include "1C2D0.h"
 
 
-#ifdef VERSION_US
 extern void func_8001CA3C(void *);
 void AudioChannel_Update(void *arg0, s32 updateVolume, s32 updateFrequency) {
     typedef struct { u8 frequency:1; u8 volume:1; u8 pan:1; u8 other:5; } ChannelUpdateFlags;
@@ -288,4 +287,3 @@ read_envelope:
     if (adsr->current > 1.0f) { return 1.0f; }
     return adsr->current;
 }
-#endif

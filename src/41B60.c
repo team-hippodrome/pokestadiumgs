@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "41B60.h"
 
-#ifdef VERSION_US
 
 void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 adjustment) {
     s32 i;
@@ -236,7 +235,6 @@ void PokeIcon_LoadResourceList(SceneWorkerMessage *message) {
 // after func_80041430 returns the fragment.
 
 
-
 void func_8004186C(void *arg0)
 {
     u8 *base;
@@ -434,7 +432,6 @@ void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) {
 /* mkdraft:func_80041FD0 begin */
 extern s32 func_8004B98C(s32);
 extern Result_8004B9E0 func_8004B9E0(s32);
-
 
 
 s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
@@ -775,4 +772,3 @@ S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) {
 
 s32 func_80042ADC(u8 *arg0) { s32 result = -1; if (arg0 != NULL) result = arg0[2] & 0xF; return result; }
 
-#endif

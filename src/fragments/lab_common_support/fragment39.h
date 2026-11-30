@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Unk88A00248Slots {
     /* 0x0 */ u8 **slots;
@@ -40,17 +39,13 @@ typedef struct Unk88A00248Entry {
     /* 0x05 */ u8 unk5[0x5B];
 } Unk88A00248Entry; // size = 0x60
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Unk88A00248Entry **arg3, u8 n, u8 arg5);
 void func_88A0057C(void);
 u8 * func_88A00710(s32 arg0, s16 arg1);
 u8 func_88A007BC(s32 arg0);
 s32 func_88A0083C(u8 *arg0);
 void func_88A00938(u8 *arg0);
-#endif
 
 #endif // _FRAGMENT39_H_

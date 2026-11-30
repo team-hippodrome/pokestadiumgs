@@ -2,7 +2,6 @@
 #include "44E70.h"
 
 
-#ifdef VERSION_US
 extern S1_unk_D_800A7440 *GfxRect_SetBounds(S1_unk_D_800A7440 *, s16, s16, s16, s16);
 extern s32 GfxRect_ClipToScissor(S1_unk_D_800A7440 *);
 extern Gfx *D_800D0510;
@@ -372,4 +371,3 @@ void Gfx_SetViewportDimensions(void *arg0, s16 arg1, s16 arg2) {
     (*(s16 *)((u8 *)(arg0) + (4))) = 0x1FF;
     (*(s16 *)((u8 *)(arg0) + (6))) = 0;
 }
-#endif

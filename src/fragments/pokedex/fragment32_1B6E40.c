@@ -2,9 +2,6 @@
 #include "fragment32.h"
 
 
-#ifdef VERSION_US
-
-
 void func_88305B30(State_88305B30 *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4) {
     arg0->current.x = arg1;
     arg0->current.y = arg2;
@@ -60,8 +57,6 @@ extern void func_800226C0(s32);
 extern void func_80026068(u32);
 extern void func_8830058C(u8);
 extern void func_88307FB0(void *);
-
-
 
 
 void func_88305CA8(void) {
@@ -281,7 +276,6 @@ extern void func_88001C24(void *arg0, u16 arg1, u8 arg2);
 extern void func_88001D0C(void *arg0);
 extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
 extern void func_88306430(void);
-
 
 
 void func_883064C8(s32 arg0)
@@ -513,4 +507,3 @@ void func_88306B24(void) {
     }
     func_883064C8(*(s32 *)D_88601890);
 }
-#endif

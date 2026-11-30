@@ -3,7 +3,6 @@
 
 extern s32 func_80062CE0(u8);
 
-#ifdef VERSION_US
 s32 func_82F00020(u32 arg0) {
     switch (arg0) {
     case 7:
@@ -50,7 +49,6 @@ s32 func_82F00020(u32 arg0) {
 
 extern s32 func_80064800(u8 arg0);
 extern s32 Pokemon_GetMoveLearnLevelForVersion(u8 version, u8 species, u8 move, u8 level);
-
 
 
 void func_82F001CC(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -121,7 +119,6 @@ s32 func_8004C54C(s32 index, s32 value);
 
 u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
 void func_82F001CC(u8 *, u8 *, s32);
-
 
 
 s32 func_82F00460(u8 *arg0) {
@@ -334,7 +331,6 @@ void func_82F00A3C(void *arg0, s32 arg1) {
 extern void func_800226C0(s32);
 extern s32 func_80062F98(u8);
 extern s32 func_80063044(u8);
-
 
 
 void func_82F00B28(void *arg0, s32 arg1) {
@@ -651,7 +647,6 @@ extern s32 func_8005DF20(s32);
 // and the word-aligned copy are established.
 
 
-
 s32 func_82F01A5C(void *arg0) {
     unk_func_82F01A5C *out;
     u8 *record;
@@ -866,4 +861,3 @@ s32 fragment8_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x544D434E);
     return 0;
 }
-#endif

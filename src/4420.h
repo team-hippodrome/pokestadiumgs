@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct S1_JpegMarkerState4420 {
     u8 chromaSubsamplingMode;
@@ -44,11 +43,8 @@ typedef struct { u32 offset; u32 size; s32 cachedPtr; u32 pad; } BinFile;
 
 typedef struct { u32 raw0; u32 romStart; u32 total_size; u32 num_files; BinFile files[1]; } BinArchive;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 u16 Jpeg_ReadBigEndianU16(const u8 *arg0);
 void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1);
 void func_800039C8(S1_UnkStruct80001380jpeg *arg0, void *arg1);
@@ -69,6 +65,5 @@ void func_80004718(s32 arg0, u8 *arg1);
 void func_800049B8(void);
 void func_80004B78(void);
 s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number);
-#endif
 
 #endif // _4420_H_

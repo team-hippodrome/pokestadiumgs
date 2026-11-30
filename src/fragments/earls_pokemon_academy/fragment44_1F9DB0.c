@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 extern u8 func_80062D98(u8);
 s32 func_8AF0BB40(s16 move) {
     s32 result = 1;
@@ -58,7 +57,6 @@ void func_8AF0BBF0(void *arg0) {
 extern int sprintf(char *, const char *, ...);
 extern s32 func_8004C594(s32 index, s32 value);
 extern void *func_8004C8A0(void *dst, s32 size, s32 arg2, s32 arg3);
-
 
 
 void func_8AF0BD2C(void *arg0) {
@@ -167,8 +165,6 @@ extern u8 func_80062E10(u8 arg0);
 extern u8 func_80062D98(u8 arg0);
 extern s16 func_8AF01530(s16 arg0);
 extern int sprintf(char *, const char *, ...);
-
-
 
 
 void func_8AF0C1D8(void *arg0) {
@@ -294,7 +290,6 @@ s32 func_8AF0C5BC(s16 arg0, s16 arg1) {
 }
 
 /* mkdraft:func_8AF0C6F8 begin */
-
 
 
 s16 func_8AF0C6F8(u8 *arg0) {
@@ -983,7 +978,6 @@ extern u8 D_8AF2EC08[];
 extern u8 D_8AF2EC80[];
 
 
-
 s16 func_8AF0E190(void) {
     s16 result;
     UNUSED s16 pad1;
@@ -1315,4 +1309,3 @@ void func_8AF0E838(void) {
     }
     func_8004B314(D_8AF2F992, D_8AF2F994, 0x6E, 0x1E);
 }
-#endif

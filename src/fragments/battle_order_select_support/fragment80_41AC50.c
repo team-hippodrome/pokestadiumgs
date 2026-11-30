@@ -2,7 +2,6 @@
 #include "fragment80.h"
 
 
-#ifdef VERSION_US
 /* Original debug text preceding this translation unit's move-effect table. */
 const char D_84203890[] = "GuessMaxDamage\n";
 const char D_842038A0[] = "CalcBattleValue\n";
@@ -415,7 +414,6 @@ extern F84202744Entry D_84203A88[];
 extern F842029A8Record *D_84203B54;
 
 
-
 void func_84202BD0(F84202744State *state) {
     s32 i;
     s32 best_score = -1;
@@ -636,4 +634,3 @@ u8 func_84203494(void) {
 u8 func_842034A0(void) {
     return D_842034E8;
 }
-#endif

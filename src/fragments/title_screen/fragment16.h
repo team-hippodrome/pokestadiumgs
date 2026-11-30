@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 r;
@@ -35,12 +34,9 @@ typedef struct {
     s16 alpha;
 } Fragment16Fade;
 
-#endif
-
 
 /* Function prototypes */
 void func_82000DE0(void);
-#ifdef VERSION_US
 void func_82000DE8(void);
 void Fragment16_DrawVersionStamp(void);
 void Fragment16_DrawSelectionList(void);
@@ -66,6 +62,5 @@ s32 func_82000D10(s32 arg0, u8 *arg1);
 s32 func_82000D24(s32 arg0, void *arg1);
 s32 func_82000D64(s32 arg0, void *arg1);
 s32 func_82000D80(s32 arg0, void *arg1);
-#endif
 
 #endif // _FRAGMENT16_H_

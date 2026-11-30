@@ -2,7 +2,6 @@
 #include "fragment40.h"
 
 
-#ifdef VERSION_US
 s32 func_88B04380(u8 arg0) {
     // FAKE: the whole body must stay on one source line; split over lines (same tokens) it does not match (diff score 60)
     struct unk_D_88B05BE0 { u16 pad; u16 value; }; struct unk_D_88B05BE0 *p = (struct unk_D_88B05BE0 *)D_88B05BE0; s32 result = 0; while (result < 34) { if (arg0 == p->value) break; result++; p++; } return result & 0xFF;
@@ -58,7 +57,6 @@ extern u32 D_88B05F64;
 extern void *func_88B04420(u16 arg0);
 extern s32 func_8004C54C(s32 index, s32 value);
 extern u32 Credits_RandomRange(u32 arg0);
-
 
 
 s32 func_88B044D0(s32 arg0) {
@@ -262,7 +260,6 @@ u32 func_88B04BB4(void) {
 extern s32 HAL_Strcmp(s8 *, s8 *);
 extern s8 D_8800686D[];
 extern u8 D_88006868[];
-
 
 
 s32 func_88B04C38(u16 arg0) {
@@ -540,7 +537,6 @@ extern s32 func_8004C54C(s32 index, s32 value);
 extern void *func_88B04420(u16);
 
 
-
 void func_88B05650(s16 *arg0) {
     if ((0x122 == D_88B05F6C) || (0x122 == D_88B05F6E)) {
         *arg0 = 0x1F;
@@ -599,4 +595,3 @@ void func_88B05650(s16 *arg0) {
     }
 }
 /* mkdraft:func_88B05650 end */
-#endif

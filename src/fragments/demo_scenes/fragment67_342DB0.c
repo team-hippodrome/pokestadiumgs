@@ -2,8 +2,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
-
 extern f32 D_80088E50[];
 extern Gfx *D_800D0510;
 
@@ -133,7 +131,6 @@ extern void func_829062B0(s32);
 extern Gfx *D_800D0510;
 
 
-
 void func_82906808(void) {
     u8 *texture;
     u8 *entry;
@@ -164,4 +161,3 @@ void func_82906808(void) {
     }
 }
 /* mkdraft:func_82906808 end */
-#endif

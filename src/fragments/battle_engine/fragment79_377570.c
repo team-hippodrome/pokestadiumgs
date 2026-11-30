@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 // One entry per script command: handler and command length in bytes.
 
 void func_84107CE0(void) {
@@ -360,4 +359,3 @@ ScriptCommand D_8416A218[] = {
     { func_84108630, 4 },
     { NULL, 0 },
 };
-#endif

@@ -13,7 +13,6 @@ typedef struct unk_D_81700DB0 {
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 void fragment18_main(u8 *arg0);
 s32 func_817000A4(void);
 void func_81700190(void *arg0);
@@ -26,6 +25,5 @@ s32 func_81700C0C(s32 arg0);
 s32 func_81700C70(s32 arg0);
 s32 func_81700CDC(s32 arg0);
 s32 func_81700D44(s32 arg0);
-#endif
 
 #endif // _FRAGMENT18_H_

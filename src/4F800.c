@@ -2,7 +2,6 @@
 #include "4F800.h"
 
 
-#ifdef VERSION_US
 extern s32 D_80128120;
 void func_8004EC00(s32 arg0, s32 arg1) {
     s32 index;
@@ -19,13 +18,9 @@ void func_8004EC00(s32 arg0, s32 arg1) {
     *(s16 *)entry2 = arg0;
     *(s16 *)((u8 *)entry2 + 2) = arg1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_80128120; void func_8004EC5C(void) { if (D_80128120 > 0) { D_80128120--; } }
-#endif
 
-#ifdef VERSION_US
 // Returns 1 if (x, y) lies within x = -640..640 and y = -479..480, else 0.
 // Callers (UiPanelNode_Draw, UiImageNode_DrawUnscaled, UiTextNode_Draw) branch past their following code when it returns 0.
 s32 func_8004EC7C(s16 x, s16 y) {
@@ -38,9 +33,7 @@ s32 func_8004EC7C(s16 x, s16 y) {
     }
     return in_bounds;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_80128120;
 extern void func_8004EC00();
 extern void func_8004EC5C(void);
@@ -72,26 +65,20 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
         } while (node != head);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004ECD4(void *, s32, s32);
 void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 += *(s16 *)(arg0 + 8);
     arg2 += *(s16 *)(arg0 + 10);
     func_8004ECD4(arg0, arg1, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8004EE30(u8 *arg0, const u8 *arg1) {
     arg0[0] = arg1[0];
     arg0[1] = arg1[1];
     arg0[2] = arg1[2];
 }
-#endif
 
-#ifdef VERSION_US
 void func_8004EE4C(u16 *arg0, u8 *arg1)
 {
   u8 r = arg1[0];
@@ -102,12 +89,10 @@ void func_8004EE4C(u16 *arg0, u8 *arg1)
   r = r >> 3;
   *arg0 = (((r << 11) | (g << 6)) | (b << 1)) | 1;
 }
-#endif
 
 void func_8004EE94(void) {
 }
 
-#ifdef VERSION_US
 // Same layout as TextureRenderHeader in 4CC20.c: texture data begins after this eight-byte header.
 //@src/4CC20.c
 
@@ -165,9 +150,7 @@ void func_8004EE9C(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *top
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 // Draws eight border pieces from one corner texture, mirrored across the box.
 // The top row reverses T; the right column reverses S; edge interiors repeat one texel.
 //@src/44E70.c
@@ -223,9 +206,7 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
                              texture_s, 0, -1024, 1024, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80008494(void);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
@@ -332,9 +313,7 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
     func_8004ECD4(node, x, y);
     D_800971F4 = NULL;
 }
-#endif
 
-#ifdef VERSION_US
 // Selects the image combiner and render mode, then loads primary and environment colors.
 void UiImageNode_SetRenderState(u8 *node) {
     s32 enabled;
@@ -374,9 +353,7 @@ void UiImageNode_SetRenderState(u8 *node) {
         gDPSetEnvColor(D_800D0510++, environment->r, environment->g, environment->b, environment->a);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
 extern Gfx D_80094F50[];
 // Resolves the animated image entry, clips it, and draws at its native dimensions.
@@ -430,9 +407,7 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
         gSPDisplayList(footer_packet, D_80094F50);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004DDAC(s32);
 // Scales a row-major grid of 16-by-16 RGBA16 tiles to the node dimensions.
 // Each tile occupies 512 bytes in the image returned by the current resource pack.
@@ -487,9 +462,7 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void UiImageNode_DrawUnscaled(u8 *, s32, s32);
 extern void func_8004ECD4(void *, s32, s32);
 void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
@@ -504,9 +477,7 @@ void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
     func_8004ECD4(arg0, arg1, arg2);
     D_800971F8 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern u8 func_80050518(u8);
@@ -577,9 +548,7 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
     func_8004ECD4(node, x, y);
     D_800971FC = NULL;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004EE04(u8 *, s32, s32);
 void func_800503A4(u8 *arg0) {
     if (arg0 != NULL && (*(u16 *)(arg0 + 2) & 1)) {
@@ -594,9 +563,7 @@ void func_800503A4(u8 *arg0) {
         D_800971F0 = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void *func_80050428(arg0, arg1)
 TreeNode_80050428 *arg0;
 s32 arg1;
@@ -620,15 +587,11 @@ s32 arg1;
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void *func_8005049C(TreeNode_80050428 *arg0, s32 arg1) {
     return func_80050428(arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 void func_800504BC(s16 *arg0) {
     if (D_800971F0 != 0) {
         arg0[0] = *(s16 *)(D_80128128 + D_80128120 * 4);
@@ -638,36 +601,26 @@ void func_800504BC(s16 *arg0) {
     arg0[0] = 0;
     arg0[1] = 0;
 }
-#endif
 
-#ifdef VERSION_US
 u8 func_80050518(u8 arg0) {
     return arg0 & 0xF;
 }
-#endif
 
-#ifdef VERSION_US
 void func_80050528(u8 *arg0) {
     *(s16 *)(arg0 + 0) = 0;
     *(s16 *)(arg0 + 4) = 1;
     *(s32 *)(arg0 + 8) = 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8005053C(void *arg0, u8 *arg1) {
     if (arg0 != NULL) {
         func_80050528(arg1);
         (*(u8 **)((u8 *)(arg0) + (0x34))) = arg1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_80050578(u8 *arg0, s32 arg1) { if (arg0 != NULL) { u8 *value = *(u8 **)(arg0 + 0x34); if (value != NULL) { *(s16 *)(value + 0) = -1; *(s16 *)(value + 2) = 0; *(s32 *)(value + 8) = arg1; } } }
-#endif
 
-#ifdef VERSION_US
 // Advances the entry index at duration boundaries and returns the next frame counter.
 // The header stores flags, an entry count, and a 32-bit address of four-byte entries.
 // UiAnimationCursor_Step stores the returned counter and reads the selected entry value.
@@ -697,9 +650,7 @@ s32 UiAnimationCursor_NextFrame(u8 *cursor) {
     }
     return next_frame;
 }
-#endif
 
-#ifdef VERSION_US
 // Updates an enabled cursor and returns its entry value, or -2 when no animation is active.
 s32 UiAnimationCursor_Step(u8 *cursor) {
     s32 result = -2;
@@ -713,9 +664,7 @@ s32 UiAnimationCursor_Step(u8 *cursor) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_800506A4(u8 *arg0) {
     s32 result = 0;
     u8 *value;
@@ -731,9 +680,7 @@ s32 func_800506A4(u8 *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_800CD020[];
 extern void *func_80003240();
 extern void __osSetFpcCsr();
@@ -753,9 +700,7 @@ loop:
     callback(D_801281B4);
     goto loop;
 }
-#endif
 
-#ifdef VERSION_US
 void GbTower_EmuThread(s32 arg0) {
     CallbackThread_800507B8 callback1 = (CallbackThread_800507B8)func_80003240(D_81509440);
     CallbackThread_800507B8 callback2 = (CallbackThread_800507B8)func_80003240(D_81509674);
@@ -772,9 +717,7 @@ loop:
     callback2(D_801281B0);
     goto loop;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 main_pool_alloc(s32, s32);
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
@@ -827,9 +770,7 @@ u8 *GbTower_LoadPartyIcons(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void main_pool_push_state(s32);
 extern s32 main_pool_alloc(s32, s32);
 extern void Fragment_Load(s32, void *, void *);
@@ -860,9 +801,7 @@ void func_80050994(void *arg0) {
     D_801281B8 = GbTower_SetPollMask(0);
     osStartThread((OSThread *)D_801281B0);
 }
-#endif
 
-#ifdef VERSION_US
 
 void *GbTower_RecvExitMesg(void) {
     void *sp1C;
@@ -870,9 +809,7 @@ void *GbTower_RecvExitMesg(void) {
     osRecvMesg(D_801281B0 + 0x21E4, &sp1C, 1);
     return sp1C;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 GbTower_SetPollMask(u8);
 extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();
@@ -888,4 +825,3 @@ void func_80050B40(void *arg0) {
     osDestroyThread((OSThread *)D_801281B4);
     main_pool_pop_state(0x4742454D);
 }
-#endif

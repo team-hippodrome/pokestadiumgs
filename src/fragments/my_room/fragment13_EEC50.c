@@ -3,7 +3,6 @@
 #include "fragment13.h"
 
 
-#ifdef VERSION_US
 /* Shared named constants precede this file's compiler-owned switch tables. */
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F00.s")
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F04.s")
@@ -16,7 +15,6 @@
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F38.s")
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F40.s")
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/my_room/fragment13_EEC50/D_82408F78.s")
-
 
 
 extern struct Fragment13GroupAnchor D_82407370[];
@@ -616,7 +614,6 @@ extern void func_82400BD0(f32, f32, f32, f32, s32, s32, f32, f32);
 extern u8 D_80094EC0[];
 
 
-
 void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 size;
     s32 assets[2];
@@ -1160,7 +1157,6 @@ extern Fragment13ColorKeyframe D_82408F40[];
 extern Fragment13ColorKeyframe D_82408F78[];
 
 
-
 void func_82405718(void *dst, void *state) {
     Fragment13KeyframeColor *arg0 = dst;
     f32 frame_counter;
@@ -1588,7 +1584,6 @@ extern s32 func_824048A0(void *arg0, s32 arg1);
 extern s32 MathUtil_Random16(void);
 
 
-
 void func_82406560(void *arg0)
 {
   u8 *state = arg0;
@@ -1919,4 +1914,3 @@ void Fragment13_SyncSceneSelections(struct Fragment13GroupState *arg0, void *arg
     func_824001C0(arg1, values, arg0->group, (*(u8 *)((u8 *)arg0 + 6) >= 6 && *(u8 *)((u8 *)arg0 + 6) < 23), (arg0->state == 1 || arg0->state == 2), arg2);
 }
 
-#endif

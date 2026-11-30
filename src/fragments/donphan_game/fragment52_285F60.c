@@ -2,7 +2,6 @@
 #include "fragment52.h"
 
 
-#ifdef VERSION_US
 extern F52State* D_86416C00;
 extern u8 D_86409800[], D_86409C70[];
 extern Gfx* D_800D0510;
@@ -96,4 +95,3 @@ void func_86407D58(void* argument) {
     }
 }
 
-#endif

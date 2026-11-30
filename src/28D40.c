@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "28D40.h"
 
-#ifdef VERSION_US
 
 void func_80028140(void) {
     (*(s32 *)((u8 *)(&D_800D1A70) + (0))) = -1;
@@ -77,4 +76,3 @@ void Audio_UpdateDeferredSounds(void) {
     }
 }
 
-#endif

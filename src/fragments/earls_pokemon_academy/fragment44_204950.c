@@ -2,8 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
-
 void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
                    u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF166E0* arg13) {
     *(s32*)(arg0 + 24) = arg1;
@@ -91,7 +89,6 @@ extern s32 func_8004C54C(s32, s32);
 extern void func_8AF02DA4(s32, s32);
 extern void func_8004C594(s32, s16);
 extern void _bzero(s32 *, s32);
-
 
 
 void func_8AF169A4(void) {
@@ -252,7 +249,6 @@ extern s16 func_8AF01530(s16);
 extern s32 func_8AF16EB0(u8);
 
 
-
 void func_8AF16EF0(s16 arg0) {
     u8 *destination;
     s32 index;
@@ -359,8 +355,6 @@ extern void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 extern s32 func_8AF003A8(s16 arg0);
 extern void *func_8AF00504(s16);
-
-
 
 
 void func_8AF17264(void) {
@@ -539,4 +533,3 @@ void func_8AF176C4(void) {
     }
     sRedrawCount++;
 }
-#endif

@@ -4,7 +4,6 @@
 #include "global.h"
 #include "color_adjustment.h"
 
-#ifdef VERSION_US
 
 typedef struct Func8410056CParticleS8 {
     u8 pad[0x98];
@@ -973,11 +972,8 @@ typedef struct {
     AuxiliaryEffectNode unk_004[20];
 } AuxiliaryEffect;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_84100044(u8 *arg0, s32 arg1);
 s32 func_84100054(u8 *arg0, s32 arg1);
 s32 func_84100074(u8 *arg0, s32 arg1);
@@ -1045,9 +1041,7 @@ void func_84105B58(u8 *arg0, u8 *arg1);
 void func_84105B7C(u8 *arg0);
 void func_84105B90(u8 *arg0);
 void func_84105CA0(u8 *arg0);
-#endif
 void func_84105CA8(void);
-#ifdef VERSION_US
 void func_84105CB0(u8 *arg0);
 void func_84105CB8(u8 *arg0);
 void func_84105CC0(u8 *arg0);
@@ -1055,10 +1049,8 @@ void func_84105CC8(void);
 void func_84105CC8_padding(void);
 void func_84105CC8_padding2(void);
 void func_84105CC8_padding3(void);
-#endif
 void func_84105CE8(void);
 void func_84105CF0(void);
-#ifdef VERSION_US
 void func_84105CF8(u8 *arg0);
 void func_84105D00(void);
 u8 * func_84105D40(void);
@@ -1125,9 +1117,7 @@ s32 func_8410A274(u8 *arg0, s32 arg1);
 s32 func_8410A284(s32 arg0, s32 arg1);
 s32 func_8410A2A8(s32 arg0, s32 arg1);
 void func_8410A444(void);
-#endif
 void func_8410A600(void);
-#ifdef VERSION_US
 void func_8410A6A4(void);
 s32 func_8410A9D4(s32 arg0, u8 *arg1);
 void func_8410A9D4_tail_void(void);
@@ -1225,9 +1215,7 @@ void func_841122D4(u8 *arg0);
 void func_84112324(u8 *arg0);
 s32 func_84112418(u8 *arg0);
 void func_84112464(u8 *arg0);
-#endif
 void func_8411259C(void);
-#ifdef VERSION_US
 void BattleAnim_RunObjectCallbacks(u8 *arg0);
 void func_841126C8(s32 arg0);
 void func_84112704(void *arg0);
@@ -1404,10 +1392,8 @@ void func_8411DA4C(void);
 void BattleAnim_UpdateBothSideCallbacks(void);
 void func_8411F598(void);
 void func_8411F688(u8 *arg0, s32 arg1);
-#endif
 void func_8411F710(void);
 void func_8411F718(void);
-#ifdef VERSION_US
 s32 n_alResampleParam(void);
 s32 func_8411F770(s32 arg0);
 s32 func_8411F794(s32 arg0);
@@ -1493,9 +1479,7 @@ void func_84123E74(u8 *arg0);
 void func_84123EB0(u8 *arg0);
 void BattleAnim_InitMovementByType(u8 *arg0, s32 arg1);
 void BattleAnim_UpdateMovementByType(u8 *arg0, s32 arg1);
-#endif
 void func_841242C0(void);
-#ifdef VERSION_US
 void func_841242C8(u8 *arg0);
 void func_841242D0(u8 *arg0);
 void func_841242D8(void);
@@ -1712,9 +1696,7 @@ void Battle_ProcessPpRestoringHeldItems(void);
 void func_84132D44(void);
 void func_84132E40(void);
 void func_84132F34(void);
-#endif
 void func_841330B4(void);
-#ifdef VERSION_US
 void Battle_ProcessLowHpHeldItems(void);
 void func_841331F8(void);
 s32 func_84133304(u8 arg0);
@@ -1816,9 +1798,7 @@ void func_8413E63C(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 void func_8413E6B8(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 void func_8413E728(u8 arg0);
 void func_8413E7A8(u8 arg0);
-#endif
 void func_8413E8DC(void);
-#ifdef VERSION_US
 void func_8413EDCC(void);
 void BattleUi_DrawTexturedBorder(s16 x, s16 y, u16 width, u16 height);
 void func_8413F034(void);
@@ -1887,9 +1867,7 @@ void BattlePanel_DrawColumnAndRowBorders(u8 *state);
 void BattlePanel_DrawGridBorders(u8 *state);
 void func_84145744(void *arg0);
 void func_841457C4(void *arg0);
-#endif
 void func_84145B24(void);
-#ifdef VERSION_US
 void func_84145B2C(void *arg0);
 void func_8414640C(u8 *arg0);
 void func_84146450(u8 *arg0);
@@ -2008,9 +1986,7 @@ void func_8414EE20(u8 *arg0, u8 arg1);
 void func_8414EE88(u8 *arg0);
 void func_8414EFD0(u8 *arg0);
 void func_8414EFF0(u8 *arg0);
-#endif
 void func_8414F260(void);
-#ifdef VERSION_US
 void func_8414F268(void *arg0);
 void func_8414F2F4(void *arg0);
 void func_8414F3FC(void *arg0);
@@ -2091,9 +2067,7 @@ void BattleMoveState_RefreshSelectedMoves(u8 side);
 void BattleMoveState_CopyPartyStatToRecord(u8 side, u8 slot, u8 stat);
 void func_84156510(void);
 u8 * func_8415655C(u8 arg0);
-#endif
 void func_8415680C(void);
-#ifdef VERSION_US
 void func_84156814(void);
 void func_84156820(void);
 void func_84156820_padding(void);
@@ -2118,13 +2092,9 @@ void BattleAnim_ResetSharedEffectMatrix(void);
 void BattleAnim_StartEffect34TerrainGrid_Init(void);
 void func_84156C40(void);
 void func_84156C60(void);
-#endif
 void func_84156CB4(void);
-#ifdef VERSION_US
 s32 func_84156CBC(void);
-#endif
 void func_84156CC4(void);
-#ifdef VERSION_US
 void BattleAnim_StartEffect19Radial20_EmitVariantD(void);
 void func_84156E58(void);
 s32 func_84156E8C(void);
@@ -2274,6 +2244,5 @@ void func_8416A140(void);
 void func_8416A140_padding(void);
 void * func_8416A150(void *arg0);
 void func_8416A160(void);
-#endif
 
 #endif // _FRAGMENT79_H_

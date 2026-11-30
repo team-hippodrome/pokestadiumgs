@@ -2,7 +2,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 s32 func_8004C990(s32, s32);
 void func_82902920(void) {
@@ -15,8 +14,6 @@ void func_82902920(void) {
 
 void func_8290298C(void) {}
 void func_8290298C_padding(void) {}
-
-
 
 
 extern unk_D_82911E50 D_82911E50[];
@@ -54,10 +51,6 @@ extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-
-
-
-
 
 
 void func_82902AC0(u8 arg0) {
@@ -114,10 +107,8 @@ extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16
 extern void func_82902AC0(u8);
 
 
-
 void func_82902EC0(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     func_82902AC0(arg0);
     GfxRect_DrawTextured(arg1, arg2, arg3, arg4, 0, 0, (s16) (s32) (((D_82918974 * 1024.0f * 32.0f) / (f32) arg3) + ((((D_82918974 * 1024.0f * 32.0f) / (f32) arg3) > 0.0f) ? 0.5f : -0.5f)), (s16) (s32) (((D_82918978 * 1024.0f * 32.0f) / (f32) arg4) + ((((D_82918978 * 1024.0f * 32.0f) / (f32) arg4) > 0.0f) ? 0.5f : -0.5f)), 0);
 }
 /* mkdraft:func_82902EC0 end */
-#endif

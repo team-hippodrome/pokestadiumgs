@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "254A0.h"
 
-#ifdef VERSION_US
 
 void func_800248A0(void) {
     func_80035068((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
@@ -118,4 +117,3 @@ void func_80024E8C(s32 arg0) {
     func_80024480(arg0, 0xA);
 }
 
-#endif

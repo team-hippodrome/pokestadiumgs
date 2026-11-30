@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 void func_8AF035E0(void *arg0) {
     u32 count = D_8AF2C548;
     if (count < 0xA) {
@@ -101,7 +100,6 @@ extern void func_800238C4(void);
 extern void func_80026068(u32);
 extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
-
 
 
 s32 func_8AF03878(s32 arg0, void *arg1) {
@@ -379,7 +377,6 @@ extern s32 func_8004C594(s32, s32);
 extern void func_8AF00130(s32);
 
 
-
 s32 func_8AF03FF8(s32 arg0, void *arg1) {
     void *node;
     s16 delta;
@@ -546,11 +543,7 @@ void func_8AF0454C(u8 *arg0) {
 }
 
 
-
 extern u8 *D_8AF2BDD8;
-
-
-
 
 
 extern u8 func_8AC00334(s16, s16);
@@ -1463,14 +1456,6 @@ void func_8AF06450(void *arg0, s32 arg1) {
 }
 
 
-
-
-
-
-
-
-
-
 extern s32 func_8AC008E4(void);
 
 extern void func_8AC00824(void);
@@ -1757,4 +1742,3 @@ void func_8AF07110(void) {
         func_8AC01064(0x47425345);
     }
 }
-#endif

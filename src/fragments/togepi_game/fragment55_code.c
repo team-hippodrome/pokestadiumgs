@@ -13,9 +13,6 @@ struct Stage55FadeModel {
 };
 
 
-
-
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -29,9 +26,7 @@ void func_86700020(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -45,9 +40,7 @@ void func_867000C8(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8009491C;
 extern u32 func_8003570C(void);
 extern void GeoRender_ApplyMaterialState(void);
@@ -88,9 +81,7 @@ void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_8004C990(s32, s32);
 extern u8 * func_8004CA60(u8 *);
@@ -104,9 +95,7 @@ void func_86700318(s32 arg0, s32 arg1) {
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)D_8670C970)); gSPDisplayList(D_800D0510++, D_8670C96C); GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86700418 begin */
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
@@ -151,9 +140,7 @@ void func_86700418(s32 arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_86700418 end */
-#endif
 
-#ifdef VERSION_US
 extern void *D_8009491C;
 // 0xAC-byte records; func_86700588 reads the word at 0x0 as an index into D_8670BD64.
 extern struct { s32 unk_00; u8 unk_04[0xA8]; } D_8672843C[];
@@ -181,9 +168,7 @@ void func_86700588(s32 arg0, s32 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern s32 func_8004C990(s32, s32);
@@ -206,14 +191,11 @@ void func_867006C4(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_867007B4 begin */
 
 extern State86703DF4 D_86728408[];
 extern Gfx *Gfx_AllocDisplayList(s32);
-
 
 
 void func_867007B4(s32 arg0, u8 *arg1) {
@@ -275,9 +257,7 @@ void func_867007B4(s32 arg0, u8 *arg1) {
     }
 }
 /* mkdraft:func_867007B4 end */
-#endif
 
-#ifdef VERSION_US
 extern Stage55Slot D_8670C980[4][60];
 extern Row86706A30 D_86710C20[];
 extern Row86706A30 D_86711760[4][60];
@@ -336,16 +316,12 @@ s32 func_86700FD4(s32 arg0, s32 arg1) {
 // unreferenced empty function compiles to the retail jr ra/nop pair
 // there and keeps the fragment layout.
 void func_86701224_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 extern State86703DF4 D_86728408[];
 extern Row86706A30 D_86710C20[];
 extern Row86706A30 D_86711760[4][60];
 extern s32 D_86728328;
-
-
 
 
 s32 func_8670122C(s32 arg0) {
@@ -410,9 +386,7 @@ s32 func_8670122C(s32 arg0) {
     }
     return found;
 }
-#endif
 
-#ifdef VERSION_US
 // Steering context handed to func_867014C0 / func_86701874; they set done when the target slot is reached.
 typedef struct { f32 x; f32 z; f32 tx; f32 spd; s32 slot; s32 done; } Ctx86701C6C;
 // One 0x38-byte record of D_86728328 per player.
@@ -519,9 +493,7 @@ void func_867014C0(s32 idx, Ctx86701C6C *ctx) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_8670BAE8[];
 #define row (&D_86710C20[idx])
 #define e (&ENT_86701C6C(idx))
@@ -603,9 +575,7 @@ void func_86701874(s32 idx, Ctx86701C6C *ctx) {
 #undef row
 #undef e
 
-#endif
 
-#ifdef VERSION_US
 extern Ctx86701C6C D_8670C838;
 extern f32 D_8670BAE8[];
 extern s32 func_8670122C(s32);
@@ -678,9 +648,7 @@ void func_86701C6C(s32 idx) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8670211C(void) {
     s32 i;
     s32 j;
@@ -727,9 +695,7 @@ void func_8670211C(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 /* mkdraft:func_86702434 begin */
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
@@ -862,9 +828,7 @@ void func_86702434(void)
   }
 }
 /* mkdraft:func_86702434 end */
-#endif
 
-#ifdef VERSION_US
 extern Stage55Slot D_8670C980[4][60];
 extern Row86706A30 D_867100C8[];
 extern Row86706A30 D_86710C20[];
@@ -873,7 +837,6 @@ extern State86703DF4 D_86728408[];
 extern void func_86702434(void);
 extern void func_87F0CB58(void);
 extern int guRandom(void);
-
 
 
 void func_86702B28(void)
@@ -978,9 +941,7 @@ void func_86702B28(void)
   }
   func_87F0CB58();
 }
-#endif
 
-#ifdef VERSION_US
 #define BB48(off) (*(s32 *)((u8 *)&D_8670BB48 + (off)))
 /*
  * Fragment 55's .data from 0x8670BDC0 to the end of this object is defined in C, so that
@@ -1230,9 +1191,7 @@ Flags8670C0D8 D_8670C0D8 = { { 0, 0, 0, 0 } };
 f32 D_8670C0E8[4] = { -400.0f, -120.0f, 120.0f, 400.0f };
 s32 D_8670C0F8 = 40;
 s16 D_8670C0FC[2] = { 0x0D6D, 0 };
-#endif
 
-#ifdef VERSION_US
 extern u8 D_800CE060[];
 extern Row86706A30 D_86710C20[];
 extern State86703DF4 D_86728408[];
@@ -1258,14 +1217,10 @@ void func_867035A8(void) {
         D_8670BD9C = 0.3f;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Stage55Slot D_8670C980[4][60];
 extern Row86706A30 D_86711760[4][60];
 extern void func_8003F1DC(void *);
-
-
 
 
 void func_867036B4(s32 arg0) {
@@ -1282,9 +1237,7 @@ void func_867036B4(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
     extern struct Stage55FadeModel D_86710668[];
     extern f32 D_8670BAE8[], D_8670B350, D_8670B354;
@@ -1453,9 +1406,7 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 MathUtil_Atan2s(f32, f32);
 s16 func_86703D98(s8 arg0, s8 arg1) {
     if (arg1 > 0) {
@@ -1463,9 +1414,7 @@ s16 func_86703D98(s8 arg0, s8 arg1) {
     }
     return MathUtil_Atan2s(arg0, arg1) - 0xC000;
 }
-#endif
 
-#ifdef VERSION_US
 extern State86703DF4 D_86728408[];
 void func_86703DF4(s32 arg0) {
     s32 count;
@@ -1489,9 +1438,7 @@ void func_86703DF4(s32 arg0) {
 
 void func_86703DF4_padding(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern Row86706A30 D_86710C20[];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 extern u32 func_8003570C(void);
@@ -1507,9 +1454,7 @@ void func_86703E9C(s32 arg0) {
     func_87F03884(D_86727CB0, 0, &D_86710C20[arg0], 10.0f, 90.0f, -20.0f, (rand0 % 31) * 0x200,
                   ((f32)rand1 / 4294967296.0f) * 1.5f * 5.0f, (rand2 % 3) + 2);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86703F9C begin */
 extern u32 func_8003570C(void);
 
@@ -1522,9 +1467,7 @@ void func_86703F9C(void) {
     D_86727CD8[2] = func_8003570C() % 3 + value * 100 / 30;
 }
 /* mkdraft:func_86703F9C end */
-#endif
 
-#ifdef VERSION_US
 extern void func_80027A28(u16, u8);
 void Stage55_UpdateModelSounds(s32 arg0) {
     Stage55SoundModel *model;
@@ -1557,9 +1500,7 @@ void Stage55_UpdateModelSounds(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 typedef struct Stage55FadeModel Stage55FadeModel;
 extern Stage55FadeModel D_86710668[];
 extern State86703DF4 D_86728408[];
@@ -1591,9 +1532,7 @@ void Stage55_UpdateModelFade(s32 arg0) {
         D_86710668[arg0].alpha = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 // D_8670B3D4f and D_86728408x are linker aliases (aliases.ld) of D_8670B3D4 / D_86728408.
 extern State86703DF4 D_86728408x[];
 extern f32 D_80088E50[];
@@ -2341,9 +2280,6 @@ void func_867043AC(s32 arg0, u8 *arg1) {
 }
 
 
-#endif
-
-#ifdef VERSION_US
 extern f32 D_8670BE7C;
 extern s16 D_8670BE80;
 extern s16 D_8670BE84;
@@ -2352,7 +2288,6 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, s32);
-
 
 
 s32 func_8670675C(s32 arg0, s32 arg1) {
@@ -2382,9 +2317,7 @@ s32 func_8670675C(s32 arg0, s32 arg1) {
         D_8670BE88);
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 GeoCallback_OrientToCamera(s32 arg0, void *arg1) {
@@ -2406,9 +2339,7 @@ void func_867068DC(void) {
 
 void D_867068E4(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern Stage55VariantIndex D_86728458[];
 extern f32 D_8670C04C[];
 extern f32 D_8670C05C;
@@ -2443,15 +2374,11 @@ void Stage55_SpawnVariantEffect(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern State86706A30 *D_87F119DC;
 extern Row86706A30 D_86710C20[];
 void func_86706A30(void) { f32 temp_fv0; temp_fv0 = D_87F119DC->in54; D_87F119DC->out58 = temp_fv0; D_8670C974 = temp_fv0; D_87F119DC->out48 = D_86710C20[D_87F119DC->index].x; D_87F119DC->out4C = D_86710C20[D_87F119DC->index].y + 120.0f; D_87F119DC->out50 = D_86710C20[D_87F119DC->index].z - 50.0f; }
-#endif
 
-#ifdef VERSION_US
 void func_86706AC8(s32 arg0) {
     u8 *entry;
 
@@ -2468,16 +2395,13 @@ void func_86706AC8(s32 arg0) {
         func_8003F114(entry + 0x24, 0, -1, D_8670FF4C);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86706B88 begin */
 extern State86706A30 *D_87F119DC;
 extern State86703DF4 D_86728408[];
 extern Row86706A30 D_86710C20[];
 extern f32 D_8670C068;
 extern s32 D_8670C06C;
-
 
 
 void func_86706B88(void) {
@@ -2520,9 +2444,7 @@ void func_86706B88(void) {
     }
 }
 /* mkdraft:func_86706B88 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_86706B88();
 void func_86706D3C(s32 arg0) {
     u8 *entry;
@@ -2551,9 +2473,7 @@ void func_86706D3C(s32 arg0) {
         entry[0x41] = 0x8C;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_8004DDF4(s32);
@@ -2860,9 +2780,7 @@ M2C_UNK func_86706E34() {
 }
 
 #undef F32AT
-#endif
 
-#ifdef VERSION_US
 extern void Font_DisableTwoCycleTexturing(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
@@ -3016,12 +2934,10 @@ void func_86707E2C(void) {
     Font_DisableTwoCycleTexturing();
     func_800499EC();
 }
-#endif
 
 void func_867086E4(void) {
 }
 
-#ifdef VERSION_US
 s32 func_87F00930();
 extern void func_87F01D44();
 
@@ -3030,9 +2946,7 @@ void func_867086EC(void) {
         func_87F01D44();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800088DC(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern s32 D_8670C0C8;
@@ -3111,9 +3025,7 @@ void func_86708720(void) {
     }
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern Row86706A30 D_86710C20[];
 extern Row86706A30 D_867111C0[];
 extern Row86706A30 D_867100C8[];
@@ -3127,7 +3039,6 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 extern void func_87F03B8C(u8 *);
 extern void func_87F06430(void *, s32);
-
 
 
 void func_86708944(void) {
@@ -3156,9 +3067,7 @@ void func_86708944(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Row86706A30 D_867111C0[];
 extern Row86706A30 D_867100C8[];
 extern Row86706A30 D_86710C20[];
@@ -3173,7 +3082,6 @@ extern s32 func_8003F210(void *, s32);
 extern s32 ModelAnim_IsFinished(void *);
 extern void func_80027A28(u16, u8);
 extern void func_87F00688(void);
-
 
 
 void func_86708B18(void)
@@ -3253,9 +3161,7 @@ void func_86708B18(void)
   }
 
 }
-#endif
 
-#ifdef VERSION_US
 extern Row86706A30 D_867111C0[];
 extern s32 D_8670D880;
 extern s32 func_87F08208(void *);
@@ -3301,9 +3207,7 @@ void Stage55_UpdateTransition(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86709040(void) {
     if ((*(u8 *)((u8 *)(D_8670FEB0) + (0x2180))) == 4) {
         StageFade_StartFromOpaque(0x14);
@@ -3315,9 +3219,7 @@ void func_86709040(void) {
         D_8670BB48 = 4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F006AC(void);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_80021ED8(s32);
@@ -3336,12 +3238,10 @@ s32 func_867090A8(void) {
         func_87F0CA30();
     }
 }
-#endif
 
 void func_86709128(void) {
 }
 
-#ifdef VERSION_US
 /* mkdraft:func_86709130 begin */
 extern u8 *D_80087200;
 extern s32 D_8670B3D8;
@@ -3518,9 +3418,7 @@ void func_86709130(void) {
     }
 }
 /* mkdraft:func_86709130 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 StageFade_StartFromTransparent(s32);
 s32 func_87F01A40();
 void func_8670972C(void) {
@@ -3549,9 +3447,7 @@ void func_8670972C(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 extern Flags8670C0D8 D_8670C0D8;
 extern State86703DF4 D_86728408[];
@@ -3619,9 +3515,7 @@ loop:
         D_86728640 = D_867286B4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Stage55Slot D_8670C980[4][60];
 extern Row86706A30 D_86711760[4][60];
 extern s32 D_8670FF08[];
@@ -3654,9 +3548,7 @@ void Stage55_UpdateResourcePools(void) {
         gStage55MainState.time++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_8670C100;
 extern f32 D_8670C104;
 extern s16 D_8670BE80;
@@ -3808,9 +3700,7 @@ void func_86709AD0(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 f32 D_8670C100 = 200.0f;
 f32 D_8670C104 = 3380.0f;
 
@@ -3904,9 +3794,7 @@ void func_8670A07C(void) {
     }
 }
 #undef ST
-#endif
 
-#ifdef VERSION_US
 extern f32 D_8670BE7C;
 extern s16 D_8670BE80;
 extern s16 D_8670BE84;
@@ -3932,9 +3820,7 @@ void func_8670A404(void) {
     func_8003F1DC(&D_86727150);
     func_8003F1DC(&D_867272B8);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F0C6F4(void *);
 extern void func_87F006BC(void);
 extern void func_86708B18(void);
@@ -4043,9 +3929,7 @@ s32 func_8670A4D4(s32 arg0) {
     func_87F0C9D0(func_87F00930());
     return gStage55MainState.mode;
 }
-#endif
 
-#ifdef VERSION_US
 extern Row86706A30 D_867111C0[];
 extern Row86706A30 D_867100C8[];
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -4086,9 +3970,7 @@ void Stage55_RunStage(void) {
         if (gStage55MainState.mode == 3) { break; }
     }
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -4171,4 +4053,3 @@ s32 func_8670A96C(s32 arg0, u8 *arg1) {
     func_80027EE0(0xFFE);
     return D_8670BB90;
 }
-#endif

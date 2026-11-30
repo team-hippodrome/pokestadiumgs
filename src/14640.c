@@ -1,7 +1,6 @@
 #include "global.h"
 #include "14640.h"
 
-#ifdef VERSION_US
 s32 func_80013A40(u32 devAddr, u8 *ramAddr, u32 size, s32 medium) {
     AudioFrameDmaReq *req;
 
@@ -79,7 +78,6 @@ void func_80013B54(void) {
 
     *(u32 *)(D_8011BE90 + 0x29B8) = 0;
 }
-
 
 
 extern s32 func_80013A40(u32, u8 *, u32, s32);
@@ -1309,7 +1307,6 @@ void GbApu_InitSlowCopySlot(u8 *arg0, s32 arg1) {
 void func_80016354(s32 a0, s32 a1, s32 a2, s32 a3) {}
 
 
-
 // Same code as Ocarina of Time AudioLoad_SlowLoadSeq (src/code/audio_load.c).
 s32 func_80016368(s32 seqId, u8 *ramAddr, s8 *isDone) {
     AudioSlowLoad *slowLoad;
@@ -1845,8 +1842,6 @@ void func_800173A0(void *arg0) {
 // Instrument records returned by func_8001A308/func_8001A3DC/func_8001A4C0; names follow Majora's Mask.
 
 
-
-
 // Majora's Mask AudioLoad_PreloadSamplesForFont.
 void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc) {
     s32 numDrums;
@@ -2052,4 +2047,3 @@ void func_80017A38(void) {
 
 extern OSMesgQueue D_800D1320; extern OSMesg D_800D1338[]; void func_80017A90(void){osCreateMesgQueue(&D_800D1320,D_800D1338,0x10);}
 
-#endif

@@ -2,7 +2,6 @@
 #include "615D0.h"
 
 
-#ifdef VERSION_US
 extern s32 func_8003514C(void);
 void func_800609D0(void) {
     s32 mode;
@@ -934,4 +933,3 @@ void func_80062C30(u8 *arg0) {
         break;
     }
 }
-#endif

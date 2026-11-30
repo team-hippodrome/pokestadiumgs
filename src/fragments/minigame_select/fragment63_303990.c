@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 void func_87E00020(void) {
     *(s32 *)(D_87E1BA20 + 0x2E04) = 0;
 }
@@ -239,7 +238,6 @@ extern void func_87E00648(s32);
 extern void func_80046634(s32 image);
 
 
-
 void func_87E0072C(void) {
     s32 i;
     f32 ratio;
@@ -399,7 +397,6 @@ extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 
 // size = 0x6C0
-
 
 
 void func_87E00D54(void) {
@@ -764,4 +761,3 @@ s32 func_87E016D8(void *arg0)
   }
   return var_v1;
 }
-#endif

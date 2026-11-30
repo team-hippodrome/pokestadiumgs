@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct S1_DeckHandle {
     /* 0x00 */ u8 mode; // func_8006218C's arg3; ==1 selected by Deck_Initialize*Backend to reset the entry count
@@ -17,11 +16,8 @@ typedef struct S1_DeckHandle {
     /* 0x0A */ s16 cursor; // Deck_SetCursor
 } S1_DeckHandle;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_800609D0(void);
 u16 func_80060A4C(const u8* arg0);
 u32 GbData_ReadU24BE(const u8 *arg0);
@@ -80,6 +76,5 @@ void func_800627FC(s32 arg0, s32 arg1);
 void func_80062BD4(void *arg0, s32 arg1, s32 arg2);
 s32 func_80062C18(s32 arg0);
 void func_80062C30(u8 *arg0);
-#endif
 
 #endif // _615D0_H_

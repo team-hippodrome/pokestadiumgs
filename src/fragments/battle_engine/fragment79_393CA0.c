@@ -2,12 +2,9 @@
 #include "fragment79.h"
 
 /* Existing retail debug literal immediately preceding this TU's early tables. */
-#ifdef VERSION_US
 const char D_8418AD80[] = "SendFightThread\n";
-#endif
 
 
-#ifdef VERSION_US
 extern AccuracyStageRatio D_8418542C[];
 // Apply accuracy and inverse evasion stages, flooring each result at one.
 // The u16 working value preserves the retail product and quotient truncations.
@@ -30,9 +27,7 @@ void Battle_ApplyAccuracyEvasionStages(u8 *accuracy, u8 accuracy_stage, u8 evasi
     }
     *accuracy = scaled_accuracy;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:Audio_LookupScaledRatio_fragment79 begin */
 
 u8 Audio_LookupScaledRatio_fragment79(u16 numerator, u16 denominator) {
@@ -47,9 +42,7 @@ u8 Audio_LookupScaledRatio_fragment79(u16 numerator, u16 denominator) {
     return D_84185448[index * 2 + 1];
 }
 /* mkdraft:Audio_LookupScaledRatio_fragment79 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84195200[];
 extern void func_84134CBC(u8, u8);
 void func_84124594(u8 arg0) {
@@ -61,9 +54,7 @@ void func_84124594(u8 arg0) {
         func_84134CBC(arg0, 3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134F78(u8, u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
@@ -80,9 +71,7 @@ void func_84124604(u8 arg0, u8 arg1) {
         func_84134F78(arg0, 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
 extern void func_84134E30(s32 arg0);
@@ -103,17 +92,13 @@ void func_841246AC(u8 arg0, u8 arg1) {
         func_84134F78(arg0, 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134DD8(u8);
 void func_84124768(u8 arg0) {
     func_84134DD8(0xC2);
     func_84134CBC(arg0, 0x55);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951E4;
 extern void func_84136678(u8, s16);
 extern void func_84135B00(u16);
@@ -143,9 +128,7 @@ void func_84124798(u8 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951E4, D_841951E5;
 extern void func_84136678(u8, s16);
 extern void func_84135B00(u16);
@@ -160,9 +143,7 @@ void func_841248DC(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 *func_800635E0(u8);
 extern s32 func_8004C54C(s32, s32);
 void func_84124954(u8 arg0) {
@@ -178,17 +159,13 @@ void func_84124954(u8 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_841249D8(u8 arg0) {
     if (D_841951E6 == 0) return;
     func_84136678(arg0, -1);
     func_84135B00(0x7D);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84136D40(u8);
 extern void func_84136CA8(void);
 void func_84124A14(u8 arg0) {
@@ -201,9 +178,7 @@ void func_84124A14(u8 arg0) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062D20(u8);
 extern void func_84134E30(s32 arg0);
 extern u8 D_841951E5;
@@ -215,9 +190,7 @@ void func_84124A7C(void) {
     if (D_841951BF == 0x14 || D_841951BF == 0x23 || D_841951BF == 0x84) { func_84134E30(5); func_84134E7C(0, 5); }
     if (func_80062D20(D_841951BF) == 0x75) { func_84134E30(5); func_84134E7C(0, 5); }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84124BA0(u8 arg0) {
     if (D_84195200[arg0][0x24] & 7) {
         func_84134CBC(arg0, 8);
@@ -227,9 +200,7 @@ void func_84124BA0(u8 arg0) {
         func_84134CBC(arg0, 7);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern u8 * D_84195200[];
@@ -246,9 +217,7 @@ void func_84124C10(u8 arg0) {
     }
     func_84136A9C(arg0, -1, 0, 5);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern u8 * D_84195200[];
 void func_84124CC4(u8 arg0, s32 arg1, s32 arg2) {
@@ -278,9 +247,7 @@ void func_84124CC4(u8 arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134E30(s32); extern void func_84134E00(u8);
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -294,9 +261,7 @@ void func_84124DEC(u8 arg0) {
         func_84134E30(5);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004B7A4(s32);
 extern s32 func_8004C54C(s32, s32);
 extern u8 * D_84195200[];
@@ -310,9 +275,7 @@ void func_84124E44(u8 arg0) {
     func_8004C54C(0x1B, func_8004B7A4(D_84195208[other][0]));
     func_8004C54C(0x1C, (s32)(D_84195200[other] + 0x34));
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84124EFC(u8 arg0, u8 *arg1) {
     while (*arg1 != 0xFF) {
         if (*arg1 == arg0) {
@@ -322,9 +285,7 @@ s32 func_84124EFC(u8 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 static u8 D_84195188[10];
 extern void func_80035700(u32);
 extern u32 func_8003570C(void);
@@ -341,9 +302,7 @@ void Battle_SeedRandomByteBuffer(u32 seed) {
 
     osSetIntMask(0x3FFF01);
 }
-#endif
 
-#ifdef VERSION_US
 
 u8 func_84125080(void) {
     s32 i;
@@ -356,44 +315,32 @@ u8 func_84125080(void) {
     }
     return D_84195188[D_84195180++];
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195188[];
 u8 func_84125158(u8 arg0) {
     return D_84195188[arg0];
 }
-#endif
 
-#ifdef VERSION_US
 u8 func_84125170(void) {
     return D_84195180;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063660(u8);
 extern s32 func_84124EFC(u8, u8 *);
 s32 func_8412517C(u8 arg0) {
     return func_84124EFC((u8)func_80063660(arg0), D_8418549C);
 }
-#endif
 
-#ifdef VERSION_US
 u8 func_841251B0(u8 arg0) {
     return (arg0 << 4) | (arg0 >> 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062D98(u8);
 s32 func_841251CC(u8 arg0) {
     if (func_80062D98(arg0) < 0x14) return 0;
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951D1, D_841951BC, D_841951BD;
 extern u8 *D_84195208[];
 s32 func_84125200(u8 arg0) {
@@ -405,9 +352,7 @@ s32 func_84125200(u8 arg0) {
     if (D_84195208[D_841951BD][0x22] < D_84195208[D_841951BC][0x21]) return 1;
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s8 D_841951C1;
 extern s8 D_841951C2;
 extern u8 D_841951C3;
@@ -455,42 +400,32 @@ void Battle_LoadMoveCommandStream(u8 move_id) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 void func_841253F4(void) {
     D_84195208[D_841951BC][0x29] = 1;
     D_841951B8 = -1;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84125424(u8 arg0) {
     while ((D_84195198[D_841951B8] != 0xFF) && (D_84195198[D_841951B8] != arg0)) {
         D_841951B8++;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84125484(u8 arg0) {
     while ((D_841951B8 > 0) && (arg0 != D_84195198[D_841951B8])) {
         D_841951B8--;
     }
     D_841951B8--;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841254E0(void) {
     D_84195198[D_841951B8 + 1] = 0xFF;
     D_84195198[D_841951B8 + 2] = 0xFF;
     D_84195198[D_841951B8 + 3] = 0xFF;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84125508(u8 *arg0, u16 arg1, u8 arg2) {
     if (arg2 != 0) {
         *(u16 *)arg0 = (arg1 * D_84185410[(arg2 - 1) * 2]) / D_84185410[(arg2 - 1) * 2 + 1];
@@ -502,9 +437,7 @@ void func_84125508(u8 *arg0, u16 arg1, u8 arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_841255AC(u8 *arg0, u16 arg1, u8 arg2) {
     if (arg2 != 0) {
         *(u16 *)arg0 = (arg1 * D_84185410[(arg2 - 1) * 2 + 1]) / D_84185410[(arg2 - 1) * 2];
@@ -516,9 +449,7 @@ void func_841255AC(u8 *arg0, u16 arg1, u8 arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84125508(u8 *, u16, u8);
 void func_84125650(u8 *arg0, u8 arg1) {
     u16 flags;
@@ -539,9 +470,7 @@ void func_84125650(u8 *arg0, u8 arg1) {
         *(u16 *)((u32)arg0 + 0x3C) >>= 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84125508(u8 *arg0, u16 arg1, u8 arg2);
 extern u8 * D_84195208[];
 void func_841256E0(u8 arg0, u8 arg1) {
@@ -552,9 +481,7 @@ void func_841256E0(u8 arg0, u8 arg1) {
     entry = (u16 *)base + arg1;
     func_84125508((u8 *)(entry + 0x1E), entry[0x19], (base + 0x1E)[arg1]);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
 extern void *D_841951F8[];
@@ -564,9 +491,7 @@ extern void Battle_RefreshSideAfterSwitch(u8);
 void func_84125734(u8 arg0) {
     func_84125650(D_84195208[arg0], D_84195200[arg0][0x24]);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84136B9C(u8, s16, u16);
 extern void func_841566D0(u8, u8, u8);
 extern s32 func_84125778(u8);
@@ -640,9 +565,7 @@ s32 func_84125778(u8 arg0) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841259D4(u8 arg0) {
     s32 result;
 
@@ -660,9 +583,7 @@ void func_841259D4(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951C3;
 s32 func_84125AB8(u8 arg0) {
     if ((s32) D_841951C3 < 0x12) {
@@ -685,9 +606,7 @@ s32 func_84125AB8(u8 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195208[];
 s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2) {
     if (arg2 == 0) {
@@ -699,9 +618,7 @@ s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
 s32 func_84125C68(u8 arg0, u8 arg1) {
@@ -721,9 +638,7 @@ s32 func_84125C68(u8 arg0, u8 arg1) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2);
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
@@ -759,9 +674,7 @@ void BattleStats_ApplyGuardedStageChange(u8 side, u8 stat, u8 amount, u8 lower) 
     D_841951D8 = 2;
     D_841951D2 = 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2);
 extern u8 * D_84195208[];
 void func_84125EC0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
@@ -790,9 +703,7 @@ void func_84125EC0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     }
     D_841951D8 = 2;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_84126064 begin */
 extern void * D_841951F8[];
 
@@ -814,9 +725,7 @@ s32 func_84126064(u8 arg0) {
     return count;
 }
 /* mkdraft:func_84126064 end */
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 s32 func_841260D4(u8 arg0, u8 arg1, u8 arg2) {
     u8 count = 0;
@@ -829,9 +738,7 @@ s32 func_841260D4(u8 arg0, u8 arg1, u8 arg2) {
     }
     return count;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84126200(u8); extern s32 func_84126260(u8); extern s32 func_84126064(u8); extern s32 func_841260D4(u8, u8, u8); extern s32 func_84129C8C(u8);
 extern void * D_841951F8[];
 void func_84126200(u8 arg0) {
@@ -843,9 +750,7 @@ void func_84126200(u8 arg0) {
         func_841260D4(arg0, ptr[3], ptr[8]);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 s32 func_84126260(u8 arg0) {
     u8 *ptr = D_841951F8[arg0];
@@ -856,9 +761,7 @@ s32 func_84126260(u8 arg0) {
         func_841260D4(arg0, 0, ptr[3]);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 extern s32 func_84126260(u8);
 extern s32 func_84126064(u8);
@@ -869,9 +772,7 @@ s32 func_841262C4(u8 arg0) {
         return func_84126064(arg0) >= 2;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134E30(s32); extern u8 D_84199D81; extern u8 D_8418548C[];
 extern s32 func_84126064(u8);
 extern void * D_841951F8[];
@@ -882,15 +783,11 @@ s32 func_84126320(u8 arg0) {
         return func_84126064(arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84126374(void) {
     return D_841951BC == D_841951BE;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84126390(u8 arg0, u8 arg1)
 {
   s32 result = arg1 == D_84195208[arg0][1];
@@ -901,9 +798,7 @@ s32 func_84126390(u8 arg0, u8 arg1)
   }
   return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195208[];
 s32 func_841263D8(u8 arg0, u8 arg1) {
     u8 *ptr;
@@ -926,9 +821,7 @@ s32 func_841263D8(u8 arg0, u8 arg1) {
         return 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062D20(u8);
 s32 func_84126440(u8 arg0) {
     switch (func_80062D20(arg0)) {
@@ -947,16 +840,12 @@ s32 func_84126440(u8 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84126440(u8);
 s32 BattleMove_IsSleepTalkEffectExcluded(u8 move) {
     return func_84126440(move);
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
 void func_841264F0(u8 arg0) {
@@ -967,9 +856,7 @@ void func_841264F0(u8 arg0) {
     }
     D_84195208[arg0][0x18] = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195208[];
 s32 func_84126568(u8 arg0) {
     u8 *ptr = D_84195208[arg0];
@@ -984,16 +871,12 @@ s32 func_84126568(u8 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841265D4(void) {
     D_841951D6 = 1;
     D_841951C8 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u16 D_841951CC, D_841951CE;
 extern u8 D_841951BC;
 extern s8 D_841951C2;
@@ -1001,9 +884,7 @@ extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_841265EC(void) { s32 offset = D_841951BC * 4; u8 *src = *(u8 **)((u8 *)D_84195208 + offset); D_841951C8 = 0; D_841951CC = *(u16 *)(src + 0x3C); D_841951CE = *(u16 *)(src + 0x3E); if (((u8 *)*(void **)((u8 *)D_841951F8 + offset))[0xB] & 0x10) D_841951CE = D_841951CE << 1; if (D_841951CC >= 0x100 || D_841951CE >= 0x100) { D_841951CC >>= 2; if (!D_841951CC) D_841951CC = 1; D_841951CE >>= 2; if (!D_841951CE) D_841951CE = 1; } D_841951C2 = 0x28; D_841951D0 = (*(u8 **)((u8 *)D_84195200 + offset))[0x1D]; }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_LoadMoveCommandStream(u8);
 extern u8 D_841951BC;
 extern void * D_841951F8[];
@@ -1018,9 +899,7 @@ void func_841266C4(void) {
     }
     Battle_LoadMoveCommandStream(D_84195208[D_841951BC][3]);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195200[];
 s32 func_8412676C(u8 arg0, u8 arg1) {
     u16 *ptr = (u16 *)D_84195200[arg0];
@@ -1033,14 +912,10 @@ s32 func_8412676C(u8 arg0, u8 arg1) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195200[];
 s32 func_841267B4(u8 arg0, u8 arg1) { struct Record { u8 pad[0x26]; u16 b; u16 a; }; struct Record *record = (struct Record *)D_84195200[arg0]; s32 result = (record->a >> arg1) & 0xFFFF; if (record->a < record->b + result) result = (record->a - record->b) & 0xFFFF; return result; }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_84126804 begin */
 extern float sqrtf(float value);
 extern u8 *D_84195200[];
@@ -1068,9 +943,7 @@ u16 func_84126804(u8 arg0, u16 arg1)
   return arg1;
 }
 /* mkdraft:func_84126804 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195200[];
 u16 func_84126850(u8 arg0, u16 arg1) {
     u8 *ptr = D_84195200[arg0];
@@ -1081,9 +954,7 @@ u16 func_84126850(u8 arg0, u16 arg1) {
     *(u16 *)(ptr + 0x26) += arg1;
     return arg1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u16 func_84126804(u8, u16);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -1102,9 +973,7 @@ void func_841268A0(void) {
     D_841951C8 = func_84126804(D_841951BC, D_841951CA);
     func_84136A9C(D_841951BC, -1, -D_841951C8, 1);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8412693C(u8 arg0) {
     D_84195208[arg0][0x1E] = 7;
     D_84195208[arg0][0x1F] = 7;
@@ -1114,22 +983,16 @@ void func_8412693C(u8 arg0) {
     D_84195208[arg0][0x23] = 7;
     D_84195208[arg0][0x24] = 7;
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
 void func_84126994(u8 arg0) { s32 offset; u8 **other; D_84195208[arg0][0x26]=0; D_84195208[arg0][0x27]=0; D_84195208[arg0][0x0D]=0; D_84195208[arg0][0x0E]=0; D_84195208[arg0][0x0F]=0; D_84195208[arg0][0x10]=0; D_84195208[arg0][0x11]=0; D_84195208[arg0][0x15]=0; offset=arg0<<2; offset=-offset; other=(u8 **)((u8 *)D_8419520C+offset); D_84195208[arg0][0x18]=0; D_84195208[arg0][0x19]=0; D_84195208[arg0][0x1D]=0; D_84195208[arg0][0x25]=0; D_84195208[arg0][0x2A]=0; D_84195208[arg0][0x1B]=0; (*other)[0x26]=0; (*other)[0x1B]=0; (*other)[0x11]&=0xFF7F; ((u8 *)D_841951F8[arg0])[6]=0; }
-#endif
 
-#ifdef VERSION_US
 void func_84126A64(void) {
     D_84195208[0][0xD] &= 0xFF7F;
     D_84195208[1][0xD] &= 0xFF7F;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841246AC(u8, u8);
 extern u8 *D_84195208[];
 extern void func_84136678(u8, s16);
@@ -1145,9 +1008,7 @@ void func_84126A90(u8 arg0, u8 arg1, u8 arg2) {
     func_841246AC(arg1, D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 void func_84126B1C(u8 arg0, u8 arg1, u8 arg2) {
     func_84136678(arg0, -1);
     if ((arg2 != 0) && (D_84195208[arg1][0xD] & 4)) {
@@ -1158,9 +1019,7 @@ void func_84126B1C(u8 arg0, u8 arg1, u8 arg2) {
     func_841246AC(arg1, D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841246AC(u8, u8);
 void func_84126BA8(u8 arg0) {
     func_84136678(arg0, -1);
@@ -1168,18 +1027,14 @@ void func_84126BA8(u8 arg0) {
     func_841246AC((1 - arg0) & 0xFF, D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 void func_84126BFC(u8 arg0) {
     func_84136678(arg0, -1);
     func_84135B00(0xB5U);
     func_84124594(arg0);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841246AC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
@@ -1194,9 +1049,7 @@ void func_84126C3C(u8 arg0) {
     func_841246AC((1 - arg0) & 0xFF, D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80031844(s32, s32);
 extern u8 func_80062D20(u8);
 extern void * D_841951F8[];
@@ -1231,9 +1084,7 @@ void BattleMove_ResolveSelectedMoves(void) {
         func_80031844(side & 0xFF, ((u8 *)D_841951F8[side])[1] > 0 ? ((u8 *)D_841951F8[side])[1] : -1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Hidden Power base power from a packed DV word (attack, defense, speed and special
 // nibbles from high to low): (5 * (top bit of each DV) + (special DV & 3)) / 2 + 31.
 s32 func_84126E88(u16 dvs) {
@@ -1245,9 +1096,7 @@ s32 func_84126E88(u16 dvs) {
     power += 31;
     return power;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84126EDC(u16 arg0) {
     u8 value;
 
@@ -1260,9 +1109,7 @@ s32 func_84126EDC(u16 arg0) {
     }
     return value;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_841951F8[];
 
 s32 func_84126F2C(u8 arg0, u16 arg1) {
@@ -1276,9 +1123,7 @@ s32 func_84126F2C(u8 arg0, u16 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_8004C874(s32, s32);
 void func_84126FA0(u8 arg0) {
     switch (arg0) {
@@ -1308,9 +1153,7 @@ void func_84126FA0(u8 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_841951F0;
 
 // Stores (arg0 & 1) << 4 | (arg1 & 0xF) into the first 0xFF byte of the
@@ -1333,9 +1176,7 @@ s32 func_841270D8(u8 arg0, u8 arg1)
   }
   *((u8 *) ((((u8 *) D_841951F0) + 0x9C8) + slot)) = ((arg0 & 1) << 4) | (arg1 & 0xF);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_841951F8[];
 s32 func_84127140(u8 a) {
     u8 *p;
@@ -1353,9 +1194,7 @@ s32 func_84127140(u8 a) {
     }
     return new_var[0x49A] * 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_84156590(u8, u8);
 extern void func_841566D0(u8, u8, u8);
 extern s32 *func_80062CE0(u8);
@@ -1529,9 +1368,7 @@ void BattleTurn_CheckMoveStatus(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleMoveState_UpdateMoveSlot(u8, u8);
 extern s32 func_8004C54C(s32, s32);
 extern s32 *func_80062CE0(u8);
@@ -1573,9 +1410,7 @@ void BattleMove_AnnounceUse(void) {
     if (D_841951BF != 228 || func_84134D04() != 0) BattleRecord_AdvanceWriteSlot();
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_84127B00(void) {
     if (D_84195208[D_841951BC][0x29] != 0) {
@@ -1611,9 +1446,7 @@ void func_84127B00(void) {
     func_84136CA8();
     func_841254E0();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063660(u8);
 extern s32 func_84124EFC(u8 arg0, u8 *arg1);
 extern u8 D_841951BC;
@@ -1654,9 +1487,7 @@ void BattleDamage_RollCriticalHit(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern s8 D_841951C1;
@@ -1704,9 +1535,7 @@ void BattleDamage_PrepareAttackDefense(void) {
     }
     D_841951D0 = D_84195200[D_841951BC][29];
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_800632CC(s32 *, u8, u8, u8, s32);
 extern void func_84124360(s32 *, u8, u8);
 extern s32 func_84126390(u8 arg0, u8 arg1);
@@ -1733,9 +1562,7 @@ void BattleDamage_ApplyTypeAndWeather(void) {
         D_841951D5 = (D_841951D5 & 0x80) | result;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 // Same function as func_84125080 (undefined_syms.ld); this caller declares the return as
 // unsigned short because that type puts the result in a separate temp, which IDO
@@ -1773,14 +1600,10 @@ void func_84128204(void)
     }
   }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951C3; extern u8 D_841951D2;
 void func_84128298(void) { if (D_841951C3 != 0x2D) D_841951C8 = 0; D_841951D2 = 1; }
-#endif
 
-#ifdef VERSION_US
 s32 func_841282C0(void)
 {
   u8 *temp_v0;
@@ -1798,9 +1621,7 @@ s32 func_841282C0(void)
   }
   return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD;
 extern u8 * D_84195208[];
 s32 func_84128354(void) {
@@ -1820,9 +1641,7 @@ s32 func_84128354(void) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_841951F0;
 
 s32 func_841283FC(void) {
@@ -1831,9 +1650,7 @@ s32 func_841283FC(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 * D_84195208[];
@@ -1844,9 +1661,7 @@ void func_84128438(void) {
         Battle_ApplyAccuracyEvasionStages(&D_841951C4, D_84195208[D_841951BC][0x23], temp_v0[0x24]);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063660(u8);
 extern u8 func_80063690(u8);
 extern u8 D_841951BC;
@@ -1864,9 +1679,7 @@ void func_841284A4(void) {
     if (func_80063660(D_841951C6) == 0x4D) { value = func_80063690(D_841951C6); if (D_841951C4 >= value) D_841951C4 -= value; else D_841951C4 = 0; }
     if (D_841951C4 != 0xFF && func_84125080() >= D_841951C4) func_84128298();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_008(void) {
     if (D_841951D2 != 0) {
         func_84136678(D_841951BC, -1);
@@ -1904,9 +1717,7 @@ void BattleCommand_008(void) {
         func_841254E0();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 *D_84195208[];
@@ -1923,9 +1734,7 @@ void func_841288DC(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8412D8C8(void);
 extern u8 func_80063660(u8);
 extern u8 func_80063690(u8);
@@ -1972,11 +1781,8 @@ void func_84128954(void) {
         D_841951E8 = D_841951C8;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951D1;
-
 
 
 void func_84128B04(void) {
@@ -1990,9 +1796,7 @@ void func_84128B04(void) {
     }
     D_841951D1 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_84128B30 begin */
 extern u8 D_841951E5;
 
@@ -2010,9 +1814,7 @@ void func_84128B30(void) {
     }
 }
 /* mkdraft:func_84128B30 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C54C(s32, s32);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
@@ -2048,9 +1850,7 @@ void func_84128B4C(void) {
         func_841254E0();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -2072,9 +1872,7 @@ void func_84128CB8(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84125778(u8);
 extern void func_84136BEC(u8, u16, u16);
 extern void func_84135B40(u16 arg0);
@@ -2113,9 +1911,7 @@ void BattleCommand_014(void) {
     }
     func_84125778(D_841951BD);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063660(u8);
 extern void func_841246AC(u8 arg0, u8 arg1);
 extern s32 func_84125778(u8 arg0);
@@ -2184,9 +1980,7 @@ void BattleEffect_ApplySleep(void) {
     if (!func_84125778(D_841951BD)) func_841264F0(D_841951BD);
     ((u8 *)func_84156590(D_841951BD, ((u8 *)D_841951F8[D_841951BD])[10]))[13] = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
@@ -2227,9 +2021,7 @@ void func_84129180(void) {
     }
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -2249,9 +2041,7 @@ void func_841292C4(void) {
     func_84134CBC(D_841951BC, 0x4A);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern s8 D_841951C1;
 void BattleCommand_018(void) {
     if ((D_84195208[D_841951BD][16] & 0x10) == 0) {
@@ -2284,9 +2074,7 @@ void BattleCommand_018(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134FEC(u8, u8);
 extern void func_84134D80(u8, u8, u8);
 void BattleCommand_019(void) {
@@ -2359,9 +2147,7 @@ void BattleCommand_019(void) {
         D_84195200[D_841951BD][0x24] = saved;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_020(void) {
     if ((D_84195208[D_841951BD][16] & 0x10) == 0 &&
         D_84195200[D_841951BD][36] == 0 &&
@@ -2382,9 +2168,7 @@ void BattleCommand_020(void) {
         func_84125778(D_841951BD);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
@@ -2398,9 +2182,7 @@ void func_84129A80(void) {
     D_84195208[D_841951BC][0x10] &= 0xFF7F;
     D_84195208[D_841951BC][0x11] &= 0xFFBF;
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_LoadMoveCommandStream(u8);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -2431,9 +2213,7 @@ void func_84129B60(void) {
     }
 }
 void func_84129B60_padding1(void) {}
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 * D_84195208[];
 s32 func_84129C8C(u8 arg0) {
@@ -2454,9 +2234,7 @@ s32 func_84129C8C(u8 arg0) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84129D3C(void) {
     s32 i;
 
@@ -2467,9 +2245,7 @@ s32 func_84129D3C(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_80063270(u8);
 extern s32 func_8004C54C(s32, s32);
 extern s32 func_84129C8C(u8);
@@ -2496,9 +2272,7 @@ void BattleAnim_Table_84185F10_000(void) {
         func_84135B40(0xB5);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC, D_841951BD;
 extern u8 *D_84195208[];
 // Resets all seven stat stages (bytes 0x1E-0x24, 7 = neutral; func_84125B88 bounds them to
@@ -2516,9 +2290,7 @@ void func_84129E84(void) {
     func_841366C4(D_841951BC, -1);
     func_84135B40(104);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84125424(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
@@ -2555,9 +2327,7 @@ void func_8412A028(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_003(void) {
     u8 *temp_v0;
 
@@ -2566,9 +2336,7 @@ void BattleAnim_Table_84185F10_003(void) {
     *(u8 *)((u8 *)D_84195208[D_841951BC] + 0x12) = (func_84125080() & 1) + 2;
     func_841254E0();
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_841262C4(u8);
 
 s32 func_8412A200(u8 arg0) {
@@ -2580,14 +2348,10 @@ s32 func_8412A200(u8 arg0) {
     }
     return var_a0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 s32 func_8412A23C(u8 arg0,u8 arg1){s32 result=arg1;u8 *ptr=D_841951F8[arg0];u8 *record=ptr;record+=(u32)arg1*0x58;if(result==ptr[0xA])return 1;if(result>=ptr[8])return 1;if(*(u16 *)(record+0x3E)==0)return 1;if(ptr[0x12]!=0){if(ptr[0xA]<ptr[3]){if(result<ptr[3])return 1;}else if(result>=ptr[3])return 1;}return 0;}
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8412A23C(u8, u8);
 extern s32 func_8004C54C(s32, s32);
 extern void func_84124604(u8 arg0, u8 arg1);
@@ -2613,9 +2377,7 @@ void BattleAnim_Table_84185F10_004(void) {
         }
     } else func_84126BA8(D_841951BC);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
 extern void func_84136CA8(void);
@@ -2682,9 +2444,7 @@ void func_8412A454(void) {
 update:
     func_84125484(3);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_006(void) {
     if (!(((u8 *)D_84195208[D_841951BD])[0x10] & 0x10) &&
         !(((u8 *)D_84195200[D_841951BD])[0x24] & 0x27) &&
@@ -2694,9 +2454,7 @@ void BattleAnim_Table_84185F10_006(void) {
         ((u8 *)D_84195208[D_841951BD])[0x10] &= 0xFFDF;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062DD4(u8);
 void BattleCommand_031(void) {
     D_841951C8 = 0;
@@ -2719,9 +2477,7 @@ void BattleCommand_031(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84126320(u8 arg0);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -2747,9 +2503,7 @@ void BattleAnim_Table_84185F10_008(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84135B40(u16);
 extern void func_841366C4(u8, s16);
 extern u8 D_841951BC;
@@ -2765,9 +2519,7 @@ void BattleAnim_Table_84185F10_009(void) {
         func_84135B40(0x2F);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
@@ -2783,9 +2535,7 @@ void BattleAnim_Table_84185F10_010(void) {
     func_84124594(D_841951BC);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_035(void) {
     u8 type;
     if (func_80063660(D_841951C6) == 25) {
@@ -2838,9 +2588,7 @@ void BattleCommand_035(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063660(u8);
 extern void func_84134CBC(u8, u8);
 extern void func_84134DD8(u8 arg0);
@@ -2880,9 +2628,7 @@ void BattleEffect_ApplySecondaryConfusion(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_84156590(u8, u8);
 extern s32 func_84156674(u8, u8, s32);
 extern u8 D_841951BC;
@@ -2920,9 +2666,7 @@ void func_8412AFE0(void) {
     func_84134DD8(D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 void _bcopy(void *, void *, s32);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -2989,9 +2733,7 @@ void func_8412B1D4(void) {
     func_84135B40(0x3DU);
     func_841352DC(D_841951BC);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
@@ -3029,9 +2771,7 @@ void BattleAnim_Table_84185F10_015(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_040(void) {
     if ((D_841951D5 & 0x7F) == 0 || func_84126390(D_841951BD, 3) != 0) {
         func_84136678(D_841951BD, -1);
@@ -3079,9 +2819,7 @@ void BattleCommand_040(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_041(void) {
     if ((D_841951D5 & 0x7F) == 0) {
         func_84136678(D_841951BD, -1);
@@ -3120,9 +2858,7 @@ void BattleCommand_041(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8412676C(u8 arg0, u8 arg1);
 extern u16 func_84126804(u8, u16);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -3147,13 +2883,9 @@ void func_8412BB9C(void) {
     func_84136A9C(D_841951BC,-1,(s16)(-func_84126804(D_841951BC,value)),1);
     func_84136678(D_841951BC,-1); func_84135B00(0x7C); func_84134CBC(D_841951BC,0); func_84134DD8(D_841951BF); func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; extern u8 *D_84195208[]; void BattleAnim_Table_84185F10_019(void) { D_84195208[D_841951BC][0x10] |= 0x20; }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951D2;
@@ -3167,9 +2899,7 @@ s32 func_8412BD3C(void) {
     for (i = 0; i < 4; i++) if (D_84195208[D_841951BC][((unsigned long)i) + 5] == value) return 0;
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -3208,9 +2938,7 @@ void func_8412BDF0(void) {
     func_84124594(D_841951BC);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8418548C[]; extern s32 func_84124EFC(u8, u8 *);
 extern u8 D_841951BC;
 extern u8 * D_84195208[];
@@ -3230,9 +2958,7 @@ s32 func_8412BF4C(u8 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_LoadMoveCommandStream(u8);
 extern u8 D_841951BC;
 extern void * D_841951F8[];
@@ -3249,9 +2975,7 @@ void BattleAnim_Table_84185F10_021(void) {
     Battle_LoadMoveCommandStream(value);
     func_841253F4();
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8412C0AC begin */
 extern void func_84136218(u8, u8);
 extern s32 func_841360C0(u8, s16, u16, u8, u8);
@@ -3288,9 +3012,7 @@ void func_8412C0AC(void) {
     }
 }
 /* mkdraft:func_8412C0AC end */
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_023(void) {
     func_84136678(D_841951BC, -1);
     func_84135B00(0x87U);
@@ -3298,9 +3020,7 @@ void BattleAnim_Table_84185F10_023(void) {
     func_84134DD8(D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_048(void) {
     u8 turns;
     u8 move;
@@ -3330,9 +3050,7 @@ void BattleCommand_048(void) {
         BattleRecord_AdvanceWriteSlot();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84125424(u8 arg0);
 extern void func_84126BA8(u8 arg0);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -3352,9 +3070,7 @@ void func_8412C47C(void) {
     D_84195208[D_841951BC][0xF] |= 0x10; switch (D_841951BF) { case 0x13: D_84195208[D_841951BC][0xF] |= 0x40; break; case 0x5B: D_84195208[D_841951BC][0xF] |= 0x20; break; }
     func_84136CA8(); if (D_841951C3 == 0x91) func_84125424(0xFE); else func_841254E0();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 *D_84195208[];
 extern void func_84125424(u8);
@@ -3365,9 +3081,7 @@ void BattleAnim_Table_84185F10_026(void) {
         func_84125424(0x31);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_027(void) {
     u8 *temp_v0;
     temp_v0 = D_84195208[D_841951BD];
@@ -3377,9 +3091,7 @@ void BattleAnim_Table_84185F10_027(void) {
         *(u8 *)((u8 *)D_84195208[D_841951BD] + 0x1C) = D_841951BF;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_028(void) {
     u8 *temp_v0;
 
@@ -3389,9 +3101,7 @@ void BattleAnim_Table_84185F10_028(void) {
         (*(s8 *)((u8 *)(D_84195208[D_841951BC]) + (0x12))) = (s8) ((func_84125080() & 1) + 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84125424(u8);
 extern u8 D_841951BC;
 extern void * D_841951F8[];
@@ -3410,9 +3120,7 @@ void BattleAnim_Table_84185F10_029(void) {
     }
     func_84125424(0x34);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern s8 D_841951C2;
@@ -3459,9 +3167,7 @@ void BattleDamage_ApplySpecialFormula(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062D5C(u8);
 extern u8 func_80063454(u8, u8, u8, s32);
 extern s32 func_841251CC(u8 arg0);
@@ -3479,9 +3185,7 @@ void BattleAnim_Table_84185F10_031(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84134E30(s32 arg0);
 extern void func_84135B00(u16);
@@ -3519,9 +3223,7 @@ void BattleEffect_ApplyEncore(void) {
     func_84134E30(5);
     BattleRecord_AdvanceWriteSlot();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8, u8);
 extern void func_84134DD8(u8 arg0);
 extern void func_84135B00(u16);
@@ -3561,9 +3263,7 @@ void BattleEffect_ApplyPainSplit(void) {
     func_84134CBC(D_841951BC, 0);
     BattleRecord_AdvanceWriteSlot();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84126C3C(u8);
 void BattleAnim_Table_84185F10_034(void) {
     if (!((*(u8 *)((u8 *)(D_84195200[D_841951BC]) + (0x24))) & 7)) {
@@ -3573,9 +3273,7 @@ void BattleAnim_Table_84185F10_034(void) {
         func_841254E0();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063454(u8, u8, u8, s32);
 extern u8 D_841951BD;
 extern u8 * D_84195208[];
@@ -3588,9 +3286,7 @@ s32 func_8412CFE4(u8 arg0, u8 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80063270(u8);
 extern s32 func_8004C54C(s32, s32);
 extern void func_84135B40(u16);
@@ -3626,9 +3322,7 @@ void BattleAnim_Table_84185F10_035(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -3652,9 +3346,7 @@ void BattleAnim_Table_84185F10_036(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_037(void) {
     (*(s8 *)((u8 *)(D_84195208[D_841951BC]) + (0x26))) = 0;
     (*(s8 *)((u8 *)(D_84195208[D_841951BC]) + (0x27))) = 0;
@@ -3664,9 +3356,7 @@ void BattleAnim_Table_84185F10_037(void) {
     func_84134DD8(D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_038(void) {
     u8 *temp_v0;
 
@@ -3675,9 +3365,7 @@ void BattleAnim_Table_84185F10_038(void) {
         (*(u8 *)((u8 *)(temp_v0) + (0x24))) = 0U;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 BattleMove_HasSleepTalkChoice(void) {
     s32 slot;
     if (D_841951D2 != 0) return 0;
@@ -3689,17 +3377,13 @@ s32 BattleMove_HasSleepTalkChoice(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 BattleMove_IsSleepTalkSlotEligible(u8 slot) {
     u8 move = D_84195208[D_841951BC][slot + 5];
     if (move == 0 || move == 214 || BattleMove_IsSleepTalkEffectExcluded(move) != 0 || move == D_84195208[D_841951BC][37]) return 0;
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_LoadMoveCommandStream(u8);
 extern void func_84126BFC(u8 arg0);
 extern u8 D_841951BC;
@@ -3721,9 +3405,7 @@ void func_8412D53C(void) {
         func_84126BFC(D_841951BC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84126320(u8);
 extern void func_84135B40(u16);
 extern void func_841366C4(u8, s16);
@@ -3739,9 +3421,7 @@ void BattleAnim_Table_84185F10_040(void) {
     }
     func_84126BA8(D_841951BC);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 *func_80062CE0(u8);
 extern s32 func_8004C54C(s32, s32);
 extern void func_8004C594(s32, s32);
@@ -3790,9 +3470,7 @@ void func_8412D6C0(void) {
     func_84124604(D_841951BD, D_841951BF);
     BattleRecord_AdvanceWriteSlot();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD;
 extern u8 * D_84195200[];
 void BattleAnim_Table_84185F10_042(void) {
@@ -3808,9 +3486,7 @@ void BattleAnim_Table_84185F10_042(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84136678(u8, s16);
 extern void func_84135B00(u16);
 extern void func_84134DD8(u8);
@@ -3858,9 +3534,7 @@ void BattleEffect_ClearPartyStatus(void) {
         party = (u8 *)D_841951F8[D_841951BC];
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063690(u8);
 extern u8 func_80063660(u8);
 void BattleAnim_Table_84185F10_044(void) {
@@ -3875,24 +3549,18 @@ void BattleAnim_Table_84185F10_044(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_045(void) {
     if (D_841951D7 != 0) {
         D_841951C8 *= D_841951D7 + 1;
         if (D_841951C8 >= 0x10000) D_841951C8 = 0xFFFF;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185F10_046(void) {
     D_841951D7 += 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80063754(s32);
 extern void func_84135B40(u16);
 extern void func_841366C4(u8, s16);
@@ -3913,9 +3581,7 @@ void func_8412DC20(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84126BA8(u8 arg0);
 extern void func_84135B00(u16);
@@ -3935,9 +3601,7 @@ void BattleAnim_Table_84185F10_048(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84126BA8(u8 arg0);
 extern void func_84134E30(s32 arg0);
@@ -3962,9 +3626,7 @@ void BattleCommand_073(void) {
 }
 void BattleCommand_NoOp074(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84126FA0(u8);
 extern void BattleAnim_Table_84186004_018(void);
 extern void BattleAnim_Table_84186004_019(void);
@@ -4040,9 +3702,7 @@ void BattleCommand_075(void) {
         BattleRecord_AdvanceWriteSlot();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 * D_84195208[];
 s32 func_8412E220(void) {
@@ -4068,9 +3728,7 @@ s32 func_8412E220(void) {
     func_84126BFC(D_841951BC);
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185FDC_001(void) {
     u8 *temp_v0;
 
@@ -4084,9 +3742,7 @@ void BattleAnim_Table_84185FDC_001(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84134E30(s32 arg0);
 extern void func_84135B00(u16);
@@ -4108,9 +3764,7 @@ void BattleAnim_Table_84185FDC_002(void) {
     func_84124604(D_841951BD, D_841951BF);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84126C3C(u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -4143,9 +3797,7 @@ void func_8412E420(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_079(void) {
     if (((D_84195208[D_841951BC][13] & 0x10) && (D_84195208[D_841951BD][13] & 0x10)) || func_84126320(D_841951BC) < 2) {
         func_84126BFC(D_841951BC);
@@ -4167,9 +3819,7 @@ void BattleCommand_079(void) {
     func_84134CBC(D_841951BC, 89);
     BattleRecord_AdvanceWriteSlot();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleCommand_080(void) {
     if (((u8 *)D_841951F0)[2500] == 3) {
         func_84126BFC(D_841951BC);
@@ -4185,9 +3835,7 @@ void BattleCommand_080(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84185FDC_006(void) {
     u8 *temp_v0;
 
@@ -4201,9 +3849,7 @@ void BattleAnim_Table_84185FDC_006(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84125424(u8);
 void BattleAnim_Table_84185FDC_007(void) {
     u8 *temp_v0;
@@ -4215,9 +3861,7 @@ void BattleAnim_Table_84185FDC_007(void) {
     }
     (*(s8 *)((u8 *)(temp_v0) + (0x12))) = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951D2;
 extern u8 * D_84195200[];
@@ -4253,9 +3897,7 @@ void BattleCommand_083(void) {
 }
 void BattleCommand_NoOp084(void) {
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
@@ -4271,9 +3913,7 @@ void BattleAnim_Table_84186004_000(void) {
     D_841951C8 <<= D_84195208[D_841951BC][0x18] + 0x1F;
     if (D_841951C8 >= 0x10000) D_841951C8 = 0xFFFF;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8412EA28(void) {
     u8 first_value;
     u8 second_value;
@@ -4294,9 +3934,7 @@ s32 func_8412EA28(void) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84195208[];
 extern void func_84134DD8(u8);
 extern void func_84134CBC(u8, u8);
@@ -4328,17 +3966,13 @@ void func_8412EB10(void) {
     }
     func_84126C3C(D_841951BC);
 }
-#endif
 
-#ifdef VERSION_US
 extern s8 D_841951C2;
 
 void BattleAnim_Table_84186004_002(void) {
     D_841951C2 = (s8) ((s32) ((*(u8 *)((u8 *)(D_84195200[D_841951BC]) + (0x1C))) * 0xA) / 25);
 }
-#endif
 
-#ifdef VERSION_US
 extern s8 D_841951C1;
 extern s32 func_8004C54C(s32, s32);
 extern u8 func_80063454(u8, u8, u8, s32);
@@ -4398,9 +4032,7 @@ void BattleEffect_ApplyPresent(void) {
         func_841254E0();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063690(u8);
 extern s8 D_841951C1;
 extern s8 D_841951C2;
@@ -4424,18 +4056,14 @@ void BattleDamage_AccumulateBaseDamage(void) {
         D_841951C8 += 2;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern s8 D_841951C2;
 extern u8 * D_84195200[];
 void BattleAnim_Table_84186004_005(void) {
     D_841951C2 = ((-(s32)D_84195200[D_841951BC][0x1C] * 10) + 0x9F6) / 25;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
 extern void func_84135B00(u16);
@@ -4449,9 +4077,7 @@ void BattleAnim_Table_84186004_006(void) {
     func_84136678(D_841951BC, -1); func_84135B00(0xA3); func_84134DD8(D_841951BF);
     func_84134CBC(D_841951BC, 0); func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
@@ -4465,9 +4091,7 @@ void BattleAnim_Table_84186004_007(void) {
         func_841254E0();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84135034(u8, u8);
 extern void func_8004C594(s32, s32);
 extern void func_84135B00(u16);
@@ -4496,9 +4120,7 @@ void func_8412F170(void) {
     func_84135B00(0x6B);
     func_84135034(count, count);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_ApplySwitchInState(u8);
 extern s32 func_841262C4(u8 arg0);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -4531,9 +4153,7 @@ void BattleAnim_Table_84186004_009(void) {
         func_84126BFC(D_841951BC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD;
 extern void *D_841951F8[];
 extern u8 *D_84195208[];
@@ -4548,9 +4168,7 @@ void BattleAnim_Table_84186004_010(void) {
     }
     *flag = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
@@ -4571,9 +4189,7 @@ void func_8412F39C(void) {
         func_84135B8C(0, 0xAB);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841366C4(u8, s16);
 extern void func_84135B40(u16);
 extern void func_84136AF8(u8, s16, s16, u8);
@@ -4620,27 +4236,19 @@ void BattleEffect_HealByWeather(void) {
     func_841366C4(D_841951BC, -1);
     func_84135B40(80);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_012(void) {
     func_8412F49C();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_013(void) {
     func_8412F49C();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_014(void) {
     func_8412F49C();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; extern u8 *D_84195208[]; extern s8 D_841951C1; extern s8 D_841951C2; extern s32 func_84126EDC(u16); extern s32 func_84126E88(u16); extern void BattleDamage_PrepareAttackDefense(void);
 void BattleAnim_Table_84186004_015(void) {
     u16 val = *(u16 *)(D_84195208[D_841951BC] + 0x2E);
@@ -4648,9 +4256,7 @@ void BattleAnim_Table_84186004_015(void) {
     D_841951C2 = func_84126E88(val);
     BattleDamage_PrepareAttackDefense();
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_841951F0;
 extern u8 D_841951BC;
 extern void func_84136218(u8, u8);
@@ -4665,9 +4271,7 @@ void BattleAnim_Table_84186004_016(void) {
     func_84135B40(0x23);
     func_84136124(D_841951BC, -1, 0x3C, 6, 0xF);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_017(void) {
     (*(u8 *)((u8 *)D_841951F0 + 0x9C4)) = 2;
     (*(u8 *)((u8 *)D_841951F0 + 0x9C5)) = 5;
@@ -4676,121 +4280,63 @@ void BattleAnim_Table_84186004_017(void) {
     func_84135B40(0x8A);
     func_84136124(D_841951BC, -1, 0x3C, 6, 0xE);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_018(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 0, 1, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_019(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 1, 1, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_020(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 2, 1, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_021(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 3, 1, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_022(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 4, 1, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_023(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 5, 1, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_024(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 6, 1, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_025(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 0, 2, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_026(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 1, 2, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_027(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 2, 2, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_028(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 3, 2, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_029(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 4, 2, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_030(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 5, 2, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; void BattleAnim_Table_84186004_031(void) { BattleStats_ApplyGuardedStageChange(D_841951BC, 6, 2, 0); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_032(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 0, 1, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_033(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 1, 1, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_034(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 2, 1, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_035(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 3, 1, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_036(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 4, 1, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_037(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 5, 1, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_038(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 6, 1, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_039(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 0, 2, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_040(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 1, 2, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_041(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 2, 2, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_042(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 3, 2, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_043(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 4, 2, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_044(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 5, 2, 1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD; void BattleAnim_Table_84186004_045(void) { BattleStats_ApplyGuardedStageChange(D_841951BD, 6, 2, 1); }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124DEC(u8);
 extern void func_84126FA0(u8);
 void BattleAnim_Table_84186004_046(void) {
@@ -4806,9 +4352,7 @@ void BattleAnim_Table_84186004_046(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84126FA0(u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -4869,9 +4413,7 @@ void func_8412FD24(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_048(void) {
     switch (D_841951D8) {                           /* irregular */
     case 1:
@@ -4886,9 +4428,7 @@ void BattleAnim_Table_84186004_048(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84126BA8(u8 arg0);
 extern void func_84126FA0(u8);
 extern void func_84135B00(u16);
@@ -4919,9 +4459,7 @@ void func_8412FF80(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062F2C(u8);
 extern u8 D_841951BD;
 extern u8 * D_84195208[];
@@ -4934,9 +4472,7 @@ void BattleAnim_Table_84186004_050(void) {
         D_841951D3 = 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004B7A4(s32);
 extern s32 func_8004C54C(s32, s32);
 extern u8 D_841951BC;
@@ -4951,9 +4487,7 @@ void func_841300D0(void) {
     func_8004C54C(0x1B, func_8004B7A4(D_84195208[D_841951BD][0]));
     func_8004C54C(0x1C, (s32)(D_84195200[D_841951BD] + 0x34));
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_052(void) {
     if (D_841951D2 == 0) {
         if ((((u8 *)D_84195208[D_841951BD])[0x10] & 0x10) ||
@@ -4966,9 +4500,7 @@ void BattleAnim_Table_84186004_052(void) {
         ((u8 *)D_84195208[D_841951BD])[0x10] &= 0xFFDF;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84125B88(u8, u8, u8);
 extern s32 func_8412676C(u8 arg0, u8 arg1);
 extern u16 func_84126804(u8, u16);
@@ -4996,9 +4528,7 @@ void BattleAnim_Table_84186004_053(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_84130380 begin */
 extern u8 D_841951BD;
 extern u8 D_841951BC;
@@ -5032,13 +4562,9 @@ void func_84130380(void) {
     func_84126BFC(D_841951BC);
 }
 /* mkdraft:func_84130380 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; extern u8 *D_84195208[]; void BattleAnim_Table_84186004_055(void) { D_84195208[D_841951BC][0x10] |= 0x40; }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_056(void) {
     if (D_84195208[D_841951BD][0xF] & 0x40) {
         D_841951C8 = D_841951C8 << 1;
@@ -5047,9 +4573,7 @@ void BattleAnim_Table_84186004_056(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_057(void) {
     if (D_84195208[D_841951BD][0xF] & 0x20) {
         D_841951C8 = D_841951C8 << 1;
@@ -5058,9 +4582,7 @@ void BattleAnim_Table_84186004_057(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BD;
 extern u8 *D_84195208[];
 extern u8 D_841951D2;
@@ -5099,9 +4621,7 @@ void BattleAnim_Table_84186004_058(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_059(void) {
     u8 *temp_v0;
 
@@ -5112,9 +4632,7 @@ void BattleAnim_Table_84186004_059(void) {
         func_84125424(0x91);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84126BA8(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -5138,9 +4656,7 @@ void func_841306AC(void) {
     }
     func_841254E0();
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_061(void) {
     if (D_84195208[D_841951BD][0x2A] != 0) {
         D_841951C8 = D_841951C8 << 1;
@@ -5149,18 +4665,14 @@ void BattleAnim_Table_84186004_061(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void BattleAnim_Table_84186004_062(void) {
     if ((*(u8 *)((u8 *)(D_841951F0) + (0x9C4))) == 2) {
         func_84125424(0x31);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_063(void) {
     u8 value = *(u8 *)((u8 *)D_841951F0 + 0x9C4);
     if (value != 1) {
@@ -5171,18 +4683,14 @@ void BattleAnim_Table_84186004_063(void) {
         D_841951C4 = 0xFF;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_064(void) {
     func_84136678(D_841951BC, -1);
     func_84135B00(0xB5U);
     func_84124594(D_841951BC);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8413523C(u8, u8);
 void BattleCommand_150(void) {
     u8 slot;
@@ -5213,9 +4721,7 @@ void BattleCommand_150(void) {
     func_8413523C(D_841951BC, slot);
     BattleRecord_AdvanceWriteSlot();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 * D_84195208[];
 void func_84130A74(void) {
@@ -5224,9 +4730,7 @@ void func_84130A74(void) {
         D_841951C8 = 0xFFFF;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063454(u8, u8, u8, s32);
 void BattleAnim_Table_84186004_067(void) {
     u8 *temp_v0;
@@ -5242,9 +4746,7 @@ void BattleAnim_Table_84186004_067(void) {
         D_841951D2 = 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84126FA0(u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -5268,9 +4770,7 @@ void BattleAnim_Table_84186004_068(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84130EA8();
 extern u8 D_841951D2;
 extern void func_84126BA8(u8);
@@ -5288,24 +4788,18 @@ void BattleAnim_Table_84186004_069(void) {
     }
     func_84130EA8();
 }
-#endif
 
-#ifdef VERSION_US
 
 void BattleAnim_Table_84186004_070(void) {
     if (D_841951E0 == 0) {
         func_84126BA8(D_841951BC);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_071(void) {
     if (D_841951D2 != 0) D_841951C8 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_072(void) {
     u8 val;
 
@@ -5325,26 +4819,18 @@ void BattleAnim_Table_84186004_072(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84128B30();
 void BattleAnim_Table_84186004_073(void) {
     if (!((*(u8 *)((u8 *)(D_84195208[D_841951BC]) + (0xF))) & 4)) {
         func_84128B30();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_841951BC; extern u8 *D_84195208[]; void BattleAnim_Table_84186004_074(void) { D_84195208[D_841951BC][0x12] = 0; }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_075(void) { D_84195208[D_841951BC][0xE] |= 1; }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134E30(s32);
 void func_84134DD8(u8 arg0);
 void func_84136D40(u8 arg0);
@@ -5361,9 +4847,7 @@ void BattleAnim_Table_84186004_076(void) {
     func_84136D40(0U);
     func_84136CA8();
 }
-#endif
 
-#ifdef VERSION_US
 void func_84124798(u8);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -5423,9 +4907,7 @@ void func_84130EA8(void) {
     func_84136CA8();
     func_84124A14(D_841951BD);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134DD8(u8 arg0);
 void func_84135034(u8 arg0, u8 arg1);
 void BattleAnim_Table_84186004_078(void) {
@@ -5441,9 +4923,7 @@ void BattleAnim_Table_84186004_078(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84124798(u8);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -5495,9 +4975,7 @@ void func_84131174(void) {
     func_84136CA8();
     func_84124A14(D_841951BD);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124798(u8);
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -5508,9 +4986,7 @@ extern u8 D_841951BD;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void BattleAnim_Table_84186004_080(void) { func_84124798(D_841951BD); func_841248DC(D_841951BD); func_84124954(D_841951BD); func_841249D8(D_841951BD); if (D_84195208[D_841951BD][0x1B] == 0 || !(D_84195208[D_841951BD][0x10] & 0x10) || *(s16 *)&D_841951E8 < ((u16 *)D_84195200[D_841951BD])[0x13]) { func_84136678(D_841951BD, -1); switch (D_841951BF) { case 0x14: func_84135B00(0xA0); break; case 0x23: func_84135B00(0x72); break; case 0x53: func_84135B00(0xB7); break; case 0x80: func_84135B00(0x53); break; case 0xFA: func_84135B00(0xB7); break; } } func_84124A7C(); func_84136A9C(D_841951BD, -1, (s16)(-*(s16 *)&D_841951E8), 2); func_84124604(D_841951BD, D_841951BF); func_84136CA8(); func_84124A14(D_841951BD); }
-#endif
 
-#ifdef VERSION_US
 void BattleAnim_Table_84186004_081(void) {
     u32 value;
 
@@ -5545,9 +5021,7 @@ void BattleAnim_Table_84186004_081(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84126FA0(u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -5572,9 +5046,7 @@ void BattleAnim_Table_84186004_082(void) {
         func_84136CA8();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void (*D_84185EB0[])(void);
 void BattleCommand_RunSequence(void) {
     s32 command = D_84195198[0];
@@ -5585,9 +5057,7 @@ void BattleCommand_RunSequence(void) {
         command = D_84195198[D_841951B8];
     }
 }
-#endif
 
-#ifdef VERSION_US
 void Battle_RunSideCommandSequence(u8 arg0) {
     if (((u8 *)D_841951F8[arg0])[16] == 0) {
         D_841951BC = arg0;
@@ -5605,9 +5075,7 @@ void Battle_RunSideCommandSequence(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -5644,9 +5112,7 @@ void func_84131760(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 #include "color_adjustment.h"
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
@@ -5697,17 +5163,13 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
       func_8004C54C(0x1C, (s32)(*opponent + 0x34)); }
     func_84136A9C(arg0, -1, (s32)arg1, 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_InitializeActivePokemon(u8, u8);
 extern void * D_841951F8[];
 void func_84131AB8(u8 arg0) {
     Battle_InitializeActivePokemon(arg0, ((u8 *) D_841951F8[arg0])[0] - 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern u16 func_84126804(u8 arg0, u16 arg1);
 extern void func_84124E44(u8 arg0);
 extern s32 func_8412676C(u8 arg0, u8 arg1);
@@ -5780,9 +5242,7 @@ s32 Battle_ApplyResidualStatusDamage(u8 side) {
     if (*(u16 *)(D_84195200[side] + 38) == 0) return 0;
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8412676C(u8, u8);
 extern u16 func_84126804(u8, u16);
 extern s32 func_8004C54C(s32, s32);
@@ -5810,9 +5270,7 @@ void func_84131EAC(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 u8 BattleMove_GetCurrentPriority(u8 side) {
     u8 *table = D_8418545C;
     s32 effect = func_80062D20(((u8 *)D_841951F8[side])[1]);
@@ -5823,9 +5281,7 @@ u8 BattleMove_GetCurrentPriority(u8 side) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 BattleMove_GetCurrentPriority(u8);
 s32 func_8413202C(void) {
     u8 first;
@@ -5841,9 +5297,7 @@ s32 func_8413202C(void) {
     }
     return 2;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84195208[];
 s32 func_8413207C(void) {
     u16 y = *(u16 *)(D_84195208[0] + 0x40);
@@ -5859,9 +5313,7 @@ s32 func_8413207C(void) {
     }
     return 2;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063690(u8);
 extern u8 func_80063660(u8);
 extern void * D_841951F8[];
@@ -5908,9 +5360,7 @@ s32 Battle_SelectTurnOrder(void) {
     case 2: return 2;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_ResolveOpponentFaint(u8);
 void func_84132300(void) {
     if ((*(u16 *)((u8 *)(*D_84195200) + (0x26))) == 0) {
@@ -5920,9 +5370,7 @@ void func_84132300(void) {
         Battle_ResolveOpponentFaint(0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C54C(s32, s32);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
@@ -5967,9 +5415,7 @@ void Battle_ResolveFutureSight(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8412676C(u8, u8);
 extern u16 func_84126804(u8, u16);
 extern s32 func_8004C54C(s32, s32);
@@ -6014,9 +5460,7 @@ void func_841324EC(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C54C(s32, s32);
 extern s32 *func_80062CE0(u8);
 extern void func_84124E44(u8 arg0);
@@ -6058,9 +5502,7 @@ void Battle_ApplyTrappingDamage(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004C594(s32, s32);
 extern s32 func_8004C54C(s32, s32);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -6096,9 +5538,7 @@ void func_8413293C(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_84132A94 begin */
 extern u8 func_80063660(u8);
 extern s32 func_841267B4(u8, u8);
@@ -6139,9 +5579,7 @@ void func_84132A94(void) {
     }
 }
 /* mkdraft:func_84132A94 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C54C(s32, s32);
 extern s32 * func_800635E0(u8);
 extern u8 func_80063660(u8);
@@ -6176,9 +5614,7 @@ void Battle_ProcessPpRestoringHeldItems(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C54C(s32, s32);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -6207,9 +5643,7 @@ void func_84132D44(void) {
         offset += 4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C54C(s32, s32);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
@@ -6233,9 +5667,7 @@ void func_84132E40(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84132F34(void) {
     s32 i;
     u8 **record;
@@ -6266,12 +5698,10 @@ void func_84132F34(void) {
         }
     }
 }
-#endif
 
 void func_841330B4(void) {
 }
 
-#ifdef VERSION_US
 extern s32 func_84125778(u8);
 void Battle_ProcessLowHpHeldItems(void) {
     s32 i;
@@ -6302,9 +5732,7 @@ void Battle_ProcessLowHpHeldItems(void) {
         entry++;
     } while (i < 2);
 }
-#endif
 
-#ifdef VERSION_US
 // Same code as func_84132E40 on D_84195208's records, with flag 0x10 at 0x11 and its
 // counter at 0x16; GS also ends the effect early when the low six bits of the byte at
 // 9 + record[4] are clear, and passes 0x1C to func_8004C54C and 0x31 to func_84135B00.
@@ -6327,9 +5755,7 @@ void func_841331F8(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84124E44(u8);
 extern s32 func_841270D8(u8, u8);
 extern void Battle_RunSideCommandSequence(u8);
@@ -6364,9 +5790,7 @@ s32 func_84133304(u8 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84133440(void) {
     func_84132300();
     Battle_ResolveFutureSight();
@@ -6385,9 +5809,7 @@ void func_84133440(void) {
     Battle_ProcessLowHpHeldItems();
     func_841331F8();
 }
-#endif
 
-#ifdef VERSION_US
 // Selects a message and animation from opponent HP loss, with fainting overrides.
 void Battle_QueueHpLossFeedback(u8 side) {
     s32 hp_loss_percent;
@@ -6445,9 +5867,7 @@ finish:
     func_84124C10(side);
     BattleRecord_AdvanceWriteSlot();
 }
-#endif
 
-#ifdef VERSION_US
 void Battle_QueueSwitchInHpMessage(u8 arg0, s32 arg1, s32 arg2) {
     s32 ratio;
     u16 animation;
@@ -6487,9 +5907,7 @@ void Battle_QueueSwitchInHpMessage(u8 arg0, s32 arg1, s32 arg2) {
     }
     BattleRecord_AdvanceWriteSlot();
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
 void func_84133924(u8 arg0) {
@@ -6502,9 +5920,7 @@ void func_84133924(u8 arg0) {
     D_84195208[arg0][0x1B] = 0;
     ((u8 *)D_841951F8[arg0])[1] = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8412693C(u8);
 extern void func_84126994(u8);
 extern void Battle_InitializeActivePokemon(u8, u8);
@@ -6516,9 +5932,7 @@ void func_84133984(u8 arg0, u8 arg1) {
     func_8412693C(arg0);
     func_84126A64();
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_QueueSwitchInHpMessage(u8, s32, s32);
 extern void Battle_LoadMoveCommandStream(u8);
 extern void func_8412693C(u8 side);
@@ -6546,17 +5960,13 @@ void Battle_RefreshSideAfterSwitch(u8 side) {
     Battle_LoadMoveCommandStream(0);
     func_84131EAC(side);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84133ACC(u8 arg0) {
     ((u8 *) D_841951F8[arg0])[0x10] = 1;
     Battle_QueueHpLossFeedback(arg0);
     Battle_RefreshSideAfterSwitch(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841383B4(u8, u8, u8);
 extern void func_84131AB8(u8);
 extern void func_84125734(u8);
@@ -6582,9 +5992,7 @@ void Battle_ApplySwitchInState(u8 arg0) {
     D_841951D5 = 0;
     func_84131EAC(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8413D2E4(u8);
 extern void Battle_RefreshSideAfterSwitch(u8 side);
 extern void func_84124E44(u8 arg0);
@@ -6653,9 +6061,7 @@ void Battle_ResolveOpponentFaint(u8 side) {
     Battle_RefreshSideAfterSwitch(peer);
     func_84137DB8();
 }
-#endif
 
-#ifdef VERSION_US
 extern void Battle_ResolveOpponentFaint(u8 side);
 extern void Battle_RunSideCommandSequence(u8 arg0);
 extern u8 * D_84195200[];
@@ -6681,9 +6087,7 @@ s32 Battle_ResolveSideAfterCommands(u8 side) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195208[];
 s32 func_84134018(u8 arg0) {
     if (D_84195208[arg0][0x10] & 0x20) return 0;
@@ -6692,15 +6096,11 @@ s32 func_84134018(u8 arg0) {
     if (D_84195208[arg0][0xD] & 0x40) return 0;
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
 u8 func_84134098(u8 arg0) { u8 result; u16 index; result = 1; index = arg0 * 4; ((u8 *)D_841951F8[arg0])[0] = 0xFF; if (func_84134018(arg0)) { if (D_84195208[arg0][0xF] & 1) { D_84195208[arg0][0x18] = 0; D_84195208[arg0][0x19] = 0; D_84195208[arg0][0x1D] = 0; D_84195208[arg0][0x10] &= 0xFFBF; } } else { result = 0xC; D_84195208[arg0][0x18] = 0; D_84195208[arg0][0x19] = 0; D_84195208[arg0][0x1D] = 0; D_84195208[arg0][0x10] &= 0xFFBF; } return result; }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 void func_84134170(u8 arg0) {
     u8 **ptr = (u8 **)&D_841951F8[arg0];
@@ -6714,9 +6114,7 @@ void func_84134170(u8 arg0) {
     (*ptr)[0xF] = 0;
     (*ptr)[0x10] = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8006A48C(void);
 extern void * D_841951F8[];
 void func_841341D8(void) {
@@ -6727,9 +6125,7 @@ void func_841341D8(void) {
         ((u8 *)D_841951F8[i])[0x12] = flag;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413425C(void) {
     u8 i;
 
@@ -6764,9 +6160,7 @@ void func_8413425C(void) {
     }
     func_84126A64();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 Battle_ResolveSideAfterCommands(u8);
 extern void *D_841951FC[];
 void func_841343FC(void) {
@@ -6854,4 +6248,3 @@ void func_841343FC(void) {
         break;
     }
 }
-#endif

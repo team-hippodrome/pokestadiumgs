@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 // Preserve the two debug strings ahead of the format string and switch tables.
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/earls_pokemon_academy/fragment44_1F85B0/D_8AF29130.s")
 
@@ -50,7 +49,6 @@ void func_8AF0A3A8(s32 x, s32 y, s16 index) {
 extern Gfx D_80094F50[];
 extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
 extern s32 func_8004D19C(s32, s32, u8 *, s32, s32);
-
 
 
 void func_8AF0A4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -640,4 +638,3 @@ void func_8AF0BB04(void) {
         func_80043E70(D_8AF2694C, 0);
     }
 }
-#endif

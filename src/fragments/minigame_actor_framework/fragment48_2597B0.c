@@ -2,7 +2,6 @@
 #include "fragment48.h"
 
 
-#ifdef VERSION_US
 void func_87C037B0(void) {}
 void func_87C037B0_padding(void) {}
 
@@ -13,7 +12,6 @@ extern void guLookAtReflectF(f32 mf[4][4], LookAt *l, f32 xEye, f32 yEye, f32 zE
 extern void guMtxCatF(f32 m[4][4], f32 n[4][4], f32 r[4][4]);
 extern void MtxF_Copy(u32 *dest, u32 *src);
 extern void MtxF_Identity(f32 *arg0);
-
 
 
 void func_87C037C0(u8 *arg0, F48Camera *camera) {
@@ -138,4 +136,3 @@ void func_87C03B60(u8 *arg0, unk_func_87C039D4 *arg1, s8 *arg2) {
     }
 }
 /* mkdraft:func_87C03B60 end */
-#endif

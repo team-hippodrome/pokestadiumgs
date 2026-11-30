@@ -50,7 +50,6 @@ typedef struct unk_D_8AC099C8 {
     u8 unk_04;
 } unk_D_8AC099C8;
 
-#ifdef VERSION_US
 
 typedef struct {
     s32 tag_before;
@@ -394,12 +393,9 @@ typedef struct {
     f32 y;
 } Scale_8AC075A8;
 
-#endif
-
 
 /* Function prototypes */
 void fragment43_main(void);
-#ifdef VERSION_US
 void Fragment43_CopyMenuColors(void);
 void func_8AC0011C(u8 *bias);
 s32 func_8AC00334(s16 arg0, s16 arg1);
@@ -486,6 +482,5 @@ void func_8AC07378(unk_func_8220B248 *arg0);
 void func_8AC075A8(void);
 void func_8AC07A8C(void);
 s32 func_8AC07AF4(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3);
-#endif
 
 #endif // _FRAGMENT43_H_

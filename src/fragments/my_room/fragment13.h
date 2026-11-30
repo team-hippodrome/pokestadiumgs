@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 struct S1_Vec3f {
     f32 x;
@@ -133,11 +132,8 @@ struct Fragment13GroupState {
     u8 panel[0x24];
 };
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5);
 void func_82400438(u8 *arg0);
 void * func_82400520(void *arg0, void *arg1);
@@ -211,6 +207,5 @@ void func_82406CDC(void *arg0, s32 arg1);
 f32 func_82407088(void *arg0);
 f32 Fragment13_GetInterpolatedListPosition(void *arg0);
 s32 Fragment13_FindNearestGroup(struct Fragment13MotionVector *arg0);
-#endif
 
 #endif // _FRAGMENT13_H_

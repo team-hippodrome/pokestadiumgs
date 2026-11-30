@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
 typedef struct S1_unk_D_843C3508 S1_unk_D_843C3508;
 typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
@@ -430,4 +429,3 @@ Gfx *func_84169618(Gfx *arg0) {
     return arg0;
 }
 
-#endif

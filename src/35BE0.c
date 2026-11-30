@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "35BE0.h"
 
-#ifdef VERSION_US
 
 void func_80034FE0(void) {
     if ((s8) D_80090B8C != 0) {
@@ -39,4 +38,3 @@ void Audio_ReadRomBlocking(u32 rom, u8 *destination, u32 remaining) {
     }
 }
 
-#endif

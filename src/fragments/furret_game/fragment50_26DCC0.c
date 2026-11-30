@@ -2,7 +2,6 @@
 #include "fragment50.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_87F119DC;
 extern u32 func_8003570C(void);
 extern void func_8003F1DC(void *);
@@ -88,4 +87,3 @@ void func_862075BC(void) {
     MainPool_FinalizeAllocation(handle);
     func_87F0252C(D_87F15B70, D_8620E198 + 0x728C8, D_8620E198 + 0x728DC, 8);
 }
-#endif

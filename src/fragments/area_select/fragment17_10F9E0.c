@@ -18,9 +18,7 @@ static s16 D_8220D768 = 0;
 static s16 D_8220D76C = 0;
 
 
-#ifdef VERSION_US
 /* mkdraft:func_82200020 begin */
-
 
 
 s32 func_82200020(s32 arg0, void *arg1) {
@@ -315,4 +313,3 @@ void func_822003EC(u32 arg0, s32 arg1) {
     main_pool_pop_state(0x47424348); // "GBCH"
     func_82200374();
 }
-#endif

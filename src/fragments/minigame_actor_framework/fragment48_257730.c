@@ -2,7 +2,6 @@
 #include "fragment48.h"
 
 
-#ifdef VERSION_US
 u8 *func_87C01730(void **arg0) {
     u8 *entry = *(u8 **)((u8 *)*arg0 + 0xC);
     if (entry != NULL) {
@@ -125,7 +124,6 @@ s32 func_87C019DC(void *arg0) {
 }
 
 
-
 void func_87C01A90(u8 *arg0) {
     s32 value;
     s32 frames;
@@ -183,7 +181,6 @@ void func_87C01A90(u8 *arg0) {
 /* mkdraft:func_87C01CBC begin */
 extern void func_8003F210(void *, s32); /* alias of ModelAnim_SetAnimation */
 extern void func_8003F3BC(void *, s32); /* alias of ModelAnim_SetEventTrack */
-
 
 
 void func_87C01CBC(u8 *player) {
@@ -350,4 +347,3 @@ s32 func_87C02040(void **arg0, s32 arg1) {
     u8 *state = func_87C017D0(arg0, arg1);
     return state ? ((*(s16 *)state) & 1) : 0;
 }
-#endif

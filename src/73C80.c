@@ -2,7 +2,6 @@
 #include "73C80.h"
 
 
-#ifdef VERSION_US
 void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     u8 *temp_v0;
 
@@ -78,4 +77,3 @@ void func_80073394(u8 *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     *(Copy73394 *)(dst + 0x49C) = *(Copy73394 *)(src + 0x190);
     dst[0x49A] = 0xFF;
 }
-#endif

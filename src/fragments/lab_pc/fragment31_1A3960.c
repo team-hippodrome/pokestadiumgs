@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B8;
 
@@ -228,4 +227,3 @@ void func_88230E38(void) {
     gSPDisplayList(D_800D0510++, D_88233B20);
     gDPSetPrimColor(D_800D0510++, 0, level, 0, 0, 0, 255);
 }
-#endif

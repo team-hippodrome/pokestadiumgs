@@ -2,13 +2,10 @@
 #include "fragment17.h"
 
 
-#ifdef VERSION_US
 // Three adjacent halfwords used by the panel-state helpers.
 // The fragment loader clears their runtime storage.
 //@src/2CA0.c
 static F17State10C32 sState10C32;
-
-
 
 
 extern Fragment17SlotFrame D_8220E1D0[];
@@ -131,7 +128,6 @@ s32 func_8220BC7C(s32 arg0, s32 arg1) {
 }
 
 
-
 void func_8220BD00(void *arg0, s32 mode) {
     Fragment17Panel *panel = (Fragment17Panel *)arg0;
 
@@ -212,7 +208,6 @@ void func_8220BE94(void *arg0) {
 
 /* mkdraft:func_8220BF68 begin */
 s32 func_80054E10(void);
-
 
 
 void func_8220BF68(s32 arg0) {
@@ -647,7 +642,6 @@ extern s32 func_800499EC(void);
 extern s32 func_8004C874(s32, s32);
 
 
-
 s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
     s16 *D_82210C3C_ptr = &D_82210C3C;
     Fragment17HalfPair position;
@@ -712,8 +706,6 @@ void func_8220D560(void) {
 /* mkdraft:func_8220D630 begin */
 
 
-
-
 s32 func_8220D630(void) {
     F17State10C32 *state = &sState10C32;
     if ((D_82210C30 != 0) && (D_82210C32 == 0)) {
@@ -742,4 +734,3 @@ s32 func_8220D6AC(void) {
     }
     return result;
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment71.h"
 
 
-#ifdef VERSION_US
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
 extern s32 func_8004C990(s32, s32);
@@ -478,4 +477,3 @@ s32 fragment71_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x424B4544);
     return 0;
 }
-#endif

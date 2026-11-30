@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "38A00.h"
 
-#ifdef VERSION_US
 
 void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
     if (arg0 != NULL) {
@@ -589,4 +588,3 @@ unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) {
     return var_v1;
 }
 
-#endif

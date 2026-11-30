@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment1.h"
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -629,8 +628,6 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 
 
-
-
 void func_83502BFC(void)
 {
   s32 timer;
@@ -768,8 +765,6 @@ void func_83502EF0(void) {
 /* mkdraft:func_83503048 begin */
 
 
-
-
 void func_83503048(void)
 {
   f32 **new_var2;
@@ -829,7 +824,6 @@ extern void func_800226C0(s32);
 // func_835034A8 (below in this file) drives the same block.
 
 
-
 void func_83503188(void) {
     f32 *D_83503DA4_ptr = &D_83503DA4;
     f32 temp_fa0;
@@ -873,8 +867,6 @@ void func_83503188(void) {
 
 /* mkdraft:func_83503324 begin */
 extern void func_800226C0(s32);
-
-
 
 
 void func_83503324(void) {
@@ -971,4 +963,3 @@ void func_83503548(void) {
     }
 }
 
-#endif

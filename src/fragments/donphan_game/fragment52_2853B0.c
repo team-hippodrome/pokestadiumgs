@@ -2,7 +2,6 @@
 #include "fragment52.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_86406EF0 begin */
 extern u8 *D_86416C00;
 extern u8 *D_87F119DC;
@@ -12,7 +11,6 @@ extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
 extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(s32, u8, void *);
-
 
 
 void func_86406EF0(void) {
@@ -84,4 +82,3 @@ void func_8640708C(void) {
         }
     }
 }
-#endif

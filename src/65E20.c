@@ -2,7 +2,6 @@
 #include "65E20.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_80065220 begin */
 extern u8 D_82900000;
 extern u8 D_82E00000[];
@@ -25,7 +24,6 @@ extern void func_800355E4(s32);
 extern s32 func_800718B8(s32);
 extern u32 func_8006C714(void);
 extern s32 Game_SetState(s32);
-
 
 
 void func_80065220(u32 arg0, s32 arg1) {
@@ -256,4 +254,3 @@ void Game_State17_Boot(void) {
         &fragment67_ROM_START, &fragment68_ROM_START, 0, 0);
     Game_SetState(1);
 }
-#endif

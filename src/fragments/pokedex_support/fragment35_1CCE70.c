@@ -2,7 +2,6 @@
 #include "fragment35.h"
 
 
-#ifdef VERSION_US
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80001FF0(void);
@@ -319,4 +318,3 @@ extern void func_886013BC(s32, s32);
 void func_886014D8(s32 arg0) {
     func_886013BC(arg0, 0);
 }
-#endif

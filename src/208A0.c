@@ -2,7 +2,6 @@
 #include "208A0.h"
 
 
-#ifdef VERSION_US
 typedef struct S1_unk_D_800FCED8_0000 S1_unk_D_800FCED8_0000;
 typedef struct S1_unk_D_800FCED8 S1_unk_D_800FCED8;
 typedef struct S1_unk_D_800FCED8_01598 S1_unk_D_800FCED8_01598;
@@ -145,4 +144,3 @@ void func_80020018(u8 *arg0) { if (*(s8 *)(arg0 + 0x25D1) == 2) { arg0[0x25D1] =
 void func_80020038(u8 *arg0) {
     arg0[0x25D1] = 4;
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 unk_00[0x74];
@@ -179,7 +178,6 @@ typedef struct {
 
 typedef char RecordTrailSize[sizeof(RecordTrail) == 2068 ? 1 : -1];
 
-#endif
 
 typedef struct Func82604D40Pair {
     s16 unk_00;
@@ -193,7 +191,6 @@ typedef struct unk_func_8260F108 {
     Func82604D40Pair position, origin, target;
 } unk_func_8260F108;
 
-#ifdef VERSION_US
 
 typedef struct unk_func_82604C98 {
     s16 unk_00;
@@ -485,11 +482,8 @@ typedef struct Root826 {
     /* 0xB0 */ Rec826 unkB0[4];
 } Root826;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_82600020(u8 *arg0);
 void func_826002BC(Func826002BCContext *arg0);
 s32 func_826003BC(s32 arg0, void *arg1);
@@ -579,6 +573,5 @@ void func_8260F108(unk_func_8260F108 *state);
 void func_8260F4E4(void *arg0);
 s32 func_8260F7FC(s32 arg0);
 s32 func_82610D14(void);
-#endif
 
 #endif // _FRAGMENT20_H_

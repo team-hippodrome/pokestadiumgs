@@ -2,7 +2,6 @@
 #include "fragment13.h"
 
 
-#ifdef VERSION_US
 extern u32 D_800D0510;
 extern void Gfx_SetScissorRect(void *, s32, s32, s32, s32);
 s32 func_82400530(s32 arg0, s32 arg1) {
@@ -40,7 +39,6 @@ extern unk_D_82407458 *D_82407458;
 extern void func_8003F114(void *arg0, s16 arg1, s16 arg2, void *arg3);
 extern void func_8003F1DC(void *arg0);
 extern s32 func_80071ADC(u8 *arg0, s32 arg1);
-
 
 
 s32 func_824005D8(s32 arg0, void *arg1) {
@@ -138,7 +136,6 @@ s32 StageContext_GetFadeMode();
 s32 StageFade_StartFromTransparent(s32);
 s32 func_800226C0(s32);
 s32 func_80035424(s32);
-
 
 
 s32 func_824008C4(s32 arg0) {
@@ -247,4 +244,3 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     return 0;
 }
 /* mkdraft:func_82400A9C end */
-#endif

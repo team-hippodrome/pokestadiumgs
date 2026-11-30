@@ -2,7 +2,6 @@
 #include "4EE50.h"
 
 
-#ifdef VERSION_US
 void func_8004E250(void *arg0, void *arg1) {
     void *temp_v0;
     void *temp_v1;
@@ -403,4 +402,3 @@ s32 func_8004EB58(s32 arg0, s32 arg1) {
     }
     return D_80128094;
 }
-#endif

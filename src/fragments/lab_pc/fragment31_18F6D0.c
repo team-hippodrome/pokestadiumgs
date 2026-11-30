@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 s32 LabPCList_CompareByPointer(S1_unk_func_88316128* arg0, S1_unk_func_88316128* arg1) {
     return (arg0 == arg1) ? 0 : (arg0 < arg1) ? -1 : 1;
 }
@@ -153,7 +152,6 @@ s32 func_8821C820(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     }
     return result;
 }
-
 
 
 s32 func_8821C924(Func8821C924Item *arg0, Func8821C924Item *arg1) {
@@ -374,4 +372,3 @@ void func_8821CCE8(u32 sort_mode, s32 arg1) {
     }
     func_88004B60(D_88234750, D_88234744, compare);
 }
-#endif

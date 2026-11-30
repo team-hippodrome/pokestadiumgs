@@ -5,8 +5,6 @@
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_800333CC(u8 arg0);
-#endif
 
 #endif // _33A40_H_

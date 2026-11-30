@@ -2,7 +2,6 @@
 #include "fragment45.h"
 
 
-#ifdef VERSION_US
 // Pointed to by D_8AB112F8 in .data; it opens this file's .rodata.
 const char D_8AB11C90[] = "\n";
 extern void func_800504BC(s16 *);
@@ -41,9 +40,7 @@ s32 func_8AB0F760(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8AB17254, *D_8AB17258, *D_8AB1725C;
 extern u8 D_8AB126A8[];
 extern void *D_8AB11D00;
@@ -148,12 +145,10 @@ void *func_8AB0F87C(void) {
     D_8AB12690 = 1;
     return D_8AB17250;
 }
-#endif
 
 void func_8AB0FE08(void) {
 }
 
-#ifdef VERSION_US
 /* mkdraft:func_8AB0FE10 begin */
 extern void func_8AB00B78(s32);
 extern s32 func_8AB1007C(s32);
@@ -221,9 +216,7 @@ s32 func_8AB0FE10(s32 arg0) {
     return arg0;
 }
 /* mkdraft:func_8AB0FE10 end */
-#endif
 
-#ifdef VERSION_US
 extern void *D_8AB11D08;
 extern void func_8AC00F04(void *);
 extern void func_800503A4(u8 *);
@@ -284,16 +277,12 @@ void func_8AB0FF40(s32 state) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8AB1007C(s32);
 s32 func_8AB1005C(void) {
     return func_8AB1007C(0);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 StageContext_GetFadeMode(void);
 extern s32 func_8AB10144(s32);
 
@@ -312,9 +301,7 @@ s32 func_8AB1007C(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 s32 func_8AB100E0(s32 arg0) {
@@ -332,9 +319,7 @@ s32 func_8AB100E0(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8AB11D00;
 extern u8 D_8AB126A8[];
 extern void *D_80087200;
@@ -370,9 +355,7 @@ s32 func_8AB10144(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8AB17410;
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
@@ -414,9 +397,7 @@ s32 func_8AB10248(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8AB1725C;
 s32 func_8AB103B0(s32 arg0) {
     s32 result;
@@ -451,9 +432,7 @@ s32 func_8AB103B0(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_8AB12678[];
 extern u32 D_8AB1268C;
 s32 func_8AB104FC(s32 mode) {
@@ -519,9 +498,7 @@ s32 func_8AB104FC(s32 mode) {
     }
     return id;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AB1075C begin */
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB1266C;
@@ -631,9 +608,7 @@ s32 func_8AB1075C(s32 arg0) {
     return result;
 }
 /* mkdraft:func_8AB1075C end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AB10AD0 begin */
 extern s32 func_80001FF0(void);
 extern void func_8AB00BA4(s32, s32, s32);
@@ -719,15 +694,11 @@ s32 func_8AB10AD0(s32 arg0) {
     return result;
 }
 /* mkdraft:func_8AB10AD0 end */
-#endif
 
-#ifdef VERSION_US
 s32 func_8AB10D28(void) {
     return 0x45;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
 extern void func_8AB00B98(u8 *, u32);
@@ -757,9 +728,7 @@ s32 func_8AB10D30(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8AB11D00;
 extern u8 D_8AB126A8[];
 extern void *D_8AB1725C;
@@ -795,9 +764,7 @@ s32 func_8AB10DE4(s32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_80087200;
 extern void func_80021ED8(s32);
 extern void func_8AC06400(void *, void *);
@@ -832,4 +799,3 @@ s32 func_8AB10F14(s32 arg0) {
     }
     return result;
 }
-#endif

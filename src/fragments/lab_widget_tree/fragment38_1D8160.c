@@ -2,7 +2,6 @@
 #include "fragment38.h"
 
 
-#ifdef VERSION_US
 s32 func_88902B70(u8 *arg0) {
     s32 var_v1;
 
@@ -289,4 +288,3 @@ s32 func_88903220(u8 *arg0, s8 arg1) {
     }
     return result;
 }
-#endif

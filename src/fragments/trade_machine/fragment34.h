@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Item88500020 {
     s32 words[0x16];
@@ -145,11 +144,8 @@ typedef struct {
     s16 h;
 } unk_D_88523148;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_88500020(void);
 void func_88500460(s32 arg0);
 void func_88500494(void);
@@ -229,6 +225,5 @@ void func_8850B914(s16 arg0, s16 arg1, f32 arg2);
 void func_8850B980(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
 void func_8850B9F4(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_8850BDE8(void);
-#endif
 
 #endif // _FRAGMENT34_H_

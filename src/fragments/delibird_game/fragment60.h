@@ -59,7 +59,6 @@ typedef struct unk_D_86A443F0 {
     /* 0x16A8 */ f32 unk_16A8[5][2]; // x, z pairs; five entries reach D_86A45AC0, the next symbol
 } unk_D_86A443F0; // size = 0x16D0
 
-#ifdef VERSION_US
 
 typedef struct {
     s32 count;
@@ -134,19 +133,14 @@ typedef struct {
     Pair pair;
 } Local;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_86A00020(s32 arg0, void *camera);
 s32 func_86A000DC(s32 arg0, void *arg1);
 s32 func_86A00144(s32 arg0, void *arg1);
 void StageState_ResetPoolsAndDefaults(void);
 void func_86A003A8(void);
-#endif
 void func_86A004AC(void);
-#ifdef VERSION_US
 void func_86A004B4(void);
 void func_86A012D4(void);
 void StageCountdown_UpdateAndCheckExit(void);
@@ -171,9 +165,7 @@ void func_86A06BDC(s32 arg0);
 void func_86A06C3C(void);
 void func_86A06D04(void);
 void func_86A06D88(void);
-#endif
 void func_86A06E0C(void);
-#ifdef VERSION_US
 void func_86A06E14(void);
 void func_86A07124(void);
 void func_86A07334(void);
@@ -189,6 +181,5 @@ void func_86A0C7B4(s32 arg0);
 void func_86A0C8DC(s32 arg0);
 s32 func_86A0C9AC(s32 arg0);
 void func_86A0CED8(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3);
-#endif
 
 #endif // _FRAGMENT60_H_

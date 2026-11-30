@@ -2,8 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
-
 extern void func_84149D54(void *, u8, u8);
 void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
@@ -56,9 +54,6 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
 }
 
 extern void func_84149D54(void *, u8, u8);
-
-
-
 
 
 void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
@@ -202,7 +197,6 @@ void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
 extern void func_84149D54(void *, u8, u8);
 extern void func_84154FC4(void *, u8, u8);
 extern u8 *D_841951F8[];
-
 
 
 void func_8414D008(void *state, u8 side, u8 move) {
@@ -620,7 +614,6 @@ extern u8 func_80062D20(u8);
 extern void BattleEffects_AddMoveTypeResponse(Fragment79EffectView *, u8);
 
 
-
 void func_8414DC58(s32 arg0, u8 arg1) {
     u8 other;
     u8 *mon;
@@ -660,8 +653,6 @@ void func_8414DC58(s32 arg0, u8 arg1) {
 extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8);
 extern u8 func_80062D20(u8);
-
-
 
 
 void func_8414DD94(void *state) {
@@ -757,7 +748,6 @@ extern u8 *func_84154B64(u8);
 extern u8 *func_84154B30(u8);
 extern s32 func_84156618(u8, u8, u8);
 extern s32 func_800630C0(u8);
-
 
 
 void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
@@ -934,7 +924,6 @@ extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8);
 extern u8 func_80062D20(u8);
 extern void func_8414DC58(s32, u8);
-
 
 
 void func_8414E880(s32 arg0) {
@@ -1149,4 +1138,3 @@ void func_8414EDB4(s32 arg0) {
     func_8414D720(arg0, sp27);
     func_8414D720(arg0, sp26);
 }
-#endif

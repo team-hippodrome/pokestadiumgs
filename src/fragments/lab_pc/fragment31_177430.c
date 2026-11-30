@@ -2,8 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
-
 extern void func_800226C0(s32);
 extern F31Panel D_88234680[];
 
@@ -216,7 +214,6 @@ void func_88204400(void) {
 extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 
 
-
 void func_88205114(s32 arg0, s32 arg1) {
     func_80044424((s16)(arg0 - 7), 0, 8, (s16)(arg1 - 7), 0x100, 0xA0, 0x400, 0, 0, 1);
     func_80044424((s16)(arg0 - 7), (s16)(arg1 - 7), 8, 8, 0x300, 0, 0x400, 0x400, 0, 1);
@@ -373,4 +370,3 @@ void func_882052F8(void) {
 s32 func_88205D7C(void) {
     return (D_882346AC == 3) ? 1 : 0;
 }
-#endif

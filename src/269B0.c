@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "269B0.h"
 
-#ifdef VERSION_US
 
 /* mkdraft:func_80025DB0 begin */
 #include "global.h"
@@ -10,7 +9,6 @@ extern u8 D_800D1910;
 // Bitfield view of the packed state word at D_800D1930. Big-endian bit order
 // puts top at bit 31, mode at bits 28..30, clr at 26..27, en0 at 25, en1 at 24
 // and low at bits 0..23.
-
 
 
 void func_80025DB0(void)
@@ -98,4 +96,3 @@ void func_80026068(u32 arg0) {
 
  void func_80026098(void) { GbAudio_GetActiveChannelMask(); }
 
-#endif

@@ -2,7 +2,6 @@
 #include "667B0.h"
 
 
-#ifdef VERSION_US
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern u8 fragment17_ROM_START[];
@@ -77,4 +76,3 @@ void Game_State02_Run(void) {
             break;
     }
 }
-#endif

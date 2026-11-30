@@ -2,7 +2,6 @@
 #include "fragment6.h"
 
 
-#ifdef VERSION_US
 // The 0x28-byte table at 0x831038E0. The bytes from +0x1F on are the
 // sub-table the file used to reference through its own blob label
 // D_831038FF; IDO aligns each .rodata object to 4 bytes, so the two
@@ -85,7 +84,6 @@ extern void *D_8008720C;
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
 
 
 void func_831001A8(u8 *arg0) {
@@ -223,7 +221,6 @@ void func_831005F0(void *arg0, void *arg1) {
  * them two addu operands come out swapped. */
 
 extern s32 func_800718B8(s32);
-
 
 
 void func_8310065C(void *arg0, s32 arg1) {
@@ -1013,4 +1010,3 @@ s32 fragment6_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4642534C);
     return 0;
 }
-#endif

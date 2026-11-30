@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Fragment72PlaybackResources {
     u16 *iconList; // render list from func_800437B4
@@ -41,11 +40,8 @@ typedef struct Fragment72RuntimeBlock {
     s32 unk_24;
 } Fragment72RuntimeBlock;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8F400020(void);
 void func_8F400198(void);
 void func_8F4009A4(void);
@@ -65,6 +61,5 @@ s32 func_8F401BC4(s32 arg0);
 s32 func_8F401C30(s32 arg0);
 void func_8F401D88(void);
 s32 fragment72_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT72_H_

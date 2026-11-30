@@ -8,7 +8,6 @@ extern Gfx *D_800D0510;
 void func_82000DE0(void) {
 }
 
-#ifdef VERSION_US
 extern s32 D_82001EB0;
 extern s32 D_82001EB4;
 extern void *BinArchive_Open(s32, s32, s32, s32);
@@ -67,9 +66,7 @@ void func_82000DE8(void) {
     func_8200070C();
     D_82001EB4 = (*(s32 *)((u8 *)(BinArchive_Open(func_800356CC(0x10), 0, 1, 1)) + (0xC)));
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_82001EB0, D_82001EB4;
 extern Fragment16Color D_82001CF0, D_82001CF4, D_82001CF8, D_82001CFC;
 extern char D_82001D10[], D_82001D24[], D_82001D2C[];
@@ -110,9 +107,7 @@ void Fragment16_DrawVersionStamp(void) {
     func_8004972C(255, 255, 255, 255);
     func_800495F8(600, 50, 2, D_82001D10, month, day, hour, minute);
 }
-#endif
 
-#ifdef VERSION_US
 void Fragment16_DrawSelectionList(void) {
     s32 i;
     Fragment16Color top = D_82001CF0;
@@ -133,9 +128,7 @@ void Fragment16_DrawSelectionList(void) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 void Fragment16_DrawSelectionPopup(void) {
     char *name;
     char buffer[0x80];
@@ -163,9 +156,7 @@ void Fragment16_DrawSelectionPopup(void) {
         func_800499EC();
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_82001304(void) {
     func_800498C4();
     if (D_82001CD4 != 0) {
@@ -173,9 +164,7 @@ void func_82001304(void) {
     }
     func_800499EC();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80007444(void *, s32, s32, s32, s32, s32);
 extern void func_80006F70(void *, s32, s32, s32, s32);
 // Scrolling ticker text: drawn twice side by side, moving left 2 px per frame
@@ -213,9 +202,7 @@ void func_82001344(void) {
         func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8006D268(s32);
 extern void BgStage_DrawFrame(void);
 extern void func_800503A4(void *);
@@ -239,9 +226,7 @@ void func_820014C4(void) {
     func_82001304();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 s32 Fragment16_HandleSelectionInput(void) {
     s32 result = 0;
     s32 previousSelection = D_82001EB0;
@@ -270,9 +255,7 @@ s32 Fragment16_HandleSelectionInput(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80025D44(void);
 s32 func_82001688(void) {
     s32 result = 0;
@@ -283,9 +266,7 @@ s32 func_82001688(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 Fragment16_HandleListInput(void) {
     s32 result = 0;
     s32 previousSelection;
@@ -320,17 +301,13 @@ s32 Fragment16_HandleListInput(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8200180C(void) {
     s32 result = 0;
     if (D_82001D58 == 0) result = 1;
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8200182C begin */
 // Dispatches the fragment16 sequence: mode 0/1 run the intro handlers
 // (func_82000098/func_8200180C, entering mode 2 on completion), mode 2 runs
@@ -421,9 +398,7 @@ s32 func_8200182C(s32 arg0) {
     return var_s0;
 }
 /* mkdraft:func_8200182C end */
-#endif
 
-#ifdef VERSION_US
 extern void Fragment16_UpdateGridFill();
 extern void func_82000794();
 extern void func_820014C4();
@@ -447,9 +422,7 @@ void func_820019EC(void) {
         var_s1 = temp_v0;
     } while (temp_v0 != 6);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_82001A78 begin */
 extern s32 D_82001EB0;
 s32 func_82001A78(void) {
@@ -467,9 +440,7 @@ s32 func_82001A78(void) {
     return result;
 }
 /* mkdraft:func_82001A78 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[], D_447D00[];
 extern s32 main_pool_push_state(s32);
@@ -515,4 +486,3 @@ s32 fragment16_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x5449544C);
     return func_82001A78();
 }
-#endif

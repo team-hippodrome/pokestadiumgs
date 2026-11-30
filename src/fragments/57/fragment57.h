@@ -9,7 +9,6 @@ typedef struct Fragment57DialogContext {
     f32 fraction;
 } Fragment57DialogContext;
 
-#ifdef VERSION_US
 
 typedef struct Func833003B0Blob {
     s32 words[12];
@@ -96,11 +95,8 @@ typedef struct { s32 w[12]; } Func83307C7CBlob48;
 
 typedef struct { s32 w[68]; } Func83307C7CBlob110;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_83300398(s32 arg0, s32 arg1);
 void func_833005F0(Arg833005F0 *arg0);
 void func_8330084C(unk_8330084C *arg0);
@@ -123,6 +119,5 @@ void func_83306D0C(void);
 void func_83306D0C_padding(void);
 void func_833078C4(void);
 s32 func_8330853C(s32 arg0, u8 *arg1);
-#endif
 
 #endif // _FRAGMENT57_H_

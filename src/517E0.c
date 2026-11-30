@@ -2,7 +2,6 @@
 #include "517E0.h"
 
 
-#ifdef VERSION_US
 extern u8 D_801281F0[];
 extern s32 main_pool_push_state();
 extern s32 main_pool_pop_state();
@@ -630,7 +629,6 @@ extern void *func_80051138(s32 arg0);
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 
 
-
 void func_80052928(s32 arg0, s32 arg1) {
     u8 *p16;
     u8 *p17;
@@ -1180,7 +1178,6 @@ extern s32 D_800972C0;
 // returns: the slot array starts at record+0x10 and case 18 copies slot arg2 (stride 2)
 // into arg3. func_80053F04 writes a slot back with two separate `sb`, so the slot is a
 // byte pair rather than a u16.
-
 
 
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
@@ -2264,4 +2261,3 @@ s32 func_800562B8(s32 arg0)
 
 extern s32 func_800562B8(s32);
 s32 func_8005633C(void) { s32 var_v1 = 0; if (func_800562B8(0) != 0) { var_v1 = 1; } if (func_800562B8(1) != 0) { var_v1 = 2; } return var_v1; }
-#endif

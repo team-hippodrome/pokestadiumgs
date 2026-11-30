@@ -3,7 +3,6 @@
 #include "fragment21.h"
 
 
-#ifdef VERSION_US
 // State halfwords and flags, with the separate saved argument pair.
 // The fragment loader clears both runtime records.
 //@src/2CA0.c
@@ -242,7 +241,6 @@ extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
 
-
 void func_82504E38(void *arg0, void *arg1) {
     f32 ratio;
     s32 max = D_82508800;
@@ -267,7 +265,6 @@ void func_82504E38(void *arg0, void *arg1) {
 /* mkdraft:func_82504FB4 begin */
 extern f32 (*D_8160BD18)(f32);
 extern void func_800226C0(s32);
-
 
 
 void func_82504FB4(void *arg0, void *arg1) {
@@ -300,8 +297,6 @@ extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
 
-
-
 void func_825050EC(void *arg0, void *arg1) {
     f32 ratio;
     s32 max = D_82508808;
@@ -326,8 +321,6 @@ void func_825050EC(void *arg0, void *arg1) {
 /* mkdraft:func_825052A0 begin */
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-
-
 
 
 void func_825052A0(void *arg0, void *arg1) {
@@ -1145,7 +1138,6 @@ extern Gfx *D_800D0510;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 
 
-
 void func_8250771C(void)
 {
   Fragment21Context *pool;
@@ -1350,4 +1342,3 @@ s32 Fragment21_SetRecordColorTransition(s32 record_id, void *target_color, s16 a
     }
     return updated;
 }
-#endif

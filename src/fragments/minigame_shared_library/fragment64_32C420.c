@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern u8 D_87F113D0[18];
 void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot) {
     s32 row;
@@ -42,7 +41,6 @@ void func_87F0989C(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (8))) = 240.0f;
     Audio_PlayDefaultSound(0xCF11);
 }
-
 
 
 extern f32 D_80088E50[0x1000];
@@ -317,4 +315,3 @@ void func_87F0A5BC(void *arg0) {
     func_800503A4(*(s32 *)((u8 *)arg0 + 0x24));
     Fragment64_DrawExpandingPanel((Fragment64MotionState *)((u8 *)arg0 + 0x3C));
 }
-#endif

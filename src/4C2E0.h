@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { f32 x, y, z; } FleetVec3f4C2E0;
 
@@ -13,11 +12,8 @@ typedef struct Result_8004B9E0 {
     s32 value;
 } Result_8004B9E0;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8004B6E0(void);
 void * func_8004B7A4(s32 arg0);
 s32 func_8004B7E0(s32 arg0, FleetVec3f4C2E0 *arg1);
@@ -42,6 +38,5 @@ void func_8004BE84(s32 arg0, s32 arg1, f32 arg2);
 void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2);
 void func_8004BF3C(s32 arg0, s32 arg1, s32 arg2);
 void func_8004BFC4(s32 arg0, s32 arg1, s16 arg2);
-#endif
 
 #endif // _4C2E0_H_

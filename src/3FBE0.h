@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef union unk_func_8003F5AC {
     struct {
@@ -25,12 +24,8 @@ typedef struct unk_func_8003F5AC_arg1 {
 
 typedef union { struct { s16 value; s16 pad; }; u32 raw; } SizeResult;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 unk_func_8003F5AC * func_8003F5AC(unk_func_8003F5AC *arg0, unk_func_8003F5AC_arg1 *arg1);
-#endif
 
 #endif // _3FBE0_H_

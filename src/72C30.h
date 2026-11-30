@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef union unk_func_800720A8_1 {
     u8 unk_00;
@@ -41,11 +40,8 @@ typedef struct unk_D_8012B3E8 {
     u8 unk_0E;
 } unk_D_8012B3E8;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void Minigame_ProcessPlayerEvents(u8 *arg0, u8 arg1, s32 arg2);
 void Minigame_UpdateControllerState(u8 *arg0, u8 arg1);
 void func_800720A8(unk_func_800720A8 *arg0);
@@ -61,6 +57,5 @@ void Minigame_ProcessInput(u8 *arg0);
 void Minigame_ResetControllerPoll(u8 *arg0);
 void Minigame_ResetRoundPlayers(u8 *arg0);
 void func_800727D4(s32 arg0);
-#endif
 
 #endif // _72C30_H_

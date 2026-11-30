@@ -3,7 +3,6 @@
 #include "fragment51.h"
 
 
-#ifdef VERSION_US
 extern void StageFade_StartFromTransparent(s32);
 extern void StageContext_SetClearColor(s32);
 extern void *D_863075D8;
@@ -14,9 +13,7 @@ void func_86300020(s32 arg0) {
     StageContext_SetClearColor(0xFFFF);
     StageFade_StartFromTransparent(0xA);
 }
-#endif
 
-#ifdef VERSION_US
 typedef struct Fragment51PlayerActor Fragment51PlayerActor;
 typedef struct {
     s32 player_index;
@@ -53,9 +50,7 @@ s32 Fragment51_CountTopScorers(s32 *top_score) {
     }
     return ties;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87D00648(void *, void *, void *);
 extern void func_87D0059C(void *, void *);
 
@@ -86,9 +81,7 @@ void func_86300120(void) {
         } while (i < D_863072B4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern Fragment51PlayerRecord D_863072F8[4];
 void Fragment51_UpdateScores(void) {
@@ -136,9 +129,7 @@ void Fragment51_UpdateScores(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_863003DC begin */
 extern void *D_863075D8;
 
@@ -170,9 +161,7 @@ void func_863003DC(void *arg0)
   }
 }
 /* mkdraft:func_863003DC end */
-#endif
 
-#ifdef VERSION_US
 extern void *D_863075D8;
 extern void func_863003DC(void *);
 void func_86300494(void) {
@@ -185,12 +174,10 @@ void func_86300494(void) {
         p = (u8 *)p + 0x18C;
     }
 }
-#endif
 
 void func_863004E8(void) {
 }
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -204,9 +191,7 @@ void func_863004F0(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_863005B8 begin */
 extern void *D_863075D8;
 extern f32 __cosf(f32);
@@ -240,9 +225,7 @@ s32 func_863005B8(void) {
     }
 }
 /* mkdraft:func_863005B8 end */
-#endif
 
-#ifdef VERSION_US
 extern void *func_87F025B8(void *, void (*)(void));
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -263,23 +246,16 @@ s32 func_863006F8(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 u32 func_8003570C();
 void func_863007B8(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (0x38))) = (f32) ((((f32) func_8003570C() / 4294967296.0f) - 0.5f) * 0.5f);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern void *D_863075D8;
 extern void func_87D00720(f32 *, f32 *, f32 *, f32 *, f32 *);
 extern s32 func_87D00670(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-
-
-
 
 
 s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
@@ -366,9 +342,7 @@ s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3) {
     }
     return found;
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C();
 extern void * D_87F119DC;
 void func_86300C74(s32 *arg0) {
@@ -397,9 +371,7 @@ void func_86300C74(s32 *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_86300818(f32 *, f32 *, f32 *, f32);
 extern u32 func_8003570C(void);
 void Fragment51_ComputeActorInput(s32 *arg0, s32 *arg1) {
@@ -424,9 +396,7 @@ void Fragment51_ComputeActorInput(s32 *arg0, s32 *arg1) {
         func_86300C74(arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F06094(f32 *, u16 *);
 extern void MtxF_Multiply(void *, void *, void *);
 void func_86300EF8(u8 *arg0) {
@@ -457,9 +427,7 @@ void func_86300EF8(u8 *arg0) {
     *(f32 *)(arg0 + 0xBC) = *(f32 *)(arg0 + 0x50);
     *(f32 *)(arg0 + 0xC0) = 1.0f;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern void MtxF_Copy(u32 *dest, u32 *src);
 void func_86300FB4(void) {
@@ -467,9 +435,7 @@ void func_86300FB4(void) {
     void *source = *(void **)((u8 *)state + 0x20);
     MtxF_Copy((u32 *)((u8 *)state + 0x84), (u32 *)((u8 *)source + 0x84));
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_87F025B8(void *, void (*)(void));
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -491,9 +457,7 @@ void *Fragment51_CloneScaledActor(void *arg0) {
     }
     return node;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -526,9 +490,7 @@ void Fragment51_UpdatePlayerAnimations(void *arg0) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 ModelAnim_IsFinished();
 extern void ModelAnim_SetAnimation();
 extern void func_8003F3BC();
@@ -563,15 +525,12 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
         *(s16 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)arg0 + 0x40) + 0x68) + 6) = speed;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_87F119DC;
 extern void *D_863075D8;
 extern ControllerState D_800CE060[];
 extern void func_80027A28(u16, u8);
 extern s32 func_8003F210(void *, s32);
-
 
 
 void func_863013C8(void)
@@ -746,9 +705,7 @@ void func_863013C8(void)
 
   func_86300EF8(D_87F119DC);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_8009491C;
 void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
     u8 *scene_object;
@@ -769,9 +726,7 @@ void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 struct Fragment51PlayerActor {
     u8 unk_00[12];
     u32 flags;
@@ -829,9 +784,7 @@ void Fragment51_InitPlayerActor(s32 player_index) {
         actor->flags |= 0x80000000;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void Fragment51_InitPlayerActor(s32);
 
 void func_86301E14(void) {
@@ -843,9 +796,7 @@ void func_86301E14(void) {
         var_s0 += 1;
     } while (var_s0 != 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F02684(void *);
 extern void * D_863075D8;
 void func_86301E54(void) {
@@ -871,9 +822,7 @@ void func_86301E54(void) {
     ((State *)D_863075D8)->copy = ((State *)D_863075D8)->source;
     func_8630470C();
 }
-#endif
 
-#ifdef VERSION_US
 #include "color_adjustment.h"
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
@@ -978,9 +927,7 @@ void Fragment51_InitScene(void) {
         func_87F00688();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F0277C();
 extern void * D_863075D8;
 void func_86302404(void) {
@@ -996,9 +943,7 @@ void func_86302404(void) {
     func_87F0277C((u8 *)D_863075D8 + 0x770);
     func_87F0277C((u8 *)D_863075D8 + 0x1488);
 }
-#endif
 
-#ifdef VERSION_US
 
 extern Fragment51PlayerRecord D_863072F8[4];
 extern void func_87F0C930(void *);
@@ -1035,9 +980,7 @@ void Fragment51_UpdateResults(void) {
     }
     func_86302404();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87F06240(s32, s32, f32, f32, s32);
 void func_86302634(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 x;
@@ -1054,9 +997,7 @@ void func_86302634(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
         func_87F06240(x + 13, y, 0.57f, 0.57f, arg0 % 10);
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8630271C begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -1067,7 +1008,6 @@ extern s32 func_80001FF0(void);
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
-
 
 
 void func_8630271C(void) {
@@ -1194,9 +1134,7 @@ void func_8630271C(void) {
     }
 }
 /* mkdraft:func_8630271C end */
-#endif
 
-#ifdef VERSION_US
 extern void func_800088DC(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
@@ -1239,9 +1177,7 @@ void Fragment51_DrawSceneFrame(void) {
     func_87F0C88C((u8 *)D_863075D8 + 0x38);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_863075D8;
 extern s32 func_87F08208(void *);
 extern void StageContext_SetClearColor(s32);
@@ -1269,9 +1205,7 @@ void func_86303110(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86306D3C(void);
 extern s32 func_80001FF0(void);
 extern void * D_863075D8;
@@ -1290,9 +1224,7 @@ void Fragment51_UpdateSpawnCount(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern void func_800279C4(u16);
 extern Fragment51PlayerRecord D_863072F8[4];
@@ -1334,9 +1266,7 @@ void Fragment51_UpdateRoundProgress(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86302404();
 extern void Fragment51_UpdateSpawnCount();
 extern void Fragment51_UpdateRoundProgress();
@@ -1354,9 +1284,7 @@ loop_3:
         goto loop_3;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_863075D8;
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
@@ -1371,9 +1299,7 @@ void func_863035B0(void) {
         func_87F00688();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F01A40(void);
 extern u32 func_87F006AC(void);
 extern void func_80021ED8(s32);
@@ -1410,9 +1336,7 @@ void func_86303610(void) {
     func_87F0277C((u8 *)D_863075D8 + 0x12C);
     func_87F0277C((u8 *)D_863075D8 + 0x770);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C037C0(void *, void *);
 extern u32 func_87F00930(void);
 extern void *func_87F006BC(void);
@@ -1491,9 +1415,7 @@ void Fragment51_UpdateState(void) {
         (*(s32 *)((u8 *)D_863075D8 + 0)) = 8;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *D_863075D8;
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
@@ -1507,9 +1429,7 @@ void func_86303974(void) {
         Fragment51_DrawSceneFrame();
     } while (*(s32 *)D_863075D8 != 8);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -1577,4 +1497,3 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     func_80027EE0(0xFFE);
     return *(s32 *)((u8 *)D_863075D8 + 0x8F58);
 }
-#endif

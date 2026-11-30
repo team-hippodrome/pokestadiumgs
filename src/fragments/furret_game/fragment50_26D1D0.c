@@ -2,8 +2,6 @@
 #include "fragment50.h"
 
 
-#ifdef VERSION_US
-
 extern u8 *D_8620E198;
 extern SceneDirectionChoice D_86208F28[5];
 extern f32 func_87D005E8(f32 *, f32 *, f32 *);
@@ -208,7 +206,6 @@ s16 SceneInput_UpdateCpuSelection(s32 index) {
 extern u8 *D_8620E198;
 
 
-
 s16 func_86206EF8(void *arg0, void *arg1) {
     unsigned int current;
     s16 selected;
@@ -280,9 +277,6 @@ s16 func_86206EF8(void *arg0, void *arg1) {
 out:
     return selected;
 }
-
-
-
 
 
 extern u8 *D_8620E198;
@@ -376,4 +370,3 @@ void func_862070B0(void)
   {
   }
 }
-#endif

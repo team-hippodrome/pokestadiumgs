@@ -2,7 +2,6 @@
 #include "6AA80.h"
 
 
-#ifdef VERSION_US
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void func_800355E4(s32);
@@ -39,7 +38,6 @@ extern s32 D_8009DF10;
 extern s32 D_8009DF20;
 extern s32 D_8009DF30;
 extern s32 D_8009DF40;
-
 
 
 void *func_80069F20(arg0, arg1, arg2)
@@ -682,8 +680,6 @@ s32 func_8006B07C(s8 *arg0) {
 }
 
 
-
-
 // Destination block: four slots of six entries, the slot map built by func_8006AFE4 and one
 // 12-byte record per slot.
 
@@ -862,7 +858,6 @@ s32 func_8006B854(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_8006B928 begin */
 extern s32 func_800718B8(s32);
-
 
 
 u8 * func_8006B928(void) {
@@ -1148,7 +1143,6 @@ void *func_8006C664(void) {
 /* mkdraft:func_8006C714 begin */
 
 
-
 void *func_8006C714(void) {
     unk_8006C714_result *result;
     s32 i;
@@ -1381,7 +1375,6 @@ extern s32 func_8004C594(s32, s32);
 extern void func_8004C8A0(s8 *, s32, s32, s32);
 
 
-
 void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_a1;
     s32 temp_a1_2;
@@ -1445,4 +1438,3 @@ void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
 }
 /* mkdraft:func_8006D068 end */
-#endif

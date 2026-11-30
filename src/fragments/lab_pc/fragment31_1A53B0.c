@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
 
-#ifdef VERSION_US
 
 typedef struct LabPCListExchangeMotion {
     u8 *lists[2];
@@ -164,4 +163,3 @@ void LabPC_DrawListExchangeEntries(void) {
 void func_88232820(s32 arg0) {
     func_88005B60(arg0, LabPC_DrawListExchangeHighlights, LabPC_DrawListExchangeEntries, func_882114EC);
 }
-#endif

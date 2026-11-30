@@ -2,7 +2,6 @@
 #include "fragment32.h"
 
 
-#ifdef VERSION_US
 extern s8 D_88006868;
 extern u8 *D_88601890;
 extern void func_8005E6B8(s32);
@@ -139,7 +138,6 @@ u8 func_883083C8(u8 *arg0) {
 extern s32 func_886000F0(u16);
 
 
-
 u8 func_88308464(const u8 *arg0) {
     s32 at_last;
     s32 count;
@@ -169,4 +167,3 @@ u8 func_88308464(const u8 *arg0) {
     } while (0);
 }
 /* mkdraft:func_88308464 end */
-#endif

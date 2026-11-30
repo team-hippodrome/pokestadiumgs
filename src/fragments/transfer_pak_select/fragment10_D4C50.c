@@ -2,7 +2,6 @@
 #include "fragment10.h"
 
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004D690(s32);
@@ -230,4 +229,3 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
     return result;
 }
 /* mkdraft:fragment10_main end */
-#endif

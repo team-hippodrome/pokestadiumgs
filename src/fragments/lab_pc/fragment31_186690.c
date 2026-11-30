@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_88234564;
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
@@ -39,8 +38,6 @@ u8 *StorageList_GetEntry(s32 mode, u8 column) {
 }
 
 
-
-
 extern u8 *D_88234730;
 extern unk_D_8823463C D_88234630[];
 extern u8 D_88234660[];
@@ -66,7 +63,6 @@ u8 *mem_pool_alloc(s32, s32);
 s32 mem_pool_try_init(s32, s32);
 
 s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
-
 
 
 void func_88213530(void)
@@ -244,7 +240,6 @@ extern s32 func_80063754(u8);
 extern s8 *func_8004C8A0(void *, s32, s32, s32);
 extern void Input_SetRepeatController(void *);
 extern void LabPC_OpenMessageDialog(s8 *, s16, s16, s32, u8, u8, u8, u8, u8, s32 *, s32 *, s32 *, void (*)(void));
-
 
 
 void func_88213E9C(void) {
@@ -904,7 +899,6 @@ extern u8 *StorageList_GetEntry(s32 mode, u8 column);
 extern u8 *D_88234730;
 
 
-
 void func_88215E54(void)
 {
   s16 var_s1;
@@ -1113,4 +1107,3 @@ void func_882160F8(void) {
                   D_88234730 + 0x38, func_880032C4() == 0);
 }
 /* mkdraft:func_882160F8 end */
-#endif

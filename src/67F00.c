@@ -2,7 +2,6 @@
 #include "67F00.h"
 
 
-#ifdef VERSION_US
 extern u8 D_87F00000[];
 void Audio_ResetModeSelector(void);
 s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2);
@@ -69,8 +68,6 @@ void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
     }
     ((u8 *)arg0)[0x240] = 0;
 }
-
-
 
 
 void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
@@ -295,8 +292,6 @@ s32 func_80067B48(s32 arg0) {
     }
     return result;
 }
-
-
 
 
 extern SceneConfig67B8C D_8009DF10;
@@ -549,4 +544,3 @@ void func_80067B8C(void) {
     }
 }
 
-#endif

@@ -4,7 +4,6 @@
 #include "4CC20.h"
 
 
-#ifdef VERSION_US
 s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_800049B8(s32);
 void *func_80004B4C(s32, s32);
@@ -1065,4 +1064,3 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
     }
     return destination;
 }
-#endif

@@ -9,7 +9,6 @@ typedef struct Fragment17AnimKeys {
     /* 0x4 */ s16 *keys;
 } Fragment17AnimKeys; // size = 0x8
 
-#ifdef VERSION_US
 
 typedef struct Fragment17SlideState {
     /* 0x00 */ s32 unk_00;
@@ -279,11 +278,8 @@ typedef struct Fragment17MenuPrefix {
     s16 secondary_selection;
 } Fragment17MenuPrefix;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_82200020(s32 arg0, void *arg1);
 s32 func_822000F0(s32 arg0, void *arg1);
 s32 func_82200374(void);
@@ -395,6 +391,5 @@ s32 func_8220D630(void);
 s32 func_8220D670(void);
 s32 func_8220D67C(void);
 s32 func_8220D6AC(void);
-#endif
 
 #endif // _FRAGMENT17_H_

@@ -3,7 +3,6 @@
 #include "fragment20.h"
 
 
-#ifdef VERSION_US
 s32 D_82615330 = 0;
 void func_826005F0(s32 arg0) {
     D_82615330 = arg0;
@@ -138,4 +137,3 @@ void func_826009A0(void) {
         *(*(u8 **)D_82615330 + 0xE) = 0;
     }
 }
-#endif

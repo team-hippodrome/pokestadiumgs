@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation) {
     /* Byte 0x68 holds the two flags func_87F0B154 tests (bit31/bit30 of its word). */
     struct unk_func_87F0AFD0 {
@@ -141,7 +140,6 @@ void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 // the lwc1 of arg3 (0x24(sp)) after the 0.5f constant and changes two words.
 
 
-
 void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6) {
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -195,16 +193,6 @@ void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 extern f32 D_80088E50[];
 
 extern f32 D_80087E50[];
-
-
-
-
-
-
-
-
-
-
 
 
 extern void func_800279C4(u16);
@@ -462,4 +450,3 @@ void func_87F0BD48(SlotPanelBackground *arg0) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 /* mkdraft:func_87F0BD48 end */
-#endif

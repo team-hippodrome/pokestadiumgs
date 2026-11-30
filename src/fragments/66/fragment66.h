@@ -10,7 +10,6 @@ typedef struct F66OutputBounds {
     F66DimensionPair dimensions;
 } F66OutputBounds;
 
-#ifdef VERSION_US
 
 typedef struct F66ViewState {
     s32 value;
@@ -56,11 +55,8 @@ typedef struct F66Record {
     s32 source;
 } F66Record;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_82E00020(s32 arg0, u8 *arg1);
 s32 func_82E0048C(s32 phase, u8 *memory);
 s32 func_82E00700(s32 kind, u8* event);
@@ -75,9 +71,7 @@ s32 func_82E0248C(s32 arg0, u8 *arg1);
 void func_82E02508(void);
 void func_82E028D0(void);
 s32 func_82E0292C(s32 arg0, s16 *arg1);
-#endif
 void func_82E02A9C(void);
-#ifdef VERSION_US
 void func_82E02EB0_padding(void);
 void func_82E02EB0_padding2(void);
 void func_82E02EB0_padding3(void);
@@ -86,6 +80,5 @@ void func_82E0393C(void);
 void func_82E04734(void);
 s32 func_82E04AE4(s32 arg0, s32 arg1);
 s32 func_82E04E60(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT66_H_

@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment47.h"
 
-#ifdef VERSION_US
 
 extern void *func_87C00120(void *, f64, f64, f64);
 void func_86007A80(void *arg0, f64 arg1) {
@@ -201,7 +200,6 @@ extern f64 func_87C00664(void *);
 extern void *func_87C00308(void *, void *, void *, f64);
 
 
-
 f64 func_8600853C(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4) {
     f64 result;
     f64 total;
@@ -229,7 +227,6 @@ f64 func_8600853C(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4) {
 
 extern f64 func_87C00664(void *);
 extern void *func_87C00308(void *, void *, void *, f64);
-
 
 
 f64 func_860086A4(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4, s32 arg5, s32 arg6) {
@@ -796,4 +793,3 @@ f64 func_8600A144(u8 *arg0) {
     return *(f64 *)(arg0 + 0x18) + ((f64)sqrtf((f32)(1.0 - ratio * ratio)) * ((f64)sign * base));
 }
 
-#endif

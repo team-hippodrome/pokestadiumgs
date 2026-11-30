@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 extern void func_8007087C(void);
 extern Gfx *func_80070974(Gfx *);
 #define Func810059D0_LoadTextureBlock(pkt, timg) { \
@@ -40,4 +39,3 @@ void func_81005AC0(s32 phase, AnimatedModelTextureState26 *state) {
     }
 }
 
-#endif

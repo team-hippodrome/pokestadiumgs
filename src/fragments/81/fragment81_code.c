@@ -2,7 +2,6 @@
 #include "fragment81.h"
 
 
-#ifdef VERSION_US
 /* Original debug strings preceding the trainer name and jump tables. */
 const char D_84302A80[] = "ChkTasteWaza\n";
 const char D_84302A90[] = "SetupPokeMonList\n";
@@ -909,4 +908,3 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
         func_84301DEC(arg0);
     }
 }
-#endif

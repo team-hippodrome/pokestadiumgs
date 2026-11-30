@@ -2,7 +2,6 @@
 #include "fragment17.h"
 
 
-#ifdef VERSION_US
 // The fragment loader clears these two-halfword transition-control records.
 //@src/2CA0.c
 static F17TransitionState sTransition105E8;
@@ -208,7 +207,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 //@src/fragments/19/fragment19_124E40.c
 #define gDPSetPrimColor2(pkt, m, l, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); _g->words.w1 = (_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 #define gDPSetEnvColor2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
-
 
 
 void func_82204804(s32 arg0) {
@@ -440,4 +438,3 @@ s32 func_82205A8C(s32 arg0, void *arg1) {
     return 0;
 }
 
-#endif

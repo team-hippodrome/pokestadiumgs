@@ -2,7 +2,6 @@
 #include "fragment20.h"
 
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 
 extern void func_82600A40(s32 *, s32, s32);
@@ -587,7 +586,6 @@ extern void func_80055EF0(void *, s32);
 extern s32 func_82610C84(s32, s32);
 
 
-
 void func_826020C0(u8 *context)
 {
   void *load_context;
@@ -1130,7 +1128,6 @@ void func_82602E14(void *arg0) {
 }
 
 
-
 // Returns 1 if none of the team's mons (sum of the header's group sizes) has
 // hp == 0.  The mon records overlay the same buffer as the header.
 s32 func_82602FE8(void *arg0) {
@@ -1364,7 +1361,6 @@ s32 RecordOwners_AnyUnassigned(void) {
 /* mkdraft:func_82603870 begin */
 
 
-
 s32 func_82603870(s32 arg0) {
     u8 *state;
     s32 result;
@@ -1444,4 +1440,3 @@ void RecordSelection_RunPhaseLoop(void) {
         }
     }
 }
-#endif

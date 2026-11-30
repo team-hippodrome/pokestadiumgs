@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void func_88001900();
 extern s32 D_880068B4;
 
@@ -85,4 +84,3 @@ void func_8822ABE8(u8 *arg0) {
     D_880068B4 = 0;
     D_88234746 = 3;
 }
-#endif

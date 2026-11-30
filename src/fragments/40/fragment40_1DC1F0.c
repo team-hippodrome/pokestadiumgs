@@ -4,14 +4,11 @@
 extern u32 Credits_RandomRange(u32);
 
 
-#ifdef VERSION_US
 /* mkdraft:func_88B00020 begin */
 extern s32 func_80023110();
 extern s32 func_8004C54C(s32 index, s32 value);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-
-
 
 
 void func_88B00020(s16 arg0) {
@@ -119,7 +116,6 @@ extern void func_800226C0(s32);
 // func_88C00AB0, whose asm is at asm/us/nonmatchings/fragments/41/fragment41_code/
 // func_88C00AB0.s, runs the same cascade on the clock at D_88C01A60.
 // unkC (a u16 at 0x28) is also read by func_88B01C54 in this file for its alpha ramp.
-
 
 
 void func_88B003B0(s32 arg0) {
@@ -532,7 +528,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 
 
-
 void func_88B010A0(f32 arg0, s32 arg1) {
     s16 *dims;
     Mtx *mtx0;
@@ -666,7 +661,6 @@ void func_88B01824(s32 x, s32 y, s32 width, s32 height) {
 /* mkdraft:func_88B01A60 begin */
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
-
 
 
 void func_88B01A60(u8 *tex, s32 left, s32 top, s32 width, s32 height) {
@@ -1074,9 +1068,6 @@ extern void func_88004014(void);
 extern void *Util_Malloc(s32);
 
 
-
-
-
 void func_88B03B78(s32 arg0)
 {
   f32 pad_a;
@@ -1258,7 +1249,6 @@ extern s32 func_8003514C(void);
 extern void func_800226C0(s32);
 
 
-
 s32 func_88B041C4(u8 *arg0) {
     s32 result;
     u8 value;
@@ -1301,4 +1291,3 @@ s32 func_88B041C4(u8 *arg0) {
     return result;
 }
 /* mkdraft:func_88B041C4 end */
-#endif

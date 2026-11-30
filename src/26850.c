@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "26850.h"
 
-#ifdef VERSION_US
 
 void func_80025C50(u32 arg0) {
     if (arg0 < 5U) {
@@ -45,4 +44,3 @@ void func_80025D64(u8 arg0) {
     }
 }
 
-#endif

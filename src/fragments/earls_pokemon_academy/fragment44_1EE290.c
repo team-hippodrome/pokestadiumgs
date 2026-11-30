@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 s32 func_8003514C();
 s32 func_8AF244D0();
 
@@ -203,7 +202,6 @@ extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_8AC00DF4();
 
 
-
 u8 *func_8AF00504(s16 arg0) {
     static F44LoadState sLoadState;
     F44LoadWork load;
@@ -264,7 +262,6 @@ void func_8AF00620(void) {
 extern void func_8AC01064(s32);
 extern s32 func_8AF00360(s32);
 extern s32 D_8AF2BF10;
-
 
 
 void func_8AF00690(void) {
@@ -608,7 +605,6 @@ extern f32 D_80087E50[];
 extern s32 D_8AF2BDC4;
 
 
-
 void func_8AF01020(s16 arg0, s16 arg1) {
     // arg0 converts to float, gains 10.0f * D_80087E50[index], then narrows back to s16 at
     // the compound store; the add keeps the converted arg0 as its left operand.
@@ -636,7 +632,6 @@ extern f32 D_80087E50[];
 extern s32 D_8AF2BDC4;
 
 #define FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
-
 
 
 void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
@@ -1196,4 +1191,3 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     return D_8AF2BA68 - 1;
 }
 /* mkdraft:func_8AF02208 end */
-#endif

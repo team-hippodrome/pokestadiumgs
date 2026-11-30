@@ -2,7 +2,6 @@
 #include "fragment22.h"
 
 
-#ifdef VERSION_US
 /* Model preview record initialized by ModelPreview_Create. */
 //@src/43700.c
 
@@ -38,7 +37,6 @@ s32 ModelAnim_IsFinished(u8 *);
 s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
 s32 func_8003F2C4(void *, u8 *, s16);
 extern void *D_80087200;
-
 
 
 void func_827000B8(void)
@@ -157,7 +155,6 @@ extern Gfx *D_800D0510;
 
 u32 Gfx_AllocDisplayList(s32);                  /* extern */
 void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
-
 
 
 void func_8270030C(s32 arg0)
@@ -439,7 +436,6 @@ extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
 
 
-
 u32 func_82700B84(s32 arg0, s32 arg1) {
     s32 temp_s0;
     s32 var_s3;
@@ -485,4 +481,3 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
     return D_827031B8;
 }
 /* mkdraft:func_82700B84 end */
-#endif

@@ -5,7 +5,6 @@
 
 typedef u8 Fragment54Model[0x168];
 
-#ifdef VERSION_US
 
 typedef struct {
     /* 0x00 */ s32 unk00[3];
@@ -43,11 +42,8 @@ typedef struct {
     /* 0x14 */ u8 unk14;    // D_86607238
 } Frag54Bss7224;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_86600020(s32 arg0, s32 arg1);
 void func_86600160(s32 arg0, s32 arg1);
 void func_86600678(void);
@@ -59,9 +55,7 @@ s32 func_8660265C(s32 arg0, s32 arg1);
 s32 func_866026B8(s32 arg0, void *arg1);
 s32 func_86602720(s32 arg0, void *arg1);
 void func_8660278C(void);
-#endif
 void func_86603100(void);
-#ifdef VERSION_US
 void func_86603108(void);
 void func_86603604(void);
 void func_86604084(void);
@@ -80,6 +74,5 @@ void func_86605D5C(void);
 void func_86605DCC(void);
 s32 func_86605F04(s32 arg0);
 s32 fragment54_main(s32 arg0, void *arg1);
-#endif
 
 #endif // _FRAGMENT54_H_

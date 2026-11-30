@@ -2,7 +2,6 @@
 #include "fragment87.h"
 
 
-#ifdef VERSION_US
 extern void func_8005FC7C(s32, u8, u8);
 extern u8 * func_8005FA1C(s32);
 extern u8 func_800648A0(u8);
@@ -439,4 +438,3 @@ void func_81B00F78(u8 arg0) {
         RoomDecor_RebuildObjects_fragment87(arg0);
     }
 }
-#endif

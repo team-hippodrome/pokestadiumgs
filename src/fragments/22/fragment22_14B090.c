@@ -3,11 +3,6 @@
 #include "fragment22.h"
 
 
-#ifdef VERSION_US
-
-
-
-
 extern void func_800226C0(s32);
 extern void func_800548C4(Quad800548C4 *);
 extern void func_80051D64(s32, s32);
@@ -156,7 +151,6 @@ s32 D_827032B8 = 8;
 
 /* mkdraft:func_82701188 begin */
 extern s32 D_827032B8;
-
 
 
 void func_82701188(void* arg0) {
@@ -1145,7 +1139,6 @@ void func_82702E78(void *record) {
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 
 
-
 s32 func_82702F70(void) {
     s32 i;
     s32 selected;
@@ -1187,7 +1180,6 @@ s32 func_82702F70(void) {
 /* mkdraft:func_82702F70 end */
 
 /* mkdraft:func_827030D0 begin */
-
 
 
 s32 func_827030D0(s32 arg0) {
@@ -1235,4 +1227,3 @@ s32 func_82703188(void) {
     }
     return result;
 }
-#endif

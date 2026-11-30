@@ -2,8 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
-
 extern u8 *func_84154B64(u8);
 extern u8 *func_84154B30(u8);
 extern void *func_84156590(u8);
@@ -756,7 +754,6 @@ void func_84152408(void *arg0, u8 arg1) {
 }
 
 
-
 // Counts the side's entries that are active and have hp left.
 // K&R definition: `side` is a FAKE second parameter, written before it is
 // read, so the side pointer is allocated to $a1 as in the target.
@@ -918,7 +915,6 @@ void BattlePlan_ScoreCurse(u8 *plan, u8 side) {
 
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
-
 
 
 void func_84152AC0(void *arg0, u8 arg1) {
@@ -1631,4 +1627,3 @@ void func_84153E28(void *arg0, u8 arg1) {
         } while (0);
     }
 }
-#endif

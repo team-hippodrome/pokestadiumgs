@@ -6,7 +6,6 @@
  * static in a register between its load and store-back; an extern or
  * file static is reloaded after every store. */
 
-#ifdef VERSION_US
 
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -115,4 +114,3 @@ s32 func_82500780(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-#endif

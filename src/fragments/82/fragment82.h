@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Fragment82DeckEntryFlags {
     u8 bit7 : 1;
@@ -138,11 +137,8 @@ typedef struct { u8 pad0[6]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 co
 
 typedef struct { u8 pad0[2]; s16 value2; u8 pad4[2]; s16 value6; u8 pad8[2]; u8 flagsA; u8 valueB; u8 countC; u8 padD[7]; s16 output14; u8 pad16[2]; s16 value18; } Fragment82OffsetState;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void SpeciesMask_Invert_fragment82(u8 *mask);
 s32 func_82D00158(u8 *arg0);
 s32 func_82D002CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -214,6 +210,5 @@ void func_82D068F0(Fragment82MenuRow *row, s32 delay);
 void func_82D0697C(Fragment82MenuRow *row, s32 delay);
 void func_82D06CC0(Fragment82MenuRow *row);
 void func_82D06D50(void);
-#endif
 
 #endif // _FRAGMENT82_H_

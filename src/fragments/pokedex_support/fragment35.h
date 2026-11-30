@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u16 values[3];
@@ -48,11 +47,8 @@ typedef struct {
     s16 unk6;
 } Func886013BCRecord;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_88600020(u8 *arg0);
 void func_88600074(u8 *arg0);
 u8 func_886000C8(u16 species);
@@ -67,6 +63,5 @@ void func_88600C38(u16 species, s32 mode);
 void func_88600CC8(u16 species);
 void func_88600D64(s32 translucent);
 void func_886014D8(s32 arg0);
-#endif
 
 #endif // _FRAGMENT35_H_

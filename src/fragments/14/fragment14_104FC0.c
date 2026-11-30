@@ -2,7 +2,6 @@
 #include "fragment14.h"
 
 
-#ifdef VERSION_US
 s32 func_8130CE30(u8 *arg0) {
     return *(s32 *)(arg0 + 0x5C) != 0;
 }
@@ -224,7 +223,6 @@ extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 extern void func_816073A0(void *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_81607408(void);
-
 
 
 void func_8130D6A4(u8 *arg0) {
@@ -626,7 +624,6 @@ extern u8 D_800CE060[];
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
 
 
-
 void func_8130EC9C(u8 *arg0) {
     s32 sp34;
     void *temp_v1;
@@ -844,7 +841,6 @@ extern s32 func_80043678(u8 *arg0);
 extern f32 func_816092FC(void);
 
 
-
 void func_8130F2C4(u8 *arg0, u8 *arg1) {
     s32 timer;
     s32 flag = 0;
@@ -953,4 +949,3 @@ void func_8130F5AC(u8 *arg0) {
             break;
     }
 }
-#endif

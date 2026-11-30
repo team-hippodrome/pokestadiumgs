@@ -2,9 +2,6 @@
 #include "fragment82.h"
 
 
-#ifdef VERSION_US
-
-
 /* Shared clipping rectangle, loaded as four halfwords by the draw traversal. */
 extern Fragment82GlobalState D_82D07198;
 
@@ -1186,4 +1183,3 @@ void func_82D06D50(void) {
     D_82D06FB4[0].flags |= 1;
     D_82D06FB4[1].flags |= 1;
 }
-#endif

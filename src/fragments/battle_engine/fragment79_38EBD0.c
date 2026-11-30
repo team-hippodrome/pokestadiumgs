@@ -2,14 +2,11 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_8411F340 begin */
 extern void func_80007328(Gfx **, void *);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void func_8003C6B8(u8 *);
 extern Gfx *D_800D0510;
-
-
 
 
 void func_8411F340(u8 *arg0, void *arg1) {
@@ -109,4 +106,3 @@ s32 func_8411F694(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-#endif

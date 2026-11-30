@@ -2,7 +2,6 @@
 #include "fragment47.h"
 
 
-#ifdef VERSION_US
 extern void func_87F0455C(void);
 extern void func_87F024CC(void);
 extern void func_86004FDC(void *, s32);
@@ -109,7 +108,6 @@ extern u8 D_1000000[], D_446E30[], D_447D00[];
 // bits 30-26 into unk_30; the tail below tests bits 29 and 28 individually.
 
 
-
 s32 func_8600CFDC(s32 arg0, void *arg1) {
     s32 temp_v0;
     s32 sp20;
@@ -152,4 +150,3 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     return 1;
 }
 /* mkdraft:func_8600CFDC end */
-#endif

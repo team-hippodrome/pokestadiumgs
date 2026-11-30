@@ -2,11 +2,9 @@
 #include "fragment17.h"
 
 
-#ifdef VERSION_US
 extern f32 D_80087E50[];
 
 extern f32 D_80088E50[];
-
 
 
 void func_8220AE30(s16 *arg0) {
@@ -25,8 +23,6 @@ void func_8220AE30(s16 *arg0) {
     }
 }
 /* mkdraft:func_8220B248 begin */
-
-
 
 
 void func_8220B248(s16 *arg0)
@@ -85,7 +81,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 extern Fragment17SpriteSlot D_822109D8[16];
-
 
 
 void func_8220B478(void) {
@@ -173,4 +168,3 @@ s32 func_8220B7A0(s32 x, s32 y, u8 *color, u8 *color2) {
     }
     return result;
 }
-#endif

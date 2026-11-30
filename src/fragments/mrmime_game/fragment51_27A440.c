@@ -2,7 +2,6 @@
 #include "fragment51.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_87F119DC;
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u32 func_8003570C(void);
@@ -36,7 +35,6 @@ extern u32 func_8003570C(void);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 func_87F06430(void *, s32);
-
 
 
 void func_8630470C(void) {
@@ -82,4 +80,3 @@ extern void func_87F0252C(void *, void *, void *, s32);
 void func_863048D4(void) {
     func_87F0252C(D_87F15B70, D_863075D8 + 0x88DC, D_863075D8 + 0x88F0, 4);
 }
-#endif

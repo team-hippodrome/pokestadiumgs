@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     s16 unk0;
@@ -26,12 +25,9 @@ typedef struct {
     u8 flags;
 } Frag5Resource;
 
-#endif
-
 
 /* Function prototypes */
 void func_83200020(void);
-#ifdef VERSION_US
 void func_83200028(void *arg0, void *arg1, void *arg2);
 void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4);
 void func_83200484(void *arg0, u8 *arg1, void *arg2);
@@ -40,6 +36,5 @@ s32 func_832007D4(s32 arg0);
 void func_832008F0(s32 arg0);
 void func_83200A84(s32 arg0, s32 arg1);
 s32 fragment5_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT5_H_

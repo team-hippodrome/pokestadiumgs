@@ -2,7 +2,6 @@
 #include "controller.h"
 #include "fragment38.h"
 
-#ifdef VERSION_US
 u8 *fragment38_main(void) {
     return D_88904190 + 0x6C;
 }
@@ -863,4 +862,3 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
     func_88005048();
     return *(u8 *)(D_88904190 + 308);
 }
-#endif

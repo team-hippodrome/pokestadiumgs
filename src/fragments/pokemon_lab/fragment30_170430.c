@@ -3,7 +3,6 @@
 #include "fragment30.h"
 
 
-#ifdef VERSION_US
 extern s8 D_88006868;
 extern void func_88A017B4(u8, s16);
 extern void func_88A01990(void);
@@ -273,4 +272,3 @@ s32 func_881035C0(u8 arg0) {
     *((s8 *)D_88104E90 + 211) = -1;
     return 1;
 }
-#endif

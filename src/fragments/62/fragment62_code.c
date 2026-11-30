@@ -2,7 +2,6 @@
 #include "fragment62.h"
 
 
-#ifdef VERSION_US
 extern void fragment3_main(void *);
 extern void func_81A005F0(void *);
 extern void func_8005A0B4(s32);
@@ -139,4 +138,3 @@ s32 func_86C002C4(void) {
     osSyncPrintf(&D_86C00340);
     return temp_v0;
 }
-#endif

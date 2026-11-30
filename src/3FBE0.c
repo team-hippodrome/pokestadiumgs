@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "3FBE0.h"
 
-#ifdef VERSION_US
 
 void ModelRenderer_InitDisplayRoots(void) {
     GeoNode_CreateContainer(0, D_80126420);
@@ -145,9 +144,6 @@ extern char *func_80060F68(char *arg0, char *arg1);
 extern s32 func_800625E0(s32 arg0, s32 arg1);
 
 
-
-
-
 unk_func_8003F5AC *func_8003F5AC(unk_func_8003F5AC *arg0, unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];
@@ -190,8 +186,6 @@ extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
 extern s32 func_800625E0(s32 arg0, s32 arg1);
 extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
-
-
 
 
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
@@ -271,4 +265,3 @@ s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     return result;
 }
 
-#endif

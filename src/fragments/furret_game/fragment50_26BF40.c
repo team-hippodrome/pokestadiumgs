@@ -2,7 +2,6 @@
 #include "fragment50.h"
 
 
-#ifdef VERSION_US
 /* The first 24 bytes of the per-player model metadata. */
 
 extern s32 D_8620E198;
@@ -47,15 +46,12 @@ void SceneModel_InitPlayerAttachment(u8 *source, s32 player_index) {
     attachment_color[20] = 255;
     attachment_color[21] = 150;
 }
-#endif
 
 void func_862055E8(void) {
 }
 
-#ifdef VERSION_US
 
 extern SceneDirectionChoice D_86208F28[5];
-
 
 
 void func_862055F0(u8 *arg0, s32 arg1, s32 arg2) {
@@ -92,17 +88,11 @@ void func_862055F0(u8 *arg0, s32 arg1, s32 arg2) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86205724(s32 index) {}
-#endif
 
-#ifdef VERSION_US
 void func_8620572C(s32 index, f32 *origin, f32 *direction) {}
-#endif
 
-#ifdef VERSION_US
 
 void func_8620573C(f32 *arg0, f32 *arg1) {
     f32 first;
@@ -114,9 +104,7 @@ void func_8620573C(f32 *arg0, f32 *arg1) {
     third = *(f32 *)((u8 *)(u32)D_8620E198 + 0x18) * arg1[2];
     arg0[2] += third + third;
 }
-#endif
 
-#ifdef VERSION_US
 void SceneMotion_RemoveInwardVelocity(u8 *object, f32 *normal) {
     f32 dot;
 
@@ -127,9 +115,7 @@ void SceneMotion_RemoveInwardVelocity(u8 *object, f32 *normal) {
         *(f32 *)(object + 24) -= normal[2] * dot;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8620581C begin */
 extern f32 func_87D005E8(f32 *, f32 *, f32 *);
 
@@ -195,9 +181,7 @@ s32 func_8620581C(s32 arg0, u8 *arg1, u8 *arg2) {
     return hit;
 }
 /* mkdraft:func_8620581C end */
-#endif
 
-#ifdef VERSION_US
 void SceneMotion_ResolvePlayerContacts(void) {
     u8 *model;
     u8 *node;
@@ -225,9 +209,7 @@ void SceneMotion_ResolvePlayerContacts(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void SceneModel_StartPlayerAction(s32 player_index) {
     u8 *model;
     u8 *metadata;
@@ -249,9 +231,7 @@ void SceneModel_StartPlayerAction(s32 player_index) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void SceneModel_SelectPlayerDirection(s32 player_index, s32 choice_index) {
     u8 *model;
     u8 *metadata;
@@ -275,9 +255,7 @@ void SceneModel_SelectPlayerDirection(s32 player_index, s32 choice_index) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void SceneModel_UpdateAnimationState(u8 *metadata) {
     s32 ticks;
 
@@ -318,9 +296,7 @@ void SceneModel_UpdateAnimationState(u8 *metadata) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
     s32 player_index;
     s32 ticks;
@@ -363,9 +339,7 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void SceneModel_UpdateAnimatedPosition(void) {
     u8 *metadata;
     f32 *rotation;
@@ -394,16 +368,12 @@ void SceneModel_UpdateAnimatedPosition(void) {
         SceneModel_UpdateAnimationState(metadata);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_86206304(void) {
     func_87F02684(D_8620E198 + 0x72264);
 }
-#endif
 
-#ifdef VERSION_US
 void SceneModel_InitPlayers(void) {
     void (*callback)(void);
     u8 *model;
@@ -454,9 +424,7 @@ void SceneModel_InitPlayers(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 #include "color_adjustment.h"
 extern void *MainPool_AllocState(s32, s32);
 extern s32 main_pool_get_available(void);
@@ -511,4 +479,3 @@ void func_86206508(void) {
 }
 
 #undef SCENE
-#endif

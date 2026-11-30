@@ -2,7 +2,6 @@
 #include "fragment11.h"
 
 
-#ifdef VERSION_US
 f32 fragment11_main(f32 arg0) {
     if (arg0 <= 0.0f) {
         return 0.0f;
@@ -740,4 +739,3 @@ void func_816018CC(s32 arg0) {
         func_800226C0(2);
     }
 }
-#endif

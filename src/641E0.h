@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct LearnEntry {
     /* 0x0 */ u8 level;
@@ -11,11 +10,8 @@ typedef struct LearnEntry {
     /* 0x2 */ u8 mask;
 } LearnEntry; // size = 0x3
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 * func_800635E0(u8 arg0);
 s32 * func_80063620(u8 arg0);
 u8 func_80063690(u8 arg0);
@@ -54,6 +50,5 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon);
 s32 func_800647C8(u8 arg0);
 s32 func_80064800(u8 arg0);
 s32 func_8006483C(u8 *arg0);
-#endif
 
 #endif // _641E0_H_

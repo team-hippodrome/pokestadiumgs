@@ -2,7 +2,6 @@
 #include "fragment56.h"
 
 
-#ifdef VERSION_US
 s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     f32 temp_fv0;
     temp_fv0 = (f32)((s32)(arg1 - arg3) / (s32)(arg0 - arg2));
@@ -143,7 +142,6 @@ void func_86800508(void) {
 }
 
 
-
 extern u8 D_86809208[], D_8682CD18[];
 extern s32 D_86807C70, D_86807C78;
 extern s32 D_8682F2D4, D_8682F2E4, D_8682F2EC;
@@ -151,7 +149,6 @@ extern f32 D_86807DF8, D_86807DFC;
 
 extern Fragment56PointGroupView D_8682EE18[4];
 extern u32 func_8003570C(void);
-
 
 
 void func_86800594(void) {
@@ -272,7 +269,6 @@ void Fragment56_UpdateScaledParameters(void) {
 }
 
 // Transform fields shared by the 360-byte models in both per-group pools.
-
 
 
 extern Fragment56PointModelView D_86817308[4][20];
@@ -901,9 +897,6 @@ extern s32 D_86807C70;
 extern s32 D_86807C78;
 
 
-
-
-
 void func_86802EE8(void) {
     s32 var_v0;
     func_87F09040();
@@ -1038,7 +1031,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 #define TEX_SCALED_WIDTH(tex, scale) ((f32)(u32)((u16 *)(tex))[0] * (scale) + (((f32)(u32)((u16 *)(tex))[0] * (scale) > 0.0f) ? 0.5f : -0.5f))
 #define TEX_SCALED_HEIGHT(tex, scale) ((f32)(u32)((u16 *)(tex))[1] * (scale) + (((f32)(u32)((u16 *)(tex))[1] * (scale) > 0.0f) ? 0.5f : -0.5f))
-
 
 
 void func_86803618(s32 arg0) {
@@ -1257,8 +1249,6 @@ s32 func_868040EC(s32 arg0, s32 arg1) {
 }
 
 
-
-
 void func_8680422C(s32 arg0) {
     u8 *base;
     s32 cnt;
@@ -1474,7 +1464,6 @@ extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F3BC(u8 *, s32);
 extern void func_81900164(s32, f32, f32, f32, s32);
 extern void func_87F0C930(void *);
-
 
 
 void func_86804C5C(void) {
@@ -2252,7 +2241,6 @@ extern s32 D_86807C78;
 extern void func_8680671C(s32, s32);
 
 
-
 void func_8680686C(arg0)
 s32 arg0;
 {
@@ -2439,7 +2427,6 @@ void Fragment56_UpdateModelAnimations(void) {
 /* mkdraft:func_86806E94 begin */
 
 
-
 s32 func_86806E94(s32 arg0) {
     if (((u8 *)D_86808590)[0x2180] == 4 && func_87F0C6F4(D_86808630) != 0) {
         D_8682F2A8 = 13;
@@ -2614,4 +2601,3 @@ s32 func_8680729C(s32 arg0, void *arg1) {
     main_pool_pop_state(0x4D523034); func_87F0F480(D_86808590); func_80027EE0(0xFFE);
     return D_8682F2B0;
 }
-#endif

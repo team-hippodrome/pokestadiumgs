@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern u8 func_84154B24(void);
 extern void _bzero(void *, s32);
 extern void _bcopy(void *, void *, s32);
@@ -291,7 +290,6 @@ extern s32 func_8414C924(u8, u8);
 
 // 0x58-byte record stride: the target indexes the same base with a
 // /4 quotient (record) and a %4 remainder (byte within the record).
-
 
 
 void func_8414B574(void)
@@ -904,4 +902,3 @@ void func_8414C9AC(u8 *arg0, u8 arg1) {
     arg0[2] = func_84154B30(0)[1];
     arg0[3] = func_84154B30(1)[1];
 }
-#endif

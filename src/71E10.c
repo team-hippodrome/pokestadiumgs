@@ -2,7 +2,6 @@
 #include "71E10.h"
 
 
-#ifdef VERSION_US
 s32 func_80071210(u8 *arg0) { return arg0 ? ((*(u32 *)(arg0 + 0x40) << 1) >> 31) : 0; }
 
 s32 func_80071230(u8 *arg0) { return arg0 ? ((*(u32 *)(arg0 + 0x40) << 2) >> 31) : 0; }
@@ -121,4 +120,3 @@ s32 func_800718E4(u8 *arg0) { return func_8004D690(arg0 != NULL ? *(u16 *)(arg0 
 s16 func_80071914(void *arg0) {
     return arg0 ? *(s16 *)((u8 *)arg0 + 0x3C) : -1;
 }
-#endif

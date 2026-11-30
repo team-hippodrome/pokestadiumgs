@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment17.h"
 
-#ifdef VERSION_US
 
 // Legacy D_8220EC40..D_8220EC4A views address this same loader-cleared state.
 static F17FadeRenderState sFadeState;
@@ -805,8 +804,6 @@ extern void *D_80087200;
 // -1 when bit 0x4000 was seen in mode 1.
 
 
-
-
 s32 func_82208678(void) {
     s32 old_cursor;
     s32 result = 0;
@@ -1046,7 +1043,6 @@ s32 func_82208A1C(s32 arg0) {
 }
 
 
-
 extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 void func_82208DCC(void) {
     s32 temp_v0;
@@ -1084,4 +1080,3 @@ void func_82208DCC(void) {
     func_80051D64(0x14, 0);
 }
 
-#endif

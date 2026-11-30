@@ -2,7 +2,6 @@
 #include "fragment51.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_863075D8;
 extern s32 func_80001FF0(void);
 extern void func_87F0455C(void);
@@ -49,4 +48,3 @@ void func_86303F00(void) {
         func_87F09040();
     }
 }
-#endif

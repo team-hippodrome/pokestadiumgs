@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_84190198;
 void func_841086F0(arg0, arg1, arg2)
     s32 arg0;
@@ -151,8 +150,6 @@ void func_84108A10(s32 arg0)
 extern s32 func_8411E1F8(s32);
 
 
-
-
 void func_84108AF8(u8 *arg0) {
     s32 index;
     u8 *entry;
@@ -208,7 +205,6 @@ void func_84108AF8(u8 *arg0) {
 /* mkdraft:func_84108AF8 end */
 
 /* mkdraft:func_84108CE8 begin */
-
 
 
 void func_84108CE8(s32 arg0) {
@@ -405,7 +401,6 @@ void func_841091CC(void) {
 }
 
 /* mkdraft:func_8410922C begin */
-
 
 
 void func_8410922C(s32 arg0) {
@@ -619,7 +614,6 @@ extern f32 func_8411E1BC(u8 *);
 extern s32 func_8411E1F8(s32);
 
 
-
 void func_841098FC(ParticleVec3f *arg0) {
     if (func_8003C9B8(D_8419019C, func_8411E22C(D_8419019C), arg0) == 0) {
         arg0->x = *(f32 *)(D_8419019C + 0x24);
@@ -675,4 +669,3 @@ void func_84109B9C(u8 *arg0) {}
 
 void func_84109BA4(u8 *particle, ParticleStubPosition position) {
 }
-#endif

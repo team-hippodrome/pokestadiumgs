@@ -2,7 +2,6 @@
 #include "C380.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_8000B780 begin */
 
 void func_8000B780(u8* dqt, JpegQuantizationTable* qt, u8 num_tables) {
@@ -176,4 +175,3 @@ u32 func_8000BBBC(u8* dht, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes
     return 0;
 }
 /* mkdraft:func_8000BBBC end */
-#endif

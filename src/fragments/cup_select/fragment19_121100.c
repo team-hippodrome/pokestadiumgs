@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment19.h"
 
-#ifdef VERSION_US
 
 // Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
 // file's .bss (pinned in datamig_bss.ld) so the transition header lands at 0x82305EB0. The
@@ -538,8 +537,6 @@ extern s32 MathUtil_Random16(void);
 // statement puts the D_82305D88 `addiu` first and leaves three words wrong.
 
 
-
-
 void func_8230125C(void) {
     unk_D_82305D88_entry *entry;
     u16 *fl;
@@ -969,7 +966,6 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094E78[];
-
 
 
 s32 func_82301EF0(s32 arg0, s16 *arg1) {
@@ -1790,4 +1786,3 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     func_82303B5C();
 }
 /* mkdraft:func_82303B94 end */
-#endif

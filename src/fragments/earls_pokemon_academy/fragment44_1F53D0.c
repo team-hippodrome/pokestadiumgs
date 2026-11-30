@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 extern void func_8AF00504(s32);
 void func_8AF07160(void) {
     func_8AF00504(27);
@@ -32,4 +31,3 @@ void func_8AF071A8(void) {
     func_800495BC(0xFA, 0x32, &D_8AF28ED0);
     func_800499EC();
 }
-#endif

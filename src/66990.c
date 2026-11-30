@@ -2,8 +2,6 @@
 #include "66990.h"
 
 
-#ifdef VERSION_US
-
 void func_80065D90(s32 arg0) {
     D_8009DEC0 = arg0;
 }
@@ -77,5 +75,4 @@ void func_80065D9C(void) {
 
     main_pool_pop_state(0x70736C64);
 }
-#endif
 

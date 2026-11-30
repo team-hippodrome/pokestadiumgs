@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u32 unk_0 : 1;
@@ -314,11 +313,8 @@ typedef struct {
     AudioTableEntryT entries[1];
 } AudioTableT;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8000FFCC(void);
 void func_80010110(void);
 void func_800102BC(s32 arg0);
@@ -358,6 +354,5 @@ void func_80012F08(s32 apply, s32 sampleBankId);
 void func_80013174(void);
 void func_80013210(s32 reverb_index, u32 data_type, s32 data, s32 is_first_init);
 void func_800137AC(s32 reverb_index, ReverbSettings *settings, s32 is_first_init);
-#endif
 
 #endif // _10BB0_H_

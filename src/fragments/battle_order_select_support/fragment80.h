@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_func_84201620 {
     u8 unk_00;
@@ -101,11 +100,8 @@ typedef struct Fragment80WeaknessTeam {
 
 typedef char Fragment80WeaknessTeamSize[sizeof(Fragment80WeaknessTeam)==0x4E0 ? 1 : -1];
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 fragment80_main(const u8 *arg0);
 void func_84200150(u8 *arg0, u8 arg1);
 void TypeScore_AddCoefficient0D_fragment80(u8 *arg0, u8 arg1);
@@ -194,6 +190,5 @@ u8 func_84203488(void);
 u8 func_84203494(void);
 u8 func_842034A0(void);
 u8 * func_842034B0(u8 *arg0, u8 *arg1);
-#endif
 
 #endif // _FRAGMENT80_H_

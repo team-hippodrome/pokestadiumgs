@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 // Texture record read by func_81005E00: a scroll multiplier and eight RGBA16 64x32 frames.
 extern u8 *D_8009491C;
 extern u16 D_80094904;
@@ -60,4 +59,3 @@ s32 func_81005F80(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif

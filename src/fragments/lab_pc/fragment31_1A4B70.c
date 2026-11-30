@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
 
-#ifdef VERSION_US
 
 // The midpoint transfers count between columns and updates the source item.
 
@@ -107,4 +106,3 @@ void LabPC_DrawListSwapEntries(void) {
 void func_88231D30(void) {
     func_88005B60(6, LabPC_DrawListSwapHighlights, LabPC_DrawListSwapEntries, func_8820908C);
 }
-#endif

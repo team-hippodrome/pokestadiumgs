@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 s32 func_87E043F0(u8 *arg0) {
     return (*(u16 *)(arg0 + 0x274) & 4) != 0;
 }
@@ -40,8 +39,6 @@ extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87F0B154(void *);
 extern void func_87E13558(void *, f32, f32, f32, s32);
-
-
 
 
 void func_87E044B8(void) {
@@ -120,7 +117,6 @@ extern void func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87E0168C(s32, u8, s32);
-
 
 
 void func_87E04790(u8 *arg0) {
@@ -365,7 +361,6 @@ extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 
 
-
 s32 func_87E04ED4(u8 *arg0) {
     s32 sp3C;
     s32 var_a0;
@@ -528,4 +523,3 @@ void func_87E053D0(u8 *arg0) {
     func_87E05258(arg0);
     BgStage_DrawFrame();
 }
-#endif

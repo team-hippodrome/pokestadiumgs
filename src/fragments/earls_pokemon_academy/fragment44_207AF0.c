@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 void *func_8004C874(s32, s32);
 
 s32 *func_8AF19880(s16 arg0) {
@@ -174,8 +173,6 @@ extern s32 *func_8AF19880(s16);
 extern s32 *func_8AF198C4(s16);
 
 
-
-
 void func_8AF19CB0(s16 arg0, s16 arg1) {
     Unk8AF19CB0 *destination;
     s16 **slot;
@@ -241,7 +238,6 @@ extern s32 *func_8AF19880(s16);
 extern s32 *func_8AF199D8(s16);
 
 
-
 u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
 {
   u8 *src;
@@ -291,7 +287,6 @@ extern s32 func_8AF19BDC(u8);
 extern s32 func_8AF19B40(u8);
 extern s32 *func_8AF198C4(s16);
 extern s32 *func_8AF199D8(s16);
-
 
 
 u8 *func_8AF19FAC(u8 *arg0, s32 arg1, u16 arg2, s16 arg3) {
@@ -409,7 +404,6 @@ extern void *D_8AF35194;
 extern void *D_8AF35198;
 extern void *D_8AF3519C;
 extern void *D_8AF351A0;
-
 
 
 void func_8AF1A2B8(void *arg0)
@@ -923,7 +917,6 @@ extern void func_8AF00130(s32);
 extern void func_8AF1BB84(s32);
 
 
-
 s16 func_8AF1B770(void) {
     s16 sp1E;
     u16 temp_v0;
@@ -987,4 +980,3 @@ void func_8AF1B910(void) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     func_800499EC();
 }
-#endif

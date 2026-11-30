@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct SceneNode661F0 {
     u8 unk_00;
@@ -22,12 +21,8 @@ typedef struct SceneContext661F0 {
     SceneNode661F0 *unk_30;
 } SceneContext661F0;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_800661F0(void);
-#endif
 
 #endif // _66DF0_H_

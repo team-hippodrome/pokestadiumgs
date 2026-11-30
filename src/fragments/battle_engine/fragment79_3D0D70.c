@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-#ifdef VERSION_US
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void FlatGrid16_RecomputeNormal(s32, s32);
 extern f32 sqrtf(f32);
@@ -643,4 +642,3 @@ Gfx* TexturedRibbonSheet_Draw(Gfx* display_list) {
 
     return display_list;
 }
-#endif

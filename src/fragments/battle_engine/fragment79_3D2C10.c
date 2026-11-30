@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 #define SQ(x) ((x) * (x))
 // Returns a graphics-buffer address, or zero when space is exhausted.
 //@src/78D0.c
@@ -165,4 +164,3 @@ Gfx* func_84163380(Gfx* arg0, Func841Vec3f* arg1, Func841Vec3f* arg2, Func841Vec
 
     return arg0;
 }
-#endif

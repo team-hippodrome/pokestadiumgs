@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 extern Vec3Local D_8100614C;
 extern Vec3Local D_81006158;
 extern Vec3Local D_81006164;
@@ -486,7 +485,6 @@ extern Func81003E60StateRetry *D_81006780;
 extern void *func_8003F54C(void *);
 
 
-
 void func_81005628(u8 *arg0) {
     s32 i;
     s16 x;
@@ -550,7 +548,6 @@ extern ParticleEffectModel26 *D_8009491C;
 extern Func81003ECCHeaderRetry *D_8100678C;
 extern Func81003E60StateRetry *D_81006780;
 extern void *func_8003F54C(void *);
-
 
 
 void func_81005758(ParticleEffectModel26 *model, u8 *data) {
@@ -628,4 +625,3 @@ void func_81005758(ParticleEffectModel26 *model, u8 *data) {
     }
 }
 /* mkdraft:func_81005758 end */
-#endif

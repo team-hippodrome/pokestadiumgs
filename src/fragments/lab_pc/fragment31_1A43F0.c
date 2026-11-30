@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void Input_SetRepeatController(s32);
 extern void func_88800B24();
@@ -74,4 +73,3 @@ void func_882313A4(s8 arg0, s8 arg1, u16 arg2) {
     D_882349D0->unk_02 = arg2;
     D_8800EF54 = D_882349D0;
 }
-#endif

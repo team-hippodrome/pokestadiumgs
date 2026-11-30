@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment17.h"
 
-#ifdef VERSION_US
 
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
@@ -867,4 +866,3 @@ s32 func_8220ADE0(s32 arg0) {
 s32 func_8220AE10(void) {
     return D_822106B2 == 3;
 }
-#endif

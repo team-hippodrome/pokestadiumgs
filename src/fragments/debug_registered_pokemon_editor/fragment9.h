@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     /* 0x00 */ u8 info[0xC];
@@ -54,11 +53,8 @@ typedef struct unk_D_8FB03DF8 {
 
 typedef struct { u8 species; u8 item; u8 moves[4]; u8 pad6[0x12]; u8 pp[4]; } Mon8FB;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8FB000D0(u8 *destination, u8 *context);
 s32 func_8FB00170(void* arg0, void* arg1);
 s32 func_8FB001C0(u8 *arg0, u8 *arg1);
@@ -85,6 +81,5 @@ void func_8FB03164(void *arg0);
 void func_8FB031E0(void *arg0);
 void func_8FB033F0(s32 arg0, s32 arg1);
 s32 fragment9_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT9_H_

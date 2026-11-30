@@ -2,7 +2,6 @@
 #include "1CDC0.h"
 
 
-#ifdef VERSION_US
 extern u8 D_8011BE90[];
 extern void func_8001ED64();
 extern void AudioSequence_Update(u8 *);
@@ -505,13 +504,6 @@ void AudioLayer_PrepareNote(AudioLayerPreparePrefix *layer) {
 // Audio_UpdateSequencesAndNotes steps. Only the members that the script
 // interpreters below use are typed; pointers to notes, instruments and samples
 // are left as u8 *.
-
-
-
-
-
-
-
 
 
 extern void *AudioVoice_AcquireForRequest(u8 *request);
@@ -2243,4 +2235,3 @@ void func_8001FA80(void) {
 /* mkdraft:func_8001FA80 end */
 
 #pragma GLOBAL_ASM("hand_asm/1CDC0/func_8001FBE0.s")
-#endif

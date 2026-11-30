@@ -2,7 +2,6 @@
 #include "72720.h"
 
 
-#ifdef VERSION_US
 void *func_80004B4C(s32, s32);
 s32 func_80071B20(s32 arg0, s32 arg1) {
     if ((arg1 < 0) || (arg1 >= 5)) {
@@ -26,8 +25,6 @@ s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 
-
-
 void func_80071E48(void *, void *);
 void func_80071BB8(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
     s32 i;
@@ -42,4 +39,3 @@ void func_80071BB8(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
 }
 
 f32 func_80071CA0(f32 arg0, f32 *arg1) { s32 value = (s32)arg0; *arg1 = (f32)value; return arg0 - *arg1; }
-#endif

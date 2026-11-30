@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-#ifdef VERSION_US
 extern f32 __sinf(f32);
 void func_84169B80(void) {
     u8 *ptr = *(u8 **)&D_84187E40;
@@ -141,4 +140,3 @@ void func_8416A140(void) {}
 void func_8416A140_padding(void) {}
 
 void *func_8416A150(void *arg0) { return arg0; }
-#endif

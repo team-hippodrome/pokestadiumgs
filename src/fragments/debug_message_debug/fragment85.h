@@ -5,11 +5,8 @@
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8FD00020(f32 arg0);
-#endif
 void func_8FD0006C(void);
-#ifdef VERSION_US
 void func_8FD000E4(u8 *arg0, u8 arg1);
 void func_8FD000E4_padding(void);
 void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
@@ -26,6 +23,5 @@ void func_8FD01A38(void);
 void func_8FD01A78(void);
 void func_8FD01DA8(u8 *arg0);
 s32 fragment85_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT85_H_

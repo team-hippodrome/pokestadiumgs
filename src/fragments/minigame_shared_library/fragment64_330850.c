@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 void func_87F0DBE0(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x0) = 0;
     *(s32 *)(arg0 + 0x4) = arg1;
@@ -34,8 +33,6 @@ void func_87F0DC3C(u8 *arg0) { arg0[0x12] &= 0xFF7F; }
 
 /* mkdraft:func_87F0DC4C begin */
 extern f32 D_80088E50[];
-
-
 
 
 void func_87F0DC4C(State *state)
@@ -103,7 +100,6 @@ void func_87F0DC4C(State *state)
 extern Gfx *D_800D0510;
 
 
-
 void func_87F0DFB4(u8 *arg0) {
     s8 var_a1;
     u32 image;
@@ -150,4 +146,3 @@ void func_87F0DFB4(u8 *arg0) {
     }
 }
 /* mkdraft:func_87F0DFB4 end */
-#endif

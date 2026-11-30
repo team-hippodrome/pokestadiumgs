@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment47.h"
 
-#ifdef VERSION_US
 
 const s16 D_8600D990[4][2] = { {22, 19}, {270, 19}, {22, 202}, {270, 202} };
 const s16 D_8600D9A0[8] = {6, 7, 8, 9, 2, 3, 4, 5};
@@ -324,4 +323,3 @@ void func_8600B51C(s32 arg0, s32 arg1) {
         0, 0, 1.0f, 1.0f
     );
 }
-#endif

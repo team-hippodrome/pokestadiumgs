@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct F74PrefixBF0 { s32 context; s16 unk_04; s16 unk_06; } F74PrefixBF0;
 
@@ -24,11 +23,8 @@ typedef struct F74Archive {
     } entries[1];
 } F74Archive;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_8F60009C(s16 *arg0, s32 arg1, s32 arg2);
 void func_8F6000EC(s32 x, s32 y, u8* image);
 void func_8F6001FC(void);
@@ -39,6 +35,5 @@ s32 func_8F600610(void);
 s32 func_8F600948(s32 arg0);
 void func_8F6009F0(void);
 s32 fragment74_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT74_H_

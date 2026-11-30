@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern void func_87F02CE0(void *, u8 *, s32);
 extern u8 D_80126420;
 
@@ -197,7 +196,6 @@ void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6
 }
 
 
-
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
@@ -230,4 +228,3 @@ extern void func_87F02684();
 void func_87F034CC(void) {
     func_87F02684();
 }
-#endif

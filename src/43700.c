@@ -3,8 +3,6 @@
 #include "43700.h"
 
 
-#ifdef VERSION_US
-
 s32 func_80042B00(s32 arg0, s32 arg1) {
     if (!arg0) {
         D_80126F40 = arg1;
@@ -383,4 +381,3 @@ void func_800436CC(s32 value) { if (value >= 0 && value < 7) D_80094C60 = value;
 s32 func_800436E8(void) {
     return D_80094C60;
 }
-#endif

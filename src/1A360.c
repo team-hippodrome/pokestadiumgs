@@ -2,7 +2,6 @@
 #include "1A360.h"
 
 
-#ifdef VERSION_US
 extern void AudioNote_SetResamplingRate(u8 *, f32);
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
     typedef struct {
@@ -977,4 +976,3 @@ void AudioVoicePool_Init(void) {
         *(s32 *)(voice + 0x20) = func_800104A0(D_8011EBF0, 480);
     }
 }
-#endif

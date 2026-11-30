@@ -2,8 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
-
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 
@@ -40,7 +38,6 @@ void func_87F0C094(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5,
 
 
 extern void func_80035A10(Vec3f_87F0C0FC *arg0);
-
 
 
 void func_87F0C0FC(unk_87F0C0FC *arg0) {
@@ -84,7 +81,6 @@ void func_87F0C0FC(unk_87F0C0FC *arg0) {
     func_87F0C000(arg0);
 }
 /* mkdraft:func_87F0C0FC end */
-
 
 
 void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3,
@@ -161,4 +157,3 @@ void func_87F0C3EC(unk_func_87F0C358 *arg0) {
     }
 }
 /* mkdraft:func_87F0C3EC end */
-#endif

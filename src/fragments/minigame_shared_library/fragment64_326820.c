@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 MainPool_AllocAligned(void *, s32, s32);
@@ -120,7 +119,6 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 
-
 void func_87F04018(s32 arg0, s32 arg1) {
     // Declaration order fixes IDO's stack slots: scale spills to 0x18(sp) and state to 0x24(sp).
     void *context;
@@ -152,4 +150,3 @@ void func_87F04018(s32 arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_87F04018 end */
-#endif

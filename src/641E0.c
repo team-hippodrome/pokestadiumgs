@@ -2,7 +2,6 @@
 #include "641E0.h"
 
 
-#ifdef VERSION_US
 extern s32 func_8004C874(s32, s32);
 /* Original read-only fallback records, including their measured zero words. */
 const u32 D_800A5150[] = { 0 };
@@ -217,7 +216,6 @@ s32 func_80063F18(u8 arg0, u8 arg1) {
     u8 a = arg0;
     return Pokemon_CanLearnGen1Machine(a, func_80063044(arg1));
 }
-
 
 
 s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag) {
@@ -447,4 +445,3 @@ s32 func_800647C8(u8 arg0) {
 s32 func_80064800(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D280 + index * 12); return 0; }
 
 s32 func_8006483C(u8 *arg0) { s32 value; if (!(arg0[0x1E] & 1)) return 0; value = arg0[0x1C]; if (value < 6) return 1; if (value < 0xB) return 2; if (value < 0x29) return 3; return 4; }
-#endif

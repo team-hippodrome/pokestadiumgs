@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "36220.h"
 
-#ifdef VERSION_US
 
 s32 D_80124D00[19];
 
@@ -20,4 +19,3 @@ void func_80035620(void) {
 
 s32 func_800356CC(s32 arg0) { s32 result = 0; if (arg0 >= 0 && arg0 < 19) result = *((s32 *)((u8 *)D_80124D00 + arg0 * 4)); return result; }
 
-#endif

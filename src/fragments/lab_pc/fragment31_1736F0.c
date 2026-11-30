@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_88200470 begin */
 
 // Sets one bit of the eight-bit D_882345E0 mask. arg0 selects a bit pair:
@@ -10,7 +9,6 @@
 // of the pair and every other arg1 value sets the upper. Any other arg0 leaves
 // the mask unchanged. Each inner switch is written out because the compare
 // forms compile to a different branch sequence.
-
 
 
 void func_88200470(s32 arg0, u8 arg1) {
@@ -105,10 +103,6 @@ extern void _bzero(void *, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_8006229C(u8 *);
 extern void func_88200470(s32, u8);
-
-
-
-
 
 
 s32 func_882005F8(void) {
@@ -345,7 +339,6 @@ extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);
 extern void func_88200470(s32 arg0, u8 arg1);
 
 
-
 s32 func_88200BC4(void) {
     s32 result = 0;
     u8 **items;
@@ -376,7 +369,6 @@ s32 func_88200BC4(void) {
 }
 
 /* mkdraft:func_88200D04 begin */
-
 
 
 s32 func_88200D04(u8 arg0) {
@@ -582,4 +574,3 @@ s32 func_88201048(void) {
     return ret;
 }
 /* mkdraft:func_88201048 end */
-#endif

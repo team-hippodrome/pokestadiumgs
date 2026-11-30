@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     s16 count;
@@ -51,11 +50,8 @@ typedef struct ProfilerB0F0 {
     /* 0x25C */ s16 frameIdx2;
 } ProfilerB0F0;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void profiler_log_worker_time(s32 arg0);
 OSTime profiler_log_gfx_time(s32 arg0);
 void profiler_log_vblank_time(void);
@@ -69,6 +65,5 @@ void func_8000B0F0(void);
 void clear_profiler_data(void);
 void func_8000B28C(void);
 u32 func_8000B2A4(s32 arg0);
-#endif
 
 #endif // _AC80_H_

@@ -3,8 +3,6 @@
 #include "fragment30.h"
 
 
-#ifdef VERSION_US
-
 typedef struct unk_func_88103D30 unk_func_88103D30;
 
 typedef struct {
@@ -122,7 +120,6 @@ extern void func_80054A24(u8, s32);
 extern void func_80052ECC(s32);
 extern s32 func_80054E48(s32);
 extern void func_88A0057C(void);
-
 
 
 s32 func_88103A64(void) {
@@ -487,7 +484,6 @@ extern u8 D_88000E4C[];
 extern unk_D_8800ED50 D_8800ED50[];
 
 
-
 s32 func_88104730(u8 arg0) {
     u32 i;
     u32 j;
@@ -622,4 +618,3 @@ s32 func_88104730(u8 arg0) {
     *(s8 *)((u8 *)D_88104EA0 + 0x16F) = -1;
     return 1;
 }
-#endif

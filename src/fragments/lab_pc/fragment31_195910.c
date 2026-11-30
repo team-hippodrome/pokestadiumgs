@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 // The "9" digit string that func_88223120 measures with func_80049290. The function's
 // nonmatchings .s carried these bytes in its .rodata section; this definition now
 // supplies the object's whole 16-byte .rodata (the [0x1A7610, .rodata,
@@ -27,7 +26,6 @@ void func_882226B4(void) {
     D_880068B4 = 1;
     Util_Free(D_88234840);
 }
-
 
 
 extern void func_800226C0(s32);
@@ -187,7 +185,6 @@ extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
-
 void func_88222CBC(void) {
     s16 y;
     s16 x;
@@ -290,4 +287,3 @@ void func_88223120(void) {
     *(s16 *) (D_88234840 + 0x1C) = 0;
 }
 /* mkdraft:func_88223120 end */
-#endif

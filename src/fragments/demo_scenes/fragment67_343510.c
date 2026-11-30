@@ -2,7 +2,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
 void func_82906A10(f32 *arg0, f32 *arg1) { arg0[0] = arg1[0]; arg0[1] = arg1[1]; arg0[2] = arg1[2]; }
 
 void func_82906A2C(f32 *arg0, const f32 *arg1) {
@@ -238,4 +237,3 @@ void func_82907274(s16 arg0) {
     Font_DisableTwoCycleTexturing();
     func_800499EC();
 }
-#endif

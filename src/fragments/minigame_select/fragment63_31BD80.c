@@ -2,7 +2,6 @@
 #include "fragment63.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_87E18410 begin */
 extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
 extern s32 func_8004C990(s32, s32);
@@ -32,7 +31,6 @@ extern void func_87E13558(void *, f32, f32, f32, s32);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87F0B154(void *);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
-
 
 
 void func_87E18504(void) {
@@ -339,7 +337,6 @@ extern void func_800226C0(s32);
 extern void func_87F0277C(s32);
 
 
-
 s32 func_87E18F08(u8 *arg0) {
     s32 result;
     u16 buttons;
@@ -432,4 +429,3 @@ extern void func_87F0AF4C(s32);
 void func_87E1918C(s32 arg0) {
     func_87F0AF4C(arg0 + 12);
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_8AF29940[] = "MBLKID_ItemName cf = %d\n";
 const char D_8AF2995C[] = "MBLKID_ItemNameOld cf = %d\n";
@@ -273,7 +272,6 @@ extern s32 D_8AF34FDC;
 extern void func_8AF013D8(void);
 
 
-
 void func_8AF181F4(void) {
     s32 temp_v0_2;
     // FAKE: no instruction reads this local; the only C read is the copy-propagated
@@ -414,7 +412,6 @@ extern u8 *D_8AF263C0;
 extern u8 *D_8AF34F68, *D_8AF34F6C;
 
 extern s16 D_8AF34FF4, D_8AF34FF6, D_8AF34FF8, D_8AF34FFA;
-
 
 
 extern void func_8AF19E50(s16);
@@ -653,4 +650,3 @@ void func_8AF19850(void) {
     func_800498C4();
     func_800499EC();
 }
-#endif

@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "3EA20.h"
 
-#ifdef VERSION_US
 
 f32 ModelAnim_EvaluateTranslationChannel(S1_unk_D_800ABCC0* arg0, s32 arg1) {
     f32 ret;
@@ -411,4 +410,3 @@ s32 ModelAnim_IsEventTrackNearEnd(u8 *arg0) { return *(u16 *)(*(s32 *)(arg0 + 0x
 
 s32 ModelAnim_IsEventTrackDone(u8 *arg0) { return *(u16 *)(*(s32 *)(arg0 + 0x58) + 0xA) == *(s16 *)(arg0 + 0x5C) + 1; }
 
-#endif

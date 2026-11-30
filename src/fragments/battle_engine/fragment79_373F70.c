@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern void GeoNode_CreateModelPart(s32, u8 *, s32, u8 *, u8 *, u8 *);
 extern void func_80038F8C(u8 *, u8 *);
 extern u8 D_800948DC[];
@@ -112,7 +111,6 @@ extern s32 func_8411E1D4(s32 arg0);
 extern f32 func_8411EF90(u8 *arg0);
 extern s32 func_8411E1F8(u8 *arg0);
 extern u8 *D_84193DD0;
-
 
 
 void func_84104A00(u8 *arg0) {
@@ -310,4 +308,3 @@ u8 *func_84104F54(u8 *arg0) {
     }
     return value;
 }
-#endif

@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
     arg2 >>= 1;
     while (arg2--) {
@@ -747,4 +746,3 @@ void func_8411F1AC(u8 *arg0, f32 *arg1)
     }
 }
 /* mkdraft:func_8411F1AC end */
-#endif

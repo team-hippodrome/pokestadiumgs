@@ -1,16 +1,13 @@
 #include "global.h"
 #include "fragment47.h"
 
-#ifdef VERSION_US
 extern void *func_87C00160(void *, void *, void *);
 extern f64 func_87C00208(void *, void *);
 extern f64 func_87C00664(void *);
 extern f64 func_87C0068C(void *);
 extern void *func_87C00198(void *, void *, void *);
 extern void *func_87C002A8(void *, void *, f64);
-#endif
 
-#ifdef VERSION_US
 
 const Fragment47AnimRecord D_8600D540[] = {
     { -1, 0, 1, 1.0f }, { -1, 0, 1, 1.0f }, { -1, 0, 0, 1.0f }, { 0, 0, 1, 0.3f }, { 0, 0, 0, 0.2f },
@@ -24,10 +21,8 @@ const s16 D_8600D604[] = { 8, 3, -4, 0 };
 const s16 D_8600D60C[] = { 11, 12, 12, 12, 12, 12, -4, 0 };
 const s16 D_8600D61C[] = { 10, 2, 2, -4 };
 const char D_8600D624[] = "Illegal dynamic\n";
-#endif
 
 
-#ifdef VERSION_US
 void func_86000BB0(u8 *arg0) {
     s32 i;
 
@@ -41,9 +36,7 @@ void func_86000BB0(u8 *arg0) {
         *(s32 *)(arg0 + i * 0x18 + 0x0C) = -1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_86000C6C(u8* arg0, s32 arg1, unk_func_86000C6C* arg2, f32 arg3, f32 arg4) {
     u8* entry = arg0;
@@ -55,11 +48,6 @@ void func_86000C6C(u8* arg0, s32 arg1, unk_func_86000C6C* arg2, f32 arg3, f32 ar
     *(f32*)(entry + 20) = arg4;
     *(s32*)(arg0 + 240) = (*(s32*)(arg0 + 240) + 1) % 10;
 }
-#endif
-
-#ifdef VERSION_US
-
-
 
 
 extern Fragment47TrailColorTable D_8600D1A0;
@@ -132,9 +120,7 @@ void func_86000CCC(Fragment47TrailBuffer *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01CBC();
 void func_86001838(s32 arg0, u8 *arg1) {
     s32 pad;
@@ -145,9 +131,7 @@ void func_86001838(s32 arg0, u8 *arg1) {
     *(f32 *)(arg1 + 0x28) -= 26.0f;
     *(f32 *)(arg1 + 0x2C) = (f32)*(f64 *)(obj + 0x1A8);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86007AF8(void *, f64);
 extern void func_87F06430(f32 *, s32);
 void func_860018A8(void *arg0) {
@@ -165,9 +149,7 @@ void func_860018A8(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x38) = constant;
     *(f32 *)((u8 *)arg0 + 0x3C) = constant;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 *func_87C007B0(f32 *, void *);
 extern void func_87C03B60(u8 *, f32 *, s8 *);
 // Converts the f64 position at arg0 to f32, passes it through func_87C03B60
@@ -199,15 +181,11 @@ void func_86001924(void *arg0) {
         *(s8 *)((u8 *)arg0 + 0x1891) = vec[1];
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86001A58(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_87F15B70[];
 extern void func_8003F03C(void *, void *);
 extern void func_8003F1DC(void *);
@@ -225,16 +203,12 @@ void func_86001A60(u8 *arg0, s32 *arg1) {
     func_80037E3C(temp_s0, func_86001838, arg0);
     func_86001B1C(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01A90(s32);
 void func_86001AFC(s32 arg0) {
     func_87C01A90(arg0 + 364);
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 MathUtil_Random_ZeroOne(void);
 extern void func_87C01E30(void *, void *, s32);
 extern void func_87C01E98(void *, f32, f32);
@@ -247,14 +221,10 @@ void func_86001B1C(u8 *arg0) {
     func_87C01F6C(arg0 + 0x16C, MathUtil_Random_ZeroOne() * 0.02f + 0.99f);
     func_87C01E98(arg0 + 0x16C, MathUtil_Random_ZeroOne(), MathUtil_Random_ZeroOne());
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 MathUtil_Random_ZeroOne(void);
 extern void func_87C01E30(void *, void *, s32);
 extern void func_87C00120(void *, f64, f64, f64);
-
-
 
 
 void func_86001BFC(u8 *arg0) {
@@ -267,9 +237,7 @@ void func_86001BFC(u8 *arg0) {
         *(f64 *)(arg0 + 0x1A8) + MathUtil_Random_ZeroOne() * 10.0f - 5.0);
     *(s32 *)(arg0 + 0x2D0) = MathUtil_Random_ZeroOne() < 0.5f;
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_87C00718(void *, void *, f64);
 void func_86001CE8(u8 *arg0, f32 *arg1, f32 *arg2) {
     Fragment47CallbackVector normalized;
@@ -288,13 +256,9 @@ void func_86001CE8(u8 *arg0, f32 *arg1, f32 *arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86001DBC(u8 *arg0) { arg0[0x1639] &= 0xFFFE; }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8600472C(u8 *arg0);
 void func_86001DCC(u8 *arg0) {
     f32 factor;
@@ -340,9 +304,7 @@ void func_86001DCC(u8 *arg0) {
     *(f32 *)(arg0 + 0x1508) = scale;
     func_860041E8(arg0, arg0 + 0x1530, (f32)*(f64 *)(arg0 + 0xC8));
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern f64 D_8600DED8;
@@ -359,9 +321,7 @@ void func_86001F44(u8 *arg0) {
     *(f64 *)(arg0 + 0x10) = (f64)__cosf((f32)*(f64 *)(arg0 + 0x17D8)) *
         (temp->value + D_8600DED8);
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 func_86009C98(void *, f64, f64);
 extern f64 D_8600DEE0;
 extern f32 __cosf(f32);
@@ -375,9 +335,7 @@ void func_86001FCC(void *arg0) {
     *(f64 *)((u8 *)arg0 + 0x20) = *(f64 *)(D_8600DE30 + 0xB8);
     *(f64 *)((u8 *)arg0 + 0x28) = -D_8600DEE0 * (f64)__cosf((f32)*(f64 *)((u8 *)arg0 + 0x17D8));
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 D_8600DF00;
 extern void func_87C00908(void *, f64, f64, f64);
 extern void func_87C00120(void *, f64, f64, f64);
@@ -416,9 +374,7 @@ void func_86002070(void *arg0, s32 index, f32 radius, void *input_callback, void
         ((s8 *)object)[0x1990 + i] = -1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86002070(void *, s32, f32, void *, void *);
 extern void func_86003EFC(void *, s32);
 extern f32 MathUtil_Random_ZeroOne(void);
@@ -431,9 +387,7 @@ void func_860021C4(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
     random = MathUtil_Random_ZeroOne();
     func_87C01F6C(arg0 + 0x17A0, random * 0.02f + 0.99f);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86002070(void *, s32, f32, void *, void *);
 // Vector layouts used by GeoNode_CreateModelPart.
 //@src/229E0.c
@@ -454,9 +408,7 @@ void func_86002234(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
     func_80038894(NULL, arg0 + 0x120, -1, &position, &rotation, &scale);
     func_86002070(arg0, arg1, arg2, arg3, arg4);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8002781C(s32, u8, void *);
 extern void func_87C01DB8();
 extern void func_86003EFC(void *, s32);
@@ -476,9 +428,7 @@ s32 func_860022F8(u8 *arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_86007B4C(void *, f64);
 extern void *func_87C00308(void *, void *, void *, f64);
 extern void *func_87C00160(void *, void *, void *);
@@ -497,9 +447,7 @@ void func_860023CC(u8 *arg0, f64 arg1) {
     *(f32 *)(arg0 + 0x2BC) = scaled;
     *(f32 *)(arg0 + 0x2C0) = scaled;
 }
-#endif
 
-#ifdef VERSION_US
 void func_86002444(u8 *arg0, s32 arg1) {
     if (arg1) {
         arg0[0x121] |= 1;
@@ -507,9 +455,7 @@ void func_86002444(u8 *arg0, s32 arg1) {
         arg0[0x121] &= 0xFFFE;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F018(s32);
 extern s32 func_80071ADC(s32, s32);
 extern s32 func_86002780(s32, u8 *);
@@ -604,9 +550,7 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
 
     func_87C01888(object + 0x17A0, main_model, D_8600D540);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F00930(void);
 extern f64 func_87C00090(f64, f64, f64);
 s32 func_86002780(s32 event, u8 *node) {
@@ -657,9 +601,7 @@ s32 func_86002780(s32 event, u8 *node) {
     *(f32 *)(object + 0x154) = *(f32 *)(object + 0x1808) * base_scale;
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_860043B4();
 s32 func_8600297C(s32 arg0, u8 *arg1) {
     u8 *state = *(u8 **)(arg1 + 0x14);
@@ -669,9 +611,7 @@ s32 func_8600297C(s32 arg0, u8 *arg1) {
     return 1;
 }
 void func_8600297C_padding(void) {}
-#endif
 
-#ifdef VERSION_US
 extern void func_86003EFC(); extern f64 func_87C00090(f64,f64,f64); extern f64 MathUtil_Atan2d_fragment48(f64,f64); extern f64 D_8600E028;
 void func_860029D0(u8 *arg0) {
     u8 *obj = *(u8 **)(arg0 + 0x1870);
@@ -685,9 +625,7 @@ void func_860029D0(u8 *arg0) {
     *(f64 *)(arg0 + 0x1858) = MathUtil_Atan2d_fragment48(
         -*(f64 *)(arg0 + 0), -*(f64 *)(arg0 + 0x10));
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 fragment48_main(f64);
 extern s32 func_86004494(void *, f64);
 void func_86002A58(u8 *arg0) {
@@ -704,9 +642,7 @@ void func_86002A58(u8 *arg0) {
     *(f64 *)(arg0 + 0x1858) = fragment48_main(*(f64 *)(arg0 + 0x1860) + *(f64 *)(arg0 + 0x1858));
     func_860032DC(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 fragment48_main(f64);
 extern void func_86003EFC(void *, s32);
 extern f64 func_87C00090(f64,f64,f64);
@@ -735,9 +671,7 @@ void func_86002B20(u8 *arg0) {
     }
     func_860032DC(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 fragment48_main(f64);
 extern void func_86003EFC(void *, s32);
 extern f64 func_87C00090(f64,f64,f64);
@@ -786,9 +720,7 @@ void func_86002BF0(u8 *arg0) {
         func_86003EFC(arg0, 4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
 extern f64 func_86004EA8(void *, void *);
 extern f64 D_8600E028;
@@ -828,9 +760,7 @@ void func_86002DA8(u8 *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 func_87C00090(f64, f64, f64);
 extern f64 D_8600E028;
 void func_86002F5C(u8 *arg0) {
@@ -839,9 +769,7 @@ void func_86002F5C(u8 *arg0) {
         *(f64 *)(*(u8 **)(arg0 + 0x1870) + 0x6890) * D_8600E028);
     *(f64 *)(arg0 + 0x1858) = 0.0;
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 func_87C00090(f64, f64, f64);
 extern void *func_87C00160(void *, void *, void *);
 extern f64 func_87C0068C(void *);
@@ -862,9 +790,7 @@ void func_86002FB4(u8 *arg0) {
         *(f64 *)(arg0 + 0x1860) + *(f64 *)(arg0 + 0x1858));
     func_860032DC(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_87C002A8(void *, void *, f64);
 void func_86003080(u8 *arg0) {
     func_87C002A8(arg0 + 0x18, arg0 + 0x18, 0.4);
@@ -875,9 +801,7 @@ void func_86003080(u8 *arg0) {
     func_860032DC(arg0);
     func_87C01E30(arg0 + 0x17A0, D_8600D60C, 0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_86003124(u8 *arg0) {
     func_87C002A8(arg0 + 0x18, arg0 + 0x18, 0.4);
     *(f64 *)(arg0 + 0x1860) = func_87C00090(
@@ -887,9 +811,7 @@ void func_86003124(u8 *arg0) {
     func_860032DC(arg0);
     func_87C01E30(arg0 + 0x17A0, D_8600D60C, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 func_86004EA8(void *, void *);
 s32 func_860031C8(u8 *arg0) {
     s32 state;
@@ -916,9 +838,7 @@ s32 func_860031C8(u8 *arg0) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 D_8600DED0;
 extern s32 func_8600472C(u8 *);
 extern void func_800278C0(u16, u8, u8 *, f32);
@@ -939,9 +859,7 @@ void func_860032DC(u8 *arg0) {
         func_800278C0(mode, arg0[0x1813], arg0 + 0x1890, value);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C00908(void *, f64, f64, f64);
 extern void *func_87C00C80(void *, void *);
 extern void *func_87C00AE4(void *, void *);
@@ -1037,13 +955,9 @@ void func_860033E8(u8 *arg0) {
     }
     func_87C01A90((s32)(arg0 + 0x17A0));
 }
-#endif
 
-#ifdef VERSION_US
 void func_86003754(u8 *arg0) {}
-#endif
 
-#ifdef VERSION_US
 void func_8600375C(u8 *arg0, u8 *arg1, f64 arg2) {
     u8 sp38[0x18];
     u8 sp20[0x18];
@@ -1052,9 +966,7 @@ void func_8600375C(u8 *arg0, u8 *arg1, f64 arg2) {
     func_87C00718(sp38, sp38, arg2);
     func_86007E4C(arg1, (s32)sp20, (s32)sp38);
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 D_8600DF18;
 extern f64 D_8600DF20;
 extern s32 func_8600472C(u8 *);
@@ -1072,9 +984,7 @@ void func_860037D8(u8 *arg0, u8 *arg1, s32 *arg2, f64 *arg3) {
         (*(s32 *)((u8 *)(arg0) + (0x1898))) = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800277F0(u16, void *);
 
 void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
@@ -1117,9 +1027,7 @@ void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact) {
     *(f64 *)(first + 0x17F8) = *(f64 *)(D_8600DE30 + 0x200);
     *(f64 *)(second + 0x17F8) = *(f64 *)(D_8600DE30 + 0x200);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01E98(void *, f32, f32);
 extern void func_87C01E30(void *, void *, s32);
 void func_86003A0C(u8 *arg0) {
@@ -1128,9 +1036,7 @@ void func_86003A0C(u8 *arg0) {
     func_87C01E30((u8 *)arg0 + 0x17A0, (u8 *)D_8600D5DC + (MathUtil_Random_ZeroOne() > 0.5f) * 0xA, 0);
     func_87C01E98((u8 *)arg0 + 0x17A0, MathUtil_Random_ZeroOne(), MathUtil_Random_ZeroOne());
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8002781C(s32, u8, void *);
 extern void func_87C01E30(void *, void *, s32);
 extern f64 MathUtil_Atan2d_fragment48(f64, f64);
@@ -1144,9 +1050,7 @@ void func_86003A98(u8 *arg0) {
     *(f64 *)(arg0 + 0x17D8) = MathUtil_Atan2d_fragment48(*(f64 *)arg0, *(f64 *)(arg0 + 0x10));
     func_86001FCC(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80027A28(u16, u8);
 extern s32 D_8600E038;
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
@@ -1184,9 +1088,7 @@ void func_86003B10(u8 *arg0) {
         func_86003EFC(arg0, 8);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01DB8(); extern void func_87C00120(void *,f64,f64,f64); extern f64 MathUtil_Atan2d_fragment48(f64,f64); extern f64 D_8600DE68; extern f64 D_8600DE78;
 void func_86003C68(u8 *arg0) {
     *(s32 *)(arg0+0x1868)=1;
@@ -1197,9 +1099,7 @@ void func_86003C68(u8 *arg0) {
     *(f64 *)(arg0+0x17D0)=D_8600DE68;
     arg0[0x13D]=0x64;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01DB8();
 void func_86003CFC(u8 *arg0) {
     *(s32 *)(arg0 + 0x1868) = 1;
@@ -1209,9 +1109,7 @@ void func_86003CFC(u8 *arg0) {
     *(f64 *)(arg0 + 0x17D0) = 0.0;
     *(f64 *)(arg0 + 0x17E0) = 0.0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01E30(void *, void *, s32);
 void func_86003D54(u8 *arg0) {
     *(s32 *)(arg0 + 0x1868) = 0;
@@ -1220,18 +1118,14 @@ void func_86003D54(u8 *arg0) {
     arg0[0x13D] = 0xFF;
     *(f64 *)(arg0 + 0x1858) = 0.0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_86003DAC(u8 *arg0) {
     *(s32 *)(arg0 + 0x1868) = 1;
     *(s32 *)(arg0 + 0x186C) = 1;
     arg0[0x13D] = 0xFF;
     *(void (**)(void))(arg0 + 0x1824) = func_86000AE0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01E30(void *,void *,s32); extern void func_87C00120(void *,f64,f64,f64);
 void func_86003DD0(u8 *arg0) {
     *(s32 *)(arg0+0x1868)=0;
@@ -1241,9 +1135,7 @@ void func_86003DD0(u8 *arg0) {
     func_87C00120(arg0+0x30,0.0,0.0,0.0);
     arg0[0x13D]=0xFF;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_87C01E30(void *,void *,s32); extern void func_87C00120(void *,f64,f64,f64);
 void func_86003E5C(u8 *arg0) {
     *(s32 *)(arg0+0x1868)=1;
@@ -1254,9 +1146,7 @@ void func_86003E5C(u8 *arg0) {
     arg0[0x13D]=0xFF;
     *(f64 *)(arg0+0xC8) *= 3.0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_86003EFC(void *arg0, s32 arg1) {
     u8 *object = arg0;
 
@@ -1294,9 +1184,7 @@ void func_86003EFC(void *arg0, s32 arg1) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void *func_87C008B0(void *);
 extern void *func_87C00944(void *, void *, void *);
 extern void func_87C013CC(void *, void *);
@@ -1332,9 +1220,7 @@ void func_86003FDC(u8 *arg0, u8 *arg1, f32 arg2) {
     *(f32 *)(arg1 + 0x34) = (f32)((f64)arg2 * direction[1] + *(f64 *)(arg0 + 8));
     *(f32 *)(arg1 + 0x38) = (f32)((f64)arg2 * direction[2] + *(f64 *)(arg0 + 0x10));
 }
-#endif
 
-#ifdef VERSION_US
 void func_860041E8(u8 *arg0, u8 *arg1, f32 arg2) {
     f64 direction[3];
     f64 final_rotation[4];
@@ -1378,9 +1264,7 @@ void func_860041E8(u8 *arg0, u8 *arg1, f32 arg2) {
     out_z = (f32 *)(arg1 + 0x38);
     *out_z = (f32)((f64)arg2 * direction[2] + position[2]);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_86009F28(void *, void *, void *);
 extern void *func_87C008B0(void *);
 extern void func_87C00814(void *, void *, void *);
@@ -1401,9 +1285,7 @@ void func_860043B4(register u8 *arg0, void *arg1) {
     ((f32 *)((u8 *)arg1 + 0x30))[1]=(f32)sp40.y;
     ((f32 *)((u8 *)arg1 + 0x30))[2]=(f32)sp40.z;
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 func_87C006F0(void *, void *);
 s32 func_86004494(void *arg0, f64 arg1) {
     s32 var_s1;
@@ -1423,9 +1305,7 @@ s32 func_86004494(void *arg0, f64 arg1) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 D_8600DEF8;
 extern Gfx *D_800D0510;
 extern Gfx D_80094D90[];
@@ -1454,9 +1334,7 @@ void func_86004544(u8 *arg0) {
     index = *(s32 *)(arg0 + 0x1810) * 4;
     Gfx_FillRectRgb((s16)(*(s32 *)((u8 *)D_8600D208 + index) + 1), (s16)(*(s32 *)((u8 *)D_8600D218 + index) + 1), (s16)width, 8, 255, 255, blue);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8600472C(u8 *arg0) {
     s32 result = ((*(u32 *)(arg0 + 0x1828) ^ 3) < 1);
     if (result) {
@@ -1467,9 +1345,7 @@ s32 func_8600472C(u8 *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8600476C(u8 *arg0) {
     s32 result = ((*(u32 *)(arg0 + 0x1828) ^ 3) < 1);
     if (result) {
@@ -1480,9 +1356,7 @@ s32 func_8600476C(u8 *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8600472C(u8 *);
 s32 func_860047AC(u8 *arg0) {
     s32 result = func_8600472C(arg0) == 0;
@@ -1491,9 +1365,7 @@ s32 func_860047AC(u8 *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_860047E8(u8 *arg0) {
     s32 var_v1;
 
@@ -1506,4 +1378,3 @@ s32 func_860047E8(u8 *arg0) {
     }
     return var_v1;
 }
-#endif

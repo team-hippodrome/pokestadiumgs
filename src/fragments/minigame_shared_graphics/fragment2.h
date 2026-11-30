@@ -25,7 +25,6 @@ typedef struct Fragment2State {
     /* 0x020 */ Fragment2Model models[4];
 } Fragment2State;
 
-#ifdef VERSION_US
 
 typedef struct Fragment2SceneObject {
     /* 0x00 */ u8 unk_00[0x14];
@@ -42,17 +41,13 @@ typedef struct Fragment2Color {
     /* 0x18 */ s32 envBlue;
 } Fragment2Color;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_81900020(s32 arg0);
 void func_81900154(void);
 void func_81900164(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 void func_81900214(s32 arg0);
 void func_8190037C(s32 arg0);
 void func_81900500(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT2_H_

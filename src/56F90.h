@@ -5,7 +5,6 @@
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 GbPak_EnableRamAccess(u8 port);
 s32 GbPak_SelectRamBank(u8 port, u8 bank);
 s32 GbPak_ReadWriteRam(u8 port, u16 flags, s32 address, u8 *buffer, s32 size);
@@ -32,6 +31,5 @@ void GbPak_PollConnection(void);
 void func_80057908(u8 arg0);
 void func_80057944(u8 arg0);
 void func_80057970(u8 arg0);
-#endif
 
 #endif // _56F90_H_

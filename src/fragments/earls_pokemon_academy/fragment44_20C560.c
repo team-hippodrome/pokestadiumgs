@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 s32 func_8AF1E2F0(u8 arg0, u8 arg1) {
     s32 nibble = arg1 & 0xF;
     if ((nibble == (arg0 & 0xF)) || (nibble == ((arg0 & 0xF0) >> 4))) {
@@ -10,9 +9,7 @@ s32 func_8AF1E2F0(u8 arg0, u8 arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063804(u8);
 extern s32 func_80064474(u8, u16);
 extern u8 func_8AF01654(u8);
@@ -56,21 +53,17 @@ void func_8AF1E32C(s16 *arg0, u8 arg1) {
     }
     *arg0 = -1;
 }
-#endif
 
-#ifdef VERSION_US
 extern Snapshot_8AF1E45C D_8AF38208;
 extern Snapshot_8AF1E45C *D_8AF27940;
 void func_8AF1E45C(void) {
     *D_8AF27940 = D_8AF38208;
     D_8AF3779C = D_8AF38206;
 }
-#endif
 
 void func_8AF1E4B0(void) {
 }
 
-#ifdef VERSION_US
 void func_8AF1E4B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
                     s32 arg11, s32 arg12, const Payload_8AF1E4B8 *arg13) {
@@ -89,9 +82,7 @@ void func_8AF1E4B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)(arg0 + 0x1C) = arg12;
     *(Payload_8AF1E4B8 *)(arg0 + 0x28) = *arg13;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AF1E54C begin */
 extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
@@ -109,7 +100,6 @@ extern s32 func_8004C54C(s32, s32);
 // reload: declaring it void selects v0 instead of v1. //@{src/4CC20.c}
 extern s32 func_8004C594(s32, s32);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
-
 
 
 void func_8AF1E54C(void) {
@@ -181,9 +171,7 @@ void func_8AF1E54C(void) {
     *(u16 *)((u8 *)slif + 2) |= 2;
 }
 /* mkdraft:func_8AF1E54C end */
-#endif
 
-#ifdef VERSION_US
 extern void *D_8AF263C0;
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
@@ -206,9 +194,7 @@ s16 func_8AF1E840(void) {
     func_8AC06220(&D_8AF387B0, D_8AF2BDC6);
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AF1E8E4(void) {
     u8 *state;
     u8 *sprite;
@@ -229,4 +215,3 @@ void func_8AF1E8E4(void) {
         func_8AC05F00(&D_8AF387B0);
     }
 }
-#endif

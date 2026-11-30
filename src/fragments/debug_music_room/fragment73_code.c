@@ -2,7 +2,6 @@
 #include "fragment73.h"
 
 
-#ifdef VERSION_US
 extern s32 func_80041C98(s32);
 extern void func_80041E2C(void);
 extern void _bzero(void *, s32);
@@ -168,7 +167,6 @@ extern void func_80022644(s32);
 extern void func_800226C0(s32);
 
 
-
 s32 func_8F500544(void) {
     s16* sel = &D_8F5009A8;
     s32 result = 0;
@@ -321,4 +319,3 @@ s32 fragment73_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x42474D50);
     return 0;
 }
-#endif

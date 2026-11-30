@@ -2,7 +2,6 @@
 #include "fragment14.h"
 
 
-#ifdef VERSION_US
 /* Preserve the original named zero word in this file's readonly data. */
 const u32 D_813124D0[1] = {0};
 
@@ -127,7 +126,6 @@ void Fragment14_ComputeGridCursorPosition(u8 *arg0, s16 *arg1) {
 extern f32 func_80071CA0(f32 value, f32 *whole);
 
 
-
 void func_81305BA8(void *arg0, s32 *arg1, s32 *arg2) {
     s32 offset;
     f32 whole;
@@ -158,7 +156,6 @@ extern s32 func_81601980(s32 *, s32);
 extern s32 func_81601FA0(u8);
 extern u8 *func_81602108(u8);
 extern f32 func_8160762C(s32, s32, s32 *, s32 *);
-
 
 
 void func_81305C54(void *arg0, void *arg1, f32 arg2) {
@@ -614,7 +611,6 @@ extern s32 func_816021E8(u8 *, u8);
 extern f32 func_8160762C(s32, s32, s32 *, s32 *);
 
 
-
 void func_81306C18(u8 *arg0, s32 arg1, Fragment14GridEntrySet *arg2, s32 arg3) {
     s32 i;
     s32 value;
@@ -714,4 +710,3 @@ void Fragment14_BeginGridClose(u8 *arg0) {
     }
     *(s32 *)arg0 = 0;
 }
-#endif

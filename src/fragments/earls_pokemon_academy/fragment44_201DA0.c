@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_8AF13B30 begin */
 /* m2c field-access helper (see matching_notes/TECHNIQUES.md). */
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
@@ -12,8 +11,6 @@ extern s32 func_8004C594(s32 index,s32 value);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern int sprintf(char *, const char *, ...);
-
-
 
 
 void func_8AF13B30(void *arg0) {
@@ -372,8 +369,6 @@ extern void func_8AF02DA4(s32 arg0, s32 arg1);
 s32 func_8AF141E8(s16, s16);
 
 
-
-
 void func_8AF14648(void) {
     s32 pad[2]; // FAKE: unused stack padding; without it the frame is 0x580 instead of 0x588 (diff score 10).
     s16 *var_s2;
@@ -493,7 +488,6 @@ void func_8AF00130(s32);
 s32 func_8AF0326C(u8 *);
 
 
-
 s16 func_8AF14BE8(void)
 {
   s16 sp36;
@@ -556,4 +550,3 @@ void func_8AF14D3C(void) {
         func_8AC05F00(D_8AF336A0);
     }
 }
-#endif

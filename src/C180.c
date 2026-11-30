@@ -2,7 +2,6 @@
 #include "C180.h"
 
 
-#ifdef VERSION_US
 s8 *HAL_Strcpy(s8 *arg0, s8 *arg1) {
     s8 *var_v1;
     s8 temp_v0;
@@ -46,4 +45,3 @@ char *HAL_Memset(char *dest, s32 c, u32 nsize) {
     while (nsize-- > 0) *newDest++ = c;
     return dest;
 }
-#endif

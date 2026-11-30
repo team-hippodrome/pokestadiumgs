@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 void func_84124360(s32 *arg0, u8 arg1, u8 arg2) {
     u8 *entry = D_84185400;
     if (*arg0 == 0) return;
@@ -16,4 +15,3 @@ void func_84124360(s32 *arg0, u8 arg1, u8 arg2) {
         entry += 3;
     }
 }
-#endif

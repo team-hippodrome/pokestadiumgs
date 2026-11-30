@@ -5,8 +5,6 @@
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 void Game_State12_Nop(void);
-#endif
 
 #endif // _674C0_H_

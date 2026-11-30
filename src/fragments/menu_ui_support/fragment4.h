@@ -4,7 +4,6 @@
 #include "global.h"
 #include "controller.h"
 
-#ifdef VERSION_US
 
 typedef struct { s16 x; s16 y; s16 w; s16 h; } Rect818017A8;
 
@@ -120,11 +119,8 @@ typedef struct {
     void *content;
 } Fragment4DrawResourceView;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 f32 func_818006B4(void);
 void func_818006FC(s32 arg0, s32 arg1, s32 arg2, f32 alpha, s16 arg4, s16 arg5);
 s32 func_818008E4(s32 arg0);
@@ -132,9 +128,7 @@ void Gfx_SetupOrthoProjection(void);
 void func_81800C18(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_81800D70(s32 arg0, s32 arg1);
 s32 func_81800DE4(f32 arg0);
-#endif
 void func_81800E30(void);
-#ifdef VERSION_US
 void func_818011EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4);
 s32 func_8180128C(u8 *arg0);
 s32 func_8180132C(s32 arg0);
@@ -224,6 +218,5 @@ s32 func_81805594(u8 *arg0, u8 *arg1);
 s32 func_818055A4(void *arg0, u8 *arg1);
 f32 func_818055E0(void *arg0, u8 *arg1);
 void func_81805644(s32 arg0, s32 arg1, s32 arg2);
-#endif
 
 #endif // _FRAGMENT4_H_

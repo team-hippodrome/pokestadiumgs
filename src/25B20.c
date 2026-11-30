@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "25B20.h"
 
-#ifdef VERSION_US
 
 void func_80024F20(u32 arg0, s32 arg1, s32 arg2) {
     u8 *enabled = &D_80090A9C;
@@ -524,4 +523,3 @@ void Audio_SetPreset(s32 preset) {
     func_8001874C(0x06030000 | ((u8)bank << 8), (s8)sound);
 }
 
-#endif

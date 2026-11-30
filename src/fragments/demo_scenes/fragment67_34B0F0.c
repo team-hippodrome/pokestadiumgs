@@ -2,14 +2,12 @@
 #include "fragment67.h"
 
 
-
 extern unk_D_8291BC50 D_8291BC50;
 
 
 // File-scope bss, pinned at 0x8291BC68 by linker_scripts/us/datamig_bss.ld.
 static unk_D_8291BC68 D_8291BC68;
 
-#ifdef VERSION_US
 extern void *func_8004C874(s32, s32);
 void func_8290E5F0(void) {
     s32 i;
@@ -32,9 +30,7 @@ void func_8290E5F0(void) {
     for (i = 0; i < 255; i++) D_8291BC68.revealed[i] = 0;
     sprintf(D_8291BC68.text, func_8004C874(0x30, 0));
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8290E6D4(void) {
     D_8291BC50.unk_0E++;
@@ -65,9 +61,7 @@ void func_8290E6D4(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290E76C(void) {
     D_8291BC50.unk_0C++;
     switch (D_8291BC50.unk_10) {
@@ -99,9 +93,7 @@ void func_8290E76C(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 extern unk_D_8291BC68 D_8291BC68;
 extern void func_800226C0(s32);
@@ -124,9 +116,7 @@ s32 func_8290E81C(void) {
     D_8291BC68.index++;
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_80087200;
 extern s32 Math_StepToS32(s32, s32, s32, s32);
 
@@ -180,9 +170,7 @@ void func_8290E8D8(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 right;
@@ -255,9 +243,7 @@ void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, 0, 0, 640, 480);
 }
-#endif
 
-#ifdef VERSION_US
 // Close to Pokemon Stadium's BattleHud_DrawGradientRect; GS takes the vertex alpha as arg6
 // instead of 0xFF, sets G_SHADE | G_SHADING_SMOOTH, and draws with G_RM_XLU_SURF instead
 // of G_RM_OPA_SURF.
@@ -299,12 +285,10 @@ void func_8290EFA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5, u
     gSPVertex(D_800D0510++, (u32)temp_s2 & 0x1FFFFFFF, 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
-#endif
 
 void func_8290F36C(void) {
 }
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -337,9 +321,7 @@ void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     }
     GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, 0x400, 0x400, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx D_80094E38[];
 extern void func_800468A0(s32);
 extern void *func_8004C990(s32, s32);
@@ -437,9 +419,7 @@ void func_8290F42C(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
 extern void func_80008648(void);
 void func_8290FA00(void) {
@@ -447,9 +427,7 @@ void func_8290FA00(void) {
     func_8290F42C();
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80021ED8(s32);
 void func_8290FA30(void) {
@@ -466,18 +444,14 @@ void func_8290FA30(void) {
     func_80021ED8(0x3F);
     D_8291BC44 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80064D28(void);
 void func_8290FA9C(void) {
     func_80064D28();
     func_8290E8D8();
     func_8290FA00();
 }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 void func_8290FACC(void) {
@@ -491,15 +465,11 @@ void func_8290FACC(void) {
         var_s0 += 1;
     } while (var_s0 != 0x10);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8290FB1C(void) {
     func_8290E5F0();
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8290FB3C begin */
 extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
@@ -525,7 +495,6 @@ extern s32 D_82C00000;
 extern s32 fragment83_ROM_START;
 extern s32 fragment84_ROM_START;
 extern u8 *D_80087200;
-
 
 
 s32 func_8290FB3C(s32 arg0, s32 arg1) {
@@ -589,4 +558,3 @@ s32 func_8290FB3C(s32 arg0, s32 arg1) {
     return 0;
 }
 /* mkdraft:func_8290FB3C end */
-#endif

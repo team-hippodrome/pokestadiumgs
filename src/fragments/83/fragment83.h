@@ -16,7 +16,6 @@ typedef struct Fragment83OrderState {
     /* 0x148 */ u8 unk_148[4];
 } Fragment83OrderState; // size = 0x14C
 
-#ifdef VERSION_US
 
 typedef struct unk_D_82C04C38_rect {
     /* 0x0 */ s16 x;
@@ -55,19 +54,14 @@ typedef struct { s32 a; s32 b; } Blob8;
 
 typedef struct { u8 pad[0x40]; s32 unk40; } Unk82C03F40;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void ParticleGfx_SetPrimColor_fragment83(u8 r, u8 g, u8 b, u8 a);
 void func_82C00078(u8 *arg0, u8 arg1);
 void func_82C0012C(s32 arg0);
 void func_82C002B8(u8 *arg0);
 void func_82C002EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
-#endif
 void func_82C003B4(void);
-#ifdef VERSION_US
 void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void func_82C00444(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
@@ -90,6 +84,5 @@ void func_82C04350(void);
 void func_82C0458C(void);
 void func_82C04778(void);
 s32 fragment83_main(void *arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT83_H_

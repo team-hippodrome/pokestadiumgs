@@ -2,17 +2,14 @@
 #include "fragment34.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_88500020 begin */
 extern u8 *func_88500CF0(u8);
 extern s8 D_8850D6D8[];
 extern u8 D_8850D678[];
 
 
-
 extern CopyRecord88500020 D_8850D6E0;
 extern CopyRecord88500020 D_88518040;
-
 
 
 void func_88500020(void) {
@@ -430,4 +427,3 @@ s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
     main_pool_pop_state(0x504D4558);
     return 7;
 }
-#endif

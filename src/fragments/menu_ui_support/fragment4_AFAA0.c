@@ -2,7 +2,6 @@
 #include "fragment4.h"
 
 
-#ifdef VERSION_US
 f64 func_818014C0(f64 arg0, f64 arg1) {
     extern f64 D_81805D08, D_81805D10, D_81805D18, D_81805D20, D_81805D28, D_81805D30;
     f64 ratio;
@@ -752,9 +751,6 @@ f32 WidgetSelection_AngleDifference(f32 from, f32 to) {
 extern WidgetSelection_DirectionAngles D_81805D48;
 
 
-
-
-
 s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 wrap;
     s32 mask;
@@ -858,7 +854,6 @@ extern s32 func_81803D80(void *, s32, s32, s32);
 extern void func_800226C0(s32);
 
 
-
 s32 func_81804088(void *arg0, u8 *arg1) {
     s32 current_value;
     u16 buttons;
@@ -936,7 +931,6 @@ s32 func_81804088(void *arg0, u8 *arg1) {
 /* mkdraft:func_818042E4 begin */
 extern s32 func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
-
 
 
 void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4) {
@@ -1058,4 +1052,3 @@ void WidgetSelection_DrawMarker(u8 *script, void *origin, s32 selected, f32 weig
         }
     }
 }
-#endif

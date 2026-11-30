@@ -2,7 +2,6 @@
 #include "fragment20.h"
 
 
-#ifdef VERSION_US
 extern Func826002BCState *D_82615324;
 extern s32 func_800356CC(s32 arg0);
 extern s32 BinArchive_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -10,7 +9,6 @@ extern void _bzero(void *arg0, s32 arg1);
 extern void *func_80004B4C(s32 arg0, s32 arg1);
 extern s32 func_8006AFB4(s32 arg0);
 extern void func_80054CC4(u8 *arg0, s32 arg1);
-
 
 
 void func_82600020(u8 *arg0) {
@@ -211,4 +209,3 @@ s32 func_826003BC(s32 arg0, void *arg1) {
     return *(s32 *)(D_82615A80 + 0x9C);
 }
 /* mkdraft:func_826003BC end */
-#endif

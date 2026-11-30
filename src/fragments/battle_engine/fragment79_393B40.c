@@ -2,22 +2,15 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 void func_841242B0(u8 *arg0, s32 arg1, s32 arg2) {}
-#endif
 
 void func_841242C0(void) {
 }
 
-#ifdef VERSION_US
 void func_841242C8(u8 *arg0) {}
-#endif
 
-#ifdef VERSION_US
 void func_841242D0(u8 *arg0) {}
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84191208;
 extern u8 *D_8419120C;
 void func_841242D8(void) {
@@ -38,4 +31,3 @@ call_c8:
 finish:
     ;
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u32 flags;
@@ -56,11 +55,8 @@ typedef struct {
     GbSaveBoxName nicknames[6];
 } GbSaveGen1PartyView;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 u16 func_800579D0(const u8* arg0);
 void func_800579FC(void);
 void func_800579FC_padding(void);
@@ -110,9 +106,7 @@ s32 func_8005A134(s32 arg0);
 s32 GbTower_PollPortState(s32 arg0);
 s32 GbTower_ValidatePortCartridge(s32 port);
 void func_8005A468_padding(void);
-#endif
 void func_8005A8E4(void);
-#ifdef VERSION_US
 u8 func_8005A8EC(u8 arg0, u8 *arg1);
 void GbSave_ReadAuxiliaryStatus(u8 port);
 void func_8005AD58(s32 arg0);
@@ -218,6 +212,5 @@ s32 func_800606E8(s32 arg0);
 u8 func_800606F4(s32 arg0);
 s32 GbSave_RepairCrystalEggTrainerNames(s32 port);
 s32 GbSave_GetGen2HeaderFlag80(s32 index);
-#endif
 
 #endif // _585D0_H_

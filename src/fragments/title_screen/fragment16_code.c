@@ -3,7 +3,6 @@
 #include "fragment16.h"
 
 
-#ifdef VERSION_US
 // The initializer clears this 0x144-byte state: a 22-byte header,
 // a 15-by-20 signed-byte grid, and natural trailing alignment.
 //@src/2CA0.c
@@ -24,9 +23,7 @@ void Fragment16_InitGridState(void) {
     state->resources[1] = func_8004D690(1);
     state->resources[2] = func_8004D690(28);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 s32 func_82000098(void) {
     s32 ret = 0;
@@ -40,9 +37,7 @@ s32 func_82000098(void) {
     }
     return ret;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:Fragment16_UpdateGridFill begin */
 // Legacy view of controls[2], retaining its existing object symbol.
 extern void func_800548C4(Quad800548C4 *);
@@ -96,14 +91,11 @@ void Fragment16_UpdateGridFill(void) {
     }
 }
 /* mkdraft:Fragment16_UpdateGridFill end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_820001F0 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern void func_8004657C(void);
-
 
 
 void func_820001F0(s16 *arg0) {
@@ -153,9 +145,7 @@ void func_820001F0(s16 *arg0) {
     }
 }
 /* mkdraft:func_820001F0 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_800468A0(s32);
 void func_820006B8(void) {
     s16 *base = &D_82001D58;
@@ -165,9 +155,7 @@ void func_820006B8(void) {
         func_820001F0(base);
     }
 }
-#endif
 
-#ifdef VERSION_US
 static Fragment16FadeState sFadeState;
 extern s32 func_800061EC(void);
 
@@ -189,9 +177,7 @@ s32 func_8200070C(void) {
         fade->flags |= 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 
 // Steps the overlay fade: mode 1 waits, then covers the screen and starts the
@@ -273,9 +259,7 @@ void func_82000794(void) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Fragment16Fade D_82001EA4;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
@@ -290,9 +274,7 @@ void Fragment16_DrawFadingOverlay(void) {
         func_8004D19C(D_82001EA8, D_82001EAA, texture, 1, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // func_82000794 dispatches on the fade mode and steps counter each frame;
 // Fragment16_DrawFadingOverlay draws the overlay quad with alpha as the env-color
 // alpha. func_8200070C clears the state during fragment setup.
@@ -307,9 +289,7 @@ void func_82000CB0(void) {
         fade->alpha = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 // Requires the Fragment16FadeState typedef and sFadeState declaration above.
 
 // Starts fade sequence mode 3: the overlay alpha pulses, and once it reaches 255 after
@@ -322,18 +302,14 @@ void func_82000CE0(void) {
         fade->alpha = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82000D10(s32 arg0, u8 *arg1) {
     if (arg0 == 0) {
         arg1[0x28] = 0x21;
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_82000D24(s32 arg0, void *arg1) {
     if (arg0 == 0) {
@@ -344,9 +320,7 @@ s32 func_82000D24(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_82000D64(s32 arg0, void *arg1) {
     if (arg0 == 0) {
@@ -354,9 +328,7 @@ s32 func_82000D64(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_82000D80(s32 arg0, void *arg1) {
     switch (arg0) {                                 /* irregular */
     case 1:
@@ -371,4 +343,3 @@ s32 func_82000D80(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif

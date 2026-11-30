@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B8;
 
@@ -142,7 +141,6 @@ extern F31TextMask D_88006020;
 extern u8 D_8800ED50[];
 
 
-
 void func_882215A8(volatile u8 arg0, s16 arg1) {
     s32 a3;
     u8 col;
@@ -221,4 +219,3 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
     D_880068B4 = 0;
 }
 /* mkdraft:func_882215A8 end */
-#endif

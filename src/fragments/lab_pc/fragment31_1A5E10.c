@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
 
-#ifdef VERSION_US
 
 // func_882009D4 uses these count/capacity/data/changed fields at a 12-byte stride.
 //@src/fragments/31/fragment31_1736F0.c
@@ -77,4 +76,3 @@ extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 void func_88232E30(s32 arg0) {
     func_88005B60(arg0, LabPC_DrawRecordTransferHighlights, LabPC_DrawRecordTransferEntries, func_88213E9C);
 }
-#endif

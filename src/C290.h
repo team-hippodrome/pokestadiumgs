@@ -5,8 +5,6 @@
 
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8000B690(void);
-#endif
 
 #endif // _C290_H_

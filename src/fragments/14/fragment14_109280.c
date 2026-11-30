@@ -2,7 +2,6 @@
 #include "fragment14.h"
 
 
-#ifdef VERSION_US
 extern void *func_8004C874(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8004C594(s32, s32);
@@ -88,7 +87,6 @@ s32 func_813110F0(Frag14State *arg0, Frag14Record *arg1, s32 arg2) {
 extern f32 (*D_8160BD18)(f32, u8 *);
 extern f32 (*D_8160BD1C)(f32);
 extern void func_816072FC(void *arg0);
-
 
 
 f32 func_81311368(u8 *arg0, s16 *arg1) {
@@ -268,7 +266,6 @@ extern void func_800226C0(s32);
 extern u8 D_800CE060[];
 
 
-
 void func_81311894(u8 *arg0) {
     s16 count;
     s32 spare; // FAKE: unused word at 0x20(sp); keeps the frame at 0x28
@@ -445,4 +442,3 @@ void func_81311CFC(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (4))) = 0.0f;
     (*(f32 *)((u8 *)(arg0) + (8))) = 0.0f;
 }
-#endif

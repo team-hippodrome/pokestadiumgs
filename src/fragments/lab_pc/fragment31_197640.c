@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(void *);
 extern void *D_80087200;
 extern s32 D_880068B8;
@@ -142,7 +141,6 @@ extern void func_8821C0B0(void);
 extern void func_882244F8(s32);
 extern void *D_80087200;
 extern u8 D_88234758[];
-
 
 
 void func_882246FC(void) {
@@ -453,7 +451,6 @@ extern s32 func_8800005C(void);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 extern void func_88001C6C(void *arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s32 arg10);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
-
 
 
 void func_882254B8(void)
@@ -848,7 +845,6 @@ extern void func_80044424(s16, s16, s16, s16, s16, s16, s32, s32, s32, s32);
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
 
-
 void func_882261CC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u8 arg4, s8 arg5) {
     f32 ratio_x;
     f32 ratio_y;
@@ -1206,8 +1202,6 @@ extern void main_pool_push_state(s32);
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
 
 
-
-
 void func_88227224(void) {
     s32 var_v0;
     s32 var_s0;
@@ -1359,8 +1353,6 @@ extern s32 D_882345F4;
 extern u8 *D_88A01C30;
 extern u8 *D_88A01C34;
 extern u8 D_889041B8;
-
-
 
 
 void func_88227A60(void) {
@@ -1673,4 +1665,3 @@ void func_88228390(void) {
     }
 }
 
-#endif

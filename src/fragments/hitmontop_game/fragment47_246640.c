@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment47.h"
 
-#ifdef VERSION_US
 extern void *func_87C00160(void *, void *, void *);
 extern f64 func_87C00208(void *, void *);
 extern f64 func_87C00664(void *);
@@ -43,9 +42,7 @@ f64 func_86000020(u8 *arg0, u8 *arg1, f64 horizon) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86000170(u8 *object, s32 flag_a, s32 flag_b, f64 horizon) {
     static f64 radius_margin = 3.0;
     s32 offset;
@@ -83,18 +80,15 @@ next_object:
 }
 
 
-
 Fragment47SteeringVector D_8600D158 = {0.0, 0.0, 0.0};
 Fragment47SteeringVector D_8600D170 = {0.0, 0.0, 0.0};
 Fragment47SteeringConfig D_8600D188 = {0.65f, 0.00605f, 28.0f, 0xF3C00000};
 f64 D_8600D198 = 250.0;
 
-#endif
 
 void func_860002A0(void) {
 }
 
-#ifdef VERSION_US
 
 u8 *func_860002A8(u8 *arg0, s32 flag_a, s32 flag_b, f64 horizon) {
     f64 best_distance;
@@ -137,9 +131,7 @@ next_object:
     } while (offset != 0x6660);
     return closest;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_860003DC(u8 *arg0, s32 flag_a, s32 flag_b) {
     u8 *closest;
     s32 best_score;
@@ -172,9 +164,7 @@ next_object:
     } while (i != 4);
     return closest;
 }
-#endif
 
-#ifdef VERSION_US
 extern void * func_87C00160(void *, void *, void *);
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
 f32 func_860004C8(void *arg0, void *arg1) {
@@ -184,11 +174,8 @@ f32 func_860004C8(void *arg0, void *arg1) {
 }
 void func_860004C8_padding(void) {}
 void func_860004C8_padding2(void) {}
-#endif
 
-#ifdef VERSION_US
 extern void *func_87C00718(void *, void *, f64);
-
 
 
 void func_8600050C(u8 *arg0, void *arg1, void *arg2, f64 arg3, f32 arg4, f32 *arg5, f32 *arg6) {
@@ -212,16 +199,13 @@ void func_8600050C(u8 *arg0, void *arg1, void *arg2, f64 arg3, f32 arg4, f32 *ar
     *arg5 = direction.x;
     *arg6 = -direction.z;
 }
-#endif
 
-#ifdef VERSION_US
 extern f64 MathUtil_Atan2d_fragment48(f64, f64);
 extern f64 fragment48_main(f64);
 extern f32 MathUtil_Random_ZeroOne(void);
 extern void *func_87C00718(void *, void *, f64);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-
 
 
 s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
@@ -314,9 +298,7 @@ s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
                   config->speed, arg1, arg2);
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 const Fragment47SteeringVector D_8600D4D0 = { 0.0, 0.0, 0.0 };
 s32 func_86000AE0(u8 *arg0, f32 *arg1, f32 *arg2) {
     Fragment47SteeringVector vec1;
@@ -330,10 +312,7 @@ s32 func_86000AE0(u8 *arg0, f32 *arg1, f32 *arg2) {
                   D_8600D198, arg1, arg2);
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_86000B9C(u8 *arg0, s32 arg1, s32 arg2) {
     return 0;
 }
-#endif

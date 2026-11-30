@@ -9,7 +9,6 @@ static Fragment2State D_81900820;
 static u8 sFragment2StatePad[0x1C];
 
 
-#ifdef VERSION_US
 extern s32 D_81900DE0;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80040E80(void *, void *);
@@ -154,7 +153,6 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 
-
 void func_81900500(s32 arg0, s32 arg1) {
     s32 pad; // FAKE: unused stack slot the retail frame reserves (score 16 without it)
     Fragment2SceneObject *sceneObject;
@@ -200,4 +198,3 @@ void func_819006A0(void *arg0)
     while (var_s0 != ((u8 *) &D_81900DE0));
     D_81900834 = 0;
 }
-#endif

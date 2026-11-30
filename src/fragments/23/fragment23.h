@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     /* 0x00 */ s16 angle;
@@ -34,11 +33,8 @@ typedef struct Unk82A01990 {
     /* 0x30 */ u8 *sceneC;
 } Unk82A01990; // size = 0x34
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_82A00178(s32 arg0, u8 *arg1);
 s32 func_82A005D8(s32 arg0, u8 *arg1);
 s32 func_82A00784(s32 arg0, u8 *arg1);
@@ -50,6 +46,5 @@ s32 func_82A00ABC(s32 arg0, u8 *arg1);
 void func_82A01098(void);
 void func_82A016C4(void);
 s32 fragment23_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT23_H_

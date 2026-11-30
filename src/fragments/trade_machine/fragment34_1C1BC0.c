@@ -2,7 +2,6 @@
 #include "fragment34.h"
 
 
-#ifdef VERSION_US
 extern void func_8003CD84(void);
 struct TextureRenderHeader;
 extern struct TextureRenderHeader *func_8004C990(s32, s32);
@@ -684,7 +683,6 @@ extern s32 func_8004C874(s32, s32);
 extern void func_88505038(void*, s32);
 
 
-
 void func_88505B58(void)
 {
   s32 index; // FAKE: never read; the declaration shifts temp numbering, diff score 20 when dropped.
@@ -836,7 +834,6 @@ extern void func_88505038(void *arg0, s32 arg1);
 extern void func_88505B58(void);
 
 /* mkdraft:func_88505EDC begin */
-
 
 
 void func_88505EDC(void)
@@ -1031,4 +1028,3 @@ void func_88506618(void) {
     D_880068B4 = 0;
     *(s32 *)((u8 *)D_885229A0 + 0x1C) = 1;
 }
-#endif

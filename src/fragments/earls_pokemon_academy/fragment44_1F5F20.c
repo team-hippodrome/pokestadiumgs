@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 void func_8AF07CB0(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x28) = arg1;
     *(s32 *)(arg0 + 0x2C) = arg2;
@@ -88,7 +87,6 @@ s32 func_8004E308(s32 arg0, s32 *arg1, s32 arg2);
 s32 func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8AC05E40(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
-
 
 
 void func_8AF08000(void) {
@@ -354,7 +352,6 @@ s16 func_8AF08758(s16 arg0)
 void func_8AC007FC(void);
 
 
-
 s16 func_8AF087D4(void) {
     s16 ret;
     s16 d1; // FAKE: d1..d5 are unused pads that walk the frame to 0x28 and put ret at 0x26(sp), state at 0x1a(sp); diff score 62 without them.
@@ -406,4 +403,3 @@ void func_8AF0894C(void) {
     func_800498C4();
     func_800499EC();
 }
-#endif

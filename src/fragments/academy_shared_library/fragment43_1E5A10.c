@@ -4,14 +4,12 @@ extern Gfx D_80094E38[], D_80094F50[];
 extern u32 Gfx_AllocDisplayList(s32);
 
 
-
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 
 
 void fragment43_main(void) {
 }
 
-#ifdef VERSION_US
 // Debug format strings of this file's late-rodata pool. They are not
 // referenced by any code (only their block heads D_8AC07E50,
 // D_8AC07F28 and D_8AC07FBC are, as sprintf/strcmp arguments); the
@@ -60,9 +58,7 @@ void Fragment43_CopyMenuColors(void) {
     u32 i;
     for (i = 0; i < 18; i++) { dst[i] = src[i]; }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8AC081B0[];
 // Writes D_8AC081B0 = D_8AC07BA0 + bias for 18 four-byte entries, adding bias[0..3]
 // to bytes 0..3 of each entry and saturating each sum at 0xFF.
@@ -102,9 +98,7 @@ void func_8AC0011C(u8 *bias) {
         dst += 4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8005053C(void *, void *);
 extern void func_80050578(void *, s32);
 s32 func_8AC00270(s32 arg0, u8 *arg1)
@@ -125,9 +119,7 @@ s32 func_8AC00270(s32 arg0, u8 *arg1)
   D_8AC07C08 += new_var2;
   return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_800542B0(s32);
 void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2)
 {
@@ -140,15 +132,11 @@ void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2)
     func_800542E4(arg1, (temp_v1 | temp_a2) & 0xFF, temp_a2);
   }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC00334(s16 arg0, s16 arg1) {
     return (func_800542B0((s32) arg1) >> arg0) & 1 & 0xFF;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_8005453C(s32);
 extern s32 func_800545B4(s32, u8);
 extern void func_80051D64(s32, s32);
@@ -189,9 +177,7 @@ s32 Fragment43_TryGrantCompletionReward(s16 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_8005453C(s32);
 s32 func_8AC004E0(s16 arg0) {
     s32 result = 0;
@@ -214,18 +200,14 @@ s32 func_8AC004E0(s16 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s16 D_8AC08514;
 extern s16 D_8AC08516;
 extern s16 D_8AC08518;
 extern s16 D_8AC0851A;
 void func_8AC005D8(void) { gDPPipeSync(D_800D0510++); gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, D_8AC08514, D_8AC08516, D_8AC08518, D_8AC0851A); }
-#endif
 
-#ifdef VERSION_US
 extern s16 D_8AC08514;
 extern s16 D_8AC08516;
 extern s16 D_8AC08518;
@@ -238,9 +220,7 @@ void func_8AC006B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8AC0851A = (s16) arg3;
     func_8AC005D8();
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC006F4(void) {
     D_8AC08514 = 0;
     D_8AC08516 = 0;
@@ -248,9 +228,7 @@ void func_8AC006F4(void) {
     D_8AC0851A = 0x1E0;
     func_8AC005D8();
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC00738(void) {
     D_8AC08514 = 0;
     D_8AC08516 = 0;
@@ -258,9 +236,7 @@ void func_8AC00738(void) {
     D_8AC0851A = 0x1E0;
     func_8AC005D8();
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 D_8AC08514;
 extern s16 D_8AC08516;
 extern s16 D_8AC08518;
@@ -269,40 +245,28 @@ extern void func_8AC005D8();
 void func_8AC0077C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8AC08514 = (s16) arg0; D_8AC08516 = (s16) arg1; D_8AC08518 = (s16) arg2; D_8AC0851A = (s16) arg3; func_8AC005D8();
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 D_8AC08514; extern s16 D_8AC08516; extern s16 D_8AC08518; extern s16 D_8AC0851A; extern void func_8AC005D8();
 void func_8AC007B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
  D_8AC08514 = (s16) arg0; D_8AC08516 = (s16) arg1; D_8AC08518 = (s16) (arg0 + arg2); D_8AC0851A = (s16) (arg1 + arg3); func_8AC005D8();
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC007FC(void) {
     D_8AC0851E = 1;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC0080C(s16 arg0) {
     D_8AC08522 = arg0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC00824(void) {
     D_8AC0851E = 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC00830(void) {
     D_8AC0851C = 2;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC00840(void) {
     D_8AC08520 = 0;
     if (D_8AC0851E == 1) {
@@ -323,9 +287,7 @@ s32 func_8AC00840(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 
 s32 func_8AC008E4(void) {
     if (D_8AC08520 == 0) {
@@ -333,9 +295,7 @@ s32 func_8AC008E4(void) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC00908(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     s32 right;
     s32 bottom;
@@ -407,15 +367,11 @@ void func_8AC00908(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     }
     gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, 0, 0, 640, 480);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC00DE8(void) {
     D_8AC08524 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8005049C(s32, s32);
 
 // Looks up the nodes tagged "WP00" to "WP99" under arg0 (D_8AC07E50 is the format "%02d"),
@@ -446,9 +402,7 @@ void func_8AC00DF4(s32 arg0) {
         } while (i != 100);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8AC00908(s32, s16, s16, s16, s16);
 void func_8AC00F04(s32 arg0) {
     s32 var_s0;
@@ -471,9 +425,7 @@ void func_8AC00F04(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80063B7C(u8);
 s32 func_8AC00FAC(u8 arg0) {
     s32 var_s0;
@@ -487,15 +439,11 @@ loop_1:
     }
     return var_s0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC00FEC(void) {
     D_8AC086B8 = 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 main_pool_push_state(s32);
 
 // Main-pool marks: the push mark (tag word, active byte) followed by the two
@@ -525,9 +473,7 @@ void func_8AC00FFC(s32 arg0) {
     D_8AC086C0[D_8AC086B8] = result;
     D_8AC086B8++;
 }
-#endif
 
-#ifdef VERSION_US
 
 extern void StageLoader_WaitForRetrace(void);
 
@@ -547,9 +493,7 @@ void func_8AC01064(s32 arg0) {
     for (i = 0; i < D_8AC086B8; i++) {} // karodo: empty delay loop in retail.
     if (result) {}
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2) {
@@ -559,9 +503,7 @@ s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2) {
     func_800459AC(func_8004CA60(arg0), (*(u8 *)((u8 *)(arg0) + (4))), (*(u8 *)((u8 *)(arg0) + (5))), (*(u16 *)((u8 *)(arg0) + (0))), (s32) (*(u16 *)((u8 *)(arg0) + (2))), 1, 0, 0, 0, (s32) arg1, (s32) arg2, 0, 0);
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx * D_800D0510;
 void Fragment43_DrawDarkOverlayRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPDisplayList(D_800D0510++, D_8AC07C10);
@@ -570,9 +512,7 @@ void Fragment43_DrawDarkOverlayRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPTextureRectangle(D_800D0510++, arg0 * 4, arg1 * 4,
         (arg0 + arg2) * 4, (arg1 + arg3) * 4, G_TX_RENDERTILE, 0, 0, 0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 
 extern void *func_8004C874(s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
@@ -595,9 +535,7 @@ s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
     }
     return count;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -644,16 +582,12 @@ s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4)
     func_800499EC();
     return width;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 Fragment43_DrawTextEntries(s16, s16, s32, s32, s16);
 void func_8AC01574(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
     Fragment43_DrawTextEntries(arg0, arg1, arg2, arg3, arg4);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004B314(s32, s32, s32, s32);
 void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
     s32 temp_v0;
@@ -666,9 +600,7 @@ void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
     }
     func_8004B314(D_8AC099B8, D_8AC099BA, 0x1E, 0x1E);
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8AC01634(void *arg0) {
     void *temp_v0;
@@ -677,9 +609,7 @@ void func_8AC01634(void *arg0) {
     (*(s16 *)((u8 *)(temp_v0) + (8))) = (s16) ((*(s16 *)((u8 *)(arg0) + (0x14))) - (*(s16 *)((u8 *)(&D_8AC099BC) + (0))));
     (*(s16 *)((u8 *)(temp_v0) + (0xA))) = (s16) ((*(s16 *)((u8 *)(arg0) + (0x16))) - (*(s16 *)((u8 *)(&D_8AC099BC) + (2))));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC01664(void *arg0)
 {
   void *temp_v0;
@@ -689,9 +619,7 @@ void func_8AC01664(void *arg0)
   *((s16 *) (((u8 *) temp_v0) + 8)) = (s16) (((*((s16 *) (((u8 *) temp_v1) + 0xE))) + (*((s16 *) (((u8 *) arg0) + 0x18)))) - (*((s16 *) (((u8 *) (&D_8AC099BC)) + 0))));
   *((s16 *) (((u8 *) temp_v0) + 0xA)) = (s16) (((*((s16 *) (((u8 *) temp_v1) + 0x10))) + (*((s16 *) (((u8 *) arg0) + 0x1A)))) - (*((s16 *) (((u8 *) (&D_8AC099BC)) + 2))));
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx D_80094DB8[];
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, s32, s32, s32, s32);
 extern Gfx * D_800D0510;
@@ -718,9 +646,7 @@ void func_8AC016A8(void *arg0)
     gSPDisplayList(D_800D0510++, D_80094DB8);
     Gfx_FillRectRgba((s16)(x + p->left), (s16)(y + p->top), (s16)(dx + p->right), (s16)(dy + p->bottom), r, g, b, a);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004D1FC(u8 *);
 extern Gfx * D_800D0510;
 void Fragment43_DrawForwardTextureStrip(void *arg0) {
@@ -752,9 +678,7 @@ void Fragment43_DrawForwardTextureStrip(void *arg0) {
         (x + dx + draw->right) << 2, (y + dy + draw->bottom) << 2,
         G_TX_RENDERTILE, 0, 0, 0, 0x400);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx * D_800D0510;
 void Fragment43_DrawReverseTextureStrip(void *arg0) {
     u32 r, g, b;
@@ -785,9 +709,7 @@ void Fragment43_DrawReverseTextureStrip(void *arg0) {
         (x + dx + draw->right) << 2, (y + dy + draw->bottom) << 2,
         G_TX_RENDERTILE, 0, draw->bottom << 5, 0, -0x400);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004D1FC(u8 *);
 extern Gfx * D_800D0510;
 void func_8AC01B74(void *arg0)
@@ -826,9 +748,7 @@ void func_8AC01B74(void *arg0)
         ((u32)x1 + p->width) << 2, (y1 + p->height) << 2,
         0, 0, 0, 0, 0x400);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004D1FC(u8 *);
 extern Gfx * D_800D0510;
 void func_8AC01D88(void *arg0)
@@ -866,9 +786,7 @@ void func_8AC01D88(void *arg0)
                         D_8AC099C4 * 4, D_8AC099C6 * 4,
                         G_TX_RENDERTILE, 0, 0, 0, 0x400);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8AC0077C(s32, s32, s32, s32);
 void func_8AC01F20(void *arg0) {
     void *temp_v0;
@@ -882,9 +800,6 @@ void func_8AC01F20(void *arg0) {
     (*(u16 *)((u8 *)(temp_v0) + (2))) = (u16) ((*(u16 *)((u8 *)(temp_v0) + (2))) | 2);
     func_8AC0077C(D_8AC099C0, D_8AC099C2, D_8AC099C4, D_8AC099C6);
 }
-#endif
-
-#ifdef VERSION_US
 
 
 extern f32 D_80087E50[];
@@ -897,9 +812,7 @@ void func_8AC01F8C(unk_func_8AC01F8C *arg0) {
                     arg0->amplitude + arg0->base_x;
     arg0->counter++;
 }
-#endif
 
-#ifdef VERSION_US
 // Loader-cleared state between the main-pool marks and func_8AC0202C's
 // D_8AC099C8 (0x8AC097B0-0x8AC099C8), used by functions still in asm. It keeps
 // the function-local static below at its retail address in the .bss pinned by
@@ -980,9 +893,7 @@ void func_8AC0202C(void *arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 extern s32 func_8AC02564(s32, void *);
 
@@ -1049,9 +960,7 @@ s32 func_8AC02564(s32 arg0, void *arg1) {
     *(s16 *)(s0 + 0x12) = 0;
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
@@ -1064,9 +973,7 @@ void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
     (*(s16 *)((u8 *)(arg2) + (0x12))) = arg3;
     func_8004E308(v0, (s32 *) &func_8AC02564, (s32 *) arg2);
 }
-#endif
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
@@ -1080,9 +987,7 @@ void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     (*(s32 *)((u8 *)(v0) + (0x2C))) = arg3;
     (*(u8 *)((u8 *)(v0) + (0x28))) = 1;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC02830(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 v0;
 
@@ -1094,9 +999,7 @@ void func_8AC02830(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     (*(s32 *)((u8 *)(v0) + (0x30))) = arg4;
     (*(u8 *)((u8 *)(v0) + (0x28))) = 2;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800504BC(s16 *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -1131,9 +1034,7 @@ s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 s32 func_8AC02998(s32 arg0, void *arg1) {
@@ -1152,9 +1053,7 @@ s32 func_8AC02998(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
@@ -1203,9 +1102,7 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
@@ -1228,9 +1125,7 @@ void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02998, (s32 *) arg3);
     func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_SecondaryTextureCallback, (s32 *) arg3);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC02D04(s32 arg0, void *arg1) {
     void *temp_v1;
 
@@ -1247,9 +1142,7 @@ s32 func_8AC02D04(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
@@ -1297,9 +1190,7 @@ s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC02FCC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 v0;
 
@@ -1311,9 +1202,7 @@ void func_8AC02FCC(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC02D04, (s32 *) arg3);
     func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_DualTextureCallback, (s32 *) arg3);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC03050(s32 arg0, void *arg1) {
     void *temp_v1;
 
@@ -1330,9 +1219,7 @@ s32 func_8AC03050(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
@@ -1381,9 +1268,7 @@ s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC03334(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 v0;
 
@@ -1395,9 +1280,7 @@ void func_8AC03334(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
     func_8004E308((*(s32 *)((u8 *)(arg3) + (0))), (s32 *) func_8AC03050, (s32 *) arg3);
     func_8004E308((*(s32 *)((u8 *)(arg3) + (4))), (s32 *) &Fragment43_ClippedTextureCallback, (s32 *) arg3);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
@@ -1406,9 +1289,6 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_800504BC(s16 *);
 extern Gfx *D_800D0510;
-
-
-
 
 
 s32 func_8AC033B8(s32 arg0, void *arg1) {
@@ -1497,9 +1377,7 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
 s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
@@ -1528,9 +1406,7 @@ s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC03AFC(s32 arg0, void *arg1) {
     s16 pos[2];
     s32 pad; // FAKE
@@ -1556,9 +1432,7 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC03C28(s32 arg0, void *arg1) {
     struct Word {
         s32 value;
@@ -1578,9 +1452,7 @@ s32 func_8AC03C28(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC03C74(s16 arg0)
 {
     s32 result;
@@ -1605,9 +1477,7 @@ s32 func_8AC03C74(s16 arg0)
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
@@ -1652,27 +1522,21 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx * D_800D0510;
 void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + arg2) << 2, (arg1 + 2) << 2, 0, 0, 0, 0, 0x400);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     gSPTextureRectangleFlip(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + 2) << 2, (arg1 + arg2) << 2, 0, 0, 0, 0x400, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx * D_800D0510;
 void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Fragment43Color405C color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
@@ -1682,28 +1546,20 @@ void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Fragment43Color405C c
     gSPTextureRectangleFlip(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + 2) << 2, arg3 << 2, 0, 0, 0, 0x400, 0);
     gSPTextureRectangleFlip(D_800D0510++, arg2 << 2, arg1 << 2, (arg2 + 2) << 2, arg3 << 2, 0, 0, 0, 0x400, 0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC043A8(s32 arg0, s32 arg1, s32 arg2)
 {
     func_8AC03F64(arg0, arg1, arg2, *(Fragment43Color405C *)D_8AC07DD8);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC043E0(s32 arg0, s32 arg1, s32 arg2) {
     func_8AC0405C(arg0, arg1, arg2, *(Fragment43Color405C *)D_8AC07DD8);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC04418(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8AC04154(arg0, arg1, arg2, arg3, *(Fragment43Color405C *)(void *)D_8AC07DD8);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800504BC(s16 *);
 extern void func_8AC03F64(s32, s32, s32, Fragment43Color405C);
 s32 func_8AC0444C(s32 arg0, void *arg1) {
@@ -1724,9 +1580,7 @@ s32 func_8AC0444C(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800504BC(s16 *);
 s32 func_8AC044DC(s32 arg0, void *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
@@ -1746,9 +1600,7 @@ s32 func_8AC044DC(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800504BC(s16 *);
 extern void func_8AC04154(s32, s32, s32, s32, Fragment43Color405C);
 s32 func_8AC0456C(s32 arg0, void *arg1) {
@@ -1771,15 +1623,11 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80087E50[];
 extern s32 func_8004C54C(s32, s32);
 s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
-#endif
 
-#ifdef VERSION_US
 extern void func_8004E308(s32, s32 *, s32 *);
 s32 func_8AC06D8C(s32, s32);
 extern s32 Fragment43_GrowthRectCallback(s32, void *);
@@ -1791,9 +1639,7 @@ void func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *arg0 = func_8AC06D8C(arg1, arg3);
     func_8004E308(sp1C, &Fragment43_GrowthRectCallback, arg0);
 }
-#endif
 
-#ifdef VERSION_US
 s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1) {
     s32 current_size;
     Growth43State *state;
@@ -1865,9 +1711,7 @@ s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800504BC(s16 *);
 s32 func_8AC049A8(s32 arg0, void *arg1) {
     F43_49A8State *st;
@@ -1992,24 +1836,18 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
     return 0;
 }
 
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8AC049A8(s32, void *);
 extern void func_8004E308(s32, s32 *, s32 *);
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; func_8004E308((s32)result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
-#endif
 
-#ifdef VERSION_US
 extern void func_8AC05E40(s32, s32, s32);
 void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2) {
     func_8AC05E40(arg0, arg1, arg2);
     *(s16 *)((u8 *)arg2 + 0x70) = 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 void func_8AC05F00(void *arg0) {
     Gfx *temp_v1;
@@ -2019,9 +1857,7 @@ void func_8AC05F00(void *arg0) {
         temp_v1->words.w1 = *(s32 *)((u8 *)arg0 + 0x3C);
     }
 }
-#endif
 
-#ifdef VERSION_US
 
 void func_8AC05F38(Fragment43Motion602C *arg0) {
     f32 step;
@@ -2050,9 +1886,7 @@ void func_8AC05F38(Fragment43Motion602C *arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80088E50[];
 void func_8AC0602C(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
     f32 *temp_v0;
@@ -2071,9 +1905,7 @@ void func_8AC0602C(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
     }
     arg0->unk4C = arg0->unk54 + ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC060E4(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
     f32 *temp_v0;
     f32 temp_fv0;
@@ -2091,9 +1923,7 @@ void func_8AC060E4(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
     }
     arg0->unk4C = arg0->unk54 - ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC0619C(Fragment43Motion602C *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
@@ -2105,9 +1935,7 @@ void func_8AC0619C(Fragment43Motion602C *arg0, u16 arg1) {
     arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
     arg0->unk4C = arg0->unk54 + ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06220(Fragment43Motion602C *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
@@ -2119,9 +1947,7 @@ void func_8AC06220(Fragment43Motion602C *arg0, u16 arg1) {
     arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
     arg0->unk4C = arg0->unk54 - ((f32)arg0->unk5A * 0.5f * (1.0f - arg0->unk44));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC062A4(Fragment43Motion602C *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
@@ -2133,9 +1959,7 @@ void func_8AC062A4(Fragment43Motion602C *arg0, u16 arg1) {
     arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
     arg0->unk48 = arg0->unk50 + ((f32)arg0->unk58 * 0.5f * (1.0f - arg0->unk40));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06328(Fragment43Motion602C *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;
@@ -2147,9 +1971,7 @@ void func_8AC06328(Fragment43Motion602C *arg0, u16 arg1) {
     arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
     arg0->unk48 = arg0->unk50 - ((f32)arg0->unk58 * 0.5f * (1.0f - arg0->unk40));
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 D_80088E50[];
 void func_8AC063AC(Fragment43Motion602C *arg0, u16 arg1) {
     f32 *temp_v0;
@@ -2163,27 +1985,21 @@ void func_8AC063AC(Fragment43Motion602C *arg0, u16 arg1) {
     arg0->unk40 = (*temp_v0 * temp_fv0) + 1.0f;
     arg0->unk44 = (*temp_v0 * temp_fv0) + 1.0f;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06400(void *arg0, void *arg1) {
     (*(f32 *)((u8 *)(arg0) + (0x40))) = 1.0f;
     (*(f32 *)((u8 *)(arg0) + (0x44))) = 1.0f;
     (*(f32 *)((u8 *)(arg0) + (0x48))) = (f32)(*(s16 *)((u8 *)(arg1) + (0xC))) * 0.5f + (f32)(*(s16 *)((u8 *)(arg1) + (0x8)));
     (*(f32 *)((u8 *)(arg0) + (0x4C))) = (f32)(*(s16 *)((u8 *)(arg1) + (0xE))) * 0.5f + (f32)(*(s16 *)((u8 *)(arg1) + (0xA)));
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC06464(s16 arg0, void *arg1) {
     if (arg0 < (*(s16 *)((u8 *)(arg1) + (2)))) {
         return 1;
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC06490(s16 arg0, void *arg1)
 {
   if (((*((s16 *) (((u8 *) arg1) + 2))) + (*((s16 *) (((u8 *) arg1) + 0xA)))) < ((0, arg0)))
@@ -2192,27 +2008,21 @@ s32 func_8AC06490(s16 arg0, void *arg1)
   }
   return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC064C4(s16 arg0, s16 *arg1) {
     if (arg0 < *arg1) {
         return 1;
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC064F0(s16 arg0, s16 *arg1) {
     if (*arg1 < arg0) {
         return 1;
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     _bzero(arg0, 0xE);
     (*(s16 *)((u8 *)(arg0) + (6))) = arg1;
@@ -2220,9 +2030,7 @@ void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
     (*(s16 *)((u8 *)(arg0) + (0xA))) = arg3;
     (*(s16 *)((u8 *)(arg0) + (0xC))) = arg4;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     s16 difference = arg1 - arg3;
     s16 quotient = difference / arg3;
@@ -2233,27 +2041,21 @@ void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5)
     *(s16 *)((u8 *)arg0 + 10) = arg4;
     *(s16 *)((u8 *)arg0 + 12) = arg5;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC0660C(s16 arg0) {
     if (arg0 > 0) {
         return 1;
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC06630(s16 arg0, void *arg1) {
     if (arg0 < (*(s16 *)((u8 *)(arg1) + (6)))) {
         return 1;
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC0665C(s16 *arg0, s16 arg1) {
     s32 result = 0;
     s16 index = arg1;
@@ -2274,9 +2076,7 @@ s32 func_8AC0665C(s16 *arg0, s16 arg1) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8AC0672C begin */
 #pragma pack(1)
 #pragma pack(0)
@@ -2313,9 +2113,7 @@ s32 func_8AC0672C(void *arg0, s16 arg1)
   return res;
 }
 /* mkdraft:func_8AC0672C end */
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC06800(void *arg0, s16 arg1) {
     s32 var_v1;
 
@@ -2325,9 +2123,7 @@ s32 func_8AC06800(void *arg0, s16 arg1) {
     }
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8AC06834(void *arg0, s16 arg1)
 {
   s16 temp_v0;
@@ -2335,9 +2131,7 @@ s32 func_8AC06834(void *arg0, s16 arg1)
  do { temp_v0 = *((s16 *) (((u8 *) arg0) + 6)); var_v1 = 0; if (((*((s16 *) (((u8 *) arg0) + 0xA))) < temp_v0) && (arg1 < temp_v0)) { var_v1 = 1; } } while (0);
   return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 // 14-byte vertical scroll state; func_8AC0651C clears it and sets last_row, row_height,
 // visible_rows and step (fragment44_1FD260.c passes them as (count - 1) / 4, 20, its
 // visible row count and 10).
@@ -2363,9 +2157,7 @@ void func_8AC0686C(MenuScrollState *scroll, s16 cursor_row) {
         scroll->direction = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC0695C(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10) {
     (*(s16 *)((u8 *)(arg0) + (0x12))) = 7;
     (*(s32 *)((u8 *)(arg0) + (0x14))) = arg1;
@@ -2379,9 +2171,7 @@ void func_8AC0695C(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5,
     (*(s32 *)((u8 *)(arg0) + (0x28))) = arg9;
     (*(s32 *)((u8 *)(arg0) + (0x2C))) = arg10;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC069C4(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10) {
     (*(s16 *)((u8 *)(arg0) + (0x12))) = 4;
     (*(s32 *)((u8 *)(arg0) + (0x14))) = arg1;
@@ -2395,9 +2185,7 @@ void func_8AC069C4(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5,
     (*(s32 *)((u8 *)(arg0) + (0x28))) = arg9;
     (*(s32 *)((u8 *)(arg0) + (0x2C))) = arg10;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06A2C(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10) {
     (*(s16 *)((u8 *)(arg0) + (0x12))) = 8;
     (*(s32 *)((u8 *)(arg0) + (0x14))) = arg1;
@@ -2411,9 +2199,7 @@ void func_8AC06A2C(void *arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5,
     (*(s32 *)((u8 *)(arg0) + (0x28))) = arg9;
     (*(s32 *)((u8 *)(arg0) + (0x2C))) = arg10;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3)
 {
@@ -2452,9 +2238,7 @@ void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3)
         b->node->y = b->center - d / 2;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06C10(void *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8, s32 arg9, s32 arg10)
 {
     F43C10StateCandidate *p = arg0;
@@ -2478,9 +2262,7 @@ void func_8AC06C10(void *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
     delta = (arg2 - p->unk06) + q->unk06;
     q->unk00->unk08 = q->unk0A - delta / 2;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06CC8(void *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, s32 arg8)
 {
     s16 delta;
@@ -2500,9 +2282,7 @@ void func_8AC06CC8(void *arg0, void *arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg
     delta = *(s16 *)((u8 *)arg1 + 6) + ((arg2 - *(s16 *)((u8 *)arg0 + 6)) ^ 0);
     *(s16 *)((u8 *)*(void **)arg1 + 8) = *(s16 *)((u8 *)arg1 + 0xA) - delta / 2;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06D70(void *arg0, s32 arg1, s32 arg2, u16 arg3) {
     u8 *ptr = (u8 *)arg0;
     *(s16 *)(ptr + 0x12) = 0xA;
@@ -2510,9 +2290,7 @@ void func_8AC06D70(void *arg0, s32 arg1, s32 arg2, u16 arg3) {
     *(s32 *)(ptr + 0x18) = arg2;
     *(s16 *)(ptr + 0x20) = arg3;
 }
-#endif
 
-#ifdef VERSION_US
 // Failed node lookups retain the missing ID and clear the adjacent byte.
 // The fragment loader zeroes this runtime area after consuming relocation data.
 //@src/2CA0.c
@@ -2528,9 +2306,7 @@ s32 func_8AC06D8C(s32 arg0, s32 arg1) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06DC8(void *arg0, void *arg1) {
   u8 *slot;
   s32 i;
@@ -2552,16 +2328,12 @@ void func_8AC06DC8(void *arg0, void *arg1) {
   }
   D_8AC08790--;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06E98(void *arg0) {
     D_8AC08790 = 0;
     func_8AC06DC8(arg0, arg0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06EC0(arg0, arg1)
 s32 arg0;
 u32 arg1;
@@ -2581,9 +2353,7 @@ u32 arg1;
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8AC06EC0();
 void func_8AC06F28(void) {
 #ifdef CC_CHECK
@@ -2593,10 +2363,7 @@ void func_8AC06F28(void) {
     func_8AC06EC0();
 #endif
 }
-#endif
 
-#ifdef VERSION_US
 void func_8AC06F48(s32 arg0, s32 arg1) {
 
 }
-#endif

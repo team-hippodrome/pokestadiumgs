@@ -2,7 +2,6 @@
 #include "226C0.h"
 
 
-#ifdef VERSION_US
 extern void func_80015AB8(void);
 extern void func_80018704(s32, f32);
 void func_80021AC0(s32 arg0, s32 arg1) {
@@ -127,4 +126,3 @@ value_selected:
     func_800239C8();
     func_800187AC();
 }
-#endif

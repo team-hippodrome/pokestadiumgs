@@ -2,7 +2,6 @@
 #include "63CF0.h"
 
 
-#ifdef VERSION_US
 const u32 D_800A5090[1] = { 0 };
 
 s32 Type_IdToChartIndex(u8 arg0) {
@@ -172,4 +171,3 @@ u8 func_80063550(u8 arg0, u8 arg1) {
     }
     return 0xA;
 }
-#endif

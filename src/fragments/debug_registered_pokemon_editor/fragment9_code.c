@@ -2,7 +2,6 @@
 #include "fragment9.h"
 
 
-#ifdef VERSION_US
 /* fragment9_code .rodata, 0x8FB038D0-0x8FB03B47: read-only tables and the
  * debug-menu strings, laid out in address order ahead of the jump tables. */
 const u8 D_8FB038D0[8] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
@@ -314,7 +313,6 @@ extern void func_800499EC(void);
 extern void func_8FB00020(s32, s32, s32);
 
 
-
 void func_8FB009C0(void *arg0) {
     struct {
         u16 x;
@@ -486,7 +484,6 @@ s32 func_8FB00F78(void *arg0, void *arg1) {
 extern s32 D_80087200;
 
 
-
 s32 func_8FB00FE8(void *arg0)
 {
   s32 result;
@@ -573,10 +570,6 @@ extern u8 *func_80062CE0(u8);
 extern u8 *func_800635E0(u8);
 
 extern s32 func_800643CC(s32,u8,s32);
-
-
-
-
 
 
 extern void func_800495F8(s32, s32, s32, const char *, ...);
@@ -829,7 +822,6 @@ s32 func_8FB01C14(void *arg0, void *arg1, s32 arg2) {
 }
 /* mkdraft:func_8FB01CF8 begin */
 extern s32 D_80087200;
-
 
 
 s32 func_8FB01CF8(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1548,4 +1540,3 @@ s32 fragment9_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x52504D45);
     return 0;
 }
-#endif

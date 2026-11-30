@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment86.h"
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 extern s32 func_80061B88(s32, u16);
 extern s32 func_8004B7A4(s32);
@@ -13,31 +12,21 @@ extern u8 func_80062E10(u8);
 extern u8 MoveSelection_ChooseSlot_fragment86(u8 *, u8 *, u8);
 
 // Seven bytes copied from the original trainer-name string "SATORU".
-#endif
 
-#ifdef VERSION_US
 s32 fragment86_main(u8 arg0) { s32 result = 0xA0; if (arg0 > 0 && arg0 < 0xFC) { result = (D_84400B3F[arg0] & 0xE0) & 0xFF; } return result; }
-#endif
 
-#ifdef VERSION_US
 s32 func_84400058(u8 arg0) { s32 result = 0; if (arg0 > 0 && arg0 < 0xFC) { result = (D_84400B3F[arg0] & 0x1F) & 0xFF; } return result; }
-#endif
 
-#ifdef VERSION_US
 void func_84400090(u8 *arg0) {
     *arg0 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84400098(u8 *arg0, u8 arg1) {
     if (arg0 != NULL) {
         arg0[++arg0[0]] = arg1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 u8 ByteList_ChooseRandom_fragment86(u8 *list) {
     u32 count;
     f32 fraction;
@@ -52,11 +41,8 @@ u8 ByteList_ChooseRandom_fragment86(u8 *list) {
     }
     return list[index];
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
-
 
 
 u8 func_844001E0(u8 *list) {
@@ -80,18 +66,14 @@ u8 func_844001E0(u8 *list) {
     }
     return value;
 }
-#endif
 
-#ifdef VERSION_US
 u8 func_84400338(u8 *arg0) {
     return *arg0;
 }
-#endif
 
 void func_84400340(void) {
 }
 
-#ifdef VERSION_US
 s32 ByteList_FindIndex_fragment86(u8 *list, u8 value) {
     s32 i;
 
@@ -102,9 +84,7 @@ s32 ByteList_FindIndex_fragment86(u8 *list, u8 value) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 // Maps arg0 to a group: 0-22 -> 2, 23 -> 1, 24 -> 0, 25 -> 3, 27-29 -> 4, anything else -> 5.
 s32 func_84400394(u32 arg0) {
     s32 result = 5;
@@ -152,9 +132,7 @@ s32 func_84400394(u32 arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062D20(u8);
 extern u8 func_80062D98(u8);
 extern u8 func_8006397C(u8);
@@ -271,9 +249,7 @@ void MovePools_ClassifyCandidate_fragment86(u8 move, u8 *mon) {
         func_84400098(D_84401038, move);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_800643CC(s32, s32, s32);
 // Prefer eligible moves for this slot, then record the chosen move and its group.
 u8 MoveSelection_ChooseSlot_fragment86(u8 *mon, u8 *other, u8 slot) {
@@ -320,9 +296,7 @@ u8 MoveSelection_ChooseSlot_fragment86(u8 *mon, u8 *other, u8 slot) {
     }
     return i;
 }
-#endif
 
-#ifdef VERSION_US
 void MoveSelection_AssignThree_fragment86(u8 *mon, u8 *other) {
     s32 i;
     u8 *p;
@@ -355,9 +329,7 @@ void MoveSelection_AssignThree_fragment86(u8 *mon, u8 *other) {
         p[23] = result;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group) {
     mon[0] = func_844001E0(D_84400B28[group]);
     mon[29] = 100;
@@ -377,9 +349,7 @@ void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group) {
         mon[30] |= 2;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80035700(u32);
 extern s32 func_84400394(u32);
 // Generate two three-Pokemon teams, then choose moves against the opposing team.
@@ -415,4 +385,3 @@ void Teams_GenerateLevel100_fragment86(u8 *teams, u32 selector) {
         other -= 1248;
     }
 }
-#endif

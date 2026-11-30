@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct { u8 pad_00[4]; s16 count; u8 pad_06[2]; s16 *values; } Func810006C4Table;
 
@@ -351,11 +350,8 @@ typedef struct Func81005F38State {
     Gfx *gfx;
 } Func81005F38State;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 u32 ParticleGfx_GetFrameDivisor(s32 arg0);
 void func_810001D4(Gfx *gfx, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u32 arg7);
 void func_81000248(Gfx *gfx, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u32 arg7);
@@ -414,6 +410,5 @@ void func_81005FC8(u8 *arg0, s32 arg1);
 void func_81005FE0(u8 *arg0, s32 arg1);
 void func_81005FF8(u8 *arg0, s32 arg1);
 void func_8100600C(u8 *arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT26_H_

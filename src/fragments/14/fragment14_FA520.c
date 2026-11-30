@@ -9,7 +9,6 @@ const u8 D_813122A0[16] = { 0 };
 extern unk_D_81327800 D_81327800;
 
 
-#ifdef VERSION_US
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void func_81302390(void *arg0) {
     func_81600A34(arg0, D_81331970, 0, 0, 0, 0x280, 0x1E0);
@@ -66,7 +65,6 @@ s32 func_8130251C() {
 }
 
 
-
 extern void BgStage_DrawFrame(void);
 extern void Fragment14_DrawSelectionState(void *, void *);
 extern void func_80008648(void);
@@ -93,7 +91,6 @@ extern void func_800225C4(s32);
 extern void func_81700D44(s32);
 extern s32 func_81300B50(void *);
 extern s32 D_81311D60;
-
 
 
 s32 func_813026D0(s32 arg0) {
@@ -289,4 +286,3 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     return D_81331984 == 0 ? 1 : 0;
 }
 /* mkdraft:func_813029F0 end */
-#endif

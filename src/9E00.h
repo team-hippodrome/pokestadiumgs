@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 threadAndStack[0x9CC];
@@ -12,11 +11,8 @@ typedef struct {
     u16 height;
 } CrashScreenView;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void crash_screen_sleep(s32 ms);
 void crash_screen_wait_for_button_combo(void);
 void crash_screen_draw_rect(s32 x, s32 y, s32 width, s32 height);
@@ -29,6 +25,5 @@ void crash_screen_thread_entry(void *arg0);
 void func_80009EB4(s32 arg0, s32 arg1, s32 arg2);
 void crash_screen_init(void);
 void crash_screen_printf_with_bg(s16 x, s16 y, const char* fmt, ...);
-#endif
 
 #endif // _9E00_H_

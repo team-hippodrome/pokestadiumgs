@@ -2,7 +2,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
 s32 func_829057F0(s32 arg0, u8 *arg1) {
     if (arg0 == 2) {
         arg1[0x18] = 0xFF;
@@ -215,4 +214,3 @@ void func_82906264(s32 (*arg0)(s32, s32)) {
     D_82919DC0 = arg0(0, 0);
     D_82919DC8 = arg0(1, 0);
 }
-#endif

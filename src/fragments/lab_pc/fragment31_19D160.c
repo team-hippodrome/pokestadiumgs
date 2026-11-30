@@ -3,7 +3,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B8;
 
@@ -52,7 +51,6 @@ extern u8 *D_882347C4;
 extern u8 D_88234758[];
 #define CACHE ((EntryCache186690 *)D_882347C4)
 #define FLAGS ((u8 *)D_88234758)
-
 
 
 s32 func_88229FB0(void) {
@@ -197,7 +195,6 @@ extern s32 func_88004804();
 extern s32 func_88229FB0();
 
 
-
 void func_8822A534(void) {
     u32 i;
     s32 offset;
@@ -276,4 +273,3 @@ void func_8822A534(void) {
     D_880068B4 = 0;
     *(s32 *)((u8 *)(u32)D_882348D0 + 0x98) = 0;
 }
-#endif

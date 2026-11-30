@@ -2,9 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
-
-
 extern u8 *func_84154B64(u8);
 extern u8 *func_84154B30(u8);
 extern void *func_84156590(u8);
@@ -139,4 +136,3 @@ void func_84150330(void *plan, u8 side) {
     amount = func_84148520(*(u16 *)(mon + 0x30), *(u16 *)(mon + 0x32), 3);
     ((u16 *)(u32)base)[(u32)side + 0x11] += amount;
 }
-#endif

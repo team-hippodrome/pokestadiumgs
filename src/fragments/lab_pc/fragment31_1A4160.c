@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
@@ -63,4 +62,3 @@ void func_882310A0(void) {
     D_882349C0->width = func_88216E28(0, 4);
     D_8800EF54 = D_882349C0;
 }
-#endif

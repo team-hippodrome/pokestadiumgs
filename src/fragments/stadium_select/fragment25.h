@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 r;
@@ -45,11 +44,8 @@ typedef struct {
 
 typedef struct { f32 x; f32 y; } V82102;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_82100214(s32 x, s32 y, s32 width, s32 height);
 s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2);
 void func_82100658(void *arg0);
@@ -76,6 +72,5 @@ f32 func_82102CB4(u8 *arg0, u8 *arg1);
 f32 func_82102CE4(u8 *arg0, u8 *arg1);
 void func_82102D34(f32 *arg0);
 void func_82102DB8(V82102 *arg0, V82102 *arg1, f32 arg2);
-#endif
 
 #endif // _FRAGMENT25_H_

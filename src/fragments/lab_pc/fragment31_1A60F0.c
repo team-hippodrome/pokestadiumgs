@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(void *);
@@ -83,4 +82,3 @@ void LabPC_StartMoveFieldAnimation(void) {
     D_8800EF54 = motion;
     D_88234746 = 2;
 }
-#endif

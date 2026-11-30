@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern void MtxF_Multiply(void *, void *, void *);
 void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4) {
     f32 tmp[4][4];
@@ -73,4 +72,3 @@ void func_87F06094(f32 *arg0, u16 *arg1) {
     arg0[15] = 1.0f;
 }
 /* mkdraft:func_87F06094 end */
-#endif

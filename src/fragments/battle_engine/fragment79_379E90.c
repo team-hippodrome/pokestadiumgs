@@ -5,7 +5,6 @@
 void func_8410A600(void) {
 }
 
-#ifdef VERSION_US
 extern u8 D_84190410;
 extern u8 D_84190411;
 extern u8 D_84190428[];
@@ -27,9 +26,7 @@ void func_8410A608(void) {
     func_8411F340(D_84190420, D_84190418);
     func_8410580C(2, D_84190428, 0);
 }
-#endif
 
-#ifdef VERSION_US
 // ControllerState (include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
 extern u16 *D_80087200;
 void func_8410A6A4(void) {
@@ -72,9 +69,7 @@ void func_8410A6A4(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8410580C(s32, u8 *, s32);
 extern s32 D_841911E4;
 void func_8410A884(void) {
@@ -99,16 +94,12 @@ void func_8410A884(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8411DBF4(s32 arg0);
 void func_8410A9B4(void) {
     func_8411DBF4(5);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8410580C(s32, u8 *, s32);
 s32 func_8410A9D4(s32 arg0, u8 *arg1) {
     if (arg0 == 2) {
@@ -118,9 +109,7 @@ s32 func_8410A9D4(s32 arg0, u8 *arg1) {
 }
 void func_8410A9D4_tail_void(void) {
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_8410AA18 begin */
 
 s32 BinArchive_Open(s32, s32, s32, s32);
@@ -153,9 +142,6 @@ extern s32 D_841910DC;
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern s32 D_84193DD0;
-
-
-
 
 
 void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
@@ -215,10 +201,7 @@ void func_8410AA18(void *arg0, s32 arg1, s32 arg2) {
     *(s16 *)(D_84193FA0 + 0x80) = 0;
 }
 /* mkdraft:func_8410AA18 end */
-#endif
 
-#ifdef VERSION_US
 s32 func_8410AE34(s32 arg0, s32 arg1) {
     return 0;
 }
-#endif

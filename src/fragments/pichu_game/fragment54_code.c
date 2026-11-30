@@ -24,13 +24,11 @@ static u8 sBss_86609E40[0xCC0];
 static s32 D_8660AB00[2];
 
 
-#ifdef VERSION_US
 /* mkdraft:func_86600020 begin */
 extern void func_8003CD84(void);
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-
 
 
 void func_86600020(s32 arg0, s32 arg1) {
@@ -62,9 +60,7 @@ void func_86600020(s32 arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_86600020 end */
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 D_86606714;
 extern s32 func_8004C990(s32, s32);
@@ -85,9 +81,7 @@ void func_86600160(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_86606788;
 extern u32 func_8003570C(void);
 extern s32 D_866067E4[];
@@ -196,9 +190,7 @@ void func_86600298(void) {
 }
 // Rest of fragment54's .bss after func_86600298's statics (0x8660AB18-0x8660AB50).
 static u8 sBss_8660AB18[0x38];
-#endif
 
-#ifdef VERSION_US
 extern s32 D_866066F4[];
 extern u8 D_86606788;
 extern s32 D_86606710;
@@ -342,9 +334,7 @@ void func_86600678(void) {
     }
 }
 
-#endif
 
-#ifdef VERSION_US
 extern s32 D_866066F4[];
 void func_86600C70(s32 arg0) {
     u8 *record;
@@ -356,9 +346,7 @@ void func_86600C70(s32 arg0) {
         *(s32 *)(record + 4) = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86600CC4 begin */
 extern void func_86600298();
 extern s32 D_866066F4[];
@@ -368,7 +356,6 @@ extern s32 D_8660674C;
 extern u8 D_86606788;
 extern s32 D_86606798;
 extern s32 D_86606ADC;
-
 
 
 void func_86600CC4(void)
@@ -412,9 +399,7 @@ void func_86600CC4(void)
   func_86600298();
 }
 /* mkdraft:func_86600CC4 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86600E00 begin */
 extern s32 D_86606720;
 extern f32 D_8660673C;
@@ -434,9 +419,7 @@ void func_86600E00(void) {
     }
 }
 /* mkdraft:func_86600E00 end */
-#endif
 
-#ifdef VERSION_US
 extern u8 D_86606788;
 extern s32 D_8660671C;
 extern s32 D_86606720;
@@ -445,7 +428,6 @@ extern f32 D_8660673C;
 extern u32 func_8003570C(void);
 extern void func_87F03B8C(u8 *);
 extern void func_87F0CB58(void);
-
 
 
 void func_86600EEC(void) {
@@ -522,9 +504,7 @@ void func_86600EEC(void) {
     func_87F03B8C(D_866072E8);
     func_87F0CB58();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86606728;
 extern s32 D_866067FC;
 extern u8 D_86606AFC[];
@@ -579,9 +559,7 @@ void func_86601188(s32 arg0, s32 arg1) {
                   ((f32)rand1 / 4294967296.0f) * 1.5f * (f32)scale,
                   rand2 % (count + 1) + 1);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86606730;
 void func_86601398(s32 arg0) {
     u8 *record = D_8660A990 + arg0 * 0x58;
@@ -595,9 +573,7 @@ void func_86601398(s32 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86601408 begin */
 extern s32 D_86606B1C;
 extern s32 D_86606B20[];
@@ -605,7 +581,6 @@ extern f32 D_80088E50[];
 extern f32 D_80087E50[];
 extern u32 func_8003570C(void);
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
-
 
 
 void func_86601408(s32 arg0) {
@@ -665,9 +640,7 @@ void func_86601408(s32 arg0) {
     }
 }
 /* mkdraft:func_86601408 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86606B40[][2];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 extern u32 func_8003570C(void);
@@ -686,16 +659,13 @@ void func_866016D0(s32 arg0) {
     ptr = D_866079B0 + arg0 * 0x168;
     func_87F03884(D_866072E8, 0, ptr, (f32)coords[0], (f32)coords[1], 0.0f, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 0.5f * (f32)2, rand2 & 3);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_866017E0 begin */
 extern s32 D_866066F0;
 extern s32 D_866066F4[];
 extern void func_86600C70(s32);
 extern void func_86601398(s32);
 extern void func_86601408(s32);
-
 
 
 void func_866017E0(s32 arg0) {
@@ -733,9 +703,7 @@ void func_866017E0(s32 arg0) {
     }
 }
 /* mkdraft:func_866017E0 end */
-#endif
 
-#ifdef VERSION_US
 extern s32 D_866066F0;
 extern s32 D_86606B60;
 extern s32 D_8660AB00[];
@@ -769,9 +737,7 @@ func_86601910(s32 arg0, void *arg1) {
   }
   D_86606B60 = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_866066F4[];
 extern s32 D_86606748;
 extern s32 ModelAnim_IsFinished();
@@ -835,9 +801,7 @@ void func_86601A04(void *arg0, s32 arg1) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_866066F4[];
 extern s32 D_866066F0;
 extern u8 D_86606788;
@@ -984,9 +948,7 @@ s32 func_86601C98(void *arg0v, s32 arg1) {
 done:
     return var_v1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_866098A0[];
 extern s32 D_86606B80[][4];
 extern s32 D_86606BC0[][4];
@@ -1063,9 +1025,7 @@ void func_86601F70(void *arg0, s32 arg1) {
         *(s32 *)(record + 0x28) = -1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_86602260 begin */
 extern s32 D_8660678C;
 extern s32 D_86606714;
@@ -1076,7 +1036,6 @@ extern void func_866017E0(s32);
 extern void func_86601F70(void *, s32);
 extern void func_80027A28(u16, u8);
 extern u8 D_866098A0[];
-
 
 
 void func_86602260(s32 arg0, void *arg1) {
@@ -1122,9 +1081,7 @@ block_14:
     }
 }
 /* mkdraft:func_86602260 end */
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_866023F4 begin */
 extern s32 D_86606714;
 extern s32 D_86606734;
@@ -1137,7 +1094,6 @@ extern void func_8003F3BC(void *, s32);
 extern void ModelAnim_SetEventFrame(void *, s16);
 extern void ModelAnim_SetFrame(void *, s16);
 extern void ModelAnim_SetSpeed(void *, s32);
-
 
 
 void func_866023F4(s32 mode, void *arg1) {
@@ -1212,18 +1168,14 @@ void func_866023F4(s32 mode, void *arg1) {
     }
 }
 /* mkdraft:func_866023F4 end */
-#endif
 
-#ifdef VERSION_US
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
 extern u8 D_86606788;
 s32 func_8660265C(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(&D_86606788) + (0x1C))), (*(s32 *)((u8 *)(&D_86606788) + (0x20))), (*(s32 *)((u8 *)(&D_86606788) + (0x24))), (*(f32 *)((u8 *)(&D_86606788) + (0x28))), (*(f32 *)((u8 *)(&D_86606788) + (0x2C))), (*(f32 *)((u8 *)(&D_86606788) + (0x30))), 0);
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_866026B8(s32 arg0, void *arg1) {
@@ -1239,9 +1191,7 @@ s32 func_866026B8(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_86602720(s32 arg0, void *arg1) {
@@ -1257,9 +1207,7 @@ s32 func_86602720(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8660670C;
 extern s32 D_86606710;
 extern s32 D_8660681C;
@@ -1283,12 +1231,8 @@ void func_8660278C(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
-#endif
 
-#ifdef VERSION_US
 extern u8 D_87F15B70[];
 extern void *D_86606C08[];
 extern void *D_86606D24[];
@@ -1476,12 +1420,10 @@ void func_86602828(void) {
     }
 }
 
-#endif
 
 void func_86603100(void) {
 }
 
-#ifdef VERSION_US
 /* mkdraft:func_86603108 begin */
 extern void Font_DisableTwoCycleTexturing(void);
 extern void Font_EnableTwoCycleTexturing(void);
@@ -1501,7 +1443,6 @@ extern s32 D_86606748;
 extern f32 D_86606750;
 extern s32 D_86606790;
 extern s32 D_86606E20;
-
 
 
 void func_86603108(void) {
@@ -1587,9 +1528,7 @@ void func_86603108(void) {
     func_800499EC();
 }
 /* mkdraft:func_86603108 end */
-#endif
 
-#ifdef VERSION_US
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern s32 D_86606808;
@@ -1778,9 +1717,7 @@ void func_86603604(void) {
 }
 #undef F54REC
 
-#endif
 
-#ifdef VERSION_US
 s32 func_87F00930();
 extern void func_87F01D44();
 
@@ -1789,9 +1726,7 @@ void func_86604084(void) {
         func_87F01D44();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800088DC(void);
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern s32 D_86606714;
@@ -1883,9 +1818,7 @@ void func_866040B8(void) {
     func_8003C6B8(D_866073E0);
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void func_8003EF70(void *);
@@ -1932,9 +1865,7 @@ void func_86604370(void) {
     StageFade_StartFromTransparent(10);
     func_86600EEC();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern s32 D_8660672C;
 extern s32 D_8660678C;
@@ -2034,9 +1965,7 @@ void func_866044F0(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_87F08208(void *);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
@@ -2064,9 +1993,7 @@ void func_8660484C(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8660678C;
 extern void StageFade_StartFromOpaque(s32);
 void func_87F00688(void);
@@ -2082,9 +2009,7 @@ void func_866048EC(void) {
         D_8660678C = 4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86606714;
 extern s32 D_8660678C;
 extern s32 func_87F006AC(void);
@@ -2105,9 +2030,7 @@ s32 func_86604954(void) {
         func_87F0CA30();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_86606788;
 extern void func_800279C4(s32);
 extern void func_86601188(s32, s32);
@@ -2365,9 +2288,7 @@ void func_866049D4(void) {
     S54(0)++;
 }
 
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86606738;
 extern s32 D_86606720;
 extern s32 D_86606724;
@@ -2516,9 +2437,7 @@ void func_86605098(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_8660679C;
 extern u32 func_8003570C(void);
 void func_866055C8(void) {
@@ -2529,9 +2448,7 @@ void func_866055C8(void) {
     value -= D_8660A980[1] * 30;
     D_8660A980[2] = func_8003570C() % 3 + value * 100 / 30;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_86606714;
 extern s32 D_86606720;
 extern s32 D_86606724;
@@ -2610,9 +2527,6 @@ s32 func_866056B8(void) {
     func_86600678();
 }
 
-#endif
-
-#ifdef VERSION_US
 
 // D_86606788 record fields: 0x04 state, 0x1C f32[6] current values, 0x54 target row, 0x58 base step.
 #define ABC_S32(off) (*(s32 *)(&D_86606788 + (off)))
@@ -2684,16 +2598,12 @@ void func_86605ABC(void) {
 #undef ABC_S32
 #undef ABC_F32
 #undef ABC_ROW
-#endif
 
-#ifdef VERSION_US
 void func_86605D5C(void) {
  s16 value = 0x17;
 if (D_8660A9B8 == 8) { D_8660746C = value; } if (D_8660AA10 == 8) { D_866075D4 = value; } if (D_8660AA68 == 8) { D_8660773C = value; } if (D_8660AAC0 == 8) { D_866078A4 = value; }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F01A40(void);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
@@ -2732,9 +2642,7 @@ void func_86605DCC(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern s32 func_87F0C6F4(void *);
 extern void func_87F006BC(void);
@@ -2844,15 +2752,12 @@ s32 func_86605F04(s32 arg0) {
     func_87F0C9D0(func_87F00930());
     return *(s32 *)(&D_86606788 + 4);
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_866061E0 begin */
 extern s32 D_8660672C;
 extern s32 D_866067A0;
 extern u8 D_86606884[];
 extern s32 func_8003F210(void *, s32);
-
 
 
 void func_866061E0(void) {
@@ -2898,9 +2803,7 @@ void func_866061E0(void) {
     } while (*(s32 *)((u8 *)&D_86606788 + 4) != 3);
 }
 /* mkdraft:func_866061E0 end */
-#endif
 
-#ifdef VERSION_US
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
@@ -2966,4 +2869,3 @@ s32 fragment54_main(s32 arg0, void *arg1) {
     func_80027EE0(0xFFE);
     return D_86606814;
 }
-#endif

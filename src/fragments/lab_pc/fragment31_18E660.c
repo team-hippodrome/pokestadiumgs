@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
 
-#ifdef VERSION_US
 extern s32 func_8821BA34(u16, void *);
 
 extern u8 func_8006397C(u8), func_800639C0(u8);
@@ -338,7 +337,6 @@ extern s32 D_88234778;
 extern s32 D_8823477C;
 
 
-
 s32 func_8821C0B0(void) {
     s32 sp44;
     s32 pad;     // frame layout: 0x44 result, 0x3C saved call result, then 8 bytes of padding
@@ -417,7 +415,6 @@ extern u32 D_882347B4; extern u8 D_8823474D; void func_8821C2C8(s32 arg0) { if (
 // func_8821C39C restores this same 32-byte block from D_88234780.
 
 
-
 void func_8821C2F4(void) {
     unk_func_8821C2F4 *var_v0 = (unk_func_8821C2F4 *)D_88234780;
 
@@ -445,4 +442,3 @@ void func_8821C39C(void) {
         func_8821C2C8(0);
     }
 }
-#endif

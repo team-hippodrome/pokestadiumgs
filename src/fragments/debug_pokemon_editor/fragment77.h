@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef union {
     u16 halfwords[18];
@@ -24,11 +23,8 @@ typedef union {
     } text;
 } F77EditorState;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8F8006B0(void);
 void func_8F800924(void);
 void func_8F800E50(void);
@@ -53,6 +49,5 @@ s32 func_8F802DD8(void);
 s32 func_8F802ECC(void);
 void func_8F803130(void);
 s32 fragment77_main(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT77_H_

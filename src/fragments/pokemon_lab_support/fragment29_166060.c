@@ -2,7 +2,6 @@
 #include "fragment29.h"
 
 
-#ifdef VERSION_US
 extern u8 D_8800686C;
 extern s32 fragment29_main(u8);
 s32 fragment29_main(u8 arg0) {
@@ -73,7 +72,6 @@ void func_880002F4(u8 *arg0, s16 arg1) {
 }
 
 /* mkdraft:func_88000308 begin */
-
 
 
 u8 *func_88000308(u8 *arg0, s16 arg1) {
@@ -419,7 +417,6 @@ void func_88001144(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
 }
 
 
-
 s32 func_88001234(s32 arg0, u16 arg1, s32 arg2) {
     u16 value;
 
@@ -704,4 +701,3 @@ void func_880015F4(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 *arg4, s32 arg5, 
   }
 }
 /* mkdraft:func_880015F4 end */
-#endif

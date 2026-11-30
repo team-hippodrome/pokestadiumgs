@@ -3,7 +3,6 @@
 #include "fragment58.h"
 
 
-#ifdef VERSION_US
 s32 func_83400020(s32 arg0, s32 arg1) {
     return arg0 + arg1 / 2;
 }
@@ -745,13 +744,10 @@ void func_83401AAC(void) {
 s32 D_83403F2C[2] = { 0x43, 0x43 };
 
 
-
 #define STATE ((unk_83401E64_State *)&D_83404188)
 
 // D_83404188 (Fragment58State188) and D_80087200 (ControllerState *) are
 // already declared by fragment58_code.c.
-
-
 
 
 void func_83401E64(void) {
@@ -1152,7 +1148,6 @@ extern void func_83400EA4(s32);
 extern void func_8003F1DC(void *);
 
 
-
 void func_83402DA8(void) {
     // Three 32-bit words of a position; D_834046AC receives a copy of D_834041D4.
     typedef struct { s32 x, y, z; } Fragment58PositionWords;
@@ -1261,8 +1256,6 @@ extern void func_87F0DC4C(u8 *arg0);
 extern Fragment58NodePair D_83404848;
 extern Fragment58NodePair D_83403D8C;
 extern Fragment58StageRecord D_83403CC4;
-
-
 
 
 s32 func_83402FE8(s32 arg0) {
@@ -1462,7 +1455,6 @@ extern u8 D_446E30;
 extern u8 D_447D00;
 
 
-
 s32 func_83403560(s32 arg0, s16 *arg1) {
     s32 sp4C;
     s32 sp48;
@@ -1519,4 +1511,3 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     return 0;
 }
 /* mkdraft:func_83403560 end */
-#endif

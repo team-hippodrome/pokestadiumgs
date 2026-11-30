@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct unk_func_81600884_node {
     /* 0x00 */ s16 rect[4];
@@ -53,11 +52,8 @@ typedef struct unk_func_81609A90 {
 
 typedef struct Rec8160ABF0 { u8 flag; u8 lvl; u8 unk02[0x1B]; u8 unk1D; u8 unk1E[0x16]; char name[0x2C]; u8 unk60[0xC88]; } Rec8160ABF0;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 f32 fragment11_main(f32 arg0);
 f32 func_8160006C(f32 arg0);
 f32 func_816000D4(f32 arg0);
@@ -191,6 +187,5 @@ s32 func_8160BB30(s16 *arg0);
 s32 func_8160BB60(s16 *arg0, s16 *arg1);
 s32 func_8160BBCC(s16 *arg0, s16 *arg1);
 s32 func_8160BC1C(u8 *arg0);
-#endif
 
 #endif // _FRAGMENT11_H_

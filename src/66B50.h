@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     s16 unk0;
@@ -27,12 +26,8 @@ typedef struct {
     char unk5[11];
 } Struct_80065F50_sp40;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_80065F50(void);
-#endif
 
 #endif // _66B50_H_

@@ -7,7 +7,6 @@ extern f32 func_816092FC(void);
 extern f32 __sinf(f32);
 
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
@@ -171,10 +170,7 @@ void func_82800BC8(s32 arg0, f32 arg1) {
 extern f32 (*D_8160BD08)(f32);
 
 
-
-
 extern PointGrid D_828028D4;
-
 
 
 f32 func_82800E94(u8 *arg0, s16 *arg1, s32 arg2) {
@@ -271,7 +267,6 @@ extern void func_8005D9E0(s32, void *);
 // (`beq $v0,$s6`); a u8 return type emits `beq $s6,$v0`, one differing word.
 extern s32 func_8005D8CC(s32);
 extern s32 func_8004C874(s32, s32);
-
 
 
 void func_82801278(u8 *arg0, volatile s32 arg1)
@@ -930,4 +925,3 @@ void func_828027C0(u8 *arg0) {
     func_80051D64(0x14, 0);
     func_80054E48(3);
 }
-#endif

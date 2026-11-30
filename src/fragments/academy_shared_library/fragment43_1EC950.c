@@ -2,8 +2,6 @@
 #include "fragment43.h"
 
 
-#ifdef VERSION_US
-
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 
@@ -150,4 +148,3 @@ s32 func_8AC07AF4(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     }
     return 0;
 }
-#endif

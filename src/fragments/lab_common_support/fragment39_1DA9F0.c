@@ -2,7 +2,6 @@
 #include "fragment39.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_88A01C64;
 u8 *func_88A00710(s32 arg0, s16 arg1) {
     u8 *result;
@@ -190,7 +189,6 @@ extern u8 *D_88A01C60;
 extern u8 *D_88A01C64;
 
 
-
 void func_88A00D0C(s32 arg0) {
     s32 pad[2]; // FAKE: dead stack pad; DIFF 2 without it
     u16 sp3C[2]; // FAKE: 2-element array only to force the 4-byte-aligned frame slot at 0x3c; DIFF 2 as a scalar u16
@@ -283,7 +281,6 @@ extern s32 func_8800005C(void);
 extern u8 func_8006378C(u8);
 extern s32 func_88A00FD4(u8);
 extern s32 GbSave_GetRecordCapacity(s32);
-
 
 
 s32 func_88A01074(u8 arg0, u8 arg1, s32 arg2) {
@@ -431,7 +428,6 @@ void func_88A014C8(s32 arg0, u8 arg1, s8 arg2) {
 extern u8 *func_88A00710(s32 arg0, s16 arg1);
 extern u8 func_88A007BC(s32 arg0);
 extern void func_88A014C8(s32 arg0, u8 arg1, s8 arg2);
-
 
 
 void func_88A015A0(s32 arg0) {
@@ -602,4 +598,3 @@ void func_88A01990(void) {
     }
 }
 
-#endif

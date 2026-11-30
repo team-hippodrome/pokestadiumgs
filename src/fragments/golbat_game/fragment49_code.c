@@ -2,7 +2,6 @@
 #include "fragment49.h"
 
 
-#ifdef VERSION_US
 void func_86100020(s8 *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 value;
 
@@ -232,7 +231,6 @@ void func_86100728(void) {
 /* mkdraft:func_86100790 begin */
 extern s32 StageContext_GetFadeMode(void);
 extern void func_87F0277C(s32);
-
 
 
 void func_86100790(void) {
@@ -672,7 +670,6 @@ extern f32 func_86101758(f32, f32);
 extern float sqrtf(float);
 
 
-
 s32 func_86101964(f32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     u8 *node;
     u8 *result;
@@ -963,7 +960,6 @@ extern void *D_87F119DC;
 extern s32 func_86101F60(f32 *, f32 *, s32);
 
 
-
 void func_86102720(void *arg0, void *arg1, f32 arg2) {
     s32 *handle;
     f32 velX;
@@ -996,7 +992,6 @@ void func_86102720(void *arg0, void *arg1, f32 arg2) {
         ((void (*)(void *))arg1)(arg0);
     }
 }
-
 
 
 void func_86102908(void *arg0, void *arg1) {
@@ -1581,7 +1576,6 @@ void func_86103C48(void) {
 /* mkdraft:func_861044EC begin */
 extern void * D_87F119DC;
 s16 MathUtil_Atan2s(f32 y, f32 x);
-
 
 
 s32 func_861044EC(void *arg0) {
@@ -2260,7 +2254,6 @@ extern u32 func_8003570C(void);
 extern void *func_87F0328C(u8 *, s32, f32, f32, f32, f32, s32);
 
 
-
 void func_861061B0(s32 arg0) {
     /* Typed views of D_8610AD20 and D_87F119DC. Member access is load-bearing
      * for codegen: the offset load becomes the second operand of the target's
@@ -2777,7 +2770,6 @@ extern u8 D_87F15B70[];
 extern u8 D_87F119C0[];
 
 
-
 void func_86107A20(void) {
     void *pool;
     s32 i;
@@ -2998,7 +2990,6 @@ extern void func_86105508();
 extern void func_86109F58();
 extern void func_87F01F34(void *);
 extern void func_87F034CC(void *);
-
 
 
 void func_8610880C(void) {
@@ -3593,4 +3584,3 @@ void func_86109F78(void *arg0, void *arg1) {
         *(u32 *)(ptr + 0x650) = func_8003570C() % 0x169;
     }
 }
-#endif

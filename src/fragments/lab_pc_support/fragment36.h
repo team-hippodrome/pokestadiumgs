@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Fragment36Envelope {
     s16 tick, value, start, end;
@@ -34,11 +33,8 @@ typedef struct Fragment36NameEntry {
     u16 keyboard_copy[135];
 } Fragment36NameEntry;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_88700020(s32 x, s32 y, s32 character);
 s16 func_88700080(Fragment36Envelope *envelope);
 void func_88700288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
@@ -53,6 +49,5 @@ void func_88700C34(void);
 void func_88700CE4(void);
 s16 func_8870118C(s16 arg0);
 void func_88701240(void);
-#endif
 
 #endif // _FRAGMENT36_H_

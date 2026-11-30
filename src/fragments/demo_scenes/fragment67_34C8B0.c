@@ -3,7 +3,6 @@
 #include "fragment67.h"
 
 
-#ifdef VERSION_US
 extern F67DisplayRecord D_8291BE80, D_8291BE98;
 void func_800476A0(void *, s32);
 
@@ -457,4 +456,3 @@ s32 func_8291199C(s32 arg0, s32 selection) {
     main_pool_pop_state(0x474244);
     return 0;
 }
-#endif

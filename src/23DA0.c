@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "23DA0.h"
 
-#ifdef VERSION_US
 
 extern u8 D_80091B00;
 extern void func_8003121C(u8, s32, s32);
@@ -316,4 +315,3 @@ void func_800239C8(void) {
     }
 }
 
-#endif

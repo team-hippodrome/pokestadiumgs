@@ -2,7 +2,6 @@
 #include "fragment11.h"
 
 
-#ifdef VERSION_US
 void func_8160A270(u8 *arg0) {
     s32 i;
 
@@ -59,7 +58,6 @@ void func_8160A384(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* mkdraft:func_8160A438 begin */
 extern void func_8004D878(s32, s32, s32);
-
 
 
 s32 func_8160A438(u8 *arg0, s32 arg1, s32 arg2) {
@@ -411,7 +409,6 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 
 
-
 void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg6, s32 arg7, f32 scale, s32 rect) {
     s32 valid;
     s32 cond;
@@ -456,7 +453,6 @@ extern void func_8004B2CC(s32, s32, s16, s16, s32, s32, s32, s32);
 extern void func_8004B314(s32, s32, s16, s16);
 extern void func_8160ABF0(s32, s32, void *, void *, s32, s32, f32, s32, s32, s32);
 extern s32 func_8160A8DC(u8 *);
-
 
 
 void func_8160B3E0(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13) {
@@ -607,4 +603,3 @@ s32 func_8160B9A0(u8 *arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-#endif

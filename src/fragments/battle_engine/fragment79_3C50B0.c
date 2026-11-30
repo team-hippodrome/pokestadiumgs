@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern u8 *D_841951F8[];
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
@@ -28,17 +27,13 @@ void BattleMoveState_RefreshSelectedStats(u8 side) {
     ((MoveStatSide *)D_8419EE00)[side].records[D_841951F8[side][10]].unk_0B = D_84195200[side][1];
     ((MoveStatSide *)D_8419EE00)[1 - side].records[D_841951F8[1 - side][10]].unk_0B = D_84195200[1 - side][1];
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleMoveState_RefreshSelectedStats(u8);
 void func_84155A1C(void) {
     BattleMoveState_RefreshSelectedStats(0);
     BattleMoveState_RefreshSelectedStats(1);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleMoveState_CopySelectedMoves(u8 side) {
     u8 *base;
     u8 *current;
@@ -54,9 +49,7 @@ void BattleMoveState_CopySelectedMoves(u8 side) {
         current[i + 1] = selected[i + 1];
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062D5C(u8);
 extern u8 func_80062D20(u8);
 void BattleMoveState_RecordMoveAgainstSlot(u8 side, u8 selected, u8 opposing, u8 move) {
@@ -78,9 +71,7 @@ void BattleMoveState_RecordMoveAgainstSlot(u8 side, u8 selected, u8 opposing, u8
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84156674(u8, u8, u8);
 void BattleMoveState_ApplySelectedMoveEffects(u8 side, u8 move) {
     u8 effect;
@@ -105,9 +96,7 @@ void BattleMoveState_ApplySelectedMoveEffects(u8 side, u8 move) {
     }
     BattleMoveState_RecordMoveAgainstSlot(side, selected, opposing, move);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleMoveState_UpdateMoveSlot(u8 side, u8 slot) {
     u8 selected;
     u8 move;
@@ -120,15 +109,11 @@ void BattleMoveState_UpdateMoveSlot(u8 side, u8 slot) {
         BattleMoveState_ApplySelectedMoveEffects(side, move);
     }
 }
-#endif
 
-#ifdef VERSION_US
 u8 func_84155D5C(u8 arg0, u8 arg1, u8 arg2) {
     return D_8419EE17[arg0 * 0x132 + arg1 * 0x18 + arg2];
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_84154B24(void);
 extern s32 func_800630C0(u8);
 u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
@@ -166,9 +151,7 @@ u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
     }
     return best_move;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *func_8414A3A0(u8);
 
 extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
@@ -212,9 +195,7 @@ void func_84155F28(u8 arg0, u8 arg1) {
     record->special_attack = Pokemon_CalculateStat(4, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
     record->special_defense = Pokemon_CalculateStat(5, party[0], ((0U - context[4]) << 8) + 0xFF00, party[29], *(u16 *)(party + 22));
 }
-#endif
 
-#ifdef VERSION_US
 void BattleMoveState_RefreshSelectedMoves(u8 side) {
     u8 *base;
     u8 *current;
@@ -230,9 +211,7 @@ void BattleMoveState_RefreshSelectedMoves(u8 side) {
         current[i + 1] = selected[i + 1];
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleMoveState_CopyPartyStatToRecord(u8 side, u8 slot, u8 stat) {
     u8 *party;
 
@@ -255,9 +234,7 @@ void BattleMoveState_CopyPartyStatToRecord(u8 side, u8 slot, u8 stat) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84155F28(u8, u8);
 void func_84156464(u8 arg0) {
     s32 i;
@@ -269,9 +246,7 @@ void func_84156464(u8 arg0) {
     }
     BattleMoveState_RefreshSelectedMoves(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84156464(u8);
 void func_84156510(void) {
     s32 i;
@@ -281,77 +256,52 @@ void func_84156510(void) {
         i += 1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_84156550(void) {
     return D_8419EE00;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_8415655C(u8 arg0) {
     return D_8419EE00 + arg0 * 0x132;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_84156590(u8 arg0, u8 arg1) {
     return D_8419EE00 + arg0 * 0x132 + arg1 * 0x18 + 0x12;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_841565E0(u8 arg0) {
     return D_8419EE00 + arg0 * 0x132 + 2;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2) {
     return (D_8419EE12[arg0 * 0x132 + arg1 * 0x18] & arg2) != 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84156674(u8 arg0, u8 arg1, u8 arg2) {
     D_8419EE00[arg0 * 0x132 + arg1 * 0x18 + 0x12] |= arg2;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841566D0(u8 arg0, u8 arg1, u8 arg2) {
     D_8419EE00[arg0 * 0x132 + arg1 * 0x18 + 0x12] &= ~arg2;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84156730(u8 arg0, u8 arg1) {
     D_8419EE00[arg0 * 0x132] |= arg1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84156774(u8 arg0, u8 arg1) {
     return (D_8419EE00[arg0 * 0x132] & arg1) != 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841567B8(u8 arg0, u8 arg1) {
     D_8419EE00[arg0 * 0x132] &= ~arg1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84156800(s32 arg0, s32 arg1) {
     return arg0;
 }
-#endif
 
 void func_8415680C(void) {
 }
 
-#ifdef VERSION_US
 void func_84156814(void) {}
-#endif

@@ -2,7 +2,6 @@
 #include "fragment64.h"
 
 
-#ifdef VERSION_US
 extern void func_87F09120(Gfx **, u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_87F09504(Gfx **, u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 main_pool_get_available(void);
@@ -277,4 +276,3 @@ void func_87F08EEC(u16 arg0, u16 arg1, u8 arg2, u8 arg3, f32 arg4, f32 arg5, s32
 s32 func_87F08F58(s32 arg0, s32 arg1) {
     return func_87F08D6C((void *)arg0, 0, 0.0f, 0.0f, arg1, 0);
 }
-#endif

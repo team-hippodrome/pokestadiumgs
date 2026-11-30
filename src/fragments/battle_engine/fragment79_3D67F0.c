@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 // Translation unit for the double-texture trails (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_356730.c). Its .text starts at 0x84166F60 and its
 // .rodata at the 16-byte-aligned 0x8418C910; the three zero words after func_84166A64's
@@ -471,4 +470,3 @@ Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
 
     return gfx;
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 
@@ -59,16 +58,11 @@ typedef struct Copy8_80050994 { u8 bytes[8]; } Copy8_80050994;
 
 typedef struct Copy8_80050B40 { u8 bytes[8]; } Copy8_80050B40;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_8004EC7C(s16 x, s16 y);
 void func_8004EE30(u8 *arg0, const u8 *arg1);
-#endif
 void func_8004EE94(void);
-#ifdef VERSION_US
 void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *texture);
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y);
 void UiImageNode_SetRenderState(u8 *node);
@@ -90,6 +84,5 @@ u8 * GbTower_LoadPartyIcons(void);
 void func_80050994(void *arg0);
 void * GbTower_RecvExitMesg(void);
 void func_80050B40(void *arg0);
-#endif
 
 #endif // _4F800_H_

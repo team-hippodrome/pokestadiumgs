@@ -2,8 +2,6 @@
 #include "fragment36.h"
 
 
-#ifdef VERSION_US
-
 /* The 412-byte name-entry state allocated by func_88700364. */
 
 extern Fragment36NameEntry *D_88701E00;
@@ -284,7 +282,6 @@ extern Fragment36NameEntry *D_88701E00;
 extern void *D_80087200;
 
 
-
 void func_88700CE4(void) {
     s16 previous_position[2];
     s16 old_cursor;
@@ -455,7 +452,6 @@ extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
-
 void func_88701240(void) {
     u8 pad[16];  // FAKE: the function has no 16-byte object of its own; the local only
                  // widens the frame from 0x58 to retail's 0x68 while texture stays at 0x54.
@@ -584,4 +580,3 @@ void func_88701240(void) {
     func_8004B314(func_8870118C(D_88701E00->keyboard_column) - 8,
                   func_887011E8(D_88701E00->keyboard_row) - 8, 0x20, 0x20);
 }
-#endif

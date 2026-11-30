@@ -2,10 +2,8 @@
 #include "fragment23.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_82A00020 begin */
 extern f32 D_80087E50[];
-
 
 
 void func_82A00020(void)
@@ -133,7 +131,6 @@ void func_82A001DC(x0, y0, x1, y1)
     gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
-
 
 
 // One 0x10-byte record per D_82A01990 slot in D_82A019C8.
@@ -347,7 +344,6 @@ s32 func_82A00A90(void *arg0) {
 
 /* mkdraft:func_82A00ABC begin */
 extern s32 func_82A00A04(s32, s32);
-
 
 
 s32 func_82A00ABC(s32 arg0, u8 *arg1) {
@@ -681,4 +677,3 @@ s32 fragment23_main(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4641544C);
     return 0;
 }
-#endif

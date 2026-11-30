@@ -2,7 +2,6 @@
 #include "fragment15.h"
 
 
-#ifdef VERSION_US
 void func_83F00020(void) {
     D_83F003F0 = 0;
 }
@@ -153,4 +152,3 @@ s32 func_83F002F4(s32 arg0, M2C_UNK arg1) {
     main_pool_pop_state(0x4C475657);
     return 0;
 }
-#endif

@@ -1,7 +1,6 @@
 #include "229E0.h"
 #include "36300.h"
 
-#ifdef VERSION_US
 
 void func_80035700(u32 seed) {
     D_80124D50 = seed;
@@ -867,4 +866,3 @@ u32 Color_AdjustRGBA8(u32 word, S1_arg1_func_80010CA8 adjustment) {
     return color.rgba;
 }
 
-#endif

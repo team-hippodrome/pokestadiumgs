@@ -2,7 +2,6 @@
 #include "fragment14.h"
 
 
-#ifdef VERSION_US
 extern u8 D_8009F860;
 
 s32 func_81306EE0(u8 *arg0, s32 arg1) {
@@ -872,10 +871,6 @@ void func_813091E0(void *arg0) {
 extern void func_800226C0(s32);
 
 
-
-
-
-
 void func_8130924C(void *arg0) {
     struct S {
         u8 pad0[0x137A8];
@@ -926,7 +921,6 @@ extern void func_800226C0(s32);
 // Record table at the object base: 0x18-byte entries. Byte 8 is the scan flag the do-while
 // loop tests (a non-zero entry ends the search); byte 9 is copied to the object's 0x137F9 byte
 // and is also where that byte is stored back, into the entry the scan started from.
-
 
 
 void func_81309394(void *arg0) {
@@ -1067,7 +1061,6 @@ void func_813096B4(void *arg0) {
 /* mkdraft:func_81309740 begin */
 extern s32 func_8130785C(void *, void *, s32);
 extern void func_800226C0(s32);
-
 
 
 void func_81309740(void *arg0, s32 arg1, s32 arg2) {
@@ -1375,4 +1368,3 @@ void func_8130A044(void *arg0, void *arg1) {
     func_81600A34(arg1, arg0, dirty, x, y, 0x224, 0x9F);
 }
 #undef ST
-#endif

@@ -2,7 +2,6 @@
 #include "fragment79.h"
 
 
-#ifdef VERSION_US
 extern void func_8414FC30(u8 *, u8);
 extern void func_84150268(u8 *, u8);
 extern void func_8414D198(u8 *, u8);
@@ -26,7 +25,6 @@ void func_84150330(u8 *, u8);
 void func_84154820(u8, u8);
 u8 func_84154B24(void);
 void func_841557B0(void);
-
 
 
 void func_8414EE88(u8 *arg0) {
@@ -93,7 +91,6 @@ extern void func_84154820(u8, u8);
 extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8 arg0);
 extern void func_841557B0(void);
-
 
 
 void func_8414EFF0(u8 *arg0) {
@@ -165,4 +162,3 @@ void func_8414EFF0(u8 *arg0) {
     func_841557B0();
 }
 /* mkdraft:func_8414EFF0 end */
-#endif

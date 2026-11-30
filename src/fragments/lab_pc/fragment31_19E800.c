@@ -2,7 +2,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
 extern s32 D_882345F4;
 extern s32 D_880068B8;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -374,4 +373,3 @@ void func_8822BE00(u8 arg0) {
                                                       0) * 0x4C];
     *(s32 *)D_880068B4 = 0;
 }
-#endif

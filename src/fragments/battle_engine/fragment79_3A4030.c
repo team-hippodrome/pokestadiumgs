@@ -30,7 +30,6 @@ extern void (*D_84185EB0[])(void);
 extern void *func_8004C874(s32, s32);
 extern void func_841383B4(u8, u8, u8);
 
-#ifdef VERSION_US
 extern void func_841383B4(u8,u8,u8);
 extern void func_84126CD0(void);
 extern void func_84134CBC(u8 arg0, u8 arg1);
@@ -39,38 +38,24 @@ extern void * D_841951F0;
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
 void func_841347A0(void *arg0){u8 v;func_8413425C();func_84137DB8();((u8*)D_841951F0)[0x9C7]=(u8)0;do{((u8*)D_84195208[0])[0x28]=(u8)0;((u8*)D_84195208[1])[0x28]=(u8)0;((u8*)D_841951F8[0])[0x10]=(u8)0;((u8*)D_841951F8[1])[0x10]=(u8)0;D_841951C8=0;func_841362C8((u8)0);func_841362C8((u8)1);func_84131760();func_84137DB8();v=(u8)func_84134098((u8)0);func_841383B4((u8)v,(u8)func_84134098((u8)1),(u8)0);func_84126CD0();func_84134CBC((u8)0,(u8)0x5A);func_84136CA8();func_841343FC();func_84133440();func_84137DB8();}while(D_841951DC==0);}
-#endif
 
-#ifdef VERSION_US
 void func_841348C0(void) {
     osCreateMesgQueue(&D_84195164, &D_84195160, 1);
     osCreateThread(&D_84193FB0, 0xC, func_841347A0, NULL, &D_84195160, 0x19);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134920(void) { extern OSThread D_84193FB0; osStartThread(&D_84193FB0); }
-#endif
 
-#ifdef VERSION_US
 void func_84134944(void) { extern OSThread D_84193FB0; osDestroyThread(&D_84193FB0); }
-#endif
 
-#ifdef VERSION_US
 s32 func_84134968(void) { extern OSMesgQueue D_84195164; return osRecvMesg(&D_84195164, NULL, 1); }
-#endif
 
-#ifdef VERSION_US
 void Display_QueueFramebufferRequest_fragment79(OSMesg arg0) {
     osSendMesg(&D_84195164, arg0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_841349C0(f32 arg0) { s32 value = (s32)arg0; f64 fraction = (f64)(arg0 - (f32)value); return fraction >= 0.5 ? value + 1 : value; }
-#endif
 
-#ifdef VERSION_US
 s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2) {
     if (arg0 == 0xFFFF) {
         return 0;
@@ -86,12 +71,8 @@ s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 #include "color_adjustment.h"
-
-
 
 
 /* The prefix used here; the full snapshot occupies 640 bytes. */
@@ -140,25 +121,19 @@ void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
         end = (struct BattleHeaderPartyView **)D_84195200 + 2;
     } while (party != end);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 extern u8 D_84195280[];
 void func_84134CBC(u8 arg0, u8 arg1) {
     BattleSnapshot_InitializeHeader(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 s32 func_84134D04(void) {
     return *(u16 *)(&D_84195280[D_84195280[0x4D81] * 0x280 + 4]);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 void func_84134D28(u8 arg0, u8 arg1) {
     s32 idx = D_84195280[0x4D81] - 1;
@@ -167,9 +142,7 @@ void func_84134D28(u8 arg0, u8 arg1) {
     }
     BattleSnapshot_InitializeHeader(D_84195280 + idx * 0x280, arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84186160[];
 extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
 void func_84134D80(u8 arg0, u8 arg1, u8 arg2) {
@@ -180,21 +153,15 @@ void func_84134D80(u8 arg0, u8 arg1, u8 arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134DD8(u8 arg0) {
     D_84195280[D_84195280[0x4D81] * 0x280 + 8] = arg0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134E00(u8 arg0) {
     D_84195280[D_84195280[0x4D81] * 0x280 + 9] |= arg0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 void func_84134E30(s32 arg0) {
     s32 *home;
@@ -202,9 +169,7 @@ void func_84134E30(s32 arg0) {
     D_84195280[D_84195280[0x4D81] * 0x280 + 9] &= 0xFFF8;
     D_84195280[D_84195280[0x4D81] * 0x280 + 9] |= arg0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84186160[];
 void func_84134E7C(u8 arg0, u8 arg1) {
     if (arg0 < 4) {
@@ -216,9 +181,7 @@ void func_84134E7C(u8 arg0, u8 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134EC8(u8 arg0) {
     s32 index;
     u8 *record;
@@ -229,9 +192,7 @@ void func_84134EC8(u8 arg0) {
     record = D_84195280 + index * 0x280;
     record[9] |= arg0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84186160[];
 void func_84134F0C(u8 arg0, u8 arg1) {
     if (arg0 < 4) {
@@ -240,42 +201,30 @@ void func_84134F0C(u8 arg0, u8 arg1) {
         if (ptr != NULL) base[1] |= arg1;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134F50(u8 *arg0, u8 arg1, u8 arg2) {
     *(u16 *)((u8 *)arg0 + ((u32)arg1 << 4) + 0x12) |= (u16)(u8)arg2;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134F78(u8 arg0, u8 arg1) {
     func_84134F50(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134FC0(u8 *arg0, u8 arg1, u8 arg2) {
     *(u16 *)((u8 *)arg0 + (arg1 << 4) + 0x12) = *(u16 *)((u8 *)arg0 + (arg1 << 4) + 0x12) & ~(u16)(u8)arg2;
 }
-#endif
 
-#ifdef VERSION_US
 void func_84134FEC(u8 arg0, u8 arg1) {
     func_84134FC0(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84135034(u8 arg0, u8 arg1) {
     u8 *ptr = &D_84195280[D_84195280[0x4D81] * 0x280];
     ptr += 8;
     ptr[2] = arg0;
     ptr[3] = arg1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 void func_84135068(u8 arg0, u8 arg1) {
     s32 idx = D_84195280[0x4D81] - 1;
@@ -285,9 +234,7 @@ void func_84135068(u8 arg0, u8 arg1) {
     D_84195280[idx * 0x280 + 0xA] = arg0;
     D_84195280[idx * 0x280 + 0xB] = arg1;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841350AC(u8 arg0, u8 arg1, u8 arg2) {
     if (arg0 < 4) {
         u8 *ptr = D_84186160[arg0];
@@ -298,9 +245,7 @@ void func_841350AC(u8 arg0, u8 arg1, u8 arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 #include "color_adjustment.h"
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern void * D_841951F8[];
@@ -322,9 +267,7 @@ void BattleSnapshot_SetPartyMember(u8 *snapshot, u8 side, u8 index) {
     *(u16 *)(dst + 14) = *(u16 *)(party + 38);
     *(u16 *)(dst + 16) = party[36];
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_841351EC(void *arg0, u8 arg1) {
@@ -336,15 +279,11 @@ void func_841351EC(void *arg0, u8 arg1) {
     *(u16 *)(dst + 0x14) = *(u16 *)(D_84195200[arg1] + 0x16);
     *(struct WordCopy *)(dst + 0x18) = *(struct WordCopy *)(D_84195208[arg1] + 0x50);
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413523C(u8 arg0, u8 arg1) {
     BattleSnapshot_SetPartyMember(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSnapshot_SetPartyMember(u8 *, u8, u8);
 extern u8 D_84195280[];
 void func_84135284(u8 arg0, u8 arg1) {
@@ -354,9 +293,7 @@ void func_84135284(u8 arg0, u8 arg1) {
     }
     BattleSnapshot_SetPartyMember(D_84195280 + idx * 0x280, arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 extern void func_841351EC(void *, u8);
 void func_841352DC(u8 arg0) {
@@ -368,9 +305,7 @@ void func_841352DC(u8 arg0) {
 }
 void func_841352DC_padding1(void) {}
 void func_841352DC_padding2(void) {}
-#endif
 
-#ifdef VERSION_US
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_84135338(u8 arg0) {
     func_84147228(0, arg0, 0, 0xB, 3);
@@ -382,18 +317,14 @@ void func_84135338(u8 arg0) {
     func_84147228(2, arg0, 0, 4, 4);
     func_84147228(3, arg0, 0, 4, 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern u16 D_84199D86;
 extern u8 D_8418615C, D_8419A006, D_8419A007, D_84199D82;
 extern void _bzero(void *, s32);
 extern void BattleSnapshot_InitializeHeader(u8 *, u8, u8);
 extern u8 * D_84195200[];
 void func_8413543C(void){if(D_84199D86==0&&D_8418615C==0){_bzero(D_84199D80,0x280);if(D_8419A006==0&&(D_84195200[0][0x24]&0x27))D_8419A006++;if(D_8419A006==1&&(*(u8*)((u8*)D_84195204+0x24)&0x27))D_8419A006++;switch(D_8419A006){case 0:BattleSnapshot_InitializeHeader(D_84199D80,0,0x62);break;case 1:BattleSnapshot_InitializeHeader(D_84199D80,1,0x62);break;case 2:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5C);break;case 3:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5D);break;case 4:BattleSnapshot_InitializeHeader(D_84199D80,0,0x60);break;case 5:BattleSnapshot_InitializeHeader(D_84199D80,0,0x61);break;case 6:BattleSnapshot_InitializeHeader(D_84199D80,1,0x60);break;case 7:BattleSnapshot_InitializeHeader(D_84199D80,1,0x61);break;case 8:BattleSnapshot_InitializeHeader(D_84199D80,0,0x5E);break;case 9:BattleSnapshot_InitializeHeader(D_84199D80,0,0x64);break;case 10:BattleSnapshot_InitializeHeader(D_84199D80,0,D_8419A007?0x63:0x5F);break;case 11:BattleSnapshot_InitializeHeader(D_84199D80,1,D_8419A007?0x63:0x5F);break;}D_8419A006++;if(D_8419A006>=0xC){D_8419A007=0;D_8419A006=2;}D_84199D82=1;}D_8419A005=1;}
-#endif
 
-#ifdef VERSION_US
 s32 func_84135700(void) {
     if (*(u16 *)(D_84195280 + 0x4B36) != 0) {
         return 0;
@@ -403,9 +334,7 @@ s32 func_84135700(void) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_8413573C(void) {
     if (D_8419A004 != 0) {
         if (D_84199FFC != 0) return 0;
@@ -413,9 +342,7 @@ s32 func_8413573C(void) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 s32 func_84135778(void) {
     if ((u8)D_8419A005 != 0) {
@@ -435,14 +362,10 @@ s32 func_84135778(void) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8419A006;
 void func_84135808(u8 *arg0) { if (arg0[2] != 0) { switch (*(u16 *)(arg0 + 4)) { case 0x21: case 0x23: case 0x24: case 0x29: case 0x2A: case 0x2B: case 0x2D: case 0x2E: case 0x2F: D_8419A006 = 0; break; } } }
-#endif
 
-#ifdef VERSION_US
 extern void StageFade_StartFromTransparent(u8);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_8413584C(u8 arg0) {
@@ -451,9 +374,7 @@ void func_8413584C(u8 arg0) {
     func_84147228(0x1D, 0U, 0, 4, 4);
     D_84195278 = 7;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_84186174;
 
 // D_84195280 starts with 0x280-byte records. func_84134CBC and its siblings fill the record at
@@ -477,9 +398,7 @@ void func_841358B0(void) {
         D_8419A004 = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84135778();
 extern void func_841358B0();
 
@@ -489,9 +408,7 @@ void func_84135998(void) {
         D_8419A005 = 0;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8413543C();
 void func_841359D0(void) {
     switch (D_84195278) {                           /* irregular */
@@ -504,9 +421,7 @@ void func_841359D0(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_800472E0(u8 *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
@@ -526,16 +441,12 @@ void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSnapshot_AppendText(u8 *, u16);
 void func_84135B00(u16 arg0) {
     BattleSnapshot_AppendText(&D_84195280[D_84195280[0x4D81] * 0x280], arg0);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84135B40(u16 arg0) {
     s32 index = D_84195280[0x4D81] - 1;
     if (index < 0) {
@@ -543,9 +454,7 @@ void func_84135B40(u16 arg0) {
     }
     BattleSnapshot_AppendText(D_84195280 + index * 0x280, arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84186160[];
 extern void BattleSnapshot_AppendText(u8 *, u16);
 void func_84135B8C(u8 arg0, u16 arg1) {
@@ -556,9 +465,7 @@ void func_84135B8C(u8 arg0, u16 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     s32 sp2C;
@@ -574,17 +481,13 @@ void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     *(s16 *)&s0[0x84] = arg2;
     *(u16 *)&s0[0x86] = arg3;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 extern void func_84135BDC(void *, u8, s16, u16, u16);
 void func_84135C78(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_84135BDC(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2, arg3);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84135BDC(void *, u8, s16, u16, u16);
 void func_84135CD4(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 var_v0;
@@ -595,9 +498,7 @@ void func_84135CD4(u8 arg0, s16 arg1, u16 arg2, u16 arg3) {
     }
     func_84135BDC(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32) arg3);
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 s32 func_84135D3C(u8 *arg0, u8 *arg1) {
     if ((arg0[2] == 0) && (arg1[2] != 0)) {
@@ -614,9 +515,7 @@ s32 func_84135D3C(u8 *arg0, u8 *arg1) {
     }
     return 1 - ((func_8003570C() & 1) * 2);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84135DD8(u8 arg0, u8 arg1, u8 arg2) {
     u8 *p = &arg0;
     s32 result = 0;
@@ -627,9 +526,7 @@ s32 func_84135DD8(u8 arg0, u8 arg1, u8 arg2) {
     } else if (arg1 == arg2) result = 1;
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_84135E4C(u8 arg0, u8 arg1, u8 arg2) {
     typedef struct {
         u32 unk00;
@@ -657,9 +554,7 @@ u8 *func_84135E4C(u8 arg0, u8 arg1, u8 arg2) {
     }
     return best;
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_8003570C(void);
 s32 func_84135F94(u8 *arg0) {
     s32 result;
@@ -683,9 +578,7 @@ s32 func_84135F94(u8 *arg0) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
 extern void * D_841951F8[];
 s32 func_84136014(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
@@ -704,17 +597,13 @@ s32 func_84136014(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 extern s32 func_84136014(void *, u8, s16, u16, s32, s32);
 s32 func_841360C0(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     return func_84136014(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2, arg3, arg4);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84136014(void *, u8, s16, u16, s32, s32);
 s32 func_84136124(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     s32 var_v0;
@@ -725,9 +614,7 @@ s32 func_84136124(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4) {
     }
     return func_84136014(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32) arg3, (s32) arg4);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84136014(void *, u8, s16, u16, s32, s32);
 extern u8 * D_84186160[];
 s32 func_84136194(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5) {
@@ -737,9 +624,7 @@ s32 func_84136194(u8 arg0, u8 arg1, s16 arg2, u16 arg3, u8 arg4, u8 arg5) {
     if (ptr == 0) return 0;
     func_84136014(ptr, arg1, arg2, arg3, arg4, arg5);
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 void func_84136218(u8 arg0, u8 arg1) {
     u8 *ptr = (u8 *)D_841951F8[arg0];
@@ -749,22 +634,16 @@ void func_84136218(u8 arg0, u8 arg1) {
         base[1] |= mask;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_84136294(u8 arg0, u8 arg1) {
     u8 *p = (u8 *)(u32)D_8419A020 + (arg0 << 6);
     return (*(u32 *)p & (1 << arg1)) != 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841362C8(u8 arg0) {
     *(u32 *)(D_8419A024 + ((u32)arg0 << 6)) = 0;
 }
-#endif
 
-#ifdef VERSION_US
 void func_841362E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     u8 *p = (u8 *)D_8419A020 + (arg0 << 6);
     u8 *entry = p;
@@ -777,9 +656,7 @@ void func_841362E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     entry[3] = ((u8 *)&arg4)[3];
     p[8] = p[8] + 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841362E4(u8, u8, u8, u8, s32);
 void func_84136354(u8 arg0) {
     func_841362E4(arg0, 1, 1, 0, 0xC);
@@ -790,9 +667,7 @@ void func_84136354(u8 arg0) {
     func_841362E4(arg0, 6, 4, 0, 0x11);
     func_841362E4(arg0, 7, 3, 0, 0x12);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80049D9C(u8 *, u8 *, u8 *, u8 *);
 void BattleText_CollectEntriesForSide(u8 side) {
     s32 text_id;
@@ -817,9 +692,7 @@ void BattleText_CollectEntriesForSide(u8 side) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleText_CollectEntriesForSide(u8);
 extern void * D_841951F8[];
 void func_84136564(void) {
@@ -832,9 +705,7 @@ void func_84136564(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_841365F4(u8 *arg0, u8 arg1, s16 arg2) {
     u8 *base;
     base = arg0 + 0x68;
@@ -847,17 +718,13 @@ void func_841365F4(u8 *arg0, u8 arg1, s16 arg2) {
     *(s16 *)(base + 0x18A) = arg2;
 }
 
-#endif
 
-#ifdef VERSION_US
 extern void func_841365F4(u8 *, u8, s16);
 extern u8 D_84195280[];
 void func_84136678(u8 arg0, s16 arg1) {
     func_841365F4(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 void func_841366C4(u8 arg0, s16 arg1) {
     s32 var_v0;
 
@@ -867,9 +734,7 @@ void func_841366C4(u8 arg0, s16 arg1) {
     }
     func_841365F4(D_84195280 + (var_v0 * 640), arg0, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841365F4(u8 *, u8, s16);
 extern u8 * D_84186160[];
 void func_84136720(u8 arg0, u8 arg1, s16 arg2) {
@@ -880,9 +745,7 @@ void func_84136720(u8 arg0, u8 arg1, s16 arg2) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern f32 func_8000B770(f32);
 void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4) {
     struct Change *change;
@@ -931,17 +794,13 @@ void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 ar
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
 void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     BattleSnapshot_SetSideChange(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2, arg3);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSnapshot_SetSideChange(void *, u8, s16, s16, u8);
 void func_84136AF8(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     s32 var_v0;
@@ -952,26 +811,20 @@ void func_84136AF8(u8 arg0, s16 arg1, s16 arg2, u8 arg3) {
     }
     BattleSnapshot_SetSideChange(D_84195280 + (var_v0 * 0x280), arg0, arg1, arg2, (s32) arg3);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84136B60(void *arg0, u8 arg1, s16 arg2, u16 arg3) {
     u8 *ptr = (u8 *)arg0 + arg1 * 6;
     *(s16 *)(ptr + 0x5C) = arg2;
     *(u16 *)(ptr + 0x60) = arg3;
     *(u16 *)(ptr + 0x5E) = 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 extern void func_84136B60(void *, u8, s16, u16);
 void func_84136B9C(u8 arg0, s16 arg1, u16 arg2) {
     func_84136B60(&D_84195280[D_84195280[0x4D81] * 0x280], arg0, arg1, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 extern void func_84136B60(void *, u8, s16, u16);
 void func_84136BEC(u8 arg0, u16 arg1, u16 arg2) {
@@ -981,9 +834,7 @@ void func_84136BEC(u8 arg0, u16 arg1, u16 arg2) {
     }
     func_84136B60(D_84195280 + idx * 0x280, arg0, arg1, arg2);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84136B60(void *, u8, s16, u16);
 extern u8 * D_84186160[];
 void func_84136C48(u8 arg0, u8 arg1, s32 arg2, u16 arg3) {
@@ -997,9 +848,7 @@ void func_84136C48(u8 arg0, u8 arg1, s32 arg2, u16 arg3) {
         func_84136B60(ptr, arg1, arg2, arg3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 void BattleRecord_AdvanceWriteSlot(void) {
     D_84195280[19841] += 1;
@@ -1008,26 +857,18 @@ void BattleRecord_AdvanceWriteSlot(void) {
     }
     _bzero(&D_84195280[D_84195280[19841] * 640], 640);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[]; u8 *func_84136D00(void) { return &D_84195280[D_84195280[0x4D80] * 0x280]; }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[]; u8 *func_84136D20(void) { return &D_84195280[D_84195280[0x4D81] * 0x280]; }
-#endif
 
-#ifdef VERSION_US
 void func_84136D40(u8 arg0) {
     extern u8 *D_84186160[];
     if (arg0 < 4) {
         D_84186160[arg0] = &D_84195280[D_84195280[0x4D81] * 0x280];
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 *D_84186164, *D_84186168, *D_8418616C;
 extern u8 * D_84186160[];
 // Snapshot destinations selected by func_84136D40 and read by the per-side writers.
@@ -1042,9 +883,7 @@ void func_84136D84(void) {
         index++;
     } while (index < 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84199D81;
 extern u8 D_84195218[];
 
@@ -1140,9 +979,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8002B5B0(u8, u32);
 extern void func_8002B490(u8);
 extern void func_8002BE44(u8);
@@ -1173,9 +1010,7 @@ void func_84137404(u8 arg0, u16 arg1) {
             break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84137404(u8, u16); extern void func_8002C2E0(u8);
 void func_841374D0(void *arg0) {
     s32 i;
@@ -1185,9 +1020,7 @@ void func_841374D0(void *arg0) {
     }
     func_8002C2E0(*(u8 *)((u8 *)arg0 + 0x180));
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413753C(void *arg0) {
     func_84147228(0x11, 0U, 0, 6, (s32) (*(u8 *)((u8 *)(arg0) + (0x80))));
     func_84147228(0x11, 0U, 0, 8, (s32) (*(u8 *)((u8 *)(arg0) + (0x81))));
@@ -1199,9 +1032,7 @@ void func_8413753C(void *arg0) {
     func_84147228(0x12, 0U, 0, 0xF, 0);
     func_84147228(0x12, 0U, 0, 0xA, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_841484CC(u8, u8, u8, u8);
 void func_84137648(void) {
     if (func_841484CC(0x11, 0, 0, 1) == 0) {
@@ -1209,17 +1040,13 @@ void func_84137648(void) {
         func_84147228(0x12, 0U, 0, 4, 3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_841376B0(void *arg0) {
     func_84147228(0x10, 0U, 0, 8, (s32) (*(u8 *)((u8 *)(arg0) + (0x181))));
     func_84147228(0x10, 0U, 0, 3, 0);
     func_84147228(0x10, 0U, 0, 0xA, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84147228(u8, u8, u8, u8, s32);
 s32 func_8413771C(void) {
     s32 result = 0;
@@ -1229,9 +1056,7 @@ s32 func_8413771C(void) {
     }
     return result;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84199D81;
 void BattleSnapshot_UpdateDisplay(void) {
     if (D_84199D81 & 1) {
@@ -1275,9 +1100,7 @@ void BattleSnapshot_UpdateDisplay(void) {
     }
     func_84137648();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195218[];
 void BattleSnapshot_ApplySideChanges(u8 *arg0) {
     struct Change { u16 unk00, value, maximum, status, dvs, active; f32 delta; void *name; u8 unk14, unk15, kind, unk17; };
@@ -1325,9 +1148,7 @@ void BattleSnapshot_ApplySideChanges(u8 *arg0) {
     }
     *(u16 *)(arg0 + 6) = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195280[];
 void func_84137BD4(void) {
     u8 *destination = D_84199D80;
@@ -1341,9 +1162,7 @@ void func_84137BD4(void) {
     }
     BattleSnapshot_ApplySideChanges(destination);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84134E30(s32); extern u8 D_84199D81; extern u8 D_8418548C[];
 void func_84137CA4(void) {
     u8 *addr = &D_84199D81;
@@ -1365,9 +1184,7 @@ void func_84137CA4(void) {
         *addr = flags;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_84137D04(u8 arg0) {
     if (*(f32 *)(D_8419521C + arg0 * 24) > 0.0f) {
@@ -1378,9 +1195,7 @@ void func_84137D04(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_80023A3C(s32, s32, s32);
 extern struct unk_D_84195248 D_84195248[2];
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -1418,9 +1233,7 @@ void func_84137DB8(void) {
         func_84134968();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
 void func_84137ED4(u8 arg0) {
@@ -1474,16 +1287,12 @@ void func_84137ED4(u8 arg0) {
         func_84147228(2, arg0, 0, 4, 0x10);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_84138364(u8 arg0) {
     func_84147228(1, arg0, 0, 0xB, 0);
     func_84147228(1, arg0, 0, 4, 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern struct unk_D_8419A008 D_8419A008[];
 extern s32 D_84186170;
 extern void func_8002B47C(u16, u16);
@@ -1509,14 +1318,10 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
     }
     func_84134968();
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195218[];
 void func_84138530(u8 arg0, u8 *arg1) { struct Record { void *ptr; f32 value; u16 field8; u16 fieldA; u16 fieldC; u8 fieldE; u8 fieldF; u8 pad[8]; }; struct Record *record = (struct Record *)D_84195218 + arg0; record->ptr = arg1 + 0x34; record->value = *(u16 *)(arg1 + 0x26); record->field8 = *(u16 *)(arg1 + 0x28); record->fieldA = arg1[0x24]; record->fieldC = *(u16 *)(arg1 + 0x16); record->fieldF = arg1[0]; record->fieldE = arg1[0x1D]; }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F0;
 void func_841385A8(u8 arg0, u8 arg1) {
     struct State { u8 pad[0x9D8]; u8 *items; };
@@ -1526,9 +1331,7 @@ void func_841385A8(u8 arg0, u8 arg1) {
         (((struct State *)D_841951F0)->items + D_8419527C)[4] = arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F0;
 s32 func_8413860C(u8 arg0) {
     s32 selected;
@@ -1546,9 +1349,6 @@ s32 func_8413860C(u8 arg0) {
         return result;
     }
 }
-#endif
-
-#ifdef VERSION_US
 
 
 void func_84138658(void) {
@@ -1597,9 +1397,7 @@ void func_84138658(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 s32 func_8413882C(u8 arg0, u8 arg1) {
     u8 *ptr = D_841951F8[arg0];
@@ -1612,9 +1410,7 @@ s32 func_8413882C(u8 arg0, u8 arg1) {
     }
     return 1;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195208[];
 s32 func_8413888C(u8 arg0) {
     u8 *ptr = D_84195208[arg0];
@@ -1645,9 +1441,7 @@ s32 func_8413888C(u8 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 * D_84195208[];
 s32 func_84138960(u8 arg0) {
     s32 result = 0;
@@ -1663,9 +1457,7 @@ s32 func_84138960(u8 arg0) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSelection_ShowChoiceError(u8, u8);
 extern void func_800226C0(s32);
 extern void * D_841951F8[];
@@ -1718,9 +1510,7 @@ void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
     func_800226C0(5);
     ((u8 *)D_84195248)[arg0 * 24 + 13] = 9;
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84148494(u8, u8, u8);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_84138D74(u8 arg0) {
@@ -1743,9 +1533,7 @@ void func_84138D74(u8 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
     switch (D_84195248[side].phase) {
     case 2:
@@ -1799,9 +1587,7 @@ void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
     D_84195248[side].phase = 11;
     D_84195248[side].active = 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSelection_ConfirmChoice(u8, u8);
 extern u8 * D_84195208[];
 void func_84139244(u8 arg0) {
@@ -1816,9 +1602,7 @@ void func_84139244(u8 arg0) {
     }
     BattleSelection_ConfirmChoice(arg0, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSelection_ConfirmChoice(u8, u8);
 extern u8 * D_84195208[];
 void func_841392E0(u8 arg0) {
@@ -1833,9 +1617,7 @@ void func_841392E0(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 
 void func_84139364(u8 arg0) {
@@ -1863,9 +1645,7 @@ void func_84139364(u8 arg0) {
     ((u8 *)D_84195248)[(u32)arg0 * 24 + 13] = ((u8 *)D_84195248)[(u32)arg0 * 24 + 14];
     func_800226C0(3);
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSelection_ShowChoiceError(u8, u8);
 extern void func_800226C0(s32);
 extern s32 func_84138960(u8 arg0);
@@ -1891,9 +1671,7 @@ void func_84139528(u8 arg0, u8 arg1) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void BattleSelection_HandlePartyChoice(u8 arg0, u8 arg1) {
     if (arg1 >= ((u8 *)D_841951F8[arg0])[8]) {
         func_800226C0(5);
@@ -1922,9 +1700,7 @@ void BattleSelection_HandlePartyChoice(u8 arg0, u8 arg1) {
         BattleSelection_ConfirmChoice(arg0, arg1 + 4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void * D_841951F8[];
 void func_84139770(u8 arg0) {
     u8 *base = D_841951F8[arg0];
@@ -1937,9 +1713,7 @@ void func_84139770(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_841397FC(u8 arg0, u8 arg1) {
@@ -1957,9 +1731,7 @@ void func_841397FC(u8 arg0, u8 arg1) {
     func_84147228(7, index, 0, 4, 4);
     func_84147228(8, index, 0, 4, 4);
 }
-#endif
 
-#ifdef VERSION_US
 void func_84139958(u8 arg0, u8 arg1) {
     switch (((u8 *)D_84195248)[arg0 * 24 + 13]) {
         case 2:
@@ -2004,9 +1776,7 @@ void func_84139958(u8 arg0, u8 arg1) {
     func_800226C0(3);
     ((u8 *)D_84195248)[arg0 * 24 + 13] = arg1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_84139C54(u8 arg0) {
@@ -2023,9 +1793,7 @@ void func_84139C54(u8 arg0) {
         func_84147228(0xE, arg0, 0, 4, 4);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 void func_84139D94(u8 arg0) {
@@ -2041,9 +1809,7 @@ void func_84139D94(u8 arg0) {
     func_84147228(0xE, index, 0, 0xB, 0);
     func_84147228(0xE, index, 0, 4, 4);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84139C54(u8);
 extern void func_841397FC(u8,u8);
 extern struct unk_D_84195248 D_84195248[2];
@@ -2052,9 +1818,7 @@ void func_84139EB0(s32 arg0) {
     record = ((u8 *)D_84195248) + arg0 * 24; data = ((u8 **)record)[record[9]]; flags = *(u16 *)(data + 8);
     if (flags & 0x8000) func_841397FC(arg0, 2); else if (flags & 0x4000) func_841397FC(arg0, 5); else if (flags & 0x1000) func_84139C54(arg0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
@@ -2082,9 +1846,7 @@ void func_84139F44(u8 arg0) {
     }
     ((u8 *)D_84195248)[arg0 * 24 + 0xD] = 3;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413A12C(u8 arg0, u8 arg1) {
     if (((u8 *)D_84195208[(u32)arg0])[(u32)arg1 + 5] == 0) {
         return;
@@ -2113,9 +1875,7 @@ void func_8413A12C(u8 arg0, u8 arg1) {
     ((u8 *)D_84195248)[arg0 * 24 + 13] = 4;
     func_84147228(10, arg0, 0, 7, arg1);
 }
-#endif
 
-#ifdef VERSION_US
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413A340(u8 arg0) {
     switch (((u8 *)D_84195248)[arg0 * 24 + 0xD]) {
@@ -2141,9 +1901,7 @@ void func_8413A340(u8 arg0) {
     }
     ((u8 *)D_84195248)[arg0 * 24 + 0xD] = 2;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8413A12C(u8, u8);
 extern void func_84139F44(u8);
 extern void func_84139528(u8 arg0, u8 arg1);
@@ -2164,9 +1922,7 @@ void func_8413A53C(u8 arg0) {
     else if (*(u16 *)(data + 8) & 4) func_84139528(arg0, 2);
     else if (*(u16 *)(data + 8) & 2) func_84139528(arg0, 3);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleSelection_EnterRosterSelection(u8 side, u8 partition, u8 element) {
     switch (D_84195248[side].phase) {
     case 5:
@@ -2191,9 +1947,7 @@ void BattleSelection_EnterRosterSelection(u8 side, u8 partition, u8 element) {
     }
     D_84195248[side].phase = 6;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413A8C4(u8 arg0) {
     switch (((u8 *)D_84195248)[(u32)arg0 * 24 + 13]) {
         case 5:
@@ -2223,9 +1977,7 @@ void func_8413A8C4(u8 arg0) {
     }
     ((u8 *)D_84195248)[(u32)arg0 * 24 + 13] = 6;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void * D_841951F8[];
@@ -2264,9 +2016,7 @@ void func_8413AB2C(u8 arg0, u8 arg1, s8 arg2, u8 arg3) {
         func_84147228(13, arg0, 0, 7, *(u8 *)&arg2);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void * D_841951F8[];
@@ -2308,9 +2058,7 @@ void func_8413AD98(u8 arg0, u8 arg1, u8 arg2) {
         func_84147228(13, arg0, 0, 7, arg2);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // FAKE: volatile makes each use of arg1 reload it from its stack home; diff score 784 without it.
 void func_8413B08C(u8 arg0, volatile u8 arg1) {
     switch (((u8 *)D_84195248)[(u32)arg0 * 24 + 13]) {
@@ -2334,9 +2082,7 @@ void func_8413B08C(u8 arg0, volatile u8 arg1) {
     }
     ((u8 *)D_84195248)[(u32)arg0 * 24 + 13] = 5;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413B254(u8 arg0) {
@@ -2364,9 +2110,7 @@ void func_8413B254(u8 arg0) {
     }
     ((u8 *)D_84195248)[(u32)arg0 * 24 + 0xD] = 5;
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSelection_EnterRosterSelection(u8, u8, u8);
 void BattleSelection_HandleSmallRosterInput(u8 side) {
     u8 *record;
@@ -2391,9 +2135,7 @@ void BattleSelection_HandleSmallRosterInput(u8 side) {
     else if (*(u16 *)(record + 8) & 1)
         BattleSelection_HandlePartyChoice(side, 2);
 }
-#endif
 
-#ifdef VERSION_US
 void BattleSelection_HandleLargeRosterInput(u8 side) {
     u8 *record = D_84195248[side].inputs[0];
     if (*(u16 *)(record + 6) & 0x800) {
@@ -2437,9 +2179,7 @@ void BattleSelection_HandleLargeRosterInput(u8 side) {
     else if (*(u16 *)(record + 8) & 1)
         BattleSelection_HandlePartyChoice(side, 5);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_84148470(u8);
 void BattleSelection_ProcessControllerPartitions(u8 arg0) {
     /* The 24-byte state stores controller pointers at offsets 0 and 4. */
@@ -2497,9 +2237,7 @@ void BattleSelection_ProcessControllerPartitions(u8 arg0) {
         BattleSelection_HandlePartyChoice(arg0, offsets[1] + 2);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSelection_HandleSmallRosterInput(u8);
 extern void BattleSelection_HandleLargeRosterInput(u8);
 extern void BattleSelection_ProcessControllerPartitions(u8);
@@ -2515,9 +2253,7 @@ void func_8413BBEC(s32 arg0) {
         BattleSelection_ProcessControllerPartitions(index);
     }
 }
-#endif
 
-#ifdef VERSION_US
 void Battle_HandleConfirmChoiceInput(u8 arg0) {
     u8 *controller;
     u8 current;
@@ -2540,9 +2276,7 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
         func_84147228(14, arg0, 0, 7, current);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern struct unk_D_84195248 D_84195248[2];
 extern void *D_841951F8[];
 extern void func_84139364(u8);
@@ -2552,9 +2286,7 @@ void func_8413BD94(u8 arg0) {
         func_84139364(arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84138D74(u8 arg0);
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413BE1C(u8 arg0) {
@@ -2563,9 +2295,7 @@ void func_8413BE1C(u8 arg0) {
         func_84138D74(arg0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_84139EB0(s32);
 extern void func_8413A53C(u8);
 extern void Battle_HandleConfirmChoiceInput(u8);
@@ -2600,17 +2330,13 @@ void func_8413BE84(s32 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_841397FC(u8,u8);
 extern void func_84139528(u8,u8);
 extern void BattleSelection_HandlePartyChoice(u8,u8);
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413BF58(s32 arg0){u8 *ptr=((u8 *)D_84195248)+arg0*24;switch(ptr[0xD]){case 1:if(ptr[0xF]==0)ptr[0xF]=(ptr[0x12]&0xF)*3+3;else if(--ptr[0xF]==0)func_841397FC(arg0,(ptr[0x12]&0xF0)>>4);break;case 2:if(ptr[0xF]==0)ptr[0xF]=(ptr[0x13]&0xF)*3+3;else if(--ptr[0xF]==0)func_84139528(arg0,(ptr[0x13]&0xF0)>>4);break;case 5:if(ptr[0xF]==0)ptr[0xF]=(ptr[0x13]&0xF)*4+4;else if(--ptr[0xF]==0)BattleSelection_HandlePartyChoice(arg0,(ptr[0x13]&0xF0)>>4);break;}}
-#endif
 
-#ifdef VERSION_US
 extern s32 func_84138960(u8);
 extern void func_841392E0(u8);
 extern void func_84139244(u8);
@@ -2643,15 +2369,11 @@ void func_8413C0A4(u8 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_8413860C(u8);
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413C18C(u8 arg0) { u8 *ptr = ((u8 *)D_84195248) + arg0 * 24; switch (ptr[0xD]) { case 1: if (ptr[0xF] == 0) ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3; else if (--ptr[0xF] == 0) { if (func_8413860C(arg0) < 4) func_841397FC(arg0, 2); else if (func_8413860C(arg0) < 10) func_841397FC(arg0, 5); } break; case 2: case 5: if (ptr[0xF] == 0) ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3; else if (--ptr[0xF] == 0) BattleSelection_ConfirmChoice(arg0, (u8)func_8413860C(arg0)); break; } }
-#endif
 
-#ifdef VERSION_US
 extern void BattleSelection_ConfirmChoice(u8, u8);
 extern s32 D_84186154;
 extern u8 * D_84195200[];
@@ -2679,9 +2401,7 @@ void func_8413C2C0(u8 arg0) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_84186154;
 extern void func_8413C2C0(u8);
 extern void * D_841951F0;
@@ -2706,9 +2426,7 @@ void func_8413C3A8(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413C500(void) {
     u8 cnt[2];
     f32 sum[2];
@@ -2743,9 +2461,7 @@ void func_8413C500(void) {
         ((u8 *)D_841951F0)[0x9C6] = 2;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413C6AC(u8 arg0, u16 arg1) {
     func_84148410();
     switch (arg0) {
@@ -2768,9 +2484,7 @@ void func_8413C6AC(u8 arg0, u16 arg1) {
     }
     func_84147228(24, 0, 0, 10, 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern void GfxImage_FillCurrent(s32 *, s32);
 extern u8 D_800D0510;
 void func_8413C7C0(void) {
@@ -2784,9 +2498,7 @@ void func_8413C7C0(void) {
         (*(u16 *)((u8 *)(D_84195280) + (0x4B06))) = (u16) ((*(u16 *)((u8 *)(D_84195280) + (0x4B06))) - 1);
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 D_84186150, D_84186154, D_84186158;
 extern struct unk_D_8419A008 D_8419A008[];
 extern void func_84148650(u8);
@@ -2896,9 +2608,7 @@ void Battle_UpdatePhase(void) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern u8 func_80002014(void);
 extern s32 D_84186158;
@@ -2953,40 +2663,28 @@ s32 func_8413CE84(void) {
         func_84147228(0x16, 1U, 0, 7, sp20);
     }
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_8413D254(void) {
     return D_84199DE8;
 }
-#endif
 
-#ifdef VERSION_US
 u8 *func_8413D260(void) {
     return &D_84199F74[2];
 }
-#endif
 
-#ifdef VERSION_US
 u8 func_8413D26C(u8 arg0, u8 arg1) {
     return D_84195252[arg0 * 24 + arg1];
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_84195218[];
 u8 *func_8413D29C(u8 arg0) {
     return D_84195218 + arg0 * 24;
 }
-#endif
 
-#ifdef VERSION_US
 void func_8413D2C0(u8 arg0, s32 arg1) {
     D_84195254[arg0 * 24] = arg1;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8413C6AC(u8, u16);
 extern void * D_841951F0;
 extern u8 * D_84195200[];
@@ -3000,15 +2698,11 @@ void func_8413D2E4(u8 arg0) {
     }
     func_84134968();
 }
-#endif
 
-#ifdef VERSION_US
 f32 func_8413D358(u8 arg0) {
     return *(f32 *)(D_8419521C + arg0 * 24);
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -3118,9 +2812,7 @@ void func_8413D37C(void) {
     } while (D_84186150 != 0);
     func_84134944();
 }
-#endif
 
-#ifdef VERSION_US
 extern void _bcopy(void *, void *, s32);
 extern s32 func_80064728(void *);
 extern u8 func_8006397C(u8);
@@ -3128,9 +2820,7 @@ extern u8 func_800639C0(u8);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern void _bzero(void *, s32);
 void func_8413D6D4(u8 *arg0, u8 *arg1) { u8 i; _bzero(arg0, 0x54); arg0[0] = arg1[0]; *(u16 *)(arg0 + 0x2C) = func_80064728(arg1); arg0[1] = func_8006397C(arg0[0]); arg0[2] = func_800639C0(arg0[0]); _bcopy(arg1 + 2, arg0 + 5, 4); _bcopy(arg1 + 0x18, arg0 + 9, 4); *(u16 *)(arg0 + 0x2E) = *(u16 *)(arg1 + 0x16); _bcopy(arg1 + 0x2A, arg0 + 0x32, 0xA); _bcopy(arg1 + 0x2A, arg0 + 0x3C, 0xA); for (i = 0; i < 7; ++i) *(arg0 + i + 0x1E) = 7; *(ColorAdjustment *)(arg0 + 0x50) = func_8003F5AC(arg1); }
-#endif
 
-#ifdef VERSION_US
 extern u8 func_80062E10(u8);
 extern s32 func_80061B88(s32, u16);
 extern s32 func_800647C8(u8);
@@ -3174,9 +2864,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
     D_84195200[arg0] = data + 24;
     D_84195208[arg0] = data + 1080;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_8005A014(s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
@@ -3209,9 +2897,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
     }
     func_80062304(handle);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_800CE060[];
 void Battle_InitializeSideDisplayStates(void) {
     s32 i;
@@ -3251,9 +2937,7 @@ void Battle_InitializeSideDisplayStates(void) {
         func_84147228(28, side, 0, 3, 0);
     }
 }
-#endif
 
-#ifdef VERSION_US
 #include "color_adjustment.h"
 void BattleSnapshot_InitializeBuffer(void) {
     s32 i;
@@ -3271,9 +2955,7 @@ void BattleSnapshot_InitializeBuffer(void) {
         *(ColorAdjustment *)(colors) = *((ColorAdjustment *)((u8 *)*(u32 *)left + 0x50));
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern struct unk_D_84195248 D_84195248[2];
 extern struct unk_D_8419A008 D_8419A008[];
 extern void Teams_GenerateLevel100_fragment86(u8 *, u32);
@@ -3389,9 +3071,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         func_841348C0();
     }
 }
-#endif
 
-#ifdef VERSION_US
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -3452,4 +3132,3 @@ u8 func_8413E2EC(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x504D4254);
     return D_8419A0A2;
 }
-#endif

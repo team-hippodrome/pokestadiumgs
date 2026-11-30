@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment14.h"
 
-#ifdef VERSION_US
 s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     struct Copy { u8 bytes[8]; };
     struct State {
@@ -1020,7 +1019,6 @@ extern void func_81607440(s32, s32, s32, s32, f32, s32, s32);
 extern const u8 D_81312640[8];
 
 
-
 void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg5) {
     u8 buf[0x80];
     u16 unk56;
@@ -1139,4 +1137,3 @@ s32 func_8130CDD4(void *arg0) {
     }
     return result;
 }
-#endif

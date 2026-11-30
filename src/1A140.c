@@ -2,7 +2,6 @@
 #include "1A140.h"
 
 
-#ifdef VERSION_US
 void func_80019540(void *arg0, s32 arg1) {
     u32 sp1C;
 
@@ -18,7 +17,6 @@ void func_80019580(void *arg0, s32 arg1) {
     osWritebackDCache(arg0, arg1);
     osSetIntMask(sp1C);
 }
-
 
 
 s32 func_800195C0(void *bufPtr, s32 size) {
@@ -44,7 +42,6 @@ s32 func_800195C0(void *bufPtr, s32 size) {
     IO_WRITE(AI_LEN_REG, size);
     return 0;
 }
-
 
 
 void func_80019634(s32 arg0) {
@@ -91,4 +88,3 @@ loop_1:
     *arg1 = var_s1;
     return 0;
 }
-#endif

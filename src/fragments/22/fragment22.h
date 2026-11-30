@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Fragment22ModelPreview {
     u16 flags, clear_color;
@@ -135,11 +134,8 @@ typedef struct Fragment22TextureHeader {
     u16 unk_06;
 } Fragment22TextureHeader;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_82700020(void *arg0);
 s32 func_82700598(s32 arg0, s32 arg1);
 void func_827005E4(u16 *arg0, u8 *arg1);
@@ -177,6 +173,5 @@ void func_82702810(Fragment22RowEntry *entry);
 void func_82702DF8(void *record, s32 selected);
 void func_82702E78(void *record);
 s32 func_82703188(void);
-#endif
 
 #endif // _FRAGMENT22_H_

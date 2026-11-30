@@ -4,8 +4,6 @@
 #include "fragment31.h"
 
 
-#ifdef VERSION_US
-
 void LabPC_SwapBytePairContents(LabPCBytePair *arg0, LabPCBytePair *arg1) {
     LabPCBytePair temp = *arg0;
     *arg0 = *arg1;
@@ -236,7 +234,6 @@ void func_8822DB00(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
-
 
 
 // Free both child-allocation lists, their backing buffers and the shared owner.
@@ -493,4 +490,3 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
         (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, (s32 *)D_88000E4C, 0, 0) * 76;
     D_880068B4 = 0;
 }
-#endif

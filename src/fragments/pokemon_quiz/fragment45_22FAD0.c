@@ -2,7 +2,6 @@
 #include "fragment45.h"
 
 
-#ifdef VERSION_US
 // Pointed to by D_8AB112BC in .data; it opens this file's .rodata.
 const char D_8AB11A80[] = "\n";
 extern s16 D_8AB12690;
@@ -68,7 +67,6 @@ extern s32 func_8AB01C04(s32, void *);
 // - D_8AB16F48[1]/[2] and D_8AB16ED0[1]/[2] masks go through the `node`/`node2`
 //   locals so the following four-argument func_8AC06D8C calls reuse a2/a3;
 // - `func_8004C8C0` returns s32, which puts both D_8AB12690 address temps in v1.
-
 
 
 void *func_8AB0A950(void) {
@@ -229,7 +227,6 @@ extern s32 func_8AB0D20C(s32);
 extern s32 func_800279C4(s32);
 
 
-
 s32 func_8AB0B24C(s32 arg0) {
     s32 index;
 
@@ -284,7 +281,6 @@ extern s32 func_8AB0CA58(s32);
 extern s32 func_8AB0CD00(s32);
 extern s32 func_8AB0D08C(s32);
 extern s32 func_8AB0D20C(s32);
-
 
 
 void func_8AB0B3F4(s32 arg0) {
@@ -554,7 +550,6 @@ extern void *D_8AB11D00;
 extern s16 D_8AB12692;
 
 
-
 s32 func_8AB0BACC(s32 arg0) {
     s16 *D_8AB16F80_ptr = &D_8AB16F80;
     s32 sp18;
@@ -702,7 +697,6 @@ extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
 extern void func_8AB03DFC(s16, s16);
 extern void func_8AB00B98(u8 *, u32);
-
 
 
 void func_8AB0BF80(void) {
@@ -1249,7 +1243,6 @@ extern s32 func_8AB0CD00();
 extern s32 func_8AB0D20C();
 
 
-
 s32 func_8AB0D08C(s32 arg0) {
     s32 result;
     s16 *timer;
@@ -1299,7 +1292,6 @@ extern s32 func_8AB00618(void);
 extern s32 func_8AB0CD00(s32);
 
 
-
 s32 func_8AB0D20C(s32 arg0) {
     s32 result;
     s16 timer_value;
@@ -1331,4 +1323,3 @@ s32 func_8AB0D20C(s32 arg0) {
     return result;
 }
 /* mkdraft:func_8AB0D20C end */
-#endif

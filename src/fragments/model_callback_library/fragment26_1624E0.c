@@ -2,7 +2,6 @@
 #include "fragment26.h"
 
 
-#ifdef VERSION_US
 extern Func81003CC0Global *D_8009491C;
 
 void DisplayList_SetFlagInRange(s32 arg0, Func81003CC0State *arg1) {
@@ -85,4 +84,3 @@ void func_81003DAC(s32 arg0, Func81003DACStateAlt *arg1) {
             break;
     }
 }
-#endif

@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment17.h"
 
-#ifdef VERSION_US
 /* mkdraft:Fragment17_OptionColorCallback begin */
 
 s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
@@ -97,7 +96,6 @@ s32 func_82205D78(s32 arg0, void *arg1) {
 /* mkdraft:func_82205E04 begin */
 
 
-
 s32 func_82205E04(s32 mode, void *state) {
     s32 value;
     s32 index;
@@ -152,7 +150,6 @@ s32 func_82205E04(s32 mode, void *state) {
 extern void func_800504BC(s16 *);
 extern void func_8220510C(void *, s32, s16, s16);
 extern void func_822056C0(void *, s32, s16, s16, s32);
-
 
 
 s32 func_82205F2C(s32 arg0, u8 *arg1) {
@@ -342,7 +339,6 @@ extern s32 func_80050640(u8 *);
 extern s32 func_8004D1FC(u8 *);
 
 
-
 s32 func_822064DC(s32 arg0, void *arg1) {
     s32 show;
     s32 index;
@@ -449,4 +445,3 @@ void func_82206854(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 
-#endif

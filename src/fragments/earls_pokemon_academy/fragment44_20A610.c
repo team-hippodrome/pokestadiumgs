@@ -2,7 +2,6 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_8AF1C3A0 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
@@ -163,8 +162,6 @@ extern s32 func_8AF003A8(s16);
 extern void func_8AF00504(s32);
 
 
-
-
 void func_8AF1C830(void) {
     s32 page;
 
@@ -276,10 +273,6 @@ void func_8AF1CDEC(f32 *arg0, f32 arg1, f32 arg2) {
 }
 
 extern u8 *D_8AF263C0;
-
-
-
-
 
 
 s16 func_8AF1CE2C(void) {
@@ -440,4 +433,3 @@ return result;
 void func_8AF1DB30(void) {
 
 }
-#endif

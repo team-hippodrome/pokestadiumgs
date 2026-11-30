@@ -2,7 +2,6 @@
 #include "fragment34.h"
 
 
-#ifdef VERSION_US
 // Unreferenced debug message ("%s: bug technique (%d) found!"); it opens this file's
 // .rodata at 0x8850D530, ahead of func_885084EC's jump table.
 const char D_8850D530[] = "%s にバグ技（%d）発見！\n";
@@ -988,7 +987,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern s32 func_8004D1FC(u8 *arg0);
 
 
-
 void func_8850AFDC(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6) {
     s16 width;
     s16 height;
@@ -1326,7 +1324,6 @@ extern void func_8850BACC(s16, s16, f32, s16, s16, s16);
 extern void func_8850C514(s16, s16, f32, s16, s16, s16);
 
 
-
 void func_8850C998(void) {
     u8 alpha;
     s32 tint;
@@ -1449,4 +1446,3 @@ s32 func_8850CED8(s32 arg0) {
     }
     return var_v1;
 }
-#endif

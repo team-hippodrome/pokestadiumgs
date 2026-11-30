@@ -3,7 +3,6 @@
 #include "fragment37.h"
 
 
-#ifdef VERSION_US
 extern void main_pool_push_state(s32);
 extern void *Util_Malloc(s32);
 extern void func_8004C8C0(s32);
@@ -108,7 +107,6 @@ extern void func_800226C0(s32);
 extern s32 func_8880030C(void);
 extern void func_88004990(u8, u8);
 extern void func_88002720(s16 *, u16, u8 *);
-
 
 
 void func_888003EC(void)
@@ -428,7 +426,6 @@ void func_888010B0(void) {
 }
 
 extern s32 func_8800335C(void);
-
 
 
 void func_88801138(void) {
@@ -1098,4 +1095,3 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
     }
     func_88005B60(0, D_88000E4C, D_88000E4C, D_88000E4C);
 }
-#endif

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct Fragment81MoveWeight {
     u8 selected_move;
@@ -67,11 +66,8 @@ typedef struct {
     u8 name[5];
 } Fragment81PokemonName;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 u8 HeldItem_ForSpecies_fragment81(u8 species);
 u8 HeldItem_ForMoveType_fragment81(u8 type);
 u8 ByteList_ChooseRandom_fragment81(u8 *list);
@@ -98,6 +94,5 @@ void TeamRoster_Shuffle_fragment81(void);
 void func_84301DEC(void *arg0);
 s32 func_843020F0(void);
 void func_84302148(u8 *arg0, u8 arg1, s32 arg2);
-#endif
 
 #endif // _FRAGMENT81_H_

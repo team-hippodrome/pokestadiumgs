@@ -2,7 +2,6 @@
 #include "fragment48.h"
 
 
-#ifdef VERSION_US
 f64 fragment48_main(f64 arg0) {
     f64 upper;
     f64 step;
@@ -561,4 +560,3 @@ void func_87C01684(void *arg0, void *arg1) {
     out->y = (2.0 * (a->z * a->w)) - (2.0 * (a->x * a->y));
     out->z = (1.0 - (2.0 * (a->y * a->y))) - (2.0 * (a->z * a->z));
 }
-#endif

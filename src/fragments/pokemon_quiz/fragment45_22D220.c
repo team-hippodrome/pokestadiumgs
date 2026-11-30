@@ -4,7 +4,6 @@
 extern void *D_80087200;
 extern void func_8AB00B78(s32);
 
-#ifdef VERSION_US
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern u8 *D_8AB12668[];
@@ -43,7 +42,6 @@ extern s16 D_8AB12690;
 extern u8 D_8AB16508[];
 extern s32 D_8AB12BA8;
 extern u8 D_8AB126A8[];
-
 
 
 void *func_8AB080A0(void) {
@@ -176,7 +174,6 @@ void *func_8AB080A0(void) {
     D_8AB16CAC = -1;
     return D_8AB16A40;
 }
-
 
 
 s32 func_8AB0896C(s32 arg0) {
@@ -474,7 +471,6 @@ extern void *D_8AB11D00;
 extern s32 func_8AB09A28(s32);
 
 
-
 s32 func_8AB090B8(s32 mode) {
     s16 *timer = &D_8AB16CCA;
     s32 delay = 24;
@@ -584,7 +580,6 @@ extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
 extern void func_8AB03DFC(s16, s16);
 extern void func_8AB00B98(u8 *, u32);
-
 
 
 void func_8AB09428(void) {
@@ -1018,7 +1013,6 @@ extern void func_800226C0(s32);
 #endif
 
 
-
 s32 func_8AB0A2D8(s32 arg0) {
     s32 temp_v0;
     s32 var_sp18;
@@ -1196,4 +1190,3 @@ s32 func_8AB0A720(s32 arg0) {
 
 extern s32 func_8AB0A2D8(s32);
 s32 func_8AB0A8D4(s32 arg0) { s32 result = 0x21; s16 *count = &D_8AB16CE6; switch (arg0) { case 0: *count = 0; break; case 1: if (*count >= 0x1F) result = func_8AB0A2D8(0); *count = *count + 1; break; } return result; }
-#endif

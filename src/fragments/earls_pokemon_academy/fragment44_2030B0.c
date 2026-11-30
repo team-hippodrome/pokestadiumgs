@@ -2,13 +2,10 @@
 #include "fragment44.h"
 
 
-#ifdef VERSION_US
 /* mkdraft:func_8AF14E40 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-
-
 
 
 // arg4 is a packed RGBA color word (red in the high byte); func_8AF15AD8 passes
@@ -144,7 +141,6 @@ extern void func_8AF0A3A8(s32, s32, s16);
 extern void func_8AF15584(s16, s16, s16);
 
 
-
 void func_8AF15670(s32 arg0)
 {
     s32 pad[1]; // FAKE: never accessed; its 4 bytes at 0x38(sp) make the frame 0x48
@@ -241,7 +237,6 @@ extern void func_8AF0A3A8(s32, s32, s16);
 extern void func_8AF14E40(s16, s16, s16, s16, u32);
 extern void func_8AF15954(s16, s16, s16);
 extern s32 D_8AF2BDC4;
-
 
 
 void func_8AF15AD8(s32 arg0) {
@@ -609,4 +604,3 @@ void func_8AF1666C(void) {
         }
     }
 }
-#endif

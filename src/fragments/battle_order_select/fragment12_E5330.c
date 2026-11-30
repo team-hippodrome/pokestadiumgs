@@ -2,7 +2,6 @@
 #include "fragment12.h"
 
 
-#ifdef VERSION_US
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void func_81400020(s32 arg0) {
     func_81600A34((void *)arg0, D_81407BB0, 0, 0, 0, 0x280, 0x1E0);
@@ -470,7 +469,6 @@ extern Gfx *D_800D0510;
 extern void func_81602240(f32, f32, f32, f32, s32, s32, f32, f32);
 
 
-
 void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
     f32 d;
     f32 w;
@@ -524,7 +522,6 @@ extern Gfx *D_800D0510;
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern void func_816083A4(void);
-
 
 
 void func_814014C8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 *arg6, u8 *arg7) {
@@ -776,4 +773,3 @@ s32 D_81407894 = 1000;
 s32 func_814028A0(s32 arg0) {
     return (s32) (((((f32) arg0 + 0.5f) * 22.0f) + 17.0f) - 6.0f);
 }
-#endif

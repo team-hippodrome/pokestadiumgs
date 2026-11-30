@@ -3,16 +3,10 @@
 #include "fragment53.h"
 
 
-#ifdef VERSION_US
 extern struct Fragment53ActorState D_86511698[];
 extern struct Fragment53Model D_8650E120[];
-#endif
 
-#ifdef VERSION_US
 extern struct Fragment53ActorState D_86511698[];
-
-
-
 
 
 void func_86504EB0(s32 arg0, void *arg1) {
@@ -83,9 +77,7 @@ void func_86504EB0(s32 arg0, void *arg1) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 s32 D_8650D1B0 = 0;
 extern Ctrl5E0 D_8650C5E0;
 extern u8 D_8650F200[];
@@ -191,9 +183,7 @@ void func_8650515C(s32 arg0, void *arg1) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_80038E14(s32, s32, f32, s32, f32, f32, f32, s32);
 extern f32 D_8650D1E0;
@@ -207,9 +197,7 @@ s32 func_86505858(s32 arg0, s32 arg1) {
         0.0f, D_8650C47C, 0.0f, 0);
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_865058CC(s32 arg0, void *arg1) {
@@ -224,9 +212,7 @@ s32 func_865058CC(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
 extern s32 D_80094908;
 s32 func_86505934(s32 arg0, void *arg1) {
@@ -241,9 +227,7 @@ s32 func_86505934(s32 arg0, void *arg1) {
     }
     return 0;
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 D_8650D1E8[];
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
@@ -346,9 +330,7 @@ void func_865059A0(void) {
     func_80041E2C();
     func_87F024CC();
 }
-#endif
 
-#ifdef VERSION_US
 typedef struct F53Obj {
     /* 0x000 */ u8 unk_000[0x24];
     /* 0x024 */ f32 x;
@@ -488,9 +470,7 @@ void func_86505EA8(void) {
     D_8650FD40.sy = 0.5f;
     func_86502958();
 }
-#endif
 
-#ifdef VERSION_US
 /* mkdraft:func_865064B0 begin */
 extern void Font_DisableTwoCycleTexturing(void);
 extern void Font_EnableTwoCycleTexturing(void);
@@ -502,7 +482,6 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_87F09040(void);
 extern s32 D_8650D2E8;
-
 
 
 void func_865064B0(void) {
@@ -603,9 +582,7 @@ void func_865064B0(void) {
     func_800499EC();
 }
 /* mkdraft:func_865064B0 end */
-#endif
 
-#ifdef VERSION_US
 void func_86506B2C(s32 arg0) {
     extern f32 D_8650D320[];
     extern s32 D_8650D348[37];
@@ -647,9 +624,7 @@ void func_86506B2C(s32 arg0) {
                         (s32)(1024.0f / scale + (1024.0f / scale > 0.0f ? 0.5f : -0.5f)),
                         (s32)(1024.0f / scale + (1024.0f / scale > 0.0f ? 0.5f : -0.5f)), 0);
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern s32 D_8650D2EC[];
 extern s32 D_8650D2FC[];
@@ -663,7 +638,6 @@ extern Fragment53FlashColor D_8650C680[];
 #endif
 #define TEX_WIDTH(tex) ((s16)(s32)ROUND_MAX((f32)*(u16 *)((u8 *)(tex) + 0) * 0.57f))
 #define TEX_HEIGHT(tex) ((s16)(s32)ROUND_MAX((f32)*(u16 *)((u8 *)(tex) + 2) * 0.57f))
-
 
 
 void func_86506E78(s32 arg0, s32 arg1) {
@@ -764,9 +738,7 @@ void func_86506E78(s32 arg0, s32 arg1) {
         } while (digit_index != 3);
     }
 }
-#endif
 
-#ifdef VERSION_US
 // The fragment's .data tables from D_8650D1E0 up to func_86507AFC's statics live in
 // this file so that the function-scope statics D_8650D3DC/D_8650D3E0 keep their
 // retail addresses (IDO addresses statics section-relative, unlike externs).
@@ -945,9 +917,7 @@ f32 D_8650D3FC = 0.15f;
 s32 D_8650D400 = -16;
 s32 D_8650D404 = 0x6C;
 s32 D_8650D408[4] = { -10, 0, 0, 0 };
-#endif
 
-#ifdef VERSION_US
 s32 func_87F00930();
 extern void func_87F01D44();
 
@@ -956,9 +926,7 @@ void func_86508294(void) {
         func_87F01D44();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern Ctrl5E0 D_8650C5E0;
 extern void func_800088DC(void);
@@ -1024,9 +992,7 @@ void Fragment53_DrawSceneFrame(void) {
     }
     func_80008648();
 }
-#endif
 
-#ifdef VERSION_US
 extern struct Fragment53Model D_8650E6C0[];
 extern void func_8003F114(void *, s32, s32, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
@@ -1062,9 +1028,7 @@ void Fragment53_InitActorModels(void) {
     func_819006A0(*(void **)D_865118F8);
     Fragment53_InitActorStateAndOrder();
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 ModelAnim_IsFinished(void *);
 extern void func_80027A28(u16, u8);
 void Fragment53_UpdateTimedSecondaryAnimation(s32 arg0) {
@@ -1093,12 +1057,10 @@ void Fragment53_UpdateTimedSecondaryAnimation(s32 arg0) {
         break;
     }
 }
-#endif
 
 void func_86508778(void) {
 }
 
-#ifdef VERSION_US
 void Fragment53_UpdateSecondaryAnimation(s32 arg0) {
     s32 index;
 
@@ -1118,9 +1080,7 @@ void Fragment53_UpdateSecondaryAnimation(s32 arg0) {
         break;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86508890(void) {
     s32 i;
 
@@ -1147,9 +1107,7 @@ void func_86508890(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_800226C0(s32);
 extern s32 func_86501280();
@@ -1179,9 +1137,7 @@ void func_86508A14(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 void func_86508ABC(void) {
     if (StageContext_GetFadeMode() == 0) {
         if ((*(u8 *)((u8 *)(D_8650DB10) + (0x2180))) == 4) {
@@ -1193,9 +1149,7 @@ void func_86508ABC(void) {
         D_8650C5EC = 4;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u32 func_87F006AC(void);
 extern void func_80027774(u16, u8);
 /* The caller discards this value; only the paused path specifies a result. */
@@ -1220,9 +1174,7 @@ s32 Fragment53_UpdateStartState(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_86510010[];
 extern void osSyncPrintf(const char *, ...);
 #define C5E0F(o) (*(f32 *)((u8 *)&D_8650C5E0 + (o)))
@@ -1407,9 +1359,7 @@ void func_86508C2C(void) {
         func_86502524();
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s16 D_8650D3F8;
 extern f32 D_8650D3FC;
 extern s32 D_8650D404;
@@ -1490,9 +1440,7 @@ void func_86509318(void)
   }
   while (var_s2 != 4);
 }
-#endif
 
-#ifdef VERSION_US
 s32 func_87F01A40();
 void func_86509480(void) {
     s32 temp_v0;
@@ -1520,9 +1468,7 @@ void func_86509480(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_8650F200[];
 extern s32 D_865116A0, D_865116A4, D_865116A8;
 extern s32 D_86511718, D_86511738, D_8651173C, D_86511740;
@@ -1737,9 +1683,7 @@ s32 D_8650D424 = 0x50;
 s32 D_8650D428 = 0;
 s32 D_8650D42C = 0;
 
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F02104(void);
 void func_86509D8C(void) {
     s32 temp_v0;
@@ -1769,9 +1713,7 @@ void func_86509D8C(void) {
         return;
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern s32 func_87F0C6F4(u8 *);
 extern s32 func_87F00930(void);
 extern void func_87F006BC(void);
@@ -1854,9 +1796,7 @@ s32 func_86509E54(s32 arg0) {
     state = D_8650C5EC;
     return state;
 }
-#endif
 
-#ifdef VERSION_US
 extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650D428;
 extern s32 D_8650D42C;
@@ -1931,9 +1871,7 @@ void func_8650A074(void) {
         }
     }
 }
-#endif
 
-#ifdef VERSION_US
 extern void func_800086A4(s32);
 extern void func_80064D28(void);
 extern s32 func_86509E54(s32);
@@ -1970,9 +1908,7 @@ void Fragment53_RunSceneTransition(void) {
         *(s32 *)((u8 *)&D_8650C5E0 + 0xC) = result;
     } while (*(s32 *)((u8 *)&D_8650C5E0 + 0xC) != 3);
 }
-#endif
 
-#ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -2042,4 +1978,3 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     func_80027EE0(0xFFE);
     return D_8650C638;
 }
-#endif

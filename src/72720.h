@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 typedef struct {
     u8 bytes[0x58];
@@ -20,15 +19,11 @@ typedef struct {
     CopyFillSrcRecord records[1];
 } CopyFillInput;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 s32 func_80071B20(s32 arg0, s32 arg1);
 s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2);
 void func_80071BB8(CopyFillDstRecord *arg0, CopyFillInput *arg1);
 f32 func_80071CA0(f32 arg0, f32 *arg1);
-#endif
 
 #endif // _72720_H_

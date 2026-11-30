@@ -1,8 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
 
-#ifdef VERSION_US
-
 
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
@@ -106,4 +104,3 @@ void LabPC_DrawCrossColumnSwapEntries(void) {
 void func_882318B0(void) {
     func_88005B60(4, LabPC_DrawCrossColumnSwapHighlights, LabPC_DrawCrossColumnSwapEntries, func_8820CE2C);
 }
-#endif

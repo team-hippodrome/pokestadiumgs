@@ -5,7 +5,6 @@
 
 typedef struct { s32 f00; s32 f04; s32 f08; s32 f0C; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 f2C; s32 f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; s32 f48; s32 f4C; s32 f50; s32 f54; s32 f58; s32 f5C; } Ctrl5E0;
 
-#ifdef VERSION_US
 
 struct Fragment53ActorState {
     u8 prefix[0xC];
@@ -69,11 +68,8 @@ struct Fragment53ControllerRecord {
     u8 rest[0x1E];
 };
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_86504EB0(s32 arg0, void *arg1);
 void func_8650515C(s32 arg0, void *arg1);
 s32 func_86505858(s32 arg0, s32 arg1);
@@ -87,9 +83,7 @@ void func_86508294(void);
 void Fragment53_DrawSceneFrame(void);
 void Fragment53_InitActorModels(void);
 void Fragment53_UpdateTimedSecondaryAnimation(s32 arg0);
-#endif
 void func_86508778(void);
-#ifdef VERSION_US
 void Fragment53_UpdateSecondaryAnimation(s32 arg0);
 void func_86508890(void);
 void func_86508A14(void);
@@ -107,9 +101,7 @@ void func_86500D5C(s32 arg0, void *arg1);
 s32 func_8650123C(s32 arg0, s32 arg1);
 void Fragment53_CountTrajectorySamplesInRange(void);
 void Fragment53_SelectDifficultyOffset(void);
-#endif
 void func_86501F98(void);
-#ifdef VERSION_US
 void Fragment53_UpdateTrajectoryPosition(void);
 void func_865020D8(void);
 void func_86502524(void);
@@ -121,6 +113,5 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0);
 void func_86503B98_padding(void);
 void Fragment53_UpdateActorModelHeights(s32 arg0, void *arg1);
 s32 func_865046A8(s32 arg0, s32 arg1);
-#endif
 
 #endif // _FRAGMENT53_H_

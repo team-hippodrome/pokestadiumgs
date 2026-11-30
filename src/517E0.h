@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-#ifdef VERSION_US
 
 struct Func80050CACEntry {
     s32 unk0;
@@ -55,11 +54,8 @@ typedef struct {
     u8 padding[8];
 } Temp80055DC4;
 
-#endif
-
 
 /* Function prototypes */
-#ifdef VERSION_US
 void func_80050BE0(void);
 s32 func_80050CAC(s32 arg0, s32 arg1);
 s32 func_80050DE4(s32 arg0);
@@ -152,6 +148,5 @@ s32 func_800560F0(s32 arg0);
 s32 func_80056184(void *arg0);
 s32 func_800561E4(void);
 s32 func_8005633C(void);
-#endif
 
 #endif // _517E0_H_
