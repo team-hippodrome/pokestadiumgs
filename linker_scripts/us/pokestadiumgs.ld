@@ -5468,8 +5468,6 @@ SECTIONS
         build/src/fragments/79/fragment79_375110.o(.data);
         fragments_79_fragment79_375530 = .;
         build/src/fragments/79/fragment79_375530.o(.data);
-        fragments_79_fragment79_377570 = .;
-        build/src/fragments/79/fragment79_377570.o(.data);
         fragments_79_fragment79_377F80 = .;
         build/src/fragments/79/fragment79_377F80.o(.data);
         fragments_79_fragment79_379450 = .;
@@ -5552,6 +5550,10 @@ SECTIONS
         build/src/fragments/79/fragment79_3D99F0.o(.data);
         fragments_79_fragment79_data_data = .;
         build/asm/us/data/fragments/79/fragment79_data.data.o(.data);
+        fragments_79_fragment79_377570 = .;
+        build/src/fragments/79/fragment79_377570.o(.data);
+        fragments_79_fragment79_data_3D9B40_data = .;
+        build/asm/us/data/fragments/79/fragment79_data_3D9B40.data.o(.data);
         fragment79_DATA_END = .;
         fragment79_DATA_SIZE = ABSOLUTE(fragment79_DATA_END - fragment79_DATA_START);
         fragment79_RODATA_START = .;

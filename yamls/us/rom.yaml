@@ -1866,6 +1866,8 @@
     - [0x3D9410, c,       fragments/79/fragment79_3D9410]
     - [0x3D99F0, c,       fragments/79/fragment79_3D99F0]
     - [0x3D9A00, data,    fragments/79/fragment79_data]
+    - [0x3D9AA0, .data,   fragments/79/fragment79_377570] # D_8416A210, D_8416A214 and the command table D_8416A218
+    - [0x3D9B40, data,    fragments/79/fragment79_data_3D9B40]
     - [0x3F83E0, .rodata, fragments/79/fragment79_36F8B0] # Jump tables, float literals.
     - [0x3F8480, .rodata, fragments/79/fragment79_373F70] # labels in this range are referenced only by this file
     - [0x3F84C0, .rodata, fragments/79/fragment79_3749B0] # labels in this range are referenced only by this file
