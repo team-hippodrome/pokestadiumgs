@@ -1,32 +1,12 @@
 #include "global.h"
+#include "fragment79.h"
 
 #ifdef VERSION_US
-typedef struct {
-    f32 x, y, z;
-    f32 nx, ny, nz;
-    s16 s, t;
-} Fragment79GridNode;
-typedef struct {
-    s16 age, duration, alpha;
-    u8 unknown_06[2];
-    f32 amplitude;
-    Vtx *vertices;
-    Mtx *matrix;
-    Fragment79GridNode nodes[16][16];
-} Fragment79GridState;
-typedef struct { f32 x, y, z; } Fragment79GridVector;
-typedef struct {
-    u8 unknown_00[44];
-    f32 fovy;
-    u8 unknown_30[120];
-    Fragment79GridVector eye, at;
-} Fragment79GridCamera;
 extern Fragment79GridState *D_84187630;
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
-extern u32 func_841094A4(void);
 void RippleGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
@@ -197,7 +177,6 @@ void RippleGrid16_FillVertex(Fragment79GridNode* node, Vtx* vertex) {
     vertex->v.cn[3] = D_84187630->alpha;
 }
 
-extern u32 func_841094EC(void);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 s32 RippleGrid16_Update(void) {

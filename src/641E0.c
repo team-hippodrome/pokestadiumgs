@@ -1,4 +1,5 @@
 #include "global.h"
+#include "641E0.h"
 
 
 #ifdef VERSION_US
@@ -218,11 +219,6 @@ s32 func_80063F18(u8 arg0, u8 arg1) {
 }
 
 
-typedef struct LearnEntry {
-    /* 0x0 */ u8 level;
-    /* 0x1 */ u8 move;
-    /* 0x2 */ u8 mask;
-} LearnEntry; // size = 0x3
 
 s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag) {
     u8 limit = level;

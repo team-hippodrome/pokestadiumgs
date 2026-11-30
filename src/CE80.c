@@ -1,4 +1,5 @@
 #include "global.h"
+#include "CE80.h"
 
 // Audio command encoders for the RSP audio microcode this driver builds lists
 // for. Opcodes and field layouts follow Majora's Mask include/PR/abi.h
@@ -44,55 +45,10 @@
 // ReverbBufferEntry (include/audio/reverb.h). Each reverb holds two frames of
 // five records at +0x40 and a second set at +0x158; func_8000C280 fills them
 // and the reverb load/save command builders read them.
-typedef struct {
-    /* 0x00 */ s16 numSamplesAfterDownsampling;
-    /* 0x02 */ s16 numSamples;
-    /* 0x04 */ s16 *unk_04;
-    /* 0x08 */ s16 *unk_08;
-    /* 0x0C */ s32 startPos;
-    /* 0x10 */ s16 size;
-    /* 0x12 */ s16 wrappedSize;
-    /* 0x14 */ u16 loadResamplePitch;
-    /* 0x16 */ u16 saveResamplePitch;
-    /* 0x18 */ u16 saveResampleNumSamples;
-} ReverbBufferEntry; // size = 0x1C
 
 // Reverb state, laid out like Majora's Mask SynthesisReverb
 // (include/audio/reverb.h). D_8011BE90 + 0x18 holds an array of these with a
 // 0x2D0 stride (func_8000C280 indexes it by reverb index).
-typedef struct {
-    /* 0x000 */ u8 resampleFlags;
-    /* 0x001 */ u8 useReverb;
-    /* 0x002 */ u8 framesToIgnore;
-    /* 0x003 */ u8 curFrame;
-    /* 0x004 */ u8 downsampleRate;
-    /* 0x005 */ s8 unk_005;
-    /* 0x006 */ u16 delayNumSamples;
-    /* 0x008 */ s16 unk_008;
-    /* 0x00A */ u16 unk_00A;
-    /* 0x00C */ u16 unk_00C;
-    /* 0x00E */ u16 downsamplePitch;
-    /* 0x010 */ s16 leakRtl;
-    /* 0x012 */ s16 leakLtr;
-    /* 0x014 */ u16 subDelay;
-    /* 0x016 */ s16 unk_016;
-    /* 0x018 */ u8 resampleEffectOn;
-    /* 0x019 */ s8 resampleEffectExtraSamples;
-    /* 0x01A */ u16 resampleEffectLoadUnk;
-    /* 0x01C */ u16 resampleEffectSaveUnk;
-    /* 0x01E */ u8 unk_01E[0x20 - 0x1E];
-    /* 0x020 */ s32 nextReverbBufPos;
-    /* 0x024 */ s32 unk_024;
-    /* 0x028 */ s16 *leftReverbBuf;
-    /* 0x02C */ s16 *rightReverbBuf;
-    /* 0x030 */ s16 *leftLoadResampleBuf;
-    /* 0x034 */ s16 *rightLoadResampleBuf;
-    /* 0x038 */ s16 *leftSaveResampleBuf;
-    /* 0x03C */ s16 *rightSaveResampleBuf;
-    /* 0x040 */ ReverbBufferEntry bufEntry[2][5];
-    /* 0x158 */ ReverbBufferEntry subBufEntry[2][5];
-    /* 0x270 */ u8 unk_270[0x2D0 - 0x270];
-} SynthesisReverb; // size = 0x2D0
 
 
 #ifdef VERSION_US
@@ -227,14 +183,6 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
 extern Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
 extern Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
 // GB APU channel slots, initialized by func_8000C614 and serviced by func_8000C6D8.
-typedef struct {
-    /* 0x00 */ u8 *apu;
-    /* 0x04 */ s32 active;
-    /* 0x08 */ s32 mode;
-    /* 0x0C */ u8 *unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ u8 *unk_14;
-} GbApuChannelSlot; // size = 0x18
 extern GbApuChannelSlot D_800D1220[7];
 extern u8 D_8011EBF0[];
 void func_8000C614(s32 arg0)
@@ -1013,108 +961,13 @@ s32 func_8000E13C(s32 arg0, u8 *arg1, s16 arg2)
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    /* 0x00 */ u32 start;
-    /* 0x04 */ u32 loopEnd;
-    /* 0x08 */ u32 count;
-    /* 0x0C */ u32 sampleEnd;
-    /* 0x10 */ s16 predictorState[16];
-} AdpcmLoopGS;
 
-typedef struct {
-    /* 0x00 */ s32 order;
-    /* 0x04 */ s32 numPredictors;
-    /* 0x08 */ s16 codeBook[1];
-} AdpcmBookGS;
 
-typedef struct {
-    /* 0x00 */ u32 unk_0 : 1;
-    /* 0x00 */ u32 codec : 3;
-    /* 0x00 */ u32 medium : 2;
-    /* 0x00 */ u32 unk_bit26 : 1;
-    /* 0x00 */ u32 isRelocated : 1;
-    /* 0x01 */ u32 size : 24;
-    /* 0x04 */ u8 *sampleAddr;
-    /* 0x08 */ AdpcmLoopGS *loop;
-    /* 0x0C */ AdpcmBookGS *book;
-} SampleGS;
 
-typedef struct {
-    /* 0x00 */ SampleGS *sample;
-    /* 0x04 */ f32 tuning;
-} TunedSampleGS;
 
-typedef struct {
-    /* 0x00 */ struct {
-        u8 enabled : 1;
-        u8 needsInit : 1;
-        u8 finished : 1;
-        u8 unused : 1;
-        u8 strongRight : 1;
-        u8 strongLeft : 1;
-        u8 strongReverbRight : 1;
-        u8 strongReverbLeft : 1;
-    } bitField0;
-    /* 0x01 */ struct {
-        u8 reverbIndex : 3;
-        u8 bookOffset : 2;
-        u8 isSyntheticWave : 1;
-        u8 hasTwoParts : 1;
-        u8 useHaasEffect : 1;
-    } bitField1;
-    /* 0x02 */ u8 gain;
-    /* 0x03 */ u8 haasEffectLeftDelaySize;
-    /* 0x04 */ u8 haasEffectRightDelaySize;
-    /* 0x05 */ u8 targetReverbVol;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ u16 targetVolLeft;
-    /* 0x0A */ u16 targetVolRight;
-    /* 0x0C */ u16 frequencyFixedPoint;
-    /* 0x0E */ u8 unk_0E[2];
-    /* 0x10 */ TunedSampleGS *tunedSample;
-    /* 0x14 */ s16 *filter;
-    /* 0x18 */ u8 unk_18;
-    /* 0x19 */ u8 surroundEffectIndex;
-    /* 0x1A */ u8 unk_1A[6];
-} NoteSampleStateGS; // size = 0x20
 
-typedef struct {
-    /* 0x000 */ s16 adpcmState[16];
-    /* 0x020 */ s16 finalResampleState[16];
-    /* 0x040 */ s16 filterState[32];
-} NoteSynthesisBuffersGS;
 
-typedef struct {
-    /* 0x00 */ u8 atLoopPoint : 1;
-    /* 0x00 */ u8 stopLoop : 1;
-    /* 0x01 */ u8 sampleDmaIndex;
-    /* 0x02 */ u8 prevHaasEffectLeftDelaySize;
-    /* 0x03 */ u8 prevHaasEffectRightDelaySize;
-    /* 0x04 */ u8 curReverbVol;
-    /* 0x05 */ u8 numParts;
-    /* 0x06 */ u8 combFilterNeedsInit;
-    /* 0x07 */ u8 unk_07;
-    /* 0x08 */ u16 samplePosFrac;
-    /* 0x0C */ s32 samplePosInt;
-    /* 0x10 */ NoteSynthesisBuffersGS *synthesisBuffers;
-    /* 0x14 */ s16 curVolLeft;
-    /* 0x16 */ s16 curVolRight;
-} NoteSynthesisStateGS;
 
-typedef struct {
-    /* 0x00 */ u8 unk_00[0x34];
-    /* 0x34 */ u8 status;
-    /* 0x35 */ u8 unk_35[0x60 - 0x35];
-    /* 0x60 */ struct {
-        u32 unk_0 : 1;
-    } unk_60;
-    /* 0x64 */ u8 unk_64[0xAC - 0x64];
-    /* 0xAC */ u8 unk_AC;
-    /* 0xB0 */ s32 startSamplePos;
-    /* 0xB4 */ u8 unk_B4[0xD0 - 0xB4];
-    /* 0xD0 */ NoteSampleStateGS sampleState;
-    /* 0xF0 */ u8 unk_F0[0x10];
-} NoteGS; // size = 0x100
 
 extern Acmd *func_8000E750(u32, NoteSampleStateGS *, NoteSynthesisStateGS *, s16 *, s32, Acmd *, s32);
 extern Acmd *(*D_80122A2C)(Acmd *cmd, s32 size, s32 update_index);
@@ -1302,60 +1155,13 @@ typedef struct {
 // NoteSynthesisState, defined further down this file) covering only the bytes
 // this function touches: the target envelope volumes, the surround effect
 // index, and the reverb and surround volumes.
-typedef struct {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ u16 targetVolLeft;
-    /* 0x0A */ u16 targetVolRight;
-    /* 0x0C */ u8 unk_0C[0xD];
-    /* 0x19 */ u8 surroundEffectIndex;
-} NoteSampleStateSurround;
 
-typedef struct {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ u8 curReverbVol;
-    /* 0x05 */ u8 unk_05[5];
-    /* 0x0A */ u16 surroundVolume;
-    /* 0x0C */ u8 unk_0C[4];
-    /* 0x10 */ void *unk_10;
-} NoteSynthesisStateSurround;
 
 // Per-voice mixer input, laid out like Majora's Mask NoteSampleState
 // (include/audio/playback.h); only the fields func_8000F834 reads are named.
-typedef struct {
-    /* 0x00 */ struct {
-        u8 unk_0 : 4;
-        u8 strongRight : 1;
-        u8 strongLeft : 1;
-        u8 strongReverbRight : 1;
-        u8 strongReverbLeft : 1;
-    } bitField0;
-    /* 0x01 */ struct {
-        u8 unk_0 : 7;
-        u8 useHaasEffect : 1;
-    } bitField1;
-    /* 0x02 */ u8 unk_02[3];
-    /* 0x05 */ u8 targetReverbVol;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ u16 targetVolLeft;
-    /* 0x0A */ u16 targetVolRight;
-    /* 0x0C */ u8 unk_0C[4];
-    /* 0x10 */ void *unk_10;
-    /* 0x14 */ void *unk_14;
-    /* 0x18 */ u8 unk_18;
-    /* 0x19 */ u8 surroundEffectIndex;
-    /* 0x1A */ u8 unk_1A[6];
-} NoteSampleState; // size = 0x20
 
 // Per-voice mixer state, laid out like the start of Majora's Mask
 // NoteSynthesisState (include/audio/synthesis.h).
-typedef struct {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ u8 curReverbVol;
-    /* 0x05 */ u8 unk_05[0x10 - 0x05];
-    /* 0x10 */ void *unk_10;
-    /* 0x14 */ s16 curVolLeft;
-    /* 0x16 */ s16 curVolRight;
-} NoteSynthesisState;
 
 Acmd *func_8000F4E0(Acmd *cmd, NoteSampleStateSurround *sample_state, NoteSynthesisStateSurround *synth_state,
                     s32 size, s32 dmem_src, s32 flags);

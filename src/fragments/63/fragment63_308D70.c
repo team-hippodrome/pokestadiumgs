@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -16,7 +17,6 @@ s32 func_87E05400(u32 arg0) {
 
 /* mkdraft:func_87E05458 begin */
 extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
-typedef struct { f32 x, y, z; } Func87E05458Vec3;
 
 // Positions the camera's view node once per new camera object. When the
 // state has no current camera (its word at 0x8 is null), the node at
@@ -60,7 +60,6 @@ extern f32 D_80087E50[];
 #define SINS_87E055B0(x) D_80087E50[(u16)(x) >> 4]
 extern void *D_87F119DC;
 extern s32 func_87F0B4AC(void *, f32 *, f32 *, s16 *);
-typedef struct { f32 x, y, z; } Vec3_87E055B0;
 #define ROUND_87E055B0(x) ((x) >= 0.0f ? (s32)((x) + 0.5f) : (s32)((x) - 0.5f))
 #define DEG_87E055B0(d) ROUND_87E055B0((d) * 182.04167f)
 void func_87E055B0(void) {
@@ -197,7 +196,6 @@ void func_87E05AB0(void) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern void func_8003CD84(void);
-typedef struct { u8 pad_60[0x60]; u8 red; u8 green; u8 blue; } Func87E0375CColor;
 
 void func_87E05BF0(s32 arg0, s32 arg1) {
     u8 *context;
@@ -218,7 +216,6 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
     }}
 /* mkdraft:func_87E05BF0 end */
 
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 extern Func80041FA0State D_87E1A174;
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void func_800428F8(s32);
@@ -234,8 +231,6 @@ void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_8003F3BC(arg2, arg4);
 }
 
-typedef struct { f32 x, y, z; } Vec3f_87E05D74;
-typedef struct { s16 x, y, z; } Vec3s_87E05D74;
 extern void func_8003F1DC(void *);
 extern u32 func_8003570C(void);
 extern s32 func_8003F2C4(s32, void *, s32);
@@ -304,7 +299,6 @@ void func_87E06068(s32 arg0) {
     func_87F0252C(&D_87E1B9D8, arg0 + 0x40, main_pool_alloc(0x318, 0), 2);
 }
 
-extern void func_87E055B0(void);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
@@ -669,8 +663,6 @@ void func_87E06D84(u8 *arg0) {}
 extern s32 main_pool_push_state(s32);
 extern void func_87F0BD10(void);
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_87E069A4(u8 *);
-extern void func_87E06BCC(u8 *);
 extern void func_87E10E64(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
@@ -719,9 +711,6 @@ s32 func_87E06E48(void *arg0) {
 
 extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 
-typedef struct {
-    f32 x, y, z;
-} Vec3;
 
 // Sends the flagged entries of the two object lists at arg0+0x24 and arg0+0x38
 // to func_87F0B1A4 with node+0x48 as the position pointer. A flagged entry of
@@ -855,9 +844,7 @@ void func_87E07330(void *arg0) {
 
 /* mkdraft:func_87E0736C begin */
 s32 func_800279C4();
-extern void func_87E015F4(s32 arg0, s32 arg1);
 
-s32 func_87E07278(u8 *arg0);
 
 
 
@@ -964,8 +951,6 @@ u16 func_87E074BC(u8 *arg0) {
 
 extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
-extern void func_87E07330(void *);
-extern void func_87E07194(void *);
 extern void func_800226C0(s32);
 extern u8 D_800CE060[];
 
@@ -1024,9 +1009,6 @@ void func_87E076E0(void *arg0) {
     }
 }
 
-extern s32 func_87E06E48(void *);
-extern void func_87E0736C(void *);
-extern void func_87E076E0(void *);
 extern void func_87F0277C(void *);
 s32 func_87E078DC(s32 arg0) {
     s32 temp_v0;
@@ -1113,8 +1095,6 @@ s32 func_87E07A2C(u8 *state) {
     return selection;
 }
 /* mkdraft:func_87E07A2C end */
-extern void func_87E06290(u8 *);
-extern s32 func_87E07A2C(u8 *);
 extern u32 func_8003570C(void);
 void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0) = 0;

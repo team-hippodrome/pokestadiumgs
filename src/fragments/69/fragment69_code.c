@@ -1,23 +1,16 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment69.h"
 
 #ifdef VERSION_US
 // 0x81-entry table, DMA-loaded by func_8F1027F8 and given defaults by
 // func_8F100E78. This TU owns it: as1 shares one lui for
 // stores within its first 8 bytes, which only happens for TU-defined objects.
-typedef struct {
-    s16 id;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} Frag69Entry;
 static Frag69Entry D_8F1DEE68[0x81];
 #endif
 
 
 #ifdef VERSION_US
-s32 func_8F10008C(s32 arg0, void *arg1);
-s32 func_8F1000F4(s32 arg0, void *arg1);
 extern u8 D_80126420;
 extern u8 D_1000000[];
 
@@ -199,14 +192,6 @@ void func_8F1002C4(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    s16 state;
-    s16 pad2;
-    s16 index;
-} Fragment69MenuRecord;
-typedef struct {
-    s16 values[5];
-} Fragment69LimitRecord;
 void func_8F1002F0(void *arg0) {
     Fragment69MenuRecord *record = (Fragment69MenuRecord *)arg0;
     s32 rowIndex;
@@ -235,9 +220,6 @@ void func_8F1002F0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8F100290(void *);
-extern void func_8F1002F0(void *);
-extern void func_8F1002C4(void *);
 void func_8F1003EC(void)
 {
   u8 *ptr;
@@ -265,14 +247,6 @@ void func_8F1003EC(void)
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    s16 state;
-    s16 timer;
-    s16 selected;
-} Fragment69MenuState;
-typedef struct {
-    u8 r, g, b;
-} Fragment69Rgb;
 #endif
 
 #ifdef VERSION_US
@@ -507,7 +481,6 @@ void func_8F100C64(f32 arg0, void *arg1) {
 #ifdef VERSION_US
 extern s32 func_8004B7E0(s32, void *);
 extern s32 func_8004B8E4(s32);
-typedef struct { f32 x; f32 y; f32 z; } Func8F100D58Vec3f;
 
 void func_8F100D58(s32 arg0, void *arg1) {
     Func8F100D58Vec3f sp1C;
@@ -539,23 +512,10 @@ void func_8F100DCC(void *arg0, void *arg1) {
 
 #ifdef VERSION_US
 // Four signed bytes passed to func_80041FD0 as one word.
-typedef union {
-    s32 word;
-    s8 bytes[4];
-} Fragment69PackedState;
 #endif
 
 #ifdef VERSION_US
-typedef struct Unk8F101318_AnimRec {
-    u8 unk00[0x20];
-    s32 unk20;
-    u8 unk24[8];
-    s32 unk2C;
-    u8 unk30[4];
-    s32 unk34;
-} Unk8F101318_AnimRec;
 
-typedef struct { s16 x; s16 y; s16 z; } Frag69Vec3s;
 
 extern Frag69Vec3s D_8F1DEE50;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
@@ -658,11 +618,6 @@ void func_8F10128C(void) {
 
 #ifdef VERSION_US
 
-typedef struct {
-    s16 unk00;
-    s8 unk02;
-    s8 unk03;
-} Unk8F101318_Mode;
 
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
@@ -911,9 +866,6 @@ extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
-extern void func_8F10128C(void);
-extern void func_8F100B54(void);
-extern void func_8F101318(void);
 extern void func_80008648(void);
 extern s32 D_8F103988;
 extern s32 D_8F103984;
@@ -1238,7 +1190,6 @@ void func_8F1027F8(void) {
 #endif
 
 #ifdef VERSION_US
-void func_8F1027F8(void);
 extern void *D_80094BB0;
 
 void func_8F10282C(void)
@@ -1566,15 +1517,7 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern void func_8F102FB4(s32, s32);
 
-typedef struct {
-    u8 unk0[4];
-    u8 unk4;
-} Unk8F103194_Res;
 
-typedef struct {
-    u8 unk0[0x2C];
-    Unk8F103194_Res *(*unk2C)(s32, s32);
-} Unk8F103194_Obj;
 
 s32 func_8F103194(void)
 {
@@ -1683,13 +1626,9 @@ s32 func_8F103194(void)
 /* mkdraft:func_8F103478 begin */
 extern u8 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern s32 func_8F102BC8(void);
 extern s32 func_8F10018C(s32);
 extern void func_8F100274(s32);
 extern s32 func_8F1001D0(s32);
-extern s32 func_8F102D98(void);
-extern s32 func_8F102F58(void);
-extern s32 func_8F102F94(void);
 extern s32 func_8F103194(void);
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
 extern Unk8F101318_AnimRec *D_8F1DECA0;
@@ -1817,10 +1756,8 @@ extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_8F102FB4(s32, s32);
-extern void func_8F101DA0(void);
 extern s32 func_8F103478(s32);
 extern void func_8F1003EC(void);
-extern void func_8F101CDC(void);
 void func_8F1036F4(void) {
     s32 var_a1;
     s32 temp_v0;

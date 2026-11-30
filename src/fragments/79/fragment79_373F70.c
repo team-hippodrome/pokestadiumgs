@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -28,7 +29,6 @@ s32 func_841047A4(u8 *arg0) {
     return *(s32 *)(arg0 + 0x14);
 }
 
-extern void func_84105CA0(u8 *);
 // Claims the first 0x16C-byte entry of D_8418D2A0 whose word at +0x168 is 0
 // and sets that word to 1; func_84104818 clears it again. When every entry up
 // to D_84190020 is in use, passes "Can't Alloc Hms Effect Dynamic"
@@ -53,7 +53,6 @@ u8 *func_841047AC(void) {
     return entry;
 }
 
-extern void func_84105CA0(u8 *);
 extern void func_8003F1DC(void *);
 
 void func_84104818(u8 *arg0) {
@@ -216,15 +215,9 @@ void func_84104A00(u8 *arg0) {
 // and +0x50. Reading their components through a struct pointer is what makes
 // IDO emit the loads and adds in the retail object's order; the same sum over
 // *(f32 *)(arg1 + n) casts orders the last add's operands differently.
-typedef struct unk_func_84104D28_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} unk_func_84104D28_Vec3f;
 
 extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
 extern void func_84102750(u8 *, void *);
-void func_84104A00(u8 *arg0);
 extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
 
 // Allocates an effect object with func_841047AC (an entry of D_8418D2A0),
@@ -304,7 +297,6 @@ u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 /* mkdraft:func_84104D28 end */
 
-extern u8 *func_841047AC(void);
 extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
 extern void func_841048E0(u8 *, s16);
 u8 *func_84104F54(u8 *arg0) {

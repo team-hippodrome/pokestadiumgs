@@ -1,4 +1,5 @@
 #include "global.h"
+#include "65E20.h"
 
 
 #ifdef VERSION_US
@@ -11,7 +12,6 @@ extern u8 fragment4_ROM_START[];
 extern u8 fragment27_ROM_START[];
 extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;
-typedef void (*SceneFragmentEntry)(void);
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern s32 main_pool_alloc(s32, s32);
@@ -163,9 +163,6 @@ s32 func_800657B0(void) {
         &fragment16_ROM_START, &fragment17_ROM_START, 0, 0);
 }
 
-typedef struct unk_D_8009DEA4 {
-    s8 values[6];
-} unk_D_8009DEA4;
 extern unk_D_8009DEA4 D_8009DEA4;
 
 void func_80065814(u32 arg0) {
@@ -195,7 +192,6 @@ void func_80065814(u32 arg0) {
 
 extern void Audio_ResetRequestId(void);
 extern void func_800727D4(s32);
-extern void Game_State17_Boot(void);
 void func_80065974(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;

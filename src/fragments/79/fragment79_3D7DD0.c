@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -38,12 +39,6 @@ struct S1_unk_D_843C3508_0A4 {
     /* 0x0C */ S1_Vec3f unk_0C;
     /* 0x18 */ S1_Vec3f unk_18;
 };
-typedef struct {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} S1_Color_RGBA8;
 struct S1_unk_D_84389CE0 {
     /* 0x00 */ S1_Color_RGBA8 unk_00;
     /* 0x04 */ u8 unk_04;
@@ -174,9 +169,7 @@ void BattleAnim_SixSlotTrail_Spawn(s16 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
     }
 }
 
-typedef struct { u8 pad_00[0xA8]; f32 eye[3]; } unk_func_84168B00;
 
-extern u32 func_841094A4(void);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32*, f32*, f32*);
 extern void func_80070C14(f32*, f32*, f32*);
 
@@ -229,7 +222,6 @@ void BattleAnim_SixSlotTrail_ComputeRotatedOffset(f32 arg0, f32* arg1, f32* arg2
     guMtxXFMF(&sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }
 
-extern void func_84109780(void *);
 extern f32 __sinf(f32);
 void BattleAnim_SixSlotTrail_UpdateSlot(S1_unk_D_843C3508* trail) {
     S1_unk_D_843C3508_0A4* node;
@@ -276,7 +268,6 @@ void BattleAnim_SixSlotTrail_UpdateSlot(S1_unk_D_843C3508* trail) {
     }
 }
 
-extern u32 func_841094EC(void);
 s32 BattleAnim_SixSlotTrail_UpdateAll(void) {
     f32 fade_fraction;
     s32 i;
@@ -326,10 +317,6 @@ s32 BattleAnim_SixSlotTrail_UpdateAll(void) {
     return -1;
 }
 
-typedef struct {
-    u8 pad[0x88];
-    Vtx *vertices;
-} Func84169214State;
 Gfx *BattleAnim_SixSlotTrail_DrawSegments(Gfx *arg0, Func84169214State *arg1) {
     s32 i;
     Vtx *temp_v0 = arg1->vertices;

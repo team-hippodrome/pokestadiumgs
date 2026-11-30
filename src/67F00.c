@@ -1,4 +1,5 @@
 #include "global.h"
+#include "67F00.h"
 
 
 #ifdef VERSION_US
@@ -13,11 +14,6 @@ s32 func_8006A424(void);
 s32 func_8006CBB8(s32 arg0);
 void *main_pool_alloc(s32, s32);
 
-typedef struct unk_func_80067300 {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} unk_func_80067300;
 
 s32 func_80067300(u8 *arg0) {
     s32 pad1; // FAKE: unreferenced stack slot 0x34; diff score 64 without it (42 without both pads).
@@ -62,7 +58,6 @@ s32 func_80067300(u8 *arg0) {
 }
 
 struct Func800675A0Source;
-typedef struct { s32 words[24]; } Func80067454Copy;
 void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
     Func80067454Copy *dst;
     Func80067454Copy *src;
@@ -75,23 +70,8 @@ void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
     ((u8 *)arg0)[0x240] = 0;
 }
 
-typedef struct Func800675A0Record {
-    s32 words[24];
-} Func800675A0Record;
 
-typedef struct Func800675A0Source {
-    Func800675A0Record records[6];
-    u8 pad240[4];
-    s8 index;
-    s8 value245;
-    u8 value246;
-} Func800675A0Source;
 
-typedef struct Func800675A0Dest {
-    u16 value0;
-    s16 value2;
-    Func800675A0Record record;
-} Func800675A0Dest;
 
 void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
     arg0->value0 = arg1->value246;
@@ -316,24 +296,8 @@ s32 func_80067B48(s32 arg0) {
     return result;
 }
 
-typedef struct SceneConfig67B8C {
-    s32 words[4];
-} SceneConfig67B8C;
 
-typedef struct SceneContext67B8C {
-    u8 unk_00[0x24];
-    u8 *unk_24;
-    u8 unk_28[4];
-    void *unk_2C;
-} SceneContext67B8C;
 
-typedef struct UnkCAE0 {
-    u8 unk_00[8];
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-} UnkCAE0;
 
 extern SceneConfig67B8C D_8009DF10;
 extern u8 fragment15_ROM_START[];

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -27,26 +28,12 @@ void func_882226B4(void) {
     Util_Free(D_88234840);
 }
 
-typedef struct unk_func_882226F0 {
-    u8 *unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    u8 unk_08;
-    u8 unk_09;
-    s16 unk_0A;
-    s16 unk_0C[3];
-    s16 unk_12[3];
-    s16 unk_18;
-    s16 unk_1A;
-    s16 unk_1C;
-} unk_func_882226F0;
 
 
 extern void func_800226C0(s32);
 
 extern void func_88004990(u8, u8);
 
-extern void func_8821C2F4(void);
 
 extern void func_8821B980(u16, s32);
 
@@ -62,7 +49,6 @@ extern s32 func_8821B778(void);
 
 extern u8 D_88234758[];
 
-extern void func_882226F0(void);
 
 void func_882226F0(void) {
     s16 old[2];

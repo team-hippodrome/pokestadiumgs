@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment34.h"
 
 
 #ifdef VERSION_US
@@ -92,7 +93,6 @@ void func_88500F08(void) {
 }
 
 extern void func_8000612C(void);
-extern void func_88500E80(void);
 void func_885010EC(void) {
     typedef struct {
         s32 words[0x320];
@@ -118,22 +118,8 @@ void func_885010EC(void) {
     }
 }
 
-typedef struct unk_func_885011EC {
-    u8 unk_00[44];
-    s32 unk_2C;
-    s32 unk_30;
-    s32 unk_34;
-} unk_func_885011EC;
 
-typedef struct unk_D_8850D6D0 {
-    void* unk_00;
-    unk_func_885011EC* unk_04;
-    u8 unk_08;
-    u8 unk_09[91];
-    s32 unk_64;
-} unk_D_8850D6D0;
 
-extern void func_88500F08(void);
 extern s32 func_88802DCC(s32 arg0, u8* arg1, void (*arg2)(void), void (*arg3)(void),
                         void (*arg4)(void), void* arg5, u8 arg6, u8 arg7);
 
@@ -196,14 +182,6 @@ extern u8 D_8850D6D8;
 extern void _bcopy(void *, void *, s32);
 u8 *func_88500CF0(u8 arg0);
 
-typedef struct {
-    u32 pad00[7];
-    u16 pad1C;
-    u8 flags;
-    u8 pad1F[7];
-    u16 kind;
-    u8 pad28[0x30];
-} Record;
 
 
 
@@ -253,14 +231,10 @@ extern u8 *D_80087200;
 extern s32 fragment29_main(u8);
 extern s32 func_80063754(s32);
 extern void func_800226C0(s32, ...);
-extern void func_88500E80(void);
-extern s8 func_88500E4C(void);
 extern u8 *func_88500CF0(u8);
 extern s32 func_8850130C(u8 *, s32, s32);
-extern void func_885011EC(u8 *);
 extern void func_88501274(s16);
 extern void func_88500D60(s8);
-extern s32 func_88501380(void);
 extern void func_88002640(u8 *, u8 **);
 extern void func_880002F4(u8 *, s16);
 
@@ -403,13 +377,7 @@ void func_88501570(void) {
     }
 }
 
-typedef struct {
-    u8 unk_00;
-    u8 type;
-    u8 unk_02[18];
-} Fragment34Entry;
 extern Fragment34Entry D_8850D678[];
-typedef struct { u8 r, g, b, a; } Color3573C;
 extern Color3573C *Color_SetRGB(Color3573C *, u8, u8, u8);
 extern u8 D_80094E00[];
 extern u8 D_80094E38[];
@@ -450,17 +418,6 @@ extern void func_800495F8(s32, s32, s32, char *, ...);
 extern void func_800499EC(void);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
-typedef struct {
-    u8 count;
-    u8 pad01[3];
-    u8 items[30][0x58];
-    u8 name[0x20];
-} Fragment34BoxRow;
-typedef struct {
-    s8 id;
-    u8 pad001[0xC8B];
-    Fragment34BoxRow rows[1];
-} Fragment34BoxGroup;
 
 /* Accessors for the state block at D_8850D6D0. */
 #define ST D_8850D6D0
@@ -469,8 +426,6 @@ typedef struct {
 #define STHU(o) (*(u16 *)(ST + (o)))
 #define STW(o) (*(s32 *)(ST + (o)))
 #define STP(o) (*(s16 **)(ST + (o)))
-typedef struct { u8 pad00[0x30]; s8 cur; s8 sel[2]; } Fragment34SelView;
-typedef struct { u8 pad00[0x2C]; u8 curRecord; } Fragment34RecordView;
 /* Row selected on the current side (byte 0x30 picks sel[0] or sel[1]). */
 #define CUR_SEL (((Fragment34SelView *)ST)->sel[((Fragment34SelView *)ST)->cur])
 /* Mixes a and b by env / 255 (env = 255 gives a). */
@@ -854,9 +809,6 @@ void func_885037EC(void) {
     main_pool_pop_state(0x50495550);
 }
 
-typedef struct {
-    u8 data[0x4C];
-} Fragment34Node;
 extern Fragment34Node D_8800ED50[];
 extern void main_pool_push_state(s32);
 extern void func_88800020(void);
@@ -878,9 +830,6 @@ extern void func_880024FC(u8 *, u8 *, u8, s32, s32, s32, s32, s32, s32);
 extern u8 *func_88000578(u8 *, u8);
 extern s32 func_88004804(s32, s32, s16, s32, s32, s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *, s32, s32);
 extern void func_88000288(u8 *, s16, s32, s32, s32, s32, s32, s32);
-extern void func_88501570(void);
-extern void func_88501AE8(void);
-extern void func_88503644(void);
 
 #define STATE_S16(offset) (*(s16 *)(D_8850D6D0 + (offset)))
 

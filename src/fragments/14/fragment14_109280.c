@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment14.h"
 
 
 #ifdef VERSION_US
@@ -8,53 +9,9 @@ extern void func_8004C594(s32, s32);
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
 extern s32 func_800472E0(u8 *);
 
-typedef struct {
-    // Second argument to the string lookups func_8004C874/func_8004C8A0.
-    u16 unk_00;
-    u8 pad02[2];
-    s16 value;
-    u8 pad06[2];
-} Frag14Entry;
 
 // Text box layout; func_813110F0 sizes and positions the box from its entries' strings.
-typedef struct {
-    u8 pad00[8];
-    s16 anchor_x;
-    s16 anchor_y;
-    // -1 = box starts at the anchor, 0 = centered on it, 1 = ends at it.
-    s16 align_x;
-    s16 align_y;
-    s8 unk_10;
-    s8 unk_11;
-    s8 unk_12;
-    s8 unk_13;
-    s8 font;
-    s8 unk_15;
-    s8 line_height;
-    s8 unk_17;
-    s16 fallback;
-    u8 pad1A[2];
-    u16 entry_count;
-    u16 unk_1E;
-    Frag14Entry *entries;
-} Frag14Record;
 
-typedef struct {
-    Frag14Record *owner;
-    f32 unk_04;
-    f32 unk_08;
-    s32 unk_0C;
-    s16 box_x;
-    s16 box_y;
-    s16 box_width;
-    s16 box_height;
-    u8 status;
-    s8 index;
-    s8 unk_1A;
-    u8 pad1B;
-    // Set when any two consecutive entries have different values.
-    s32 unk_1C;
-} Frag14State;
 
 // Binds arg0 to record arg1 and computes the box size from the widest entry string
 // (func_80049148) and the total line count (func_800472E0), then places the box by its
@@ -192,12 +149,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 
 // Frag14Entry with offset 0x06 typed as a mode word. The draw path compares it with 0 and
 // passes it to func_800495F8 as its mode argument; func_813110F0 never reads offset 0x06.
-typedef struct {
-    u16 unk_00;
-    u8 pad02[2];
-    s16 value;
-    s16 unk_06;
-} Frag14EntryExt;
 
 // Draws one line of the record's text: fetches (or formats into buf) the string for entry
 // arg1, sets the highlight color and font, then emits the line either left-aligned at the box
@@ -390,13 +341,7 @@ void func_81311A9C(u8 *arg0) {
     *(f32 *)(arg0 + 4) = 0.0f;
 }
 
-void func_81311894(u8 *);
-f32 func_81311368(u8 *, s16 *);
 extern void func_81600A34(void *, u8 *, s32, s32, s32, s32, s32);
-extern void func_813119E4(u8 *arg0);
-extern void func_81311A3C(u8 *arg0);
-extern void func_81311A90(u8 *arg0);
-extern void func_81311A9C(u8 *arg0);
 void func_81311AAC(u8 *arg0, void *arg1) {
     s32 flag = 0;
     s16 rect[4];

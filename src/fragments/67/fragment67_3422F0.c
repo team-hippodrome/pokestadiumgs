@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
@@ -13,9 +14,6 @@ s32 func_829057F0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-typedef struct {
-    u8 r, g, b, a;
-} Fragment67Color;
 
 extern void *D_80094908;
 extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment45.h"
 
 extern void *D_80087200;
 extern void func_8AB00B78(s32);
@@ -8,7 +9,6 @@ extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
-extern void TextHighlight_AnimateScales(void);
 extern s32 func_8004DCFC(s32, s32);
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AB00B98(u8 *, u32);
@@ -336,7 +336,6 @@ s32 func_8AB08C4C(void) {
 }
 
 extern s32 StageContext_GetFadeMode(void);
-extern void func_8AB04AE4(void);
 extern s32 func_8AB08DBC(s32);
 s32 func_8AB08C6C(s32 arg0) { s32 result = 0x13; switch (arg0) { case 0: func_8AB04AE4(); break; case 1: if (StageContext_GetFadeMode() == 0) result = func_8AB08DBC(0); break; } return result; }
 
@@ -468,8 +467,6 @@ s32 func_8AB08F58(s32 arg0) {
 }
 
 extern void func_8004C594(s32, s32);
-extern void func_8AB00478(void);
-extern void func_8AB04AE4(void);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00BA4();
 extern u8 D_8AB126A8[];
@@ -586,7 +583,6 @@ extern void TextRow_SetOrangeState(s16);
 extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
 extern void func_8AB03DFC(s16, s16);
-extern void func_8AB04038(void);
 extern void func_8AB00B98(u8 *, u32);
 
 
@@ -724,11 +720,8 @@ s32 func_8AB099BC(s32 arg0) {
 }
 
 /* mkdraft:func_8AB09A28 begin */
-extern void func_8AB03394(void);
 extern void func_8AB02438(void);
 extern void func_8AB04BD4(void);
-extern s32 func_8AB092F4(void);
-extern void func_8AB09428(void);
 extern s32 func_8AB00548(void);
 extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
@@ -799,8 +792,6 @@ s32 func_8AB09A28(s32 arg0) {
 /* mkdraft:func_8AB09A28 end */
 
 extern s16 D_8AB1269C;
-extern void func_8AB01728(void);
-extern void func_8AB09428(void);
 extern s32 func_80001FF0(void);
 extern s32 func_8AB09E28(s32);
 extern void func_8AB00BA4();
@@ -847,7 +838,6 @@ s32 func_8AB09BD8(s32 arg0) {
 
 extern u8 D_80088E50[];
 extern s32 StageContext_GetFadeMode(void);
-extern void func_8AB04AE4(void);
 extern s32 func_8AB06718(s32);
 extern s32 func_8AB08DBC(s32);
 void func_8AB09DCC(void *arg0, s32 arg1) {
@@ -922,9 +912,7 @@ s32 func_8AB09FBC(void) {
     return 0x1C;
 }
 
-extern void func_8AB01FBC(void);
 extern void func_8AB03ED4(void);
-extern void func_8AB012A4(void);
 extern s32 func_8AB090B8(s32);
 s32 func_8AB09FC4(s32 arg0)
 {
@@ -1010,10 +998,7 @@ void func_8AB0A1A4(void) {
 
 /* mkdraft:func_8AB0A2D8 begin */
 extern s32 D_8AB13F28;
-extern void TextReference_BuildModeSelection(void);
 extern void func_800226C0(s32);
-extern void func_8AB005B0(void);
-extern void func_8AB01288(void);
 
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
@@ -1155,8 +1140,6 @@ extern s32 func_8AB00618(void);
 extern void func_8AB007E0(void);
 extern void func_80027774(s32, s32);
 extern s32 func_8AB0A8D4(s32);
-extern void func_8AB04AE4(void);
-extern void TextHighlight_AnimateScales(void);
 
 s32 func_8AB0A720(s32 arg0) {
     s32 result = 0x20;

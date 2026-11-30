@@ -1,4 +1,5 @@
 #include "global.h"
+#include "C290.h"
 
 
 #ifdef VERSION_US

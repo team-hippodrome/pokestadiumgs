@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -47,7 +48,6 @@ extern s8 *HAL_Strcpy(s8 *arg0, s8 *arg1);
 extern void func_80060D70(void *arg0, void *arg1);
 extern void func_80062C30(void *arg0);
 extern s32 func_8003514C(void);
-extern void func_88202FA0(void *a0, u8 *a1);
 extern s32 func_88204050(void);
 extern void func_88221034(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
 extern void func_887009A0(void);
@@ -119,7 +119,6 @@ extern s32 func_887002F4(void);
 extern s32 func_8870032C(void);
 extern void func_88700CE4(void);
 extern void func_88701240(void);
-extern void func_88220BDC(void);
 extern u8 D_8800ED50[];
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8,
                          s32 *, s32 *, s32 *, s32 *, u8, u8);

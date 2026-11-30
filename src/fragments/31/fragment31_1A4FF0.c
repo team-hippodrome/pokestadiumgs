@@ -1,20 +1,14 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
-typedef struct LabPCCrossListSwap {
-    void *lists[2];
-    s8 rows[2];
-} LabPCCrossListSwap;
 
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern Gfx *D_800D0510;
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, void *);
 extern void func_88201CF4(void *, void *);
-extern u32 func_8820030C(u32 *, u32 *);
 
 void LabPC_DrawCrossColumnListSwapHighlights(void) {
     s32 i;
@@ -55,7 +49,6 @@ void LabPC_DrawCrossColumnListSwapEntries(void) {
 }
 
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void func_8820908C(void);
 void func_88231F24(void) {
     func_88005B60(7, LabPC_DrawCrossColumnListSwapHighlights, LabPC_DrawCrossColumnListSwapEntries, func_8820908C);
 }

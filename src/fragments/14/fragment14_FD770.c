@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment14.h"
 
 
 #ifdef VERSION_US
@@ -49,16 +50,8 @@ f32 func_813056A0(void *arg0) {
 
 f32 func_8130571C(void *arg0) { u8 *base = (u8 *)arg0; f32 result = 1.0f; if (base[0x87] == 3) { result = (f32)base[0x82] / (f32)base[0x86]; } return result; }
 
-extern f32 func_813056A0(void *);
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-struct Fragment14GridRectangle {
-    s16 x, y, width, height;
-};
-struct Fragment14GridOrigin {
-    u32 header;
-    s16 x, y;
-};
 
 f32 Fragment14_ComputeGridRectangles(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 progress;
@@ -165,8 +158,6 @@ extern s32 func_81601980(s32 *, s32);
 extern s32 func_81601FA0(u8);
 extern u8 *func_81602108(u8);
 extern f32 func_8160762C(s32, s32, s32 *, s32 *);
-extern void func_81305BA8(void *, s32 *, s32 *);
-extern void Fragment14_ComputeGridCursorPosition(u8 *, s16 *);
 
 
 
@@ -266,7 +257,6 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
 }
 /* mkdraft:func_81305C54 end */
 
-extern s32 func_81305634(void *);
 extern Gfx *D_800D0510;
 extern void func_8004989C(s32);
 extern s32 func_816020BC(u8);
@@ -298,7 +288,6 @@ void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
     }
 }
 
-extern f32 Fragment14_ComputeGridRectangles(void *, void *, void *, void *);
 extern void func_81305A10(void *, void *, f32);
 extern void func_81305C54(void *, void *, f32);
 extern void func_81305FB4(void *, void *, f32);
@@ -345,10 +334,6 @@ void func_813061E8(u8 *arg0) {
 
 extern void func_800226C0(s32);
 // The cursor cell (column, row) at +8, copied to +0xC as the previous cell.
-typedef struct unk_D_813064E8 {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-} unk_D_813064E8;
 
 void func_81306208(u8 *arg0) {
     if (*(s16 *)(arg0 + 8) > 0) {
@@ -556,7 +541,6 @@ void func_813069B0(u8 *arg0) {
     *(f32 *)(arg0 + 0x78) = 0.0f;
 }
 
-extern void func_81306780(u8 *);
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void Fragment14_UpdateGridState(u8 *arg0, void *arg1) {
     s32 active = 0;
@@ -628,9 +612,6 @@ void Fragment14_ResetGrid(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 /* mkdraft:func_81306C18 begin */
 extern s32 func_816021E8(u8 *, u8);
 extern f32 func_8160762C(s32, s32, s32 *, s32 *);
-typedef struct Fragment14GridEntrySet {
-    s32 unk_00[8];
-} Fragment14GridEntrySet;
 
 
 

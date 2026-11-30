@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -166,9 +167,6 @@ void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
 
 // FAKE: this aggregate preserves the packed color's stack home in
 // func_87F06D24; a plain u32 keeps that caller's color in a register.
-struct unk_func_87F06804 {
-    u32 unk_0;
-};
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
@@ -691,7 +689,6 @@ extern u8 D_80094DE0[];
 extern void func_8000766C(void **, s32, s32, s32, s32);
 extern void func_800503A4(s32);
 extern void func_8003C6B8(s32);
-void func_87F0785C(u8 *arg0);
 
 
 

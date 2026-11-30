@@ -1,31 +1,17 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
-typedef struct LabPCRecordTransferMotion {
-    s8 *entries[2];
-    s8 rows[2];
-    u8 columns[2];
-} LabPCRecordTransferMotion;
 
 // func_882009D4 uses these count/capacity/data/changed fields at a 12-byte stride.
 //@src/fragments/31/fragment31_1736F0.c
-typedef struct LabPCStorageList {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} LabPCStorageList;
 
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern Gfx *D_800D0510;
 extern u8 D_88234630[];
 extern void *D_882345F4;
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_8004972C(s32, s32, s32, s32);
-extern u32 func_88200458(u32 *, u32 *);
-extern void func_88200320(void *, void *);
 extern void *func_8820137C(void *);
 extern void func_882158E4(s16, s16, s8 *);
 
@@ -88,7 +74,6 @@ void LabPC_DrawRecordTransferEntries(void) {
 }
 
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void func_88213E9C(void);
 void func_88232E30(s32 arg0) {
     func_88005B60(arg0, LabPC_DrawRecordTransferHighlights, LabPC_DrawRecordTransferEntries, func_88213E9C);
 }

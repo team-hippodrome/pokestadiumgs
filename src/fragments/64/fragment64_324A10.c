@@ -1,17 +1,12 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
 /* mkdraft:func_87F01DA0 begin */
 extern u8 *D_87F11980;
 
-typedef union {
-    struct {
-        u8 r, g, b, a;
-    };
-    u32 rgba;
-} Rgba;
 
 void func_87F00944(void *arg0, Rgba c1, Rgba c2, s32 arg3);
 
@@ -140,7 +135,6 @@ void func_87F01F34(s32 arg0) {
 
 /* mkdraft:func_87F02104 begin */
 extern s32 func_80001FF0(void);
-extern s32 func_87F0E610(u8 *, u8 *);
 extern void func_800279C4(u16);
 extern u8 *D_87F11980;
 

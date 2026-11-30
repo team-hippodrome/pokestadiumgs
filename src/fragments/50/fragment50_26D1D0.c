@@ -1,17 +1,12 @@
 #include "global.h"
+#include "fragment50.h"
 
 
 #ifdef VERSION_US
-typedef struct SceneDirectionChoice {
-    f32 origin[3];
-    f32 directions[4][3];
-    s16 buttons;
-} SceneDirectionChoice;
 
 extern u8 *D_8620E198;
 extern SceneDirectionChoice D_86208F28[5];
 extern f32 func_87D005E8(f32 *, f32 *, f32 *);
-extern void func_8620573C(f32 *, f32 *);
 extern u32 func_8003570C(void);
 extern f32 func_87D0059C(f32 *, f32 *);
 
@@ -292,13 +287,7 @@ out:
 
 extern u8 *D_8620E198;
 extern SceneDirectionChoice D_86208F28[5];
-s16 SceneInput_UpdateCpuSelection(s32 index);
-extern void SceneModel_SelectPlayerDirection(s32 player_index, s32 choice_index);
-extern void SceneModel_StartPlayerAction(s32 player_index);
-extern void func_86205724(s32 index);
-extern void func_8620572C(s32 index, f32 *origin, f32 *direction);
 extern u8 D_800CE060[];
-s16 func_86206EF8(void *arg0, void *arg1);
 
 
 void func_862070B0(void)

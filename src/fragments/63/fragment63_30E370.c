@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -89,7 +90,6 @@ void func_87E0AC6C(s32 arg0) {
 extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);
 extern void func_8003F1DC(void *arg0);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
-extern void func_87E0B2CC(void *arg0);
 extern void func_87E13480(u8 *arg0);
 extern void func_87E13490(void);
 extern void func_87E134C0(void);
@@ -130,11 +130,8 @@ void func_87E0AC8C(u8 *arg0) {
 }
 /* mkdraft:func_87E0AC8C end */
 
-extern void func_87E0AC0C(u8 *);
 extern void func_87E11C38(s32);
 void func_87F061D0(void);
-extern void func_87E0AB9C(void);
-extern void func_87E0ABBC(u8 *arg0);
 void func_87E0ADA8(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
     (*(s32 *)((u8 *)(arg0) + (0))) = 0;
     (*(s32 *)((u8 *)(arg0) + (4))) = arg1;
@@ -231,12 +228,10 @@ void func_87E0AF44(void *arg0) {
     }
 }
 
-extern u8 *func_87E016C8(void);
 extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87F0E630(u8 *, u8 *);
 extern s32 func_800279C4(s32);
 extern void func_800226C0(s32);
-extern void func_87E134E8(void);
 extern void func_87F0277C(s32);
 
 

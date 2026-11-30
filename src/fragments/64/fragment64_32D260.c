@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -17,7 +18,6 @@ void func_87F0A66C(u8 *arg0, u32 *arg1, u32 *arg2) {
     *(u32 *)(arg0 + 0x30) = *arg2;
 }
 
-typedef struct TreeNode_80050428 TreeNode_80050428;
 extern void *func_8005049C(TreeNode_80050428 *, s32);
 void func_87F0A688(TreeNode_80050428 *arg0, s32 arg1, s32 arg2) {
     u8 *entry = func_8005049C(arg0, arg1);
@@ -43,29 +43,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_800504BC(s16 *);
-typedef struct {
-    u8 r, g, b, a;
-} Fragment64Rgba;
-typedef struct {
-    /* 0x00 */ s32 orientation;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ s16 *bounds;
-} Fragment64BarLayout;
-typedef struct {
-    /* 0x00 */ u8 unk_00[2];
-    /* 0x02 */ u16 flags;
-    /* 0x04 */ u8 unk_04[4];
-    /* 0x08 */ s16 x;
-    /* 0x0A */ s16 y;
-    /* 0x0C */ u8 unk_0C[0x14];
-    /* 0x20 */ Fragment64BarLayout *layout;
-    /* 0x24 */ u16 textureId;
-    /* 0x26 */ u16 textureIndex;
-    /* 0x28 */ u8 unk_28[4];
-    /* 0x2C */ Fragment64Rgba prim;
-    /* 0x30 */ Fragment64Rgba env;
-} Fragment64BarNode;
 void func_87F0A714(s32 arg0, Fragment64BarNode *arg1) {
     struct { s16 position[2]; u32 unused; } scratch;
     Fragment64BarLayout *layout;
@@ -185,8 +162,6 @@ void func_87F0AA80(TreeNode_80050428 *arg0, s32 arg1, s32 arg2) {
     func_80050578(sp24, arg2);
 }
 /* Warning: struct TreeNode_80050428 is not defined (only forward-declared) */
-typedef struct TargetGraphNode TargetGraphNode;
-typedef s32 (*TargetGraphCallback)(s32, TargetGraphNode *);
 extern void func_8004E308(TargetGraphNode *, TargetGraphCallback, void *);
 void *func_87F0AB08(TreeNode_80050428 *arg0, s32 arg1, void (*arg2)(s32, u8 *), void *arg3) {
     void *entry = func_8005049C(arg0, arg1);

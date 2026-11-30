@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment21.h"
 
 #ifdef VERSION_US
 s32 func_82500020(s32 arg0, void *arg1) {
@@ -101,7 +102,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_82502120(void *, void *, s32, s32, s32);
 
-typedef struct { u8 r, g, b, a; } Func825001F8RGBA;
 
 // Emits one color pair for the entry selected by *(s32 *)(arg1 + 0x20): a display
 // list from D_82508760, then gDPSetPrimColor/gDPSetEnvColor built from the two RGBA
@@ -216,12 +216,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // packing macros. func_82500EF4, declared further down this file, gives the same
 // layout the name unk_func_82500EF4; the two typedefs can be merged once this
 // function sits next to that declaration.
-typedef struct unk_func_825004A4 {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} unk_func_825004A4;
 
 // The file defines ROUND_MAX only below this point, so a call would be emitted
 // without this prologue copy.

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -23,7 +24,6 @@ void func_8822AA50(void) {
 extern void func_800226C0(s32);
 extern void func_88004990(u8, s32);
 extern s32 D_8800EF54;
-extern void func_88232B50(void);
 void func_8822AA9C(s32 arg0) {
     func_88004990(*(*(u8 **)((u8 *)(u32)D_882348E0 + (0))), 0);
     if (arg0 != 0) {

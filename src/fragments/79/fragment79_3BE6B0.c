@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -17,12 +18,8 @@ void func_8414EE20(u8 *arg0, u8 arg1) {
 
 /* mkdraft:func_8414EE88 begin */
 void BattlePlan_ApplyPursuitMultiplier(u8 *, u8);
-void BattleState_PushSnapshot(void);
 u8 func_84148C74(u8);
-u8 func_841493E8(void);
 u8 func_841493F4(void);
-s32 func_8414C858(u8 *);
-u8 *func_8414C98C(u8 *);
 void func_8414C9AC(u8 *, u8);
 void func_8414ED5C(u8 *);
 void func_84150330(u8 *, u8);
@@ -74,7 +71,6 @@ void func_8414EE88(u8 *arg0) {
 }
 /* mkdraft:func_8414EE88 end */
 
-extern void func_8414EE88(u8 *);
 void func_8414EFD0(u8 *arg0) {
     arg0[1] = 0;
     func_8414EE88(arg0);
@@ -84,23 +80,16 @@ void func_8414EFD0(u8 *arg0) {
 extern void *D_841951F0;
 extern void BattleEffects_PlanResidualDamage(u8 *state, u8 side);
 extern void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side);
-extern void BattlePlan_UpdateMoveAccuracy(u8 *plan, u8 side);
-extern void BattleState_PushSnapshot(void);
 extern u8 func_84148C74(u8);
-extern u8 func_841493E8(void);
-extern s32 func_8414C858(u8 *arg0);
-extern u8 *func_8414C98C(u8 *record);
 extern void func_8414C9AC(u8 *arg0, u8 arg1);
 extern void func_8414D198(u8 *arg0, u8 arg1);
 extern void func_8414D51C(u8 *arg0, u8 arg1);
 extern void func_8414D610(u8 *arg0, u8 arg1);
 extern void func_8414EDB4(u8 *arg0);
-extern void func_8414EE20(u8 *arg0, u8 arg1);
 extern void func_8414FC30(u8 *arg0, u8 arg1);
 extern void func_84150330(u8 *plan, u8 side);
 extern void func_84153E28(u8 *arg0, u8 arg1);
 extern void func_84154820(u8, u8);
-extern u8 *func_84154B0C(void);
 extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8 arg0);
 extern void func_841557B0(void);

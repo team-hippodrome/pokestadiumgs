@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment58.h"
 
 
 #ifdef VERSION_US
@@ -7,23 +8,6 @@ s32 func_83400020(s32 arg0, s32 arg1) {
     return arg0 + arg1 / 2;
 }
 
-typedef struct {
-    s32 unk00;
-    s32 unk04;
-    s32 unk08;
-    s32 unk0C;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    s32 unk24;
-    s32 unk28;
-    s32 unk2C;
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-} Fragment58State;
 static Fragment58State D_83404888;
 // Camera values func_834006A8 computes from its preset table (0x834048C4-0x834048E0);
 // its function-scope statics follow at 0x834048E0-0x834048F4.
@@ -138,31 +122,11 @@ void func_8340010C(Fragment58State *arg0) {
     gSPDisplayList((*(Gfx **)&D_800D0510)++,D_80094F50);
 }
 // Fragment state record at D_83404188 (only the fields C code here reads are named).
-typedef struct {
-    /* 0x00 */ s32 state;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 frame;
-    /* 0x10 */ s32 cameraMode;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ u8 unk_1C[0x18];
-    /* 0x34 */ s32 unk_34;
-    /* 0x38 */ u8 unk_38[0x24];
-    /* 0x5C */ f32 cameraPos[2];
-    /* 0x64 */ f32 cameraAt[3];
-    /* 0x70 */ f32 perspNear;
-    /* 0x74 */ f32 perspFar;
-    /* 0x78 */ u8 colorA[4];
-    /* 0x7C */ u8 unk_7C[0x10];
-    /* 0x8C */ u8 colorB[4];
-} Fragment58State188;
 extern Fragment58State188 D_83404188;
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-typedef struct { s32 w[17]; } Func834006A8Entry;
 extern Func834006A8Entry D_83403C80[];
 
 s32 func_834006A8(s32 arg0, u8 *arg1) {
@@ -268,10 +232,8 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-typedef struct { s32 w[8]; } F58Blob;
 extern F58Blob D_83404808;
 extern F58Blob D_83404828;
-typedef union { s32 word; s8 bytes[4]; } State_83400B98;
 extern State_83400B98 D_83403EFC;
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -373,9 +335,6 @@ void func_83400B98(void) {
 }
 
 // Position block inside the D_83404188 state record.
-typedef struct { u8 unk_00[0x4C]; f32 x; f32 y; f32 z; } F58Pos;
-typedef struct { u8 unk_00[0x10]; u8 c[8]; f32 unk_18; u8 unk_1C[4]; f32 unk_20; f32 unk_24; f32 unk_28; } F58Sub;
-typedef struct { u8 unk_00[0x10]; f32 unk_10; f32 unk_14; f32 unk_18; u8 unk_1C[4]; F58Sub *unk_20; } F58Obj;
 extern u32 func_8003570C(void);
 extern F58Obj *func_87F0328C(F58Blob *, s32, f32, f32, f32, f32, s32);
 void func_83400EA4(s32 arg0) {
@@ -603,7 +562,6 @@ extern void func_8004989C(s32);
 extern void func_8004C54C(s32, s32);
 extern s32 func_8004C874();
 extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern void func_8340010C(Fragment58State *);
 
 // Fragment 58's text overlay driver. Fields of D_83404888 and D_834048FC are
 // reached through a FAKE zero index z so uopt reloads each one from its own
@@ -786,20 +744,7 @@ void func_83401AAC(void) {
 // Target x/y position for func_834022F8's sliding sprites.
 s32 D_83403F2C[2] = { 0x43, 0x43 };
 
-typedef struct {
-    u8 color[4];
-    u8 unk_04[0x10];
-} unk_83401E64_Palette;
 
-typedef struct {
-    u8 unk_00[0x20];
-    s32 select;
-    s32 palette;
-    u8 unk_28[0x48];
-    f32 unk_70;
-    f32 unk_74;
-    unk_83401E64_Palette palettes[3];
-} unk_83401E64_State;
 
 #define STATE ((unk_83401E64_State *)&D_83404188)
 
@@ -954,9 +899,6 @@ extern void func_80025B54(u8);
 // Records copied wholesale by the stage setup cases below: D_83404848 gets
 // 0x40 bytes from D_83403D8C and D_83404188 gets 0xA4 bytes from D_83403CC4.
 // func_834022F8 reads D_83404848 as four sprite slots per field.
-typedef struct {
-    s32 unk00[16];
-} Fragment58NodePair;
 extern Fragment58NodePair D_83404848;
 
 // Words of D_83404188 (Fragment58State188) this function uses as counters and alphas.
@@ -1084,9 +1026,6 @@ extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
-extern void func_834022F8(void);
-extern void func_8340156C(void);
-extern void func_83401AAC(void);
 extern void func_87F0DFB4(void *);
 extern void func_80008648(void);
 void func_8340295C(void) {
@@ -1209,10 +1148,7 @@ void func_83402D00(void) {
 }
 
 /* mkdraft:func_83402DA8 begin */
-extern void func_83401E64(void);
 extern void func_83400EA4(s32);
-extern void func_83402D00(void);
-extern void func_83402C80(void);
 extern void func_8003F1DC(void *);
 
 
@@ -1313,7 +1249,6 @@ extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
 extern void func_80025CBC(s32);
 extern void func_8003F210(u8 *, s16);
-extern void func_83402DA8(void);
 extern void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 extern void func_87F0DC3C(u8 *arg0);
 extern void func_87F0DC4C(u8 *arg0);
@@ -1322,9 +1257,6 @@ extern void func_87F0DC4C(u8 *arg0);
 // Fragment58NodePair is declared above func_834022F8): D_83404188 gets 0xA4
 // bytes from D_83403CC4. The fields are not read individually here; the size
 // is what the copy loop encodes.
-typedef struct {
-    s32 unk00[41];
-} Fragment58StageRecord;
 
 extern Fragment58NodePair D_83404848;
 extern Fragment58NodePair D_83403D8C;
@@ -1477,7 +1409,6 @@ extern void func_800086A4(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void func_8340295C(void);
 extern s32 func_83402FE8(s32);
 void func_834034CC(void) {
     s32 temp_v0;
@@ -1523,7 +1454,6 @@ void func_800548C4(void *);                     /* extern */
 s32 func_80055028(void);                        /* extern */
 void func_80055EF0(void *, s32);                /* extern */
 void func_80055F6C(void *, s32);                /* extern */
-void func_83400B98(void);
 s32 func_87F0DBE0(u8 *, s32);                   /* extern */
 s32 main_pool_pop_state(s32);                   /* extern */
 s32 main_pool_push_state(s32);                  /* extern */

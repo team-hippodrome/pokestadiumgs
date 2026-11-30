@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment17.h"
 
 
 #ifdef VERSION_US
@@ -35,13 +36,6 @@ s32 func_82200694(void *arg0) {
 }
 /* mkdraft:func_82200694 end */
 
-typedef struct F822006CC_Particle {
-    s16 unk0;
-    s16 unk2;
-    f32 unk4;
-    s16 unk8;
-    s16 unkA;
-} F822006CC_Particle;
 extern f32 D_80088E50[];
 extern f32 D_80087E50[];
 void func_822006CC(F822006CC_Particle *arg0, s32 arg1, s32 arg2) {
@@ -198,7 +192,6 @@ void func_82200D28(void *arg0, s32 arg1)
   }
 }
 
-extern s32 func_82200CEC(s32 a0);
 void func_82200D8C(u8 *arg0, u8 arg1) { s32 result = func_82200CEC(arg1); *(u16 *)(arg0 + 4) = arg1; if (result != 0 && *(s16 *)arg0 == 1) { *(s16 *)arg0 = 2; *(s16 *)(arg0 + 2) = 0; *(s16 *)(arg0 + 8) = *(s16 *)(arg0 + 6); *(s16 *)(arg0 + 12) = *(s16 *)(arg0 + 10); *(f32 *)(arg0 + 20) = *(f32 *)(arg0 + 16); _bzero(arg0 + 36, 0x168); } }
 
 #define ROUND_F(x) ((s32)((x) + ((0.0f < (x)) ? 0.5f : -0.5f)))
@@ -274,29 +267,8 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
    copies 0x14 from 0x10 as an f32. With f32 here, func_82201460 hands the 0x10
    word to func_822011AC's f32 parameter without an int-to-float conversion, which
    is the target's plain `lw a2,0x10(s0)`. */
-typedef struct Func82201460Record {
-    s16 active;
-    s16 unk02;
-    u16 flags;
-    s16 unk06;
-    s16 unk08;
-    s16 unk0A;
-    s32 unk0C;
-    f32 unk10;
-    f32 unk14;
-    s16 x;
-    s16 y;
-    s16 dx;
-    s16 dy;
-} Func82201460Record;
 
 /* Image header returned by func_8004C990 for the 0x95 archive entry. */
-typedef struct Func822011ACSprite {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-} Func822011ACSprite;
 
 
 
@@ -325,7 +297,6 @@ void func_822011AC(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-void func_822011AC(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4);
 extern void func_82200918(void *, u16);
 void func_82201460(Func82201460Record *arg0) {
     s16 x;
@@ -367,16 +338,6 @@ s32 func_8220158C(void *arg0) {
 }
 
 // Game Boy save entry per controller port, 0x14 bytes each; func_822015B4 fills them.
-typedef struct F822015B4_Entry {
-    /* 0x00 */ u8 unk_00; // func_8005D8CC(port)
-    /* 0x01 */ u8 unk_01; // func_8005D92C(port)
-    /* 0x02 */ u8 unk_02; // func_8005D948(port)
-    /* 0x03 */ u8 unk_03; // func_8005DDD4(port)
-    /* 0x04 */ u8 connected; // bit `port` of func_800060E8's controller bits
-    /* 0x05 */ u8 status; // func_82201518(entry)
-    /* 0x06 */ u16 unk_06; // first halfword of func_8005D9E0's buffer
-    /* 0x08 */ s8 name[12]; // string after it
-} F822015B4_Entry;
 extern u8 func_800060E8(void);
 extern void func_8005D9E0(s32, void *);
 extern u8 func_8005D8CC(s32);
@@ -453,9 +414,6 @@ void func_822017B0(u8* arg0) {
 
 /* mkdraft:func_82201834 begin */
 
-typedef struct {
-    u8 b[4];
-} B4;
 
 
 
@@ -498,7 +456,6 @@ s32 func_82201834(s16 *arg0) {
 
 // Alignment-1 four-byte blob: the copy from 0x2C to 0x20 is emitted as unaligned
 // lwl/lwr + swl/swr word moves, not a plain lw/sw pair.
-typedef struct { u8 pad[4]; } F82201960_Blob;
 
 // Runs on the four 0x3C-byte entries at D_8220E378 while an entry's state word (+0) is
 // 1; func_82201B70 dispatches on that word. The state 0 handler func_822017B0 and the
@@ -562,9 +519,6 @@ void func_82201AE0(u8 *arg0) {
     *(s16 *)(arg0 + 0x22) = *(s16 *)(arg0 + 0x1E) + deltaY;
 }
 
-extern void func_822017B0(u8 *);
-extern void func_82201960(u8 *);
-extern void func_82201AE0(u8 *arg0);
 void func_82201B70(void) {
     u8 *p = (u8 *)&D_8220E378; do {
         switch (*(s16 *)p) {
@@ -595,12 +549,6 @@ s32 func_82201C14(void) {
     return var_v1;
 }
 
-typedef struct { s16 x; s16 y; } F82201C70_Pair;
-typedef struct { s16 x; s16 y; s16 w; s16 h; } F82201C70_Rect;
-typedef struct { s16 mode; s16 flags; F82201C70_Rect current; F82201C70_Rect saved; s16 k0; s16 k1; s16 k2; s16 k3; F82201C70_Pair currentPair; F82201C70_Pair savedPair; s16 z0; s16 z1; } F82201C70_State;
-typedef struct { u8 pad00[8]; F82201C70_Rect rect; u8 pad10[0x18]; F82201C70_Pair pair; } F82201C70_Input;
-typedef struct { F82201C70_Pair origin; s16 w; s16 h; } F82201C70_NestedRect;
-typedef struct { s16 mode; s16 flags; F82201C70_NestedRect current; F82201C70_NestedRect saved; s16 k0; s16 k1; s16 k2; s16 k3; F82201C70_Pair currentPair; F82201C70_Pair savedPair; s16 z0; s16 z1; } F82201C70_NestedState;
 void func_82201C70(F82201C70_State *arg0, F82201C70_Input *arg1) {
     arg0->mode = 1;
     arg0->flags = 0;
@@ -910,7 +858,6 @@ s32 func_82202628(s32 arg0) {
 
     return var_v1;
 }
-extern s32 func_82202628(s32 arg0);
 s32 func_8220268C(s32 arg0, s32 arg1) {
     s32 sp1C = 4;
 
@@ -1125,7 +1072,6 @@ s32 func_82202B80(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_82202BE4 begin */
-s32 func_82201D30(u8 *);
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -1203,7 +1149,6 @@ s32 func_82202BE4(s32 arg0, F82201C70_Input *arg1) {
 }
 /* mkdraft:func_82202BE4 end */
 
-typedef struct { u8 c[4]; } F17ColorWord2E0C;
 s32 func_82202E0C(s32 arg0, u8 *arg1) {
     s32 *var_t0;
     s32 *var_t1;
@@ -1254,7 +1199,6 @@ s32 func_82202E0C(s32 arg0, u8 *arg1) {
 
 extern u8 *func_8004C874(s32, s32);
 extern void func_8004C54C(s32, void *);
-typedef struct F82202FC8_Record { u8 pad0[5]; u8 type; u8 pad6[2]; u8 payload[12]; } F82202FC8_Record;
 s32 func_82202FC8(s32 arg0, u8 *arg1) {
     s32 index = *(s32 *)(arg1 + 0x20);
     u8 *data = NULL;
@@ -1390,7 +1334,6 @@ s32 func_82203210(s32 arg0, u8 *arg1) {
 extern Gfx *D_800D0510;
 s32 func_8220336C(s32 arg0, s32 arg1) { gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF); return 0; }
 
-extern void func_82200CB4(void);
 extern void func_82200D28(void *, s32);
 extern void func_822014D8(void);
 extern void Fragment17_ResetAnimationEntries(s32);
@@ -1527,7 +1470,6 @@ extern void BgStage_DrawFrame(void);
 extern void func_81600F0C(s32, s16, s16, s16, s32);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s16, s32);
 extern void func_800503A4(u8 *);
-extern void func_822037E4(void);
 extern s32 func_80008648(void);
 extern Gfx * D_800D0510;
 void func_822039C8(void) {
@@ -1552,8 +1494,6 @@ void func_82203A84(void) {
     D_8220D784 = 0;
 }
 
-extern s32 func_82201834(s16 *);
-extern s32 func_82201C14(void);
 s32 func_82203A98(void) {
     s16 *p;
     s32 result = 0;
@@ -1579,7 +1519,6 @@ extern void *D_80087200; extern void func_800226C0(s32);
 s32 func_82203B3C(void) { s32 result = 0; if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) { func_800226C0(0x33); result = 1; } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) != 0) { func_800226C0(3); result = -1; } return result; }
 
 extern s32 D_8220D784;
-extern s32 func_82201D08(void *);
 void func_82203B98(void) {
     D_8220E4BC = 0;
     func_82201D08(D_8220E468);
@@ -1587,12 +1526,9 @@ void func_82203B98(void) {
     D_8220D784 = 1;
 }
 
-extern s32 func_82200C60(void);
 
 #define F17_EASE(n) (((n) > 0 ? (n) : 0))
 
-typedef struct { s16 f0; s16 f2; } E368;
-typedef struct { u8 pad[0x36]; s16 f36; s16 f38; s16 f3A; } E378;
 #define TBL_A ((E368 *)D_8220E368)
 #define TBL_B ((E378 *)&D_8220E378)
 
@@ -1722,7 +1658,6 @@ s32 func_82203E70(s32 arg0) {
 extern void StageFade_StartFromOpaque(s32);
 extern void func_800086A4(s32);
 extern void func_80064D28();
-extern s32 func_822015B4(void);
 extern void func_82201B70();
 extern void func_822039C8();
 s32 func_82203E70(s32);

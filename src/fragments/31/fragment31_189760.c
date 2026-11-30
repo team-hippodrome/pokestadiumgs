@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -7,11 +8,6 @@ extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
 extern void func_8821CE40(s32);
 extern s32 func_8821BA34(u16, void *);
-typedef struct Color88217F70 {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color88217F70;
 extern void *func_8004C874(s32, s32);
 extern s32 D_8800687C;
 extern u8 * D_88234730;
@@ -63,7 +59,6 @@ extern void Input_SetRepeatController(void *);
 extern void func_88200020(u8);
 extern void func_882000AC(u8, s16, s16, u16, u16, s32, s32, u8);
 extern s32 func_88227224();
-extern void func_882164E0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
@@ -272,7 +267,6 @@ extern void func_88003A00(u8 *);
 
 extern void func_880020CC(u8 *);
 
-extern void func_8821C39C(void);
 
 extern void func_882215A8(u8, s16);
 
@@ -643,12 +637,7 @@ extern u8 D_88233B6C, D_88233B6D, D_88233B6E, D_88233B6F, D_88233B70, D_88233B71
 #define FILLCOL(c) ((((c)[0] << 8) & 0xF800) | (((c)[1] << 3) & 0x7C0) | (((c)[2] >> 2) & 0x3E) | 1)
 
 #define TRF(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(yh, 0, 12) | (_SHIFTL(G_TEXRECTFLIP, 24, 8) | _SHIFTL(xh, 12, 12))); _g->words.w1 = (_SHIFTL(tile, 24, 3) | _SHIFTL(xl, 12, 12) | _SHIFTL(yl, 0, 12)); gImmp1(pkt, G_RDPHALF_1, (_SHIFTL(s, 16, 16) | _SHIFTL(t, 0, 16))); gImmp1(pkt, G_RDPHALF_2, (_SHIFTL(dsdx, 16, 16) | _SHIFTL(dtdy, 0, 16))); }
-typedef struct { u8 r, g, b; } Col3;
-typedef struct { s16 pad; s16 x; s16 y; } StE4;
-typedef struct { u8 *p; s32 pad; u8 idx; } StD0;
-typedef struct { u8 *p; u8 idx; } StC4;
 
-typedef struct { s32 active; s8 m; u8 widths[4][7]; u8 pad21[3]; s32 vals[4][7]; u8 pad94[4]; s16 cur; s16 pad9A; s32 x9C; s16 *pA0; s16 *pA4; s16 *pA8; u8 envAC[12]; u8 envB8[12]; } Stage8821;
 #define SB ((Stage8821 *)D_88234740)
 void func_8821811C(void) {
     s32 y;

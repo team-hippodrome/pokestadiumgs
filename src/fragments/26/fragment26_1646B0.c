@@ -1,12 +1,9 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
 // Texture record read by func_81005E00: a scroll multiplier and eight RGBA16 64x32 frames.
-typedef struct {
-    /* 0x00 */ s16 unk_00;
-    /* 0x04 */ u32 unk_04[8];
-} unk_func_81005E00;
 extern u8 *D_8009491C;
 extern u16 D_80094904;
 // Loads frame (D_80094904 & 7) of arg1 as a 64x32 RGBA16 texture with an s-scroll of
@@ -38,14 +35,8 @@ void func_81005E00(Gfx *gfx, u32 *arg1) {
     gSPEndDisplayList(gfx++);
 }
 
-typedef struct Func81005F38State {
-    unsigned char pad[0x14];
-    u32 *addresses;
-    Gfx *gfx;
-} Func81005F38State;
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_81005E00(Gfx *, u32 *);
 
 void func_81005F38(s32 arg0, Func81005F38State *state) {
     Gfx *gfx;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "1A140.h"
 
 
 #ifdef VERSION_US

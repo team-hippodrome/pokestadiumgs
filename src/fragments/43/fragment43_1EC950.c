@@ -1,24 +1,8 @@
 #include "global.h"
+#include "fragment43.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-} unk_func_8220B248_018;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A[14];
-    unk_func_8220B248_018 unk_18[16];
-} unk_func_8220B248;
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
@@ -68,43 +52,13 @@ void func_8AC07378(unk_func_8220B248 *arg0) {
 }
 
 // One particle of an entry: screen position, x/y scale and velocity.
-typedef struct {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ f32 scale_x;
-    /* 0x0C */ f32 scale_y;
-    /* 0x10 */ f32 vel_x;
-    /* 0x14 */ f32 vel_y;
-} Particle_8AC075A8; // size = 0x18
 
 // func_8AC075A8 packs each triple into an RDP color command.
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-} unk_func_8AC07AF4_00C;
 
-typedef struct {
-    s16 state;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0A[2];
-    unk_func_8AC07AF4_00C unk_0C;
-    unk_func_8AC07AF4_00C unk_0F;
-    u8 unk_12[2];
-    s32 resource;
-    Particle_8AC075A8 particles[16];
-} Entry_8AC07A8C;
 extern Entry_8AC07A8C D_8AC099D0[3];
 extern s32 func_8004C990(s32, s32);
 
 // x/y pair view of a particle's scale; func_8AC075A8 reads the scale through it for the size test.
-typedef struct {
-    f32 x;
-    f32 y;
-} Scale_8AC075A8;
 
 extern Gfx *D_800D0510;
 extern s32 func_8004D1FC(u16 *);

@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment35.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u16 values[3];
-} Value_88600020;
 
 extern u8 *D_88601890;
 void func_88600020(u8 *arg0) {
@@ -34,12 +32,6 @@ u8 func_886000C8(u16 species) {
 
 /* The initializer fills 251 species flags followed by 26 form flags. */
 //@src/fragments/32/fragment32_1B9390.c
-typedef struct Fragment35MembershipState {
-    s32 mode;
-    u8 unk_04[624];
-    u8 flags[277];
-    u8 unk_389[11];
-} Fragment35MembershipState;
 s32 func_886000F0(u16 species) {
     s32 result;
 

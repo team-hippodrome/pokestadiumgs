@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment27.h"
 
 
 #ifdef VERSION_US
@@ -29,7 +30,6 @@ s32 ParticleMath_RandomRange(s32 arg0) {
     return var_v1;
 }
 
-extern s32 ParticleMath_RandomRange(s32 arg0);
 s32 ParticleMath_RandomSigned(s32 arg0) {
     return ParticleMath_RandomRange(arg0 * 2) - arg0;
 }
@@ -39,7 +39,6 @@ s32 func_81100120(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 ParticleMath_RandomSigned(s32 arg0);
 s32 func_81100144(s32 arg0, s32 arg1) {
     return ParticleMath_RandomSigned(arg0) + arg1;
 }
@@ -58,7 +57,6 @@ s32 ParticleMath_RandomSignedOffsetBySign(s32 arg0, s32 arg1) {
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-typedef union { u32 bits; f32 value; } Frag27FloatBits;
 f32 *ParticleMath_RotateVec3fY(f32 *arg0, Frag27FloatBits arg1, Frag27FloatBits arg2, Frag27FloatBits arg3, u16 arg4) {
     s32 index = arg4 >> 4;
     f32 temp_fv0 = D_80087E50[index];

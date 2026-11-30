@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment24.h"
 
 
 #ifdef VERSION_US
@@ -26,20 +27,6 @@ s32 func_82B00020(u8 *arg0) {
 }
 
 /* mkdraft:func_82B00098 begin */
-typedef struct F82B00098_Entry {
-    /* 0x0000 */ u8 unk_00; /* func_8005D8CC(port) */
-    /* 0x0001 */ u8 unk_01; /* func_8005D92C(port) */
-    /* 0x0002 */ u8 unk_02; /* func_8005D948(port); count of the 0x58-byte entries at 0x1C */
-    /* 0x0003 */ u8 unk_03; /* func_8005DDD4(port) */
-    /* 0x0004 */ u8 connected; /* bit `port` of func_800060E8's controller bits */
-    /* 0x0005 */ u8 status; /* func_82B00020(entry) */
-    /* 0x0006 */ u8 unk_06; /* func_800606F4(port) */
-    /* 0x0007 */ u8 unk_07; /* never written by this function */
-    /* 0x0008 */ u16 unk_08; /* first halfword of func_8005D9E0's buffer */
-    /* 0x000A */ s8 name[0x12]; /* name string after that halfword, or a status message */
-    /* 0x001C */ u8 unk_1C[0x214]; /* deck entries, 0x58 bytes each, filled by Deck_ReadEntries */
-    /* 0x0230 */ u8 unk_230[0x4B00]; /* per-deck copies, 0xC80 bytes each, filled by func_8004D878 */
-} F82B00098_Entry;
 extern F82B00098_Entry D_82B087C0[];
 extern u8 func_800060E8(void);
 extern void func_80057908(u8);
@@ -202,9 +189,6 @@ void func_82B004FC(s32 arg0) {
 s32 func_8006A600(u16, s32, s32);
 void *func_800718B8(s32);
 s32 func_82B084D4(void);
-s32 func_82B084FC(void);
-s32 func_82B08508(void);
-s32 func_82B08514(void);
 
 
 
@@ -265,11 +249,6 @@ s32 func_82B0069C(void) {
 }
 
 /* mkdraft:func_82B006D8 begin */
-extern s32 func_82B0052C(void);
-extern void func_82B084AC(void);
-extern s32 func_82B084CC(void);
-extern s32 func_82B08508(void);
-extern s32 func_82B08514(void);
 extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32 duration);
 extern s32 func_81700C0C(s32 arg0);
@@ -547,8 +526,6 @@ extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_82B002B8(u32, s32, s32, s32);
 extern s32 func_82B00914(s32);
-extern s32 func_82B08508(void);
-extern s32 func_82B08514(void);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern u8 D_82C00000[], fragment83_ROM_START[], fragment84_ROM_START[];
 

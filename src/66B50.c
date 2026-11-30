@@ -1,4 +1,5 @@
 #include "global.h"
+#include "66B50.h"
 
 
 #ifdef VERSION_US
@@ -38,27 +39,8 @@ extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
 extern void Game_SetState(s32);
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    void *unk4;
-} Struct_80065F50_sp30;
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    s32 unk4;
-} Struct_80065F50_sp38;
 
-typedef struct {
-    s16 unk0;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    char unk5[11];
-} Struct_80065F50_sp40;
 
 void func_80065F50(void) {
     Struct_80065F50_sp40 sp40;

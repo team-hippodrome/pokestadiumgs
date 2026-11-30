@@ -1,9 +1,9 @@
 #include "global.h"
+#include "fragment7.h"
 
 
 #ifdef VERSION_US
 extern void _bzero(void *, s32);
-extern void func_8300A9E0(void *);
 void func_8300A9E0(void *arg0) {
     s32 index;
     u8 *dst;
@@ -19,40 +19,13 @@ void func_8300A9E0(void *arg0) {
     }
 }
 
-typedef struct {
-    u32 capacity : 8;
-    u32 count : 8;
-    u32 expanded : 1;
-    u32 source : 2;
-    u32 unk_13 : 13;
-} Fragment7BankHeader;
 typedef struct { u32 words[17]; } Fragment7RuleRecord;
-typedef struct { u32 words[292]; } Fragment7TeamRecord;
-typedef struct {
-    u8 species;
-    u8 unk_01[28];
-    u8 level, flags, unk_1F;
-    u32 payload[14];
-} Fragment7ProfilePokemon;
-typedef struct {
-    u8 name[12];
-    u16 trainer_id;
-    u8 unk_0E[2];
-    Fragment7ProfilePokemon pokemon[6];
-} Fragment7ProfileRecord;
-typedef union {
-    struct { s16 unk_00; s8 unk_02; s8 unk_03; };
-    u32 raw;
-} Fragment7ProfileTintResult;
 extern Fragment7ProfileTintResult func_8003F5AC(u8 *);
 
 typedef struct { Fragment7BankHeader header; Fragment7RuleRecord records[8]; } Fragment7RuleBank;
-typedef struct { Fragment7BankHeader header; Fragment7TeamRecord records[6]; } Fragment7TeamBank;
-typedef struct { Fragment7BankHeader header; Fragment7ProfileRecord records[8]; } Fragment7ProfileBank;
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
-extern void func_8300A9E0(void *arg0);
 void Fragment7_InitializeRuleBank(void *bank, s32 expanded, s32 source) {
     _bzero(bank, sizeof(Fragment7RuleBank));
     ((Fragment7RuleBank *)bank)->header.capacity = expanded ? 8 : 5;
@@ -97,7 +70,6 @@ void Fragment7_RemoveRuleRecord(void *bank, s32 selected) {
     }
 }
 
-extern void Fragment7_ValidateProfileEntries(void *);
 void Fragment7_SwapRuleRecords(void *bank, s32 first, s32 second) {
     Fragment7RuleRecord temporary;
     if (first < (s32)((Fragment7RuleBank *)bank)->header.count &&

@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include "290C0.h"
 
 #ifdef VERSION_US
 extern void func_8002AAFC(s32);
@@ -13,42 +14,20 @@ AudioQueuedState gAudioQueuedState;
 // func_800289B0 shifts these 24 IDs toward the oldest entry.
 u32 gAudioRecentSoundHistory[24];
 
-typedef struct AudioHistorySelection {
-    u8 active_slot[2];
-    u8 unk_02;
-    u8 unk_03;
-} AudioHistorySelection;
 
 // Spell out the initializer to retain the correct ELF object size in IDO.
 // NOLOAD places this zero-initialized queue at its loader-cleared address.
 s32 gAudioCommandQueue[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 AudioHistorySelection gAudioHistorySelection;
 
-typedef struct {
-    u32 words[21];
-} BattleMetadata84;
 extern BattleMetadata84 D_800D1B98[];
 
-typedef struct {
-    u32 words[312];
-} AudioBattleState;
 
-typedef struct {
-    unk_D_800D1B88 member;
-    u8 unk_2A[46];
-} AudioRosterMember;
 
-typedef struct {
-    u8 unk_00[24];
-    AudioRosterMember members[12];
-    BattleMetadata84 metadata;
-} AudioRoster;
 
 extern AudioBattleState *D_800D1B70;
 extern AudioBattleState D_800D1C48[], D_800D2128[];
 extern u8 D_80091A48, D_80091A4C;
-extern void func_80028ECC(void);
-s32 Party_CountLivingGroupMembers(u8 *party);
 extern u8 D_80091A38, D_80091AEC, D_80091AD0, D_80091A44, D_80091A84, D_80091A88, D_80091AF4;
 extern u8 D_800D2680[2][12], D_800D1B38[], D_800D2648[], D_800D1B3A;
 extern u8 D_800D2698[], D_800D269A[], D_800D269C[];
@@ -1573,7 +1552,6 @@ extern u8 D_80091AD0, D_80091AD4, D_80091AD8, D_80091ADC, D_80091AE0, D_80091AE8
 extern u8 D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D269A[];
 extern s32 D_800D2618[];
 extern u8 D_80091EA8[], D_80091EB8[], D_80091EC4[], D_80091ECC[], D_80091ED4[], D_80091EDC[], D_80091EE4[];
-s32 Party_CountLivingGroupMembers(u8 *);
 void func_8002BE44(u8 arg0) {
     D_800D1B3B = 1;
     D_800D1B6C[arg0] = 0;
@@ -2925,7 +2903,6 @@ extern s32 D_800D1AD4;
 extern u8 D_800D1AD2;
 extern u8 D_80091DB4[], D_80091EA0[], D_80091E90[], D_80091DFC[];
 extern u8 D_80091E98[], D_80091DD0[], D_80091E04[], D_80092010[], D_80091F90[];
-extern void func_80030AD4(u8 arg0, u32 arg1, u32 arg2);
 u8 func_80062D20(u8 arg0);
 
 
@@ -3427,7 +3404,6 @@ s32 func_800318C8(void) {
     return 0;
 }
 
-typedef struct { u8 unk00[38]; u16 hp; u8 unk28[48]; } PartyCountMember;
 s32 Party_CountLivingGroupMembers(u8 *party) {
     u32 i;
     u8 first_count;

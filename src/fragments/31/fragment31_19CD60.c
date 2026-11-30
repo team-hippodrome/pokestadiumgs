@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -21,7 +22,6 @@ void func_88229B08(void) {
 
 extern void func_800226C0(s32);
 extern void func_88004990(u8, u8);
-extern void func_8821C2F4(void);
 extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
 extern void func_8800225C(void *, s16, s16);
@@ -73,10 +73,6 @@ extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, 
 extern s32 func_8821B924(u8);
 extern u8 D_8800ED50[];
 extern s32 D_880068B4;
-void func_88229AE0(void);
-void func_88229B08(void);
-void func_88229B44(void);
-void func_88229C88(void);
 
 /* Menu state at D_882348C0: four label ids at 0x54, the menu at 0x20, and the
  * three-entry selection mask at 0x64 that func_88002AA8 receives as its {1, data}

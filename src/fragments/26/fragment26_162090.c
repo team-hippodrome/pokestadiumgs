@@ -1,11 +1,8 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u32 segments[2];
-    u32 textures[1];
-} DisplayListAddresses26;
 
 Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* addresses, s32 index) {
     gSPDisplayList(gfx++, addresses->segments[0]);
@@ -21,11 +18,6 @@ Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* ad
     return gfx;
 }
 
-typedef struct {
-    unsigned char pad[0x14];
-    u32* addresses;
-    Gfx* gfx;
-} Func810038BCState;
 extern void* Gfx_AllocDisplayList();
 extern Gfx* DisplayList_BuildIndexedTextureSegment();
 extern u16 D_80094904;

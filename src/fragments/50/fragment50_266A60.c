@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment50.h"
 
 
 #ifdef VERSION_US
@@ -7,7 +8,6 @@ extern void *D_87F119DC;
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_862005B4(s32, s32, s32);
-extern void func_8620218C(void *, void *);
 void func_86200020(s32 arg0) {
     *(s32 *)((u8 *)D_8620E198 + 0x73CC0) = arg0;
     *(s32 *)((u8 *)D_8620E198 + 0xE8) = 7;
@@ -20,15 +20,6 @@ void func_86200020_padding(void) {}
 
 #ifdef VERSION_US
 /* mkdraft:func_86200080 begin */
-typedef struct F86200080Vec { f32 x, y, z; } F86200080Vec;
-typedef struct F86200080Node {
-    f32 r;
-    f32 g;
-    f32 b;
-    u8 unk_C[4];
-    u8 indices[3];
-    u8 unk_13;
-} F86200080Node;
 
 
 
@@ -299,7 +290,6 @@ s32 func_86200870(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct CollisionDirection3 { f32 x, y, z; } CollisionDirection3;
 extern f32 func_86207EB0(f32 *, f32 *, f32 *);
 extern s32 func_86207A80(f32, f32, f32, f32, f32, f32, f32, f32);
 s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third) {
@@ -323,9 +313,6 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
 
 #ifdef VERSION_US
 extern void func_800277F0(u32, void *);
-typedef struct Candidate86200AD4Vec { f32 x, y, z; } Candidate86200AD4Vec;
-typedef struct Candidate86200AD4Obj { u8 pad0[0x10]; Candidate86200AD4Vec v; u8 pad1[0x2C]; Candidate86200AD4Vec p; } Candidate86200AD4Obj;
-typedef struct Candidate86200AD4Obj1 { u8 pad0[0x34]; f32 q34; u8 pad38[0x10]; f32 q48; } Candidate86200AD4Obj1;
 extern void * D_8620E198;
 void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Candidate86200AD4Vec *arg2, Candidate86200AD4Vec *arg3, f32 arg4) {
     f32 temp_fv0;
@@ -346,7 +333,6 @@ void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Cand
 #endif
 
 #ifdef VERSION_US
-extern f32 Geometry_ComputePlaneParameter(f32 *, f32 *, f32 *);
 extern s32 Geometry_TestSphereContact(f32 *, f32, f32 *, f32 *, f32 *);
 extern s32 Geometry_TestSegmentContact(f32 *, f32, f32 *, f32 *, f32 *, f32 *);
 void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) {
@@ -508,7 +494,6 @@ void func_862014B8(s32 arg0, s32 arg1) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8620148C(void);
 extern void * D_8620E198;
 s32 func_8620157C(s32 arg0) {
     void *result; void *ptr; f32 scale;
@@ -528,7 +513,6 @@ s32 func_8620157C(s32 arg0) {
 
 #ifdef VERSION_US
 extern void *D_8620E198;
-extern s32 func_86200870(void *);
 extern s32 func_8620157C(s32);
 extern void func_86201418(s32, s32, void *);
 void func_86201620(void) {
@@ -556,11 +540,6 @@ void func_86201620(void) {
 #ifdef VERSION_US
 extern u32 func_8003570C(void);
 
-typedef struct {
-    /* 0x00000 */ u8 pad0[0x73BB4];
-    /* 0x73BB4 */ u8 order[4];
-    /* 0x73BB8 */ u8 unk73BB8;
-} unk_func_8620169C;
 
 // Shuffles order[0..3] (initially 0, 1, 2, 3) with up to ten random swaps, then clears unk73BB8.
 void func_8620169C(void) {
@@ -587,7 +566,6 @@ void func_8620169C(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct OrientedSideDelta { f32 z, x; } OrientedSideDelta;
 extern void * D_87F119DC;
 s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 end_z) {
     OrientedSideDelta start;
@@ -662,7 +640,6 @@ void func_862017F8(void *arg0) {
 extern void *D_87F119D8;
 extern void func_87C03B60(void *, void *, void *);
 extern void func_87F026E8(void *, void *);
-extern void func_862017F8(void *);
 #define G ((u8 *)D_8620E198)
 #define O ((u8 *)D_87F119DC)
 #define F(p, off) (*(f32 *)((p) + (off)))
@@ -769,10 +746,7 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8620169C(void);
-extern void func_86201A58(void);
 extern void *D_8620E198;
-typedef struct E86201E70Vec { f32 x, y, z; } E86201E70Vec;
 
 
 void func_86201E70(s32 arg0) {
@@ -861,14 +835,6 @@ void func_86201E70(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z; } V3_8620218C;
-typedef struct {
-    u8 pad0[0xC];
-    f32 vel[3];
-    f32 pos[3];
-    u8 pad24[0x10];
-    f32 radius;
-} Body8620218C;
 
 void func_8620218C(void *a0, void *a1) {
     u8 *arg0 = a0;
@@ -934,7 +900,6 @@ void func_8620218C(void *a0, void *a1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8620218C(void *, void *);
 extern void * D_8620E198;
 void func_86202574(void) {
     void *outer;
@@ -1059,7 +1024,6 @@ void func_862026C8(void) {
 #ifdef VERSION_US
 /* mkdraft:func_862028F0 begin */
 extern u8 D_86208F28[];
-extern void func_862026C8(void);
 
 // Initializes the four 24-byte slots at D_8620E198 + 0x73BBC. The word at slot +0x0 is
 // 0x10000000 when the slot's bit is set in the byte at +0x2182 of the object whose pointer
@@ -1111,22 +1075,13 @@ void func_862028F0(void) {
 #ifdef VERSION_US
 extern void func_80035700(u32);
 extern OSTime osGetTime(void);
-extern void func_8620169C(void);
-extern void func_862028F0(void);
 extern s32 func_80001FF0(void);
 extern void func_87F026E8(void *, void *);
 extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
-extern void SceneModels_CreatePairs(void);
-extern void func_86206304(void);
-extern void func_8620736C(void);
 extern void *D_8620E198;
 // The 0x73BAC field is accessed through this padded struct rather than a raw
 // (u8 *)D_8620E198 + 0x73BAC sum: that keeps the 0x70000 part of the offset in
 // $at for each store instead of $s0 kept live across the calls (diff 215 without it).
-typedef struct {
-    u8 pad0[0x73BAC];
-    s32 unk73BAC;
-} unk_func_86202AC4;
 
 // Feeds the stage geometry lists into the renderer (0x80 models from +0x188,
 // 0x400 from +0xED9C, both stride 0x18C), then sets the scene's per-frame
@@ -1226,13 +1181,6 @@ void func_86202C14(void) {
 
 
 
-typedef struct unk_func_86202E94 {
-    u8 unk_00000[0x72254];
-    void *unk_72254[4];
-    u8 unk_72264[0x73CB8-0x72264];
-    u8 unk_73CB8[4];
-    s32 unk_73CBC;
-} unk_func_86202E94;
 
 extern void func_87F0C650(void *);
 
@@ -1270,25 +1218,20 @@ extern void func_87F02CB0(void *,s32);
 
 extern void func_87F0252C(void *,void *,void *,s32);
 
-extern void func_86206508(void);
 
 extern void func_87F029B8(void *,s32);
 
 extern void func_87F0D48C(void *,void *,s32);
 
-extern void func_862075BC(void);
 
-extern void SceneAux_LoadResources(void);
 
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
 
-extern void SceneModel_InitPlayers(void);
 
 extern void StageFade_StartFromOpaque(s32);
 
 extern void func_87F00688(void);
 
-extern void func_86202AC4(void);
 
 void func_86202E94(void) {
 s32 i;
@@ -1379,11 +1322,6 @@ extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
 // Entry in the array at D+0x728BC; the flag word sits at +0xC and consecutive
 // entries are 0x18C apart.
-typedef struct {
-    u8 pad[0xC];
-    s32 flags;
-    u8 pad2[0x17C];
-} Entry18C;
 
 
 
@@ -1450,10 +1388,6 @@ struct F86203B08Node {
     f32 savedY;
     f32 savedZ;
 };
-typedef union F86203B08AlignedDelta {
-    f32 v[3];
-    f64 alignment;
-} F86203B08AlignedDelta;
 extern void * D_8620E198;
 void func_86203B08(void) {
     F86203B08Node *p;
@@ -1478,7 +1412,6 @@ void func_86203B08(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct NodePositionVector { f32 x, y, z; } NodePositionVector;
 extern void * D_8620E198;
 void SceneMotion_CopyNodePositionsToModels(void) {
     u8 *node;
@@ -1515,10 +1448,6 @@ void func_86203BEC(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86202574(void);
-extern void func_86203B08(void);
-extern void SceneMotion_CopyNodePositionsToModels(void);
-extern void func_86203BEC(void);
 extern void * D_8620E198;
 void SceneMotion_RunSubsteps(void) {
     s32 i;
@@ -1569,9 +1498,6 @@ void SceneFlags_MarkWhenCountsMatch(void) {
 #ifdef VERSION_US
 extern void *D_8620E198;
 extern void *func_87F0A3E8(void *);
-extern void SceneFlags_MarkWhenCountsMatch(void);
-extern void SceneMotion_RunSubsteps(void);
-extern void func_86200020(s32 arg0);
 void func_86203ED8(void) {
     if (func_87F0A3E8((u8 *)D_8620E198 + 0x73C54) != NULL) {
         if (*(u8 *)((u8 *)*(void **)((u8 *)D_8620E198 + 0xF4) + 0x2180) == 1) {
@@ -1609,7 +1535,6 @@ extern s32 func_80001FF0(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern s32 func_8004C990(s32, s32);
-extern void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern Gfx * D_800D0510;
 extern void * D_8620E198;
@@ -1730,13 +1655,11 @@ void func_862048B0(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8620739C(void);
 extern s32 func_87F08208(void *);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_800226C0(s32);
 extern void StageContext_SetClearColor(s32);
-extern void func_86200020(s32 arg0);
 void func_86204A00(void) {
     s32 temp_v0;
     func_8620739C();
@@ -1764,20 +1687,11 @@ extern u32 func_8003570C(void);
 extern void func_86201E70(s32);
 extern s32 func_80001FF0(void);
 extern void func_862070B0(void);
-extern void SceneMotion_RunSubsteps(void);
-extern void func_86201620(void);
-extern s32 func_8620392C(void);
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void func_80028118(s32);
 extern void func_800279C4(s32);
 
-typedef struct {
-    /* 0x00000 */ u8 pad0[0x73BA8];
-    /* 0x73BA8 */ s32 unk73BA8;
-    /* 0x73BAC */ s32 unk73BAC;
-    /* 0x73BB0 */ s32 unk73BB0;
-} unk_func_86204A9C;
 
 
 
@@ -1869,7 +1783,6 @@ extern s32 func_87F01A40(void);
 extern u32 func_87F006AC(void);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_80021ED8(s32);
-extern void func_86200020(s32 arg0);
 void func_86204F20(void) {
     s32 state;
 
@@ -1905,8 +1818,6 @@ void func_86204F20(void) {
 extern void func_87C037C0(void *, void *);
 extern void func_87F0C3EC(void *);
 extern void func_87F006BC(void);
-extern void func_86204A9C(void);
-extern void func_86202AC4(void);
 extern s32 func_87F02104(void);
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);

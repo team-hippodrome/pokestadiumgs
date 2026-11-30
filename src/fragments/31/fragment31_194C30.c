@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -30,7 +31,6 @@ void func_88221A34(s32 (*arg0)()) {
     arg0();
 }
 
-extern void func_8821C2F4(void);
 extern void func_8821B714(s32, s32);
 extern void func_8800225C(void *, s16, s16);
 
@@ -42,7 +42,6 @@ void func_88221A8C(s32 arg0, s32 arg1) {
     D_880068B8 = 1;
 }
 
-extern void func_8821B438(void);
 extern void func_8821B758(u8);
 extern void func_8821B980(u16, s32);
 extern void func_8821C0B0(void);
@@ -79,8 +78,6 @@ extern s32 func_88223120();
 extern void func_88002720(void *, u16, void *);
 extern void func_88004990(u8, u8);
 extern void func_88221A34(s32 (*arg0)());
-extern void func_88221A8C(s32 arg0, s32 arg1);
-extern void func_88221AF0(void);
 extern s32 D_80087200;
 extern s32 D_880068B8;
 void func_88221C54(void) {
@@ -178,10 +175,6 @@ void func_88221F28(void) {
 }
 
 typedef struct {
-    s32 unk0;
-    u8 *unk4;
-} F31Flags;
-typedef struct {
     void *unk0;
     u8 menu[0x34];
     void *items[8];
@@ -198,7 +191,6 @@ extern F31Flags D_88006020;
 extern u16 D_88234744;
 extern u8 D_8800ED50[];
 extern void func_882254B8(void);
-extern void func_882241B8(void);
 extern void *Util_Malloc(s32);
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
@@ -212,8 +204,6 @@ extern void _bzero(void *, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_88216D98(s8, s8);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
-extern void func_88221C54(void);
-extern void func_88221F28(void);
 void func_88221F54(s8 arg0, s8 arg1) {
     u32 i;
     u8 count;

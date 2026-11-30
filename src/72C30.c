@@ -1,4 +1,5 @@
 #include "global.h"
+#include "72C30.h"
 
 
 #ifdef VERSION_US
@@ -13,34 +14,8 @@ void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
     ((void (*)(u8 *, u8))(void *)func_80003240(&func_87F0EDDC))(arg0, arg1);
 }
 
-typedef union unk_func_800720A8_1 {
-    u8 unk_00;
-    struct {
-        u8 unk_00 : 1;
-        u8 unk_01 : 1;
-        u8 unk_02 : 1;
-        u8 unk_03 : 5;
-    } unk_01;
-} unk_func_800720A8_1;
 
-typedef struct unk_func_800720A8_2 {
-    s32 unk_00;
-    u8 unk_04[18];
-    unk_func_800720A8_1 unk_16;
-    u8 unk_17;
-} unk_func_800720A8_2;
 
-typedef struct unk_func_800720A8 {
-    s32 unk_00;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-    u8 unk_07;
-    unk_func_800720A8_2 unk_08[4];
-    s32 unk_68;
-    u8 unk_6C[2];
-    u8 unk_6E;
-} unk_func_800720A8;
 
 void func_800720A8(unk_func_800720A8 *arg0) {
     s32 var_v0;
@@ -268,15 +243,8 @@ void func_800723FC(s32 arg0, s32 *arg1)
 }
 
 /* mkdraft:func_80072650 begin */
-typedef struct unk_D_8012B3E8 {
-    s16 unk_00;
-    s8 unk_02;
-    u8 pad_03[11];
-    u8 unk_0E;
-} unk_D_8012B3E8;
 
 extern unk_D_8012B3E8 D_8012B3E8;
-void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1);
 
 
 
@@ -351,11 +319,6 @@ void Minigame_ResetRoundPlayers(u8 *arg0) {
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern void func_80035424(s32);
-extern void func_80072184(u8 *);
-extern void Minigame_SetModeDefaults(u8 *);
-extern void Minigame_ProcessInput(u8 *);
-extern void Minigame_ResetControllerPoll(u8 *);
-extern void Minigame_ResetRoundPlayers(u8 *);
 static const s16 D_800A5B00[] = { 1, 0, 3, 4, 6, 2, 5, 8, 10, 7, 9, 11 };
 extern u8 D_87F00000[];
 extern u8 D_81000000[];

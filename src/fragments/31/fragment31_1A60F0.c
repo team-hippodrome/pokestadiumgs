@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -18,12 +19,6 @@ void func_88232E70(void) {
     }
 }
 
-typedef struct LabPCMoveFieldMotion {
-    u8 *entry;
-    // Move-slot index chosen by func_88902B70, or the replacement-slot cursor.
-    //@src/fragments/38/fragment38_1D8160.c
-    s8 field;
-} LabPCMoveFieldMotion;
 extern void *D_8800EF54;
 extern Gfx *D_800D0510;
 extern s16 D_8800EF58;
@@ -32,8 +27,6 @@ extern u8 D_88234746;
 extern u8 *D_88234620;
 extern s32 func_88216D98(s8, s8);
 extern s32 func_88216E28(s8, s8);
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_800496A4(s32, s32);
 extern void func_882033B0(void *, void *);
 extern void func_88217F70(s16, s16, u8, u8);
@@ -41,15 +34,9 @@ extern s32 func_88902B70(u8 *);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern void *Util_Malloc(s32);
 
-extern void LabPC_DrawMoveFieldHighlight(void);
-extern void LabPC_DrawMoveFieldValue(void);
 
 // Coordinate prefix; func_8800225C updates y from the active row and row height.
 //@src/fragments/29/fragment29_167940.c
-typedef struct LabPCWindowCoordinates {
-    u8 unk_00[16];
-    s16 y;
-} LabPCWindowCoordinates;
 void LabPC_DrawMoveFieldHighlight(void) {
     LabPCMoveFieldMotion *motion = D_8800EF54;
     s8 field;
@@ -83,7 +70,6 @@ void LabPC_DrawMoveFieldValue(void) {
         motion->entry[motion->field + 10], alpha);
 }
 
-extern void func_88232E70(void);
 void LabPC_StartMoveFieldAnimation(void) {
     LabPCMoveFieldMotion *motion;
     u8 selected;

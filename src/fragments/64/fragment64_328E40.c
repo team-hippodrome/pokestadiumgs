@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -15,8 +16,6 @@ void func_87F061F0(void) {
                      PRIMITIVE, ENVIRONMENT, TEXEL0, ENVIRONMENT, PRIMITIVE, 0, TEXEL0, 0);
 }
 
-typedef struct F64TextureExtent { u16 width, height; } F64TextureExtent;
-typedef struct F64RectMetrics { s16 width; s16 height; s32 stepX; s32 stepY; } F64RectMetrics;
 
 /* mkdraft:func_87F06240 begin */
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);

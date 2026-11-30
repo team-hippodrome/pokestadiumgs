@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 #ifdef VERSION_US
 extern s32 D_84191208;
@@ -90,23 +91,7 @@ void BattleAnim_InitSwayOffset(void *arg0, f32 arg1, s16 arg2) {
 // an angle argument.
 // The callers in this file declare arg1 (target speed) and arg2 (step) as s32 and pass
 // IEEE float bit patterns, so both are read back here as f32.
-typedef struct SwayStep {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ f32 z;
-} SwayStep; // size = 0xC
 // Field names follow the Pokemon Stadium twin's BattlePlayerEntity (launchSpeed, swayDamping).
-typedef struct unk_func_841204BC {
-    /* 0x000 */ u8 unk_000[0x20];
-    /* 0x020 */ s16 rotationY;
-    /* 0x024 */ SwayStep unk_024;
-    /* 0x030 */ u8 unk_030[0x5C0];
-    /* 0x5F0 */ SwayStep unk_5F0;
-    /* 0x5FC */ u8 unk_5FC[0xC];
-    /* 0x608 */ f32 launchSpeed;
-    /* 0x60C */ f32 unk_60C;
-    /* 0x610 */ f32 swayDamping;
-} unk_func_841204BC;
 extern f32 Math_StepToF(f32, f32, f32, f32);
 extern void Vec3f_AddInPlace(f32 *, f32 *);
 void func_841204BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
@@ -175,7 +160,6 @@ extern void func_8411EFE4(s32);
 extern void func_8411EE74(u8 *);
 extern void func_84108F88(u8 *, s32);
 extern void func_84108E00(u8 *, s32);
-extern void func_84112290(u8 *);
 extern u8 *D_84193DD0;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void BattleAnim_InitActorFromActionFlags(u8 *arg0) {
@@ -201,7 +185,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern void func_8411EF08(u8 *arg0);
-extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
 void func_84120960(void *arg0, void *arg1) {
@@ -227,7 +210,6 @@ extern s32 D_84191208;
 extern s32 D_8419120C;
 extern void func_8411EF08(u8 *arg0);
 extern s32 func_8411E164(s32 arg0);
-extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern void func_8410B578(f32 arg0);
 void func_84120A50(void *arg0, void *arg1) {
     (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
@@ -242,7 +224,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern void func_8411EF08(u8 *arg0);
-extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
 void func_84120AC4(void *arg0, void *arg1) {
@@ -263,7 +244,6 @@ void func_84120AC4(void *arg0, void *arg1) {
     func_8410B578(0.0f);
 }
 
-extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_8411EF2C(s32 arg0);
 void func_8410B578(f32 arg0);
@@ -294,7 +274,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern void func_8411EF08(u8 *arg0);
-extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern s32 func_8411E164(s32 arg0);
 extern void func_841125F4(s32, s32);
 extern void func_8410B578(f32 arg0);
@@ -314,7 +293,6 @@ extern s32 D_84191208;
 extern s32 D_8419120C;
 extern void func_8411EFE4(s32);
 extern void func_8411EF08(u8 *);
-extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern s32 func_8411E164(s32);
 extern void func_841125F4(s32, s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -391,8 +369,6 @@ void func_84120E7C(u8 *arg0) {
 }
 
 /* mkdraft:func_84120F5C begin */
-typedef struct AttachedModelDistanceRatio { f32 x, y, z; } AttachedModelDistanceRatio;
-typedef struct AttachedModelStepReduction { s16 x, y, z; } AttachedModelStepReduction;
 extern AttachedModelDistanceRatio D_84183C98;
 extern AttachedModelStepReduction D_84183CA4;
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -624,7 +600,6 @@ void func_841217E4(u8 *arg0) {
     *(s16 *)(arg0 + 0x20) = *(s16 *)(arg0 + 0x604);
 }
 
-extern void func_84120E7C(u8 *);
 void func_841218EC(u8 *arg0) {
     *(s16 *)(arg0 + 0x5FE) = 0;
     *(s16 *)(arg0 + 0x5FC) = 0;
@@ -635,7 +610,6 @@ void func_841218EC(u8 *arg0) {
 }
 
 
-typedef struct ActorOscillationOffset { f32 x, y, z; } ActorOscillationOffset;
 extern ActorOscillationOffset D_84183CAC;
 extern ActorOscillationOffset D_84183D3C;
 extern f32 D_80087E50[];
@@ -731,11 +705,6 @@ void func_84121B18(u8 *arg0) {
 }
 /* mkdraft:func_84121B18 end */
 
-typedef struct ActorOscillationStep {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} ActorOscillationStep;
 extern ActorOscillationStep D_84183CB8;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -766,7 +735,6 @@ void func_84121CAC(u8 *arg0) {
 
 
 
-extern void func_84121DE8(u8 *);
 
 void func_84121DE8(u8 *arg0) {
     typedef struct {
@@ -813,7 +781,6 @@ void func_84121DE8(u8 *arg0) {
 }
 // Three-angle rotation table copied from the fragment data blob; the retail
 // function copies all six bytes to a stack local before the record loop.
-typedef struct AfterimageRotation { s16 v[3]; } AfterimageRotation;
 extern AfterimageRotation D_84183CDC;
 extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 
@@ -839,15 +806,7 @@ extern f32 D_80088E50[];
 extern void BattleAnim_Vec3fSetPolarXZ(void *, f32, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} BA_Vec3f;
 
-typedef struct {
-    f32 v[4];
-} BA_Vec4;
 
 
 
@@ -1041,16 +1000,6 @@ struct S1_Vec3f {
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
 };
-typedef float S1_MtxF_t[4][4];
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
 void GalleryCamera_RotateVecByMatrix(S1_Vec3f* arg0, S1_MtxF* arg1) {
     f32 x = (arg1->mf[0][0] * arg0->x) + (arg1->mf[0][1] * arg0->y) + (arg1->mf[0][2] * arg0->z);
     f32 y = (arg1->mf[1][0] * arg0->x) + (arg1->mf[1][1] * arg0->y) + (arg1->mf[1][2] * arg0->z);
@@ -1061,7 +1010,6 @@ void GalleryCamera_RotateVecByMatrix(S1_Vec3f* arg0, S1_MtxF* arg1) {
     arg0->z = z;
 }
 
-typedef struct ActorMotionRotation { s16 x, y, z; } ActorMotionRotation;
 extern S1_Vec3f D_84183D00;
 extern S1_Vec3f D_84183D14;
 extern ActorMotionRotation D_84183D0C;
@@ -1291,7 +1239,6 @@ void func_8412391C(void *arg0) {
 
 void func_841239E0(u8 *arg0) {}
 
-extern f32 func_8415BCD8(void);
 extern void func_841203B4(f32 *arg0, f32 arg1, f32 arg2);
 void func_841239E8(void *arg0)
 {
@@ -1432,17 +1379,6 @@ void func_84123EB0(u8 *arg0) {
 }
 
 
-extern void func_84121CAC(u8 *);
-extern void func_8412230C(u8 *);
-extern void BattleAnim_InitAuxiliaryGravityMotion(u8 *);
-extern void func_841214C0(u8 *);
-extern void func_84121B18(u8 *);
-extern void func_84121DE8(u8 *);
-extern void func_84122448(u8 *);
-extern void func_84122AB8(u8 *);
-extern void BattleAnim_UpdateRotatedMotion(u8 *);
-extern void BattleAnim_UpdateAuxiliaryGravityMotion(u8 *);
-extern void func_84123B08(u8 *);
 
 void BattleAnim_InitMovementByType(u8 *arg0, s32 arg1) {
     switch (arg1) {

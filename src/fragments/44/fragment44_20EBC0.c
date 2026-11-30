@@ -1,11 +1,11 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
 /* mkdraft:func_8AF20950 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AF02F18(void *);
 extern void func_8AC00738(void);
 
 s32 func_8AF20950(s32 arg0, u8 *arg1) {
@@ -33,9 +33,6 @@ s32 func_8AF20950(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_8AF20950 end */
 
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF209E4;
 
 void func_8AF209E4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,

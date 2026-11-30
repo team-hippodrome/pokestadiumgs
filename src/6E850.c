@@ -1,4 +1,5 @@
 #include "global.h"
+#include "6E850.h"
 
 
 #ifdef VERSION_US
@@ -108,8 +109,6 @@ s16 func_8006DE9C(s16 *arg0, s32 arg1)
 
 #ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
-extern void func_8006EA18(u8 *model, u8 *transforms, u8 *out);
-extern s16 func_8006DDE8(s16 *arg0, s32 arg1);
 extern void guMtxXFMF(f32 (*arg0)[4], f32, f32, f32, f32 *, f32 *, f32 *);
 
 
@@ -217,21 +216,10 @@ loop_16:
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ f32 z;
-    /* 0x0C */ s16 count;
-    /* 0x0E */ u8 unk_0E[0x2];
-} VertexNormalCounter;
 
-typedef struct unk_func_8006E1C8 {
-    u32 unk_00[8];
-} unk_func_8006E1C8;
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern VertexNormalCounter *D_80128C70;
 void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
-extern void func_8006F23C(void *);
 void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     f32 scale;
 
@@ -262,32 +250,6 @@ void func_8006E2D0(void *arg0, void *arg1, void *arg2) {
 
 #ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} ModelVec3f;
-typedef struct {
-    /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ ModelVec3f base;
-    /* 0x18 */ ModelVec3f offset;
-    /* 0x24 */ ModelVec3f color;
-    /* 0x30 */ u8 unk_30[0x8];
-    /* 0x38 */ u16 drawGroup;
-} VertexPosBlend;
-typedef struct {
-    /* 0x00 */ u8 unk_00[0x14];
-    /* 0x14 */ VertexPosBlend position;
-} ModelAnimVertex;
-typedef struct {
-    /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ s16 vertexCount;
-    /* 0x06 */ u16 triangleCount;
-    /* 0x08 */ u32 indexSegment;
-    /* 0x0C */ u8 unk_0C[0x4];
-    /* 0x10 */ u32 tableSegment; // vertex-class table read by Model_GetVertexClass
-    /* 0x14 */ u32 remapSegment;
-} ModelSegmentAnimDesc;
 extern VertexNormalCounter *D_80128C70;
 /* mkdraft:func_8006E2F8 begin */
 // Accumulates face normals over the segment's triangle list (indices mapped
@@ -464,7 +426,6 @@ void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8006E944 begin */
-typedef struct BlendWeight1F { f32 t; } BlendWeight1F;
 
 void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
     f32 x; f32 y; f32 z;
@@ -489,7 +450,6 @@ void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
 
 #ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
-extern s16 Model_GetVertexClass(s16 *arg0, s32 arg1);
 extern s16 func_8006DE74(s16 *arg0, s32 arg1);
 void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
     u8 *vertices;
@@ -525,7 +485,6 @@ void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
 #endif
 
 #ifdef VERSION_US
-typedef struct Copy60 { s32 words[15]; } Copy60;
 void Model_CopyPositionBuffer(void *arg0, void *arg1) {
     *(Copy60 *)arg1 = *(Copy60 *)arg0;
 }
@@ -701,24 +660,8 @@ void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness
 #ifdef VERSION_US
 // Transform command built by func_8006F23C and applied by func_8006F438 and
 // func_8006F548; a targetIndex of -1 ends the list.
-typedef struct ModelTransformCmd6E850 {
-    /* 0x00 */ s16 targetIndex;
-    /* 0x02 */ s16 sourceIndex;
-    /* 0x04 */ s16 enableFrom;
-    /* 0x06 */ s16 enableTo;
-    /* 0x08 */ f32 blendWeight;
-} ModelTransformCmd6E850;
 
 // Per-vertex record of a model, 0x50 bytes each from 0x40 of the model.
-typedef struct ModelVertex6E850 {
-    /* 0x00 */ s16 jointIndex;
-    /* 0x02 */ s16 parentIndex;
-    /* 0x04 */ u8 unk_04[4];
-    /* 0x08 */ ModelTransformCmd6E850 cmd;
-    /* 0x14 */ f32 position[3];
-    /* 0x20 */ u8 unk_20[0x30];
-} ModelVertex6E850; // size = 0x50
-extern f32 func_8006EF04(f32 *arg0, f32 *arg1);
 
 // Same code as Pokemon Stadium's Model_BuildTransformCommands (src/33FE0.c), with the
 // segment descriptor at 0x4 of the model and the vertex records at 0x40. GS measures
@@ -799,7 +742,6 @@ void func_8006F23C(void *arg0) {
 
 #ifdef VERSION_US
 extern void func_8006EFF0(f32 *, f32 *, f32, f32, f32);
-extern f32 func_8006EF04(f32 *arg0, f32 *arg1);
 void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
   u8 *record;
@@ -854,7 +796,6 @@ void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 
 #ifdef VERSION_US
 extern void func_8006F0A8(f32 *, f32 *, f32, f32, f32);
-extern f32 func_8006EF04(f32 *arg0, f32 *arg1);
 void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
   u8 *record;
@@ -1225,33 +1166,6 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
 #ifdef VERSION_US
 // Stadium 1 Model_WriteVtxBuffer. The per-iteration `v` copy (block-scoped) is what lets
 // IDO unroll the loop 4x as retail does; the hoisted count `n` keeps it from being reloaded.
-typedef struct {
-    /* 0x00 */ ModelVec3f base;
-    /* 0x0C */ ModelVec3f offset;
-    /* 0x18 */ ModelVec3f color;
-    /* 0x24 */ s16 texS;
-    /* 0x26 */ s16 texT;
-    /* 0x28 */ u8 alpha;
-    /* 0x29 */ u8 pad29;
-    /* 0x2A */ u16 disabled;
-    /* 0x2C */ u16 drawGroup;
-    /* 0x2E */ s16 nextIndex;
-} VtxPosBlend_8006FF80;
-typedef struct {
-    /* 0x00 */ u8 unk_00[0x20];
-    /* 0x20 */ VtxPosBlend_8006FF80 position;
-} ModelVertex_8006FF80; // size = 0x50
-typedef struct {
-    /* 0x00 */ u16 type;
-    /* 0x02 */ u16 nodeCount;
-    /* 0x04 */ u16 vertexCount;
-} ModelSegment_8006FF80;
-typedef struct {
-    /* 0x00 */ u8 unk_00[0x4];
-    /* 0x04 */ u32 modelSegment;
-    /* 0x08 */ u8 unk_08[0x38];
-    /* 0x40 */ ModelVertex_8006FF80 mvtx;
-} Model_8006FF80;
 void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
     ModelSegment_8006FF80 *segment;
     ModelVertex_8006FF80 *mvtx;
@@ -1373,7 +1287,6 @@ extern void MtxF_Copy(u32 *, u32 *);
 extern u32 *func_8003936C(s32);
 extern void func_8006E1C8();
 extern void func_8006FBC4();
-void func_80070FDC(f32 arg0[4][4]);
 void func_80071068(f32 arg0[4][4]);
 void func_8007087C(void) {
     u16 *state;
@@ -1399,7 +1312,6 @@ void func_8007087C(void) {
 
 #ifdef VERSION_US
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern Gfx *func_80070A4C(Gfx *);
 extern Gfx *Model_Draw(Gfx *, void *, s32);
 Gfx *func_80070974(Gfx *arg0) {
     s16 *state;
@@ -1561,7 +1473,6 @@ void func_80070FDC(f32 arg0[4][4]) {
 
 #ifdef VERSION_US
 extern u8 *D_80094908;
-extern void func_80070DEC(f32 *, f32 *);
 void func_80071068(float arg0[4][4]) {
     float temp[18];
     func_80070DEC((float (*)[4])(temp + 1), D_80094908 + 0x64);
@@ -1570,95 +1481,6 @@ void func_80071068(float arg0[4][4]) {
 #endif
 
 #ifdef VERSION_US
-typedef struct S1_SomeStruct {
-    u32 padding[0x0C];
-} S1_SomeStruct;
-typedef struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} S1_Vec3f;
-typedef struct S1_PosBlend {
-    /* 0x00 */ S1_Vec3f base;
-    /* 0x0C */ S1_Vec3f offset;
-} S1_PosBlend;
-typedef struct S1_ModelSegment {
-    /* 0x00 */ u16 type;
-    /* 0x02 */ u16 nodeCount;
-    /* 0x04 */ u16 vertexCount;
-    /* 0x06 */ u16 triangleCount;
-    /* 0x08 */ u32 indexSegment;
-    /* 0x0C */ u32 childIndexSegment; // Model_BuildVertexRuntimeData: -1-terminated per-vertex child-index lists
-    /* 0x10 */ u32 tableSegment;
-    /* 0x14 */ u32 remapSegment;
-    /* 0x18 */ u32 vertexSegment;
-    /* 0x1C */ Gfx* displayList;
-} S1_ModelSegment;
-typedef float S1_MtxF_t[4][4];
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
-typedef struct S1_StadiumTransform {
-    /* 0x00 */ s32  unk_00;
-    /* 0x04 */ f32  maxDist;
-    /* 0x08 */ f32  x0;
-    /* 0x0C */ f32  y0;
-    /* 0x10 */ f32  z0;
-    /* 0x14 */ f32  x1;
-    /* 0x18 */ f32  y1;
-    /* 0x1C */ f32  z1;
-    /* 0x20 */ f32  x2;
-    /* 0x24 */ f32  y2;
-    /* 0x28 */ f32  z2;
-    /* 0x2C */ f32  x3;
-    /* 0x30 */ f32  y3;
-    /* 0x34 */ f32  z3;
-    /* 0x38 */ S1_MtxF* mtx;
-} S1_StadiumTransform;
-typedef struct S1_ModelTransformCmd {
-    /* 0x00 */ s16 targetIndex;
-    /* 0x02 */ s16 sourceIndex;
-    /* 0x04 */ s16 enableFrom;
-    /* 0x06 */ s16 enableTo;
-    /* 0x08 */ f32 blendWeight;
-} S1_ModelTransformCmd;
-typedef struct S1_ModelVertex {
-    /* 0x00 */ s16 jointIndex;      // bone / transform index
-    /* 0x02 */ s16 parentIndex;     // parent bone index
-    /* 0x04 */ s16 childIndex;      // child / next transform
-    /* 0x06 */ u16  pad06;
-    /* 0x08 */ S1_ModelTransformCmd cmd;
-    /* 0x14 */ u8   pad14[0xC];
-    /* 0x20 */ f32 linkDistance; // Model_LinkNearestVertices: compared against a distance threshold to find nextIndex
-    /* 0x24 */ u8  pad24[0x40];
-    /* 0x64 */ S1_PosBlend position;   // base + animated offset
-    /* 0x7C */ f32 colorR;          // vertex color (float)
-    /* 0x80 */ f32 colorG;
-    /* 0x84 */ f32 colorB;
-    /* 0x88 */ s16 texS;            // texture coordinate S
-    /* 0x8A */ s16 texT;            // texture coordinate T
-    /* 0x8C */ u8  alpha;           // vertex alpha
-    /* 0x8D */ u8  pad8D;
-    /* 0x8E */ u16 disabled;      // enable / visibility / animation flags
-    /* 0x90 */ s16 drawGroup;       // render group / material group
-    /* 0x92 */ s16 nextIndex;       // linked-list / chain index
-} S1_ModelVertex;
-typedef struct S1_StadiumModel {
-    /* 0x00 */  s16 unk_00;
-    /* 0x02 */  s16 transformCount; // Model_ApplyVertexTransforms/LinkNearestVertices loop bound
-    /* 0x04 */  S1_StadiumTransform transforms[5];
-    /* 0x130 */ u32 modelSegment;
-    /* 0x134 */ s8 pad134[0x24];
-    /* 0x158 */ S1_Vec3f position;
-    /* 0x164 */ s8 pad164[0xC];
-    /* 0x170 */ S1_ModelVertex mvtx;
-} S1_StadiumModel;
 void Gfx_SetCombineMode(Gfx* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16) {
     gDPSetCombine(arg0++, GCCc0w0(arg1, arg3, arg5, arg7) | GCCc1w0(arg9, arg11), GCCc0w1(arg2, arg4, arg6, arg8) | GCCc1w1(arg10, arg13, arg15, arg12, arg14, arg16));
 }

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment54.h"
 
 // This file's .data, [0x866066F0, 0x86606EE0): D_866066F0, the D_866066F4 table
 // (read by func_86600678 and func_86602828) and D_8660670C here, the tables
@@ -13,7 +14,6 @@ s32 D_8660670C = 0;
 // linker_scripts/us/datamig_bss.ld. The fragment loader clears it after
 // consuming the relocation metadata that the first part overlaps.
 // Four player model records.
-typedef u8 Fragment54Model[0x168];
 static Fragment54Model sPlayerModels[4];
 // [0x866079B0, 0x866098A0): no file-scope object of this file is known here yet.
 static u8 sBss_866079B0[0x1EF0];
@@ -94,20 +94,6 @@ extern s32 D_866067E4[];
 extern s32 D_8660694C[][4];
 extern s32 D_86606ACC[];
 extern void func_800279C4(s32);
-typedef struct {
-    /* 0x00 */ s32 unk00[3];
-    /* 0x0C */ s32 xC;
-    /* 0x10 */ s32 unk10[2];
-    /* 0x18 */ s32 x18;
-    /* 0x1C */ s32 unk1C[9];
-    /* 0x40 */ s32 x40[7];
-    /* 0x5C */ s32 x5C;
-    /* 0x60 */ s32 x60[10];
-    /* 0x88 */ s32 x88;
-    /* 0x8C */ s32 unk8C[2];
-    /* 0x94 */ s32 x94;
-    /* 0x98 */ s32 x98;
-} St54Game;
 #define SG (*(St54Game *)&D_86606788)
 #define AB00 D_8660AB00[0]
 #define AB04 D_8660AB00[1]
@@ -218,13 +204,6 @@ extern u8 D_86606788;
 extern s32 D_86606710;
 extern s32 D_8660670C;
 extern u32 func_8003570C(void);
-typedef struct {
-    s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; s32 x1C;
-    s32 x20; s32 x24; s32 x28[6]; s32 x40; s32 x44; s32 x48; s32 x4C; s32 x50; s32 x54;
-} Rec54;
-typedef struct {
-    s32 x0; s32 x4; s32 x8; s32 xC; s32 x10; s32 pad14[18]; s32 x5C; s32 pad60[12]; s32 x90;
-} St54;
 #define G54 ((St54 *)&D_86606788)
 #define REC (((Rec54 *)D_8660A990)[i])
 void func_86600678(void) {
@@ -1310,7 +1289,6 @@ void func_8660278C(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct F54Ret { s32 a; } F54Ret;
 extern u8 D_87F15B70[];
 extern void *D_86606C08[];
 extern void *D_86606D24[];
@@ -1333,14 +1311,12 @@ extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern F54Ret func_87F0AD50(void *, s32, s32);
 extern s32 func_8004DFEC(void *, s32, F54Ret);
-extern void func_8660278C(void);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F01870(void *);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F03700(void *, s32);
 extern void func_87F034F0(void *, void *, s32);
 extern void func_87F09EBC(void *, void *);
-extern void func_86600EEC(void);
 extern void func_80041E2C(void);
 extern void func_80037E9C(s32, void *);
 extern void func_8003F018(void *);
@@ -1516,7 +1492,6 @@ extern void func_800497E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_87F09040(void);
-extern void func_86600E00(void);
 extern s32 D_866066F0;
 extern s32 D_86606720;
 extern s32 D_86606724;
@@ -1628,15 +1603,6 @@ extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 // .bss block from 0x86607224, viewed as one record so the function shares its address.
-typedef struct {
-    /* 0x00 */ s32 alpha;   // D_86607224
-    /* 0x04 */ s16 scroll;  // D_86607228
-    /* 0x06 */ s16 pad6;
-    /* 0x08 */ s32 unk8;    // D_8660722C
-    /* 0x0C */ void *panel; // D_86607230
-    /* 0x10 */ s32 unk10;
-    /* 0x14 */ u8 unk14;    // D_86607238
-} Frag54Bss7224;
 #define F54REC(r, o) (*(s32 *)((u8 *)(r) + (o)))
 void func_86603604(void) {
     extern s32 D_8660680C;
@@ -1833,9 +1799,7 @@ extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(void *);
 extern void func_87F0CB68(void);
 extern void func_87F07FE8(void *);
-extern void func_86603604(void);
 extern void func_87F022F0(void);
-extern void func_86603108(void);
 extern void func_87F0CB24(void);
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
@@ -1845,7 +1809,6 @@ extern void func_80008648(void);
 extern s32 D_86606728;
 extern s32 D_866067FC;
 extern s32 D_8660682C;
-extern void func_86604084(void);
 extern Gfx * D_800D0510;
 extern u8 D_86606788;
 void func_866040B8(void) {
@@ -1927,7 +1890,6 @@ extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void func_8003EF70(void *);
 extern void ModelAnim_SetFrame(void *, s16);
-extern void func_86600EEC(void);
 extern void ModelAnim_SetEventFrame(void *, s16);
 extern void ModelAnim_SetSpeed(void *, s32);
 extern void StageContext_SetClearColor(s32);
@@ -2576,11 +2538,9 @@ extern s32 D_86606724;
 extern s32 D_86606744;
 extern s32 D_8660674C;
 extern u8 D_86606788;
-extern void func_866055C8(void);
 extern void func_87F0CA58(void);
 extern void func_800279C4(s32);
 extern void func_86600CC4(void);
-extern void func_86600678(void);
 s32 func_866056B8(void) {
     s32 i;
     s32 j;
@@ -2778,12 +2738,6 @@ void func_86605DCC(void) {
 extern s32 StageContext_GetFadeMode(void);
 extern s32 func_87F0C6F4(void *);
 extern void func_87F006BC(void);
-extern void func_86605DCC(void);
-extern void func_86605ABC(void);
-extern void func_866044F0(void);
-extern void func_866049D4(void);
-extern s32 func_866056B8(void);
-extern void func_86605098(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 extern void func_87F02328(void);
 extern s32 func_87F02104(void);
@@ -2793,11 +2747,6 @@ extern s32 D_86606728;
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageFade_StartFromTransparent(s32);
-extern void func_86604370(void);
-extern void func_8660484C(void);
-extern void func_866048EC(void);
-extern s32 func_86604954(void);
-extern void func_86605D5C(void);
 extern s32 func_87F00930();
 extern u8 D_86606788;
 s32 func_86605F04(s32 arg0) {

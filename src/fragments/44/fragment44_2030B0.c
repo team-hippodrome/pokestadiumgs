@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -7,9 +8,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 
-typedef struct {
-    u8 r, g, b, a;
-} Color;
 
 
 

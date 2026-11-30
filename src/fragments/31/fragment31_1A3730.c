@@ -1,11 +1,8 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} F31TextMask;
 extern F31TextMask D_88006020;
 extern void *func_8004C874(s32, s32);
 extern s32 func_882025B4(s32, u8);

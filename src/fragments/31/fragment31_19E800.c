@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -55,10 +56,6 @@ void func_8822B63C(void) {
     }
 }
 
-typedef struct unk_func_88002720 {
-    s32 unk_00;
-    u8 *unk_04;
-} unk_func_88002720;
 extern void func_88002720(s16 *, u16, unk_func_88002720 *);
 void func_8822B6A4(void) {
     u32 buttons;
@@ -101,7 +98,6 @@ void func_8822B7E4(void) {
 }
 
 extern u8 D_8800ED50[];
-extern void func_8822B6A4(void);
 void func_8822B80C(void) {
     s32 index;
 
@@ -236,12 +232,6 @@ extern void func_8821D930(s32);
 // Storage list header, laid out like fragment31_1A5E10's LabPCStorageList. The
 // two D_88234630 counters this function prints are at list 1 and list 3.
 //@src/fragments/31/fragment31_1A5E10.c
-typedef struct StorageList19E800 {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} StorageList19E800;
 
 // Draws the box and prints a storage list's count/capacity six pixels past its
 // label's measured width: list 1 on names[0]'s row, list 3 on names[1]'s row.
@@ -278,11 +268,6 @@ void func_8822BC58(void) {
 }
 /* mkdraft:func_8822BC58 end */
 
-typedef struct {
-    u8 *codes;
-    u8 unk_04;
-    volatile u8 count;
-} F31RowSet;
 
 extern s32 func_882025B4(u8, u8);
 

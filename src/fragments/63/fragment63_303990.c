@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -34,7 +35,6 @@ void func_87E000D4(void) {
     main_pool_pop_state(0x4D464D53);
 }
 
-extern void func_87E17F74(void *, void *);
 void func_87E00100(s32 arg0) {
     *(s32 *)(*(u8 **)D_87E1BA20 + 0x21F8) = arg0;
     *(s32 *)(D_87E1BA20 + 0x24) = 6;
@@ -65,7 +65,6 @@ void func_87E001CC(void) {
     func_87F0F390(*(s32 *)D_87E1BA20);
 }
 
-extern void func_87E04A14(u8 *);
 
 void func_87E00204(void) {
     (*(s32 *)((u8 *)(D_87E1BA20) + (0x24))) = 3;
@@ -237,7 +236,6 @@ void func_87E00648(s32 arg0) {
 
 extern Gfx *D_800D0510;
 extern void func_87E00648(s32);
-extern void func_87E005C0(void);
 extern void func_80046634(s32 image);
 
 
@@ -290,16 +288,11 @@ void func_87E0072C(void) {
 }
 
 extern void func_800088DC(void);
-extern void func_87E0072C(void);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
-extern void func_87E11AB8(void);
 extern void func_87E079FC(u8 *);
-extern void func_87E0276C(u8 *);
 extern void func_87E03448(u8 *);
-extern void func_87E053D0(u8 *);
 extern void func_87E0A918(u8 *);
 extern void func_87E183A0(u8 *);
-extern void func_87E13458(void);
 extern void func_87F0DFB4(u8 *);
 extern void StageLoader_UpdateSegments(void);
 extern void func_80008648(void);
@@ -347,10 +340,6 @@ void func_87E00A84(void) {
     func_80008648();
 }
 
-extern s32 func_87E182A8(u8 *);
-extern void func_87E17F48(void);
-extern void func_87E0006C(void);
-extern void func_87E00148(void);
 extern void StageFade_StartFromTransparent(s32);
 void func_87E00BDC(s32 *arg0) {
     s32 result;
@@ -374,7 +363,6 @@ void func_87E00BDC(s32 *arg0) {
 }
 
 extern s32 func_87E021CC(u8 *);
-extern void func_87E01F04(u8 *);
 
 void func_87E00C70(s32 *arg0) {
     s32 state = func_87E021CC(D_87E1BA20 + 0x28);
@@ -410,13 +398,6 @@ extern s32 func_8005D8C0(void);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 
-typedef struct unk_func_87E00D54_Record {
-    /* 0x000 */ u8 unk_000[0x6B8];
-    /* 0x6B8 */ u32 unk_6B8_31 : 1;
-                u32 unk_6B8_30 : 1;
-                u32 unk_6B8_00 : 30;
-    /* 0x6BC */ u8 unk_6BC[4];
-} unk_func_87E00D54_Record;
 // size = 0x6C0
 
 
@@ -474,10 +455,6 @@ void func_87E00E04(s32 arg0) {
     }
 }
 
-extern s32 func_87E04114(u8 *);
-extern void func_87E001CC(void);
-extern void func_87E00D54(void);
-extern void func_87E00148(void);
 void func_87E00ED4(s32 arg0) {
     s32 temp_v0;
     temp_v0 = func_87E04114(D_87E1BA20 + 0x2B0);
@@ -494,7 +471,6 @@ void func_87E00ED4(s32 arg0) {
     }
 }
 
-extern s32 func_87E04ED4(u8 *);
 extern void func_87E04AA4(u8 *);
 
 void func_87E00F4C(s32 arg0) {
@@ -599,8 +575,6 @@ void func_87E01128(s32 arg0) {
 }
 
 extern void func_87C037C0(void *, void *);
-extern void func_87E119DC(void);
-extern void func_87E133F0(void);
 extern void func_87F0DC4C(u8 *);
 
 void func_87E0123C(s32 *arg0) {
@@ -633,7 +607,6 @@ void func_87E0123C(s32 *arg0) {
     func_87F0DC4C(D_87E1BA20 + 12532);
 }
 
-extern void func_87E0123C(s32 *);
 u8 StageContext_GetFadeMode(void);
 s32 func_87E0132C(s32 arg0) {
     s32 sp1C;

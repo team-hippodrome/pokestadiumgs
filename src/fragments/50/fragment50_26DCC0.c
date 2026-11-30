@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment50.h"
 
 
 #ifdef VERSION_US
-typedef void *SceneModelResources[4][2];
 extern u8 *D_87F119DC;
 extern u32 func_8003570C(void);
 extern void func_8003F1DC(void *);

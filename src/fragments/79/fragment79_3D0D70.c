@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 #ifdef VERSION_US
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -6,13 +7,7 @@ extern void FlatGrid16_RecomputeNormal(s32, s32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 extern const f64 D_8418C780, D_8418C790;
-extern void FlatGrid16_BuildViewMatrix(void);
 extern void * Gfx_AllocDisplayList(s32);
-typedef struct {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-} S1_Color_RGB8;
 typedef struct S1_Vec3f {
     /* 0x0 */ f32 x;
     /* 0x4 */ f32 y;
@@ -40,34 +35,12 @@ typedef struct S1_TexturedRibbonSheet {
     /* 0x01C */ char unk01C[0x1C];
     /* 0x038 */ S1_TexturedRibbonSheetNode unk_038[10];
 } S1_TexturedRibbonSheet;
-typedef struct {
-    f32 x, y, z;
-    f32 nx, ny, nz;
-    s16 s, t;
-} Fragment79FlatGridNode;
-typedef struct {
-    s16 age, duration, alpha;
-    u8 unk_06[2];
-    f32 amplitude;
-    Vtx *vertices;
-    Mtx *matrix;
-    Fragment79FlatGridNode nodes[16][16];
-} Fragment79FlatGridState;
-typedef struct { f32 x, y, z; } Fragment79FlatGridVector;
-typedef struct {
-    u8 unk_00[44];
-    f32 fovy;
-    u8 unk_30[120];
-    Fragment79FlatGridVector eye, at;
-} Fragment79FlatGridCamera;
 extern Fragment79FlatGridState *D_84187790;
 extern s16 D_841A4DA0, D_841A4DA2, D_841A4DA4;
 extern struct S1_TexturedRibbonSheet *D_84187840;
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
-extern u32 func_841094A4(void);
-extern u32 func_841094EC(void);
 void FlatGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
@@ -418,7 +391,6 @@ void TexturedRibbonSheet_Init(void) {
     }
 }
 
-extern f32 func_84109544(void);
 extern void func_8007D454(void *, f32, f32, f32);
 extern Gfx D_841878D8[], D_84187888[];
 void TexturedRibbonSheet_Start(f32 x, f32 y, f32 z, f32 velocity_x, f32 velocity_y, f32 velocity_z, u8 red, u8 green, u8 blue, u8 alpha,
@@ -580,7 +552,6 @@ s32 TexturedRibbonSheet_IsComplete(void) {
     return -1;
 }
 
-extern void TexturedRibbonSheet_Update(f32 arg0, f32 *arg1, f32 arg2);
 Gfx* TexturedRibbonSheet_Draw(Gfx* display_list) {
     s32 record_index;
     S1_TexturedRibbonSheet* record;

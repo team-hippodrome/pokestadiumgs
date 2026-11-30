@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
@@ -58,11 +59,6 @@ void func_8290E2A8(void)
 }
 // One table entry: the x, y, z of a single control point. func_8290E2FC blends four
 // consecutive entries, so the 12-byte size is what scales the arg2 index.
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} SplineControlPoint;
 
 extern SplineControlPoint D_829168AC[];
 extern SplineControlPoint D_829169A8[];

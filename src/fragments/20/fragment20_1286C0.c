@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment20.h"
 
 
 #ifdef VERSION_US
@@ -15,9 +16,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8004C874(s32, s32);
 extern void func_800499EC(void);
-typedef struct {
-    u8 r, g, b;
-} Fragment20Color;
 // IDO copies the two initialized colors from anonymous .data templates (D_82615334, D_82615338).
 void func_826005FC(void) {
     s32 i;

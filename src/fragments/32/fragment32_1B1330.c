@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment32.h"
 
 
 #ifdef VERSION_US
@@ -16,8 +17,6 @@ extern void func_88307FB0(void *);
 extern void *func_8004B7A4(s32);
 extern s32 func_80042FBC(void *, s32);
 extern void func_88600C38(u16, s32);
-extern u8 func_883083C8(u8 *);
-extern u8 func_88308464(const u8 *);
 void func_88300054(s16 arg0, u8 arg1, u8 arg2) {
     s32 previous;
     s32 next;
@@ -95,7 +94,6 @@ extern s32 func_8005DE1C(s32 index);
 extern s32 func_8800005C(void);
 extern void func_880002F4(u8 *arg0, s16 arg1);
 extern void func_880022F0(void);
-extern void func_88306E90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s8 arg5);
 extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
 
@@ -260,8 +258,6 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8830602C(void);
-extern void func_8830639C(void);
 extern void func_8830610C(s16, s16, u16, u16);
 void func_8830099C(void) {
     func_800459AC(
@@ -702,26 +698,20 @@ extern s32 func_8004C594(s32, s32);
 extern void * func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_88307AD0(s32, s8);
 extern s32 func_88307BCC(s32, u8);
-extern void func_88300640(void);
 extern void func_800499EC(void);
 extern void func_8830865C();
-extern s32 func_88300550(void);
 extern void func_883005B8(s32);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern void func_88600170(s32, s32, s8);
-extern void func_88307468(void);
 extern void func_883074E4(s32, s16, s16, u16);
-extern void func_88307294(void);
 extern s16 Envelope_Advance(void *);
 extern void func_8830765C(void *, void *, s16, s16, u16);
 extern void func_8830780C(void *, s8);
-extern void func_88307DE8(void);
 extern void func_8004972C();
 extern void func_880015F4();
 extern s32 func_80008648(void);
 
-typedef struct { s32 unk0; char pad4[0xA]; s16 unkE; s16 unk10; u16 unk12; u16 unk14; s16 unk16; } Ent88308E38;
 #define ENT ((Ent88308E38 *)D_88308E38)
 void func_88301C00(s32 arg0) {
     u32 dlA;
@@ -1346,7 +1336,6 @@ void func_88304E60(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-void func_88300B48(void);
 
 void func_88304F5C(void) {
     D_886017AC = 1;
@@ -1442,9 +1431,7 @@ s16 func_88002958(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
 M2C_UNK func_88005048();                            /* extern */
 M2C_UNK func_88305B84();                            /* extern */
-void func_88306B24(void);                           /* extern */
 M2C_UNK func_88307C2C();                            /* extern */
-void func_88308080(void);
 M2C_UNK func_88600270();                            /* extern */
 M2C_UNK func_88600CC8(u16);                         /* extern */
 extern s32 D_80128C64;
@@ -1628,9 +1615,6 @@ s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
-void func_88304F5C(void);
-void func_88305020(void);                            /* extern */
-void func_883051E4(s32 arg0, s32 arg1);                    /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern s32 D_8800687C;

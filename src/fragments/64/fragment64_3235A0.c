@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -18,7 +19,6 @@ u32 func_87F00930(void) {
 // Color pair handed to func_87F00944. The callee reads both words byte-by-byte
 // and rebuilds each as (r << 24) | (g << 16) | (b << 8) | a, so the word
 // stores big-endian RGBA.
-typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
@@ -391,11 +391,7 @@ void func_87F019F0(void) {
 
 /* mkdraft:func_87F01A40 begin */
 extern u8 *D_87F0F610;
-extern s32 func_87F0E610(u8 *, u8 *);
 extern u8 StageContext_GetFadeMode(void);
-extern void func_87F01934(void);
-extern void func_87F019A4(void);
-extern void func_87F019F0(void);
 extern void func_800279C4(s32);
 extern void func_80028014(void);
 

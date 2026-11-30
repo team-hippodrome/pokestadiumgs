@@ -1,19 +1,8 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u8 bpp;
-    u8 pad1;
-    u16 count;
-    u16 step;
-} F64Rec;
-typedef struct {
-    u16 width;
-    u16 height;
-    u8 fmt;
-    u8 siz;
-} F64Image;
 extern void func_87F09120(Gfx **, u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_87F09504(Gfx **, u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 main_pool_get_available(void);
@@ -157,15 +146,6 @@ void func_87F088EC(Vtx *vtx, f32 s, f32 t, f32 x_offset, f32 y_offset, f32 scale
     vtx->n.a = 0xFF;
 }
 
-typedef struct unk_func_87F08A94 {
-    u8 unk_00;
-    u8 unk_01;
-    u16 unk_02;
-    u16 unk_04;
-    u8 unk_06[2];
-    f32 unk_08;
-    f32 unk_0C;
-} unk_func_87F08A94;
 extern s32 main_pool_alloc(s32, s32);
 s32 func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1) {
     Vtx *var_s1;
@@ -248,14 +228,7 @@ void func_87F08C68(s8 *arg0, void *arg1)
 /* mkdraft:func_87F08C68 end */
 
 extern void func_87F08C68(s8 *, void *);
-extern s32 func_87F08A94(unk_func_87F08A94 *, u16 *);
 
-typedef struct {
-    s8 record;
-    u8 pad[7];
-    f32 arg2;
-    f32 arg3;
-} Func87F08D6C_Local;
 s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5) {
     volatile Func87F08D6C_Local local;
     s32 result;
@@ -281,12 +254,6 @@ s32 func_87F08E3C(void *arg0, s32 arg1) {
     return func_87F08D6C(arg0, 0, 0.0f, 0.0f, arg1, 1);
 }
 
-typedef struct {
-    u16 first;
-    u16 second;
-    u8 third;
-    u8 fourth;
-} Func87F08E7C_Record;
 s32 func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4) {
     Func87F08E7C_Record record;
 
@@ -297,12 +264,6 @@ s32 func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return func_87F08D6C(&record, 1, 0.0f, 0.0f, arg4, 1);
 }
 
-typedef struct {
-    u16 first;
-    u16 second;
-    u8 third;
-    u8 fourth;
-} Func87F08EEC_Record;
 void func_87F08EEC(u16 arg0, u16 arg1, u8 arg2, u8 arg3, f32 arg4, f32 arg5, s32 arg6) {
     Func87F08EEC_Record record;
 

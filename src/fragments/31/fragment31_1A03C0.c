@@ -1,10 +1,10 @@
 #include "global.h"
 #include "controller.h"
 #include "229E0.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
-typedef struct { u8 first, second; } LabPCBytePair;
 
 void LabPC_SwapBytePairContents(LabPCBytePair *arg0, LabPCBytePair *arg1) {
     LabPCBytePair temp = *arg0;
@@ -75,11 +75,6 @@ extern s32 func_8800005C(void);
 extern u8 func_800735A0(u8);
 extern u8 func_80073600(u8);
 extern void func_88001D0C(void *);
-typedef struct LabPCSortControl {
-    s32 collection;
-    u8 *selection;
-    u8 (*rank)(u8);
-} LabPCSortControl;
 // Sort the selected collections and restore the selected pair's list position.
 void LabPC_ApplyBytePairSortOrder(u8 mode) {
     u32 j;
@@ -242,36 +237,7 @@ void func_8822DB00(void) {
     D_880068B8 = 0;
 }
 
-typedef struct {
-    u8 **items;
-    u16 count;
-    s16 cursor;
-    s32 blocked;
-    u8 *flags;
-} LabPCOwnedList;
 
-typedef struct {
-    u8 unk_00;
-    u8 *unk_04;
-    u8 *unk_08;
-    s32 unk_0C;
-    s16 unk_10;
-    s32 unk_14;
-    u8 *unk_18;
-    u8 unk_1C[3];
-    void *unk_20[3];
-    u16 unk_2C;
-    s16 unk_2E;
-    s32 unk_30;
-    LabPCOwnedList list1;
-    LabPCOwnedList list2;
-    s32 unk_54;
-    s16 unk_58;
-    s16 unk_5A;
-    u8 unk_5C[4];
-    u8 **unk_60;
-    u8 **unk_64;
-} LabPCListChoiceState;
 
 // Free both child-allocation lists, their backing buffers and the shared owner.
 void LabPC_DestroyOwnedLists(void) {
@@ -352,10 +318,6 @@ void LabPC_UpdateListChoiceDialogInput(void) {
     }
 }
 
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} F29TextMask;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];

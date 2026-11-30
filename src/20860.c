@@ -1,4 +1,5 @@
 #include "global.h"
+#include "20860.h"
 
 
 #ifdef VERSION_US

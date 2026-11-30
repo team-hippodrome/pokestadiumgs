@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment34.h"
 
 
 #ifdef VERSION_US
@@ -7,7 +8,6 @@
 const char D_8850D530[] = "%s にバグ技（%d）発見！\n";
 void func_88508490(void){s32 i=0;u8 *p=D_88523100;do{i++;p+=0x24;*(s32 *)(p-0x24)=0;*(s16 *)(p-0x20)=0;*(s16 *)(p-0x1E)=0;*(s16 *)(p-0x1C)=0;*(s16 *)(p-0x1A)=0;*(s16 *)(p-0x18)=0;*(s16 *)(p-0x16)=0;*(s16 *)(p-0x14)=0;*(s16 *)(p-0x12)=0;*(s16 *)(p-0x10)=0;*(f32 *)(p-0xC)=0.0f;*(f32 *)(p-8)=0.0f;*(f32 *)(p-4)=0.0f;}while(i!=2);}
 
-typedef struct { s32 unk_00; s16 unk_02; s16 unk_04; s16 unk_06; s16 unk_08; s16 unk_0A; s16 unk_0C; s16 unk_0E; s16 unk_10; s16 unk_12; f32 unk_14; f32 unk_18; f32 unk_1C; } unk_D_88523100;
 // Close to Pokemon Stadium's TradeCable_SetLightState; GS takes a u8 light index, uses
 // 0x24-byte light records with an s32 state word, and reads the state 4 position from
 // D_8850D2E4 instead of an if/else.
@@ -106,7 +106,6 @@ void func_885084EC(u8 arg0, s32 arg1) {
 // Trade cable sequence record: Pokemon Stadium's TradeCableState with an s32 state word and
 // without that struct's s16 at 0x0E. func_8850A0EC writes every field, func_8850A3F0 and
 // func_8850A710 count unk_18 down, and func_8850A8BC sets and clears bits of the u16 unk_0E.
-typedef struct { s32 unk_00; s16 unk_04; s16 unk_06; s16 unk_08; s16 unk_0A; s16 unk_0C; u16 unk_0E; f32 unk_10; u16 unk_14; u16 unk_16; s16 unk_18; } unk_D_88523030;
 extern unk_D_88523030 D_88523030;
 extern f32 D_80087E50[];
 s32 func_8850CED8(s32);
@@ -231,7 +230,6 @@ void func_88508D34(unk_D_88523100 *arg0) {
     }
 }
 
-void func_8850889C(unk_D_88523100 *arg0);
 // Close to Pokemon Stadium's TradeCable_UpdateLights; GS light records are 0x24 bytes
 // with an s32 state word, and the phase wrap is a plain signed divide by 16.
 void func_88508E34(void) {
@@ -355,21 +353,9 @@ void func_88509290(void) {
 
 void func_885093F0(void) { s32 i = 0; u8 *ptr = D_88523050; do { i += 1; ptr += 0x50; *(s32 *)(ptr - 0x50) = 0; } while (i != 2); }
 
-typedef struct { s16 unk_00; s16 unk_02; s16 unk_04; } unk_func_88509418_012;
 // Same layout as unk_D_88523050 (declared further down in this file): one ball
 // record = state word, seven s16 fields, ten 6-byte trail ghosts. Declaring an
 // equivalent type here keeps this function self-contained ahead of that typedef.
-typedef struct {
-    s32 unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    unk_func_88509418_012 unk_12[10];
-} unk_func_88509418;
 
 // arg0 must stay u8: ugen then homes the incoming register framelessly
 // (sw a0, 0(sp)) and narrows it in place (andi a0, a0, 0xFF); a wider
@@ -453,8 +439,6 @@ void func_885095EC(unk_func_88509418 *ball) {
     }
 }
 
-typedef struct { s16 unk_00; s16 unk_02; s16 unk_04; } unk_D_88523050_012;
-typedef struct { s32 unk_00; s16 unk_04; s16 unk_06; s16 unk_08; s16 unk_0A; s16 unk_0C; s16 unk_0E; s16 unk_10; unk_D_88523050_012 unk_12[10]; } unk_D_88523050;
 
 void TradeCable_SpawnBallTrailGhost(unk_D_88523050 *arg0) {
     s32 i;
@@ -495,8 +479,6 @@ void func_8850974C(u8 *arg0) {
     }
 }
 
-extern void func_8850974C(u8 *);
-extern void TradeCable_SpawnBallTrailGhost(unk_D_88523050 *);
 extern void func_885084EC(u8, s32);
 void func_88509870(u8 *arg0) {
     s16 temp_v0;
@@ -534,9 +516,6 @@ void func_88509870(u8 *arg0) {
 
 extern s32 D_88523018;
 extern s32 func_8850CED8(s32);
-extern void func_88509538(u8 *);
-extern void func_885095EC(unk_func_88509418 *);
-extern void func_88509870(u8 *);
 extern void func_88509418(u8, s32);
 extern void func_800226C0(s32);
 void func_8850998C(void) {
@@ -616,11 +595,6 @@ void func_88509A38(void) {
 }
 
 // The open evolution view: the species index, its party data and the view handle.
-typedef struct Fragment34EvolutionState {
-    /* 0x0 */ u8 species;
-    /* 0x4 */ u8 *pokemon;
-    /* 0x8 */ u8 view;
-} Fragment34EvolutionState;
 extern Fragment34EvolutionState D_885230F0;
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_88509E74(void) {
@@ -656,9 +630,6 @@ extern u8 *func_88500CF0(u8);
 extern void LabPC_InitEvolutionView(void);
 extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s32);
 extern void *func_8004B7A4(s32);
-extern void func_88509E74(void);
-extern void func_88509EC8(void);
-extern void func_88509F40(void);
 extern s32 D_880068B4;
 extern u8 D_8850D6D8;
 void func_88509F68(s16 arg0) {
@@ -956,18 +927,6 @@ void func_8850ACD8(void) {
     }
 }
 
-extern void func_8850A5CC(void);
-extern void func_8850A6C8(void);
-extern void func_8850A8BC(void);
-extern void func_8850A988(void);
-extern void func_8850AAA8(void);
-extern void func_8850ABCC(void);
-extern void func_8850A2F4(void);
-extern void func_8850A3F0(void);
-extern void func_8850A614(void);
-extern void func_8850A958(void);
-extern void func_88508E34(void);
-extern void func_8850998C(void);
 void func_8850AEA8(void) {
     if (D_880068B4 != 0) {
         switch (D_88523030.unk_00) {
@@ -1355,12 +1314,6 @@ void func_8850C948(void) {
 // Scissor rectangle at D_88523148: func_8850A0A0 stores four s16 fields and func_88509290
 // hands them to Gfx_SetScissorRect. All four reads in func_8850C998 go through this one
 // lvalue so the base address stays in a single register instead of being recalculated.
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 w;
-    s16 h;
-} unk_D_88523148;
 #define SCISSOR_RECT ((unk_D_88523148 *) &D_88523148)
 
 extern u8 D_80094DE0[];
@@ -1368,7 +1321,6 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern u32 D_8850D674;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_8850BDE8(void);
 extern void func_8850AFDC(u8 *, s16, s16, f32, s16, s16, s16);
 extern void func_8850BACC(s16, s16, f32, s16, s16, s16);
 extern void func_8850C514(s16, s16, f32, s16, s16, s16);

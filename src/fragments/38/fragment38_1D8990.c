@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment38.h"
 
 
 #ifdef VERSION_US
@@ -8,7 +9,6 @@ extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
-extern s32 func_88902B70(u8 *);
 void func_889033A0(void *arg0) {
     func_800498C4();
     func_800496A4((*(s32 *)((u8 *)(arg0) + (0x10))), (*(s16 *)((u8 *)(arg0) + (0x14))));
@@ -17,37 +17,12 @@ void func_889033A0(void *arg0) {
     func_800499EC();
 }
 
-typedef struct LabPCTextMask {
-    s32 enabled;
-    u8 *flags;
-} LabPCTextMask;
-typedef struct LabPCTextList {
-    s16 x, y;
-    s32 align;
-    u8 **strings;
-    u16 count, width;
-    s32 font;
-    s16 spacing_x, spacing_y, left, right, top, bottom;
-    s32 constrain;
-    s32 active;
-    s16 selected;
-    LabPCTextMask mask;
-} LabPCTextList;
 typedef struct LabPCChoiceDialog {
     u8 *window;
     LabPCTextList layout;
     u8 *strings[2];
     s32 result;
 } LabPCChoiceDialog;
-typedef struct LabPCMessageDialog {
-    u8 *window;
-    LabPCTextList layout;
-    u8 *text;
-    s8 title[512];
-    s32 *done;
-    s32 *cancel;
-    void (*callback)(void);
-} LabPCMessageDialog;
 extern s32 func_800472B8(s32);
 extern void func_88002820(s16,s16,s8,u8 **,u16,s16,LabPCTextMask *);
 extern void func_880009A8(s32,s16,s16,s16,s16,s16,s16);
@@ -62,9 +37,6 @@ extern void func_88001900(void);
 extern u8 D_88006020[];
 extern u8 D_8800ED50[];
 extern u8 D_889041B8;
-extern void func_88903BB4(void);
-extern void func_88903C28(void);
-extern void LabPC_CloseMessageDialog(void);
 void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list) {
     u8 height = func_800472B8(list->font);
 
@@ -96,18 +68,6 @@ void func_889035A0(void *arg0, u8 *arg1, s16 arg2, s16 arg3) {
     (*(s32 *)((u8 *)(arg0) + (0x10))) = 0;
 }
 
-typedef struct LabPCMoveDetails {
-    u8 *window;
-    s16 x, y;
-    u8 *pokemon;
-    s16 selected;
-    u8 count;
-    u8 unk_0F;
-    s32 state;
-} LabPCMoveDetails;
-typedef struct LabPCMoveDetailsColor {
-    u8 red, green, blue;
-} LabPCMoveDetailsColor;
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
 extern u8 D_88005FA0[];
@@ -240,7 +200,6 @@ void func_88903BB4(void) {
     }
 }
 
-extern void func_889033A0(void *arg0);
 void func_88903C28(void) {
     func_889033A0(D_889041B0 + 4);
 }

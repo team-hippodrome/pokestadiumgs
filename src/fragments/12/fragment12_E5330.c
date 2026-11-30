@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment12.h"
 
 
 #ifdef VERSION_US
@@ -170,19 +171,14 @@ extern void func_8004C09C(s32);
 extern void func_80047588(s32, s32);
 extern void func_8004C8C0(s32);
 extern void func_8160317C(void);
-extern void func_814005B0(void);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_81400124(void);
 extern void func_80008514(s32);
-extern void func_814002E8(void);
-extern void func_81407310(u8 *);
 extern void func_80008574(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 func_81400398(void *);
 s32 fragment12_main(s32 arg0, s32 arg1) {
     s32 sp24;
 
@@ -511,13 +507,6 @@ extern void func_81602240(f32, f32, f32, f32, s32, s32, f32, f32);
 // Eight-byte header at the start of a texture returned by func_8004C990; same
 // layout as TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 void func_81401404(s32 arg0, s32 arg1, f32 arg2) {
     TextureRenderHeader *texture;
@@ -571,7 +560,6 @@ u8 D_81407874[6] = { 0, 0, 0, 100, 100, 100 };
 f32 func_816092FC(void);
 f32 __sinf(f32);
 s32 func_814028A0(s32);
-extern void func_8140225C(s32 x, s32 y, s32 mode, u8 type);
 extern u8 D_80094F50[];
 
 // Draw the upper panel from the screen top, its type image, and sine-faded ornaments.

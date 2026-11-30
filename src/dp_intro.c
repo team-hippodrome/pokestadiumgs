@@ -1,4 +1,5 @@
 #include "global.h"
+#include "dp_intro.h"
 
 
 #ifdef VERSION_US
@@ -12,7 +13,6 @@ struct S1_UnkStruct80001380 {
     OSTask task;
     char unk60[0x8];
 };
-typedef unsigned int S1_uintptr_t;
 extern u64 D_800AB4A0[0x100 / sizeof(u64)];
 extern u64 D_800CC5B0[];
 void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {
@@ -92,54 +92,8 @@ void func_8000177C(u8 *arg0) {
 
 #ifdef VERSION_US
 
-typedef struct FramebufferInfo {
-    u8 padding00[4];
-    u16 unk4;
-    u8 padding06[2];
-    void *unk8;
-} FramebufferInfo;
 
-typedef struct ProvisionalContext {
-    u8 padding000[0x1C8];
-    s32 unk1C8;
 
-    u8 padding1CC[0x814];
-    FramebufferInfo *unk9E0;
-
-    u8 padding9E4[0xA8];
-    f32 unkA8C;
-
-    u8 paddingA90[3];
-    u8 unkA93;
-    s32 unkA94;
-
-    u8 paddingA98[4];
-    s32 unkA9C;
-
-    u8 unkAA0;
-    u8 unkAA1;
-    u8 unkAA2;
-    u8 paddingAA3;
-    s32 unkAA4;
-
-    u8 paddingAA8[4];
-    FramebufferInfo *unkAAC;
-
-    u8 unkAB0;
-    u8 unkAB1;
-    u8 unkAB2;
-    u8 unkAB3;
-
-    u8 paddingAB4[8];
-    s32 unkABC;
-} ProvisionalContext;
-
-typedef struct FourWords {
-    u32 word0;
-    u32 word4;
-    u32 word8;
-    u32 wordC;
-} FourWords;
 
 extern FourWords D_800AB470;
 extern FourWords D_800AB480;
@@ -150,7 +104,6 @@ extern s32 func_80004F34(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 extern void func_80009EB4(void *, u16, s32);
 extern void profiler_log_worker_time(s32);
-extern s32 Display_GetFramebufferClearColor(void);
 
 /* A local `ctx` variable holding this cast (computed once) makes IDO
  * spill/rematerialize the pointer across calls instead of keeping it live

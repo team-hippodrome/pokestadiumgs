@@ -1,17 +1,8 @@
 #include "global.h"
+#include "fragment20.h"
 extern s32 D_826153D4, D_826153D8, D_826153DC;
 extern u8 D_8261A5A4[];
-typedef struct Func82604D40Pair {
-    s16 unk_00;
-    s16 unk_02;
-} Func82604D40Pair;
 
-typedef struct unk_func_8260F108 {
-    s16 state, alpha, timer, selection, stopped;
-    u8 unk_0A[2];
-    u32 phase, speed;
-    Func82604D40Pair position, origin, target;
-} unk_func_8260F108;
 extern s16 D_8261575C, D_82615760, D_82615764;
 extern s32 D_826153C8, D_826153CC;
 extern s32 D_826155F4, D_826155F8, D_826155FC;
@@ -446,11 +437,6 @@ loop_2:
     return var_v1;
 }
 
-typedef struct unk_func_82604C98 {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} unk_func_82604C98;
 
 s32 func_82604C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1 = -1;
@@ -483,21 +469,6 @@ s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* mkdraft:func_82604D40 begin */
 
 
-typedef struct Func82604D40Desc {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u8 unk_06[0xA];
-    /* 0x10 */ Func82604D40Pair unk_10;
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ Func82604D40Pair unk_18;
-    /* 0x1C */ u8 unk_1C[8];
-    /* 0x24 */ s16 unk_24;
-    /* 0x26 */ s16 unk_26;
-    /* 0x28 */ u8 unk_28[8];
-    /* 0x30 */ s16 unk_30[2];
-} Func82604D40Desc;
 
 extern s16 D_82615504[];
 extern s32 func_8004C990(s32, s32);
@@ -666,29 +637,7 @@ void func_82604D40(void *arg0, void *arg1)
 }
 /* mkdraft:func_82604D40 end */
 
-typedef struct unk_func_82605110_pair {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-} unk_func_82605110_pair;
-typedef struct unk_func_82605110 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u8 unk_06[0xA];
-    /* 0x10 */ unk_func_82605110_pair unk_10;
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ unk_func_82605110_pair unk_18;
-    /* 0x1C */ u8 unk_1C[8];
-    /* 0x24 */ s16 unk_24;
-    /* 0x26 */ s16 unk_26;
-    /* 0x28 */ u8 unk_28[8];
-    /* 0x30 */ s16 unk_30[2];
-    /* 0x34 */ s16 unk_34[2][2];
-    /* 0x3C */ s16 unk_3C[2];
-} unk_func_82605110;
 extern s16 D_82615504[];
-extern s32 func_82604720(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_82605110(void *arg0, void *arg1) {
     unk_func_82605110 *desc = arg1;
@@ -721,9 +670,6 @@ void func_82605110(void *arg0, void *arg1) {
 }
 
 extern s32 func_8004C990(s32, s32);
-extern s32 func_82604814(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_826049A0(s32 *arg0, s32 arg1);
-extern s32 func_82604A78(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s16 D_82615504[];
 void func_82605218(void *arg0, void *arg1) {
@@ -896,40 +842,6 @@ extern s32 func_8004C874(s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_800472E0(u8 *);
 
-typedef struct { s16 unk_00; s16 unk_02; } unk_pair_826057A8;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    u16 unk_04;
-    u8 unk_06[0xA];
-    unk_pair_826057A8 unk_10;
-    s16 unk_14;
-    s16 unk_16;
-    unk_pair_826057A8 unk_18;
-    u8 unk_1C[8];
-    s16 unk_24;
-    s16 unk_26;
-    s16 unk_28;
-    s16 unk_2A;
-    s16 unk_2C;
-    s16 unk_2E;
-    s16 unk_30[2];
-} unk_desc_826057A8;
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    u8 *unk_08;
-} unk_out_826057A8;
-typedef struct {
-    u8 *unk_00;
-    u8 unk_04[8];
-    u8 *unk_0C;
-    u8 unk_10[8];
-    s16 unk_18[0x10];
-    s16 unk_38[0x10];
-} unk_res_826057A8;
 
 
 
@@ -992,14 +904,6 @@ extern s16 D_82615504[];
 extern s32 func_8004C874(s32, s32);
 extern void _bzero(void *, s32);
 extern s32 func_826058CC(s32);
-typedef struct { u8 b[4]; } B4;                        /* 4-byte copy source/destination */
-typedef struct { u8 pad[0x1C]; u8 q[4][0x16]; } QT;    /* state + 0x1C, 4 x 0x16 */
-typedef struct { u8 pad[0xB0]; u8 r[4][0x428]; } RT;   /* root + 0xB0, 4 x 0x428 */
-typedef struct { u8 pad[4]; u8 e[8][0x98]; } VT;       /* tbl + 4, 8 x 0x98 */
-typedef struct { u8 pad[0x18]; s16 v[8]; } NT;         /* root + 0x18, 8 x s16 */
-typedef struct { u8 pad[0x74]; s8 f[4]; } ST;          /* state + 0x74, 4 x s8 */
-typedef struct { s8 f[4]; } ZT;                        /* state + 0, 4 x s8 */
-typedef struct { u8 pad[0x8D0]; u8 m[4][12]; } MT;     /* state + 0x8D0, 4 x 12 */
 
 // Builds the selection descriptor at arg1 (0x00..0x26) and the 0x1E0-byte block
 // at arg1 + 0x30 from the team root at *(u8 **)(arg0 + 0x110).
@@ -1209,25 +1113,6 @@ void func_82605EF4(void *arg0, void *arg1) {
 
 /* mkdraft:func_82605FE4 begin */
 extern s32 func_826058CC(s32 arg0);
-typedef struct {
-  s16 unk_00;
-  s16 unk_02;
-} Pair16_5FE4;
-typedef struct {
-  s16 unk_00;
-  s16 unk_02;
-  s16 unk_04;
-  s16 unk_06;
-  s16 unk_08;
-  s16 unk_0A;
-} Entry5FE4;
-typedef struct {
-  u16 unk_00;
-  s16 unk_02;
-  s16 unk_04;
-  s16 unk_06;
-  Entry5FE4 *unk_08;
-} Head5FE4;
 
 
 void func_82605FE4(void *arg0, void *arg1)
@@ -1404,7 +1289,6 @@ extern s32 func_8004C874(s32, s32);
 extern void func_82614F40(u16 *, u16 *, u16, s32);
 extern void func_826150A4(s8 *, s32, u16, s32, s32, int);
 extern s16 D_82615504[];
-typedef struct { s16 w; s16 h; } Extent063AC;
 
 
 
@@ -1467,13 +1351,7 @@ void func_826063AC(void *arg0, void *arg1) {
     }
 }
 
-typedef struct { s16 a; s16 b; } Pair16_6548;
 extern s16 D_82615504[];
-typedef struct {
-    s16 f0; s16 f2; u16 f4; s16 f6; s16 f8; s16 fA; s16 fC; s16 fE;
-    Pair16_6548 f10; Pair16_6548 f14; Pair16_6548 f18;
-    s16 f1C; s16 f1E; s16 f20; s16 f22; s16 f24; s16 f26;
-} Rec6548;
 void func_82606548(void *arg0, void *arg1) {
     u8 *p = arg1;
     *(s16 *)(p + 0x10) = 0;
@@ -1492,16 +1370,7 @@ extern s32 func_82604C98(s32, s32, s32, s32);
 
 extern void _bzero(void *, s32);
 extern void func_82604D40(void *, void *);
-extern void func_82605110(void *, void *);
-extern void func_82605218(void *, void *);
-extern void func_826053A4(void *, void *);
-extern void func_826057A8(void *, void *);
-extern void func_82605908(void *, void *);
-extern void func_82605E04(void *, void *);
-extern void func_82605EF4(void *, void *);
 extern void func_82605FE4(void *, void *);
-extern void func_826063AC(void *, void *);
-extern void func_82606548(void *, void *);
 void func_826065B0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     u8 *pool;
     pool = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x110));
@@ -1629,22 +1498,7 @@ void func_826067D4(arg0)
 }
 
 
-typedef struct List_82606B28 {
-    s16 unk_0;
-    s16 sel;
-    s16 count;
-    s16 limit;
-    s16 active;
-    s16 vals[1];
-} List_82606B28;
 
-typedef struct Self_82606B28 {
-    s16 unk_0;
-    s16 unk_2;
-    s16 unk_4;
-    s16 unk_6;
-    s16 unk_8;
-} Self_82606B28;
 
 void func_82606B28(Self_82606B28 *arg0) {
     static s32 D_826155C0 = 6;
@@ -1729,14 +1583,6 @@ void func_82606CE8(u8 *arg0) {
     }
 }
 
-typedef struct unk_func_82606E90 {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-} unk_func_82606E90;
 
 unk_func_82606E90* func_82606E90(unk_func_82606E90* arg0) {
     unk_func_82606E90* result = NULL;
@@ -1918,8 +1764,6 @@ void func_82606EC8(u8 *arg0) {
 }
 
 
-extern void func_82606CE8(u8 *);
-extern void func_82606EC8(u8 *);
 void func_82607528(arg0)
     u8 *arg0;
 {
@@ -1963,7 +1807,6 @@ void func_82607528(arg0)
     }
 }
 
-typedef struct { s16 a; s16 b; } Pair16_7734;
 void func_82607734(void *arg0, s32 arg1) {
     u8 *p = arg0;
     if (*(s16 *)(p + 6) == 2) {
@@ -1975,23 +1818,6 @@ void func_82607734(void *arg0, s32 arg1) {
     }
 }
 
-typedef struct unk_func_82607790_pair {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-} unk_func_82607790_pair;
-typedef struct unk_func_82607790 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02[2];
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A[5];
-    /* 0x14 */ unk_func_82607790_pair unk_14;
-    /* 0x18 */ s16 unk_18[2];
-    /* 0x1C */ unk_func_82607790_pair unk_1C;
-    /* 0x20 */ unk_func_82607790_pair unk_20;
-    /* 0x24 */ s16 unk_24[7];
-    /* 0x32 */ s16 unk_32;
-} unk_func_82607790;
 void func_82607790(unk_func_82607790 *arg0) {
     s32 total;
     s32 step;
@@ -2197,7 +2023,6 @@ void func_82608054(u8 *arg0, u8 *arg1, s32 arg2) {
     arg1[2] = (((D_8261563E - D_82615636) * arg2) / 255) + D_82615636;
 }
 
-typedef struct { u8 r; u8 g; u8 b; } Color82608270;
 extern Color82608270 D_82615640;
 extern Color82608270 D_82615644[];
 void func_82608270(Color82608270 *arg0, Color82608270 *arg1, s32 arg2) {
@@ -2205,11 +2030,6 @@ void func_82608270(Color82608270 *arg0, Color82608270 *arg1, s32 arg2) {
     *arg1 = D_82615644[arg2];
 }
 
-typedef struct unk_func_826082C0_rgb {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-} unk_func_826082C0_rgb;
 extern unk_func_826082C0_rgb D_8261565C;
 void func_826082C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 *row;
@@ -2241,11 +2061,6 @@ extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern s32 func_8004C990(s32, s32);
 
-typedef struct unk_func_8260850C {
-    /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ s16 unk_24;
-    /* 0x26 */ s16 unk_26;
-} unk_func_8260850C;
 
 void func_8260850C(u8 *arg0, s32 arg1) {
     s16 origin_x, origin_y;
@@ -2389,12 +2204,6 @@ void func_82608C1C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_82608C1C end */
 
-typedef struct Color {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} Color;
 
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
@@ -2530,11 +2339,6 @@ void func_8260933C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260933C end */
 
-typedef struct unk_func_82609584_rgb {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-} unk_func_82609584_rgb;
 extern unk_func_82609584_rgb D_826156B8;
 extern unk_func_82609584_rgb D_826156BC;
 extern void func_800459AC();
@@ -3166,7 +2970,6 @@ void func_8260BE24(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_8260BEF4 begin */
 s32 func_80064590(s32, s32);                        /* extern */
-typedef struct GfxColor { u8 r, g, b, a; } GfxColor;
 extern GfxColor D_826156F0;
 extern GfxColor D_826156F4;
 extern GfxColor D_826156F8;
@@ -3720,14 +3523,6 @@ extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-typedef struct unk_func_8260DB98 {
-    /* 0x00 */ u8 unk_00[0x04];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 unk_06[0x06];
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ u8 unk_0E[0x06];
-    /* 0x14 */ s16 unk_14;
-} unk_func_8260DB98;
 
 
 
@@ -3781,28 +3576,10 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260DB98 end */
 
-typedef struct unk_func_8260DD84_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-} unk_func_8260DD84_entry; // size = 0xC
 
-typedef struct unk_func_8260DD84 {
-    /* 0x00 */ u8 unk_00[0x16];
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ unk_func_8260DD84_entry unk_20[40];
-} unk_func_8260DD84;
 
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
-extern void func_82608054(u8 *arg0, u8 *arg1, s32 arg2);
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
 void func_8260DD84(u8 *arg0, s32 arg1) {
@@ -3851,10 +3628,6 @@ extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 
 // View of the object func_8260E03C draws: unk_30 selects the marker size, unk_32 is
 // the frame offset whose product with 25 shifts the marker vertically.
-typedef struct {
-    u8 unk_00[0x32];
-    s16 unk_32;
-} unk_func_8260E03C;
 
 // Draws the object's animated texture marker at (x + var_v0, y + var_v1 + unk_32 * 25).
 // x and y are the sums of the object's two position pairs; var_v0/var_v1 are the
@@ -4495,29 +4268,7 @@ s32 func_8260F7C4(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-typedef struct LayoutEntry8261A490 {
-    /* 0x0 */ s16 type;
-    /* 0x2 */ s16 index;
-    /* 0x4 */ s16 offset;
-} LayoutEntry8261A490; // size = 0x6
 
-typedef struct State8261A490 {
-    /* 0x0000 */ s16 mode;
-    /* 0x0002 */ s16 unk_02;
-    /* 0x0004 */ u16 unk_04;
-    /* 0x0006 */ u8 pad06[0x12 - 0x6];
-    /* 0x0012 */ s16 unk_12;
-    /* 0x0014 */ s16 unk_14;
-    /* 0x0016 */ s16 unk_16;
-    /* 0x0018 */ union { u8 pad18[0x38 - 0x18]; struct { s16 unk_18; s16 unk_1A; s16 unk_1C; }; };
-    /* 0x0038 */ s16 unk_38[24];
-    /* 0x0068 */ u8 *unk_68[24];
-    /* 0x00C8 */ s32 unk_C8[2];
-    /* 0x00D0 */ s32 unk_D0[16];
-    /* 0x0110 */ u8 *unk_110;
-    /* 0x0114 */ s16 unk_114[(0x3544 - 0x114) / 2];
-    /* 0x3544 */ LayoutEntry8261A490 layout[8];
-} State8261A490;
 
 #define sState8261A490 (*(State8261A490 *)&D_8261A490)
 
@@ -4525,7 +4276,6 @@ extern u8 D_8261A5A4[];
 extern s16 D_8261DA4C;
 extern s32 func_8260F49C(s32, s32);
 extern s32 func_8260F6C8(void *, void **, s32);
-extern void func_8260F4E4(void *);
 extern s32 func_8260F7C4(s32, s32);
 extern void func_8260F084(void *, s32);
 extern s16 *func_82604C08(s16 *, s32);
@@ -4778,31 +4528,8 @@ void func_8260FFE8(void *arg0, u32 arg1)
   }
 }
 
-typedef struct Sub826 {
-    /* 0x00 */ s16 unk0;
-    /* 0x02 */ u8 pad2[4];
-    /* 0x06 */ u8 unk6;
-    /* 0x07 */ u8 pad7;
-    /* 0x08 */ u8 unk8;
-    /* 0x09 */ u8 pad9[0x58 - 0x9];
-} Sub826; // size = 0x58
 
-typedef struct Rec826 {
-    /* 0x000 */ Sub826 unk0[12];
-    /* 0x420 */ u8 pad420[8];
-} Rec826; // size = 0x428
 
-typedef struct Root826 {
-    /* 0x00 */ u8 *unk0;
-    /* 0x04 */ u8 *unk4;
-    /* 0x08 */ s32 unk8;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ s16 unk10;
-    /* 0x12 */ s16 unk12;
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ u8 pad16[0xB0 - 0x16];
-    /* 0xB0 */ Rec826 unkB0[4];
-} Root826;
 
 s32 func_826101B4(s32 arg0) {
     s32 ok;

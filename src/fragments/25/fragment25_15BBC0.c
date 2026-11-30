@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment25.h"
 
 
 #ifdef VERSION_US
@@ -23,7 +24,6 @@ u8 *func_82101B80(u8 *arg0)
 
 /* mkdraft:func_82101B94 begin */
 extern void *MainPool_AllocAligned(void *, size_t, s32);
-extern void func_82102D34(f32 *);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
@@ -119,7 +119,6 @@ extern f32 func_82102C98(f32 *);
 //@src/fragments/25/fragment25_15CBC0.c
 extern f32 func_82102D10(f32 *);
 extern void func_82102B94(u8 *, f32, f32);
-extern void func_82102BE8(u8 *, u8 *);
 
 
 
@@ -151,7 +150,6 @@ void func_82101FB4(u8 *arg0, f32 *arg1, f32 arg2) {
 }
 /* mkdraft:func_82101FB4 end */
 
-extern f32 func_82102CE4(u8 *arg0, u8 *arg1);
 u8 *func_82101B80(u8 *arg0);
 extern f32 D_82103DB0;
 
@@ -185,9 +183,7 @@ extern f32 D_82103DB4;
 extern void func_82102B80(f32 *, f32, f32);
 extern f32 func_82102C78(f32 *);
 extern f32 func_82102D10(f32 *);
-extern void func_82102D34(f32 *);
 extern void func_82101FB4(u8 *, f32 *, f32);
-void func_821020B0(u8 **list, u8 *state);
 
 
 

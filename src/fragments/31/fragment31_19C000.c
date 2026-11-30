@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -11,12 +12,6 @@ void func_88228D80(void) {
     D_880068B8 = 0;
 }
 
-typedef struct {
-    u8 unused[0x60];
-    u8 selected;
-    u8 padding[3];
-    void (*callback)(void);
-} Cleanup_88228DA8;
 extern s32 D_880068B4;
 extern void func_88001900(void);
 extern void Util_Free(s32);
@@ -65,9 +60,6 @@ s32 func_8004C874(s32, s32);
 s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern unsigned char D_8800ED50;
-void func_88228D80(void);
-void func_88228DA8(void);
-void func_88228E14(void);
 
 // Same code as fragment31_19BCA0's func_88228BCC on a 0x68-byte state at D_882348A0;
 // GS loads three menu strings (39, 4-6) instead of two, passes func_88002AA8 a

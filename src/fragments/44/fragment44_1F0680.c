@@ -1,17 +1,8 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
-struct Fragment44RowJob {
-    s32 tag;
-    void *owner;
-    u16 *pixels;
-    s16 width;
-    s16 rows;
-    s16 position;
-    s16 step;
-    s32 active;
-};
 extern struct Fragment44RowJob D_8AF2BDF8;
 
 extern Gfx *D_800D0510;
@@ -375,7 +366,6 @@ void func_8AF02DD0(void *arg0) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E00[];
 extern u8 D_80094F50[];
-extern void func_8AF02DD0(void *);
 void func_8AF02F18(void *arg0) {
     s32 i;
     u8 *ptr;
@@ -395,8 +385,6 @@ void func_8AF02F18(void *arg0) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern void func_8AF0299C(void *);
-extern void Fragment44_PrepareTrailingScrollRow(void *);
 extern void func_8AF00130(s32);
 
 void Fragment44_StepScrollUp(void *arg0) {
@@ -487,21 +475,8 @@ void Fragment44_AlignAndStepScrollDown(void *arg0) {
 extern void func_8AC007FC(void);
 extern void func_8AF00130(s32);
 extern void *D_8AF263C0;
-extern void Fragment44_CullScrollRecordsAbove(void *);
-extern void Fragment44_CullScrollRecordsBelow(void *);
 extern void Fragment44_ShiftActiveScrollRecords(void *, s16);
-extern void Fragment44_StepScrollUp(void *);
-extern void Fragment44_StepScrollDown(void *);
-extern void Fragment44_AlignAndStepScrollUp(void *);
-extern void Fragment44_AlignAndStepScrollDown(void *);
 
-struct ScrollInput {
-    u8 header[6];
-    u16 held;
-    u16 pressed;
-    u16 unknown;
-    u16 repeat;
-};
 
 
 

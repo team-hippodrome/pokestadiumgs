@@ -1,26 +1,10 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u8 unk_00;
-    u8 selected_side;
-    u8 moves[2];
-    u8 unk_04[6];
-    u16 amount_0A[2];
-    u16 amount_0E[2];
-    u16 amount_12[2];
-    u16 amount_16[2];
-    u16 amount_1A[2];
-    u8 unk_1E[4];
-    u16 amount_22[2];
-    u16 amount_26[2];
-    u8 unk_2A[0x34 - 0x2A];
-    u32 scale_34[2];
-} Fragment79EffectView;
 
 extern void func_84149D54(void *, u8, u8);
-extern void func_84149D0C(void *);
 void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
     u8 pad[8];
@@ -34,14 +18,6 @@ void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
     }
 }
 
-typedef struct {
-    u8 unk_00[12];
-    s32 amount;
-    const u8 *mon;
-    const u8 *opponent;
-    const u8 *side_record;
-    const u8 *other_record;
-} Fragment79DamageCalculation;
 void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
     s32 half;
     s32 missing;
@@ -64,10 +40,6 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
 }
 
 extern u8 *D_841951F8[];
-typedef struct unk_func_8414CB10 {
-    /* 0x00 */ u8 *mon;
-    /* 0x04 */ u8 unk_04[12];
-} unk_func_8414CB10; // size = 0x10
 
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     unk_func_8414CB10 info; //!bug: never filled in before info.mon is read
@@ -84,7 +56,6 @@ void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
 }
 
 extern void func_84149D54(void *, u8, u8);
-extern void func_84149D0C(void *);
 
 
 
@@ -229,7 +200,6 @@ void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
 }
 
 extern void func_84149D54(void *, u8, u8);
-extern void func_84149D0C(void *);
 extern void func_84154FC4(void *, u8, u8);
 extern u8 *D_841951F8[];
 
@@ -275,9 +245,6 @@ void func_8414D008(void *state, u8 side, u8 move) {
 
 /* mkdraft:func_8414D198 begin */
 extern u8 func_80062D20(u8 arg0);
-void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2);
-void func_8414D008(void *state, u8 side, u8 move);
-extern u8 *func_84154B0C(void);
 
 
 void func_8414D198(void *state, u8 side) {
@@ -492,38 +459,12 @@ void func_8414D610(s32 arg0, u8 arg1) {
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
 u8 *func_84154B30(u8 arg0);
 u8 func_80062D20(u8 arg0);
-u8 func_84154B18(void);
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
 u8 *func_84154B30(u8 arg0);
 u8 func_80062D20(u8 arg0);
-u8 func_84154B18(void);
 // Same layout as fragment79_3B9B80.c's Frag79Eval (entry + 4); [2] arrays are
 // indexed by side.
-typedef struct {
-    /* 0x00 */ u8 flags;
-    /* 0x01 */ u8 unk01;
-    /* 0x02 */ u8 moves[2];
-    /* 0x04 */ u8 unk04[2];
-    /* 0x06 */ u8 unk06[2];
-    /* 0x08 */ u8 unk08[2];
-    /* 0x0A */ u16 unk0A[2];
-    /* 0x0E */ u16 unk0E[2];
-    /* 0x12 */ u16 unk12[2];
-    /* 0x16 */ u16 unk16[2];
-    /* 0x1A */ u16 unk1A[2];
-    /* 0x1E */ u16 unk1E[2];
-    /* 0x22 */ u16 unk22[2];
-    /* 0x26 */ u8 unk26[6];
-    /* 0x2C */ s32 unk2C[2];
-    /* 0x34 */ s32 unk34[2];
-} Frag79Eval;
 
-typedef struct {
-    /* 0x00 */ u8 unk00;
-    /* 0x01 */ u8 unk01;
-    /* 0x02 */ u8 unk02[2];
-    /* 0x04 */ Frag79Eval eval;
-} Frag79Entry; // size 0x40
 
 extern u8 func_84154B24(void);
 s32 func_8414D680(u8 arg0, u8 arg1) {
@@ -816,7 +757,6 @@ extern u8 *func_84154B64(u8);
 extern u8 *func_84154B30(u8);
 extern s32 func_84156618(u8, u8, u8);
 extern s32 func_800630C0(u8);
-extern u8 func_84149424(void);
 
 
 
@@ -993,8 +933,6 @@ void BattleEffects_DoubleScaleForIncomingAmount(void *state) {
 extern u8 func_84154B24(void);
 extern u8 *func_84154B64(u8);
 extern u8 func_80062D20(u8);
-void func_8414DD94(void *state);
-void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2);
 extern void func_8414DC58(s32, u8);
 
 

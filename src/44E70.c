@@ -1,13 +1,8 @@
 #include "global.h"
+#include "44E70.h"
 
 
 #ifdef VERSION_US
-typedef struct S1_unk_D_800A7440 {
-    /* 0x00: left   */ s16 x1;
-    /* 0x02: right  */ s16 y1;
-    /* 0x04: bottom */ s16 x2;
-    /* 0x06: top    */ s16 y2;
-} S1_unk_D_800A7440;
 extern S1_unk_D_800A7440 *GfxRect_SetBounds(S1_unk_D_800A7440 *, s16, s16, s16, s16);
 extern s32 GfxRect_ClipToScissor(S1_unk_D_800A7440 *);
 extern Gfx *D_800D0510;
@@ -346,7 +341,6 @@ void func_80046634(s32 image) {
     }
 }
 
-extern void func_8004657C(void);
 extern void func_80046634(s32);
 void func_800468A0(s32 arg0) { func_8004657C(); func_80046634(arg0); }
 

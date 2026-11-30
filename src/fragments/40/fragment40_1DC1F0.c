@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment40.h"
 
 extern u32 Credits_RandomRange(u32);
 
@@ -9,7 +10,6 @@ extern s32 func_80023110();
 extern s32 func_8004C54C(s32 index, s32 value);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_88B04170(void *arg0, s8 *arg1, s32 arg2);
 
 
 
@@ -78,12 +78,6 @@ void func_88B00020(s16 arg0) {
 }
 /* mkdraft:func_88B00020 end */
 
-typedef struct {
-    s16 x;
-    s16 y;
-    u16 w;
-    u16 h;
-} Func88B00288Rect;
 void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2) {
     f32 scale;
     f32 value;
@@ -125,16 +119,6 @@ extern void func_800226C0(s32);
 // func_88C00AB0, whose asm is at asm/us/nonmatchings/fragments/41/fragment41_code/
 // func_88C00AB0.s, runs the same cascade on the clock at D_88C01A60.
 // unkC (a u16 at 0x28) is also read by func_88B01C54 in this file for its alpha ramp.
-typedef struct {
-    u8 unk0[2];
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u16 pad06;
-    u32 unk8;
-    u16 unkC;
-} Func88B003B0State;
 
 
 
@@ -262,21 +246,15 @@ extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
 extern s8 D_8800EF40;
 extern s8 D_8800EF41;
-extern s32 func_88B04950(void);
 extern s32 func_8005A228(s8);
 extern s32 func_88B04420(void);
 
 extern u8 func_8005E03C(s32);
 extern s32 func_88B04A08(u16);
-extern void func_88B05650(s16 *);
 extern s32 func_88B0552C(u16, s32, s32, s32);
-extern s32 func_88B041C4(u8 *);
 extern s32 func_88B04BB4(void);
 extern s32 func_8005F9A4(s32, u16);
 extern s32 func_88B048C4(void);
-void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2);
-void func_88B00690(s16 *arg0);
-void func_88B00700(s16 *arg0);
 
 #define ST(t, o) (*(t *)((u8 *)D_88B05F60 + (o)))
 
@@ -520,16 +498,6 @@ void func_88B007A0(void) {
     }
 }
 
-typedef float S1_MtxF_t[4][4];
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
 void MathUtil_BuildTransformMtx_fragment40(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9,
                    f32 argA) {
     S1_MtxF sp20;
@@ -1042,7 +1010,6 @@ void func_88B038E8(void) {
 
 extern void func_800226C0(s32);
 extern void func_80064D28(void);
-extern void func_88B007A0(void);
 extern void func_88B01FE0(s32);
 extern s8 D_8800EF40;
 void func_88B039E4(void) {
@@ -1101,7 +1068,6 @@ extern s32 func_8004D690(s32);
 extern s32 func_800635E0(s32);
 extern s32 func_800562B8(s32);
 extern void func_81C007A4(u8, u16);
-extern void func_88B04724(void);
 extern s32 func_88B04ADC(u16);
 extern s32 func_88B04C38(u16);
 extern void func_88004014(void);
@@ -1230,9 +1196,6 @@ extern void func_8004C09C(s32);
 extern s32 func_80047588(s32, s32);
 extern void func_88B03B78(s32);
 extern void func_80008514(s32);
-extern void func_88B038E8(void);
-extern void func_88B039E4(void);
-extern void func_88B03A70(void);
 extern void func_80008574(void);
 extern s32 func_88B0552C(u16, s32, s32, s32);
 extern void GbTower_StartPortSession(s8, s32);

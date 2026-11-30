@@ -1,9 +1,9 @@
 #include "global.h"
+#include "3280.h"
 
 
 #ifdef VERSION_US
 typedef struct PoolBlock3280 PoolBlock3280;
-typedef void (*PoolFunc3280)(u8 *, s32);
 struct PoolBlock3280 { PoolBlock3280 *prev; PoolBlock3280 *next; PoolFunc3280 func; s32 arg; };
 typedef struct PoolState3280 { s32 freeSpace; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; struct PoolState3280 *prev; } PoolState3280;
 typedef struct Pool3280 { OSMesg msgs[1]; OSMesgQueue queue; s32 available; PoolBlock3280 *start; PoolBlock3280 *end; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; PoolState3280 *mainState; } Pool3280;

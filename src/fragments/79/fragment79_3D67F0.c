@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -20,12 +21,6 @@ struct S1_unk_D_843C2C00_064 {
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
 };
-typedef struct {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} S1_Color_RGBA8;
 struct S1_unk_D_843C2C00_024 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
@@ -80,7 +75,6 @@ struct S1_DoubleTextureTrail {
     /* 0x096 */ char unk096[0x1A];
     /* 0x0B0 */ S1_unk_D_843C2C00_0B0 unk_0B0[10];
 };
-typedef struct { f32 x, y, z; } AnchorTrailVec3f;
 
 void DoubleTextureTrail_InitPool(void) {
     s32 i;
@@ -207,8 +201,6 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
 }
 
 extern void func_841098FC(AnchorTrailVec3f *);
-extern void func_84109780(void *);
-extern u32 func_841094EC(void);
 // Blend the ten samples between owner anchors, then shrink them in phase 2.
 //@src/fragments/79/fragment79_377F80.c
 void DoubleTextureTrail_Update(S1_DoubleTextureTrail *arg0) {
@@ -310,7 +302,6 @@ s32 DoubleTextureTrail_UpdateAll(void) {
     return 0;
 }
 
-extern u32 func_841094E0(void);
 // Pass 0 updates alpha; both passes draw nine strips of eight quads each.
 Gfx* DoubleTextureTrail_DrawStrips(Gfx* arg0, S1_DoubleTextureTrail* arg1, s16 arg2, s16 arg3) {
     s32 i;
@@ -380,7 +371,6 @@ typedef struct {
     u8 unk_00[168];
     S1_Vec3f eye;
 } TrailCameraView;
-extern u32 func_841094A4(void);
 extern s32 func_800711B0(void);
 extern Gfx *func_84163380(Gfx *, S1_Vec3f *, S1_Vec3f *, S1_Vec3f *, f32, u8, u8, u8, u8);
 extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);

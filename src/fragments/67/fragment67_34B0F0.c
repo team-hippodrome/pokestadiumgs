@@ -1,29 +1,10 @@
 #include "global.h"
+#include "fragment67.h"
 
 
-typedef struct unk_D_8291BC50 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ u16 unk_08; // state index; func_8290E8D8 loads it with lhu for its switch
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ u16 unk_10;
-    /* 0x12 */ u16 unk_12;
-} unk_D_8291BC50;
 
 extern unk_D_8291BC50 D_8291BC50;
 
-typedef struct unk_D_8291BC68 {
-    s16 unk_00;
-    s16 unk_02;
-    s16 index;
-    u8 unk_06[2];
-    s8 text[255];
-    s8 revealed[255];
-} unk_D_8291BC68;
 
 // File-scope bss, pinned at 0x8291BC68 by linker_scripts/us/datamig_bss.ld.
 static unk_D_8291BC68 D_8291BC68;
@@ -280,14 +261,6 @@ void func_8290EAC0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 // Close to Pokemon Stadium's BattleHud_DrawGradientRect; GS takes the vertex alpha as arg6
 // instead of 0xFF, sets G_SHADE | G_SHADING_SMOOTH, and draws with G_RM_XLU_SURF instead
 // of G_RM_OPA_SURF.
-typedef struct GfxImage {
-    /* 0x00 */ u16 fmt;
-    /* 0x02 */ u16 size;
-    /* 0x04 */ u16 width;
-    /* 0x06 */ u16 height;
-    /* 0x08 */ u8 *img_p;
-    /* 0x0C */ void *depth_p;
-} GfxImage;
 extern GfxImage *func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
@@ -468,7 +441,6 @@ void func_8290F42C(void) {
 
 #ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
-extern void func_8290F42C(void);
 extern void func_80008648(void);
 void func_8290FA00(void) {
     BgStage_DrawFrame();
@@ -479,7 +451,6 @@ void func_8290FA00(void) {
 
 #ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
-extern void func_8290FA00(void);
 extern void func_80021ED8(s32);
 void func_8290FA30(void) {
     s32 var_s0;
@@ -499,7 +470,6 @@ void func_8290FA30(void) {
 
 #ifdef VERSION_US
 extern void func_80064D28(void);
-extern void func_8290E8D8(void);
 void func_8290FA9C(void) {
     func_80064D28();
     func_8290E8D8();
@@ -524,7 +494,6 @@ void func_8290FACC(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8290E5F0(void);
 void func_8290FB1C(void) {
     func_8290E5F0();
 }

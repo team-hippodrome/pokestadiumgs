@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment25.h"
 
 
 #ifdef VERSION_US
@@ -13,12 +14,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // `prim` quad to gDPSetEnvColor and its `env` quad to gDPSetPrimColor in the same order, so the
 // pairing here is not a transcription error.
 //@src/fragments/20/fragment20_12C460.c
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} Color;
 
 // Draws the texture fetched by func_8004C990 at (x + 8, y + 8) with extent width - 0x10 by
 // height - 0x10, horizontally scaled so the texture's width covers that span. The texture's
@@ -181,19 +176,6 @@ s32 func_82100764(f32 arg0) {
 }
 /* mkdraft:func_82100764 end */
 
-typedef struct { s32 unk_00[12]; } unk_func_821008BC_block;
-typedef struct {
-    u8 unk_00[0x28];
-    s32 unk_28, unk_2C, unk_30, unk_34, unk_38;
-    u8 unk_3C;
-    u8 unk_3D[3];
-    unk_func_821008BC_block unk_40;
-    u8 unk_70, unk_71;
-    u8 unk_72[16];
-    u8 unk_82, unk_83;
-    u8 unk_84[14];
-    u16 unk_92;
-} unk_func_821008BC;
 
 s32 func_821008BC(unk_func_821008BC *state) {
     s32 pad;
@@ -285,7 +267,6 @@ s32 func_82100C14(s32 arg0, void *arg1) {
 }
 
 extern void *D_80087200;
-extern void *func_821019AC(void *, void *);
 extern f32 func_82101AB4();
 extern f32 func_82101AFC();
 extern f32 func_82101B44();
@@ -317,7 +298,6 @@ s32 func_82100CD8(void *arg0) {
 extern void func_82101420(s32);
 extern void func_82101094(void *, s32, s32);
 extern void func_800226C0(s32);
-extern void func_82100A40(void *);
 void func_82100D20(void *arg0) {
     *(u8 *)((u8 *)arg0 + 0x3D) += 1;
     if (*(u8 *)((u8 *)arg0 + 0x3D) == 0x50) {
@@ -415,7 +395,6 @@ extern s32 func_800503A4(s32);
 extern void func_800088DC(void);
 extern void func_81801420(void);
 extern s32 func_82100764(f32);
-extern s32 func_82100CD8(void *);
 extern s32 func_821023F4(s32);
 extern void func_82101A30(void *);
 extern void func_80008648(void);
@@ -444,8 +423,6 @@ void func_82100F68(void *arg0) {
 }
 /* mkdraft:func_82100F68 end */
 
-extern s32 func_82100D9C(void *);
-extern void func_82100F68(void *);
 void func_82101040(void *arg0) {
     if ((*(s32 *)((u8 *)(arg0) + (0x24))) != 3) {
         do {
@@ -472,7 +449,6 @@ extern void *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *func_8005049C(void *, s32);
-void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4);
 extern s32 func_82100AEC(s32, void *);
 extern s32 func_82100B2C(s32, void *);
 extern s32 func_82100B6C(s32, void *);
@@ -669,7 +645,6 @@ void func_8210144C(u8 *arg0, s32 arg1) {
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern void func_82100A40(void *);
 void func_82101648(s32 arg0) {
     func_82101420(arg0);
     func_80008574();
@@ -698,11 +673,7 @@ s32 func_821016F0(void *arg0) {
 }
 
 #include "global.h"
-typedef struct {
-    u8 bytes[0x34];
-} Rec;
 
-extern s32 func_821016F0(void *);
 extern void *func_8005049C(void *, s32);
 extern void *MainPool_AllocAligned(void *, s32, s32);
 
@@ -879,18 +850,10 @@ f32 func_82101AB4(u8 *arg0) {
            (f32)*(s16 *)(*(u8 **)(arg0 + 0) + 0x08);
 }
 
-typedef struct { u8 padA[0xA]; s16 a; u8 padC[2]; s16 b; } S82101p;
-typedef struct { u8 pad30[0x30]; f32 c; } T82101p;
-typedef struct { S82101p *p; u8 pad4[4]; T82101p *q; } U82101p;
 f32 func_82101AFC(U82101p *arg0) {
     return (f32)arg0->p->a + ((f32)arg0->p->b * (arg0->q->c + 1.0f) * 0.5f);
 }
 
-typedef struct {
-    u8 pad[0xC];
-    s16 x;
-    s16 y;
-} Func82101B44Record;
 
 f32 func_82101B44(void **arg0) {
     Func82101B44Record *p = *arg0;

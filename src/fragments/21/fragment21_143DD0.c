@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment21.h"
 extern void func_800355E4(s32);
 extern void func_800226C0(s32);
 extern void *D_80087200;
-void func_8250202C(void);
-s32 func_82502104(void);
-s32 func_82502114(void);
 extern void func_8004C4B0();
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
@@ -12,13 +10,9 @@ void func_82502854(s32 arg0);
 s16 func_825028E8(u8 *arg0);
 s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
 void func_82502EBC(s32 arg0, s32 arg1);
-void func_82503840(void);
-void func_825038A4(u8 *arg0);
 s32 func_82503DDC(void);
 
 #ifdef VERSION_US
-extern s32 func_82502104(void);
-extern s32 func_82502114(void);
 s32 func_82503E50(void) { s32 result; result = 0; if (func_82502104() != 0) { if (func_82502114() == 0x201) { result = 2; } else { result = 1; } } return result; }
 #endif
 
@@ -241,8 +235,6 @@ extern void func_8170024C();
 extern void func_825075B0();
 extern void func_82502EBC();
 extern s32 func_82503F28();
-extern void func_8250202C(void);
-extern void func_82503840(void);
 s32 func_825043AC(s32 arg0, s32 arg1) {
     s32 state = 0;
     s32 result;
@@ -361,9 +353,6 @@ extern void Gfx_FreeDisplayListBuffers(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_800355E4(s32);
 extern void func_80064D28();
-extern s32 func_825043AC(s32 arg0, s32 arg1);
-extern void func_825044D0(void);
-extern void func_82504524(void);
 extern void * D_80087200;
 void func_82504628(s32 arg0, u8 *arg1) {
     s32 state;

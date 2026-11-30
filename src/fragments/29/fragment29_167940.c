@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment29.h"
 
 
 #ifdef VERSION_US
@@ -181,7 +182,6 @@ void func_88001D0C(void *arg0) {
 /* mkdraft:func_88001D0C end */
 
 /* mkdraft:func_88001EBC begin */
-extern void func_88001D0C(void *);
 
 /* m2c field-access helper (see matching_notes/TECHNIQUES.md). */
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
@@ -282,8 +282,6 @@ void func_88001EBC(void *arg0) {
 /* mkdraft:func_88001EBC end */
 
 /* mkdraft:func_880020CC begin */
-s16 func_8800191C(void *);
-void func_88001EBC(void *);
 
 
 void func_880020CC(void *arg0)
@@ -365,7 +363,6 @@ void func_880020CC(void *arg0)
 }
 /* mkdraft:func_880020CC end */
 
-extern void func_88001D0C(void*);
 void func_8800225C(void* arg0, s16 arg1, s16 arg2) {
     *(s16*)((u8*)arg0 + 10) = arg1;
     *(s16*)((u8*)arg0 + 8) = arg2;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -19,17 +20,7 @@ void func_88210480(void) {
 }
 
 extern s32 D_88A01C30;
-typedef struct unk_D_88A01C30_20 {
-    /* 0x00 */ void **unk_00;
-    /* 0x04 */ u8 unk_04[0x10];
-} unk_D_88A01C30_20; // size = 0x14, array at D_88A01C30 + 0x20
 
-typedef struct unk_D_88234720 {
-    /* 0x00 */ u8 unk_00[0x14];
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ u8 unk_18[0x14];
-} unk_D_88234720; // size = 0x2C
 
 void *func_882104DC(s32 mode, u8 slot) {
     s16 index;
@@ -53,7 +44,6 @@ void *func_882104DC(s32 mode, u8 slot) {
     return table[index];
 }
 
-void func_88210480(void);
 extern s32 D_88A01C30;
 extern s32 D_882346F0;
 extern s32 D_882346F4;
@@ -531,8 +521,6 @@ extern void func_882295E4(s32, s32, void *);
 extern void func_88228BCC(s32, s32, void *);
 extern void func_88206430(void);
 extern void func_88206460(void);
-extern void func_8822FA58(void *);
-extern void func_88230384(void);
 extern void func_8823010C(s32);
 extern void *func_882104DC(s32, u8);
 
@@ -544,11 +532,6 @@ extern void *func_882104DC(s32, u8);
 #define EMPTY1 ((PS(0x38) == 0 && PW(0x3C) == 0 && PS(0x5A) == 0) ? 1 : 0)
 #define ERR(n) func_88206508(func_8004C874(0x22, (n)), P8 + 0x64)
 // The control block at D_88234720: the selected slot index, then two 0x2C-byte slot records at 0xC.
-typedef struct unk_D_88234720_ctl {
-    /* 0x00 */ u8 cur;
-    /* 0x01 */ u8 unk_01[0xB];
-    /* 0x0C */ unk_D_88234720 slots[2];
-} unk_D_88234720_ctl;
 #define CTL ((unk_D_88234720_ctl *)D_88234720)
 #define CURSLOT (&CTL->slots[CTL->cur])
 
@@ -764,8 +747,6 @@ end:
 
 // Layout of the D_88234720 state, as in fragment31_186690's State18690.
 //@src/fragments/31/fragment31_186690.c
-typedef struct { u8 pad[8]; s16 position; s16 start; u16 count; u8 pad2[0x14]; s16 residual; u8 pad3[8]; } Scroll183700;
-typedef struct { u8 slot; u8 reserved[0xB]; Scroll183700 records[2]; } State183700;
 extern s32 D_882346F4;
 
 // Same code as fragment31_186690's func_882152F4 on D_88234720; in mode 2 GS compares
@@ -826,8 +807,6 @@ done:
 extern Gfx *D_800D0510;
 extern s32 D_882346F0;
 extern s32 D_88A01C30;
-s32 func_88210ECC(void *arg0);
-s32 func_88212440(u8 arg0, u8 arg1);
 
 
 
@@ -937,29 +916,16 @@ extern s32 D_882346F0;
 extern s32 D_88A01C30;
 extern s8 **D_8823466C[];
 extern s32 func_88005CC0(s32, void *);
-extern s32 func_88210ECC(void *);
-extern s32 func_88210D48(void *);
 extern void func_88000488(s32, s32);
 extern void func_882129DC(s16, s16, s32);
 extern void func_88212A3C(s16, s16, u8);
 extern s32 func_8800005C(void);
 
 // Color filled by Color_SetRGB for a row that is drawn in the gray 150/150/150.
-typedef struct {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color183700;
 
 // Entry of the table at unk_D_88A01C30_20.unk_00, one per row of a scroll window:
 // unk_00 is a pointer, unk_04 and unk_15 are the bytes this function reads. The
 // remaining fields are not identified.
-typedef struct {
-    u8 *unk_00;
-    u8 unk_04;
-    u8 unk_05[0x10];
-    u8 unk_15;
-} unk_func_88212A94;
 
 extern Color183700 D_88005FA0;
 extern void func_880006E0(Color183700 *);
@@ -1051,7 +1017,6 @@ extern s32 func_88000808();
 extern u8 func_880032C4(void);
 extern void func_88005C7C(void);
 extern void func_88005F08(void);
-extern void func_88206668(void);
 extern s32 func_88206714();
 extern s32 func_88206CC0();
 extern void func_88207D14(u8 *arg0);

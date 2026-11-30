@@ -1,4 +1,5 @@
 #include "global.h"
+#include "95C0.h"
 
 
 #ifdef VERSION_US
@@ -39,17 +40,8 @@ void TextRenderer_DrawString(s16 x, s16 y, s8 *text, s32 mode) {
     }
 }
 
-typedef struct {
-    s32 next;
-    s16 x;
-    s16 y;
-    s8 text[1];
-} FlushTextQueueNode;
 extern void Util_Free(s32);
-extern void TextRenderer_SetupGlyphState(void);
 extern void TextRenderer_DrawString(s16, s16, s8 *, s32);
-extern void TextRenderer_RestoreState(void);
-extern void TextRenderer_ClearQueuedStrings(void);
 void TextRenderer_FlushQueuedStrings(Gfx **arg0, s32 arg1) {
     FlushTextQueueNode *var_s0;
     FlushTextQueueNode *var_s2;
@@ -106,12 +98,6 @@ extern void *memcpy(void *, const void *, s32); void *TextRenderer_FormatCopy(vo
 #include <stdarg.h>
 extern void *Util_Malloc(s32);
 extern s32 _Printf();
-typedef struct {
-    s32 next;
-    s16 x;
-    s16 y;
-    u8 text[1];
-} TextQueueNode;
 s32 HAL_Printf(s16 arg0, s16 arg1, const char *fmt, ...) {
     s32 result;
     u8 buf[0x104];

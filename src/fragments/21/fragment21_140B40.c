@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment21.h"
 
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
@@ -9,24 +10,10 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_82502120(void *, void *, s32, s32, s32);
-typedef struct { u8 r, g, b, a; } Func825001F8RGBA;
 extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-typedef struct unk_func_825004A4 {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} unk_func_825004A4;
-s32 func_82500020(s32 arg0, void *arg1);
-s32 func_82500064(s32 arg0, s32 arg1);
-s32 func_8250008C(s32 arg0, u8 *arg1);
-s32 func_82500120(s32 arg0, u8 *arg1);
-s32 func_825001B4(s32 arg0, void *arg1);
 s32 func_825001F8(s32 arg0, void *arg1);
-f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
-void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, s32 arg6);
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
@@ -142,12 +129,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern u8 D_80094F50[];
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-typedef struct unk_func_82500EF4 {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} unk_func_82500EF4; // size = 0x4
 
 void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
     gSPDisplayList(D_800D0510++, D_80094E78);
@@ -163,9 +144,6 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 void func_82500EF4(s32, s32, s32, u8 *, u8 *);
-typedef struct unk_func_82501034 {
-    /* 0x00 */ u32 unk_00;
-} unk_func_82501034; // size = 0x4
 
 s32 func_82501034(s32 arg0, u8 *arg1) {
     s32 index;
@@ -248,11 +226,6 @@ extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void *func_8005049C(void *, s32);
 extern void func_8004E308(void *, void *, s32);
-extern s32 func_82500CF0(s32 arg0, void *arg1);
-extern s32 func_82500D24(s32 arg0, void *arg1);
-extern s32 func_82500D68(s32 arg0, u8 *arg1);
-extern s32 func_825010F8(s32 arg0, u8 *arg1);
-extern s32 func_82501244(s32 arg0, void *arg1);
 void func_825012B4(void) {
     u8 *cfg;
     u8 *base; // FAKE
@@ -493,12 +466,7 @@ void func_82501754(u16 *arg0) {
 #ifdef VERSION_US
 extern void func_800226C0(s32);
 extern s32 func_8250865C(void);
-extern void func_82501754(u16 *);
-extern void func_82502528(void);
-extern s16 func_82502924(u8 *);
 extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-extern void func_82507B18(void);
-extern void Fragment21_RequestClose(void);
 void func_82501814(u16 *arg0_) {
     static s16 D_825087C0 = 0x1E;
     static s16 D_825087C4 = 0xA;
@@ -620,26 +588,11 @@ void func_82501CDC(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct Fragment21Fade {
-    /* 0x00 */ u16 id;
-    /* 0x02 */ u16 flags;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 timer;
-    /* 0x08 */ s16 state;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 alpha;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ u8 unk_12[0x34 - 0x12];
-    /* 0x34 */ s16 unk_34[2];
-    /* 0x38 */ s16 unk_38[2];
-} Fragment21Fade;
 
 extern void func_800226C0(s32);
 extern void func_800225C4(s32);
 extern s32 func_80001FF0(void);
 extern void func_82508620(void);
-extern s32 func_82508670(void);
 
 void func_82501D18(Fragment21Fade *fade) {
     /* Timing statics; like func_82501814's, IDO only keeps them in
@@ -719,8 +672,6 @@ static u8 sFragment21DataGap[0x528] = { 0 };
 #endif
 
 #ifdef VERSION_US
-extern void func_82501814(u16 *);
-void func_82508268(void);
 void func_8250202C(void) {
     func_82508268();
     switch (D_82508F8C) {                           /* irregular */
@@ -859,7 +810,6 @@ s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s
 #endif
 
 #ifdef VERSION_US
-s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s32 arg6);
 
 
 void func_82502528(void) {
@@ -898,8 +848,6 @@ extern s32 func_8004E0F0(s32, s32, s32);
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 
-typedef struct { u8 pad[3]; u8 id; u8 rest[0x94]; } MsgEntry;
-typedef struct { u8 count; u8 pad[3]; MsgEntry e[8]; } MsgTable;
 
 void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) {
     s32 pad; // FAKE
@@ -1002,25 +950,17 @@ s16 func_82502924(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    s16 x;
-    s16 y;
-} Fragment21Pos;
 
-extern void func_8250684C(void);
 
 extern void Fragment21_SetRecordDefaults(void *arg0, s32 arg1, s32 arg2, s32 arg3,
                                          void *arg4, void *arg5, void *arg6, s32 arg7, s32 arg8);
 
-extern void func_82506AA4(s16 *arg0, s32 arg1, s32 arg2);
 
-extern void func_825069F0(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7);
 
 extern void Fragment21_CreateType1Record(s32 arg0, void *arg1, s16 arg2, s16 arg3, s32 arg4);
 
 extern void Fragment21_CreateType1RecordWithValues(s32 arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
-extern void func_82507D90(void);
 
 
 void func_82502960(void) {
@@ -1235,8 +1175,6 @@ extern s32 func_82501490(s32, s32, void *, u8, s32);
 extern void func_817000A4(void);
 extern void func_81700974(s32, s32, s32, s32, void *, void *, void *, s32);
 extern void func_81700C70(s32);
-extern void func_825012B4(void);
-extern void func_82502960(void);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004EB58(s32, s32);
@@ -1455,7 +1393,6 @@ void func_82503748(void) {
 extern Gfx *D_800D0510;
 extern void func_82502120();
 extern void func_80046634();
-typedef struct { u8 r, g, b, a; } Func82503750RGBA;
 void func_82503750(void) {
     s32 pad[2];
     Func82503750RGBA prim;
@@ -1518,17 +1455,11 @@ s32 func_82503954(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_82507B58(void);
 extern s32 func_82503954(s32);
 extern s32 func_82501490(s32, s32, void *, u8, s32);
-extern s16 func_82502924(u8 *);
 extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-extern void func_82507B18(void);
-extern void Fragment21_RequestClose(void);
 extern void func_800226C0(s32);
 extern void func_825015D8(u16);
-extern void func_82507BFC(void);
-extern void func_82507C48(void);
 extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
 s32 func_82503988(void) {

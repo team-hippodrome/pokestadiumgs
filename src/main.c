@@ -1,4 +1,5 @@
 #include "global.h"
+#include "main.h"
 
 // entry .bss
 u8 entry_bss[0x400]; // unknown, start of .bss

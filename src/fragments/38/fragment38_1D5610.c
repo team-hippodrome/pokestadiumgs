@@ -1,12 +1,12 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment38.h"
 
 #ifdef VERSION_US
 u8 *fragment38_main(void) {
     return D_88904190 + 0x6C;
 }
 
-typedef struct ModelPreviewState ModelPreviewState;
 extern s32 main_pool_push_state(s32);
 extern void *Util_Malloc(s32);
 extern s32 func_8004C4B0(s32);
@@ -85,8 +85,6 @@ void func_8890055C(void) {
     *(s16 *)(D_88904190 + 0x13E) = (s16)(u32)((f32)func_80001FF0() / 2);
 }
 
-extern s32 func_88902B70(u8 *);
-extern s32 func_889004C4(void);
 
 void func_88900638(void) {
     *(s32 *)(D_88904190 + 0x120) = 0;
@@ -112,23 +110,6 @@ void func_8890077C(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-typedef struct LabPCTextMask {
-    s32 enabled;
-    u8 *flags;
-} LabPCTextMask;
-typedef struct LabPCTextList {
-    s16 x, y;
-    s32 align;
-    u8 **strings;
-    u16 count, width;
-    s32 font;
-    s16 spacing_x, spacing_y, left, right, top, bottom;
-    s32 constrain;
-    s32 active;
-    s16 selected;
-    LabPCTextMask mask;
-} LabPCTextList;
-extern void func_88900DB4(void);
 
 extern void func_800226C0(s32);
 extern void func_88002720(s16 *,u16,void *);
@@ -225,12 +206,8 @@ void func_88900ADC(void) {
 
 typedef struct LabPCChoiceDialog LabPCChoiceDialog;
 extern void func_889034DC(LabPCChoiceDialog *);
-extern void LabPC_HandleChoiceInput(void);
 extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,
                          s32 *,s32 *,s32 *,s32 *,u8,u8);
-extern void func_88900754(void);
-extern void func_8890077C(void);
-extern void func_88900ADC(void);
 extern u8 D_8800ED50[];
 
 void LabPC_OpenChoiceWindow(s32 mode) {
@@ -264,14 +241,6 @@ void func_88900C54(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-typedef struct LabPCControllerMovePane {
-    u8 *window;
-    s16 x, y;
-    u8 *pokemon;
-    s16 selected;
-    u8 count, unk_0F;
-    s32 state;
-} LabPCControllerMovePane;
 extern u8 D_889041A0;
 
 extern u8 D_88006020[];
@@ -308,9 +277,6 @@ void func_88900D8C(void) {
 
 extern void func_889035A0(void *, u8 *, s16, s16);
 
-extern void LabPC_HandleMovePaneInput(void);
-extern void func_88900D8C(void);
-extern void func_88900C54(void);
 extern u8 D_88000E4C;
 
 void func_88900DB4(void) {
@@ -373,7 +339,6 @@ extern void func_80042F94(void *, void *);
 
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 
-extern void func_88900F54(void);
 
 extern s32 func_88902E4C(u32 *, u8 *, s8);
 
@@ -609,7 +574,6 @@ extern void func_880015F4(s16, s16, s32, s32, s32, s32, s32, s32);
 #define PX(d) ((s16)(*(s8 *)(D_88904190 + 0x12D) + (d)))
 #define PY(d) ((s16)(*(s8 *)(D_88904190 + 0x12E) + (d)))
 
-typedef struct { u8 r, g, b, a; } LabPCControllerColor;
 
 void func_88901A24(void) {
     u32 i;
@@ -781,16 +745,8 @@ void func_88901A24(void) {
 #undef PY
 
 extern void *BinArchive_Open();
-extern u8 LabPC_FindFireStoneEvolution(u8 species);
-extern u8 LabPC_FindLeafStoneEvolution(u8 species);
-extern s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock);
-extern u8 LabPC_FindWaterStoneEvolution(u8 species);
 extern void *func_80004B4C(s32 arg0, s32 arg1);
 extern s32 func_800356CC(s32 arg0);
-extern u8 func_88903084(u8 arg0);
-extern u8 func_8890311C(u8 arg0);
-extern u8 func_889031EC(u8 arg0);
-extern s32 func_88903220(u8 *arg0, s8 arg1);
 
 // Evolution dispatcher for the lab PC's evolution view (LabPC_OpenEvolutionView
 // passes its kind/mode through). Mode 0 evolves by level through
@@ -847,8 +803,6 @@ extern u8 D_880068C0[];
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern s32 func_8005DC48(s32, s32);
 extern void func_88902624(s32, u8 *, s8);
-extern void func_88900F54(void);
-extern void func_88901A24(void);
 extern s32 func_88902E4C(u32 *, u8 *, s8);
 extern char *LabPC_FormatColoredMoveName(char *, u8);
 extern void func_88005048(void);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment45.h"
 
 
 #ifdef VERSION_US
@@ -293,7 +294,6 @@ s32 func_8AB1005C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8AB04AE4(void);
 extern u8 StageContext_GetFadeMode(void);
 extern s32 func_8AB10144(s32);
 
@@ -529,13 +529,9 @@ extern u8 *D_8AB12670;
 extern u8 *D_8AB12674;
 extern s16 D_8AB1269C;
 extern u8 D_8AB12F00[];
-extern void TextPanels_UpdateVisibility(void);
 extern void TextRow_SetOrangeState(s16 row_index);
 extern s32 func_80001FF0(void);
-extern void func_8AB01728(void);
 extern void func_8AB03DFC(s16, s16);
-extern void func_8AB04038(void);
-extern void TextHighlight_AnimateScales(void);
 extern void func_8AB00B98(u8 *, u32);
 
 
@@ -643,7 +639,6 @@ extern s32 func_80001FF0(void);
 extern void func_8AB00BA4(s32, s32, s32);
 extern s32 func_8AB10D30(s32);
 extern void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2);
-extern void TextHighlight_AnimateScales(void);
 extern s32 Fragment43_TryGrantCompletionReward(s16 arg0);
 extern u8 D_8AB12F00[];
 
@@ -735,8 +730,6 @@ s32 func_8AB10D28(void) {
 #ifdef VERSION_US
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
-extern void func_8AB01FBC(void);
-extern void TextHighlight_AnimateScales(void);
 extern void func_8AB00B98(u8 *, u32);
 extern s32 func_8AB10DE4(s32);
 s32 func_8AB10D30(s32 arg0) {

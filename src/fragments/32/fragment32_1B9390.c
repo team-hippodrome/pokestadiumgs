@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment32.h"
 
 
 #ifdef VERSION_US

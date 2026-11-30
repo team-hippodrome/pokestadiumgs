@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment47.h"
 
 
 #ifdef VERSION_US
@@ -59,16 +60,6 @@ void func_86004968(void *arg0) {
         }
     }
 }
-typedef struct {
-    u8 pad0[1];
-    u8 flags;
-    u8 pad2[0x166];
-} Func860049B8Node;
-typedef struct {
-    u8 pad_0000[0x81D0];
-    Func860049B8Node nodes[2][4][4];
-    f32 values[2][4][4];
-} Func860049B8Context;
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void ModelAnim_SetSpeed(void *, s32);
 extern void ModelAnim_SetFrame(void *, s16);
@@ -101,12 +92,8 @@ void func_860049B8(Func860049B8Context *arg0, f64 arg1) {
 void func_86004BC4(void) {}
 void func_86004BC4_padding(void) {}
 
-typedef struct {
-    u32 words[0x50 / 4];
-} Fragment47ModelBlock;
 extern void func_86009D7C(void *, f64, f64, f64, s32);
 extern void func_86009E54(void *, void *, f64, f64, s32);
-extern f64 func_8600A0C8(void *);
 extern f64 func_8600A144(void *);
 
 
@@ -159,10 +146,6 @@ void func_86004BD4(u8 *arg0)
     *((f64 *) (arg0 + 0x6880)) = *((f64 *) (D_8600DE30 + 0x270));
 }
 
-typedef struct {
-    u8 pad[0x7518];
-    s32 value;
-} Func86004E84State;
 s32 func_86004E84(Func86004E84State *arg0) {
     s32 result;
     result = arg0->value == 2;
@@ -172,7 +155,6 @@ s32 func_86004E84(Func86004E84State *arg0) {
     return result;
 }
 
-extern s32 func_86009C08(void *, void *);
 extern f64 func_86009C58(void *, void *);
 extern f64 func_87C007DC(const f64 *, const f64 *);
 f64 func_86004EA8(void *arg0, void *arg1)
@@ -188,10 +170,6 @@ f64 func_86004EA8(void *arg0, void *arg1)
     return func_87C007DC(((u8 *) arg0) + 0x6848, arg1);
 }
 
-extern s32 func_86009FB8(void *arg0, void *arg1, void *arg2);
-typedef struct Fragment47Vec3d {
-    f64 v[3];
-} Fragment47Vec3d;
 void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
 {
     if (func_86009C08(((u8 *) arg0) + 0x66B8, arg1) != 0)
@@ -211,9 +189,6 @@ extern s32 func_8004C8C0(u16 arg0);
 extern s32 func_80071940(s32 arg0, s32 arg1);
 extern void func_80071A40(s32 arg0, s16 *arg1);
 extern s32 func_8600062C();
-extern void func_86001A58(u8 *arg0, s32 arg1);
-extern void func_86002234(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4);
-extern void func_8600CD10(void **arg0, s32 arg1);
 extern void func_87F00030(void);
 extern void func_87F01870(void *arg0);
 extern void func_87F01F34(void *);
@@ -284,16 +259,7 @@ extern void func_86007648(s32, s32);
 
 // Model grid at +0x81D0: 2 sides x 4 x 4 entries of 0x168 bytes. This function
 // touches the flag byte at +1 of an entry; the remainder is untouched padding.
-typedef struct {
-    u8 pad_0000[1];
-    u8 flags;
-    u8 pad_0002[0x166];
-} Func8600520CNode;
 
-typedef struct {
-    u8 pad_0000[0x81D0];
-    Func8600520CNode nodes[2][4][4];
-} Func8600520CContext;
 
 // Rebuilds both sides' model and animation data, then every grid entry with
 // j < k, then dispatches on the byte at *(arg0 + 0x7580) + 0x2180: mode 2 when
@@ -366,11 +332,6 @@ void func_8600520C(s32 arg0) {
 }
 /* mkdraft:func_8600520C end */
 
-typedef struct Func860053F8Record {
-    u8 pad_0000[0x1814];
-    s32 value;
-    u8 pad_1818[0x180];
-} Func860053F8Record;
 s32 func_860053F8(Func860053F8Record *arg0) {
     s32 i;
 
@@ -514,11 +475,8 @@ s32 func_86005434(s32 arg0) {
 }
 
 extern f64 D_8600DEB0;
-extern void func_86001CE8(u8 *arg0, f32 *arg1, f32 *arg2);
 extern void func_86007D98(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_8600853C(void *arg0, void *arg1, f64 arg2, f64 arg3, void *arg4);
-extern void func_86009260(void *arg0, f64 arg1, void *arg2, s32 arg3, void *arg4);
-extern void func_860095B8(void *arg0, f64 arg1);
 extern void func_86009674(void *arg0, void *arg1, f64 arg2);
 
 
@@ -689,8 +647,6 @@ void func_86005B3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4) {
 }
 /* mkdraft:func_86005B3C end */
 
-extern void func_86005A00(void *arg0, f32 *arg1, f32 *arg2);
-extern void func_86005B3C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3, s32 arg4);
 extern void * func_87C007B0(f32 *, void *);
 extern void func_87C03B60(void *, void *, void *);
 void func_86005CB4(s32 state, f64 step, s32 enabled)
@@ -909,7 +865,6 @@ extern s32 func_87F08208(void *);
 extern void func_800226C0(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void func_860057D0(s32, f64);
-extern void func_86006318(s32 arg0);
 extern void func_86006364(s32);
 void func_86006448(s32 arg0) {
     typedef struct { unsigned int enabled : 1; unsigned int rest : 7; } Flags;
@@ -1012,7 +967,6 @@ void func_8600666C(s32 state) {
 
 extern void func_860076EC(s32);
 extern s32 func_860065E8(s32);
-s32 func_86005434(s32 arg0);
 extern void func_80028118(s32);
 void func_86006774(s32 arg0) {
     s32 count;
@@ -1050,16 +1004,6 @@ void func_8600688C(u8 *arg0) {
     }
 }
 
-typedef struct {
-    u32 bit_31 : 1;
-    u32 bit_30 : 1;
-    u32 bit_29 : 1;
-    u32 bit_28 : 1;
-    u32 bit_27 : 1;
-    u32 bit_26 : 1;
-    u32 bit_25 : 1;
-    u32 bits_24_0 : 25;
-} Fragment47Mode4Flags;
 extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 extern void func_87C01E30(void *, void *, s32);
 
@@ -1157,13 +1101,6 @@ void func_86006D24(s32 arg0) {
     }
 }
 
-typedef struct {
-    u32 bit_31 : 1;
-    u32 bit_30 : 1;
-    u32 bits_29_26 : 4;
-    u32 bit_25 : 1;
-    u32 bits_24_0 : 25;
-} Fragment47DispatchFlags;
 
 extern s32 func_80008970(void);
 extern s32 func_80001FF0(void);
@@ -1228,11 +1165,9 @@ extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);
 extern void func_8600AB6C(s32, s32, void *);
-extern void func_8600AE6C(u8 *);
 extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
 extern void func_86000CCC(u8 *);
-typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 D_8600D2C0;
 extern f64 D_8600DF20;
 extern s32 D_8600E03C;
@@ -1357,19 +1292,6 @@ void func_86007300(s32 arg0) {
     } while (var_s0 != 0xB60);
 }
 
-typedef struct Func8600734CRecord {
-    u8 pad000[0x198];
-    f64 value198;
-    u8 pad1A0[0x118];
-    f64 value2B8;
-    u8 pad2C0[0x10];
-    s32 value2D0;
-    u8 pad2D4[4];
-} Func8600734CRecord;
-typedef struct Func8600734CContext {
-    u8 pad0000[0x75C8];
-    Func8600734CRecord records[4];
-} Func8600734CContext;
 extern void func_86001BFC();
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);

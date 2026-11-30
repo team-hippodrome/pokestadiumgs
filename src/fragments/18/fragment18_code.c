@@ -1,18 +1,10 @@
 #include "global.h"
-typedef struct unk_D_81700DB0 {
-    s16 unk_00, unk_02, unk_04, font;
-    const char *text;
-    u16 flags;
-    s16 unk_0E, unk_10, width, width_with_margin, unk_16, unk_18, unk_1A, unk_1C;
-    u8 unk_1E[6];
-} unk_D_81700DB0;
+#include "fragment18.h"
 
 
 #ifdef VERSION_US
 extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(s32);
-extern void fragment18_main(u8 *);
-extern s32 func_8170031C(u8 *);
 void fragment18_main(u8 *arg0) {
     _bzero(arg0, 0x24);
     *(s16 *)(arg0 + 0x00) = -1;
@@ -227,7 +219,6 @@ s32 func_8170031C(u8 *arg0) {
 extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(s32);
 extern void func_81700020(u8 *);
-extern s32 func_8170031C(u8 *);
 s32 func_81700908(void)
 {
   s32 temp_v1;

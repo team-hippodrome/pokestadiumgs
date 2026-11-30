@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -12,11 +13,6 @@ s32 func_87E10F2C(s32);
 // 12-byte entries whose three fields are passed one each to func_87E10E64,
 // func_87E10EA8 and func_87E10F2C. D_87E19A74 is a parallel table starting
 // 0x30 bytes (four entries) after D_87E19A44.
-typedef struct unk_func_87E04400 {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-} unk_func_87E04400;
 extern unk_func_87E04400 D_87E19A44[];
 extern unk_func_87E04400 D_87E19A74[];
 void func_87E04400(void *arg0) {
@@ -45,11 +41,6 @@ extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87F0B154(void *);
 extern void func_87E13558(void *, f32, f32, f32, s32);
 
-typedef struct unk_87E044B8_pos {
-    s32 x;
-    s32 y;
-    s32 z;
-} unk_87E044B8_pos;
 
 
 
@@ -101,7 +92,6 @@ void func_87E044B8(void) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern void func_8003CD84(void);
-typedef struct { u8 pad_60[0x60]; u8 red; u8 green; u8 blue; } Func87E0375CColor;
 
 void func_87E0469C(s32 arg0, s32 arg1) {
     u8 *context;
@@ -122,7 +112,6 @@ void func_87E0469C(s32 arg0, s32 arg1) {
     }}
 /* mkdraft:func_87E0469C end */
 
-extern void func_87E044B8(void);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_87F02684(s32);
 extern void func_8003F1DC(void *);
@@ -220,7 +209,6 @@ void func_87E049A4(void * arg0) {
     func_87F024F4((u8 *)arg0 + 8, mem, 4);
 }
 
-extern void func_87E04790(u8 *);
 extern void func_87E134C0(void);
 extern void func_87E13490(void);
 extern void func_87E13480(u8 *);
@@ -373,12 +361,6 @@ void func_87E04D2C(void *arg0) {
 extern void func_800226C0(s32);
 extern s32 func_800279C4(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
-extern u8 *func_87E016C8(void);
-extern void func_87E04AFC(void *arg0);
-extern void func_87E04D2C(void *arg0);
-extern void func_87E134E8(void);
-extern s32 func_87E13688(void);
-extern s32 func_87E1369C(void);
 extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 
@@ -496,9 +478,6 @@ void func_87E05148(void *arg0) {
 }
 
 extern void func_8005493C(void *);
-extern void func_87E05128(void);
-extern void func_87E05148(void *);
-extern void func_87E049A4(void *);
 void func_87E0520C(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x270) = arg1;
     *(s32 *)arg0 = 0;
@@ -542,7 +521,6 @@ void func_87E05258(u8 *arg0) {
 }
 
 
-extern void func_87E05258(u8 *);
 extern void BgStage_DrawFrame(void);
 // arg0 already sits in $a0 when it reaches func_87E05258, so forwarding it adds
 // no instruction.

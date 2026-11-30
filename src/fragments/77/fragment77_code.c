@@ -1,26 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment77.h"
 
 
 #ifdef VERSION_US
-typedef union {
-    u16 halfwords[18];
-    s32 words[9];
-    s8 bytes[36];
-    struct {
-        u16 geometry[4];
-        s16 selected;
-        u16 last;
-        s8 digits[8];
-        s32 value;
-    } numeric;
-    struct {
-        u16 fields[6];
-        s16 cursor;
-        s8 buffer[18];
-        u16 capacity;
-    } text;
-} F77EditorState;
 
 /* Existing suffix of D_8F80397C, across the aligned rodata boundary. */
 const u32 D_8F803990[1] = { 0x32640000 };
@@ -496,10 +479,6 @@ void func_8F8013FC(u8 arg0) {
 }
 
 extern s32 D_8F809FB4, D_8F809FB8;
-extern void func_8F8015A8(void);
-extern s32 func_8F801FC4(void);
-extern void func_8F800924(void);
-extern void func_8F801988(void);
 extern void func_800226C0(s32);
 void func_8F8014E4(void) {
     D_8F809FE4++;
@@ -971,7 +950,6 @@ s32 func_8F8023B8(void)
 }
 
 extern s32 func_8F8023B8(void);
-extern s32 func_8F8006B0(void);
 extern s32 D_8F809FB8;
 s32 func_8F802670(void) {
     s32 sp1C;
@@ -1065,10 +1043,6 @@ s32 func_8F8027C4(void) {
     return result;
 }
 
-extern s32 func_8F8027C4(void);
-extern s32 func_8F802B40(void);
-extern void func_8F800E50(void);
-extern void func_8F800F7C(void);
 s32 func_8F80299C(void) {
     s32 event;
 
@@ -1192,18 +1166,7 @@ s32 func_8F802D0C(void) {
 extern s32 D_8F809FB8, D_8F809FB4, D_8F809F9C;
 extern void func_80064D28(void);
 extern void func_80008648(void);
-extern void func_8F8014E4(void);
-extern void func_8F8010E4(void);
-extern s32 func_8F802ECC(void);
-extern s32 func_8F8021E8(void);
-extern s32 func_8F80299C(void);
-extern s32 func_8F802D0C(void);
-extern s32 func_8F802670(void);
-extern void func_8F801F44(void);
 extern void func_8F8013FC(u8);
-extern void func_8F802A68(void);
-extern void func_8F8026DC(void);
-extern void func_8F8022B4(void);
 s32 func_8F802DD8(void) {
     s32 result = 1;
 
@@ -1239,7 +1202,6 @@ s32 func_8F802DD8(void) {
 }
 
 extern s32 D_8F809FB4, D_8F809FA0, D_8F809FA4;
-extern s32 func_8F802DD8(void);
 s32 func_8F802ECC(void) {
     s32 result = 1;
     s32 input;
@@ -1349,7 +1311,6 @@ extern void func_80057908(s32);
 extern void func_80008514(s32);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_8F803130(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_80057944(s32);

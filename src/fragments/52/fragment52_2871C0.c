@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment52.h"
 
 
 #ifdef VERSION_US
@@ -13,11 +14,6 @@ void func_86408D00(s32 arg0, s32 arg1) {
 /* mkdraft:func_86408D4C begin */
 extern u8 *D_87F119DC;
 
-typedef struct unk_func_86408D4C_vec3 {
-    f32 x;
-    f32 y;
-    f32 z;
-} unk_func_86408D4C_vec3;
 
 
 
@@ -157,22 +153,6 @@ void func_86409260(void) {
     func_87F0277C();
 }
 
-typedef struct unk_func_86409280_item {
-    /* 0x000 */ u8 unk_000[0x38];
-    /* 0x038 */ void *unk_038;
-    /* 0x03C */ u8 unk_03C[0x150];
-} unk_func_86409280_item;
-typedef struct unk_func_86409280_record {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ u8 unk_0C[4];
-} unk_func_86409280_record;
-typedef struct unk_func_86409280 {
-    /* 0x0000 */ u8 unk_0000[0x14];
-    /* 0x0014 */ unk_func_86409280_item unk_0014[12];
-    /* 0x12A4 */ unk_func_86409280_record unk_12A4[12];
-    /* 0x1364 */ s32 unk_1364;
-} unk_func_86409280;
 extern void *func_8004C990(s32, s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);

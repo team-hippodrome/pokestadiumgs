@@ -1,4 +1,5 @@
 #include "global.h"
+#include "C180.h"
 
 
 #ifdef VERSION_US

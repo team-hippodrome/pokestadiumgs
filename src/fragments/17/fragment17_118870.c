@@ -1,38 +1,12 @@
 #include "global.h"
+#include "fragment17.h"
 
 #ifdef VERSION_US
 
-typedef struct F17FadeClipRectangle {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-} F17FadeClipRectangle;
-typedef struct F17FadeClipBuffer {
-    s16 count;
-    F17FadeClipRectangle rectangles[100];
-} F17FadeClipBuffer;
-typedef struct F17FadeRenderState {
-    s32 resource;
-    s16 alpha;
-    s16 timer;
-    s16 countdown;
-    s16 active_buffer;
-    F17FadeClipBuffer buffers[2];
-} F17FadeRenderState;
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
-typedef struct F17TransitionState {
-    s16 state;
-    s16 unk_02;
-} F17TransitionState;
 // func_8220AA54 initializes enabled in six consecutive 28-byte records.
-typedef struct Fragment17ChoiceEntry {
-    s32 enabled;
-    u8 unk_04[24];
-} Fragment17ChoiceEntry;
 extern Fragment17ChoiceEntry D_8220DEF4[];
-typedef struct unk_func_8220AC64_pair { s16 unk_00; s16 unk_02; } unk_func_8220AC64_pair;
 // Loader-cleared transition record at 0x822106B0 (a .bss static, pinned in
 // datamig_bss.ld; +0x20/+0x22 are cleared by func_82208EB0). The scene's state machine
 // value is at +2 (also read as D_822106B2); func_82209360 sets the 0x14/0x18
@@ -54,27 +28,8 @@ static F17TransitionRecord sTransitionRecord;
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern s32 func_8220D67C(void);
 extern void func_800503A4(s32);
-extern s32 func_8220AD10(void);
-extern void func_82204444(void);
-extern void func_82204744(void);
-extern s32 func_822047BC(s32 arg0, s32 arg1);
 
-typedef struct Fragment17TextureHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u8 unk_06[2];
-} Fragment17TextureHeader;
-typedef struct Fragment17TextureRecord {
-    u8 model[360];
-    void *layout;
-    Fragment17TextureHeader *texture;
-    s16 tile_count;
-    s16 tile_height;
-} Fragment17TextureRecord;
 
 extern Gfx *D_800D0510;
 // Declarations shared with fragment17_1162A0.c (one object before the split).
@@ -102,24 +57,10 @@ extern s32 func_82205C14(s32, void *);
 extern s32 func_82205CE8(s32, void *);
 extern s32 func_82205D78(s32, void *);
 extern s32 func_82205E04(s32, void *);
-extern s32 func_82205F2C(s32 arg0, u8 *arg1);
-extern s32 func_82206124(s32 arg0, void *arg1);
 extern s32 func_822061A8(s32, void *);
 extern s32 func_82206304(s32, u8 *);
-extern s32 func_82206400(s32 arg0, void *arg1);
 extern s32 func_822064DC(s32, void *);
-extern s32 func_82206950(void);
-extern s32 func_822085EC(void);
-extern s32 func_82208678(void);
-extern s32 func_822088FC(void);
-extern s32 func_822089C0(void);
-extern s32 func_8220AC38(void);
-extern s32 func_8220AC64(void);
-extern s32 func_8220AD04(void);
 extern s32 func_8220ADE0(s32);
-extern s32 func_8220AE10(void);
-extern s32 func_8220D630(void);
-extern s32 func_8220D670(void);
 extern s32 main_pool_get_available(void);
 extern u32 func_800060E8(void);
 extern u8 *MainPool_AllocState(s32, s32);
@@ -142,7 +83,6 @@ extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_80008648();
 extern void func_800225C4(s32);
 extern void func_80035424(s32);
-typedef s32 (*Fragment17NodeCallback)(s32, void *);
 extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
 extern void func_8003CD84(void);
 extern void func_8003F018(s32);
@@ -163,10 +103,7 @@ extern void func_8005053C(s32, u8 *);
 extern void func_80050578(s32, void *);
 extern void func_8005487C(u8 *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
-extern void func_822040A0(s16 *);
 extern void func_82204430(s32);
-extern void func_822067C4(s32 arg0, void *arg1);
-extern void func_82206804(s32 arg0);
 extern void func_82206854(s32, s32, s32);
 extern void func_822068E0(void);
 extern void func_822069A4();
@@ -174,18 +111,13 @@ extern void func_82206A2C();
 extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
 extern void func_82207714(s32);
 extern void func_822083C4();
-extern void func_82208518(void);
 extern void func_82208954(s32);
 extern void func_8220AA54(s32, s32);
-extern void func_8220ACF4(void);
-extern void func_8220AD1C(s16 *);
 extern void func_8220AD38(s32, void *);
 extern void func_8220AD70(s32, void *);
 extern void func_8220ADA8(s32, void *);
 extern void func_8220B478();
-extern void func_8220B770(void);
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
-extern void func_8220B900(void);
 extern void func_8220B984();
 extern void func_8220BF68(s32);
 extern void func_8220D560();
@@ -333,7 +265,6 @@ void func_822091F0(void) {
 }
 
 extern s16 D_822106B4, D_822106BE;
-extern f32 func_822091E0(f32 arg0);
 void func_82209360(void) {
     F17TransitionState *transition;
     f32 *scales;
@@ -375,7 +306,6 @@ void func_82209360(void) {
 }
 
 extern s16 D_822106D4;
-typedef struct F17ScreenPair { s16 x; s16 y; } F17ScreenPair;
 // Idle animation and input for the transition menu: bobs the record's scale
 // (state[6]/unk_14), sways the cursor (unk_1C/1E by unk_20/22) and handles A/B
 // and the D-pad.
@@ -453,7 +383,6 @@ void func_822094C4(void) {
 }
 
 extern s16 D_822106C0, D_822106D4;
-typedef struct F17Point { s16 x, y; } F17Point;
 // Lerps the transition record's position (unk_1C/1E) from the saved start point
 // D_822106D4/D_822106D6 toward the entry's target over five frames. FAKE forms
 // reproduce retail's load order: D_822106D6 is read through the record base
@@ -582,12 +511,6 @@ void func_82209E90(void) {
     D_822106B0[6] = 0.0f;
 }
 
-extern void func_822091F0(void);
-extern void func_82209360(void);
-extern void func_822094C4(void);
-extern void func_8220980C(void);
-extern void func_82209974(void);
-extern void func_82209BA4(void);
 
 s32 func_82209EA8(void) {
     switch (D_822106B2) {
@@ -653,9 +576,6 @@ s32 func_8220A098(void *arg0) {
     Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0 + 0x30), x, D_822106C8, 1.0f);
 }
 
-extern s32 func_82208EB0(void *);
-extern s32 func_82209F50(void *);
-extern s32 func_8220A098(void *);
 s32 func_8220A154(s32 arg0, void *arg1) { s32 flag = *(s32 *)((u8 *)arg1 + 0x14); switch (arg0) { case 0: func_82208EB0(arg1); break; case 2: if (flag == 0) { func_82209EA8(); func_82209F50(arg1); } else { func_8220A098(arg1); } break; } return 0; }
 
 void func_8220A1C4(s32 texture) {
@@ -809,11 +729,6 @@ s32 func_8220AA08(s32 arg0, s32 arg1) {
     return 0;
 }
 
-typedef struct Fragment17TransitionModelRecord {
-    u8 model[360];
-    void *layout;
-    u8 unk_16C[4];
-} Fragment17TransitionModelRecord;
 extern Fragment17TransitionModelRecord D_822106D8[];
 void func_8220AA54(s32 arg0, s32 arg1) {
     s32 index;

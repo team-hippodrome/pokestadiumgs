@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -105,59 +106,11 @@ void func_8414A4E4(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     } while (i != 0x80);
 }
 
-typedef struct {
-    u8 flags;
-    u8 unk1;
-    u8 b2[2];
-    u8 c4[2];
-    u8 c6[2];
-    u8 unk8[2];
-    u16 hA[2];
-    u16 hE[2];
-    u16 h12[2];
-    u16 h16[2];
-    u16 h1A[2];
-    u16 h1E[2];
-    u16 h22[2];
-    u8 unk26[6];
-    s32 w2C[2];
-    s32 w34[2];
-} A59CSub;
-typedef struct {
-    u8 unk0[0x3E];
-    u16 hp;
-    u16 hq;
-    u8 unk42[0x16];
-} A59CMon;
-typedef struct {
-    u8 b0;
-    u8 flags;
-    u8 idx[2];
-    A59CSub sub;
-} A59CEnt;
-typedef struct {
-    u8 flags;
-    u8 count;
-    u16 u2;
-    u16 u4;
-    u16 u6;
-    u16 u8_;
-    u8 padA[6];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    s32 w1C;
-    s32 w20;
-    s32 w24;
-    A59CEnt ent[2];
-} A59CRec;
 extern u8 func_80062D20(u8);
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
 extern u8 *func_8414A3A0(u8);
 extern void func_841485A4(u8 *, u16, u16);
-extern u8 func_8414A240(void);
-extern u8 func_8414A24C(void);
 extern u8 *func_84154B64(u8);
 #define rec ((A59CRec *)recp)
 void func_8414A59C(u8 *recp, u8 side) {
@@ -332,15 +285,12 @@ extern u8 func_84154B24(void);
 extern void func_84149294(u8);
 extern void func_8414A440(u8 *, u8, u8);
 extern void func_8414A4E4(u8 *, u8, u8, u8);
-extern void func_8414EFD0(u8 *);
-extern void func_8414EFF0(u8 *);
 extern void func_8414A59C(u8 *, u8);
 extern s32 func_8414A3C0(u8, u32);
 extern s32 func_8414C924(u8, u8);
 
 // 0x58-byte record stride: the target indexes the same base with a
 // /4 quotient (record) and a %4 remainder (byte within the record).
-typedef struct { u8 unk00[0x58]; } TeamRecord;
 
 
 
@@ -548,9 +498,6 @@ void func_8414BDA0(void) {
 }
 
 extern void func_8414B574(void);
-extern void func_8414B73C(void);
-extern void func_8414B9D0(void);
-extern void func_8414BDA0(void);
 void func_8414BEB0(void) {
     func_8414B574();
     func_8414B73C();
@@ -904,14 +851,8 @@ s32 func_8414C7D4(u8 arg0) {
     }
 }
 
-extern u8 *func_84154B0C(void);
 
 // 0xCC-byte records at the base returned by func_84154B0C.
-typedef struct unk_func_84154B0C {
-    /* 0x00 */ u8 unk_00[0x42];
-    /* 0x42 */ u16 unk_42;
-    /* 0x44 */ u8 unk_44[0x88];
-} unk_func_84154B0C; // size = 0xCC
 
 // Comparator over the two record indices stored at bytes 0x19A/0x19B of func_84154B0C's base:
 // ranks each by func_8414C7D4(arg0[6 + index]) and returns 1 when the second ranks below the first,

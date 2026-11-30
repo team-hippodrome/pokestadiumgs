@@ -1,10 +1,8 @@
 #include "global.h"
+#include "69650.h"
 
 
 #ifdef VERSION_US
-#pragma pack(1)
-typedef struct { s32 a; s32 b; u8 c; } Copy9Layout;
-#pragma pack(0)
 extern void _bzero(void *, s32);
 void func_80068A50(void *arg0, void *arg1) {
     if (arg0 != NULL) {
@@ -69,27 +67,7 @@ void func_80068AB0(u32 arg0) {
     func_8006A400(level);
 }
 
-typedef struct SceneConfig69650 {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} SceneConfig69650;
 
-typedef struct Unk68B78 {
-    u8 unk_00[0x10];
-    u8 unk_10[0x34];
-    s16 unk_44;
-    u8 unk_46[0xE];
-    s8 unk_54;
-    s8 unk_55;
-    s8 unk_56;
-    s8 unk_57;
-    u32 bf_00 : 5;
-    u32 bf_05 : 2;
-    u32 bf_07 : 1;
-    u32 bf_08 : 1;
-} Unk68B78;
 
 extern SceneConfig69650 D_8009DF30;
 extern void func_8006A444(s32);
@@ -147,7 +125,6 @@ extern u8 fragment5_ROM_START[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern void *main_pool_alloc(s32, s32);
-extern void func_80068A50(void *, void *);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
 s32 func_80068CBC(void *arg0) {
@@ -174,10 +151,6 @@ s32 func_80068CBC(void *arg0) {
     return var_v1;
 }
 
-typedef struct SceneContext69650 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-} SceneContext69650;
 
 extern u8 fragment15_ROM_START[];
 extern u8 fragment27_ROM_START[];

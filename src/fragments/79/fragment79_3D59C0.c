@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -6,31 +7,8 @@
 // src/fragments/battle_engine/battle_engine_354CD0.c). Its .text starts at 0x84166130 and its
 // .rodata at the 16-byte-aligned 0x8418C8E0; the three zero words that end
 // fragment79_3D4DA0.c's .rodata (after func_84165CC0's constants) pad up to that boundary.
-typedef struct { f32 x, y, z; } AnchorTrailVec3f;
 // GS adds a live scalar at 0x0C before the pool node's position.
 //@src/fragments/79/fragment79_3C60B0.c
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    f32 unk0C;
-    AnchorTrailVec3f position;
-    AnchorTrailVec3f velocity;
-    AnchorTrailVec3f acceleration;
-    f32 previous_scale;
-    AnchorTrailVec3f previous_position;
-    AnchorTrailVec3f previous_velocity;
-} TrailPoolSample;
-typedef struct {
-    s16 active, age, unk004, unk006, unk008;
-    u8 color[3];
-    f32 unk010, unk014, unk018;
-    u8 unk01C[4];
-    Vtx *vertices;
-    AnchorTrailVec3f unk024;
-    u8 unk030[16];
-    TrailPoolSample samples[10];
-} TrailPoolRecord;
 extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
 
@@ -66,7 +44,6 @@ void TrailEffectPool_Init(void) {
     }
 }
 
-extern f32 func_84109544(void);
 void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
                    f32 argA, f32 argB, f32 argC, s16 argD) {
     TrailPoolRecord* var_v1;
@@ -219,7 +196,6 @@ void func_841665D4(TrailPoolRecord *arg0) {
     }
 }
 
-extern u32 func_841094EC(void);
 s32 TrailEffectPool_IsComplete(void) {
     s32 i;
     TrailPoolRecord *stream;

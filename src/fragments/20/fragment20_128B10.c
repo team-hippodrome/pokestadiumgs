@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment20.h"
 
 
 #ifdef VERSION_US
@@ -6,7 +7,6 @@ extern u32 func_8003570C(void);
 
 extern void func_82600A40(s32 *, s32, s32);
 
-typedef struct { u8 pad_00[4]; void *unk_04; } Func82615340StateX;
 
 extern Func82615340StateX *D_82615340;
 
@@ -63,51 +63,11 @@ void func_82600CF4(void *arg0) {
 // Working Pokemon fields unpacked by func_80071E48 and recalculated by func_800619E8.
 //@src/615D0.c
 //@src/728D0.c
-typedef struct {
-    u8 species;
-    u8 unk_01[7];
-    u32 experience;
-    u16 hp_stat_exp;
-    u16 attack_stat_exp;
-    u16 defense_stat_exp;
-    u16 speed_stat_exp;
-    u16 special_stat_exp;
-    u16 dvs;
-    u8 unk_18[5];
-    u8 level;
-    u8 unk_1E[8];
-    u16 current_hp;
-    u16 maximum_hp;
-    u8 unk_2A[46];
-} RecordSelectionWorkingEntry;
-typedef struct {
-    s8 owners[4];
-    u8 unk_04[2];
-    s8 metadata_layout;
-    u8 unk_07;
-    u16 mode_flags;
-    u8 unk_0A[126];
-    s16 selection;
-    u8 unk_8A[6];
-    RecordSelectionWorkingEntry groups[4][6];
-} RecordSelectionWorkingGrid;
-typedef char RecordSelectionWorkingEntrySize[sizeof(RecordSelectionWorkingEntry) == 88 ? 1 : -1];
-typedef char RecordSelectionWorkingGridSize[sizeof(RecordSelectionWorkingGrid) == 2256 ? 1 : -1];
 extern void func_80035700(u32);
 extern s32 func_8006AED4(s32, void *);
 extern void func_80071E48(void *, void *);
 // func_80071B58 indexes 152-byte rows; func_80071BB8 reads count and Pokemon.
 //@src/72720.c
-typedef struct {
-    u8 bytes[24];
-} RecordPartyPackedPokemon;
-typedef struct {
-    u8 metadata[4];
-    u8 count;
-    u8 unk_05[3];
-    RecordPartyPackedPokemon pokemon[6];
-} RecordPartyPackedRow;
-typedef char RecordPartyPackedRowSize[sizeof(RecordPartyPackedRow) == 152 ? 1 : -1];
 void RecordSelection_PrepareTwoParties(u8 *context, s32 randomize) {
     u8 row_count;
     u8 *direct_first;
@@ -222,14 +182,6 @@ void RecordSelection_LoadLevelMatchedParties(u8 *context) {
 }
 
 // Each side's 1,064-byte descriptor starts with its member count and owner bytes.
-typedef struct {
-    s16 count;
-    s8 owners[2];
-    s8 member_sizes[2];
-    u8 unk_06[2];
-    RecordSelectionWorkingEntry entries[12];
-} RecordSelectionPartyDescriptor;
-typedef char RecordSelectionPartyDescriptorSize[sizeof(RecordSelectionPartyDescriptor) == 1064 ? 1 : -1];
 extern void func_80055F6C(void *, s32);
 extern void func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
@@ -309,17 +261,6 @@ void RecordSelection_InitializePartyRecords(u8 *context, s32 enabled, s32 suppre
 }
 
 // Owners -1/-2 select the indexed row or skip it; mode 0x400 selects paired rows.
-typedef struct {
-    s8 owners[4];
-    u8 unk_04[2];
-    s8 metadata_layout;
-    u8 unk_07;
-    u16 mode_flags;
-    u8 unk_0A[126];
-    s16 selection;
-    u8 unk_8A[6];
-} RecordSelectedPartyHeader;
-typedef char RecordSelectedPartyHeaderSize[sizeof(RecordSelectedPartyHeader) == 144 ? 1 : -1];
 void RecordSelection_LoadSelectedParties(u8 *context, s32 load_records) {
     s32 side;
     s32 index;
@@ -411,27 +352,7 @@ void func_826018BC(void *arg0) {
     } while (i != 2);
 }
 
-typedef struct {
-    s8 *owners;
-    u8 unk_04[8];
-    u8 *table;
-} RecordTextCopyContext;
-typedef struct {
-    u8 unk_00[136];
-    s16 selection;
-} RecordTextSelectionView;
 extern void _bcopy(void *, void *, s32);
-typedef struct {
-    u8 unk_00[52];
-    s8 text[12];
-    u8 unk_40[24];
-} RecordTextEntry88;
-typedef struct {
-    u8 unk_00[144];
-    RecordTextEntry88 groups[4][6];
-} RecordTextGridState;
-typedef char RecordTextEntrySizeCheck[sizeof(RecordTextEntry88) == 88 ? 1 : -1];
-typedef char RecordTextGridSizeCheck[sizeof(RecordTextGridState) == 2256 ? 1 : -1];
 
 void RecordText_CopyUnassignedEntries(void *arg0) {
     RecordTextCopyContext *context = (RecordTextCopyContext *)arg0;
@@ -659,13 +580,11 @@ extern void *func_80041C98(u32);
 extern void func_80041E2C(void);
 
 extern Func82615340StateX *D_82615340;
-typedef struct PokeIconList44300 PokeIconList44300Extern;
 extern PokeIconList44300Extern *func_800437B4(void *, s32, s32, s32);
 extern u8 *func_8004BA70(s32);
 extern s32 func_8004C4B0(s32);
 extern void func_80055EF0(void *, s32);
 extern s32 func_82610C84(s32, s32);
-typedef struct { s16 width; s16 height; } RecordSelectionTextSize;
 
 
 
@@ -973,13 +892,6 @@ void func_82602888(void) {
 }
 
 
-typedef struct {
-    u8 pad_00[8];
-    u16 unk_08;
-    s16 unk_0A;
-    u8 pad_0C[0x7C];
-    s16 unk_88;
-} Func826028E0StateX;
 extern s32 func_8006AD10(u16, s16, s16);
 extern s32 func_80054AA0(s32);
 extern void func_80054AF4(s32);
@@ -1033,9 +945,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_82604170(void);
 extern void func_82613814(void);
-extern void func_82602888(void);
-extern void func_826028E0(Func826028E0StateX *arg0);
-extern s32 func_82602930(s32 arg0);
 void func_82602A0C(void) {
     Func826028E0StateX *sp24;
     u16 sp22;
@@ -1220,17 +1129,7 @@ void func_82602E14(void *arg0) {
     }
 }
 
-typedef struct Mon_82602FE8 {
-    /* 0x00 */ u8 unk_00[0x2E];
-    /* 0x2E */ u16 hp;
-    /* 0x30 */ u8 unk_30[0x28];
-} Mon_82602FE8; // size = 0x58
 
-typedef struct Hdr_82602FE8 {
-    /* 0x00 */ s16 count;
-    /* 0x02 */ u8 unk_02[2];
-    /* 0x04 */ s8 sizes[1];
-} Hdr_82602FE8;
 
 // Returns 1 if none of the team's mons (sum of the header's group sizes) has
 // hp == 0.  The mon records overlay the same buffer as the header.
@@ -1256,25 +1155,13 @@ s32 func_82602FE8(void *arg0) {
 }
 
 #include "229E0.h"
-typedef struct PokeIconList44300 PokeIconList44300;
 extern PokeIconList44300 *func_800437B4(void *, s32, s32, s32);
 extern u8 *func_8004BA70(s32);
 extern s32 func_8004C4B0(s32);
 extern void func_80055EF0(void *, s32);
 extern s32 func_826058CC(s32);
-extern s32 func_82602FE8(void *);
 extern s32 func_82610C84(s32, s32);
 extern Func82615340StateX *D_82615370;
-typedef struct {
-    s16 width;
-    s16 height;
-} RecordSelectionTextDimensions;
-typedef char RecordSelectionTextDimensionsSize[sizeof(RecordSelectionTextDimensions) == 4 ? 1 : -1];
-extern void RecordNames_FormatTwoSlots(u8 *context);
-extern void RecordNames_LoadSelectedOrDefaultPair(u8 *context);
-extern void RecordNames_LoadTwoSlotsOptionalDefaults(u8 *context, s32 use_defaults);
-extern void RecordNames_LoadUnassignedFourSlots(u8 *context);
-extern void func_82602E14(void *arg0);
 // Initialize row selection, names, compact party descriptors, and icon resources.
 void RecordSelection_InitializeDisplayContext(u8 *context) {
     SceneLoadContext *load_context;

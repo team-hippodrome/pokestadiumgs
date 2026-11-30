@@ -1,38 +1,13 @@
 #include "global.h"
+#include "fragment17.h"
 
 #ifdef VERSION_US
 
-typedef struct F17FadeClipRectangle {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-} F17FadeClipRectangle;
-typedef struct F17FadeClipBuffer {
-    s16 count;
-    F17FadeClipRectangle rectangles[100];
-} F17FadeClipBuffer;
-typedef struct F17FadeRenderState {
-    s32 resource;
-    s16 alpha;
-    s16 timer;
-    s16 countdown;
-    s16 active_buffer;
-    F17FadeClipBuffer buffers[2];
-} F17FadeRenderState;
 // Legacy D_8220EC40..D_8220EC4A views address this same loader-cleared state.
 static F17FadeRenderState sFadeState;
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
-typedef struct F17TransitionState {
-    s16 state;
-    s16 unk_02;
-} F17TransitionState;
 // func_8220AA54 initializes enabled in six consecutive 28-byte records.
-typedef struct Fragment17ChoiceEntry {
-    s32 enabled;
-    u8 unk_04[24];
-} Fragment17ChoiceEntry;
 extern Fragment17ChoiceEntry D_8220DEF4[];
 // Loader-cleared transition record at 0x822106B0. The scene's state machine
 // value is at +2 (also read as D_822106B2); func_82209360 sets the 0x14/0x18
@@ -49,12 +24,7 @@ typedef struct F17TransitionRecord {
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern s32 func_8220D67C(void);
 extern void func_800503A4(s32);
-extern s32 func_8220AD10(void);
-extern void func_82204444(void);
-extern void func_82204744(void);
-extern s32 func_822047BC(s32 arg0, s32 arg1);
 /* mkdraft:Fragment17_InitFadeState begin */
 extern void _bzero(u8 *, size_t);
 extern s32 func_8004D690(s32);
@@ -221,20 +191,6 @@ s32 func_82206EB8(s32 mode, void *node) {
     return 0;
 }
 
-typedef struct Fragment17TextureHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u8 unk_06[2];
-} Fragment17TextureHeader;
-typedef struct Fragment17TextureRecord {
-    u8 model[360];
-    void *layout;
-    Fragment17TextureHeader *texture;
-    s16 tile_count;
-    s16 tile_height;
-} Fragment17TextureRecord;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
@@ -433,7 +389,6 @@ s32 func_822075D0(s32 mode, void *node) {
 }
 
 struct S1_MemoryBlock;
-typedef s32 (*Fragment17NodeCallback)(s32, void *);
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(struct S1_MemoryBlock *);
@@ -498,12 +453,9 @@ extern void func_8004C8C0(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_82207714(s32);
 extern void func_8220AA54(s32, s32);
-extern void func_822040A0(s16 *);
 extern void func_8220AD38(s32, void *);
 extern void func_8220AD70(s32, void *);
 extern void func_8220ADA8(s32, void *);
-extern void func_8220B770(void);
-extern void func_8220B900(void);
 extern void func_8220BF68(s32);
 extern s32 func_82205A14(s32, void *);
 extern s32 func_82205A48(s32, void *);
@@ -521,11 +473,6 @@ extern u8 D_8220EC28[];
 
 
 // Defined in src/fragments/17/fragment17_113A60.c.
-extern s32 func_82205F2C(s32 arg0, u8 *arg1);
-extern s32 func_82206124(s32 arg0, void *arg1);
-extern s32 func_82206400(s32 arg0, void *arg1);
-extern void func_822067C4(s32 arg0, void *arg1);
-extern void func_82206804(s32 arg0);
 
 void func_8220792C(void *arg0, s32 arg1) {
     s32 pad0;
@@ -822,8 +769,6 @@ void func_82208518(void) {
     func_80008648();
 }
 
-extern s32 func_82206950(void);
-extern s32 func_8220AC38(void);
 extern s32 func_8220ADE0(s32);
 
 s32 func_822085EC(void) {
@@ -846,7 +791,6 @@ s32 func_822085EC(void) {
 
 /* mkdraft:func_82208678 begin */
 extern u32 func_800060E8(void);
-extern s32 func_8220AC64(void);
 extern void *D_80087200;
 
 // Selection update for the two modes of this fragment's menu, dispatched on D_8220EC38.
@@ -943,10 +887,8 @@ s32 func_82208678(void) {
 }
 /* mkdraft:func_82208678 end */
 
-extern s32 func_8220D670(void);
 s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 0; } else { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 1; } } return result; }
 
-extern void func_8220AD1C(s16 *);
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
 void func_82208954(s32 arg0) {
     s16 coords[2];
@@ -963,21 +905,13 @@ void func_82208954(s32 arg0) {
 
 s32 func_822089C0(void) { s32 result = 0; s32 limit; if (func_8220D67C()) limit = 15; else limit = 30; D_8220EB80[2] = D_8220EB80[2] + 1; if (D_8220EB80[2] >= limit) result = 1; return result; }
 
-extern s32 func_8220AE10(void);
-extern s32 func_8220AD04(void);
 extern void func_800226C0(s32);
 extern void func_82204430(s32);
-extern void func_8220ACF4(void);
 extern s32 func_80054E10(s32);
-extern s32 func_8220D630(void);
 extern void func_80035424(s32);
 extern void func_800225C4(s32);
 extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
-extern s32 func_822085EC(void);
-extern s32 func_82208678(void);
-extern s32 func_822088FC(void);
-extern s32 func_822089C0(void);
 extern void func_82208954(s32);
 s32 func_82208A1C(s32 arg0) {
     s32 state = arg0;
@@ -1114,7 +1048,6 @@ s32 func_82208A1C(s32 arg0) {
 
 
 extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
-extern void func_82208518(void);
 void func_82208DCC(void) {
     s32 temp_v0;
     s16 temp_v0_2;

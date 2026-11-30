@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment80.h"
 
 
 #ifdef VERSION_US
@@ -9,7 +10,6 @@ s32 fragment80_main(const u8 *arg0) {
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern u8 func_84200094(u8 *, u8);
-extern u8 func_84203464(void);
 s32 Species_HasType_fragment80(u8 *arg0, s32 arg1) {
     s32 result;
     result = func_8006397C(arg0[0]) == (u8)arg1;
@@ -87,7 +87,6 @@ void func_84200390(u8 *arg0, u8 arg1) {
     }
 }
 
-extern u8 func_84203470(void);
 void func_84200418(u8 *arg0, u8 arg1, u8 arg2, u8 arg3) {
     u32 value = func_84203470();
     *(u8 **)(arg0 + 0x10) += (s32)((*(u8 **)(arg0 + 0x14))[arg2 + 0x17] * arg1 * arg3 * value) / 0xFF;
@@ -106,7 +105,6 @@ void func_84200548(u8 *arg0) {}
 
 void func_84200550(u8 *arg0) {}
 
-extern u8 func_84203494(void);
 void func_84200558(u8 *arg0, u8 arg1) {
     if (fragment80_main(arg0)) {
         u32 value = func_84203494();

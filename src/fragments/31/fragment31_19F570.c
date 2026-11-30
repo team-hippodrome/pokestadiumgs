@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -37,9 +38,6 @@ extern s8 D_88006868;
 extern s32 func_80001FF0(void);
 extern void LabPC_InitEvolutionView(void);
 extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s32);
-extern void func_8822C2F0(void);
-extern void func_8822C2FC(void);
-extern void func_8822C30C(void);
 extern s32 D_880068B4;
 void func_8822C374(s32 arg0) {
     LabPC_InitEvolutionView();
@@ -104,16 +102,6 @@ void func_8822C5AC(void) {
     D_88234714 = 0;
 }
 
-typedef struct {
-    u8 unk_00[4];
-    u8 unk_04;
-    u8 unk_05[0x1F];
-    u16 unk_24;
-    u8 unk_26[0x1A];
-    s16 cursor;    // func_88002720 moves it; func_8822C4A0 switches on it
-    u8 unk_42[0xA];
-    u8 unk_4C[1];  // per-cursor byte; nonzero rejects A with sound 73
-} unk_D_88234920;
 extern u8 D_88006020[];
 // A plays sound 73 if unk_4C[cursor] is set, otherwise passes cursor to func_8820C114 and
 // closes; B closes; any other input goes to func_88002720 to move the cursor.
@@ -395,7 +383,6 @@ void func_8822CC50(void) {
 
 extern s32 func_80049290(s32, s32, const char *);
 extern void func_88003480(s32, u16, u16, s16 *, s16 *);
-extern void func_8822CC50(void);
 
 u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     s32 i;

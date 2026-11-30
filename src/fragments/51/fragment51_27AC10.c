@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment51.h"
 
 
 #ifdef VERSION_US
@@ -88,7 +89,6 @@ void func_86305038(u8 *arg0, u8 *arg1) {
 }
 
 extern f32 func_87D0059C(f32 *, f32 *);
-extern void func_863007B8(void *);
 void func_86305144(u8 *arg0, s32 arg1) {
     f32 y;
     f32 x;
@@ -149,10 +149,6 @@ void func_86305144(u8 *arg0, s32 arg1) {
 extern s32 func_86304CA8(u8 *, f32 *, u8 *, u8 *, f32 *, u8 *, u8 *);
 extern void func_86305144(u8 *, s32);
 
-typedef struct {
-    f32 x;
-    f32 y;
-} Vec2_5448;
 
 
 
@@ -297,10 +293,6 @@ void func_863057A0(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 arg4, f32 arg5) {
 extern f32 func_87D0059C(f32 *, f32 *);
 extern s32 func_87D00670(f32 *, f32 *, f32 *, f32 *, void *, f32 *);
 
-typedef struct {
-    f32 x;
-    f32 y;
-} Vec2;
 
 
 
@@ -348,9 +340,7 @@ void func_86305840(u8 *arg0) {
 /* mkdraft:func_86305A04 begin */
 struct unk_func_86305B44;
 extern u8 *D_863075D8;
-extern void func_86304DF0(f32 *arg0, f32 *arg1, f32 *arg2, u8 *arg3, u8 *arg4);
 extern s32 func_86305448();
-extern s32 func_86305694(u8 *arg0);
 extern void func_86305840();
 
 // unk_func_86305B44 is defined further down this file; the forward declaration
@@ -385,12 +375,6 @@ void func_86305A04(struct unk_func_86305B44 *arg0) {
 }
 /* mkdraft:func_86305A04 end */
 
-typedef struct unk_func_86305B44 {
-    s32 index;
-    u8 *entry;
-    u8 *node;
-    u8 unk_0C[128];
-} unk_func_86305B44;
 
 extern u8 *D_863075D8;
 extern void func_86305A04(unk_func_86305B44 *);

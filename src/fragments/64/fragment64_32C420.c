@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
-typedef struct { u8 bytes[0x6C0]; } Fragment64ModelSpan;
-typedef struct { u16 enabled:1; u16 other:15; } Fragment64CounterState;
-typedef struct { u8 counts[18]; Fragment64CounterState state; u8 rest[4]; } Fragment64CounterRow;
 extern u8 D_87F113D0[18];
 void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot) {
     s32 row;
@@ -45,34 +43,8 @@ void func_87F0989C(void *arg0) {
     Audio_PlayDefaultSound(0xCF11);
 }
 
-typedef struct {
-    u8 r, g, b, a;
-} Fragment64PanelColor;
-typedef struct {
-    s32 mode;
-    f32 x, y, width, velocity;
-    Fragment64PanelColor color;
-    s32 frame;
-} Fragment64MotionState;
 
-typedef struct {
-    u8 unk_00[10];
-    s16 unk_0A;
-} Fragment64ModelPosition;
 
-typedef struct {
-    s32 resource_ids[4];
-    Fragment64ModelPosition * model_one;
-    Fragment64ModelPosition * model_two;
-    Fragment64ModelPosition * model_three;
-    Fragment64ModelPosition * default_model;
-    s32 unk_20;
-    Fragment64ModelPosition * model;
-    f32 y, velocity;
-    s32 wait_frames, elapsed_frames, flags;
-    Fragment64MotionState panel;
-    u8 input[12];
-} Fragment64PanelState;
 extern f32 D_80088E50[0x1000];
 void Fragment64_AdvancePanelAnimation(Fragment64MotionState *state) {
     s32 mode;
@@ -123,9 +95,6 @@ void Fragment64_AdvancePanelAnimation(Fragment64MotionState *state) {
     }
 }
 
-typedef struct {
-    u16 width, height;
-} Fragment64TextureSize;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[], D_80094F50[];
 extern s32 func_8004C990(s32, s32);
@@ -217,7 +186,6 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x28) = -240.0f;
     *(f32 *)(arg0 + 0x2C) = 0.0f;
 }
-typedef struct TreeNode_80050428 TreeNode_80050428;
 extern void func_87F0A688(TreeNode_80050428 *, s32, s32);
 extern void func_80027774(u16, u8);
 extern void func_80021ED8(s32);
@@ -298,7 +266,6 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
 }
 
 extern s32 func_80001FF0(void);
-extern s32 func_87F0E610(u8 *, u8 *);
 s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     Fragment64MotionState *panel;
     s32 done;

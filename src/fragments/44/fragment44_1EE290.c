@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -15,15 +16,6 @@ s32 func_8AF00020(void) {
     return 0;
 }
 
-typedef struct unk_func_8AF0007C {
-    u32 unk_00;
-    s16 unk_04;
-    u16 held;
-    u16 pressed;
-    u16 unk_0A;
-    u16 repeat;
-    u8 unk_0E[26];
-} unk_func_8AF0007C;
 
 extern void func_80064D28(void);
 extern unk_func_8AF0007C *D_80087200;
@@ -137,12 +129,6 @@ s32 func_8AF00360(s32 arg0)
   return packed | 0x234C0000;
 }
 
-typedef struct Lookup_8AF003A8 {
-    s16 unused;
-    s16 id;
-    s32 state;
-    s32 value;
-} Lookup_8AF003A8;
 s32 func_8AF003A8(s16 arg0) {
     struct { Lookup_8AF003A8 *entry; s32 unused; } local;
     s32 index;
@@ -215,26 +201,8 @@ extern u8 *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_8AC00DF4();
-typedef struct F44LoadInputs {
-    u8 tag_key;
-    s16 asset;
-    s16 state;
-} F44LoadInputs;
 
-typedef struct F44LoadWork {
-    u8 *found;
-    s32 tag;
-    u8 *entry;
-    u8 *record;
-    s32 stream;
-    u8 *pool;
-    F44LoadInputs inputs;
-} F44LoadWork;
 
-typedef struct F44LoadState {
-    s32 tag;
-    u8 flag;
-} F44LoadState;
 
 u8 *func_8AF00504(s16 arg0) {
     static F44LoadState sLoadState;
@@ -805,7 +773,6 @@ s16 *func_8AF01718(s16 *arg0, s32 arg1) {
 }
 
 extern void func_8AC00824(void);
-extern void func_8AF00D90(void);
 void func_8AF01750(void) {
     func_8AC00824();
     func_8AF00D90();
@@ -876,20 +843,13 @@ void func_8AF017A4(void) {
         func_8AF0282C(&D_8AF2BE10, 2);
     }
 }
-extern void func_8AF10540(void);
-extern void func_8AF0BB04(void);
 extern void func_800088DC(void);
 extern s32 func_8AC00840(void);
-extern void Font_EndTexturedTextRendering_fragment44(void);
 extern void func_80046634(s32);
 extern void func_8AC00F04(s32);
 extern void func_8AC005D8(void);
 extern void func_80008648(void);
 extern s32 D_8AF2BDC4;
-extern void func_8AF00620(void);
-extern void func_8AF00770(s16 arg0);
-extern void func_8AF00E24(void);
-extern void func_8AF017A4(void);
 void func_8AF01910(void) {
     func_8AF10540();
     func_8AF0BB04();
@@ -1029,7 +989,6 @@ M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
 s32 func_80043678(s32);                             /* extern */
 M2C_UNK func_8AC0080C(M2C_UNK);                     /* extern */
 void func_8AF0007C(s32);                         /* extern */
-void func_8AF01910(void);
 s32 func_8AF01D7C(s32);                             /* extern */
 M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_8AF2BA84;
@@ -1075,10 +1034,7 @@ extern s32 D_8AF2BDD8;
 extern void Fragment43_CopyMenuColors(void);
 extern void func_80041E2C(void);
 extern void func_8AC0011C(u8 *bias);
-extern void func_8AF07960(s16 arg0, s16 arg1);
-extern void func_8AF25870(s16 arg0);
 extern void func_8AF258B4(s16 arg0, s16 arg1);
-extern void func_8AF25908(void);
 
 // Fragment 44's menu setup. Resets the menu state words (D_8AF2BA68/
 // D_8AF2BA74/D_8AF2BAC8/D_8AF2BDC4/D_8AF2BACC), rebuilds the lists through
@@ -1185,7 +1141,6 @@ extern u8 *func_80047588(s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_8AF01FFC(void);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern s32 func_80051D64(s32, s32);

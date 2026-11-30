@@ -1,49 +1,11 @@
 #include "global.h"
+#include "fragment48.h"
 
 
 #ifdef VERSION_US
 void func_87C037B0(void) {}
 void func_87C037B0_padding(void) {}
 
-typedef struct F48Vec3f { f32 x, y, z; } F48Vec3f;
-typedef union F48MtxF {
-    f32 mf[4][4];
-    struct {
-        f32 xx, yx, zx, wx,
-            xy, yy, zy, wy,
-            xz, yz, zz, wz,
-            xw, yw, zw, ww;
-    };
-} F48MtxF;
-typedef struct F48Projection {
-    Mtx *projection;
-    u16 perspective_norm;
-    f32 fovy;
-    f32 aspect;
-    f32 near_plane;
-    f32 far_plane;
-    f32 perspective_scale;
-} F48Projection;
-typedef struct F48Viewport {
-    Vp *viewport;
-    s16 x, y, width, height;
-} F48Viewport;
-typedef struct F48CameraView {
-    f32 (*view_matrix)[4];
-    f32 view[4][4];
-    LookAt *look_at;
-    F48Vec3f eye;
-    F48Vec3f at;
-    F48Vec3f up;
-} F48CameraView;
-typedef struct F48Camera {
-    u8 pad[0x18];
-    F48Viewport viewport;
-    F48Projection projection;
-    Mtx *ortho;
-    f32 left, right, bottom, top, ortho_near, ortho_far, ortho_scale;
-    F48CameraView camera;
-} F48Camera;
 
 extern void guOrthoF(f32 mf[4][4], f32 l, f32 r, f32 b, f32 t, f32 n, f32 f, f32 scale);
 extern void guPerspectiveF(f32 mf[4][4], u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far, f32 scale);
@@ -96,11 +58,6 @@ void func_87C037C0(u8 *arg0, F48Camera *camera) {
     guMtxCatF((f32 (*)[4])arg0, scale.mf, (f32 (*)[4])arg0);
 }
 
-typedef struct unk_func_87C039D4 {
-    f32 x;
-    f32 y;
-    f32 z;
-} unk_func_87C039D4;
 
 // Multiplies the point arg1 (as a row vector with w = 1) by the 4x4 float
 // matrix at arg0 + 0x40, writes x, y and z divided by the resulting w to arg2,

@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u32 words[0x52C / 4];
-} Snapshot_8AF09B60;
 
 extern Snapshot_8AF09B60 D_8AF2CC38;
 extern Snapshot_8AF09B60 *D_8AF26930;
@@ -23,9 +21,6 @@ void func_8AF09BC4(void) {
     D_8AF26934 = 1;
 }
 
-typedef struct Payload_8AF09C34 {
-    u32 words[0x504 / 4];
-} Payload_8AF09C34;
 void func_8AF09C34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
                     s32 arg11, s32 arg12, const Payload_8AF09C34 *arg13) {
@@ -68,29 +63,6 @@ extern s32 *D_8AF2BA90;
 extern s32 D_8AF2BAD0;
 extern Hdr14_8AF09CF4 D_8AF2D2E8;
 
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s32 unk_04;
-    s32 unk_08;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-    s16 unk_14;
-    u8 unk_16[0xE];
-    s32 unk_24;
-    s32 unk_28;
-    s32 unk_2C;
-    u8 unk_30[4];
-    s32 unk_34;
-    s32 unk_38;
-    s16 unk_3C;
-    s16 unk_3E;
-    u8 unk_40[0xA];
-    s16 unk_4A;
-    u8 unk_4C[0x504 - 0x4C];
-} ListConfig_8AF09CF4;
 
 
 
@@ -182,7 +154,6 @@ extern void func_8AC063AC(void *, u16);
 extern void func_8AC0686C(void *, s16);
 extern void func_8AF00130(s32 code);
 extern s32 func_8AF0326C(void *);
-extern void func_8AF09BC4(void);
 
 
 
@@ -230,7 +201,6 @@ s16 func_8AF0A0B4(void) {
 }
 
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AF02F18(void *);
 extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC05F00(void *);

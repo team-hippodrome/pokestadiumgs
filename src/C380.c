@@ -1,9 +1,9 @@
 #include "global.h"
+#include "C380.h"
 
 
 #ifdef VERSION_US
 /* mkdraft:func_8000B780 begin */
-typedef struct { u16 table[8 * 8]; } JpegQuantizationTable;
 
 void func_8000B780(u8* dqt, JpegQuantizationTable* qt, u8 num_tables) {
     u8 i;
@@ -70,7 +70,6 @@ s16 func_8000B86C(u8* codesLengths, u16* codes) {
 /* mkdraft:func_8000B86C end */
 
 /* mkdraft:func_8000B8D8 begin */
-typedef struct { u8 codeOffs[16]; u16 codesA[16]; u16 codesB[16]; u8* symbols; } JpegHuffmanTable;
 
 u16 func_8000B8D8(u8* data, JpegHuffmanTable* ht, u16* codes) {
     u8 idx;
@@ -93,9 +92,6 @@ u16 func_8000B8D8(u8* data, JpegHuffmanTable* ht, u16* codes) {
 /* mkdraft:func_8000B8D8 end */
 
 /* mkdraft:func_8000B980 begin */
-extern s32 func_8000B7E8(u8* ptr, u8* codesLengths);
-extern s16 func_8000B86C(u8* codesLengths, u16* codes);
-extern u16 func_8000B8D8(u8* data, JpegHuffmanTable* ht, u16* codes);
 
 u32 func_8000B980(u8* data, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 isAc) {
     s16 ret;
@@ -118,7 +114,6 @@ u32 func_8000B980(u8* data, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, 
 /* mkdraft:func_8000B980 end */
 
 /* mkdraft:func_8000BA3C begin */
-extern u32 func_8000B980(u8* data, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 isAc);
 
 s32 func_8000BA3C(u8* dht, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 count) {
     u8 idx;
@@ -141,7 +136,6 @@ s32 func_8000BA3C(u8* dht, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u
 /* mkdraft:func_8000BA3C end */
 
 /* mkdraft:func_8000BB14 begin */
-typedef struct JpegHuffmanTableOld { u8 codeOffs[16]; u16 dcCodes[120]; u16 acCodes[256]; } JpegHuffmanTableOld;
 
 void func_8000BB14(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes, s16 count, u8 isAc) {
     s16 idx;
@@ -161,9 +155,6 @@ void func_8000BB14(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* cod
 /* mkdraft:func_8000BB14 end */
 
 /* mkdraft:func_8000BBBC begin */
-extern s32 func_8000B7E8(u8* ptr, u8* codesLengths);
-extern s16 func_8000B86C(u8* codesLengths, u16* codes);
-extern void func_8000BB14(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes, s16 count, u8 isAc);
 
 u32 func_8000BBBC(u8* dht, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes) {
     u8 isAc = *dht++ >> 4;

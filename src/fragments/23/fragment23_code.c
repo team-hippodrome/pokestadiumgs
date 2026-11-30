@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment23.h"
 
 
 #ifdef VERSION_US
@@ -136,15 +137,6 @@ void func_82A001DC(x0, y0, x1, y1)
 
 
 // One 0x10-byte record per D_82A01990 slot in D_82A019C8.
-typedef struct {
-    /* 0x00 */ s16 angle;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ s16 dx;
-    /* 0x0A */ s16 dy;
-    /* 0x0C */ u8 unk_0C[4];
-} Node_82A005D8; // size = 0x10
 
 // Widget callback for slot arg1+0x20. Mode 0 saves the widget position into the slot's
 // D_82A019C8 record (angle = slot << 14). Mode 1 moves the widget to the record position plus
@@ -232,10 +224,6 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
  * assembler gives the two stores one lui only for a symbol defined in the file.
  * FAKE: the one-element array, indexed by a variable, keeps IDO from loading the
  * address into a base register. */
-typedef struct F23TextOrigin {
-    /* 0x00 */ s16 x;
-    /* 0x02 */ s16 y;
-} F23TextOrigin; // size = 0x4
 
 static F23TextOrigin sTextOrigin[1] = { 0 };
 
@@ -359,7 +347,6 @@ s32 func_82A00A90(void *arg0) {
 
 /* mkdraft:func_82A00ABC begin */
 extern s32 func_82A00A04(s32, s32);
-extern s32 func_82A00A90(void *);
 
 
 
@@ -442,19 +429,6 @@ extern void MainPool_FinalizeAllocation(void *);
 extern void *func_8005049C(void *, s32);
 extern void func_8004E308(void *, void *, s32);
 extern void func_8005053C(void *, u8 *);
-typedef struct Unk82A01990 {
-    /* 0x00 */ s32 sel;
-    /* 0x04 */ s32 count;
-    /* 0x08 */ s16 cursorX;
-    /* 0x0A */ s16 cursorY;
-    /* 0x0C */ s16 points[4][2];
-    /* 0x1C */ s32 modelA;
-    /* 0x20 */ s32 modelB;
-    /* 0x24 */ s32 modelC;
-    /* 0x28 */ u8 *sceneA;
-    /* 0x2C */ u8 *sceneB;
-    /* 0x30 */ u8 *sceneC;
-} Unk82A01990; // size = 0x34
 
 // Loads the three scene models and binds their node callbacks. The setup state is a
 // static of this function at 0x82A01990 (pinned in datamig_bss.ld); the other
@@ -607,7 +581,6 @@ void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
 }
 
 extern void BgStage_DrawFrame(void);
-extern void func_82A01098(void);
 extern void func_800503A4(u8 *);
 extern s32 func_80008648(void);
 extern void func_82A011E4(s16, s16, s32, Gfx **);

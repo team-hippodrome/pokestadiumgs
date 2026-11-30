@@ -1,14 +1,9 @@
 #include "global.h"
+#include "fragment50.h"
 
 
 #ifdef VERSION_US
 /* The first 24 bytes of the per-player model metadata. */
-typedef struct ScenePlayerSelectionPrefix {
-    s32 player_index;
-    s32 choice;
-    s32 pending_choice;
-    f32 position[3];
-} ScenePlayerSelectionPrefix;
 
 extern s32 D_8620E198;
 extern void func_8003F210(u8 *, s16);
@@ -21,7 +16,6 @@ extern s32 func_8003EC54(u8 *);
 extern void func_87F02684(s32);
 extern s32 func_8620581C(s32, u8 *, u8 *);
 extern void func_87C03B60(u8 *, f32 *, f32 *);
-extern void SceneModel_UpdateAlternateAnimation(u8 *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
@@ -59,11 +53,6 @@ void func_862055E8(void) {
 }
 
 #ifdef VERSION_US
-typedef struct SceneDirectionChoice {
-    f32 origin[3];
-    f32 directions[4][3];
-    s16 buttons;
-} SceneDirectionChoice;
 
 extern SceneDirectionChoice D_86208F28[5];
 

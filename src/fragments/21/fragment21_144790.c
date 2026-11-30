@@ -1,22 +1,12 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment21.h"
 
 
 #ifdef VERSION_US
 // State halfwords and flags, with the separate saved argument pair.
 // The fragment loader clears both runtime records.
 //@src/2CA0.c
-typedef struct F21State8FF0 {
-    s16 state;
-    s16 unk_02;
-    s16 unk_04;
-    u16 flags;
-    s16 unk_08;
-} F21State8FF0;
-typedef struct F21Pair9004 {
-    s16 unk_00;
-    s16 unk_02;
-} F21Pair9004;
 static F21State8FF0 sState8FF0;
 static F21Pair9004 sPair9004 = { 0 };
 static s32 sWord9008 = 0; // D_82509008, the saved default word (Fragment21_SetRecordDefaults arg0)
@@ -70,13 +60,6 @@ void func_8250498C(void) {
     func_80008648();
 }
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    s32 unk_08;
-    s16 cursor_index;
-    s16 result_index;
-} Fragment21SelectionState;
 s32 Fragment21_UpdateSelectionInput(void) {
     Fragment21SelectionState *context;
     s32 column;
@@ -130,7 +113,6 @@ s32 Fragment21_UpdateSelectionInput(void) {
 }
 
 extern void StageFade_StartFromTransparent(s32);
-s32 Fragment21_UpdateSelectionInput(void);
 s32 func_82504B04(s32 arg0) {
     s32 var_s0;
 
@@ -183,9 +165,6 @@ s32 func_82504BA0(s32 *arg0, s32 arg1) {
     return 5;
 }
 
-#pragma pack(1)
-struct Fragment21PackedWord { s32 value; };
-#pragma pack(0)
 void func_82504C50(void *arg0, s32 arg1) {
     if ((arg0 != NULL) && (*(s16 *)((u8 *)arg0 + 8) == 0)) {
         *(s16 *)((u8 *)arg0 + 8) = 1;
@@ -320,10 +299,6 @@ void func_82504FB4(void *arg0, void *arg1) {
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
-typedef struct {
-    s16 x;
-    s16 y;
-} Func825050ECPair;
 
 
 
@@ -352,9 +327,6 @@ void func_825050EC(void *arg0, void *arg1) {
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
-typedef struct {
-    u8 bytes[4];
-} Fragment21UnalignedWord;
 
 
 
@@ -386,7 +358,6 @@ void func_825052A0(void *arg0, void *arg1) {
 /* mkdraft:func_82505420 begin */
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-typedef struct { u32 rgba; } Fragment21Rgba;
 
 
 void func_82505420(void *arg0)
@@ -446,10 +417,6 @@ void func_82505420(void *arg0)
 
 // Texture-header prefix; func_8004D1FC consumes the following format metadata.
 //@src/4CC20.c
-typedef struct {
-    u16 width;
-    u16 height;
-} Fragment21TextureHeader;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -534,56 +501,10 @@ void func_82505A64(void *arg0, s32 arg1, s32 arg2)
 }
 /* mkdraft:func_82505A64 end */
 
-typedef struct {
-    s16 state;
-    s16 unk_02;
-    s16 unk_04;
-    u16 flags;
-    s16 unk_08;
-    s16 primary_record_count;
-    s16 secondary_record_count;
-    s16 unk_0E;
-    s16 unk_10;
-    s16 unk_12;
-} Fragment21Header;
-typedef struct {
-    s16 kind;
-    s16 id;
-    s16 variant;
-    s16 unk_06;
-    s16 phase;
-    s16 unk_0A;
-    s16 timer;
-    s16 frame;
-    s16 offset_x, offset_y;
-    s16 transition_offset_x, transition_offset_y;
-    s16 x, y;
-    s16 start_x, start_y, target_x, target_y;
-    s16 width, height;
-    s16 opacity;
-    s16 unk_2A, unk_2C, unk_2E, unk_30, unk_32;
-    s32 image;
-    s32 images[4];
-    u8 color[4];
-    s16 start_width, target_width;
-    u8 start_color[4];
-    u8 target_color[4];
-    s16 unk_58, unk_5A, unk_5C, unk_5E;
-    s32 next_image;
-} Fragment21PoolNode;
-typedef struct {
-    Fragment21Header header;
-    u8 unk_14[40];
-    s16 image_positions[4][2];
-    Fragment21PoolNode nodes[16];
-} Fragment21Context;
 extern Fragment21Context D_82508FF0;
 
 // The two text offsets (x, y) that Fragment21_SetRecordDefaults stores at
 // D_8250900C/D_82509010; D_82509014's x/y pair follows.
-typedef struct F21TextOffsets {
-    s16 x0, y0, x1, y1;
-} F21TextOffsets;
 extern F21TextOffsets D_8250900C;
 
 extern Gfx *D_800D0510;
@@ -812,12 +733,8 @@ void func_82506AA4(s16 *arg0, s32 arg1, s32 arg2) {
     *(u16 *)((u8 *)&D_82508FF0 + 6) |= 4;
 }
 
-extern void *Fragment21_FindFreeRecord(void);
 // func_82505A64 packs these bytes into the RDP environment color.
 // func_82505420 interpolates the current color from a saved start and target.
-typedef struct {
-    u32 rgba;
-} Fragment21Color;
 void Fragment21_CreateType1Record(s32 arg0, Fragment21Color *arg1, s16 arg2, s16 arg3, s32 arg4) {
     Fragment21Color *value;
     u8 *node;
@@ -1006,7 +923,6 @@ void func_82507000(s16 *arg0) {
     }
 }
 
-extern void Fragment21_RequestClose(void);
 extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
 void Fragment21_UpdateLayoutTransition(void *context) {
     s16 target_value;
@@ -1069,12 +985,10 @@ void Fragment21_UpdateLayoutTransition(void *context) {
 }
 
 extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-extern void func_82504D40(void *, void *);
 extern void func_82504CC8(void *, s32);
 extern void func_800226C0(s32);
 extern void * Fragment21_FindRecord(s32, s32);
 extern void func_82506FB8(s32 arg0);
-extern void func_82507B18(void);
 void func_82507250(void *arg0) {
     s16 temp_a2;
     s32 temp_a1;
@@ -1187,13 +1101,7 @@ void Fragment21_UpdateCloseTransition(void *context) {
     }
 }
 
-extern void func_82504E38(void *, void *);
-extern void func_82504FB4(void *, void *);
-extern void func_825050EC(void *, void *);
-extern void func_825052A0(void *, void *);
 extern void func_82505420(void *);
-extern void func_82507000(s16 *arg0);
-extern void func_82507250(void *arg0);
 void Fragment21_UpdateContextAndRecords(void) {
     s16 *state;
     Fragment21Context *context;
@@ -1235,8 +1143,6 @@ void Fragment21_UpdateContextAndRecords(void) {
 
 extern Gfx *D_800D0510;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_8250610C(Fragment21PoolNode *);
-extern void func_825064A4(Fragment21PoolNode *);
 
 
 

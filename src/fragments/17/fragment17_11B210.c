@@ -1,40 +1,15 @@
 #include "global.h"
+#include "fragment17.h"
 
 
 #ifdef VERSION_US
 // Three adjacent halfwords used by the panel-state helpers.
 // The fragment loader clears their runtime storage.
 //@src/2CA0.c
-typedef struct F17State10C32 {
-    s16 state;
-    s16 unk_02;
-    s16 unk_04;
-} F17State10C32;
 static F17State10C32 sState10C32;
 
-typedef struct Fragment17Slot {
-    s16 state;
-    s16 counter;
-    s16 unk_04;
-    s16 unk_06;
-    s32 resource;
-    s16 unk_0C;
-    s16 unk_0E;
-    f32 unk_10;
-    f32 unk_14;
-} Fragment17Slot;
 
-typedef struct Fragment17SlotPool {
-    u32 unk_00;
-    Fragment17Slot slots[8];
-} Fragment17SlotPool;
 
-typedef struct Fragment17SlotFrame {
-    s16 resource_id;
-    s16 unk_02;
-    f32 unk_04;
-    f32 unk_08;
-} Fragment17SlotFrame;
 
 extern Fragment17SlotFrame D_8220E1D0[];
 extern s32 func_8004C990(s32, s32);
@@ -155,20 +130,7 @@ s32 func_8220BC7C(s32 arg0, s32 arg1) {
     return result;
 }
 
-typedef struct Fragment17HalfPair {
-    s16 x;
-    s16 y;
-} Fragment17HalfPair;
 
-typedef struct Fragment17Panel {
-    s16 mode;
-    s16 state;
-    s16 counter;
-    Fragment17HalfPair pair_06;
-    Fragment17HalfPair pair_0A;
-    Fragment17HalfPair pair_0E;
-    Fragment17HalfPair pair_12;
-} Fragment17Panel;
 
 void func_8220BD00(void *arg0, s32 mode) {
     Fragment17Panel *panel = (Fragment17Panel *)arg0;
@@ -281,7 +243,6 @@ void func_8220BF68(s32 arg0) {
 }
 /* mkdraft:func_8220BF68 end */
 
-extern void func_8220BD90(s16 *);
 extern void func_800226C0(s32);
 void func_8220C030(void *arg0) {
     s16 temp_v0;
@@ -298,15 +259,6 @@ void func_8220C030(void *arg0) {
     }
 }
 
-typedef struct Fragment17MenuPrefix {
-    s16 enabled;
-    s16 state;
-    s16 counter;
-    s16 selected_panel;
-    s16 result;
-    s16 selection;
-    s16 secondary_selection;
-} Fragment17MenuPrefix;
 
 extern void *D_80087200;
 

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment52.h"
 
 
 #ifdef VERSION_US
@@ -78,7 +79,6 @@ void func_86407E58(u8 *arg0) {
 /* mkdraft:func_86407E58 end */
 
 extern u8 *D_86416C00;
-extern void func_86407E58(u8 *);
 void func_86408048(void) {
     u8 *temp = D_86416C00 + 0xCE00;
     func_86407E58(temp + 0x0C);

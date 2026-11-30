@@ -1,23 +1,9 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct S1_arg1_func_80019420 {
-    /* 0x00 */ s8 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ void* unk_04;
-} S1_arg1_func_80019420;
 extern u8* D_8418CA20[256];
-typedef float S1_MtxF_t[4][4];
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
 extern Gfx* D_800D0510;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
@@ -26,11 +12,6 @@ typedef struct S1_Vec3f {
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
 } S1_Vec3f;
-typedef struct S1_Vec3s {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-} S1_Vec3s;
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0) {
     if (arg0 != NULL) {
         do {
@@ -113,9 +94,6 @@ void func_8410373C(void) {
 }
 /* mkdraft:func_8410373C end */
 
-typedef struct unk_D_84190074 {
-    /* 0x0000 */ S1_MtxF unk_0000[0x16D];
-} unk_D_84190074;
 extern unk_D_84190074* D_84190074;
 extern void MtxF_ToFixed(void *, S1_MtxF *);
 
@@ -187,7 +165,6 @@ void func_841038F4(S1_MtxF* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
 /* mkdraft:func_841038F4 end */
 
 extern void func_8410383C(S1_MtxF *, s16, s16, s16, f32);
-extern void func_841037A0(S1_MtxF *);
 void func_841039AC(s16 arg0, s16 arg1, s16 arg2, f32 arg3) {
     S1_MtxF mat;
 
@@ -196,7 +173,6 @@ void func_841039AC(s16 arg0, s16 arg1, s16 arg2, f32 arg3) {
 }
 
 extern void func_841038F4(S1_MtxF *, s16, s16, s16, f32);
-extern void func_841037A0(S1_MtxF *);
 void func_841039F4(s16 arg0, s16 arg1, s16 arg2, f32 arg3) {
     S1_MtxF mat;
 
@@ -463,7 +439,6 @@ void func_84104270(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3f arg2, s16 arg3, f32 ar
 }
 
 extern void func_84103A3C(S1_MtxF *, S1_Vec3f, S1_Vec3s, f32);
-extern void func_841037A0(S1_MtxF *);
 void func_841043AC(S1_Vec3f arg0, S1_Vec3s arg1, f32 arg2) {
     S1_MtxF sp28;
 
@@ -473,7 +448,6 @@ void func_841043AC(S1_Vec3f arg0, S1_Vec3s arg1, f32 arg2) {
 
 extern void func_84103BCC(S1_MtxF *, S1_Vec3f, S1_Vec3s, f32);
 extern void func_84103D2C(S1_MtxF *, S1_Vec3f, S1_Vec3s, f32, f32);
-extern void func_841037A0(S1_MtxF *);
 void func_84104428(S1_Vec3f arg0, S1_Vec3s arg1, f32 arg2) {
     S1_MtxF sp28;
 
@@ -489,7 +463,6 @@ void ParticleGfx_PushTransformMatrixXYScaled(S1_Vec3f arg0, S1_Vec3s arg1, f32 a
 }
 
 extern void ParticleGfx_BuildBillboardMatrix(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32);
-extern void func_841037A0(S1_MtxF *);
 void func_84104528(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2) {
     S1_MtxF mat;
 
@@ -498,7 +471,6 @@ void func_84104528(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2) {
 }
 
 extern void ParticleGfx_BuildBillboardRotatedMatrix(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32, s16);
-extern void func_841037A0(S1_MtxF *);
 void func_84104590(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2, s16 arg3) {
     S1_MtxF mat;
 
@@ -507,7 +479,6 @@ void func_84104590(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2, s16 arg3) {
 }
 
 extern void ParticleGfx_BuildBillboardMatrixYScaled(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32);
-extern void func_841037A0(S1_MtxF *);
 void func_84104600(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2) {
     S1_MtxF mat;
 
@@ -516,7 +487,6 @@ void func_84104600(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2) {
 }
 
 extern void ParticleGfx_BuildBillboardRotatedMatrixYScaled(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32, s16);
-extern void func_841037A0(S1_MtxF *);
 void func_84104668(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2, s16 arg3) {
     S1_MtxF mat;
 

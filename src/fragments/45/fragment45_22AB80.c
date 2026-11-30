@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment45.h"
 
 extern void *D_80087200;
 extern void func_8AB00B78(s32);
@@ -326,7 +327,6 @@ s32 func_8AB06630(void) {
 }
 
 extern s32 StageContext_GetFadeMode(void);
-extern void func_8AB04AE4(void);
 extern s32 func_8AB06718(s32);
 s32 func_8AB06650(s32 arg0) { s32 result = 2; switch (arg0) { case 0: func_8AB04AE4(); break; case 1: if (StageContext_GetFadeMode() == 0) result = func_8AB06718(0); break; } return result; }
 
@@ -455,11 +455,8 @@ extern u8 *D_8AB12678[];
 extern void *D_8AB11D00;
 extern u32 D_8AB1268C;
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern void TextChoice_ShuffleAndRefresh(void);
 extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
-extern void func_8AB03394(void);
-extern void func_8AB04AE4(void);
 extern void func_8AB00BA4(s32, s32, s32);
 extern s32 func_8AB06D78(s32);
 
@@ -565,14 +562,10 @@ int func_8AB06AE8(s32 arg0) {
 #endif
 extern u8 *D_8AB12668[];
 extern u8 D_8AB12F00[];
-extern void TextHighlight_AnimateScales(void);
-extern void TextPanels_UpdateVisibility(void);
 extern void TextRow_SetOrangeState(s16 row_index);
 extern s32 func_80001FF0(void);
 extern void func_8AB00B98(u8 *, u32);
-extern void func_8AB01728(void);
 extern void func_8AB03DFC(s16, s16);
-extern void func_8AB04038(void);
 
 s32 func_8AB07128(M2C_UNK);                         /* extern */
 extern u8 *D_8AB1266C;
@@ -682,7 +675,6 @@ s32 func_8AB06D78(s32 arg0) {
 extern s16 D_8AB11210[][3];
 extern void func_8AB00BA4();
 extern s32 func_8AB072EC(s32 arg0);
-extern void TextHighlight_AnimateScales(void);
 
 
 s32 func_8AB07128(s32 arg0) {
@@ -749,7 +741,6 @@ extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
 extern s32 func_8AB073F4(s32);
 extern void func_8AB00B98(u8 *, u32);
-extern void func_8AB01FBC(void);
 extern void func_8AB03ED4(void);
 extern s32 func_8AB0699C(s32);
 s32 func_8AB072EC(s32 arg0)
@@ -792,7 +783,6 @@ s32 func_8AB072EC(s32 arg0)
     return result;
 }
 
-extern void TextHighlight_AnimateScales(void);
 extern s32 func_8AB07538(s32);
 s32 func_8AB073F4(s32 arg0) {
     s16 *counter = &D_8AB16A2C;

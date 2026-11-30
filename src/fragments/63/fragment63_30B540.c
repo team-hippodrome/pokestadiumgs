@@ -1,10 +1,10 @@
 #include "global.h"
+#include "fragment63.h"
 
 extern void func_87E0D520(void *);
 extern void func_87E0C5E4(void *);
 extern void func_87E12BE8(void *);
 extern void func_87E15324(void *);
-extern void func_87E00030(void);
 extern void func_87E11B30(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
@@ -214,8 +214,6 @@ s32 func_87E07F4C(void *arg0) {
 }
 /* mkdraft:func_87E07F4C end */
 
-s32 func_87E07F4C(void *);
-typedef struct { s32 id; u8 pad[0x12]; u8 flags; u8 tail; } F98UnsignedRecord;
 void func_87E07F98(void *arg0) {
     typedef struct {
         s32 id;
@@ -240,7 +238,6 @@ void func_87E07F98(void *arg0) {
     }
 }
 
-extern void func_87E07F98(void *arg0);
 s32 func_87E0808C(void *arg0) {
     typedef struct {
         s32 pad[5];
@@ -264,12 +261,6 @@ s32 func_87E0808C(void *arg0) {
     return result;
 }
 
-typedef struct {
-    u8 high : 1;
-    u8 second : 1;
-    u8 third : 1;
-    u8 low : 5;
-} ResetRecordFlags;
 void func_87E080F8(s32 arg0) {
     u8 *entry = (u8 *)arg0 + 8;
     s32 i;
@@ -302,12 +293,6 @@ void func_87E08168(void *arg0) {
 }
 
 /* mkdraft:func_87E081A0 begin */
-typedef struct {
-    u8 pad[0x16];
-    u8 a : 2;
-    u8 flag : 1;
-    u8 rest : 5;
-} F87E081A0Record;
 
 
 
@@ -495,7 +480,6 @@ void func_87E085CC(u8 *arg0, s32 arg1) {
 }
 
 extern void func_87E0ADA8(u8 *, s32, s32 *, s32, s32);
-extern void func_87E0AC8C(u8 *);
 void func_87E087B0(void *arg0) {
     main_pool_push_state(0x434D5456);
     func_87E0ADA8((u8 *)arg0 + 0x24, 0, (s32 *)(*(s32 *)((u8 *)arg0 + 0x20) + 0x2188), 9, 5);
@@ -513,8 +497,6 @@ void func_87E08810(s32 arg0) {
     main_pool_pop_state(0x434D5456);
 }
 
-extern void func_87E0C390(void *);
-extern void func_87E0DA4C(void *);
 extern void func_87E0D8EC(void *);
 extern void func_87E127FC(void *);
 extern void func_87E10E64(s32);
@@ -539,54 +521,18 @@ void func_87E08844(s32 arg0, s32 arg1) {
     func_87E10F2C(-1);
     func_87E0168C(3, 0x8C, 0x14);
 }
-typedef struct {
-    u8 pad[0x14];
-    u32 pad14: 16;
-    u32 marked: 1;
-    u32 tested: 1;
-    u32 pad_rest: 14;
-} F63_Record;
-typedef struct {
-    u8 pad[0x14];
-    s16 unk14;
-    u8 pad16[0x218C - 0x16];
-    s8 value218C;
-    s8 value218D;
-    s8 value218E;
-    u8 pad218F[0x2190 - 0x218F];
-    F63_Record records[4];
-} F63_OwnerData;
-typedef struct {
-    u8 pad[4];
-    s32 state;
-    s32 pad8;
-    s32 mode;
-    s32 submode;
-    u8 pad14[0x20 - 0x14];
-    F63_OwnerData *data;
-    u8 pad24[0x60 - 0x24];
-    u8 widget60[0x8C - 0x60];
-    u8 widget8C[0x628 - 0x8C];
-    u8 widget628[0x1998 - 0x628];
-    s32 selection;
-} F63_088E0_Owner;
 extern s32 func_87E07DD0(s32);
 extern void func_87E11B30(s32);
 extern void func_87E10E64(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
-extern void func_87E00020(void);
-extern void func_87E0C390(void *);
 extern void func_87E0C454(void *, s8);
-extern void func_87E0DA4C(void *);
 extern void func_87E0D3A0(void *);
 extern void func_87E127FC(void *);
 extern void func_87E12830(void *);
-extern s32 func_87E0808C(void *);
 extern void func_87E12900(void *);
 extern void func_87E129D0(void *);
 extern void func_87E0168C(s32, s32, s32);
-extern void func_87E07F18(s32 arg0);
 void func_87E088E0(F63_088E0_Owner *p) {
     s32 i;
 
@@ -750,7 +696,6 @@ void func_87E08CD8(s32 arg0) {
     }
 }
 
-extern s32 func_87E07F4C(void *);
 extern void func_87E0CDDC(void *, s32, s32);
 extern void func_87E0CE60(void *, s32, s32);
 void func_87E08D70(void *arg0) {
@@ -801,30 +746,20 @@ s32 func_87E08E8C(u8 *state, s32 port, u32 threshold) {
 /* mkdraft:func_87E08EF0 begin */
 extern s32 func_80001FF0(void);
 extern void func_800279C4(s32);
-extern s32 func_87E0C664(s32 *);
-extern s32 ListSlots_UpdateState(u8 *);
-extern u8 *func_87E016C8(void);
 extern s32 func_87F0E610(u8 *, u8 *);
 extern void func_87E17B34(u8 *);
-extern void func_87E0C3F8(void *);
-extern void func_87E0D500(u8 *);
 extern void func_87E17DAC(u8 *, s32);
-extern s32 func_87E17EC8(u8 *);
 extern void func_87E17EB8(u8 *);
-extern s32 func_87E17EA8(u8 *);
 extern void func_87E0C590(u8 *, s32);
-extern void func_87E081A0(void *arg0);
 extern void func_87E0D43C(u8 *);
 extern s32 func_87E0F144(u8 *, s32);
 extern void func_87E12AA0(u8 *, s32, s32);
 extern void WidgetTree_RunMessagePanelSilent_fragment63(s32, s32);
 extern void func_87E0C608(u8 *, s32);
-extern void func_87E0D73C(u8 *);
 extern void func_87E12CB8(s32);
 extern void func_87E12B34(s32);
 extern void func_87E06D8C(u8 *, s32);
 extern void func_87E07AC4(u8 *, s32);
-extern void func_87E00030(void);
 
 
 
@@ -1049,13 +984,9 @@ void func_87E09514(F63_088E0_Owner *arg0) {
 /* mkdraft:func_87E09654 begin */
 extern s32 func_80001FF0(void);
 extern void func_800279C4(s32);
-extern s32 func_87E0C664(s32 *);
-extern s32 ListSlots_UpdateState(u8 *);
 extern void func_87E0168C(s32, s32, s32);
-extern void func_87E07F98(void *);
 extern void func_87E08844(s32, s32);
 extern s32 func_87E08E8C(u8 *, s32, u32);
-extern void func_87E09514(F63_088E0_Owner *arg0);
 extern void func_87E0C4B4(u8 *);
 extern void func_87E0D3C0(void *);
 extern void func_87E0D3F4(void *);
@@ -1223,8 +1154,6 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
 extern s32 func_80001FF0(void);
 extern void func_80027774(u16, u8);
 extern void func_800279C4(s32);
-extern s32 func_87E0C664(s32 *);
-extern void func_87E0D6BC(void *);
 extern s32 func_87E0E88C(void *);
 extern void func_87E15478(s32);
 extern void func_87E154E4(s32);
@@ -1494,7 +1423,6 @@ s32 func_87E0A620(void *arg0) {
 
 extern void func_87E0C8DC(s32);
 extern void func_87E0F124(s32);
-extern void func_87E00590(void);
 extern void func_87E17D40(s32);
 
 void func_87E0A724(s32 arg0) {
@@ -1515,7 +1443,6 @@ void func_87E0A724(s32 arg0) {
 }
 
 extern void func_87E079FC(s32);
-extern void func_87E00590(void);
 void func_87E0A7A0(s32 arg0) {
     func_87E079FC(arg0 + 0x498);
     func_87E00590();

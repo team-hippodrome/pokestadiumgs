@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -8,18 +9,7 @@ extern void main_pool_pop_state(s32);
 extern void func_8821CE40(s32);
 extern s32 D_88234564;
 
-typedef struct {
-    u8 unk_00[0x10];
-    s16 unk_10;
-    s16 unk_12;
-    u8 unk_14[0x18];
-} unk_D_88234700_Record;
 
-typedef struct {
-    u8 index; // selects the entry of records read by func_88208FF0
-    u8 unk_01[7];
-    unk_D_88234700_Record records[2];
-} unk_D_88234700;
 
 extern unk_D_88234700 *D_88234700;
 
@@ -103,7 +93,6 @@ extern s32 func_8004C874(s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80001FF0(void);
-extern void func_88207ED0(void);
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern void D_88000E4C(void);
@@ -289,16 +278,10 @@ s32 func_88208B38(u8 *arg0) {
 }
 
 // 8-byte record allocated by func_88208FF0 and published through D_8800EF54.
-typedef struct {
-    s32 unk_00; // func_88207F18(1, index) result
-    s8 delta;   // records[index].unk_10 - records[index].unk_12
-    u8 index;
-} unk_func_88208FF0;
 
 extern void *Util_Malloc(s32);
 extern void func_800226C0(s32);
 extern s32 func_88207F18(s32, u8);
-extern void func_882322B8(void);
 extern void *D_8800EF54;
 void func_88208FF0(void) {
     unk_func_88208FF0 *record;
@@ -407,7 +390,6 @@ extern s16 D_8800EF58;
 #define REC(i) (((u8 (*)[0x2C])DP)[i])
 
 #define CUR(n) (((u8 (*)[2])(DP + 0xA))[n])
-typedef struct { u8 a; u8 b; } Pair9278;
 void func_88209278(void) {
     s32 i;
     u8 *tmp;
@@ -785,7 +767,6 @@ s32 func_8820A56C(u8 arg0, u8 arg1) {
 /* mkdraft:func_8820A56C end */
 
 extern u8 *func_88201ED0(u8, u8);
-extern s32 func_88208B38(u8 *);
 extern Gfx *D_800D0510;
 extern s32 D_882346F0;
 extern unk_D_88234700 *D_88234700;
@@ -954,15 +935,9 @@ void func_8820AAD0(s16 arg0, s16 arg1, u8 *arg2) {
 
 extern unk_D_88234700 *D_88234700;
 extern u8 *func_88201ED0(u8, u8);
-extern s32 func_88208B38(u8 *);
 extern s32 func_88005CC0(s32, void *);
 extern s32 D_882346F0;
 
-typedef struct {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color8820ACD0;
 extern void func_880006E0(void *);
 extern void *Color_SetRGB(void *, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, u8 *);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment47.h"
 
 #ifdef VERSION_US
 extern void *func_87C00160(void *, void *, void *);
@@ -7,16 +8,9 @@ extern f64 func_87C00664(void *);
 extern f64 func_87C0068C(void *);
 extern void *func_87C00198(void *, void *, void *);
 extern void *func_87C002A8(void *, void *, f64);
-s32 func_86000AE0(u8 *arg0, f32 *arg1, f32 *arg2);
 #endif
 
 #ifdef VERSION_US
-typedef struct Fragment47AnimRecord {
-    s16 unk_00;
-    s16 unk_02;
-    s32 unk_04;
-    f32 unk_08;
-} Fragment47AnimRecord;
 
 const Fragment47AnimRecord D_8600D540[] = {
     { -1, 0, 1, 1.0f }, { -1, 0, 1, 1.0f }, { -1, 0, 0, 1.0f }, { 0, 0, 1, 0.3f }, { 0, 0, 0, 0.2f },
@@ -50,11 +44,6 @@ void func_86000BB0(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct unk_func_86000C6C {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_86000C6C;
 
 void func_86000C6C(u8* arg0, s32 arg1, unk_func_86000C6C* arg2, f32 arg3, f32 arg4) {
     u8* entry = arg0;
@@ -69,29 +58,9 @@ void func_86000C6C(u8* arg0, s32 arg1, unk_func_86000C6C* arg2, f32 arg3, f32 ar
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 depth;
-    s32 color_index;
-    f32 unk_10;
-    f32 opacity;
-} Fragment47TrailRecord;
 
-typedef struct {
-    Fragment47TrailRecord records[10];
-    s32 index;
-} Fragment47TrailBuffer;
 
-typedef struct {
-    u8 primitive[4];
-    u8 environment[4];
-} Fragment47TrailColorPair;
 
-typedef struct {
-    Fragment47TrailColorPair unk_00;
-    Fragment47TrailColorPair colors[4];
-} Fragment47TrailColorTable;
 
 extern Fragment47TrailColorTable D_8600D1A0;
 extern Gfx *D_800D0510;
@@ -267,7 +236,6 @@ void func_86001AFC(s32 arg0) {
 
 #ifdef VERSION_US
 extern f32 MathUtil_Random_ZeroOne(void);
-extern void func_860018A8(void *arg0);
 extern void func_87C01E30(void *, void *, s32);
 extern void func_87C01E98(void *, f32, f32);
 extern void func_87C01F6C(void *, f32);
@@ -302,11 +270,6 @@ void func_86001BFC(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    f64 x;
-    f64 y;
-    f64 z;
-} Fragment47CallbackVector;
 extern void *func_87C00718(void *, void *, f64);
 void func_86001CE8(u8 *arg0, f32 *arg1, f32 *arg2) {
     Fragment47CallbackVector normalized;
@@ -332,7 +295,6 @@ void func_86001DBC(u8 *arg0) { arg0[0x1639] &= 0xFFFE; }
 #endif
 
 #ifdef VERSION_US
-extern void func_860041E8(u8 *arg0, u8 *arg1, f32 arg2);
 extern s32 func_8600472C(u8 *arg0);
 void func_86001DCC(u8 *arg0) {
     f32 factor;
@@ -403,7 +365,6 @@ void func_86001F44(u8 *arg0) {
 extern f64 func_86009C98(void *, f64, f64);
 extern f64 D_8600DEE0;
 extern f32 __cosf(f32);
-extern void func_86001F44(u8 *arg0);
 void func_86001FCC(void *arg0) {
     u8 *base;
 
@@ -476,16 +437,6 @@ void func_860021C4(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
 extern void func_86002070(void *, s32, f32, void *, void *);
 // Vector layouts used by GeoNode_CreateModelPart.
 //@src/229E0.c
-struct S1_Vec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-struct S1_Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-};
 struct S1_MainPoolState;
 struct S1_unk_D_86002F58_004_000;
 extern struct S1_unk_D_86002F58_004_000 *func_80038894(struct S1_MainPoolState *, void *, s16, struct S1_Vec3f *, struct S1_Vec3s *, struct S1_Vec3f *);
@@ -506,7 +457,6 @@ void func_86002234(u8 *arg0, s32 arg1, f32 arg2, void *arg3, void *arg4) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86001924(void *);
 extern void func_8002781C(s32, u8, void *);
 extern void func_87C01DB8();
 extern void func_86003EFC(void *, s32);
@@ -658,7 +608,6 @@ void func_86002470(u8 *object, s32 resource_file, s32 *models) {
 
 #ifdef VERSION_US
 extern s32 func_87F00930(void);
-extern void func_86003FDC(u8 *arg0, u8 *arg1, f32 arg2);
 extern f64 func_87C00090(f64, f64, f64);
 s32 func_86002780(s32 event, u8 *node) {
     u8 *object;
@@ -740,7 +689,6 @@ void func_860029D0(u8 *arg0) {
 
 #ifdef VERSION_US
 extern f64 fragment48_main(f64);
-extern void func_860032DC(u8 *);
 extern s32 func_86004494(void *, f64);
 void func_86002A58(u8 *arg0) {
     *(f64 *)(arg0 + 0x17D0) -= *(f64 *)(*(u8 **)(arg0 + 0x1870) + 0x6890);
@@ -760,7 +708,6 @@ void func_86002A58(u8 *arg0) {
 
 #ifdef VERSION_US
 extern f64 fragment48_main(f64);
-extern void func_860032DC(u8 *arg0);
 extern void func_86003EFC(void *, s32);
 extern f64 func_87C00090(f64,f64,f64);
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
@@ -791,9 +738,7 @@ void func_86002B20(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_86009C08(void *, void *);
 extern f64 fragment48_main(f64);
-extern void func_860032DC(u8 *arg0);
 extern void func_86003EFC(void *, s32);
 extern f64 func_87C00090(f64,f64,f64);
 extern void func_87C01DB8();
@@ -901,7 +846,6 @@ extern f64 func_87C00090(f64, f64, f64);
 extern void *func_87C00160(void *, void *, void *);
 extern f64 func_87C0068C(void *);
 extern f64 fragment48_main(f64);
-extern void func_860032DC(u8 *);
 void func_86002FB4(u8 *arg0) {
     u8 sp28[0x18];
     *(void (**)(void))(arg0 + 0x1824) = func_86000AE0;
@@ -977,8 +921,6 @@ s32 func_860031C8(u8 *arg0) {
 #ifdef VERSION_US
 extern f64 D_8600DED0;
 extern s32 func_8600472C(u8 *);
-extern s32 func_860047E8(u8 *);
-extern void func_86001924(void *);
 extern void func_800278C0(u16, u8, u8 *, f32);
 void func_860032DC(u8 *arg0) {
     f32 value;
@@ -1000,7 +942,6 @@ void func_860032DC(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8600A04C(void *, void *, void *);
 extern void func_87C00908(void *, f64, f64, f64);
 extern void *func_87C00C80(void *, void *);
 extern void *func_87C00AE4(void *, void *);
@@ -1190,11 +1131,9 @@ void func_86003A0C(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86001924(void *);
 extern void func_8002781C(s32, u8, void *);
 extern void func_87C01E30(void *, void *, s32);
 extern f64 MathUtil_Atan2d_fragment48(f64, f64);
-extern void func_86001FCC(void *);
 void func_86003A98(u8 *arg0) {
     *(s32 *)(arg0 + 0x1868) = 0;
     *(s32 *)(arg0 + 0x186C) = 0;
@@ -1212,7 +1151,6 @@ extern void func_80027A28(u16, u8);
 extern s32 D_8600E038;
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
 extern void func_8002781C(s32, u8, void *);
-extern void func_86001924(void *);
 extern void func_86003EFC(void *arg0, s32 arg1);
 void func_86003B10(u8 *arg0) {
     s32 index;
@@ -1444,12 +1382,9 @@ void func_860041E8(u8 *arg0, u8 *arg1, f32 arg2) {
 
 #ifdef VERSION_US
 extern s32 func_86009F28(void *, void *, void *);
-extern s32 func_8600A04C(void *, void *, void *);
 extern void *func_87C008B0(void *);
 extern void func_87C00814(void *, void *, void *);
 extern void func_87C013CC(void *, void *);
-typedef struct { f64 x; f64 y; f64 z; f64 w; } V4;
-typedef struct { f64 x; f64 y; f64 z; } V3;
 void func_860043B4(register u8 *arg0, void *arg1) {
     V3 sp40;
     V4 sp20;
@@ -1496,7 +1431,6 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094D90[];
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, s32, s32, s32);
 extern f32 __sinf(f32);
-extern s32 func_860047AC(u8 *arg0);
 void func_86004544(u8 *arg0) {
     u8 pad[4];
     s32 blue;
@@ -1550,7 +1484,6 @@ s32 func_8600476C(u8 *arg0) {
 
 #ifdef VERSION_US
 extern s32 func_8600472C(u8 *);
-extern s32 func_8600476C(u8 *);
 s32 func_860047AC(u8 *arg0) {
     s32 result = func_8600472C(arg0) == 0;
     if (result) {

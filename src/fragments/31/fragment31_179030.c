@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -202,7 +203,6 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern u8 *D_8800ECC0;
 extern void func_882001E8(void);
-extern void func_882052F8(void);
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88200180(u8);

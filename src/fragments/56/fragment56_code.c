@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment56.h"
 
 
 #ifdef VERSION_US
@@ -13,7 +14,6 @@ extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 extern Gfx *D_800D0510;
-extern s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
     s32 alpha;
     s32 asset;
@@ -142,36 +142,7 @@ void func_86800508(void) {
     } while (0);
 }
 
-typedef struct Fragment56PointGroupView {
-    u8 unk_000[8];
-    s32 difficulty;
-    u8 unk_00C[4];
-    s32 mode;
-    u8 unk_014[8];
-    s32 selection;
-    u8 unk_020[4];
-    s32 target;
-    u8 unk_028[36];
-    s32 pool_cursor;
-    s32 active[40];
-    f32 timer;
-    f32 threshold;
-    f32 margin;
-    f32 speed;
-    f32 base_speed;
-    u8 unk_104[8];
-    s32 unk_10C;
-    s32 randomize;
-    s32 selected;
-    u8 unk_118[12];
-} Fragment56PointGroupView;
 
-typedef struct Fragment56CatchRecord {
-    u8 unk_00[4];
-    s32 unk_04;
-    s32 unk_08;
-    u8 unk_0C[28];
-} Fragment56CatchRecord;
 
 extern u8 D_86809208[], D_8682CD18[];
 extern s32 D_86807C70, D_86807C78;
@@ -301,25 +272,7 @@ void Fragment56_UpdateScaledParameters(void) {
 }
 
 // Transform fields shared by the 360-byte models in both per-group pools.
-typedef struct Fragment56PointModelView {
-    u8 unk_000[20];
-    s32 unk_014;
-    u8 unk_018[6];
-    s16 rotation[3];
-    f32 position[3];
-    f32 scale[3];
-    u8 unk_03C[300];
-} Fragment56PointModelView;
 
-typedef struct Fragment56PointRecord {
-    s32 state;
-    f32 angle;
-    s16 spin;
-    s16 unk_00A;
-    f32 apex_time;
-    f32 elapsed;
-    f32 unk_014;
-} Fragment56PointRecord;
 
 
 extern Fragment56PointModelView D_86817308[4][20];
@@ -329,7 +282,6 @@ extern Fragment56PointGroupView D_8682EE18[4];
 extern u8 D_8682CD18[];
 extern u32 func_8003570C(void);
 extern void func_87F03B8C(void *);
-extern void func_86800594(void);
 // Resets four group headers, their word arrays and their 20- and 40-entry pools.
 void Fragment56_InitStateRecords(void) {
     u8 *group_state;
@@ -774,21 +726,7 @@ else if (mode >= 10 && mode < 13) ModelAnim_SetSpeed(model, 0x20000);
 else ModelAnim_SetSpeed(model, 0x10000);
 } } } }
 // The tint func_87F0AD50 returns; a by-value argument of func_8004DFEC.
-typedef union Fragment56Tint {
-    struct {
-        s16 unk_00;
-        s8 unk_02;
-        s8 unk_03;
-    };
-    u32 raw;
-} Fragment56Tint;
 
-typedef struct Fragment56MovingModel {
-    u8 unk_000[36];
-    f32 position[3];
-    f32 scale[3];
-    u8 unk_03C[300];
-} Fragment56MovingModel;
 
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
@@ -1230,10 +1168,6 @@ extern void func_87F0A5BC(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F0C88C(u8 *);
 extern void func_80008648(void);
-void func_868039F8(void);
-void Fragment56_UpdateModelAnimations(void);
-void func_86802EE8(void);
-extern void func_86803EA4(void);
 void func_86803ED8(void) {
     func_800088DC();
     func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
@@ -1712,7 +1646,6 @@ void func_86804EE0(void) {
 #undef MODEL
 #undef PLAYER
 
-extern void Fragment56_UpdateScaledParameters(void);
 extern void func_86804EE0();
 extern u32 func_8003570C(void);
 
@@ -1917,9 +1850,6 @@ void func_8680537C(void)
 
 extern u8 D_8682CD18[];
 extern void func_8680537C(void);
-extern void func_868044D4(void);
-extern void func_868048C8(void);
-extern void func_86804C5C(void);
 extern void func_800279C4(u16);
 void Fragment56_UpdatePoolCompletion(void) {
     static s32 drain_counter = 0;
@@ -1982,7 +1912,6 @@ void Fragment56_UpdatePoolCompletion(void) {
 extern u8 D_86809208[];
 extern void func_87F06430(f32 *, s32);
 extern void func_819006A0(void *);
-extern void Fragment56_InitStateRecords(void);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
@@ -2057,16 +1986,6 @@ void func_86805D50(void) {
     }
 }
 
-typedef struct Fragment56MotionRecord {
-    s32 state;
-    s32 variant;
-    s32 ticks;
-    f32 horizontal_divisor;
-    f32 vertical_multiplier;
-    f32 initial_x;
-    f32 initial_y;
-    f32 horizontal_offset;
-} Fragment56MotionRecord;
 
 extern Fragment56MotionRecord D_8682ED98[4];
 extern Fragment56MovingModel D_8681E388[4];
@@ -2142,7 +2061,6 @@ void func_86806044(s32 arg0) {
 }
 
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
-typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
 extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *, s32);
 
 // Updates four model trajectories and selects companion animations at negative depth.
@@ -2195,7 +2113,6 @@ void Fragment56_UpdateMovingModels(void) {
 }
 
 extern s32 func_87F08208(void *);
-extern void Fragment56_ResetMovingModels(void);
 extern void func_800225C4(s32);
 extern void func_800226C0(s32);
 extern void StageContext_SetClearColor(s32);
@@ -2230,8 +2147,6 @@ void func_868063CC(void) {
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
-extern void func_86800A7C(void);
-extern void Fragment56_UpdateMovingModels(void);
 
 void func_8680649C(void) {
     s32 i;
@@ -2307,7 +2222,6 @@ void func_868066B8(void) {
 }
 
 extern s32 D_86807C78;
-extern void func_86800508(void);
 void Fragment56_UpdateModelGridTransforms(void) {
     s32 row;
     s32 column;
@@ -2467,7 +2381,6 @@ s32 arg0;
     }
 }
 
-typedef struct Func3EC34 { u8 pad[0x44]; u8 *value44; s32 value48; } Func3EC34;
 extern s32 ModelAnim_IsFinished(Func3EC34 *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern s32 ModelAnim_SetEventTrack(void *, s32);
@@ -2631,8 +2544,6 @@ extern s32 func_86806E94(s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
-extern void func_86800A7C(void);
-extern void func_86803ED8(void);
 void Fragment56_RunSceneLoop(void) {
     s32 i;
     if (*((u8 *)D_86808590 + 0x2180) == 4) {
@@ -2670,9 +2581,7 @@ extern void func_80047588(s32,s32);
 extern u8 *Asset_LoadToSegment(s32,u8 *,u8 *,s32);
 extern void func_87F00030(void);
 extern void func_87F01F34(void *);
-extern void func_86802740(void);
 extern void func_80008514(s32);
-extern void Fragment56_RunSceneLoop(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);

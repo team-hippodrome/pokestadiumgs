@@ -1,0 +1,265 @@
+#ifndef _CE80_H_
+#define _CE80_H_
+
+#include "global.h"
+
+typedef struct {
+    /* 0x00 */ s16 numSamplesAfterDownsampling;
+    /* 0x02 */ s16 numSamples;
+    /* 0x04 */ s16 *unk_04;
+    /* 0x08 */ s16 *unk_08;
+    /* 0x0C */ s32 startPos;
+    /* 0x10 */ s16 size;
+    /* 0x12 */ s16 wrappedSize;
+    /* 0x14 */ u16 loadResamplePitch;
+    /* 0x16 */ u16 saveResamplePitch;
+    /* 0x18 */ u16 saveResampleNumSamples;
+} ReverbBufferEntry; // size = 0x1C
+
+typedef struct {
+    /* 0x000 */ u8 resampleFlags;
+    /* 0x001 */ u8 useReverb;
+    /* 0x002 */ u8 framesToIgnore;
+    /* 0x003 */ u8 curFrame;
+    /* 0x004 */ u8 downsampleRate;
+    /* 0x005 */ s8 unk_005;
+    /* 0x006 */ u16 delayNumSamples;
+    /* 0x008 */ s16 unk_008;
+    /* 0x00A */ u16 unk_00A;
+    /* 0x00C */ u16 unk_00C;
+    /* 0x00E */ u16 downsamplePitch;
+    /* 0x010 */ s16 leakRtl;
+    /* 0x012 */ s16 leakLtr;
+    /* 0x014 */ u16 subDelay;
+    /* 0x016 */ s16 unk_016;
+    /* 0x018 */ u8 resampleEffectOn;
+    /* 0x019 */ s8 resampleEffectExtraSamples;
+    /* 0x01A */ u16 resampleEffectLoadUnk;
+    /* 0x01C */ u16 resampleEffectSaveUnk;
+    /* 0x01E */ u8 unk_01E[0x20 - 0x1E];
+    /* 0x020 */ s32 nextReverbBufPos;
+    /* 0x024 */ s32 unk_024;
+    /* 0x028 */ s16 *leftReverbBuf;
+    /* 0x02C */ s16 *rightReverbBuf;
+    /* 0x030 */ s16 *leftLoadResampleBuf;
+    /* 0x034 */ s16 *rightLoadResampleBuf;
+    /* 0x038 */ s16 *leftSaveResampleBuf;
+    /* 0x03C */ s16 *rightSaveResampleBuf;
+    /* 0x040 */ ReverbBufferEntry bufEntry[2][5];
+    /* 0x158 */ ReverbBufferEntry subBufEntry[2][5];
+    /* 0x270 */ u8 unk_270[0x2D0 - 0x270];
+} SynthesisReverb; // size = 0x2D0
+
+#ifdef VERSION_US
+
+typedef struct {
+    /* 0x00 */ u8 *apu;
+    /* 0x04 */ s32 active;
+    /* 0x08 */ s32 mode;
+    /* 0x0C */ u8 *unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ u8 *unk_14;
+} GbApuChannelSlot; // size = 0x18
+
+typedef struct {
+    /* 0x00 */ u32 start;
+    /* 0x04 */ u32 loopEnd;
+    /* 0x08 */ u32 count;
+    /* 0x0C */ u32 sampleEnd;
+    /* 0x10 */ s16 predictorState[16];
+} AdpcmLoopGS;
+
+typedef struct {
+    /* 0x00 */ s32 order;
+    /* 0x04 */ s32 numPredictors;
+    /* 0x08 */ s16 codeBook[1];
+} AdpcmBookGS;
+
+typedef struct {
+    /* 0x00 */ u32 unk_0 : 1;
+    /* 0x00 */ u32 codec : 3;
+    /* 0x00 */ u32 medium : 2;
+    /* 0x00 */ u32 unk_bit26 : 1;
+    /* 0x00 */ u32 isRelocated : 1;
+    /* 0x01 */ u32 size : 24;
+    /* 0x04 */ u8 *sampleAddr;
+    /* 0x08 */ AdpcmLoopGS *loop;
+    /* 0x0C */ AdpcmBookGS *book;
+} SampleGS;
+
+typedef struct {
+    /* 0x00 */ SampleGS *sample;
+    /* 0x04 */ f32 tuning;
+} TunedSampleGS;
+
+typedef struct {
+    /* 0x00 */ struct {
+        u8 enabled : 1;
+        u8 needsInit : 1;
+        u8 finished : 1;
+        u8 unused : 1;
+        u8 strongRight : 1;
+        u8 strongLeft : 1;
+        u8 strongReverbRight : 1;
+        u8 strongReverbLeft : 1;
+    } bitField0;
+    /* 0x01 */ struct {
+        u8 reverbIndex : 3;
+        u8 bookOffset : 2;
+        u8 isSyntheticWave : 1;
+        u8 hasTwoParts : 1;
+        u8 useHaasEffect : 1;
+    } bitField1;
+    /* 0x02 */ u8 gain;
+    /* 0x03 */ u8 haasEffectLeftDelaySize;
+    /* 0x04 */ u8 haasEffectRightDelaySize;
+    /* 0x05 */ u8 targetReverbVol;
+    /* 0x06 */ u8 unk_06[2];
+    /* 0x08 */ u16 targetVolLeft;
+    /* 0x0A */ u16 targetVolRight;
+    /* 0x0C */ u16 frequencyFixedPoint;
+    /* 0x0E */ u8 unk_0E[2];
+    /* 0x10 */ TunedSampleGS *tunedSample;
+    /* 0x14 */ s16 *filter;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ u8 surroundEffectIndex;
+    /* 0x1A */ u8 unk_1A[6];
+} NoteSampleStateGS; // size = 0x20
+
+typedef struct {
+    /* 0x000 */ s16 adpcmState[16];
+    /* 0x020 */ s16 finalResampleState[16];
+    /* 0x040 */ s16 filterState[32];
+} NoteSynthesisBuffersGS;
+
+typedef struct {
+    /* 0x00 */ u8 atLoopPoint : 1;
+    /* 0x00 */ u8 stopLoop : 1;
+    /* 0x01 */ u8 sampleDmaIndex;
+    /* 0x02 */ u8 prevHaasEffectLeftDelaySize;
+    /* 0x03 */ u8 prevHaasEffectRightDelaySize;
+    /* 0x04 */ u8 curReverbVol;
+    /* 0x05 */ u8 numParts;
+    /* 0x06 */ u8 combFilterNeedsInit;
+    /* 0x07 */ u8 unk_07;
+    /* 0x08 */ u16 samplePosFrac;
+    /* 0x0C */ s32 samplePosInt;
+    /* 0x10 */ NoteSynthesisBuffersGS *synthesisBuffers;
+    /* 0x14 */ s16 curVolLeft;
+    /* 0x16 */ s16 curVolRight;
+} NoteSynthesisStateGS;
+
+typedef struct {
+    /* 0x00 */ u8 unk_00[0x34];
+    /* 0x34 */ u8 status;
+    /* 0x35 */ u8 unk_35[0x60 - 0x35];
+    /* 0x60 */ struct {
+        u32 unk_0 : 1;
+    } unk_60;
+    /* 0x64 */ u8 unk_64[0xAC - 0x64];
+    /* 0xAC */ u8 unk_AC;
+    /* 0xB0 */ s32 startSamplePos;
+    /* 0xB4 */ u8 unk_B4[0xD0 - 0xB4];
+    /* 0xD0 */ NoteSampleStateGS sampleState;
+    /* 0xF0 */ u8 unk_F0[0x10];
+} NoteGS; // size = 0x100
+
+typedef struct {
+    /* 0x00 */ u8 unk_00[8];
+    /* 0x08 */ u16 targetVolLeft;
+    /* 0x0A */ u16 targetVolRight;
+    /* 0x0C */ u8 unk_0C[0xD];
+    /* 0x19 */ u8 surroundEffectIndex;
+} NoteSampleStateSurround;
+
+typedef struct {
+    /* 0x00 */ u8 unk_00[4];
+    /* 0x04 */ u8 curReverbVol;
+    /* 0x05 */ u8 unk_05[5];
+    /* 0x0A */ u16 surroundVolume;
+    /* 0x0C */ u8 unk_0C[4];
+    /* 0x10 */ void *unk_10;
+} NoteSynthesisStateSurround;
+
+typedef struct {
+    /* 0x00 */ struct {
+        u8 unk_0 : 4;
+        u8 strongRight : 1;
+        u8 strongLeft : 1;
+        u8 strongReverbRight : 1;
+        u8 strongReverbLeft : 1;
+    } bitField0;
+    /* 0x01 */ struct {
+        u8 unk_0 : 7;
+        u8 useHaasEffect : 1;
+    } bitField1;
+    /* 0x02 */ u8 unk_02[3];
+    /* 0x05 */ u8 targetReverbVol;
+    /* 0x06 */ u8 unk_06[2];
+    /* 0x08 */ u16 targetVolLeft;
+    /* 0x0A */ u16 targetVolRight;
+    /* 0x0C */ u8 unk_0C[4];
+    /* 0x10 */ void *unk_10;
+    /* 0x14 */ void *unk_14;
+    /* 0x18 */ u8 unk_18;
+    /* 0x19 */ u8 surroundEffectIndex;
+    /* 0x1A */ u8 unk_1A[6];
+} NoteSampleState; // size = 0x20
+
+typedef struct {
+    /* 0x00 */ u8 unk_00[4];
+    /* 0x04 */ u8 curReverbVol;
+    /* 0x05 */ u8 unk_05[0x10 - 0x05];
+    /* 0x10 */ void *unk_10;
+    /* 0x14 */ s16 curVolLeft;
+    /* 0x16 */ s16 curVolRight;
+} NoteSynthesisState;
+
+#endif
+
+
+/* Function prototypes */
+#ifdef VERSION_US
+void func_8000C6D8(void);
+s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_8000D7B8_padding(void);
+void func_8000D880(u8 *arg0, s32 arg1, s32 arg2);
+void func_8000D8A0(void);
+void func_8000D8A0_padding(void);
+void func_8000D8A0_padding2(void);
+void func_8000D8A0_padding3(void);
+void func_8000D8A0_padding4(void);
+void func_8000D8A0_padding5(void);
+void func_8000D8A0_padding6(void);
+void func_8000D90C(void);
+void func_8000D90C_padding(void);
+void func_8000D948(void);
+void func_8000D948_padding(void);
+void func_8000D948_padding2(void);
+void func_8000D948_padding3(void);
+#endif
+void func_8000D9C0(void);
+#ifdef VERSION_US
+void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
+void func_8000D9F0(void);
+#ifdef VERSION_US
+void func_8000DA14(void);
+void func_8000DA14_padding(void);
+void func_8000DA14_padding2(void);
+void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2);
+void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void ParticleGfx_NoopStub2(void);
+void func_8000DAA8_padding(void);
+void func_8000DAA8_padding2(void);
+void func_8000DAA8_padding3(void);
+void func_8000DAA8_padding4(void);
+void func_8000DAA8_padding5(void);
+void func_8000DAA8_padding6(void);
+void func_8000DAA8_padding7(void);
+void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2);
+#endif
+void func_8000DEA0(void);
+
+#endif // _CE80_H_

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "57C0.h"
 
 
 #ifdef VERSION_US
@@ -20,13 +21,6 @@ s32 func_80004BEC(u8 *arg0) {
 
 #ifdef VERSION_US
 extern s32 profiler_log_gfx_time(s32);
-typedef struct S1_UnkStruct80001380 {
-    OSMesg mesg;
-    OSMesgQueue queue;
-    u16 state;
-    u16 notifyFlag;
-    OSTask task;
-} S1_UnkStruct80001380;
 s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
 
@@ -345,8 +339,6 @@ void Sched_HandlePreNMI(void) {
 // The SP_STATUS_REG store assembles to the same lui/ori pair as the target, whose relocation
 // names the linker symbol SP_STATUS_REG (linker_scripts/us/hardware_regs.ld) instead.
 extern s32 osAfterPreNMI(void);
-extern void *Sched_TryStartTask(void *);
-extern s32 Sched_TryYieldActiveTask(void);
 void func_800051B0(void) {
     *(OSTime *)((u8 *)D_800CD020 + 0xA08) = osGetTime();
     D_800CD020[0xA34 / 4]++;
@@ -423,8 +415,6 @@ void Sched_HandleRdpEvent(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_800051B0(void);
-extern void Sched_HandleRspEvent(void);
 void func_800053D4(void *arg0) {
     s32 sp24;
 
@@ -464,7 +454,6 @@ void func_800053D4(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_800053D4(void *);
 void Thread3_CreateThread(void) {
     D_800CD020[0xA10 / 4] = 0;
     D_800CD020[0xA14 / 4] = 0;

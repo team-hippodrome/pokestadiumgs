@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -34,8 +35,6 @@ void func_84100094(u8 *arg0) {
     arg0[0x92] = 0;
 }
 
-extern s32 func_84100054(u8 *arg0, s32 arg1);
-extern s32 func_84100074(u8 *arg0, s32 arg1);
 s32 func_8410009C(u8 *arg0) {
     s32 result;
 
@@ -124,7 +123,6 @@ void func_84100174(u8 *arg0) {
     *(f32 *)(arg0 + 0x1C) = 1.0f;
 }
 
-extern void func_84100174(u8 *arg0);
 
 u8 *func_84100260(void) {
     s32 var_v1;
@@ -160,7 +158,6 @@ loop_1:
     }
     return var_a0_2;
 }
-extern u8 *func_84100260(void);
 u8 *func_84100328(void) {
     return func_84100260();
 }
@@ -189,7 +186,6 @@ void func_84100350(u8 *arg0) {
 
 /* mkdraft:func_841003AC begin */
 extern void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
-extern void func_84100350(u8 *arg0);
 extern void func_84104818(s32 arg0);
 extern s32 func_8411E188(s8 arg0);
 extern u8 D_84190218[];
@@ -264,11 +260,6 @@ void func_841003AC(s32 arg0) {
 }
 /* mkdraft:func_841003AC end */
 
-typedef struct Func8410056CParticleS8 {
-    u8 pad[0x98];
-    s8 active;
-    u8 tail[3];
-} Func8410056CParticleS8;
 s32 Particle_CountActive(void) {
     s32 i;
     s32 var_v1 = 0;
@@ -296,13 +287,6 @@ s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
   temp_fv0 = new_var;
   return (s16) ((s32) ((((((f32) arg3) - new_var) / (((f32) arg1) - temp_fv1)) * (temp_fa0 - temp_fv1)) + temp_fv0));
 }
-typedef struct {
-    u8 pad_00[1];
-    u8 mode;
-    u8 divisor;
-    u8 count;
-    s16 *values;
-} Func84100688Table;
 
 s16 func_84100688(Func84100688Table *arg0, u32 arg1) {
     s32 i;
@@ -399,14 +383,8 @@ u8 *func_841009D8(u8 *out, Func84100688Table **anim, s32 time) {
     return out;
 }
 
-extern void func_84100094(u8 *arg0);
-extern u8 *func_84100710(u8 *out, Func84100688Table **anim, s32 time);
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
 
-typedef struct {
-    Func84100688Table *table;
-    u8 *frames;
-} Anim84100B3C;
 
 
 
@@ -506,8 +484,6 @@ void func_84100C68(u8 *arg0) {
 
 /* mkdraft:func_84100DE4 begin */
 extern void func_84100020(u8 *arg0, s32 arg1);
-extern void func_84100094(u8 *arg0);
-extern u8 *func_84100710(u8 *out, Func84100688Table **anim, s32 time);
 extern u8 D_84190218[];
 
 // Copies the first three bytes of each active layer's colour entry into
@@ -696,18 +672,11 @@ void func_8410119C(u8 *arg0, u8 *arg1) {
     }
 }
 
-typedef struct ParticleVec3f {
-    f32 x, y, z;
-} ParticleVec3f;
-typedef struct ParticleVec3s {
-    s16 x, y, z;
-} ParticleVec3s;
 extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern u32 func_8411E358(s32 arg0, s32 arg1);
 extern u32 func_8411EE54(u8 *arg0);
-extern s32 func_84100074(u8 *arg0, s32 arg1);
 
 
 
@@ -891,7 +860,6 @@ void func_84101AF4(u8 *arg0, u8 *arg1) {
 
 /* mkdraft:func_84101C00 begin */
 extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
-extern void func_84101AF4(u8 *arg0, u8 *arg1);
 
 // Samples the animation table pair at *arg1 and writes the record's size at 0x1C, which
 // func_84100174 initializes to 1.0f and func_84101AF4 multiplies into the scale at 0x18.
@@ -934,11 +902,8 @@ void func_84101C00(u8 *arg0, Func84100688Table **arg1, u8 *arg2) {
 }
 /* mkdraft:func_84101C00 end */
 
-extern void func_84104A00(u8 *);
 
-extern void func_84105A0C(u8 *);
 
-extern u32 func_841094EC(void);
 
 
 extern void fragment27_main(u32 *,u32);
@@ -1137,24 +1102,8 @@ void func_84102750(s32 arg0, void *arg1) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-typedef struct unk_func_841027B4_vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} unk_func_841027B4_vec3f;
 
-typedef struct unk_func_841027B4 {
-    /* 0x00 */ u8 unk_00[0x18];
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ unk_func_841027B4_vec3f unk_20;
-    /* 0x2C */ unk_func_841027B4_vec3f unk_2C;
-    /* 0x38 */ unk_func_841027B4_vec3f unk_38;
-    /* 0x44 */ unk_func_841027B4_vec3f unk_44;
-    /* 0x50 */ unk_func_841027B4_vec3f unk_50;
-} unk_func_841027B4;
 
-void func_84101D54(u8 *arg0);
 
 
 
@@ -1200,7 +1149,6 @@ void func_841027B4(u8 *arg0) {
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
 extern s32 ModelAnim_IsFinished(void *arg0);
-extern void func_84100094(u8 *arg0);
 void func_8410291C(u8 *arg0) {
     u8 *state = *(u8 **)(arg0 + 0x10);
     if (*(u8 **)(arg0 + 0xC) == NULL) return;
@@ -1213,11 +1161,6 @@ void func_8410291C(u8 *arg0) {
     } else if (ModelAnim_IsFinished(*(u8 **)(arg0 + 0xC)) != 0) func_84100094(arg0);
 }
 
-extern void func_841027B4(u8 *);
-extern void func_84100B3C(u8 *);
-extern void func_84100C68(u8 *);
-extern void func_84100DE4(u8 *);
-extern void func_8410488C(u8 *);
 extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
 
 // Updates each active record (nonzero byte 0x98) of the 300 156-byte records at
@@ -1276,11 +1219,6 @@ typedef struct S1_Vec3f {
     /* 0x4 */ f32 y;
     /* 0x8 */ f32 z;
 } S1_Vec3f;
-typedef struct S1_Vec3s {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-} S1_Vec3s;
 
 extern void func_841039AC(s16, s16, s16, f32);
 extern void func_841039F4(s16, s16, s16, f32);
@@ -1319,14 +1257,6 @@ void func_84102B3C(u8 *record, void *matrix, s32 type) {
     }
 }
 
-typedef struct GfxImage {
-    u16 fmt;
-    u16 size;
-    u16 width;
-    u16 height;
-    u8 *img_p;
-    void *depth_p;
-} GfxImage;
 
 extern s32 func_8411E164(s32);
 extern s32 func_8411EF64(s32);
@@ -1354,7 +1284,6 @@ Gfx *func_84102D38(Gfx *arg0, Gfx **arg1) {
 
 /* mkdraft:func_84102E84 begin */
 extern Gfx *D_800D0510;
-Gfx *func_84102D38(Gfx *, Gfx **);
 
 
 
@@ -1469,8 +1398,6 @@ void func_841032F0(u8 *record, s32 matrix) {
 
 extern u8 *D_80094910;
 extern void func_841031F4(u8 *, void *, s32);
-extern s32 func_84100054(u8 *arg0, s32 arg1);
-extern s32 func_84100074(u8 *arg0, s32 arg1);
 void func_84103394(s32 arg0) {
     s32 i;
     s32 result;
@@ -1498,8 +1425,6 @@ void func_84103394(s32 arg0) {
 
 extern void func_841032F0(u8 *, s32);
 extern void func_841031F4(u8 *, void *, s32);
-extern s32 func_84100054(u8 *arg0, s32 arg1);
-extern s32 func_84100074(u8 *arg0, s32 arg1);
 void func_84103478(s32 arg0) {
     s32 mask = 0x100800;
     s32 i;

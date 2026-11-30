@@ -1,14 +1,9 @@
 #include "global.h"
 #include <stdarg.h>
+#include "47580.h"
 
 
 #ifdef VERSION_US
-struct FontHeightRecord {
-    s16 unk00;
-    s16 height;
-    u8 *data;
-    s32 unk08;
-};
 
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
@@ -16,15 +11,8 @@ extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 extern void _bcopy(const void *, void *, s32);
 extern u32 D_437670;
 extern u8 *D_80126F50;
-struct FontTableHeader {
-    u8 mode;
-    u8 extraCount;
-    u16 bitmapOffset;
-    u32 tables[3];
-};
 
 /* Byte-array view of the variable-sized ROM image, including its header. */
-struct FontTableBlob { u8 bytes[1]; };
 u8 *func_80046980(void) {
     u8 *blob;
     s32 count;
@@ -101,9 +89,6 @@ s32 func_80046B2C(u8 *state, s32 mode, s32 font) {
     return result;
 }
 
-#pragma pack(1)
-struct PackedWord { s32 value; };
-#pragma pack(0)
 s32 func_80046BB4(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 result;
     u8 value;
@@ -249,7 +234,6 @@ done:
 }
 
 extern s32 func_80047058(u16);
-extern s32 func_80046F34(u16 arg0);
 s32 func_800470B8(u16 arg0) {
     s32 result;
     if (D_80126F58[0] == 0) {
@@ -329,12 +313,6 @@ s32 func_800471D8(u8 *font, s32 unused, u16 glyph) {
     return width;
 }
 
-struct FontHeightState {
-    struct FontHeightRecord fonts[6];
-    u8 unk48[0x2C];
-    u8 fontStack[4];
-    u8 attributes[8];
-};
 extern s32 func_80047104(s32);
 s32 func_80047244(u8 *state, s32 font) {
     s32 index;
@@ -478,7 +456,6 @@ u8 *func_80047558(s32 arg0, s32 arg1) {
     return func_80004B4C(arg0, func_80047104(arg1));
 }
 
-void func_80047670(void);
 extern void _bzero(void *, s32);
 extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 u8 *func_80047588(s32 flags, s32 side) {
@@ -705,11 +682,7 @@ s32 func_80047BD4(u8 *arg0) {
 }
 
 extern s32 func_80047158(s32);
-extern void func_80046B14(u8 *arg0);
 extern s32 func_80046B2C(u8 *, s32, s32);
-extern u8 * func_800477C4(u8 *, u8 *);
-extern s32 func_80047B4C(const s8 *arg0);
-extern s32 func_80047BD4(u8 *arg0);
 void func_80047D24(u8 *arg0, u8 *arg1) {
     u8 buffer[32];
     s32 mode;
@@ -734,9 +707,7 @@ void func_80047D24(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern u8 *func_800477C4(u8 *, u8 *);
 extern s32 func_80046CA8(u8 *, s32, s32, s32, s32, s32);
-extern void func_80046C18(u8 *);
 
 void func_80047DC4(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
@@ -770,12 +741,7 @@ void func_80047DC4(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern void Font_DisableTwoCycleTexturing(void);
-extern void Font_EnableTwoCycleTexturing(void);
 extern s32 func_80046E64(u8 *, s32, s32, s32, s32, s32);
-extern u8 * func_800477C4(u8 *, u8 *);
-extern s32 func_80047B4C(const s8 *arg0);
-extern s32 func_80047BD4(u8 *arg0);
 void func_80047EC4(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
     s32 type;
@@ -820,17 +786,6 @@ void func_80047EC4(u8 *arg0, u8 *arg1) {
     }
 }
 
-struct FontQueuedItem {
-    s16 x;
-    s16 y;
-    u16 flags;
-    struct FontQueuedItem *next;
-};
-struct FontItemGroup {
-    struct FontQueuedItem *head;
-    u16 *asset;
-    u8 unk08[8];
-};
 extern void *Util_Malloc(s32);
 extern void _bzero(void *, s32);
 extern s32 func_8004CA10(u16 *);
@@ -867,7 +822,6 @@ void func_8004803C(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     }
 }
 
-extern s32 func_80047BD4(u8 *);
 extern void func_80046F2C(u8 *, s32);
 void func_80048188(u8 *arg0, u8 *arg1) { u8 temp[0x20]; func_800477C4(temp, arg1); func_80046F2C(arg0, func_80047BD4(temp)); }
 
@@ -911,8 +865,6 @@ void func_800482C0(u8 *text) {
     }
 }
 
-extern u8 * func_800477C4(u8 *, u8 *);
-extern s32 func_80047BD4(u8 *arg0);
 void func_80048344(u8 *arg0) {
     u8 buffer[0x40];
 

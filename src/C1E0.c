@@ -1,4 +1,5 @@
 #include "global.h"
+#include "C1E0.h"
 
 #ifdef VERSION_JP
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8000B5E0.s")

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s16);
@@ -16,9 +17,6 @@ extern u8 D_8AF39E00, D_8AF39E78, D_8AF39EF0, D_8AF39F68;
 extern u8 D_8AF39FE0, D_8AF39FF0;
 extern u8 *D_8AF3A03C, *D_8AF3A040, *D_8AF3A044, *D_8AF3A048;
 
-typedef struct Fragment44ImageReference {
-    s32 value;
-} Fragment44ImageReference;
 
 extern s16 D_8AF3A080, D_8AF3A082;
 extern u8 *D_8AF3A198, *D_8AF3A124;
@@ -43,7 +41,6 @@ const char D_8AF2A1C0[] = "pane_wi_1(%d,%d) pane_wi_2(%d,%d)\n";
 /* mkdraft:func_8AF20ED0 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AF02F18(void *);
 extern void func_8AC00738(void);
 
 s32 func_8AF20ED0(s32 arg0, u8 *arg1) {
@@ -71,9 +68,6 @@ s32 func_8AF20ED0(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_8AF20ED0 end */
 
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF20F64;
 
 void func_8AF20F64(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
                    u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF20F64* arg13) {
@@ -484,11 +478,6 @@ s16 func_8AF21C04(void) {
 
 extern s16 D_8AF3A082;
 extern u8 *D_8AF3A198;
-typedef struct unk_func_8AF21C58 {
-    u8 unk_00[64];
-    s16 unk_40;
-    u8 unk_42[2];
-} unk_func_8AF21C58;
 
 void func_8AF21C58(void) {
     unk_func_8AF21C58 *record = D_8AF3A082 + (unk_func_8AF21C58 *)D_8AF3A198;
@@ -564,7 +553,6 @@ void func_8AF21D14(void) {
 
 extern u8 *D_8AF2BDD8;
 extern s16 D_8AF3A082;
-extern s16 func_8AF21C04(void);
 void func_8AF21EE0(void) {
     s16 temp_v0;
     *(u8 *)(D_8AF2BDD8 + 1) = (u8)D_8AF3A082;
@@ -798,9 +786,6 @@ void func_8AF22594(void) {
 
 extern u8 *D_8AF3A124;
 extern s16 D_8AF3A080;
-extern void func_8AF21D14(void);
-extern void func_8AF21EE0(void);
-extern s16 func_8AF21C04(void);
 extern void func_8AF21FBC(s16);
 extern s32 func_8AC07AF4(s32, s32, u8 *, u8 *);
 extern s32 func_8004C874(s32, s32);
@@ -1014,7 +999,6 @@ extern void func_800476A0(u8 *, s32);
 extern void func_800476FC(u8 *, s32);
 extern void func_80047738(s32, s32, s32, s32);
 extern void func_8AC07A8C(void);
-extern s32 func_8AF220E8(void);
 extern u8 *func_8AC06D8C(s32, s32);
 extern void func_8AC05E40(s32, s32, u8 *);
 extern void func_8AC06400(u8 *, u8 *);
@@ -1024,8 +1008,6 @@ extern s32 func_8004E0F0(s32, s16, s32);
 extern void func_8AF22608(s16);
 extern void func_8AC0080C(s32);
 extern void func_8AC006F4(void);
-extern s32 func_8AF2228C(void);
-extern s32 func_8AF22384(void);
 extern void func_80054488(s32, u8);
 extern s32 func_8AF219B4(s32, u8 *);
 extern void func_8AF013D8(void);
@@ -1188,17 +1170,13 @@ void func_8AF23B38(void) {
 extern void func_80021ED8(s32);
 extern s32 func_80025D44(void);
 extern void func_8AF00130(s32);
-extern void func_8AF21C58(void);
-extern void func_8AF221C4(void);
 extern s16 D_8AF3A080;
 extern u8 *D_8AF2BDD8;
 extern s32 func_8AC07AF4();
-extern void func_8AF21D14(void);
 extern void func_8AF22608(s16);
 extern s32 func_8AF223C8();
 extern s16 D_8AF3A082;
 extern u32 D_8AF2BDC4;
-struct RGB { u8 r, g, b; };
 extern u8 *D_8AF263C0;
 extern void func_8AC006F4(void);
 extern void func_8AC007FC(void);

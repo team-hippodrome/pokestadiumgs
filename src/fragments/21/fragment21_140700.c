@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment21.h"
 
 /* func_82500780 is in its own file so that its function static
  * D_82508F7C can be pinned (see datamig_bss.ld). IDO keeps a function
@@ -6,16 +7,11 @@
  * file static is reloaded after every store. */
 
 #ifdef VERSION_US
-typedef struct {
-    s32 value;
-} Fragment21Word; // copied as a struct (one lw/sw pair per field)
 
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 #endif
 
-extern f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
-extern void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, s32 arg6);
 #define ENTRY (D_82508D10 + idx * 0x3C) // 0x3C-byte record of entry idx
 extern s32 D_82508798;
 extern s32 func_8004C990(s32, s32);

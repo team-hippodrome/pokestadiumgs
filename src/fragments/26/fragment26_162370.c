@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
@@ -10,19 +11,6 @@ Gfx *DisplayList_BuildSelectedTextureSegment(Gfx *gfx, u32 *textures, s32 index)
     return gfx;
 }
 
-typedef struct {
-    unsigned char pad[0x14];
-    u32 *textures;
-    Gfx *gfx;
-} TextureState81003B78h2;
-typedef struct {
-    unsigned char pad_00[0x1A];
-    s16 modelId;
-    unsigned char pad_1C[0x24];
-    s16 unk_40;
-    unsigned char pad_42[6];
-    s32 unk_48;
-} GlobalState81003B78h2;
 extern GlobalState81003B78h2 *D_8009491C;
 extern u16 D_80094904;
 extern void *Gfx_AllocDisplayList();

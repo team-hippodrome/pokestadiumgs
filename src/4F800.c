@@ -1,9 +1,9 @@
 #include "global.h"
+#include "4F800.h"
 
 
 #ifdef VERSION_US
 extern s32 D_80128120;
-typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 void func_8004EC00(s32 arg0, s32 arg1) {
     s32 index;
     Pair4EC00G *entry;
@@ -44,14 +44,7 @@ s32 func_8004EC7C(s16 x, s16 y) {
 extern s32 D_80128120;
 extern void func_8004EC00();
 extern void func_8004EC5C(void);
-typedef void (*CallbackNode_8004ECD4)();
-typedef void (*RenderNode_8004ECD4)();
 extern RenderNode_8004ECD4 D_80097200[];
-typedef struct Node_8004ECD4 {
-    u8 type; u8 pad1; u16 flags; u8 pad4[4]; s16 x; s16 y; u8 padC[8];
-    struct Node_8004ECD4 *next; u8 pad18[4]; CallbackNode_8004ECD4 callback;
-} Node_8004ECD4;
-typedef struct Copy4_8004ECD4 { u8 bytes[4]; } Copy4_8004ECD4;
 void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
     Node_8004ECD4 *head;
     Node_8004ECD4 *node;
@@ -117,13 +110,6 @@ void func_8004EE94(void) {
 #ifdef VERSION_US
 // Same layout as TextureRenderHeader in 4CC20.c: texture data begins after this eight-byte header.
 //@src/4CC20.c
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 extern u8 *func_8004CA60(TextureRenderHeader *texture);
 extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
@@ -245,15 +231,6 @@ extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 extern Gfx *D_800D0510;
 extern Gfx D_80094DB8[], D_80094DE0[], D_80097218[];
-typedef union UiPanelImageKey {
-    struct { u16 archive, entry; } id;
-    u32 packed;
-} UiPanelImageKey;
-typedef union UiPanelTint {
-    u32 packed;
-    u8 rgba[4];
-    struct { u8 r, g, b, a; } channels;
-} UiPanelTint;
 extern s32 func_8004C990(s32, s32);
 // Fills the panel interior, draws its texture border, then traverses child nodes.
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
@@ -358,9 +335,6 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
 #endif
 
 #ifdef VERSION_US
-typedef struct UiImageStateColor {
-    u8 r, g, b, a;
-} UiImageStateColor;
 // Selects the image combiner and render mode, then loads primary and environment colors.
 void UiImageNode_SetRenderState(u8 *node) {
     s32 enabled;
@@ -403,7 +377,6 @@ void UiImageNode_SetRenderState(u8 *node) {
 #endif
 
 #ifdef VERSION_US
-extern s32 UiAnimationCursor_Step(u8 *);
 extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
 extern Gfx D_80094F50[];
 // Resolves the animated image entry, clips it, and draws at its native dimensions.
@@ -608,7 +581,6 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
 
 #ifdef VERSION_US
 extern void func_8004EE04(u8 *, s32, s32);
-typedef void (*Callback_800503A4)();
 void func_800503A4(u8 *arg0) {
     if (arg0 != NULL && (*(u16 *)(arg0 + 2) & 1)) {
         D_80128120 = 0;
@@ -625,13 +597,6 @@ void func_800503A4(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct TreeNode_80050428 {
-    u8 pad0[4];
-    s32 id;
-    u8 pad8[12];
-    struct TreeNode_80050428 *next;
-    struct TreeNode_80050428 *children;
-} TreeNode_80050428;
 void *func_80050428(arg0, arg1)
 TreeNode_80050428 *arg0;
 s32 arg1;
@@ -775,7 +740,6 @@ extern void __osSetFpcCsr();
 extern void Sched_InitClientQueue();
 extern void func_80005568();
 extern void func_80004F34();
-typedef void (*CallbackThread_80050700)();
 void GbTower_AudioThread(s32 arg0) {
     CallbackThread_80050700 callback = (CallbackThread_80050700)func_80003240(D_815097B0);
     __osSetFpcCsr(0x01000C01);
@@ -792,7 +756,6 @@ loop:
 #endif
 
 #ifdef VERSION_US
-typedef void (*CallbackThread_800507B8)();
 void GbTower_EmuThread(s32 arg0) {
     CallbackThread_800507B8 callback1 = (CallbackThread_800507B8)func_80003240(D_81509440);
     CallbackThread_800507B8 callback2 = (CallbackThread_800507B8)func_80003240(D_81509674);
@@ -872,9 +835,7 @@ extern s32 main_pool_alloc(s32, s32);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 func_80047524(void);
 extern s32 func_80047558(s32, s32);
-extern u8 *GbTower_LoadPartyIcons(void);
 extern u8 GbTower_SetPollMask(u8);
-typedef struct Copy8_80050994 { u8 bytes[8]; } Copy8_80050994;
 
 // Same code as Pokemon Stadium's GbTower_Start (src/gb_tower_audio.c): allocates the
 // emulator state (D_801281B0) and audio thread (D_801281B4), loads the fragment at
@@ -916,7 +877,6 @@ extern u8 GbTower_SetPollMask(u8);
 extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();
 extern void main_pool_pop_state();
-typedef struct Copy8_80050B40 { u8 bytes[8]; } Copy8_80050B40;
 void func_80050B40(void *arg0) {
     *(Copy8_80050B40 *)arg0 = *(Copy8_80050B40 *)((u8 *)D_801281B0 + 0x2208);
     GbTower_SetPollMask(D_801281B8);

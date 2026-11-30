@@ -1,4 +1,5 @@
 #include "global.h"
+#include "1C2D0.h"
 
 
 #ifdef VERSION_US

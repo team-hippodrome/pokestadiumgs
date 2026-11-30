@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -131,8 +132,6 @@ extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern s16 func_8AC01354(void *, s32);
-extern void func_8AF08AC0(void);
-extern void func_8AF08B74(void);
 
 
 
@@ -228,7 +227,6 @@ void func_8AF090F0(f32 *arg0, f32 arg1, f32 arg2) {
 extern u8 *D_8AF263C0;
 extern void func_8AF00130(s32);
 extern void func_8AF09CC8(void);
-extern void func_8AF08B14(void);
 extern void func_8AC06400(void *, void *);
 void func_8AF090B0(f32 *, f32, f32);
 void func_8AF090F0(f32 *, f32, f32);

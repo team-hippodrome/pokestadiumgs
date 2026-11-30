@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment11.h"
 
 
 #ifdef VERSION_US
@@ -239,7 +240,6 @@ void func_8160A94C(void* arg0) {
     }
 }
 
-extern void func_8160A94C(void *);
 void func_8160A994(u8 *arg0)
 {
   func_8160A94C(arg0);
@@ -294,7 +294,6 @@ extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
 extern s32 func_8160A2E8(s32);
 extern s32 func_8160A31C(s32);
 extern void func_8004D998(s32, s32, s32, s32, s32);
-extern void func_8160852C(void);
 extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_816099E0(s32, s32, f32, f32);
 extern void func_800498C4(void);
@@ -304,12 +303,10 @@ extern void *func_8004C874(s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
 extern s32 func_80049148();
-extern s32 func_816087C8(u8 *);
 extern void func_81608A38(s32, s32, u8, f32);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-typedef struct Rec8160ABF0 { u8 flag; u8 lvl; u8 unk02[0x1B]; u8 unk1D; u8 unk1E[0x16]; char name[0x2C]; u8 unk60[0xC88]; } Rec8160ABF0;
 
 void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 i;
@@ -459,7 +456,6 @@ extern void func_8004B2CC(s32, s32, s16, s16, s32, s32, s32, s32);
 extern void func_8004B314(s32, s32, s16, s16);
 extern void func_8160ABF0(s32, s32, void *, void *, s32, s32, f32, s32, s32, s32);
 extern s32 func_8160A8DC(u8 *);
-extern void func_8160B5BC(u8 *, u8 *);
 
 
 
@@ -571,7 +567,6 @@ s32 func_8160B828(void *arg0)
   *((f32 *) (((u8 *) arg0) + 4)) = 0.0f;
   return 0;
 }
-extern void func_8160A6AC(void *);
 void func_8160B8A8(u8 *arg0, s32 arg1, s32 arg2) {
     arg0[9] = 0;
     arg0[10] = arg1;

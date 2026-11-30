@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u32 words[0x52C / 4];
-} Snapshot_8AF1E9D4;
 extern Snapshot_8AF1E9D4 *D_8AF27960;
 extern Snapshot_8AF1E9D4 D_8AF388C0;
 void func_8AF1E980(void) {
@@ -17,9 +15,6 @@ void func_8AF1E9D4(void) {
     D_8AF27964 = 1;
 }
 
-typedef struct Payload_8AF1EA34 {
-    u32 words[0x504 / 4];
-} Payload_8AF1EA34;
 void func_8AF1EA34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
                     s32 arg11, s32 arg12, const Payload_8AF1EA34 *arg13) {
@@ -39,7 +34,6 @@ void func_8AF1EA34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(Payload_8AF1EA34 *)(arg0 + 0x28) = *arg13;
 }
 
-typedef struct { u16 h[7]; } Hdr14_8AF1EAC8;
 extern Hdr14_8AF1EAC8 D_8AF39190; extern s32 D_8AF27968; void func_8AF1EAC8(void) { _bzero(&D_8AF39190, 0xE); D_8AF27968 = 0; }
 
 extern Hdr14_8AF1EAC8 D_8AF391A0;
@@ -212,7 +206,6 @@ s16 func_8AF1EEA8(void) {
     return result;
 }
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AF02F18(void *);
 extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC05F00(void *);

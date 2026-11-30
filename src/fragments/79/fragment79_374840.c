@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -7,7 +8,6 @@ s32 func_84104FB0(u8 *arg0) {
 }
 
 extern u8 *D_8009491C;
-extern s32 func_84104FB0(u8 *);
 extern s32 func_8411EF64(s32);
 Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
     u8 *tex = (u8 *)func_8411EF64(*(s32 *)(func_84104FB0(D_8009491C) + 8));

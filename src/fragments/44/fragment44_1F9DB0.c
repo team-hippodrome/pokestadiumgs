@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -164,7 +165,6 @@ extern u8 func_80062D5C(u8 arg0);
 extern u8 func_80062DD4(u8 arg0);
 extern u8 func_80062E10(u8 arg0);
 extern u8 func_80062D98(u8 arg0);
-extern s32 func_8AF00020(void);
 extern s16 func_8AF01530(s16 arg0);
 extern int sprintf(char *, const char *, ...);
 
@@ -333,7 +333,6 @@ init_2:
 /* mkdraft:func_8AF0C6F8 end */
 
 extern void _bzero(s32 *, s32);
-extern s16 func_8AF0C6F8(u8 *);
 extern u8 D_8AF2D5C8[];
 extern u8 D_8AF2D758[];
 extern u8 D_8AF2D8E8[];
@@ -414,7 +413,6 @@ u8 func_8AF0C96C(u8 *arg0) {
     return minimum;
 }
 
-typedef struct { s32 w[5]; } Slot_8AF0CA00;
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern u8 *func_80064800(u8);
@@ -772,8 +770,6 @@ extern s16 func_8AC00FAC(u8);
 extern void func_8AF0D398(s16);
 extern void func_8AF0CA00(s16);
 extern void func_8AF0CE6C(s16, s16);
-extern s32 func_8AF0C7C8(u8 *, u8 *);
-extern s16 func_8AF0C758(void);
 // Sets up the screen that page 0x45 holds. It looks up the eleven 'ers1'..'er11'
 // elements and gives each one Fragment43_FillRectangleCallback. It caches the
 // other named elements, then counts the filled entries of the three 0x14-byte
@@ -965,11 +961,6 @@ extern void func_8AC0686C(void *, s16);
 extern void func_8AC0602C(void *, u16, s32);
 extern void func_8AC060E4(void *, u16, s32);
 extern void func_8AF00130(s32);
-extern void func_8AF0C1D8(void *);
-extern void func_8AF0D704(void);
-extern void func_8AF0E084(void);
-extern void func_8AF0E0D8(void);
-extern void func_8AF0E130(void);
 extern void *D_8AF263C0;
 extern s16 D_8AF2E898;
 extern s16 D_8AF2E89A;

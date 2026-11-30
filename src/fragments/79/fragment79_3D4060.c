@@ -1,34 +1,8 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z; } OwnerTrailVec3f;
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    OwnerTrailVec3f position;
-    OwnerTrailVec3f velocity;
-    f32 previous_scale;
-    f32 previous_angle;
-    OwnerTrailVec3f previous_position;
-    OwnerTrailVec3f previous_velocity;
-} OwnerTrailSample;
-typedef struct {
-    s16 active;
-    s16 age;
-    s16 lifetime;
-    s16 direction;
-    u8 color[3];
-    f32 scale_limit;
-    f32 angle_step;
-    f32 marker_rotation_z;
-    Vtx *vertices;
-    OwnerTrailVec3f anchor;
-    u8 unk28[12];
-    u8 *particle;
-    OwnerTrailSample samples[15];
-} OwnerTrailStream;
 void OwnerLinkedFourStream_Init(void) {
     OwnerTrailStream *stream;
     OwnerTrailSample *sample;
@@ -186,7 +160,6 @@ void OwnerLinkedFourStream_UpdateNodeChain(OwnerTrailStream *arg0) {
     }
 }
 
-extern void func_84109B9C(u8 *);
 s32 OwnerLinkedFourStream_IsComplete(void) {
     OwnerTrailStream *ptr = (OwnerTrailStream *)D_84187B70;
     s32 i = 0;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 void func_8414F260(void) {
@@ -146,8 +147,6 @@ void func_8414F4A0(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8414F268(void *);
-extern void func_8414F2F4(void *);
 void func_8414F5F0(void *arg0) {
     func_8414F268(arg0);
     func_8414F2F4(arg0);
@@ -155,8 +154,6 @@ void func_8414F5F0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8414F5F0(void *);
-extern void func_8414F3FC(void *);
 void func_8414F618(void *arg0) {
     u8 value;
     u8 *ptr;
@@ -350,12 +347,6 @@ void func_8414FA3C(void *arg0) {
 
 #ifdef VERSION_US
 extern u8 func_80062D20(u8);
-void func_8414F748(void *);
-void func_8414F93C(void *);
-typedef struct unk_func_8414FB24 {
-    /* 0x00 */ u8 unk_00[0x2E];
-    /* 0x2E */ u8 unk_2E[2];
-} unk_func_8414FB24;
 
 void func_8414FB24(u8 *arg0) {
     switch (func_80062D20(((unk_func_8414FB24 *)arg0)->unk_2E[func_84154B24()])) {

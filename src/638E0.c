@@ -1,4 +1,5 @@
 #include "global.h"
+#include "638E0.h"
 
 
 #ifdef VERSION_US

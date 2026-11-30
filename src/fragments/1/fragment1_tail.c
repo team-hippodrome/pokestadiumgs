@@ -1,12 +1,10 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment1.h"
 
 #ifdef VERSION_US
 extern void func_83503048(void);
-extern void func_83503188(void);
-extern void func_83503324(void);
 extern void func_835034A8(void);
-extern void func_83503548(void);
 void func_835035F0(void) {
     switch (D_83503BB4) {
         case 0:
@@ -77,12 +75,6 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} unk_D_83503E80;
 
 extern unk_D_83503E80 D_83503E80;
 
@@ -99,10 +91,8 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(u32, u8 *, u8 *, s32);
-extern void func_8350026C(void);
 extern void func_87F0DBE0(u8 *, s32);
 extern void func_80008514(s32);
-extern void func_835038BC(void);
 extern void func_800086A4(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);

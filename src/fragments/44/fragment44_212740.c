@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -61,10 +62,6 @@ void func_8AF2458C(void) {
     } while (i < 3);
 }
 
-typedef struct {
-    u16 unused;
-    u16 flags;
-} Flags_8AF24A7C;
 
 extern Flags_8AF24A7C *D_8AF3A464;
 extern Flags_8AF24A7C *D_8AF3A468;
@@ -195,7 +192,6 @@ void func_8AF24A7C(void) {
     }
 }
 
-extern void func_8AF24A7C(void);
 
 
 
@@ -323,31 +319,15 @@ extern void func_8AF013D8(void), func_8AC03AFC(void), func_8AC03C28(void), func_
 
 extern s32 Fragment43_TryGrantCompletionReward(s16);
 
-struct Panel44 {
-    u8 pad00[0x40];
-    f32 unk_40;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-};
-
-struct Cursor44 {
-    u8 pad00[8];
-    s16 unk_08;
-    s16 unk_0A;
-};
 
 
 
 
 
 
-extern void func_8AF24AE0(void);
 
 
-extern void func_8AF24628(void);
+
 
 
 extern void *D_8AF3A664;
@@ -472,15 +452,6 @@ void func_8AF25908(void) {
 }
 
 extern void func_8AC007FC(void);
-s16 func_8AF25A84(s16 arg0);
-extern void func_8AF25DF0(void);
-extern void func_8AF25EA0(void);
-extern void func_8AF2610C(void);
-extern void func_8AF26154(void);
-extern void func_8AF261C0(void);
-extern void func_8AF26234(void);
-extern void func_8AF262AC(void);
-extern void func_8AF26324(void);
 extern void func_8AC063AC(s32 *, u16);
 s16 func_8AF25974(void) {
     s16 var_v0;
@@ -529,14 +500,7 @@ extern void *D_8AF263C0;
 extern u8 *D_8AF2BDD8;
 extern void func_8AF00130(s32);
 extern s32 func_8AC004E0(s16);
-extern void func_8AF07A90(void);
-extern void func_8AF24AE0(void);
 
-typedef struct {
-    /* 0x0 */ u16 a : 16;
-    /* 0x2 */ u8 b : 8;
-    /* 0x3 */ u8 c : 8;
-} unk_func_8AF25A84;
 
 
 
@@ -672,7 +636,6 @@ void func_8AF25DF0(void) {
 }
 
 /* mkdraft:func_8AF25EA0 begin */
-extern void func_8AF24628(void);
 extern s32 func_8AF25F40(s16);
 
 void func_8AF25EA0(void) {

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -10,7 +11,6 @@ extern s32 func_8004C54C(s32 index,s32 value);
 extern s32 func_8004C594(s32 index,s32 value);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_8AF00020(void);
 extern int sprintf(char *, const char *, ...);
 
 
@@ -185,8 +185,6 @@ extern u8 func_80062F68(u8 arg0);
 extern u8 func_80063014(u8 arg0);
 extern s32 func_80063BF4(u8 arg0, u8 arg1);
 extern s32 func_80063CC4(u8 arg0, u8 arg1);
-extern s32 func_8AF00020(void);
-extern s32 func_8AF0C5BC(s16 arg0, s16 arg1);
 extern s32 Pokemon_CanLearnGen1Machine(u8 arg0, u8 arg1);
 
 // arg0 selects one 14-byte record in D_8AF31E48; arg1 is an s16 key whose low byte
@@ -334,9 +332,6 @@ done:
     return result;
 }
 
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF145B4;
 
 void func_8AF145B4(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
                    u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4* arg13) {
@@ -370,12 +365,10 @@ extern void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 extern s32 func_8AC06D8C(s32 arg0, s32 arg1);
 extern void func_8AC06E98(void *arg0);
-extern s32 func_8AF00020(void);
 extern s32 func_8AF003A8(s16 arg0);
 extern void func_8AF00504(s32);
 extern void func_8AF02DA4(s32 arg0, s32 arg1);
 
-void func_8AF13B30(void *);
 s32 func_8AF141E8(s16, s16);
 
 
@@ -498,7 +491,6 @@ void func_8AC06220(u8 *, u16);
 void func_8AC0686C(u8 *, s16);
 void func_8AF00130(s32);
 s32 func_8AF0326C(u8 *);
-void func_8AF13B30(void *);
 
 
 

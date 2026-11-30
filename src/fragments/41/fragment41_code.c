@@ -1,20 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment41.h"
 
 
 #ifdef VERSION_US
-typedef struct { u16 unk00; u8 unk02; u8 unk03; u8 unk04; } Frag41_Input;
-typedef struct {
-    u8 pad00[0x20];
-    u16 unk20;
-    u8 unk22;
-    u8 unk23;
-    u8 unk24;
-    s16 unk26;
-    s32 unk28;
-    u8 pad2C[0x2];
-    u16 unk2E;
-} Frag41_State;
 extern void Input_SetRepeatController(void *);
 extern Frag41_State *D_88C01A60;
 void func_88C00020(Frag41_Input *arg0) {
@@ -35,24 +24,6 @@ extern u32 D_800CDA34;
 // View of the play clock at the top of Frag41_State: days/hours/minutes/seconds at
 // 0x0-0x4, the last tick at 0x8, the sub-second frame counter at 0xC, and the edit
 // copies at 0x20 plus the day range at 0x2C/0x2E.
-typedef struct {
-    u16 unk00;
-    u8 unk02;
-    u8 unk03;
-    u8 unk04;
-    u8 pad05[3];
-    u32 unk08;
-    u16 unk0C;
-    u8 pad0E[0x12];
-    u16 unk20;
-    u8 unk22;
-    u8 unk23;
-    u8 unk24;
-    s16 unk26;
-    s32 unk28;
-    u16 unk2C;
-    u16 unk2E;
-} Frag41_Rtc;
 
 
 
@@ -246,24 +217,6 @@ extern void func_800226C0(s32);
 // View of D_88C01A60 as a wall clock: func_88C00AB0 advances unk0C by the frame
 // count elapsed since the unk08 timestamp, then cascades unk04/unk03/unk02/unk00
 // through 60 seconds, 60 minutes, 24 hours and a day count that wraps at unk2E.
-typedef struct {
-    u16 unk00;
-    u8 unk02;
-    u8 unk03;
-    u8 unk04;
-    u8 pad05[3];
-    u32 unk08;
-    u16 unk0C;
-    u8 pad0E[0x12];
-    u16 unk20;
-    u8 unk22;
-    u8 unk23;
-    u8 unk24;
-    s16 unk26;
-    s32 unk28;
-    u16 unk2C;
-    u16 unk2E;
-} Frag41_Clock;
 
 
 
@@ -313,16 +266,6 @@ void func_88C00AB0(s32 arg0) {
 }
 /* mkdraft:func_88C00AB0 end */
 
-typedef float Frag41_MtxF_t[4][4];
-typedef union {
-    Frag41_MtxF_t mf;
-    struct {
-        f32 xx, yx, zx, wx;
-        f32 xy, yy, zy, wy;
-        f32 xz, yz, zz, wz;
-        f32 xw, yw, zw, ww;
-    };
-} Frag41_MtxF;
 
 void MathUtil_BuildTransformMtx_fragment41(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 argA) {
     Frag41_MtxF sp20;
@@ -414,10 +357,7 @@ extern s32 func_80008648(void);
 extern void func_800088DC(void);
 extern s32 func_8004C990(s32 arg0, s32 arg1);
 extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void func_88C006B8(void);
-extern void func_88C00CE4(f32 arg0, s32 arg1);
 
-typedef struct { u8 r; u8 g; u8 b; } Frag41_ColorRGB;
 extern Frag41_ColorRGB D_88C01890[7];
 extern Frag41_ColorRGB D_88C018A8[7];
 
@@ -467,7 +407,6 @@ void func_88C01398(void) {
     }
 }
 
-extern s32 func_88C00084(void);
 
 void func_88C01494(void) {
     s32 done;
@@ -512,25 +451,6 @@ extern u32 D_800CDA34;
 // Frag41_State (above) names the 0x20-0x2E words for func_88C00020 and
 // func_88C006B8; this view adds the RTC fields at 0x00-0x04 and 0x10-0x14 and
 // the 0x08/0x0C timestamp.
-typedef struct {
-    u16 unk00;      // days, as reported by GbSave_ReadRtcTimeWithSavedOffset
-    u8 unk02;       // hours
-    u8 unk03;       // minutes
-    u8 unk04;       // seconds
-    u8 pad05[3];
-    s32 unk08;      // D_800CDA34 plus 0x20
-    s16 unk0C;
-    s16 pad0E;
-    u16 unk10;      // days, as reported by func_8005F3B0
-    u8 unk12;       // hours
-    u8 unk13;       // minutes
-    u8 unk14;       // seconds
-    u8 pad15[0x13];
-    s32 unk28;      // 2 when the saved RTC time could not be read, 1 when the
-                    // time source is busy, 0 when a time was read
-    s16 unk2C;      // days elapsed since the saved time, or 0
-    u16 unk2E;      // 0x1FF plus the elapsed days; the day text's printf value
-} Frag41_SaveState;
 
 // FAKE: func_8005F3B0 is void in src/585D0.c. Declaring the s32 return type here
 // is what reproduces the target's argument staging; with void it scores 255.

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "4AAD0.h"
 
 
 void func_80049ED0(void) {

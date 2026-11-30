@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment13.h"
 
 
 #ifdef VERSION_US
@@ -34,12 +35,6 @@ s32 func_82400584(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_824005D8 begin */
 // 12-byte entries: func_824005D8 scales the index by 12 and reads unk_0.
-typedef struct {
-    s16 unk_0;
-    s16 unk_2;
-    s32 unk_4;
-    s32 unk_8;
-} unk_D_82407458;
 
 extern unk_D_82407458 *D_82407458;
 extern void func_8003F114(void *arg0, s16 arg1, s16 arg2, void *arg3);
@@ -143,8 +138,6 @@ s32 StageContext_GetFadeMode();
 s32 StageFade_StartFromTransparent(s32);
 s32 func_800226C0(s32);
 s32 func_80035424(s32);
-s32 func_82404DD8(u8 *);
-s32 func_82406CCC(u8 *);
 
 
 
@@ -223,8 +216,6 @@ extern void func_80057908(u8);
 extern void func_80057944(u8);
 extern void func_80006158(void);
 extern void fragment3_main(void *);
-extern void func_824009AC(void);
-extern void func_82401000(void);
 extern s32 Asset_LoadToSegment(u32, void *, void *, s32);
 extern u8 D_1000000[];
 extern u8 D_446E30[];

@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment65.h"
 
 
 #ifdef VERSION_US
-typedef struct F65Vec2 { f32 x; f32 y; } F65Vec2;
 extern f32 D_87D007D0, D_87D007D4, D_87D007E0;
 extern void MtxF_Identity(f32*);
 extern void MtxF_Copy(void*, void*);
@@ -11,7 +11,6 @@ extern void* Vec3f_CrossProduct(void*, void*, void*);
 extern void* func_80035A10(void*);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern f32 func_87D005E8(f32 *a, f32 *b, f32 *c);
 void fragment65_main(f32* m, f32 angle, f32 x, f32 y, f32 z) {
     f32 sine;
     f32 cosine;

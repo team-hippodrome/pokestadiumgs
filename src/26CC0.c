@@ -1,8 +1,8 @@
 #include "229E0.h"
+#include "26CC0.h"
 
 #ifdef VERSION_US
 
-extern s32 func_800265B0(u32 arg0, s32 arg1);
 
 extern s32 func_80018B78(s32 arg0);
 extern void func_8002AAFC(s32);

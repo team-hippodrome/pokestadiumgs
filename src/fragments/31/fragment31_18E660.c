@@ -1,9 +1,9 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
 extern s32 func_8821BA34(u16, void *);
 
-typedef struct unk_D_88234758 { u16 unk_00; u8 unk_02; u8 unk_03; u8 unk_04[3]; s8 unk_07[2]; u8 unk_09[4]; } unk_D_88234758;
 extern u8 func_8006397C(u8), func_800639C0(u8);
 extern s32 func_80064474(u8, u16);
 extern s32 func_8006456C(s32), func_80063754(s32);
@@ -30,7 +30,6 @@ void func_8821B3E0(void) {
     }
 }
 
-extern void func_8821B3E0(void);
 extern s32 D_88234778;
 extern s32 D_8823477C;
 void func_8821B438(void) {
@@ -93,7 +92,6 @@ extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
 
 extern u8 D_882347B8[];
-extern void func_8821B438(void);
 extern void func_8821B498(s32 arg0);
 extern s16 D_882345F0;
 extern u8 * D_88234750;
@@ -417,18 +415,7 @@ extern s32 D_88234778;s32 func_8821C0B0(void); void func_8821C298(void) { if (D_
 extern u32 D_882347B4; extern u8 D_8823474D; void func_8821C2C8(s32 arg0) { if (D_882347B4 != arg0) { D_882347B4 = arg0; D_8823474D = 2; } }
 
 // func_8821C39C restores this same 32-byte block from D_88234780.
-typedef struct {
-    u32 words[8];
-} unk_func_8821C2F4_000;
 
-typedef struct {
-    unk_func_8821C2F4_000 unk_00;
-    s32 unk_20;
-    s32 unk_24;
-    s16 unk_28;
-    s16 unk_2A;
-    s16 unk_2C;
-} unk_func_8821C2F4;
 
 
 void func_8821C2F4(void) {

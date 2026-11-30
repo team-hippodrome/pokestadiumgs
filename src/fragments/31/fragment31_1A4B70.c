@@ -1,36 +1,19 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
-typedef struct LabPCTransferItem {
-    u8 type;
-    u8 count;
-} LabPCTransferItem;
 
 // The midpoint transfers count between columns and updates the source item.
-typedef struct LabPCQuantityMotion {
-    LabPCTransferItem *item;
-    s8 rows[2];
-    u8 source_column;
-    u8 counts[2];
-} LabPCQuantityMotion;
 
 // Lists are exchanged at the midpoint; row -1 suppresses a column highlight.
-typedef struct LabPCListSwapMotion {
-    void *lists[2];
-    s8 rows[2];
-    u8 column;
-} LabPCListSwapMotion;
 
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern u8 D_88234934;
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8820F74C(s16, s16, u8 *, u8);
 extern void func_8820AAD0(s16, s16, void *);
 extern void func_88201CF4(void *, void *);
-extern u32 func_8820030C(u32 *, u32 *);
 extern Gfx *D_800D0510;
 
 void LabPC_DrawQuantityTransferHighlights(void) {
@@ -75,7 +58,6 @@ void LabPC_DrawQuantityTransferEntries(void) {
 }
 
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void func_8820CE2C(void);
 void func_88231AE8(void) {
     func_88005B60(5, LabPC_DrawQuantityTransferHighlights, LabPC_DrawQuantityTransferEntries, func_8820CE2C);
 }
@@ -122,7 +104,6 @@ void LabPC_DrawListSwapEntries(void) {
     }
 }
 
-extern void func_8820908C(void);
 void func_88231D30(void) {
     func_88005B60(6, LabPC_DrawListSwapHighlights, LabPC_DrawListSwapEntries, func_8820908C);
 }

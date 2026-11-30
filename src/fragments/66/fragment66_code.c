@@ -1,45 +1,17 @@
 #include "global.h"
+#include "fragment66.h"
 /* Two six-word bounds records used by the event callbacks and renderer. */
-typedef struct F66DimensionPair { s32 width, height; } F66DimensionPair;
-typedef struct F66OutputBounds {
-    s32 left, right, top, bottom;
-    F66DimensionPair dimensions;
-} F66OutputBounds;
 static F66OutputBounds sFirstBounds;
 static F66OutputBounds sSecondBounds;
 
 #ifdef VERSION_US
-typedef struct F66ViewState {
-    s32 value;
-    s32 x;
-    s32 y;
-    s32 unused0C;
-    s32 secondX;
-    s32 secondY;
-} F66ViewState;
-typedef struct F66OwnedViewPrefix {
-    F66ViewState state;
-    s32 dimensions[2];
-} F66OwnedViewPrefix;
 static u8 sBoundsToViewGap[0x7D0];
 static F66OwnedViewPrefix sOwnedView;
 static u8 sViewToEventGap[0x2918];
 extern F66ViewState D_82E06138;
 extern s32 D_82E05650;
 
-typedef struct F66RecView {
-    s32 state;
-    s32 x;
-    s32 adjusted;
-    s32 old;
-    s32 source;
-} F66RecView;
 
-typedef struct F66Timer {
-    s32 unk0;
-    void *owner;
-    s32 time;
-} F66Timer;
 
 #ifndef CC_CHECK
 struct F66Record;
@@ -49,11 +21,6 @@ extern struct F66Record D_82E05968[100];
 #define F66_RECS ((F66RecView *)0)
 #endif
 #define F66_TIMERS ((F66Timer *)&D_82E07130)
-typedef struct F66TimerTable {
-    F66Timer timers[100];
-    s32 unk4B0;
-    s32 unk4B4;
-} F66TimerTable;
 extern F66TimerTable D_82E04F84;
 extern s32 func_82E00E5C(s32, u8 *);
 
@@ -804,7 +771,6 @@ void func_82E02658(void) {
 #ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_82E030B0(void);
 extern void func_800225C4(s32);
 
 s32 func_82E02828(s32 arg0) {
@@ -980,11 +946,9 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
 #endif
 
 #ifdef VERSION_US
-typedef struct F66Phase { s32 start, rise, hold, fall, w10, w14; } F66Phase;
 #define PH82E05950 ((F66Phase *)&D_82E05950)
 extern void func_8003F114(u8*, s32, s32, s32);
 extern void func_8003F1DC(void*);
-extern void func_82E0393C(void);
 extern f32 D_80088E50[];
 extern f32 D_82E05684, D_82E05688, D_82E057EC, D_82E057F0;
 
@@ -1143,7 +1107,6 @@ void func_82E030B0(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82E0393C(void);
 
 
 void func_82E0393C(void) {
@@ -1257,7 +1220,6 @@ extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
 extern s32 func_8004EB58(s32, s32);
 extern void func_82E0424C(s32);
-extern void func_82E04734(void);
 void func_82E04040(s32 scene) {
     void* allocation;
     u8* resource;
@@ -1380,13 +1342,6 @@ void func_82E0424C(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct F66Record {
-    s32 state;
-    s32 x;
-    s32 adjusted;
-    s32 old;
-    s32 source;
-} F66Record;
 extern F66Record D_82E05968[100];
 extern s32 D_82E05948, D_82E0594C;
 void func_82E04734(void) {

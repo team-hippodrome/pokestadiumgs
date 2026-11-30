@@ -1,4 +1,5 @@
 #include "global.h"
+#include "4C2E0.h"
 
 
 #ifdef VERSION_US
@@ -45,8 +46,6 @@ void *func_8004B7A4(s32 arg0) {
     return result;
 }
 
-typedef struct { f32 x, y, z; } FleetVec3f4C2E0;
-typedef struct { s16 x, y, z; } FleetVec3s4C2E0;
 extern FleetVec3f4C2E0 D_800948D0;
 extern FleetVec3f4C2E0 *Vec3f_FromVec3s(FleetVec3f4C2E0 *, FleetVec3s4C2E0 *);
 extern FleetVec3s4C2E0 *Vec3s_FromVec3f(FleetVec3s4C2E0 *, FleetVec3f4C2E0 *);
@@ -117,9 +116,6 @@ s32 func_8004B98C(s32 arg0) {
     return result;
 }
 
-typedef struct Result_8004B9E0 {
-    s32 value;
-} Result_8004B9E0;
 Result_8004B9E0 func_8004B9E0(s32 arg0) {
     struct {
         s32 unused;

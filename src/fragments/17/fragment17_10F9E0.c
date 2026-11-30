@@ -1,13 +1,9 @@
 #include "global.h"
+#include "fragment17.h"
 
 // This object's .data (0x8220D6F0-0x8220D770): four animation key lists, the
 // records that point at them, the record table used by func_822000F0, and the
 // slide state func_82200020 keeps between geo callbacks.
-typedef struct Fragment17AnimKeys {
-    /* 0x0 */ s16 unk_0;
-    /* 0x2 */ s16 count;
-    /* 0x4 */ s16 *keys;
-} Fragment17AnimKeys; // size = 0x8
 
 s16 D_8220D6F0[8] = { 0x3C, -1, 2, 1, 2, 2, 2, 1 };
 Fragment17AnimKeys D_8220D700 = { 1, 4, D_8220D6F0 };
@@ -122,27 +118,13 @@ extern s32 func_8004EB58(s32 pool_state, s32 arg1);
 extern void *func_8005049C(void *arg0, s32 arg1);
 extern void func_8005053C(void *arg0, u8 *arg1);
 extern void func_80050578(void *arg0, s32 arg1);
-extern s32 func_822000F0(s32 arg0, void *arg1);
 extern void *main_pool_get_available(void);
 extern void *MainPool_AllocState(s32 arg0, s32 arg1);
 extern void MainPool_FinalizeAllocation(void *arg0);
-s32 func_82200020(s32 arg0, void *arg1);
 
 // Slide state kept between this fragment's geo callbacks; func_822003EC passes
 // the address of D_8220E2D0 to func_82200184. Fields 0x8-0x18 hold the cursors
 // that func_8004DCFC scans for the condition flags combined at 0x8220025C.
-typedef struct Fragment17SlideState {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ u8 *unk_0C;
-    /* 0x10 */ u8 *unk_10;
-    /* 0x14 */ u8 *unk_14;
-    /* 0x18 */ u8 *unk_18;
-    /* 0x1C */ void *unk_1C;
-    /* 0x20 */ void *unk_20;
-    /* 0x24 */ s16 unk_24;
-} Fragment17SlideState;
 
 // arg0 is typed s32 * by the file's prototype, which func_822003EC calls with
 // &D_8220E2D0; the casts below reach the state fields through that prototype.
@@ -251,11 +233,8 @@ extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void func_82200184(s32 *, s32);
-extern s32 func_82200374(void);
 extern void func_822033BC(s32 *);
-extern void func_8220402C(void);
 extern void func_8220792C(s32 *, s32);
-extern void func_82208DCC(void);
 
 void func_822003EC(u32 arg0, s32 arg1) {
     s32 phase;

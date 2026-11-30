@@ -1,30 +1,9 @@
 #include "global.h"
+#include "fragment52.h"
 
 
 #ifdef VERSION_US
-typedef struct unk_func_86407290_1 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_86407290_1;
 
-typedef struct unk_func_86407290 {
-    u8 unk_00[20];
-    unk_func_86407290_1 unk_14;
-    unk_func_86407290_1 unk_20;
-    unk_func_86407290_1 unk_2C;
-    unk_func_86407290_1 unk_38;
-    f32 unk_44;
-    f32 unk_48;
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
-    f32 unk_58;
-    s32 unk_5C;
-    s32 unk_60;
-    // Last frame applied by func_864073B0.
-    u16 unk_64;
-} unk_func_86407290;
 
 extern void *D_86416C00;
 
@@ -43,17 +22,6 @@ void func_86407290(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
 
 /* mkdraft:func_86407330 begin */
 extern void *D_86416C00;
-typedef struct { f32 x, y, z; } V3;
-typedef struct {
-    V3 cur0;
-    V3 cur1;
-    V3 from;
-    V3 unk38;
-    V3 to;
-    V3 unk50;
-    s32 f5C;
-    s32 f60;
-} POSE;
 
 
 
@@ -144,10 +112,6 @@ void func_86407610(void) {
 }
 /* mkdraft:func_86407610 end */
 
-typedef struct unk_func_864079AC {
-    u8 unk_00[0xC];
-    u32 unk_0C_flag : 1;
-} unk_func_864079AC;
 
 extern void *D_80087208;
 extern void func_87F04894(void);

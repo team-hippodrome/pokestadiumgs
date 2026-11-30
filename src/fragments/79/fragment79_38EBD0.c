@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -8,13 +9,6 @@ extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void func_8003C6B8(u8 *);
 extern Gfx *D_800D0510;
 
-typedef struct {
-    s32 unk00;
-    s16 unk04;
-    s16 unk06;
-    s16 unk08;
-    s16 unk0A;
-} UnkStruct8411F340;
 
 
 
@@ -105,7 +99,6 @@ void func_8411F5F4(s32 arg0, s32 arg1) {
 
 void func_8411F688(u8 *arg0, s32 arg1) {}
 
-extern void func_8411F598(void);
 extern void func_8411F5F4(s32, s32);
 s32 func_8411F694(s32 arg0, s32 arg1, s32 arg2) {
     switch (arg0) {

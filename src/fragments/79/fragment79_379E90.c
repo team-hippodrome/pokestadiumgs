@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 void func_8410A600(void) {
@@ -121,7 +122,6 @@ void func_8410A9D4_tail_void(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8410AA18 begin */
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 
 s32 BinArchive_Open(s32, s32, s32, s32);
 void GeoCamera_SetPerspective(u8 *, f32, f32, f32);

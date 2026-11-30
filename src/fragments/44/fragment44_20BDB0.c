@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
-typedef struct { u32 words[0x52C / 4]; } Snapshot_8AF1DB40;
 extern Snapshot_8AF1DB40 *D_8AF27930;
 extern Snapshot_8AF1DB40 D_8AF37868;
 extern s16 D_8AF37798;
@@ -21,9 +21,6 @@ void func_8AF1DBA4(void) {
     D_8AF27934 = 1;
 }
 
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF1DC14;
 
 void func_8AF1DC14(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
@@ -45,7 +42,6 @@ void func_8AF1DC14(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 }
 
 
-typedef struct { u16 h[7]; } Blob14_8AF1DCD4;
 extern Blob14_8AF1DCD4 D_8AF37F38; extern s32 D_8AF27938; void func_8AF1DCA8(void) { _bzero(&D_8AF37F38, 0xE); D_8AF27938 = 0; }
 
 extern u8 *func_8AF00504(s32);
@@ -61,30 +57,11 @@ extern void func_8AC0651C(u8 *, s16, s16, s16, s16);
 extern Blob14_8AF1DCD4 D_8AF37F48;
 extern s16 D_8AF37798;
 extern s16 D_8AF2BA90[];
-extern void func_8AF1DB40(void);
 extern s32 func_8004C874(s32, s32);
 extern void func_8004C54C(s32, s32);
 extern s32 func_8004C594(s32, s32);
 extern s32 func_8AF01718(void *, s32);
 extern s32 func_8AF02DA4(void *, s32);
-typedef struct {
-    s16 f00; u16 f02;
-    u8 pad04[0x2C];
-    s16 f30; s16 f32;
-} Node8AF1DCD4;
-typedef struct {
-    s16 f6C, f6E;
-    s32 f70, f74;
-    s16 f78, f7A, f7C, f7E, f80;
-    u8 pad82[0xE];
-    s32 f90, f94, f98;
-    u8 pad9C[4];
-    s32 fA0, fA4;
-    s16 fA8, fAA;
-    u8 padAC[0xA];
-    s16 fB6;
-    u8 padB8[0x4B8];
-} Buf8AF1DCD4;
 void func_8AF1DCD4(void) {
     s32 pad0[3]; // FAKE
     s32 h;

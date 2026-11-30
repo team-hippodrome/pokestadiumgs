@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -469,7 +470,6 @@ void func_84109394(void)
 
 }
 
-extern void func_84156820(void);
 void func_841093E8(void) {
     s32 var_v0;
 
@@ -556,12 +556,6 @@ f32 func_841095DC(void) {
     return var_ft1 * D_84188E2C;
 }
 
-typedef struct ParticleVec3f {
-    f32 x, y, z;
-} ParticleVec3f;
-typedef struct ParticleVec3s {
-    s16 x, y, z;
-} ParticleVec3s;
 extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
 extern s32 func_8411EE5C(u8 *arg0);
 extern s32 func_8411EE64(u8 *arg0);
@@ -582,7 +576,6 @@ void func_84109630(u8 *arg0, ParticleVec3f *pos) {
 s32 GeoRender_FindAnchorPosition(s32, s16, s32);
 s32 func_8411E21C(u8 *arg0);
 extern void func_8411DCCC(s32, s32);
-extern void func_84109630(u8 *, ParticleVec3f *);
 void func_8410971C(s32 arg0) {
     if (GeoRender_FindAnchorPosition(D_84190194, func_8411E21C((u8 *) D_84190194), arg0) == 0) {
         func_8411DCCC(D_84190194, arg0);
@@ -671,7 +664,6 @@ void func_84109B1C(s32 arg0) {
     func_84109A18(D_84190194, arg0);
 }
 
-typedef struct { f32 x, y, z; } ParticleStubPosition;
 
 // OwnerLinkedFourStream_Start passes position by value and consumes a particle handle.
 //@src/fragments/79/fragment79_3D4060.c

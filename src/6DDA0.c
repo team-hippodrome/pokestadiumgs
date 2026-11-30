@@ -1,4 +1,5 @@
 #include "global.h"
+#include "6DDA0.h"
 
 
 #ifdef VERSION_US

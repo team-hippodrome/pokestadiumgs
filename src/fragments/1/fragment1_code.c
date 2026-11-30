@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment1.h"
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
@@ -378,10 +379,6 @@ void func_8350182C(void) {
     if (0) { pass = pass + (pass ? 1 : 2); }
 }
 
-extern void func_835012C8(void);
-extern void func_83500C14(void);
-extern void func_83500708(void);
-extern void func_8350182C(void);
 
 void func_83501D3C(void) {
     switch (D_83503BB4) {
@@ -406,14 +403,10 @@ extern s32 func_8004D19C();
 extern void func_800226C0(s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_87F0DC3C(u8 *);
-extern void func_83500300(void);
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern f32 D_80087E50[];
-typedef struct unk_D_83503B00 {
-    s32 unk_00[42];
-} unk_D_83503B00;
 extern unk_D_83503B00 D_83503E88;
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -634,7 +627,6 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-typedef struct Table4 { s32 a; s32 b; s32 c; s32 d; } Table4;
 
 
 
@@ -727,8 +719,6 @@ extern void func_80008648(void);
 extern void func_800088DC(void);
 extern void func_8003C6B8(u8 *);
 extern void func_800468A0(s32);
-extern void func_83501D3C(void);
-extern void func_83501DC0(void);
 extern void func_83502BFC(void);
 extern void func_87F0DFB4(void *);
 

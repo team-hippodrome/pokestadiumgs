@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -101,13 +102,6 @@ extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(void *, void *, void *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AF0F220(u8);
-typedef struct R2Obj {
-    /* 0x00 */ u8 pad0[2];
-    /* 0x02 */ u16 flags;
-    /* 0x04 */ u8 pad4[0x2C];
-    /* 0x30 */ s16 x;
-    /* 0x32 */ u16 y;
-} R2Obj;
 
 extern void func_8004C4B0();
 extern s32 func_8004C8C0(s32);
@@ -124,7 +118,6 @@ extern s32 func_80043BD4(s32, s32, s32 (*)(void *));
 extern void func_8AC02770(s32, s32, void *, s16);
 extern void func_8AF0F1A0(s32, void *);
 extern s32 func_8AF0F040(s32, void *);
-extern s32 func_8AF0EFF0(void *);
 extern s32 func_8004C54C(u32, void *);
 extern s16 D_8AF2D302;
 extern void *D_8AF2BA88;
@@ -695,12 +688,6 @@ void func_8AF10944(void) {
 }
 
 extern void _bzero(s32 *, s32);
-struct MenuRGBA {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-};
 extern struct MenuRGBA D_8AF26A50;
 extern struct MenuRGBA D_8AF26A54;
 
@@ -875,7 +862,6 @@ void func_8AF11398(f32 *arg0, f32 arg1, f32 arg2) {
 extern void func_8AF124A8(s16);
 extern u8 *func_8AF125D0(s16);
 extern void func_8AF127E8(s16, s16);
-extern void func_8AF12E7C(void);
 extern void func_8AC06400(void *, void *);
 extern void func_8AF11358(f32 *, f32, f32);
 extern void func_8AF11398(f32 *, f32, f32);
@@ -1246,12 +1232,6 @@ u8 *func_8AF12410(u8 *pixels, s16 count) {
     return pixels;
 }
 
-struct MenuGridEntry {
-    u8 kind;
-    u8 palette;
-    u8 unknown;
-    u8 blink;
-};
 extern struct MenuGridEntry D_8AF316C8[];
 
 
@@ -1517,9 +1497,6 @@ s32 func_8AF12E30(s16 arg0) {
  * fragment's byte layout. */
 static void func_8AF12E74(void) {
 }
-struct MenuScrollState {
-    s16 fields[7];
-};
 extern struct MenuScrollState D_8AF316B8;
 
 void func_8AF12E7C(void) {
@@ -1723,17 +1700,8 @@ extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
 extern void func_8AC05F00(void *);
 extern void func_8004B314(s32, s32, s32, s32);
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} F8AF13718_Color;
 extern F8AF13718_Color D_8AC081B0[];
 extern u32 D_8AF2BDC4;
-typedef struct {
-    u32 w;
-} F8AF13718_Word;
 
 void func_8AF13718(void) {
     s32 pad;

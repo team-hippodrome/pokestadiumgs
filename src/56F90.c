@@ -1,4 +1,5 @@
 #include "global.h"
+#include "56F90.h"
 
 
 #ifdef VERSION_US
@@ -153,7 +154,6 @@ s32 GbPak_DetectRam(s32 arg0, u8* arg1) {
 
 extern OSMesgQueue D_800CE100;
 extern void Game_ShutdownAndLoadFragment(s32, s32);
-extern s32 GbPak_DetectRam(s32 arg0, u8* arg1);
 s32 GbPak_ReadIdAndDetectRam(s32 port, u8 *previous_state, u8 *ram_buffer) {
     u8 status;
     OSGbpakId id;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
@@ -28,11 +29,6 @@ void DisplayList_BuildScrollingDualTexture(Gfx *gfx, u32 *textures) {
     gSPEndDisplayList(gfx++);
 }
 
-typedef struct {
-    unsigned char pad[0x14];
-    u32 *addresses;
-    Gfx *gfx;
-} ScrollingDualTextureState26;
 extern u32 Gfx_AllocDisplayList(s32);
 
 void DisplayList_InitScrollingDualTexture(s32 phase, ScrollingDualTextureState26 *state) {

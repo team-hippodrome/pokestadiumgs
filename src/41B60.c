@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include "41B60.h"
 
 #ifdef VERSION_US
 
@@ -233,15 +234,6 @@ void PokeIcon_LoadResourceList(SceneWorkerMessage *message) {
 // Fragment structure reached through the offset in fragment[0]; its words at
 // +0xC..+0x18 are fragment-relative offsets that are converted to addresses
 // after func_80041430 returns the fragment.
-typedef struct unk_func_8004186C {
-    u32 unk_00;
-    u32 unk_04;
-    u32 unk_08;
-    u32 unk_0C;
-    u32 unk_10;
-    u32 unk_14;
-    u32 unk_18;
-} unk_func_8004186C;
 
 
 
@@ -441,9 +433,6 @@ void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) {
 
 /* mkdraft:func_80041FD0 begin */
 extern s32 func_8004B98C(s32);
-typedef struct Result_8004B9E0 {
-    s32 value;
-} Result_8004B9E0;
 extern Result_8004B9E0 func_8004B9E0(s32);
 
 

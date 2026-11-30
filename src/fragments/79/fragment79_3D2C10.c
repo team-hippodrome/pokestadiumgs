@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct { f32 x; f32 y; f32 z; } Func841Vec3f;
 #define SQ(x) ((x) * (x))
 // Returns a graphics-buffer address, or zero when space is exhausted.
 //@src/78D0.c

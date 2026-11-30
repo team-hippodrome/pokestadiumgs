@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -131,7 +132,6 @@ void func_88230A38(void) {
 }
 
 extern void func_800226C0(s32);
-extern void func_88214394(void);
 extern s32 func_882026A4(s32, s32);
 extern void func_88002720(void *, u16, void *);
 extern s32 D_882345F4;
@@ -164,10 +164,6 @@ extern void D_88000E4C(void);
 extern u8 *D_88234620;
 extern void Util_Free(s32 arg0);
 extern s32 func_8004C54C(s32 index,s32 value);
-extern void func_882309B0(void);
-extern void func_882309D8(void);
-extern void func_88230A88(void);
-extern void func_88230B2C(void);
 extern s32 D_880068B4;
 extern s32 D_882345F4;
 void func_88230B64(void) {

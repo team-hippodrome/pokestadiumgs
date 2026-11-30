@@ -1,4 +1,5 @@
 #include "global.h"
+#include "68F90.h"
 
 
 #ifdef VERSION_US
@@ -72,24 +73,6 @@ s32 func_80068464(u8 *arg0) {
     return result;
 }
 
-typedef struct SceneConfig68F90 { s32 words[4]; } SceneConfig68F90;
-typedef struct SceneContext68F90 {
-    u8 unk_00[0x1C];
-    void *unk_1C;
-    u8 unk_20[0x0C];
-    void *unk_2C;
-    u8 unk_30[4];
-    void *unk_34;
-} SceneContext68F90;
-typedef struct SceneSub68F90 {
-    s32 unk_00;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    u8 unk_0C[0x8C];
-    s16 unk_88;
-    s16 unk_8A;
-} SceneSub68F90;
 extern SceneConfig68F90 D_8009DF20;
 extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
 extern SceneSub68F90 *func_8006A278(void);
@@ -119,7 +102,6 @@ extern s32 func_8006C58C(void);
 extern void *func_8006BAC4(void);
 extern s32 func_8006C644(void);
 extern void *func_8006C664(void);
-extern s32 func_80068464(u8 *);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_800355E4(s32);
 extern void *Fragment_Load(s32, void *, void *);

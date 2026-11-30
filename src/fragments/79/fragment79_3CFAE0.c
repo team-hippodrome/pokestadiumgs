@@ -1,34 +1,12 @@
 #include "global.h"
+#include "fragment79.h"
 
 #ifdef VERSION_US
-typedef struct {
-    f32 x, y, z;
-    f32 nx, ny, nz;
-    s16 s, t;
-    f32 phase;
-} Fragment79PhaseGridNode;
-typedef struct {
-    s16 age, duration, alpha;
-    u8 unk_06[2];
-    f32 amplitude;
-    Vtx *vertices;
-    Mtx *matrix;
-    Fragment79PhaseGridNode nodes[16][16];
-} Fragment79PhaseGridState;
-typedef struct { f32 x, y, z; } Fragment79PhaseGridVector;
-typedef struct {
-    u8 unk_00[44];
-    f32 fovy;
-    u8 unk_30[120];
-    Fragment79PhaseGridVector eye, at;
-} Fragment79PhaseGridCamera;
 extern Fragment79PhaseGridState *D_841876E0;
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
-extern u32 func_841094A4(void);
-extern u32 func_841094EC(void);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 extern void PhaseGrid16_RecomputeNormal(s32, s32);
@@ -351,7 +329,6 @@ void PhaseGrid16_BuildViewMatrix(void) {
 }
 
 extern void * Gfx_AllocDisplayList(s32);
-extern void PhaseGrid16_BuildViewMatrix(void);
 Gfx* PhaseGrid16_Draw(Gfx* display_list) {
     s32 row;
     s32 column;

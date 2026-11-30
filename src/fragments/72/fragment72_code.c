@@ -1,34 +1,17 @@
 #include "global.h"
+#include "fragment72.h"
 
 
 
 #ifdef VERSION_US
 /* Playback resources used by func_8F400C58 and released by case 3 below. */
-typedef struct Fragment72PlaybackResources {
-    u16 *iconList; // render list from func_800437B4
-    void *image;   // color image from func_800071A4
-} Fragment72PlaybackResources;
 
-typedef struct Fragment72Pair {
-    s16 unk_00;
-    s16 unk_02;
-} Fragment72Pair;
 
 /* The state block at 0x8F4020C0 that the other functions reach through
  * D_8F4020C0..D_8F402106. func_8F4009A4 uses this definition: IDO's assembler
  * gives the two pair stores one lui only when the symbol is defined in this file.
  * FAKE: the one-element arrays, indexed by variables in func_8F4009A4, keep IDO
  * from loading the address into a base register. */
-typedef struct Fragment72State {
-    /* 0x00 */ u8 unk_00[0x8];
-    /* 0x08 */ void *unk_08[1];
-    /* 0x0C */ u8 unk_0C[0x4];
-    /* 0x10 */ Fragment72PlaybackResources playback[1];
-    /* 0x18 */ u8 unk_18[0x24];
-    /* 0x3C */ s16 unk_3C[1];
-    /* 0x3E */ s16 unk_3E;
-    /* 0x40 */ Fragment72Pair pairs[2];
-} Fragment72State; // size = 0x48
 static Fragment72State sState;
 
 extern void *ModelPreview_Create();
@@ -529,20 +512,6 @@ extern void func_80041E2C(void);
 
 /* The fragment's 0x48-byte runtime block is sState, which
  * linker_scripts/us/datamig_bss.ld pins at 0x8F4020C0. */
-typedef struct Fragment72RuntimeBlock {
-    u8 pad_00[2];
-    s16 unk_02;
-    s16 unk_04;
-    u8 pad_06[2];
-    s32 unk_08;
-    s32 unk_0C;
-    s32 unk_10;
-    s32 unk_14;
-    s32 unk_18;
-    s32 unk_1C;
-    s32 unk_20;
-    s32 unk_24;
-} Fragment72RuntimeBlock;
 
 
 
@@ -753,8 +722,6 @@ extern s32 func_80008648(void);
 extern void func_800088DC(void);
 extern void func_80043E70(s32, s32);
 extern void func_8F400EE0(s32, s32);
-extern void func_8F401464(void);
-extern void func_8F401828(void);
 
 // Per-frame draw callback; arg0 1/2/3 selects the mode-specific setup.
 // D_8F4020C0 is an unnamed struct: a pointer at +0x10 and an s16 countdown at +4.
@@ -859,7 +826,6 @@ extern s32 func_800356CC(s32);
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;
-extern void func_8F400C58(void);
 s32 func_8F401BC4(s32 arg0) {
     s32 sp1C;
     s32 sp18;
@@ -877,8 +843,6 @@ s32 func_8F401BC4(s32 arg0) {
 /* mkdraft:func_8F401C30 begin */
 extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32 duration);
-void func_8F400020(void);
-void func_8F4009A4(void);
 extern void main_pool_pop_state(s32);
 extern void main_pool_push_state(s32);
 
@@ -953,8 +917,6 @@ extern s16 func_8004BB58(s32, s32);
 extern s32 func_8004BBA8(s32, s32, void *);
 extern s32 func_8004BC6C(s32, s32);
 extern void func_80064D28(void);
-extern void func_8F401918(s32 arg0);
-extern s32 func_8F401C30(s32 arg0);
 
 
 void func_8F401D88(void) {
@@ -1007,9 +969,7 @@ extern void func_8004C09C(s32);
 extern void func_8004C4B0(s32);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_8F400DE8(void);
 extern void func_80008514(s32);
-extern void func_8F401D88(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);

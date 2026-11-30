@@ -435,7 +435,6 @@ extern void func_8001CA3C(void *);
 extern void func_8001F7F0(void *);
 /* Bitfield view of the slot byte at offset 0: bit 7 is set and bit 6 cleared
    when the slot becomes active (the 0x80/0xBF masks in this function). */
-typedef struct { u32 unk_7 : 1; u32 unk_6 : 1; u32 unk_0 : 6; } unk_func_80014AA8;
 s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2) {
     u8 *obj;
     s32 index;
@@ -1052,11 +1051,6 @@ extern void *D_80122A28;
 extern void *D_80122A2C;
 extern s32 osTvType;
 // Heap sizes read by func_80015AB8; Majora's Mask calls this gAudioHeapInitSizes.
-typedef struct AudioHeapInitSizes {
-    /* 0x0 */ s32 heapSize;
-    /* 0x4 */ s32 initPoolSize;
-    /* 0x8 */ s32 permanentPoolSize;
-} AudioHeapInitSizes; // size = 0xC
 extern AudioHeapInitSizes D_800A42A4;
 extern u8 D_8011EBE0[];
 extern u8 D_8011EF80[];
@@ -1186,10 +1180,7 @@ void func_80015AB8(void *heap, s32 heapSize) {
 
 extern u8 D_8011BE90[]; void func_80015E58(void) { *(s32 *)(D_8011BE90 + 0x2074) = 0; *(s32 *)(D_8011BE90 + 0x20D8) = 0; }
 
-typedef struct F15E6CEntry { u32 flags; s32 address; u32 unk8; u32 unkC; } F15E6CEntry;
-typedef struct F15E6CSlot { u8 type; u8 id; s16 index; s32 field4; s32 source; s32 buffer; s32 current; s32 state; u32 size; u8 *status; F15E6CEntry data; u8 padding[0x34]; } F15E6CSlot;
 extern s32 func_80012528(u32, s32, s32, s8, s32);
-extern s32 func_8001603C(s32 arg0, s32 arg1);
 extern u8 D_8011BE90[];
 s32 func_80015E6C(s32 arg0, s32 arg1, u8 *arg2) {
     F15E6CEntry *entry;
@@ -1236,7 +1227,6 @@ s32 func_8001603C(s32 arg0, s32 arg1) { s32 *ptr; s32 value; if (arg1 < 0x80) { 
 void func_8001603C_padding(void) {}
 
 /* mkdraft:func_800160D4 begin */
-typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } unk_func_800160D4;
 
 void func_800160D4(u8 *arg0) {
     u8 *result;
@@ -1255,7 +1245,6 @@ void func_800160D4(u8 *arg0) {
 
 // Same code as Majora's Mask AudioLoad_ProcessSlowLoads (src/audio/lib/load.c).
 // Each of the two 0x64-byte slow-load slots at D_8011BE90 + 0x2060 holds a status word at 0x14.
-void func_800160D4(u8 *);
 void GbApu_InitSlowCopySlot(u8 *, s32);
 void func_80016354(s32, s32, s32, s32);
 void func_80016148(s32 arg0) {
@@ -1400,8 +1389,6 @@ return slot;
 }
 
 
-void func_80016748(BackgroundCopyRequest *asyncLoad, s32 resetStatus);
-void BackgroundCopy_ServiceRequest(BackgroundCopyRequest *job, s32 stop_after_receive);
 // Ocarina of Time AudioLoad_ProcessAsyncLoads.
 void func_80016624(s32 resetStatus) {
     BackgroundCopyRequest *asyncLoad;
@@ -1491,7 +1478,6 @@ void func_80016754(u8 *async_load) {
     osSendMesg(*(OSMesgQueue **)(async_load + 0x20), done_msg, OS_MESG_NOBLOCK);
 }
 
-typedef struct { u8 unknown[2]; s16 unknown_02; } BackgroundCopyHeader;
 extern void func_80016AB4(BackgroundCopyRequest *, s32);
 extern void func_80016A24(u8 *, s32);
 extern void func_80016B24(s32, s32, s32, s32);
@@ -1857,33 +1843,9 @@ void func_800173A0(void *arg0) {
 }
 
 // Instrument records returned by func_8001A308/func_8001A3DC/func_8001A4C0; names follow Majora's Mask.
-typedef struct TunedSample {
-    /* 0x00 */ Sample *sample;
-    /* 0x04 */ f32 tuning;
-} TunedSample; // size = 0x8
 
-typedef struct Instrument {
-    /* 0x00 */ u8 isRelocated;
-    /* 0x01 */ u8 normalRangeLo;
-    /* 0x02 */ u8 normalRangeHi;
-    /* 0x03 */ u8 adsrDecayIndex;
-    /* 0x04 */ void *envelope;
-    /* 0x08 */ TunedSample lowPitchTunedSample;
-    /* 0x10 */ TunedSample normalPitchTunedSample;
-    /* 0x18 */ TunedSample highPitchTunedSample;
-} Instrument; // size = 0x20
 
-typedef struct Drum {
-    /* 0x00 */ u8 adsrDecayIndex;
-    /* 0x01 */ u8 pan;
-    /* 0x02 */ u8 isRelocated;
-    /* 0x04 */ TunedSample tunedSample;
-    /* 0x0C */ void *envelope;
-} Drum; // size = 0x10
 
-typedef struct SoundEffect {
-    /* 0x00 */ TunedSample tunedSample;
-} SoundEffect; // size = 0x8
 
 // Majora's Mask AudioLoad_PreloadSamplesForFont.
 void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc) {

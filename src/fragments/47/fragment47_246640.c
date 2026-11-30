@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment47.h"
 
 #ifdef VERSION_US
 extern void *func_87C00160(void *, void *, void *);
@@ -81,18 +82,7 @@ next_object:
     return 0;
 }
 
-typedef struct {
-    f64 x;
-    f64 y;
-    f64 z;
-} Fragment47SteeringVector;
 
-typedef struct {
-    f32 threshold;
-    f32 probability;
-    f32 speed;
-    u32 flags;
-} Fragment47SteeringConfig;
 
 Fragment47SteeringVector D_8600D158 = {0.0, 0.0, 0.0};
 Fragment47SteeringVector D_8600D170 = {0.0, 0.0, 0.0};

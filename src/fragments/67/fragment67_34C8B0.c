@@ -1,45 +1,16 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
-typedef struct F67DisplayRecord {
-    /* 0x00 */ s16 x, y;
-    /* 0x04 */ s16 unused04, flags;
-    /* 0x08 */ u8 unused08[4];
-    /* 0x0C */ s16 selection;
-    /* 0x0E */ u8 unused0E[4];
-    /* 0x12 */ u8 foreground[3];
-    /* 0x15 */ u8 background[3];
-} F67DisplayRecord;
 extern F67DisplayRecord D_8291BE80, D_8291BE98;
 void func_800476A0(void *, s32);
 
-typedef struct F67Flow {
-    /* 0x00 */ s16 timer;
-    /* 0x02 */ s16 done;
-    /* 0x04 */ s16 phase;
-} F67Flow;
 extern F67Flow D_8291BE78;
 
-typedef struct F67UiRow {
-    /* 0x00 */ s16 width, height;
-    /* 0x04 */ s16 panelWidth, panelHeight, offsetX, offsetY;
-    /* 0x0C */ s16 secondPanelWidth, secondPanelHeight, secondOffsetX, secondOffsetY;
-    /* 0x14 */ s16 secondaryWidth, secondaryHeight;
-    /* 0x18 */ s32 iconArchive, iconEntry;
-    /* 0x20 */ u8 unused20[0x0C];
-    /* 0x2C */ s32 archive, entry, alternateArchive, alternateEntry;
-    /* 0x3C */ u8* foreground;
-    /* 0x40 */ u8* background;
-} F67UiRow;
 extern F67UiRow D_829172D8[];
 
-typedef struct unk_func_8290FDB0 {
-    u8 unk_00;
-    u8 unk_01[3];
-    s32 unk_04;
-} unk_func_8290FDB0;
 
 extern s32 func_80055948(s32 arg0);
 extern void func_80054210(unk_func_8290FDB0* arg0);
@@ -91,10 +62,6 @@ void func_8290FE04(s16 arg0) {
     func_8290FDB0(arg0);
 }
 
-typedef struct F67ColorRow {
-    u8* color;
-    u8 unused[0x40];
-} F67ColorRow;
 extern F67ColorRow D_82917318[], D_82917314[];
 extern u8 D_829172D0[3], D_829172D4[3];
 extern s32 Math_StepToS32(s32, s32, s32, s32);
@@ -340,10 +307,6 @@ void func_82910FC8(void) {
     }
 }
 
-typedef struct F67TextRow {
-    s32 id;
-    u8 padding[0x40];
-} F67TextRow;
 extern F67TextRow D_829172F8[], D_829172FC[], D_82917300[];
 const char D_829177C0[] = "%s";
 const char D_829177C4[] = "%s";

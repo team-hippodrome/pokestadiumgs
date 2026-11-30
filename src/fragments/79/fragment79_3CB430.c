@@ -1,35 +1,8 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct Strip400Node_79 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-    f32 unk_0C;
-} Strip400Node_79;
-typedef struct { u8 r, g, b; } Fragment79StripRGB;
-typedef struct Strip400State_79 {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-    f32 unk_08;
-    f32 unk_0C;
-    f32 unk_10;
-    f32 unk_14;
-    f32 unk_18;
-    f32 unk_1C;
-    f32 unk_20;
-    f32 unk_24;
-    s16 unk_28;
-    s16 unk_2A;
-    Vtx *vertices;
-    Fragment79StripRGB color;
-    Fragment79StripRGB environment_color;
-    u8 unknown_36[2];
-    Strip400Node_79 nodes[400];
-} Strip400State_79;
 extern Strip400State_79 *D_84187498;
 void Strip400_Initialize(f32 x, f32 y, f32 z, f32 scale, u8 r, u8 g, u8 b, u8 er, u8 eg, u8 eb) {
     Strip400State_79 *state;
@@ -83,7 +56,6 @@ f32 func_8415BCD8(void) {
     return tmp;
 }
 
-typedef struct { f32 x; f32 y; f32 z; } Fragment79StripAnchor;
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern void func_8410971C(s32);
@@ -247,8 +219,6 @@ Gfx *Strip400_Draw(Gfx *display_list) {
     return display_list;
 }
 
-typedef struct Radial20Node_79 { f32 unk_00; u8 unk_04; u8 pad_05[3]; f32 unk_08; f32 unk_0C; f32 unk_10; f32 unk_14; f32 unk_18; f32 unk_1C; f32 unk_20; f32 unk_24; u8 pad_28[0x20]; } Radial20Node_79;
-typedef struct Radial20_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; u8 pad_008[0x40]; Radial20Node_79 unk_048[20]; } Radial20_79;
 extern u8 *D_84187530; extern s16 func_84169BA8(void);
 void func_8415C530(void) {
     s16 temp_v0; s32 i; s32 j; Radial20_79 *var_a2; Radial20Node_79 *var_v1;
@@ -265,32 +235,6 @@ void func_8415C530(void) {
     }
 }
 
-typedef struct { f32 x; f32 y; f32 z; } Fragment79RadialVector;
-typedef struct {
-    f32 ordinal;
-    u8 alpha;
-    u8 unknown_05[3];
-    f32 scale;
-    f32 angle;
-    Fragment79RadialVector position;
-    Fragment79RadialVector velocity;
-    u8 unknown_28[0x20];
-} Fragment79RadialNode;
-typedef struct {
-    s16 active;
-    s16 resource;
-    s16 age;
-    s16 duration;
-    s16 type;
-    u8 r, g, b, a, er, eg, eb;
-    u8 unknown_11[3];
-    f32 field_14;
-    f32 field_18;
-    u8 unknown_1C[0x1C];
-    s32 field_38[3];
-    u8 unknown_44[4];
-    Fragment79RadialNode nodes[20];
-} Fragment79RadialState;
 extern u8 *D_84187530;
 void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha, f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
@@ -529,8 +473,6 @@ void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 a
     guMtxXFMF(sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }
 
-extern void func_84109780(void *);
-extern void Radial20_UpdateNodes(Fragment79RadialState *);
 void Radial20_UpdateNodes(Fragment79RadialState *state) {
     Fragment79RadialVector *anchor_position;
     Fragment79RadialNode *node;
@@ -625,7 +567,6 @@ void Radial20_UpdateNodes(Fragment79RadialState *state) {
     }
 }
 
-typedef struct Radial20Complete_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; s16 unk_008; u8 pad_00A[0x3E]; Radial20Node_79 unk_048[20]; } Radial20Complete_79;
 extern void func_84169DBC(s16);
 s32 func_8415DAE4(void) {
     s32 i;
@@ -649,23 +590,11 @@ s32 func_8415DAE4(void) {
     return -1;
 }
 
-typedef struct { u8 r, g, b, a; } Fragment79RadialRenderRGBA;
-typedef struct {
-    s16 active, resource, age, duration, type;
-    Fragment79RadialRenderRGBA color;
-    Fragment79StripRGB environment_color;
-    u8 unknown_11[3];
-    f32 field_14, field_18;
-    Vtx *vertices;
-    u8 unknown_20[40];
-    Fragment79RadialNode nodes[20];
-} Fragment79RadialRenderState;
 extern Gfx D_84187538[], D_841875C0[];
 extern u8 D_84187610[], D_84187614[], D_84187618[];
 extern void AuxiliaryEffect_Spawn(s16, f32, f32, f32, s16, f32);
 extern Gfx *AuxiliaryEffect_Draw(s16, Gfx *);
 extern void * Gfx_AllocDisplayList(s32);
-extern void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 Gfx *Radial20_Draw(Gfx *display_list) {
     s32 slot_index;
     s32 x;

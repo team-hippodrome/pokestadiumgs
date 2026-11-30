@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment62.h"
 
 
 #ifdef VERSION_US
@@ -28,7 +29,6 @@ void func_86C00070(void) {
 
 extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32 arg0);
-s32 func_86C002C4(void);
 
 s32 func_86C000B4(s32 arg0) {
     s32 var_s0 = arg0;
@@ -101,7 +101,6 @@ M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
-void func_86C00148(void);
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern M2C_UNK D_1000000;

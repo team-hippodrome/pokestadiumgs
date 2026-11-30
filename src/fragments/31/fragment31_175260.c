@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -142,12 +143,6 @@ s32 func_88202158(u8 *arg0, s32 arg1) {
 
 // Same 12-byte layout as LabPCStorageList in
 //@src/fragments/31/fragment31_1736F0.c
-typedef struct LabPCStorageList {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} LabPCStorageList;
 
 extern LabPCStorageList D_88234630[];
 extern s32 func_88A01074(u8, s32, s32);
@@ -187,7 +182,6 @@ s32 func_882025B4(u32 mode, u8 slot) {
 
 extern s32 func_80063754(s32);
 extern u8 *func_8820137C(u8 *);
-extern void func_88203A58(u8 *);
 extern void func_88203ED8(u8 *, s32);
 extern void func_88A017B4(u8, s16);
 
@@ -232,13 +226,7 @@ void func_882026A4(u8 *arg0, s32 arg1) {
 // Color triple consumed by func_88000510/func_880006E0; same layout and name as the
 // Color88217F70 typedef used by matched fragment 31 code.
 //@src/fragments/31/fragment31_189760.c
-typedef struct Color88217F70 {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color88217F70;
 
-extern u8 func_88201FE0(u8 *);
 extern s32 func_88A008CC(u8 *);
 extern void func_880006E0(Color88217F70 *);
 extern Color88217F70 *func_88000510(Color88217F70 *, s8);
@@ -325,10 +313,6 @@ extern u8 func_88A007BC(s32 arg0);
 extern void func_88A014C8(s32 arg0, u8 arg1, s8 arg2);
 extern void func_88A015A0(s32 arg0);
 
-typedef struct {
-    u8 unk_00;
-    u8 unk_01;
-} BagEntry;
 
 
 
@@ -433,7 +417,6 @@ void func_88202F0C(u8 *arg0) {
     }
 }
 
-extern void func_88202F0C(u8 *);
 void func_88202FA0(void *a0, u8 *a1) {
     *(u8 *)((u8 *)a0 + 9) = *(u8 *)a1;
     *(s32 *)((u8 *)*(void **)a0 + 0xC) = 1;
@@ -541,13 +524,11 @@ s32 func_88202FD4(u8 *arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_882033B0 begin */
-extern u8 func_88201FE0(u8 *);
 extern s32 func_88202158(u8 *, s32);
 extern void func_88902BE0(u8 *, u8);
 extern s32 func_80061B88(s32, u16);
 extern u8 func_80062E4C(u8);
 extern s32 func_8800005C(void);
-extern void func_88202F0C(u8 *);
 extern s8 D_889041A0;
 
 

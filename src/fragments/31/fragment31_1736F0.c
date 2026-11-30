@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -105,26 +106,8 @@ extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_8006229C(u8 *);
 extern void func_88200470(s32, u8);
 
-typedef struct BoxEntry58 {
-    u8 unk_00[8];
-    u8 data[0x58];
-} BoxEntry58;
 
-typedef struct Box {
-    u8 unk_00[0xC];
-    s32 changed;
-    BoxEntry58 **entries;
-    u8 unk_14;
-    u8 count;
-} Box;
 
-typedef struct BoxGroup {
-    s32 type;
-    s32 port;
-    u8 unk_08[4];
-    Box **boxes;
-    u8 count;
-} BoxGroup;
 
 
 
@@ -258,12 +241,6 @@ s32 func_882007B0(void) {
     return result;
 }
 
-typedef struct LabPCStorageList {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} LabPCStorageList;
 
 extern s8 D_88006868;
 extern LabPCStorageList D_88234630[];
@@ -399,10 +376,6 @@ s32 func_88200BC4(void) {
 }
 
 /* mkdraft:func_88200D04 begin */
-extern s32 func_882005F8(void);
-extern s32 func_882007B0(void);
-extern s32 func_882009D4(void);
-extern s32 func_88200BC4(void);
 
 
 
@@ -486,10 +459,6 @@ extern s8 **D_88234670[];
 extern void func_80053584(s32 slot, void *text);
 extern s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text);
 
-typedef struct unk_D_88A01C30_20_entry {
-    /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ u8 unk_04;
-} unk_D_88A01C30_20_entry;
 
 // Copies the name tables that func_88204080 filled in D_88234670 back into the Game
 // Boy save. Pass 0, gated by bit 0x40 of D_882345E0, writes Gen 2 box names through
@@ -532,8 +501,6 @@ void func_88200EDC(void) {
 extern s8 D_88006868;
 extern void func_88A0057C(void);
 extern void func_88A01990(void);
-extern void func_88200DCC(void);
-extern void func_88200EDC(void);
 extern s32 func_8005B120(s32);
 extern void func_8005ADD8(s32);
 extern void GbSave_RequirePakPresent(s32);

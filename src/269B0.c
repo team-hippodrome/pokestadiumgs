@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include "269B0.h"
 
 #ifdef VERSION_US
 
@@ -9,14 +10,6 @@ extern u8 D_800D1910;
 // Bitfield view of the packed state word at D_800D1930. Big-endian bit order
 // puts top at bit 31, mode at bits 28..30, clr at 26..27, en0 at 25, en1 at 24
 // and low at bits 0..23.
-typedef struct {
-    u32 top : 1;
-    u32 mode : 3;
-    u32 clr : 2;
-    u32 en0 : 1;
-    u32 en1 : 1;
-    u32 low : 24;
-} unk_D_800D1930;
 
 
 

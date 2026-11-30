@@ -1,23 +1,12 @@
 #include "global.h"
+#include "fragment51.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    s32 words[3];
-} Fragment51Vec3;
 extern u8 *D_863075D8;
 extern s32 func_80001FF0(void);
 extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
-typedef struct {
-    /* 0x0000 */ u8 unk_0000[0x8F34];
-    /* 0x8F34 */ f32 ballSpeed;
-    /* 0x8F38 */ f32 smashDecay;
-    /* 0x8F3C */ Fragment51Vec3 unk_8F3C;
-    /* 0x8F48 */ s32 goalScore;
-    /* 0x8F4C */ s32 time;
-    /* 0x8F50 */ u8 unk_8F50;
-} Fragment51SettingsState;
 void func_86303C00(Fragment51Vec3 *arg0) {
     ((Fragment51SettingsState *)D_863075D8)->ballSpeed = 4.0f;
     ((Fragment51SettingsState *)D_863075D8)->smashDecay = 1.0f;
@@ -33,10 +22,6 @@ void func_86303C00(Fragment51Vec3 *arg0) {
 }
 
 extern u8 *D_863075D8;
-typedef struct unk_func_86303E54 {
-    u8 unk_00[0x8F51];
-    u8 unk_8F51_flag : 1;
-} unk_func_86303E54;
 
 extern void *D_80087208;
 extern void func_87F04894(void);

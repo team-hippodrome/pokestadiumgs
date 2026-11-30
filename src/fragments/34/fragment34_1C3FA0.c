@@ -1,22 +1,10 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment34.h"
 
 #ifdef VERSION_US
 /* Runtime menu allocated by func_88507FA8 (48 bytes). */
-typedef struct F34ConfirmMenu {
-    void *windows[6];
-    s32 mode;
-    s8 selection;
-    s16 timer;
-    s32 transition;
-    s16 values[5];
-} F34ConfirmMenu;
 
-typedef struct MenuResult {
-    s32 state;
-    s32 unk_04;
-    s32 unk_08;
-} MenuResult;
 
 extern void Util_Free(s32);
 extern s32 D_880068B4;
@@ -482,7 +470,6 @@ extern s32 func_80048E30(s32, s32, s32, s32, s32);
 extern void func_8004AF18(s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 #define GFXW(a, b) do { Gfx *_g = D_800D0510++; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)
-typedef struct { u8 b[20]; } Ent8850779C;
 void func_8850779C(void) {
     static s16 D_8850D2D0 = 0;
     u8 *q;
@@ -597,7 +584,6 @@ extern u8 D_8800ED50[];
 
 
 
-extern void func_8850779C(void);
 
 void func_88507FA8(s32 arg0) {
     s32 i;

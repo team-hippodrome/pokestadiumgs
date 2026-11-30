@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment51.h"
 
 
 #ifdef VERSION_US
@@ -141,10 +142,6 @@ u8 *arg0;
 }
 
 /* mkdraft:func_86305FD8 begin */
-typedef struct unk_func_86304ACC {
-    f32 x;
-    f32 y;
-} unk_func_86304ACC;
 
 // arg1 is the position the delta is measured from, arg3 receives that delta
 // and arg4 its length, replaced by 21 - length when it returns 1.
@@ -155,11 +152,6 @@ s32 func_86304ACC(void *, unk_func_86304ACC *, unk_func_86304ACC *, unk_func_863
 
 // Approach targets: each entry is an index into the position table D_863071F0
 // (vector_index * 8) followed by the target's own direction vector.
-typedef struct unk_D_863072B8 {
-    u8 vector_index;
-    char unk01[3];
-    unk_func_86304ACC dir;
-} unk_D_863072B8;
 
 extern unk_D_863072B8 D_863072B8[];
 // Entry count for D_863072B8.

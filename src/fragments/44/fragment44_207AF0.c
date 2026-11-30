@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -171,16 +172,7 @@ extern s32 func_8AF19AC4(u8);
 extern s32 func_8AF19B40(u8);
 extern s32 *func_8AF19880(s16);
 extern s32 *func_8AF198C4(s16);
-extern u8 *func_8AF19908(u8 *);
-extern u8 *func_8AF19970(u8 *);
 
-typedef struct Unk8AF19CB0 {
-    u8 unk0;
-    u8 unk1;
-    u8 pad[2];
-    void *unk4;
-    void *unk8;
-} Unk8AF19CB0;
 
 
 
@@ -232,7 +224,6 @@ void func_8AF19CB0(s16 arg0, s16 arg1) {
     }
 }
 
-void func_8AF19CB0(s16 arg0, s16 arg1);
 
 void func_8AF19E24(s16 arg0) {
     func_8AF19CB0(arg0, 6);
@@ -247,7 +238,6 @@ void func_8AF19E50(s16 arg0) {
 extern s32 func_8AF19BDC(u8);
 extern s32 func_8AF19AC4(u8);
 extern s32 *func_8AF19880(s16);
-extern u8 *func_8AF19908(u8 *);
 extern s32 *func_8AF199D8(s16);
 
 
@@ -300,7 +290,6 @@ u8 *func_8AF19E7C(u8 *arg0, s32 arg1, u16 arg2, s16 arg3)
 extern s32 func_8AF19BDC(u8);
 extern s32 func_8AF19B40(u8);
 extern s32 *func_8AF198C4(s16);
-extern u8 *func_8AF19970(u8 *);
 extern s32 *func_8AF199D8(s16);
 
 
@@ -404,14 +393,12 @@ void func_8AF1A1B8(s16 arg0, s16 arg1) {
 }
 
 extern void *func_8004C874(s32, s32);
-extern s32 func_8AF19BA0(s32 arg0);
 extern s32 func_8004C54C(s32 index,s32 value);
 extern s32 func_8004C594(s32 index,s32 value);
 extern u8 func_80062D5C(u8 arg0);
 extern u8 func_80062D98(u8 arg0);
 extern u8 func_80062DD4(u8 arg0);
 extern u8 func_80062E10(u8 arg0);
-extern s32 func_8AF00020(void);
 extern s16 func_8AF01530(s16 arg0);
 extern int sprintf(char *, const char *, ...);
 extern void *D_8AF3517C;
@@ -691,12 +678,6 @@ extern void func_8AC06220(void *, u16);
 extern void *D_8AF263C0;
 extern void func_8AF00130(s32);
 
-typedef struct {
-    /* 0x0 */ s16 pos;
-    /* 0x2 */ s16 top;
-    /* 0x4 */ s16 dir;
-    /* 0x6 */ s16 unk[4];
-} ScrollState; // size = 0xE
 // The list scroll state at 0x8AF357C0 (the D_8AF357C0/C2/C4 externs used by
 // the other functions in this file name its fields). It is this file's only
 // .bss, pinned at that address in linker_scripts/us/datamig_bss.ld. As a sized
@@ -940,7 +921,6 @@ extern void *D_8AF263C0;
 extern s32 func_8AC06400(u8 *, u8 *);
 extern void func_8AF00130(s32);
 extern void func_8AF1BB84(s32);
-extern void func_8AF1B4DC(void);
 
 
 

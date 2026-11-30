@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment14.h"
 
 
 #ifdef VERSION_US
@@ -10,7 +11,6 @@ extern s32 func_81601FA0(u8);
 extern s32 func_81601980(s32 *, s32);
 extern void func_81601D24(s32, s32);
 extern f32 func_816092FC(void);
-extern s32 func_8130CE30(u8 *);
 s32 func_8130CE3C(u8 *arg0) {
     s32 result;
     u8 selector;
@@ -32,7 +32,6 @@ extern s32 func_81601FA0(u8);
 extern s32 func_81601980(s32 *, s32);
 extern void func_81601D24(s32, s32);
 extern f32 func_816092FC(void);
-extern s32 func_8130CE30(u8 *);
 s32 func_8130CEAC(u8 *arg0) {
     s32 result;
     if ((arg0[0x35] == 1) || (func_8130CE30(arg0) == 0)) {
@@ -54,12 +53,6 @@ s32 func_8130CEAC(u8 *arg0) {
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 extern void func_816072FC(void *arg0);
-typedef struct unk_func_8130D45C {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-    s16 unk_06;
-} unk_func_8130D45C;
 
 /* mkdraft:func_8130CEF0 begin */
 extern f32 (*D_8160BD18)(f32);
@@ -363,15 +356,10 @@ extern void func_81603C84(s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern s32 func_816087C8(u8 *);
 extern void *func_8004B7A4(s32);
-extern s32 func_8130CE3C(u8 *);
 extern u8 func_8006397C(s32);
 extern s32 func_80063270(u8);
 extern u8 func_800639C0(s32);
 extern void func_81607408(void);
-extern void func_8130D4E0(u8 *, s16 *);
-extern void func_8130D6A4(u8 *);
-extern void func_8130DA04(u8 *, void *);
-extern f32 func_8130D340(u8 *, unk_func_8130D45C *);
 extern void func_81606304(s32, s32, s32, s32, s32);
 extern void func_81602DA4(s32);
 extern s32 D_813120C4, D_813120C8, D_813120CC, D_813120D0, D_813120D4;
@@ -579,14 +567,8 @@ void func_8130EA8C(u8 *arg0, u8 *arg1) {
     }
 }
 // The 0x20-byte record func_8130EB04 copies to +0x3C (func_81601A38 initializes it otherwise).
-typedef struct unk_D_8130EB04 {
-    /* 0x00 */ s32 unk_00[8];
-} unk_D_8130EB04; // size = 0x20
 extern void func_8130F5AC(u8 *arg0);
 extern void func_81601A38(void *, s32);
-extern s32 func_8130CE3C(u8 *arg0);
-extern s32 func_8130CEAC(u8 *arg0);
-extern void func_8130EA8C(u8 *arg0, u8 *arg1);
 void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5,
                    unk_func_8130D45C *arg6, s32 arg7) {
     *(s32 *)(arg0 + 4) = arg7;
@@ -785,7 +767,6 @@ void func_8130EF88(u8 *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern s32 func_8130CE30(u8 *arg0);
 void func_8130F09C(u8 *arg0) {
     f32 step = func_816092FC();
     *(f32 *)(arg0 + 0x2C) += step;
@@ -854,7 +835,6 @@ void func_8130F270(u8 *arg0) {
 }
 
 extern void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height);
-extern void func_8130EC9C(u8 *arg0);
 extern s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1);
 // FAKE: func_80042F94 is void at its definition (src/43700.c); an int return reserves v0
 // across this call, and the countdown local read from arg0+0x70 then takes v1.
@@ -951,7 +931,6 @@ s16 func_8130F578(u8 *arg0, s32 *arg1) {
     return result;
 }
 
-extern void Fragment14_BeginGridClose(u8 *arg0);
 void func_8130F5AC(u8 *arg0) {
     u8 *target;
     switch (arg0[0x34]) {

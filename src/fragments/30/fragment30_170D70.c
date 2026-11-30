@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment30.h"
 
 
 #ifdef VERSION_US
@@ -23,12 +24,6 @@ struct unk_func_88103D30 {
 // A cursor list: func_88002720 moves cursor with the D-pad within [0, count). func_88103BB8 frees
 // count pointers from the arrays at unk_D_88104EA0.unk_38 (lists[0]) and unk_3C (lists[1]).
 //@src/fragments/29/fragment29_168330.c
-typedef struct {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ u16 count;
-    /* 0x06 */ s16 cursor;
-    /* 0x08 */ u8 unk_08[8];
-} unk_D_88104EA0_list; // size = 0x10
 
 typedef struct {
     /* 0x000 */ u8 unk_00[12];
@@ -126,9 +121,7 @@ extern void func_8005ADD8(s32);
 extern void func_80054A24(u8, s32);
 extern void func_80052ECC(s32);
 extern s32 func_80054E48(s32);
-extern void func_881038A0(void);
 extern void func_88A0057C(void);
-extern void func_881000B8(void);
 
 
 
@@ -209,7 +202,6 @@ void func_88103BB8(void) {
     Util_Free(D_88104EA0);
 }
 
-extern void func_88103BB8(void);
 extern s32 D_880068B4;
 void func_88103CAC(void) {
     Input_SetRepeatController(D_80087200);
@@ -240,12 +232,6 @@ void func_88103D30(unk_func_88103D30 *arg0) {
     arg0->unk_0C = 1;
 }
 
-typedef struct {
-    /* 0x00 */ u8 unk_00[16];
-    /* 0x10 */ u8 unk_10;
-    /* 0x11 */ u8 unk_11[19];
-    /* 0x24 */ u8 unk_24;
-} unk_D_88A01C30;
 
 extern s8 D_88006868;
 extern s8 D_8800EF40;
@@ -254,7 +240,6 @@ extern unk_D_88A01C30 *D_88A01C30;
 extern unk_func_88103D30 *D_88A01C34;
 extern void func_88002720(s16 *cursor, u16 count, void *arg2);
 extern s32 func_8005A228(s8);
-extern s32 func_88103A64(void);
 // Per-frame update. unk_16C counts up to 2 and then runs the func_8005A228 checks on port
 // D_88006868 that set the result byte unk_16F; with unk_16C 0 it handles input: after
 // func_88103D30 set unk_164, A, B or a D-pad button (0xCF00) clears it; otherwise B and A
@@ -496,13 +481,9 @@ extern s32 func_8800005C(void);
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
-extern void func_88103DC8(void);
 extern void func_88104214(void);
 extern s32 D_880068B4;
 extern u8 D_88000E4C[];
-typedef struct {
-    u8 unk_00[0x4C];
-} unk_D_8800ED50;
 extern unk_D_8800ED50 D_8800ED50[];
 
 

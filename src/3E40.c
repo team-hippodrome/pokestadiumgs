@@ -1,4 +1,5 @@
 #include "global.h"
+#include "3E40.h"
 
 
 #ifdef VERSION_US
@@ -79,18 +80,6 @@ void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color) {
     *dlist = gfx;
 }
 
-typedef struct PoolBlock3280 PoolBlock3280;
-typedef struct PoolState3280 PoolState3280;
-typedef struct Pool3280 {
-    OSMesg msgs[1];
-    OSMesgQueue queue;
-    s32 available;
-    PoolBlock3280 *start;
-    PoolBlock3280 *end;
-    PoolBlock3280 *listHeadL;
-    PoolBlock3280 *listHeadR;
-    PoolState3280 *mainState;
-} Pool3280;
 
 extern Pool3280 *func_80002DF0(void);
 extern s32 main_pool_get_available(void);
