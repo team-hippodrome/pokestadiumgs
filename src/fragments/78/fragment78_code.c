@@ -73,15 +73,6 @@ void func_8F900200(u8 *arg0, s32 arg1) {
     }
 }
 
-extern s32 D_8F901530;
-extern u16 D_8F901534[][17];
-extern u8 D_8F901630;
-extern s32 D_8F911630;
-extern s32 D_8F911634;
-extern s32 D_8F911638;
-extern s32 D_8F91163C;
-extern s32 D_8F911644;
-extern s32 D_8F911648;
 extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
 extern void func_800088DC(void);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
@@ -128,9 +119,6 @@ void func_8F900284(void)
   }
 }
 
-extern u8 D_8F901630;
-extern s32 D_8F91163C;
-extern s32 D_8F911664;
 
 void func_8F900574(void) {
     D_8F911664 = (s32) *(&D_8F901630 + D_8F91163C);
@@ -141,8 +129,6 @@ void func_8F900594(void) {
     *(&D_8F901630 + D_8F91163C) = (s8) D_8F911664;
 }
 
-extern s32 D_8F911630;
-extern s32 D_8F911634;
 extern void func_8F900574(void);
 void func_8F9005B4(void) {
     s32 value;
@@ -226,7 +212,6 @@ s32 func_8F900690(void) {
 extern s32 func_8F900690(void);
 extern void func_8F9000D0(void);
 extern void func_8F900594(void);
-extern s32 D_8F911648;
 s32 func_8F90083C(void) {
     s32 sp1C;
     s32 var_v0;
@@ -250,12 +235,10 @@ s32 func_8F90083C(void) {
     return 1;
 }
 
-extern u8 D_8F901630;
 extern void func_8005B140(s32);
 extern u8 func_8005D92C(s32);
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 extern void GbSave_RequirePakPresent(s32);
-extern u32 D_8F911640;
 
 // Same code as func_8F900968 with GbPak_ReadCommand instead of GbPak_WriteCommand;
 // GS also sets D_8F911640 to 0xFF80 (0x10000-byte read) or 0x7F80 (0x8000-byte read).
@@ -288,8 +271,6 @@ s32 func_8F900968(s32 arg0) {
     return result;
 }
 
-extern s32 D_8F911644;
-extern u16 D_8F901534[][17];
 s32 func_8F9009E8(void) {
     s32 result = 1;
 
@@ -308,8 +289,6 @@ s32 func_8F9009E8(void) {
 }
 
 /* mkdraft:func_8F900A6C begin */
-extern s16 D_8F90159C;
-extern s16 D_8F9015A0;
 
 
 
@@ -481,9 +460,6 @@ u16 func_8F900A6C(s32 arg0) {
 }
 /* mkdraft:func_8F900A6C end */
 
-extern s32 D_8F911644;
-extern u16 D_8F901534[][17];
-extern s32 D_8F901530;
 extern u16 func_8F900A6C(s32);
 extern s32 func_8F9009E8(void);
 extern s32 D_80087200;
@@ -520,13 +496,6 @@ s32 func_8F900F14(void) {
     return result;
 }
 
-extern s32 D_8F911630;
-extern s32 D_8F911634;
-extern s32 D_8F911638;
-extern s32 D_8F91163C;
-extern u32 D_8F911640;
-extern s32 D_8F911648;
-extern s32 D_8F901530;
 extern void func_8F9005B4(void);
 extern u16 func_8F900A6C(s32);
 extern s32 D_80087200;
@@ -613,7 +582,6 @@ extern s32 func_8F900F14(void);
 extern s32 func_8F901078(void);
 extern s32 func_8F90083C(void);
 extern void func_80008648(void);
-extern s32 D_8F911648;
 void func_8F90132C(void) {
     s32 var_s0;
     s32 var_v0;
@@ -644,12 +612,6 @@ void func_8F90132C(void) {
 extern void Input_SetRepeatController(s32);
 extern s32 func_8F9008D0(s32);
 extern s32 D_80087200;
-extern s32 D_8F911630;
-extern s32 D_8F911634;
-extern s32 D_8F911638;
-extern s32 D_8F911644;
-extern s32 D_8F911648;
-extern s32 D_8F911668;
 void func_8F9013E4(s32 arg0) {
     D_8F911668 = arg0;
     D_8F911648 = 0;

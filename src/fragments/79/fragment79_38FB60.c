@@ -7,7 +7,6 @@ extern u8 *D_84193DD0;
 extern void func_8411FEE8(u16);
 extern void func_841125F4(s32, s32);
 extern s32 func_8003570C(void);
-extern u16 D_84183C60[];
 extern u8 *D_841911E0;
 extern void func_84111348(s32, s32);
 extern void func_8410B578(f32);
@@ -56,8 +55,6 @@ s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2) {
     return 1;
 }
 
-extern f64 D_84189C30;
-extern f64 D_84189C38;
 void func_841203B4(f32 *arg0, f32 arg1, f32 arg2) {
     f32 temp_fv0;
     f64 temp_fv1;
@@ -82,7 +79,6 @@ void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2) {
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
-extern f32 D_84189C40;
 void BattleAnim_InitSwayOffset(void *arg0, f32 arg1, s16 arg2) {
     (*(f32 *)((u8 *)(arg0) + (0x608))) = arg1;
     (*(f32 *)((u8 *)(arg0) + (0x5F8))) = D_80088E50[(u16) arg2 >> 4] * arg1;
@@ -113,8 +109,6 @@ typedef struct unk_func_841204BC {
 } unk_func_841204BC;
 extern f32 Math_StepToF(f32, f32, f32, f32);
 extern void Vec3f_AddInPlace(f32 *, f32 *);
-extern f32 D_84189C44;
-extern f32 D_84189C48;
 void func_841204BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     f32 sp54;
     f32 sp50;
@@ -210,8 +204,6 @@ extern void func_8411EF08(u8 *arg0);
 extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
-extern f32 D_84189C4C;
-extern f32 D_84189C54;
 void func_84120960(void *arg0, void *arg1) {
     f32 f1;
     (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
@@ -253,8 +245,6 @@ extern void func_8411EF08(u8 *arg0);
 extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern void func_8410B578(f32 arg0);
 extern u8 *D_84193DD0;
-extern f32 D_84189C58;
-extern f32 D_84189C60;
 void func_84120AC4(void *arg0, void *arg1) {
     f32 f1;
     (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
@@ -308,7 +298,6 @@ extern void BattleAnim_InitActorFromActionFlags(u8 *);
 extern s32 func_8411E164(s32 arg0);
 extern void func_841125F4(s32, s32);
 extern void func_8410B578(f32 arg0);
-extern f32 D_84189C70;
 extern void BattleAnim_InitSwayOffset(void *, f32, s16);
 void func_84120CA4(void *arg0, void *arg1) {
     (*(s16 *)((u8 *)(arg1) + (0x7EA))) = 0;
@@ -440,7 +429,6 @@ void func_84120F5C(u8 *arg0, s16 step) {
 /* mkdraft:func_84120F5C end */
 
 extern void BattleAnim_InitSwayOffset(void *, f32, s16);
-extern f32 D_84183C90;
 void func_841210CC(s32 arg0) {
     Vec3f_SetComponentsDuplicate(arg0 + 0x5E4, 0.0f, 0.0f, 0.0f);
     Vec3f_SetComponentsDuplicate(arg0 + 0x5F0, 0.0f, 0.0f, 0.0f);
@@ -480,7 +468,6 @@ void func_84121260(void *arg0) {
 
 extern s32 func_8411E1D4(s32);
 extern s32 func_841211CC(void *, s16, s16);
-extern f64 D_84189C68;
 extern s32 D_84191208;
 void BattleAnim_UpdateStagedTurn(u8 *arg0) {
     f32 remaining;
@@ -542,9 +529,6 @@ extern s32 func_8411E1D4(s32);
 extern s32 func_841211CC(void *, s16, s16);
 extern void func_841204BC(void *, s32, s32, s32, f32);
 extern void func_841203B4(f32 *, f32, f32);
-extern f64 D_84189C78;
-extern f32 D_84189C74;
-extern f32 D_84189C80;
 extern s32 D_84191208;
 
 
@@ -776,17 +760,11 @@ void func_84121CAC(u8 *arg0) {
     }
 }
 
-extern f32 D_84183CC0[];
 
-extern f32 D_84183CCC[];
 
-extern f32 D_84189C84;
 
-extern f32 D_84189C88;
 
-extern f32 D_84189C8C;
 
-extern f32 D_84189C90;
 
 extern void func_84121DE8(u8 *);
 
@@ -856,12 +834,6 @@ void func_8412230C(u8 *arg0) {
     }
 }
 
-extern f32 D_84183CF0[];
-extern f32 D_84183CE4[];
-extern f32 D_84189C94;
-extern f32 D_84189C98;
-extern f32 D_84189C9C;
-extern f32 D_84189CA0;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void BattleAnim_Vec3fSetPolarXZ(void *, f32, s16);
@@ -924,9 +896,6 @@ void func_84122448(u8 *arg0) {
 
 void func_84122990(u8 *arg0) {}
 
-extern f64 D_84189CA8;
-extern f32 D_84189CB0;
-extern f32 D_84189CB4;
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_84122998(void *arg0) {
     f32 rate;
@@ -952,7 +921,6 @@ void BattleAnim_UpdateTerrainPose(u8 *arg0) {
     *(s16 *)(arg0 + 30) = (s16)slope * 182;
 }
 
-extern f32 D_84189CB8;
 void func_84122A78(void *arg0) {
     (*(s16 *)((u8 *)arg0 + 0x5FC)) = 0x16C; (*(s16 *)((u8 *)arg0 + 0x5FE)) = 0; (*(s16 *)((u8 *)arg0 + 0x600)) = 0;
     (*(f32 *)((u8 *)arg0 + 0x60C)) = D_84189CB8;
@@ -964,8 +932,6 @@ void func_84122A78(void *arg0) {
 }
 
 /* mkdraft:func_84122AB8 begin */
-extern f32 D_84189CBC;
-extern f32 D_84189CC0;
 extern f32 D_80087E50[];
 
 
@@ -1019,7 +985,6 @@ void func_84122AB8(u8 *arg0) {
 }
 /* mkdraft:func_84122AB8 end */
 
-extern f32 D_84189CC4;
 
 void func_84122C94(void *arg0) {
     f32 temp_fv0;
@@ -1034,8 +999,6 @@ void func_84122C94(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (0x5F8))) = (f32) (*(f32 *)((u8 *)(arg0) + (0x38)));
 }
 
-extern f32 D_84189CC8;
-extern f32 D_84189CCC;
 extern f32 D_80087E50[];
 void func_84122CCC(void *arg0)
 {
@@ -1103,14 +1066,6 @@ extern S1_Vec3f D_84183D00;
 extern S1_Vec3f D_84183D14;
 extern ActorMotionRotation D_84183D0C;
 extern ActorMotionRotation D_84183D20;
-extern f32 D_84193F90;
-extern f32 D_84193F94;
-extern f32 D_84193F98;
-extern f32 D_84193F9C;
-extern f32 D_84189CD0;
-extern f32 D_84189CD4;
-extern f32 D_84189CD8;
-extern f32 D_84189CDC;
 extern void MtxF_SetRotationTranslationF(void *, void *, void *);
 extern s32 func_8411E1D4(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -1136,9 +1091,6 @@ void BattleAnim_InitSignedRotatedMotion(u8 *arg0) {
     *(f32 *)(arg0 + 1516) = -position.z;
 }
 
-extern f32 D_84193F90;
-extern f32 D_84193F98;
-extern f32 D_84193F9C;
 void func_84123034(u8 *arg0) {
     *(f32 *)(arg0 + 0x5F0) *= D_84193F90;
     *(f32 *)(arg0 + 0x5F8) *= D_84193F90;
@@ -1183,15 +1135,6 @@ void BattleAnim_InitRotatedMotion(u8 *arg0) {
 
 
 extern f32 Math_StepToF(f32, f32, f32, f32);
-extern f32 D_84189CE0;
-extern f32 D_84189CE4;
-extern f32 D_84189CE8;
-extern f32 D_84189CEC;
-extern f32 D_84189CF0;
-extern f32 D_84189CF4;
-extern f32 D_84193F90;
-extern f32 D_84193F98;
-extern f32 D_84193F9C;
 void BattleAnim_UpdateRotatedMotion(u8 *arg0) {
     f32 step;
     f32 result;
@@ -1230,19 +1173,10 @@ void BattleAnim_UpdateRotatedMotion(u8 *arg0) {
 
 extern S1_Vec3f D_84183D28;
 extern ActorMotionRotation D_84183D34;
-extern f32 D_84189CF8;
-extern f32 D_84189CFC;
-extern f32 D_84189D00;
-extern f32 D_84189D04;
-extern f32 D_84189D08;
 extern void MtxF_SetRotationTranslationF(void *, void *, void *);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 func_8411E1D4(s32);
 extern s32 D_84191208;
-extern f32 D_84193F90;
-extern f32 D_84193F94;
-extern f32 D_84193F98;
-extern f32 D_84193F9C;
 void BattleAnim_InitAuxiliaryGravityMotion(u8 *arg0) {
     S1_MtxF matrix;
     S1_Vec3f translation = D_84183D28;
@@ -1274,8 +1208,6 @@ void BattleAnim_InitAuxiliaryGravityMotion(u8 *arg0) {
 }
 
 
-extern f32 D_84193F98;
-extern f32 D_84193F9C;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void BattleAnim_UpdateAuxiliaryGravityMotion(u8 *arg0) {
     *(f32 *)(arg0 + 1512) = -1.0f;
@@ -1306,7 +1238,6 @@ void BattleAnim_UpdateAuxiliaryGravityMotion(u8 *arg0) {
     }
 }
 
-extern f32 D_84189D0C;
 
 void func_84123828(void *arg0) {
     (*(s16 *)((u8 *)(arg0) + (0x600))) = 0x71C;
@@ -1317,7 +1248,6 @@ void func_84123828(void *arg0) {
 }
 
 /* mkdraft:func_84123858 begin */
-extern f32 D_84189D10;
 
 void func_84123858(void *arg0) {
     s16 angle;
@@ -1362,7 +1292,6 @@ void func_8412391C(void *arg0) {
 void func_841239E0(u8 *arg0) {}
 
 extern f32 func_8415BCD8(void);
-extern f32 D_84189D2C;
 extern void func_841203B4(f32 *arg0, f32 arg1, f32 arg2);
 void func_841239E8(void *arg0)
 {
@@ -1385,7 +1314,6 @@ extern s32 D_8419120C;
 extern void func_8411FEE8(u16);
 extern void func_841125F4(s32, s32);
 extern s32 func_8003570C(void);
-extern u16 D_84183C60[];
 extern u8 *D_841911E0;
 extern void func_84111348(s32, s32);
 void func_84123A90(void *arg0) {
@@ -1400,7 +1328,6 @@ void func_84123A90(void *arg0) {
 /* mkdraft:func_84123B08 begin */
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
-extern f32 D_84189D30;
 extern u8 *D_841911E0;
 extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
 extern void func_8411F1AC(u8 *, f32 *);
@@ -1482,12 +1409,9 @@ void BattleAnim_UpdateTimedOscillation(u8 *arg0) {
 
 }
 
-extern f32 D_84189D34;
 void func_84123E74(u8 *arg0) { f32 v = *(f32 *)(arg0 + 0x34); f32 s = D_84189D34; *(f32 *)(arg0 + 0x5E8) = v + v; *(f32 *)(arg0 + 0x5EC) = *(f32 *)(arg0 + 0x38) * s;*(f32 *)(arg0 + 0x5E4) = *(f32 *)(arg0 + 0x30) * s;*(u8 *)(arg0 + 0x623) = 0; *(f32 *)(arg0 + 0x60C) = 0.0f; }
 
 extern f32 Math_StepToF(f32, f32, f32, f32);
-extern f32 D_84189D38;
-extern f32 D_84189D3C;
 void func_84123EB0(u8 *arg0) {
     *(s8 *)(arg0 + 0x623) = *(s8 *)(arg0 + 0x623) + 1;
     if (*(s8 *)(arg0 + 0x623) >= 0xF) {

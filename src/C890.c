@@ -27,11 +27,6 @@ typedef struct {
     s16 chromaDcPred1;
     s16 chromaDcPred2;
 } JpegMcuState;
-extern u8 *D_800D1210;
-extern s32 D_800D1214;
-extern u8 D_800D1218;
-extern u8 Jpeg_LastByteWasFF;
-extern u32 D_800D121C;
 extern s32 Jpeg_DecodeBlock(JpegHuffmanTable *, JpegHuffmanTable *, s16 *, s16 *);
 extern s32 Jpeg_DecodeHuffmanSymbol(JpegHuffmanTable *, s16 *, s8 *);
 extern u16 Jpeg_ReadBits(u8);

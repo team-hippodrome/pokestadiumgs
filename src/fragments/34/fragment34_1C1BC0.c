@@ -110,9 +110,6 @@ s16 func_885047B4(u8 *arg0) {
 
 extern void func_8003F018(void *arg0);
 extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern u8 D_88523008[];
-extern s8 D_8852300C[];
-extern s32 D_88523004;
 
 // Fills the four slot records in D_885229B0 (one per player-info entry at D_8850D678) with the
 // entry index and its func_885047B4 readiness code. The entry selected by D_8852300C[0] takes
@@ -212,13 +209,6 @@ extern s32 process_geo_layout(s32 arg0, void *arg1);
 extern void MainPool_FinalizeAllocation(s32 arg0);
 extern s32 func_80064C88(void);
 extern void func_88504828(void);
-extern u8 D_8850D228;
-extern u8 D_8850D25C;
-extern s32 D_88523000;
-extern s32 D_88523004;
-extern u8 D_885229A8;
-extern s8 D_8852300C[];
-extern s8 D_88523009;
 void func_88504A54(void) {
     s32 state;
     state = MainPool_AllocState(main_pool_get_available(), 0);
@@ -249,7 +239,6 @@ extern u16 *func_8004CA60(TextureRenderHeader *);
 extern void func_800459AC(u16 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Phase of the horizontal wobble; bits 4-15 index the D_80087E50 sine table.
-extern u16 D_8850D2BC;
 extern f32 D_80087E50[];
 
 // Draws texture 324 twice: once at x shifted right by the wobble offset, and once mirrored
@@ -285,10 +274,6 @@ void func_88504AF0(s16 x, s16 y) {
 
 
 extern void func_8004AF18(s32 arg0, s16 arg1);
-extern u8 D_885229A8;
-extern s8 D_88523009;
-extern s8 D_8852300A;
-extern u16 D_8850D2C0;
 extern f32 D_80087E50[];
 void func_88504D9C(void) {
     s16 sp1E;
@@ -315,7 +300,6 @@ void func_88504D9C(void) {
     *(s16 *)&D_8850D2C0 = (s16)D_8850D2C0 + 0x1000;
 }
 
-extern s8 D_8852300C[];
 s32 func_88504E94(u8 arg0) {
     return D_8852300C[arg0];
 }
@@ -327,7 +311,6 @@ void func_88504EAC(void) {
 }
 
 extern s32 D_880068B4;
-extern void *D_885229A0;
 extern void Util_Free(void *);
 void func_88504EB8(void) {
     D_880068B4 = 1;
@@ -338,8 +321,6 @@ void func_88504EB8(void) {
 extern u8 D_88000E4C;
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 
-extern void *D_885229A0;
-extern u8 D_8800ED9C[];
 extern u8 D_8800EDE8[];
 
 // Create the two secondary trade-machine panels in func_880048D4 node slots 1 and 2, then give
@@ -448,7 +429,6 @@ void func_88505038(void *arg0, s32 arg1) {
     }
 }
 
-extern s16 D_8850D2C2[];
 extern f32 D_80088E50[];
 extern s32 MathUtil_Random16(void);
 // Bob/sway animation of one slot: unk_00C and unk_018 follow the sine of phase unk_012, the
@@ -500,7 +480,6 @@ void func_88505440(unk_D_885229B0 *arg0) {
 }
 
 extern void func_88505038(void *arg0, s32 arg1);
-extern s8 D_8852300D;
 void func_88505460(void *arg0) {
     s16 value;
     *(s16 *)((u8 *)arg0 + 0x16) = *(s16 *)((u8 *)arg0 + 0x16) - 1;
@@ -531,7 +510,6 @@ void Trade_UpdateBoxSlotShrink(void *arg0)
 }
 
 /* mkdraft:func_885055A0 begin */
-extern u8 D_88523008[];
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 // Per-slot animation step: dispatch on the slot's state word, then push the slot's animation
@@ -615,7 +593,6 @@ void func_88505718(void) {
     }
 }
 
-extern s8 D_8852300A;
 extern void func_88505718(void);
 extern void func_88504EE8(void);
 void func_885057BC(void) {
@@ -631,10 +608,6 @@ extern void func_880002F4(u8 *arg0, s16 arg1);
 extern void func_88004990(u8 slot, u8 amount);
 extern void *D_80087200;
 extern unk_D_885229B0 D_885229B0[];
-extern void *D_885229A0;
-extern u8 D_885229A8;
-extern s8 D_88523009;
-extern s8 D_8852300A;
 extern s32 D_880068B8;
 // Menu handler for the trade-machine slot list: D_80087200 controller press word bits 0x8000
 // (confirm) and 0x4000 (confirm with reset of the selected slot) move D_8852300A to 1 and play
@@ -719,11 +692,7 @@ extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 extern void func_885057F4(void);
 extern void func_885059B8(void);
 extern void func_885057BC(void);
-extern void *D_885229A0;
-extern u8 D_885229A8;
-extern s8 D_8852300A;
 extern u8 D_88000E4C;
-extern u8 D_8800EE34;
 void func_88505A7C(void) {
     *(s32 *)((u8 *)&D_885229A8 + 0) = 3;
     D_8852300A = 0;
@@ -738,12 +707,8 @@ extern void LabPC_OpenMessageDialog();
 extern void func_800226C0(s32);
 extern void func_80057908(u8 arg0);
 extern void func_88004990(u8 slot, u8 amount);
-extern u8 D_88523008[];
 extern void *D_80087200;
-extern u8 D_88522B49[];
-extern s8 D_88523009;
 extern unk_D_885229B0 D_885229B0[];
-extern u8 D_885229A8;
 extern s32 D_880068B8;
 extern s32 func_8004C874(s32, s32);
 extern void func_88505038(void*, s32);
@@ -871,7 +836,6 @@ void func_88505B58(void)
 /* mkdraft:func_88505B58 end */
 
 extern void func_88505A7C();
-extern u8 D_885229A8;
 
 void func_88505E9C(void) {
     (*(s16 *)((u8 *)(&D_885229A8) + (4))) = (s16) ((*(s16 *)((u8 *)(&D_885229A8) + (4))) - 1);
@@ -901,8 +865,6 @@ extern u8 D_8850D678[];
 extern void func_88504704(void);
 extern s16 func_885047B4(u8 *arg0);
 extern void func_88505038(void *arg0, s32 arg1);
-extern u8 D_885229A8;
-extern void *D_885229A0;
 extern void func_88505B58(void);
 extern void func_88505E9C(void);
 extern void func_885055A0(void);
@@ -963,8 +925,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern s32 Envelope_Advance(void *);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(s32);
-extern s8 D_8852300C[];
-extern s32 D_88523000;
 extern void func_88504AF0(s16 x, s16 y);
 extern void func_88504D9C(void);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -1082,7 +1042,6 @@ void func_88506018(void) {
 }
 
 extern void *Util_Malloc(s32);
-extern s32 D_885229B8;
 extern u8 D_8800ED50;
 extern void func_88505EDC(void);
 extern void func_88506018(void);
@@ -1095,8 +1054,6 @@ extern void func_88504EE8(void);
 extern void func_88505718(void);
 extern u8 D_88000E4C;
 extern s32 D_880068B4;
-extern void * D_885229A0;
-extern s8 D_88523009;
 void func_88506618(void) {
     func_88504828();
     D_885229A0 = Util_Malloc(0x24);

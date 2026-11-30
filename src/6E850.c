@@ -31,13 +31,6 @@ void func_8006DCB8_padding2(void) {}
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8009E5CC[];
-extern u16 D_8009E3C8[];
-extern s16 D_8009E7D0[];
-extern s16 D_8009E9D4[];
-extern s16 D_8009EBD8[];
-extern s16 D_8009EDDC[];
-extern s16 D_8009EFE0[];
 s16 Model_GetVertexClass(s16 *arg0, s32 arg1) {
     s16 index;
     s16 value;
@@ -59,7 +52,6 @@ extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=a
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8009DFC0[];
 s16 func_8006DDE8(s16 *arg0, s32 arg1) {
     s16 *table = D_8009DFC0;
     s16 value = arg0[arg1];
@@ -238,7 +230,6 @@ typedef struct unk_func_8006E1C8 {
 } unk_func_8006E1C8;
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern VertexNormalCounter *D_80128C70;
-extern Mtx D_80129038;
 void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
 extern void func_8006F23C(void *);
 void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
@@ -542,7 +533,6 @@ void func_8006EB14_padding(void) {}
 #endif
 
 #ifdef VERSION_US
-extern f32 D_8009F1E4[];
 extern Copy60 D_80128C78[];
 void func_8006EB54(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s16 *classes;
@@ -1296,7 +1286,6 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
 #ifdef VERSION_US
 extern u32 Memmap_GetSegmentVaddr(u32);
 extern void func_8006FF80();
-extern Mtx D_80129038;
 Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     void *segment;
     segment = (void *)(u32)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg1 + 4));
@@ -1386,9 +1375,6 @@ extern void func_8006E1C8();
 extern void func_8006FBC4();
 void func_80070FDC(f32 arg0[4][4]);
 void func_80071068(f32 arg0[4][4]);
-extern f32 D_80129080[4][4];
-extern f32 D_80129120[4][4];
-extern f32 D_8009F3B0[4][4];
 void func_8007087C(void) {
     u16 *state;
     u8 *entry;
@@ -1415,8 +1401,6 @@ void func_8007087C(void) {
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern Gfx *func_80070A4C(Gfx *);
 extern Gfx *Model_Draw(Gfx *, void *, s32);
-extern u8 D_8009F3D0[];
-extern u8 D_8009F410[];
 Gfx *func_80070974(Gfx *arg0) {
     s16 *state;
     void *entry;
@@ -1440,7 +1424,6 @@ Gfx *func_80070974(Gfx *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern Gfx D_8009F448[];
 Gfx *func_80070A4C(Gfx *gfx) {
     u8 material_alpha;
 
@@ -1486,8 +1469,6 @@ extern s16 MathUtil_Atan2s(f32, f32);
 extern void guTranslate(Mtx *, f32, f32, f32);
 extern void guMtxCatL(Mtx *, Mtx *, Mtx *);
 extern void func_8007DCD4(Mtx *, f32, f32, f32, f32);
-extern f64 D_800A5A00;
-extern f64 D_800A5A08;
 // Writes to mtx a translation to (arg1, arg2, arg3) followed by rotations that aim along the
 // direction to (arg4, arg5, arg6): heading about -Y, then elevation about +X, each converting
 // a MathUtil_Atan2s angle with a D_800A59F0/D_800A59F8 (D_800A5A00/D_800A5A08) ratio.
@@ -1678,7 +1659,6 @@ typedef struct S1_StadiumModel {
     /* 0x164 */ s8 pad164[0xC];
     /* 0x170 */ S1_ModelVertex mvtx;
 } S1_StadiumModel;
-extern Mtx D_80129038;
 void Gfx_SetCombineMode(Gfx* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16) {
     gDPSetCombine(arg0++, GCCc0w0(arg1, arg3, arg5, arg7) | GCCc1w0(arg9, arg11), GCCc0w1(arg2, arg4, arg6, arg8) | GCCc1w1(arg10, arg13, arg15, arg12, arg14, arg16));
 }

@@ -9,16 +9,6 @@ extern u8 *D_863075D8;
 extern s32 func_80001FF0(void);
 extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
-extern char D_86307510[];
-extern char D_8630751C[];
-extern char D_86307528[];
-extern char D_86307534[];
-extern u8 D_86306F28[];
-extern u8 D_86306F2C[];
-extern u8 D_86306F38[];
-extern u8 D_86306F3C[];
-extern u8 D_86306F40[];
-extern u8 D_86306F44[];
 typedef struct {
     /* 0x0000 */ u8 unk_0000[0x8F34];
     /* 0x8F34 */ f32 ballSpeed;

@@ -6,7 +6,6 @@
 // This file's .data (16-byte section at 0x87F0F600): two prim/env colour
 // endpoint pairs blended by func_87F00944, D_87F0F610, and func_87F00944's
 // pulse timer static.
-extern u8 D_87F11940[];
 u8 D_87F0F600[4] = { 0xFF, 0xFF, 0x64, 0xFF };
 u8 D_87F0F604[4] = { 0xA0, 0x46, 0x00, 0xFF };
 u8 D_87F0F608[4] = { 0xA0, 0x78, 0x00, 0xFF };
@@ -24,7 +23,6 @@ typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern f32 D_87F11460;
 extern f32 D_80088E50[];
 // Declared with a return value so $v0 counts as live after the call, which
 // gives retail's temp registers.
@@ -274,9 +272,6 @@ extern s32 func_8004EB58(s32 resource, s32 arg1);
 extern void func_87F0AA80(void *node, s32 id, void *data);
 extern void *func_87F0AB08(void *node, s32 id, void (*callback)(s32, void *), void *arg);
 extern s32 func_87F01110(s32, u8 *);
-extern u8 D_87F1121C;
-extern u8 D_87F11234;
-extern u8 D_87F11298;
 // FAKE: the callee returns void (//@src/4CC20.c) but is declared with an s32
 // result, because the discarded result keeps v0 reserved in uopt's temp
 // coloring. A void declaration scores 20 (the slot pointer lands in $v1).
@@ -340,7 +335,6 @@ void func_87F014C4(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F014C4 end */
 
-extern u8 D_87F11940[];
 void func_87F01870(void *arg0) {
     D_87F0F610 = D_87F11940;
     *(void **)(D_87F0F610 + 0xC) = arg0;

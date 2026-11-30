@@ -19,7 +19,6 @@ void func_841242D0(u8 *arg0) {}
 #ifdef VERSION_US
 extern u8 *D_84191208;
 extern u8 *D_8419120C;
-extern u8 *D_84193FA0;
 void func_841242D8(void) {
     s16 mode;
     *(u16 *)(D_84191208 + 0x7EC) |= 1;

@@ -7,9 +7,6 @@ typedef struct {
 } Snapshot_8AF1E9D4;
 extern Snapshot_8AF1E9D4 *D_8AF27960;
 extern Snapshot_8AF1E9D4 D_8AF388C0;
-extern s16 D_8AF3779A;
-extern s16 D_8AF388BA;
-extern s16 D_8AF27964;
 void func_8AF1E980(void) {
     *D_8AF27960 = D_8AF388C0;
     D_8AF3779A = D_8AF388BA;
@@ -47,13 +44,8 @@ extern Hdr14_8AF1EAC8 D_8AF39190; extern s32 D_8AF27968; void func_8AF1EAC8(void
 
 extern Hdr14_8AF1EAC8 D_8AF391A0;
 extern void *D_8AF263C0;
-extern s16 D_8AF2D300;
 extern s16 D_8AF2D302;
-extern s16 D_8AF2D304;
 extern u8 D_8AF2BDC4[];
-extern u8 D_8AF38DF0[];
-extern u8 D_8AF38E68[];
-extern u8 D_8AF39118[];
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 extern void func_8AC0686C(void *, s16);
@@ -73,13 +65,9 @@ extern void func_8AC03C28(void);
 
 extern void func_8004E308(s32, void *, void *);
 
-extern void *D_8AF39110;
 
-extern u8 D_8AF38EE0[];
 
-extern s16 D_8AF38F10[];
 
-extern u16 *D_8AF2BAB0;
 
 extern void *D_8AF2BA90;
 
@@ -230,8 +218,6 @@ extern void func_8AC00738(void);
 extern void func_8AC05F00(void *);
 extern s32 func_8AC0665C(s16 *, s16);
 extern s32 func_8AC0672C(void *, s16);
-extern u8 D_8AF38DF0[];
-extern u8 D_8AF38E68[];
 
 // Same code as func_8AF1E1F4 in fragment44_20BDB0.c, for this file's snapshot D_8AF27960,
 // list D_8AF39190 and strings D_8AF38DF0/D_8AF38E68.

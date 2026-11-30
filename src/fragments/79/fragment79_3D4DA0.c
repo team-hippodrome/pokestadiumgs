@@ -123,7 +123,6 @@ typedef struct {
     u8 unk030[16];
     TrailPoolSample samples[10];
 } TrailPoolRecord;
-extern u8 *D_84187BD0;
 extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
 extern s32 BattleAnim_GetSecondaryOwnerSpecies(void);
@@ -289,8 +288,6 @@ s32 func_84165C2C(void) {
     return 0;
 }
 
-extern Gfx D_84187BD8[];
-extern Gfx D_84188A70[];
 extern u32 Gfx_AllocDisplayList(s32);
 extern void func_8007D454(void *, f32, f32, f32);
 // Draws each active owner-anchored stream: a marker_scale-scaled marker at the head sample,

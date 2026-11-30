@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern s32 D_83F003F0;
 void func_83F00020(void) {
     D_83F003F0 = 0;
 }

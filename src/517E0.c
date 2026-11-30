@@ -34,7 +34,6 @@ void func_80050BE0(void) {
     main_pool_pop_state(0x424B5550);
 }
 
-extern u8 D_801281C0;
 struct Func80050CACEntry {
     s32 unk0;
     s32 unk4;
@@ -101,8 +100,6 @@ s32 func_80050DE4(s32 arg0) {
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
 s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v1;
@@ -119,8 +116,6 @@ block_3:
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
 s32 func_80050F60(arg0, arg1)
 s32 arg0;
 s32 arg1;
@@ -144,8 +139,6 @@ s32 arg1;
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
 void *func_80051028(s32 arg0, s32 arg1) {
     s32 idx = func_80050D20(0x12, -1);
     void *result;
@@ -158,8 +151,6 @@ void *func_80051028(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_80050D20(s32, s32);
-extern u8 D_801281C4[];
-extern u8 D_801281C8[];
 
 void *func_800510CC(s32 arg0) {
     s32 idx = func_80050D20(0x13, -1);
@@ -820,7 +811,6 @@ void func_80052928(s32 arg0, s32 arg1) {
 
 extern void func_80051D64(s32,s32);
 extern s32 D_800972C0;
-extern u8 D_801281C0;
 void func_80052ECC(s32 arg0) {
     s32 i;
     s32 saved;
@@ -879,7 +869,6 @@ extern void func_800555B4(s32);
 extern void func_8005565C(s32);
 extern void func_8005577C(s32 arg0);
 extern void func_800557E4(s32 arg0);
-extern u8 D_801281C0;
 void func_8005314C(void) {
     u8 *record = (u8 *)&D_801281C0;
     s32 i = 0;
@@ -1698,7 +1687,6 @@ typedef struct { u8 bytes[0x20]; } Header54B7C;
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 extern s32 func_800511A4(s32 arg0);
 extern void func_80051864(s32 a0,s32 a1);
-extern u8 D_801281C0;
 void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *temp_v0;
     u8 *var_s0;
@@ -1719,7 +1707,6 @@ void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 extern s32 func_800511A4(s32 arg0);
 extern void func_80051830(void *arg0, void *arg1);
-extern u8 D_801281C0;
 
 
 s32 func_80054CC4(u8 *arg0, u8 *arg1) {
@@ -1751,7 +1738,6 @@ s32 func_80054E10(u16 *arg0)
 /* mkdraft:func_80054E48 begin */
 extern s32 func_80003E84(s32, s32, s32, s32);
 extern s32 func_80003F54(s32);
-extern u8 D_801281C0;
 extern s32 D_800972B0[];
 extern void _bcopy(void *, void *, s32);
 
@@ -1832,7 +1818,6 @@ extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 extern s32 func_80003E84(s32, s32, s32, s32);
 extern void _bzero(void *, s32);
 extern s32 D_800972B0[];
-extern u8 D_801281C0;
 s32 func_800550E8(s32 arg0) {
     s32 result = 0;
     s32 size;
@@ -2098,7 +2083,6 @@ extern void func_800555B4(s32);
 extern void func_8005565C(s32);
 extern void func_8005577C(s32 arg0);
 extern void func_800557E4(s32 arg0);
-extern u8 D_801281C0;
 s32 func_80055948(s32 arg0) {
     s32 var_v1 = 0;
     s32 *temp_v0;
@@ -2211,7 +2195,6 @@ u8 func_80055CCC(s32 arg0) {
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
-extern u8 D_801281C0;
 u8 func_80055D44(s32 arg0)
 {
     u8 result;
@@ -2249,7 +2232,6 @@ void func_80055DC4(s32 arg0, u8 arg1) {
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 extern s32 func_80053F04(s32, s32, s32, u8 *);
-extern u8 D_801281C0;
 void func_80055E54(s32 arg0, u8 arg1)
 {
     s32 check;
@@ -2332,7 +2314,6 @@ s32 func_80056184(void *arg0) {
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 extern void func_80055EF0(void *arg0, s32 arg1);
 extern s32 func_80056184(void *arg0);
-extern u8 D_801281C0;
 s32 func_800561E4(void) {
     s32 result = 0;
     s32 index;
@@ -2359,7 +2340,6 @@ s32 func_800561E4(void) {
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 extern void func_80055EF0(void *arg0, s32 arg1);
-extern u8 D_801281C0;
 s32 func_800562B8(s32 arg0)
 {
     s32 padding;

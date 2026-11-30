@@ -63,8 +63,6 @@ typedef struct Snapshot_8AF1E45C {
 } Snapshot_8AF1E45C;
 extern Snapshot_8AF1E45C D_8AF38208;
 extern Snapshot_8AF1E45C *D_8AF27940;
-extern s16 D_8AF38206;
-extern s16 D_8AF3779C;
 void func_8AF1E45C(void) {
     *D_8AF27940 = D_8AF38208;
     D_8AF3779C = D_8AF38206;
@@ -109,14 +107,6 @@ extern s32 func_8AC03C28(s32, void *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05ED4(s32, s32, s32);
 extern void _bzero(void *, s32);
-extern s16 D_8AF27954;
-extern u8 D_8AF27944[];
-extern s16 D_8AF3779C;
-extern s32 D_8AF38738;
-extern s32 D_8AF387B0;
-extern s32 D_8AF38828;
-extern u8 D_8AF37FD8[];
-extern u8 D_8AF38008[];
 extern void func_8AF02DA4(void *, void *);
 extern s32 func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
@@ -200,11 +190,6 @@ void func_8AF1E54C(void) {
 
 #ifdef VERSION_US
 extern void *D_8AF263C0;
-extern s16 D_8AF27954;
-extern u16 D_8AF2BDC6;
-extern s32 D_8AF38828;
-extern s32 D_8AF38738;
-extern s32 D_8AF387B0;
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 extern void func_8AC0686C(void *, s16);

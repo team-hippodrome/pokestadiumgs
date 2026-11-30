@@ -51,7 +51,6 @@ void func_8411F90C(s32 arg0, s32 arg1) {
 extern s32 D_84191208;
 extern s32 D_8419120C;
 extern s32 func_8003570C(void);
-extern u16 D_84183C60[];
 extern u8 *D_841911E0;
 extern void func_84111348(s32, s32);
 extern void func_841125F4(s32, s32);
@@ -123,7 +122,6 @@ void func_8411FC68(s32 arg0, s32 arg1) {
     func_841125F4(func_8411F750(arg0), 3);
 }
 
-extern u8 D_841911F9;
 void func_8411FC94(s32 arg0, s32 arg1) {
     if (D_841911F9 == 5) {
         func_841125F4(func_8411F750(0), 0x22);
@@ -215,7 +213,6 @@ extern void func_84112DB8(void);
 extern void func_84111C1C(void);
 extern void func_84109118(s32);
 extern u8 D_841911FA;
-extern u8 D_841911F9;
 void func_8411FF1C(void) {
     s32 flags;
     s32 cmd;

@@ -190,7 +190,6 @@ extern u8 *func_8820137C(u8 *);
 extern void func_88203A58(u8 *);
 extern void func_88203ED8(u8 *, s32);
 extern void func_88A017B4(u8, s16);
-extern u8 D_88A01C3F[];
 
 void func_882026A4(u8 *arg0, s32 arg1) {
     u8 *obj = NULL;

@@ -25,7 +25,6 @@ s32 func_88306DAC(u16 *arg0, u16 *arg1) {
 }
 
 extern void func_88004B60(s32, u8, s32 *);
-extern u8 D_88601896;
 extern s32 D_88601898;
 void func_88306E18(s32 arg0) {
     s32 *sp1C;
@@ -44,12 +43,6 @@ void func_88306E18(s32 arg0) {
     func_88004B60(D_88601898, D_88601896, sp1C);
 }
 
-extern s32 D_88308EA0;
-extern s16 D_88308EB8[];
-extern u8 D_88308EB0;
-extern s8 D_88308EB1;
-extern s16 D_88308EB4;
-extern s16 D_88308EC0;
 void func_88306E90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s8 arg5) {
     D_88308EA0 = 0;
     D_88308EB8[0] = arg0;
@@ -63,11 +56,6 @@ void func_88306E90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s8 arg5) {
 }
 
 extern void func_800226C0(s32);
-extern s32 D_88308EA0;
-extern s8 D_88308EB1;
-extern s8 D_88308EB2;
-extern s16 D_88308EB6;
-extern s16 D_88308EB8[];
 void func_88306F18(u8 arg0) {
     if (arg0 < D_88308EB1) {
         func_800226C0(0x46);
@@ -78,12 +66,6 @@ void func_88306F18(u8 arg0) {
 }
 
 extern void func_800226C0(s32);
-extern s32 D_88308EA0;
-extern u8 D_88308EB0;
-extern s8 D_88308EB1;
-extern s8 D_88308EB2;
-extern s16 D_88308EB6;
-extern s16 D_88308EB8[];
 void func_88306F90(void) {
     if (D_88308EB1 < (D_88308EB0 - 1)) {
         func_800226C0(0x46);
@@ -95,14 +77,7 @@ void func_88306F90(void) {
 
 extern s32 func_80001FF0(void);
 extern void func_880002F4(u8 *, s16);
-extern s8 D_88308E04;
 extern u8 D_88308E18;
-extern s32 D_88308EA0;
-extern s8 D_88308EB1;
-extern s8 D_88308EB2;
-extern s16 D_88308EB4;
-extern s16 D_88308EB6;
-extern s16 D_88308EC0;
 
 void func_8830700C(void) {
     f32 quotient;
@@ -163,8 +138,6 @@ extern Gfx *D_800D0510;
 extern f32 D_80088E50[];
 extern f32 D_80087E50[];
 extern u8 *D_88308EA4;
-extern s16 D_88308EB4;
-extern s16 D_88308EC0;
 
 // Draws four copies of the texture at D_88308EA4 on a circle of radius 12
 // centred at (336, D_88308EB4), the first at angle D_88308EC0 and each later

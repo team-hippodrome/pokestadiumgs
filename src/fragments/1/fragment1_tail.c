@@ -2,7 +2,6 @@
 #include "controller.h"
 
 #ifdef VERSION_US
-extern s32 D_83503BB4;
 extern void func_83503048(void);
 extern void func_83503188(void);
 extern void func_83503324(void);
@@ -28,7 +27,6 @@ void func_835035F0(void) {
     }
 }
 
-extern s32 D_83503BA8;
 extern void func_800226C0(s32, s32);
 s32 func_83503678(s32 arg0) {
     s32 result = arg0;
@@ -78,10 +76,6 @@ void func_835038BC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_83503F58[];
-extern s16 D_83503E84;
-extern s32 D_83503F50;
-extern s32 D_835040D8;
 
 typedef struct {
     s16 unk_00;

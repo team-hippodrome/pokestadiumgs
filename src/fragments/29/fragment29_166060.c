@@ -73,7 +73,6 @@ void func_880002F4(u8 *arg0, s16 arg1) {
 }
 
 /* mkdraft:func_88000308 begin */
-extern u8 D_88005FA4[];
 
 
 
@@ -104,7 +103,6 @@ typedef struct {
     u8 green;
     u8 blue;
 } Color_88000510;
-extern s8 D_88005FE8[];
 extern Color_88000510 D_88005FAC[];
 Color_88000510 *func_88000510(Color_88000510 *dest, s8 arg0) {
     s32 index;
@@ -282,7 +280,6 @@ void func_88000A5C(s16 x, s16 y, u32 kind) {
 }
 
 /* mkdraft:func_88000C2C begin */
-extern s32 D_80128C60;
 
 // Draws four textured rectangles through func_88000A5C, setting an environment
 // color before the first, between the second and third, and after the first and

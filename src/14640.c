@@ -16,8 +16,6 @@ s32 func_80013A40(u32 devAddr, u8 *ramAddr, u32 size, s32 medium) {
     //!bug: no return value on success
 }
 
-extern u8 D_8011E0F0[];
-extern u8 D_8011E208[];
 extern s32 func_80015584(void *, s32, s32, s32, s32, s32, void *, s32, void *);
 extern u8 D_8011BE90[];
 void func_80013A8C(void) {
@@ -233,7 +231,6 @@ void func_80013EF8(s32 numNotes) {
     gAudioContext.sampleDmaReuseQueue2WrPos = gAudioContext.sampleDmaCount - gAudioContext.sampleDmaListSize1;
 }
 
-extern u8 D_8011F1F4;
 extern s32 func_8001510C(s32, s32);
 s32 func_80014190(s32 arg0) {
     if (arg0 == 0xFF) {
@@ -248,8 +245,6 @@ s32 func_80014190(s32 arg0) {
     return 0;
 }
 
-extern u8 D_8011F258;
-extern u8 D_8011F190;
 extern s32 func_8001510C(s32 arg0, s32 arg1);
 s32 func_80014208(s32 arg0) { if (arg0 == 0xFF) { return 1; } if (((u8 *)&D_8011F258)[arg0] >= 2) { return 1; } if (((u8 *)&D_8011F258)[func_8001510C(0, arg0)] >= 2) { return 1; } return 0; }
 
@@ -313,7 +308,6 @@ void func_800144E4(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3) {
 
 // Same code as Majora's Mask AudioLoad_SyncLoadSample (src/audio/lib/load.c).
 extern s32 func_80012528(u32, s32, s32, s8, s32);
-extern s32 D_8011EA58;
 extern void func_80015570(s32, s32, s32, s32);
 extern void func_8001544C(u32, u8 *, u32, s32);
 s32 func_8001454C(Sample *arg0, s32 arg1) {
@@ -482,7 +476,6 @@ s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2) {
 }
 extern s32 func_80014E68(s32, s32, void *);
 extern s32 func_8001510C(s32, s32);
-extern u8 D_8011F258;
 s32 func_80014BD4(s32 arg0) {
     struct { s32 pad; s32 value[2]; } sp20;
     s32 index;
@@ -715,9 +708,6 @@ s32 func_80015148(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 D_8011EA50;
-extern s32 D_8011EA54;
-extern s32 D_8011EA58;
 s32 func_8001519C(s32 arg0) {
     s32 result = 0;
     switch (arg0) {
@@ -829,8 +819,6 @@ void func_800151E0(s32 arg0, u32 *arg1, SampleBankRelocInfo *arg2) {
 }
 
 // Same code as Majora's Mask AudioLoad_SyncDma (src/audio/lib/load.c).
-extern OSMesgQueue D_8011E808;
-extern OSIoMesg D_8011E824;
 extern void func_80019540(void *, s32);
 extern s32 func_80015584(void *, s32, s32, s32, s32, s32, void *, s32, void *);
 void func_8001544C(u32 arg0, u8 *arg1, u32 arg2, s32 arg3) {
@@ -909,9 +897,6 @@ void func_80015664(s32 arg0, s32 arg1) { s32 value; func_80014E68(arg0, arg1, &v
 // Load status bytes are indexed by real table index: sequences at D_8011F258, fonts at
 // D_8011F1F4 and sample banks at D_8011F190. The completion message packs the caller's
 // value, table type, real index and load status into bytes 3 to 0.
-extern u8 D_8011F1F4;
-extern u8 D_8011F190;
-extern u8 D_8011F258;
 extern SoundFont *D_8011EA68;
 extern void *func_8001647C(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void *func_80016500(s32, s32, u32, s32, s32, s32, s32);
@@ -1063,17 +1048,9 @@ void func_80015A58(s32 fontId) {
 // Close to Majora's Mask AudioLoad_Init (src/audio/lib/load.c); GS creates the
 // external-load (D_8011DFC0) and preload-sample (D_8011E058) queues with 32 messages
 // instead of 16. The custom update function pointer (D_80122A20) is the one func_80017B00 calls.
-extern void *D_80122A20;
 extern void *D_80122A28;
 extern void *D_80122A2C;
 extern s32 osTvType;
-extern OSMesg D_8011E820;
-extern OSMesg D_8011E108[];
-extern OSMesg D_8011DFD8[];
-extern OSMesgQueue D_8011DFC0;
-extern OSMesgQueue D_8011E058;
-extern OSMesg D_8011E070[];
-extern u8 D_800D2D80[];
 // Heap sizes read by func_80015AB8; Majora's Mask calls this gAudioHeapInitSizes.
 typedef struct AudioHeapInitSizes {
     /* 0x0 */ s32 heapSize;
@@ -1083,13 +1060,6 @@ typedef struct AudioHeapInitSizes {
 extern AudioHeapInitSizes D_800A42A4;
 extern u8 D_8011EBE0[];
 extern u8 D_8011EF80[];
-extern u8 D_80086420[];
-extern u8 D_80085D60[];
-extern u8 D_80086330[];
-extern u8 D_80086CC0[];
-extern u8 D_14D6660[];
-extern u8 D_4AD450[];
-extern u8 D_50F7E0[];
 extern s32 D_8008FA78;
 extern void func_8001951C(void);
 extern void func_800107CC(s32);
@@ -1396,7 +1366,6 @@ void GbApu_ResetSlotFlags(void) {
 /* mkdraft:GbApu_ResetSlotFlags end */
 
 extern void *func_80016500(s32, s32, u32, s32, s32, s32, s32);
-extern OSMesgQueue D_8011DE50;
 void *func_8001647C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     void *temp_v0;
     void *sp2C;
@@ -1410,7 +1379,6 @@ void *func_8001647C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     return sp2C;
 }
 
-extern u8 D_8011C990[];
 extern u8 D_8011BE90[];
 void *func_80016500(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
 u8 *slot,*p=D_8011BE90,*limit; do { limit=D_8011C990; if (*(s8 *)(p+0x14C0)==0) { slot=p+0x14C0; break; } p+=0x58; } while(p!=limit); if(p==D_8011C990) return NULL;
@@ -1642,9 +1610,7 @@ void func_80016B38(Sample **arg0, u32 arg1, SampleBankRelocInfo *arg2) {
     }
 }
 
-extern s32 D_800D1300;
 extern void *func_80016500(s32, s32, u32, s32, s32, s32, s32);
-extern OSMesgQueue D_8011E058;
 // Same code as Ocarina of Time / Majora's Mask AudioLoad_RelocateFontAndPreloadSamples, including
 // its two empty ifs on size and on the disk drive medium (3).
 void func_80016C78(s32 fontId, s32 fontData, SampleBankRelocInfo *sampleBankReloc, s32 isAsync) {
@@ -2097,7 +2063,6 @@ s32 D_8008FA78 = 0;
 
 // Same code as Majora's Mask AudioLoad_ScriptLoad (src/audio/lib/load.c).
 // sLoadIndex is the slot index into D_800D1378 and the message value.
-extern u8 D_800D1378;
 extern OSMesgQueue D_800D1320;
 void func_800179CC(s32 arg0, s32 arg1, s8 *arg2) {
     static u32 sLoadIndex = 0;
@@ -2112,7 +2077,6 @@ void func_800179CC(s32 arg0, s32 arg1, s8 *arg2) {
 
 extern OSMesgQueue D_800D1320;
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
-extern u8 D_800D1378;
 void func_80017A38(void) {
     struct { s32 pad; void *value[2]; } sp20;
     s8 *temp_v0;

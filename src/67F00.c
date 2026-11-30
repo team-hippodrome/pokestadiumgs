@@ -2,12 +2,7 @@
 
 
 #ifdef VERSION_US
-extern u8 D_83500000[];
 extern u8 D_87F00000[];
-extern u8 fragment1_ROM_START[];
-extern u8 fragment2_ROM_START[];
-extern u8 fragment64_ROM_START[];
-extern u8 fragment65_ROM_START[];
 void Audio_ResetModeSelector(void);
 s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2);
 void Fragment_Load(s32, void *, void *);
@@ -106,18 +101,10 @@ void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
 
 extern u8 D_81600000[];
 extern u8 D_81800000[];
-extern u8 D_81A00000[];
-extern u8 D_82F00000[];
-extern u8 D_83300000[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment3_ROM_START[];
 extern u8 fragment4_ROM_START[];
 extern u8 fragment5_ROM_START[];
-extern u8 fragment8_ROM_START[];
-extern u8 fragment9_ROM_START[];
-extern u8 fragment57_ROM_START[];
-extern u8 fragment58_ROM_START[];
 void main_pool_push_state(s32);
 void main_pool_pop_state(s32);
 void func_800354B4(s32, s32, s32);
@@ -349,27 +336,9 @@ typedef struct UnkCAE0 {
 } UnkCAE0;
 
 extern SceneConfig67B8C D_8009DF10;
-extern u8 D_81100000[];
-extern u8 D_81300000[];
-extern u8 D_81400000[];
-extern u8 D_81700000[];
-extern u8 D_82500000[];
-extern u8 D_82600000[];
-extern u8 D_84100000[];
-extern u8 D_84200000[];
-extern u8 fragment13_ROM_START[];
-extern u8 fragment14_ROM_START[];
 extern u8 fragment15_ROM_START[];
-extern u8 fragment18_ROM_START[];
-extern u8 fragment19_ROM_START[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
 extern u8 fragment22_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
-extern u8 fragment79_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 
 SceneContext67B8C *func_8006A160(s32, void *, void *);
 void func_8006A444(s32);

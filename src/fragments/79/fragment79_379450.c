@@ -24,7 +24,6 @@ typedef struct unk_D_84190218 {
     /* 0x0A */ u8 b;
 } unk_D_84190218;
 
-extern s32 D_84190208;
 extern unk_D_841833E0 D_841833E0[];
 extern unk_D_84190218 D_84190218;
 extern void *D_80094908;
@@ -169,7 +168,6 @@ s32 func_8410A2C8(s32 arg0) {
     return ((((r << 11) | (g << 6)) | (b << 1)) | 1) & 0xFFFF;
 }
 
-extern s32 D_84190204;
 extern u8 D_800D0510[];
 extern void GfxImage_ClearDepthRectangle(u8 *, s32, s32, s32, s32);
 extern void GfxImage_FillCurrent(u8 *, s32);
@@ -195,10 +193,6 @@ void func_8410A4EC(f32 arg0) {
 
 extern f32 D_80128C54[];
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = arg3; }
-extern s32 D_84190200;
-extern s32 D_84190208;
-extern s32 D_8419020C;
-extern u8 D_84183548[];
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
 extern void func_8410A4EC(f32);
 extern s32 process_geo_layout(s32, u8 *);
@@ -211,8 +205,6 @@ void func_8410A524(s32 arg0, s32 arg1, s32 (*arg2)(s32, s32)) {
     D_84190204 = arg2(1, 0);
 }
 
-extern s32 D_84190210;
-extern u8 D_84183610[];
 void func_8410A5BC(s32 arg0, s32 arg1, s32 arg2) {
     D_84190210 = process_geo_layout(arg1, D_84183610);
 }

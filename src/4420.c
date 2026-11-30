@@ -79,10 +79,6 @@ typedef struct S1_UnkStruct80001380jpeg {
     u16 notifyFlag;
     OSTask task;
 } S1_UnkStruct80001380jpeg;
-extern u8 D_800851A0[];
-extern u8 D_80085270[];
-extern u8 D_800A7E20[];
-extern u8 D_800CCE00[];
 
 void func_800039C8(S1_UnkStruct80001380jpeg *arg0, void *arg1) {
     arg0->task.t.type = 4;
@@ -275,7 +271,6 @@ void Yay0_DecompressAndRelocate(u8* in_header, u8* memory) {
     osWritebackDCache(memory, header->decompressed_size2);
 }
 
-extern OSMesgQueue D_800CD000;
 extern void Storage_QueueSramTransfer(s32, u8 *, s32, s32, OSMesgQueue *, s32);
 void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s0;

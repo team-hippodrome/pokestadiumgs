@@ -3,7 +3,6 @@
 
 
 #ifdef VERSION_US
-extern s32 D_80126F40;
 
 s32 func_80042B00(s32 arg0, s32 arg1) {
     if (!arg0) {
@@ -37,7 +36,6 @@ void func_80042BB0(u16 *arg0) {
     *arg0 &= (u16)~2;
 }
 
-extern u8 D_80094C64;
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState();
 extern s32 process_geo_layout();
@@ -219,7 +217,6 @@ s32 func_80043064(u8 *arg0) {
     return result;
 }
 
-extern s32 D_80094C60;
 // Modes 1-3 edit position, 4 edits rotationY, 5 scale, and 6 animation frame.
 void ModelPreview_ApplyEditControls(ModelPreviewState *state) {
     state->flags &= ~4;
@@ -345,7 +342,6 @@ void ModelPreview_UpdateAutoRotation(u8 *state) {
     rotation[0] = Math_StepToS(rotation[0], 0, increment);
 }
 
-extern s32 D_80094C60;
 extern s32 func_8004335C();
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_80043500(u8 *arg0) {

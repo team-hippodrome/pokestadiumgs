@@ -4,7 +4,6 @@
 #ifdef VERSION_US
 extern u8 *D_8009491C;
 extern u16 D_80094904;
-extern Gfx D_810061B0[];
 // Configures two wrapping RGBA16 tiles with offsets derived from the frame counter.
 // The source shape follows Stadium 1's func_81002530 (particle_data_library_2577F0.c).
 // Tile 1 retains the retail horizontal start/end coordinates, which are equal.

@@ -196,7 +196,6 @@ void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern u8 *D_87F15B88;
 
 void func_87F0691C(s32 kind, u8 *node) {
     s32 value;
@@ -288,7 +287,6 @@ void func_87F06AA8(s32 kind, u8 *node) {
 
 /* mkdraft:func_87F06D24 begin */
 
-extern u8 *D_87F15B88;
 extern f32 D_80087E50[];
 
 // The literals 182.0416718f and 455.0f land at .rodata +0x94/+0x98, the slots the
@@ -340,95 +338,51 @@ void func_87F06D24(s32 kind, u8 *node) {
 }
 /* mkdraft:func_87F06D24 end */
 
-extern u32 D_87F10D00[];
 
 extern u32 D_87F15B70[];
 
-extern u32 D_87F10D6C[];
 
-extern u32 D_87F10D74[];
 
-extern u32 D_87F10D7C[];
 
-extern u32 D_87F10D84[];
 
-extern u32 D_87F10D8C[];
 
-extern u32 D_87F10D94[];
 
-extern u32 D_87F10D9C[];
 
-extern u32 D_87F10DA4[];
 
-extern u32 D_87F10DAC[];
 
-extern u32 D_87F10DB4[];
 
-extern u32 D_87F10DBC[];
 
-extern u32 D_87F10DC4[];
 
-extern u32 D_87F10DCC[];
 
-extern u32 D_87F10DD4[];
 
-extern u32 D_87F10DDC[];
 
-extern u32 D_87F10DE4[];
 
-extern u32 D_87F10DEC[];
 
-extern u32 D_87F10DF4[];
 
-extern u32 D_87F10DFC[];
 
-extern u32 D_87F10E04[];
 
-extern u32 D_87F10E0C[];
 
-extern u32 D_87F10E14[];
 
-extern u32 D_87F10E1C[];
 
-extern u32 D_87F10E24[];
 
-extern u32 D_87F10E2C[];
 
-extern u32 D_87F10E34[];
 
-extern u32 D_87F10E50[];
 
-extern u32 D_87F10E98[];
 
-extern u32 D_87F10EB0[];
 
-extern u32 D_87F10EC4[];
 
-extern u32 D_87F10EDC[];
 
-extern u32 D_87F10F30[];
 
-extern u32 D_87F10F84[];
 
-extern u32 D_87F10F98[];
 
-extern u32 D_87F10FC0[];
 
-extern u32 D_87F10FE8[];
 
-extern u32 D_87F11010[];
 
-extern u32 D_87F11070[];
 
-extern u32 D_87F110B8[];
 
-extern u32 D_87F11100[];
 
-extern u32 D_87F11148[];
 
-extern u32 D_87F11164[];
 
-extern u32 D_87F11180[];
 
 extern void func_80055948(s32);
 
@@ -734,7 +688,6 @@ void func_87F0785C(u8 *arg0) {
 /* mkdraft:func_87F07FE8 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094DE0[];
-extern u8 *D_87F15B88;
 extern void func_8000766C(void **, s32, s32, s32, s32);
 extern void func_800503A4(s32);
 extern void func_8003C6B8(s32);

@@ -123,7 +123,6 @@ extern void *func_8004C874(s32, s32);
 extern void func_8000612C(void);
 extern s32 func_80001FF0(void);
 extern u16 D_88701B00[], D_88701BD4[], D_88701CC4[];
-extern u16 D_88701DD4[5];
 /* Allocate the name-entry state and select its keyboard, sounds and pulse. */
 void func_88700364(u32 mode, u8 *output, u32 callback) {
     s32 i;

@@ -46,13 +46,10 @@ f32 func_81801748(void *arg0) {
     return (f32) func_818014C0((f64) (*(s16 *)((u8 *)(arg0) + (2))), (f64) (*(s16 *)((u8 *)(arg0) + (0))));
 }
 
-extern u8 *D_81805930;
-extern u8 D_81805CE8[];
 void func_81801780(void) {
     D_81805930 = D_81805CE8;
 }
 
-extern u8 D_81805CE0[];
 void func_81801794(void) {
     D_81805930 = D_81805CE0;
 }
@@ -249,7 +246,6 @@ void func_81801F80(u8 *arg0) {
 
 extern s32 func_8004C990(s32, s32);
 extern void *func_8004C874(s32, s32);
-extern u8 D_81805D40[];
 u8 *WidgetTexture_GetDescriptor(void *arg0) {
     u8 *value;
 
@@ -299,8 +295,6 @@ u8 *WidgetText_GetString(void *arg0) {
 }
 
 extern void *func_8004C8A0(void *, s32, s32, s32);
-extern u8 D_81805D44[];
-extern u8 D_81805FF0[];
 u8 *WidgetText_GetBufferedString(void *arg0) {
     u8 *value;
 
@@ -338,8 +332,6 @@ void func_81802308(s32 arg0) {
     }
 }
 
-extern Gfx D_81805940[];
-extern Gfx D_81805960[];
 void func_81802438(s32 arg0) {
     switch (*(s8 *)((u8 *)arg0 + 9)) {
         case 1:
@@ -761,10 +753,6 @@ void WidgetSelection_ResetToDefault(void *script, void *state) {
     }
 }
 
-extern f32 D_81805F68;
-extern f32 D_81805F6C;
-extern f32 D_81805F70;
-extern f32 D_81805F74;
 f32 WidgetSelection_WrapAngle(f32 arg0) {
     f32 bound;
     f32 step;
@@ -797,9 +785,6 @@ extern void func_81801EC0(u8 *arg0, u8 *arg1);
 typedef struct { f32 angles[4]; } WidgetSelection_DirectionAngles;
 typedef struct { s16 x; s16 y; } WidgetSelection_Point;
 extern WidgetSelection_DirectionAngles D_81805D48;
-extern f32 D_81805F78;
-extern f32 D_81805F7C;
-extern f32 D_81805F80;
 
 
 

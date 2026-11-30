@@ -7,14 +7,12 @@ extern void func_80038F8C(u8 *, u8 *);
 extern u8 D_800948DC[];
 extern u8 D_800948E4[];
 extern u8 D_800948D0[];
-extern u8 D_84190030[];
 void func_841046E0(u8 *arg0) {
     GeoNode_CreateModelPart(0, arg0, -1, D_800948D0, D_800948DC, D_800948E4);
     func_80038F8C(D_84190030, arg0);
     arg0[1] &= 0xFFFE;
 }
 
-extern u8 D_8418D2A0[];
 
 void func_8410474C(void) {
     s32 i;
@@ -30,8 +28,6 @@ s32 func_841047A4(u8 *arg0) {
     return *(s32 *)(arg0 + 0x14);
 }
 
-extern u8 D_8418D2A0[];
-extern u8 D_84190020[];
 extern void func_84105CA0(u8 *);
 // Claims the first 0x16C-byte entry of D_8418D2A0 whose word at +0x168 is 0
 // and sets that word to 1; func_84104818 clears it again. When every entry up
@@ -57,7 +53,6 @@ u8 *func_841047AC(void) {
     return entry;
 }
 
-extern u8 D_84190020[];
 extern void func_84105CA0(u8 *);
 extern void func_8003F1DC(void *);
 
@@ -216,7 +211,6 @@ void func_84104A00(u8 *arg0) {
 //   func_841047AC, func_841048E0, BattleAnim_BindModelAnim,
 //   BattleAnim_BindModelAnimReversed, func_841049B4.
 
-extern u8 D_84190020[];
 
 // The four 3-float vectors summed by func_84104D28 at arg1+0x38, +0x2C, +0x44
 // and +0x50. Reading their components through a struct pointer is what makes

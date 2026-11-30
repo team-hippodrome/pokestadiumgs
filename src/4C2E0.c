@@ -8,7 +8,6 @@ extern void main_pool_push_state(s32);
 s32 func_800356CC(s32 arg0);
 s32 func_8004C4A4(void);
 extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
-extern u8 D_801270B0;
 s32 func_8004B6E0(void) {
     s32 pad_frame[2];
     s32 sp1C;
@@ -49,7 +48,6 @@ void *func_8004B7A4(s32 arg0) {
 typedef struct { f32 x, y, z; } FleetVec3f4C2E0;
 typedef struct { s16 x, y, z; } FleetVec3s4C2E0;
 extern FleetVec3f4C2E0 D_800948D0;
-extern u8 D_801270BC[];
 extern FleetVec3f4C2E0 *Vec3f_FromVec3s(FleetVec3f4C2E0 *, FleetVec3s4C2E0 *);
 extern FleetVec3s4C2E0 *Vec3s_FromVec3f(FleetVec3s4C2E0 *, FleetVec3f4C2E0 *);
 extern s32 func_8004B754(s32 a);
@@ -80,7 +78,6 @@ f32 func_8004B888(s32 arg0) {
     return result;
 }
 
-extern u8 D_801270B2[];
 s32 func_8004B8E4(s32 arg0) {
     s32 result = 0;
     s32 value = func_8004B754(arg0);
@@ -90,8 +87,6 @@ s32 func_8004B8E4(s32 arg0) {
     return result;
 }
 
-extern u8 D_801270B8[];
-extern u8 D_801270BA[];
 s16 func_8004B920(s32 arg0, s32 arg1) {
     s16 result = 0;
     s32 value = func_8004B754(arg0);
@@ -108,7 +103,6 @@ s16 func_8004B920(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern u8 D_801270B4[];
 s32 func_8004B98C(s32 arg0) {
     s32 result = 0;
     s32 value = func_8004B754(arg0);
@@ -140,7 +134,6 @@ Result_8004B9E0 func_8004B9E0(s32 arg0) {
     return local.result;
 }
 
-extern u8 D_801270B3[];
 s32 func_8004BA34(s32 arg0) {
     s16 result = 0;
     s32 value = func_8004B754(arg0);
@@ -152,8 +145,6 @@ s32 func_8004BA34(s32 arg0) {
 
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_447D00[];
-extern u8 D_4488E0[];
-extern u8 D_4494C0[];
 u8 *func_8004BA70(s32 arg0) {
     u8 *result;
 

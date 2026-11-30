@@ -1,11 +1,9 @@
 #include "229E0.h"
 
 #ifdef VERSION_US
-extern s32 D_80090B94;
 extern void func_8002AAFC(s32);
 extern u32 func_800194A0(void);
 extern void func_800314D4(s32);
-extern s32 D_80090B98;
 
 // Queued event state at 0x800D1AB8, first in this file's .bss. func_8002A25C and
 // func_8002C2E0 each share one `lui $at` between constant-index accesses to it, which IDO
@@ -57,7 +55,6 @@ extern u8 D_800D2698[], D_800D269A[], D_800D269C[];
 extern u8 D_800D1B5E[], D_800D1B60[], D_800D1B62[], D_800D1B66[], D_800D1B68[], D_800D1B6A[];
 extern u8 D_800D1B6C[], D_800D1B6E[], D_800D1ACC[], D_800D1ACE[], D_800D1AD0[];
 extern u8 D_800D26A0[], D_800D26A2[], D_800D26A4[], D_800D26A6[], D_800D26A8[], D_800D26AA[];
-extern u32 D_800D2638;
 extern u8 *D_800D2608[];
 extern u8 D_80091F08[], D_80091F18[], D_80091F20[], D_80091F28[], D_80091F30[], D_80091F38[], D_80091F40[];
 extern u8 D_80091F48[], D_80091F50[], D_80091F58[], D_80091F6C[];
@@ -489,12 +486,8 @@ extern u8 D_80091BBC[], D_80091BCC[], D_80091CF8[], D_80091D08[], D_80091D00[], 
 extern u8 D_80091C34[], D_80091C3C[], D_80091CD0[], D_80091C60[], D_80091C68[], D_80091C98[], D_80091C70[], D_80091C78[];
 extern u8 D_80091CC0[], D_80091CC8[], D_80091BDC[], D_80091C00[], D_80091BEC[];
 extern u8 D_800D1B3A;
-extern s32 D_80091AC4;
 extern u8 D_80091AD0;
 extern u8 D_800D2698[], D_800D269A[];
-extern u8 D_800D2652;
-extern u8 D_800D2651;
-extern u32 D_800D2638;
 extern u8 D_80091AA0, D_80091AA4;
 extern u8 D_80091AF8;
 extern u8 D_800D26AA[];
@@ -950,15 +943,12 @@ void Audio_ResetQueueAndBitmap(void) {
 }
 
 extern void func_8002A1FC(void);
-extern s8 D_80091AB4;
 extern u8 D_80091AF4, D_800D1B68[], D_800D26AA[], D_800D262E[], D_800D1B66[], D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D1B6E[];
 extern u8 D_800D2680[2][12], D_800D26AC[], D_800D26AE[], D_800D1B38[], D_800D2698[], D_800D269A[], D_800D269C[], D_800D2648[], D_800D269E[];
 extern u8 D_800D1B5E[], D_800D1B60[], D_800D1B62[], D_800D1B64[], D_800D1ACE[], D_800D1AD0[], D_800D26A0[], D_800D26A2[], D_800D26A4[], D_800D26A6[], D_800D26A8[];
 extern u8 D_800D2620[2][7];
 extern u32 D_80091A2C;
-extern u8 D_80091A14;
 extern u8 D_80091A34;
-extern u32 D_800D2638;
 extern u8 D_80091AFC;
 extern u8 D_80091B00;
 extern u8 D_80091B04;
@@ -1178,7 +1168,6 @@ void func_8002AAD0(u8 arg0) {
     D_80091A18 = 0;
 }
 
-extern u8 *D_800D1B7C;
 extern BattleMetadata84 D_800D1BEC[];
 extern const u8 D_80091BA0[], D_80091BB0[];
 extern void func_800226C0(u32 arg0);
@@ -1292,8 +1281,6 @@ void func_8002AAFC(s32 arg0) {
 void func_8002B1A0(void) { func_8002A25C(); func_80024180(0, 0); }
 
 /* mkdraft:func_8002B1CC begin */
-extern u16 D_80091900[];
-extern u8 D_80091A14;
 extern s32 func_800265B0();
 extern void func_800314D4(s32);
 extern void func_80031530(u16);
@@ -1585,7 +1572,6 @@ void func_8002B5B0(u8 arg0, u32 arg1) {
 extern u8 D_80091AD0, D_80091AD4, D_80091AD8, D_80091ADC, D_80091AE0, D_80091AE8;
 extern u8 D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D269A[];
 extern s32 D_800D2618[];
-extern u32 D_800D2638;
 extern u8 D_80091EA8[], D_80091EB8[], D_80091EC4[], D_80091ECC[], D_80091ED4[], D_80091EDC[], D_80091EE4[];
 s32 Party_CountLivingGroupMembers(u8 *);
 void func_8002BE44(u8 arg0) {
@@ -3096,7 +3082,6 @@ extern s32 D_80091AA8, D_800D1AD4;
 extern u8 D_800D269E[], D_800D26AC[], D_800D26AE[];
 void func_800231A0(s32, u32, s32, u8);
 u32 func_80028540(u8, u32);
-extern s8 D_80091AB4;
 
 void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
     u32 amount;

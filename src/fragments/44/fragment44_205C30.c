@@ -23,9 +23,6 @@ const char D_8AF29AE0[] = "ogSetPage_ITEM_MENU() End\n";
 /* mkdraft:func_8AF179C0 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern u8 *D_8AF35000;
-extern s16 D_8AF27430;
-extern s16 D_8AF35008;
 
 s32 func_8AF179C0(s32 mode, void *record) {
     s16 x;
@@ -52,9 +49,6 @@ s32 func_8AF179C0(s32 mode, void *record) {
 /* mkdraft:func_8AF17A5C begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern u8 *D_8AF35004;
-extern s16 D_8AF27434;
-extern s16 D_8AF3500A;
 
 s32 func_8AF17A5C(s32 mode, void *record) {
     s16 x;
@@ -78,11 +72,6 @@ s32 func_8AF17A5C(s32 mode, void *record) {
 }
 /* mkdraft:func_8AF17A5C end */
 
-extern u8 D_8AF27170[];
-extern u8 D_8AF272B0[];
-extern u8 D_8AF27390[];
-extern s16 D_8AF34D70;
-extern s16 D_8AF34FAC;
 void func_8AF17AF8(void) {
     D_8AF35000 = D_8AF27170;
     D_8AF27430 = func_8AC01354(D_8AF35000, 10);
@@ -101,7 +90,6 @@ void func_8AF17AF8(void) {
 
 extern s32 D_8AF34FC0, D_8AF34FC4, D_8AF34FC8, D_8AF34FCC, D_8AF34FD0, D_8AF34FD4, D_8AF34FD8, D_8AF34FDC;
 extern u8 *D_8AF34FE0, *D_8AF34FE4, *D_8AF34FE8, *D_8AF34FEC;
-extern s16 D_8AF3500C;
 //!bug Declared s32 to agree with the later prototype, but never returns a value.
 s32 func_8AF17BA8() {
     *(u16 *)((u8 *)D_8AF34FE0 + 2) &= 0xFFFD;
@@ -171,9 +159,6 @@ void func_8AF17F0C(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x2C) = arg2;
 }
 
-extern s16 D_8AF3500C;
-extern s16 D_8AF34FAC;
-extern s16 D_8AF34FAE;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -190,8 +175,6 @@ extern s16 D_8AF34FAE;
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-extern u8 *D_8AF34FB0;
-extern u8 *D_8AF34FB4;
 extern u8 *D_8AF34FE0;
 extern u8 *D_8AF34FE4;
 extern u8 *D_8AF34FE8;
@@ -231,12 +214,6 @@ void func_8AF17F18(void) {
         break;
     }
 }
-extern s16 D_8AF34FAC;
-extern s16 D_8AF34FAE;
-extern s16 D_8AF34FFC;
-extern s16 D_8AF35008;
-extern s16 D_8AF3500A;
-extern s16 D_8AF3500C;
 
 void func_8AF180F4(void) {
     D_8AF3500C = 0;
@@ -247,8 +224,6 @@ void func_8AF180F4(void) {
     D_8AF3500A = 0;
 }
 
-extern u8 *D_8AF34F70;
-extern u8 *D_8AF34F74;
 void func_8AF1812C(void) {
     f32 first = 0.6f;
     f32 second = 0.01f;
@@ -260,8 +235,6 @@ void func_8AF1812C(void) {
     *(f32 *)(D_8AF34F70 + 0x4C) = 180.0f;
 }
 
-extern u8 *D_8AF34F78;
-extern u8 *D_8AF34F7C;
 void func_8AF18190(void) {
     f32 first = 0.6f;
     f32 second = 0.01f;
@@ -290,17 +263,6 @@ extern s32 func_8AF003A8(s16 arg0);
 extern void func_8AF00504(s32);
 
 s32 func_8AF17BA8();                            /* extern */
-extern u8 D_8AF34D78;
-extern u8 D_8AF34DF0;
-extern u8 D_8AF34E68;
-extern u8 D_8AF34EE0;
-extern u8 *D_8AF34F58;
-extern u8 *D_8AF34F5C;
-extern u8 *D_8AF34F60;
-extern u8 *D_8AF34F64;
-extern s32 D_8AF34F80;
-extern s32 D_8AF34FB8;
-extern s32 D_8AF34FBC;
 extern s32 D_8AF34FC0;
 extern s32 D_8AF34FC4;
 extern s32 D_8AF34FC8;
@@ -309,12 +271,6 @@ extern s32 D_8AF34FD0;
 extern s32 D_8AF34FD4;
 extern s32 D_8AF34FD8;
 extern s32 D_8AF34FDC;
-extern s32 D_8AF34FF0;
-extern s32 D_8AF35020;
-extern s32 D_8AF35024;
-extern s32 D_8AF35028;
-extern s32 D_8AF3502C;
-extern u8 D_8AF35030;
 extern void func_8AF013D8(void);
 
 
@@ -460,7 +416,6 @@ extern u8 *D_8AF34F68, *D_8AF34F6C;
 
 extern s16 D_8AF34FF4, D_8AF34FF6, D_8AF34FF8, D_8AF34FFA;
 
-extern s16 D_8AF2739E[][16];
 
 extern void func_8AF1A72C(void);
 

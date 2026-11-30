@@ -212,10 +212,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern u32 func_8003570C(void);
 extern u8 D_800CE060[];
-extern u32 D_87E1A74C[];
-extern u32 D_87E1A76C[];
-extern u32 D_87E1A784[];
-extern u32 D_87E1A798[];
 extern void func_87E0F288(void *, s32);
 extern void func_87E0F740(u8 *, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
@@ -465,8 +461,6 @@ void func_87E0FFA0(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E10094 begin */
-extern s32 D_87E1A800[];
-extern s32 D_87E1A81C[];
 extern void func_87E0FFA0(void *arg0, s32 arg1);
 extern u32 D_87E1EBB8;
 
@@ -493,8 +487,6 @@ void func_87E10094(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_87E10094 end */
 
-extern s32 D_87E1A8A0[];
-extern s32 D_87E1A8BC[];
 extern void func_87E0FFA0(void *arg0, s32 arg1);
 extern u32 D_87E1EBB8;
 void func_87E10154(s32 arg0, void *arg1) {
@@ -519,8 +511,6 @@ void func_87E10154(s32 arg0, void *arg1) {
 
 }
 
-extern s32 D_87E1A9A0[];
-extern s32 D_87E1A9BC[];
 extern void func_87E0FFA0(void *arg0, s32 arg1);
 extern u32 D_87E1EBB8;
 void func_87E10214(s32 arg0, void *arg1) {
@@ -625,10 +615,6 @@ s32 func_87E10598(s32 arg0, void *arg1) {
 
 extern s32 func_87E10598(s32, void *);
 extern s32 func_8004C990(s32, s32);
-extern s32 D_87E1A5EC[];
-extern s32 D_87E1A620[];
-extern s32 D_87E1A684[];
-extern s32 D_87E1A6E8[];
 void func_87E105FC(void *arg0, u8 arg1) {
     func_87E10524(arg0, func_87E10598, arg1);
 }
@@ -668,8 +654,6 @@ void func_87E1078C(void) {
     func_87F02684(D_87E1EBB8 + 712);
 }
 
-extern s32 D_87E1AA4C;
-extern u8 D_87E1EBA0;
 extern s32 main_pool_get_available(void);
 typedef struct S1_MemoryBlock S1_MemoryBlock;
 extern u8 *MainPool_AllocState(s32, s32);
@@ -726,9 +710,6 @@ void func_87E1087C(s32 *arg0, s32 arg1) {
 
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 extern void func_87F0AA80(s32, s32, s32 *);
-extern u8 D_87E1A5D0;
-extern u8 D_87E1A5D4;
-extern u8 D_87E1A5E4;
 void func_87E1097C(s32 *arg0, s32 arg1) {
     if (arg1 == 0xE3) {
         func_87F0A6C8(*arg0, 0x44425F43, &D_87E1A5D0, &D_87E1A5D4);
@@ -764,14 +745,6 @@ extern s32 func_8004EB58(s32, s32);
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 extern void func_87E1087C(s32 *, s32);
-extern s32 D_87E1A4DC[];
-extern s32 D_87E1A4E4[];
-extern s32 D_87E1A5AC[];
-extern s32 D_87E1A5BC[];
-extern u8 D_87E1A5C0;
-extern u8 D_87E1A5C4;
-extern u8 D_87E1A5C8;
-extern u8 D_87E1A5CC;
 extern u32 D_87E1EBB8;
 
 // FAKE: func_8004DCFC returns void; the s32 declaration leaves v0 reserved so uopt
@@ -912,7 +885,6 @@ extern s32 func_8004C990(s32, s32);
 extern u32 D_87E1EBB8;
 void func_87E110E4(void *arg0, s32 arg1) { u8 *base = (u8 *)(u32)D_87E1EBB8; s32 index = (s32)*(s8 *)(base + 0x938); s32 result = (((*(u8 **)(base + 0x2C4))[0x2182] & (1 << index)) != 0) ? 4 : 0; *(s32 *)((u8 *)arg0 + 4) = func_8004C990(0x1B5, result + index); }
 
-extern u8 D_87E1AA40[];
 extern s32 func_8004C990(s32, s32);
 extern u32 D_87E1EBB8;
 void func_87E11148(void *arg0, s32 arg1) {
@@ -949,8 +921,6 @@ void func_87E11248(u8 *arg0) {
     func_80047738(8, func_8004C990(440, 2), func_87E11148, 2);
 }
 
-extern u8 D_87E1AA80;
-extern u8 D_87E1EBA0;
 void func_87E113C8(void) {
     s32 sp1C;
     s32 temp_v0;
@@ -1039,9 +1009,6 @@ s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec) {
 void func_87E0FBB4(s32 arg0, u8 *arg1, u32 arg2, u32 arg3);
 void func_87E0FC90(s32 arg0, u8 *arg1, void *arg2, u32 arg3, u32 arg4);
 void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4);
-extern s32 D_87E1A870[];
-extern s32 D_87E1A988[];
-extern s32 D_87E1AA10[];
 
 
 
@@ -1194,7 +1161,6 @@ void func_87E11AB8(void) {
     Geo_RenderRootNode((*(s32 *)((u8 *)(D_87E1EBB8) + (0x934))));
 }
 
-extern u8 D_87E1A4B0[];
 extern void func_8004C54C(s32, s32);
 void func_87E11B30(s32 arg0) {
     u8 *var_a1;
@@ -1236,7 +1202,6 @@ void func_87E11BA4(s32 arg0) {
 }
 
 extern s32 func_8004C594(s32, s32);
-extern u8 D_87E1A4B4[];
 extern void func_8004C54C(s32, s32);
 extern s32 func_8004C874(s32, s32);
 void func_87E11C38(s32 arg0) {
@@ -1267,7 +1232,6 @@ void func_87E11CC0(void) {
 
 }
 
-extern s32 D_87E1AB14[];
 
 void func_87E11D00(s32 arg0, s32 arg1) {
     u8 *context;
@@ -1312,7 +1276,6 @@ typedef struct unk_func_87E11E48_item {
     unk_func_87E11E48_record *unk_38;
     u8 unk_3C[336];
 } unk_func_87E11E48_item;
-extern s32 D_87E1AAE0[];
 // Allocator state layout and interface.
 //@src/3A00.c
 typedef struct {

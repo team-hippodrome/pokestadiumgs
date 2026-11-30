@@ -4,7 +4,6 @@
 #ifdef VERSION_US
 extern s8 D_88006868;
 extern u8 *D_88601890;
-extern u8 D_88601896;
 extern void func_8005E6B8(s32);
 extern s32 func_8005E728(s32, s32);
 extern u8 func_80063804(u8);

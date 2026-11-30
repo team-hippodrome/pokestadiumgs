@@ -20,7 +20,6 @@ void func_88222690(void) {
 extern void Util_Free(s32);
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B4;
-extern s32 D_88234840;
 
 void func_882226B4(void) {
     Input_SetRepeatController(D_80087200);
@@ -42,7 +41,6 @@ typedef struct unk_func_882226F0 {
     s16 unk_1C;
 } unk_func_882226F0;
 
-extern u8 D_88006880[];
 
 extern void func_800226C0(s32);
 
@@ -183,7 +181,6 @@ extern f32 D_80087E50[];
 extern u8 *D_8800687C;
 extern u8 *D_8800ECC8;
 extern u8 *D_882345D0;
-extern s32 D_88234840;
 extern void func_880008B0(s16, s16, s16);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);

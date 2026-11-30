@@ -9,7 +9,6 @@ typedef struct SceneDirectionChoice {
 } SceneDirectionChoice;
 
 extern u8 *D_8620E198;
-extern f32 D_862090C0[];
 extern SceneDirectionChoice D_86208F28[5];
 extern f32 func_87D005E8(f32 *, f32 *, f32 *);
 extern void func_8620573C(f32 *, f32 *);

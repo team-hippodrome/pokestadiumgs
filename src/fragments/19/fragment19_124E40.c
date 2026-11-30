@@ -22,9 +22,6 @@ s32 func_82303D84(u32 arg0) {
 
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern s32 D_82305C10;
-extern s32 D_82305C14;
-extern s32 D_82305C18;
 extern void func_800226C0(s32);
 void func_82303E14(u8 *arg0) {
     s32 pad; // FAKE
@@ -95,8 +92,6 @@ extern void func_82303E14(u8 *);
 extern s32 func_82301428(void);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern Vec2s D_82306AF4;
-extern u8 D_82306AF8[];
-extern s16 D_82306DDA[];
 
 
 
@@ -152,8 +147,6 @@ s32 func_82304260(s32 arg0, u8 *arg1) {
 extern s32 func_82301428(void);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
-extern u8 D_82306AF8[];
-extern u16 D_82306AEC;
 // The return type must also be applied to the file-scope declaration at
 // fragment19_124E40.c:30; Vec3f_SetComponentsDuplicate returns its first argument.
 
@@ -201,7 +194,6 @@ extern s32 func_82301428(void);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern Vec2s D_82306AF0;
 extern Vec2s D_82306AF4;
-extern u8 D_82306DD4[];
 extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
 s32 func_82304520(s32 arg0, s32 arg1) {
     u8 padding[0x14];
@@ -226,7 +218,6 @@ extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
-extern Gfx D_82305C20[];
 
 typedef struct UnkStruct19 {
     u16 width;
@@ -292,12 +283,6 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
 
 /* mkdraft:func_823049A8 begin */
 extern void *D_8009491C;
-extern u8 D_82305BC0[];
-extern u8 D_82305BD0[];
-extern u8 D_82305BE8[];
-extern u8 D_82305C08[];
-extern u16 D_82306AEC;
-extern s16 D_82306AFC;
 
 extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
@@ -350,13 +335,6 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
 /* mkdraft:func_823049A8 end */
 
 /* mkdraft:func_82304C88 begin */
-extern u8 D_82305BCC[];
-extern u8 D_82305BF4[];
-extern u8 D_82305BD0[];
-extern u8 D_82305C08[];
-extern u8 D_82306DD0[];
-extern u16 D_82306AEC;
-extern s16 D_82306AFC;
 extern void *D_8009491C;
 extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
@@ -411,7 +389,6 @@ extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
-extern Gfx D_82305C40[];
 
 // Texture data begins after this eight-byte header; same layout as TextureRenderHeader
 // in src/4CC20.c.
@@ -493,11 +470,6 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_82303D84(u32);
 extern void func_82304F5C(s32, s32, void *, void *, void *, s32);
-extern u8 D_82305BD0[];
-extern u8 D_82305C08[];
-extern u8 *D_82306AE8;
-extern u16 D_82306AEC;
-extern s16 D_82306AFC;
 s32 func_823052FC(s32 arg0, s32 arg1) {
     u8 *var_a3;
     s32 temp_v1;
@@ -524,14 +496,6 @@ extern void *func_80040E80(void *, void *);
 extern void func_8003F018(void *);
 extern void func_80037E3C(void *, void *, s32);
 extern void func_8003F114(void *, s32, s32, void *);
-extern u8 D_82305C70[];
-extern u8 D_82305CA4[];
-extern u8 D_82305CD8[];
-extern s16 D_82305BB0[][2];
-extern s16 D_82305BD8[][2];
-extern u8 D_82306980[];
-extern u16 D_82306AEC;
-extern u8 *D_82306AE8;
 extern s32 func_823043D8(s32 arg0, void *arg1);
 extern s32 func_82304520();
 typedef struct Rec_823053A8 {
@@ -614,7 +578,6 @@ void func_823053A8(void) {
 
 /* mkdraft:func_823055DC begin */
 extern void func_800226C0(s32);
-extern s32 D_82305C60;
 
 
 
@@ -670,7 +633,6 @@ void func_823055DC(u8 *arg0) {
 }
 /* mkdraft:func_823055DC end */
 
-extern s32 D_82305C64;
 // K&R definition: the second parameter is never read before it is written.
 // It only reuses $a1 as scratch, the way the retail code does for its dead zero.
 void func_8230570C(arg0, var_a1)
@@ -754,7 +716,6 @@ void func_8230583C(u8 *arg0)
 extern void func_823055DC(u8 *);
 extern void func_8230570C();
 extern void func_8230583C(u8 *);
-extern u8 D_82306AF8[];
 void func_82305914(void) {
     switch ((*(s16 *)((u8 *)(D_82306AF8) + (2)))) {      /* irregular */
     case 1:
@@ -771,7 +732,6 @@ void func_82305914(void) {
     }
 }
 
-extern s16 D_82306AFA;
 void func_82305988(u16 arg0, s32 arg1) {
     s16 *flag;
     s16 *state;
@@ -806,7 +766,6 @@ void func_82305A0C(void) {
     *(s16 *)(D_82306AF8 + 6) = -1;
 }
 
-extern s16 D_82306AFA;
 s32 func_82305A28(void) {
     s32 result = 0;
     if (D_82306AFA == 2) result = 1;

@@ -5,8 +5,6 @@
 /* mkdraft:func_8AF1C3A0 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern u8 D_8AF274A0[];
-extern s16 D_8AF27920;
 extern s16 D_8AF37798;
 
 s32 func_8AF1C3A0(s32 mode, void *record) {
@@ -34,9 +32,6 @@ s32 func_8AF1C3A0(s32 mode, void *record) {
 /* mkdraft:func_8AF1C43C begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern u8 D_8AF275E0[];
-extern s16 D_8AF27928;
-extern s16 D_8AF3779C;
 
 s32 func_8AF1C43C(s32 mode, void *record) {
     s16 x;
@@ -63,9 +58,6 @@ s32 func_8AF1C43C(s32 mode, void *record) {
 /* mkdraft:func_8AF1C4D8 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern u8 D_8AF277E0[];
-extern s16 D_8AF27924;
-extern s16 D_8AF3779A;
 
 s32 func_8AF1C4D8(s32 mode, void *record) {
     s16 x;
@@ -90,12 +82,6 @@ s32 func_8AF1C4D8(s32 mode, void *record) {
 /* mkdraft:func_8AF1C4D8 end */
 
 /* mkdraft:func_8AF1C574 begin */
-extern void *D_8AF37778;
-extern void *D_8AF37784;
-extern void *D_8AF3777C;
-extern void *D_8AF37788;
-extern void *D_8AF37780;
-extern void *D_8AF3778C;
 
 void func_8AF1C574(void) {
     *(u16 *)((u8 *)D_8AF37778 + 2) &= ~2;
@@ -107,12 +93,6 @@ void func_8AF1C574(void) {
 }
 /* mkdraft:func_8AF1C574 end */
 
-extern void *D_8AF37778;
-extern void *D_8AF3777C;
-extern void *D_8AF37780;
-extern void *D_8AF37784;
-extern void *D_8AF37788;
-extern void *D_8AF3778C;
 void func_8AF1C5F0(void) {
     (*(u16 *)((u8 *)(D_8AF37778) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF37778) + (2))) | 2);
     (*(u16 *)((u8 *)(D_8AF37784) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF37784) + (2))) | 2);
@@ -127,11 +107,6 @@ void func_8AF1C66C(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x2C) = arg2;
 }
 
-extern s16 D_8AF37754;
-extern u8 *D_8AF37758;
-extern u8 *D_8AF3775C;
-extern u8 *D_8AF37760;
-extern s16 D_8AF3779E;
 void func_8AF1C678(void) {
     s16 pos[2]; // FAKE: two scalars in an array for their stack slots; as separate locals the function does not match (fd 22)
 
@@ -163,11 +138,7 @@ void func_8AF1C678(void) {
     }
 }
 
-extern s16 D_8AF37754;
 extern s16 D_8AF37798;
-extern s16 D_8AF3779A;
-extern s16 D_8AF3779C;
-extern s16 D_8AF3779E;
 
 void func_8AF1C804(void) {
     D_8AF3779E = 0;
@@ -192,30 +163,6 @@ extern void func_8AF00504(s32);
 extern void func_8AF1C574(void);
 extern void func_8AF1C678(void);
 
-extern f32 D_8AF29E58;
-extern f32 D_8AF29E5C;
-extern u8 D_8AF375A0[];
-extern u8 D_8AF37618[];
-extern u8 D_8AF37690[];
-extern void *D_8AF37708;
-extern void *D_8AF3770C;
-extern void *D_8AF37710;
-extern void *D_8AF37718;
-extern void *D_8AF3771C;
-extern void *D_8AF37720;
-extern u8 D_8AF37728[];
-extern s32 D_8AF37764;
-extern s32 D_8AF37768;
-extern s32 D_8AF3776C;
-extern s32 D_8AF37770;
-extern s32 D_8AF37774;
-extern u8 *D_8AF37790;
-extern u8 *D_8AF377BC;
-extern u8 *D_8AF377C0;
-extern u8 *D_8AF377C4;
-extern u8 *D_8AF377C8;
-extern u8 *D_8AF377CC;
-extern u8 *D_8AF377D0;
 
 
 
@@ -331,15 +278,10 @@ void func_8AF1CDEC(f32 *arg0, f32 arg1, f32 arg2) {
 
 extern u8 *D_8AF263C0;
 
-extern void *D_8AF37714;
 
-extern s16 D_8AF37794;
 
-extern s16 D_8AF37796;
 
-extern s16 D_8AF377A0;
 
-extern s16 D_8AF377A2;
 
 s16 func_8AF1CE2C(void) {
     s16 result = 23;

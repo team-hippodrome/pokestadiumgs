@@ -40,7 +40,6 @@ f32 func_818006B4(void) {
 extern u32 D_800D0510;
 extern u8 D_80094D90[];
 extern u8 D_80094DB8[];
-extern f32 D_81805C60;
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 
@@ -156,7 +155,6 @@ void func_81800D70(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_81805CD4;
 s32 func_81800DE4(f32 arg0) {
     s32 temp_v1;
 
@@ -347,7 +345,6 @@ s32 func_81801388(s32 duration, s32 audio_fade) {
 
 #ifdef VERSION_US
 f32 D_81805920 = 0.5f;
-extern f32 D_81805CD8; // pi, in the fragment's data
 extern f32 __sinf(f32);
 
 // Advances the pulse phase by 1/60 of the frame step, wrapping at 1, and

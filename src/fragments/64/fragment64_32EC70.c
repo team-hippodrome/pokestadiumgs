@@ -66,7 +66,6 @@ typedef struct {
 } Vec3f_87F0C0FC;
 
 extern void func_80035A10(Vec3f_87F0C0FC *arg0);
-extern f32 D_87F11710;
 
 
 
@@ -139,7 +138,6 @@ typedef struct {
     f32 unk_58;
 } unk_func_87F0C358;
 
-extern f32 D_87F11714;
 void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3,
                    f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     f32 factor;
@@ -162,11 +160,6 @@ void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3,
 
 /* mkdraft:func_87F0C3EC begin */
 extern f32 D_80088E50[];
-extern f32 D_87F11718;
-extern f32 D_87F1171C;
-extern f32 D_87F11720;
-extern f32 D_87F11724;
-extern f32 D_87F11728;
 
 // Advances the pose blend armed by func_87F0C358: over unk_28 samples the keys
 // recorded in unk_2C/unk_38/unk_3C/unk_40 ease toward the target keys in

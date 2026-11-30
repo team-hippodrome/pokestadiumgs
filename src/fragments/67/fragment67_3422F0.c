@@ -2,8 +2,6 @@
 
 
 #ifdef VERSION_US
-extern s16 D_82919D2E;
-extern s16 D_82919D30;
 s32 func_829057F0(s32 arg0, u8 *arg1) {
     if (arg0 == 2) {
         arg1[0x18] = 0xFF;
@@ -19,9 +17,6 @@ typedef struct {
     u8 r, g, b, a;
 } Fragment67Color;
 
-extern s32 D_82919D24;
-extern u8 D_82919DD0[];
-extern u8 D_829120C0[];
 extern void *D_80094908;
 extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
 
@@ -61,9 +56,6 @@ s32 func_82905830(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_82905A88 begin */
 
-extern s32 D_82919D24;
-extern u8 D_82919DD0[];
-extern u8 D_829120C0[];
 extern void *D_80094908;
 extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
 
@@ -135,7 +127,6 @@ s32 func_82905EE4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s16 D_829199F8;
 s32 func_82905F00(s32 arg0, u8 *arg1) { if (arg0 == 0) *(s16 *)(arg1 + 0x1A) = 0; if (arg0 == 2) { if (D_829199F8 >= 7) *(s16 *)(arg1 + 0x1A) = 1; else *(s16 *)(arg1 + 0x1A) = 0; } return 0; }
 
 extern f32 D_80128C54[];
@@ -162,7 +153,6 @@ s32 func_82905F40(s32 arg0) {
 }
 
 /* mkdraft:func_829060BC begin */
-extern s32 D_82919DC8;
 extern u8 D_800D0510[];
 extern void func_8000766C(u8 *, s32, s32, s32, s32);
 extern void GfxImage_FillCurrent(u8 *, s32);
@@ -211,10 +201,6 @@ void func_82906170(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     color[8] = 0xFF;
 }
 
-extern s32 D_82919DC0;
-extern void *D_82919DC4;
-extern s32 D_82919DC8;
-extern u8 D_82912228[];
 extern void func_82906170(u8, u8, u8, u8);
 extern void *process_geo_layout(void *, void *);
 
@@ -227,8 +213,6 @@ void func_829061CC(s32 arg0, void *arg1, s32 (*arg2)(s32, s32)) {
     D_82919DC8 = arg2(1, 0);
 }
 
-extern s32 D_82919DC0;
-extern s32 D_82919DC8;
 void func_82906264(s32 (*arg0)(s32, s32)) {
     D_82919DC0 = arg0(0, 0);
     D_82919DC8 = arg0(1, 0);

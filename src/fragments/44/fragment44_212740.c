@@ -22,9 +22,6 @@ s32 func_8AF244D0(void) {
     return var_v1;
 }
 
-extern s32 D_8AF279E4;
-extern u8 D_8AF3A660;
-extern u8 D_8AF3A661;
 extern s32 func_8AC004E0(s16);
 void func_8AF24508(s16 arg0) {
     u8 flags;
@@ -45,7 +42,6 @@ extern s32 func_8AC004E0(s16);
 extern void func_800547F4(s32);
 extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
-extern s32 D_8AF279E4;
 void func_8AF2458C(void) {
     s16 i;
     s32 bit;
@@ -88,15 +84,6 @@ extern Flags_8AF24A7C *D_8AF3A62C;
 extern Flags_8AF24A7C *D_8AF3A630;
 extern Flags_8AF24A7C *D_8AF3A634;
 extern Flags_8AF24A7C *D_8AF3A638;
-extern s32 D_8AF3A63C;
-extern s32 D_8AF3A640;
-extern s32 D_8AF3A644;
-extern s32 D_8AF3A648;
-extern s32 D_8AF3A64C;
-extern s32 D_8AF3A650;
-extern s32 D_8AF3A654;
-extern s32 D_8AF3A658;
-extern s32 D_8AF3A65C;
 extern u8 func_8005453C(s32);
 // Clears bit 0 of every listed entry's flags, then sets it again for each entry whose
 // func_8005453C, func_80054794 bit or func_8AC004E0 check passes. Only the first six of
@@ -209,32 +196,6 @@ void func_8AF24A7C(void) {
 }
 
 extern void func_8AF24A7C(void);
-extern void *D_8AF3A3C0;
-extern void *D_8AF3A3DC;
-extern void *D_8AF3A3E0;
-extern void *D_8AF3A3E4;
-extern void *D_8AF3A3E8;
-extern void *D_8AF3A3EC;
-extern void *D_8AF3A3F0;
-extern void *D_8AF3A3F4;
-extern void *D_8AF3A3F8;
-extern void *D_8AF3A3FC;
-extern void *D_8AF3A400;
-extern void *D_8AF3A404;
-extern void *D_8AF3A5F4;
-extern void *D_8AF3A5F8;
-extern void *D_8AF3A5FC;
-extern s16 D_8AF3A3C8;
-extern s16 D_8AF3A3CA;
-extern s32 D_8AF3A63C;
-extern s32 D_8AF3A640;
-extern s32 D_8AF3A644;
-extern s32 D_8AF3A648;
-extern s32 D_8AF3A64C;
-extern s32 D_8AF3A650;
-extern s32 D_8AF3A654;
-extern s32 D_8AF3A658;
-extern s32 D_8AF3A65C;
 
 
 
@@ -378,23 +339,16 @@ struct Cursor44 {
     s16 unk_0A;
 };
 
-extern s16 D_8AF3A3D0;
 
-extern s32 D_8AF3A668;
 
-extern s16 D_8AF3A3CC;
 
-extern s16 D_8AF3A3CE;
 
-extern s16 D_8AF279E0;
 
 extern void func_8AF24AE0(void);
 
-extern s16 D_8AF3A6E4;
 
 extern void func_8AF24628(void);
 
-extern s16 D_8AF3A662;
 
 extern void *D_8AF3A664;
 
@@ -490,9 +444,6 @@ D_8AF3A3D0=0;D_8AF3A662=0;
 if(D_8AF279E4) {D_8AF3A662=1;func_8AF24A7C();D_8AF279E4=0;D_8AF3A6E4=0;}
 }
 extern void func_8AF24508(s16);
-extern s16 D_8AF279E0;
-extern s16 D_8AF3A3CC;
-extern s16 D_8AF3A3CE;
 void func_8AF25870(s16 arg0) {
     D_8AF279E0 = 1;
     D_8AF3A3CE = arg0;
@@ -508,8 +459,6 @@ void func_8AF258B4(s16 arg0, s16 arg1) {
 }
 
 extern u8 *D_8AF2BDD8;
-extern s16 D_8AF3A3CA;
-extern s16 D_8AF3A3C8;
 
 void func_8AF25908(void) {
     u8 *entry = D_8AF2BDD8;
@@ -522,10 +471,6 @@ void func_8AF25908(void) {
     func_8AF24508(*entry);
 }
 
-extern s16 D_8AF3A3D0;
-extern s16 D_8AF3A662;
-extern s32 D_8AF3A668;
-extern u16 D_8AF2BDC6;
 extern void func_8AC007FC(void);
 s16 func_8AF25A84(s16 arg0);
 extern void func_8AF25DF0(void);
@@ -582,17 +527,10 @@ s16 func_8AF25974(void) {
 
 extern void *D_8AF263C0;
 extern u8 *D_8AF2BDD8;
-extern s16 D_8AF3A3C8;
-extern s16 D_8AF3A3CA;
-extern s16 D_8AF3A3CC;
-extern s16 D_8AF3A3CE;
-extern s16 D_8AF279E0;
 extern void func_8AF00130(s32);
 extern s32 func_8AC004E0(s16);
 extern void func_8AF07A90(void);
 extern void func_8AF24AE0(void);
-extern s32 D_8AF2BA68;
-extern s32 D_8AF2C65C;
 
 typedef struct {
     /* 0x0 */ u16 a : 16;
@@ -711,12 +649,8 @@ s16 func_8AF25A84(s16 arg0) {
     return arg0;
 }
 
-extern void *D_8AF3A3C0;
 extern void *D_8AF3A664;
 extern void *D_8AF263C0;
-extern s16 D_8AF3A662;
-extern s16 D_8AF3A6E4;
-extern s16 D_8AF3A6E6;
 extern void func_8AF00130(s32);
 
 void func_8AF25DF0(void) {
@@ -738,7 +672,6 @@ void func_8AF25DF0(void) {
 }
 
 /* mkdraft:func_8AF25EA0 begin */
-extern u8 D_8AF3A660;
 extern void func_8AF24628(void);
 extern s32 func_8AF25F40(s16);
 
@@ -825,7 +758,6 @@ s32 func_8AF25F40(s16 mode) {
 }
 
 s32 func_8AF25F40(s16);
-extern s16 D_8AF3A662;
 extern void *D_8AF3A664;
 
 void func_8AF2610C(void) {
@@ -837,7 +769,6 @@ void func_8AF2610C(void) {
 
 extern void func_80021ED8(s32);
 s32 func_80025D44();
-extern u8 D_8AF3A661;
 
 void func_8AF26154(void) {
     if (func_80025D44() == 0) {
@@ -852,7 +783,6 @@ void func_8AF26154(void) {
 
 extern void func_8AF00130(s32);
 extern void *D_8AF263C0;
-extern void *D_8AF3A3C0;
 void func_8AF261C0(void) {
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x30))) = 0x36;
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x32))) = 0x4C;

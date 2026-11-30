@@ -17,7 +17,6 @@ static F16State1D58 sState1D58;
 
 extern s32 func_8005633C(void);
 extern s32 func_8004D690(s32);
-extern u8 D_82001ED6;
 extern void _bzero(void *, s32);
 void Fragment16_InitGridState(void) {
     F16State1D58 *state = &sState1D58;
@@ -34,8 +33,6 @@ void Fragment16_InitGridState(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82001D58;
-extern s16 D_82001D6C;
 extern void func_800226C0(s32);
 s32 func_82000098(void) {
     s32 ret = 0;
@@ -53,12 +50,7 @@ s32 func_82000098(void) {
 
 #ifdef VERSION_US
 /* mkdraft:Fragment16_UpdateGridFill begin */
-extern s16 D_82001D58;
-extern s16 D_82001D6C;
 // Legacy view of controls[2], retaining its existing object symbol.
-extern s16 D_82001D5C;
-extern u8 D_82001E70[];
-extern u8 D_82001ED0[];
 typedef struct { s32 a; s32 b; s32 c; s32 d; } Quad800548C4;
 extern void func_800548C4(Quad800548C4 *);
 
@@ -171,7 +163,6 @@ void func_820001F0(s16 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82001D58;
 extern void func_800468A0(s32);
 extern void func_820001F0(s16 *);
 void func_820006B8(void) {
@@ -194,9 +185,6 @@ typedef struct {
     /* 0x0A */ s16 unk_0A;
 } Fragment16FadeState;
 static Fragment16FadeState sFadeState;
-extern s16 D_82001EA0;
-extern s16 D_82001EA8;
-extern s16 D_82001EAA;
 extern s32 func_800061EC(void);
 
 
@@ -220,7 +208,6 @@ s32 func_8200070C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_82001D50;
 extern s32 func_80001FF0(void);
 
 // Steps the overlay fade: mode 1 waits, then covers the screen and starts the
@@ -309,11 +296,7 @@ typedef struct {
     s16 counter;
     s16 alpha;
 } Fragment16Fade;
-extern s16 D_82001EA0;
 extern Fragment16Fade D_82001EA4;
-extern s16 D_82001EA6;
-extern s16 D_82001EA8;
-extern s16 D_82001EAA;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_80094E38[];
@@ -371,9 +354,6 @@ s32 func_82000D10(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82001EB8;
-extern s16 D_82001EBC;
-extern s16 D_82001EBE;
 
 s32 func_82000D24(s32 arg0, void *arg1) {
     if (arg0 == 0) {
@@ -387,7 +367,6 @@ s32 func_82000D24(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82001EC0;
 
 s32 func_82000D64(s32 arg0, void *arg1) {
     if (arg0 == 0) {

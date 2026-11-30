@@ -41,7 +41,6 @@ void func_87E0B7F4(void) {
     func_8004C8C0(0x163);
 }
 
-extern u8 D_87E1A2C0[];
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
@@ -53,7 +52,6 @@ void func_87E0B834(void *arg0) {
 }
 
 /* mkdraft:func_87E0B884 begin */
-extern f32 D_87E1A3B4[];
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 extern void func_87E0C6CC();
@@ -138,12 +136,6 @@ void func_87E0B9F0(void *arg0) {
 }
 extern s32 func_87E07F4C(void *);
 extern void func_87E0B9F0(void *);
-extern u8 D_87E1A2F4[];
-extern u8 D_87E1A308[];
-extern u8 D_87E1A31C[];
-extern u8 D_87E1A330[];
-extern u8 D_87E1A344[];
-extern u8 D_87E1A358[];
 
 
 
@@ -245,7 +237,6 @@ s32 func_87E0BE78(void *arg0)
   return var_v1;
 }
 
-extern f32 D_87E1A36C[][3];
 extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern void func_87F0B24C(u8 *, u8 *, f32, f32, f32, s32, s32);
@@ -332,7 +323,6 @@ void func_87E0C290(u8 *arg0, s32 selected) {
     }
 }
 
-extern f32 D_87E1A3B4[];
 extern void func_87E0BB5C();
 void func_87E0C390(void *arg0) {
     f32 *var_v1;

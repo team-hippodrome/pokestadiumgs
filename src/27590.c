@@ -14,9 +14,6 @@ typedef struct {
 } AudioTuneRecord_80026990;
 
 extern AudioTuneRecord_80026990 D_800918DC[];
-extern u16 D_80091814[];        /* per-index weights accumulated into sum */
-extern f32 D_800918BC[4][2];    /* per-column (arg0 & 3) scale bases, 8-byte stride */
-extern f32 D_800918C0[4][2];    /* second scale table read when the draw is >= 0x3FFF */
 
 /* Selects a weighted result for one of the audio columns in arg0's low two bits.
    The fourth random draw picks which of the two scale tables is used, then the

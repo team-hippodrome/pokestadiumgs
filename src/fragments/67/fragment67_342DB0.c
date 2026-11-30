@@ -7,8 +7,6 @@ typedef struct { f32 x, y, z; } Vec3f;
 typedef struct { s16 x, y, z; } Vec3s;
 
 extern f32 D_80088E50[];
-extern u8 D_82919DE0[];
-extern s32 D_82912328;
 extern Gfx *D_800D0510;
 
 extern s32 Gfx_AllocDisplayList(s32);
@@ -60,7 +58,6 @@ void func_829062B0_padding(void) {}
 
 /* mkdraft:func_829063EC begin */
 extern s32 MathUtil_Random16(void);
-extern f64 D_829174D0;
 
 u16 func_829063EC(s32 arg0) {
     return ((f32)(u32)MathUtil_Random16() / D_829174D0) * arg0;
@@ -69,9 +66,6 @@ u16 func_829063EC(s32 arg0) {
 
 /* mkdraft:func_829064D0 begin */
 extern f32 MathUtil_Random_ZeroOne(void);
-extern f32 D_829174D8;
-extern f32 D_829174DC;
-extern u8 D_82919DE0[];
 
 void func_829064D0(s32 arg0, void *arg1) {
     f32 sp24;
@@ -113,7 +107,6 @@ void func_82906680(void *arg0) {
 }
 
 /* mkdraft:func_82906748 begin */
-extern u8 D_82919DE0[];
 extern s32 Math_StepToS32(s32, s32, s32, s32);
 extern void func_829064D0(s32, void *);
 
@@ -141,7 +134,6 @@ extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 extern void func_829062B0(s32);
 extern Gfx *D_800D0510;
-extern u8 D_82919DE0[];
 
 
 

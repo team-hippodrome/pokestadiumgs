@@ -9,8 +9,6 @@ extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
-extern u8 D_87F0FB6C;
-extern u8 D_87F0FB70;
 void func_87E156A0(void *arg0) {
     void *p0;
     void *p1;
@@ -62,7 +60,6 @@ void func_87E15920_padding(void) {}
 s32 process_geo_layout(s32, s32 *);
 s32 func_8004C990(s32, s32);
 s32 func_87F08E3C(s32, s32);
-extern u8 D_87E1B310;
 void func_87E15A08(void *arg0) {
     s32 sp1C;
     s32 temp_v0;
@@ -229,12 +226,6 @@ void func_87E1643C(void *arg0, void *arg1, void *arg2, void *arg3) {
 }
 
 extern void func_87E1614C(f32 *, f32 *, s32 *, s32, s32 *, s32);
-extern s32 D_87E1B3A4[4];
-extern s32 D_87E1B3B4[4];
-extern s32 D_87E1B3C4[4];
-extern s32 D_87E1B3D4[4];
-extern s32 D_87E1B3E4[4];
-extern s32 D_87E1B3F4[4];
 void func_87E16488(void *arg0) {
     f32 *p;
     s32 i;
@@ -295,7 +286,6 @@ void func_87E16738(void *arg0) {
     }
 }
 
-extern void *D_87E1EC88;
 extern void func_87C037C0(void *, void *);
 extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
@@ -367,9 +357,6 @@ void func_87E16AA4(void *arg0) {
 
 extern void func_87D00354(void *arg0, f32 *arg1);
 extern void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2);
-extern void *D_87E1EC88;
-extern s32 D_87E1B404;
-extern s32 D_87E1B3F4[4];
 extern void func_87E16AA4(void *arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // The file declares D_800CE060 as u8[] further down (line ~544), so a typed
@@ -484,7 +471,6 @@ void func_87E16DC0(void *a0) {
     }
 }
 
-extern void *D_87E1EC88;
 extern s32 func_80001FF0(void);
 void func_87E16B50(void *);
 void func_87E16DC0(void *);
@@ -595,7 +581,6 @@ s32 func_87E17484(void *arg0) {
 }
 /* mkdraft:func_87E17484 end */
 
-extern void *D_87E1EC88;
 s32 func_87E176A0(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(D_87E1EC88) + (0x1158))), (*(s32 *)((u8 *)(D_87E1EC88) + (0x115C))), (*(s32 *)((u8 *)(D_87E1EC88) + (0x1160))), (*(f32 *)((u8 *)(D_87E1EC88) + (0x1164))), (*(f32 *)((u8 *)(D_87E1EC88) + (0x1168))), (*(f32 *)((u8 *)(D_87E1EC88) + (0x116C))), 0);
     return 1;
@@ -627,7 +612,6 @@ extern void func_87C037C0(void *, void *);
 extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
 extern void MtxF_Copy(void *, void *);
-extern void * D_87E1EC88;
 void func_87E177E0(void) {
     s8 screen[8];
 
@@ -680,9 +664,6 @@ void func_87E17928(u8 *arg0) {
     }
 }
 
-extern u8 D_87E1B270;
-extern u8 D_87E1B2DC;
-extern u8 D_87E1EC70;
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern s32 process_geo_layout(s32, s32 *);
@@ -690,7 +671,6 @@ extern s32 func_8004C990(s32, s32);
 extern void func_87E156A0(void *arg0);
 extern void func_87E15A08(void *arg0);
 extern s32 func_87F08E3C(s32, s32);
-extern void * D_87E1EC88;
 void func_87E179F4(u8 *arg0, s32 arg1) {
     void *pool;
 
@@ -778,7 +758,6 @@ s32 func_87E17B34(void *arg0) {
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Geo_RenderRootNode(s32);
 extern Gfx * D_800D0510;
-extern void * D_87E1EC88;
 void func_87E17D40(u8 *arg0) {
     D_87E1EC88 = arg0;
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);
@@ -796,7 +775,6 @@ void func_87E17D40(u8 *arg0) {
 }
 
 /* mkdraft:func_87E17DAC begin */
-extern void *D_87E1EC88;
 extern void func_87F02684(u8 *);
 extern void func_87E17928(u8 *);
 extern void func_87E15AD0(f32 *);

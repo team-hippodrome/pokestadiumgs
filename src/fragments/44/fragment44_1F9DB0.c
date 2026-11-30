@@ -2,8 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u16 *D_8AF2BA98;
-extern u16 *D_8AF2BA9C;
 extern u8 func_80062D98(u8);
 s32 func_8AF0BB40(s16 move) {
     s32 result = 1;
@@ -32,10 +30,6 @@ s32 func_8AF0BB40(s16 move) {
     return result;
 }
 
-extern s32 D_8AF26A20;
-extern s8 *D_8AF2E8E8;
-extern s8 *D_8AF2E8F0;
-extern s8 *D_8AF2E8F4;
 void func_8AF0BBF0(void *arg0) {
     sprintf(D_8AF26A20 + 0x300, D_8AF2E8E8);
     sprintf(D_8AF26A20 + 0x400, D_8AF2E8E8);
@@ -60,13 +54,6 @@ void func_8AF0BBF0(void *arg0) {
 }
 
 /* mkdraft:func_8AF0BD2C begin */
-extern s32 D_8AF26A20;
-extern s8 *D_8AF2E8E8;
-extern s8 *D_8AF2E8E4;
-extern s8 D_8AF29230;
-extern s8 D_8AF29234;
-extern s8 D_8AF29238;
-extern s8 D_8AF2923C;
 extern int sprintf(char *, const char *, ...);
 extern s32 func_8004C594(s32 index, s32 value);
 extern void *func_8004C8A0(void *dst, s32 size, s32 arg2, s32 arg3);
@@ -169,7 +156,6 @@ void func_8AF0BD2C(void *arg0) {
 /* mkdraft:func_8AF0BD2C end */
 
 /* mkdraft:func_8AF0C1D8 begin */
-extern s16 D_8AF263C4[];
 extern s16 D_8AF2ECF8;
 extern s32 func_8004C54C(s32 index, s32 value);
 extern s32 func_8004C594(s32 index, s32 value);
@@ -182,22 +168,6 @@ extern s32 func_8AF00020(void);
 extern s16 func_8AF01530(s16 arg0);
 extern int sprintf(char *, const char *, ...);
 
-extern s32 D_8AF26940;
-extern s8 D_8AF292A0;
-extern s8 D_8AF292A4;
-extern s8 D_8AF292A8;
-extern s8 D_8AF292AC;
-extern s8 D_8AF292B0;
-extern s8 D_8AF292B4;
-extern s8 D_8AF292B8;
-extern s8 D_8AF292BC;
-extern void *D_8AF2E88C;
-extern void *D_8AF2E890;
-extern void *D_8AF2E8C4;
-extern s32 D_8AF2E8EC;
-extern s16 D_8AF2ED04;
-extern u8 D_8AF2F988;
-extern u8 D_8AF2F989;
 
 
 
@@ -324,7 +294,6 @@ s32 func_8AF0C5BC(s16 arg0, s16 arg1) {
 }
 
 /* mkdraft:func_8AF0C6F8 begin */
-extern u8 D_8AF2E8F8[];
 
 
 
@@ -368,7 +337,6 @@ extern s16 func_8AF0C6F8(u8 *);
 extern u8 D_8AF2D5C8[];
 extern u8 D_8AF2D758[];
 extern u8 D_8AF2D8E8[];
-extern u8 D_8AF2E8F8[];
 
 s16 func_8AF0C758(void) {
     s16 total;
@@ -450,11 +418,6 @@ typedef struct { s32 w[5]; } Slot_8AF0CA00;
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern u8 *func_80064800(u8);
-extern s16 D_8AF2ED00;
-extern s16 D_8AF2ED02;
-extern u8 *D_8AF2D594;
-extern u8 *D_8AF2E888;
-extern s16 D_8AF2E89C;
 void func_8AF0CA00(s16 arg0) {
     s32 i;
     s32 j;
@@ -566,11 +529,6 @@ extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern u8 *func_80064800(u8);
 extern u8 D_8AF2D302[];
-extern s16 D_8AF2ED00;
-extern s16 D_8AF2ED02;
-extern s16 D_8AF2E89E;
-extern u8 *D_8AF2D594;
-extern u8 *D_8AF2E888;
 
 void func_8AF0CE6C(s16 arg0, s16 arg1) {
     s32 i;
@@ -698,9 +656,6 @@ extern s32 func_80063BF4(u8, u8);
 extern s32 Pokemon_CanLearnGen1Machine(u8, u8);
 extern s16 func_8AF01530(s16);
 
-extern s16 D_8AF2E8A0;
-extern s16 D_8AF2ED00;
-extern s16 D_8AF2ED02;
 
 // Builds the 200-entry learnset table at D_8AF2D8E8 (func_8AF0D29C scans it in
 // 0x14-byte records) from the three sources a Pokemon can learn a move by:
@@ -773,8 +728,6 @@ void func_8AF0D398(s16 arg0) {
 /* mkdraft:func_8AF0D398 end */
 
 extern s16 D_8AF2ECF8;
-extern u8 *D_8AF2E8DC;
-extern u8 *D_8AF2E8E0;
 void func_8AF0D704(void) {
     switch (D_8AF2ECF8) {
         case 0:
@@ -801,7 +754,6 @@ extern u8 D_8AF2EA28[], D_8AF2EAA0[], D_8AF2EB18[], D_8AF2EB90[], D_8AF2EC08[], 
 extern void *D_8AF2E8A4;
 extern void *D_8AF2E8A8;
 extern void *D_8AF2E8AC;
-extern void *D_8AF2E8CC;
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
 extern void func_8AF00504(s32);
@@ -810,15 +762,8 @@ extern void func_8AC06E98(s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, void *, s32);
 extern void Fragment43_FillRectangleCallback();
-extern u8 *D_8AF2E8D0;
-extern u8 *D_8AF2E8D4;
-extern u8 *D_8AF2E8D8;
-extern u8 *D_8AF2F98C;
 extern s32 D_8AF2E8B0, D_8AF2E8B4, D_8AF2E8B8, D_8AF2E8BC;
 extern s32 D_8AF2E8C0, D_8AF2E8C8;
-extern u8 D_8AF2ED08[];
-extern s16 D_8AF2D590;
-extern s32 D_8AF2D598;
 extern s32 func_8004D878(void *, s32, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05ED4(s32, s32, void *);
@@ -1028,10 +973,6 @@ extern void func_8AF0E130(void);
 extern void *D_8AF263C0;
 extern s16 D_8AF2E898;
 extern s16 D_8AF2E89A;
-extern s16 D_8AF2E89C;
-extern s16 D_8AF2E89E;
-extern s16 D_8AF2E8A0;
-extern void *D_8AF2E8CC;
 extern s16 D_8AF2ECF8;
 extern s16 D_8AF2ECFA;
 extern s16 D_8AF2ECFC;
@@ -1049,7 +990,6 @@ extern u8 D_8AF2EB18[];
 extern u8 D_8AF2EB90[];
 extern u8 D_8AF2EC08[];
 extern u8 D_8AF2EC80[];
-extern u16 D_8AF2BDC6;
 
 
 
@@ -1215,23 +1155,17 @@ extern void func_8004B314(s16, s16, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
-extern u8 D_8AF26450;
-extern u8 D_8AF26454;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern u8 D_8AC081B0[][4];
 extern s16 D_8AF2F990;
-extern s16 D_8AF2F992;
-extern s16 D_8AF2F994;
 extern u32 D_8AF2BDC4;
 extern void *D_8AF2E8A4, *D_8AF2E8A8, *D_8AF2E8AC;
 extern s16 D_8AF2E894, D_8AF2E896, D_8AF2E898, D_8AF2E89A;
 extern s16 D_8AF2ECF8, D_8AF2ECFA, D_8AF2ECFC, D_8AF2ECFE;
 extern u8 D_8AF2E9F8[], D_8AF2EA08[], D_8AF2EA18[];
 extern u8 D_8AF2EA28[], D_8AF2EAA0[], D_8AF2EB18[], D_8AF2EB90[], D_8AF2EC08[], D_8AF2EC80[];
-extern u8 D_8AF2ED08[];
 extern u8 D_8AF2D5C8[], D_8AF2D758[], D_8AF2D8E8[];
-extern u8 *D_8AF2E888;
 
 void func_8AF0E838(void) {
     u8 *col;

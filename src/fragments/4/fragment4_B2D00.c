@@ -185,8 +185,6 @@ s32 WidgetState_AdvanceTransition(Fragment4StateView *state, s32 duration) {
 }
 
 f32 __sinf(f32 arg0, f32 arg1);
-extern f32 D_81805F98;
-extern f32 D_81805F9C;
 f32 func_81804AE8(f32 arg0) {
     if (arg0 <= 0.0f) {
         return 0.0f;
@@ -215,8 +213,6 @@ typedef struct {
     u8 unk_00[12];
     void (*bounds)(void *, void *, s16 *);
 } Fragment4BoundsResourceView;
-extern u8 *D_81805930;
-extern u8 D_81805F90[];
 extern void func_81801A28(u8 *, u8 *, u8 *);
 extern s32 func_81801BC0(u8 *, u8 *);
 extern s32 func_81801C30(u8 *, u8 *);
@@ -493,7 +489,6 @@ extern void func_818042E4(void *, void *, void *, f32, s32);
 extern void func_81804534(void *, void *, s32, f32, s32);
 extern s32 func_81803BE8(void *, void *);
 extern u8 *func_81803BB8(void *, void *);
-extern f32 D_81805FD0;
 void WidgetSelection_ResetFlaggedVariant(s32 arg0, s32 arg1) {
     u8 *resource;
     void *script;

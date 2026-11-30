@@ -197,7 +197,6 @@ s32 Strip400_Update(s32 alternate_anchor) {
 }
 
 extern void *Gfx_AllocDisplayList(s32);
-extern Gfx D_841874A0[];
 Gfx *Strip400_Draw(Gfx *display_list) {
     s32 i;
     Vtx *vertex;
@@ -663,7 +662,6 @@ typedef struct {
 } Fragment79RadialRenderState;
 extern Gfx D_84187538[], D_841875C0[];
 extern u8 D_84187610[], D_84187614[], D_84187618[];
-extern f32 D_8418761C[];
 extern void AuxiliaryEffect_Spawn(s16, f32, f32, f32, s16, f32);
 extern Gfx *AuxiliaryEffect_Draw(s16, Gfx *);
 extern void * Gfx_AllocDisplayList(s32);

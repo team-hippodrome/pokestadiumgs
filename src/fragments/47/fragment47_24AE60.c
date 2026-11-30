@@ -9,14 +9,6 @@ extern f32 __cosf(f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_87C037C0(void *, void *);
-extern f64 D_8600D840;
-extern f64 D_8600D848;
-extern f64 D_8600D850;
-extern f64 D_8600D858;
-extern f64 D_8600DFD8;
-extern f64 D_8600DFE0;
-extern u8 D_8600DE30[];
-extern u8 *D_8600D234;
 
 s32 func_86004840(s32 arg0, void *arg1) {
     f64 k;
@@ -112,13 +104,6 @@ void func_86004BC4_padding(void) {}
 typedef struct {
     u32 words[0x50 / 4];
 } Fragment47ModelBlock;
-extern f64 D_8600D860;
-extern f64 D_8600D868;
-extern f64 D_8600D870;
-extern f64 D_8600D878;
-extern f64 D_8600D880;
-extern f64 D_8600D888;
-extern f64 D_8600D890;
 extern void func_86009D7C(void *, f64, f64, f64, s32);
 extern void func_86009E54(void *, void *, f64, f64, s32);
 extern f64 func_8600A0C8(void *);
@@ -220,9 +205,6 @@ void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
     }
 }
 
-extern u8 D_8600D238[];
-extern u8 D_8600D720[];
-extern u8 D_8600D760[];
 extern s32 MathUtil_Random16(void);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_8004C8C0(u16 arg0);
@@ -406,8 +388,6 @@ extern void func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_86004EA8(void *arg0, void *arg1);
 extern f32 __sinf(f32 arg0);
 extern f32 __cosf(f32 arg0);
-extern f64 D_8600D898;
-extern f32 D_8600D8A0;
 extern s32 D_8600E038;
 
 
@@ -533,9 +513,6 @@ s32 func_86005434(s32 arg0) {
     return 1;
 }
 
-extern u8 D_8600D780[];
-extern f64 D_8600D8A8;
-extern f64 D_8600D8B0;
 extern f64 D_8600DEB0;
 extern void func_86001CE8(u8 *arg0, f32 *arg1, f32 *arg2);
 extern void func_86007D98(void *arg0, f64 arg1, f64 arg2, f64 arg3);
@@ -589,12 +566,6 @@ void func_860057D0(s32 arg0, f64 arg1) {
 }
 
 /* mkdraft:func_86005A00 begin */
-extern f32 D_8600D8B8;
-extern f32 D_8600D8BC;
-extern f32 D_8600D8C0;
-extern f32 D_8600D8C4;
-extern f32 D_8600D8C8;
-extern f32 D_8600D8CC;
 
 // Direction deltas: 64 along an axis, 64/sqrt(2) = 45.255 diagonally.
 // 0x100/0x200 select +x/-x, 0x800/0x400 select +y/-y; with no axis bit set
@@ -1091,7 +1062,6 @@ typedef struct {
 } Fragment47Mode4Flags;
 extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 extern void func_87C01E30(void *, void *, s32);
-extern u8 D_8600D7F0[];
 
 void func_86006964(s32 state) {
     s32 i;
@@ -1197,7 +1167,6 @@ typedef struct {
 
 extern s32 func_80008970(void);
 extern s32 func_80001FF0(void);
-extern f64 D_8600DE38;
 extern void func_87F0D5B8(void *);
 extern void func_860033E8(void *);
 extern s32 func_87F0C6F4(void *);
@@ -1519,8 +1488,6 @@ void func_86007648(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_860076EC begin */
-extern u8 D_8600D2CC[4][4][16];
-extern s32 D_8600D800[];
 
 // D_8600D2CC holds 16-byte records, four per row. The double subscript scales
 // the row by 0x40 and the record by 0x10 and adds each to the table address

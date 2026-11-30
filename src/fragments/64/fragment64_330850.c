@@ -32,7 +32,6 @@ void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3) {
 void func_87F0DC3C(u8 *arg0) { arg0[0x12] &= 0xFF7F; }
 
 /* mkdraft:func_87F0DC4C begin */
-extern f32 D_87F11740;
 extern f32 D_80088E50[];
 
 typedef struct State {
@@ -111,7 +110,6 @@ void func_87F0DC4C(State *state)
 
 /* mkdraft:func_87F0DFB4 begin */
 extern Gfx *D_800D0510;
-extern Gfx D_87F11380[];
 
 
 

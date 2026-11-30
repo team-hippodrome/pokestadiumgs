@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 *D_87E1BA20;
 void func_87E00020(void) {
     *(s32 *)(D_87E1BA20 + 0x2E04) = 0;
 }
@@ -136,11 +135,6 @@ extern void ModelRenderer_InitDisplayRoots(void);
 extern void *func_80037E9C(void *, void *);
 extern void func_87E107B4(u8 *);
 extern void func_87E13380(u8 *);
-extern u8 D_87E19670[];
-extern u8 D_87E1B9C0;
-extern u8 D_87E1B9D8;
-extern u8 D_87E1B9F0;
-extern u8 D_87E1BA08;
 
 void func_87E00394(void) {
     void *pool = MainPool_AllocState(main_pool_get_available(), 0);
@@ -241,7 +235,6 @@ void func_87E00648(s32 arg0) {
     }
 }
 
-extern u8 *D_87E1BA20;
 extern Gfx *D_800D0510;
 extern void func_87E00648(s32);
 extern void func_87E005C0(void);
@@ -413,7 +406,6 @@ void func_87E00C70(s32 *arg0) {
 }
 
 /* mkdraft:func_87E00D54 begin */
-extern u8 *D_87E1BA20;
 extern s32 func_8005D8C0(void);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
@@ -691,7 +683,6 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern u8 D_800CE060[];
 extern u8 D_800CE100[];
-extern u8 D_87E1BA28[];
 extern void func_80035700(u32);
 s32 func_87E01424(s32 arg0, s32 arg1) {
     s32 display;
@@ -754,10 +745,6 @@ void func_87E015F4(s32 arg0, s32 arg1) {
 
 extern void func_87F02340(s32 *);
 extern u8 D_80126420;
-extern u8 D_87E1B9C0;
-extern u8 D_87E1B9D8;
-extern u8 D_87E1B9F0;
-extern u8 D_87E1BA08;
 void func_87E01628(void) {
     func_87F02340(&D_80126420);
     func_87F02340(&D_87E1B9C0);

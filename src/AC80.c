@@ -295,13 +295,7 @@ typedef struct ProfilerB0F0 {
     /* 0x25C */ s16 frameIdx2;
 } ProfilerB0F0;
 extern s16 D_80087E30;
-extern char D_800A1CD0[]; // "MAXA:%5.3f"
-extern char D_800A1CDC[]; // "CPU:%5.3f"
-extern char D_800A1CE8[]; // "RCP:%5.3f"
 // 1 / 770296.0f each, the scale Pokemon Stadium's print_profiler_metrics applies.
-extern f32 D_800A1CF4;
-extern f32 D_800A1CF8;
-extern f32 D_800A1CFC;
 
 // Same code as Pokemon Stadium's print_profiler_metrics (src/profiler.c); GS first
 // prints the OSTime at D_80087E30 as "MAXA" on the line above.

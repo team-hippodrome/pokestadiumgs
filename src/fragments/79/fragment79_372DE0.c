@@ -42,7 +42,6 @@ void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0) {
     }
 }
 
-extern s16 D_8418D240[];
 extern S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32);
 
 void func_8410358C(void) {
@@ -58,7 +57,6 @@ loop:
     if ((u8 *)D_8418D240 != (u8 *)D_8418CA20 + i * 0x10) goto loop;
     BattleAnim_RegisterAssetTable(BattleAnim_LoadResourceTable(0));
 }
-extern u8 *D_84182A60[][2];
 void func_841035DC(s16 arg0) {
     s32 i = 0;
     u8 *ptr = D_84182A60[arg0][0];
@@ -70,8 +68,6 @@ void func_841035DC(s16 arg0) {
     D_8418D240[i] = -1;
 }
 
-extern s16 D_8418D240[];
-extern u8 D_8418D260[];
 extern void func_841035DC(s16);
 extern void func_8003F84C(s32, s16 *, u8 *);
 extern void PokeIcon_RequestBackgroundForObject(s32);
@@ -94,7 +90,6 @@ void func_841036E8(s32 arg0, s16 arg1) {
 }
 
 /* mkdraft:func_8410373C begin */
-extern u8 D_8418D260[];
 extern void func_8003F864();
 
 // Registers every asset table linked into the DMA table D_8418D260 (NULL terminated).
@@ -118,7 +113,6 @@ void func_8410373C(void) {
 }
 /* mkdraft:func_8410373C end */
 
-extern s32 D_84190070;
 typedef struct unk_D_84190074 {
     /* 0x0000 */ S1_MtxF unk_0000[0x16D];
 } unk_D_84190074;

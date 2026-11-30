@@ -22,7 +22,6 @@ typedef struct unk_func_8AC049A8_Node {
     u8 unk_0C[0x14];
     unk_func_8AC049A8_State *state;
 } unk_func_8AC049A8_Node;
-extern s32 D_8AC07DDC;
 extern u32 Gfx_AllocDisplayList(s32);
 
 
@@ -93,7 +92,6 @@ const char D_8AC080A8[] = "///// dump_screen //////////\n";
 const char D_8AC080C8[] = "////////// Chousa start !!! ////////// line(%d)\n";
 const char D_8AC080FC[] = "///// found Error! Chousa line [%d] /////\n";
 
-extern u8 D_8AC07BA0[];
 extern u8 D_8AC081B0[];
 void Fragment43_CopyMenuColors(void) {
     typedef struct { u8 rgba[4]; } CopyColor;
@@ -105,7 +103,6 @@ void Fragment43_CopyMenuColors(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AC07BA0[];
 extern u8 D_8AC081B0[];
 // Writes D_8AC081B0 = D_8AC07BA0 + bias for 18 four-byte entries, adding bias[0..3]
 // to bytes 0..3 of each entry and saturating each sum at 0xFF.
@@ -150,9 +147,6 @@ void func_8AC0011C(u8 *bias) {
 #ifdef VERSION_US
 extern void func_8005053C(void *, void *);
 extern void func_80050578(void *, s32);
-extern u8 D_8AC081F8;
-extern u8 D_8AC07C00;
-extern s16 D_8AC07C08;
 s32 func_8AC00270(s32 arg0, u8 *arg1)
 {
   unsigned int new_var2;
@@ -325,14 +319,12 @@ void func_8AC007B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC0851E;
 void func_8AC007FC(void) {
     D_8AC0851E = 1;
 }
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC08522;
 void func_8AC0080C(s16 arg0) {
     D_8AC08522 = arg0;
 }
@@ -345,17 +337,12 @@ void func_8AC00824(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC0851C;
 void func_8AC00830(void) {
     D_8AC0851C = 2;
 }
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC08520;
-extern s16 D_8AC0851E;
-extern s16 D_8AC0851C;
-extern s16 D_8AC08522;
 extern void func_8AC00830(void);
 s32 func_8AC00840(void) {
     D_8AC08520 = 0;
@@ -380,7 +367,6 @@ s32 func_8AC00840(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC08520;
 
 s32 func_8AC008E4(void) {
     if (D_8AC08520 == 0) {
@@ -465,7 +451,6 @@ void func_8AC00908(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8AC08524;
 void func_8AC00DE8(void) {
     D_8AC08524 = 0;
 }
@@ -473,7 +458,6 @@ void func_8AC00DE8(void) {
 
 #ifdef VERSION_US
 extern s32 func_8005049C(s32, s32);
-extern void *D_8AC08528;
 
 // Looks up the nodes tagged "WP00" to "WP99" under arg0 (D_8AC07E50 is the format "%02d"),
 // appends each one found to the D_8AC08528 list and sets bit 1 of its halfword at +2.
@@ -547,14 +531,12 @@ loop_1:
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC086B8;
 void func_8AC00FEC(void) {
     D_8AC086B8 = 1;
 }
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8AC086C0[];
 extern s32 main_pool_push_state(s32);
 
 // Main-pool marks: the push mark (tag word, active byte) followed by the two
@@ -627,8 +609,6 @@ s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern Gfx D_8AC07C10[];
-extern u8 D_8AC07D18[];
 extern Gfx * D_800D0510;
 void Fragment43_DrawDarkOverlayRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPDisplayList(D_800D0510++, D_8AC07C10);
@@ -673,8 +653,6 @@ s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC099B8;
-extern s16 D_8AC099BA;
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -731,8 +709,6 @@ void func_8AC01574(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC099B8;
-extern s16 D_8AC099BA;
 extern void func_8004B314(s32, s32, s32, s32);
 void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
     s32 temp_v0;
@@ -748,7 +724,6 @@ void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AC099BC;
 
 void func_8AC01634(void *arg0) {
     void *temp_v0;
@@ -778,8 +753,6 @@ typedef struct F43RectOwner16A8 { F43RectDest16A8 *dest; u8 pad[0x10]; F43RectPa
 extern Gfx D_80094DB8[];
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, s32, s32, s32, s32);
 extern Gfx * D_800D0510;
-extern u8 D_8AC099BC;
-extern s16 D_8AC099BE;
 void func_8AC016A8(void *arg0)
 {
     s16 x, y, dx, dy;
@@ -821,7 +794,6 @@ typedef struct Render43StripOwner {
     u8 unk_10[4];
     Render43Strip draw;
 } Render43StripOwner;
-extern Gfx D_8AC07C10[];
 extern s32 func_8004D1FC(u8 *);
 extern Gfx * D_800D0510;
 void Fragment43_DrawForwardTextureStrip(void *arg0) {
@@ -893,11 +865,8 @@ typedef struct { u8 pad[8]; s16 x, y; } F43_1B74Node;
 typedef struct { u8 pad[0xE]; s16 x, y; } F43_1B74Parent;
 typedef struct { F43_1B74Parent *parent; s16 x, y, left, top, width, height; u8 prim[4]; u8 env[4]; void *texture; } F43_1B74Draw;
 typedef struct { F43_1B74Node *node; u8 pad[0x10]; F43_1B74Draw draw; } F43_1B74Owner;
-extern Gfx D_8AC07C10[];
-extern s16 D_8AC099BE;
 extern s32 func_8004D1FC(u8 *);
 extern Gfx * D_800D0510;
-extern u8 D_8AC099BC;
 void func_8AC01B74(void *arg0)
 {
     F43_1B74Node *node;
@@ -941,14 +910,8 @@ typedef struct F43D88COutput { u8 pad00[8]; s16 x; s16 y; } F43D88COutput;
 typedef struct F43D88CParent { u8 pad00[14]; s16 x; s16 y; } F43D88CParent;
 typedef struct F43D88CPayload { F43D88CParent *parent; u8 pad04[4]; s16 dx; s16 dy; s16 left; s16 top; s16 right; s16 bottom; void *texture; } F43D88CPayload;
 typedef struct F43D88COwner { F43D88COutput *output; s16 ready; u8 pad06[14]; F43D88CPayload data; } F43D88COwner;
-extern Gfx D_8AC07C50[];
 extern s32 func_8004D1FC(u8 *);
 extern Gfx * D_800D0510;
-extern u8 D_8AC099BC;
-extern s16 D_8AC099C0;
-extern s16 D_8AC099C2;
-extern s16 D_8AC099C4;
-extern s16 D_8AC099C6;
 void func_8AC01D88(void *arg0)
 {
     F43D88COwner *p = arg0;
@@ -988,10 +951,6 @@ void func_8AC01D88(void *arg0)
 
 #ifdef VERSION_US
 extern void func_8AC0077C(s32, s32, s32, s32);
-extern s16 D_8AC099C0;
-extern s16 D_8AC099C2;
-extern s16 D_8AC099C4;
-extern s16 D_8AC099C6;
 void func_8AC01F20(void *arg0) {
     void *temp_v0;
 
@@ -1044,7 +1003,6 @@ static u8 D_8AC097B0[0x218];
 
 typedef struct { u8 prim[4]; u8 env[4]; u8 *texture; u16 mode; } F43_202CDraw;
 typedef struct { s32 *node; u8 unk_04[10]; u16 x; u16 y; F43_202CDraw draw; } F43_202COwner;
-extern Gfx D_8AC07C10[];
 extern Gfx * D_800D0510;
 void func_8AC0202C(void *arg0) {
     static unk_D_8AC099C8 D_8AC099C8;
@@ -1278,7 +1236,6 @@ s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AC099BC;
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 s32 func_8AC02998(s32 arg0, void *arg1) {
@@ -1305,12 +1262,9 @@ extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
 extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
-extern Gfx D_8AC07C50[];
-extern u32 D_8AC07D20;
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
-extern u8 D_8AC099BC;
 typedef struct DualTexture43State {
     u8 unk_00[8];
     s16 left, top, x, y;
@@ -1377,7 +1331,6 @@ extern s32 Fragment43_ClippedTextureCallback(s32, void *);
 extern s32 func_8AC02998(s32, void *);
 extern s32 func_8AC02D04(s32, void *);
 extern s32 func_8AC03050(s32, void *);
-extern u8 D_8AC099BC;
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
@@ -1428,11 +1381,9 @@ extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
 extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
-extern Gfx D_8AC07C50[];
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
-extern u8 D_8AC099BC;
 s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1513,12 +1464,9 @@ extern s32 func_8004CA24(u16 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
 extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
-extern Gfx D_8AC07C50[];
-extern u32 D_8AC07D20;
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 extern Gfx * D_800D0510;
-extern u8 D_8AC099BC;
 s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1583,7 +1531,6 @@ extern s32 func_8004CA4C(u8 *);
 extern u8 *func_8004CA60(u8 *);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_800504BC(s16 *);
-extern Gfx D_8AC07D28[];
 extern Gfx *D_800D0510;
 
 typedef struct Sprite43Tile {
@@ -1734,7 +1681,6 @@ s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
 
 #ifdef VERSION_US
 typedef struct { u8 r, g, b, a; } F43AFCColor;
-extern u8 D_8AC07D90[];
 s32 func_8AC03AFC(s32 arg0, void *arg1) {
     s16 pos[2];
     s32 pad; // FAKE
@@ -1826,7 +1772,6 @@ typedef struct F43D24State {
     u8 pad28[4];
     F43D24Color prim, env;
 } F43D24State;
-extern Gfx D_8AC07CD8[];
 extern s32 func_8004C990(s32, s32);
 extern void func_800504BC(s16 *);
 extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
@@ -1876,7 +1821,6 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
 
 #ifdef VERSION_US
 extern Gfx * D_800D0510;
-extern u8 D_8AC07D90[];
 typedef struct { u8 r; u8 g; u8 b; u8 a; } Fragment43Color405C;
 void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
@@ -1887,7 +1831,6 @@ void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_8AC07D90[];
 void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
@@ -1897,7 +1840,6 @@ void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
 
 #ifdef VERSION_US
 extern Gfx * D_800D0510;
-extern u8 D_8AC07D90[];
 void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Fragment43Color405C color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
@@ -1909,7 +1851,6 @@ void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Fragment43Color405C c
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AC07DD8[];
 void func_8AC043A8(s32 arg0, s32 arg1, s32 arg2)
 {
     func_8AC03F64(arg0, arg1, arg2, *(Fragment43Color405C *)D_8AC07DD8);
@@ -1917,14 +1858,12 @@ void func_8AC043A8(s32 arg0, s32 arg1, s32 arg2)
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AC07DD8[];
 void func_8AC043E0(s32 arg0, s32 arg1, s32 arg2) {
     func_8AC0405C(arg0, arg1, arg2, *(Fragment43Color405C *)D_8AC07DD8);
 }
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AC07DD8[];
 void func_8AC04418(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8AC04154(arg0, arg1, arg2, arg3, *(Fragment43Color405C *)(void *)D_8AC07DD8);
 }
@@ -2003,9 +1942,7 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AC08508[];
 extern f32 D_80087E50[];
-extern char D_8AC08208[];
 extern s32 func_8004C54C(s32, s32);
 s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
 #endif
@@ -2136,7 +2073,6 @@ typedef struct {
     u8 unk_72[2];
     s32 reinit;
 } F43_49A8State;
-extern s32 D_8AC07DDC;
 extern void func_800504BC(s16 *);
 s32 func_8AC049A8(s32 arg0, void *arg1) {
     F43_49A8State *st;
@@ -2883,8 +2819,6 @@ s32 func_8AC06D8C(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AC08798[];
-extern s16 D_8AC08790;
 void func_8AC06DC8(void *arg0, void *arg1) {
   u8 *slot;
   s32 i;
@@ -2910,7 +2844,6 @@ void func_8AC06DC8(void *arg0, void *arg1) {
 
 #ifdef VERSION_US
 extern void func_8AC06DC8(void *arg0, void *arg1);
-extern s16 D_8AC08790;
 void func_8AC06E98(void *arg0) {
     D_8AC08790 = 0;
     func_8AC06DC8(arg0, arg0);

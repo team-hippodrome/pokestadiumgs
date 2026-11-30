@@ -29,18 +29,8 @@ static u8 sFragment2StatePad[0x1C];
 
 
 #ifdef VERSION_US
-extern s16 D_81900710;
-extern f32 D_81900714;
-extern s32 D_81900718;
-extern u8 D_8190071C[];
-extern u8 D_81900750[];
-extern s32 D_81900838;
-extern s32 D_8190083C;
-extern f32 D_81900830;
-extern s16 D_81900834;
 extern s32 D_81900DE0;
 extern s32 func_8004C990(s32, s32);
-extern s32 D_81900DF8;
 extern s32 func_80040E80(void *, void *);
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
@@ -76,7 +66,6 @@ void func_81900020(s32 arg0) {
 }
 
 
-extern s32 D_81900718;
 void func_81900154(void) {
     D_81900718 = 1;
 }
@@ -128,12 +117,6 @@ void func_81900214(s32 arg0) {
     (&D_81900820)[z].unk_014 += D_81900710;
 }
 
-extern s32 D_81900DF8;
-extern s16 D_81900710;
-extern f32 D_81900714;
-extern char D_81900800[];
-extern char D_8190080C[];
-extern char D_81900818[];
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -198,7 +181,6 @@ typedef struct Fragment2Color {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern Fragment2Color D_81900784[];
-extern s32 D_81900838;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
@@ -233,8 +215,6 @@ void func_81900500(s32 arg0, s32 arg1) {
 /* mkdraft:func_81900500 end */
 
 extern void func_8003F1DC(void *);
-extern s16 D_81900834;
-extern s32 D_81900840;
 extern s32 D_81900DE0;
 void func_819006A0(void *arg0)
 {

@@ -31,16 +31,6 @@ typedef struct Fragment72State {
 } Fragment72State; // size = 0x48
 static Fragment72State sState;
 
-extern u8 D_8F4020C0;
-extern s16 D_8F4020C2;
-extern s32 D_8F4020C8;
-extern s32 D_8F4020D0;
-extern s32 D_8F4020DC;
-extern s32 D_8F4020E0;
-extern s32 D_8F4020E4;
-extern s16 D_8F4020E8;
-extern s16 D_8F4020F4;
-extern s16 D_8F4020F8;
 extern void *ModelPreview_Create();
 extern s32 func_80042D54(u8 *arg0, u16 arg1);
 extern s32 func_80042FBC(void *state, s32 species);
@@ -104,7 +94,6 @@ void func_8F400020(void) {
 
 extern void Dma_CopyChunks(s32, s32, s32);
 s32 func_800356CC(s32);
-extern s32 D_8F4020E4;
 
 void func_8F400198(void) {
     s32 temp_v0;
@@ -115,13 +104,6 @@ void func_8F400198(void) {
 
 extern void func_800226C0(s32);
 extern void *D_80087200;
-extern u8 D_8F4020C0;
-extern s16 D_8F4020C4;
-extern s32 D_8F4020C8;
-extern s16 D_8F4020C2;
-extern void *D_8F4020CC;
-extern s16 D_8F4020E8;
-extern s32 D_8F4020E4;
 extern s32 func_80042FBC(void *, s32);
 extern s32 func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
@@ -482,14 +464,6 @@ void func_8F400C08(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8F400C58 begin */
-extern s32 D_8F4020D0;
-extern s32 D_8F4020D4;
-extern s16 D_8F4020FC;
-extern s16 D_8F4020FE;
-extern s16 D_8F402100;
-extern s16 D_8F402102;
-extern s16 D_8F402104;
-extern s16 D_8F402106;
 extern void func_80043A0C(void* arg0, void* arg1, s32 arg2);
 extern s32 func_8004410C();
 extern s32 func_80044144();
@@ -601,15 +575,6 @@ void func_8F400E74(s32 arg0, s32 arg1, s32 arg2) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
-extern s16 D_8F402030[];
-extern s16 D_8F4020EC;
-extern s16 D_8F4020EE;
-extern s16 D_8F4020F0;
-extern s16 D_8F4020F2;
-extern s16 D_8F4020F4;
-extern s16 D_8F4020F6;
-extern s16 D_8F4020F8;
-extern s16 D_8F4020FA;
 // Text overlay drawn by func_8F401918 after the preview. Always prints message 8 of
 // group 66. arg0 (draw mode 2) adds the entry named by D_8F402030 for the current
 // state, and arg1 (draw mode 3) adds the species number and name in D_8F402100. While a
@@ -673,11 +638,6 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
     func_800499EC();
 }
 
-extern s16 D_8F402030[];
-extern u8 D_8F402040[];
-extern u8 D_8F402044[];
-extern u8 D_8F4020C0;
-extern s16 D_8F4020FC;
 void func_8F401464(void) {
     s32 i;
     s32 y;
@@ -731,13 +691,11 @@ void func_8F4015FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 extern void Dma_CopyChunks(s32, s32, s32);
 extern s32 func_800356CC(s32);
-extern s32 D_8F4020E4;
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern u8 D_8F4020C0;
 extern void func_8F4015FC(s32, s32, s32, s32, s32, s32);
 #define GFX_DL (*(Gfx **)&D_800D0510)
 void func_8F401750(void) {
@@ -760,10 +718,6 @@ void func_8F401750(void) {
 }
 
 /* mkdraft:func_8F401828 begin */
-extern s32 D_8F402048;
-extern s32 D_8F40204C;
-extern s32 D_8F4020D0;
-extern s16 D_8F402102;
 extern u8 D_80094E38[];
 extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 #define GFX_DL (*(Gfx **)&D_800D0510)
@@ -902,13 +856,10 @@ s32 func_8F401B74(s32 arg0) {
 
 extern void Dma_CopyChunks(s32, s32, s32);
 extern s32 func_800356CC(s32);
-extern s32 D_8F4020E4;
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;
 extern void func_8F400C58(void);
-extern s16 D_8F402102;
-extern s16 D_8F402104;
 s32 func_8F401BC4(s32 arg0) {
     s32 sp1C;
     s32 sp18;
@@ -924,12 +875,6 @@ s32 func_8F401BC4(s32 arg0) {
 }
 
 /* mkdraft:func_8F401C30 begin */
-extern s32 D_8F40203C;
-extern s16 D_8F4020C4;
-extern void *D_8F4020CC;
-extern s32 D_8F4020D0;
-extern s32 D_8F4020D4;
-extern s32 D_8F4020D8;
 extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32 duration);
 void func_8F400020(void);
@@ -995,11 +940,6 @@ s32 func_8F401C30(s32 arg0) {
 /* mkdraft:func_8F401C30 end */
 
 /* mkdraft:func_8F401D88 begin */
-extern s32 D_8F4020E4;
-extern s16 D_8F4020C2;
-extern void *D_8F4020CC;
-extern s32 D_8F4020D8;
-extern s16 D_8F4020F8;
 extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 extern s32 StageFade_StartFromOpaque(s32 duration);
 extern void func_800086A4(s32 frames);
@@ -1056,7 +996,6 @@ void func_8F401D88(void) {
 
 extern void Dma_CopyChunks(s32, s32, s32);
 extern s32 func_800356CC(s32);
-extern s32 D_8F4020E4;
 extern void func_800226C0(s32);
 extern void func_8F4001CC(void);
 extern void *D_80087200;

@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u32 D_800CE040;
 void SoftReset_ClearLines320(u16* buf) {
     int i, j;
 
@@ -41,8 +40,6 @@ void SoftReset_ClearLines640(u16* buf) {
     }
 }
 
-extern s32 D_800CE048;
-extern s32 D_800CE04C;
 extern s32 D_800CE050;
 void func_800057DC(void) {
     if (D_800CE040 <= 15) {
@@ -70,7 +67,6 @@ typedef struct {
 } struct_80001FE4;
 
 extern u8 D_800CD020[];
-extern u8 D_800CDA60[];
 extern void __osSetFpcCsr(s32);
 extern void func_80005568(void *);
 extern void func_80004F34(void *);

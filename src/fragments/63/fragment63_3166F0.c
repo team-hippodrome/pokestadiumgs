@@ -109,7 +109,6 @@ void func_87E13248(void) {
     func_8004C8C0(361);
 }
 
-extern s32 D_87E1ACA0;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
@@ -145,7 +144,6 @@ void func_87E13268(Func87E13268_State *arg0) {
 }
 
 s32 process_geo_layout(s32, s32 *);
-extern u8 D_87E1AC40;
 extern u8 D_87E1EBC0;
 extern void GeoNode_CreateContainer(s32, void *);
 extern s32 MainPool_AllocState(s32, s32);

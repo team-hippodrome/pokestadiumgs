@@ -16,9 +16,6 @@ extern struct Fragment44RowJob D_8AF2BDF8;
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern u8 D_8AF26450;
-extern u8 D_8AF26454;
-extern char D_8AF28940[];
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);

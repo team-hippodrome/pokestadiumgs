@@ -3,7 +3,6 @@
 
 
 #ifdef VERSION_US
-extern u8 *D_8AB11D0C;
 void func_8AB00020(void) {
     s32 i;
     ((s8 *)D_8AB11D0C)[4] = -1;
@@ -20,34 +19,21 @@ void func_8AB00020(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB11D10[];
 extern u8 D_8AB12668[];
 extern u8 D_8AB12678[];
 extern u8 D_8AB126A8[];
 extern u8 D_8AB127A8[];
 extern u8 D_8AB12BA8[];
-extern u8 D_8AB12CB0[];
 extern u32 D_8AB11D00;
-extern u32 D_8AB11D04;
 extern u32 D_8AB11D08;
 // RGBA16 preview image address returned by func_80043678.
 //@src/43700.c
-extern s32 D_8AB16794;
-extern u8 *D_8AB11D0C;
 extern u32 D_8AB12688;
 extern u32 D_8AB1268C;
 extern s16 D_8AB12690;
 extern s16 D_8AB12692;
-extern s16 D_8AB12694;
-extern s16 D_8AB12696;
-extern s16 D_8AB12698;
-extern s16 D_8AB1269A;
 extern s16 D_8AB1269C;
-extern u16 D_8AB1269E;
-extern s16 D_8AB126A0;
-extern u8 D_8AB13F00[];
 extern u8 *D_8AB13F28;
-extern s16 D_8AB13F2C;
 extern void _bzero(void *, s32);
 void func_8AB00084(void) {
     _bzero(D_8AB11D10, 0x958);
@@ -78,7 +64,6 @@ void func_8AB00084(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_8AB1269E;
 
 s32 func_8AB0019C(void) {
     s32 var_v1;
@@ -250,13 +235,6 @@ void func_8AB005B0(void) {
 #endif
 
 #ifdef VERSION_US
-extern volatile s16 D_8AB1653C;
-extern u8 D_8AB1653E;
-extern u8 D_8AB1653F;
-extern u8 D_8AB16540;
-extern s8 D_8AB16541;
-extern s8 D_8AB16542;
-extern s8 D_8AB16543;
 // Pulsing colour at 0x8AB16520 (pinned in datamig_bss.ld). It is defined
 // here so as1 shares one `lui $at` across the stores to r, g and b.
 typedef struct Fragment45Color {
@@ -436,7 +414,6 @@ void func_8AB00BA4(s32 event, s32 parameter, s32 variant) {
 #endif
 
 #ifdef VERSION_US
-extern Gfx D_8AB11168[];
 extern s32 func_8004C990(s32, s32);
 extern Gfx * D_800D0510;
 void func_8AB00BC4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
@@ -467,7 +444,6 @@ void func_8AB00BC4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern Gfx * D_800D0510;
-extern Gfx D_8AB11168[];
 void func_8AB00FF8(s16 arg0, s16 arg1) {
     u8 color[8];
     *(u32 *)color = 0xFF500080;
@@ -481,7 +457,6 @@ void func_8AB00FF8(s16 arg0, s16 arg1) {
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern Gfx * D_800D0510;
-extern Gfx D_8AB11168[];
 void func_8AB01140(s16 arg0, s16 arg1) {
     u8 color[8];
     *(u32 *)color = 0x1E82FF80;
@@ -494,13 +469,10 @@ void func_8AB01140(s16 arg0, s16 arg1) {
 
 #ifdef VERSION_US
 extern s16 D_8AB12692;
-extern s16 D_8AB12694;
-extern s16 D_8AB12698;
 void func_8AB01288(void) { D_8AB12692 = 0; D_8AB12694 = 0; D_8AB12698 = 0; }
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AB12696;
 extern s16 D_8AB14668;
 void func_8AB012A4(void) {
     D_8AB12694 += 1;
@@ -539,7 +511,6 @@ s32 func_8AB01340(s16 arg0) {
 #ifdef VERSION_US
 extern void func_8AC05E40(s32, void *, s32);
 extern void func_8AC06400(void *, void *);
-extern u8 D_8AB16548;
 void func_8AB01378(s32 arg0, void *arg1, s16 arg2) {
     void *temp_v0;
     void *temp_v1;
@@ -560,7 +531,6 @@ void func_8AB01378(s32 arg0, void *arg1, s16 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB16548;
 void func_8AB01414(s16 arg0) {
     void *temp_v0;
 
@@ -572,7 +542,6 @@ void func_8AB01414(s16 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB16548;
 
 void func_8AB01454(s16 arg0) {
     void *temp_v0;
@@ -587,9 +556,6 @@ void func_8AB01454(s16 arg0) {
 /* mkdraft:func_8AB0148C begin */
 extern u8 D_8AB12CBC[];
 extern f32 D_80088E50[];
-extern f32 D_8AB11654;
-extern f32 D_8AB11658;
-extern f32 D_8AB1165C;
 
 
 
@@ -656,10 +622,8 @@ update:
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB1678A;
 extern void *func_8004C874(s32, s32);
 extern void func_80026068(u32);
-extern s16 D_8AB16788;
 void func_8AB016E4(u8 arg0) {
     D_8AB1678A = arg0;
     func_8004C874(0, arg0);
@@ -672,8 +636,6 @@ void func_8AB016E4(u8 arg0) {
 s32 func_80026098();
 extern void func_8AB016E4(u8);
 extern s16 D_8AB14678;
-extern s16 D_8AB16788;
-extern u8 D_8AB1678A;
 
 void func_8AB01728(void) {
     if (D_8AB14678 == 3) {
@@ -716,7 +678,6 @@ void TextNumber_DrawCallback(s32 phase, void *record) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB11400[];
 extern void func_800498C4(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
@@ -900,8 +861,6 @@ void func_8AB01ECC_padding(void) {}
 #endif
 
 #ifdef VERSION_US
-extern void *D_8AB16790;
-extern void *D_8AB1678C;
 extern void *PokeIcon_AllocLoadContext(u32);
 extern void *ModelPreview_Create(void *, s32, s32);
 extern s32 func_80042D54(u8 *, u16);
@@ -919,9 +878,7 @@ void TextPreview_InitializeModel(s16 species) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_8AB1678C;
 s32 func_80042FBC(void *, s32);
-extern s16 D_8AB126A0;
 void func_8AB01F80(s16 arg0) {
     func_80042FBC(D_8AB1678C, arg0 + 1);
     D_8AB126A0 = 1;
@@ -943,7 +900,6 @@ void TextPreview_DrawRgba16Rect(s16 x, s16 y, s16 width, s16 height, void *image
 #endif
 
 #ifdef VERSION_US
-extern Gfx D_8AB111B0[];
 extern Gfx D_80094F50[];
 void TextPreview_DrawImage80(s32 x, s32 y, u8 *image, s16 lod_fraction) {
     s32 row;
@@ -1132,8 +1088,6 @@ void TextReference_BuildShuffledRange(u16 count, u16 start) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_8AB11D0C;
-extern s16 D_8AB12696;
 
 s32 func_8AB02BA8(void) {
     u8 state;
@@ -1163,8 +1117,6 @@ s32 func_8AB02BA8(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_8AB11D0C;
-extern s16 D_8AB12696;
 
 s32 func_8AB02C20(void) {
     u8 state;
@@ -1198,8 +1150,6 @@ s32 func_8AB02C20(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 * D_8AB11D0C;
-extern s16 D_8AB12696;
 s32 func_8AB02CB4(void) {
     s32 result;
     s32 new_var;
@@ -1319,7 +1269,6 @@ void *func_8AB02EF8(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB1143C[];
 u8 *TextReference_GetText(u8 *references, u16 entry_index) {
     u16 archive;
     u16 entry;
@@ -1426,7 +1375,6 @@ void func_8AB0318C(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8AB03194 begin */
-extern s32 D_8AB14198;
 
 // `D_8AB14198` holds the source pointer (loaded with lw). The standalone destination
 // increment keeps the second store's source a bare temporary (`lhu $t6, 2($s1)`), while
@@ -1464,7 +1412,6 @@ loop:
 
 #ifdef VERSION_US
 extern u16 func_8AB023EC(u32 arg0);
-extern s16 D_8AB13F30[];
 extern s16 D_8AB1466A;
 void func_8AB0322C(void) {
     s32 i;
@@ -1484,7 +1431,6 @@ void func_8AB0322C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AB13F30[];
 extern s16 D_8AB14668;
 extern s16 D_8AB1466A;
 extern s32 func_8AB002F8(s16, s16);
@@ -1500,7 +1446,6 @@ void func_8AB032F0(s16 arg0)
 
 #ifdef VERSION_US
 extern s16 D_8AB1466A, D_8AB1466E, D_8AB1466C, D_8AB14678, D_8AB14668;
-extern s16 D_8AB14648;
 extern u16 D_8AB1464A, D_8AB1464C, D_8AB1464E, D_8AB14650, D_8AB14652;
 extern u16 D_8AB14654, D_8AB14656, D_8AB14658;
 extern u8 D_8AB14D08[];
@@ -1508,10 +1453,7 @@ extern u8 D_8AB154D8[];
 extern u8 D_8AB15CA8[];
 extern u16 func_8AB023EC(u32);
 extern u8 *TextReference_GetText(u8 *, u16);
-extern u8 *D_8AB1419C;
-extern u8 *D_8AB141A0[3];
 extern u8 D_8AB126A8[];
-extern u8 D_8AB14218[];
 extern void func_8AB00430(void);
 extern void func_8AB0130C(s16);
 extern void *func_8004C874(s32, s32);
@@ -1822,7 +1764,6 @@ void TextRow_SetOrangeState(s16 row_index) {
 /* mkdraft:func_8AB03DFC begin */
 extern u8 D_8AB14268[];
 extern u8 D_8AB14278[];
-extern u8 D_8AB12CB0[];
 extern s16 D_8AB12690;
 extern void func_8AB00BA4(s32, s32, s32);
 
@@ -1859,7 +1800,6 @@ void func_8AB03DFC(s16 arg0, s16 arg1)
 #ifdef VERSION_US
 extern u8 D_8AB14278[];
 extern u8 D_8AB12CC8[];
-extern u16 D_8AB14660[];
 extern f32 D_80088E50[];
 void TextHighlight_AnimateScales(void) {
     s32 i;
@@ -1921,10 +1861,7 @@ extern void func_8AC07A8C(void);
 extern u32 osGetCount(void);
 extern void func_80035700(u32);
 extern void _bzero(void *, s32);
-extern u8 D_8AB12CB0[];
-extern u8 *D_8AB14190;
 extern u8 D_8AB12F00[];
-extern u16 D_8AB1269E;
 extern void func_8AC00DE8(void);
 extern void *func_8AB05B88(void);
 extern void *func_8AB0F87C(void);
@@ -1940,30 +1877,18 @@ extern u8 D_8AB12BA8[];
 extern s32 func_8AC03AFC(s32, u8 *);
 
 extern u8 D_8AB12CC8[], D_8AB12D5C[], D_8AB12DF0[], D_8AB12E84[];
-extern void *D_8AB141AC;
-extern u8 D_8AB141C8[];
-extern u8 D_8AB141D8[];
 extern s32 func_8AB01C88(s32, u8 *);
 extern void *func_8AB06630(void);
 extern void *func_8AB1005C(void);
 extern void *func_8AB08C4C(void);
 extern void *func_8AB0B52C(void);
 extern void *func_8AB0E1FC(void);
-extern s32 D_8AB14188;
 extern s16 D_8AB1418C, D_8AB1418E, D_8AB12690, D_8AB14668;
 extern void func_8AB03CE8(void);
 typedef struct { void *obj[4]; u8 panel[4][0x78]; } PanelSet;
 extern void *D_8AB1266C;
 extern void *D_8AB12670;
 extern void *D_8AB12674;
-extern void *D_8AB141CC;
-extern void *D_8AB141D0;
-extern void *D_8AB141D4;
-extern void *D_8AB141B0;
-extern void *D_8AB141B4;
-extern void *D_8AB141B8;
-extern void *D_8AB141BC;
-extern void *D_8AB141C0;
 extern void func_8004E308(void *, void *, s32);
 void func_8AB04210(void) {
     void *s2;
@@ -2110,12 +2035,10 @@ void func_8AB04210(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB141C8[];
 extern u8 D_8AB14458[];
 extern u8 D_8AB14268[];
 extern u8 D_8AB12668[];
 extern u8 D_8AB12678[];
-extern u8 D_8AB12CB0[];
 extern u8 D_8AB12F00[];
 void func_8AB04AE4(void) {
     s32 i = 0;
@@ -2133,7 +2056,6 @@ void func_8AB04AE4(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8AB14218[];
 void TextPanels_UpdateVisibility(void) {
     s32 index;
     for (index = 0; index < 4; index++) {
@@ -2151,7 +2073,6 @@ void TextPanels_UpdateVisibility(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_8AB14190;
 void TextInterface_DrawMarkers(void) {
     s32 i;
     s16 x;
@@ -2199,14 +2120,7 @@ extern void TextInterface_DrawMarkers(void);
 extern s16 D_8AB1418C;
 extern s16 D_8AB1418E;
 extern u32 D_8AB11D08;
-extern u16 D_8AB1269E;
 extern u32 D_8AB1268C;
-extern void *D_8AB141AC;
-extern void *D_8AB141B0;
-extern void *D_8AB141B4;
-extern void *D_8AB141B8;
-extern void *D_8AB141BC;
-extern void *D_8AB141C0;
 
 
 
@@ -2327,7 +2241,6 @@ s32 func_8AB051AC(s32 arg0) {
 #ifdef VERSION_US
 /* mkdraft:func_8AB05254 begin */
 extern u8 D_8AB11210[];
-extern u16 D_8AB11208;
 
 void func_8AB05254(void) {
     s16 temp_a0;
@@ -2361,7 +2274,6 @@ void func_8AB05254(void) {
 
 #ifdef VERSION_US
 // The input loop copies the selected port's complete ControllerState into D_8AB13F00.
-extern s32 D_8AB14188;
 extern void func_800086A4(s32);
 extern s32 StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
@@ -2403,10 +2315,6 @@ void TextInterface_RunMainLoop(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_47D310[];
-extern u8 D_48B920[];
-extern u8 D_8AB16478[];
-extern s32 D_8AB12CA8;
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_alloc(s32, s32);

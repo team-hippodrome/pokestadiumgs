@@ -15,12 +15,6 @@ void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82919CE0;
-extern void *D_82919C38;
-extern f32 D_82919CF0[];
-extern u8 D_82919C94;
-extern u8 D_82919C88[];
-extern s16 D_82919CCA;
 
 // Record of the D_82912DB8 table, one entry per model slot (stride 0x1C). Same
 // layout as the Rec28_82912DB8 typedef already in the file.
@@ -75,9 +69,7 @@ void func_82903058(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_22E0;
 extern u8 D_49B780;
-extern u8 D_82919CE0;
 void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
 extern void func_8290325C(void *);
 extern void func_82903298(void *);
@@ -107,9 +99,6 @@ void func_8290325C(void *arg0) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82903298 begin */
-extern void *D_82919C14;
-extern u8 *D_82919C18;
-extern f32 D_82919CE8;
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern void func_8003F1DC(void *);
 extern s32 func_8006456C(u16);
@@ -160,7 +149,6 @@ void func_82903298(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern f64 D_82917438;
 void func_829033DC(f32 *arg0, f32 arg1, f32 arg2) {
     f32 temp_fv0;
     f64 temp_fv1;
@@ -180,8 +168,6 @@ extern void MainPool_FinalizeAllocation(s32);
 void *func_80004B4C(s32, s32);
 extern void func_829061CC(s32, void *, s32 (*)(s32, s32));
 extern void main_pool_push_state(s32);
-extern s32 D_82919D14;
-extern s32 D_82919D24;
 void func_82903444(void) {
     s32 sp1C;
     s32 sp18;
@@ -205,9 +191,6 @@ void func_829034B0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82918990[];
-extern void *D_82919C38;
-extern void *D_82919DC4;
 extern void func_829034B0(void *);
 void func_82903058(u8 *arg0, s32 arg1);
 void func_829034D8(void) {
@@ -218,12 +201,6 @@ void func_829034D8(void) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_82912098;
-extern f32 D_8291209C;
-extern f32 D_829120A0;
-extern s16 D_82919D2E;
-extern s16 D_82919D30;
-extern f32 D_82919D34;
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_800371B4(void *, void *, f32, s16, s32);
 void func_8290351C(void) {
@@ -237,10 +214,6 @@ void func_8290351C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_82919A08;
-extern s32 D_82919D1C;
-extern s32 D_82919C10;
-extern f32 D_82911FD4[];
 extern void func_8003F114(void *, s32, s32, s32);
 extern void Vec3s_SetComponents(void *, s16, s16, s16);
 void func_829035C4(u8 *arg0) {
@@ -273,12 +246,6 @@ typedef struct unk_D_82919A88 {
     /* 0x1B */ u8 unk_1B;
 } unk_D_82919A88;
 
-extern u8 D_82911FE0[];
-extern s32 D_829120A4;
-extern s32 D_82919C10;
-extern u8 D_82919A88[];
-extern u8 D_82919AF8[];
-extern u8 D_82919BF0;
 
 
 
@@ -435,10 +402,6 @@ void func_82903BA4(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_82919C10;
-extern void *D_82919D18;
-extern u8 D_82911FDD[];
-extern s32 D_82911FA0[];
 extern s32 func_8004C990(s32, s32);
 extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
@@ -456,10 +419,6 @@ void func_82903CDC(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_82919C10;
-extern void *D_82919D18;
-extern u8 D_82911FDF[];
-extern s32 D_82911FC0[];
 extern s32 func_8004C990(s32, s32);
 extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
@@ -479,9 +438,6 @@ void func_82903DC0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82911FDE[];
-extern s32 D_82911FB0[];
-extern void *D_82919C14;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
 extern void func_829000CC(void);
@@ -520,8 +476,6 @@ void func_82903F54(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82919D10;
-extern u8 D_82917430[];
 extern void func_8004C594(s32, s32);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80049148(s32, s32, s32);
@@ -548,16 +502,11 @@ void func_82904070(void) {
 
 #ifdef VERSION_US
 extern void func_82906808(void);
-extern s16 D_829199F8;
-extern u8 D_82919BD8[];
 extern void func_82903CDC(void *arg0);
 extern void func_82903DC0(void *arg0);
 extern void func_82903E70(void *arg0);
 extern void func_82903F54(void *arg0);
 extern void func_82904070(void);
-extern u8 D_82919A88[];
-extern u8 D_82919AF8[];
-extern u8 D_82919B68[];
 void func_82904160(void) {
     u8 *end;
     u8 *p1;
@@ -582,7 +531,6 @@ extern void Geo_RenderRootNode(s32);
 extern void func_82907274(s32);
 extern void func_82904160(void);
 extern void func_80008648(void);
-extern s16 D_829199FC;
 void func_82904208(void) {
     BgStage_DrawFrame();
     func_829060BC();
@@ -623,7 +571,6 @@ void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
 #ifdef VERSION_US
 
 extern Rec28_82912DB8 D_82912DB8[];
-extern f32 D_82919CE4;
 
 /* mkdraft:func_8290430C begin */
 void func_8290430C(u8 *arg0) {
@@ -638,7 +585,6 @@ void func_8290430C(u8 *arg0) {
 
 #ifdef VERSION_US
 /* mkdraft:func_829043B4 begin */
-extern u8 D_82919C88[];
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern f32 Math_StepToF(f32, f32, f32, f32);
 
@@ -879,7 +825,6 @@ s32 func_829045E4(void *arg0, s16 arg1, s16 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_82919A08;
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_829046A8(void) {
     void *ptr;
@@ -905,7 +850,6 @@ void func_829046A8(void) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_82911FD0[];
 
 void func_82904794(void) {
     func_829033DC((f32 *)((u8 *)D_82919C38 + 0xB8),
@@ -918,7 +862,6 @@ void func_82904794(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_82919A08;
 extern void func_829046A8(void);
 extern void func_82904794(void);
 extern void func_800226C0(s32);
@@ -942,11 +885,7 @@ typedef struct {
     f32 unk_00[4];
 } Vec4;
 
-extern u8 D_82919A88[];
 extern Vec4 D_829120A8;
-extern f32 D_82911FD0[];
-extern s32 D_82919C10;
-extern void *D_82919C14;
 extern void func_800226C0(s32);
 
 
@@ -1042,10 +981,6 @@ void func_82904AC8(u8 *arg0, u16 *arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, 
 
 #ifdef VERSION_US
 /* mkdraft:func_82904C28 begin */
-extern u8 D_82919A88[];
-extern u8 D_82919AF8[];
-extern u8 D_82919B68[];
-extern u8 D_82919AA4[];
 extern void func_82904AC8(u8 *, u16 *, u16, u16, u16, u16, u16, u16, s16);
 // The three 0x70-byte blocks at D_82919A88, D_82919AF8 and D_82919B68 each hold four
 // 0x1C-byte state records; byte 0x18 of a record carries its flag. Starting at record 1
@@ -1073,10 +1008,6 @@ void func_82904C28(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82919A88[];
-extern u8 D_82919AF8[];
-extern u8 D_82919B68[];
-extern u8 D_82919B80;
 extern void func_82904AC8(u8 *, u16 *, u16, u16, u16, u16, u16, u16, s16);
 void func_82904D78(s32 arg0) {
     func_82904AC8(D_82919A88, (u16 *)D_82919A88, 0xFF, 0xFF, 0xFF, 0, 0x64, 0xFF, 0x14);
@@ -1127,7 +1058,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_82903298(void *);
 extern void func_8290351C(void);
 extern void func_829043B4(u8 *);
-extern void * D_82919A08;
 extern u8 D_82919D48;
 void func_82904F78(u8 *arg0) {
     s32 active;
@@ -1224,9 +1154,6 @@ extern void func_80055F6C(void *, s32);
 extern void func_80051D64(s32, s32);
 extern void func_80055028(void);
 extern void func_80021ED8(s32);
-extern void *D_82919C14;
-extern u8 D_82919D10;
-extern u8 D_82919C20[];
 
 
 
@@ -1327,7 +1254,6 @@ extern void func_800225C4(s32);
 extern void func_80064D28(void);
 extern void func_82904208(void);
 extern void func_829050C8(void *);
-extern u8 D_82918990[];
 void func_82905488(void) {
     s32 i;
 
@@ -1347,8 +1273,6 @@ extern s32 func_8004DDF4(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_80055948(s32);
 extern void ModelRenderer_InitDisplayRoots(void);
-extern s32 D_82911FD8[];
-extern s32 D_82919D1C;
 
 void func_829054F8(void) {
     s32 sp1C;
@@ -1425,7 +1349,6 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern void func_829053F8(void);
 extern void func_82905488(void);
-extern void * D_82919C14;
 s32 func_829056A4(void *arg0, void *arg1) {
     s32 sp24;
     main_pool_push_state(0x434150);

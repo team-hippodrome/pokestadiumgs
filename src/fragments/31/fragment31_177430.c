@@ -28,7 +28,6 @@ void func_882041B0(void) {
     func_800226C0(0x132);
 }
 
-extern s32 D_882346AC;
 void func_882041E0(void) {
     D_882346AC = 2;
 }
@@ -51,11 +50,7 @@ typedef struct {
 extern s32 func_80001FF0(void);
 extern s32 func_8800005C(void);
 extern u8 D_88006020[];
-extern u8 D_8823468C;
 extern u8 *D_88234568[];
-extern u8 *D_882346D0[];
-extern s16 D_882346C8;
-extern u16 D_882346CA;
 extern s32 func_88002958(u8 **, u16, s32, s16);
 extern s32 func_8004C874(s32, s32);
 
@@ -111,14 +106,7 @@ extern void Input_SetRepeatController(s32);
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
 extern s32 D_80087200;
-extern s32 D_88234560;
 extern s32 D_88234564;
-extern u8 D_882346B0;
-extern u8 D_882346BC;
-extern s16 D_882346C8;
-extern u16 D_882346CA;
-extern u8 D_88234688;
-extern u8 D_8823468C;
 
 // k frames at 60 fps, scaled to the current frame rate and rounded half away from zero.
 #define FPS_ROUND(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
@@ -276,15 +264,11 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094E00[];
 extern Gfx D_80094F50[];
-extern Gfx D_88233790[];
 extern void *D_8800ECC4;
 extern void *D_8800ECC0;
 extern u8 D_8800686C;
 extern u8 D_8800686D[];
-extern u16 D_8800686A;
 extern void *D_8800687C;
-extern u16 D_88233770[];
-extern u8 D_88233780[];
 extern void *D_88234588[];
 extern s32 func_8004D1FC(void *);
 extern s32 func_8004D27C(void *, s32, s32);

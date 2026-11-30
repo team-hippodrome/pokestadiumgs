@@ -5,7 +5,6 @@
 /* mkdraft:func_8AF13B30 begin */
 /* m2c field-access helper (see matching_notes/TECHNIQUES.md). */
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-extern u8 D_8AF31E40;
 extern void *func_8004B7A4(s32 arg0);
 extern s32 func_8004C54C(s32 index,s32 value);
 extern s32 func_8004C594(s32 index,s32 value);
@@ -14,28 +13,6 @@ extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8AF00020(void);
 extern int sprintf(char *, const char *, ...);
 
-extern s32 D_8AF26940;
-extern s8 D_8AF297B0;
-extern s8 D_8AF297B4;
-extern s8 D_8AF297B8;
-extern s8 D_8AF297BC;
-extern s32 D_8AF297C0;
-extern s32 D_8AF297C4;
-extern u8 D_8AF31E41;
-extern void *D_8AF32E10;
-extern void *D_8AF32E14;
-extern s8 D_8AF32E18;
-extern s8 D_8AF32F18;
-extern s8 D_8AF33018;
-extern s8 D_8AF33118;
-extern s8 D_8AF33218;
-extern s8 D_8AF33318;
-extern s8 D_8AF33418;
-extern s8 D_8AF33518;
-extern s8 *D_8AF33618;
-extern s8 *D_8AF3361C;
-extern s32 D_8AF33620;
-extern s16 D_8AF33624;
 
 
 
@@ -202,9 +179,6 @@ void func_8AF13B30(void *arg0) {
 }
 /* mkdraft:func_8AF13B30 end */
 
-extern u8 D_8AF31E40;
-extern u8 D_8AF31E48[];
-extern void *D_8AF32E10;
 extern void _bzero(void *, s32);
 extern s32 func_80064800(u8 arg0);
 extern u8 func_80062F68(u8 arg0);
@@ -382,12 +356,6 @@ void func_8AF145B4(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
 }
 
-extern u8 *D_8AF27130;
-extern s16 D_8AF2BDDC;
-extern u8 D_8AF31E40;
-extern u8 D_8AF33628[];
-extern u8 D_8AF336A0[];
-extern u8 D_8AF33718[];
 extern void func_800476A0(u8 *arg0, s32 arg1);
 extern s32 func_800476FC(s32 arg0, s32 arg1);
 extern s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -410,20 +378,6 @@ extern void func_8AF02DA4(s32 arg0, s32 arg1);
 void func_8AF13B30(void *);
 s32 func_8AF141E8(s16, s16);
 
-extern s32 D_8AF26940;
-extern u8 D_8AF31E10;
-extern u8 D_8AF31E48[];
-extern s16 D_8AF32C10;
-extern s16 D_8AF32C12;
-extern s32 D_8AF32E08;
-extern s32 D_8AF32E0C;
-extern s16 D_8AF33624;
-extern u8 D_8AF33728[];
-extern s32 D_8AF33754;
-extern s32 D_8AF33758;
-extern s32 D_8AF3375C;
-extern s16 D_8AF33760;
-extern s16 D_8AF33762;
 
 
 
@@ -538,18 +492,7 @@ void func_8AF14648(void) {
     *(u16 *)((u8 *)D_8AF32E14 + 2) = (u16) (*(u16 *)((u8 *)D_8AF32E14 + 2) | 1);
 }
 
-extern u8 *D_8AF27130;
 extern void *D_8AF263C0;
-extern u16 D_8AF2BDC6;
-extern u8 D_8AF31E41;
-extern u8 D_8AF31E48[];
-extern s16 D_8AF32C10;
-extern s16 D_8AF33624;
-extern u8 D_8AF33628[];
-extern u8 D_8AF336A0[];
-extern u8 D_8AF33718[];
-extern s16 D_8AF33760;
-extern s16 D_8AF33762;
 void func_8AC0619C(u8 *, u16);
 void func_8AC06220(u8 *, u16);
 void func_8AC0686C(u8 *, s16);
@@ -598,10 +541,6 @@ s16 func_8AF14BE8(void)
   return sp36;
 }
 
-extern u8 *D_8AF27130;
-extern u8 D_8AF33628[];
-extern u8 D_8AF336A0[];
-extern u8 D_8AF33718[];
 void func_8AF14D3C(void) {
     s32 pad1; // FAKE: unused stack padding (with pad2); diff score 10 without both.
     u8 *state;

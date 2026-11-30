@@ -8,8 +8,6 @@ s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_800049B8(s32);
 void *func_80004B4C(s32, s32);
 s32 func_800356CC(s32);
-extern s32 D_80097124;
-extern s32 D_80097128;
 void func_8004C020(void) {
     s32 sp1C;
     s32 temp_v0;
@@ -163,7 +161,6 @@ extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; s32 
 
 extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&index>0&&index<10&&value>=0){*(s32*)((u8*)(u32)ptr+index*4+0x2C)=value; result=1;} return result;}
 
-extern char D_800A4520[];
 extern s32 D_80097120;
 void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     s8* number;

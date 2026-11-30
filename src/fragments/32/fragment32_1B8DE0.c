@@ -3,9 +3,6 @@
 
 #ifdef VERSION_US
 extern s8 D_88601894;
-extern s8 D_88601895;
-extern s8 D_883087C0[17];
-extern s8 D_883087D4[18];
 // Returns the entry at (base + offset) wrapped into the table length: list 0 uses base
 // D_88601894 with the 17-entry D_883087C0, list 1 uses D_88601895 with the 18-entry D_883087D4.
 s32 func_88307AD0(s32 list, s8 offset) {
@@ -56,10 +53,7 @@ s32 func_88307BCC(s32 arg0, u8 arg1) {
 
 /* mkdraft:func_88307C2C begin */
 extern float sqrtf(float value);
-extern s32 D_88308ED0;
-extern s32 D_88308EF0;
 extern s8 D_88601894;
-extern s8 D_88601895;
 
 void func_88307C2C(void)
 {
@@ -96,7 +90,6 @@ void func_88307C2C(void)
 }
 /* mkdraft:func_88307C2C end */
 
-extern s8 D_88308EB1;
 extern void func_88002640(void *);
 
 void func_88307DA4(void) {
@@ -125,7 +118,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_88000510(u8 *, s8);
 extern s32 func_88307BCC(s32, u8);
 extern s32 func_88307AD0(s32, s8);
-extern s32 D_88308ED0;
 void func_88307DE8(void) {
     s32 i;
     s32 j;

@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern f32 D_87F116D0; // 360/65536: converts s16 binary angles to degrees.
 s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation) {
     /* Byte 0x68 holds the two flags func_87F0B154 tests (bit31/bit30 of its word). */
     struct unk_func_87F0AFD0 {
@@ -128,8 +127,6 @@ void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 
 /* mkdraft:func_87F0B2F4 begin */
 #include "global.h"
-extern f32 D_87F116D4;
-extern f32 D_87F116D8;
 extern void func_87F0B18C(u8 *arg0);
 
 // Degree-valued counterpart of func_87F0B1A4 and func_87F0B24C. The requested
@@ -199,27 +196,16 @@ extern f32 D_80088E50[];
 
 extern f32 D_80087E50[];
 
-extern f32 D_87F116DC;
 
-extern f32 D_87F116E0;
 
-extern f32 D_87F116E4;
 
-extern f32 D_87F116E8;
 
-extern f32 D_87F116EC;
 
-extern f32 D_87F116F0;
 
-extern f32 D_87F116F4;
 
-extern f32 D_87F116F8;
 
-extern f32 D_87F116FC;
 
-extern f32 D_87F11700;
 
-extern f32 D_87F11704;
 
 extern void func_800279C4(u16);
 

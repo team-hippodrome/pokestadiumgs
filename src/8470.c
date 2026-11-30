@@ -2,9 +2,7 @@
 
 
 #ifdef VERSION_US
-extern s32 D_800D0554;
 extern Gfx *D_800D0510;
-extern Gfx D_800872D8[];
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
     if (((u8 *)(u32)D_800D0554)[0x11] != 0) {
@@ -116,11 +114,6 @@ void func_80007E18(void) {
     Gfx_SetDefaultGeometryState();
 }
 
-extern Mtx D_800D0558;
-extern Mtx D_80087238;
-extern Vp D_80087278;
-extern Vp D_80087288;
-extern s32 D_80087230;
 extern s32 D_80087234;
 extern void GfxImage_SetRenderTarget(Gfx **, s32);
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
@@ -157,9 +150,6 @@ void StageLoader_SetupFrame(void) {
 
 void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); func_80007E18(); }
 
-extern s32 D_800D0540;
-extern s32 D_800D0544;
-extern s32 D_800D0548;
 extern void StageLoader_SetupFrame(void);
 extern void Gfx_GetDisplayListRange(void **, s32 *);
 void StageLoader_BeginFrame(void) {

@@ -10,15 +10,6 @@ extern void func_80054210(void *);
 extern void func_8005487C(void *);
 extern void func_8005493C(void *);
 extern void func_80055EF0(void *, s32);
-extern u8 D_8F300E10[];
-extern u8 D_8F300E14[];
-extern u8 D_8F300F20[];
-extern u8 D_8F300F28[];
-extern u8 D_8F300F30[];
-extern u8 D_8F300F40[];
-extern u8 D_8F300F48[];
-extern u8 D_8F300F60[];
-extern u8 D_8F300F78[];
 void func_8F300020(void) {
     *(s16 *)D_8F300F20 = 0;
     *(s16 *)(D_8F300F20 + 2) = 0;
@@ -47,29 +38,12 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 
-extern s8 D_8F300E3C;
-extern s8 D_8F300E44;
-extern s8 D_8F300E4C;
-extern s8 D_8F300E54;
-extern s8 D_8F300E5C;
-extern s8 D_8F300E64;
-extern s8 D_8F300E6C;
-extern s8 D_8F300E74;
-extern s8 D_8F300E7C;
-extern s8 D_8F300E84;
-extern s8 D_8F300E8C;
-extern s8 D_8F300E94;
-extern s8 D_8F300E9C;
-extern s8 D_8F300EA4;
 // Two-element halfword table at 0x8F300EAC (0x4E, 0x4F), indexed by the record
 // selector D_8F300E14; provides string id 0x4E or 0x4F for the header line.
 //@asm/us/data/fragments/71/fragment71_data.data.s
-extern s16 D_8F300EAC[];
 // Bytes 1-2 of the D_8F300F28 statistics block: the two per-record counters that
 // rows 0 and 1 print. D_8F300F28 itself is declared as u8[] at the top of this file.
-extern u8 D_8F300F29;
 // Second halfword of the D_8F300F30 pair; bit 2 is the row-13 flag.
-extern u16 D_8F300F32;
 
 // Draws the 14-row statistics page: header strings, then one line per row at
 // x = 320, y = 120 + 20 * row, each with a right-aligned label (format string
@@ -332,7 +306,6 @@ s32 func_8F3007B0(void) {
 }
 
 /* mkdraft:func_8F300AD0 begin */
-extern s32 D_8F300F24;
 extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromTransparent(s32);
 

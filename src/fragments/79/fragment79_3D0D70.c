@@ -6,9 +6,6 @@ extern void FlatGrid16_RecomputeNormal(s32, s32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 extern const f64 D_8418C780, D_8418C790;
-extern const f32 D_8418C788;
-extern void *D_8418CAB0;
-extern Gfx D_841877C0[];
 extern void FlatGrid16_BuildViewMatrix(void);
 extern void * Gfx_AllocDisplayList(s32);
 typedef struct {
@@ -64,7 +61,6 @@ typedef struct {
     Fragment79FlatGridVector eye, at;
 } Fragment79FlatGridCamera;
 extern Fragment79FlatGridState *D_84187790;
-extern s16 D_841A4D90;
 extern s16 D_841A4DA0, D_841A4DA2, D_841A4DA4;
 extern struct S1_TexturedRibbonSheet *D_84187840;
 extern void *Gfx_AllocDisplayList(s32);
@@ -424,7 +420,6 @@ void TexturedRibbonSheet_Init(void) {
 
 extern f32 func_84109544(void);
 extern void func_8007D454(void *, f32, f32, f32);
-extern void *D_8418CABC;
 extern Gfx D_841878D8[], D_84187888[];
 void TexturedRibbonSheet_Start(f32 x, f32 y, f32 z, f32 velocity_x, f32 velocity_y, f32 velocity_z, u8 red, u8 green, u8 blue, u8 alpha,
                    f32 phase_step, s16 duration) {
@@ -586,7 +581,6 @@ s32 TexturedRibbonSheet_IsComplete(void) {
 }
 
 extern void TexturedRibbonSheet_Update(f32 arg0, f32 *arg1, f32 arg2);
-extern void * D_8418CABC;
 Gfx* TexturedRibbonSheet_Draw(Gfx* display_list) {
     s32 record_index;
     S1_TexturedRibbonSheet* record;

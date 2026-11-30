@@ -39,7 +39,6 @@ void func_87E04400(void *arg0) {
     func_87E10F2C(var_v0->unk_08);
 }
 extern u8 *D_87F119DC;
-extern void *D_87E1EB80;
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
@@ -124,8 +123,6 @@ void func_87E0469C(s32 arg0, s32 arg1) {
 /* mkdraft:func_87E0469C end */
 
 extern void func_87E044B8(void);
-extern u8 D_87E199A4[];
-extern u8 D_87E199D4[];
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_87F02684(s32);
 extern void func_8003F1DC(void *);
@@ -384,7 +381,6 @@ extern s32 func_87E13688(void);
 extern s32 func_87E1369C(void);
 extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
-extern void *D_87E1EB80;
 
 
 
@@ -478,7 +474,6 @@ void func_87E05128(void) {
     func_8004C8C0(426);
 }
 
-extern u8 D_87E19970[];
 void func_87E05148(void *arg0) {
     s32 state;
     s32 unk;
@@ -520,7 +515,6 @@ extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern s32 D_87E19A34[];
 
 // Draws one framed 100x26 panel per entry of the list at arg0 + 0x14, walking the
 // entries through their 0x04 link and taking the panel's resource from the entry

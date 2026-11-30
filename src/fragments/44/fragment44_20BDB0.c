@@ -5,10 +5,7 @@
 typedef struct { u32 words[0x52C / 4]; } Snapshot_8AF1DB40;
 extern Snapshot_8AF1DB40 *D_8AF27930;
 extern Snapshot_8AF1DB40 D_8AF37868;
-extern s16 D_8AF37860;
-extern s16 D_8AF37862;
 extern s16 D_8AF37798;
-extern s16 D_8AF2C9E2;
 
 void func_8AF1DB40(void) {
     *D_8AF27930 = D_8AF37868;
@@ -16,7 +13,6 @@ void func_8AF1DB40(void) {
     D_8AF2C9E2 = D_8AF37862;
 }
 
-extern s16 D_8AF27934;
 
 void func_8AF1DBA4(void) {
     D_8AF37868 = *D_8AF27930;
@@ -62,12 +58,7 @@ extern void func_8AC05ED4(u8 *, s32, u8 *);
 extern void func_8AC02C80(u8 *, s32, s32, u8 *);
 extern void func_8AC06400(u8 *, u8 *);
 extern void func_8AC0651C(u8 *, s16, s16, s16, s16);
-extern u8 *D_8AF37E88;
-extern u8 D_8AF37F08[];
-extern u8 D_8AF37E90[];
 extern Blob14_8AF1DCD4 D_8AF37F48;
-extern u8 D_8AF37D98[];
-extern u8 D_8AF37E10[];
 extern s16 D_8AF37798;
 extern s16 D_8AF2BA90[];
 extern void func_8AF1DB40(void);
@@ -167,7 +158,6 @@ void func_8AF1DCD4(void) {
 
 extern void *D_8AF263C0;
 
-extern u16 D_8AF2BDC6;
 
 extern s16 D_8AF2D302;
 
@@ -230,8 +220,6 @@ s16 func_8AF1E034(void) {
     func_8AC063AC(D_8AF37E90, D_8AF2BDC6);
     return result;
 }
-extern u8 D_8AF37D98[];
-extern u8 D_8AF37E10[];
 
 extern void func_8AC00738(void);
 extern s32 func_8AC0665C(s16 *, s16);

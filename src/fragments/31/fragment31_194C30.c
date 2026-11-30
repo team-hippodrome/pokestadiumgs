@@ -13,8 +13,6 @@ void func_882219B0(void) {
 
 extern void Util_Free(void *);
 extern s32 D_880068B4;
-extern s16 D_8823474A;
-extern void *D_88234830;
 void func_882219D8(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = (*(s32 *)((u8 *)(D_88234830) + (0x130)));
@@ -35,7 +33,6 @@ void func_88221A34(s32 (*arg0)()) {
 extern void func_8821C2F4(void);
 extern void func_8821B714(s32, s32);
 extern void func_8800225C(void *, s16, s16);
-extern u8 D_88006880[];
 
 void func_88221A8C(s32 arg0, s32 arg1) {
     func_8821C2F4();
@@ -49,7 +46,6 @@ extern void func_8821B438(void);
 extern void func_8821B758(u8);
 extern void func_8821B980(u16, s32);
 extern void func_8821C0B0(void);
-extern s32 D_88234768;
 
 void func_88221AF0(void) {
     func_8821C2F4();
@@ -87,7 +83,6 @@ extern void func_88221A8C(s32 arg0, s32 arg1);
 extern void func_88221AF0(void);
 extern s32 D_80087200;
 extern s32 D_880068B8;
-extern void * D_88234830;
 void func_88221C54(void) {
     if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
         func_800226C0(0x5C);
@@ -200,8 +195,6 @@ typedef struct {
 } F31Menu;
 #define M31 ((F31Menu *)D_88234830)
 extern F31Flags D_88006020;
-extern u8 D_882338BE[][7];
-extern s32 D_882347C0;
 extern u16 D_88234744;
 extern u8 D_8800ED50[];
 extern void func_882254B8(void);

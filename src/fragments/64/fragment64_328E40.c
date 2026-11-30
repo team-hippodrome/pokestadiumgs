@@ -23,7 +23,6 @@ extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16
 extern s32 func_8004C990(s32 arg0, s32 arg1);
 extern s32 func_8004D1FC(u8 *arg0);
 
-extern s32 D_87F10CD0[];
 
 void func_87F06240(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 digit) {
     F64TextureExtent *texture;

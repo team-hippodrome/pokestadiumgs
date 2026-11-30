@@ -3,12 +3,6 @@
 
 // Shared fragment 16 state owned by fragment16_code.c and the fragment data.
 extern Gfx *D_800D0510;
-extern s16 D_82001D58;
-extern s16 D_82001EA0;
-extern u8 D_82001EB8;
-extern s16 D_82001EBC;
-extern s16 D_82001EBE;
-extern s16 D_82001EC0;
 extern s32 func_82000D10(s32 arg0, u8 *arg1);
 extern s32 func_82000D24(s32 arg0, void *arg1);
 extern s32 func_82000D64(s32 arg0, void *arg1);
@@ -18,14 +12,8 @@ void func_82000DE0(void) {
 }
 
 #ifdef VERSION_US
-extern void *D_82001CD0;
-extern s32 D_82001CD4;
-extern s32 D_82001D50;
 extern s32 D_82001EB0;
 extern s32 D_82001EB4;
-extern s32 D_82001EC4;
-extern s32 D_82001EC8;
-extern s32 D_82001EAC;
 extern void *BinArchive_Open(s32, s32, s32, s32);
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 MainPool_FinalizeAllocation(s32);
@@ -93,9 +81,6 @@ typedef struct {
     u8 b;
 } Fragment16Color;
 extern s32 D_82001EB0, D_82001EB4;
-extern s32 D_82001EAC;
-extern s32 D_82001CD4;
-extern s16 D_82001C10[];
 extern Fragment16Color D_82001CF0, D_82001CF4, D_82001CF8, D_82001CFC;
 extern char D_82001D10[], D_82001D24[], D_82001D2C[];
 extern void *func_8004C874(s32, s32);
@@ -241,9 +226,6 @@ void func_82001344(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_82001CD0;
-extern s32 D_82001EC4;
-extern s32 D_82001EC8;
 extern s32 func_8006D268(s32);
 extern void BgStage_DrawFrame(void);
 extern void func_800503A4(void *);
@@ -320,7 +302,6 @@ s32 func_82001688(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82001EA2;
 s32 Fragment16_HandleListInput(void) {
     s32 result = 0;
     s32 previousSelection;
@@ -378,8 +359,6 @@ s32 func_8200180C(void) {
 // Fragment16_HandleListInput / Fragment16_HandleSelectionInput
 // (linker_scripts/us/aliases.ld); the alias spelling is used because the
 // retail relocation symbols carry those names.
-extern u8 D_82001C38[];
-extern s32 D_82001EAC;
 extern s32 func_820016EC();
 extern s32 func_82001590();
 
@@ -465,7 +444,6 @@ extern void Fragment16_UpdateGridFill();
 extern void func_82000794();
 extern void func_820014C4();
 s32 func_8200182C(s32);
-extern s32 D_82001D50;
 void func_820019EC(void) {
     s32 temp_v0;
     s32 var_s1;
@@ -489,9 +467,7 @@ void func_820019EC(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82001A78 begin */
-extern s32 D_82001EAC;
 extern s32 D_82001EB0;
-extern s32 D_82001EC4;
 s32 func_82001A78(void) {
     s32 result;
 
@@ -510,7 +486,6 @@ s32 func_82001A78(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82001ED0[];
 extern u8 D_1000000[];
 extern u8 D_446E30[], D_447D00[];
 extern s32 func_82001A78(void);

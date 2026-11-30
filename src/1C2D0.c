@@ -2,9 +2,6 @@
 
 
 #ifdef VERSION_US
-extern f32 D_8011EA90;
-extern u8 D_8008FC20[];
-extern s16 *D_8008E778;
 extern void func_8001CA3C(void *);
 void AudioChannel_Update(void *arg0, s32 updateVolume, s32 updateFrequency) {
     typedef struct { u8 frequency:1; u8 volume:1; u8 pan:1; u8 other:5; } ChannelUpdateFlags;
@@ -89,7 +86,6 @@ void AudioSequence_Update(u8 *sequence) {
     ((SequenceUpdates *)sequence)->recalculateVolume = 0;
 }
 
-extern f32 D_8008E994[];
 f32 func_8001BA28(void *arg0) {
     struct State { u8 pad0[2]; u16 sum; u16 step; u8 pad6[2]; f32 scale; };
     struct State *state = arg0;

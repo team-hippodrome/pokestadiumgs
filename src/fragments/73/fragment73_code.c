@@ -63,9 +63,6 @@ extern void func_800495BC(s32, s32, const char*, ...);
 extern void func_8004989C(s32);
 extern void func_800499EC(void);
 s16 D_8F500980[2] = { 0x28, 0x29 };
-extern s16 D_8F5009A8;
-extern s16 D_8F5009AA;
-extern s16 D_8F5009AC;
 void func_8F500130(void) {
     s16* selected;
     s32 y;
@@ -105,7 +102,6 @@ void func_8F500130(void) {
 
 extern Gfx* D_800D0510;
 extern Gfx D_80094E38[];
-extern s32 D_8F5009BC;
 extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 void func_8F5002F4(void) {
     static s32 sX = 0xC0;
@@ -126,9 +122,6 @@ void func_8F5002F4(void) {
 s32 D_8F50098C = 0;
 f32 D_8F500990[4] = { 0.6f, 0.0f, 0.0f, 0.0f };
 
-extern u8* D_8F5009B8;
-extern void* D_8F5009B4;
-extern s16 D_8F5009B0;
 extern s32 ModelAnim_IsFinished(void*);
 extern void ModelAnim_SetResourceAnimation(void*, void*, s32);
 extern s32 func_80043678(void*);
@@ -139,7 +132,6 @@ extern Gfx* D_800D0510;
 extern Gfx D_80094E38[];
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_80008648(void);
-extern s32 D_8F5009A0;
 void func_8F500414(void) {
     s16* animation;
     u8* node = *(u8**)(D_8F5009B8 + 0x1C);
@@ -170,9 +162,6 @@ void func_8F500414(void) {
 
 #include "controller.h"
 
-extern s16 D_8F5009A8;
-extern s16 D_8F5009AA;
-extern s16 D_8F5009AC;
 
 extern void func_800225C4(s32);
 extern void func_80022644(s32);
@@ -308,7 +297,6 @@ extern s32 func_8004D690(s32);
 extern u8* func_80047588(s32, s32);
 extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern s32 D_8F5009A0;
 extern void func_8F500020(void);
 extern void func_80008514(s32);
 extern void func_80008574(void);

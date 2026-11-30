@@ -370,7 +370,6 @@ extern u8 func_8005FAB4(s32);
 extern u8 func_8005FB40(s32);
 extern void func_8005FBCC(s32, u8, u8);
 extern u8 func_8005FFB4(s32, u8);
-extern u8 D_81B01090[];
 extern void RoomDecor_SetCarpet_fragment87(u8 slot, u8 decoration, s32 update_map);
 extern void RoomDecor_SetPlant_fragment87(u8 slot, u8 decoration, s32 update_map);
 extern void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map);

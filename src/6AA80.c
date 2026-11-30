@@ -292,8 +292,6 @@ s32 func_8006A5AC(s32 arg0) {
     return result;
 }
 
-extern s32 D_8009DF78[];
-extern s32 D_8009DF88[];
 extern s32 func_8006A5AC(s32);
 s32 func_8006A600(u16 code, s32 arg1, s32 arg2) {
     s32 result = -1;

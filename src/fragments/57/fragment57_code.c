@@ -36,17 +36,7 @@ static f32 D_8330ACDC;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-extern u8 D_8330A4D0;
-extern u8 D_8330A338[];
 #define F338 (*(f32 *)D_8330A338)
-extern f32 D_8330A33C;
-extern f32 D_8330A340;
-extern s32 D_8330ABD8;
-extern s32 D_8330AA70[];
-extern s32 D_8330ABF4;
-extern f32 D_8330AA94;
-extern f32 D_8330AA98;
-extern f32 D_8330AA9C;
 extern s32 func_8003C9B8();
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -133,12 +123,6 @@ s32 func_83300398(s32 arg0, s32 arg1) {
 
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-extern s32 D_8330AC08;
-extern s32 D_8330907C[];
-extern s32 D_83308E2C;
-extern s32 D_83308E38[];
-extern s32 D_833090B0[];
-extern u8 *D_83308E34;
 
 typedef struct Func833003B0Blob {
     s32 words[12];
@@ -224,10 +208,6 @@ extern u8 D_80094F50[];
 extern u8 *func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, u8 *, s32, s32);
 #define gDL (*(Gfx **)&D_800D0510)
-extern s32 D_833090CC;
-extern s32 D_833090D0;
-extern s16 D_833090D4;
-extern s16 D_833090D8;
 #define A2B0_I(o) (*(s32 *)((u8 *)&D_8330A2B0 + (o)))
 
 void func_833005F0(Arg833005F0 *arg0) {
@@ -418,19 +398,7 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void func_800371B4(void *, f32 *, f32, s16, s16);
-extern u8 D_8330A380[];
-extern u8 D_8330A338[];
-extern u8 D_8330A32C[];
-extern u8 D_8330A374[];
-extern u8 D_8330A35C[];
 extern f32 D_8330ACDC;
-extern s16 D_833090D4;
-extern s16 D_833090D8;
-extern s16 D_833090DC;
-extern s32 D_8330ABD8;
-extern s16 D_83308760[];
-extern s16 D_83308770[];
-extern s16 D_83308A9C[];
 typedef struct { s32 w[17]; } Func83300CB0Entry;
 extern Func83300CB0Entry D_83308E9C[];
 extern f32 D_8330AC5C;
@@ -696,14 +664,7 @@ s32 func_833018B8(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern u8 *D_83308E34;
 extern ColorAdjustment D_8330A2A4;
-extern s32 D_8330A2A8;
-extern s32 D_8330A4CC;
-extern u16 D_8330ABDA;
-extern s32 D_8330ABDC;
-extern s32 D_8330A300;
-extern s32 D_8330ABE0;
 extern s32 func_80041FD0(s32, u16, ColorAdjustment, s32);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern s32 func_8006456C(s32);
@@ -735,8 +696,6 @@ void func_833018E8(void) {
     D_8330ABE0 = *(s16 *)D_83308E34;
 }
 
-extern s32 D_833090AC;
-extern s32 D_8330ABD8;
 extern ColorAdjustment D_833091DC;
 extern void func_80041FA0(s32, u16, ColorAdjustment);
 extern u32 func_8003570C(void);
@@ -745,8 +704,6 @@ extern s32 func_800428F8(s32);
 extern void *func_80004B4C(s32, s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern u8 D_8330A4D0;
-extern s32 D_8330ABE0;
 extern void func_83303AB0(s32);
 extern void func_83305C1C(s32);
 extern void main_pool_push_state(s32);
@@ -833,16 +790,7 @@ extern void func_8003F018(void *);
 extern void func_8003F03C(s32, void *);
 extern s32 func_800356CC(s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
-extern s32 D_833090E0;
-extern s32 D_8330A4C8;
-extern s32 D_8330ABE8[];
-extern s32 D_8330ABF4;
-extern s32 D_8330A258;
-extern s32 D_8330A270;
-extern s32 D_8330A240;
 extern ColorAdjustment D_833091E0;
-extern s32 D_8330AA70[];
-extern u8 D_8330A638[];
 
 s32 func_83301C60(void) {
     void *block;
@@ -924,7 +872,6 @@ s32 func_83301C60(void) {
 }
 
 /* mkdraft:func_83302088 begin */
-extern f32 D_833091E4;
 
 // Zoom-in step on the record passed in arg0; its only caller, func_83302D8C,
 // enters with $a0 = &D_8330AC08 and does not reload it before the call.
@@ -982,7 +929,6 @@ void func_83302088(void *arg0) {
 /* mkdraft:func_83302088 end */
 
 /* mkdraft:func_83302180 begin */
-extern f32 D_833091EC;
 
 
 
@@ -1023,7 +969,6 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
-extern s32 D_8330A2CC;
 
 // IDO pads this object's .data section to 16 bytes. Its first word, 0x833091F0, is not
 // referenced by any code; it is carried here so func_83302290's blink counter lands at
@@ -1179,8 +1124,6 @@ void func_83302AC8(void) {
 }
 
 /* mkdraft:func_83302D8C begin */
-extern s32 D_833090AC;
-extern s32 D_8330ABD8;
 
 void func_8004989C(s32);
 s32 func_8004C54C(s32, s32);
@@ -1189,9 +1132,6 @@ void *func_8004C8A0(void *, s32, s32, s32);
 void func_8330084C(unk_8330084C *arg0);
 void func_83302088(void *);
 void func_83302180(void *);
-extern s32 D_83308E38[];
-extern s32 D_8330A2B8;
-extern s32 D_8330AC08;
 extern const char D_833094D4[];
 extern const char D_833094D8[];
 
@@ -1360,11 +1300,6 @@ void func_83303220(void) {
 /* mkdraft:func_83303220 end */
 
 extern void *D_800D0510;
-extern s32 D_833090AC;
-extern u8 D_8330A288[];
-extern s32 D_8330A2C4;
-extern s32 D_8330A2EC;
-extern s32 D_8330A4C8;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
@@ -1404,11 +1339,11 @@ extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
 // Spawns four randomly offset effect objects (func_87F0328C) while D_8330A2B0's state is 9.
 // K&R definition: the callers pass an argument the retail code never reads.
 // The statics must be function-scope: retail reloads each one's %hi on every access.
-// D_8330ABFC is declared third so IDO places it at 0x8330ABFC in the TU's .bss.
+// D_8330ABFC is declared second so IDO places it at 0x8330ABFC in the TU's .bss.
 void func_83303640() {
     static f32 D_83309204 = 200.0f;
-    static f32 D_83309208 = 0.0f;
     static f32 D_8330ABFC;
+    static f32 D_83309208 = 0.0f;
     static f32 D_8330920C = 0.0f;
     static f32 D_83309210 = 0.0f;
     static s32 D_83309214 = 0;
@@ -1491,8 +1426,6 @@ s32 D_8330921C = 0;
 s32 D_83309220[4] = { 0 };
 
 
-extern f32 D_8330A344[3];
-extern f32 D_8330A368[3];
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 // Zeroes the vectors D_8330A344 and D_8330A368, resets seven floats of D_8330A2B0, then applies the
@@ -3205,10 +3138,6 @@ M2C_UNK func_8003F3BC(M2C_UNK *, s32);              /* extern */
 void func_83300020(s32);                     /* extern */
 void func_833003B0(s32 arg0);                     /* extern */
 void func_83303640();
-extern u8 *D_83308E34;
-extern s32 D_8330A4CC;
-extern u8 D_8330A4D0;
-extern s32 D_8330ABD8;
 
 void func_83306BF0(void) {
     func_83300020(1);
@@ -3243,11 +3172,7 @@ typedef struct unk_D_8330907C {
     s32 words[12];
 } unk_D_8330907C;
 
-extern s32 D_83308E2C;
-extern s32 D_83308E38[];
-extern s32 D_8330907C[];
 extern s32 D_8330921C;
-extern s32 D_8330AA70[];
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromTransparent(s32 duration);
 extern s32 func_800225C4(s32);
@@ -3354,7 +3279,6 @@ void func_83306D0C_padding(void) {}
 extern ControllerState *D_80087200;
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-extern u8 D_8330A4D0;
 
 
 void func_83307088(void)
@@ -3739,10 +3663,6 @@ void func_83307088(void)
 /* mkdraft:func_83307088 end */
 
 extern void Audio_SetPreset(s32);
-extern s32 D_8330A2C0;
-extern s32 D_8330A680;
-extern s32 D_8330A7E8;
-extern s32 D_8330A950;
 
 // Chooses an audio preset from the high halfword of one of the selection
 // words: D_8330A2C0 picks D_8330A680 (1), D_8330A7E8 (2) or D_8330A950 (3);
@@ -3827,7 +3747,6 @@ typedef struct {
     u8 unk_28[0xBC];
     u8 rows[3][0x14];
 } Fragment57Fade;
-extern s32 D_83308E54[2][6];
 extern s32 D_83308E84[6];
 void func_83307AAC(s32 arg0) {
     s32 i;
@@ -3856,7 +3775,6 @@ void func_83307AAC(s32 arg0) {
     }
 }
 
-extern s32 D_83308E2C;
 extern void func_80021ED8(s32);
 s32 func_83307C2C(s32 arg0) {
     if (arg0 > 0) {
@@ -3871,18 +3789,8 @@ s32 func_83307C2C(s32 arg0) {
 
 
 
-extern u8 D_8330A638[];
-extern u8 D_8330A7A0[];
-extern u8 D_8330A908[];
 extern s32 D_8330AC58;
-extern s32 D_8330AC20;
-extern s32 D_8330ABE8[];
-extern s32 D_8330ABEC;
-extern s32 D_8330ABF0;
-extern u8 D_83308F68[];
 extern s32 D_83308E84[];
-extern s16 D_833090D4;
-extern s16 D_833090D8;
 extern s32 StageContext_GetFadeMode(void);
 extern void func_8003F210(void *, s32);
 extern void StageContext_SetClearColor(u16);
@@ -4186,8 +4094,6 @@ s32 func_833084B0();                            /* extern */
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
-extern f32 D_83308E30;
-extern s32 D_8330A4C4;
 
 s32 func_8330853C(s32 arg0, u8 *arg1) {
     s32 sp24;

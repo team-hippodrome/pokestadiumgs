@@ -69,7 +69,6 @@ s32 D_8691AD94;
 
 void func_8690D000(s32 arg0, s32 arg1);
 void func_8690DF90(s32 arg0, s32 arg1);
-extern u8 D_8690F920[];
 extern s32 D_1000000;
 
 // The head of fragment59's .data (0x8690E0B0..0x8690E1D0), defined in address order.
@@ -122,10 +121,6 @@ extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
-extern f32 D_8690EB3C;
-extern f32 D_8690EB40;
-extern f32 D_8690EB44;
-extern f32 D_8690EB48;
 
 s32 GeoCallback_InitCamera(s32 arg0, void *arg1) {
     s16 pad;
@@ -173,18 +168,9 @@ void func_86900138_padding(void) {}
 
 #ifdef VERSION_US
 /* mkdraft:func_869001AC begin */
-extern u8 D_8690E990[];
 extern u8 D_8691A2A0[];
-extern u8 D_86911448[];
-extern u8 D_86919D00[];
-extern u8 D_8690EBA0[];
-extern f32 D_8690EB4C[];
 extern s32 D_8691AB68[4];
 extern u8 *D_8691AD58;
-extern f32 D_8690EB3C;
-extern f32 D_8690EB40;
-extern f32 D_8690EB44;
-extern f32 D_8690EB48;
 extern void func_819006A0(void *);
 extern void func_87F02684(void *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
@@ -259,9 +245,6 @@ void func_869001AC(void) {
 
 #ifdef VERSION_US
 extern s32 D_8690E120;
-extern u8 D_8690F9E8;
-extern u8 D_86919040;
-extern u8 D_869195E0;
 extern u8 *D_8691AD58;
 extern s32 D_8690E11C;
 extern s32 func_87F08208(void *);
@@ -361,7 +344,6 @@ s32 func_869004AC(s32 arg0, u8 *arg1) {
 
 #ifdef VERSION_US
 extern u16 D_80094904;
-extern u8 D_86919D00[];
 s32 func_86900698(s32 arg0, u8 *arg1) {
     static u16 D_8691ADB0[4];
     s32 idx;
@@ -446,64 +428,19 @@ extern void func_87F00688(void);
 extern void func_800225C4(s32);
 extern s32 func_869004AC(s32, u8 *);
 extern s32 func_86900698(s32, u8 *);
-extern u8 D_8690EBC0[];
-extern s32 D_8690FAD0[];
-extern s32 D_8690FAE0[];
-extern s32 D_8690FAB0;
-extern s32 D_8690FAC0;
-extern s32 D_8690FC94;
-extern s32 D_8690FE3C;
-extern s32 D_8690FFE4;
-extern s32 D_86919CF0[];
 extern void *D_8690E124[];
 extern void *D_8690E19C[];
-extern u8 D_8690E1D0[];
-extern s32 D_86911290;
-extern s32 D_8691143C;
-extern s32 D_86919020;
-extern s32 D_86919030[];
 extern s32 D_8691A438[];
-extern s32 D_8690F9E0;
-extern s32 D_8690F9E4;
-extern u8 D_8690F938[];
-extern u8 D_8690F950[];
-extern u8 D_8690F968[];
-extern u8 D_8690FAF0[];
-extern u8 D_8690FB08[];
-extern u8 D_8690FC98[];
-extern u8 D_8690FCB0[];
-extern u8 D_8690FE40[];
-extern u8 D_8690FE58[];
 extern UnkE438 D_8690E438[];
 // FAKE: D_8690E438[17]'s fields as scalars, so retail's separate luis come out.
-extern u32 D_8690E548;
-extern s32 *D_8690E54C;
-extern u32 D_8690E554;
-extern u8 D_8690F980[];
-extern u8 D_86911448[];
-extern u8 D_86911460[];
-extern u8 D_8690EBA0[];
-extern u8 D_86919D00[];
-extern s32 D_86911294;
-extern u8 D_8690FFE8;
-extern u8 D_86910000[];
-extern Gfx *D_86911440;
-extern u8 D_8690F920[];
-extern u8 D_86911298;
-extern u8 D_869112B0[];
 extern s32 D_8691A424;
 extern u8 D_87F15B70[];
-extern u8 D_86919040;
-extern u8 D_86919064[];
-extern u8 D_869195E0;
 typedef struct { u8 pad[0x14]; u8 *unk14; u8 *unk18; } SkelF9;
 extern SkelF9 D_8690F9A0;
 extern SkelF9 D_8690F9C0;
-extern u8 D_8690FA88[];
 extern u8 D_87F119C0[];
 extern f32 D_8690E0B0[];
 extern f32 D_8690E0EC[];
-extern s32 D_8690F998;
 
 void func_8690073C(void) {
     // Function-scope static: retail reloads it with its own lui every time.
@@ -774,7 +711,6 @@ void func_8690073C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8690F9E0;
 extern void func_80043E70(s32, s32);
 extern Gfx *D_800D0510;
 extern void func_800088DC(void);
@@ -791,7 +727,6 @@ void func_869054CC(void);
 void func_86909EAC(void);
 void func_8690AA64(void);
 extern void func_87F0A5BC(u8 *);
-extern u8 D_8690FA20[];
 extern void func_81900214(s32);
 extern s32 D_8691A424;
 extern void func_87F01D44(void);
@@ -799,7 +734,6 @@ extern void func_87F0C88C(u8 *);
 extern void func_80008648(void);
 extern s32 D_8690E11C;
 extern s32 D_8690E120;
-extern u8 D_8690F9E8;
 extern u8 * D_8691AD58;
 void func_86901414(void) {
     func_80043E70(D_8690F9E0, 1);
@@ -876,7 +810,6 @@ extern void func_8690B984(void);
 extern void func_80027A28(s32, u8);
 extern s32 func_800279C4(s32);
 extern void func_87F0277C(u8 *);
-extern u8 D_86919B80[];
 extern u8 D_800CE060[];
 extern s16 MathUtil_Atan2s(f32 y, f32 x);
 
@@ -990,7 +923,6 @@ void func_86901640(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_86919B80[];
 extern void func_87F0277C(u8 *);
 extern void func_87F006BC(void);
 extern s32 func_87F006AC(void);
@@ -1221,12 +1153,6 @@ void func_869020CC(void) {
 /* mkdraft:func_86902134 begin */
 extern u8 *D_8691AD58;
 extern u8 D_8691AD60[];
-extern u8 D_8690F9E8;
-extern u8 D_8690FA20[];
-extern s32 D_8690F9F0;
-extern s32 D_8690FA40;
-extern s32 D_8690FAE0[];
-extern s32 D_8690FAD0[];
 extern u8 D_800CE060[];
 extern u8 D_800CE100[];
 extern s32 D_1000000;
@@ -1351,7 +1277,6 @@ s32 func_86902134(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern u8 D_8691A2A0[];
-extern s32 D_8691A768;
 
 // Sets D_8691A768 to a random amount chosen by the word at D_8691A2A0 + 0x48,
 // scaled by a factor chosen by the word at D_8691A2A0 + 0x78.
@@ -1411,15 +1336,8 @@ typedef struct unk_D_8690E7BC {
 } unk_D_8690E7BC; // size = 0xC
 
 extern unk_D_8691A448 D_8691A448;
-extern u8 D_86911448[];
 extern unk_D_8690E558 D_8690E558[];
 extern unk_D_8690E7BC D_8690E7BC[];
-extern s32 D_8690E8CC[];
-extern s32 D_8690E8EC[];
-extern s32 D_8690E928[];
-extern s32 D_8690E944[];
-extern s32 D_8690E954[];
-extern s32 D_8690EB28[];
 extern void func_87F02684(void *);
 extern s32 func_86904D48(void);
 extern s32 func_8690C20C(s32);
@@ -2217,8 +2135,6 @@ restart:
 #endif
 
 #ifdef VERSION_US
-extern u32 D_8691A2E8;
-extern s32 D_8691A778;
 
 
 
@@ -2400,7 +2316,6 @@ s32 func_86904D48(void) {
 #endif
 
 #ifdef VERSION_US
-extern u32 D_8691A2E8;
 extern s32 func_86904D48(void);
 
 
@@ -2461,7 +2376,6 @@ void func_869054CC(void) {
 #ifdef VERSION_US
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern s32 D_86919030[];
 void func_869054D4(void) {
     s32 i;
     s16 frame;
@@ -2492,11 +2406,6 @@ void func_869054D4(void) {
 #ifdef VERSION_US
 /* mkdraft:func_86905630 begin */
 extern f32 D_80088E50[];
-extern f32 D_8690EB4C[];
-extern f32 D_8690EB3C;
-extern f32 D_8690EB40;
-extern f32 D_8690EB44;
-extern f32 D_8690EB48;
 extern u8 *D_8691AD58;
 extern u8 D_8691A2A0[];
 extern void func_80021ED8(s32);
@@ -2540,8 +2449,6 @@ void func_86905804(void) {
 }
 
 #ifdef VERSION_US
-extern s32 D_8690F9E4;
-extern u32 D_8691A2E8;
 
 extern s32 func_800279C4(s32);
 extern s32 func_80043A0C(s32, s32, s32);
@@ -3144,7 +3051,6 @@ extern u8 D_80094E78[], D_80094F50[];
 
 extern void func_800503A4(s32);
 
-extern s32 D_8690FAC0;
 
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 
@@ -3699,12 +3605,7 @@ gSPDisplayList(D_800D0510++, D_80094F50);
 
 #ifdef VERSION_US
 typedef struct S941C { u8 pad[0x48]; u32 e8; s32 ec; } S941C;
-extern s32 D_8691A2C4;
-extern u32 D_8691A2E8;
-extern s32 D_8691A2EC;
-extern u8 D_86919B80[];
 extern void func_87F0277C(u8 *);
-extern u8 D_8690EBA6[];
 extern s32 func_869053B4(s32);
 #define W(off) (*(s32 *)(D_8691A2A0 + (off)))
 void func_8690941C(void) {
@@ -3929,7 +3830,6 @@ void func_8690941C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8690FABC;
 extern u8 D_8691A2A0[];
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 extern void func_800503A4(s32);
@@ -3964,7 +3864,6 @@ void func_86909EAC(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8690EBA6[];
 extern s32 func_869053B4(s32);
 extern void func_8690B89C(void);
 extern void func_87F0C930(void *);
@@ -4187,7 +4086,6 @@ void func_86909FAC(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8690FAB8;
 
 
 
@@ -4292,8 +4190,6 @@ void func_8690ABCC(void) {
 #ifdef VERSION_US
 extern void *func_87F025B8(void *, void *);
 extern void func_8690ABCC(void);
-extern s32 D_8690F998;
-extern s32 D_86919020;
 extern s32 D_8691A318;
 
 
@@ -4455,9 +4351,6 @@ typedef struct {
 
 
 extern UnkE564 D_8690E564[];
-extern s32 D_8690E264[];
-extern s32 D_8690E2DC[];
-extern s32 D_8691A2C4;
 
 
 
@@ -4568,7 +4461,6 @@ void func_8690B848(void) {
 
 #ifdef VERSION_US
 extern s32 D_8691AB68[4];
-extern u8 D_8690FA20[];
 extern void func_87F0C930(void *);
 extern void func_87F0A098(void *, void *, s32, s32, s32, s32, s32);
 void func_8690B89C(void) {
@@ -4728,11 +4620,8 @@ if ((D_8691A448.unk_334[i] - current) != 0) {
 #ifdef VERSION_US
 /* mkdraft:func_8690C20C begin */
 extern u8 *D_8691AD58;
-extern u32 D_8691A2E8;
 extern s32 D_8691A2C8[];
 extern s32 func_86904D48(void);
-extern u8 D_8690ECD8[];
-extern u8 D_8690EF78[];
 
 typedef struct { s32 unk_00[4][6][7]; } unk_D_8690ECD8_type;
 typedef struct { s32 unk_00[7]; } unk_D_8690EF78_type;
@@ -4816,7 +4705,6 @@ s32 func_8690C20C(s32 arg0)
 #endif
 
 #ifdef VERSION_US
-extern u32 D_8691A2E8;
 extern void func_8690C6C4(s32 arg0);
 
 // Computes the label variant func_8690C6C4 draws (its NMxC string groups on
@@ -4934,10 +4822,6 @@ s32 func_8690C46C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8690FAC0;
-extern s32 D_8690FAC4;
-extern s32 D_8690FAC8;
-extern s32 D_8690FACC;
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 void func_8690C6C4(s32 arg0) {
     s32 sp24;
@@ -4969,7 +4853,6 @@ void func_8690C6C4(s32 arg0) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8690F9E0;
 extern s32 func_8004410C(s32, s32);
 extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
@@ -5000,7 +4883,6 @@ void func_8690C7F0(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8690FAB0;
 extern s32 func_87F0A688(s32, s32, s32);
 
 // Draws the count func_86904D48 returns on the two D_8690FAB0 text objects
@@ -5161,8 +5043,6 @@ void func_8690CCB8(void) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern u8 D_8690FFE8;
-extern s32 D_86911290;
 extern void func_8690CCB8(void);
 void func_8690CF8C(s32 arg0) {
     u8 *v1 = func_87F025B8(&D_8690FFE8, func_8690CCB8);
@@ -5179,7 +5059,6 @@ void func_8690CF8C(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8690EF94[];
 void func_8690D000(s32 arg0, s32 arg1) {
     s32 tex;
     u8 *base;
@@ -5352,12 +5231,6 @@ end:
 #ifdef VERSION_US
 /* mkdraft:func_8690DC88 begin */
 extern s32 D_80087E50;
-extern f32 D_8690F8FC;
-extern f64 D_8690F900;
-extern f32 D_8690F908;
-extern f32 D_8690F90C;
-extern f64 D_8690F910;
-extern s32 D_8691A2EC;
 extern void *D_87F119DC;
 
 
@@ -5423,8 +5296,6 @@ void func_8690DC88(void) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern u8 D_86911298;
-extern s32 D_8691143C;
 extern void func_8690DC88(void);
 void func_8690DF18(void) {
     u8 *v1 = func_87F025B8(&D_86911298, func_8690DC88);
@@ -5447,7 +5318,6 @@ extern Gfx* D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004CA60(s32);
 extern void func_8003CD84(void);
-extern Gfx* D_86911440;
 
 
 

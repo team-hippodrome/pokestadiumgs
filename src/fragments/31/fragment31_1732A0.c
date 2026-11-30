@@ -58,9 +58,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8004D1FC(u8 *);
 extern Gfx *D_800D0510;
-extern Gfx D_88233718[];
 extern u8 *D_8823457C;
-extern s32 D_88234580;
 
 
 

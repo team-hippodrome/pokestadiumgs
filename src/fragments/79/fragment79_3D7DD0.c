@@ -70,7 +70,6 @@ struct S1_unk_D_843C3508 {
     /* 0x08C */ char unk08C[0x18];
     /* 0x0A4 */ S1_unk_D_843C3508_0A4 unk_0A4[20];
 };
-extern u8 *D_84187DC0;
 extern S1_unk_D_84389CE0 D_84187DC4;
 extern s16 D_841A4DC2, D_841A4DC4;
 void BattleAnim_SixSlotTrail_ResetPool(void) {
@@ -277,7 +276,6 @@ void BattleAnim_SixSlotTrail_UpdateSlot(S1_unk_D_843C3508* trail) {
     }
 }
 
-extern s16 D_841A4DC0;
 extern u32 func_841094EC(void);
 s32 BattleAnim_SixSlotTrail_UpdateAll(void) {
     f32 fade_fraction;
@@ -361,7 +359,6 @@ Gfx* BattleAnim_SixSlotTrail_LoadTextures(Gfx* arg0, S1_unk_D_843C3508* arg1) {
     return arg0;
 }
 
-extern Gfx D_84187DD0[];
 extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Builds and draws each active six-slot trail: 40 vertices from the 20 points (offsets from

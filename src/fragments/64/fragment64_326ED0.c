@@ -1,9 +1,5 @@
 #include "global.h"
 #include "controller.h"
-extern s32 D_87F0FAE4;
-extern u8 D_87F114A4[];
-extern u8 D_87F114A8[];
-extern u8 D_87F114AC[];
 void func_87F05930(Gfx **);
 void func_87F05954(s32, s32, s32, s32);
 void func_87F05CE0(s32, s32, s32, s32);
@@ -28,8 +24,6 @@ s32 func_87F042D0(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87F04314 begin */
-extern u8 D_87F11A00[];
-extern u8 D_87F13BD8[];
 
 typedef struct {
     s8 unk0;
@@ -110,21 +104,12 @@ s32 func_87F04314(s16 arg0, s8 arg1, s8 arg2, s32 arg3, s8 arg4, s8 arg5, s8 arg
 }
 /* mkdraft:func_87F04314 end */
 
-extern f32 D_87F119E8;
-extern f32 D_87F119EC;
-extern s32 D_87F119F8;
-extern s32 D_87F119F0;
-extern s32 D_87F119F4;
-extern u8 D_87F119E0[];
-extern u8 D_87F119E4[];
 const u8 D_87F11490[4] = { 0 };
 const u8 D_87F11494[4] = { 0 };
 const u8 D_87F11498[4] = { 0 };
 const u8 D_87F1149C[4] = { 0 };
 const u8 D_87F114A0[4] = { 0 };
-extern s32 D_87F0FAE0;
 extern const u8 D_87F0FB30[];
-extern const u8 D_87F0FB74[];
 void func_87F0455C(void) {
     u8 *end;
     Entry *entry;
@@ -454,7 +439,6 @@ void func_87F057EC(void *arg0, s32 arg1, s32 arg2) {
     ((s8 *)arg0)[i] = 0;
 }
 
-extern Gfx D_87F0FBC8[];
 
 void func_87F05930(Gfx **arg0) {
     Gfx *gfx = *arg0;
@@ -541,8 +525,6 @@ void func_87F05CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_87F05954(arg0, arg1 - (result * 7) + 7, arg2, (s32)temp);
 }
 
-extern u8 D_87F11530[];
-extern u8 D_87F11534[];
 
 // Draws arg3 as decimal text with arg4 fractional digits. The fraction is
 // reduced to one integer remainder, written right to left into buffer, then

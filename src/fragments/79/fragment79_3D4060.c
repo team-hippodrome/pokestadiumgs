@@ -29,7 +29,6 @@ typedef struct {
     u8 *particle;
     OwnerTrailSample samples[15];
 } OwnerTrailStream;
-extern u8 *D_84187B70;
 void OwnerLinkedFourStream_Init(void) {
     OwnerTrailStream *stream;
     OwnerTrailSample *sample;
@@ -207,8 +206,6 @@ s32 OwnerLinkedFourStream_IsComplete(void) {
     return 0;
 }
 
-extern Gfx D_84187B78[];
-extern Gfx D_84188A70[];
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_8007D454(void *, f32, f32, f32);
 // Draws each active owner-linked stream: a 0.09-scale marker (D_84188A70) at the head sample,

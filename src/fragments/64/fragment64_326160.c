@@ -9,8 +9,6 @@ extern void MainPool_FinalizeAllocation(void *);
 extern void *func_80040E80(void *, void *);
 extern s32 func_8004C8C0(u16);
 extern void func_87F0252C(void *, void *, u8 *, s32);
-extern u8 D_87F0F8E8[];
-extern u8 D_87F0F9C8[];
 
 void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
     s32 i;
@@ -134,10 +132,6 @@ extern s32 func_8004C990(s32, s32, void *);
 extern s32 func_8004CA60(s32);
 extern u8 *D_8009491C;
 extern Gfx *D_800D0510;
-extern u8 D_87F0F660[];
-extern u8 D_87F0F668[];
-extern Gfx D_87F0F880[];
-extern Gfx D_87F0F960[];
 
 // On animation event 5, selects the palette row from the object's entry byte and
 // emits pipe sync, env/prim color, a texture segment and a display list, then

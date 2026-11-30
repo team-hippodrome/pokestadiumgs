@@ -186,7 +186,6 @@ s32 *func_816020BC(u8 arg0) {
     return result;
 }
 
-extern u8 D_8160BD30[];
 void *func_81602108(s32 arg0) { s32 index = arg0 & 0xFF; s32 *p = &arg0; *p = arg0; if (index >= 6) index = 0; return &D_8160BD30[index * 3]; }
 
 /* Collects into arg0's list: entry 0 is a 0 terminator, then every ID 1..0xFE

@@ -2,10 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u32 D_80128C00;
-extern u32 D_80128C30;
-extern u32 D_80128C34;
-extern u32 D_80128C38;
 u32 ParticleGfx_GetFrameDivisor(s32 arg0) {
     u32 ret = D_80128C00;
     switch (arg0) {
@@ -832,7 +828,6 @@ void func_81003750(u8 *arg0, s32 arg1) {}
 
 void func_8100375C(u8 *arg0, s32 arg1) {}
 
-extern f32 D_80128C58;
 extern u8 D_80128C5C[4];
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_8003F498(s32, s32, s32, s32, u8);

@@ -5,7 +5,6 @@
 
 #ifdef VERSION_US
 typedef struct { u8 first, second; } LabPCBytePair;
-extern u32 D_88234940;
 
 void LabPC_SwapBytePairContents(LabPCBytePair *arg0, LabPCBytePair *arg1) {
     LabPCBytePair temp = *arg0;
@@ -44,8 +43,6 @@ s32 LabPC_CompareRankedBytePairs(LabPCBytePair *left, LabPCBytePair *right) {
     return (result != 0) ? result : ((left == right) ? 0 : ((left < right) ? -1 : 1));
 }
 
-extern u8 D_88233920[];
-extern u8 D_88233A1C[];
 // Search the primary 250-byte order; absence returns 0, as does a match at index 0.
 u8 LabPC_FindPrimaryByteOrderIndex(u8 value) {
     s32 i;
@@ -276,7 +273,6 @@ typedef struct {
     u8 **unk_64;
 } LabPCListChoiceState;
 
-extern void *D_88234950;
 // Free both child-allocation lists, their backing buffers and the shared owner.
 void LabPC_DestroyOwnedLists(void) {
     u32 i;
@@ -365,7 +361,6 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern u8 *D_88A01C30;
 extern u8 *D_88A01C34;
-extern char D_88234540[];
 extern void func_88002BA0(u8, u8, u8);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);

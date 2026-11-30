@@ -512,7 +512,6 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
 
 #ifdef VERSION_US
 extern void func_81801FE8(void *, s32, s32, s32);
-extern u8 D_8300F84C[];
 void func_8300136C(s32 arg0, s32 arg1, s32 arg2) {
     func_81801FE8(D_8300F84C, 0x6E, 0x8C, 0xD2);
   }
@@ -668,8 +667,6 @@ void func_83001788(void *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern Gfx D_80094D90[];
-extern s32 D_8300F890[];
-extern u8 D_8300C43C[];
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
@@ -702,7 +699,6 @@ void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight) {
 typedef struct { s16 x, y, width, height; } Fragment7ListRect;
 extern Fragment7ListRect D_8300C0F4;
 extern Fragment7ListRect D_8300C0FC;
-extern u8 D_8300C01C[];
 extern void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight);
 extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_81801854(void *, void *, void *);
@@ -849,11 +845,6 @@ void func_83001FA4(void *arg0, s32 arg1) {
 extern void func_8180351C(void *);
 extern char *func_81802168(void *);
 extern void func_800495F8(s32, s32, s32, void *);
-extern s32 D_8300F86C[];
-extern s32 D_8300F874[];
-extern s32 D_8300F87C[];
-extern s32 D_8300F884[];
-extern u8 D_8300F88C[];
 void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     s32 start = (s32)arg1;
     s32 i;
@@ -917,7 +908,6 @@ s32 Fragment7_HandleTeamGridScroll(void *definition, Fragment7GridScrollState *s
 #ifdef VERSION_US
 typedef struct Rect02424 { s16 x, y, w, h; } Rect02424;
 extern Rect02424 D_8300C3EC;
-extern u8 D_8300C29C[];
 extern void func_830020CC(void *, f32, s32, s32, f32);
 extern void func_818057D0(s32, void *, void *);
 void func_83002424(s32 arg0, void *arg1, void *arg2) {
@@ -1052,9 +1042,7 @@ void Fragment7_DrawRecordSummary(void *definition, u8 *state, Fragment7DrawOrigi
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8300C314[];
 extern Rect02424 D_8300C45C;
-extern s32 D_8300F898;
 extern s32 func_8300B988(void *);
 
 
@@ -1429,9 +1417,6 @@ void func_83004218(s32 a,u8 *b,u8 *c){extern u8 *func_818054D0(void *,u8);extern
 
 #ifdef VERSION_US
 extern u8 *func_818054D0(void *, u8);
-extern u8 D_8300D164[];
-extern u8 D_8300F8C8[];
-extern u8 D_8300F8D0[];
 void func_830042F0(s32 arg0, void *arg1, u8 *arg2) {
     s32 pad;
     u8 *sp24;
@@ -2088,7 +2073,6 @@ void func_83006330(void *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern Fragment7TextRecord D_8300D4CC;
-extern u8 D_8300D4EC[];
 typedef struct { u8 b[4]; } F7Head4;
 void func_83006798(s32 definition, u8 *state, s32 origin) {
     f32 weight;
@@ -2168,7 +2152,6 @@ void func_83006798(s32 definition, u8 *state, s32 origin) {
 #ifdef VERSION_US
 extern void func_818042E4(s32 *, s32, s32, f32, s32);
 
-extern u8 D_8300D4B4;
 void func_83006AF0(s32 arg0, s32 arg1, s32 arg2) {
     f32 sp24;
 
@@ -2339,7 +2322,6 @@ void func_83006F30(s32 arg0, void *arg1, u8 *arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8300D908[];
 void func_83006FDC(s32 arg0, s32 arg1, s32 arg2) {
     s32 pad;
     f32 temp_fv0;
@@ -2382,7 +2364,6 @@ void func_83007044(void *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8300DBE4[];
 void func_83007100(s32 arg0, void *arg1, void *arg2) {
     void *state = arg1;
     func_81805644(arg0, (s32)arg1, (s32)arg2);
@@ -2497,7 +2478,6 @@ typedef struct {
     s32 panel_open;
 } Fragment7PanelOpenState;
 extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
-extern s16 D_8300F7BC[][2];
 void func_830074C8(void *arg0, s32 arg1) {
     switch (arg1) {
         case -1:
@@ -2600,7 +2580,6 @@ extern s32 func_8005DC48(s32, s32);
 extern u8 *func_80060D70(u8 *, s8 *);
 extern void func_80051864(s32, s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern s8 D_8300F920[];
 void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7ExportSource *source, void *unused_rule) {
     s8 name[11];
     s32 count;
@@ -2729,11 +2708,7 @@ typedef struct {
     u8 unk_4E03A[2];
     f32 progress;
 } Fragment7PanelPositionState;
-extern u8 D_8300EA14[];
-extern u8 D_8300EA34[];
-extern u8 D_8300EA54[];
 extern void func_800503A4(void *);
-extern u16 D_8300F7BE[][2];
 void Fragment7_DrawSlidingRecordPanel(s32 definition, void *memory, void *origin) {
     Fragment7PanelPositionState *state = memory;
     f32 weight;
@@ -2873,7 +2848,6 @@ typedef struct { u8 header[16]; Fragment7RuleRow rows[6]; } Fragment7RuleDeckVie
 typedef struct { u8 unk_00000[0x3FB60]; Fragment7RuleRow rows[6]; } Fragment7RuleCheckView;
 typedef struct { u8 value; } Fragment7RuleByte;
 
-extern u8 D_8300F924[];
 
 
 
@@ -3115,8 +3089,6 @@ s32 Fragment7_HandleTeamListScroll(void *definition, Fragment7NavigationState *s
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8300F118[];
-extern u8 D_8300F138[];
 void func_83008D18(s32 arg0, void *arg1, void *arg2) {
     s32 pad;
     f32 temp_fv0;
@@ -3249,8 +3221,6 @@ typedef struct {
     u8 header0;
     u8 count;
 } Fragment7ListIndicatorState;
-extern u8 D_8300F360[];
-extern u8 D_8300F380[];
 void Fragment7_DrawRecordListIndicators(s32 definition, void *memory, void *origin) {
     Fragment7ListIndicatorState *state = memory;
     f32 weight;
@@ -3351,8 +3321,6 @@ typedef struct {
     u8 unk_3FB60[0x3FD70 - 0x3FB60];
     u8 *title;
 } Fragment7RecordInitializeState;
-extern u8 D_8300F950[];
-extern u8 D_8300F954[];
 extern s32 func_8005A134(s32);
 extern void func_8005A094(s32);
 extern void func_8005A074(s32);
@@ -3602,8 +3570,6 @@ void func_83009EC4(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8303FD00[];
-extern u8 D_8304FB84[];
 extern u8 D_82C00000[];
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
@@ -3665,8 +3631,6 @@ typedef struct {
 } Fragment7StageArena;
 
 extern Fragment7StageArena D_8304FD00;
-extern u8 D_8304FBCD;
-extern s32 D_8304FC2C;
 extern void func_80064D28(void);
 extern void func_816018CC(s32);
 extern void func_80025CBC(s32);
@@ -3743,7 +3707,6 @@ s32 func_8300A2CC(s32 arg0) {
 
 #ifdef VERSION_US
 extern void func_8300A208();
-extern u8 D_8305DD44;
 void func_8300A45C(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
@@ -3799,7 +3762,6 @@ s32 arg2;
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8300FD3C[];
 extern void func_8004C398(void);
 extern void func_80047610(void);
 void func_8300A5B4(s32 arg0, s32 arg1) {

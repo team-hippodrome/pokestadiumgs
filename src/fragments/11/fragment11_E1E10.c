@@ -240,7 +240,6 @@ void func_8160A94C(void* arg0) {
 }
 
 extern void func_8160A94C(void *);
-extern volatile u8 D_8160C2E0;
 void func_8160A994(u8 *arg0)
 {
   func_8160A94C(arg0);
@@ -310,12 +309,6 @@ extern void func_81608A38(s32, s32, u8, f32);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern u8 D_8160BF10;
-extern u8 D_8160BF14;
-extern u8 D_8160BF1C;
-extern char D_8160C2E4[];
-extern char D_8160C2E8[];
-extern char D_8160C2F0[];
 typedef struct Rec8160ABF0 { u8 flag; u8 lvl; u8 unk02[0x1B]; u8 unk1D; u8 unk1E[0x16]; char name[0x2C]; u8 unk60[0xC88]; } Rec8160ABF0;
 
 void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9) {
@@ -419,9 +412,6 @@ extern void func_800499EC(void);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern u8 D_8160BF20[3];
-extern u8 D_8160BF24[][3];
-extern char D_8160C2F8[];
 
 
 
@@ -503,8 +493,6 @@ extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
 extern void func_81607360(s32);
 extern void func_81607408();
 extern void func_81608A38(s32, s32, u8, f32);
-extern u8 D_8160BF10;
-extern u8 D_8160BF18;
 void func_8160B54C(s32 arg0, s32 arg1, s32 arg2) {
     func_81607360(arg2);
     func_81604944(arg0, arg1, 0x1D9, 0x8F, &D_8160BF18, &D_8160BF10);

@@ -18,7 +18,6 @@ s32 ParticleMath_HasBits(s32 *arg0, s32 arg1) { s32 result = 0; if (*arg0 & arg1
 
 s32 ParticleMath_LacksBits(u32 *arg0, u32 arg1) { s32 result = 0; if (!(*arg0 & arg1)) { result = 1; } return result; }
 
-extern u32 D_80128C00;
 s32 ParticleMath_RandomRange(s32 arg0) {
     u32 temp_a0 = guRandom() + D_80128C00;
     s32 var_v1;

@@ -3,8 +3,6 @@
 
 #ifdef VERSION_US
 extern void func_800504BC(s16 *);
-extern s16 D_8AF37560;
-extern s16 D_8AF37562;
 
 s32 func_8AF1B960(s32 arg0, u8 *arg1) {
     s16 position[2];
@@ -21,7 +19,6 @@ s32 func_8AF1B960(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u8 *D_8AF37240;
 s32 func_8AF1B9C0(s32 arg0, u8 *arg1) {
     s16 width;
     s16 height;
@@ -41,10 +38,6 @@ s32 func_8AF1B9C0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s32 D_8AF27494;
-extern s32 D_8AF37594;
-extern s32 D_8AF37598;
-extern s32 D_8AF3759C;
 extern s32 func_800472E0(void *);
 extern void *func_8004C874(s32, s32);
 
@@ -81,12 +74,7 @@ s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-extern s32 D_8AF27480;
-extern s32 D_8AF27484;
-extern s32 D_8AF27488;
-extern s32 D_8AF2748C;
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
-extern s16 D_8AF27490;
 
 s32 func_8AF1BAE8(s32 arg0, void *arg1) {
     s16 temp_a0;
@@ -110,36 +98,11 @@ s32 func_8AF1BAE8(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s16 D_8AF27490;
 void func_8AF1BB84(s16 arg0) {
     D_8AF27490 = arg0;
 }
 
 /* mkdraft:func_8AF1BB9C begin */
-extern s16 D_8AF27490;
-extern void* D_8AF37244;
-extern u8 D_8AF37278[];
-extern u8 D_8AF372F0[];
-extern s32 D_8AF37248;
-extern s32 D_8AF37250;
-extern s32 D_8AF37254;
-extern s32 D_8AF37258;
-extern s32 D_8AF3725C;
-extern s32 D_8AF37260;
-extern s32 D_8AF37264;
-extern s32 D_8AF37268;
-extern s32 D_8AF3726C;
-extern s32 D_8AF37270;
-extern void *D_8AF37274;
-extern s32 D_8AF37368;
-extern s32 D_8AF37410;
-extern s32 D_8AF37440;
-extern s32 D_8AF37470;
-extern s32 D_8AF374A0;
-extern s32 D_8AF374D0;
-extern s32 D_8AF37500;
-extern s32 D_8AF37530;
-extern s32 D_8AF37568;
 extern void func_8AF00504(s32);
 extern u8* func_8AF00410(s16);
 extern void* func_8AF003A8(s16);
@@ -194,7 +157,6 @@ void func_8AF1BB9C(void) {
 }
 /* mkdraft:func_8AF1BB9C end */
 
-extern void *D_8AF37244;
 
 s32 func_8AF1BED8(void) {
     if ((*(s16 *)((u8 *)(D_8AF37244) + (0xA))) < 0) {
@@ -203,7 +165,6 @@ s32 func_8AF1BED8(void) {
     return 0;
 }
 
-extern s32 D_8AF27494;
 
 s32 func_8AF1BF00(void) {
     if (-D_8AF27494 < (*(s16 *)((u8 *)(D_8AF37244) + (0xA)))) {
@@ -214,9 +175,6 @@ s32 func_8AF1BF00(void) {
 
 /* mkdraft:func_8AF1BF38 begin */
 extern s32 D_8AF263C0;
-extern u16 D_8AF2BDC6;
-extern u8 D_8AF37278[];
-extern u8 D_8AF372F0[];
 extern void func_8AC007FC(void);
 extern void func_8AC0619C(u8 *, u16);
 extern void func_8AC06220(u8 *, u16);
@@ -226,20 +184,6 @@ extern void func_8AF00130(s32 code);
 extern s32 func_8AF1BED8(void);
 extern s32 func_8AF1BF00(void);
 
-extern void *D_8AF37244;
-extern u8 *D_8AF37240;
-extern void *D_8AF37274;
-extern s16 D_8AF27490;
-extern s32 D_8AF37368;
-extern s32 D_8AF37410;
-extern s32 D_8AF37440;
-extern s32 D_8AF37470;
-extern s32 D_8AF374A0;
-extern s32 D_8AF374D0;
-extern s32 D_8AF37500;
-extern s32 D_8AF37530;
-extern s16 D_8AF37564;
-extern s16 D_8AF37566;
 
 
 
@@ -314,8 +258,6 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800499EC(void);
 extern void func_8AC05F00(void *);
-extern u8 D_8AF37278[];
-extern u8 D_8AF372F0[];
 
 void func_8AF1C31C(void) {
     func_800498C4();

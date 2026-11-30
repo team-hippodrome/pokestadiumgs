@@ -76,16 +76,8 @@ void func_88305B84(void) {
 
 /* mkdraft:func_88305CA8 begin */
 extern u8 D_88308E38;
-extern s32 D_88308930;
 extern u16 D_88308DF8;
 extern u8 D_88308E09;
-extern u8 D_88308E0B;
-extern u8 D_88308E0C;
-extern u8 D_88308E0D;
-extern u8 D_88308E0E;
-extern u8 D_88308E10;
-extern s8 D_88308E30;
-extern u8 *D_8860189C;
 extern void func_800226C0(s32);
 extern void func_80026068(u32);
 extern void func_8830058C(u8);
@@ -309,8 +301,6 @@ void func_88306430(void)
 }
 extern u16 D_88308DF8;
 extern u8 *D_88601890; extern void **D_88601898;
-extern u8 D_88601896;
-extern u8 *D_8860189C;
 extern u8 func_80063804(u8 arg0);
 extern u8 func_80073420(u8 arg0);
 extern s32 func_886000F0(u16 species);
@@ -423,7 +413,6 @@ void func_883064C8(s32 arg0)
 }
 
 extern u16 D_88308DF8;
-extern s8 D_88601895;
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
@@ -431,9 +420,6 @@ extern void func_88300230(u16 species);
 extern u8 func_88307AD0(s32 list, s8 offset);
 extern s32 func_886000F0(u16 species);
 
-extern u8 D_88006880[];
-extern u8 *D_8860189C;
-extern u8 D_88601896;
 extern s8 D_88601894[];
 extern s32 func_80001FF0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
@@ -519,9 +505,6 @@ void func_883067C4(s32 arg0) {
     }
 }
 
-extern u8 D_88006880[];
-extern u8 *D_8860189C;
-extern u8 D_88601896;
 extern s8 D_88601894[];
 extern s32 func_80001FF0(void);
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);

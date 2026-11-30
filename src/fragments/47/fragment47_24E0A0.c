@@ -31,7 +31,6 @@ void func_86007A80(void *arg0, f64 arg1) {
     func_87C00120((u8 *)arg0 + 0x60, result, result, result);
 }
 
-extern u8 D_8600DE30[];
 extern void func_86007B4C(void *, f64);
 extern void func_86007BE4(void *, s32);
 void func_86007AF8(void *arg0, f64 arg1) {
@@ -220,7 +219,6 @@ f64 func_86008224(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second,
 /* mkdraft:func_8600853C begin */
 extern f64 func_87C00664(void *);
 extern void *func_87C00308(void *, void *, void *, f64);
-extern f64 D_8600E0A8;
 
 
 
@@ -250,7 +248,6 @@ f64 func_8600853C(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4) {
 /* mkdraft:func_8600853C end */
 
 extern f64 func_87C00664(void *);
-extern f64 D_8600E0A8;
 extern void *func_87C00308(void *, void *, void *, f64);
 
 
@@ -313,7 +310,6 @@ s32 func_86008820(f64 *arg0, f64 *arg1, void *arg2, void *arg3, void *arg4) {
     return 1;
 }
 
-extern f64 D_8600DE88;
 extern void *func_87C00308(void *, void *, void *, f64);
 f64 func_86008904(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second, f64 divisor, void *point) {
     f64 first_distance;
@@ -721,7 +717,6 @@ f64 func_86009C98(void *arg0, f64 arg1, f64 arg2) {
 }
 /* mkdraft:func_86009C98 end */
 
-extern f64 D_8600D988;
 
 void func_86009D7C(void *arg0, f64 arg1, f64 arg2, f64 arg3, s32 arg4) {
     f32 cosine;

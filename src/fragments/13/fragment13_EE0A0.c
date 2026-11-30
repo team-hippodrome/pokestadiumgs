@@ -64,7 +64,6 @@ void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5)
 
 /* mkdraft:func_824001C0 begin */
 extern u8 D_82407370[];
-extern u8 D_82408BC0[];
 extern s32 func_80071ADC(s32 arg0, s32 arg1);
 
 typedef struct { s32 a, b, c; } Unk12;
@@ -130,7 +129,6 @@ void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 /* mkdraft:func_824001C0 end */
 
 extern f32 func_82403F10(void);
-extern f32 D_82408BD8;
 void func_82400438(u8 *arg0) {
     *(u16 *)(arg0 + 0xCAC) += func_82403F10() * D_82408BD8 / 48.0f;
 }

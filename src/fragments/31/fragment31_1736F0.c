@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 /* mkdraft:func_88200470 begin */
-extern u8 D_882345E0;
 
 // Sets one bit of the eight-bit D_882345E0 mask. arg0 selects a bit pair:
 // 1/2, 4/8, 0x10/0x20 or 0x40/0x80; arg1 == 0 and arg1 == 1 set the lower bit
@@ -267,7 +266,6 @@ typedef struct LabPCStorageList {
 } LabPCStorageList;
 
 extern s8 D_88006868;
-extern s32 D_88233760[];
 extern LabPCStorageList D_88234630[];
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 Deck_WriteEntries(void *, s32, u8 *);
@@ -405,7 +403,6 @@ extern s32 func_882005F8(void);
 extern s32 func_882007B0(void);
 extern s32 func_882009D4(void);
 extern s32 func_88200BC4(void);
-extern u8 D_882345E0;
 
 
 
@@ -441,7 +438,6 @@ s32 func_88200D04(u8 arg0) {
 //@src/fragments/31/fragment31_1A5E10.c
 
 extern s8 D_88006868;
-extern s32 D_88233760[];
 extern LabPCStorageList D_88234630[];
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_WriteEntries(void *, s32, u8 *);
@@ -484,7 +480,6 @@ void func_88200DCC(void) {
 }
 
 /* mkdraft:func_88200EDC begin */
-extern u8 D_882345E0;
 extern s8 D_88006868;
 extern s32 D_88A01C30;
 extern s8 **D_88234670[];
@@ -534,9 +529,6 @@ void func_88200EDC(void) {
 /* mkdraft:func_88200EDC end */
 
 /* mkdraft:func_88201048 begin */
-extern s32 D_88233750;
-extern u8 D_88233754;
-extern u8 D_882345E0;
 extern s8 D_88006868;
 extern void func_88A0057C(void);
 extern void func_88A01990(void);

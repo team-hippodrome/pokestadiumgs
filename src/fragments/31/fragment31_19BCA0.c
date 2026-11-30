@@ -17,7 +17,6 @@ typedef struct {
     u8 padding[3];
     void (*callback)(void);
 } Cleanup_88228A48;
-extern u32 D_88234890;
 extern s32 D_880068B4;
 extern void func_88001900(void);
 extern void Util_Free(s32);
@@ -61,7 +60,6 @@ void func_88228AB4(void) {
     }
 }
 
-extern u32 D_88234890;
 extern void func_8821D930(s32);
 void func_88228BA4(void) {
     func_8821D930((D_88234890 + 4));

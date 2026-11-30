@@ -67,15 +67,12 @@ s32 func_80064980(u8 arg0) {
 }
 
 extern void _bzero(s32 *, s32);
-extern s8 D_80128B50;
-extern u8 D_80128B58;
 
 void func_800649E0(void) {
     D_80128B50 = 0;
     _bzero(&D_80128B58, 0x80);
 }
 
-extern u8 D_80128B5A;
 void func_80064A10(u8 arg0, u8 arg1) {
     (&D_80128B58)[(u8)D_80128B50 * 4] = arg0;
     (&D_80128B58)[(u8)D_80128B50 * 4 + 1] = arg1;
@@ -83,8 +80,6 @@ void func_80064A10(u8 arg0, u8 arg1) {
     D_80128B50 = (u8)D_80128B50 + 1;
 }
 
-extern u8 D_80128BD8;
-extern u8 D_80128B58;
 u8 func_80064A7C(u8 arg0)
 {
  do { register u8 *ptr = &D_80128B58; loop: if ((*ptr) != 0) { if (arg0 == (*ptr)) { return ptr[3]; } ptr += 4; if (ptr != (&D_80128BD8)) { goto loop; } } } while (0);

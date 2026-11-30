@@ -140,8 +140,6 @@ void func_8FD00514(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8FD005B4 begin */
-extern u8 D_8FD02188;
-extern u16 D_8FD022A8;
 u8 *func_8004E0F0(u8 *, s32, s32);
 
 
@@ -230,12 +228,6 @@ void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_8FD01FB8[];
-extern u8 D_8FD020A0;
-extern s16 D_8FD020B0;
-extern s16 D_8FD020B4;
-extern u16 D_8FD020B8;
-extern u16 D_8FD020BC;
 extern void func_8FD00680(s16, s16, u16, u16);
 extern void func_8FD000E4(u8 *arg0, u8 arg1);
 extern void func_8FD00654(void);
@@ -252,7 +244,6 @@ void func_8FD009B4(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FD02188;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -292,12 +283,6 @@ void func_8FD00A5C(void) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_8FD02060[];
-extern u8 D_8FD02188;
-extern s16 D_8FD020D6;
-extern s16 D_8FD020D8;
-extern u16 D_8FD020DC;
-extern u16 D_8FD020E0;
 extern void func_8FD005B4(s16, s16, u16, u16);
 void func_8FD00B28(void) {
     gSPDisplayList(D_800D0510++, D_8FD02060);
@@ -308,7 +293,6 @@ void func_8FD00B28(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8FD020E8;
 // While the byte at D_8FD02188 + 1 equals 2, steps the frame counter D_8FD020E8
 // through an 11-frame cycle that passes 0, 1, 2, 1 as func_8FD00124's last argument.
 void func_8FD00BA4(void) {
@@ -350,7 +334,6 @@ void func_8FD00BA4(void) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-extern u8 D_8FD021A8[];
 extern void func_80049064(s32 x, s32 y, s32 mode, const char *text);
 extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
 extern void func_800496A4(s32 a0, s32 a1);
@@ -360,9 +343,6 @@ extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void *func_8004C874(s32, s32);
 
-extern s16 D_8FD020C0;
-extern s16 D_8FD020C4;
-extern u16 D_8FD020C8;
 
 
 
@@ -453,10 +433,6 @@ void func_8FD01120(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8FD01180 begin */
-extern u8 D_8FD02188;
-extern u8 D_8FD02198[];
-extern u8 D_8FD0219C[];
-extern u8 D_8FD021A8[];
 extern void func_80049C70(u8 *, u8 *, u8 *);
 extern void func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
@@ -507,10 +483,6 @@ void func_8FD01180(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8FD01310 begin */
-extern u8 D_8FD02188;
-extern u8 D_8FD02198[];
-extern u8 D_8FD0219C[];
-extern u8 D_8FD021A8[];
 extern void func_80049C70(u8 *, u8 *, u8 *);
 extern void func_8004C4B0(s32);
 extern s32 func_8004C504(s32 value);
@@ -558,7 +530,6 @@ void func_8FD01310(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FD02188;
 
 void func_8FD014A0(void) {
     if ((*(u8 *)((u8 *)(&D_8FD02188) + (0))) == 2) {
@@ -579,7 +550,6 @@ void func_8FD014D8(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FD02188;
 void func_8FD01510(void) {
     switch (*(&D_8FD02188 + 0)) {
     case 0:
@@ -596,9 +566,6 @@ void func_8FD01510(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FD02198[];
-extern u8 D_8FD0219C[];
-extern u8 D_8FD021A8[];
 extern void func_8004C4B0(s32);
 extern void func_8004C8A0(u8 *, s32, s32, s16);
 extern void func_80049C70(u8 *, u8 *, u8 *);
@@ -650,8 +617,6 @@ extern void func_8FD01180();
 extern void func_8FD01310();
 extern void func_8FD01510();
 extern void func_8FD01554();
-extern u16 D_8FD02182;
-extern u16 D_8FD02184;
 void func_8FD016E4(void) {
     if (D_8FD02184 & 0x800) {
         func_8FD01180();
@@ -729,8 +694,6 @@ void func_8FD01794(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FD020E4;
-extern u16 D_8FD02180;
 void func_8FD01964(void) {
     func_80064D28();
     if (D_8FD020E4 != 0) {
@@ -896,7 +859,6 @@ void func_8FD01B90(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8FD02194; // D_8FD02188 + 0xC
 // Centers the rendered widths (func_80049148) of texts (74, 7) and (74, 8) from
 // func_8004C874, plus 110, on x = 160. The left x goes to D_8FD02188 + 0xC and
 // the second x (left x + width of (74, 7) + 80) to D_8FD02188 + 0xE.

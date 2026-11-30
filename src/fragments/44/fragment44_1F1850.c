@@ -2,8 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 D_8AF2C4F8[];
-extern u32 D_8AF2C548;
 void func_8AF035E0(void *arg0) {
     u32 count = D_8AF2C548;
     if (count < 0xA) {
@@ -14,8 +12,6 @@ void func_8AF035E0(void *arg0) {
     }
 }
 
-extern u8 D_8AF2C4F8[];
-extern u32 D_8AF2C548;
 void func_8AF03624(void *arg0) {
     if (--D_8AF2C548 < 0xA) {
         *(s32 *)((u8 *)arg0 + 0x4E4) = *(s32 *)(D_8AF2C4F8 + D_8AF2C548 * 8);
@@ -28,7 +24,6 @@ void func_8AF03624(void *arg0);
 f32 Math_AbsF32(f32);
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF03624(void *);
-extern s32 D_8AF2BF78;
 
 void func_8AF03678(void *arg0, s32 arg1)
 {
@@ -53,9 +48,6 @@ void func_8AF03678(void *arg0, s32 arg1)
 /* mkdraft:func_8AF03730 begin */
 extern void func_8005053C(void *, void *);
 extern void func_80050578(void *, s32);
-extern u8 D_8AF2C550;
-extern u8 D_8AF2653C;
-extern s16 D_8AF26544;
 
 s32 func_8AF03730(s32 arg0, u8 *arg1)
 {
@@ -77,10 +69,7 @@ s32 func_8AF03730(s32 arg0, u8 *arg1)
 }
 /* mkdraft:func_8AF03730 end */
 
-extern u16 D_8AF2C560;
-extern u8 D_8AF2C278[];
 extern f32 D_80088E50[];
-extern f32 D_8AF28D4C;
 void func_8AF03798(void) {
     s32 angle = D_8AF2C560;
     s32 increment;
@@ -95,12 +84,6 @@ void func_8AF03798(void) {
 
 extern void func_8AC0619C(s32 *, u16);
 extern void func_8AC06220(s32 *, u16);
-extern u16 D_8AF2BDC6;
-extern s16 D_8AF2C094;
-extern u8 D_8AF2C098;
-extern u8 D_8AF2C110;
-extern u8 D_8AF2C188;
-extern u8 D_8AF2C200;
 void func_8AF037EC(void) {
     switch (D_8AF2C094) {                           /* irregular */
     case 0:
@@ -121,17 +104,6 @@ extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
 extern void func_8AF070B4(void);
 extern void func_8AF07110(void);
-extern u16 *D_8AF2BABC;
-extern s32 D_8AF2BF74;
-extern s32 D_8AF2BF78;
-extern s32 D_8AF2BF7C;
-extern s32 D_8AF2C090;
-extern s16 D_8AF2C2F4[3];
-extern s16 D_8AF2C2FC[3];
-extern s32 D_8AF2C324;
-extern u16 D_8AF2C560;
-extern s32 D_8AF2C564;
-extern s32 D_8AF2C568;
 struct UnkEntry8 {
     u16 id;
     u16 v[3];
@@ -215,7 +187,6 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
     return 0;
 }
 
-extern s16 D_8AF2C2F4[3];
 
 s32 func_8AF03B38(void) {
     s32 i;
@@ -228,8 +199,6 @@ s32 func_8AF03B38(void) {
     }
     return ret;
 }
-extern s16 D_8AF2C2F4[3];
-extern s16 D_8AF2C2FC[3];
 extern void func_800238C4(void);
 
 void func_8AF03B74(void) {
@@ -242,10 +211,6 @@ void func_8AF03B74(void) {
     func_800238C4();
 }
 /* mkdraft:func_8AF03BC4 begin */
-extern s32 D_8AF2BF74;
-extern s32 D_8AF2BF78;
-extern s32 D_8AF2BF7C;
-extern s16 D_8AF2C308;
 extern void func_800226C0(s32);
 extern s32 func_800504BC(s16 *);
 
@@ -297,8 +262,6 @@ s32 func_8AF03BC4(s32 mode, void *obj) {
 }
 /* mkdraft:func_8AF03BC4 end */
 
-extern s32 D_8AF2C56C;
-extern s32 D_8AF2C570;
 s32 func_8AF03D34(s32 arg0, void *arg1) {
     void *inner = *(void **)((u8 *)arg1 + 0x20);
     switch (arg0) {
@@ -317,7 +280,6 @@ s32 func_8AF03D34(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void *D_8AF2BF44;
 
 s32 func_8AF03DA8(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
@@ -330,7 +292,6 @@ s32 func_8AF03DA8(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void *D_8AF2BF44;
 
 s32 func_8AF03DF0(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
@@ -347,10 +308,6 @@ s32 func_8AF03DF0(s32 arg0, void *arg1) {
 // values are read here (FAKE): the live 64-bit v0/v1 result keeps v0 and v1 busy, so
 // h, inner and w land in t0, t1 and t2 like retail.
 extern s64 func_8AC0077C(s32, s32, s32, s32);
-extern s32 D_8AF2BF6C;
-extern s32 D_8AF2BF70;
-extern s16 D_8AF26464;
-extern s16 D_8AF26468;
 
 s32 func_8AF03E38(s32 arg0, void *arg1) {
     void *inner = *(void **)((u8 *)arg1 + 0x20);
@@ -401,8 +358,6 @@ s32 func_8AF03F14(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 D_8AF26470;
-extern s32 D_8AF2BF78;
 extern s32 func_8004C874(u16, u16);
 extern s32 func_800472E0(s32);
 s32 func_8AF03F4C(s32 arg0, void *arg1) {
@@ -426,15 +381,6 @@ s32 func_8AF03F4C(s32 arg0, void *arg1) {
 
 /* mkdraft:func_8AF03FF8 begin */
 extern void *D_8AF263C0;
-extern s32 D_8AF26470;
-extern s32 D_8AF26474;
-extern s32 D_8AF2BF74;
-extern s16 D_8AF2C08A;
-extern s16 D_8AF2C094;
-extern s32 D_8AF2C2F0;
-extern s32 D_8AF2C324;
-extern s32 D_8AF2C574;
-extern s32 D_8AF2C578;
 extern s32 func_80026098(); /* FAKE: void in src/229E0.c; s32 here so the caller's `bnez v0` test exists (score without the s32 typing: 1085) */
 extern s32 func_8004C594(s32, s32);
 extern s32 func_8AF03B38(void);
@@ -537,9 +483,6 @@ s32 func_8AF03FF8(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_8AF03FF8 end */
 
-extern s32 D_8AF26474;
-extern s16 D_8AF2C088;
-extern s32 D_8AF2C57C;
 s32 func_8AF04340(s32 arg0, void *arg1) {
     s32 result;
 
@@ -560,7 +503,6 @@ s32 func_8AF04340(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 D_8AF2C580;
 s32 func_8AF04404(s32 arg0, void *arg1) {
     void *inner = *(void **)((u8 *)arg1 + 0x20);
 
@@ -611,25 +553,18 @@ void func_8AF0454C(u8 *arg0) {
     *(s16 *)(arg0 + 0x26) = 0;
 }
 
-extern s16 D_8AF26464;
 
-extern s16 D_8AF26468;
 
 extern u8 *D_8AF2BDD8;
 
-extern u8 *D_8AF26460;
 
-extern s32 D_8AF2BF80;
 
-extern s16 D_8AF2BF84;
 
-extern s16 D_8AF2BF86;
 
 extern u8 func_8AC00334(s16, s16);
 
 extern void func_8AF01020(s16, s16);
 
-extern s16 D_8AF2BA6C;
 
 s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     u8 *inner;
@@ -699,13 +634,6 @@ s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-extern s32 D_8AF2C584;
-extern s32 D_8AF2C588;
-extern s32 D_8AF2C58C;
-extern s16 D_8AF2BA6C;
-extern u8 D_8AF28A90[];
-extern u8 D_8AF28A94[];
-extern u8 D_8AF28A98[];
 extern s32 func_800504BC(s16 *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -761,10 +689,6 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_8AF04A54 begin */
-extern u8 D_8AF2C590;
-extern u8 D_8AF2C594;
-extern s16 D_8AF2C598;
-extern s16 D_8AF2C59A;
 
 typedef struct { u8 r, g, b, a; } Func8AF04A54RGBA;
 
@@ -845,9 +769,6 @@ void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     }
 }
 
-extern u8 D_8AF264A0[];
-extern u8 D_8AF264D4[];
-extern u8 D_8AF264F8[];
 u8 *func_8AF04D68(void) {
     u8 *result;
 
@@ -970,34 +891,9 @@ extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_80021ED8(s32);
 extern s32 func_8AF013D8(s32, void *);
 extern s32 func_8AF03E38(s32, void *);
-extern s16 D_8AF2C322;
 extern u8 D_8AF27E30[];
 extern u8 D_8AF28274[];
 extern u8 D_8AF284E4[];
-extern u8 D_8AF2C330[];
-extern u8 D_8AF2C35C[];
-extern u8 D_8AF2C388[];
-extern u8 D_8AF2C3B4[];
-extern u8 D_8AF2C3E0[];
-extern u8 D_8AF2C40C[];
-extern u8 *D_8AF2BF64;
-extern s32 D_8AF2BF50;
-extern s32 D_8AF2BF54;
-extern u8 *D_8AF2BF58;
-extern u8 *D_8AF2BF5C;
-extern u8 *D_8AF2BF48;
-extern u8 *D_8AF2BF4C;
-extern u8 *D_8AF2BF60;
-extern u8 *D_8AF2BF68;
-extern u8 D_8AF2C4E8[];
-extern u8 D_8AF26498[];
-extern u8 D_8AF2BFC0[];
-extern u8 D_8AF2BFF0[];
-extern u8 D_8AF2C028[];
-extern u8 D_8AF2C058[];
-extern u8 D_8AF2BF88[];
-extern s32 D_8AF2BF6C;
-extern s32 D_8AF2BF70;
 
 void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
     void *state;
@@ -1199,12 +1095,6 @@ void func_8AF0501C(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern s32 D_8AF2BE80;
-extern s32 D_8AF2BE84;
-extern s32 D_8AF2BF40;
-extern s32 D_8AF2BF74;
-extern s16 D_8AF2C094;
-extern s32 D_8AF2C2F0;
 extern void func_8AC00FFC(s32);
 extern s32 func_8004C4B0(s32);
 extern void func_8AC006F4(void);
@@ -1389,17 +1279,6 @@ loop:
     return result;
 }
 
-extern s16 D_8AF2C08A;
-extern s16 D_8AF2C322;
-extern s16 D_8AF2C094;
-extern s32 D_8AF2C2F0;
-extern s32 D_8AF2BF40;
-extern s32 D_8AF2646C;
-extern s32 D_8AF2C090;
-extern s32 D_8AF2BF50;
-extern s32 D_8AF2BF54;
-extern u8 *D_8AF2BAB8;
-extern s16 D_8AF2C08C;
 extern s32 func_8AF05E14(void *, s32);
 extern void func_8AF035E0(void *);
 extern s32 func_8AF03878(s32, void *);
@@ -1560,10 +1439,6 @@ loop:
     return result;
 }
 
-extern s16 D_8AF2C322;
-extern s32 D_8AF2C2F0;
-extern s32 D_8AF2BF40;
-extern u8 *D_8AF2BF60;
 extern void func_8AF03B74(void);
 extern void func_8AF03678(void *, s32);
 extern void func_80021ED8(s32);
@@ -1571,7 +1446,6 @@ extern void func_8AC01064(s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern s32 * func_8AF04E2C();
 extern void func_8AF07110(void);
-extern s16 D_8AF2C094;
 void func_8AF06450(void *arg0, s32 arg1) {
     u8 *sub = (u8 *)arg0 + 0x28;
     u8 *old;
@@ -1611,23 +1485,14 @@ void func_8AF06450(void *arg0, s32 arg1) {
     func_80021ED8(7);
 }
 
-extern u8 *D_8AF2BF48;
 
-extern u8 *D_8AF2BF4C;
 
-extern u8 *D_8AF2BF58;
 
-extern u8 *D_8AF2BF5C;
 
-extern u8 *D_8AF2BF64;
 
-extern u8 *D_8AF2BF68;
 
-extern s16 D_8AF2C320;
 
-extern s16 D_8AF2C328;
 
-extern s32 D_8AF26564;
 
 extern s32 func_8AC008E4(void);
 
@@ -1836,14 +1701,6 @@ void func_8AF06E74() {
 }
 
 extern u8 D_8AF2BDCC[];
-extern u8 D_8AF2BFC0[];
-extern u8 D_8AF2BFF0[];
-extern u8 D_8AF2C028[];
-extern u8 D_8AF2C058[];
-extern s16 D_8AF2C08A;
-extern s16 D_8AF2C08C;
-extern s32 D_8AF2BF6C;
-extern s32 D_8AF2BF70;
 extern void func_8AC05F00(void *);
 extern void func_8AC0695C();
 extern void func_8AC06A2C();
@@ -1905,8 +1762,6 @@ void func_8AF06EA4(void *volatile arg0) {
 s32 main_pool_alloc(s32, s32);
 extern void func_80025F84(s32);
 extern void func_8AC00FFC(s32);
-extern s32 D_8AF2646C;
-extern s32 D_8AF2C020;
 
 void func_8AF070B4(void) {
     if (D_8AF2646C == 0) {

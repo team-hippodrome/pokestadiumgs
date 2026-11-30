@@ -54,7 +54,6 @@ typedef struct unk_D_82305A74 {
     /* 0x1A */ s16 unk_1A;
     /* 0x1C */ s16 unk_1C[4];
 } unk_D_82305A74; // size = 0x24
-extern u8 D_82305A74[];
 
 // The fragment loader clears these adjacent-halfword state records.
 //@src/2CA0.c
@@ -99,10 +98,6 @@ void func_82300020(s32 arg0) {
     }
 }
 
-extern s8 *D_82305A70;
-extern s16 D_82305EE4;
-extern s16 D_82305EE6;
-extern s16 D_82305EE8;
 extern void func_82300020(s32);
 void func_8230009C(void) {
     F19State5EE4 *state = &sState5EE4;
@@ -115,7 +110,6 @@ void func_8230009C(void) {
     }
 }
 
-extern s16 D_82305EE4;
 
 s32 func_823000E8(void) {
     return D_82305EE4 == 0;
@@ -238,7 +232,6 @@ extern u8 D_80094E38[];
 
 extern Gfx *D_800D0510;
 
-extern s32 D_82305E98;
 
 void func_823003B4(s16 *arg0) {
     s32 pad[1]; // FAKE: reserves original stack slots.
@@ -288,10 +281,6 @@ void func_823003B4(s16 *arg0) {
         }
     }
 }
-extern s16 D_82305EE4;
-extern s16 D_82305EE8;
-extern s32 D_82305E94;
-extern s32 D_82305E98;
 extern void func_800468A0(s32);
 extern void func_823003B4(s16 *);
 extern s16 D_82305E68[];
@@ -332,25 +321,6 @@ s32 func_823008CC(s32 arg0) {
 }
 
 /* mkdraft:func_8230099C begin */
-extern s16 D_82305EB4;
-extern s16 D_82305EB6;
-extern s16 D_82305EB8;
-extern s16 D_82305EBA;
-extern s16 D_82305EBC;
-extern s16 D_82305EBE;
-extern s16 D_82305EC0;
-extern s16 D_82305EC2;
-extern s16 D_82305EC4;
-extern s16 D_82305EC6;
-extern s16 D_82305EC8;
-extern s16 D_82305ECA;
-extern s16 D_82305ECC;
-extern s16 D_82305ECE;
-extern s16 D_82305ED0;
-extern s16 D_82305ED2;
-extern s16 D_82305ED4;
-extern s16 D_82305ED6;
-extern s16 D_82305ED8;
 
 void func_8230099C(void) {
     s32 i;
@@ -368,11 +338,6 @@ void func_8230099C(void) {
 }
 /* mkdraft:func_8230099C end */
 
-extern s16 D_82305EB4;
-extern s16 D_82305EC2;
-extern s16 D_82305EC4;
-extern s16 D_82305EC6;
-extern s16 D_82305EC8;
 void func_82300A78(void) {
     s16 *state = &D_82305EB4;
     s16 *fields = sTransitionRows.unk_0A;
@@ -398,7 +363,6 @@ s32 func_82300AD4(void) {
 
 extern void func_800226C0(s32 arg0);
 
-extern u8 D_82305A98[];
 
 // Slides each row in (case 1), then fades it in; case 3 slides all rows back out.
 // The frame counts are function statics in this file's .data (0x82305B88..0x82305B93),
@@ -508,7 +472,6 @@ void func_82300F34(void) {
     D_82305E68[0x76 / 2] = 0;
 }
 
-extern s16 D_82305EDC;
 s32 func_82300F4C(void) {
     s32 result = 0;
     if (D_82305EDC == 0) result = 1;
@@ -516,11 +479,6 @@ s32 func_82300F4C(void) {
 }
 
 /* mkdraft:func_82300F6C begin */
-extern s32 D_82305B94;
-extern s32 D_82305B98;
-extern s16 D_82305EDC;
-extern s16 D_82305EDE;
-extern f32 D_82305EE0;
 
 void func_82300F6C(void) {
     s16 *counter;
@@ -561,7 +519,6 @@ void func_82300F6C(void) {
 /* mkdraft:func_82300F6C end */
 
 extern void _bzero(void *, s32);
-extern u32 D_82305D88;
 void func_82301088(void) {
     _bzero(&D_82305D88, 224);
 }
@@ -625,12 +582,10 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
 }
 /* mkdraft:func_82301140 end */
 
-extern u32 D_82305D88;
 extern s16 D_82305E68[];
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern f32 D_80088E50[];
-extern u16 D_82305E72;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern s32 MathUtil_Random16(void);
@@ -699,12 +654,10 @@ void func_8230125C(void) {
     }
 }
 
-extern s16 D_82305E6E;
 s32 func_82301428(void) {
     return D_82305E6E;
 }
 
-extern u16 D_82305E72;
 s32 func_82301434(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
@@ -758,7 +711,6 @@ s32 func_82301494(s32 value) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern u8 D_82305B04[];
 void func_82302B8C(s32 x, s32 y, s32 width, s32 height, unk_func_82302B8C *color, s32 flip);
 s32 func_823014EC(s32 arg0, u8 *arg1) {
     s32 slot;
@@ -776,8 +728,6 @@ s32 func_823014EC(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u16 D_82305E72;
-extern f32 D_82305EE0;
 s32 func_823015B0(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
@@ -800,9 +750,6 @@ s32 func_823015B0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s16 D_82305E6A;
-extern f32 D_82305EE0;
-extern u8 D_82305A78[];
 s32 func_82301638(s32 arg0, u8 *arg1)
 {
   s16 index;
@@ -832,8 +779,6 @@ s32 func_82301638(s32 arg0, u8 *arg1)
 }
 
 extern s16 D_82305E68[];
-extern s16 D_82305E6A;
-extern s16 D_82306910[][2];
 extern unk_D_82305EB0 D_823068F0[];
 extern unk_D_82305EB0 D_82306900[];
 s32 func_82301494(s32 value);
@@ -875,8 +820,6 @@ s32 func_823016B4(s32 arg0, u8 *arg1) {
 }
 
 extern s16 D_82305E68[];
-extern s16 D_82305E6A;
-extern s16 D_82306950[][2];
 extern unk_D_82305EB0 D_82306930[];
 extern unk_D_82305EB0 D_82306940[];
 s32 func_82301494(s32 value);
@@ -913,9 +856,6 @@ s32 func_82301814(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s16 D_82305E6A;
-extern f32 D_82305EE0;
-extern u8 D_82305A7A[];
 s32 func_82301964(s32 arg0, u8 *arg1) {
     s16 index;
     index = D_82305E6A;
@@ -937,11 +877,6 @@ s32 func_82301964(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u16 D_82305E72;
-extern s16 D_82305E6A;
-extern s16 D_82305B9C;
-extern s16 D_82306970[][2];
-extern u8 D_82305A78[];
 s32 func_82300AD4(void);
 s32 func_823019F4(s32 arg0, u8 *arg1) {
     s16 *pos;
@@ -992,8 +927,6 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u8 D_82305A74[];
-extern s16 D_82305EB4;
 void *func_823010EC(s32 arg0, s32 arg1, s16 arg2);
 typedef struct unk_func_82301B2C {
     /* 0x00 */ s16 unk_00;
@@ -1054,7 +987,6 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
 /* mkdraft:func_82301C80 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern f32 D_82305EE0;
 extern void func_82302D2C(s32 x, s32 y, s32 width, s32 height);
 
 s32 func_82301C80(s32 arg0, u8 *arg1) {
@@ -1078,7 +1010,6 @@ s32 func_82301C80(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_82301C80 end */
 
-extern s32 D_82305EA4;
 s32 func_82301D78(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 0:
@@ -1124,8 +1055,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094E78[];
 extern void func_82302D2C(s32 x, s32 y, s32 width, s32 height);
-extern f32 D_82305EE0;
-extern s32 D_82305EA4;
 
 typedef struct {
     u8 r, g, b, a;
@@ -1168,8 +1097,6 @@ s32 func_82301EF0(s32 arg0, s16 *arg1) {
 }
 /* mkdraft:func_82301EF0 end */
 
-extern u8 D_82305A74[];
-extern u8 D_82305D70[];
 void func_823020EC(u8 *arg0) {
     s32 i;
     s32 j;
@@ -1203,7 +1130,6 @@ void func_823020EC(u8 *arg0) {
     }
 }
 
-extern u8 D_82305D70[];
 void func_82302258(u8 *arg0) {
     s32 i;
     u8 value;
@@ -1230,7 +1156,6 @@ void func_82302258(u8 *arg0) {
 
 extern void func_823020EC(u8 *);
 extern void func_82302258(u8 *);
-extern s16 D_82305E6A;
 extern s16 D_82305E68[];
 extern void func_8230009C(void);
 extern s32 func_8004C8C0(u16);
@@ -1262,27 +1187,19 @@ extern s32 func_82301638(s32, u8 *);
 extern s32 func_823016B4(s32, u8 *);
 extern s32 func_82301814(s32, u8 *);
 extern void func_82301088(void);
-extern s16 D_82305E70;
 extern s32 D_82305EA8, D_82305EAC;
-extern u16 D_82305E72;
-extern u8 D_82305B34[];
 extern unk_func_82302B8C D_82305BA0;
 extern unk_func_82302B8C D_82305BA4;
-extern u8 D_82305E8C[];
-extern u8 D_82305E90[];
 typedef struct F19Node {
     s16 kind;
     s16 index;
     u8 *data;
     u8 unk_08[8];
 } F19Node; // size = 0x10
-extern s16 D_82306850[];
 extern F19Node D_82306860[];
 extern F19Node D_823068A0;
 extern F19Node D_823068B0[];
 
-extern u8 *D_82306854;
-extern u8 *D_823068A4;
 void func_82302320(s32 arg0, s32 arg1) {
     F19WipeSetup *setup = &sWipeSetup;
     s32 i;
@@ -1500,7 +1417,6 @@ extern void func_800503A4(s32);
 extern void func_81700908();
 s32 func_823008CC(s32);
 extern void func_8230125C();
-extern s32 D_82305EA0;
 extern s32 D_82305EAC;
 
 void func_82303038(void) {
@@ -1526,8 +1442,6 @@ extern void func_800226C0(s32 arg0);
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_800718B8(s32 arg0);
 extern void *D_80087200;
-extern u8 D_82305A74[];
-extern s16 D_82305E6C;
 extern s32 D_82305EA8;
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
@@ -1619,8 +1533,6 @@ s32 func_823030C4(void) {
 
 /* mkdraft:func_82303308 begin */
 extern s16 D_82305E68[];
-extern s16 D_82305E6E;
-extern s16 D_82305E70;
 extern void *D_80087200;
 s32 func_82300F4C(void);
 s32 func_82305A28();
@@ -1719,9 +1631,6 @@ extern void func_80008624(void);
 extern void func_82300020(s32);
 extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
-extern u8 D_82305A74[];
-extern s16 D_82305E6C;
-extern s32 D_82305E98;
 
 s32 func_82303508(void) {
     s32 result;
@@ -1754,7 +1663,6 @@ s32 func_82303508(void) {
     }
     return result;
 }
-extern u16 D_82305E84[];
 
 s32 func_8230362C(s32 arg0, s32 arg1) {
     s32 result;
@@ -1874,8 +1782,6 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
     }
     return result;
 }
-extern s8 *D_82305A70;
-extern s32 D_82305E94;
 s32 func_82303A04(s32 arg0, s32 arg1) {
     s32 result;
     s32 state;
@@ -1915,8 +1821,6 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s16 D_82305E6C;
-extern s16 D_82305E70;
 s32 func_82303B5C(void) {
     s16 *p = &D_82305E6C;
     s32 var_v1 = 0;
@@ -1940,9 +1844,6 @@ extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 func_82303A04(s32, s32);
 extern s32 func_82303B5C(void);
-extern s8 *D_82305A70;
-extern u8 D_82305D70[];
-extern s16 D_82305E6A;
 extern s32 D_82305EA8;
 extern u8 D_1000000;
 extern u8 D_446E30;

@@ -52,14 +52,6 @@ typedef struct {
 extern unk_D_88104EA0 *D_88104EA0;
 
 /* mkdraft:func_881038A0 begin */
-extern u8 D_88104E50;
-extern u8 D_88104E51;
-extern u8 D_88104E52;
-extern u8 D_88104E53;
-extern u8 D_88104E54;
-extern u8 D_88104E55;
-extern u8 D_88104E56;
-extern u8 D_88104E57;
 extern u8 D_88104E80[];
 extern void func_80035700(u32);
 extern u32 func_8003570C(void);
@@ -402,7 +394,6 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern u8 *D_8800687C;
-extern u8 D_88104E70[];
 
 
 void func_88104214(void)

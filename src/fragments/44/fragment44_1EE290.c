@@ -4,7 +4,6 @@
 #ifdef VERSION_US
 s32 func_8003514C();
 s32 func_8AF244D0();
-extern u16 D_8AF2BE8A;
 
 s32 func_8AF00020(void) {
     if (func_8003514C() == 0) {
@@ -30,8 +29,6 @@ extern void func_80064D28(void);
 extern unk_func_8AF0007C *D_80087200;
 extern unk_func_8AF0007C D_8AF2A590;
 extern unk_func_8AF0007C *D_8AF263C0;
-extern s16 D_8AF2BDDC;
-extern s32 D_8AF2BDD0;
 
 void func_8AF0007C(s32 arg0) {
     func_80064D28();
@@ -50,7 +47,6 @@ void func_8AF00130(s32 code) {
 
 extern u8 D_8AF2BE98[]; extern s32 D_8AF2BF10; void func_8AF00150(void) { _bzero(D_8AF2BE98, 0x78); D_8AF2BF10 = 0; }
 
-extern s16 D_8AF2BE9A;
 u8 *func_8AF0017C(s16 arg0) {
     s32 i;
     u8 *entry;
@@ -75,7 +71,6 @@ u8 *func_8AF0017C(s16 arg0) {
 }
 
 /* mkdraft:func_8AF00240 begin */
-extern u8 D_8AF2BEA4[];
 
 u8 *func_8AF00240(s16 arg0) {
     s32 i;
@@ -219,7 +214,6 @@ extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
-extern s32 D_8AF2BACC;
 extern s32 func_8AC00DF4();
 typedef struct F44LoadInputs {
     u8 tag_key;
@@ -335,12 +329,6 @@ void func_8AF00690(void) {
 void func_8AF00760(void) {}
 void func_8AF00760_padding(void) {}
 
-extern s32 D_8AF263EC;
-extern u8 D_8AF2A5B8[];
-extern s16 D_8AF2BA6C;
-extern s32 D_8AF2BACC;
-extern s32 D_8AF2BE80;
-extern s32 D_8AF2BF40;
 void func_8AF00770(s16 arg0) {
     if (arg0 != D_8AF2BA6C) {
         func_8AC00DE8();
@@ -490,8 +478,6 @@ void func_8AF00770(s16 arg0) {
     }
 }
 
-extern s32 D_8AF2BA68;
-extern s16 D_8AF2BA6C;
 s16 func_8AF00B74(void) {
     s16 result;
 
@@ -533,11 +519,6 @@ s16 func_8AF00B74(void) {
 }
 
 s16 func_8AF00B74();
-extern s16 D_8AF2BA6C;
-extern s32 D_8AF2BDD0;
-extern s16 D_8AF2BDD4;
-extern s32 D_8AF2BE78;
-extern s16 D_8AF2BE7C;
 void func_8AF00D90(void) {
     s16 temp_v0;
 
@@ -653,7 +634,6 @@ void func_8AF00E24(void) {
 /* mkdraft:func_8AF01020 begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8AF2BF20;
 extern s32 func_8004D1FC(u8 *arg0);
 extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
@@ -747,7 +727,6 @@ s32 func_8AF013D8(s32 mode, void *record) {
     return 0;
 }
 
-extern s16 D_8AF263F0[];
 extern s16 D_8AF2BAD0[];
 extern u8 func_80063804(u8);
 extern u8 func_8006397C(u8);
@@ -772,7 +751,6 @@ void func_8AF0145C(void) {
     }
 }
 
-extern s16 D_8AF263F0[];
 s16 func_8AF01530(s16 arg0) {
     s32 i;
 
@@ -784,7 +762,6 @@ s16 func_8AF01530(s16 arg0) {
     return 17;
 }
 
-extern s16 D_8AF263F0[];
 s16 Trade_GetSelectedBox(s16 arg0) { return D_8AF263F0[arg0]; }
 
 s32 func_8AF01618(u8 arg0, u8 arg1) {
@@ -835,7 +812,6 @@ void func_8AF01750(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_8AF26418[];
 void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_8AF26418; }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -858,13 +834,9 @@ M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8AF2BDE0;
 extern M2C_UNK D_8AF2BDF8;
 extern M2C_UNK D_8AF2BE10;
-extern s32 D_8AF2BE24;
 extern M2C_UNK D_8AF2BE28;
-extern s32 D_8AF2BE3C;
 extern M2C_UNK D_8AF2BE48;
-extern s32 D_8AF2BE5C;
 extern M2C_UNK D_8AF2BE60;
-extern s32 D_8AF2BE74;
 
 void func_8AF017A4(void) {
     s32 var_v0;
@@ -918,10 +890,6 @@ extern void func_8AF00620(void);
 extern void func_8AF00770(s16 arg0);
 extern void func_8AF00E24(void);
 extern void func_8AF017A4(void);
-extern s32 D_8AF2BACC;
-extern s16 D_8AF2BDDC;
-extern s32 D_8AF2BE78;
-extern s16 D_8AF2BE7C;
 void func_8AF01910(void) {
     func_8AF10540();
     func_8AF0BB04();
@@ -975,8 +943,6 @@ void func_8AF01C84(s32 arg0, s32 arg1, u8 *arg2) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern s32 D_8AF2BA68;
-extern s16 D_8AF2BE40;
 
 s32 func_8AF01D7C(s32 arg0)
 {
@@ -1068,14 +1034,12 @@ s32 func_8AF01D7C(s32);                             /* extern */
 M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_8AF2BA84;
 extern s32 D_8AF2BA8C;
-extern s16 D_8AF2BAC8;
 extern M2C_UNK D_8AF2BDE0;
 extern M2C_UNK D_8AF2BDF8;
 extern M2C_UNK D_8AF2BE10;
 extern M2C_UNK D_8AF2BE28;
 extern M2C_UNK D_8AF2BE48;
 extern M2C_UNK D_8AF2BE60;
-extern s32 D_8AF2BE80;
 
 void func_8AF01EAC(void) {
     s32 temp_v0;
@@ -1107,8 +1071,6 @@ void func_8AF01EAC(void) {
         var_s1 = temp_v0;
     } while (temp_v0 != 4);
 }
-extern s16 D_8AF2BA6E;
-extern s16 D_8AF2BA74;
 extern s32 D_8AF2BDD8;
 extern void Fragment43_CopyMenuColors(void);
 extern void func_80041E2C(void);
@@ -1204,13 +1166,8 @@ void func_8AF01FFC(void) {
 }
 
 /* mkdraft:func_8AF02208 begin */
-extern s16 D_8AF2BA6E;
-extern s32 D_8AF2C65C;
 extern s32 D_8AF2BDD8;
-extern s32 D_8AF2BF20;
 extern s16 *D_8AF2BA90[];
-extern s32 D_8AF2BA68;
-extern u8 D_8AF2BE88[];
 extern void func_8AC00FEC(void);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
@@ -1223,8 +1180,6 @@ extern void func_8005487C();
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004C990(s32, s32);
 extern u8 *BinArchive_Open(u8 *, u8 *, s32, s32);
-extern u8 D_47B920[];
-extern u8 D_47D310[];
 extern void *func_80004B4C(s32, s32);
 extern u8 *func_80047588(s32, s32);
 extern s32 func_8004C4B0(s32);

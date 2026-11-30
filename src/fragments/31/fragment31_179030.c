@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 extern void Util_Free(void *);
-extern void *D_882346F8;
 
 void func_88205DB0(void) {
     (*(s32 (**)())((u8 *)(D_882346F8) + (0x9C)))();
@@ -31,18 +30,6 @@ void func_88205E18(void) {
 // The wide argument list matches the caller's frame, which hands every value its
 // own 32-bit stack slot.
 //@src/fragments/31/fragment31_1732A0.c
-extern s32 D_88234598;
-extern s32 D_8823459C;
-extern s32 D_882345A0;
-extern s32 D_882345A4;
-extern s32 D_882345A8;
-extern s32 D_882345AC;
-extern s32 D_882345B0;
-extern s32 D_882345B4;
-extern s32 D_882345B8;
-extern s32 D_882345BC;
-extern s32 D_882345C0;
-extern s32 D_882345C4;
 extern s32 func_8004C8C0(u16 arg0);
 extern s32 func_8004C990(s32, s32);
 extern void func_88200020(u8 count);
@@ -196,13 +183,6 @@ void func_88206508(void *arg0, u8 *arg1) {
 
 s32 func_8004C990(s32, s32);
 s32 func_8004D150(s32, s32, s32, s32, s32, s32);
-extern s32 D_8823459C;
-extern s32 D_882345A0;
-extern s32 D_882345A4;
-extern s32 D_882345B0;
-extern s32 D_882345BC;
-extern s32 D_882345C0;
-extern s32 D_882345C4;
 
 void func_8820659C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     u16 flag = 0;
@@ -338,10 +318,7 @@ void func_88206714(s32 **arg0, u8 arg1) {
 /* mkdraft:func_88206714 end */
 
 extern s32 D_882346F0;
-extern s32 D_88234560;
 extern u8 *D_8800ECC8;
-extern s32 D_8800ECCC;
-extern s32 D_8800ECD0;
 extern u8 *D_8800ECFC;
 extern u8 *D_8800ED04;
 extern u8 *D_8800ED00;
@@ -528,7 +505,6 @@ void func_88207D14(u8 *arg0) {
 // D_882346F8 is already declared as `extern void *D_882346F8;` at the top of
 // src/fragments/31/fragment31_179030.c; it is repeated here so this file
 // stands alone.
-extern void *D_882346F8;
 extern s16 D_8800EF58;
 extern s32 D_880068B4;
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);

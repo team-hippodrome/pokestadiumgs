@@ -3,7 +3,6 @@
 
 
 #ifdef VERSION_US
-extern void *D_88104E90;
 extern s8 D_88006868;
 extern void func_88A017B4(u8, s16);
 extern void func_88A01990(void);
@@ -50,7 +49,6 @@ void func_88103058(void) {
     D_880068B8 = 0;
 }
 
-extern void *D_88104E90;
 extern void Util_Free(void *);
 extern s32 D_880068B4;
 void func_88103080(void) {
@@ -162,7 +160,6 @@ void func_881030F4(void) {
 }
 /* mkdraft:func_881030F4 end */
 
-extern void *D_88104E90;
 extern s32 D_8800687C;
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);

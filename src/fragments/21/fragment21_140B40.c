@@ -3,17 +3,8 @@
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
 #ifdef VERSION_US
-extern s16 D_82508F6E;
 extern s32 D_82508F80;
-extern u16 D_82508790;
 extern f32 D_80088E50[];
-extern u16 D_82508794;
-extern s16 D_82508F6C;
-extern u8 *D_82508F84;
-extern u8 D_82508D12[];
-extern s16 D_82508F6A;
-extern s16 D_82508F74;
-extern Gfx D_82508760[];
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
@@ -42,11 +33,6 @@ void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, 
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82508D10[];
-extern s16 D_82508F7E;
-extern s16 D_82508F6A;
-extern s16 D_825087BC;
-extern s16 D_82508F70;
 extern u8 D_82508798[];
 s32 func_82500BC0(s32 arg0, u8 *arg1) {
     s32 index;
@@ -96,21 +82,16 @@ s32 func_82500BC0(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_82508FA4[];
 s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); if (arg0 != 0) { if (arg0 != 1) { } } else { D_82508FA4[index] = arg1; } return 0; }
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82508F94;
-extern void *D_82508FAC[];
 s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
 #endif
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void *D_82508FAC[];
-extern s16 D_82508F94;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -180,8 +161,6 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82508F88;
-extern s16 D_82508F92;
 extern s32 func_8004C990(s32, s32);
 void func_82500EF4(s32, s32, s32, u8 *, u8 *);
 typedef struct unk_func_82501034 {
@@ -217,10 +196,6 @@ s32 func_82501034(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82508F88;
-extern u16 D_82508F8A;
-extern s16 D_82508F96;
-extern s16 D_82508F98;
 s32 func_825010F8(s32 arg0, u8 *arg1) {
     s32 index;
     s32 dx;
@@ -261,15 +236,10 @@ s32 func_825010F8(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82508F88;
-extern s16 D_82508F96;
-extern s16 D_82508F98;
 s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)((u8 *)arg1 + 0x20); if ((arg0 != 0) && (arg0 == 1)) { entry = (u8 *)&D_82508F88 + index * 2; if ((*(s16 *)(entry + 0x34) == D_82508F96) && (*(s16 *)(entry + 0x38) == D_82508F98)) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_82508F84;
-extern u8 D_82508F68[];
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern s32 main_pool_get_available(void);
@@ -322,8 +292,6 @@ void func_825012B4(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82501490 begin */
-extern void *D_82508680;
-extern u16 D_82508FCE;
 //
 // Fragment21 (0x82501490) cursor/selection result query. `mode` selects one of
 // three rules; the rule value is the function result:
@@ -423,10 +391,8 @@ finished:
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82508F8A;
 extern void func_825085E4(void);
 extern void func_800355E4(s32);
-extern u8 D_82508F68[];
 void func_825015D8(u16 arg0)
 {
     u16 *new_var;
@@ -494,9 +460,6 @@ void func_825015D8(u16 arg0)
 #endif
 
 #ifdef VERSION_US
-extern void *D_82508680;
-extern u8 D_82508FCC[];
-extern u8 D_82508FD8[];
 void func_82501754(u16 *arg0) {
     s32 mask = 0;
     s32 i = 0; // FAKE: constant index into D_82508FD8; diff score 355 without it.
@@ -528,8 +491,6 @@ void func_82501754(u16 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82508F68[];
-extern u8 D_82508D10[];
 extern void func_800226C0(s32);
 extern s32 func_8250865C(void);
 extern void func_82501754(u16 *);
@@ -760,8 +721,6 @@ static u8 sFragment21DataGap[0x528] = { 0 };
 #ifdef VERSION_US
 extern void func_82501814(u16 *);
 void func_82508268(void);
-extern s16 D_82508F8C;
-extern u16 D_82508F88;
 void func_8250202C(void) {
     func_82508268();
     switch (D_82508F8C) {                           /* irregular */
@@ -779,9 +738,6 @@ void func_8250202C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82508F8C;
-extern u16 D_82508F88;
-extern s32 D_82508F9C[];
 extern void func_8250850C(void);
 extern s32 func_8250865C(void);
 extern void func_800503A4(s32);
@@ -847,7 +803,6 @@ void func_82502120(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4)
 #endif
 
 #ifdef VERSION_US
-extern void *D_82508680;
 s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s32 arg6) {
     s32 result;
     s32 enabled;
@@ -904,14 +859,6 @@ s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82508FCE;
-extern u8 D_82508D10[];
-extern u8 D_82508D12[];
-extern u8 D_82508F68[];
-extern u8 D_82508FCC[];
-extern u8 D_82508FD0[];
-extern u8 D_82508FD8[];
-extern u8 *D_82508F84;
 s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s32 arg6);
 
 
@@ -943,7 +890,6 @@ void func_82502528(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_82508D08;
 extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
 extern void *func_8004C874(s32, s32);
@@ -1006,10 +952,6 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
 // Archive handle and two state halfwords at 0x82508D08 in the fragment's
 // loaded data. IDO shares one lui across the three stores, so the record is
 // defined here and pinned by datamig_bss.ld.
-extern u8 D_82508F68[];
-extern s16 D_82508F72;
-extern u8 D_82508FCC[];
-extern void *D_82508680;
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern s32 func_800356CC(s32);
 extern void func_80055EF0(void *, s32);
@@ -1080,7 +1022,6 @@ extern void Fragment21_CreateType1RecordWithValues(s32 arg0, void *arg1, s16 arg
 
 extern void func_82507D90(void);
 
-extern s32 D_82508D04;
 
 void func_82502960(void) {
     s32 extra_w;
@@ -1283,15 +1224,6 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
 
 #ifdef VERSION_US
 extern void func_82500780();
-extern u8 D_825086CC[];
-extern u8 D_82508714[];
-extern u8 D_82508684[];
-extern s32 D_82508688;
-extern u8 D_82508D4C[];
-extern s32 D_82508D00;
-extern s32 D_82508D04;
-extern s32 D_825087E0;
-extern s32 D_825087E4;
 extern s32 func_8004D690(s32);
 extern void func_800226C0(s32);
 extern void func_8004C8C0(s32);
@@ -1521,12 +1453,9 @@ void func_82503748(void) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern Gfx D_82508760[];
-extern s32 D_82508D00;
 extern void func_82502120();
 extern void func_80046634();
 typedef struct { u8 r, g, b, a; } Func82503750RGBA;
-extern u8 D_82508F68[];
 void func_82503750(void) {
     s32 pad[2];
     Func82503750RGBA prim;
@@ -1549,7 +1478,6 @@ extern void func_825020A8();
 extern void func_82503750();
 extern void func_8250771C();
 s32 func_8250865C();
-extern s32 D_82508D04;
 
 void func_82503840(void) {
     BgStage_DrawFrame();
@@ -1580,7 +1508,6 @@ void func_825038A4(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82508D10[];
 s32 func_82503954(s32 arg0) {
     s32 result = arg0;
     if ((arg0 >= 0) && (*(s16 *)(D_82508D10 + arg0 * 0x3C) == 0)) {
@@ -1591,13 +1518,6 @@ s32 func_82503954(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82508F68[];
-extern u8 D_82508D10[];
-extern u8 D_82508FD8[];
-extern void *D_82508680;
-extern s16 D_82508F6A;
-extern s16 D_82508F6C;
-extern s16 D_82508F72;
 extern s32 func_82507B58(void);
 extern s32 func_82503954(s32);
 extern s32 func_82501490(s32, s32, void *, u8, s32);

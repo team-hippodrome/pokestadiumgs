@@ -3,13 +3,9 @@
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern Gfx D_88006030[];
-extern u8 D_8800EF30[];
-extern s16 D_8800EF32;
 extern s32 Envelope_Advance(void *);
 extern s32 func_8004C8C0();
 extern s32 func_8004C990(s32, s32);
-extern s32 D_8800EF3C;
 void func_88004FF0(s32 archive) {
     s32 entry;
     func_8004C8C0(archive);
@@ -26,7 +22,6 @@ void func_88004FF0(s32 archive) {
 
 extern s32 func_80001FF0(void);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_8800EF30[];
 void func_88005048(void) {
     func_88000288(D_8800EF30, 0, 0xFF, 0x96, (s32)((f32)0 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)0 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)40 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)40 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)0 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)0 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)40 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)40 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
 }

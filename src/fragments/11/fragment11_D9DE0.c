@@ -151,24 +151,6 @@ s32 func_81602AEC(u8 *arg0, u8 *arg1) {
     return changed;
 }
 
-extern u8 D_8160BDF8[];
-extern u8 D_8160BDFC[];
-extern u8 D_8160BE00[];
-extern u8 D_8160BE04[];
-extern u8 D_8160BE08[];
-extern u8 D_8160BE0C[];
-extern u8 D_8160BE10[];
-extern u8 D_8160BE14[];
-extern u8 D_8160BE18[];
-extern u8 D_8160BE1C[];
-extern u8 D_8160BE20[];
-extern u8 D_8160BE24[];
-extern u8 D_8160BE28[];
-extern u8 D_8160BE2C[];
-extern u8 D_8160BE30[];
-extern u8 D_8160BE34[];
-extern u8 D_8160BE38[];
-extern u8 D_8160BE3C[];
 void *func_81602C68(arg0)
     s32 arg0;
 {
@@ -215,8 +197,6 @@ void *func_81602C68(arg0)
     }
 }
 
-extern u8 D_8160BE40;
-extern u8 D_8160BE4C;
 
 s32 *func_81602D70(s32 arg0) {
     if ((arg0 >= 0) && (arg0 < 4)) {
@@ -238,44 +218,6 @@ void func_81602DA4(s32 arg0) {
 extern void func_8004C8C0(s32);
 extern void func_8004C4B0(s32);
 extern s32 func_8004C990(s32, s32);
-extern s32 D_8160BD50;
-extern s32 D_8160BD54;
-extern s32 D_8160BD58;
-extern s32 D_8160BD5C;
-extern s32 D_8160BD60;
-extern s32 D_8160BD64;
-extern s32 D_8160BD68;
-extern s32 D_8160BD74;
-extern s32 D_8160BD7C;
-extern s32 D_8160BD80;
-extern s32 D_8160BD84;
-extern s32 D_8160BD8C;
-extern s32 D_8160BD88;
-extern s32 D_8160BD98;
-extern s32 D_8160BD9C;
-extern s32 D_8160BDA0;
-extern s32 D_8160BDA4;
-extern s32 D_8160BDA8;
-extern s32 D_8160BDAC;
-extern s32 D_8160BDB0;
-extern s32 D_8160BDBC;
-extern s32 D_8160BDC0;
-extern s32 D_8160BDCC;
-extern s32 D_8160BDD0;
-extern s32 D_8160BDD4;
-extern s32 D_8160BDD8;
-extern s32 D_8160BDDC;
-extern s32 D_8160BDE0;
-extern s32 D_8160BDE4;
-extern s32 D_8160BDE8;
-extern s32 D_8160BDEC;
-extern s32 D_8160BDF0;
-extern void *D_8160BD6C;
-extern void *D_8160BD78[];
-extern void *D_8160BD90;
-extern void *D_8160BD94;
-extern void *D_8160BDB4;
-extern void *D_8160BDB8;
 void func_81602DD8(void) {
     func_8004C8C0(0x14C);
     func_8004C8C0(0x103);
@@ -519,7 +461,6 @@ void func_81603598(s32 x, s32 y, s32 imageIndex, s32 iconIndex, f32 alpha) {
     }
 }
 
-extern void *D_8160BDB8;
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 void func_81603984(s32 arg0, s32 arg1) {
     func_8004D19C(arg0, arg1, D_8160BDB8, 0, 0);
@@ -530,7 +471,6 @@ extern void func_8004D1FC(void *);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8160BD54;
 
 void Fragment11_DrawThickPanelFrame(arg0, arg1, arg2, arg3)
 s32 arg0; s32 arg1; s32 arg2; s32 arg3;
@@ -565,7 +505,6 @@ extern void func_8004D1FC(void *);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8160BD58;
 
 void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
     if (arg2 >= 0x10 && arg3 >= 0x10) {
@@ -603,8 +542,6 @@ extern void func_8004D1FC(void *);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8160BDBC;
-extern s32 D_8160BDC0;
 
 void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5) {
     if (arg2 >= 0x10 && arg3 >= 0x10) {
@@ -637,7 +574,6 @@ void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s3
 
 extern void Fragment11_DrawThickPanelFrame();
 extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
-extern u8 D_8160BE50;
 void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 #ifdef CC_CHECK
     /* Retail calls this with the caller's registers untouched; the K&R definition above reads as a
@@ -656,8 +592,6 @@ void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5)
     func_81604024(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, arg4, arg5);
 }
 
-extern u8 D_8160BDC4;
-extern u8 D_8160BDC8;
 extern void Fragment11_DrawTexturedPanelBorder(s32, s32, s32, s32, s32 *, s32 *);
 extern void func_81604024(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_816049BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -698,7 +632,6 @@ void func_816054FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* mkdraft:func_8160551C begin */
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, u16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 D_8160BD64;
 
 void func_8160551C(void) {
     func_800459AC(
@@ -782,7 +715,6 @@ extern void func_81605950(void);
 extern void func_816059CC(s32, s32, s32, s32, u8 *);
 void func_81605CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { func_81605950(); func_816059CC(arg0, arg1, arg2, arg3, (u8 *)arg4); }
 
-extern void *D_8160BD6C;
 void func_81602240(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale, f32 vscale);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -805,7 +737,6 @@ void func_81605D24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
 }
 
-extern void *D_8160BD78[];
 void func_81602240(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale, f32 vscale);
 extern void func_8004D1FC(void *);
 extern u8 D_80094E38[];
@@ -921,7 +852,6 @@ void func_81606694(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_81606694 end */
 
 /* mkdraft:func_81606800 begin */
-extern s32 D_8160BE5C;
 
 // Cache the panel frame's color mode; arg1 forces a display-list update.
 void func_81606800(s32 arg0, s32 arg1) {
@@ -948,11 +878,6 @@ extern void func_816077B8(u16, u16, u16);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8160BD88;
-extern s32 D_8160BD8C;
-extern s32 D_8160BD98;
-extern s32 D_8160BD9C;
-extern s32 D_8160BDA0;
 
 
 
@@ -998,10 +923,6 @@ void func_816068C0(s32 arg0, s32 arg1, u16 arg2, u16 arg3) {
 }
 
 /* mkdraft:func_81606B5C begin */
-extern s32 D_8160BD88;
-extern s32 D_8160BD98;
-extern s32 D_8160BD9C;
-extern s32 D_8160BDA0;
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -1130,8 +1051,6 @@ extern u32 D_800D0510;
 #define GFX_DL (*(Gfx **)&D_800D0510)
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void *D_8160BD94;
-extern void *D_8160BD90;
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 void func_8160710C(s32 arg0, s32 arg1) {
     gSPDisplayList(GFX_DL++, D_80094E38);
@@ -1186,8 +1105,6 @@ extern void Fragment11_SetClippedScissor(void *, s16, s16, s16, s16);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8160BDA4;
-extern s32 D_8160BDA8;
 extern void func_8004D1FC(void *);
 void func_81602240(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale, f32 vscale);
 extern void func_81607408(void);
@@ -1238,10 +1155,6 @@ f32 func_8160762C(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     return result;
 }
 
-extern u32 D_8160BE60;
-extern u32 D_8160BE64;
-extern u32 D_8160BE68;
-extern u32 D_8160BE6C;
 void *func_81607680(u16 arg0, u16 arg1, u16 arg2) {
     if (arg0 <= 0) {
         return (arg1 & 1) ? &D_8160BE6C : &D_8160BE64;
@@ -1252,10 +1165,6 @@ void *func_81607680(u16 arg0, u16 arg1, u16 arg2) {
     return (arg1 & (1 << arg0)) ? &D_8160BE60 : &D_8160BE64;
 }
 
-extern u32 D_8160BE70;
-extern u32 D_8160BE74;
-extern u32 D_8160BE78;
-extern u32 D_8160BE7C;
 void *func_8160771C(u16 arg0, u16 arg1, u16 arg2) {
     if (arg0 <= 0) {
         return (arg1 & 1) ? &D_8160BE7C : &D_8160BE74;
@@ -1300,7 +1209,6 @@ extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern u8 D_8160C10C[];
 
 // Draws one string row of a HUD element: formats the text with font 15, measures
 // it (func_80049148 with the "%s%s" format at D_8160C110), and when arg2 is set
@@ -1475,7 +1383,6 @@ void func_816083A4(void) {
     gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }
 
-extern void *D_8160BDB4;
 void func_8160852C(void) {
     func_8004D1FC(D_8160BDB4);
 }
@@ -1564,7 +1471,6 @@ void func_81608918(s32 arg0, s32 arg1, f32 *arg2) {
     func_8004AF18(arg0, arg1);
 }
 
-extern s32 D_8160BE80;
 
 // Returns the previously cached image pointer while adopting the current one:
 // func_8000731C returns the GfxImage that GfxImage_SetRenderTarget bound last
@@ -1648,8 +1554,6 @@ extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
-extern u8 D_8160BE84;
-extern u8 D_8160BE87;
 
 
 
@@ -1700,8 +1604,6 @@ void *func_81609530(s32 arg0) {
 }
 
 /* mkdraft:func_8160955C begin */
-extern s32 D_8160BE8C;
-extern s32 D_8160BE90;
 extern const u8 D_8160C180[];
 extern f32 __sinf(f32);
 extern f32 func_816092FC(void);
@@ -1782,7 +1684,6 @@ void func_816099E0(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     func_8004D19C(arg0 - 0x10, arg1 - 0x10, temp, 0, 0);
 }
 
-extern u32 D_8160BDF4;
 
 // High-byte flags consumed and cleared by func_81609CB8.
 typedef struct unk_func_81609A90 {
@@ -1834,7 +1735,6 @@ void func_81609A90(s16 *arg0, s16 *arg1) {
     }
 }
 
-extern u32 D_8160BDF4;
 extern void func_800226C0(s32);
 extern void _bzero(void *, s32);
 void func_81609CB8(void) { if ((D_8160BDF4 >> 31) != 0) func_800226C0(0xA5); if (((D_8160BDF4 << 1) >> 31) != 0) func_800226C0(0xA6); if (((D_8160BDF4 << 2) >> 31) != 0) func_800226C0(0xA9); if (((D_8160BDF4 << 3) >> 31) != 0) func_800226C0(0xA7); if (((D_8160BDF4 << 4) >> 31) != 0) func_800226C0(0xA8); if (((D_8160BDF4 << 5) >> 31) != 0) func_800226C0(0xAA); if (((D_8160BDF4 << 6) >> 31) != 0) func_800226C0(0xAC); if (*(u8 *)&D_8160BDF4 & 1) func_800226C0(0xAB); _bzero(&D_8160BDF4, 4); }
@@ -1842,7 +1742,6 @@ void func_81609CB8(void) { if ((D_8160BDF4 >> 31) != 0) func_800226C0(0xA5); if 
 // Builds a 5x4 grid of textured tiles per column: first fills the vertex buffer through the
 // arg0 position callback, then emits one G_VTX load per column and a texture tile + draw per cell.
 #define F11_GFX(a, b) { Gfx *g_ = (*(Gfx **)&D_800D0510)++; g_->words.w0 = (a); g_->words.w1 = (b); }
-extern u8 D_8160BEA0[];
 void func_81609DC0(void (*arg0)(s32, s32, s32 *, s32 *, s32), u8 *arg1, s32 arg2) {
     s32 i;
     s32 pad0;

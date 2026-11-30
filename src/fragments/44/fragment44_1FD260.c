@@ -3,8 +3,6 @@
 
 #ifdef VERSION_US
 extern void Ui_DrawGradientQuad(s32, s32, u16, u16, s32 *, s32 *);
-extern u8 D_8AF26450;
-extern u8 D_8AF26454;
 s32 func_8AF0EFF0(void *arg0) {
     void *temp_v0;
 
@@ -19,8 +17,6 @@ extern u8 func_800639C0(u8);
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(u32, void *);
 extern s16 func_8AF01530(s16);
-extern s16 D_8AF263C4[];
-extern char *D_8AF26A30;
 
 s32 func_8AF0F040(s32 mode, void *record) {
     s16 index;
@@ -50,7 +46,6 @@ s32 func_8AF0F040(s32 mode, void *record) {
 }
 
 extern void func_800504BC(s16 *);
-extern s16 D_8AF2F9E0[][3];
 
 void func_8AF0F1A0(s32 mode, void *record) {
     s16 index;
@@ -68,10 +63,6 @@ void func_8AF0F1A0(s32 mode, void *record) {
 }
 
 extern s32 func_80063BB8(u8);
-extern s16 D_8AF2F9DE;
-extern s16 D_8AF2F9D0[];
-extern u8 D_8AF2FA70[][3];
-extern u8 D_8AF31D42;
 extern u8 func_80062D98(u8);
 extern u8 *func_8AF12410(u8 *, s16);
 
@@ -102,17 +93,6 @@ void func_8AF0F220(u8 code) {
     }
 }
 
-extern void *D_8AF2FA8C;
-extern void *D_8AF2FA90;
-extern u8 D_8AF2FA98[];
-extern u8 D_8AF2FAC8[];
-extern u8 D_8AF2FAF8[];
-extern u8 D_8AF2FB28[];
-extern u8 D_8AF2FB88[];
-extern u8 D_8AF2FB58[];
-extern s16 D_8AF2F9CC;
-extern u16 D_8AF2F9CE;
-extern s32 D_8AF26A44;
 extern void _bzero(s32 *, s32);
 extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
@@ -147,23 +127,12 @@ extern s32 func_8AF0F040(s32, void *);
 extern s32 func_8AF0EFF0(void *);
 extern s32 func_8004C54C(u32, void *);
 extern s16 D_8AF2D302;
-extern u8 D_8AF2D303;
-extern s16 *D_8AF2BAB4;
-extern s16 D_8AF26A34[];
-extern u8 D_8AF2FF18[];
 extern void *D_8AF2BA88;
 extern R2Obj *D_8AF2FA08[6];
 extern R2Obj *D_8AF2FA20[6];
 extern R2Obj *D_8AF2FA38[6];
 extern R2Obj *D_8AF2FA50[7];
 extern R2Obj *D_8AF2FA88;
-extern u8 D_8AF2F9A0[];
-extern u8 D_8AF2FA74;
-extern u8 D_8AF2FA77;
-extern char D_8AF2FC18[];
-extern char D_8AF2FD18[];
-extern u8 D_8AF2FBB8[];
-extern u8 D_8AF2FBE8[];
 
 void func_8AF0F2EC(void) {
     s16 *entry;
@@ -449,19 +418,6 @@ extern s32 func_80044144(s32);
 extern void func_8AF00130(s32);
 extern void func_8AC06D70(void *, u32, u32, s32);
 extern void *D_8AF263C0;
-extern void *D_8AF2FA8C;
-extern void *D_8AF2FA90;
-extern u8 D_8AF2FA98[];
-extern u8 D_8AF2FAC8[];
-extern u8 D_8AF2FAF8[];
-extern u8 D_8AF2FB28[];
-extern u8 D_8AF2FB88[];
-extern u8 D_8AF2FB58[];
-extern u8 D_8AF2FBB8[];
-extern u8 D_8AF2FBE8[];
-extern s16 D_8AF2F9CC;
-extern u16 D_8AF2F9CE;
-extern s32 D_8AF26A44;
 
 s32 func_8AF1000C(void) {
     s16 result;
@@ -597,16 +553,6 @@ void func_8AF10540(void) {
 }
 
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern u8 D_8AF26A58[];
-extern u8 D_8AF26B98[];
-extern u8 D_8AF30158[];
-extern s16 D_8AF26F1C;
-extern s16 D_8AF26F24;
-extern s16 D_8AF26F28;
-extern s16 D_8AF30FF8;
-extern s16 D_8AF30FFA;
-extern s16 D_8AF30FFC;
-extern s16 D_8AF30FFE;
 
 s32 func_8AF10570(s32 mode, void *record) {
     s16 x;
@@ -651,9 +597,6 @@ s32 func_8AF1060C(s32 mode, void *record) {
 }
 
 extern void func_8AC01574(s16, s16, s32, s32, s16);
-extern u8 D_8AF26DD8[];
-extern s16 D_8AF26F20;
-extern s16 D_8AF31000;
 
 s32 func_8AF106A8(s32 mode, void *record) {
     void *preserved;
@@ -701,12 +644,6 @@ s32 func_8AF10784(s32 mode, void *record) {
     return 0;
 }
 
-extern void *D_8AF3011C;
-extern void *D_8AF30120;
-extern void *D_8AF30124;
-extern void *D_8AF30128;
-extern void *D_8AF3012C;
-extern void *D_8AF30130;
 
 void func_8AF10840(void) {
     *(u16 *)((u8 *)D_8AF3011C + 2) &= ~2;
@@ -731,10 +668,6 @@ void func_8AF10938(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x2C) = arg2;
 }
 
-extern void *D_8AF300C8;
-extern void *D_8AF300CC;
-extern void *D_8AF300D0;
-extern s16 D_8AF300C4;
 
 void func_8AF10944(void) {
     *(u16 *)((u8 *)D_8AF300C8 + 2) &= ~1;
@@ -762,7 +695,6 @@ void func_8AF10944(void) {
 }
 
 extern void _bzero(s32 *, s32);
-extern s16 D_8AF26EF8[][2];
 struct MenuRGBA {
     u8 r;
     u8 g;
@@ -824,29 +756,6 @@ extern s32 func_8AF10570(s32, void *);
 extern s32 func_8AF1060C(s32, void *);
 extern s32 func_8AF106A8(s32, void *);
 extern s32 func_8AF10784(s32, void *);
-extern u8 D_8AF2FF40[];
-extern u8 D_8AF2FFB8[];
-extern u8 D_8AF30030[];
-extern u8 D_8AF300E8[];
-extern void *D_8AF300A8;
-extern void *D_8AF300AC;
-extern void *D_8AF300B0;
-extern void *D_8AF300B8;
-extern void *D_8AF300BC;
-extern void *D_8AF300C0;
-extern void *D_8AF300D4;
-extern void *D_8AF300D8;
-extern void *D_8AF300DC;
-extern void *D_8AF300E0;
-extern void *D_8AF30114;
-extern void *D_8AF30134;
-extern void *D_8AF30138;
-extern void *D_8AF3013C;
-extern void *D_8AF30140;
-extern void *D_8AF30144;
-extern void *D_8AF30148;
-extern void *D_8AF3014C;
-extern void *D_8AF30150;
 
 void func_8AF10D08(void) {
     s32 page;
@@ -963,12 +872,6 @@ void func_8AF11398(f32 *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-extern s16 D_8AF31002;
-extern s16 D_8AF31004;
-extern s16 D_8AF30118;
-extern s16 D_8AF3011A;
-extern void *D_8AF300B4;
-extern s16 D_8AF26EFA[][2];
 extern void func_8AF124A8(s16);
 extern u8 *func_8AF125D0(s16);
 extern void func_8AF127E8(s16, s16);
@@ -1306,8 +1209,6 @@ void func_8AF12398(void) {
     func_800499EC();
 }
 
-extern s16 *D_8AF2BA94;
-extern u8 D_8AF31C48[250];
 void func_8AF123C0(void) {
     s16 *source;
     s16 index;
@@ -1345,12 +1246,6 @@ u8 *func_8AF12410(u8 *pixels, s16 count) {
     return pixels;
 }
 
-extern s16 D_8AF31024;
-extern char D_8AF315A0[];
-extern char D_8AF296C0[];
-extern char D_8AF296C4[];
-extern char D_8AF314A0[];
-extern s16 *D_8AF2BA94;
 struct MenuGridEntry {
     u8 kind;
     u8 palette;
@@ -1401,9 +1296,6 @@ void func_8AF124A8(s16 category) {
     func_8AF12410(destination, count);
 }
 
-extern s16 D_8AF31024;
-extern char D_8AF315A0[];
-extern char D_8AF296C8[];
 extern struct MenuGridEntry D_8AF316C8[];
 
 u8 *func_8AF125D0(s16 category) {
@@ -1467,14 +1359,7 @@ u8 *func_8AF1271C(u8 *output, s16 *table, u16 mask) { \
     return func_8AF12410(destination, count);
 }
 
-extern char D_8AF314A0[];
-extern char D_8AF296F0[];
-extern char D_8AF29730[];
-extern char D_8AF29734[];
-extern char D_8AF29738[];
-extern char D_8AF2973C[];
 extern s16 *D_8AF2BA90[];
-extern u16 D_8AF26F4C[][13][2];
 
 void func_8AF127E8(s16 group, s16 selected) {
     char *heading;
@@ -1522,7 +1407,6 @@ void func_8AF127E8(s16 group, s16 selected) {
     }
 }
 
-extern u8 D_8AF26F34[];
 s32 func_8AF129F8(u8 arg0) {
     u8 *ptr;
     s32 index;
@@ -1543,24 +1427,6 @@ s32 func_8AF129F8(u8 arg0) {
 extern u8 func_80062D5C(u8);
 extern u8 func_80062E10(u8);
 extern u8 func_80062DD4(u8);
-extern void *D_8AF31178;
-extern void *D_8AF3117C;
-extern void *D_8AF31180;
-extern void *D_8AF31188;
-extern void *D_8AF3118C;
-extern void *D_8AF31190;
-extern u8 D_8AF316B2[2];
-extern u8 D_8AF316B4;
-extern s16 D_8AF316B0;
-extern s16 D_8AF31D78;
-extern s32 D_8AF316AC;
-extern char D_8AF311A0[];
-extern char D_8AF312A0[];
-extern char D_8AF313A0[];
-extern char D_8AF29740[];
-extern char D_8AF29744[];
-extern char D_8AF29778[];
-extern char D_8AF2977C[];
 
 void func_8AF12A4C(u8 *record) {
     u8 id;
@@ -1628,7 +1494,6 @@ void func_8AF12A4C(u8 *record) {
     func_8004C54C(0x30, (void *)D_8AF311A0);
 }
 
-extern u16 *D_8AF2BA9C;
 
 s32 func_8AF12E30(s16 arg0) {
     u16 *entry;
@@ -1652,9 +1517,6 @@ s32 func_8AF12E30(s16 arg0) {
  * fragment's byte layout. */
 static void func_8AF12E74(void) {
 }
-extern s32 D_8AF26F30;
-extern s16 D_8AF316A4;
-extern s16 D_8AF316A6;
 struct MenuScrollState {
     s16 fields[7];
 };
@@ -1673,19 +1535,6 @@ extern s32 func_8AC039A4(s32, void *);
 extern void func_8AC06400(void *, void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern void func_8AC05ED4(s32, s32, s32);
-extern s16 D_8AF31198;
-extern s16 D_8AF31C40;
-extern void *D_8AF31184;
-extern void *D_8AF31194;
-extern void *D_8AF31D7C;
-extern u8 D_8AF31D80[];
-extern s16 D_8AF316A0;
-extern s16 D_8AF316A2;
-extern s32 D_8AF316A8;
-extern u8 D_8AF31088[];
-extern u8 D_8AF31100[];
-extern u8 D_8AF31028[];
-extern u8 D_8AF31058[];
 extern struct MenuScrollState D_8AF31DF8;
 
 void func_8AF12EB8(void) {
@@ -1786,9 +1635,6 @@ extern s32 func_8AC06630(s16, void *);
 extern void func_8AC0619C(void *, u16);
 extern void func_8AC06220(void *, u16);
 extern void func_8AC063AC(void *, u16);
-extern s16 D_8AF316BC;
-extern u8 D_8AF31E40;
-extern u16 D_8AF2BDC6;
 struct MenuInputState {
     u8 header[6];
     u16 held;
@@ -1885,9 +1731,6 @@ typedef struct {
 } F8AF13718_Color;
 extern F8AF13718_Color D_8AC081B0[];
 extern u32 D_8AF2BDC4;
-extern s16 D_8AF316BA;
-extern s16 D_8AF31E06;
-extern s16 D_8AF31E08;
 typedef struct {
     u32 w;
 } F8AF13718_Word;

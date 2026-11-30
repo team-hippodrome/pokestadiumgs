@@ -5,55 +5,12 @@
 // Pointed to by D_8AB112BC in .data; it opens this file's .rodata.
 const char D_8AB11A80[] = "\n";
 extern s16 D_8AB12690;
-extern s16 D_8AB16F6C;
-extern s16 D_8AB16F60;
-extern s16 D_8AB16F74;
-extern s32 D_8AB16F68;
-extern u8 *D_8AB11D0C;
 extern void *D_8AB11D00;
 extern void *D_8AB12688;
-extern void *D_8AB16D08;
-extern void *D_8AB16E4C;
-extern void *D_8AB16F64;
-extern u8 *D_8AB16E40;
-extern u8 *D_8AB16E44;
-extern u8 *D_8AB16E48;
-extern s32 D_8AB16E50;
 extern s32 D_8AB12BA8;
-extern u8 D_8AB16D10[];
 extern u8 D_8AB126A8[];
 extern void _bzero(void *, s32);
-extern u8 D_8AB12CB0[];
-extern s16 D_8AB12CB2;
-extern s16 D_8AB12D46;
-extern s16 D_8AB12DDA;
-extern s16 D_8AB12E6E;
 extern u8 D_8AB16508;
-extern u8 D_8AB112A4;
-extern void *D_8AB16CF0;
-extern void *D_8AB16CF8[4];
-extern void *D_8AB16F48[];
-extern void *D_8AB16ED0[4];
-extern void *D_8AB16EE0;
-extern void *D_8AB16EE4;
-extern u8 D_8AB16EE8;
-extern u8 D_8AB16F18;
-extern void *D_8AB16E10;
-extern void *D_8AB16E14;
-extern void *D_8AB16E18;
-extern void *D_8AB16E1C;
-extern void *D_8AB16E20[4];
-extern void *D_8AB16E2C;
-extern void *D_8AB16E24;
-extern void *D_8AB16E28;
-extern void *D_8AB16E30;
-extern void *D_8AB16E34;
-extern void *D_8AB16E38;
-extern void *D_8AB16E3C;
-extern void *D_8AB16F58;
-extern void *D_8AB16F5C;
-extern s32 D_8AB16F70;
-extern s32 D_8AB16F78;
 
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004DC6C(s32);
@@ -306,7 +263,6 @@ s32 func_8AB0B24C(s32 arg0) {
     return arg0;
 }
 
-extern void *D_8AB16CF0;
 extern s32 func_8AB0B67C(s32);
 extern s32 func_8AB0B74C(s32);
 extern s32 func_8AB0B6E0(s32);
@@ -390,10 +346,6 @@ s32 func_8AB0B52C(void) {
     return func_8AB0B67C(0);
 }
 
-extern s16 D_8AB16F6C;
-extern s16 D_8AB16F7C;
-extern s16 D_8AB16F60;
-extern u8 *D_8AB11D0C;
 extern s32 func_8AB0CA58(s32);
 extern void Audio_PlayDefaultSound(u16);
 s32 func_8AB0B54C(s32 arg0) {
@@ -411,7 +363,6 @@ s32 func_8AB0B54C(s32 arg0) {
 
 extern s32 func_8AB0B54C(s32);
 extern s32 func_80001FF0(void);
-extern s16 D_8AB16F6C;
 extern u32 D_8AB1268C;
 s32 func_8AB0B5E0(s32 arg0) {
     if ((D_8AB16F6C >= 0) && (((u32) D_8AB1268C % (u32) (func_80001FF0() / 2)) == 0)) {
@@ -444,7 +395,6 @@ s32 func_8AB0B67C(s32 arg0) {
 }
 
 extern s32 func_8AB0B74C(s32);
-extern s16 D_8AB16F7E;
 s32 func_8AB0B6E0(s32 arg0) {
     s32 result = 0x30;
     s16 *p;
@@ -500,7 +450,6 @@ extern void func_8AC06400(void *, void *);
 extern u8 D_8AB126A8[];
 extern void *D_8AB11D00;
 extern void *D_8AB12688;
-extern u16 D_8AB1268E;
 extern s16 D_8AB1269C;
 extern s32 D_8AB12BA8;
 extern s32 D_8AB12CBC;
@@ -508,9 +457,6 @@ extern s32 D_8AB12D50;
 extern s32 D_8AB12DE4;
 extern s32 D_8AB12E78;
 extern void *D_8AB13F28;
-extern void *D_8AB16E4C;
-extern s32 D_8AB16E50;
-extern s16 D_8AB16F6C;
 
 s32 func_8AB0B7CC(s32 arg0) {
     u16 temp_v0; /* unused; its 0x1C home slot places result at 0x18 as in the original frame */
@@ -555,9 +501,6 @@ typedef struct {
     s16 x;
     s16 y;
 } Fragment45B96CState;
-extern s16 D_8AB16EC8;
-extern void *D_8AB16F64;
-extern s32 D_8AB16F78;
 extern u8 D_8AB126A8[];
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
@@ -614,22 +557,8 @@ extern s32 func_8AB0C414(s32);
 extern void func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern u8 D_8AB126A8[];
-extern s16 D_8AB12CB2;
 extern void *D_8AB11D00;
-extern void *D_8AB16D08;
-extern void *D_8AB16F48[];
-extern void *D_8AB16F4C;
-extern void *D_8AB16F50;
-extern void *D_8AB16F54;
 extern s16 D_8AB12692;
-extern s16 D_8AB12694;
-extern s16 D_8AB12698;
-extern s16 D_8AB13F2C;
-extern s16 D_8AB16F6C;
-extern s32 D_8AB16F68;
-extern s32 D_8AB16F70;
-extern s16 D_8AB16F74;
-extern s16 D_8AB16F80;
 
 
 
@@ -729,10 +658,6 @@ block_31:
     return sp18;
 }
 
-extern u8 D_8AB16D10[];
-extern s16 D_8AB16F82;
-extern s16 D_8AB16F84;
-extern s8 *D_8AB112BC;
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 s32 func_8AB0BE4C(void) {
     u8 *node;
@@ -774,13 +699,7 @@ void func_8AB0BF70(u8 *arg0) {
     *(s16 *)(arg0 + 0x10) = 1;
 }
 
-extern u8 D_8AB12CB0[];
-extern s16 D_8AB1269A;
-extern void *D_8AB16F48[];
 extern u8 *D_8AB12668[];
-extern s16 D_8AB16F86;
-extern s16 D_8AB16F88;
-extern s32 D_8AB112A0;
 extern void *D_80087200;
 extern void *D_80087204;
 extern void *D_80087208;
@@ -907,13 +826,9 @@ extern void TextChoice_ShuffleAndRefresh(void);
 extern void TextPanels_UpdateVisibility(void);
 extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
-extern void *D_8AB16D08;
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
 extern s16 D_8AB12692;
-extern s32 D_8AB112A0;
-extern s32 D_8AB16F68;
-extern s16 D_8AB16F86;
 extern void func_8AB0BF80(void);
 extern s32 func_8AB0C5CC(s32);
 extern s32 func_8AB0C7FC(s32);
@@ -986,9 +901,6 @@ s32 func_8AB0C414(s32 arg0) {
 
 /* mkdraft:func_8AB0C5CC begin */
 extern s16 D_8AB1269C;
-extern s16 D_8AB16F86;
-extern s16 D_8AB16F88;
-extern s32 D_8AB16F8C;
 extern void func_8AB01728(void);
 extern void func_8AB0BF80(void);
 extern s32 func_8AB0C7FC(s32);
@@ -1045,13 +957,8 @@ void func_8AB0C7C0(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8AB0C7FC begin */
-extern u8 D_8AB12CB0[];
 extern void TextHighlight_AnimateScales(void);
 extern s32 func_8AB0C9B8(s32 arg0);
-extern s32 D_8AB16F70;
-extern s16 D_8AB16F74;
-extern s32 D_8AB16F68;
-extern s16 D_8AB16F90;
 extern s32 func_80001FF0(void);
 extern void func_8AB00BA4();
 extern s32 func_8AB0B54C(s32 arg0);
@@ -1124,7 +1031,6 @@ extern void func_8AB03ED4(void);
 extern void func_8AB012A4(void);
 extern s32 func_8AB0BACC(s32);
 extern s32 func_8AB0B5E0(s32);
-extern s16 D_8AB16F92;
 s32 func_8AB0C9B8(s32 arg0) {
     s32 result = 0x38;
     s16 *p;
@@ -1149,14 +1055,6 @@ s32 func_8AB0C9B8(s32 arg0) {
 }
 
 /* mkdraft:func_8AB0CA58 begin */
-extern void *D_8AB16F48[];
-extern void *D_8AB16F58;
-extern void *D_8AB1267C;
-extern void *D_8AB12680;
-extern void *D_8AB12684;
-extern s32 D_8AB16F70;
-extern s16 D_8AB16F74;
-extern s16 D_8AB16F94;
 extern s32 func_8AB0D08C(s32);
 extern void TextHighlight_AnimateScales(void);
 
@@ -1221,13 +1119,6 @@ s32 func_8AB0CA58(s32 arg0) {
 }
 /* mkdraft:func_8AB0CA58 end */
 
-extern void *D_8AB16E30;
-extern void *D_8AB16E34;
-extern void *D_8AB16E38;
-extern u8 *D_8AB16E40;
-extern u8 *D_8AB16E44;
-extern u8 *D_8AB16E48;
-extern s16 D_8AB16F96;
 void func_8AB0CBCC(void) {
     (*(u16 *)((u8 *)(D_8AB16E30) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E30) + (2))) & 0xFFFE);
     (*(u16 *)((u8 *)(D_8AB16E34) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16E34) + (2))) & 0xFFFE);
@@ -1252,31 +1143,6 @@ void func_8AB0CBCC(void) {
 }
 
 /* mkdraft:func_8AB0CD00 begin */
-extern s16 D_8AB126A0;
-extern s16 D_8AB12CB4;
-extern s16 D_8AB12CB2;
-extern s32 D_8AB12CB8;
-extern s16 D_8AB12CC0;
-extern s16 D_8AB12D46;
-extern s16 D_8AB12D48;
-extern s32 D_8AB12D4C;
-extern s16 D_8AB12D54;
-extern s16 D_8AB12DDA;
-extern s16 D_8AB12DDC;
-extern s32 D_8AB12DE0;
-extern s16 D_8AB12DE8;
-extern s16 D_8AB12E6E;
-extern s16 D_8AB12E70;
-extern s32 D_8AB12E74;
-extern s16 D_8AB12E7C;
-extern void *D_8AB16E3C;
-extern void *D_8AB16F48[];
-extern void *D_8AB16F4C;
-extern void *D_8AB16F50;
-extern void *D_8AB16F54;
-extern s32 D_8AB16F70;
-extern s16 D_8AB16F74;
-extern s32 D_8AB16F98;
 extern void TextReference_BuildModeSelection(void);
 extern void func_8AB005B0(void);
 extern void func_8AB01288(void);
@@ -1402,10 +1268,6 @@ s32 func_8AB0CD00(s32 arg0)
 /* mkdraft:func_8AB0CD00 end */
 
 /* mkdraft:func_8AB0D08C begin */
-extern s16 D_8AB126A0;
-extern s16 D_8AB12CB2;
-extern s16 D_8AB13F2C;
-extern s16 D_8AB16F9C;
 extern void TextHighlight_AnimateScales(void);
 extern u8 func_80054668(s32 arg0);
 extern s32 func_8AB0CD00();
@@ -1454,9 +1316,6 @@ s32 func_8AB0D08C(s32 arg0) {
 /* mkdraft:func_8AB0D08C end */
 
 /* mkdraft:func_8AB0D20C begin */
-extern u8 D_8AB12CB3[];
-extern s16 D_8AB13F2C;
-extern s16 D_8AB16F9E;
 extern s32 func_800546E0(s32, u8);
 extern s32 func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);

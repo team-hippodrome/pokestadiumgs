@@ -128,7 +128,6 @@ extern void Fragment14_ResetGrid(u8 *, s32, s32, s32, void *);
 extern void func_81601A38(s32 *, s32);
 extern void func_81601A78(s32 *, s32);
 extern void func_81601B00(s32 *, s32, s32);
-extern u8 D_81312A40;
 void func_81300244(s32 arg0, s32 arg1, s32 arg2) {
     func_81601A38(&D_81312A40, 0);
     func_81601A78(&D_81312A40, 1);
@@ -171,7 +170,6 @@ void func_81300350(void) {
     } while (var_s0 != 4);
 }
 
-extern u8 D_81312180;
 extern void *func_81609530(s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_81307DC0(void *, s32, s32, s32, void *);
@@ -226,8 +224,6 @@ void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32
 }
 
 /* mkdraft:func_81300570 begin */
-extern u8 D_81311D30[];
-extern u8 D_81311D3C[];
 extern void func_817000A4();
 extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
 extern s32 func_81700C0C(s32 arg0);

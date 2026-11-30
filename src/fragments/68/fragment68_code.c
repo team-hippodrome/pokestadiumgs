@@ -6,9 +6,6 @@
 extern void* PokeIcon_AllocLoadContext(s32 arg0);
 extern void PokeIcon_InitResourceArchives(void);
 extern u16* func_80042C68(void* arg0, s32 arg1, s32 arg2);
-extern u16* D_8F000924;
-extern s32 D_8F00092C;
-extern s32 D_8F000920;
 
 void func_8F000020(s32 arg0) {
     void* var_v0;
@@ -35,8 +32,6 @@ extern void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void *func_8004C874(s32 arg0, s32 arg1);
-extern s16 D_8F0008F0;
-extern s32 D_8F000914;
 
 // Per-frame draw of the 16-entry selection list. D_8F0008F0 supplies the string archive 0x42
 // entry id of each row; index / 10 selects the column (x = column * 320 + 160) and index % 10 the
@@ -79,9 +74,6 @@ void func_8F000098(void) {
 extern Gfx* D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_8F000918;
-extern s32 D_8F00091C;
-extern s32 D_8F000928;
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 /*
@@ -195,7 +187,6 @@ s32 func_8F000524(s32 incoming) {
 typedef struct F68SavedVector {
     u16 values[3];
 } F68SavedVector;
-extern s32 D_8F000910;
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 func_80042FBC(void *, s32);

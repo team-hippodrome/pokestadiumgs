@@ -29,27 +29,16 @@ extern s32 func_80042FBC(void *, s32);
 extern void func_800371B4(s32, s32, s32, s32, s32);
 extern s32 func_8003F2C4(void *, s32, s32);
 
-extern s32 D_88234560;
 extern s32 D_88234568;
 extern s32 D_8823457C;
-extern s32 D_88234580;
 extern Word4_88234588 D_88234588;
 extern s32 D_882345C8;
-extern u8 D_882345D4;
-extern u8 *D_882347E0;
 extern void *D_80128C64;
 extern s32 D_8800ECC0;
 extern s32 D_8800ECC4;
 extern s32 D_8800ECC8;
-extern s32 D_8800ECCC;
-extern s32 D_8800ECD0;
-extern s32 D_8800ECD4;
 extern s32 D_8800ECD8;
 extern s32 D_8800ECDC;
-extern s32 D_8800ECE0;
-extern s32 D_8800ECE4;
-extern s32 D_8800ECE8;
-extern s32 D_8800ECEC;
 extern s32 D_8800ECF0;
 extern s32 D_8800ECF4;
 extern s32 D_8800ECF8;
@@ -158,8 +147,6 @@ void func_8821CE40(s32 arg0) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094E00[];
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern u8 D_882345D4;
-extern s32 D_882347E4;
 extern s32 func_88205D7C(void);
 void func_8821D308(void) {
     if (func_88205D7C()) {
@@ -176,10 +163,7 @@ void func_8821D308(void) {
     }
 }
 
-extern u8 *D_882347E0;
 extern u8 *D_88234564;
-extern s32 D_88234560;
-extern s8 D_8800EF18;
 extern s32 ModelAnim_IsFinished(void *);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern f32 func_8004B888(s32);
@@ -194,8 +178,6 @@ extern void func_88004180(void);
 extern void func_80008648(void);
 extern s32 func_88205D7C(void);
 extern void func_8821D308(void);
-extern u8 D_882345D4;
-extern s32 D_882347E4;
 void func_8821D3FC(void) {
     u8 *anim;
 
@@ -255,7 +237,6 @@ void func_8821D550(void) {
 }
 /* mkdraft:func_8821D550 end */
 
-extern s32 D_88234560;
 extern s8 D_8800EF40;
 extern void func_80064D28(void);
 extern void func_88204400(void);

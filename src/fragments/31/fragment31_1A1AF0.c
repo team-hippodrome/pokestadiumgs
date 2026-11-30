@@ -13,8 +13,6 @@ void func_8822E87C(void) {
 
 extern void func_88208FF0();
 extern s32 D_880068B4;
-extern s32 D_88234960;
-extern s32 D_88804058;
 void func_8822E88C(void) {
     D_880068B4 = 1;
     if ((D_88234960 == 4) && (D_88804058 != 0)) {

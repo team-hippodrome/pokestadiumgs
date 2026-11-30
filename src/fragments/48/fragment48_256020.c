@@ -2,10 +2,6 @@
 
 
 #ifdef VERSION_US
-extern f64 D_87C03D90;
-extern f64 D_87C03D98;
-extern f64 D_87C03DA0;
-extern f64 D_87C03DA8;
 f64 fragment48_main(f64 arg0) {
     f64 upper;
     f64 step;
@@ -217,7 +213,6 @@ f64 func_87C006F0(void *arg0, void *arg1) {
     return sqrtf((f32)func_87C006B4(arg0, arg1));
 }
 
-extern f64 D_87C03DB0;
 extern f64 func_87C00664(void *);
 extern void * func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern void * func_87C002A8(void *arg0, void *arg1, f64 arg2);
@@ -416,7 +411,6 @@ f64 MathUtil_Atan2d_fragment48(f64 arg0, f64 arg1) {
 }
 /* mkdraft:MathUtil_Atan2d_fragment48 end */
 
-extern f64 D_87C03DE8;
 extern f64 MathUtil_Atan2d_fragment48(f64, f64);
 f64 func_87C00F9C(f64 arg0) {
     f64 root;

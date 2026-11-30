@@ -6,9 +6,6 @@
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/44/fragment44_1F85B0/D_8AF29130.s")
 
 /* mkdraft:func_8AF0A340 begin */
-extern s32 D_8AF2698C[];
-extern u8 *D_8AF2D510[];
-extern u8 *D_8AF2D558[];
 s32 func_8004C990(s32, s32);
 s32 func_8004C8C0(u16);
 
@@ -40,8 +37,6 @@ void func_8AF0A340(void) {
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
-extern Gfx D_8AF269D8[];
-extern u8 *D_8AF2D510[];
 extern s32 func_8004D1FC(u8 *);
 void func_8AF0A3A8(s32 x, s32 y, s16 index) {
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -52,9 +47,6 @@ void func_8AF0A3A8(s32 x, s32 y, s16 index) {
 
 /* mkdraft:func_8AF0A4AC begin */
 extern Gfx D_80094F50[];
-extern u8 *D_8AF2D558[];
-extern u8 *D_8AF2D568[];
-extern u8 *D_8AF2D578[];
 extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
 extern s32 func_8004D19C(s32, s32, u8 *, s32, s32);
 
@@ -89,7 +81,6 @@ void func_8AF0A4AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 /* mkdraft:func_8AF0A4AC end */
 
-extern u8 *D_8AF26944;
 extern void func_800504BC(s16 *arg0);
 
 // Selects the value, scale and texture row for a 150-pixel bar at the node's translated UI position.
@@ -157,8 +148,6 @@ s32 func_8AF0A6E4(s32 phase, void *object) {
 }
 
 extern void Ui_DrawGradientQuad(s32, s32, u16, u16, s32 *, s32 *);
-extern u8 D_8AF26450;
-extern u8 D_8AF26454;
 s32 func_8AF0A800(void *arg0) {
     void *temp_v0;
 
@@ -176,11 +165,6 @@ s32 func_8AF0A850(s32 arg0, void *arg1) {
 }
 
 s32 func_8004C990(s32, s32);
-extern s32 D_8AF2D428;
-extern s32 D_8AF2D42C;
-extern s32 D_8AF2D430;
-extern s32 D_8AF2D434;
-extern s32 D_8AF2D438;
 
 void func_8AF0A888(void) {
     D_8AF2D428 = func_8004C990(0xAD, 0);
@@ -192,14 +176,6 @@ void func_8AF0A888(void) {
 
 extern s32 func_8003514C(void);
 extern u8 func_8005431C(void);
-extern u16 *D_8AF2BAB0;
-extern u16 *D_8AF2D390[];
-extern u16 *D_8AF2D394;
-extern u16 *D_8AF2D3A8;
-extern u16 *D_8AF2D384;
-extern u16 *D_8AF2D388;
-extern u16 *D_8AF2D38C;
-extern s32 D_8AF26940;
 
 // Apply the entry mask and mode overrides to bit 1 of the UI node flags.
 // The node flag halfword is at byte offset 2.
@@ -264,7 +240,6 @@ extern s16 func_8AF01530(s16);
 extern s16 Trade_GetSelectedBox(s16);
 extern s16 func_80063454(u8, u8, u8, s32);
 extern u8 D_8AF2D302[];
-extern s16 D_8AF2D3D8;
 
 /**
  * Fills D_8AF2D3D8[typeSlot] for all 17 attacking-type slots with the matchup
@@ -327,38 +302,14 @@ void func_8AF0AB84(u8 arg0) {
         func_8004D1FC(texture);
     }
 }
-extern s16 D_8AF2D508;
-extern u16 *D_8AF2D3AC;
-extern u16 *D_8AF2D3B0;
-extern u16 *D_8AF2D3B4;
-extern u16 *D_8AF2D3B8;
-extern u16 *D_8AF2D3BC;
-extern u16 *D_8AF2D3C0;
-extern void *D_8AF2D3C4;
-extern void *D_8AF2D3C8;
-extern u16 *D_8AF2D3CC;
-extern u16 *D_8AF2D3D0;
-extern u16 *D_8AF2D440[];
-extern u16 *D_8AF2D47C;
-extern u16 *D_8AF2D480;
-extern u16 *D_8AF2D484;
-extern s32 D_8AF2D490;
-extern s16 D_8AF2BAC8;
-extern s16 D_8AF26948;
 extern void func_8004C4B0(s32);
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
 extern void func_8AC06E98(s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern u8 *D_8AF2D380;
-extern u8 *D_8AF2D3A0[];
-extern s32 D_8AF26950[];
-extern s16 D_8AF2C9E0;
 extern u8 Pokemon_GetBaseStat(u8, s32);
-extern s32 D_8AF2D488;
 extern void func_8AC05E40(s32, s32, void *);
 extern void func_8AC06400(void *, s32);
-extern s32 D_8AF2D420;
 extern s32 func_80041C98(s32);
 extern s32 D_8AF2BA88;
 extern u16 *D_8AF2BA84;
@@ -366,7 +317,6 @@ extern void *ModelPreview_Create(s32, s32, s32);
 extern void func_80042D74(void *, void *);
 extern s32 func_80042FBC(void *, s32);
 extern void func_8AF013D8();
-extern s16 D_8AF263C4[];
 extern int sprintf(char *, const char *, ...);
 extern void func_8004E308(s32, void *, s32);
 void func_8AF0ACDC(void) {
@@ -510,15 +460,6 @@ s32 func_8AC007FC();
 s32 func_8AC063AC(s32 *, u16, s16);
 s32 func_8AF00130(s32);
 extern void *D_8AF263C0;
-extern s32 D_8AF2694C;
-extern s16 D_8AF2BAC8;
-extern u16 D_8AF2BDC6;
-extern s16 D_8AF2D300;
-extern s16 D_8AF2D304;
-extern void *D_8AF2D3C4;
-extern void *D_8AF2D3C8;
-extern s32 D_8AF2D490;
-extern s16 D_8AF2D508;
 
 s16 func_8AF0B544(void)
 {
@@ -600,7 +541,6 @@ s16 func_8AF0B544(void)
   return var_a2;
 }
 
-extern s32 D_8AF2694C;
 extern Gfx *D_800D0510;
 
 void func_8AF0B724(s32 arg0, s32 arg1) {
@@ -610,7 +550,6 @@ void func_8AF0B724(s32 arg0, s32 arg1) {
 }
 
 void func_8AF0B724(s32 arg0, s32 arg1);
-extern s16 D_8AF2D3D8;
 
 extern void func_8AF0AB84_word_arg(s32);
 void func_8AF0B7BC(s16 arg0)
@@ -634,19 +573,6 @@ void func_8AF0B7BC(s16 arg0)
   }
   while (var_s0 != 0x11);
 }
-extern s16 D_8AF26948;
-extern u16 *D_8AF2D3D0;
-extern u16 *D_8AF2D440[];
-extern u16 *D_8AF2D3AC;
-extern u16 *D_8AF2D3B0;
-extern u16 *D_8AF2D3B4;
-extern u16 *D_8AF2D3B8;
-extern u16 *D_8AF2D3BC;
-extern u16 *D_8AF2D3C0;
-extern u16 *D_8AF2D47C;
-extern u16 *D_8AF2D480;
-extern u16 *D_8AF2D484;
-extern u16 *D_8AF2D3CC;
 extern u8 *D_8AF2BA8C;
 extern void func_8AC043A8(s32, s32, s32);
 extern void func_8AC043E0(s32, s32, s32);
@@ -708,7 +634,6 @@ void func_8AF0B850(void) {
 }
 
 extern void func_80043E70(s32, s32);
-extern s32 D_8AF2694C;
 
 void func_8AF0BB04(void) {
     if (D_8AF2694C != 0) {

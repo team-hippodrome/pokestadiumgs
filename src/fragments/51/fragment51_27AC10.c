@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 /* mkdraft:func_86304DF0 begin */
-extern const f32 D_86307464[];
 
 
 

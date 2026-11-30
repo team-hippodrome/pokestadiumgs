@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern s16 D_8008CE50[0x401];
 u16 MathUtil_Atan2Lookup(f32 y, f32 x) {
     u16 ret;
 

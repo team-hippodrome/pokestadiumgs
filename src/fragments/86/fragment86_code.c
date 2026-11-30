@@ -8,7 +8,6 @@ extern s32 func_8004B7A4(s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_800619E8(u8 *);
 extern void func_80061F44(u8 *);
-extern u8 *D_84400B28[];
 const char D_84400C40[] = "SATORU";
 extern u8 func_80062E10(u8);
 extern u8 MoveSelection_ChooseSlot_fragment86(u8 *, u8 *, u8);
@@ -20,7 +19,6 @@ typedef struct Fragment86TrainerPrefix {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84400B3F[];
 s32 fragment86_main(u8 arg0) { s32 result = 0xA0; if (arg0 > 0 && arg0 < 0xFC) { result = (D_84400B3F[arg0] & 0xE0) & 0xFF; } return result; }
 #endif
 
@@ -165,10 +163,6 @@ extern u8 func_80062D98(u8);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
 extern u8 func_80063454(u8, u8, u8, s32);
-extern u32 D_84400F30;
-extern u8 D_84400F38[];
-extern u8 D_84401038[];
-extern u8 D_84401138[];
 extern s32 ByteList_FindIndex_fragment86(u8 *list, u8 value);
 extern s32 func_84400058(u8 arg0);
 extern void func_84400098(u8 *arg0, u8 arg1);

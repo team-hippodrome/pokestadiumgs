@@ -16,8 +16,6 @@ u8 func_80073480(u8 arg0) {
     return 0;
 }
 
-extern u8 D_8009FF6B[];
-extern u8 D_8009F97F[];
 extern u8 D_8009F87F[];
 extern u8 D_8009F880[];
 u8 func_800734CC(u8 arg0) {
@@ -46,11 +44,6 @@ u8 func_80073600(u8 arg0) {
 }
 void func_80073600_padding(void) {}
 
-extern u8 D_800A0068[];
-extern u8 D_800A006C[];
-extern u8 D_800A0070[];
-extern u8 D_800A0074[];
-extern u8 D_800A0078[];
 
 // FAKE: the `& 0xFF` chains below are u8-to-u8 masks that uopt folds away, so none
 // of them change the emitted instructions; each one only reserves expression-temp
@@ -206,7 +199,6 @@ s32 func_80073828(s8 *str1, s8 *str2) {
 }
 
 /* mkdraft:func_800739EC begin */
-extern s8 D_8012B410;
 
 // Converts one EUC/JIS byte pair to Shift-JIS into arg1 (or D_8012B410 when arg1
 // is NULL) and returns arg1. Bytes below 0x80 are copied through; a lead byte

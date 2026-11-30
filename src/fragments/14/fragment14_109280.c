@@ -255,7 +255,6 @@ extern void func_81607408(void);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern u8 D_81312170[];
 
 // Draws the framed panel and its child object for one fragment record. The 0.1f
 // cutoff is written as a literal: IDO emits it as the function's first .rodata

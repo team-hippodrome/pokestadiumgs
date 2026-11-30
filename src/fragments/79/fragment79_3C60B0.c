@@ -187,7 +187,6 @@ void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f3
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841A4D08[];
 extern void func_8007D454(void *, f32, f32, f32);
 void BattleAnim_ResetSharedEffectMatrix(void) {
     func_8007D454(D_841A4D08, 0.0f, 0.0f, 0.0f);
@@ -267,7 +266,6 @@ void BattleAnim_StartEffect19Radial20_EmitVariantD(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D4A;
 extern void BattleAnim_ResetSharedEffectMatrix(void);
 extern void func_8415C530(void);
 extern void BattleAnim_StartEffect19Radial20_EmitVariantD(void);
@@ -280,10 +278,6 @@ void func_84156E58(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D4A;
-extern u16 D_841A4D4C;
-extern u16 D_841A4D4E;
-extern u16 D_841A4D52;
 extern void BattleAnim_StartEffect19Radial20_EmitVariantD(void);
 extern void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void);
 extern void BattleAnim_StartEffect33Radial20_Emit(void);
@@ -404,7 +398,6 @@ void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D4C;
 extern void func_84162660(void);
 extern void BattleAnim_StartEffect7TexturedRibbonSheet_Emit(void);
 void BattleAnim_StartEffect7TexturedRibbonSheet_Init(void) {
@@ -466,7 +459,6 @@ void BattleAnim_StartEffect33Radial20_Emit(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D4E;
 extern void BattleAnim_StartEffect33Radial20_Emit(void);
 void BattleAnim_StartEffect33Radial20_Init(void) {
     D_841A4D4E = 0;
@@ -578,7 +570,6 @@ void BattleAnim_StartEffect98Radial20_EmitVariantD(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D52;
 extern void BattleAnim_StartEffect98Radial20_EmitVariantD(void);
 void BattleAnim_StartEffect98Radial20_Init(void) {
     D_841A4D52 = 0;
@@ -609,7 +600,6 @@ void BattleAnim_StartEffect98Radial20_Draw(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D54;
 extern void func_84166130(void);
 void BattleAnim_StartEffect11Trail50Alt_Init(void) {
     D_841A4D54 = 0;
@@ -619,7 +609,6 @@ void BattleAnim_StartEffect11Trail50Alt_Init(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D54;
 s32 BattleAnim_StartEffect11Trail50Alt_Update(void) {
     f32 jitterX;
     struct { f32 x; f32 y; f32 z; } anchor;
@@ -652,7 +641,6 @@ s32 BattleAnim_StartEffect11Trail50Alt_Update(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841A4D08[];
 extern s32 func_84166A64(s32, s32);
 void func_84157C58(void) {
     s32 temp = D_800D0510;
@@ -663,7 +651,6 @@ void func_84157C58(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D56;
 void BattleAnim_StartEffect57Trail50_Init(void) {
     D_841A4D56 = 0;
     BattleAnim_ResetSharedEffectMatrix();
@@ -672,7 +659,6 @@ void BattleAnim_StartEffect57Trail50_Init(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D56;
 s32 BattleAnim_StartEffect57Trail50_Update(void) {
     f32 jitterX;
     struct { f32 x; f32 y; f32 z; } anchor;
@@ -792,7 +778,6 @@ void BattleAnim_StartEffect44Trail40GridAlt_Draw(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D00;
 extern void FourStreamTrail_Init(void);
 void BattleAnim_StartEffect45FourStreamTrail_Init(void) {
     D_841A4D00 = 0;
@@ -857,9 +842,6 @@ s32 func_841580C8(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D00;
-extern u16 D_841A4D02;
-extern u8 D_841A4D08[];
 extern s32 func_84164280(s32);
 extern s32 func_841650A8(s32);
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
@@ -873,7 +855,6 @@ void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D02;
 extern void OwnerLinkedFourStream_Init(void);
 void BattleAnim_StartEffect62OwnerLinkedFourStream_Init(void) {
     D_841A4D02 = 0;
@@ -884,7 +865,6 @@ void BattleAnim_StartEffect62OwnerLinkedFourStream_Init(void) {
 
 #ifdef VERSION_US
 extern void BattleAnim_CalcVectorAtToDm(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern u16 D_841A4D02;
 typedef struct { f32 x, y, z; } EmitterPosition;
 extern void OwnerLinkedFourStream_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
 extern s32 OwnerLinkedFourStream_IsComplete(void);
@@ -934,7 +914,6 @@ void BattleAnim_StartEffect62OwnerLinkedFourStream_Draw(void) {
 #ifdef VERSION_US
 extern void BattleAnim_ResetSharedEffectMatrix(void);
 extern void BattleAnim_CalcVectorAtToDm(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern u16 D_841A4D04;
 void BattleAnim_StartEffect67OwnerAnchoredFourStream_Init(void) {
     EmitterPosition position;
     f32 x;
@@ -959,7 +938,6 @@ void BattleAnim_StartEffect67OwnerAnchoredFourStream_Init(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D04;
 extern s32 func_84165C2C(void);
 s32 BattleAnim_StartEffect67OwnerAnchoredFourStream_Update(void) {
     (*(s16 *)&D_841A4D04) = (*(s16 *)&D_841A4D04) + 1;
@@ -992,7 +970,6 @@ void BattleAnim_StartEffect78Radial20_EmitVariantA(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D06;
 extern void BattleAnim_StartEffect78Radial20_EmitVariantA(void);
 void BattleAnim_StartEffect78Radial20_Init(void) {
     D_841A4D06 = 0;
@@ -1127,7 +1104,6 @@ void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D48;
 extern void func_84168540(void);
 extern void BattleAnim_StartEffect47SixSlotTrail_Emit(void);
 void BattleAnim_StartEffect47SixSlotTrail_Init(void) {
@@ -1386,7 +1362,6 @@ void BattleAnim_StartEffect39CombinedTrail_Init(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841A4D50;
 void BattleAnim_StartEffect39CombinedTrail_Update(void) {
     (*(s16 *)&D_841A4D50) = (*(s16 *)&D_841A4D50) + 1;
     if ((*(s16 *)&D_841A4D50 % 10) == 0) {
@@ -1408,8 +1383,6 @@ void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
 
 #ifdef VERSION_US
 extern u8 *D_80094908;
-extern f32 D_8418C5F0;
-extern f32 D_8418C5F4;
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern f32 Math_AbsF32(f32);
@@ -1504,7 +1477,6 @@ typedef struct {
     s16 value;
     u8 unknown_12[2];
 } Fragment79TerrainPointView;
-extern u8 *D_84187330;
 extern s16 MathUtil_Atan2s(f32, f32);
 
 f32 BattleAnim_SampleTerrainHeightAndSlope(f32 x, f32 z, f32 *slope) {
@@ -1650,11 +1622,6 @@ typedef struct {
     /* 0x1010 */ WaterHeightNode nodes[16][16];
 } WaterHeightMap;
 extern f32 __sinf(f32);
-extern f32 D_8418C5F8;
-extern f64 D_8418C600;
-extern f64 D_8418C608;
-extern f64 D_8418C610;
-extern f32 D_8418C618;
 
 s32 func_8415A364(void) {
     s32 i;
@@ -1746,10 +1713,6 @@ s32 func_8415A364(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_84187334;
-extern s16 D_841A4D60;
-extern s16 D_841A4D62;
-extern s16 D_841A4D64;
 extern s32 func_8415A364(void);
 
 void BattleAnim_InitializeTerrainGrid(s32 orientation, s16 warmup, s32 duration) {
@@ -1819,9 +1782,6 @@ void BattleAnim_UpdateTerrainGrid(void) {
 
 #ifdef VERSION_US
 extern u8 *D_8418CA20[];
-extern Gfx D_84187338[];
-extern Gfx D_841873B0[];
-extern f32 D_8418C61C;
 extern void BattleAnim_SetTerrainGridPointValue(u8 value);
 
 Gfx *func_8415ADE0(Gfx *gfx) {

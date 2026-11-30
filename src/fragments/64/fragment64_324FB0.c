@@ -242,9 +242,6 @@ s32 func_87F02800(s32 arg0, u8 *arg1) {
 /* mkdraft:func_87F02878 begin */
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 D_87F0F640[];
-extern s32 D_87F0F650[];
-extern Gfx D_87F0F6C0[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004CA60(s32);
 extern void func_8003CD84(void);
@@ -301,7 +298,6 @@ extern s32 func_8004C8C0(u16);
 extern void func_80037E3C(void *, s32 (*)(s32, u8 *), void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-extern u8 D_87F0F728[];
 
 void func_87F029EC(void *arg0, u8 *arg1, u8 arg2) {
     u8 *pool;

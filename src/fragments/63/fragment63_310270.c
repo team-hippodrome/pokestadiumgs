@@ -95,7 +95,6 @@ void func_87E0CB88(void) {
     func_8004C8C0(0x19F);
 }
 
-extern u8 D_87E1A400[];
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
@@ -107,7 +106,6 @@ void func_87E0CBC8(void *arg0) {
 }
 
 extern void ListSlots_DrawPanel(void *);
-extern f32 D_87E1A434[][3];
 void func_87E0CC18(void *arg0) {
     u8 *node;
     s32 i;
@@ -216,7 +214,6 @@ void ListSlots_ResetEntryState(void *arg0, s32 arg1) {
     }
 }
 
-extern f32 D_87E1A464[][3];
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern void func_87F0B24C(u8 *, u8 *, f32, f32, f32, s32, s32);
@@ -235,7 +232,6 @@ void func_87E0D0A0(u8 *arg0) {
     }
 }
 
-extern f32 D_87E1A464[][3];
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B24C(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
@@ -256,7 +252,6 @@ void func_87E0D18C(u8 *arg0) {
 
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-extern f32 D_87E1A434[][3];
 void ListSlots_StartAlternatingAnimations(u8 *state) {
     u8 *node;
     s32 i;
@@ -333,7 +328,6 @@ void func_87E0D500(u8 *arg0) {
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
-extern f32 D_87E1A434[][3];
 void ListSlots_UpdateAlternatingAnimations(u8 *state) {
     u8 *node;
     s32 i;
@@ -974,7 +968,6 @@ extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern f32 D_80088E50[];
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern s32 D_87E1A494[];
 extern Gfx * D_800D0510;
 void ListSlots_DrawPanel(void *context) {
     typedef union { struct { u8 r, g, b, a; } channels; u32 packed; } SlotPanelColor;

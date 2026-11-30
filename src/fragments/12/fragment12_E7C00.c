@@ -379,7 +379,6 @@ s32 func_81403710(void *arg0) {
     return result;
 }
 
-extern const s32 D_81407954[][3];
 // Return panel Y for its orientation, phase, and 16-step transition.
 s32 Fragment12_GetInterpolatedPanelY(void *state) {
     f32 fraction;
@@ -1721,7 +1720,6 @@ extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 extern void func_816073A0(void *);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern u8 D_814078B0[];
 // Draw the animated image and label panels in mode-dependent layer order.
 void Fragment12_DrawImageAndLabelPanels(void *state, void *manager) {
     if (*(s32 *)((u8 *)state + 20) != 0) {
@@ -1774,7 +1772,6 @@ typedef struct Fragment12SelectionPayloads {
 extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
 extern void func_81405CC4(u8 *, s32, s32);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern u8 D_814078B8[];
 extern void Fragment12_GetInterpolatedPanelRect(void *state, s16 *rect, s32 remap_mode);
 // Draw selection panels and their content in the current animation/layer order.
 void Fragment12_DrawSelectionPanels(u8 *state, void *manager) {

@@ -301,7 +301,6 @@ s32 func_80046540(s32 arg0, s32 arg1) {
 }
 
 extern s32 StageContext_IsHighResolution(void);
-extern Gfx D_80094F70[];
 void func_8004657C(void) {
     s32 width;
     s32 height;

@@ -16,7 +16,6 @@ extern void MainPool_FinalizeAllocation(void *);
 extern void *func_80040E80(void *, void *);
 extern s32 func_8004C8C0(u16);
 extern void func_87F0252C(void *, void *, u8 *, s32);
-extern u8 D_87F0F808[];
 
 void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
     s32 i;
@@ -48,7 +47,6 @@ extern void func_87F026E8(void *, u8 *);
 extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern f32 D_87F11470;
 extern f32 __sinf(f32);
 
 // Per-frame graph-node update. object+0x1C is the record's animation frame counter and
@@ -232,7 +230,6 @@ typedef struct unk_func_87F0339C {
 
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
-extern Gfx D_87F0F7A0[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);

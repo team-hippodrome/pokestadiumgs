@@ -4,7 +4,6 @@
 
 s32 D_80124D00[19];
 
-extern u8 D_437620[];
 extern u8 D_437670[];
 void func_80035620(void) {
     s32 *src;

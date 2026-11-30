@@ -52,8 +52,6 @@ void func_86407034(void) {
     }
 }
 
-extern f32 D_80088014;
-extern f32 D_80089014;
 extern u8 *func_87F025B8(void *, void *);
 extern void func_87F06430(void *, s32);
 extern void func_86406EF0();

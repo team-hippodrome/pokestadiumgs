@@ -42,22 +42,10 @@ extern s32 func_8006A2F8(u16);
 extern s32 func_8006A2EC(void);
 extern s32 Game_SetState(s32);
 
-extern u8 D_82600000[];
-extern u8 D_84200000[];
 extern u8 D_81600000[];
-extern u8 D_81400000[];
-extern u8 D_81100000[];
-extern u8 D_84100000[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment13_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
-extern u8 fragment79_ROM_START[];
 
 void func_80069370(void) {
     u32 state;
@@ -162,7 +150,6 @@ extern s32 func_8006A388(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_82900000;
 extern u8 D_82E00000;
-extern u8 fragment66_ROM_START[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 
@@ -193,10 +180,6 @@ extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_87F00000;
 extern u8 D_83400000;
-extern u8 fragment64_ROM_START[];
-extern u8 fragment65_ROM_START[];
-extern u8 fragment58_ROM_START[];
-extern u8 fragment59_ROM_START[];
 
 void func_80069868(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
@@ -240,31 +223,13 @@ extern void func_800355E4(s32);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 Game_SetState(s32);
-extern u8 D_81700000[];
 extern u8 D_81600000[];
-extern u8 D_81300000[];
-extern u8 D_82600000[];
-extern u8 D_84200000[];
-extern u8 D_81400000[];
-extern u8 D_84100000[];
-extern u8 D_81100000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
-extern u8 fragment18_ROM_START[];
-extern u8 fragment19_ROM_START[];
 extern u8 fragment11_ROM_START[];
-extern u8 fragment11_ROM_END[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment13_ROM_START[];
-extern u8 fragment14_ROM_START[];
 extern u8 fragment15_ROM_START[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
-extern u8 fragment79_ROM_START[];
 
 void func_80069900(void) {
     s32 state;

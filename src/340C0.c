@@ -111,9 +111,6 @@ void GbAudio_UpdateNoiseRegisters(u8 channel) {
 }
 
 extern u8 D_800D2C6B;
-extern u8 D_800D2CA7;
-extern u8 D_800D2CE3;
-extern u8 D_800D2D1F;
 s32 func_80033950(void) {
     if (D_800D2C6B & 1) {
         return 1;
@@ -555,7 +552,6 @@ u8 func_800347E8(u8 arg0) {
 }
 
 /* mkdraft:func_80034838 begin */
-extern u16 D_800925EC[];
 
 
 

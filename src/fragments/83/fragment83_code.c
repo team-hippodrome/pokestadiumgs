@@ -176,7 +176,6 @@ void func_82C00A70(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern Gfx D_82C049D8[];
 extern void ParticleGfx_SetPrimColor_fragment83(u8 r, u8 g, u8 b, u8 a);
 extern void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 extern void func_82C00A70(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
@@ -196,12 +195,6 @@ void func_82C00AE8(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
 
 #ifdef VERSION_US
 extern Gfx D_80094DE0[];
-extern u8 D_82C04918[];
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
-extern s16 D_82C04C46;
-extern s16 D_82C04C48;
-extern s16 D_82C04C4A;
 
 // Screen rectangle read by func_82C002B8 (scissor) as four s16 values.
 typedef struct unk_D_82C04C38_rect {
@@ -272,12 +265,6 @@ void func_82C00C78(void) {
 
 #ifdef VERSION_US
 extern u8 D_80094E38[];
-extern Gfx D_82C049A0[];
-extern u8 D_82C0491C[];
-extern u8 D_82C04920[];
-extern u8 D_82C0492C[];
-extern u8 D_82C04C39;
-extern s16 D_82C04C3E;
 extern void func_8004D878(void *, s32, s32);
 extern void func_8004D998(s32, s32, void *, s32, s32);
 extern void func_800498C4(void);
@@ -417,9 +404,6 @@ void func_82C00F20(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82C019B4 begin */
-extern Gfx D_82C049A0[];
-extern u8 D_82C04900[];
-extern u8 D_82C0492C[];
 
 
 // Draws the mode-specific panel contents: a display list append followed by a color set and one
@@ -467,8 +451,6 @@ void func_82C019B4(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82C01C38 begin */
-extern u8 D_82C04900[];
-extern Gfx D_82C04968[];
 
 // Draws the current menu mode's panel: every mode except 6 (and modes past the jump table)
 // runs display list D_82C04968, sets the prim color to opaque white and draws the panel
@@ -516,9 +498,6 @@ void func_82C01C38(void) {
 
 #ifdef VERSION_US
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
-extern s16 D_82C04C46;
 void func_82C01E24(void) {
     if (((struct { u8 first; u8 active; s8 row; } *)&D_82C04C38)->active == 1) {
         Ui_DrawAnimatedTextureMarker((s16)(D_82C04C44 + 0x11), (s16)(D_82C04C46 + ((struct { u8 first; u8 active; s8 row; } *)&D_82C04C38)->row * 26 + 0x33));
@@ -528,14 +507,9 @@ void func_82C01E24(void) {
 
 #ifdef VERSION_US
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern u8 D_82C04924[];
-extern u8 D_82C04928[];
-extern Gfx D_82C04968[];
 extern void func_82C00078(u8 *arg0, u8 arg1);
 extern void func_82C003BC(u16 arg0, u16 arg1);
 extern Gfx* D_800D0510;
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
 void func_82C01E98(void) {
     s32 i;
     s32 y;
@@ -563,9 +537,6 @@ void func_82C01E98(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82C04C39;
-extern s16 D_82C04C44;
-extern s16 D_82C04C46;
 extern u8 D_80094E38[];
 extern void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void func_82C01FE4(void) {
@@ -578,9 +549,6 @@ void func_82C01FE4(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82C02078 begin */
-extern s32 D_82C04C54;
-extern s8 D_82C04C8C;
-extern u8 D_82C05E90;
 extern s8 * func_8004C874(s32, s32);
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 extern void func_800496A4(s32 arg0, s32 arg1);
@@ -693,8 +661,6 @@ void func_82C02328(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82C04A14;
-extern s8 D_82C04C42;
 void func_82C02390(void *arg0, void *arg1, s8 arg2) {
     u8 factor;
 
@@ -710,9 +676,6 @@ void func_82C02390(void *arg0, void *arg1, s8 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82C04A18;
-extern u8 D_82C04900[];
-extern u8 D_82C04910[];
 typedef struct { s32 a; s32 b; } Blob8;
 
 
@@ -827,7 +790,6 @@ s32 func_82C026D4(s32 arg0) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82C0273C begin */
-extern u8 D_82C05FC8[];
 
 // Reads D_82C05E80 (file-scope `static Fragment83OrderState`, declared above this
 // function in src/fragments/83/fragment83_code.c; order[] is the u8[0xFC] at +0x4C).
@@ -907,7 +869,6 @@ void func_82C02834(mode)
 
 #ifdef VERSION_US
 extern void func_82C02834();
-extern u8 D_82C04C38;
 
 void func_82C02950(void) {
     (*(s8 *)((u8 *)(&D_82C04C38) + (0x124A))) = 0;
@@ -919,11 +880,8 @@ void func_82C02950(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82C04A18;
 extern void func_800226C0(s32);
 extern void func_82C02950(void);
-extern u8 D_82C04A14;
-extern u8 D_82C04C38;
 void func_82C0298C(void) {
     struct Record { u8 pad[0x50]; s32 value; u8 tail[0x178]; };
     s32 value;
@@ -947,9 +905,6 @@ void func_82C0298C(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82C04C34;
-extern u16 D_82C04C32;
-extern u8 D_82C04C38;
 extern void func_82C0298C(void);
 extern void func_800226C0(s32);
 void func_82C02A44(void) {
@@ -979,8 +934,6 @@ void func_82C02A44(void) {
 
 #ifdef VERSION_US
 extern void func_800226C0(s32);
-extern u8 D_82C04A14;
-extern u16 D_82C04C32;
 void func_82C02B30(void) {
     if (!(D_82C04C32 & 0x8000) && (D_82C04C32 & 0x4000)) {
         (*(s8 *)((u8 *)(&D_82C04C38) + (1))) = 4;
@@ -1093,8 +1046,6 @@ void func_82C02B84(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82C04A1C;
-extern u16 D_82C04C30;
 u16 func_82C03134(void) {
     u16 result = 0;
     s8 *state = (s8 *)&D_82C04A1C;
@@ -1146,15 +1097,6 @@ u16 func_82C03134(void) {
 #ifdef VERSION_US
 /* mkdraft:func_82C0329C begin */
 #include "global.h"
-extern u16 D_82C04C32;
-extern u8 D_82C04C38;
-extern u8 D_82C04A18;
-extern u8 D_82C05E82;
-extern u8 D_82C05E83;
-extern u8 D_82C05E84;
-extern u8 D_82C05E86;
-extern u8 D_82C05E88;
-extern u8 D_82C05E90;
 extern void func_800226C0(s32);
 extern void func_82C02834();
 extern void func_82C02B84(void);
@@ -1214,7 +1156,6 @@ void func_82C0329C(void) {
 #ifdef VERSION_US
 extern void func_82C02A44();
 extern void func_82C0329C();
-extern u8 D_82C04C39;
 void func_82C033E4(void) {
     switch (D_82C04C39) {                           /* irregular */
     case 1:
@@ -1231,9 +1172,6 @@ void func_82C033E4(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82C04A10;
-extern u16 D_82C04C30;
-extern u16 D_82C04C34;
 void func_82C03450(void) {
     func_80064D28();
     if (D_82C04A10 != 0) {
@@ -1714,10 +1652,7 @@ s32 func_82C041CC(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82C04C3B;
-extern u8 D_82C04C88[];
 extern s32 func_800472E0(void *);
-extern u8 D_82C04C38;
 void func_82C0423C(void) {
     typedef struct { u8 b[8]; } Blob;
     typedef struct { u8 pad0[0x50]; s32 active; u8 pad1[0x168]; Blob src; Blob dst; u8 pad2[0x40]; s16 x; s16 y; s16 w; s16 h; } Rec;
@@ -1754,8 +1689,6 @@ extern s32 func_82C03FB4(s32, s32, void *);
 extern s32 func_82C0405C(s32, s32, void *);
 extern s32 func_82C0412C(s32, s32, void *);
 extern s32 func_82C041CC(s32, s32, s32);
-extern u8 D_82C04C38;
-extern u8 D_82C04C88[];
 
 // Rebuilds the text records of the menu at D_82C04C38. The 0x11F8-byte record
 // area starts at D_82C04C88 (offset 0x50 of the menu state) and holds records of
@@ -1801,8 +1734,6 @@ void func_82C04350(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_82C04C50;
-extern s32 D_82C04C54;
 extern s32 func_8004C54C(s32, s8 *);
 
 // Mode-indexed window setup for the menu whose context pointer sits in
@@ -1864,8 +1795,6 @@ void func_82C0458C(void) {
 extern s32 func_8004C594(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 s32 func_82C026D4(s32);
-extern s32 D_82C04C50;
-extern u8 D_82C05E90;
 void func_82C04778(void) {
     func_8004C594(3, func_82C026D4(D_82C04C50 + 0x14));
     func_8004C8A0(&D_82C05E90, 0x3C, 0x15, 4);
@@ -1880,9 +1809,6 @@ extern void func_82C03524(void);
 extern void func_82C03574(void);
 extern void func_82C0423C(void);
 extern void func_82C04778(void);
-extern u8 D_82C04A14;
-extern u8 D_82C04C38;
-extern s16 D_82C04C44;
 s32 func_82C047C4(s32 arg0, s32 arg1) {
     typedef struct { u8 bytes[8]; } Blob;
     typedef struct { u8 a, b, c, d, e, pad; s16 f, g; u8 h; u8 pad2[9]; s32 i, j; } State;

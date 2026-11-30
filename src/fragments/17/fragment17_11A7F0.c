@@ -6,9 +6,7 @@ extern f32 D_80087E50[];
 
 extern f32 D_80088E50[];
 
-extern f32 D_8220E048;
 
-extern f32 D_8220E04C;
 
 void func_8220AE30(s16 *arg0) {
     s16 *origin = arg0 + 2;
@@ -26,8 +24,6 @@ void func_8220AE30(s16 *arg0) {
     }
 }
 /* mkdraft:func_8220B248 begin */
-extern f32 D_8220E050;
-extern s16 D_8220E054;
 
 typedef struct {
     f32 unk00;
@@ -89,13 +85,7 @@ void func_8220B248(s16 *arg0)
 /* mkdraft:func_8220B248 end */
 
 /* mkdraft:func_8220B478 begin */
-extern s16 D_822109C0;
-extern s32 D_822109D4;
 extern Gfx *D_800D0510;
-extern Gfx D_8220E010;
-extern u8 D_822109CC[];
-extern u8 D_822109CF[];
-extern s16 D_822109C8;
 extern s32 func_8004D1FC(u8 *);
 extern void func_8220B248(s16 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -162,8 +152,6 @@ void func_8220B478(void) {
 /* mkdraft:func_8220B478 end */
 
 s32 func_8004C990(s32, s32);
-extern s16 D_822109C0;
-extern s32 D_822109D4;
 
 void func_8220B770(void) {
     D_822109C0 = 0;

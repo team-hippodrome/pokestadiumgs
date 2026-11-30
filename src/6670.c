@@ -9,8 +9,6 @@
 ControllerState D_800CE060[4];
 
 extern u8 D_800CE118;
-extern OSContStatus D_800CE120[4];
-extern OSContPad D_800CE130[4];
 
 // Clears the four controller records and, for each port bit set in D_800CE118
 // by func_8000644C, stores the 1-based port number and that port's
@@ -242,7 +240,6 @@ extern OSMesgQueue D_800CE100;
 void Cont_InitEepromQueue(void);
 void Cont_InitEepromQueue(void);
 extern OSMesgQueue D_800CE100;
-extern void *D_800CE148;
 
 u8 func_8000644C(void)
 {

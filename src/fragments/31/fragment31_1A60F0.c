@@ -26,8 +26,6 @@ typedef struct LabPCMoveFieldMotion {
 } LabPCMoveFieldMotion;
 extern void *D_8800EF54;
 extern Gfx *D_800D0510;
-extern u8 D_88006880[];
-extern s16 D_88006890;
 extern s16 D_8800EF58;
 extern s8 D_889041A0;
 extern u8 D_88234746;

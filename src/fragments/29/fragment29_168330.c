@@ -183,7 +183,6 @@ done:
 // `button` a plain copy. With the s32 prototype visible, IDO emits a shift pair to
 // truncate the call result for the s16 local and the frame becomes 0x28; retail keeps the
 // result unreduced in $v0 and a 0x20 frame.
-extern s32 D_80128C60;
 extern s16 Input_GetRepeatedDPad(void); // FAKE: declared s16 (real return type s32, //@src/4AAD0.c); diff score 58 with the s32 prototype.
 
 
@@ -378,7 +377,6 @@ void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode) {
 }
 
 extern s32 func_80001FF0(void);
-extern s8 D_8800EF18;
 extern s8 D_8800EF40, D_8800EF41;
 extern s16 D_8800EF42, D_8800EF44;
 u8 func_880032C4(void) {
@@ -728,9 +726,6 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern u8 *D_8800ECC0;
 extern u8 *D_8800ECC4;
-extern u8 D_88006028[];
-extern u8 D_8800602C[];
-extern s32 D_80128C60;
 extern u8 D_8800ED50[];
 
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);

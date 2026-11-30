@@ -5,9 +5,6 @@ void func_86400020(void) {
 }
 
 #ifdef VERSION_US
-extern u8 D_86409668[];
-extern u8 D_86409688[];
-extern u8 D_864096E8[];
 extern void func_87D00648(void *, void *, void *);
 extern f32 func_87D0059C(f32 *, f32 *);
 void func_86400028(void)
@@ -162,8 +159,6 @@ void * func_8004C990();
 extern void *func_8004CA60(void *);
 extern void func_8003CD84(void);
 extern Gfx *D_800D0510;
-extern u8 D_86409718[];
-extern u8 D_864098C0[];
 extern void *D_8009491C;
 /* Draws one HUD-style quad: picks a palette entry from D_86409718 and a colour from the
  * object's flags at 0xC, fades it out by the rounded 10Hz frame count, then queues
@@ -352,7 +347,6 @@ void func_864009D4(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_86409720;
 extern float sqrtf(float value);
 extern s32 func_80001FF0(void);
 extern u8 *D_86416C00;
@@ -527,10 +521,6 @@ void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_864095F8[];
-extern u8 D_86409604[];
-extern u8 D_86409610[];
-extern u8 D_8640961C[];
 
 
 
@@ -794,10 +784,6 @@ s32 func_86401F60(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_864095F8[];
-extern u8 D_86409604[];
-extern u8 D_86409610[];
-extern u8 D_8640961C[];
 
 // arg1 holds direction bits 0x100-0x800. The bits func_86401F60 returns for the position limits
 // and the bits the mode at state + 4 excludes are cleared; the highest remaining bit selects a
@@ -1047,27 +1033,6 @@ void func_86402A2C(u8 *arg0) {
 
 #ifdef VERSION_US
 extern u8 *D_86416C00;
-extern f32 D_86409A5C;
-extern f32 D_86409A60;
-extern f32 D_86409A64;
-extern f32 D_86409A68;
-extern f32 D_86409A6C;
-extern f32 D_86409A70;
-extern f32 D_86409A74;
-extern f32 D_86409A78;
-extern f32 D_86409A7C;
-extern f32 D_86409A80;
-extern f32 D_86409A84;
-extern f32 D_86409A88;
-extern f32 D_86409A8C;
-extern f32 D_86409A90;
-extern f32 D_86409A94;
-extern f32 D_86409A98;
-extern f32 D_86409A9C;
-extern f32 D_86409AA0;
-extern f32 D_86409AA4;
-extern f32 D_86409AA8;
-extern f32 D_86409AAC;
 extern s32 func_80001FF0(void);
 extern s32 func_864028B8(u8 *, u8 *, u16 *);
 extern void func_864094BC(u8 *, u8 *, s32);
@@ -1472,7 +1437,6 @@ s32 func_86403CB4() {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_86409648[];
 s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     s32 result;
     s32 mode;
@@ -1880,7 +1844,6 @@ void func_86404D48(u8 *arg0, u8 *arg1) {
 // func_86403550. Pass 3 adjusts the goal counter at child + 0x44 and plays the result sounds.
 // The loops share i, which keeps loop 1's exit test as slti like the ROM.
 extern u8 D_800CE060[];
-extern f32 *D_86409628[];
 extern void func_86409378(u8 *, u8 *, s32);
 extern void func_864094BC(u8 *, u8 *, s32);
 extern void func_800279C4(s32);
@@ -2398,14 +2361,7 @@ void func_86405EA4(void) {
 
 #ifdef VERSION_US
 extern u8 *D_86416C00;
-extern u8 D_86409720;
-extern u8 D_86409734[];
-extern s32 D_864097EC;
-extern u8 D_86409928[];
-extern u8 D_8640995C[];
 extern u8 D_86409C70[];
-extern u8 D_86409C88[];
-extern u8 D_86409CA0[];
 extern u8 D_87F15B70[];
 // include/color_adjustment.h declares this union; it is flattened to one line here because this
 // file does not include that header.
@@ -2942,7 +2898,6 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern u8 D_800CE100[];
-extern u8 D_86409CB8[];
 extern void func_86405F28(void);
 extern void func_86406C6C(void);
 

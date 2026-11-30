@@ -37,8 +37,6 @@ void Battle_ApplyAccuracyEvasionStages(u8 *accuracy, u8 accuracy_stage, u8 evasi
 
 #ifdef VERSION_US
 /* mkdraft:Audio_LookupScaledRatio_fragment79 begin */
-extern u8 D_84185448[];
-extern u8 D_84185454[];
 
 u8 Audio_LookupScaledRatio_fragment79(u16 numerator, u16 denominator) {
     s32 scaled = (numerator * 48) / denominator;
@@ -69,7 +67,6 @@ void func_84124594(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951E6;
 extern void func_84134F78(u8, u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84134DD8(u8 arg0);
@@ -94,7 +91,6 @@ extern void func_84134DD8(u8 arg0);
 extern void func_84134E30(s32 arg0);
 extern void func_84134E7C(u8 arg0, u8 arg1);
 extern void func_84134F78(u8 arg0, u8 arg1);
-extern u8 D_841951E6;
 extern u8 * D_84195200[];
 void func_841246AC(u8 arg0, u8 arg1) {
     func_84134DD8(arg1);
@@ -171,8 +167,6 @@ void func_841248DC(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951E7;
-extern u8 D_841951C6;
 extern s32 *func_800635E0(u8);
 extern s32 func_8004C54C(s32, s32);
 void func_84124954(u8 arg0) {
@@ -191,7 +185,6 @@ void func_84124954(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951E6;
 void func_841249D8(u8 arg0) {
     if (D_841951E6 == 0) return;
     func_84136678(arg0, -1);
@@ -200,7 +193,6 @@ void func_841249D8(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951BF;
 extern void func_84136D40(u8);
 extern void func_84136CA8(void);
 void func_84124A14(u8 arg0) {
@@ -219,7 +211,6 @@ void func_84124A14(u8 arg0) {
 extern u8 func_80062D20(u8);
 extern void func_84134E30(s32 arg0);
 extern void func_84134E7C(u8 arg0, u8 arg1);
-extern u8 D_841951BF;
 extern u8 D_841951E5;
 void func_84124A7C(void) {
     if (D_841951E4 == 1 || D_841951E4 == 2) { func_84134E30(4); func_84134E7C(0, 4); }
@@ -299,7 +290,6 @@ extern void func_84134E30(s32); extern void func_84134E00(u8);
 extern void func_84124604(u8 arg0, u8 arg1);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 void func_84124DEC(u8 arg0) {
     if (arg0 == D_841951BC) {
         func_84134CBC(arg0, 0x41);
@@ -341,7 +331,6 @@ s32 func_84124EFC(u8 arg0, u8 *arg1) {
 
 #ifdef VERSION_US
 static u8 D_84195188[10];
-extern u8 D_84195192[];
 extern void func_80035700(u32);
 extern u32 func_8003570C(void);
 void Battle_SeedRandomByteBuffer(u32 seed) {
@@ -360,7 +349,6 @@ void Battle_SeedRandomByteBuffer(u32 seed) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84195180;
 
 u8 func_84125080(void) {
     s32 i;
@@ -383,7 +371,6 @@ u8 func_84125158(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84195180;
 u8 func_84125170(void) {
     return D_84195180;
 }
@@ -392,7 +379,6 @@ u8 func_84125170(void) {
 #ifdef VERSION_US
 extern u8 func_80063660(u8);
 extern s32 func_84124EFC(u8, u8 *);
-extern u8 D_8418549C[];
 s32 func_8412517C(u8 arg0) {
     return func_84124EFC((u8)func_80063660(arg0), D_8418549C);
 }
@@ -427,16 +413,10 @@ s32 func_84125200(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_84185C3C[];
-extern u8 D_841951B6[];
 extern s8 D_841951C1;
 extern s8 D_841951C2;
-extern u8 D_841951C0;
 extern u8 D_841951C3;
-extern u8 D_841951C4;
-extern u8 D_841951BF;
 extern u8 D_841951BC;
-extern u8 D_84195198[];
 extern u8 *D_84195208[];
 extern u8 func_80062D98(u8);
 extern u8 func_80062D5C(u8);
@@ -484,7 +464,6 @@ void Battle_LoadMoveCommandStream(u8 move_id) {
 
 #ifdef VERSION_US
 extern u8 D_841951BC;
-extern s32 D_841951B8;
 void func_841253F4(void) {
     D_84195208[D_841951BC][0x29] = 1;
     D_841951B8 = -1;
@@ -492,8 +471,6 @@ void func_841253F4(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84195198[];
-extern s32 D_841951B8;
 void func_84125424(u8 arg0) {
     while ((D_84195198[D_841951B8] != 0xFF) && (D_84195198[D_841951B8] != arg0)) {
         D_841951B8++;
@@ -502,8 +479,6 @@ void func_84125424(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84195198[];
-extern s32 D_841951B8;
 void func_84125484(u8 arg0) {
     while ((D_841951B8 > 0) && (arg0 != D_84195198[D_841951B8])) {
         D_841951B8--;
@@ -513,7 +488,6 @@ void func_84125484(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84195198[];
 void func_841254E0(void) {
     D_84195198[D_841951B8 + 1] = 0xFF;
     D_84195198[D_841951B8 + 2] = 0xFF;
@@ -522,7 +496,6 @@ void func_841254E0(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84185410[];
 void func_84125508(u8 *arg0, u16 arg1, u8 arg2) {
     if (arg2 != 0) {
         *(u16 *)arg0 = (arg1 * D_84185410[(arg2 - 1) * 2]) / D_84185410[(arg2 - 1) * 2 + 1];
@@ -537,7 +510,6 @@ void func_84125508(u8 *arg0, u16 arg1, u8 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84185410[];
 void func_841255AC(u8 *arg0, u16 arg1, u8 arg2) {
     if (arg2 != 0) {
         *(u16 *)arg0 = (arg1 * D_84185410[(arg2 - 1) * 2 + 1]) / D_84185410[(arg2 - 1) * 2];
@@ -605,7 +577,6 @@ extern void func_841566D0(u8, u8, u8);
 extern void BattleRecord_AdvanceWriteSlot(void);
 extern s32 func_84125778(u8);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -739,7 +710,6 @@ s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2) {
 
 #ifdef VERSION_US
 extern u8 D_841951D2;
-extern u8 D_841951D3;
 extern u8 * D_84195208[];
 s32 func_84125C68(u8 arg0, u8 arg1) {
     if (D_841951D2 != 0) {
@@ -765,10 +735,7 @@ extern void func_841256E0(u8 arg0, u8 arg1);
 extern s32 func_84125AB8(u8 arg0);
 extern s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2);
 extern s32 func_84125C68(u8 arg0, u8 arg1);
-extern u8 D_841951BF;
 extern u8 D_841951D2;
-extern u8 D_841951D8;
-extern u8 D_841951D9;
 extern u8 * D_84195208[];
 void BattleStats_ApplyGuardedStageChange(u8 side, u8 stat, u8 amount, u8 lower) {
     D_841951D9 = stat | ((amount - 1) << 4);
@@ -808,9 +775,6 @@ void BattleStats_ApplyGuardedStageChange(u8 side, u8 stat, u8 amount, u8 lower) 
 extern void func_841256E0(u8 arg0, u8 arg1);
 extern s32 func_84125AB8(u8 arg0);
 extern s32 func_84125B88(u8 arg0, u8 arg1, u8 arg2);
-extern u8 D_841951BF;
-extern u8 D_841951D8;
-extern u8 D_841951D9;
 extern u8 * D_84195208[];
 void func_84125EC0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     arg1 = arg1 & 0xFF;
@@ -934,7 +898,6 @@ s32 func_84126320(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951BE;
 s32 func_84126374(void) {
     return D_841951BC == D_841951BE;
 }
@@ -1037,8 +1000,6 @@ s32 func_84126568(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951D6;
-extern s32 D_841951C8;
 void func_841265D4(void) {
     D_841951D6 = 1;
     D_841951C8 = 0;
@@ -1047,10 +1008,8 @@ void func_841265D4(void) {
 
 #ifdef VERSION_US
 extern u16 D_841951CC, D_841951CE;
-extern u8 D_841951D0;
 extern u8 D_841951BC;
 extern s8 D_841951C2;
-extern s32 D_841951C8;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -1139,7 +1098,6 @@ u16 func_84126850(u8 arg0, u16 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_841951CA;
 extern void BattleDamage_AccumulateBaseDamage(void);
 extern void func_841265EC(void);
 extern u16 func_84126804(u8, u16);
@@ -1149,7 +1107,6 @@ extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern s32 D_841951C8;
 void func_841268A0(void) {
     func_84136678(D_841951BC, -1);
     func_84135B00(0x5C);
@@ -1178,7 +1135,6 @@ void func_8412693C(u8 arg0) {
 #ifdef VERSION_US
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
-extern u8 * D_8419520C[];
 void func_84126994(u8 arg0) { s32 offset; u8 **other; D_84195208[arg0][0x26]=0; D_84195208[arg0][0x27]=0; D_84195208[arg0][0x0D]=0; D_84195208[arg0][0x0E]=0; D_84195208[arg0][0x0F]=0; D_84195208[arg0][0x10]=0; D_84195208[arg0][0x11]=0; D_84195208[arg0][0x15]=0; offset=arg0<<2; offset=-offset; other=(u8 **)((u8 *)D_8419520C+offset); D_84195208[arg0][0x18]=0; D_84195208[arg0][0x19]=0; D_84195208[arg0][0x1D]=0; D_84195208[arg0][0x25]=0; D_84195208[arg0][0x2A]=0; D_84195208[arg0][0x1B]=0; (*other)[0x26]=0; (*other)[0x1B]=0; (*other)[0x11]&=0xFF7F; ((u8 *)D_841951F8[arg0])[6]=0; }
 #endif
 
@@ -1191,7 +1147,6 @@ void func_84126A64(void) {
 
 #ifdef VERSION_US
 extern void func_841246AC(u8, u8);
-extern u8 D_841951BF;
 extern u8 *D_84195208[];
 extern void func_84136678(u8, s16);
 extern void func_84135B00(u16);
@@ -1245,8 +1200,6 @@ extern void func_841246AC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136CA8(void);
-extern u8 D_841951BF;
-extern u8 * D_8419520C[];
 void func_84126C3C(u8 arg0) {
     func_84136678(arg0, -1);
     if ((*(u8 **)((u8 *)D_8419520C + -(arg0 << 2)))[0xD] & 4) {
@@ -1420,9 +1373,6 @@ s32 func_84127140(u8 a) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951D7;
-extern u8 D_841951D5;
-extern u16 D_841951EA;
 extern void *func_84156590(u8, u8);
 extern void func_841566D0(u8, u8, u8);
 extern s32 *func_80062CE0(u8);
@@ -1443,12 +1393,8 @@ extern void func_84136678(u8 arg0, s16 arg1);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951D2;
-extern u8 D_841951D3;
 extern u8 D_841951E4;
 extern u8 D_841951E5;
-extern u8 D_841951E6;
-extern u8 D_841951E7;
-extern u16 D_841951E8;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -1609,10 +1555,6 @@ void BattleTurn_CheckMoveStatus(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841854B4[];
-extern u8 D_841854D4[];
-extern u8 D_841854DC[];
-extern u8 D_841854E8[];
 extern void BattleMoveState_UpdateMoveSlot(u8, u8);
 extern void BattleRecord_AdvanceWriteSlot(void);
 extern s32 func_8004C54C(s32, s32);
@@ -1626,7 +1568,6 @@ extern void func_84136218(u8, u8);
 extern void func_84136678(u8, s16);
 extern void func_841366C4(u8 arg0, s16 arg1);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern u8 D_841951C3;
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
@@ -1660,7 +1601,6 @@ void BattleMove_AnnounceUse(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951C0;
 
 void func_84127B00(void) {
     if (D_84195208[D_841951BC][0x29] != 0) {
@@ -1699,14 +1639,10 @@ void func_84127B00(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8418547C[];
-extern u8 D_84185484[];
-extern u8 D_841951C5;
 extern u8 func_84125080(void);
 extern u8 func_80063660(u8);
 extern s32 func_84124EFC(u8 arg0, u8 *arg1);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern s8 D_841951C2;
 extern u8 * D_84195208[];
 void BattleDamage_RollCriticalHit(void) {
@@ -1752,10 +1688,6 @@ extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern s8 D_841951C1;
 extern s8 D_841951C2;
-extern u8 D_841951C5;
-extern u8 D_841951C6;
-extern s32 D_841951C8;
-extern u8 D_841951D0;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -1807,12 +1739,9 @@ extern void func_84124360(s32 *, u8, u8);
 extern s32 func_84126390(u8 arg0, u8 arg1);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern s8 D_841951C1;
 extern u8 D_841951C3;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
-extern u8 D_841951D5;
 extern void * D_841951F0;
 extern u8 * D_84195208[];
 void BattleDamage_ApplyTypeAndWeather(void) {
@@ -1834,7 +1763,6 @@ void BattleDamage_ApplyTypeAndWeather(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_841951C8;
 
 // Same function as func_84125080 (undefined_syms.ld); this caller declares the return as
 // unsigned short because that type puts the result in a separate temp, which IDO
@@ -1901,7 +1829,6 @@ s32 func_841282C0(void)
 
 #ifdef VERSION_US
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 * D_84195208[];
 s32 func_84128354(void) {
     s32 state;
@@ -1936,7 +1863,6 @@ s32 func_841283FC(void) {
 #ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951C4;
 extern u8 * D_84195208[];
 void func_84128438(void) {
     u8 *temp_v0;
@@ -1950,7 +1876,6 @@ void func_84128438(void) {
 #ifdef VERSION_US
 extern s32 func_84128354(void);
 extern void func_84128438(void);
-extern s32 D_84187020;
 extern u8 func_80063660(u8);
 extern u8 func_80063690(u8);
 extern u8 func_84125080(void);
@@ -1959,8 +1884,6 @@ extern s32 func_841283FC(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
 extern u8 D_841951C3;
-extern u8 D_841951C4;
-extern u8 D_841951C6;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_841284A4(void) {
@@ -2018,7 +1941,6 @@ void BattleCommand_008(void) {
 #ifdef VERSION_US
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern s32 D_841951C8;
 extern u8 *D_84195208[];
 extern void func_84125424(u8);
 void func_841288DC(void) {
@@ -2042,12 +1964,6 @@ extern u8 func_80063690(u8);
 extern u8 func_84125080(void);
 extern void func_841288DC(void);
 extern u8 D_841951BD;
-extern u8 D_841951C6;
-extern s32 D_841951C8;
-extern u8 D_841951D4;
-extern u8 D_841951E6;
-extern u8 D_841951E7;
-extern u16 D_841951E8;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_84128954(void) {
@@ -2112,7 +2028,6 @@ void func_84128B04(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_84128B30 begin */
-extern u8 D_841951D5;
 extern u8 D_841951E5;
 
 
@@ -2132,7 +2047,6 @@ void func_84128B30(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_841951EC;
 extern s32 func_8004C54C(s32, s32);
 extern void func_84124768(u8 arg0);
 extern void func_841254E0(void);
@@ -2144,7 +2058,6 @@ extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_84128B4C(void) {
@@ -2259,8 +2172,6 @@ extern void func_84136B9C(u8, s16, u16);
 extern void * func_84156590(u8, u8);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
-extern u8 D_841951C6;
 extern u8 D_841951D2;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
@@ -2324,8 +2235,6 @@ extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
-extern s32 D_841951C8;
 extern u8 * D_84195200[];
 void func_84129180(void) {
     u16 amount;
@@ -2369,7 +2278,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern s32 D_841951C8;
 extern u8 * D_84195200[];
 void func_841292C4(void) {
     u16 delta = (u16)(D_841951C8 >> 1);
@@ -2665,9 +2573,7 @@ extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern s8 D_841951C2;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
 void func_8412A028(void) {
@@ -2747,7 +2653,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 D_841951D2;
 extern u8 * D_84195200[];
 void BattleAnim_Table_84185F10_004(void) {
@@ -2775,7 +2680,6 @@ extern void func_84135068(u8 arg0, u8 arg1);
 extern void func_841350AC(u8 arg0, u8 arg1, u8 arg2);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern u8 D_841951C3;
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
@@ -2841,7 +2745,6 @@ update:
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951D3;
 extern s32 func_84126374(void);
 void BattleAnim_Table_84185F10_006(void) {
     if (!(((u8 *)D_84195208[D_841951BD])[0x10] & 0x10) &&
@@ -2888,7 +2791,6 @@ extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern s32 D_841951C8;
 extern u8 * D_84195200[];
 void BattleAnim_Table_84185F10_008(void) {
     s32 amount;
@@ -3014,9 +2916,6 @@ extern void func_84136678(u8, s16);
 extern void func_841366C4(u8 arg0, s16 arg1);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
-extern u8 D_841951C6;
-extern u8 D_841951D3;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -3051,7 +2950,6 @@ void BattleEffect_ApplySecondaryConfusion(void) {
 extern void *func_84156590(u8, u8);
 extern s32 func_84156674(u8, u8, s32);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern void *D_841951F8[];
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
@@ -3301,7 +3199,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_8412BB9C(void) {
@@ -3357,7 +3254,6 @@ s32 func_8412BD3C(void) {
 #endif
 
 s32 *func_80062CE0(u8);                              /* extern */
-extern u8 D_841951C0;
 
 void func_8412BDF0(void) {
     M2C_FIELD(D_84195208[D_841951BC], s8 *, 0x26) = 0;
@@ -3516,9 +3412,7 @@ extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern u8 D_841951C3;
-extern s32 D_841951C8;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void func_8412C47C(void) {
@@ -3600,10 +3494,8 @@ extern u8 func_84125080(void);
 extern void BattleDamage_PrepareAttackDefense(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern s8 D_841951C2;
 extern u8 D_841951C3;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
 extern void * D_841951F0;
 extern u8 * D_84195200[];
@@ -3654,9 +3546,7 @@ extern u8 func_80063454(u8, u8, u8, s32);
 extern s32 func_841251CC(u8 arg0);
 extern s32 func_84126374(void);
 extern u8 D_841951BD;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
-extern u8 D_841951D5;
 extern u8 D_841951E5;
 extern u8 * D_84195208[];
 void BattleAnim_Table_84185F10_031(void) {
@@ -3684,7 +3574,6 @@ extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 D_841951D2;
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
@@ -3729,8 +3618,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -3840,7 +3727,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
 void BattleAnim_Table_84185F10_036(void) {
@@ -3964,7 +3850,6 @@ extern void func_84124604(u8 arg0, u8 arg1);
 extern void BattleRecord_AdvanceWriteSlot(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 D_841951D2;
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
@@ -4007,10 +3892,7 @@ void func_8412D6C0(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951D4;
-extern u16 D_841951E8;
 extern u8 D_841951BD;
-extern s32 D_841951C8;
 extern u8 * D_84195200[];
 void BattleAnim_Table_84185F10_042(void) {
     if (D_841951C8 < *(u16 *)(D_84195200[D_841951BD] + 0x26)) {
@@ -4037,7 +3919,6 @@ extern void func_84136B9C(u8, s16, u16);
 extern void func_841566D0(u8, u8, u8);
 extern void func_84125734(u8 arg0);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -4080,7 +3961,6 @@ void BattleEffect_ClearPartyStatus(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951C5;
 extern u8 func_80063690(u8);
 extern u8 func_80063660(u8);
 extern u8 func_84125080(void);
@@ -4099,8 +3979,6 @@ void BattleAnim_Table_84185F10_044(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_841951C8;
-extern u8 D_841951D7;
 void BattleAnim_Table_84185F10_045(void) {
     if (D_841951D7 != 0) {
         D_841951C8 *= D_841951D7 + 1;
@@ -4110,7 +3988,6 @@ void BattleAnim_Table_84185F10_045(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951D7;
 void BattleAnim_Table_84185F10_046(void) {
     D_841951D7 += 1;
 }
@@ -4123,7 +4000,6 @@ extern void func_84135B40(u16);
 extern void func_841366C4(u8, s16);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951D3;
 extern u8 * D_84195200[];
 void func_8412DC20(void) {
     u8 value;
@@ -4149,7 +4025,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 * D_84195208[];
 void BattleAnim_Table_84185F10_048(void) {
     if ((D_84195208[D_841951BD][0xF] & 0x60) != 0 || (D_84195208[D_841951BC][0x11] & 0x80) != 0) {
@@ -4173,7 +4048,6 @@ extern void func_84135B00(u16 arg0);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void BattleCommand_073(void) {
@@ -4326,7 +4200,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern void * D_841951F8[];
 void BattleAnim_Table_84185FDC_002(void) {
     u8 *ptr = (u8 *)D_841951F8[D_841951BD];
@@ -4355,7 +4228,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
 void func_8412E420(void) {
@@ -4454,7 +4326,6 @@ void BattleAnim_Table_84185FDC_007(void) {
 
 #ifdef VERSION_US
 extern u8 D_841951BC;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -4493,7 +4364,6 @@ void BattleCommand_NoOp084(void) {
 
 #ifdef VERSION_US
 extern u8 D_841951BC;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
 extern u8 * D_84195208[];
 void BattleAnim_Table_84186004_000(void) {
@@ -4578,7 +4448,6 @@ void BattleAnim_Table_84186004_002(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84185454[];
 extern s8 D_841951C1;
 extern u8 func_84125080(void);
 extern void BattleRecord_AdvanceWriteSlot(void);
@@ -4597,10 +4466,8 @@ extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern s8 D_841951C2;
 extern u8 D_841951D2;
-extern u8 D_841951D7;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void BattleEffect_ApplyPresent(void) {
@@ -4650,9 +4517,6 @@ extern u8 func_80063690(u8);
 extern s8 D_841951C1;
 extern s8 D_841951C2;
 extern u8 D_841951C3;
-extern u8 D_841951C5;
-extern s32 D_841951C8;
-extern u8 D_841951D0;
 void BattleDamage_AccumulateBaseDamage(void) {
     u32 damage;
     if (D_841951C3 == 7) D_841951CE >>= 1;
@@ -4690,7 +4554,6 @@ extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
 extern void * D_841951F8[];
 void BattleAnim_Table_84186004_006(void) {
     if ((((u8 *)D_841951F8[D_841951BC])[0xB] & 4) != 0) { func_84126BFC(D_841951BC); return; }
@@ -4718,7 +4581,6 @@ void BattleAnim_Table_84186004_007(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8418546C[];
 void func_84135034(u8, u8);
 extern void func_8004C594(s32, s32);
 extern u8 func_84125080(void);
@@ -4758,7 +4620,6 @@ extern void func_84134DD8(u8 arg0);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void BattleAnim_Table_84186004_009(void) {
@@ -4790,7 +4651,6 @@ void BattleAnim_Table_84186004_009(void) {
 extern u8 D_841951BD;
 extern void *D_841951F8[];
 extern u8 *D_84195208[];
-extern s32 D_841951C8;
 void BattleAnim_Table_84186004_010(void) {
     void *rec = D_841951F8[D_841951BD];
     u8 *flag = (u8 *) rec + 0x10;
@@ -5048,9 +4908,7 @@ extern u8 D_841951BD; void BattleAnim_Table_84186004_045(void) { BattleStats_App
 
 #ifdef VERSION_US
 extern void func_84124DEC(u8);
-extern u8 D_841951D8;
 extern void func_84126FA0(u8);
-extern u8 D_841951D9;
 void BattleAnim_Table_84186004_046(void) {
     if (D_841951D8 == 0) {
         func_84136678(D_841951BC, -1);
@@ -5076,9 +4934,6 @@ extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136CA8(void);
 extern u8 D_841951BD;
-extern u8 D_841951BF;
-extern u8 D_841951D8;
-extern u8 D_841951D9;
 void func_8412FD24(void) {
     if (D_841951D8 == 0) {
         func_84126FA0((u8)(D_841951D9 & 0xF));
@@ -5157,9 +5012,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern u8 D_841951BF;
-extern u8 D_841951D8;
-extern u8 D_841951D9;
 void func_8412FF80(void) {
     switch (D_841951D8) {
     case 1:
@@ -5189,8 +5041,6 @@ void func_8412FF80(void) {
 extern u8 func_80062F2C(u8);
 extern u8 func_84125080(void);
 extern u8 D_841951BD;
-extern u8 D_841951BF;
-extern u8 D_841951D3;
 extern u8 * D_84195208[];
 void BattleAnim_Table_84186004_050(void) {
     u8 value;
@@ -5332,9 +5182,7 @@ void BattleAnim_Table_84186004_057(void) {
 extern u8 D_841951BD;
 extern u8 *D_84195208[];
 extern u8 D_841951D2;
-extern u8 D_841951D5;
 extern u8 D_841951E5;
-extern s32 D_841951C8;
 extern u8 func_80063454(u8, u8, u8, s32);
 extern u8 func_80062D5C(u8);
 extern s32 func_84126374(void);
@@ -5392,8 +5240,6 @@ extern void func_84126BA8(u8 arg0);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern u8 D_841951BC;
-extern u8 D_841951BF;
-extern s32 D_841951C8;
 extern u8 * D_84195208[];
 void func_841306AC(void) {
     if (D_84195208[D_841951BC][0x29] == 0) {
@@ -5436,7 +5282,6 @@ void BattleAnim_Table_84186004_062(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951C4;
 void BattleAnim_Table_84186004_063(void) {
     u8 value = *(u8 *)((u8 *)D_841951F0 + 0x9C4);
     if (value != 1) {
@@ -5460,7 +5305,6 @@ void BattleAnim_Table_84186004_064(void) {
 
 #ifdef VERSION_US
 extern void func_8413523C(u8, u8);
-extern s32 D_841951E0;
 void BattleCommand_150(void) {
     u8 slot;
     D_841951C8 = 0;
@@ -5494,7 +5338,6 @@ void BattleCommand_150(void) {
 
 #ifdef VERSION_US
 extern u8 D_841951BC;
-extern s32 D_841951C8;
 extern u8 * D_84195208[];
 void func_84130A74(void) {
     D_841951C8 *= D_84195208[D_841951BC][0x1D] + 1;
@@ -5505,7 +5348,6 @@ void func_84130A74(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841951D5;
 extern u8 func_80063454(u8, u8, u8, s32);
 void BattleAnim_Table_84186004_067(void) {
     u8 *temp_v0;
@@ -5531,7 +5373,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BC;
 extern u8 D_841951D2;
-extern u8 D_841951D8;
 void BattleAnim_Table_84186004_068(void) {
     s32 done = 0;
     s32 i;
@@ -5552,7 +5393,6 @@ void BattleAnim_Table_84186004_068(void) {
 
 #ifdef VERSION_US
 extern void func_84130EA8();
-extern u8 D_841951D5;
 extern u8 D_841951D2;
 extern void func_84126BA8(u8);
 void BattleAnim_Table_84186004_069(void) {
@@ -5572,7 +5412,6 @@ void BattleAnim_Table_84186004_069(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_841951E0;
 
 void BattleAnim_Table_84186004_070(void) {
     if (D_841951E0 == 0) {
@@ -5793,8 +5632,6 @@ extern void func_84136678(u8, s16);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern void func_84136CA8(void);
 extern u8 D_841951BD;
-extern u8 D_841951BF;
-extern u16 D_841951E8;
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
 void BattleAnim_Table_84186004_080(void) { func_84124798(D_841951BD); func_841248DC(D_841951BD); func_84124954(D_841951BD); func_841249D8(D_841951BD); if (D_84195208[D_841951BD][0x1B] == 0 || !(D_84195208[D_841951BD][0x10] & 0x10) || *(s16 *)&D_841951E8 < ((u16 *)D_84195200[D_841951BD])[0x13]) { func_84136678(D_841951BD, -1); switch (D_841951BF) { case 0x14: func_84135B00(0xA0); break; case 0x23: func_84135B00(0x72); break; case 0x53: func_84135B00(0xB7); break; case 0x80: func_84135B00(0x53); break; case 0xFA: func_84135B00(0xB7); break; } } func_84124A7C(); func_84136A9C(D_841951BD, -1, (s16)(-*(s16 *)&D_841951E8), 2); func_84124604(D_841951BD, D_841951BF); func_84136CA8(); func_84124A14(D_841951BD); }
@@ -5844,8 +5681,6 @@ extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
 extern void func_84136CA8(void);
 extern u8 D_841951BD;
-extern u8 D_841951D8;
-extern u8 D_841951D9;
 void BattleAnim_Table_84186004_082(void) {
     if (D_841951D8 == 0) {
         func_84134CBC(D_841951BD, 0x42);
@@ -5868,8 +5703,6 @@ void BattleAnim_Table_84186004_082(void) {
 
 #ifdef VERSION_US
 extern void (*D_84185EB0[])(void);
-extern u8 D_84195198[];
-extern s32 D_841951B8;
 void BattleCommand_RunSequence(void) {
     s32 command = D_84195198[0];
     D_841951B8 = 0;
@@ -5910,7 +5743,6 @@ extern void func_84135B00(u16);
 extern void func_84136678(u8 arg0, s16 arg1);
 extern void func_84136CA8(void);
 extern u8 D_841951D2;
-extern u8 D_841951D3;
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
 
@@ -5948,7 +5780,6 @@ extern ColorAdjustment func_8003F5AC(u8 *);
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern void func_841567B8(u8, u8);
 extern void BattleMoveState_CopySelectedMoves(u8);
-extern void *D_84195204;
 extern void _bcopy(void *, void *, s32);
 extern s32 func_8004B7A4(s32);
 extern s32 func_8004C54C(s32, s32);
@@ -6111,7 +5942,6 @@ void func_84131EAC(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8418545C[];
 u8 BattleMove_GetCurrentPriority(u8 side) {
     u8 *table = D_8418545C;
     s32 effect = func_80062D20(((u8 *)D_841951F8[side])[1]);
@@ -6161,7 +5991,6 @@ s32 func_8413207C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_84195204;
 extern u8 func_80063690(u8);
 extern u8 func_80063660(u8);
 extern u8 func_84125080(void);
@@ -6215,7 +6044,6 @@ s32 Battle_SelectTurnOrder(void) {
 
 #ifdef VERSION_US
 extern void Battle_ResolveOpponentFaint(u8);
-extern void *D_84195204;
 void func_84132300(void) {
     if ((*(u16 *)((u8 *)(*D_84195200) + (0x26))) == 0) {
         Battle_ResolveOpponentFaint(1);
@@ -6235,15 +6063,9 @@ extern void func_84136720(u8 arg0, u8 arg1, s16 arg2);
 extern void func_84136D84(void);
 extern u8 D_841951BC;
 extern u8 D_841951BD;
-extern s32 D_841951C8;
 extern u8 D_841951D2;
-extern u8 D_841951D5;
 extern u8 D_841951E4;
 extern u8 D_841951E5;
-extern u8 D_841951E6;
-extern u8 D_841951E7;
-extern u16 D_841951E8;
-extern u16 D_841951EA;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
@@ -6824,7 +6646,6 @@ void Battle_QueueSwitchInHpMessage(u8 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_8419520C[];
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
 void func_84133924(u8 arg0) {
@@ -6861,11 +6682,9 @@ extern void func_84126994(u8 side);
 extern void func_84126A64(void);
 extern void func_84131AB8(u8 side);
 extern void func_84131EAC(u8 side);
-extern u8 D_841951D5;
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
 extern u8 * D_84195208[];
-extern u8 * D_8419520C[];
 void Battle_RefreshSideAfterSwitch(u8 side) {
     s32 fainted;
     D_84195208[side][16] &= ~0x40;
@@ -6904,8 +6723,6 @@ extern void func_84131EAC(u8);
 extern u8 *D_84195200[];
 extern void *D_841951F8[];
 extern u8 *D_84195208[];
-extern u8 *D_8419520C[];
-extern u8 D_841951D5;
 void Battle_ApplySwitchInState(u8 arg0) {
     s32 fainted;
     fainted = 0;

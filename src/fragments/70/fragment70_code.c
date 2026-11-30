@@ -55,9 +55,6 @@ extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8*, s32*);
 extern s32 func_8004EB58(s32, s32);
 extern void func_8004E308(TargetGraphNode*, s32 (*)(s32, TargetGraphNode*), void*);
-extern s32 D_8F200904;
-extern s32 D_8F200908;
-extern s32 D_8F20090C;
 
 void func_8F20015C(void) {
     s32 allocation;
@@ -77,9 +74,6 @@ void func_8F20015C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8F200870;
-extern s32 D_8F200874;
-extern s32 D_8F200910;
 
 void func_8F200214(void) {
     D_8F200904 = 0;
@@ -180,7 +174,6 @@ void func_8F200424(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F200900;
 
 s32 func_8F200494(void) {
     u8* table = *(u8**)((u8*)(u32)D_8F200900 + 0x1C);

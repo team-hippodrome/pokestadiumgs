@@ -58,33 +58,6 @@ void func_82906B6C(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
 extern f32 Math_StepToF(f32, f32, f32, f32);
 extern void func_82906A50(f32 *, f32 *, f32 *, s16);
 extern void func_82906B6C(f32 *, f32 *, f32 *, s16);
-extern f32 D_82912370;
-extern f32 D_8291237C;
-extern f32 D_82912388;
-extern f32 D_82912394;
-extern f32 D_829123A4;
-extern f32 D_829123B4;
-extern f32 D_829123C0;
-extern f32 D_829123CC;
-extern f32 D_829123D8;
-extern f32 D_829123E8;
-extern f32 D_829123F8;
-extern f32 D_82912408;
-extern f32 D_82912418;
-extern f32 D_82912424;
-extern f32 D_82912430;
-extern f32 D_8291243C;
-extern f32 D_8291244C;
-extern f32 D_8291245C;
-extern f32 D_8291246C;
-extern f32 D_82919D4C;
-extern f32 D_82919D50;
-extern f32 D_82919D54;
-extern f32 D_82919D64;
-extern f32 D_82919D70;
-extern f32 D_82919D80;
-extern f32 D_82919D8C;
-extern f32 D_82919D9C;
 void func_82906CC8(s32 arg0) {
     if (arg0 == 0) {
         func_82906A10(&D_82919D64, &D_82912370);
@@ -169,9 +142,6 @@ void func_82907054(s32 arg0) {
 }
 
 extern void func_82906B6C(f32 *, f32 *, f32 *, s16);
-extern f32 D_8291247C;
-extern u8 D_8291248C;
-extern f32 D_82919DA8;
 void func_8290711C(s32 arg0) {
     if (arg0 == 0) {
         func_82906A2C(&D_82919DA8, &D_8291247C);
@@ -229,8 +199,6 @@ void func_82907188(void) {
 }
 
 
-extern Gfx D_829124D0[];
-extern Gfx D_829124A0[];
 extern Gfx *D_800D0510;
 extern char *func_8004B7A4(s32);
 extern s32 func_80049148(s32, s32, char *);

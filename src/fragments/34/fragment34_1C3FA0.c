@@ -64,7 +64,6 @@ void func_88506AA8(void) {
 extern F34ConfirmMenu *D_88523010;
 extern u8 D_8850D6D8;
 extern u8 D_8850D678[];
-extern s8 D_88518CC1;
 
 extern u8 *func_88500CF0(u8);
 extern s32 fragment29_main(u8);
@@ -464,7 +463,6 @@ void func_88507724(void) {
 }
 
 extern u8 D_8850D6E0[];
-extern u8 D_88522998[];
 extern u8 D_80094E00[];
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -597,9 +595,7 @@ void func_8850779C(void) {
 
 extern u8 D_8800ED50[];
 
-extern u8 D_8850D679[];
 
-extern s8 D_88518038;
 
 extern void func_8850779C(void);
 

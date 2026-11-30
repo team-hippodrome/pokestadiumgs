@@ -197,7 +197,6 @@ void func_860004C8_padding2(void) {}
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8600DE30[];
 extern void *func_87C00718(void *, void *, f64);
 
 
@@ -232,7 +231,6 @@ extern f32 MathUtil_Random_ZeroOne(void);
 extern void *func_87C00718(void *, void *, f64);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern u8 D_8600DE30[];
 
 
 

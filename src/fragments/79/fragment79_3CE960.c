@@ -22,13 +22,11 @@ typedef struct {
     Fragment79GridVector eye, at;
 } Fragment79GridCamera;
 extern Fragment79GridState *D_84187630;
-extern s16 D_841A4D70;
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
 extern u32 func_841094A4(void);
-extern s16 D_841A4D70;
 void RippleGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
@@ -306,8 +304,6 @@ void RippleGrid16_BuildViewMatrix(void) {
     func_80070C68(D_84187630->matrix, eye_x, eye_y, eye_z, at_x, at_y, at_z);
 }
 
-extern void *D_8418CAB8;
-extern Gfx D_84187660[];
 extern void * Gfx_AllocDisplayList(s32);
 Gfx* RippleGrid16_Draw(Gfx* display_list) {
     s32 row;

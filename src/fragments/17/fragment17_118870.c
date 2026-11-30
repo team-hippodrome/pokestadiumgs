@@ -51,23 +51,12 @@ typedef struct F17TransitionRecord {
     s16 unk_22;
 } F17TransitionRecord;
 static F17TransitionRecord sTransitionRecord;
-extern s16 D_822106B2;
 extern s16 D_822106CC, D_822106CE;
-extern s16 D_822106BA;
-extern f32 D_822106C4;
-extern f32 D_822106C8;
 extern void func_800226C0(s32);
-extern u16 D_822106B6;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 func_8220D67C(void);
 extern void func_800503A4(s32);
-extern void *D_8220EB88;
 extern s32 func_8220AD10(void);
-extern void *D_8220DA08;
-extern u16 D_8220EB82;
-extern u8 D_8220D8D0[];
-extern s32 D_8220EC38;
-extern u8 D_82210698[];
 extern void func_82204444(void);
 extern void func_82204744(void);
 extern s32 func_822047BC(s32 arg0, s32 arg1);
@@ -93,31 +82,8 @@ extern Fragment17TextureRecord D_8220F290[];
 extern Fragment17TextureRecord D_8220F9D8[];
 extern Fragment17TextureRecord D_8220FFA8[];
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern Gfx D_8220DA20[];
 extern f32 D_80087E50[];
-extern s16 D_8220DA40;
-extern s16 D_8220DA5A[];
-extern s16 D_8220DA80[];
-extern s16 D_8220DA94;
-extern s16 D_8220DAAA[];
-extern s16 D_8220DAC8[][2];
-extern s16 D_8220DAD8;
-extern s16 D_8220DAEE[];
-extern s16 D_8220DB0C[][2];
-extern s16 D_8220EB80[];
-extern s16 D_8220EB84;
-extern s16 D_8220EB98;
-extern s16 D_8220EC44;
-extern s16 D_8220EC46;
-extern s16 D_8220EC48;
 extern s32 D_8220DA0C;
-extern s32 D_8220DA10;
-extern s32 D_8220DA14;
-extern s32 D_8220DA18;
-extern s32 D_8220DA1C;
-extern s32 D_8220E120;
-extern s32 D_8220EC40;
-extern s32 D_82210578;
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 extern s32 StageFade_StartFromTransparent(s32);
@@ -158,27 +124,9 @@ extern s32 main_pool_get_available(void);
 extern u32 func_800060E8(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern u8 D_8220DA6C[];
-extern u8 D_8220DAB8[];
-extern u8 D_8220DAFC[];
-extern u8 D_8220DB1C[];
-extern u8 D_8220DB8C;
-extern u8 D_8220DBC8[];
-extern u8 D_8220EBE0[];
 extern u8 D_8220EC28[];
-extern u8 D_8220F284[];
-extern u8 D_822105A0;
-extern u8 D_822105AC;
-extern u8 D_822105B8;
-extern u8 D_822105C4;
-extern u8 D_822105D0;
-extern u8 D_822105DC[];
 extern u8 func_80050518(u8);
-extern void * D_8220DA08;
 extern void *D_80087200;
-extern void *D_8220DA44[];
-extern void *D_8220DA98[];
-extern void *D_8220DADC[];
 extern void *func_8004C874(s32, s32);
 extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern void BgStage_DrawFrame();
@@ -241,7 +189,6 @@ extern void func_8220B900(void);
 extern void func_8220B984();
 extern void func_8220BF68(s32);
 extern void func_8220D560();
-extern s32 D_8220DEE0[][2];
 s32 func_82208EB0(void *arg0) {
     F17TransitionRecord *rec = &sTransitionRecord;
     s32 idx = *(s32 *)((u8 *)arg0 + 0x14);
@@ -280,7 +227,6 @@ s32 func_82208EB0(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x16C) = func_8004C990(D_8220DEE0[idx][0], D_8220DEE0[idx][1]);
 }
 
-extern s16 D_822106B8;
 extern s16 D_822106D4;
 // Moves the menu selection (sTransitionRecord.unk_08) in direction arg0 and starts the
 // transition when it changes. Writing the record through a local pointer gives retail's
@@ -340,8 +286,6 @@ f32 func_822091E0(f32 arg0) {
     return 1.5f - arg0;
 }
 
-extern f32 D_822106B0[];
-extern f32 D_8220DEF0;
 extern void func_8220BC7C(s32, s32);
 void func_822091F0(void) {
     s32 pad[5]; // FAKE: places the `done` spill at 0x18 in the 0x38 frame
@@ -388,7 +332,6 @@ void func_822091F0(void) {
     }
 }
 
-extern f32 D_822106B0[];
 extern s16 D_822106B4, D_822106BE;
 extern f32 func_822091E0(f32 arg0);
 void func_82209360(void) {
@@ -431,7 +374,6 @@ void func_82209360(void) {
     }
 }
 
-extern f32 D_822106B0[];
 extern s16 D_822106D4;
 typedef struct F17ScreenPair { s16 x; s16 y; } F17ScreenPair;
 // Idle animation and input for the transition menu: bobs the record's scale
@@ -544,9 +486,6 @@ void func_8220980C(void) {
     }
 }
 
-extern s16 D_822106D0;
-extern s16 D_822106D2;
-extern s16 D_822106D6;
 // Moves the transition record's position (unk_1C/1E) from D_822106D4/D6 toward the
 // selected entry's corner over five frames, then snaps it and starts state 6.
 void func_82209974(void) {
@@ -678,7 +617,6 @@ s32 func_82209EA8(void) {
     }
 }
 
-extern s16 D_822106D2;
 s32 func_82209F50(void *arg0) {
     s32 pad[4]; // FAKE: reserves the 0x38-byte frame, as in sibling func_8220A098.
     f32 fade;
@@ -720,7 +658,6 @@ extern s32 func_82209F50(void *);
 extern s32 func_8220A098(void *);
 s32 func_8220A154(s32 arg0, void *arg1) { s32 flag = *(s32 *)((u8 *)arg1 + 0x14); switch (arg0) { case 0: func_82208EB0(arg1); break; case 2: if (flag == 0) { func_82209EA8(); func_82209F50(arg1); } else { func_8220A098(arg1); } break; } return 0; }
 
-extern Gfx D_8220DEB0[];
 void func_8220A1C4(s32 texture) {
     s32 alpha;
     s32 strip_count;
@@ -791,7 +728,6 @@ void func_8220A1C4(s32 texture) {
 
 extern void GeoRender_ApplyMaterialState();
 extern void func_8220A1C4(s32);
-extern s32 D_82210844;
 s32 func_8220A5BC(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5) && (D_82210844 != 0)) {
         func_8220A1C4(D_82210844);
@@ -865,7 +801,6 @@ void func_8220A608(s32 texture) {
 }
 
 extern void func_8220A608(s32);
-extern s32 D_822109B4;
 s32 func_8220AA08(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5) && (D_822109B4 != 0)) {
         func_8220A608(D_822109B4);
@@ -880,7 +815,6 @@ typedef struct Fragment17TransitionModelRecord {
     u8 unk_16C[4];
 } Fragment17TransitionModelRecord;
 extern Fragment17TransitionModelRecord D_822106D8[];
-extern void *D_8220DED8[];
 void func_8220AA54(s32 arg0, s32 arg1) {
     s32 index;
     struct S1_MemoryBlock *pool;
@@ -963,7 +897,6 @@ s32 func_8220AD04(void) {
     return D_822106BA;
 }
 
-extern s16 D_822106B8;
 s32 func_8220AD10(void) {
     return D_822106B8;
 }
@@ -1007,7 +940,6 @@ void func_8220ADA8(s32 arg0, void *arg1) {
     }
 }
 
-extern u8 D_8220DEF8[];
 s32 func_8220ADE0(s32 arg0) {
     s32 result = 0;
     if ((arg0 >= 0) && (arg0 < 6)) {

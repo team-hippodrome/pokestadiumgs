@@ -6,7 +6,6 @@ extern u8 *D_88234564;
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
 extern void func_8821CE40(s32);
-extern s32 D_88234560;
 void func_88213410(void) {
     Util_Free(D_88234564);
     main_pool_pop_state(0x4D41494C);
@@ -68,9 +67,6 @@ extern void func_88213410(void);
 extern u8 *D_88234730;
 extern unk_D_8823463C D_88234630[];
 extern u8 D_88234660[];
-extern u8 D_88233820;
-extern u8 D_8823382C;
-extern u8 D_88233836;
 extern s32 D_882346F0;
 extern s32 D_882346F4;
 extern s32 D_880068B4;
@@ -970,9 +966,6 @@ extern s32 func_8004D1FC(u8 *arg0);
 extern Gfx *D_800D0510;
 extern u8 *StorageList_GetEntry(s32 mode, u8 column);
 
-extern u8 D_88233838[];
-extern u8 D_88233844[];
-extern s32 D_88234644[];
 extern u8 *D_88234730;
 
 
@@ -1079,7 +1072,6 @@ extern s32 D_880068B8;
 extern u8 D_8800686C;
 extern u8 *D_88234564;
 extern u8 *D_88234730;
-extern u8 D_88233880[];
 extern s32 D_882345C8;
 extern s32 D_882346F0;
 extern s16 D_8800EF58;

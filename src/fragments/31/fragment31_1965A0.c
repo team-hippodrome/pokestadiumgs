@@ -13,7 +13,6 @@ void func_88223320(void) {
 
 extern void Util_Free(s32);
 extern s32 D_880068B4;
-extern s32 D_88234850;
 void func_88223348(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -38,7 +37,6 @@ void func_882233BC(s32 arg0) {
 
 /* mkdraft:func_88223418 begin */
 extern void func_800226C0(s32);
-extern s8 D_882338E0[];
 
 // The current slot and two choices occupy the last four bytes of menu state.
 // func_882241B8 allocates 56 bytes and initializes this tail at offset 0x34.
@@ -84,7 +82,6 @@ void func_88223418(void) {
 
 /* mkdraft:func_88223554 begin */
 extern s8 D_88234758[];
-extern s8 D_8823475F[];
 
 s32 func_88223554(void) {
     s8 *output;
@@ -111,7 +108,6 @@ s32 func_88223554(void) {
 /* mkdraft:func_88223554 end */
 
 extern u8 D_88006020[];
-extern u8 D_88006880[];
 extern void func_88001900(void);
 extern s32 func_880020CC();
 extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);

@@ -13,7 +13,6 @@ void func_882243C0(void) {
 
 extern void Util_Free(s32);
 extern s32 D_880068B4;
-extern u32 D_88234860;
 void func_882243E8(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -21,13 +20,11 @@ void func_882243E8(void) {
 }
 
 extern void func_88004990(u8, s32);
-extern u32 D_88234860;
 void func_88224424(void) {
     func_88004990(*(*(u8 **)((u8 *)(D_88234860) + 0)), 0);
     D_880068B8 = 1;
 }
 
-extern u32 D_88234860;
 s32 func_8822445C(void) {
     typedef struct {
         u8 pad[0x36];
@@ -48,7 +45,6 @@ s32 func_8822445C(void) {
     return result;
 }
 
-extern u32 D_88234860;
 s32 func_882244B0(u8 arg0) {
     s32 result = 0;
     u8 i;
@@ -84,7 +80,6 @@ extern void func_800226C0(s32);
 extern s32 func_8822445C(void);
 extern void func_882244F8(s32 arg0);
 extern void * D_80087200;
-extern u32 D_88234860;
 void func_88224554(void) {
     u8 i;
     u8 value;
@@ -144,7 +139,6 @@ s32 func_88224688(void) {
 
 /* mkdraft:func_882246FC begin */
 extern u8 D_88006020[];
-extern u8 D_88006880[];
 extern void func_88001900(void);
 extern void func_880020CC(void *);
 extern void func_8800225C(void *, s16, s16);
@@ -159,7 +153,6 @@ extern void func_882244F8(s32);
 extern s32 func_88224688(void);
 extern void *D_80087200;
 extern u8 D_88234758[];
-extern u32 D_88234860;
 
 
 
@@ -480,7 +473,6 @@ const char D_882343BC[] = "";
 
 extern void *Util_Malloc(s32);
 extern s32 D_880068B4;
-extern u32 D_88234860;
 extern u8 D_88234758[];
 extern u8 D_8800ED50[];
 extern s32 func_80001FF0(void);
@@ -646,7 +638,6 @@ void func_88225B70(void) {
     D_880068B8 = 0;
 }
 
-extern u8 D_8823474C;
 void func_88225B7C(void) { D_880068B8 = 1; D_8823474C = 2; }
 
 extern void func_888002DC(void);
@@ -663,7 +654,6 @@ void func_88225BC0(s32 arg0) {
 
 void func_88225C20(void) { Input_SetRepeatController(D_80087200); D_880068B8 = 0; }
 
-extern u8 *D_88234870;
 extern void func_88001900(void);
 void func_88225C48(void) {
     u32 i;
@@ -689,7 +679,6 @@ void func_88225C48(void) {
 
 extern u8 *D_88A01C30;
 extern u8 *D_88A01C34;
-extern u8 *D_88234870;
 void func_88225D80(s32 direction) {
     u8 *groups;
     u8 *entries;
@@ -726,7 +715,6 @@ void func_88225D80(s32 direction) {
     }
 }
 
-extern u8 *D_88234870;
 s32 func_88225EA0(void) {
     u32 index;
     s32 result;
@@ -783,7 +771,6 @@ done:
 
 extern s32 func_88225EA0(void);
 extern s32 func_88225EEC(void);
-extern u8 * D_88234870;
 void func_88225F38(void)
 {
   s32 first;
@@ -802,7 +789,6 @@ void func_88225F38(void)
   }
 }
 
-extern u8 * D_88234870;
 s32 func_88225FA8(void) {
     u32 i;
     s8 *p;
@@ -863,7 +849,6 @@ void func_88226080(void *arg0) {
 }
 
 extern void func_88226080(void *arg0);
-extern u8 * D_88234870;
 void func_88226100(void) {
     u32 i;
     u16 *p;
@@ -1353,7 +1338,6 @@ typedef struct Func882277F8Data {
     s32 *arrayB;
 } Func882277F8Data;
 extern void Util_Free(s32);
-extern void * D_88234880;
 void func_882277F8(void) {
     u32 i;
 
@@ -1372,7 +1356,6 @@ void func_882277F8(void) {
 
 extern void func_88001900(void);
 extern void func_882277F8();
-extern void *D_88234880;
 
 void func_882278EC(void) {
     func_88001900();
@@ -1391,7 +1374,6 @@ extern void *func_8004C874(s32, void *);
 extern s32 func_88903C50();
 extern void func_88903B00();
 extern u8 D_88000E4C[];
-extern void * D_88234880;
 void func_88227974(void *arg0) {
     void *temp;
 
@@ -1424,7 +1406,6 @@ extern void func_88227974(void *);
 extern void func_88227A04(void *);
 extern void func_88002720(s16 *, u16, void *);
 extern s32 func_88203FB4(void);
-extern void *D_88234880;
 extern void *D_80087200;
 extern s32 D_882345F4;
 extern u8 *D_88A01C30;

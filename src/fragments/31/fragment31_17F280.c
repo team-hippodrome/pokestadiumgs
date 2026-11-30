@@ -6,7 +6,6 @@
 extern void Util_Free(s32);
 extern void func_8821CE40(s32);
 extern void main_pool_pop_state(s32);
-extern s32 D_88234560;
 extern s32 D_88234564;
 
 void func_8820C000(void) {
@@ -16,7 +15,6 @@ void func_8820C000(void) {
     D_88234560 = 5;
 }
 
-extern void* D_88234710;
 typedef struct {
     s16 flags;
     u16 reserved;
@@ -102,7 +100,6 @@ extern void func_88A00D0C(void*);
 extern void Input_SetRepeatController(s32);
 extern s32 D_880068B8;
 extern s32 D_880068B4;
-extern s32 D_88234714;
 extern void func_88205EB0(
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
@@ -118,7 +115,6 @@ extern void* func_8004C8A0(void*, s32, s32, s32);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern void D_88000E4C(void);
 extern s32 D_882346F0;
-extern s32 D_88234718;
 void func_8820C258(void) {
     u32 index;
     void* pool;
@@ -1341,7 +1337,6 @@ void func_8820FD80(void) {
 
 extern void func_88206668(void);
 extern s32 D_880068B8;
-extern s32 D_88234714;
 extern u8 *D_8800ECC4;
 extern u8 *D_8800ECC0;
 extern Gfx *D_800D0510;
@@ -1352,9 +1347,7 @@ extern Gfx D_80094E00[];
 extern u8 D_88005FA0[];
 extern s32 D_882345C8;
 extern s16 D_8800EF58;
-extern s32 D_88234718;
 extern u8 D_8800686C;
-extern u8 D_882337E0[];
 extern s32 func_8004CA10(u8 *);
 extern void func_88002C2C(u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);

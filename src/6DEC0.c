@@ -3,27 +3,6 @@
 
 #ifdef VERSION_US
 extern u16 D_80094904;
-extern u32 D_80128C00;
-extern u32 D_80128C04;
-extern u32 D_80128C08;
-extern u32 D_80128C0C;
-extern u32 D_80128C10;
-extern u32 D_80128C14;
-extern u32 D_80128C18;
-extern u32 D_80128C1C;
-extern u32 D_80128C20;
-extern u32 D_80128C24;
-extern u32 D_80128C28;
-extern u32 D_80128C2C;
-extern u32 D_80128C30;
-extern u32 D_80128C34;
-extern u32 D_80128C38;
-extern u32 D_80128C3C;
-extern u32 D_80128C40;
-extern u32 D_80128C44;
-extern u32 D_80128C48;
-extern u32 D_80128C4C;
-extern u32 D_80128C50;
 extern u32 D_80128C54;
 
 // Close to Pokemon Stadium's Particle_UpdateFrameCounters; GS copies the u16 frame
@@ -74,39 +53,13 @@ extern u8 fragment29_ROM_START[]; extern u8 fragment30_ROM_START[]; extern u8 fr
 void main_pool_push_state(s32); void main_pool_pop_state(s32); void Fragment_Load(s32, void *, void *);
 s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *); void func_80064C94(s32); s32 func_80064C88(void);
 
-extern s32 D_80128C60;
 extern s32 D_80128C64;
-extern u8 D_8009DFA0[];
-extern u8 D_8009DFA8[];
-extern u8 D_88A00000[];
-extern u8 D_88100000[];
 extern u8 D_88700000[];
-extern u8 D_88800000[];
-extern u8 D_88900000[];
-extern u8 D_88200000[];
-extern u8 D_88600000[];
-extern u8 D_88300000[];
-extern u8 D_88400000[];
-extern u8 D_8AC00000[];
-extern u8 D_8AE00000[];
-extern u8 D_88500000[];
 
 extern u8 fragment30_ROM_START[];
-extern u8 fragment31_ROM_START[];
-extern u8 fragment32_ROM_START[];
-extern u8 fragment32_ROM_END[];
-extern u8 fragment33_ROM_START[];
-extern u8 fragment34_ROM_START[];
-extern u8 fragment35_ROM_START[];
 extern u8 fragment36_ROM_START[];
 extern u8 fragment37_ROM_START[];
-extern u8 fragment38_ROM_START[];
-extern u8 fragment39_ROM_START[];
 extern u8 fragment40_ROM_START[];
-extern u8 fragment43_ROM_START[];
-extern u8 fragment44_ROM_START[];
-extern u8 fragment46_ROM_START[];
-extern u8 fragment47_ROM_START[];
 
 extern void func_80041E2C(void);
 extern void func_80057908(u8);

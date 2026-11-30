@@ -31,13 +31,6 @@ extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
 extern s32 func_8005DED8(s32);
 extern s32 func_80060368(s32);
-extern char D_87E1B980[];
-extern char D_87E1B99C[];
-extern char D_87E1B9A4[];
-extern char D_87E1B9AC[];
-extern char D_87E1B9B4[];
-extern char D_87E1B9B8[];
-extern char D_87E1B9BC[];
 
 typedef struct {
     s8 used;

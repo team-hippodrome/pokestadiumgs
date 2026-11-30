@@ -19,12 +19,6 @@ u8 GbAudio_GetRegisterValue(u16 arg0)
 }
 
 /* mkdraft:func_80031A6C begin */
-extern u8 *D_800D2B24;
-extern u8 *D_800D2B28;
-extern u8 D_800D2B30[];
-extern u8 D_800D27A0[];
-extern u16 D_800D27C6;
-extern f32 D_800D2B1C;
 typedef struct {
     u32 time;
     u16 freq;
@@ -45,7 +39,6 @@ typedef struct {
     u8 enabled;
 } GbPulse1State;
 extern GbPulse1State D_800D26B0;
-extern u8 D_800D2710[];
 typedef struct {
     u32 time;
     u8 sampleId;
@@ -146,9 +139,6 @@ void func_80031A6C(s32 arg0, void *arg1)
 /* mkdraft:func_80031A6C end */
 
 /* mkdraft:func_80031C84 begin */
-extern u8 D_800D2B18;
-extern s8 D_800D2B19;
-extern f32 D_800D2B1C;
 
 s16 func_80031F00();                                /* extern */
 s16 func_80032A28();                                /* extern */

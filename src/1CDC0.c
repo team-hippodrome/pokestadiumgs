@@ -2,16 +2,12 @@
 
 
 #ifdef VERSION_US
-extern u8 D_8011FA5C[];
-extern u8 D_8011F9DC[];
 extern u8 D_8011BE90[];
-extern u8 D_80121F44[];
 extern void func_8001ED64();
 extern void AudioSequence_Update(u8 *);
 extern void func_80019DE4(void);
 extern void func_8001C744(void *, s32);
 extern s32 func_8001A308(s32, s32);
-extern u8 D_8008FB90[];
 extern u8 func_8001CC3C(u8 **);
 extern s16 func_8001CC50(u8 **);
 s32 func_8001C1C0(u8 **arg0, u8 arg1) {
@@ -116,7 +112,6 @@ s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
 }
 
 extern void func_8001A9E4(void *);
-extern u8 D_8008F1B4[];
 // Same code as Majora's Mask AudioScript_InitSequenceChannel (src/audio/lib/seqplayer.c).
 void func_8001C404(s32 arg0) {
     typedef struct {
@@ -182,7 +177,6 @@ void func_8001C404(s32 arg0) {
     *(void **) (channel + 0xD8) = NULL;
 }
 
-extern u8 D_80121EF4[];
 extern s32 func_8001CB5C(void *);
 extern void func_8001A994(void *);
 typedef struct AudioLayerAllocateChannel AudioLayerAllocateChannel;
@@ -268,7 +262,6 @@ void AudioLayer_Disable(AudioLayerDisablePrefix *layer) {
     }
 }
 
-extern u8 D_80121EF4[];
 extern void func_8001CB1C();
 extern void AudioLayer_Disable();
 void func_8001C744(void *arg0, s32 arg1) {
@@ -763,7 +756,6 @@ s32 func_8001CE70(SequenceLayer *layer, s32 sameSound) {
 }
 
 extern u8 AudioChannel_ResolveInstrument(u8 *channel, u8 program, u8 **out_instrument, u8 *adsr);
-extern f32 D_8008EB94[];
 // Same code as Majora's Mask AudioScript_SeqLayerProcessScriptStep2 (src/audio/lib/seqplayer.c).
 s32 func_8001CF5C(void *arg0) {
     typedef struct {
@@ -954,7 +946,6 @@ typedef struct {
 extern L340Drum *func_8001A3DC(s32, s32);
 extern L340Tuned *func_8001A4C0(u8, s32);
 extern L340Tuned *func_8001A2CC(void *, s32);
-extern f32 D_8008EF94[];
 #define CTX_REVERB_TS(i) ((L340Tuned *)(D_8011BE90 + 0x2A0 + (i) * 0x2D0))
 #define CTX_TEMPO_EXT (((L340Ctx *)D_8011BE90)->tempoExt)
 #define CTX_UPF (((L340Ctx *)D_8011BE90)->upf)
@@ -1169,7 +1160,6 @@ s32 func_8001D340(L340Layer *layer, s32 cmd) {
 // Close to Majora's Mask AudioScript_SeqLayerProcessScriptStep3 (src/audio/lib/seqplayer.c);
 // GS does not check the channel's muted flag before the skip-ticks check.
 // D_8011EB9C is the audio random value (D_8011BE90 + 0x2D0C).
-extern u32 D_8011EB9C;
 s32 func_8001DA54(SequenceLayer *layer, s32 cmd) {
     AudioScriptState *state = &layer->scriptState;
     u16 delay;
@@ -1343,8 +1333,6 @@ extern void ResourcePool_AcquireEntries(void *pool, s32 count);
 extern s32 func_80011250(s32 table_type, s32 cache, s32 id);
 extern void func_80011864(s16 *filter, s32 low_pass_cutoff, s32 high_pass_cutoff);
 extern s32 func_80015E6C(s32 font_id, s32 sample_id, s8 *status);
-extern f32 D_8008E794[];
-extern u8 *D_8011EA60;
 extern u8 (*D_8011EBA8[])(s8 value, SequenceChannel *channel);
 extern u8 (*D_80122A24)(s8 value, SequenceChannel *channel);
 extern u32 func_800194A0(void);
@@ -2351,8 +2339,6 @@ void func_8001F7A0(void *arg0) {
 }
 
 extern void func_8001C404(s32);
-extern u8 D_8008F194[];
-extern u8 D_8008F1A4[];
 void func_8001F7F0(void *arg0) {
     u8 *var_s1;
     s32 var_s0;
@@ -2445,9 +2431,6 @@ void func_8001F9B0(void *arg0) {
 }
 
 /* mkdraft:func_8001FA80 begin */
-extern u8 D_8011F2FC[];
-extern u8 D_801220A4[];
-extern u8 D_8008F988[];
 // Initialize the sequence player pool: clear the 64 layer records at
 // D_8011BE90 + 0x3B4C, hand the five players at D_8011F2FC to
 // func_8001F9B0, then reset the extra player at D_80121F44 and its channel

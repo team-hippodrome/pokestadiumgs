@@ -29,7 +29,6 @@ typedef struct {
     s16 unk_10;
 } Fragment22PreviewState;
 
-extern s32 D_82703360;
 extern s32 func_80001FF0(void);
 
 /* Shared by func_82700020 and func_827000B8. Defined in this file so that IDO's
@@ -56,15 +55,11 @@ void func_82700020(void *arg0) {
 
 /* mkdraft:func_827000B8 begin */
 extern Fragment22ModelPreview *D_827031C4;
-extern void *D_827031C0;
 
 s32 ModelAnim_IsFinished(u8 *);
 s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
 s32 func_8003F2C4(void *, u8 *, s16);
 extern void *D_80087200;
-extern s32 D_82703360;
-extern s16 D_82703382;
-extern s32 D_82703384;
 
 
 
@@ -184,7 +179,6 @@ extern Gfx *D_800D0510;
 
 u32 Gfx_AllocDisplayList(s32);                  /* extern */
 void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
-extern Gfx D_82703250;
 
 
 
@@ -242,7 +236,6 @@ void func_8270030C(s32 arg0)
 }
 /* mkdraft:func_8270030C end */
 
-extern s32 D_827031C8;
 s32 func_82700598(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5) && (D_827031C8 != 0)) {
         func_8270030C(D_827031C8);
@@ -265,13 +258,10 @@ typedef struct Fragment22GraphNode {
     s32 (*callback)(s32, struct Fragment22GraphNode *);
     void *unk_14;
 } Fragment22GraphNode;
-extern void *D_827031C0;
 extern s32 D_827031B4;
 extern void func_827030D0(s32);
 extern Fragment22ModelPreview *D_827031C4;
-extern void *D_82703358;
 extern u8 D_827031CC[], D_8270321C[], D_82703340[], D_82703350[];
-extern f32 D_827032F0;
 extern s32 func_8004C09C(u32);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
@@ -400,7 +390,6 @@ extern s32 StageContext_GetFadeMode(void);
 extern void func_827030D0(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
-extern u32 D_827031B8;
 extern s32 D_827031BC;
 s32 func_82700998(s32 state) {
     s32 next_state;
@@ -488,7 +477,6 @@ void func_82700AF4(void) {
 extern s32 D_1000000, D_446E30, D_447D00, D_82D00000, D_88700000;
 extern s32 fragment36_ROM_START, fragment37_ROM_START, fragment82_ROM_START, fragment83_ROM_START;
 extern s32 D_827031B0, D_827031B4, D_827031BC;
-extern u32 D_827031B8;
 extern u8 D_82703340[], D_82703350[];
 extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 extern s32 Fragment_Load(s32, s32 *, s32 *);

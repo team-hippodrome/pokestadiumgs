@@ -98,8 +98,6 @@ extern void func_80060A84(u8 *, s32);
 extern u8 func_8005E03C(s32);
 extern void func_8005E0BC(s32, u8, u16);
 extern void func_8005E07C(s32, u8);
-extern u8 D_81C00972[];
-extern u8 D_81C00976[];
 // Record this save's ID while under the five-entry limit, then roll both selections.
 s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special) {
     u8 count;
@@ -129,9 +127,6 @@ extern s32 func_8005F790(s32, u8);
 extern void func_8005F7B8(s32, u8);
 extern void func_8005F9CC(s32, u16);
 extern void func_8005DFD4(s32, u8);
-extern u8 D_81C0089C[];
-extern u8 D_81C008C4[];
-extern u16 D_81C008EA[];
 // Updates the saved gift and decoration flags for D_81C00972's selection.
 //@src/585D0.c
 u16 MysteryGift_ReceiveReward_fragment88(u8 slot) {

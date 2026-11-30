@@ -56,14 +56,12 @@ void func_8220B850(Fragment17Slot *slot) {
 
 extern void _bzero(s32 *, s32);
 extern void func_8004C8C0(s32);
-extern u8 D_82210B60;
 
 void func_8220B900(void) {
     func_8004C8C0(0x9F);
     _bzero(&D_82210B60, 0xC4);
 }
 
-extern u8 D_82210C20;
 
 void func_8220B930(void) {
     u8 *cursor = &D_82210B60, *end = &D_82210C20;
@@ -199,14 +197,12 @@ void func_8220BD00(void *arg0, s32 mode) {
     panel->pair_0E = panel->pair_0A;
 }
 
-extern s16 D_82210C36;
 void func_8220BD90(s16 *arg0) {
     arg0[1] = 1;
     arg0[2] = 0;
     D_82210C36 = arg0[0];
 }
 
-extern s32 D_8220E06C;
 
 void func_8220BDAC(void *arg0) {
     Fragment17Panel *panel = (Fragment17Panel *)arg0;
@@ -233,7 +229,6 @@ void func_8220BE84(s16 *arg0) {
 }
 
 /* mkdraft:func_8220BE94 begin */
-extern s32 D_8220E070;
 
 void func_8220BE94(void *arg0) {
     Fragment17Panel *panel = (Fragment17Panel *)arg0;
@@ -255,13 +250,6 @@ void func_8220BE94(void *arg0) {
 
 /* mkdraft:func_8220BF68 begin */
 s32 func_80054E10(void);
-extern s16 D_82210C30;
-extern s16 D_82210C32;
-extern s16 D_82210C34;
-extern s16 D_82210C36;
-extern s16 D_82210C38;
-extern s32 D_82210C40;
-extern u8 D_82210C44;
 
 
 
@@ -629,8 +617,6 @@ void func_8220CE10(Fragment17Panel *panel) {
 
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
 extern u8 D_80094D90[];
-extern s16 D_82210C3A;
-extern s16 D_8220E060[];
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8006CEE8(u16);
 extern s32 func_8006CF70(s16);
@@ -707,8 +693,6 @@ extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern s32 func_800499EC(void);
 extern s32 func_8004C874(s32, s32);
-extern s16 D_8220E068;
-extern s16 D_82210C3C;
 
 
 
@@ -774,10 +758,6 @@ void func_8220D560(void) {
 }
 
 /* mkdraft:func_8220D630 begin */
-extern s16 D_82210C30;
-extern s16 D_82210C32;
-extern s16 D_82210C34;
-extern s16 D_82210C38;
 
 
 
@@ -793,11 +773,8 @@ s32 func_8220D630(void) {
 }
 /* mkdraft:func_8220D630 end */
 
-extern s16 D_82210C38;
 s32 func_8220D670(void) { s32 result = D_82210C38; return result; }
 
-extern s16 D_82210C30;
-extern s16 D_82210C32;
 s32 func_8220D67C(void) {
     s32 result = 0;
     if (D_82210C30 != 0) {

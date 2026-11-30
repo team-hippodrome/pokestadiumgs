@@ -326,7 +326,6 @@ void func_8414A59C(u8 *recp, u8 side) {
 #undef rec
 
 /* mkdraft:func_8414B574 begin */
-extern u8 D_8419D7C0[];
 extern u8 *D_841951F8[];
 extern u8 *D_84195208[];
 extern u8 func_84154B24(void);
@@ -394,7 +393,6 @@ void func_8414B574(void)
 }
 /* mkdraft:func_8414B574 end */
 
-extern u8 D_8419D7C0[];
 // D_8419D7C0 holds 24 0xA8-byte records; func_8414BEE8 clears all 0xFC0 bytes.
 void func_8414B73C(void) {
     s32 var_s1;
@@ -560,7 +558,6 @@ void func_8414BEB0(void) {
     func_8414BDA0();
 }
 
-extern u8 D_8419D7C0[];
 void func_8414BEE8(void) {
     _bzero(D_8419D7C0, 0xFC0);
 }
@@ -579,7 +576,6 @@ s32 func_8414BF10(u8 arg0, u8 arg1) {
 }
 
 extern s32 func_8413888C(u8);
-extern u8 D_84195256[];
 s32 func_8414BF94(u8 side, u8 slot) {
     s32 status;
     u8 *mon;
@@ -604,7 +600,6 @@ s32 func_8414BF94(u8 side, u8 slot) {
 }
 
 /* mkdraft:func_8414C048 begin */
-extern u8 * D_8419520C[];
 
 // Selectability test for one party slot of side arg0. Returns 0 when the side is
 // in state 2, when arg1 is outside the party (bound test against party[8]), when
@@ -655,7 +650,6 @@ s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
 
 extern u8 func_84154B24(void);
 extern u8 *D_841951F8[];
-extern u8 D_8419D7C0[];
 extern s32 func_8414BF94(u8, u8);
 extern s32 func_8414BF10(u8, u8);
 extern s32 func_8414C048(u8, u8, u8);
@@ -767,7 +761,6 @@ u8 func_8414C3BC(void) {
 /* mkdraft:func_8414C3BC end */
 
 /* mkdraft:func_8414C4AC begin */
-extern u8 D_8419D7C0[];
 extern u8 D_84195248[];
 extern s32 *func_80062CE0(u8);
 extern void func_84156730(u8, u8);

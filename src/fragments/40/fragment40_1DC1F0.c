@@ -5,8 +5,6 @@ extern u32 Credits_RandomRange(u32);
 
 #ifdef VERSION_US
 /* mkdraft:func_88B00020 begin */
-extern u8 D_88B05810[];
-extern void *D_88B05F60;
 extern s32 func_80023110();
 extern s32 func_8004C54C(s32 index, s32 value);
 extern void *func_8004C874(s32 arg0, s32 arg1);
@@ -80,7 +78,6 @@ void func_88B00020(s16 arg0) {
 }
 /* mkdraft:func_88B00020 end */
 
-extern void *D_88B05F60;
 typedef struct {
     s16 x;
     s16 y;
@@ -263,7 +260,6 @@ void func_88B00700(s16 *arg0) {
 extern s8 D_88006868;
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
-extern s32 D_88B05F70;
 extern s8 D_8800EF40;
 extern s8 D_8800EF41;
 extern s32 func_88B04950(void);
@@ -566,7 +562,6 @@ extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
-extern Vtx D_88B05AF0[];
 
 
 
@@ -701,7 +696,6 @@ void func_88B01824(s32 x, s32 y, s32 width, s32 height) {
 /* mkdraft:func_88B01824 end */
 
 /* mkdraft:func_88B01A60 begin */
-extern u8 D_88B05B30[];
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
 
@@ -725,11 +719,9 @@ void func_88B01A60(u8 *tex, s32 left, s32 top, s32 width, s32 height) {
 }
 /* mkdraft:func_88B01A60 end */
 
-extern u8 D_88B05B60[];
 extern s32 func_80001FF0(void);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
-extern void * D_88B05F60;
 void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height) {
     Gfx *gfx;
     s32 x;
@@ -756,17 +748,10 @@ void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height)
     }
 }
 
-extern u8 D_88B05B90[];
-extern u8 D_88B05B94[];
-extern u8 D_88B05B98[][3];
-extern u8 D_88B05BB0[][3];
-extern u16 D_88B05BC8[];
-extern u8 D_88B05BD8[];
 extern u8 D_8800686C;
 extern s8 D_88006868;
 extern s32 D_8800687C;
 extern u8 D_8800686D[];
-extern u16 D_8800686A;
 extern s8 D_8800EF40;
 extern Gfx D_80094E00[];
 extern Gfx D_80094E38[];
@@ -1059,7 +1044,6 @@ extern void func_800226C0(s32);
 extern void func_80064D28(void);
 extern void func_88B007A0(void);
 extern void func_88B01FE0(s32);
-extern void *D_88B05F60;
 extern s8 D_8800EF40;
 void func_88B039E4(void) {
     func_800226C0(4);
@@ -1096,14 +1080,11 @@ void func_88B03A70(void) {
 
 extern s8 D_88006868;
 extern u8 D_8800686D[];
-extern void *D_88B05F60;
 extern s32 D_8800ECC0;
 extern s32 D_8800ECC4;
 extern s32 D_88B05F64;
-extern s32 D_88B05F68;
 extern s16 D_88B05F6C;
 extern s16 D_88B05F6E;
-extern s32 D_88B05F70;
 extern s32 func_80001FF0(void);
 extern void func_80057908(u8);
 extern void func_8005A014(s32);
@@ -1260,8 +1241,6 @@ extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_80057944(u8);
-extern void *D_88B05F60;
-extern s32 D_88B05F68;
 extern s8 D_88006868;
 extern s32 D_8800687C;
 s32 fragment40_main(s32 arg0, s32 arg1) {

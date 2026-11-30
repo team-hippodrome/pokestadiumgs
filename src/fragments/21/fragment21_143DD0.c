@@ -1,26 +1,16 @@
 #include "global.h"
-extern s16 D_82508F6E;
-extern u8 *D_82508F84;
-extern s16 D_82508F6A;
-extern u8 D_82508D10[];
-extern s16 D_82508F7E;
-extern s16 D_82508F70;
-extern void *D_82508680;
 extern void func_800355E4(s32);
 extern void func_800226C0(s32);
 extern void *D_80087200;
 void func_8250202C(void);
 s32 func_82502104(void);
 s32 func_82502114(void);
-extern u8 D_82508FD0[];
 extern void func_8004C4B0();
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
-extern s16 D_82508F72;
 void func_82502854(s32 arg0);
 s16 func_825028E8(u8 *arg0);
 s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
-extern s32 D_82508D00;
 void func_82502EBC(s32 arg0, s32 arg1);
 void func_82503840(void);
 void func_825038A4(u8 *arg0);
@@ -71,9 +61,6 @@ extern void func_81700C0C(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern s32 func_80001FF0(void);
-extern s16 D_82508F70;
-extern u8 D_82508F68[];
-extern s16 D_82508D0E;
 s32 func_82503F28(s32 arg0, s32 arg1) {
     static struct {
         s16 unk0;
@@ -241,7 +228,6 @@ end:
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82508F72;
 extern void func_8004C09C();
 extern void func_8004C4B0();
 extern void func_8004C398();
@@ -310,8 +296,6 @@ void func_825044D0(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_82508680;
-extern s16 D_82508F6A;
 void func_82504524(void) {
     u8 *state;
     u8 *node;
@@ -341,7 +325,6 @@ void func_82504524(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82508D0E;
 // Returns D_82508D0E + 1 when it is non-negative, 100 when it is -2 and 0 otherwise.
 s32 func_825045EC(void) {
     s32 result = 0;
@@ -375,7 +358,6 @@ extern void func_80008574(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 
-extern s32 D_82508D00;
 extern void StageLoader_WaitForRetrace(void);
 extern void func_800355E4(s32);
 extern void func_80064D28();
@@ -383,7 +365,6 @@ extern s32 func_825043AC(s32 arg0, s32 arg1);
 extern void func_825044D0(void);
 extern void func_82504524(void);
 extern void * D_80087200;
-extern void * D_82508680;
 void func_82504628(s32 arg0, u8 *arg1) {
     s32 state;
     s32 prev;
