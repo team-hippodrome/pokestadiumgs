@@ -3,9 +3,6 @@
 
 #include "global.h"
 
-
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
-
 typedef struct {
     /* 0x00 */ s32 temp;
     /* 0x04 */ Func80041FA0State state;
@@ -41,16 +38,6 @@ typedef struct unk_D_82911E50 {
     /* 0x20 */ unk_D_82911E50_Pair *unk_20;
 } unk_D_82911E50; // size = 0x24
 
-typedef struct Fragment67TextureHeader {
-    u16 width, height;
-    u8 format, size;
-    u16 unk_06;
-} Fragment67TextureHeader;
-
-typedef struct Fragment67Rgba {
-    u8 r, g, b, a;
-} Fragment67Rgba;
-
 typedef struct Rec28_82912DB8 {
     /* 0x00 */ char pad0[8];
     /* 0x08 */ s16 unk_08;
@@ -82,114 +69,10 @@ typedef struct unk_D_82919A88 {
     /* 0x1B */ u8 unk_1B;
 } unk_D_82919A88;
 
-typedef struct GfxImage {
-    /* 0x00 */ u16 fmt;
-    /* 0x02 */ u16 size;
-    /* 0x04 */ u16 width;
-    /* 0x06 */ u16 height;
-    /* 0x08 */ u8 *img_p;
-    /* 0x0C */ void *depth_p;
-} GfxImage;
-
-typedef struct S1_unk_D_86002F58_004_000_010_024 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ char unk02[0x6];
-    /* 0x08 */ struct S1_unk_D_86002F58_004_000_004* unk_08;
-} S1_unk_D_86002F58_004_000_010_024;
-
-typedef union S1_arg1_func_80010CA8 {
-    struct {
-        /* 0x00 */ s16 unk_00;
-        /* 0x02 */ s8 unk_02;
-        /* 0x03 */ s8 unk_03;
-    };
-    u32 raw;
-} S1_arg1_func_80010CA8;
-
-typedef struct S1_unk_D_86002F58_004_000_010 {
-    /* 0x00 */ u8 configFlags; // PokeIcon_AllocFramebuffers's arg0: bit0=frame-load enabled, bit1=background-load enabled, bit2=double-buffered, bit3=quad-buffered
-    /* 0x01 */ u8 pendingFlags; // bit0=frame load pending, bit1=background load pending (PokeIcon_RequestFrameLoad/RequestBackgroundLoad/ApplyLoadResult)
-    /* 0x02 */ u8 activeVariant; // index into framebuffers[], flipped by configFlags bit2 in PokeIcon_RequestFrameLoad
-    /* 0x04 */ s32 framebuffers[1]; // declared size undersells - up to 5 entries when configFlags bit3 is set (PokeIcon_AllocFramebuffers)
-    /* 0x08 */ char pad8[0x10];
-    /* 0x18 */ s32 backgroundBuffer; // PokeIcon_RequestBackgroundLoad's poolPtr
-    /* 0x1C */ s32 frameResultSize; // PokeIcon_ApplyLoadResult's case 1: poolSize
-    /* 0x20 */ s32 backgroundResultSize; // case 2: poolSize
-    /* 0x24 */ S1_unk_D_86002F58_004_000_010_024* lastLoadedFragment; // case 1: result; PokeIcon_RequestFrameLoad reuses the load if this matches the requested species
-    /* 0x28 */ s32 backgroundResult; // case 2: result
-    /* 0x2C */ S1_arg1_func_80010CA8 colorAdjust; // cached alongside lastLoadedFragment for the reuse check
-    /* 0x30 */ OSMesgQueue frameQueue;
-    /* 0x48 */ OSMesg frameMsgBuf;
-    /* 0x4C */ char pad4C[0x4];
-    /* 0x50 */ OSMesgQueue backgroundQueue;
-    /* 0x68 */ OSMesg backgroundMsgBuf;
-    /* 0x6C */ char pad6C[0x4];
-} S1_unk_D_86002F58_004_000_010;
-
-typedef struct S1_unk_D_86002F58_004_000_004 {
-    /* 0x00 */ struct S1_unk_D_86002F58_004_000_004* unk_00[4];
-    /* 0x10 */ struct S1_unk_D_86002F58_004_000_00C* unk_10;
-    /* 0x14 */ S1_unk_D_86002F58_004_000_010* unk_14;
-} S1_unk_D_86002F58_004_000_004;
-
-typedef struct S1_unk_D_86002F58_004_000_00C_028 {
-    /* 0x00 */ char pad0[4];
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ char pad6[6];
-    /* 0x0C */ s32* unk_0C;
-    /* 0x10 */ s32* unk_10;
-} S1_unk_D_86002F58_004_000_00C_028;
-
-typedef S1_unk_D_86002F58_004_000_00C_028* (*S1_unk_D_86002F58_004_000_00C_028_func)(s32, s32);
-
-typedef struct S1_unk_D_86002F58_004_000_00C {
-    /* 0x00 */ S1_unk_D_86002F58_004_000_004 unk_00;
-    /* 0x18 */ char unk_18[0x10];
-    /* 0x28 */ S1_unk_D_86002F58_004_000_00C_028_func unk_28;
-} S1_unk_D_86002F58_004_000_00C;
-
-typedef struct S1_unk_D_86002F58_004_000_000 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ struct S1_unk_D_86002F58_004_000_000* unk_04;
-    /* 0x08 */ struct S1_unk_D_86002F58_004_000_000* unk_08;
-    /* 0x0C */ S1_unk_D_86002F58_004_000_00C* unk_0C;
-    /* 0x10 */ S1_unk_D_86002F58_004_000_010* unk_10;
-    /* 0x14 */ s32 unk_14;
-} S1_unk_D_86002F58_004_000_000;
-
-typedef struct S1_Vec3s {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-} S1_Vec3s;
-
-typedef struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} S1_Vec3f;
-
 typedef union S1_Color_RGBA8_u32 {
         u8 r, g, b, a;
     u32 rgba;
 } S1_Color_RGBA8_u32;
-
-typedef struct S1_unk_D_86002F58_004_000_040_004 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk02[0x2];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ u32 unk_0C;
-    /* 0x10 */ u32 unk_10;
-    /* 0x14 */ u32 unk_14;
-    /* 0x18 */ u32 unk_18;
-} S1_unk_D_86002F58_004_000_040_004;
 
 typedef struct S1_unk_D_86002F58_004_000_040 {
     /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
@@ -209,25 +92,13 @@ typedef struct S1_unk_D_86002F58_004_000_054 {
     /* 0x08 */ s16 unk_08;
 } S1_unk_D_86002F58_004_000_054;
 
-typedef float S1_MtxF_t[4][4];
-
 typedef struct S1_unk_D_86002F58_004_000_0A8 {
-    /* 0x04 */ S1_Vec3f unk_04;
+    /* 0x04 */ Vec3f unk_04;
 } S1_unk_D_86002F58_004_000_0A8;
 
 typedef struct {
     f32 unk_00[4];
 } Vec4;
-
-typedef struct {
-    u8 r, g, b, a;
-} Fragment67Color;
-
-typedef float MtxF_t[4][4];
-
-typedef struct { f32 x, y, z; } Vec3f;
-
-typedef struct { s16 x, y, z; } Vec3s;
 
 typedef struct {
     /* 0x00 */ u8 state; // 0 = reset counter, 1 = advancing, 2 = finished after frame 61
@@ -245,7 +116,6 @@ typedef struct {
     /* 0x60 */ f32 f60, f64, f68;
     /* 0x6C */ f32 f6C; // alpha of the top text
 } F67TextBlock;
-
 
 typedef struct unk_D_8291A7C0_000_004 {
     /* 0x000 */ u8 unk_000;
@@ -286,7 +156,6 @@ typedef struct unk_D_8291A7C0 {
     /* 0x1071 */ u8 unk_1071; // count of records activated by func_8290A5B0 and func_8290ABB0
 } unk_D_8291A7C0; // size = 0x1074
 
-
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -323,13 +192,6 @@ typedef struct {
 
 typedef struct { u16 unk_0; u16 angle; } Scene67Direction;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} SplineControlPoint;
-
-
 typedef struct unk_D_8291BC50 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -351,7 +213,6 @@ typedef struct unk_D_8291BC68 {
     s8 text[255];
     s8 revealed[255];
 } unk_D_8291BC68;
-
 
 typedef struct F67DisplayRecord {
     /* 0x00 */ s16 x, y;
@@ -396,7 +257,6 @@ typedef struct F67TextRow {
     s32 id;
     u8 padding[0x40];
 } F67TextRow;
-
 
 /* Function prototypes */
 void func_82900020(s32 arg0, s32 arg1);
@@ -579,7 +439,7 @@ void func_8290E014(void);
 void func_8290E040(f32* arg0, f32 arg1);
 void func_8290E0FC(f32* arg0, f32 arg1);
 void func_8290E1D8(f32* arg0, f32 arg1);
-void func_8290E2FC(f32 *arg0, SplineControlPoint *arg1, s16 arg2, s32 arg3);
+void func_8290E2FC(f32 *arg0, Vec3f *arg1, s16 arg2, s32 arg3);
 s32 func_8290E438(s32 arg0, s32 arg1);
 void func_8290E5F0(void);
 void func_8290E6D4(void);

@@ -112,8 +112,8 @@ s32 func_825001F8(s32 arg0, void *arg1)
   s16 color[2];
   s32 pad1; // FAKE: dummy local; without it prim/env move to sp+0x3C/sp+0x38 and the diff score is 84.
   s32 pad2; // FAKE: dummy local; without it prim/env move to sp+0x3C/sp+0x38 and the diff score is 84.
-  Func825001F8RGBA prim;
-  Func825001F8RGBA env;
+  Color_RGBA8 prim;
+  Color_RGBA8 env;
   // FAKE: address of the global pointer, used only for the five reads after the
   // D_82508D12 test. Reading D_82508F84 directly instead makes IDO keep one loaded
   // pointer and the function shrinks from 121 to 114 instructions (diff score 2995).
@@ -199,7 +199,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Four-byte colour word read as r, g, b, a by the G_SETENVCOLOR / G_SETPRIMCOLOR
 // packing macros. func_82500EF4, declared further down this file, gives the same
-// layout the name unk_func_82500EF4; the two typedefs can be merged once this
+// layout the name Color_RGBA8; the two typedefs can be merged once this
 // function sits next to that declaration.
 
 // The file defines ROUND_MAX only below this point, so a call would be emitted
@@ -220,8 +220,8 @@ void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, 
         x_offset = (arg2[0] - draw_width) / 2;
         y_offset = (arg2[1] - draw_height) / 2;
         gSPDisplayList(D_800D0510++, D_80094E78);
-        gDPSetEnvColor(D_800D0510++, ((unk_func_825004A4 *)arg4)->r, ((unk_func_825004A4 *)arg4)->g, ((unk_func_825004A4 *)arg4)->b, ((unk_func_825004A4 *)arg4)->a);
-        gDPSetPrimColor(D_800D0510++, 0, 0, ((unk_func_825004A4 *)arg5)->r, ((unk_func_825004A4 *)arg5)->g, ((unk_func_825004A4 *)arg5)->b, ((unk_func_825004A4 *)arg5)->a);
+        gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)arg4)->r, ((Color_RGBA8 *)arg4)->g, ((Color_RGBA8 *)arg4)->b, ((Color_RGBA8 *)arg4)->a);
+        gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)arg5)->r, ((Color_RGBA8 *)arg5)->g, ((Color_RGBA8 *)arg5)->b, ((Color_RGBA8 *)arg5)->a);
         if (arg6 != 0) {
             func_8004D1FC((u8 *)arg2);
             GfxRect_DrawTextured((s16)(arg0 + x_offset), (s16)(arg1 + y_offset), (s16)draw_width, (s16)draw_height, 0, 0,

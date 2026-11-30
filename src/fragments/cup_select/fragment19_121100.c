@@ -648,7 +648,7 @@ s32 func_823014EC(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         func_82302B8C(*(s16 *)(arg1 + 8) + *(s16 *)((u8 *)&D_82305E68[slot] + 0x52), *(s16 *)(arg1 + 0xA),
-                      *(s16 *)(arg1 + 0xC), *(s16 *)(arg1 + 0xE), (unk_func_82302B8C *)(entry + 2), *(s16 *)entry);
+                      *(s16 *)(arg1 + 0xC), *(s16 *)(arg1 + 0xE), (Color_RGB8 *)(entry + 2), *(s16 *)entry);
     }
     return 0;
 }
@@ -1085,8 +1085,8 @@ extern s32 func_82301638(s32, u8 *);
 extern s32 func_823016B4(s32, u8 *);
 extern s32 func_82301814(s32, u8 *);
 extern s32 D_82305EA8, D_82305EAC;
-extern unk_func_82302B8C D_82305BA0;
-extern unk_func_82302B8C D_82305BA4;
+extern Color_RGB8 D_82305BA0;
+extern Color_RGB8 D_82305BA4;
 extern F19Node D_82306860[];
 extern F19Node D_823068A0;
 extern F19Node D_823068B0[];
@@ -1096,8 +1096,8 @@ void func_82302320(s32 arg0, s32 arg1) {
     s32 i;
     void *node;
     s32 fl;
-    unk_func_82302B8C px = D_82305BA0;
-    unk_func_82302B8C py = D_82305BA4;
+    Color_RGB8 px = D_82305BA0;
+    Color_RGB8 py = D_82305BA4;
     s32 one;
     F19TransitionHeader *hdr = &sTransitionHeader;
     F19TransitionRows *rows = &sTransitionRows;
@@ -1240,7 +1240,7 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-void func_82302B8C(s32 x, s32 y, s32 width, s32 height, unk_func_82302B8C *color, s32 flip) {
+void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
     u8 *tex;
     f32 scale;
     s32 s;

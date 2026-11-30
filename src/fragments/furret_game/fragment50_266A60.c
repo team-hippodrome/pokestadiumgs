@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment50.h"
 
-
 extern void *D_8620E198;
 extern void *D_87F119DC;
 extern void StageContext_SetClearColor(s32);
@@ -18,7 +17,6 @@ void func_86200020_padding(void) {}
 
 /* mkdraft:func_86200080 begin */
 
-
 void func_86200080(s32 arg0, u8 *arg1) {
     s32 node_index;
     s32 point_index;
@@ -28,7 +26,7 @@ void func_86200080(s32 arg0, u8 *arg1) {
     for (node_index = 0; node_index < *(s32 *)(arg1 + 8); node_index++, node++) {
         point_index = 0;
         while (point_index != 3) {
-            F86200080Vec *point = &((F86200080Vec *)*(u32 *)arg1)[node->indices[point_index]];
+            Vec3f *point = &((Vec3f *)*(u32 *)arg1)[node->indices[point_index]];
 
             point_index++;
             arg0 += 0x10;
@@ -68,7 +66,6 @@ void func_862002A4(void) {
 extern Gfx *D_800D0510;
 extern void *D_8620E198;
 extern void func_8003CD84(void);
-
 
 void func_86200344(s32 arg0, s32 arg1) {
     s32 i;
@@ -123,7 +120,6 @@ extern void Vec3f_CrossProductFromPoints(f32 *, f32 *, f32 *, f32 *);
 extern void func_80035A10(f32 *);
 
 void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
-    struct Point { f32 x; f32 y; f32 z; };
     struct Record {
         f32 x; f32 y; f32 z; f32 w;
         u8 index0; u8 index1; u8 index2; u8 pad;
@@ -145,9 +141,9 @@ void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
             ((struct Record *)(u32)arg1)->y = cross[1];
             ((struct Record *)(u32)arg1)->z = cross[2];
             ((struct Record *)(u32)arg1)->w =
-                -((((struct Record *)(u32)arg1)->x * ((struct Point *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].x) +
-                  (((struct Record *)(u32)arg1)->y * ((struct Point *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].y) +
-                  (((struct Record *)(u32)arg1)->z * ((struct Point *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].z));
+                -((((struct Record *)(u32)arg1)->x * ((Vec3f *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].x) +
+                  (((struct Record *)(u32)arg1)->y * ((Vec3f *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].y) +
+                  (((struct Record *)(u32)arg1)->z * ((Vec3f *)(u32)arg0)[((struct Record *)(u32)arg1)->index0].z));
             arg1 += 0x14;
             i += 1;
         } while (i != arg2);
@@ -216,7 +212,6 @@ void func_862007FC_padding(void) {}
 
 extern s32 Geometry_IsPointInTriangleXZ(f32, f32, f32, f32, f32, f32, f32, f32);
 
-
 s32 func_86200870(void *arg0) {
     s32 index;
     s32 i;
@@ -269,7 +264,7 @@ extern s32 func_86207A80(f32, f32, f32, f32, f32, f32, f32, f32);
 s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third) {
     s32 result;
     f32 distance;
-    CollisionDirection3 direction;
+    Vec3f direction;
     f32 hit_x, hit_z;
     result = 0;
     direction.x = -plane[0];
@@ -286,7 +281,7 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
 
 extern void func_800277F0(u32, void *);
 extern void * D_8620E198;
-void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Candidate86200AD4Vec *arg2, Candidate86200AD4Vec *arg3, f32 arg4) {
+void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4) {
     f32 temp_fv0;
     f32 temp_fv1;
 
@@ -382,7 +377,6 @@ void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4) 
 #undef KA
 #undef KC
 
-
 void func_862012F8(void) {
 }
 
@@ -415,8 +409,7 @@ void func_86201300(void *arg0, void *arg1) {
 
 extern f32 func_86207EB0();
 void func_86201418(s32 arg0, s32 arg1, void *arg2) {
-    struct Point { f32 x; f32 y; f32 z; };
-    struct Point direction;
+    Vec3f direction;
     u8 pad[0x80];
     f32 distance;
 
@@ -424,9 +417,9 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     direction.z = 0.0f;
     direction.y = -1.0f;
     distance = func_86207EB0(arg0, arg2, &direction);
-    *(f32 *)((u8 *)arg1 + 0x48) = ((struct Point *)arg2)->x;
-    *(f32 *)((u8 *)arg1 + 0x4C) = ((struct Point *)arg2)->y + direction.y * distance;
-    *(f32 *)((u8 *)arg1 + 0x50) = ((struct Point *)arg2)->z;
+    *(f32 *)((u8 *)arg1 + 0x48) = ((Vec3f *)arg2)->x;
+    *(f32 *)((u8 *)arg1 + 0x4C) = ((Vec3f *)arg2)->y + direction.y * distance;
+    *(f32 *)((u8 *)arg1 + 0x50) = ((Vec3f *)arg2)->z;
 }
 
 extern void *D_87F119D8;
@@ -496,7 +489,6 @@ void func_86201620(void) {
 
 extern u32 func_8003570C(void);
 
-
 // Shuffles order[0..3] (initially 0, 1, 2, 3) with up to ten random swaps, then clears unk73BB8.
 void func_8620169C(void) {
     s32 i;
@@ -541,7 +533,6 @@ extern void *D_8620E198;
 extern void *D_87F119DC;
 extern s32 SceneMotion_IsCrossXZNonnegative(f32, f32, f32, f32);
 extern void func_80027A28(u16, u8);
-
 
 void func_862017F8(void *arg0) {
     s32 index;
@@ -693,7 +684,6 @@ extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void *D_8620E198;
 
-
 void func_86201E70(s32 arg0) {
     void *data;
     s32 value;
@@ -757,7 +747,7 @@ void func_86201E70(s32 arg0) {
             *(f32 *)((u8 *)data + 0x58) =
             *(f32 *)((u8 *)data + 0x5C) =
               *(f32 *)(child + 0x34) * (*(f32 *)((u8 *)D_8620E198 + 0x64) * 0.75f);
-            *(E86201E70Vec *)(child + 0x0) = *(E86201E70Vec *)((u8 *)data + 0x48);
+            *(Vec3f *)(child + 0x0) = *(Vec3f *)((u8 *)data + 0x48);
             *(f32 *)(child + 0x0C) = 0.0f;
             *(f32 *)(child + 0x10) = 0.0f;
             *(f32 *)(child + 0x14) = 0.0f;
@@ -769,7 +759,7 @@ void func_86201E70(s32 arg0) {
             *(f32 *)(child + 0x2C) = 0.0f;
             *(s32 *)(child + 0x30) = arg0;
             *(f32 *)(child + 0x48) = 0.0f;
-            *(E86201E70Vec *)(child + 0x3C) = *(E86201E70Vec *)((u8 *)data + 0x48);
+            *(Vec3f *)(child + 0x3C) = *(Vec3f *)((u8 *)data + 0x48);
             func_8003F1DC((u8 *)data + 0x24);
             func_8003F114((u8 *)data + 0x24, 0, -1, value);
             *(u8 *)((u8 *)data + 0x26) |= 0x10;
@@ -777,7 +767,6 @@ void func_86201E70(s32 arg0) {
     }
 }
 /* mkdraft:func_86201E70 end */
-
 
 void func_8620218C(void *a0, void *a1) {
     u8 *arg0 = a0;
@@ -787,8 +776,8 @@ void func_8620218C(void *a0, void *a1) {
     f32 r;
     Body8620218C *a;
     Body8620218C *b;
-    V3_8620218C n;
-    V3_8620218C p;
+    Vec3f n;
+    Vec3f p;
     f32 dx, dy, dz;
     f32 k;
     f32 s;
@@ -896,7 +885,6 @@ extern void *D_8620E198;
 //!bug: the switch has no default. A selector outside 0..3 leaves src uninitialized, so the
 // 16-byte copy below reads whatever that frame slot holds.
 
-
 void func_862026C8(void) {
     s32 i;
     s32 count;
@@ -968,7 +956,6 @@ extern u8 D_86208F28[];
 // and last of those bytes are then exchanged, and when the byte at +0x60 is nonzero they
 // are exchanged up to 40 more times in pairs picked by func_8003570C.
 
-
 void func_862028F0(void) {
     s32 slot;
     s32 swap_count;
@@ -1021,7 +1008,6 @@ extern void *D_8620E198;
 // timing (refresh rate based) and the camera pivot. 2708.0f is the named
 // rodata float D_8620E088; it must stay a literal here - a const global lands
 // in .data and an extern has no definition left once this .s is dropped.
-
 
 void func_86202AC4(void) {
     s32 i;
@@ -1101,7 +1087,6 @@ void func_86202C14(void) {
     *(f32 *)((u8 *)D_8620E198 + 0xE0) = 10.0f;
 }
 
-
 extern void func_87F0C650(void *);
 
 extern void func_87F0C694(void *, s32);
@@ -1138,19 +1123,15 @@ extern void func_87F02CB0(void *,s32);
 
 extern void func_87F0252C(void *,void *,void *,s32);
 
-
 extern void func_87F029B8(void *,s32);
 
 extern void func_87F0D48C(void *,void *,s32);
 
-
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
-
 
 extern void StageFade_StartFromOpaque(s32);
 
 extern void func_87F00688(void);
-
 
 void func_86202E94(void) {
 s32 i;
@@ -1239,7 +1220,6 @@ extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
 // Entry in the array at D+0x728BC; the flag word sits at +0xC and consecutive
 // entries are 0x18C apart.
-
 
 s32 func_8620392C(void) {
     s32 i;
@@ -1331,7 +1311,7 @@ void SceneMotion_CopyNodePositionsToModels(void) {
     node = *(u8 **)((u8 *)D_8620E198 + 384);
     while (node != 0) {
         model = *(u8 **)(node + 32);
-        *(NodePositionVector *)(model + 60) = *(NodePositionVector *)(node + 72);
+        *(Vec3f *)(model + 60) = *(Vec3f *)(node + 72);
         node = *(u8 **)(node + 4);
     }
 }
@@ -1583,7 +1563,6 @@ extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void func_80028118(s32);
 extern void func_800279C4(s32);
-
 
 void func_86204A9C(void) {
     s32 value;

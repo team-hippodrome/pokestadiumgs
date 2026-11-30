@@ -327,7 +327,7 @@ extern void func_8004D5B8(s32, s32, s32, const char *, ...);
 extern void func_88000FC4(s32, s32, s32, s32, s16, s16);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
-extern void func_88002820(s16, s16, s8, u8 **, u16, s16, F29TextMask *);
+extern void func_88002820(s16, s16, s8, u8 **, u16, s16, F31TextMask *);
 extern void func_800499EC(void);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 extern void func_8004B314(s32, s32, s32, s32);
@@ -372,12 +372,12 @@ void LabPC_DrawListChoiceDialog(void) {
     if (*(s16 *)((u8 *)D_88234950 + 16) == 1 || *(s16 *)((u8 *)D_88234950 + 16) == 2) {
         func_88002820(*(s16 *)(*(u8 **)((u8 *)D_88234950 + 8) + 12) + 24,
             *(s16 *)(*(u8 **)((u8 *)D_88234950 + 8) + 14) + 11, 0,
-            *(u8 ***)list, *(u16 *)(list + 4), *(s16 *)((u8 *)D_88234950 + 0x5A), (F29TextMask *)(list + 8));
+            *(u8 ***)list, *(u16 *)(list + 4), *(s16 *)((u8 *)D_88234950 + 0x5A), (F31TextMask *)(list + 8));
     }
     x = *(s16 *)(*(u8 **)((u8 *)D_88234950 + 4) + 12) + 15;
     y = *(s16 *)(*(u8 **)((u8 *)D_88234950 + 4) + 14) + 13;
     func_800496A4(8, 1);
-    func_88002820(x, y, 0, (u8 **)((u8 *)D_88234950 + 0x20), 3, 6, (F29TextMask *)((u8 *)D_88234950 + 20));
+    func_88002820(x, y, 0, (u8 **)((u8 *)D_88234950 + 0x20), 3, 6, (F31TextMask *)((u8 *)D_88234950 + 20));
     func_800499EC();
     cursor_y = y;
     func_880009A8(*(s32 *)((u8 *)D_88234950 + 12), x, (cursor_y += 26 * *(s16 *)((u8 *)D_88234950 + 16)),
@@ -419,8 +419,8 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
         ((LabPCListChoiceState *)D_88234950)->unk_14 = 1;
         ((LabPCListChoiceState *)D_88234950)->unk_1C[0] = 1;
         ((LabPCListChoiceState *)D_88234950)->unk_10 = 1;
-        Color_SetRGB((Color3573C *)rgb, 220, 220, 180);
-    } else Color_SetRGB((Color3573C *)rgb, 150, 150, 130);
+        Color_SetRGB((Color_RGBA8 *)rgb, 220, 220, 180);
+    } else Color_SetRGB((Color_RGBA8 *)rgb, 150, 150, 130);
     for (i = 0; i < 3; i++) {
         ((LabPCListChoiceState *)D_88234950)->unk_20[i] = func_8004C874(32, i + 16);
     }

@@ -45,15 +45,15 @@ void *func_8004B7A4(s32 arg0) {
     return result;
 }
 
-extern FleetVec3f4C2E0 D_800948D0;
-extern FleetVec3f4C2E0 *Vec3f_FromVec3s(FleetVec3f4C2E0 *, FleetVec3s4C2E0 *);
-extern FleetVec3s4C2E0 *Vec3s_FromVec3f(FleetVec3s4C2E0 *, FleetVec3f4C2E0 *);
+extern Vec3f D_800948D0;
+extern Vec3f *Vec3f_FromVec3s(Vec3f *, Vec3s *);
+extern Vec3s *Vec3s_FromVec3f(Vec3s *, Vec3f *);
 extern s32 func_8004B754(s32 a);
-s32 func_8004B7E0(s32 arg0, FleetVec3f4C2E0 *arg1) {
+s32 func_8004B7E0(s32 arg0, Vec3f *arg1) {
     s32 result = 0;
     s32 value;
     u32 packed;
-    FleetVec3s4C2E0 vec;
+    Vec3s vec;
     value = func_8004B754(arg0);
     *arg1 = D_800948D0;
     if (value >= 0) {
@@ -173,11 +173,11 @@ s16 func_8004BB58(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_8004BBA8(s32 arg0, s32 arg1, FleetVec3f4C2E0 *arg2) {
+s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2) {
     s32 result = 0;
     s32 value;
     u32 packed;
-    FleetVec3s4C2E0 vec;
+    Vec3s vec;
 
     value = func_8004B754(arg1);
     *arg2 = D_800948D0;
@@ -203,9 +203,9 @@ s32 func_8004BC6C(s32 arg0, s32 arg1) {
 extern s32 func_8004B754(s32 a);
 void func_8004BCBC(s32 arg0, s32 arg1) {
     s32 value = func_8004B754(arg0);
-    struct { FleetVec3s4C2E0 vec; s16 pad[3]; } storage;
+    struct { Vec3s vec; s16 pad[3]; } storage;
     if (value >= 0) {
-        Vec3s_FromVec3f(&storage.vec, (FleetVec3f4C2E0 *)(u32)arg1);
+        Vec3s_FromVec3f(&storage.vec, (Vec3f *)(u32)arg1);
         *((s32 *)(D_801270BC + (value << 4))) =
             ((((unsigned short)(storage.vec.x ^ 0)) << 22) |
              ((storage.vec.y & 0xFFF) << 10)) | (storage.vec.z & 0x3FF);
@@ -276,9 +276,9 @@ void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2) {
 extern s32 func_8004B754(s32 a);
 void func_8004BF3C(s32 arg0, s32 arg1, s32 arg2) {
     s32 value = func_8004B754(arg1);
-    struct { FleetVec3s4C2E0 vec; s16 pad[3]; } storage;
+    struct { Vec3s vec; s16 pad[3]; } storage;
     if ((arg0 != 0) && (value >= 0)) {
-        Vec3s_FromVec3f(&storage.vec, (FleetVec3f4C2E0 *)(u32)arg2);
+        Vec3s_FromVec3f(&storage.vec, (Vec3f *)(u32)arg2);
         *((s32 *)((value * 0xC) + (u8 *)(u32)arg0 + 4)) =
             ((((unsigned short)(storage.vec.x ^ 0)) << 22) |
              ((storage.vec.y & 0xFFF) << 10)) | (storage.vec.z & 0x3FF);

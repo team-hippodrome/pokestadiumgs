@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_func_84201620 {
     u8 unk_00;
     u8 unk_01;
@@ -90,16 +89,7 @@ typedef struct Fragment80BattleTeam {
 
 typedef char Fragment80BattleRecordSizes[(sizeof(Fragment80BattleRecord)==88 && sizeof(Fragment80BattleTeam)==1248) ? 1 : -1];
 
-typedef struct Fragment80WeaknessMember { u32 words[22]; } Fragment80WeaknessMember;
-
-typedef struct Fragment80WeaknessTeam {
-    u8 unk00[0x18];
-    Fragment80WeaknessMember members[6];
-    u8 unk228[0x2B8];
-} Fragment80WeaknessTeam;
-
-typedef char Fragment80WeaknessTeamSize[sizeof(Fragment80WeaknessTeam)==0x4E0 ? 1 : -1];
-
+typedef char Fragment80WeaknessTeamSize[sizeof(Fragment80MatchupTeam)==0x4E0 ? 1 : -1];
 
 /* Function prototypes */
 s32 fragment80_main(const u8 *arg0);

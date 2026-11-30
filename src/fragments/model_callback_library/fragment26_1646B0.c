@@ -37,7 +37,7 @@ void func_81005E00(Gfx *gfx, u32 *arg1) {
 
 extern Gfx *Gfx_AllocDisplayList(s32);
 
-void func_81005F38(s32 arg0, Func81005F38State *state) {
+void func_81005F38(s32 arg0, Func81003A74State *state) {
     Gfx *gfx;
     u32 *addresses;
 

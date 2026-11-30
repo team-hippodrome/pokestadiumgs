@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef u8 *(*Func87C01730Callback)(s32, s32);
 
 typedef struct {
@@ -20,8 +19,6 @@ typedef struct unk_func_87C02488 {
 struct Block32 {
     s32 words[8];
 };
-
-typedef struct F48Vec3f { f32 x, y, z; } F48Vec3f;
 
 typedef union F48MtxF {
     f32 mf[4][4];
@@ -52,9 +49,9 @@ typedef struct F48CameraView {
     f32 (*view_matrix)[4];
     f32 view[4][4];
     LookAt *look_at;
-    F48Vec3f eye;
-    F48Vec3f at;
-    F48Vec3f up;
+    Vec3f eye;
+    Vec3f at;
+    Vec3f up;
 } F48CameraView;
 
 typedef struct F48Camera {
@@ -65,13 +62,6 @@ typedef struct F48Camera {
     f32 left, right, bottom, top, ortho_near, ortho_far, ortho_scale;
     F48CameraView camera;
 } F48Camera;
-
-typedef struct unk_func_87C039D4 {
-    f32 x;
-    f32 y;
-    f32 z;
-} unk_func_87C039D4;
-
 
 /* Function prototypes */
 f64 func_87C00090(f64 arg0, f64 arg1, f64 arg4);
@@ -160,8 +150,8 @@ void * func_87C03370(s32 arg0, s32 arg1);
 s32 func_87C0379C(u8 *arg0);
 void func_87C037B0(void);
 void func_87C037B0_padding(void);
-f32 func_87C039D4(u8 *arg0, unk_func_87C039D4 *arg1, f32 *arg2);
+f32 func_87C039D4(u8 *arg0, Vec3f *arg1, f32 *arg2);
 f32 func_87C03B10(u8 *arg0, f32 *arg1);
-void func_87C03B60(u8 *arg0, unk_func_87C039D4 *arg1, s8 *arg2);
+void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);
 
 #endif // _FRAGMENT48_H_

@@ -604,7 +604,7 @@ s32 func_8006AF28(s32 arg0, void *arg1) {
         base = (s32)*(s32 *)((u8 *)(u32)D_8009DF70 + 0x1C);
         if (base != 0) {
             dst = (u8 *)(u32)base + arg0 * 0x4E0;
-            *(U4F *)(dst + 0x498) = *(U4F *)arg1;
+            *(U4A *)(dst + 0x498) = *(U4A *)arg1;
             dst[0x11] = 1;
             result = 1;
         }
@@ -1315,7 +1315,7 @@ s32 func_8006CDA0(u8 *arg0,u8 *arg1) {
   for(offset=0; offset!=0x240; offset+=0x60) {
             dst=*(u8 **)((u8 *)(u32)D_8009DF70+0x24)+offset;
             _bzero(dst,0x60);
-            *(CopyCDA0C *)dst=*(CopyCDA0C *)src;
+            *(CopyCC18Phase2B *)dst=*(CopyCC18Phase2B *)src;
             src+=0x58;
         }
  }

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct Fragment22ModelPreview {
     u16 flags, clear_color;
     s16 width, height;
@@ -38,8 +37,6 @@ typedef struct Fragment22GraphNode {
     void *unk_14;
 } Fragment22GraphNode;
 
-typedef struct Fragment22Vec3f { f32 x, y, z; } Fragment22Vec3f;
-
 typedef struct Fragment22Camera {
     Fragment22GraphNode node;
     Vp *viewport;
@@ -52,21 +49,8 @@ typedef struct Fragment22Camera {
     f32 (*view_matrix)[4];
     f32 view[4][4];
     LookAt *look_at;
-    Fragment22Vec3f eye, at, up;
+    Vec3f eye, at, up;
 } Fragment22Camera;
-
-typedef struct Fragment22BackgroundTexture {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} Fragment22BackgroundTexture;
-
-typedef struct Fragment22RowPoint {
-    s16 x;
-    s16 y;
-} Fragment22RowPoint;
 
 typedef struct Fragment22RowEntry {
     s16 kind;
@@ -76,10 +60,10 @@ typedef struct Fragment22RowEntry {
     s16 counter;
     s16 width;
     s16 alpha;
-    Fragment22RowPoint layout_position;
-    Fragment22RowPoint position;
-    Fragment22RowPoint animation_start;
-    Fragment22RowPoint animation_target;
+    Vec2s layout_position;
+    Vec2s position;
+    Vec2s animation_start;
+    Vec2s animation_target;
     s16 unk_1e;
     s16 selection;
     s16 option_count;
@@ -89,13 +73,6 @@ typedef struct Fragment22RowEntry {
 typedef struct Fragment22RowOptionCounts {
     s16 values[5];
 } Fragment22RowOptionCounts;
-
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-} Quad800548C4;
 
 typedef struct Fragment22Menu {
     s16 unk_00;
@@ -125,15 +102,6 @@ typedef struct Fragment22RowSelection {
     s16 selection;
     s16 count;
 } Fragment22RowSelection;
-
-typedef struct Fragment22TextureHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} Fragment22TextureHeader;
-
 
 /* Function prototypes */
 void func_82700020(void *arg0);

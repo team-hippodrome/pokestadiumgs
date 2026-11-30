@@ -108,8 +108,8 @@ void func_82204488(s16 *arg0) {
 }
 
 
-extern Color3_82204494 D_8220DB94;
-extern Color3_82204494 D_8220DB98;
+extern Color_RGB8 D_8220DB94;
+extern Color_RGB8 D_8220DB98;
 
 #define ROUND_82204494(x) (s32)((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -128,8 +128,8 @@ void func_82204494(arg0, arg1)
     f32 alpha = 0.0f;
     f32 blend = 0.0f;
     u8 *dst = arg1; // keeps arg1 in a1
-    Color3_82204494 from = D_8220DB94;
-    Color3_82204494 to = D_8220DB98;
+    Color_RGB8 from = D_8220DB94;
+    Color_RGB8 to = D_8220DB98;
 
     if ((*pp)[0] != 0) {
         s32 a = D_8220DB9C; // read before the counter store, as in retail

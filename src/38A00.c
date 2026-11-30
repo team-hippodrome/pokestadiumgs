@@ -403,7 +403,7 @@ void *func_8003899C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
 
 void *GeoNode_CreateDisplayListMatrixFromTransform(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     f32 temp[4][4];
-    MtxF_SetRotationTranslationF(temp, (Vec3f35784 *)arg4, (Vec3s35AA0 *)arg5);
+    MtxF_SetRotationTranslationF(temp, (Vec3f *)arg4, (Vec3s *)arg5);
     func_8003899C(arg0, arg1, arg2, arg3, temp);
 }
 

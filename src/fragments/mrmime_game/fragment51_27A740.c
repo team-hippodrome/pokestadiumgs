@@ -40,8 +40,8 @@ s32 func_86304920(f32 point_x, f32 point_z, f32 first_x, f32 first_z,
 
 extern f32 func_87D0059C(f32 *, f32 *);
 
-s32 func_86304ACC(void *arg0, unk_func_86304ACC *arg1,
-                unk_func_86304ACC *arg2, unk_func_86304ACC *arg3, f32 *arg4) {
+s32 func_86304ACC(void *arg0, Vec2f *arg1,
+                Vec2f *arg2, Vec2f *arg3, f32 *arg4) {
     s32 result = 0;
 
     arg3->x = *(f32 *)((u8 *)arg0 + 72) - arg1->x;
@@ -59,11 +59,11 @@ s32 func_86304ACC(void *arg0, unk_func_86304ACC *arg1,
     return result;
 }
 
-extern s32 func_87D00670(unk_func_86304ACC *, unk_func_86304ACC *, f32 *,
-                         unk_func_86304ACC *, unk_func_86304ACC *, f32 *);
-s32 func_86304B98(void *arg0, unk_func_86304ACC *arg1, unk_func_86304ACC *arg2,
-                  unk_func_86304ACC *arg3, f32 *arg4, f32 *arg5) {
-    unk_func_86304ACC sp30;
+extern s32 func_87D00670(Vec2f *, Vec2f *, f32 *,
+                         Vec2f *, Vec2f *, f32 *);
+s32 func_86304B98(void *arg0, Vec2f *arg1, Vec2f *arg2,
+                  Vec2f *arg3, f32 *arg4, f32 *arg5) {
+    Vec2f sp30;
     f32 sp2C;
     s32 result;
 
@@ -85,15 +85,15 @@ s32 func_86304B98(void *arg0, unk_func_86304ACC *arg1, unk_func_86304ACC *arg2,
 }
 
 /* mkdraft:func_86304CA8 begin */
-s32 func_86304CA8(void *arg0, unk_func_86304ACC *arg1, unk_func_86304ACC *arg2,
-                  unk_func_86304ACC *arg3, unk_func_86304ACC *arg4,
+s32 func_86304CA8(void *arg0, Vec2f *arg1, Vec2f *arg2,
+                  Vec2f *arg3, Vec2f *arg4,
                   f32 *arg5, f32 *arg6) {
     f32 sp44;
     f32 sp40;
     f64 unused; // FAKE: unreferenced local puts sp40/sp44 at 0x40/0x44 (score 156 without it)
-    unk_func_86304ACC sp30;
+    Vec2f sp30;
     s32 result;
-    unk_func_86304ACC sp24;
+    Vec2f sp24;
 
     sp24.x = *(f32 *)((u8 *)arg0 + 72);
     sp24.y = *(f32 *)((u8 *)arg0 + 76);

@@ -3,14 +3,6 @@
 
 #include "global.h"
 
-
-typedef struct S1_unk_D_800A7440 {
-	/* 0x00 */ s16 x1;
-	/* 0x02 */ s16 y1;
-	/* 0x04 */ s16 x2;
-	/* 0x06 */ s16 y2;
-} S1_unk_D_800A7440;
-
 typedef struct S1_unk_D_80068BB0 {
 	/* 0x00 */ u16 fmt;
 	/* 0x02 */ u16 size;
@@ -19,9 +11,6 @@ typedef struct S1_unk_D_80068BB0 {
 	/* 0x08 */ u8* img_p;
 	/* 0x0C */ struct S1_unk_D_80068BB0* depth_p;
 } S1_unk_D_80068BB0;
-
-typedef struct { u16 fmt; u16 size; u16 width; u16 height; u8 *img_p; void *depth_p; } GfxImage;
-
 
 /* Function prototypes */
 S1_unk_D_800A7440* GfxRect_SetBounds(S1_unk_D_800A7440* arg0, s16 x1, s16 y1, s16 x2, s16 y2);

@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment47.h"
 
-
 const s16 D_8600D990[4][2] = { {22, 19}, {270, 19}, {22, 202}, {270, 202} };
 const s16 D_8600D9A0[8] = {6, 7, 8, 9, 2, 3, 4, 5};
 const s16 D_8600D9B0[4][2] = { {50, 22}, {254, 22}, {50, 203}, {254, 205} };
@@ -198,9 +197,8 @@ void func_8600AB6C(s32 slot, s32 variant, void *context) {
 
 extern void func_87F06240(s32, s32, f32, f32, s32);
 void func_8600ACC4(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4) {
-    struct ACC4Color { u8 r, g, b, a; };
-    gDPSetPrimColor(D_800D0510++, 0, 0, ((struct ACC4Color *)arg3)->r, ((struct ACC4Color *)arg3)->g, ((struct ACC4Color *)arg3)->b, ((struct ACC4Color *)arg3)->a);
-    gDPSetEnvColor(D_800D0510++, ((struct ACC4Color *)arg4)->r, ((struct ACC4Color *)arg4)->g, ((struct ACC4Color *)arg4)->b, 0xFF);
+    gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)arg3)->r, ((Color_RGBA8 *)arg3)->g, ((Color_RGBA8 *)arg3)->b, ((Color_RGBA8 *)arg3)->a);
+    gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)arg4)->r, ((Color_RGBA8 *)arg4)->g, ((Color_RGBA8 *)arg4)->b, 0xFF);
     if ((s32)arg0 >= 100) {
         func_87F06240(arg1 + 9, arg2 + 4, 0.7f, 0.61f, (s32)arg0 / 10);
         func_87F06240(arg1 + 25, arg2 + 4, 0.7f, 0.61f, (s32)arg0);

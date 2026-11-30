@@ -8,7 +8,7 @@
 extern u32 Gfx_AllocDisplayList(s32);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
 extern void func_80070C14(f32 *, f32 *, f32 *);
-Gfx* func_84163380(Gfx* arg0, Func841Vec3f* arg1, Func841Vec3f* arg2, Func841Vec3f* arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {
+Gfx* func_84163380(Gfx* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {
     s32 i;
     Vtx* sp1E8;
     s32 pad[2];

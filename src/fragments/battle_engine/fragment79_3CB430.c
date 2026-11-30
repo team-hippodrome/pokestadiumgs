@@ -74,7 +74,7 @@ s32 Strip400_Update(s32 alternate_anchor) {
     f32 anchor_z;
     f32 extent;
     s16 age;
-    Fragment79StripAnchor anchor;
+    Vec3f anchor;
 
     state->unk_00++;
     if (state->unk_06 < state->unk_00) {
@@ -240,8 +240,8 @@ void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 typ
     Fragment79RadialNode *node;
     s32 i;
     s32 j;
-    Fragment79RadialVector position;
-    Fragment79RadialVector velocity;
+    Vec3f position;
+    Vec3f velocity;
 
     position.x = x;
     position.y = y;
@@ -291,8 +291,8 @@ void Radial20_StartYVelocityWave(
     Fragment79RadialNode *node;
     s32 i;
     s32 j;
-    Fragment79RadialVector position;
-    Fragment79RadialVector velocity;
+    Vec3f position;
+    Vec3f velocity;
     s32 phase1;
     s32 period1;
     s32 seed2;
@@ -354,8 +354,8 @@ void Radial20_StartZVelocityWave(
     Fragment79RadialNode *node;
     s32 i;
     s32 j;
-    Fragment79RadialVector position;
-    Fragment79RadialVector velocity;
+    Vec3f position;
+    Vec3f velocity;
     s32 phase1;
     s32 period1;
     s32 seed2;
@@ -417,8 +417,8 @@ void Radial20_StartPositionWaves(
     Fragment79RadialNode *node;
     s32 i;
     s32 j;
-    Fragment79RadialVector position;
-    Fragment79RadialVector velocity;
+    Vec3f position;
+    Vec3f velocity;
     s32 period2;
     s32 seed1;
     s32 seed2;
@@ -473,10 +473,10 @@ void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 a
 }
 
 void Radial20_UpdateNodes(Fragment79RadialState *state) {
-    Fragment79RadialVector *anchor_position;
+    Vec3f *anchor_position;
     Fragment79RadialNode *node;
     s32 i;
-    Fragment79RadialVector anchor;
+    Vec3f anchor;
 
     anchor_position = &anchor;
     func_84109780(anchor_position);
@@ -602,7 +602,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
     Fragment79RadialRenderState *state;
     Fragment79RadialNode *node;
     Vtx* vertex;
-    Fragment79RadialVector offset;
+    Vec3f offset;
 
     state = (Fragment79RadialRenderState *)(D_84187530 + 0x3C8);
 

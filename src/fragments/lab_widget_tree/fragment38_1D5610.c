@@ -795,7 +795,7 @@ void func_88902624(s32 mode, u8 *pokemon, s8 level) {
     }
 }
 
-extern LabPCControllerColor *Color_SetRGB(LabPCControllerColor *, u8, u8, u8);
+extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern void func_80042F94(void *, void *);
 extern void Audio_InitializeBufferMemory(void *);
 extern u8 D_880068C0[];
@@ -813,13 +813,13 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
     if (kind == 0) {
         *(s8 *)(D_88904190 + 301) = -26;
         *(s8 *)(D_88904190 + 302) = -57;
-        Color_SetRGB((LabPCControllerColor *)(D_88904190 + 297), 230, 255, 240);
+        Color_SetRGB((Color_RGBA8 *)(D_88904190 + 297), 230, 255, 240);
         *(s32 *)(D_88904190 + 328) = 2;
         *(s32 *)(D_88904190 + 332) = 3;
     } else {
         *(s8 *)(D_88904190 + 301) = 8;
         *(s8 *)(D_88904190 + 302) = 0;
-        Color_SetRGB((LabPCControllerColor *)(D_88904190 + 297), 220, 220, 180);
+        Color_SetRGB((Color_RGBA8 *)(D_88904190 + 297), 220, 220, 180);
         *(s32 *)(D_88904190 + 328) = 71;
         *(s32 *)(D_88904190 + 332) = 72;
     }

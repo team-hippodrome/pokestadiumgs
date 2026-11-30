@@ -62,7 +62,7 @@ void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
 }
 
 
-void func_800039C8(S1_UnkStruct80001380jpeg *arg0, void *arg1) {
+void func_800039C8(S1_UnkStruct80001380 *arg0, void *arg1) {
     arg0->task.t.type = 4;
     arg0->task.t.flags = 0;
     arg0->task.t.ucode_boot = (u64 *)D_800851A0;
@@ -123,18 +123,9 @@ void Jpeg_BuildDspOutput(S1_unk_func_80003680_sp90* arg0, u8(arg1)[2][0x80], S1_
     arg0->outputBufferC = (u32)&arg1[1] & 0x1FFFFFFF;
 }
 
-typedef struct S1_UnkStruct80001380 S1_UnkStruct80001380;
 typedef struct S1_unk_func_80003680_sp60 S1_unk_func_80003680_sp60;
 typedef struct S1_unk_func_80003680_sp27 S1_unk_func_80003680_sp27;
 typedef struct S1_JpegHuffmanTable S1_JpegHuffmanTable;
-struct S1_UnkStruct80001380 {
-      OSMesg mesg;
-      OSMesgQueue queue;
-      u16 state;
-      u16 notifyFlag;
-      OSTask task;
-      char unk60[0x8];
-};
 struct S1_unk_func_80003680_sp60 {
       s32 readOffset;
       u8 bitCount;

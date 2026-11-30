@@ -275,7 +275,7 @@ extern s32 func_80026098(void);
 extern void func_80064D28(void);
 
 
-extern PreviewRotation D_800948DC;
+extern Vec3s D_800948DC;
 
 // Species preview loop. Button input is ignored while the GB audio channel mask is nonzero
 // and for three more frames after it becomes 0; then B (0x4000) queues sound 0x48 and exits,
@@ -314,7 +314,7 @@ void func_8840104C(void) {
             }
             D_884017E0->countdown = 0;
             D_884017E0->rotationStep = 256;
-            *(PreviewRotation *)(D_884017E0->model + 0x1E) = D_800948DC;
+            *(Vec3s *)(D_884017E0->model + 0x1E) = D_800948DC;
         }
         func_88400610();
     } while (exitRequested == 0);

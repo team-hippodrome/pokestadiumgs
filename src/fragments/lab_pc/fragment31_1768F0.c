@@ -209,7 +209,7 @@ void func_88203ED8(u8 *entry, s32 list) {
     LabPCStorageList *storage = &D_88234630[list];
 
     if (storage->count != storage->capacity) {
-        ((unk_func_88203ED8 *)storage->entries)[storage->count] = *(unk_func_88203ED8 *)entry;
+        ((unk_88201420_rec *)storage->entries)[storage->count] = *(unk_88201420_rec *)entry;
         storage->count++;
         storage->changed = 1;
         func_88203A58(entry);

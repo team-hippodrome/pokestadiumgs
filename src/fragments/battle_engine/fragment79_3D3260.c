@@ -40,8 +40,8 @@ void FourStreamTrail_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
     TrailSample* var_s0;
     s32 i;
     s32 j;
-    TrailVec3f sp64;
-    TrailVec3f sp58;
+    Vec3f sp64;
+    Vec3f sp58;
 
     sp64.x = arg0;
     sp64.y = arg1;
@@ -186,7 +186,7 @@ Gfx* FourStreamTrail_Draw(Gfx* arg0) {
     TrailStream* var_s4;
     TrailSample* temp_s0;
     Mtx* temp_v0;
-    TrailVec3f sp134;
+    Vec3f sp134;
     Vtx* var_s0;
     Mtx spF0;
     Mtx spB0;

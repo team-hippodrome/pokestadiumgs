@@ -222,7 +222,7 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
  * FAKE: the one-element array, indexed by a variable, keeps IDO from loading the
  * address into a base register. */
 
-static F23TextOrigin sTextOrigin[1] = { 0 };
+static Vec2s sTextOrigin[1] = { 0 };
 
 extern s32 func_800472B8(s32);
 extern s32 func_800472E0(u8 *);
@@ -234,7 +234,7 @@ extern void *func_8004C8A0(void *, s32, s32, s32);
 // restores x and offsets y by half of (+0x26 * text width - D_82A018B4).
 // Otherwise it clears flag 2.
 s32 func_82A0089C(s32 arg0, u8 *arg1) {
-    s32 i = 0; // FAKE: constant index written as a variable (see F23TextOrigin)
+    s32 i = 0; // FAKE: constant index written as a variable (see Vec2s)
     u32 width;
     s32 diff;
     u8 buffer[0x200];

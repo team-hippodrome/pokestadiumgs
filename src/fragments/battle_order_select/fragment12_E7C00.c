@@ -1936,19 +1936,19 @@ void func_81406F44(void *arg0, void *arg1) {
     s32 i;
     s32 done = 1;
 
-    if (((F81406F44TailView *)((u8 *)arg0 + 0x18000))->finished != 0) {
+    if (((F81406AACTailView *)((u8 *)arg0 + 0x18000))->finished != 0) {
         func_814071C4(arg0);
     }
-    if (((F81406F44TailView *)((u8 *)arg0 + 0x18000))->activated == 0) {
+    if (((F81406AACTailView *)((u8 *)arg0 + 0x18000))->activated == 0) {
         for (i = 0; i < 4; i++) {
             if (*(s32 *)((u8 *)arg0 + 0x18F48 + i * 4) != 0) {
                 if (*(s32 *)((u8 *)arg0 + i * 0x4D68 + 0x19B0) != 0) {
-                    ((F81406F44StoreView *)arg0)->activated = 1;
+                    ((F81406AACStoreView *)arg0)->activated = 1;
                     break;
                 }
             }
         }
-        if (((F81406F44TailView *)((u8 *)arg0 + 0x18000))->activated != 0) {
+        if (((F81406AACTailView *)((u8 *)arg0 + 0x18000))->activated != 0) {
             for (i = 0; i != 4; i++) {
                 if (*(s32 *)((u8 *)arg0 + 0x18F48 + i * 4) != 0) {
                     func_81406A30((u8 *)arg0 + i * 0x4D68 + 0x1990);
@@ -1964,9 +1964,9 @@ void func_81406F44(void *arg0, void *arg1) {
             }
         }
     }
-    if (done != 0 && ((F81406F44TailView *)((u8 *)arg0 + 0x18000))->finished == 0) {
+    if (done != 0 && ((F81406AACTailView *)((u8 *)arg0 + 0x18000))->finished == 0) {
         func_800225C4(0x10);
-        ((F81406F44StoreView *)arg0)->finished = 1;
+        ((F81406AACStoreView *)arg0)->finished = 1;
     }
     func_81403B7C(arg0, arg1);
     func_81403B7C((u8 *)arg0 + 0xCC8, arg1);

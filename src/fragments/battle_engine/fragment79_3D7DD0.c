@@ -1,13 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
 typedef struct S1_unk_D_843C3508 S1_unk_D_843C3508;
 typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
 typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
 typedef struct S1_unk_D_843C3508_0A4 S1_unk_D_843C3508_0A4;
-typedef struct S1_Vec3f S1_Vec3f;
+typedef Vec3f S1_Vec3f;
 struct S1_unk_D_843C2C00_064 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -26,11 +25,6 @@ struct S1_unk_D_843C2C00_024 {
     /* 0x18 */ s32 unk_18;
     /* 0x1C */ s32 unk_1C;
 };
-struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-};
 struct S1_unk_D_843C3508_0A4 {
     /* 0x00 */ f32 unk_00;
     /* 0x04 */ f32 unk_04;
@@ -39,7 +33,7 @@ struct S1_unk_D_843C3508_0A4 {
     /* 0x18 */ S1_Vec3f unk_18;
 };
 struct S1_unk_D_84389CE0 {
-    /* 0x00 */ S1_Color_RGBA8 unk_00;
+    /* 0x00 */ Color_RGBA8 unk_00;
     /* 0x04 */ u8 unk_04;
 };
 struct S1_unk_D_843C3508 {
@@ -167,7 +161,6 @@ void BattleAnim_SixSlotTrail_Spawn(s16 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
         }
     }
 }
-
 
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32*, f32*, f32*);
 extern void func_80070C14(f32*, f32*, f32*);

@@ -3,13 +3,6 @@
 
 #include "global.h"
 
-
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-} Fragment16Color;
-
 typedef struct F16State1D58 {
     // State, adjacent control, current selection, target selection.
     s16 controls[4];
@@ -17,8 +10,6 @@ typedef struct F16State1D58 {
     s16 fill_counter;
     s8 cells[15][20];
 } F16State1D58;
-
-typedef struct { s32 a; s32 b; s32 c; s32 d; } Quad800548C4;
 
 typedef struct {
     /* 0x00 */ s16 mode;
@@ -33,7 +24,6 @@ typedef struct {
     s16 counter;
     s16 alpha;
 } Fragment16Fade;
-
 
 /* Function prototypes */
 void func_82000DE0(void);

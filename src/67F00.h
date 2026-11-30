@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_func_80067300 {
     s16 unk_00;
     s16 unk_02;
@@ -12,12 +11,8 @@ typedef struct unk_func_80067300 {
 
 typedef struct { s32 words[24]; } Func80067454Copy;
 
-typedef struct Func800675A0Record {
-    s32 words[24];
-} Func800675A0Record;
-
 typedef struct Func800675A0Source {
-    Func800675A0Record records[6];
+    Func80067454Copy records[6];
     u8 pad240[4];
     s8 index;
     s8 value245;
@@ -27,7 +22,7 @@ typedef struct Func800675A0Source {
 typedef struct Func800675A0Dest {
     u16 value0;
     s16 value2;
-    Func800675A0Record record;
+    Func80067454Copy record;
 } Func800675A0Dest;
 
 typedef struct SceneConfig67B8C {
@@ -48,7 +43,6 @@ typedef struct UnkCAE0 {
     s16 unk_0C;
     s16 unk_0E;
 } UnkCAE0;
-
 
 /* Function prototypes */
 s32 func_80067300(u8 *arg0);

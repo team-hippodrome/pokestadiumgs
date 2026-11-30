@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct ModelPreviewState {
     u16 flags, clearColor;
     s16 width, height;
@@ -18,10 +17,6 @@ typedef struct ModelPreviewState {
     u8 selection[8];
 } ModelPreviewState;
 
-typedef struct { f32 x, y, z; } FleetVec3f4C2E0;
-
-typedef struct { s16 x, y, z; } PreviewRotation;
-
 typedef struct PreviewSelectionRecord { u16 flags, unknown02; u32 value; } PreviewSelectionRecord;
 
 typedef struct { u8 unknown00[8]; void **models; } PreviewResourceModel;
@@ -29,8 +24,6 @@ typedef struct { u8 unknown00[8]; void **models; } PreviewResourceModel;
 typedef struct { u8 unknown00[56]; PreviewResourceModel *model; } PreviewResourceView;
 
 typedef struct { u8 unknown00[64]; void *loadedCurve; } SceneAnimationResource;
-
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 
 typedef struct PreviewSelectionPair {
     u32 first, second;
@@ -42,7 +35,6 @@ typedef struct PreviewSelectionView {
     u8 unknown18[16];
     PreviewSelectionPair selection;
 } PreviewSelectionView;
-
 
 /* Function prototypes */
 s32 func_80042B00(s32 arg0, s32 arg1);

@@ -4,7 +4,6 @@
 #include "global.h"
 #include "controller.h"
 
-
 typedef struct { s16 x; s16 y; s16 w; s16 h; } Rect818017A8;
 
 typedef struct { u8 bytes[8]; } Bytes818017A8;
@@ -37,8 +36,6 @@ typedef struct {
 } Fragment4TextRecordView;
 
 typedef struct { f32 angles[4]; } WidgetSelection_DirectionAngles;
-
-typedef struct { s16 x; s16 y; } WidgetSelection_Point;
 
 typedef struct {
     unsigned int : 1;
@@ -118,7 +115,6 @@ typedef struct {
     u8 unk_10[12];
     void *content;
 } Fragment4DrawResourceView;
-
 
 /* Function prototypes */
 f32 func_818006B4(void);

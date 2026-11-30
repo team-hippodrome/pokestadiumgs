@@ -4,9 +4,6 @@
 #include "global.h"
 #include "color_adjustment.h"
 
-
-typedef struct { f32 x, y, z; } Fragment51ScaleVector;
-
 typedef struct { u8 unk_00[224]; void *resources[4][2]; } Fragment51TransitionResources;
 
 typedef struct Func86301250ResourceGrid { u8 pad[0xE0]; void *resources[4][2]; } Func86301250ResourceGrid;
@@ -15,17 +12,13 @@ typedef struct Func86301250ResourceRow { void *slots[2]; } Func86301250ResourceR
 
 typedef struct Func86301250ResourceRows { u8 pad[0xE0]; Func86301250ResourceRow rows[4]; } Func86301250ResourceRows;
 
-typedef struct { f32 r, g, b; } Fragment51EnvironmentColor;
-
-typedef struct { f32 x, y, z; } Fragment51PlayerVector;
-
 typedef struct {
     u8 unk_00[2];
     u8 flags;
     u8 unk_03[27];
     s16 rotation[3];
-    Fragment51PlayerVector position;
-    Fragment51PlayerVector scale;
+    Vec3f position;
+    Vec3f scale;
     u8 unk_3C[300];
 } Fragment51PlayerModel;
 
@@ -119,27 +112,6 @@ typedef struct unk_func_86303E54 {
     u8 unk_8F51_flag : 1;
 } unk_func_86303E54;
 
-typedef struct unk_func_863043E4 {
-    f32 x;
-    f32 y;
-    f32 z;
-} unk_func_863043E4;
-
-typedef struct unk_func_86304ACC {
-    f32 x;
-    f32 y;
-} unk_func_86304ACC;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} Vec2_5448;
-
-typedef struct {
-    f32 x;
-    f32 y;
-} Vec2;
-
 typedef struct unk_func_86305B44 {
     s32 index;
     u8 *entry;
@@ -150,9 +122,8 @@ typedef struct unk_func_86305B44 {
 typedef struct unk_D_863072B8 {
     u8 vector_index;
     char unk01[3];
-    unk_func_86304ACC dir;
+    Vec2f dir;
 } unk_D_863072B8;
-
 
 /* Function prototypes */
 s32 Fragment51_CountTopScorers(s32 *top_score);

@@ -3,26 +3,9 @@
 
 #include "global.h"
 
-
-typedef struct { u8 r, g, b, a; } Func825001F8RGBA;
-
-typedef struct unk_func_825004A4 {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} unk_func_825004A4;
-
 typedef struct {
     s32 value;
 } Fragment21Word; // copied as a struct (one lw/sw pair per field)
-
-typedef struct unk_func_82500EF4 {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} unk_func_82500EF4; // size = 0x4
 
 typedef struct unk_func_82501034 {
     /* 0x00 */ u32 unk_00;
@@ -46,13 +29,6 @@ typedef struct Fragment21Fade {
 typedef struct { u8 pad[3]; u8 id; u8 rest[0x94]; } MsgEntry;
 
 typedef struct { u8 count; u8 pad[3]; MsgEntry e[8]; } MsgTable;
-
-typedef struct {
-    s16 x;
-    s16 y;
-} Fragment21Pos;
-
-typedef struct { u8 r, g, b, a; } Func82503750RGBA;
 
 typedef struct F21State8FF0 {
     s16 state;
@@ -78,11 +54,6 @@ typedef struct {
 #pragma pack(1)
 struct Fragment21PackedWord { s32 value; };
 #pragma pack(0)
-
-typedef struct {
-    s16 x;
-    s16 y;
-} Func825050ECPair;
 
 typedef struct {
     u8 bytes[4];
@@ -145,16 +116,11 @@ typedef struct F21TextOffsets {
     s16 x0, y0, x1, y1;
 } F21TextOffsets;
 
-typedef struct {
-    u32 rgba;
-} Fragment21Color;
-
 typedef struct F21Transition9680 {
     s16 state;
     s16 unk_02;
     u16 flags;
 } F21Transition9680;
-
 
 /* Function prototypes */
 s32 func_82500020(s32 arg0, void *arg1);

@@ -4,14 +4,6 @@
 #include "global.h"
 
 
-typedef struct S1_UnkStruct80001380 {
-    OSMesg mesg;
-    OSMesgQueue queue;
-    u16 state;
-    u16 notifyFlag;
-    OSTask task;
-} S1_UnkStruct80001380;
-
 
 /* Function prototypes */
 void Sched_ResetTaskState(u8 *arg0);

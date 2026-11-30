@@ -170,8 +170,8 @@ extern void func_8003F3BC(s32, s32);
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
 extern F75Arg4 D_8FA02040;
-extern V3s D_800948DC;
-extern V3s D_8FA02048;
+extern Vec3s D_800948DC;
+extern Vec3s D_8FA02048;
 extern s32 D_8FA01950[];
 void func_8FA00724(void) {
     s32 alloc;
@@ -347,7 +347,7 @@ void func_8FA00E2C(void) {
 
 /* mkdraft:func_8FA00F4C begin */
 extern u8 *D_80087200;
-extern V3s D_8FA02048;
+extern Vec3s D_8FA02048;
 extern void func_8FA005A0(f32, void *);
 
 

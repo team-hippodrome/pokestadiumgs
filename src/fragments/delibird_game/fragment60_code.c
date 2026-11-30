@@ -168,7 +168,7 @@ extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void *func_87F025B8(void *, void *);
 extern void StageFade_StartFromOpaque(s32);
-extern Fragment60Color D_86A464C0[6];
+extern Color_RGBA8_u32 D_86A464C0[6];
 extern void *MainPool_AllocState(s32, s32);
 extern s32 main_pool_get_available(void);
 extern void MainPool_FinalizeAllocation(void *);
@@ -2091,7 +2091,7 @@ s32 func_86A0585C(f32 arg0, f32 arg1) {
 }
 
 extern s16 MathUtil_Atan2s(f32, f32);
-extern F60C7Pair D_86A0F2D4[6];
+extern Vec2f D_86A0F2D4[6];
 extern f32 D_80088E50[];
 extern f32 D_80087E50[];
 
@@ -2128,7 +2128,7 @@ s32 ItemBounds_ContainsRotatedOffset(s32 player, f32 point_x, f32 point_z) {
 // Tests the player's position against the item's bounds around (arg1, arg2).
 // The upper vertical extent is zero; the lower extent spans the scaled height.
 s32 ItemBounds_ContainsPlayerPosition(s32 arg0, f32 arg1, f32 arg2, s32 arg3) {
-    F60C7Pair upper_extent;
+    Vec2f upper_extent;
     f32 x;
     f32 z;
     f32 *position;
@@ -2899,7 +2899,7 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094E78[];
 extern Gfx D_80094F50[];
-extern Fragment60Color D_86A464C0[6];
+extern Color_RGBA8_u32 D_86A464C0[6];
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
@@ -3844,7 +3844,7 @@ extern f32 func_86A0CF80(f32 *, f32 *, s32);
 extern s32 func_86A0C9B4(s32, s32);
 extern u8 D_800CE060[];
 void func_86A0C7B4(s32 arg0) {
-    F60C7Pair value;
+    Vec2f value;
     f32 delta;
     f32 *position;
 
@@ -3857,9 +3857,9 @@ void func_86A0C7B4(s32 arg0) {
         *(f32 *)(D_86A0F004 + 0xDC) = delta;
         *(f32 *)(D_86A0F004 + 0x94) = delta;
         if (position[0] > 0.0f) {
-            value = ((F60C7Pair *)D_86A0F004)[func_86A0C9B4(arg0, 0) + 18];
+            value = ((Vec2f *)D_86A0F004)[func_86A0C9B4(arg0, 0) + 18];
         } else {
-            value = ((F60C7Pair *)D_86A0F004)[func_86A0C9B4(arg0, 0) + 27];
+            value = ((Vec2f *)D_86A0F004)[func_86A0C9B4(arg0, 0) + 27];
         }
         func_86A0CED8((f32 *)(D_800CE060 + arg0 * 0x28 + 0x18), (f32 *)(D_800CE060 + arg0 * 0x28 + 0x1C), value.x, value.y);
     }

@@ -69,7 +69,7 @@ s32 func_8AF20ED0(s32 arg0, u8 *arg1) {
 
 
 void func_8AF20F64(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
-                   u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF20F64* arg13) {
+                   u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4* arg13) {
     *(s32*)(arg0 + 24) = arg1;
     *(s32*)(arg0 + 8) = arg2;
     *(s32*)(arg0 + 12) = arg3;
@@ -83,14 +83,14 @@ void func_8AF20F64(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(s32*)arg0 = arg11;
     *(s32*)(arg0 + 20) = -1;
     *(s32*)(arg0 + 28) = arg12;
-    *(unk_func_8AF20F64*)(arg0 + 40) = *arg13;
+    *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
 }
 
 extern void _bzero(void *, s32);
 void func_8AF20FF8(s32 arg0, u8 *destination) {
-    unk_func_8AF20F64 packet;
+    unk_func_8AF145B4 packet;
     u8 *node;
-    unk_func_8AF20F64 *settings;
+    unk_func_8AF145B4 *settings;
     s32 x;
     s32 y;
 
@@ -1344,7 +1344,7 @@ label_1:
         temp_t0 = (guRandom() % 6) + 5;
         if ((D_8AF2BDC4 % ((u32) temp_t0)) == 0)
         {
-          *((struct RGB *) sp28) = *((struct RGB *) (D_8AF279CC + ((guRandom() % 3) * 3)));
+          *((Color_RGB8 *) sp28) = *((Color_RGB8 *) (D_8AF279CC + ((guRandom() % 3) * 3)));
           sp32 = (guRandom() % 0xC8) - 0x64;
           temp_t2 = (guRandom() % 0x64) - 0x32;
           if (func_8AC07AF4(sp32 + 0x140, temp_t2 + 0xC8, D_8AF279C4, sp28) != 0)

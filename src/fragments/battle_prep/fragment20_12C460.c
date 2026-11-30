@@ -436,7 +436,6 @@ loop_2:
     return var_v1;
 }
 
-
 s32 func_82604C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1 = -1;
     s32 var_v0;
@@ -467,11 +466,9 @@ s32 func_82604CF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* mkdraft:func_82604D40 begin */
 
-
 extern s16 D_82615504[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_82604CF0(s32, s32, s32, s32);
-
 
 void func_82604D40(void *arg0, void *arg1)
 {
@@ -714,7 +711,6 @@ void func_82605218(void *arg0, void *arg1) {
 extern s16 D_82615504[];
 extern s32 func_8004C874(s32, s32);
 
-
 void func_826053A4(void *arg0, void *arg1) {
     // Declared first: IDO lays named-local home slots top-down in declaration
     // order, and the target spills this function's entry copy to 0x3C(sp).
@@ -750,7 +746,7 @@ void func_826053A4(void *arg0, void *arg1) {
         *(s16 *)(desc + 0x12) = 480;
         *(s16 *)(desc + 0x16) = 242;
     }
-    *(unk_func_82605110_pair *)(desc + 0x18) = *(unk_func_82605110_pair *)(desc + 0x10);
+    *(Func82604D40Pair *)(desc + 0x18) = *(Func82604D40Pair *)(desc + 0x10);
     *(s16 *)(desc + 0x24) = 554;
     *(s16 *)(desc + 0x26) = D_82615504[*(s16 *)desc];
     if (*(s8 *)((u8 *)&(*(u8 (*)[1])state)[*(s16 *)(desc + 2)] + 0x74) == -1) {
@@ -830,12 +826,10 @@ void func_826053A4(void *arg0, void *arg1) {
 }
 /* mkdraft:func_826053A4 end */
 
-
 /* mkdraft:func_826057A8 begin */
 extern s32 func_8004C874(s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern s32 func_800472E0(u8 *);
-
 
 void func_826057A8(void *arg0, void *arg1) {
     unk_desc_826057A8 *desc = arg1;
@@ -899,7 +893,6 @@ extern s32 func_826058CC(s32);
 
 // Builds the selection descriptor at arg1 (0x00..0x26) and the 0x1E0-byte block
 // at arg1 + 0x30 from the team root at *(u8 **)(arg0 + 0x110).
-
 
 void func_82605908(void *arg0, void *arg1) {
     /* FAKE: duplicate base. The two 0x220 loop bounds are read through a second
@@ -1071,9 +1064,7 @@ void func_82605E04(void *arg0, void *arg1) {
 
 /* mkdraft:func_82605EF4 begin */
 
-
 void func_82605EF4(void *arg0, void *arg1) {
-    typedef struct { s16 x; s16 y; } Vec2;
     s16 *d;
     u8 *pool;
     u8 *p;
@@ -1087,7 +1078,7 @@ void func_82605EF4(void *arg0, void *arg1) {
     *(s16 *)((u8 *)arg1 + 0x14) = 0xA9;
     *(s16 *)((u8 *)arg1 + 0x12) = -0x1E0;
     *(s16 *)((u8 *)arg1 + 0x16) = 0x5C;
-    *(Vec2 *)((u8 *)arg1 + 0x18) = *(Vec2 *)((u8 *)arg1 + 0x10);
+    *(Vec2s *)((u8 *)arg1 + 0x18) = *(Vec2s *)((u8 *)arg1 + 0x10);
     *(s16 *)((u8 *)arg1 + 0x24) = 0x131;
     *(s16 *)((u8 *)arg1 + 0x26) = D_82615504[*(s16 *)((u8 *)arg1 + 0)];
     for (i = 0; i < 2; i++) {
@@ -1105,7 +1096,6 @@ void func_82605EF4(void *arg0, void *arg1) {
 
 /* mkdraft:func_82605FE4 begin */
 extern s32 func_826058CC(s32 arg0);
-
 
 void func_82605FE4(void *arg0, void *arg1)
 {
@@ -1177,7 +1167,7 @@ void func_82605FE4(void *arg0, void *arg1)
 
   *((s16 *) (((u8 *) arg1) + 0x10)) = 0;
   *((s16 *) (0x12 + ((u8 *) arg1))) = 0x1E0;
-  *((Pair16_5FE4 *) (((u8 *) arg1) + 0x18)) = *((Pair16_5FE4 *) (((u8 *) arg1) + 0x10));
+  *((Func82604D40Pair *) (((u8 *) arg1) + 0x18)) = *((Func82604D40Pair *) (((u8 *) arg1) + 0x10));
   *((s16 *) (((u8 *) arg1) + 0x14)) = 0xA9;
   *((s16 *) (((u8 *) arg1) + 0x24)) = 0x131;
   switch (head->unk_00)
@@ -1281,7 +1271,6 @@ extern s32 func_8004C874(s32, s32);
 extern void func_82614F40(u16 *, u16 *, u16, s32);
 extern void func_826150A4(s8 *, s32, u16, s32, s32, int);
 extern s16 D_82615504[];
-
 
 void func_826063AC(void *arg0, void *arg1) {
     u8 *state;
@@ -1488,7 +1477,6 @@ void func_826067D4(arg0)
     }
 }
 
-
 void func_82606B28(Self_82606B28 *arg0) {
     static s32 D_826155C0 = 6;
     static s32 D_826155C4 = 3;
@@ -1572,11 +1560,10 @@ void func_82606CE8(u8 *arg0) {
     }
 }
 
-
-unk_func_82606E90* func_82606E90(unk_func_82606E90* arg0) {
-    unk_func_82606E90* result = NULL;
+Entry5FE4* func_82606E90(Entry5FE4* arg0) {
+    Entry5FE4* result = NULL;
     s32 i;
-    unk_func_82606E90* entry;
+    Entry5FE4* entry;
 
     for (i = 0; i < 40; i++) {
         entry = &arg0[i];
@@ -1614,7 +1601,7 @@ void func_82606EC8(u8 *arg0) {
     s32 amp;
     s32 r;
     u8 *e;
-    unk_func_82606E90 *p;
+    Entry5FE4 *p;
     s32 state;
 
     if (S16(arg0, 0x34) != 0) {
@@ -1690,7 +1677,7 @@ void func_82606EC8(u8 *arg0) {
             ang = ((S16(sub, 0x1A) * 0x4000) / r);
             S16(sub, 0x1E) = (S16(sub, 0x1A) * 0xFF) / r;
             for (i = 0; i < n; i++) {
-                p = func_82606E90((unk_func_82606E90 *)(sub + 0x20));
+                p = func_82606E90((Entry5FE4 *)(sub + 0x20));
                 if (p != NULL) {
                     p->unk_00 = 1;
                     p->unk_02 = 0;
@@ -1752,7 +1739,6 @@ void func_82606EC8(u8 *arg0) {
     }
 }
 
-
 void func_82607528(arg0)
     u8 *arg0;
 {
@@ -1801,7 +1787,7 @@ void func_82607734(void *arg0, s32 arg1) {
     if (*(s16 *)(p + 6) == 2) {
         *(s16 *)(p + 6) = 3;
         *(s16 *)(p + 8) = 0;
-        *(Pair16_7734 *)(p + 0x1C) = *(Pair16_7734 *)(p + 0x14);
+        *(Pair16_6548 *)(p + 0x1C) = *(Pair16_6548 *)(p + 0x14);
         *(s16 *)(p + 0x20) = *(s16 *)(p + 0x14);
         *(s16 *)(p + 0x22) = (s16)(((0x1E0 - *(s16 *)(p + 0x26)) / 2) - arg1);
     }
@@ -2012,20 +1998,20 @@ void func_82608054(u8 *arg0, u8 *arg1, s32 arg2) {
     arg1[2] = (((D_8261563E - D_82615636) * arg2) / 255) + D_82615636;
 }
 
-extern Color82608270 D_82615640;
-extern Color82608270 D_82615644[];
-void func_82608270(Color82608270 *arg0, Color82608270 *arg1, s32 arg2) {
+extern Color_RGB8 D_82615640;
+extern Color_RGB8 D_82615644[];
+void func_82608270(Color_RGB8 *arg0, Color_RGB8 *arg1, s32 arg2) {
     *arg0 = D_82615640;
     *arg1 = D_82615644[arg2];
 }
 
-extern unk_func_826082C0_rgb D_8261565C;
+extern Color_RGB8 D_8261565C;
 void func_826082C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 *row;
     s32 step;
     s32 steps;
 
-    *(unk_func_826082C0_rgb *)arg0 = D_8261565C;
+    *(Color_RGB8 *)arg0 = D_8261565C;
     if (arg3 < 3) {
         steps = 3;
         row = D_82615660 + arg2 * 9;
@@ -2049,7 +2035,6 @@ extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern s32 func_8004C990(s32, s32);
-
 
 void func_8260850C(u8 *arg0, s32 arg1) {
     s16 origin_x, origin_y;
@@ -2148,7 +2133,6 @@ void func_8260899C(u8 *arg0, s32 arg1) {
 /* mkdraft:func_82608C1C begin */
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
-
 void func_82608C1C(u8 *arg0, s32 arg1) {
     s32 pad[2]; // FAKE: unused. Keeps the frame at 0xC8 so a0 has a home slot at
                 // old_sp+0 and the color structs land at 0xA8/0xAC as in retail;
@@ -2192,7 +2176,6 @@ void func_82608C1C(u8 *arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_82608C1C end */
-
 
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
@@ -2276,7 +2259,6 @@ extern s16 D_8261DA4C;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
-
 void func_8260933C(u8 *arg0, s32 arg1) {
     s32 i;
     u8 *border;
@@ -2327,16 +2309,16 @@ void func_8260933C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260933C end */
 
-extern unk_func_82609584_rgb D_826156B8;
-extern unk_func_82609584_rgb D_826156BC;
+extern Color_RGB8 D_826156B8;
+extern Color_RGB8 D_826156BC;
 extern void func_800459AC();
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern u8 *func_8004CA60(u8 *);
 void func_82609584(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *texture;
-    unk_func_82609584_rgb *color;
-    unk_func_82609584_rgb on;
-    unk_func_82609584_rgb off;
+    Color_RGB8 *color;
+    Color_RGB8 on;
+    Color_RGB8 off;
     s32 i;
 
     if (arg2 != 0) {
@@ -2431,7 +2413,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern s32 func_8004410C();
 
-
 void func_82609A88(void *arg0, s32 arg1)
 {
     s32 index;
@@ -2518,7 +2499,6 @@ void func_82609A88(void *arg0, s32 arg1)
 /* mkdraft:func_82609D84 begin */
 extern s32 func_8004410C();
 
-
 void func_82609D84(void *arg0, s32 arg1) {
     s32 pad; // FAKE: unused slot above the locals; diff score 76 without it.
     u8 *base;
@@ -2577,7 +2557,6 @@ extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
-
 
 void func_8260A0B8(void *arg0, s32 arg1) {
     u8 *rows;
@@ -2648,7 +2627,6 @@ void func_8260A0B8(void *arg0, s32 arg1) {
         }
     }
 }
-
 
 void func_8260A6B4(void *arg0, s32 arg1) {
     u8 *rows;
@@ -2741,7 +2719,6 @@ void func_8260A6B4(void *arg0, s32 arg1) {
         }
     }
 }
-
 
 void func_8260AF30(void *arg0, s32 arg1) {
     u8 *rows;
@@ -2854,7 +2831,6 @@ void func_8260B424(void *arg0, s32 arg1) {
     }
 }
 
-
 /* mkdraft:func_8260B8CC begin */
 extern s32 func_8004C990(s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -2956,10 +2932,9 @@ void func_8260BE24(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_8260BEF4 begin */
 s32 func_80064590(s32, s32);                        /* extern */
-extern GfxColor D_826156F0;
-extern GfxColor D_826156F4;
-extern GfxColor D_826156F8;
-
+extern Color_RGBA8 D_826156F0;
+extern Color_RGBA8 D_826156F4;
+extern Color_RGBA8 D_826156F8;
 
 void func_8260BEF4(u8 *arg0, s32 arg1) {
     s32 pad0;   // FAKE: holds the frame at 0x90 so sp88/sp8A sit at 0x88/0x8A
@@ -2970,7 +2945,7 @@ void func_8260BEF4(u8 *arg0, s32 arg1) {
     s16 sp7A;
     s32 pad3[2];    // FAKE: keeps sp6C at 0x6C; only 0x7A and 0x7C hold live values
     s32 sp6C;
-    GfxColor *var_s0;
+    Color_RGBA8 *var_s0;
     s32 temp_fp;
     s32 temp_v0_3;
     s32 var_s2;
@@ -3132,7 +3107,6 @@ extern s32 func_8004C990(s32, s32);
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
 
-
 void func_8260C988(void *arg0, s32 arg1) {
     s32 pad1; // FAKE: keeps the 0x70 frame; differ score 38 without it
     s32 px; s32 yoff; volatile s16 y; s16 x; s32 result;
@@ -3218,7 +3192,6 @@ void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
 extern void func_80006F70(Gfx **, s16, s16, s16, s32);
 extern s32 func_80008494(void);
 extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
-
 
 void func_8260CF84(u8 *arg0, s32 arg1)
 {
@@ -3353,7 +3326,6 @@ extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern u8 D_80094E78[];
 extern Gfx * D_800D0510;
 
-
 void func_8260D440(void *arg0, s32 arg1) {
     u8 *base;
     s32 unused; /* FAKE: reserves 0xB8; 192 without it */
@@ -3437,7 +3409,6 @@ extern void func_80006F70(Gfx **, s16, s16, s16, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_80008494(void);
 
-
 void func_8260D820(u8 *arg0, s32 arg1) {
     u8 *base;
     u8 *tex;
@@ -3507,11 +3478,10 @@ extern Gfx * D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
-
 void func_8260DB98(u8 *arg0, s32 arg1) {
     s32 tex;
-    Color *env;
-    Color *prim;
+    Color_RGBA8 *env;
+    Color_RGBA8 *prim;
     s16 x;
     s16 y;
     s16 *tbl;
@@ -3527,12 +3497,12 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
     if (*(s16 *)(arg0 + 0x3C) != -1) {
         if (*(s16 *)(arg0 + 2) == *p3c) {
             tex = func_8004C990(0x61, 0);
-            env = (Color *)&D_82615720;
-            prim = (Color *)&D_82615724;
+            env = (Color_RGBA8 *)&D_82615720;
+            prim = (Color_RGBA8 *)&D_82615724;
         } else {
             tex = func_8004C990(0x61, 1);
-            env = (Color *)&D_82615728;
-            prim = (Color *)&D_8261572C;
+            env = (Color_RGBA8 *)&D_82615728;
+            prim = (Color_RGBA8 *)&D_8261572C;
         }
     }
     x = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 0x10);
@@ -3558,7 +3528,6 @@ void func_8260DB98(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260DB98 end */
 
-
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern u8 D_80094E78[];
@@ -3569,7 +3538,7 @@ void func_8260DD84(u8 *arg0, s32 arg1) {
     struct Color { u8 r, g, b, a; } prim;
     struct Color2 { u8 r, g, b, a; } env;
     s16 y;
-    unk_func_8260DD84_entry *entry;
+    Entry5FE4 *entry;
     s16 x;
     unk_func_8260DD84 *sub;
     s32 flag;
@@ -3613,7 +3582,6 @@ extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 // Draws the object's animated texture marker at (x + var_v0, y + var_v1 + unk_32 * 25).
 // x and y are the sums of the object's two position pairs; var_v0/var_v1 are the
 // per-case size offsets selected by unk_30.
-
 
 void func_8260E03C(u8 *arg0, s32 arg1) {
     s32 var_v0;
@@ -3964,12 +3932,7 @@ void func_8006D068(void *, s32, u16, s16, s32, s32);
 // 0x12), a two-row list (0x35/0x36 via D_8261552C, highlighted row D_8261A4AE), the block's
 // two status strings, and the 0x80-byte text built by func_8006D068.
 
-
 void func_8260ED40(void *arg0, s32 arg1) {
-    struct Vec2s {
-        s16 x;
-        s16 y;
-    };
     // FAKE: arg0's block holds s16 coordinate pairs. Reading the pair at 0x24 through this
     // struct type changes uopt's temp-register numbering for the /2 below; the equivalent
     // (s16 *)((u8 *)arg0 + 0x24) read scores 65 (13 register penalties over 11 lines).
@@ -4033,10 +3996,6 @@ void func_8260ED40(void *arg0, s32 arg1) {
 /* mkdraft:func_8260ED40 end */
 
 void func_8260F084(void *arg0, s32 arg1) {
-    struct Vec2s {
-        s16 x;
-        s16 y;
-    };
     struct State {
         s16 unk0;
         s16 unk2;
@@ -4249,7 +4208,6 @@ s32 func_8260F7C4(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-
 #define sState8261A490 (*(State8261A490 *)&D_8261A490)
 
 extern u8 D_8261A5A4[];
@@ -4447,7 +4405,6 @@ s32 func_8260F7FC(s32 arg0) {
     return (st->unk_04 & 1) != 0;
 }
 
-
 void func_8260FFE8(void *arg0, u32 arg1)
 {
   u8 *state;
@@ -4506,7 +4463,6 @@ void func_8260FFE8(void *arg0, u32 arg1)
     }
   }
 }
-
 
 s32 func_826101B4(s32 arg0) {
     s32 ok;
@@ -4869,7 +4825,6 @@ s16 *arg0;
     return result;
 }
 
-
 void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 s32 func_82610E34(s32 arg0)
 {
@@ -5139,7 +5094,6 @@ extern void func_8260675C(u8 *arg0);
 // over arg0+0x34F4 in the completed branch. D_8261576C is the start timestamp,
 // D_82615770/74/78 are the fade-in, fade-out and hold lengths.
 
-
 void func_826114DC(u8 *arg0) {
     s32 i;
     s32 flag;
@@ -5408,7 +5362,6 @@ void func_826119DC(void *arg0_) {
 #undef arg0
 #undef arg0
 
-
 /* Filler for D_82615708..D_8261577B, which stay in the fragment20 data blob.
  * It keeps func_82611D44's timing statics at their retail offset from
  * func_8260C2B0's statics (this .data is pinned in datamig_bss.ld). */
@@ -5606,7 +5559,6 @@ extern s32 D_82615794;
 extern s32 D_82615798;
 extern s32 D_8261579C;
 extern void func_82602708(s32 arg0);
-
 
 void func_826123B0(void *arg0) {
     u8 *records;
@@ -5901,7 +5853,6 @@ extern s32 func_82604390(s32);
 extern s32 func_82610D14(void);
 extern s32 func_80054E10(void *);
 extern void func_8006CC18(s32, s32);
-
 
 void func_82612E1C(u8 *arg0) {
     u8 *first;
@@ -6886,12 +6837,11 @@ extern s16 D_826157B8[];
 extern s32 func_8004C990(s32, s32);
 extern void func_826082C0(u8 *, u8 *, s32, s32);
 
-
 void func_82614630(void *arg0) {
     struct State { u8 pad[2]; s16 alpha; };
     s32 result;
     struct Color { u8 r; u8 g; u8 b; } color1;
-    struct Color color2;
+    Color_RGBA8 color2;
     u16 flip;
     s32 color_index;
 
@@ -6921,7 +6871,7 @@ void func_8261479C(void *arg0) {
     struct State { u8 pad[0xA]; s16 index; s16 alpha; };
     s32 result;
     struct Color { u8 r; u8 g; u8 b; } color1;
-    struct Color color2;
+    Color_RGBA8 color2;
 
     result = func_8004C990(0x53, 3);
     gSPDisplayList(D_800D0510++, D_80094E78);
@@ -6936,10 +6886,9 @@ extern u8 D_82615524;
 extern u8 D_82615528;
 void func_826148D4(void *arg0) {
     struct State { u8 pad[0xE]; s16 index; s16 alpha; };
-    struct Color { u8 r; u8 g; u8 b; };
     s32 result;
-    struct Color color1;
-    struct Color color2;
+    Color_RGBA8 color1;
+    Color_RGBA8 color2;
 
     result = func_8004C990(0x5F, 0);
     gSPDisplayList(D_800D0510++, D_80094E78);
@@ -7196,7 +7145,6 @@ extern s32 func_8004C54C(s32, s32);
 // against arg4 + 1 then colors its result v1/a1/a2 as the target does instead of t1/t2/v1.
 // Diff score 460 with s32. Callers pass the sign-extended `lh` of a s16 field
 // (func_826063AC, func_8260EA60), so the value is int-width either way.
-
 
 void func_826150A4(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, int arg5) {
     // FAKE: unused; the extra 2-byte home slot puts index at 0xAC with the target's hole at

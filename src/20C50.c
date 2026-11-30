@@ -17,7 +17,7 @@ void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, s32 ar
     arg0->index ^= 1;
 }
 
-void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func_80045A80* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, s32 arg7) {
+void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, AnimBlock* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, s32 arg7) {
     s32 i;
     s16 sp44[40];
 
@@ -40,7 +40,7 @@ void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, S1_unk_arg1_func
 }
 
 s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, s32 arg2) {
-    S1_unk_arg1_func_80045A80 header;
+    AnimBlock header;
     s16 spC8[4];
     s16 spC0[4];
     s16 spB8[4];
@@ -88,7 +88,7 @@ s32 func_800205C0(GS_DecodeState* state, void* arg1) {
     s16 Mc[4];
     s16 bc[4];
     s16 xmaxc[4];
-    GS_XMc xM[4];
+    S1_AnimBlock19 xM[4];
     s32 unused; // required for the stack layout to match
     s32 bitsLeft;
     s32 i;

@@ -54,8 +54,8 @@ void func_8AF1E32C(s16 *arg0, u8 arg1) {
     *arg0 = -1;
 }
 
-extern Snapshot_8AF1E45C D_8AF38208;
-extern Snapshot_8AF1E45C *D_8AF27940;
+extern Snapshot_8AF09B60 D_8AF38208;
+extern Snapshot_8AF09B60 *D_8AF27940;
 void func_8AF1E45C(void) {
     *D_8AF27940 = D_8AF38208;
     D_8AF3779C = D_8AF38206;
@@ -66,7 +66,7 @@ void func_8AF1E4B0(void) {
 
 void func_8AF1E4B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
-                    s32 arg11, s32 arg12, const Payload_8AF1E4B8 *arg13) {
+                    s32 arg11, s32 arg12, const Payload_8AF09C34 *arg13) {
     *(s32 *)(arg0 + 0x18) = arg1;
     *(s32 *)(arg0 + 8) = arg2;
     *(s32 *)(arg0 + 0xC) = arg3;
@@ -80,7 +80,7 @@ void func_8AF1E4B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)arg0 = arg11;
     *(s32 *)(arg0 + 0x14) = -1;
     *(s32 *)(arg0 + 0x1C) = arg12;
-    *(Payload_8AF1E4B8 *)(arg0 + 0x28) = *arg13;
+    *(Payload_8AF09C34 *)(arg0 + 0x28) = *arg13;
 }
 
 /* mkdraft:func_8AF1E54C begin */
@@ -107,7 +107,7 @@ void func_8AF1E54C(void) {
     s32 pad1;  // FAKE: diff score 10 without both.
     u8 *state;  // FAKE: unused; diff score 118 without it.
     s32 height;
-    Payload_8AF1E4B8 payload;
+    Payload_8AF09C34 payload;
     s32 visible;
     s32 idx;
     s32 w1;

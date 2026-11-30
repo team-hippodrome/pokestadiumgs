@@ -123,8 +123,8 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
     gSPDisplayList(D_800D0510++, D_80094E78);
     gDPSetAlphaDither(D_800D0510++, G_AD_NOISE);
     gDPSetAlphaCompare(D_800D0510++, G_AC_DITHER);
-    gDPSetEnvColor(D_800D0510++, ((unk_func_82500EF4 *)env)->r, ((unk_func_82500EF4 *)env)->g, ((unk_func_82500EF4 *)env)->b, ((unk_func_82500EF4 *)env)->a);
-    gDPSetPrimColor(D_800D0510++, 0, 0, ((unk_func_82500EF4 *)prim)->r, ((unk_func_82500EF4 *)prim)->g, ((unk_func_82500EF4 *)prim)->b, ((unk_func_82500EF4 *)prim)->a);
+    gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)env)->r, ((Color_RGBA8 *)env)->g, ((Color_RGBA8 *)env)->b, ((Color_RGBA8 *)env)->a);
+    gDPSetPrimColor(D_800D0510++, 0, 0, ((Color_RGBA8 *)prim)->r, ((Color_RGBA8 *)prim)->g, ((Color_RGBA8 *)prim)->b, ((Color_RGBA8 *)prim)->a);
     func_8004D19C(x, y, tex, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
@@ -913,16 +913,16 @@ void func_82502960(void) {
     s32 pad2; // FAKE
     s32 height = 0;
     s32 pad3; // FAKE
-    Fragment21Pos p0;
-    Fragment21Pos p1;
-    Fragment21Pos p2;
-    Fragment21Pos p3;
+    Vec2s p0;
+    Vec2s p1;
+    Vec2s p2;
+    Vec2s p3;
     s32 w1 = 0;
     s32 h1 = 0;
-    Fragment21Pos p4;
-    Fragment21Pos p5;
-    Fragment21Pos corners[4];
-    Fragment21Pos extra;
+    Vec2s p4;
+    Vec2s p5;
+    Vec2s corners[4];
+    Vec2s extra;
     s32 k_width;
     s32 i;
     s32 color;
@@ -1322,8 +1322,8 @@ extern void func_82502120();
 extern void func_80046634();
 void func_82503750(void) {
     s32 pad[2];
-    Func82503750RGBA prim;
-    Func82503750RGBA env;
+    Color_RGBA8 prim;
+    Color_RGBA8 env;
 
     func_82502120(&prim, &env, *(s16 *)(D_82508F68 + 2), *(s16 *)(D_82508F68 + 0xC), *(s16 *)(*(u8 **)(D_82508F68 + 0x1C) + 0x1A));
     gSPDisplayList(D_800D0510++, D_82508760);

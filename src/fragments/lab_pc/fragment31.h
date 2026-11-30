@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_func_88200320_record {
     u16 halfwords[59];
 } unk_func_88200320_record;
@@ -50,10 +49,6 @@ typedef struct unk_88201420_rec {
     u16 unk_00[0x3B];
 } unk_88201420_rec;
 
-typedef struct unk_882017F8_rec {
-    u16 unk_00[0x3B];
-} unk_882017F8_rec;
-
 typedef struct {
     u8 pad[0xC];
     void **entries;
@@ -70,10 +65,6 @@ typedef struct {
     u8 unk_00;
     u8 unk_01;
 } BagEntry;
-
-typedef struct unk_func_88203ED8 {
-    u16 unk_00[0x3B];
-} unk_func_88203ED8;
 
 typedef struct { u16 h[0x3B]; } Rec76;
 
@@ -119,12 +110,6 @@ typedef struct {
 } unk_func_88208FF0;
 
 typedef struct { u8 a; u8 b; } Pair9278;
-
-typedef struct {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color8820ACD0;
 
 typedef struct {
     s16 flags;
@@ -195,12 +180,6 @@ typedef struct { u8 pad[8]; s16 position; s16 start; u16 count; u8 pad2[0x14]; s
 typedef struct { u8 slot; u8 reserved[0xB]; Scroll183700 records[2]; } State183700;
 
 typedef struct {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color183700;
-
-typedef struct {
     u8 *unk_00;
     u8 unk_04;
     u8 unk_05[0x10];
@@ -221,13 +200,6 @@ typedef struct {
     s16 residual;
     u8 unk_24[8];
 } StorageListScrollRecord;
-
-typedef struct {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} LabPCStorageList186690;
 
 typedef struct unk_D_8823463C {
     u8 unk_00;
@@ -262,24 +234,6 @@ typedef struct {
 typedef struct { u8 pad[8]; s16 position; s16 start; u8 pad2[0x20]; } Scroll18690;
 
 typedef struct { u8 slot; u8 reserved[0xB]; Scroll18690 records[2]; u8 pad[0xC]; s32 position; } State18690;
-
-typedef struct {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} ListHeader186690;
-
-typedef struct { u8 r; u8 g; u8 b; u8 a; } RowColor186690;
-
-typedef struct StorageList186690 {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} StorageList186690;
-
-typedef struct { u8 r, g, b; } Col3;
 
 typedef struct { s16 pad; s16 x; s16 y; } StE4;
 
@@ -337,8 +291,6 @@ typedef struct {
 } Func8821C924Item;
 
 typedef struct { u16 unknown_00; u16 flags; u32 unknown_04[3]; } Quad8821CE40;
-
-typedef struct { s32 a, b, c, d; } Word4_88234588;
 
 typedef struct {
     u8 unk_00[44];
@@ -477,8 +429,6 @@ typedef struct {
     u8 unk[0x18];
 } Unk88227A60Entry;
 
-typedef struct { u8 r, g, b, a; } Color197640;
-
 typedef struct List197640 {
     /* 0x0 */ void *entries;
     /* 0x4 */ u16 count;
@@ -528,19 +478,10 @@ typedef struct {
     /* 0x1B1 */ s8 unk_1B1;
 } unk_D_882348B0;
 
-typedef struct { u8 r, g, b; } unk_D_88233700;
-
 typedef struct unk_func_88002720 {
     s32 unk_00;
     u8 *unk_04;
 } unk_func_88002720;
-
-typedef struct StorageList19E800 {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} StorageList19E800;
 
 typedef struct {
     u8 *codes;
@@ -598,11 +539,6 @@ typedef struct {
     u8 **unk_64;
 } LabPCListChoiceState;
 
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} F29TextMask;
-
 typedef struct GridData {
     /* 0x00 */ u8 unk00[0x10];
     /* 0x10 */ s32 *unk10;
@@ -630,24 +566,14 @@ typedef struct {
     u16 unk_02;
 } unk_func_882313A4;
 
-typedef struct LabPCAnimationPair {
-    u8 first;
-    u8 second;
-} LabPCAnimationPair;
-
 typedef struct LabPCPairMotion {
-    LabPCAnimationPair *entries[2];
+    LabPCBytePair *entries[2];
     s8 rows[2];
     u8 column;
 } LabPCPairMotion;
 
-typedef struct LabPCTransferItem {
-    u8 type;
-    u8 count;
-} LabPCTransferItem;
-
 typedef struct LabPCQuantityMotion {
-    LabPCTransferItem *item;
+    F31Item *item;
     s8 rows[2];
     u8 source_column;
     u8 counts[2];
@@ -711,7 +637,6 @@ typedef struct LabPCStatFieldMotion {
     u16 old_values[2];
     u16 new_values[2];
 } LabPCStatFieldMotion;
-
 
 /* Function prototypes */
 u8 func_882002F8(u8 *arg0, u8 *arg1);

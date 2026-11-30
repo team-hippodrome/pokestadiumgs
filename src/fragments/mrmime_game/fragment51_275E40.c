@@ -451,9 +451,9 @@ void *Fragment51_CloneScaledActor(void *arg0) {
         node[0x26] |= 0x10;
         *(void **)(node + 0x20) = arg0;
         MtxF_Copy((u32 *)(node + 0x84), (u32 *)((u8 *)arg0 + 0x84));
-        *(Fragment51ScaleVector *)(node + 0x54) = *(Fragment51ScaleVector *)((u8 *)arg0 + 0x54);
-        ((Fragment51ScaleVector *)(node + 0x54))->x *= 0.9f;
-        ((Fragment51ScaleVector *)(node + 0x54))->y *= 0.9f;
+        *(Vec3f *)(node + 0x54) = *(Vec3f *)((u8 *)arg0 + 0x54);
+        ((Vec3f *)(node + 0x54))->x *= 0.9f;
+        ((Vec3f *)(node + 0x54))->y *= 0.9f;
     }
     return node;
 }
@@ -710,7 +710,7 @@ extern void *D_8009491C;
 void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
     u8 *scene_object;
     u8 *material;
-    Fragment51EnvironmentColor color;
+    Color_RGBf color;
     if (arg0 == 5) {
         color.r = 255.0f;
         scene_object = D_8009491C;
@@ -730,7 +730,7 @@ void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
 struct Fragment51PlayerActor {
     u8 unk_00[12];
     u32 flags;
-    Fragment51PlayerVector unk_10;
+    Vec3f unk_10;
     u8 unk_1C[4];
     Fragment51PlayerRecord *player;
     Fragment51PlayerModel model;

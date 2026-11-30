@@ -4,7 +4,6 @@
 #include "global.h"
 #include "color_adjustment.h"
 
-
 typedef struct Func8410056CParticleS8 {
     u8 pad[0x98];
     s8 active;
@@ -24,75 +23,20 @@ typedef struct {
     u8 *frames;
 } Anim84100B3C;
 
-typedef struct ParticleVec3f {
-    f32 x, y, z;
-} ParticleVec3f;
-
-typedef struct ParticleVec3s {
-    s16 x, y, z;
-} ParticleVec3s;
-
-typedef struct unk_func_841027B4_vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} unk_func_841027B4_vec3f;
-
 typedef struct unk_func_841027B4 {
     /* 0x00 */ u8 unk_00[0x18];
     /* 0x18 */ f32 unk_18;
     /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ unk_func_841027B4_vec3f unk_20;
-    /* 0x2C */ unk_func_841027B4_vec3f unk_2C;
-    /* 0x38 */ unk_func_841027B4_vec3f unk_38;
-    /* 0x44 */ unk_func_841027B4_vec3f unk_44;
-    /* 0x50 */ unk_func_841027B4_vec3f unk_50;
+    /* 0x20 */ Vec3f unk_20;
+    /* 0x2C */ Vec3f unk_2C;
+    /* 0x38 */ Vec3f unk_38;
+    /* 0x44 */ Vec3f unk_44;
+    /* 0x50 */ Vec3f unk_50;
 } unk_func_841027B4;
 
-typedef struct S1_Vec3s {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-} S1_Vec3s;
-
-typedef struct GfxImage {
-    u16 fmt;
-    u16 size;
-    u16 width;
-    u16 height;
-    u8 *img_p;
-    void *depth_p;
-} GfxImage;
-
-typedef struct S1_arg1_func_80019420 {
-    /* 0x00 */ s8 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ void* unk_04;
-} S1_arg1_func_80019420;
-
-typedef float S1_MtxF_t[4][4];
-
-typedef union {
-    S1_MtxF_t mf;
-    struct {
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-    };
-} S1_MtxF;
-
 typedef struct unk_D_84190074 {
-    /* 0x0000 */ S1_MtxF unk_0000[0x16D];
+    /* 0x0000 */ MtxF unk_0000[0x16D];
 } unk_D_84190074;
-
-typedef struct unk_func_84104D28_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} unk_func_84104D28_Vec3f;
-
-typedef struct { f32 x; f32 y; f32 z; } Vec3f84105880;
 
 typedef struct {
     u16 x;
@@ -106,11 +50,7 @@ typedef struct {
     u16 width;
 } RectJitterRange;
 
-typedef struct ParticleVec3s_ { s16 x; s16 y; s16 z; } ParticleVec3s_;
-
 typedef struct { void (*callback)(void); s32 size; } ScriptCommand;
-
-typedef struct { f32 x, y, z; } ParticleStubPosition;
 
 typedef struct unk_D_841833E0 {
     /* 0x00 */ u8 unk_00[8];
@@ -120,28 +60,12 @@ typedef struct unk_D_841833E0 {
     /* 0x0B */ u8 unk_0B;
 } unk_D_841833E0; // size = 0xC
 
-typedef struct unk_D_84190218_tint {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} unk_D_84190218_tint; // size = 0x4
-
 typedef struct unk_D_84190218 {
-    /* 0x00 */ unk_D_84190218_tint tints[2];
+    /* 0x00 */ Color_RGBA8 tints[2];
     /* 0x08 */ u8 r;
     /* 0x09 */ u8 g;
     /* 0x0A */ u8 b;
 } unk_D_84190218;
-
-typedef struct unk_D_80128C5C {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} unk_D_80128C5C;
-
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 
 typedef struct unk_D_841844D0 {
     s16 unk0;
@@ -155,17 +79,10 @@ typedef struct unk_D_841844D0 {
     f32 unk18;
 } unk_D_841844D0;
 
-typedef struct { f32 x, y, z; } BattleAudioPoint;
-
 typedef struct {
     s32 context;
     void (*update)(u8 *, s32);
 } BattleCameraStage;
-
-typedef union {
-    s32 word;
-    s8 bytes[4];
-} F12State;
 
 typedef struct {
     s16 unk_00;
@@ -190,29 +107,17 @@ typedef struct unk_D_84193DD0_entry {
     /* 0x04 */ u8 unk_04[12];
 } unk_D_84193DD0_entry; // size = 0x10
 
-typedef struct SwayStep {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ f32 z;
-} SwayStep; // size = 0xC
-
 typedef struct unk_func_841204BC {
     /* 0x000 */ u8 unk_000[0x20];
     /* 0x020 */ s16 rotationY;
-    /* 0x024 */ SwayStep unk_024;
+    /* 0x024 */ Vec3f unk_024;
     /* 0x030 */ u8 unk_030[0x5C0];
-    /* 0x5F0 */ SwayStep unk_5F0;
+    /* 0x5F0 */ Vec3f unk_5F0;
     /* 0x5FC */ u8 unk_5FC[0xC];
     /* 0x608 */ f32 launchSpeed;
     /* 0x60C */ f32 unk_60C;
     /* 0x610 */ f32 swayDamping;
 } unk_func_841204BC;
-
-typedef struct AttachedModelDistanceRatio { f32 x, y, z; } AttachedModelDistanceRatio;
-
-typedef struct AttachedModelStepReduction { s16 x, y, z; } AttachedModelStepReduction;
-
-typedef struct ActorOscillationOffset { f32 x, y, z; } ActorOscillationOffset;
 
 typedef struct ActorOscillationStep {
     s16 unk_00;
@@ -223,16 +128,8 @@ typedef struct ActorOscillationStep {
 typedef struct AfterimageRotation { s16 v[3]; } AfterimageRotation;
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} BA_Vec3f;
-
-typedef struct {
     f32 v[4];
 } BA_Vec4;
-
-typedef struct ActorMotionRotation { s16 x, y, z; } ActorMotionRotation;
 
 typedef struct AccuracyStageRatio {
     u8 numerator;
@@ -428,30 +325,6 @@ typedef struct Unk8414327C {
 
 typedef struct {
     u8 unk_00[2];
-    u8 moves[4];
-    u8 unk_06[2];
-    u32 experience;
-    u8 unk_0C[12];
-    u8 pps[4];
-    u8 unk_1C;
-    u8 level;
-    u8 unk_1E[8];
-    u16 hp;
-    u16 max_hp;
-    u8 unk_2A[46];
-} BattlePanelPokemon;
-
-typedef struct {
-    u8 unk_00[8];
-    u8 count;
-    u8 unk_09;
-    u8 active_slot;
-    u8 unk_0B[13];
-    BattlePanelPokemon mons[6];
-} BattlePanelParty;
-
-typedef struct {
-    u8 unk_00[2];
     u8 effect;
     u8 unk_03;
     u8 unk_04[8];
@@ -642,12 +515,6 @@ typedef struct {
     MoveStatRecord records[12];
 } MoveStatSide;
 
-typedef struct { f32 x; f32 y; f32 z; } unk_func_841569E0;
-
-typedef struct { f32 x; f32 y; f32 z; } unk_func_84156AB4;
-
-typedef struct { f32 x, y, z; } EmitterPosition;
-
 typedef struct {
     f32 field_00;
     f32 field_04;
@@ -681,8 +548,6 @@ typedef struct Strip400Node_79 {
     f32 unk_0C;
 } Strip400Node_79;
 
-typedef struct { u8 r, g, b; } Fragment79StripRGB;
-
 typedef struct Strip400State_79 {
     s16 unk_00;
     s16 unk_02;
@@ -699,19 +564,15 @@ typedef struct Strip400State_79 {
     s16 unk_28;
     s16 unk_2A;
     Vtx *vertices;
-    Fragment79StripRGB color;
-    Fragment79StripRGB environment_color;
+    Color_RGB8 color;
+    Color_RGB8 environment_color;
     u8 unknown_36[2];
     Strip400Node_79 nodes[400];
 } Strip400State_79;
 
-typedef struct { f32 x; f32 y; f32 z; } Fragment79StripAnchor;
-
 typedef struct Radial20Node_79 { f32 unk_00; u8 unk_04; u8 pad_05[3]; f32 unk_08; f32 unk_0C; f32 unk_10; f32 unk_14; f32 unk_18; f32 unk_1C; f32 unk_20; f32 unk_24; u8 pad_28[0x20]; } Radial20Node_79;
 
 typedef struct Radial20_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; u8 pad_008[0x40]; Radial20Node_79 unk_048[20]; } Radial20_79;
-
-typedef struct { f32 x; f32 y; f32 z; } Fragment79RadialVector;
 
 typedef struct {
     f32 ordinal;
@@ -719,8 +580,8 @@ typedef struct {
     u8 unknown_05[3];
     f32 scale;
     f32 angle;
-    Fragment79RadialVector position;
-    Fragment79RadialVector velocity;
+    Vec3f position;
+    Vec3f velocity;
     u8 unknown_28[0x20];
 } Fragment79RadialNode;
 
@@ -742,12 +603,10 @@ typedef struct {
 
 typedef struct Radial20Complete_79 { s16 unk_000; s16 unk_002; s16 unk_004; s16 unk_006; s16 unk_008; u8 pad_00A[0x3E]; Radial20Node_79 unk_048[20]; } Radial20Complete_79;
 
-typedef struct { u8 r, g, b, a; } Fragment79RadialRenderRGBA;
-
 typedef struct {
     s16 active, resource, age, duration, type;
-    Fragment79RadialRenderRGBA color;
-    Fragment79StripRGB environment_color;
+    Color_RGBA8 color;
+    Color_RGB8 environment_color;
     u8 unknown_11[3];
     f32 field_14, field_18;
     Vtx *vertices;
@@ -770,13 +629,11 @@ typedef struct {
     Fragment79GridNode nodes[16][16];
 } Fragment79GridState;
 
-typedef struct { f32 x, y, z; } Fragment79GridVector;
-
 typedef struct {
     u8 unknown_00[44];
     f32 fovy;
     u8 unknown_30[120];
-    Fragment79GridVector eye, at;
+    Vec3f eye, at;
 } Fragment79GridCamera;
 
 typedef struct {
@@ -795,26 +652,12 @@ typedef struct {
     Fragment79PhaseGridNode nodes[16][16];
 } Fragment79PhaseGridState;
 
-typedef struct { f32 x, y, z; } Fragment79PhaseGridVector;
-
 typedef struct {
     u8 unk_00[44];
     f32 fovy;
     u8 unk_30[120];
-    Fragment79PhaseGridVector eye, at;
+    Vec3f eye, at;
 } Fragment79PhaseGridCamera;
-
-typedef struct {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-} S1_Color_RGB8;
-
-typedef struct {
-    f32 x, y, z;
-    f32 nx, ny, nz;
-    s16 s, t;
-} Fragment79FlatGridNode;
 
 typedef struct {
     s16 age, duration, alpha;
@@ -822,32 +665,19 @@ typedef struct {
     f32 amplitude;
     Vtx *vertices;
     Mtx *matrix;
-    Fragment79FlatGridNode nodes[16][16];
+    Fragment79GridNode nodes[16][16];
 } Fragment79FlatGridState;
-
-typedef struct { f32 x, y, z; } Fragment79FlatGridVector;
-
-typedef struct {
-    u8 unk_00[44];
-    f32 fovy;
-    u8 unk_30[120];
-    Fragment79FlatGridVector eye, at;
-} Fragment79FlatGridCamera;
-
-typedef struct { f32 x; f32 y; f32 z; } Func841Vec3f;
-
-typedef struct { f32 x, y, z; } TrailVec3f;
 
 typedef struct {
     u8 alpha;
     f32 scale;
     f32 angle;
-    TrailVec3f position;
-    TrailVec3f velocity;
+    Vec3f position;
+    Vec3f velocity;
     f32 previous_scale;
     f32 previous_angle;
-    TrailVec3f previous_position;
-    TrailVec3f previous_velocity;
+    Vec3f previous_position;
+    Vec3f previous_velocity;
 } TrailSample;
 
 typedef struct {
@@ -860,24 +690,10 @@ typedef struct {
     f32 scale_limit;
     f32 angle_step;
     Vtx *vertices;
-    TrailVec3f anchor;
+    Vec3f anchor;
     u8 unk28[12];
     TrailSample samples[15];
 } TrailStream;
-
-typedef struct { f32 x, y, z; } OwnerTrailVec3f;
-
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    OwnerTrailVec3f position;
-    OwnerTrailVec3f velocity;
-    f32 previous_scale;
-    f32 previous_angle;
-    OwnerTrailVec3f previous_position;
-    OwnerTrailVec3f previous_velocity;
-} OwnerTrailSample;
 
 typedef struct {
     s16 active;
@@ -889,32 +705,11 @@ typedef struct {
     f32 angle_step;
     f32 marker_rotation_z;
     Vtx *vertices;
-    OwnerTrailVec3f anchor;
+    Vec3f anchor;
     u8 unk28[12];
     u8 *particle;
-    OwnerTrailSample samples[15];
+    TrailSample samples[15];
 } OwnerTrailStream;
-
-typedef struct {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} S1_Color_RGBA8;
-
-typedef struct { f32 x, y, z; } AnchorTrailVec3f;
-
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    AnchorTrailVec3f position;
-    AnchorTrailVec3f velocity;
-    f32 previous_scale;
-    f32 previous_angle;
-    AnchorTrailVec3f previous_position;
-    AnchorTrailVec3f previous_velocity;
-} AnchorTrailSample;
 
 typedef struct {
     s16 active, age, lifetime, direction;
@@ -923,7 +718,7 @@ typedef struct {
     f32 angle_step;
     Vtx *vertices;
     u8 *particle;
-    AnchorTrailSample samples[15];
+    TrailSample samples[15];
     f32 marker_scale;
 } AnchorTrailStream;
 
@@ -932,12 +727,12 @@ typedef struct {
     f32 scale;
     f32 angle;
     f32 unk0C;
-    AnchorTrailVec3f position;
-    AnchorTrailVec3f velocity;
-    AnchorTrailVec3f acceleration;
+    Vec3f position;
+    Vec3f velocity;
+    Vec3f acceleration;
     f32 previous_scale;
-    AnchorTrailVec3f previous_position;
-    AnchorTrailVec3f previous_velocity;
+    Vec3f previous_position;
+    Vec3f previous_velocity;
 } TrailPoolSample;
 
 typedef struct {
@@ -946,7 +741,7 @@ typedef struct {
     f32 unk010, unk014, unk018;
     u8 unk01C[4];
     Vtx *vertices;
-    AnchorTrailVec3f unk024;
+    Vec3f unk024;
     u8 unk030[16];
     TrailPoolSample samples[10];
 } TrailPoolRecord;
@@ -958,12 +753,10 @@ typedef struct {
     Vtx *vertices;
 } Func84169214State;
 
-typedef struct { f32 x, y, z; } AuxiliaryVec3f;
-
 typedef struct {
     s16 unk_00, unk_02, unk_04, unk_06;
     f32 unk_08;
-    AuxiliaryVec3f unk_0C;
+    Vec3f unk_0C;
 } AuxiliaryEffectNode;
 
 typedef struct {
@@ -971,7 +764,6 @@ typedef struct {
     u8 unk002[2];
     AuxiliaryEffectNode unk_004[20];
 } AuxiliaryEffect;
-
 
 /* Function prototypes */
 void func_84100044(u8 *arg0, s32 arg1);
@@ -1010,7 +802,7 @@ Gfx * func_84102D38(Gfx *arg0, Gfx **arg1);
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0);
 void func_8410358C(void);
 void func_841036E8(s32 arg0, s16 arg1);
-void func_841037A0(S1_MtxF* arg0);
+void func_841037A0(MtxF* arg0);
 void func_841046E0(u8 *arg0);
 void func_8410474C(void);
 s32 func_841047A4(u8 *arg0);
@@ -1030,7 +822,7 @@ void func_841052AC(void);
 void func_8410545C(void);
 void func_841054D4(void);
 void func_841055D8(u8 *arg0);
-Vec3f84105880 * func_84105880(Vec3f84105880 *arg0, Vec3f84105880 arg1, Vec3f84105880 arg2);
+Vec3f * func_84105880(Vec3f *arg0, Vec3f arg1, Vec3f arg2);
 void func_84105988(u8 *arg0, u8 *arg1);
 void func_84105A0C(u8 *arg0);
 void func_84105A54(u8 *arg0, u8 *arg1);
@@ -1055,7 +847,7 @@ void func_84105CF8(u8 *arg0);
 void func_84105D00(void);
 u8 * func_84105D40(void);
 s16 func_84105E9C(s16 sign, u16 range);
-void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale);
+void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale);
 void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4);
 void func_841063D8(s16 *rect, s16 mode, RectJitterRange range, s16 keep);
 s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3);
@@ -1105,10 +897,10 @@ f32 func_841094F8(void);
 f32 func_84109544(void);
 f32 func_84109590(void);
 f32 func_841095DC(void);
-void func_84109630(u8 *arg0, ParticleVec3f *pos);
+void func_84109630(u8 *arg0, Vec3f *pos);
 void func_84109780(void *position);
 s32 func_841097E4(s32 arg0);
-void func_84109A18(u8 *arg0, ParticleVec3f *pos);
+void func_84109A18(u8 *arg0, Vec3f *pos);
 void func_84109B9C(u8 *arg0);
 s32 func_84109BC0(s32 arg0, u8 *arg1);
 s32 func_84109E18(s32 arg0, u8 *arg1);
@@ -1230,7 +1022,7 @@ void BattleAnim_LoadSpecialModel(u8 *arg0);
 void func_84112DB8(void);
 void func_84112EAC(void *arg0);
 void func_84112EDC(u8 *arg0);
-void func_84112FD0(u8 *arg0, u16 arg1, F12State arg2, s32 arg3);
+void func_84112FD0(u8 *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3);
 void func_84113014(u8 *arg0);
 s32 func_84113400(s32 arg0);
 s32 func_84113430(s32 arg0);
@@ -2203,7 +1995,7 @@ s32 PhaseGrid16_Update(void);
 void PhaseGrid16_BuildViewMatrix(void);
 Gfx* PhaseGrid16_Draw(Gfx* display_list);
 void FlatGrid16_Initialize(s16 duration);
-void FlatGrid16_FillVertex(Fragment79FlatGridNode* node, Vtx* vertex);
+void FlatGrid16_FillVertex(Fragment79GridNode* node, Vtx* vertex);
 s32 FlatGrid16_Update(void);
 void FlatGrid16_BuildViewMatrix(void);
 Gfx* FlatGrid16_Draw(Gfx* display_list);

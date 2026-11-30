@@ -30,7 +30,7 @@ void DisplayList_BuildScrollingDualTexture(Gfx *gfx, u32 *textures) {
 
 extern u32 Gfx_AllocDisplayList(s32);
 
-void DisplayList_InitScrollingDualTexture(s32 phase, ScrollingDualTextureState26 *state) {
+void DisplayList_InitScrollingDualTexture(s32 phase, Func81003A74State *state) {
     Gfx *gfx;
     u32 *addresses;
     if (phase == 2) {

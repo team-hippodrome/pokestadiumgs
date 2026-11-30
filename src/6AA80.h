@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct NodeA1FC { s32 pad0; s32 next; s32 value; } NodeA1FC;
 
 typedef struct InitA278 { u8 pad0[4]; s16 value4; s16 value6; s16 value8; } InitA278;
@@ -11,8 +10,6 @@ typedef struct InitA278 { u8 pad0[4]; s16 value4; s16 value6; s16 value8; } Init
 typedef struct CopyA4AC { s32 words[17]; } CopyA4AC;
 
 typedef struct U4A { u8 bytes[4]; } U4A;
-
-typedef struct U4F { u8 bytes[4]; } U4F;
 
 typedef struct unk_D_8009DF70_58 {
     s32 unk_00[22];
@@ -93,9 +90,6 @@ typedef struct PacketCC18B {
 } PacketCC18B;
 
 typedef struct CopyCC18Phase2B { s32 words[22]; } CopyCC18Phase2B;
-
-typedef struct CopyCDA0C { s32 words[22]; } CopyCDA0C;
-
 
 /* Function prototypes */
 void func_80069E80(void);

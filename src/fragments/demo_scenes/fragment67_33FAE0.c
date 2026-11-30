@@ -2,7 +2,6 @@
 #include "controller.h"
 #include "fragment67.h"
 
-
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
@@ -12,7 +11,6 @@ void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
     arg0[0] = arg1[0] * D_80088E50[index] + arg1[2] * D_80087E50[index];
     arg0[2] = -arg1[0] * D_80087E50[index] + arg1[2] * D_80088E50[index];
 }
-
 
 // Record of the D_82912DB8 table, one entry per model slot (stride 0x1C). Same
 // layout as the Rec28_82912DB8 typedef already in the file.
@@ -26,7 +24,6 @@ extern void func_800371B4(void *, void *, f32, s16, s32);
 // scale/offset floats from D_82919CE0, the position from func_82902FE0 offset by
 // the actor's 0x28/0x30 fields, then the per-slot record (D_82912DB8) height,
 // rotation and scale, and finally hand the result to func_800371B4.
-
 
 void func_82903058(u8 *arg0, s32 arg1) {
     f32 recordScale;
@@ -96,7 +93,6 @@ extern void func_8003F5AC(Func80041FA0State *, u8 *);
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
-
 
 void func_82903298(void *arg0) {
     u8 *model;
@@ -189,7 +185,6 @@ void func_829035C4(u8 *arg0) {
 }
 
 /* mkdraft:func_8290367C begin */
-
 
 void func_8290367C(void) {
     unk_D_82919A88 *rec;
@@ -467,7 +462,6 @@ void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-
 extern Rec28_82912DB8 D_82912DB8[];
 
 /* mkdraft:func_8290430C begin */
@@ -492,11 +486,9 @@ extern f32 Math_StepToF(f32, f32, f32, f32);
 // distance * 0x44 * 0.7f. The trailing blocks decay 0xAC 0.85 of the way back to
 // 6.0 from the captured speed[0], the second one only while 6.0 < 0xAC <= 7.0.
 
-
 void func_829043B4(u8 *arg0) {
-    typedef struct { f32 x; f32 y; f32 z; } V3;
-    V3 eye;
-    V3 position;
+    Vec3f eye;
+    Vec3f position;
     f32 distance[1]; // FAKE: one-element array read as distance[0]; diff score 20 without it.
     s16 rotation[2];
     f32 speed[2];
@@ -531,37 +523,30 @@ void func_829043B4(u8 *arg0) {
 void func_82904554(void) {
 }
 
-typedef union {
-    S1_MtxF_t mf;
-        float xx, yx, zx, wx,
-              xy, yy, zy, wy,
-              xz, yz, zz, wz,
-              xw, yw, zw, ww;
-} S1_MtxF;
 typedef struct S1_unk_D_86002F58_004_000 {
     /* 0x000 */ S1_unk_D_86002F58_004_000_000 unk_000;
     /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
     /* 0x01A */ s16 modelId; // Model_InitDisplayObject's arg2; a species id in most battle-scene consumers
     /* 0x01C */ u8 textureMode; // Model_SetMaterialTextureMode
     /* 0x01D */ u8 materialAlpha; // Model_SetMaterialAlpha
-    /* 0x01E */ S1_Vec3s unk_01E;			//	total Rotation
-    /* 0x024 */ S1_Vec3f unk_024;			//	global Position
-    /* 0x030 */ S1_Vec3f unk_030;			//	scale
+    /* 0x01E */ Vec3s unk_01E;			//	total Rotation
+    /* 0x024 */ Vec3f unk_024;			//	global Position
+    /* 0x030 */ Vec3f unk_030;			//	scale
     /* 0x03C */ S1_Color_RGBA8_u32 unk_03C;
     /* 0x040 */ S1_unk_D_86002F58_004_000_040 unk_040;
     /* 0x054 */ S1_unk_D_86002F58_004_000_054 unk_054;
-    /* 0x060 */ S1_MtxF unk_060;
+    /* 0x060 */ MtxF unk_060;
     /* 0x0A0 */ S1_Color_RGBA8_u32 unk_0A0;    //  vertex color ?
     /* 0x0A4 */ char unk0A4[2];
     /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
     /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
     /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[1]; // declared size undersells - indexed up to anchorCount (max 12)
     /* 0x0B8 */ char unk0B8[0x24];
-    /* 0x0DC */ S1_Vec3f unk_0DC;
+    /* 0x0DC */ Vec3f unk_0DC;
     /* 0x0E0 */ char unk0E0[0x4];
-    /* 0x0EC */ S1_Vec3f unk_0EC;
+    /* 0x0EC */ Vec3f unk_0EC;
     /* 0x0F8 */ char unk0F8[0x4];
-    /* 0x0FC */ S1_Vec3f unk_0FC;
+    /* 0x0FC */ Vec3f unk_0FC;
     /* 0x108 */ char unk108[0x60];
 } S1_unk_D_86002F58_004_000;
 s32 Intro_StepRotationOvershoot(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s16 arg2) {
@@ -630,7 +615,6 @@ void func_829046A8(void) {
     *(f32 *)((u8 *)D_82919A08 + 0x28) = Math_StepToF(*(f32 *)((u8 *)ptr + 0x28), 0.0f, *(f32 *)((u8 *)&D_82919A08 + 0x30), *(f32 *)((u8 *)&D_82919A08 + 0x30));
 }
 
-
 void func_82904794(void) {
     func_829033DC((f32 *)((u8 *)D_82919C38 + 0xB8),
                   *(f32 *)((u8 *)D_82919A08 + 0x28) + *(f32 *)((u8 *)D_82911FD0 + D_82919C10 * 20), 0.45f);
@@ -638,7 +622,6 @@ void func_82904794(void) {
         *(f32 *)((u8 *)D_82919C38 + 0xB8) = 450.0f;
     }
 }
-
 
 extern void func_800226C0(s32);
 void func_82904824(void *arg0) {
@@ -652,13 +635,11 @@ void func_82904824(void *arg0) {
     }
 }
 
-
 /* mkdraft:func_829048A0 begin */
 #include "global.h"
 
 extern Vec4 D_829120A8;
 extern void func_800226C0(s32);
-
 
 void func_829048A0(void *arg0) {
     u8 *p;
@@ -753,7 +734,6 @@ extern void func_82904AC8(u8 *, u16 *, u16, u16, u16, u16, u16, u16, s16);
 // (D_82919AA4), this clears bit 0 of records 1..3 in every block and leaves record 0
 // alone: the 0x88 and 0xF8 offsets are records 5 and 9 of the flattened 0x1C stride.
 // func_82904AC8 re-toggles the flag of a block's record 0, which the final test reads.
-
 
 void func_82904C28(void *arg0) {
     s32 i;
@@ -897,7 +877,6 @@ extern void func_80055F6C(void *, s32);
 extern void func_80051D64(s32, s32);
 extern void func_80055028(void);
 extern void func_80021ED8(s32);
-
 
 void func_829051AC(void) {
 

@@ -378,7 +378,7 @@ extern void func_87F0B4AC(void *arg0, void *arg1, void *arg2, void *arg3);
 
 void func_87E035E4(void) {
     u8 *obj;
-    Vec3F_87E035E4 saved;
+    Vec3f saved;
     u8 alpha;
 
     obj = *(u8 **)((u8 *)D_87F119DC + 0x20);
@@ -391,10 +391,10 @@ void func_87E035E4(void) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) = 255;
         }
         (*(s32 *)obj)++;
-        saved = *(Vec3F_87E035E4 *)((u8 *)D_87F119DC + 0x48);
+        saved = *(Vec3f *)((u8 *)D_87F119DC + 0x48);
         *(f32 *)((u8 *)D_87F119DC + 0x50) += 30.0f;
         func_87E13558((u8 *)D_87F119DC, -90.0f, -2.0f, 0.0f, 6);
-        *(Vec3F_87E035E4 *)((u8 *)D_87F119DC + 0x48) = saved;
+        *(Vec3f *)((u8 *)D_87F119DC + 0x48) = saved;
         func_87F0B0FC(obj + 0x10, 0.0f, 30.0f, 10.0f, 6);
     } else {
         *(u8 *)((u8 *)D_87F119DC + 0x60) -= 25;

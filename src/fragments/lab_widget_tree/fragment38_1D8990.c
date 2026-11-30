@@ -74,7 +74,7 @@ extern u8 *D_8800687C;
 extern void func_880008B0(s16,s16,s16);
 extern void func_880006BC(u8 *);
 extern void func_880006E0(void *);
-extern LabPCMoveDetailsColor *func_88000510(LabPCMoveDetailsColor *,s8);
+extern LabPCMoveNameColor *func_88000510(LabPCMoveNameColor *,s8);
 extern u8 func_80062D98(u8);
 extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
@@ -88,11 +88,11 @@ extern void func_88002BA0(u8,u8,u8);
 extern s32 func_8004D334(s32,s32);
 extern void func_8004D40C(s32);
 extern void func_8004D5B8(s32,s32,s32,const char *,...);
-void LabPC_DrawMoveDetails(LabPCMoveDetails *pane) {
+void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     u32 i;
     const char *header;
     const char *names[4];
-    LabPCMoveDetailsColor color;
+    LabPCMoveNameColor color;
     s8 type;
     s16 x;
     s16 y;

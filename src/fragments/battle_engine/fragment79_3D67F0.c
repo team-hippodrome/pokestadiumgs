@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 // Translation unit for the double-texture trails (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_356730.c). Its .text starts at 0x84166F60 and its
 // .rodata at the 16-byte-aligned 0x8418C910; the three zero words after func_84166A64's
@@ -11,7 +10,7 @@ typedef struct S1_DoubleTextureTrail S1_DoubleTextureTrail;
 typedef struct S1_unk_D_843C2C00_024 S1_unk_D_843C2C00_024;
 typedef struct S1_unk_D_84389CE0 S1_unk_D_84389CE0;
 typedef struct S1_unk_D_843C2C00_0B0 S1_unk_D_843C2C00_0B0;
-typedef struct S1_Vec3f S1_Vec3f;
+typedef Vec3f S1_Vec3f;
 struct S1_unk_D_843C2C00_064 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -31,13 +30,8 @@ struct S1_unk_D_843C2C00_024 {
     /* 0x1C */ s32 unk_1C;
 };
 struct S1_unk_D_84389CE0 {
-    /* 0x00 */ S1_Color_RGBA8 unk_00;
+    /* 0x00 */ Color_RGBA8 unk_00;
     /* 0x04 */ u8 unk_04;
-};
-struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
 };
 struct S1_unk_D_843C2C00_0B0 {
     /* 0x00 */ s32 unk_00;
@@ -67,7 +61,7 @@ struct S1_DoubleTextureTrail {
     /* 0x070 */ S1_unk_D_843C2C00_064 unk_070;
     /* 0x07C */ S1_unk_D_84389CE0 unk_07C;
     /* 0x081 */ S1_unk_D_84389CE0 unk_081;
-    /* 0x086 */ S1_Color_RGBA8 unk_086;
+    /* 0x086 */ Color_RGBA8 unk_086;
     /* 0x08C */ f32 unk_08C;
     /* 0x090 */ f32 unk_090;
     /* 0x094 */ s16 unk_094;
@@ -199,15 +193,15 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
-extern void func_841098FC(AnchorTrailVec3f *);
+extern void func_841098FC(Vec3f *);
 // Blend the ten samples between owner anchors, then shrink them in phase 2.
 //@src/fragments/79/fragment79_377F80.c
 void DoubleTextureTrail_Update(S1_DoubleTextureTrail *arg0) {
     S1_unk_D_843C2C00_0B0* var_v0;
     s32 i;
     s32 state_flag;
-    AnchorTrailVec3f sp58;
-    AnchorTrailVec3f sp4C;
+    Vec3f sp58;
+    Vec3f sp4C;
     f32 temp_fa0;
     f32 temp_fa1;
     f32 var_fv0;

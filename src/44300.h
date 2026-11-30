@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct PokeIconSlot44300 {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u8 unk_02[2];
@@ -45,8 +44,6 @@ typedef struct { u8 pad0[2]; s16 count; u8 pad4[8]; u8 *base; } Func80043BD4Stat
 
 typedef struct { s32 x, y, z; } IconVector44300;
 
-typedef union { s32 word; s8 bytes[4]; } Adj44300;
-
 typedef struct unk_func_80044144 {
     u16 unk_00;
     u8 unk_02[34];
@@ -58,7 +55,6 @@ typedef struct unk_func_80044144_arg0 {
     u8 unk_04[8];
     unk_func_80044144* unk_0C;
 } unk_func_80044144_arg0;
-
 
 /* Function prototypes */
 void func_80043714(void *arg0, s32 arg1, s32 arg2);

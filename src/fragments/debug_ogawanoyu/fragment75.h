@@ -3,11 +3,7 @@
 
 #include "global.h"
 
-
-typedef struct { s16 x, y, z; } V3s;
-
 typedef struct { s32 w; } F75Arg4;
-
 
 /* Function prototypes */
 void func_8FA00380(void);

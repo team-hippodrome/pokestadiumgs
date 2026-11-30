@@ -35,7 +35,7 @@ extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 
 void func_87E18504(void) {
     u8 *node;
-    Vec3f_87E18504 pos;
+    Vec3f pos;
     u8 *child;
 
     node = *(u8 **)(*(u8 **)((u8 *)D_87F119DC + 0x38) + 0xC);
@@ -50,10 +50,10 @@ void func_87E18504(void) {
     }
     child = node + 8;
     if (*(s32 *)D_87E1EC90 == *(s32 *)node) {
-        pos = *(Vec3f_87E18504 *)((u8 *)D_87F119DC + 0x48);
+        pos = *(Vec3f *)((u8 *)D_87F119DC + 0x48);
         *(f32 *)((u8 *)D_87F119DC + 0x50) = *(f32 *)((u8 *)D_87F119DC + 0x50) + 30.0f;
         func_87E13558(D_87F119DC, -50.0f, (f32)0, (f32)0, 6);
-        *(Vec3f_87E18504 *)((u8 *)D_87F119DC + 0x48) = pos;
+        *(Vec3f *)((u8 *)D_87F119DC + 0x48) = pos;
         if (*(s32 *)((u8 *)D_87E1EC90 + 4) != 2) {
             func_87F0B0FC(child, 0, 30.0f, 10.0f, 6);
         }
@@ -111,7 +111,7 @@ extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern u8 *main_pool_alloc(s32, s32);
 
 
-extern UnkVec3s D_87E1B444[3];
+extern Func87E01868Vec D_87E1B444[3];
 
 /*
 Sets up three 0x90-byte link slots carved from one main-pool block and creates one
@@ -145,7 +145,7 @@ void func_87E18828(u8 *arg0) {
             *(f32 *)(node + 0x5C) = 1.0f;
             *(f32 *)(node + 0x58) = 1.0f;
             *(f32 *)(node + 0x54) = 1.0f;
-            *(UnkVec3s *)(node + 0x48) = D_87E1B444[i];
+            *(Func87E01868Vec *)(node + 0x48) = D_87E1B444[i];
             *(s16 *)(node + 0x44) = -0x4000;
             func_87F0AFD0(link + i * 0x90 + 8, node + 0x48, node + 0x54, (s16 *)(node + 0x42));
             func_87F0B2F4(link + i * 0x90 + 8, (s16 *)(node + 0x42), 0.0f, 0.0f, 0.0f, 0xA, 0xC000);

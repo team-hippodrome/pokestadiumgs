@@ -68,7 +68,7 @@ void func_82000DE8(void) {
 }
 
 extern s32 D_82001EB0, D_82001EB4;
-extern Fragment16Color D_82001CF0, D_82001CF4, D_82001CF8, D_82001CFC;
+extern Color_RGB8 D_82001CF0, D_82001CF4, D_82001CF8, D_82001CFC;
 extern char D_82001D10[], D_82001D24[], D_82001D2C[];
 extern void *func_8004C874(s32, s32);
 extern void func_800496A4(s32, s32);
@@ -110,8 +110,8 @@ void Fragment16_DrawVersionStamp(void) {
 
 void Fragment16_DrawSelectionList(void) {
     s32 i;
-    Fragment16Color top = D_82001CF0;
-    Fragment16Color bottom = D_82001CF4;
+    Color_RGB8 top = D_82001CF0;
+    Color_RGB8 bottom = D_82001CF4;
     s16 *entry;
     s32 y;
 
@@ -136,8 +136,8 @@ void Fragment16_DrawSelectionPopup(void) {
 
     name = func_8004C874(0x16, D_82001EB0 + 1);
     {
-        Fragment16Color top = D_82001CF8;
-        Fragment16Color bottom = D_82001CFC;
+        Color_RGB8 top = D_82001CF8;
+        Color_RGB8 bottom = D_82001CFC;
         if (name != NULL) {
             sprintf(buffer, D_82001D24, D_82001EB0, name);
         } else {

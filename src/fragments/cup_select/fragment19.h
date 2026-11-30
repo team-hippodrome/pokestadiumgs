@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct F19WipeSetup {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02; // D_82305E6A
@@ -49,12 +48,6 @@ typedef struct F19State5EE4 {
     s16 unk_02;
 } F19State5EE4;
 
-typedef struct unk_func_82302B8C {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-} unk_func_82302B8C; // size = 0x3
-
 typedef struct unk_D_82305E68_entry {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;
@@ -95,13 +88,9 @@ typedef struct unk_func_82301B2C {
 } unk_func_82301B2C;
 
 typedef struct {
-    u8 r, g, b, a;
-} C4;
-
-typedef struct {
     u8 pad[0x28];
-    C4 env;
-    C4 prim;
+    Color_RGBA8 env;
+    Color_RGBA8 prim;
 } Node19;
 
 typedef struct F19Node {
@@ -110,22 +99,6 @@ typedef struct F19Node {
     u8 *data;
     u8 unk_08[8];
 } F19Node; // size = 0x10
-
-typedef struct UnkStruct19 {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} UnkStruct19;
-
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 typedef struct Rec_823053A8 {
     u8 obj[0x168];
@@ -146,7 +119,6 @@ typedef struct Rec_823053A8 {
     s16 unk_2EC;
     s16 unk_2EE;
 } Rec_823053A8;
-
 
 /* Function prototypes */
 void func_8230009C(void);
@@ -176,7 +148,7 @@ void func_823020EC(u8 *arg0);
 void func_82302258(u8 *arg0);
 void func_82302320(s32 arg0, s32 arg1);
 void func_82302B44(void);
-void func_82302B8C(s32 x, s32 y, s32 width, s32 height, unk_func_82302B8C *color, s32 flip);
+void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip);
 void func_82302D2C(s32 x, s32 y, s32 width, s32 height);
 void func_82303038(void);
 s32 func_823030A4(void);

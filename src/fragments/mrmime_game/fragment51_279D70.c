@@ -142,10 +142,10 @@ void func_863043E4(void)
         //@src/fragments/51/fragment51_279D70.c
         scale = D_86307540;
         owner = *((void **) (((u8 *) parent) + 0x20));
-        *((unk_func_863043E4 *) (((u8 *) D_87F119DC) + 0x48)) =
-            *((unk_func_863043E4 *) (((u8 *) parent) + 0x48));
-        *((unk_func_863043E4 *) (((u8 *) D_87F119DC) + 0x54)) =
-            *((unk_func_863043E4 *) (((u8 *) parent) + 0x54));
+        *((Vec3f *) (((u8 *) D_87F119DC) + 0x48)) =
+            *((Vec3f *) (((u8 *) parent) + 0x48));
+        *((Vec3f *) (((u8 *) D_87F119DC) + 0x54)) =
+            *((Vec3f *) (((u8 *) parent) + 0x54));
         *((f32 *) (((u8 *) D_87F119DC) + 0x54)) *= scale;
         *((f32 *) (((u8 *) D_87F119DC) + 0x58)) *= scale;
         *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) *= scale;

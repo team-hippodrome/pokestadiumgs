@@ -61,8 +61,8 @@ void func_81003D50(Func81003D50StateAlt *arg0, s32 arg1, Func81003D50TableAlt *a
 }
 
 extern Func81003DACGlobalAlt *D_80094920;
-void func_81003DAC(s32 arg0, Func81003DACStateAlt *arg1) {
-    Func81003DACStateAlt *state = arg1;
+void func_81003DAC(s32 arg0, Func81003D50StateAlt *arg1) {
+    Func81003D50StateAlt *state = arg1;
     s32 frame;
     Func81003DACEntryAlt *entry;
 

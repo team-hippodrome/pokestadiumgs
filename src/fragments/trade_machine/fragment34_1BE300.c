@@ -374,7 +374,7 @@ void func_88501570(void) {
 }
 
 extern Fragment34Entry D_8850D678[];
-extern Color3573C *Color_SetRGB(Color3573C *, u8, u8, u8);
+extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern u8 D_80094E00[];
 extern u8 D_80094E38[];
 extern u8 D_80094DE0[];
@@ -404,7 +404,7 @@ extern void func_8004D5B8(s32, s32, s32, char *, s32);
 extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 extern void func_800498C4(void);
-extern u8 *func_88000308(Color3573C *, s16);
+extern u8 *func_88000308(Color_RGBA8 *, s16);
 extern void func_800496A4(s32, s32);
 extern void func_88000488(u8 *, s32);
 extern s32 func_80048E30(s32, s32, s32, u8 *, s32);
@@ -449,7 +449,7 @@ void func_88501AE8(void) {
     s8 sel[2];
     u8 *rowp[2];
     u8 *d;
-    Color3573C color;
+    Color_RGBA8 color;
     u32 v;
     u8 env;
     Fragment34BoxGroup *base;

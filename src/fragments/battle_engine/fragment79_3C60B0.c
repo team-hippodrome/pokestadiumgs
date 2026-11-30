@@ -76,8 +76,8 @@ void func_841569C0(s32 arg0) {
 
 extern void func_80070C14(f32 *, f32 *, f32 *);
 void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5) {
-    unk_func_841569E0 anchor_pos;
-    unk_func_841569E0 bone_pos;
+    Vec3f anchor_pos;
+    Vec3f bone_pos;
     f32 anchor_x;
     f32 anchor_y;
     f32 anchor_z;
@@ -111,8 +111,8 @@ void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32
 
 extern void func_80070C14(f32 *, f32 *, f32 *);
 void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32* arg4, f32* arg5) {
-    unk_func_84156AB4 anchor_pos;
-    unk_func_84156AB4 bone_pos;
+    Vec3f anchor_pos;
+    Vec3f bone_pos;
     f32 anchor_x;
     f32 anchor_y;
     f32 anchor_z;
@@ -703,7 +703,7 @@ void BattleAnim_StartEffect62OwnerLinkedFourStream_Init(void) {
 
 extern void OwnerLinkedFourStream_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
 extern void OwnerAnchoredFourStream_Start(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, f32, f32, s16);
-extern u8 *func_84109B88(EmitterPosition, u8);
+extern u8 *func_84109B88(Vec3f, u8);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
@@ -742,7 +742,7 @@ void BattleAnim_StartEffect62OwnerLinkedFourStream_Draw(void) {
 }
 
 void BattleAnim_StartEffect67OwnerAnchoredFourStream_Init(void) {
-    EmitterPosition position;
+    Vec3f position;
     f32 x;
     f32 y;
     f32 z;

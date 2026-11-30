@@ -17,11 +17,11 @@ void func_88600270(void) {
 
 s32 func_8860043C(s32 arg0) { u8 *table = D_88601510; s32 i = 0; do { if (table[i] == arg0) return i; i++; i &= 0xFF; } while (i < 0x12); }
 
-void func_8860047C(void) { extern Fragment35Rgba D_88601914; extern f32 D_886018D0[]; extern f32 D_886018E0[]; extern Fragment35Rgba D_88601918; D_886018D0[0] = D_88601914.r; D_886018D0[1] = D_88601914.g; D_886018D0[2] = D_88601914.b; D_886018E0[0] = D_88601918.r; D_886018E0[1] = D_88601918.g; D_886018E0[2] = D_88601918.b; }
+void func_8860047C(void) { extern Color_RGBA8 D_88601914; extern f32 D_886018D0[]; extern f32 D_886018E0[]; extern Color_RGBA8 D_88601918; D_886018D0[0] = D_88601914.r; D_886018D0[1] = D_88601914.g; D_886018D0[2] = D_88601914.b; D_886018E0[0] = D_88601918.r; D_886018E0[1] = D_88601918.g; D_886018E0[2] = D_88601918.b; }
 
 extern f32 D_886018D0[];
 extern f32 D_886018E0[];
-extern Fragment35Rgba D_88601914, D_88601918;
+extern Color_RGBA8 D_88601914, D_88601918;
 /* Signed rounding precedes byte narrowing; both alpha channels are preserved. */
 void func_88600578(void) {
     D_88601914.r = (s32)(D_886018D0[0] + (D_886018D0[0] > 0.0f ? 0.5f : -0.5f));
@@ -225,16 +225,16 @@ void func_88600D64(s32 translucent) {
         }
     }
     func_800459AC((s32)func_8004CA60((u8 *)D_88601930.first),
-                  ((Fragment35TextureHeader *)D_88601930.first)->format,
-                  ((Fragment35TextureHeader *)D_88601930.first)->size,
-                  ((Fragment35TextureHeader *)D_88601930.first)->width,
-                  ((Fragment35TextureHeader *)D_88601930.first)->height,
+                  ((TextureRenderHeader *)D_88601930.first)->format,
+                  ((TextureRenderHeader *)D_88601930.first)->size,
+                  ((TextureRenderHeader *)D_88601930.first)->width,
+                  ((TextureRenderHeader *)D_88601930.first)->height,
                   1, 0, 0, 0, 5, 5, D_88601920, D_88601921);
     func_80045DB4((s32)func_8004CA60((u8 *)D_88601934), 256, 1,
-                  ((Fragment35TextureHeader *)D_88601934)->format,
-                  ((Fragment35TextureHeader *)D_88601934)->size,
-                  ((Fragment35TextureHeader *)D_88601934)->width,
-                  ((Fragment35TextureHeader *)D_88601934)->height,
+                  ((TextureRenderHeader *)D_88601934)->format,
+                  ((TextureRenderHeader *)D_88601934)->size,
+                  ((TextureRenderHeader *)D_88601934)->width,
+                  ((TextureRenderHeader *)D_88601934)->height,
                   1, 0, 0, 0, 5, 5, D_88601922, D_88601923);
     gDPSetTileSize(D_800D0510++, 0, D_886018A0, D_886018A1, D_886018A0 + 124, D_886018A1 + 124);
     gDPSetTileSize(D_800D0510++, 1, D_886018A2, D_886018A3, D_886018A2 + 124, D_886018A3 + 124);

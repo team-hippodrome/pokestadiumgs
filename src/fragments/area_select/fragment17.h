@@ -9,7 +9,6 @@ typedef struct Fragment17AnimKeys {
     /* 0x4 */ s16 *keys;
 } Fragment17AnimKeys; // size = 0x8
 
-
 typedef struct Fragment17SlideState {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
@@ -65,23 +64,17 @@ typedef struct F822015B4_Entry {
     /* 0x08 */ s8 name[12]; // string after it
 } F822015B4_Entry;
 
-typedef struct {
-    u8 b[4];
-} B4;
-
 typedef struct { u8 pad[4]; } F82201960_Blob;
-
-typedef struct { s16 x; s16 y; } F82201C70_Pair;
 
 typedef struct { s16 x; s16 y; s16 w; s16 h; } F82201C70_Rect;
 
-typedef struct { s16 mode; s16 flags; F82201C70_Rect current; F82201C70_Rect saved; s16 k0; s16 k1; s16 k2; s16 k3; F82201C70_Pair currentPair; F82201C70_Pair savedPair; s16 z0; s16 z1; } F82201C70_State;
+typedef struct { s16 mode; s16 flags; F82201C70_Rect current; F82201C70_Rect saved; s16 k0; s16 k1; s16 k2; s16 k3; Vec2s currentPair; Vec2s savedPair; s16 z0; s16 z1; } F82201C70_State;
 
-typedef struct { u8 pad00[8]; F82201C70_Rect rect; u8 pad10[0x18]; F82201C70_Pair pair; } F82201C70_Input;
+typedef struct { u8 pad00[8]; F82201C70_Rect rect; u8 pad10[0x18]; Vec2s pair; } F82201C70_Input;
 
-typedef struct { F82201C70_Pair origin; s16 w; s16 h; } F82201C70_NestedRect;
+typedef struct { Vec2s origin; s16 w; s16 h; } F82201C70_NestedRect;
 
-typedef struct { s16 mode; s16 flags; F82201C70_NestedRect current; F82201C70_NestedRect saved; s16 k0; s16 k1; s16 k2; s16 k3; F82201C70_Pair currentPair; F82201C70_Pair savedPair; s16 z0; s16 z1; } F82201C70_NestedState;
+typedef struct { s16 mode; s16 flags; F82201C70_NestedRect current; F82201C70_NestedRect saved; s16 k0; s16 k1; s16 k2; s16 k3; Vec2s currentPair; Vec2s savedPair; s16 z0; s16 z1; } F82201C70_NestedState;
 
 typedef struct { u8 c[4]; } F17ColorWord2E0C;
 
@@ -98,10 +91,6 @@ typedef struct F17TransitionState {
 
 typedef struct { s16 a; s16 b; } Pair16_b2;
 
-typedef struct {
-    u8 r, g, b;
-} Color3_82204494;
-
 typedef struct { s32 unk_0; } unk_func_82205E04_word;
 
 typedef union unk_func_822061A8_color {
@@ -113,16 +102,6 @@ typedef union unk_func_822061A8_color {
         u8 a;
     } rgba;
 } unk_func_822061A8_color;
-
-typedef union unk_func_82206304_color {
-    u32 word;
-    struct {
-        u8 r;
-        u8 g;
-        u8 b;
-        u8 a;
-    } rgba;
-} unk_func_82206304_color;
 
 typedef struct F17SceneHeader {
     /* 0x00 */ s16 unk_00;
@@ -182,10 +161,6 @@ typedef s32 (*Fragment17NodeCallback)(s32, void *);
 
 typedef struct unk_func_8220AC64_pair { s16 unk_00; s16 unk_02; } unk_func_8220AC64_pair;
 
-typedef struct F17ScreenPair { s16 x; s16 y; } F17ScreenPair;
-
-typedef struct F17Point { s16 x, y; } F17Point;
-
 typedef struct Fragment17TransitionModelRecord {
     u8 model[360];
     void *layout;
@@ -217,12 +192,6 @@ typedef struct F17OverlayHeader {
     /* 0x06 */ s16 y;
 } F17OverlayHeader; // size = 0x8
 
-typedef struct F17Rgb {
-    u8 r;
-    u8 g;
-    u8 b;
-} F17Rgb;
-
 typedef struct F17State10C32 {
     s16 state;
     s16 unk_02;
@@ -253,19 +222,14 @@ typedef struct Fragment17SlotFrame {
     f32 unk_08;
 } Fragment17SlotFrame;
 
-typedef struct Fragment17HalfPair {
-    s16 x;
-    s16 y;
-} Fragment17HalfPair;
-
 typedef struct Fragment17Panel {
     s16 mode;
     s16 state;
     s16 counter;
-    Fragment17HalfPair pair_06;
-    Fragment17HalfPair pair_0A;
-    Fragment17HalfPair pair_0E;
-    Fragment17HalfPair pair_12;
+    Vec2s pair_06;
+    Vec2s pair_0A;
+    Vec2s pair_0E;
+    Vec2s pair_12;
 } Fragment17Panel;
 
 typedef struct Fragment17MenuPrefix {
@@ -277,7 +241,6 @@ typedef struct Fragment17MenuPrefix {
     s16 selection;
     s16 secondary_selection;
 } Fragment17MenuPrefix;
-
 
 /* Function prototypes */
 s32 func_82200020(s32 arg0, void *arg1);

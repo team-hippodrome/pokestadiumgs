@@ -11,14 +11,14 @@ u32 func_8003570C(void) {
     return D_80124D50;
 }
 
-Color3573C *Color_SetRGB(Color3573C *arg0, u8 r, u8 g, u8 b) {
+Color_RGBA8 *Color_SetRGB(Color_RGBA8 *arg0, u8 r, u8 g, u8 b) {
     arg0->r = r;
     arg0->g = g;
     arg0->b = b;
     return arg0;
 }
 
-Color3575C *Color_SetRGBA(Color3575C *arg0, u8 r, u8 g, u8 b, u8 a) {
+Color_RGBA8 *Color_SetRGBA(Color_RGBA8 *arg0, u8 r, u8 g, u8 b, u8 a) {
     arg0->r = r;
     arg0->g = g;
     arg0->b = b;
@@ -26,7 +26,7 @@ Color3575C *Color_SetRGBA(Color3575C *arg0, u8 r, u8 g, u8 b, u8 a) {
     return arg0;
 }
 
-Vec3f35784 *Vec3f_SetComponents(Vec3f35784 *arg0, f32 x, f32 y, f32 z) {
+Vec3f *Vec3f_SetComponents(Vec3f *arg0, f32 x, f32 y, f32 z) {
     arg0->x = x;
     arg0->y = y;
     arg0->z = z;
@@ -40,42 +40,42 @@ Vec3f357A8 *Vec3f_SetComponentsDuplicate(Vec3f357A8 *arg0, f32 x, f32 y, f32 z) 
     return arg0;
 }
 
-Vec3f357CC *Vec3f_AddInPlace(Vec3f357CC *arg0, Vec3f357CC *arg1) {
+Vec3f *Vec3f_AddInPlace(Vec3f *arg0, Vec3f *arg1) {
     arg0->x += arg1->x;
     arg0->y += arg1->y;
     arg0->z += arg1->z;
     return arg0;
 }
 
-Vec3f35804 *Vec3f_Add(Vec3f35804 *arg0, Vec3f35804 *arg1, Vec3f35804 *arg2) {
+Vec3f *Vec3f_Add(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
     arg0->x = arg1->x + arg2->x;
     arg0->y = arg1->y + arg2->y;
     arg0->z = arg1->z + arg2->z;
     return arg0;
 }
 
-Vec3f3583C *Vec3f_SubtractInPlace(Vec3f3583C *arg0, Vec3f3583C *arg1) {
+Vec3f *Vec3f_SubtractInPlace(Vec3f *arg0, Vec3f *arg1) {
     arg0->x -= arg1->x;
     arg0->y -= arg1->y;
     arg0->z -= arg1->z;
     return arg0;
 }
 
-Vec3f35874 *Vec3f_Subtract(Vec3f35874 *arg0, Vec3f35874 *arg1, Vec3f35874 *arg2) {
+Vec3f *Vec3f_Subtract(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2) {
     arg0->x = arg1->x - arg2->x;
     arg0->y = arg1->y - arg2->y;
     arg0->z = arg1->z - arg2->z;
     return arg0;
 }
 
-Vec3f358AC *Vec3f_FromVec3s(Vec3f358AC *arg0, Vec3s358AC *arg1) {
+Vec3f *Vec3f_FromVec3s(Vec3f *arg0, Vec3s *arg1) {
     arg0->x = arg1->x;
     arg0->y = arg1->y;
     arg0->z = arg1->z;
     return arg0;
 }
 
-Vec3f358F0 *Vec3f_CrossProductFromPoints(Vec3f358F0 *arg0, Vec3f358F0 *arg1, Vec3f358F0 *arg2, Vec3f358F0 *arg3) {
+Vec3f *Vec3f_CrossProductFromPoints(Vec3f *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3) {
     arg0->x = ((arg2->y - arg1->y) * (arg3->z - arg2->z)) - ((arg3->y - arg2->y) * (arg2->z - arg1->z));
     arg0->y = ((arg2->z - arg1->z) * (arg3->x - arg2->x)) - ((arg3->z - arg2->z) * (arg2->x - arg1->x));
     arg0->z = ((arg2->x - arg1->x) * (arg3->y - arg2->y)) - ((arg3->x - arg2->x) * (arg2->y - arg1->y));
@@ -101,23 +101,23 @@ void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     return arg0;
 }
 
-Vec3s35AA0 *Vec3s_AddInPlace(Vec3s35AA0 *arg0, Vec3s35AA0 *arg1) {
+Vec3s *Vec3s_AddInPlace(Vec3s *arg0, Vec3s *arg1) {
     arg0->x += arg1->x; arg0->y += arg1->y; arg0->z += arg1->z; return arg0;
 }
 
-Vec3s35AD8 *Vec3s_Add(Vec3s35AD8 *arg0, Vec3s35AD8 *arg1, Vec3s35AD8 *arg2) {
+Vec3s *Vec3s_Add(Vec3s *arg0, Vec3s *arg1, Vec3s *arg2) {
     arg0->x = arg1->x + arg2->x; arg0->y = arg1->y + arg2->y; arg0->z = arg1->z + arg2->z; return arg0;
 }
 
-Vec3s35B10 *Vec3s_SubtractInPlace(Vec3s35B10 *arg0, Vec3s35B10 *arg1) {
+Vec3s *Vec3s_SubtractInPlace(Vec3s *arg0, Vec3s *arg1) {
     arg0->x -= arg1->x; arg0->y -= arg1->y; arg0->z -= arg1->z; return arg0;
 }
 
-Vec3s35B48 *Vec3s_Subtract(Vec3s35B48 *arg0, Vec3s35B48 *arg1, Vec3s35B48 *arg2) {
+Vec3s *Vec3s_Subtract(Vec3s *arg0, Vec3s *arg1, Vec3s *arg2) {
     arg0->x = arg1->x - arg2->x; arg0->y = arg1->y - arg2->y; arg0->z = arg1->z - arg2->z; return arg0;
 }
 
-Vec3s35B80 *Vec3s_FromVec3f(Vec3s35B80 *arg0, Vec3f35B80 *arg1) {
+Vec3s *Vec3s_FromVec3f(Vec3s *arg0, Vec3f *arg1) {
     arg0->x = ROUND_MAX(arg1->x); arg0->y = ROUND_MAX(arg1->y); arg0->z = ROUND_MAX(arg1->z); return arg0;
 }
 
@@ -142,7 +142,7 @@ void MtxF_SetTranslation(f32 *dest, f32 *source) {
     dest[14] = source[2];
 }
 
-void MtxF_SetLookAt(S1_MtxF *matrix, S1_Vec3f *from, S1_Vec3f *to, s16 view_angle) {
+void MtxF_SetLookAt(MtxF *matrix, S1_Vec3f *from, S1_Vec3f *to, s16 view_angle) {
     f32 inverse_length;
     f32 dx;
     f32 dz;
@@ -216,7 +216,7 @@ void MtxF_SetLookAt(S1_MtxF *matrix, S1_Vec3f *from, S1_Vec3f *to, s16 view_angl
     matrix->mf[3][3] = 1.0f;
 }
 
-void MtxF_SetRotationTranslation(f32 matrix[4][4], Vec3s35AA0 *position, Vec3s35AA0 *rotation) {
+void MtxF_SetRotationTranslation(f32 matrix[4][4], Vec3s *position, Vec3s *rotation) {
     f32 sin_x;
     f32 cos_x;
     f32 sin_y;
@@ -254,7 +254,7 @@ void MtxF_SetRotationTranslation(f32 matrix[4][4], Vec3s35AA0 *position, Vec3s35
     matrix[3][3] = 1.0f;
 }
 
-void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f35784 *position, Vec3s35AA0 *rotation) {
+void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f *position, Vec3s *rotation) {
     f32 sin_y;
     f32 cos_y;
     f32 sin_z;
@@ -295,7 +295,7 @@ void MtxF_SetRotationTranslationF(f32 matrix[4][4], Vec3f35784 *position, Vec3s3
     matrix[3][3] = 1.0f;
 }
 
-void MtxF_SetRotationAndTransformTranslation(f32 matrix[4][4], Vec3f35784 *position, Vec3s35AA0 *rotation) {
+void MtxF_SetRotationAndTransformTranslation(f32 matrix[4][4], Vec3f *position, Vec3s *rotation) {
     f32 sin_x;
     f32 cos_x;
     f32 sin_y;
@@ -330,7 +330,7 @@ void MtxF_SetRotationAndTransformTranslation(f32 matrix[4][4], Vec3f35784 *posit
     matrix[3][3] = 1.0f;
 }
 
-void MtxF_SetRotationScaleTranslation(S1_MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) {
+void MtxF_SetRotationScaleTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) {
     f32 sin_x;
     f32 cos_x;
     f32 sin_y;
@@ -368,7 +368,7 @@ void MtxF_SetRotationScaleTranslation(S1_MtxF *matrix, S1_Vec3f *position, S1_Ve
     matrix->mf[3][3] = 1.0f;
 }
 
-void MtxF_SetRotationAndScaledTranslation(S1_MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) {
+void MtxF_SetRotationAndScaledTranslation(MtxF *matrix, S1_Vec3f *position, S1_Vec3s *rotation, S1_Vec3f *scale) {
     f32 sin_x;
     f32 cos_x;
     f32 sin_y;
@@ -408,10 +408,10 @@ void MtxF_SetRotationAndScaledTranslation(S1_MtxF *matrix, S1_Vec3f *position, S
 
 void func_80036714(void *a0,s32 a1,s32 a2,s32 a3,f32 a4){f32 r0,r1,r2; r0=sqrtf(((f32*)a2)[0]*((f32*)a2)[0]+((f32*)a2)[1]*((f32*)a2)[1]+((f32*)a2)[2]*((f32*)a2)[2])*a4;r1=sqrtf(((f32*)a2)[4]*((f32*)a2)[4]+((f32*)a2)[5]*((f32*)a2)[5]+((f32*)a2)[6]*((f32*)a2)[6])*a4;r2=sqrtf(((f32*)a2)[8]*((f32*)a2)[8]+((f32*)a2)[9]*((f32*)a2)[9]+((f32*)a2)[10]*((f32*)a2)[10])*a4;((f32*)a0)[0]=((f32*)a1)[0]*r0;((f32*)a0)[1]=((f32*)a1)[4]*r0;((f32*)a0)[2]=((f32*)a1)[8]*r0;((f32*)a0)[3]=0;((f32*)a0)[4]=((f32*)a1)[1]*r1;((f32*)a0)[5]=((f32*)a1)[5]*r1;((f32*)a0)[6]=((f32*)a1)[9]*r1;((f32*)a0)[7]=0;((f32*)a0)[8]=((f32*)a1)[2]*r2;((f32*)a0)[9]=((f32*)a1)[6]*r2;((f32*)a0)[10]=((f32*)a1)[10]*r2;((f32*)a0)[11]=0;((f32*)a0)[12]=((f32*)a2)[0]*((f32*)a3)[0]+((f32*)a2)[4]*((f32*)a3)[1]+((f32*)a2)[8]*((f32*)a3)[2]+((f32*)a2)[12];((f32*)a0)[13]=((f32*)a2)[1]*((f32*)a3)[0]+((f32*)a2)[5]*((f32*)a3)[1]+((f32*)a2)[9]*((f32*)a3)[2]+((f32*)a2)[13];((f32*)a0)[14]=((f32*)a2)[2]*((f32*)a3)[0]+((f32*)a2)[6]*((f32*)a3)[1]+((f32*)a2)[10]*((f32*)a3)[2]+((f32*)a2)[14];((f32*)a0)[15]=1;}
 
-void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f35784 *up_direction, Vec3f35784 *position, s32 rotation_y) {
-    Vec3f35784 reference;
-    Vec3f35784 lateral;
-    Vec3f35784 forward;
+void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) {
+    Vec3f reference;
+    Vec3f lateral;
+    Vec3f forward;
     Vec3f_SetComponentsDuplicate(&reference, D_80087E50[(u16)rotation_y >> 4], 0.0f, D_80088E50[(u16)rotation_y >> 4]);
     func_80035A10(up_direction);
     Vec3f_CrossProduct(&lateral, up_direction, &reference);
@@ -436,7 +436,7 @@ void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f35784 *up_direction, Vec3f3
     matrix[3][3] = 1.0f;
 }
 
-void MtxF_Multiply(S1_MtxF* arg0, S1_MtxF* arg1, S1_MtxF* arg2) {
+void MtxF_Multiply(MtxF* arg0, MtxF* arg1, MtxF* arg2) {
     f32 entry0;
     f32 entry1;
     f32 entry2;
@@ -477,7 +477,7 @@ void MtxF_Multiply(S1_MtxF* arg0, S1_MtxF* arg1, S1_MtxF* arg2) {
     arg0->mf[3][3] = 1.0f;
 }
 
-void MtxF_ScaleRows(S1_MtxF* dest, S1_MtxF* mtx, S1_Vec3f* s) {
+void MtxF_ScaleRows(MtxF* dest, MtxF* mtx, S1_Vec3f* s) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -494,7 +494,7 @@ void func_80036D8C(f32 *arg0, f32 *arg1) {
     arg1[2] = sqrtf(arg0[8] * arg0[8] + arg0[9] * arg0[9] + arg0[10] * arg0[10]);
 }
 
-void MtxF_TransformVec3s(S1_MtxF* arg0, S1_Vec3s* arg1) {
+void MtxF_TransformVec3s(MtxF* arg0, S1_Vec3s* arg1) {
     f32 entry0 = arg1->x;
     f32 entry1 = arg1->y;
     f32 entry2 = arg1->z;
@@ -504,7 +504,7 @@ void MtxF_TransformVec3s(S1_MtxF* arg0, S1_Vec3s* arg1) {
     arg1->z = ((entry0 * arg0->mf[0][2]) + (entry1 * arg0->mf[1][2]) + (entry2 * arg0->mf[2][2])) + arg0->mf[3][2];
 }
 
-void MtxF_ToFixed(void *destination, S1_MtxF *source) {
+void MtxF_ToFixed(void *destination, MtxF *source) {
     s32 converted;
     s32 i;
     // N64 matrices store integer halves before fractional halves.
@@ -518,9 +518,9 @@ void MtxF_ToFixed(void *destination, S1_MtxF *source) {
     }
 }
 
-void MtxF_BuildTransform(S1_MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, S1_MtxF *arg4, S1_MtxF *arg5) {
-    S1_MtxF sp60;
-    S1_MtxF sp20;
+void MtxF_BuildTransform(MtxF *arg0, S1_Vec3f *arg1, S1_Vec3s *arg2, S1_Vec3f *arg3, MtxF *arg4, MtxF *arg5) {
+    MtxF sp60;
+    MtxF sp20;
 
     func_80036714(&sp60, (s32)arg4, (s32)arg5, (s32)arg1, 1.0f);
     MtxF_SetRotationTranslationF(sp20.mf, (void *)&D_800948D0, (void *)arg2);

@@ -7,18 +7,13 @@ extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 extern const f64 D_8418C780, D_8418C790;
 extern void * Gfx_AllocDisplayList(s32);
-typedef struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} S1_Vec3f;
 typedef struct S1_TexturedRibbonSheetNode {
     /* 0x00 */ f32 unk_00;
     /* 0x04 */ u8 unk_04;
     /* 0x08 */ f32 unk_08;
-    /* 0x0C */ S1_Vec3f unk_0C;
-    /* 0x18 */ S1_Vec3f unk_18;
-    /* 0x24 */ S1_Vec3f unk_24;
+    /* 0x0C */ Vec3f unk_0C;
+    /* 0x18 */ Vec3f unk_18;
+    /* 0x24 */ Vec3f unk_24;
     /* 0x30 */ Vtx unk_30[2];
 } S1_TexturedRibbonSheetNode;
 typedef struct S1_TexturedRibbonSheet {
@@ -27,7 +22,7 @@ typedef struct S1_TexturedRibbonSheet {
     /* 0x004 */ s16 unk_004;
     /* 0x006 */ s16 unk_006;
     /* 0x008 */ s16 unk_008;
-    /* 0x00A */ S1_Color_RGB8 unk_00A;
+    /* 0x00A */ Color_RGB8 unk_00A;
     /* 0x010 */ f32 unk_010;
     /* 0x014 */ f32 unk_014;
     /* 0x018 */ Vtx* unk_018;
@@ -44,7 +39,7 @@ void FlatGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;
     s16 texture_row;
-    Fragment79FlatGridNode *node;
+    Fragment79GridNode *node;
 
     D_84187790->age = 0;
     D_84187790->duration = duration;
@@ -81,7 +76,7 @@ void FlatGrid16_RecomputeNormal(s32 row, s32 column) {
     f32 second_x;
     f32 second_y;
     f32 second_z;
-    Fragment79FlatGridNode *node;
+    Fragment79GridNode *node;
     s16 contribution_count;
 
     node = &D_84187790->nodes[row][column];
@@ -182,7 +177,7 @@ void FlatGrid16_RecomputeNormal(s32 row, s32 column) {
     }
 }
 
-void FlatGrid16_FillVertex(Fragment79FlatGridNode* node, Vtx* vertex) {
+void FlatGrid16_FillVertex(Fragment79GridNode* node, Vtx* vertex) {
     f32 normal_x;
     f32 normal_y;
     f32 normal_z;
@@ -205,7 +200,7 @@ void FlatGrid16_FillVertex(Fragment79FlatGridNode* node, Vtx* vertex) {
 }
 
 s32 FlatGrid16_Update(void) {
-    Fragment79FlatGridNode* node;
+    Fragment79GridNode* node;
     s32 row;
     s32 column;
     s32 status;
@@ -262,7 +257,7 @@ s32 FlatGrid16_Update(void) {
 }
 
 void FlatGrid16_BuildViewMatrix(void) {
-    Fragment79FlatGridCamera * camera;
+    Fragment79PhaseGridCamera * camera;
     f32 eye_x;
     f32 eye_y;
     f32 eye_z;
@@ -279,7 +274,7 @@ void FlatGrid16_BuildViewMatrix(void) {
     f32 offset_x;
 
     D_84187790->matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
-    camera = (Fragment79FlatGridCamera *)func_841094A4();
+    camera = (Fragment79PhaseGridCamera *)func_841094A4();
 
     at_x = camera->at.x;
     at_y = camera->at.y;
@@ -315,7 +310,7 @@ void FlatGrid16_BuildViewMatrix(void) {
 Gfx* FlatGrid16_Draw(Gfx* display_list) {
     s32 row;
     s32 column;
-    Fragment79FlatGridNode* node;
+    Fragment79GridNode* node;
     s32 triangle_parity;
     Vtx* vertex;
     s32 index;
@@ -398,9 +393,9 @@ void TexturedRibbonSheet_Start(f32 x, f32 y, f32 z, f32 velocity_x, f32 velocity
     S1_TexturedRibbonSheetNode* node;
     s32 record_index;
     s32 node_index;
-    S1_Vec3f position;
-    S1_Vec3f velocity;
-    S1_Vec3f acceleration;
+    Vec3f position;
+    Vec3f velocity;
+    Vec3f acceleration;
     f32 model_scale;
 
     if (D_841A4DA4 == 2) {
@@ -453,7 +448,6 @@ void TexturedRibbonSheet_Start(f32 x, f32 y, f32 z, f32 velocity_x, f32 velocity
         }
     }
 }
-
 
 void TexturedRibbonSheet_Update(f32 arg0, f32 *arg1, f32 arg2) {
     f32 sp30[4][4];
@@ -558,7 +552,7 @@ Gfx* TexturedRibbonSheet_Draw(Gfx* display_list) {
     s32 edge;
     s32 node_index;
     Mtx* matrix;
-    S1_Vec3f offset;
+    Vec3f offset;
     Vtx* vertex;
     Mtx rotation;
     Mtx scale;

@@ -714,9 +714,9 @@ extern s32 func_8004D1FC(u8 *);
 extern Gfx * D_800D0510;
 void func_8AC01B74(void *arg0)
 {
-    F43_1B74Node *node;
+    F43RectDest16A8 *node;
     F43_1B74Draw *p;
-    F43_1B74Parent *parent;
+    F43RectParent16A8 *parent;
     s16 x, y, dx, dy;
     u8 r, g, b, a, er, eg, eb, ea;
     s32 x1, y1;
@@ -1415,7 +1415,7 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
         func_800504BC(pos);
         {
             s16 x;
-            F43AFCColor color;
+            Color_RGBA8 color;
             s16 y;
             s16 w;
             s16 h;
@@ -1423,7 +1423,7 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
             y = *(s16 *)((u8 *)arg1 + 0xA) + pos[1];
             w = *(s16 *)((u8 *)arg1 + 0xC);
             h = *(s16 *)((u8 *)arg1 + 0xE);
-            color = *(F43AFCColor *)((u8 *)arg1 + 0x28);
+            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
             gSPDisplayList(D_800D0510++, D_8AC07D90);
             gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
             unused = x | y; // FAKE
@@ -1492,8 +1492,8 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
     u8 *texture;
     u16 tw;
     u16 th;
-    F43D24Color prim;
-    F43D24Color env;
+    Color_RGBA8 prim;
+    Color_RGBA8 env;
     F43D24State *s = arg1;
 
     prim = s->prim;
@@ -1524,21 +1524,21 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
 }
 
 extern Gfx * D_800D0510;
-void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
+void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Color_RGBA8 color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + arg2) << 2, (arg1 + 2) << 2, 0, 0, 0, 0, 0x400);
 }
 
 extern Gfx *D_800D0510;
-void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Fragment43Color405C color) {
+void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Color_RGBA8 color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     gSPTextureRectangleFlip(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + 2) << 2, (arg1 + arg2) << 2, 0, 0, 0, 0x400, 0);
 }
 
 extern Gfx * D_800D0510;
-void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Fragment43Color405C color) {
+void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color_RGBA8 color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2, arg2 << 2, (arg1 + 2) << 2, 0, 0, 0, 0, 0x400);
@@ -1549,32 +1549,32 @@ void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Fragment43Color405C c
 
 void func_8AC043A8(s32 arg0, s32 arg1, s32 arg2)
 {
-    func_8AC03F64(arg0, arg1, arg2, *(Fragment43Color405C *)D_8AC07DD8);
+    func_8AC03F64(arg0, arg1, arg2, *(Color_RGBA8 *)D_8AC07DD8);
 }
 
 void func_8AC043E0(s32 arg0, s32 arg1, s32 arg2) {
-    func_8AC0405C(arg0, arg1, arg2, *(Fragment43Color405C *)D_8AC07DD8);
+    func_8AC0405C(arg0, arg1, arg2, *(Color_RGBA8 *)D_8AC07DD8);
 }
 
 void func_8AC04418(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_8AC04154(arg0, arg1, arg2, arg3, *(Fragment43Color405C *)(void *)D_8AC07DD8);
+    func_8AC04154(arg0, arg1, arg2, arg3, *(Color_RGBA8 *)(void *)D_8AC07DD8);
 }
 
 extern void func_800504BC(s16 *);
-extern void func_8AC03F64(s32, s32, s32, Fragment43Color405C);
+extern void func_8AC03F64(s32, s32, s32, Color_RGBA8);
 s32 func_8AC0444C(s32 arg0, void *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
         func_800504BC(scratch.angles);
         {
             s16 x;
-            Fragment43Color405C color;
+            Color_RGBA8 color;
             s16 y;
             s16 z;
             x = *(s16 *)((u8 *)arg1 + 8) + scratch.angles[0];
             y = *(s16 *)((u8 *)arg1 + 0xA) + scratch.angles[1];
             z = *(s16 *)((u8 *)arg1 + 0xC);
-            color = *(Fragment43Color405C *)((u8 *)arg1 + 0x28);
+            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
             func_8AC03F64(x, y, z, color);
         }
     }
@@ -1588,13 +1588,13 @@ s32 func_8AC044DC(s32 arg0, void *arg1) {
         func_800504BC(scratch.angles);
         {
             s16 x;
-            Fragment43Color405C color;
+            Color_RGBA8 color;
             s16 y;
             s16 z;
             x = *(s16 *)((u8 *)arg1 + 8) + scratch.angles[0];
             y = *(s16 *)((u8 *)arg1 + 0xA) + scratch.angles[1];
             z = *(s16 *)((u8 *)arg1 + 0xE);
-            color = *(Fragment43Color405C *)((u8 *)arg1 + 0x28);
+            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
             func_8AC0405C(x, y, z, color);
         }
     }
@@ -1602,7 +1602,7 @@ s32 func_8AC044DC(s32 arg0, void *arg1) {
 }
 
 extern void func_800504BC(s16 *);
-extern void func_8AC04154(s32, s32, s32, s32, Fragment43Color405C);
+extern void func_8AC04154(s32, s32, s32, s32, Color_RGBA8);
 s32 func_8AC0456C(s32 arg0, void *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
@@ -1610,14 +1610,14 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
         {
             s16 x;
             s16 y;
-            Fragment43Color405C color;
+            Color_RGBA8 color;
             s16 z;
             s16 w;
             x = *(s16 *)((u8 *)arg1 + 8) + scratch.angles[0];
             y = *(s16 *)((u8 *)arg1 + 0xA) + scratch.angles[1];
             z = *(s16 *)((u8 *)arg1 + 0xC);
             w = *(s16 *)((u8 *)arg1 + 0xE);
-            color = *(Fragment43Color405C *)((u8 *)arg1 + 0x28);
+            color = *(Color_RGBA8 *)((u8 *)arg1 + 0x28);
             func_8AC04154(x, y, x + z, y + w, color);
         }
     }

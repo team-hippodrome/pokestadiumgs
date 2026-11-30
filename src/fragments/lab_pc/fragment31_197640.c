@@ -1547,7 +1547,7 @@ void func_88227EE8(s32 arg0) {
         func_8004B314(*(s16 *)(*(u8 **)((u8 *)D_88234880+4)+12)+19,*(s16 *)(*(u8 **)((u8 *)D_88234880+4)+14)+20*row+6,*(u16 *)((u8 *)D_88234880+0x36)+10,26);
     }
 }
-extern Color197640 *Color_SetRGB(Color197640 *, u8, u8, u8);
+extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern s32 func_80049290();
 extern void func_88903B00();
 extern u8 D_88000E4C[];
@@ -1558,7 +1558,7 @@ void func_88228390(void) {
     u8 i;
     s16 posX;
     s32 idx;
-    Color197640 color;
+    Color_RGBA8 color;
     List197640 *list;
     u8 *cur;
 

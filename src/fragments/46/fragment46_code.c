@@ -13,7 +13,6 @@ extern u8 D_8AE071E8[], D_8AE07228[];
 extern s32 D_8AE09918, D_8AE09900, D_8AE09908, D_8AE09910, D_8AE09914;
 extern s32 func_8004D1FC(u8 *);
 
-
 extern void func_800226C0(s32 sound);
 
 void Fragment46_PlaySound(s32 sound) {
@@ -303,7 +302,6 @@ u8 *func_8AE00F84(u8 *arg0, u8 arg1) {
 
 /* mkdraft:func_8AE00FC4 begin */
 
-
 s32 func_8AE00FC4(u8 *arg0, s32 arg1) {
     typedef struct { u8 b[5]; } Copy5;
     u8 *entry;
@@ -403,7 +401,6 @@ s32 func_8AE012B0(s32 arg0, u8 *arg1) {
 }
 
 s32 func_8AE01334(void *arg0, u8 *arg1) { volatile s16 *key; struct Copy4 { u8 b[4]; }; key = &D_8AE0A15C; if (arg1 == 0) return 0; loop: if (*arg1 == 0xFF) return 0; if (*key == *arg1) { *(struct Copy4 *)((u8 *)arg0 + 0x4C) = *(struct Copy4 *)arg1; return 1; } arg1 += 4; goto loop; }
-
 
 void func_8AE01394(void) {
     D_8AE09B5C = 0x1E;
@@ -517,7 +514,6 @@ extern void * func_8AE01564(s16 arg0, s16 arg1);
 // whose record appears earliest in the record list, or -1 when none does.
 // func_8AE01564 returns NULL past the end of the record list; that variant and
 // every later one stay -1.
-
 
 s16 func_8AE017A4(s16 arg0) {
     s16 best_index;
@@ -928,7 +924,6 @@ extern s32 D_8AE098E8;
 extern s32 D_8AE098EC;
 extern s32 D_8AE098F0;
 
-
 s32 func_8AE02568(s32 arg0, void *arg1) {
     s16 cur;
     s16 target;
@@ -978,7 +973,6 @@ s32 func_8AE02568(s32 arg0, void *arg1) {
 
 /* mkdraft:func_8AE026C8 begin */
 extern void func_800504BC(s16 *);
-
 
 s32 func_8AE026C8(s32 arg0, void *arg1) {
     short *p = &D_8AE0991C;
@@ -1494,7 +1488,6 @@ extern void Fragment46_DrawCategoryDetails(s32, s32, u8 *);
 extern void Fragment46_DrawRecordRange(s32, s32, u8 *);
 extern void Fragment46_PlaySound(s32);
 
-
 void func_8AE03D94(void) {
     s32 q[5]; // FAKE: never read. IDO reserves a home slot per declared local; q puts sp40 at 0x40 (score 204 without it).
     s32 sp40;
@@ -1733,7 +1726,6 @@ void func_8AE04618(s16 arg0, s16 arg1, s16 w, s16 h) {
 extern Gfx *D_800D0510;
 extern u8 D_8AE07228[];
 extern s32 func_8004D1FC(u8 *);
-
 
 void func_8AE04BFC(s32 arg0, s32 arg1, u16 arg2)
 {
@@ -2033,23 +2025,22 @@ void func_8AE05964(void) {
 
 extern f32 Math_AbsF32(f32);
 void func_8AE059A8(void *arg0, void *arg1) {
-    typedef struct { f32 x; f32 y; f32 z; } Vec3F;
     f32 dx;
     f32 dy;
     f32 dz;
     f32 ax;
     f32 ay;
     f32 az;
-    dx = ((Vec3F *)arg1)->x - ((Vec3F *)arg0)->x;
-    dy = ((Vec3F *)arg1)->y - ((Vec3F *)arg0)->y;
-    dz = ((Vec3F *)arg1)->z - ((Vec3F *)arg0)->z;
+    dx = ((Vec3f *)arg1)->x - ((Vec3f *)arg0)->x;
+    dy = ((Vec3f *)arg1)->y - ((Vec3f *)arg0)->y;
+    dz = ((Vec3f *)arg1)->z - ((Vec3f *)arg0)->z;
     ax = Math_AbsF32(dx);
     ay = Math_AbsF32(dy);
     az = Math_AbsF32(dz);
     func_8AE05964();
-    if (ax < 1.0f) ((Vec3F *)arg0)->x = ((Vec3F *)arg1)->x; else ((Vec3F *)arg0)->x += dx / D_8AE084F0;
-    if (ay < 1.0f) ((Vec3F *)arg0)->y = ((Vec3F *)arg1)->y; else ((Vec3F *)arg0)->y += dy / D_8AE084F0;
-    if (az < 1.0f) ((Vec3F *)arg0)->z = ((Vec3F *)arg1)->z; else ((Vec3F *)arg0)->z += dz / D_8AE084F0;
+    if (ax < 1.0f) ((Vec3f *)arg0)->x = ((Vec3f *)arg1)->x; else ((Vec3f *)arg0)->x += dx / D_8AE084F0;
+    if (ay < 1.0f) ((Vec3f *)arg0)->y = ((Vec3f *)arg1)->y; else ((Vec3f *)arg0)->y += dy / D_8AE084F0;
+    if (az < 1.0f) ((Vec3f *)arg0)->z = ((Vec3f *)arg1)->z; else ((Vec3f *)arg0)->z += dz / D_8AE084F0;
     if (ax < 50.0f && ay < 50.0f && az < 50.0f) D_8AE084EE = 0;
 }
 
@@ -2296,7 +2287,6 @@ extern u8 D_447D00[];
 extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
-
 
 s32 func_8AE0626C(s32 arg0, s32 arg1) {
     s32 sp24;

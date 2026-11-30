@@ -551,7 +551,7 @@ void func_82201C70(F82201C70_State *arg0, F82201C70_Input *arg1) {
     arg0->current.y = arg1->rect.y;
     arg0->current.w = arg1->rect.w;
     arg0->current.h = arg1->rect.h;
-    *(F82201C70_Pair *)&arg0->saved = *(F82201C70_Pair *)&arg0->current;
+    *(Vec2s *)&arg0->saved = *(Vec2s *)&arg0->current;
     arg0->saved.w = arg0->current.w;
     arg0->saved.h = arg0->current.h;
     arg0->k0 = 0x3B;

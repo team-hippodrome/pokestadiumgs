@@ -3,16 +3,6 @@
 
 #include "global.h"
 
-
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
-
-
 typedef struct Fragment12Row {
     /* 0x000 */ f32 values[0x80];
     /* 0x200 */ f32 unk_200;
@@ -37,7 +27,6 @@ typedef struct Fragment12Rows {
     /* 0xCB0 */ s8 unk_CB0;
 } Fragment12Rows;
 
-
 typedef struct Fragment12SelectionEntry { s32 words[22]; } Fragment12SelectionEntry;
 
 typedef struct Fragment12SelectionPayloads {
@@ -58,11 +47,6 @@ typedef struct {
   s32 finished;
   s32 activated;
 } F81406AACTailView;
-
-typedef struct { u8 padding[0x18F58]; s32 finished; s32 activated; } F81406F44StoreView;
-
-typedef struct { u8 padding[0xF48]; s32 active[4]; s32 finished; s32 activated; } F81406F44TailView;
-
 
 /* Function prototypes */
 void func_81400124(void);

@@ -291,13 +291,13 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 /* mkdraft:func_80043C14 end */
 
 
-extern u16 func_80037B08(u16, Adj44300);
+extern u16 func_80037B08(u16, Func80041FA0State);
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern s32 func_8006456C(s32);
 extern s32 func_800427B8(s32);
 extern s32 func_800428F8(s32);
-extern s32 func_80041FD0(s32, u16, Adj44300, s32);
-extern Adj44300 func_8003F5AC(u8 *);
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+extern Func80041FA0State func_8003F5AC(u8 *);
 
 
 s32 func_80043E70(u8 *arg0, s32 arg1) {
@@ -307,7 +307,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
         *(s16 *)(arg0 + 6) = *(s16 *)(arg0 + 6) - 1;
         if (*(s16 *)(arg0 + 6) == 0) {
             u8 *slot = *(s16 *)(arg0 + 4) * 0x24 + *(u8 **)(arg0 + 0xC);
-            Adj44300 adjustment;
+            Func80041FA0State adjustment;
 
             result = *(s16 *)(arg0 + 4);
             *(u16 *)slot &= ~1;
@@ -348,7 +348,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
             slot = *(u8 **)(arg0 + 0xC) + i * 0x24;
             if (*(u16 *)slot & 1) {
                 s32 species;
-                Adj44300 adjustment2;
+                Func80041FA0State adjustment2;
                 s32 variant = 0;
                 u16 monId;
 

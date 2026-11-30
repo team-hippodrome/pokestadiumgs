@@ -3,12 +3,9 @@
 
 #include "global.h"
 
-
 typedef struct unk_D_83503B00 {
     s32 unk_00[42];
 } unk_D_83503B00;
-
-typedef struct Table4 { s32 a; s32 b; s32 c; s32 d; } Table4;
 
 typedef struct {
     s16 unk_00;
@@ -16,7 +13,6 @@ typedef struct {
     s16 unk_04;
     s16 unk_06;
 } unk_D_83503E80;
-
 
 /* Function prototypes */
 void func_83500020(s32 arg0, s32 arg1);

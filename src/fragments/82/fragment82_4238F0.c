@@ -10,7 +10,7 @@ extern void func_82D02B44(s16, s16, u16, u16);
 extern Fragment82MenuRow D_82D06FB4[11];
 extern Fragment82Rectangle D_82D0716C, D_82D07174, D_82D0717C;
 extern u8 D_82D07184, D_82D07188, D_82D0718C, D_82D07194;
-extern Fragment82MenuColor D_82D06F90, D_82D06F94, D_82D06F98, D_82D06F9C;
+extern Color_RGBA8 D_82D06F90, D_82D06F94, D_82D06F98, D_82D06F9C;
 
 extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment82(u8 r, u8 g, u8 b, u8 a) {
@@ -556,7 +556,7 @@ void func_82D04C44(void *arg0) {
     }
 }
 
-extern Fragment82MenuColor D_82D06FA4, D_82D06FA8, D_82D06FAC, D_82D06FB0;
+extern Color_RGBA8 D_82D06FA4, D_82D06FA8, D_82D06FAC, D_82D06FB0;
 extern Gfx D_80094DE0[];
 extern Gfx D_80094E38[];
 extern void func_8004D878(void *, u16, s32);
@@ -704,7 +704,7 @@ void func_82D04DC8(Fragment82MenuRow *row) {
 }
 
 
-extern Fragment82MenuColor D_82D06FA4;
+extern Color_RGBA8 D_82D06FA4;
 extern Gfx D_80094DE0[];
 extern void func_82D02B44(s16 x, s16 y, u16 width, u16 height);
 void func_82D0599C(void *arg0) {

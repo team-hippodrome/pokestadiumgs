@@ -25,7 +25,7 @@ extern s32 func_8003F2C4(void *, s32, s32);
 
 extern s32 D_88234568;
 extern s32 D_8823457C;
-extern Word4_88234588 D_88234588;
+extern Quad800548C4 D_88234588;
 extern s32 D_882345C8;
 extern void *D_80128C64;
 extern s32 D_8800ECC0;

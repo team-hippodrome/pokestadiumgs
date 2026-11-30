@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct ModelPreviewState ModelPreviewState;
 
 typedef struct LabPCTextMask {
@@ -33,8 +32,6 @@ typedef struct LabPCControllerMovePane {
     s32 state;
 } LabPCControllerMovePane;
 
-typedef struct { u8 r, g, b, a; } LabPCControllerColor;
-
 typedef struct LabPCMoveNameColor {
     u8 red;
     u8 green;
@@ -50,21 +47,6 @@ typedef struct LabPCMessageDialog {
     s32 *cancel;
     void (*callback)(void);
 } LabPCMessageDialog;
-
-typedef struct LabPCMoveDetails {
-    u8 *window;
-    s16 x, y;
-    u8 *pokemon;
-    s16 selected;
-    u8 count;
-    u8 unk_0F;
-    s32 state;
-} LabPCMoveDetails;
-
-typedef struct LabPCMoveDetailsColor {
-    u8 red, green, blue;
-} LabPCMoveDetailsColor;
-
 
 /* Function prototypes */
 u8 * fragment38_main(void);
@@ -95,7 +77,7 @@ u8 func_889031EC(u8 arg0);
 s32 func_88903220(u8 *arg0, s8 arg1);
 void func_889033A0(void *arg0);
 void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list);
-void LabPC_DrawMoveDetails(LabPCMoveDetails *pane);
+void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane);
 void func_88903B00(void);
 void LabPC_CloseMessageDialog(void);
 void func_88903BB4(void);

@@ -754,11 +754,11 @@ extern WidgetSelection_DirectionAngles D_81805D48;
 s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 wrap;
     s32 mask;
-    WidgetSelection_Point origin;
+    Vec2s origin;
     s32 next;
     s32 best;
-    WidgetSelection_Point delta;
-    WidgetSelection_Point center;
+    Vec2s delta;
+    Vec2s center;
     s32 index;
     s32 i;
     f32 angle;

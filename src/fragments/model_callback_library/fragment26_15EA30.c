@@ -529,10 +529,10 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                 }
                 if (track->env != NULL) {
                     u8 envBuffer[4];
-                    DispatchEnv26 *env;
+                    Color_RGBA8 *env;
                     if (type == 0) { env = &track->env[index]; }
-                    else if (track->type == 1) { env = (DispatchEnv26 *)func_81000894(envBuffer, track, index); }
-                    else if (track->type == 2) { env = (DispatchEnv26 *)func_8100107C(envBuffer, (ParticleSplineColors26 *)track, index); }
+                    else if (track->type == 1) { env = (Color_RGBA8 *)func_81000894(envBuffer, track, index); }
+                    else if (track->type == 2) { env = (Color_RGBA8 *)func_8100107C(envBuffer, (ParticleSplineColors26 *)track, index); }
                     if (object == NULL) {
                         gDPSetEnvColor(gfx++, env->r, env->g, env->b, env->a);
                     } else if (func_84100054((u8 *)object, 8)) {
@@ -581,10 +581,10 @@ void func_8100338C(s32 arg0, Func8100338CStateK *state) {
 }
 
 extern Func810033DCGlobalG2 *D_8009491C;
-void func_810033DC(s32 arg0, Func810033DCStateG2 *state) {
+void func_810033DC(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
         Func810033DCGlobalG2 *global = D_8009491C;
-        Func810033DCStateG2 *temp = state;
+        Func8100338CStateK *temp = state;
         void *value = temp->unk_14;
         if (global->unk_1C == 0) {
             D_800D0510 = func_810024E0(D_800D0510, value, 1, 0, temp->unk_03);
@@ -592,7 +592,7 @@ void func_810033DC(s32 arg0, Func810033DCStateG2 *state) {
     }
 }
 
-void func_8100343C(s32 arg0, Func8100343CState *state) {
+void func_8100343C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 2, 0, state->unk_03);
     }
@@ -603,7 +603,7 @@ void func_8100348C(s32 arg0, s32 arg1) {
     D_800D0510 = func_810024E0(D_800D0510, arg1, 0, arg0, value);
 }
 
-void func_810034C0(s32 arg0, Func810034C0StateD *state) {
+void func_810034C0(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 4, 0, state->unk_03);
     }

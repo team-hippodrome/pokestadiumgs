@@ -183,7 +183,7 @@ s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
             arg1->unk_24 = var_v0->unk_04->unk_24;
             arg1->unk_30 = var_v0->unk_04->unk_30;
             arg1->unk_1E = var_v0->unk_04->unk_1E;
-            arg1->unk_3C = *(unk_func_87F0D96C_03C *)func_87F0D1A0(var_v0->unk_08);
+            arg1->unk_3C = *(unk_func_87F01110_color *)func_87F0D1A0(var_v0->unk_08);
         }
     }
     return 1;
@@ -218,7 +218,7 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
     // target's registers; diff score 260 with `<< 18 < 0`.
     if (((*(s32 *)(*(u8 **)node->unk_08 + node->unk_00 * 0x18 + 0x21A4) << 18) >> 31) != 0) {
         gDPSetCombine(D_800D0510++, 0xFCFF9BFF, 0xFFFEFE38);
-        gDPSetEnvColor(D_800D0510++, ((Color87F0DA08 *)&state->unk_3C)->r, ((Color87F0DA08 *)&state->unk_3C)->g, ((Color87F0DA08 *)&state->unk_3C)->b, ((Color87F0DA08 *)&state->unk_3C)->a);
+        gDPSetEnvColor(D_800D0510++, ((Color_RGBA8 *)&state->unk_3C)->r, ((Color_RGBA8 *)&state->unk_3C)->g, ((Color_RGBA8 *)&state->unk_3C)->b, ((Color_RGBA8 *)&state->unk_3C)->a);
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x174, 0)));
         gSPDisplayList(D_800D0510++, *(void **)(node->unk_08 + 0x24));
         func_8003CD84();

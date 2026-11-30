@@ -35,7 +35,7 @@ s32 func_8AF20950(s32 arg0, u8 *arg1) {
 
 void func_8AF209E4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
-                   s32 arg11, s32 arg12, const unk_func_8AF209E4 *arg13) {
+                   s32 arg11, s32 arg12, const unk_func_8AF145B4 *arg13) {
     *(s32 *)(arg0 + 0x18) = arg1;
     *(s32 *)(arg0 + 8) = arg2;
     *(s32 *)(arg0 + 0xC) = arg3;
@@ -49,15 +49,15 @@ void func_8AF209E4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
     *(s32 *)arg0 = arg11;
     *(s32 *)(arg0 + 0x14) = -1;
     *(s32 *)(arg0 + 0x1C) = arg12;
-    *(unk_func_8AF209E4 *)(arg0 + 0x28) = *arg13;
+    *(unk_func_8AF145B4 *)(arg0 + 0x28) = *arg13;
 }
 
 
 extern void _bzero(void *, s32);
 void func_8AF20A78(void *arg0, u8 *destination) {
-    unk_func_8AF209E4 packet;
+    unk_func_8AF145B4 packet;
     u8 *node;
-    unk_func_8AF209E4 *settings;
+    unk_func_8AF145B4 *settings;
     s32 x;
     s32 y;
 

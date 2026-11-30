@@ -24,7 +24,7 @@ void func_86408D4C(void)
   record = *((u8 **) (D_87F119DC + 0x38));
   if ((*((s32 *) (record + 4))) & 0x10000000)
   {
-    *((unk_func_86408D4C_vec3 *) (D_87F119DC + 0x48)) = *((unk_func_86408D4C_vec3 *) ((*((u8 **) (record + 0x0C))) + 0x48));
+    *((Vec3f *) (D_87F119DC + 0x48)) = *((Vec3f *) ((*((u8 **) (record + 0x0C))) + 0x48));
     *((f32 *) (D_87F119DC + 0x48)) += (-30.0f) + (30.0f * ((f32) (*((s32 *) record))));
     *((f32 *) (D_87F119DC + 0x4C)) += 110.0f;
     *((s16 *) (D_87F119DC + 0x46)) += 0xFFF;

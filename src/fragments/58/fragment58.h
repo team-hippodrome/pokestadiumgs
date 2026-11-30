@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     s32 unk00;
     s32 unk04;
@@ -46,8 +45,6 @@ typedef struct { s32 w[17]; } Func834006A8Entry;
 
 typedef struct { s32 w[8]; } F58Blob;
 
-typedef union { s32 word; s8 bytes[4]; } State_83400B98;
-
 typedef struct { u8 unk_00[0x4C]; f32 x; f32 y; f32 z; } F58Pos;
 
 typedef struct { u8 unk_00[0x10]; u8 c[8]; f32 unk_18; u8 unk_1C[4]; f32 unk_20; f32 unk_24; f32 unk_28; } F58Sub;
@@ -76,7 +73,6 @@ typedef struct {
 typedef struct {
     s32 unk00[41];
 } Fragment58StageRecord;
-
 
 /* Function prototypes */
 s32 func_83400020(s32 arg0, s32 arg1);

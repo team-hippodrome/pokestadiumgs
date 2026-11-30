@@ -34,15 +34,15 @@ s32 func_82905830(s32 arg0, u8 *arg1) {
         arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 2];
     }
     if (arg0 == 2) {
-        if ((((Fragment67Color *)D_82919DD0)->r & ((Fragment67Color *)D_82919DD0)->g &
-             ((Fragment67Color *)D_82919DD0)->b) == 0xFF) {
+        if ((((Color_RGBA8 *)D_82919DD0)->r & ((Color_RGBA8 *)D_82919DD0)->g &
+             ((Color_RGBA8 *)D_82919DD0)->b) == 0xFF) {
             arg1[0x18] = D_829120C0[D_82919D24 * 12];
             arg1[0x19] = D_829120C0[D_82919D24 * 12 + 1];
             arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 2];
         } else {
-            arg1[0x18] = (((Fragment67Color *)D_82919DD0)->r * D_829120C0[D_82919D24 * 12]) / 255;
-            arg1[0x19] = (((Fragment67Color *)D_82919DD0)->g * D_829120C0[D_82919D24 * 12 + 1]) / 255;
-            arg1[0x1A] = (((Fragment67Color *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
+            arg1[0x18] = (((Color_RGBA8 *)D_82919DD0)->r * D_829120C0[D_82919D24 * 12]) / 255;
+            arg1[0x19] = (((Color_RGBA8 *)D_82919DD0)->g * D_829120C0[D_82919D24 * 12 + 1]) / 255;
+            arg1[0x1A] = (((Color_RGBA8 *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
         }
         func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
         *(s16 *)(arg1 + 0x1C) = sp2E + 0x2000;
@@ -77,15 +77,15 @@ s32 func_82905A88(s32 arg0, u8 *arg1) {
         arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 6];
     }
     if (arg0 == 2) {
-        if ((((Fragment67Color *)(D_82919DD0 + 4))->r & ((Fragment67Color *)(D_82919DD0 + 4))->g &
-             ((Fragment67Color *)(D_82919DD0 + 4))->b) == 0xFF) {
+        if ((((Color_RGBA8 *)(D_82919DD0 + 4))->r & ((Color_RGBA8 *)(D_82919DD0 + 4))->g &
+             ((Color_RGBA8 *)(D_82919DD0 + 4))->b) == 0xFF) {
             arg1[0x18] = D_829120C0[D_82919D24 * 12 + 4];
             arg1[0x19] = D_829120C0[D_82919D24 * 12 + 5];
             arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 6];
         } else {
-            arg1[0x18] = (((Fragment67Color *)(D_82919DD0 + 4))->r * D_829120C0[D_82919D24 * 12 + 4]) / 255;
-            arg1[0x19] = (((Fragment67Color *)(D_82919DD0 + 4))->g * D_829120C0[D_82919D24 * 12 + 5]) / 255;
-            arg1[0x1A] = (((Fragment67Color *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
+            arg1[0x18] = (((Color_RGBA8 *)(D_82919DD0 + 4))->r * D_829120C0[D_82919D24 * 12 + 4]) / 255;
+            arg1[0x19] = (((Color_RGBA8 *)(D_82919DD0 + 4))->g * D_829120C0[D_82919D24 * 12 + 5]) / 255;
+            arg1[0x1A] = (((Color_RGBA8 *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
         }
         func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
         *(s16 *)(arg1 + 0x1C) = -0x2000 - sp2E;
@@ -103,15 +103,15 @@ s32 func_82905CE4(s32 arg0, u8 *arg1) {
         arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 10];
     }
     if (arg0 == 2) {
-        if ((((Fragment67Color *)(D_82919DD0 + 8))->r & ((Fragment67Color *)(D_82919DD0 + 8))->g &
-             ((Fragment67Color *)(D_82919DD0 + 8))->b) == 0xFF) {
+        if ((((Color_RGBA8 *)(D_82919DD0 + 8))->r & ((Color_RGBA8 *)(D_82919DD0 + 8))->g &
+             ((Color_RGBA8 *)(D_82919DD0 + 8))->b) == 0xFF) {
             arg1[0x18] = D_829120C0[D_82919D24 * 12 + 8];
             arg1[0x19] = D_829120C0[D_82919D24 * 12 + 9];
             arg1[0x1A] = D_829120C0[D_82919D24 * 12 + 10];
         } else {
-            arg1[0x18] = (((Fragment67Color *)(D_82919DD0 + 8))->r * D_829120C0[D_82919D24 * 12 + 8]) / 255;
-            arg1[0x19] = (((Fragment67Color *)(D_82919DD0 + 8))->g * D_829120C0[D_82919D24 * 12 + 9]) / 255;
-            arg1[0x1A] = (((Fragment67Color *)(D_82919DD0 + 8))->b * D_829120C0[D_82919D24 * 12 + 10]) / 255;
+            arg1[0x18] = (((Color_RGBA8 *)(D_82919DD0 + 8))->r * D_829120C0[D_82919D24 * 12 + 8]) / 255;
+            arg1[0x19] = (((Color_RGBA8 *)(D_82919DD0 + 8))->g * D_829120C0[D_82919D24 * 12 + 9]) / 255;
+            arg1[0x1A] = (((Color_RGBA8 *)(D_82919DD0 + 8))->b * D_829120C0[D_82919D24 * 12 + 10]) / 255;
         }
     }
     return 0;
@@ -140,11 +140,11 @@ s32 func_82905F40(s32 arg0) {
     r = (v >> 11) & 0x1F;
     g = (v >> 6) & 0x1F;
     b = (v >> 1) & 0x1F;
-    alpha = ((Fragment67Color *)D_80128C5C)->a;
+    alpha = ((Color_RGBA8 *)D_80128C5C)->a;
     if (alpha) {
-        r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (((Fragment67Color *)D_80128C5C)->r * alpha)) / 255) >> 3;
-        g = (((((g * 8) + (g >> 2)) * (0xFF - alpha)) + (((Fragment67Color *)D_80128C5C)->g * alpha)) / 255) >> 3;
-        b = (((((b * 8) + (b >> 2)) * (0xFF - alpha)) + (((Fragment67Color *)D_80128C5C)->b * alpha)) / 255) >> 3;
+        r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->r * alpha)) / 255) >> 3;
+        g = (((((g * 8) + (g >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->g * alpha)) / 255) >> 3;
+        b = (((((b * 8) + (b >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->b * alpha)) / 255) >> 3;
     }
     return ((((r << 11) | (g << 6)) | (b << 1)) | 1) & 0xFFFF;
 }

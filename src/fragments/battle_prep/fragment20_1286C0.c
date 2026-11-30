@@ -18,8 +18,8 @@ extern void func_800499EC(void);
 // IDO copies the two initialized colors from anonymous .data templates (D_82615334, D_82615338).
 void func_826005FC(void) {
     s32 i;
-    Fragment20Color top = { 0, 0, 30 };
-    Fragment20Color bottom = { 0, 0, 150 };
+    Color_RGB8 top = { 0, 0, 30 };
+    Color_RGB8 bottom = { 0, 0, 150 };
     u8 *entry;
     s32 highlighted;
 

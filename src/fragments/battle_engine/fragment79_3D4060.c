@@ -4,7 +4,7 @@
 
 void OwnerLinkedFourStream_Init(void) {
     OwnerTrailStream *stream;
-    OwnerTrailSample *sample;
+    TrailSample *sample;
     s32 i;
     s32 j;
 
@@ -31,17 +31,17 @@ void OwnerLinkedFourStream_Init(void) {
     }
 }
 
-extern u8 *func_84109B88(OwnerTrailVec3f, u8);
-extern void func_84109BA4(u8 *, OwnerTrailVec3f);
+extern u8 *func_84109B88(Vec3f, u8);
+extern void func_84109BA4(u8 *, Vec3f);
 extern s16 MathUtil_Atan2s(f32, f32);
 void OwnerLinkedFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
                    f32 arg10, f32 arg11, f32 arg12, s16 arg13) {
     s32 i;
     s32 j;
     OwnerTrailStream* var_v1;
-    OwnerTrailSample* var_s0;
-    OwnerTrailVec3f sp64;
-    OwnerTrailVec3f sp58;
+    TrailSample* var_s0;
+    Vec3f sp64;
+    Vec3f sp58;
 
     sp64.x = arg0;
     sp64.y = arg1;
@@ -93,7 +93,7 @@ void OwnerLinkedFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
 }
 
 void OwnerLinkedFourStream_UpdateNodeChain(OwnerTrailStream *arg0) {
-    OwnerTrailSample* var_s0 = &arg0->samples[0];
+    TrailSample* var_s0 = &arg0->samples[0];
     s32 i;
     f32 var_ft4;
 
@@ -188,9 +188,9 @@ Gfx *func_841650A8(Gfx *arg0) {
     s32 j;
     s32 k;
     OwnerTrailStream *var_s5;
-    OwnerTrailSample *temp_s0;
+    TrailSample *temp_s0;
     Mtx *temp_v0;
-    OwnerTrailVec3f sp154;
+    Vec3f sp154;
     UNUSED s32 pad[14]; // FAKE: unused stack space (also in Stadium 1); sets the frame layout.
     s16 var_s3;
     Vtx *var_s0;

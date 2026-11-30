@@ -295,9 +295,9 @@ void TeamCandidate_ApplySharedWeakness_fragment80(F84202744State *state) {
     s32 i;
     u16 pairs;
     u8 primary;
-    first = (u8 *)&((Fragment80WeaknessTeam *)D_84203B54)[state->unk01].members[state->indices[0]];
-    second = (u8 *)&((Fragment80WeaknessTeam *)D_84203B54)[state->unk01].members[state->indices[1]];
-    third = (u8 *)&((Fragment80WeaknessTeam *)D_84203B54)[state->unk01].members[state->indices[2]];
+    first = (u8 *)&((Fragment80MatchupTeam *)D_84203B54)[state->unk01].members[state->indices[0]];
+    second = (u8 *)&((Fragment80MatchupTeam *)D_84203B54)[state->unk01].members[state->indices[1]];
+    third = (u8 *)&((Fragment80MatchupTeam *)D_84203B54)[state->unk01].members[state->indices[2]];
     if (!(D_84203A40.flags & 0x800)) {
         for (i = 0; i < 18; i++) {
             pairs = 0;
@@ -525,8 +525,8 @@ void TeamRoster_ApplyCandidateOrder_fragment80(void *arg0) {
     s32 i;
     s32 next;
     u8 team_index = ((F84202744State *)arg0)->unk01;
-    Fragment80WeaknessTeam *team = &((Fragment80WeaknessTeam *)D_84203B54)[team_index];
-    Fragment80WeaknessMember saved[6];
+    Fragment80MatchupTeam *team = &((Fragment80MatchupTeam *)D_84203B54)[team_index];
+    Fragment80MatchupRecord saved[6];
     s32 used[6];
     for (i = 0; i < ((u8 *)team)[7]; i++) {
         saved[i] = team->members[i];

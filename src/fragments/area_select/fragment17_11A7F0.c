@@ -160,9 +160,9 @@ s32 func_8220B7A0(s32 x, s32 y, u8 *color, u8 *color2) {
         sOverlayHeader[i].unk_02 = 0;
         sOverlayHeader[i].x = x;
         sOverlayHeader[i].y = y;
-        *(F17Rgb *)D_822109CC = *(F17Rgb *)color;
+        *(Color_RGB8 *)D_822109CC = *(Color_RGB8 *)color;
         result = 1;
-        *(F17Rgb *)D_822109CF = *(F17Rgb *)color2;
+        *(Color_RGB8 *)D_822109CF = *(Color_RGB8 *)color2;
         D_822109C8 = 0xFF;
         func_8220AE30(sOverlayHeader);
     }

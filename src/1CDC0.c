@@ -482,7 +482,7 @@ void AudioLayer_UpdateScript(AudioLayerUpdatePrefix *layer) {
 
 extern void func_8001A994(void *);
 typedef struct { u8 unknown[72]; AudioLayerPreparePrefix *previous_layer; } AudioNotePreviousPrefix;
-struct AudioLayerPreparePrefix { AudioLayerPrepareFlags flags; u8 unknown04[44]; u8 portamento; u8 unknown31[11]; AudioNotePreviousPrefix *note; };
+struct AudioLayerPreparePrefix { AudioLayerUpdateWordFlags flags; u8 unknown04[44]; u8 portamento; u8 unknown31[11]; AudioNotePreviousPrefix *note; };
 void AudioLayer_PrepareNote(AudioLayerPreparePrefix *layer) {
     typedef struct { u8 high:7; u8 bit0:1; } LayerLowFlags;
     s32 mode;

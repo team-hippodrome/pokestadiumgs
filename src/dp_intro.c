@@ -3,15 +3,6 @@
 
 
 #define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
-typedef struct S1_UnkStruct80001380 S1_UnkStruct80001380;
-struct S1_UnkStruct80001380 {
-    OSMesg mesg;
-    OSMesgQueue queue;
-    u16 state;
-    u16 notifyFlag;
-    OSTask task;
-    char unk60[0x8];
-};
 extern u64 D_800AB4A0[0x100 / sizeof(u64)];
 extern u64 D_800CC5B0[];
 void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {

@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct Item88500020 {
     s32 words[0x16];
 } Item88500020;
@@ -42,8 +41,6 @@ typedef struct {
     u8 type;
     u8 unk_02[18];
 } Fragment34Entry;
-
-typedef struct { u8 r, g, b, a; } Color3573C;
 
 typedef struct {
     u8 count;
@@ -84,14 +81,6 @@ typedef struct {
     /* 0x028 */ u8 unk_028[0x194 - 0x28];
 } unk_D_885229B0;
 
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
-
 typedef struct F34ConfirmMenu {
     void *windows[6];
     s32 mode;
@@ -127,10 +116,6 @@ typedef struct {
     unk_func_88509418_012 unk_12[10];
 } unk_func_88509418;
 
-typedef struct { s16 unk_00; s16 unk_02; s16 unk_04; } unk_D_88523050_012;
-
-typedef struct { s32 unk_00; s16 unk_04; s16 unk_06; s16 unk_08; s16 unk_0A; s16 unk_0C; s16 unk_0E; s16 unk_10; unk_D_88523050_012 unk_12[10]; } unk_D_88523050;
-
 typedef struct Fragment34EvolutionState {
     /* 0x0 */ u8 species;
     /* 0x4 */ u8 *pokemon;
@@ -143,7 +128,6 @@ typedef struct {
     s16 w;
     s16 h;
 } unk_D_88523148;
-
 
 /* Function prototypes */
 void func_88500020(void);
@@ -200,7 +184,7 @@ void func_88509290(void);
 void func_885093F0(void);
 void func_88509538(u8 *arg0);
 void func_885095EC(unk_func_88509418 *ball);
-void TradeCable_SpawnBallTrailGhost(unk_D_88523050 *arg0);
+void TradeCable_SpawnBallTrailGhost(unk_func_88509418 *arg0);
 void func_8850974C(u8 *arg0);
 void func_88509870(u8 *arg0);
 void func_8850998C(void);

@@ -2,8 +2,8 @@
 #include "fragment79.h"
 
 
-extern Vec3f84105880 *func_80035A10(Vec3f84105880 *);
-Vec3f84105880 *func_84105880(Vec3f84105880 *arg0, Vec3f84105880 arg1, Vec3f84105880 arg2) {
+extern Vec3f *func_80035A10(Vec3f *);
+Vec3f *func_84105880(Vec3f *arg0, Vec3f arg1, Vec3f arg2) {
     arg0->x = arg2.x - arg1.x;
     arg0->y = arg2.y - arg1.y;
     arg0->z = arg2.z - arg1.z;
@@ -87,9 +87,9 @@ void func_84105B90(u8 *arg0) {
     var_s0 = D_84190114;
     func_84105988(var_s0 + 118, var_s0 + 120);
     var_s0 = D_84190114;
-    func_84105880((Vec3f84105880 *)(var_s0 + 88),
-                  *(Vec3f84105880 *)(var_s0 + 64), *(Vec3f84105880 *)(var_s0 + 76));
+    func_84105880((Vec3f *)(var_s0 + 88),
+                  *(Vec3f *)(var_s0 + 64), *(Vec3f *)(var_s0 + 76));
     var_s0 = D_84190114;
-    func_84105880((Vec3f84105880 *)(var_s0 + 100),
-                  *(Vec3f84105880 *)(var_s0 + 76), *(Vec3f84105880 *)(var_s0 + 64));
+    func_84105880((Vec3f *)(var_s0 + 100),
+                  *(Vec3f *)(var_s0 + 76), *(Vec3f *)(var_s0 + 64));
 }

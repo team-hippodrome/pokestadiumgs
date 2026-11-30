@@ -13,7 +13,7 @@ extern Gfx *func_80070974(Gfx *);
     gDPSetTile((pkt), G_IM_FMT_IA, G_IM_SIZ_8b, 4, 0, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMASK, G_TX_NOLOD); \
     gDPSetTileSize((pkt), G_TX_RENDERTILE, 0, 0, 0x7C, 0xFC); \
 }
-Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, Func810059D0Addresses *addresses, s32 index) {
+Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, DisplayListAddresses26 *addresses, s32 index) {
     Func810059D0_LoadTextureBlock(gfx++, addresses->textures[index]);
     func_8007087C();
     gfx = func_80070974(gfx);
@@ -22,11 +22,11 @@ Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, Func810059D0Addresses *addr
     return gfx;
 }
 
-typedef struct { u8 pad[0x14]; Func810059D0Addresses *addresses; Gfx *gfx; } AnimatedModelTextureState26;
+typedef struct { u8 pad[0x14]; DisplayListAddresses26 *addresses; Gfx *gfx; } AnimatedModelTextureState26;
 extern u8 *D_8009491C; extern u16 D_80094904; extern void *func_8003F54C(void *); extern u32 Gfx_AllocDisplayList(s32);
 void func_81005AC0(s32 phase, AnimatedModelTextureState26 *state) {
     Gfx *gfx;
-    Func810059D0Addresses *addresses;
+    DisplayListAddresses26 *addresses;
     u16 index;
     if (phase == 2) {
         if (func_8003F54C(D_8009491C) != NULL) {

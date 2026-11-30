@@ -36,7 +36,7 @@ s16 *func_82603A9C(s16 *arg0, s32 arg1) {
     return result;
 }
 void func_82603AD8(RecordTrail *arg0, f32 arg1,
-                  RecordTrailPoint *arg2, RecordTrailPoint *arg3) {
+                  Vec2f *arg2, Vec2f *arg3) {
     arg0->index = 0;
     arg0->unk_02 = 0;
     arg0->count = 1;
@@ -47,7 +47,7 @@ void func_82603AD8(RecordTrail *arg0, f32 arg1,
 
 void TrailEffect_Advance(RecordTrail *arg0, s32 arg1) {
     s32 index;
-    RecordTrailPoint origin;
+    Vec2f origin;
     s32 next_index;
 
     if (arg0->index != -1) {
@@ -83,7 +83,7 @@ void func_82603D70(RecordTrail *arg0, s32 arg1, s32 arg2)
   s32 alpha;
   s32 width;
   s32 height;
-  RecordTrailPoint *point;
+  Vec2f *point;
   s32 x;
   s32 y;
   s32 dsdx;
@@ -158,8 +158,8 @@ s32 TrailEffect_Initialize(void) {
 
 /* mkdraft:func_82604170 begin */
 extern f32 D_80087E50[];
-extern RecordTrailPoint D_826153B0;
-extern RecordTrailPoint D_826153B8;
+extern Vec2f D_826153B0;
+extern Vec2f D_826153B8;
 extern RecordTrail D_8261A488;
 
 // Advances all eight trail records by the step count in D_826163E0[2]. While the effect is
@@ -171,8 +171,8 @@ extern RecordTrail D_8261A488;
 s32 func_82604170(void) {
     s32 result;
     RecordTrail *trail;
-    RecordTrailPoint velocity;
-    RecordTrailPoint point;
+    Vec2f velocity;
+    Vec2f point;
 
     result = (*(u16 *)D_826163E0 & 1) != 0;
     if (result != 0) {

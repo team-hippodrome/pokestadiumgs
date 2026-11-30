@@ -655,19 +655,15 @@ void func_8290A0D0(f32 *arg0, u16 *arg1) {
     arg0[15] = 1.0f;
 }
 
-typedef union {
-    S1_MtxF_t mf;
-    struct { float xx, yx, zx, wx, xy, yy, zy, wy, xz, yz, zz, wz, xw, yw, zw, ww; };
-} S1_MtxF;
 extern void MtxF_SetTranslation(f32 *, f32 *);
-extern void MtxF_Multiply(S1_MtxF *, S1_MtxF *, S1_MtxF *);
+extern void MtxF_Multiply(MtxF *, MtxF *, MtxF *);
 void Scene67_UpdateRecordTransform(s32 index) {
     f32 offset[3];
     f32 position[3];
-    S1_MtxF translation1;
-    S1_MtxF rotation;
-    S1_MtxF translation2;
-    S1_MtxF product;
+    MtxF translation1;
+    MtxF rotation;
+    MtxF translation2;
+    MtxF product;
     f32 scale;
     func_8290A0B0(D_8291A7C0.records[index].model.modelId, offset);
     scale = 0.05f;
@@ -680,7 +676,7 @@ void Scene67_UpdateRecordTransform(s32 index) {
     MtxF_SetTranslation(&translation1.mf[0][0], offset);
     MtxF_SetTranslation(&translation2.mf[0][0], position);
     MtxF_Multiply(&product, &translation1, &rotation);
-    MtxF_Multiply((S1_MtxF *)D_8291A7C0.records[index].model.mtx, &product, &translation2);
+    MtxF_Multiply((MtxF *)D_8291A7C0.records[index].model.mtx, &product, &translation2);
 }
 void Scene67_DefaultCallback(void) {
 }

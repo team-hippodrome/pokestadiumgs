@@ -3,15 +3,7 @@
 
 #include "global.h"
 
-
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
-
-typedef union {
-    struct {
-        u8 r, g, b, a;
-    };
-    u32 rgba;
-} Rgba;
 
 typedef struct F2340Node {
     u8 pad_00[4];
@@ -64,19 +56,11 @@ typedef struct unk_func_87F0328C {
     f32 unk_30;
 } unk_func_87F0328C;
 
-typedef struct unk_func_87F0339C_color {
-    u8 r, g, b, a;
-} unk_func_87F0339C_color;
-
 typedef struct unk_func_87F0339C {
     u8 unk_00[16];
-    unk_func_87F0339C_color environment;
-    unk_func_87F0339C_color primitive;
+    Color_RGBA8 environment;
+    Color_RGBA8 primitive;
 } unk_func_87F0339C;
-
-typedef struct unk_func_87F04018_color {
-    u8 r, g, b, a;
-} unk_func_87F04018_color;
 
 typedef struct unk_func_87F04018 {
     f32 unk_00;
@@ -85,7 +69,7 @@ typedef struct unk_func_87F04018 {
     u8 unk_0C;
     u8 unk_0D;
     u16 unk_0E;
-    unk_func_87F04018_color environment;
+    Color_RGBA8 environment;
     f32 unk_14;
     f32 unk_18;
     u16 unk_1C;
@@ -154,13 +138,6 @@ typedef struct {
     u8 fourth;
 } Func87F08E7C_Record;
 
-typedef struct {
-    u16 first;
-    u16 second;
-    u8 third;
-    u8 fourth;
-} Func87F08EEC_Record;
-
 typedef struct { u8 bytes[0x6C0]; } Fragment64ModelSpan;
 
 typedef struct { u16 enabled:1; u16 other:15; } Fragment64CounterState;
@@ -168,13 +145,9 @@ typedef struct { u16 enabled:1; u16 other:15; } Fragment64CounterState;
 typedef struct { u8 counts[18]; Fragment64CounterState state; u8 rest[4]; } Fragment64CounterRow;
 
 typedef struct {
-    u8 r, g, b, a;
-} Fragment64PanelColor;
-
-typedef struct {
     s32 mode;
     f32 x, y, width, velocity;
-    Fragment64PanelColor color;
+    Color_RGBA8 color;
     s32 frame;
 } Fragment64MotionState;
 
@@ -197,15 +170,7 @@ typedef struct {
     u8 input[12];
 } Fragment64PanelState;
 
-typedef struct {
-    u16 width, height;
-} Fragment64TextureSize;
-
 typedef struct TreeNode_80050428 TreeNode_80050428;
-
-typedef struct {
-    u8 r, g, b, a;
-} Fragment64Rgba;
 
 typedef struct {
     /* 0x00 */ s32 orientation;
@@ -225,8 +190,8 @@ typedef struct {
     /* 0x24 */ u16 textureId;
     /* 0x26 */ u16 textureIndex;
     /* 0x28 */ u8 unk_28[4];
-    /* 0x2C */ Fragment64Rgba prim;
-    /* 0x30 */ Fragment64Rgba env;
+    /* 0x2C */ Color_RGBA8 prim;
+    /* 0x30 */ Color_RGBA8 env;
 } Fragment64BarNode;
 
 typedef struct TargetGraphNode TargetGraphNode;
@@ -278,27 +243,15 @@ typedef struct unk_87F0C0FC {
 } unk_87F0C0FC;
 
 typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3f_87F0C0FC;
-
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3f_87F0C358;
-
-typedef struct {
     u8 unk_00[12];
-    Vec3f_87F0C358 unk_0C;
+    Vec3f unk_0C;
     f32 unk_18;
     s16 unk_1C;
     s16 unk_1E;
     s32 unk_20;
     s32 unk_24;
     s32 unk_28;
-    Vec3f_87F0C358 unk_2C;
+    Vec3f unk_2C;
     f32 unk_38;
     f32 unk_3C;
     f32 unk_40;
@@ -340,11 +293,6 @@ typedef struct {
     s16 unk_04;
 } unk_func_87F0D96C_01E;
 
-typedef union {
-    u8 rgba[4];
-    u32 word;
-} unk_func_87F0D96C_03C;
-
 typedef struct unk_func_87F0D96C {
     u8 unk_00[20];
     struct unk_func_87F0D96C_014 *unk_14;
@@ -352,7 +300,7 @@ typedef struct unk_func_87F0D96C {
     unk_func_87F0D96C_01E unk_1E;
     unk_func_87F0D96C_024 unk_24;
     unk_func_87F0D96C_024 unk_30;
-    unk_func_87F0D96C_03C unk_3C;
+    unk_func_87F01110_color unk_3C;
 } unk_func_87F0D96C;
 
 typedef struct unk_func_87F0D96C_014 {
@@ -360,8 +308,6 @@ typedef struct unk_func_87F0D96C_014 {
     unk_func_87F0D96C *unk_04;
     u8 *unk_08;
 } unk_func_87F0D96C_014;
-
-typedef struct { u8 r, g, b, a; } Color87F0DA08;
 
 typedef struct State {
   s32 value;
@@ -432,7 +378,6 @@ typedef struct {
     u8 pad_21A8[0x16]; u16 unk_21BE; u8 pad_21C0[0x16]; u16 unk_21D6;
     u8 pad_21D8[0x16]; u16 unk_21EE;
 } State_87F0F480;
-
 
 /* Function prototypes */
 void fragment64_main(s32 value);

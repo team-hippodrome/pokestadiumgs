@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct {
     u8 unk_00[0x14];
     f32 vel[4][2];
@@ -34,11 +33,9 @@ typedef struct {
     /* 0x360 */ u8 unk_360[0x4B4 - 0x360];
 } State86B17A78;
 
-typedef struct { f32 x, y, z; } Vec3f_86B;
+typedef struct { s32 unk00; Vec3f unk04; u8 pad10[2]; u8 unk12; u8 unk13; u8 unk14; u8 unk15; u8 pad16[2]; } Unk86B_18;
 
-typedef struct { s32 unk00; Vec3f_86B unk04; u8 pad10[2]; u8 unk12; u8 unk13; u8 unk14; u8 unk15; u8 pad16[2]; } Unk86B_18;
-
-typedef struct { u8 pad0[0x54]; Vec3f_86B unk54; u8 pad60[0x12C]; } Unk86B_18C;
+typedef struct { u8 pad0[0x54]; Vec3f unk54; u8 pad60[0x12C]; } Unk86B_18C;
 
 typedef struct { u8 pad0[0x14]; Unk86B_18C *unk14; Unk86B_18 *unk18; } Unk86B181F0;
 
@@ -49,7 +46,6 @@ typedef struct { s32 w; } F61Col4;
 typedef struct {
     s32 x[10];
 } Rec40;
-
 
 /* Function prototypes */
 s32 func_86B00020(s32 arg0, void *camera);

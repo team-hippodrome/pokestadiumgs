@@ -1242,7 +1242,7 @@ extern u8 func_800639C0(u8);
 extern void func_8413F640(s16, s16, s32);
 extern s32 func_80062D98(u8);
 
-// Layout of the BattlePanelParty/BattlePanelPokemon typedefs declared later in
+// Layout of the Candidate84141D1CParty/Candidate84141D1CPokemon typedefs declared later in
 // this file for BattlePanel_DrawPartyLevelHpColumns; that block is not in scope
 // here.
 
@@ -1458,10 +1458,10 @@ extern void func_8413F5F4(s16, s16, s32);
 
 // Party member (0x58 bytes), reached from offset 0x18 of the party record.
 // status (0x24) and hp (0x26) are the two arguments func_80064650 turns into
-// an icon; the hp/status offsets match BattlePanelPokemon further down this file.
+// an icon; the hp/status offsets match Candidate84141D1CPokemon further down this file.
 
 // Party record: member count at 0x8, members from 0x18, as in the
-// BattlePanelParty view declared further down this file.
+// Candidate84141D1CParty view declared further down this file.
 
 // Draw the battle-snapshot readouts for one side: the stat change (case 1), the
 // three resolved party-list slots (case 11), the party grid (case 12) and a
@@ -1687,14 +1687,14 @@ void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
     u16 column_offset;
     u8 side;
     s32 slot;
-    BattlePanelPokemon *pokemon;
+    Candidate84141D1CPokemon *pokemon;
     u16 y;
     column_offset = 0;
     side = state[1];
     for (column = 0; column != 3; column++) {
         slot = func_8413FD04(side, state[2], column);
         if (slot == 255) break;
-        pokemon = (BattlePanelPokemon *)(((u8 **)&D_841951F8)[side] + slot * 88 + 24);
+        pokemon = (Candidate84141D1CPokemon *)(((u8 **)&D_841951F8)[side] + slot * 88 + 24);
         y = *(s16 *)(state + 20) + D_84186CFC;
         func_8413F32C(*(s16 *)(state + 18) + D_84186D04 + column_offset, y, 11);
         func_8413F390(*(s16 *)(state + 18) + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
@@ -1717,14 +1717,14 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
   u16 x;
   u16 row;
   s32 party_slot;
-  BattlePanelPokemon *pokemon;
+  Candidate84141D1CPokemon *pokemon;
   side = state[1];
   x = 0;
   row = 0;
-  for (party_slot = 0; party_slot < ((BattlePanelParty **) (&D_841951F8))[side]->count; party_slot++)
+  for (party_slot = 0; party_slot < ((Candidate84141D1CParty **) (&D_841951F8))[side]->count; party_slot++)
   {
     u16 y;
-    pokemon = &((BattlePanelParty **) (&D_841951F8))[side]->mons[party_slot];
+    pokemon = &((Candidate84141D1CParty **) (&D_841951F8))[side]->mons[party_slot];
     y = ((*((s16 *) (state + 20))) + D_84186CFC) + row;
     func_8413F32C(((*((s16 *) (state + 18))) + D_84186D04) + x, y, 11);
     func_8413F390((((*((s16 *) (state + 18))) + D_84186D04) + x) + 6, y, 0, pokemon->level);
@@ -1757,9 +1757,9 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     u16 row_offset;
     u8 move_id;
     u8 move_pp;
-    BattlePanelPokemon *pokemon;
+    Candidate84141D1CPokemon *pokemon;
     side = state[1];
-    pokemon = &((BattlePanelParty *)((u8 **)&D_841951F8)[side])->mons[*(s32 *)(state + 4)];
+    pokemon = &((Candidate84141D1CParty *)((u8 **)&D_841951F8)[side])->mons[*(s32 *)(state + 4)];
     y = *(s16 *)(state + 12) + D_84186D64;
     row_offset = 0;
     func_8413F32C(*(s16 *)(state + 10) + D_84186D54, y, 11);
@@ -2070,10 +2070,10 @@ void func_84144634(u8 *state) {
     s32 *image;
     // FAKE: declared after `image` only to land its stack home at 0x54; the natural
     // order (before `image`) compiles the same body but spills it at 0x58 (diff 24).
-    BattlePanelPokemon *pokemon;
+    Candidate84141D1CPokemon *pokemon;
 
     side = state[1];
-    pokemon = &((BattlePanelParty *)((u8 **)&D_841951F8)[side])->mons[*(s32 *)(state + 4)];
+    pokemon = &((Candidate84141D1CParty *)((u8 **)&D_841951F8)[side])->mons[*(s32 *)(state + 4)];
     row = 0;
     func_800495F8(*(s16 *)(state + 10) + D_84186D98, *(s16 *)(state + 12) + D_84186D9C, 1, (void *)((char *)pokemon + 0x34));
     for (i = 0; i != 4; i++) {

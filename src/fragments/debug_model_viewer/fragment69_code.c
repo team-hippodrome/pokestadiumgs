@@ -239,8 +239,8 @@ void func_8F10049C(Fragment69MenuState *arg0) {
     x = (rect[2] - width) / 2 + rect[0];
     y = (rect[3] - height) / 2 + rect[1];
     {
-        Fragment69Rgb top = { 0, 0, 30 };
-        Fragment69Rgb bottom = { 0, 0, 150 };
+        Color_RGB8 top = { 0, 0, 30 };
+        Color_RGB8 bottom = { 0, 0, 150 };
 
         Ui_DrawGradientPanel(x, y, width, height, (s32)&top, (s32)&bottom);
     }
@@ -442,7 +442,7 @@ extern s32 func_8004B7E0(s32, void *);
 extern s32 func_8004B8E4(s32);
 
 void func_8F100D58(s32 arg0, void *arg1) {
-    Func8F100D58Vec3f sp1C;
+    Vec3f sp1C;
 
     func_8004B7E0(arg0, &sp1C);
     if (sp1C.y > -150.0f) {
@@ -469,16 +469,16 @@ void func_8F100DCC(void *arg0, void *arg1) {
 // Four signed bytes passed to func_80041FD0 as one word.
 
 
-extern Frag69Vec3s D_8F1DEE50;
+extern Vec3s D_8F1DEE50;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern Frag69Vec3s D_800948DC;
+extern Vec3s D_800948DC;
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8003F018(void *);
 extern void func_80037E3C(void *, void *, void *);
-extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 extern s32 func_80040E80(void *, void *);
 extern f32 func_8004B888(s32);
 extern s32 func_80041C98(s32);
@@ -520,7 +520,7 @@ void func_8F100E78(void) {
     D_8F1DECA0 = (Unk8F101318_AnimRec *)func_80041C98(5);
     func_80041E2C();
     D_8F1DEE34 = 0;
-    func_80041FD0((s32)D_8F1DECA0, D_8F1DEE26, *(Fragment69PackedState *)&D_8F1DEE44, 0);
+    func_80041FD0((s32)D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)&D_8F1DEE44, 0);
     func_800428F8((s32)D_8F1DECA0);
     D_8F1DEE2C = D_8F1DEE28 = 0;
     D_8F1DEE3C = D_8F1DEE38 = 0;
@@ -834,7 +834,7 @@ void func_8F101CDC(void) {
 }
 
 /* mkdraft:func_8F101DA0 begin */
-extern Frag69Vec3s D_8F1DEE50;
+extern Vec3s D_8F1DEE50;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern s32 func_8003F3BC(u8 *, s32);
@@ -888,7 +888,7 @@ void func_8F101DA0(void) {
 /* mkdraft:func_8F101DA0 end */
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 void func_8F101FF4(void) {
     s32 old = D_8F1DEE24;
 
@@ -907,7 +907,7 @@ void func_8F101FF4(void) {
     if (old != D_8F1DEE24) {
         D_8F1DEE44 = 0;
         D_8F1DEE5C = 0;
-        func_80041FD0(D_8F1DECA0, D_8F1DEE24, *(Fragment69PackedState *)&D_8F1DEE44, 0);
+        func_80041FD0(D_8F1DECA0, D_8F1DEE24, *(Func80041FA0State *)&D_8F1DEE44, 0);
     }
 }
 
@@ -1011,15 +1011,15 @@ void func_8F102394(void) {
 
 /* mkdraft:func_8F102488 begin */
 
-// Fragment69PackedState (union of the four state bytes) is declared above
+// Func80041FA0State (union of the four state bytes) is declared above
 // func_8F101FF4 in src/fragments/69/fragment69_code.c.
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 extern void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2);
 // The packed state reaches func_8004BE18 as a 4-byte value; the union parameter
 // makes IDO copy it to the outgoing argument slot as the ROM does.
-extern void func_8004BE18(s32 a, Fragment69PackedState b);
+extern void func_8004BE18(s32 a, Func80041FA0State b);
 
 
 void func_8F102488(void) {
@@ -1044,13 +1044,13 @@ void func_8F102488(void) {
         }
     }
     if (D_80087200->buttonsPressed & 0x8000) {
-        func_8004BE18(D_8F1DEE24, *(Fragment69PackedState *)D_8F1DEE48);
+        func_8004BE18(D_8F1DEE24, *(Func80041FA0State *)D_8F1DEE48);
     }
-    if (D_8F1DEE44 != ((Fragment69PackedState *)D_8F1DEE48)->word) {
+    if (D_8F1DEE44 != ((Func80041FA0State *)D_8F1DEE48)->word) {
         D_8F1DEE5C = 0;
         if (func_80041FD0(D_8F1DECA0, D_8F1DEE26,
-                          *(Fragment69PackedState *)D_8F1DEE48, 0) != 0) {
-            D_8F1DEE44 = ((Fragment69PackedState *)D_8F1DEE48)->word;
+                          *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
+            D_8F1DEE44 = ((Func80041FA0State *)D_8F1DEE48)->word;
             D_8F1DEE30 = D_8F1DECF0;
         }
     }
@@ -1058,7 +1058,7 @@ void func_8F102488(void) {
 /* mkdraft:func_8F102488 end */
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 void func_8F102618(void) {
     if (D_80087200->buttonsRepeat & 0x200) {
         D_8F1DEE48[3]--;
@@ -1072,10 +1072,10 @@ void func_8F102618(void) {
             D_8F1DEE48[3] = -8;
         }
     }
-    if (D_8F1DEE44 != ((Fragment69PackedState *)D_8F1DEE48)->word) {
+    if (D_8F1DEE44 != ((Func80041FA0State *)D_8F1DEE48)->word) {
         D_8F1DEE5C = 0;
-        if (func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Fragment69PackedState *)D_8F1DEE48, 0) != 0) {
-            D_8F1DEE44 = ((Fragment69PackedState *)D_8F1DEE48)->word;
+        if (func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
+            D_8F1DEE44 = ((Func80041FA0State *)D_8F1DEE48)->word;
             D_8F1DEE30 = D_8F1DECF0;
         }
     }
@@ -1094,10 +1094,10 @@ void func_8F102708(void) {
             D_8F1DEE48[2] = -8;
         }
     }
-    if (D_8F1DEE44 != ((Fragment69PackedState *)D_8F1DEE48)->word) {
+    if (D_8F1DEE44 != ((Func80041FA0State *)D_8F1DEE48)->word) {
         D_8F1DEE5C = 0;
-        if (func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Fragment69PackedState *)D_8F1DEE48, 0) != 0) {
-            D_8F1DEE44 = ((Fragment69PackedState *)D_8F1DEE48)->word;
+        if (func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)D_8F1DEE48, 0) != 0) {
+            D_8F1DEE44 = ((Func80041FA0State *)D_8F1DEE48)->word;
             D_8F1DEE30 = D_8F1DECF0;
         }
     }
@@ -1198,7 +1198,7 @@ void func_8F102A20(void) {
     }
 }
 
-extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 void func_8F102A98(void) {
     s32 previous;
     s32 var_a3;
@@ -1222,7 +1222,7 @@ void func_8F102A98(void) {
         } else {
             var_a3 = 0;
         }
-        func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Fragment69PackedState *)&D_8F1DEE44, var_a3);
+        func_80041FD0(D_8F1DECA0, D_8F1DEE26, *(Func80041FA0State *)&D_8F1DEE44, var_a3);
     }
 }
 
@@ -1325,7 +1325,7 @@ s32 func_8F102D98(void) {
         if (D_8F1DEE24 != old_state) {
             D_8F1DEE44 = 0;
             D_8F1DEE5C = 0;
-            func_80041FD0(D_8F1DECA0, (u16)D_8F1DEE24, *(Fragment69PackedState *)&D_8F1DEE44, 0);
+            func_80041FD0(D_8F1DECA0, (u16)D_8F1DEE24, *(Func80041FA0State *)&D_8F1DEE44, 0);
         }
     }
     return state;
@@ -1432,7 +1432,7 @@ s32 func_8F103194(void)
   {
     D_8F1DEE44 = 0;
     D_8F1DEE5C = D_8F1DEE24 * 0; // FAKE: a plain D_8F1DEE24 use for path 1's address register
-    func_80041FD0(D_8F1DECA0, D_8F1DEE26, *((Fragment69PackedState *) (&D_8F1DEE44)), 0);
+    func_80041FD0(D_8F1DECA0, D_8F1DEE26, *((Func80041FA0State *) (&D_8F1DEE44)), 0);
     func_8F102FB4(1, 1);
     obj = D_8F1DECB4;
     res = obj->unk2C(0, 0);
@@ -1527,7 +1527,7 @@ extern s32 func_8F10018C(s32);
 extern void func_8F100274(s32);
 extern s32 func_8F1001D0(s32);
 extern s32 func_8F103194(void);
-extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
+extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 D_8F1039A4;
 extern u32 D_8F1039A8;
@@ -1617,7 +1617,7 @@ s32 func_8F103478(s32 arg0) {
                 // reached off the D_8F1DEE24 base so the address folds into the
                 // base register the 0x97 store already loaded; naming D_8F1DEE26
                 // scores 1130.
-                func_80041FD0(D_8F1DECA0, *(u16 *)((u8 *)&D_8F1DEE24 + 2), *(Fragment69PackedState *)&D_8F1DEE44, 0);
+                func_80041FD0(D_8F1DECA0, *(u16 *)((u8 *)&D_8F1DEE24 + 2), *(Func80041FA0State *)&D_8F1DEE44, 0);
             }
             break;
         case 7:

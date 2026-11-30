@@ -3,9 +3,6 @@
 
 #include "global.h"
 
-
-typedef struct F86200080Vec { f32 x, y, z; } F86200080Vec;
-
 typedef struct F86200080Node {
     f32 r;
     f32 g;
@@ -15,11 +12,7 @@ typedef struct F86200080Node {
     u8 unk_13;
 } F86200080Node;
 
-typedef struct CollisionDirection3 { f32 x, y, z; } CollisionDirection3;
-
-typedef struct Candidate86200AD4Vec { f32 x, y, z; } Candidate86200AD4Vec;
-
-typedef struct Candidate86200AD4Obj { u8 pad0[0x10]; Candidate86200AD4Vec v; u8 pad1[0x2C]; Candidate86200AD4Vec p; } Candidate86200AD4Obj;
+typedef struct Candidate86200AD4Obj { u8 pad0[0x10]; Vec3f v; u8 pad1[0x2C]; Vec3f p; } Candidate86200AD4Obj;
 
 typedef struct Candidate86200AD4Obj1 { u8 pad0[0x34]; f32 q34; u8 pad38[0x10]; f32 q48; } Candidate86200AD4Obj1;
 
@@ -30,10 +23,6 @@ typedef struct {
 } unk_func_8620169C;
 
 typedef struct OrientedSideDelta { f32 z, x; } OrientedSideDelta;
-
-typedef struct E86201E70Vec { f32 x, y, z; } E86201E70Vec;
-
-typedef struct { f32 x, y, z; } V3_8620218C;
 
 typedef struct {
     u8 pad0[0xC];
@@ -67,8 +56,6 @@ typedef union F86203B08AlignedDelta {
     f64 alignment;
 } F86203B08AlignedDelta;
 
-typedef struct NodePositionVector { f32 x, y, z; } NodePositionVector;
-
 typedef struct {
     /* 0x00000 */ u8 pad0[0x73BA8];
     /* 0x73BA8 */ s32 unk73BA8;
@@ -91,14 +78,9 @@ typedef struct SceneDirectionChoice {
 
 typedef void *SceneModelResources[4][2];
 
-typedef struct { f32 x, y, z; } AuxPosition3;
-
 typedef u8 AuxTextureIds[4];
 
 typedef s32 (*AuxGraphCallback)(s32, struct S1_GraphNode *);
-
-typedef struct { f32 x, y, z; } GeometryVec3;
-
 
 /* Function prototypes */
 void func_86200020(s32 arg0);
@@ -113,7 +95,7 @@ s32 func_862007FC(s32 arg0, void *arg1);
 void func_862007FC_padding(void);
 s32 func_86200870(void *arg0);
 s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third);
-void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Candidate86200AD4Vec *arg2, Candidate86200AD4Vec *arg3, f32 arg4);
+void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4);
 void func_862012F8(void);
 void func_86201300(void *arg0, void *arg1);
 void func_8620148C(void);
@@ -177,7 +159,7 @@ void SceneAux_UpdatePosition(s32 event, u8 *node);
 void SceneAux_RenderModel(s32 event, void *node);
 void SceneAux_CreateModels(void);
 void SceneAux_LoadResources(void);
-void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *distance, f32 *parameter, GeometryVec3 *closest);
+void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *distance, f32 *parameter, Vec3f *closest);
 f32 Geometry_ComputePlaneParameter(f32 *plane, f32 *point, f32 *direction);
 
 #endif // _FRAGMENT50_H_

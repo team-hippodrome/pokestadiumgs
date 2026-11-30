@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct { u16 unk00; u8 unk02; u8 unk03; u8 unk04; } Frag41_Input;
 
 typedef struct {
@@ -37,38 +36,7 @@ typedef struct {
     u16 unk2E;
 } Frag41_Rtc;
 
-typedef struct {
-    u16 unk00;
-    u8 unk02;
-    u8 unk03;
-    u8 unk04;
-    u8 pad05[3];
-    u32 unk08;
-    u16 unk0C;
-    u8 pad0E[0x12];
-    u16 unk20;
-    u8 unk22;
-    u8 unk23;
-    u8 unk24;
-    s16 unk26;
-    s32 unk28;
-    u16 unk2C;
-    u16 unk2E;
-} Frag41_Clock;
-
 typedef float Frag41_MtxF_t[4][4];
-
-typedef union {
-    Frag41_MtxF_t mf;
-    struct {
-        f32 xx, yx, zx, wx;
-        f32 xy, yy, zy, wy;
-        f32 xz, yz, zz, wz;
-        f32 xw, yw, zw, ww;
-    };
-} Frag41_MtxF;
-
-typedef struct { u8 r; u8 g; u8 b; } Frag41_ColorRGB;
 
 typedef struct {
     u16 unk00;      // days, as reported by GbSave_ReadRtcTimeWithSavedOffset
@@ -89,7 +57,6 @@ typedef struct {
     s16 unk2C;      // days elapsed since the saved time, or 0
     u16 unk2E;      // 0x1FF plus the elapsed days; the day text's printf value
 } Frag41_SaveState;
-
 
 /* Function prototypes */
 void func_88C00020(Frag41_Input *arg0);

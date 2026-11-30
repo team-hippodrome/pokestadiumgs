@@ -233,7 +233,7 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
 
 extern F58Blob D_83404808;
 extern F58Blob D_83404828;
-extern State_83400B98 D_83403EFC;
+extern Func80041FA0State D_83403EFC;
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 main_pool_get_available(void);
@@ -247,7 +247,7 @@ extern void _bzero(void *, s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern void *func_80004B4C(s32, s32);
 extern void func_8003F03C(void *, s32);
-extern void func_80041FA0(s32, u16, State_83400B98);
+extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern s32 func_80041C98(s32);
 extern s32 func_80040E80(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);

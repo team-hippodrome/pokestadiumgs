@@ -3,7 +3,6 @@
 
 #include "global.h"
 
-
 typedef struct unk_func_81600884_node {
     /* 0x00 */ s16 rect[4];
     /* 0x08 */ s32 id;
@@ -37,8 +36,6 @@ typedef struct { u8 data[0x90]; } GbPartyRecord;
 
 typedef struct { u8 data[0x10]; } GbPairRecord;
 
-struct Color098 { u8 r, g, b; };
-
 typedef struct unk_func_81609A90 {
     u8 unk_00_80 : 1;
     u8 unk_00_40 : 1;
@@ -51,7 +48,6 @@ typedef struct unk_func_81609A90 {
 } unk_func_81609A90;
 
 typedef struct Rec8160ABF0 { u8 flag; u8 lvl; u8 unk02[0x1B]; u8 unk1D; u8 unk1E[0x16]; char name[0x2C]; u8 unk60[0xC88]; } Rec8160ABF0;
-
 
 /* Function prototypes */
 f32 fragment11_main(f32 arg0);
@@ -150,7 +146,7 @@ void func_81609170(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 void func_8160945C(s16 *arg0, s16 *arg1, s16 *arg2, f32 arg3);
 void * func_81609530(s32 arg0);
 void func_8160955C(s32 arg0, s32 arg1, s32 arg2);
-void func_816098B0(void *arg0, struct Color098 *arg1);
+void func_816098B0(void *arg0, Color_RGB8 *arg1);
 void func_81609A90(s16 *arg0, s16 *arg1);
 void func_81609CB8(void);
 void func_8160A270(u8 *arg0);

@@ -412,8 +412,8 @@ void Panel_InitCupSelection(void *context) {
     s32 slot_index;
     u8 *rules;
     u8 *selection_context;
-    CupPanelPoint *entry_offset;
-    CupPanelPoint *exit_offset;
+    Vec2s *entry_offset;
+    Vec2s *exit_offset;
     CupPanelFade *fade;
     panel = context;
     cup_index = panel->subtype;
@@ -451,15 +451,15 @@ void Panel_InitCupSelection(void *context) {
     panel->position.x = grid_cell[1] * 153 + 98;
     panel->position.y = grid_cell[0] * 138 + 82;
     panel->base_position = panel->position;
-    entry_offset = (CupPanelPoint *)((u8 *)context + 0x14);
+    entry_offset = (Vec2s *)((u8 *)context + 0x14);
     *entry_offset = panel->slide_delta;
-    exit_offset = (CupPanelPoint *)((u8 *)context + 0x18);
+    exit_offset = (Vec2s *)((u8 *)context + 0x18);
     exit_offset->x = -entry_offset->x;
     exit_offset->y = -entry_offset->y;
     fade = (CupPanelFade *)((u32)context + 0x50);
     for (slot_index = 0; slot_index < 4; slot_index++) {
-        *(CupPanelPoint *)((u8 *)context + 0x1C + slot_index * 4) = *entry_offset;
-        *(CupPanelPoint *)((u8 *)context + 0x2C + slot_index * 4) = *exit_offset;
+        *(Vec2s *)((u8 *)context + 0x1C + slot_index * 4) = *entry_offset;
+        *(Vec2s *)((u8 *)context + 0x2C + slot_index * 4) = *exit_offset;
     }
     panel->entry_offsets[1].x = -panel->entry_offset.x;
     panel->entry_offsets[1].y = -panel->entry_offset.y;
@@ -471,7 +471,7 @@ void Panel_InitCupSelection(void *context) {
     fade->tick = 0;
 }
 
-extern struct Color82B01BB8 D_82B085BC;
+extern Color_RGB8 D_82B085BC;
 void func_82B01BB8(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0xC) = -0x280;
     *(s16 *)((u8 *)arg0 + 0xE) = 0;
@@ -493,10 +493,10 @@ void func_82B01BB8(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x22) = -*(s16 *)((u8 *)arg0 + 0x16);
     *(s16 *)((u8 *)arg0 + 0x48) = 0x67;
     *(s16 *)((u8 *)arg0 + 0x4A) = 0x5A;
-    *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
+    *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
 
-extern struct Color82B01BB8 D_82B085D4;
+extern Color_RGB8 D_82B085D4;
 void func_82B01CE0(void *arg0)
 {
   s16 *tail;
@@ -520,7 +520,7 @@ void func_82B01CE0(void *arg0)
   *((struct PackedWord82B01BB8 *) (((u8 *) arg0) + 0x38)) = *((struct PackedWord82B01BB8 *) (((u8 *) arg0) + 0x18));
   *((s16 *) (((u8 *) arg0) + 0x48)) = 0x1EB;
   *((s16 *) (((u8 *) arg0) + 0x4A)) = 0x58;
-  *((struct Color82B01BB8 *) (((u8 *) arg0) + 0x4C)) = D_82B085D4;
+  *((Color_RGB8 *) (((u8 *) arg0) + 0x4C)) = D_82B085D4;
   tail[0] = 0;
   tail[1] = 0;
   tail[3] = D_82B12458;
@@ -546,7 +546,7 @@ void func_82B01E0C(void *arg0) {
     *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x38) = *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x18);
     *(s16 *)((u8 *)arg0 + 0x48) = 449;
     *(s16 *)((u8 *)arg0 + 0x4A) = 46;
-    *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
+    *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
 
 void func_82B01F14(void *arg0) {
@@ -567,7 +567,7 @@ void func_82B01F14(void *arg0) {
     *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x38) = *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x18);
     *(s16 *)((u8 *)arg0 + 0x48) = 449;
     *(s16 *)((u8 *)arg0 + 0x4A) = 166;
-    *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
+    *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = D_82B085BC;
 }
 
 extern s32 func_80049148(s32, s32, void *);
@@ -645,15 +645,15 @@ void func_82B02198(void *arg0)
   p->b0[1].y = -0x1E0;
 }
 
-extern struct Color82B01BB8 D_82B085C0;
-extern struct Color82B01BB8 D_82B085C4;
+extern Color_RGB8 D_82B085C0;
+extern Color_RGB8 D_82B085C4;
 void Panel_InitializeAlternatingSlide(void *context) {
     State02198 *p = context;
     s32 i;
-    struct Color82B01BB8 *even_color;
-    struct Color82B01BB8 *odd_color;
-    Pair02198 *a;
-    Pair02198 *b;
+    Color_RGB8 *even_color;
+    Color_RGB8 *odd_color;
+    Vec2s *a;
+    Vec2s *b;
     even_color = &D_82B085C0;
     odd_color = &D_82B085C4;
     p->width = 515;
@@ -668,27 +668,27 @@ void Panel_InitializeAlternatingSlide(void *context) {
         p->pos.y = 239;
     }
     p->poscopy = p->pos;
-    a = (Pair02198 *)((u8 *)context + 0x14);
+    a = (Vec2s *)((u8 *)context + 0x14);
     *a = p->delta;
-    b = (Pair02198 *)((u8 *)context + 0x18);
+    b = (Vec2s *)((u8 *)context + 0x18);
     b->x = -a->x;
     b->y = -a->y;
     for (i = 0; i < 4; i++) {
-        *(Pair02198 *)((u8 *)context + 0x1C + i * 4) = *a;
-        *(Pair02198 *)((u8 *)context + 0x2C + i * 4) = *b;
+        *(Vec2s *)((u8 *)context + 0x1C + i * 4) = *a;
+        *(Vec2s *)((u8 *)context + 0x2C + i * 4) = *b;
     }
     p->a0[1].x = -p->a.x;
     p->a0[1].y = p->a.y;
     p->b0[1].x = p->a.x;
     p->b0[1].y = p->a.y;
     if ((p->unk_02 & 1) == 0) {
-        *(struct Color82B01BB8 *)((u8 *)p + 0x4C) = *even_color;
+        *(Color_RGB8 *)((u8 *)p + 0x4C) = *even_color;
     } else {
-        *(struct Color82B01BB8 *)((u8 *)p + 0x4C) = *odd_color;
+        *(Color_RGB8 *)((u8 *)p + 0x4C) = *odd_color;
     }
 }
 
-extern struct Color82B01BB8 D_82B085D8;
+extern Color_RGB8 D_82B085D8;
 
 // Initializes a panel like func_82B01E0C, through func_82B02198's State02198 view:
 // delta (0, 480); position (column * 171 + 70, 383), where column is the halfword at
@@ -710,10 +710,10 @@ void func_82B024B4(State02198 *p) {
     }
     p->width = 161;
     p->height = 54;
-    *(struct Color82B01BB8 *)((u8 *)p + 0x4C) = D_82B085D8;
+    *(Color_RGB8 *)((u8 *)p + 0x4C) = D_82B085D8;
 }
 
-extern struct Color82B01BB8 D_82B085C8;
+extern Color_RGB8 D_82B085C8;
 // Close to func_82B01F14; differs only in the halfwords stored at 0x10 (120), 0x48 (404) and
 // 0x4A (160) and in copying color D_82B085C8.
 void func_82B025E0(void *arg0) {
@@ -734,7 +734,7 @@ void func_82B025E0(void *arg0) {
     *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x38) = *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x18);
     *(s16 *)((u8 *)arg0 + 0x48) = 404;
     *(s16 *)((u8 *)arg0 + 0x4A) = 160;
-    *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = D_82B085C8;
+    *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = D_82B085C8;
 }
 
 extern void _bzero(void *, s32);
@@ -839,16 +839,16 @@ s32 func_82B028CC(void) {
 
 extern s32 func_82B00E34(s32);
 void func_82B02924(void *arg0, s32 arg1) {
-    struct PackedWord82B02924 *src;
+    struct PackedWord82B01BB8 *src;
     s32 mode;
     if (arg0 != NULL) {
         if (*(u16 *)((u8 *)arg0 + 6) == 0) {
             *(u16 *)((u8 *)arg0 + 6) = 1;
             *(u16 *)((u8 *)arg0 + 8) = 0;
-            *(struct PackedWord82B02924 *)((u8 *)arg0 + 0x10) = *(struct PackedWord82B02924 *)((u8 *)arg0 + 0x3C);
+            *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x10) = *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x3C);
             if (arg1 >= 0 && arg1 < 4) {
-                src = (struct PackedWord82B02924 *)((u8 *)arg0 + (arg1 << 2) + 0x1C);
-                *(struct PackedWord82B02924 *)((u8 *)arg0 + 0x14) = *src;
+                src = (struct PackedWord82B01BB8 *)((u8 *)arg0 + (arg1 << 2) + 0x1C);
+                *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x14) = *src;
             }
             if (*(s16 *)((u8 *)arg0 + 0x16) == 0) {
                 mode = 0xA5;
@@ -863,32 +863,32 @@ void func_82B02924(void *arg0, s32 arg1) {
     }
 }
 
-extern Pair02198 D_82B085DC;
+extern Vec2s D_82B085DC;
 void func_82B029B8(u8 *arg0, s32 arg1) {
     if (arg0 != NULL && *(u16 *)(arg0 + 6) == 2) {
         *(u16 *)(arg0 + 6) = 3;
         *(s16 *)(arg0 + 8) = 0;
         if (arg1 >= 0) {
-            *(Pair02198 *)(arg0 + 0x40) = *(Pair02198 *)(arg0 + 0x10);
-            *(Pair02198 *)(arg0 + 0x44) = D_82B085DC;
+            *(Vec2s *)(arg0 + 0x40) = *(Vec2s *)(arg0 + 0x10);
+            *(Vec2s *)(arg0 + 0x44) = D_82B085DC;
         } else {
-            *(Pair02198 *)(arg0 + 0x44) = *(Pair02198 *)(arg0 + 0x40);
-            *(Pair02198 *)(arg0 + 0x40) = *(Pair02198 *)(arg0 + 0x10);
+            *(Vec2s *)(arg0 + 0x44) = *(Vec2s *)(arg0 + 0x40);
+            *(Vec2s *)(arg0 + 0x40) = *(Vec2s *)(arg0 + 0x10);
         }
     }
 }
 
 extern s32 func_82B00E34(s32 arg0);
 void func_82B02A34(void *arg0, s32 arg1) {
-    struct PackedWord82B02A34 *src;
+    struct PackedWord82B01BB8 *src;
     s32 mode;
     if (arg0 != NULL) {
         if (*(u16 *)((u8 *)arg0 + 6) == 2) {
             *(u16 *)((u8 *)arg0 + 6) = 4;
             *(u16 *)((u8 *)arg0 + 8) = 0;
             if (arg1 >= 0 && arg1 < 4) {
-                src = (struct PackedWord82B02A34 *)((u8 *)arg0 + (arg1 << 2) + 0x2C);
-                *(struct PackedWord82B02A34 *)((u8 *)arg0 + 0x18) = *src;
+                src = (struct PackedWord82B01BB8 *)((u8 *)arg0 + (arg1 << 2) + 0x2C);
+                *(struct PackedWord82B01BB8 *)((u8 *)arg0 + 0x18) = *src;
             }
             if (*(s16 *)((u8 *)arg0 + 0x1A) == 0) {
                 mode = 0xA7;
@@ -1049,22 +1049,22 @@ void func_82B02E50(void *arg0) {
     }
 }
 
-extern struct Color82B01BB8 D_82B085F0;
-extern struct Color82B01BB8 D_82B085F4;
+extern Color_RGB8 D_82B085F0;
+extern Color_RGB8 D_82B085F4;
 void func_82B02EDC(void *arg0) {
-    struct Color82B01BB8 saved_a;
-    struct Color82B01BB8 saved_b;
+    Color_RGB8 saved_a;
+    Color_RGB8 saved_b;
 
     saved_a = D_82B085F0;
     saved_b = D_82B085F4;
     if (*(u16 *)((u8 *)arg0 + 4) & 1) {
         if (*(u16 *)((u8 *)arg0 + 4) & 2) {
-            *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = saved_a;
+            *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = saved_a;
         } else {
-            *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = saved_b;
+            *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = saved_b;
         }
     } else {
-        *(struct Color82B01BB8 *)((u8 *)arg0 + 0x4C) = saved_b;
+        *(Color_RGB8 *)((u8 *)arg0 + 0x4C) = saved_b;
     }
 }
 
@@ -1155,7 +1155,7 @@ void Panel_DrawHeadingAndOptions(u8 *panel, s32 animate) {
     s32 y;
     s16 *heading;
     s16 *entries;
-    Pair02198 coords;
+    Vec2s coords;
     s16 id;
     const char *text;
     func_82B0284C(panel, (u8 *)&coords);

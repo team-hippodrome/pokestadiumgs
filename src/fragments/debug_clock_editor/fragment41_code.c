@@ -218,7 +218,7 @@ extern void func_800226C0(s32);
 
 
 void func_88C00AB0(s32 arg0) {
-    Frag41_Clock *clk = (Frag41_Clock *)D_88C01A60;
+    Frag41_Rtc *clk = (Frag41_Rtc *)D_88C01A60;
     // The frame counter at D_800CDA34 + 0x20 has no symbol of its own.
     u32 now = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
     s32 period;
@@ -265,7 +265,7 @@ void func_88C00AB0(s32 arg0) {
 
 
 void MathUtil_BuildTransformMtx_fragment41(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 argA) {
-    Frag41_MtxF sp20;
+    MtxF sp20;
 
     guRotateF(sp20.mf, arg4, arg5, arg6, arg7);
 
@@ -354,8 +354,8 @@ extern void func_800088DC(void);
 extern s32 func_8004C990(s32 arg0, s32 arg1);
 extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-extern Frag41_ColorRGB D_88C01890[7];
-extern Frag41_ColorRGB D_88C018A8[7];
+extern Color_RGB8 D_88C01890[7];
+extern Color_RGB8 D_88C018A8[7];
 
 
 void func_88C0107C(s32 arg0) {

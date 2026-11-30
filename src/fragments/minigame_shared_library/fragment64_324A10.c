@@ -7,18 +7,18 @@
 extern u8 *D_87F11980;
 
 
-void func_87F00944(void *arg0, Rgba c1, Rgba c2, s32 arg3);
+void func_87F00944(void *arg0, Color_RGBA8_u32 c1, Color_RGBA8_u32 c2, s32 arg3);
 
 
 s32 func_87F01DA0(s32 arg0, void *arg1) {
     s32 flag;
-    Rgba c1;
-    Rgba c2;
+    Color_RGBA8_u32 c1;
+    Color_RGBA8_u32 c2;
     // FAKE: unused locals that widen the frame to 0x30 so c1, c2 and the callee's
     // color home slots land at 0x24/0x28; without them the object differs in its
     // stack offsets (score 90).
-    Rgba t1;
-    Rgba t2;
+    Color_RGBA8_u32 t1;
+    Color_RGBA8_u32 t2;
 
     flag = 0;
     switch (arg0) {

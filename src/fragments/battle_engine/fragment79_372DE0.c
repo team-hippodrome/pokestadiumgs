@@ -1,16 +1,10 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 extern u8* D_8418CA20[256];
 extern Gfx* D_800D0510;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
-typedef struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} S1_Vec3f;
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0) {
     if (arg0 != NULL) {
         do {
@@ -76,7 +70,6 @@ extern void func_8003F864();
 // `index` is a leftover counter: its value is never read, and the empty block below is
 // all that is left of whatever consumed it in the original source.
 
-
 void func_8410373C(void) {
     s32 index = 0;
     S1_arg1_func_80019420 **table = (S1_arg1_func_80019420 **) D_8418D260;
@@ -94,10 +87,10 @@ void func_8410373C(void) {
 /* mkdraft:func_8410373C end */
 
 extern unk_D_84190074* D_84190074;
-extern void MtxF_ToFixed(void *, S1_MtxF *);
+extern void MtxF_ToFixed(void *, MtxF *);
 
 /* mkdraft:func_841037A0 begin */
-void func_841037A0(S1_MtxF* arg0) {
+void func_841037A0(MtxF* arg0) {
     if (D_84190070 < 0x16C) {
         MtxF_ToFixed(&D_84190074->unk_0000[D_84190070], arg0);
 
@@ -110,7 +103,7 @@ void func_841037A0(S1_MtxF* arg0) {
 /* mkdraft:func_841037A0 end */
 
 /* mkdraft:func_8410383C begin */
-void func_8410383C(S1_MtxF* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
+void func_8410383C(MtxF* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
     f32 temp_fv0 = D_80087E50[(u16) arg3 >> 4] * arg4;
     f32 temp_fv1 = D_80088E50[(u16) arg3 >> 4] * arg4;
 
@@ -137,7 +130,7 @@ void func_8410383C(S1_MtxF* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
 /* mkdraft:func_8410383C end */
 
 /* mkdraft:func_841038F4 begin */
-void func_841038F4(S1_MtxF* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
+void func_841038F4(MtxF* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
     f32 temp_fv0 = D_80087E50[(u16) arg3 >> 4];
     f32 temp_fv1 = D_80088E50[(u16) arg3 >> 4];
 
@@ -163,17 +156,17 @@ void func_841038F4(S1_MtxF* arg0, s16 arg1, s16 arg2, s16 arg3, f32 arg4) {
 }
 /* mkdraft:func_841038F4 end */
 
-extern void func_8410383C(S1_MtxF *, s16, s16, s16, f32);
+extern void func_8410383C(MtxF *, s16, s16, s16, f32);
 void func_841039AC(s16 arg0, s16 arg1, s16 arg2, f32 arg3) {
-    S1_MtxF mat;
+    MtxF mat;
 
     func_8410383C(&mat, arg0, arg1, arg2, arg3);
     func_841037A0(&mat);
 }
 
-extern void func_841038F4(S1_MtxF *, s16, s16, s16, f32);
+extern void func_841038F4(MtxF *, s16, s16, s16, f32);
 void func_841039F4(s16 arg0, s16 arg1, s16 arg2, f32 arg3) {
-    S1_MtxF mat;
+    MtxF mat;
 
     func_841038F4(&mat, arg0, arg1, arg2, arg3);
     func_841037A0(&mat);
@@ -182,7 +175,7 @@ void func_841039F4(s16 arg0, s16 arg1, s16 arg2, f32 arg3) {
 // Rotation (sine/cosine tables D_80087E50/D_80088E50, indexed by the s16 angle >> 4) with
 // uniform scale arg3 and translation arg1. Same body as Pokemon Stadium 1
 // ParticleGfx_BuildTransformMatrix (src/fragments/particle_math/particle_math_261F90.c there).
-void func_84103A3C(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3s arg2, f32 arg3) {
+void func_84103A3C(MtxF* arg0, Vec3f arg1, Vec3s arg2, f32 arg3) {
     f32 temp_fa1;
     f32 temp_fs0;
     f32 temp_fs1;
@@ -222,7 +215,7 @@ void func_84103A3C(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3s arg2, f32 arg3) {
 
 // As func_84103A3C, but arg3 scales only the second row (Stadium 1
 // ParticleGfx_BuildTransformMatrixYScaled).
-void func_84103BCC(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3s arg2, f32 arg3) {
+void func_84103BCC(MtxF* arg0, Vec3f arg1, Vec3s arg2, f32 arg3) {
     f32 temp_fa0;
     f32 temp_fa1;
     f32 temp_fs0;
@@ -261,7 +254,7 @@ void func_84103BCC(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3s arg2, f32 arg3) {
 }
 
 /* mkdraft:func_84103D2C begin */
-void func_84103D2C(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3s arg2, f32 arg3, f32 arg4) {
+void func_84103D2C(MtxF* arg0, Vec3f arg1, Vec3s arg2, f32 arg3, f32 arg4) {
     f32 temp_fa0;
     f32 temp_fa1;
     f32 temp_fs0;
@@ -300,7 +293,7 @@ void func_84103D2C(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3s arg2, f32 arg3, f32 ar
 }
 /* mkdraft:func_84103D2C end */
 
-void ParticleGfx_BuildBillboardMatrix(S1_MtxF* arg0, S1_MtxF* arg1, S1_Vec3f arg2, f32 arg3) {
+void ParticleGfx_BuildBillboardMatrix(MtxF* arg0, MtxF* arg1, Vec3f arg2, f32 arg3) {
     arg0->mf[0][0] = arg1->mf[0][0] * arg3;
     arg0->mf[0][1] = arg1->mf[1][0] * arg3;
     arg0->mf[0][2] = arg1->mf[2][0] * arg3;
@@ -322,7 +315,7 @@ void ParticleGfx_BuildBillboardMatrix(S1_MtxF* arg0, S1_MtxF* arg1, S1_Vec3f arg
     arg0->mf[3][3] = 1.0f;
 }
 
-void ParticleGfx_BuildBillboardMatrixYScaled(S1_MtxF* arg0, S1_MtxF* arg1, S1_Vec3f arg2, f32 arg3) {
+void ParticleGfx_BuildBillboardMatrixYScaled(MtxF* arg0, MtxF* arg1, Vec3f arg2, f32 arg3) {
     arg0->mf[0][0] = arg1->mf[0][0];
     arg0->mf[0][1] = arg1->mf[1][0];
     arg0->mf[0][2] = arg1->mf[2][0];
@@ -344,7 +337,7 @@ void ParticleGfx_BuildBillboardMatrixYScaled(S1_MtxF* arg0, S1_MtxF* arg1, S1_Ve
     arg0->mf[3][3] = 1.0f;
 }
 
-void ParticleGfx_BuildBillboardRotatedMatrix(S1_MtxF* arg0, S1_MtxF* arg1, S1_Vec3f arg2, f32 arg3, s16 arg4) {
+void ParticleGfx_BuildBillboardRotatedMatrix(MtxF* arg0, MtxF* arg1, Vec3f arg2, f32 arg3, s16 arg4) {
     f32 temp_fv0 = D_80087E50[(u16) arg4 >> 4];
     f32 temp_fv1 = D_80088E50[(u16) arg4 >> 4];
 
@@ -373,7 +366,7 @@ void ParticleGfx_BuildBillboardRotatedMatrix(S1_MtxF* arg0, S1_MtxF* arg1, S1_Ve
 #define SINS(x) D_80087E50[(u16) (x) >> 4]
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
-void ParticleGfx_BuildBillboardRotatedMatrixYScaled(S1_MtxF* arg0, S1_MtxF* arg1, S1_Vec3f arg2, f32 arg3, s16 arg4) {
+void ParticleGfx_BuildBillboardRotatedMatrixYScaled(MtxF* arg0, MtxF* arg1, Vec3f arg2, f32 arg3, s16 arg4) {
     f32 temp_fv0 = SINS(arg4);
     f32 temp_fv1 = COSS(arg4);
 
@@ -401,13 +394,13 @@ void ParticleGfx_BuildBillboardRotatedMatrixYScaled(S1_MtxF* arg0, S1_MtxF* arg1
 // Basis with normalized arg1 as row 1, rows 0 and 2 from cross products with the reference
 // vector (sin arg3, 0, cos arg3); scaled by arg4 and translated to arg2. Same body as Stadium 1 ParticleGfx_BuildDirectionMatrix
 // (src/fragments/particle_math/particle_math_261F90.c there); func_80035A10 normalizes in place.
-extern void Vec3f_SetComponentsDuplicate(S1_Vec3f *, f32, f32, f32);
-extern S1_Vec3f *func_80035A10(S1_Vec3f *);
-extern S1_Vec3f *Vec3f_CrossProduct(S1_Vec3f *, S1_Vec3f *, S1_Vec3f *);
-void func_84104270(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3f arg2, s16 arg3, f32 arg4) {
-    S1_Vec3f sp3C;
-    S1_Vec3f sp30;
-    S1_Vec3f sp24;
+extern void Vec3f_SetComponentsDuplicate(Vec3f *, f32, f32, f32);
+extern Vec3f *func_80035A10(Vec3f *);
+extern Vec3f *Vec3f_CrossProduct(Vec3f *, Vec3f *, Vec3f *);
+void func_84104270(MtxF* arg0, Vec3f arg1, Vec3f arg2, s16 arg3, f32 arg4) {
+    Vec3f sp3C;
+    Vec3f sp30;
+    Vec3f sp24;
 
     Vec3f_SetComponentsDuplicate(&sp3C, D_80087E50[(u16) arg3 >> 4], 0.0f, D_80088E50[(u16) arg3 >> 4]);
     func_80035A10(&arg1);
@@ -437,58 +430,58 @@ void func_84104270(S1_MtxF* arg0, S1_Vec3f arg1, S1_Vec3f arg2, s16 arg3, f32 ar
     arg0->mf[3][3] = 1.0f;
 }
 
-extern void func_84103A3C(S1_MtxF *, S1_Vec3f, S1_Vec3s, f32);
-void func_841043AC(S1_Vec3f arg0, S1_Vec3s arg1, f32 arg2) {
-    S1_MtxF sp28;
+extern void func_84103A3C(MtxF *, Vec3f, Vec3s, f32);
+void func_841043AC(Vec3f arg0, Vec3s arg1, f32 arg2) {
+    MtxF sp28;
 
     func_84103A3C(&sp28, arg0, arg1, arg2);
     func_841037A0(&sp28);
 }
 
-extern void func_84103BCC(S1_MtxF *, S1_Vec3f, S1_Vec3s, f32);
-extern void func_84103D2C(S1_MtxF *, S1_Vec3f, S1_Vec3s, f32, f32);
-void func_84104428(S1_Vec3f arg0, S1_Vec3s arg1, f32 arg2) {
-    S1_MtxF sp28;
+extern void func_84103BCC(MtxF *, Vec3f, Vec3s, f32);
+extern void func_84103D2C(MtxF *, Vec3f, Vec3s, f32, f32);
+void func_84104428(Vec3f arg0, Vec3s arg1, f32 arg2) {
+    MtxF sp28;
 
     func_84103BCC(&sp28, arg0, arg1, arg2);
     func_841037A0(&sp28);
 }
 
-void ParticleGfx_PushTransformMatrixXYScaled(S1_Vec3f arg0, S1_Vec3s arg1, f32 arg2, f32 arg3) {
-    S1_MtxF sp28;
+void ParticleGfx_PushTransformMatrixXYScaled(Vec3f arg0, Vec3s arg1, f32 arg2, f32 arg3) {
+    MtxF sp28;
 
     func_84103D2C(&sp28, arg0, arg1, arg2, arg3);
     func_841037A0(&sp28);
 }
 
-extern void ParticleGfx_BuildBillboardMatrix(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32);
-void func_84104528(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2) {
-    S1_MtxF mat;
+extern void ParticleGfx_BuildBillboardMatrix(MtxF *, MtxF *, Vec3f, f32);
+void func_84104528(MtxF *arg0, Vec3f arg1, f32 arg2) {
+    MtxF mat;
 
-    ParticleGfx_BuildBillboardMatrix(&mat, (S1_MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
+    ParticleGfx_BuildBillboardMatrix(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
     func_841037A0(&mat);
 }
 
-extern void ParticleGfx_BuildBillboardRotatedMatrix(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32, s16);
-void func_84104590(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2, s16 arg3) {
-    S1_MtxF mat;
+extern void ParticleGfx_BuildBillboardRotatedMatrix(MtxF *, MtxF *, Vec3f, f32, s16);
+void func_84104590(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
+    MtxF mat;
 
-    ParticleGfx_BuildBillboardRotatedMatrix(&mat, (S1_MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
+    ParticleGfx_BuildBillboardRotatedMatrix(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
     func_841037A0(&mat);
 }
 
-extern void ParticleGfx_BuildBillboardMatrixYScaled(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32);
-void func_84104600(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2) {
-    S1_MtxF mat;
+extern void ParticleGfx_BuildBillboardMatrixYScaled(MtxF *, MtxF *, Vec3f, f32);
+void func_84104600(MtxF *arg0, Vec3f arg1, f32 arg2) {
+    MtxF mat;
 
-    ParticleGfx_BuildBillboardMatrixYScaled(&mat, (S1_MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
+    ParticleGfx_BuildBillboardMatrixYScaled(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2);
     func_841037A0(&mat);
 }
 
-extern void ParticleGfx_BuildBillboardRotatedMatrixYScaled(S1_MtxF *, S1_MtxF *, S1_Vec3f, f32, s16);
-void func_84104668(S1_MtxF *arg0, S1_Vec3f arg1, f32 arg2, s16 arg3) {
-    S1_MtxF mat;
+extern void ParticleGfx_BuildBillboardRotatedMatrixYScaled(MtxF *, MtxF *, Vec3f, f32, s16);
+void func_84104668(MtxF *arg0, Vec3f arg1, f32 arg2, s16 arg3) {
+    MtxF mat;
 
-    ParticleGfx_BuildBillboardRotatedMatrixYScaled(&mat, (S1_MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
+    ParticleGfx_BuildBillboardRotatedMatrixYScaled(&mat, (MtxF *)((u8 *)arg0 + 0x64), arg1, arg2, arg3);
     func_841037A0(&mat);
 }

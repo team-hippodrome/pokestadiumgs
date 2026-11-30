@@ -3,14 +3,6 @@
 
 #include "global.h"
 
-
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-} Color;
-
 typedef struct { s32 unk_00[12]; } unk_func_821008BC_block;
 
 typedef struct {
@@ -42,9 +34,6 @@ typedef struct {
     s16 y;
 } Func82101B44Record;
 
-typedef struct { f32 x; f32 y; } V82102;
-
-
 /* Function prototypes */
 void func_82100214(s32 x, s32 y, s32 width, s32 height);
 s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2);
@@ -71,6 +60,6 @@ void func_82102C30(u8 *arg0, u8 *arg1, u8 *arg2);
 f32 func_82102CB4(u8 *arg0, u8 *arg1);
 f32 func_82102CE4(u8 *arg0, u8 *arg1);
 void func_82102D34(f32 *arg0);
-void func_82102DB8(V82102 *arg0, V82102 *arg1, f32 arg2);
+void func_82102DB8(Vec2f *arg0, Vec2f *arg1, f32 arg2);
 
 #endif // _FRAGMENT25_H_

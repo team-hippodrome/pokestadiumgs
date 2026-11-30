@@ -264,7 +264,7 @@ s32 func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4) {
 }
 
 void func_87F08EEC(u16 arg0, u16 arg1, u8 arg2, u8 arg3, f32 arg4, f32 arg5, s32 arg6) {
-    Func87F08EEC_Record record;
+    Func87F08E7C_Record record;
 
     record.first = arg0;
     record.second = arg1;

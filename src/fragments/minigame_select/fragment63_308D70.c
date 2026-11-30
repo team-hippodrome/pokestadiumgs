@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment63.h"
 
-
 s32 func_87E05400(u32 arg0) {
     s32 var_v1;
     void *temp_v0;
@@ -26,13 +25,12 @@ extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 // and the object at state + 0xA0 has bit 0 set or cleared depending on
 // whether the state's word at 0x174 equals 1.
 
-
 void func_87E05458(void *arg0) {
     u8 *root;
 
     root = *(u8 **)((u8 *)D_87E1EB90 + 0x158);
     if (*(u8 **)(root + 8) == NULL) {
-        *(Func87E05458Vec3 *)(*(u8 **)(root + 4) + 0x48) = *(Func87E05458Vec3 *)((u8 *)arg0 + 0x48);
+        *(Vec3f *)(*(u8 **)(root + 4) + 0x48) = *(Vec3f *)((u8 *)arg0 + 0x48);
         *(f32 *)(*(u8 **)(root + 4) + 0x48) += -10.0f;
         *(f32 *)(*(u8 **)(root + 4) + 0x4C) += 28.0f;
     }
@@ -71,14 +69,14 @@ void func_87E055B0(void) {
             if (*(s32 *)(obj + 0x98) == 0) {
                 src = *(u8 **)(obj + 8);
                 if (src != NULL) {
-                    *(Vec3_87E055B0 *)((u8 *)D_87F119DC + 0x48) = *(Vec3_87E055B0 *)(src + 0x48);
+                    *(Vec3f *)((u8 *)D_87F119DC + 0x48) = *(Vec3f *)(src + 0x48);
                     *(f32 *)((u8 *)D_87F119DC + 0x48) += -10.0f;
                     *(f32 *)((u8 *)D_87F119DC + 0x4C) += 28.0f;
                 }
             }
             break;
         case 1:
-            *(Vec3_87E055B0 *)((u8 *)D_87F119DC + 0x48) = *(Vec3_87E055B0 *)(*(u8 **)(obj + 8) + 0x48);
+            *(Vec3f *)((u8 *)D_87F119DC + 0x48) = *(Vec3f *)(*(u8 **)(obj + 8) + 0x48);
             *(f32 *)((u8 *)D_87F119DC + 0x48) += -10.0f;
             *(f32 *)((u8 *)D_87F119DC + 0x4C) += -5.0f;
             *(s16 *)((u8 *)D_87F119DC + 0x46) = DEG_87E055B0(SINS_87E055B0(DEG_87E055B0((f32)(*(u32 *)((u8 *)D_87F119DC + 0x1C) % 360) * 5.0f)) * 10.0f);
@@ -158,11 +156,9 @@ extern void func_87E05458();
 extern void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 extern void func_87F0B154();
 
-
 void func_87E05AB0(void) {
-    struct Position { f32 x; f32 y; f32 z; };
     u8 *object;
-    struct Position saved_position;
+    Vec3f saved_position;
     u8 alpha;
 
     object = *(u8 **)((u8 *)D_87F119DC + 0x20);
@@ -174,10 +170,10 @@ void func_87E05AB0(void) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) = 255;
         }
         func_87F0B0FC(object, 0, 15.0f, 5.0f, 6);
-        saved_position = *(struct Position *)((u8 *)D_87F119DC + 0x48);
+        saved_position = *(Vec3f *)((u8 *)D_87F119DC + 0x48);
         (*(f32 *)((u8 *)D_87F119DC + 0x50)) += 15.0f;
         func_87E05458(D_87F119DC);
-        *(struct Position *)((u8 *)D_87F119DC + 0x48) = saved_position;
+        *(Vec3f *)((u8 *)D_87F119DC + 0x48) = saved_position;
     } else {
         *(u8 *)((u8 *)D_87F119DC + 0x60) -= 25;
         if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 200) {
@@ -275,8 +271,8 @@ void func_87E05D74(void) {
         if (entry != NULL) {
             func_8003F1DC((u8 *)D_87F119DC + 0x24);
             func_87E05CE4(*(s32 *)(obj + 0x90), *(s32 *)entry, (s32)((u8 *)D_87F119DC + 0x24), *(s32 *)(entry + 4), *(s32 *)(entry + 0x18));
-            *(Vec3f_87E05D74 *)((u8 *)D_87F119DC + 0x48) = *(Vec3f_87E05D74 *)(entry + 0x38);
-            *(Vec3s_87E05D74 *)((u8 *)D_87F119DC + 0x42) = *(Vec3s_87E05D74 *)(entry + 0x30);
+            *(Vec3f *)((u8 *)D_87F119DC + 0x48) = *(Vec3f *)(entry + 0x38);
+            *(Vec3s *)((u8 *)D_87F119DC + 0x42) = *(Vec3s *)(entry + 0x30);
             *(f32 *)((u8 *)D_87F119DC + 0x54) = *(f32 *)((u8 *)D_87F119DC + 0x58) = *(f32 *)((u8 *)D_87F119DC + 0x5C) = *(f32 *)(entry + 0x2C);
             *(u8 *)((u8 *)D_87F119DC + 0x25) |= 1;
         } else {
@@ -303,7 +299,6 @@ extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0AFD0(void *, void *, void *, void *);
 extern s32 func_8004C990(s32, s32);
-
 
 void func_87E06100(void *arg0) {
     f32 temp_fs0;
@@ -434,8 +429,8 @@ void func_87E06290(u8 *arg0) {
             *(u32 *)(obj + 0xC) |= 0x40000000;
             if (NULL != a) {
                 func_87E05CE4(*(s32 *)(b + 0x90), *(s32 *)a, (s32)node, *(s32 *)(a + 4), *(s32 *)(a + 0x18));
-                *(Vec3f_87E05D74 *)(obj + 0x48) = *(Vec3f_87E05D74 *)(a + 0x38);
-                *(Vec3s_87E05D74 *)(obj + 0x42) = *(Vec3s_87E05D74 *)(a + 0x30);
+                *(Vec3f *)(obj + 0x48) = *(Vec3f *)(a + 0x38);
+                *(Vec3s *)(obj + 0x42) = *(Vec3s *)(a + 0x30);
                 *(f32 *)(obj + 0x54) = 0.0f;
                 *(f32 *)(obj + 0x58) = 0.0f;
                 *(f32 *)(obj + 0x5C) = 0.0f;
@@ -463,7 +458,6 @@ extern void func_87F0BD48(u8 *);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 // FAKE: K&R implicit-int parameter; the natural ANSI form fails to build because the already-matched caller func_87E079FC calls it with no arguments.
-
 
 void func_87E0664C(arg0) {
     s32 i;
@@ -540,7 +534,6 @@ extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 extern s32 func_8004C990(s32, s32);
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
-
 void func_87E069A4(u8 *arg0) {
     s32 state;
     s32 sp28;
@@ -604,7 +597,6 @@ extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-
 
 void func_87E06BCC(u8 *arg0) {
     s32 state;
@@ -707,7 +699,6 @@ s32 func_87E06E48(void *arg0) {
 
 extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 
-
 // Sends the flagged entries of the two object lists at arg0+0x24 and arg0+0x38
 // to func_87F0B1A4 with node+0x48 as the position pointer. A flagged entry of
 // the first list passes the entry's object with the three floats of the 12-byte
@@ -717,14 +708,13 @@ extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 // Old-style (K&R) definition: its only caller, func_87E07330, passes no
 // arguments in retail, so the call keeps that form for the IDO build.
 
-
 void func_87E06EC0(arg0)
 void *arg0;
 {
     u8 *node;
     u8 *object;
     u8 *state;
-    Vec3 pos;
+    Vec3f pos;
     u32 index; // FAKE: never read; this unused local grows the frame from 0x68 to 0x70 as in retail. Diff score 87 without it.
     node = *(u8 **)((u8 *)arg0 + 0x24);
     if (node != NULL) {
@@ -747,7 +737,7 @@ void *arg0;
             if (*(s32 *)(node + 0xC) & 0x40000000) {
                 object = *(u8 **)(node + 0x20) + 8;
                 state = (u8 *)&pos;
-                pos = *(Vec3 *)(node + 0x48);
+                pos = *(Vec3f *)(node + 0x48);
                 pos.y = pos.y - 20.0f;
                 pos.z = pos.z + 150.0f;
             }
@@ -841,7 +831,6 @@ void func_87E07330(void *arg0) {
 /* mkdraft:func_87E0736C begin */
 s32 func_800279C4();
 
-
 void func_87E0736C(void *arg0) {
     u8 buffer[4];
     u16 mask;
@@ -886,7 +875,6 @@ void func_87E0736C(void *arg0) {
 /* mkdraft:func_87E0736C end */
 
 /* mkdraft:func_87E074BC begin */
-
 
 u16 func_87E074BC(u8 *arg0) {
     u8 *record;
@@ -947,7 +935,6 @@ extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
 extern void func_800226C0(s32);
 extern u8 D_800CE060[];
-
 
 void func_87E076E0(void *arg0) {
     u8 *table;

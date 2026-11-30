@@ -3,7 +3,7 @@
 
 
 void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
-                   u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF166E0* arg13) {
+                   u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4* arg13) {
     *(s32*)(arg0 + 24) = arg1;
     *(s32*)(arg0 + 8) = arg2;
     *(s32*)(arg0 + 12) = arg3;
@@ -17,7 +17,7 @@ void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(s32*)arg0 = arg11;
     *(s32*)(arg0 + 20) = -1;
     *(s32*)(arg0 + 28) = arg12;
-    *(unk_func_8AF166E0*)(arg0 + 40) = *arg13;
+    *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
 }
 
 extern u8 func_80063804(u8);
@@ -152,7 +152,7 @@ void func_8AF169A4(void) {
     *(s32 *)(conf + 0x38) = 0;
     *(s16 *)(conf + 0x4A) = 0x41;
     func_8AF166E0((u8 *)D_8AF27150, 0xA, b, a, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB,
-                  (const unk_func_8AF166E0 *)conf);
+                  (const unk_func_8AF145B4 *)conf);
     func_8AF02DA4((s32)D_8AF27150, (s32)D_8AF33DC0);
     *(s16 *)((u8 *)D_8AF27150 + 0x40) = 1;
     sprite = (u8 *)D_8AF27150 + 0x28;
