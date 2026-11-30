@@ -645,13 +645,6 @@ void func_82501814(u16 *arg0_) {
 #endif
 
 #ifdef VERSION_US
-/* Filler for D_825087D4..D_82508D07, which stay in the fragment21 data blob.
- * It keeps func_82502854's D_82508D08 at its retail offset from the
- * timing statics above (this .data is pinned in datamig_bss.ld). */
-static u8 sFragment21DataGap[0x534] = { 0 };
-#endif
-
-#ifdef VERSION_US
 extern void *D_80087200;
 
 void func_82501CDC(void *arg0) {
@@ -666,12 +659,106 @@ void func_82501CDC(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/21/fragment21_140B40/func_82501D18.s")
+typedef struct Fragment21Fade {
+    /* 0x00 */ u16 id;
+    /* 0x02 */ u16 flags;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 timer;
+    /* 0x08 */ s16 state;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 alpha;
+    /* 0x0E */ s16 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ u8 unk_12[0x34 - 0x12];
+    /* 0x34 */ s16 unk_34[2];
+    /* 0x38 */ s16 unk_38[2];
+} Fragment21Fade;
+
+extern void func_800226C0(s32);
+extern void func_800225C4(s32);
+extern s32 func_80001FF0(void);
+extern void func_82508620(void);
+extern s32 func_82508670(void);
+
+void func_82501D18(Fragment21Fade *fade) {
+    /* Timing statics; like func_82501814's, IDO only keeps them in
+     * registers the retail way when they are function-scope statics. */
+    static s16 D_825087D4 = 0xA;
+    static s16 D_825087D8 = 4;
+    static s16 D_825087DC = 4;
+    s32 d;
+    s32 idx;
+    f32 t;
+    f32 x;
+    f32 t2;
+
+    idx = fade->id & 0xFF;
+    switch (fade->state) {
+    case 0:
+        fade->timer++;
+        if (fade->timer < D_825087DC) {
+            t = (f32)fade->timer / (f32)D_825087DC;
+            if (fade->timer == 1) {
+                func_800226C0(0x11C);
+            }
+            x = (f32)(0x30 - fade->unk_38[idx]) * t;
+            fade->unk_10 = (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f)) + fade->unk_38[idx];
+        } else if (fade->timer < D_825087D8 + D_825087DC) {
+            d = fade->timer - D_825087DC;
+            t2 = (f32)d / (f32)D_825087D8;
+            fade->unk_10 = 0x30;
+            fade->unk_0E = (s32)((f32)(0x30 - fade->unk_34[idx]) * t2 + (((f32)(0x30 - fade->unk_34[idx]) * t2 > 0.0f) ? 0.5f : -0.5f)) + fade->unk_34[idx];
+        } else {
+            fade->timer = 0;
+            fade->state = 1;
+            fade->flags &= ~1;
+            fade->unk_0E = 0x30;
+            fade->unk_10 = 0x30;
+            func_800226C0(*(s32 *)(D_82508F84 + 4));
+        }
+        break;
+    case 1:
+        fade->timer++;
+        if (fade->timer < D_825087D4) {
+            x = ((f32)fade->timer * 255.0f) / (f32)D_825087D4;
+            fade->alpha = 0xFF - (s32)(x + ((x > 0.0f) ? 0.5f : -0.5f));
+        } else {
+            fade->timer = 0;
+            fade->state = 2;
+            fade->alpha = 0;
+            func_82508620();
+            if (fade->flags & 8) {
+                func_800225C4(func_80001FF0() * 2);
+            }
+        }
+        break;
+    case 2:
+        if (func_82508670()) {
+            fade->state = 100;
+            fade->timer = 0;
+        }
+        break;
+    case 100:
+        fade->unk_04 = 0;
+        fade->timer = 0;
+        fade->state = 0;
+        if (fade->flags & 0x10) {
+            func_800355E4(*(s32 *)D_82508F84);
+        }
+        break;
+    }
+}
+#endif
+
+#ifdef VERSION_US
+/* Filler for D_825087E0..D_82508D07, which stay in the fragment21 data blob.
+ * It keeps func_82502854's D_82508D08 at its retail offset from the
+ * timing statics above (this .data is pinned in datamig_bss.ld). */
+static u8 sFragment21DataGap[0x528] = { 0 };
 #endif
 
 #ifdef VERSION_US
 extern void func_82501814(u16 *);
-extern void func_82501D18(u16 *);
 void func_82508268(void);
 extern s16 D_82508F8C;
 extern u16 D_82508F88;
@@ -685,7 +772,7 @@ void func_8250202C(void) {
         func_82501CDC(&D_82508F88);
         return;
     case 3:
-        func_82501D18(&D_82508F88);
+        func_82501D18((Fragment21Fade *)&D_82508F88);
         return;
     }
 }
