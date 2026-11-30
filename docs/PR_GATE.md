@@ -66,56 +66,23 @@ workflow has produced its first successful result.
 `src/` pragmas without needing the ROM. The PR workflow publishes the proposed
 snapshot as an artifact.
 
-`pr-integration.yml` implements the trusted same-repository path:
+Maintainers merge PRs after the required ROM gate passes. No repository workflow
+enables auto-merge or merges a PR. `pr-integration.yml` still posts sanitized
+diagnostics for failed gates on trusted, same-repository PRs.
 
-1. After a successful ROM gate, it verifies that the PR head and base SHAs have
-   not changed and that the author is an owner, member, or collaborator.
-2. On a GitHub-hosted runner, it runs the coverage generator from the exact
-   trusted base revision against the PR merge tree.
-3. If needed, it commits only the generated `COVERAGE.md` to the PR branch.
-   That new commit starts a fresh ROM gate.
-4. Once the second gate is successful and coverage is current, it enables
-   squash auto-merge.
+For wider changes, check that the gate passed against current `master` before
+merging. `keep-open-prs-current.yml` updates eligible PR branches, but branch
+protection does not require the branch to be up to date at merge time.
 
-PRs that change `.github/`, `ci/`, `.dockerignore`, or `CODEOWNERS` are
-deliberately excluded from automatic integration and require a maintainer-led
-review and merge.
+`refresh-coverage.yml` checks `master` for coverage changes and opens or updates a
+separate report-only PR when needed. That PR must pass the same ROM gate and is
+merged by a maintainer.
 
-The integration workflow needs a GitHub App installed only on this repository,
-with repository metadata read, contents write, and pull requests write. Store
-its client ID as `PUBLIC_CI_APP_ID` and private key as
-`PUBLIC_CI_APP_PRIVATE_KEY`. An App/PAT token is intentional: commits made
-with the default `GITHUB_TOKEN` do not start another workflow, so the coverage
-commit would otherwise bypass the second gate.
-
-Automatic merging is feature-flagged off by default. Set the repository
-variable `PUBLIC_CI_AUTOMERGE_ENABLED` to `true` only after `master` has a
-required ROM-gate check and review protection, and GitHub's **Allow auto-merge**
-setting is enabled.
-
-Fork and non-verified PRs never receive the App token and remain maintainer
-controlled. Their gate can be approved or manually dispatched, followed by a
-manual coverage update and merge. The ROM gate must never receive
+The GitHub App credentials (`PUBLIC_CI_APP_ID` and
+`PUBLIC_CI_APP_PRIVATE_KEY`) are still used by the failure-reporting,
+coverage-refresh, and branch-update workflows. The ROM gate must never receive
 write permissions while running PR-controlled code.
 
-## Phase 4 activation checklist
-
-The live repository is not activated by this local change. Perform these steps
-in order after publishing a reviewed commit containing both workflows:
-
-1. Create and install the repository-scoped GitHub App, then configure
-   `PUBLIC_CI_APP_ID` and `PUBLIC_CI_APP_PRIVATE_KEY`.
-2. Require approval for all external contributors and enable GitHub auto-merge.
-3. Protect `master`: require one approving review, stale-review dismissal,
-   CODEOWNER review, up-to-date branches, and the exact check
-   `Public PR ROM Gate / Validate ROM against master`.
-4. Set `PUBLIC_CI_AUTOMERGE_ENABLED=true` only after those protections are
-   confirmed.
-5. Run `rebuild-baseline-image.yml` once so the private gate image exists in
-   ghcr, then verify one maintainer PR end-to-end.
-6. Only after public validation succeeds, begin the private-repository
-   retirement process.
-
-Do not require the ROM check until the workflow has reported successfully at
-least once; otherwise every PR can be blocked waiting for a check that has not
-yet been published.
+GitHub's **Allow auto-merge** repository setting is separate from the workflows.
+Turn it off in **Settings → General → Pull Requests** if maintainers should not
+be able to opt individual PRs into GitHub's native auto-merge.

@@ -5,10 +5,10 @@ name: Keep open PRs current
 # PR needed a fresh "Validate ROM against master" run against the exact
 # current base before GitHub would merge it, even a PR that only replaces
 # one GLOBAL_ASM owner's body in one src/*.c file and cannot plausibly
-# interact with whatever landed elsewhere. That blanket freshness
-# requirement is reimplemented here, narrowed to PRs that actually need it:
-# a "small" PR (every changed file matches src/**/*.c) is trusted to merge
-# on its own already-passing check, however stale its base; anything wider
+# interact with whatever landed elsewhere. This workflow refreshes branches
+# for PRs that need revalidation; it does not enforce freshness at merge time.
+# A "small" PR (only src/**/*.c and companion docs/regions/**/*.md changes)
+# can use its existing gate result; anything wider
 # -- include/, linker_scripts/, yamls/, tools/, lib/, Makefile, CI/workflow
 # files, or a PR that touches more than one kind of thing -- still requires
 # its check to have run against the CURRENT master tip before merging, the
@@ -83,12 +83,7 @@ jobs:
             // see refresh-coverage.yml and those workflows' own comments.
             const trustedBotLogin = 'pokestadium-public-ci[bot]';
             const trustedBotBranch = 'ci/refresh-coverage';
-            // Keep this pattern identical to pr-integration.yml's own
-            // isSmallChange -- both decide the same question (does this PR
-            // need a fresh-against-master check before it may merge?) and
-            // must agree, or a PR could sit here forever never judged
-            // eligible to skip this update in the first place. A container
-            // match's own region-notes step (apply_region_notes) always
+            // A container match's own region-notes step (apply_region_notes) always
             // adds the matching docs/regions/**/*.md alongside the src/*.c
             // body, so a plain match PR is still "small" with that file
             // included -- excluding it here mis-classified every real
