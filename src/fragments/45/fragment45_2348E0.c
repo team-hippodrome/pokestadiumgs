@@ -4,12 +4,9 @@
 #ifdef VERSION_US
 // Pointed to by D_8AB112F8 in .data; it opens this file's .rodata.
 const char D_8AB11C90[] = "\n";
-extern u8 D_8AB1743C[];
-extern s32 D_8AB17408;
 extern void func_800504BC(s16 *);
 extern void func_8AB00BC4(s16, s16, s16, u8, u8, u8);
 extern s16 D_8AB1269C;
-extern void *D_8AB1740C;
 
 // Same code as func_8AB05A6C in fragment45_22AB80.c, but this copy draws only while
 // the state D_8AB17408 (set by func_8AB0FF40) is 67, where the template tests its
@@ -46,19 +43,12 @@ s32 func_8AB0F760(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_8AB17250;
 extern void *D_8AB17254, *D_8AB17258, *D_8AB1725C;
-extern u8 D_8AB17260[];
 extern u8 D_8AB126A8[];
 extern void *D_8AB11D00;
 extern void *D_8AB17360, *D_8AB17364, *D_8AB17368, *D_8AB1736C, *D_8AB17370, *D_8AB17374, *D_8AB17378, *D_8AB1737C;
-extern void *D_8AB17380;
-extern u8 D_8AB17388[];
-extern void *D_8AB17404;
 extern void *D_8AB17410, *D_8AB17414, *D_8AB1741C, *D_8AB17420, *D_8AB17424, *D_8AB17418;
 extern void *D_8AB17428, *D_8AB1742C, *D_8AB17430, *D_8AB17434;
-extern u8 *D_8AB17438;
-extern u8 D_8AB112E0;
 extern s16 D_8AB12690;
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32);
@@ -234,7 +224,6 @@ s32 func_8AB0FE10(s32 arg0) {
 
 #ifdef VERSION_US
 extern void *D_8AB11D08;
-extern u8 *D_8AB17250;
 extern void func_8AC00F04(void *);
 extern void func_800503A4(u8 *);
 extern s32 func_8AB1007C(s32);
@@ -348,9 +337,6 @@ s32 func_8AB100E0(s32 arg0) {
 #ifdef VERSION_US
 extern void *D_8AB11D00;
 extern u8 D_8AB126A8[];
-extern void *D_8AB17380;
-extern u8 D_8AB17388[];
-extern u16 D_8AB1268E;
 extern void *D_80087200;
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AC06400(void *, void *);
@@ -388,8 +374,6 @@ s32 func_8AB10144(s32 arg0) {
 
 #ifdef VERSION_US
 extern void *D_8AB17410;
-extern s16 D_8AB17400;
-extern u8 *D_8AB17438;
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
@@ -433,9 +417,7 @@ s32 func_8AB10248(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AB12694;
 extern void *D_8AB1725C;
-extern s16 D_8AB17440;
 s32 func_8AB103B0(s32 arg0) {
     s32 result;
     s16 *counter;
@@ -473,11 +455,7 @@ s32 func_8AB103B0(s32 arg0) {
 
 #ifdef VERSION_US
 extern u8 *D_8AB12678[];
-extern s8 *D_8AB112F8;
 extern u32 D_8AB1268C;
-extern u8 D_8AB17260[];
-extern s16 D_8AB17442;
-extern s16 D_8AB17444;
 s32 func_8AB104FC(s32 mode) {
     s32 id = 66;
     s32 i;
@@ -549,11 +527,8 @@ extern u8 *D_8AB12668[];
 extern u8 *D_8AB1266C;
 extern u8 *D_8AB12670;
 extern u8 *D_8AB12674;
-extern s16 D_8AB1269A;
 extern s16 D_8AB1269C;
-extern u8 D_8AB12CB0[];
 extern u8 D_8AB12F00[];
-extern s32 D_8AB17448;
 extern void TextPanels_UpdateVisibility(void);
 extern void TextRow_SetOrangeState(s16 row_index);
 extern s32 func_80001FF0(void);
@@ -670,10 +645,7 @@ extern s32 func_8AB10D30(s32);
 extern void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2);
 extern void TextHighlight_AnimateScales(void);
 extern s32 Fragment43_TryGrantCompletionReward(s16 arg0);
-extern u8 *D_8AB11D0C;
-extern u8 D_8AB12CB0[];
 extern u8 D_8AB12F00[];
-extern s16 D_8AB1744C;
 
 
 s32 func_8AB10AD0(s32 arg0) {
@@ -761,7 +733,6 @@ s32 func_8AB10D28(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AB1744E;
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
 extern void func_8AB01FBC(void);
@@ -796,7 +767,6 @@ s32 func_8AB10D30(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AB17450;
 extern void *D_8AB11D00;
 extern u8 D_8AB126A8[];
 extern void *D_8AB1725C;
@@ -835,11 +805,6 @@ s32 func_8AB10DE4(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8AB17452;
-extern s16 D_8AB12CB4;
-extern void *D_8AB17380;
-extern u8 D_8AB17388[];
-extern u16 D_8AB1268E;
 extern void *D_80087200;
 extern void func_80021ED8(s32);
 extern void func_8AC06400(void *, void *);

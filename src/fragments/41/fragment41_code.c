@@ -185,23 +185,6 @@ s32 func_88C00084(void) {
 }
 
 extern Gfx* D_800D0510;
-extern char D_88C01924[];
-extern char D_88C01934[];
-extern char D_88C01964[];
-extern char D_88C01988[];
-extern char D_88C019C4[];
-extern char D_88C019F4[];
-extern char D_88C019F8[];
-extern char D_88C01A08[];
-extern char D_88C01A1C[];
-extern char D_88C01A20[];
-extern char D_88C01A28[];
-extern char D_88C01A30[];
-extern char D_88C01A38[];
-extern char D_88C01A3C[];
-extern char D_88C01A40[];
-extern char D_88C01A44[];
-extern char* D_88C01830[];
 
 void func_88C006B8(void) {
     func_80007444(&D_800D0510, 50, 90, 293, 155, 0x7C67);
@@ -372,9 +355,6 @@ extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void MathUtil_BuildTransformMtx_fragment41(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern char D_88C01850[];
-extern f32 D_88C01A48;
-extern f32 D_88C01A4C;
 
 
 
@@ -440,7 +420,6 @@ extern void func_88C00CE4(f32 arg0, s32 arg1);
 typedef struct { u8 r; u8 g; u8 b; } Frag41_ColorRGB;
 extern Frag41_ColorRGB D_88C01890[7];
 extern Frag41_ColorRGB D_88C018A8[7];
-extern u16 D_88C018C0[7];
 
 
 
@@ -473,7 +452,6 @@ extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_88C0107C(s32);
-extern f32 D_88C01A50;
 void func_88C01398(void) {
     u16 count;
     s32 i;
@@ -503,7 +481,6 @@ void func_88C01494(void) {
 
 extern void func_800225C4(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern f32 D_88C01A54;
 void func_88C014D8(void) {
     u16 count;
     s32 i;

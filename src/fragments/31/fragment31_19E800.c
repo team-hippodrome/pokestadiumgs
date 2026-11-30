@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 extern s32 D_882345F4;
-extern u32 D_88234910;
 extern s32 D_880068B8;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
@@ -46,7 +45,6 @@ void func_8822B614(void) {
     D_880068B8 = 0;
 }
 
-extern u32 D_88234910;
 extern s8 D_889041B8;
 void func_8822B63C(void) {
     if (*(s32 *)((u8 *)(D_88234910) + 0x18C) == 0) {
@@ -97,7 +95,6 @@ void func_8822B6A4(void) {
     }
 }
 
-extern u32 D_88234910;
 extern void func_8821D930(s32);
 void func_8822B7E4(void) {
     func_8821D930((D_88234910 + 88));
@@ -224,7 +221,6 @@ void func_8822BAF8(void) {
 /* mkdraft:func_8822BAF8 end */
 
 /* mkdraft:func_8822BC58 begin */
-extern u32 D_88234910;
 extern u8 D_88234630[];
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];

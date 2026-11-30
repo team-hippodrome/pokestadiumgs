@@ -67,7 +67,6 @@ typedef struct {
 
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
-extern u8 D_82913210[];
 extern void *D_80094908;
 extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
 s32 func_82908270(s32 arg0, u8 *arg1) {
@@ -126,8 +125,6 @@ void func_829084DC(void) {
 }
 
 #ifdef VERSION_US
-extern u8 D_82912F84;
-extern u8 D_8291B838;
 
 void func_829084E4(s32 arg0) {
     void *temp_v0;
@@ -141,8 +138,6 @@ void func_829084E4(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8291B838;
-extern s32 D_8291B858;
 
 void func_82908520(void) {
     for (D_8291B858 = 0; D_8291B858 < 4; D_8291B858++) {
@@ -160,7 +155,6 @@ void func_82908594(void) { u8 *temp_s0; u8 *temp_s1; PokeIcon_InitResourceArchiv
 
 #ifdef VERSION_US
 extern void func_82908520();
-extern s16 D_8291B862;
 
 void func_82908608(void) {
     func_82908520();
@@ -172,8 +166,6 @@ void func_82908638(void) {
 }
 
 #ifdef VERSION_US
-extern u8 D_829130A8;
-extern u8 D_8291B848;
 
 void func_82908640(s32 arg0) {
     void *temp_v0;
@@ -187,8 +179,6 @@ void func_82908640(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8291B848;
-extern s32 D_8291B858;
 
 void func_8290867C(void) {
     for (D_8291B858 = 0; D_8291B858 < 4; D_8291B858++) {
@@ -207,7 +197,6 @@ extern s32 D_8291A380;
 extern s16 D_8291B85C;
 extern s16 D_8291B85E;
 extern s16 D_8291B860;
-extern s32 D_8291B868;
 void func_829086F8(void) {
     s32 *slot;
 
@@ -244,7 +233,6 @@ extern void BgStage_DrawFrame();
 extern void Geo_RenderRootNode(s32);
 extern void GeoRender_AdvanceFrameCounter();
 extern u8 D_800D0510;
-extern s32 D_8291B868;
 void func_82908800(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -259,7 +247,6 @@ void func_82908800(void) {
 extern void func_800086A4(s32);
 extern void func_800355E4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern s32 D_8291B864;
 void func_82908854(void) {
     func_800086A4(0x14);
     func_800355E4(0x51);
@@ -301,9 +288,6 @@ void func_829088EC(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_82912E80;
-extern u16 D_82913178[];
-extern s32 D_8291B86C;
 extern void func_82908594(void);
 extern void func_829084E4(s32);
 extern void func_829086F8(void);
@@ -312,10 +296,6 @@ extern u8 *MainPool_AllocState(s32, s32);
 extern s32 main_pool_get_available(void);
 extern s32 func_80040E80(u8 *, void *);
 // D_8291A962, D_8291AB06, D_8291ACAA and D_8291AE4E are D_8291A7C0.records[0..3].active.
-extern u8 D_8291A962;
-extern u8 D_8291AB06;
-extern u8 D_8291ACAA;
-extern u8 D_8291AE4E;
 void func_8290894C(void) {
     s32 pad; // FAKE: unused slot that moves pool to sp+0x18; diff score 12 without it.
     u8 *pool;
@@ -469,9 +449,6 @@ void func_82908E6C(f32 *arg0, const f32 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_82916AA4[];
-extern f32 D_82916AB4[];
-extern f32 D_82916AC4[];
 extern f32 Math_StepToF(f32, f32, f32, f32);
 extern void func_82908CF4(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3);
 extern void func_82908E6C(f32 *arg0, const f32 *arg1);
@@ -497,11 +474,6 @@ void func_82908E90(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_82916AF8;
-extern f32 D_82916B08;
-extern f32 D_82916B18;
-extern f32 D_82916B28;
-extern f32 D_82916B38;
 
 void func_82908F60(s32 arg0, s32 arg1) {
     switch (arg0) {
@@ -547,9 +519,6 @@ void func_82908F60(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_82916AD4;
-extern f32 D_82916AE0;
-extern f32 D_82916AEC;
 
 void func_829090A0(s32 arg0, s32 arg1) {
     switch (arg0) {
@@ -581,10 +550,6 @@ void func_829090A0(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_82916B48[];
-extern f32 D_82916B54[];
-extern f32 D_82916B60[];
-extern f32 D_82916B6C[];
 extern void func_82908BD8(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3);
 extern void func_82908E50(f32 *arg0, f32 *arg1);
 void func_82909170(s32 arg0, s32 arg1) {
@@ -630,8 +595,6 @@ void func_82909170(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 /* mkdraft:func_829092AC begin */
-extern s16 D_8291B862;
-extern u8 D_82916EB8;
 extern s32 func_80001FF0(void);
 extern void func_829090A0(s32, s32);
 extern void func_82908F60(s32, s32);
@@ -719,11 +682,6 @@ void func_829092AC(void)
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8291B828;
-extern u8 D_82916EB6[];
-extern s16 D_82913784[][3];
-extern Gfx D_82912F18[];
-extern Gfx D_82912F48[];
 extern char *func_8004B7A4(s32);
 extern s32 func_80049148(s32, s32, char *);
 extern void func_800498C4(void);
@@ -870,7 +828,6 @@ void func_8290A2FC(void) {
 
 #ifdef VERSION_US
 typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
-extern s32 D_82912F10;
 extern void func_8003F1DC(void *);
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 void func_8290A358(s32 arg0, u16 arg1) {
@@ -909,7 +866,6 @@ extern void func_82908B60(void);
 extern void func_800428F8(s32);
 extern void Scene67_UpdateRecordTransform(s32);
 extern void func_8290A358(s32 arg0, u16 arg1);
-extern s16 D_8291B862;
 void func_8290A5B0(s32 arg0) {
     s32 i;
     unk_D_8291A7C0_000 *actor;
@@ -940,7 +896,6 @@ void func_8290A5B0(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_829137A8[];
 typedef struct {
     /* 0x00 */ f32 position[3];
     /* 0x0C */ s8 unk_0C;
@@ -1053,9 +1008,6 @@ void func_8290AC2C(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern unk_D_8291A7C0_000_004 D_8291A388[3];
-extern u8 D_8291A3AC[];
-extern u8 D_8291A3B8[];
-extern u8 D_829139E4[];
 
 void func_8290ACA8(void) {
     u8 *model;
@@ -1088,12 +1040,6 @@ extern void func_8290E2A8(void);
 extern void func_8290A5B0(s32);
 // D_8291A960, D_8291AB04, D_8291ACA8 and D_8291AE4C are D_8291A7C0.records[0..3].unk_1A0. Naming
 // them separately gives each store its own lui; member access shares one base register.
-extern u16 D_8291A960;
-extern u16 D_8291AB04;
-extern u16 D_8291ACA8;
-extern u16 D_8291AE4C;
-extern s32 D_8291B858;
-extern s32 D_82912F80;
 void func_8290ADD0(void) {
     StageFade_StartFromOpaque(8);
     func_8290E2A8();
@@ -1123,8 +1069,6 @@ void func_8290AE3C(void) {
 
 #ifdef VERSION_US
 extern void func_8290A5B0(s32);
-extern s32 D_8291B858;
-extern s32 D_82912F80;
 void func_8290AEA8(void) {
     StageFade_StartFromOpaque(8);
     func_8290A5B0(2);
@@ -1136,12 +1080,6 @@ void func_8290AEA8(void) {
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8290A5B0(s32);
 // D_8291A7C0.records[0..3].model.alpha, named separately for the same reason as in func_8290ADD0.
-extern u8 D_8291A7E1;
-extern u8 D_8291A985;
-extern u8 D_8291AB29;
-extern u8 D_8291ACCD;
-extern s32 D_8291B858;
-extern s32 D_82912F80;
 void func_8290AEEC(void) {
     StageFade_StartFromOpaque(8);
     func_8290A5B0(4);
@@ -1201,15 +1139,6 @@ void func_8290B004(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_829131EC;
-extern u8 D_829131F8;
-extern u8 D_82913204;
-extern s16 D_8291B874;
-extern s16 D_8291B876;
-extern s16 D_8291B878;
-extern u8 D_8291B838;
-extern s32 D_8291B858;
-extern s32 D_82912F80;
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8290A5B0(s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -1246,8 +1175,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_8290A2FC(void);
 extern void func_8290ACA8(void);
 extern void func_8290A5B0(s32);
-extern s32 D_8291B858;
-extern s32 D_82912F80;
 void func_8290B184(void) {
     StageFade_StartFromOpaque(8);
     func_8290A2FC();
@@ -1275,8 +1202,6 @@ void func_8290B220(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82916E64[];
-extern s16 D_8291B87A;
 extern unk_D_8291A7C0_000_004 D_8291A388[3];
 void func_8290B264(void) {
     s32 frame;
@@ -1379,7 +1304,6 @@ extern void func_8290ABB0(s32 arg0, s32 arg1);
 extern void func_8290B264(void);
 extern s32 func_8290B3BC(void);
 extern s32 func_8290B40C(void);
-extern u8 D_82913210[];
 void Scene67_UpdateSpinningMotionNegativeX(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1417,7 +1341,6 @@ extern void func_8290ABB0(s32 arg0, s32 arg1);
 extern void func_8290B264(void);
 extern s32 func_8290B3BC(void);
 extern s32 func_8290B40C(void);
-extern u8 D_82913210[];
 void Scene67_UpdateSpinningMotionPositiveX(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1564,9 +1487,6 @@ void func_8290BCF0(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_829131CC;
-extern u8 D_829131D6;
-extern u8 D_829131E0;
 void Scene67_UpdateAlternatingAnimationMotion(void) {
     s32 i;
     u8 *model;
@@ -1607,7 +1527,6 @@ extern void func_8290ABB0(s32 arg0, s32 arg1);
 extern void func_8290B264(void);
 extern s32 func_8290B3BC(void);
 extern s32 func_8290B40C(void);
-extern u8 D_82913210[];
 void Scene67_UpdateSpinningMotionPositiveY(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1643,7 +1562,6 @@ extern void func_8290ABB0(s32 arg0, s32 arg1);
 extern void func_8290B264(void);
 extern s32 func_8290B3BC(void);
 extern s32 func_8290B40C(void);
-extern u8 D_82913210[];
 void Scene67_UpdateSpinningMotionNegativeY(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -2135,13 +2053,10 @@ void func_8290DED4_padding(void) {}
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8291B870;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_80094E38[];
 extern u8 D_800D0510;
-extern s16 D_8291B874;
-extern s16 D_8291B876;
 void func_8290DF6C(void) {
     do {
         if (((D_8291A7C0.unk_1068 == 0x24) || (D_8291A7C0.unk_1068 == 0x25)) || (D_8291A7C0.unk_1068 == 0x26)) {

@@ -6,7 +6,6 @@ extern u8 *D_88234564;
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
 extern void func_8821CE40(s32);
-extern s32 D_88234560;
 extern s32 func_8821BA34(u16, void *);
 typedef struct Color88217F70 {
     u8 red;
@@ -34,21 +33,14 @@ void func_88216520(void) {
 
 /* mkdraft:func_88216544 begin */
 extern u8 *D_88234740;
-extern u8 D_88006880[];
 extern u16 D_88234744;
-extern s32 D_889041B4;
 extern s32 D_882345CC;
 extern s32 D_882345D0;
 extern s32 D_880068B4;
 extern s32 D_880068B8;
 extern u8 D_889041B8;
 extern s8 D_88234746;
-extern u8 D_8823474C;
 extern u8 D_8823474D;
-extern u8 D_8823474E;
-extern u8 D_8823474F;
-extern s16 D_88234748;
-extern s16 D_8823474A;
 extern u16 D_8800EF42;
 extern u16 D_8800EF44;
 extern void D_88000E4C(void);
@@ -248,7 +240,6 @@ void func_88216E80(void) {
     func_88228BCC(0x17C, 0x11F, func_88216520);
 }
 
-extern u8 D_88006880[];
 extern void *D_80087200;
 extern void func_880022B4(void *, s32, s32);
 extern void func_88001900(void);
@@ -554,7 +545,6 @@ void func_88217F70(s16 x, s16 y, u8 move, u8 alpha) {
     func_80048E30((u8 *)D_8800687C, x + 5, y + 2, (const char *)(move == 252 ? func_8004C874(0x45, 0x13) : func_80062CE0(move)), 1);
 }
 
-extern s32 D_889041B4;
 s32 func_88218064(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     s32 result = 1;
     *arg2 = arg0;
@@ -623,33 +613,18 @@ extern Gfx D_80094DE0[];
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern Gfx *D_800D0510;
-extern s16 D_8800688A;
-extern s16 D_880068A2;
 extern s32 D_8800ECC0;
-extern u8 D_882338A0[];
-extern u8 D_88233B60[];
 extern Gfx D_80094E00[];
 extern u8 D_88005FA0[];
-extern s16 D_88006888;
-extern u16 D_8800688C;
-extern s16 D_88006890;
 extern s32 D_8800ECC4;
 extern s32 D_8800ECC8;
-extern s32 D_8800ECCC;
-extern s32 D_8800ECD0;
 extern s32 D_8800ECD8;
-extern s32 D_8800ECE8;
-extern s32 D_8800ECEC;
 extern u8 *D_8800ECF4;
 extern u8 *D_8800ECF8;
 extern s32 D_8800ECFC;
 extern s32 D_8800ED00;
 extern s32 D_8800ED04;
-extern u8 D_8823370C[];
-extern u8 D_8823370F[];
-extern u8 D_882338A8[];
 extern u16 D_88234758;
-extern u8 D_8800688E;
 
 
 

@@ -13,7 +13,6 @@ typedef struct F67DisplayRecord {
     /* 0x15 */ u8 background[3];
 } F67DisplayRecord;
 extern F67DisplayRecord D_8291BE80, D_8291BE98;
-extern u8 D_8291BEB0[];
 void func_800476A0(void *, s32);
 
 typedef struct F67Flow {
@@ -97,7 +96,6 @@ typedef struct F67ColorRow {
     u8 unused[0x40];
 } F67ColorRow;
 extern F67ColorRow D_82917318[], D_82917314[];
-extern s16 D_8291BE8C;
 extern u8 D_829172D0[3], D_829172D4[3];
 extern s32 Math_StepToS32(s32, s32, s32, s32);
 
@@ -140,7 +138,6 @@ void func_8290FF14(F67DisplayRecord* state) {
 
 extern void func_800226C0(s32);
 extern void func_80021ED8(s32);
-extern s32 D_8291BE70;
 void func_82910258(void) {
     /* Dispatch reads unsigned phase bits; transitions use signed halfwords. */
     switch (*(u16*)&D_8291BE78.phase) {
@@ -348,7 +345,6 @@ typedef struct F67TextRow {
     u8 padding[0x40];
 } F67TextRow;
 extern F67TextRow D_829172F8[], D_829172FC[], D_82917300[];
-extern u8 D_8291BEB0[];
 const char D_829177C0[] = "%s";
 const char D_829177C4[] = "%s";
 const char D_829177C8[] = "%s";
@@ -376,8 +372,6 @@ void func_82911418(void) {
     func_800499EC();
 }
 
-extern s16 D_8291BE7A;
-extern s32 D_8291BE74;
 extern void func_800468A0(s32);
 void func_829115E0(void) {
     func_800468A0(D_8291BE74);

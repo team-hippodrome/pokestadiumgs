@@ -68,7 +68,6 @@ extern void *func_80040E80(void *, void *);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 main_pool_alloc(s32, s32);
 extern void func_87F0252C(void *, void *, u8 *, s32);
-extern u8 D_87F112C0[];
 
 void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
     u8 *pool;

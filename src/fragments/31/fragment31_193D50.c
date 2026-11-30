@@ -25,7 +25,6 @@ void func_88220AD0(s16 arg0, s16 arg1) {
 }
 
 extern void func_88004990(u8, u8);
-extern u8 **D_88234800;
 extern s32 D_880068B8;
 void func_88220B80(void) {
     func_88004990(**D_88234800, 0);
@@ -38,13 +37,10 @@ void func_88220BB8(void) {
     D_880068B8 = 0;
 }
 
-extern u8 **D_88234800;
 extern s32 D_882345F4;
 extern u8 *D_88234620;
 extern u8 D_88234630[];
-extern u16 D_8800686A;
 extern s8 D_8800686D[];
-extern u8 D_88A01C3F[];
 extern s32 D_88234660;
 extern s32 *func_800635E0(u8 arg0);
 extern s8 *HAL_Strcpy(s8 *arg0, s8 *arg1);
@@ -153,7 +149,6 @@ void func_88220F40(void) {
 
 extern void func_88220AD0(s16, s16);
 extern s32 D_88234660;
-extern u32 D_88234810;
 void Input_SetRepeatController(s32 value);
 void func_88001900(void);
 extern s32 D_880068B4;

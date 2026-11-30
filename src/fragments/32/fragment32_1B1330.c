@@ -6,23 +6,11 @@ extern void func_8004300C();
 extern void func_88600020();
 extern void func_88600074();
 extern void func_88004FF0();
-extern u16 D_88308934;
-extern u8 D_88308E06[];
 extern u8 D_88308E09[];
-extern s8 D_88308E04;
 void func_88300020(s32 arg0, s32 arg1) { func_8004300C(arg0); func_88600020(arg1); func_88600074(arg0); }
 
-extern u8 *D_8860189C;
 extern s32 D_88601898;
-extern u8 *D_88308DE8;
 extern u16 D_88308DF8[];
-extern u16 D_88308DFA;
-extern u8 D_88308DFD;
-extern u8 D_88308DFE;
-extern u8 D_88308E0B;
-extern u8 D_88308E0C;
-extern u8 D_88308E0E;
-extern u8 D_88308E11;
 extern void func_88001D0C(void *);
 extern void func_88307FB0(void *);
 extern void *func_8004B7A4(s32);
@@ -70,8 +58,6 @@ void func_88300054(s16 arg0, u8 arg1, u8 arg2) {
     }
 }
 
-extern void *D_88308DF0;
-extern u16 D_88308DFA;
 extern s32 func_886000F0(u16);
 extern s32 func_80042FBC(void *, s32);
 
@@ -102,13 +88,8 @@ void func_883002B8(void) {
 void func_88300304(void) { func_8004C8C0(155); func_8004C8C0(265); }
 
 extern s8 D_88006868;
-extern s8 D_88308DFF;
-extern u8 D_88308E00;
 extern u8 D_88308E18[];
 extern s32 D_88601890;
-extern s32 D_88308930;
-extern s16 D_88308E02;
-extern s8 D_88308E05;
 extern s32 func_8000204C(void);
 extern s32 func_8005DE1C(s32 index);
 extern s32 func_8800005C(void);
@@ -223,14 +204,7 @@ void func_883005B8(s32 arg0) {
 
 extern s32 D_8800687C;
 extern s32 D_88601890;
-extern u16 D_8800686A;
 extern u8 D_8800686D[];
-extern u8 D_88308894[];
-extern u8 D_8830889C[];
-extern u8 D_883088A0[];
-extern u8 D_883088A4[];
-extern u8 D_883088A8[];
-extern u8 D_883088AC[];
 
 void func_88300640(void) {
     s32 i;
@@ -266,8 +240,6 @@ void func_88300640(void) {
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern s8 D_88308DFF;
-extern u8 D_88308E00;
 void func_8830088C(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0x309661, 0x552EFF7F);
@@ -291,9 +263,6 @@ extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8830602C(void);
 extern void func_8830639C(void);
 extern void func_8830610C(s16, s16, u16, u16);
-extern u8 *D_88308938;
-extern u8 D_88308E0F;
-extern s16 D_88308F10;
 void func_8830099C(void) {
     func_800459AC(
         func_8004CA60(D_88308938),
@@ -314,12 +283,6 @@ void func_8830099C(void) {
 
 s32 func_88300A78(void) { s32 value = D_88308E04; s32 result; if (value < 5) { result = value & 0xFF; } else { result = (8 - value) & 0xFF; } D_88308E04 = value + 1; if (D_88308E04 >= 8) { D_88308E04 = 0; } return result; }
 
-extern u8 D_88308E0A;
-extern u8 D_88308E0B;
-extern u8 D_88308E0C;
-extern u8 D_88308E0D;
-extern u8 D_88308E0E;
-extern u8 D_88308E10;
 void func_88300AC4(u16 arg0) {
     if (arg0 != 0) {
         func_8830058C(0);
@@ -356,17 +319,6 @@ extern s32 func_80043064(void *);
 extern s32 func_80001FF0();
 extern void func_800226C0();
 extern void func_880020CC();
-extern u8 D_88308E12;
-extern u8 D_88308E13;
-extern u8 D_88308E0A;
-extern u8 D_88308E0D;
-extern u8 D_88308E0F;
-extern s8 D_88308DFC;
-extern s32 D_88308E50;
-extern s32 D_88308EA0;
-extern s8 D_88308EB1;
-extern u8 D_88601896;
-extern s32 D_88006860;
 extern s32 D_80087200;
 
 #define SEL ((u8 *)D_8860189C)
@@ -719,36 +671,13 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern Gfx D_80094EC0[];
 extern Gfx D_80094E00[];
-extern s32 D_88308DEC;
-extern s32 D_88308DF4;
-extern s32 D_886017AC;
-extern s8 D_88308DFC;
 extern u8 D_88308E38[];
 extern s32 D_880068AC;
 extern s32 D_8800687C;
-extern s8 D_88601895;
-extern u8 D_88601896;
-extern u8 D_88308740[];
-extern s32 D_88308E50;
-extern u8 D_88308EB0;
-extern s8 D_88308EB1;
-extern u8 D_88308750[];
-extern u8 D_88308768[];
-extern u8 D_88308780[];
-extern u8 D_8830878C[];
-extern u8 D_883087A4[];
-extern s32 D_8830893C;
-extern s32 D_88308940;
 extern s32 D_88308948[];
-extern s32 D_88308964;
-extern s32 D_88308960;
 extern s32 D_88308968;
-extern s32 D_8800ECD0;
-extern s32 D_8800ECCC;
 extern s32 D_8800ECFC;
 extern s32 D_8800ED04;
-extern char D_883088DC[];
-extern char D_883088E4[];
 extern s32 func_8830609C(void);
 extern void func_800088DC();
 extern s32 func_80043064(void *);
@@ -1384,7 +1313,6 @@ extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_88301C00(s32);
-extern f32 D_88308920;
 
 void func_88304E60(void) {
     u16 count;
@@ -1419,9 +1347,6 @@ void func_88304E60(void) {
 #endif
 
 void func_88300B48(void);
-extern s32 D_88006860;
-extern u8 *D_88308DE8;
-extern s32 D_886017AC;
 
 void func_88304F5C(void) {
     D_886017AC = 1;
@@ -1440,14 +1365,8 @@ void func_88304F5C(void) {
 }
 
 extern u8 D_88308E38[];
-extern u8 D_88308E98[];
-extern u8 *D_88308DE8;
-extern void *D_88308DF0;
-extern s32 D_88006860;
-extern s32 D_886017AC;
 
 extern s32 func_80001FF0(void);
-extern f32 D_88308924;
 extern void func_80064D28(void);
 extern void func_88301C00(s32);
 extern void func_88300AC4(u16);
@@ -1532,21 +1451,10 @@ extern s32 D_80128C64;
 extern u8 D_8800686C;
 extern s32 D_880068AC;
 extern M2C_UNK D_880068C0;
-extern s32 D_8800ECCC;
-extern s32 D_8800ECD0;
 extern s32 D_8800ECFC;
 extern s32 D_8800ED04;
-extern s32 D_88308930;
-extern s32 D_8830893C;
-extern s32 D_88308940;
 extern s32 D_88308948[5];
-extern s32 D_8830895C;
-extern s32 D_88308960;
-extern s32 D_88308964;
 extern M2C_UNK D_88308968;
-extern s8 D_88308DFC;
-extern s16 D_88308E02;
-extern s8 D_88308E05;
 
 
 extern s32 D_88308EA4;
@@ -1725,8 +1633,6 @@ void func_88305020(void);                            /* extern */
 void func_883051E4(s32 arg0, s32 arg1);                    /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
-extern s32 D_80128C60;
-extern s32 D_88006860;
 extern s32 D_8800687C;
 extern s32 D_88601890;
 extern s32 D_88601898;

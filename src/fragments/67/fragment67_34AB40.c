@@ -44,10 +44,6 @@ void func_8290E1D8(f32* arg0, f32 arg1) {
     arg0[2] = (-0.5f * D_8291BC2C) + (0.5f * D_8291BC30) + (0.5f * arg1) + 0.16666667f;
     arg0[3] = D_8291BC2C / 6.0f;
 }
-extern s32 D_8291BC00;
-extern s16 D_8291BC04[];
-extern f32 D_8291BC08[];
-extern s16 D_8291BC10[];
 
 void func_8290E2A8(void)
 {

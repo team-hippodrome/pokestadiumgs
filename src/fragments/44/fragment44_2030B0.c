@@ -6,7 +6,6 @@
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern u8 D_8AF27140[];
 
 typedef struct {
     u8 r, g, b, a;
@@ -27,7 +26,6 @@ void func_8AF14E40(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u32 arg4) {
 }
 /* mkdraft:func_8AF14E40 end */
 
-extern s16 D_8AF337E8[17][17];
 extern s16 Trade_GetSelectedBox(s16);
 extern u8 func_80063550(u8, u8);
 // Fills D_8AF337E8[attacker][defender] for the 17 type slots. Trade_GetSelectedBox
@@ -49,9 +47,6 @@ void func_8AF15080(void) {
     }
 }
 
-extern s16 D_8AF33A30[17][17];
-extern u8 D_8AF33770[][2];
-extern s16 D_8AF33C80;
 void func_8AF15120(u8 arg0) {
     u8 *pair;
     s32 i;
@@ -77,7 +72,6 @@ void func_8AF15120(u8 arg0) {
     }
 }
 
-extern s16 D_8AF33A30[17][17];
 extern void _bzero(void *, s32);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
@@ -96,9 +90,6 @@ void func_8AF152A8(void) {
     }
 }
 
-extern s32 D_8AF33DAC;
-extern s32 D_8AF33DB0;
-extern s32 D_8AF33DB4;
 extern s32 func_8004D1FC(u8 *);
 void func_8AF15384(u8 arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -132,7 +123,6 @@ void func_8AF154EC(s32 arg0, s32 arg1) {
                         G_TX_RENDERTILE, 0, 0, 1024, 1024);
 }
 
-extern s16 D_8AF337E8[17][17];
 void func_8AF15584(s16 arg0, s16 arg1, s16 arg2) {
     s32 row;
     s32 col;
@@ -147,10 +137,6 @@ void func_8AF15584(s16 arg0, s16 arg1, s16 arg2) {
     }
 }
 
-extern s16 D_8AF33C74;
-extern s16 D_8AF33C76;
-extern s16 D_8AF33C7A;
-extern s16 D_8AF33C7E;
 extern s32 D_8AF2BDC4;
 extern void func_8AC00738(void);
 extern void func_8AC0077C(s32, s32, s32, s32);
@@ -223,9 +209,6 @@ void func_8AF15670(s32 arg0)
     func_8AC00738();
 }
 
-extern u8 D_8AF33770[][2];
-extern s16 D_8AF33C72;
-extern s16 D_8AF33C80;
 // Paired-column variant of func_8AF15584. For each of the D_8AF33C80 byte pairs starting at
 // pair D_8AF33C72 of D_8AF33770, and each of the 17 rows of D_8AF337E8, draws a 24x24
 // rectangle with func_8AF154EC wherever the table entry for either index of the pair equals
@@ -260,13 +243,6 @@ extern void func_8AF0A3A8(s32, s32, s16);
 extern void func_8AF14E40(s16, s16, s16, s16, u32);
 extern void func_8AF15954(s16, s16, s16);
 extern s32 D_8AF2BDC4;
-extern u8 D_8AF33770[][2];
-extern s16 D_8AF33C72;
-extern s16 D_8AF33C74;
-extern s16 D_8AF33C76;
-extern s16 D_8AF33C80;
-extern s32 D_8AF33DB0;
-extern s16 D_8AF33DB8;
 
 
 
@@ -328,7 +304,6 @@ void func_8AF15AD8(s32 arg0) {
 
 extern void func_8AF15670(s32);
 extern void func_8AF15AD8(s32);
-extern s16 D_8AF33C78;
 s32 func_8AF15E80(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
         switch (D_8AF33C78) {                       /* irregular */
@@ -345,10 +320,6 @@ s32 func_8AF15E80(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s16 D_8AF33C72;
-extern s16 D_8AF33C74;
-extern s16 D_8AF33C76;
-extern s16 D_8AF33C7C;
 
 void func_8AF15EF0(void) {
     D_8AF33C72 = 0;
@@ -358,16 +329,6 @@ void func_8AF15EF0(void) {
     D_8AF33C7C = D_8AF33C74;
 }
 
-extern s32 D_8AF337E0;
-extern s32 D_8AF337E4;
-extern s16 D_8AF33C7A;
-extern s16 D_8AF33C7E;
-extern u8 D_8AF33C88[];
-extern u8 D_8AF33CB8[];
-extern u8 D_8AF33D30[];
-extern s32 D_8AF33DAC;
-extern s32 D_8AF33DB0;
-extern s32 D_8AF33DB4;
 
 void func_8AF15F28(void) {
     s32 temp_v0;
@@ -395,21 +356,6 @@ void func_8AF15F28(void) {
 }
 
 /* mkdraft:func_8AF16064 begin */
-extern u8 D_8AF33770[][2];
-extern s16 D_8AF33C72;
-extern s16 D_8AF33C80;
-extern s16 D_8AF33C78;
-extern s16 D_8AF33C74;
-extern s16 D_8AF33C76;
-extern s16 D_8AF33C7C;
-extern s32 D_8AF337E4;
-extern s16 D_8AF33C7A;
-extern s16 D_8AF33C7E;
-extern u8 D_8AF33CB8[];
-extern u8 D_8AF33D30[];
-extern s16 D_8AF2BDDC;
-extern u16 D_8AF2BDC6;
-extern u8 D_8AF33C75;
 extern void func_8AC007FC(void);
 extern void func_8AC062A4(void *, u16);
 extern void func_8AC06328(void *, u16);
@@ -654,9 +600,6 @@ s16 func_8AF16064(void) {
 }
 /* mkdraft:func_8AF16064 end */
 
-extern s16 D_8AF33C80;
-extern u8 D_8AF33CB8[];
-extern u8 D_8AF33D30[];
 extern void func_8AC05F00(void *);
 void func_8AF1666C(void) {
     if (D_8AF33C78 == 3) {

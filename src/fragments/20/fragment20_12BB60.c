@@ -153,7 +153,6 @@ void func_82603D70(RecordTrail *arg0, s32 arg1, s32 arg2)
 }
 /* mkdraft:func_82603D70 end */
 
-extern u8 D_826163E0[];
 extern RecordTrail D_826163E8[8];
 extern void func_800226C0(s32);
 extern s32 func_8004C8C0(u16);

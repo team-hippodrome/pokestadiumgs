@@ -4,9 +4,6 @@
 
 /* mkdraft:func_80025DB0 begin */
 #include "global.h"
-extern u8 D_800D1930[];
-extern u8 D_800D1940[];
-extern u8 D_800D1980[];
 extern u8 D_800D1910;
 
 // Bitfield view of the packed state word at D_800D1930. Big-endian bit order

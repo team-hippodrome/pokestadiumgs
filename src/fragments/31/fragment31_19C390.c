@@ -17,7 +17,6 @@ typedef struct {
     u8 padding[7];
     void (*callback)(void);
 } Cleanup_88229138;
-extern u32 D_882348B0;
 extern s32 D_880068B4;
 extern void func_88001900(void);
 extern void Util_Free(s32);
@@ -35,7 +34,6 @@ void func_88229138(void) {
 }
 
 /* mkdraft:func_882291A4 begin */
-extern u32 D_882348B0;
 extern s8 D_88006868;
 extern s8 D_8800EF40;
 extern s8 D_8800EF41;
@@ -172,7 +170,6 @@ void func_882291A4(void) {
 }
 /* mkdraft:func_882291A4 end */
 
-extern u32 D_882348B0;
 extern void func_8821D930(s32);
 void func_882295BC(void) {
     func_8821D930((D_882348B0 + 4));
@@ -190,7 +187,6 @@ extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32,
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern int sprintf(char *, const char *, ...);
 
-extern u32 D_882348B0;
 extern s32 D_880068B4;
 
 // Spawns the "<COL1,LOAD,240,120,30,%d>" load/credits object: allocates 0x1B8 bytes at

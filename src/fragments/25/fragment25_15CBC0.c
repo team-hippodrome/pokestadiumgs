@@ -53,10 +53,6 @@ void func_82102D10(f32 *arg0) {
     func_821028E0(arg0[0], arg0[1]);
 }
 
-extern f32 D_82104160;
-extern f32 D_82104164;
-extern f32 D_82104168;
-extern f32 D_8210416C;
 void func_82102D34(f32 *arg0) {
     f32 value;
     f32 limit;

@@ -16,7 +16,6 @@ s32 func_80064C20(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_80128BE0;
 
 s32 func_80064C88(void) {
     return D_80128BE0;
@@ -28,7 +27,6 @@ s32 func_80064C94(s32 value) { s32 result = 0; if (value >= 0 && value < 4) { D_
 #endif
 
 #ifdef VERSION_US
-extern s16 D_80128BE8;
 
 void func_80064CB8(s32 arg0) {
     D_80128BE8 = arg0;
@@ -43,7 +41,6 @@ s16 func_80064CC4(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_80128BEA;
 
 void func_80064CD0(s32 arg0) {
     D_80128BEA = arg0;
@@ -59,8 +56,6 @@ s16 func_80064CDC(void) {
 
 #ifdef VERSION_US
 typedef s32 (*S1_FragmentEntry)(s32, s32);
-extern u8 fragment24_ROM_START[];
-extern u8 fragment23_ROM_START[];
 s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4) {
     s32 result;
     S1_FragmentEntry func;
@@ -83,9 +78,6 @@ void func_80064D28(void) { Cont_StartReadInputs(); func_80005F0C(); func_80049ED
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82A00000;
-extern u8 fragment23_ROM_START[];
-extern u8 fragment24_ROM_START[];
 extern void GbTower_PowerOffAllPaks(void);
 extern void Audio_StopProcessing(void);
 extern void Display_ClearFramebufferLine(s32);
@@ -112,8 +104,6 @@ void func_80064DF4(void) {
 }
 
 #ifdef VERSION_US
-extern s32 D_8009DE94;
-extern s32 D_80128BE4;
 s32 Game_SetState(s32 value) { s32 result = 0; if (value != D_8009DE94) { D_80128BE4 = D_8009DE94; D_8009DE94 = value; result = 1; } return result; }
 #endif
 
@@ -134,7 +124,6 @@ s32 func_80064E38(void) {
 #ifdef VERSION_US
 extern void main_pool_pop_state(s32);
 extern void main_pool_push_state(s32);
-extern u8 D_82700000;
 extern u8 fragment22_ROM_START;
 void Game_State11_Options(void) {
     s32 sp24;
@@ -155,7 +144,6 @@ extern void __osSetFpcCsr(s32);
 extern void func_8000644C();
 extern void func_80035620();
 extern void func_80046980();
-extern s32 D_8009DE90;
 void func_80035140(s32 value);
 void func_8004C020(void);
 void func_80041B84(void);
@@ -177,7 +165,6 @@ void Game_ThreadInit(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8009DE90;
 extern void func_8004B6E0(void);
 extern void func_80050BE0(void);
 extern void main_pool_push_state(s32);

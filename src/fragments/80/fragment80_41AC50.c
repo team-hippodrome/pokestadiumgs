@@ -315,8 +315,6 @@ void func_84202294(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     ((u8 *)arg0)[5] = arg4;
 }
 
-extern void *D_84203B58;
-extern u8 D_84203B5C;
 typedef struct Fragment80BattleRecord {
     u8 species, item, moves[4], unk_06[22], unk_1C, level;
     u16 unk_1E;
@@ -440,7 +438,6 @@ void func_842029A8(u8 arg0) {
     D_84203AD0.active = 1;
 }
 
-extern u8 D_84203B5C;
 s32 TeamCandidate_PassesRules_fragment80(F84202744State *);
 void TeamCandidate_ApplySharedWeakness_fragment80(F84202744State *);
 void TeamCandidates_InsertRanked_fragment80(void *);
@@ -495,9 +492,6 @@ done:
     ;
 }
 
-extern u16 D_842034C0;
-extern u16 D_842034C4;
-extern u16 D_842034C8;
 extern u8 func_80062D20(u8);
 extern u32 func_8003570C(void);
 extern F84202744Entry D_84203A88[];
@@ -680,7 +674,6 @@ void func_84203360(u8 arg0) {
     }
 }
 
-extern void *D_84203B58;
 extern void func_80035700(u32);
 void func_842033EC(F842029A8Record *arg0, void *arg1) {
     struct {
@@ -696,47 +689,38 @@ void func_842033EC(F842029A8Record *arg0, void *arg1) {
     func_80035700(((value & 0xFFFF0000) >> 16) | ((value & 0xFFFF) << 16));
 }
 
-extern u8 D_842034D0;
 u8 func_84203440(void) {
     return D_842034D0;
 }
 
-extern u8 D_842034D4;
 u8 func_8420344C(void) {
     return D_842034D4;
 }
 
-extern u8 D_842034D8;
 u8 func_84203458(void) {
     return D_842034D8;
 }
 
-extern u8 D_842034DC;
 u8 func_84203464(void) {
     return D_842034DC;
 }
 
-extern u8 D_842034E0;
 u8 func_84203470(void) {
     return D_842034E0;
 }
 
-extern u8 D_842034E4;
 u8 func_8420347C(void) {
     return D_842034E4;
 }
 
-extern u8 D_842034EC;
 u8 func_84203488(void) {
     return D_842034EC;
 }
 
-extern u8 D_842034F0;
 u8 func_84203494(void) {
     return D_842034F0;
 }
 
-extern u8 D_842034E8;
 u8 func_842034A0(void) {
     return D_842034E8;
 }

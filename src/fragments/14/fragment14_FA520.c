@@ -17,7 +17,6 @@ extern unk_D_81327800 D_81327800;
 
 
 #ifdef VERSION_US
-extern void *D_81331970;
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void func_81302390(void *arg0) {
     func_81600A34(arg0, D_81331970, 0, 0, 0, 0x280, 0x1E0);
@@ -58,7 +57,6 @@ extern void MainPool_FinalizeAllocation(void *);
 extern u8 *func_81600E28(void *, s32, s32);
 extern void func_81300830(void *, s32, u8 *, u8 *);
 extern void func_800355E4(s32);
-extern u8 D_81317800[];
 s32 func_8130251C() {
     s32 pad[2]; // FAKE
     void *blk;
@@ -79,8 +77,6 @@ s32 func_8130251C() {
 
 
 
-extern void *D_81331974;
-extern u8 D_81317800[];
 extern void BgStage_DrawFrame(void);
 extern void func_81302438(void *);
 extern void Fragment14_DrawSelectionState(void *, void *);
@@ -108,12 +104,7 @@ extern void func_800225C4(s32);
 extern void func_81700D44(s32);
 extern s32 func_81300B50(void *);
 extern void func_8130267C(u8 *);
-extern s32 D_81311D50;
-extern s32 D_81311D54;
 extern s32 D_81311D60;
-extern s32 D_8133197C;
-extern s32 D_81331984;
-extern u8 D_81317800[];
 
 
 
@@ -196,7 +187,6 @@ extern void func_81600B30(void *);
 extern s32 func_813026D0(s32);
 extern void func_81302390(void *arg0);
 extern void func_81302634(void);
-extern u8 D_81317800[];
 void func_81302854(void) {
     s32 state = 0;
 
@@ -274,9 +264,6 @@ s32 main_pool_push_state(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
-extern s32 D_81311D50;
-extern s32 D_8133197C;
-extern s32 D_81331984;
 
 s32 func_813029F0(s32 arg0, s32 arg1) {
     s32 sp24;

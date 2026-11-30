@@ -2,7 +2,6 @@
 #include "controller.h"
 
 #ifdef VERSION_US
-extern u8 *D_88904190;
 u8 *fragment38_main(void) {
     return D_88904190 + 0x6C;
 }
@@ -137,7 +136,6 @@ extern void func_88004990(u8, s32);
 
 extern void LabPC_OpenChoiceWindow(s32 mode);
 
-extern s8 D_8800EF18;
 
 void LabPC_HandleChoiceInput(void) {
     LabPCTextList *list = (LabPCTextList *)(D_88904190 + 8);
@@ -583,8 +581,6 @@ extern u8 *D_8800687C;
 extern u8 D_80094E38[];
 extern u8 D_80094E00[];
 extern u8 D_80094F50[];
-extern u8 D_88903E10[];
-extern u8 D_88903E48[];
 extern f32 D_80087E50[];
 extern s32 func_80043678(u8 *);
 extern void func_800088DC(void);

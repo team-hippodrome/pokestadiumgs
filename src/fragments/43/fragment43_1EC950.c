@@ -22,8 +22,6 @@ typedef struct {
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern f32 D_8AC07E28;
-extern f32 D_8AC07E2C;
 
 void func_8AC06F60(unk_func_8220B248 *arg0) {
     s32 i;
@@ -41,8 +39,6 @@ void func_8AC06F60(unk_func_8220B248 *arg0) {
     }
 }
 
-extern f32 D_8AC07E30;
-extern s16 D_8AC07E34;
 
 void func_8AC07378(unk_func_8220B248 *arg0) {
     unk_func_8220B248_018 *var_v0 = arg0->unk_18;
@@ -111,7 +107,6 @@ typedef struct {
 } Scale_8AC075A8;
 
 extern Gfx *D_800D0510;
-extern u8 D_8AC07DF0[];
 extern s32 func_8004D1FC(u16 *);
 #define ROUND_HALF_43(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 

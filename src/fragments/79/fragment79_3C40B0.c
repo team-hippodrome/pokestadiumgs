@@ -3,8 +3,6 @@
 
 #ifdef VERSION_US
 /* mkdraft:func_84154820 begin */
-extern u8 D_8419E780[];
-extern u8 D_8419E84C[];
 extern s32 func_84154FC4(u8 *, u8, u8);
 
 // D_8419E780 is an array of 0xCC-byte side records (func_84154B30 returns
@@ -40,7 +38,6 @@ void func_84154820(u8 arg0, u8 arg1) {
 /* mkdraft:func_84154820 end */
 
 extern u8 *D_841951F8[];
-extern u8 D_8419E780[];
 void func_841548CC(u8 arg0) {
     D_8419E780[arg0 * 0xCC] = D_841951F8[arg0][8];
     D_8419E780[arg0 * 0xCC + 1] = D_841951F8[arg0][0xA];
@@ -95,7 +92,6 @@ void func_84154948(u8 arg0) {
     sFlags.b = (*(u8 *volatile *)&D_841951F0)[0x9C5];
 }
 
-extern u8 D_8419E920[];
 void func_84154AD4(void) {
     _bzero(D_8419E780, 0x19C);
     _bzero(D_8419E920, 0x4D8);
@@ -105,12 +101,10 @@ u8 *func_84154B0C(void) {
     return D_8419E780;
 }
 
-extern u8 D_8419E918;
 u8 func_84154B18(void) {
     return D_8419E918;
 }
 
-extern u8 D_8419E91A;
 u8 func_84154B24(void) {
     return D_8419E91A;
 }
@@ -265,7 +259,6 @@ void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
 }
 
 extern u8 *D_841951F8[];
-extern u8 D_8419E780[];
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 

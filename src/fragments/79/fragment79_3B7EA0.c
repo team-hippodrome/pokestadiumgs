@@ -278,7 +278,6 @@ s32 func_84148C74(u8 arg0) {
 }
 /* mkdraft:func_84148C74 end */
 
-extern u8 D_8419D7B0[];
 extern u8 *D_841951F8[];
 extern u8 *func_84154B0C(void);
 extern void BattleState_PushSnapshot(void);
@@ -408,7 +407,6 @@ void func_84148D54(u8 arg0) {
 
 
 /* mkdraft:func_84149294 begin */
-extern u8 D_8419D7B0[];
 extern u8 *D_841951F8[];
 extern u8 *D_84195208[];
 extern void func_84148D54(u8);
@@ -448,11 +446,6 @@ void func_84149294(u8 arg0) {
 }
 /* mkdraft:func_84149294 end */
 
-extern u8 D_8419D7B0[];
-extern u8 D_8419D7B1;
-extern u8 D_8419D7B2;
-extern u8 D_84187030;
-extern u16 D_84187038;
 u8 *func_841493DC(void) {
     return D_8419D7B0;
 }
@@ -723,7 +716,6 @@ void func_84149AC8(void *arg0) {
 }
 /* mkdraft:func_84149AC8 end */
 
-extern f64 D_8418B9A0;
 void func_84149C70(void *arg0) {
     u8 *value;
     value = arg0;
@@ -947,59 +939,48 @@ void func_8414A180(void *arg0, unsigned char arg1, u8 arg2)
 
 u8 func_8414A240(void) { return D_84187030; }
 
-extern u8 D_84187034;
 u8 func_8414A24C(void) {
     return D_84187034;
 }
 
 u16 func_8414A258(void) { return D_84187038; }
 
-extern u8 D_84187040;
 u8 func_8414A264(void) {
     return D_84187040;
 }
 
-extern u8 D_84187044[];
 u8 func_8414A270(u8 arg0) {
     return D_84187044[arg0];
 }
 
-extern u8 D_8418704C;
 u8 func_8414A288(void) {
     return D_8418704C;
 }
 
-extern u8 D_84187054;
 u8 func_8414A294(void) {
     return D_84187054;
 }
 
-extern u8 D_84187058;
 u8 func_8414A2A0(void) {
     return D_84187058;
 }
 
-extern u8 D_84187050;
 u8 func_8414A2AC(void) {
     return D_84187050;
 }
 
-extern u8 D_8418705C;
 u8 func_8414A2B8(void) {
     return D_8418705C;
 }
 
-extern u8 D_8418703C;
 u8 func_8414A2C4(void) {
     return D_8418703C;
 }
 
-extern u8 D_84187060;
 u8 func_8414A2D0(void) {
     return D_84187060;
 }
 
-extern u8 D_84187064;
 u8 func_8414A2DC(void) {
     return D_84187064;
 }

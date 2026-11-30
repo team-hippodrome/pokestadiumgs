@@ -24,7 +24,6 @@ extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4();
 extern void func_800499EC();
-extern u8 D_8AF28ED0;
 void func_8AF071A8(void) {
     func_800498C4();
     func_800496A4(0x10, 0);

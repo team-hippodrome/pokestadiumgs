@@ -23,7 +23,6 @@ s32 LabPCList_CompareByPointer(S1_unk_func_88316128* arg0, S1_unk_func_88316128*
 }
 
 /* mkdraft:func_8821C47C begin */
-extern s32 D_882347D0;
 
 // Compares entries arg0 and arg1 by the field selected by arg2: 1 = the u8 at
 // 0x25, 2 = the u16 at 0x30, 3 = 0x32, 4 = 0x34, 5 = 0x38, 6 = 0x3A, 7 = 0x36,
@@ -342,7 +341,6 @@ extern s32 func_8821C820(S1_unk_func_88316128 *, S1_unk_func_88316128 *);
 extern s32 func_8821CB48(S1_unk_func_88316128 *, S1_unk_func_88316128 *);
 extern void *D_88234750;
 extern u16 D_88234744;
-extern s32 D_882347D0;
 
 // Sorts the D_88234744 entries at D_88234750 with the comparator selected by
 // sort_mode (1-16); mode 0 leaves the list unsorted. arg1 is stored in D_882347D0.

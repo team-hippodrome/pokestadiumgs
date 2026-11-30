@@ -4,7 +4,6 @@
 #ifdef VERSION_US
 #include "global.h"
 
-extern u8 D_88A01C40[];
 extern void _bzero(void *, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
@@ -76,7 +75,6 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
     return count;
 }
 
-extern s32 D_88A01B70[];
 
 typedef struct Unk88A00248Slots {
     /* 0x0 */ u8 **slots;

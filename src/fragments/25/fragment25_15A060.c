@@ -98,7 +98,6 @@ void func_82100214(s32 x, s32 y, s32 width, s32 height) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094E78[];
-extern u8 D_82103DE0[];
 extern void func_82100020(s32, s32, s32, s32, u8 *, u8 *);
 
 // arg1[4]-arg1[7] are passed as the x, y, width and height parameters of func_82100214;
@@ -137,8 +136,6 @@ void func_82100658(void *arg0) {
     func_80054210(arg0);
 }
 
-extern s32 D_821040A4[];
-extern u8 D_82104170[];
 extern void *func_8005049C(void *, s32);
 void func_821006AC(s32 arg0, s32 arg1) {
     s32 *p = D_821040A4;
@@ -247,7 +244,6 @@ void func_82100A40(void *arg0) {
     }
 }
 
-extern u8 *D_8210418C;
 s32 func_82100AEC(s32 a, void *p) {
     if (a == 1 && *(u8 *)p == 4) {
         *(s16 *)((u8 *)p + 0x30) = 0x1c;
@@ -257,7 +253,6 @@ s32 func_82100AEC(s32 a, void *p) {
     return 0;
 }
 
-extern u8 *D_8210418C;
 s32 func_82100B2C(s32 a, void *p) {
     if (a == 1 && *(u8 *)p == 4) {
         *(s16 *)((u8 *)p + 0x30) = 0x1c;
@@ -267,7 +262,6 @@ s32 func_82100B2C(s32 a, void *p) {
     return 0;
 }
 
-extern u8 *D_8210418C;
 extern s32 func_8004C874(s32, s32);
 extern s32 func_80049148(u16, s32, s32, void *);
 s32 func_82100B6C(s32 arg0, void *arg1) {
@@ -283,7 +277,6 @@ s32 func_82100B6C(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern u8 *D_82104188;
 s32 func_82100C14(s32 arg0, void *arg1) {
     s32 result;
     if (arg0 == 1) result = func_82100514(arg0, arg1, D_82104188);
@@ -292,7 +285,6 @@ s32 func_82100C14(s32 arg0, void *arg1) {
 }
 
 extern void *D_80087200;
-extern u8 D_82104170[];
 extern void *func_821019AC(void *, void *);
 extern f32 func_82101AB4();
 extern f32 func_82101AFC();
@@ -348,8 +340,6 @@ extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_800225C4(s32);
 extern s32 func_80025CBC(s32);
 extern s32 func_80064D28();
-extern f32 D_821040BC;
-extern f32 D_821040C0;
 
 
 
@@ -487,8 +477,6 @@ extern s32 func_82100AEC(s32, void *);
 extern s32 func_82100B2C(s32, void *);
 extern s32 func_82100B6C(s32, void *);
 extern s32 func_82100C14(s32, void *);
-extern u8 D_82103D70[];
-extern u8 D_82104210[];
 extern f32 func_82101AB4();
 extern f32 func_82101AFC();
 extern f32 func_82101B44();
@@ -632,11 +620,6 @@ extern s32 func_80055948(s32 arg0);
 extern void func_80057944(u8 arg0);
 extern void main_pool_push_state(s32);
 extern s32 func_82101E70(u8 *, s32, s32, s32, f32, f32, f32, f32, f32, f32);
-extern s32 D_82103D94;
-extern s32 D_82103D98;
-extern f32 D_82103D9C;
-extern f32 D_82103DA0;
-extern f32 D_82103DA4;
 
 // Clears the stage state and, when a stage fragment is pending (unk_3C is 1 or 2), loads and
 // runs fragment 67's code. Then creates the stage object, loads the shared archives, sets up the
@@ -687,7 +670,6 @@ extern void func_80008574(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_82100A40(void *);
-extern u8 D_82104170[];
 void func_82101648(s32 arg0) {
     func_82101420(arg0);
     func_80008574();
@@ -698,7 +680,6 @@ void func_82101648(s32 arg0) {
 
 extern void func_8210144C(u8 *, s32);
 extern void main_pool_push_state(s32);
-extern s32 D_82104174;
 s32 fragment25_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x50534C44);
     func_8210144C(D_82104170, arg0);
@@ -834,7 +815,6 @@ void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4) {
     return result;
 }
 
-extern u16 D_82104104[];
 extern void func_800226C0(s32);
 void *func_821019AC(void *arg0, void *arg1) {
     void *result;

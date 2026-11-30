@@ -1,7 +1,6 @@
 #include "global.h"
 
 #ifdef VERSION_US
-extern s16 D_82508F6E;
 s32 func_82500020(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_82508F6E != 0) {
@@ -20,7 +19,6 @@ s32 func_82500064(s32 arg0, s32 arg1) { switch (arg0) { case 0: D_82508F80 = arg
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82508790;
 extern f32 D_80088E50[];
 s32 func_8250008C(s32 arg0, u8 *arg1) {
     u16 *state;
@@ -53,7 +51,6 @@ s32 func_8250008C(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_82508794;
 extern f32 D_80088E50[];
 s32 func_82500120(s32 arg0, u8 *arg1) {
     u16 *state;
@@ -85,7 +82,6 @@ s32 func_82500120(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82508F6C;
 s32 func_825001B4(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_82508F6C != 0) {
@@ -100,11 +96,6 @@ s32 func_825001B4(s32 arg0, void *arg1) {
 
 #ifdef VERSION_US
 /* mkdraft:func_825001F8 begin */
-extern u8 *D_82508F84;
-extern u8 D_82508D12[];
-extern s16 D_82508F6A;
-extern s16 D_82508F74;
-extern Gfx D_82508760[];
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);

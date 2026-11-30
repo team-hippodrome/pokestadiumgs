@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 D_87E1A240[];
 extern void func_87E10EA8(s32);
 extern void func_87E10E64(s32);
 extern void func_87E10F2C(s32);
@@ -56,7 +55,6 @@ void func_87E0AB9C(void) {
     func_8004C8C0(425);
 }
 
-extern u8 D_87E1A200[];
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
@@ -98,7 +96,6 @@ extern void func_87E134C0(void);
 extern u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 extern s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
-extern f32 D_87E1A234[];
 
 // Clears the state word at arg0 + 0x0, creates a render entry with
 // func_87F0AEC0 (resource group 0x0F000000, 0xD0 by 0x56 extent, entry callback
@@ -312,7 +309,6 @@ extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern f32 D_80087E50[];
-extern f32 D_87E1B690;
 
 
 

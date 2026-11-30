@@ -31,8 +31,6 @@ void func_82900020(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_82911B00[];
-extern u8 D_82911B40[];
 void func_829000A0(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82911B00; }
 #endif
 
@@ -100,7 +98,6 @@ void func_82900254(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 arg4, s16 arg5, s
 #endif
 
 #ifdef VERSION_US
-extern f32 D_829173D0;
 s32 func_8290074C(f32 arg0) {
     s32 temp_v1;
 

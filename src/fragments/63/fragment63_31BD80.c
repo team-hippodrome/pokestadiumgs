@@ -9,7 +9,6 @@ extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern s32 D_87E1B468[];
 
 void func_87E18410(u8 *arg0) {
     s32 handle;
@@ -29,7 +28,6 @@ typedef struct {
 } Vec3f_87E18504;
 
 extern void *D_87F119DC;
-extern u32 *D_87E1EC90;
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 extern void func_87E13558(void *, f32, f32, f32, s32);
@@ -241,7 +239,6 @@ void func_87E18A14(u8 *arg0, s32 arg1, s32 arg2) {
     func_87E10F2C(-1);
 }
 extern u32 func_8003570C(void);
-extern u32 *D_87E1EC90;
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
 /* mkdraft:func_87E18B0C begin */

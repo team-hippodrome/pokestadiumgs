@@ -220,7 +220,6 @@ void func_841665D4(TrailPoolRecord *arg0) {
 }
 
 extern u32 func_841094EC(void);
-extern s16 D_841A4DB0;
 s32 TrailEffectPool_IsComplete(void) {
     s32 i;
     TrailPoolRecord *stream;
@@ -257,8 +256,6 @@ s32 TrailEffectPool_IsComplete(void) {
 }
 
 extern u8 *D_8418CA20[256];
-extern Gfx D_84187C30[];
-extern Gfx D_84187CC0[];
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_8007D454(void *, f32, f32, f32);
 // Draws the 26 pooled trails with texture D_8418CA20[arg1]: an unk014-scaled marker at each

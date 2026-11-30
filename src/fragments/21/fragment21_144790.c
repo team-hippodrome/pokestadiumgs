@@ -22,7 +22,6 @@ static F21Pair9004 sPair9004 = { 0 };
 static s32 sWord9008 = 0; // D_82509008, the saved default word (Fragment21_SetRecordDefaults arg0)
 
 s32 func_8004D690(s32);
-extern s32 *D_825087F0;
 
 void func_82504810(void) {
     *D_825087F0 = func_8004D690(0xD);
@@ -34,7 +33,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void *func_8004C874(s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
-extern s32 * D_825087F0;
 void func_8250483C(void) {
     s32 *temp_s4;
     s32 var_s0;
@@ -79,7 +77,6 @@ typedef struct {
     s16 cursor_index;
     s16 result_index;
 } Fragment21SelectionState;
-extern s32 * D_825087F0;
 s32 Fragment21_UpdateSelectionInput(void) {
     Fragment21SelectionState *context;
     s32 column;
@@ -186,7 +183,6 @@ s32 func_82504BA0(s32 *arg0, s32 arg1) {
     return 5;
 }
 
-extern u16 D_82508FF6;
 #pragma pack(1)
 struct Fragment21PackedWord { s32 value; };
 #pragma pack(0)
@@ -234,7 +230,6 @@ void func_82504D40(void *arg0, void *arg1) {
         *(struct Fragment21PackedWord *)((u8 *)arg0 + 0x20) = *(struct Fragment21PackedWord *)arg1;
     }
 }
-extern u16 D_82508FF6;
 void func_82504D94(void *arg0, s32 arg1) {
     if ((arg0 != NULL) && ((*(s16 *)((u8 *)(arg0) + (8))) == 2)) {
         (*(s16 *)((u8 *)(arg0) + (8))) = 5;
@@ -266,7 +261,6 @@ void func_82504D94(void *arg0, s32 arg1) {
 
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern s32 D_82508800;
 
 
 
@@ -293,7 +287,6 @@ void func_82504E38(void *arg0, void *arg1) {
 
 /* mkdraft:func_82504FB4 begin */
 extern f32 (*D_8160BD18)(f32);
-extern s32 D_82508804;
 extern void func_800226C0(s32);
 
 
@@ -326,7 +319,6 @@ void func_82504FB4(void *arg0, void *arg1) {
 
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern s32 D_82508808;
 
 typedef struct {
     s16 x;
@@ -359,7 +351,6 @@ void func_825050EC(void *arg0, void *arg1) {
 /* mkdraft:func_825052A0 begin */
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern s32 D_8250880C;
 
 typedef struct {
     u8 bytes[4];
@@ -395,7 +386,6 @@ void func_825052A0(void *arg0, void *arg1) {
 /* mkdraft:func_82505420 begin */
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern s32 D_82508810;
 typedef struct { u32 rgba; } Fragment21Rgba;
 
 
@@ -595,11 +585,9 @@ typedef struct F21TextOffsets {
     s16 x0, y0, x1, y1;
 } F21TextOffsets;
 extern F21TextOffsets D_8250900C;
-extern s16 D_82509014;
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern s16 D_82509016;
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8004C54C(s32, void *);
 extern void *func_8004C874(s32, s32);
@@ -673,7 +661,6 @@ void func_8250610C(Fragment21PoolNode *arg0) {
     func_800499EC();
 }
 
-extern s16 D_8250902A;
 void func_825064A4(Fragment21PoolNode *arg0) {
     F21TextOffsets *p;
     s16 y;
@@ -806,12 +793,6 @@ void Fragment21_SetRecordDefaults(void *arg0, s32 arg1, s32 arg2, s32 arg3,
     }
 }
 
-extern s32 D_82509024;
-extern s32 D_82509028;
-extern s32 D_8250902C;
-extern s32 D_82509030;
-extern s32 D_82509034;
-extern s32 D_82509038;
 void func_825069F0(void *arg0, s32 arg1, s32 arg2, void *arg3, void *arg4, void *arg5, void *arg6, void *arg7) {
     *(struct Fragment21PackedWord *)&D_82509024 = *(struct Fragment21PackedWord *)arg0;
     *(s16 *)((u8 *)&D_82508FF0 + 0x30) = arg1;
@@ -832,9 +813,6 @@ void func_82506AA4(s16 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void *Fragment21_FindFreeRecord(void);
-extern s16 D_82508FFA;
-extern s16 D_82508FFE;
-extern s16 D_82509000;
 // func_82505A64 packs these bytes into the RDP environment color.
 // func_82505420 interpolates the current color from a saved start and target.
 typedef struct {
@@ -876,8 +854,6 @@ void Fragment21_CreateType1Record(s32 arg0, Fragment21Color *arg1, s16 arg2, s16
 }
 
 /* mkdraft:func_82506BEC begin */
-extern s16 D_82508FFC;
-extern s16 D_82509002;
 
 
 void func_82506BEC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
@@ -958,8 +934,6 @@ void func_82506BEC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
 }
 /* mkdraft:func_82506BEC end */
 
-extern s16 D_82509020;
-extern s16 D_82509022;
 void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Color *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Fragment21Color *value;
     u8 *node;
@@ -997,7 +971,6 @@ void Fragment21_CreateType1RecordWithValues(s32 arg0, Fragment21Color *arg1, s16
     }
 }
 
-extern s16 D_82508FFC;
 extern void _bzero(s16 *, s32);
 extern void * Fragment21_FindRecord(s32, s32);
 void func_82506FB8(s32 arg0)
@@ -1159,7 +1132,6 @@ void func_82507250(void *arg0) {
     }
 }
 
-extern s32 D_82508814;
 void Fragment21_UpdateCloseTransition(void *context) {
     s16 primary_count;
     s16 secondary_count;
@@ -1261,11 +1233,6 @@ void Fragment21_UpdateContextAndRecords(void) {
     }
 }
 
-extern u16 D_82508FF6;
-extern s16 D_82509018;
-extern s16 D_8250901A;
-extern s16 D_8250901C;
-extern s16 D_8250901E;
 extern Gfx *D_800D0510;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_8250610C(Fragment21PoolNode *);
@@ -1363,7 +1330,6 @@ void func_82507AF4(void)
 
 extern void func_82504C50(void *arg0, s32 arg1);
 extern void * Fragment21_FindRecord(s32, s32);
-extern u16 D_82508FF6;
 void func_82507B18(void) {
     u16 *flag;
     void *temp_v0;
@@ -1380,10 +1346,6 @@ s32 func_82507B58(void) {
 }
 
 /* mkdraft:func_82507B6C begin */
-extern s16 D_82508FF2;
-extern s16 D_82508FF4;
-extern s16 D_82509004;
-extern s16 D_82509006;
 
 
 void func_82507B6C(s16 arg0, s16 arg1) {
@@ -1404,8 +1366,6 @@ s32 func_82507BBC(void) {
     return D_82508FF0.header.state == 4;
 }
 
-extern s16 D_82508FF2;
-extern s16 D_82508FF4;
 
 /* mkdraft:func_82507BD0 begin */
 void func_82507BD0(void) {
@@ -1421,9 +1381,6 @@ void func_82507BD0(void) {
 /* mkdraft:func_82507BD0 end */
 
 /* mkdraft:func_82507BFC begin */
-extern u16 D_82508FF6;
-extern s16 D_82508FF4;
-extern s16 D_82508FF8;
 
 
 void func_82507BFC(void) {
@@ -1440,9 +1397,6 @@ void func_82507BFC(void) {
 /* mkdraft:func_82507BFC end */
 
 /* mkdraft:func_82507C48 begin */
-extern s16 D_82508FF8;
-extern u16 D_82508FF6;
-extern s16 D_82508FF4;
 
 
 void func_82507C48(void) {

@@ -14,7 +14,6 @@ void Input_SetRepeatController(s32 value);
 extern void func_88001900();
 extern s32 D_880068B4;
 extern void Util_Free(s32);
-extern u32 D_882348F0;
 void func_8822AD4C(void) {
     if (D_88234660 != 0) {
         func_88220AD0(0x17C, 0x11F);
@@ -55,11 +54,7 @@ char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
 
 extern u8 D_88006020[];
 extern s32 D_8800EF54;
-extern u32 D_882348F0;
 extern s32 D_882345F4;
-extern u8 D_8823475C;
-extern s32 D_8823476C;
-extern u16 D_882347BC;
 extern s32 D_880068B4;
 extern volatile unsigned char D_8800ED50;
 extern void *func_8004B7A4(s32 arg0);
@@ -141,7 +136,6 @@ void func_8822B240(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_88234900;
 
 void func_8822B24C(void) {
     func_88001900();
@@ -160,7 +154,6 @@ void func_8822B284(void) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
 extern u8 *D_8800687C;
-extern char D_882344F0[];
 extern void func_880008B0(s16, s16, s16);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);

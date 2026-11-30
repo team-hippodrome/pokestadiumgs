@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 D_86C00350[];
 extern void fragment3_main(void *);
 extern void func_81A005F0(void *);
 extern void func_8005A0B4(s32);
@@ -108,7 +107,6 @@ M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern M2C_UNK D_1000000;
 extern M2C_UNK D_446E30;
 extern M2C_UNK D_447D00;
-extern s32 D_86C0036C;
 
 s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
     s32 sp24;
@@ -131,9 +129,6 @@ s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
     return 0;
 }
 s32 func_81A00074(u8 *, s32);
-extern s8 D_86C00320;
-extern s8 D_86C00330;
-extern s8 D_86C00340;
 s32 func_86C002C4(void) {
     s32 sp18;
     s32 temp_v0;

@@ -525,7 +525,6 @@ void Geo_NodeUpdateLights(S1_GraphNode *root) {
 }
 
 /* mkdraft:func_8003B350 begin */
-extern u8 D_1000D90[];
 extern void func_800390D8(Mtx *);
 extern void func_8003D888(s16, Mtx *);
 extern void func_8003A370(s32);

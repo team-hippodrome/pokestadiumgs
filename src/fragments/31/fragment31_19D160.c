@@ -13,7 +13,6 @@ void func_88229EE0(void) {
 
 extern void Util_Free(s32);
 extern s32 D_880068B4;
-extern s32 D_882348D0;
 
 void func_88229F08(void) {
     Input_SetRepeatController(D_80087200);
@@ -38,7 +37,6 @@ extern void func_8821C2F4(void);
 extern void func_88229F44(void);
 extern void func_8800225C(void *, s16, s16);
 extern void func_88002720(s16 *, u16, void *);
-extern s32 D_882348D0;
 // The record cache declared as EntryCache186690 in fragment31_189760.c: three
 // reference handles, the deck-entry count at 0xC, then 0x44-byte entries. Here the
 // state at D_882348D0 + 0x50 selects a references[] handle and the cursor at
@@ -53,7 +51,6 @@ typedef struct {
 } EntryCache186690;
 extern u8 *D_882347C4;
 extern u8 D_88234758[];
-extern u8 D_88006880[];
 #define CACHE ((EntryCache186690 *)D_882347C4)
 #define FLAGS ((u8 *)D_88234758)
 
@@ -142,7 +139,6 @@ extern s32 D_8800687C;
 //@{src/fragments/31/fragment31_189760.c}
 extern u8 *D_882347C4;
 // Three 3-byte rows of RGB text colors indexed by the draw loop below.
-extern u8 D_8823370C[];
 
 // D_882348D0 is the 0xB0-byte block that func_8822A534 allocates.
 

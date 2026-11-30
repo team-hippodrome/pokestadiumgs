@@ -2,12 +2,7 @@
 
 
 #ifdef VERSION_US
-extern s32 D_84190180;
-extern s32 D_84190184;
-extern s32 D_84190194;
 extern u8 *D_84190198;
-extern u8 *D_8419019C;
-extern u32 D_841901B8;
 void func_841086F0(arg0, arg1, arg2)
     s32 arg0;
     u8 *arg1;
@@ -33,9 +28,7 @@ void func_84108728(void) {
 }
 
 extern void func_841086F0();
-extern s32 D_84190194;
 extern u32 D_84190188;
-extern u32 D_841901B8;
 
 void func_8410874C(s32 arg0, s32 arg1, s32 arg2) {
     func_841086F0(arg0, arg1, arg2);
@@ -43,8 +36,6 @@ void func_8410874C(s32 arg0, s32 arg1, s32 arg2) {
     D_84190188 = 2;
     D_841901B8 = 1;
 }
-extern s32 D_84190194;
-extern u32 D_841901B8;
 void func_8410878C(s32 arg0, s32 arg1, s32 arg2) {
     D_84190194 = arg2;
     D_84190188 = 2;
@@ -105,9 +96,6 @@ void func_841088CC(s32 arg0) {
     }
 }
 
-extern s32 D_8419018C;
-extern s32 D_84190190;
-extern s32 D_841901A4;
 void func_8410890C(s32 arg0, s32 arg1) {
     D_8419018C = arg0;
     D_84190190 = 1;
@@ -125,7 +113,6 @@ void func_84108940(void *arg0, s32 arg1) {
     *(f32 *)((u8 *)arg0 + 0x8) = *(f32 *)(p + 0x8);
 }
 
-extern s32 D_84190180;
 void func_84108974(s32 arg0) {
     s32 one = 1;
     if ((D_841901A8 != 0) && (arg0 == one) && (one == D_84190188) && (D_84190180 == 0x5B)) {
@@ -138,7 +125,6 @@ extern void func_84105E3C(); extern void func_841003AC(); extern void func_84109
 
 /* mkdraft:func_84108A10 begin */
 extern float sqrtf(float value);
-extern u8 *D_8418C950;
 
 void func_84108A10(s32 arg0)
 {
@@ -163,7 +149,6 @@ void func_84108A10(s32 arg0)
 /* mkdraft:func_84108AF8 begin */
 extern s32 func_8411E1F8(s32);
 
-extern u8 *D_8418C950;
 
 
 
@@ -222,7 +207,6 @@ void func_84108AF8(u8 *arg0) {
 /* mkdraft:func_84108AF8 end */
 
 /* mkdraft:func_84108CE8 begin */
-extern u8 *D_8418C950;
 
 
 
@@ -268,7 +252,6 @@ void func_84108CE8(s32 arg0) {
 #endif
 
 M2C_UNK func_84100020(u8 *, M2C_UNK);             /* extern */
-extern u8 *D_8418C950;
 
 void func_84108E00(s32 arg0, s32 arg1) {
     s16 *temp_v1;
@@ -407,11 +390,6 @@ void func_84109118(s32 arg0) {
     }
 }
 
-extern u8 D_841901B4;
-extern s32 D_841901C0[8];
-extern s32 D_841901E0[8];
-extern s32 D_841901AC;
-extern u32 D_841901B0;
 
 void func_841091CC(void) {
     s32 index;
@@ -426,9 +404,6 @@ void func_841091CC(void) {
 }
 
 /* mkdraft:func_8410922C begin */
-extern s32 D_84183700[];
-extern s32 D_84183778[];
-extern s32 D_841837F0[];
 
 
 
@@ -510,7 +485,6 @@ void func_841093E8(void) {
 
 extern void func_84109394();
 extern void func_841093E8();
-extern s32 D_841901AC;
 void func_84109460(s32 arg0) {
     if (arg0 == 0) {
         if (D_841901AC == 0) {
@@ -532,7 +506,6 @@ s32 BattleAnim_GetSecondaryOwnerSpecies(void) {
     return func_8411EF5C(D_84190198);
 }
 
-extern u32 D_841901B0;
 void func_841094D4(u32 arg0) {
     D_841901B0 = arg0;
 }
@@ -546,7 +519,6 @@ u32 func_841094EC(void) {
 }
 
 extern u32 func_8411EE54(u8 *arg0);
-extern f32 D_84188E20;
 f32 func_841094F8(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -556,7 +528,6 @@ f32 func_841094F8(void) {
     return var_ft1 * D_84188E20;
 }
 
-extern f32 D_84188E24;
 f32 func_84109544(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -566,8 +537,6 @@ f32 func_84109544(void) {
     return var_ft1 * D_84188E24;
 }
 
-extern u8 *D_8419019C;
-extern f32 D_84188E28;
 f32 func_84109590(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -578,7 +547,6 @@ f32 func_84109590(void) {
 }
 
 extern u32 func_8411E358(s32 arg0, s32 arg1);
-extern f32 D_84188E2C;
 f32 func_841095DC(void) {
     f32 var_ft1;
     u32 temp_v0;
@@ -680,7 +648,6 @@ void func_841098FC(ParticleVec3f *arg0) {
 }
 /* mkdraft:func_841098FC end */
 
-extern s32 D_8419018C;
 extern s32 func_8411E46C(u8 *, s32);
 extern s32 func_8411E580(u8 *, s32);
 extern s32 func_8411ED40(u8 *, s32);

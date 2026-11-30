@@ -8,12 +8,6 @@ typedef struct Fragment35Rgba {
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80001FF0(void);
-extern s32 D_886018A8;
-extern s32 D_886018AC;
-extern s32 D_886018B0;
-extern s32 D_886018B4;
-extern s8 D_886018B8;
-extern s8 D_886018B9;
 void func_88600270(void) {
     func_8004C8C0(2);
     D_886018A8 = func_8004C990(2, 0);
@@ -24,7 +18,6 @@ void func_88600270(void) {
     D_886018B9 = (s8)((u32)(((f32)func_80001FF0() * 0.5f) / 2));
 }
 
-extern u8 D_88601510[];
 s32 func_8860043C(s32 arg0) { u8 *table = D_88601510; s32 i = 0; do { if (table[i] == arg0) return i; i++; i &= 0xFF; } while (i < 0x12); }
 
 void func_8860047C(void) { extern Fragment35Rgba D_88601914; extern f32 D_886018D0[]; extern f32 D_886018E0[]; extern Fragment35Rgba D_88601918; D_886018D0[0] = D_88601914.r; D_886018D0[1] = D_88601914.g; D_886018D0[2] = D_88601914.b; D_886018E0[0] = D_88601918.r; D_886018E0[1] = D_88601918.g; D_886018E0[2] = D_88601918.b; }
@@ -42,8 +35,6 @@ void func_88600578(void) {
     D_88601918.b = (s32)(D_886018E0[2] + (D_886018E0[2] > 0.0f ? 0.5f : -0.5f));
 }
 
-extern f32 D_886018F0[];
-extern f32 D_88601900[];
 void func_886006B8(s32 arg0, u8 arg1) {
     f32 temp;
     f32 temp2;
@@ -71,10 +62,6 @@ void func_886006B8(s32 arg0, u8 arg1) {
     }
 }
 
-extern s32 D_886018BC;
-extern u8 D_886018C0;
-extern f32 D_88601924;
-extern f32 D_88601928;
 typedef struct Fragment35TexturePair {
     s32 first;
     s32 second;
@@ -92,8 +79,6 @@ typedef struct Fragment35TypePreview {
 extern Fragment35TypePreview D_88601524[];
 extern Fragment35TexturePair D_88601930;
 extern s8 D_886018A0, D_886018A1, D_886018A2, D_886018A3;
-extern s32 D_8860190C;
-extern u8 D_88601910;
 extern s8 D_8860191C, D_8860191D, D_8860191E, D_8860191F;
 extern s8 D_88601920, D_88601921, D_88601922, D_88601923;
 extern s32 D_886018C4, D_886018C8;
@@ -220,10 +205,6 @@ typedef struct Fragment35TextureHeader {
     u16 unk_06;
 } Fragment35TextureHeader;
 extern Gfx *D_800D0510;
-extern Gfx D_886017B0[];
-extern s32 D_886017AC;
-extern s32 D_88601934;
-extern s8 *D_88601500[4];
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);

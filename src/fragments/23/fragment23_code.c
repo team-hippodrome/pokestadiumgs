@@ -3,12 +3,7 @@
 
 #ifdef VERSION_US
 /* mkdraft:func_82A00020 begin */
-extern u8 D_82A019C8[];
-extern u8 D_82A01990[];
 extern f32 D_80087E50[];
-extern s16 D_82A018A8;
-extern s16 D_82A018AC;
-extern u32 D_82A018B0;
 
 
 
@@ -71,7 +66,6 @@ void func_82A00020(void)
 
 extern s32 func_800506A4(u8 *);
 extern void func_80050578(u8 *, s32);
-extern s32 D_82A01898[];
 s32 func_82A00178(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
         func_80050578(arg1, D_82A01898[guRandom() & 3]);
@@ -140,9 +134,6 @@ void func_82A001DC(x0, y0, x1, y1)
 }
 
 
-extern s16 D_82A01998;
-extern s16 D_82A0199A;
-extern u8 D_82A01A0A[];
 
 // One 0x10-byte record per D_82A01990 slot in D_82A019C8.
 typedef struct {
@@ -199,8 +190,6 @@ s32 func_82A005D8(s32 arg0, u8 *arg1) {
 
 s32 func_82A00784(s32 arg0, u8 *arg1) { if (arg0 == 0) { (*(u16 *)((u8 *)arg1 + 2)) &= 0xFFFD; } return 0; }
 
-extern u8 D_82A01990[];
-extern u8 D_82A01A0A[];
 s32 func_82A007A0(s32 arg0, u8 *arg1) {
     void *entry;
     u8 unused[4]; // FAKE: never used; without it the function does not match (diff score 34)
@@ -223,8 +212,6 @@ s32 func_82A007A0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u8 D_82A019C8[];
-extern u8 D_82A01A0A[];
 s32 func_82A0083C(s32 arg0, void *arg1) {
     s32 index;
     u8 *entry;
@@ -252,9 +239,6 @@ typedef struct F23TextOrigin {
 
 static F23TextOrigin sTextOrigin[1] = { 0 };
 
-extern s32 D_82A018B4;
-extern u8 D_82A01990[];
-extern s32 D_82A01994;
 extern s32 func_800472B8(s32);
 extern s32 func_800472E0(u8 *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
@@ -374,8 +358,6 @@ s32 func_82A00A90(void *arg0) {
 }
 
 /* mkdraft:func_82A00ABC begin */
-extern u8 D_82A01A09;
-extern s8 D_82A01A08;
 extern s32 func_82A00A04(s32, s32);
 extern s32 func_82A00A90(void *);
 
@@ -425,7 +407,6 @@ s32 func_82A00ABC(s32 arg0, u8 *arg1) {
 s32 func_800060E8();
 s8 func_8005D8CC(s32);
 s8 func_8005D92C(s32);
-extern s8 D_82A01A08;
 
 void func_82A00BF4(void)
 {
@@ -452,7 +433,6 @@ void func_82A00BF4(void)
   }
   while (var_s0 != 4);
 }
-extern u8 D_82A01A18[];
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32 *);
 extern s32 main_pool_get_available(void);
@@ -532,7 +512,6 @@ void func_82A00C84(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_82A018B8[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -568,9 +547,6 @@ void func_82A01098(void) {
         row_y += 32;
     } while (row != 4);
 }
-extern u32 D_82A01900;
-extern u8 D_82A01904[];
-extern u8 D_82A0190C[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -637,11 +613,6 @@ extern s32 func_80008648(void);
 extern void func_82A011E4(s16, s16, s32, Gfx **);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern s16 D_82A01998;
-extern s16 D_82A0199A;
-extern u8 *D_82A019B8;
-extern u8 *D_82A019BC;
-extern u8 *D_82A019C0;
 void func_82A015C0(void) {
     BgStage_DrawFrame();
     func_82A01098();

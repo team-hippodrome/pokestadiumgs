@@ -4,10 +4,6 @@
 #ifdef VERSION_US
 extern void func_8004C8C0(s32);
 s32 func_8004C990(s32, s32);
-extern s32 D_829188F8;
-extern s32 D_829188FC;
-extern s32 D_82918900;
-extern s32 D_82918904;
 void func_82902920(void) {
     func_8004C8C0(2);
     D_829188F8 = func_8004C990(2, 0);
@@ -40,23 +36,8 @@ typedef struct unk_D_82911E50 {
 } unk_D_82911E50; // size = 0x24
 
 extern unk_D_82911E50 D_82911E50[];
-extern s8 D_829188F0;
-extern s8 D_829188F1;
-extern s8 D_829188F2;
-extern s8 D_829188F3;
-extern u8 D_82918960;
 extern unk_D_82911E50_Bytes D_82918964;
 extern unk_D_82911E50_Bytes D_82918968;
-extern s8 D_8291896C;
-extern s8 D_8291896D;
-extern s8 D_8291896E;
-extern s8 D_8291896F;
-extern s8 D_82918970;
-extern s8 D_82918971;
-extern s8 D_82918972;
-extern s8 D_82918973;
-extern f32 D_82918974;
-extern f32 D_82918978;
 extern unk_D_82911E50_Pair D_82918980;
 // Clears D_829188F0-D_829188F3 and copies record arg0 of D_82911E50 into the
 // globals D_82918960-D_82918980.
@@ -86,9 +67,6 @@ void func_8290299C(u8 arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern Gfx D_82911F70[];
-extern s32 D_82918984;
-extern s8 *D_82911E40[4];
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -158,8 +136,6 @@ void func_82902AC0(u8 arg0) {
 /* mkdraft:func_82902EC0 begin */
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern void func_82902AC0(u8);
-extern f32 D_82918974;
-extern f32 D_82918978;
 
 
 

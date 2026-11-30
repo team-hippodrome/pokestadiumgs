@@ -8,7 +8,6 @@ struct PoolBlock3280 { PoolBlock3280 *prev; PoolBlock3280 *next; PoolFunc3280 fu
 typedef struct PoolState3280 { s32 freeSpace; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; struct PoolState3280 *prev; } PoolState3280;
 typedef struct Pool3280 { OSMesg msgs[1]; OSMesgQueue queue; s32 available; PoolBlock3280 *start; PoolBlock3280 *end; PoolBlock3280 *listHeadL; PoolBlock3280 *listHeadR; PoolState3280 *mainState; } Pool3280;
 extern u8 D_800CCDB0[];
-extern OSMesgQueue D_800CCDB4;
 #define POOL3280 (*(Pool3280 *)D_800CCDB0)
 #define POOL_ALIGN16(v) (((v) + 0xF) & ~0xF)
 void main_pool_init(void *arg0, void *arg1) {
@@ -154,7 +153,6 @@ u8 *main_pool_realloc(u8 *arg0, u32 arg1)
   return newaddr;
 }
 
-extern s32 D_800CCDCC;
 s32 main_pool_get_available(void) {
     s32 value = D_800CCDCC - 0x10;
 

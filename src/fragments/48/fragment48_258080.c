@@ -14,7 +14,6 @@ void func_87C02080(u8 *arg0, f64 arg3, u8 *arg4) {
     out[3] = (((in[0] * in[0]) + (in[1] * in[1])) * out[0]) / 12.0;
 }
 
-extern f64 D_87C03DF0;
 void func_87C02138(u8 *arg0, f64 arg3, f64 arg4) {
     f64 temp_fv0;
 
@@ -62,7 +61,6 @@ extern void func_87C02C30(u8 *, void *, void *);
 // FAKE: func_87C00438 is defined as returning void in fragment48_256020.c; this
 // local prototype overrides it because the call site here consumes an f64 result.
 extern f64 func_87C00438(void *, void *, void *, void *);
-extern f64 D_87C03DF8;
 
 
 

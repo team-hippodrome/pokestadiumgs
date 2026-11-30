@@ -18,7 +18,6 @@ Vec3f84105880 *func_84105880(Vec3f84105880 *arg0, Vec3f84105880 arg1, Vec3f84105
     return arg0;
 }
 
-extern u8 *D_84190114;
 void BattleAnim_GetPointAlongCameraRay(u8 *arg0, f32 arg1) {
     *(f32 *)(arg0 + 0) = arg1 * *(f32 *)(D_84190114 + 0x58) + *(f32 *)(D_84190114 + 0x40);
     *(f32 *)(arg0 + 4) = arg1 * *(f32 *)(D_84190114 + 0x5C) + *(f32 *)(D_84190114 + 0x44);
@@ -73,7 +72,6 @@ void func_84105B7C(u8 *arg0) {
     *(s16 *)arg0 = *(s16 *)(D_84190114 + 0x72);
 }
 
-extern u8 D_84190098[];
 extern void MtxF_Copy(u32 *, u32 *);
 extern void ParticleMath_CopyVec3f(f32 *, f32 *);
 

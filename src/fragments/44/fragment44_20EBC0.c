@@ -90,14 +90,9 @@ void func_8AF20A78(void *arg0, u8 *destination) {
 }
 
 /* mkdraft:func_8AF20B7C begin */
-extern u8 *D_8AF279A0;
-extern void *D_8AF39940;
-extern s32 D_8AF39560;
 extern s32 D_8AF39840;
 extern s32 D_8AF398B8;
 extern s32 D_8AF39930;
-extern s32 D_8AF39948;
-extern s32 D_8AF39640;
 extern s32 D_8AF2BE28;
 extern s16 D_8AF37798;
 extern u8 D_8AF37799;
@@ -194,8 +189,6 @@ M2C_UNK func_8AC0686C(M2C_UNK *, s16);              /* extern */
 M2C_UNK func_8AF00130(M2C_UNK);                     /* extern */
 s32 func_8AF0326C(u8 *);                          /* extern */
 extern u8 *D_8AF263C0;
-extern u8 *D_8AF279A0;
-extern u16 D_8AF2BDC6;
 extern M2C_UNK D_8AF39840;
 extern M2C_UNK D_8AF398B8;
 extern M2C_UNK D_8AF39930;

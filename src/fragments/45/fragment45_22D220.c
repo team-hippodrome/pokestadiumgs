@@ -1,7 +1,6 @@
 #include "global.h"
 
 extern void *D_80087200;
-extern u16 D_8AB1268E;
 extern void func_8AB00B78(s32);
 
 #ifdef VERSION_US
@@ -38,52 +37,12 @@ extern void func_8AB01C04(void);
 extern s32 TextNumber_DrawCallback(void *);
 extern void func_8AC033B8(void);
 
-extern void *D_8AB16A40;
-extern u16 *D_8AB16A48[4];
-extern u8 *D_8AB16C98[];
-extern u16 *D_8AB16C20[];
-extern u16 *D_8AB16C30;
-extern void *D_8AB16CB8;
-extern void *D_8AB16A58;
 extern void *D_8AB11D00;
 extern void *D_8AB12688;
-extern void *D_8AB16CA8;
-extern u8 D_8AB16C38[];
-extern u8 D_8AB16C68[];
-extern u8 *D_8AB16B60;
-extern u8 *D_8AB16B64;
-extern u8 *D_8AB16B68;
-extern u8 *D_8AB16B6C;
-extern u8 *D_8AB16B70[4];
-extern u8 *D_8AB16B74;
-extern u8 *D_8AB16B78;
-extern u8 *D_8AB16B7C;
-extern void *D_8AB16B8C;
-extern u8 *D_8AB16CB0;
-extern void *D_8AB16B9C;
-extern s32 D_8AB16BA0;
 extern s16 D_8AB12690;
-extern s32 D_8AB16CB4;
-extern s32 D_8AB16CBC;
-extern s32 D_8AB16CC4;
-extern s16 D_8AB16CAC;
-extern u8 D_8AB11284[];
 extern u8 D_8AB16508[];
-extern u8 D_8AB12CB0[];
-extern u8 *D_8AB11D0C;
-extern s16 D_8AB12CB2;
-extern s16 D_8AB12D46;
-extern s16 D_8AB12DDA;
-extern s16 D_8AB12E6E;
 extern s32 D_8AB12BA8;
 extern u8 D_8AB126A8[];
-extern u8 D_8AB16A60[];
-extern u8 *D_8AB16B80;
-extern u8 *D_8AB16B84;
-extern u8 *D_8AB16B88;
-extern u8 *D_8AB16B90;
-extern u8 *D_8AB16B94;
-extern u8 *D_8AB16B98;
 
 
 
@@ -277,7 +236,6 @@ s32 func_8AB0896C(s32 arg0) {
     return arg0;
 }
 
-extern void *D_8AB16A40;
 extern void func_800503A4(u8 *arg0);
 extern s32 func_8AB09A28(s32 arg0);
 // Unprototyped on purpose: the file's own matched definition is
@@ -382,7 +340,6 @@ extern void func_8AB04AE4(void);
 extern s32 func_8AB08DBC(s32);
 s32 func_8AB08C6C(s32 arg0) { s32 result = 0x13; switch (arg0) { case 0: func_8AB04AE4(); break; case 1: if (StageContext_GetFadeMode() == 0) result = func_8AB08DBC(0); break; } return result; }
 
-extern s16 D_8AB16CC8;
 extern s32 func_8AB08D3C(s32);
 s32 func_8AB08CD0(s32 arg0) { s32 result = 0x15; s16 *p; p = &D_8AB16CC8; switch (arg0) { case 0: *p = 0; break; case 1: if (*p >= 0xA) func_8AB08D3C(0); *p += 1; break; } return result; }
 
@@ -418,18 +375,14 @@ extern void func_8AB00B78(s32);
 extern s32 func_8AB08F58(s32);
 extern void func_8AC063AC(void *, u16);
 extern void func_8AC06400(void *, void *);
-extern s32 D_8AB11280;
 extern void *D_8AB11D00;
 extern void *D_8AB12688;
-extern u16 D_8AB1268E;
 extern s16 D_8AB1269C;
 extern s32 D_8AB12BA8;
 extern s32 D_8AB12CBC;
 extern s32 D_8AB12D50;
 extern s32 D_8AB12DE4;
 extern s32 D_8AB12E78;
-extern void *D_8AB16B9C;
-extern s32 D_8AB16BA0;
 
 s32 func_8AB08DBC(s32 arg0) {
     u16 temp_v0; /* unused; its 0x1C home slot places result at 0x18 as in the original frame */
@@ -469,9 +422,6 @@ s32 func_8AB08DBC(s32 arg0) {
     }
     return result;
 }
-extern u8 *D_8AB16CB0;
-extern s16 D_8AB16C18;
-extern s32 D_8AB16CC4;
 extern s32 func_8AB090B8(s32);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
@@ -524,15 +474,6 @@ extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00BA4();
 extern u8 D_8AB126A8[];
 extern void *D_8AB11D00;
-extern s16 D_8AB12694;
-extern s16 D_8AB12698;
-extern s32 D_8AB11280;
-extern s32 D_8AB16CC0;
-extern s16 D_8AB16CCA;
-extern s32 D_8AB16CB4;
-extern s32 D_8AB16CBC;
-extern void *D_8AB16A58;
-extern u8 *D_8AB16C98[];
 extern s32 func_8AB09A28(s32);
 
 
@@ -592,11 +533,7 @@ s32 func_8AB090B8(s32 mode) {
     return delay;
 }
 
-extern u8 D_8AB16A60[];
-extern s16 D_8AB16CCC;
-extern s16 D_8AB16CCE;
 extern u32 D_8AB1268C;
-extern s8 *D_8AB1129C;
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern void func_8AB00BA4(s32, s32, s32);
 s32 func_8AB092F4(void) {
@@ -639,12 +576,6 @@ void func_8AB09418(u8 *arg0) {
     *(s16 *)(arg0 + 0x10) = 1;
 }
 
-extern u8 D_8AB12CB0[];
-extern u16 *D_8AB16C20[];
-extern u8 *D_8AB16C98[];
-extern s16 D_8AB16CD0;
-extern s16 D_8AB16CD2;
-extern s16 D_8AB1269A;
 extern void *D_80087204;
 extern void *D_80087208;
 extern void *D_8008720C;
@@ -775,10 +706,7 @@ void func_8AB09428(void) {
     func_8AB04038();
 }
 
-extern u8 D_8AB12CB0[];
-extern s16 D_8AB16CAC;
 extern s32 func_8AB0A074(s32);
-extern u8 * D_8AB11D0C;
 s32 func_8AB099BC(s32 arg0) {
     s32 i;
     u8 *ptr;
@@ -807,12 +735,6 @@ extern void func_8004C594(s32, s32);
 extern s32 func_8AB09BD8(s32);
 extern s32 func_8AB09E28(s32);
 extern s32 func_8AB099BC(s32);
-extern s16 D_8AB16CCC;
-extern s16 D_8AB16CCE;
-extern s16 D_8AB16CD0;
-extern s32 D_8AB16CB4;
-extern void *D_8AB16A58;
-extern u8 D_8AB16A60[];
 
 s32 func_8AB09A28(s32 arg0) {
     s32 result;
@@ -877,9 +799,6 @@ s32 func_8AB09A28(s32 arg0) {
 /* mkdraft:func_8AB09A28 end */
 
 extern s16 D_8AB1269C;
-extern s16 D_8AB16CD0;
-extern s16 D_8AB16CD2;
-extern s32 D_8AB16CD4;
 extern void func_8AB01728(void);
 extern void func_8AB09428(void);
 extern s32 func_80001FF0(void);
@@ -927,7 +846,6 @@ s32 func_8AB09BD8(s32 arg0) {
 }
 
 extern u8 D_80088E50[];
-extern u16 *D_8AB16C20[];
 extern s32 StageContext_GetFadeMode(void);
 extern void func_8AB04AE4(void);
 extern s32 func_8AB06718(s32);
@@ -947,7 +865,6 @@ void func_8AB09DCC(void *arg0, s32 arg1) {
     }
 }
 
-extern s16 D_8AB16CD8;
 extern s32 func_8AB09FC4(s32);
 // Close to TextMode8_HandleRowCleanupState (fragment45_2324B0.c); returns state 27, counts in
 // D_8AB16CD8, updates rows with func_8AB09DCC, sets D_8AB16CB4, and returns
@@ -1005,9 +922,6 @@ s32 func_8AB09FBC(void) {
     return 0x1C;
 }
 
-extern s16 D_8AB16CDA;
-extern s16 D_8AB12698;
-extern s32 D_8AB16CBC;
 extern void func_8AB01FBC(void);
 extern void func_8AB03ED4(void);
 extern void func_8AB012A4(void);
@@ -1039,7 +953,6 @@ s32 func_8AB09FC4(s32 arg0)
     return result;
 }
 
-extern s16 D_8AB16CDC;
 extern void Audio_PlayDefaultSound(u16);
 extern s32 func_8AB0A720(s32);
 s32 func_8AB0A074(s32 arg0) {
@@ -1071,13 +984,6 @@ s32 func_8AB0A074(s32 arg0) {
     return result;
 }
 
-extern u8 *D_8AB16B80;
-extern u8 *D_8AB16B84;
-extern u8 *D_8AB16B88;
-extern u8 *D_8AB16B90;
-extern u8 *D_8AB16B94;
-extern u8 *D_8AB16B98;
-extern s16 D_8AB16CDE;
 extern void func_8AB00B98(u8 *, u32);
 void func_8AB0A1A4(void) {
     (*(u16 *)((u8 *)(D_8AB16B80) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AB16B80) + (2))) & 0xFFFE);
@@ -1103,39 +1009,12 @@ void func_8AB0A1A4(void) {
 }
 
 /* mkdraft:func_8AB0A2D8 begin */
-extern s16 D_8AB126A0;
-extern s16 D_8AB12CB4;
 extern s32 D_8AB13F28;
 extern void TextReference_BuildModeSelection(void);
 extern void func_800226C0(s32);
 extern void func_8AB005B0(void);
 extern void func_8AB01288(void);
 
-extern s16 D_8AB12CB2;
-extern s32 D_8AB12CB8;
-extern s16 D_8AB12CC0;
-extern s16 D_8AB12D46;
-extern s16 D_8AB12D48;
-extern s32 D_8AB12D4C;
-extern s16 D_8AB12D54;
-extern s16 D_8AB12DDA;
-extern s16 D_8AB12DDC;
-extern s32 D_8AB12DE0;
-extern s16 D_8AB12DE8;
-extern s16 D_8AB12E6E;
-extern s16 D_8AB12E70;
-extern s32 D_8AB12E74;
-extern s16 D_8AB12E7C;
-extern void *D_8AB16B8C;
-extern void *D_8AB16C24;
-extern void *D_8AB16C28;
-extern void *D_8AB16C2C;
-extern u8 *D_8AB16C98[];
-extern void *D_8AB16C9C;
-extern void *D_8AB16CA0;
-extern void *D_8AB16CA4;
-extern s32 D_8AB16CC0;
-extern s32 D_8AB16CE0;
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -1269,17 +1148,7 @@ s32 func_8AB0A2D8(s32 arg0) {
 
 /* mkdraft:func_8AB0A720 begin */
 extern void *D_8AB11D00;
-extern void *D_8AB16A58;
-extern u8 *D_8AB16C98[];
-extern void *D_8AB16C9C;
-extern void *D_8AB16CA0;
-extern void *D_8AB16CA4;
-extern s16 D_8AB16CAC;
-extern u16 *D_8AB16C20[];
-extern s32 D_8AB16CC0;
-extern s16 D_8AB16CE4;
 extern u8 D_8AB126A8[];
-extern s16 D_8AB126A0;
 extern void func_8004C54C(s32, s32);
 extern void func_80021ED8(s32);
 extern s32 func_8AB00618(void);
@@ -1342,7 +1211,6 @@ s32 func_8AB0A720(s32 arg0) {
 }
 /* mkdraft:func_8AB0A720 end */
 
-extern s16 D_8AB16CE6;
 extern s32 func_8AB0A2D8(s32);
 s32 func_8AB0A8D4(s32 arg0) { s32 result = 0x21; s16 *count = &D_8AB16CE6; switch (arg0) { case 0: *count = 0; break; case 1: if (*count >= 0x1F) result = func_8AB0A2D8(0); *count = *count + 1; break; } return result; }
 #endif

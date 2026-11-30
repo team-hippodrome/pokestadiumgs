@@ -4,7 +4,6 @@
 #ifdef VERSION_US
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
 
-extern u8 D_80094CF8;
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern s32 process_geo_layout(s32, void *);
@@ -334,7 +333,6 @@ extern s32 func_800427B8(s32);
 extern s32 func_800428F8(s32);
 extern s32 func_80041FD0(s32, u16, Adj44300, s32);
 extern Adj44300 func_8003F5AC(u8 *);
-extern s16 D_80094D80;
 
 
 

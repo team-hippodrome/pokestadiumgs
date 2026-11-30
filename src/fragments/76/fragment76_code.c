@@ -17,7 +17,6 @@ void func_8F700020(void) {
 }
 
 #ifdef VERSION_US
-extern s32 D_8F7023B0;
 extern u16 D_8F702288, D_8F70228C;
 extern char D_8F7022A0[], D_8F7022A4[], D_8F7022AC[], D_8F7022B4[], D_8F7022BC[], D_8F7022C4[], D_8F7022CC[];
 extern void func_800495F8(s32, s32, s32, const char*, ...);
@@ -66,13 +65,11 @@ void func_8F700028(void* opaque) {
 extern F76MenuEntry D_8F701358[];
 extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 extern s32 D_8F701350, D_8F701354;
-extern char D_8F7022D4[];
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800499EC(void);
 extern void func_8F700028(void* opaque);
-extern s32 D_8F7023B4;
 void func_8F700420(void) {
     s32 index;
 
@@ -99,7 +96,6 @@ void func_8F700420(void) {
 
 #ifdef VERSION_US
 extern u8 D_15833A0[];
-extern u8 D_8F702368;
 extern void Dma_CopyChunks(u8 *, u8 *, u8 *);
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 
@@ -120,7 +116,6 @@ void func_8F70058C(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8F702361;
 void func_8F7005D8(void* opaque, s32* result) {
     F76MenuEntry* entry = opaque;
     switch (entry->kind) {
@@ -192,7 +187,6 @@ void func_8F7007B8(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_8F7023BC;
 s32 func_8F700858(void *arg0) {
     if (*(u16 *)((u8 *)arg0 + 8) & 0x200) {
         D_8F7023BC = 0xB;
@@ -474,7 +468,6 @@ void func_8F700F90(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F7023B8;
 extern void func_8F70058C(u8);
 void func_8F700FD8(void) {
     s32 temp_v0;
@@ -596,8 +589,6 @@ void func_8F7011C8(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8F702360;
-extern u8 D_8F7023AC;
 void func_8F701224(void) {
     u8 value;
     D_8F7023B0 = 0;

@@ -169,7 +169,6 @@ extern void func_826020C0(void *);
 extern void func_82602A0C(void);
 extern void RecordSelection_InitializeDisplayContext(u8 *);
 extern void RecordSelection_RunPhaseLoop(void);
-extern u8 D_82615A80[];
 
 // Fragment entry: push the 'EYEC' pool state, run the 'mprc' phase loop until it
 // reports phase 3, then tear the display down and return the selection result.

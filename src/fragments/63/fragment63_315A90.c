@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 extern void *D_87F119DC;
-extern u8 D_87E1AC24[];
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 extern void func_87F0D1A8(void *, void *, s32, s32, s32);
 void func_87E12120(void) {
@@ -71,7 +70,6 @@ void func_87E121AC(s32 arg0, s32 arg1) {
         func_8003CD84();
     }
 }
-extern u32 D_87E1AB64;
 extern s32 func_8004C990(s32, s32);
 extern void *func_87F025B8(void *, void (*)(void));
 extern s32 func_87F08E3C(s32, s32);
@@ -129,8 +127,6 @@ void func_87E123B8(s32 arg0) {
     }
 }
 
-extern u8 D_87E1B9D8;
-extern u8 D_87E1AB30;
 extern s32 process_geo_layout(s32, s32 *);
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E12568(s32 arg0) {
@@ -248,7 +244,6 @@ void func_87E127B8(void *arg0, s32 arg1, void **arg2, void **arg3) {
     }
 }
 
-extern u32 D_87E1ABC4;
 extern void func_87E126D4(s32, void *, s32, s32, s32);
 void func_87E127FC(s32 arg0) {
     func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
@@ -328,7 +323,6 @@ loop:
     }
 }
 
-extern u32 D_87E1AB64;
 void func_87E12BE8(s32 arg0) {
     func_87E126D4(arg0, &D_87E1AB64, 0, 15, 8192);
 }

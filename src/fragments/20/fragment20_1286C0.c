@@ -8,8 +8,6 @@ void func_826005F0(s32 arg0) {
     D_82615330 = arg0;
 }
 
-extern char D_826157D0[];
-extern char D_826157D8[];
 extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);

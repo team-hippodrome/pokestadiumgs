@@ -317,7 +317,6 @@ s32 Sched_TryYieldActiveTask(void) {
 
 #ifdef VERSION_US
 extern S1_unk_D_800AA660 *D_800CDA30;
-extern s16 D_800CDA58;
 extern void func_80064DF4(void);
 extern void Audio_StopProcessing(void);
 void Sched_HandlePreNMI(void) {
@@ -424,8 +423,6 @@ void Sched_HandleRdpEvent(void) {
 #endif
 
 #ifdef VERSION_US
-extern OSMesgQueue D_800CDA10;
-extern u8 D_800CD9D0[];
 extern void func_800051B0(void);
 extern void Sched_HandleRspEvent(void);
 void func_800053D4(void *arg0) {
@@ -467,7 +464,6 @@ void func_800053D4(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_800CD9D0[];
 extern void func_800053D4(void *);
 void Thread3_CreateThread(void) {
     D_800CD020[0xA10 / 4] = 0;
@@ -519,7 +515,6 @@ void func_800055B0(S1_unk_D_800AA660 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern OSMesgQueue D_800CDA10;
 void Sched_SubmitTask(void *arg0, s32 arg1) {
     s32 taskType;
 

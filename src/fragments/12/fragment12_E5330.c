@@ -3,13 +3,11 @@
 
 #ifdef VERSION_US
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
-extern u8 *D_81407BB0;
 void func_81400020(s32 arg0) {
     func_81600A34((void *)arg0, D_81407BB0, 0, 0, 0, 0x280, 0x1E0);
     func_81600A34((void *)arg0, D_81407BB0 + 1, 1, 0, 0x1A1, 0x230, 0x3F);
 }
 
-extern u8 *D_814077AC;
 extern s32 func_81600DA8(void *, void *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
 extern void Fragment12_DrawScrollingFooter(s32, s32);
@@ -31,8 +29,6 @@ extern void MainPool_FinalizeAllocation(s32);
 extern void func_81406AAC(s32 *, s32);
 extern void func_81406EA8(s32 *);
 s32 func_81600E28(s32, s32, s32);
-extern s32 D_814077A0;
-extern u8 D_81407BB8;
 void func_81400124(void) {
     s32 sp1C;
     s32 temp_v0;
@@ -49,8 +45,6 @@ extern void func_80008648();
 extern void BgStage_DrawFrame();
 extern void func_81400098(s32);
 extern void func_81407118(u8 *, s32);
-extern s32 D_814077B4;
-extern s32 D_814077B8;
 void func_81400194(void) {
     s32 temp_v0;
 
@@ -67,7 +61,6 @@ void func_81400194(void) {
     func_80008648();
 }
 
-extern s32 D_814077A8;
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 extern s32 func_81407258(u8 *);
@@ -189,7 +182,6 @@ extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 D_814077A4;
 extern s32 func_81400398(void *);
 s32 fragment12_main(s32 arg0, s32 arg1) {
     s32 sp24;
@@ -220,8 +212,6 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
     return D_814077A8;
 }
 
-extern u8 *D_814077C0;
-extern u8 *D_814077D0[];
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -243,31 +233,6 @@ M2C_UNK func_800476FC(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_80047738(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
 u8 *func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
-extern u8 *D_814077C4;
-extern u8 *D_814077C8;
-extern u8 *D_814077CC;
-extern u8 *D_814077D4;
-extern u8 *D_814077D8;
-extern u8 *D_814077DC;
-extern u8 *D_814077E0;
-extern u8 *D_814077E4;
-extern u8 *D_814077E8;
-extern u8 *D_814077EC;
-extern u8 *D_814077F0;
-extern u8 *D_814077F4;
-extern u8 *D_814077F8;
-extern u8 *D_814077FC;
-extern u8 *D_81407800;
-extern u8 *D_81407804;
-extern u8 *D_81407808;
-extern u8 *D_8140780C;
-extern u8 *D_81407810;
-extern u8 *D_81407814;
-extern u8 *D_81407818;
-extern u8 *D_8140781C;
-extern u8 *D_81407820;
-extern u8 *D_81407824;
-extern u8 *D_81407828;
 extern M2C_UNK D_81420B20;
 
 void func_814005B0(void) {
@@ -326,14 +291,6 @@ void func_800496A4(s32, s32);
 void func_800495BC(s32, s32, const char *, ...);
 void func_800495F8(s32, s32, s32, const char *, ...);
 void *func_8004C874(s32, s32);
-extern u8 D_8140782C[];
-extern u8 D_81407830[];
-extern u8 D_81407834[];
-extern u8 D_81407837[];
-extern u8 D_8140783C[];
-extern u8 D_81407840[];
-extern u8 D_81407844[];
-extern u8 D_81407847[];
 
 // Draw two choice rows and their heading with the large font.
 // The caller supplies panel bounds and a transition fraction; the cursor updates its phase.
@@ -413,18 +370,8 @@ void func_8004989C(s32);
 s32 func_800472E0(u8 *);
 s32 func_8004C594(s32, s32);
 void *func_8004C8A0(void *, s32, s32, s32);
-extern u8 D_8140784C[];
-extern u8 D_81407850[];
-extern u8 D_81407854[];
-extern u8 D_81407857[];
-extern u8 D_8140785C[];
-extern u8 D_81407860[];
-extern u8 D_81407864[];
-extern u8 D_81407867[];
-extern u8 D_8140786C[];
 extern u8 D_81407870[];
 extern u8 D_81407874[];
-extern u8 D_81407877[];
 // Draw table 17 message 8; messages shorter than two lines start 15 pixels lower.
 //@src/fragments/12/fragment12_E7C00.c
 //@src/fragments/11/fragment11_D9DE0.c
@@ -511,7 +458,6 @@ void Fragment12_DrawCompactValueMessagePanel(s32 x, s32 y, s32 width, s32 height
     }
 }
 
-extern u8 *D_814077D0[];
 extern s32 func_8004D1FC(u8 *);
 void func_81401178(s32 arg0) {
     s32 var_v0;
@@ -524,7 +470,6 @@ void func_81401178(s32 arg0) {
 }
 
 /* mkdraft:func_814011B4 begin */
-extern u8 *D_814077D0[];
 extern Gfx *D_800D0510;
 extern void func_81602240(f32, f32, f32, f32, s32, s32, f32, f32);
 
@@ -555,7 +500,6 @@ void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
 /* mkdraft:func_814011B4 end */
 
 extern Gfx *D_800D0510;
-extern u8 *D_814077C0;
 extern u8 D_80094E38[];
 void func_81401394(void) {
     func_8004D1FC(D_814077C0);

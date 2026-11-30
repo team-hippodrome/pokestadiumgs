@@ -12,14 +12,11 @@ typedef struct F21Transition9680 {
 static F21Transition9680 sTransition9680;
 
 extern void _bzero(void *, s32);
-extern s16 D_82509680;
-extern s16 D_82509686;
 void func_82507D90(void) {
     _bzero(&D_82509680, 0x12C8);
     D_82509686 = 1;
 }
 
-extern u16 D_82509684;
 // Each byte holds four two-bit cells in the 160-by-120 transition mask.
 void CellularTransition_SeedCells(s16 *arg0) {
     s32 i;
@@ -60,8 +57,6 @@ s32 CellularTransition_FindEmptyNeighbors(s32 *arg0, u8 *arg1, s32 arg2, s16 *ar
 }
 
 /* mkdraft:func_82508014 begin */
-extern s16 D_82508828[];
-extern s16 D_82508836[];
 
 
 
@@ -256,8 +251,6 @@ s32 func_825085E4(void) {
 }
 
 /* mkdraft:func_82508620 begin */
-extern s16 D_82509680;
-extern u16 D_82509684;
 
 
 

@@ -6,7 +6,6 @@ extern void Util_Free(s32);
 extern void func_888002DC(void);
 extern void main_pool_pop_state(s32);
 extern void func_8821CE40(s32);
-extern s32 D_88234560;
 extern s32 D_88234564;
 
 typedef struct {

@@ -16,21 +16,8 @@ typedef struct {
 
 extern f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5);
 extern void func_825004A4(s32 arg0, s32 arg1, u16 *arg2, f32 arg3, u8 *arg4, u8 *arg5, s32 arg6);
-extern u8 D_82508D10[];
 #define ENTRY (D_82508D10 + idx * 0x3C) // 0x3C-byte record of entry idx
-extern u8 *D_82508F84;
-extern s16 D_82508F6A;
-extern s16 D_82508F70;
-extern s16 D_82508F7A;
 extern s32 D_82508798;
-extern s32 D_8250879C;
-extern s32 D_825087A0;
-extern s32 D_825087A4;
-extern s32 D_825087A8;
-extern s32 D_825087AC;
-extern s32 D_825087B0;
-extern s32 D_825087B4;
-extern s32 D_825087B8;
 extern s32 func_8004C990(s32, s32);
 extern void func_800226C0(s32);
 s32 func_82500780(s32 arg0, u8 *arg1) {

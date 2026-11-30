@@ -57,8 +57,6 @@ s32 Fragment51_CountTopScorers(s32 *top_score) {
 #ifdef VERSION_US
 extern void func_87D00648(void *, void *, void *);
 extern void func_87D0059C(void *, void *);
-extern u8 D_863071F0[];
-extern s32 D_863072B4;
 
 typedef struct {
     char unk00[8];
@@ -141,8 +139,6 @@ void Fragment51_UpdateScores(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_863003DC begin */
-extern f32 D_86307190[][2];
-extern u8 D_863071F0[];
 extern void *D_863075D8;
 
 
@@ -198,7 +194,6 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
-extern u8 D_863070F0[];
 void func_863004F0(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -213,7 +208,6 @@ void func_863004F0(s32 arg0, s32 arg1) {
 #ifdef VERSION_US
 /* mkdraft:func_863005B8 begin */
 extern void *D_863075D8;
-extern u8 D_863072EC[4][3];
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -501,10 +495,6 @@ void *Fragment51_CloneScaledActor(void *arg0) {
 
 #ifdef VERSION_US
 typedef struct { u8 unk_00[224]; void *resources[4][2]; } Fragment51TransitionResources;
-extern u8 D_8630745E;
-extern u8 D_8630745F;
-extern u8 D_86307458;
-extern u8 D_86307459;
 extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -544,9 +534,6 @@ extern s32 Fragment51_CountTopScorers(s32 *);
 extern s32 ModelAnim_IsFinished();
 extern void ModelAnim_SetAnimation();
 extern void func_8003F3BC();
-extern u8 D_86307334[];
-extern u8 D_86307460[];
-extern u8 D_86307462[];
 typedef struct Func86301250ResourceGrid { u8 pad[0xE0]; void *resources[4][2]; } Func86301250ResourceGrid;
 typedef struct Func86301250ResourceRow { void *slots[2]; } Func86301250ResourceRow;
 typedef struct Func86301250ResourceRows { u8 pad[0xE0]; Func86301250ResourceRow rows[4]; } Func86301250ResourceRows;
@@ -773,7 +760,6 @@ void func_863013C8(void)
 #ifdef VERSION_US
 typedef struct { f32 r, g, b; } Fragment51EnvironmentColor;
 extern void *D_8009491C;
-extern Gfx D_86307020[];
 void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
     u8 *scene_object;
     u8 *material;
@@ -822,8 +808,6 @@ typedef struct {
     u8 unk_100[0x8E24];
     f32 offset_scale;
 } Fragment51PlayerSetupContext;
-extern u8 D_8630745C;
-extern u8 D_8630745D;
 extern void func_863013C8(void);
 extern void func_86300EF8(u8 *);
 extern void func_80037E3C(void *, s32 (*)(s32, void *), void *);
@@ -955,11 +939,6 @@ typedef struct {
     u8 player_codes[4];
     s8 config_index;
 } Fragment51InitContext;
-extern u8 D_86306EA0[];
-extern u8 D_86306F50[];
-extern u8 D_86306F84[];
-extern u8 D_863075C0[];
-extern u8 D_86307428[];
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -1155,10 +1134,6 @@ void func_86302634(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 /* mkdraft:func_8630271C begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern u8 D_86307334[];
-extern s32 D_86307380;
-extern s32 D_863073CC;
-extern s32 D_86307418;
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *arg0);
@@ -1459,7 +1434,6 @@ void Fragment51_UpdateRoundProgress(void) {
 extern void func_86302404();
 extern void Fragment51_UpdateSpawnCount();
 extern void Fragment51_UpdateRoundProgress();
-extern s32 D_863072E8;
 s32 func_80001FF0(void);
 void func_80028118(u8 arg0);
 void func_8630352C(void) {
@@ -1636,7 +1610,6 @@ void func_86303974(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_863075E0[];
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];

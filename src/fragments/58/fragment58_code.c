@@ -35,9 +35,6 @@ static f32 D_834048D4;
 static f32 D_834048D8;
 static f32 D_834048DC;
 extern Fragment58State D_83403DCC;
-extern s32 D_83403D68[];
-extern s32 D_83403E08[];
-extern s32 D_83404190;
 void func_83400038(s32 arg0) {
     s32 temp_v0;
     if (arg0 == 3) {
@@ -165,9 +162,6 @@ extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern s16 D_83403780[];
-extern s16 D_83403E18;
-extern s16 D_83403E1C;
 typedef struct { s32 w[17]; } Func834006A8Entry;
 extern Func834006A8Entry D_83403C80[];
 
@@ -279,20 +273,6 @@ extern F58Blob D_83404808;
 extern F58Blob D_83404828;
 typedef union { s32 word; s8 bytes[4]; } State_83400B98;
 extern State_83400B98 D_83403EFC;
-extern s32 D_834047F0;
-extern s16 *D_8340416C;
-extern s32 D_83404248;
-extern s32 D_834047F8;
-extern s32 D_83404800;
-extern s32 D_83404130;
-extern s32 D_83404148[7];
-extern s32 D_8340424C;
-extern u8 D_83404250;
-extern void *D_83404164;
-extern u8 *D_83404168;
-extern u8 D_83404688;
-extern u8 D_834043B8;
-extern u8 D_83403E20[];
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
 extern s32 main_pool_get_available(void);
@@ -396,8 +376,6 @@ void func_83400B98(void) {
 typedef struct { u8 unk_00[0x4C]; f32 x; f32 y; f32 z; } F58Pos;
 typedef struct { u8 unk_00[0x10]; u8 c[8]; f32 unk_18; u8 unk_1C[4]; f32 unk_20; f32 unk_24; f32 unk_28; } F58Sub;
 typedef struct { u8 unk_00[0x10]; f32 unk_10; f32 unk_14; f32 unk_18; u8 unk_1C[4]; F58Sub *unk_20; } F58Obj;
-extern f32 D_834048F4;
-extern f32 D_834048F8;
 extern u32 func_8003570C(void);
 extern F58Obj *func_87F0328C(F58Blob *, s32, f32, f32, f32, f32, s32);
 void func_83400EA4(s32 arg0) {
@@ -621,9 +599,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800497E4(s32, s32, s32, s32);
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_800499EC(void);
-extern s32 D_834048FC[1];
-extern s32 D_83403C7C;
-extern s32 D_834047F0;
 extern void func_8004989C(s32);
 extern void func_8004C54C(s32, s32);
 extern s32 func_8004C874();
@@ -723,7 +698,6 @@ void func_8340156C(void) {
     }
 }
 
-extern s32 D_83404194;
 extern f32 D_834048C4;
 extern f32 D_834048C8;
 extern f32 D_834048CC;
@@ -752,13 +726,6 @@ void func_83401904(void) {
     func_800499EC();
 }
 
-extern s32 D_834041A8;
-extern s32 D_834041AC;
-extern f32 D_834041F8;
-extern f32 D_834041FC;
-extern u8 D_83404228;
-extern u8 D_83404229;
-extern u8 D_8340422A;
 // 20-byte light records start at D_83404188 + 0x78 (color) / + 0x88 (direction).
 #define LIGHT(i) ((u8 *)&D_83404188 + (i) * 20)
 
@@ -1113,10 +1080,6 @@ void func_834022F8(void) {
 
 extern Gfx *D_800D0510;
 extern Fragment58State188 D_83404188;
-extern s32 D_834041A4;
-extern s32 D_834041CC;
-extern s32 D_83404248;
-extern u8 D_83404170;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
@@ -1151,7 +1114,6 @@ void func_8340295C(void) {
     func_80008648();
 }
 
-extern s32 D_834048B8;
 extern void func_800226C0(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_83400038(s32 arg0);
@@ -1179,14 +1141,6 @@ extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(void *, s32);
-extern void *D_83404164;
-extern s32 D_834041B0;
-extern s32 D_8340424C;
-extern u8 D_83404250;
-extern u8 D_83404688;
-extern s32 D_834047F0;
-extern s16 D_834047F2;
-extern s32 D_83404800;
 
 void func_83402B10(void) {
     f32 model_scale;
@@ -1229,8 +1183,6 @@ void func_83402B10(void) {
 /* mkdraft:func_83402B10 end */
 
 s32 GeoRender_FindAnchorPosition(s32 *, s32, f32 *);
-extern f32 D_834041D4;
-extern u8 D_83404250;
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void func_83402C80(void) {
     Vec3f_SetComponentsDuplicate(&D_834041D4, (*(f32 *)((u8 *)(&D_83404250) + (0x24))), (*(f32 *)((u8 *)(&D_83404250) + (0x28))), (*(f32 *)((u8 *)(&D_83404250) + (0x2C))));
@@ -1241,8 +1193,6 @@ void func_83402C80(void) {
     GeoRender_FindAnchorPosition(&D_83404250, 0x64, &D_834041D4);
 }
 
-extern f32 D_83404274[3];
-extern f32 D_83403D80[3];
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void func_83402D00(void) {
@@ -1259,13 +1209,6 @@ void func_83402D00(void) {
 }
 
 /* mkdraft:func_83402DA8 begin */
-extern s32 D_834041B8;
-extern f32 D_83403D7C;
-extern f32 D_834041D4;
-extern f32 D_834046AC[3];
-extern u8 D_83404688;
-extern u8 D_83404250;
-extern s32 D_834047F0;
 extern void func_83401E64(void);
 extern void func_83400EA4(s32);
 extern void func_83402D00(void);
@@ -1332,12 +1275,6 @@ void func_83402DA8(void) {
 }
 /* mkdraft:func_83402DA8 end */
 
-extern u8 D_83404250;
-extern s32 D_8340419C;
-extern s32 D_834041A0;
-extern s32 D_834041B0;
-extern s32 D_8340424C;
-extern s32 D_834047F0;
 extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_80024480(s32, s32);
 extern void ModelAnim_SetResourceAnimation(s32, u8 *, s32);
@@ -1392,18 +1329,7 @@ typedef struct {
 extern Fragment58NodePair D_83404848;
 extern Fragment58NodePair D_83403D8C;
 extern Fragment58StageRecord D_83403CC4;
-extern u8 D_834043B8;
-extern s32 D_83404160;
-extern s32 D_83404148[7];
-extern s16 D_83403E18;
-extern s16 D_83403E1C;
-extern s32 D_83404900;
-extern s32 D_834048FC[1];
 
-extern void *D_83404164;
-extern f32 D_83403C78;
-extern s32 D_83403C7C;
-extern s32 D_834047F8;
 
 
 
@@ -1553,7 +1479,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_8340295C(void);
 extern s32 func_83402FE8(s32);
-extern s32 D_834047F0;
 void func_834034CC(void) {
     s32 temp_v0;
     s32 var_s0;
@@ -1605,11 +1530,6 @@ s32 main_pool_push_state(s32);                  /* extern */
 extern s32 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
-extern f32 D_83403C78;
-extern s32 D_83403C7C;
-extern s16 *D_8340416C;
-extern u8 D_83404170;
-extern s32 D_83404244;
 
 
 

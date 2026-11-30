@@ -66,7 +66,6 @@ void func_87C02E24(u8 *arg0, void *arg1, void *arg2, void *arg3) {
 
 extern void *func_87C008B0(void *arg0);
 extern void func_87C010AC(void *arg0, void *arg1, void *arg2);
-extern u8 D_87C03E00[];
 void func_87C02F74(u8 *arg0, s32 mode) {
     if (mode == 1) {
         func_87C008B0(arg0 + 0x308);
@@ -79,8 +78,6 @@ void func_87C02F74_padding(void) {
 }
 
 /* mkdraft:func_87C02FEC begin */
-extern f64 D_87C03ED8[];
-extern u8 D_87C04088[];
 extern void *func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern void *func_87C002A8(void *arg0, void *arg1, f64 arg2);
 extern void func_87C021FC(void *arg0, void *arg1, void *arg2, f64 arg4, f64 arg6, f64 arg8);
@@ -123,7 +120,6 @@ void func_87C02FEC(void *arg0, void *arg1, f64 arg2) {
 /* mkdraft:func_87C02FEC end */
 
 extern Gfx *D_800D0510;
-extern Gfx D_87C03CD0[];
 //!bug Declared s32 but never returns a value; the register allocation (display-list pointer
 // in v0) only matches with a non-void return type, diff score 20 as void.
 s32 func_87C03178(s32 arg0, u8 *arg1) {

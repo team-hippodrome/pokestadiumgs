@@ -15,9 +15,6 @@ struct unk_D_8AF27E30 {
 extern struct unk_D_8AF27E30 D_8AF27E30[];
 extern struct unk_D_8AF27E30 D_8AF28274[];
 extern struct unk_D_8AF27E30 D_8AF284E4[];
-extern s32 D_8AF2656C;
-extern s32 D_8AF26564;
-extern s32 D_8AF26568;
 
 /* mkdraft:func_8AF07960 begin */
 void func_8AF07960(s16 arg0, s16 arg1) {
@@ -59,9 +56,6 @@ struct unk_D_8AF279F0 {
 extern struct unk_D_8AF279F0 D_8AF279F0[];
 extern struct unk_D_8AF279F0 D_8AF27BCC[];
 extern struct unk_D_8AF279F0 D_8AF27D20[];
-extern s32 D_8AF26564;
-extern s32 D_8AF26568;
-extern s32 D_8AF2656C;
 
 void func_8AF079FC(s16 arg0, s16 arg1) {
     /* Never assigned on any path: when arg0 matches no case below, the switch
@@ -88,9 +82,6 @@ void func_8AF079FC(s16 arg0, s16 arg1) {
     D_8AF2656C = table->unk_14;
     D_8AF26564 = 1;
 }
-extern s32 D_8AF26564;
-extern s32 D_8AF26568;
-extern s32 D_8AF2656C;
 void func_8AF07A90(void) {
     D_8AF26568 = 0;
     D_8AF2656C = 0;
@@ -98,15 +89,8 @@ void func_8AF07A90(void) {
 }
 
 /* mkdraft:func_8AF07AAC begin */
-extern void *D_8AF26560;
-extern s32 D_8AF2656C;
-extern s32 D_8AF26564;
-extern s32 D_8AF26568;
-extern s32 D_8AF26570;
 extern s32 D_8AF2BDCC;
-extern s32 D_8AF2BE84;
 extern u8 *D_8AF2BDD8;
-extern u16 D_8AF2C680;
 extern void func_8AF05C10(void *);
 extern s32 func_8AF05E94(void *);
 extern void func_8AF05EE0(void *);
@@ -161,11 +145,7 @@ void func_8AF07AAC(s32 arg0)
 }
 /* mkdraft:func_8AF07AAC end */
 
-extern void *D_8AF26560;
-extern s32 D_8AF2BA68;
-extern s16 D_8AF2BA6C;
 extern u8 *D_8AF2BDD8;
-extern u16 D_8AF2C680;
 extern void func_8AC007FC(void);
 extern s32 func_8AF065DC(void *);
 // Returns the next value for the state D_8AF2BA6C: func_8AF00B74 calls this from
@@ -196,7 +176,6 @@ s32 func_8AF07BC0(void) {
     return next_state;
 }
 
-extern void *D_8AF26560;
 extern void func_8AF06EA4(void *);
 void func_8AF07C84(void) {
     func_8AF06EA4(D_8AF26560);

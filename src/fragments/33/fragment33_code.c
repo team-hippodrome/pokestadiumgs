@@ -4,7 +4,6 @@ extern s32 D_8800687C;
 
 
 #ifdef VERSION_US
-extern s32 D_884017E4;
 s32 func_88400020(s32 arg0, s32 arg1) {
     if (arg0 == 0) {
         D_884017E4 = arg1;
@@ -284,7 +283,6 @@ extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_88400610(void);
-extern f32 D_884017D0;
 void func_88400F48(void) {
     s32 count;
     s32 i;
@@ -366,7 +364,6 @@ extern void func_80064D28(void);
 extern void func_88400610(void);
 extern void func_88600020(void *);
 extern void StageFade_StartFromTransparent(s32);
-extern f32 D_884017D4;
 void func_88401200(void) {
     u16 count;
     s32 i;
@@ -392,7 +389,6 @@ void func_88401200(void) {
     func_88600020(D_884017E0);
 }
 
-extern u8 D_88401740;
 extern s32 D_80128C64;
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);

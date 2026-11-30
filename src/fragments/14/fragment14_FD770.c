@@ -344,7 +344,6 @@ void func_813061E8(u8 *arg0) {
 }
 
 extern void func_800226C0(s32);
-extern f32 D_81311F70;
 // The cursor cell (column, row) at +8, copied to +0xC as the previous cell.
 typedef struct unk_D_813064E8 {
     /* 0x0 */ s16 x;

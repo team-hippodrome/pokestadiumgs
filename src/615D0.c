@@ -3,10 +3,6 @@
 
 #ifdef VERSION_US
 extern s32 func_8003514C(void);
-extern u8 D_80097380[];
-extern u8 D_80097480[];
-extern u8 D_80097580[];
-extern u8 *D_80097680;
 void func_800609D0(void) {
     s32 mode;
     mode = func_8003514C();
@@ -96,7 +92,6 @@ s32 GbText_EncodeCharForMode(u8 value, s32 mode) {
     return 0;
 }
 
-extern u8 * D_80097680;
 s8 *func_80060C08(s8 *arg0, u8 *arg1) {
     s8 *result;
     result = arg0;
@@ -212,7 +207,6 @@ s32 func_80060F88(void) { return 0x46; }
 
 s32 func_80060F90(void) { return 0; }
 
-extern u8 D_80097684[];
 u8 func_80060F98(u8 arg0) {
     u8 *entry;
     entry = D_80097684;
@@ -584,10 +578,8 @@ extern s32 _bcmp(const void *, const void *, s32); s32 GbSave_PlayerIdentityMatc
 
 extern u8 D_800976A0[]; u8 func_80061FD0(s32 index) { return D_800976A0[index]; }
 
-extern u8 D_800976D7[];
 s32 Species_ToInternalIndex(s32 index) { if (index <= 0 || index >= 0x98) return 0; return D_800976D7[index]; }
 
-extern u8 D_8009776F[];
 s32 func_80062008(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; return D_8009776F[index]; }
 
 s32 func_80062030(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }

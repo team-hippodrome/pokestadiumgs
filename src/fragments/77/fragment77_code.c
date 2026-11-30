@@ -35,35 +35,6 @@ void func_8F800020(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_8F8000D0 begin */
-extern u8 D_8F8038A0[];
-extern u8 D_8F8038A4[];
-extern u8 D_8F8038AC[];
-extern u8 D_8F8038B0[];
-extern u8 D_8F8038B4[];
-extern u8 D_8F8038B8[];
-extern u8 D_8F8038BC[];
-extern u8 D_8F8038C0[];
-extern u8 D_8F8038C4[];
-extern u8 D_8F8038CC[];
-extern u8 D_8F8038D0[];
-extern u8 D_8F8038D8[];
-extern u8 D_8F8038DC[];
-extern u8 D_8F8038E0[];
-extern u8 D_8F8038E4[];
-extern u8 D_8F8038E8[];
-extern u8 D_8F8038EC[];
-extern u8 D_8F8038F4[];
-extern u8 D_8F8038F8[];
-extern u8 D_8F803900[];
-extern u8 D_8F803904[];
-extern u8 D_8F803908[];
-extern u8 D_8F80390C[];
-extern u8 D_8F803914[];
-extern u8 D_8F803918[];
-extern u8 D_8F803920[];
-extern u8 D_8F803924[];
-extern u8 D_8F803928[];
-extern u8 D_8F80392C[];
 extern u8 *D_8F809FB0;
 extern s32 D_8F809FEC;
 extern u16 D_8F809FF0;
@@ -216,11 +187,7 @@ extern F77EditorState D_8F809FC0;
 extern u16 D_8F809FC2;
 extern s16 D_8F809FC8;
 extern s16 D_8F809FCA;
-extern s16 D_8F809FCC;
-extern s8 D_8F809FCE;
 extern s32 D_8F803470, D_8F803474;
-extern u8 D_8F8037DC[];
-extern u8 D_8F803845[];
 extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 extern void func_80049628(s32, s32, s32);
 extern void func_800496A4(s32, s32);
@@ -561,7 +528,6 @@ extern u8 func_80073450(u8);
 extern u8 func_800735A0(u8);
 extern u8 func_80073540(u8);
 extern void _bcopy(const void*, void*, s32);
-extern s8 D_8F809FCE;
 void func_8F8015A8(void) {
     s32 kind = D_8F8034CC[D_8F809FB4][0];
     s32 step;
@@ -667,7 +633,6 @@ void func_8F8015A8(void) {
 
 extern s32 D_8F809FB4, D_8F809F98, D_8F809FD4;
 extern u16 D_8F8034CC[][17], D_8F809FD6, D_8F809FF0;
-extern u8 D_8F809FC9;
 extern u8 func_80073420(u8);
 extern u8 func_80073570(u8);
 extern u8 func_80073510(u8);
@@ -896,7 +861,6 @@ s32 func_8F8021E8(void) {
     return 1;
 }
 
-extern u16 D_8F8034D6[][17];
 void func_8F8022B4(void) {
     D_8F809FC0.halfwords[0] = 230;
     D_8F809FC0.halfwords[1] = 150;
@@ -1240,7 +1204,6 @@ extern void func_8F8013FC(u8);
 extern void func_8F802A68(void);
 extern void func_8F8026DC(void);
 extern void func_8F8022B4(void);
-extern u8 D_8F809F9F;
 s32 func_8F802DD8(void) {
     s32 result = 1;
 
@@ -1344,7 +1307,6 @@ void func_8F803130(void) {
     } while (running);
 }
 
-extern u8 D_8F8044EC[];
 extern u16 D_8F809FE6, D_8F809FF0;
 extern void Input_SetRepeatController(s32);
 extern s32 func_8005A134(s32);

@@ -146,11 +146,7 @@ s32 func_8290E81C(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8291BE6E;
-extern u8 D_8291BE6F;
 extern u8 *D_80087200;
-extern s32 D_8291BC40;
-extern s32 D_8291BC44;
 extern s32 Math_StepToS32(s32, s32, s32, s32);
 
 void func_8290E8D8(void) {
@@ -372,10 +368,6 @@ void func_8290F374(arg0, arg1, arg2, arg3, arg4)
 
 #ifdef VERSION_US
 extern Gfx D_80094E38[];
-extern s32 D_8291BC48;
-extern u8 D_829172B0[];
-extern u8 D_829172B4[];
-extern u8 D_8291BD6F[];
 extern void func_800468A0(s32);
 extern void *func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
@@ -386,8 +378,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_800499EC(void);
-extern s16 D_8291BC58;
-extern s16 D_8291BC52;
 
 void func_8290F42C(void) {
     s32 w;
@@ -488,8 +478,6 @@ void func_8290FA00(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8291BC40;
-extern s32 D_8291BC44;
 extern void StageFade_StartFromOpaque(s32);
 extern void func_8290FA00(void);
 extern void func_80021ED8(s32);
@@ -564,8 +552,6 @@ extern s32 main_pool_push_state(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
-extern s32 D_8291BC48;
-extern s16 D_8291BC58;
 extern s32 D_82C00000;
 extern s32 fragment83_ROM_START;
 extern s32 fragment84_ROM_START;

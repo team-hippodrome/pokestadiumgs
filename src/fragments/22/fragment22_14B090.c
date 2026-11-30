@@ -64,7 +64,6 @@ extern void func_82701300(void *, u8 *, s32);
 typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : -1];
 typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : -1];
 extern Fragment22RowOptionCounts D_82703280;
-extern u32 D_8270329C[];
 typedef struct Fragment22RowSelection {
     s16 selection;
     s16 count;
@@ -302,8 +301,6 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
 // `lui $at` of back-to-back field stores as retail does. The FAKE zero index z
 // keeps uopt from holding the record's address in a register.
 static Fragment22Menu D_827034E0;
-extern u16 D_827034EC;
-extern u8 D_82703514[];
 extern Quad800548C4 *D_82703500;
 extern s32 func_8004C8C0(s32);
 
@@ -351,8 +348,6 @@ s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     return (D_827034EC & 1) != 0;
 }
 
-extern u16 D_827034EC;
-extern u8 D_82703514[];
 s32 func_827015A4(s32 arg0, s32 arg1) {
     s32 result;
     void *entry;
@@ -933,7 +928,6 @@ void func_827025F0(void *arg0) {
 }
 
 extern Fragment22Menu D_827034E0;
-extern s16 D_827034E2;
 extern void func_8270160C(void *);
 extern void func_82702220(Fragment22Menu *);
 extern void func_827010F0(void *);
@@ -1010,9 +1004,6 @@ typedef struct Fragment22TextureHeader {
     u8 size;
     u16 unk_06;
 } Fragment22TextureHeader;
-extern u8 D_827032C0[];
-extern u8 D_827032D0[];
-extern u8 D_827032D4[];
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);
@@ -1108,7 +1099,6 @@ void func_82702A2C(void *arg0, s32 arg1) {
 }
 /* mkdraft:func_82702A2C end */
 
-extern s32 D_827032E4;
 
 void func_82702BC8(arg0, arg1)
 void *arg0;
@@ -1218,8 +1208,6 @@ void func_82702E78(void *record) {
 }
 
 /* mkdraft:func_82702F70 begin */
-extern s16 D_827034F6;
-extern s16 *D_827034F8;
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 
 
@@ -1265,8 +1253,6 @@ s32 func_82702F70(void) {
 /* mkdraft:func_82702F70 end */
 
 /* mkdraft:func_827030D0 begin */
-extern s16 D_827034E4;
-extern s16 D_827034EE;
 
 
 
@@ -1308,7 +1294,6 @@ s32 func_827030D0(s32 arg0) {
 }
 /* mkdraft:func_827030D0 end */
 
-extern s16 D_827034EA;
 s32 func_82703188(void) {
     s32 result = -2;
     if (D_827034EC & 1) {

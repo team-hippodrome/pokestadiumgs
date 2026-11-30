@@ -35,8 +35,6 @@ extern void Dma_InitializeCompletionQueue(void);
 extern void *mem_pool_try_init(s32, s32);
 extern u32 D_800871F0;
 extern u32 D_800871F4;
-extern u8 D_80134470[];
-extern void *D_800CCDF0;
 void Util_InitMainPools(void) {
     s32 size = osGetMemSize();
     D_800871F0 = size - 0x400000;
@@ -51,7 +49,6 @@ extern u32 D_800871F4; u32 func_8000339C(void) { return D_800871F4; }
 extern u32 D_800871F0; u32 func_800033A8(void) { return D_800871F0; }
 
 
-extern void * D_800CCDF0;
 struct MemPool3A00;
 extern void *mem_pool_alloc(struct MemPool3A00 *, s32);
 void *Util_Malloc(s32 arg0) {
@@ -98,10 +95,6 @@ typedef struct Pool3280 {
 extern Pool3280 *func_80002DF0(void);
 extern s32 main_pool_get_available(void);
 extern s32 HAL_Printf(s16, s16, const char *, ...);
-extern char D_800A1800[];
-extern char D_800A1818[];
-extern char D_800A1830[];
-extern char D_800A1848[];
 
 void func_800034E4(Gfx **dlist) {
     Pool3280 *pool;

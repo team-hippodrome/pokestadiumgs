@@ -3,11 +3,7 @@
 
 #ifdef VERSION_US
 /* mkdraft:func_84105120 begin */
-extern s32 D_84190078;
-extern s32 D_84190180;
-extern s32 D_84190184;
 extern s32 D_84190188;
-extern s32 D_84190190;
 extern s32 D_841901A8;
 extern s32 D_84190218;
 extern void func_84100134(void);
@@ -58,7 +54,6 @@ void func_84105120(void) {
 }
 /* mkdraft:func_84105120 end */
 
-extern s32 D_841901AC;
 extern s32 func_84108654(u16, u16);
 extern s32 func_8410922C(s32, u16);
 s32 func_841051D8(u16 arg0, u16 arg1) {
@@ -85,13 +80,6 @@ void func_84105250(u16 *arg0, u16 arg1) {
 }
 
 /* mkdraft:func_841052AC begin */
-extern u16 *D_84162A30[];
-extern u8 D_84182A5C[];
-extern u8 D_84182A5E[];
-extern u8 D_84172A18[];
-extern u8 D_84172A1A[];
-extern s32 D_84190180;
-extern s32 D_84190184;
 extern s32 D_84190188;
 extern s32 func_841051D8(u16, u16);
 void func_84105250(u16 *, u16);
@@ -153,10 +141,6 @@ void func_841052AC(void) {
 /* mkdraft:func_841052AC end */
 
 /* mkdraft:func_8410545C begin */
-extern s32 D_84190190;
-extern s32 D_8419018C;
-extern u8 D_84182A5C[];
-extern u16 *D_84162A30[];
 
 void func_8410545C(void) {
     s32 idx;
@@ -175,7 +159,6 @@ void func_8410545C(void) {
 }
 /* mkdraft:func_8410545C end */
 
-extern u8 *D_8418C950;
 extern void func_84100030(u8 *, s32);
 void func_841054D4(void) {
     u8 *actor = D_8418C950;
@@ -247,9 +230,6 @@ extern void func_84105CF0(void);
 extern void func_8410933C(u8 *);
 extern u8 *D_80094908;
 extern Gfx *D_800D0510;
-extern Gfx D_8416A170[];
-extern Gfx D_8416A1C0[];
-extern s32 D_84190070;
 extern s32 D_84190074;
 
 

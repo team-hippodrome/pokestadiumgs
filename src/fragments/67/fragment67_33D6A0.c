@@ -3,8 +3,6 @@
 
 
 #ifdef VERSION_US
-extern s16 D_829188A8;
-extern s16 D_829188AA;
 
 s32 func_82900BA0(s32 arg0, void *arg1) {
     if (arg0 == 2) {
@@ -45,12 +43,6 @@ typedef struct {
     /* 0x04 */ Func80041FA0State state;
 } Func82900C40Frame;
 
-extern s32 D_82911B94;
-extern s16 D_82911B98;
-extern u8 D_82911C60[];
-extern s32 D_82911E34;
-extern s16 D_82918858;
-extern s32 D_829188C8;
 extern void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3);
 extern void func_8003F114();
 extern void func_8003F1DC();
@@ -87,7 +79,6 @@ void func_82900C40(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_829188A0;
 typedef struct Fragment67CameraPreset {
     /* 0x00 */ f32 x;
     /* 0x04 */ f32 y;
@@ -98,12 +89,8 @@ typedef struct Fragment67CameraPreset {
     /* 0x14 */ u8 unk_14[8];
 } Fragment67CameraPreset; // size = 0x1C
 extern Fragment67CameraPreset D_82911B80[];
-extern s16 D_82918858;
-extern s16 D_829188AC;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_800371B4(void *, void *, f32, s16, s32);
-extern s16 D_829188A8;
-extern s16 D_829188AA;
 void func_82900D78(void) {
     Vec3f_SetComponentsDuplicate((f32 *)((u8 *)D_829188A0 + 0xB4), D_82911B80[D_82918858].x, D_82911B80[D_82918858].y,
                                  D_82911B80[D_82918858].z);
@@ -115,9 +102,6 @@ void func_82900D78(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82918858;
-extern u8 D_82911D70[];
-extern u8 D_829188C0[];
 void func_82900E54(void) {
     *(s16 *)(D_829188C0 + 0) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 0);
     *(s16 *)(D_829188C0 + 2) = *(s16 *)(D_82911D70 + D_82918858 * 8 + 2);
@@ -127,9 +111,6 @@ void func_82900E54(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82918858;
-extern u8 D_82911D00[];
-extern s16 D_829188B0[];
 void func_82900E98(void) {
     D_829188B0[0] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[0];
     D_829188B0[1] = ((s16 *)((u8 *)D_82911D00 + D_82918858 * 14))[1];
@@ -142,7 +123,6 @@ void func_82900E98(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_829188A0;
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(void *, s32, f32, f32);
 extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
@@ -172,7 +152,6 @@ void func_82900EFC(void) {
 
 #ifdef VERSION_US
 extern void func_82900EFC();
-extern void *D_829188A0;
 void func_82900F80(void) {
     (*(s16 *)((u8 *)(D_829188A0) + (0x1C))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (0)));
     (*(s16 *)((u8 *)(D_829188A0) + (0x1E))) = (s16) (*(s16 *)((u8 *)(D_829188C0) + (2)));
@@ -186,9 +165,7 @@ void func_82900F80(void) {
 extern void func_82900D78();
 extern void func_82900E98();
 extern void func_8290299C(u8);
-extern u8 D_82918859;
 extern void func_82900C40(s32);
-extern u8 *D_8291889C;
 void func_82900FDC(void) {
     func_82900C40(D_8291889C);
     func_82900D78();
@@ -200,12 +177,6 @@ void func_82900FDC(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82911C60[];
-extern u8 D_82911C68[];
-extern u8 D_82911C6A[];
-extern u8 D_82911C6B[];
-extern s16 D_82918858;
-extern s32 D_829188C8;
 extern void ModelAnim_SetFrame(s32, s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
@@ -241,7 +212,6 @@ extern void ModelAnim_SetEventFrame(s32, s32);
 extern void ModelAnim_SetFrame(s32, s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
-extern s32 D_829188C8;
 
 // D_8291889C points at a model record: word 0 is passed with the record's
 // +4 animation state to func_8003F2C4, and byte 0x1A2 gates the update.
@@ -276,10 +246,6 @@ void func_829011D0(void) {
 #ifdef VERSION_US
 /* mkdraft:func_829012E4 begin */
 /* mkdraft:func_829012E4 begin */
-extern u8 D_82918868[];
-extern s16 D_829188B0[];
-extern f32 D_829188D0;
-extern u8 D_829188E0[];
 
 // FAKE: falls off the end without returning a value. The m2c block below declares
 // func_829012E4 as M2C_UNK (s32), but the original body stops after the six stores
@@ -309,7 +275,6 @@ s32 func_829012E4(void) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_829188AC;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_82900E54(void);
@@ -334,7 +299,6 @@ void func_829013F8(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82918868[];
 void func_829014F4(void) {
     D_82918868[0x32] = 0;
     D_82918868[0x30] = 0;
@@ -343,7 +307,6 @@ void func_829014F4(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_829188EC;
 extern void func_829014F4(void);
 extern void func_82900C04(s32);
 void func_82901510(u8 *arg0) {
@@ -388,8 +351,6 @@ void func_82901628_padding(void) {}
 
 #ifdef VERSION_US
 /* mkdraft:func_829016B0 begin */
-extern u8 D_82918868[];
-extern s16 D_829188B0[];
 extern void func_82901554(s16, s16, u16, u16);
 extern void func_82901628(s16, s16, s16, s16);
 
@@ -436,10 +397,7 @@ void func_829016B0(void) {
 #ifdef VERSION_US
 extern void Geo_RenderRootNode(s32);
 extern void func_82902EC0(u8, s16, s16, s16, s32);
-extern u8 D_82918868[];
-extern s16 D_829188B0[];
 extern s32 D_829188A4;
-extern u8 D_82918859;
 void func_82901A6C(void) {
     if (D_82918868[0x31] != 3 && D_82918868[0x32] != 0 && D_82918868[0x32] != 6) {
         func_82902EC0(D_82918859, D_829188B0[3], D_829188B0[4], D_829188B0[1], D_829188B0[2]);
@@ -450,7 +408,6 @@ void func_82901A6C(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_82901AE0 begin */
-extern s32 D_82911E38;
 extern s32 func_800061EC(void);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
@@ -501,8 +458,6 @@ extern void func_829016B0(void);
 extern void func_82901AE0(void);
 extern void func_80008648(void);
 extern Gfx *D_800D0510;
-extern u8 D_82918868[];
-extern s16 D_829188B0[];
 void func_82901BA8(void) {
     BgStage_DrawFrame();
     if (D_82918868[0x31] == 3 || D_82918868[0x32] == 0 || D_82918868[0x32] == 6) {
@@ -573,8 +528,6 @@ void func_82901C98(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_82918868[];
-extern s16 D_829188B0[];
 extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82901DD4(void) {
     f32 temp_fv0;
@@ -672,7 +625,6 @@ void func_82902260(void) {
 }
 
 #ifdef VERSION_US
-extern u8 D_82918899;
 extern void func_82901C98(void);
 extern void func_82901DD4(void);
 extern void func_82902024(void);
@@ -696,11 +648,6 @@ void func_82902268(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_829022E8 begin */
-extern u8 D_829177F0[];
-extern u8 D_82911C60[];
-extern u8 D_82918868[];
-extern s32 D_829188C8;
-extern s32 D_829188EC;
 extern void func_8290102C(void);
 extern void func_829011D0(void);
 extern void func_82900FDC(void);
@@ -774,7 +721,6 @@ void func_829022E8(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s16 D_82918858;
 extern void func_829022E8(s32 arg0);
 
 void func_82902554(void) {
@@ -838,7 +784,6 @@ void func_8290263C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_829188EC;
 extern void func_80064D28(void);
 extern void func_8290260C(void);
 extern void func_82902634(void);
@@ -882,8 +827,6 @@ extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(u8 *);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern s32 func_80040E80(u8 *, void *);
-extern u8 D_82911DB0[];
-extern u8 D_829177F0[];
 
 s32 func_8290277C(void) {
     u8 *state;

@@ -13,7 +13,6 @@ f32 fragment11_main(f32 arg0) {
 }
 
 f32 __sinf(f32, f32);
-extern f32 D_8160BF40;
 f32 func_8160006C(f32 arg0) {
     if (arg0 <= 0.0f) {
         return 0.0f;
@@ -25,7 +24,6 @@ f32 func_8160006C(f32 arg0) {
 }
 
 f32 __cosf(f32, f32);
-extern f32 D_8160BF44;
 f32 func_816000D4(f32 arg0) {
     if (arg0 <= 0.0f) {
         return 0.0f;
@@ -37,8 +35,6 @@ f32 func_816000D4(f32 arg0) {
 }
 
 f32 __sinf(f32, f32);
-extern f32 D_8160BF48;
-extern f32 D_8160BF4C;
 f32 func_8160014C(f32 arg0) {
     if (arg0 <= 0.0f) {
         return 0.0f;
@@ -50,7 +46,6 @@ f32 func_8160014C(f32 arg0) {
 }
 
 f32 __cosf(f32, f32);
-extern f32 D_8160BF50;
 f32 func_816001D0(f32 arg0) {
     if (arg0 <= 0.0f) {
         return 0.0f;

@@ -2,8 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 D_88234618[];
-extern u8 D_882345F8[];
 extern void _bzero(void *, s32);
 void func_88203670(s32 type, u8 *entries, u8 count) {
     u32 i;
@@ -37,8 +35,6 @@ typedef struct LabPCStorageList {
 
 extern LabPCStorageList D_88234630[];
 extern s32 D_88234660;
-extern void *D_88234664;
-extern s32 D_88233760[];
 extern u8 D_88006868[];
 extern void *mem_pool_alloc(void *, s32);
 extern s32 GbSave_GetRecordCapacity(s32);
@@ -139,7 +135,6 @@ u8 func_88203A18(void *entry, LabPCStorageList *list) {
 // Removes an entry from a storage list: slot 0 and 2 entries are cleared in
 // place, slot 1 and 3 lists shift the following 0x76-byte records down.
 typedef struct { u16 h[0x3B]; } Rec76;
-extern u8 D_88A01C40[];
 extern s32 func_8820390C(u8 *);
 void func_88203A58(u8 *arg0) {
     s32 idx;
@@ -180,7 +175,6 @@ void func_88203A58(u8 *arg0) {
 extern LabPCStorageList D_88234630[];
 extern LabPCStorageList D_88234648;
 extern s32 D_88234660;
-extern u8 D_88A01C40[];
 void func_88203A58(u8 *);
 
 struct Record0 { u8 bytes[0x74]; u16 tail; };
@@ -238,7 +232,6 @@ void func_88203ED8(u8 *entry, s32 list) {
     }
 }
 
-extern u8 D_88A01C40[];
 u8 func_88203FB4(void) {
     u8 count = 0;
     s32 i;

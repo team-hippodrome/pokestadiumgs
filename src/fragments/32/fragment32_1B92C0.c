@@ -9,8 +9,6 @@ typedef struct {
     u8 unk_0E;
 } Struct_88307FB0;
 
-extern s16 D_88308F10;
-extern u8 D_88308E0F;
 
 void func_88307FB0(Struct_88307FB0 *arg0) {
     s32 diff = arg0->unk_0C - arg0->unk_0E;

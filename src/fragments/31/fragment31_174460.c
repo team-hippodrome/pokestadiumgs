@@ -8,12 +8,9 @@ extern void _bcopy(void *, void *, s32);
 extern void _bzero(void *, s32);
 extern s8 D_88006868;
 extern s16 D_882345F0;
-extern u8 D_882345F8[];
-extern u8 D_88234618[];
 extern s32 D_88A01C30;
 extern u8 *D_88A01C34;
 extern u8 (*D_88A01C38)[0x60];
-extern u8 D_88A01C40[];
 
 void func_882011E0(void *arg0) {
     u32 i;
@@ -73,7 +70,6 @@ typedef struct unk_D_88234634 {
 } unk_D_88234634;
 
 extern unk_D_88234634 D_88234634[];
-extern void *D_88234664;
 
 void *func_8820137C(void *arg0) {
     u8 type = ((u8 *)**(void ***)arg0)[8];
@@ -93,7 +89,6 @@ void *func_8820137C(void *arg0) {
 }
 
 extern u8 D_88234630[];
-extern s32 D_88234638;
 
 // 0x76-byte Lab PC storage entry
 typedef struct unk_88201420_rec {
@@ -150,7 +145,6 @@ s32 func_88204050();
 extern void func_88203BE4(void *, void *, s8);
 extern s8 func_882012E4(void *);
 extern void *func_8820137C(void *);
-extern void *D_88234664;
 extern u8 D_88234630[];
 
 
@@ -198,7 +192,6 @@ extern s32 func_88204050(void);
 extern void func_88203BE4(void *, void *, s8);
 extern void *func_8820137C(void *arg0);
 extern u8 D_88234630[];
-extern void *D_88234664;
 
 
 
@@ -466,8 +459,6 @@ s32 func_88201F0C(void) {
 
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern s8 D_8800686D[];
-extern u8 D_882345D4;
-extern u16 D_8800686A;
 s32 func_88201F7C(void *arg0) {
     s32 result = 1;
     if (D_882345D4 == 0) {

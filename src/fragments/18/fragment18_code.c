@@ -13,9 +13,6 @@ extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(s32);
 extern void fragment18_main(u8 *);
 extern s32 func_8170031C(u8 *);
-extern s32 D_81700DA0;
-extern u8 D_81700DB0[];
-extern u8 D_81700E40[];
 void fragment18_main(u8 *arg0) {
     _bzero(arg0, 0x24);
     *(s16 *)(arg0 + 0x00) = -1;
@@ -231,9 +228,6 @@ extern void _bzero(void *, s32);
 extern s32 func_8004C8C0(s32);
 extern void func_81700020(u8 *);
 extern s32 func_8170031C(u8 *);
-extern s32 D_81700DA0;
-extern u8 D_81700DB0[];
-extern u8 D_81700E40[];
 s32 func_81700908(void)
 {
   s32 temp_v1;
@@ -242,7 +236,6 @@ s32 func_81700908(void)
 }
 
 /* mkdraft:func_81700974 begin */
-extern u8 D_81700DB0[];
 extern u16 *func_8004C990(s32, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 
@@ -324,15 +317,12 @@ s32 func_81700AF4(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern u8 D_81700DC0[];
 s32 func_81700B2C(s32 arg0) { s32 result = 0; if (arg0 < 4) result = *(s16 *)((u8 *)D_81700DC0 + arg0 * 36); return result; }
 
-extern u8 D_81700DBC[];
 s32 func_81700B58(s32 arg0) { s32 result = 0; if (arg0 < 4) result = (*(u16 *)((u8 *)D_81700DBC + arg0 * 36) & 2) != 0; return result; }
 
 /* mkdraft:func_81700B8C begin */
 extern s32 func_80049148(s32, s32, const char *, ...);
-extern u8 D_81700DB0[];
 
 s32 func_81700B8C(s32 arg0, const char *arg1) {
     unk_D_81700DB0 *entry;
@@ -353,7 +343,6 @@ s32 func_81700B8C(s32 arg0, const char *arg1) {
 }
 /* mkdraft:func_81700B8C end */
 
-extern u8 D_81700DB0[];
 s32 func_81700C0C(s32 arg0) { s32 result = 0; if (arg0 < 4) { u8 *ptr = D_81700DB0 + arg0 * 36; if ((*(u16 *)(ptr + 0xC) & 1) && *(s16 *)(ptr + 4) == 0) { result = 1; *(s16 *)(ptr + 4) = 1; *(s16 *)(ptr + 0xE) = 0; *(s16 *)(ptr + 0x16) = 0; *(s16 *)(ptr + 0x1A) = 0xFF; } } return result; }
 
 s32 func_81700C70(s32 arg0) { s32 result = 0; if (arg0 < 4) { u8 *ptr = D_81700DB0 + arg0 * 36; if ((*(u16 *)(ptr + 0xC) & 1) && *(s16 *)(ptr + 4) == 0) { result = 1; *(s16 *)(ptr + 4) = 2; *(s16 *)(ptr + 0xE) = 10; *(s16 *)(ptr + 0x1A) = 0xFF; *(s16 *)(ptr + 0x1C) = 0xFF; *(s16 *)(ptr + 0x10) = *(s16 *)(ptr + 0x14); } } return result; }

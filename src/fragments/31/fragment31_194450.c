@@ -14,8 +14,6 @@ void func_882211D0(void) {
 extern void Util_Free(void *);
 extern void func_88001900();
 extern s32 D_880068B4;
-extern s16 D_88234748;
-extern void *D_88234820;
 void func_882211F8(void) {
     func_88001900();
     D_880068B4 = (*(s32 *)((u8 *)(D_88234820) + (0x130)));
@@ -32,9 +30,6 @@ void func_8822123C(s32 arg0) {
 
 extern void D_88000E4C(void);
 extern u8 *D_882345F4;
-extern u8 D_8823475C;
-extern u8 D_8823475D;
-extern u8 D_8823475E;
 extern u8 D_889041B8;
 extern u8 func_88903B00[];
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,

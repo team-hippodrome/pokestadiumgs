@@ -13,7 +13,6 @@ void func_88229AE0(void) {
 
 extern void Util_Free(s32);
 extern s32 D_880068B4;
-extern u32 D_882348C0;
 void func_88229B08(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -27,8 +26,6 @@ extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
 extern void func_8800225C(void *, s16, s16);
 extern void func_88002720(s16 *, u16, void *);
-extern s32 D_8823476C;
-extern u8 D_88006880[];
 
 void func_88229B44(void) {
     u8 *menu;
@@ -76,7 +73,6 @@ extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, 
 extern s32 func_8821B924(u8);
 extern u8 D_8800ED50[];
 extern s32 D_880068B4;
-extern u32 D_882348C0;
 void func_88229AE0(void);
 void func_88229B08(void);
 void func_88229B44(void);

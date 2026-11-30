@@ -4,7 +4,6 @@
 #ifdef VERSION_US
 extern void func_88001900();
 extern s32 D_880068B4;
-extern s32 D_889041B4;
 
 void func_8822AA20(void) {
     func_88001900();
@@ -12,7 +11,6 @@ void func_8822AA20(void) {
     D_880068B4 = 1;
 }
 
-extern s32 D_882348E0;
 extern void Util_Free(s32);
 void func_8822AA50(void) {
     if (*(s32 *)((u8 *)(u32)D_882348E0 + 0x204) == 0) {

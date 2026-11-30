@@ -9,7 +9,6 @@ extern void func_87F024CC(void);
 extern void func_86004FDC(void *, s32);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8600520C(void *);
-extern u8 D_8600E110[];
 void func_8600CDD0(s32 arg0) {
     func_87F0455C();
     func_8600BA50();
@@ -43,8 +42,6 @@ extern s32 StageContext_GetFadeMode(void);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_87F0C930(void *);
-extern u8 D_86019060[];
-extern u8 D_8600E110[];
 s32 func_8600CE80(s32 arg0) {
     s32 result = arg0;
 
@@ -114,7 +111,6 @@ extern void func_80047610(void);
 extern void func_80027EE0(s32);
 extern void func_87F0F480(void *);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern s32 D_8601569C;
 
 // D_8600E110 + 0x75C0 as separate one-bit flags. Fragment47StageFlags groups
 // bits 30-26 into unk_30; the tail below tests bits 29 and 28 individually.

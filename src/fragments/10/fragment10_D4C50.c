@@ -25,8 +25,6 @@ void func_82800020(u8 *arg0, s16 *arg1, s32 arg2) {
     func_82801510(arg0 + 12, arg1[1], arg2, *(s32 *)(arg1 + 2), *(s32 *)(arg0 + 180));
 }
 
-extern u8 D_82802870[];
-extern u8 D_82802874[];
 void func_828000CC(u8 *arg0) {
     s32 flags;
 
@@ -196,9 +194,6 @@ extern void func_8004C398(void);
 extern void func_816031AC(void);
 extern s32 func_828001FC(u8 *);
 extern void func_828027C0(u8 *);
-extern u8 D_828029A0[];
-extern u8 D_828029AC[];
-extern s32 D_82802A5C;
 
 s32 fragment10_main(s32 arg0, s16 *arg1) {
     s32 configuration;

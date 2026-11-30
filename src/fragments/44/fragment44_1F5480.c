@@ -2,11 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 *D_8AF2C638;
-extern u8 *D_8AF2C63C;
-extern u8 *D_8AF2C640;
-extern u8 *D_8AF2C644;
-extern s16 D_8AF2C654;
 
 // Resets two flag halfwords (bit 0 of +0x02 in *D_8AF2C638/*D_8AF2C63C) and the two RGBA colors at
 // +0x28/+0x2C of *D_8AF2C640/*D_8AF2C644, then highlights the pair selected by D_8AF2C654:
@@ -50,7 +45,6 @@ void func_8AF07210(void) {
 #endif
 
 s32 func_80054794();                                /* extern */
-extern u8 *D_8AF2C648;
 
 void func_8AF07300(void) {
     if (func_80054794() == 7) {
@@ -73,24 +67,6 @@ void func_8AF07300(void) {
         }
     }
 }
-extern s32 D_8AF2C660;
-extern s16 D_8AF2C664;
-extern s16 D_8AF2C666;
-extern s32 D_8AF26940;
-extern u8 *D_8AF2C650;
-extern u8 D_8AF2C670[];
-extern s32 D_8AF2C65C;
-extern s16 D_8AF2C66A;
-extern s16 D_8AF2C66E;
-extern u8 D_8AF2C5A0[];
-extern u8 D_8AF2C5D0[];
-extern u8 D_8AF2C600[];
-extern s32 D_8AF2C634;
-extern u8 *D_8AF2C64C;
-extern s16 D_8AF2C656;
-extern s16 D_8AF26550;
-extern s16 D_8AF2C658;
-extern s16 D_8AF2BDDC;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
 extern s32 func_8AC00270(s32, u8 *);
@@ -159,23 +135,7 @@ void func_8AF073B4(void) {
 }
 
 /* mkdraft:func_8AF0769C begin */
-extern s16 D_8AF2C654;
-extern s16 D_8AF26550;
-extern s32 D_8AF2BA68;
 extern u8 *D_8AF263C0;
-extern u8 D_8AF2C5A0[];
-extern u8 D_8AF2C5D0[];
-extern s16 D_8AF2C612;
-extern s32 D_8AF2C634;
-extern u8 *D_8AF2C64C;
-extern u8 *D_8AF2C650;
-extern s16 D_8AF2C656;
-extern s16 D_8AF2C658;
-extern s32 D_8AF2C660;
-extern s16 D_8AF2C664;
-extern s16 D_8AF2C666;
-extern s16 D_8AF2C66A;
-extern s16 D_8AF2C66E;
 extern void func_8AC007FC(void);
 extern void func_8AC06A94(void *, void *, void *, void *);
 extern void func_8AF00130(s32);

@@ -54,7 +54,6 @@ void func_88230FF4(void) {
     }
 }
 
-extern s16 D_88006890;
 extern void *D_8800EF54;
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern s32 func_88216D98(s8, s8);

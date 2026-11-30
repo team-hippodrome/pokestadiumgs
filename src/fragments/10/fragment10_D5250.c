@@ -10,7 +10,6 @@ extern f32 __sinf(f32);
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern s16 D_82802890[][4][2];
 
 void func_82800620(s32 arg0, s32 arg1, f32 arg2) {
     gDPPipeSync(D_800D0510++);
@@ -50,7 +49,6 @@ void func_82800864(f32 arg0, s16* arg1) {
     arg1[1] = (s16)(((f32)result_y * weight) / distance + 354.0f);
 }
 
-extern u8 D_828028B0[];
 void func_82800984(s32 arg0, f32 arg1) {
     s32 mode;
     s16 (*pairs)[2];
@@ -103,7 +101,6 @@ extern void func_800499EC(void);
 extern void Fragment11_DrawBorderedPanelFill(s32, s32, s32, s32, s32, void *);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern u8 D_82802834;
 
 // Draws the selectable-entry panel: a bordered fill with the entry texture on
 // its left and two stacked label rows on its right. arg0 selects which row is
@@ -211,7 +208,6 @@ f32 func_82800E94(u8 *arg0, s16 *arg1, s32 arg2) {
 }
 
 extern f32 (*D_8160BD08)(f32);
-extern s16 D_828028F4[][4][2];
 
 void func_8280105C(u8 *arg0, s16 *arg1, s32 arg2) {
     f32 ratio;
@@ -234,7 +230,6 @@ extern void func_8004989C(s32);
 extern void func_800495BC(s32, s32, s32 *);
 extern void func_800495F8();
 extern void func_800499EC(void);
-extern u8 D_82802838;
 void func_82801144(void) {
     s32 result1;
     s32 result2;
@@ -286,7 +281,6 @@ extern void func_8005D9E0(s32, void *);
 // (`beq $v0,$s6`); a u8 return type emits `beq $s6,$v0`, one differing word.
 extern s32 func_8005D8CC(s32);
 extern s32 func_8004C874(s32, s32);
-extern u8 D_82802914[];
 
 
 
@@ -676,7 +670,6 @@ void func_82801BE8(u8 *arg0, void *arg1) {
 
 extern s32 func_800472E0(s32);
 extern void func_81607408(void);
-extern u8 D_82802844[][3];
 void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     // Last panel color, a function-scope static at 0x82802A60; storing it inside
     // the call argument gives retail's store placement.
@@ -716,7 +709,6 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_82801F88 begin */
-extern u8 D_8280284C[][3];
 extern s32 func_800472E0(s32);
 extern void func_81607408(void);
 
@@ -760,8 +752,6 @@ void func_82801F88(u8 *arg0, s32 arg1) {
 /* mkdraft:func_82801F88 end */
 
 /* mkdraft:func_828020C4 begin */
-extern f32 D_82802854;
-extern f32 D_82802858;
 extern f32 __sinf(f32);
 extern Gfx *D_800D0510;
 extern f32 func_816092FC(void);
@@ -854,9 +844,6 @@ extern f32 func_818014A8(void);
 extern void func_82801F88(u8 *, s32);
 extern void func_82800BC8(s32, f32);
 extern void func_82801D7C(u8 *, s32, s32);
-extern u8 D_8280285C[];
-extern u8 D_82802860[];
-extern u8 D_82802918[];
 void func_82802224(u8 *arg0, void *arg1) {
     s32 i;
     s32 x;

@@ -109,7 +109,6 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
 #ifdef VERSION_US
 extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
-extern u8 *D_84193FA0;
 extern s32 D_8419120C;
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -147,7 +146,6 @@ void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84183960[];
 extern void BattleAnim_UpdateCameraWave(u8 *, s32);
 extern void func_8410DFC4(u8 *, void *);
 extern void func_8410E688(u8 *arg0, void *arg1);

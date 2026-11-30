@@ -16,21 +16,10 @@ static F17TransitionState sTransition105EC;
 static s16 sFade105F0[14];
 
 typedef struct { s16 a; s16 b; } Pair16_b2;
-extern s16 D_822105F0;
-extern s16 D_822105F4;
-extern s16 D_822106B2;
 extern s16 D_822106B4;
 extern s16 D_822106CC, D_822106CE;
-extern s16 D_822106BA;
-extern f32 D_822106C4;
-extern f32 D_822106C8;
 extern void func_800226C0(s32);
-extern u16 D_822106B6;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern s16 D_82210640;
-extern s16 D_82210642;
-extern s16 D_82210644;
-extern s16 D_82210646;
 extern s32 func_8220D67C(void);
 void func_822040A0(s16 *arg0) {
     s16 *v0 = &D_822105F0;
@@ -105,7 +94,6 @@ void func_82204148(void) {
     }
 }
 
-extern s16 D_822105F0;
 
 void func_82204430(s32 arg0) {
     D_822105F0 = arg0;
@@ -113,8 +101,6 @@ void func_82204430(s32 arg0) {
 }
 
 extern void func_800503A4(s32);
-extern s32 D_8220DA18;
-extern s32 D_8220DA1C;
 void func_82204444(void) {
     func_800503A4(D_8220DA18);
     if (D_822105F0 == 2) {
@@ -133,10 +119,6 @@ typedef struct {
 
 extern Color3_82204494 D_8220DB94;
 extern Color3_82204494 D_8220DB98;
-extern s16 D_8220DB9C;
-extern s16 D_8220DBA0;
-extern s16 D_8220DBA4;
-extern s32 D_8220EB90;
 
 #define ROUND_82204494(x) (s32)((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -192,9 +174,6 @@ void func_82204494(arg0, arg1)
 }
 
 /* mkdraft:func_82204744 begin */
-extern s16 D_822105E8;
-extern u8 D_822105DC[];
-extern u8 D_822105EA[];
 
 void func_82204744(void) {
     F17TransitionState *state = &sTransition105E8;
@@ -223,15 +202,7 @@ s32 func_822047BC(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern u8 D_8220D8D0[];
-extern s16 D_8220EB98;
-extern void *D_8220DA08;
 extern Gfx *D_800D0510;
-extern u8 D_8220D860[];
-extern u8 D_8220DBA8[];
-extern u8 D_8220DBAC[];
-extern u8 D_8220DBB0[];
-extern u8 D_8220DBB4[];
 
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
@@ -436,7 +407,6 @@ void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-extern void *D_8220EB88;
 s32 func_82205A14(s32 arg0, void *arg1) {
     switch (arg0) {
     case 0:
@@ -451,7 +421,6 @@ s32 func_82205A14(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 D_8220DA10;
 s32 func_82205A48(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8220DA10 != 0) {
@@ -463,8 +432,6 @@ s32 func_82205A48(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern void * D_8220DA08;
-extern s32 D_8220DA10;
 s32 func_82205A8C(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8220DA10 != 0) {

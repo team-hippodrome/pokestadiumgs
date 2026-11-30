@@ -3,13 +3,6 @@
 
 #ifdef VERSION_US
 extern void AudioNote_SetResamplingRate(u8 *, f32);
-extern s8 D_8011EABE;
-extern u16 D_8008F204[];
-extern f32 D_8008F308[];
-extern f32 D_8008F508[];
-extern f32 D_8008F708[];
-extern f32 D_8011EA88;
-extern f32 *D_8011F2EC;
 extern void func_8001ADB4(void *);
 extern void func_8001AD74(s32 *, s32 *);
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
@@ -701,9 +694,6 @@ void ResourcePool_InitLists(void) {
     }
 }
 
-extern u8 D_80121F14[];
-extern u8 D_80121F24[];
-extern u8 D_80121F34[];
 // Returns all four note lists to their corresponding shared free lists.
 void AudioNotePool_Clear(void *arg0) {
     typedef struct PoolNode { struct PoolNode *prev; struct PoolNode *next; union { void *value; s32 count; } u; void *pool; } PoolNode;

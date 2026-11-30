@@ -7,9 +7,7 @@ extern void func_8821CE40(s32);
 extern void func_8822EA80();
 extern void func_888002DC();
 extern void main_pool_pop_state(s32);
-extern s32 D_88234560;
 extern s32 D_88234564;
-extern s32 D_88234720;
 void func_88210480(void) {
     Util_Free(D_88234564);
     Util_Free(D_88234720);
@@ -55,12 +53,10 @@ void *func_882104DC(s32 mode, u8 slot) {
     return table[index];
 }
 
-extern s32 D_88234720;
 void func_88210480(void);
 extern s32 D_88A01C30;
 extern s32 D_882346F0;
 extern s32 D_882346F4;
-extern s32 D_88234724;
 void Input_SetRepeatController(s32);
 s32 Util_Malloc(s32);
 s32 func_80001FF0();
@@ -278,7 +274,6 @@ s32 func_88210DC4(void *arg0) {
     return result;
 }
 
-extern u8 D_882345D4;
 extern s32 func_88201F7C(void *);
 s32 func_88210E40(void *arg0) {
     s32 result;
@@ -322,7 +317,6 @@ s32 func_88210ECC(void *arg0) {
     return result;
 }
 
-extern s32 D_88234720;
 extern s32 D_88A01C30;
 
 
@@ -348,7 +342,6 @@ s32 func_88210FAC(void) {
     return result;
 }
 
-extern s32 D_88234720;
 extern s32 D_88A01C30;
 
 
@@ -426,7 +419,6 @@ typedef struct LabPCListExchangeMotion {
 
 // Published through D_8800EF54; size 0x50.
 
-extern s32 D_88234720;
 extern void *D_8800EF54;
 extern s8 **D_8823466C[];
 s32 Util_Malloc(s32);
@@ -508,7 +500,6 @@ void func_88211168(s32 arg0, s8 *arg1) {
 /* mkdraft:func_88211168 end */
 
 extern void func_800226C0(s32);
-extern s32 D_88234724;
 void func_88001900(void);
 extern s32 D_882346F0;
 void func_882114EC(void) {
@@ -834,7 +825,6 @@ done:
 }
 extern Gfx *D_800D0510;
 extern s32 D_882346F0;
-extern s32 D_88234720;
 extern s32 D_88A01C30;
 s32 func_88210ECC(void *arg0);
 s32 func_88212440(u8 arg0, u8 arg1);
@@ -944,7 +934,6 @@ void func_88212A3C(s16 arg0, s16 arg1, u8 arg2) {
 
 /* mkdraft:func_88212A94 begin */
 extern s32 D_882346F0;
-extern s32 D_88234720;
 extern s32 D_88A01C30;
 extern s8 **D_8823466C[];
 extern s32 func_88005CC0(s32, void *);
@@ -1041,14 +1030,12 @@ void func_88212E00(void) {
 }
 
 extern s32 D_88234564;
-extern s32 D_88234720;
 extern s16 D_8800EF58;
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
 extern Gfx D_80094E00[];
 extern Gfx D_80094F50[];
 extern s32 D_880068B8;
-extern u8 D_88233800;
 extern u8 D_8800686C;
 extern s32 D_882345C8;
 extern s16 Envelope_Advance();

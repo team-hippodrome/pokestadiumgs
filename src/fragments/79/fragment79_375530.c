@@ -38,8 +38,6 @@ void func_84105CF8(u8 *arg0) {}
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_84190150;
-extern s32 D_84190154;
 extern u8 *main_pool_alloc(s32, s32);
 void func_84105D00(void) {
     D_84190150 = main_pool_alloc(0x300, 0);
@@ -148,7 +146,6 @@ typedef struct ParticleVec3s {
     s16 x, y, z;
 } ParticleVec3s;
 extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
-extern s32 D_84190194;
 void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale) {
     ParticleVec3f rotated;
 
@@ -229,7 +226,6 @@ typedef struct {
     u16 width;
 } RectJitterRange;
 
-extern s16 D_84190158[3];
 
 // Adds func_84105E9C offsets to rect's first three halfwords: mode 0 draws them
 // with sign 0 (ParticleMath_RandomRange), mode 1 with sign 1
@@ -307,7 +303,6 @@ void func_841065E0(void *arg0, void *arg1, void *arg2, s16 arg3, f32 arg4) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_8418C950;
 void func_8410668C(u8 *arg0) {
     u8 *record;
     u8 *found;
@@ -601,8 +596,6 @@ void func_84106F34(u8 *arg0, u8 *arg1) {
 #endif
 
 void func_84100020(u8 *, s32);             /* extern */
-extern s32 D_84190194;
-extern s32 D_841901A4;
 
 void func_84107170(u8 *arg0, u8 *arg1) {
     u8 *temp_s1;
@@ -853,8 +846,6 @@ s32 func_84107948(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_84190178;
-extern s32 D_84190194;
 extern void func_841072BC();
 extern s32 func_8411E21C(u8 *arg0);
 extern s32 func_8411E224(u8 *arg0);

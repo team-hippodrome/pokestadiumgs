@@ -13,7 +13,6 @@ s32 func_82400530(s32 arg0, s32 arg1) {
 
 void func_82400578(u8 *arg0, s32 arg1) {}
 
-extern u8 D_824090A0[];
 
 //!bug: declared to return s32 but has no return statement; the caller gets
 // whatever $v0 holds.
@@ -43,8 +42,6 @@ typedef struct {
 } unk_D_82407458;
 
 extern unk_D_82407458 *D_82407458;
-extern u16 D_82408EE0[];
-extern u8 D_82409FC0[];
 extern void func_8003F114(void *arg0, s16 arg1, s16 arg2, void *arg3);
 extern void func_8003F1DC(void *arg0);
 extern s32 func_80071ADC(u8 *arg0, s32 arg1);
@@ -79,9 +76,6 @@ s32 func_824005D8(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_824005D8 end */
 
-extern u8 D_824090F3;
-extern u8 D_82408A60[];
-extern u8 D_82408A6C[];
 void func_824006C8(s32 arg0, s32 arg1) {
     if (arg0 == 2) {
         u8 value = D_824090F3;
@@ -106,21 +100,6 @@ extern void ModelRenderer_InitDisplayRoots(void);
 extern s32 func_80071AA0(s32, s32);
 extern void func_80071A40(s32, s16 *);
 extern void func_80071940(s32, s32);
-extern s32 D_82407550;
-extern s32 D_82407554;
-extern s32 D_82407558;
-extern s32 D_8240755C;
-extern s32 D_82407560;
-extern s32 D_82407564;
-extern s32 D_82407568;
-extern u8 D_82407570[];
-extern s16 D_82408BE0[];
-extern u8 D_82409308;
-extern s32 D_82409FB8;
-extern s32 D_82409FBC;
-extern u8 D_82409FC0[];
-extern u8 D_824090A0[];
-extern void *D_8240AA68;
 void func_82400704(s32 arg0) {
     s32 temp_v0;
     s32 sp20;
@@ -148,8 +127,6 @@ void func_82400704(s32 arg0) {
     Fragment13_SyncSceneSelections(D_824090A0, &D_82409308, s0);
 }
 
-extern u8 D_824090A0[];
-extern void *D_8240AA68;
 extern void BgStage_DrawFrame(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Fragment13_DrawGroupScene(void *, void *);
@@ -162,16 +139,12 @@ void func_82400880(void) {
 }
 
 /* mkdraft:func_824008C4 begin */
-extern u8 D_824090A0[];
 s32 StageContext_GetFadeMode();
 s32 StageFade_StartFromTransparent(s32);
 s32 func_800226C0(s32);
 s32 func_80035424(s32);
 s32 func_82404DD8(u8 *);
 s32 func_82406CCC(u8 *);
-extern s32 D_82409284;
-extern s32 D_82409288;
-extern s32 D_824092B0;
 
 
 
@@ -253,7 +226,6 @@ extern void fragment3_main(void *);
 extern void func_824009AC(void);
 extern void func_82401000(void);
 extern s32 Asset_LoadToSegment(u32, void *, void *, s32);
-extern u8 D_824092EC[];
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];

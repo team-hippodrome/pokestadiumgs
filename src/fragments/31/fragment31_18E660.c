@@ -10,9 +10,6 @@ extern s32 func_8006456C(s32), func_80063754(s32);
 extern s32 func_80071CD0(s32, s32);
 extern s32 func_88000770(u8 *);
 extern u8 D_88234761;
-extern u8 D_88234762;
-extern u8 D_88234763;
-extern u8 D_88234764;
 extern u16 D_88234758;
 // Nonzero bytes collected by func_88224688 from its four input slots.
 //@src/fragments/31/fragment31_197640.c
@@ -49,7 +46,6 @@ extern s32 func_880007B0(u8 *);
 extern s32 func_8006461C(s32);
 extern s16 D_882345F0;
 extern u8 (*D_88A01C38)[96];
-extern s32 D_882347C0;
 extern u16 D_88234744;
 extern u8 * D_88234750;
 // Collect eligible 96-byte records and optionally update the one-time byte-40 marker.
@@ -90,7 +86,6 @@ typedef struct {
 } EntryCache186690;
 extern EntryCache186690 *D_882347C4;
 extern u8 *D_882345F4;
-extern s32 D_882347B0;
 extern u32 D_882347B4;
 extern s32 func_800718B8(s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
@@ -102,7 +97,6 @@ extern void func_8821B438(void);
 extern void func_8821B498(s32 arg0);
 extern s16 D_882345F0;
 extern u8 * D_88234750;
-extern s32 D_882347C0;
 void StorageList_Initialize(struct MemPool3A00 *pool) {
     u8 *handle;
 
@@ -339,15 +333,11 @@ extern void StorageList_BuildPointers(s32);
 extern void func_8821B714(s32, s32);
 extern void func_88001C24(void *, u16, u8);
 extern void func_88001D0C(void *);
-extern u8 D_88234780[];
-extern u8 D_88006880[];
 extern u8 *D_882345F4;
 extern u16 D_88234744;
-extern u16 D_882347BC;
 extern u16 D_88234758;
 extern s32 D_88234778;
 extern s32 D_8823477C;
-extern s32 D_882347B0;
 
 
 
@@ -440,7 +430,6 @@ typedef struct {
     s16 unk_2C;
 } unk_func_8821C2F4;
 
-extern u8 D_88234780[];
 
 void func_8821C2F4(void) {
     unk_func_8821C2F4 *var_v0 = (unk_func_8821C2F4 *)D_88234780;
@@ -454,7 +443,6 @@ void func_8821C2F4(void) {
     func_8821C2C8(1);
 }
 
-extern s32 D_882347B0;
 void func_8821C39C(void) {
     typedef struct {
         u32 words[8];

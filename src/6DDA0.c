@@ -3,9 +3,6 @@
 
 #ifdef VERSION_US
 extern u8 D_80128BF0[];
-extern u8 D_80128BF4[];
-extern u8 D_80128BF8[];
-extern u8 D_80128BFC[];
 u8 *func_8006D1A0(u16 arg0) {
     u8 *result = NULL;
     switch (arg0) {

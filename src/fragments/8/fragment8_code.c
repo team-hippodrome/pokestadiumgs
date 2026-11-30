@@ -395,7 +395,6 @@ extern s32 func_80064474(u8, u16);
 extern s32 func_800647C8(u8);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern u8 *func_8004C874(s32, s32);
-extern u8 D_82F031CC[];
 // Returns the gender-symbol string shown after a Pokemon's name. func_80064474
 // returns 0 (genderless), 1 or 2 from the species byte at +0x0 and the word at
 // +0x16. Species 29 and 32 (Nidoran) get the empty string D_82F031CC while the
@@ -720,7 +719,6 @@ s32 func_82F01A5C(void *arg0) {
 extern void _bzero(void *, s32);
 extern s32 func_82F01A5C(void *);
 extern void func_81804954(void *, s32, s32, void *, s32);
-extern u8 D_82F03100[];
 s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
     _bzero(arg0, 0xEF8);
     *(s32 *)((u8 *)(u32)arg0 + 0xEF4) = (s32)arg2;
@@ -743,19 +741,13 @@ s32 func_81801388(s32, s32);
 extern void func_81804FD0(u8 *);
 s32 func_82F00460(u8 *);
 extern void func_82F00580(u8 *);
-extern u8 D_82F02B28;
-extern u8 D_82F02F48;
-extern u8 D_82F0305C;
-extern u8 D_82F030CC;
 void func_80064D28(void);
-extern u8 D_82F032C0;
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_8004C8C0(s32);
 extern u8 D_446E30;
-extern u8 D_82F031C8;
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];
@@ -874,7 +866,6 @@ extern void func_82F01DC4(s32, s32);
 extern void func_82F01D74(s32, s32);
 extern void func_82F01EC8(s32, s32);
 extern void main_pool_pop_state(s32);
-extern u8 D_82F032C0;
 s32 fragment8_main(s32 arg0, s32 arg1) {
     s32 state;
     s32 result;

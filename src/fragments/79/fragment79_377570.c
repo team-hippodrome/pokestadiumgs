@@ -5,12 +5,10 @@
 // One entry per script command: handler and command length in bytes.
 typedef struct { void (*callback)(void); s32 size; } ScriptCommand;
 
-extern s32 D_84190170;
 void func_84107CE0(void) {
     D_84190170 = 0;
 }
 
-extern s32 D_84190178;
 void func_84107CEC(void) {
     D_84190178 = 0;
     D_84190170 += 4;
@@ -20,7 +18,6 @@ void func_84107D0C(void) {
     D_84190170 += 4;
 }
 
-extern s32 D_84190174;
 void func_84107D24(void) {
     D_84190174 = 0;
     D_84190178 = 0;
@@ -63,7 +60,6 @@ void func_84107E08(void) {
     D_84190170 += 4;
 }
 
-extern s32 D_84190170;
 extern ScriptCommand D_8416A218[];
 
 void func_84107E20(void) {
@@ -84,7 +80,6 @@ void func_84107E20(void) {
 extern s32 D_8416A210;
 extern s16 D_8416A214;
 extern ScriptCommand D_8416A218[];
-extern s32 D_84190194;
 extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(s32);
 extern s32 func_8006456C(s32);
@@ -324,7 +319,6 @@ void func_84108630(void) {
     D_84190170 += 4;
 }
 
-extern s32 D_84182154[];
 void func_84108654(u16 arg0, u16 arg1) {
     typedef struct { void (*callback)(void); s32 unk_04; } unk_D_8416A218;
     s32 temp_s0;

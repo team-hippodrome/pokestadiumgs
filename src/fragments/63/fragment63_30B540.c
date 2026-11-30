@@ -63,10 +63,6 @@ extern void func_800279C4(s32);
 extern void func_87E07C90();
 extern void func_87E07CB0();
 extern void *D_80087200;
-extern u16 D_87E1A180[];
-extern u16 D_87E1A1BC[];
-extern s32 D_87E1A1F8;
-extern s32 D_87E1A1FC;
 
 
 

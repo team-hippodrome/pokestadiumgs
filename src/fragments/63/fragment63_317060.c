@@ -4,7 +4,6 @@
 
 #ifdef VERSION_US
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
-extern u8 D_87E1EC10;
 s32 func_87E136F0(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(&D_87E1EC10) + (0))), (*(s32 *)((u8 *)(&D_87E1EC10) + (4))), (*(s32 *)((u8 *)(&D_87E1EC10) + (8))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0xC))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x10))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x14))), 0);
     return 1;
@@ -171,7 +170,6 @@ extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern u32 func_8003570C(void);
-extern s32 D_87E1ADA8[];
 
 extern void func_87E13E04(void);
 
@@ -303,7 +301,6 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
     model[0x1D] = 0;
 }
 
-extern u32 D_87E1ADC0[][13];
 
 
 s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
@@ -361,7 +358,6 @@ s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
 typedef struct { u16 unk_0, unk_2, unk_4; } Unk6;
 typedef struct { u32 unk_0; u32 unk_4; u32 unk_8; } Unk12;
 extern s32 func_87E14578();
-extern f32 D_87E1B168[];
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
 
@@ -652,12 +648,6 @@ extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, u8 *, u8 *, s32);
 extern s32 func_80041C98(s32);
-extern u8 D_87E1EBE0[];
-extern u8 D_87E1EBF8[];
-extern u8 D_87E1B1B0[];
-extern u8 D_87E1ACE0[];
-extern u8 D_87E1AD14[];
-extern u8 D_87E1AD88[];
 void func_87E14FF4(u8 *arg0, s32 arg1) {
     Unk87E14FF4D *dd;
     Unk87E14FF4E *e;

@@ -195,19 +195,7 @@ typedef struct Fragment81MoveWeight {
     u8 move;
     u8 copies;
 } Fragment81MoveWeight;
-extern u8 D_843029DC[];
 extern void func_8430042C(u8 *, u8 *);
-extern u8 D_84302CA2[];
-extern u8 D_84302D06[];
-extern u8 D_84302D56[];
-extern u8 D_84302DA6[];
-extern u8 D_84302DF6[];
-extern u8 D_84302E46[];
-extern u8 D_84302EA0[];
-extern u8 D_84302EFA[];
-extern u8 D_84302F54[];
-extern u8 D_84302FAE[];
-extern u8 D_84302FD2[];
 // The move-selection routines pass their chosen move before selecting the next slot.
 void MoveLists_ApplySelectionWeights_fragment81(u8 selected_move) {
     Fragment81MoveWeight *record = (Fragment81MoveWeight *)D_843029DC;
@@ -292,7 +280,6 @@ u8 HeldItem_IsRedundantForType_fragment81(u8 species, u8 held_item) {
 }
 
 extern u8 HeldItem_IsRedundantForType_fragment81(u8, u8);
-extern u8 *D_84302C80;
 // The initializer clears this 24-byte N64 state. Its caller passes the
 // rule-table flag as 0/1; see func_82601298.
 //@src/fragments/20/fragment20_128B10.c
@@ -330,7 +317,6 @@ u8 func_843007BC(u8 arg0, u8 arg1) {
     return 0;
 }
 
-extern u8 *D_84302C80;
 extern Fragment81SelectionState D_84302C88;
 s32 func_84300858(u8 arg0) {
     u8 *p;
@@ -349,7 +335,6 @@ s32 func_84300858(u8 arg0) {
 }
 
 s32 Type_IdToChartIndex(s32);
-extern s32 D_84302C98;
 u8 func_8006397C(u8 arg0);
 u8 func_800639C0(u8 arg0);
 s32 func_843008B0(u8 arg0) {
@@ -362,7 +347,6 @@ s32 func_843008B0(u8 arg0) {
     return var_v1;
 }
 
-extern u8 * D_84302C80;
 extern Fragment81SelectionState D_84302C88;
 s32 func_84300928(u8 arg0) {
     u8 *p;
@@ -390,10 +374,7 @@ typedef struct {
     u16 value;
     u8 tail[0x92];
 } Fragment81Row;
-extern u8 D_84302566[];
 extern Fragment81SelectionState D_84302C88;
-extern u8 D_84303008[];
-extern u8 D_84303108[];
 extern s32 func_84300648(u8);
 extern void func_84300200(u8 *, u8);
 void func_843009A4(u8 arg0) {
@@ -475,8 +456,6 @@ extern u8 func_800639C0(u8 arg0);
 extern u8 func_84300348(u8 *arg0);
 extern s32 func_84300648(u8);
 extern Fragment81SelectionState D_84302C88;
-extern u8 D_84303008[];
-extern u8 D_84303108[];
 u8 func_84300BE8(void) {
     u8 result;
     result = 0;
@@ -607,9 +586,6 @@ u8 MoveSelection_ChooseSecond_fragment81(u8 *mon) {
 
 extern void ByteList_RemoveFirst_fragment81(u8 *, u8);
 extern void MoveLists_ApplySelectionWeights_fragment81(u8);
-extern u8 D_84302CA2[];
-extern u8 D_84302FAE[];
-extern u8 D_84302FD2[];
 extern u8 ByteList_ChooseRandom_fragment81(u8 *);
 extern u8 func_84300348(u8 *arg0);
 extern s32 func_84300928(u8 arg0);
@@ -727,7 +703,6 @@ u8 func_843016CC(u8 *arg0) {
     return item;
 }
 
-extern s32 D_84302C8C;
 extern s32 func_8006443C(u8, u8, u8);
 extern s32 func_80064404(u8, u8, u8);
 s32 func_84301838(u8 arg0, u8 arg1, u8 arg2) {
@@ -739,11 +714,6 @@ s32 func_84301838(u8 arg0, u8 arg1, u8 arg2) {
 }
 
 extern s32 func_800630C0(u8);
-extern u8 D_84302380[];
-extern u8 D_8430232C[];
-extern u8 D_84302350[];
-extern u8 D_84302280[];
-extern u8 D_843022D0[];
 void MovePools_ClassifyLearnable_fragment81(u8 species) {
     u8 primary;
     u8 secondary;

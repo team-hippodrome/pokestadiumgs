@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 extern s32 D_80128120;
-extern u8 D_80128128[];
 typedef struct Pair4EC00G { u8 bytes[4]; } Pair4EC00G;
 void func_8004EC00(s32 arg0, s32 arg1) {
     s32 index;
@@ -43,7 +42,6 @@ s32 func_8004EC7C(s16 x, s16 y) {
 
 #ifdef VERSION_US
 extern s32 D_80128120;
-extern u8 D_80128128[];
 extern void func_8004EC00();
 extern void func_8004EC5C(void);
 typedef void (*CallbackNode_8004ECD4)();
@@ -247,7 +245,6 @@ extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 extern Gfx *D_800D0510;
 extern Gfx D_80094DB8[], D_80094DE0[], D_80097218[];
-extern u8 *D_800971F4;
 typedef union UiPanelImageKey {
     struct { u16 archive, entry; } id;
     u32 packed;
@@ -361,7 +358,6 @@ void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
 #endif
 
 #ifdef VERSION_US
-extern Gfx D_80097250[];
 typedef struct UiImageStateColor {
     u8 r, g, b, a;
 } UiImageStateColor;
@@ -465,7 +461,6 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
 
 #ifdef VERSION_US
 extern s32 func_8004DDAC(s32);
-extern Gfx D_80097278[];
 // Scales a row-major grid of 16-by-16 RGBA16 tiles to the node dimensions.
 // Each tile occupies 512 bytes in the image returned by the current resource pack.
 //@src/4CC20.c
@@ -522,7 +517,6 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_800971F8;
 extern void UiImageNode_DrawUnscaled(u8 *, s32, s32);
 extern void func_8004ECD4(void *, s32, s32);
 void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
@@ -552,7 +546,6 @@ extern void func_800495BC(s32, s32, const char *, ...);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
 extern void func_800499EC(void);
-extern u8 *D_800971FC;
 // Loads and aligns resource text, applies font spacing and optional two-color rendering,
 // then traverses child nodes through func_8004ECD4.
 //@src/47580.c
@@ -614,7 +607,6 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_800971F0;
 extern void func_8004EE04(u8 *, s32, s32);
 typedef void (*Callback_800503A4)();
 void func_800503A4(u8 *arg0) {
@@ -777,8 +769,6 @@ s32 func_800506A4(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_801281B4;
-extern u8 D_815097B0[];
 extern u8 D_800CD020[];
 extern void *func_80003240();
 extern void __osSetFpcCsr();
@@ -802,9 +792,6 @@ loop:
 #endif
 
 #ifdef VERSION_US
-extern s32 D_801281B0;
-extern u8 D_81509440[];
-extern u8 D_81509674[];
 typedef void (*CallbackThread_800507B8)();
 void GbTower_EmuThread(s32 arg0) {
     CallbackThread_800507B8 callback1 = (CallbackThread_800507B8)func_80003240(D_81509440);
@@ -880,10 +867,6 @@ u8 *GbTower_LoadPartyIcons(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_801281B8;
-extern u8 D_81500000[];
-extern u8 D_15877A0[];
-extern u8 D_15B9B60[];
 extern void main_pool_push_state(s32);
 extern s32 main_pool_alloc(s32, s32);
 extern void Fragment_Load(s32, void *, void *);
@@ -929,7 +912,6 @@ void *GbTower_RecvExitMesg(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_801281B8;
 extern u8 GbTower_SetPollMask(u8);
 extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();

@@ -33,7 +33,6 @@ void func_8411DCCC(u8 *arg0, f32 *arg1) {
 }
 
 extern u8 *D_841911E0;
-extern s32 D_84183AB0;
 extern s32 func_8003C9B8();
 extern void Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 

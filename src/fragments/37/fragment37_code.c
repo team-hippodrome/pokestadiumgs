@@ -5,7 +5,6 @@
 #ifdef VERSION_US
 extern void main_pool_push_state(s32);
 extern void *Util_Malloc(s32);
-extern u8 *D_88804050;
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 extern void func_88004FF0(s32);
@@ -53,7 +52,6 @@ void func_88800020(void) {
 
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
-extern u8 *D_88804050;
 void func_888002DC(void) {
     Util_Free(D_88804050);
     main_pool_pop_state(0x504D494E);
@@ -104,8 +102,6 @@ void func_888003CC(void) {
 }
 
 /* mkdraft:func_888003EC begin */
-extern u8 *D_88804050;
-extern u8 *D_880068B0;
 extern s16 D_8800EF58;
 extern void func_800226C0(s32);
 extern s32 func_8880030C(void);
@@ -225,9 +221,7 @@ void func_888003EC(void)
 
 /* mkdraft:func_88800714 begin */
 struct Color88800DC0;
-extern u8 *D_88804050;
 extern u8 *D_8800687C;
-extern u8 *D_880068B0;
 extern u8 D_88005FA0[];
 extern s16 D_8800EF58;
 extern struct Color88800DC0 *func_88000510(struct Color88800DC0 *, s8);
@@ -327,7 +321,6 @@ void func_88800A30(void) {
 
 extern s32 func_80001FF0(void);
 extern void func_880002F4(u8 *, s16);
-extern u8 * D_88804050;
 void func_88800B24(void) {
     ((s8 *)D_88804050)[0x27] = -1;
     ((s8 *)D_88804050)[0x26] = ((s8 *)D_88804050)[0x27];
@@ -341,7 +334,6 @@ void func_88800B24(void) {
     }
 }
 
-extern u8 *D_880068B0;
 extern u8 func_80062EB0(u8, u8);
 extern void func_88000FC4(s32, s32, s32, s32, s16, s16);
 void func_88800D34(s8 slot) {
@@ -357,7 +349,6 @@ typedef struct Color88800DC0 {
     u8 green;
     u8 blue;
 } Color88800DC0;
-extern u8 *D_880068B0;
 extern u8 *D_8800687C;
 extern Color88800DC0 *func_88000510(Color88800DC0 *, s8);
 extern void func_880006E0(Color88800DC0 *);
@@ -434,7 +425,6 @@ extern void func_800496A4(s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern s32 func_8004B7A4(s32);
 extern u8 *D_8800687C;
-extern u8 *D_880068B0;
 void func_888010B0(void) {
     func_800496A4(4, 1);
     func_80048E30(D_8800687C, 0x170, 0x62, (const char *)(D_88804050 + 0x335), 1);
@@ -446,7 +436,6 @@ extern s32 func_8800335C(void);
 
 extern void func_88801138(void);
 
-extern s32 D_88804058;
 
 void func_88801138(void) {
     s32 a3;
@@ -562,8 +551,6 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern u8 D_80094DE0[];
 extern u8 D_80094E00[];
-extern s32 D_88804054;
-extern u8 *D_88803EF0[];
 extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
 extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
 extern s32 func_80043678(s32);
@@ -959,19 +946,6 @@ void func_88801554(void) {
     }
 }
 
-extern const char D_88803F34[];
-extern const char D_88803F40[];
-extern const char D_88803F48[];
-extern const char D_88803F54[];
-extern const char D_88803F5C[];
-extern const char D_88803F64[];
-extern const char D_88803F6C[];
-extern const char D_88803F74[];
-extern const char D_88803F7C[];
-extern const char D_88803F84[];
-extern const char D_88803F8C[];
-extern const char D_88803F94[];
-extern const char D_88803F9C[];
 extern void D_88000E4C(void);
 extern s32 func_88002958(u8 **, u16, s32, s16);
 

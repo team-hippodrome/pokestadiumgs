@@ -235,7 +235,6 @@ typedef struct {
     /* 0x10 */ s32 unk_10;
     /* 0x14 */ u8 *unk_14;
 } GbApuChannelSlot; // size = 0x18
-extern s32 D_8008FA40;
 extern GbApuChannelSlot D_800D1220[7];
 extern u8 D_8011EBF0[];
 void func_8000C614(s32 arg0)
@@ -266,7 +265,6 @@ void func_8000C614(s32 arg0)
 
 #ifdef VERSION_US
 extern void func_8001FD50(u8 *);
-extern s32 D_8008FA40;
 
 void func_8000C6D8(void) {
     GbApuChannelSlot *slot;
@@ -309,7 +307,6 @@ void func_8000C800(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3)
 
 #ifdef VERSION_US
 /* mkdraft:func_8000C85C begin */
-extern s32 D_8008FA44;
 
 
 
@@ -1360,7 +1357,6 @@ typedef struct {
     /* 0x16 */ s16 curVolRight;
 } NoteSynthesisState;
 
-extern s8 D_8011EABE;
 Acmd *func_8000F4E0(Acmd *cmd, NoteSampleStateSurround *sample_state, NoteSynthesisStateSurround *synth_state,
                     s32 size, s32 dmem_src, s32 flags);
 Acmd *func_8000F794(Acmd *cmd, u8 *synth_state, s32 size, u16 pitch, u16 inp_dmem, s32 resample_flags);
@@ -1373,9 +1369,6 @@ Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState
     AUDIO_CMD(pkt, _SHIFTL(0x08, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(i, 0, 16), \
               _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16))
 extern NoteGS *D_8011F2F8;
-extern s16 *D_8011BEA0;
-extern s16 D_8008F28A[];
-extern s8 D_8011EBB8;
 extern void *(*D_80122A28)(SampleGS *, s32, s8, s32);
 extern void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium);
 
@@ -1852,7 +1845,6 @@ Acmd *func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesis
 
 #ifdef VERSION_US
 /* mkdraft:func_8000F4E0 begin */
-extern f32 D_8008F904[];
 
 
 // Same code as Majora's Mask AudioSynth_ApplySurroundEffect
@@ -1922,12 +1914,6 @@ Acmd *func_8000F794(Acmd *cmd, u8 *synth_state, s32 size, u16 pitch, u16 inp_dme
 
 #ifdef VERSION_US
 
-extern s8 D_8011EABE;
-extern f32 D_8008F708[];
-extern u32 D_8008FA4C;
-extern u32 D_8008FA50;
-extern u32 D_8008FA54;
-extern u32 D_8008FA58;
 // Same code as Majora's Mask AudioSynth_ProcessEnvelope (src/audio/lib/synthesis.c).
 // D_8011EABE is the sound mode (4 selects the per-voice pan table D_8008F708);
 // D_8008FA50/D_8008FA54/D_8008FA58 are the left-delay, right-delay, and default

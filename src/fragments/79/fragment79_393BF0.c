@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 D_84185400[];
 void func_84124360(s32 *arg0, u8 arg1, u8 arg2) {
     u8 *entry = D_84185400;
     if (*arg0 == 0) return;

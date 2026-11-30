@@ -229,7 +229,6 @@ void PokeIcon_LoadResourceList(SceneWorkerMessage *message) {
 }
 
 /* mkdraft:func_8004186C begin */
-extern s32 D_80126F1C;
 
 // Fragment structure reached through the offset in fragment[0]; its words at
 // +0xC..+0x18 are fragment-relative offsets that are converted to addresses

@@ -180,7 +180,6 @@ extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
-extern u8 D_86409840[];
 extern void func_8004C8C0(s32);
 void func_86409280(unk_func_86409280 *arg0, void *arg1) {
     s32 pool;

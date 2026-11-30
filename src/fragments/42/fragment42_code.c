@@ -8,8 +8,6 @@ extern void func_800226C0(s32);
 extern void func_88A01990(void);
 extern void func_80052ECC(s32);
 extern void func_80054E48(s32);
-extern u8 D_88D00740[250];
-extern u8 D_88D0083C[250];
 s32 func_88D00020(void) {
     s32 ret = 0;
     u8 *dst;
@@ -111,7 +109,6 @@ extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_88D00178(void);
-extern f32 D_88D00A74;
 
 void func_88D0038C(void) {
     u16 count;
@@ -147,7 +144,6 @@ extern void func_800225C4(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_80064D28(void);
 extern void func_88D00178(void);
-extern f32 D_88D00A78;
 
 void func_88D004C8(void) {
     u16 count;

@@ -24,7 +24,6 @@ static s16 D_8220D76C = 0;
 
 #ifdef VERSION_US
 /* mkdraft:func_82200020 begin */
-extern s16 D_8220E2F6;
 
 
 
@@ -127,7 +126,6 @@ extern s32 func_822000F0(s32 arg0, void *arg1);
 extern void *main_pool_get_available(void);
 extern void *MainPool_AllocState(s32 arg0, s32 arg1);
 extern void MainPool_FinalizeAllocation(void *arg0);
-extern u8 D_8220E2F8;
 s32 func_82200020(s32 arg0, void *arg1);
 
 // Slide state kept between this fragment's geo callbacks; func_822003EC passes
@@ -202,7 +200,6 @@ void func_82200184(s32 *arg0, s32 arg1) {
 /* mkdraft:func_82200184 end */
 
 /* mkdraft:func_82200374 begin */
-extern s32 D_8220E2D0;
 
 // Selects one of eight codes from the slide state's selector word (offset 0x0)
 // and, for selector 1, the flag at offset 0x24.
@@ -259,7 +256,6 @@ extern void func_822033BC(s32 *);
 extern void func_8220402C(void);
 extern void func_8220792C(s32 *, s32);
 extern void func_82208DCC(void);
-extern s32 D_8220E2D0;
 
 void func_822003EC(u32 arg0, s32 arg1) {
     s32 phase;

@@ -82,7 +82,6 @@ struct S1_DoubleTextureTrail {
 };
 typedef struct { f32 x, y, z; } AnchorTrailVec3f;
 
-extern u8 *D_84187D40;
 void DoubleTextureTrail_InitPool(void) {
     s32 i;
     s32 j;
@@ -383,7 +382,6 @@ typedef struct {
 } TrailCameraView;
 extern u32 func_841094A4(void);
 extern s32 func_800711B0(void);
-extern Gfx D_84187D48[];
 extern Gfx *func_84163380(Gfx *, S1_Vec3f *, S1_Vec3f *, S1_Vec3f *, f32, u8, u8, u8, u8);
 extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u32 Gfx_AllocDisplayList(s32);

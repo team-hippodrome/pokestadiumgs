@@ -6,9 +6,7 @@
 
 #ifdef VERSION_US
 extern u8 D_8011BE90[];
-extern u8 D_8011E0F0[];
 extern u8 *D_80121EDC[];
-extern OSMesgQueue D_8011DFC0;
 extern void *D_80122A28;
 extern void *D_80122A2C;
 extern void func_8001068C(s32 arg0);
@@ -45,11 +43,7 @@ s32 func_80017AC0(void) {
 // the task a DRAM stack (D_8008FC90). Returns the RSP task to run this frame, or NULL; the
 // task waiting for the last update of a multi-update frame is kept in D_8008FA80.
 extern void *D_8008FA80;
-extern void *D_80122A20;
-extern u8 D_80000460[];
-extern u64 D_80086EF0[];
 extern u64 D_800871D0[];
-extern u8 D_8008FC90[];
 extern void func_8000C6D8(void);
 extern s32 func_80011B78(void);
 extern void func_800195C0(void *, s32);
@@ -220,8 +214,6 @@ s32 func_80017B00(void) {
 extern void func_800185A8(s32, s32);
 extern void func_800185E8(s32, s32);
 extern s32 func_800193B8(s32);
-extern f32 D_8008EB94[];
-extern s16 D_8011EA80;
 extern void func_8001F7A0(u8 *);
 extern void func_8001CA14(u8 *);
 extern s32 ResourceCatalog_SetEntry(s32, s32, s32, s32);
@@ -384,12 +376,6 @@ void func_800185A8(s32 arg0, s32 arg1) { u8 *ptr = D_80121EDC[arg0]; if (arg1 ==
 
 void func_800185E8(s32 arg0, s32 arg1) { if (arg1 != 0) { u8 *ptr = D_80121EDC[arg0]; ptr[1] = 1; *(s16 *)(ptr + 0x14) = arg1; *(s16 *)(ptr + 0x12) = arg1; *(f32 *)(ptr + 0x1C) = 0.0f; *(f32 *)(ptr + 0x20) = 0.0f; } }
 
-extern OSMesgQueue D_801221C0;
-extern OSMesgQueue D_801221D8;
-extern OSMesgQueue D_801221F0;
-extern OSMesg D_80122208[];
-extern OSMesg D_8012220C[];
-extern OSMesg D_80122210[];
 
 void func_80018620(void) {
     D_8011BE90[0x6314] = 0;
@@ -541,7 +527,6 @@ void func_8001895C(u32 msg) {
     }
 }
 
-extern OSMesgQueue D_8011DFC0;
 u32 func_80018A10(s32 *arg0) {
     void *sp1C;
 
@@ -559,8 +544,6 @@ void func_80018A74(void) {
 
 void func_80018A94(s32 arg0, s32 *arg1, s32 *arg2) { s32 offset = arg0 * 0x14; *arg1 = (*(u8 **)(D_8011BE90 + 0x2BD8))[offset + 2]; *arg2 = (*(u8 **)(D_8011BE90 + 0x2BD8))[offset + 3]; }
 
-extern OSMesgQueue *D_801221B4;
-extern u8 D_8011F2E5;
 typedef unsigned char AccByte;
 s32 func_80018ACC(void) { struct { s32 msg; s32 spare; } local; if (osRecvMesg(D_801221B4, (OSMesg *)&local.msg, 0) == -1) return 0; if (local.msg != D_8011F2E5) return -1; return 1; }
 

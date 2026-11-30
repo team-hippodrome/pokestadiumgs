@@ -15,7 +15,6 @@ extern s16 D_8AF37798;
 extern u8 D_8AF39E00, D_8AF39E78, D_8AF39EF0, D_8AF39F68;
 extern u8 D_8AF39FE0, D_8AF39FF0;
 extern u8 *D_8AF3A03C, *D_8AF3A040, *D_8AF3A044, *D_8AF3A048;
-extern const char D_8AF2A1E4[];
 
 typedef struct Fragment44ImageReference {
     s32 value;
@@ -127,10 +126,6 @@ void func_8AF20FF8(s32 arg0, u8 *destination) {
 }
 
 /* mkdraft:func_8AF210FC begin */
-extern u8 *D_8AF279B0;
-extern s32 D_8AF3A000;
-extern s32 D_8AF3A004;
-extern s16 D_8AF3A008;
 extern void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 extern s32 func_8AF02C28();
 
@@ -297,15 +292,12 @@ extern void func_8AC060E4(void *, u16, s32);
 extern void func_8AC0686C(void *, s16);
 extern void func_8AF00130(s32);
 extern u8 *D_8AF263C0;
-extern u8 *D_8AF279B0;
-extern u16 D_8AF2BDC6;
 extern u8 D_8AF39E00;
 extern u8 D_8AF39E78;
 extern u8 D_8AF39EF0;
 extern u8 D_8AF39F68;
 extern u8 D_8AF39FE0;
 extern u8 D_8AF39FF0;
-extern s16 D_8AF3A008;
 extern u8 *D_8AF3A03C;
 extern u8 *D_8AF3A040;
 extern u8 *D_8AF3A044;
@@ -492,8 +484,6 @@ s16 func_8AF21C04(void) {
 
 extern s16 D_8AF3A082;
 extern u8 *D_8AF3A198;
-extern u16 *D_8AF3A0B0;
-extern u16 *D_8AF3A0B4;
 typedef struct unk_func_8AF21C58 {
     u8 unk_00[64];
     s16 unk_40;
@@ -521,10 +511,6 @@ void func_8AF21C58(void) {
 }
 
 /* mkdraft:func_8AF21D14 begin */
-extern s16 D_8AF2BA6E;
-extern u8 *D_8AF3A08C;
-extern u8 *D_8AF3A094;
-extern s16 D_8AF3A174;
 extern u8 *D_8AF3A198;
 extern u8 func_80054410(s32 arg0);
 
@@ -578,8 +564,6 @@ void func_8AF21D14(void) {
 
 extern u8 *D_8AF2BDD8;
 extern s16 D_8AF3A082;
-extern u8 *D_8AF3A090;
-extern s16 D_8AF3A176;
 extern s16 func_8AF21C04(void);
 void func_8AF21EE0(void) {
     s16 temp_v0;
@@ -603,7 +587,6 @@ void func_8AF21EE0(void) {
 }
 
 extern u8 func_8005453C(s32);
-extern u8 *D_8AF3A098;
 void func_8AF21FBC(s16 arg0) {
     s32 i;
     s16 flags[6];
@@ -642,7 +625,6 @@ extern u8 D_8AF279F0[];
 extern u8 D_8AF27BCC[];
 extern u8 D_8AF27D20[];
 extern u8 *D_8AF3A198;
-extern s16 D_8AF3A19C;
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s16);
 s32 func_8AF220E8(void) {
@@ -672,10 +654,6 @@ s32 func_8AF220E8(void) {
 }
 
 extern s16 D_8AF3A080;
-extern s16 D_8AF3A140;
-extern u8 *D_8AF3A160;
-extern u8 *D_8AF3A164;
-extern u8 *D_8AF3A168;
 void func_8AF221C4(void) {
     *(u16 *)(D_8AF3A160 + 2) &= ~1;
     *(u16 *)(D_8AF3A164 + 2) &= ~1;
@@ -747,9 +725,6 @@ s32 func_8AF22384(void) {
 
 /* mkdraft:func_8AF223C8 begin */
 extern u8 func_80054410(s32 arg0);
-extern s32 D_8AF3A148;
-extern s16 D_8AF3A14C;
-extern s16 D_8AF3A19C;
 extern u8 *D_8AF2BDD8;
 extern u8 *D_8AF3A198;
 
@@ -811,8 +786,6 @@ extern void func_800545B4(u8, s32);
 extern void func_80054E48(s32);
 s32 func_8AF223C8();
 extern u8 *D_8AF2BDD8;
-extern s8 D_8AF3A144;
-extern s16 D_8AF3A19C;
 
 void func_8AF22594(void) {
     if (func_8AF223C8() >= D_8AF3A19C) {
@@ -823,36 +796,8 @@ void func_8AF22594(void) {
     }
 }
 
-extern u16 *D_8AF3A0B0;
-extern u16 *D_8AF3A0B4;
-extern u8 *D_8AF3A08C;
-extern u8 *D_8AF3A090;
-extern u8 *D_8AF3A094;
-extern u8 *D_8AF3A098;
-extern u8 *D_8AF3A09C;
-extern u8 *D_8AF3A0A0;
-extern u8 *D_8AF3A0A4;
-extern u8 *D_8AF3A0A8;
-extern u8 *D_8AF3A0AC;
-extern u8 *D_8AF3A0B8;
-extern u8 *D_8AF3A0BC;
-extern u8 *D_8AF3A0C0;
 extern u8 *D_8AF3A124;
-extern u8 *D_8AF3A128;
-extern u8 *D_8AF3A12C;
-extern u8 *D_8AF3A130;
-extern u8 *D_8AF3A134;
-extern u8 *D_8AF3A138;
-extern u8 *D_8AF3A13C;
-extern u8 *D_8AF3A150;
-extern u8 *D_8AF3A154;
-extern s32 D_8AF3A194;
-extern s16 D_8AF3A174;
-extern s16 D_8AF3A140;
-extern s16 D_8AF3A142;
 extern s16 D_8AF3A080;
-extern u8 D_8AF279C4[];
-extern u8 D_8AF279C8[];
 extern void func_8AF21D14(void);
 extern void func_8AF21EE0(void);
 extern s16 func_8AF21C04(void);
@@ -1084,36 +1029,7 @@ extern s32 func_8AF22384(void);
 extern void func_80054488(s32, u8);
 extern s32 func_8AF219B4(s32, u8 *);
 extern void func_8AF013D8(void);
-extern s32 D_8AF26564;
-extern s16 D_8AF3A084;
-extern s16 D_8AF3A170;
-extern u8 D_8AF3A050[];
-extern u8 D_8AF3A0C8[];
-extern u8 D_8AF3A0F8[];
-extern u8 D_8AF3A1A8[];
-extern u8 D_8AF3A220[];
-extern u8 D_8AF3A298[];
-extern u8 D_8AF3A310[];
-extern u8 *D_8AF3A098;
-extern u8 *D_8AF3A09C;
-extern u8 *D_8AF3A0A0;
-extern u8 *D_8AF3A0A4;
-extern u8 *D_8AF3A0A8;
-extern u8 *D_8AF3A0AC;
-extern u8 *D_8AF3A0B8;
-extern u8 *D_8AF3A0BC;
-extern u8 *D_8AF3A0C0;
 extern u8 *D_8AF3A124;
-extern u8 *D_8AF3A128;
-extern u8 *D_8AF3A12C;
-extern u8 *D_8AF3A130;
-extern u8 *D_8AF3A134;
-extern u8 *D_8AF3A138;
-extern u8 *D_8AF3A13C;
-extern u8 *D_8AF3A150;
-extern u8 *D_8AF3A154;
-extern u8 *D_8AF3A164;
-extern u8 *D_8AF3A168;
 
 // Setup for window 31, opened by the fragment 44 menu dispatcher (case 31 in
 // fragment44_1EE290.c). Loads this window's assets from the archive returned by
@@ -1276,35 +1192,13 @@ extern void func_8AF21C58(void);
 extern void func_8AF221C4(void);
 extern s16 D_8AF3A080;
 extern u8 *D_8AF2BDD8;
-extern s8 D_8AF3A144;
 extern s32 func_8AC07AF4();
 extern void func_8AF21D14(void);
 extern void func_8AF22608(s16);
 extern s32 func_8AF223C8();
-extern s16 D_8AF2BDDC;
-extern s32 D_8AF2BA68;
-extern s16 D_8AF2BA6E;
 extern s16 D_8AF3A082;
-extern s16 D_8AF3A19C;
-extern u8 D_8AF3A220[];
-extern u8 D_8AF3A310[];
-extern u8 D_8AF3A1A8[];
-extern u16 D_8AF3A388[];
-extern u16 D_8AF3A38C[];
-extern u16 D_8AF3A390[];
-extern u16 D_8AF3A394[];
-extern u16 D_8AF3A398[];
-extern s32 D_8AF3A194;
-extern s32 D_8AF3A148;
-extern u8 *D_8AF3A154;
-extern s16 D_8AF3A174;
-extern s16 D_8AF3A142;
 extern u32 D_8AF2BDC4;
-extern u8 D_8AF279CC[];
-extern u8 D_8AF279C4[];
 struct RGB { u8 r, g, b; };
-extern s16 D_8AF3A084;
-extern s16 D_8AF3A140;
 extern u8 *D_8AF263C0;
 extern void func_8AC006F4(void);
 extern void func_8AC007FC(void);
@@ -1625,7 +1519,6 @@ extern void func_800498C4();
 extern void func_800499EC();
 extern void func_8AC005D8();
 extern void func_8AC075A8();
-extern s16 D_8AF2BA6E;
 void func_8AF2447C(void) {
     if (D_8AF2BA6E == 1) {
         func_8AF23B38();

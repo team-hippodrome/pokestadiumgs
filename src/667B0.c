@@ -5,10 +5,7 @@
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern u8 fragment17_ROM_START[];
-extern u8 fragment18_ROM_START[];
 extern u8 D_81600000[];
-extern u8 D_82200000[];
-extern s32 D_8009DEB0;
 typedef struct {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ s16 unk_02;

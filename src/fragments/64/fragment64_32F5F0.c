@@ -2,8 +2,6 @@
 
 
 #ifdef VERSION_US
-extern u8 *D_87F15B90;
-extern u8 D_87F15B98[];
 extern void func_8004C8C0(s32);
 void func_87F0C980(void) {
     D_87F15B90 = D_87F15B98;
@@ -32,7 +30,6 @@ void func_87F0CA58(void) {
     *(s32 *)(D_87F15B90 + 0x10) = 0;
 }
 
-extern u8 D_87F112B0[];
 void func_87F0CA68(s32 arg0, void *arg1, u8 *arg2) {
     if (arg0 >= 100) {
         arg0 %= 100;
@@ -51,9 +48,7 @@ void func_87F0CB58(void) {
     *(s32 *)(D_87F15B90 + 0x14) = 0;
 }
 
-extern f64 D_87F11730;
 
-extern f64 D_87F11738;
 
 extern Gfx D_80094E38[];
 

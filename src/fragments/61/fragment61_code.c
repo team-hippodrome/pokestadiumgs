@@ -7,12 +7,6 @@ extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void func_87C037C0(void *, void *);
-extern f32 D_86B0D168;
-extern f32 D_86B0D16C;
-extern f32 D_86B0D170;
-extern f32 D_86B0D174;
-extern s32 D_86B17EAC;
-extern u8 D_86B17E2C;
 s32 func_86B00020(s32 arg0, void *camera) {
     u16 roll = 0;
 
@@ -63,9 +57,6 @@ s32 func_86B00158(s32 arg0, void *arg1) {
 #ifdef VERSION_US
 extern s32 D_86B0D160;
 extern u8 *D_86B181C0;
-extern u8 D_86B17A78[];
-extern s32 D_86B0D8F0[];
-extern s32 D_86B0D990[];
 extern s32 D_86B18118[];
 extern s32 D_86B18128[];
 extern Gfx *D_800D0510;
@@ -144,7 +135,6 @@ typedef struct {
 extern void func_87F02684(void *);
 extern void func_87F02328(void);
 extern u8 D_86B0E9A0, D_86B0EE60, D_86B12AD0, D_86B13A68, D_86B0E1A8, D_86B0E7F8;
-extern u8 D_86B0D384[];
 
 
 extern u8 *D_86B181C0;
@@ -236,12 +226,7 @@ void func_86B00994_padding(void) {}
 #endif
 
 #ifdef VERSION_US
-extern u8 *D_86B180E0[];
-extern Gfx *D_86B180D8;
-extern u8 *D_86B1817C;
-extern u8 *D_86B18180[];
 extern s32 func_80001FF0(void);
-extern s32 D_86B0E0A0;
 extern u8 *D_86B181C0;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
@@ -281,10 +266,7 @@ extern u8 D_86B0E9A0, D_86B0E9B8, D_86B0EE60, D_86B0EE78, D_86B12AD0, D_86B12AF0
 extern s32 D_86B180F8[], D_86B18108[], D_86B18150[], D_86B18178, D_86B181A8[], D_86B18118[], D_86B18128[];
 extern u8 D_86B0E070, D_86B17F30, D_86B17F48;
 extern u8 D_86B16DA0[], D_86B17340[], D_86B17364[];
-extern u32 D_86B16D90[];
 extern u8 D_87F15B70;
-extern s32 D_86B17910;
-extern s32 D_86B0E7F4;
 extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810, D_86B178E8;
 extern s32 func_86B023FC();
 extern s32 func_86B03228();
@@ -495,7 +477,6 @@ void func_86B00A3C(void) {
 #ifdef VERSION_US
 extern void func_800088DC(void);
 extern void func_800468A0(s32);
-extern s32 D_86B0E0A4;
 extern Gfx *D_800D0510;
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
@@ -510,8 +491,6 @@ extern void func_86B08214(void);
 extern void func_86B08F18(void);
 extern void func_86B09378(void);
 extern void func_86B09478(void);
-extern s32 D_86B17DD4;
-extern u8 D_86B0E0E0[];
 extern void func_87F0A5BC(void *);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(void *);
@@ -604,7 +583,6 @@ void func_86B01720(s32 arg0) {
 
 #ifdef VERSION_US
 #include "PR/ultratypes.h"
-extern u8 D_86B17A78[];
 extern u8 *D_86B181C0;
 extern void func_86B057B0(void);
 extern void func_86B081B4(void);
@@ -711,8 +689,6 @@ extern void func_87F0277C(s32 *);
 extern u8 D_86B17F30;
 extern u8 *D_86B181C0;
 extern u8 D_86B16DA0[];
-extern u8 *D_86B18208;
-extern s32 D_86B17910;
 extern s32 StageContext_GetFadeMode(void);
 extern void func_86B00994(void);
 extern void func_86B08978(void);
@@ -725,9 +701,6 @@ extern void func_86B08E10(void);
 extern void func_86B08F20(void);
 extern void func_86B09380(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(void *);
-extern u8 D_86B0E0E0[];
-extern s32 D_86B17AAC;
-extern s32 D_86B17AB8;
 extern s32 D_86B0D164;
 extern s32 func_87F02104(void);
 extern void StageContext_SetClearColor(s32);
@@ -735,15 +708,12 @@ extern void StageFade_StartFromTransparent(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern u8 D_86B17340[];
 extern u8 D_86B17364[];
-extern u32 D_86B16D90[];
 extern u8 D_87F15B70;
 extern void func_86B09834(void);
-extern u8 D_86B0E148[];
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 extern void func_800279C4(s32);
 extern void func_80021ED8(s32);
-extern u8 D_86B17A78[];
 #define FRAG_CONFIRM() \
     if (*(s32 *)(D_86B17A78 + 0x35C) != 0) { \
         if (Fragment64_UpdateBounceAndConfirm(D_86B0E0E0) != 0) { \
@@ -972,12 +942,6 @@ void func_86B02180(void) { s32 mode; u8 **state; func_800086A4(2); StageFade_Sta
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern s32 D_86B0E0A4;
-extern s32 D_86B0E0B0;
-extern u8 D_86B0E0E0[];
-extern s32 D_86B0E100;
-extern u8 D_86B0E148[];
-extern u8 D_86B181C8[];
 
 s32 func_86B021E8(s32 arg0, void *arg1) {
     void *stage;
@@ -1026,15 +990,9 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
 
 #endif
 #ifdef VERSION_US
-extern u16 D_86B12AE8[];
 extern u16 D_80094904;
-extern u8 D_86B17A78[];
 extern u8 D_86B16DA0[];
-extern u8 *D_86B18208;
 extern u8 *D_86B181C0;
-extern s32 D_86B17C18;
-extern f32 D_86B0D20C[];
-extern f32 D_86B0D2D4[];
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 extern f32 sqrtf(f32);
@@ -1262,9 +1220,6 @@ s32 func_86B023FC(s32 arg0, u8 *arg1) {
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 func_8003EC54(s32 *);
 extern u16 D_80094904;
-extern u16 D_86B178E0;
-extern s32 D_86B17910;
-extern s32 D_86B17ABC;
 extern void func_8003F210(void *, s32);
 extern void func_800279C4(s32);
 extern void func_86B0952C(void);
@@ -1358,7 +1313,6 @@ s32 func_86B03228(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern u8 D_86B16DA0[];
-extern u8 D_86B17A78[];
 void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3);
 extern s32 func_8003EC54(s32 *);
 s32 func_86B0355C(s32 arg0, u8 *arg1) {
@@ -1385,17 +1339,6 @@ typedef struct { f32 x, y, z, w; } V16;
 extern void *D_87F119DC;
 extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
-extern u32 D_86B0D838[];
-extern u32 D_86B0D848;
-extern u32 D_86B0D83C;
-extern u32 D_86B0D840;
-extern u32 D_86B0D844;
-extern f32 D_86B0D1FC[];
-extern s32 D_86B17AAC;
-extern s32 D_86B17AB0;
-extern s32 D_86B17AB4;
-extern s32 D_86B17AB8;
-extern s32 D_86B17B40[4];
 extern s32 D_86B17B44, D_86B17B48, D_86B17B4C;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
@@ -1753,10 +1696,6 @@ void func_86B03628(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_86B04500 begin */
-extern f32 D_86B0DD8C;
-extern f32 D_86B0DD90;
-extern f32 D_86B0DD94;
-extern f32 D_86B0DD98;
 extern s32 D_86B0E188;
 extern s32 D_86B0E190;
 extern s32 D_86B0E194;
@@ -1864,7 +1803,6 @@ extern void func_8003F1DC(u8 *);
 extern void func_8003F210(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u8 D_86B0EE60;
-extern u8 D_86B17A78[];
 extern s32 D_86B0E188;
 extern s32 D_86B0E18C;
 extern s32 D_86B0E194;
@@ -2116,8 +2054,6 @@ extern void ModelAnim_SetAnimation(u8 *, s32);
 extern u8 D_86B12AD0;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern f32 D_86B0D17C;
-extern f32 D_86B0D178;
 extern s32 D_86B0E19C;
 extern s32 D_86B0E1A0;
 void func_86B052BC(s32 arg0) {
@@ -2182,7 +2118,6 @@ extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void ModelAnim_SetAnimation(u8 *, s32);
-extern f32 D_86B0D178;
 extern s32 D_86B0E1A4;
 extern u8 D_86B13A68;
 extern void func_86B05428(void);
@@ -2211,8 +2146,6 @@ void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_86B17AC0[];
-extern u32 D_86B0D838[];
 
 // ORs into *arg0 the D_86B0D838 flag word of each of the four D_86B17AC0 thresholds that are at
 // most 45.0f, and returns how many passed.
@@ -2233,10 +2166,8 @@ s32 func_86B05548(s32 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_86B17A88[];
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
-extern u8 D_86B17A78[];
 s32 func_86B05610(f32 arg0) {
     s32 i;
     f32 x;
@@ -2279,13 +2210,8 @@ f32 func_86B05738(f32 arg0) { f32 angle = arg0;
 #ifdef VERSION_US
 extern int guRandom(void);
 extern u8 D_800CE060[];
-extern s32 D_86B0E0A0;
 extern u8 *D_86B181C0;
-extern f32 D_86B0D1FC[];
-extern f32 D_86B0D1F4;
-extern f32 D_86B0D1F8;
 extern u8 D_86B16DA0[];
-extern u8 D_86B17E2C;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern f32 __sinf(f32);
@@ -2928,7 +2854,6 @@ s16 func_86B07D58(f32 arg0, f32 arg1) {
 
 #ifdef VERSION_US
 /* mkdraft:func_86B07D94 begin */
-extern u8 D_86B17A78[];
 extern s32 func_86B08088(s16 arg0, s16 arg1);
 extern s16 func_86B07FB0(s16 arg0, s16 arg1, s16 arg2, s32 arg3);
 
@@ -3098,12 +3023,6 @@ extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16
 extern s32 func_8004D1FC(u8 *arg0);
 extern u16 D_80094904;
 extern Gfx *D_800D0510;
-extern u8 D_86B0DA94[];
-extern s32 D_86B17D00;
-extern u8 *D_86B1817C;
-extern u8 *D_86B18180[];
-extern u16 D_86B18210;
-extern u8 D_86B17A78[];
 
 
 
@@ -3144,7 +3063,6 @@ extern void func_86B0B9A0(void);
 extern void func_87F00688(void);
 extern u8 D_86B17340[];
 extern u8 D_86B16DA0[];
-extern s32 D_86B17910;
 extern s32 D_86B17908;
 
 // D_86B181F0 (Unk86B181F0) is declared above func_86B00A3C; its unk18 records hold an RGBA color at 0x12..0x15.
@@ -3194,12 +3112,6 @@ void func_86B08978(void) {
 
 #ifdef VERSION_US
 extern void func_86B0B04C(void);
-extern s32 D_86B17B40[4];
-extern s32 D_86B17DDC[4];
-extern s32 D_86B17DEC[4];
-extern s32 D_86B17DFC[4];
-extern s32 D_86B17F1C[4];
-extern s32 D_86B17C1C[4];
 // Reaches the state record through the in-unit sStateHead (as func_86B007D0
 // does): the stores alias the +0x284 counter and the 2-stores share one lui.
 void func_86B08B74(void) {
@@ -3244,7 +3156,6 @@ extern void func_86B081B4(void);
 extern void func_87F02684(void *);
 extern u8 D_86B0E9A0;
 extern u8 D_86B0EE60;
-extern u8 D_86B17A78[];
 extern u8 * D_86B181C0;
 void func_86B08CF4(void) {
     s32 state;
@@ -3280,7 +3191,6 @@ extern void func_86B057B0(void);
 extern void func_87F02684(void *);
 extern u8 D_86B0E9A0;
 extern u8 D_86B0EE60;
-extern u8 D_86B17A78[];
 extern u8 * D_86B181C0;
 void func_86B08E10(void) {
     s32 old;
@@ -3310,13 +3220,6 @@ void func_86B08F18(void) {
 }
 
 #ifdef VERSION_US
-extern s32 D_86B18214;
-extern s32 D_86B18218;
-extern s32 D_86B17CEC;
-extern s32 D_86B17CF0;
-extern s32 D_86B17CF4;
-extern s32 D_86B17CF8;
-extern u8 D_86B0E0E0[];
 extern void func_87F0C930(void *);
 extern void func_86B0B500(void);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
@@ -3481,7 +3384,6 @@ void func_86B09480(void) {
 
 #ifdef VERSION_US
 extern u8 D_86B17F30;
-extern u8 D_86B17B0C;
 extern s32 D_86B180D4;
 extern void func_86B09480(void);
 extern void func_8003F114(u8 *, s32, s32, s32);
@@ -3509,9 +3411,6 @@ void func_86B0952C(void) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_86B17A78[];
-extern u8 *D_86B180E0[];
-extern Gfx *D_86B180D8;
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
@@ -3609,10 +3508,6 @@ void func_86B09834(void) {
         func_8004D1FC(D_86B18108[idx]); F61_DRAW_S(D_86B18108[idx], x, y, 0.8f, 0x500) \
     }
 #define COL86B0990C(off) (*(s32 *)(D_86B17A78 + (off)))
-extern s32 D_86B0DAF4[4][2];
-extern s32 D_86B0DB14[4][6];
-extern s32 D_86B0DB74[4][5][2];
-extern s32 D_86B0DC14[][2];
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 extern u8 D_80094E38[];
 typedef struct { s32 w; } F61Col4;
@@ -3739,10 +3634,6 @@ void func_86B0990C(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_86B17A78[];
-extern u8 D_86B17A88[];
-extern u8 D_86B17D04[];
-extern u8 D_86B17DA4[];
 extern s32 func_86B0BF2C(u8 *);
 
 
@@ -3901,16 +3792,6 @@ void func_86B0B04C(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_86B0B500 begin */
-extern u8 D_86B17A78[];
-extern u8 D_86B17A88[];
-extern s32 D_86B17BF4;
-extern s32 D_86B17BF8;
-extern s32 D_86B17BFC;
-extern s32 D_86B17C00;
-extern s32 D_86B17CEC;
-extern s32 D_86B17CF0;
-extern s32 D_86B17CF4;
-extern s32 D_86B17CF8;
 
 
 void func_86B0B500(void) {
@@ -3952,7 +3833,6 @@ void D_86B0B600(void) {
 extern void func_80037E3C(u8 *, void *, s32);
 extern s32 func_86B0355C(s32, u8 *);
 extern void D_86B0B600();
-extern u8 D_86B17A78[];
 extern s32 D_86B0E7F0;
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F1DC(u8 *);
@@ -3983,7 +3863,6 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 D_86B0E7F4;
 void func_86B0B6CC(s32 arg0, s32 arg1) {
     s32 pad[2];
     s32 temp_v0;
@@ -4001,8 +3880,6 @@ void func_86B0B6CC(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 s32 func_8003EC54(s32 *);
-extern s32 D_86B17910;
-extern s32 D_86B17ABC;
 
 void func_86B0B7B4(void)
 {
@@ -4085,7 +3962,6 @@ extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_8004C990(s32, s32);
 extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
-extern s32 D_86B0E7F4;
 void func_86B0BA28(s32 arg0, s32 arg1) {
     s32 pad0[2];
     s32 alpha;
@@ -4108,10 +3984,7 @@ void func_86B0BA28(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_86B17A78[];
 extern u8 *D_86B181C0;
-extern s32 D_86B17CFC;
-extern s32 D_86B0E0A0;
 extern u8 D_800CE060[];
 
 void func_86B0BB24(s32 arg0) {
@@ -4218,8 +4091,6 @@ void func_86B0BB24(s32 arg0) {
 typedef struct {
     s32 x[10];
 } Rec40;
-extern u8 D_86B17A78[];
-extern s32 D_86B0E0A0;
 
 
 s32 func_86B0BF2C(u8 *arg0)
@@ -4583,8 +4454,6 @@ s32 func_86B0BF2C(u8 *arg0)
 
 #ifdef VERSION_US
 /* mkdraft:func_86B0CB1C begin */
-extern s32 D_86B0E0A0;
-extern u8 D_86B17A78[];
 extern u8 *D_86B181C0;
 
 

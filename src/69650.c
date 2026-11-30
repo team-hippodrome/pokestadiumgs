@@ -142,16 +142,10 @@ void func_80068B78(Unk68B78 *arg0) {
 
 extern u8 D_81600000[];
 extern u8 D_81800000[];
-extern u8 D_81700000[];
-extern u8 D_83100000[];
 extern u8 fragment4_ROM_START[];
 extern u8 fragment5_ROM_START[];
-extern u8 fragment6_ROM_START[];
-extern u8 fragment7_ROM_START[];
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
-extern u8 fragment18_ROM_START[];
-extern u8 fragment19_ROM_START[];
 extern void *main_pool_alloc(s32, s32);
 extern void func_80068A50(void *, void *);
 extern void Fragment_Load(s32, void *, void *);
@@ -185,24 +179,8 @@ typedef struct SceneContext69650 {
     void *unk_2C;
 } SceneContext69650;
 
-extern u8 D_81100000[];
-extern u8 D_81300000[];
-extern u8 D_81400000[];
-extern u8 D_82600000[];
-extern u8 D_84100000[];
-extern u8 D_84200000[];
-extern u8 D_84300000[];
-extern u8 fragment11_ROM_END[];
-extern u8 fragment13_ROM_START[];
-extern u8 fragment14_ROM_START[];
 extern u8 fragment15_ROM_START[];
-extern u8 fragment20_ROM_START[];
-extern u8 fragment21_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment28_ROM_START[];
-extern u8 fragment79_ROM_START[];
-extern u8 fragment80_ROM_START[];
-extern u8 fragment81_ROM_START[];
 extern u8 fragment82_ROM_START[];
 
 extern void main_pool_push_state(s32);

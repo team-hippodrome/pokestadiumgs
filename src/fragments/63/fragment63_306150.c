@@ -5,8 +5,6 @@
 s32 func_87E10E64(s32);
 s32 func_87E10EA8(s32);
 s32 func_87E10F2C(s32);
-extern volatile unsigned char D_87E19934;
-extern s32 D_87E19964;
 
 void func_87E027E0(void *arg0)
 {
@@ -51,8 +49,6 @@ void func_87E027E0(void *arg0)
   func_87E10F2C(*((s32 *) (((u8 *) sp1C) + 8)));
 }
 /* mkdraft:func_87E028D8 begin */
-extern u8 D_87E198E4[];
-extern u8 D_87E1EB60[];
 extern void func_87F024CC(void);
 extern void func_87F024F4();
 extern void func_87F0252C();
@@ -93,9 +89,6 @@ void func_87E028D8(void *arg0) {
 extern void func_8004C8C0(s32);
 void func_87E02A28(void) { func_8004C8C0(0x1A8); func_8004C8C0(0x1B2); func_8004C8C0(0x1A3); func_8004C8C0(0x1A5); func_8004C8C0(0x1A6); func_8004C8C0(0x1A7); }
 
-extern u8 D_87E19848[];
-extern u8 D_87E1987C[];
-extern u8 D_87E198B0[];
 void func_87E02A70(void *arg0) {
     s32 state;
     s32 unk;
@@ -123,7 +116,6 @@ void func_87E02A70(void *arg0) {
 extern void *D_87F119DC;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern void *D_87E1EB78;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 void func_87E02B60(void) {
@@ -385,7 +377,6 @@ void func_87E03594(void *arg0, s32 arg1) {
     func_87E028D8(arg0);
 }
 
-extern void *D_87E1EB78;
 extern void *D_87F119DC;
 extern void func_87E13558(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 extern void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
@@ -464,8 +455,6 @@ void func_87E0375C(s32 arg0, s32 arg1) {
     }}
 
 /* mkdraft:func_87E03850 begin */
-extern f32 D_87E19800[];
-extern f32 D_87E19818[];
 extern void *func_87F025B8(void *, void *);
 void func_87E035E4(void);
 extern void func_87E0168C(s32, u8, s32);
@@ -664,7 +653,6 @@ s32 func_87E03D48(s32 arg0) {
     return result;
 }
 
-extern f32 D_87E19830[];
 extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 void func_87E03D80(u8 *arg0) {
@@ -793,7 +781,6 @@ extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 
 extern u8 D_800CE060[];
-extern void *D_87E1EB78;
 
 s32 func_87E04114(u8 *arg0) {
 

@@ -2,10 +2,7 @@
 
 #ifdef VERSION_US
 /* mkdraft:Fragment17_OptionColorCallback begin */
-extern s32 D_82210610[];
-extern s32 D_82210628[];
 extern s32 func_8220AD10(void);
-extern s32 D_8220EB90;
 
 s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
     s32 visible;
@@ -80,17 +77,8 @@ s32 func_82205C14(s32 arg0, s16 *arg1) {
     return 0;
 }
 
-extern s16 D_822105F0;
-extern s16 D_822105F4;
-extern s16 D_822105F6;
-extern s16 D_822105F8;
-extern s16 D_822105FA;
-extern s16 D_822105FC;
-extern s16 D_822105FE;
 s32 func_82205CE8(s32 arg0, void *arg1) { if (arg0 != 0 && arg0 == 1) { *(s16 *)((u8 *)arg1 + 8) = D_822105F4; *(s16 *)((u8 *)arg1 + 10) = D_822105F6; *(s16 *)((u8 *)arg1 + 12) = D_822105F8; *(s16 *)((u8 *)arg1 + 14) = D_822105FA; *(s16 *)((u8 *)arg1 + 40) = D_822105FC; *(s16 *)((u8 *)arg1 + 42) = D_822105FE; if (D_822105F0 != 2) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 
-extern s16 D_822105F0;
-extern u8 D_8220D8D2[];
 extern s32 func_8220AD10(void);
 s32 func_82205D78(s32 arg0, void *arg1) {
     s32 temp_v0;
@@ -109,9 +97,6 @@ s32 func_82205D78(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_82205E04 begin */
-extern s32 D_8220EB90;
-extern u8 D_82210648[];
-extern u8 D_82210660[];
 typedef struct { s32 unk_0; } unk_func_82205E04_word;
 
 
@@ -166,10 +151,6 @@ s32 func_82205E04(s32 mode, void *state) {
 /* mkdraft:func_82205E04 end */
 
 /* mkdraft:func_82205F2C begin */
-extern void *D_8220DA08;
-extern u16 D_8220EB82;
-extern u8 D_8220D8D0[];
-extern s16 D_8220EB98;
 
 extern void func_800504BC(s16 *);
 extern void func_8220510C(void *, s32, s16, s16);
@@ -232,12 +213,9 @@ s32 func_82205F2C(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_82205F2C end */
 
-extern s32 D_8220EC38;
 s32 func_82206124(s32 arg0, void *arg1) { s32 value; s32 result; value = *(s32 *)((u8 *)arg1 + 0x20); result = 0; if (arg0 == 0) goto done; if (arg0 != 1) goto done; switch (D_8220EC38) { case 1: if (value == 0) result = 1; break; case 2: if (value == 1) result = 1; break; default: break; } if (result != 0) *(u16 *)((u8 *)arg1 + 2) |= 2; else *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; done: return 0; }
 
 /* mkdraft:func_822061A8 begin */
-extern u8 D_82210678[];
-extern u8 D_82210680[];
 typedef union unk_func_822061A8_color {
     u32 word;
     struct {
@@ -311,8 +289,6 @@ typedef union unk_func_82206304_color {
         u8 a;
     } rgba;
 } unk_func_82206304_color;
-extern u8 D_82210688[];
-extern u8 D_82210698[];
 s32 func_82206304(s32 arg0, u8 *arg1) {
     s32 var_v0;
     s32 var_v1;
@@ -384,9 +360,6 @@ s32 func_82206400(s32 arg0, void *arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern f32 D_8220DBB8[];
-extern s32 D_8220EC38;
-extern void *D_8220DA08;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80050640(u8 *);
 extern s32 func_8004D1FC(u8 *);
@@ -442,7 +415,6 @@ s32 func_822064DC(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 D_8220EB90;
 
 void func_822067C4(s32 arg0, void *arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
@@ -455,7 +427,6 @@ void func_822067C4(s32 arg0, void *arg1) {
 }
 
 extern void func_82204494(s16 *);
-extern s16 D_822105E8;
 void func_82206804(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0:

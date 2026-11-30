@@ -333,7 +333,6 @@ s32 func_83100AE8(void *arg0, u8 *arg1) {
 
 extern s32 func_81600DA8(void *, void *);
 extern void func_81700908(void);
-extern u8 D_83102290[];
 void func_83100B2C(void *arg0, u8 *arg1, void *arg2) {
     if (func_81600DA8(*(void **)(arg1 + 4), D_83102290) == 0) {
         func_81600F0C(*(void **)(arg1 + 0x5C), 0, 0, 0x280, 0x46);
@@ -363,8 +362,6 @@ s32 func_83100B8C(void *arg0, u8 *arg1) {
 extern f32 func_818055E0(void *, u8 *);
 extern void func_818057D0(void *, void *, void *);
 extern void func_81803964(void *, void *, f32, s32);
-extern u8 D_831022F8[];
-extern u8 D_83102318[];
 void func_83100BF8(void *arg0, u8 *arg1, void *arg2) {
     s32 temp_v0;
     f32 sp18;
@@ -404,8 +401,6 @@ s32 func_83100CA4(void *arg0, u8 *arg1) {
 extern f32 func_818055E0(void *, u8 *);
 extern void func_818057D0(void *, void *, void *);
 extern void func_81803964(void *, void *, f32, s32);
-extern u8 D_831023E8[];
-extern u8 D_83102408[];
 void func_83100D10(void *arg0, u8 *arg1, void *arg2) {
     s32 temp_v0;
     f32 sp18;
@@ -570,7 +565,6 @@ void func_83101104(void *arg0, s32 arg1) {
 
 extern void func_800226C0(s32);
 extern void func_8310065C(void *, s32);
-extern s8 D_8009F864;
 void func_831011A0(void *arg0, s32 arg1) {
     s32 temp_v0;
 
@@ -850,7 +844,6 @@ typedef struct {
 } Fragment6SelectionConfiguration;
 extern void _bzero(void *, s32);
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
-extern u8 D_831038A0[];
 extern void func_831001A8(u8 *);
 void Fragment6_InitializeSelectionState(void *arg0, void *memory, s32 setup_address) {
     u8 *state = arg0;
@@ -882,8 +875,6 @@ extern void func_817000A4(void);
 extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
 extern void func_81700C70(s32);
 extern void func_81700C0C(s32);
-extern u8 D_831038C7[];
-extern u8 D_831038D0[];
 void func_83101D74(void *arg0) {
     void *temp_v0;
     s32 temp_v1;
@@ -921,9 +912,6 @@ extern void main_pool_pop_state(s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void func_83101D74(void *);
 extern void func_80008624(void);
-extern u8 D_831039B0[];
-extern u8 D_83103A14;
-extern u8 D_83103A18[];
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
 extern u8 D_82C00000[];
@@ -945,7 +933,6 @@ extern void func_80064D28(void);
 extern void func_831001A8(u8 *);
 extern void func_81804FD0(u8 *);
 extern s32 func_81801388(s32, s32);
-extern u8 D_831039B0[];
 s32 func_83101F5C(s32 arg0) {
     s32 var_s1;
     s32 var_v1;
@@ -976,9 +963,6 @@ extern void func_8004C594(s32, s32);
 extern void func_81805308(void *);
 extern void func_80008648(void);
 extern void func_83101EB0(void);
-extern u8 D_831039B0[];
-extern u8 D_83103A14;
-extern u8 D_83103A7B;
 void func_83101FFC(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
@@ -1023,8 +1007,6 @@ extern void func_800355E4(s32);
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00[];
-extern u8 D_831039B0[];
-extern u8 *D_83103CA4;
 void func_831020D0(s32 arg0, s32 arg1) {
     s32 sp24;
     u8 *sp20;

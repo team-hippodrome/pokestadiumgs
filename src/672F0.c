@@ -4,23 +4,16 @@
 extern u8 D_81600000[];
 extern u8 D_81800000[];
 extern u8 D_82800000[];
-extern u8 D_81A00000[];
-extern u8 D_81B00000[];
 extern u8 D_81000000[];
-extern u8 D_82400000[];
 
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];
 extern u8 fragment4_ROM_START[];
 extern u8 fragment5_ROM_START[];
 extern u8 fragment10_ROM_START[];
-extern u8 fragment3_ROM_START[];
-extern u8 fragment87_ROM_START[];
 extern u8 fragment88_ROM_START[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
-extern u8 fragment13_ROM_START[];
-extern u8 fragment14_ROM_START[];
 
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);

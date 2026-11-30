@@ -332,7 +332,6 @@ void func_86001DBC(u8 *arg0) { arg0[0x1639] &= 0xFFFE; }
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8600DE30[];
 extern void func_860041E8(u8 *arg0, u8 *arg1, f32 arg2);
 extern s32 func_8600472C(u8 *arg0);
 void func_86001DCC(u8 *arg0) {
@@ -405,7 +404,6 @@ extern f64 func_86009C98(void *, f64, f64);
 extern f64 D_8600DEE0;
 extern f32 __cosf(f32);
 extern void func_86001F44(u8 *arg0);
-extern u8 D_8600DE30[];
 void func_86001FCC(void *arg0) {
     u8 *base;
 
@@ -419,7 +417,6 @@ void func_86001FCC(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern f64 D_8600D1C8[];
 extern f64 D_8600DF00;
 extern void func_87C00908(void *, f64, f64, f64);
 extern void func_87C00120(void *, f64, f64, f64);
@@ -567,7 +564,6 @@ extern void func_8003F018(s32);
 extern s32 func_80071ADC(s32, s32);
 extern s32 func_86002780(s32, u8 *);
 extern s32 func_8600297C(s32, u8 *);
-extern f64 D_8600DE48;
 extern void func_86007BE4(void *arg0, s32 arg1);
 void func_86002470(u8 *object, s32 resource_file, s32 *models) {
     f32 base_scale;
@@ -768,7 +764,6 @@ extern void func_860032DC(u8 *arg0);
 extern void func_86003EFC(void *, s32);
 extern f64 func_87C00090(f64,f64,f64);
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
-extern u8 D_8600DE30[];
 void func_86002B20(u8 *arg0) {
     u8 *temp_v0;
 
@@ -802,7 +797,6 @@ extern void func_860032DC(u8 *arg0);
 extern void func_86003EFC(void *, s32);
 extern f64 func_87C00090(f64,f64,f64);
 extern void func_87C01DB8();
-extern u8 D_8600DE30[];
 void func_86002BF0(u8 *arg0) {
     f64 var_fa1;
     u8 *temp_v1;
@@ -903,7 +897,6 @@ void func_86002F5C(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8600DE30[];
 extern f64 func_87C00090(f64, f64, f64);
 extern void *func_87C00160(void *, void *, void *);
 extern f64 func_87C0068C(void *);
@@ -954,7 +947,6 @@ void func_86003124(u8 *arg0) {
 
 #ifdef VERSION_US
 extern f64 func_86004EA8(void *, void *);
-extern f64 D_8600E018;
 s32 func_860031C8(u8 *arg0) {
     s32 state;
     s32 result;
@@ -1014,7 +1006,6 @@ extern void *func_87C00C80(void *, void *);
 extern void *func_87C00AE4(void *, void *);
 extern void *func_87C01140(void *, void *, void *, f64);
 extern void func_86007A80(void *, f64);
-extern f64 D_8600DE40;
 extern f64 D_8600DEA0;
 extern f64 D_8600DEA8;
 extern f64 D_8600DEF8;
@@ -1199,7 +1190,6 @@ void func_86003A0C(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern f64 D_8600E020;
 extern void func_86001924(void *);
 extern void func_8002781C(s32, u8, void *);
 extern void func_87C01E30(void *, void *, s32);
@@ -1224,7 +1214,6 @@ extern f64 MathUtil_Atan2d_fragment48(f64,f64);
 extern void func_8002781C(s32, u8, void *);
 extern void func_86001924(void *);
 extern void func_86003EFC(void *arg0, s32 arg1);
-extern f64 D_8600E018;
 void func_86003B10(u8 *arg0) {
     s32 index;
     s32 offset;
@@ -1505,10 +1494,6 @@ s32 func_86004494(void *arg0, f64 arg1) {
 extern f64 D_8600DEF8;
 extern Gfx *D_800D0510;
 extern Gfx D_80094D90[];
-extern s32 D_8600D208[];
-extern s16 D_8600D20A[];
-extern s32 D_8600D218[];
-extern s16 D_8600D21A[];
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, s32, s32, s32);
 extern f32 __sinf(f32);
 extern s32 func_860047AC(u8 *arg0);

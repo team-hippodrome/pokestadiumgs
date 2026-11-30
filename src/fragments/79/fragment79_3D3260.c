@@ -28,7 +28,6 @@ typedef struct {
     u8 unk28[12];
     TrailSample samples[15];
 } TrailStream;
-extern u8 *D_84187A70;
 extern f32 func_84109544(void);
 void FourStreamTrail_Init(void) {
     f32 scale;
@@ -206,9 +205,6 @@ s32 FourStreamTrail_IsComplete(void) {
     return 0;
 }
 
-extern void *D_8418CAB4;
-extern Gfx D_84187AB8[];
-extern Gfx D_84187B20[];
 extern void *Gfx_AllocDisplayList(s32);
 Gfx* FourStreamTrail_Draw(Gfx* arg0) {
     s32 i;

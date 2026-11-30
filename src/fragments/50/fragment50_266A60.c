@@ -4,8 +4,6 @@
 #ifdef VERSION_US
 extern void *D_8620E198;
 extern void *D_87F119DC;
-extern u8 D_8620DF60[];
-extern s32 D_8620DF90;
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_862005B4(s32, s32, s32);
@@ -65,8 +63,6 @@ void func_86200080(s32 arg0, u8 *arg1) {
 
 #ifdef VERSION_US
 extern void func_86200080(s32, u8 *);
-extern u8 D_8620DF60[];
-extern s32 D_8620DF90;
 extern void * D_8620E198;
 void func_862002A4(void) {
     s32 i;
@@ -88,8 +84,6 @@ void func_862002A4(void) {
 /* mkdraft:func_86200344 begin */
 extern Gfx *D_800D0510;
 extern void *D_8620E198;
-extern u8 D_8620DF60[];
-extern s32 D_8620DF90;
 extern void func_8003CD84(void);
 
 
@@ -252,7 +246,6 @@ void func_862007FC_padding(void) {}
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8620DF60[];
 extern s32 Geometry_IsPointInTriangleXZ(f32, f32, f32, f32, f32, f32, f32, f32);
 
 
@@ -499,7 +492,6 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
-extern u8 D_86209350[];
 void func_862014B8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -761,7 +753,6 @@ void func_86201A58(void) {
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern u8 D_86209270[];
 extern void GeoRender_ApplyMaterialState(void);
 void func_86201DE4(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
@@ -992,10 +983,6 @@ void func_862025E0(void) {
 
 #ifdef VERSION_US
 extern void *D_8620E198;
-extern void *D_862090A8;
-extern void *D_862090AC;
-extern void *D_862090B0;
-extern void *D_862090B4;
 
 // Fills word +0xC of records that func_862028F0 marks with 0x20000000. That function
 // stores 0x10000000 in the first word of a record when the record's bit is set in the byte
@@ -1230,23 +1217,14 @@ void func_86202C14(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_86208038[];
 
-extern u8 D_862093B8[];
 
-extern u8 D_8620E180[];
 
-extern u8 D_8620E168[];
 
-extern u8 D_8620E150[];
 
-extern s32 D_86208030;
 
-extern s32 D_86208034;
 
-extern s32 D_87F0FB08;
 
-extern s32 D_87F0FB0C;
 
 typedef struct unk_func_86202E94 {
     u8 unk_00000[0x72254];
@@ -2029,7 +2007,6 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern u8 D_800CE060[];
 extern u8 D_800CE100[];
-extern u8 D_8620E1A0[];
 s32 func_86205308(s32 arg0, s32 arg1) {
     u8 *var_v0;
     u8 *ptr;

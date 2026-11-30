@@ -15,14 +15,6 @@ typedef struct F74RuntimeState {
 static F74RuntimeState sRuntimeState;
 
 /* mkdraft:func_8F600020 begin */
-extern s32 D_8F600BF0;
-extern s16 D_8F600BF4;
-extern s16 D_8F600BF8;
-extern s16 D_8F600BFE;
-extern s16 D_8F600C00;
-extern s16 D_8F600C02;
-extern s16 D_8F600C04;
-extern s16 D_8F600C06;
 extern void _bzero(void *, s32);
 
 
@@ -56,7 +48,6 @@ void func_8F600020(s32 arg0) {
 }
 /* mkdraft:func_8F600020 end */
 
-extern s16 D_8F600BFE;
 void func_8F60009C(s16 *arg0, s32 arg1, s32 arg2) {
     arg0[0] = arg1;
     arg0[1] = arg2;
@@ -87,7 +78,6 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
 }
 
 extern Gfx D_80094E38[];
-extern u8 D_8F600C08[];
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_800D0510[];
 void func_8F6001FC(void) {
@@ -112,16 +102,6 @@ extern void func_800497E4(s32,s32,s32,s32);
 extern void* func_8004C874(s32,s32);
 extern void func_800495F8(s32,s32,s32,const char*,...);
 extern void func_800499EC(void);
-extern s16 D_8F600BC0[];
-extern s16 D_8F600BC8[];
-extern s16 D_8F600BF4;
-extern s16 D_8F600BF6;
-extern s16 D_8F600BFA;
-extern s16 D_8F600BFC;
-extern s16 D_8F600C04;
-extern s16 D_8F600C06;
-extern char D_8F600BD0[];
-extern char D_8F600BDC[];
 void func_8F60028C(void) {
     s32 i;
     s32 y;
@@ -355,7 +335,6 @@ extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_8F60051C(void);
-extern s8 D_8F600BFF;
 extern void main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
 void func_8F6009F0(void) {

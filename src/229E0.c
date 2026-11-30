@@ -14,13 +14,8 @@ f32 func_80021DE0(s32 arg0) {
 }
 
 /* mkdraft:func_80021ED8 begin */
-extern u8 D_800900B0[];
 extern u8 D_80090BA8;
-extern s32 D_80090B94;
-extern s32 D_80090B98;
 extern s8 D_80090BAC;
-extern u8 D_800901A8;
-extern f32 D_800A2660;
 extern void func_80025294();
 extern s32 func_800265B0(u32 arg0, s32 arg1);
 
@@ -234,7 +229,6 @@ s32 func_8002263C(void) {
     return 0x61;
 }
 
-extern f32 D_800A2664;
 void func_80022644(u32 arg0) {
     f32 volume;
 

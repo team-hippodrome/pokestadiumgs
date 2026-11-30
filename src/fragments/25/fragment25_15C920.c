@@ -2,12 +2,6 @@
 
 
 #ifdef VERSION_US
-extern f32 D_82104130;
-extern f32 D_82104134;
-extern f64 D_82104138;
-extern f64 D_82104140;
-extern f64 D_82104148;
-extern f64 D_82104150;
 f32 func_821028E0(f32 arg0, f32 arg1) {
     f32 ratio;
     f32 reduced;

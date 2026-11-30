@@ -123,7 +123,6 @@ void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {
     }
 }
 
-extern u32 D_882347F0;
 extern void func_8821E0BC(void);
 void func_8821DE04(void) {
     if ((*(s32 *)((u8 *)(D_882347F0) + 0)) == 0) {
@@ -136,7 +135,6 @@ void func_8821DE04(void) {
 
 extern s32 D_882345F4;
 extern void *D_88234620;
-extern u32 D_882347F0;
 extern void D_88000E4C(void);
 extern void func_8821DE04(void);
 extern void func_8821EB00(void);
@@ -239,10 +237,8 @@ void func_8821E13C(s32 arg0) {
     }
 }
 
-extern u32 D_882347F0;
 extern void func_8821DE58(void);
 extern void func_88001900(void);
-extern s32 D_889041B4;
 void func_8821E174(s32 arg0) {
     D_889041B4 = 0;
     (*(s32 *)((u8 *)(*(void **)((u8 *)(D_882347F0) + 8)) + 0x2C)) = 1;
@@ -257,7 +253,6 @@ void func_8821E174(s32 arg0) {
 }
 
 extern void func_88004990(u8, s32);
-extern u32 D_882347F0;
 extern s32 D_880068B8;
 void func_8821E1E4(void) {
     func_88004990(*(*(u8 **)((u8 *)(D_882347F0) + (8))), 0);
@@ -268,7 +263,6 @@ void func_8821E1E4(void) {
 extern void D_88000E4C(void);
 extern s32 D_880068B4;
 extern s32 D_880068B8;
-extern u32 D_882347F0;
 extern s32 D_882345F4;
 extern char *LabPC_FormatColoredMoveName(char *output, u8 move);
 extern void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
@@ -307,10 +301,8 @@ void func_8821E490(void) {
 }
 
 /* mkdraft:func_8821E4B4 begin */
-extern u32 D_882347F0;
 extern void *D_88234620;
 extern s32 D_882345F4;
-extern u8 D_8823474F;
 extern u8 D_889041A0;
 extern void func_8821DE04(void);
 extern void LabPC_StartMoveFieldAnimation(void);
@@ -380,7 +372,6 @@ void func_8821E4B4(void)
 }
 /* mkdraft:func_8821E4B4 end */
 
-extern u32 D_882347F0;
 extern void func_88004990(u8, s32);
 extern void func_800226C0(s32);
 extern void func_8821E1E4(void);
@@ -486,7 +477,6 @@ void func_8821E8C8(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-extern u32 D_882347F0;
 extern void func_8821E0BC(void);
 void func_8821E8EC(void) {
     s32 state_mode;
@@ -545,7 +535,6 @@ void func_8821EAD8(void) {
     func_889035FC((D_882347F0 + 88));
 }
 
-extern u32 D_882347F0;
 extern s32 D_882345F4;
 extern u8 D_8800ED50[];
 extern void func_889035A0(void *, void *, s16, s16);
@@ -928,7 +917,6 @@ extern s32 func_8821FFB4(u8 *, u8 *);
 extern void func_88004B60(u8 *, s16, s32 (*)(u8 *, u8 *));
 extern s32 func_800735A0(u8);
 extern s32 func_80073600(u8);
-extern u32 D_882347F0;
 
 
 
@@ -1107,7 +1095,6 @@ extern s32 func_88220248(u8 *arg0);
 extern s32 func_882202E8(u8 species, u8 item);
 extern void func_88220400(s32 mode, u8 *list);
 extern s32 D_882345F4;
-extern u32 D_882347F0;
 void func_882204F8(s32 mode, u8 *list) {
     s32 kind = mode;
     u32 i;

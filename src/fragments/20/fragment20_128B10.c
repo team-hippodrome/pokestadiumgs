@@ -230,8 +230,6 @@ typedef struct {
     RecordSelectionWorkingEntry entries[12];
 } RecordSelectionPartyDescriptor;
 typedef char RecordSelectionPartyDescriptorSize[sizeof(RecordSelectionPartyDescriptor) == 1064 ? 1 : -1];
-extern u8 D_826163A0[];
-extern s32 D_82615344;
 extern void func_80055F6C(void *, s32);
 extern void func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
@@ -625,7 +623,6 @@ void RecordNames_LoadSelectedOrDefaultSlots(u8 *context) {
     } while (index != 2);
 }
 
-extern s32 D_82615348[];
 extern void func_80049C70(s32 *, s32 *, void *);
 void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
     s32 index;
@@ -1174,9 +1171,6 @@ void RecordNames_LoadSelectedOrDefaultPair(u8 *context) {
     } while (index != 2);
 }
 
-extern s32 D_82615390[];
-extern s32 D_82615384[];
-extern s32 D_82615378[];
 void func_82602E14(void *arg0) {
     s32 selection;
     u8 *record;
@@ -1271,8 +1265,6 @@ extern s32 func_826058CC(s32);
 extern s32 func_82602FE8(void *);
 extern s32 func_82610C84(s32, s32);
 extern Func82615340StateX *D_82615370;
-extern s32 D_82615374;
-extern u8 D_826163C0;
 typedef struct {
     s16 width;
     s16 height;
@@ -1483,8 +1475,6 @@ s32 RecordOwners_AnyUnassigned(void) {
     return result;
 }
 /* mkdraft:func_82603870 begin */
-extern s32 D_826153A0;
-extern s32 D_82615390[];
 
 
 

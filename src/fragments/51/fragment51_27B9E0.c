@@ -25,10 +25,6 @@ void func_86305C48(void *arg0, void *arg1, f32 arg2) {
 }
 
 /* mkdraft:func_86305C78 begin */
-extern f32 D_86307580;
-extern f32 D_86307584;
-extern f32 D_86307588;
-extern f32 D_8630758C;
 extern u32 func_8003570C(void);
 
 // Bounces the 2D vector at +0x10/+0x14 off a surface facing along arg1:
@@ -89,8 +85,6 @@ void func_86305E20(u8 *arg0) {
 }
 
 extern void *D_87F119DC;
-extern u8 D_863071F0[];
-extern s32 D_863072B4;
 
 typedef struct {
     f32 x;
@@ -158,7 +152,6 @@ typedef struct unk_func_86304ACC {
 s32 func_86304ACC(void *, unk_func_86304ACC *, unk_func_86304ACC *, unk_func_86304ACC *, f32 *);
 
 // 8-byte positions; the D_863072B8 entries index this table.
-extern u8 D_863071F0[];
 
 // Approach targets: each entry is an index into the position table D_863071F0
 // (vector_index * 8) followed by the target's own direction vector.
@@ -170,7 +163,6 @@ typedef struct unk_D_863072B8 {
 
 extern unk_D_863072B8 D_863072B8[];
 // Entry count for D_863072B8.
-extern s32 D_863072E8;
 
 // Moves actor arg0 back out to 21 units from each approach target it is closer
 // to than that. func_86304ACC returns the actor-to-target delta as a unit

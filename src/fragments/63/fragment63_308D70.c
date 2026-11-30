@@ -2,7 +2,6 @@
 
 
 #ifdef VERSION_US
-extern void *D_87E1EB90;
 s32 func_87E05400(u32 arg0) {
     s32 var_v1;
     void *temp_v0;
@@ -109,7 +108,6 @@ void func_87E05874(s32 arg0, s32 arg1) {
     }
 }
 
-extern void *D_87E1EB90;
 extern void *D_87F119DC;
 
 void func_87E05944(void) {
@@ -240,7 +238,6 @@ typedef struct { f32 x, y, z; } Vec3f_87E05D74;
 typedef struct { s16 x, y, z; } Vec3s_87E05D74;
 extern void func_8003F1DC(void *);
 extern u32 func_8003570C(void);
-extern u8 *D_87E19F64[][2];
 extern s32 func_8003F2C4(s32, void *, s32);
 void func_87E05D74(void) {
     u8 *obj;
@@ -297,9 +294,7 @@ void func_87E05D74(void) {
 extern void func_87F0252C(u8 *, s32, s32, s32);
 extern u8 D_80126420;
 void func_87F024CC(void);
-extern u8 D_87E1B9C0;
 s32 main_pool_alloc(s32 arg0, s32 arg1);
-extern u8 D_87E1B9D8;
 void func_87F024CC(void);
 s32 main_pool_alloc(s32 arg0, s32 arg1);
 void func_87E06068(s32 arg0) {
@@ -378,9 +373,6 @@ extern void func_87F02684(s32);
 extern void func_87E05944();
 extern void func_87E05AB0();
 extern void func_87E05D74();
-extern f32 D_87E19FC4[][3];
-extern f32 D_87E1A054[][3];
-extern u8 *D_87E19F64[][2];
 void func_87E06290(u8 *arg0) {
     u8 *b;
     u8 *list;
@@ -552,7 +544,6 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
-extern u8 D_87E19AB0;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 extern s32 func_8004C990(s32, s32);
 extern void func_87F0BD30(u8 *, u16, u16, s32);
@@ -621,7 +612,6 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
-extern u8 D_87E19AE4;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 
 
@@ -653,7 +643,6 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 process_geo_layout(s32, void *);
-extern u8 D_87E19B18;
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
@@ -728,7 +717,6 @@ s32 func_87E06E48(void *arg0) {
     return result;
 }
 
-extern u8 D_87E1A0E4[];
 extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 
 typedef struct {
@@ -917,7 +905,6 @@ void func_87E0736C(void *arg0) {
 /* mkdraft:func_87E0736C end */
 
 /* mkdraft:func_87E074BC begin */
-extern u8 D_87E19B7C[];
 
 
 u16 func_87E074BC(u8 *arg0) {
@@ -981,7 +968,6 @@ extern void func_87E07330(void *);
 extern void func_87E07194(void *);
 extern void func_800226C0(s32);
 extern u8 D_800CE060[];
-extern u8 D_87E19B7C[];
 
 
 

@@ -10,29 +10,24 @@ s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     return func_8004C990(arg3, ((u8 *)arg4)[index]);
 }
 
-extern u8 D_87E19720[];
 extern s32 func_87E01720(s32, s32, s32, s32, void *);
 s32 func_87E01798(s32 arg0) {
     return func_87E01720(arg0, 4, 4, 0x1A6, D_87E19720);
 }
 
-extern u8 D_87E19724[];
 s32 func_87E017CC(s32 arg0) {
     return func_87E01720(arg0, 3, 8, 0x1A7, D_87E19724);
 }
 
-extern u8 D_87E1972C[];
 s32 func_87E01800(s32 arg0) {
     return func_87E01720(arg0, 3, 6, 0x1A4, D_87E1972C);
 }
 
-extern u8 D_87E19734[];
 s32 func_87E01834(s32 arg0) {
     return func_87E01720(arg0, 3, 8, 0x1A5, D_87E19734);
 }
 
 /* mkdraft:func_87E01868 begin */
-extern void *D_87E1EB50;
 extern void *D_87F119DC;
 extern void func_87F0B154(void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
@@ -115,8 +110,6 @@ void func_87E01A5C(s32 arg0, s32 arg1) {
     }}
 /* mkdraft:func_87E01A5C end */
 
-extern s32 D_87E1973C[];
-extern f32 D_87E1976C[];
 extern void func_87E01868(void);
 extern void func_87F02684(u8 *);
 extern u8 *func_87F025B8(u8 *, void *);
@@ -295,7 +288,6 @@ void func_87E01F44(void *arg0) {
     }
 }
 
-extern u8 D_87E1979C[];
 extern void func_87E10E64(s32);
 extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
@@ -326,7 +318,6 @@ extern s32 func_87E1369C(void);
 extern void func_87F0277C(void *);
 extern s32 func_87F0E610(u8 *, u8 *);
 
-extern void *D_87E1EB50;
 
 
 
@@ -421,7 +412,6 @@ extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
-extern u8 D_87E197CC;
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 extern s32 func_800071A4(s32, s32, s32, s32, s32);
 

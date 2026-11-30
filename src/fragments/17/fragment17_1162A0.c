@@ -46,23 +46,12 @@ typedef struct F17TransitionRecord {
     s16 unk_1C;
     s16 unk_1E;
 } F17TransitionRecord;
-extern s16 D_822106B2;
 extern s16 D_822106CC, D_822106CE;
-extern s16 D_822106BA;
-extern f32 D_822106C4;
-extern f32 D_822106C8;
 extern void func_800226C0(s32);
-extern u16 D_822106B6;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern s32 func_8220D67C(void);
 extern void func_800503A4(s32);
-extern void *D_8220EB88;
 extern s32 func_8220AD10(void);
-extern void *D_8220DA08;
-extern u16 D_8220EB82;
-extern u8 D_8220D8D0[];
-extern s32 D_8220EC38;
-extern u8 D_82210698[];
 extern void func_82204444(void);
 extern void func_82204744(void);
 extern s32 func_822047BC(s32 arg0, s32 arg1);
@@ -70,10 +59,6 @@ extern s32 func_822047BC(s32 arg0, s32 arg1);
 extern void _bzero(u8 *, size_t);
 extern s32 func_8004D690(s32);
 extern s32 StageContext_GetFadeMode(void);
-extern s32 D_8220EC40;
-extern s16 D_8220EC44;
-extern s16 D_8220EC46;
-extern s16 D_8220EC48;
 
 void Fragment17_InitFadeState(void) {
     s16 *alpha = &sFadeState.alpha;
@@ -108,9 +93,7 @@ s32 func_82206950(void) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 D_8220DBC8[];
 extern void func_80046634();
-extern void * D_8220DA08;
 void func_822069A4(void) { s16 *count_ptr = &D_8220EC44; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, D_8220DBC8); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); func_80046634(((s32 *)D_8220DA08)[1]); } }
 
 /* mkdraft:func_82206A2C begin */
@@ -156,7 +139,6 @@ s32 func_82206B64(s32 arg0) {
     return (0x800 / arg0) & ~1;
 }
 
-extern Gfx D_8220DA20[];
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -209,8 +191,6 @@ void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
     }
 }
 
-extern u8 D_8220DA6C[];
-extern s16 D_8220DA40;
 extern f32 D_80087E50[];
 
 s32 func_82206EB8(s32 mode, void *node) {
@@ -255,8 +235,6 @@ typedef struct Fragment17TextureRecord {
     s16 tile_count;
     s16 tile_height;
 } Fragment17TextureRecord;
-extern s16 D_8220DA5A[];
-extern s16 D_8220DA80[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
@@ -326,8 +304,6 @@ s32 func_82206FBC(s32 mode, void *node)
   return 0;
 }
 
-extern u8 D_8220DAB8[];
-extern s16 D_8220DA94;
 s32 func_822071E8(s32 arg0, void *arg1)
 {
   s32 temp_v1;
@@ -361,10 +337,6 @@ s32 func_822071E8(s32 arg0, void *arg1)
 
 extern Fragment17TextureRecord D_8220F9D8[];
 extern Fragment17TextureRecord D_8220FFA8[];
-extern s16 D_8220DAAA[];
-extern s16 D_8220DAEE[];
-extern s16 D_8220DAC8[][2];
-extern s16 D_8220DB0C[][2];
 
 s32 func_822072D0(s32 mode, void *node) {
     s32 index = *(s32 *)((u8 *)node + 20);
@@ -395,8 +367,6 @@ s32 func_822072D0(s32 mode, void *node) {
     return 0;
 }
 
-extern u8 D_8220DAFC[];
-extern s16 D_8220DAD8;
 
 s32 func_82207414(s32 mode, void *node) {
     s32 index = *(s32 *)((u8 *)node + 20);
@@ -471,11 +441,6 @@ extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern void func_8003F018(s32);
 extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void *D_8220DA44[];
-extern void *D_8220DA98[];
-extern void *D_8220DADC[];
-extern u8 D_8220DB1C[];
-extern s32 D_82210578;
 
 void func_82207714(s32 arg0) {
     struct S1_MemoryBlock *pool;
@@ -552,25 +517,10 @@ extern s32 func_822061A8(s32, void *);
 extern s32 func_82206304(s32, u8 *);
 extern s32 func_822064DC(s32, void *);
 extern s32 D_8220DA0C;
-extern s32 D_8220DA10;
-extern s32 D_8220DA14;
-extern s32 D_8220DA18;
-extern s32 D_8220DA1C;
 extern u8 D_8220EC28[];
-extern s32 D_8220E120;
-extern u8 D_8220EBE0[];
-extern u8 D_8220F284[];
-extern u8 D_822105A0;
-extern u8 D_822105AC;
-extern u8 D_822105B8;
-extern u8 D_822105C4;
-extern u8 D_822105D0;
-extern u8 D_822105DC[];
-extern u8 D_8220DB8C;
 
 
 // Defined in src/fragments/17/fragment17_113A60.c.
-extern s16 D_8220EB98;
 extern s32 func_82205F2C(s32 arg0, u8 *arg1);
 extern s32 func_82206124(s32 arg0, void *arg1);
 extern s32 func_82206400(s32 arg0, void *arg1);
@@ -872,7 +822,6 @@ void func_82208518(void) {
     func_80008648();
 }
 
-extern s16 D_8220EB80[];
 extern s32 func_82206950(void);
 extern s32 func_8220AC38(void);
 extern s32 func_8220ADE0(s32);
@@ -997,7 +946,6 @@ s32 func_82208678(void) {
 extern s32 func_8220D670(void);
 s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 0; } else { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 1; } } return result; }
 
-extern s16 D_8220EB84;
 extern void func_8220AD1C(s16 *);
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
 void func_82208954(s32 arg0) {
@@ -1015,9 +963,6 @@ void func_82208954(s32 arg0) {
 
 s32 func_822089C0(void) { s32 result = 0; s32 limit; if (func_8220D67C()) limit = 15; else limit = 30; D_8220EB80[2] = D_8220EB80[2] + 1; if (D_8220EB80[2] >= limit) result = 1; return result; }
 
-extern void *D_8220DA08;
-extern s32 D_8220DA10;
-extern u8 D_8220D8D0[];
 extern s32 func_8220AE10(void);
 extern s32 func_8220AD04(void);
 extern void func_800226C0(s32);

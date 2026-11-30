@@ -166,11 +166,6 @@ u8 *func_8600AAA4(s32 arg0) {
 extern s32 func_8004C8C0(s32);
 extern void func_87F061D0(void);
 s32 func_8004C990(s32, s32);
-extern s32 D_8600DE10;
-extern s32 D_8600DE14;
-extern s32 D_8600DE18;
-extern s32 D_8600DE1C;
-extern s32 D_8600DE20;
 void func_8600AAD4(void) {
     func_87F061D0();
     func_8004C8C0(434);

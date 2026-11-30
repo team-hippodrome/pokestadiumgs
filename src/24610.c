@@ -6,7 +6,6 @@ s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
 }
 
-extern u8 D_80090650[];
 extern void func_800231A0();
 void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
     u8 kind;
@@ -256,7 +255,6 @@ void func_80024180(u32 arg0, s32 arg1) {
     }
 }
 
-extern f32 D_8009064C;
 extern struct {
     u8 pad[0x9C4];
     u8 unk_9C4;

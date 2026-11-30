@@ -916,7 +916,6 @@ s32 func_8130BFF0(void *arg0) {
     return 1;
 }
 extern s32 func_81311C70();
-extern u8 D_8131200C[];
 extern void func_8130A8E0(void *arg0, s32 arg1);
 s32 func_8130C0BC(void *arg0) {
     u8 *new_var;
@@ -927,8 +926,6 @@ s32 func_8130C0BC(void *arg0) {
     return 1;
 }
 
-extern u8 D_81312054[];
-extern u8 D_81311FA0[];
 extern s32 func_8160A8DC(s32);
 typedef struct { u8 bytes[0x24]; } C14CEntry;
 typedef struct {
@@ -1101,8 +1098,6 @@ extern void func_816054FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_816073A0(void *arg0);
 extern void func_81607408(void);
 extern void func_81607440(s32, s32, s32, s32, f32, s32, s32);
-extern s32 D_813120A0;
-extern s32 D_813120A4;
 extern const u8 D_81312640[8];
 
 
@@ -1169,7 +1164,6 @@ extern void func_81608044(s32 a, s32 b, s32 c, s32 d, f32 e, void *f);
 extern void func_81607360(s16 *arg0);
 extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_813120A8[];
 void func_8130CB5C(u8 *arg0, s32 arg1) {
     s32 rec;
     f32 scale;

@@ -338,7 +338,6 @@ void func_8410B8FC(f32 *arg0, f32 *arg1, s16 arg2) {
 /* mkdraft:func_8410B974 begin */
 extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
-extern u8 D_84183970;
 extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern f32 func_8411E1CC(u8 *);
@@ -440,9 +439,7 @@ void func_8410B974(u8 *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841911F9;
 
-extern s16 D_841851BC[][13];
 
 extern s16 D_84190520[];
 
@@ -651,8 +648,6 @@ void func_8410C840(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3) {
 extern u8 *D_841911E8;
 extern u8 D_8418393C;
 extern u8 D_8418455C;
-extern u8 D_84184968;
-extern u8 D_84184984;
 extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
@@ -887,7 +882,6 @@ extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
-extern u8 D_84183988;
 extern u8 *D_841911E8;
 
 
@@ -1334,7 +1328,6 @@ void func_8410E8E4(u8 *arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_841844D0[];
 extern void func_84120AC4(void *, void *);
 void func_8410EA58(u8 *arg0, void *arg1, s16 arg2) {
     u8 *entry;
@@ -1360,7 +1353,6 @@ void func_8410EA58(u8 *arg0, void *arg1, s16 arg2) {
 
 #ifdef VERSION_US
 extern u8 *D_841911E8;
-extern u8 D_841844D0[];
 typedef struct unk_D_841844D0 {
     s16 unk0;
     s16 unk2;
@@ -1935,9 +1927,6 @@ void BattleAnim_ModelDispatch_065(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84185258;
-extern u8 D_84185264;
-extern s32 D_841910D8;
 extern s32 D_841911EC;
 extern s32 D_84184148;
 
@@ -2076,7 +2065,6 @@ void BattleAnim_ModelDispatch_218(u8 *arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_84183944[];
 extern u8 * func_8410B330(u8 *arg0);
 extern void func_8410DFC4(u8 *, void *);
 extern void func_8410E688(u8 *arg0, void *arg1);

@@ -23,7 +23,6 @@ typedef struct {
     Fragment79PhaseGridVector eye, at;
 } Fragment79PhaseGridCamera;
 extern Fragment79PhaseGridState *D_841876E0;
-extern s16 D_841A4D80;
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_80070C14(f32 *, f32 *, f32 *);
 extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -56,8 +55,6 @@ void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
 }
 
 extern void PhaseGrid16_AddRipple(s16, s16);
-extern void *D_8418CAB0;
-extern Gfx D_84187710[];
 void PhaseGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;

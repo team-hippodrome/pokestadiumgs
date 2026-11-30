@@ -12,7 +12,6 @@ typedef struct {
     u8 unk002[2];
     AuxiliaryEffectNode unk_004[20];
 } AuxiliaryEffect;
-extern u8 *D_84187E40;
 extern f32 __sinf(f32);
 void func_84169B80(void) {
     u8 *ptr = *(u8 **)&D_84187E40;
@@ -91,7 +90,6 @@ void AuxiliaryEffect_Update(s16 arg0) {
 }
 
 extern u32 Gfx_AllocDisplayList(s32);
-extern Gfx D_84188690[];
 extern u8 *D_80094908;
 extern void func_80070DEC(f32 [4][4], void *);
 Gfx* AuxiliaryEffect_DrawOne(Gfx* gfx, AuxiliaryEffectNode* node, Mtx* billboard_matrix) {

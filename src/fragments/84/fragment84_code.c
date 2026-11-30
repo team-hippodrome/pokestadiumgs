@@ -70,7 +70,6 @@ void Gfx_DrawTexturedFrame16(s16 x, s16 y, u16 width, u16 height) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FC02518[];
 
 // Fills the rectangle at (x, y) of size width x height, inset 8 pixels on each side,
 // with the RGBA5551 fill color func_8FC00078 packs from (r, g, b), then draws a
@@ -100,8 +99,6 @@ void func_8FC00558(void) {
 
 #ifdef VERSION_US
 extern u8 D_80094E38[];
-extern u16 D_8FC02448[];
-extern u8 D_8FC02830;
 extern void func_8004D998(s32, s32, void *, s32, s32);
 extern Gfx* D_800D0510;
 void func_8FC0069C(void) {
@@ -118,8 +115,6 @@ void func_8FC0069C(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FC02832;
-extern u8 D_8FC0244C;
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 void func_8FC00774(void) {
     u8 *record = (u8 *)((D_8FC02832 * 0x10) + &D_8FC0244C);
@@ -141,7 +136,6 @@ void func_8FC00774(void) {
 #ifdef VERSION_US
 extern void func_80049064(s32, s32, s32, s32);
 s32 func_8004C874(s32, u8);
-extern u8 D_8FC0242F;
 extern u8 D_8FC02831;
 void func_8FC007E0(void) {
     if (D_8FC02831 != 0) {
@@ -155,8 +149,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_80049064(s32, s32, s32, s32);
 extern s32 func_8004C874(s32, u8);
-extern u8 D_8FC0244C;
-extern u8 D_8FC02830;
 void func_8FC0082C(u8 *item) {
     s8 *str;
 
@@ -196,10 +188,6 @@ void func_8FC0082C(u8 *item) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8FC009C4 begin */
-extern u16 D_8FC02448[];
-extern u8 D_8FC02859[];
-extern u32 D_8FC0C2D8;
-extern u8 D_8FC0C2D9;
 extern u8 D_8FC0C6FB;
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800495BC(s32, s32, const char *, ...);
@@ -219,7 +207,6 @@ void func_8FC009C4(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FC024DC[];
 void func_8FC00AC4(void) {
     s32 temp_v0;
     u8 *var_s0;
@@ -251,7 +238,6 @@ typedef struct {
     u16 cap;
 } Fragment84TextEntryState;
 
-extern u16 D_8FC025C0[14][15];
 
 extern void func_80049628(s32, s32, s32);
 
@@ -319,7 +305,6 @@ void func_8FC00B68(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FC02830;
 extern Gfx *D_800D0510;
 extern void BgStage_DrawFrame(void);
 extern void func_80008648(void);
@@ -370,8 +355,6 @@ s32 func_8FC00F48(u32 *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 s32 func_8FC00F48(u32 *, s32);
-extern u8 D_8FC0C766;
-extern u32 D_8FC0C2D8;
 void func_8FC00F88(void) {
     (*(s8 *)((u8 *)(&D_8FC0C2D8) + (0x48C))) = 0x50;
     (*(s8 *)((u8 *)(&D_8FC0C2D8) + (0x48D))) = 0x33;
@@ -427,11 +410,6 @@ M2C_UNK func_80055948(M2C_UNK);                     /* extern */
 s32 func_8006218C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80062304(s32);                         /* extern */
 void func_8FC00FF8(void *, volatile u8);
-extern s32 D_8FC02833;
-extern u8 D_8FC02858;
-extern s32 D_8FC02865;
-extern u8 D_8FC07598;
-extern s32 D_8FC075A5;
 extern M2C_UNK D_8FC0C2E5;
 extern M2C_UNK D_8FC0C468;
 extern M2C_UNK D_8FC0C4C1;
@@ -465,10 +443,6 @@ void func_8FC01068(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8FC0117C begin */
-extern u32 D_8FC0C2D8;
-extern u8 D_8FC02858;
-extern u8 D_8FC02859[];
-extern u8 D_8FC0C2D9;
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern void func_80051830(void *, void *);
@@ -537,8 +511,6 @@ loop_2:
 
 #ifdef VERSION_US
 extern s32 func_8005D92C(s32);
-extern u8 D_8FC02830;
-extern s8 D_8FC0243C;
 extern u8 D_8FC0C6FB;
 void func_8FC01288(void) {
     if ((func_8005D92C(0) != 0xD) &&
@@ -588,7 +560,6 @@ void func_8FC0135C(void) {
 extern void func_800226C0(s32);
 extern void func_8FC0117C();
 extern void func_8FC01288();
-extern s8 D_8FC0243C;
 extern u8 D_8FC0C6FB;
 void func_8FC01408(void) {
     func_80003F74((u8 *) &D_8FC0C2D8, (u8 *)0x03FEF000, (u8 *)0x03FEF490, 0);
@@ -604,9 +575,6 @@ void func_8FC01408(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8FC02832;
-extern u8 D_8FC0244C;
-extern u8 D_8FC0C776;
 extern Fragment84TextEntryState D_8FC0C768;
 extern void _bcopy(s32 *, s32, s32);
 void func_8FC01480(void) {
@@ -630,9 +598,6 @@ void func_8FC01480(void) {
 
 #ifdef VERSION_US
 extern void _bcopy(s32 *, s32, s32);
-extern u8 D_8FC0244C;
-extern u8 D_8FC02832;
-extern u8 D_8FC0C776;
 void func_8FC01530(void) {
     u8 temp_v1;
     void *temp_v0;
@@ -665,8 +630,6 @@ void func_8FC015AC(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_8FC02764[];
-extern u16 D_8FC027B4[];
 // Same routine as func_8FB002BC in fragment 9, on the global text-entry buffer.
 // The cursor and capacity are read through pointer locals so each read is a fresh lui/lh.
 // The shift loops are written with goto: as for/while loops IDO hoists the cursor address
@@ -758,10 +721,6 @@ void func_8FC015F8(u16 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8FC0C798;
-extern u16 D_8FC0C79C;
-extern u16 D_8FC0C79E;
-extern u16 D_8FC0C7A0;
 extern void func_8FC015F8(u16);
 extern char *strchr(const char *, s32);
 s32 func_8FC019B8(void) {
@@ -874,7 +833,6 @@ extern void func_8FC00B68(void);
 extern void func_8FC01530(void);
 extern void func_8FC01288(void);
 extern void func_800226C0(s32);
-extern u8 D_8FC02830;
 s32 func_8FC01E28(void) {
     s32 sp1C;
 
@@ -893,8 +851,6 @@ s32 func_8FC01E28(void) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_8FC0C79E;
-extern u16 D_8FC0C7A0;
 void func_8FC01E9C(void) {
     u8 *state = (u8 *)&D_8FC0244C + (D_8FC02832 << 4);
 
@@ -934,7 +890,6 @@ extern void func_80060250(s32);
 extern void func_8FC01288(void);
 extern void func_800226C0(s32);
 extern void func_8FC015AC(void);
-extern u8 D_8FC02830;
 void func_8FC01FC4(u8 *arg0) {
     switch (arg0[0]) {
     case 1:
@@ -964,8 +919,6 @@ void func_8FC01FC4(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u16 D_8FC0C7A0;
-extern u16 D_8FC0C79E;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -1013,7 +966,6 @@ void func_8FC02074(void) {
 extern s32 func_8FC01E28(void);
 extern void func_8FC01E9C();
 extern void func_8FC02074();
-extern u8 D_8FC02830;
 void func_8FC02168(void) {
     switch (D_8FC02830) {                           /* irregular */
     case 0:
@@ -1031,10 +983,6 @@ void func_8FC02168(void) {
 
 #ifdef VERSION_US
 extern void *D_80087200;
-extern u8 D_8FC02438;
-extern u16 D_8FC0C79C;
-extern u16 D_8FC0C79E;
-extern u16 D_8FC0C7A0;
 void func_8FC021D0(void) {
     func_80064D28();
     if (D_8FC02438 != 0) {

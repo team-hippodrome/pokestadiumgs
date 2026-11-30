@@ -99,7 +99,6 @@ extern s32 func_881035C0(u8 arg0);
 extern s32 func_88104730(u8 arg0);
 extern void func_800226C0(s32 arg0);
 extern s32 D_880068B4;
-extern s32 D_88006860;
 
 
 
@@ -466,7 +465,6 @@ void func_881014E4(f32 arg0) {
 
 /* mkdraft:func_881015A8 begin */
 extern Gfx *D_800D0510;
-extern Gfx D_88104D88;
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
@@ -511,11 +509,9 @@ extern f32 D_88104D60[], D_88104E00[];
 
 extern s16 D_88104DC0[], D_88104DD0[], D_88104DE0[];
 
-extern u16 D_88104DF0[];
 
 extern u8 D_8800686C;
 
-extern u16 D_8800686A;
 
 extern void func_800088DC(void), func_80008648(void), func_88004180(void);
 
@@ -658,7 +654,6 @@ extern void StageContext_SetClearColor(u16);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_8810179C(s32);
-extern f32 D_88104E68;
 
 void func_88102234(void) {
     s32 count;
@@ -682,7 +677,6 @@ extern void func_800226C0(s32);
 extern void func_880040D4();
 extern void func_88100264();
 extern void func_8810179C(s32);
-extern s32 D_88006860;
 extern s8 D_8800EF40;
 void func_88102338(void) {
     func_800226C0(4);
@@ -705,7 +699,6 @@ extern void StageContext_SetClearColor(u16);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_80064D28(void);
 extern void func_8810179C(s32);
-extern f32 D_88104E6C;
 
 
 

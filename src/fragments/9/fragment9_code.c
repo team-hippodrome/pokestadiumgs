@@ -326,10 +326,7 @@ s32 func_8FB005E4(u8 *arg0) {
 }
 
 /* mkdraft:func_8FB009C0 begin */
-extern u8 D_8FB03490[];
-extern u8 D_8FB03494[];
 extern const u8 D_8FB038D8[];
-extern s32 D_8FB03DF0;
 extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -921,8 +918,6 @@ s32 func_8FB01CF8(u8 *arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_8FB01CF8 end */
 
-extern u8 D_8FB03490[];
-extern u8 D_8FB03494[];
 extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
@@ -1112,7 +1107,6 @@ s32 func_8FB02494(s32 arg0) {
 }
 
 /* mkdraft:Fragment9_UpdateSelectionPointers begin */
-extern u8 D_8FB034A0[];
 
 typedef u8 Fragment9SelectionColumn[0x220];
 void Fragment9_UpdateSelectionPointers(void *state) {
@@ -1207,10 +1201,6 @@ s32 func_8FB02608(void *arg0) {
 /* mkdraft:func_8FB02608 end */
 
 extern s32 D_80087200;
-extern u8 D_8FB034AE;
-extern u8 D_8FB034AF;
-extern u8 D_8FB034B0;
-extern u8 D_8FB034B1;
 void func_8FB02698(void *arg0) {
     u16 buttons;
     u16 pressed;
@@ -1547,7 +1537,6 @@ void func_8FB031E0(void *arg0) {
     func_80008648();
 }
 
-extern u8 D_8FB03DF8;
 void func_80064D28(void);
 
 void func_8FB032C4(s32 arg0, s32 arg1) {
@@ -1570,7 +1559,6 @@ extern void func_8FB02560(unk_D_8FB03DF8 *);
 extern void func_80008514(s32);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern s32 D_8FB03DF0;
 void func_8FB03328(s32 arg0, s32 arg1) {
     s32 sp24;
     func_800060F4(0xF, 2);

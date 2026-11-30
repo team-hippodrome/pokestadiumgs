@@ -88,9 +88,6 @@ extern void func_818055E0(void *arg0, void *arg1);
 extern Gfx *D_800D0510;
 
 extern void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4);
-extern f32 D_83200DA4;
-extern f32 D_83200DA8;
-extern f32 D_83200DAC;
 
 typedef struct {
     s16 unk0;
@@ -127,7 +124,6 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
 
 #ifdef VERSION_US
 extern void _bzero(void *ptr, s32 size);
-extern u8 D_83200D38[];
 extern void func_81804954(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *arg0);
 extern void *func_8004D690(s32 arg0);
@@ -164,7 +160,6 @@ extern void func_81804FD0(u8 *);
 extern s32 func_81804A20(u8 *);
 extern void func_800225C4(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern u8 D_83200DB0[];
 s32 func_832007D4(s32 arg0) {
     func_80064D28();
     switch (arg0) {
@@ -201,7 +196,6 @@ s32 func_832007D4(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_83200DB0[];
 extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
 extern void func_81805308(void *);
@@ -242,9 +236,6 @@ extern void func_81801794(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_83200D88[];
-extern u8 D_83200D90[];
-extern s32 D_83200DF8;
 void func_8320097C(s32 arg0, s32 arg1) {
     s32 sp24;
 

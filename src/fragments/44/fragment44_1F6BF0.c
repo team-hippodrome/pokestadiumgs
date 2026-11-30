@@ -5,9 +5,6 @@
 /* mkdraft:func_8AF08980 begin */
 extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern u8 D_8AF265A8[];
-extern s16 D_8AF265A0;
-extern s16 D_8AF2C9E0;
 
 s32 func_8AF08980(s32 mode, void *record) {
     s16 x;
@@ -32,10 +29,6 @@ s32 func_8AF08980(s32 mode, void *record) {
 /* mkdraft:func_8AF08980 end */
 
 /* mkdraft:func_8AF08A1C begin */
-extern u8 D_8AF266E8[];
-extern s16 D_8AF265A4;
-extern s16 D_8AF2C9E2;
-extern s16 D_8AF26908;
 
 s32 func_8AF08A1C(s32 mode, void *record) {
     s16 x;
@@ -60,10 +53,6 @@ s32 func_8AF08A1C(s32 mode, void *record) {
 }
 /* mkdraft:func_8AF08A1C end */
 
-extern void *D_8AF2CB38;
-extern void *D_8AF2CB3C;
-extern void *D_8AF2CB40;
-extern void *D_8AF2CB44;
 void func_8AF08AC0(void) {
     (*(u16 *)((u8 *)(D_8AF2CB38) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB38) + (2))) & 0xFFFD);
     (*(u16 *)((u8 *)(D_8AF2CB40) + (2))) = (u16) ((*(u16 *)((u8 *)(D_8AF2CB40) + (2))) & 0xFFFD);
@@ -83,8 +72,6 @@ void func_8AF08B68(u8 *arg0, s32 arg1, s32 arg2) {
     *(s32 *)(arg0 + 0x2C) = arg2;
 }
 
-extern s16 D_8AF2CB74;
-extern s16 D_8AF2CB1C;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -102,8 +89,6 @@ extern s16 D_8AF2CB1C;
 #endif
 
 M2C_UNK func_8AF01020(s16, s16);                    /* extern */
-extern u8 *D_8AF2CB20;
-extern u8 *D_8AF2CB24;
 
 void func_8AF08B74(void) {
     s16 sp1E;
@@ -129,10 +114,6 @@ void func_8AF08B74(void) {
         func_8AF01020(sp1E, sp1C);
     }
 }
-extern s16 D_8AF2C9E0;
-extern s16 D_8AF2C9E2;
-extern s16 D_8AF2CB1C;
-extern s16 D_8AF2CB74;
 
 void func_8AF08C90(void) {
     D_8AF2CB74 = 0;
@@ -152,22 +133,6 @@ extern void func_8AC02C80(s32, s32, s32, void *);
 extern s16 func_8AC01354(void *, s32);
 extern void func_8AF08AC0(void);
 extern void func_8AF08B74(void);
-extern u8 D_8AF2C9E8[];
-extern u8 D_8AF2CA60[];
-extern u8 D_8AF2CAF0[];
-extern void *D_8AF2CAD8;
-extern void *D_8AF2CADC;
-extern void *D_8AF2CAE4;
-extern void *D_8AF2CAE8;
-extern void *D_8AF2CB28;
-extern void *D_8AF2CB2C;
-extern void *D_8AF2CB30;
-extern void *D_8AF2CB34;
-extern void *D_8AF2CB48;
-extern void *D_8AF2CB4C;
-extern void *D_8AF2CB50;
-extern void *D_8AF2CB54;
-extern void *D_8AF2CB58;
 
 
 
@@ -261,17 +226,6 @@ void func_8AF090F0(f32 *arg0, f32 arg1, f32 arg2) {
 
 
 extern u8 *D_8AF263C0;
-extern s16 D_8AF2CB74;
-extern s16 D_8AF2CB1C;
-extern s16 D_8AF2C9E0;
-extern s16 D_8AF2C9E2;
-extern s16 D_8AF265A0;
-extern s16 D_8AF2CB5C;
-extern s16 D_8AF2CB5E;
-extern s16 D_8AF2CB60;
-extern s16 D_8AF2CB62;
-extern s16 D_8AF2CB80;
-extern void *D_8AF2CAE0;
 extern void func_8AF00130(s32);
 extern void func_8AF09CC8(void);
 extern void func_8AF08B14(void);

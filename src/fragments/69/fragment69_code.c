@@ -109,7 +109,6 @@ s32 func_8F1000F4(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8F1DF270[];
 
 void func_8F100160(void) {
     s32 i;
@@ -123,7 +122,6 @@ void func_8F100160(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8F1DF270[];
 s32 func_8F10018C(s32 arg0)
 {
   s16 *entry = (s16 *) (D_8F1DF270 + (arg0 * 6));
@@ -177,7 +175,6 @@ s32 func_8F100220(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8F1DF274[];
 void func_8F100274(s32 arg0) { struct Rec { s16 value[3]; }; ((struct Rec *)D_8F1DF274)[arg0].value[0] = 0; }
 #endif
 
@@ -210,7 +207,6 @@ typedef struct {
 typedef struct {
     s16 values[5];
 } Fragment69LimitRecord;
-extern u8 D_8F1DF270[];
 void func_8F1002F0(void *arg0) {
     Fragment69MenuRecord *record = (Fragment69MenuRecord *)arg0;
     s32 rowIndex;
@@ -239,7 +235,6 @@ void func_8F1002F0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8F1DF282[];
 extern void func_8F100290(void *);
 extern void func_8F1002F0(void *);
 extern void func_8F1002C4(void *);
@@ -416,14 +411,8 @@ void func_8F100740(Fragment69MenuState *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F1DEE18;
-extern s32 D_8F1DEE1C;
-extern s32 D_8F1DEE20;
 extern s32 func_80073420(s32);
 extern void *func_8004B7A4(s32);
-extern char D_8F103B2C[];
-extern char D_8F103B38[];
-extern char D_8F103B50[];
 void func_8F1008EC(Fragment69MenuState *arg0) {
     void *title;
     s16 *position;
@@ -500,7 +489,6 @@ void func_8F100B54(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F1DECA4;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(f32 *, s32 *, f32, s16, s32);
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -569,27 +557,7 @@ typedef struct Unk8F101318_AnimRec {
 
 typedef struct { s16 x; s16 y; s16 z; } Frag69Vec3s;
 
-extern s32 D_8F1DEE18;
-extern s32 D_8F1DEE1C;
-extern s32 D_8F1DEE20;
-extern s32 D_8F1DEE24;
-extern s32 D_8F1DEE28;
-extern s32 D_8F1DEE2C;
-extern s32 D_8F1DEE34;
-extern s32 D_8F1DEE38;
-extern s32 D_8F1DEE3C;
-extern s32 D_8F1DEE44;
-extern s8 D_8F1DEE48[];
-extern f32 D_8F1DEE4C;
 extern Frag69Vec3s D_8F1DEE50;
-extern s32 D_8F1DEE58;
-extern s32 D_8F1DEE5C;
-extern s32 D_8F1DEE60;
-extern u16 D_8F1DEE26;
-extern u8 D_8F1DECA8;
-extern u8 D_8F1DECCC;
-extern u8 D_8F1DF288[];
-extern s32 D_8F1DECA4;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern Frag69Vec3s D_800948DC;
 extern s32 main_pool_get_available(void);
@@ -678,8 +646,6 @@ void func_8F100E78(void) {
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern u8 D_8F1040A0[];
-extern s32 D_8F1DEE24;
 extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 void func_8F10128C(void) {
     u8 *texture;
@@ -691,23 +657,6 @@ void func_8F10128C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F1DEE28;
-extern s32 D_8F1DEE2C;
-extern s32 D_8F1DEE38;
-extern s32 D_8F1DEE3C;
-extern s8 D_8F1DEE48[];
-extern s8 D_8F1DEE4A;
-extern s8 D_8F1DEE4B;
-extern s32 D_8F1DEE58;
-extern s32 D_8F1DEE5C;
-extern s32 D_8F1DEE60;
-extern s8 D_8F1DED4E;
-extern u8 D_8F1DECC4;
-extern u8 D_8F1DECC5;
-extern u8 D_8F1DECE8[];
-extern s16 *D_8F1DECEC;
-extern u8 D_8F1DECFC[];
-extern void *D_8F1DECB4;
 
 typedef struct {
     s16 unk00;
@@ -715,24 +664,11 @@ typedef struct {
     s8 unk03;
 } Unk8F101318_Mode;
 
-extern s32 D_8F1DEE24;
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern u16 D_80094904;
 extern void *D_80094BB0;
 
-extern u8 D_8F103CB0[];
-extern u8 D_8F103CBC[];
-extern u8 D_8F103CC8[];
-extern u8 D_8F103CD8[];
-extern u8 D_8F103CE4[];
-extern u8 D_8F103CF0[];
-extern u8 D_8F103D04[];
-extern u8 D_8F103D14[];
-extern u8 D_8F103D28[];
-extern u8 D_8F103D38[];
-extern u8 D_8F103D48[];
-extern u8 D_8F103D5C[];
 
 extern void func_8004989C(s32);
 extern s32 ModelAnim_AdvanceCurveFrame(void *, u16);
@@ -980,7 +916,6 @@ extern void func_8F100B54(void);
 extern void func_8F101318(void);
 extern void func_80008648(void);
 extern s32 D_8F103988;
-extern s32 D_8F1DECA4;
 extern s32 D_8F103984;
 void func_8F101CDC(void) {
     BgStage_DrawFrame();
@@ -1006,14 +941,8 @@ void func_8F101CDC(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8F101DA0 begin */
-extern f32 D_8F1DEE4C;
 extern Frag69Vec3s D_8F1DEE50;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern u8 D_8F1DECA8;
-extern s32 D_8F1DEE28;
-extern s32 D_8F1DEE2C;
-extern s32 D_8F1DEE38;
-extern s32 D_8F1DEE3C;
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern s32 func_8003F3BC(u8 *, s32);
 
@@ -1069,9 +998,6 @@ void func_8F101DA0(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F1DEE24;
-extern s32 D_8F1DEE44;
-extern s32 D_8F1DEE5C;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
 void func_8F101FF4(void) {
@@ -1099,11 +1025,6 @@ void func_8F101FF4(void) {
 
 #ifdef VERSION_US
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern u8 D_8F1DECA8;
-extern void *D_8F1DECB4;
-extern s32 D_8F1DEE28;
-extern s32 D_8F1DEE2C;
-extern s32 D_8F1DEE34;
 extern s32 ModelAnim_SetResourceAnimation(s32, u8 *, s32);
 extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_80024974();
@@ -1180,10 +1101,6 @@ void func_8F1020A4(void) {
 #endif
 
 #ifdef VERSION_US
-extern void *D_8F1DECB4;
-extern u8 D_8F1DECA8;
-extern s32 D_8F1DEE38;
-extern s32 D_8F1DEE3C;
 extern void ModelAnim_SetEventTrack(u8 *, s32);
 void func_8F102394(void) {
     void *object;
@@ -1210,17 +1127,10 @@ void func_8F102394(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8F102488 begin */
-extern s32 D_8F1DECF0;
-extern u16 D_8F1DEE26;
-extern s32 D_8F1DEE30;
-extern s8 D_8F1DEE48[];
 
 // Fragment69PackedState (union of the four state bytes) is declared above
 // func_8F101FF4 in src/fragments/69/fragment69_code.c.
 
-extern s32 D_8F1DEE24;
-extern s32 D_8F1DEE44;
-extern s32 D_8F1DEE5C;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
 extern void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2);
@@ -1266,13 +1176,7 @@ void func_8F102488(void) {
 #endif
 
 #ifdef VERSION_US
-extern s8 D_8F1DEE48[];
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern s32 D_8F1DECF0;
-extern u16 D_8F1DEE26;
-extern s32 D_8F1DEE30;
-extern s32 D_8F1DEE44;
-extern s32 D_8F1DEE5C;
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
 void func_8F102618(void) {
     if (D_80087200->buttonsRepeat & 0x200) {
@@ -1336,7 +1240,6 @@ void func_8F1027F8(void) {
 #ifdef VERSION_US
 void func_8F1027F8(void);
 extern void *D_80094BB0;
-extern s32 D_8F1DEE60;
 
 void func_8F10282C(void)
 {
@@ -1398,7 +1301,6 @@ void func_8F10282C(void)
 #endif
 
 #ifdef VERSION_US
-extern u8 D_8F1DECA8;
 void func_8F1029CC(void) {
     if ((D_80087200->buttonsRepeat) & 0x200) {
         (*(u8 *)((u8 *)(&D_8F1DECA8) + (0x1D))) = (u8) ((*(u8 *)((u8 *)(&D_8F1DECA8) + (0x1D))) - 1);
@@ -1475,7 +1377,6 @@ void func_8F102B48(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F1DEE58;
 s32 func_8F102BC8(void) {
     s32 result = 0;
 
@@ -1519,9 +1420,6 @@ s32 func_8F102BC8(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F1DEE18;
-extern s32 D_8F1DEE1C;
-extern s32 D_8F1DEE20;
 extern s32 func_80073420(s32);
 s32 func_8F102D98(void) {
     s32 old_state;
@@ -1598,17 +1496,6 @@ s32 func_8F102F94(void) {
 #endif
 
 #ifdef VERSION_US
-extern s8 D_8F1DEE48[];
-extern u8 D_8F1DECA8;
-extern u16 D_8F1DEE26;
-extern s32 D_8F1DEE24;
-extern s32 D_8F1DEE28;
-extern s32 D_8F1DEE2C;
-extern s32 D_8F1DEE34;
-extern s32 D_8F1DEE38;
-extern s32 D_8F1DEE3C;
-extern f32 D_8F1DEE4C;
-extern u8 D_8F1DECCC;
 extern void *D_80094BB0;
 
 extern void func_8003F1DC(void *);
@@ -1676,9 +1563,6 @@ void func_8F102FB4(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8F1DEE20;
-extern u16 D_8F1DEE26;
-extern u8 D_8F1DECA8;
 extern s32 func_8003F2C4(s32, u8 *, s32);
 extern void func_8F102FB4(s32, s32);
 
@@ -1808,11 +1692,6 @@ extern s32 func_8F102F58(void);
 extern s32 func_8F102F94(void);
 extern s32 func_8F103194(void);
 extern s32 func_80041FD0(s32, u16, Fragment69PackedState, s32);
-extern s32 D_8F1DEE24;
-extern s32 D_8F1DEE28;
-extern s32 D_8F1DEE44;
-extern s32 D_8F1DEE58;
-extern s32 D_8F1DEE5C;
 extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern s32 D_8F1039A4;
 extern u32 D_8F1039A8;
@@ -1940,7 +1819,6 @@ extern void func_80064D28(void);
 extern void func_8F102FB4(s32, s32);
 extern void func_8F101DA0(void);
 extern s32 func_8F103478(s32);
-extern s32 D_8F1DEE58;
 extern void func_8F1003EC(void);
 extern void func_8F101CDC(void);
 void func_8F1036F4(void) {
@@ -1972,7 +1850,6 @@ void func_8F1036F4(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_8F104D20[];
 s32 func_8F1037C4(s32 arg0, s32 arg1) {
     s32 sp34;
     u8 *var_s1;

@@ -24,10 +24,6 @@ void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(unk_func_8AF166E0*)(arg0 + 40) = *arg13;
 }
 
-extern s16 D_8AF33DC0[];
-extern s16 D_8AF340BC;
-extern u8 D_8AF341BE;
-extern u8 D_8AF341BF;
 extern u8 func_80063804(u8);
 extern u8 func_8006397C(u8);
 extern u8 func_800639C0(u8);
@@ -85,8 +81,6 @@ void func_8AF16878(u8 arg0, u8 arg1) {
     D_8AF341BF = arg1;
 }
 
-extern s16 D_8AF33DC0[];
-extern s16 D_8AF340BC;
 extern void *func_8AF00504(s16);
 extern s32 func_8AF003A8(s16);
 extern void func_8AC06E98(void *);
@@ -99,17 +93,6 @@ extern s32 func_8004C54C(s32, s32);
 extern void func_8AF02DA4(s32, s32);
 extern void func_8004C594(s32, s16);
 extern void _bzero(s32 *, s32);
-extern void *D_8AF27150;
-extern s32 D_8AF340C0;
-extern s32 D_8AF34138;
-extern s32 D_8AF341B0;
-extern s16 D_8AF263C4[];
-extern void *D_8AF340B4;
-extern void *D_8AF340B8;
-extern void *D_8AF341EC;
-extern u8 D_8AF341C0[];
-extern char D_8AF298E0[];
-extern char D_8AF298E8[];
 
 
 
@@ -181,12 +164,7 @@ void func_8AF169A4(void) {
     func_8AC0651C(&D_8AF341B0, (*(s32 *)(sprite + 0x20) - 1) / 6, 0x3C, 3, 0xA);
 }
 
-extern void *D_8AF27150;
 extern void *D_8AF263C0;
-extern u16 D_8AF2BDC6;
-extern s32 D_8AF340C0;
-extern s32 D_8AF34138;
-extern s32 D_8AF341B0;
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 extern void func_8AC0686C(void *, s16);
@@ -228,8 +206,6 @@ void func_8AF16DC8(void) {
 }
 
 /* mkdraft:func_8AF16E60 begin */
-extern s16 *D_8AF2BA94;
-extern u8 D_8AF34C38[250];
 
 void func_8AF16E60(void) {
     s16 *source;
@@ -255,7 +231,6 @@ void func_8AF16E60(void) {
 }
 /* mkdraft:func_8AF16E60 end */
 
-extern u16 *D_8AF2BAA4;
 s32 func_8AF16EB0(u8 arg0) {
     u16 *entry;
     u16 value;
@@ -274,13 +249,6 @@ s32 func_8AF16EB0(u8 arg0) {
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
 extern void _bzero(s32 *, s32);
-extern s16 D_8AF263C4[];
-extern char D_8AF345F0[];
-extern char D_8AF29910[];
-extern u8 D_8AF34818[][3];
-extern u8 D_8AF34C38[250];
-extern s16 D_8AF34D64;
-extern s16 D_8AF34D66;
 extern u8 func_80062D98(u8);
 extern s16 func_8AF01530(s16);
 extern void func_8AF16E60(void);
@@ -372,9 +340,6 @@ void func_8AF16EF0(s16 arg0) {
 /* mkdraft:func_8AF16EF0 end */
 
 extern void func_8004C594(s32, s16);
-extern void *D_8AF342E0;
-extern s16 D_8AF34800;
-extern s16 D_8AF34D64;
 void func_8AF171D8(s32 arg0) {
     (*(s16 *)((u8 *)(D_8AF342E0) + (0x30))) = 0x3B;
     (*(s16 *)((u8 *)(D_8AF342E0) + (0x32))) = (s16) (D_8AF34D64 + 0xDB);
@@ -382,9 +347,6 @@ void func_8AF171D8(s32 arg0) {
 }
 
 extern void _bzero(s32 *, s32);
-extern s16 D_8AF347F4;
-extern s16 D_8AF347F6;
-extern u8 D_8AF34808;
 
 void func_8AF1722C(void) {
     D_8AF347F4 = 0;
@@ -393,9 +355,6 @@ void func_8AF1722C(void) {
 }
 
 /* mkdraft:func_8AF17264 begin */
-extern s32 D_8AF341F0;
-extern s32 D_8AF34268;
-extern u8 D_8AF34818[][3];
 extern s32 func_8AC06D8C(s32 arg0, s32 arg1);
 extern void func_8AC06E98(void *arg0);
 extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
@@ -404,15 +363,6 @@ extern void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 extern s32 func_8AF003A8(s16 arg0);
 extern void *func_8AF00504(s16);
 
-extern s32 D_8AF342E4;
-extern s32 D_8AF342E8;
-extern s32 D_8AF342EC;
-extern s16 D_8AF347F0;
-extern s16 D_8AF347F2;
-extern void *D_8AF347F8;
-extern void *D_8AF347FC;
-extern s16 D_8AF34C32;
-extern s32 D_8AF34D38;
 
 
 
@@ -476,12 +426,6 @@ loop_1:
 extern void func_8AC007FC(void);
 extern s32 func_8AC0660C(s16);
 extern s32 func_8AC06630(s16, void *);
-extern s16 D_8AF3480A;
-extern s16 D_8AF3480C;
-extern s16 D_8AF34812;
-extern u8 D_8AF34818[][3];
-extern s32 D_8AF341F0;
-extern s32 D_8AF34268;
 
 s16 func_8AF174DC(void) {
     s16 result;
@@ -530,7 +474,6 @@ s16 func_8AF174DC(void) {
 }
 /* mkdraft:func_8AF174DC end */
 
-extern s16 D_8AF34D66;
 extern u8 D_8AC081B0[][4];
 extern void func_8AC04418(s32, s32, s32, s32);
 extern void func_8AC0077C(s32, s32, s32, s32);

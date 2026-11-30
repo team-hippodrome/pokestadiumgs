@@ -94,21 +94,6 @@ void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s
 
 extern void func_8004C8C0(s32);
 s32 func_8004C990(s32, s32);
-extern s32 D_82407830;
-extern s32 D_82407834;
-extern s32 D_82407838;
-extern s32 D_8240783C;
-extern s32 D_82407840;
-extern s32 D_82407844;
-extern s32 D_82407848;
-extern s32 D_8240784C;
-extern s32 D_82407850;
-extern s32 D_82407854;
-extern s32 D_82407858;
-extern s32 D_8240785C;
-extern s32 D_82407860;
-extern s32 D_82407864;
-extern s32 D_82407868;
 void func_82401000(void) {
     func_8004C4B0(0x3C);
     func_8004C8C0(0x94);
@@ -144,7 +129,6 @@ extern u8 D_80094F50[];
 extern u8 D_80094DB8[];
 extern s32 func_8004D1FC(u8 *);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
-extern s32 D_82407840;
 void func_82401198(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 < 4 || arg3 < 4) {
         return;
@@ -335,7 +319,6 @@ void func_8240227C(s32 arg0, s32 arg1) {
     func_800499EC();
 }
 
-extern f32 D_82408F04;
 extern s32 func_8004D1FC(u8 *);
 extern void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, f32 arg6, f32 arg7);
 extern s32 func_81600DA8(void *, void *);
@@ -423,7 +406,6 @@ s32 func_824029E4(s32 arg0, s16 arg1) {
     return *(s16 *)((u8 *)(u32)arg0 + ((s32)arg1 << 1) + 0x100) + 1;
 }
 
-extern u8 D_82408F00[];
 s32 Fragment13_GetGroupedItemLabel(struct Fragment13GroupedList *arg0, s32 arg1, s16 arg2) {
     if (arg2 >= func_824029E4((s32)arg0, (s16)arg1)) {
         return (s32)D_82408F00;
@@ -436,13 +418,9 @@ s32 Fragment13_GetGroupedItemLabel(struct Fragment13GroupedList *arg0, s32 arg1,
     }
 }
 
-extern f32 D_82408F08;
-extern f32 D_82408F0C;
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 extern void func_824027F4(void *arg0, s32 x_center, s32 y_center, u16 *size, void *arg4, f32 amount);
 extern s32 func_824029E4(s32 arg0, s16 arg1);
-extern s32 D_8240784C;
-extern s32 D_82407850;
 void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
     void *context = arg0;
     s32 y;
@@ -481,9 +459,6 @@ void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, 
 
 struct Fragment13Rgb { u8 r, g, b; };
 extern struct Fragment13Rgb D_82407870;
-extern u8 D_82407874[];
-extern f32 D_82408F10;
-extern f32 D_82408F14;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
@@ -497,8 +472,6 @@ extern s32 func_824029E4(s32 arg0, s16 arg1);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern Gfx * D_800D0510;
-extern s32 D_8240784C;
-extern s32 D_82407850;
 void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
     s32 y;
     s32 x;
@@ -561,8 +534,6 @@ struct Fragment13GroupCountSpan { u16 count; u8 rest[58]; };
 extern struct Fragment13GroupCountSpan D_824073AA[];
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 extern void func_824027F4(void *arg0, s32 x_center, s32 y_center, u16 *size, void *arg4, f32 amount);
-extern s32 D_82407854;
-extern s32 D_82407858;
 void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 end, s32 start, f32 progress) {
     f32 pulse;
     f32 animated_y;
@@ -934,7 +905,6 @@ struct Fragment13DialogView {
     s8 selected;
     u8 state;
 };
-extern u8 D_82408BB0[];
 extern s32 func_81600DA8(void *, void *);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_8004989C(s32);
@@ -1056,7 +1026,6 @@ s32 Fragment13_HasSelectionChanges(struct Fragment13GroupSelection *arg0) {
     return 0;
 }
 
-extern u8 D_82408F38[];
 extern u8 func_8005FFB4(s32, u8);
 
 void Fragment13_LoadGroupSelections(struct Fragment13GroupSelection *arg0) {
@@ -1141,10 +1110,6 @@ void Fragment13_UpdateGroupTransition(void *arg0) {
     func_82404E00((u8 *)arg0 + 0x180, (u8 *)&D_82407370[(*(s32 *)((u8 *)arg0 + 0x1E0))] + 0x28, (u8 *)&D_82407370[(*(s32 *)((u8 *)arg0 + 0x1DC))] + 0x28, factor);
 }
 
-extern u8 D_82407DE8;
-extern u8 D_82407DF0;
-extern u8 D_82408160;
-extern u8 D_82408168;
 void func_82404F64(void *arg0) {
     (*(u8 *)((u8 *)(&D_82408160) + (0))) = (u8) (*(u8 *)((u8 *)(arg0) + (0x47)));
     (*(u8 *)((u8 *)(&D_82408160) + (1))) = (u8) (*(u8 *)((u8 *)(arg0) + (0x48)));
@@ -1258,7 +1223,6 @@ typedef struct {
 
 extern Fragment13ColorKeyframe D_82408F40[];
 extern Fragment13ColorKeyframe D_82408F78[];
-extern u8 jtbl_82409058[];
 
 
 
@@ -1404,10 +1368,6 @@ struct Fragment13CameraState {
 };
 extern struct Fragment13MotionVector D_82408F20;
 extern struct Fragment13MotionVector D_82408F2C;
-extern f32 D_82408BAC;
-extern f32 D_82408BA4;
-extern f32 D_82408BA8;
-extern f32 D_82408BA0;
 
 void Fragment13_ResetGroupCamera(struct Fragment13CameraState *arg0) {
     arg0->target = D_82407370[arg0->group].target;
@@ -1467,7 +1427,6 @@ struct Fragment13GroupState {
 };
 extern void func_8240429C(u8 *arg0);
 extern void func_8240504C(void *arg0, s32 arg1);
-extern f32 D_82408BAC;
 void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s32 arg2, s32 arg3) {
     s32 i;
     struct Fragment13MotionVector *target;
@@ -1552,8 +1511,6 @@ extern s32 func_82404AE8(void *);
 extern s32 func_82407170(void *);
 extern void func_82405F8C(void *, void *, f32);
 extern f32 func_82403F10(void);
-extern u8 D_800CE070[];
-extern f32 D_82408BB4;
 extern u8 D_800CE050[];
 
 // Per-frame mover for one fragment-13 record. The mode buttons at
@@ -1896,7 +1853,6 @@ void Fragment13_UpdateGroupListTransition(void *arg0, void *arg1) {
     }
 }
 
-extern s32 D_82408BB8;
 extern void func_824050A8(void *, f32);
 extern void func_82406060(void *);
 extern void func_8240641C(void *);

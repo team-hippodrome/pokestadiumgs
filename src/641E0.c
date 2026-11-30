@@ -33,13 +33,10 @@ s32 *func_80063620(u8 arg0) {
     return var_v1;
 }
 
-extern u8 D_80097FED[];
 u8 func_80063660(u8 arg0) { return arg0 == 0 ? 0 : D_80097FED[arg0 * 3]; }
 
-extern u8 D_80097FEE[];
 u8 func_80063690(u8 arg0) { return arg0 == 0 ? 0 : D_80097FEE[arg0 * 3]; }
 
-extern u8 D_800982F0[];
 extern u8 func_80063660(u8);
 s32 func_800636C0(u8 arg0, u8 arg1) {
     u8 *p = D_800982F0;
@@ -54,22 +51,12 @@ s32 func_800636C0(u8 arg0, u8 arg1) {
 
 s32 func_80063754(s32 arg0) { s32 *value = &arg0; arg0 &= 0xFF; if (arg0 == 0x9E || (arg0 >= 0xB5 && arg0 < 0xBE)) return 1; return 0; }
 
-extern u8 D_80097FEF[];
 u8 func_8006378C(u8 arg0) { return arg0 == 0 ? 1 : D_80097FEF[arg0 * 3]; }
 
-extern u8 D_8009830A[];
 u8 func_800637C0(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009830A[index * 22]; return 0; }
 
-extern u8 D_80099E03[];
 u8 func_80063804(u8 arg0) { s32 index = arg0; if ((arg0 > 0) || (arg0 < 0xFC)) return D_80099E03[index]; return 0; }
 
-extern u8 D_8009830B[];
-extern u8 D_8009830C[];
-extern u8 D_8009830D[];
-extern u8 D_8009830E[];
-extern u8 D_8009830F[];
-extern u8 D_80098310[];
-extern u8 D_800998AB[];
 u8 Pokemon_GetBaseStat(u8 species, u8 stat) {
     s32 index = species;
     if (species > 0 && species < 252) {
@@ -96,19 +83,14 @@ u8 Pokemon_GetBaseStat(u8 species, u8 stat) {
     return 0;
 }
 
-extern u8 D_80098311[];
 u8 func_8006397C(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098311[index * 22]; return 0; }
 
-extern u8 D_80098312[];
 u8 func_800639C0(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098312[index * 22]; return 0; }
 
-extern u8 D_80098316[];
 u8 func_80063A04(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098316[index * 22]; return 0; }
 
-extern u8 D_80098317[];
 u8 func_80063A48(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098317[index * 22]; return 0; }
 
-extern u8 D_8009D27C[];
 u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
     s32 species_index = species;
     s32 target_index = target;
@@ -143,13 +125,10 @@ u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
     return 0;
 }
 
-extern u8 D_8009D278[];
 u8 func_80063B7C(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index * 12]; return 0; }
 
-extern u8 D_8009D27C[];
 s32 func_80063BB8(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D27C + index * 12); return 0; }
 
-extern u8 D_80098318[];
 s32 func_80063BF4(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0xFC) && (arg1 > 0) && (arg1 < 0x3A)) { bit_index = arg1 - 1; return (D_80098318[index * 22 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
 
 extern u8 func_80062F98(u8);
@@ -158,7 +137,6 @@ s32 func_80063C90(u8 arg0, u8 arg1) {
     return func_80063BF4(a, func_80062F98(arg1));
 }
 
-extern u8 D_800998AC[];
 s32 func_80063CC4(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0x98) && (arg1 > 0) && (arg1 < 0x38)) { bit_index = arg1 - 1; return (D_800998AC[index * 9 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
 
 s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
@@ -239,7 +217,6 @@ s32 func_80063F18(u8 arg0, u8 arg1) {
     return Pokemon_CanLearnGen1Machine(a, func_80063044(arg1));
 }
 
-extern u8 D_8009D284[];
 
 typedef struct LearnEntry {
     /* 0x0 */ u8 level;
@@ -327,7 +304,6 @@ s32 Pokemon_IsSmeargleMoveAllowed(u8 move) {
 }
 
 extern s32 func_80064248(u8, u8, u8, u8);
-extern u8 D_8009D284[];
 
 s32 func_80064248(arg0, arg1, arg2, arg3)
 u8 arg0;
@@ -402,7 +378,6 @@ s32 func_8006443C(u8 arg0, u8 arg1, u8 arg2) {
     return func_80064248(arg0, arg1, arg2, 0x7F);
 }
 
-extern u8 D_80098313[];
 s32 func_80064474(arg0, arg1) u8 arg0; u16 arg1; { s32 index = arg0; u8 value; s32 threshold; if ((arg0 > 0) && (arg0 < 0xFC)) { value = D_80098313[index * 22]; if (value == 0xFF) return 0; if (value == 0) return 1; if (value == 0xFE) return 2; threshold = (((arg1 & 0xF000) >> 8) | ((arg1 & 0xF0) >> 4)) & 0xFF; if (value < threshold) return 1; return 2; } return 0; }
 
 u8 func_80064520(u16 arg0) {
@@ -473,7 +448,6 @@ s32 func_800647C8(u8 arg0) {
     return (s32)&D_800A5160;
 }
 
-extern u8 D_8009D280[];
 s32 func_80064800(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D280 + index * 12); return 0; }
 
 s32 func_8006483C(u8 *arg0) { s32 value; if (!(arg0[0x1E] & 1)) return 0; value = arg0[0x1C]; if (value < 6) return 1; if (value < 0xB) return 2; if (value < 0x29) return 3; return 4; }

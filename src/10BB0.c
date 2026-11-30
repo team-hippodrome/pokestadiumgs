@@ -322,7 +322,6 @@ s32 func_800103C8(s32 arg0, s32 arg1) { func_80019580(arg0); arg0 += 0x20000000;
 s32 func_800103C8(s32 arg0) { func_80019580(arg0); arg0 += 0x20000000; return arg0; }
 #endif
 
-extern u8 D_8011EBC0;
 extern s32 D_8011EBD0;
 s32 func_80010510();
 s32 func_800103F0(void *arg0, s32 arg1) {
@@ -337,7 +336,6 @@ s32 func_800103F0(void *arg0, s32 arg1) {
     }
     return var_v1;
 }
-extern u8 D_8011EBC0;
 extern s32 D_8011EBD0;
 s32 GbApu_Alloc();
 s32 func_80010448(void *arg0, s32 arg1) {
@@ -459,14 +457,8 @@ void func_8001064C(void *arg0)
 
 void func_8001067C(u8 *arg0) { *(s32 *)(arg0 + 0xC) = 0; *(s32 *)(arg0 + 4) = *(s32 *)arg0; }
 
-extern u8 D_8011F258;
-extern u8 D_8011F1F4;
-extern u8 D_8011F190;
 extern void func_800101D8(s32);
 extern void func_80012EAC(s32 arg0);
-extern u8 D_8011EC50;
-extern u8 D_8011ED60;
-extern u8 D_8011EE70;
 void func_8001068C(s32 arg0)
 {
     typedef struct {
@@ -512,9 +504,7 @@ void func_8001068C(s32 arg0)
     }
 }
 
-extern u8 D_8011EBC0;
 extern u8 D_8011EBE0;
-extern s32 D_8011F2F0;
 extern s32 D_8011EBD0;
 
 void func_800107CC(s32 arg0) {
@@ -533,26 +523,12 @@ void func_8001082C(void *arg0) {
     GbApu_InitAllocator((u8 *)&D_8011EC20, GbApu_Alloc(&D_8011EBC0, *(s32 *)((u8 *)arg0 + 0xC)), *(s32 *)((u8 *)arg0 + 0xC));
 }
 
-extern u8 D_8011EC30;
-extern u8 D_8011EC40;
 void func_800108B0(void *arg0) {
     (*(s32 *)((u8 *)(D_8011BE90) + (0x2D94))) = (s32) (*(s32 *)((u8 *)(D_8011BE90) + (0x2D90)));
     GbApu_InitAllocator(&D_8011EC30, GbApu_Alloc(&D_8011EC20, (*(s32 *)((u8 *)(arg0) + (0)))), (*(s32 *)((u8 *)(arg0) + (0))));
     GbApu_InitAllocator(&D_8011EC40, GbApu_Alloc(&D_8011EC20, (*(s32 *)((u8 *)(arg0) + (4)))), (*(s32 *)((u8 *)(arg0) + (4))));
 }
 
-extern u8 D_8011EC50;
-extern u8 D_8011EC54;
-extern u8 D_8011ED60;
-extern u8 D_8011ED64;
-extern u8 D_8011EE70;
-extern u8 D_8011EE74;
-extern u8 D_8011ED24;
-extern u8 D_8011ED28;
-extern u8 D_8011EE34;
-extern u8 D_8011EE38;
-extern u8 D_8011EF44;
-extern u8 D_8011EF48;
 void func_80010934(void *arg0) {
     *(s32 *)(D_8011BE90 + 0x2DA4) = *(s32 *)(D_8011BE90 + 0x2DA0);
     GbApu_InitAllocator(&D_8011EC54, GbApu_Alloc(&D_8011EC30, *(s32 *)((u8 *)arg0 + 0)), *(s32 *)((u8 *)arg0 + 0));
@@ -612,9 +588,7 @@ typedef struct {
     u32 enabled : 1;
 } AudioEnabledBit;
 
-extern s32 D_8011EAB8;
 extern u8 *D_8011F2F8;
-extern s16 D_8011EA80;
 extern void func_800142F8(s32 fontId, s32 status);
 extern void func_80010334(s32 seqId);
 
@@ -907,9 +881,6 @@ s32 func_80011250(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_80011250(s32 arg0, s32 arg1, s32 arg2);
-extern u8 D_8011EC50;
-extern u8 D_8011ED60;
-extern u8 D_8011EE70;
 s32 func_800112A8(s32 arg0, volatile s32 arg1, s32 arg2)
 {
     u8 *p;
@@ -970,14 +941,10 @@ void func_800113B4(f32 p, f32 q, u16 *out) {
 
 void func_80011788(void *arg0) { s32 var_v0 = 0; u8 *var_v1 = (u8 *)arg0; do { var_v0 += 4; *(s16 *)(var_v1 + 2) = 0; *(s16 *)(var_v1 + 4) = 0; *(s16 *)(var_v1 + 6) = 0; var_v1 += 8; *(s16 *)(var_v1 - 8) = 0; } while (var_v0 != 8); }
 
-extern u8 D_8008D660[];
 void func_800117B8(s16 *arg0, s32 arg1) { s32 i; for (i = 0; i < 8; i += 4) { arg0[i] = ((s16 *)D_8008D660)[arg1 * 8 + i]; arg0[i + 1] = ((s16 *)D_8008D660)[arg1 * 8 + i + 1]; arg0[i + 2] = ((s16 *)D_8008D660)[arg1 * 8 + i + 2]; arg0[i + 3] = ((s16 *)D_8008D660)[arg1 * 8 + i + 3]; } }
 
-extern u8 D_8008D760[];
 void func_8001180C(s16 *arg0, s32 arg1) { s32 i; s32 offset; offset = (arg1 - 1) * 8; i = 0; if (8 > 0) { do { arg0[i] = ((s16 *)D_8008D760)[offset + i]; arg0[i + 1] = ((s16 *)D_8008D760)[offset + i + 1]; arg0[i + 2] = ((s16 *)D_8008D760)[offset + i + 2]; arg0[i + 3] = ((s16 *)D_8008D760)[offset + i + 3]; i += 4; } while (i < 8); } }
 
-extern s16 D_8008D850[];
-extern s16 D_8008DEE0[];
 // Same code as Majora's Mask AudioHeap_LoadFilter (src/audio/lib/heap.c).
 // D_8008D850 holds band-stop and D_8008DEE0 band-pass filter coefficients.
 void func_80011864(s16 *filter, s32 lowPassCutoff, s32 highPassCutoff) {
@@ -1187,7 +1154,6 @@ typedef struct {
 } AudioSpec; // size = 0x38
 
 extern AudioSpec D_80094658[];
-extern s16 D_800A42A2;
 
 void AudioVoicePool_Init(void);
 void ResourcePool_InitLists(void);
@@ -1339,7 +1305,6 @@ void func_80011E7C(void) {
 #undef D_8011BE90
 #define D_8011BE90 (D_8011BE90.raw)
 
-extern s32 D_8011EF8C;
 s32 func_8001244C(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < D_8011EF8C; i++) {
@@ -1351,7 +1316,6 @@ s32 func_8001244C(s32 arg0, s32 arg1) {
 }
 
 extern S1_unk_func_81206FA0 D_8011EF80;
-extern s32 D_8011EF8C;
 s32 func_800124A4(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 locals[2];
@@ -1385,8 +1349,6 @@ s32 func_80012528(s32 arg0, s32 arg1, s32 arg2, s8 arg3, s32 arg4) {
     return 0;
 }
 
-extern u8 D_8011F110;
-extern u8 D_8011F138;
 // Same code as Majora's Mask AudioHeap_InitSampleCaches (src/audio/lib/heap.c).
 // Persistent sample cache: pool D_8011F110 (size at +0x3288), entry count at +0x32A4.
 // Temporary sample cache: pool D_8011F138 (size at +0x32B0), entry count at +0x32CC.

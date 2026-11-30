@@ -41,7 +41,6 @@ typedef struct F82B00098_Entry {
     /* 0x0230 */ u8 unk_230[0x4B00]; /* per-deck copies, 0xC80 bytes each, filled by func_8004D878 */
 } F82B00098_Entry;
 extern F82B00098_Entry D_82B087C0[];
-extern s8 D_82B087CA[]; /* name field of port 0's record */
 extern u8 func_800060E8(void);
 extern void func_80057908(u8);
 extern void func_8005D9E0(s32, void *);
@@ -121,13 +120,9 @@ void func_82B00098(void) {
 }
 /* mkdraft:func_82B00098 end */
 
-extern s16 D_82B12224;
 
-extern u8 D_82B12228[];
 
-extern u8 D_82B0853C[];
 
-extern u8 D_82B08540[];
 
 extern void func_8004C09C(s32);
 
@@ -153,11 +148,8 @@ extern void func_82B05E3C(s32);
 
 extern void func_82B002B8(u32, s32, s32, s32);
 
-extern s32 D_82B08520;
 
-extern s32 D_82B0852C;
 
-extern u8 *D_82B12448;
 
 void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *deck;
@@ -207,12 +199,6 @@ void func_82B004FC(s32 arg0) {
     func_80008648();
 }
 
-extern s32 D_82B08524;
-extern s32 D_82B08528;
-extern s32 D_82B0852C;
-extern u16 D_82B08530[];
-extern s16 D_82B12222;
-extern u8 *D_82B12448;
 s32 func_8006A600(u16, s32, s32);
 void *func_800718B8(s32);
 s32 func_82B084D4(void);
@@ -266,7 +252,6 @@ out:
 typedef struct Target82BState Target82BState;
 struct Target82BState { u8 pad_0000[0x1A60]; s16 value; };
 extern Target82BState D_82B107C0;
-extern s16 D_82B12220;
 s32 func_82B0069C(void) {
     s32 result = 1;
     volatile Target82BState *state = &D_82B107C0;
@@ -280,9 +265,6 @@ s32 func_82B0069C(void) {
 }
 
 /* mkdraft:func_82B006D8 begin */
-extern s16 D_82B12220;
-extern s32 D_82B08524;
-extern s32 D_82B08528;
 extern s32 func_82B0052C(void);
 extern void func_82B084AC(void);
 extern s32 func_82B084CC(void);
@@ -410,7 +392,6 @@ s32 func_82B006D8(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_82B006D8 end */
 
-extern s32 D_82B08520;
 extern void _bcopy(const void *, void *, s32);
 
 typedef struct StagePhotoBlob StagePhotoBlob;
@@ -516,8 +497,6 @@ s32 func_82B00914(s32 arg0)
     return mode;
 }
 
-extern s32 D_82B08524;
-extern s32 D_82B08528;
 
 // Packs D_82B08524 + 1 (only for 0-4; other non-negative values give 1) into the
 // upper halfword and the low halfword of D_82B08528 into the lower one; returns 0
@@ -572,9 +551,6 @@ extern s32 func_82B08508(void);
 extern s32 func_82B08514(void);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern u8 D_82C00000[], fragment83_ROM_START[], fragment84_ROM_START[];
-extern s32 D_82B08520;
-extern s32 D_82B0852C;
-extern u8 *D_82B12448;
 
 
 

@@ -57,11 +57,8 @@ void func_88500020(void) {
 }
 /* mkdraft:func_88500020 end */
 
-extern s32 D_8850D670;
 extern void func_8850A0EC(s32);
 extern void func_88506618(void);
-extern u8 D_8850D6C8;
-extern s8 D_8850D6C9;
 extern s32 func_88504E94(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
@@ -105,7 +102,6 @@ void func_885002A0(s32 mode) {
 
 extern void func_885002A0(s32);
 extern void func_8850A0EC(s32);
-extern s32 D_8850D6CC;
 
 void func_88500460(s32 arg0) {
     D_8850D6CC = arg0;
@@ -139,7 +135,6 @@ s32 func_8004C874(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
 extern s32 D_880068B8;
-extern s32 D_8850D670;
 
 void func_88500494(void) {
     func_800088DC();
@@ -157,12 +152,6 @@ void func_88500494(void) {
 }
 extern s32 D_880068B4;
 extern u8 *D_80087200;
-extern u8 D_8850D6C8;
-extern u8 D_8850D6D9[];
-extern u8 D_8850D679[];
-extern s32 D_8852301C;
-extern s32 D_88523020;
-extern s32 D_88804054;
 extern void func_800226C0(s32);
 extern void func_80057944(u8);
 extern void func_88500020(void);
@@ -321,19 +310,10 @@ extern s32 D_880068B8;
 extern s32 D_8800ECC0;
 extern s32 D_8800ECC4;
 extern s32 D_8800ECC8;
-extern s32 D_8800ECCC;
-extern s32 D_8800ECD0;
-extern s32 D_8800ECE0;
-extern s32 D_8800ECE4;
-extern s32 D_8800ECE8;
-extern s32 D_8800ECEC;
 extern s32 D_8800ECF4;
 extern s32 D_8800ECF8;
 extern s32 D_8800ED08;
-extern s32 D_8850D670;
 extern s32 D_8850D674;
-extern u8 D_8850D6C8;
-extern s8 D_8850D6C9;
 extern s32 D_88523018;
 
 s32 func_80041C98(s32);          /* extern */

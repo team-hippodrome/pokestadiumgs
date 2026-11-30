@@ -9,7 +9,6 @@ extern void MainPool_FinalizeAllocation(void *);
 extern void *func_80040E80(void *, void *);
 extern s32 func_8004C8C0(u16);
 extern void func_87F024F4(void *, u8 *, s32);
-extern u8 D_87F0FAA8[];
 
 void func_87F03BB0(u8 *arg0, s32 arg1) {
     s32 i;
@@ -63,8 +62,6 @@ s32 func_87F03D9C(s32 arg0, u8 *arg1) {
     //@src/340C0.c
 }
 
-extern f32 D_87F11480;
-extern f32 D_87F11484;
 void func_87F03EDC(u8 *arg0, u8 *arg1) {
     switch (arg1[0xC]) {
     case 0:
@@ -133,8 +130,6 @@ typedef struct unk_func_87F04018 {
 
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
-extern u8 D_87F0F670[];
-extern Gfx D_87F0FA40[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);

@@ -3,7 +3,6 @@
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern Gfx D_87F11190[];
 
 // D_87F11190 is the mode-setting Gfx display list in this fragment's data
 // (asm/us/data/fragments/64/fragment64_data.data.s:2071, ends with G_ENDDL);

@@ -3,8 +3,6 @@
 
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
-extern s32 D_8FA02028;
-extern Gfx D_8FA01A38[];
 extern u8 *func_8004CA60(u8 *);
 extern s32 func_8004CA10(u8 *);
 extern s32 func_8004CA24(u8 *);
@@ -51,7 +49,6 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
 u8 func_8005453C(s32);
 u8 func_80054794();
 s32 func_800547F4(u8);
-extern u8 D_8FA01990;
 
 
 
@@ -131,7 +128,6 @@ s32 func_8FA00534(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s32 D_8FA01D38;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_800371B4(f32 *, s32 *, f32, s16, s32);
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -152,7 +148,6 @@ void func_8FA00694_padding(void) {}
 #ifdef VERSION_US
 extern s32 main_pool_alloc(s32, s32);
 extern u8* func_8004D878(u8*, s32, u8*);
-extern u8* D_8FA020A0;
 extern s32 D_8FA01950[], D_8FA01958[];
 void func_8FA0069C(void) {
     s32* asset;
@@ -191,28 +186,10 @@ extern void func_8003F3BC(s32, s32);
 extern void func_8FA0069C(void);
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
-extern s32 D_8FA02024;
-extern u16 D_8FA02050[];
-extern u8 D_8FA02020[];
-extern u8 D_8FA02021[];
-extern u8 D_8FA02022[];
-extern u8 D_8FA01994[];
-extern s32 D_8FA01D38;
-extern s32 D_8FA0202C;
-extern s32 D_8FA02030;
-extern s32 D_8FA02034;
 extern F75Arg4 D_8FA02040;
-extern f32 D_8FA02044[1];
 extern V3s D_800948DC;
 extern V3s D_8FA02048;
-extern u8 D_8FA01D40[];
 extern s32 D_8FA01950[];
-extern s32 D_8FA01D30[];
-extern s32 D_8FA02010;
-extern s32 D_8FA02014;
-extern s32 D_8FA02038;
-extern s32 D_8FA0203C;
-extern u8 D_8FA02058[];
 void func_8FA00724(void) {
     s32 alloc;
     s32 i;
@@ -295,15 +272,6 @@ extern void HAL_Printf(s16, s16, const char *, ...);
 extern s32 func_80054410(s32);
 extern u8 func_8005453C(s32);
 extern u8 func_8005431C(void);
-extern s16 D_8FA01988;
-extern s16 D_8FA0198C;
-extern s16 D_8FA01984;
-extern u8 D_8FA01990;
-extern u8 D_8FA02020[];
-extern u8 D_8FA02021[];
-extern u8 D_8FA02022[];
-extern s32 D_8FA01D30[];
-extern s32 D_8FA02014;
 void func_8FA00AC8(void) {
     s32 pad; // FAKE
     u8 b5C[16];
@@ -367,13 +335,6 @@ extern s32 ModelAnim_IsFinished(void *);
 extern void func_8FA00020(s16, s16, s16, s16);
 extern void func_8FA00AC8(void);
 
-extern s32 D_8FA01D30[];
-extern s32 D_8FA01D38;
-extern s32 D_8FA02010;
-extern s32 D_8FA02014;
-extern s32 D_8FA02024;
-extern s32 D_8FA02038;
-extern u8 D_8FA01D40[];
 
 
 
@@ -412,7 +373,6 @@ void func_8FA00E2C(void) {
 #ifdef VERSION_US
 /* mkdraft:func_8FA00F4C begin */
 extern u8 *D_80087200;
-extern f32 D_8FA02044[1];
 extern V3s D_8FA02048;
 extern void func_8FA005A0(f32, void *);
 
@@ -541,11 +501,6 @@ extern s32 func_800545B4(s32 arg0, u8 arg1);
 extern void func_8FA00380(void);
 extern void func_8FA01110(s16 arg0);
 extern u8 *D_80087200;
-extern s16 D_8FA01984;
-extern u16 D_8FA02050[];
-extern u8 D_8FA02020[];
-extern u8 D_8FA02021[];
-extern u8 D_8FA02022[];
 
 
 s32 func_8FA0125C(void) {
@@ -742,7 +697,6 @@ extern s32 func_8004C990(s32,s32);
 extern u8* func_80047588(s32,s32);
 extern u8* Asset_LoadToSegment(s32,u8*,u8*,s32);
 extern u8 D_1000000[],D_446E30[],D_447D00[];
-extern s32 D_8FA02028;
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80051D64(s32,s32);

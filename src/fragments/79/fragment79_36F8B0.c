@@ -54,8 +54,6 @@ s32 func_8410009C(u8 *arg0) {
     return result;
 }
 
-extern u8 *D_8418C950;
-extern s32 D_8418C954;
 extern u8 *main_pool_alloc(s32 arg0, s32 arg1);
 void func_84100134(void) {
     D_8418C950 = main_pool_alloc(0xB6D0, 0);
@@ -127,8 +125,6 @@ void func_84100174(u8 *arg0) {
 }
 
 extern void func_84100174(u8 *arg0);
-extern u8 *D_8418C950;
-extern s32 D_8418C954;
 
 u8 *func_84100260(void) {
     s32 var_v1;
@@ -196,7 +192,6 @@ extern void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 extern void func_84100350(u8 *arg0);
 extern void func_84104818(s32 arg0);
 extern s32 func_8411E188(s8 arg0);
-extern u8 *D_8418C950;
 extern u8 D_84190218[];
 extern s32 D_84193DD0;
 
@@ -457,7 +452,6 @@ void func_84100B3C(u8 *arg0) {
     }
 }
 
-extern s32 D_84190194;
 
 
 
@@ -946,7 +940,6 @@ extern void func_84105A0C(u8 *);
 
 extern u32 func_841094EC(void);
 
-extern s32 D_841901A4;
 
 extern void fragment27_main(u32 *,u32);
 
@@ -1456,7 +1449,6 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 *D_8418CB88;
 extern void *func_80003240();
 extern void func_8100348C();
 extern void func_84102E84(u16, u8 *);

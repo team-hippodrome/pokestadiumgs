@@ -9,9 +9,6 @@ s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 
 extern u8 *D_8009491C;
-extern s32 D_86807CCC[];
-extern s32 D_8680863C;
-extern s32 D_8682F2A8;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
@@ -52,9 +49,6 @@ void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
     }
 }
 
-extern s32 D_86808644;
-extern s32 D_86808640;
-extern s32 D_8682F2B4;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
@@ -80,7 +74,6 @@ void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
     }
 }
 
-extern f32 D_86807CB0;
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 s32 func_868003E4(s32 arg0, void *arg1) {
     // The second (f32) parameter is passed the integer constant 0, which IDO
@@ -117,11 +110,6 @@ s32 func_8680049C(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern f32 D_8682F304;
-extern f32 D_86807C60;
-extern f32 D_86807C84;
-extern s32 D_86808698[];
-extern s32 D_868086C0[];
 void func_86800508(void) {
     s32 index;
     f32 t;
@@ -188,7 +176,6 @@ typedef struct Fragment56CatchRecord {
 extern u8 D_86809208[], D_8682CD18[];
 extern s32 D_86807C70, D_86807C78;
 extern s32 D_8682F2D4, D_8682F2E4, D_8682F2EC;
-extern s32 D_86807BC4[][6];
 extern f32 D_86807DF8, D_86807DFC;
 
 extern Fragment56PointGroupView D_8682EE18[4];
@@ -250,8 +237,6 @@ void func_86800594(void) {
     }
 }
 
-extern s32 D_86807CB4;
-extern s32 D_86808648[20];
 // Fills D_86808648 with 0-19 and shuffles it with D_86807CB4 random swaps of two distinct
 // entries. func_868063CC advances D_86807CB4 every frame, cycling it through 50-150.
 void func_86800A7C(void) {
@@ -276,11 +261,6 @@ void func_86800A7C(void) {
     }
 }
 
-extern f32 D_86807C60;
-extern f32 D_86807C94;
-extern f32 D_86807C98;
-extern f32 D_86807C9C;
-extern f32 D_86807CC8;
 extern s32 D_8682F2E4;
 void Fragment56_UpdateScaledParameters(void) {
     switch (D_8682F2E4) {
@@ -347,14 +327,6 @@ extern Fragment56PointModelView D_8681EBF8[4][40];
 extern Fragment56PointRecord D_8682E618[4][20];
 extern Fragment56PointGroupView D_8682EE18[4];
 extern u8 D_8682CD18[];
-extern s32 D_86807C40;
-extern s32 D_86807CC4;
-extern s32 D_86807C44;
-extern s32 D_86807C3C;
-extern s32 D_86807C48;
-extern u8 *D_86807A74[];
-extern u8 *D_868084E8;
-extern u8 D_868085E8[];
 extern u32 func_8003570C(void);
 extern void func_87F03B8C(void *);
 extern void func_86800594(void);
@@ -440,8 +412,6 @@ void Fragment56_InitStateRecords(void) {
 }
 
 extern u32 func_8003570C(void);
-extern u8 D_868086C8[];
-extern u8 D_868085C0[];
 extern u8 *func_87F03884(u8 *, s32, void *, f32, f32, f32, s16, f32, s32);
 void func_8680105C(s32 arg0) {
     volatile s32 pad[8]; // FAKE: unused stack space; original live locals remain unrecovered.
@@ -463,12 +433,6 @@ extern f32 __sinf(f32);
 extern void func_80027A28(u16, u8);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
-extern s32 D_86807C4C;
-extern s32 D_86807CB8;
-extern f32 D_86807CC0;
-extern s32 D_86807DF0;
-extern f32 D_86807DF4;
-extern void *D_8682CD14;
 
 // Advances parabolic model paths and recycles models below the group height threshold.
 void Fragment56_UpdateBallisticModels(s32 group_index) {
@@ -680,11 +644,6 @@ void func_868014C0(s32 arg0) {
 // an unreferenced empty function keeps the fragment layout.
 void func_868014C0_padding(void) {}
 
-extern s32 D_86807C5C;
-extern s32 D_86807C7C;
-extern s32 D_86807C80;
-extern s32 D_86807CA0;
-extern s32 D_86807CA4;
 extern s32 func_8003F210(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 struct Func3EC34;
@@ -857,35 +816,8 @@ extern void func_87F06430(f32 *, s32);
 extern void func_8003F018(void *);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_80037E3C(void *, void *, s32);
-extern void *D_86808590;
-extern u8 D_86808630[];
-extern u8 D_868084D0[];
-extern u8 D_86807D08[];
-extern u8 D_86807B70[];
-extern u8 D_86807BA4[];
-extern u8 D_86808598[];
-extern u8 D_86808610[];
-extern u8 D_868084F0[];
 extern u8 D_87F15B70[];
-extern s32 D_8682CCF8;
-extern s32 D_868086C4;
-extern void *D_8682CD10;
-extern void *D_8682CCFC;
-extern s32 D_8682CD00[];
-extern s32 D_86807E28[];
-extern s32 D_86807E18[];
-extern s32 D_86807C6C;
-extern f32 D_86807C54;
-extern f32 D_86807C50;
-extern f32 D_8682F2FC;
-extern f32 D_8682F300;
-extern u8 D_86807CAC[];
 extern Fragment56MovingModel D_8681E388[4];
-extern u8 D_86808C68[];
-extern u8 D_86808C8C[];
-extern u8 D_8681E3AC[];
-extern u8 D_8681E928[];
-extern void *D_8682F308;
 
 #define SAVE ((u8 *)D_86808590)
 #define GROUP(i) ((u8 *)&D_8682EE18[i])
@@ -1027,23 +959,8 @@ extern void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_87F09040(void);
-extern s32 D_86807C4C;
-extern f32 D_86807C54;
-extern f32 D_86807C60;
-extern s32 D_86807C6C;
 extern s32 D_86807C70;
 extern s32 D_86807C78;
-extern s32 D_86807C80;
-extern s32 D_86807C88;
-extern f32 D_86807C98;
-extern s32 D_86807CA8;
-extern f32 D_86807CB0;
-extern s32 D_86807CB8;
-extern s32 D_86807CBC;
-extern s32 D_86807E18[];
-extern s32 D_86807E28[];
-extern s32 D_86807E3C;
-extern s32 D_8682F2BC;
 
 
 
@@ -1151,14 +1068,6 @@ void func_86802EE8(void) {
 }
 /* mkdraft:func_86802EE8 end */
 
-extern s32 D_868074C0;
-extern s32 D_868074C4;
-extern s32 D_86807EE4;
-extern s32 D_86807EE8;
-extern s32 D_86807EEC;
-extern s32 D_86807EF4;
-extern s32 D_86807EF8;
-extern s32 D_86807F04;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_8680349C(s32 arg0) {
@@ -1185,11 +1094,6 @@ void func_8680349C(s32 arg0) {
 }
 
 /* mkdraft:func_86803618 begin */
-extern void *D_86808590;
-extern s32 D_8682EE2C[];
-extern s32 D_86807EB0[];
-extern s32 D_86807EC0[3][3];
-extern s32 D_868074C0;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -1242,12 +1146,8 @@ void func_86803618(s32 arg0) {
 }
 /* mkdraft:func_86803618 end */
 
-extern u8 D_86808598[];
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern s32 D_868074F0[];
-extern s32 D_86807E40[][7];
-extern u32 D_86807F08;
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern void func_86803618(s32);
@@ -1323,16 +1223,8 @@ extern Gfx *D_800D0510;
 extern void func_800088DC(void);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern void func_800468A0(s32);
-extern s32 D_8682F2B4;
-extern s32 D_8682F2A8;
-extern s32 D_8682F2B8;
-extern s32 D_868086C4;
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(s32);
-extern s32 D_86808558;
-extern void *D_86808590;
-extern u8 D_868084F0[];
-extern u8 D_86808630[];
 extern void func_87F07FE8(void *);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F022F0(void);
@@ -1342,7 +1234,6 @@ void func_868039F8(void);
 void Fragment56_UpdateModelAnimations(void);
 void func_86802EE8(void);
 extern void func_86803EA4(void);
-extern s32 D_868086C0[];
 void func_86803ED8(void) {
     func_800088DC();
     func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
@@ -1408,8 +1299,6 @@ void func_86803ED8(void) {
     func_80008648();
 }
 
-extern s32 D_86807C7C;
-extern u8 D_8682CD20[];
 s32 func_868040EC(s32 arg0, s32 arg1) {
     s32 value;
     s32 result = -1;
@@ -1433,8 +1322,6 @@ s32 func_868040EC(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern void *D_8682CD10;
-extern u8 D_86807CAC[];
 
 
 
@@ -1482,8 +1369,6 @@ void func_8680422C(s32 arg0) {
 
 extern u8 D_86809208[];
 extern s32 D_8682F2D4;
-extern s32 D_86807C8C;
-extern s32 D_86807C7C;
 extern s32 D_86807C78;
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
@@ -1582,7 +1467,6 @@ void func_868044D4(void) {
 #undef PLAYER
 
 extern u8 D_86809208[];
-extern f32 D_8682F2FC;
 // D_86809208 is the third [4][40] model pool (also u8[] below).
 #define FALL_MODELS ((Fragment56PointModelView (*)[40])D_86809208)
 
@@ -1650,7 +1534,6 @@ void func_868048C8(void) {
 }
 #undef FALL_MODELS
 
-extern void *D_8682F308;
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
@@ -1720,13 +1603,6 @@ void func_86804C5C(void) {
 }
 
 extern u8 D_86809208[];
-extern s32 D_86807C88;
-extern s32 D_86807C90;
-extern s32 D_86807C6C;
-extern void *D_8682CCFC;
-extern f32 D_86807C50;
-extern u32 D_868086AC;
-extern void *D_8682CD10;
 #define SPAWN_SCRIPT D_868084E8
 #define SPAWN_STATE(type, off) (*(type *)((u8 *)&D_8682F2A8 + (off)))
 #define ENTRY (D_8682CD18 + i * 1600 + slot * 40)
@@ -1836,24 +1712,6 @@ void func_86804EE0(void) {
 #undef MODEL
 #undef PLAYER
 
-extern s32 D_86807C3C;
-extern s32 D_86807C44;
-extern s32 D_86807C48;
-extern s32 D_86807C88;
-extern s32 D_86807C90;
-extern f32 D_86807C9C;
-extern s32 D_86807CA8;
-extern s32 D_8682EE2C[];
-extern s32 D_8682EF50;
-extern s32 D_8682F074;
-extern s32 D_8682F198;
-extern s32 D_8682F2A8;
-extern u8 *D_86807A74[];
-extern u8 *D_868084E8;
-extern u8 D_86807F10[];
-extern u8 D_86807F88[];
-extern u8 D_86807FD0[];
-extern s32 D_86808648[20];
 extern void Fragment56_UpdateScaledParameters(void);
 extern void func_86804EE0();
 extern u32 func_8003570C(void);
@@ -2057,11 +1915,6 @@ void func_8680537C(void)
   }
 }
 
-extern s32 D_8682F2B4;
-extern s32 D_86807C3C;
-extern s32 D_86807C88;
-extern s32 D_86807C48;
-extern u8 *D_868084E8;
 extern u8 D_8682CD18[];
 extern void func_8680537C(void);
 extern void func_868044D4(void);
@@ -2127,17 +1980,12 @@ void Fragment56_UpdatePoolCompletion(void) {
 }
 
 extern u8 D_86809208[];
-extern u8 D_86808C8C[];
-extern void *D_8682F308;
 extern void func_87F06430(f32 *, s32);
 extern void func_819006A0(void *);
 extern void Fragment56_InitStateRecords(void);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
-extern u8 D_868086C8[];
-extern u8 D_86808C68[];
-extern s32 D_8682CD00[];
 void Fragment56_InitModelGroups(void) {
     s32 group_index;
     s32 model_index;
@@ -2167,7 +2015,6 @@ void Fragment56_InitModelGroups(void) {
     Fragment56_InitStateRecords();
 }
 
-extern s32 D_8682F2A8;
 extern s32 func_87F02104(void);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -2198,8 +2045,6 @@ void func_86805C88(void) {
     }
 }
 
-extern void *D_86808590;
-extern s32 D_8682F2A8;
 void func_86805D50(void) {
     if (StageContext_GetFadeMode() == 0) {
         if ((*(u8 *)((u8 *)(D_86808590) + (0x2180))) == 4) {
@@ -2225,10 +2070,6 @@ typedef struct Fragment56MotionRecord {
 
 extern Fragment56MotionRecord D_8682ED98[4];
 extern Fragment56MovingModel D_8681E388[4];
-extern f32 D_86808050[4];
-extern f32 D_8682F300;
-extern void *D_8682CCFC;
-extern void *D_8682CD10;
 extern u32 func_8003570C(void);
 extern void func_8003F114(u8 *, s16, s16, void *);
 void Fragment56_ResetMovingModels(void) {
@@ -2283,10 +2124,6 @@ void Fragment56_ResetMovingModels(void) {
     }
 }
 
-extern u8 D_868085E8[];
-extern u8 D_86808C68[];
-extern f32 D_8682F30C;
-extern s32 D_8682F310;
 extern u32 func_8003570C(void);
 extern u8 *func_87F03884(u8 *, s32, void *, f32, f32, f32, s16, f32, s32);
 void func_86806044(s32 arg0) {
@@ -2304,9 +2141,6 @@ void func_86806044(s32 arg0) {
     func_87F03884(D_868085E8, 0, ptr, 0.0f, *(f32 *)(ptr + 0xB0) - 20.0f, -20.0f, (rand0 % 31) * 0x200, ((f32)rand1 / 4294967296.0f) * 1.5f * D_8682F30C, (rand2 % (D_8682F310 + 1)) + 1);
 }
 
-extern s32 D_8680804C;
-extern f32 D_86808060;
-extern f32 D_86808064;
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
 extern s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *, s32);
@@ -2360,8 +2194,6 @@ void Fragment56_UpdateMovingModels(void) {
     }
 }
 
-extern s32 D_86807CB4;
-extern s32 D_86808558;
 extern s32 func_87F08208(void *);
 extern void Fragment56_ResetMovingModels(void);
 extern void func_800225C4(s32);
@@ -2369,7 +2201,6 @@ extern void func_800226C0(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void Audio_PlayDefaultSound(s32);
-extern s32 D_8682F2A8;
 void func_868063CC(void) {
     s32 temp_v0;
     if (++D_86807CB4 >= 0x97) {
@@ -2401,10 +2232,6 @@ extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 extern void func_86800A7C(void);
 extern void Fragment56_UpdateMovingModels(void);
-extern u8 D_868086C8[];
-extern u8 D_86808C68[];
-extern s32 D_8682CD00[];
-extern s32 D_8682F2A8;
 
 void func_8680649C(void) {
     s32 i;
@@ -2438,7 +2265,6 @@ void func_8680649C(void) {
     }
     Fragment56_UpdateMovingModels();
 }
-extern s32 D_8682F2A8;
 extern s32 func_87F01A40(void);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -2468,7 +2294,6 @@ void func_8680660C(void) {
     }
 }
 
-extern s32 D_8682F2B4;
 void func_868066B8(void) {
     if (D_8682F2B4 != 1) {
         if (func_87F006AC() == 1) {
@@ -2481,15 +2306,8 @@ void func_868066B8(void) {
     }
 }
 
-extern s32 D_86807C4C;
-extern f32 D_86807C50;
-extern f32 D_86807C54;
 extern s32 D_86807C78;
-extern f32 D_8682F2FC;
-extern f32 D_8682F304;
-extern u8 D_8681E928[];
 extern void func_86800508(void);
-extern u8 D_868086C8[];
 void Fragment56_UpdateModelGridTransforms(void) {
     s32 row;
     s32 column;
@@ -2515,20 +2333,8 @@ void Fragment56_UpdateModelGridTransforms(void) {
 }
 
 extern void *D_80087200;
-extern s32 D_8682F2A8;
-extern f32 D_86807CB0;
-extern f32 D_86807C60;
-extern f32 D_86807C54;
-extern f32 D_86807C98;
-extern s32 D_86807C4C;
-extern s32 D_86807C6C;
 extern s32 D_86807C70;
 extern s32 D_86807C78;
-extern s32 D_86807C80;
-extern s32 D_86807C88;
-extern s32 D_86807CA8;
-extern s32 D_86807CB8;
-extern s32 D_86807CBC;
 extern void func_8680671C(s32, s32);
 
 
@@ -2661,7 +2467,6 @@ s32 arg0;
     }
 }
 
-extern s32 D_8680806C;
 typedef struct Func3EC34 { u8 pad[0x44]; u8 *value44; s32 value48; } Func3EC34;
 extern s32 ModelAnim_IsFinished(Func3EC34 *);
 extern void ModelAnim_SetEventFrame(u8 *, s16);
@@ -2671,7 +2476,6 @@ extern void func_8680422C(s32);
 extern void Fragment56_UpdateBallisticModels(s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F1DC(void *);
-extern u8 D_868086C8[];
 void Fragment56_UpdateModelAnimations(void) {
     struct AnimState {
         u8 before_state[0x10];
@@ -2720,16 +2524,6 @@ void Fragment56_UpdateModelAnimations(void) {
 }
 
 /* mkdraft:func_86806E94 begin */
-extern void *D_86808590;
-extern u8 D_868084F0[];
-extern u8 D_86808630[];
-extern s32 D_8682F2A8;
-extern s32 D_8682F2B0;
-extern s32 D_8682F2B4;
-extern s32 D_8682F2B8;
-extern s32 D_86808070;
-extern s32 D_8680806C;
-extern u8 D_86808598[];
 
 
 
@@ -2834,16 +2628,11 @@ s32 func_86806E94(s32 arg0) {
 /* mkdraft:func_86806E94 end */
 
 extern s32 func_86806E94(s32);
-extern void *D_86808590;
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F1DC(void *);
 extern void func_86800A7C(void);
 extern void func_86803ED8(void);
-extern u8 D_868086C8[];
-extern u8 D_86808C68[];
-extern s32 D_8682CD00[];
-extern s32 D_8682F2A8;
 void Fragment56_RunSceneLoop(void) {
     s32 i;
     if (*((u8 *)D_86808590 + 0x2180) == 4) {
@@ -2890,20 +2679,10 @@ extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern void main_pool_pop_state(s32);
 extern void func_87F0F480(void *);
-extern s32 D_86807CC4;
-extern f32 D_86807CC8;
-extern s32 D_86808640;
-extern s32 D_8680863C;
-extern s32 D_86808560;
-extern s32 D_86808510;
-extern s32 D_8682F2B0;
 extern u8 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern s32 func_8004C990(s32, s32);
-extern s32 D_86808558;
-extern void * D_86808590;
-extern s32 D_868086C0[];
 s32 func_8680729C(s32 arg0, void *arg1) {
     s32 sp24;
     if (func_80001FF0() == 0x3C) { D_86807CC4 = 0x1E; D_86807CC8 = 1.0f; }

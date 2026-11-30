@@ -20,7 +20,6 @@ extern s32 ModelAnim_IsFinished(u8 *);
 extern s32 func_8003EC54(u8 *);
 extern void func_87F02684(s32);
 extern s32 func_8620581C(s32, u8 *, u8 *);
-extern f32 D_862090C0[];
 extern void func_87C03B60(u8 *, f32 *, f32 *);
 extern void SceneModel_UpdateAlternateAnimation(u8 *);
 extern void func_8003F1DC(void *);

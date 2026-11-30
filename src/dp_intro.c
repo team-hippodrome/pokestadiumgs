@@ -14,11 +14,6 @@ struct S1_UnkStruct80001380 {
 };
 typedef unsigned int S1_uintptr_t;
 extern u64 D_800AB4A0[0x100 / sizeof(u64)];
-extern u64 D_800A63D0[];
-extern u64 D_800A7A00[];
-extern u64 D_800AB5A0[0x1];
-extern u64 D_800AB9A8[0x1];
-extern u64 D_800AC5B0[0x1];
 extern u64 D_800CC5B0[];
 void DisplayTask_Initialize(S1_UnkStruct80001380* arg0) {
     arg0->task.t.type = M_GFXTASK;
@@ -52,9 +47,7 @@ void func_80001684(void *arg0, void *arg1, s32 arg2) {
 #ifdef VERSION_US
 
 extern s32 osTvType;
-extern u8 D_800871D4[];
 extern OSViMode osViModeTable[];
-extern f32 D_800A17F0;
 extern u8 leoDiskID[];
 
 void Vi_SelectMode(s8 arg0, s8 arg1) {
@@ -148,7 +141,6 @@ typedef struct FourWords {
     u32 wordC;
 } FourWords;
 
-extern u8 D_800AB400;
 extern FourWords D_800AB470;
 extern FourWords D_800AB480;
 extern FourWords D_800AB490;
@@ -274,8 +266,6 @@ extern void func_80001FA8(u8 *, u8, u8, u8, u8, s32, s32, s32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
 extern u8 D_800CD020[];
-extern OSMesgQueue D_800AB3CC;
-extern OSMesgQueue D_800AB3E4;
 extern void profiler_log_worker_time(s32);
 
 void func_80001B20(UNUSED void *arg0) {
@@ -341,10 +331,6 @@ extern s32 func_800071A4(s32, s32, s32, s32, s32);
 extern void Display_ClearFramebufferLine(u16);
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 extern u8 *D_800AB3C0;
-extern u8 D_800AB3C4[];
-extern u8 D_800AB3C8[];
-extern OSMesgQueue D_800AB3CC;
-extern OSMesgQueue D_800AB3E4;
 void Thread5_CreateThread(void) {
     OSThread *thread = (OSThread *)leoDiskID;
     if (func_80001CDC(osTvType) == 0) {
@@ -403,7 +389,6 @@ void Display_WaitForCompletion(void) { extern OSMesgQueue D_800AB3E4; osRecvMesg
 
 #ifdef VERSION_US
 
-extern OSMesgQueue D_800AB3CC;
 void Display_QueueFramebufferRequest(s32 arg0) {
     osSendMesg(&D_800AB3CC, (OSMesg)arg0, NULL);
 }
@@ -431,7 +416,6 @@ void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 a
 #endif
 
 #ifdef VERSION_US
-extern s32 D_800AB49C;
 s32 func_80001FE4(void) {
     return D_800AB49C;
 }
@@ -442,7 +426,6 @@ s32 func_80001FF0(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3
 #endif
 
 #ifdef VERSION_US
-extern u8 D_800AB46B;
 u8 func_80002014(void) {
     return D_800AB46B;
 }
@@ -470,7 +453,6 @@ void func_80002084(void) {
 #endif
 
 #ifdef VERSION_US
-extern f32 D_800AB46C;
 f32 func_80002090(void) {
     return D_800AB46C;
 }

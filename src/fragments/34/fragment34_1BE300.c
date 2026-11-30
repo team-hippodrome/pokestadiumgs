@@ -24,7 +24,6 @@ u8 *func_88500CF0(u8 arg0) {
     return (u8 *)&state->rows[state->rowIndex].items[state->itemIndex];
 }
 
-extern u8 *D_8850D6D0;
 extern u8 *func_8004D878(u8 *dst, s32 id, u8 *src);
 
 // Row arg0 of the current group (byte 0x0A of *D_8850D6D0) holds a count byte followed by
@@ -50,7 +49,6 @@ void func_88500D60(s8 arg0) {
     D_8850D6D0[0x11] ^= 1;
 }
 
-extern u8 *D_8850D6D0;
 s8 func_88500E4C(void) {
     typedef struct {
         u8 pad2F[0x2F];
@@ -82,21 +80,18 @@ void func_88500E80(void) {
     D_880068B8 = 1;
 }
 
-extern u8 *D_8850D6D0;
 void func_88500EF4(void) {
     *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x30) = 0;
 }
 
 extern s32 func_80001FF0(void);
 extern void func_880002F4(u8 *, s16);
-extern u8 * D_8850D6D0;
 void func_88500F08(void) {
     *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x30) = 1;
     func_880002F4(D_8850D6D0 + 0x74, (s32)(13.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 13.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(10.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(5.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
 }
 
 extern void func_8000612C(void);
-extern s32 D_88804058;
 extern void func_88500E80(void);
 void func_885010EC(void) {
     typedef struct {
@@ -197,10 +192,7 @@ s32 func_8850130C(u8 *arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-extern s8 D_8850E361;
-extern s8 D_88518CC1;
 extern u8 D_8850D6D8;
-extern u8 D_8850E368;
 extern void _bcopy(void *, void *, s32);
 u8 *func_88500CF0(u8 arg0);
 
@@ -256,12 +248,8 @@ s32 func_88501380(void) {
     return result;
 }
 
-extern u8 D_8850D679[];
-extern s32 D_88804054;
-extern u8 *D_8850D6D0;
 extern u8 D_8850D6D8;
 extern u8 *D_80087200;
-extern s8 D_8850E361;
 extern s32 fragment29_main(u8);
 extern s32 func_80063754(s32);
 extern void func_800226C0(s32, ...);
@@ -430,11 +418,8 @@ extern u8 D_80094D90[];
 extern u8 D_80094F50[];
 extern s32 D_8800ECC4;
 extern s32 D_8800ECC8;
-extern s32 D_8800ECCC;
-extern s32 D_8800ECD0;
 extern s32 D_8800687C;
 
-extern u8 D_8850D67C[];
 extern s32 Envelope_Advance(u8 *);
 extern s32 GbSave_GetRecordCapacity(s32);
 extern void func_88002C2C(u8, u8, u8);
@@ -801,8 +786,6 @@ void func_88501AE8(void) {
     }
 }
 
-extern u8 D_8850D679[];
-extern s32 D_88804054;
 extern s32 func_88504E94(u8);
 extern s32 fragment29_main(u8);
 extern s32 func_80063754(s32);

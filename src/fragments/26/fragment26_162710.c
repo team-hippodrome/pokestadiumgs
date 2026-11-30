@@ -75,9 +75,7 @@ typedef struct {
 } ParticleTriggerFrames26;
 extern ParticleEffectModel26 *D_8009491C;
 extern ParticleTriggerFrames26 D_81006020[];
-extern s16 D_810060F8[];
 extern Vec3Local D_81006188;
-extern f32 D_8100611C[];
 extern void *func_8003936C(s32);
 // Initializes an inactive slot from the current and parent matrix origins.
 // Species select particle scale, position jitter, velocity, and slot count.
@@ -596,7 +594,6 @@ void func_81005628(u8 *arg0) {
 extern ParticleEffectModel26 *D_8009491C;
 extern Func81003ECCHeaderRetry *D_8100678C;
 extern Func81003E60StateRetry *D_81006780;
-extern f32 D_8100611C[];
 extern void *func_8003F54C(void *);
 
 

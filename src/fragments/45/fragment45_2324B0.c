@@ -13,10 +13,7 @@ typedef struct TextMode8AnswerRow {
     s16 delay_frames;
     s16 correct_chance;
 } TextMode8AnswerRow;
-extern u8 *D_8AB11D0C;
-extern u8 D_8AB12CB0[];
 extern s16 D_8AB17238;
-extern s32 D_8AB12CA8;
 extern u16 func_8AB023EC(u32);
 extern s32 func_80001FF0(void);
 void TextMode8_InitCpuAnswerSettings(void) {
@@ -77,7 +74,6 @@ void TextMode8_InitCpuAnswerSettings(void) {
 
 extern s16 D_8AB17238; void func_8AB0D4A4(void) { D_8AB17238 += 1; }
 
-extern s16 D_8AB1269A;
 extern u16 func_8AB023EC(u32);
 extern s16 D_8AB17238;
 s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
@@ -130,52 +126,13 @@ s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00B98(u8 *, u32);
 extern void func_8AB004E0(void);
-extern u8 *D_8AB16FA0;
-extern u8 D_8AB112C8;
-extern void *D_8AB16FB8[4];
 extern s16 D_8AB12690;
-extern u8 *D_8AB11D0C;
 extern void *D_8AB11D00;
 extern u8 *D_8AB12688;
-extern void *D_8AB16FC8;
-extern void *D_8AB1710C;
-extern void *D_8AB17220;
-extern u8 *D_8AB17100;
-extern u8 *D_8AB17104;
-extern u8 *D_8AB17108;
-extern u8 D_8AB16FD0[];
 extern u8 D_8AB126A8[];
 extern void _bzero(void *, s32);
-extern u8 D_8AB12CB0[];
-extern s16 D_8AB12CB2;
-extern s16 D_8AB12D46;
-extern s16 D_8AB12DDA;
-extern s16 D_8AB12E6E;
 extern u8 D_8AB16508;
-extern u8 D_8AB112A4;
 
-extern void *D_8AB16FA8[4];
-extern u8 *D_8AB17208[];
-extern u8 *D_8AB17190[];
-extern void *D_8AB171A0;
-extern void *D_8AB17228;
-extern u8 D_8AB171A8;
-extern u8 D_8AB171D8;
-extern void *D_8AB170D0;
-extern void *D_8AB170D4;
-extern void *D_8AB170D8;
-extern void *D_8AB170DC;
-extern void *D_8AB170E0[4];
-extern void *D_8AB170EC;
-extern void *D_8AB170E4;
-extern void *D_8AB170E8;
-extern void *D_8AB170F0;
-extern void *D_8AB170F4;
-extern void *D_8AB170F8;
-extern void *D_8AB170FC;
-extern void *D_8AB17218;
-extern void *D_8AB16F5C;
-extern s32 D_8AB16F70;
 
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004DC6C(s32);
@@ -198,9 +155,7 @@ extern s32 TextNumber_DrawCallback(s32, void *);
 extern s32 func_8AB01C04(s32, void *);
 
 extern s16 D_8AB1269C, D_8AB1721C;
-extern s32 D_8AB17224;
 extern s32 D_8AB12BA8;
-extern s32 D_8AB17234;
 void *func_8AB0D5F4(void) {
     u8 *slot;
     s32 temp_s0;
@@ -346,7 +301,6 @@ void *func_8AB0D5F4(void) {
     return D_8AB16FA0;
 }
 
-extern u8 *D_8AB16FA0;
 extern void func_800503A4(u8 *);
 extern void func_8AB0148C(s16);
 extern s32 func_8AB0E21C(s32);
@@ -474,7 +428,6 @@ s32 func_8AB0E21C(s32 arg0) {
     return result;
 }
 
-extern s16 D_8AB1723A;
 extern s32 func_8AB0E2EC(s32);
 s32 func_8AB0E280(s32 arg0) {
     s16 *counter = &D_8AB1723A;
@@ -510,12 +463,9 @@ s32 func_8AB0E2EC(s32 arg0) {
     return result;
 }
 
-extern s16 D_8AB1723C;
-extern u8 *D_8AB11D0C;
 extern void *D_8AB11D00;
 extern u8 D_8AB126A8[], D_8AB127A8[], D_8AB12668[], D_8AB17110[];
 extern u8 *D_8AB12688;
-extern u16 D_8AB1268E;
 extern s32 D_8AB12CBC, D_8AB12D50, D_8AB12DE4, D_8AB12E78;
 extern s32 func_8004C54C(s32, s32);
 extern s32 func_8004C874(s32, s32);
@@ -568,11 +518,7 @@ extern u32 func_87F006AC(void);
 extern void func_8AB00BA4();
 extern s32 TextMode8_HandlePrePromptState(s32);
 extern void *D_8AB11D00;
-extern u8 *D_8AB11D0C;
 extern u8 D_8AB126A8[];
-extern s16 D_8AB17188;
-extern void *D_8AB17220;
-extern s32 D_8AB17234;
 
 s32 func_8AB0E4BC(s32 arg0) {
     s32 sp1C;
@@ -612,14 +558,6 @@ s32 func_8AB0E4BC(s32 arg0) {
     }
     return sp1C;
 }
-extern s16 D_8AB1723E;
-extern s16 D_8AB12694;
-extern s16 D_8AB12698;
-extern s32 D_8AB17224;
-extern s32 D_8AB112C0;
-extern void *D_8AB16FC8;
-extern u8 *D_8AB17208[];
-extern u8 *D_8AB17190[];
 extern s32 func_8004C594(s32, s32);
 extern void func_8AB00478(void);
 extern s32 func_8AB0EF44(s32 arg0);
@@ -679,10 +617,6 @@ s32 TextMode8_HandlePrePromptState(s32 phase) {
 }
 
 extern s32 D_8AB1268C;
-extern s8 *D_8AB112C4;
-extern s16 D_8AB1722C;
-extern s16 D_8AB1722E;
-extern u8 D_8AB16FD0[];
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern void func_8AB00BA4(s32, s32, s32);
 s32 TextMode8_RevealPromptText(void) {
@@ -725,8 +659,6 @@ void func_8AB0E9D8(u8 *arg0) {
     *(s16 *)(arg0 + 0x10) = 1;
 }
 
-extern s16 D_8AB17230;
-extern s16 D_8AB17232;
 extern void TextRow_SetOrangeState(s16);
 extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
@@ -845,8 +777,6 @@ void TextMode8_HandleAnswerInput(void) {
     func_8AB0D4A4();
 }
 
-extern u8 D_8AB12CB0[];
-extern u8 *D_8AB11D0C;
 extern s16 D_8AB1721C;
 extern s32 func_8AB0F518(s32 arg0);
 s32 func_8AB0EED8(s32 arg0) {
@@ -864,14 +794,6 @@ s32 func_8AB0EED8(s32 arg0) {
     return result;
 }
 
-extern s16 D_8AB1722C;
-extern s16 D_8AB1722E;
-extern s16 D_8AB17230;
-extern s16 D_8AB12694;
-extern s32 D_8AB112C0;
-extern s32 D_8AB17224;
-extern u8 D_8AB16FD0[];
-extern void *D_8AB16FC8;
 extern void func_8AB03394(void);
 extern void TextChoice_ShuffleAndRefresh(void);
 extern void TextMode8_InitCpuAnswerSettings(void);
@@ -925,9 +847,6 @@ s32 func_8AB0EF44(s32 arg0) {
 
 /* mkdraft:func_8AB0F0A8 begin */
 extern s16 D_8AB1269C;
-extern s16 D_8AB17230;
-extern s16 D_8AB17232;
-extern s32 D_8AB17240;
 extern void func_8AB01728(void);
 extern void TextMode8_HandleAnswerInput(void);
 extern s32 func_80001FF0(void);
@@ -975,7 +894,6 @@ s32 func_8AB0F0A8(s32 arg0) {
 }
 /* mkdraft:func_8AB0F0A8 end */
 
-extern u8 *D_8AB17190[];
 void func_8AB0F29C(u8 *arg0, s32 arg1) {
     if (*(s32 *)(arg0 + 0xC) == 1) {
         *(s16 *)(arg0 + 0x10) -= 1;
@@ -988,9 +906,6 @@ void func_8AB0F29C(u8 *arg0, s32 arg1) {
     }
 }
 
-extern s16 D_8AB17244;
-extern u8 D_8AB12CB0[];
-extern s32 D_8AB17224;
 extern void func_8AB0F29C(u8 *, s32);
 extern void TextHighlight_AnimateScales(void);
 extern s32 func_80001FF0(void);
@@ -1048,7 +963,6 @@ extern void func_8AB01FBC(void);
 extern void func_8AB03ED4(void);
 extern void func_8AB012A4(void);
 extern s32 TextMode8_HandlePrePromptState(s32);
-extern s16 D_8AB17246;
 s32 func_8AB0F484(s32 arg0) {
     s32 result = 0x2B;
     s16 *counter = &D_8AB17246;
@@ -1069,8 +983,6 @@ s32 func_8AB0F484(s32 arg0) {
     return result;
 }
 
-extern s16 D_8AB17248;
-extern void *D_8AB16FC8;
 extern void func_8AB00BA4(s32, s32, s32);
 extern void Audio_PlayDefaultSound(u16);
 extern void TextHighlight_AnimateScales(void);
@@ -1100,9 +1012,6 @@ s32 func_8AB0F518(s32 arg0) {
     return result;
 }
 
-extern s16 D_8AB126A0;
-extern void *D_8AB16FC8;
-extern s16 D_8AB1724A;
 extern void func_800226C0(s32);
 extern void func_80027774(u16, u8);
 extern void func_8AB00618(void);

@@ -17,7 +17,6 @@ typedef struct LabPCWindowCoordinates {
 } LabPCWindowCoordinates;
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
-extern u8 D_88006880[];
 extern Gfx *D_800D0510;
 extern s32 func_88216D98(s8, s8);
 extern s32 func_88216E28(s8, s8);
@@ -35,7 +34,6 @@ extern void func_88001900(void);
 extern u8 *D_882345F4;
 extern u8 *D_88234620;
 extern s8 D_88006868;
-extern u8 D_8823474E;
 extern u8 D_88234746;
 extern s32 D_880068B4;
 extern void *Util_Malloc(s32);

@@ -1377,8 +1377,6 @@ f32 func_81309E80(f32 arg0) {
     return result;
 }
 
-extern f32 D_81311F90;
-extern f32 D_81311F9C;
 extern f32 func_81309E80(f32 arg0);
 extern f32 func_816092FC(void);
 void func_81309EB0(void *arg0) {

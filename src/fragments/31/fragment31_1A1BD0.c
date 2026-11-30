@@ -3,7 +3,6 @@
 
 
 #ifdef VERSION_US
-extern u8 **D_88234970;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -57,7 +56,6 @@ void func_8822E950(void) {
 }
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);
-extern u8 **D_88234970;
 void func_8822EA80(void) {
     Util_Free(*(volatile void **)(&D_88234970));
     main_pool_pop_state(0x50495550);
@@ -355,7 +353,6 @@ void func_8822FA30(void) {
 
 /* mkdraft:func_8822FA58 begin */
 extern u8 D_8800ED50[];
-extern u8 **D_88234970;
 extern s32 D_880068B4;
 void func_8822EB78(void);
 void func_8822EDA8(void);
@@ -401,7 +398,6 @@ void func_8822FF80(void) {
 }
 
 extern void func_88211168(s32, s32);
-extern u32 D_88234980;
 void func_8822FFA8(void) {
     if ((*(s32 *)((u8 *)(D_88234980) + (0x5C))) != 0) {
         func_88001900();
@@ -418,7 +414,6 @@ void func_88230010(void) {
     D_880068B8 = 1;
 }
 
-extern s32 D_88234724;
 void func_88230048(void) {
     u8 *temp_v0;
 
@@ -447,7 +442,6 @@ void func_882300E4(void) {
 /* mkdraft:func_8823010C begin */
 extern u8 D_88006020[];
 extern u8 D_8800ED50[];
-extern u32 D_88234980;
 extern void *func_8004C874(s32, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);

@@ -23,7 +23,6 @@ extern Gfx *D_800D0510;
 extern unk_func_882313A4 *D_882349D0;
 extern void func_88230D80(s16 *, s16 *);
 extern s16 D_8800EF58;
-extern u8 *D_880068B0;
 extern u8 func_882002F8(u8 *, u8 *);
 extern void func_88800EC8(s32);
 extern void func_88800D34(s32);

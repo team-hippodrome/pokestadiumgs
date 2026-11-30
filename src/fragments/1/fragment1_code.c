@@ -5,8 +5,6 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
-extern s32 D_835040D8;
-extern s32 D_835040DC;
 void func_83500020(s32 arg0, s32 arg1) {
     s32 pad[2];
     if (arg0 == 0) {
@@ -23,7 +21,6 @@ void func_83500020(s32 arg0, s32 arg1) {
 }
 
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, s32);
-extern u16 D_83503C20;
 extern f32 D_80088E50[];
 
 s32 func_83500124(s32 arg0, s32 arg1) {
@@ -62,12 +59,6 @@ s32 func_83500200(s32 arg0, void *arg1) {
 
 s32 process_geo_layout(s32, s32 *);
 extern void PokeIcon_InitResourceArchives();
-extern u8 D_83503BEC;
-extern u8 D_83503C24;
-extern u8 D_83503F30;
-extern s32 D_83503F54;
-extern s32 D_83503F6C;
-extern u8 D_83503F70;
 extern s32 MainPool_AllocState(s32, s32);
 s32 main_pool_get_available(void);
 extern void MainPool_FinalizeAllocation(s32);
@@ -155,9 +146,6 @@ void func_83500300(void) {
 /* mkdraft:func_83500708 begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_83503AEC;
-extern s32 D_83503AD4;
-extern f32 D_83503BE8;
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -210,9 +198,6 @@ void func_83500708(void) {
 }
 /* mkdraft:func_83500708 end */
 
-extern s16 D_83503E84;
-extern s32 D_83503AE0;
-extern s32 D_83503AF0;
 
 // Draws six 0xAA0-byte strips of the texture from asset (68, D_83503E84 ? 1 : 0)
 // in two passes: pass 0 at prim alpha 80, shifted down by D_83503AF0, then pass 1
@@ -282,9 +267,6 @@ void func_83500C14(void) {
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 D_83503AE8;
-extern s32 D_83503AF4;
-extern f32 D_83503BE8;
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -336,9 +318,6 @@ void func_835012C8(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern s32 D_83503BA8;
-extern f32 D_835040E0;
-extern s32 D_83503AC0[];
 extern void func_800226C0(s32);
 #define ROUND_MAX3(x) ((x) + ((x) > 0 ? 0.5f : -0.5f))
 #define BE0 (*(f32 *)((u8 *)&D_83503BA8 + 0x38))
@@ -399,8 +378,6 @@ void func_8350182C(void) {
     if (0) { pass = pass + (pass ? 1 : 2); }
 }
 
-extern s32 D_83503BB4;
-extern s16 D_83503E82;
 extern void func_835012C8(void);
 extern void func_83500C14(void);
 extern void func_83500708(void);
@@ -433,15 +410,6 @@ extern void func_83500300(void);
 extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_83503BA8;
-extern s32 D_83503BBC;
-extern s32 D_83503BC4;
-extern s32 D_83503BCC;
-extern f32 D_83503BE4;
-extern s32 D_83503AC0[];
-extern s32 D_83503F6C;
-extern u8 D_83503F70;
-extern u8 D_83503F58[];
 extern f32 D_80087E50[];
 typedef struct unk_D_83503B00 {
     s32 unk_00[42];
@@ -666,11 +634,6 @@ extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern s32 D_83503D34[4];
-extern s32 D_83503D44;
-extern s32 D_83503D48;
-extern s32 D_83503D4C;
-extern s32 D_83503BA8;
 typedef struct Table4 { s32 a; s32 b; s32 c; s32 d; } Table4;
 
 
@@ -758,9 +721,6 @@ void func_83502BFC(void)
 /* mkdraft:func_83502BFC end */
 
 /* mkdraft:func_83502EF0 begin */
-extern s32 D_83503BA8;
-extern s32 D_83503F50;
-extern u8 D_83503F58[];
 extern void GfxImage_FillCurrent(void *, u16);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern void func_80008648(void);
@@ -816,12 +776,7 @@ void func_83502EF0(void) {
 /* mkdraft:func_83502EF0 end */
 
 /* mkdraft:func_83503048 begin */
-extern s32 D_83503BA8;
 
-extern s32 D_83503AD4;
-extern s32 D_83503AEC;
-extern f32 D_83503BE8;
-extern f32 D_83503DA0;
 
 
 
@@ -878,12 +833,6 @@ void func_83503048(void)
 /* mkdraft:func_83503048 end */
 
 /* mkdraft:func_83503188 begin */
-extern s32 D_83503BA8;
-extern s32 D_83503AC4;
-extern s32 D_83503AD4;
-extern s32 D_83503AF0;
-extern f32 D_83503BE8;
-extern f32 D_83503DA4;
 extern void func_800226C0(s32);
 
 // Arena timer state; D_83503BA8+0xC / +0x10 are its two counters.
@@ -933,19 +882,10 @@ void func_83503188(void) {
 /* mkdraft:func_83503188 end */
 
 /* mkdraft:func_83503324 begin */
-extern s32 D_83503AC8;
-extern f32 D_83503BE8;
-extern f32 D_83503DA8;
-extern s32 D_83503AF4;
-extern s32 D_83503AD4;
-extern s32 D_83503BA8;
 extern void func_800226C0(s32);
 
 
 
-extern f32 D_83503E40;
-extern f32 D_83503E44;
-extern f64 D_83503E48;
 
 void func_83503324(void) {
     f32 *D_83503DA8_ptr = &D_83503DA8;
@@ -999,7 +939,6 @@ void func_83503324(void) {
 /* mkdraft:func_83503324 end */
 
 s32 func_800225C4(s32);
-extern s32 D_83503BA8;
 extern s16 D_83503E80;
 void func_835034A8(void)
 {
@@ -1026,8 +965,6 @@ void func_835034A8(void)
   }
 }
 extern unk_D_83503B00 D_83503B00;
-extern s32 D_83503BB0;
-extern u8 D_83503F58[];
 extern u8 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromOpaque(s32);
 extern void func_87F0DBFC(u8 *, s32, u8, s32);

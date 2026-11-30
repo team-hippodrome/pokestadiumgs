@@ -172,9 +172,6 @@ typedef struct {
 } Elem;
 
 extern u32 func_8003570C(void);
-extern s8 D_87F113E4[];
-extern u8 D_87F11408[];
-extern u8 D_87F1142C[];
 extern u8 D_800CE060[];
 
 
@@ -335,7 +332,6 @@ void func_87F0EE0C(unk_func_87F0EE0C *arg0) {
     }
 }
 
-extern u32 D_87F15BB0;
 extern void fragment3_main(void *);
 extern void func_81A005F0(void *);
 void func_87F0EECC(void) { fragment3_main(&D_87F15BB0); func_81A005F0(&D_87F15BB0); }
@@ -533,7 +529,6 @@ void StageLoader_UpdateSegments(void) {
     func_81A0022C(&D_87F15BB0);
 }
 
-extern u32 D_87F15BB8;
 u32 func_87F0F468(void) {
     return D_87F15BB8;
 }

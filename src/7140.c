@@ -160,12 +160,6 @@ void func_800068C4(void *arg0) {
     }
 }
 void func_800068C4(void *);
-extern OSThread D_800CE170;
-extern u8 D_800D0320;
-extern void *D_800D033C;
-extern void *D_800D03FC;
-extern void *D_800D043C;
-extern OSMesgQueue D_800D0444;
 extern OSMesgQueue D_800D045C;
 extern OSMesgQueue D_800D0474;
 void rsp_init(void) {

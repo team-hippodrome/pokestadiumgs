@@ -2,14 +2,10 @@
 
 
 #ifdef VERSION_US
-extern u8 **D_87F11768;
 void fragment64_main(s32 value) {
     *(s32 *)D_87F11768 = value;
 }
 
-extern u8 D_87F11770[];
-extern u8 D_87F0F5B8[];
-extern u8 D_87F11750[];
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -39,17 +35,9 @@ void func_87F00030(void) {
 }
 
 extern void func_87F026E8(void *, void *);
-extern u8 **D_87F11768;
 extern void *D_87F119DC;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern f32 D_87F11438;
-extern f32 D_87F1143C;
-extern f32 D_87F11440;
-extern f32 D_87F11444;
-extern f32 D_87F11448;
-extern f32 D_87F1144C;
-extern f32 D_87F11450;
 
 
 
@@ -116,7 +104,6 @@ void func_87F00138(void) {
 
 /* mkdraft:func_87F003F8 begin */
 extern Gfx *D_800D0510;
-extern s32 D_87F0F5EC[];
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 

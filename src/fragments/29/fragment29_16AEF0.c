@@ -3,7 +3,6 @@
 
 
 #ifdef VERSION_US
-extern s8 D_8800EF20;
 
 void func_88004EB0(void) {
     D_8800EF20 = 10;
