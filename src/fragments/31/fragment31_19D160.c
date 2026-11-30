@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -33,8 +34,6 @@ void func_88229F44(void) {
 extern void func_800226C0(s32);
 extern void func_8821B980(u16, s32);
 extern void func_8821C0B0(void);
-extern void func_8821C2F4(void);
-extern void func_88229F44(void);
 extern void func_8800225C(void *, s16, s16);
 extern void func_88002720(s16 *, u16, void *);
 // The record cache declared as EntryCache186690 in fragment31_189760.c: three
@@ -196,10 +195,6 @@ extern s32 func_88002958();
 extern s32 func_88002AA8();
 extern s32 func_88004804();
 extern s32 func_88229FB0();
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} F31TextMask;
 
 
 

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -15,36 +16,6 @@ void func_8820C000(void) {
     D_88234560 = 5;
 }
 
-typedef struct {
-    s16 flags;
-    u16 reserved;
-    s32 state;
-    s16 position;
-    s16 start;
-    u16 count;
-    u8 visible;
-    u8 stride;
-    s16 scroll;
-    s16 base;
-    u8 tail[24];
-} F31SelectionScroll;
-typedef struct {
-    u8 slot;
-    u8 reserved[11];
-    s32 list[2];
-    F31SelectionScroll records[2];
-    u8 reservedTail[0x44];
-    s32 enabled[2];
-    s32 position;
-    u8* selectedRecord;
-    s16 lower;
-    s16 upper;
-} F31SelectionState;
-typedef struct {
-    u8 reserved;
-    u8 count[4];
-    u8 lower[4];
-} F31Limits;
 extern u8* func_88A00710(s32, s16);
 u8* func_8820C040(s32 mode, u8 slot) {
     s16 position;
@@ -289,15 +260,7 @@ void func_8820CAE4(u8 slot, u8 type) {
 extern void* Util_Malloc(s32);
 extern void* D_8800EF54;
 extern void func_800226C0(s32);
-extern void func_88231AE8(void);
 extern void func_88004990(u8, u8);
-typedef struct {
-    u8* other;
-    u8 deltas[2];
-    u8 slot;
-    u8 counts[2];
-    u8 reserved[3];
-} F31Transfer;
 void func_8820CB74(void) {
     u32 index;
     F31Transfer* transfer = Util_Malloc(12);
@@ -358,10 +321,6 @@ extern u8 D_88234934;
 extern void func_88A016F0(s32, u8*, s16);
 extern void func_88202AA0(s32, s16);
 extern void func_88001900(void);
-typedef struct {
-    u8 type;
-    u8 count;
-} F31Item;
 void func_8820CE2C(void) {
     u32 index;
     u8* other;
@@ -399,15 +358,12 @@ extern s32 func_88200D04(u8);
 extern void func_88206430(void);
 extern void func_882295E4(s16, s16, s32);
 extern void func_88228BCC(s16, s16, s32);
-extern void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2);
 extern void LabPC_CreateSortDialog();
 extern void func_882064B4(s32, s32 *, void *, void *);
 extern void func_880020CC(void *);
 extern void func_88002720(s16 *, u16, s32 *);
 extern s32 func_8822CED0(u8, s16, u8, void (*)(void));
 extern u8 func_88A01074(u8, u8, s32);
-extern void func_88231698(void);
-extern void func_882318B0(void);
 
 #define ST ((u8 *)D_88234710)
 #define ST_S16(o) (*(s16 *)(ST + (o)))
@@ -932,7 +888,6 @@ void func_8820ECE8(u8 arg0, u8 *arg1) {
     func_880006E0(Color_SetRGB(sp1C, 0x96, 0x96, 0x96));
 }
 
-extern void func_8820EB14(u8 selected, u8 *record);
 
 
 // Draws the arg1 visible rows of the record list for `slot`: each row covers x..x+222
@@ -1335,7 +1290,6 @@ void func_8820FD80(void) {
     func_80049064(0x140, 0x183, 1, func_8004C874(0x21, (*(s16 *)((u8 *)(D_88234710) + (8)))));
 }
 
-extern void func_88206668(void);
 extern s32 D_880068B8;
 extern u8 *D_8800ECC4;
 extern u8 *D_8800ECC0;
@@ -1354,24 +1308,19 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
-extern void func_8822C4A0(void);
 extern void func_800499EC(void);
 extern void func_88206714(u8 *, u8);
 extern void func_88207D14(s32);
 extern void func_8820ED44(u8, u8);
 extern void func_88005C7C(void);
 extern void func_88206CC0(u8 *, s32, s32, s32, s32, s32, void *);
-extern void func_8820FD58(void);
-extern void func_8820E6A4(void);
 extern void func_88000808(u8, s32, s32, s32, s32);
 extern void func_880006BC(u8 *);
 extern void func_80006F70(Gfx **, s32, s32, s32, s32);
-extern void func_8820E9BC(void);
 extern void func_882027F0(u8 *, s32, s32, s32, s32, s32, s32);
 extern void func_88005F08(void);
 extern s32 func_880032C4(void);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);
-extern void func_8820FD80(void);
 
 void func_8820FDF8(void) {
     u32 i;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "color_adjustment.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -80,9 +81,6 @@ ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8006456C(s32);
-typedef struct {
-    u8 *entries[0x1B0];
-} func_87F0AD98Row;
 s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
     u8 *entry = arg0[arg2].entries[arg1];
     entry += 4;

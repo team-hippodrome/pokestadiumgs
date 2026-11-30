@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment11.h"
 
 
 #ifdef VERSION_US
@@ -204,7 +205,6 @@ s32 func_816005E8(void *arg0, void *arg1) {
     return var_v1;
 }
 
-s32 func_816004C0(u8 *, u8 *);
 void func_81600648(u8 *arg0) {
     u8 *var_s0;
 
@@ -224,7 +224,6 @@ void func_81600648(u8 *arg0) {
     }
 }
 
-s32 Rect_Contains(u8 *, void *);
 void func_816006BC(u8 *arg0) {
     void *var_s0;
 
@@ -279,7 +278,6 @@ void func_816007E0(void) {}
 void func_816007E0_padding(void) {}
 void func_816007E0_padding2(void) {}
 
-extern s32 func_816007BC(void *arg0);
 s32 func_816007F8(void *arg0, s32 arg1) {
     s32 result;
     s32 node;
@@ -300,11 +298,6 @@ s32 func_816007F8(void *arg0, s32 arg1) {
 typedef struct B1648Node B1648Node; typedef struct B1648Holder B1648Holder; typedef struct B1648Root B1648Root; struct B1648Node { u8 pad0[8]; s32 key; u8 pad0C[4]; B1648Node *next; }; struct B1648Holder { u8 pad0[8]; B1648Node *head; }; struct B1648Root { u8 pad0[0x28]; B1648Holder *holder; };
 void *func_81600848(B1648Root *arg0, s32 arg1) { B1648Node *node = arg0->holder->head; while (node != NULL) { if (arg1 == node->key) return node; node = node->next; } return NULL; }
 
-typedef struct unk_func_81600884_node {
-    /* 0x00 */ s16 rect[4];
-    /* 0x08 */ s32 id;
-    /* 0x0C */ u8 unk_0C[20];
-} unk_func_81600884_node; // size = 0x20
 
 void *func_81600884(void *arg0) {
     s32 node_index;
@@ -320,7 +313,6 @@ void *func_81600884(void *arg0) {
     return NULL;
 }
 
-extern void func_81600408(u8 *arg0);
 void func_816008EC(void *arg0, u8 *arg1) {
     u8 *holder;
     u8 *node;
@@ -378,7 +370,6 @@ void func_81600954(void *arg0) {
     }
 }
 
-extern void * func_81600780(void *arg0, s32 arg1);
 extern s32 func_816007F8(void *arg0, s32 arg1);
 void func_816009C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v0;
@@ -394,10 +385,6 @@ void func_816009C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s32 *)((u8 *)(u32)arg1 + 0x18) = arg3;
 }
 
-typedef struct unk_func_81600A34_List {
-    u8 *head;
-    u8 *tail;
-} unk_func_81600A34_List;
 
 void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height) {
     u8 *node;
@@ -524,7 +511,6 @@ void func_81600B30(B1648Root *arg0) {
 }
 /* mkdraft:func_81600B30 end */
 
-extern void * func_81600744(void *arg0, s32 arg1);
 s32 func_81600DA8(void *arg0, void *arg1) {
     void *temp_v0;
 
@@ -559,21 +545,7 @@ void func_81600E04(void *arg0)
 }
 
 extern void *MainPool_AllocAligned(void *, s32, s32);
-typedef struct unk_func_81600E28_List {
-    /* 0x00 */ u8 *head;
-    /* 0x04 */ u8 *tail;
-    /* 0x08 */ u8 *unk_08;
-} unk_func_81600E28_List; // size = 0xC
 
-typedef struct unk_func_81600E28 {
-    /* 0x00 */ s32 node_count;
-    /* 0x04 */ s32 list_index;
-    /* 0x08 */ u8 *nodes;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ unk_func_81600E28_List lists[2];
-    /* 0x28 */ unk_func_81600E28_List *list;
-    /* 0x2C */ u8 unk_2C[4];
-} unk_func_81600E28; // size = 0x30
 
 void *func_81600E28(void *pool, s32 arg1, s32 count) {
     unk_func_81600E28 *ctx;

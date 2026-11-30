@@ -1,16 +1,11 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
 extern void func_8004C8C0(s32);
 extern void func_87F0277C(s32);
-typedef struct unk_func_87E13558 {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_87E13558;
 
-typedef struct { s16 unk_00[3]; } unk_func_87E12D80_rotation;
 
 extern u8 *D_87F119DC;
 
@@ -18,7 +13,6 @@ extern f32 D_80087E50[];
 
 extern void func_87F0B4AC(void *, void *, void *, void *);
 
-extern void func_87E12D80(void);
 
 void func_87E12D80(void) {
     u8 *state = *(u8 **)(D_87F119DC + 56);
@@ -87,7 +81,6 @@ void func_87E130F0(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-extern void func_87E12D80(void);
 extern void *func_87F025B8(void *, void (*)(void));
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
@@ -112,15 +105,6 @@ void func_87E13248(void) {
 extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
-extern void func_87E131D8(void *arg0);
-typedef struct Func87E13268_State {
-    u8 pad0[0x254];
-    s32 field254;
-    s32 field258;
-    s32 field25C;
-    s32 field260;
-    s32 field264;
-} Func87E13268_State;
 
 void func_87E13268(Func87E13268_State *arg0) {
     s32 sp24;
@@ -161,8 +145,6 @@ void func_87E1331C(void *arg0) {
 }
 
 extern u8 *D_87E1EBD8;
-extern void func_87E13248(void);
-extern void func_87E1331C(void *arg0);
 void func_87E13380(void *arg0) {
     D_87E1EBD8 = arg0;
     *(s32 *)((u8 *)arg0 + 0x00) = 4;

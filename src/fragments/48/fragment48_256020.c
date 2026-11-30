@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment48.h"
 
 
 #ifdef VERSION_US
@@ -180,7 +181,6 @@ void *func_87C004C4(void *arg0, void *arg1, void *arg2) {
 }
 
 extern void func_87C00BC8();
-extern void *func_87C004C4(void *, void *, void *);
 void func_87C00628(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp18[8];
     func_87C00BC8(sp18, arg2);
@@ -193,7 +193,6 @@ f64 func_87C00664(void *arg0) {
     return v->x * v->x + v->y * v->y + v->z * v->z;
 }
 
-extern f64 func_87C00664(void *);
 f64 func_87C0068C(void *arg0) {
     return sqrtf((f32)func_87C00664(arg0));
 }
@@ -208,12 +207,10 @@ f64 func_87C006B4(void *arg0, void *arg1) {
     return dx * dx + dy * dy + dz * dz;
 }
 
-extern f64 func_87C006B4(void *, void *);
 f64 func_87C006F0(void *arg0, void *arg1) {
     return sqrtf((f32)func_87C006B4(arg0, arg1));
 }
 
-extern f64 func_87C00664(void *);
 extern void * func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern void * func_87C002A8(void *arg0, void *arg1, f64 arg2);
 void *func_87C00718(void *arg0, void *arg1, f64 arg2) {
@@ -235,7 +232,6 @@ f64 func_87C007DC(const f64 *arg0, const f64 *arg1) {
     return arg0[0] * arg1[0] + arg0[1] * arg1[1] + arg0[2] * arg1[2] - arg0[3];
 }
 
-extern f64 func_87C007DC(const f64 *, const f64 *);
 void func_87C00814(void *arg0, void *arg1, void *arg2) {
     typedef struct { f64 x; f64 y; f64 z; } V;
     V *a = arg0;
@@ -270,7 +266,6 @@ void *func_87C008DC(void *arg0, f64 arg1, f64 arg2, f64 arg3, f64 arg4) {
     return arg0;
 }
 
-extern void *func_87C01278(void *, void *);
 void func_87C00908(void *arg0, f64 arg1, f64 arg2, f64 arg3) {
     f64 local[3];
     local[0] = arg1;
@@ -290,7 +285,6 @@ void *func_87C00944(void *arg0, void *arg1, void *arg2) {
         a[0] * b[3] + b[0] * a[3] + a[1] * b[2] - b[1] * a[2]);
 }
 
-extern void * func_87C008DC(void *arg0, f64 arg1, f64 arg2, f64 arg3, f64 arg4);
 void func_87C00A14(void *arg0, void *arg1, void *arg2) {
     typedef struct { f64 x; f64 y; f64 z; f64 w; } V;
     V *a = arg1;
@@ -307,7 +301,6 @@ void *func_87C00A78(void *arg0, void *arg1, void *arg2) {
     return arg0;
 }
 
-extern f64 func_87C00B58(u8*);
 void* func_87C00AE4(void* arg0, void* arg1) {
     f64 scale = 1.0 / func_87C00B58(arg1);
 
@@ -352,7 +345,6 @@ void* func_87C00BF4(void* arg0, void* arg1, f64 arg2) {
     return arg0;
 }
 
-extern f64 func_87C00664(void *);
 extern void *func_87C00718(void *, void *, f64);
 extern void* func_87C00BF4(void *, void *, f64);
 void *func_87C00C80(void *arg0, void *arg1) {
@@ -435,8 +427,6 @@ f64 func_87C00F9C(f64 arg0) {
 
 extern f64 func_87C00F9C(f64);
 extern void* func_87C00BF4(void *, void *, f64);
-extern f64 func_87C00208(void *a, void *b);
-extern void * func_87C00238(void *arg0, void *arg1, void *arg2);
 void func_87C01048(void *arg0, void *arg1, void *arg2, f64 arg3) {
     typedef struct { f64 x; f64 y; f64 z; } V;
     V cross;

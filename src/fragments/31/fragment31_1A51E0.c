@@ -1,17 +1,11 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
-typedef struct LabPCCrossListMove {
-    void *list;
-    s8 rows[2];
-    u8 column;
-} LabPCCrossListMove;
 
 extern void *D_8800EF54;
 extern s16 D_8800EF58;
 extern Gfx *D_800D0510;
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, void *);
 
@@ -49,7 +43,6 @@ void LabPC_DrawCrossColumnListMoveEntry(void) {
 }
 
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void func_8820908C(void);
 void func_882320F0(void) {
     func_88005B60(8, LabPC_DrawCrossColumnListMoveHighlights, LabPC_DrawCrossColumnListMoveEntry, func_8820908C);
 }

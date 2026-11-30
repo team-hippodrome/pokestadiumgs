@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment29.h"
 
 
 #ifdef VERSION_US
@@ -22,7 +23,6 @@ s32 func_8800005C(void) {
 }
 
 /* mkdraft:Envelope_Advance begin */
-typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
 
 s16 Envelope_Advance(Fragment29Envelope *envelope) {
     f32 bias;
@@ -98,11 +98,6 @@ void func_88000488(s32 *arg0, s32 arg1) {
     }
 }
 
-typedef struct {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color_88000510;
 extern Color_88000510 D_88005FAC[];
 Color_88000510 *func_88000510(Color_88000510 *dest, s8 arg0) {
     s32 index;
@@ -407,12 +402,6 @@ void func_88000FC4(s32 x, s32 y, s32 dx, s32 dy, s16 first, s16 second)
     }
 }
 
-typedef struct {
-    s16 x1;
-    s16 y1;
-    s16 x2;
-    s16 y2;
-} S1_unk_D_800A7440;
 extern S1_unk_D_800A7440 *GfxRect_SetBounds(S1_unk_D_800A7440 *, s16, s16, s16, s16);
 extern s32 GfxRect_ClipToScissor(S1_unk_D_800A7440 *);
 extern Gfx *D_800D0510;

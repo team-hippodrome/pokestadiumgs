@@ -1,13 +1,8 @@
 #include "global.h"
+#include "fragment32.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u8 pad0[0xA];
-    s16 unk_0A;
-    u16 unk_0C;
-    u8 unk_0E;
-} Struct_88307FB0;
 
 
 void func_88307FB0(Struct_88307FB0 *arg0) {

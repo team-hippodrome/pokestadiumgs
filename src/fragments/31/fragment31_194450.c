@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -43,11 +44,8 @@ extern u8 func_800639C0(u8);
 extern void func_88002720(void *, u16, void *);
 extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
-extern void func_8821C2F4(void);
 extern void func_882206A0(s32);
 extern void func_88225BC0(s32);
-extern void func_88228390(void);
-extern void func_8822ABE8(u8 *);
 extern void func_8822B43C(u8);
 extern void func_8822BE00(s32);
 // Input handler for the menu at D_88234820; nothing runs while D_889041B8 is set. A calls
@@ -140,11 +138,6 @@ extern u8 func_800639C0(u8 arg0);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B7E4(u8 arg0);
-extern s32 func_8821B81C(s8 arg0, s8 arg1);
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} F31TextMask;
 extern F31TextMask D_88006020;
 extern u8 D_8800ED50[];
 

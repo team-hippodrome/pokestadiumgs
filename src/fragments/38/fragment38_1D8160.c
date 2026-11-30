@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment38.h"
 
 
 #ifdef VERSION_US
@@ -33,11 +34,6 @@ extern s32 func_88902B70(u8 *); extern u8 D_889041A0; extern u8 func_80062E10(u8
 
 // The type-color helper writes three RGB bytes and returns their destination.
 //@src/fragments/29/fragment29_166060.c
-typedef struct LabPCMoveNameColor {
-    u8 red;
-    u8 green;
-    u8 blue;
-} LabPCMoveNameColor;
 extern LabPCMoveNameColor *func_88000510(LabPCMoveNameColor *, s8);
 extern u8 func_80062D98(u8);
 extern s32 *func_80062CE0(u8);

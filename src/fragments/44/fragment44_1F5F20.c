@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -8,7 +9,6 @@ void func_8AF07CB0(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 
-extern void func_8AF07CB0(u8 *arg0, s32 arg1, s32 arg2);
 void func_8AF07CBC(void) {
     func_8AF07CB0(D_8AF2C980, 0xC3A05AFF, 0xE1C38CFF);
     func_8AF07CB0(D_8AF2C984, 0xC3A05AFF, 0xE1C38CFF);
@@ -88,7 +88,6 @@ s32 func_8004E308(s32 arg0, s32 *arg1, s32 arg2);
 s32 func_8AC04744(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_8AC05E40(s32 arg0, s32 arg1, s32 *arg2);
 s32 func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
-void func_8AF07EBC(void);
 
 
 
@@ -276,7 +275,6 @@ s16 func_8AF085C8(s16 arg0)
 #endif
 
 s32 func_8AF00130(s32);
-void func_8AF15EF0(void);
 extern void *D_8AF263C0;
 
 s32 func_8AF08644(s16 arg0) {
@@ -353,7 +351,6 @@ s16 func_8AF08758(s16 arg0)
   return arg0;
 }
 /* mkdraft:func_8AF087D4 begin */
-void func_8AF08390(void);
 void func_8AC007FC(void);
 
 

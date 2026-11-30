@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment71.h"
 
 
 #ifdef VERSION_US
@@ -446,9 +447,7 @@ extern void func_8004C8C0(s32);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055A34(void);
-extern void func_8F300020(void);
 extern void func_80008514(s32);
-extern void func_8F300CAC(void);
 extern void func_80008574(void);
 extern void func_80055028(void);
 extern void func_80047610(void);

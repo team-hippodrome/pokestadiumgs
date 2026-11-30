@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -220,7 +221,6 @@ void func_87E03020(void *arg0) {
 }
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void func_87E03020(void *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E030F0(s32 arg0, s32 arg1) {
     u8 *context;
@@ -315,7 +315,6 @@ void func_87E031C0(void *arg0) {
 }
 /* mkdraft:func_87E031C0 end */
 
-extern void func_87E031C0(void *);
 extern void BgStage_DrawFrame(void);
 void func_87E03448(u8 *arg0) {
     func_87E031C0(arg0);
@@ -323,13 +322,6 @@ void func_87E03448(u8 *arg0) {
 }
 
 extern s32 func_87F08DF8(void *, f32, f32, s32);
-typedef struct unk_func_87E03470 {
-    s32 unk_00;
-    s32 unk_04;
-    u8 *unk_08;
-    f32 unk_0C;
-    f32 unk_10;
-} unk_func_87E03470;
 
 void func_87E03470(void *arg0) {
     s32 i;
@@ -363,10 +355,6 @@ void func_87E03518(void *arg0) {
     }
 }
 
-extern void func_87E028D8(void *);
-extern void func_87E02A70(void *);
-extern void func_87E03470(void *);
-extern void func_87E03518(void *);
 void func_87E03594(void *arg0, s32 arg1) {
     (*(s32 *)((u8 *)(arg0) + (0x204))) = arg1;
     (*(s32 *)((u8 *)(arg0) + (0))) = 0;
@@ -383,11 +371,6 @@ extern void func_87F0B0FC(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 extern void func_87F0B154(void *arg0);
 extern void func_87F0B4AC(void *arg0, void *arg1, void *arg2, void *arg3);
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3F_87E035E4;
 
 /* D_87F119DC is the scene/camera context: +0x20 holds the object node, +0x42
    a matrix/anim field, +0x48..0x50 the position, +0x54 another vector, and
@@ -430,12 +413,6 @@ void func_87E035E4(void) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
-typedef struct {
-    u8 pad_60[0x60];
-    u8 red;
-    u8 green;
-    u8 blue;
-} Func87E0375CColor;
 void func_87E0375C(s32 arg0, s32 arg1) {
     u8 *context;
     Func87E0375CColor *temp_a0;
@@ -456,7 +433,6 @@ void func_87E0375C(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_87E03850 begin */
 extern void *func_87F025B8(void *, void *);
-void func_87E035E4(void);
 extern void func_87E0168C(s32, u8, s32);
 extern void func_87F02684(s32);
 extern s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
@@ -512,7 +488,6 @@ void func_87E03850(void *arg0) {
 }
 /* mkdraft:func_87E03850 end */
 
-void func_87E02B60(void);
 void func_87E03A08(void *arg0) {
  s32 i;
  u8 *entry;
@@ -557,7 +532,6 @@ void func_87E03A08(void *arg0) {
   }
  }
 }
-extern void D_87E03018(void);
 extern void func_8003F1DC(void *arg0);
 extern void *func_87F025B8(void *arg0, void *arg1);
 extern void func_87F02684(s32);
@@ -612,9 +586,6 @@ void func_87E03B70(void *arg0) {
     }
 }
 
-extern void func_87E03850(void *);
-extern void func_87E03A08(void *);
-extern void func_87E03B70(void *);
 void func_87E03CBC(void *arg0) { func_87E03850(arg0); func_87E03A08(arg0); func_87E03B70(arg0); }
 
 extern void func_87E13480(s32);
@@ -741,11 +712,6 @@ s32 func_87E04030(void *arg0) {
     return ((struct Item *)item)->value == 0;
 }
 
-typedef struct {
-    u32 unk_00_31 : 1;
-    u32 unk_00_30 : 1;
-    u32 unk_00_29 : 30;
-} unk_func_87E04048;
 void func_87E04048(void *arg0) {
     u8 *node;
     u8 *state;
@@ -767,15 +733,6 @@ void func_87E04048(void *arg0) {
 extern void func_800226C0(s32);
 extern s32 func_800279C4(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
-extern u8 *func_87E016C8(void);
-extern s32 func_87E03D48(s32 arg0);
-extern void func_87E03D80(u8 *arg0);
-extern void func_87E03E48(void *arg0);
-extern s32 func_87E03FF0(void *arg0);
-extern void func_87E04048(void *arg0);
-extern void func_87E134E8(void);
-extern s32 func_87E13688(void);
-extern s32 func_87E1369C(void);
 extern void func_87E027E0(void *arg0);
 extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);

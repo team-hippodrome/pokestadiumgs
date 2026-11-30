@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -6,12 +7,6 @@
 extern s32 D_84190188;
 extern s32 D_841901A8;
 extern s32 D_84190218;
-extern void func_84100134(void);
-extern void func_8410358C(void);
-extern void func_8410474C(void);
-extern void func_84105CA8(void);
-extern void func_84105D00(void);
-extern void func_841091CC(void);
 
 // as1 orders the independent instructions of one block by the .loc line of the
 // statement each came from, and statements on equal lines keep ugen order. ugen
@@ -204,14 +199,7 @@ void func_841054D4(void) {
     }
 }
 
-extern void func_841054D4(void);
-extern void func_84105B90(u8 *);
-extern void func_841052AC(void);
-extern void func_8410545C(void);
-extern void func_84107B68(void);
-extern void func_841029DC(void);
 extern void func_841092B8(u8 *);
-extern void func_84105CE8(void);
 void func_841055D8(u8 *arg0) {
     func_841054D4();
     func_84105B90(arg0);
@@ -226,7 +214,6 @@ void func_841055D8(u8 *arg0) {
 extern u32 Gfx_AllocDisplayList(s32);
 extern void func_84103394(void *);
 extern void func_84103478(u8 *);
-extern void func_84105CF0(void);
 extern void func_8410933C(u8 *);
 extern u8 *D_80094908;
 extern Gfx *D_800D0510;
@@ -270,8 +257,6 @@ void func_84105630(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_84105120(void);
-extern void func_841055D8(u8 *);
 extern void func_84105630(u8 *, s32);
 s32 func_8410580C(s32 arg0, u8 *arg1, s32 arg2) {
     switch (arg0) {

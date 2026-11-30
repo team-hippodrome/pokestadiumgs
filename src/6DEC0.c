@@ -1,4 +1,5 @@
 #include "global.h"
+#include "6DEC0.h"
 
 
 #ifdef VERSION_US
@@ -41,11 +42,6 @@ void func_8006D430(s32 arg0) {}
 void func_8006D438(s32 arg0) {}
 
 
-typedef struct {
-    s32 state;
-    u8 pad[3];
-    u8 controller;
-} LocalState;
 
 extern u8 D_81600000[]; extern u8 D_81800000[]; extern u8 D_82800000[]; extern u8 D_81C00000[]; extern u8 D_88000000[]; extern u8 D_88B00000[]; extern u8 D_8009DFB0[]; extern u8 D_437610[];
 extern u8 fragment4_ROM_START[]; extern u8 fragment5_ROM_START[]; extern u8 fragment10_ROM_START[]; extern u8 fragment11_ROM_START[]; extern u8 fragment12_ROM_START[];

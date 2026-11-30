@@ -1,4 +1,5 @@
 #include "global.h"
+#include "672F0.h"
 
 #ifdef VERSION_US
 extern u8 D_81600000[];

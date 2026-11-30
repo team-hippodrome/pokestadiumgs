@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -110,23 +111,7 @@ u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
     return obj;
 }
 /* mkdraft:func_87F04018 begin */
-typedef struct unk_func_87F04018_color {
-    u8 r, g, b, a;
-} unk_func_87F04018_color;
 
-typedef struct unk_func_87F04018 {
-    f32 unk_00;
-    s32 unk_04;
-    void *unk_08;
-    u8 unk_0C;
-    u8 unk_0D;
-    u16 unk_0E;
-    unk_func_87F04018_color environment;
-    f32 unk_14;
-    f32 unk_18;
-    u16 unk_1C;
-    u8 unk_1E[2];
-} unk_func_87F04018;
 
 extern void *D_8009491C;
 extern Gfx *D_800D0510;

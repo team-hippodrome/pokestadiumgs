@@ -1,27 +1,15 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u8 flags;
-    u8 unk_01[7];
-    u8 selected[2];
-    u8 unk_0A[42];
-    u32 score[2];
-} BattlePlanScoreHeader;
 
-typedef struct {
-    u8 unk_00[13];
-    u8 stages[7];
-} BattlePlanStageRecord;
 
 extern u8 *func_84154B64(u8);
 extern u8 *func_84154B30(u8);
 extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
-extern u8 func_84149424(void);
 extern u8 func_80062D20(u8);
-extern u8 func_84154B18(void);
 void func_8414FC30(u8 *plan, u8 side) {
     u8 *slot;
     u8 *own;
@@ -110,7 +98,6 @@ void func_8414FC30(u8 *plan, u8 side) {
 }
 
 extern void func_8414A180(u8 *, u8, u8);
-extern void func_8414A144(u8 *);
 extern u8 * func_84154B64(u8);
 void BattlePlan_UpdateMoveAccuracy(u8 *plan, u8 side) {
     u8 move;

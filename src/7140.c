@@ -1,4 +1,5 @@
 #include "global.h"
+#include "7140.h"
 
 
 #ifdef VERSION_US
@@ -159,7 +160,6 @@ void func_800068C4(void *arg0) {
         Util_Free(req);
     }
 }
-void func_800068C4(void *);
 extern OSMesgQueue D_800D045C;
 extern OSMesgQueue D_800D0474;
 void rsp_init(void) {
@@ -194,15 +194,6 @@ s32 Dma_QueueRomRead(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg
     return p == NULL;
 }
 
-struct S1_UnkStruct80000E80 {
-    char unk0;
-    char filler4[0x18];
-    s32 unk1C;
-    u8* unk20;
-    s32 unk24;
-    s32 unk28;
-};
-typedef unsigned int S1_uintptr_t;
 s32 Storage_QueueRomWrite(s32 arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4) {
     struct S1_UnkStruct80000E80* temp_v0;
 
@@ -238,7 +229,6 @@ s32 Storage_QueueSramTransfer(s32 arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4
 }
 
 extern void Dma_QueueRequestMessage(void *, s32);
-typedef struct { u8 unk0; u8 filler[0x18]; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Req;
 s32 Storage_QueueFlashTransfer(s32 arg0, s32 arg1, s16 arg2, void *arg3, s32 arg4) {
     Req *p = Util_Malloc(0x2C);
     if (p != NULL) {

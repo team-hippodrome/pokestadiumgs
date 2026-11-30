@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -71,7 +72,6 @@ u8 *func_84105D40(void) {
 #endif
 
 #ifdef VERSION_US
-extern u8 * func_84105D40(void);
 u8 *func_84105DD0(void) {
     u8 *entry;
 
@@ -139,12 +139,6 @@ s16 func_84105E9C(s16 sign, u16 range) {
 #endif
 
 #ifdef VERSION_US
-typedef struct ParticleVec3f {
-    f32 x, y, z;
-} ParticleVec3f;
-typedef struct ParticleVec3s {
-    s16 x, y, z;
-} ParticleVec3s;
 extern ParticleVec3f *ParticleMath_RotateVec3fY(ParticleVec3f *, ParticleVec3f, ParticleVec3s);
 void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale) {
     ParticleVec3f rotated;
@@ -157,11 +151,6 @@ void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 z;
-} ParticleEulerRange;
 
 extern s32 ParticleMath_RandomRange(s32 arg0);
 extern f32 D_80087E50[];
@@ -220,11 +209,6 @@ void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u16 x;
-    u16 y;
-    u16 width;
-} RectJitterRange;
 
 
 // Adds func_84105E9C offsets to rect's first three halfwords: mode 0 draws them
@@ -339,10 +323,7 @@ void func_8410668C(u8 *arg0) {
 
 #ifdef VERSION_US
 s32 ParticleMath_LacksBits();
-void func_84105F10(ParticleVec3f *pos, ParticleVec3f velocity, f32 scale);
-s16 func_84106540(void *arg0, void *arg1, u16 arg2, unsigned long arg3);
 extern void fragment27_main(u32 *, u32);
-typedef struct ParticleVec3s_ { s16 x; s16 y; s16 z; } ParticleVec3s_;
 
 
 
@@ -643,15 +624,8 @@ void func_84107170(u8 *arg0, u8 *arg1) {
 /* mkdraft:func_841072BC begin */
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern void func_84100020(u8 *arg0, s32 arg1);
-extern u8 *func_84100328(void);
-extern void func_84100350(u8 *arg0);
-extern void func_84104A00(u8 *arg0);
 extern s32 func_84104D28(u8 *arg0, u8 *arg1, s32 arg2);
-extern void func_8410668C(u8 *arg0);
 void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3);
-extern void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3);
-extern void func_84106F34(u8 *arg0, u8 *arg1);
-extern void func_84107170(u8 *arg0, u8 *arg1);
 extern u32 func_8411E358(s32 arg0, s32 arg1);
 extern s32 func_8411E46C(s32 arg0, s32 arg1);
 extern s32 func_8411E580(s32 arg0, s32 arg1);
@@ -770,7 +744,6 @@ void func_841076B8(u8 *root) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *func_84100328(void);
 s32 func_841077E8(u8 *arg0) {
     u8 *obj;
 
@@ -787,9 +760,7 @@ s32 func_841077E8(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *func_84100328(void);
 extern void fragment27_main(u32 *, u32);
-extern u8 *func_84104F54(u8 *);
 s32 func_84107838(u8 *arg0) {
     u8 *obj;
 

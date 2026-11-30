@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -23,9 +24,6 @@ void func_87E18410(u8 *arg0) {
 }
 /* mkdraft:func_87E18410 end */
 
-typedef struct {
-    f32 x, y, z;
-} Vec3f_87E18504;
 
 extern void *D_87F119DC;
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
@@ -112,14 +110,8 @@ extern void func_87F0ADE0(u8 *, u32);
 extern u8 *func_87F0AEC0(void *, void *, s32, s32, s32, s32, s32);
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
 extern void func_87F0B2F4(u8 *, s16 *, f32, f32, f32, s32, s32);
-extern void func_87E18504(void);
 extern u8 *main_pool_alloc(s32, s32);
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} UnkVec3s;
 
 extern UnkVec3s D_87E1B444[3];
 
@@ -198,7 +190,6 @@ M2C_UNK func_87E10F2C(M2C_UNK);                     /* extern */
 M2C_UNK func_87E13480(M2C_UNK);                     /* extern */
 M2C_UNK func_87E13490();                            /* extern */
 M2C_UNK func_87E134C0();                            /* extern */
-void func_87E18828(u8 *arg0);                      /* extern */
 s32 main_pool_get_available();                      /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
 extern M2C_UNK D_87E1B410;
@@ -337,17 +328,13 @@ s32 func_87E18ECC(void *arg0)
   return var_v1;
 }
 
-extern u8 *func_87E016C8(void);
 extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87E18ECC(void *);
-extern s32 func_87E1369C(void);
 extern void func_800279C4(s32);
 extern void func_87E11BA4(s32);
 extern s8 func_87F0E650(u8 *);
 extern void Minigame_SetPlayerMask(s8);
-extern void func_87E134E8(void);
 extern void func_87E0168C(s32, s32, s32);
-extern s32 func_87E13688(void);
 extern void func_800226C0(s32);
 extern void func_87F0277C(s32);
 

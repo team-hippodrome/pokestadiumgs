@@ -1,4 +1,5 @@
 #include "global.h"
+#include "585D0.h"
 
 #ifdef VERSION_US
 extern void Game_ShutdownAndLoadFragment(s32, s32);
@@ -9,36 +10,7 @@ extern s32 GbTower_CheckPakRemoved(s32, u8);
 #ifdef VERSION_US
 // func_8005D964 refreshes this identity and clears the two bytes at 0x5E.
 // func_8005D9E0 copies the ID, decoded name area and cleared pair as 16 bytes.
-typedef struct {
-    u32 flags;
-    u8 version;
-    u8 state;
-    u8 unk_06[66];
-    u8 unk_48;
-    u8 unk_49[7];
-    u16 trainer_id;
-    u8 trainer_name[12];
-    u8 reserved_5E[2];
-    u8 *save_data;
-    u8 unk_64[12];
-} GbSavePortView;
 
-typedef u8 GbSaveBoxName[11];
-typedef struct {
-    u8 count;
-    u8 species[21];
-    u8 pokemon[20][33];
-    GbSaveBoxName trainer_names[20];
-    GbSaveBoxName nicknames[20];
-} GbSaveGen1BoxView;
-typedef struct {
-    u8 count;
-    u8 species[21];
-    u8 pokemon[20][32];
-    GbSaveBoxName trainer_names[20];
-    GbSaveBoxName nicknames[20];
-    u8 unk_44E[2];
-} GbSaveGen2BoxView;
 
 u16 func_800579D0(const u8* arg0) {
     return (u16)((arg0[1] << 8) | arg0[0]);
@@ -153,7 +125,6 @@ s32 func_80057C74(s8 *arg0) {
 
 #ifdef VERSION_US
 // Save-buffer handle passed by value to the format validators.
-typedef struct { u8 *p; } Arg1_80057F58;
 #endif
 
 #ifdef VERSION_US
@@ -337,11 +308,7 @@ s32 func_8005818C(s32 index) {
 
 #ifdef VERSION_US
 extern void _bcopy(const void *, void *, s32);
-typedef struct { u8 bytes[0x4DF]; } GbSaveBackupBlock4DF;
-typedef struct { u8 bytes[0x34]; } GbSaveBackupBlock34;
-typedef struct { u8 bytes[8]; } GbSaveBackupHeader8;
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
-extern u16 func_800579D0(const u8* arg0);
 extern u8 D_80128570[];
 s32 GbSave_ReadGoldSilverMainSave(s32 port) {
     s32 result = 0;
@@ -394,7 +361,6 @@ s32 GbSave_ReadGoldSilverMainSave(s32 port) {
 
 #ifdef VERSION_US
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
-extern u16 func_800579D0(const u8* arg0);
 extern u8 D_80128570[];
 s32 GbSave_ReadCrystalMainSave(s32 port) {
     s32 result = 0;
@@ -432,7 +398,6 @@ s32 GbSave_ReadCrystalMainSave(s32 port) {
 #endif
 
 #ifdef VERSION_US
-extern s32 GbSave_RepairCrystalEggTrainerNames(s32 arg0);
 s32 func_800587BC(s32 arg0)
 {
     s32 result = 0;
@@ -466,8 +431,6 @@ s32 func_80058850(u8 arg0) {
 
 #ifdef VERSION_US
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
-extern s32 func_80058850(u8 arg0);
-extern s32 func_8005F790(s32 arg0, u8 arg1);
 extern void func_8005F9CC(s32 arg0, u16 arg1);
 s32 GbSave_ReadGiftDataAndSyncFlags(s32 index) {
     s32 result;
@@ -487,8 +450,6 @@ s32 GbSave_ReadGiftDataAndSyncFlags(s32 index) {
 #endif
 
 #ifdef VERSION_US
-extern void GbSave_ComputeChecksum(u8 *start, u8 *end);
-extern s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_80128570[];
 s32 GbSave_WriteGen1SaveBlock(s32 index) {
     struct SaveBuffer { u8 *p; } data;
@@ -502,9 +463,6 @@ s32 GbSave_WriteGen1SaveBlock(s32 index) {
 
 #ifdef VERSION_US
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
-extern void GbSave_ComputeChecksumRange(u8 *arg0, u8 *arg1, u8 *arg2);
-extern u16 func_800579D0(const u8* arg0);
-extern s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_80128570[];
 s32 GbSave_WriteGoldSilverMainSave(s32 port) {
     Arg1_80057F58 data;
@@ -583,8 +541,6 @@ void func_80058D98_padding2(void) {}
 #endif
 
 #ifdef VERSION_US
-extern void GbSave_ComputeChecksum(u8 *start, u8 *end);
-extern s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_80128570[];
 s32 func_80058DE4(s32 arg0)
 {
@@ -700,7 +656,6 @@ s32 func_8005914C(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_800591BC(s32 arg0, s32 arg1) {
     s32 base = *(s32 *)(D_801285D4 + arg0 * 112);
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
@@ -751,7 +706,6 @@ extern s32 func_80058D98(s32);
 extern s32 GbPak_ValidateAndRefresh(s32, u8 *, u8 *);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
 extern s32 func_80058D18(s32 arg0);
-extern s32 func_800592B0(s32 arg0);
 extern u8 D_80128570[];
 s32 GbSave_WriteRequestedBuffers(s32 port, u8 flags) {
     u8 status;
@@ -803,7 +757,6 @@ void func_80059488(s32 arg0)
 #endif
 
 #ifdef VERSION_US
-typedef struct { u8 *data; } Batch59578Buffer;
 extern u8 D_80128570[];
 void func_80059578(s32 arg0)
 {
@@ -941,7 +894,6 @@ extern u8 D_80128570[]; s32 func_80059AE0(s32 index) { return (*(u32 *)(D_801285
 
 #ifdef VERSION_US
 extern s32 func_800587BC(s32 arg0);
-extern void func_800596D0(s32 arg0, u32 arg1);
 extern u8 func_8005D92C(s32 index);
 extern s32 main_pool_alloc_with_func(s32, s32, s32, void (*)(s32, u32));
 extern s32 main_pool_try_free(s32);
@@ -997,7 +949,6 @@ s8 GbSave_LoadMainSave(s32 port) {
 extern s32 main_pool_alloc_with_func(s32, s32, s32, void (*)(s32, u32));
 extern s32 main_pool_try_free(s32);
 extern s32 GbSave_ReadGiftDataAndSyncFlags(s32);
-extern void func_800596D0(s32 arg0, u32 arg1);
 extern u8 D_80128570[];
 s32 func_80059D00(s32 arg0) {
     s32 result = 0;
@@ -1016,11 +967,6 @@ void func_80059D00_padding2(void) {}
 
 #ifdef VERSION_US
 extern s32 func_80057A80(s32 arg0);
-extern s32 func_8005914C(s32 arg0);
-extern void func_80059670(s32 arg0);
-extern void func_800596D0(s32 arg0, u32 arg1);
-extern void func_8005AFF4(s32 arg0);
-extern s32 func_8005DB84(s32 arg0);
 extern s32 main_pool_alloc_with_func(s32, s32, s32, void (*)(s32, u32));
 extern s32 main_pool_try_free(s32);
 extern u8 D_80128570[];
@@ -1067,7 +1013,6 @@ extern s8 GbSave_LoadMainSave(s32);
 extern s32 GbPak_ValidateAndRefresh(s32, u8 *, u8 *);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
 extern s32 func_80057A80(s32 arg0);
-extern s32 func_80059D00(s32 arg0);
 extern s32 func_80059DD0(s32 arg0);
 extern u8 D_80128570[];
 s32 GbSave_LoadRequestedBuffers(s32 port, u8 flags) {
@@ -1126,7 +1071,6 @@ void func_8005A094(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8005E6B8(s32 arg0);
 s32 func_8005A0B4(s32 arg0) {
     s32 result = GbSave_LoadRequestedBuffers(arg0, 5);
     if (result != 0) {
@@ -1605,7 +1549,6 @@ void func_8005AD58(s32 arg0) {
 extern void func_80055948(s32);
 extern s32 func_80056870(s32, u8 *, void *);
 extern void func_80054E48(s32);
-extern void func_8005AD58(s32 arg0);
 extern u8 D_80128570[];
 void GbTower_StartPortSession(s32 arg0) {
     u8 flag;
@@ -1740,7 +1683,6 @@ void GbSave_RequirePakPresent(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8005DB84(s32 arg0);
 extern u8 D_80128570[];
 s32 func_8005B1C4(s32 arg0, s32 arg1) {
     s32 result = 0;
@@ -1759,7 +1701,6 @@ s32 func_8005B1C4(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8005DB84(s32 arg0);
 u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
     u8 *result = 0;
     s32 state = func_8005DB84(index);
@@ -1886,13 +1827,6 @@ void func_8005B6F0(u8 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u8 count;
-    u8 species[7];
-    u8 pokemon[6][44];
-    GbSaveBoxName trainer_names[6];
-    GbSaveBoxName nicknames[6];
-} GbSaveGen1PartyView;
 extern void func_8006162C(u8 *, u8 *);
 extern u8 *func_80060DDC(u8 *, s8 *);
 extern u8 D_80128570[];
@@ -1941,7 +1875,6 @@ void func_8005B924(u8 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern void GbSave_WriteGen1PartyPokemon(u8 *arg0, s32 arg1, s32 arg2);
 extern u8 func_8005D92C(s32 index);
 
 void func_8005BA00(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1968,7 +1901,6 @@ extern void func_80060FF8(u8 *, u8 *);
 extern void func_80062BD4(void *, s32, s32);
 extern void *func_8004B7A4(s32);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern s32 func_8005B1C4(s32 arg0, s32 arg1);
 extern void func_8005B314(u8 *arg0, const u8 *arg1, const u8 *arg2);
 extern u8 D_80128570[];
 void GbSave_ReadGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
@@ -2030,7 +1962,6 @@ void func_8005BCF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8005B1C4(s32 arg0, s32 arg1);
 extern u8 * func_80060EC8(void *, void *);
 extern void func_800613F8(u8 *, u8 *);
 void GbSave_WriteGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
@@ -2081,7 +2012,6 @@ void func_8005BECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8005B1C4(s32 arg0, s32 arg1);
 extern s32 GbSave_GetRecordCapacity(s32);
 s32 GbSave_GetGen1BoxCount(s32 index, s32 box) {
     u8 *data;
@@ -2118,9 +2048,7 @@ u8 func_8005BF78(s32 index, s32 box) {
 #endif
 
 #ifdef VERSION_US
-extern s32 GbSave_GetGen1BoxCount(s32 index, s32 box);
 extern s32 func_80057A80(s32 arg0);
-extern u8 func_8005BF78(s32 index, s32 box);
 s32 GbSave_GetBoxCount(s32 index, s32 box) {
     if (func_80057A80(index) != 0) {
         return GbSave_GetGen1BoxCount(index, box);
@@ -2359,7 +2287,6 @@ void func_8005C5CC(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void GbSave_ClampInventoryPacket(u8 *);
 void func_8005C614(s32 arg0, s32 arg1) {
     switch (func_8005D92C(arg1)) {
         case 1:
@@ -2848,7 +2775,6 @@ void func_8005D0B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8005C060(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
 extern u8 D_80128570[];
 void GbSave_TruncateCrystalRecordCount(s32 selector, s32 port, s32 box, s32 count) {
@@ -2915,7 +2841,6 @@ void func_8005D2BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8005C060(s32 arg0, s32 arg1, s32 arg2);
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 func_8005CC14(s32 arg0, s32 arg1, s32 arg2);
 void func_8005D348(s32 arg0, s32 arg1, s32 arg2)
@@ -2947,7 +2872,6 @@ void func_8005D348(s32 arg0, s32 arg1, s32 arg2)
 #endif
 
 #ifdef VERSION_US
-extern void func_8005C060(s32 arg0, s32 arg1, s32 arg2);
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 GbSave_GetGsRecordCount(s32, s32, s32);
 extern u8 D_80128570[];
@@ -2980,7 +2904,6 @@ void func_8005D418(s32 arg0, s32 arg1, s32 arg2) {
 #ifdef VERSION_US
 extern s32 GbSave_GetCrystalRecordCount(s32 selector, s32 port, s32 box);
 extern s32 GbSave_GetRecordCapacity(s32 selector);
-extern void func_8005C060(s32 arg0, s32 arg1, s32 arg2);
 extern u8 D_80128570[];
 void GbSave_IncrementCrystalRecordCount(s32 selector, s32 port, s32 box) {
     u8 *data = *(u8 **)((D_80128570 + port * 112) + 96);
@@ -3048,10 +2971,6 @@ void func_8005D610(s32 arg0, s32 arg1, s32 arg2) {
 #ifdef VERSION_US
 extern void func_8005C7D0(u8 *, s32, s32);
 extern void func_8005C8D8(u8 *, s32, s32);
-extern void func_8005B6F0(u8 *arg0, s32 arg1, s32 arg2);
-extern void func_8005BCF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_8005C22C(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8005C614(s32 arg0, s32 arg1);
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
 s32 GbSave_ReadRecord(s32 selector, s32 port, s32 box, s32 slot, s32 output) {
     s32 result = 0;
@@ -3089,14 +3008,7 @@ s32 GbSave_ReadRecord(s32 selector, s32 port, s32 box, s32 slot, s32 output) {
 
 #ifdef VERSION_US
 extern s32 GbSave_GetRecordCapacity(s32 selector);
-extern void func_8005BA00(u8 *arg0, s32 arg1, s32 arg2);
-extern void func_8005BECC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_8005C394(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8005C750(s32 arg0, s32 arg1);
-extern void func_8005C880(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8005C988(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8005D610(s32 arg0, s32 arg1, s32 arg2);
 s32 GbSave_WriteRecord(s32 selector, s32 port, s32 box, s32 slot, s32 input) {
     s32 result = 0;
     s32 capacity;
@@ -3173,7 +3085,6 @@ extern u8 D_801285B8[]; u8 func_8005D948(s32 index) { return D_801285B8[index * 
 #ifdef VERSION_US
 extern void _bzero(s32, s32);
 extern s32 func_8005DA1C(s32 arg0);
-extern s32 func_8005DC48(s32 arg0, s32 arg1);
 extern u8 D_80128570[];
 s32 func_8005D964(s32 arg0) {
     if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
@@ -3567,7 +3478,6 @@ void func_8005E648(s32 arg0) {
 
 #ifdef VERSION_US
 extern u8 func_8005D92C(s32 index);
-extern void GbSave_BuildGen1SpeciesBitmap(s32 arg0);
 void func_8005E6B8(s32 arg0) {
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
@@ -3879,9 +3789,7 @@ void GbSave_ResetPortState(u8 port) {
 #ifdef VERSION_US
 extern s32 GbPak_ReadClock(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
-extern void GbSave_RequirePakPresent(s32 arg0);
 extern s32 func_80057A80(s32 arg0);
-extern void func_8005B140(s32 arg0);
 extern u8 D_80128570[];
 s32 GbSave_ReadRtcTime(u8 port, u16 *days, u8 *hours, u8 *minutes, u8 *seconds, u8 add_saved_time) {
     u8 days_delta;
@@ -3953,9 +3861,7 @@ void func_8005F3B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 #ifdef VERSION_US
 extern s32 GbPak_WriteClock(u8, u16, u8, u8, u8);
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
-extern void GbSave_RequirePakPresent(s32 arg0);
 extern s32 func_80057A80(s32 arg0);
-extern void func_8005B140(s32 arg0);
 extern u8 D_80128570[];
 s32 GbSave_WriteRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds, u8 subtract_saved_time) {
     u8 days_delta;
@@ -4359,7 +4265,6 @@ s32 GbSave_GetUnownDexEntry(s32 index, u8 entry) {
 extern s32 GbPak_ValidateAndRefresh(s32, u8 *, u8 *);
 extern s32 GbTower_CheckPakRemoved(s32, u8);
 extern void _bzero(s32, s32);
-extern s32 func_80057BCC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_80128570[];
 s32 func_80060250(s32 port) {
     u8 status;

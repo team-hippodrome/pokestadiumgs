@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment34.h"
 
 
 #ifdef VERSION_US
@@ -7,14 +8,7 @@ extern u8 *func_88500CF0(u8);
 extern s8 D_8850D6D8[];
 extern u8 D_8850D678[];
 
-typedef struct Item88500020 {
-    s32 words[0x16];
-} Item88500020;
 
-typedef union CopyRecord88500020 {
-    s32 words[0x320];
-    f64 align;
-} CopyRecord88500020;
 
 extern CopyRecord88500020 D_8850D6E0;
 extern CopyRecord88500020 D_88518040;
@@ -58,7 +52,6 @@ void func_88500020(void) {
 /* mkdraft:func_88500020 end */
 
 extern void func_8850A0EC(s32);
-extern void func_88506618(void);
 extern s32 func_88504E94(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
@@ -154,7 +147,6 @@ extern s32 D_880068B4;
 extern u8 *D_80087200;
 extern void func_800226C0(s32);
 extern void func_80057944(u8);
-extern void func_88500020(void);
 extern s32 func_88504E94(s32);
 extern s32 func_8850CED8(s32);
 extern s32 fragment29_main(u8);

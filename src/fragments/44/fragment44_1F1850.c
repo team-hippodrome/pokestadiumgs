@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -20,10 +21,8 @@ void func_8AF03624(void *arg0) {
     }
 }
 
-void func_8AF03624(void *arg0);
 f32 Math_AbsF32(f32);
 extern s32 func_8AC06D8C(s32, s32);
-void func_8AF03624(void *);
 
 void func_8AF03678(void *arg0, s32 arg1)
 {
@@ -102,12 +101,6 @@ extern void func_800238C4(void);
 extern void func_80026068(u32);
 extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
-extern void func_8AF070B4(void);
-extern void func_8AF07110(void);
-struct UnkEntry8 {
-    u16 id;
-    u16 v[3];
-};
 
 
 
@@ -383,7 +376,6 @@ s32 func_8AF03F4C(s32 arg0, void *arg1) {
 extern void *D_8AF263C0;
 extern s32 func_80026098(); /* FAKE: void in src/229E0.c; s32 here so the caller's `bnez v0` test exists (score without the s32 typing: 1085) */
 extern s32 func_8004C594(s32, s32);
-extern s32 func_8AF03B38(void);
 extern void func_8AF00130(s32);
 
 
@@ -673,7 +665,6 @@ void func_8AF04894(s32 arg0, u8 *arg1) {
     }
 }
 
-typedef struct { s32 unk_0; } unk_D_8AF2BFB4;
 extern unk_D_8AF2BFB4 D_8AF2BFB4;
 extern unk_D_8AF2BFB4 D_8AF2BFB8;
 s32 func_8AF04A14(s32 arg0, u8 *arg1) {
@@ -690,7 +681,6 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_8AF04A54 begin */
 
-typedef struct { u8 r, g, b, a; } Func8AF04A54RGBA;
 
 // Case 0 blends the working color D_8AF2C590 with D_8AF2C594, weighting the D_8AF2C594 bytes
 // 217/292 and the D_8AF2C590 bytes 75/292, and stores the result in the two RGBA fields
@@ -729,7 +719,6 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_8AF04A54 end */
 
-s32 func_8AF0455C(s32 arg0, u8 *arg1);
 extern void func_8004E308(s32, void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
@@ -752,7 +741,6 @@ void func_8AF04C50(void *arg0, s32 arg1, u8 *arg2) {
 
 extern void func_8004E308(s32, void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
-extern s32 func_8AF044C4(s32 arg0, void *arg1);
 void func_8AF04CC8(void *arg0, s32 arg1, u8 *arg2) {
     void *callback = func_8AF044C4;
     u8 *offset;
@@ -1100,13 +1088,6 @@ extern s32 func_8004C4B0(s32);
 extern void func_8AC006F4(void);
 extern u8 *func_8AF04D68(void);
 
-typedef struct {
-    u8 unk_000[0x4B0];
-    s32 unk_4B0;
-    s32 unk_4B4;
-    u8 unk_4B8[4];
-    s8 unk_4BC;
-} unk_func_8AF05C10;
 
 // Resets the per-mode id buffer at arg0 + 0x28, then replays the id list
 // returned by func_8AF04D68 through func_8AF0501C.
@@ -1280,10 +1261,8 @@ loop:
 }
 
 extern s32 func_8AF05E14(void *, s32);
-extern void func_8AF035E0(void *);
 extern s32 func_8AF03878(s32, void *);
 extern s32 func_8AF03BC4(s32, void *);
-extern void func_8AF03B74(void);
 extern s32 *func_8AF04E2C();
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC00FFC(s32);
@@ -1439,13 +1418,11 @@ loop:
     return result;
 }
 
-extern void func_8AF03B74(void);
 extern void func_8AF03678(void *, s32);
 extern void func_80021ED8(s32);
 extern void func_8AC01064(s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern s32 * func_8AF04E2C();
-extern void func_8AF07110(void);
 void func_8AF06450(void *arg0, s32 arg1) {
     u8 *sub = (u8 *)arg0 + 0x28;
     u8 *old;
@@ -1705,7 +1682,6 @@ extern void func_8AC05F00(void *);
 extern void func_8AC0695C();
 extern void func_8AC06A2C();
 extern u8 *func_8AF04D68();
-extern void func_8AF06E74();
 
 // State machine for the mode stored in D_8AF2BA6C: func_8AF04D68 picks the
 // -1-terminated s16 list of mode ids; for the "options" entry (0x31) it

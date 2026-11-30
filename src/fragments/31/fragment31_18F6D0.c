@@ -1,23 +1,8 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
-typedef struct S1_unk_func_88316128 {
-    /* 0x00 */ char unk00[0x8];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ char unk09[0xD];
-    /* 0x16 */ u16 unk_16;
-    /* 0x18 */ char unk18[0x14];
-    /* 0x2C */ u8 unk_2C;
-    /* 0x2E */ u16 unk_2E;
-    /* 0x30 */ u16 unk_30;
-    /* 0x32 */ u16 unk_32;
-    /* 0x34 */ u16 unk_34;
-    /* 0x36 */ u16 unk_36;
-    /* 0x38 */ u8 unk_38;
-    /* 0x39 */ char unk39[0xA];
-    /* 0x43 */ u8 unk_43;
-} S1_unk_func_88316128;
 s32 LabPCList_CompareByPointer(S1_unk_func_88316128* arg0, S1_unk_func_88316128* arg1) {
     return (arg0 == arg1) ? 0 : (arg0 < arg1) ? -1 : 1;
 }
@@ -170,18 +155,6 @@ s32 func_8821C820(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
 }
 
 
-typedef struct {
-    u8 pad_00[8];
-    u8 unk_08;
-} Func8821C924Leaf;
-typedef struct {
-    Func8821C924Leaf *unk_00;
-    u8 unk_04;
-} Func8821C924Inner;
-typedef struct {
-    Func8821C924Inner *unk_00;
-    s8 unk_04;
-} Func8821C924Item;
 
 s32 func_8821C924(Func8821C924Item *arg0, Func8821C924Item *arg1) {
     s32 result;
@@ -337,7 +310,6 @@ s32 func_8821CC0C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
 }
 
 extern void func_88004B60(void *, s32, void *);
-extern s32 func_8821C820(S1_unk_func_88316128 *, S1_unk_func_88316128 *);
 extern s32 func_8821CB48(S1_unk_func_88316128 *, S1_unk_func_88316128 *);
 extern void *D_88234750;
 extern u16 D_88234744;

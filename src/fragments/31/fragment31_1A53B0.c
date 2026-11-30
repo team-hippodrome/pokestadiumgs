@@ -1,11 +1,7 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
-typedef struct LabPCListFadeMotion {
-    void *list;
-    s8 row;
-    u8 column;
-} LabPCListFadeMotion;
 
 typedef struct LabPCListExchangeMotion {
     u8 *lists[2];
@@ -18,8 +14,6 @@ typedef struct LabPCListExchangeMotion {
 extern void *D_8800EF54;
 extern Gfx *D_800D0510;
 extern s16 D_8800EF58;
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, void *);
 
@@ -47,7 +41,6 @@ void LabPC_DrawListFadeEntry(void) {
 }
 
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void func_8820908C(void);
 void func_882322B8(void) {
     func_88005B60(9, LabPC_DrawListFadeHighlights, LabPC_DrawListFadeEntry, func_8820908C);
 }
@@ -91,15 +84,10 @@ void LabPC_SetListExchangeAlphaCompare(u8 alpha) {
 }
 
 // The list's entry pointer and four metadata bytes are exchanged together.
-typedef struct LabPCExchangeEntries {
-    void **entries;
-    u8 metadata[4];
-} LabPCExchangeEntries;
 
 extern u8 D_8800EF50[];
 extern s8 **D_88234670[];
 extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_88201E28(void *, void *);
 extern void func_882129DC(s16, s16, s32);
 extern void func_88212A3C(s16, s16, u8);
 
@@ -173,7 +161,6 @@ void LabPC_DrawListExchangeEntries(void) {
     }
 }
 
-extern void func_882114EC(void);
 void func_88232820(s32 arg0) {
     func_88005B60(arg0, LabPC_DrawListExchangeHighlights, LabPC_DrawListExchangeEntries, func_882114EC);
 }

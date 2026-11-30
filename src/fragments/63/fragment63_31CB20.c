@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -32,29 +33,8 @@ extern void func_800499EC(void);
 extern s32 func_8005DED8(s32);
 extern s32 func_80060368(s32);
 
-typedef struct {
-    s8 used;
-    u8 pad1[0x1F];
-    u8 level;
-    u8 pad21[0x17];
-    s8 name[10];
-    u8 pad42[0x1A];
-} F87E1921C_Entry; /* size 0x5C */
 
-typedef struct {
-    u8 pad0[0x30];
-    F87E1921C_Entry entries[18];
-    u8 pad6A8[0x10];
-    u32 active : 1;
-    u32 rest : 31;
-    u8 pad6BC[4];
-} F87E1921C_Player; /* size 0x6C0 */
 
-typedef struct {
-    F87E1921C_Player *players;
-    u32 enabled : 1;
-    u32 rest : 31;
-} F87E1921C_State;
 
 void func_87E1921C(F87E1921C_State *state) {
     s32 i;

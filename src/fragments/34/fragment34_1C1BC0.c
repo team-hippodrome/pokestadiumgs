@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment34.h"
 
 
 #ifdef VERSION_US
@@ -8,23 +9,6 @@ extern struct TextureRenderHeader *func_8004C990(s32, s32);
 extern u16 *func_8004CA60(struct TextureRenderHeader *);
 // Slot records indexed from 0 (index - 1 is compared with D_88523009); field offsets are
 // Stadium 1 TradeSlotInfo + 6, from the accesses in func_88505264.
-typedef struct {
-    /* 0x000 */ u8 unk_000[4];
-    /* 0x004 */ s16 unk_004;
-    /* 0x006 */ u8 unk_006[6];
-    /* 0x00C */ s16 unk_00C;
-    /* 0x00E */ s16 unk_00E;
-    /* 0x010 */ s16 unk_010;
-    /* 0x012 */ s16 unk_012;
-    /* 0x014 */ s16 unk_014;
-    /* 0x016 */ s16 unk_016;
-    /* 0x018 */ s16 unk_018;
-    /* 0x01A */ s16 unk_01A;
-    /* 0x01C */ f32 unk_01C;
-    /* 0x020 */ f32 unk_020;
-    /* 0x024 */ f32 unk_024;
-    /* 0x028 */ u8 unk_028[0x194 - 0x28];
-} unk_D_885229B0;
 extern unk_D_885229B0 D_885229B0[];
 
 // Draw callback listed in the fragment34 table entry at 0x8850D24C; mode 5 appends the trade
@@ -208,7 +192,6 @@ extern s32 MainPool_AllocState(s32 arg0, s32 arg1);
 extern s32 process_geo_layout(s32 arg0, void *arg1);
 extern void MainPool_FinalizeAllocation(s32 arg0);
 extern s32 func_80064C88(void);
-extern void func_88504828(void);
 void func_88504A54(void) {
     s32 state;
     state = MainPool_AllocState(main_pool_get_available(), 0);
@@ -226,13 +209,6 @@ void func_88504A54(void) {
 // Eight-byte header at the start of a texture returned by func_8004C990; same
 // layout as TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 extern TextureRenderHeader *func_8004C990(s32, s32);
 extern u16 *func_8004CA60(TextureRenderHeader *);
@@ -593,8 +569,6 @@ void func_88505718(void) {
     }
 }
 
-extern void func_88505718(void);
-extern void func_88504EE8(void);
 void func_885057BC(void) {
     if (D_8852300A == 1) {
         func_88505718();
@@ -666,7 +640,6 @@ extern void func_800496A4(s32 arg0, s32 arg1);
 extern s32 func_8004C874(s32 arg0, s32 arg1);
 extern void func_80048E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern void func_800499EC(void);
-extern void func_88504D9C(void);
 extern s32 D_8800687C;
 void func_885059B8(void) {
     s32 i;
@@ -689,9 +662,6 @@ void func_885059B8(void) {
 }
 
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
-extern void func_885057F4(void);
-extern void func_885059B8(void);
-extern void func_885057BC(void);
 extern u8 D_88000E4C;
 void func_88505A7C(void) {
     *(s32 *)((u8 *)&D_885229A8 + 0) = 3;
@@ -862,12 +832,8 @@ void func_88505E9C(void) {
 // Score 0 in the GS decomp tree (build/pokestadiumgs-us.z64: OK); the
 // formatting constraints that hold the match are annotated below.
 extern u8 D_8850D678[];
-extern void func_88504704(void);
-extern s16 func_885047B4(u8 *arg0);
 extern void func_88505038(void *arg0, s32 arg1);
 extern void func_88505B58(void);
-extern void func_88505E9C(void);
-extern void func_885055A0(void);
 
 /* mkdraft:func_88505EDC begin */
 
@@ -926,7 +892,6 @@ extern s32 Envelope_Advance(void *);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(s32);
 extern void func_88504AF0(s16 x, s16 y);
-extern void func_88504D9C(void);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
 // line from D_8850D678, and the two player-name rows selected by D_8852300C.
@@ -1044,14 +1009,9 @@ void func_88506018(void) {
 extern void *Util_Malloc(s32);
 extern u8 D_8800ED50;
 extern void func_88505EDC(void);
-extern void func_88506018(void);
-extern void func_88504EB8(void);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_80001FF0(void);
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
-extern void func_88504828(void);
-extern void func_88504EE8(void);
-extern void func_88505718(void);
 extern u8 D_88000E4C;
 extern s32 D_880068B4;
 void func_88506618(void) {

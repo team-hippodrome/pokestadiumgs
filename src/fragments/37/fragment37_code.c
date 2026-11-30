@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment37.h"
 
 
 #ifdef VERSION_US
@@ -307,7 +308,6 @@ extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
 extern void func_800226C0(s32);
 extern u8 D_8800ED50[];
 extern void func_888003EC(void);
-extern void func_88800714(void);
 void func_88800A30(void) {
     s32 result;
 
@@ -344,11 +344,6 @@ void func_88800D34(s8 slot) {
     }
 }
 
-typedef struct Color88800DC0 {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color88800DC0;
 extern u8 *D_8800687C;
 extern Color88800DC0 *func_88000510(Color88800DC0 *, s8);
 extern void func_880006E0(Color88800DC0 *);
@@ -434,7 +429,6 @@ void func_888010B0(void) {
 
 extern s32 func_8800335C(void);
 
-extern void func_88801138(void);
 
 
 void func_88801138(void) {

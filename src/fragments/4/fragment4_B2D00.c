@@ -1,57 +1,11 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment4.h"
 
 
 #ifdef VERSION_US
 // Named bits in the selection script's flag word at offset 16.
-typedef struct {
-    unsigned int : 1;
-    unsigned int reset_selection : 1;
-    unsigned int hide_masked_selection : 1;
-    unsigned int : 29;
-} Fragment4SelectionFlags;
 
-typedef struct {
-    u8 unk_00[24];
-    s32 comparison_key;
-    void *unk_1C;
-    void *unk_20;
-    u8 *unk_24;
-    u8 *unk_28;
-} Fragment4ResourceView;
-typedef struct {
-    void (*initialize)(void *, void *);
-    Fragment4ResourceView resources;
-    void *variants;
-} Fragment4DefinitionView;
-typedef struct {
-    Fragment4DefinitionView **definitions;
-    s32 unk_04;
-    ControllerState *controller;
-    u8 unk_0C[8];
-    u16 unk_14;
-    u16 unk_16;
-    u16 unk_18;
-    u16 unk_1A;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E;
-    u8 unk_1F;
-    u8 count;
-    u8 unk_21;
-    f32 progress;
-    f32 unk_28;
-    f32 unk_2C;
-    // Status words produced by WidgetState_RefreshTransitionStatus.
-    s32 unk_30;
-    s32 unk_34;
-} Fragment4StateView;
-extern void func_81802DC8(u8 *);
-extern void func_81802E34(u8 *);
-extern void func_81803B18(void *);
-extern void func_81802D98(void *);
-extern void WidgetSelection_ResetToDefault(void *, void *);
-extern f32 func_818006B4(void);
 extern u8 *func_818054D0(void *, u8);
 void WidgetResources_Release(s32 arg0) {
     u8 *entry;
@@ -98,7 +52,6 @@ void func_818047E0(s32 arg0) {
     }
 }
 
-extern void func_818047E0(s32 arg0);
 void func_81804858(s32 arg0) {
     s32 var_s0;
     s32 var_s1;
@@ -209,26 +162,7 @@ s32 WidgetResources_UseTransitionWeight(void *arg0, void *arg1) {
     return 1;
 }
 
-typedef struct {
-    u8 unk_00[12];
-    void (*bounds)(void *, void *, s16 *);
-} Fragment4BoundsResourceView;
-extern void func_81801A28(u8 *, u8 *, u8 *);
-extern s32 func_81801BC0(u8 *, u8 *);
-extern s32 func_81801C30(u8 *, u8 *);
-extern s32 func_81801E70(u8 *, u8 *);
 extern void func_800226C0(s32);
-typedef struct {
-    unsigned int enter_left : 1;
-    unsigned int enter_right : 1;
-    unsigned int enter_other : 1;
-    unsigned int leave_left : 1;
-    unsigned int leave_right : 1;
-    unsigned int leave_other : 1;
-    unsigned int grow : 1;
-    unsigned int shrink : 1;
-    unsigned int : 24;
-} Fragment4TransitionFlags;
 extern Fragment4TransitionFlags D_81805C50;
 void WidgetState_RefreshTransitionStatus(void *arg0) {
     s16 screen[4];
@@ -326,12 +260,6 @@ void WidgetState_RefreshTransitionStatus(void *arg0) {
     state->unk_30 = changed;
 }
 
-typedef struct {
-    void (*activate)(void *, void *);
-    s32 (*update)(void *, void *);
-    void (*draw)(void *, void *, s16 *);
-    void (*bounds)(void *, void *, s16 *);
-} Fragment4UpdateResourceView;
 extern void func_81600954(void *);
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void WidgetState_Update(Fragment4StateView *state) {
@@ -440,19 +368,9 @@ void WidgetState_Update(Fragment4StateView *state) {
     }
 }
 
-extern void func_81801420(void);
 extern void func_81800A90(void);
 extern void func_81600B30(s32);
 extern s32 func_81600DA8(void *, void *);
-extern s32 func_81801C90(u8 *);
-extern void func_818017A8(void);
-typedef struct {
-    u8 unk_00[8];
-    void (*draw)(void *, void *, s16 *);
-    void (*bounds)(void *, void *, s16 *);
-    u8 unk_10[12];
-    void *content;
-} Fragment4DrawResourceView;
 void WidgetDefinitions_Draw(Fragment4StateView *state) {
     Fragment4DrawResourceView *resource;
     Fragment4DefinitionView **list;
@@ -534,7 +452,6 @@ u8 *func_818054D0(void *arg0, u8 arg1) {
     return (u8 *)arg0 + 4;
 }
 
-extern s32 func_81804088(void *, u8 *);
 s32 func_81805524(void *arg0, u8 *arg1) {
     u8 *entry;
     s32 result;
@@ -554,7 +471,6 @@ s32 func_81805524(void *arg0, u8 *arg1) {
 s32 func_81805594(u8 *arg0, u8 *arg1) { return 1; }
 
 s32 StageContext_GetFadeMode(s32);
-s32 func_81805524(void *, u8 *);
 
 s32 func_818055A4(void *arg0, u8 *arg1) {
     s32 var_a0;
@@ -611,7 +527,6 @@ void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_81802EA0(void *, s32, s32, s32, s32);
-extern void func_81801E3C(u8 *, u8 *);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_8004972C(s32, s32, s32, s32);

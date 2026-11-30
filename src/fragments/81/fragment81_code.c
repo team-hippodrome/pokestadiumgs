@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment81.h"
 
 
 #ifdef VERSION_US
@@ -190,12 +191,6 @@ void func_8430042C(u8 *arg0, u8 *arg1) {
     }
 }
 
-typedef struct Fragment81MoveWeight {
-    u8 selected_move;
-    u8 move;
-    u8 copies;
-} Fragment81MoveWeight;
-extern void func_8430042C(u8 *, u8 *);
 // The move-selection routines pass their chosen move before selecting the next slot.
 void MoveLists_ApplySelectionWeights_fragment81(u8 selected_move) {
     Fragment81MoveWeight *record = (Fragment81MoveWeight *)D_843029DC;
@@ -220,10 +215,6 @@ void MoveLists_ApplySelectionWeights_fragment81(u8 selected_move) {
     }
 }
 
-typedef struct Fragment81RulePrefix {
-    u8 *types;
-    u8 *effects;
-} Fragment81RulePrefix;
 
 extern Fragment81RulePrefix *D_84302C9C;
 extern u8 func_80062D20(u8);
@@ -283,18 +274,6 @@ extern u8 HeldItem_IsRedundantForType_fragment81(u8, u8);
 // The initializer clears this 24-byte N64 state. Its caller passes the
 // rule-table flag as 0/1; see func_82601298.
 //@src/fragments/20/fragment20_128B10.c
-typedef struct Fragment81SelectionState {
-    u8 count;
-    u8 selector;
-    u8 unk_02;
-    u8 unk_03;
-    s32 unk_04;
-    s32 use_rule_table;
-    u16 unk_0C;
-    u16 stat_limit;
-    u32 used_types;
-    Fragment81RulePrefix *rules;
-} Fragment81SelectionState;
 
 extern Fragment81SelectionState D_84302C88;
 u8 func_843007BC(u8 arg0, u8 arg1) {
@@ -370,10 +349,6 @@ s32 func_84300928(u8 arg0) {
     return 1;
 }
 
-typedef struct {
-    u16 value;
-    u8 tail[0x92];
-} Fragment81Row;
 extern Fragment81SelectionState D_84302C88;
 extern s32 func_84300648(u8);
 extern void func_84300200(u8 *, u8);
@@ -394,16 +369,6 @@ void func_843009A4(u8 arg0) {
     }
 }
 
-typedef struct Fragment81TypeEntry {
-    u8 count;
-    u8 *species;
-} Fragment81TypeEntry;
-typedef struct Fragment81TypeRow {
-    u8 level;
-    u8 unk_01;
-    u16 stat_cutoff;
-    Fragment81TypeEntry types[18];
-} Fragment81TypeRow;
 extern Fragment81TypeRow D_84302564[];
 void SpeciesCandidates_AddType_fragment81(u8 type, s32 force) {
     Fragment81TypeRow *row = &D_84302564[D_84302C88.selector];
@@ -435,25 +400,11 @@ void SpeciesCandidates_PopulateTypes_fragment81(u8 species) {
     }
 }
 
-extern u8 ByteList_ChooseRandom_fragment81(u8 *);
 // Count-prefixed move pools follow the selected species' base-stat total.
-typedef struct Fragment81MovePoolsPrefix {
-    u16 base_stat_total;
-    u8 effects[100];
-    u8 primary[80];
-    u8 secondary[80];
-    u8 physical[80];
-    u8 special[80];
-    u8 group2_primary[90];
-    u8 group2_secondary[90];
-    u8 group2_physical[90];
-    u8 group2_special[90];
-} Fragment81MovePoolsPrefix;
 extern Fragment81MovePoolsPrefix D_84302CA0;
 extern s32 Type_IdToChartIndex(s32);
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
-extern u8 func_84300348(u8 *arg0);
 extern s32 func_84300648(u8);
 extern Fragment81SelectionState D_84302C88;
 u8 func_84300BE8(void) {
@@ -586,9 +537,6 @@ u8 MoveSelection_ChooseSecond_fragment81(u8 *mon) {
 
 extern void ByteList_RemoveFirst_fragment81(u8 *, u8);
 extern void MoveLists_ApplySelectionWeights_fragment81(u8);
-extern u8 ByteList_ChooseRandom_fragment81(u8 *);
-extern u8 func_84300348(u8 *arg0);
-extern s32 func_84300928(u8 arg0);
 u8 func_843013A4(u8 *arg0) {
     u8 result;
 
@@ -784,10 +732,6 @@ void Pokemon_ShuffleMoves_fragment81(u8 *mon) {
 }
 
 extern void MovePools_ClassifyLearnable_fragment81(u8);
-extern u8 MoveSelection_ChooseFirst_fragment81(void);
-extern u8 MoveSelection_ChooseSecond_fragment81(u8 *);
-extern u8 func_843013A4(u8 *);
-extern u8 MoveSelection_ChooseFourth_fragment81(u8 *);
 void func_84301BA4(u8 *arg0) {
     u8 value;
 
@@ -836,9 +780,6 @@ void func_84301C58(u8 *arg0) {
     } while (i != 4);
 }
 
-typedef struct Fragment81PokemonRecord {
-    u32 words[22];
-} Fragment81PokemonRecord;
 void TeamRoster_Shuffle_fragment81(void) {
     u32 value;
     u8 index;
@@ -861,19 +802,10 @@ extern u8 *func_80060EC8(void *, void *);
 extern s32 func_80061B88(s32, u16);
 extern s32 func_800625E0(s32, s32);
 extern void _bzero(void *, s32);
-extern u8 func_84300BE8(void);
-extern u8 func_843016CC(u8 *);
-extern void func_84301BA4(u8 *);
-extern void func_84301C58(u8 *);
-extern void Pokemon_ShuffleMoves_fragment81(u8 *);
-extern void TeamRoster_Shuffle_fragment81(void);
 extern void SpeciesCandidates_PopulateTypes_fragment81(u8);
 
 extern const u8 D_84302B34[];
 
-typedef struct {
-    u8 name[5];
-} Fragment81PokemonName;
 
 // Writes a six-entry party, one 0x58-byte record per iteration.
 //
@@ -953,7 +885,6 @@ s32 func_843020F0(void) {
 extern void _bzero(void *, s32);
 extern void func_80035700(u32);
 extern s32 func_8006A424(void);
-extern void func_84301DEC(void *);
 extern Fragment81RulePrefix D_843028DC[];
 extern Fragment81RulePrefix D_84302A44[];
 void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {

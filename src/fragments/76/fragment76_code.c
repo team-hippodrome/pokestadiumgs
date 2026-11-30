@@ -1,16 +1,11 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment76.h"
 
 #ifdef VERSION_US
 /* The title ends across the aligned data/rodata boundary. Preserve its
  * final eight bytes before this file's jump tables. */
 const u32 D_8F7022E0[2] = { 0xA1C1A4EB, 0 };
-typedef struct F76MenuEntry {
-    u8 kind, bank, column, row;
-    s32 minimum, maximum;
-    char label[32];
-    void* value;
-} F76MenuEntry;
 #endif
 
 void func_8F700020(void) {
@@ -69,7 +64,6 @@ extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_800499EC(void);
-extern void func_8F700028(void* opaque);
 void func_8F700420(void) {
     s32 index;
 
@@ -445,7 +439,6 @@ void func_8F700EF4(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8F700EF4(void);
 void func_8F700F48(void) {
     func_800226C0(1);
     D_8F7023B0 = D_8F7023B0 + 1;
@@ -494,16 +487,7 @@ void func_8F70104C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8F700858(void *);
 extern void func_8F7007B8(u8);
-extern void func_8F700A54(void);
-extern void func_8F700B78(void);
-extern void func_8F700CA4(void);
-extern void func_8F700DC8(void);
-extern void func_8F700FD8(void);
-extern void func_8F70104C(void);
-extern void func_8F700F90(void);
-extern void func_8F700F48(void);
 void func_8F70107C(void) {
     s32 temp_v0;
 
@@ -609,11 +593,9 @@ extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80047588(s32, s32);
 extern void func_8004C09C(s32);
-extern void func_8F701224(void);
 extern void func_80008514(s32);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_8F7011C8(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);

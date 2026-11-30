@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment19.h"
 
 #ifdef VERSION_US
 
@@ -7,37 +8,10 @@
 // function reaches it through a pointer local: as1 then shares the `lui $at` of the
 // unk_04/unk_06 stores and IDO reloads unk_38 for every call, as retail does. The other
 // functions still use the D_82305E6A/D_82305E6E/D_82305E9C symbols for the same words.
-typedef struct F19WipeSetup {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02; // D_82305E6A
-    /* 0x04 */ s16 unk_04; // D_82305E6C
-    /* 0x06 */ s16 unk_06; // D_82305E6E
-    /* 0x08 */ u8 unk_08[0x2C]; // D_82305E70..D_82305E98, written through their own symbols
-    /* 0x34 */ s32 unk_34; // D_82305E9C
-    /* 0x38 */ s32 unk_38; // D_82305EA0
-    /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
-} F19WipeSetup; // size = 0x48
 static F19WipeSetup sWipeSetup;
-typedef struct unk_D_82305EB0 {
-    /* 0x00 */ u32 unk_00;
-} unk_D_82305EB0; // size = 0x4
 // The fallback color word precedes the transition state and its next halfword.
 // func_823016B4 and func_82301814 copy this color into their node channels.
-typedef struct F19TransitionHeader {
-    unk_D_82305EB0 color;
-    s16 state;
-    s16 unk_06;
-} F19TransitionHeader;
 static F19TransitionHeader sTransitionHeader;
-typedef struct F19TransitionRows {
-    s16 unk_00;
-    s16 x_offsets[4];
-    s16 unk_0A[4];
-    s16 unk_12[4];
-    s16 unk_1A[4];
-} F19TransitionRows;
 static F19TransitionRows sTransitionRows;
 // Loader-cleared halfwords and float between the transition rows and sState5EE4.
 // They are defined here only so that IDO lays this object's .bss out in address order
@@ -46,36 +20,14 @@ static s16 sTransitionTail_5EDA;
 static s16 sTransitionTail_5EDC;
 static s16 sTransitionTail_5EDE;
 static f32 sTransitionTail_5EE0;
-typedef struct unk_D_82305A74 {
-    /* 0x00 */ u8 unk_00[0xE];
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ u8 unk_10[8];
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C[4];
-} unk_D_82305A74; // size = 0x24
 
 // The fragment loader clears these adjacent-halfword state records.
 //@src/2CA0.c
-typedef struct F19State5EE4 {
-    s16 state;
-    s16 unk_02;
-} F19State5EE4;
 
 static F19State5EE4 sState5EE4;
 
-typedef struct unk_func_82302B8C {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-} unk_func_82302B8C; // size = 0x3
 
 extern s16 D_82305E68[];
-typedef struct unk_D_82305E68_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ f32 unk_04;
-} unk_D_82305E68_entry; // size = 0x8
 void func_82300020(s32 arg0) {
     s16 *base;
     f32 value;
@@ -120,18 +72,6 @@ s32 func_823000F8(void) {
 }
 
 // One cell of the 15x20 screen-wipe grid at D_82305EE4 (rows of 20, stored flat).
-typedef struct {
-    s16 timer;
-    s16 pad;
-    f32 alpha;
-} WipeCell_8230010C;
-typedef struct {
-    s16 state;
-    s16 counter;
-    s16 reverse;
-    s16 pad;
-    WipeCell_8230010C cells[15 * 20];
-} Wipe_8230010C;
 
 // Steps the grid wipe: opens alternating rows from opposite sides, fades each opened
 // cell over sDuration frames, and sets the state to 2 (or 0 when reversed) once every
@@ -226,7 +166,6 @@ void func_82300368(void) {
     }
 }
 
-extern void func_823003B4(s16 *);
 
 extern u8 D_80094E38[];
 
@@ -282,7 +221,6 @@ void func_823003B4(s16 *arg0) {
     }
 }
 extern void func_800468A0(s32);
-extern void func_823003B4(s16 *);
 extern s16 D_82305E68[];
 s32 func_823008CC(s32 arg0) {
     s32 pad0; // FAKE
@@ -590,15 +528,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern s32 MathUtil_Random16(void);
 
-typedef struct unk_D_82305D88_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 state;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ s16 size;
-    /* 0x0A */ s16 phase;
-    /* 0x0C */ s16 timer;
-} unk_D_82305D88_entry;
 
 // Walks the 16 entries of 0x0E bytes that span &D_82305D88 up to &D_82305E68.
 // The termination test stays at the bottom in `if (++entry == ...) break;` form
@@ -711,7 +640,6 @@ s32 func_82301494(s32 value) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-void func_82302B8C(s32 x, s32 y, s32 width, s32 height, unk_func_82302B8C *color, s32 flip);
 s32 func_823014EC(s32 arg0, u8 *arg1) {
     s32 slot;
     s32 index;
@@ -781,7 +709,6 @@ s32 func_82301638(s32 arg0, u8 *arg1)
 extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_823068F0[];
 extern unk_D_82305EB0 D_82306900[];
-s32 func_82301494(s32 value);
 s32 func_823016B4(s32 arg0, u8 *arg1) {
     s32 slot;
     u8 *rec;
@@ -822,7 +749,6 @@ s32 func_823016B4(s32 arg0, u8 *arg1) {
 extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_82306930[];
 extern unk_D_82305EB0 D_82306940[];
-s32 func_82301494(s32 value);
 s32 func_82301814(s32 arg0, u8 *arg1) {
     s32 slot;
     u8 *rec;
@@ -877,7 +803,6 @@ s32 func_82301964(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_82300AD4(void);
 s32 func_823019F4(s32 arg0, u8 *arg1) {
     s16 *pos;
     s32 offset;
@@ -927,15 +852,6 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-void *func_823010EC(s32 arg0, s32 arg1, s16 arg2);
-typedef struct unk_func_82301B2C {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 *unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 *unk_0C;
-} unk_func_82301B2C;
 
 s32 func_82301B2C(s32 arg0, u8 *arg1) {
     s32 one;
@@ -987,7 +903,6 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
 /* mkdraft:func_82301C80 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void func_82302D2C(s32 x, s32 y, s32 width, s32 height);
 
 s32 func_82301C80(s32 arg0, u8 *arg1) {
     s32 height;
@@ -1054,17 +969,8 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094E78[];
-extern void func_82302D2C(s32 x, s32 y, s32 width, s32 height);
 
-typedef struct {
-    u8 r, g, b, a;
-} C4;
 
-typedef struct {
-    u8 pad[0x28];
-    C4 env;
-    C4 prim;
-} Node19;
 
 s32 func_82301EF0(s32 arg0, s16 *arg1) {
     s32 pad0; // FAKE: with pad1, enlarges the stack frame to 0x30; score 10 without them.
@@ -1154,10 +1060,7 @@ void func_82302258(u8 *arg0) {
     }
 }
 
-extern void func_823020EC(u8 *);
-extern void func_82302258(u8 *);
 extern s16 D_82305E68[];
-extern void func_8230009C(void);
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
@@ -1171,7 +1074,6 @@ extern s32 func_8004C4B0(s32);
 extern s32 func_8004C874(s32, s32);
 extern void *func_80040E80(void *, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_823053A8(void);
 extern void func_817000A4(void);
 extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
 extern void func_81700C70(s32);
@@ -1186,16 +1088,9 @@ extern s32 func_82301EF0(s32, s16 *);
 extern s32 func_82301638(s32, u8 *);
 extern s32 func_823016B4(s32, u8 *);
 extern s32 func_82301814(s32, u8 *);
-extern void func_82301088(void);
 extern s32 D_82305EA8, D_82305EAC;
 extern unk_func_82302B8C D_82305BA0;
 extern unk_func_82302B8C D_82305BA4;
-typedef struct F19Node {
-    s16 kind;
-    s16 index;
-    u8 *data;
-    u8 unk_08[8];
-} F19Node; // size = 0x10
 extern F19Node D_82306860[];
 extern F19Node D_823068A0;
 extern F19Node D_823068B0[];
@@ -1436,8 +1331,6 @@ s32 func_823030A4(void) {
     return func_823000E8();
 }
 
-extern s32 func_82300AD4(void);
-extern s32 func_82305A4C(void);
 extern void func_800226C0(s32 arg0);
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_800718B8(s32 arg0);
@@ -1534,7 +1427,6 @@ s32 func_823030C4(void) {
 /* mkdraft:func_82303308 begin */
 extern s16 D_82305E68[];
 extern void *D_80087200;
-s32 func_82300F4C(void);
 s32 func_82305A28();
 extern void func_800226C0(s32 arg0);
 
@@ -1617,12 +1509,9 @@ s32 func_82303308(void)
 }
 /* mkdraft:func_82303308 end */
 
-extern s32 func_82300AB4(void);
-extern s32 func_82300F4C(void);
 extern s16 D_82305E68[];
 s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
-extern s32 func_82305A4C(void);
 extern void StageLoader_WaitForRetrace(void);
 extern s32 main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
@@ -1843,7 +1732,6 @@ extern void StageLoader_WaitForRetrace(void);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 func_82303A04(s32, s32);
-extern s32 func_82303B5C(void);
 extern s32 D_82305EA8;
 extern u8 D_1000000;
 extern u8 D_446E30;

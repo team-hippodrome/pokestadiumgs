@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D27C(u8 *,s32,s32);
 extern void func_80049064(s32,s32,s32,const char *);
@@ -123,7 +124,6 @@ void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {
     }
 }
 
-extern void func_8821E0BC(void);
 void func_8821DE04(void) {
     if ((*(s32 *)((u8 *)(D_882347F0) + 0)) == 0) {
         func_8821E0BC();
@@ -136,8 +136,6 @@ void func_8821DE04(void) {
 extern s32 D_882345F4;
 extern void *D_88234620;
 extern void D_88000E4C(void);
-extern void func_8821DE04(void);
-extern void func_8821EB00(void);
 extern s32 func_8821E73C();
 extern s32 func_88202158();
 extern void *func_8004C874(s32, s32);
@@ -187,30 +185,11 @@ void func_8821DE58(void) {
     func_8821E73C(5);
 }
 
-typedef struct {
-    u8 unk_00[44];
-    s32 unk_2C;
-} unk_func_8821E0BC_child;
 
-typedef struct {
-    void **unk_00;
-} unk_func_8821E0BC_list;
 
-typedef struct {
-    u8 unk_00[8];
-    s16 unk_08;
-} unk_func_8821E0BC_selection;
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    unk_func_8821E0BC_child *unk_08;
-    unk_func_8821E0BC_list *unk_0C;
-    unk_func_8821E0BC_selection *unk_10;
-} unk_func_8821E0BC;
 
 extern void *D_88234620;
-extern void func_8821DE58(void);
 void func_8821E0BC(void) {
     unk_func_8821E0BC *state;
 
@@ -237,7 +216,6 @@ void func_8821E13C(s32 arg0) {
     }
 }
 
-extern void func_8821DE58(void);
 extern void func_88001900(void);
 void func_8821E174(s32 arg0) {
     D_889041B4 = 0;
@@ -304,9 +282,6 @@ void func_8821E490(void) {
 extern void *D_88234620;
 extern s32 D_882345F4;
 extern u8 D_889041A0;
-extern void func_8821DE04(void);
-extern void LabPC_StartMoveFieldAnimation(void);
-extern void LabPC_StartStatChangeAnimation(void);
 extern s32 func_88202158();
 extern void func_882033B0(void *, void *);
 extern void func_8821E21C(u8, s32);
@@ -374,7 +349,6 @@ void func_8821E4B4(void)
 
 extern void func_88004990(u8, s32);
 extern void func_800226C0(s32);
-extern void func_8821E1E4(void);
 extern void func_88002720(void *, u16, void *);
 void func_8821E5F8(void) {
     void *temp_v0;
@@ -422,7 +396,6 @@ void func_8821E710(void) {
 extern void LabPC_InitTwoChoiceDialog(void *);
 extern s32 func_880007B0(u8 *);
 extern s32 func_88004804(s32,s32,s16,s16,s32,s32,s32,s32,s32, void (*)(void),void (*)(void),void (*)(void), void (*)(void),s32,s32);
-extern u8 func_88201FE0(u8 *);
 extern void func_8821E21C(u8, s32);
 extern void func_8821E4B4(void);
 extern u8 D_8800ED50[];
@@ -477,7 +450,6 @@ void func_8821E8C8(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-extern void func_8821E0BC(void);
 void func_8821E8EC(void) {
     s32 state_mode;
 
@@ -541,10 +513,6 @@ extern void func_889035A0(void *, void *, s16, s16);
 extern s32 func_88004804(s32,s32,s16,s16,s32,s32,s32,s32,s32,
                           void (*)(void),void (*)(void),void (*)(void),
                           void (*)(void),s32,s32);
-extern void func_8821E964(void);
-extern void func_8821EAD8(void);
-extern void func_8821E8C8(void);
-extern void func_8821E8EC(void);
 void func_8821EB00(void) {
     u32 *global;
     s32 result;
@@ -570,8 +538,6 @@ void func_8821EC10(void) {
 /* mkdraft:func_8821EC34 begin */
 extern s32 D_882346F4;
 extern s32 *func_800635E0(u8 arg0);
-extern void func_88202FA0(void *a0, u8 *a1);
-extern void func_882142DC(void);
 extern void func_88214330(void);
 extern void func_882206A0(s32);
 extern void func_88220E08(s32);
@@ -628,38 +594,9 @@ void func_8821EC34(void) {
 
 /* mkdraft:func_8821EE00 begin */
 extern s32 func_880020CC();
-extern void func_88214394(void);
 
-typedef struct {
-    s16 unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    u8 unk_0A[0x18];
-    s16 unk_22;
-} unk_func_8821EE00_selection;
 
-typedef struct {
-    void **unk_00;
-    s16 unk_04;
-} unk_func_8821EE00_list;
 
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    void *unk_08;
-    unk_func_8821EE00_list *unk_0C;
-    unk_func_8821EE00_selection *unk_10;
-    u8 unk_14[0x58];
-    s16 x, y, left, top, width, row_height;
-    u32 color1;
-    s16 x2, unk_7E, width2, unk_82;
-    u32 color2;
-    s16 x3, unk_8A, width3, unk_8E;
-    u32 color3;
-    s16 text_x, text_y, text_x2, text_x3;
-    u8 states[0x404];
-    u8 delay;
-} unk_func_8821EE00_state;
 
 // `pressed` is set in both branches of the guard: IDO 7.1 then leaves the
 // redundant `b` plus `addiu v0,1` after the test, matching the target.
@@ -893,10 +830,6 @@ void func_8821F01C(void) {
         }
     }
 }
-typedef struct {
-    u8 unk_000[0x4A4];
-    u8 (*unk_4A4)(u8);
-} unk_D_882347F0;
 
 // Comparator over byte keys: orders by the values unk_4A4 maps them to, then by address.
 s32 func_8821FFB4(u8 *arg0, u8 *arg1) {
@@ -913,7 +846,6 @@ extern s32 func_80063754(s32);
 extern u8 *func_88A00710(s32, s32);
 extern u32 func_88A007BC(s32);
 extern s32 func_88202158(u8 *, s32);
-extern s32 func_8821FFB4(u8 *, u8 *);
 extern void func_88004B60(u8 *, s16, s32 (*)(u8 *, u8 *));
 extern s32 func_800735A0(u8);
 extern s32 func_80073600(u8);
@@ -1061,7 +993,6 @@ s32 func_882202E8(u8 species, u8 item) {
 extern u16 D_882345F0;
 extern u8 *D_88A01C38;
 extern s32 func_80063754(s32);
-extern s32 func_88220248(u8 *arg0);
 void func_88220400(s32 mode, u8 *list) {
     u8 *entry;
     u8 **dst;
@@ -1091,9 +1022,6 @@ extern void func_88220050(s32, u8 *);
 extern s32 func_88202FD4(void *, void *);
 extern void _bzero(void *, s32);
 extern s32 func_80063754(s32);
-extern s32 func_88220248(u8 *arg0);
-extern s32 func_882202E8(u8 species, u8 item);
-extern void func_88220400(s32 mode, u8 *list);
 extern s32 D_882345F4;
 void func_882204F8(s32 mode, u8 *list) {
     s32 kind = mode;
@@ -1135,9 +1063,6 @@ void func_882204F8(s32 mode, u8 *list) {
 /* mkdraft:func_882206A0 begin */
 extern void func_88001C24(void *, u16, u8);
 extern void func_88001D0C(void *);
-extern void func_8821EE00(void);
-extern void func_8821F01C(void);
-extern void func_8821EC34(void);
 
 
 

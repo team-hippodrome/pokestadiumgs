@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment88.h"
 
 
 #ifdef VERSION_US
@@ -186,18 +187,6 @@ extern void *func_8004C874(s32, s32);
 extern u8 *func_80060EC8(void *, void *);
 extern u8 func_8005D92C(s32);
 extern void func_8005E1F0(u8, void *);
-typedef struct Fragment88GiftPokemon {
-    u8 level;
-    u8 species;
-    u8 moves[4];
-} Fragment88GiftPokemon;
-typedef struct Fragment88GiftTeam {
-    u8 name[11];
-    u8 version;
-    Fragment88GiftPokemon pokemon[6];
-    u8 marker;
-    u8 unk_31;
-} Fragment88GiftTeam;
 extern Fragment88GiftPokemon D_81C00830[3][6];
 extern Fragment88GiftTeam D_81C00940;
 // Fill and save a six-Pokemon Mystery Gift team from one of three ROM templates.

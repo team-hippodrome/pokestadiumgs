@@ -1,13 +1,8 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
-typedef struct { f32 x; f32 y; f32 z; } Vec3Local;
-typedef struct {
-    s16 active; u8 pad_02[2];
-    Vec3Local position; Vec3Local velocity; Vec3Local scale;
-    s16 misc; u8 pad_2A[2];
-} Func81003E60State;
 extern Vec3Local D_8100614C;
 extern Vec3Local D_81006158;
 extern Vec3Local D_81006164;
@@ -19,15 +14,6 @@ void func_81003E60(Func81003E60State *arg0) {
     arg0->misc = 0;
 }
 
-typedef struct {
-    u8 pad[8];
-    u8 *pool;
-} Func81003ECCHeaderRetry;
-typedef struct {
-    s16 active;
-    u8 pad_02[2];
-    u8 data[0x28];
-} Func81003E60StateRetry;
 extern Func81003ECCHeaderRetry *D_8100678C;
 extern Func81003E60StateRetry *D_81006780;
 extern void *func_8003F54C(void *);
@@ -53,26 +39,6 @@ void func_81003F44(void) {
     D_81006788 = 0;
 }
 
-typedef struct {
-    u8 unknown[6];
-    s16 enabled;
-    u8 *pool;
-} ParticlePoolHeader26;
-typedef struct {
-    u8 unknown[0x1A];
-    s16 model_id;
-    u8 unknown_1C;
-    u8 opacity;
-    u8 unknown_1E[0x12];
-    Vec3Local scale;
-    u8 unknown_3C[4];
-    s16 animation_id;
-    u8 unknown_42[6];
-    s32 frame_fixed;
-} ParticleEffectModel26;
-typedef struct {
-    s16 frames[6];
-} ParticleTriggerFrames26;
 extern ParticleEffectModel26 *D_8009491C;
 extern ParticleTriggerFrames26 D_81006020[];
 extern Vec3Local D_81006188;
@@ -276,15 +242,9 @@ void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot) {
     }
 }
 
-typedef struct { s16 active; u8 data[0x2A]; } Func81005480Slot;
 
-typedef struct { f32 mf[4][4]; } ParticleMatrixF26;
-typedef struct { u8 r, g, b; } ParticleRgb26;
 // Rendering consumes the first eight texture frames (particle age 0 through 15).
 // This view describes the accessed prefix of the callback's resource table.
-typedef struct { u32 setup, geometry; u32 textures[8]; } ParticleRenderResources26;
-typedef struct { u8 unknown[2]; u8 flags; } ParticleRenderFlags26;
-typedef struct { u8 unknown[0x2C]; void *(*query)(s32, s32); } ParticleRenderController26;
 extern u8 *D_80094920;
 extern ParticleRgb26 D_81006194, D_81006198, D_8100619C, D_810061A0;
 extern u8 *D_80094908;
@@ -487,11 +447,6 @@ Gfx *Particle31_BuildDisplayList(Gfx *gfx, Func81005480Slot *slots, void *arg2, 
     return gfx;
 }
 
-typedef struct {
-    u8 unknown[0x14];
-    void *addresses;
-    Gfx *gfx;
-} ParticleDisplayListState26;
 void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state) {
     ParticleEffectModel26 *context;
     Gfx *display_list;

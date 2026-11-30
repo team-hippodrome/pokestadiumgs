@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment10.h"
 
 
 #ifdef VERSION_US
@@ -55,10 +56,8 @@ void func_8280018C(u8 *arg0, s32 arg1) {
     func_81600B30(*(void **)(arg0 + 8));
 }
 
-extern s32 func_8280276C(u8 *);
 extern void func_80064D28(void);
 extern void func_816018CC(s32);
-extern void func_828000CC(u8 *);
 extern void func_800086A4(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
@@ -193,7 +192,6 @@ extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void func_816031AC(void);
 extern s32 func_828001FC(u8 *);
-extern void func_828027C0(u8 *);
 
 s32 fragment10_main(s32 arg0, s16 *arg1) {
     s32 configuration;

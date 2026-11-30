@@ -1,33 +1,11 @@
 #include "global.h"
+#include "fragment22.h"
 
 
 #ifdef VERSION_US
 /* Model preview record initialized by ModelPreview_Create. */
 //@src/43700.c
-typedef struct Fragment22ModelPreview {
-    u16 flags, clear_color;
-    s16 width, height;
-    void *callback;
-    s16 countdown, rotation_step;
-    f32 scale;
-    void *resource;
-    void *layout;
-    u8 *model;
-    u8 *image;
-    u8 *depth;
-    u8 selection[8];
-} Fragment22ModelPreview;
 
-typedef struct {
-    void *data;
-    s16 unk_04;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    s16 unk_0C;
-    s16 unk_0E;
-    s16 unk_10;
-} Fragment22PreviewState;
 
 extern s32 func_80001FF0(void);
 
@@ -250,14 +228,6 @@ void func_827005E4(u16 *arg0, u8 *arg1) {
     arg0[2] = (arg1[1] & 1) != 0;
 }
 
-typedef struct Fragment22GraphNode {
-    u8 unk_00, unk_01, unk_02, unk_03;
-    struct Fragment22GraphNode *unk_04;
-    struct Fragment22GraphNode *unk_08;
-    u8 *camera;
-    s32 (*callback)(s32, struct Fragment22GraphNode *);
-    void *unk_14;
-} Fragment22GraphNode;
 extern s32 D_827031B4;
 extern void func_827030D0(s32);
 extern Fragment22ModelPreview *D_827031C4;
@@ -277,24 +247,8 @@ extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern void *process_geo_layout(void *, void *);
 extern void MainPool_FinalizeAllocation(void *);
-extern void func_82700020(void *);
-typedef struct Fragment22Vec3f { f32 x, y, z; } Fragment22Vec3f;
 /* Camera prefix shared with the geometry renderer. */
 //@src/229E0.c
-typedef struct Fragment22Camera {
-    Fragment22GraphNode node;
-    Vp *viewport;
-    s16 x, y, width, height;
-    Mtx *projection;
-    u16 perspective_normalization;
-    f32 fovy, aspect, near_plane, far_plane, perspective_scale;
-    Mtx *ortho;
-    f32 left, right, bottom, top, ortho_near, ortho_far, ortho_scale;
-    f32 (*view_matrix)[4];
-    f32 view[4][4];
-    LookAt *look_at;
-    Fragment22Vec3f eye, at, up;
-} Fragment22Camera;
 
 extern void Camera_ComputeEyeFromAngles(Fragment22Vec3f *, Fragment22Vec3f *, f32, s16, s16);
 void func_82700604(void) {
@@ -329,13 +283,6 @@ void func_82700604(void) {
     func_82700020(model);
 }
 
-typedef struct Fragment22BackgroundTexture {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} Fragment22BackgroundTexture;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);
@@ -367,7 +314,6 @@ void func_82700788(void) {
 
 extern s32 func_80043678(void *);
 extern void BgStage_DrawFrame(void);
-extern void func_82700788(void);
 extern void Geo_RenderRootNode(void *);
 extern void func_82702F70(void);
 extern void func_80008648(void);
@@ -380,7 +326,6 @@ void func_82700924(void) {
     func_80008648();
 }
 
-extern s32 func_82703188(void);
 s32 func_82700978(void) {
     return func_82703188();
 }
@@ -440,7 +385,6 @@ s32 func_82700998(s32 state) {
     return next_state;
 }
 
-extern void func_82700604(void);
 extern void func_80008624(void);
 extern s32 StageContext_GetFadeMode(void);
 extern void func_800086A4(s32);
@@ -448,7 +392,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_82702658(void);
 extern void func_827000B8(void);
-extern void func_82700924(void);
 extern s32 func_82700998(s32);
 extern void StageLoader_WaitForRetrace(void);
 void func_82700AF4(void) {

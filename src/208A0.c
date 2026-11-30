@@ -1,4 +1,5 @@
 #include "global.h"
+#include "208A0.h"
 
 
 #ifdef VERSION_US

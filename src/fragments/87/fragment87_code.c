@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment87.h"
 
 
 #ifdef VERSION_US
@@ -253,13 +254,7 @@ s32 func_81B00764(u8 arg0) {
 }
 
 // Complete byte views of the 16-byte GB map-object and 40-byte actor records.
-typedef struct Fragment87MapObjectTemplate {
-    u8 bytes[16];
-} Fragment87MapObjectTemplate;
 
-typedef struct Fragment87ActorTemplate {
-    u8 bytes[40];
-} Fragment87ActorTemplate;
 extern Fragment87MapObjectTemplate D_81B00FB0, D_81B00FC0, D_81B00FD0, D_81B00FE0;
 extern Fragment87ActorTemplate D_81B00FF0, D_81B01018, D_81B01040, D_81B01068;
 extern u8 *GbSave_GetMapObjectPtr(s32, u8);
@@ -270,9 +265,6 @@ extern void func_80064AC8(void);
 extern void func_80064B84(u8);
 extern u8 func_80064A7C(u8);
 extern u8 * func_8005FE58(s32, u8);
-extern s32 func_81B006EC(u8 arg0);
-extern s32 func_81B00728(u8 arg0);
-extern s32 func_81B00764(u8 arg0);
 void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     u8 *decorations;
     u8 *sprites;
@@ -370,13 +362,6 @@ extern u8 func_8005FAB4(s32);
 extern u8 func_8005FB40(s32);
 extern void func_8005FBCC(s32, u8, u8);
 extern u8 func_8005FFB4(s32, u8);
-extern void RoomDecor_SetCarpet_fragment87(u8 slot, u8 decoration, s32 update_map);
-extern void RoomDecor_SetPlant_fragment87(u8 slot, u8 decoration, s32 update_map);
-extern void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map);
-extern void func_81B002EC(u8 arg0, u8 arg1, s32 arg2);
-extern void func_81B003EC(u8 arg0, u8 arg1, s32 arg2);
-extern void func_81B004EC(u8 arg0, u8 arg1, s32 arg2);
-extern void func_81B005EC(u8 arg0, u8 arg1, s32 arg2);
 extern void RoomDecor_RebuildObjects_fragment87(u8);
 // Restore the saved 30-block room view and player object, then reapply all decorations.
 void RoomDecor_RestoreSavedView_fragment87(u8 slot) {
@@ -412,7 +397,6 @@ void RoomDecor_RestoreSavedView_fragment87(u8 slot) {
 }
 
 extern s32 func_80059AE0(s32);
-extern void RoomDecor_RestoreSavedView_fragment87(u8 slot);
 // Dispatch categories 0..7 to the saved room-decoration setters.
 void RoomDecor_SetByCategory_fragment87(u8 slot, u8 category, u8 decoration) {
     s32 update_map;

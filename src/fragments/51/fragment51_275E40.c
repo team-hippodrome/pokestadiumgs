@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment51.h"
 
 
 #ifdef VERSION_US
@@ -474,7 +475,6 @@ extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 func_8003F210(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
-typedef struct { f32 x, y, z; } Fragment51ScaleVector;
 void *Fragment51_CloneScaledActor(void *arg0) {
     u8 *node;
     node = func_87F025B8((u8 *)D_863075D8 + 0x770, func_86300FB4);
@@ -494,7 +494,6 @@ void *Fragment51_CloneScaledActor(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { u8 unk_00[224]; void *resources[4][2]; } Fragment51TransitionResources;
 extern s32 ModelAnim_IsFinished(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -530,13 +529,9 @@ void Fragment51_UpdatePlayerAnimations(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 Fragment51_CountTopScorers(s32 *);
 extern s32 ModelAnim_IsFinished();
 extern void ModelAnim_SetAnimation();
 extern void func_8003F3BC();
-typedef struct Func86301250ResourceGrid { u8 pad[0xE0]; void *resources[4][2]; } Func86301250ResourceGrid;
-typedef struct Func86301250ResourceRow { void *slots[2]; } Func86301250ResourceRow;
-typedef struct Func86301250ResourceRows { u8 pad[0xE0]; Func86301250ResourceRow rows[4]; } Func86301250ResourceRows;
 extern void * D_863075D8;
 extern void * D_87F119DC;
 void Fragment51_UpdateResultAnimations(void *arg0) {
@@ -574,12 +569,8 @@ void Fragment51_UpdateResultAnimations(void *arg0) {
 extern void *D_87F119DC;
 extern void *D_863075D8;
 extern ControllerState D_800CE060[];
-extern void Fragment51_ComputeActorInput(s32 *, s32 *);
-extern void Fragment51_UpdatePlayerAnimations(void *);
-extern void Fragment51_UpdateResultAnimations(void *);
 extern void func_80027A28(u16, u8);
 extern s32 func_8003F210(void *, s32);
-extern void func_86300EF8(u8 *);
 
 
 
@@ -758,7 +749,6 @@ void func_863013C8(void)
 #endif
 
 #ifdef VERSION_US
-typedef struct { f32 r, g, b; } Fragment51EnvironmentColor;
 extern void *D_8009491C;
 void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
     u8 *scene_object;
@@ -782,16 +772,6 @@ void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z; } Fragment51PlayerVector;
-typedef struct {
-    u8 unk_00[2];
-    u8 flags;
-    u8 unk_03[27];
-    s16 rotation[3];
-    Fragment51PlayerVector position;
-    Fragment51PlayerVector scale;
-    u8 unk_3C[300];
-} Fragment51PlayerModel;
 struct Fragment51PlayerActor {
     u8 unk_00[12];
     u32 flags;
@@ -800,18 +780,8 @@ struct Fragment51PlayerActor {
     Fragment51PlayerRecord *player;
     Fragment51PlayerModel model;
 };
-typedef struct {
-    u8 unk_00[12];
-    void *game_context;
-    u8 unk_10[208];
-    void *resources[4][2];
-    u8 unk_100[0x8E24];
-    f32 offset_scale;
-} Fragment51PlayerSetupContext;
 extern void func_863013C8(void);
-extern void func_86300EF8(u8 *);
 extern void func_80037E3C(void *, s32 (*)(s32, void *), void *);
-extern void * Fragment51_CloneScaledActor(void *arg0);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern u32 func_8003570C();
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -877,8 +847,6 @@ void func_86301E14(void) {
 
 #ifdef VERSION_US
 extern void func_87F02684(void *);
-extern void func_8630470C(void);
-extern void func_86300494(void);
 extern void * D_863075D8;
 void func_86301E54(void) {
     typedef struct {
@@ -907,38 +875,6 @@ void func_86301E54(void) {
 
 #ifdef VERSION_US
 #include "color_adjustment.h"
-typedef ColorAdjustment Fragment51InitTint;
-typedef struct {
-    u8 unk_00[32];
-    void *user_data;
-    u8 unk_24[360];
-} Fragment51InitActor;
-typedef struct {
-    u8 bytes[36];
-} Fragment51InitActorData;
-typedef struct {
-    u8 bytes[12];
-} Fragment51InitConfig;
-typedef struct {
-    s32 state;
-    u8 unk_04[4];
-    void *scene;
-    void *game_context;
-    u8 unk_10[208];
-    void *player_resources[4][2];
-    void *models_100[5];
-    void *models_114[3];
-    void *model_120;
-    void *graph_124;
-    void *graph_128;
-    u8 unk_12C[0x8DF4];
-    s32 resource_8F20;
-    u8 unk_8F24[48];
-    s32 unk_8F54;
-    u8 unk_8F58[132];
-    u8 player_codes[4];
-    s8 config_index;
-} Fragment51InitContext;
 extern s32 main_pool_get_available(void);
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -958,17 +894,11 @@ extern void *GeoNode_CreateContainer(void *, void *);
 extern void func_87F024CC(void);
 extern void func_87F024F4(void *, u8 *, s32);
 extern void func_87F0252C(void *, void *, u8 *, s32);
-extern s32 func_863005B8(void);
-extern s32 func_863006F8(void);
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F0D48C(void *, void *, s32);
-extern void func_863048D4(void);
 extern void func_86303C00(void *);
 extern void func_87F00688(void);
 extern s32 func_8004C990(s32, s32);
-extern void func_86300120(void);
-extern void func_86301E14(void);
-extern void func_86301E54(void);
 extern void * D_863075D8;
 void Fragment51_InitScene(void) {
     u8 *pool;
@@ -1069,10 +999,6 @@ void func_86302404(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u8 unk_0000[0x8F2C];
-    s32 result_frame;
-} Fragment51ResultFrameContext;
 
 extern Fragment51PlayerRecord D_863072F8[4];
 extern void func_87F0C930(void *);
@@ -1276,7 +1202,6 @@ extern void GfxImage_FillCurrent(void *, u16);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(void *);
-extern void func_8630271C(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F07FE8(void *);
 extern void func_87F022F0(void);
@@ -1318,7 +1243,6 @@ void Fragment51_DrawSceneFrame(void) {
 
 #ifdef VERSION_US
 extern void *D_863075D8;
-extern void func_863048A8(void);
 extern s32 func_87F08208(void *);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -1348,14 +1272,6 @@ void func_86303110(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u8 unk_0000[0xDB8];
-    s32 actor_count;
-    u8 unk_0DBC[0x816C];
-    s32 desired_count;
-    s32 elapsed_frames;
-    s32 remaining_frames;
-} Fragment51SpawnContext;
 extern void func_86306D3C(void);
 extern s32 func_80001FF0(void);
 extern void * D_863075D8;
@@ -1379,16 +1295,6 @@ void Fragment51_UpdateSpawnCount(void) {
 #ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern void func_800279C4(u16);
-typedef struct {
-    s32 state;
-    u8 unk_0004[0x8F28];
-    s32 result_frame;
-    s32 remaining_frames;
-    u8 unk_8F34[20];
-    s32 score_limit;
-    u8 unk_8F4C[4];
-    u8 rule_mode;
-} Fragment51ProgressContext;
 extern Fragment51PlayerRecord D_863072F8[4];
 extern void * D_863075D8;
 void Fragment51_UpdateRoundProgress(void) {
@@ -1452,10 +1358,7 @@ loop_3:
 
 #ifdef VERSION_US
 extern void *D_863075D8;
-extern void func_863048A8(void);
 extern s32 StageContext_GetFadeMode(void);
-extern void func_8630487C(void);
-extern void func_86301E14(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
 void func_863035B0(void) {
@@ -1514,7 +1417,6 @@ extern void func_87C037C0(void *, void *);
 extern u32 func_87F00930(void);
 extern void *func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void Fragment51_UpdateResults(void);
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 void Fragment51_UpdateState(void) {
@@ -1596,8 +1498,6 @@ extern void *D_863075D8;
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void Fragment51_UpdateState(void);
-extern void Fragment51_DrawSceneFrame(void);
 void func_86303974(void) {
     func_800086A4(2);
     StageFade_StartFromOpaque(0xA);
@@ -1631,7 +1531,6 @@ extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern s32 func_87F0F480(void *);
-extern void func_86303974(void);
 extern void * D_863075D8;
 s32 Fragment51_Run(s32 arg0, void *arg1) {
     s32 display;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "615D0.h"
 
 
 #ifdef VERSION_US
@@ -146,7 +147,6 @@ u8 *func_80060D70(u8 *arg0, s8 *arg1) {
 }
 
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern u8 *func_80060EC8(void *, void *);
 u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
     u8 *result;
 
@@ -161,9 +161,6 @@ u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
 }
 
 extern void _bcopy(const void *, void *, s32);
-extern s8 *func_80060C08(s8 *, u8 *);
-extern s8 *func_80060D1C(s8 *, u8 *);
-extern u8 *func_80060EC8(void *, void *);
 extern s32 func_8004B7A4(s32);
 extern void Pokemon_ValidateSpeciesForGbPort(void *, u8);
 extern void Pokemon_ValidateMovesForGbPort(void *, u8);
@@ -629,8 +626,6 @@ void func_800620E8(u8 *arg0) {
 }
 
 extern void *Util_Malloc(s32);
-extern void func_80062054(u8 *);
-extern void func_800620E8(u8 *);
 u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v1;
     u8 *temp_v0;
@@ -659,17 +654,6 @@ u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var_s0;
 }
 
-typedef struct S1_DeckHandle {
-    /* 0x00 */ u8 mode; // func_8006218C's arg3; ==1 selected by Deck_Initialize*Backend to reset the entry count
-    /* 0x01 */ u8 deckType; // func_8006218C's arg0; high nibble dispatches Deck_InitializeSaveBackend(0x10)/InitializeBoxBackend(0x20)
-    /* 0x02 */ u8 port; // func_8006218C's arg1
-    /* 0x03 */ u8 slot; // func_8006218C's arg2 (box/save-record index)
-    /* 0x04 */ u8 dirty; // bit 0 set when the deck was modified; checked by Deck_CloseAndFlush/CloseAndFlushBox to decide whether to commit
-    /* 0x05 */ u8 recordSize; // Deck_GetSaveRecordSize/Deck_GetEntrySize
-    /* 0x06 */ s16 capacity; // Deck_GetSaveRecordCapacity/Deck_GetCapacity
-    /* 0x08 */ s16 count; // Deck_GetSaveEntryCount/Deck_GetCount
-    /* 0x0A */ s16 cursor; // Deck_SetCursor
-} S1_DeckHandle;
 S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char* arg4, u16 arg5) {
     S1_DeckHandle* sp24;
     S1_DeckHandle* temp_v0;
@@ -759,9 +743,6 @@ extern s32 func_80063754(s32);
 extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern void _bcopy(const void *, void *, s32);
 extern void * func_8004C874(s32, s32);
-extern u16 func_80060A4C(const u8* arg0);
-extern s8 * func_80060C98(s8 *arg0, u8 *arg1, s32 arg2);
-extern void func_80060E48(void *arg0, void *arg1);
 void GbMail_ImportRecord(u8 *dest, u8 *src) {
     s32 language = 1;
     _bcopy(src, dest + 0x44, 33);

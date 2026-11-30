@@ -1,4 +1,5 @@
 #include "global.h"
+#include "654A0.h"
 
 
 #ifdef VERSION_US
@@ -86,12 +87,6 @@ u8 func_80064A7C(u8 arg0)
   return 0;
 }
 
-typedef struct unk_func_80064AC8 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-} unk_func_80064AC8; // size = 4
 
 void func_80064AC8(void) {
     s32 last_index = 31;

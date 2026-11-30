@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
@@ -18,15 +19,6 @@ void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
 
 // Record of the D_82912DB8 table, one entry per model slot (stride 0x1C). Same
 // layout as the Rec28_82912DB8 typedef already in the file.
-typedef struct Rec28_82912DB8 {
-    /* 0x00 */ char pad0[8];
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ char pad10[4];
-    /* 0x14 */ f32 unk_14;
-    /* 0x18 */ f32 unk_18;
-} Rec28_82912DB8;
 extern Rec28_82912DB8 D_82912DB8[];
 
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
@@ -71,8 +63,6 @@ void func_82903058(u8 *arg0, s32 arg1) {
 #ifdef VERSION_US
 extern u8 D_49B780;
 void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
-extern void func_8290325C(void *);
-extern void func_82903298(void *);
 extern void func_829034D8();
 extern void func_829035C4();
 extern void func_8290367C();
@@ -111,15 +101,10 @@ extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 // Four-byte color adjustment word func_8003F5AC writes through its first argument and
 // func_80041FD0 reads by value.
 //@include/229E0.h
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 extern void func_8003F5AC(Func80041FA0State *, u8 *);
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 // Row of the table D_82919C14 points at, selected by the mode byte at arg0+0x1070; 0x58 bytes
 // per row. D_82919C18 receives the address of the Pokemon record at row offset 8.
-typedef struct {
-    u8 unk_00[8];
-    u8 unk_08[0x50];
-} unk_D_82919C14_000;
 
 
 
@@ -191,8 +176,6 @@ void func_829034B0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_829034B0(void *);
-void func_82903058(u8 *arg0, s32 arg1);
 void func_829034D8(void) {
     D_82919C38 = *(void **)((u8 *)D_82919DC4 + 0xC);
     func_829034B0(D_82919C38);
@@ -230,21 +213,6 @@ void func_829035C4(u8 *arg0) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8290367C begin */
-typedef struct unk_D_82919A88 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ f32 unk_0C;
-    /* 0x10 */ f32 unk_10;
-    /* 0x14 */ f32 unk_14;
-    /* 0x18 */ u8 unk_18;
-    /* 0x19 */ u8 unk_19;
-    /* 0x1A */ u8 unk_1A;
-    /* 0x1B */ u8 unk_1B;
-} unk_D_82919A88;
 
 
 
@@ -338,14 +306,6 @@ void func_8290379C(void *arg0) {
 #ifdef VERSION_US
 // Close to Pokemon Stadium's GalleryUI_DrawGradientQuad; GS takes the alpha as u8, does not
 // clear G_FOG, and adds G_SHADING_SMOOTH to the geometry mode.
-typedef struct GfxImage {
-    /* 0x00 */ u16 fmt;
-    /* 0x02 */ u16 size;
-    /* 0x04 */ u16 width;
-    /* 0x06 */ u16 height;
-    /* 0x08 */ u8 *img_p;
-    /* 0x0C */ void *depth_p;
-} GfxImage;
 extern GfxImage *func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetViewportDimensions(void *, s16, s16);
@@ -403,7 +363,6 @@ void func_82903BA4(void) {
 
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
-extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
@@ -420,7 +379,6 @@ void func_82903CDC(void *arg0) {
 
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
-extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
@@ -440,7 +398,6 @@ void func_82903DC0(void *arg0) {
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
-extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 void func_82903E70(void *arg0) {
@@ -457,7 +414,6 @@ void func_82903E70(void *arg0) {
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, void *, s32, s32);
-extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 void func_82903F54(void *arg0) {
@@ -501,12 +457,6 @@ void func_82904070(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82906808(void);
-extern void func_82903CDC(void *arg0);
-extern void func_82903DC0(void *arg0);
-extern void func_82903E70(void *arg0);
-extern void func_82903F54(void *arg0);
-extern void func_82904070(void);
 void func_82904160(void) {
     u8 *end;
     u8 *p1;
@@ -525,11 +475,9 @@ void func_82904160(void) {
 
 #ifdef VERSION_US
 extern void BgStage_DrawFrame(void);
-extern void func_829060BC(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
 extern void func_82907274(s32);
-extern void func_82904160(void);
 extern void func_80008648(void);
 void func_82904208(void) {
     BgStage_DrawFrame();
@@ -638,110 +586,6 @@ void func_82904554(void) {
 }
 
 #ifdef VERSION_US
-typedef struct S1_unk_D_86002F58_004_000_010_024 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ char unk02[0x6];
-    /* 0x08 */ struct S1_unk_D_86002F58_004_000_004* unk_08;
-} S1_unk_D_86002F58_004_000_010_024;
-typedef union S1_arg1_func_80010CA8 {
-    struct {
-        /* 0x00 */ s16 unk_00;
-        /* 0x02 */ s8 unk_02;
-        /* 0x03 */ s8 unk_03;
-    };
-    u32 raw;
-} S1_arg1_func_80010CA8;
-typedef struct S1_unk_D_86002F58_004_000_010 {
-    /* 0x00 */ u8 configFlags; // PokeIcon_AllocFramebuffers's arg0: bit0=frame-load enabled, bit1=background-load enabled, bit2=double-buffered, bit3=quad-buffered
-    /* 0x01 */ u8 pendingFlags; // bit0=frame load pending, bit1=background load pending (PokeIcon_RequestFrameLoad/RequestBackgroundLoad/ApplyLoadResult)
-    /* 0x02 */ u8 activeVariant; // index into framebuffers[], flipped by configFlags bit2 in PokeIcon_RequestFrameLoad
-    /* 0x04 */ s32 framebuffers[1]; // declared size undersells - up to 5 entries when configFlags bit3 is set (PokeIcon_AllocFramebuffers)
-    /* 0x08 */ char pad8[0x10];
-    /* 0x18 */ s32 backgroundBuffer; // PokeIcon_RequestBackgroundLoad's poolPtr
-    /* 0x1C */ s32 frameResultSize; // PokeIcon_ApplyLoadResult's case 1: poolSize
-    /* 0x20 */ s32 backgroundResultSize; // case 2: poolSize
-    /* 0x24 */ S1_unk_D_86002F58_004_000_010_024* lastLoadedFragment; // case 1: result; PokeIcon_RequestFrameLoad reuses the load if this matches the requested species
-    /* 0x28 */ s32 backgroundResult; // case 2: result
-    /* 0x2C */ S1_arg1_func_80010CA8 colorAdjust; // cached alongside lastLoadedFragment for the reuse check
-    /* 0x30 */ OSMesgQueue frameQueue;
-    /* 0x48 */ OSMesg frameMsgBuf;
-    /* 0x4C */ char pad4C[0x4];
-    /* 0x50 */ OSMesgQueue backgroundQueue;
-    /* 0x68 */ OSMesg backgroundMsgBuf;
-    /* 0x6C */ char pad6C[0x4];
-} S1_unk_D_86002F58_004_000_010;
-typedef struct S1_unk_D_86002F58_004_000_004 {
-    /* 0x00 */ struct S1_unk_D_86002F58_004_000_004* unk_00[4];
-    /* 0x10 */ struct S1_unk_D_86002F58_004_000_00C* unk_10;
-    /* 0x14 */ S1_unk_D_86002F58_004_000_010* unk_14;
-} S1_unk_D_86002F58_004_000_004;
-typedef struct S1_unk_D_86002F58_004_000_00C_028 {
-    /* 0x00 */ char pad0[4];
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ char pad6[6];
-    /* 0x0C */ s32* unk_0C;
-    /* 0x10 */ s32* unk_10;
-} S1_unk_D_86002F58_004_000_00C_028;
-typedef S1_unk_D_86002F58_004_000_00C_028* (*S1_unk_D_86002F58_004_000_00C_028_func)(s32, s32);
-typedef struct S1_unk_D_86002F58_004_000_00C {
-    /* 0x00 */ S1_unk_D_86002F58_004_000_004 unk_00;
-    /* 0x18 */ char unk_18[0x10];
-    /* 0x28 */ S1_unk_D_86002F58_004_000_00C_028_func unk_28;
-} S1_unk_D_86002F58_004_000_00C;
-typedef struct S1_unk_D_86002F58_004_000_000 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ struct S1_unk_D_86002F58_004_000_000* unk_04;
-    /* 0x08 */ struct S1_unk_D_86002F58_004_000_000* unk_08;
-    /* 0x0C */ S1_unk_D_86002F58_004_000_00C* unk_0C;
-    /* 0x10 */ S1_unk_D_86002F58_004_000_010* unk_10;
-    /* 0x14 */ s32 unk_14;
-} S1_unk_D_86002F58_004_000_000;
-typedef struct S1_Vec3s {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 z;
-} S1_Vec3s;
-typedef struct S1_Vec3f {
-    /* 0x0 */ f32 x;
-    /* 0x4 */ f32 y;
-    /* 0x8 */ f32 z;
-} S1_Vec3f;
-typedef union S1_Color_RGBA8_u32 {
-        u8 r, g, b, a;
-    u32 rgba;
-} S1_Color_RGBA8_u32;
-typedef struct S1_unk_D_86002F58_004_000_040_004 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk02[0x2];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ u32 unk_0C;
-    /* 0x10 */ u32 unk_10;
-    /* 0x14 */ u32 unk_14;
-    /* 0x18 */ u32 unk_18;
-} S1_unk_D_86002F58_004_000_040_004;
-typedef struct S1_unk_D_86002F58_004_000_040 {
-    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x10 */ char unk10[0x2];
-    /* 0x12 */ u16 unk_12;
-} S1_unk_D_86002F58_004_000_040;
-typedef struct S1_unk_D_86002F58_004_000_054_004 {
-    /* 0x02 */ char unk_02[0x2];
-    /* 0x0C */ void* unk_0C;
-    /* 0x10 */ void* unk_10;
-} S1_unk_D_86002F58_004_000_054_004;
-typedef struct S1_unk_D_86002F58_004_000_054 {
-    /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
-    /* 0x08 */ s16 unk_08;
-} S1_unk_D_86002F58_004_000_054;
-typedef float S1_MtxF_t[4][4];
 typedef union {
     S1_MtxF_t mf;
         float xx, yx, zx, wx,
@@ -749,9 +593,6 @@ typedef union {
               xz, yz, zz, wz,
               xw, yw, zw, ww;
 } S1_MtxF;
-typedef struct S1_unk_D_86002F58_004_000_0A8 {
-    /* 0x04 */ S1_Vec3f unk_04;
-} S1_unk_D_86002F58_004_000_0A8;
 typedef struct S1_unk_D_86002F58_004_000 {
     /* 0x000 */ S1_unk_D_86002F58_004_000_000 unk_000;
     /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
@@ -862,8 +703,6 @@ void func_82904794(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_829046A8(void);
-extern void func_82904794(void);
 extern void func_800226C0(s32);
 void func_82904824(void *arg0) {
     ((u8 *)arg0)[5] &= 0xFFFE;
@@ -881,9 +720,6 @@ void func_82904824(void *arg0) {
 
 /* mkdraft:func_829048A0 begin */
 #include "global.h"
-typedef struct {
-    f32 unk_00[4];
-} Vec4;
 
 extern Vec4 D_829120A8;
 extern void func_800226C0(s32);
@@ -1023,8 +859,6 @@ void func_82904D78(s32 arg0) {
 #ifdef VERSION_US
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_82907188(void);
-extern void func_829043B4(u8 *);
 void func_82904E9C(u8 *arg0) {
     s16 limit;
     s32 hit;
@@ -1053,11 +887,7 @@ void func_82904E9C(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82906680(void *);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_82903298(void *);
-extern void func_8290351C(void);
-extern void func_829043B4(u8 *);
 extern u8 D_82919D48;
 void func_82904F78(u8 *arg0) {
     s32 active;
@@ -1094,7 +924,6 @@ void func_82904F78(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_829043B4(u8 *);
 void func_82905078(u8 *arg0) {
     s32 active;
 
@@ -1110,10 +939,6 @@ void func_82905078(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82904F78(u8 *);
-extern void func_829048A0(void *);
-extern void func_82904C28(void *);
-extern void func_82906748(void *);
 void func_829050C8(void *arg0) {
     switch (*(u16 *)((u8 *)arg0 + 0x1068)) {
         case 0:
@@ -1232,8 +1057,6 @@ void func_829051AC(void) {
 
 #ifdef VERSION_US
 extern void func_80064D28(void);
-extern void func_829050C8(void *);
-extern void func_82904208(void);
 void func_829053F8(void) {
     s32 var_s0;
     var_s0 = 1;
@@ -1252,8 +1075,6 @@ void func_829053F8(void) {
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 extern void func_80064D28(void);
-extern void func_82904208(void);
-extern void func_829050C8(void *);
 void func_82905488(void) {
     s32 i;
 
@@ -1342,13 +1163,9 @@ extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void main_pool_pop_state(s32);
-extern void func_829054F8(void);
-extern void func_829051AC(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern void func_829053F8(void);
-extern void func_82905488(void);
 s32 func_829056A4(void *arg0, void *arg1) {
     s32 sp24;
     main_pool_push_state(0x434150);

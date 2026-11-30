@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment51.h"
 
 
 #ifdef VERSION_US
@@ -124,11 +125,6 @@ extern u8 *D_863075D8;
 extern s32 func_87F026E8(s32, void *);
 extern void func_86304318(f32, f32, f32, f32, u8);
 
-typedef struct unk_func_863043E4 {
-    f32 x;
-    f32 y;
-    f32 z;
-} unk_func_863043E4;
 
 
 

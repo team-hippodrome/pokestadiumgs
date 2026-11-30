@@ -1,47 +1,14 @@
 #include "global.h"
+#include "fragment29.h"
 
 
 #ifdef VERSION_US
-typedef struct { u8 pad0[4]; s16 mode; u8 pad6[2]; s32 status; u8 padC[4]; u16 x; u16 alt; s16 out; } Fragment29Node;
-typedef struct { u8 pad0[8]; u16 flags; } Fragment29Input;
 
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} F29TextMask;
 
-typedef struct {
-    u8 reserved[8];
-    s16 x, y;
-    u16 width, height;
-    s32 anchor;
-} F29Rect;
 
-typedef struct {
-    s16 x, y;
-    s32 align;
-    u8 **strings;
-    u16 count, width;
-    s32 font;
-    s16 spacingX, spacingY, left, right, top, bottom;
-    s32 constrain;
-} F29TextLayout;
-typedef struct {
-    u8 **strings;
-    u16 count;
-    u8 unk_06[10];
-} unk_func_880036CC_list;
-typedef struct {
-    s32 unk_00;
-    unk_func_880036CC_list lists[2];
-    s32 font;
-    s16 spacingX, spacingY;
-    u16 width, total_width;
-} unk_func_880036CC;
 
 extern u8 D_8800ED50[];
 extern void func_880046EC(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32*,s32*,s32*,s32*,u8,u8,void*);
-extern void func_880036CC(F29Rect*,u8*);
 extern void func_80044424(s16,s16,s16,s16,s16,s16,s16,s16,s32,s32);
 
 extern s32 func_88002958(u8 **, u16, s32, s16);
@@ -451,7 +418,6 @@ void func_88003480(s32 mode, u16 width, u16 height, s16 *x, s16 *y) {
     }
 }
 
-extern s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3);
 void func_88003534(F29Rect *rect, F29TextLayout *text) {
     s16 excessX, excessY;
 

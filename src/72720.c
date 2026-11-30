@@ -1,4 +1,5 @@
 #include "global.h"
+#include "72720.h"
 
 
 #ifdef VERSION_US
@@ -24,20 +25,8 @@ s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
     return base + offset + 4;
 }
 
-typedef struct {
-    u8 bytes[0x58];
-} CopyFillDstRecord;
 
-typedef struct {
-    u8 bytes[0x18];
-} CopyFillSrcRecord;
 
-typedef struct {
-    u8 unk00[4];
-    u8 count;
-    u8 unk05[3];
-    CopyFillSrcRecord records[1];
-} CopyFillInput;
 
 void func_80071E48(void *, void *);
 void func_80071BB8(CopyFillDstRecord *arg0, CopyFillInput *arg1) {

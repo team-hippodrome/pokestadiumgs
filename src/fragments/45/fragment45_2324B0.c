@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment45.h"
 
 
 #ifdef VERSION_US
@@ -8,11 +9,6 @@ const char D_8AB11BC4[] = "player[%d] otetuki_flg = %d  otetuki_cnt = %d\n";
 const char D_8AB11BF4[] = "[%2d] operator %d  result %d\n";
 const char D_8AB11C14[] = "all_miss_flg == true\n";
 
-typedef struct TextMode8AnswerRow {
-    u8 unk_00[144];
-    s16 delay_frames;
-    s16 correct_chance;
-} TextMode8AnswerRow;
 extern s16 D_8AB17238;
 extern u16 func_8AB023EC(u32);
 extern s32 func_80001FF0(void);
@@ -125,7 +121,6 @@ s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
 
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00B98(u8 *, u32);
-extern void func_8AB004E0(void);
 extern s16 D_8AB12690;
 extern void *D_8AB11D00;
 extern u8 *D_8AB12688;
@@ -409,7 +404,6 @@ s32 func_8AB0E1FC(void) {
     return func_8AB0E21C(0);
 }
 
-extern void func_8AB04AE4(void);
 extern s32 StageContext_GetFadeMode(void);
 extern s32 func_8AB0E4BC(s32);
 s32 func_8AB0E21C(s32 arg0) {
@@ -471,7 +465,6 @@ extern s32 func_8004C54C(s32, s32);
 extern s32 func_8004C874(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00B98(u8 *, u32);
-extern void func_8AB004E0(void);
 extern void func_8AC063AC(void *, u16);
 extern s32 func_8AB0E4BC(s32);
 s32 TextMode8_HandlePromptState(s32 phase) {
@@ -559,7 +552,6 @@ s32 func_8AB0E4BC(s32 arg0) {
     return sp1C;
 }
 extern s32 func_8004C594(s32, s32);
-extern void func_8AB00478(void);
 extern s32 func_8AB0EF44(s32 arg0);
 s32 TextMode8_HandlePrePromptState(s32 phase) {
     s32 i;
@@ -663,10 +655,7 @@ extern void TextRow_SetOrangeState(s16);
 extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
 extern void func_8AB03DFC(s16, s16);
-extern void func_8AB04038(void);
-extern void TextHighlight_AnimateScales(void);
 extern void func_8AB0D4A4(void);
-extern void func_8AB0E9D8(u8 *arg0);
 void TextMode8_HandleAnswerInput(void) {
     u32 row_address;
     s32 i;
@@ -794,14 +783,8 @@ s32 func_8AB0EED8(s32 arg0) {
     return result;
 }
 
-extern void func_8AB03394(void);
-extern void TextChoice_ShuffleAndRefresh(void);
-extern void TextMode8_InitCpuAnswerSettings(void);
 extern void _bzero(void *, s32);
-extern void TextPanels_UpdateVisibility(void);
 extern s32 func_8004C594(s32, s32);
-extern void TextMode8_HandleAnswerInput(void);
-extern s32 TextMode8_RevealPromptText(void);
 extern s32 func_8AB0F0A8(s32);
 extern s32 TextMode8_HandleRowCleanupState(s32);
 s32 func_8AB0EF44(s32 arg0) {
@@ -847,8 +830,6 @@ s32 func_8AB0EF44(s32 arg0) {
 
 /* mkdraft:func_8AB0F0A8 begin */
 extern s16 D_8AB1269C;
-extern void func_8AB01728(void);
-extern void TextMode8_HandleAnswerInput(void);
 extern s32 func_80001FF0(void);
 extern void func_8AB00BA4();
 extern s32 TextMode8_HandleRowCleanupState(s32);
@@ -907,7 +888,6 @@ void func_8AB0F29C(u8 *arg0, s32 arg1) {
 }
 
 extern void func_8AB0F29C(u8 *, s32);
-extern void TextHighlight_AnimateScales(void);
 extern s32 func_80001FF0(void);
 extern void func_8AB00BA4(s32, s32, s32);
 extern s32 func_8AB0F484(s32);
@@ -959,9 +939,7 @@ s32 TextMode8_HandleRowCleanupState(s32 phase) {
     return result;
 }
 
-extern void func_8AB01FBC(void);
 extern void func_8AB03ED4(void);
-extern void func_8AB012A4(void);
 extern s32 TextMode8_HandlePrePromptState(s32);
 s32 func_8AB0F484(s32 arg0) {
     s32 result = 0x2B;
@@ -985,7 +963,6 @@ s32 func_8AB0F484(s32 arg0) {
 
 extern void func_8AB00BA4(s32, s32, s32);
 extern void Audio_PlayDefaultSound(u16);
-extern void TextHighlight_AnimateScales(void);
 extern s32 func_8AB0F5F8(s32);
 s32 func_8AB0F518(s32 arg0) {
     s16 *counter = &D_8AB17248;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -16,12 +17,6 @@ struct S1_unk_D_843C2C00_064 {
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ s16 unk_0A;
 };
-typedef struct {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} S1_Color_RGBA8;
 struct S1_unk_D_843C2C00_024 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ s32 unk_04;
@@ -77,55 +72,10 @@ struct S1_DoubleTextureTrail {
     /* 0x0B0 */ S1_unk_D_843C2C00_0B0 unk_0B0[10];
 };
 // Four 0x41C-byte streams, each retaining fifteen current/previous samples.
-typedef struct { f32 x, y, z; } AnchorTrailVec3f;
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    AnchorTrailVec3f position;
-    AnchorTrailVec3f velocity;
-    f32 previous_scale;
-    f32 previous_angle;
-    AnchorTrailVec3f previous_position;
-    AnchorTrailVec3f previous_velocity;
-} AnchorTrailSample;
-typedef struct {
-    s16 active, age, lifetime, direction;
-    u8 color[3];
-    f32 scale_limit;
-    f32 angle_step;
-    Vtx *vertices;
-    u8 *particle;
-    AnchorTrailSample samples[15];
-    f32 marker_scale;
-} AnchorTrailStream;
 // GS adds a live scalar at 0x0C before the pool node's position.
 //@src/fragments/79/fragment79_3C60B0.c
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    f32 unk0C;
-    AnchorTrailVec3f position;
-    AnchorTrailVec3f velocity;
-    AnchorTrailVec3f acceleration;
-    f32 previous_scale;
-    AnchorTrailVec3f previous_position;
-    AnchorTrailVec3f previous_velocity;
-} TrailPoolSample;
-typedef struct {
-    s16 active, age, unk004, unk006, unk008;
-    u8 color[3];
-    f32 unk010, unk014, unk018;
-    u8 unk01C[4];
-    Vtx *vertices;
-    AnchorTrailVec3f unk024;
-    u8 unk030[16];
-    TrailPoolSample samples[10];
-} TrailPoolRecord;
 extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
-extern s32 BattleAnim_GetSecondaryOwnerSpecies(void);
 extern u8 *func_84109B88(AnchorTrailVec3f, u8);
 extern void func_84109BA4(u8 *, AnchorTrailVec3f);
 

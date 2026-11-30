@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment48.h"
 
 
 #ifdef VERSION_US
-typedef u8 *(*Func87C01730Callback)(s32, s32);
 u8 *func_87C01730(void **arg0) {
     u8 *entry = *(u8 **)((u8 *)*arg0 + 0xC);
     if (entry != NULL) {
@@ -75,12 +75,6 @@ f32 func_87C018C8(void) {
     return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
 }
 
-typedef struct {
-    s16 unk_00;
-    u8 unk_02[2];
-    s32 unk_04;
-    f32 unk_08;
-} unk_func_87C01910;
 
 extern f32 MathUtil_Random_ZeroOne(void);
 
@@ -100,7 +94,6 @@ void func_87C01910(void *arg0) {
     }
 }
 
-extern void func_87C01910(void *);
 void func_87C019B0(u8 *arg0, s16 arg1) {
     *(s16 *)(arg0 + 0x14) = arg1;
     func_87C01910(arg0);
@@ -131,9 +124,6 @@ s32 func_87C019DC(void *arg0) {
     return 1;
 }
 
-extern s32 func_87C01FE0(void **arg0, s32 arg1);
-extern s32 func_87C02010(void **arg0, s32 arg1);
-extern s32 func_87C02040(void **arg0, s32 arg1);
 
 
 void func_87C01A90(u8 *arg0) {
@@ -225,7 +215,6 @@ void func_87C01CBC(u8 *player) {
 }
 /* mkdraft:func_87C01CBC end */
 
-extern void func_87C019B0(u8 *arg0, s16 arg1);
 void func_87C01DB8(u8 *arg0, s32 arg1, s32 arg2) {
     s32 original;
 
@@ -263,7 +252,6 @@ void func_87C01E30(void *arg0, void *arg1, s32 arg2) {
     }
 }
 
-s32 func_87C01FE0(void **arg0, s32 arg1);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -312,7 +300,6 @@ f32 func_87C01F78(u8 *arg0) {
     return *(f32 *)(arg0 + 0xC);
 }
 
-extern u8 *func_87C01730(void **);
 s32 func_87C01F80(void **arg0) {
     u8 *state = func_87C01730(arg0);
     s32 result;

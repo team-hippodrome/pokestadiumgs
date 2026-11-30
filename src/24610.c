@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include "24610.h"
 
 #ifdef VERSION_US
 

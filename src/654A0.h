@@ -1,0 +1,29 @@
+#ifndef _654A0_H_
+#define _654A0_H_
+
+#include "global.h"
+
+#ifdef VERSION_US
+
+typedef struct unk_func_80064AC8 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+} unk_func_80064AC8; // size = 4
+
+#endif
+
+
+/* Function prototypes */
+#ifdef VERSION_US
+s32 func_800648B8(u8 arg0);
+s32 func_80064940(u8 arg0);
+s32 func_80064980(u8 arg0);
+void func_800649E0(void);
+void func_80064A10(u8 arg0, u8 arg1);
+void func_80064AC8(void);
+void func_80064B84(u8 arg0);
+#endif
+
+#endif // _654A0_H_

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment51.h"
 
 
 #ifdef VERSION_US
@@ -37,10 +38,6 @@ s32 func_86304920(f32 point_x, f32 point_z, f32 first_x, f32 first_z,
 }
 /* mkdraft:func_86304920 end */
 
-typedef struct unk_func_86304ACC {
-    f32 x;
-    f32 y;
-} unk_func_86304ACC;
 
 extern f32 func_87D0059C(f32 *, f32 *);
 

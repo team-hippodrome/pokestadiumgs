@@ -1,19 +1,9 @@
 #include "global.h"
+#include "fragment32.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    s16 x;
-    s16 y;
-    u16 width;
-    u16 height;
-} Bounds_88305B30;
 
-typedef struct {
-    u8 unused[6];
-    Bounds_88305B30 current;
-    Bounds_88305B30 initial;
-} State_88305B30;
 
 void func_88305B30(State_88305B30 *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4) {
     arg0->current.x = arg1;
@@ -29,24 +19,12 @@ void func_88305B30(State_88305B30 *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4)
 // the two boxes that func_8830639C reads at 0x6 and func_88305B30 fills at 0x6
 // and 0xE. The fields span 4 + 1 + 1 + 8 + 8 = 22 bytes, padded to the 0x18
 // stride.
-typedef struct {
-    s32 state;
-    u8 unk_04;
-    s8 progress;
-    Bounds_88305B30 current;
-    Bounds_88305B30 initial;
-} unk_func_88305CA8;
 
 /* The animation state at 0x88308E30: the frame count (D_88308E30) and the four
  * nodes (D_88308E38). linker_scripts/us/datamig_bss.ld pins this object's .data
  * there. func_88305B84 uses this definition: IDO's assembler shares one lui
  * across the first node's stores only for a symbol defined in this file, and
  * because the count is in the same object IDO reloads it after each node store. */
-typedef struct F32AnimState {
-    /* 0x00 */ s8 frames;
-    /* 0x01 */ u8 unk_01[7];
-    /* 0x08 */ unk_func_88305CA8 nodes[4];
-} F32AnimState; // size = 0x68
 
 static F32AnimState sAnimState = { 0 };
 
@@ -190,11 +168,6 @@ void func_88305CA8(void) {
 }
 /* mkdraft:func_88305CA8 end */
 
-typedef struct unk_D_88308E38 {
-    s32 unk_00;
-    u8 unk_04;
-    u8 unk_05[19];
-} unk_D_88308E38;
 
 extern u8 D_88308E38;
 
@@ -307,7 +280,6 @@ extern s32 func_886000F0(u16 species);
 extern void func_88001C24(void *arg0, u16 arg1, u8 arg2);
 extern void func_88001D0C(void *arg0);
 extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
-extern void func_88306E18(s32 arg0);
 extern void func_88306430(void);
 
 
@@ -416,7 +388,6 @@ extern u16 D_88308DF8;
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
-extern void func_88300230(u16 species);
 extern u8 func_88307AD0(s32 list, s8 offset);
 extern s32 func_886000F0(u16 species);
 

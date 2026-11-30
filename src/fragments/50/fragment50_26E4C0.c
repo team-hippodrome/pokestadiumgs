@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment50.h"
 
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z; } GeometryVec3;
 extern GeometryVec3 *func_80035A10(GeometryVec3 *);
 
 s32 Geometry_IsPointInTriangleXZ(f32 point_x, f32 point_z, f32 first_x, f32 first_z, f32 second_x, f32 second_z, f32 third_x, f32 third_z) {

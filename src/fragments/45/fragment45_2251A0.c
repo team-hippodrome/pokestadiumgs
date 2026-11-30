@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment45.h"
 
 
 #ifdef VERSION_US
@@ -127,7 +128,6 @@ void func_8AB0026C(s16 arg0, s16 arg1) {
 
 #ifdef VERSION_US
 extern u8 D_8AB12F00[];
-extern s32 func_8AB0019C(void);
 extern s16 func_8AB001D8(s16 arg0);
 s32 func_8AB002F8(s16 arg0, s16 arg1)
 {
@@ -181,7 +181,6 @@ extern u8 D_8AB14D08[]; extern u8 D_8AB154D8[]; extern u8 D_8AB15CA8[]; extern v
 #endif
 
 #ifdef VERSION_US
-typedef struct Copy34 { s32 words[13]; } Copy34;
 extern Copy34 D_8AB11130;
 extern Copy34 D_8AB110FC;
 extern Copy34 D_8AB11060;
@@ -237,12 +236,6 @@ void func_8AB005B0(void) {
 #ifdef VERSION_US
 // Pulsing colour at 0x8AB16520 (pinned in datamig_bss.ld). It is defined
 // here so as1 shares one `lui $at` across the stores to r, g and b.
-typedef struct Fragment45Color {
-    /* 0x0 */ u8 unk_0;
-    /* 0x1 */ u8 r;
-    /* 0x2 */ u8 g;
-    /* 0x3 */ u8 b;
-} Fragment45Color;
 static Fragment45Color sColor;
 // Every 30 frames the colour restarts from a new base (white, then pink,
 // then yellow) and drifts by a per-channel step on the frames in between.
@@ -648,7 +641,6 @@ void func_8AB01728(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct TextCallbackColorBytes { u8 bytes[4]; } TextCallbackColorBytes;
 extern void func_800504BC(s16 *);
 void TextNumber_DrawCallback(s32 phase, void *record) {
     u8 *node;
@@ -952,7 +944,6 @@ u16 func_8AB023EC(u32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct TextChoiceNodeCopy { s32 unk_words[12]; u16 archive; u16 entry; } TextChoiceNodeCopy;
 extern u8 D_8AB14268[];
 extern u8 D_8AB14458[];
 extern void *func_8004C8A0(void *, s32, s32, s32);
@@ -1460,8 +1451,6 @@ extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 HAL_Strcmp(const s8 *, const s8 *);
-typedef struct { u16 a; u16 b; } P2;
-typedef struct { u8 pad0[4]; s16 a; s16 b; u8 pad8[0x8C]; } F45Row;
 static F45Row sRows[4] = { 0 };
 static u8 sRowsTail[0x14670 - 0x12F00] = { 0 };
 void func_8AB03394(void) {
@@ -1863,11 +1852,6 @@ extern void func_80035700(u32);
 extern void _bzero(void *, s32);
 extern u8 D_8AB12F00[];
 extern void func_8AC00DE8(void);
-extern void *func_8AB05B88(void);
-extern void *func_8AB0F87C(void);
-extern void *func_8AB080A0(void);
-extern void *func_8AB0A950(void);
-extern void *func_8AB0D5F4(void);
 extern void *func_8AC06D8C(void *, u32, ...);
 extern void func_8AC06400(void *, void *);
 extern u8 D_8AB14458[], D_8AB14468[], D_8AB144E0[], D_8AB14558[], D_8AB145D0[];
@@ -1885,7 +1869,6 @@ extern void *func_8AB0B52C(void);
 extern void *func_8AB0E1FC(void);
 extern s16 D_8AB1418C, D_8AB1418E, D_8AB12690, D_8AB14668;
 extern void func_8AB03CE8(void);
-typedef struct { void *obj[4]; u8 panel[4][0x78]; } PanelSet;
 extern void *D_8AB1266C;
 extern void *D_8AB12670;
 extern void *D_8AB12674;
@@ -2116,7 +2099,6 @@ extern void func_8AB08B14(s32);
 extern void func_8AB0B3F4(s32);
 extern void func_8AB0FF40(s32);
 extern void TextMode8_DrawState(s32);
-extern void TextInterface_DrawMarkers(void);
 extern s16 D_8AB1418C;
 extern s16 D_8AB1418E;
 extern u32 D_8AB11D08;
@@ -2343,7 +2325,6 @@ extern void func_800251F8(s32);
 extern void func_8002602C(void);
 extern void func_80051D64(s32, s32);
 extern s32 func_80054E48(s32);
-extern void func_8AB04210(void);
 s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     s32 index;
     s32 stage;

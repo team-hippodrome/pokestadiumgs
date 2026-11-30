@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include "audio_cue_dispatch.h"
 
 #ifdef VERSION_US
 

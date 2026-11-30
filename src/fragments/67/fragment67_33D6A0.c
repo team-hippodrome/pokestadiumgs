@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
@@ -36,12 +37,7 @@ void func_82900C04(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 
-typedef struct {
-    /* 0x00 */ s32 temp;
-    /* 0x04 */ Func80041FA0State state;
-} Func82900C40Frame;
 
 extern void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3);
 extern void func_8003F114();
@@ -79,15 +75,6 @@ void func_82900C40(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct Fragment67CameraPreset {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ f32 z;
-    /* 0x0C */ s16 pitch;
-    /* 0x0E */ s16 yaw;
-    /* 0x10 */ f32 dist;
-    /* 0x14 */ u8 unk_14[8];
-} Fragment67CameraPreset; // size = 0x1C
 extern Fragment67CameraPreset D_82911B80[];
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_800371B4(void *, void *, f32, s16, s32);
@@ -277,9 +264,7 @@ s32 func_829012E4(void) {
 #ifdef VERSION_US
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
-extern void func_82900E54(void);
 extern void func_82900E98(void);
-extern void func_82900F80(void);
 void func_829013F8(void) {
     extern s32 D_829188A4;
     D_829188A0 = *(void **)((u8 *)(u32)D_829188A4 + 0xC);
@@ -307,7 +292,6 @@ void func_829014F4(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_829014F4(void);
 extern void func_82900C04(s32);
 void func_82901510(u8 *arg0) {
     D_829188EC = 1;
@@ -319,7 +303,6 @@ void func_82901510(u8 *arg0) {
 
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
-extern void func_829000A0(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_82900AFC(s16, s16, u16, u16, s32);
 extern void func_82900254(s16, s16, u16, u16, s16, s16, s16, s16);
@@ -453,9 +436,6 @@ extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
 extern s32 func_800061EC(void);
 extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_82901A6C(void);
-extern void func_829016B0(void);
-extern void func_82901AE0(void);
 extern void func_80008648(void);
 extern Gfx *D_800D0510;
 void func_82901BA8(void) {
@@ -625,9 +605,6 @@ void func_82902260(void) {
 }
 
 #ifdef VERSION_US
-extern void func_82901C98(void);
-extern void func_82901DD4(void);
-extern void func_82902024(void);
 void func_82902268(void) {
     switch (D_82918899) {
     case 0:
@@ -648,9 +625,6 @@ void func_82902268(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_829022E8 begin */
-extern void func_8290102C(void);
-extern void func_829011D0(void);
-extern void func_82900FDC(void);
 extern void func_8002596C(s32);
 extern void func_80025ACC(s32);
 
@@ -721,7 +695,6 @@ void func_829022E8(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_829022E8(s32 arg0);
 
 void func_82902554(void) {
     switch (D_82918858) {
@@ -754,7 +727,6 @@ void func_82902554(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82902268(void);
 void func_8290260C(void) {
     func_82902554();
     func_82902268();
@@ -785,8 +757,6 @@ void func_8290263C(void) {
 
 #ifdef VERSION_US
 extern void func_80064D28(void);
-extern void func_8290260C(void);
-extern void func_82902634(void);
 extern void func_82901BA8(void);
 void func_82902694(void) {
     if (D_829188EC != 0) {

@@ -1,20 +1,11 @@
 #include "global.h"
+#include "fragment78.h"
 
 
 #ifdef VERSION_US
 // Hex number editor state, laid out like the numeric view of fragment77's
 // F77EditorState; func_8F90083C clamps the entered value (words[5]) to 0-255.
 //@src/fragments/77/fragment77_code.c
-typedef union {
-    s32 words[9];
-    struct {
-        u16 geometry[4];
-        s16 selected;
-        u16 last;
-        s8 digits[8];
-        s32 value;
-    } numeric;
-} F78EditorState;
 extern F78EditorState D_8F911650;
 
 /* mkdraft:func_8F900020 begin */
@@ -129,7 +120,6 @@ void func_8F900594(void) {
     *(&D_8F901630 + D_8F91163C) = (s8) D_8F911664;
 }
 
-extern void func_8F900574(void);
 void func_8F9005B4(void) {
     s32 value;
     s32 index;
@@ -209,9 +199,6 @@ s32 func_8F900690(void) {
     return result;
 }
 
-extern s32 func_8F900690(void);
-extern void func_8F9000D0(void);
-extern void func_8F900594(void);
 s32 func_8F90083C(void) {
     s32 sp1C;
     s32 var_v0;
@@ -461,7 +448,6 @@ u16 func_8F900A6C(s32 arg0) {
 /* mkdraft:func_8F900A6C end */
 
 extern u16 func_8F900A6C(s32);
-extern s32 func_8F9009E8(void);
 extern s32 D_80087200;
 s32 func_8F900F14(void) {
     s32 result = 1;
@@ -496,7 +482,6 @@ s32 func_8F900F14(void) {
     return result;
 }
 
-extern void func_8F9005B4(void);
 extern u16 func_8F900A6C(s32);
 extern s32 D_80087200;
 s32 func_8F901078(void) {
@@ -578,9 +563,6 @@ s32 func_8F901078(void) {
 
 extern void func_80064D28(void);
 extern void func_8F900284(void);
-extern s32 func_8F900F14(void);
-extern s32 func_8F901078(void);
-extern s32 func_8F90083C(void);
 extern void func_80008648(void);
 void func_8F90132C(void) {
     s32 var_s0;
@@ -633,7 +615,6 @@ extern void func_8F9013E4(s32);
 extern void func_80008514(s32);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_8F90132C(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);

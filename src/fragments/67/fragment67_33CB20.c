@@ -1,10 +1,9 @@
 #include "global.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
 extern void func_82902808(s32 arg0, s32 arg1);
-extern s32 func_829056A4(void *arg0, void *arg1);
-extern s32 func_82908A54(s32 arg0, s32 arg1);
 extern void func_8290FB3C(s32 arg0, s32 arg1);
 extern void func_8291199C(s32 arg0, s32 arg1);
 
@@ -64,7 +63,6 @@ void func_829001E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 /* mkdraft:func_82900254 begin */
 extern Gfx D_80094DE0[];
 extern Gfx *D_800D0510;
-extern void func_82900168(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 
 // Paints the window (arg4, arg5, arg4+arg6, arg5+arg7) minus the box
 // (arg0, arg1, arg0+arg2, arg1+arg3) as eight clamped fill rectangles: the

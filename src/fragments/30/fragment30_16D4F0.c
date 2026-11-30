@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment30.h"
 
 
 #ifdef VERSION_US
@@ -32,13 +33,6 @@ void func_8810009C(s32 arg0, s32 arg1) {
     *(u16 *)(D_88104E80 + 2) = arg1;
 }
 
-typedef struct unk_func_881000B8 {
-    s16 unk_00;
-    s16 unk_02;
-    u8 unk_04;
-    u8 unk_05;
-    u8 unk_06;
-} unk_func_881000B8;
 
 void func_881000B8(void) {
     if ((((unk_func_881000B8*)D_88104E80)->unk_00 == 3) &&
@@ -95,8 +89,6 @@ void func_8810013C(void *arg0, void *arg1, s32 arg2)
 extern s32 func_80001FF0(void);
 extern u32 Credits_RandomRange(u32 arg0);
 extern s32 Input_GetRepeatedDPad(void);
-extern s32 func_881035C0(u8 arg0);
-extern s32 func_88104730(u8 arg0);
 extern void func_800226C0(s32 arg0);
 extern s32 D_880068B4;
 
@@ -398,13 +390,6 @@ extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, 
 // Eight-byte header of a texture returned by func_8004C990; same layout as
 // TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 // Draws the texture in two half-height bands, centered on (center_x, center_y) and scaled
 // by scale. Each band is loaded by func_800459AC and covered by one textured rectangle of
@@ -748,16 +733,6 @@ extern s32 func_88A00248(u32, u8 *, u8 *, u8 *, s32, s32);
 extern void func_8810009C(s32, s32);
 #define F31_ROUND(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
 
-typedef struct Unk881024F8 {
-    u8 unk00[4];
-    u8 unk04; u8 unk05; u8 unk06; u8 unk07;
-    s8 unk08; u8 unk09; u8 pad0A[2];
-    s32 unk0C; s32 unk10;
-    u8 unk14; u8 unk15; u8 unk16; u8 pad17;
-    s32 unk18; s32 unk1C; s32 unk20; s32 unk24;
-    u8 pad28[0x10];
-    u8 unk38[0xC];
-} Unk881024F8;
 #define ctx ((Unk881024F8 *)D_88104E80)
 s32 func_881024F8(s32 arg0) {
     u32 pool;
@@ -909,7 +884,6 @@ s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
-void func_881023CC(void);                            /* extern */
 M2C_UNK func_881024F8(s32);                         /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */

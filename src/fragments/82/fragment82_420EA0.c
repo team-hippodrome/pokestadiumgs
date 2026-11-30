@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment82.h"
 
 
 #ifdef VERSION_US
@@ -24,41 +25,9 @@ void func_82D000A0(u8 *arg0, u8 arg1) {
     arg0[byteIndex] ^= 1 << (7 - bitIndex);
 }
 
-typedef struct Fragment82DeckEntryFlags {
-    u8 bit7 : 1;
-    u8 bit6 : 1;
-    u8 bit5 : 1;
-    u8 bit4 : 1;
-    u8 bit3 : 1;
-    u8 bit2 : 1;
-    u8 bits1_0 : 2;
-} Fragment82DeckEntryFlags;
-typedef struct Fragment82DeckEntry {
-    u8 unk_00[20];
-    u8 species_mask[32];
-    u16 unk_34;
-    u8 unk_36, unk_37;
-    u16 unk_38;
-    u8 unk_3A[6];
-    Fragment82DeckEntryFlags flags;
-    u8 unk_41[3];
-} Fragment82DeckEntry;
 typedef char Fragment82DeckEntrySizeCheck[
     (sizeof(Fragment82DeckEntry) == 68 && sizeof(Fragment82DeckEntryFlags) == 1) ? 1 : -1];
 
-typedef struct Fragment82StoredDeck {
-    s8 name[20];
-    u8 species_mask[32];
-    u16 unk_34;
-    u8 unk_36, unk_37;
-    u16 unk_38;
-    u8 unk_3A[6];
-    u32 flags;
-} Fragment82StoredDeck;
-typedef struct Fragment82StoredDecks {
-    u8 count, unk_01[3];
-    Fragment82StoredDeck entries[8];
-} Fragment82StoredDecks;
 typedef char Fragment82StoredDeckSizeCheck[
     (sizeof(Fragment82StoredDeck) == 68 && sizeof(Fragment82StoredDecks) == 548) ? 1 : -1];
 
@@ -264,25 +233,12 @@ s32 MenuName_HasNonspace_fragment82(char *text) {
     return 0;
 }
 
-typedef struct Fragment82NameState {
-    u8 kind;
-    s8 selection, digit, secondary_selection;
-    u8 unk_04[2], name_index, name_count;
-    s8 names[9][20];
-} Fragment82NameState;
-typedef struct Fragment82SettingsFlagWord {
-    u32 bits31_27 : 5;
-    u32 flag26 : 1;
-    u32 bits25_0 : 26;
-} Fragment82SettingsFlagWord;
-typedef char Fragment82SettingsFlagsSizeCheck[(sizeof(Fragment82SettingsFlagWord) == 4) ? 1 : -1];
 extern Fragment82SettingsFlagWord D_82D23930;
 extern s8 D_82D238D8[], D_82D238F0[];
 extern void func_887009A0(void);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_82D0087C(void), func_82D0049C(void);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 MenuName_HasNonspace_fragment82(char *text);
 extern void func_82D06B34(u8, u8, s32);
 extern u8 D_82D23D84;
 void DeckName_CommitEdit_fragment82(void) {
@@ -298,26 +254,8 @@ void DeckName_CommitEdit_fragment82(void) {
 
 // Overlay of the fragment-82 menu state at D_82D23830 that reaches past
 // Fragment82NameState's names[9][20] to the settings word at 0x100.
-typedef struct Fragment82SettingsFlagsToggle {
-    u32 bits31_30 : 2;
-    u32 flag29 : 1;
-    u32 bits28_27 : 2;
-    u32 flag26 : 1;
-    u32 bits25_0 : 26;
-} Fragment82SettingsFlagsToggle;
-typedef struct Fragment82DeckMenuState {
-    u8 kind;
-    u8 selection;
-    s8 digit, secondary_selection;
-    u8 unk_04[2], name_index, name_count;
-    s8 names[9][20];
-    u8 unk_BC[4];
-    s8 edit_name[0x40];
-    Fragment82SettingsFlagsToggle settings;
-} Fragment82DeckMenuState;
 
 extern void func_88700364(u32, u8 *, u32);
-extern void func_82D006B8(void);
 
 
 
@@ -574,13 +512,9 @@ s32 func_82D010F4(void) {
 extern u8 D_82D23D84;
 extern u16 D_82D23D88;
 extern void func_800226C0(s32);
-extern s32 func_82D010F4(void);
 extern void func_82D000A0(u8 *, u8);
-extern s32 func_82D00158(u8 *);
-extern void SpeciesMask_Invert_fragment82(u8 *);
 extern void func_82D00590(u8);
 extern void func_82D06B34(u8, u8, s32);
-extern void func_82D00C34(void);
 
 
 
@@ -712,7 +646,6 @@ void func_82D0125C(void)
 }
 
 extern void func_800226C0(s32);
-extern s32 func_82D002CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_82D23D84;
 extern u16 D_82D23D88;
 void func_82D01590(void) {
@@ -797,7 +730,6 @@ void func_82D01590(void) {
 
 extern u8 D_82D23926, D_82D23927;
 extern void func_800226C0(s32);
-extern s32 func_82D002CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_82D23D84;
 extern u16 D_82D23D88;
 void DeckMenu_EditBoundedValue_fragment82(void) {
@@ -864,11 +796,9 @@ void func_82D019D8(void) {
 }
 
 /* mkdraft:func_82D01AAC begin */
-s32 func_82D00158(u8 *arg0);
 extern void func_800226C0(s32);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_82D06B34(u8, u8, s32);
-void DeckEntry_InitDefaults_fragment82(Fragment82DeckEntry *entry);
 extern s8 D_82D238F0[];
 extern u8 D_82D23D84;
 s32 func_8004C594(s32, s32);
@@ -965,7 +895,6 @@ void func_82D01D68(void) {
 
 extern u16 D_82D23D88;
 extern void MenuSelection_StepSkipping_fragment82(s8 *, u8, u8, u8);
-extern void func_82D01AAC(void);
 void func_82D01E4C(void) {
     s32 flags;
 
@@ -997,9 +926,7 @@ void func_82D01EB8(void) {
 }
 /* mkdraft:func_82D01EB8 end */
 
-extern void func_82D01EB8(void);
 extern void func_800226C0(s32);
-extern void func_82D01D68(void);
 extern u8 D_82D23D84;
 extern u16 D_82D23D88;
 void func_82D0201C(void) {
@@ -1049,7 +976,6 @@ void DeckMenu_SwapEntries_fragment82(void) {
 
 extern u16 D_82D23D88;
 extern void MenuSelection_StepSkipping_fragment82(s8 *, u8, u8, u8);
-extern void DeckMenu_SwapEntries_fragment82(void);
 extern void func_800226C0(s32);
 void func_82D022D0(void) {
     MenuSelection_StepSkipping_fragment82(&D_82D23833, 0, ((((u8 *)&D_82D23830)[7] - 1) & 0xFF), ((u8 *)&D_82D23830)[1]);
@@ -1178,7 +1104,6 @@ extern void func_82D0265C(void), func_88700CE4(void);
 extern void func_82D0125C(void), func_82D01590(void), DeckMenu_EditBoundedValue_fragment82(void);
 extern void func_82D01E4C(void), func_82D0201C(void), func_82D022D0(void);
 extern void func_82D02380(void), func_82D023AC(void);
-extern void DeckMenu_HandleSettingsInput_fragment82(void);
 extern u8 D_82D23D84;
 void DeckMenu_DispatchState_fragment82(void) {
     switch (D_82D23D84) {
@@ -1240,7 +1165,6 @@ void func_82D027D4(void) {
 
 extern void func_80008648();
 extern void BgStage_DrawFrame();
-extern void DeckMenu_DispatchState_fragment82(void);
 extern void func_82D027D4();
 extern void func_82D05C90();
 extern void func_82D068A0();
@@ -1256,7 +1180,6 @@ void func_82D0284C(void) {
 }
 
 extern void func_82D06C9C(s32, u8 *);
-extern void DeckMenu_LoadEntries_fragment82(void);
 extern void func_82D06B34(u8, u8, s32);
 extern u8 D_82D2382A;
 extern u8 D_82D23D84;
@@ -1285,12 +1208,9 @@ void func_82D028B8(void) {
 
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
-extern void func_82D028B8(void);
-extern void func_82D06D50(void);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);
 extern s32 _bcmp(const void *, const void *, s32);
-extern void func_82D0284C(void);
 s32 fragment82_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x524C4544);
     func_82D028B8();

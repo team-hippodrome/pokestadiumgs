@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -189,7 +190,6 @@ void func_8410B35C(u8 *arg0, void *arg1, s16 arg2) {
 extern u8 *D_841911E8;
 extern u8 D_8418393C;
 extern u8 D_8418455C;
-extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_8410B35C(u8 *, void *, s16);
@@ -338,7 +338,6 @@ void func_8410B8FC(f32 *arg0, f32 *arg1, s16 arg2) {
 /* mkdraft:func_8410B974 begin */
 extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
-extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern f32 func_8411E1CC(u8 *);
 extern void func_8410B8FC(f32 *, f32 *, s16);
@@ -489,7 +488,6 @@ void func_8410BDA0(u8 *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern u8 *D_841911E8;
-extern u8 *func_8410B330(u8 *);
 extern void func_8410BDA0(u8 *, s32);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_84120BB4(u8 *, s32);
@@ -552,7 +550,6 @@ void func_8410C400(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5) {
 extern u8 *D_841911E8;
 extern u8 D_8418393C;
 extern u8 D_8418455C;
-extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_84120BB4(u8 *, s32);
@@ -597,7 +594,6 @@ void func_8410C544(u8 *arg0, void *arg1, s32 arg2) {
 
 #ifdef VERSION_US
 extern u8 *D_841911E8;
-extern u8 *func_8410B330(u8 *);
 extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
 extern void func_841203B4(u8 *, f32, f32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
@@ -648,7 +644,6 @@ void func_8410C840(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3) {
 extern u8 *D_841911E8;
 extern u8 D_8418393C;
 extern u8 D_8418455C;
-extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_8410B974(u8 *, void *, s16, s32, s32);
@@ -690,7 +685,6 @@ void func_8410C934(u8 *arg0, s32 arg1, s16 arg2) {
 
 #ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
-extern u8 * func_8410B330(u8 *);
 extern void func_8410B974(u8 *, void *, s16, s32, s32);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
@@ -732,7 +726,6 @@ void func_8410CAE4(u8 *arg0, s32 arg1, s16 arg2) {
 /* mkdraft:func_8410CC90 begin */
 extern u8 *D_841911E8;
 extern u8 D_8418393C;
-extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -763,7 +756,6 @@ void func_8410CC90(u8 *arg0, s32 arg1, s16 arg2) {
 extern u8 *D_841911E8;
 extern u8 D_8418393C;
 extern u8 D_8418455C;
-extern u8 *func_8410B330(u8 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern void func_8410B8FC(f32 *, f32 *, s16);
@@ -822,7 +814,6 @@ void func_8410CD3C(u8 *arg0, s32 arg1, s32 arg2) {
 
 #ifdef VERSION_US
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern u8 * func_8410B330(u8 *arg0);
 extern void func_8411E0A4(void *, void *, void *);
 extern void func_841203B4(u8 *, f32, f32);
 extern u8 * D_841911E8;
@@ -876,7 +867,6 @@ void func_8410D088(u8 *arg0, void *arg1) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8410D174 begin */
-extern u8 *func_8410B330(u8 *);
 extern void func_8411E0A4(void *, void *, void *);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
@@ -1025,7 +1015,6 @@ void BattleAnim_AdjustCameraDistance(u8 *arg0, f32 distance, s16 pitch, s16 angl
 
 #ifdef VERSION_US
 /* mkdraft:func_8410DFC4 begin */
-extern u8 *func_8410B330(u8 *);
 extern u8 *D_841911E8;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void func_841203B4(u8 *, f32, f32);
@@ -1224,13 +1213,11 @@ void func_8410DFC4(u8 *arg0, void *arg1)
 #endif
 
 #ifdef VERSION_US
-extern void func_8410B704(u8 *, void *, u8 *, u8 *);
 extern void func_8410B884(u8 *, void *, u8 *, s16);
 extern void func_8410DFC4(u8 *, void *);
 s32 func_8411DC80(u16, s32 *, s32);
 extern u8 D_8418393C;
 extern u8 *D_841911E8;
-extern u8 *func_8410B330(u8 *);
 s32 func_8411E140(s32 arg0);
 void func_8410E688(u8 *arg0, void *arg1) {
     s16 var_a3;
@@ -1250,7 +1237,6 @@ void func_8410E688(u8 *arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 * func_8410B330(u8 *);
 extern void func_8410B884(u8 *arg0, void *arg1, u8 *arg2, s16 arg3);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32 arg0);
@@ -1328,7 +1314,6 @@ void func_8410E8E4(u8 *arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_84120AC4(void *, void *);
 void func_8410EA58(u8 *arg0, void *arg1, s16 arg2) {
     u8 *entry;
     f32 *pos;
@@ -1353,18 +1338,6 @@ void func_8410EA58(u8 *arg0, void *arg1, s16 arg2) {
 
 #ifdef VERSION_US
 extern u8 *D_841911E8;
-typedef struct unk_D_841844D0 {
-    s16 unk0;
-    s16 unk2;
-    f32 unk4;
-    s16 unk8;
-    s16 unkA;
-    f32 unkC;
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-} unk_D_841844D0;
-extern u8 *func_8410B330(u8 *);
 extern s32 func_80001FF0(void);
 extern void func_841203B4(u8 *, f32, f32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
@@ -1536,7 +1509,6 @@ void func_8410F0D0(u8 *arg0, u8 *arg1) {
 #ifdef VERSION_US
 extern void func_8410B8FC(f32 *, f32 *, s16);
 extern void func_8411E0A4(void *, void *, void *);
-extern u8 * func_8410B330(u8 *);
 extern s32 D_84184148;
 extern u8 * D_841911E8;
 extern s32 D_841911EC;
@@ -1654,7 +1626,6 @@ void func_8410F3E8(u8 *arg0, void *arg1) {
 
 #ifdef VERSION_US
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern u8 * func_8410B330(u8 *);
 extern s32 D_84184148;
 extern u8 * D_841911E8;
 extern s32 D_841911EC;
@@ -1669,7 +1640,6 @@ void BattleAnim_ModelDispatch_148(u8 *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
-extern u8 * func_8410B330(u8 *);
 void BattleAnim_ModelDispatch_149(u8 *arg0, s32 arg1) {
     extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
     extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
@@ -1684,7 +1654,6 @@ void BattleAnim_ModelDispatch_149(u8 *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
-extern u8 * func_8410B330(u8 *);
 extern s32 D_84184148;
 extern u8 * D_841911E8;
 extern s32 D_841911EC;
@@ -1699,7 +1668,6 @@ void func_8410F78C(u8 *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
-extern u8 * func_8410B330(u8 *);
 void BattleAnim_ModelDispatch_156(u8 *arg0, s32 arg1) {
     extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
     extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
@@ -1713,8 +1681,6 @@ void BattleAnim_ModelDispatch_156(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8410AF1C(void);
-extern u8 * func_8410B330(u8 *);
 void BattleAnim_ModelDispatch_134(u8 *arg0, s32 arg1) {
     extern u8 *D_841911E8;
     extern u8 *D_841911E0;
@@ -1761,7 +1727,6 @@ void BattleAnim_ModelDispatch_163(u8 *arg0, s32 arg1) {}
 #endif
 
 #ifdef VERSION_US
-extern u8 * func_8410B330(u8 *arg0);
 extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
 extern s32 D_84184148;
 extern u8 * D_841911E8;
@@ -1792,7 +1757,6 @@ void BattleAnim_ModelDispatch_170(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 * func_8410B330(u8 *);
 extern void func_84120960(u8 *, s32);
 extern s32 D_84184148;
 extern u8 * D_841911E8;
@@ -1820,7 +1784,6 @@ extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
 extern s32 D_841911EC;
 extern s32 D_84184148;
-extern u8 *func_8410B330(u8 *);
 extern void func_84120960(u8 *, s32);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
@@ -1950,7 +1913,6 @@ void func_84110118(u8 *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
-extern u8 * func_8410B330(u8 *arg0);
 extern void func_8410B884(u8 *arg0, void *arg1, u8 *arg2, s16 arg3);
 extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
 extern s32 D_84184148;
@@ -2020,7 +1982,6 @@ void BattleAnim_ModelDispatch_085(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-void func_8410CD3C(u8 *arg0, s32 arg1, s32 arg2);
 extern void func_84120A50(u8 *, s32);
 void BattleAnim_ModelDispatch_106(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
@@ -2051,7 +2012,6 @@ void BattleAnim_ModelDispatch_043(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 *func_8410B330(u8 *);
 extern void func_8410B420(u8 *, void *, s16);
 extern void func_8410EA58(u8 *, void *, s16);
 extern u8 *D_841911E8;
@@ -2065,9 +2025,7 @@ void BattleAnim_ModelDispatch_218(u8 *arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 * func_8410B330(u8 *arg0);
 extern void func_8410DFC4(u8 *, void *);
-extern void func_8410E688(u8 *arg0, void *arg1);
 extern void func_8410E73C(u8 *arg0, void *arg1);
 extern void BattleAnim_UpdateCameraWave(u8 *, s32);
 extern s32 func_8411DC80(u16, s32 *, s32);
@@ -2090,10 +2048,7 @@ void func_84110718(u8 *arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8410B60C(u8 *, void *, u8 *, u8 *);
 extern void func_8410B884(u8 *, void *, u8 *, s16);
-extern void func_8410D174(u8 *, void *);
-extern u8 *func_8410B330(u8 *);
 extern u8 *D_841911E8;
 
 void BattleAnim_ModelDispatch_079(u8 *arg0, void *arg1) {
@@ -2106,7 +2061,6 @@ void BattleAnim_ModelDispatch_079(u8 *arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern u8 * func_8410B330(u8 *);
 extern void func_8410B884(u8 *arg0, void *arg1, u8 *arg2, s16 arg3);
 extern void func_8410DFC4(u8 *, void *);
 extern void func_841203B4(u8 *, f32, f32);
@@ -2125,8 +2079,6 @@ void BattleAnim_ModelDispatch_191(u8 *arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8410C840(u8 *, void *, u8 *, u8 *);
-extern u8 * func_8410B330(u8 *);
 extern void func_8410DFC4(u8 *, void *);
 extern void func_841203B4(u8 *, f32, f32);
 extern u8 * D_841911E8;

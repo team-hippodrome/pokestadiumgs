@@ -1,5 +1,6 @@
 #include "global.h"
 #include "color_adjustment.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -254,7 +255,6 @@ void func_87E16488(void *arg0) {
     func_87E1643C(arg0, v4C, v40, v34);
 }
 
-extern void func_87E15874(f32 *, f32 *, f32 *);
 extern f32 D_87E1B344[8][3];
 
 
@@ -338,7 +338,6 @@ void func_87E16894(void *arg0) {
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80035A10(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
-extern void func_87E1643C(void *arg0, void *arg1, void *arg2, void *arg3);
 void func_87E16AA4(void *arg0) {
     f32 v0[3];
     f32 v1[3];
@@ -356,8 +355,6 @@ void func_87E16AA4(void *arg0) {
 }
 
 extern void func_87D00354(void *arg0, f32 *arg1);
-extern void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2);
-extern void func_87E16AA4(void *arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // The file declares D_800CE060 as u8[] further down (line ~544), so a typed
 // `extern ControllerState D_800CE060[4]` is a hard conflicting-types error at
@@ -366,14 +363,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // before the index-scale multiply) that the retail object shows.
 extern u8 D_800CE060[];
 
-typedef struct {
-    u8 pad0[6];
-    u16 buttonsHeld;
-    u8 pad1[0x10];
-    f32 stickXNorm;
-    f32 stickYNorm;
-    u8 pad2[8];
-} CtrlTemp;
 
 
 
@@ -472,11 +461,6 @@ void func_87E16DC0(void *a0) {
 }
 
 extern s32 func_80001FF0(void);
-void func_87E16B50(void *);
-void func_87E16DC0(void *);
-void func_87E16738(void *);
-void func_87E16894(void *);
-void func_87E16488(void *);
 void func_87E16FC4(void *arg0) {
     s32 i;
 
@@ -514,7 +498,6 @@ s32 func_87E172F0(f32 arg0, f32 arg1, s32 arg2) {
     return result;
 }
 
-extern s32 func_87E172F0(f32 arg0, f32 arg1, s32 arg2);
 s32 func_87E1733C(u8 *arg0) {
     u8 pad[8];
     f32 value;
@@ -668,8 +651,6 @@ extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern s32 process_geo_layout(s32, s32 *);
 extern s32 func_8004C990(s32, s32);
-extern void func_87E156A0(void *arg0);
-extern void func_87E15A08(void *arg0);
 extern s32 func_87F08E3C(s32, s32);
 void func_87E179F4(u8 *arg0, s32 arg1) {
     void *pool;
@@ -696,7 +677,6 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_87E17B34 begin */
 extern u8 D_800CE060[];
-extern s32 func_87E17484(void *);
 extern void func_800279C4(s32);
 extern void func_87F0277C(void *);
 
@@ -776,8 +756,6 @@ void func_87E17D40(u8 *arg0) {
 
 /* mkdraft:func_87E17DAC begin */
 extern void func_87F02684(u8 *);
-extern void func_87E17928(u8 *);
-extern void func_87E15AD0(f32 *);
 
 // Re-initialises the record published through D_87E1EC88: the first four bytes
 // become (-1, 1, arg1, 0), the pointer is advanced 0x30 bytes to the field block
@@ -851,7 +829,6 @@ void func_87E17F48(void) {
 }
 
 extern s32 main_pool_push_state(s32);
-extern void func_87E17ED0(void *);
 extern void func_87E18A14(void *, s32, s32);
 void func_87E17F74(void *arg0, void *arg1) {
     s32 state;
@@ -886,9 +863,7 @@ void func_87E18034(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = 1;
 }
 
-extern s32 func_87E18F08(u8 *);
 extern void func_87E189E8(u8 *);
-extern void func_87E18034(u8 *arg0, s32 arg1);
 s32 func_87E18054(u8 *arg0) {
     s32 result;
     s32 state;
@@ -918,7 +893,6 @@ s32 func_87E18054(u8 *arg0) {
     return result;
 }
 
-extern s32 func_87E04114(u8 *);
 extern void func_87E17F14(s32);
 extern void func_87E18A14(void *, s32, s32);
 s32 func_87E18120(s32 arg0) {
@@ -949,10 +923,7 @@ void func_87E181B4(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = 4;
 }
 
-extern void func_87E17ED0(void *arg0);
-extern void func_87E181B4(u8 *arg0, s32 arg1);
 extern void func_87E189E8(u8 *);
-extern s32 func_87E18F08(u8 *);
 s32 func_87E181D0(u8 *arg0) {
     s32 result;
     s32 state;
@@ -983,9 +954,7 @@ s32 func_87E181D0(u8 *arg0) {
     return result;
 }
 
-extern s32 func_87E18054(u8 *);
 extern s32 func_87E181D0();
-extern s32 func_87E18120(s32 arg0);
 s32 func_87E182A8(u8 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;

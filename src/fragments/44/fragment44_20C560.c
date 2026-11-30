@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -58,9 +59,6 @@ void func_8AF1E32C(s16 *arg0, u8 arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct Snapshot_8AF1E45C {
-    u32 words[0x52C / 4];
-} Snapshot_8AF1E45C;
 extern Snapshot_8AF1E45C D_8AF38208;
 extern Snapshot_8AF1E45C *D_8AF27940;
 void func_8AF1E45C(void) {
@@ -73,9 +71,6 @@ void func_8AF1E4B0(void) {
 }
 
 #ifdef VERSION_US
-typedef struct Payload_8AF1E4B8 {
-    u32 words[0x504 / 4];
-} Payload_8AF1E4B8;
 void func_8AF1E4B8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                     u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
                     s32 arg11, s32 arg12, const Payload_8AF1E4B8 *arg13) {

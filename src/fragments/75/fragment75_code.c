@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment75.h"
 
 
 #ifdef VERSION_US
@@ -162,15 +163,12 @@ void func_8FA0071C(void) {
 }
 
 #ifdef VERSION_US
-typedef struct { s16 x, y, z; } V3s;
-typedef struct { s32 w; } F75Arg4;
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80054410(s32);
 extern void func_8FA010B0(s16, s16, u8);
 extern void func_8FA01110(s16);
-extern void func_8FA00380(void);
 extern s32 func_80040E80(s32, void *);
 extern void func_8FA005A0(f32, void *);
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -183,7 +181,6 @@ extern void func_8003F1DC(s32);
 extern void func_8003F114(s32, s32, s16, s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
-extern void func_8FA0069C(void);
 extern void func_800476A0(void *, s32);
 extern void func_800476FC(void *, s32);
 extern F75Arg4 D_8FA02040;
@@ -333,7 +330,6 @@ extern void func_8003F2C4(s32, s32, s32);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern s32 ModelAnim_IsFinished(void *);
 extern void func_8FA00020(s16, s16, s16, s16);
-extern void func_8FA00AC8(void);
 
 
 
@@ -498,7 +494,6 @@ extern s32 func_8005437C(u8 arg0);
 extern s32 func_80054488(s32 arg0, u8 arg1);
 extern u8 func_8005453C(s32 arg0);
 extern s32 func_800545B4(s32 arg0, u8 arg1);
-extern void func_8FA00380(void);
 extern void func_8FA01110(s16 arg0);
 extern u8 *D_80087200;
 
@@ -638,7 +633,6 @@ s32 func_8FA0125C(void) {
 
 #ifdef VERSION_US
 extern s32 StageContext_GetFadeMode(void);
-extern s32 func_8FA0125C(void);
 extern void StageFade_StartFromTransparent(s32);
 
 // Same code as fragment63's func_87E0132C; in state 1 GS advances to state 2 and
@@ -683,9 +677,7 @@ extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
 extern void func_8FA00F4C(void);
-extern void func_8FA00E2C(void);
 extern s32 func_8FA01718(s32);
-extern void func_8FA00724(void);
 extern s32 func_80055948(s32);
 extern s32 func_80054E48(s32);
 extern void Gfx_InitDisplayListBuffers(s32,s32);

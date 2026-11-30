@@ -1,18 +1,12 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment16.h"
 
 
 #ifdef VERSION_US
 // The initializer clears this 0x144-byte state: a 22-byte header,
 // a 15-by-20 signed-byte grid, and natural trailing alignment.
 //@src/2CA0.c
-typedef struct F16State1D58 {
-    // State, adjacent control, current selection, target selection.
-    s16 controls[4];
-    s32 resources[3];
-    s16 fill_counter;
-    s8 cells[15][20];
-} F16State1D58;
 static F16State1D58 sState1D58;
 
 extern s32 func_8005633C(void);
@@ -51,7 +45,6 @@ s32 func_82000098(void) {
 #ifdef VERSION_US
 /* mkdraft:Fragment16_UpdateGridFill begin */
 // Legacy view of controls[2], retaining its existing object symbol.
-typedef struct { s32 a; s32 b; s32 c; s32 d; } Quad800548C4;
 extern void func_800548C4(Quad800548C4 *);
 
 // Fill the transition grid; once every cell reaches five, commit the
@@ -164,7 +157,6 @@ void func_820001F0(s16 *arg0) {
 
 #ifdef VERSION_US
 extern void func_800468A0(s32);
-extern void func_820001F0(s16 *);
 void func_820006B8(void) {
     s16 *base = &D_82001D58;
     s32 *table = (s32 *)((u8 *)base + 8);
@@ -176,14 +168,6 @@ void func_820006B8(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    /* 0x00 */ s16 mode;
-    /* 0x02 */ u16 flags;
-    /* 0x04 */ s16 counter;
-    /* 0x06 */ s16 alpha;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-} Fragment16FadeState;
 static Fragment16FadeState sFadeState;
 extern s32 func_800061EC(void);
 
@@ -292,10 +276,6 @@ void func_82000794(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    s16 counter;
-    s16 alpha;
-} Fragment16Fade;
 extern Fragment16Fade D_82001EA4;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);

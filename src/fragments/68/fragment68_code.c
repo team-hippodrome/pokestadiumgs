@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment68.h"
 
 
 #ifdef VERSION_US
@@ -184,9 +185,6 @@ s32 func_8F000524(s32 incoming) {
 }
 
 /* Raw six-byte state at offset 0x1E of the node behind object offset 0x1C. */
-typedef struct F68SavedVector {
-    u16 values[3];
-} F68SavedVector;
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 func_80042FBC(void *, s32);

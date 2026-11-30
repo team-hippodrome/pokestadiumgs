@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment9.h"
 
 
 #ifdef VERSION_US
@@ -62,21 +63,9 @@ void func_8FB00020(s32 arg0, s32 arg1, s32 arg2) {
     gDPFillRectangle(D_800D0510++, arg0, arg1, arg0 + arg2, arg1 + 2);
 }
 
-typedef struct {
-    /* 0x00 */ u8 info[0xC];
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ u8 unk_0E[2];
-    /* 0x10 */ u8 entries[6][0x58];
-} unk_func_8FB02108_row; // size = 0x220
 
 // The state func_8FB02560 passes as unk_D_8FB03DF8 (index at 0x34); this view
 // adds the ten 0x220-byte rows that follow it at 0x4C.
-typedef struct {
-    /* 0x000 */ u8 unk_000[0x34];
-    /* 0x034 */ s32 index;
-    /* 0x038 */ u8 unk_038[0x14];
-    /* 0x04C */ unk_func_8FB02108_row rows[10];
-} unk_func_8FB02108;
 
 extern void _bcopy(const void *, void *, s32);
 s32 func_8FB000D0(u8 *destination, u8 *context) {
@@ -131,12 +120,6 @@ s32 func_8FB001C0(u8 *arg0, u8 *arg1) {
 }
 
 /* Same layout as NameEditTextView below, with the cursor at byte 12 named. */
-typedef struct NameEditBuffer {
-    /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ s16 pos;
-    /* 0x0E */ s8 text[0x12];
-    /* 0x20 */ u16 cap;
-} NameEditBuffer;
 void func_8FB002BC(NameEditBuffer *arg0, u16 arg1) {
     u16 prev;
     s32 i;
@@ -213,11 +196,6 @@ extern const u8 D_8FB038D8[];
 extern void func_800226C0();
 // Text starts at byte 14; the capacity halfword follows it at byte 32.
 // func_8FB000D0 loads a name here and func_8FB001C0 copies it back.
-typedef struct NameEditTextView {
-    s16 unk_00[7];
-    s8 text[18];
-    u16 capacity;
-} NameEditTextView;
 
 // Move over the 15-by-9 key grid and edit one- or two-byte text characters.
 s32 func_8FB005E4(u8 *arg0) {
@@ -397,11 +375,6 @@ void func_8FB009C0(void *arg0) {
 /* mkdraft:func_8FB009C0 end */
 
 // The leading bytes of the edited Pokemon record: species, held item, then the four moves.
-typedef struct EditMon8FB {
-    u8 species;
-    u8 item;
-    u8 moves[4];
-} EditMon8FB;
 
 extern u8 func_80073450(u8);
 extern u8 func_800735A0(u8);
@@ -605,7 +578,6 @@ extern s32 func_800643CC(s32,u8,s32);
 
 
 
-extern void func_8FB011DC(void *arg0, void *arg1);
 
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 
@@ -1100,7 +1072,6 @@ void *func_8FB02454(void *arg0) {
     return var_v1;
 }
 
-struct MsgState { u8 pad[0x40]; u32 flags; };
 extern struct MsgState *func_8FB02418(s32);
 s32 func_8FB02494(s32 arg0) {
     return (func_8FB02418(arg0)->flags >> 31) == 0;
@@ -1108,7 +1079,6 @@ s32 func_8FB02494(s32 arg0) {
 
 /* mkdraft:Fragment9_UpdateSelectionPointers begin */
 
-typedef u8 Fragment9SelectionColumn[0x220];
 void Fragment9_UpdateSelectionPointers(void *state) {
     s32 row_index;
 
@@ -1133,20 +1103,10 @@ void Fragment9_UpdateSelectionPointers(void *state) {
 // Leading fields of the D_8FB03DF8 state. func_8FB031E0 draws images[index] with
 // func_800495F8; func_8FB029B4 dispatches on mode and func_8FB032C4 runs until mode is 2.
 //@src/fragments/9/fragment9_code.c
-typedef struct unk_D_8FB03DF8 {
-    /* 0x00 */ void *images[6];
-    /* 0x18 */ s32 available[6];
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ s32 index;
-    /* 0x38 */ s32 unk_38;
-    /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ s32 mode;
-} unk_D_8FB03DF8;
 
 extern void func_80055948(s32);
 extern void func_80055A74(s32);
 extern void func_80055BF8(void);
-extern void func_8FB02108(unk_func_8FB02108 *);
 // Loads the image of each of the six entries (func_8FB02454) and whether its message
 // state has bit 31 of its flags clear (func_8FB02494), then resets the selection.
 void func_8FB02560(unk_D_8FB03DF8 *state) {
@@ -1169,9 +1129,7 @@ void func_8FB02560(unk_D_8FB03DF8 *state) {
 }
 
 /* mkdraft:func_8FB02608 begin */
-extern s32 func_8FB00170(void *, void *);
 extern s32 func_8FB01C14(void *, void *, s32);
-extern s32 func_8FB00F78(void *, void *);
 
 // Mode 0 of func_8FB029B4. Runs the page selected by the u16 at offset 2 of
 // the record at arg0 + 0x44 on the page state at arg0 + 0x158C (10 units per
@@ -1256,11 +1214,8 @@ void func_8FB02698(void *arg0) {
 }
 
 /* mkdraft:func_8FB02878 begin */
-extern s32 func_8FB005E4(u8 *);
 extern s32 func_8FB00FE8(void *);
 extern s32 func_8FB01CF8(u8 *, s32, s32);
-extern s32 func_8FB00E40(u8 *, u8 *);
-extern s32 func_8FB01634(void *, void *);
 /* func_8FB001C0 (s32 (u8 *, u8 *)) and func_8FB02108 (void (unk_func_8FB02108 *))
  * are defined earlier in this file; the calls below compile to the same
  * $a0/$a1 setups under those signatures as under the void * spellings the
@@ -1325,9 +1280,6 @@ void func_8FB02878(void *arg0) {
 }
 /* mkdraft:func_8FB02878 end */
 
-extern void Fragment9_UpdateSelectionPointers(void *);
-extern void func_8FB02698(void *);
-extern void func_8FB02878(void *);
 void func_8FB029B4(void *arg0) {
     s32 temp_v0;
 
@@ -1345,7 +1297,6 @@ void func_8FB029B4(void *arg0) {
 
 extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8006461C(u8);
-typedef struct { u8 species; u8 item; u8 moves[4]; u8 pad6[0x12]; u8 pp[4]; } Mon8FB;
 void func_8FB02A10(void *arg0, s32 arg1) {
     s32 pad[3]; // FAKE
     u8 *team;
@@ -1485,8 +1436,6 @@ void func_8FB02A10(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_8FB009C0(void *arg0);
-extern void func_8FB011DC(void *arg0, void *arg1);
 void func_8FB03164(void *arg0) {
     switch ((*(u16 *)((u8 *)(*(void **)((u8 *)(arg0) + (0x44))) + (2)))) {
     case 0:
@@ -1512,7 +1461,6 @@ extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern void func_80008648(void);
 extern void func_8FB02A10(void *, s32);
-extern void func_8FB03164(void *);
 void func_8FB031E0(void *arg0) {
     s32 var_s0;
     s32 var_s1;
@@ -1555,7 +1503,6 @@ extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);
 extern void func_8004C4B0(s32);
 extern s32 func_80047588(s32, s32);
-extern void func_8FB02560(unk_D_8FB03DF8 *);
 extern void func_80008514(s32);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);

@@ -1,42 +1,15 @@
 #include "global.h"
+#include "fragment36.h"
 
 
 #ifdef VERSION_US
-typedef struct Fragment36Envelope {
-    s16 tick, value, start, end;
-    u8 delay, rise, hold, fall;
-} Fragment36Envelope;
 
 /* The 412-byte name-entry state allocated by func_88700364. */
-typedef struct Fragment36NameEntry {
-    s32 mode;
-    u8 *output;
-    u32 unk_08;
-    s16 panel_x, panel_y;
-    s16 entry_x, entry_y;
-    u8 capacity;
-    u8 unk_15;
-    s16 cursor;
-    u16 characters[32];
-    s16 keyboard_column, keyboard_row;
-    s16 keyboard_y;
-    u8 keyboard_rows, unk_5F;
-    u16 *keyboard;
-    s16 slide_offset;
-    s16 label_x, indicator_x;
-    Fragment36Envelope pulse;
-    u8 error_flash, unk_77;
-    s32 unk_78;
-    s32 insert_sound, delete_sound, invalid_sound;
-    s32 confirm_sound;
-    u16 keyboard_copy[135];
-} Fragment36NameEntry;
 
 extern Fragment36NameEntry *D_88701E00;
 extern s32 func_80049290(s32, s32, const char *);
 extern void func_80049628(s32, s32, s32);
 extern void func_800226C0(s32);
-extern void func_887009F0(void);
 /* Center one glyph within a 16-pixel keyboard cell. */
 void func_88700020(s32 x, s32 y, s32 character) {
     char text[2];

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment45.h"
 
 
 #ifdef VERSION_US
@@ -375,7 +376,6 @@ s32 func_8AB0B5E0(s32 arg0) {
     return arg0;
 }
 
-extern void func_8AB04AE4(void);
 extern s32 func_8AB0B7CC(s32);
 extern s32 StageContext_GetFadeMode(void);
 s32 func_8AB0B67C(s32 arg0) {
@@ -496,11 +496,6 @@ s32 func_8AB0B7CC(s32 arg0) {
     }
     return result;
 }
-typedef struct {
-    u8 pad[8];
-    s16 x;
-    s16 y;
-} Fragment45B96CState;
 extern u8 D_8AB126A8[];
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
@@ -549,8 +544,6 @@ s32 func_8AB0B96C(s32 arg0) {
 }
 
 extern void func_8AB00BA4();
-extern void func_8AB04AE4(void);
-extern void func_8AB00478(void);
 extern s32 func_8AB023EC(s32);
 extern s32 func_8AB0B54C(s32);
 extern s32 func_8AB0C414(s32);
@@ -708,10 +701,7 @@ extern void TextRow_SetOrangeState(s16);
 extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
 extern void func_8AB03DFC(s16, s16);
-extern void func_8AB0BF70(u8 *);
 extern void func_8AB00B98(u8 *, u32);
-extern void TextHighlight_AnimateScales(void);
-extern void func_8AB04038(void);
 
 
 
@@ -821,15 +811,11 @@ void func_8AB0BF80(void) {
     func_8AB04038();
 }
 
-extern void func_8AB03394(void);
-extern void TextChoice_ShuffleAndRefresh(void);
-extern void TextPanels_UpdateVisibility(void);
 extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
 extern s16 D_8AB12692;
-extern void func_8AB0BF80(void);
 extern s32 func_8AB0C5CC(s32);
 extern s32 func_8AB0C7FC(s32);
 
@@ -901,8 +887,6 @@ s32 func_8AB0C414(s32 arg0) {
 
 /* mkdraft:func_8AB0C5CC begin */
 extern s16 D_8AB1269C;
-extern void func_8AB01728(void);
-extern void func_8AB0BF80(void);
 extern s32 func_8AB0C7FC(s32);
 
 s32 func_8AB0C5CC(s32 arg0) {
@@ -957,12 +941,10 @@ void func_8AB0C7C0(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8AB0C7FC begin */
-extern void TextHighlight_AnimateScales(void);
 extern s32 func_8AB0C9B8(s32 arg0);
 extern s32 func_80001FF0(void);
 extern void func_8AB00BA4();
 extern s32 func_8AB0B54C(s32 arg0);
-extern void func_8AB0C7C0(void *arg0, s32 arg1);
 
 // Same state machine shape as func_8AB09E28 (fragment45_22AB80.c) over this file's
 // row table and counters: D_8AB12CB0 holds four 148-byte rows, ending at D_8AB12F00.
@@ -1026,9 +1008,7 @@ s32 func_8AB0C9B0(void) {
     return 0x37;
 }
 
-extern void func_8AB01FBC(void);
 extern void func_8AB03ED4(void);
-extern void func_8AB012A4(void);
 extern s32 func_8AB0BACC(s32);
 extern s32 func_8AB0B5E0(s32);
 s32 func_8AB0C9B8(s32 arg0) {
@@ -1056,7 +1036,6 @@ s32 func_8AB0C9B8(s32 arg0) {
 
 /* mkdraft:func_8AB0CA58 begin */
 extern s32 func_8AB0D08C(s32);
-extern void TextHighlight_AnimateScales(void);
 
 // Per-call handler for the highlighted-text state that func_8AB0B54C enters with
 // func_8AB0CA58(0). Case 0 arms the state: it clears bit 0 of the status halfword of
@@ -1143,9 +1122,6 @@ void func_8AB0CBCC(void) {
 }
 
 /* mkdraft:func_8AB0CD00 begin */
-extern void TextReference_BuildModeSelection(void);
-extern void func_8AB005B0(void);
-extern void func_8AB01288(void);
 
 
 s32 func_8AB0CD00(s32 arg0)
@@ -1268,7 +1244,6 @@ s32 func_8AB0CD00(s32 arg0)
 /* mkdraft:func_8AB0CD00 end */
 
 /* mkdraft:func_8AB0D08C begin */
-extern void TextHighlight_AnimateScales(void);
 extern u8 func_80054668(s32 arg0);
 extern s32 func_8AB0CD00();
 extern s32 func_8AB0D20C();

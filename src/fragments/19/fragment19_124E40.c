@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment19.h"
 
 
 #ifdef VERSION_US
@@ -88,8 +89,6 @@ void func_82303E14(u8 *arg0) {
 
 
 /* mkdraft:func_82304260 begin */
-extern void func_82303E14(u8 *);
-extern s32 func_82301428(void);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern Vec2s D_82306AF4;
 
@@ -144,7 +143,6 @@ s32 func_82304260(s32 arg0, u8 *arg1) {
 /* mkdraft:func_82304260 end */
 
 /* mkdraft:func_823043D8 begin */
-extern s32 func_82301428(void);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
 // The return type must also be applied to the file-scope declaration at
@@ -190,7 +188,6 @@ s32 func_823043D8(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_823043D8 end */
 
-extern s32 func_82301428(void);
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern Vec2s D_82306AF0;
 extern Vec2s D_82306AF4;
@@ -219,13 +216,6 @@ extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, 
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 
-typedef struct UnkStruct19 {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} UnkStruct19;
 
 extern u8 *func_8004CA60();
 
@@ -284,7 +274,6 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
 /* mkdraft:func_823049A8 begin */
 extern void *D_8009491C;
 
-extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
 extern void *func_8004C990(s32, s32);
 extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
@@ -336,7 +325,6 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_82304C88 begin */
 extern void *D_8009491C;
-extern s32 func_82301428(void);
 extern s32 func_82303D84(u32);
 extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
 
@@ -393,13 +381,6 @@ extern Gfx *D_800D0510;
 // Texture data begins after this eight-byte header; same layout as TextureRenderHeader
 // in src/4CC20.c.
 //@src/4CC20.c
-typedef struct TextureRenderHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} TextureRenderHeader;
 
 extern u8 *func_8004CA60(TextureRenderHeader *);
 
@@ -496,27 +477,7 @@ extern void *func_80040E80(void *, void *);
 extern void func_8003F018(void *);
 extern void func_80037E3C(void *, void *, s32);
 extern void func_8003F114(void *, s32, s32, void *);
-extern s32 func_823043D8(s32 arg0, void *arg1);
 extern s32 func_82304520();
-typedef struct Rec_823053A8 {
-    u8 obj[0x168];
-    u8 obj2[0x168];
-    void *unk_2D0;
-    s16 unk_2D4;
-    s16 unk_2D6;
-    s16 unk_2D8;
-    s16 unk_2DA;
-    s16 unk_2DC;
-    s16 unk_2DE;
-    s16 unk_2E0;
-    s16 unk_2E2;
-    s16 unk_2E4;
-    s16 unk_2E6;
-    s16 unk_2E8;
-    s16 unk_2EA;
-    s16 unk_2EC;
-    s16 unk_2EE;
-} Rec_823053A8;
 
 extern Rec_823053A8 D_82306B00[4];
 void func_823053A8(void) {
@@ -713,7 +674,6 @@ void func_8230583C(u8 *arg0)
   }
 }
 
-extern void func_823055DC(u8 *);
 extern void func_8230570C();
 extern void func_8230583C(u8 *);
 void func_82305914(void) {

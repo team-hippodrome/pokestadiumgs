@@ -1,8 +1,7 @@
 #include "global.h"
+#include "fragment14.h"
 
 #ifdef VERSION_US
-extern void func_8130707C(void *arg0, s32 arg1);
-extern void func_81307C94(void *arg0);
 s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     struct Copy { u8 bytes[8]; };
     struct State {
@@ -42,7 +41,6 @@ s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     return 1;
 }
 
-extern void func_8130707C(void *arg0, s32 arg1);
 s32 func_8130A570(void *arg0, s32 arg1) {
     struct S { u8 pad0[0x137F0]; s32 value; u8 gap0; u8 state; u8 gap1[4]; u8 mode; };
     struct S *s = arg0;
@@ -61,7 +59,6 @@ void func_8130A5D0(u8 *arg0) {
 }
 
 extern s32 func_8130456C(void *, void *);
-extern void * func_81307204(void *arg0, s32 arg1);
 void func_8130A5E4(arg0)
 void *arg0;
 {
@@ -139,42 +136,9 @@ void func_8130A88C(u8 *arg0) {
 }
 
 // What the state's 0xE8EC pointer leads to: the selected entry's byte at 0x944.
-typedef struct unk_D_8130AEF4_entry {
-    /* 0x000 */ u8 unk_000[0x944];
-    /* 0x944 */ s8 unk_944;
-} unk_D_8130AEF4_entry;
-typedef struct unk_D_8130AEF4 {
-    /* 0x00000 */ u8 unk_00000[0x1A148];
-    /* 0x1A148 */ unk_D_8130AEF4_entry *unk_1A148;
-} unk_D_8130AEF4;
 // The three nodes func_8130AF94 links into a ring (predecessor at 0x4D94, successor at
 // 0x4D98), and the state holding them, the current node and its index; func_8130B06C and
 // func_8130B0E0 step the current node forward and back.
-typedef struct unk_D_8130B06C_node {
-    /* 0x0000 */ u8 unk_0000[0x4D94];
-    /* 0x4D94 */ struct unk_D_8130B06C_node *unk_4D94;
-    /* 0x4D98 */ struct unk_D_8130B06C_node *unk_4D98;
-    /* 0x4D9C */ u8 unk_4D9C[4];
-} unk_D_8130B06C_node; // size = 0x4DA0
-typedef struct unk_func_8130B06C {
-    /* 0x0000 */ s16 unk_0000[4];
-    /* 0x0008 */ unk_D_8130B06C_node unk_0008[3];
-    /* 0xE8E8 */ unk_D_8130B06C_node *unk_E8E8;
-    /* 0xE8EC */ struct unk_D_8130AEF4 *unk_E8EC;
-    /* 0xE8F0 */ f32 unk_E8F0;
-    /* 0xE8F4 */ u8 unk_E8F4[0xE8FC - 0xE8F4];
-    /* 0xE8FC */ f32 unk_E8FC;
-    /* 0xE900 */ f32 unk_E900;
-    /* 0xE904 */ f32 unk_E904;
-    /* 0xE908 */ s32 unk_E908;
-    /* 0xE90C */ s32 unk_E90C;
-    /* 0xE910 */ u8 unk_E910;
-    /* 0xE911 */ u8 unk_E911;
-    /* 0xE912 */ u8 unk_E912;
-    /* 0xE913 */ u8 unk_E913;
-    /* 0xE914 */ u8 unk_E914;
-    /* 0xE915 */ u8 unk_E915;
-} unk_func_8130B06C;
 
 extern f32 func_8130B3B8(unk_func_8130B06C *, s16 *);
 extern void func_81609A90(s16 *, s16 *);
@@ -208,7 +172,6 @@ s32 func_8130A9C8(u8 *arg0) {
 }
 
 // Command lists that this file's .data records point at, and func_8130B220's initial state.
-typedef struct { u8 bytes[8]; } B220J4Bytes;
 const u16 D_813125F0[] = { 0x004F, 0x00A3, 0x0002, 0x0000, 0x0050, 0x00A3, 0x0004, 0x0000, 0x0051, 0x0003, 0xFFFF, 0x0000 };
 const u16 D_81312608[] = { 0x004E, 0x0002, 0x0003, 0x0000 };
 const u16 D_81312610[] = { 0x0044, 0x00A3, 0x0001, 0x0000, 0x0045, 0x0003, 0xFFFF, 0x0000 };
@@ -298,7 +261,6 @@ s32 func_8130AA54(u8 *arg0, s32 arg1) {
 }
 
 extern f32 (*D_8160BD04)(f32);
-extern s32 func_8130AA54(u8 *arg0, s32 arg1);
 f32 func_8130AAA8(unk_func_8130B06C *arg0, f32 arg1, f32 arg2) {
     f32 t;
     f32 target;
@@ -322,11 +284,9 @@ f32 func_8130AAA8(unk_func_8130B06C *arg0, f32 arg1, f32 arg2) {
     return (target - base) * t + base;
 }
 
-typedef struct unk_D_8131209C { u8 unk_00[3]; } unk_D_8131209C;
 
 extern unk_D_8131209C D_8131209C;
 
-extern f32 func_8130B4E8(unk_func_8130B06C *, s16 *);
 
 extern void func_8160B54C(s32, s32, s16 *);
 
@@ -372,12 +332,10 @@ void func_8130AC40(unk_func_8130B06C *arg0, s32 arg1, s32 arg2, f32 arg3) {
     }
 }
 /* mkdraft:func_8130AEF4 begin */
-extern s32 func_813002D0(void *);
 extern s32 func_8160A438();
 extern void func_8160A6AC(void *arg0);
 extern void func_8160A994(u8 *arg0);
 extern void func_8160B8A8(u8 *arg0, s32 arg1, s32 arg2);
-extern s32 func_81302290(void *arg0);
 // State block based at arg0 + 0x8000; its 0x68EC word holds the record pointer that
 // func_81302290 and func_813002D0 inspect. Each use spells the base out because a
 // named u8 *local for it takes the 0x18 home slot, while retail keeps the value in
@@ -439,7 +397,6 @@ void func_8130B0E0(unk_func_8130B06C *arg0) {
     }
 }
 
-extern void func_8130AF94(unk_func_8130B06C *arg0);
 void func_8130B12C(void *arg0) {
     u8 *base=(u8 *)arg0+0x8000;
     s32 value=(s32)*(f32 *)(base+0x68F8);
@@ -460,15 +417,6 @@ s32 func_8130B1F4(u8 *arg0) {
     return func_8160A33C(*(s32 *)(base + 0x68E8), base[0x6914]);
 }
 
-typedef struct { u8 pad[0xE8EC]; void *owner; } B220J4Owner;
-typedef struct { u8 pad[0xE8F0]; f32 f0, f1, f2, f3; } B220J4Floats;
-typedef struct { u8 pad[0xE908]; s32 word0, word1; u8 mode, count, state, flag, enabled, last; } B220J4Tail;
-typedef struct { u8 a, b, c, d, e, f, g, h; } B220J4Fields;
-typedef struct { u8 bytes[4]; } B220J4Half;
-typedef struct { B220J4Half first, second; } B220J4Nested;
-typedef struct { u16 halves[4]; } B220J4Halves;
-typedef struct { u8 first[2]; u16 middle; u8 last[4]; } B220J4Mixed;
-extern void func_8130AF94(unk_func_8130B06C *arg0);
 void func_8130B220(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 unused;
     s32 count = arg3 - 1;
@@ -581,7 +529,6 @@ f32 func_8130B4E8(unk_func_8130B06C *arg0, s16 *rect) {
     return scale;
 }
 
-extern s32 func_8130B1F4(u8 *arg0);
 extern f32 func_8130AAA8(unk_func_8130B06C *, f32, f32);
 extern void func_8160B5BC(void *, s16 *);
 extern void func_8130EB04(void *, s32, void *, s32, s32, s16 *, s16 *, s32);
@@ -682,7 +629,6 @@ void func_8130B95C(void *arg0) {
 }
 
 extern void func_800226C0(s32);
-extern void func_8130B91C(void *);
 void func_8130B9A0(void *arg0) {
     struct S { u8 pad[0xE912]; u8 state; u8 gap; u8 value; };
 
@@ -697,7 +643,6 @@ void func_8130B9A0(void *arg0) {
 }
 
 extern void func_800226C0(s32);
-extern void func_8130B95C(void *);
 void func_8130B9F4(void *arg0) {
     struct S { u8 pad[0xE912]; u8 state; u8 gap; u8 value; };
 
@@ -712,7 +657,6 @@ void func_8130B9F4(void *arg0) {
 }
 
 extern void func_800226C0(s32);
-extern s32 func_8130B1F4(u8 *arg0);
 void func_8130BA48(void *arg0) {
     u8 *record = (u8 *)func_8130B1F4((u8 *)arg0);
     u8 *saved = (u8 *)arg0;
@@ -737,11 +681,6 @@ void func_8130BA48(void *arg0) {
 }
 
 extern void func_800226C0(s32);
-extern void func_8130B91C(void *arg0);
-extern void func_8130B95C(void *arg0);
-extern void func_8130B9A0(void *arg0);
-extern void func_8130B9F4(void *arg0);
-extern void func_8130BA48(void *arg0);
 extern u8 D_800CE060[];
 s32 func_8130BADC(void *arg0) {
     struct S { u8 pad[0xE8F0]; f32 f0; f32 f1; f32 f2; f32 f3; u8 pad1[0xC]; s32 word; u8 pad2[2]; u8 state; };
@@ -777,7 +716,6 @@ extern u8 D_800CE060[];
 extern s32 func_8160B6E4(s32 arg0);
 extern void func_8160B828(s32 arg0);
 extern void func_800226C0(s32);
-extern s32 func_8130B1F4(u8 *arg0);
 extern s32 func_8130B620(void *arg0, s32 arg1);
 s32 func_8130BC44(void *arg0) {
     struct St {
@@ -830,7 +768,6 @@ extern f32 func_816092FC(void);
 extern void func_800226C0(s32);
 extern void func_8160A780(s32, s32);
 extern void func_8160B9A0(u8 *, s32, s32);
-extern s32 func_8130B1F4(u8 *arg0);
 s32 func_8130BDB8(unk_func_8130B06C *arg0) {
     u8 *record = (u8 *)func_8130B1F4((u8 *)arg0);
     s32 done;
@@ -867,8 +804,6 @@ s32 func_8130BDB8(unk_func_8130B06C *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern void func_8130AF94(unk_func_8130B06C *arg0);
-extern s32 func_81302290(void *arg0);
 extern void func_800226C0(s32 arg0);
 s32 func_8130BF1C(unk_func_8130B06C *arg0) {
     arg0->unk_E904 += func_816092FC();
@@ -927,22 +862,7 @@ s32 func_8130C0BC(void *arg0) {
 }
 
 extern s32 func_8160A8DC(s32);
-typedef struct { u8 bytes[0x24]; } C14CEntry;
-typedef struct {
-    u8 pad0[0xE8EC];
-    u8 *object;
-    u8 pad1[0x10];
-    f32 value;
-    u8 pad2[8];
-    s32 counter;
-    u8 selection;
-    u8 pad3;
-    u8 state;
-    u8 mode;
-    u8 index;
-} C14CState;
 extern void func_8130A8E0(void *arg0, s32 arg1);
-extern s32 func_8130B1F4(u8 *arg0);
 extern s32 func_81311C70();
 s32 func_8130C14C(void *arg0) {
     s32 id;
@@ -980,7 +900,6 @@ s32 func_8130C14C(void *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern void func_8130B12C(void *arg0);
 s32 func_8130C270(void *arg0) {
     struct S { u8 pad0[0xE8F8]; f32 value; u8 gap0[0x16]; u8 state; u8 gap1[2]; u8 count; };
     struct S *s = arg0;

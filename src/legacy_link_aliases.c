@@ -1,4 +1,5 @@
 #include "global.h"
+#include "legacy_link_aliases.h"
 
 #ifdef VERSION_US
 

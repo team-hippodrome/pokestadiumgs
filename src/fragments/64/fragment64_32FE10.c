@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -45,7 +46,6 @@ void func_87F0D1A8(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 /* mkdraft:func_87F0D1A8 end */
 
-typedef struct { u8 *value; } Func87F0D44CArg;
 extern u8 D_87F112F4[];extern void func_87F0D1A8(void *, void *, s32, s32, s32);
 // Plain-pointer signature: retail's call sites pass a0 raw (no struct-by-value
 // outgoing-area copy); see the meta for func_87F0D5B8.
@@ -53,11 +53,6 @@ void func_87F0D44C(u8 *arg0) {
     func_87F0D1A8(arg0 + 8, D_87F112F4, 0x20, *(s32 *)(arg0 + 4), 8);
 }
 
-typedef struct unk_func_87F0D48C {
-    s32 unk_00;
-    void *unk_04;
-    u8 *unk_08;
-} unk_func_87F0D48C;
 
 extern s32 func_8004C8C0(u16);
 extern s32 func_8004C990(s32, s32);
@@ -97,8 +92,6 @@ void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
     }
 }
 
-extern u32 func_87F00930(void);
-extern void func_87F0277C(void *);
 
 void func_87F0D5B8(u8 *arg0) {
     if (func_87F00930() == 0) {
@@ -181,38 +174,10 @@ void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
 // Prefix views for the callback's model node and its three-word callback data.
 // GeoNode_CreateModelPart initializes the same vector and color field layouts.
 //@src/229E0.c
-typedef struct {
-    f32 unk_00;
-    f32 unk_04;
-    f32 unk_08;
-} unk_func_87F0D96C_024;
 
-typedef struct {
-    s16 unk_00;
-    s16 unk_02;
-    s16 unk_04;
-} unk_func_87F0D96C_01E;
 
-typedef union {
-    u8 rgba[4];
-    u32 word;
-} unk_func_87F0D96C_03C;
 
-typedef struct unk_func_87F0D96C {
-    u8 unk_00[20];
-    struct unk_func_87F0D96C_014 *unk_14;
-    u8 unk_18[6];
-    unk_func_87F0D96C_01E unk_1E;
-    unk_func_87F0D96C_024 unk_24;
-    unk_func_87F0D96C_024 unk_30;
-    unk_func_87F0D96C_03C unk_3C;
-} unk_func_87F0D96C;
 
-typedef struct unk_func_87F0D96C_014 {
-    s32 unk_00;
-    unk_func_87F0D96C *unk_04;
-    u8 *unk_08;
-} unk_func_87F0D96C_014;
 
 s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
     unk_func_87F0D96C_014 *var_v0;
@@ -238,7 +203,6 @@ extern void func_8003CD84(void);
 // Color byte view of unk_3C, whose four bytes gDPSetEnvColor takes as separate
 // r/g/b/a arguments.
 // FAKE: the named-member struct cast; diff score 1080 with the union's rgba[] array.
-typedef struct { u8 r, g, b, a; } Color87F0DA08;
 
 // Emits the RDP combine and env-color packets, segment 0xF from the main-pool object at
 // 0x174, and the display list at node->unk_08 + 0x24, then calls func_8003CD84. Runs

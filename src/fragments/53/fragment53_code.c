@@ -1,18 +1,7 @@
 #include "global.h"
+#include "fragment53.h"
 
 #ifdef VERSION_US
-struct Fragment53ActorState {
-    u8 prefix[0xC];
-    s32 animation;
-    s32 pending;
-    u8 middle14[4];
-    s32 score;
-    u8 middle1C[0x68];
-    s32 result;
-    s32 kind;
-    u8 tail[0xC];
-};
-struct Fragment53Model { u8 opaque[0x168]; };
 extern struct Fragment53ActorState D_86511698[];
 extern struct Fragment53Model D_8650E120[];
 #endif
@@ -532,7 +521,6 @@ void func_86501F98(void) {
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
-extern void Fragment53_SelectDifficultyOffset(void);
 void Fragment53_UpdateTrajectoryPosition(void) {
     if (D_8650C5EC == 10) {
         D_8650C4DC++;
@@ -551,38 +539,11 @@ void Fragment53_UpdateTrajectoryPosition(void) {
 #endif
 
 #ifdef VERSION_US
-struct Fragment53ModelPos {
-    u8 pad0[0x1E];
-    s16 rotY;
-    u8 pad20[2];
-    s16 unk22;
-    f32 x;
-    f32 y;
-    f32 z;
-    u8 rest[0x168 - 0x30];
-};
 extern struct Fragment53ModelPos D_8650F200[];
 
 // F53Model: view of the 0x168-byte model records (D_8650DB80; D_8650F200 is record 16).
-typedef struct {
-    u8 pad0[0x24];
-    f32 x;
-    f32 y;
-    f32 z;
-    f32 unk30;
-    volatile f32 unk34;
-    u8 rest[0x168 - 0x38];
-} F53Model;
-typedef struct {
-    f32 scale;
-    s32 height;
-    s32 top;
-    s32 speed;
-} F53Course;
 extern F53Course D_8650C50C[];
 extern s32 D_8650C5E0;
-extern void Fragment53_CountTrajectorySamplesInRange(void);
-extern void Fragment53_UpdateTrajectoryPosition(void);
 extern f32 sqrtf(f32);
 #pragma intrinsic(sqrtf)
 #define MODELS ((F53Model *)D_8650DB80)
@@ -639,7 +600,6 @@ void func_865020D8(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_865020D8(void);
 // Four loader-cleared 0x168-byte models (scale at +0x30). Retail shares one
 // lui between the +0x34/+0x30 stores, which only a section-relative static
 // gives; datamig_bss.ld pins this object's .bss at 0x86510010.
@@ -694,7 +654,6 @@ extern s32 D_8650D9D8;
 extern struct Fragment53ModelPos D_8650F200[];
 extern u32 func_8003570C(void);
 extern void func_87F034CC(void *);
-extern void func_86502524(void);
 extern s32 func_86501280(void);
 extern void func_8003F1DC(void *);
 void Fragment53_InitRoundState(void) {
@@ -766,7 +725,6 @@ extern s32 D_8650C49C[];
 extern s32 D_8650C5E0;
 extern u32 func_8003570C(void);
 extern void func_87F034CC(void *);
-extern void Fragment53_InitRoundState(void);
 void Fragment53_InitActorStateAndOrder(void) {
     s32 i;
     s32 first;
@@ -1134,11 +1092,6 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-struct Fragment53ControllerRecord {
-    u8 pad[8];
-    u16 buttonsPressed;
-    u8 rest[0x1E];
-};
 extern struct Fragment53ControllerRecord D_800CE060[];
 extern u8 D_86510010[];
 extern u32 func_8003570C(void);

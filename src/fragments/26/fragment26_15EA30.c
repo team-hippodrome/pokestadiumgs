@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
@@ -52,7 +53,6 @@ u8 func_81000550(u8 firstTime, u8 secondTime, u8 firstValue, u8 secondValue, u8 
 }
 
 
-typedef struct { u8 pad_00[4]; s16 count; u8 pad_06[2]; s16 *values; } Func810006C4Table;
 s16 func_810006C4(Func810006C4Table *arg0, u32 arg1) {
     s32 i;
     for (i = 0; i < arg0->count - 1; i++) {
@@ -63,11 +63,6 @@ s16 func_810006C4(Func810006C4Table *arg0, u32 arg1) {
     return arg0->count - 2;
 }
 
-typedef struct {
-    u8 pad[8];
-    s16 *times;
-    u8 *values;
-} ParticleFiveChannelTrack26;
 
 u8 *func_8100072C(u8 *dest, void *settings, u32 frame) {
     ParticleFiveChannelTrack26 *track = (ParticleFiveChannelTrack26 *)settings;
@@ -89,12 +84,6 @@ u8 *func_8100072C(u8 *dest, void *settings, u32 frame) {
     return dest;
 }
 
-typedef struct {
-    u8 pad[8];
-    s16 *times;
-    u8 padC[4];
-    u8 *colors;
-} ParticleColorTrack26;
 
 u8 *func_81000894(u8 *dest, void *settings, u32 frame) {
     ParticleColorTrack26 *track;
@@ -154,13 +143,6 @@ u8 func_810009C0(s32 count, u8 *times, u8 *values, u8 frame) {
     return (u8)(u32)total;
 }
 
-typedef struct {
-    u8 pad[4];
-    s16 count;
-    u8 pad6[2];
-    s16 *times;
-    u8 *values;
-} ParticleSplineFive26;
 extern void *Util_Malloc(s32);
 extern void Util_Free(void *);
 
@@ -213,14 +195,6 @@ u8 *func_81000E54(u8 *dest, ParticleSplineFive26 *settings, u32 frame) {
     return dest;
 }
 
-typedef struct {
-    u8 pad[4];
-    s16 count;
-    u8 pad6[2];
-    s16 *times;
-    u8 padC[4];
-    u8 *values;
-} ParticleSplineColors26;
 
 u8 *func_8100107C(u8 *dest, ParticleSplineColors26 *settings, u32 frame) {
     u8 *times;
@@ -264,18 +238,6 @@ u8 *func_8100107C(u8 *dest, ParticleSplineColors26 *settings, u32 frame) {
     return dest;
 }
 
-typedef struct {
-    u8 format;
-    u8 size;
-    u8 cms;
-    u8 cmt;
-    u8 masks;
-    u8 maskt;
-    u8 shifts;
-    u8 shiftt;
-    s16 width;
-    s16 height;
-} ParticleTextureTile26;
 
 Gfx *func_8100124C(Gfx *gfx, void *texture, u32 metadata, s32 tmem, s32 tile) {
     ParticleTextureTile26 *settings = (ParticleTextureTile26 *)metadata;
@@ -342,29 +304,6 @@ Gfx *func_8100124C(Gfx *gfx, void *texture, u32 metadata, s32 tmem, s32 tile) {
     return gfx;
 }
 
-typedef struct {
-    u32 count;
-    void **textures;
-} ParticleTextureSequence26;
-typedef struct {
-    s16 values[6];
-} ParticleTileSettings26;
-typedef struct {
-    s16 unused;
-    s16 mode;
-    ParticleTileSettings26 *tile;
-    u32 unused8;
-    ParticleTextureSequence26 *sequence;
-} ParticleTextureAnimation26;
-typedef struct {
-    void *texture;
-    u32 unused4;
-    u32 format;
-} ParticleTextureBase26;
-typedef struct {
-    ParticleTextureBase26 *base;
-    ParticleTextureAnimation26 *animation;
-} ParticleTextureSettings26;
 
 Gfx *func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s32 tile, u32 frame) {
     void *texture = 0;
@@ -407,32 +346,7 @@ Gfx *func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s3
     return gfx;
 }
 
-typedef struct {
-    u8 pad[0x1A];
-    s16 kind;
-    u8 pad1C;
-    u8 opacity;
-} ParticleCombineContext26;
-typedef struct { unsigned char pad_00[0x1C]; u8 unk_1C; } Func810033DCGlobalG2;
 extern Func810033DCGlobalG2 *D_8009491C;
-typedef struct {
-    u8 colorA0;
-    u8 colorB0;
-    u8 colorC0;
-    u8 colorD0;
-    u8 alphaA0;
-    u8 alphaB0;
-    u8 alphaC0;
-    u8 alphaD0;
-    u8 colorA1;
-    u8 colorB1;
-    u8 colorC1;
-    u8 colorD1;
-    u8 alphaA1;
-    u8 alphaB1;
-    u8 alphaC1;
-    u8 alphaD1;
-} ParticleCombineFields26;
 
 void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selector) {
     ParticleCombineContext26 *context;
@@ -470,9 +384,6 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                     _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
 }
 
-typedef struct { s16 first; s16 second; } Func810023ACRangeA;
-typedef struct { u8 pad[0x44]; void *flag; s32 value; } Func810023ACContextA;
-typedef struct { u8 pad[0x7F]; u8 value; } Func810023ACInputA;
 extern s32 func_84100054(u8 *, s32);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2) {
     s32 result = 0;
@@ -495,18 +406,8 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
     return result;
 }
 
-typedef struct { u8 r; u8 g; u8 b; u8 a; } DispatchEnv26;
 
-typedef struct { u8 r; u8 g; u8 b; u8 a; u8 lod; } DispatchPrim26;
-typedef struct { ParticleCombineFields26 *combine; DispatchPrim26 *prim; DispatchEnv26 *env; } DispatchColor26;
-typedef struct { s16 type; s16 count; s16 keys; s16 pad; s16 *times; DispatchPrim26 *prim; DispatchEnv26 *env; } DispatchTrack26;
-typedef struct { s16 selector; s16 mode; void *tile; DispatchTrack26 *track; void *sequence; } DispatchAnimation26;
-typedef struct { u32 geometry; u16 s; u16 t; } DispatchGeometry26;
-typedef struct { ParticleTextureBase26 *base; DispatchAnimation26 *animation; DispatchColor26 *color; DispatchGeometry26 *geometry; } DispatchLayer26;
-typedef struct { DispatchLayer26 *primary; DispatchLayer26 *secondary; } DispatchLayers26;
-typedef struct { u8 pad[0x14]; u8 *object; u8 pad18[2]; s16 kind; u8 pad1C; u8 opacity; } DispatchContext26;
 
-typedef struct { u8 pad[0x84]; u8 pr; u8 pg; u8 pb; u8 pa; u8 pad88[3]; u8 er; u8 eg; u8 eb; u8 ea; } DispatchObject26;
 
 
 s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) {
@@ -676,12 +577,6 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     return (s32)gfx;
 }
 
-typedef struct {
-    unsigned char pad_00[3];
-    u8 unk_03;
-    unsigned char pad_04[0x10];
-    void *unk_14;
-} Func8100338CStateK;
 extern s32 D_800D0510;
 void func_8100338C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
@@ -689,7 +584,6 @@ void func_8100338C(s32 arg0, Func8100338CStateK *state) {
     }
 }
 
-typedef struct { unsigned char pad_00[3]; u8 unk_03; unsigned char pad_04[0x10]; void *unk_14; } Func810033DCStateG2;
 extern Func810033DCGlobalG2 *D_8009491C;
 void func_810033DC(s32 arg0, Func810033DCStateG2 *state) {
     if (arg0 == 5) {
@@ -702,12 +596,6 @@ void func_810033DC(s32 arg0, Func810033DCStateG2 *state) {
     }
 }
 
-typedef struct {
-    unsigned char pad_00[3];
-    u8 unk_03;
-    unsigned char pad_04[0x10];
-    void *unk_14;
-} Func8100343CState;
 void func_8100343C(s32 arg0, Func8100343CState *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 2, 0, state->unk_03);
@@ -719,12 +607,6 @@ void func_8100348C(s32 arg0, s32 arg1) {
     D_800D0510 = func_810024E0(D_800D0510, arg1, 0, arg0, value);
 }
 
-typedef struct {
-    unsigned char pad_00[3];
-    u8 unk_03;
-    unsigned char pad_04[0x10];
-    void *unk_14;
-} Func810034C0StateD;
 void func_810034C0(s32 arg0, Func810034C0StateD *state) {
     if (arg0 == 5) {
         D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 4, 0, state->unk_03);
@@ -742,12 +624,6 @@ void func_81003510(s32 arg0) {
 }
 void func_81003524(s32 arg0, s32 arg1) { if (arg0 == 5) { arg1 = arg1; } }
 
-typedef union { s16 packed; struct { s8 red, green, blue; u8 alpha; } color; } ParticleVertexTail26;
-typedef struct { s16 xyz[3]; u16 flag; s16 uv[2]; ParticleVertexTail26 tail; } ParticleVertex26;
-typedef struct { u8 pad[0x20]; void *vertices; u8 pad24[2]; s16 count; } ParticleMeshCopy26;
-typedef struct { u8 pad[0x87]; u8 opacity; } ParticleOpacityCopy26;
-typedef struct { u8 pad[0x14]; ParticleOpacityCopy26 *object; } ParticleMeshContextCopy26;
-typedef struct { s16 pad; s16 count; ParticleVertex26 *source; ParticleOpacityCopy26 *object; } ParticleCopyShort26;
 extern ParticleMeshCopy26 *D_80094920;
 extern void *Gfx_AllocDisplayList(s32);
 void func_8100352C(s32 event, void *node)
@@ -796,9 +672,6 @@ void func_8100352C(s32 event, void *node)
   }
 }
 
-typedef struct { s16 mode; s16 period; } ParticleSettings26;
-typedef struct { u8 pad[0x14]; ParticleSettings26 *settings; u8 color[3]; u8 pad1b; s16 x; s16 y; } ParticleNode26;
-typedef struct { u8 pad[0x1e]; s16 x; s16 y; } ParticleCoords26;
 void func_81003680(s32 event, ParticleNode26 *node) {
     u8 frame_padding[12]; /* Preserve the original 0x38-byte frame. */
     ParticleCoords26 *global;

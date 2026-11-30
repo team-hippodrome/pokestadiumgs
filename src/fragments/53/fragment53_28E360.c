@@ -1,21 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment53.h"
 
-typedef struct { s32 f00; s32 f04; s32 f08; s32 f0C; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 f2C; s32 f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; s32 f48; s32 f4C; s32 f50; s32 f54; s32 f58; s32 f5C; } Ctrl5E0;
 
 #ifdef VERSION_US
-struct Fragment53ActorState {
-    u8 prefix[0xC];
-    s32 animation;
-    s32 pending;
-    u8 middle14[4];
-    s32 score;
-    u8 middle1C[0x68];
-    s32 result;
-    s32 kind;
-    u8 tail[0xC];
-};
-struct Fragment53Model { u8 opaque[0x168]; };
 extern struct Fragment53ActorState D_86511698[];
 extern struct Fragment53Model D_8650E120[];
 #endif
@@ -106,7 +94,6 @@ extern void func_80021ED8(s32);
 /* Records are 0x168 bytes (Fragment53Model); the actor-pair records at
  * D_865105B0 are 0x2D0. */
 #define F53_MODEL(base, i) ((u8 *)&((struct Fragment53Model *)(base))[i])
-typedef struct { u8 opaque[0x2D0]; } Fragment53ModelPair;
 #define F53_PAIR(base, i) ((u8 *)&((Fragment53ModelPair *)(base))[i])
 #define XF(p, o) (*(f32 *)((u8 *)(p) + (o)))
 #define XI(p, o) (*(s32 *)((u8 *)(p) + (o)))
@@ -257,7 +244,6 @@ s32 func_86505934(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct F53Tint { s32 raw; } F53Tint;
 extern u32 D_8650D1E8[];
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
@@ -380,7 +366,6 @@ extern struct Fragment53Model D_8650E6C0[];
 extern u8 D_8650F200[];
 extern F53Obj D_8650FD40;
 extern u8 D_87F15B70[];
-extern void func_865059A0(void);
 extern void func_80037E9C(s32, void *);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F02CE0(void *, void *, s32);
@@ -671,15 +656,6 @@ extern s32 D_8650D2FC[];
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
-typedef struct Fragment53FlashColor {
-    s32 prim_r;
-    s32 prim_g;
-    s32 prim_b;
-    s32 prim_a;
-    s32 env_r;
-    s32 env_g;
-    s32 env_b;
-} Fragment53FlashColor;
 extern Fragment53FlashColor D_8650C680[];
 
 #ifndef ROUND_MAX
@@ -991,9 +967,7 @@ extern void func_800468A0(void *);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(void *);
 extern void func_87F07FE8(void *);
-extern void func_86507AFC(void);
 extern void func_87F022F0(void);
-extern void func_865064B0(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
 extern void func_80008648(void);
@@ -1061,7 +1035,6 @@ extern void func_87F06430(void *, s32);
 extern void func_8003F1DC(void *);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern void func_819006A0(void *);
-extern void Fragment53_InitActorStateAndOrder(void);
 void Fragment53_InitActorModels(void) {
     s32 index;
 
@@ -1251,7 +1224,6 @@ s32 Fragment53_UpdateStartState(void) {
 
 #ifdef VERSION_US
 extern u8 D_86510010[];
-extern void func_86502524(void);
 extern void osSyncPrintf(const char *, ...);
 #define C5E0F(o) (*(f32 *)((u8 *)&D_8650C5E0 + (o)))
 #define C5E0I(o) (*(s32 *)((u8 *)&D_8650C5E0 + (o)))
@@ -1964,8 +1936,6 @@ void func_8650A074(void) {
 #ifdef VERSION_US
 extern void func_800086A4(s32);
 extern void func_80064D28(void);
-extern void func_8650A074(void);
-extern void Fragment53_DrawSceneFrame(void);
 extern s32 func_86509E54(s32);
 void Fragment53_RunSceneTransition(void) {
     u8 *model;
@@ -2021,7 +1991,6 @@ extern void func_80047588(u32, s32);
 extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_87F00030(void);
 extern void func_87F01F34(void *);
-extern void func_86505EA8(void);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);

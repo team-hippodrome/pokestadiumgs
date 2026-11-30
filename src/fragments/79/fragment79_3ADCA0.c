@@ -1,14 +1,11 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
 extern s32 func_8004C874(s32, s32);
 
 // The 48 name slots at D_8419C0C0 (the table ends at D_8419D7A0); func_8413E490 searches them by tag.
-typedef struct unk_D_8419C0C0 {
-    /* 0x00 */ u8 tag;
-    /* 0x01 */ char name[0x79];
-} unk_D_8419C0C0; // size = 0x7A
 
 // Returns if a slot already has tag arg0; otherwise claims the first empty slot (tag 0) and copies
 // the string func_8004C874(7, arg0 - 1) into its name.
@@ -275,7 +272,6 @@ void func_8413EC88(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8413ED28 begin */
-extern u8 *func_8413D260(void);
 extern u8 *func_8004E0F0(u8 *, s32, s32);
 
 void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
@@ -658,7 +654,6 @@ u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
 
 #ifdef VERSION_US
 extern Gfx D_80094DE0[];
-extern void func_8413E63C(u16 arg0, u16 arg1, u16 arg2, u16 arg3);
 extern Gfx* D_800D0510;
 void func_8413FDB0(void *arg0) {
     struct { s16 pad[5]; s16 x; s16 y; s16 dx; s16 dy; } *s = arg0;
@@ -681,7 +676,6 @@ void func_8413FDB0(void *arg0) {
 
 #ifdef VERSION_US
 extern void func_8413EC88(s16, s16, u16, u16, void *);
-extern void func_8413FDB0(void *);
 void func_84140270(void *arg0) {
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(
@@ -733,13 +727,6 @@ void func_841402FC(void *arg0) {
 /* mkdraft:func_84140474 begin */
 // Screen-space box drawn by func_8413FDB0 and its callers: x at 0x0A, y at 0x0C,
 // width at 0x0E, height at 0x10.
-typedef struct unk_func_84140474 {
-    /* 0x00 */ s16 unk_00[5];
-    /* 0x0A */ s16 x;
-    /* 0x0C */ s16 y;
-    /* 0x0E */ s16 width;
-    /* 0x10 */ s16 height;
-} unk_func_84140474;
 
 // Emits two texture rectangles of texture (0x157, 1) for the box at arg0 + 0x0A.
 // Both span xl = 0 to xh = width - 1: the first covers rows y to y + 0x3F with
@@ -784,9 +771,6 @@ void func_84140474(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_84140270(void *);
-extern void func_841402FC(void *);
-extern void func_84140474(void *);
 void func_84140690(void *arg0) {
     s32 temp_v0;
 
@@ -904,7 +888,6 @@ void func_84140B64(void *arg0) {
 
 #ifdef VERSION_US
 extern void func_84140718();
-extern void func_84140B64(void *);
 void func_84140C8C(void *arg0) {
     s32 temp_v0;
 
@@ -943,8 +926,6 @@ void func_84140CFC(void *arg0) {
 /* mkdraft:func_84140D68 begin */
 extern u8 *D_841951F8;
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-void func_8413FB3C(s16 arg0, s16 arg1);
-void func_8413FB80(s16 arg0, s16 arg1);
 
 
 
@@ -1159,9 +1140,7 @@ void func_8414111C(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8413F6C0(s16 arg0, s16 arg1, u16 arg3);
 
-extern void func_84141278(void *);
 
 extern void ParticleGfx_SetPrimColor_fragment79(u8,u8,u8,u8);
 
@@ -1215,7 +1194,6 @@ void func_84141278(void *arg0) {
 /* mkdraft:func_84141538 begin */
 extern u8 *D_841951F8;
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-extern void func_8413F6C0(s16 arg0, s16 arg1, u16 arg3);
 
 
 
@@ -1285,7 +1263,6 @@ void func_84141538(u8 *arg0) {
 #ifdef VERSION_US
 extern s16 D_84186CC4;
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
-extern void func_84141278(void *);
 
 
 void func_84141768(void *arg0) {
@@ -1359,7 +1336,6 @@ extern u8 *D_84195208[];
 extern s32 func_80062D98(u8);
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern s32 Type_IdToChartIndex(s32);
-extern void func_8413F2A8(s16 arg0, s16 arg1);
 void func_84141BE0(u8 *arg0)
 {
   s32 color;
@@ -1406,28 +1382,6 @@ extern s32 func_80062D98(u8);
 // Layout of the BattlePanelParty/BattlePanelPokemon typedefs declared later in
 // this file for BattlePanel_DrawPartyLevelHpColumns; that block is not in scope
 // here.
-typedef struct {
-    u8 unk_00[2];
-    u8 moves[4];
-    u8 unk_06[2];
-    u32 experience;
-    u8 unk_0C[12];
-    u8 pps[4];
-    u8 unk_1C;
-    u8 level;
-    u8 unk_1E[8];
-    u16 hp;
-    u16 max_hp;
-    u8 unk_2A[46];
-} Candidate84141D1CPokemon;
-typedef struct {
-    u8 unk_00[8];
-    u8 count;
-    u8 unk_09;
-    u8 active_slot;
-    u8 unk_0B[13];
-    Candidate84141D1CPokemon mons[6];
-} Candidate84141D1CParty;
 
 
 
@@ -1549,8 +1503,6 @@ void func_841420A4(void *arg0) {
 extern void func_8413F858(s16, s16, u16, u16);
 extern u8 D_84195218[];
 extern u8 func_8413FD04(u8, u8, u8);
-typedef struct { u8 pad0[0x26]; u16 cur; u16 hp; } Sub58;
-typedef struct { u8 pad0[0x18]; Sub58 s; u8 pad[0x58 - 0x18 - 0x2A]; } Mon58;
 void func_8414216C(u8 *arg0) {
     u8 side;
     u16 xoff = 0;
@@ -1649,37 +1601,13 @@ extern void func_8413F5F4(s16, s16, s32);
 // snapshot file; that file stores a u16 status at 0xA, whereas this function
 // passes the status byte at 0xB to func_80064650.
 //@{src/fragments/79/fragment79_3A4030.c}
-typedef struct {
-    u32 name;
-    f32 value;
-    u16 maximum;
-    u8 unk_0A;
-    u8 status;
-    u16 dvs;
-    u8 level;
-    u8 species;
-    u8 unk_10[8];
-} BattleSnapshotDisplay;
 
 // Party member (0x58 bytes), reached from offset 0x18 of the party record.
 // status (0x24) and hp (0x26) are the two arguments func_80064650 turns into
 // an icon; the hp/status offsets match BattlePanelPokemon further down this file.
-typedef struct {
-    u8 unk_00[0x24];
-    u8 status;
-    u8 unk_25;
-    u16 hp;
-    u8 unk_28[0x30];
-} PartyMon;
 
 // Party record: member count at 0x8, members from 0x18, as in the
 // BattlePanelParty view declared further down this file.
-typedef struct {
-    u8 unk_00[8];
-    u8 count;
-    u8 unk_09[15];
-    PartyMon mons[6];
-} Party;
 
 // Draw the battle-snapshot readouts for one side: the stat change (case 1), the
 // three resolved party-list slots (case 11), the party grid (case 12) and a
@@ -1752,28 +1680,8 @@ void func_841427DC(u8 *state) {
 #ifdef VERSION_US
 extern s16 D_84186CC0, D_84186CC4;
 extern s16 D_84186EB4, D_84186EB8, D_84186EBC, D_84186EC0;
-typedef struct {
-    u8 kind;
-    u8 pad01[7];
-    u8 flags;
-    u8 pad09;
-    s16 x;
-    s16 y;
-    u8 pad0E[4];
-    s16 x1;
-    s16 y1;
-    s16 x2;
-    s16 y2;
-    u8 pad1A[8];
-    u8 r, g, b, a;
-} Candidate84142B78Record;
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern void func_8413F5A8(s16,s16,u16,u16);
-extern void func_8413F700(s16 arg0, s16 arg1);
-extern void func_8413F73C(s16 arg0, s16 arg1);
-extern void func_8413F778(s16 arg0, s16 arg1);
-extern void func_8413F7B4(s16 arg0, s16 arg1);
-extern void func_8413F7F0(s16 arg0, s16 arg1);
 void func_84142B78(void *arg0)
 {
     Candidate84142B78Record *p = arg0;
@@ -1903,16 +1811,6 @@ extern void func_8413F498(s16, s16, s16, u16);
 extern s32 func_8413E840(f32);
 
 
-typedef struct Unk8414327C {
-    /* 0x00 */ u8 unk0;
-    /* 0x01 */ u8 index;
-    /* 0x02 */ u16 unk2;
-    /* 0x04 */ s32 unk4;
-    /* 0x08 */ u8 unk8;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ s16 unkA;
-    /* 0x0C */ s16 unkC;
-} Unk8414327C;
 
 
 
@@ -1943,28 +1841,6 @@ u8 move; u8 pp; u16 x; u16 y; u16 power; u8 index;
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u8 unk_00[2];
-    u8 moves[4];
-    u8 unk_06[2];
-    u32 experience;
-    u8 unk_0C[12];
-    u8 pps[4];
-    u8 unk_1C;
-    u8 level;
-    u8 unk_1E[8];
-    u16 hp;
-    u16 max_hp;
-    u8 unk_2A[46];
-} BattlePanelPokemon;
-typedef struct {
-    u8 unk_00[8];
-    u8 count;
-    u8 unk_09;
-    u8 active_slot;
-    u8 unk_0B[13];
-    BattlePanelPokemon mons[6];
-} BattlePanelParty;
 extern u8 *D_841951F8;
 extern u8 func_8413FD04(u8,u8,u8);
 extern void func_8413F32C(s16,s16,u8);
@@ -2115,10 +1991,7 @@ void func_84143CF0(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8414327C(u8 *);
-extern void BattlePanel_DrawPartyLevelHpColumns(u8 *);
 extern void BattlePanel_DrawPartyLevelHpGrid(u8 *);
-extern void BattlePanel_DrawSelectedLevelHpAndPp(u8 *);
 
 void func_84143D8C(u8 *arg0) {
     if (arg0[8] & 1) {
@@ -2471,7 +2344,6 @@ void func_84144A00(void *arg0) {
 #ifdef VERSION_US
 /* mkdraft:func_84144A90 begin */
 extern s16 D_84186E10, D_84186E14;
-extern u8 *func_8413D254(void);
 extern s32 func_800472E0(u8 *);
 extern void func_800495BC(s32, s32, s32 *);
 
@@ -2504,7 +2376,6 @@ void func_84144A90(void *arg0) {
 
 #ifdef VERSION_US
 extern s16 D_84186E10, D_84186E14;
-extern u8 *func_8413D260(void);
 extern void func_8004989C(s32);
 extern void func_800495BC(s32, s32, s32 *);
 void func_84144B98(void *arg0) {
@@ -2684,9 +2555,6 @@ void BattlePanel_DrawGridBorders(u8 *state) {
 #endif
 
 #ifdef VERSION_US
-extern void BattlePanel_DrawVerticalBorders(u8 *);
-extern void BattlePanel_DrawColumnAndRowBorders(u8 *);
-extern void BattlePanel_DrawGridBorders(u8 *);
 void func_84145744(void *arg0) {
     u8 temp_v0;
     u8 temp_v0_2;
@@ -2803,34 +2671,8 @@ extern u8 D_8418616C[];
 extern u8 D_84186170[];
 extern u8 D_84186174[];
 
-extern void func_84140690(void *);
-extern void func_84140CFC(void *);
-extern void func_84140D68(u8 *arg0);
-extern void func_84140F1C(void *);
-extern void func_84140F98(void *);
-extern void func_84141020(void *);
-extern void func_841410A0(void *);
 extern void func_84141F20(u8 *arg0);
-extern void func_84141768(void *);
-extern void func_8414216C(u8 *);
-extern void func_841420A4(void *);
-extern void func_841427DC(u8 *state);
 extern void func_84142B78(void *);
-extern void func_84142DCC(void *);
-extern void func_84142E44(void *);
-extern void func_84142EB0(void *);
-extern void func_84144C88(void *);
-extern void func_84145744(void *);
-extern void func_841457C4(void *);
-extern void func_84145B2C(void *);
-extern void func_8413EDCC(void);
-extern void func_8413F034(void);
-extern void func_8413F1F8(void);
-extern void func_8413F27C(void);
-extern void func_8413F300(void);
-extern void func_8413F82C(void);
-extern void func_8413FA34(void);
-extern void func_8413FAB8(void);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
@@ -2971,8 +2813,6 @@ void func_84145BA0(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_84140690(void *arg0);
-extern void func_84140C8C(void *arg0);
 void func_8414605C(void) {
     func_84140690(D_84186868);
     gSPDisplayList(D_800D0510++, D_841869E0);
@@ -3348,8 +3188,6 @@ void func_84146CF8(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_84146CF8(u8 *);
-extern void func_841467D4(u8 *);
 void func_84146D38(u8 *arg0) {
     switch (arg0[0]) {
         case 1:
@@ -3378,7 +3216,6 @@ void func_84146D98(u8 *arg0, u8 *arg1) {
 
 #ifdef VERSION_US
 extern u8 func_8413D26C(u8, u8);
-extern void func_84146D98(u8 *arg0, u8 *arg1);
 void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
     switch (element[0]) {
     case 0:
@@ -3878,7 +3715,6 @@ void func_84147BA4(u8 *arg0) {
 #ifdef VERSION_US
 /* mkdraft:func_84147C9C begin */
 extern void func_841476E0(u8 *, s16, u8, u8, s32);
-extern void func_84147BA4(u8 *);
 
 
 
@@ -4032,7 +3868,6 @@ void func_84148054(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_84146D38(u8 *arg0);
 void func_841480C0(u8 *arg0) { u8 value = arg0[9]; if (arg0[0] == 1) { func_84146D38(arg0); if (value >= 2) { *(s16 *)(arg0 + 0xA) += value * (((value & 1) << 1) - 1); } } }
 #endif
 
@@ -4053,12 +3888,6 @@ void func_84148128(u8 *arg0) {
 
 #ifdef VERSION_US
 extern void func_8413D2C0(u8, s32);
-extern void func_84147C9C(u8 *arg0);
-extern void func_84147E50(u8 *arg0);
-extern void func_84147FF4(u8 *arg0);
-extern void func_84148054(void *arg0);
-extern void func_841480C0(u8 *arg0);
-extern void func_84148128(u8 *arg0);
 void func_841481BC(void *arg0) {
     u8 *state = arg0;
 
@@ -4100,7 +3929,6 @@ void func_841481BC(void *arg0) {
 
 #ifdef VERSION_US
 extern void func_8413D2C0(u8 arg0, s32 arg1);
-extern void func_841481BC(void *arg0);
 void func_841482BC(void) {
     u8 *p;
     u8 *end;

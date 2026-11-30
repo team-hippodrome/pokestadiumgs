@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -35,11 +36,6 @@ extern void func_87E13558(void *, f32, f32, f32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} Func87E01868Vec;
 
 
 
@@ -89,7 +85,6 @@ void func_87E01868(void) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern void func_8003CD84(void);
-typedef struct { u8 pad_60[0x60]; u8 red; u8 green; u8 blue; } Func87E0375CColor;
 
 void func_87E01A5C(s32 arg0, s32 arg1) {
     u8 *context;
@@ -110,7 +105,6 @@ void func_87E01A5C(s32 arg0, s32 arg1) {
     }}
 /* mkdraft:func_87E01A5C end */
 
-extern void func_87E01868(void);
 extern void func_87F02684(u8 *);
 extern u8 *func_87F025B8(u8 *, void *);
 extern void func_8003F1DC(u8 *);
@@ -120,11 +114,6 @@ extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B24C(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 
-typedef struct {
-  s32 unk_0;
-  s32 unk_4;
-  s32 unk_8;
-} unk_D_87E1973C;
 
 
 
@@ -190,8 +179,6 @@ void func_87E01DB4(void * arg0) {
     func_87F024F4((u8 *)arg0 + 8, mem, 4);
 }
 
-typedef struct { u8 pad_00[0x2180]; u8 mode; } F1E24ObjB;
-typedef struct { u8 pad_00[4]; s32 value; u8 pad_08[0x278]; F1E24ObjB *obj; s8 out_284; s8 out_285; } F1E24StateB;
 void func_87E01E24(F1E24StateB *arg0) {
     s32 value;
     switch (arg0->obj->mode) {
@@ -307,14 +294,8 @@ void func_87E02150(s32 *arg0) {
 /* mkdraft:func_87E021CC begin */
 extern void func_800226C0(s32);
 extern s32 func_800279C4(s32);
-extern u8 *func_87E016C8(void);
 extern void func_87E0168C(s32, s32, s32);
 extern s32 func_87E01F0C(u32);
-extern void func_87E01F44(void *);
-extern void func_87E02150(s32 *);
-extern void func_87E134E8(void);
-extern s32 func_87E13688(void);
-extern s32 func_87E1369C(void);
 extern void func_87F0277C(void *);
 extern s32 func_87F0E610(u8 *, u8 *);
 
@@ -488,7 +469,6 @@ void func_87E02538(u8 *arg0) {
     }
 }
 
-extern void func_87E02538(u8 *);
 extern void BgStage_DrawFrame(void);
 void func_87E0276C(u8 *arg0) {
     func_87E02538(arg0);

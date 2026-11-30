@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -41,10 +42,6 @@ extern void func_800226C0(s32);
 // The current slot and two choices occupy the last four bytes of menu state.
 // func_882241B8 allocates 56 bytes and initializes this tail at offset 0x34.
 //@src/fragments/31/fragment31_1965A0.c
-typedef struct F31SelectionTail {
-    s16 current;
-    s8 choices[2];
-} F31SelectionTail;
 
 void func_88223418(void) {
     struct {
@@ -115,7 +112,6 @@ extern void func_88002720(void *arg0, u16 arg1, void *arg2);
 extern s32 func_8821B7C0(void);
 extern void func_8821B980(u16 arg0, s32 arg1);
 extern s32 func_8821C0B0(void);
-extern void func_8821C2F4(void);
 // FAKE: the state block is read through a pointer-typed load of D_88234850
 // (`*(u8 **)&D_88234850`). This file declares the global as s32, so the plain
 // (u8 *)D_88234850 cast leaves an extra int-to-pointer copy in a1: diff 130.
@@ -381,8 +377,6 @@ extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
 extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 extern s32 func_80001FF0(void);
 extern u8 D_8800ED50[];
-extern void func_882235CC(void);
-extern void func_88223850(void);
 
 void func_882241B8(void) {
     s32 result;

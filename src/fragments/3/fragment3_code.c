@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment3.h"
 
 
 #ifdef VERSION_US
@@ -109,7 +110,6 @@ extern void func_800496A4(s32, s32);
 extern void func_8004989C(s32);
 extern void func_80049064(s32, s32, s32, const char *);
 extern void func_800499EC(void);
-void func_81A005FC(s32 x, s32 y, s32 width, s32 height);
 
 // Draws the fragment's message box: a filled rectangle (func_80007444) framed by func_81A005FC,
 // sized by whether field 0x8 is -1, then the strings of text group 39 centered at x = 320 (high

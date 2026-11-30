@@ -1,0 +1,81 @@
+#ifndef _FRAGMENT25_H_
+#define _FRAGMENT25_H_
+
+#include "global.h"
+
+#ifdef VERSION_US
+
+typedef struct {
+    u8 r;
+    u8 g;
+    u8 b;
+    u8 a;
+} Color;
+
+typedef struct { s32 unk_00[12]; } unk_func_821008BC_block;
+
+typedef struct {
+    u8 unk_00[0x28];
+    s32 unk_28, unk_2C, unk_30, unk_34, unk_38;
+    u8 unk_3C;
+    u8 unk_3D[3];
+    unk_func_821008BC_block unk_40;
+    u8 unk_70, unk_71;
+    u8 unk_72[16];
+    u8 unk_82, unk_83;
+    u8 unk_84[14];
+    u16 unk_92;
+} unk_func_821008BC;
+
+typedef struct {
+    u8 bytes[0x34];
+} Rec;
+
+typedef struct { u8 padA[0xA]; s16 a; u8 padC[2]; s16 b; } S82101p;
+
+typedef struct { u8 pad30[0x30]; f32 c; } T82101p;
+
+typedef struct { S82101p *p; u8 pad4[4]; T82101p *q; } U82101p;
+
+typedef struct {
+    u8 pad[0xC];
+    s16 x;
+    s16 y;
+} Func82101B44Record;
+
+typedef struct { f32 x; f32 y; } V82102;
+
+#endif
+
+
+/* Function prototypes */
+#ifdef VERSION_US
+void func_82100214(s32 x, s32 y, s32 width, s32 height);
+s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2);
+void func_82100658(void *arg0);
+void func_821006AC(s32 arg0, s32 arg1);
+s32 func_821008BC(unk_func_821008BC *state);
+void func_82100A40(void *arg0);
+void func_82100C50(void *arg0, s32 arg1);
+s32 func_82100CD8(void *arg0);
+void func_82100D20(void *arg0);
+s32 func_82100D9C(void *arg0);
+void func_82100F68(void *arg0);
+void func_82101040(void *arg0);
+void func_82101648(s32 arg0);
+s32 fragment25_main(s32 arg0, s32 arg1);
+s32 func_821016F0(void *arg0);
+void * func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4);
+void * func_821019AC(void *arg0, void *arg1);
+f32 * func_82101B94(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
+void func_821020B0(u8 **list, u8 *state);
+void func_82102BE8(u8 *arg0, u8 *arg1);
+void func_82102C0C(f32 *arg0, const f32 *arg1);
+void func_82102C30(u8 *arg0, u8 *arg1, u8 *arg2);
+f32 func_82102CB4(u8 *arg0, u8 *arg1);
+f32 func_82102CE4(u8 *arg0, u8 *arg1);
+void func_82102D34(f32 *arg0);
+void func_82102DB8(V82102 *arg0, V82102 *arg1, f32 arg2);
+#endif
+
+#endif // _FRAGMENT25_H_

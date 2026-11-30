@@ -1,12 +1,10 @@
 #include "global.h"
+#include "fragment50.h"
 
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z; } AuxPosition3;
-typedef u8 AuxTextureIds[4];
 struct S1_GraphNode;
 struct S1_MemoryBlock;
-typedef s32 (*AuxGraphCallback)(s32, struct S1_GraphNode *);
 
 extern u8 *D_8620E198;
 extern Gfx *D_800D0510;

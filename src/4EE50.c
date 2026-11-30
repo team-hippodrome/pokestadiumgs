@@ -1,4 +1,5 @@
 #include "global.h"
+#include "4EE50.h"
 
 
 #ifdef VERSION_US

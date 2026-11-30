@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF166E0;
 
 void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
                    u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF166E0* arg13) {
@@ -251,7 +249,6 @@ extern s32 func_8004C54C(s32, s32);
 extern void _bzero(s32 *, s32);
 extern u8 func_80062D98(u8);
 extern s16 func_8AF01530(s16);
-extern void func_8AF16E60(void);
 extern s32 func_8AF16EB0(u8);
 
 

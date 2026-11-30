@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment39.h"
 
 
 #ifdef VERSION_US
@@ -76,40 +77,10 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
 }
 
 
-typedef struct Unk88A00248Slots {
-    /* 0x0 */ u8 **slots;
-    /* 0x4 */ u8 count;
-    /* 0x5 */ u8 count2;
-    /* 0x6 */ u8 capacity;
-} Unk88A00248Slots; // size = 0x8
 
-typedef struct Unk88A00248Rec {
-    /* 0x00 */ s32 id;
-    /* 0x04 */ s32 arg;
-    /* 0x08 */ u8 index;
-    /* 0x0C */ Unk88A00248Slots sub;
-} Unk88A00248Rec; // size = 0x14
 
-typedef struct Unk88A00248Buf {
-    /* 0x0 */ void *buf;
-    /* 0x4 */ u8 capacity;
-    /* 0x5 */ u8 unk5;
-    /* 0x6 */ u8 unk6;
-} Unk88A00248Buf; // size = 0x8
 
-typedef struct Unk88A00248Slot {
-    /* 0x00 */ Unk88A00248Rec *owner;
-    /* 0x04 */ u8 index;
-    /* 0x08 */ s32 flag;
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ Unk88A00248Buf sub;
-} Unk88A00248Slot; // size = 0x18
 
-typedef struct Unk88A00248Entry {
-    /* 0x00 */ s32 unk0;
-    /* 0x04 */ s8 unk4;
-    /* 0x05 */ u8 unk5[0x5B];
-} Unk88A00248Entry; // size = 0x60
 
 void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Unk88A00248Entry **arg3, u8 n, u8 arg5) {
     Unk88A00248Buf *buf;

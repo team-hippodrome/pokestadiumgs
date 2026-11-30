@@ -1,28 +1,8 @@
 #include "global.h"
+#include "fragment12.h"
 
-typedef struct Fragment12Row {
-    /* 0x000 */ f32 values[0x80];
-    /* 0x200 */ f32 unk_200;
-    /* 0x204 */ f32 unk_204;
-    /* 0x208 */ s16 unk_208;
-    /* 0x20A */ u8 unk_20A;
-    /* 0x20B */ u8 unk_20B;
-    /* 0x20C */ s32 unk_20C;
-} Fragment12Row; // size = 0x210
 
-typedef struct Fragment12Slot {
-    /* 0x00 */ f32 unk_00;
-    /* 0x04 */ f32 unk_04;
-    /* 0x08 */ s16 unk_08;
-} Fragment12Slot; // size = 0xC
 
-typedef struct Fragment12Rows {
-    /* 0x000 */ Fragment12Row rows[6];
-    /* 0xC60 */ Fragment12Slot slots[6];
-    /* 0xCA8 */ f32 unk_CA8;
-    /* 0xCAC */ f32 unk_CAC;
-    /* 0xCB0 */ s8 unk_CB0;
-} Fragment12Rows;
 
 
 // This file's .rodata tables, in retail order (D_81407954 is an alias for D_81407950[0][1]).
@@ -282,7 +262,6 @@ void Fragment12_AssignActiveRowsToSlots(Fragment12Rows *state) {
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void func_81401178(s32 arg0);
 extern s32 func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3);
 
 
@@ -516,7 +495,6 @@ s32 func_81403A64(u8 *arg0) {
     return 0;
 }
 
-extern void func_81402D08(void *arg0);
 f32 func_816092FC(void);
 s32 func_81403A74(void *arg0) {
     void *p = arg0;
@@ -531,7 +509,6 @@ s32 func_81403A74(void *arg0) {
     return 1;
 }
 
-extern void func_81402D08(void *);
 s32 func_81403AE0(void *arg0) {
     func_81402D08((u8 *)arg0 + 8);
     *(f32 *)((u8 *)arg0 + 0xCBC) = 16.0f;
@@ -549,11 +526,6 @@ s32 func_81403B18(void *arg0) {
     return 1;
 }
 
-extern void func_81403828(void *arg0, void *arg1);
-extern s32 func_81403A64(u8 *arg0);
-extern s32 func_81403A74(void *arg0);
-extern s32 func_81403AE0(void *arg0);
-extern s32 func_81403B18(void *arg0);
 extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_81403B7C(u8 *arg0, void *arg1)
 {
@@ -588,8 +560,6 @@ extern void Fragment12_DrawUpperAnimatedPanel(s32, s32, u8, u8 *, u8 *, s32);
 extern void Fragment12_DrawLowerAnimatedPanel(s32, s32, u8, u8 *, u8 *, s32);
 extern void func_81403400(void *, s32, s32, s32);
 extern Gfx *D_800D0510;
-extern s32 func_81403710(void *arg0);
-extern void func_81403828(void *arg0, void *arg1);
 void func_81403CD0(void *arg0, void *arg1) {
     u8 bits;
     s32 value;
@@ -816,11 +786,6 @@ s32 func_81404334(void *arg0) {
     return 1;
 }
 
-extern s32 func_814040D8(void *arg0);
-extern void func_81403E7C(void *arg0, s16 *arg1);
-extern s32 func_81404030(u8 *arg0);
-extern s32 func_81404040(void *arg0);
-extern s32 func_81404334(void *arg0);
 extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_8140438C(void *arg0, void *arg1) {
     void *result;
@@ -853,7 +818,6 @@ extern void func_81400884(s32, s32, s32, s32, f32, s32, s32, void *);
 extern void func_81400C24(s32, s32, s32, s32, f32, s32);
 extern void func_81400DE8(s32, s32, s32, s32, s32, f32, s32);
 extern void func_81400FA4(s32, s32, s32, s32, s32, f32, s32);
-extern void func_81403E7C(void *arg0, s16 *arg1);
 extern s32 func_81600DA8(void *, void *);
 void func_81404470(void *arg0, void *arg1) {
     s16 rect[4];
@@ -996,10 +960,6 @@ void *func_814049CC(void *arg0) {
     return NULL;
 }
 
-typedef struct Fragment12SelectionEntry { s32 words[22]; } Fragment12SelectionEntry;
-extern s32 func_814028F0(void);
-extern void func_814038D4(void *arg0, void *arg1);
-extern void func_81403FDC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_81404A08(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, void *arg6, s32 arg7, s32 arg8, s32 arg9, char *arg10, s32 arg11, s32 arg12)
 {
     u8 *parentSlot;
@@ -1266,9 +1226,6 @@ s32 Fragment12_HandleSelectionInput(void *state) {
 }
 
 extern s32 func_81403938(s32 arg0);
-extern s32 func_8140463C(void *arg0, s32 arg1, s32 arg2);
-extern void func_814046C4(void *arg0);
-extern s32 func_81404D00(void *arg0);
 s32 func_814050EC(void *arg0) {
     typedef struct {
         u8 pad0[4];
@@ -1328,9 +1285,6 @@ s32 func_814050EC(void *arg0) {
 }
 
 extern s32 func_81403938(s32 arg0);
-extern s32 func_8140463C(void *arg0, s32 arg1, s32 arg2);
-extern void func_814046C4(void *arg0);
-extern s32 func_81404D00(void *arg0);
 
 s32 func_81405208(void *arg0) {
     typedef struct {
@@ -1373,9 +1327,6 @@ s32 func_81405208(void *arg0) {
 }
 
 extern s32 func_81403938(s32 arg0);
-extern void func_814046C4(void *arg0);
-extern s32 func_81404D00(void *arg0);
-extern s32 func_8140463C(void *arg0, s32 arg1, s32 arg2);
 s32 func_814052F4(void *arg0) {
     typedef struct {
         u8 pad0[4];
@@ -1432,7 +1383,6 @@ s32 func_814052F4(void *arg0) {
     return mode;
 }
 
-extern void func_81404724(void *arg0, void *arg1);
 extern void func_814047C0(void *arg0, void *arg1);
 extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_814053E4(void *arg0, void *arg1, void *arg2) {
@@ -1764,15 +1714,9 @@ void Fragment12_DrawImageAndLabelPanels(void *state, void *manager) {
     }
 }
 
-typedef struct Fragment12SelectionPayloads {
-    /* 0x0000 */ u8 header[0x40];
-    /* 0x0040 */ u8 assets[6][3200];
-    /* 0x4B40 */ Fragment12SelectionEntry entries[6];
-} Fragment12SelectionPayloads;
 extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
 extern void func_81405CC4(u8 *, s32, s32);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void Fragment12_GetInterpolatedPanelRect(void *state, s16 *rect, s32 remap_mode);
 // Draw selection panels and their content in the current animation/layer order.
 void Fragment12_DrawSelectionPanels(u8 *state, void *manager) {
     s16 first[4];
@@ -1851,21 +1795,9 @@ s32 func_81406A9C(u8 *arg0) {
 }
 
 extern u8 *func_8004E0F0(u8 *, s32, s32);
-void func_81403894(void *arg0, s32 arg1);
 void func_81404A08(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, void *arg6, s32 arg7, s32 arg8, s32 arg9, char *arg10, s32 arg11, s32 arg12);
 
-typedef struct {
-  u8 padding[0x18F58];
-  s32 finished;
-  s32 activated;
-} F81406AACStoreView;
 
-typedef struct {
-  u8 padding[0xF48];
-  s32 active[4];
-  s32 finished;
-  s32 activated;
-} F81406AACTailView;
 
 // Set up the four side banks of the store at arg0 from the configuration at arg1.
 // arg1->0x848 != 0 takes the per-side path, which walks the four entries of
@@ -1994,7 +1926,6 @@ void func_81406AAC(void *arg0, void *arg1)
   *((void **) (((u8 *) arg0) + 0x14F30)) = arg1;
 }
 
-extern void func_81404BEC(void *arg0);
 extern void func_800226C0(s32 arg0);
 void func_81406EA8(void *arg0) {
     s32 i;
@@ -2008,14 +1939,8 @@ void func_81406EA8(void *arg0) {
     func_81403A18((u8 *)arg0 + 0xCC8);
 }
 
-typedef struct { u8 padding[0x18F58]; s32 finished; s32 activated; } F81406F44StoreView;
-typedef struct { u8 padding[0xF48]; s32 active[4]; s32 finished; s32 activated; } F81406F44TailView;
-extern void func_814071C4(void *arg0);
-extern void func_81405514(void *arg0, void *arg1);
 extern void func_81403B7C(u8 *arg0, void *arg1);
 extern void func_800225C4(s32 arg0);
-extern void func_81406A30(void *arg0);
-extern s32 func_81406A74(u8 *arg0);
 void func_81406F44(void *arg0, void *arg1) {
     s32 i;
     s32 done = 1;
@@ -2056,7 +1981,6 @@ void func_81406F44(void *arg0, void *arg1) {
     func_81403B7C((u8 *)arg0 + 0xCC8, arg1);
 }
 
-extern void func_81403CD0(void *arg0, void *arg1);
 void func_81407118(void *arg0, void *arg1) {
     s32 i;
 
@@ -2068,8 +1992,6 @@ void func_81407118(void *arg0, void *arg1) {
     func_81403CD0((u8 *)arg0 + 0xCC8, arg1);
 }
 
-extern void func_81406A30(void *arg0);
-extern void func_81403E2C(void *arg0);
 void func_814071C4(void *arg0) {
     s32 i;
     u8 *ptr;
@@ -2087,7 +2009,6 @@ void func_814071C4(void *arg0) {
     func_81403E2C((u8 *)arg0 + 0xCC8);
 }
 
-extern s32 func_81406A9C(u8 *arg0);
 s32 func_81407258(void *arg0) {
     s32 i;
     s32 result;

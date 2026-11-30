@@ -1,17 +1,10 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
 extern void func_800504BC(s16 *);
 extern void func_8AC01160(s16, s16, s16, s16);
-typedef struct {
-    u8 pad0[4];
-    s32 type;
-    s16 x;
-    s16 y;
-    s16 z;
-    s16 w;
-} Func8AF1F130Arg;
 s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     s32 type;
@@ -41,7 +34,6 @@ s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
 }
 
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8AF02F18(void *);
 extern void func_8AC00738(void);
 
 s32 func_8AF1F1F0(s32 arg0, u8 *arg1) {
@@ -108,9 +100,6 @@ s32 func_8AF1F294(s32 arg0, Func8AF1F130Arg *arg1) {
     return 0;
 }
 
-typedef struct {
-    u32 unk_00[321];
-} unk_func_8AF1F378;
 
 void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                    u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10,
@@ -367,8 +356,6 @@ void func_8AF1F898(void) {
 extern void func_8AC00FFC(s32);
 extern void _bzero(s32 *, s32);
 void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF1F378 *arg13);
-extern void func_8AF1F7B8(void);
-extern void func_8AF1F5F0(void);
 extern void func_8AF02C28(u8 *, s16 *, s32 *, s32);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
 extern s32 func_8004C594(s32, s32);
@@ -480,7 +467,6 @@ extern void func_8004C54C(s32, s32);
 extern s32 func_8AF1F294(s32, Func8AF1F130Arg *);
 extern s32 func_8AF1F130(s32, Func8AF1F130Arg *);
 extern s32 func_8AF1F978(void);
-extern void func_8AF1F898(void);
 void func_8AF1FCA4(void) {
     u8 *root;
     s32 pad0[1]; // FAKE

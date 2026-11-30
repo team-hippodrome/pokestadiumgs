@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -15,11 +16,6 @@ extern s32 func_84154FC4(u8 *, u8, u8);
 // while the target spills only the u8 parameter (sb/lbu of its home-slot byte
 // at 0x1B).
 //@src/fragments/79/fragment79_3C40B0.c
-struct unk_D_8419E780 {
-    u8 unk_00[0x15];
-    u8 unk_15;
-    u8 unk_16[0xCC - 0x16];
-};
 
 // func_84154FC4 reads a0, a1 and a2 (its asm masks a1 and a2 and stores all
 // three to their home slots), so it takes three arguments. Passing arg1 as the
@@ -57,7 +53,6 @@ extern u8 *D_841951F0;
 /* Side flags at 0x8419E918 (read back by the getters below as D_8419E918..B).
  * A function-scope static so as1 shares the `lui $at` for its stores; the TU's
  * .bss is pinned there by datamig_bss.ld. */
-typedef struct F79Flags { u8 a, b, c, d; } F79Flags;
 void func_84154948(u8 arg0) {
     u32 self;
     static F79Flags sFlags;

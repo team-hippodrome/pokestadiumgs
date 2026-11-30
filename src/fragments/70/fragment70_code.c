@@ -1,9 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment70.h"
 
 
 #ifdef VERSION_US
-typedef struct TargetGraphNode TargetGraphNode;
 
 s32 func_8F200020(s32 kind, TargetGraphNode* node) {
     switch (kind) {

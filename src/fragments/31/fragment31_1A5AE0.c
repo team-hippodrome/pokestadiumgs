@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
 extern void func_800226C0(s32);
@@ -18,10 +19,6 @@ void func_88232860(void) {
     D_880068B4 = 1;
 }
 
-typedef struct LabPCFieldSwapMotion {
-    u8 *entries[2];
-    s8 rows[2];
-} LabPCFieldSwapMotion;
 
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
@@ -29,12 +26,9 @@ extern Gfx *D_800D0510;
 extern u8 *D_8800687C;
 extern s32 func_88216D98(s8, s8);
 extern s32 func_88216E28(s8, s8);
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_88201A74(void *, void *);
-extern u8 func_882002F8(u8 *, u8 *);
 extern s32 *func_800635E0(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 

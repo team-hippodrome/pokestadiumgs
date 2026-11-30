@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 /* Exact declarations visible before this split in the original translation unit. */
 extern u8 *D_84195200[];
@@ -6,7 +7,6 @@ extern void func_84134CBC(u8, u8);
 extern void func_84134F78(u8, u8);
 extern void func_84134DD8(u8 arg0);
 extern void func_84134E30(s32 arg0);
-extern void func_84134E7C(u8 arg0, u8 arg1);
 extern void func_84136678(u8, s16);
 extern void func_84135B00(u16);
 extern void func_84136218(u8, u8);
@@ -16,54 +16,32 @@ extern void func_84136CA8(void);
 extern void func_84136A9C(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
 extern u8 * D_84195208[];
 extern void *D_841951F8[];
-extern void BattleRecord_AdvanceWriteSlot(void);
 extern void *D_841951F0;
 extern void func_84136B9C(u8, s16, u16);
 extern void func_84136BEC(u8, u16, u16);
 extern void func_84135B40(u16 arg0);
 extern s32 func_84136124(u8 arg0, s16 arg1, u16 arg2, u8 arg3, u8 arg4);
 extern void func_841366C4(u8 arg0, s16 arg1);
-extern void func_84134D28(u8 arg0, u8 arg1);
-extern void func_84135068(u8 arg0, u8 arg1);
-extern void func_841350AC(u8 arg0, u8 arg1, u8 arg2);
 extern u8 D_8418548C[];
-extern void func_84134EC8(u8 arg0);
 extern void func_84136AF8(u8 arg0, s16 arg1, s16 arg2, u8 arg3);
-extern void func_84135B8C(u8 arg0, u16 arg1);
-extern void func_84136720(u8 arg0, u8 arg1, s16 arg2);
 extern void func_84134E00(u8 arg0);
 extern void func_8413523C(u8, u8);
 extern void (*D_84185EB0[])(void);
-extern void func_84136D84(void);
 extern void *func_8004C874(s32, s32);
-extern void func_84135C78(u8 arg0, s16 arg1, u16 arg2, u16 arg3);
-extern void func_84137DB8(void);
 extern void func_841383B4(u8, u8, u8);
-extern void func_84131760(void);
-extern void func_84133440(void);
-extern u8 func_84134098(u8 arg0);
-extern void func_8413425C(void);
 
 #ifdef VERSION_US
-extern void func_8413425C(void);
-extern void func_84131760(void);
 extern void func_841383B4(u8,u8,u8);
 extern void func_84126CD0(void);
-extern void func_841343FC(void);
-extern void func_84133440(void);
-extern u8 func_84134098(u8 arg0);
 extern void func_84134CBC(u8 arg0, u8 arg1);
-extern void func_841362C8(u8 arg0);
 extern void func_84136CA8(void);
 extern void * D_841951F0;
 extern void * D_841951F8[];
 extern u8 * D_84195208[];
-void func_84137DB8(void);
 void func_841347A0(void *arg0){u8 v;func_8413425C();func_84137DB8();((u8*)D_841951F0)[0x9C7]=(u8)0;do{((u8*)D_84195208[0])[0x28]=(u8)0;((u8*)D_84195208[1])[0x28]=(u8)0;((u8*)D_841951F8[0])[0x10]=(u8)0;((u8*)D_841951F8[1])[0x10]=(u8)0;D_841951C8=0;func_841362C8((u8)0);func_841362C8((u8)1);func_84131760();func_84137DB8();v=(u8)func_84134098((u8)0);func_841383B4((u8)v,(u8)func_84134098((u8)1),(u8)0);func_84126CD0();func_84134CBC((u8)0,(u8)0x5A);func_84136CA8();func_841343FC();func_84133440();func_84137DB8();}while(D_841951DC==0);}
 #endif
 
 #ifdef VERSION_US
-extern void func_841347A0(void *);
 void func_841348C0(void) {
     osCreateMesgQueue(&D_84195164, &D_84195160, 1);
     osCreateThread(&D_84193FB0, 0xC, func_841347A0, NULL, &D_84195160, 0x19);
@@ -113,32 +91,10 @@ s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2) {
 #ifdef VERSION_US
 #include "color_adjustment.h"
 
-struct BattleHeaderDisplayView {
-    u8 unk_00[44];
-    u16 unk_2C;
-    u8 unk_2E[34];
-    ColorAdjustment color;
-};
 
-struct BattleHeaderPartyView {
-    u8 unk_00[36];
-    u8 status;
-    u8 unk_25;
-    u16 hp;
-};
 
-struct BattleHeaderSide {
-    u16 unk_00, hp, status, flags, dvs, unk_0A;
-    ColorAdjustment color;
-};
 
 /* The prefix used here; the full snapshot occupies 640 bytes. */
-struct BattleHeaderView {
-    u8 unk_00, unk_01, enabled, unk_03;
-    u16 command;
-    u8 unk_06[6];
-    struct BattleHeaderSide sides[2];
-};
 
 void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
     s32 side;
@@ -460,7 +416,6 @@ s32 func_8413573C(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8413573C(void);
 extern u8 D_84195280[];
 s32 func_84135778(void) {
     if ((u8)D_8419A005 != 0) {
@@ -499,9 +454,6 @@ void func_8413584C(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u32 data[160];
-} unk_D_84195280;
 extern s32 D_84186174;
 
 // D_84195280 starts with 0x280-byte records. func_84134CBC and its siblings fill the record at
@@ -678,8 +630,6 @@ s32 func_84135DD8(u8 arg0, u8 arg1, u8 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_84135D3C(u8 *arg0, u8 *arg1);
-extern s32 func_84135DD8(u8 arg0, u8 arg1, u8 arg2);
 u8 *func_84135E4C(u8 arg0, u8 arg1, u8 arg2) {
     typedef struct {
         u32 unk00;
@@ -737,7 +687,6 @@ s32 func_84135F94(u8 *arg0) {
 
 #ifdef VERSION_US
 extern void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4);
-extern s32 func_84135F94(u8 *arg0);
 extern void * D_841951F8[];
 s32 func_84136014(void *arg0, u8 arg1, s16 arg2, u16 arg3, s32 arg4, s32 arg5) {
     s32 result = 0;
@@ -845,7 +794,6 @@ void func_84136354(u8 arg0) {
 
 #ifdef VERSION_US
 extern void func_80049D9C(u8 *, u8 *, u8 *, u8 *);
-typedef struct { u32 mask; u32 other; u8 count; u8 entries[13][4]; } BattleTextRecord;
 void BattleText_CollectEntriesForSide(u8 side) {
     s32 text_id;
     u8 code;
@@ -873,7 +821,6 @@ void BattleText_CollectEntriesForSide(u8 side) {
 
 #ifdef VERSION_US
 extern void BattleText_CollectEntriesForSide(u8);
-extern void func_84136354(u8 arg0);
 extern void * D_841951F8[];
 void func_84136564(void) {
     s32 i;
@@ -937,8 +884,6 @@ void func_84136720(u8 arg0, u8 arg1, s16 arg2) {
 
 #ifdef VERSION_US
 extern f32 func_8000B770(f32);
-struct Change { s16 kindValue; u16 value, maximum, status, dvs, timer; f32 delta; u8 *name; u8 species, level, kind, pad; };
-    struct Snapshot { u8 prefix[44]; struct Change changes[2]; };
 void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4) {
     struct Change *change;
     ((struct Snapshot *)arg0)->changes[arg1].kindValue = arg2;
@@ -1102,51 +1047,10 @@ void func_84136D84(void) {
 #ifdef VERSION_US
 extern u8 D_84199D81;
 extern u8 D_84195218[];
-void BattleSnapshot_AdvanceSideChanges(void);
 
-struct BattleSnapshotDisplayState {
-    u32 name;
-    f32 value;
-    u16 maximum, status, dvs;
-    u8 level, species;
-    u8 tail[8];
-};
-struct BattleSnapshotSideChange {
-    s16 start;
-    u16 value, maximum, status, dvs, timer;
-    f32 delta;
-    u32 name;
-    u8 species, level, kind, pad;
-};
-struct BattleSnapshotStatusChange {
-    s16 start;
-    u16 timer, value;
-};
-struct BattleSnapshotState {
-    u8 kind, flags;
-    u16 enabled, command, duration;
-    u8 prefix[36];
-    struct BattleSnapshotSideChange changes[2];
-    struct BattleSnapshotStatusChange statuses[2];
-    u8 remainder[536];
-};
 
-struct unk_D_84195248 {
-    u8 *inputs[2];
-    u8 unk08, selected, input0, input1, active, phase, kind, unk0F;
-    u8 unk10[8];
-};
 extern struct unk_D_84195248 D_84195248[2];
 
-struct BattleSnapshotPartyMember {
-    u8 bytes[88];
-};
-struct BattleSnapshotParty {
-    u8 prefix[24];
-    struct BattleSnapshotPartyMember members[6];
-};
-extern s32 func_841349C0(f32 arg0);
-extern s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void * D_841951F8[];
 extern u8 * D_84195200[];
@@ -1329,13 +1233,6 @@ s32 func_8413771C(void) {
 
 #ifdef VERSION_US
 extern u8 D_84199D81;
-void BattleSnapshot_UpdateDisplay(void);
-extern s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2);
-extern void func_841374D0(void *arg0);
-extern void func_8413753C(void *arg0);
-extern void func_84137648(void);
-extern void func_841376B0(void *arg0);
-extern s32 func_8413771C(void);
 void BattleSnapshot_UpdateDisplay(void) {
     if (D_84199D81 & 1) {
         if (D_84199F72 == -1)
@@ -1431,8 +1328,6 @@ void BattleSnapshot_ApplySideChanges(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { u32 words[0xA0]; } Copy84137BD4;
-extern void BattleSnapshot_ApplySideChanges(u8 *);
 extern u8 D_84195280[];
 void func_84137BD4(void) {
     u8 *destination = D_84199D80;
@@ -1589,19 +1484,11 @@ void func_84138364(u8 arg0) {
 #endif
 
 #ifdef VERSION_US
-struct unk_D_8419A008 {
-    s32 unk00, unk04;
-    u32 elapsed;
-    s16 fraction, unk0E, unk10;
-    u8 flags;
-};
 extern struct unk_D_8419A008 D_8419A008[];
 extern s32 D_84186170;
 extern void func_8002B47C(u16, u16);
 extern void func_8002AAFC(s32);
 extern void func_80023A3C(s32, s32, s32);
-extern s32 func_84134968(void);
-extern void func_84138364(u8 arg0);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
 void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
@@ -2261,7 +2148,6 @@ extern void func_8413A12C(u8, u8);
 extern void func_84139F44(u8);
 extern void func_84139528(u8 arg0, u8 arg1);
 extern void func_84139958(u8, u8);
-extern void func_8413A340(u8 arg0);
 extern struct unk_D_84195248 D_84195248[2];
 void func_8413A53C(u8 arg0) {
     u8 *data = ((u8 **)(((u8 *)D_84195248) + arg0 * 24))[(((u8 *)D_84195248) + arg0 * 24)[9]];
@@ -2685,8 +2571,6 @@ extern void func_8413A53C(u8);
 extern void Battle_HandleConfirmChoiceInput(u8);
 extern void func_8413BE1C(u8);
 extern u8 func_84148510(u8);
-extern void func_8413BBEC(s32 arg0);
-extern void func_8413BD94(u8 arg0);
 void func_8413BE84(s32 arg0) {
     switch (D_84195255[arg0 * 24] - 1) {
     case 0:
@@ -2768,7 +2652,6 @@ void func_8413C18C(u8 arg0) { u8 *ptr = ((u8 *)D_84195248) + arg0 * 24; switch (
 #endif
 
 #ifdef VERSION_US
-extern void func_8413584C(u8 arg0);
 extern void BattleSelection_ConfirmChoice(u8, u8);
 extern s32 D_84186154;
 extern u8 * D_84195200[];
@@ -2801,10 +2684,6 @@ void func_8413C2C0(u8 arg0) {
 #ifdef VERSION_US
 extern s32 D_84186154;
 extern void func_8413C2C0(u8);
-extern void func_8413BE84(s32 arg0);
-extern void func_8413BF58(s32 arg0);
-extern void func_8413C0A4(u8 arg0);
-extern void func_8413C18C(u8 arg0);
 extern void * D_841951F0;
 extern void * D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
@@ -2867,7 +2746,6 @@ void func_8413C500(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_84148410(void);
 void func_8413C6AC(u8 arg0, u16 arg1) {
     func_84148410();
     switch (arg0) {
@@ -2911,9 +2789,7 @@ void func_8413C7C0(void) {
 #ifdef VERSION_US
 extern s32 D_84186150, D_84186154, D_84186158;
 extern struct unk_D_8419A008 D_8419A008[];
-extern void func_8413C500(void);
 extern void func_84148650(u8);
-extern void func_8410A6A4(void);
 extern s32 func_80001FF0(void);
 extern struct unk_D_84195248 D_84195248[2];
 void Battle_UpdatePhase(void) {
@@ -3156,9 +3032,6 @@ M2C_UNK func_80064D28();                            /* extern */
 M2C_UNK func_8410A608();                            /* extern */
 M2C_UNK func_8410A884();                            /* extern */
 M2C_UNK func_8410A9B4();                            /* extern */
-void BattleSnapshot_AdvanceSideChanges(void);                            /* extern */
-void BattleSnapshot_UpdateDisplay(void);
-void Battle_UpdatePhase(void);                            /* extern */
 M2C_UNK func_8413CE84();                            /* extern */
 M2C_UNK func_84145BA0(u8);                          /* extern */
 M2C_UNK func_8414605C();                            /* extern */
@@ -3407,15 +3280,9 @@ extern void Teams_GenerateLevel100_fragment86(u8 *, u32);
 extern s32 func_8005D8C0(void);
 extern void Battle_LoadPlayerDeck(u8);
 extern void BattleParty_InitializeFallbackTeam(u8);
-extern void func_8413D6D4(u8 *, u8 *);
 extern void func_84138530(u8, u8 *);
-extern void Battle_InitializeSideDisplayStates(void);
-extern void BattleSnapshot_InitializeBuffer(void);
-extern void func_84138658(void);
 extern void func_8002A830(void *);
-extern void func_84148680(void);
 extern s32 func_80001FF0(void);
-extern void func_841348C0(void);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern void * D_841951F0;
@@ -3553,7 +3420,6 @@ M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8410AA18(s32, s32, u8 *);              /* extern */
-void func_8413D37C(void);
 void Battle_InitState(s32, u8 *);                    /* extern */
 M2C_UNK func_8414831C(u8);                          /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */

@@ -1,13 +1,8 @@
 #include "global.h"
+#include "fragment29.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    s32 mode;
-    void *data;
-    s16 count, limit;
-    void (*update)(void), (*tick)(void), (*done)(void);
-} F29Callbacks;
 extern F29Callbacks D_8800EF50;
 extern void Util_Free(void *);
 

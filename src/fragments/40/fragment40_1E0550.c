@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment40.h"
 
 
 #ifdef VERSION_US
@@ -54,15 +55,9 @@ s32 func_88B0449C(void) {
 
 extern u16 D_88B05F6E;
 extern u32 D_88B05F64;
-extern s32 func_88B04468(void);
-extern s32 func_88B0449C(void);
 extern void *func_88B04420(u16 arg0);
 extern s32 func_8004C54C(s32 index, s32 value);
 extern u32 Credits_RandomRange(u32 arg0);
-typedef struct {
-    u16 unk_0;
-    u16 unk_2;
-} Unk4;
 
 
 
@@ -121,7 +116,6 @@ s32 func_88B04698(void) {
     }
 }
 
-extern s32 func_88B04698(void);
 s32 func_88B046F0(void) {
     s32 result;
     if (func_88B04698() < 3) result = 1;
@@ -175,7 +169,6 @@ void func_88B04724(void) {
 }
 
 extern u8 D_88006868[];
-extern void *func_88B043EC(u8 arg0);
 extern s32 func_8005F9A4(s32, u16);
 s32 func_88B048C4(void)
 {
@@ -381,15 +374,6 @@ void func_88B04F70(s8 *arg0, u16 arg1) {
     HAL_Strcpy(arg0 + 4, D_8800686D);
 }
 
-typedef struct Entry16 {
-    u8 data[16];
-} Entry16;
-typedef struct {
-    u8 pad[0x3EA];
-    u8 count;
-    u8 unk_3EB;
-    Entry16 entries[100];
-} EntryList_88B04FB0;
 void func_88B04FB0(u16 arg0) {
     void *handle;
     Entry16 *entry;
@@ -429,11 +413,6 @@ void func_88B05250(arg0, arg1)
 }
 
 // D_88B05F80: the deck count byte, then 50 entries of 0x14 bytes (D_88B05F82).
-typedef struct {
-    /* 0x00 */ u8 count;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 entries[50][0x14];
-} DeckList_88B052B0;
 
 // Records arg0 in the deck entry for the current player (D_88006868 word at +2 and name
 // D_8800686D). Without one, it takes the next free entry or, when all 50 are used, the entry
@@ -503,8 +482,6 @@ void func_88B05494(u16 arg0) {
 extern u32 D_88B05F64;
 extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
-extern void func_88B04FB0(u16 arg0);
-extern void func_88B052B0(u16 arg0);
 extern void func_80052ECC(s32 arg0);
 extern void func_80054E48(s32 arg0);
 extern s32 func_8005B120(s8 arg0);
@@ -561,7 +538,6 @@ extern u16 D_88B05F6C;
 extern u16 D_88B05F6E;
 extern s32 func_8004C54C(s32 index, s32 value);
 extern void *func_88B04420(u16);
-extern s32 func_88B04698(void);
 
 
 

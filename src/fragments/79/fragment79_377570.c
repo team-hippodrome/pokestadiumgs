@@ -1,9 +1,9 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
 // One entry per script command: handler and command length in bytes.
-typedef struct { void (*callback)(void); s32 size; } ScriptCommand;
 
 void func_84107CE0(void) {
     D_84190170 = 0;

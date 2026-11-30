@@ -1,4 +1,5 @@
 #include "global.h"
+#include "62E0.h"
 
 
 #ifdef VERSION_US
@@ -60,11 +61,6 @@ void func_800057DC(void) {
     }
 }
 
-typedef struct {
-    u8 pad0[4];
-    u16 width;
-    u16 *buf;
-} struct_80001FE4;
 
 extern u8 D_800CD020[];
 extern void __osSetFpcCsr(s32);

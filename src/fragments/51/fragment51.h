@@ -1,0 +1,220 @@
+#ifndef _FRAGMENT51_H_
+#define _FRAGMENT51_H_
+
+#include "global.h"
+#include "color_adjustment.h"
+
+#ifdef VERSION_US
+
+typedef struct { f32 x, y, z; } Fragment51ScaleVector;
+
+typedef struct { u8 unk_00[224]; void *resources[4][2]; } Fragment51TransitionResources;
+
+typedef struct Func86301250ResourceGrid { u8 pad[0xE0]; void *resources[4][2]; } Func86301250ResourceGrid;
+
+typedef struct Func86301250ResourceRow { void *slots[2]; } Func86301250ResourceRow;
+
+typedef struct Func86301250ResourceRows { u8 pad[0xE0]; Func86301250ResourceRow rows[4]; } Func86301250ResourceRows;
+
+typedef struct { f32 r, g, b; } Fragment51EnvironmentColor;
+
+typedef struct { f32 x, y, z; } Fragment51PlayerVector;
+
+typedef struct {
+    u8 unk_00[2];
+    u8 flags;
+    u8 unk_03[27];
+    s16 rotation[3];
+    Fragment51PlayerVector position;
+    Fragment51PlayerVector scale;
+    u8 unk_3C[300];
+} Fragment51PlayerModel;
+
+typedef struct {
+    u8 unk_00[12];
+    void *game_context;
+    u8 unk_10[208];
+    void *resources[4][2];
+    u8 unk_100[0x8E24];
+    f32 offset_scale;
+} Fragment51PlayerSetupContext;
+
+typedef ColorAdjustment Fragment51InitTint;
+
+typedef struct {
+    u8 unk_00[32];
+    void *user_data;
+    u8 unk_24[360];
+} Fragment51InitActor;
+
+typedef struct {
+    u8 bytes[36];
+} Fragment51InitActorData;
+
+typedef struct {
+    u8 bytes[12];
+} Fragment51InitConfig;
+
+typedef struct {
+    s32 state;
+    u8 unk_04[4];
+    void *scene;
+    void *game_context;
+    u8 unk_10[208];
+    void *player_resources[4][2];
+    void *models_100[5];
+    void *models_114[3];
+    void *model_120;
+    void *graph_124;
+    void *graph_128;
+    u8 unk_12C[0x8DF4];
+    s32 resource_8F20;
+    u8 unk_8F24[48];
+    s32 unk_8F54;
+    u8 unk_8F58[132];
+    u8 player_codes[4];
+    s8 config_index;
+} Fragment51InitContext;
+
+typedef struct {
+    u8 unk_0000[0x8F2C];
+    s32 result_frame;
+} Fragment51ResultFrameContext;
+
+typedef struct {
+    u8 unk_0000[0xDB8];
+    s32 actor_count;
+    u8 unk_0DBC[0x816C];
+    s32 desired_count;
+    s32 elapsed_frames;
+    s32 remaining_frames;
+} Fragment51SpawnContext;
+
+typedef struct {
+    s32 state;
+    u8 unk_0004[0x8F28];
+    s32 result_frame;
+    s32 remaining_frames;
+    u8 unk_8F34[20];
+    s32 score_limit;
+    u8 unk_8F4C[4];
+    u8 rule_mode;
+} Fragment51ProgressContext;
+
+typedef struct {
+    s32 words[3];
+} Fragment51Vec3;
+
+typedef struct {
+    /* 0x0000 */ u8 unk_0000[0x8F34];
+    /* 0x8F34 */ f32 ballSpeed;
+    /* 0x8F38 */ f32 smashDecay;
+    /* 0x8F3C */ Fragment51Vec3 unk_8F3C;
+    /* 0x8F48 */ s32 goalScore;
+    /* 0x8F4C */ s32 time;
+    /* 0x8F50 */ u8 unk_8F50;
+} Fragment51SettingsState;
+
+typedef struct unk_func_86303E54 {
+    u8 unk_00[0x8F51];
+    u8 unk_8F51_flag : 1;
+} unk_func_86303E54;
+
+typedef struct unk_func_863043E4 {
+    f32 x;
+    f32 y;
+    f32 z;
+} unk_func_863043E4;
+
+typedef struct unk_func_86304ACC {
+    f32 x;
+    f32 y;
+} unk_func_86304ACC;
+
+typedef struct {
+    f32 x;
+    f32 y;
+} Vec2_5448;
+
+typedef struct {
+    f32 x;
+    f32 y;
+} Vec2;
+
+typedef struct unk_func_86305B44 {
+    s32 index;
+    u8 *entry;
+    u8 *node;
+    u8 unk_0C[128];
+} unk_func_86305B44;
+
+typedef struct unk_D_863072B8 {
+    u8 vector_index;
+    char unk01[3];
+    unk_func_86304ACC dir;
+} unk_D_863072B8;
+
+#endif
+
+
+/* Function prototypes */
+#ifdef VERSION_US
+s32 Fragment51_CountTopScorers(s32 *top_score);
+void func_86300120(void);
+void Fragment51_UpdateScores(void);
+void func_86300494(void);
+#endif
+void func_863004E8(void);
+#ifdef VERSION_US
+void func_863004F0(s32 arg0, s32 arg1);
+s32 func_863005B8(void);
+s32 func_863006F8(void);
+void func_863007B8(void *arg0);
+void func_86300C74(s32 *arg0);
+void Fragment51_ComputeActorInput(s32 *arg0, s32 *arg1);
+void func_86300EF8(u8 *arg0);
+void func_86300FB4(void);
+void * Fragment51_CloneScaledActor(void *arg0);
+void Fragment51_UpdatePlayerAnimations(void *arg0);
+void Fragment51_UpdateResultAnimations(void *arg0);
+void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1);
+void func_86301E14(void);
+void func_86301E54(void);
+void Fragment51_InitScene(void);
+void Fragment51_UpdateResults(void);
+void func_86302634(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_8630271C(void);
+void Fragment51_DrawSceneFrame(void);
+void func_86303110(void);
+void func_8630352C(void);
+void func_863035B0(void);
+void func_86303610(void);
+void Fragment51_UpdateState(void);
+void func_86303974(void);
+s32 Fragment51_Run(s32 arg0, void *arg1);
+void func_86303E54(void);
+void func_86303F00(void);
+void func_86303F50(s32 arg0, s32 arg1);
+void func_863040C4(s32 arg0, s32 arg1);
+void func_86304620(void);
+void func_8630470C(void);
+void func_8630487C(void);
+void func_863048A8(void);
+void func_863048D4(void);
+void func_86304DF0(f32 *arg0, f32 *arg1, f32 *arg2, u8 *arg3, u8 *arg4);
+void func_8630500C(void *a);
+void func_86305038(u8 *arg0, u8 *arg1);
+s32 func_8630557C(u8 *arg0, u8 *arg1, f32 *arg2, f32 arg3, f32 arg4, s32 *arg5);
+s32 func_86305694(u8 *arg0);
+void func_86305790(void);
+void func_86305790_padding(void);
+void func_863057A0(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f32 arg4, f32 arg5);
+void func_86305B44(void);
+void func_86305BC0(u8 *arg0, u8 *arg1, u8 *arg2, f32 scale);
+void func_86305C78(u8* arg0, f32* arg1);
+void func_86305D88(u8 *arg0);
+void func_86305E20(u8 *arg0);
+void func_863060CC(s32 arg0);
+#endif
+
+#endif // _FRAGMENT51_H_

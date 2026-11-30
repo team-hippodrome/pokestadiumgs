@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -134,8 +135,6 @@ void func_87E0B9F0(void *arg0) {
         var_s3 += 3;
     } while (var_s1 != 6);
 }
-extern s32 func_87E07F4C(void *);
-extern void func_87E0B9F0(void *);
 
 
 
@@ -431,8 +430,6 @@ void func_87E0C608(u8 *arg0, s32 arg1) {
 }
 
 extern void func_87E0B7F4();
-extern void func_87E0B834(void *);
-extern void func_87E0B884(void *);
 
 void func_87E0C628(void *arg0, s32 arg1) {
     (*(s32 *)((u8 *)(arg0) + (4))) = arg1;

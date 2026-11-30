@@ -1,69 +1,21 @@
 #include "global.h"
+#include "fragment67.h"
 
 
 // Model display object at 0x004 of each D_8291A7C0 record. func_8003F018 attaches it to a
 // display root, func_8003F114 initializes it, and the ModelAnim_* functions read its animation
 // channel at 0x040. Only the members this file uses are broken out.
 //@src/229E0.c
-typedef struct unk_D_8291A7C0_000_004 {
-    /* 0x000 */ u8 unk_000;
-    /* 0x001 */ u8 unk_001; // bit 0 set by func_8003F114, cleared by func_8003F03C and func_8003F1DC
-    /* 0x002 */ u8 unk_002; // flag bits written by func_8003F114
-    /* 0x003 */ char unk_003[0x17];
-    /* 0x01A */ s16 modelId; // func_8003F114's model argument
-    /* 0x01C */ u8 unk_01C;
-    /* 0x01D */ u8 alpha; // func_8003F4DC stores it; func_8003F114 resets it to 0xFF
-    /* 0x01E */ char unk_01E[0x12];
-    /* 0x030 */ f32 scale[3]; // func_8290A6F4 sets all three to the func_8004B888 factor for the model
-    /* 0x03C */ char unk_03C[4];
-    /* 0x040 */ s16 animation; // index ModelAnim_SetResourceAnimation compares and rebinds
-    /* 0x042 */ char unk_042[0x1E];
-    /* 0x060 */ f32 mtx[4][4]; // func_8003F114 sets identity; Scene67_UpdateRecordTransform stores the record's transform
-    /* 0x0A0 */ char unk_0A0[0xC8];
-} unk_D_8291A7C0_000_004; // size = 0x168
 
 // Fragment67 model record. func_82908594 runs func_8003F018 over ten records and allocates load
 // contexts for the first four; func_8290A5B0 activates records from the D_82913210 row selected by
 // D_8291A7C0.unk_1068.
-typedef struct unk_D_8291A7C0_000 {
-    /* 0x000 */ s32 loadContext; // PokeIcon_AllocLoadContext(5) result; ModelAnim_SetResourceAnimation's resource
-    /* 0x004 */ unk_D_8291A7C0_000_004 model;
-    /* 0x16C */ f32 position[3]; // translation Scene67_UpdateRecordTransform builds into model.mtx
-    /* 0x178 */ char unk_178[0x18];
-    /* 0x190 */ s16 rotation[3]; // angles Scene67_UpdateRecordTransform passes to func_8290A0D0 for the rotation matrix
-    /* 0x196 */ char unk_196[2];
-    /* 0x198 */ f32 unk_198; // subtracted from the model-dependent height offset in Scene67_UpdateRecordTransform
-    /* 0x19C */ char unk_19C[4];
-    /* 0x1A0 */ u16 unk_1A0; // frame counter; func_8290CFD8 increments it, func_8290B478 compares record 0's
-    /* 0x1A2 */ u8 active; // set by func_8290A5B0/func_8290ABB0; per-frame updates skip records where it is 0
-    /* 0x1A3 */ u8 unk_1A3; // unsigned direction-table index copied from D_82913820
-} unk_D_8291A7C0_000; // size = 0x1A4
 
 // Fragment67 scene state: the model records followed by the scene selector and activation count.
 // func_82908270 and func_8290894C address 0x1068 from the D_8291A7C0 base, so the fields after the
 // records belong to the same object.
-typedef struct unk_D_8291A7C0 {
-    /* 0x0000 */ unk_D_8291A7C0_000 records[10];
-    /* 0x1068 */ s16 unk_1068; // row of D_82913210 and entry of D_82916B80 used for this scene
-    /* 0x106A */ s16 unk_106A;
-    /* 0x106C */ char unk_106C[5];
-    /* 0x1071 */ u8 unk_1071; // count of records activated by func_8290A5B0 and func_8290ABB0
-} unk_D_8291A7C0; // size = 0x1074
 
 #ifdef VERSION_US
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4;
-    u8 unk5;
-    u8 unk6[4];
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    s16 unk10;
-} Fragment67Entry;
 
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
@@ -213,14 +165,12 @@ void func_829086F8(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8290867C(void);
 void func_829087C0(void) {
     func_8290867C();
 }
 #endif
 
 #ifdef VERSION_US
-extern void func_8290E014(void);
 void func_829087E0(void) {
     func_8290E014();
 }
@@ -288,9 +238,7 @@ void func_829088EC(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82908594(void);
 extern void func_829084E4(s32);
-extern void func_829086F8(void);
 extern void func_82908640(s32);
 extern u8 *MainPool_AllocState(s32, s32);
 extern s32 main_pool_get_available(void);
@@ -370,14 +318,6 @@ s32 func_82908A54(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct unk_D_8291B880 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ f32 unk_04;
-    /* 0x08 */ u8 unk_08[0x38];
-} unk_D_8291B880; // size = 0x40
 
 // File-scope bss, pinned at 0x8291B880 by linker_scripts/us/datamig_bss.ld.
 static unk_D_8291B880 D_8291B880[14];
@@ -450,8 +390,6 @@ void func_82908E6C(f32 *arg0, const f32 *arg1) {
 
 #ifdef VERSION_US
 extern f32 Math_StepToF(f32, f32, f32, f32);
-extern void func_82908CF4(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3);
-extern void func_82908E6C(f32 *arg0, const f32 *arg1);
 void func_82908E90(s32 arg0, s32 arg1) {
     D_8291B880[arg1].unk_04 = Math_StepToF(D_8291B880[arg1].unk_04, 0.0f, 0.66f, 0.66f);
     switch (arg0) {
@@ -550,8 +488,6 @@ void func_829090A0(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82908BD8(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3);
-extern void func_82908E50(f32 *arg0, f32 *arg1);
 void func_82909170(s32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
@@ -782,7 +718,6 @@ void func_8290A0D0(f32 *arg0, u16 *arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef float S1_MtxF_t[4][4];
 typedef union {
     S1_MtxF_t mf;
     struct { float xx, yx, zx, wx, xy, yy, zy, wy, xz, yz, zz, wz, xw, yw, zw, ww; };
@@ -827,7 +762,6 @@ void func_8290A2FC(void) {
 #endif
 
 #ifdef VERSION_US
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 extern void func_8003F1DC(void *);
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 void func_8290A358(s32 arg0, u16 arg1) {
@@ -837,11 +771,6 @@ void func_8290A358(s32 arg0, u16 arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    /* 0x000 */ f32 position[14][3];
-    /* 0x0A8 */ s16 rotation[14][3];
-    /* 0x0FC */ f32 unk_0FC[14];
-} unk_D_829139C0; // size = 0x134
 extern unk_D_829139C0 D_829139C0[];
 extern void func_8003F114(unk_D_8291A7C0_000_004 *, s16, s16, s32);
 extern s32 ModelAnim_SetResourceAnimation(s32, unk_D_8291A7C0_000_004 *, s32);
@@ -862,10 +791,8 @@ void func_8290A3C4(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82908B60(void);
 extern void func_800428F8(s32);
 extern void Scene67_UpdateRecordTransform(s32);
-extern void func_8290A358(s32 arg0, u16 arg1);
 void func_8290A5B0(s32 arg0) {
     s32 i;
     unk_D_8291A7C0_000 *actor;
@@ -896,10 +823,6 @@ void func_8290A5B0(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    /* 0x00 */ f32 position[3];
-    /* 0x0C */ s8 unk_0C;
-} unk_D_82913820; // size = 0x10
 extern unk_D_82913820 D_82913820[];
 void func_8290A6F4(s32 arg0, s32 arg1) {
     f32 scale;
@@ -1172,8 +1095,6 @@ void func_8290B098(void) {
 
 #ifdef VERSION_US
 extern void StageFade_StartFromOpaque(s32);
-extern void func_8290A2FC(void);
-extern void func_8290ACA8(void);
 extern void func_8290A5B0(s32);
 void func_8290B184(void) {
     StageFade_StartFromOpaque(8);
@@ -1251,7 +1172,6 @@ s32 func_8290B3E4(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8290B3BC(void);
 s32 func_8290B40C(void) {
     if (((u16 (*)[17])D_82913210)[D_8291A7C0.unk_1068][D_8291A7C0.unk_1071] != 0) {
         if (func_8290B3BC() == 0) {
@@ -1265,7 +1185,6 @@ s32 func_8290B40C(void) {
 #ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern s32 Math_StepToS32(s32, s32, s32, s32);
-extern void func_8290B264(void);
 void func_8290B478(void) {
     s32 step;
     s32 threshold;
@@ -1299,11 +1218,6 @@ void func_8290B478(void) {
 extern s32 func_800427B8(s32);
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
-extern void func_8290A358(s32 arg0, u16 arg1);
-extern void func_8290ABB0(s32 arg0, s32 arg1);
-extern void func_8290B264(void);
-extern s32 func_8290B3BC(void);
-extern s32 func_8290B40C(void);
 void Scene67_UpdateSpinningMotionNegativeX(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1336,11 +1250,6 @@ void Scene67_UpdateSpinningMotionNegativeX(void) {
 extern s32 func_800427B8(s32);
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
-extern void func_8290A358(s32 arg0, u16 arg1);
-extern void func_8290ABB0(s32 arg0, s32 arg1);
-extern void func_8290B264(void);
-extern s32 func_8290B3BC(void);
-extern s32 func_8290B40C(void);
 void Scene67_UpdateSpinningMotionPositiveX(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1522,11 +1431,6 @@ void Scene67_UpdateAlternatingAnimationMotion(void) {
 #ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
-extern void func_8290A358(s32 arg0, u16 arg1);
-extern void func_8290ABB0(s32 arg0, s32 arg1);
-extern void func_8290B264(void);
-extern s32 func_8290B3BC(void);
-extern s32 func_8290B40C(void);
 void Scene67_UpdateSpinningMotionPositiveY(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1557,11 +1461,6 @@ void Scene67_UpdateSpinningMotionPositiveY(void) {
 #ifdef VERSION_US
 extern s32 func_80001FF0(void);
 extern void Scene67_UpdateRecordTransform(s32);
-extern void func_8290A358(s32 arg0, u16 arg1);
-extern void func_8290ABB0(s32 arg0, s32 arg1);
-extern void func_8290B264(void);
-extern s32 func_8290B3BC(void);
-extern s32 func_8290B40C(void);
 void Scene67_UpdateSpinningMotionNegativeY(void) {
     s32 i;
     unk_D_8291A7C0_000 *record;
@@ -1763,7 +1662,6 @@ void Scene67_UpdateStaggeredAnimations(void) {
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
 extern void Scene67_UpdateRecordTransform(s32);
-extern void func_8290B264(void);
 void func_8290CFD8(void) {
     f32 sp6C[3];
     s16 pad6A;
@@ -1835,7 +1733,6 @@ void Scene67_UpdateFadeOutSequence(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { u16 unk_0; u16 angle; } Scene67Direction;
 extern Scene67Direction D_829137E0[];
 void Scene67_UpdateDirectionalMotion(void) {
     s32 i;
@@ -2071,8 +1968,6 @@ void func_8290DF6C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8290DF6C(void);
-extern void func_8290954C(void);
 void func_8290E014(void) {
     func_8290DF6C();
     func_8290954C();

@@ -1,22 +1,12 @@
 #include "global.h"
+#include "fragment31.h"
 
 #ifdef VERSION_US
-typedef struct LabPCAnimationPair {
-    u8 first;
-    u8 second;
-} LabPCAnimationPair;
 
-typedef struct LabPCPairMotion {
-    LabPCAnimationPair *entries[2];
-    s8 rows[2];
-    u8 column;
-} LabPCPairMotion;
 
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern Gfx *D_800D0510;
-extern void func_88230E38(void);
-extern void func_88230D80(s16 *, s16 *);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8820F74C(s16, s16, u8 *, u8);
 extern s32 D_882346F0;
@@ -113,7 +103,6 @@ void LabPC_DrawCrossColumnSwapEntries(void) {
     }
 }
 
-extern void func_8820CE2C(void);
 void func_882318B0(void) {
     func_88005B60(4, LabPC_DrawCrossColumnSwapHighlights, LabPC_DrawCrossColumnSwapEntries, func_8820CE2C);
 }

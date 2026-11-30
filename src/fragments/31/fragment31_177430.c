@@ -1,24 +1,8 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    s16 x;
-    s16 unk_02;
-    s16 y;
-    s16 unk_06;
-    s16 unk_08;
-    s16 unk_0A;
-    struct {
-        s32 enabled;
-    } mask;
-    u8 unk_10[0xA];
-    s16 width;
-    u8 unk_1C[8];
-    s32 unk_24;
-    s32 unk_28;
-    s32 state;
-} F31Panel;
 
 extern void func_800226C0(s32);
 extern F31Panel D_88234680[];
@@ -32,7 +16,6 @@ void func_882041E0(void) {
     D_882346AC = 2;
 }
 
-typedef struct { s32 a, b; } Pair8_882041F0;
 typedef struct {
     s16 x, y, w, h;
     s16 unk8;
@@ -96,12 +79,8 @@ extern void func_88002720(void *, u16, void *);
 extern void func_88003A00(s32);
 extern void func_882000AC(u8, s16, s16, u16, u16, s32, s32, u8);
 extern void D_88000E4C(void);
-extern void func_88216544(void);
-extern void func_88208174(void);
 extern void func_882105B0(void);
-extern void func_8820C258(void);
 extern void func_88213530(void);
-extern void func_882041E0(void);
 extern void Input_SetRepeatController(s32);
 extern void Util_Free(void *);
 extern void main_pool_pop_state(s32);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment17.h"
 
 
 #ifdef VERSION_US
@@ -25,14 +26,6 @@ void func_8220AE30(s16 *arg0) {
 }
 /* mkdraft:func_8220B248 begin */
 
-typedef struct {
-    f32 unk00;
-    f32 unk04;
-    f32 unk08;
-    f32 unk0C;
-    f32 unk10;
-    f32 unk14;
-} Unk18;
 
 
 
@@ -90,14 +83,6 @@ extern s32 func_8004D1FC(u8 *);
 extern void func_8220B248(s16 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
-typedef struct Fragment17SpriteSlot {
-    f32 center_x;
-    f32 center_y;
-    f32 scale_x;
-    f32 scale_y;
-    u32 unk_10;
-    u32 unk_14;
-} Fragment17SpriteSlot;
 
 extern Fragment17SpriteSlot D_822109D8[16];
 
@@ -163,22 +148,10 @@ void func_8220B770(void) {
  * assembler gives its four stores one lui only when the symbol is defined in this
  * file. FAKE: the one-element array, indexed by a variable, keeps IDO from loading
  * the address into a base register. */
-typedef struct F17OverlayHeader {
-    /* 0x00 */ s16 state;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-} F17OverlayHeader; // size = 0x8
 
-typedef struct F17Rgb {
-    u8 r;
-    u8 g;
-    u8 b;
-} F17Rgb;
 
 static F17OverlayHeader sOverlayHeader[1] = { 0 };
 
-void func_8220AE30(s16 *arg0);
 
 // Starts the overlay when it is idle: stores the position and the two colors
 // (D_822109CC, with alpha D_822109C8 = 255, and D_822109CF) that func_8220B478

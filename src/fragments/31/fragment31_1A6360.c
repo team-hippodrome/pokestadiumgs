@@ -1,20 +1,10 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
-typedef struct LabPCStatFieldMotion {
-    u8 *entry;
-    s32 kind;
-    s8 fields[2];
-    u16 old_values[2];
-    u16 new_values[2];
-} LabPCStatFieldMotion;
 // Coordinate prefix; func_8800225C updates y from the active row and row height.
 //@src/fragments/29/fragment29_167940.c
-typedef struct LabPCWindowCoordinates {
-    u8 unk_00[16];
-    s16 y;
-} LabPCWindowCoordinates;
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern Gfx *D_800D0510;
@@ -40,9 +30,6 @@ extern void *Util_Malloc(s32);
 extern s32 func_88202158(u8 *, s32);
 extern void func_882033B0(void *, void *);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void LabPC_FinishStatChangeAnimation(void);
-extern void LabPC_DrawStatChangeHighlights(void);
-extern void LabPC_DrawStatChangeValues(void);
 void LabPC_FinishStatChangeAnimation(void) {
     LabPCStatFieldMotion *motion = D_8800EF54;
     u8 *data;

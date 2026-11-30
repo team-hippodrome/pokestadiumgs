@@ -1,20 +1,10 @@
 #include "global.h"
+#include "fragment24.h"
 
 
 #ifdef VERSION_US
 // State and selection parameters occupy this loader-cleared runtime prefix.
 //@src/2CA0.c
-typedef struct F24State12450 {
-    s16 state;
-    s16 unk_02;
-    u16 flags;
-    s16 counter;
-    s16 unk_08;
-    s16 unk_0a;
-    s16 unk_0c;
-    s16 copied_values[3];
-    s16 enabled[4];
-} F24State12450;
 static F24State12450 sState12450;
 
 /* mkdraft:func_82B00E10 begin */
@@ -268,11 +258,6 @@ extern s32 func_80071230(u8 *);
 extern s32 func_80071890(void *, s32);
 extern s32 func_81601EAC(u8, u8);
 extern s32 func_82B01254(void *, s32);
-typedef struct RuleFlag82B0128C {
-    u32 unk_high : 5;
-    u32 item_check : 1;
-    u32 unk_low : 26;
-} RuleFlag82B0128C;
 s32 TeamRules_ValidateSelection(s16 *per_mon, s16 *team_error, u8 *rules, s32 count, u8 *records) {
     s32 any;
     s16 species;
@@ -451,27 +436,6 @@ void *func_82B018CC(void *arg0, s32 arg1) {
 extern u8 D_82B12450[0xFF8];
 extern s32 func_82B011C0(s32, s32);
 extern s32 func_82B0128C(s16 *, s16 *, u8 *, s32, u8 *);
-typedef struct CupPanelPoint { s16 x; s16 y; } CupPanelPoint;
-typedef struct CupPanelFade { s16 active; s16 tick; } CupPanelFade;
-typedef struct CupPanelInitState {
-    s16 kind;
-    s16 subtype;
-    u16 flags;
-    s16 state;
-    u8 unknown_08[4];
-    CupPanelPoint slide_delta;
-    CupPanelPoint position;
-    CupPanelPoint entry_offset;
-    CupPanelPoint exit_offset;
-    CupPanelPoint entry_offsets[4];
-    CupPanelPoint exit_offsets[4];
-    CupPanelPoint base_position;
-    u8 unknown_40[8];
-    s16 width;
-    s16 height;
-    u8 unknown_4C[4];
-    CupPanelFade fade;
-} CupPanelInitState;
 void Panel_InitCupSelection(void *context) {
     CupPanelInitState *panel;
     s32 cup_index;
@@ -540,14 +504,7 @@ void Panel_InitCupSelection(void *context) {
 #endif
 
 #ifdef VERSION_US
-#pragma pack(1)
-struct PackedWord82B01BB8 { s32 value; };
-#pragma pack(0)
-struct Color82B01BB8 { u8 r, g, b; };
 extern struct Color82B01BB8 D_82B085BC;
-#pragma pack(1)
-struct PackedUnsigned82B01BB8 { u32 value; };
-#pragma pack(0)
 void func_82B01BB8(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0xC) = -0x280;
     *(s16 *)((u8 *)arg0 + 0xE) = 0;
@@ -656,24 +613,6 @@ void func_82B01F14(void *arg0) {
 #ifdef VERSION_US
 extern s32 func_80049148(s32, s32, void *);
 extern void *func_8004C874(s32, s32);
-typedef struct Pair02198 { s16 x; s16 y; } Pair02198;
-typedef struct State02198 {
-    s16 unk_00;
-    s16 unk_02;
-    u16 flags;
-    s16 unk_06;
-    u8 pad08[4];
-    Pair02198 delta;
-    Pair02198 pos;
-    Pair02198 a;
-    Pair02198 b;
-    Pair02198 a0[4];
-    Pair02198 b0[4];
-    Pair02198 poscopy;
-    u8 pad40[8];
-    s16 width;
-    s16 height;
-} State02198;
 
 // Same code as func_82B02198, but GS takes the widest of the four strings
 // func_8004C874(27, 34-37) instead of walking D_82B12472, uses height 124, and does
@@ -893,11 +832,6 @@ void func_82B026E8(State02198 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #ifdef VERSION_US
-typedef struct unk_D_82B126A8 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u8 unk_04[0x6C];
-} unk_D_82B126A8; // size = 0x70
 
 extern unk_D_82B126A8 D_82B126A8[20];
 
@@ -965,9 +899,6 @@ s32 func_82B028CC(void) {
 
 #ifdef VERSION_US
 extern s32 func_82B00E34(s32);
-#pragma pack(1)
-struct PackedWord82B02924 { s32 value; };
-#pragma pack(0)
 void func_82B02924(void *arg0, s32 arg1) {
     struct PackedWord82B02924 *src;
     s32 mode;
@@ -1013,9 +944,6 @@ void func_82B029B8(u8 *arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern s32 func_82B00E34(s32 arg0);
-#pragma pack(1)
-struct PackedWord82B02A34 { s32 value; };
-#pragma pack(0)
 void func_82B02A34(void *arg0, s32 arg1) {
     struct PackedWord82B02A34 *src;
     s32 mode;
@@ -1176,10 +1104,6 @@ void func_82B02D84(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82B02ABC(void *);
-extern void func_82B02BA4(void *);
-extern void func_82B02CA0(void *);
-extern void func_82B02D84(void *);
 void func_82B02E50(void *arg0) {
     u16 temp_v0;
 
@@ -1274,7 +1198,6 @@ void func_82B02F78(u8 *arg0) {
 #ifdef VERSION_US
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_82B0284C(u8 *arg0, u8 *arg1);
 extern u8 D_80094E38[];
 extern Gfx * D_800D0510;
 void func_82B0341C(u8 *arg0, s32 arg1) {
@@ -1303,7 +1226,6 @@ void func_82B0341C(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82B0284C(u8 *, u8 *);
 extern void func_82B0341C(u8 *, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
@@ -1369,7 +1291,6 @@ void func_82B03688(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82B0284C(u8 *, u8 *);
 extern void func_800498C4(void);
 extern void func_8004989C(s32);
 extern void func_800496A4(s32, s32);
@@ -1416,7 +1337,6 @@ void func_82B0373C(void *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82B0284C(u8 *, u8 *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -1443,7 +1363,6 @@ void func_82B03934(s32 arg0, s32 arg1) { s32 temp = func_8004C990(0x156, 0); fun
 #endif
 
 #ifdef VERSION_US
-extern void func_82B0284C(u8 *, u8 *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -1818,7 +1737,6 @@ extern f32 D_80087E50[];
 extern u8 D_80094E38[];
 extern void func_8004C54C();
 extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern void func_82B0284C(u8 *, u8 *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void *func_8004C874(s32, s32);
@@ -1935,7 +1853,6 @@ void func_82B04718(arg0)
 #endif
 
 #ifdef VERSION_US
-extern void func_82B0284C(u8 *, u8 *);
 extern void func_800498C4(void);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
@@ -2019,9 +1936,6 @@ void func_82B050E8(arg0)
 
 #ifdef VERSION_US
 extern void Panel_DrawHeadingAndOptions(u8 *, s32);
-extern void func_82B03688(u8 *);
-extern void func_82B0373C(void *);
-extern void func_82B03978(u8 *);
 extern void func_82B03F38();
 extern void func_82B04008();
 extern void func_82B04718();
@@ -2059,7 +1973,6 @@ void func_82B0556C(void) {
 #ifdef VERSION_US
 /* mkdraft:func_82B055A0 begin */
 extern u8 D_82B12450[0xFF8];
-extern void func_82B0556C(void);
 
 
 
@@ -2083,7 +1996,6 @@ void func_82B055A0(void) {
 
 #ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
-extern void func_82B0556C(void);
 void func_82B0560C(void) {
     u8 *base;
     base = (u8 *)&D_82B12450;
@@ -2283,7 +2195,6 @@ void func_82B05F60(void) {
 #ifdef VERSION_US
 /* mkdraft:func_82B060A0 begin */
 extern u8 D_82B12450[0xFF8];
-extern s32 func_82B010BC(void);
 extern void func_82B05F60(void);
 extern void *func_82B02800(s32, s32);
 extern s32 func_82B0173C(s32, s32);
@@ -2511,26 +2422,10 @@ void func_82B06360(s32 arg0) {
 #ifdef VERSION_US
 
 
-typedef struct F24Menu {
-    /* 0x000 */ s16 state;
-    /* 0x002 */ s16 prevState;
-    /* 0x004 */ u16 flags;
-    /* 0x006 */ s16 counter;
-    /* 0x008 */ s16 sel;
-    /* 0x00A */ s16 unk_0A;
-    /* 0x00C */ u8 unk_00C[0x250 - 0xC];
-    /* 0x250 */ s16 listCount;
-    /* 0x252 */ s16 itemCount;
-    /* 0x254 */ u8 unk_254[0xB18 - 0x254];
-    /* 0xB18 */ void *list[20];
-    /* 0xB68 */ void *items[20];
-} F24Menu;
 
 extern void *D_80087200;
 extern void func_82B070B8(s32, s32);
 extern void func_82B01054(s32);
-extern void func_82B055A0(void);
-extern s32 func_82B01130(void);
 extern void func_82B05F60(void);
 extern void func_82B06360(s32);
 extern s32 func_82B0173C(s32, s32);
@@ -2671,8 +2566,6 @@ void func_82B0671C(void) {
 #ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
 extern void *D_80087200;
-extern void func_82B0556C(void);
-extern void func_82B0560C(void);
 extern void func_82B02A34(void *, s32);
 #define CUR (*cur)
 #define BTN(o) (*(u16 *)((u8 *)D_80087200 + (o)))
@@ -2797,7 +2690,6 @@ void func_82B06C98(void) {
 /* func_82B070B8 uses F24State12450, func_81700B8C and func_81700CDC, declared earlier in this file. */
 extern u8 D_82B12450[0xFF8];
 
-extern s32 func_82B01130(void);
 extern void func_82B05F60();
 extern s32 func_82B0173C(s32, s32);
 extern void *func_82B02800(s32, s32);
@@ -2948,7 +2840,6 @@ extern void func_82B02A34(void *, s32);
 extern void func_82B029B8(u8 *, s32);
 extern void func_82B06360(s32);
 extern s32 func_82B060A0(s32);
-extern s32 func_82B02870(void);
 
 // Moves the cup cursor D_82B1246E with the pad word at D_80087200+0xC: bit 0x800 decrements
 // it (clamped at 0), bit 0x400 increments it (clamped at D_82B12470-1). A changed cursor
@@ -3007,7 +2898,6 @@ void func_82B07454(void) {
 #ifdef VERSION_US
 extern void *D_80087200;
 extern void func_800226C0();
-extern s32 func_82B02870(void);
 extern void func_82B02A34(void *, s32);
 extern s32 func_82B060A0(s32);
 
@@ -3119,7 +3009,6 @@ void func_82B0760C(void) {
 extern u8 D_82B12450[4088];
 extern void func_800226C0();
 extern void *D_80087200;
-extern s32 func_82B02870(void);
 extern void func_82B02A34(void *, s32);
 extern s32 func_82B060A0(s32);
 // Handle confirmation and reset state/counter when leaving the selection.
@@ -3163,7 +3052,6 @@ void func_82B07960(void) {
 
 #ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
-extern s32 func_82B028CC(void);
 
 /* mkdraft:func_82B07A5C begin */
 void func_82B07A5C(void) {
@@ -3184,31 +3072,9 @@ void func_82B07AB4(void) {
 
 #ifdef VERSION_US
 extern u8 D_82B12450[0xFF8];
-extern void func_82B062BC(void);
-extern void func_82B0671C(void);
-extern void func_82B06C98(void);
-extern void func_82B072DC(void);
-extern void func_82B07454(void);
-extern void func_82B0760C(void);
-extern void func_82B07960(void);
-extern void func_82B07A5C(void);
-extern void func_82B07AB4(void);
-extern void func_82B02E50(void *);
-extern void func_82B00E10(void);
 
 /* mkdraft:func_82B07ABC begin */
 extern u8 D_82B12450[0xFF8];
-extern void func_82B062BC(void);
-extern void func_82B0671C(void);
-extern void func_82B06C98(void);
-extern void func_82B072DC(void);
-extern void func_82B07454(void);
-extern void func_82B0760C(void);
-extern void func_82B07960(void);
-extern void func_82B07A5C(void);
-extern void func_82B07AB4(void);
-extern void func_82B02E50(void *);
-extern void func_82B00E10(void);
 
 s32 func_82B07ABC(void) {
     u8 *var_s0;
@@ -3386,11 +3252,7 @@ extern Gfx *D_800D0510;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void *func_82B00F14(s32);
 extern s32 func_82B00F68(s32);
-extern void func_82B0284C(u8 *, u8 *);
-extern void func_82B02F78(u8 *);
 extern void func_82B05494(void *, s32);
-extern void func_82B07BEC(void);
-extern void func_82B07C88(void);
 extern void func_82B07F84(s32);
 extern void ImageFade_UpdateAndDraw(s32);
 extern s32 func_81700908(void);

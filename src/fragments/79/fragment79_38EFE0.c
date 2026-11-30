@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -194,11 +195,6 @@ void func_8411FEFC(void) {
 
 // Record that D_84193DD0 points to. unk_00 selects one of the 16-byte unk_10 entries;
 // func_8411F794 tests bit 0x2 of unk_10[arg0].unk_02, the halfword tested here for 0x10/0x20/0x40.
-typedef struct unk_D_84193DD0_entry {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 unk_04[12];
-} unk_D_84193DD0_entry; // size = 0x10
 typedef struct unk_D_84193DD0 {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01[3];
@@ -209,8 +205,6 @@ typedef struct unk_D_84193DD0 {
     /* 0x10 */ unk_D_84193DD0_entry unk_10[1];
 } unk_D_84193DD0;
 extern void func_8410B578(f32);
-extern void func_84112DB8(void);
-extern void func_84111C1C(void);
 extern void func_84109118(s32);
 extern u8 D_841911FA;
 void func_8411FF1C(void) {

@@ -1,28 +1,10 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct unk_D_841833E0 {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 unk_0B;
-} unk_D_841833E0; // size = 0xC
 
-typedef struct unk_D_84190218_tint {
-    /* 0x00 */ u8 r;
-    /* 0x01 */ u8 g;
-    /* 0x02 */ u8 b;
-    /* 0x03 */ u8 a;
-} unk_D_84190218_tint; // size = 0x4
 
-typedef struct unk_D_84190218 {
-    /* 0x00 */ unk_D_84190218_tint tints[2];
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-} unk_D_84190218;
 
 extern unk_D_841833E0 D_841833E0[];
 extern unk_D_84190218 D_84190218;
@@ -138,12 +120,6 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
     return 0;
 }
 
-typedef struct unk_D_80128C5C {
-    /* 0x0 */ u8 r;
-    /* 0x1 */ u8 g;
-    /* 0x2 */ u8 b;
-    /* 0x3 */ u8 a;
-} unk_D_80128C5C;
 
 extern unk_D_80128C5C D_80128C5C;
 

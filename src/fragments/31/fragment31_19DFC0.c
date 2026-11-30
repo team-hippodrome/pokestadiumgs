@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -39,7 +40,6 @@ void func_8822AE04(void) {
 }
 
 // RGB text colors; the format strings push them as <COL1,PUSH,r,g,b,255>.
-typedef struct { u8 r, g, b; } unk_D_88233700;
 extern unk_D_88233700 D_88233700[];
 char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
     unk_D_88233700 *color = &D_88233700[arg1];
@@ -198,9 +198,6 @@ void func_8822B2D8(void) {
 }
 /* mkdraft:func_8822B2D8 end */
 
-void func_8822B240(void);
-void func_8822B24C(void);
-void func_8822B284(void);
 s32 func_8004C54C(s32, s32);
 s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_800635E0(u8);
@@ -208,10 +205,6 @@ s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32
 s32 func_8820137C(s32);
 extern volatile unsigned char D_8800ED50;
 extern s32 D_882345F4;
-void func_8822B240(void);
-void func_8822B24C(void);
-void func_8822B284(void);
-void func_8822B2D8(void);
 
 void func_8822B43C(u8 arg0)
 {

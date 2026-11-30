@@ -1,10 +1,9 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
 
-typedef struct { u16 unknown_00; u16 flags; u32 unknown_04[3]; } Quad8821CE40;
-typedef struct { s32 a, b, c, d; } Word4_88234588;
 
 extern s32 func_80055948(s32);
 extern s32 func_8004C8C0(s32);
@@ -16,8 +15,6 @@ extern s32 func_800476FC(s32 *, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 extern void func_8005487C(Quad8821CE40 *);
 extern s32 func_80041C98(s32);
-extern void func_882041E0(void);
-extern void func_882041F0(void);
 extern void func_88004014(void);
 extern void func_88200020(s32);
 extern s32 main_pool_push_state(s32);
@@ -147,7 +144,6 @@ void func_8821CE40(s32 arg0) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094E00[];
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern s32 func_88205D7C(void);
 void func_8821D308(void) {
     if (func_88205D7C()) {
         func_80006F70(&D_800D0510, 50, 68, 590, 349);
@@ -169,15 +165,9 @@ extern void ModelAnim_SetFrame(u8 *, s16);
 extern f32 func_8004B888(s32);
 extern s32 func_80043678(void *);
 extern void func_800088DC(void);
-extern void func_8821811C(void);
-extern void func_8820B6C8(void);
 extern void func_88212EA0(void);
-extern void func_8820FDF8(void);
-extern void func_882160F8(void);
 extern void func_88004180(void);
 extern void func_80008648(void);
-extern s32 func_88205D7C(void);
-extern void func_8821D308(void);
 void func_8821D3FC(void) {
     u8 *anim;
 
@@ -219,7 +209,6 @@ void func_8821D3FC(void) {
 extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void func_8821D3FC(void);
 
 void func_8821D550(void) {
     u32 count;
@@ -239,14 +228,7 @@ void func_8821D550(void) {
 
 extern s8 D_8800EF40;
 extern void func_80064D28(void);
-extern void func_88204400(void);
-extern void func_88217040(void);
-extern void func_88209278(void);
-extern void func_88211550(void);
-extern void func_8820CF8C(void);
-extern void func_882143EC(void);
 extern void func_880040D4(void);
-void func_8821D3FC(void);
 void func_8821D64C(void) {
     while (D_88234560 != 6) {
         if (D_8800EF40 == -1) {
@@ -281,7 +263,6 @@ void func_8821D64C(void) {
 extern s32 func_80001FF0(void);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_80064D28(void);
-extern void func_8821D3FC(void);
 
 void func_8821D74C(void) {
     u32 count;

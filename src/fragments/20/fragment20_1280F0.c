@@ -1,14 +1,8 @@
 #include "global.h"
+#include "fragment20.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u8 unk_00[0x74];
-    s8 sides[4];
-    s8 members[8];
-    s16 pairs[2][2];
-    s16 selection;
-} Func826002BCState;
 extern Func826002BCState *D_82615324;
 extern s32 func_800356CC(s32 arg0);
 extern s32 BinArchive_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -16,7 +10,6 @@ extern void _bzero(void *arg0, s32 arg1);
 extern void *func_80004B4C(s32 arg0, s32 arg1);
 extern s32 func_8006AFB4(s32 arg0);
 extern void func_80054CC4(u8 *arg0, s32 arg1);
-extern s32 TrailEffect_Initialize(void);
 
 
 
@@ -93,18 +86,6 @@ void func_82600020(u8 *arg0) {
     TrailEffect_Initialize();
 }
 
-typedef struct {
-    s16 count;
-    s8 owners[2];
-    u8 unk_04[2];
-    u8 flag;
-    u8 unk_07[0x421];
-} Func826002BCDescriptor;
-typedef struct {
-    u8 unk_00[0x58];
-    s16 defaults[22][2];
-    Func826002BCDescriptor descs[2];
-} Func826002BCContext;
 extern Func826002BCState *D_82615324;
 void func_826002BC(Func826002BCContext *arg0) {
     s16 *fallback;
@@ -164,11 +145,7 @@ extern s32 func_80054E48(s32);
 extern s32 func_80055948(s32);
 extern s32 func_8006D268(u16);
 extern void func_826005F0(void *);
-extern void func_826009A0(void);
 extern void func_826020C0(void *);
-extern void func_82602A0C(void);
-extern void RecordSelection_InitializeDisplayContext(u8 *);
-extern void RecordSelection_RunPhaseLoop(void);
 
 // Fragment entry: push the 'EYEC' pool state, run the 'mprc' phase loop until it
 // reports phase 3, then tear the display down and return the selection result.

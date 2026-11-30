@@ -1,42 +1,8 @@
 #include "global.h"
+#include "fragment52.h"
 
 
 #ifdef VERSION_US
-typedef struct F52Group {
-    /* 0x00 */ s32 count;
-    /* 0x04 */ u8 rest[0x10];
-} F52Group;
-typedef struct F52RelatedState {
-    u8 pad00[0x20];
-    /* 0x20 */ s32 state20;
-} F52RelatedState;
-typedef struct F52Item {
-    u8 pad00[0x20];
-    /* 0x20 */ F52RelatedState* related;
-    u8 pad24[0x1C];
-    /* 0x40 */ s16 angles[3];
-    u8 pad46[2];
-    /* 0x48 */ f32 position[3];
-    /* 0x54 */ f32 scale[3];
-    u8 pad60[0x12C];
-} F52Item;
-typedef struct F52State {
-    u8 pad00[0x7B0];
-    /* 0x07B0 */ void* graph;
-    u8 pad7B4[0xA754];
-    /* 0xAF08 */ F52Group group;
-    /* 0xAF1C */ F52Item items[4];
-    /* 0xB54C */ Gfx* displayList;
-} F52State;
-typedef struct F52Node {
-    u8 pad00[0x14];
-    /* 0x14 */ F52Item* source;
-    u8 pad18[8];
-    /* 0x20 */ s16 angle;
-    u8 pad22[2];
-    /* 0x24 */ f32 position[3];
-    /* 0x30 */ f32 scale[3];
-} F52Node;
 extern F52State* D_86416C00;
 extern u8 D_86409800[], D_86409C70[];
 extern Gfx* D_800D0510;

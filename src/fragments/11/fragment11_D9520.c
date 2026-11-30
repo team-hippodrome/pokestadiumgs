@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment11.h"
 
 
 #ifdef VERSION_US
@@ -33,9 +34,6 @@ extern s32 func_8005CB38(s32, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_80062304(u8 *);
 
-typedef struct { u8 unk_00[0x01]; u8 unk_01; u8 unk_02[0x5E]; } GbBoxEntry;
-typedef struct { u8 data[0x90]; } GbPartyRecord;
-typedef struct { u8 data[0x10]; } GbPairRecord;
 
 
 

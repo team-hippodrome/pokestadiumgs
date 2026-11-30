@@ -1,17 +1,11 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment74.h"
 
 
 #ifdef VERSION_US
 // The initializer and fragment loader clear this complete runtime block.
 // The image view starts 24 bytes after its context and halfword state.
-typedef struct F74PrefixBF0 { s32 context; s16 unk_04; s16 unk_06; } F74PrefixBF0;
-typedef struct F74RuntimeState {
-    F74PrefixBF0 prefix;
-    s16 unk_08[4];
-    s16 unk_10[4];
-    u8 image[8200];
-} F74RuntimeState;
 static F74RuntimeState sRuntimeState;
 
 /* mkdraft:func_8F600020 begin */
@@ -163,15 +157,6 @@ extern s32 main_pool_try_free(s32);
 
 // Archive header at the input state's +0x28: `data` is the payload base and each 16-byte entry
 // from +0x10 holds that image's offset into it.
-typedef struct F74Archive {
-    /* 0x00 */ u8 pad_00[4];
-    /* 0x04 */ u8 *data;
-    /* 0x08 */ u8 pad_08[8];
-    /* 0x10 */ struct F74Entry {
-        /* 0x00 */ s32 offset;
-        /* 0x04 */ u8 pad_04[0xC];
-    } entries[1];
-} F74Archive;
 
 // When the reload flag (unk_08[0]) is set, clears it and, if the requested image (unk_08[1],
 // unk_08[2]) differs from the loaded one (unk_10[0], unk_10[1]), loads it into the image view,
@@ -296,7 +281,6 @@ s32 func_8F600610(void) {
 
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern s32 func_8F600610(void);
 s32 func_8F600948(s32 arg0) {
     s32 sp1C;
     s32 temp_v0;
@@ -334,7 +318,6 @@ extern void func_80008574(void);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void func_8F60051C(void);
 extern void main_pool_pop_state(s32);
 extern s32 main_pool_push_state(s32);
 void func_8F6009F0(void) {

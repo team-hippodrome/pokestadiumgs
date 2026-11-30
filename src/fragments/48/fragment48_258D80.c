@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment48.h"
 
 
 #ifdef VERSION_US
@@ -13,7 +14,6 @@ s32 func_87C02D80(s32 arg0, void *camera) {
     return 1;
 }
 
-extern void func_87C02488(void *arg0, s32 arg1, void *arg2);
 void func_87C02DF0(u8 *arg0, s32 arg1, void *arg2, f32 arg3) {
     func_87C02488(arg0 + 0x2D0, arg1, arg2);
     *(f32 *)(arg0 + 0x388) = arg3;
@@ -23,7 +23,6 @@ void func_87C02DF0(u8 *arg0, s32 arg1, void *arg2, f32 arg3) {
 extern void func_8003F03C(s32 arg0, void *arg1);
 extern void func_8003F1DC(void *arg0);
 extern void func_8003F114(u8 *arg0, s16 arg1, s16 arg2, void *arg3);
-extern void func_87C02D1C(u8 *arg0, u8 *arg1);
 
 
 
@@ -64,8 +63,6 @@ void func_87C02E24(u8 *arg0, void *arg1, void *arg2, void *arg3) {
 }
 /* mkdraft:func_87C02E24 end */
 
-extern void *func_87C008B0(void *arg0);
-extern void func_87C010AC(void *arg0, void *arg1, void *arg2);
 void func_87C02F74(u8 *arg0, s32 mode) {
     if (mode == 1) {
         func_87C008B0(arg0 + 0x308);
@@ -146,9 +143,6 @@ void func_87C031B8(u8 *arg0) {
 }
 
 
-struct Block32 {
-    s32 words[8];
-};
 
 void *func_87C03370(s32 arg0, s32 arg1) {
     extern u8 D_87C04288[];
@@ -192,8 +186,6 @@ extern void Geo_RenderRootNode(s32); void WidgetTree_OpenMessagePanel_fragment48
 extern u8 D_87C04168[];
 extern s32 func_80001FF0(void);
 extern s32 func_80008970(void);
-extern void func_87C02ADC(u8 *arg0, u8 *arg1, f64 arg2);
-extern void func_87C02D1C(u8 *arg0, u8 *arg1);
 extern void func_87C037C0(void *, void *);
 // These seven empty tests have no effect on the computation. IDO 7.1 emits the
 // loop schedule below only with them present: each one pins an induction

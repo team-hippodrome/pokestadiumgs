@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
@@ -15,25 +16,8 @@ void func_82902920(void) {
 void func_8290298C(void) {}
 void func_8290298C_padding(void) {}
 
-typedef struct unk_D_82911E50_Bytes {
-    s8 bytes[4];
-} unk_D_82911E50_Bytes;
 
-typedef struct unk_D_82911E50_Pair {
-    s32 unk_00;
-    s32 unk_04;
-} unk_D_82911E50_Pair;
 
-typedef struct unk_D_82911E50 {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ unk_D_82911E50_Bytes unk_05;
-    /* 0x09 */ unk_D_82911E50_Bytes unk_09;
-    /* 0x0D */ s8 unk_0D[8];
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
-    /* 0x20 */ unk_D_82911E50_Pair *unk_20;
-} unk_D_82911E50; // size = 0x24
 
 extern unk_D_82911E50 D_82911E50[];
 extern unk_D_82911E50_Bytes D_82918964;
@@ -71,14 +55,6 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-typedef struct Fragment67TextureHeader {
-    u16 width, height;
-    u8 format, size;
-    u16 unk_06;
-} Fragment67TextureHeader;
-typedef struct Fragment67Rgba {
-    u8 r, g, b, a;
-} Fragment67Rgba;
 
 
 

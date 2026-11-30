@@ -1,14 +1,10 @@
 #include "global.h"
 #include "controller.h"
 #include "color_adjustment.h"
+#include "fragment57.h"
 
 // Dialog geometry, transition state, counters and applied fraction.
 // Copied as a 48-byte record by func_83306D0C.
-typedef struct Fragment57DialogContext {
-    s32 x, y, draw_x, draw_y, width, height;
-    s32 state, phase, frame, limit, counting;
-    f32 fraction;
-} Fragment57DialogContext;
 // Loader-cleared runtime words just before sDialog: the message panel result
 // (0x8330ABF8) and the two battle-model work pointers (0x8330AC00, 0x8330AC04).
 // func_83303640's function-scope static D_8330ABFC lands between ABF8 and AC00.
@@ -124,9 +120,6 @@ s32 func_83300398(s32 arg0, s32 arg1) {
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
-typedef struct Func833003B0Blob {
-    s32 words[12];
-} Func833003B0Blob;
 
 
 
@@ -191,17 +184,6 @@ void func_833003B0(s32 arg0) {
     }
 }
 
-typedef struct Arg833005F0 {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ u8 unk_18[4];
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ u8 unk_20[0x2C - 0x20];
-    /* 0x2C */ f32 unk_2C;
-} Arg833005F0;
 extern void *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -261,15 +243,6 @@ void func_833005F0(Arg833005F0 *arg0) {
     gSPDisplayList(gDL++, D_80094F50);
 }
 
-typedef struct unk_8330084C {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ u8 unk_18[0x2C - 0x18];
-    /* 0x2C */ f32 unk_2C;
-} unk_8330084C;
 
 extern void *D_800D0510;
 extern u8 D_80094E38[];
@@ -278,7 +251,6 @@ extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern u8 *func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-void func_833005F0(Arg833005F0 *);
 
 #define gDL (*(Gfx **)&D_800D0510)
 
@@ -356,40 +328,6 @@ void func_8330084C(unk_8330084C *arg0) {
     gSPDisplayList(gDL++, D_80094F50);
 }
 
-typedef struct unk_D_8330A2B0 {
-    /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ s32 frame;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ u8 unk_14[0x30 - 0x14];
-    /* 0x30 */ s32 unk_30;
-    /* 0x34 */ u8 unk_34[0x40 - 0x34];
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
-    /* 0x48 */ s32 unk_48;
-    /* 0x4C */ u8 unk_4C[0x5C - 0x4C];
-    /* 0x5C */ f32 unk_5C;
-    /* 0x60 */ f32 unk_60;
-    /* 0x64 */ f32 unk_64;
-    /* 0x68 */ f32 unk_68;
-    /* 0x6C */ f32 unk_6C;
-    /* 0x70 */ f32 unk_70;
-    /* 0x74 */ f32 unk_74;
-    /* 0x78 */ f32 unk_78;
-    /* 0x7C */ u8 unk_7C[0x80 - 0x7C];
-    /* 0x80 */ f32 unk_80;
-    /* 0x84 */ u8 unk_84[0x98 - 0x84];
-    /* 0x98 */ f32 unk_98;
-    /* 0x9C */ u8 unk_9C[0xB8 - 0x9C];
-    /* 0xB8 */ f32 unk_B8;
-    /* 0xBC */ f32 unk_BC;
-    /* 0xC0 */ f32 unk_C0;
-    /* 0xC4 */ f32 cameraPos[3];
-    /* 0xD0 */ f32 cameraAt[3];
-    /* 0xDC */ f32 unk_DC;
-    /* 0xE0 */ f32 unk_E0;
-    /* 0xE4 */ u8 unk_E4[2][0x14];
-    /* 0x10C */ u8 unk_10C[4];
-} unk_D_8330A2B0;
 extern void func_83300020(s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
@@ -399,7 +337,6 @@ extern f32 D_80088E50[];
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern void func_800371B4(void *, f32 *, f32, s16, s16);
 extern f32 D_8330ACDC;
-typedef struct { s32 w[17]; } Func83300CB0Entry;
 extern Func83300CB0Entry D_83308E9C[];
 extern f32 D_8330AC5C;
 extern f32 D_8330AC60;
@@ -668,12 +605,6 @@ extern ColorAdjustment D_8330A2A4;
 extern s32 func_80041FD0(s32, u16, ColorAdjustment, s32);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern s32 func_8006456C(s32);
-typedef struct unk_func_833018E8 {
-    u8 unk_00[2];
-    u8 unk_02[4];
-    u8 unk_06[16];
-    u16 unk_16;
-} unk_func_833018E8;
 void func_833018E8(void) {
     unk_func_833018E8 *var_s0 = (unk_func_833018E8 *)(D_83308E34 + 4);
     s32 var_v0;
@@ -710,7 +641,6 @@ extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern s32 Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 func_80041C98(s32);
-extern void func_833018E8(void);
 extern f32 func_8004B888(s32);
 extern s32 func_8003F2C4(s32, s32 *, s32);
 extern s32 func_8003F3BC(s32 *, s32);
@@ -1129,9 +1059,6 @@ void func_8004989C(s32);
 s32 func_8004C54C(s32, s32);
 void *func_8004C874(s32, s32);
 void *func_8004C8A0(void *, s32, s32, s32);
-void func_8330084C(unk_8330084C *arg0);
-void func_83302088(void *);
-void func_83302180(void *);
 extern const char D_833094D4[];
 extern const char D_833094D8[];
 
@@ -1304,10 +1231,6 @@ extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
-extern void func_83302290(void);
-extern void func_83302AC8(void);
-extern void func_83302D8C(void);
-extern void func_83303220(void);
 extern void func_81A0022C(void *);
 extern void func_80008648(void);
 void func_83303564(void) {
@@ -3137,7 +3060,6 @@ M2C_UNK func_8003F2C4(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK func_8003F3BC(M2C_UNK *, s32);              /* extern */
 void func_83300020(s32);                     /* extern */
 void func_833003B0(s32 arg0);                     /* extern */
-void func_83303640();
 
 void func_83306BF0(void) {
     func_83300020(1);
@@ -3168,9 +3090,6 @@ void func_83306BF0(void) {
 // symbol map lists without a name. It is reproduced as the empty
 // func_83306D0C_padding below, the same way src/6E850.c carries
 // func_8006EB14_padding after Model_CopyPositionBuffer.
-typedef struct unk_D_8330907C {
-    s32 words[12];
-} unk_D_8330907C;
 
 extern s32 D_8330921C;
 extern void StageContext_SetClearColor(u16 arg0);
@@ -3741,12 +3660,6 @@ void func_833078C4(void) {
 // on the first outer pass) by |start - end| / arg0 per counter tick. Each
 // D_83308E54 row holds three start values then three end values; D_83308E84 is
 // the third such row.
-typedef struct {
-    u8 unk_00[0x24];
-    s32 counter;
-    u8 unk_28[0xBC];
-    u8 rows[3][0x14];
-} Fragment57Fade;
 extern s32 D_83308E84[6];
 void func_83307AAC(s32 arg0) {
     s32 i;
@@ -3799,15 +3712,9 @@ extern s32 StageFade_StartFromTransparent(s32);
 extern void func_83307AAC(s32);
 extern void func_833003B0(s32);
 extern void func_8330309C(s32);
-extern void func_83306BF0(void);
-extern void func_83306D0C(void);
 extern s32 func_83307C2C(s32);
-extern void func_833078C4(void);
 extern s32 func_81A00074(void *, s32);
 extern void func_83307088(void);
-extern void func_833019CC(void);
-typedef struct { s32 w[12]; } Func83307C7CBlob48;
-typedef struct { s32 w[68]; } Func83307C7CBlob110;
 #define S32(off) (*(s32 *)((u8 *)&D_8330A2B0 + (off)))
 #define F32(off) (*(f32 *)((u8 *)&D_8330A2B0 + (off)))
 

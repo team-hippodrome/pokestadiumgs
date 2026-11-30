@@ -1,20 +1,10 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
-typedef struct unk_func_87F0E660_00 {
-    u8 unk_00[0x5C];
-} unk_func_87F0E660_00;
 
-typedef struct unk_func_87F0E660_678 {
-    u8 unk_00[0x10];
-} unk_func_87F0E660_678;
 
-typedef struct unk_func_87F0E660 {
-    /* 0x000 */ unk_func_87F0E660_00 unk_000[18];
-    /* 0x678 */ unk_func_87F0E660_678 unk_678[3];
-    /* 0x6A8 */ u8 unk_6A8[0x18];
-} unk_func_87F0E660; // size = 0x6C0
 
 void func_87F0E660(unk_func_87F0E660 *arg0) {
     s32 i;
@@ -163,13 +153,6 @@ void func_87F0E9D8(void *arg0, void *arg1, s32 arg2) {
 
 #define NULL ((void *)0)
 
-typedef struct {
-    void *unk_00[12];
-    struct {
-        u8 unk_00[0x5C];
-    } unk_30[18];
-    u8 unk_6A8[0x18];
-} Elem;
 
 extern u32 func_8003570C(void);
 extern u8 D_800CE060[];
@@ -298,20 +281,11 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
 }
 
 void func_87F0EA40(Elem *arg0, u8 arg1);
-extern void func_87F0E660(unk_func_87F0E660 *);
 void func_87F0EDDC(void *arg0, u8 arg1) {
     func_87F0EA40(arg0, arg1);
     func_87F0E660(arg0);
 }
 
-typedef struct unk_func_87F0EE0C {
-    u8 unk_000[1704];
-    u8 unk_6A8[16];
-    u8 unk_6B8_7 : 1;
-    u8 unk_6B8_6 : 1;
-    u8 unk_6B8_5 : 6;
-    u8 unk_6B9[7];
-} unk_func_87F0EE0C;
 extern s32 func_8005D8C0(void);
 extern void func_8005D9E0(s32, void *);
 void func_87F0EE0C(unk_func_87F0EE0C *arg0) {
@@ -364,14 +338,6 @@ extern u64 osGetTime(void);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 
-typedef struct unk_func_87F0EFA0 {
-    /* 0x000 */ u8 unk_000[18][0x5C];
-    /* 0x678 */ u8 unk_678[0x40];
-    /* 0x6B8 */ u32 unk_6B8_7 : 1;
-                u32 unk_6B8_6 : 1;
-                u32 unk_6B8_29_0 : 30;
-    /* 0x6BC */ u8 unk_6BC[4];
-} unk_func_87F0EFA0; // size = 0x6C0
 
 
 
@@ -429,10 +395,8 @@ void func_87F0F158(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_87F0F3E4(void *);
 extern s32 func_8005A0B4(s32);
 extern void func_87F0EEFC(void *, s32);
-extern void func_87F0F390(void *);
 void func_87F0F1C0(void *arg0, s32 arg1) {
     func_87F0F3E4(arg0);
     if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
@@ -465,18 +429,7 @@ void func_87F0F234(s32 arg0, s8 *arg1) {
 }
 
 extern s32 func_81A00074(u8 *, s32);
-typedef struct unk_func_87F0F2B8_Item {
-    /* 0x00 */ u8 unk_00[0x30];
-    /* 0x30 */ s8 unk_30;
-    /* 0x31 */ u8 unk_31[0x2B];
-} unk_func_87F0F2B8_Item; // size = 0x5C
 
-typedef struct unk_func_87F0F2B8 {
-    /* 0x000 */ unk_func_87F0F2B8_Item items[18];
-    /* 0x678 */ u8 unk_678[0x40];
-    /* 0x6B8 */ u32 unk_6B8_flag : 1;
-    /* 0x6BC */ u8 unk_6BC[4];
-} unk_func_87F0F2B8; // size = 0x6C0
 
 s32 func_87F0F2B8(unk_func_87F0F2B8 *ports, s32 port) {
     s32 i;
@@ -511,7 +464,6 @@ void func_87F0F390(void *arg0) {
     (*(s8 *)((u8 *)(arg0) + (0x2178))) = GbTower_SetPollMask(0);
 }
 
-extern void func_87F0F118(void);
 extern void func_87F0F158(void *, s32);
 void func_87F0F3E4(void *arg0) {
     s32 i;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -135,7 +136,6 @@ void func_87F003F8(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F003F8 end */
 
-void func_87F00138(void);
 extern void func_87F026E8(void *, void *);
 extern u8 *func_87F025B8(void *, void *);
 extern void func_80037E3C(void *, void *, void *);
@@ -158,7 +158,6 @@ void func_87F00534(f32 arg0, f32 arg1) {
     }
 }
 
-void func_87F00534(f32 arg0, f32 arg1);
 void func_87F005F0(f32 arg0, f32 arg1) {
     *(s32 *)((u8 *)D_87F11768 + 4) = *(s32 *)D_87F11768 * 5;
     *(s32 *)((u8 *)D_87F11768 + 8) = 2;
@@ -177,7 +176,6 @@ u32 func_87F006AC(void) {
     return *(u32 *)((u8 *)D_87F11768 + 0xC);
 }
 
-extern void func_87F0277C(void *);
 
 s32 func_87F006BC(void) {
     *(s32 *)((u8 *)D_87F11768 + 12) = 0;

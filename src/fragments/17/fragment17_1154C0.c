@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment17.h"
 
 #ifdef VERSION_US
 /* mkdraft:Fragment17_OptionColorCallback begin */
-extern s32 func_8220AD10(void);
 
 s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
     s32 visible;
@@ -45,7 +45,6 @@ s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
 }
 /* mkdraft:Fragment17_OptionColorCallback end */
 
-extern s32 func_8220D67C(void);
 
 // Slide-in offset for an option node: case 0 records the node's base position
 // and resets the offset; case 1 slides it down 0x30 per frame (when
@@ -79,7 +78,6 @@ s32 func_82205C14(s32 arg0, s16 *arg1) {
 
 s32 func_82205CE8(s32 arg0, void *arg1) { if (arg0 != 0 && arg0 == 1) { *(s16 *)((u8 *)arg1 + 8) = D_822105F4; *(s16 *)((u8 *)arg1 + 10) = D_822105F6; *(s16 *)((u8 *)arg1 + 12) = D_822105F8; *(s16 *)((u8 *)arg1 + 14) = D_822105FA; *(s16 *)((u8 *)arg1 + 40) = D_822105FC; *(s16 *)((u8 *)arg1 + 42) = D_822105FE; if (D_822105F0 != 2) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 
-extern s32 func_8220AD10(void);
 s32 func_82205D78(s32 arg0, void *arg1) {
     s32 temp_v0;
 
@@ -97,7 +95,6 @@ s32 func_82205D78(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_82205E04 begin */
-typedef struct { s32 unk_0; } unk_func_82205E04_word;
 
 
 
@@ -155,8 +152,6 @@ s32 func_82205E04(s32 mode, void *state) {
 extern void func_800504BC(s16 *);
 extern void func_8220510C(void *, s32, s16, s16);
 extern void func_822056C0(void *, s32, s16, s16, s32);
-extern s32 func_8220AD10(void);
-extern s32 func_8220D6AC(void);
 
 
 
@@ -216,15 +211,6 @@ s32 func_82205F2C(s32 arg0, u8 *arg1) {
 s32 func_82206124(s32 arg0, void *arg1) { s32 value; s32 result; value = *(s32 *)((u8 *)arg1 + 0x20); result = 0; if (arg0 == 0) goto done; if (arg0 != 1) goto done; switch (D_8220EC38) { case 1: if (value == 0) result = 1; break; case 2: if (value == 1) result = 1; break; default: break; } if (result != 0) *(u16 *)((u8 *)arg1 + 2) |= 2; else *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; done: return 0; }
 
 /* mkdraft:func_822061A8 begin */
-typedef union unk_func_822061A8_color {
-    u32 word;
-    struct {
-        u8 r;
-        u8 g;
-        u8 b;
-        u8 a;
-    } rgba;
-} unk_func_822061A8_color;
 u32 func_800060E8(void);
 
 
@@ -280,15 +266,6 @@ s32 func_822061A8(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_822061A8 end */
 
-typedef union unk_func_82206304_color {
-    u32 word;
-    struct {
-        u8 r;
-        u8 g;
-        u8 b;
-        u8 a;
-    } rgba;
-} unk_func_82206304_color;
 s32 func_82206304(s32 arg0, u8 *arg1) {
     s32 var_v0;
     s32 var_v1;
@@ -445,17 +422,7 @@ void func_82206804(s32 arg0) {
  * this file, and the original uses three symbols: the stores to +0xC and +0x10
  * get their own luis. FAKE: the one-element arrays, indexed by a variable, keep
  * IDO from loading each address into a base register. */
-typedef struct F17SceneHeader {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 flags; // bit 0 is tested by func_82205F2C and func_82208518
-    /* 0x04 */ s16 unk_04;
-    /* 0x08 */ void *unk_08;
-} F17SceneHeader; // size = 0xC
 
-typedef struct F17ScenePair {
-    /* 0x00 */ s32 unk_00; // D_8220EB90, tested by func_822067C4
-    /* 0x04 */ s32 unk_04;
-} F17ScenePair; // size = 0x8
 
 static F17SceneHeader sSceneHeader[1] = { 0 };
 static s32 sSceneValue[1] = { 0 };

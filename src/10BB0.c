@@ -1,202 +1,33 @@
 #include "global.h"
+#include "10BB0.h"
 
 
 #ifdef VERSION_US
 // Reverb buffer sample header, laid out like Majora's Mask Sample
 // (include/audio/soundfont.h).
-typedef struct {
-    u32 unk_0 : 1;
-    u32 codec : 3;
-    u32 medium : 2;
-    u32 unk_bit26 : 1;
-    u32 isRelocated : 1;
-    u32 size : 24;
-    u8 *sampleAddr;
-    void *loop;
-    void *book;
-} ReverbSample; // size = 0x10
 
 // Reverb settings record passed to func_800137AC, laid out like Majora's Mask
 // ReverbSettings (include/audio/reverb.h).
-typedef struct {
-    /* 0x00 */ u8 downsampleRate;
-    /* 0x02 */ u16 delayNumSamples;
-    /* 0x04 */ u16 decayRatio;
-    /* 0x06 */ u16 subDelay;
-    /* 0x08 */ u16 subVolume;
-    /* 0x0A */ u16 volume;
-    /* 0x0C */ u16 leakRtl;
-    /* 0x0E */ u16 leakLtr;
-    /* 0x10 */ s8 mixReverbIndex;
-    /* 0x12 */ u16 mixReverbStrength;
-    /* 0x14 */ s16 lowPassFilterCutoffLeft;
-    /* 0x16 */ s16 lowPassFilterCutoffRight;
-} ReverbSettings; // size = 0x18
 
 // Reverb state, laid out like Majora's Mask SynthesisReverb
 // (include/audio/reverb.h); D_8011BE90 + 0x18 holds an array of these.
 // src/CE80.c declares the synthesis-side view of the same records.
 //@src/CE80.c
-typedef struct {
-    /* 0x000 */ u8 resampleFlags;
-    /* 0x001 */ u8 useReverb;
-    /* 0x002 */ u8 framesToIgnore;
-    /* 0x003 */ u8 curFrame;
-    /* 0x004 */ u8 downsampleRate;
-    /* 0x005 */ s8 mixReverbIndex;
-    /* 0x006 */ u16 delayNumSamples;
-    /* 0x008 */ s16 mixReverbStrength;
-    /* 0x00A */ s16 volume;
-    /* 0x00C */ u16 decayRatio;
-    /* 0x00E */ u16 downsamplePitch;
-    /* 0x010 */ s16 leakRtl;
-    /* 0x012 */ s16 leakLtr;
-    /* 0x014 */ u16 subDelay;
-    /* 0x016 */ s16 subVolume;
-    /* 0x018 */ u8 resampleEffectOn;
-    /* 0x019 */ s8 resampleEffectExtraSamples;
-    /* 0x01A */ u16 resampleEffectLoadUnk;
-    /* 0x01C */ u16 resampleEffectSaveUnk;
-    /* 0x01E */ u8 delayNumSamplesAfterDownsampling;
-    /* 0x020 */ s32 nextReverbBufPos;
-    /* 0x024 */ s32 delayNumSamplesUnk;
-    /* 0x028 */ s16 *leftReverbBuf;
-    /* 0x02C */ s16 *rightReverbBuf;
-    /* 0x030 */ s16 *leftLoadResampleBuf;
-    /* 0x034 */ s16 *rightLoadResampleBuf;
-    /* 0x038 */ s16 *leftSaveResampleBuf;
-    /* 0x03C */ s16 *rightSaveResampleBuf;
-    /* 0x040 */ u8 bufEntry[0x270 - 0x40];
-    /* 0x270 */ s16 *filterLeft;
-    /* 0x274 */ s16 *filterRight;
-    /* 0x278 */ s16 *filterLeftInit;
-    /* 0x27C */ s16 *filterRightInit;
-    /* 0x280 */ s16 *filterLeftState;
-    /* 0x284 */ s16 *filterRightState;
-    /* 0x288 */ ReverbSample *tunedSampleSample;
-    /* 0x28C */ f32 tunedSampleTuning;
-    /* 0x290 */ ReverbSample sample;
-    /* 0x2A0 */ struct {
-        u32 start;
-        u32 loopEnd;
-        u32 count;
-        u32 sampleEnd;
-    } loop;
-    /* 0x2B0 */ u8 unk_2B0[0x2D0 - 0x2B0];
-} SynthesisReverb; // size = 0x2D0
 
-typedef struct {
-    /* 0x00 */ u32 wantSeq;
-    /* 0x04 */ u32 wantFont;
-    /* 0x08 */ u32 wantSample;
-    /* 0x0C */ u32 wantCustom;
-} AudioSessionPoolSplit; // size = 0x10
 
-typedef struct {
-    /* 0x00 */ u32 persistentCommonPoolSize;
-    /* 0x04 */ u32 temporaryCommonPoolSize;
-} AudioCachePoolSplit; // size = 0x8
 
-typedef struct {
-    /* 0x00 */ u32 seqCacheSize;
-    /* 0x04 */ u32 fontCacheSize;
-    /* 0x08 */ u32 sampleBankCacheSize;
-} AudioCommonPoolSplit; // size = 0xC
 
-typedef union {
-    u8 raw[1];
-    struct {
-        /* 0x0000 */ s8 unk_00;
-        /* 0x0001 */ s8 numSynthesisReverbs;
-        /* 0x0002 */ u16 unk_02;
-        /* 0x0004 */ u16 unk_04;
-        /* 0x0006 */ u8 unk_06[0x14 - 6];
-        /* 0x0014 */ void *unk_14;
-        /* 0x0018 */ SynthesisReverb synthesisReverbs[3];
-        /* 0x0888 */ u8 unk_888[0x14BC - 0x888];
-        /* 0x14BC */ s32 preloadSampleStackTop;
-        /* 0x14C0 */ u8 unk_14C0[0x29B0 - 0x14C0];
-        /* 0x29B0 */ s32 sampleDmaCount;
-        /* 0x29B4 */ u8 unk_29B4[0x2BDC - 0x29B4];
-        /* 0x2BDC */ s16 specUnk4;
-        /* 0x2BDE */ u16 samplingFrequency;
-        /* 0x2BE0 */ u16 aiFrequency;
-        /* 0x2BE2 */ s16 samplesPerFrameTarget;
-        /* 0x2BE4 */ s16 maxAiBufferLength;
-        /* 0x2BE6 */ s16 minAiBufferLength;
-        /* 0x2BE8 */ s16 updatesPerFrame;
-        /* 0x2BEA */ s16 samplesPerUpdate;
-        /* 0x2BEC */ s16 samplesPerUpdateMax;
-        /* 0x2BEE */ s16 samplesPerUpdateMin;
-        /* 0x2BF0 */ s16 numSequencePlayers;
-        /* 0x2BF4 */ f32 resampleRate;
-        /* 0x2BF8 */ f32 updatesPerFrameInv;
-        /* 0x2BFC */ f32 updatesPerFrameInvScaled;
-        /* 0x2C00 */ f32 updatesPerFrameScaled;
-        /* 0x2C04 */ f32 unk_2C04;
-        /* 0x2C08 */ s32 sampleDmaBufSize1;
-        /* 0x2C0C */ s32 sampleDmaBufSize2;
-        /* 0x2C10 */ u8 unk_2C10[0x2C24 - 0x2C10];
-        /* 0x2C24 */ s32 maxAudioCmds;
-        /* 0x2C28 */ s32 numNotes;
-        /* 0x2C2C */ s16 maxTempoMultiplicative;
-        /* 0x2C2E */ u8 unk_2C2E[0x2C40 - 0x2C2E];
-        /* 0x2C40 */ s32 abiCmdBufs[2];
-        /* 0x2C48 */ u8 unk_2C48[0x2CF0 - 0x2C48];
-        /* 0x2CF0 */ f32 unk_2CF0;
-        /* 0x2CF4 */ s32 refreshRate;
-        /* 0x2CF8 */ u8 unk_2CF8[0x2D2C - 0x2CF8];
-        /* 0x2D2C */ s32 unk_2D2C;
-        /* 0x2D30 */ u8 unk_2D30[0x2D38 - 0x2D30];
-        /* 0x2D38 */ s32 audioSessionPoolSize;
-        /* 0x2D3C */ s32 unk_2D3C;
-        /* 0x2D40 */ s32 externalPoolStartAddr;
-        /* 0x2D44 */ s32 externalPoolCurAddr;
-        /* 0x2D48 */ u8 unk_2D48[0x32D0 - 0x2D48];
-        /* 0x32D0 */ AudioSessionPoolSplit sessionPoolSplit;
-        /* 0x32E0 */ AudioCachePoolSplit cachePoolSplit;
-        /* 0x32E8 */ AudioCommonPoolSplit persistentCommonPoolSplit;
-        /* 0x32F4 */ AudioCommonPoolSplit temporaryCommonPoolSplit;
-        /* 0x3300 */ u8 unk_3300[0x3455 - 0x3300];
-        /* 0x3455 */ u8 specId;
-        /* 0x3456 */ u8 unk_3456[0x345C - 0x3456];
-        /* 0x345C */ s32 adsrDecayTable;
-        /* 0x3460 */ u8 unk_3460[0x3468 - 0x3460];
-        /* 0x3468 */ s32 notes;
-        /* 0x346C */ u8 unk_346C[0x604C - 0x346C];
-        /* 0x604C */ void *seqPlayers[5];
-    } s;
-} AudioContext;
 
 extern AudioContext D_8011BE90;
 #define D_8011BE90 (D_8011BE90.raw)
 
 // Bit 4 of a note's ADSR action byte (playback state + 0x30) requests release.
-typedef struct {
-    u8 unk_0 : 3;
-    u8 release : 1;
-} AdsrActionBits;
 
 // Pointer to the 0x100-byte note array, stored at D_8011BE90 + 0x3468.
-typedef struct {
-    u8 *notes;
-} AudioNoteArrayField;
 
 // 0x14-byte sound font entries; the array pointer is at D_8011BE90 + 0x2BD8.
-typedef struct {
-    u8 numInstruments;
-    u8 numDrums;
-    u8 sampleBankId1;
-    u8 sampleBankId2;
-    u16 numSfx;
-    u8 unk_6[0x14 - 6];
-} AudioFontInfo;
 
 // First byte of a sequence layer: bit 7 = enabled, bit 6 = finished.
-typedef struct {
-    u8 enabled : 1;
-    u8 finished : 1;
-} SeqLayerFlags;
 
 extern f32 D_8011EA8C; f32 func_8000FFB0(f32 arg0) { return 256.0f * D_8011EA8C / arg0; }
 
@@ -390,12 +221,6 @@ s32 func_80010510(u8 *arg0, s32 arg1) {
     return temp_v0;
 }
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} T_1056C_A;
 s32 func_8001056C(T_1056C_A *arg0, s32 arg1) {
     s32 saved;
     s32 result;
@@ -550,43 +375,14 @@ void func_800109F8(void *arg0) {
 }
 
 // Allocation pool header used by GbApu_Alloc and GbApu_InitAllocator.
-typedef struct {
-    u8 *startAddr;
-    u8 *curAddr;
-    s32 size;
-    s32 numEntries;
-} AudioAllocPoolT;
 
-typedef struct {
-    u8 *addr;
-    u32 size;
-    s16 tableType;
-    s16 id;
-} AudioCacheEntryT;
 
 // Caches at D_8011EC50 (sequences), D_8011ED60 (fonts) and D_8011EE70 (sample banks).
-typedef struct {
-    u32 numEntries;
-    AudioAllocPoolT pool;
-    AudioCacheEntryT entries[16];
-} AudioPersistentCacheT;
 
-typedef struct {
-    u32 nextSide;
-    AudioAllocPoolT pool;
-    AudioCacheEntryT entries[2];
-} AudioTemporaryCacheT;
 
-typedef struct {
-    AudioPersistentCacheT persistent;
-    AudioTemporaryCacheT temporary;
-} AudioCacheT;
 
 // Bit 31 of a word: the enabled flag of a sequence player (+0x346C) or of a
 // note's sample state (note + 0xD0).
-typedef struct {
-    u32 enabled : 1;
-} AudioEnabledBit;
 
 extern u8 *D_8011F2F8;
 extern void func_800142F8(s32 fontId, s32 status);
@@ -880,7 +676,6 @@ s32 func_80011250(s32 arg0, s32 arg1, s32 arg2) {
     return func_800112A8(arg0, arg1, arg2);
 }
 
-extern s32 func_80011250(s32 arg0, s32 arg1, s32 arg2);
 s32 func_800112A8(s32 arg0, volatile s32 arg1, s32 arg2)
 {
     u8 *p;
@@ -997,7 +792,6 @@ void func_80011864(s16 *filter, s32 lowPassCutoff, s32 highPassCutoff) {
 
 void func_80011A40(u8 *arg0) {}
 
-extern void func_80011A40(u8 *arg0);
 void func_80011A48(void) {
     s32 mode;
     s32 i;
@@ -1032,18 +826,8 @@ void func_80011B0C(void)
 
 // ADSR action byte of a note (note + 0x60), laid out like Majora's Mask
 // AdsrState action.s (include/audio/effects.h); status 0 is disabled.
-typedef struct {
-    u8 unused : 1;
-    u8 hang : 1;
-    u8 decay : 1;
-    u8 release : 1;
-    u8 status : 4;
-} AdsrActionStatus;
 
 extern void func_8001CA14(u8 *seqPlayer);
-extern void func_80011E7C(void);
-void func_80012CA0(void);
-void func_80013174(void);
 // Close to Majora's Mask AudioHeap_ResetStep (src/audio/lib/heap.c); GS keeps
 // sequence player pointers at D_8011BE90 + 0x604C instead of an inline array.
 // Offsets from D_8011BE90: 0x2BDC specUnk4, 0x2BE4 numSamplesPerFrameMax,
@@ -1131,37 +915,14 @@ s32 func_80011B78(void) {
 #undef D_8011BE90
 #define D_8011BE90 (D_8011BE90.s)
 
-typedef struct {
-    /* 0x00 */ u32 samplingFrequency;
-    /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 numNotes;
-    /* 0x06 */ u8 numSequencePlayers;
-    /* 0x07 */ u8 unk_07;
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 numReverbs;
-    /* 0x0C */ ReverbSettings *reverbSettings;
-    /* 0x10 */ u16 sampleDmaBufSize1;
-    /* 0x12 */ u16 sampleDmaBufSize2;
-    /* 0x14 */ u16 unk_14;
-    /* 0x18 */ u32 persistentSeqCacheSize;
-    /* 0x1C */ u32 persistentFontCacheSize;
-    /* 0x20 */ u32 persistentSampleBankCacheSize;
-    /* 0x24 */ u32 temporarySeqCacheSize;
-    /* 0x28 */ u32 temporaryFontCacheSize;
-    /* 0x2C */ u32 temporarySampleBankCacheSize;
-    /* 0x30 */ s32 persistentSampleCacheSize;
-    /* 0x34 */ s32 temporarySampleCacheSize;
-} AudioSpec; // size = 0x38
 
 extern AudioSpec D_80094658[];
 
 void AudioVoicePool_Init(void);
 void ResourcePool_InitLists(void);
-void func_800137AC(s32 reverb_index, ReverbSettings *settings, s32 is_first_init);
 void func_8001FA80(void);
 void AudioSequence_AllocateChannels(s32 player_index);
 void func_8001F7F0(void *seqPlayer);
-void func_80012598(s32 persistentSize, s32 temporarySize);
 void func_8000C614(u32 arg0);
 void func_80013EF8(s32 numNotes);
 void func_80015E58(void);
@@ -1375,42 +1136,16 @@ void func_80012598(s32 persistentSize, s32 temporarySize) {
 
 // Sample cache entry, laid out like Majora's Mask SampleCacheEntry
 // (include/audio/heap.h).
-typedef struct {
-    /* 0x00 */ s8 inUse;
-    /* 0x01 */ s8 origMedium;
-    /* 0x02 */ u8 sampleBankId;
-    /* 0x03 */ u8 pad03[5];
-    /* 0x08 */ u8 *allocatedAddr;
-    /* 0x0C */ void *sampleAddr;
-    /* 0x10 */ u32 size;
-} SampleCacheEntry; // size = 0x14
 
 // Sample cache; Majora's Mask AudioSampleCache (include/audio/heap.h) has 128
 // entries, while GS's caches at D_8011F110 and D_8011F138 have one each.
-typedef struct {
-    /* 0x00 */ AudioAllocPoolT pool;
-    /* 0x10 */ SampleCacheEntry entries[1];
-    /* 0x24 */ s32 numEntries;
-} AudioSampleCache; // size = 0x28
 
 // Sample preload request, laid out like Majora's Mask AudioPreloadReq
 // (include/audio/load.h); the stack is at D_8011BE90 + 0xAB8 and its top index
 // at D_8011BE90 + 0x14BC.
-typedef struct {
-    /* 0x00 */ u32 endAndMediumKey;
-    /* 0x04 */ void *sample;
-    /* 0x08 */ u8 *ramAddr;
-    /* 0x0C */ u32 encodedInfo;
-    /* 0x10 */ s32 isFree;
-} AudioPreloadReq; // size = 0x14
 
 // Sample size bit field of a sample header (bits 23-0 of the first word).
-typedef struct {
-    u32 unk_0 : 8;
-    u32 size : 24;
-} AudioSampleSize;
 
-void func_80012A90(u8 *entry);
 // Close to Majora's Mask AudioHeap_AllocTemporarySampleCacheEntry (src/audio/lib/heap.c);
 // GS's temporary sample cache (D_8011F138) holds one entry instead of 128.
 u8 *func_80012630(u32 size) {
@@ -1516,7 +1251,6 @@ u8 *func_80012630(u32 size) {
 extern u8 *func_8001A308(s32 fontId, s32 instId);
 extern u8 *func_8001A3DC(s32 fontId, s32 drumId);
 extern u8 *func_8001A4C0(s32 fontId, s32 sfxId);
-void func_80012B80(u8 *arg0, u8 *arg1);
 // Same code as Majora's Mask AudioHeap_UnapplySampleCacheForFont (src/audio/lib/heap.c).
 // Instruments: range low/high at +1/+2, sample pointers at +8 (low), +0x10 (normal),
 // +0x18 (high). Drums keep their sample at +4, sound effects at +0.
@@ -1644,20 +1378,8 @@ void func_80012CA0(void) {
 
 extern s32 D_800D12F0;
 // Sample header word: bits 31-28 hold flags and codec, bits 27-26 the storage medium.
-typedef struct {
-    u32 unk_0 : 4;
-    u32 medium : 2;
-    u32 unk_6 : 26;
-    u8 *sampleAddr;
-} AudioSampleHeader;
 
 // Address range move applied to samples by func_80012DF0.
-typedef struct {
-    u32 oldAddr;
-    u32 newAddr;
-    u32 size;
-    u8 newMedium;
-} AudioStorageChange;
 
 // Same code as Majora's Mask AudioHeap_ChangeStorage (src/audio/lib/heap.c).
 // D_800D12F0 selects the direction (set by func_80012EAC and func_80012ED8).
@@ -1683,17 +1405,6 @@ void func_80012F08(s32 apply, s32 sampleBankId);void func_80012EAC(s32 arg0){D_8
 void func_80012ED8(s32 arg0){D_800D12F0=1;func_80012F08(1,arg0);}
 
 // Audio table: 0x10-byte header, then 0x10-byte entries (ROM address, size, medium).
-typedef struct {
-    u32 romAddr;
-    u32 size;
-    s8 medium;
-    u8 unk_9[7];
-} AudioTableEntryT;
-typedef struct {
-    s16 numEntries;
-    u8 unk_2[0xE];
-    AudioTableEntryT entries[1];
-} AudioTableT;
 
 // Same code as Majora's Mask AudioHeap_ApplySampleBankCacheInternal (src/audio/lib/heap.c).
 // The sample bank table pointer is at D_8011BE90 + 0x2BC8. For every loaded font that
@@ -1809,7 +1520,6 @@ void func_80013174(void) {
     }
 }
 
-void func_800137AC(s32 reverb_index, ReverbSettings *settings, s32 is_first_init);
 // Close to Majora's Mask AudioHeap_SetReverbData (src/audio/lib/heap.c); GS
 // clamps and divides the delay in reverb->delayNumSamples itself and resets the
 // buffer positions only when they lie past the new delay. Data types: 0 settings

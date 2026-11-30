@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "43700.h"
 
 
 #ifdef VERSION_US
@@ -52,19 +53,6 @@ void func_80042BC0(u8 *arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
     GeoCamera_SetPerspective((void *)(u32)*(u32 *)((u8 *)(u32)*(u32 *)(arg0 + 0x18) + 0xC), 30.0f, 100.0f, 12800.0f);
 }
 
-typedef struct ModelPreviewState {
-    u16 flags, clearColor;
-    s16 width, height;
-    void *callback;
-    s16 countdown, rotationStep;
-    f32 scale;
-    void *resource;
-    void *layout;
-    u8 *model;
-    u8 *image;
-    u8 *depth;
-    u8 selection[8];
-} ModelPreviewState;
 extern void *main_pool_alloc(s32, s32);
 extern void *func_800071A4(s32, s32, s32, s32, s32);
 extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
@@ -97,12 +85,6 @@ s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { *(u1
 
 s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { *(s32 *)(arg0 + 8) = arg1; result = 1; } return result; }
 
-typedef struct { f32 x, y, z; } FleetVec3f4C2E0;
-typedef struct { s16 x, y, z; } PreviewRotation;
-typedef struct PreviewSelectionRecord { u16 flags, unknown02; u32 value; } PreviewSelectionRecord;
-typedef struct { u8 unknown00[8]; void **models; } PreviewResourceModel;
-typedef struct { u8 unknown00[56]; PreviewResourceModel *model; } PreviewResourceView;
-typedef struct { u8 unknown00[64]; void *loadedCurve; } SceneAnimationResource;
 extern PreviewRotation D_800948DC;
 extern s32 func_80064728(u8 *);
 extern f32 func_8004B888(s32);
@@ -139,11 +121,9 @@ void ModelPreview_RefreshSelection(void *state) {
     func_80042BB0((u16 *)selection);
 }
 
-typedef union { s32 word; s8 bytes[4]; } Func80041FA0State;
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 extern s32 func_8006456C(s32);
 extern void func_800428F8(s32);
-extern void func_80042B20(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4);
 s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
     s32 result = 0;
     s32 species;
@@ -186,15 +166,6 @@ void func_80042FE4(void* arg0, void* arg1) {
     ModelPreview_SetSelection(arg0, 0, arg1, 0);
 }
 
-typedef struct PreviewSelectionPair {
-    u32 first, second;
-} PreviewSelectionPair;
-typedef struct PreviewSelectionView {
-    u8 unknown00[20];
-    void *resource;
-    u8 unknown18[16];
-    PreviewSelectionPair selection;
-} PreviewSelectionView;
 // Reuse a selection only when both preview states share the same resource.
 s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionView *source) {
     s32 result = 0;

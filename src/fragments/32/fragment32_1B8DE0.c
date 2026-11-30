@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment32.h"
 
 
 #ifdef VERSION_US
@@ -101,15 +102,6 @@ void func_88307DA4(void) {
     }
 }
 
-typedef struct unk_D_88308ED0 {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ u8 unk_06[2];
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ u8 unk_0C[0xA];
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ u8 unk_18[8];
-} unk_D_88308ED0; // size = 0x20
 
 extern Gfx *D_800D0510;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);

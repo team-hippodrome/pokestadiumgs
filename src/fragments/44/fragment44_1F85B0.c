@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -549,7 +550,6 @@ void func_8AF0B724(s32 arg0, s32 arg1) {
                         G_TX_RENDERTILE, 0, 0, 1024, 1024);
 }
 
-void func_8AF0B724(s32 arg0, s32 arg1);
 
 extern void func_8AF0AB84_word_arg(s32);
 void func_8AF0B7BC(s16 arg0)

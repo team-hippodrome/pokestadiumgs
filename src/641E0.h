@@ -1,0 +1,59 @@
+#ifndef _641E0_H_
+#define _641E0_H_
+
+#include "global.h"
+
+#ifdef VERSION_US
+
+typedef struct LearnEntry {
+    /* 0x0 */ u8 level;
+    /* 0x1 */ u8 move;
+    /* 0x2 */ u8 mask;
+} LearnEntry; // size = 0x3
+
+#endif
+
+
+/* Function prototypes */
+#ifdef VERSION_US
+s32 * func_800635E0(u8 arg0);
+s32 * func_80063620(u8 arg0);
+u8 func_80063690(u8 arg0);
+s32 func_800636C0(u8 arg0, u8 arg1);
+s32 func_80063754(s32 arg0);
+u8 func_8006378C(u8 arg0);
+u8 func_800637C0(u8 arg0);
+u8 func_80063804(u8 arg0);
+u8 Pokemon_GetBaseStat(u8 species, u8 stat);
+u8 func_8006397C(u8 arg0);
+u8 func_800639C0(u8 arg0);
+u8 func_80063A04(u8 arg0);
+u8 func_80063A48(u8 arg0);
+u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level);
+u8 func_80063B7C(u8 arg0);
+s32 func_80063BB8(u8 arg0);
+s32 func_80063BF4(u8 arg0, u8 arg1);
+s32 func_80063C90(u8 arg0, u8 arg1);
+s32 func_80063CC4(u8 arg0, u8 arg1);
+void func_80063EE4(u8 arg0, u8 arg1);
+s32 func_80063F18(u8 arg0, u8 arg1);
+s32 func_80064070(u8 arg0, u8 arg1, u8 arg2);
+s32 func_800640B4(u8 arg0, u8 arg1, u8 arg2);
+s32 Pokemon_GetMoveLearnLevelForVersion(u8 version, u8 species, u8 move, u8 level);
+s32 Pokemon_IsSmeargleMoveAllowed(u8 move);
+s32 func_800643CC(s32 arg0, s32 arg1, s32 arg2);
+s32 func_80064404(u8 arg0, u8 arg1, u8 arg2);
+s32 func_8006443C(u8 arg0, u8 arg1, u8 arg2);
+u8 func_80064520(u16 arg0);
+s32 func_8006456C(s32 arg0);
+s32 func_80064590(u16 arg0, u16 arg1);
+s32 func_8006461C(s32 arg0);
+void func_800646C8(s32 arg0, s32 arg1);
+s32 func_80064700(s32 arg0);
+u16 Pokemon_GetDisplaySpecies(u8 *mon);
+s32 func_800647C8(u8 arg0);
+s32 func_80064800(u8 arg0);
+s32 func_8006483C(u8 *arg0);
+#endif
+
+#endif // _641E0_H_

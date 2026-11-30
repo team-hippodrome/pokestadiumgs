@@ -1,7 +1,7 @@
 #include "global.h"
+#include "fragment46.h"
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
-typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;
 #endif
 extern f32 D_80087E50[], D_80088E50[];
 extern Gfx D_8AE07330[], D_8AE07368[], D_8AE07380[], D_8AE07398[], D_8AE073F0[], D_8AE07460[], D_8AE07478[], D_8AE07590[], D_8AE075D0[], D_8AE075E0[];
@@ -23,11 +23,6 @@ void Fragment46_PlaySound(s32 sound) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u32 x;
-    u32 y;
-    u32 z;
-} Triple32;
 extern Triple32 D_8AE078F4;
 extern Triple32 D_8AE07900;
 extern Triple32 D_8AE098B8;
@@ -206,7 +201,6 @@ void func_8AE004C0(Fragment46LookupEntry *arg0, Mtx *arg1, Mtx *arg2, u8 arg3) {
 #ifdef VERSION_US
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
-typedef struct { s16 key; u8 pad2[2]; s32 value; u8 pad8[8]; } Fragment46LookupEntry;
 #endif
 extern Fragment46LookupEntry D_8AE08508[];
 extern Gfx *Gfx_AllocDisplayList(s32);
@@ -278,7 +272,6 @@ void func_8AE00CBC(f32 arg0) {
 #ifdef VERSION_US
 /* mkdraft:func_8AE00CC8 begin */
 extern void *func_80040E80(s32, void *);
-extern void func_8AE01F74(void);
 
 s32 func_8AE00CC8(s32 arg0) {
     func_8AE00C94(0xFF, 0xFF, 0xFF);
@@ -474,13 +467,7 @@ void func_8AE01394(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { s16 unk0; s16 variant; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; u8 tail[4]; } Fragment46Record;
 extern s32 func_8AE00FC4(u8 *, s32);
-extern s32 func_8AE01164(void *arg0, u8 *arg1, s32 arg2);
-extern s32 func_8AE011E0(void *arg0, u8 *arg1);
-extern s32 func_8AE01248(void *arg0, u8 *arg1);
-extern s32 func_8AE012B0(s32 arg0, u8 *arg1);
-extern s32 func_8AE01334(void *arg0, u8 *arg1);
 s32 Fragment46_CollectRecordData(u8 *arg0, s16 arg1, s16 arg2) {
     Fragment46Record *record;
     s32 count;
@@ -571,8 +558,6 @@ void Fragment46_FindNeighborVariants(s16 arg0, s16 arg1) {
 #ifdef VERSION_US
 extern void Fragment46_FindNeighborVariants(s16, s16);
 extern void _bzero(void *, s32);
-extern void func_8AE01394(void);
-extern s32 Fragment46_CollectRecordData(u8 *arg0, s16 arg1, s16 arg2);
 s32 Fragment46_RefreshSavedSelection(void) {
     u8 *info;
     struct { s16 variant; s16 selection; s32 count; } saved;
@@ -630,7 +615,6 @@ s16 func_8AE017A4(s16 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern u8 * func_8AE00F84(u8 *arg0, u8 arg1);
 void func_8AE018C4(s16 arg0, s32 arg1) {
     s16 changed;
     Fragment46LookupEntry *entry;
@@ -801,19 +785,6 @@ void func_8AE01DC0(s16 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    s16 unk0;
-    u8 pad_2[2];
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-    u8 pad_24[4];
-} Record28;
 extern void func_8AE018C4(s16, s32);
 extern void func_8AE019A0(s16, s32);
 extern void func_8AE01A90(s16, s32);
@@ -844,10 +815,6 @@ void func_8AE01EA4(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8AE000C8(void);
-extern void func_8AE00040(void);
-extern void func_8AE0014C(void);
-extern void func_8AE01EA4(void);
 extern u8 D_8AE07AE0[], D_8AE07DC0[], D_8AE080D0[];
 extern void _bcopy(const void *, void *, s32);
 void func_8AE01F74(void) {
@@ -900,12 +867,7 @@ void func_8AE01F74(void) {
 #ifdef VERSION_US
 extern u8 D_8AE07AE0[], D_8AE07DC0[], D_8AE080D0[];
 extern void _bcopy(const void *, void *, s32);
-extern Fragment46LookupEntry *func_8AE05B24(void);
-extern void func_8AE0575C(void *);
-extern void Fragment46_UpdateSelectionVisibility(void);
 extern s32 D_8AE09B14, D_8AE09B18, D_8AE09B20, D_8AE09B24;
-extern void func_8AE00230(s32 arg0);
-extern void func_8AE01EA4(void);
 void Fragment46_InitializeSelection(void) {
     Fragment46LookupEntry *entry;
     s16 position[3];
@@ -1192,8 +1154,6 @@ s32 func_8AE028B0(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { u8 pad0[0x20]; void *unk20; u8 pad24[4]; u8 unk28; u8 pad29[3]; u32 unk2C; } Fragment46Owner028F8;
-typedef struct { u16 unk0; u8 pad2[2]; void *unk4; } State028F8;
 extern State028F8 D_8AE07ACC;
 s32 func_8AE028F8(s32 arg0, Fragment46Owner028F8 *arg1) {
     Fragment46Owner028F8 *temp_v0;
@@ -1253,7 +1213,6 @@ extern s32 func_8AC06D8C(s32, s32);
 extern s32 func_8AE00C1C(s32);
 extern s32 func_8AE00CC8(s32);
 extern void Fragment46_InitializeSelection();
-extern void Fragment46_UpdateSelectionVisibility(void);
 extern s32 func_8AE02398(s32, void *);
 extern s32 func_8AE02470(s32, void *);
 extern s32 func_8AE02568(s32, void *);
@@ -1417,7 +1376,6 @@ extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_8004C54C(s32, s32);
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
 void Fragment46_DrawVariantDetails(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
     s32 text_width;
@@ -1472,7 +1430,6 @@ extern void func_8004C54C(s32, s32);
 extern void func_8004C8A0(void *, s32, s32, s32);
 extern void _bzero(void *, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
-extern s32 func_8AE03214(s16 arg0);
 void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
     char sp120[0x100];
     char sp20[0x100];
@@ -1566,7 +1523,6 @@ extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_800495BC(s32, s32, const char *, ...);
 extern void func_8004C54C(s32, s32);
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
 void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
     s32 text_width;
@@ -1610,7 +1566,6 @@ extern void _bzero(void *, s32);
 extern s32 func_80049148(s32, s32, const char *, ...);
 extern void func_8004C54C(s32, s32);
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8AE03214(s16 arg0);
 extern s32 func_8AE032C8();
 void Fragment46_DrawRecordRange(s32 arg0, s32 arg1, u8 *arg2) {
     s32 text_width;
@@ -1959,7 +1914,6 @@ void func_8AE04EB8(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct Fragment46CandidatePosition { s16 x; s16 y; } Fragment46CandidatePosition;
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_8AE04FA8(s16 *arg0, s16 arg1, s16 arg2) {
     Fragment46LookupEntry *entry;
@@ -2014,15 +1968,8 @@ extern void func_8003C6B8(u8 *);
 extern void func_800503A4(u8 *);
 extern void func_8AE04618(s16, s16, s16, s16);
 extern void func_8AE04BFC(s32, s32, u16);
-extern void func_8AE03D94(void);
 extern s32 func_80008648(void);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_8AE0043C(void);
-extern void Fragment46_BuildLookupMatrices(void);
-extern void func_8AE04478(void);
-extern void func_8AE04EB8(s32 arg0, s32 arg1);
-extern void func_8AE04FA8(s16 *arg0, s16 arg1, s16 arg2);
-extern void func_8AE050AC(s32 arg0, s16 arg1, s16 arg2);
 extern Gfx * D_800D0510;
 void Fragment46_DrawSelectionFrame(void) {
 
@@ -2215,7 +2162,6 @@ void Fragment46_UpdateSelectionVisibility(void) {
 #endif
 
 #ifdef VERSION_US
-extern void Fragment46_UpdateSelectionVisibility(void);
 void func_8AE05910(s16 arg0) {
     D_8AE084F4 = arg0;
     D_8AE084F6 = 0xA;
@@ -2263,8 +2209,6 @@ void func_8AE05B1C(void) {
 
 #ifdef VERSION_US
 extern s16 func_8AE017A4(s16);
-extern s32 Fragment46_RefreshSavedSelection(void);
-extern s32 func_8AE00F24(void);
 Fragment46LookupEntry *func_8AE05B24(void) {
     volatile struct {
         u8 pad0[2];
@@ -2295,21 +2239,8 @@ Fragment46LookupEntry *func_8AE05B24(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-} Fragment46Entry;
-typedef struct {
-    u8 pad0[2];
-    s16 saved;
-    u8 pad4[4];
-    Fragment46Entry *result;
-    u8 tail[4];
-} Fragment46SearchLocals16;
 extern Fragment46LookupEntry *func_8AE0559C(s16);
 extern s16 func_8AE017A4(s16);
-extern s32 Fragment46_RefreshSavedSelection(void);
-extern s32 func_8AE00F24(void);
 Fragment46Entry *func_8AE05BF0(void) {
     volatile Fragment46SearchLocals16 locals;
     s32 var_s0;
@@ -2343,16 +2274,7 @@ Fragment46Entry *func_8AE05BF0(void) {
 #ifdef VERSION_US
 extern void func_80064D28(void);
 extern void Fragment46_PlaySound(s32 sound);
-extern void func_8AE00040(void);
-extern void func_8AE000C8(void);
-extern void func_8AE001D4(void);
-extern void func_8AE00230(s32 arg0);
-extern s32 func_8AE00F24(void);
-extern s32 Fragment46_RefreshSavedSelection(void);
 extern void Fragment46_InitializeSelection(void);
-extern void func_8AE0575C(void *arg0);
-extern void func_8AE05910(s16 arg0);
-extern void func_8AE059A8(void *arg0, void *arg1);
 void Fragment46_HandleSelectionInput(void) {
     Fragment46LookupEntry *temp_v0_3;
     s16 sp4A;

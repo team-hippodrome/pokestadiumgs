@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment6.h"
 
 
 #ifdef VERSION_US
@@ -212,7 +213,6 @@ void func_83100584(void *arg0) {
 }
 
 extern void func_800226C0(s32);
-typedef struct Copy831005F0 { s32 words[17]; } Copy831005F0;
 void func_831005F0(void *arg0, void *arg1) {
     *(Copy831005F0 *)((u8 *)arg0 + 0x68) = *(Copy831005F0 *)arg1;
     ((u8 *)arg0)[0x64] = 1;
@@ -223,22 +223,6 @@ void func_831005F0(void *arg0, void *arg1) {
  * them two addu operands come out swapped. */
 
 extern s32 func_800718B8(s32);
-typedef struct Copy8310065C { u32 words[17]; } Copy8310065C;
-typedef struct S9_8310065C { u8 x[9]; } S9_8310065C;
-typedef struct Hdr8310065C {
-    u8 pad0[0xC];
-    u8 f0C;
-    u8 pad1[0x54 - 0xD];
-    u8 f54;
-    s8 f55;
-    s8 f56;
-    s8 f57;
-    u8 b2:5;
-    u8 b1:2;
-    u8 b0:1;
-    u8 c7:1;
-    u8 c0:7;
-} Hdr8310065C;
 
 
 
@@ -588,13 +572,6 @@ void func_831011A0(void *arg0, s32 arg1) {
     }
 }
 
-typedef struct {
-    s16 archive, entry, x, y;
-    u8 settings[8];
-    s32 blend;
-    void *styles[3];
-} Fragment6TextRecord;
-typedef struct { Fragment6TextRecord records[3]; } Fragment6TextList;
 extern Fragment6TextList D_83103168;
 extern u8 D_83102B4C[], D_83102B64[], D_83102F64[], D_831031C8[], D_831031E8[];
 extern void WidgetResources_DrawRecords(s32, s32, s32);
@@ -725,7 +702,6 @@ void func_83101714(void *arg0, s32 arg1) {
 extern u8 *func_818054D0(void *, u8);
 extern s32 func_81804A20(void *);
 extern s32 func_81805524(void *, u8 *);
-extern void func_831005F0(void *, void *);
 extern void func_800226C0(s32);
 s32 func_83101764(void *arg0, u8 *arg1) {
     u8 temp_v0;
@@ -744,13 +720,6 @@ s32 func_83101764(void *arg0, u8 *arg1) {
     return 1;
 }
 
-typedef struct {
-    u8 unk_00[63];
-    u8 selected;
-    u8 unk_40[140];
-    char entries[8][68];
-    u8 count;
-} Fragment6SavedEntryListPrefix;
 extern u8 D_831034C4[], D_83103504[];
 void Fragment6_DrawSavedEntryList(void *definition, u8 *state, s16 *origin) {
     Fragment6SavedEntryListPrefix *list = (Fragment6SavedEntryListPrefix *)state;
@@ -839,12 +808,8 @@ void func_83101C24(void *arg0, u8 *arg1, void *arg2) {
     func_81801CB8(arg2, first_offset, (u8 *)second + 0x10, *(s32 *)(arg1 + 0x2C));
 }
 
-typedef struct {
-    u8 bytes[9];
-} Fragment6SelectionConfiguration;
 extern void _bzero(void *, s32);
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
-extern void func_831001A8(u8 *);
 void Fragment6_InitializeSelectionState(void *arg0, void *memory, s32 setup_address) {
     u8 *state = arg0;
 
@@ -910,7 +875,6 @@ extern void StageLoader_WaitForRetrace(void);
 extern void func_8004C398();
 extern void main_pool_pop_state(s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_83101D74(void *);
 extern void func_80008624(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
@@ -930,7 +894,6 @@ void func_83101EB0(void) {
 }
 
 extern void func_80064D28(void);
-extern void func_831001A8(u8 *);
 extern void func_81804FD0(u8 *);
 extern s32 func_81801388(s32, s32);
 s32 func_83101F5C(s32 arg0) {
@@ -962,7 +925,6 @@ extern void func_818017A8(void);
 extern void func_8004C594(s32, s32);
 extern void func_81805308(void *);
 extern void func_80008648(void);
-extern void func_83101EB0(void);
 void func_83101FFC(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
@@ -998,7 +960,6 @@ extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80047588(s32, s32);
 extern void Fragment6_InitializeSelectionState(void *, void *, s32);
-extern void func_83101D74(void *);
 extern void func_80008514(s32);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -36,15 +37,6 @@ void func_87F0C694(void *arg0, s32 arg1) {
     state->pending = 0;
 }
 
-typedef struct FadeTimer {
-    /* 0x00 */ s32 elapsed;
-    /* 0x04 */ s32 limit;
-    /* 0x08:31 */
-    u32 active : 1;
-    /* 0x08:30 */
-    u32 pending : 1;
-    u32 reserved : 30;
-} FadeTimer;
 extern Gfx* D_800D0510;
 extern Gfx D_80094E38[], D_80094F50[];
 extern u8 StageContext_GetFadeMode(void);
@@ -60,8 +52,6 @@ extern void func_800495BC(s32, s32, const char*, ...);
 extern void func_800499EC(void);
 extern void* func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, void*, s32, s32);
-extern void func_87F0C930(FadeTimer*);
-extern void func_87F0C7B0(FadeTimer*);
 s32 func_87F0C6F4(FadeTimer* timer) {
     s32 result = 0;
     s32 finished;

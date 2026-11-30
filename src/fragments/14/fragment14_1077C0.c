@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment14.h"
 
 // The three command lists D_813120E0's records point at.
 const s16 D_81312880[4] = { 96, 2, -1, 0 };
@@ -22,9 +23,6 @@ const s16 D_81312924[16] = {
 
 // The empty name func_8130FA0C copies into a cleared slot; retail copies it as a one-byte
 // record (address formed, then lbu/sb), not as a folded character load.
-typedef struct unk_D_81312944 {
-    /* 0x0 */ char unk_0;
-} unk_D_81312944;
 const unk_D_81312944 D_81312944 = { 0 };
 
 const f32 D_81312948[4] = { -1.5707964f, 0.0f, 1.5707964f, 3.1415927f };
@@ -33,16 +31,6 @@ extern u8 D_1000000[];
 
 // The three menu descriptors func_81310800 passes to func_81311C70; each ends with one of the
 // command lists above.
-typedef struct unk_D_813120E0 {
-    /* 0x00 */ void *unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ u8 unk_10[8];
-    /* 0x18 */ s16 unk_18[4];
-    /* 0x20 */ const s16 *unk_20;
-} unk_D_813120E0; // size = 0x24
 
 unk_D_813120E0 D_813120E0 = {
     D_1000000, 0, 320, 240, 0, { 0x10, 0x13, 0x10, 0x13, 0x10, 0x18, 0x20, 0xFF }, { -1, 2, 1, 15 }, D_81312880,
@@ -97,7 +85,6 @@ f32 func_8130F6A4(u8 *arg0, s16 *arg1, u8 *arg2) {
 #endif
 
 #ifdef VERSION_US
-extern f32 func_8130F6A4(u8 *arg0, s16 *arg1, u8 *arg2);
 f32 func_8130F794(u8 *arg0, s16 *arg1) {
     return func_8130F6A4(arg0, arg1, (u8 *)D_81312924);
 }
@@ -168,7 +155,6 @@ void func_8130F8B4(u8 *arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8130F970(void *arg0, s32 arg1);
 s32 func_8130F970(void *arg0, s32 arg1) {
     if ((arg1 < 4) && (((u8 *)arg0 + arg1)[0x8C] == 2)) {
         return 0;
@@ -221,7 +207,6 @@ void func_8130FA0C(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8130F970(void *arg0, s32 arg1);
 void func_8130FB58(u8 *arg0) {
     s32 i;
     *(s32 *)(arg0 + 0xA8) = 0;
@@ -267,7 +252,6 @@ void func_8130FBC0(void *arg0) {
 
 #ifdef VERSION_US
 /* mkdraft:func_8130FC80 begin */
-extern void func_8130FA0C(u8 *);
 extern s32 func_81311CFC(void);
 
 void func_8130FC80(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -292,11 +276,7 @@ void func_8130FC80(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 #ifdef VERSION_US
 // The two 8-byte records func_8130FD10 copies into its object at 0x20 and 0x28.
-typedef struct unk_D_8130FD10 {
-    /* 0x0 */ s16 unk_0[4];
-} unk_D_8130FD10; // size = 0x8
 extern void func_800226C0(s32);
-extern void func_8130F8B4(u8 *arg0, s32 arg1);
 void func_8130FD10(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, unk_D_8130FD10 *arg6,
                    unk_D_8130FD10 *arg7, s32 arg8, s32 arg9) {
     *(unk_D_8130FD10 *)(arg0 + 0x20) = *arg6;
@@ -329,7 +309,6 @@ void func_8130FD10(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
 #endif
 
 #ifdef VERSION_US
-extern void func_8130F8B4(u8 *arg0, s32 arg1);
 void func_8130FE28(u8 *arg0) {
     switch (arg0[0x38]) {
     case 0:
@@ -364,8 +343,6 @@ void func_8130FEB8(void) {
 
 #ifdef VERSION_US
 extern f32 func_816092FC(void);
-extern void func_8130FEC0(u8 *arg0, f32 arg1);
-extern f32 func_8130FF70(f32 arg0);
 void func_8130FEC0(u8 *arg0, f32 arg1) {
     *(f32 *)(arg0 + 0x30) += arg1;
     if (*(f32 *)(arg0 + 0x30) >= 16.0f) {
@@ -401,9 +378,6 @@ f32 func_8130FF70(f32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    f32 angles[4];
-} Fragment14Angles;
 
 f32 func_8130FFE0(f32 arg0, f32 arg1) {
     f32 temp[2];
@@ -624,17 +598,6 @@ s32 func_813107A0(u8 *arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct unk_func_81310800 {
-    /* 0x00 */ u8 unk_00[0x38];
-    /* 0x38 */ u8 unk_38; // phase byte (see func_8131109C)
-    /* 0x39 */ u8 unk_39; // passed to func_81311C70 as its third argument
-    /* 0x3A */ u8 unk_3A[0x48 - 0x3A];
-    /* 0x48 */ s32 unk_48; // entry index (see func_8131109C)
-    /* 0x4C */ u8 unk_4C[0x8C - 0x4C];
-    /* 0x8C */ u8 unk_8C[6]; // per-entry byte indexed by unk_48; func_8130F970 tests it against 2
-    /* 0x92 */ u8 unk_92[0xA8 - 0x92];
-    /* 0xA8 */ s32 unk_A8; // any-selectable flag (set by func_8130FB58)
-} unk_func_81310800;
 
 extern s32 func_81311C70(void *arg0, void *arg1, s32 arg2, s32 arg3);
 
@@ -655,7 +618,6 @@ s32 func_81310800(unk_func_81310800 *arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8131058C(u8 *);
 extern s32 *func_81602D70(s32);
 extern s32 func_81602AEC(u8 *, u8 *);
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
@@ -748,7 +710,6 @@ void func_81310A14(u8 *arg0) {
 #ifdef VERSION_US
 /* mkdraft:func_81310BF8 begin */
 extern f32 func_8130F7B8(u8 *arg0, s16 *arg1);
-extern s32 func_8130F970(void *arg0, s32 arg1);
 extern void func_816048E0(s16, s16, s16, s16, f32);
 extern void func_816073A0(s16 *);
 extern void func_81603598(s16, s16, s32, s32, f32);
@@ -856,8 +817,6 @@ void func_81310BF8(s32 arg0) {
 
 #ifdef VERSION_US
 extern s32 func_81600DA8(void *arg0, void *arg1);
-extern void func_81310A14(u8 *arg0);
-extern void func_81310BF8(s32 arg0);
 extern void func_81311650(s32 arg0, s32 arg1);
 void func_81311030(s32 arg0, s32 arg1) {
     if (func_81600DA8((void *)arg1, (void *)(arg0 + 1)) != 0) {

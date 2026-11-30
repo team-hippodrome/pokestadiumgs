@@ -1,9 +1,9 @@
 #include "global.h"
+#include "fragment47.h"
 
 
 #ifdef VERSION_US
 
-extern void func_8600B610(void);
 extern s32 func_87F04314(s16, s8, s8, s32, s8, s8, s8, s8, s8, void *, void *, void *);
 void func_8600B610(void) {
     *(s32 *)(D_8600DE30 + 0x0) = 6;

@@ -1,10 +1,9 @@
 #include "global.h"
+#include "1A360.h"
 
 
 #ifdef VERSION_US
 extern void AudioNote_SetResamplingRate(u8 *, f32);
-extern void func_8001ADB4(void *);
-extern void func_8001AD74(s32 *, s32 *);
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
     typedef struct {
         u8 high:2;
@@ -175,16 +174,6 @@ void AudioNote_SetResamplingRate(u8 *note, f32 rate) {
     }
     *(s16 *)(note + 0xDC) = (s32)(result * 32768.0f);
 }
-typedef struct Copy32_1A360 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-} Copy32_1A360;
 extern Copy32_1A360 D_8008F1E4;
 extern void func_8001BE1C(void *, s32, s32);
 void func_80019CC0(void *arg0) {
@@ -220,67 +209,18 @@ void func_80019D80(u8 *arg0) {
 
 // First word of a note's sample state (note + 0xD0); names follow the Majora's Mask
 // NoteSampleState bitfields.
-typedef struct NoteSampleStateBits {
-    /* 0x00 */ u32 enabled : 1;
-    /* 0x00 */ u32 needsInit : 1;
-    /* 0x00 */ u32 finished : 1;
-    /* 0x00 */ u32 unused : 1;
-    /* 0x00 */ u32 strongRight : 1;
-    /* 0x00 */ u32 strongLeft : 1;
-    /* 0x00 */ u32 strongReverbRight : 1;
-    /* 0x00 */ u32 strongReverbLeft : 1;
-    /* 0x01 */ u32 reverbIndex : 3;
-    /* 0x01 */ u32 bookOffset : 2;
-    /* 0x01 */ u32 isSyntheticWave : 1;
-    /* 0x01 */ u32 hasTwoParts : 1;
-    /* 0x01 */ u32 useHaasEffect : 1;
-} NoteSampleStateBits;
 
 // First byte of an ADSR state (playback state + 0x30); names follow Majora's Mask
 // AdsrSettings action.s.
-typedef struct AdsrAction {
-    /* 0x00 */ u8 unk_7 : 1;
-    /* 0x00 */ u8 unk_6 : 1;
-    /* 0x00 */ u8 unk_5 : 1;
-    /* 0x00 */ u8 release : 1;
-    /* 0x00 */ u8 status : 4;
-} AdsrAction;
 
 // First word of a sequence layer; names follow Majora's Mask SequenceLayer.
-typedef struct LayerFlags {
-    /* 0x00 */ u32 enabled : 1;
-    /* 0x00 */ u32 finished : 1;
-    /* 0x00 */ u32 muted : 1;
-    /* 0x00 */ u32 continuousNotes : 1;
-    /* 0x00 */ u32 bit3 : 1;
-    /* 0x00 */ u32 ignoreDrumPan : 1;
-    /* 0x00 */ u32 bit1 : 1;
-    /* 0x00 */ u32 notePropertiesNeedInit : 1;
-} LayerFlags;
 
 // Stereo flags byte copied as a unit from a layer, channel or note attributes.
-typedef struct StereoData {
-    /* 0x00 */ u8 asByte;
-} StereoData;
 
 // Parameters AudioNote_UpdateSynthesisParameters reads; Majora's Mask NoteSubAttributes
 // without the comb filter fields.
-typedef struct NoteSubAttributes {
-    /* 0x00 */ u8 targetReverbVol;
-    /* 0x01 */ u8 gain;
-    /* 0x02 */ u8 pan;
-    /* 0x03 */ u8 surroundEffectIndex;
-    /* 0x04 */ StereoData stereoData;
-    /* 0x08 */ f32 frequency;
-    /* 0x0C */ f32 velocity;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s16 *filter;
-} NoteSubAttributes; // size = 0x18
 
 // Pointer to the 0x100-byte note array, stored at D_8011BE90 + 0x3468.
-typedef struct NoteArrayField {
-    /* 0x00 */ u8 *notes;
-} NoteArrayField;
 
 // Close to Majora's Mask AudioPlayback_ProcessNotes (src/audio/lib/playback.c). GS has no
 // separate sample state list: AudioNote_UpdateSynthesisParameters takes the note and the
@@ -290,9 +230,7 @@ typedef struct NoteArrayField {
 // ADSR state 0x30).
 extern u8 D_8011BE90[];
 extern void func_8001C794(u8 *);
-extern void func_8001A9B4(void *);
 extern void func_8001CB1C(void *, void *);
-extern void func_8001AE60(u8 *, u8 *);
 extern void AudioVibrato_Init(void *);
 extern void func_8001BDF0(u8 *);
 extern f32 AudioAdsr_Update(void *);
@@ -733,7 +671,6 @@ void AudioNotePool_Clear(void *arg0) {
     }
 }
 
-extern void AudioNotePool_Clear(void *);
 extern s32 func_8001CB5C(void *);
 // Returns existing entries before acquiring up to count entries from four shared lists.
 void ResourcePool_AcquireEntries(u8 *pool, u32 count) {
@@ -797,11 +734,6 @@ void func_8001ADB4(void *arg0) {
     }
 }
 
-typedef struct ListNode1A360 {
-    void *unk0;
-    struct ListNode1A360 *next;
-    u8 *data;
-} ListNode1A360;
 void *func_8001ADE0(ListNode1A360 *arg0, s32 arg1) {
     ListNode1A360 *cur;
     ListNode1A360 *best;
@@ -902,7 +834,6 @@ s32 func_8001B00C(s32 *arg0, s32 arg1) {
     return v;
 }
 
-extern void AudioVoice_SetPendingRequest(void *, void *);
 void *func_8001B058(void *arg0, void *arg1) {
     void *result = func_8001ADE0((ListNode1A360 *)((u8 *)arg0 + 0x10),
         *(u8 *)((u8 *)(*(void **)((u8 *)arg1 + 0x60)) + 5));

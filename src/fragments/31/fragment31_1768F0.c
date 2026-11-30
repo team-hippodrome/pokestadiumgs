@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -26,12 +27,6 @@ void func_88203670(s32 type, u8 *entries, u8 count) {
     }
 }
 
-typedef struct LabPCStorageList {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} LabPCStorageList;
 
 extern LabPCStorageList D_88234630[];
 extern s32 D_88234660;
@@ -85,9 +80,6 @@ void func_88203744(void *pool) {
 }
 
 // One 0x76-byte Lab PC storage entry (halfword aligned); see func_88203670's 0x76 stride.
-typedef struct unk_func_88203ED8 {
-    u16 unk_00[0x3B];
-} unk_func_88203ED8;
 
 extern LabPCStorageList D_88234630[];
 
@@ -134,8 +126,6 @@ u8 func_88203A18(void *entry, LabPCStorageList *list) {
 
 // Removes an entry from a storage list: slot 0 and 2 entries are cleared in
 // place, slot 1 and 3 lists shift the following 0x76-byte records down.
-typedef struct { u16 h[0x3B]; } Rec76;
-extern s32 func_8820390C(u8 *);
 void func_88203A58(u8 *arg0) {
     s32 idx;
     LabPCStorageList *list;
@@ -175,9 +165,7 @@ void func_88203A58(u8 *arg0) {
 extern LabPCStorageList D_88234630[];
 extern LabPCStorageList D_88234648;
 extern s32 D_88234660;
-void func_88203A58(u8 *);
 
-struct Record0 { u8 bytes[0x74]; u16 tail; };
 
 
 
@@ -219,7 +207,6 @@ end:
 
 // Same 12-byte layout as LabPCStorageList in
 //@src/fragments/31/fragment31_1736F0.c
-void func_88203A58(u8 *);
 
 void func_88203ED8(u8 *entry, s32 list) {
     LabPCStorageList *storage = &D_88234630[list];

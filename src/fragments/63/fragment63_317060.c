@@ -1,5 +1,6 @@
 #include "global.h"
 #include "color_adjustment.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -97,7 +98,6 @@ void func_87E13924(void *arg0, s32 arg1) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_87E1374C(void);
 void *func_87E13C94(u8 *arg0) {
     u8 *obj;
     s32 *node;
@@ -118,14 +118,6 @@ void *func_87E13C94(u8 *arg0) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
-typedef struct {
-    u8 pad_1d[0x1D];
-    u8 alpha;
-    u8 pad_3c[0x1E];
-    u8 red;
-    u8 green;
-    u8 blue;
-} Func87E13D18Context;
 void func_87E13D18(s32 arg0, s32 arg1) {
     Func87E13D18Context *context;
     void *temp_v0;
@@ -171,7 +163,6 @@ extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern u32 func_8003570C(void);
 
-extern void func_87E13E04(void);
 
 
 
@@ -268,10 +259,6 @@ void func_87E14458(void) {
     func_87E13924(D_87F119DC, (*(s32 *)((u8 *)(D_87F119DC) + (0x20))));
 }
 
-typedef struct {
-    u8 *mon;
-    ColorAdjustment adjustment;
-} Fragment63MonSlot;
 extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern s32 func_8006456C(s32);
@@ -355,8 +342,6 @@ s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
 }
 
 /* mkdraft:func_87E146DC begin */
-typedef struct { u16 unk_0, unk_2, unk_4; } Unk6;
-typedef struct { u32 unk_0; u32 unk_4; u32 unk_8; } Unk12;
 extern s32 func_87E14578();
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
@@ -630,9 +615,6 @@ void func_87E14F98(s32 arg0) {
     func_87F0C3EC(&D_87E1EC10);
 }
 
-typedef struct { u8 pad0[0x20]; u8 *unk20; u8 pad24[0x14]; u8 *unk38; u8 pad3C[0x18C - 0x3C]; } Unk87E14FF4Elem;
-typedef struct { s32 x[2]; } Unk87E14FF4D;
-typedef struct { s32 id; u8 *owner; s32 unk8; s32 unkC; } Unk87E14FF4E;
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 extern s32 main_pool_get_available(void);
 extern s32 MainPool_AllocState(s32, s32);
@@ -717,10 +699,7 @@ void func_87E15324(u8 *arg0) {}
 
 void func_87E1532C(u8 *arg0) {}
 
-extern void func_87E14D24(void);
-extern void func_87E14BA8(void);
 extern void ModelAnim_SetAnimation(void *, s32);
-typedef struct { u8 pad0[0x24]; u8 anim[0x1D]; u8 alpha; u8 pad42[0xA]; f32 height; u8 pad50[4]; f32 scale[3]; u8 pad60[0x64]; s32 opacity; } F15334StackChild;
 extern void * func_87F025B8(void *, void *);
 void func_87E15334(u8 *arg0)
 {
@@ -732,7 +711,6 @@ void func_87E15334(u8 *arg0)
 
 extern void *func_87F025B8(void *, void *);
 extern s32 func_87E146DC(void *, s32, s32);
-extern void func_87E14A60(void);
 void func_87E15430(void *arg0) {
     void *result;
     result = func_87F025B8((u8 *)arg0 + 0x18, (void *)func_87E14A60);
@@ -799,11 +777,6 @@ void func_87E155DC(u8 *arg0) {
 }
 
 extern void func_87F0ACDC(void *, s32, void *, s32);
-typedef struct { u8 high : 1; u8 next : 1; u8 rest : 6; } F155E8I7Flags;
-typedef struct { u32 color; u32 data; F155E8I7Flags flags; u8 pad[3]; } F155E8I7Record;
-typedef struct { void *head; u8 pad[0x84]; F155E8I7Record records[1]; } F155E8I7Owner;
-typedef struct { void *head; u8 pad[0x84]; u32 color; u32 data; F155E8I7Flags flags; u8 tail[3]; } F155E8I7Overlay;
-typedef struct { u8 r; u8 g; u8 b; u8 a; } F155E8I7Color;
 void func_87E155E8(F155E8I7Owner *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4, s32 arg5) {
     arg0->records[arg2].color = *(u32 *)&arg3;
     func_87F0ACDC(&arg0->records[arg2].data, arg2, arg0->head, arg1);

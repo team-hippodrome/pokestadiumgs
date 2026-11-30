@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment35.h"
 
 
 #ifdef VERSION_US
-typedef struct Fragment35Rgba {
-    u8 r, g, b, a;
-} Fragment35Rgba;
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_80001FF0(void);
@@ -62,20 +60,6 @@ void func_886006B8(s32 arg0, u8 arg1) {
     }
 }
 
-typedef struct Fragment35TexturePair {
-    s32 first;
-    s32 second;
-} Fragment35TexturePair;
-typedef struct Fragment35TypePreview {
-    s32 unk_00;
-    /* Low command-byte parameter of gDPSetPrimColor in func_88600D64. */
-    u8 lod_fraction;
-    Fragment35Rgba primary;
-    Fragment35Rgba secondary;
-    s8 unk_0D, unk_0E, unk_0F, unk_10, unk_11, unk_12, unk_13, unk_14;
-    f32 scale_x, scale_y;
-    Fragment35TexturePair *textures;
-} Fragment35TypePreview;
 extern Fragment35TypePreview D_88601524[];
 extern Fragment35TexturePair D_88601930;
 extern s8 D_886018A0, D_886018A1, D_886018A2, D_886018A3;
@@ -199,11 +183,6 @@ void func_88600CC8(u16 species) {
     }
 }
 
-typedef struct Fragment35TextureHeader {
-    u16 width, height;
-    u8 format, size;
-    u16 unk_06;
-} Fragment35TextureHeader;
 extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -307,11 +286,6 @@ void func_88600D64(s32 translucent) {
 }
 
 extern void func_80044270(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-typedef struct {
-    u8 pad[4];
-    s16 unk4;
-    s16 unk6;
-} Func886013BCRecord;
 void func_886013BC(s32 arg0, s32 arg1) {
     Func886013BCRecord *ptr = (Func886013BCRecord *)((u32)arg0);
     f32 temp_fa0;

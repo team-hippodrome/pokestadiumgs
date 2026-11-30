@@ -1,73 +1,19 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment22.h"
 
 
 #ifdef VERSION_US
-typedef struct Fragment22RowPoint {
-    s16 x;
-    s16 y;
-} Fragment22RowPoint;
 
-typedef struct Fragment22RowEntry {
-    s16 kind;
-    s16 row_index;
-    s16 unk_04;
-    s16 state;
-    s16 counter;
-    s16 width;
-    s16 alpha;
-    Fragment22RowPoint layout_position;
-    Fragment22RowPoint position;
-    Fragment22RowPoint animation_start;
-    Fragment22RowPoint animation_target;
-    s16 unk_1e;
-    s16 selection;
-    s16 option_count;
-    u32 payload;
-} Fragment22RowEntry;
 
-typedef struct Fragment22RowOptionCounts {
-    s16 values[5];
-} Fragment22RowOptionCounts;
 
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 c;
-    s32 d;
-} Quad800548C4;
 
-typedef struct Fragment22Menu {
-    s16 unk_00;
-    s16 state;
-    s16 unk_04;
-    s16 selection;
-    s16 unk_08;
-    s16 unk_0a;
-    u16 flags;
-    s16 row_counter;
-    s16 unk_10;
-    s16 unk_12;
-    s16 alpha;
-    s16 unk_16;
-    void *unk_18;
-    void *unk_1c;
-    Quad800548C4 *settings;
-    Quad800548C4 settings_backup;
-    Fragment22RowEntry rows[16];
-} Fragment22Menu;
 extern void func_800226C0(s32);
 extern void func_800548C4(Quad800548C4 *);
 extern void func_80051D64(s32, s32);
 extern void func_82701300(void *, u8 *, s32);
 
-typedef char Fragment22RowEntrySizeCheck[sizeof(Fragment22RowEntry) == 40 ? 1 : -1];
-typedef char Fragment22RowOptionCountsSizeCheck[sizeof(Fragment22RowOptionCounts) == 10 ? 1 : -1];
 extern Fragment22RowOptionCounts D_82703280;
-typedef struct Fragment22RowSelection {
-    s16 selection;
-    s16 count;
-} Fragment22RowSelection;
 extern s32 func_80035160(s32);
 extern void func_80025C50(u32);
 extern void func_8002A7E8(s32);
@@ -928,11 +874,6 @@ void func_827025F0(void *arg0) {
 }
 
 extern Fragment22Menu D_827034E0;
-extern void func_8270160C(void *);
-extern void func_82702220(Fragment22Menu *);
-extern void func_827010F0(void *);
-extern void func_82701188(void *);
-extern void func_82701278(void *);
 
 s32 func_82702658(void) {
     Fragment22Menu *menu = &D_827034E0;
@@ -997,13 +938,6 @@ s32 func_82702658(void) {
     return (D_827034EC & 1U) != 0;
 }
 
-typedef struct Fragment22TextureHeader {
-    u16 width;
-    u16 height;
-    u8 format;
-    u8 size;
-    u16 unk_06;
-} Fragment22TextureHeader;
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);

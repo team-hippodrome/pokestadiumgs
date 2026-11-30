@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -14,7 +15,6 @@ void func_88213410(void) {
 }
 
 extern s32 func_8821BA34(u16, void *);
-typedef struct { u8 *entries; u32 unk_04; u32 unk_08; } StorageListEntryPointerRecord;
 extern StorageListEntryPointerRecord D_88234640[];
 extern u8 * D_88234730;
 // Modes 0/1 select start/position, 2 selects the first entry, and 3 uses the shared index.
@@ -38,32 +38,9 @@ u8 *StorageList_GetEntry(s32 mode, u8 column) {
     return D_88234640[(u32)column * 2].entries + index * 118;
 }
 
-typedef struct {
-    u8 unk_00[8];
-    s16 position;
-    s16 start;
-    u16 count;
-    u8 visible;
-    u8 step;
-    s16 scroll;
-    u8 unk_12[16];
-    s16 residual;
-    u8 unk_24[8];
-} StorageListScrollRecord;
 
-typedef struct {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} LabPCStorageList186690;
 
-typedef struct unk_D_8823463C {
-    u8 unk_00;
-    u8 unk_01[11];
-} unk_D_8823463C;
 
-extern void func_88213410(void);
 extern u8 *D_88234730;
 extern unk_D_8823463C D_88234630[];
 extern u8 D_88234660[];
@@ -175,14 +152,6 @@ void StorageList_UpdateScrollCount(u8 column, s32 enabled) {
 }
 
 extern u8 *D_88234730;
-typedef struct {
-    u8 *entry;
-    u8 *other;
-    s8 row;
-    s8 otherRow;
-    u8 column;
-    u8 otherColumn;
-} StorageListMessage;
 extern void *D_8800EF54;
 extern void *Util_Malloc(s32);
 extern void func_800226C0(s32);
@@ -267,7 +236,6 @@ extern void *D_80087200;
 extern void func_88001900(void);
 extern void func_882064B4(s32, s32 *, void *, void *);
 extern void func_88221034(s16, s16, s32, s32);
-extern void func_88203A58(u8 *);
 extern void func_88203BE4(u8 *, void *, s8);
 extern s32 func_88204050(void);
 extern u8 *func_8820137C(u8 *);
@@ -276,15 +244,6 @@ extern s32 func_80063754(u8);
 extern s8 *func_8004C8A0(void *, s32, s32, s32);
 extern void Input_SetRepeatController(void *);
 extern void LabPC_OpenMessageDialog(s8 *, s16, s16, s32, u8, u8, u8, u8, u8, s32 *, s32 *, s32 *, void (*)(void));
-typedef struct {
-    u8 unk_00[0x15];
-    s8 unk_15;
-    u8 unk_16[0x16];
-} LabPCScrollRec186690;
-typedef struct {
-    u8 pad[12];
-    StorageListScrollRecord rec[2];
-} LabPCScrollBlock186690;
 
 
 
@@ -416,10 +375,6 @@ extern u8 D_88234648;
 #define BUTTONS (*(u16 *)((u8 *)D_80087200 + 8))
 #define SHOW_MESSAGE(n) func_88206508(func_8004C874(0x23, (n)), D_88234730 + 0x64)
 // D_88234730 with the two storage list scroll records at 0xC.
-typedef struct {
-    /* 0x00 */ u8 unk_00[0xC];
-    /* 0x0C */ StorageListScrollRecord rec[2];
-} Storage882143EC;
 #define LIST_SCROLL(i) ((u8 *)&((Storage882143EC *)s)->rec[i])
 #define LIST_COUNT(i) (D_88234630[(i) * 2 + 1].unk_00)
 
@@ -705,8 +660,6 @@ done:
 #undef LIST_COUNT
 
 /* mkdraft:func_882152F4 begin */
-typedef struct { u8 pad[8]; s16 position; s16 start; u8 pad2[0x20]; } Scroll18690;
-typedef struct { u8 slot; u8 reserved[0xB]; Scroll18690 records[2]; u8 pad[0xC]; s32 position; } State18690;
 extern s32 D_882346F4;
 
 s32 func_882152F4(u8 arg0, u8 arg1) {
@@ -762,12 +715,6 @@ extern Gfx *D_800D0510;
 
 // Storage list header; same layout as StorageList186690, which is declared
 // further down this file, after this function.
-typedef struct {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} ListHeader186690;
 
 // Emits the display-list packets for one storage list column: for each row, a
 // pipe sync, a fill color, and a fill rectangle covering x..x+222 and
@@ -860,12 +807,6 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
 extern void func_800496A4(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 D_8800687C; extern s32 func_80048E30(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
 void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { func_800496A4(4, 1); func_80049064(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (func_8003514C() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); func_800496A4(8, 2); func_80047634(1); func_80048E30((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
 
-typedef struct Color88217F70 {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color88217F70;
-typedef struct { u8 r; u8 g; u8 b; u8 a; } RowColor186690;
 extern RowColor186690 *Color_SetRGB(RowColor186690 *, u8, u8, u8);
 extern void func_880006E0(Color88217F70 *);
 extern Color88217F70 D_88005FA0;
@@ -914,12 +855,6 @@ void StorageList_DrawRows(u8 column, u8 limit) {
 
 // Storage list header, laid out like fragment31_1A5E10's LabPCStorageList.
 //@src/fragments/31/fragment31_1A5E10.c
-typedef struct StorageList186690 {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} StorageList186690;
 extern unk_D_8823463C D_88234630[];
 extern void func_8004D5B8(s32, s32, s32, const char *, ...);
 
@@ -1075,18 +1010,13 @@ extern u8 *D_88234730;
 extern s32 D_882345C8;
 extern s32 D_882346F0;
 extern s16 D_8800EF58;
-extern void func_88206668(void);
 extern void func_88206714(u8 *, u8);
 extern void func_88207D14(u8 *);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);
-extern s32 func_88215CE0(void);
-extern void func_88215C4C(void);
-extern void func_88215D4C(void);
 extern void func_88215E54(void);
 extern void func_88215420(u8, u8);
 extern void func_88206CC0(u8 *, u8, s32, s16, u8 *, u8 *, void *);
 extern void StorageList_DrawRows(u8, u8);
-extern void func_88215BCC(void);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern void func_800496A4(s32, s32);

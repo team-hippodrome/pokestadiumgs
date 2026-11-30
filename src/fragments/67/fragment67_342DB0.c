@@ -1,10 +1,8 @@
 #include "global.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
-typedef float MtxF_t[4][4];
-typedef struct { f32 x, y, z; } Vec3f;
-typedef struct { s16 x, y, z; } Vec3s;
 
 extern f32 D_80088E50[];
 extern Gfx *D_800D0510;
@@ -129,7 +127,6 @@ void func_82906748(void *arg0) {
 /* mkdraft:func_82906808 begin */
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
-extern void func_829000CC(void);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_829001E4(u8, u8, u8, u8);
 extern void func_829062B0(s32);

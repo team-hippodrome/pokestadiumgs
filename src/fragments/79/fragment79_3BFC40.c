@@ -1,28 +1,15 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u8 flags;
-    u8 unk_01[7];
-    u8 selected[2];
-    u8 unk_0A[42];
-    u32 score[2];
-} BattlePlanScoreHeader;
 
-typedef struct {
-    u8 unk_00[13];
-    u8 stages[7];
-} BattlePlanStageRecord;
 extern u8 *func_84154B64(u8);
 extern u8 *func_84154B30(u8);
 extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
-extern u8 func_84149424(void);
 extern u8 func_80062D20(u8);
-extern u8 func_84154B18(void);
 extern void func_8414A180(u8 *, u8, u8);
-extern void func_8414A144(u8 *);
 extern u8 * func_84154B64(u8);
 extern void func_8414D198(void *, u8);
 extern u16 func_84148520(u16, u16, u8);
@@ -30,7 +17,6 @@ extern u8 * func_84154B30(u8);
 extern s32 func_84155544(u8 *, u8);
 extern s32 BattleRecord_HasMove(u8 *, u8);
 extern u8 func_80063660(u8);
-extern u8 func_8414A264(void);
 extern void * func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 extern s32 func_84154B9C(u8, u16);
@@ -127,7 +113,6 @@ void BattlePlan_ScoreBurn(void *plan, u8 side, u8 move, u8 chance) {
     }
 }
 
-extern u8 *func_84154B0C(void);
 void BattlePlan_ScoreFreeze(void *plan, u8 side, u8 move, u8 chance) {
     u8 *other;
     u8 *cursor;
@@ -175,7 +160,6 @@ void BattlePlan_ScoreParalysis(void *plan, u8 side, u8 move, u8 chance) {
     ((u32 *)(u32)base)[(u32)side + 13] += table[16] * amount * chance / 255;
 }
 
-extern u8 func_8414A2C4(void);
 extern void *D_841951F8[];
 extern u8 BattleMoveState_FindStrongestMove(u8, u8);
 extern u8 func_8414A270(u8);
@@ -304,7 +288,6 @@ void BattlePlan_ScoreHaze(u8 *plan, u8 side) {
 }
 
 extern u8 func_80063660(u8);
-extern u8 func_8414A2A0(void);
 extern void * func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 void BattlePlan_AddRampageBonus(u8 *plan, u8 side) {
@@ -329,7 +312,6 @@ void BattlePlan_AddRampageBonus(u8 *plan, u8 side) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 void func_8415132C(void *arg0, u8 arg1) {
@@ -430,8 +412,6 @@ void BattlePlan_AddConversionBonus(u8 *plan, u8 side) {
     }
 }
 
-extern s32 func_8414C858(u8 *);
-extern u8 func_8414A288(void);
 void BattlePlan_AddFlinchBonus(u8 *plan, u8 side, u8 chance) {
     u8 *other;
     BattlePlanScoreHeader *base;
@@ -471,7 +451,6 @@ void func_8415178C(void *arg0, u8 arg1, u8 arg2) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 void func_84151838(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30(arg1)[3] & 8) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x25) * amount; *(u8 *)(u32)base |= 2; } }
@@ -486,7 +465,6 @@ void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
 }
 
 extern s32 func_841493F4(void);
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84151940(void *arg0, u8 arg1) {
@@ -507,7 +485,6 @@ void func_84151940(void *arg0, u8 arg1) {
     *(u8 *)(u32)base |= 2;
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84151A5C(void *arg0, u8 arg1) {
@@ -526,7 +503,6 @@ void func_84151A5C(void *arg0, u8 arg1) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84151AF4(void *arg0, u8 arg1) {
@@ -577,7 +553,6 @@ void func_84151B8C(s32 arg0, u8 arg1, u8 arg2) {
 extern u8 *func_84154B64(u8);
 void func_84151CD8(void *arg0, u8 arg1) { s32 base; base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)func_84154B64((1 - arg1) & 0xFF) + 0x19) & 8) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; *(u8 *)((u8 *)(u32)base) |= 2; } }
 
-extern u8 func_8414A2AC(void);
 extern void *func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 void func_84151D3C(void *arg0, u8 arg1) { void *state; void *table; s32 base; u8 value; state = func_84154B30(arg1); base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)state + 3) & 0x10) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; value = func_8414A2AC(); table = func_8414A3A0(arg1); *(u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34) += (*(u8 *)((u8 *)table + 0x28)) * value; *(u8 *)((u8 *)(u32)base) |= 2; } }
@@ -611,7 +586,6 @@ void BattlePlan_AddMimicBonus(u8 *plan, u8 side) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 void func_84151F20(void *arg0, u8 arg1) {
     void *table;
@@ -648,7 +622,6 @@ void BattlePlan_AddLeechSeedBonus(u8 *plan, u8 side) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84152088(void *arg0, u8 arg1) {
@@ -673,7 +646,6 @@ void func_84152088(void *arg0, u8 arg1) {
     *(u8 *)(u32)base |= 2;
 }
 
-extern u8 func_8414A2A0(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84152140(void *arg0, u8 arg1) {
@@ -700,7 +672,6 @@ void func_84152140(void *arg0, u8 arg1) {
 
 extern u8 func_80063454(u8, u8, u8, s32);
 extern u8 func_80062D98(u8);
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 extern s32 func_84155544(u8 *, u8);
@@ -732,7 +703,6 @@ void func_8415220C(void *arg0, u8 arg1) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84152308(void *arg0, u8 arg1) {
@@ -765,7 +735,6 @@ void func_841523BC(void *arg0, u8 arg1) {
     }
 }
 
-extern u8 func_8414A2D0(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84152408(void *arg0, u8 arg1) {
@@ -786,20 +755,7 @@ void func_84152408(void *arg0, u8 arg1) {
     }
 }
 
-typedef struct B0Ent841524B4 {
-    /* 0x00 */ u8 unk_00[0x24];
-    /* 0x24 */ u8 active;
-    /* 0x25 */ u8 unk_25;
-    /* 0x26 */ u16 hp;
-    /* 0x28 */ u8 unk_28[0x30];
-} B0Ent841524B4; // size = 0x58
 
-typedef struct B0Side841524B4 {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ u8 count;
-    /* 0x09 */ u8 unk_09[0xF];
-    /* 0x18 */ B0Ent841524B4 ents[1];
-} B0Side841524B4;
 
 // Counts the side's entries that are active and have hp left.
 // K&R definition: `side` is a FAKE second parameter, written before it is
@@ -864,7 +820,6 @@ void BattlePlan_AddStealableItemBonus(u8 *plan, u8 side) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_841526CC(void *arg0, u8 arg1) {
@@ -885,7 +840,6 @@ void func_841526CC(void *arg0, u8 arg1) {
 
 extern void *D_841951FC[];
 extern s32 func_841493F4(void);
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 extern s32 func_841556C4(u8 *, u8);
@@ -915,7 +869,6 @@ void func_84152764(void *arg0, u8 arg1)
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_841528C4(void *arg0, u8 arg1) {
@@ -963,7 +916,6 @@ void BattlePlan_ScoreCurse(u8 *plan, u8 side) {
     }
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 
@@ -997,7 +949,6 @@ void func_84152AC0(void *arg0, u8 arg1) {
     *(u8 *)(u32)base |= 2;
 }
 
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 void func_84152C34(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30((0x1 - (u32)arg1) & 0xFF)[3] & 1) == 0) { *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x38) * amount; *(u8 *)(u32)base |= 2; } }
@@ -1086,7 +1037,6 @@ void BattlePlan_AddPerishSongBonus(u8 *plan, u8 side) {
     }
 }
 
-extern u8 func_8414A2B8(void);
 void BattlePlan_AddSandstormBonus(u8 *plan, u8 side) {
     u8 *own;
     u8 *other;
@@ -1142,7 +1092,6 @@ void func_84153304(s32 arg0, u8 arg1, u8 arg2) {
 }
 
 extern s32 func_80064474(u8, u16);
-extern u8 func_8414A2A0(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_8415335C(void *arg0, u8 arg1) {
@@ -1171,8 +1120,6 @@ void func_8415335C(void *arg0, u8 arg1) {
 }
 
 extern s32 func_841556C4(u8 *, u8);
-extern u8 func_8414A2C4(void);
-extern u8 func_8414A2AC(void);
 extern void * func_8414A3A0(u8);
 extern u8 * func_84154B30(u8);
 void func_84153454(void *arg0, u8 arg1) {
@@ -1242,8 +1189,6 @@ void BattlePlan_AddConditionCountBonus(u8 *state, u8 side) {
     *(u8 *)(u32)base |= 2;
 }
 
-extern u8 *func_84154B0C(void);
-extern u8 func_8414A2B8(void);
 extern u8 func_84148C74(u8);
 extern u8 func_80062D98(u8);
 extern s32 BattleRecord_HasPoweredMoveOfType(u8 *, u8);
@@ -1351,7 +1296,6 @@ void BattlePlan_AddPsychUpBonus(u8 *plan, u8 side) {
     }
 }
 
-extern u8 func_8414A2D0(void);
 extern void * func_8414A3A0(u8);
 extern u8 *func_84154B64(u8);
 void func_84153D94(void *arg0, u8 arg1)

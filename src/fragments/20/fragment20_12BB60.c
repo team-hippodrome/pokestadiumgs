@@ -1,23 +1,10 @@
 #include "global.h"
+#include "fragment20.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    f32 x;
-    f32 y;
-} RecordTrailPoint;
 
 // The free-slot scan advances by 2068 bytes; update wraps the point index at 256.
-typedef struct {
-    s16 index;
-    s16 unk_02;
-    s16 count;
-    s16 unk_06;
-    f32 step;
-    RecordTrailPoint velocity;
-    RecordTrailPoint points[256];
-} RecordTrail;
-typedef char RecordTrailSize[sizeof(RecordTrail) == 2068 ? 1 : -1];
 extern void func_82603D70(RecordTrail *, s32, s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);

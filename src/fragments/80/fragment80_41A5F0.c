@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment80.h"
 
 
 #ifdef VERSION_US
@@ -141,12 +142,6 @@ void MoveDamage_ApplyEffect_fragment80(void *arg0) {
     }
 }
 
-typedef struct unk_func_84201620 {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02[18];
-    u32* unk_14;
-} unk_func_84201620;
 
 void func_84201620(unk_func_84201620* arg0) {
     if ((*arg0->unk_14 & 1) == 0) {

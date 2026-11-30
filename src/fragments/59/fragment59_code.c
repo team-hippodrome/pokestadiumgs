@@ -1,44 +1,9 @@
 #include "global.h"
+#include "fragment59.h"
 
 #ifdef VERSION_US
-typedef struct unk_D_8691A448_entry {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-} unk_D_8691A448_entry; // size = 0x14
 
-typedef struct unk_D_8691A448 {
-    /* 0x000 */ unk_D_8691A448_entry entries[40];
-    /* 0x320 */ s32 unk_320;
-    /* 0x324 */ s32 unk_324;
-    /* 0x328 */ s32 unk_328;
-    /* 0x32C */ s32 unk_32C;
-    /* 0x330 */ s32 unk_330;
-    /* 0x334 */ s32 unk_334[4];
-    /* 0x344 */ s32 unk_344[4];
-    /* 0x354 */ s32 unk_354;
-    /* 0x358 */ s32 unk_358;
-    /* 0x35C */ s32 unk_35C;
-    /* 0x360 */ s32 unk_360;
-    /* 0x364 */ s32 unk_364;
-    /* 0x368 */ s32 unk_368;
-    /* 0x36C */ s32 unk_36C;
-    /* 0x370 */ s32 unk_370;
-    /* 0x374 */ s32 unk_374;
-    /* 0x378 */ s32 unk_378;
-    /* 0x37C */ s32 unk_37C;
-    /* 0x380 */ s32 unk_380;
-    /* 0x384 */ s32 unk_384;
-    /* 0x388 */ s32 unk_388;
-} unk_D_8691A448; // size = 0x38C
 
-typedef struct unk_D_8691AB78 {
-    /* 0x00 */ f32 x;
-    /* 0x04 */ f32 y;
-    /* 0x08 */ s32 active;
-} unk_D_8691AB78; // size = 0xC
 
 // fragment59's .bss (0x8691A2A0..0x8691AD98), defined in address order so the
 // object's .bss matches retail. The function statics follow it, up to 0x8691ADBC:
@@ -67,8 +32,6 @@ s32 D_8691AD80[4];
 s32 D_8691AD90;
 s32 D_8691AD94;
 
-void func_8690D000(s32 arg0, s32 arg1);
-void func_8690DF90(s32 arg0, s32 arg1);
 extern s32 D_1000000;
 
 // The head of fragment59's .data (0x8690E0B0..0x8690E1D0), defined in address order.
@@ -179,17 +142,7 @@ extern void func_87F02328();
 struct unk_D_8691A448;
 extern struct unk_D_8691A448 D_8691A448;
 
-typedef struct unk_StateA448 {
-    u8 pad[0x384];
-    s32 unk_384;
-    s32 unk_388;
-} unk_StateA448;
 
-typedef struct unk_StateA2A0 {
-    u8 pad[0x184];
-    s32 unk_184;
-    u8 rest[0x10];
-} unk_StateA2A0;
 
 
 
@@ -366,12 +319,6 @@ s32 func_86900698(s32 arg0, u8 *arg1) {
 
 #ifdef VERSION_US
 #include "color_adjustment.h"
-typedef struct {
-    u32 id;
-    s32 *frames;
-    s32 count;
-    u32 dlist;
-} UnkE438;
 extern s32 func_80001FF0(void);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
@@ -410,7 +357,6 @@ extern void ModelAnim_SetEventFrame(u8 *, s16);
 extern void func_8003EF60(u8 *);
 extern void func_8690CF8C(s32);
 extern void func_87F024F4(void *, void *, s32);
-extern void func_8690DF18(void);
 extern void func_81900154(void);
 extern void func_81900020(s32);
 extern void func_8003F03C(u8 *, void *);
@@ -421,7 +367,6 @@ extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_87F029B8(u8 *, s32);
 extern void func_87F0D48C(u8 *, s32, void *);
 extern void func_87F0DB3C(u8 *, s32, u8 *);
-extern void func_869001AC(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void fragment64_main(s32);
 extern void func_87F00688(void);
@@ -435,7 +380,6 @@ extern UnkE438 D_8690E438[];
 // FAKE: D_8690E438[17]'s fields as scalars, so retail's separate luis come out.
 extern s32 D_8691A424;
 extern u8 D_87F15B70[];
-typedef struct { u8 pad[0x14]; u8 *unk14; u8 *unk18; } SkelF9;
 extern SkelF9 D_8690F9A0;
 extern SkelF9 D_8690F9C0;
 extern u8 D_87F119C0[];
@@ -721,11 +665,6 @@ extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
-void func_86905804(void);
-void func_86907614(void);
-void func_869054CC(void);
-void func_86909EAC(void);
-void func_8690AA64(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_81900214(s32);
 extern s32 D_8691A424;
@@ -806,7 +745,6 @@ void func_869015F0(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8690B984(void);
 extern void func_80027A28(s32, u8);
 extern s32 func_800279C4(s32);
 extern void func_87F0277C(u8 *);
@@ -930,16 +868,9 @@ extern s32 func_87F01A40(void);
 extern s32 func_87F02104(void);
 extern void func_80021ED8(s32);
 extern s32 StageContext_GetFadeMode(void);
-extern void func_869054D4(void);
-extern void func_86905630(void);
-extern void func_8690580C(void);
-extern void func_86901640(void);
-extern void func_8690941C(void);
-extern void func_86909FAC(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(u8 *);
 extern void func_87F0D5B8(u8 *);
 extern s32 func_87F0C6F4(u8 *);
-typedef struct { u8 pad0[0x48]; s32 f48; u8 pad4C[0x188-0x4C]; s32 f188; s32 f18C; s32 f190; } SA_t;
 #define SA ((SA_t *)D_8691A2A0)
 void func_86901AA8(void) {
     s32 i;
@@ -1136,8 +1067,6 @@ void func_86901AA8(void) {
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void func_86901AA8(void);
-extern void func_86901414(void);
 void func_869020CC(void) {
     func_800086A4(2);
     StageFade_StartFromOpaque(0xA);
@@ -1173,9 +1102,7 @@ extern void func_8004DCFC(s32, s32 *);
 extern void func_80047588(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
 extern void func_80006148(void *);
-extern void func_8690073C(void);
 extern void func_80008514(s32);
-extern void func_869020CC(void);
 extern void func_80008574(void);
 extern void func_80006158(void);
 extern void func_80047610(void);
@@ -1321,28 +1248,13 @@ void func_8690241C(void) {
 
 #ifdef VERSION_US
 
-typedef struct unk_D_8690E558 {
-    /* 0x00 */ u8 unk_00[0x14];
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ s32 unk_18;
-    /* 0x1C */ s32 unk_1C;
-    /* 0x20 */ s32 unk_20;
-} unk_D_8690E558; // size = 0x24
 
-typedef struct unk_D_8690E7BC {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ f32 unk_04;
-    /* 0x08 */ f32 unk_08;
-} unk_D_8690E7BC; // size = 0xC
 
 extern unk_D_8691A448 D_8691A448;
 extern unk_D_8690E558 D_8690E558[];
 extern unk_D_8690E7BC D_8690E7BC[];
 extern void func_87F02684(void *);
-extern s32 func_86904D48(void);
 extern s32 func_8690C20C(s32);
-extern void func_8690B700(void);
-void func_8690B848(void);
 
 // Shared by the four D_8690E8CC/D_8690E8EC/D_8690E928/D_8690E944 table switches in
 // func_86902640: claims the D_8691A448 flag for the picked value (unk_354-unk_36C),
@@ -2316,7 +2228,6 @@ s32 func_86904D48(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_86904D48(void);
 
 
 
@@ -3041,7 +2952,6 @@ void func_8690580C(void) {
 #ifdef VERSION_US
 extern s32 func_80044144(s32);
 
-extern s32 func_8690C46C(void);
 
 extern void func_8690C7F0(s32);
 
@@ -3604,7 +3514,6 @@ gSPDisplayList(D_800D0510++, D_80094F50);
 #endif
 
 #ifdef VERSION_US
-typedef struct S941C { u8 pad[0x48]; u32 e8; s32 ec; } S941C;
 extern void func_87F0277C(u8 *);
 extern s32 func_869053B4(s32);
 #define W(off) (*(s32 *)(D_8691A2A0 + (off)))
@@ -3833,7 +3742,6 @@ void func_8690941C(void) {
 extern u8 D_8691A2A0[];
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 extern void func_800503A4(s32);
-extern void func_8690CA50(void);
 void func_86909EAC(void) {
     s32 var_v0;
     s32 color1;
@@ -3865,7 +3773,6 @@ void func_86909EAC(void) {
 
 #ifdef VERSION_US
 extern s32 func_869053B4(s32);
-extern void func_8690B89C(void);
 extern void func_87F0C930(void *);
 #define W(off) (*(s32 *)(D_8691A2A0 + (off)))
 #define SOUND_SWITCH()                                   \
@@ -4189,7 +4096,6 @@ void func_8690ABCC(void) {
 
 #ifdef VERSION_US
 extern void *func_87F025B8(void *, void *);
-extern void func_8690ABCC(void);
 extern s32 D_8691A318;
 
 
@@ -4337,17 +4243,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004CA60(s32);
 extern void func_8003CD84(void);
 
-typedef struct {
-    u32 unk00;
-    u32 unk04;
-    u32 unk08;
-    u32 unk0C;
-    u32 unk10;
-    u32 unk14;
-    f32 unk18;
-    u32 unk1C;
-    u32 unk20;
-} UnkE564;
 
 
 extern UnkE564 D_8690E564[];
@@ -4488,7 +4383,6 @@ void func_8690B89C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_8690B984(void);
 
 void func_8690B984(void) {
     s32 i;
@@ -4621,10 +4515,7 @@ if ((D_8691A448.unk_334[i] - current) != 0) {
 /* mkdraft:func_8690C20C begin */
 extern u8 *D_8691AD58;
 extern s32 D_8691A2C8[];
-extern s32 func_86904D48(void);
 
-typedef struct { s32 unk_00[4][6][7]; } unk_D_8690ECD8_type;
-typedef struct { s32 unk_00[7]; } unk_D_8690EF78_type;
 
 // Picks the per-mode threshold row and returns the offset added to a
 // func_86904D48() roll, or 1 when that sum is not positive.
@@ -4705,7 +4596,6 @@ s32 func_8690C20C(s32 arg0)
 #endif
 
 #ifdef VERSION_US
-extern void func_8690C6C4(s32 arg0);
 
 // Computes the label variant func_8690C6C4 draws (its NMxC string groups on
 // D_8690FAC0..D_8690FACC) from the game mode word D_8691A2E8. With
@@ -5043,7 +4933,6 @@ void func_8690CCB8(void) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8690CCB8(void);
 void func_8690CF8C(s32 arg0) {
     u8 *v1 = func_87F025B8(&D_8690FFE8, func_8690CCB8);
     if (v1 != NULL) {
@@ -5296,7 +5185,6 @@ void func_8690DC88(void) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8690DC88(void);
 void func_8690DF18(void) {
     u8 *v1 = func_87F025B8(&D_86911298, func_8690DC88);
     if (v1 != NULL) {

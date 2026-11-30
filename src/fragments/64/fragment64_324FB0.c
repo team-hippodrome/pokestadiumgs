@@ -1,16 +1,8 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
-typedef struct F2340Node {
-    u8 pad_00[4];
-    struct F2340Node *prev;
-    struct F2340Node *next;
-} F2340Node;
-typedef struct {
-    u8 pad_00[0xC];
-    F2340Node *child;
-} F2340State;
 extern void GraphNode_RemoveChild(F2340State *, F2340Node *);
 void func_87F02340(F2340State *arg0) {
     F2340Node *node;
@@ -21,16 +13,10 @@ void func_87F02340(F2340State *arg0) {
     }
 }
 
-typedef struct {
-    s32 count;
-    u8 pad_04[4];
-    u8 *items;
-} F2684State;
 extern void func_87F026E8(F2684State *, u8 *);
 
 
 extern u8 D_80126420[];
-extern void func_87F023B0(void *, F2684State *);
 
 void func_87F02388(void *arg0) {
     func_87F023B0(D_80126420, arg0);
@@ -118,7 +104,6 @@ void func_87F0252C(void *arg0, F2684State *arg1, u8 *arg2, s32 arg3) {
 }
 
 /* mkdraft:func_87F025B8 begin */
-extern void func_87F0242C(void *);
 
 void *func_87F025B8(void *arg0, void *arg1) {
     void *var_v1;
@@ -195,14 +180,6 @@ void func_87F026E8(F2684State *state, u8 *item) {
     }
 }
 
-typedef struct unk_func_87F0277C {
-    struct unk_func_87F0277C *unk_00;
-    struct unk_func_87F0277C *unk_04;
-    void (*unk_08)(void);
-    u32 unk_0C;
-    u8 unk_10[12];
-    s32 unk_1C;
-} unk_func_87F0277C;
 
 extern void *D_87F119D8;
 extern unk_func_87F0277C *D_87F119DC;

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment4.h"
 
 
 #ifdef VERSION_US
@@ -54,9 +55,6 @@ void func_81801794(void) {
     D_81805930 = D_81805CE0;
 }
 
-typedef struct { s16 x; s16 y; s16 w; s16 h; } Rect818017A8;
-typedef struct { u8 bytes[8]; } Bytes818017A8;
-typedef struct { u32 words[2]; } Words818017A8;
 extern Rect818017A8 D_81805FE0;
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern Gfx * D_800D0510;
@@ -188,7 +186,6 @@ void func_81801CB8(u8 *arg0, u8 *arg1, u8 *arg2, f32 arg3) {
 }
 
 extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
-extern void func_81801A10(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_81801D04(u8 *arg0) {
     s32 x, y, w, h;
     s32 max_x, max_y;
@@ -211,7 +208,6 @@ void func_81801D04(u8 *arg0) {
     }
 }
 
-extern void func_81801D04(u8 *);
 void func_81801E3C(u8 *arg0, u8 *arg1) { u8 sp18[8]; func_81801A28(sp18, arg0, arg1); func_81801D04(sp18); }
 
 s32 func_81801E70(u8 *arg0, u8 *arg1) {
@@ -343,7 +339,6 @@ void func_81802438(s32 arg0) {
     }
 }
 
-extern s32 func_8180128C(u8 *);
 void WidgetTexture_SetWeightedColors(void *arg0, f32 weight) {
     u8 *style = arg0;
 
@@ -363,7 +358,6 @@ void func_81802690(u8 *arg0, f32 arg1) {
 }
 
 /* mkdraft:func_81802754 begin */
-extern f32 func_818014A8(void);
 extern void func_81802208(s32, f32);
 extern void func_81802308(s32);
 extern void func_80049770(s32, s32, s32, s32, s32);
@@ -438,7 +432,6 @@ s32 func_81802C14(u8 *arg0) {
     return result;
 }
 
-extern s32 func_81802C14(u8 *);
 extern s32 func_8004D1FC(u8 *);
 extern u8 D_80094D90[];
 extern u8 D_80094DB8[];
@@ -498,18 +491,6 @@ void func_81802E54(u8 *arg0) {
     }
 }
 
-typedef struct { s16 left, top, right, bottom; } WidgetFrameInsets;
-typedef struct { s16 s, t, scale, unk_06; } WidgetFrameCornerTile;
-typedef struct {
-    s16 archive, entry;
-    WidgetFrameInsets border;
-    u8 *border_style;
-    WidgetFrameCornerTile corners[4];
-    s16 center_archive, center_entry;
-    WidgetFrameInsets center;
-    u8 *center_style;
-    s16 center_s, center_t, center_width, center_height;
-} WidgetFrameNineSlicePrefix;
 extern void func_81800020(f32, f32, f32, f32, s32, s32, f32, f32);
 extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
@@ -579,15 +560,6 @@ void func_8180351C(void *arg0) {
     func_800496A4((s32) (*(s8 *)((u8 *)(arg0) + (4))), (*(s8 *)((u8 *)(arg0) + (5))) + 2);
 }
 
-typedef struct {
-    s16 archive;
-    s16 entry;
-    s16 x;
-    s16 y;
-    u8 text_settings[8];
-    s32 blend;
-    void *styles[3];
-} Fragment4TextRecordView;
 extern void func_81802754(void *, void *, f32);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
 void WidgetText_DrawRecord(void *arg0, void *arg1, f32 weight, s32 variant) {
@@ -679,8 +651,6 @@ s32 func_81803AE4(u16 arg0) {
     return 0;
 }
 
-extern void func_81802E54(u8 *);
-extern void func_81802DE8(u8 *);
 void func_81803B18(void *arg0) {
     s32 i;
     s32 offset;
@@ -779,11 +749,6 @@ f32 WidgetSelection_AngleDifference(f32 from, f32 to) {
 }
 
 /* mkdraft:func_81803D80 begin */
-extern f32 func_8180181C(void *arg0);
-extern void func_81801878(u8 *arg0, u8 *arg1, u8 *arg2);
-extern void func_81801EC0(u8 *arg0, u8 *arg1);
-typedef struct { f32 angles[4]; } WidgetSelection_DirectionAngles;
-typedef struct { s16 x; s16 y; } WidgetSelection_Point;
 extern WidgetSelection_DirectionAngles D_81805D48;
 
 
@@ -883,16 +848,8 @@ s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* mkdraft:func_81804088 begin */
 // Named bits in the selection script's flag word at offset 16.
-typedef struct {
-    unsigned int : 1;
-    unsigned int reset_selection : 1;
-    unsigned int hide_masked_selection : 1;
-    unsigned int : 29;
-} Fragment4SelectionFlags;
 
-typedef void (*Fragment4SelectionCallback)(u8 *, s32);
 
-extern s32 func_81804A20(u8 *);
 // Returns the selection value reached by moving from the entry arg2 toward the
 // direction picked by arg1 (0-3, an index into the four angles at D_81805D48).
 // When bit 29 of the flag word at offset 16 is set, entries whose bit in the
@@ -979,10 +936,6 @@ s32 func_81804088(void *arg0, u8 *arg1) {
 /* mkdraft:func_818042E4 begin */
 extern s32 func_8004972C(s32, s32, s32, s32);
 extern void func_800498C4(void);
-extern void func_81803A74(u8 *arg0, u8 *arg1, f32 arg2, s32 arg3);
-extern void WidgetText_DrawRecordList(u8 *record, void *origin, f32 weight, s32 variant);
-extern u8 *WidgetSelection_GetValuePointer(void *arg0, void *state);
-extern s32 WidgetSelection_GetMask(void *arg0, void *state);
 
 
 

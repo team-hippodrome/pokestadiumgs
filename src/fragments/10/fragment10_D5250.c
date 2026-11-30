@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment10.h"
 extern s32 func_800472E0(s32);
 extern void func_81607408(void);
 extern f32 D_8280283C, D_82802840;
@@ -168,20 +169,9 @@ void func_82800BC8(s32 arg0, f32 arg1) {
 /* mkdraft:func_82800BC8 end */
 
 extern f32 (*D_8160BD08)(f32);
-extern s32 func_82800BB4(u8 *arg0);
 
-typedef struct {
-    s16 x;
-    s16 y;
-} Point;
 
-typedef struct {
-    Point p[4];
-} PointRow;
 
-typedef struct {
-    PointRow row[2];
-} PointGrid;
 
 extern PointGrid D_828028D4;
 
@@ -509,7 +499,6 @@ s32 func_82801718(u8 *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_82801718 end */
 
 /* mkdraft:func_82801774 begin */
-extern s32 func_82800B94(u8 *);
 extern s32 func_82801718(u8 *, s32, s32);
 extern void func_800226C0(s32);
 extern void func_80057908(u8);
@@ -757,7 +746,6 @@ extern Gfx *D_800D0510;
 extern f32 func_816092FC(void);
 extern void func_82800620(s32, s32, f32);
 extern void func_82800984(s32, f32);
-extern void func_82800AE0(u8 *);
 
 // Per-frame animation tick for the four-slot record block in arg0.
 //

@@ -1,17 +1,8 @@
 #include "global.h"
+#include "fragment13.h"
 
 
 #ifdef VERSION_US
-struct S1_Vec3f {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-struct S1_Vec3s {
-    s16 x;
-    s16 y;
-    s16 z;
-};
 struct S1_MainPoolState;
 struct S1_unk_D_86002F58_004_000;
 extern struct S1_unk_D_86002F58_004_000 *func_80038894(struct S1_MainPoolState *, void *, s16, struct S1_Vec3f *, struct S1_Vec3s *, struct S1_Vec3f *);
@@ -66,8 +57,6 @@ void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5)
 extern u8 D_82407370[];
 extern s32 func_80071ADC(s32 arg0, s32 arg1);
 
-typedef struct { s32 a, b, c; } Unk12;
-typedef struct { s16 a, b, c, d, e, f; } Rec12;
 
 
 
@@ -128,7 +117,6 @@ void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 /* mkdraft:func_824001C0 end */
 
-extern f32 func_82403F10(void);
 void func_82400438(u8 *arg0) {
     *(u16 *)(arg0 + 0xCAC) += func_82403F10() * D_82408BD8 / 48.0f;
 }

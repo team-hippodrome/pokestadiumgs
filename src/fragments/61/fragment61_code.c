@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment61.h"
 
 
 #ifdef VERSION_US
@@ -122,16 +123,6 @@ s32 func_86B001C4(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u8 unk_00[0x14];
-    f32 vel[4][2];
-    u8 unk_34[0x48 - 0x34];
-    f32 mag[4];
-    f32 angle[4];
-    s32 mode;
-    s32 all;
-    u8 unk_70[0x4B4 - 0x70];
-} Blob86B007D0;
 extern void func_87F02684(void *);
 extern void func_87F02328(void);
 extern u8 D_86B0E9A0, D_86B0EE60, D_86B12AD0, D_86B13A68, D_86B0E1A8, D_86B0E7F8;
@@ -144,24 +135,6 @@ extern f32 __sinf(f32);
 // functions), reset from the D_86B0D384 template. This unit's .bss is pinned at
 // 0x86B17A78 in datamig_bss.ld. func_86B007D0 reaches the whole record through
 // sStateHead; as an in-unit static the mode stores share one lui.
-typedef struct {
-    /* 0x000 */ s32 unk_000;
-    /* 0x004 */ u8 unk_004[0x34 - 0x04];
-    /* 0x034 */ s32 panelMode[4];
-    /* 0x044 */ u8 unk_044[0xF8 - 0x44];
-    /* 0x0F8 */ f32 phase;
-    /* 0x0FC */ u8 unk_0FC[0x17C - 0xFC];
-    /* 0x17C */ s32 targetCount[4];
-    /* 0x18C */ s32 count[4];
-    /* 0x19C */ s32 unk_19C;
-    /* 0x1A0 */ s32 countDone;
-    /* 0x1A4 */ u8 unk_1A4[0x274 - 0x1A4];
-    /* 0x274 */ s32 panelArg[4];
-    /* 0x284 */ s32 timer;
-    /* 0x288 */ u8 unk_288[0x35C - 0x288];
-    /* 0x35C */ s32 unk_35C;
-    /* 0x360 */ u8 unk_360[0x4B4 - 0x360];
-} State86B17A78;
 static State86B17A78 sState;
 #define sStateHead ((u8 *)&sState)
 #define sBlob (*(Blob86B007D0 *)sStateHead)
@@ -255,7 +228,6 @@ extern void func_80037E3C(u8 *, void *, s32);
 extern void func_87F03BB0(void *, s32);
 extern void func_87F029B8(void *, s32);
 extern void func_86B0B608(s32);
-extern void func_86B0B9A0(void);
 extern void func_87F00688(void);
 extern void func_8003F3BC(void *, s32);
 extern void StageFade_StartFromOpaque(s32);
@@ -276,11 +248,6 @@ extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F210(void *, s32);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_8003F1DC(u8 *);
-extern void func_86B007D0(void);
-typedef struct { f32 x, y, z; } Vec3f_86B;
-typedef struct { s32 unk00; Vec3f_86B unk04; u8 pad10[2]; u8 unk12; u8 unk13; u8 unk14; u8 unk15; u8 pad16[2]; } Unk86B_18;
-typedef struct { u8 pad0[0x54]; Vec3f_86B unk54; u8 pad60[0x12C]; } Unk86B_18C;
-typedef struct { u8 pad0[0x14]; Unk86B_18C *unk14; Unk86B_18 *unk18; } Unk86B181F0;
 extern Unk86B181F0 D_86B181F0;
 void func_86B00A3C(void) {
     s32 padA[2]; // FAKE
@@ -482,15 +449,9 @@ extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(void *);
-extern void func_86B0990C(void);
 extern void func_87F07FE8(void *);
 extern void func_87F022F0(void);
-extern void func_86B08CEC(void);
-extern void func_86B08E08(void);
 extern void func_86B08214(void);
-extern void func_86B08F18(void);
-extern void func_86B09378(void);
-extern void func_86B09478(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(void *);
@@ -584,8 +545,6 @@ void func_86B01720(s32 arg0) {
 #ifdef VERSION_US
 #include "PR/ultratypes.h"
 extern u8 *D_86B181C0;
-extern void func_86B057B0(void);
-extern void func_86B081B4(void);
 extern void func_86B0CB1C(s32);
 extern void func_86B04500(s32, s32, s32, s32);
 extern void func_800280C0(void);
@@ -690,16 +649,9 @@ extern u8 D_86B17F30;
 extern u8 *D_86B181C0;
 extern u8 D_86B16DA0[];
 extern s32 StageContext_GetFadeMode(void);
-extern void func_86B00994(void);
-extern void func_86B08978(void);
 extern s32 func_87F01A40(void);
 extern s32 func_87F006AC(void);
 extern void func_86B01720(s32);
-extern void func_86B08B74(void);
-extern void func_86B08CF4(void);
-extern void func_86B08E10(void);
-extern void func_86B08F20(void);
-extern void func_86B09380(void);
 extern s32 Fragment64_UpdateBounceAndConfirm(void *);
 extern s32 D_86B0D164;
 extern s32 func_87F02104(void);
@@ -709,7 +661,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern u8 D_86B17340[];
 extern u8 D_86B17364[];
 extern u8 D_87F15B70;
-extern void func_86B09834(void);
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 extern void func_800279C4(s32);
@@ -1222,7 +1173,6 @@ extern s32 func_8003EC54(s32 *);
 extern u16 D_80094904;
 extern void func_8003F210(void *, s32);
 extern void func_800279C4(s32);
-extern void func_86B0952C(void);
 s32 func_86B03228(s32 arg0, s32 arg1) {
     s32 i;
     if (D_86B178E0 != D_80094904) {
@@ -1313,7 +1263,6 @@ s32 func_86B03228(s32 arg0, s32 arg1) {
 
 #ifdef VERSION_US
 extern u8 D_86B16DA0[];
-void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3);
 extern s32 func_8003EC54(s32 *);
 s32 func_86B0355C(s32 arg0, u8 *arg1) {
     s32 idx = *(s32 *)(arg1 + 0x14);
@@ -1335,14 +1284,12 @@ s32 func_86B0355C(s32 arg0, u8 *arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z, w; } V16;
 extern void *D_87F119DC;
 extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 extern s32 D_86B17B44, D_86B17B48, D_86B17B4C;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern s32 func_86B05548(s32 *);
 extern f32 func_86B05738(f32);
 extern void func_86B04970(s32, s32, s32, s32, f32, f32, f32);
 extern void func_86B052BC(s32);
@@ -1704,7 +1651,6 @@ extern u8 D_86B0E9A0;
 extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 extern void func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
-extern void func_86B03628(void);
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F1DC(u8 *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
@@ -1807,7 +1753,6 @@ extern s32 D_86B0E188;
 extern s32 D_86B0E18C;
 extern s32 D_86B0E194;
 extern s32 D_86B0E198;
-extern void func_86B04870(void);
 
 
 
@@ -2046,7 +1991,6 @@ void func_86B05194(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86B05194(void);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
@@ -2120,7 +2064,6 @@ extern void func_8003F114(u8 *, s32, s32, s32);
 extern void ModelAnim_SetAnimation(u8 *, s32);
 extern s32 D_86B0E1A4;
 extern u8 D_86B13A68;
-extern void func_86B05428(void);
 void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
     u8 *object;
     u8 *base;
@@ -2194,7 +2137,6 @@ s32 func_86B05610(f32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_86B05610(f32 arg0);
 f32 func_86B05738(f32 arg0) { f32 angle = arg0;
     f32 limit = 6.2831855f;
     f64 step = 0.016;
@@ -2216,11 +2158,6 @@ extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern f32 func_86B080D4(f32 arg0, f32 arg1);
-extern f32 func_86B08120(f32 arg0, f32 arg1);
-extern s16 func_86B07D58(f32 arg0, f32 arg1);
-extern void func_86B07D94(s32 arg0, s32 arg1);
-extern void func_86B0BB24(s32 arg0);
 extern void func_8002781C(u16 resource_id, u8 mode, ...);
 extern s32 func_8003EC54(s32 *);
 extern u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
@@ -2854,8 +2791,6 @@ s16 func_86B07D58(f32 arg0, f32 arg1) {
 
 #ifdef VERSION_US
 /* mkdraft:func_86B07D94 begin */
-extern s32 func_86B08088(s16 arg0, s16 arg1);
-extern s16 func_86B07FB0(s16 arg0, s16 arg1, s16 arg2, s32 arg3);
 
 // Writes func_86B07FB0's result back over the s16 at 0xE8 of the arg0-th entry of
 // D_86B17A78. The step argument comes from the s32 state at 0x34 (indexed by arg0 * 4,
@@ -2922,7 +2857,6 @@ void func_86B07D94(s32 arg0, s32 arg1) {
 #endif
 
 #ifdef VERSION_US
-s32 func_86B08088(s16 arg0, s16 arg1);
 s16 func_86B07FB0(s16 arg0, s16 arg1, s16 arg2, s32 arg3) {
     s16 up;
     s16 upValue;
@@ -3059,7 +2993,6 @@ void func_86B08214(void)
 #ifdef VERSION_US
 extern void func_8003F210(void *, s32);
 extern void func_86B0B608(s32);
-extern void func_86B0B9A0(void);
 extern void func_87F00688(void);
 extern u8 D_86B17340[];
 extern u8 D_86B16DA0[];
@@ -3111,7 +3044,6 @@ void func_86B08978(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86B0B04C(void);
 // Reaches the state record through the in-unit sStateHead (as func_86B007D0
 // does): the stores alias the +0x284 counter and the 2-stores share one lui.
 void func_86B08B74(void) {
@@ -3151,8 +3083,6 @@ void func_86B08CEC(void) {
 }
 
 #ifdef VERSION_US
-extern void func_86B057B0(void);
-extern void func_86B081B4(void);
 extern void func_87F02684(void *);
 extern u8 D_86B0E9A0;
 extern u8 D_86B0EE60;
@@ -3187,7 +3117,6 @@ void func_86B08E08(void) {
 }
 
 #ifdef VERSION_US
-extern void func_86B057B0(void);
 extern void func_87F02684(void *);
 extern u8 D_86B0E9A0;
 extern u8 D_86B0EE60;
@@ -3221,7 +3150,6 @@ void func_86B08F18(void) {
 
 #ifdef VERSION_US
 extern void func_87F0C930(void *);
-extern void func_86B0B500(void);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 void func_86B08F20(void) {
     s32 i;
@@ -3385,7 +3313,6 @@ void func_86B09480(void) {
 #ifdef VERSION_US
 extern u8 D_86B17F30;
 extern s32 D_86B180D4;
-extern void func_86B09480(void);
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F1DC(u8 *);
 extern u8 * func_87F025B8(u8 *, void (*)(void));
@@ -3510,7 +3437,6 @@ void func_86B09834(void) {
 #define COL86B0990C(off) (*(s32 *)(D_86B17A78 + (off)))
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 extern u8 D_80094E38[];
-typedef struct { s32 w; } F61Col4;
 
 void func_86B0990C(void) {
     f32 inv;
@@ -4088,9 +4014,6 @@ void func_86B0BB24(s32 arg0) {
 
 #ifdef VERSION_US
 /* mkdraft:func_86B0BF2C begin */
-typedef struct {
-    s32 x[10];
-} Rec40;
 
 
 s32 func_86B0BF2C(u8 *arg0)

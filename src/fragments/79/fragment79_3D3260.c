@@ -1,34 +1,8 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z; } TrailVec3f;
-typedef struct {
-    u8 alpha;
-    f32 scale;
-    f32 angle;
-    TrailVec3f position;
-    TrailVec3f velocity;
-    f32 previous_scale;
-    f32 previous_angle;
-    TrailVec3f previous_position;
-    TrailVec3f previous_velocity;
-} TrailSample;
-typedef struct {
-    s16 active;
-    s16 age;
-    s16 lifetime;
-    s16 direction;
-    u8 color[3];
-    f32 scale;
-    f32 scale_limit;
-    f32 angle_step;
-    Vtx *vertices;
-    TrailVec3f anchor;
-    u8 unk28[12];
-    TrailSample samples[15];
-} TrailStream;
-extern f32 func_84109544(void);
 void FourStreamTrail_Init(void) {
     f32 scale;
     TrailStream *stream;

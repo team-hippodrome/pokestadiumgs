@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment84.h"
 
 
 #ifdef VERSION_US
@@ -226,24 +227,12 @@ void func_8FC00AC4(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u16 x;
-    u16 y;
-    s16 unk_04;
-    s16 unk_06;
-    s16 column;
-    s16 row;
-    s16 cursor;
-    s8 text[32];
-    u16 cap;
-} Fragment84TextEntryState;
 
 
 extern void func_80049628(s32, s32, s32);
 
 Fragment84TextEntryState D_8FC0C768;
 
-extern void func_8FC00B68(void);
 
 void func_8FC00B68(void) {
     Fragment84TextEntryState *state;
@@ -310,11 +299,6 @@ extern void BgStage_DrawFrame(void);
 extern void func_80008648(void);
 extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void func_8FC003F8(s16, s16, u16, u16, u8, u8, u8);
-extern void func_8FC00558(void);
-extern void func_8FC0069C(void);
-extern void func_8FC00774(void);
-extern void func_8FC00AC4(void);
-extern void func_8FC00B68(void);
 void func_8FC00E90(void) {
     BgStage_DrawFrame();
     if (D_8FC02830 == 2) {
@@ -409,7 +393,6 @@ M2C_UNK func_80054E48(M2C_UNK);                     /* extern */
 M2C_UNK func_80055948(M2C_UNK);                     /* extern */
 s32 func_8006218C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_80062304(s32);                         /* extern */
-void func_8FC00FF8(void *, volatile u8);
 extern M2C_UNK D_8FC0C2E5;
 extern M2C_UNK D_8FC0C468;
 extern M2C_UNK D_8FC0C4C1;
@@ -828,9 +811,6 @@ s32 func_8FC019B8(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8FC019B8(void);
-extern void func_8FC00B68(void);
-extern void func_8FC01530(void);
 extern void func_8FC01288(void);
 extern void func_800226C0(s32);
 s32 func_8FC01E28(void) {
@@ -884,12 +864,9 @@ void func_8FC01FBC(void) {
 }
 
 #ifdef VERSION_US
-extern void func_8FC01068(void);
-extern void func_8FC01408(void);
 extern void func_80060250(s32);
 extern void func_8FC01288(void);
 extern void func_800226C0(s32);
-extern void func_8FC015AC(void);
 void func_8FC01FC4(u8 *arg0) {
     switch (arg0[0]) {
     case 1:
@@ -963,7 +940,6 @@ void func_8FC02074(void) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_8FC01E28(void);
 extern void func_8FC01E9C();
 extern void func_8FC02074();
 void func_8FC02168(void) {
@@ -1055,8 +1031,6 @@ extern void StageFade_StartFromOpaque(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void Gfx_FreeDisplayListBuffers(void);
-extern void func_8FC02248(void);
-extern void func_8FC0231C(s32 arg0);
 s32 fragment84_main(s32 arg0, s32 arg1) {
     s32 sp24;
 

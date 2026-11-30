@@ -1,4 +1,5 @@
 #include "global.h"
+#include "66990.h"
 
 
 #ifdef VERSION_US

@@ -1,6 +1,7 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include <stdarg.h>
+#include "4CC20.h"
 
 
 #ifdef VERSION_US
@@ -29,11 +30,6 @@ extern u8* main_pool_set_func(u8*, s32, s32);
 extern s32 D_80097120;
 extern void Fragment_Load(s32, void *, void *);
 extern u8 D_81000000[];
-typedef struct TextureSelectionState {
-    /* 0x00 */ s16 index;
-    /* 0x02 */ s16 spacing;
-    /* 0x04 */ u8* texture;
-} TextureSelectionState;
 extern TextureSelectionState D_80128080;
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];

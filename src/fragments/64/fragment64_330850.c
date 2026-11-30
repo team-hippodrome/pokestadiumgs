@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -34,16 +35,6 @@ void func_87F0DC3C(u8 *arg0) { arg0[0x12] &= 0xFF7F; }
 /* mkdraft:func_87F0DC4C begin */
 extern f32 D_80088E50[];
 
-typedef struct State {
-  s32 value;
-  s32 unused;
-  s32 count;
-  s32 limit;
-  u8 index;
-  u8 mode;
-  u8 active : 1;
-  u8 other : 7;
-} State;
 
 
 

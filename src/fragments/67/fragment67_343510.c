@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment67.h"
 
 
 #ifdef VERSION_US
@@ -70,7 +71,6 @@ void func_82906CC8(s32 arg0) {
     }
 }
 
-extern void func_82906A2C(f32 *arg0, const f32 *arg1);
 void func_82906D64(s32 arg0) {
     if (arg0 == 0) {
         func_82906A2C(&D_82919D54, &D_82912394);
@@ -96,7 +96,6 @@ void func_82906DFC(s32 arg0) {
     }
 }
 
-extern void func_82906A2C(f32 *arg0, const f32 *arg1);
 void func_82906EC4(s32 arg0) {
     if (arg0 == 0) {
         func_82906A2C(&D_82919D70, &D_829123D8);
@@ -125,7 +124,6 @@ void func_82906F8C(s32 arg0) {
     }
 }
 
-extern void func_82906A2C(f32 *arg0, const f32 *arg1);
 void func_82907054(s32 arg0) {
     if (arg0 == 0) {
         func_82906A2C(&D_82919D8C, &D_8291243C);
@@ -151,22 +149,6 @@ void func_8290711C(s32 arg0) {
     }
 }
 
-typedef struct {
-    /* 0x00 */ u8 state; // 0 = reset counter, 1 = advancing, 2 = finished after frame 61
-    /* 0x01 */ u8 unk01;
-    /* 0x02 */ u8 frame; // passed to the seven interpolation steps in func_82907188
-    /* 0x03 */ u8 unk03;
-    /* 0x04 */ f32 f04; // D_82919D4C
-    /* 0x08 */ f32 f08; // D_82919D50
-    /* 0x0C */ f32 f0C, f10, f14, f18; // prim color for the center text
-    /* 0x1C */ f32 f1C, f20, f24;      // env color for the center text
-    /* 0x28 */ f32 f28, f2C, f30, f34; // prim color for the vertical pair
-    /* 0x38 */ f32 f38, f3C, f40;      // env color for the vertical pair
-    /* 0x44 */ f32 f44, f48, f4C, f50; // prim color for the horizontal pair
-    /* 0x54 */ f32 f54, f58, f5C;      // env color for the horizontal pair
-    /* 0x60 */ f32 f60, f64, f68;
-    /* 0x6C */ f32 f6C; // alpha of the top text
-} F67TextBlock;
 
 extern F67TextBlock D_82919D48;
 void func_82907188(void) {

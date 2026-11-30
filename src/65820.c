@@ -1,4 +1,5 @@
 #include "global.h"
+#include "65820.h"
 
 
 #ifdef VERSION_US
@@ -55,7 +56,6 @@ s16 func_80064CDC(void) {
 #endif
 
 #ifdef VERSION_US
-typedef s32 (*S1_FragmentEntry)(s32, s32);
 s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4) {
     s32 result;
     S1_FragmentEntry func;
@@ -85,7 +85,6 @@ extern void Display_ApplyPendingVideoMode(void);
 extern void Display_WaitForFrames(s32);
 extern void main_pool_pop_state(s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-extern void func_80064DF4(void);
 void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
     osViBlack(1U);
     GbTower_PowerOffAllPaks();

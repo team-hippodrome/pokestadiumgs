@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "6670.h"
 
 
 #ifdef VERSION_US
@@ -64,7 +65,6 @@ void Cont_StartReadInputs(void) { Cont_BlockEepromQueue(); osContStartReadData(&
 
 /* mkdraft:func_80005F0C begin */
 extern s32 osRecvMesg(OSMesgQueue *, OSMesg *, s32);
-extern void Cont_NoBlockEepromQueue(void);
 extern s32 GbPak_PollConnection();
 extern s32 func_80077424(OSContPad *);
 extern OSMesgQueue D_800CE100;
@@ -193,7 +193,6 @@ s32 func_800061EC(void) {
 
 extern u8 D_800CE119; s32 func_80006230(void) { return D_800CE119 != 0; }
 
-extern void Cont_NoBlockEepromQueue(void);
 s32 func_80006240(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {
@@ -237,8 +236,6 @@ extern void osSetEventMesg(OSEvent, OSMesgQueue *, OSMesg);
 extern s32 osContInit(OSMesgQueue *, u8 *, OSContStatus *);
 extern s32 osEepromProbe(OSMesgQueue *);
 extern OSMesgQueue D_800CE100;
-void Cont_InitEepromQueue(void);
-void Cont_InitEepromQueue(void);
 extern OSMesgQueue D_800CE100;
 
 u8 func_8000644C(void)

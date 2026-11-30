@@ -1,17 +1,11 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
 // 0x34-stride entry tables shared with the matched sibling func_8AF079FC
 // (unk_04 is the entry payload read via table[-1] after the materialized
 // decrement; the three tables are the switch's arg0 selections).
-struct unk_D_8AF27E30 {
-    u8 pad00[0x4];
-    s32 unk_04;
-    u8 pad08[0xC];
-    s32 unk_14;
-    u8 pad18[0x1C];
-};
 extern struct unk_D_8AF27E30 D_8AF27E30[];
 extern struct unk_D_8AF27E30 D_8AF28274[];
 extern struct unk_D_8AF27E30 D_8AF284E4[];
@@ -47,12 +41,6 @@ void func_8AF07960(s16 arg0, s16 arg1) {
  * (offsets 7*0x44 and 12*0x44 past D_8AF279F0). See func_8AF220E8, which
  * selects the same three tables and records their entry counts (7/5/4).
  * //@src/fragments/44/fragment44_20F140.c */
-struct unk_D_8AF279F0 {
-    u8 pad00[0x10];
-    s32 unk_10;
-    s32 unk_14;
-    u8 pad1C[0x2C];
-};
 extern struct unk_D_8AF279F0 D_8AF279F0[];
 extern struct unk_D_8AF279F0 D_8AF27BCC[];
 extern struct unk_D_8AF279F0 D_8AF27D20[];
@@ -91,9 +79,6 @@ void func_8AF07A90(void) {
 /* mkdraft:func_8AF07AAC begin */
 extern s32 D_8AF2BDCC;
 extern u8 *D_8AF2BDD8;
-extern void func_8AF05C10(void *);
-extern s32 func_8AF05E94(void *);
-extern void func_8AF05EE0(void *);
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 
@@ -147,7 +132,6 @@ void func_8AF07AAC(s32 arg0)
 
 extern u8 *D_8AF2BDD8;
 extern void func_8AC007FC(void);
-extern s32 func_8AF065DC(void *);
 // Returns the next value for the state D_8AF2BA6C: func_8AF00B74 calls this from
 // its switch on D_8AF2BA6C, and func_8AF00D90 starts a transition when the
 // returned value differs from D_8AF2BA6C.

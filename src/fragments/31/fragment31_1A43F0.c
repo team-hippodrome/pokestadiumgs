@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -14,16 +15,9 @@ void func_88231170(void) {
     (*(s32 *)((u8 *)(*D_882345F4) + (0xC))) = 1;
 }
 
-typedef struct {
-    s8 unk_00;
-    s8 unk_01;
-    u16 unk_02;
-} unk_func_882313A4;
 extern Gfx *D_800D0510;
 extern unk_func_882313A4 *D_882349D0;
-extern void func_88230D80(s16 *, s16 *);
 extern s16 D_8800EF58;
-extern u8 func_882002F8(u8 *, u8 *);
 extern void func_88800EC8(s32);
 extern void func_88800D34(s32);
 extern void func_88800DC0(s32, u8);
@@ -69,7 +63,6 @@ void func_882311B8(void) {
 extern unk_func_882313A4 *D_882349D0;
 extern void *D_8800EF54;
 extern void D_88000E4C(void);
-extern void func_882311B8(void);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern void *Util_Malloc(s32);
 

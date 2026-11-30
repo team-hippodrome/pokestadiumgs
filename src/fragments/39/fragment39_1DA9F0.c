@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment39.h"
 
 
 #ifdef VERSION_US
@@ -44,7 +45,6 @@ s32 func_88A0083C(u8 *arg0) {
 }
 
 extern s32 func_8800005C(void);
-extern s32 func_88A0083C(u8 *arg0);
 s32 func_88A008CC(arg0)
 u8 *arg0;
 {

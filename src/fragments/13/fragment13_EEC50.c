@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment13.h"
 
 
 #ifdef VERSION_US
@@ -16,40 +17,13 @@
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F40.s")
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/13/fragment13_EEC50/D_82408F78.s")
 
-struct Fragment13GroupItem {
-    u8 opaque[6];
-    s16 labelIndex;
-    s16 id;
-    s16 value;
-};
 
-struct Fragment13MotionVector {
-    f32 x, y, z;
-};
 
-struct Fragment13GroupAnchor {
-    f32 x, y, z;
-    u8 opaque[16];
-    struct Fragment13MotionVector eye;
-    struct Fragment13MotionVector target;
-    struct Fragment13GroupItem *items;
-    s16 defaultValue;
-    u16 count;
-};
 extern struct Fragment13GroupAnchor D_82407370[];
 
 /* The item-pointer field repeats at the anchor record's 0x3C-byte stride. */
-struct Fragment13GroupItemSpan {
-    struct Fragment13GroupItem *items;
-    u8 rest[56];
-};
 extern struct Fragment13GroupItemSpan D_824073A4[];
 
-struct Fragment13GroupedList {
-    s16 entries[128];
-    s16 counts[8];
-    s16 starts[8];
-};
 
 extern Gfx *D_800D0510;
 void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, f32 arg6, f32 arg7) {
@@ -320,7 +294,6 @@ void func_8240227C(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_8004D1FC(u8 *);
-extern void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, f32 arg6, f32 arg7);
 extern s32 func_81600DA8(void *, void *);
 extern Gfx * D_800D0510;
 void Fragment13_DrawTintedPanel(void *context, s32 x_center, s32 y_center, u16 *size, void *selector, f32 amount, u8 *color) {
@@ -419,8 +392,6 @@ s32 Fragment13_GetGroupedItemLabel(struct Fragment13GroupedList *arg0, s32 arg1,
 }
 
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
-extern void func_824027F4(void *arg0, s32 x_center, s32 y_center, u16 *size, void *arg4, f32 amount);
-extern s32 func_824029E4(s32 arg0, s16 arg1);
 void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
     void *context = arg0;
     s32 y;
@@ -457,18 +428,13 @@ void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, 
     }
 }
 
-struct Fragment13Rgb { u8 r, g, b; };
 extern struct Fragment13Rgb D_82407870;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 extern s32 func_81600DA8(void *, void *);
-extern void func_82401198(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void Fragment13_DrawTintedPanel(void *context, s32 x_center, s32 y_center, u16 *size, void *selector, f32 amount, u8 *color);
-extern s32 func_824029E4(s32 arg0, s16 arg1);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern Gfx * D_800D0510;
@@ -530,10 +496,8 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
     }
 }
 
-struct Fragment13GroupCountSpan { u16 count; u8 rest[58]; };
 extern struct Fragment13GroupCountSpan D_824073AA[];
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
-extern void func_824027F4(void *arg0, s32 x_center, s32 y_center, u16 *size, void *arg4, f32 amount);
 void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 end, s32 start, f32 progress) {
     f32 pulse;
     f32 animated_y;
@@ -744,10 +708,6 @@ void func_82404150(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern void func_82403F58(void);
-extern void func_82404000(void);
-extern void func_824040A8(void);
-extern void func_82404150(void);
 void func_824041F8(void) {
     func_82403F58();
     func_82404000();
@@ -897,14 +857,6 @@ void Fragment13_UpdateConfirmationDialog(u8 *arg0, void *arg1) {
     }
 }
 
-struct Fragment13DialogView {
-    s16 x, y, width, height;
-    s32 title, leftLabel, rightLabel;
-    s32 leftImage, rightImage;
-    f32 phase;
-    s8 selected;
-    u8 state;
-};
 extern s32 func_81600DA8(void *, void *);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_8004989C(s32);
@@ -1006,14 +958,6 @@ void Fragment13_InitAvailableGroupedList(struct Fragment13GroupedList *arg0, s32
     }
 }
 
-struct Fragment13GroupSelection {
-    u8 prefix[0x54];
-    struct Fragment13GroupedList list;
-    u8 gap[0x1C];
-    s32 handle;
-    s32 current[8];
-    s32 previous[8];
-};
 
 s32 Fragment13_HasSelectionChanges(struct Fragment13GroupSelection *arg0) {
     s32 i;
@@ -1145,7 +1089,6 @@ void func_8240504C(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_824050A8 begin */
-f32 func_82403F10(void);
 
 
 void func_824050A8(void *arg0, f32 arg1)
@@ -1211,15 +1154,7 @@ void func_824054E4(u8 *arg0, u8 *arg1, u8 *arg2, f32 arg3) {
 
 
 /* mkdraft:func_82405718 begin */
-typedef struct {
-    u32 words[12];
-} Fragment13KeyframeColor;
 
-typedef struct {
-    Fragment13KeyframeColor color;
-    s32 start;
-    s32 end;
-} Fragment13ColorKeyframe;
 
 extern Fragment13ColorKeyframe D_82408F40[];
 extern Fragment13ColorKeyframe D_82408F78[];
@@ -1356,16 +1291,6 @@ void func_82405BAC(s32 arg0, void *arg1) {
     }
 }
 
-struct Fragment13CameraState {
-    u8 prefix[0x174];
-    struct Fragment13MotionVector eye;
-    struct Fragment13MotionVector target;
-    u8 gap[0x50];
-    s32 group;
-    u8 gap1[0x18];
-    f32 offsetX;
-    f32 offsetZ;
-};
 extern struct Fragment13MotionVector D_82408F20;
 extern struct Fragment13MotionVector D_82408F2C;
 
@@ -1392,41 +1317,8 @@ void Fragment13_ResetGroupCamera(struct Fragment13CameraState *arg0) {
 }
 
 extern void func_8005D9E0(s32, void *);
-extern s32 Fragment13_FindNearestGroup(struct Fragment13MotionVector *);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_80006158(void);
-extern void func_82405718(void *, void *);
-struct Fragment13GroupState {
-    u8 prefix[0x54];
-    struct Fragment13GroupedList list;
-    struct Fragment13MotionVector eye;
-    struct Fragment13MotionVector target;
-    s32 field18C;
-    s32 handle;
-    s32 current[8];
-    s32 previous[8];
-    s32 end;
-    s32 start;
-    s32 group;
-    s32 previousGroup;
-    s32 state;
-    s32 targetState;
-    s32 previousState;
-    s32 selected;
-    s32 field1F4;
-    f32 offsetX;
-    f32 offsetZ;
-    f32 timer;
-    f32 transition;
-    f32 selectionTimer;
-    s32 idle;
-    s32 dirty;
-    s32 field214;
-    s8 name[16];
-    u8 panel[0x24];
-};
-extern void func_8240429C(u8 *arg0);
-extern void func_8240504C(void *arg0, s32 arg1);
 void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s32 arg2, s32 arg3) {
     s32 i;
     struct Fragment13MotionVector *target;
@@ -1510,7 +1402,6 @@ s32 Fragment13_StepVectorToward(struct Fragment13MotionVector *arg0, struct Frag
 extern s32 func_82404AE8(void *);
 extern s32 func_82407170(void *);
 extern void func_82405F8C(void *, void *, f32);
-extern f32 func_82403F10(void);
 extern u8 D_800CE050[];
 
 // Per-frame mover for one fragment-13 record. The mode buttons at
@@ -1693,7 +1584,6 @@ void func_8240641C(void *arg0) {
 /* mkdraft:func_8240641C end */
 
 extern void func_800226C0(s32 arg0, ...);
-extern f32 func_82403F10(void);
 extern s32 func_824048A0(void *arg0, s32 arg1);
 extern s32 MathUtil_Random16(void);
 
@@ -1814,8 +1704,6 @@ void func_82406560(void *arg0)
 
 extern void Fragment13_DrawScrollIndicatorPanel(void *, void *, f32, s16, f32, s32, s32, s32);
 extern void Fragment13_DrawPageIndicatorPanel(void *, s32, f32, s32, s32, f32);
-extern f32 func_82407088(void *arg0);
-extern f32 Fragment13_GetInterpolatedListPosition(void *);
 void Fragment13_UpdateGroupListTransition(void *arg0, void *arg1) {
     f32 factor;
 
@@ -1854,8 +1742,6 @@ void Fragment13_UpdateGroupListTransition(void *arg0, void *arg1) {
 }
 
 extern void func_824050A8(void *, f32);
-extern void func_82406060(void *);
-extern void func_8240641C(void *);
 extern void func_82406560(void *);
 void Fragment13_UpdateGroupScene(u8 *arg0, void *arg1) {
     s32 changed;

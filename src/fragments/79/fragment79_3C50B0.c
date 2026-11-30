@@ -1,20 +1,8 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u8 flags;
-    u8 moves[4];
-    u8 unk_05[6];
-    u8 unk_0B;
-    u8 unk_0C[2];
-    u16 attack, defense, speed, special_attack, special_defense;
-} MoveStatRecord;
-typedef struct {
-    u8 flags, phase, unk_02, moves[4], unk_07;
-    u16 attack, defense, speed, special_attack, special_defense;
-    MoveStatRecord records[12];
-} MoveStatSide;
 extern u8 *D_841951F8[];
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];

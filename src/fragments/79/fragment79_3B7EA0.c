@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
@@ -7,11 +8,7 @@ const char D_8418B780[] = "maxHitWaza = %11s\n";
 const char D_8418B794[] = "now %11s atk %d dmg %d aph %d dph %d\n";
 const char D_8418B7BC[] = "candidate %11s atk %d dmg %d maph %d mdph %d val %d\n";
 const char D_8418B7F4[] = "change to %11s %3d\n";
-extern void func_84149400(void);
 extern void func_8414C18C(void);
-extern void func_8414BEB0(void);
-extern void func_84156814(void);
-extern void func_8414C4AC(void);
 void func_84148610(void) {
     func_84149400();
     func_8414C18C();
@@ -20,18 +17,13 @@ void func_84148610(void) {
     func_8414C4AC();
 }
 
-extern void func_84155A1C(void);
 extern void func_84154948(u8);
-extern void func_84148610(void);
 void func_84148650(u8 arg0) {
     func_84155A1C();
     func_84154948(arg0);
     func_84148610();
 }
 
-extern void func_84154AD4(void);
-extern void func_84156510(void);
-extern void func_8414BEE8(void);
 void func_84148680(void) {
     func_84154AD4();
     func_84156510();
@@ -41,7 +33,6 @@ void func_84148680(void) {
 extern u8 *func_84154B30(u8);
 extern s32 func_84156618(u8, u8, u8);
 extern s32 func_800630C0(u8);
-extern u8 func_84149424(void);
 
 s32 func_841486B0(u8 arg0, u8 arg1) {
     s32 v1;
@@ -69,19 +60,8 @@ s32 func_841486B0(u8 arg0, u8 arg1) {
     return v1;
 }
 extern u8 *func_84154B64(u8);
-extern u8 *func_84154B0C(void);
 extern void func_8414A180(void *, u8, u8);
-extern void func_8414A144(u8 *);
-typedef struct {
-    u8 unk_00[2];
-    u8 effect;
-    u8 unk_03;
-    u8 unk_04[8];
-    s32 amount;
-    u8 unk_10[0x10];
-} Calc_841487A8;
 extern void func_84149D54(void *, u8, u8);
-extern void func_84149D0C(void *);
 extern s32 BattleRecord_HasMove(u8 *, u8);
 void func_841487A8(u8 *arg0) {
     u8 side;
@@ -169,7 +149,6 @@ void func_841487A8(u8 *arg0) {
 }
 
 extern u8 *func_84154B64(u8);
-extern void func_841487A8(u8 *);
 extern s32 func_800643CC(s32, s32, s32);
 void func_84148A4C(u8 *arg0) {
     s32 i;
@@ -187,7 +166,6 @@ void func_84148A4C(u8 *arg0) {
 }
 
 extern u8 *D_84195208[];
-extern void func_841487A8(u8 *);
 void func_84148AC8(u8 *arg0) {
     s32 i;
 
@@ -198,7 +176,6 @@ void func_84148AC8(u8 *arg0) {
 }
 
 extern u8 *func_841565E0(s32);
-extern void func_841487A8(u8 *);
 void func_84148B40(u8 *arg0) {
     s32 i = 0;
     while (i != 4) {
@@ -211,7 +188,6 @@ void func_84148B40(u8 *arg0) {
     }
 }
 
-extern u8 *func_84154B0C(void);
 extern u8 *D_841951F8[];
 u8 func_84148BB4(u8 arg0) {
     u8 index;
@@ -239,7 +215,6 @@ u8 func_84148BB4(u8 arg0) {
 
 /* mkdraft:func_84148C74 begin */
 extern void _bzero(void *, s32);
-extern u8 func_84155D5C(u8 arg0, u8 arg1, u8 arg2);
 
 
 s32 func_84148C74(u8 arg0) {
@@ -279,21 +254,15 @@ s32 func_84148C74(u8 arg0) {
 /* mkdraft:func_84148C74 end */
 
 extern u8 *D_841951F8[];
-extern u8 *func_84154B0C(void);
-extern void BattleState_PushSnapshot(void);
 extern void _bzero(void *, s32);
-extern void func_84148A4C(u8 *);
 extern u8 func_80062CE0(u8);
 extern s32 func_84156800(u8 *, s32);
 extern void func_84149D54(void *, u8, u8);
-extern void func_84149D0C(void *);
 extern void func_841485A4(u8 *, u16, u16);
 extern void func_84154820(u8, u8);
 extern u32 func_8003570C(void);
 extern void func_841557B0(void);
 extern u8 *D_84195200[];
-typedef struct { s64 unk0; u8 pad8[4]; s32 dmg; u8 pad10[4]; u8 *unk_14; } F84148D54_Ctx;
-typedef struct { u8 b[0xCC]; } F84148D54_Rec;
 void func_84148D54(u8 arg0) {
     u8 m;
     u8 r3;
@@ -463,7 +432,6 @@ void func_84149400(void) {
 
 u8 func_84149424(void) { return D_8419D7B2; }
 
-typedef struct Fragment79DamageContext { u8 unk_00, unk_01; u8 effect, power, type, level; u8 unk_06, unk_07; u16 attack, defense; s32 damage; u8 *attacker, *defender; u8 *unk_18; u8 *unk_1C; } Fragment79DamageContext;
 
 // Loads the attack and defense stats for the damage formula: types below 20 use the
 // Attack/Defense words at attacker + 0x36 and defender + 0x38, the others the Special
@@ -592,11 +560,6 @@ void func_841497E8(void *arg0) {
     }
 }
 
-typedef struct unk_D_841951F0_9D4 {
-    u8 unk_00[0x40];
-    u32 unk_40_31 : 4;
-    u32 unk_40_27 : 1; // Gates effect 41 in func_84149928.
-} unk_D_841951F0_9D4;
 
 extern u8 *D_841951F0;
 
@@ -636,8 +599,6 @@ void func_84149928(void *arg0) {
         return;
     }
 }
-extern void func_8414978C(u8 *);
-extern void func_841496C0(u8 *);
 void func_84149A50(void *arg0) {
     u8 *value;
     value = arg0;
@@ -728,11 +689,6 @@ void func_84149C70(void *arg0) {
     *(s32 *)(value + 0xC) = (s32)((f64)*(s32 *)(value + 0xC) * D_8418B9A0);
 }
 
-extern void func_841497E8(void *);
-extern void func_84149928(void *);
-extern void func_84149A50(void *);
-extern void func_84149C70(void *);
-extern void func_84149AC8(void *);
 void func_84149D0C(void *arg0) {
     func_841497E8(arg0);
     func_84149928(arg0);
@@ -743,7 +699,6 @@ void func_84149D0C(void *arg0) {
 
 /* mkdraft:func_84149D54 begin */
 extern void _bzero(void *, s32);
-extern u8 *func_84154B0C(void);
 extern s32 *func_8414A3A0(u8);
 extern s8 func_80062D20(u8);
 extern s8 func_80062D5C(u8);
@@ -905,8 +860,6 @@ void func_8414A0C8(u8 *arg0) {
     }
 }
 
-extern void func_8414A0C8(u8 *);
-extern void func_84149FB8(u8 *);
 void func_8414A144(u8 *arg0) {
     if (arg0[1] == 0x26) {
         func_8414A0C8(arg0);
@@ -915,7 +868,6 @@ void func_8414A144(u8 *arg0) {
 }
 
 /* mkdraft:func_8414A180 begin */
-extern u8 *func_84154B0C(void);
 extern s8 func_80062D20(u8);
 extern s8 func_80062DD4(u8);
 

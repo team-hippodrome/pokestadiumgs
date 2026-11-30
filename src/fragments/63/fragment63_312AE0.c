@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -461,7 +462,6 @@ void func_87E0FFA0(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E10094 begin */
-extern void func_87E0FFA0(void *arg0, s32 arg1);
 extern u32 D_87E1EBB8;
 
 void func_87E10094(s32 arg0, void *arg1) {
@@ -487,7 +487,6 @@ void func_87E10094(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_87E10094 end */
 
-extern void func_87E0FFA0(void *arg0, s32 arg1);
 extern u32 D_87E1EBB8;
 void func_87E10154(s32 arg0, void *arg1) {
     s32 value = -1;
@@ -511,7 +510,6 @@ void func_87E10154(s32 arg0, void *arg1) {
 
 }
 
-extern void func_87E0FFA0(void *arg0, s32 arg1);
 extern u32 D_87E1EBB8;
 void func_87E10214(s32 arg0, void *arg1) {
     s32 value = -1;
@@ -625,7 +623,6 @@ void func_87E10628(void) { func_8004C8C0(0x164); func_8004C8C0(0x165); func_8004
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_87E0F33C(void);
 
 void func_87E10670(void) {
     u8 *entry;
@@ -655,7 +652,6 @@ void func_87E1078C(void) {
 }
 
 extern s32 main_pool_get_available(void);
-typedef struct S1_MemoryBlock S1_MemoryBlock;
 extern u8 *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
 extern void *process_geo_layout(S1_MemoryBlock *, void *);
@@ -686,7 +682,6 @@ void func_87E107B4(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x314) = (s32)sp20;
 }
 
-typedef struct TreeNode_80050428 TreeNode_80050428;
 void *func_87F0AB08(TreeNode_80050428 *, s32, void (*)(s32, u8 *), void *);
 extern void func_87E0F74C(s32, void *);
 
@@ -843,7 +838,6 @@ void func_87E10E64(s32 arg0) {
 
 }
 
-extern void func_87E1078C(void);
 extern u32 D_87E1EBB8;
 void func_87E10EA8(s32 arg0) { if (arg0 >= -1 && arg0 < 50) { s32 sentinel = 5; s32 current = *(s32 *)((u8 *)(u32)D_87E1EBB8 + 0xC); if (arg0 != current) { if (arg0 == sentinel) { if (sentinel == current) { sentinel = current; } else { func_87E10670(); } } else { func_87E1078C(); } *(s32 *)((u8 *)(u32)D_87E1EBB8 + 0xC) = arg0; func_87E0F170(); } } }
 
@@ -937,11 +931,6 @@ void func_87E1142C(void) {
     func_8004C4B0(50);
 }
 
-extern void func_87E10B30(void);
-extern void func_87E0F170(void);
-extern void func_87E10628(void);
-extern void func_87E113C8(void);
-extern void func_87E1142C(void);
 extern u32 D_87E1EBB8;
 void func_87E1144C(s32 arg0, s32 arg1) {
     D_87E1EBB8 = (u32)arg0;
@@ -972,7 +961,6 @@ void func_87E1144C(s32 arg0, s32 arg1) {
     func_87E0F170();
 }
 
-extern void func_87E105FC(void *arg0, u8 arg1);
 s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec) {
     s32 done = 0;
     s32 i = 0;
@@ -1006,9 +994,6 @@ s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec) {
 }
 
 /* mkdraft:func_87E1162C begin */
-void func_87E0FBB4(s32 arg0, u8 *arg1, u32 arg2, u32 arg3);
-void func_87E0FC90(s32 arg0, u8 *arg1, void *arg2, u32 arg3, u32 arg4);
-void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4);
 
 
 
@@ -1121,7 +1106,6 @@ void func_87E11924(s32 arg0) {
 
 }
 
-extern void func_87E1162C(s32 *, s32 *, s32 *);
 extern s32 func_87E11534(s32, s32, u8 *, u8, u8);
 extern void func_87E11850(s32);
 extern void func_87E11924(s32);
@@ -1264,26 +1248,8 @@ void func_87E11E18(s32 arg0, s32 arg1) {
     func_87E11E48(&D_80126420, arg0, arg1);
 }
 
-typedef struct unk_func_87E11E48_record {
-    s32 unk_00;
-    u8 unk_04[136];
-    s32 unk_8C;
-    u8 *unk_90;
-    s32 unk_94;
-} unk_func_87E11E48_record;
-typedef struct unk_func_87E11E48_item {
-    u8 unk_00[56];
-    unk_func_87E11E48_record *unk_38;
-    u8 unk_3C[336];
-} unk_func_87E11E48_item;
 // Allocator state layout and interface.
 //@src/3A00.c
-typedef struct {
-    s32 freeSpace;
-    s32 listHeadL;
-    s32 listHeadR;
-    s32 prev;
-} MainPoolState;
 extern s32 MainPool_AllocAligned(MainPoolState *, s32, s32);
 extern s32 func_87F08E3C(void *, s32);
 
@@ -1313,7 +1279,6 @@ void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern void func_87E11CC0(void);
 void *func_87E12070(void *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
     void *temp_a0;

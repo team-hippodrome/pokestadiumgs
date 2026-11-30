@@ -1,4 +1,5 @@
 #include "global.h"
+#include "4420.h"
 
 
 #ifdef VERSION_US
@@ -6,17 +7,6 @@ u16 Jpeg_ReadBigEndianU16(const u8 *arg0) {
     return (u16)((arg0[0] << 8) | arg0[1]);
 }
 
-typedef struct S1_JpegMarkerState4420 {
-    u8 chromaSubsamplingMode;
-    u8 hasRestartMarkers;
-    u8 pad02[2];
-    s16 width;
-    s16 height;
-    u8 *quantization_table;
-    u8 *huffman_table;
-    u8 *start_of_frame;
-    u8 *start_of_scan;
-} S1_JpegMarkerState4420;
 void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
     s32 temp_v0_2;
     s32 var_s2;
@@ -72,13 +62,6 @@ void func_80003838(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
     arg0->height = (arg0->start_of_frame[1] << 8) | arg0->start_of_frame[2];
 }
 
-typedef struct S1_UnkStruct80001380jpeg {
-    OSMesg mesg;
-    OSMesgQueue queue;
-    u16 state;
-    u16 notifyFlag;
-    OSTask task;
-} S1_UnkStruct80001380jpeg;
 
 void func_800039C8(S1_UnkStruct80001380jpeg *arg0, void *arg1) {
     arg0->task.t.type = 4;
@@ -334,11 +317,6 @@ s32 func_800040C4(u8 *arg0) {
 }
 
 // Header of a "PRESJPEG" file, identified by func_800042C0 and func_80004458.
-typedef struct PresJpegHeader {
-    /* 0x00 */ u32 magic[2]; // 'PRES', 'JPEG'
-    /* 0x08 */ s32 dataOffset; // offset of the JPEG data from the header start
-    /* 0x0C */ s32 outputSize; // decode buffer size before the 0x100 margin func_800040C4 adds
-} PresJpegHeader;
 
 // Decodes the JPEG data of `file` into a new buffer and returns it, or 0 on failure.
 // With pool == NULL the buffer comes from main_pool_alloc on `side` (0 = low end,
@@ -558,7 +536,6 @@ void func_800047B0(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
 }
 
 #define RELOCATIONS_SIZE 1
-typedef void (*S1_ret_func_80004454)(void);
 S1_ret_func_80004454 Fragment_Load(s32 arg0, u8* romStart, u8* romEnd) {
     void* addr = func_800042C0(romStart, romEnd, 0, 0);
 
@@ -642,7 +619,6 @@ void func_800049B8(void) {
 struct S1_BinArchive;
 struct S1_BinArchiveFile4420;
 extern u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
-extern u8 * func_80004458(s32 arg0, u8 *arg1, u8 *arg2);
 u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_BinArchiveFile4420 *arg2) {
     UNUSED s32 pad;
     u8 *start;
@@ -658,12 +634,6 @@ u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_
     return result;
 }
 
-typedef struct S1_BinArchiveFile4420 {
-    u32 offset;
-    u32 size;
-    u32 cachedPtr;
-    u32 pad;
-} S1_BinArchiveFile4420;
 extern u8 *func_800049D8(S1_MainPoolState *, S1_BinArchive *, S1_BinArchiveFile4420 *);
 u8 *func_80004A40(poolState, archive, file_number)
 S1_MainPoolState *poolState;
@@ -705,8 +675,6 @@ void func_80004B78(void) {
     func_80004A40();
 }
 
-typedef struct { u32 offset; u32 size; s32 cachedPtr; u32 pad; } BinFile;
-typedef struct { u32 raw0; u32 romStart; u32 total_size; u32 num_files; BinFile files[1]; } BinArchive;
 s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number) {
     s32 result = 0;
     if ((u32)file_number < archive->num_files) result = archive->files[file_number].cachedPtr;

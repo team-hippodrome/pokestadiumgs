@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -11,12 +12,6 @@ void func_88229110(void) {
     D_880068B8 = 0;
 }
 
-typedef struct {
-    u8 unused[0x1AC];
-    u8 selected;
-    u8 padding[7];
-    void (*callback)(void);
-} Cleanup_88229138;
 extern s32 D_880068B4;
 extern void func_88001900(void);
 extern void Util_Free(s32);
@@ -42,29 +37,11 @@ extern s32 func_8005A228(s8);
 extern void func_800226C0(s32);
 extern void func_88004990(u8, s32);
 extern void func_88002720(void *, u16, void *);
-extern s32 func_88201048(void);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8004C874(s32, s32);
 extern s32 func_800472B8(s32);
 extern s32 Envelope_Advance(void *);
 
-typedef struct {
-    /* 0x000 */ void *unk_00;
-    /* 0x004 */ s16 unk_04;
-    /* 0x006 */ s16 unk_06;
-    /* 0x008 */ s32 unk_08;
-    /* 0x00C */ s32 unk_0C;
-    /* 0x010 */ s32 unk_10;
-    /* 0x014 */ u8 unk_14[6];
-    /* 0x01A */ s16 unk_1A;
-    /* 0x01C */ u8 unk_1C[0x1AC - 0x1C];
-    /* 0x1AC */ u8 unk_1AC;
-    /* 0x1AD */ u8 unk_1AD;
-    /* 0x1AE */ u8 unk_1AE;
-    /* 0x1AF */ s8 unk_1AF;
-    /* 0x1B0 */ s8 unk_1B0;
-    /* 0x1B1 */ s8 unk_1B1;
-} unk_D_882348B0;
 
 // Every field access re-reads the global D_882348B0 rather than caching the
 // pointer in a local: the calls in this function may replace the object.

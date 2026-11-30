@@ -1,20 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment83.h"
 
 // Shuffle-order state at 0x82C05E80 (file-scope bss, pinned by
 // linker_scripts/us/datamig_bss.ld). order[] holds slot ids 1..251.
-typedef struct Fragment83OrderState {
-    /* 0x000 */ u8 unk_000;
-    /* 0x001 */ u8 unk_001;
-    /* 0x002 */ u8 unk_002;
-    /* 0x003 */ u8 unk_003;
-    /* 0x004 */ s16 unk_004;
-    /* 0x006 */ s16 unk_006;
-    /* 0x008 */ s16 unk_008;
-    /* 0x00A */ u8 unk_00A[0x42];
-    /* 0x04C */ u8 order[0xFC];
-    /* 0x148 */ u8 unk_148[4];
-} Fragment83OrderState; // size = 0x14C
 
 static Fragment83OrderState D_82C05E80;
 
@@ -106,7 +95,6 @@ void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 
 #ifdef VERSION_US
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00444(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if ((arg2 < 0x20) || (arg3 < 0x20)) return;
     func_82C003BC(0x101, 4);
@@ -121,7 +109,6 @@ void func_82C00444(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 
 #ifdef VERSION_US
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00624(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     if (arg2 < 6 || arg3 < 6) return;
     func_82C003BC(0x101,5);
@@ -132,7 +119,6 @@ void func_82C00624(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 
 #ifdef VERSION_US
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 void func_82C00804(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     u16 scale;
 
@@ -176,9 +162,6 @@ void func_82C00A70(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 #endif
 
 #ifdef VERSION_US
-extern void ParticleGfx_SetPrimColor_fragment83(u8 r, u8 g, u8 b, u8 a);
-extern void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
-extern void func_82C00A70(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 extern Gfx* D_800D0510;
 void func_82C00AE8(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
     s16 temp0;
@@ -197,28 +180,9 @@ void func_82C00AE8(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
 extern Gfx D_80094DE0[];
 
 // Screen rectangle read by func_82C002B8 (scissor) as four s16 values.
-typedef struct unk_D_82C04C38_rect {
-    /* 0x0 */ s16 x;
-    /* 0x2 */ s16 y;
-    /* 0x4 */ s16 width;
-    /* 0x6 */ s16 height;
-} unk_D_82C04C38_rect; // size = 0x8
 
-typedef struct unk_D_82C04C38_entry {
-    /* 0x000 */ unk_D_82C04C38_rect rect;
-    /* 0x008 */ u8 unk_008[452];
-} unk_D_82C04C38_entry; // size = 0x1CC
 
 // Menu state at D_82C04C38. D_82C04C44..D_82C04C4A are the four fields of panelRect.
-typedef struct unk_D_82C04C38 {
-    /* 0x000 */ u8 unk_000;
-    /* 0x001 */ u8 mode;
-    /* 0x002 */ s8 row;
-    /* 0x003 */ u8 unk_003[9];
-    /* 0x00C */ unk_D_82C04C38_rect panelRect;
-    /* 0x014 */ u8 unk_014[0x200];
-    /* 0x214 */ unk_D_82C04C38_entry entries[1];
-} unk_D_82C04C38;
 
 // Draws the panel background for the current menu mode: scissor to a rectangle, run display list
 // D_80094DE0, then fill an inset rectangle in the RGB color at D_82C04918 (func_82C0012C).
@@ -275,16 +239,6 @@ extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 
 // One page of the 6x6 grid drawn by func_82C00F20. Pages follow D_82C05E80 in .bss
 // (0x148 + page * 0x4B28); func_82C00F20 draws six consecutive pages, wrapping after 6.
-typedef struct Fragment83GridPage {
-    /* 0x0000 */ u32 used;      // zero: the page's cell images and labels are skipped
-    /* 0x0004 */ u8 mask;       // bit n set: column n uses fill color D_82C04918 (if slot[n] != 0)
-    /* 0x0005 */ u8 slot[6];    // passed to func_800647C8 for each column's label
-    /* 0x000B */ u8 unk_00B;
-    /* 0x000C */ u16 ids[6];    // per-column image id, loaded into tex[n] by func_8004D878
-    /* 0x0018 */ u16 loaded[6]; // id currently held in tex[n]
-    /* 0x0024 */ u8 unk_024[4];
-    /* 0x0028 */ u8 tex[6][0xC80];
-} Fragment83GridPage; // size = 0x4B28
 
 #define FRAGMENT83_GRID_PAGE(page) ((Fragment83GridPage *)((u8 *)&D_82C05E80 + 0x148 + (page) * 0x4B28))
 
@@ -507,8 +461,6 @@ void func_82C01E24(void) {
 
 #ifdef VERSION_US
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_82C00078(u8 *arg0, u8 arg1);
-extern void func_82C003BC(u16 arg0, u16 arg1);
 extern Gfx* D_800D0510;
 void func_82C01E98(void) {
     s32 i;
@@ -538,7 +490,6 @@ void func_82C01E98(void) {
 
 #ifdef VERSION_US
 extern u8 D_80094E38[];
-extern void func_82C003F8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void func_82C01FE4(void) {
     if ((D_82C04C39 == 1) || (D_82C04C39 == 2) || (D_82C04C39 == 4)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -676,7 +627,6 @@ void func_82C02390(void *arg0, void *arg1, s8 arg2) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { s32 a; s32 b; } Blob8;
 
 
 
@@ -881,7 +831,6 @@ void func_82C02950(void) {
 
 #ifdef VERSION_US
 extern void func_800226C0(s32);
-extern void func_82C02950(void);
 void func_82C0298C(void) {
     struct Record { u8 pad[0x50]; s32 value; u8 tail[0x178]; };
     s32 value;
@@ -905,7 +854,6 @@ void func_82C0298C(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_82C0298C(void);
 extern void func_800226C0(s32);
 void func_82C02A44(void) {
     if (D_82C04C34 & 0x800) {
@@ -1099,8 +1047,6 @@ u16 func_82C03134(void) {
 #include "global.h"
 extern void func_800226C0(s32);
 extern void func_82C02834();
-extern void func_82C02B84(void);
-extern u16 func_82C03134(void);
 
 
 
@@ -1545,7 +1491,6 @@ s32 func_82C03EE0(s8 *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #ifdef VERSION_US
-typedef struct { u8 pad[0x40]; s32 unk40; } Unk82C03F40;
 extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern s8 * func_8004C874(s32, s32);
 s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
@@ -1803,12 +1748,6 @@ void func_82C04778(void) {
 
 #ifdef VERSION_US
 extern void func_8004C09C(s32);
-extern void func_82C04350(void);
-extern void func_82C0458C(void);
-extern void func_82C03524(void);
-extern void func_82C03574(void);
-extern void func_82C0423C(void);
-extern void func_82C04778(void);
 s32 func_82C047C4(s32 arg0, s32 arg1) {
     typedef struct { u8 bytes[8]; } Blob;
     typedef struct { u8 a, b, c, d, e, pad; s16 f, g; u8 h; u8 pad2[9]; s32 i, j; } State;
@@ -1842,7 +1781,6 @@ extern s32 func_82C047C4(s32, s32);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_800226C0(s32);
-extern void func_82C034C8(void);
 s32 fragment83_main(void *arg0, s32 arg1) {
     if (arg1 == 0) {
         return 0;

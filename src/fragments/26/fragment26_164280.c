@@ -1,11 +1,8 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
-typedef struct {
-    u32 segments[2];
-    u32 textures[1];
-} Func810059D0Addresses;
 extern void func_8007087C(void);
 extern Gfx *func_80070974(Gfx *);
 #define Func810059D0_LoadTextureBlock(pkt, timg) { \

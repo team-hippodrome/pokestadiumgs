@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64.h"
 
 
 #ifdef VERSION_US
@@ -127,7 +128,6 @@ void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 
 /* mkdraft:func_87F0B2F4 begin */
 #include "global.h"
-extern void func_87F0B18C(u8 *arg0);
 
 // Degree-valued counterpart of func_87F0B1A4 and func_87F0B24C. The requested
 // components (arg2..arg4) are scaled by 65536/360 and rounded to the nearest
@@ -416,21 +416,7 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Layout of arg0 as passed by ListSlots_DrawPanel, which declares the same
 // types locally: a 16-bit panel width and height, then an RGBA word.
-typedef union SlotPanelColor {
-    struct {
-        u8 r;
-        u8 g;
-        u8 b;
-        u8 a;
-    } channels;
-    u32 packed;
-} SlotPanelColor;
 
-typedef struct SlotPanelBackground {
-    u16 width;
-    u16 height;
-    SlotPanelColor color;
-} SlotPanelBackground;
 
 // Draws the four-corner panel background. Texture 0x1BF supplies four frames;
 // frame 0/1/2/3 fills the top-left, top-right, bottom-left and bottom-right

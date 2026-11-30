@@ -1,14 +1,10 @@
 #include "global.h"
+#include "fragment21.h"
 
 
 #ifdef VERSION_US
 // The transition state and flags share this loader-cleared runtime record.
 //@src/2CA0.c
-typedef struct F21Transition9680 {
-    s16 state;
-    s16 unk_02;
-    u16 flags;
-} F21Transition9680;
 static F21Transition9680 sTransition9680;
 
 extern void _bzero(void *, s32);
@@ -128,7 +124,6 @@ void func_82508014(s16 *arg0) {
 }
 /* mkdraft:func_82508014 end */
 
-extern void func_82508014(s16 *);
 void func_82508268(void) {
     switch (D_82509680) {                           /* irregular */
     case 1:
@@ -214,7 +209,6 @@ void func_825082C8(s16 *arg0) {
 
 extern Gfx *D_800D0510;
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
-extern void func_825082C8(s16 *);
 void CellularTransition_Draw(void) {
     switch (D_82509680) {
     case 1:

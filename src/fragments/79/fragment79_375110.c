@@ -1,8 +1,8 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 #ifdef VERSION_US
-typedef struct { f32 x; f32 y; f32 z; } Vec3f84105880;
 extern Vec3f84105880 *func_80035A10(Vec3f84105880 *);
 Vec3f84105880 *func_84105880(Vec3f84105880 *arg0, Vec3f84105880 arg1, Vec3f84105880 arg2) {
     arg0->x = arg2.x - arg1.x;

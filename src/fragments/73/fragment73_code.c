@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment73.h"
 
 
 #ifdef VERSION_US
@@ -127,7 +128,6 @@ extern void ModelAnim_SetResourceAnimation(void*, void*, s32);
 extern s32 func_80043678(void*);
 extern void BgStage_DrawFrame(void);
 extern void func_800468A0(s32);
-extern void func_8F5002F4(void);
 extern Gfx* D_800D0510;
 extern Gfx D_80094E38[];
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
@@ -242,7 +242,6 @@ s32 func_8F500544(void) {
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
 extern void func_80035424(s32);
-extern s32 func_8F500544(void);
 s32 func_8F500774(s32 incoming) {
     s32 state = incoming;
     switch (incoming) {
@@ -297,7 +296,6 @@ extern s32 func_8004D690(s32);
 extern u8* func_80047588(s32, s32);
 extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_8F500020(void);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80047610(void);

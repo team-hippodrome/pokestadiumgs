@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment63.h"
 
 
 #ifdef VERSION_US
@@ -105,7 +106,6 @@ void func_87E0CBC8(void *arg0) {
     MainPool_FinalizeAllocation(temp);
 }
 
-extern void ListSlots_DrawPanel(void *);
 void func_87E0CC18(void *arg0) {
     u8 *node;
     s32 i;
@@ -271,7 +271,6 @@ void ListSlots_StartAlternatingAnimations(u8 *state) {
     }
 }
 
-extern void func_87E0D18C(u8 *);
 void func_87E0D3A0(u8 *arg0) {
     func_87E0D18C(arg0);
 }
@@ -321,7 +320,6 @@ void func_87E0D43C(void *arg0) {
     }
 }
 
-extern void ListSlots_StartAlternatingAnimations(u8 *);
 void func_87E0D500(u8 *arg0) {
     ListSlots_StartAlternatingAnimations(arg0);
 }
@@ -352,14 +350,6 @@ void ListSlots_UpdateAlternatingAnimations(u8 *state) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-typedef struct D6BCNode {
-    u8 pad0[4];
-    struct D6BCNode *next;
-    u8 pad1[0x30];
-    u8 *child;
-    u8 pad2[0xC];
-    f32 values[3];
-} D6BCNode;
 void func_87E0D6BC(void *arg0) {
     D6BCNode *var_s0;
     var_s0 = *(D6BCNode **)((u8 *)arg0 + 0x1C);
@@ -395,7 +385,6 @@ void func_87E0D75C(u8 *arg0) {
 }
 
 extern u32 func_8003570C(void);
-extern void func_87E0D18C(u8 *);
 s32 func_87E0D7D8(u8 *arg0) {
     s32 i;
     s32 selected;
@@ -438,7 +427,6 @@ s32 func_87E0D7D8(u8 *arg0) {
     return ret;
 }
 
-extern void func_87E0D0A0(u8 *);
 extern void func_87E13558(u8 *, f32, f32, f32, s32);
 extern u32 func_8003570C(void);
 void func_87E0D8EC(u8 *arg0) {
@@ -488,7 +476,6 @@ extern void ListSlots_ResetEntryState(void *, s32);
 extern void func_87E134C0(void);
 extern void func_87E13490(void);
 extern void func_87E13480(void *);
-extern void func_87E1366C(void);
 void func_87E0DA4C(void *arg0) {
     s32 i;
     u8 *node;
@@ -512,7 +499,6 @@ void func_87E0DA4C(void *arg0) {
     func_87E1366C();
 }
 
-extern void func_87E0CC18(void *);
 extern void func_87F0BD10();
 void func_87E0DAE0(void *arg0, s32 arg1) {
     (*(s32 *)((u8 *)(arg0) + (0))) = 1;
@@ -526,22 +512,6 @@ void func_87E0DAE0(void *arg0, s32 arg1) {
     func_87E0CC18(arg0);
 }
 
-extern void func_87E13654(void);
-typedef struct { u8 unk_00[233]; s8 unk_E9; u8 unk_EA[2]; } SlotCycleEntry;
-typedef u8 SlotCycleItem[396];
-typedef struct {
-    u8 unk_00[24];
-    SlotCycleItem *unk_18;
-    u8 unk_1C[12];
-    SlotCycleEntry unk_28[4];
-    u8 unk_3D8[28];
-    s32 unk_3F4;
-    u8 unk_3F8[4];
-    s32 unk_3FC;
-    s32 unk_400;
-    s32 unk_404;
-    s8 unk_408;
-} SlotCycleState;
 
 extern void func_87E13558(u8 *, f32, f32, f32, s32);
 extern void Audio_PlayDefaultSound(u16);
@@ -588,7 +558,6 @@ s32 func_87E0DC78(u8 *arg0) {
 extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 extern f32 D_80087E50[];
-extern int ListSlots_FindSelectedRecord(void *);
 extern void Audio_PlayDefaultSound(u16);
 extern void ListSlots_ResetEntryState(void *arg0, s32 arg1);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
@@ -631,8 +600,6 @@ void ListSlots_UpdateTransferAnimation(void) {
     }
 }
 
-extern int ListSlots_FindSelectedRecord(void *);
-extern void ListSlots_UpdateTransferAnimation(void);
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern s32 func_80001FF0(void);
 extern void *func_87E12070(void *, s32, s32);
@@ -702,11 +669,6 @@ void func_87E0DE34(void *arg0)
 extern s32 func_80001FF0(void);
 extern void func_87E0DE34(void *);
 
-typedef struct {
-    u8 pad[0x88];
-    s32 *val;
-    u8 pad2[0x60];
-} Fragment63_SubStruct;
 extern void ListSlots_ResetEntryState(void *, s32);
 s32 func_87E0E110(void *arg0) {
     s32 sp24 = 0;
@@ -739,17 +701,7 @@ s32 func_87E0E110(void *arg0) {
     return sp24;
 }
 
-typedef struct unk_func_87E0E2C8_2190 {
-    s32 unk_00;
-    u8 unk_04[20];
-} unk_func_87E0E2C8_2190;
 
-typedef struct unk_func_87E0E2C8 {
-    u8 unk_0000[8584];
-    s32 unk_2188;
-    u8 unk_218C[4];
-    unk_func_87E0E2C8_2190 unk_2190[4];
-} unk_func_87E0E2C8;
 
 void func_87E0E2C8(void *arg0) {
     s32 *var_v1 = *(s32 **)((u8 *)arg0 + 56);
@@ -766,7 +718,6 @@ void func_87E0E2C8(void *arg0) {
 /* mkdraft:func_87E0E32C begin */
 extern void func_8002781C(s32, u8, void *);
 extern s32 func_800279C4(s32);
-extern void func_87E015F4(s32 arg0, s32 arg1);
 
 
 
@@ -796,11 +747,8 @@ void func_87E0E32C(void) {
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 extern void *func_87E12070(void *, s32, s32);
-extern void func_87E0E32C(void);
 extern s32 func_80001FF0(void);
 
-typedef struct { f32 x, y, z; } Vec3t;
-typedef struct { s32 count; u32 pad_04[4]; u32 pad14:16; s32 marked:1; u32 rest:15; } SlotRecord;
 
 
 
@@ -861,7 +809,6 @@ void func_87E0E3EC(u8 *arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-void func_87E0E3EC(u8 *arg0);                      /* extern */
 
 s32 func_87E0E714(u8 *arg0) {
     s32 sp24;
@@ -911,11 +858,8 @@ s32 func_87E0E850(void *arg0)
   return var_v1;
 }
 
-extern void ListSlots_UpdateEntryCycling(u8 *);
 extern void func_87E120F8(void *);
 extern void func_87F0277C(void *);
-extern s32 func_87E0DC78(u8 *arg0);
-extern s32 func_87E0E110(void *arg0);
 extern s32 func_87E0E850(void *arg0);
 s32 ListSlots_UpdateState(u8 *state) {
     s32 i;
@@ -962,7 +906,6 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern u8 *func_87E0167C(void);
 extern void func_87F0BD48(void *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern f32 D_80088E50[];

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment44.h"
 
 
 #ifdef VERSION_US
@@ -139,7 +140,6 @@ extern u8 *D_8AF263C0;
 extern void func_8AC007FC(void);
 extern void func_8AC06A94(void *, void *, void *, void *);
 extern void func_8AF00130(s32);
-extern void func_8AF07FF0(void);
 
 // Per-frame handler for the pair of candidate cards on the character-select screen.
 // D_8AF2C66A is the pair's horizontal slide offset in screen units; negative offsets are stepped

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -67,17 +68,8 @@ void func_882244F8(s32 arg0) {
     func_880022B4(D_88234860 + 4, 0xF00, 1);
 }
 
-typedef struct Func88224554StateV2 {
-    u8 pad00[0xC];
-    s16 cursor;
-    u8 pad0E[0x26];
-    s16 slot;
-    u8 assigned[5];
-    u8 choices[256];
-} Func88224554StateV2;
 extern void Input_SetRepeatController(void *);
 extern void func_800226C0(s32);
-extern s32 func_8822445C(void);
 extern void func_882244F8(s32 arg0);
 extern void * D_80087200;
 void func_88224554(void) {
@@ -147,10 +139,7 @@ extern void func_800226C0(s32);
 extern s32 func_8821B79C(void);
 extern void func_8821B980(u16, s32);
 extern void func_8821C0B0(void);
-extern void func_8821C2F4(void);
-extern void func_88224424(void);
 extern void func_882244F8(s32);
-extern s32 func_88224688(void);
 extern void *D_80087200;
 extern u8 D_88234758[];
 
@@ -276,23 +265,6 @@ extern s32 func_80062D98(u8);
 extern s32 *func_80062CE0(u8);
 
 // Menu state that D_88234860 points to.
-typedef struct {
-    /* 0x000 */ u8 unk_000[0xE];
-    /* 0x00E */ s16 top;      // first list row shown
-    /* 0x010 */ u16 count;
-    /* 0x012 */ u8 visible;
-    /* 0x013 */ u8 unk_013;
-    /* 0x014 */ s16 cursorY;
-    /* 0x016 */ u8 unk_016[0x10];
-    /* 0x026 */ s16 scroll;   // pixel offset while the list scrolls
-    /* 0x028 */ u8 unk_028[8];
-    /* 0x030 */ s32 unk_030;  // nonzero highlights every slot box
-    /* 0x034 */ s16 cursor;
-    /* 0x036 */ u8 slots[4];
-    /* 0x03A */ u8 unk_03A;
-    /* 0x03B */ u8 list[0xFB];
-    /* 0x136 */ u8 envelope[1];
-} Menu8822497C;
 
 #define MENU ((Menu8822497C *)D_88234860)
 #define SET_COMBINE_DEFAULT() gDPSetCombine(D_800D0510++, 0x129A25, 0xFF37FFFF)
@@ -481,8 +453,6 @@ extern s32 func_8800005C(void);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 extern void func_88001C6C(void *arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s32 arg10);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
-extern void func_882243C0(void);
-extern void func_882243E8(void);
 
 
 
@@ -848,7 +818,6 @@ void func_88226080(void *arg0) {
     }
 }
 
-extern void func_88226080(void *arg0);
 void func_88226100(void) {
     u32 i;
     u16 *p;
@@ -1222,8 +1191,6 @@ const char D_882343CC[] = "";
 extern u8 D_88000E4C[];
 extern s8 D_88006868;
 extern void *func_8004C874(s32, void *);
-extern void func_88226378(void);
-extern void func_88226918(s32 arg0);
 extern void _bzero(void *, s32);
 extern s32 func_8003514C(void);
 extern void func_8004C8C0(s32);
@@ -1238,10 +1205,6 @@ extern void main_pool_push_state(s32);
 
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
 
-typedef struct Func88227224Pair {
-    s32 unk0;
-    s32 unk4;
-} Func88227224Pair;
 
 
 
@@ -1324,19 +1287,6 @@ void func_88227224(void) {
 
 void func_882277D0(void) { Input_SetRepeatController(D_80087200); D_880068B8 = 0; }
 
-typedef struct Func882277F8Data {
-    u8 pad00[0x10];
-    u16 countA;
-    u8 pad12[6];
-    s32 blockA;
-    u8 pad1C[4];
-    u16 countB;
-    u8 pad22[6];
-    s32 blockB;
-    u8 pad2C[12];
-    s32 *arrayA;
-    s32 *arrayB;
-} Func882277F8Data;
 extern void Util_Free(s32);
 void func_882277F8(void) {
     u32 i;
@@ -1402,8 +1352,6 @@ extern s32 func_8800005C(void);
 extern s32 func_80063754(u8);
 extern s32 func_88201F7C(void *);
 extern void func_88227924(void);
-extern void func_88227974(void *);
-extern void func_88227A04(void *);
 extern void func_88002720(s16 *, u16, void *);
 extern s32 func_88203FB4(void);
 extern void *D_80087200;
@@ -1412,9 +1360,6 @@ extern u8 *D_88A01C30;
 extern u8 *D_88A01C34;
 extern u8 D_889041B8;
 
-typedef struct {
-    u8 unk[0x18];
-} Unk88227A60Entry;
 
 
 
@@ -1610,24 +1555,12 @@ void func_88227EE8(s32 arg0) {
         func_8004B314(*(s16 *)(*(u8 **)((u8 *)D_88234880+4)+12)+19,*(s16 *)(*(u8 **)((u8 *)D_88234880+4)+14)+20*row+6,*(u16 *)((u8 *)D_88234880+0x36)+10,26);
     }
 }
-typedef struct { u8 r, g, b, a; } Color197640;
 extern Color197640 *Color_SetRGB(Color197640 *, u8, u8, u8);
 extern s32 func_80049290();
-extern void func_88227A60(void);
-extern void func_882277D0(void);
-extern void func_882278EC(void);
 extern void func_88903B00();
 extern u8 D_88000E4C[];
 
-typedef struct List197640 {
-    /* 0x0 */ void *entries;
-    /* 0x4 */ u16 count;
-    /* 0x6 */ s16 selected;
-    /* 0x8 */ s32 anyDone;
-    /* 0xC */ u8 *done;
-} List197640;
 
-typedef struct { u8 b[0x4C]; } T4C;
 void func_88228390(void) {
     u8 j;
     u8 i;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment85.h"
 
 
 #ifdef VERSION_US
@@ -123,7 +124,6 @@ extern s32 func_8004CA24(u16 *);
 extern u8 *func_8004CA60(u8 *);
 extern s32 func_8004CA38(u8 *);
 extern s32 func_8004CA4C(u8 *);
-void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9);
 void func_8FD00514(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {
     s32 sp44;
     s32 sp40;
@@ -229,10 +229,6 @@ void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 #ifdef VERSION_US
 extern Gfx *D_800D0510;
 extern void func_8FD00680(s16, s16, u16, u16);
-extern void func_8FD000E4(u8 *arg0, u8 arg1);
-extern void func_8FD00654(void);
-extern void func_8FD008BC(void);
-extern void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
 void func_8FD009B4(void) {
     gSPDisplayList(D_800D0510++, D_8FD01FB8);
     func_8FD000E4(&D_8FD020A0, 0xFF);
@@ -878,7 +874,6 @@ void func_8FD01DA8(u8 *arg0) {
 #ifdef VERSION_US
 extern void _bzero(u8 *, s32);
 extern void func_8FD01B90();
-extern void func_8FD01DA8(u8 *);
 void func_8FD01E58(s32 arg0) {
     func_8FD01A38();
     func_8FD01A78();

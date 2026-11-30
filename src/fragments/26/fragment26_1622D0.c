@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment26.h"
 
 
 #ifdef VERSION_US
@@ -11,11 +12,6 @@ void DisplayList_BuildOptionalPlusSegment(Gfx *gfx, u32 *addresses) {
     gSPEndDisplayList(gfx++);
 }
 
-typedef struct {
-    unsigned char pad[0x14];
-    u32 *addresses;
-    Gfx *gfx;
-} Func81003A74State;
 extern Gfx *Gfx_AllocDisplayList();
 void func_81003A74(s32 arg0, Func81003A74State *state) {
     Gfx *gfx;

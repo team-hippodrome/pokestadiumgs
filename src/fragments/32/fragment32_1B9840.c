@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment32.h"
 
 
 #ifdef VERSION_US
@@ -6,12 +7,6 @@
 // Texture-page descriptor with the header func_8004CA60 expects: the compressed pixel data starts
 // at the end of the header. Same layout as TextureRenderHeader in 4F800.c.
 //@src/4F800.c
-typedef struct unk_func_88308530 {
-    /* 0x0 */ u16 width;
-    /* 0x2 */ u16 height;
-    /* 0x4 */ u8 format;
-    /* 0x5 */ u8 size;
-} unk_func_88308530;
 
 extern void GfxRect_DrawTextured(s16, s16, s32, s32, s32, s32, s32, s32, s32);
 extern void func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);

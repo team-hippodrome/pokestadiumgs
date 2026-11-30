@@ -1,17 +1,7 @@
 #include "global.h"
+#include "fragment79.h"
 
 #ifdef VERSION_US
-typedef struct { f32 x, y, z; } AuxiliaryVec3f;
-typedef struct {
-    s16 unk_00, unk_02, unk_04, unk_06;
-    f32 unk_08;
-    AuxiliaryVec3f unk_0C;
-} AuxiliaryEffectNode;
-typedef struct {
-    s16 unk_000;
-    u8 unk002[2];
-    AuxiliaryEffectNode unk_004[20];
-} AuxiliaryEffect;
 extern f32 __sinf(f32);
 void func_84169B80(void) {
     u8 *ptr = *(u8 **)&D_84187E40;

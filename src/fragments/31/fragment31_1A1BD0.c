@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -91,19 +92,7 @@ extern s32 D_882345F4;
 extern void func_800226C0(s32);
 extern void func_88004990(u8, s32);
 
-typedef struct GridData {
-    /* 0x00 */ u8 unk00[0x10];
-    /* 0x10 */ s32 *unk10;
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 unk15;
-} GridData;
 
-typedef struct Grid {
-    /* 0x00 */ u32 unk0;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ GridData *unk8;
-} Grid;
 
 
 
@@ -354,8 +343,6 @@ void func_8822FA30(void) {
 /* mkdraft:func_8822FA58 begin */
 extern u8 D_8800ED50[];
 extern s32 D_880068B4;
-void func_8822EB78(void);
-void func_8822EDA8(void);
 extern s32 func_80001FF0(void);
 extern u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);

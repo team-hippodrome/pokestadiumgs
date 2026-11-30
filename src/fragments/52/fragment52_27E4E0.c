@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment52.h"
 
 
 void func_86400020(void) {
@@ -227,7 +228,6 @@ extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F1DC(u8 *);
 extern u8 *func_87F025B8(void *, void *);
 extern u8 *D_86416C00;
-extern void func_864002CC(void);
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7) {
     u8 *object;
     // karodo: unused declaration. IDO reserves its home slot at 0x30(sp), which keeps the
@@ -435,7 +435,6 @@ void func_86400DDC(s32 arg0, s32 arg1)
 
 #ifdef VERSION_US
 extern u8 *D_86416C00;
-extern void func_864009D4(void);
 extern u8 *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
@@ -475,16 +474,7 @@ void func_864012A0_padding(void) {
 
 #ifdef VERSION_US
 /* mkdraft:func_864013A8 begin */
-typedef struct {
-    u8 pad[0x18];
-    f32 unk_18;
-    u8 pad_1C[0x2C];
-    f32 unk_48;
-} unk_func_864013A8;
 
-typedef struct {
-    f32 unk_00;
-} unk_D_86416C00;
 
 extern u8 *D_86416C00;
 extern s32 func_80001FF0(void);
@@ -617,14 +607,8 @@ void func_864018B0(u8 *arg0, u8 *arg1) {
 extern u32 func_8003570C(void);
 extern f32 sqrtf(f32);
 extern f32 func_87D005E8(f32 *, f32 *, f32 *);
-extern void func_864018B0(u8 *, u8 *);
 extern u8 *D_86416C00;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Vec3;
 
 
 
@@ -676,7 +660,6 @@ void func_86401920(void *arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-void func_86401920(void *, void *);
 extern u8 * D_86416C00;
 void func_86401D1C(void) {
     u8 *base = D_86416C00 + 0x7D0;
@@ -1034,13 +1017,11 @@ void func_86402A2C(u8 *arg0) {
 #ifdef VERSION_US
 extern u8 *D_86416C00;
 extern s32 func_80001FF0(void);
-extern s32 func_864028B8(u8 *, u8 *, u16 *);
 extern void func_864094BC(u8 *, u8 *, s32);
 extern void func_87C03B60(u8 *, void *, void *);
 void func_864012A0(void *, f32, f32, f32);
 void func_86402158(u8 *, u16);
 void func_86402688(u8 *, u16);
-void func_86402A2C(u8 *);
 
 
 
@@ -2128,8 +2109,6 @@ extern u32 func_8003570C(void);
 extern u8 *func_87F025B8(void *, void *);
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
-extern f32 func_86404724(void);
-extern void func_86403550(u8 *);
 extern void func_86407D58(u8 *, u8 *);
 extern void func_8640912C(u8 *, u8 *);
 extern u8 *D_86416C00;
@@ -2248,23 +2227,13 @@ void func_86405BEC(void) { u8 *obj; f32 value; obj = D_86416C00 + 0xC8BC; func_8
 extern u8 *D_86416C00;
 extern void func_80035700(u32);
 extern s32 func_87F026E8(s32, void *);
-extern void func_86407B54(void);
 extern void func_86409240(s32);
-extern void func_8640708C(void);
 extern void func_86407330(f32, f32, f32, f32, f32, f32);
-extern void func_864080A0(void);
-extern void func_86408BE0(void);
 extern void func_87F0CB58(void);
 
 // Field accesses (not `*(s32 *)(D_86416C00 + n)`) make IDO split each displacement
 // at 0x7FFF (`addiu at, base, 0x7FFF`); the pointer-arithmetic spelling instead
 // materializes 0x8000 and adds it.
-struct Func86405CB4State {
-    u8 pad0[0xCDFC];
-    s32 unk_CDFC;
-    u8 pad1[0xCEAC - 0xCE00];
-    s32 unk_CEAC;
-};
 
 // Each loop attaches a run of 0x18C-byte entries to the list head 0x14 bytes
 // before the run's first entry: 4 entries at 0x7D0, 24 at 0xE14, 80 at 0x3348.
@@ -2340,8 +2309,6 @@ void func_86405E08(void) {
 extern u8 *D_86416C00;
 extern void func_87C037C0(u8 *, s32);
 extern s32 StageContext_GetFadeMode(void);
-extern void func_86407034(void);
-extern void func_864057E0(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
 extern void func_87F0277C(u8 *);
@@ -2366,7 +2333,6 @@ extern u8 D_87F15B70[];
 // include/color_adjustment.h declares this union; it is flattened to one line here because this
 // file does not include that header.
 // The tag and members are the header's.
-typedef union S1_arg1_func_80010CA8 { struct { s16 unk_00; s8 unk_02; s8 unk_03; }; u32 raw; } ColorAdjustment;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_8004DDF4(s32);
@@ -2389,16 +2355,11 @@ extern void func_87F00030(void);
 extern void func_87F0C980(void);
 extern void func_87F024F4(void *, void *, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
-extern void func_86407AA0(void);
 extern void func_86409280(void *, void *);
-extern void func_86405BEC(void);
 extern void func_87F029B8(s32, u8);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F02CB0(s32, s32);
 extern void func_86400028(void);
-extern void func_86405CB4(void);
-extern void func_86407034(void);
-extern void func_864057E0(void);
 extern void func_87F00688(void);
 
 // Scene-entry rebuild of the renderer state block D_86416C00: registers the four indexed
@@ -2526,7 +2487,6 @@ extern u8 *D_86416C00;
 extern void func_80027774(s32, s32);
 extern void func_800279C4(s32);
 extern void func_87F0CA58(void);
-extern void func_8640826C(void);
 
 
 
@@ -2591,7 +2551,6 @@ s32 func_8640633C(void) {
 extern void *func_87F0A3E8(void *);
 extern void func_8002781C(s32, u8, void *);
 extern void func_86406660(s32 arg0);
-extern void func_864066B4(void);
 void func_864064DC(void) {
     u8 *v0;
     void *v1;
@@ -2618,7 +2577,6 @@ extern void GeoRender_AdvanceFrameCounter(void);
 extern Gfx *D_800D0510;
 extern u8 *D_86416C00;
 extern void Geo_RenderRootNode(s32);
-extern void func_864082A8(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
@@ -2668,10 +2626,8 @@ void func_86406660(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86405778(void);
 extern void func_87F0277C(u8 *);
 extern void func_86409260(u8 *);
-extern void func_86401550(void);
 void func_864066B4(void) {
     func_86405778();
     func_87F0277C(D_86416C00 + 0xE00);
@@ -2726,10 +2682,8 @@ extern s32 func_87F01A40(void);
 extern s32 func_87F006AC(void);
 extern void func_86408CA0(s32, s32);
 extern void func_87F0CA30(void);
-extern void func_86408148(void);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86406660(s32 arg0);
-extern void func_864066B4(void);
 extern u8 * D_86416C00;
 void func_864068A4(void) {
     s32 state;
@@ -2774,13 +2728,7 @@ void func_864068A4(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86408C1C(void);
 extern void func_87F006BC(void);
-extern void func_86405E08(void);
-extern void func_86405EA4(void);
-extern void func_86406710(void);
-extern void func_864064DC(void);
-extern void func_86405CB4(void);
 extern s32 func_87F02104(void);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
@@ -2868,8 +2816,6 @@ void func_864069DC(void) {
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void func_864069DC(void);
-extern void func_86406544(void);
 void func_86406C6C(void)
 {
   struct Func86406C6CState {

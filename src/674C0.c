@@ -1,4 +1,5 @@
 #include "global.h"
+#include "674C0.h"
 
 
 #ifdef VERSION_US

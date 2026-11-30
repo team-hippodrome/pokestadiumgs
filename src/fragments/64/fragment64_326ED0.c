@@ -1,6 +1,6 @@
 #include "global.h"
 #include "controller.h"
-void func_87F05930(Gfx **);
+#include "fragment64.h"
 void func_87F05954(s32, s32, s32, s32);
 void func_87F05CE0(s32, s32, s32, s32);
 void func_87F05D34(s32, s32, s32, f32, s32);
@@ -25,21 +25,6 @@ s32 func_87F042D0(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_87F04314 begin */
 
-typedef struct {
-    s8 unk0;
-    s8 unk1;
-    u8 unk2[2];
-    s32 unk4;
-    s8 unk8;
-    s8 unk9;
-    s8 unkA;
-    s8 unkB;
-    s8 unkC;
-    u8 unkD[3];
-    s32 unk10;
-    s32 unk14;
-    s32 unk18;
-} Entry;
 
 
 

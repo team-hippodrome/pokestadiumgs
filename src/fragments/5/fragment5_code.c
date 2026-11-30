@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment5.h"
 
 
 void func_83200020(void) {
@@ -87,16 +88,8 @@ extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void func_818055E0(void *arg0, void *arg1);
 extern Gfx *D_800D0510;
 
-extern void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4);
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-} WidgetTextureRef;
 
-typedef struct {
-    WidgetTextureRef refs[3];
-} WidgetTextureRefList;
 
 extern WidgetTextureRefList D_83200CF8;
 
@@ -127,17 +120,6 @@ extern void _bzero(void *ptr, s32 size);
 extern void func_81804954(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *arg0);
 extern void *func_8004D690(s32 arg0);
-typedef struct {
-    u8 pad00[0x1E];
-    u8 active;
-    u8 pad1F[0x19];
-    void *resource0;
-    void *resource1;
-    u16 value;
-    u8 width;
-    u8 height;
-    u8 flags;
-} Frag5Resource;
 void func_83200744(Frag5Resource *arg0, s32 arg1) {
     _bzero(arg0, 0x48);
     func_81804954(arg0, 0, 2, D_83200D38, arg1);
@@ -209,8 +191,6 @@ void func_832008F0(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_832007D4(s32 arg0);
-extern void func_832008F0(s32 arg0);
 void func_8320092C(s32 arg0, s32 arg1) {
     s32 state = 0;
     while (state != 4) {
@@ -276,7 +256,6 @@ extern void main_pool_push_state(s32 arg0);
 extern void main_pool_pop_state(s32 arg0);
 extern void func_8320097C();
 extern void func_8320092C();
-extern void func_83200A84(s32 arg0, s32 arg1);
 s32 fragment5_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x57445052);
     func_8320097C(arg0, arg1);

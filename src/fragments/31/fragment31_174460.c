@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment31.h"
 
 
 #ifdef VERSION_US
@@ -64,10 +65,6 @@ loop:
     return result;
 }
 
-typedef struct unk_D_88234634 {
-    u8 *entries;
-    u8 unk_04[8];
-} unk_D_88234634;
 
 extern unk_D_88234634 D_88234634[];
 
@@ -91,9 +88,6 @@ void *func_8820137C(void *arg0) {
 extern u8 D_88234630[];
 
 // 0x76-byte Lab PC storage entry
-typedef struct unk_88201420_rec {
-    u16 unk_00[0x3B];
-} unk_88201420_rec;
 
 
 
@@ -143,7 +137,6 @@ void func_88201608(s32 arg0) {
 
 s32 func_88204050();
 extern void func_88203BE4(void *, void *, s8);
-extern s8 func_882012E4(void *);
 extern void *func_8820137C(void *);
 extern u8 D_88234630[];
 
@@ -231,19 +224,10 @@ extern u8 D_88234630[];
 // 0x76-byte Lab PC storage entry; the shift loop copies whole entries and
 // func_88203ED8 assigns the same-sized record into a storage list.
 //@src/fragments/31/fragment31_1768F0.c
-typedef struct unk_882017F8_rec {
-    u16 unk_00[0x3B];
-} unk_882017F8_rec;
 
 // 12-byte storage-list header (count, capacity, record pointer, dirty flag).
 // List 0 is D_88234630; func_88200DCC walks all four lists through this layout.
 //@src/fragments/31/fragment31_1736F0.c
-typedef struct LabPCStorageList {
-    u8 count;
-    u8 capacity;
-    void *entries;
-    s32 changed;
-} LabPCStorageList;
 
 // Moves slot arg0 to index arg2 of the list owned by slot arg1. When arg1 is a
 // newly created slot, the D_88234630 list shifts its entries up by one from
@@ -297,7 +281,6 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
     *(void **)arg0 = arg1;
 }
 
-extern void func_88200320(void *, void *);
 extern void func_88201628(u8 *, u8 *);
 extern u8 D_88234630[];
 extern s32 func_80063754();
@@ -327,8 +310,6 @@ void func_88201A74(u8 *a, u8 *b) {
 }
 
 /* mkdraft:func_88201B74 begin */
-extern u8 func_882002F8(u8 *arg0, u8 *arg1);
-extern void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2);
 
 
 
@@ -362,8 +343,6 @@ void func_88201B74(void *arg0, void *arg1) {
 }
 /* mkdraft:func_88201B74 end */
 
-extern void func_88201B74(void *, void *);
-extern u32 func_8820030C(u32 *, u32 *);
 void func_88201CF4(u8 *arg0, u8 *arg1) {
     u8 *owner_a;
     u8 *owner_b;
@@ -421,11 +400,6 @@ void func_88201E28(void *arg0, void *arg1) {
     *var_a3 = var_t1;
 }
 
-typedef struct {
-    u8 pad[0xC];
-    void **entries;
-    u32 unused;
-} EntryRow_88201ED0;
 extern s32 D_88A01C30;
 void *func_88201ED0(u8 arg0, u8 arg1) {
     void **entries = ((EntryRow_88201ED0 *)D_88A01C30)[arg0].entries;

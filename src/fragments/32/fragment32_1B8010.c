@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment32.h"
 
 
 #ifdef VERSION_US
@@ -209,10 +210,6 @@ extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 
 
 
-typedef struct F32TextureSize {
-    u16 width;
-    u16 height;
-} F32TextureSize;
 
 void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
     GfxRect_DrawTextured(arg2, arg3, (s16)((F32TextureSize *)arg0)->width, (s16)(arg4 - ((F32TextureSize *)arg1)->height),
@@ -232,17 +229,7 @@ void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 *func_8004CA60(u8 *arg0);
 
-typedef struct {
-    u16 unk0;
-    u16 unk2;
-    u8 unk4;
-    u8 unk5;
-} unk_func_8830780C;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4; // FAKE: unused second word; sizes the record so the two locals land at 0x50/0x48 (diff score 12 with plain s32 locals).
-} unk_func_8830780C_pos;
 
 
 

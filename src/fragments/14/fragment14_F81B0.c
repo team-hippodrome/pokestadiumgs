@@ -1,35 +1,16 @@
 #include "global.h"
+#include "fragment14.h"
 
 
 #ifdef VERSION_US
 /* Keep the original named rodata ahead of this file's seven switch tables. */
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/14/fragment14_F81B0/D_81312180.s")
 
-typedef struct {
-    u8 pad00000[0x1A138];
-    s32 mode;
-    u8 pad1A13C[4];
-    u8 active;
-    s8 requested;
-    s8 slot;
-    s8 selected;
-    u8 pad1A144[4];
-    u8 *data;
-    u8 pad1A14C[0x18];
-    char *title;
-    s32 status;
-    s32 pending;
-} Fragment14SetupState;
 
-typedef struct {
-    u8 bytes[8];
-} Fragment14Position;
 
 extern void func_81310894(void *, s32);
 extern s32 func_8131109C(void *);
 extern void func_8130F7B8(s32, s32);
-extern void func_81300E34(void *);
-extern void func_813010B0(Fragment14SetupState *);
 extern void _bzero(void *, s32);
 
 extern void main_pool_pop_state(s32);
@@ -96,9 +77,6 @@ s32 func_813000E4(void *arg0) {
 extern s32 func_81700B8C(s32, char *);
 extern s32 func_81700CDC(s32);
 extern void *func_8004C874(s32, s32);
-extern void Fragment14_UpdatePanelState(u8 *, void *);
-extern s32 Fragment14_GetPanelResult(u8 *);
-extern f32 Fragment14_InterpolatePanelRectangle(u8 *, u8 *);
 void Fragment14_UpdateTitleText(void *arg0, s32 arg1) {
     char *text;
 
@@ -179,10 +157,6 @@ extern s32 func_8130A460(void *, s32, s32, void *);
 extern s32 func_81304178(u8 *, s32, s32, s32);
 extern s32 func_8160A844(void *, void *, s32, s32);
 extern void Fragment14_AdvanceSelectionSlot(void *, s32);
-extern void func_81300020(s32 arg0);
-extern s32 func_81300064(s32 arg0);
-extern void func_81300244(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_81302290(void *arg0);
 void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     char name[16];
     s32 id;
@@ -270,7 +244,6 @@ void func_81300570(Fragment14SetupState *arg0) {
 /* mkdraft:func_81300570 end */
 
 extern void func_813000BC(void *arg0, s32 arg1);
-extern s32 func_81300314(void *arg0, s32 arg1, s32 arg2);
 void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1) {
     s32 next;
 
@@ -483,11 +456,8 @@ void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
 }
 /* mkdraft:func_81300E34 begin */
 extern void func_8130015C(void *, s32);
-extern s32 func_813002D0(void *);
 extern void func_8130FC80(void *, s32, s32, void *, s32);
 extern void func_8130FD10(void *, s32, s32, s32, s32, s32, void *, void *, s32, s32);
-extern void func_81300350(void);
-extern s32 func_81302290(void *);
 extern void *func_81609530(s32);
 
 // Resets the mode-14 setup state and hands both halves of the selection UI to the
@@ -527,9 +497,6 @@ void func_81300E34(void *arg0) {
 /* mkdraft:func_81300E34 end */
 
 extern void Fragment14_UpdateTitleText(void *, s32);
-extern s32 func_813002D0(void *);
-extern s32 func_81300314(void *arg0, s32 arg1, s32 arg2);
-extern void func_81300350(void);
 extern void Fragment14_ConfigureControllerSelection(void *, s32, s32, s32, s32, s32, s32);
 void Fragment14_InitSelectionAdvance(void *arg0) {
     s32 selected;
@@ -546,7 +513,6 @@ void Fragment14_InitSelectionAdvance(void *arg0) {
 }
 
 extern void func_81304C3C(u8 *, s32, s32);
-extern void func_81304C58(u8 *, u8 *);
 extern void func_8130B220(void *, void *, s32, s32);
 extern void func_8130B320(void *, void *, s32, s32);
 void Fragment14_InitSelectionPreview(void *arg0) {
@@ -594,8 +560,6 @@ void Fragment14_InitSelectedController(void *arg0) {
     state->mode = 1;
 }
 
-extern s32 func_813000E4(void *arg0);
-extern s32 func_81302290(void *);
 s8 func_8130125C(void *arg0, s32 arg1) {
     s32 sp1C;
     s8 temp_v1;
@@ -609,7 +573,6 @@ s8 func_8130125C(void *arg0, s32 arg1) {
     return -1;
 }
 
-extern s8 func_8130125C(void *arg0, s32 arg1);
 void Fragment14_InitSelectionPanelMode0(void *arg0) {
     s32 selected = 0;
 
@@ -761,7 +724,6 @@ void Fragment14_UpdateSelectionPreview(void *arg0, s32 arg1) {
     func_81311AAC((u8 *)arg0 + 0x74, arg1);
 }
 
-extern void Fragment14_UpdateGridState(u8 *, void *);
 void Fragment14_UpdateSelectionPage(void *arg0, s32 arg1) {
     u8 *panel;
 
@@ -811,7 +773,6 @@ void Fragment14_UpdateControllerDialog(void *arg0, s32 arg1) {
 
 extern void func_8130B3B8(void *, void *);
 extern void func_8130C334(void *);
-extern s32 func_8130CDD4(void *);
 void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1) {
     s32 result;
     u8 *panel;
@@ -852,7 +813,6 @@ void func_8130C334(void *);
 void func_81311AAC(void *, s32);
 void func_8130F2C4(void *, s32);
 void func_8130B3B8(void *, void *);
-s32 func_8130CDD4(void *);
 void func_813000BC(void *, s32);
 void func_81301BDC(s32 arg0, s32 arg1) {
     s32 sub = arg0 + 0xD18;
@@ -911,7 +871,6 @@ void func_81301D94(s32 arg0) {
     func_8130F7B8(temp_a0, arg0 + 0x1A154);
 }
 
-extern void Fragment14_DrawSelectionPanel(u8 *, void *);
 
 void func_81301DD8(s32 arg0, s32 arg1) {
     Fragment14_DrawSelectionPanel((u8 *)arg0 + 0xF630, (void *)arg1);
@@ -1056,7 +1015,6 @@ s32 func_813022D8(void *arg0) {
     return value >= 0;
 }
 
-extern s32 func_813022D8(void *);
 extern void func_8160A270(void *);
 extern void func_8160A384(void *, s32, s32, s32);
 extern void func_80055028(void);

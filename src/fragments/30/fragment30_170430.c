@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment30.h"
 
 
 #ifdef VERSION_US
@@ -12,7 +13,6 @@ extern void GbSave_RequirePakPresent(s32);
 extern void GbTower_StartPortSession(s8);
 extern void func_80052ECC(s32);
 extern void func_80054E48(s32);
-extern void func_881000B8(void);
 
 s32 func_88102F60(void) {
     s32 result;
@@ -217,10 +217,6 @@ void func_881033FC(void) {
                    (s16)(*(s16 *)((u8 *)D_88104E90 + 0x2C) * 0x1A + 0xC5));
 }
 
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} unk_func_881035C0;
 extern unk_func_881035C0 D_88006020;
 extern u8 D_8800686D[];
 extern u8 D_8800ED50[];

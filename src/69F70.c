@@ -1,12 +1,8 @@
 #include "global.h"
+#include "69F70.h"
 
 
 #ifdef VERSION_US
-typedef struct SceneConfig69900 { s32 words[4]; } SceneConfig69900;
-typedef struct SceneContext69900 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-} SceneContext69900;
 
 extern SceneConfig69900 D_8009DF40;
 extern SceneContext69900 *BattleScene_ResetParticipantModelFlags(s32);
@@ -216,8 +212,6 @@ extern void *func_8006C644(void);
 extern void *func_8006C664(void);
 extern void *func_8006B928(void);
 extern s32 func_80069750(s32);
-extern s32 func_800697B8(void);
-extern void func_80069868(void);
 extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_800355E4(s32);
 extern s32 main_pool_push_state(s32);

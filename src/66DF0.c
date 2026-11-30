@@ -1,21 +1,8 @@
 #include "global.h"
+#include "66DF0.h"
 
 
 #ifdef VERSION_US
-typedef struct SceneNode661F0 {
-    u8 unk_00;
-    u8 unk_01;
-    s8 unk_02;
-    u8 unk_03;
-    void *unk_04;
-    void *unk_08;
-} SceneNode661F0;
-typedef struct SceneConfig661F0 { s32 words[4]; } SceneConfig661F0;
-typedef struct SceneContext661F0 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-    SceneNode661F0 *unk_30;
-} SceneContext661F0;
 extern SceneConfig661F0 D_8009DED0;
 extern void _bzero(void *, s32);
 extern s32 main_pool_push_state(s32);

@@ -1,9 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment14.h"
 
 
 #ifdef VERSION_US
-extern f32 Fragment14_InterpolatePanelRectangle(u8 *, u8 *);
 extern void func_81609A90(u8 *, u8 *);
 void func_81304BB0(u8 *arg0, s32 arg1) {
     u8 sp30[8];
@@ -33,9 +33,6 @@ void func_81304C3C(u8 *arg0, s32 arg1, s32 arg2) {
 
 const u32 D_81312470[2] = {0x00220002, 0x00010000};
 
-typedef struct {
-    u8 unk[8];
-} UnkStruct8_81304C58;
 
 void func_81304C58(u8 *arg0, u8 *arg1) {
     if (arg1 == NULL) {
@@ -114,7 +111,6 @@ s32 func_81304E24(u8 *arg0) {
     return 1;
 }
 
-extern s32 func_81302290(void *);
 extern void func_800226C0(s32);
 s32 Fragment14_UpdatePanelInput(u8 *arg0) {
     u16 pressed;
@@ -221,12 +217,6 @@ void Fragment14_UpdatePanelState(u8 *arg0, void *arg1) {
     func_81600A34(arg1, arg0, active, rectangle[0], rectangle[1], rectangle[2], rectangle[3]);
 }
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 width;
-    s16 height;
-} Fragment14PanelRect;
 extern void func_816048E0(s32, s32, s32, s32, f32);
 extern void func_816073A0(void *);
 extern void func_816054FC(s32, s32, s32, s32);

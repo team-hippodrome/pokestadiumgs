@@ -1,75 +1,20 @@
 #include "global.h"
 #include "color_adjustment.h"
+#include "fragment60.h"
 
 #ifdef VERSION_US
 extern u8 D_800CE060[];
-void func_86A0C7B4(s32 arg0);
-void func_86A0C8DC(s32 arg0);
-s32 func_86A0C9AC(s32 arg0);
 #endif
 
 // Five-entry ring queue for one player in D_86A443F0. ItemQueue_TryPush appends at head + count;
 // func_86A0405C removes the entry at head, wraps head at five entries, and returns the value.
-typedef struct unk_D_86A443F0_108 {
-    /* 0x00 */ s32 count;
-    /* 0x04 */ s32 head;
-    /* 0x08 */ s32 values[5];
-} unk_D_86A443F0_108; // size = 0x1C
 
 // RGBA color. func_86A07334 copies whole colors and reads the channels; the u32 member gives the
 // union 4-byte alignment, so a copy compiles to one lw/sw pair.
-typedef union Fragment60Color {
-    struct {
-        u8 r, g, b, a;
-    };
-    u32 rgba;
-} Fragment60Color;
 
 // Fragment60 minigame state. Most members are per-player arrays indexed by the player number
 // (0-3). Spans that only unmatched code touches are left as byte arrays until their element
 // types and strides are confirmed.
-typedef struct unk_D_86A443F0 {
-    /* 0x0000 */ s32 unk_0000; // func_86A06D04 compares it against multiples of D_86A0F8E4
-    /* 0x0004 */ f32 position[4][2]; // ground-plane x, z; func_86A0B7F0 and func_86A0BA80 copy them to object x and z
-    /* 0x0024 */ s32 unk_0024[4]; // func_86A06C3C sets 9 when func_86A0585C reports the player past the edge
-    /* 0x0034 */ char unk_0034[0x10];
-    /* 0x0044 */ f32 unk_0044[4][2]; // func_86A06BDC adds unk_0074 and unk_0094 when unk_0064 is set
-    /* 0x0064 */ s32 unk_0064[4];
-    /* 0x0074 */ f32 unk_0074[4][2];
-    /* 0x0094 */ f32 unk_0094[4][2];
-    /* 0x00B4 */ s32 unk_00B4[4]; // func_86A0B49C (asm) flags in unk_0178 the players holding the maximum
-    /* 0x00C4 */ s32 unk_00C4[4]; // func_86A07334 draws each player's value in decimal digits
-    /* 0x00D4 */ s32 unk_00D4; // while set, func_86A07334 draws the players flagged in unk_0178 in the blended color
-    /* 0x00D8 */ f32 unk_00D8[4]; // func_86A0405C subtracts the popped D_86A0D560 entry's f32 at 0x8
-    /* 0x00E8 */ s32 unk_00E8[4]; // func_86A0405C subtracts the popped D_86A0D560 entry's s32 at 0x4
-    /* 0x00F8 */ s32 unk_00F8[4]; // ItemQueue_TryPush stores the last value it queued
-    /* 0x0108 */ unk_D_86A443F0_108 queues[4];
-    /* 0x0178 */ s32 unk_0178[4];
-    /* 0x0188 */ s32 unk_0188[4]; // func_86A06C3C sets 40 together with unk_0024 = 9
-    /* 0x0198 */ char unk_0198[0x14];
-    /* 0x01AC */ s32 unk_01AC; // func_86A06D88 clears it
-    /* 0x01B0 */ char unk_01B0[0xC68];
-    /* 0x0E18 */ s32 unk_0E18[4]; // func_86A095A0 draws it in decimal digits at the player's D_86A0F304 position
-    /* 0x0E28 */ s32 unk_0E28[4]; // effect kind 1-4; func_86A095A0 picks the effect colors and texture by it
-    /* 0x0E38 */ s32 unk_0E38[4]; // effect timer; func_86A095A0 draws the effect while nonzero and counts it down
-    /* 0x0E48 */ u8 unk_0E48[4][2]; // func_86A0B5CC passes the player's pair to func_8002781C
-    /* 0x0E50 */ char unk_0E50[4];
-    /* 0x0E54 */ Fragment60Color unk_0E54; // func_86A07334 blends from this color to unk_0E58
-    /* 0x0E58 */ Fragment60Color unk_0E58; // both are refilled from D_86A464C0 every 10 frames
-    /* 0x0E5C */ s32 unk_0E5C; // frame counter 0-59 that func_86A07334 advances
-    /* 0x0E60 */ char unk_0E60[4];
-    /* 0x0E64 */ s16 unk_0E64[4]; // func_86A06400 stores the heading from MathUtil_Atan2s
-    /* 0x0E6C */ char unk_0E6C[8];
-    /* 0x0E74 */ s16 unk_0E74[4]; // func_86A0638C stores the heading from MathUtil_Atan2s
-    /* 0x0E7C */ char unk_0E7C[8];
-    /* 0x0E84 */ f32 unk_0E84[3][5]; // x, z, vx, vz, pad; func_86A0C9B4 copies x/z into unk_16A8 and steps x by vx
-    /* 0x0EC0 */ s32 unk_0EC0; // number of unk_16A8 entries CollisionBounds_ContainsPoint (asm) tests; func_86A06D88 clears it
-    /* 0x0EC4 */ char unk_0EC4[0x7BC];
-    /* 0x1680 */ s32 unk_1680; // func_86A06D88 clears it
-    /* 0x1684 */ f32 unk_1684[4][2]; // func_86A0C7B4 passes the player's pair to func_86A0CF80
-    /* 0x16A4 */ s32 unk_16A4;
-    /* 0x16A8 */ f32 unk_16A8[5][2]; // x, z pairs; five entries reach D_86A45AC0, the next symbol
-} unk_D_86A443F0; // size = 0x16D0
 
 extern unk_D_86A443F0 D_86A443F0;
 
@@ -123,11 +68,6 @@ s32 func_86A00144(s32 arg0, void *arg1) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    s32 count;
-    u8 unk_04[4];
-    u8 *items;
-} StagePoolResetState;
 extern void func_87F02684(StagePoolResetState *);
 extern void func_87F02328(void);
 extern unk_D_86A443F0 D_86A0D924;
@@ -136,10 +76,6 @@ extern u8 D_86A1AAD0;
 extern u8 D_86A2DD40;
 extern u8 D_86A40FA0;
 // Both allocators scan all 198 records and test active at offset 0x1C.
-typedef struct {
-    u8 unk_00[28];
-    s32 active;
-} StagePoolResetRecord;
 extern StagePoolResetRecord D_86A41490[198];
 
 // Clears stage pools, restores the complete default state, and applies context flags.
@@ -241,7 +177,6 @@ extern s32 func_8004C990(s32, s32);
 extern u8 *D_86A464E0[10]; extern s32 D_86A46510[4]; extern u8 *D_86A46520[10];
 extern u8 *D_86A464D8; extern s32 D_86A464DC; extern u8 *D_86A46508;
 extern void func_87F00688();
-extern void func_86A0B7F0(s32 arg0);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void *func_87F025B8(void *, void *);
@@ -278,8 +213,6 @@ s32 func_86A01EF0(s32, u8 *);
 extern u8 D_86A0F184[], D_86A0D4F8[], D_86A0D52C[];
 extern s32 D_86A0FD0C, D_86A0FD10, D_86A0FD14, D_86A0FD18, D_86A0FD1C, D_86A0FD20, D_86A0FD24, D_86A0FD28, D_86A0FD2C, D_86A0FD30;
 extern u8 D_86A0F880[], D_86A0F898[], D_86A0F9B0[], D_86A0F9C8[], D_86A0FB58[], D_86A0FB70[];
-typedef struct { s32 unk_00[9]; f32 unk_24[3]; f32 unk_30[3]; s32 unk_3C[(0x168 - 0x3C) / 4]; } Fragment60Model;
-typedef struct { u8 unk_00[0x24]; Fragment60Model unk_24; } Fragment60Obj;
 extern Fragment60Model D_86A0FD38;
 extern u8 D_86A111A8[], D_86A1AAE8[], D_86A2DD58[], D_86A40FB8[], D_86A10508[], D_86A0F8C8[], D_86A10B50[], D_86A41460[];
 extern u8 D_86A0F8B0[], D_86A0FEB8[];
@@ -287,9 +220,6 @@ extern u8 D_86A11190, D_86A1AAD0, D_86A2DD40, D_86A40FA0;
 extern u8 D_87F15B70[];
 #define MDL2 ((Fragment60Model *)&D_86A42D70)
 #define MDL ((Fragment60Model *)&D_86A438B0)
-typedef struct { s32 unk_00; f32 unk_04; f32 unk_08; f32 unk_0C; u8 unk_10[2]; u8 unk_12; u8 unk_13; u8 unk_14; u8 unk_15; u8 unk_16[2]; } Fragment60Unk46578Entry;
-typedef struct { u8 unk_00[0x54]; f32 unk_54[3]; u8 unk_60[0x18C - 0x60]; } Fragment60Unk46578Obj;
-typedef struct { u8 pad[0x14]; Fragment60Unk46578Obj *unk_14; Fragment60Unk46578Entry *unk_18; } Fragment60Unk46578;
 extern Fragment60Unk46578 D_86A46578;
 
 void func_86A004B4(void) {
@@ -569,11 +499,8 @@ extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(u8 *);
-extern void func_86A095A0(void);
 extern void func_87F07FE8(u8 *);
-extern void func_86A07334(void);
 extern void func_87F022F0(void);
-extern void func_86A06E0C(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
@@ -645,9 +572,6 @@ void func_86A01480(s32 arg0) {
 #ifdef VERSION_US
 extern void func_80028118(u8);
 extern void func_86A05DCC(void);
-extern s32 func_86A04100(void);
-extern void func_86A06D04(void);
-extern void func_86A06D88(void);
 
 // Advance the countdown and wait for the terminal player states before leaving the stage.
 void StageCountdown_UpdateAndCheckExit(void) {
@@ -686,9 +610,7 @@ void StageCountdown_UpdateAndCheckExit(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86A06E14(void);
 extern u8 StageContext_GetFadeMode(void);
-extern void func_86A07124(void);
 extern void func_87F0277C(s32 *);
 extern s32 func_87F0C6F4();
 extern void func_87F0D5B8();
@@ -859,8 +781,6 @@ void func_86A0167C(void) {
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_80064D28(void);
-extern void func_86A0167C(void);
-extern void func_86A012D4(void);
 void func_86A01C5C(void) {
     func_800086A4(2);
     StageFade_StartFromOpaque(0xA);
@@ -1151,15 +1071,6 @@ extern void func_86A0638C(s32, f32, f32);
 extern void func_86A06400(s32, f32, f32);
 extern s32 ItemQueue_TryPush();
 
-typedef struct {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ s32 unk_10;
-    /* 0x14 */ s32 unk_14;
-    /* 0x18 */ f32 unk_18;
-} Fragment60ItemUse;
 
 
 
@@ -1319,7 +1230,6 @@ void func_86A02A9C(void) {
 
 #ifdef VERSION_US
 extern void *func_87F025B8(void *, void *);
-extern void func_86A02A9C(void);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F3BC(void *, s32);
@@ -1574,15 +1484,7 @@ void func_86A036F4(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86A036F4(void);
 extern s32 D_86A0FD0C;
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    u8 unk_08[8];
-    f32 unk_10[3];
-    s32 active;
-} PoolRec86A03B10;
 void func_86A03B10(s32 arg0, s32 arg1) {
     s32 pad[2];
     PoolRec86A03B10 *slot;
@@ -1679,7 +1581,6 @@ extern void func_8003F114(void *, s32, s32, s32);
 extern s32 D_86A0FD0C;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern void func_86A03D0C(void);
 void func_86A03DDC(f32 x, f32 z, f32 px, f32 pz, s32 kind) {
     u8 *node;
     u16 angle;
@@ -1725,14 +1626,6 @@ void func_86A03DDC(f32 x, f32 z, f32 px, f32 pz, s32 kind) {
 #ifdef VERSION_US
 // Each 24-byte entry supplies queue cost and collision dimensions.
 // func_86A0405C subtracts cost and unk_08 when removing an item.
-typedef struct {
-    s32 unk_00;
-    s32 cost;
-    f32 unk_08;
-    s32 unk_0C;
-    f32 width;
-    f32 height;
-} Fragment60QueueEntry;
 extern void func_86A0BA80(s32);
 
 // Appends an item when both the five-entry queue and its cost budget permit it.
@@ -1919,7 +1812,6 @@ extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 extern s32 func_86A04C04(s32);
-extern void func_86A041D8(void);
 
 
 
@@ -2046,10 +1938,6 @@ void func_86A046A4(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    f32 x, y, z;
-    s32 pad[2];
-} F60Ent;
 #define E60(i) (((F60Ent *)((u8 *)&D_86A443F0 + 0xE84))[i])
 extern s32 D_86A452B0;
 extern f32 D_86A0F2AC, D_86A0F2B0, D_86A0F2B4, D_86A0F2B8;
@@ -2180,7 +2068,6 @@ void func_86A0533C(void) {
 
 #ifdef VERSION_US
 extern s32 D_86A0EFF4[];
-typedef struct { f32 x; f32 y; } F60C7Pair;
 // Returns the OR of the D_86A0EFF4 bits for each of the four D_86A443F0.position points
 // that lies strictly inside the square of half-width D_86A0F62C around (arg0, arg1).
 s32 func_86A05344(f32 arg0, f32 arg1) {
@@ -2353,13 +2240,6 @@ s32 func_86A05AAC(s32 arg0, f32 arg1, f32 arg2) {
 
 #ifdef VERSION_US
 // Active collision records have a 20-byte stride and select a queue-entry footprint.
-typedef struct {
-    f32 x;
-    f32 z;
-    s32 unk_08;
-    s32 unk_0C;
-    s32 item;
-} Fragment60CollisionEntry;
 
 // Sums item costs for active footprints containing (point_x, point_z).
 s32 ItemBounds_SumCostsAtPoint(f32 point_x, f32 point_z) {
@@ -2419,11 +2299,7 @@ s32 ItemBounds_AnyContainsPoint(f32 point_x, f32 point_z) {
 extern unk_D_86A443F0 D_86A443F0;
 extern void func_86A0638C(s32 arg0, f32 arg1, f32 arg2);
 extern void func_86A06474();
-s32 func_86A06740(s32 arg0, f32 arg1, f32 arg2);
 void func_86A06A1C(s32 arg0);
-extern void func_86A06BDC(s32 arg0);
-extern void func_86A06C3C(void);
-extern void func_86A0B5CC(s32 arg0);
 extern s32 func_86A0BD34();
 
 
@@ -2702,8 +2578,6 @@ void func_86A06400(s32 arg0, f32 arg1, f32 arg2) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_86A06650(s16 arg0, s16 arg1, s16 arg2);
-extern s32 func_86A066F4(s16 arg0, s16 arg1);
 
 // Eases two 16-bit per-player heading slots toward each other. Slot 0xE6C moves
 // toward slot 0xE64 in steps that shrink as func_86A066F4's angular distance
@@ -2753,7 +2627,6 @@ void func_86A06474(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_86A066F4(s16 arg0, s16 arg1);
 s32 func_86A06650(s16 arg0, s16 arg1, s16 arg2) {
     s16 pad;
     s16 distance;
@@ -2924,7 +2797,6 @@ void func_86A06BDC(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-extern s32 func_86A0585C(f32 arg0, f32 arg1);
 void func_86A06C3C(void) {
     s32 i;
     s32 x;
@@ -2981,7 +2853,6 @@ void func_86A06E0C(void) {
 
 #ifdef VERSION_US
 extern u8 StageContext_GetFadeMode(void);
-extern void func_86A0B7F0(s32 arg0);
 extern void func_87F00688();
 
 
@@ -3068,12 +2939,10 @@ void func_86A06E14(void) {
 #endif
 
 #ifdef VERSION_US
-extern void func_86A07124(void);
 
 
 extern void func_87F0C930(void *);
 
-extern void func_86A0B49C(void);
 
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
 
@@ -3671,7 +3540,6 @@ void func_86A0B66C(void) {
 #ifdef VERSION_US
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
-extern void func_86A0B66C(void);
 extern void * func_87F025B8(void *, void *);
 void func_86A0B6F8(f32 arg0, f32 arg1, f32 arg2) {
     u8 *temp_v0;
@@ -3787,7 +3655,6 @@ void func_86A0B98C(void) {
 #ifdef VERSION_US
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
-extern void func_86A0B98C(void);
 extern void * func_87F025B8(void *, void *);
 void func_86A0BA80(s32 arg0) {
     u8 *obj;
@@ -4109,7 +3976,6 @@ s32 func_86A0BD34(s32 player_index, f32 *stick_x, f32 *stick_y) {
 #ifdef VERSION_US
 extern f32 func_86A0CF80(f32 *, f32 *, s32);
 extern s32 func_86A0C9B4(s32, s32);
-extern void func_86A0CED8(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3);
 extern u8 D_800CE060[];
 void func_86A0C7B4(s32 arg0) {
     F60C7Pair value;
@@ -4135,17 +4001,8 @@ void func_86A0C7B4(s32 arg0) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    f32 unk0;
-    f32 unk4;
-} Pair;
-typedef struct {
-    s32 pad;
-    Pair pair;
-} Local;
 extern u8 D_800CE060[];
 extern s32 func_86A0C9B4(s32, s32);
-extern void func_86A0CED8(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3);
 void func_86A0C8DC(s32 arg0) {
     Local local;
     s32 temp_v0;

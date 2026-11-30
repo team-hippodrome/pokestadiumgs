@@ -1,13 +1,10 @@
 #include "global.h"
+#include "fragment17.h"
 
 
 #ifdef VERSION_US
 // The fragment loader clears these two-halfword transition-control records.
 //@src/2CA0.c
-typedef struct F17TransitionState {
-    s16 state;
-    s16 unk_02;
-} F17TransitionState;
 static F17TransitionState sTransition105E8;
 static F17TransitionState sTransition105EC;
 /* Transition fade state at D_822105F0: mode, step, current x/y/z/w and the
@@ -15,12 +12,10 @@ static F17TransitionState sTransition105EC;
  * `lui $at` across the field stores, as the retail object does. */
 static s16 sFade105F0[14];
 
-typedef struct { s16 a; s16 b; } Pair16_b2;
 extern s16 D_822106B4;
 extern s16 D_822106CC, D_822106CE;
 extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern s32 func_8220D67C(void);
 void func_822040A0(s16 *arg0) {
     s16 *v0 = &D_822105F0;
     v0[0] = 1;
@@ -113,9 +108,6 @@ void func_82204488(s16 *arg0) {
     arg0[1] = 0;
 }
 
-typedef struct {
-    u8 r, g, b;
-} Color3_82204494;
 
 extern Color3_82204494 D_8220DB94;
 extern Color3_82204494 D_8220DB98;

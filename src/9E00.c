@@ -1,5 +1,6 @@
 #include "global.h"
 #include "controller.h"
+#include "9E00.h"
 
 
 #ifdef VERSION_US
@@ -38,12 +39,6 @@ void crash_screen_wait_for_button_combo(void) {
     } while (result == 0);
 }
 
-typedef struct {
-    u8 threadAndStack[0x9CC];
-    u16 *frameBuf;
-    u16 width;
-    u16 height;
-} CrashScreenView;
 #define CRASH_SCREEN (*(CrashScreenView *)D_800D05B0)
 extern f32 func_80002090(void);
 void crash_screen_draw_rect(s32 x, s32 y, s32 width, s32 height) {
@@ -257,9 +252,6 @@ OSThread* crash_screen_get_faulted_thread(void) {
     return NULL;
 }
 
-extern OSThread *crash_screen_get_faulted_thread(void);
-extern void crash_screen_wait_for_button_combo(void);
-extern void crash_screen_draw(OSThread *);
 void crash_screen_thread_entry(void *arg0) {
     void *msg;
     OSThread *thread;
@@ -288,7 +280,6 @@ void func_80009EB4(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8000339C(void);
-extern void crash_screen_thread_entry(void *);
 void crash_screen_init(void) {
     s32 result;
     result = (func_8000339C() | 0xA0000000) + 0xFFFDA800;

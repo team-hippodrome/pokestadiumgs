@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment49.h"
 
 
 #ifdef VERSION_US
@@ -213,8 +214,6 @@ void func_8610068C(void) {
 }
 
 extern s32 StageContext_GetFadeMode(void);
-extern void func_86105008(void);
-extern void func_86104CAC(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
 extern void func_87F0277C(s32);
@@ -347,7 +346,6 @@ void func_861008E8(void) {
 }
 
 extern void *func_87F0A3E8(void *);
-extern void func_86109394(void);
 extern void func_861094BC(s32);
 void func_86100A58(void) {
     func_86109394();
@@ -483,10 +481,7 @@ extern u32 func_8003570C(void);
 void func_86100E20(void *arg0, s32 arg1) { if ((arg1 & 0x80000000) != 0) { if ((*(s32 *)((u8 *)arg0+12)<<1)>=0) { *(s32 *)((u8 *)arg0+12)|=arg1; *(s32 *)((u8 *)arg0+28)=0; } } else if ((arg1 & 0x40000000) != 0) { *(s32 *)((u8 *)arg0+12)&=0x7EFFFFFF; *(s32 *)((u8 *)arg0+12)|=arg1; *(s32 *)((u8 *)arg0+28)=0; } else if ((arg1 & 0x00400000) != 0) { *(s32 *)((u8 *)arg0+28)=0; *(s32 *)((u8 *)arg0+12)|=arg1; ModelAnim_SetAnimation((u8 *)arg0+36,5); ModelAnim_SetFrame((u8 *)arg0+36,(s16)(func_8003570C()%12)); } else if ((arg1 & 0x01000000) != 0) { *(s32 *)((u8 *)arg0+196)=0xFF0000AF; *(s32 *)((u8 *)arg0+12)|=arg1; *(s32 *)((u8 *)arg0+28)=0; } else { *(s32 *)((u8 *)arg0+28)=0; *(s32 *)((u8 *)arg0+12)|=arg1; } }
 
 extern void func_861000B8(void *, u16);
-typedef union { f32 f; s32 i; } Coord86100F1C;
-typedef struct { u8 pad[0x48]; Coord86100F1C x; Coord86100F1C y; Coord86100F1C z; } Object86100F1C;
 extern u32 func_8003570C(void);
-extern void func_86101558(f32 *arg0, f32 *arg1);
 extern void func_86107098(s32, s32, f32, f32, f32, f32, f32, f32);
 void func_86100F1C(Object86100F1C *arg0, void *arg1, s32 arg2) {
     f32 x;
@@ -503,7 +498,6 @@ void func_86100F1C(Object86100F1C *arg0, void *arg1, s32 arg2) {
 }
 
 extern void *Vec3f_Subtract(void *, void *, void *);
-extern void func_86100BE0(void *);
 extern void func_861000B8(void *, u16);
 extern void func_86100E20(void *arg0, s32 arg1);
 extern f32 func_87D005E8(f32 *, f32 *, f32 *);
@@ -719,7 +713,6 @@ s32 func_86101964(f32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     return (s32)result;
 }
 
-extern void func_86101558(f32 *arg0, f32 *arg1);
 extern void * D_87F119DC;
 f32 func_86101AEC(s32 arg0, f32 *arg1, f32 *arg2) {
     s32 pad[2];
@@ -747,13 +740,7 @@ f32 func_86101AEC(s32 arg0, f32 *arg1, f32 *arg2) {
 
 /* mkdraft:func_86101BD8 begin */
 extern void *D_87F119DC;
-extern void func_86101558(f32 *arg0, f32 *arg1);
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} Delta86101BD8;
 
 // Every node of the D_8610AD20 + 0xD38 list is pulled toward the D_87F119DC actor
 // when its x/y distance stays under the actor's limit radius
@@ -835,7 +822,6 @@ void func_86101E04(f32 arg0, f32 arg1, s32 arg2) {
 }
 
 extern void *D_87F119DC;
-extern void func_86101BD8(f32 *, f32 *);
 // Gets x/y deltas from func_86101BD8 and, if either is nonzero, adds them to the f32s at
 // D_87F119DC + 0x10/0x14. x is limited to +/-64 times the f32 at D_8610AD20 + 0x9790, as in
 // func_86101E04. With clamp_y set, y is limited to [-0.25, 2] times the f32 at
@@ -929,11 +915,7 @@ void func_861023D4(void) {
 }
 
 s32 func_86101F60(f32 *, f32 *, s32);
-void func_861021A8(f32 *, f32 *);
-void func_861023D4(void);
 s32 func_86102C08(void *, s32);
-extern void func_86101558(f32 *arg0, f32 *arg1);
-extern void func_86101E04(f32 arg0, f32 arg1, s32 arg2);
 extern void * D_87F119DC;
 void func_861024C8(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     *(f32 *)((u8 *)arg0 + 0xC) += arg1;
@@ -979,8 +961,6 @@ s32 *func_86102630(s32 arg0) {
 
 extern void *D_87F119DC;
 extern s32 func_86101F60(f32 *, f32 *, s32);
-extern void func_86101558(f32 *, f32 *);
-extern void func_861023D4(void);
 
 
 
@@ -1148,7 +1128,6 @@ s32 func_86102C08(void *arg0, s32 arg1) {
 
 extern s32 func_86101964(f32, s32, f32, f32, f32, f32);
 extern f32 func_86101AEC(s32, f32 *, f32 *);
-extern void func_861024C8(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4);
 void func_86102D50(void *arg0) {
     f32 x;
     f32 y;
@@ -1208,9 +1187,7 @@ void func_86102D50(void *arg0) {
 }
 
 extern void func_86102720(void *, void *, f32);
-extern void func_86102908(void *, void *);
 extern s32 func_86102C08(void *, s32);
-extern void func_86102D50(void *);
 extern void * D_87F119DC;
 s32 func_86102E8C(void *arg0) {
     u16 result = 0;
@@ -1270,7 +1247,6 @@ void func_86102FF0(void) {
     }
 }
 
-extern void func_8610109C(void *, void *);
 void func_86103194(void) {
     void **var_s0;
     s32 var_s1;
@@ -1352,21 +1328,6 @@ void func_86103384(void)
 }
 
 
-typedef struct {
-    char pad0[0x10];
-    f32 unk10;
-    f32 unk14;
-    f32 unk18;
-    char pad1C[0x28];
-    s16 unk44;
-    char pad46[2];
-    f32 unk48;
-    f32 unk4C;
-    f32 unk50;
-    f32 unk54;
-    f32 unk58;
-    f32 unk5C;
-} Struct861034A8;
 extern u32 func_8003570C(void);
 void func_861034A8(Struct861034A8 *arg0, s32 arg1) {
     f32 scale;
@@ -1402,10 +1363,7 @@ void func_861034A8(Struct861034A8 *arg0, s32 arg1) {
     arg0->unk44 = 0x3FFF;
 }
 
-typedef struct { u8 data[0x2C]; } E8610;
-typedef struct { u8 pad[0x8DE0]; E8610 entries[4]; } C8610;
 extern void * D_87F119DC;
-typedef struct { u32 b31 : 1; u32 b30 : 1; u32 b29 : 1; u32 b28 : 1; u32 rest : 28; } Bf8610;
 void func_8610362C(void) {
     s32 ret;
     u16 v;
@@ -1511,7 +1469,6 @@ void func_8610362C(void) {
 }
 
 
-extern void func_86100DA8(void *arg0);
 extern void * D_87F119DC;
 void func_86103B74(void) {
     void *temp_v1 = (void *)((u8 *)D_87F119DC + 0x24);
@@ -1716,7 +1673,6 @@ void func_861048FC(void **p) {
     *(f32 *)((u8 *)sp1C + 0x50) = 0;
 }
 
-extern void func_861048FC(void **);
 
 void func_86104948(void) {
     typedef struct {
@@ -1792,7 +1748,6 @@ extern void func_8003F1DC(void *);
 extern s32 func_8003F210(void *, s32);
 extern void func_80035A10(f32 *);
 extern void func_86109EAC(void *, s32, s32);
-extern void func_86104A3C(void);
 void func_86104CAC(void) {
     u8 *pool;
     u8 *record;
@@ -1936,8 +1891,6 @@ void func_86105204(void) {
     }
 }
 
-extern void func_8610519C(void);
-extern void func_86105204(void);
 void func_861054B0(void) {
     s32 temp_v0;
     temp_v0 = *(s32 *)((u8 *)(D_8610AD20) + (0x3C));
@@ -2040,7 +1993,6 @@ void func_86105928(f32 *arg0) { f32 zero; f32 value; zero = 0.0f; value = 0.6400
 
 extern void *D_87F119D8;
 extern f32 __sinf(f32);
-extern void func_861056C0(void *, void *);
 void func_86105950(void) {
     u8 *record;
     u8 *pool;
@@ -2103,7 +2055,6 @@ void func_86105AD8(s32 arg0, s32 arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_86105950(void);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 void func_86105C30(f32 arg0) {
@@ -2245,7 +2196,6 @@ void func_86105F68(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_86105CD8(void);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void * func_87F025B8(void *, void *);
@@ -2408,7 +2358,6 @@ void func_861061B0(s32 arg0) {
     }
 }
 
-extern s32 func_861060F8(void *, void *);
 extern void func_861061B0(s32);
 s32 func_86106504(void *arg0)
 {
@@ -2638,7 +2587,6 @@ void func_86106E7C(s32 arg0, s32 arg1) {
     GeoRender_ApplyMaterialState();
 }
 
-extern void func_86106C54(void);
 extern void func_86106630(void *, s32, f32, f32, f32, f32, f32, f32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
@@ -2673,7 +2621,6 @@ void func_86107150(s32 arg0) {
     }
 }
 
-extern void func_86107150(s32 arg0);
 extern void * D_87F119DC;
 void func_86107208(void) {
     void *obj;
@@ -2697,7 +2644,6 @@ void func_86107208(void) {
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F1DC(void *);
 extern void ModelAnim_SetAnimation(void *, s32);
-extern void func_86107208(void);
 extern void * func_87F025B8(void *, void *);
 void func_861072AC(f32 arg0) {
     u8 *obj;
@@ -2721,41 +2667,6 @@ void func_861072AC(f32 arg0) {
 }
 
 /* mkdraft:func_86107360 begin */
-typedef struct {
-    u8 pad0000[0x9768];
-    f32 f9768;
-    f32 f976C;
-    f32 f9770;
-    f32 f9774;
-    f32 f9778;
-    f32 f977C;
-    s8 s9780;
-    s8 s9781;
-    s8 s9782;
-    s8 s9783;
-    f32 f9784;
-    f32 f9788;
-    f32 f978C;
-    f32 f9790;
-    f32 f9794;
-    f32 f9798;
-    f32 f979C;
-    f32 f97A0;
-    f32 f97A4;
-    f32 f97A8;
-    f32 f97AC;
-    f32 f97B0;
-    s32 f97B4;
-    s32 f97B8;
-    s32 f97BC;
-    f32 f97C0;
-    f32 f97C4;
-    f32 f97C8;
-    f32 f97CC;
-    f32 f97D0;
-    f32 f97D4;
-    s8 s97D8;
-} Context86107360;
 
 
 void func_86107360(void) {
@@ -2830,7 +2741,6 @@ void func_86107A10(void) {}
 void func_86107A10_padding(void) {}
 
 
-typedef union { s32 word; s8 bytes[4]; } Func86107A20Tint;
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
@@ -2844,8 +2754,6 @@ extern Func86107A20Tint func_87F0AD50(s32, s32, s32);
 extern void *func_8004DFEC(s32, s32, Func86107A20Tint);
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_80037E9C(s32, void *);
-extern void func_861075DC(void);
-extern void func_86107360(void);
 extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern Func86107A20Tint D_8610A1E4;
@@ -2854,7 +2762,6 @@ extern void func_800428F8(s32);
 extern void func_87F024CC(void);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F024F4(void *, void *, s32);
-extern void func_86109F78(void *, void *);
 extern u8 D_80126420[];
 extern void func_87F029B8(void *, s32);
 extern void func_87F0D48C(void *, void *, void *);
@@ -2864,9 +2771,6 @@ extern void func_87F03BB0(void *, s32);
 extern void func_87F01870(void *);
 extern void func_87F00030(void);
 extern void fragment64_main(s32);
-extern void func_8610880C(void);
-extern void func_86105008(void);
-extern void func_86104CAC(void);
 extern void func_87F00688(void);
 extern void func_800225C4(s32);
 extern u8 D_87F15B70[];
@@ -3047,7 +2951,6 @@ extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
 extern void Geo_RenderRootNode(s32);
-extern void func_86108018(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
@@ -3184,7 +3087,6 @@ void func_86108B14(s32 *arg0, s32 *arg1) {
     *arg1 = temp_v0;
 }
 
-extern void func_86108B14(s32 *arg0, s32 *arg1);
 void func_86108B28(u8 *arg0, s32 arg1) {
     u8 *temp_a0;
     s32 var_s1;
@@ -3262,8 +3164,6 @@ void func_86108C90(void) {
     }
 }
 extern s32 *func_86102630(s32);
-extern s32 func_86108A50(s32 *arg0);
-extern void func_86108B28(u8 *arg0, s32 arg1);
 extern void func_86108BE0(s32 arg0, u32 arg1);
 void func_86108EE4(void) {
     typedef struct { s32 pad; s32 rank; u32 flags; } Record;
@@ -3297,8 +3197,6 @@ void func_86108EE4(void) {
 }
 
 extern s32 * func_86102630(s32);
-extern s32 func_86108A50(s32 *arg0);
-extern void func_86108B28(u8 *arg0, s32 arg1);
 extern void func_86108BE0(s32 arg0, u32 arg1);
 void func_8610916C(void) {
     s32 count;
@@ -3327,9 +3225,6 @@ void func_8610916C(void) {
     }
 }
 
-extern void func_86108C90(void);
-extern void func_86108EE4(void);
-extern void func_8610916C(void);
 void func_86109318(void) {
     s8 mode;
 
@@ -3360,8 +3255,6 @@ void func_86109394(void) {
 }
 
 extern void func_800225C4(s32);
-extern void func_86109318(void);
-extern void func_86109394(void);
 void func_86109404(void) {
     func_86109318();
     if (((u32)(*(u8 *)(D_8610AD20 + 0x97D9)) >> 7) != 0) {
@@ -3391,7 +3284,6 @@ extern s32 func_87F01A40(void);
 extern s32 func_87F006AC(void);
 extern void func_80021ED8(s32);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_86104948(void);
 extern void func_861094BC(s32 arg0);
 void func_86109510(void) {
     s32 state;
@@ -3413,7 +3305,6 @@ void func_86109510(void) {
 }
 
 extern void func_87F006BC(void);
-extern void func_8610880C(void);
 extern s32 func_87F02104(void);
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
@@ -3523,7 +3414,6 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
-extern void func_86107A20(void);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80006158(void);
@@ -3531,7 +3421,6 @@ extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_87F0F480(s32);
-extern void func_86109864(void);
 s32 fragment49_main(s32 arg0, s32 arg1) {
     u8 *ptr;
     u8 *end;
@@ -3582,7 +3471,6 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
     return *(s32 *)((u8 *)D_8610AD20 + 0x97E8);
 }
 
-typedef struct { f32 x, y, z; } Vec_86109AE0;
 void func_86109AE0(s32 arg0, u8 *arg1) {
     s32 pad; // FAKE: retail frame is 0x28
     u8 *p;
@@ -3627,16 +3515,6 @@ void func_86109AE0(s32 arg0, u8 *arg1) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState(void);
-typedef struct {
-    u8 prim_r;
-    u8 prim_g;
-    u8 prim_b;
-    u8 prim_a;
-    u8 env_r;
-    u8 env_g;
-    u8 env_b;
-    u8 env_a;
-} Func86109D64Color;
 void func_86109D64(s32 arg0, s32 arg1) {
     u8 *context;
     void *record;

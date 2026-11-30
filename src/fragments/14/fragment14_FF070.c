@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment14.h"
 
 
 #ifdef VERSION_US
@@ -22,24 +23,8 @@ s32 func_81306F20(void *arg0) {
     return (s32)(D_8160BD1C((16 - ((struct S *)arg0)->value) / 16) * 23.0f);
 }
 // The 0x15370-offset block func_81306F74 passes to func_81302BB0.
-typedef struct unk_D_81306F74_owner {
-    /* 0x00000 */ u8 unk_00000[0x15370];
-    /* 0x15370 */ u8 unk_15370[1];
-} unk_D_81306F74_owner;
 // The state func_81306F74 colors: owner at 0x137AC, scale at 0x137D0, flags at 0x137EC/0x137F0,
 // mode at 0x137F5.
-typedef struct unk_func_81306F74 {
-    /* 0x00000 */ s16 unk_00000[4];
-    /* 0x00008 */ u8 unk_00008[0x137AC - 0x8];
-    /* 0x137AC */ unk_D_81306F74_owner *unk_137AC;
-    /* 0x137B0 */ u8 unk_137B0[0x137D0 - 0x137B0];
-    /* 0x137D0 */ f32 unk_137D0;
-    /* 0x137D4 */ u8 unk_137D4[0x137EC - 0x137D4];
-    /* 0x137EC */ s32 unk_137EC;
-    /* 0x137F0 */ s32 unk_137F0;
-    /* 0x137F4 */ u8 unk_137F4;
-    /* 0x137F5 */ u8 unk_137F5;
-} unk_func_81306F74;
 extern s32 func_81302BB0(u8 *);
 extern s16 *func_81609530(s32);
 extern void func_8160945C(s16 *, s16 *, s16 *, f32);
@@ -87,19 +72,6 @@ void func_8130707C(void *arg0, s32 arg1) {
 
 extern f32 func_8160762C(u8, s32, s32 *, s32 *);
 extern void func_81607440(s32, s32, s32, s32, f32, s32, s32);
-typedef struct unk_func_81307128_entry {
-    /* 0x00 */ u8 unk_00[8];
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09[0x18 - 0x9];
-} unk_func_81307128_entry;
-typedef struct unk_func_81307128 {
-    /* 0x00000 */ unk_func_81307128_entry entries[0x137B8 / 0x18];
-    /* 0x137B8 */ f32 unk_137B8;
-    /* 0x137BC */ u8 unk_137BC[0x137F4 - 0x137BC];
-    /* 0x137F4 */ u8 unk_137F4;
-    /* 0x137F5 */ u8 unk_137F5[0x137F9 - 0x137F5];
-    /* 0x137F9 */ u8 unk_137F9;
-} unk_func_81307128;
 void func_81307128(unk_func_81307128 *arg0, s32 arg1, s32 arg2) {
     s32 pad; // FAKE
     s32 sp38;
@@ -153,7 +125,6 @@ extern s32 func_81600DA8(void *, void *);
 extern void func_816078C4(s32, s32, s32, s32, s32, s32);
 extern void func_81606B5C(s32, s32, s32, s32);
 extern void func_816068C0(s32, s32, s32, s32);
-extern s32 func_81306F20(void *);
 extern void func_8160710C(s32, s32, s32);
 extern void func_816071AC(s32, s32, s32);
 
@@ -342,28 +313,6 @@ extern void func_800619E8(u8 *);
 extern void func_80061F44(u8 *);
 extern void func_80071E48(u8 *, u8 *);
 extern void func_8004D878(u8 *, s32, u8 *);
-typedef struct F8130785C_Record {
-    u8 count;
-    u8 unk_01;
-    u8 pad[2];
-    u8 *items[5];
-} F8130785C_Record;
-typedef struct F8130785C_State {
-    u8 unk_00000[8];
-    F8130785C_Record records[16];
-} F8130785C_State;
-typedef struct F8130785C_Tail {
-    u8 unk_0000[0x37AC];
-    u8 *unk_137AC;
-    u8 *unk_137B0;
-    u8 unk_137B4[0x37F4 - 0x37B4];
-    u8 unk_137F4;
-    u8 unk_137F5[3];
-    s8 unk_137F8;
-    u8 unk_137F9[2];
-    u8 unk_137FB;
-} F8130785C_Tail;
-typedef struct F8130785C_Flags { u32 pad:5; u32 bit26:1; u32 rest:26; } F8130785C_Flags;
 #define ST ((F8130785C_Tail *)((u8 *)arg0 + 0x10000))
 #define ENTRY(n) (((u8 (*)[0xCE8])arg1)[n])
 
@@ -479,7 +428,6 @@ void func_81307D08(void *arg0) {
     }
 }
 
-extern void func_81307D08(void *);
 extern s32 func_81307600(void *, s32);
 void func_81307DC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u8 *p;
@@ -578,7 +526,6 @@ extern Gfx *D_800D0510;
 extern void func_81605950(void);
 extern void *func_8160771C(u16 arg0, u16 arg1, u16 arg2);
 extern void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color);
-extern s32 func_81304678(u8 *arg0, u8 *arg1);
 extern s32 func_8130456C(void *, void *);
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
 extern void func_800498C4(void);
@@ -588,22 +535,12 @@ extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern const char *func_8004C874(s32, s32);
 extern void func_800499EC(void);
 extern s32 func_81601EAC(u8, u8);
-extern s32 func_81304884(u8 *arg0, s32 arg1);
 extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_8160324C(f32 alpha);
 extern void func_81603984(s32 arg0, s32 arg1);
 extern void func_8160852C(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-typedef struct {
-    u8 species;
-    u8 item;
-    u8 pad2[0x1B];
-    u8 level;
-    u8 pad1E[0x16];
-    char name[0x2C];
-    u8 icon[0xCE8 - 0x60];
-} F14Mon;
 #define SCALE (*(f32 *)(arg0 + 0x137D0))
 #define OWNER (*(u8 **)(arg0 + 0x137AC) + 0x15370)
 #define sx (x0 + i * 0x80)
@@ -813,7 +750,6 @@ void func_8130881C(u8 *arg0, void *arg1) {
 
 extern s32 func_8130F578(void *, s32 *);
 extern s32 func_81304444(void *, void *, s32);
-extern void * func_81307204(void *arg0, s32 arg1);
 void func_81308E3C(void *arg0)
 {
   struct W
@@ -857,9 +793,7 @@ extern void func_8130EB04(void *, s32, void *, s32, s32, s16 *, s16 *, s32);
 extern s32 func_8130456C(void *, void *);
 extern void func_800226C0(s32);
 extern void func_81304788(u8 *, s32 *, s32);
-extern void func_813049AC(u8 *, s16 *);
 extern s32 func_8160A920(u8 *);
-typedef struct unk_tail { u8 pad[0x137F5]; u8 state; } unk_tail;
 
 
 void func_81308F54(void *arg0) {
@@ -935,16 +869,8 @@ void func_813091E0(void *arg0) {
 }
 
 /* mkdraft:func_8130924C begin */
-extern void *func_81307204(void *arg0, s32 arg1);
 extern void func_800226C0(s32);
-extern void func_81307C94(void *);
 
-typedef struct unk_8130924C_entry {
-    u8 pad0[8];
-    u8 flag;
-    u8 data;
-    u8 pad1[0xE];
-} unk_8130924C_entry;
 
 
 
@@ -995,19 +921,11 @@ void func_8130924C(void *arg0) {
 /* mkdraft:func_8130924C end */
 
 /* mkdraft:func_81309394 begin */
-extern void *func_81307204(void *arg0, s32 arg1);
 extern void func_800226C0(s32);
-extern void func_81307C94(void *);
 
 // Record table at the object base: 0x18-byte entries. Byte 8 is the scan flag the do-while
 // loop tests (a non-zero entry ends the search); byte 9 is copied to the object's 0x137F9 byte
 // and is also where that byte is stored back, into the entry the scan started from.
-typedef struct unk_81309394_entry {
-    u8 pad0[8];
-    u8 flag;
-    u8 data;
-    u8 pad1[0xE];
-} unk_81309394_entry;
 
 
 
@@ -1128,7 +1046,6 @@ void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
     }
 }
 
-void func_813095C4(void *arg0, u16 arg1, s32 arg2);
 extern void func_800226C0(s32);
 void func_813096B4(void *arg0) {
     struct S { u8 pad0[0x137B6]; s16 count; u8 gap0[0x1C]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
@@ -1203,7 +1120,6 @@ void func_81309820(void *arg0) {
 }
 
 extern void func_800226C0(s32);
-extern void func_81307C94(void *arg0);
 void func_813098B0(void *arg0) {
     struct S { u8 pad0[0x137B4]; s16 count; s16 count2; u8 gap[0x41]; u8 value; };
     struct S *s = arg0;
@@ -1219,18 +1135,7 @@ void func_813098B0(void *arg0) {
     func_800226C0(0x12);
 }
 
-extern void func_81308F54(void *);
-extern void func_8130924C(void *);
-extern void func_81309394(void *);
-extern void func_81309820(void *);
 extern void func_81309740(void *, s32, s32);
-extern void func_8130911C(void *arg0);
-extern void func_813091E0(void *arg0);
-extern void func_813094E0(void *arg0);
-extern void func_81309550(void *arg0);
-void func_813095C4(void *arg0, u16 arg1, s32 arg2);
-extern void func_813096B4(void *arg0);
-extern void func_813098B0(void *arg0);
 extern u8 D_800CE060[];
 void func_81309928(struct State *arg0) {
     struct State { u8 pad[0x137D0]; f32 value; u8 gap[0x10]; s32 dirty; u8 gap2[0xF]; u8 idx; };
@@ -1260,9 +1165,6 @@ void func_81309ACC(u8 *arg0) {
     *(f32 *)(arg0 + 0x137D0) = 0.0f;
 }
 
-extern void func_8130924C(void *);
-extern void func_81309394(void *);
-void func_813095C4(void *arg0, u16 arg1, s32 arg2);
 extern void func_81309740(void *, s32, s32);
 extern f32 func_816092FC(void);
 extern u8 D_800CE060[];
@@ -1377,7 +1279,6 @@ f32 func_81309E80(f32 arg0) {
     return result;
 }
 
-extern f32 func_81309E80(f32 arg0);
 extern f32 func_816092FC(void);
 void func_81309EB0(void *arg0) {
     struct S { u8 pad[0x137C0]; f32 x; u8 pad4[4]; f32 y; u8 pad10[0x10]; s32 fy; s32 fx; };
@@ -1406,7 +1307,6 @@ void func_81309EB0(void *arg0) {
 
 extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 extern void func_81606E84(s16 *, s32, s32, f32, s32);
-typedef struct F8130A044_State { u8 pad[0x137BC]; f32 unk_137BC; u8 pad2[0x137E4 - 0x137C0]; s32 unk_137E4; } F8130A044_State;
 #define ST(t, off) (*(t *)((u8 *)arg0 + (off)))
 
 void func_8130A044(void *arg0, void *arg1) {

@@ -1,26 +1,7 @@
 #include "global.h"
+#include "fragment47.h"
 
 #ifdef VERSION_US
-typedef struct {
-    f64 radius, unk_08, center_x, center_y, center_z;
-    f64 unk_28, unk_30, unk_38, unk_40;
-    s32 flag;
-} Fragment47CurvePrefix;
-typedef struct { f64 x, y, z; } Fragment47Point;
-typedef struct {
-    Fragment47Point position;
-    f64 unk_18[3];
-    f64 unk_30[3];
-    f64 unk_48[3];
-    f64 unk_60[3];
-    f64 unk_78[4];
-    Fragment47Point unk_98;
-    f64 unk_B0[3];
-    f64 radius;
-    f64 unk_D0;
-    f64 unk_D8;
-    f64 unk_E0;
-} Fragment47MotionPrefix;
 
 extern void *func_87C00120(void *, f64, f64, f64);
 void func_86007A80(void *arg0, f64 arg1) {
@@ -58,7 +39,6 @@ void func_86007B4C(void *arg0, f64 radius) {
 }
 
 extern void func_87C00908(void *, f64, f64, f64);
-extern void func_86007EB4(void *arg0);
 void func_86007BE4(void *arg0, s32 arg1) {
     func_87C00120((u8 *)arg0 + 0x18, 0.0, 0.0, 0.0);
     func_87C00120(arg0, 0.0, 0.0, 0.0);
@@ -395,7 +375,6 @@ extern void func_87C00814(void *, void *, f64 *);
 extern void *func_87C002A8(void *, void *, f64);
 extern void *func_87C00160(u8 *, s32, u8 *);
 extern f64 func_86008BB4(Fragment47MotionPrefix *, s32, u8 *, void *, f64, f64, f64);
-extern void func_86007EB4(void *);
 
 // Fragment47MotionPrefix and Fragment47Point are declared at the top of
 // src/fragments/47/fragment47_24E0A0.c. The caller func_86009260 declared this
@@ -457,9 +436,6 @@ s32 func_86008E64(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment
     return 1;
 }
 
-extern s32 func_86009C08(void *arg0, void *arg1);
-extern s32 func_86009EF8(void *arg0, f64 arg1);
-extern s32 func_86009FB8(void *arg0, void *arg1, void *arg2);
 f64 func_86008F4C(Fragment47MotionPrefix *object, s32 flag, f64 divisor, Fragment47CurvePrefix *config, f64 threshold, Fragment47Point *point) {
     f64 difference[3];
     f64 adjustment[3];

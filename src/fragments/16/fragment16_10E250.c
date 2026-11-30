@@ -1,12 +1,9 @@
 #include "global.h"
 #include "controller.h"
+#include "fragment16.h"
 
 // Shared fragment 16 state owned by fragment16_code.c and the fragment data.
 extern Gfx *D_800D0510;
-extern s32 func_82000D10(s32 arg0, u8 *arg1);
-extern s32 func_82000D24(s32 arg0, void *arg1);
-extern s32 func_82000D64(s32 arg0, void *arg1);
-extern s32 func_82000D80(s32 arg0, void *arg1);
 
 void func_82000DE0(void) {
 }
@@ -24,8 +21,6 @@ extern s32 func_8004DCFC(s32, s32);
 extern s32 func_8004E308(s32, s32 (*)(s32, u8 *), s32);
 extern void *func_8004EB58(s32, s32);
 extern s32 func_8005049C(void *, s32);
-extern void Fragment16_InitGridState(void);
-extern s32 func_8200070C(void);
 extern s32 main_pool_get_available(void);
 
 // Fragment 16 (title screen) setup. Resets the menu state words, sets the
@@ -75,11 +70,6 @@ void func_82000DE8(void) {
 #endif
 
 #ifdef VERSION_US
-typedef struct {
-    u8 r;
-    u8 g;
-    u8 b;
-} Fragment16Color;
 extern s32 D_82001EB0, D_82001EB4;
 extern Fragment16Color D_82001CF0, D_82001CF4, D_82001CF8, D_82001CFC;
 extern char D_82001D10[], D_82001D24[], D_82001D2C[];
@@ -229,13 +219,7 @@ void func_82001344(void) {
 extern s32 func_8006D268(s32);
 extern void BgStage_DrawFrame(void);
 extern void func_800503A4(void *);
-extern void Fragment16_DrawFadingOverlay(void);
-extern void func_82001344(void);
-extern void Fragment16_DrawSelectionList(void);
-extern void Fragment16_DrawSelectionPopup(void);
-extern void func_82001304(void);
 extern void func_80008648(void);
-extern void func_820006B8(void);
 void func_820014C4(void) {
     BgStage_DrawFrame();
     if (func_8006D268(0x202) != 0 && ((D_80087200->buttonsPressed) & 4) != 0) {
@@ -488,8 +472,6 @@ s32 func_82001A78(void) {
 #ifdef VERSION_US
 extern u8 D_1000000[];
 extern u8 D_446E30[], D_447D00[];
-extern s32 func_82001A78(void);
-extern void func_82000DE8(void);
 extern s32 main_pool_push_state(s32);
 extern s32 main_pool_pop_state(s32);
 extern s32 func_80055948(s32);

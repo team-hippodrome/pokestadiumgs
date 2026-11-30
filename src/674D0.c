@@ -1,4 +1,5 @@
 #include "global.h"
+#include "674D0.h"
 
 #ifdef VERSION_US
 s32 func_800668D0(s32 a) {
@@ -39,14 +40,7 @@ s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
     return result;
 }
 
-typedef struct SceneConfig674D0 {
-    s32 words[4];
-} SceneConfig674D0;
 
-typedef struct SceneContext674D0 {
-    u8 unk_00[0x2C];
-    void *unk_2C;
-} SceneContext674D0;
 
 extern SceneConfig674D0 D_8009DEF8;
 extern u8 D_81600000[];

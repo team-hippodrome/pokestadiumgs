@@ -1,10 +1,9 @@
 #include "global.h"
+#include "fragment47.h"
 
 
 #ifdef VERSION_US
 extern void func_87F0455C(void);
-extern void func_8600BA50(void);
-extern void func_8600AAD4(void);
 extern void func_87F024CC(void);
 extern void func_86004FDC(void *, s32);
 extern void ModelRenderer_InitDisplayRoots(void);
@@ -31,12 +30,6 @@ void func_8600CE2C(s32 arg0) {
     func_80008648();
 }
 
-typedef struct {
-    u32 active : 1;
-    u32 unk_30 : 5;
-    u32 skip : 1;
-    u32 rest : 25;
-} Fragment47StageFlags;
 extern void func_86006D64(void *, s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageContext_SetClearColor(s32);
@@ -114,16 +107,6 @@ extern u8 D_1000000[], D_446E30[], D_447D00[];
 
 // D_8600E110 + 0x75C0 as separate one-bit flags. Fragment47StageFlags groups
 // bits 30-26 into unk_30; the tail below tests bits 29 and 28 individually.
-typedef struct {
-    u32 active : 1;
-    u32 unk_30 : 1;
-    u32 unk_29 : 1;
-    u32 unk_28 : 1;
-    u32 unk_27 : 1;
-    u32 unk_26 : 1;
-    u32 skip : 1;
-    u32 rest : 25;
-} Fragment47StageFlagBits;
 
 
 

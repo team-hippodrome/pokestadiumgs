@@ -1,4 +1,5 @@
 #include "global.h"
+#include "21C0.h"
 
 #ifdef VERSION_JP
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/21C0/DisplayTask_Initialize.s")

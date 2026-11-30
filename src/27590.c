@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include "27590.h"
 
 #ifdef VERSION_US
 
@@ -7,11 +8,6 @@ const u8 D_800A3990[] = { 8, 15, 18, 12, 8, 11, 13, 6, 26, 12, 12, 7, 25 };
 
 extern u32 func_800194A0(void);
 
-typedef struct {
-    u8 unk_00;  /* upper limit of result: the loop stops once result passes it */
-    u8 unk_01;
-    u16 unk_02; /* scaled by the random draw to form the loop's sum target */
-} AudioTuneRecord_80026990;
 
 extern AudioTuneRecord_80026990 D_800918DC[];
 
@@ -225,7 +221,6 @@ u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *state, u8 channel) {
     return best;
 }
 
-void func_80027634(void);
 
 void func_80027490(void) {
     u8 i;

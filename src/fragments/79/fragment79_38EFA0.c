@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment79.h"
 
 
 void func_8411F710(void) {
