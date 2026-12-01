@@ -1,6 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment16.h"
+#include "44E70.h"
+#include "517E0.h"
+#include "6670.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 
 // The initializer clears this 0x144-byte state: a 22-byte header,
@@ -8,9 +15,6 @@
 //@src/2CA0.c
 static F16State1D58 sState1D58;
 
-extern s32 func_8005633C(void);
-extern s32 func_8004D690(s32);
-extern void _bzero(void *, s32);
 void Fragment16_InitGridState(void) {
     F16State1D58 *state = &sState1D58;
 
@@ -24,7 +28,6 @@ void Fragment16_InitGridState(void) {
     state->resources[2] = func_8004D690(28);
 }
 
-extern void func_800226C0(s32);
 s32 func_82000098(void) {
     s32 ret = 0;
     F16State1D58 *state = &sState1D58;
@@ -40,7 +43,6 @@ s32 func_82000098(void) {
 
 /* mkdraft:Fragment16_UpdateGridFill begin */
 // Legacy view of controls[2], retaining its existing object symbol.
-extern void func_800548C4(Quad800548C4 *);
 
 // Fill the transition grid; once every cell reaches five, commit the
 // target selection to the saved settings and the current state.
@@ -95,7 +97,6 @@ void Fragment16_UpdateGridFill(void) {
 /* mkdraft:func_820001F0 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void func_8004657C(void);
 
 
 void func_820001F0(s16 *arg0) {
@@ -146,7 +147,6 @@ void func_820001F0(s16 *arg0) {
 }
 /* mkdraft:func_820001F0 end */
 
-extern void func_800468A0(s32);
 void func_820006B8(void) {
     s16 *base = &D_82001D58;
     s32 *table = (s32 *)((u8 *)base + 8);
@@ -157,7 +157,6 @@ void func_820006B8(void) {
 }
 
 static Fragment16FadeState sFadeState;
-extern s32 func_800061EC(void);
 
 
 s32 func_8200070C(void) {
@@ -178,7 +177,6 @@ s32 func_8200070C(void) {
     }
 }
 
-extern s32 func_80001FF0(void);
 
 // Steps the overlay fade: mode 1 waits, then covers the screen and starts the
 // mode-2 blink; mode 3 pulses until the overlay is opaque past the limit, then
@@ -261,8 +259,6 @@ void func_82000794(void) {
 }
 
 extern Fragment16Fade D_82001EA4;
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_80094E38[];
 extern Gfx *D_800D0510;
 void Fragment16_DrawFadingOverlay(void) {

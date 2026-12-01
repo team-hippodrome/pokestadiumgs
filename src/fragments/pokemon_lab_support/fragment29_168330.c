@@ -1,22 +1,23 @@
 #include "global.h"
 #include "fragment29.h"
+#include "35D40.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
 
 
 extern u8 D_8800ED50[];
-extern void func_880046EC(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32*,s32*,s32*,s32*,u8,u8,void*);
-extern void func_80044424(s16,s16,s16,s16,s16,s16,s16,s16,s32,s32);
 
 extern s32 func_88002958(u8 **, u16, s32, s16);
-extern void func_88003480(s32, u16, u16, s16 *, s16 *);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_80049064(s32, s32, s32, const char *);
 extern s32 func_80049290(s32, s32, const char *);
 
 extern u8 D_8800ED40; extern u8 D_8800ED41;
 void func_880022F0(void) { D_8800ED40 = 10; D_8800ED41 = 1; }
 
 extern Fragment29Input *D_80087200;
-extern void func_800226C0(s32);
 s16 func_8800230C(Fragment29Node *node) {
     s16 selected = 0;
     s16 enabled = *(s16 *)((u8 *)node + 0x18);
@@ -186,7 +187,6 @@ void func_88002720(s16 *arg0, u16 arg1, s32 *arg2) {
 }
 /* mkdraft:func_88002720 end */
 
-extern s32 func_800472B8(s32);
 void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count,
                    s16 spacing, F29TextMask *mask) {
     s32 row;
@@ -228,7 +228,6 @@ s32 func_88002958(u8 **strings, u16 count, s32 font, s16 style) {
     return width;
 }
 
-extern s32 func_800472E0(u8 *); extern s32 func_800472B8(s32);
 s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3) {
     s32 temp_s2;
     s32 temp_s3;
@@ -254,7 +253,6 @@ s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3) {
     return (result * var_s2 + (arg3 * (var_s2 - 1))) & 0xFFFF;
 }
 
-extern s32 func_8003514C(void);
 u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count,
                   s32 font, s16 spacingX, s16 spacingY, s16 left, s16 right,
                   s16 top, s16 bottom, s32 constrain, s16 selection, void *mask) {
@@ -337,7 +335,6 @@ void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode) {
     }
 }
 
-extern s32 func_80001FF0(void);
 extern s8 D_8800EF40, D_8800EF41;
 extern s16 D_8800EF42, D_8800EF44;
 u8 func_880032C4(void) {
@@ -688,14 +685,7 @@ extern u8 *D_8800ECC0;
 extern u8 *D_8800ECC4;
 extern u8 D_8800ED50[];
 
-extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
-extern void func_8004B35C(s16, s16, u16, u16, s32);
-extern s32 func_8004C990(s32, s32);
 extern s32 func_8004CA10(u16 *);
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D27C(u8 *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_88005740(void);
 
 
 void func_88004180(void)

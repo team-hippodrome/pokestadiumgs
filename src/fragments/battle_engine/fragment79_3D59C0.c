@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 
 // Translation unit for the 26-record trail pool (Stadium 1 counterpart:
@@ -115,8 +116,6 @@ void func_8416654C(f32 arg0, f32 *arg1, f32 arg2) {
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 
-extern void func_841098FC(Vec3f *);
-extern f32 Math_AbsF32(f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 

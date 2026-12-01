@@ -281,4 +281,16 @@ void AudioSequence_AllocateChannels(s32 player_index);
 void func_8001F9B0(void *arg0);
 void func_8001FA80(void);
 
+
+void func_8001C404(s32 arg0);
+void AudioLayer_Disable(AudioLayerDisablePrefix *layer);
+void func_8001C744(void *arg0, s32 arg1);
+void func_8001C794(s32 arg0);
+void func_8001C8FC(void *arg0, s32 arg1);
+void func_8001CB1C(void *arg0, void *arg1);
+s32 func_8001CE70(SequenceLayer *layer, s32 sameSound);
+s32 func_8001D340(L340Layer *layer, s32 cmd);
+s32 func_8001DA54(SequenceLayer *layer, s32 cmd);
+void func_8001ED64(SequencePlayer *seq_player);
+
 #endif // _1CDC0_H_

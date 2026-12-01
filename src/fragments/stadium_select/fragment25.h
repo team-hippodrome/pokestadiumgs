@@ -62,4 +62,24 @@ f32 func_82102CE4(u8 *arg0, u8 *arg1);
 void func_82102D34(f32 *arg0);
 void func_82102DB8(Vec2f *arg0, Vec2f *arg1, f32 arg2);
 
+
+void func_82100020(s32 x, s32 y, s32 width, s32 height, u8 *prim, u8 *env);
+s32 func_82100764(f32 arg0);
+s32 func_82100AEC(s32 a, void *p);
+s32 func_82100B2C(s32 a, void *p);
+s32 func_82100B6C(s32 arg0, void *arg1);
+s32 func_82100C14(s32 arg0, void *arg1);
+void func_82101094(void *arg0, s32 arg1, s32 arg2);
+void func_82101420(s32 arg0);
+void func_8210144C(u8 *arg0, s32 arg1);
+void func_82101A30(void *arg0);
+f32 func_82101AB4(u8 *arg0);
+f32 func_82101AFC(U82101p *arg0);
+f32 func_82101B44(void **arg0);
+void func_82101CB4(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
+void func_82101D88(void *arg0, f32 arg1, f32 arg2, f32 arg3);
+void func_82101FB4(u8 *arg0, f32 *arg1, f32 arg2);
+void func_82102444(s32 arg0, s32 arg1);
+void func_82102B94(u8 *arg0, f32 arg1, f32 arg2);
+
 #endif // _FRAGMENT25_H_

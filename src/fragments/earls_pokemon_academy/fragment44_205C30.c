@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "4F800.h"
 
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
@@ -21,7 +24,6 @@ const char D_8AF29AE0[] = "ogSetPage_ITEM_MENU() End\n";
 
 
 /* mkdraft:func_8AF179C0 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF179C0(s32 mode, void *record) {
@@ -47,7 +49,6 @@ s32 func_8AF179C0(s32 mode, void *record) {
 /* mkdraft:func_8AF179C0 end */
 
 /* mkdraft:func_8AF17A5C begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF17A5C(s32 mode, void *record) {
@@ -247,12 +248,7 @@ void func_8AF18190(void) {
 }
 
 /* mkdraft:func_8AF181F4 begin */
-extern void func_800476A0(u8 *arg0, s32 arg1);
-extern s32 func_800476FC(s32 arg0, s32 arg1);
-extern s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8004C4B0(s32 value);
-extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
 extern void func_8004E308();
 extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 extern void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2);
@@ -414,13 +410,9 @@ extern u8 *D_8AF34F68, *D_8AF34F6C;
 extern s16 D_8AF34FF4, D_8AF34FF6, D_8AF34FF8, D_8AF34FFA;
 
 
-extern void func_8AF19E50(s16);
 
-extern void func_8AF19E24(s16);
 
-extern void func_8AF1A1B8(s16, s16);
 
-extern void func_8AF1A0DC(s16);
 
 extern void func_8AC06400(void *, s32);
 
@@ -644,8 +636,6 @@ s16 func_8AF18888(void) {
     }
     return result;
 }
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void func_8AF19850(void) {
     func_800498C4();
     func_800499EC();

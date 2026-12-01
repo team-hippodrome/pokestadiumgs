@@ -181,4 +181,26 @@ void func_86305D88(u8 *arg0);
 void func_86305E20(u8 *arg0);
 void func_863060CC(s32 arg0);
 
+
+void func_86300020(s32 arg0);
+void func_863003DC(void *arg0);
+s32 func_86300818(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3);
+void func_863013C8(void);
+void Fragment51_InitPlayerActor(s32 player_index);
+void func_86302404(void);
+void Fragment51_UpdateSpawnCount(void);
+void Fragment51_UpdateRoundProgress(void);
+void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind);
+void func_863043E4(void);
+s32 func_86304920(f32 point_x, f32 point_z, f32 first_x, f32 first_z, f32 second_x, f32 second_z, f32 third_x, f32 third_z, f32 fourth_x, f32 fourth_z);
+void func_86305144(u8 *arg0, s32 arg1);
+s32 func_86305448(u8 *arg0);
+void func_86305840(u8 *arg0);
+void func_86305A04(struct unk_func_86305B44 *arg0);
+void func_86305FD8(s32 arg0);
+void func_863060FC(void **arg0);
+void func_86306710(void **arg0);
+void func_86306AC0(void **arg0);
+void func_86306D3C(void);
+
 #endif // _FRAGMENT51_H_

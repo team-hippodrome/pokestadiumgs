@@ -1,12 +1,12 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment29.h"
+#include "audio_cue_dispatch.h"
 
 
 extern s8 D_8800ED30; extern s8 D_8800ED31;
 void func_88001900(void) { D_8800ED30 = 10; D_8800ED31 = 1; }
 
-extern void func_800226C0(s32);
 // Select an enabled pressed direction, then repeat held D-pad directions after
 // the shared delay. Bounds suppress the movement sound; the key is still returned.
 s16 func_8800191C(void *arg0) {

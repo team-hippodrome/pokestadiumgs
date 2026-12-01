@@ -17,7 +17,6 @@ Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* ad
 }
 
 extern void* Gfx_AllocDisplayList();
-extern Gfx* DisplayList_BuildIndexedTextureSegment();
 extern u16 D_80094904;
 
 void DisplayList_InitIndexedTextureSegment(s32 arg0, Func810038BCState* state) {
@@ -37,7 +36,6 @@ void DisplayList_BuildTwoSegmentChain(Gfx* gfx, u32* addresses) {
     gSPEndDisplayList(gfx++);
 }
 
-extern void DisplayList_BuildTwoSegmentChain();
 
 void DisplayList_InitTwoSegmentChain(s32 arg0, Func810038BCState* state) {
     Gfx* gfx;
@@ -59,7 +57,6 @@ void DisplayList_BuildConditionalSegment(Gfx* gfx, u32* addresses) {
     gSPEndDisplayList(gfx++);
 }
 
-extern void DisplayList_BuildConditionalSegment();
 
 void func_810039CC(s32 arg0, Func810038BCState* state) {
     Gfx* gfx;

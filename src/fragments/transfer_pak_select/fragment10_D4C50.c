@@ -1,14 +1,17 @@
 #include "global.h"
 #include "fragment10.h"
-
-
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "26850.h"
+#include "3A00.h"
 extern void _bzero(void *, s32);
-extern s32 func_8004C8C0(u16);
-extern s32 func_8004D690(s32);
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
-extern void *func_81600E28(void *, s32, s32);
+
+
 extern void func_82801510(void *, s32, s32, s32, s32);
 
 void func_82800020(u8 *arg0, s16 *arg1, s32 arg2) {
@@ -44,8 +47,6 @@ void func_828000CC(u8 *arg0) {
     func_80008648();
 }
 
-extern void func_81600954(void *);
-extern void func_81600A34(void *, s32, s32, s32, s32, s32, s32);
 extern void func_82801BE8(void *, void *);
 extern void func_81600B30(void *);
 void func_8280018C(u8 *arg0, s32 arg1) {
@@ -55,14 +56,11 @@ void func_8280018C(u8 *arg0, s32 arg1) {
     func_81600B30(*(void **)(arg0 + 8));
 }
 
-extern void func_80064D28(void);
-extern void func_816018CC(s32);
 extern void func_800086A4(s32);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageContext_SetClearColor(u16);
-extern void func_80025CBC(s32);
 extern void func_800225C4(s32);
 s32 func_828001FC(u8 *arg0)
 {
@@ -173,14 +171,7 @@ s32 func_828001FC(u8 *arg0)
 }
 
 /* mkdraft:fragment10_main begin */
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
-extern u8 *func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80008514(s32);
 extern void func_80008624(void);
@@ -189,8 +180,6 @@ extern void StageLoader_WaitForRetrace(void);
 extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_816031AC(void);
-extern s32 func_828001FC(u8 *);
 
 s32 fragment10_main(s32 arg0, s16 *arg1) {
     s32 configuration;

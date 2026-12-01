@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4AC10.h"
 
 
 extern Snapshot_8AF09B60 D_8AF2CC38;
@@ -196,7 +197,6 @@ s16 func_8AF0A0B4(void) {
 }
 
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC05F00(void *);
 extern s32 func_8AC0665C(s16 *, s16);

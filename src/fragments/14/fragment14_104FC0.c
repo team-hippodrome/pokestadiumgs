@@ -1,15 +1,21 @@
 #include "global.h"
 #include "fragment14.h"
+#include "3EA20.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/menu_widget_library/fragment11.h"
 
 
 s32 func_8130CE30(u8 *arg0) {
     return *(s32 *)(arg0 + 0x5C) != 0;
 }
 
-extern s32 func_81601FA0(u8);
-extern s32 func_81601980(s32 *, s32);
-extern void func_81601D24(s32, s32);
-extern f32 func_816092FC(void);
 s32 func_8130CE3C(u8 *arg0) {
     s32 result;
     u8 selector;
@@ -27,10 +33,6 @@ s32 func_8130CE3C(u8 *arg0) {
     return result;
 }
 
-extern s32 func_81601FA0(u8);
-extern s32 func_81601980(s32 *, s32);
-extern void func_81601D24(s32, s32);
-extern f32 func_816092FC(void);
 s32 func_8130CEAC(u8 *arg0) {
     s32 result;
     if ((arg0[0x35] == 1) || (func_8130CE30(arg0) == 0)) {
@@ -51,12 +53,10 @@ s32 func_8130CEAC(u8 *arg0) {
 
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern void func_816072FC(void *arg0);
 
 /* mkdraft:func_8130CEF0 begin */
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern void func_816072FC(void *arg0);
 
 
 f32 func_8130CEF0(u8 *arg0, u8 *arg1) {
@@ -112,7 +112,6 @@ f32 func_8130D098(u8 *arg0, unk_func_8130D45C *arg1) {
     func_816072FC(arg1);
     return scale;
 }
-extern void func_8160945C(void *, const s16 *, const s16 *, f32);
 f32 func_8130D1FC(u8 *arg0, unk_func_8130D45C *arg1) {
     f32 t;
     const s16 colors[4][4] = {
@@ -137,7 +136,6 @@ f32 func_8130D1FC(u8 *arg0, unk_func_8130D45C *arg1) {
 }
 
 
-extern void func_816072FC(void *arg0);
 f32 func_8130D340(u8 *arg0, unk_func_8130D45C *arg1) {
     f32 t;
     f32 w;
@@ -159,9 +157,6 @@ f32 func_8130D340(u8 *arg0, unk_func_8130D45C *arg1) {
 }
 
 
-extern void func_8160732C(void* arg0, void* arg1);
-extern void func_8160724C(s16* arg0, s16* arg1);
-extern void func_816072FC(void* arg0);
 
 void func_8130D45C(u8* arg0, unk_func_8130D45C* arg1, unk_func_8130D45C* arg2) {
     unk_func_8130D45C var_sp18;
@@ -183,10 +178,6 @@ const u16 D_81312760[4] = { 6, 5, 3, 4 };
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern f32 func_816092FC(void);
-extern f32 func_8160BCB0(f32, f32);
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_8130D4E0(u8 *arg0, s16 *pos) {
     static f32 D_813120B0 = 0.0f;
     s32 i;
@@ -219,10 +210,6 @@ s32 D_813120D0 = 100;
 s32 D_813120D4 = 100;
 
 extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
-extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
-extern void func_816073A0(void *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_81607408(void);
 
 
 void func_8130D6A4(u8 *arg0) {
@@ -263,7 +250,6 @@ void func_8130D6A4(u8 *arg0) {
 }
 
 /* mkdraft:func_8130DA04 begin */
-extern void func_816048E0(s32, s32, s32, s32, f32);
 
 void func_8130DA04(u8 *arg0, void *arg1) {
     unk_func_8130D45C rectangle;
@@ -345,21 +331,6 @@ void func_8130DA04(u8 *arg0, void *arg1) {
 /* mkdraft:func_8130DA04 end */
 
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_81605908(s32, s32, s32, s32, s32 *);
-extern void func_81605950(void);
-extern void func_816059CC(s32, s32, s32, s32, s32 *);
-extern s32 *func_80062CE0(u8);
-extern u8 func_80062D98(u8);
-extern void func_81603C84(s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern s32 func_816087C8(u8 *);
-extern void *func_8004B7A4(s32);
-extern u8 func_8006397C(s32);
-extern s32 func_80063270(u8);
-extern u8 func_800639C0(s32);
-extern void func_81607408(void);
-extern void func_81606304(s32, s32, s32, s32, s32);
-extern void func_81602DA4(s32);
 extern s32 D_813120C4, D_813120C8, D_813120CC, D_813120D0, D_813120D4;
 extern Gfx D_80094E38[], D_80094F50[];
 extern const s32 D_813127C0[4];
@@ -566,7 +537,6 @@ void func_8130EA8C(u8 *arg0, u8 *arg1) {
 }
 // The 0x20-byte record func_8130EB04 copies to +0x3C (func_81601A38 initializes it otherwise).
 extern void func_8130F5AC(u8 *arg0);
-extern void func_81601A38(void *, s32);
 void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5,
                    unk_func_8130D45C *arg6, s32 arg7) {
     *(s32 *)(arg0 + 4) = arg7;
@@ -616,7 +586,6 @@ void func_8130EC94(u8 *arg0) {
 }
 
 /* mkdraft:func_8130EC9C begin */
-extern void func_800226C0(s32);
 extern void func_81306C18(void *, s32, s32 *, s32);
 extern u8 D_800CE060[];
 
@@ -726,7 +695,6 @@ void func_8130EC9C(u8 *arg0) {
 /* mkdraft:func_8130EC9C end */
 
 extern u8 D_800CE060[];
-extern void func_800226C0(s32);
 void func_8130EF88(u8 *arg0) {
     u8 *input = D_800CE060 + arg0[0x37] * 40;
     u8 *counts = *(u8 **)(arg0 + 0x6C);
@@ -763,7 +731,6 @@ void func_8130EF88(u8 *arg0) {
     }
 }
 
-extern f32 func_816092FC(void);
 void func_8130F09C(u8 *arg0) {
     f32 step = func_816092FC();
     *(f32 *)(arg0 + 0x2C) += step;
@@ -775,7 +742,6 @@ void func_8130F09C(u8 *arg0) {
 }
 
 extern s16 func_81306B0C(void *);
-extern void func_800226C0(s32);
 void func_8130F0FC(u8 *arg0) {
     s32 status;
     void *target;
@@ -799,7 +765,6 @@ void func_8130F0FC(u8 *arg0) {
     }
 }
 
-extern f32 func_816092FC(void);
 void func_8130F184(u8 *arg0) {
     s32 sp18;
     s32 speed;
@@ -831,14 +796,11 @@ void func_8130F270(u8 *arg0) {
     }
 }
 
-extern void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height);
-extern s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1);
 // FAKE: func_80042F94 is void at its definition (src/43700.c); an int return reserves v0
 // across this call, and the countdown local read from arg0+0x70 then takes v1.
 // Declaring the real void return gives diff score 35.
 extern s32 func_80042F94();
 extern s32 func_80043678(u8 *arg0);
-extern f32 func_816092FC(void);
 
 
 void func_8130F2C4(u8 *arg0, u8 *arg1) {

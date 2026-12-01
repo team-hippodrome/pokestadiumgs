@@ -151,4 +151,9 @@ s32 func_8006CEE8(u16 arg0);
 s32 func_8006CF70(s16 arg0);
 void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5);
 
+
+s32 func_8006A5AC(s32 arg0);
+s32 func_8006A73C(u16 arg0, s32 arg1, s32 arg2);
+s32 func_8006CBA0(s32 a,s32 b);
+
 #endif // _6AA80_H_

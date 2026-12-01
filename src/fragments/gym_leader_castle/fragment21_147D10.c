@@ -1,12 +1,12 @@
 #include "global.h"
 #include "fragment21.h"
+extern void _bzero(void *, s32);
 
 
 // The transition state and flags share this loader-cleared runtime record.
 //@src/2CA0.c
 static F21Transition9680 sTransition9680;
 
-extern void _bzero(void *, s32);
 void func_82507D90(void) {
     _bzero(&D_82509680, 0x12C8);
     D_82509686 = 1;

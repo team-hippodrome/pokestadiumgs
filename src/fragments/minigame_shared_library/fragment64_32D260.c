@@ -1,14 +1,14 @@
 #include "global.h"
 #include "fragment64.h"
+#include "44E70.h"
+#include "3280.h"
+#include "4CC20.h"
+#include "3A00.h"
 
 
 extern void _bcopy(void *, void *, s32);
 void func_87F0A5F0(s32 arg0) { s32 sp18[2]; _bcopy(&arg0, &sp18[0], 4); }
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 MainPool_AllocAligned(s32, s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 s32 func_87F0A61C(void) { s32 ptr = MainPool_AllocState(main_pool_get_available(), 0); s32 result = MainPool_AllocAligned(ptr, 0xC, 4); MainPool_FinalizeAllocation(ptr); return result; }
 
 void func_87F0A66C(u8 *arg0, u32 *arg1, u32 *arg2) {
@@ -38,9 +38,6 @@ void func_87F0A6C8(TreeNode_80050428 *arg0, s32 arg1, u32 *arg2, u32 *arg3) {
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_800504BC(s16 *);
 void func_87F0A714(s32 arg0, Fragment64BarNode *arg1) {
     struct { s16 position[2]; u32 unused; } scratch;

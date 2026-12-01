@@ -1,10 +1,22 @@
 #include "global.h"
 #include "fragment50.h"
+#include "27590.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "3FBE0.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "36300.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "39C70.h"
+#include "3280.h"
 
 extern void *D_8620E198;
 extern void *D_87F119DC;
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
 extern void func_862005B4(s32, s32, s32);
 void func_86200020(s32 arg0) {
     *(s32 *)((u8 *)D_8620E198 + 0x73CC0) = arg0;
@@ -98,8 +110,6 @@ void func_86200344(s32 arg0, s32 arg1) {
 /* mkdraft:func_86200344 end */
 
 extern void func_87F0277C(void *);
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
 extern void * func_87F025B8(void *, void *);
 extern void * D_8620E198;
 void SceneMotion_CreateThreeModels(void) {
@@ -116,7 +126,6 @@ void SceneMotion_CreateThreeModels(void) {
     }
 }
 
-extern void Vec3f_CrossProductFromPoints(f32 *, f32 *, f32 *, f32 *);
 extern void func_80035A10(f32 *);
 
 void func_862005B4(s32 arg0, s32 arg1, s32 arg2) {
@@ -430,9 +439,6 @@ void func_8620148C(void) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_862014B8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -445,8 +451,6 @@ void func_862014B8(s32 arg0, s32 arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void * D_8620E198;
 s32 func_8620157C(s32 arg0) {
     void *result; void *ptr; f32 scale;
@@ -487,7 +491,6 @@ void func_86201620(void) {
     }
 }
 
-extern u32 func_8003570C(void);
 
 // Shuffles order[0..3] (initially 0, 1, 2, 3) with up to ten random swaps, then clears unk73BB8.
 void func_8620169C(void) {
@@ -532,7 +535,6 @@ s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 en
 extern void *D_8620E198;
 extern void *D_87F119DC;
 extern s32 SceneMotion_IsCrossXZNonnegative(f32, f32, f32, f32);
-extern void func_80027A28(u16, u8);
 
 void func_862017F8(void *arg0) {
     s32 index;
@@ -578,7 +580,6 @@ void func_862017F8(void *arg0) {
 /* mkdraft:func_862017F8 end */
 
 extern void *D_87F119D8;
-extern void func_87C03B60(void *, void *, void *);
 extern void func_87F026E8(void *, void *);
 #define G ((u8 *)D_8620E198)
 #define O ((u8 *)D_87F119DC)
@@ -668,7 +669,6 @@ void func_86201A58(void) {
 #undef F
 
 extern Gfx *D_800D0510;
-extern void GeoRender_ApplyMaterialState(void);
 void func_86201DE4(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -680,8 +680,6 @@ void func_86201DE4(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_86201E70 begin */
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void *D_8620E198;
 
 void func_86201E70(s32 arg0) {
@@ -993,9 +991,7 @@ void func_862028F0(void) {
 }
 /* mkdraft:func_862028F0 end */
 
-extern void func_80035700(u32);
 extern OSTime osGetTime(void);
-extern s32 func_80001FF0(void);
 extern void func_87F026E8(void *, void *);
 extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
 extern void *D_8620E198;
@@ -1035,7 +1031,6 @@ void func_86202AC4(void) {
     func_87F0C094((u8 *)D_8620E198 + 0x70, 56.0f, 47.0f, 56.0f, 2708.0f, -0x23E1, 0x2000);
 }
 
-extern s32 func_80001FF0(void);
 extern void *D_8620E198;
 // Initializes the scene parameters at the start of D_8620E198: clears bit 0x80 of the byte at
 // 0xE4, then stores constants. Values divided by func_80001FF0 (refresh rate, 50 PAL / 60
@@ -1099,21 +1094,14 @@ extern void func_87F00030(void);
 
 extern void func_87F0455C(void);
 
-extern void func_8004DDF4(s32);
 
-extern s32 main_pool_get_available(void);
 
-extern void *MainPool_AllocState(s32,s32);
 
 extern void *func_80040E80(void *,void *);
 
-extern void *func_8004DF38(void *,s32,s32);
 
-extern void *MainPool_AllocAligned(void *,s32,s32);
 
-extern void MainPool_FinalizeAllocation(void *);
 
-extern void ModelRenderer_InitDisplayRoots(void);
 
 extern void func_80037E9C(s32,void *);
 
@@ -1129,7 +1117,6 @@ extern void func_87F0D48C(void *,void *,s32);
 
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
 
-extern void StageFade_StartFromOpaque(s32);
 
 extern void func_87F00688(void);
 
@@ -1265,7 +1252,6 @@ s32 func_8620392C(void) {
     return 1;
 }
 
-extern void func_87D00354(void *, f32 *);
 typedef struct F86203B08Node F86203B08Node;
 struct F86203B08Node {
     u8 pad00[4];
@@ -1405,14 +1391,11 @@ void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2
     func_87F06240(x + 0x29, y + 2, 0.57f, 0.57f, n % 10);
 }
 
-extern void func_8004D1FC(void *);
 extern void func_80044270(s32, s32, s16, s16, s32, s32, s32, s32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
-extern s32 func_80001FF0(void);
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern s32 func_8004C990(s32, s32);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern Gfx * D_800D0510;
 extern void * D_8620E198;
@@ -1486,18 +1469,13 @@ void func_862040AC(void) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
-extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
-extern void func_80008648(void);
 // Per-frame draw, the same sequence as Fragment51_DrawSceneFrame: clear the color and
 // depth buffers, render the scene root, then the overlays selected by the state at 0xE8
 // and the flag word at 0x73CBC.
@@ -1532,8 +1510,6 @@ void func_862048B0(void) {
 extern s32 func_87F08208(void *);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
-extern void func_800226C0(s32);
-extern void StageContext_SetClearColor(s32);
 void func_86204A00(void) {
     s32 temp_v0;
     func_8620739C();
@@ -1555,9 +1531,7 @@ void func_86204A00(void) {
 
 /* mkdraft:func_86204A9C begin */
 extern void *D_8620E198;
-extern u32 func_8003570C(void);
 extern void func_86201E70(s32);
-extern s32 func_80001FF0(void);
 extern void func_862070B0(void);
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);

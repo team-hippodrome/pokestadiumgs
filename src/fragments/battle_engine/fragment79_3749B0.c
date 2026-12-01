@@ -62,7 +62,6 @@ s32 func_841051D8(u16 arg0, u16 arg1) {
     return func_8410922C(arg0 - 0x2000, arg1);
 }
 
-extern s32 func_841051D8(u16, u16);
 void func_84105250(u16 *arg0, u16 arg1) {
     u16 value;
     value = *arg0;
@@ -75,7 +74,6 @@ void func_84105250(u16 *arg0, u16 arg1) {
 
 /* mkdraft:func_841052AC begin */
 extern s32 D_84190188;
-extern s32 func_841051D8(u16, u16);
 void func_84105250(u16 *, u16);
 
 // Dispatches on D_84190188 for index D_84190180: reads a 16-bit table word and
@@ -255,7 +253,6 @@ void func_84105630(u8 *arg0, s32 arg1) {
     }
 }
 
-extern void func_84105630(u8 *, s32);
 s32 func_8410580C(s32 arg0, u8 *arg1, s32 arg2) {
     switch (arg0) {
     case 0:

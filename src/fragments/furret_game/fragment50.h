@@ -162,4 +162,19 @@ void SceneAux_LoadResources(void);
 void Geometry_ComputeLineProjection(f32 *point, f32 *start, f32 *end, f32 *distance, f32 *parameter, Vec3f *closest);
 f32 Geometry_ComputePlaneParameter(f32 *plane, f32 *point, f32 *direction);
 
+
+void func_86200080(s32 arg0, u8 *arg1);
+void func_862005B4(s32 arg0, s32 arg1, s32 arg2);
+void func_86200C30(s32 baseAddr, void *objv, void *triv, s32 *count, f32 *arg4);
+void func_86201418(s32 arg0, s32 arg1, void *arg2);
+s32 func_8620157C(s32 arg0);
+s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 end_z);
+void func_86201E70(s32 arg0);
+void func_862048B0(void);
+void func_86204FEC(void);
+void func_862055F0(u8 *arg0, s32 arg1, s32 arg2);
+s32 func_8620581C(s32 arg0, u8 *arg1, u8 *arg2);
+void func_862070B0(void);
+s32 Geometry_IsPointInTriangleXZ(f32 point_x, f32 point_z, f32 first_x, f32 first_z, f32 second_x, f32 second_z, f32 third_x, f32 third_z);
+
 #endif // _FRAGMENT50_H_

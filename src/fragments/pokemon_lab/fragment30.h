@@ -69,4 +69,11 @@ void func_88103CE0(void);
 void func_88103DC8(void);
 s32 func_88104730(u8 arg0);
 
+
+void func_8810009C(s32 arg0, s32 arg1);
+void func_88100264(void);
+void func_88101184(s32 center_x, s32 center_y, s32 texture, f32 scale);
+void func_8810179C(s32 arg0);
+void func_88104214(void);
+
 #endif // _FRAGMENT30_H_

@@ -47,4 +47,7 @@ void func_8840104C(void);
 void func_88401200(void);
 s32 fragment33_main(s32 arg0, s32 arg1);
 
+
+void func_88401364(s32 arg0);
+
 #endif // _FRAGMENT33_H_

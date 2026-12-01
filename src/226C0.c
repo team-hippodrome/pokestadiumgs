@@ -1,5 +1,12 @@
 #include "global.h"
 #include "226C0.h"
+#include "186C0.h"
+#include "27590.h"
+#include "28D40.h"
+#include "35BE0.h"
+#include "254A0.h"
+#include "269B0.h"
+#include "23DA0.h"
 
 
 extern void func_80015AB8(void);
@@ -14,11 +21,7 @@ void func_80021AC0(s32 arg0, s32 arg1) {
 }
 
 extern void func_80021AC0(s32, s32);
-extern void func_80028140(void);
-extern void func_80035020(s32);
-extern void func_800248A0(void);
 extern void func_80018728(s32, s32);
-extern void Audio_RenderNextBuffer(s32, s32, s32, s32);
 
 void Audio_InitializeTaskState(void) {
     func_80021AC0(0, 0);
@@ -32,8 +35,6 @@ void func_80021B50(void) {
     func_80018728(0x82010000, 0);
 }
 
-extern s32 func_80017AC0(void);
-extern void func_80034FE0(void);
 s32 Audio_BuildSchedulerTask(void) {
     s32 *address;
     address = &D_80090090;
@@ -46,9 +47,6 @@ s32 Audio_BuildSchedulerTask(void) {
 }
 
 extern s32 func_800187AC(void);
-extern void func_800239C8(void);
-extern void func_80027490(void);
-extern void Audio_UpdateDeferredSounds(void);
 extern void Audio_UpdateCommandQueue(void);
 extern u8 D_80090220;
 extern u8 D_80090A54;

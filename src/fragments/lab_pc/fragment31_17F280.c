@@ -1,11 +1,21 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "585D0.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "3280.h"
+#include "36300.h"
 
 
-extern void Util_Free(s32);
-extern void func_8821CE40(s32);
-extern void main_pool_pop_state(s32);
 extern s32 D_88234564;
 
 void func_8820C000(void) {
@@ -39,8 +49,6 @@ u8* func_8820C040(s32 mode, u8 slot) {
 }
 
 extern u8 func_88A007BC(s32);
-extern s32 func_80001FF0(void);
-extern void func_88001C6C(void*, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 void func_8820C114(u8 slot, s32 list) {
     s16 flags;
 
@@ -57,18 +65,11 @@ void func_8820C114(u8 slot, s32 list) {
                  43, 43, flags, 70);
 }
 
-extern s32 main_pool_push_state(s32);
-extern s32 mem_pool_try_init(s32, s32);
-extern void* mem_pool_alloc(void*, s32);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
 extern s32 D_882345D0;
 extern s8 D_88006868;
-extern s32 func_800606F4(s32);
 extern void func_88A00D0C(void*);
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 extern s32 D_880068B4;
 extern void func_88205EB0(
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
@@ -79,12 +80,8 @@ extern void func_88205EB0(
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
     s16, s16, s16, s16, s16, s16, s16, s16, s16, s16,
     s16, s16, s16, s16, s16, s16, u8, u8, void (*)(void));
-extern s32 func_8004C54C(s32, s32);
 extern u8 D_8800686D;
-extern void* func_8004C8A0(void*, s32, s32, s32);
-extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern void D_88000E4C(void);
-extern s32 D_882346F0;
 void func_8820C258(void) {
     u32 index;
     void* pool;
@@ -131,8 +128,6 @@ void func_8820C258(void) {
     func_88005B60(0, D_88000E4C, D_88000E4C, D_88000E4C);
 }
 
-extern void func_88001C24(void*, u16, u8);
-extern void func_88001D0C(void*);
 void func_8820C65C(u8 slot, s32 enabled) {
     F31SelectionScroll* record;
 
@@ -163,9 +158,6 @@ void func_8820C65C(u8 slot, s32 enabled) {
 }
 
 extern u8* D_88A01C64;
-extern s32 func_88202158(u8*, s32);
-extern u8 func_8006378C(u8);
-extern s32 func_8800005C(void);
 s32 func_8820C798(void) {
     u8* state = D_88234710;
     u8 slot = state[0];
@@ -233,7 +225,6 @@ s32 func_8820C94C(void) {
     return result;
 }
 
-extern void func_8800225C(void*, s16, s16);
 extern s32 func_88A00FD4(u8);
 void func_8820CA50(u8 slot, u8 type) {
     s32 category;
@@ -256,10 +247,7 @@ void func_8820CAE4(u8 slot, u8 type) {
     }
 }
 
-extern void* Util_Malloc(s32);
 extern void* D_8800EF54;
-extern void func_800226C0(s32);
-extern void func_88004990(u8, u8);
 void func_8820CB74(void) {
     u32 index;
     F31Transfer* transfer = Util_Malloc(12);
@@ -319,7 +307,6 @@ void func_8820CCA8(void) {
 extern u8 D_88234934;
 extern void func_88A016F0(s32, u8*, s16);
 extern void func_88202AA0(s32, s16);
-extern void func_88001900(void);
 void func_8820CE2C(void) {
     u32 index;
     u8* other;
@@ -347,20 +334,14 @@ void func_8820CE2C(void) {
     *(u8*)D_88234710 ^= 1;
 }
 
-extern void* func_8004C874(s32, s32);
-extern s16 D_8800EF58;
 extern s32 D_88234564;
 extern u8 D_88006020[];
 extern void func_88206508(void *, u8 *);
-extern void func_88206460(void);
 extern s32 func_88200D04(u8);
-extern void func_88206430(void);
 extern void func_882295E4(s16, s16, s32);
 extern void func_88228BCC(s16, s16, s32);
-extern void LabPC_CreateSortDialog();
 extern void func_882064B4(s32, s32 *, void *, void *);
 extern void func_880020CC(void *);
-extern void func_88002720(s16 *, u16, s32 *);
 extern s32 func_8822CED0(u8, s16, u8, void (*)(void));
 extern u8 func_88A01074(u8, u8, s32);
 
@@ -766,10 +747,7 @@ s32 func_8820E580(void) {
     return result;
 }
 
-extern s16 D_8800EF58;
 extern Gfx* D_800D0510;
-extern s32 func_8004D1FC(u8*);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8820E6A4(void) {
     s32 category;
@@ -810,10 +788,6 @@ void func_8820E6A4(void) {
     }
 }
 
-extern void* Color_SetRGB(void*, u8, u8, u8);
-extern void func_880006E0(void*);
-extern void func_800496A4(s32, s32);
-extern void* func_8004C874(s32, s32);
 extern void* D_8800687C;
 extern void func_80048E30(void*, s16, s16, void*, s32);
 void func_8820E9BC(void) {
@@ -1176,7 +1150,6 @@ void func_8820ED44(u8 slot, u8 arg1)
   while (0);
 }
 
-extern void func_800495F8(s32, s32, s32, void *, s32);
 extern void *func_88A00938(u8 *);
 void func_8820F74C(s16 arg0, s16 arg1, u8 *arg2, u8 arg3) {
     if (func_88202158(arg2, 1) == 0) {
@@ -1187,7 +1160,6 @@ void func_8820F74C(s16 arg0, s16 arg1, u8 *arg2, u8 arg3) {
     func_80048E30(D_8800687C, arg0, arg1, func_88A00938(arg2), 1);
 }
 
-extern s32 func_88005CC0(s32, void*);
 
 
 void func_8820F7EC(u8 slot, u8 limit) {
@@ -1251,8 +1223,6 @@ void func_8820F7EC(u8 slot, u8 limit) {
 }
 
 extern s32 func_8005CAA4(s32);
-extern s32 func_80053230(s32);
-extern void func_8004D5B8(s32, s32, s32, const char*, ...);
 void func_8820FC78(u8 slot) {
     s32 x;
     u16 limit;
@@ -1278,7 +1248,6 @@ void func_8820FC78(u8 slot) {
 
 void func_8820FD58(void) { func_8820FC78(0); func_8820FC78(1); }
 
-extern void func_80049064(s32, s32, s32, const char*);
 
 void func_8820FD80(void) {
     func_800496A4(4, 2);
@@ -1287,7 +1256,6 @@ void func_8820FD80(void) {
     func_80049064(0x140, 0x183, 1, func_8004C874(0x21, (*(s16 *)((u8 *)(D_88234710) + (8)))));
 }
 
-extern s32 D_880068B8;
 extern u8 *D_8800ECC4;
 extern u8 *D_8800ECC0;
 extern Gfx *D_800D0510;
@@ -1296,27 +1264,13 @@ extern Gfx D_80094F50[];
 extern Gfx D_80094DE0[];
 extern Gfx D_80094E00[];
 extern u8 D_88005FA0[];
-extern s32 D_882345C8;
-extern s16 D_8800EF58;
-extern u8 D_8800686C;
 extern s32 func_8004CA10(u8 *);
 extern void func_88002C2C(u8, u8, u8);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_800499EC(void);
 extern void func_88206714(u8 *, u8);
 extern void func_88207D14(s32);
-extern void func_8820ED44(u8, u8);
-extern void func_88005C7C(void);
 extern void func_88206CC0(u8 *, s32, s32, s32, s32, s32, void *);
-extern void func_88000808(u8, s32, s32, s32, s32);
-extern void func_880006BC(u8 *);
 extern void func_80006F70(Gfx **, s32, s32, s32, s32);
 extern void func_882027F0(u8 *, s32, s32, s32, s32, s32, s32);
-extern void func_88005F08(void);
-extern s32 func_880032C4(void);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);
 
 void func_8820FDF8(void) {

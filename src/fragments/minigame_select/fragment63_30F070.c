@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment63.h"
+#include "3280.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 
 
 extern void *D_87F119DC;
@@ -16,7 +22,6 @@ void func_87E0B700(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState();
 void func_87E0B73C(s32 arg0, s32 arg1) {
     void *context;
 
@@ -31,7 +36,6 @@ void func_87E0B73C(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_8004C8C0(s32);
 
 void func_87E0B7F4(void) {
     func_8004C8C0(0x15E);
@@ -41,10 +45,6 @@ void func_87E0B7F4(void) {
     func_8004C8C0(0x163);
 }
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 process_geo_layout(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
 void func_87E0B834(void *arg0) {
     s32 temp = MainPool_AllocState(main_pool_get_available(), 0);
     *(s32 *)((u8 *)arg0 + 8) = process_geo_layout(temp, D_87E1A2C0);
@@ -52,13 +52,9 @@ void func_87E0B834(void *arg0) {
 }
 
 /* mkdraft:func_87E0B884 begin */
-extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_8003F1DC(void *);
-extern void func_87E0C6CC();
 extern void func_87F0ADE0(void *, u32);
 extern u8 *func_87F0AEC0(void *, void *, s32, s32, s32, void *, u8 *);
 extern s32 func_87F0AFD0(u8 *, f32 *, f32 *, s16 *);
-extern s32 main_pool_alloc(s32, s32);
 
 
 void func_87E0B884(void *arg0) {
@@ -88,7 +84,6 @@ void func_87E0B884(void *arg0) {
 }
 /* mkdraft:func_87E0B884 end */
 
-extern s32 func_8004C990(s32, s32);
 
 void func_87E0B9F0(void *arg0) {
     s32 var_s1;
@@ -343,7 +338,6 @@ void func_87E0C390(void *arg0) {
 #endif
 }
 
-extern void func_87E0BEB4();
 void func_87E0C3F8(void *arg0) {
     f32 *var_v1;
     void *var_v0;
@@ -366,7 +360,6 @@ void func_87E0C3F8(void *arg0) {
 #endif
 }
 
-extern void func_87E0BFFC(s32, s32, s32);
 void func_87E0C454(void *arg0, s32 arg1) {
     void *var_v0;
 
@@ -421,12 +414,10 @@ void func_87E0C5E4(s32 arg0) {
     func_87E0BFFC(arg0, -1, 0);
 }
 
-extern void func_87E0C290(u8 *, s32);
 void func_87E0C608(u8 *arg0, s32 arg1) {
     func_87E0C290(arg0, arg1);
 }
 
-extern void func_87E0B7F4();
 
 void func_87E0C628(void *arg0, s32 arg1) {
     (*(s32 *)((u8 *)(arg0) + (4))) = arg1;
@@ -437,7 +428,6 @@ void func_87E0C628(void *arg0, s32 arg1) {
 }
 
 extern void func_87F0277C(void *, s32 *);
-extern s32 func_87E0BE78(void *arg0);
 s32 func_87E0C664(s32 *arg0) {
     s32 temp_v0;
     s32 sp18;
@@ -458,8 +448,6 @@ s32 func_87E0C664(s32 *arg0) {
 
 /* mkdraft:func_87E0C6CC begin */
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 

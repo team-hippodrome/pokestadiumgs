@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "BF50.h"
 
 
 void OwnerLinkedFourStream_Init(void) {
@@ -31,9 +32,6 @@ void OwnerLinkedFourStream_Init(void) {
     }
 }
 
-extern u8 *func_84109B88(Vec3f, u8);
-extern void func_84109BA4(u8 *, Vec3f);
-extern s16 MathUtil_Atan2s(f32, f32);
 void OwnerLinkedFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
                    f32 arg10, f32 arg11, f32 arg12, s16 arg13) {
     s32 i;

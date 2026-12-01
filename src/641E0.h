@@ -51,4 +51,9 @@ s32 func_800647C8(u8 arg0);
 s32 func_80064800(u8 arg0);
 s32 func_8006483C(u8 *arg0);
 
+
+u8 func_80063660(u8 arg0);
+s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine);
+s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag);
+
 #endif // _641E0_H_

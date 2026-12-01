@@ -3,8 +3,6 @@
 
 
 extern u16 D_80091B10;
-extern void Audio_QueueDeferredSound(s32 sound, s32 delay, u8 parameter);
-extern void func_80023A3C(s32, s32, s32);
 
 void func_80024480(s32 channel, s32 kind) {
     u8 volume;
@@ -177,7 +175,6 @@ void func_80024480(s32 channel, s32 kind) {
 }
 
 s32 func_80024864(void) {
-    extern s32 func_80019230(s32, s32, s32);
     if (func_80019230(4, 0, 0) != 0) {
         return 1;
     }

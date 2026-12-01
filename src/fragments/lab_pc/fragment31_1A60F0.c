@@ -1,11 +1,14 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
-extern void func_800226C0(s32);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(void *);
-extern void func_88001900(void);
 extern u8 *D_882345F4;
 extern s32 D_880068B4;
 void func_88232E70(void) {
@@ -20,18 +23,10 @@ void func_88232E70(void) {
 
 extern void *D_8800EF54;
 extern Gfx *D_800D0510;
-extern s16 D_8800EF58;
 extern s8 D_889041A0;
 extern u8 D_88234746;
 extern u8 *D_88234620;
-extern s32 func_88216D98(s8, s8);
-extern s32 func_88216E28(s8, s8);
-extern void func_800496A4(s32, s32);
 extern void func_882033B0(void *, void *);
-extern void func_88217F70(s16, s16, u8, u8);
-extern s32 func_88902B70(u8 *);
-extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void *Util_Malloc(s32);
 
 
 // Coordinate prefix; func_8800225C updates y from the active row and row height.

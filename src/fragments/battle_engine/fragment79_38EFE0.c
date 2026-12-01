@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
+#include "23DA0.h"
+#include "36300.h"
 
 
 extern s32 D_84191208;
@@ -38,9 +40,6 @@ s32 func_8411F878(s32 arg0) {
 extern u8 *D_84193DD0; extern void func_8411FEE8(u16);
 s32 func_8411F8C4(s32 arg0) { if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0xE)) == 0) { func_8411FEE8(0); return 1; } return 0; }
 
-extern void func_8410B104(void);
-extern void func_800238C4(void);
-extern s32 func_8411F750(s32);
 extern void func_841125F4(s32, s32);
 void func_8411F90C(s32 arg0, s32 arg1) {
     func_8410B104();
@@ -50,11 +49,7 @@ void func_8411F90C(s32 arg0, s32 arg1) {
 
 extern s32 D_84191208;
 extern s32 D_8419120C;
-extern s32 func_8003570C(void);
-extern u8 *D_841911E0;
-extern void func_84111348(s32, s32);
 extern void func_841125F4(s32, s32);
-extern s32 func_8411F750(s32 arg0);
 extern void func_8411FEE8(u16 arg0);
 void func_8411F94C(void *arg0, void *arg1) {
     u32 v0;
@@ -67,9 +62,6 @@ void func_8411F94C(void *arg0, void *arg1) {
     func_84111348(func_8411F750((s32) arg0), 0xA);
 }
 
-extern void func_84112564(s32);
-extern void func_84111348(s32, s32);
-extern u8 *D_841911E0;
 void func_8411F9D8(s32 arg0, s32 arg1) {
     func_8411FEE8(0x12C);
     func_841125F4(D_84191208, 0x1B);
@@ -203,9 +195,6 @@ typedef struct unk_D_84193DD0 {
     /* 0x09 */ u8 unk_09[7];
     /* 0x10 */ unk_D_84193DD0_entry unk_10[1];
 } unk_D_84193DD0;
-extern void func_8410B578(f32);
-extern void func_84109118(s32);
-extern u8 D_841911FA;
 void func_8411FF1C(void) {
     s32 flags;
     s32 cmd;

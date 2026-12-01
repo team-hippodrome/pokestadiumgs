@@ -1,26 +1,20 @@
 #include "global.h"
 #include "fragment32.h"
+#include "3280.h"
+#include "3A00.h"
+#include "585D0.h"
+#include "641E0.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 
 extern s8 D_88006868;
 extern u8 *D_88601890;
-extern void func_8005E6B8(s32);
-extern s32 func_8005E728(s32, s32);
-extern u8 func_80063804(u8);
 extern s32 func_886000F0(u16);
-extern s32 func_8800005C(void);
-extern s32 func_8005ECA4(s32), func_8005ED78(s32), func_8005EE4C(s32);
-extern void _bzero(void *, s32);
-extern s32 GbSave_GetUnownDexEntry(s32, u8);
-extern s32 main_pool_push_state(s32), main_pool_pop_state(s32);
-extern s32 mem_pool_try_init(s32, s32);
-extern void *mem_pool_alloc(void *, s32);
-extern s32 GbSave_GetRecordCapacity(s32);
-extern s32 func_8005CB38(s32, s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern void func_80062304(u8 *);
-extern u8 func_80064520(u16);
 // Build species flags and Unown form flags for D_88601890. Saved dex entries
 // mark forms with 2; species-201 records in the selector-32/33 archives mark 3.
 void func_88308080(void) {

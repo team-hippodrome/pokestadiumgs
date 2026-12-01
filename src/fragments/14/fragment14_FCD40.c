@@ -1,9 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment14.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/menu_widget_library/fragment11.h"
 
 
-extern void func_81609A90(u8 *, u8 *);
 void func_81304BB0(u8 *arg0, s32 arg1) {
     u8 sp30[8];
     u8 sp28[8];
@@ -56,8 +60,6 @@ void func_81304C58(u8 *arg0, u8 *arg1) {
     func_81304BB0(arg0, 1);
 }
 
-extern void *func_81609530(s32);
-extern void func_8160945C(s16 *, s16 *, s16 *, f32);
 f32 Fragment14_InterpolatePanelRectangle(u8 *arg0, u8 *arg1) {
     f32 progress;
     u8 *origin;
@@ -110,7 +112,6 @@ s32 func_81304E24(u8 *arg0) {
     return 1;
 }
 
-extern void func_800226C0(s32);
 s32 Fragment14_UpdatePanelInput(u8 *arg0) {
     u16 pressed;
     ControllerState *controller;
@@ -186,7 +187,6 @@ s32 func_813050C0(u8 *arg0) {
     return 0;
 }
 
-extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void Fragment14_UpdatePanelState(u8 *arg0, void *arg1) {
     s16 rectangle[4];
     s32 active;
@@ -216,23 +216,8 @@ void Fragment14_UpdatePanelState(u8 *arg0, void *arg1) {
     func_81600A34(arg1, arg0, active, rectangle[0], rectangle[1], rectangle[2], rectangle[3]);
 }
 
-extern void func_816048E0(s32, s32, s32, s32, f32);
-extern void func_816073A0(void *);
-extern void func_816054FC(s32, s32, s32, s32);
 extern Gfx *D_800D0510;
 extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
-extern void func_81603598(s32, s32, s32, s32, f32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800499EC(void);
-extern void func_81608918(s32, s32, f32 *);
-extern void func_81607408(void);
 void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 arg2, f32 *arg3, void *arg4) {
     s32 lower_height;
     s32 lower_y;
@@ -271,7 +256,6 @@ void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 
     func_81607408();
 }
 
-extern s32 func_81600DA8(void *, void *);
 void Fragment14_DrawSelectionPanel(u8 *arg0, void *arg1) {
     u8 rectangle[8];
     f32 progress;

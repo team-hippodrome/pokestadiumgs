@@ -1,9 +1,10 @@
 #include "global.h"
 #include "72540.h"
-
-
-extern s32 MainPool_AllocAligned(s32, s32, s32);
+#include "3280.h"
+#include "3A00.h"
 extern void _bzero(s32, s32);
+
+
 s32 func_80071940(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
         arg1 = MainPool_AllocAligned(arg0, 0xAA8, 4);
@@ -12,12 +13,9 @@ s32 func_80071940(s32 arg0, s32 arg1) {
     return arg1;
 }
 
-extern s32 main_pool_get_available(void);
 extern s32 func_8004DDF4(s32);
 extern s32 func_8004DEF8(s32);
-extern s32 MainPool_AllocState(s32, s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 void func_80071984(s32 arg0, s32 arg1) {
     s32 state;
     s32 before;
@@ -38,7 +36,6 @@ void func_80071984(s32 arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0xAA4) += delta;
 }
 
-extern void func_80071984(s32, s32);
 void func_80071A40(s32 arg0, s16 *arg1) {
     s16 *ptr;
 

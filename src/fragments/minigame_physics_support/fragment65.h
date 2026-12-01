@@ -12,4 +12,6 @@ f32 func_87D0059C(f32 *arg0, f32 *arg1);
 f32 func_87D005E8(f32 *a, f32 *b, f32 *c);
 void func_87D00648(void *arg0, void *arg1, void *arg2);
 
+
+
 #endif // _FRAGMENT65_H_

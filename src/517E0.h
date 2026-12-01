@@ -120,4 +120,21 @@ s32 func_80056184(void *arg0);
 s32 func_800561E4(void);
 s32 func_8005633C(void);
 
+
+s32 func_80050D20(s32 arg0, s32 arg1);
+void * func_80051138(s32 arg0);
+void func_80051610(void *arg0, s32 arg1, s32 arg2);
+s32 func_80051BF0(u32 arg0, void *arg1, s16 arg2);
+void func_80052ECC(s32 arg0);
+s32 func_80053B38(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 func_80053F04(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 func_80054E10(u16 *arg0);
+void func_80055260(s32 arg0, s32 arg1);
+void func_800555B4(s32 arg0);
+void func_8005565C(s32 arg0);
+s32 func_80055A9C(void *arg0, s32 arg1);
+s32 func_80055B14(void *arg0, s32 arg1);
+void func_80055EF0(void *arg0, s32 arg1);
+s32 func_800562B8(s32 arg0);
+
 #endif // _517E0_H_

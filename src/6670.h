@@ -16,4 +16,7 @@ void Cont_BlockEepromQueue(void);
 void Cont_NoBlockEepromQueue(void);
 void Cont_InitEepromQueue(void);
 
+
+void func_80006158(void);
+
 #endif // _6670_H_

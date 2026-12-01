@@ -1,8 +1,15 @@
 #include "global.h"
 #include "fragment31.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "3280.h"
 
 
-extern void func_800226C0(s32);
 extern F31Panel D_88234680[];
 
 void func_882041B0(void) {
@@ -28,8 +35,6 @@ typedef struct {
     s32 unk28;
     s32 unk2C;
 } F31Menu;
-extern s32 func_80001FF0(void);
-extern s32 func_8800005C(void);
 extern u8 D_88006020[];
 extern u8 *D_88234568[];
 extern s32 func_88002958(u8 **, u16, s32, s16);
@@ -71,17 +76,10 @@ void func_882041F0(void) {
 }
 
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
-extern s32 func_80001FF0(void);
 extern void func_88200134();
-extern void func_88002720(void *, u16, void *);
 extern void func_88003A00(s32);
-extern void func_882000AC(u8, s16, s16, u16, u16, s32, s32, u8);
 extern void D_88000E4C(void);
-extern void func_882105B0(void);
-extern void func_88213530(void);
 extern void Input_SetRepeatController(s32);
-extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
 extern s32 D_80087200;
 extern s32 D_88234564;
 
@@ -211,7 +209,6 @@ void func_88204400(void) {
 #undef S16
 #undef S32
 
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 
 
 void func_88205114(s32 arg0, s32 arg1) {
@@ -221,7 +218,6 @@ void func_88205114(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_88205200 begin */
-extern void func_80044424(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle, s32 tile);
 
 // Both parameters are s32: the target loads arg1 from its incoming-argument home
 // slot as a word (lw 0x3c(sp)) and narrows the result with sll/sra, and it also
@@ -242,30 +238,16 @@ extern Gfx D_80094E00[];
 extern Gfx D_80094F50[];
 extern void *D_8800ECC4;
 extern void *D_8800ECC0;
-extern u8 D_8800686C;
 extern u8 D_8800686D[];
 extern void *D_8800687C;
 extern void *D_88234588[];
 extern s32 func_8004D1FC(void *);
 extern s32 func_8004D27C(void *, s32, s32);
-extern void *func_88000578(void *, u8);
 extern void func_88002C2C(u8, u8, u8);
 extern s32 func_8004CA10(void *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_88002BA0(u8, u8, u8);
-extern void func_88200180(u8);
-extern void func_88000808(u8, s16, s16, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 extern s32 func_80048E30(void *, s32, s32, void *, s32);
 extern s32 func_80049668(s32);
-extern void func_8004989C(s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern s16 Envelope_Advance(void *);
-extern void func_80049064(s32, s32, s32, s32);
-extern void func_800499EC(void);
-extern void func_8004B314(s32, s32, s32, s32);
 void func_882052F8(void) {
     s32 i,y;
     struct {u8 r,g,b;} color;

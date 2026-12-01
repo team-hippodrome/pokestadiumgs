@@ -1,5 +1,8 @@
 #include "global.h"
 #include "57C0.h"
+#include "65820.h"
+#include "35D60.h"
+#include "AC80.h"
 
 
 extern void osWritebackDCacheAll(void);
@@ -15,7 +18,6 @@ s32 func_80004BEC(u8 *arg0) {
     return osRecvMesg((OSMesgQueue *)(arg0 + 4), &msg, 1);
 }
 
-extern s32 profiler_log_gfx_time(s32);
 s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
 
@@ -66,7 +68,6 @@ s32 Sched_RequestTaskYield(u32 arg0) {
     return var_v1;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 s32 Sched_HandleRspCompletion(u8 *arg0) {
     s32 result;
     u32 taskType;
@@ -115,7 +116,6 @@ s32 Sched_HandleRspCompletion(u8 *arg0) {
     return result;
 }
 
-extern s32 profiler_log_gfx_time(s32);
 
 void Sched_HandleRdpCompletion(u8 *arg0) {
     profiler_log_gfx_time(2);
@@ -282,8 +282,6 @@ s32 Sched_TryYieldActiveTask(void) {
 }
 
 extern S1_unk_D_800AA660 *D_800CDA30;
-extern void func_80064DF4(void);
-extern void Audio_StopProcessing(void);
 void Sched_HandlePreNMI(void) {
     S1_unk_D_800AA660 *var_s0;
     var_s0 = D_800CDA30;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
 
 
 // The midpoint transfers count between columns and updates the source item.
@@ -9,8 +10,6 @@
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern u8 D_88234934;
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8820F74C(s16, s16, u8 *, u8);
 extern void func_8820AAD0(s16, s16, void *);
 extern void func_88201CF4(void *, void *);
 extern Gfx *D_800D0510;

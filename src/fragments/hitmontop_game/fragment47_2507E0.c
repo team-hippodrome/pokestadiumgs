@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment47.h"
+#include "44E70.h"
+#include "4CC20.h"
+#include "8470.h"
 
 const s16 D_8600D990[4][2] = { {22, 19}, {270, 19}, {22, 202}, {270, 202} };
 const s16 D_8600D9A0[8] = {6, 7, 8, 9, 2, 3, 4, 5};
@@ -14,7 +17,6 @@ s32 func_8600A1C0(f32 arg0) {
     return ((temp_v1 << 0xA) + (s32) (((arg0 - (f32) temp_v1) + 0.000488f) * 1024.0f)) & 0xFFFF;
 }
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8600A20C(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
                    s32 arg8, s32 arg9) {
@@ -88,9 +90,6 @@ void func_8600A20C(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
     }
 }
 
-extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 void func_8600A5B0(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
@@ -162,7 +161,6 @@ u8 *func_8600AAA4(s32 arg0) {
     return result;
 }
 
-extern s32 func_8004C8C0(s32);
 extern void func_87F061D0(void);
 s32 func_8004C990(s32, s32);
 void func_8600AAD4(void) {
@@ -178,7 +176,6 @@ void func_8600AAD4(void) {
 }
 
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
-extern s32 func_8004D1FC(u8 *);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void func_8600AB6C(s32 slot, s32 variant, void *context) {
@@ -238,7 +235,6 @@ void func_8600AE6C(u8 *arg0) {
     }
 }
 
-extern s32 func_80008970(void);
 void func_8600B100(u32 hold_animation) {
     static s32 animation_phase = 0;
     void *image;
@@ -260,7 +256,6 @@ void func_8600B100(u32 hold_animation) {
     func_8600A5B0((s16)(138.0f - additional_width * 0.5f), 16, (u16)((f32)func_8004CA10((u16 *)image) + additional_width), (u16)func_8004CA24((u16 *)image), image);
 }
 
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 void func_8600B328(u32 hold_animation) {
     static s32 animation_phase = 0;
     s32 image;

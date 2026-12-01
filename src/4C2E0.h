@@ -29,4 +29,7 @@ void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2);
 void func_8004BF3C(s32 arg0, s32 arg1, s32 arg2);
 void func_8004BFC4(s32 arg0, s32 arg1, s16 arg2);
 
+
+s32 func_8004B754(s32 a);
+
 #endif // _4C2E0_H_

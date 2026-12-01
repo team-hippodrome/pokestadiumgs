@@ -1,5 +1,13 @@
 #include "global.h"
 #include "8470.h"
+#include "3E40.h"
+#include "78D0.h"
+#include "95C0.h"
+#include "AC80.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "35D60.h"
+#include "7A50.h"
 
 
 extern Gfx *D_800D0510;
@@ -100,7 +108,6 @@ void Gfx_SetDefaultGeometryState(void) {
     gSPTexture(D_800D0510++, 0, 0, 0, G_TX_RENDERTILE, G_OFF);
 }
 
-extern void GfxImage_ResetCurrent(void);
 extern s32 func_8000339C(void);
 extern void Memmap_SetSegmentMap(s32, s32, s32);
 extern void func_80002178(void *);
@@ -113,12 +120,6 @@ void func_80007E18(void) {
 }
 
 extern s32 D_80087234;
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
-extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
-extern void func_8000B0F0(void);
-extern void TextRenderer_FlushQueuedStrings(Gfx **, s32);
-extern void draw_profiler(s32);
-extern void func_800034E4(Gfx **);
 extern u32 Gfx_AllocDisplayList(s32);
 void StageLoader_SetupFrame(void) {
     GfxImage_SetRenderTarget(&D_800D0510, ((s32 *)((u8 *)(u32)D_800D0554 + 0x18))[*(s8 *)((u8 *)(u32)D_800D0554 + 0x16)]);
@@ -146,7 +147,6 @@ void StageLoader_SetupFrame(void) {
 
 void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); func_80007E18(); }
 
-extern void Gfx_GetDisplayListRange(void **, s32 *);
 void StageLoader_BeginFrame(void) {
     u8 *context;
     u8 *request;
@@ -178,10 +178,6 @@ void func_80008188(void) {
     gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
 }
 
-extern s32 main_pool_alloc(s32, s32);
-extern s32 Display_GetFramebufferClearColor(void);
-extern s32 func_800071A4(s32, s32, s32, s32, s32);
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
 StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount, s8 depthFlag, s8 type, s32 allocate) {
     StageContextRecord *context;
     s32 index;
@@ -251,10 +247,6 @@ void StageContext_SaveAndSwitch(void *arg0) {
     D_800D0554 = (s32) arg0;
 }
 
-extern void func_8003539C(void);
-extern void Display_QueueFramebufferRequest(s32);
-extern void Display_WaitForCompletion(void);
-extern u8 func_80002014(void);
 extern void Display_ClearFramebufferLine(u16);
 void func_80008514(s32 arg0) {
     D_800D0554 = arg0;
@@ -266,7 +258,6 @@ void func_80008514(s32 arg0) {
     StageLoader_SwapDisplayListAndReset();
 }
 
-extern void Display_WaitForFrames(s32);
 void func_80008574(void) {
     if (D_800D0554 != 0) {
         func_80008188();

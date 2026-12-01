@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment17.h"
+#include "44E70.h"
+#include "6AA80.h"
+#include "audio_cue_dispatch.h"
+#include "4AC10.h"
+#include "4CC20.h"
+extern void _bzero(s32 *, s32);
 
 
 // Three adjacent halfwords used by the panel-state helpers.
@@ -9,7 +15,6 @@ static F17State10C32 sState10C32;
 
 
 extern Fragment17SlotFrame D_8220E1D0[];
-extern s32 func_8004C990(s32, s32);
 
 void func_8220B850(Fragment17Slot *slot) {
     Fragment17SlotFrame *entry;
@@ -26,8 +31,6 @@ void func_8220B850(Fragment17Slot *slot) {
     }
 }
 
-extern void _bzero(s32 *, s32);
-extern void func_8004C8C0(s32);
 
 void func_8220B900(void) {
     func_8004C8C0(0x9F);
@@ -48,7 +51,6 @@ void func_8220B930(void) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern s32 func_8004D1FC(u8 *);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_8220B984(void) {
@@ -238,7 +240,6 @@ void func_8220BF68(s32 arg0) {
 }
 /* mkdraft:func_8220BF68 end */
 
-extern void func_800226C0(s32);
 void func_8220C030(void *arg0) {
     s16 temp_v0;
     temp_v0 = *(s16 *)((u8 *)arg0 + 0x16);
@@ -443,7 +444,6 @@ void func_8220C470(Fragment17Panel *panel) {
         func_80044270(x + 5, y + 5, panel->pair_06.x - 10, panel->pair_06.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
     }
 }
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 // The panel parameter must be typed Fragment17Panel * (declared earlier in
 // fragment17_11B210.c): the struct-member forms panel->pair_06.x/.y and
@@ -562,22 +562,14 @@ void func_8220CE10(Fragment17Panel *panel) {
     }
 }
 
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
 extern u8 D_80094D90[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8006CEE8(u16);
-extern s32 func_8006CF70(s16);
-extern void func_8006D068(s8 *, s32, u16, s32, s32, s32);
 extern s32 func_8004C594(s32, s32);
-extern void func_8004C8A0(s8 *, s32, s32, s32);
-extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_800495F8(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern s32 func_800499EC(void);
-extern s32 func_8004C874(s32, s32);
 
 s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
     s8 *text;
@@ -632,14 +624,12 @@ s32 func_8220CF9C(Fragment17Panel *panel, s32 arg1) {
 }
 
 /* mkdraft:func_8220D3C4 begin */
-extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_800495F8(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8004989C(s32);
 extern void func_800498C4(void);
 extern s32 func_800499EC(void);
-extern s32 func_8004C874(s32, s32);
 
 
 s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
@@ -674,9 +664,6 @@ s32 func_8220D3C4(Fragment17Panel *panel, s32 arg1) {
 }
 /* mkdraft:func_8220D3C4 end */
 
-extern s32 func_8220C6C4();
-extern s32 func_8220CF9C();
-extern s32 func_8220D3C4();
 
 void func_8220D560(void) {
     s32 i;

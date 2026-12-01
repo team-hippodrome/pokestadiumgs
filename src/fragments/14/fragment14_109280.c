@@ -1,12 +1,12 @@
 #include "global.h"
 #include "fragment14.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/menu_widget_library/fragment11.h"
 
 
-extern void *func_8004C874(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8004C594(s32, s32);
-extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
-extern s32 func_800472E0(u8 *);
 
 
 // Text box layout; func_813110F0 sizes and positions the box from its entries' strings.
@@ -86,7 +86,6 @@ s32 func_813110F0(Frag14State *arg0, Frag14Record *arg1, s32 arg2) {
 /* mkdraft:func_81311368 begin */
 extern f32 (*D_8160BD18)(f32, u8 *);
 extern f32 (*D_8160BD1C)(f32);
-extern void func_816072FC(void *arg0);
 
 
 f32 func_81311368(u8 *arg0, s16 *arg1) {
@@ -140,10 +139,6 @@ f32 func_81311368(u8 *arg0, s16 *arg1) {
 /* mkdraft:func_81311368 end */
 
 /* mkdraft:func_813114B8 begin */
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 
 // Frag14Entry with offset 0x06 typed as a mode word. The draw path compares it with 0 and
 // passes it to func_800495F8 as its mode argument; func_813110F0 never reads offset 0x06.
@@ -189,18 +184,8 @@ void func_813114B8(Frag14State *arg0, s16 arg1) {
 }
 /* mkdraft:func_813114B8 end */
 
-extern s32 func_81600DA8(void *, void *);
 extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
-extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
-extern void func_816073A0(void *);
-extern void func_800498C4(void);
-extern void func_8004989C(s32);
-extern void func_800499EC(void);
-extern void func_81608918(s32, s32, f32 *);
-extern s32 func_8004C990(s32, s32);
 extern s32 func_8004CA24(void *);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_81607408(void);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -262,7 +247,6 @@ void func_81311650(Frag14State *arg0, void *arg1) {
 }
 
 /* mkdraft:func_81311894 begin */
-extern void func_800226C0(s32);
 extern u8 D_800CE060[];
 
 
@@ -310,7 +294,6 @@ void func_81311894(u8 *arg0) {
 }
 /* mkdraft:func_81311894 end */
 
-extern f32 func_816092FC(void);
 void func_813119E4(u8 *arg0) {
     f32 step = func_816092FC();
     *(f32 *)(arg0 + 4) += step;
@@ -338,7 +321,6 @@ void func_81311A9C(u8 *arg0) {
     *(f32 *)(arg0 + 4) = 0.0f;
 }
 
-extern void func_81600A34(void *, u8 *, s32, s32, s32, s32, s32);
 void func_81311AAC(u8 *arg0, void *arg1) {
     s32 flag = 0;
     s16 rect[4];

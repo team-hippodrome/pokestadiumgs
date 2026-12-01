@@ -3,4 +3,7 @@
 
 #include "global.h"
 
+
+void func_800248A0(void);
+
 #endif // _254A0_H_

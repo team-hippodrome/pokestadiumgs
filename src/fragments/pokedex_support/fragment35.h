@@ -52,4 +52,7 @@ void func_88600CC8(u16 species);
 void func_88600D64(s32 translucent);
 void func_886014D8(s32 arg0);
 
+
+void func_886013BC(s32 arg0, s32 arg1);
+
 #endif // _FRAGMENT35_H_

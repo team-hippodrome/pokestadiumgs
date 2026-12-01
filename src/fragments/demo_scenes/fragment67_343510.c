@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment67.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "36300.h"
 
 
 void func_82906A10(f32 *arg0, f32 *arg1) { arg0[0] = arg1[0]; arg0[1] = arg1[1]; arg0[2] = arg1[2]; }
@@ -12,7 +15,6 @@ void func_82906A2C(f32 *arg0, const f32 *arg1) {
 }
 
 /* mkdraft:func_82906A50 begin */
-extern f32 Math_StepToF(f32, f32, f32, f32);
 
 void func_82906A50(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     f32 stepX;
@@ -32,7 +34,6 @@ void func_82906A50(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
 /* mkdraft:func_82906A50 end */
 
 /* mkdraft:func_82906B6C begin */
-extern f32 Math_StepToF(f32, f32, f32, f32);
 
 void func_82906B6C(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
     f32 stepX;
@@ -55,9 +56,6 @@ void func_82906B6C(f32 *arg0, f32 *arg1, f32 *arg2, s16 arg3) {
 }
 /* mkdraft:func_82906B6C end */
 
-extern f32 Math_StepToF(f32, f32, f32, f32);
-extern void func_82906A50(f32 *, f32 *, f32 *, s16);
-extern void func_82906B6C(f32 *, f32 *, f32 *, s16);
 void func_82906CC8(s32 arg0) {
     if (arg0 == 0) {
         func_82906A10(&D_82919D64, &D_82912370);
@@ -138,7 +136,6 @@ void func_82907054(s32 arg0) {
     }
 }
 
-extern void func_82906B6C(f32 *, f32 *, f32 *, s16);
 void func_8290711C(s32 arg0) {
     if (arg0 == 0) {
         func_82906A2C(&D_82919DA8, &D_8291247C);
@@ -181,16 +178,6 @@ void func_82907188(void) {
 
 
 extern Gfx *D_800D0510;
-extern char *func_8004B7A4(s32);
-extern s32 func_80049148(s32, s32, char *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
 extern char D_829174E0[], D_829174E4[], D_829174E8[], D_829174EC[], D_829174F0[], D_829174F4[];
 
 void func_82907274(s16 arg0) {

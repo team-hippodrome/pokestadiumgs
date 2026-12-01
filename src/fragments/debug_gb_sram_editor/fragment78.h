@@ -31,4 +31,11 @@ s32 func_8F901078(void);
 void func_8F90132C(void);
 s32 fragment78_main(s32 arg0, s32 arg1);
 
+
+void func_8F900020(s32 arg0, s32 arg1, s32 arg2);
+void func_8F900284(void);
+s32 func_8F9008D0(s32 arg0);
+u16 func_8F900A6C(s32 arg0);
+void func_8F9013E4(s32 arg0);
+
 #endif // _FRAGMENT78_H_

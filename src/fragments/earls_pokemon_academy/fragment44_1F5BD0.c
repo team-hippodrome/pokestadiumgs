@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4CC20.h"
 
 
 // 0x34-stride entry tables shared with the matched sibling func_8AF079FC
@@ -78,8 +79,6 @@ void func_8AF07A90(void) {
 /* mkdraft:func_8AF07AAC begin */
 extern s32 D_8AF2BDCC;
 extern u8 *D_8AF2BDD8;
-extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
 
 // Copies the pending table selection into D_8AF26570 and reinitializes the
 // 0xAB resource, then commits the selection to the current object. When

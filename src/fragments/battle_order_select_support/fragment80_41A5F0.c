@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment80.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
 
 
 /* Original debug text preceding this translation unit's jump table. */
@@ -20,13 +23,6 @@ typedef struct Fragment80DamageContext {
     u8 *attacker, *defender;
 } Fragment80DamageContext;
 typedef char Fragment80DamageContextSizeCheck[sizeof(Fragment80DamageContext)==32 ? 1 : -1];
-extern s32 Species_HasType_fragment80(u8 *, s32);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern s32 func_800632CC(s32 *, u8, u8, u8, s32);
-extern s32 func_800636C0(u8, u8);
-extern u8 func_80063690(u8);
-extern u8 func_84200094(u8 *, u8);
 
 void MoveDamage_LoadStats_fragment80(void *arg0) {
     Fragment80DamageContext *ctx = arg0;
@@ -164,10 +160,6 @@ typedef struct unk_func_842016BC {
     s32 unk_10;
 } unk_func_842016BC;
 
-extern u8 func_80062D20(u8 arg0);
-extern u8 func_80062D5C(u8 arg0);
-extern u8 func_80062D98(u8 arg0);
-extern u8 func_80062DD4(u8 arg0);
 
 void func_842016BC(u8 arg0, unk_func_842016BC* arg1) {
     arg1->unk_00 = arg0;

@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment31.h"
+#include "517E0.h"
+#include "615D0.h"
+#include "C180.h"
+#include "fragments/lab_common_support/fragment39.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_88200470 begin */
@@ -68,7 +74,6 @@ void func_88200470(s32 arg0, u8 arg1) {
 }
 /* mkdraft:func_88200470 end */
 
-extern s32 func_8005370C(s32, s32);
 extern s32 func_8005CF20(s32, s32, s32);
 
 s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
@@ -97,12 +102,7 @@ s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:func_882005F8 begin */
 extern s32 D_88A01C30;
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 _bcmp(const void *, const void *, s32);
-extern void _bzero(void *, s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_8006229C(u8 *);
-extern void func_88200470(s32, u8);
 
 
 s32 func_882005F8(void) {
@@ -164,10 +164,8 @@ s32 func_882005F8(void) {
 
 extern u8 D_88A01C60[];
 extern u8 D_88A01C64[];
-extern u8 *func_88A00710(s32, s16);
 extern s32 func_88A00978(u8 *, u8 *);
 extern s32 _bcmp(const void *, const void *, s32);
-extern void func_88200470(s32, u8);
 
 // For each of the four slots marked changed, reloads the current byte/word and
 // the previous copy, compares them, and either marks the slot again (cur != prev)
@@ -238,15 +236,7 @@ s32 func_882007B0(void) {
 
 extern s8 D_88006868;
 extern LabPCStorageList D_88234630[];
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 Deck_WriteEntries(void *, s32, u8 *);
 extern s32 _bcmp(const void *, const void *, s32);
-extern void _bzero(void *, s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_8006229C(u8 *);
-extern s32 func_8800005C(void);
-extern void func_88200470(s32, u8);
-extern void func_88203670(s32, u8 *, u8);
 // Reloads each of the four D_88234630 lists that the deck reports as changed and
 // compares the deck's entries against memory. func_8006218C opens deck type
 // D_88233760[i] (lists 0/1 on port D_88006868, lists 2/3 on port 0),
@@ -333,10 +323,7 @@ s32 func_882009D4(void) {
 extern s8 D_88006868;
 extern s8 **D_88234670[];
 extern s32 D_88A01C30;
-extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
-extern s32 func_80053524(s32 arg0, u8 *arg1);
 extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);
-extern void func_88200470(s32 arg0, u8 arg1);
 
 
 s32 func_88200BC4(void) {
@@ -404,9 +391,6 @@ s32 func_88200D04(u8 arg0) {
 
 extern s8 D_88006868;
 extern LabPCStorageList D_88234630[];
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_WriteEntries(void *, s32, u8 *);
-extern s32 func_8006229C(u8 *);
 
 // Writes each of the four D_88234630 lists whose changed flag is set back to its
 // deck: func_8006218C opens deck type D_88233760[i] (lists 0 and 1 on port
@@ -448,7 +432,6 @@ void func_88200DCC(void) {
 extern s8 D_88006868;
 extern s32 D_88A01C30;
 extern s8 **D_88234670[];
-extern void func_80053584(s32 slot, void *text);
 extern s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text);
 
 
@@ -491,12 +474,9 @@ void func_88200EDC(void) {
 
 /* mkdraft:func_88201048 begin */
 extern s8 D_88006868;
-extern void func_88A0057C(void);
-extern void func_88A01990(void);
 extern s32 func_8005B120(s32);
 extern void func_8005ADD8(s32);
 extern void GbSave_RequirePakPresent(s32);
-extern void func_80052ECC(s32);
 extern void func_80054E48(s32);
 
 // Runs one flush probe per 2-bit field of the state byte D_882345E0 (bits 0-1

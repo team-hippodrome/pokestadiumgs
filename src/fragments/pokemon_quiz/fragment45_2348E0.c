@@ -1,12 +1,17 @@
 #include "global.h"
 #include "fragment45.h"
+#include "4CC20.h"
+#include "4F800.h"
+#include "dp_intro.h"
+#include "fragments/academy_shared_library/fragment43.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4EE50.h"
+#include "8470.h"
 
 
 // Pointed to by D_8AB112F8 in .data; it opens this file's .rodata.
 const char D_8AB11C90[] = "\n";
-extern void func_800504BC(s16 *);
-extern void func_8AB00BC4(s16, s16, s16, u8, u8, u8);
-extern s16 D_8AB1269C;
 
 // Same code as func_8AB05A6C in fragment45_22AB80.c, but this copy draws only while
 // the state D_8AB17408 (set by func_8AB0FF40) is 67, where the template tests its
@@ -42,29 +47,19 @@ s32 func_8AB0F760(s32 arg0, u8 *arg1) {
 }
 
 extern void *D_8AB17254, *D_8AB17258, *D_8AB1725C;
-extern u8 D_8AB126A8[];
 extern void *D_8AB11D00;
 extern void *D_8AB17360, *D_8AB17364, *D_8AB17368, *D_8AB1736C, *D_8AB17370, *D_8AB17374, *D_8AB17378, *D_8AB1737C;
 extern void *D_8AB17410, *D_8AB17414, *D_8AB1741C, *D_8AB17420, *D_8AB17424, *D_8AB17418;
 extern void *D_8AB17428, *D_8AB1742C, *D_8AB17430, *D_8AB17434;
-extern s16 D_8AB12690;
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
-extern void *func_8004EB58(s32, s32);
 extern s32 func_80040E80(s32, void *);
-extern void func_8AC06E98(void *);
 extern void *func_8AC06D8C();
 extern void func_8004E308(void *, void *, void *);
 extern void func_8AC05E40(void *, s32, s32);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC00DF4(void *);
 extern void func_8AC00270();
 extern void func_8AC03D24();
 extern s32 TextLabel_DrawCallback(s32, void *);
-extern void func_8AB00B98(u8 *, u32);
 void *func_8AB0F87C(void) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -151,18 +146,7 @@ void func_8AB0FE08(void) {
 
 /* mkdraft:func_8AB0FE10 begin */
 extern void func_8AB00B78(s32);
-extern s32 func_8AB1007C(s32);
-extern s32 func_8AB100E0(s32);
-extern s32 func_8AB10144(s32);
-extern s32 func_8AB10248(s32);
-extern s32 func_8AB103B0(s32);
-extern s32 func_8AB104FC(s32);
-extern s32 func_8AB1075C(s32);
-extern s32 func_8AB10AD0(s32);
 extern s32 func_8AB10D28();
-extern s32 func_8AB10D30(s32);
-extern s32 func_8AB10DE4(s32);
-extern s32 func_8AB10F14(s32);
 extern void *D_80087200;
 
 // Runs one update step of stage state arg0 and returns the next state. Each
@@ -218,19 +202,6 @@ s32 func_8AB0FE10(s32 arg0) {
 /* mkdraft:func_8AB0FE10 end */
 
 extern void *D_8AB11D08;
-extern void func_8AC00F04(void *);
-extern void func_800503A4(u8 *);
-extern s32 func_8AB1007C(s32);
-extern s32 func_8AB100E0(s32);
-extern s32 func_8AB10144(s32);
-extern s32 func_8AB10248(s32);
-extern s32 func_8AB103B0(s32);
-extern s32 func_8AB104FC(s32);
-extern s32 func_8AB1075C(s32);
-extern s32 func_8AB10AD0(s32);
-extern s32 func_8AB10D30(s32);
-extern s32 func_8AB10DE4(s32);
-extern s32 func_8AB10F14(s32);
 // Declared without a prototype: func_8AB10D28 (defined below) takes no parameters, but this call
 // site loads 2 into $a0 like the other state handlers.
 extern s32 func_8AB10D28();
@@ -278,13 +249,10 @@ void func_8AB0FF40(s32 state) {
     }
 }
 
-extern s32 func_8AB1007C(s32);
 s32 func_8AB1005C(void) {
     return func_8AB1007C(0);
 }
 
-extern u8 StageContext_GetFadeMode(void);
-extern s32 func_8AB10144(s32);
 
 s32 func_8AB1007C(s32 arg0) {
     s32 result = 0x3D;
@@ -302,8 +270,6 @@ s32 func_8AB1007C(s32 arg0) {
     return result;
 }
 
-extern u8 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 s32 func_8AB100E0(s32 arg0) {
     s32 result = 0x3E;
 
@@ -321,13 +287,8 @@ s32 func_8AB100E0(s32 arg0) {
 }
 
 extern void *D_8AB11D00;
-extern u8 D_8AB126A8[];
 extern void *D_80087200;
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC063AC(void *, u16);
 extern void func_80021ED8(s32);
-extern s32 func_8AB103B0(s32);
 extern void func_8AB00B78(s32);
 s32 func_8AB10144(s32 arg0) {
     s32 result = 63;
@@ -361,7 +322,6 @@ extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
 extern void func_800225C4(s32);
-extern void func_8AB00BA4(s32, s32, s32);
 extern void func_8003C6B8(u8 *);
 s32 func_8AB10248(s32 arg0) {
     s32 result = 64;
@@ -398,7 +358,6 @@ s32 func_8AB10248(s32 arg0) {
     return result;
 }
 
-extern void *D_8AB1725C;
 s32 func_8AB103B0(s32 arg0) {
     s32 result;
     s16 *counter;
@@ -504,12 +463,6 @@ extern u8 *D_8AB12668[];
 extern u8 *D_8AB1266C;
 extern u8 *D_8AB12670;
 extern u8 *D_8AB12674;
-extern s16 D_8AB1269C;
-extern u8 D_8AB12F00[];
-extern void TextRow_SetOrangeState(s16 row_index);
-extern s32 func_80001FF0(void);
-extern void func_8AB03DFC(s16, s16);
-extern void func_8AB00B98(u8 *, u32);
 
 
 s32 func_8AB1075C(s32 arg0) {
@@ -610,12 +563,6 @@ s32 func_8AB1075C(s32 arg0) {
 /* mkdraft:func_8AB1075C end */
 
 /* mkdraft:func_8AB10AD0 begin */
-extern s32 func_80001FF0(void);
-extern void func_8AB00BA4(s32, s32, s32);
-extern s32 func_8AB10D30(s32);
-extern void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2);
-extern s32 Fragment43_TryGrantCompletionReward(s16 arg0);
-extern u8 D_8AB12F00[];
 
 
 s32 func_8AB10AD0(s32 arg0) {
@@ -701,8 +648,6 @@ s32 func_8AB10D28(void) {
 
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
-extern void func_8AB00B98(u8 *, u32);
-extern s32 func_8AB10DE4(s32);
 s32 func_8AB10D30(s32 arg0) {
     s32 result = 70;
     s16 *counter = &D_8AB1744E;
@@ -730,12 +675,7 @@ s32 func_8AB10D30(s32 arg0) {
 }
 
 extern void *D_8AB11D00;
-extern u8 D_8AB126A8[];
-extern void *D_8AB1725C;
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_8AB00BA4(s32, s32, s32);
 extern void func_800225C4(s32);
-extern s32 func_8AB10F14(s32);
 s32 func_8AB10DE4(s32 arg0) {
     s16 *counter = &D_8AB17450;
     s32 result = 71;
@@ -767,8 +707,6 @@ s32 func_8AB10DE4(s32 arg0) {
 
 extern void *D_80087200;
 extern void func_80021ED8(s32);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC063AC(void *, u16);
 extern void func_8AB00B78(s32);
 s32 func_8AB10F14(s32 arg0) {
     s32 result = 73;

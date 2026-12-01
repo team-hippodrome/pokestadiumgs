@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment13.h"
+#include "72540.h"
+#include "3FBE0.h"
 
 struct S1_MainPoolState;
 struct S1_unk_D_86002F58_004_000;
@@ -22,7 +24,6 @@ void func_82400020(u8 *arg0) {
     *(s32 *)(arg0 + 0xCA8) = 0;
 }
 
-extern void func_8003F018(s32);
 void func_82400108(s32 arg0) {
     s32 var_s0;
     s32 var_s1;
@@ -36,7 +37,6 @@ void func_82400108(s32 arg0) {
     } while (var_s0 != 0xB40);
 }
 
-extern void func_8003F114(u8 *, s32, s32, s32);
 void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5) {
     struct Transform { u8 pad[0x24]; f32 v[6]; };
     Vec3f *src = (Vec3f *)arg2;
@@ -52,7 +52,6 @@ void func_82400154(u8 *arg0, s32 arg1, void *arg2, f32 arg3, s32 arg4, s16 arg5)
 
 /* mkdraft:func_824001C0 begin */
 extern u8 D_82407370[];
-extern s32 func_80071ADC(s32 arg0, s32 arg1);
 
 void func_824001C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     /* Declaration order is load-bearing: IDO 7.1 stores the 12-byte struct copy at

@@ -56,4 +56,21 @@ void func_8FC022F4(void);
 void func_8FC0231C(s32 arg0);
 s32 fragment84_main(s32 arg0, s32 arg1);
 
+
+void func_8FC003F8(s16 x, s16 y, u16 width, u16 height, u8 r, u8 g, u8 b);
+void func_8FC00E90(void);
+void func_8FC0117C(void);
+void func_8FC01288(void);
+void func_8FC0135C(void);
+void func_8FC01480(void);
+void func_8FC015F8(u16 arg1);
+void func_8FC01E9C(void);
+void func_8FC02074(void);
+void func_8FC02168(void);
+void func_8FC021D0(void);
+
+
+extern u8 D_8FC0C6FB;
+extern Fragment84TextEntryState D_8FC0C768;
+
 #endif // _FRAGMENT84_H_

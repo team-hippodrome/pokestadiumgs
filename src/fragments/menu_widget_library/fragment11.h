@@ -184,4 +184,43 @@ s32 func_8160BB60(s16 *arg0, s16 *arg1);
 s32 func_8160BBCC(s16 *arg0, s16 *arg1);
 s32 func_8160BC1C(u8 *arg0);
 
+
+s32 func_816007F8(void *arg0, s32 arg1);
+void func_816009C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_816019C0(s32 *arg0, s32 arg1, s32 arg2);
+s32 func_81601EAC(u8 arg0, u8 arg1);
+s32 func_81601FA0(u8 arg0);
+void Fragment11_SetClippedScissor(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s32 func_81602940(s32 arg0);
+void func_81602DD8(void);
+s32 func_81603404(s32 arg0, s32 arg1);
+void Fragment11_DrawTexturedPanelBorder(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5);
+void func_81604024(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, s32 *arg6);
+void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5);
+void func_81604A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_81605598(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color);
+void func_81605D24(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
+void func_81605F94(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 arg4);
+void func_8160615C(s32 arg0, s32 arg1, s32 arg2, f32 arg3);
+void func_81606694(s32 arg0, s32 arg1, s32 arg2);
+void func_81606800(s32 arg0, s32 arg1);
+void func_81606B5C(s32 arg0, s32 arg1, u16 arg2, u16 arg3);
+void func_81606E84(s16 *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4);
+void func_81607360(s32 arg0);
+void func_81607408(void);
+void func_816077B8(u16 arg0, u16 arg1, u16 arg2);
+void func_81607B1C(s32 x, s32 y, s32 width, s32 height, f32 alpha, u8 *color1, u8 *color2);
+void func_81608044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 *arg5);
+void func_81608550(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+void func_81608A38(s32 arg0, s32 arg1, u8 arg2, f32 arg3);
+f32 func_816092FC(void);
+void func_81609344(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4);
+s32 func_8160A2E8(s32 arg0);
+s32 func_8160A31C(s32 arg0);
+void func_8160A994(u8 *arg0);
+void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9);
+s32 func_8160B828(void *arg0);
+f32 func_8160BCB0(f32 arg0, f32 arg1);
+
 #endif // _FRAGMENT11_H_

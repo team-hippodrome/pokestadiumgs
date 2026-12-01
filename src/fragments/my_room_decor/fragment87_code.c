@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment87.h"
+#include "585D0.h"
+#include "654A0.h"
+extern void _bzero(void *, s32);
 
 
 extern void func_8005FC7C(s32, u8, u8);
@@ -74,8 +77,6 @@ void RoomDecor_SetPlant_fragment87(u8 slot, u8 decoration, s32 update_map) {
     }
 }
 
-extern void func_8005F9CC(s32, u16);
-extern void func_8005F9F4(s32, u16);
 void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
     u8 *decorations;
     u8 block_id;
@@ -257,12 +258,6 @@ s32 func_81B00764(u8 arg0) {
 extern Fragment87MapObjectTemplate D_81B00FB0, D_81B00FC0, D_81B00FD0, D_81B00FE0;
 extern Fragment87ActorTemplate D_81B00FF0, D_81B01018, D_81B01040, D_81B01068;
 extern u8 *GbSave_GetMapObjectPtr(s32, u8);
-extern void _bzero(void *, s32);
-extern void func_800649E0(void);
-extern void func_80064A10(u8, u8);
-extern void func_80064AC8(void);
-extern void func_80064B84(u8);
-extern u8 func_80064A7C(u8);
 extern u8 * func_8005FE58(s32, u8);
 void RoomDecor_RebuildObjects_fragment87(u8 slot) {
     u8 *decorations;
@@ -359,9 +354,7 @@ void RoomDecor_RebuildObjects_fragment87(u8 slot) {
 
 extern u8 func_8005FAB4(s32);
 extern u8 func_8005FB40(s32);
-extern void func_8005FBCC(s32, u8, u8);
 extern u8 func_8005FFB4(s32, u8);
-extern void RoomDecor_RebuildObjects_fragment87(u8);
 // Restore the saved 30-block room view and player object, then reapply all decorations.
 void RoomDecor_RestoreSavedView_fragment87(u8 slot) {
     s32 i;

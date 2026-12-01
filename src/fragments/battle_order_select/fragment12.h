@@ -121,4 +121,20 @@ s32 func_81406A9C(u8 *arg0);
 void func_814071C4(void *arg0);
 void func_81407310(u8 *arg0);
 
+
+void func_81400020(s32 arg0);
+void func_81400098(s32 arg0);
+void func_81400194(void);
+void Fragment12_DrawUpperAnimatedPanel(s32 x, s32 y, u8 type_index, u8 *edge_color, u8 *fill_color, s32 ornament_count);
+void Fragment12_DrawLowerAnimatedPanel(s32 x, s32 y, u8 type_index, u8 *edge_color, u8 *fill_color, s32 ornament_count);
+void func_814024B4(s32 x, s32 y, s32 index);
+void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix);
+void func_814029AC(void *arg0, f32 arg1);
+void func_81403244(Fragment12Rows *arg0, s32 arg1, s32 arg2);
+void func_81403400(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_81403938(s32 arg0);
+void func_81403B7C(u8 *arg0, void *arg1);
+void func_814047C0(void *arg0, void *arg1);
+void func_81405CC4(u8 *arg0, s32 arg1, s32 arg2);
+
 #endif // _FRAGMENT12_H_

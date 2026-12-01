@@ -1,5 +1,6 @@
 #include "global.h"
 #include "CE80.h"
+#include "14640.h"
 
 // Audio command encoders for the RSP audio microcode this driver builds lists
 // for. Opcodes and field layouts follow Majora's Mask include/PR/abi.h
@@ -177,8 +178,6 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
     }
 }
 
-extern Acmd *func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
-extern Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
 // GB APU channel slots, initialized by func_8000C614 and serviced by func_8000C6D8.
 extern GbApuChannelSlot D_800D1220[7];
 extern u8 D_8011EBF0[];
@@ -373,7 +372,6 @@ void func_8000CCF0(s32 arg0)
     }
 }
 
-extern Acmd *func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
 // Same code as Majora's Mask AudioSynth_Update (src/audio/lib/synthesis.c).
 Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s32 num_samples_per_frame)
 {
@@ -507,7 +505,6 @@ Acmd *func_8000D1D8(Acmd *cmd, s32 num_samples_per_update, SynthesisReverb *reve
     return cmd;
 }
 
-extern Acmd *func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr);
 // Same code as Majora's Mask AudioSynth_SaveResampledReverbSamples (src/audio/lib/synthesis.c).
 Acmd *func_8000D374(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
 {
@@ -876,7 +873,6 @@ s32 func_8000E13C(s32 arg0, u8 *arg1, s16 arg2)
 }
 
 
-extern Acmd *func_8000E750(u32, NoteSampleStateGS *, NoteSynthesisStateGS *, s16 *, s32, Acmd *, s32);
 extern Acmd *(*D_80122A2C)(Acmd *cmd, s32 size, s32 update_index);
 
 // Same code as Majora's Mask AudioSynth_ProcessSamples (src/audio/lib/synthesis.c).
@@ -1079,7 +1075,6 @@ Acmd *func_8000FCF0(Acmd *cmd, NoteSampleState *sample_state, NoteSynthesisState
               _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16))
 extern NoteGS *D_8011F2F8;
 extern void *(*D_80122A28)(SampleGS *, s32, s8, s32);
-extern void *func_80013C40(u32 devAddr, u32 size, s32 arg2, u8 *dmaIndexRef, s32 medium);
 
 // Same code as Majora's Mask AudioSynth_ProcessSample (src/audio/lib/synthesis.c),
 // from an earlier revision without the wave and comb-filter paths.

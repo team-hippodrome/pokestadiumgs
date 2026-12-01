@@ -1,5 +1,19 @@
 #include "global.h"
 #include "fragment45.h"
+#include "4CC20.h"
+#include "4F800.h"
+#include "C180.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/academy_shared_library/fragment43.h"
+#include "26850.h"
+#include "39C70.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4EE50.h"
+#include "8470.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 extern void *D_80087200;
 extern void func_8AB00B78(s32);
@@ -21,29 +35,8 @@ const char D_8AB11950[] = "QUIZ_MODE_KENTEI_3 Clear!!!\n";
 
 void func_8AB05A00(void) { s32 i; s32 value; value = -1; i = 2; *(u8 *)(D_8AB11D0C + 0x16) = value; *(u8 *)(D_8AB11D0C + 4) = value; *(u8 *)(D_8AB11D0C + 5) = value; do { *(u8 *)(D_8AB11D0C + i + 4) = value; *(u8 *)(D_8AB11D0C + i + 5) = value; *(u8 *)(D_8AB11D0C + i + 6) = value; *(u8 *)(D_8AB11D0C + i + 7) = value; i += 4; } while (i != 0xA); }
 
-extern s16 D_8AB1269C;
 extern void *D_8AB11D08;
-extern void func_8AC00F04(void *);
-extern void func_800503A4(u8 *);
-extern s32 func_8AB06650(s32);
-extern s32 func_8AB066B4(s32);
-extern s32 func_8AB06718(s32);
-extern s32 func_8AB0683C(s32);
-extern s32 func_8AB0699C(s32);
-extern int func_8AB06AE8(s32);
-extern s32 func_8AB06D78(s32);
-extern s32 func_8AB07128(s32);
-extern s32 func_8AB072EC(s32);
 extern s32 func_8AB072E4();
-extern s32 func_8AB073F4(s32);
-extern s32 func_8AB07538(s32);
-extern s32 func_8AB07A34(s32);
-extern s32 func_8AB07C34(s32);
-extern s32 func_8AB07DC4(s32);
-extern s32 func_8AB07E6C(s32);
-extern s32 func_8AB07F80(s32);
-extern void func_800504BC(s16 *);
-extern void func_8AB00BC4(s16, s16, s16, u8, u8, u8);
 s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
     s16 offset[2];
     s16 x;
@@ -73,30 +66,16 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern void _bzero(void *, s32);
 extern void *D_8AB11D00;
-extern u8 D_8AB126A8[];
-extern s16 D_8AB12690;
 
-extern void func_8AB00B98(u8 *, u32);
-extern void func_8AC06400(void *, void *);
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AC05E40(void *, u32, u8 *);
-extern void func_8AC00DF4(void *);
-extern void func_8AC06E98(void *);
 extern void *func_8AC06D8C(void *, u32, ...);
-extern void MainPool_FinalizeAllocation(s32);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 main_pool_get_available();
 extern s32 func_8004DC6C(s32);
 extern s32 func_8004DCFC(s32, s32);
-extern void *func_8004EB58(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern s32 func_8AC00270(s32, u8 *);
-extern s32 func_8AC0444C(s32, u8 *);
-extern s32 func_8AC0456C(s32, u8 *);
-extern s32 func_8AB05A6C(s32, u8 *);
 extern s32 func_8AC03D24(s32, u8 *);
 
 
@@ -319,26 +298,16 @@ void func_8AB064C4(s32 arg0) {
         return;
     }
 }
-extern s32 func_8AB06650(s32);
 s32 func_8AB06630(void) {
     return func_8AB06650(0);
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern s32 func_8AB06718(s32);
 s32 func_8AB06650(s32 arg0) { s32 result = 2; switch (arg0) { case 0: func_8AB04AE4(); break; case 1: if (StageContext_GetFadeMode() == 0) result = func_8AB06718(0); break; } return result; }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 s32 func_8AB066B4(s32 arg0) { s32 result = 3; switch (arg0) { case 0: StageFade_StartFromTransparent(5); break; case 1: if (StageContext_GetFadeMode() == 1) result = 0; break; } return result; }
 
 extern void *D_8AB11D00;
-extern u8 D_8AB126A8[];
 extern void *D_80087200;
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC063AC(void *, u16);
-extern s32 func_8AB0683C(s32);
 extern void func_8AB00B78(s32);
 s32 func_8AB06718(s32 arg0) {
     s32 result = 4;
@@ -369,15 +338,10 @@ s32 func_8AB06718(s32 arg0) {
     return result;
 }
 
-extern u8 D_8AB126A8[];
 extern void func_87F005F0(f32, f32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
-extern void func_8AB00BA4();
 extern void func_80021ED8(s32);
-extern s32 func_8AB0699C(s32);
-extern void Geo_RenderRootNode(s32);
 extern void func_800225C4(s32);
 s32 func_8AB0683C(s32 arg0) {
     s32 result = 5;
@@ -452,11 +416,7 @@ s32 func_8AB0699C(s32 arg0) {
 extern u8 *D_8AB12678[];
 extern void *D_8AB11D00;
 extern u32 D_8AB1268C;
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern void _bzero(void *, s32);
 extern void func_8004C594(s32, s32);
-extern void func_8AB00BA4(s32, s32, s32);
-extern s32 func_8AB06D78(s32);
 
 // The walker's register colour depends on this fragment file's
 // `extern void *func_8004C8A0(void *, s32, s32, s32);` declaration at line 86.
@@ -559,11 +519,6 @@ int func_8AB06AE8(s32 arg0) {
 /* mkdraft:func_8AB07F80 end */
 #endif
 extern u8 *D_8AB12668[];
-extern u8 D_8AB12F00[];
-extern void TextRow_SetOrangeState(s16 row_index);
-extern s32 func_80001FF0(void);
-extern void func_8AB00B98(u8 *, u32);
-extern void func_8AB03DFC(s16, s16);
 
 s32 func_8AB07128(M2C_UNK);                         /* extern */
 extern u8 *D_8AB1266C;
@@ -670,8 +625,6 @@ s32 func_8AB06D78(s32 arg0) {
 
 /* mkdraft:func_8AB07128 begin */
 extern s16 D_8AB11210[][3];
-extern void func_8AB00BA4();
-extern s32 func_8AB072EC(s32 arg0);
 
 
 s32 func_8AB07128(s32 arg0) {
@@ -736,10 +689,7 @@ s32 func_8AB072E4(void) {
 
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
-extern s32 func_8AB073F4(s32);
-extern void func_8AB00B98(u8 *, u32);
 extern void func_8AB03ED4(void);
-extern s32 func_8AB0699C(s32);
 s32 func_8AB072EC(s32 arg0)
 {
     s32 result;
@@ -780,7 +730,6 @@ s32 func_8AB072EC(s32 arg0)
     return result;
 }
 
-extern s32 func_8AB07538(s32);
 s32 func_8AB073F4(s32 arg0) {
     s16 *counter = &D_8AB16A2C;
     s32 result = 12;
@@ -812,8 +761,6 @@ s32 func_8AB073F4(s32 arg0) {
 }
 
 extern s16 D_8AB11210[][3];
-extern void func_8AB00FF8(s16, s16);
-extern void func_8AB01140(s16, s16);
 s32 func_8AB07538(s32 arg0) {
     static s16 D_8AB169A6;
     // Loader-cleared state that other functions use by address (D_8AB16A1E,
@@ -897,15 +844,9 @@ s32 func_8AB07538(s32 arg0) {
 }
 
 /* mkdraft:func_8AB07A34 begin */
-extern u8 D_8AB126A8[];
 extern int func_8AB023EC();
 extern void func_80021ED8(s32);
-extern void func_800226C0(s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_800545B4(s32, s32);
-extern s32 func_8AB07C34(s32);
-extern s32 func_8AC07AF4(s32, s32, u8 *, u8 *);
-extern void func_8AC075A8(void);
 
 
 s32 func_8AB07A34(s32 arg0) {
@@ -963,11 +904,7 @@ s32 func_8AB07A34(s32 arg0) {
 /* mkdraft:func_8AB07C34 begin */
 s32 func_8AB066B4(s32 arg0);
 u8 func_8005453C(s32);
-extern u8 D_8AB126A8[];
 extern void *D_80087200;
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC063AC(void *, u16);
 extern void func_8AB00B78(s32);
 extern void func_80021ED8(s32);
 s32 func_8AB07C34(s32 arg0) {
@@ -1013,11 +950,7 @@ s32 func_8AB07C34(s32 arg0) {
 }
 /* mkdraft:func_8AB07C34 end */
 
-extern s32 func_80025D44(void);
-extern s32 func_8AB07E6C(s32);
 extern void func_80021ED8(s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern u8 D_8AB126A8[];
 s32 func_8AB07DC4(s32 arg0)
 {
     static s16 timer;
@@ -1044,11 +977,7 @@ s32 func_8AB07DC4(s32 arg0)
 }
 
 /* mkdraft:func_8AB07E6C begin */
-extern u8 D_8AB126A8[];
 extern void *D_80087200;
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC063AC(void *, u16);
 extern void func_8AB00B78(s32);
 extern void func_80021ED8(s32);
 
@@ -1087,7 +1016,6 @@ s32 func_8AB07E6C(s32 arg0) {
 /* mkdraft:func_8AB07E6C end */
 
 /* mkdraft:func_8AB07F80 begin */
-extern void func_8AB00BA4(s32, s32, s32);
 
 
 s32 func_8AB07F80(s32 arg0) {

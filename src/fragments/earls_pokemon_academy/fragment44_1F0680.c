@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "44E70.h"
+#include "47580.h"
+#include "7A50.h"
+#include "3280.h"
+#include "4C2E0.h"
 
 
 extern struct Fragment44RowJob D_8AF2BDF8;
@@ -7,16 +12,8 @@ extern struct Fragment44RowJob D_8AF2BDF8;
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern u8 *func_8004D878(u8 *, s32, u8 *);
-extern void GfxImage_SetRenderTarget(Gfx **, void *);
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern s32 func_800472B8(s32);
-extern s32 func_8004B7A4(s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800499EC(void);
 void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index, s16 x, s16 y) {
     Gfx *cursor;
     u8 *image;
@@ -109,7 +106,6 @@ void Fragment44_CullScrollRecordsBelow(void *arg0) {
     }
 }
 
-extern s32 main_pool_get_available(void);
 extern void func_8AC00FFC(s32);
 extern void func_8AC01064(s32);
 
@@ -273,7 +269,6 @@ void Fragment44_ShiftActiveScrollRecords(void *arg0, s16 delta) {
     } while (i < 36);
 }
 
-extern void *func_800071A4(s32, s32, s32, s32, s32);
 void Fragment44_InitializeScrollList(s32 arg0, s32 arg1, void *job, s32 tag) {
     s32 config;
     u8 *saved_config;
@@ -325,14 +320,12 @@ void Fragment44_InitializeScrollList(s32 arg0, s32 arg1, void *job, s32 tag) {
     }
 }
 
-extern void Fragment44_InitializeScrollList(s32, s32, void *, s32);
 extern s32 D_8AF2BE10;
 void func_8AF02DA4(s32 arg0, s32 arg1) {
     Fragment44_InitializeScrollList(arg0, arg1, &D_8AF2BE10, 0x4943414C);
 }
 
 /* mkdraft:func_8AF02DD0 begin */
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 
 void func_8AF02DD0(void *arg0) {
@@ -472,7 +465,6 @@ void Fragment44_AlignAndStepScrollDown(void *arg0) {
 extern void func_8AC007FC(void);
 extern void func_8AF00130(s32);
 extern void *D_8AF263C0;
-extern void Fragment44_ShiftActiveScrollRecords(void *, s16);
 
 
 s32 func_8AF0326C(s32 *arg0)

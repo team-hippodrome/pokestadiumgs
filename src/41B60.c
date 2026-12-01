@@ -1,5 +1,6 @@
 #include "229E0.h"
 #include "41B60.h"
+#include "4C2E0.h"
 
 
 void Model_AdjustTextureColors(SceneTextureModel *model, S1_arg1_func_80010CA8 adjustment) {
@@ -430,8 +431,6 @@ void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) {
 }
 
 /* mkdraft:func_80041FD0 begin */
-extern s32 func_8004B98C(s32);
-extern Result_8004B9E0 func_8004B9E0(s32);
 
 
 s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
@@ -724,11 +723,6 @@ void func_800429A0(s32 arg0) {
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
-extern void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2);
-extern s32 func_800422B4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3);
-extern void func_800428F8(s32 arg0);
-extern void func_80042968(s32 arg0);
-extern s32 func_80042ADC(u8 *arg0);
 u8 *func_800429D8(s32 arg0, s32 arg1) {
     u8 *bank;
     Func80041FA0State state;

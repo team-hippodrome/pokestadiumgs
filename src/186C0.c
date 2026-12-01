@@ -1,6 +1,8 @@
 #include "global.h"
 #include "14640.h"
 #include "186C0.h"
+#include "CE80.h"
+#include "1A140.h"
 
 // Audio thread update (Majora's Mask audio_thread.c order) onwards; split from 14640.c at
 // func_80017AC0, which starts 16-aligned right after 14640.c's .data and .rodata end padding.
@@ -11,20 +13,7 @@ extern void *D_80122A28;
 extern void *D_80122A2C;
 extern void func_8001068C(s32 arg0);
 extern void func_80013210(); // no prototype here: the prototyped call compiles differently
-extern void func_80013B54(void);
-extern void func_800144E4(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3);
-extern s32 func_80014638(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80014740(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_80014784(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_800147C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8001480C(); // K&R definition in 14640.c
-extern void func_80014850(s32 arg0);
-extern void func_800149A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_80014A18(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_80014A5C(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80015A10(s32 arg0);
-extern void func_80017A38(void);
-extern void func_80013A8C(void);
 extern u32 osSetIntMask(u32);
 s32 func_80017AC0(void) {
     u32 sp1C;
@@ -43,11 +32,7 @@ s32 func_80017AC0(void) {
 // task waiting for the last update of a multi-update frame is kept in D_8008FA80.
 extern void *D_8008FA80;
 extern u64 D_800871D0[];
-extern void func_8000C6D8(void);
 extern s32 func_80011B78(void);
-extern void func_800195C0(void *, s32);
-extern void func_8001895C(u32);
-extern s32 func_800187AC(void);
 extern s32 func_8000CDB8(s32, s32 *, s16 *, s32);
 s32 func_80017B00(void) {
     u32 samplesRemainingInAi;
@@ -210,9 +195,6 @@ s32 func_80017B00(void) {
     }
 }
 
-extern void func_800185A8(s32, s32);
-extern void func_800185E8(s32, s32);
-extern s32 func_800193B8(s32);
 extern void func_8001F7A0(u8 *);
 extern void func_8001CA14(u8 *);
 extern s32 ResourceCatalog_SetEntry(s32, s32, s32, s32);
@@ -550,7 +532,6 @@ void func_80018B24() {
         status = -1;
     } while (osRecvMesg(*(OSMesgQueue **)(D_8011BE90 + 0x6324), &msg, 0) != status);
 }
-extern s32 func_800187AC(void);
 extern void func_80018728(s32 arg0, s32 arg1);
 s32 func_80018B78(s32 arg0) {
     s32 status;
@@ -845,7 +826,6 @@ void func_80019188(s32 arg0, s32 arg1) {
 
 extern OSMesgQueue *D_801221B8; void func_800191BC(void) { osRecvMesg(D_801221B8, NULL, 0); osRecvMesg(D_801221B8, NULL, 1); }
 
-extern s32 func_8001926C(s32, s32, s32, s32 *, s32 *);
 s32 func_800191FC(s32 arg0, s32 arg1, s32 arg2) {
     s32 locals[4];
     if (func_8001926C(arg0, arg1, arg2, &locals[2], &locals[1]) == 0) {

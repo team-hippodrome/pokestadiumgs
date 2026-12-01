@@ -1,8 +1,15 @@
 #include "global.h"
 #include "615D0.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "585D0.h"
+#include "638E0.h"
+#include "641E0.h"
+#include "C180.h"
+#include "35D40.h"
+#include "4C2E0.h"
 
 
-extern s32 func_8003514C(void);
 void func_800609D0(void) {
     s32 mode;
     mode = func_8003514C();
@@ -124,8 +131,6 @@ s8 *func_80060C98(s8 *arg0, u8 *arg1, s32 arg2) {
     return result;
 }
 
-extern void *func_8004C874(s32, s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 s8 *func_80060D1C(s8 *arg0, u8 *arg1) {
     if (arg1[0] == 0x5D) {
         HAL_Strcpy(arg0, (s8 *)func_8004C874(0x41, 2));
@@ -145,7 +150,6 @@ u8 *func_80060D70(u8 *arg0, s8 *arg1) {
     return result;
 }
 
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
     u8 *result;
 
@@ -160,7 +164,6 @@ u8 *func_80060DDC(u8 *arg0, s8 *arg1) {
 }
 
 extern void _bcopy(const void *, void *, s32);
-extern s32 func_8004B7A4(s32);
 extern void Pokemon_ValidateSpeciesForGbPort(void *, u8);
 extern void Pokemon_ValidateMovesForGbPort(void *, u8);
 extern void func_80062978(void *, s32);
@@ -322,8 +325,6 @@ void func_8006136C(u8 *arg0, u8 *arg1) {
 }
 
 extern s32 Species_ToInternalIndex(s32);
-extern s32 func_8006397C(s32);
-extern s32 func_800639C0(s32);
 void func_800613F8(u8 *arg0, u8 *arg1) {
     arg0[0] = Species_ToInternalIndex(arg1[0]);
     func_80060A84(arg0 + 1, *(u16 *)(arg1 + 0x26));
@@ -485,7 +486,6 @@ u16 Pokemon_StatExpForTarget(s32 stat, s32 species, u16 target, u16 level, u16 d
     return i;
 }
 
-extern u8 func_80063A04(u8);
 s32 func_80061B88(s32 arg0, u16 arg1) {
     s32 sp1C;
     u8 temp_v0;
@@ -552,7 +552,6 @@ u16 Pokemon_LevelFromExp(s32 species, s32 experience) {
     return i;
 }
 
-extern u8 func_80062EB0(u8, u8);
 void func_80061F44(u8 *arg0) {
     s32 i;
     u8 *p;
@@ -580,10 +579,6 @@ s32 func_80062008(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; ret
 
 s32 func_80062030(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
 
-extern void func_80053808(s32, s32, s32);
-extern s32 func_800532F0(s32);
-extern s32 func_80053230(s32);
-extern s32 func_8005370C(s32, s32);
 void func_80062054(u8 *arg0) {
     u8 *s0;
     s0 = arg0;
@@ -601,7 +596,6 @@ void func_80062054(u8 *arg0) {
     }
 }
 
-extern void func_8005D2BC(s32, s32, s32, s32);
 extern s32 func_8005CBA0(s32);
 extern s32 func_8005CAA4(s32);
 extern s32 func_8005CF20(s32, s32, s32);
@@ -702,7 +696,6 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle) {
 
 extern s32 func_80053F04(s32, s32, s32, u8 *);
 extern s32 func_8005D778(s32, s32, s32, s32, u8 *);
-extern s32 func_8005370C(s32, s32);
 extern s32 func_8005CF20(s32, s32, s32);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, u8 *handle) {
     s32 cursor;
@@ -738,10 +731,7 @@ s32 func_800625E0(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_80062C24(s32);
-extern s32 func_80063754(s32);
-extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern void _bcopy(const void *, void *, s32);
-extern void * func_8004C874(s32, s32);
 void GbMail_ImportRecord(u8 *dest, u8 *src) {
     s32 language = 1;
     _bcopy(src, dest + 0x44, 33);
@@ -818,8 +808,6 @@ void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port) {
     }
 }
 
-extern s32 func_80064800(u8);
-extern u8 func_80062E10(u8);
 void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     u8 *mon = record;
     u8 *p;

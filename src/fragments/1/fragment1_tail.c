@@ -1,9 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment1.h"
+#include "78D0.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "65820.h"
+#include "47580.h"
+#include "4420.h"
 
-extern void func_83503048(void);
-extern void func_835034A8(void);
 void func_835035F0(void) {
     switch (D_83503BB4) {
         case 0:
@@ -49,11 +55,7 @@ s32 func_83503678(s32 arg0) {
  * compiler-generated jtbl_83503E50 precedes them at the retail boundary. */
 #pragma GLOBAL_ASM("hand_asm/fragments/1/func_83503720_manual.s")
 
-extern void func_83502EF0();
 s32 func_83503720(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-void func_80064D28(void);
 void func_835038BC(void) {
     s32 temp_v0;
     s32 var_s0;
@@ -77,23 +79,9 @@ extern u8 D_447D00[];
 
 extern unk_D_83503E80 D_83503E80;
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
-extern s32 func_8004D690(s32);
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
-extern void func_80047588(s32, s32);
-extern void Asset_LoadToSegment(u32, u8 *, u8 *, s32);
-extern void func_87F0DBE0(u8 *, s32);
-extern void func_80008514(s32);
-extern void func_800086A4(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 

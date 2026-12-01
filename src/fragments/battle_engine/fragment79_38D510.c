@@ -32,7 +32,6 @@ void func_8411DCCC(u8 *arg0, f32 *arg1) {
     }
 }
 
-extern u8 *D_841911E0;
 extern s32 func_8003C9B8();
 extern void Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
@@ -610,9 +609,7 @@ void func_8411EF20(u8 *arg0) {
     *(s16 *)(arg0 + 0x18) = 3;
 }
 
-extern void func_8411EF08(u8 *);
 extern s32 func_8411E164(s32);
-extern void func_8411EE74(u8 *);
 void func_8411EF2C(s32 arg0) {
     func_8411EF08((u8 *)arg0);
     func_8411EE74((u8 *)func_8411E164(arg0));
@@ -633,7 +630,6 @@ extern void func_8411E084(void *, void *);
 #else
 extern void func_8411E084(void);
 #endif
-extern f32 func_8411E1CC(u8 *arg0);
 f32 func_8411EF90(u8 *arg0) {
 #ifndef CC_CHECK
     extern void func_8411E084();

@@ -1,14 +1,14 @@
 #include "global.h"
 #include "fragment80.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
 
 
 s32 fragment80_main(const u8 *arg0) {
     return *(u16 *)(*(u8 **)(arg0 + 0x1C) + 0x2E) < *(u16 *)(*(u8 **)(arg0 + 0x18) + 0x2E);
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern u8 func_84200094(u8 *, u8);
 s32 Species_HasType_fragment80(u8 *arg0, s32 arg1) {
     s32 result;
     result = func_8006397C(arg0[0]) == (u8)arg1;
@@ -18,7 +18,6 @@ s32 Species_HasType_fragment80(u8 *arg0, s32 arg1) {
     return result;
 }
 
-extern u8 func_80063454(u8, u8, u8, s32);
 u8 func_84200094(u8 *arg0, u8 arg1) {
     struct {
         u8 padding[2];
@@ -213,7 +212,6 @@ void func_84200960(u8 *arg0) {}
 void func_84200968(u8 *arg0) {}
 
 /* mkdraft:func_84200970 begin */
-extern u8 func_80062F2C(u8);
 
 
 void func_84200970(u8 *arg0) {

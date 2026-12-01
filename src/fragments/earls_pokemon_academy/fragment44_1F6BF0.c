@@ -1,9 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4F800.h"
 
 
 /* mkdraft:func_8AF08980 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF08980(s32 mode, void *record) {
@@ -432,8 +433,6 @@ s16 func_8AF09130(void) {
     return ret;
 }
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void func_8AF09B2C(void) {
     func_800498C4();
     func_800499EC();

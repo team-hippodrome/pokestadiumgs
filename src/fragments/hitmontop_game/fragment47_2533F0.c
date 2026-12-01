@@ -1,11 +1,18 @@
 #include "global.h"
 #include "fragment47.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "65820.h"
+#include "78D0.h"
+#include "3FBE0.h"
+#include "4CC20.h"
+#include "8470.h"
 
 
 extern void func_87F0455C(void);
 extern void func_87F024CC(void);
 extern void func_86004FDC(void *, s32);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8600520C(void *);
 void func_8600CDD0(s32 arg0) {
     func_87F0455C();
@@ -17,10 +24,8 @@ void func_8600CDD0(s32 arg0) {
     func_8600520C(D_8600E110);
 }
 
-extern void BgStage_DrawFrame(void);
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern void func_86006F20(void *);
-extern void func_80008648(void);
 extern u8 D_800D0510[];
 void func_8600CE2C(s32 arg0) {
     BgStage_DrawFrame();
@@ -30,9 +35,6 @@ void func_8600CE2C(s32 arg0) {
 }
 
 extern void func_86006D64(void *, s32);
-extern s32 StageContext_GetFadeMode(void);
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
 extern void func_87F0C930(void *);
 s32 func_8600CE80(s32 arg0) {
     s32 result = arg0;
@@ -66,9 +68,6 @@ s32 func_8600CE80(s32 arg0) {
     return result;
 }
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_800086A4(s32);
-extern void func_80064D28();
 s32 func_8600CE80(s32);
 
 void func_8600CF80(void) {
@@ -87,17 +86,7 @@ void func_8600CF80(void) {
 }
 
 /* mkdraft:func_8600CFDC begin */
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
-extern u8 *func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
-extern void func_8004C8C0(s32);
 extern void func_8004C398(void);
 extern void func_80047610(void);
 extern void func_80027EE0(s32);

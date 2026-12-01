@@ -81,4 +81,12 @@ void func_83101EB0(void);
 void func_831021E8(s32 arg0, s32 arg1);
 s32 fragment6_main(s32 arg0, s32 arg1);
 
+
+void func_8310065C(void *arg0, s32 arg1);
+void func_83100E98(u8 *arg0, s32 arg1);
+void Fragment6_InitializeSelectionState(void *arg0, void *memory, s32 setup_address);
+void func_83101FFC(s32 arg0);
+void func_83102080(s32 arg0, s32 arg1);
+void func_831020D0(s32 arg0, s32 arg1);
+
 #endif // _FRAGMENT6_H_

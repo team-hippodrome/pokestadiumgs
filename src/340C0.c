@@ -317,7 +317,6 @@ void func_80033F5C(s32 arg0, s32 arg1) {}
 
 void func_80033F68(s32 arg0, s32 arg1) {}
 
-extern u8 func_800347E8(u8 arg0);
 void func_80033F74(u8 channel, u8 arg1) {
     u8 *entry;
 
@@ -513,7 +512,6 @@ void func_80034654(u8 arg0, u8 arg1) {
 }
 
 void func_800346A4(u8 arg0, u8 arg1) {
-    extern void func_80034A50(u8);
     func_80034A50(arg0);
     (&D_800D2B78 + arg0 * 0x3C)[0x24] &= func_800347E8(arg0);
 }

@@ -1,9 +1,9 @@
 #include "global.h"
 #include "78D0.h"
+#include "3280.h"
 
 
 extern s32 D_800D0510;
-extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
     *(s16 *)((u8 *)&D_800D0518 + 0x10) = 0;
     *(s32 *)((u8 *)&D_800D0518 + 0xC) = arg0;
@@ -12,7 +12,6 @@ void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
     Gfx_SwapDisplayListBuffer();
 }
 
-extern void main_pool_try_free();
 void Gfx_FreeDisplayListBuffers(void) { main_pool_try_free(D_800D051C); main_pool_try_free(D_800D0518); }
 
 void Gfx_SwapDisplayListBuffer(void) {

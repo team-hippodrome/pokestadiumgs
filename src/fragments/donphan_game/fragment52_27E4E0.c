@@ -1,12 +1,22 @@
 #include "global.h"
 #include "fragment52.h"
+#include "8470.h"
+#include "3FBE0.h"
+#include "dp_intro.h"
+#include "36300.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "3A00.h"
+#include "39C70.h"
+#include "BF50.h"
+#include "audio_cue_dispatch.h"
+#include "3280.h"
+#include "7A50.h"
+#include "65820.h"
 
 
 void func_86400020(void) {
 }
 
-extern void func_87D00648(void *, void *, void *);
-extern f32 func_87D0059C(f32 *, f32 *);
 void func_86400028(void)
 {
   u8 *var_s0;
@@ -101,7 +111,6 @@ s32 func_864001E0(f32 *arg0, f32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg
 }
 /* mkdraft:func_864001E0 end */
 
-extern s32 func_80001FF0(void);
 extern s32 func_87F026E8(s32, void *);
 extern s32 D_87F119D8;
 extern void *D_87F119DC;
@@ -146,7 +155,6 @@ void func_864002CC(void) {
     }
 }
 
-extern s32 func_80001FF0(void);
 void * func_8004C990();
 extern void *func_8004CA60(void *);
 extern void func_8003CD84(void);
@@ -208,11 +216,7 @@ void func_864007B8(s32 arg0, s32 arg1) {
     }
 }
 
-extern s32 func_80001FF0(void);
-extern u32 func_8003570C(void);
 extern void func_80037E3C(void *, void *, void *);
-extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
 extern u8 *func_87F025B8(void *, void *);
 extern u8 *D_86416C00;
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7) {
@@ -250,7 +254,6 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
 }
 
 /* mkdraft:func_864009D4 begin */
-extern s32 func_80001FF0(void);
 extern s32 func_87F026E8(s32, void *);
 extern s32 D_87F119D8;
 extern void *D_87F119DC;
@@ -331,7 +334,6 @@ void func_864009D4(void) {
 /* mkdraft:func_864009D4 end */
 
 extern float sqrtf(float value);
-extern s32 func_80001FF0(void);
 extern u8 *D_86416C00;
 extern void func_8003CD84(void);
 extern u8 D_864095D0;
@@ -416,8 +418,6 @@ void func_86400DDC(s32 arg0, s32 arg1)
 
 extern u8 *D_86416C00;
 extern u8 *func_87F025B8(void *, void *);
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s32, s32);
 void func_864012A0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     u8 *object;
     u8 *child;
@@ -455,7 +455,6 @@ void func_864012A0_padding(void) {
 
 
 extern u8 *D_86416C00;
-extern s32 func_80001FF0(void);
 
 // Frame update for the node in arg0. arg0+0x1C takes the TV refresh rate
 // (func_80001FF0 returns 50 or 60) as ((f32)refresh / 60.0f) * 2.0f, rounded to
@@ -574,9 +573,7 @@ void func_864018B0(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern u32 func_8003570C(void);
 extern f32 sqrtf(f32);
-extern f32 func_87D005E8(f32 *, f32 *, f32 *);
 extern u8 *D_86416C00;
 
 
@@ -644,7 +641,6 @@ void func_86401D1C(void) {
 }
 
 /* mkdraft:func_86401DBC begin */
-extern u32 func_8003570C(void);
 extern u8 *D_86416C00;
 
 void func_86401DBC(void *arg0, void *arg1, f32 arg2) {
@@ -789,7 +785,6 @@ void func_86402158(u8 *arg0, u16 arg1) {
 
 /* mkdraft:func_86402304 begin */
 extern float sqrtf(float value);
-extern s32 func_80001FF0(void);
 extern void func_8002781C(s32, u8, void *);
 extern u8 *D_86416C00;
 
@@ -862,7 +857,6 @@ void func_86402304(u8 *arg0) {
 }
 /* mkdraft:func_86402304 end */
 
-extern s32 func_80001FF0(void);
 void func_86402688(u8 *arg0, u16 arg1) {
     u8 *state;
     s32 random_value;
@@ -964,7 +958,6 @@ void func_86402A2C(u8 *arg0) {
 }
 
 extern u8 *D_86416C00;
-extern s32 func_80001FF0(void);
 extern void func_864094BC(u8 *, u8 *, s32);
 extern void func_87C03B60(u8 *, void *, void *);
 void func_864012A0(void *, f32, f32, f32);
@@ -1189,7 +1182,6 @@ void func_86403550(u8 *arg0) {
     *(s32 *)(arg0 + 0x50) = value * scale;
 }
 
-extern f32 func_87D0059C(f32 *, f32 *);
 f32 func_8640377C(void *arg0, void *arg1) {
     f32 values[2];
     f32 *first = &values[0];
@@ -1392,8 +1384,6 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
 }
 
 extern u8 *D_86416C00;
-extern u32 func_8003570C(void);
-extern s32 func_80001FF0(void);
 extern s32 func_86403CDC(void *, void *, f32);
 
 
@@ -1747,7 +1737,6 @@ extern void func_86409378(u8 *, u8 *, s32);
 extern void func_864094BC(u8 *, u8 *, s32);
 extern void func_800279C4(s32);
 extern void func_86408CA0(s32, s32);
-extern s16 MathUtil_Atan2s(f32, f32);
 
 void func_86404D8C(void) {
     u8 *obj;
@@ -2013,10 +2002,7 @@ void func_86405778(void) {
 }
 
 /* mkdraft:func_864057E0 begin */
-extern u32 func_8003570C(void);
 extern u8 *func_87F025B8(void *, void *);
-extern void func_8003F1DC(u8 *);
-extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_86407D58(u8 *, u8 *);
 extern void func_8640912C(u8 *, u8 *);
 extern u8 *D_86416C00;
@@ -2116,18 +2102,12 @@ void func_864057E0(void) {
 }
 /* mkdraft:func_864057E0 end */
 
-extern void func_8003F03C(void *, void *);
-extern void func_8003F018(void *);
-extern u8 D_86409C70[];
-extern void func_8003F114(u8 *, s32, s32, s32);
-extern void func_8003F1DC(u8 *);
 extern u8 * D_86416C00;
 // The three 0.37f stores are separate literals: the ROM holds three 0.37f words at
 // 0x86409B78-0x86409B80 even though the compiled code loads only one of them.
 void func_86405BEC(void) { u8 *obj; f32 value; obj = D_86416C00 + 0xC8BC; func_8003F03C(obj, D_86409C70); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)(D_86416C00 + 0x7A8)); *(f32 *)(obj + 0x38) = 0.37f; *(f32 *)(obj + 0x34) = 0.37f; *(f32 *)(obj + 0x30) = 0.37f; obj = D_86416C00 + 0xCA24; func_8003F018(obj); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)(D_86416C00 + 0x7AC)); value = 0.37f; *(f32 *)(obj + 0x38) = value; *(f32 *)(obj + 0x34) = value; *(f32 *)(obj + 0x30) = value; }
 
 extern u8 *D_86416C00;
-extern void func_80035700(u32);
 extern s32 func_87F026E8(s32, void *);
 extern void func_86409240(s32);
 extern void func_86407330(f32, f32, f32, f32, f32, f32);
@@ -2178,12 +2158,9 @@ void func_86405CB4(void) {
 extern u8 *D_86416C00;
 extern void func_87F0277C(u8 *);
 extern s32 func_87F08208(u8 *);
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86406660(s32);
-extern void func_800226C0(s32);
 void func_86405E08(void) {
     s32 state;
 
@@ -2206,8 +2183,6 @@ void func_86405E08(void) {
 
 extern u8 *D_86416C00;
 extern void func_87C037C0(u8 *, s32);
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
 extern void func_87F0277C(u8 *);
 
@@ -2224,7 +2199,6 @@ void func_86405EA4(void) {
 }
 
 extern u8 *D_86416C00;
-extern u8 D_86409C70[];
 extern u8 D_87F15B70[];
 // include/color_adjustment.h declares this union; it is flattened to one line here because this
 // file does not include that header.
@@ -2232,16 +2206,12 @@ extern u8 D_87F15B70[];
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
 extern s32 func_8004DDF4(s32);
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern u8 *func_8004DF38(s32, s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004E018(s32, s32, s32, ColorAdjustment);
 void * func_8004C990();
 extern s32 func_87F08E3C(void *, s32);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern s32 func_86407610(void);
 extern void *func_80037E9C(void *, void *);
@@ -2458,20 +2428,15 @@ void func_864064DC(void) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern Gfx *D_800D0510;
 extern u8 *D_86416C00;
-extern void Geo_RenderRootNode(s32);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
-extern void func_80008648(void);
 void func_86406544(void) {
     s32 flags;
 
@@ -2501,8 +2466,6 @@ void func_86406544(void) {
     func_80008648();
 }
 
-extern void StageFade_StartFromTransparent(s32);
-extern void StageContext_SetClearColor(s32);
 void func_86406660(s32 arg0) {
     (*(s32 *)((u8 *)(D_86416C00) + (0xCEB4))) = arg0;
     (*(s32 *)((u8 *)(D_86416C00) + (0x10))) = 7;
@@ -2609,9 +2572,6 @@ void func_864068A4(void) {
 
 extern void func_87F006BC(void);
 extern s32 func_87F02104(void);
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
-extern void StageFade_StartFromOpaque(s32);
 extern void func_87F0D5B8(u8 *);
 extern s32 func_87F0C6F4(u8 *);
 extern void func_87F0C9D0(s32);
@@ -2690,9 +2650,6 @@ void func_864069DC(void) {
     func_87F0C9D0(func_87F00930());
 }
 
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 void func_86406C6C(void)
 {
   struct Func86406C6CState {

@@ -19,4 +19,9 @@ void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 
 void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4);
 
+
+void func_8004AF18(s32 arg0, s32 arg1);
+void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1);
+s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8);
+
 #endif // _4AC10_H_

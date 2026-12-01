@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment14.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "71E10.h"
+#include "728D0.h"
+#include "audio_cue_dispatch.h"
 
 
 extern u8 D_8009F860;
@@ -226,12 +235,6 @@ s32 func_81307600(void *arg0p, s32 arg1)
     u8 unk_137F9[0x137FB - 0x137F9];
     u8 unk_137FB;
   } unk_81307600_state;
-  extern s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
-  extern s32 func_8005CB38(s32 arg0, s32 arg1);
-  extern u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-  extern s32 func_80062304(u8 *arg0);
-  extern s32 func_8007126C(s32 arg0, s32 arg1, s32 arg2);
-  extern void func_8130A88C(u8 *arg0);
   u8 buffer[0x58];
   u8 *deck;
   s32 j;
@@ -303,14 +306,6 @@ s32 func_81307600(void *arg0p, s32 arg1)
 }
 /* mkdraft:func_81307600 end */
 
-extern s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle);
-extern s32 func_8005CB38(s32 arg0, s32 arg1);
-extern u8 *func_8006218C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_80062304(u8 *arg0);
-extern s32 func_8006236C(u8 *, s32);
-extern void func_800619E8(u8 *);
-extern void func_80061F44(u8 *);
-extern void func_80071E48(u8 *, u8 *);
 extern void func_8004D878(u8 *, s32, u8 *);
 #define ST ((F8130785C_Tail *)((u8 *)arg0 + 0x10000))
 #define ENTRY(n) (((u8 (*)[0xCE8])arg1)[n])
@@ -394,7 +389,6 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
 #undef ST
 #undef ENTRY
 
-extern s32 func_8130785C(void *, void *, s32);
 void func_81307C94(void *arg0) {
     s32 var_s0;
     void *var_s1;
@@ -427,7 +421,6 @@ void func_81307D08(void *arg0) {
     }
 }
 
-extern s32 func_81307600(void *, s32);
 void func_81307DC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     u8 *p;
     struct State {
@@ -527,12 +520,6 @@ extern void *func_8160771C(u16 arg0, u16 arg1, u16 arg2);
 extern void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color);
 extern s32 func_8130456C(void *, void *);
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
-extern void func_800498C4(void);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern const char *func_8004C874(s32, s32);
-extern void func_800499EC(void);
 extern s32 func_81601EAC(u8, u8);
 extern void func_81608550(s32, s32, s32, s32, f32);
 extern void func_8160324C(f32 alpha);
@@ -626,10 +613,7 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
 #undef OWNER
 
 
-extern void func_81308078(u8 *, s16, s16, s16, s16, F14Mon *);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
-extern void func_8004B314(s32, s32, s32, s32);
 extern void func_816048E0(s32, s32, s32, s32, f32);
 extern f32 (*D_8160BD00)(f32);
 extern void func_81607408(void);
@@ -790,8 +774,6 @@ void func_81308E3C(void *arg0)
 /* mkdraft:func_81308F54 begin */
 extern void func_8130EB04(void *, s32, void *, s32, s32, s16 *, s16 *, s32);
 extern s32 func_8130456C(void *, void *);
-extern void func_800226C0(s32);
-extern void func_81304788(u8 *, s32 *, s32);
 extern s32 func_8160A920(u8 *);
 
 
@@ -830,7 +812,6 @@ void func_81308F54(void *arg0) {
 /* mkdraft:func_81308F54 end */
 
 extern s32 func_8130437C(s32 arg0);
-extern void func_800226C0(s32);
 void func_8130911C(void *arg0) {
     struct S { u8 pad0[0x137AC]; s32 value; u8 gap0[0x20]; f32 fvalue; u8 gap1[0x10]; s32 flag; u8 gap2[0x8]; s32 flag2; u8 gap3[1]; u8 state; };
     struct S *s = arg0;
@@ -856,7 +837,6 @@ end:
 }
 
 extern s32 func_813042E4(s32, void *);
-extern void func_800226C0(s32);
 void func_813091E0(void *arg0) {
     struct S { u8 pad0[0x137AC]; s32 value; u8 gap[0x34]; s32 flag; u8 gap1[0xD]; u8 state; };
     struct S *s = arg0;
@@ -868,7 +848,6 @@ void func_813091E0(void *arg0) {
 }
 
 /* mkdraft:func_8130924C begin */
-extern void func_800226C0(s32);
 
 
 void func_8130924C(void *arg0) {
@@ -916,7 +895,6 @@ void func_8130924C(void *arg0) {
 /* mkdraft:func_8130924C end */
 
 /* mkdraft:func_81309394 begin */
-extern void func_800226C0(s32);
 
 // Record table at the object base: 0x18-byte entries. Byte 8 is the scan flag the do-while
 // loop tests (a non-zero entry ends the search); byte 9 is copied to the object's 0x137F9 byte
@@ -969,7 +947,6 @@ void func_81309394(void *arg0) {
 /* mkdraft:func_81309394 end */
 
 extern f32 func_816092FC(void);
-extern void func_800226C0(s32);
 void func_813094E0(void *arg0) {
     struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
@@ -985,7 +962,6 @@ void func_813094E0(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_81309550(void *arg0) {
     struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
@@ -1001,7 +977,6 @@ void func_81309550(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 
 // Shared fragment-unit state. arg0 is the unit; the record chain head is at
 // 0x137A8, and each record links to the next through its +0x33A4 pointer
@@ -1040,7 +1015,6 @@ void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_813096B4(void *arg0) {
     struct S { u8 pad0[0x137B6]; s16 count; u8 gap0[0x1C]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
@@ -1059,8 +1033,6 @@ void func_813096B4(void *arg0) {
 }
 
 /* mkdraft:func_81309740 begin */
-extern s32 func_8130785C(void *, void *, s32);
-extern void func_800226C0(s32);
 
 
 void func_81309740(void *arg0, s32 arg1, s32 arg2) {
@@ -1087,7 +1059,6 @@ void func_81309740(void *arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_81309740 end */
 
-extern void func_81309740(void *, s32, s32);
 void func_81309820(void *arg0) {
     struct unk_func_81309820 {
         u8 unk_00000[79798];
@@ -1112,7 +1083,6 @@ void func_81309820(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_813098B0(void *arg0) {
     struct S { u8 pad0[0x137B4]; s16 count; s16 count2; u8 gap[0x41]; u8 value; };
     struct S *s = arg0;
@@ -1128,7 +1098,6 @@ void func_813098B0(void *arg0) {
     func_800226C0(0x12);
 }
 
-extern void func_81309740(void *, s32, s32);
 extern u8 D_800CE060[];
 void func_81309928(struct State *arg0) {
     struct State { u8 pad[0x137D0]; f32 value; u8 gap[0x10]; s32 dirty; u8 gap2[0xF]; u8 idx; };
@@ -1158,7 +1127,6 @@ void func_81309ACC(u8 *arg0) {
     *(f32 *)(arg0 + 0x137D0) = 0.0f;
 }
 
-extern void func_81309740(void *, s32, s32);
 extern f32 func_816092FC(void);
 extern u8 D_800CE060[];
 void func_81309AE0(void *arg0) {

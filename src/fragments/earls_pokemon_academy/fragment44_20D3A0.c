@@ -1,8 +1,13 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4AC10.h"
+#include "4F800.h"
+#include "4C2E0.h"
+#include "4CC20.h"
+extern void _bzero(s32 *, s32);
+extern void _bzero(s32 *, s32);
 
 
-extern void func_800504BC(s16 *);
 extern void func_8AC01160(s16, s16, s16, s16);
 s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
@@ -64,7 +69,6 @@ s32 func_8AF1F1F0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern void func_8004B314(s32, s32, s32, s32);
 s32 func_8AF1F294(s32 arg0, Func8AF1F130Arg *arg1) {
     s16 angles[2];
     s32 var_v1;
@@ -120,7 +124,6 @@ void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 }
 
 /* mkdraft:func_8AF1F40C begin */
-extern u8 func_8AF01654(u8);
 
 
 s32 func_8AF1F40C(u8 arg0, s16 arg1) {
@@ -146,7 +149,6 @@ s32 func_8AF1F40C(u8 arg0, s16 arg1) {
 /* mkdraft:func_8AF1F40C end */
 
 /* mkdraft:func_8AF1F490 begin */
-extern u8 func_8AF01654(u8);
 
 
 s32 func_8AF1F490(u8 arg0, s32 arg1) {
@@ -203,7 +205,6 @@ s32 func_8AF1F590(s16 arg0) {
 extern s16 *func_8AF01718(s16 *, s32);
 extern s32 func_80063804(u8);
 extern s32 func_8AC00FAC(u8);
-extern s32 func_8AF1E2F0(u8, u8);
 extern s16 *D_8AF2BA90[];
 extern s32 D_8AF2D302;
 
@@ -352,7 +353,6 @@ void func_8AF1F898(void) {
 }
 /* mkdraft:func_8AF1F978 begin */
 extern void func_8AC00FFC(s32);
-extern void _bzero(s32 *, s32);
 void func_8AF1F378(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4 *arg13);
 extern void func_8AF02C28(u8 *, s16 *, s32 *, s32);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
@@ -458,11 +458,6 @@ extern u8 *func_8AC06D8C(u8 *, s32);
 extern void func_8004E308(u8 *, void *, u8 *);
 extern void func_8AC02C80(u8 *, s32, s32, u8 *);
 extern void func_8AC05ED4(u8 *, s32, u8 *);
-extern s32 func_8004B7A4(s32);
-extern void func_8004C54C(s32, s32);
-extern s32 func_8AF1F294(s32, Func8AF1F130Arg *);
-extern s32 func_8AF1F130(s32, Func8AF1F130Arg *);
-extern s32 func_8AF1F978(void);
 void func_8AF1FCA4(void) {
     u8 *root;
     s32 pad0[1]; // FAKE

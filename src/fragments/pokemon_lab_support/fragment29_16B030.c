@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment29.h"
+#include "47580.h"
+#include "dp_intro.h"
+#include "44E70.h"
 
 
 extern Gfx *D_800D0510;
@@ -20,7 +23,6 @@ void func_88004FF0(s32 archive) {
     D_8800EF3C = func_8004C990(archive, entry);
 }
 
-extern s32 func_80001FF0(void);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 void func_88005048(void) {
     func_88000288(D_8800EF30, 0, 0xFF, 0x96, (s32)((f32)0 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)0 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)40 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)40 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)0 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)0 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)40 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)40 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
@@ -78,7 +80,6 @@ void func_88005714(void *arg0) {
     func_88005390(0, (*(s16 *)((u8 *)(arg0) + (4))), (*(s16 *)((u8 *)(arg0) + (6))), arg0);
 }
 
-extern s8 D_8800EF40;
 extern u8 D_8800EF41;
 extern s16 D_8800EF42;
 extern s16 D_8800EF44;
@@ -89,19 +90,12 @@ extern Gfx D_80094F50[];
 extern void func_8004C594(s32, s32);
 extern void *func_8004C874(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_800472E0(u8 *);
 extern s32 func_88002958(u8 **, u16, s32, s16);
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern s32 func_8004CA10(u8 *);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88002CB8(s16, s16, u16, u16);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_80049064(s32, s32, s32, u8 *);
-extern void func_800499EC(void);
 
 #define MAX_88005740(a, b) ((a) > (b) ? (a) : (b))
 

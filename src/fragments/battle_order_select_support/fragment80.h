@@ -181,4 +181,16 @@ u8 func_84203494(void);
 u8 func_842034A0(void);
 u8 * func_842034B0(u8 *arg0, u8 *arg1);
 
+
+s32 Species_HasType_fragment80(u8 *arg0, s32 arg1);
+u8 func_84200094(u8 *arg0, u8 arg1);
+u8 Ratio_ScaleToByte_fragment80(u16 value, u16 maximum);
+s32 MoveEffect_UsesDamageSimulation_fragment80(u8 effect);
+s32 TeamMember_SumMatchupValues_fragment80(u8 arg0, u8 arg1, u8 arg2);
+
+
+extern F80BattleParameters D_84203A40;
+extern F84202744Entry D_84203A88[];
+extern F842029A8Record *D_84203B54;
+
 #endif // _FRAGMENT80_H_

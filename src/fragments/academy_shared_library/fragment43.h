@@ -462,4 +462,31 @@ void func_8AC075A8(void);
 void func_8AC07A8C(void);
 s32 func_8AC07AF4(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3);
 
+
+void func_8AC002D8(s16 arg0, s16 arg1, u8 arg2);
+void func_8AC005D8(void);
+void func_8AC0077C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_8AC00908(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
+s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4);
+s32 func_8AC02564(s32 arg0, void *arg1);
+s32 func_8AC02998(s32 arg0, void *arg1);
+s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1);
+s32 func_8AC02D04(s32 arg0, void *arg1);
+s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1);
+s32 func_8AC03050(s32 arg0, void *arg1);
+s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1);
+void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Color_RGBA8 color);
+void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color_RGBA8 color);
+void func_8AC043A8(s32 arg0, s32 arg1, s32 arg2);
+s32 Fragment43_GrowthRectCallback(s32 arg0, void *arg1);
+s32 func_8AC049A8(s32 arg0, void *arg1);
+s32 func_8AC0672C(void *arg0, s16 arg1);
+void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3);
+
+
+extern s16 D_8AC08514;
+extern s16 D_8AC08516;
+extern s16 D_8AC08518;
+extern s16 D_8AC0851A;
+
 #endif // _FRAGMENT43_H_

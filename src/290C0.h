@@ -47,4 +47,13 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2);
 void func_8003121C(u8 arg0, u32 arg1, u32 arg2);
 s32 Party_CountLivingGroupMembers(u8 *party);
 
+
+void func_8002A7E8(s32 arg0);
+void func_8002AAFC(s32 arg0);
+void func_8002B43C(void);
+void func_8002B47C(s32 arg0, s32 arg1);
+void func_8002C2A0(unsigned short arg0);
+void Audio_UpdateCommandQueue(void);
+void func_80031844(s32 arg0, s32 arg1);
+
 #endif // _290C0_H_

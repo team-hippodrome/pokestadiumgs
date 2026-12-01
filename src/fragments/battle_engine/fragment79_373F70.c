@@ -1,9 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
+#include "fragments/battle_engine_support/fragment27.h"
+#include "3FBE0.h"
+#include "38A00.h"
+#include "3EA20.h"
 
 
 extern void GeoNode_CreateModelPart(s32, u8 *, s32, u8 *, u8 *, u8 *);
-extern void func_80038F8C(u8 *, u8 *);
 extern u8 D_800948DC[];
 extern u8 D_800948E4[];
 extern u8 D_800948D0[];
@@ -52,7 +55,6 @@ u8 *func_841047AC(void) {
     return entry;
 }
 
-extern void func_8003F1DC(void *);
 
 void func_84104818(u8 *arg0) {
     s32 i;
@@ -75,13 +77,11 @@ void func_8410488C(u8 *arg0) {
     if (ptr != NULL) func_84104818(ptr);
 }
 
-extern void ModelAnim_SetFrame(u8 *, s16);
 void BattleAnim_SetModelAnimFrame(u8 *arg0, s16 arg1) {
     ModelAnim_SetFrame(arg0, arg1);
 }
 
 extern s32 D_8418CA20[];
-extern void func_8003F114(u8 *, s32, s32, s32);
 void func_841048E0(u8 *arg0, s16 arg1) {
     func_8003F114(arg0, 0, -1, D_8418CA20[arg1]);
 }
@@ -103,12 +103,9 @@ void func_841049B4(u8* arg0) {
 s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0 + 0x48) == 0) { result = 1; } return result; }
 
 extern u8 D_8418C958[];
-extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
 extern s32 func_8003C9B8();
 extern void func_8411DCCC(u8 *arg0, f32 *arg1);
-extern f32 func_8411E1BC(u8 *arg0);
 extern s32 func_8411E1D4(s32 arg0);
-extern f32 func_8411EF90(u8 *arg0);
 extern s32 func_8411E1F8(u8 *arg0);
 extern u8 *D_84193DD0;
 
@@ -214,9 +211,7 @@ void func_84104A00(u8 *arg0) {
 // IDO emit the loads and adds in the retail object's order; the same sum over
 // *(f32 *)(arg1 + n) casts orders the last add's operands differently.
 
-extern s32 ParticleMath_HasBits(s32 *arg0, s32 arg1);
 extern void func_84102750(u8 *, void *);
-extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
 
 // Allocates an effect object with func_841047AC (an entry of D_8418D2A0),
 // cross-links it with the record arg1 (obj+0x14 = arg1, arg1+0xC = obj) and
@@ -295,8 +290,6 @@ u8 *func_84104D28(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 /* mkdraft:func_84104D28 end */
 
-extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
-extern void func_841048E0(u8 *, s16);
 u8 *func_84104F54(u8 *arg0) {
     u8 *value;
     value = func_841047AC();

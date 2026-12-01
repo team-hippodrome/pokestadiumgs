@@ -1,11 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4F800.h"
 
 
 /* mkdraft:func_8AF1C3A0 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
-extern s16 D_8AF37798;
 
 s32 func_8AF1C3A0(s32 mode, void *record) {
     s16 x;
@@ -30,7 +29,6 @@ s32 func_8AF1C3A0(s32 mode, void *record) {
 /* mkdraft:func_8AF1C3A0 end */
 
 /* mkdraft:func_8AF1C43C begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF1C43C(s32 mode, void *record) {
@@ -56,7 +54,6 @@ s32 func_8AF1C43C(s32 mode, void *record) {
 /* mkdraft:func_8AF1C43C end */
 
 /* mkdraft:func_8AF1C4D8 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC015B0(s16, s16, s32, s32, s16);
 
 s32 func_8AF1C4D8(s32 mode, void *record) {
@@ -138,7 +135,6 @@ void func_8AF1C678(void) {
     }
 }
 
-extern s16 D_8AF37798;
 
 void func_8AF1C804(void) {
     D_8AF3779E = 0;

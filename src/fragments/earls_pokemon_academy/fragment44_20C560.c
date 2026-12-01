@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment44.h"
+#include "641E0.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 
 s32 func_8AF1E2F0(u8 arg0, u8 arg1) {
@@ -10,9 +13,7 @@ s32 func_8AF1E2F0(u8 arg0, u8 arg1) {
     return 0;
 }
 
-extern u8 func_80063804(u8);
 extern s32 func_80064474(u8, u16);
-extern u8 func_8AF01654(u8);
 // Writes to arg0, terminated by -1, each species from func_80063804(1) through
 // func_80063804(251) whose nibble-packed group byte (func_8AF01654) has arg1
 // in either nibble (func_8AF1E2F0). Other than for groups 13 and 15, the
@@ -92,10 +93,7 @@ extern void func_8004E308(s32, s32 *, s32 *);
 extern s32 func_8AC03C28(s32, void *);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05ED4(s32, s32, s32);
-extern void _bzero(void *, s32);
 extern void func_8AF02DA4(void *, void *);
-extern s32 func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
 // Returns 1 on success. The return type also decides the register of the last
 // reload: declaring it void selects v0 instead of v1. //@{src/4CC20.c}
 extern s32 func_8004C594(s32, s32);

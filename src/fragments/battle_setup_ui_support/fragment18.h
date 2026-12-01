@@ -26,4 +26,9 @@ s32 func_81700C70(s32 arg0);
 s32 func_81700CDC(s32 arg0);
 s32 func_81700D44(s32 arg0);
 
+
+s32 func_8170024C(void);
+s32 func_81700908(void);
+s32 func_81700974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5, u8 *arg6, s32 arg7);
+
 #endif // _FRAGMENT18_H_

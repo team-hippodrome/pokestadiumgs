@@ -535,4 +535,44 @@ void StageLoader_UpdateSegments(void);
 u32 func_87F0F468(void);
 s32 func_87F0F480(State_87F0F480 *arg0);
 
+
+void func_87F005F0(f32 arg0, f32 arg1);
+s32 func_87F01110(s32 arg0, u8 *arg1);
+s32 func_87F01DA0(s32 arg0, void *arg1);
+void func_87F01E8C(s32 arg0, u8 *arg1);
+void func_87F029EC(void *arg0, u8 *arg1, u8 arg2);
+void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2);
+s32 func_87F02F00(s32 arg0, S1_GraphNode *arg1);
+void func_87F034F0(void *arg0, u8 *arg1, s32 arg2);
+u8 * func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4, f32 arg5, s16 arg6, f32 arg7, s32 arg8);
+s32 func_87F03D9C(s32 arg0, u8 *arg1);
+s32 func_87F056E0(void *arg0, s32 arg1);
+void func_87F057EC(void *arg0, s32 arg1, s32 arg2);
+void func_87F05954(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_87F05B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4);
+void func_87F06EAC(register s32 arg0, u8 *arg1, u8 *arg2);
+void func_87F08C68(s8 *arg0, void *arg1);
+s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5);
+s32 func_87F08E7C(u16 arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4);
+void func_87F08FA0(u8 arg0);
+void func_87F09504(Gfx **displayList, u8 *image, s32 format, s32 size, u32 width, u32 height, u32 uls, u32 ult, u32 lrs, u32 lrt, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
+ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2);
+void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
+void func_87F0DC4C(State *state);
+s32 func_87F0E420(u8 *arg0, u8 *arg1, s32 arg2);
+s32 func_87F0E6B8(u8 *arg0, s8 arg1, u8 *arg2, s32 arg3, u8 arg4);
+s32 func_87F0E790(void *arg0, void *arg1, u8 arg2);
+s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2);
+void func_87F0E978(u8 *arg0, s32 arg1);
+void func_87F0E9D8(void *arg0, void *arg1, s32 arg2);
+void func_87F0EDDC(void *arg0, u8 arg1);
+void func_87F0EEFC(void *arg0, s32 arg1);
+void func_87F0F158(void *arg0, s32 arg1);
+
+
+extern u8 *D_87F0F610;
+extern u8 D_87F113D0[18];
+extern u8 *D_87F11980;
+
 #endif // _FRAGMENT64_H_

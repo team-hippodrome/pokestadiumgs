@@ -1,6 +1,21 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "fragment60.h"
+#include "3280.h"
+#include "38A00.h"
+#include "39C70.h"
+#include "3D630.h"
+#include "3EA20.h"
+#include "3FBE0.h"
+#include "44E70.h"
+#include "65820.h"
+#include "7A50.h"
+#include "BF50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "8470.h"
 
 extern u8 D_800CE060[];
 
@@ -20,7 +35,6 @@ extern unk_D_86A443F0 D_86A443F0;
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 s32 func_86A00020(s32 arg0, void *camera) {
     u16 roll = 0;
 
@@ -116,16 +130,10 @@ void StageState_ResetPoolsAndDefaults(void) {
     func_87F02328();
 }
 
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
-extern void func_800226C0(s32);
 extern void func_800279C4(u16);
 extern s32 func_8003EC54(u8 *);
 extern s32 func_8003F210(u8 *, s32);
-extern void func_86A01480(s32);
 extern s32 func_87F08208(u8 *);
 void func_86A003A8(void) {
     u8 *model;
@@ -160,26 +168,16 @@ void func_86A003A8(void) {
 void func_86A004AC(void) {
 }
 
-extern s32 func_8004C990(s32, s32);
 extern u8 *D_86A464E0[10]; extern s32 D_86A46510[4]; extern u8 *D_86A46520[10];
 extern u8 *D_86A464D8; extern s32 D_86A464DC; extern u8 *D_86A46508;
 extern void func_87F00688();
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
 extern void *func_87F025B8(void *, void *);
-extern void StageFade_StartFromOpaque(s32);
 extern Color_RGBA8_u32 D_86A464C0[6];
-extern void *MainPool_AllocState(s32, s32);
-extern s32 main_pool_get_available(void);
-extern void MainPool_FinalizeAllocation(void *);
-extern s32 func_80001FF0(void);
 extern void func_80055948(s32);
 extern void func_8005493C(u16 *);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
 extern s32 func_80040E80(void *, void *);
-extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F024CC(void);
 extern void func_87F01870(u8 *);
 extern void func_87F01F34(u8 *);
@@ -187,12 +185,10 @@ extern void func_87F00030(void);
 extern void func_87F0252C(void *, void *, void *, s32);
 extern void func_87F024F4(void *, void *, s32);
 extern void func_87F03BB0(void *, s32);
-extern void func_8004C8C0(s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0AD50(ColorAdjustment *, u8 *, s32, s32);
 extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
 extern void func_87F06430(u8 *, s32);
-extern void func_8003F018(u8 *);
 extern void func_80037E3C(u8 *, void *, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
 extern void func_87F029B8(void *, s32);
@@ -479,17 +475,14 @@ void func_86A004B4(void) {
 
 extern Gfx *D_800D0510;
 extern void func_800088DC(void);
-extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(u8 *);
 extern void func_87F07FE8(u8 *);
 extern void func_87F022F0(void);
 extern void func_87F0A5BC(u8 *);
 extern void func_87F01D44(void);
 extern void func_87F0C88C(u8 *);
-extern void func_80008648(void);
 void func_86A012D4(void) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -541,8 +534,6 @@ void func_86A012D4(void) {
     func_80008648();
 }
 
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
 void func_86A01480(s32 arg0) {
     *(s32 *)(D_86A46548 + 0x18) = arg0;
     *(s32 *)D_86A46548 = 8;
@@ -552,7 +543,6 @@ void func_86A01480(s32 arg0) {
 }
 
 extern void func_80028118(u8);
-extern void func_86A05DCC(void);
 
 // Advance the countdown and wait for the terminal player states before leaving the stage.
 void StageCountdown_UpdateAndCheckExit(void) {
@@ -589,7 +579,6 @@ void StageCountdown_UpdateAndCheckExit(void) {
     }
 }
 
-extern u8 StageContext_GetFadeMode(void);
 extern void func_87F0277C(s32 *);
 extern s32 func_87F0C6F4();
 extern void func_87F0D5B8();
@@ -755,9 +744,6 @@ void func_86A0167C(void) {
     }
 }
 
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 void func_86A01C5C(void) {
     func_800086A4(2);
     StageFade_StartFromOpaque(0xA);
@@ -823,7 +809,6 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
 
 
 extern u16 D_80094904;
-extern s32 ModelAnim_IsFinished(u8 *);
 extern void func_8002781C(s32, s32, void *);
 
 s32 func_86A01EF0(s32 arg0, u8 *arg1) {
@@ -1036,11 +1021,6 @@ extern void *D_87F119DC;
 extern s32 D_87F119D8;
 extern void func_87F026E8(s32, void *);
 extern void func_8002781C(s32, s32, void *);
-extern s32 ItemBounds_ContainsPlayerPosition(s32, f32, f32, s32);
-extern s32 func_86A05AAC(s32, f32, f32);
-extern void func_86A0638C(s32, f32, f32);
-extern void func_86A06400(s32, f32, f32);
-extern s32 ItemQueue_TryPush();
 
 
 void func_86A02A9C(void) {
@@ -1197,8 +1177,6 @@ void func_86A02A9C(void) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F3BC(void *, s32);
 extern void func_800279C4(u16);
 extern s32 D_86A0FD10;
@@ -1535,8 +1513,6 @@ void func_86A03D0C(void) {
 
 extern u8 D_86A2DD40;
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 extern s32 D_86A0FD0C;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
@@ -1583,7 +1559,6 @@ void func_86A03DDC(f32 x, f32 z, f32 px, f32 pz, s32 kind) {
 
 // Each 24-byte entry supplies queue cost and collision dimensions.
 // func_86A0405C subtracts cost and unk_08 when removing an item.
-extern void func_86A0BA80(s32);
 
 // Appends an item when both the five-entry queue and its cost budget permit it.
 s32 ItemQueue_TryPush(s32 player, s32 item) {
@@ -1671,8 +1646,6 @@ s32 func_86A04100(void) {
 void func_86A041D8(void) {
     extern s32 D_86A0EFF4[], D_86A452B0;
     extern u8 D_86A45274[], D_86A45278[], D_86A4527C[], D_86A45280[];
-    extern s32 func_86A05344(f32, f32);
-    extern s32 ItemBounds_ContainsRotatedOffset(s32, f32, f32);
     s32 pad[2]; // FAKE: retains unused frame space.
     s32 mask;
     s32 gone = 0;
@@ -1756,11 +1729,7 @@ void func_86A041D8(void) {
 
 extern unk_D_86A443F0 D_86A443F0;
 extern u8 D_86A40FA0;
-extern void func_86A0B6F8(f32, f32, f32);
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
-extern s32 func_86A04C04(s32);
 
 
 void func_86A046A4(void) {
@@ -2090,7 +2059,6 @@ s32 func_86A0585C(f32 arg0, f32 arg1) {
     return 0;
 }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 extern Vec2f D_86A0F2D4[6];
 extern f32 D_80088E50[];
 extern f32 D_80087E50[];
@@ -2150,7 +2118,6 @@ s32 ItemBounds_ContainsPlayerPosition(s32 arg0, f32 arg1, f32 arg2, s32 arg3) {
     return 0;
 }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 s32 func_86A05AAC(s32 arg0, f32 arg1, f32 arg2) {
     f32 *pos;
     s16 angle;
@@ -2223,10 +2190,7 @@ s32 ItemBounds_AnyContainsPoint(f32 point_x, f32 point_z) {
 
 /* mkdraft:func_86A05DCC begin */
 extern unk_D_86A443F0 D_86A443F0;
-extern void func_86A0638C(s32 arg0, f32 arg1, f32 arg2);
-extern void func_86A06474();
 void func_86A06A1C(s32 arg0);
-extern s32 func_86A0BD34();
 
 
 void func_86A05DCC(void)
@@ -2481,14 +2445,12 @@ void func_86A05DCC(void)
 }
 /* mkdraft:func_86A05DCC end */
 
-extern s16 MathUtil_Atan2s(f32, f32);
 void func_86A0638C(s32 arg0, f32 arg1, f32 arg2) {
     if ((arg1 != 0.0f) || (arg2 != 0.0f)) {
         D_86A443F0.unk_0E74[arg0] = (s16)((MathUtil_Atan2s(arg1, -arg2) + 0x3FFF) % 0xFFFF);
     }
 }
 
-extern s16 MathUtil_Atan2s(f32, f32);
 void func_86A06400(s32 arg0, f32 arg1, f32 arg2) {
     if ((arg1 != 0.0f) || (arg2 != 0.0f)) {
         D_86A443F0.unk_0E64[arg0] = (s16)((MathUtil_Atan2s(arg1, -arg2) + 0x3FFF) % 0xFFFF);
@@ -2577,9 +2539,6 @@ s32 func_86A066F4(s16 arg0, s16 arg1) {
 }
 
 extern unk_D_86A443F0 D_86A443F0;
-extern s32 PlayerBounds_ContainsPointExceptPlayer(s32, f32, f32);
-extern s32 ItemBounds_SumCostsAtPoint(f32, f32);
-extern s32 ItemBounds_AnyContainsPoint(f32, f32);
 
 // Moves the player's ground-plane position by (arg1, arg2) if the destination is
 // legal. Three attempts, in order: move both axes, move x only, move y only. Each
@@ -2718,8 +2677,6 @@ void func_86A06C3C(void) {
     }
 }
 
-extern void func_86A03234();
-extern void func_86A046A4();
 void func_86A06D04(void) {
     if (D_86A0F8E4 * 3 < D_86A443F0.unk_0000) {
         func_86A03234();
@@ -2750,7 +2707,6 @@ void func_86A06D88(void) {
 void func_86A06E0C(void) {
 }
 
-extern u8 StageContext_GetFadeMode(void);
 extern void func_87F00688();
 
 
@@ -2900,8 +2856,6 @@ extern Gfx D_80094E38[];
 extern Gfx D_80094E78[];
 extern Gfx D_80094F50[];
 extern Color_RGBA8_u32 D_86A464C0[6];
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Texture width (u16 at 0) or height (u16 at 2) times scale, rounded half away from zero; the
 // textures are the ones func_8004D1FC loads before each GfxRect_DrawTextured call.
@@ -3118,7 +3072,6 @@ extern u8 *D_86A464E0[10];
 extern u8 *D_86A46508;
 extern u8 *D_86A46520[10];
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 // Texture width (u16 at 0) or height (u16 at 2), unscaled.
 #define TEX_WIDTH(tex) ((f32)(u32)((u16 *)(tex))[0])
@@ -3388,8 +3341,6 @@ void func_86A0B49C(void) {
 }
 /* mkdraft:func_86A0B49C end */
 
-extern s32 func_86A0405C(s32);
-extern void func_86A03B10();
 extern void func_8002781C(s32, s32, void *);
 void func_86A0B5CC(s32 arg0) {
     if (D_86A443F0.unk_0188[arg0] == 8 || D_86A443F0.unk_0188[arg0] == 15 || D_86A443F0.unk_0188[arg0] == 22 || D_86A443F0.unk_0188[arg0] == 29 || D_86A443F0.unk_0188[arg0] == 36) {
@@ -3420,8 +3371,6 @@ void func_86A0B66C(void) {
     }
 }
 
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
 extern void * func_87F025B8(void *, void *);
 void func_86A0B6F8(f32 arg0, f32 arg1, f32 arg2) {
     u8 *temp_v0;
@@ -3453,9 +3402,6 @@ void func_86A0B7A0(void)
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_86A0B7A0(void);
 void func_86A0B7F0(s32 arg0) {
     u8 *temp_v0;
 
@@ -3476,9 +3422,6 @@ void func_86A0B7F0(s32 arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_86A0B8A4(s32 arg0, s32 arg1) {
     s32 pad[2];
     s32 temp_v0;
@@ -3525,8 +3468,6 @@ void func_86A0B98C(void) {
     }
 }
 
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
 extern void * func_87F025B8(void *, void *);
 void func_86A0BA80(s32 arg0) {
     u8 *obj;
@@ -3840,8 +3781,6 @@ s32 func_86A0BD34(s32 player_index, f32 *stick_x, f32 *stick_y) {
     }
 }
 
-extern f32 func_86A0CF80(f32 *, f32 *, s32);
-extern s32 func_86A0C9B4(s32, s32);
 extern u8 D_800CE060[];
 void func_86A0C7B4(s32 arg0) {
     Vec2f value;
@@ -3866,7 +3805,6 @@ void func_86A0C7B4(s32 arg0) {
 }
 
 extern u8 D_800CE060[];
-extern s32 func_86A0C9B4(s32, s32);
 void func_86A0C8DC(s32 arg0) {
     Local local;
     s32 temp_v0;

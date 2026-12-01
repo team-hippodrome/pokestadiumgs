@@ -2,7 +2,6 @@
 #include "C890.h"
 
 
-extern u16 Jpeg_ReadBits(u8);
 s32 Jpeg_DecodeMcus(JpegMcuConfig* config, s16* output, u32 mcuCount, u8 resume, JpegMcuState* state) {
     u16 lumaBlocks;
     s16 lumaDcPred;

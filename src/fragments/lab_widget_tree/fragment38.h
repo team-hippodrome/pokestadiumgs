@@ -83,4 +83,14 @@ void LabPC_CloseMessageDialog(void);
 void func_88903BB4(void);
 void func_88903C28(void);
 
+
+s32 func_88900528(s32 arg0);
+void LabPC_OpenChoiceWindow(s32 mode);
+void func_88902624(s32 mode, u8 *pokemon, s8 level);
+s32 func_88902BA0(void *arg0, u8 arg1);
+char * LabPC_FormatColoredMoveName(char *output, u8 move);
+s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2);
+s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot);
+void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
+
 #endif // _FRAGMENT38_H_

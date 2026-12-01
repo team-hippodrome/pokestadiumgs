@@ -1,8 +1,21 @@
 #include "global.h"
 #include "4F800.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "56F90.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "65820.h"
+#include "dp_intro.h"
+#include "8470.h"
+#include "3280.h"
+#include "3E40.h"
+#include "47580.h"
+#include "57C0.h"
+extern void _bzero(void *, s32);
 
 
-extern s32 D_80128120;
 void func_8004EC00(s32 arg0, s32 arg1) {
     s32 index;
     Pair4EC00G *entry;
@@ -34,8 +47,6 @@ s32 func_8004EC7C(s16 x, s16 y) {
     return in_bounds;
 }
 
-extern s32 D_80128120;
-extern void func_8004EC00();
 extern void func_8004EC5C(void);
 extern RenderNode_8004ECD4 D_80097200[];
 void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
@@ -66,7 +77,6 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern void func_8004ECD4(void *, s32, s32);
 void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 += *(s16 *)(arg0 + 8);
     arg2 += *(s16 *)(arg0 + 10);
@@ -96,10 +106,8 @@ void func_8004EE94(void) {
 // Same layout as TextureRenderHeader in 4CC20.c: texture data begins after this eight-byte header.
 //@src/4CC20.c
 
-extern u8 *func_8004CA60(TextureRenderHeader *texture);
 extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
                           s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 // Draws the border of the width x height box at (x, y) from four corner textures. Each corner is drawn
 // at its own size; the edges between corners are drawn with dsdx or dtdy 0, which repeats the
@@ -207,12 +215,8 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
     }
 }
 
-extern s32 func_80008494(void);
-extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
-extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 extern Gfx *D_800D0510;
 extern Gfx D_80094DB8[], D_80094DE0[], D_80097218[];
-extern s32 func_8004C990(s32, s32);
 // Fills the panel interior, draws its texture border, then traverses child nodes.
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
     s32 fill_value;
@@ -354,7 +358,6 @@ void UiImageNode_SetRenderState(u8 *node) {
     }
 }
 
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
 extern Gfx D_80094F50[];
 // Resolves the animated image entry, clips it, and draws at its native dimensions.
 // Palette lookup is enabled only for CI images and restored before the default display list.
@@ -408,7 +411,6 @@ void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y) {
     }
 }
 
-extern s32 func_8004DDAC(s32);
 // Scales a row-major grid of 16-by-16 RGBA16 tiles to the node dimensions.
 // Each tile occupies 512 bytes in the image returned by the current resource pack.
 //@src/4CC20.c
@@ -463,8 +465,6 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
     }
 }
 
-extern void UiImageNode_DrawUnscaled(u8 *, s32, s32);
-extern void func_8004ECD4(void *, s32, s32);
 void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
     if (*(u16 *)(arg0 + 2) & 2) {
         if (*(u8 *)(arg0 + 0x29) == 0) {
@@ -478,18 +478,6 @@ void func_800501A0(u8 *arg0, s32 arg1, s32 arg2) {
     D_800971F8 = 0;
 }
 
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_80049148(s32, s32, const char *, ...);
-extern u8 func_80050518(u8);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_800499EC(void);
 // Loads and aligns resource text, applies font spacing and optional two-color rendering,
 // then traverses child nodes through func_8004ECD4.
 //@src/47580.c
@@ -549,7 +537,6 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
     D_800971FC = NULL;
 }
 
-extern void func_8004EE04(u8 *, s32, s32);
 void func_800503A4(u8 *arg0) {
     if (arg0 != NULL && (*(u16 *)(arg0 + 2) & 1)) {
         D_80128120 = 0;
@@ -682,11 +669,9 @@ s32 func_800506A4(u8 *arg0) {
 }
 
 extern u8 D_800CD020[];
-extern void *func_80003240();
 extern void __osSetFpcCsr();
 extern void Sched_InitClientQueue();
 extern void func_80005568();
-extern void func_80004F34();
 void GbTower_AudioThread(s32 arg0) {
     CallbackThread_80050700 callback = (CallbackThread_80050700)func_80003240(D_815097B0);
     __osSetFpcCsr(0x01000C01);
@@ -718,19 +703,9 @@ loop:
     goto loop;
 }
 
-extern s32 main_pool_alloc(s32, s32);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
-extern s32 func_80064C88(void);
-extern s32 func_8005A014(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_80062304(u8 *);
 
-extern s32 func_8004C09C(u16);
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern void func_8004C398(void);
-extern void _bzero(void *, s32);
 // Builds six 40-by-40 RGBA16 party-icon slots for the GB Tower state at +0x2204.
 // Deck_ReadEntries supplies the party records; func_8004D878 renders each icon.
 //@src/615D0.c
@@ -771,12 +746,7 @@ u8 *GbTower_LoadPartyIcons(void) {
     return result;
 }
 
-extern void main_pool_push_state(s32);
-extern s32 main_pool_alloc(s32, s32);
 extern void Fragment_Load(s32, void *, void *);
-extern s32 func_80047524(void);
-extern s32 func_80047558(s32, s32);
-extern u8 GbTower_SetPollMask(u8);
 
 // Same code as Pokemon Stadium's GbTower_Start (src/gb_tower_audio.c): allocates the
 // emulator state (D_801281B0) and audio thread (D_801281B4), loads the fragment at
@@ -810,10 +780,7 @@ void *GbTower_RecvExitMesg(void) {
     return sp1C;
 }
 
-extern u8 GbTower_SetPollMask(u8);
-extern void Display_ApplyPendingVideoMode(void);
 extern void func_800055B0();
-extern void main_pool_pop_state();
 void func_80050B40(void *arg0) {
     *(Copy8_80050994 *)arg0 = *(Copy8_80050994 *)((u8 *)D_801281B0 + 0x2208);
     GbTower_SetPollMask(D_801281B8);

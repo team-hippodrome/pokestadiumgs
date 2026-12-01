@@ -1,5 +1,7 @@
 #include "229E0.h"
 #include "25B20.h"
+#include "186C0.h"
+#include "audio_cue_dispatch.h"
 
 
 void func_80024F20(u32 arg0, s32 arg1, s32 arg2) {
@@ -92,9 +94,7 @@ void func_800251F8(s32 arg0) {
 
 extern u8 D_80090AA0, D_80090BA8;
 
-extern u32 func_800194A0(void);
 
-extern void func_800226C0(s32);
 
 void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     s16 pan = -1;

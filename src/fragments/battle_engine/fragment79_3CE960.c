@@ -1,11 +1,9 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 extern Fragment79GridState *D_84187630;
 extern void *Gfx_AllocDisplayList(s32);
-extern void func_80070C14(f32 *, f32 *, f32 *);
-extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
-extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
 void RippleGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;

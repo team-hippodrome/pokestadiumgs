@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment64.h"
+#include "4EE50.h"
+#include "8470.h"
+#include "3A00.h"
+#include "3280.h"
+#include "4CC20.h"
 
 
 // This file's .data (16-byte section at 0x87F0F600): two prim/env colour
@@ -26,8 +31,6 @@ extern f32 D_80088E50[];
 // Declared with a return value so $v0 counts as live after the call, which
 // gives retail's temp registers.
 extern s32 func_800504BC(s16 *);
-extern s32 func_8004C990(u32, u32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 // One channel of the prim/env pulse: from[i] * (1 - w) + to[i] * w.
 #define PULSE_CHANNEL(from, to, i) ((u32)((f32)(from)[i] * iw + (f32)(to)[i] * w) & 0xFF)
@@ -89,7 +92,6 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
 #undef PULSE_CHANNEL_R
 
 /* mkdraft:func_87F01110 begin */
-extern u8 *D_87F0F610;
 
 extern void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_color arg2, s32 arg3);
 
@@ -267,19 +269,14 @@ void func_87F012BC(s32 arg0, void *arg1) {
 // bank id. func_87F01870 calls it with (0, 118) for the one-player mode and
 // (1, 194), (2, 121) for the two-player mode.
 extern s32 func_8004DC6C(s32 id);
-extern s32 func_8004EB58(s32 resource, s32 arg1);
 extern void func_87F0AA80(void *node, s32 id, void *data);
 extern void *func_87F0AB08(void *node, s32 id, void (*callback)(s32, void *), void *arg);
-extern s32 func_87F01110(s32, u8 *);
 // FAKE: the callee returns void (//@src/4CC20.c) but is declared with an s32
 // result, because the discarded result keeps v0 reserved in uopt's temp
 // coloring. A void declaration scores 20 (the slot pointer lands in $v1).
 extern s32 func_8004DCFC(u8 *cursor, s32 *errors);
 // Not declared by the included headers; the prototype is required because an
 // implicit int result also keeps v0 reserved after the call (score 15).
-extern void MainPool_FinalizeAllocation(void *block);
-extern u8 *MainPool_AllocState(s32 size, s32 align);
-extern s32 main_pool_get_available(void);
 
 
 void func_87F014C4(s32 arg0, s32 arg1) {
@@ -388,8 +385,6 @@ void func_87F019F0(void) {
 }
 
 /* mkdraft:func_87F01A40 begin */
-extern u8 *D_87F0F610;
-extern u8 StageContext_GetFadeMode(void);
 extern void func_800279C4(s32);
 extern void func_80028014(void);
 
@@ -497,7 +492,6 @@ end:
 }
 /* mkdraft:func_87F01A40 end */
 
-extern void func_87F08FA0(u8);
 extern void func_800503A4(s32);
 void func_87F01D44(void) {
     if ((u32)D_87F0F610[0x3D] >> 7) {

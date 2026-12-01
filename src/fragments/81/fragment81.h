@@ -95,4 +95,17 @@ void func_84301DEC(void *arg0);
 s32 func_843020F0(void);
 void func_84302148(u8 *arg0, u8 arg1, s32 arg2);
 
+
+void func_84300200(u8 *arg0, u8 arg1);
+void ByteList_RemoveFirst_fragment81(u8 *list, u8 value);
+s32 func_843003E0(u8 *arg0, u8 arg1);
+void MoveLists_ApplySelectionWeights_fragment81(u8 selected_move);
+s32 func_84300648(u8 arg0);
+u8 HeldItem_IsRedundantForType_fragment81(u8 species, u8 held_item);
+void SpeciesCandidates_PopulateTypes_fragment81(u8 species);
+void MovePools_ClassifyLearnable_fragment81(u8 species);
+
+
+extern Fragment81SelectionState D_84302C88;
+
 #endif // _FRAGMENT81_H_

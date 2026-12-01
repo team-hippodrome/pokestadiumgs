@@ -1,5 +1,8 @@
 #include "229E0.h"
 #include "3FBE0.h"
+#include "4C2E0.h"
+#include "615D0.h"
+#include "C180.h"
 
 
 void ModelRenderer_InitDisplayRoots(void) {
@@ -138,10 +141,7 @@ void *func_8003F54C(void *arg0) {
 }
 
 /* mkdraft:func_8003F5AC begin */
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
 
 
 ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
@@ -182,10 +182,7 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
 /* mkdraft:func_8003F5AC end */
 
 /* mkdraft:func_8003F6E0 begin */
-extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern char *func_80060F68(char *arg0, char *arg1);
-extern s32 func_800625E0(s32 arg0, s32 arg1);
-extern s32 HAL_Strcmp(const s8 *a, const s8 *b);
 
 
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)

@@ -25,4 +25,8 @@ void func_888010B0(void);
 void func_88801138(void);
 void func_88801554(void);
 
+
+s32 func_8880030C(void);
+void func_888003EC(void);
+
 #endif // _FRAGMENT37_H_

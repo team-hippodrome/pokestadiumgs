@@ -1,17 +1,16 @@
 #include "global.h"
 #include "fragment64.h"
+#include "4CC20.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "40600.h"
+#include "3280.h"
 
 
 void fragment64_main(s32 value) {
     *(s32 *)D_87F11768 = value;
 }
 
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
-extern void *process_geo_layout(void *, void *);
-extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(void *, s32);
 extern void *func_80037E9C(void *, void *);
 extern void func_87F0252C(void *, void *, u8 *, s32);
@@ -102,7 +101,6 @@ void func_87F00138(void) {
 
 /* mkdraft:func_87F003F8 begin */
 extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 
@@ -134,7 +132,6 @@ void func_87F003F8(s32 arg0, s32 arg1) {
 
 extern void func_87F026E8(void *, void *);
 extern u8 *func_87F025B8(void *, void *);
-extern void func_80037E3C(void *, void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 void func_87F00534(f32 arg0, f32 arg1) {
@@ -163,7 +160,6 @@ void func_87F005F0(f32 arg0, f32 arg1) {
     func_87F00534(arg0, arg1);
 }
 
-extern void func_87F005F0(f32, f32);
 void func_87F00688(void) {
     func_87F005F0(0.0f, 0.0f);
 }

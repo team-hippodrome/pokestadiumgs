@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment31.h"
+#include "641E0.h"
+#include "74020.h"
 
 
 s32 LabPCList_CompareByPointer(S1_unk_func_88316128* arg0, S1_unk_func_88316128* arg1) {
@@ -71,7 +73,6 @@ s32 func_8821C47C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1, s32 ar
 }
 /* mkdraft:func_8821C47C end */
 
-extern s32 func_8821C47C(S1_unk_func_88316128 *, S1_unk_func_88316128 *, s32);
 void func_8821C690(s32 arg0, s32 arg1) {
     func_8821C47C(arg0, arg1, 1);
 }
@@ -125,7 +126,6 @@ s32 func_8821C770(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     return result;
 }
 
-extern u8 func_800637C0(u8);
 s32 func_8821C820(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     s32 difference;
     s32 result;
@@ -191,7 +191,6 @@ s32 func_8821C970(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     return result;
 }
 
-extern u8 func_80073450(u8);
 s32 func_8821CA24(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     s32 difference;
     s32 result;
@@ -223,7 +222,6 @@ void func_8821CADC(s32 arg0, s32 arg1) {
     func_8821C47C(arg0, arg1, 13);
 }
 
-extern s32 func_80073828(s8 *, s8 *);
 s32 func_8821CAFC(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     s32 value = func_80073828((s8 *)arg0 + 0x3C, (s8 *)arg1 + 0x3C);
     s32 result;
@@ -281,7 +279,6 @@ s32 func_8821CB48(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1)
 }
 /* mkdraft:func_8821CB48 end */
 
-extern u8 func_800735A0(u8);
 s32 func_8821CC0C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
     s32 difference;
     s32 result;
@@ -308,9 +305,7 @@ s32 func_8821CC0C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
 }
 
 extern void func_88004B60(void *, s32, void *);
-extern s32 func_8821CB48(S1_unk_func_88316128 *, S1_unk_func_88316128 *);
 extern void *D_88234750;
-extern u16 D_88234744;
 
 // Sorts the D_88234744 entries at D_88234750 with the comparator selected by
 // sort_mode (1-16); mode 0 leaves the list unsorted. arg1 is stored in D_882347D0.

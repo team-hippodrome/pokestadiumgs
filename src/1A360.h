@@ -108,4 +108,7 @@ void * func_8001B1A8(void *arg0, void *arg1);
 void * AudioVoice_AcquireForRequest(u8 *request);
 void AudioVoicePool_Init(void);
 
+
+void AudioNote_SetResamplingRate(u8 *note, f32 rate);
+
 #endif // _1A360_H_

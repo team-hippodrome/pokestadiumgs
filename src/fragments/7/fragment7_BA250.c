@@ -1,5 +1,26 @@
 #include "global.h"
 #include "fragment7.h"
+#include "47580.h"
+#include "8470.h"
+#include "615D0.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "fragments/minigame_shared_math/fragment3.h"
+#include "517E0.h"
+#include "71E10.h"
+#include "3A00.h"
+#include "78D0.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "C180.h"
+#include "4F800.h"
+#include "4EE50.h"
+#include "65820.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "26850.h"
+#include "4420.h"
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/7/fragment7_BA250/D_8300F950.s")
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/7/fragment7_BA250/D_8300F954.s")
@@ -233,7 +254,6 @@ void func_830009D8(s32 arg0, void *arg1, void *arg2) {
     }
 }
 
-extern u8 func_80063660(u8);
 s32 Fragment7_ClassifyHeldItem(u8 item) {
     u8 effect;
     switch (item) {
@@ -317,7 +337,6 @@ void Fragment7_RefreshCollectionCompatibility(Fragment7RuleCheckState *state, Fr
 void func_83000E38(void) {
 }
 
-extern void func_80051830();
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 void func_83000E40(s32 arg0, s32 arg1)
 {
@@ -387,10 +406,6 @@ void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state) {
 }
 
 extern u8 func_8005D8CC(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern void func_80061F44(u8 *);
-extern s32 func_80062304(u8 *);
 extern void func_8005D9E0(s32, void *);
 void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
     s32 count;
@@ -529,7 +544,6 @@ void Fragment7_DrawModeHeader(s32 definition, u8 *state, Vec2s *origin) {
     WidgetText_DrawRecordWithSetup(&record, origin, weight, 0);
 }
 
-extern void func_800226C0(s32);
 void func_830016BC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; volatile s32 *status; if (arg1 == -1) { p[0x1E] = 0x23; func_800226C0(3); } else if (arg1 > 0) { if (arg1 < (s32)p[0x39E49] + 1) { if (p[0x46] == 1) { status = (volatile s32 *)(p + 0x4E040); *status = func_8300AED8(p + 0x3A06C); status = (volatile s32 *)(p + 0x4E040); if (*status != 0) p[0x1E] = 0x28; else p[0x1E] = 0x29; func_800226C0(0x90); } } else { func_800226C0(5); } } }
 
 extern void func_8300AC8C(void *, s32, s32, void *);
@@ -575,15 +589,9 @@ void func_83001788(void *arg0, s32 arg1) {
 }
 
 extern Gfx D_80094D90[];
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
 extern void WidgetResources_DrawRecords(s32, s32, s32);
 extern void func_830043F0(void *, void *, void *, Vec2s *, f32, s32);
 extern void func_81800C18(s32, s32, s32, s32);
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
-extern void func_800498C4();
-extern void func_800499EC();
 extern void func_818006FC(s32, s32, s32, f32);
 void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight) {
     s32 i;
@@ -604,7 +612,6 @@ void Fragment7_DrawSavedRecordList(u8 *records, s32 x, s32 y, f32 weight) {
 
 extern Fragment7ListRect D_8300C0F4;
 extern Fragment7ListRect D_8300C0FC;
-extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_81801854(void *, void *, void *);
 extern void func_8180567C(s32, void *, void *);
 void Fragment7_DrawFirstRecordListPanel(s32 definition, void *memory, Vec2s *origin) {
@@ -737,7 +744,6 @@ void func_83001FA4(void *arg0, s32 arg1) {
 
 extern void func_8180351C(void *);
 extern char *func_81802168(void *);
-extern void func_800495F8(s32, s32, s32, void *);
 void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     s32 start = (s32)arg1;
     s32 i;
@@ -987,7 +993,6 @@ void func_83002F50(void *arg0, s32 arg1) {
     }
 }
 
-extern void *func_8004C874(s32, s32);
 extern void WidgetResources_DrawSelection(s32,s32,s32);
 void Fragment7_DrawRuleSelectionList(s32 definition, void *memory, void *origin_memory) {
     Vec2s *origin = origin_memory;
@@ -1085,7 +1090,6 @@ extern f32 func_818014A8(void);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 extern u8 D_8300F8A0[], D_8300F8A8[], D_8300CEC0[], D_8300CEE0[], D_8300CF20[], D_8300F82C[];
 extern u8 *WidgetTexture_GetDescriptor(void *);
-extern s32 func_8004D1FC(u8 *);
 #define ENT(o) (record + j * 0x58)[o]
 void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
     u8 *flags = state + 0x3FF20;
@@ -1265,12 +1269,8 @@ void func_830042F0(s32 arg0, void *arg1, u8 *arg2) {
 
 /* Text style slot read by func_8180351C (bytes 4-6) and passed by value as its first word. */
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
-extern void func_80060D1C(u8 *, u8 *);
 extern u8 *WidgetTexture_GetDescriptor(void *);
-extern s32 func_8004D1FC(u8 *);
-extern u8 D_8300F82C[];
 extern u8 D_8300BC40[], D_8300BC80[], D_8300BCC0[];
-extern void func_800495F8(s32, s32, s32, void *);
 extern void func_81800C18(s32, s32, s32, s32);
 void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 weight, s32 compact) {
     static F7TextSlot D_8300F8D8;
@@ -1414,10 +1414,7 @@ void Fragment7_DrawTeamListRows(s32 definition, Fragment7TeamRenderState *state,
 
 extern u8 D_8300BCC0[];
 extern u8 D_8300CEE0[];
-extern u8 D_8300F82C[];
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void func_80060E48(void *, void *);
 extern u8 *WidgetTexture_GetDescriptor(void *);
 #define ENTS ((u8 *)((T1DC *)team + slot))
 #define SL ((F7Slot *)team + slot)
@@ -2168,7 +2165,6 @@ void func_830073F8(void *arg0, s32 arg1) {
     }
 }
 
-extern void main_pool_pop_state(s32);
 extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
 void func_830074C8(void *arg0, s32 arg1) {
     switch (arg1) {
@@ -2219,9 +2215,7 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
 
 extern s32 func_8005DA1C(s32);
 extern s32 func_8005DC48(s32, s32);
-extern u8 *func_80060D70(u8 *, s8 *);
 extern void func_80051864(s32, s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7ExportSource *source, void *unused_rule) {
     s8 name[11];
     s32 count;
@@ -2251,7 +2245,6 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     HAL_Strcpy((s8 *)destination->label, func_8004C874(41, 41));
 }
 
-extern s32 func_80071250(u8 *);
 void Fragment7_HandleTeamPartActions(void *memory, s32 selection) {
     Fragment7TeamActionState *state = memory;
     Fragment7SwapTeam *team;
@@ -2328,7 +2321,6 @@ void func_83007D10(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_800503A4(void *);
 void Fragment7_DrawSlidingRecordPanel(s32 definition, void *memory, void *origin) {
     Fragment7PanelPositionState *state = memory;
     f32 weight;
@@ -2837,7 +2829,6 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
 extern s32 func_80057A1C(s32 arg0);
 extern s32 func_80057A80(s32);
 extern s32 func_80057A1C(s32);
-extern s32 func_800718B8(s32);
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_8300F6C8[], D_8300F738[];
 
@@ -2877,20 +2868,11 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
     Fragment7_InitializeRecordCollections((Fragment7RecordInitializeState *)state);
 }
 
-extern void main_pool_push_state(s32);
-extern void func_8004C09C(s32);
 extern s32 func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
-extern void fragment3_main(void *);
-extern void func_81A005F0(u8 *);
 extern void func_81801F60(u8 *);
 extern void WidgetTree_OpenMessagePanel_fragment4(u8 *);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id) {
     u8 *sync;
 
@@ -2947,8 +2929,6 @@ extern void func_8300B1CC(void *);
 extern void func_8300ADA4(void *);
 extern void func_8300B818(void *);
 extern void func_80051D64(s32, s32);
-extern void func_80055028(void);
-extern s32 func_81A00074(void *, s32);
 void func_83009EC4(void *arg0) {
     typedef struct { u32 words[0x1B64 / 4]; } Large;
     typedef struct { u32 words[0x224 / 4]; } Small;
@@ -3001,26 +2981,16 @@ void func_83009EC4(void *arg0) {
 extern u8 D_82C00000[];
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
-extern void StageLoader_WaitForRetrace();
 s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_80008648();
-extern void BgStage_DrawFrame();
 extern void func_818017A8();
 extern void func_81805308(s32 *);
-extern u8 D_8300FD00;
-extern u8 D_8304FBCC;
 void func_8300A208(void) {
-    extern void BgStage_DrawFrame();
     extern void func_818017A8();
     extern void func_81805308(s32 *);
-    extern void func_80008648();
     extern void func_8004C398(void);
-    extern void main_pool_pop_state(s32);
     extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
     extern void func_80008624(void);
-    extern u8 D_8300FD00;
-    extern u8 D_8304FBCC;
     struct State { u8 pad[0xFEC8]; s32 argument; u8 gap[0x64]; s32 clear; };
     struct State *p;
     BgStage_DrawFrame();
@@ -3043,9 +3013,6 @@ void func_8300A208(void) {
 
 
 extern Fragment7StageArena D_8304FD00;
-extern void func_80064D28(void);
-extern void func_816018CC(s32);
-extern void func_80025CBC(s32);
 extern s32 func_8180132C(s32);
 extern s32 func_81801388(s32, s32);
 extern void WidgetState_Update(void *);
@@ -3145,9 +3112,7 @@ void func_8300A4BC(s32 arg0, s32 arg1) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
-extern void func_80047588(s32, s32);
 extern void Fragment7_InitializeRecordPanel(void *, s32, void *, s32);
 extern void func_80008624(void);
 extern void func_81801794(void);
@@ -3184,9 +3149,6 @@ void func_8300A5B4(s32 arg0, s32 arg1) {
     main_pool_pop_state(0x4D535F32);
 }
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
 void func_8300A6B0(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4D535F31);
     Gfx_InitDisplayListBuffers(0x10000, 0);
@@ -3194,8 +3156,6 @@ void func_8300A6B0(s32 arg0, s32 arg1) {
     StageLoader_WaitForRetrace();
 }
 
-extern void Gfx_FreeDisplayListBuffers();
-extern void func_80008574();
 
 void func_8300A71C(s32 arg0, s32 arg1) {
     func_80008574();
@@ -3204,9 +3164,6 @@ void func_8300A71C(s32 arg0, s32 arg1) {
 }
 
 s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern u8 fragment10_ROM_START[];
-extern u8 fragment11_ROM_START[];
-extern u8 D_82800000[];
 s32 func_8300A754(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 ret;
     struct {

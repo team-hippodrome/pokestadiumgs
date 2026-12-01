@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment2.h"
+#include "47580.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
 
 // Defined here (pinned at 0x81900820 by datamig_bss.ld) so as1 can fold the
 // shared `lui $at` for stores to its fields, as in func_81900020.
@@ -10,14 +15,8 @@ static u8 sFragment2StatePad[0x1C];
 
 
 extern s32 D_81900DE0;
-extern s32 func_8004C990(s32, s32);
 extern s32 func_80040E80(void *, void *);
-extern s32 main_pool_get_available(void);
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern void func_80037E9C(void *, void *);
-extern void func_8003F03C(s32, void *);
-extern void func_8004C8C0(s32);
 extern s32 func_87F08E3C(s32, s32);
 void func_81900020(s32 arg0) {
     Fragment2State *st = &D_81900820;
@@ -50,7 +49,6 @@ void func_81900154(void) {
     D_81900718 = 1;
 }
 
-extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_81900164(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
     Fragment2Model *model;
 
@@ -97,11 +95,6 @@ void func_81900214(s32 arg0) {
     (&D_81900820)[z].unk_014 += D_81900710;
 }
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800499EC(void);
 // Draws three debug readouts while any of the four models is active. The
 // readout whose index matches D_81900DF8 blinks: it is hidden for the first
 // 10 of every 21 frames. sBlinkTimer lives at 0x81900DFC, past the fragment's
@@ -148,8 +141,6 @@ void func_8190037C(s32 arg0) {
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
 extern Fragment2Color D_81900784[];
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 
@@ -180,7 +171,6 @@ void func_81900500(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_81900500 end */
 
-extern void func_8003F1DC(void *);
 extern s32 D_81900DE0;
 void func_819006A0(void *arg0)
 {

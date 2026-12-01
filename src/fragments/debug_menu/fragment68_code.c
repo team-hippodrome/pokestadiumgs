@@ -1,10 +1,20 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment68.h"
+#include "3280.h"
+#include "43700.h"
+#include "4420.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
+#include "41B60.h"
+#include "8470.h"
 
 
 extern void* PokeIcon_AllocLoadContext(s32 arg0);
-extern void PokeIcon_InitResourceArchives(void);
 extern u16* func_80042C68(void* arg0, s32 arg1, s32 arg2);
 
 void func_8F000020(s32 arg0) {
@@ -22,16 +32,6 @@ void func_8F000020(s32 arg0) {
 }
 
 /* mkdraft:func_8F000098 begin */
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, const char *arg3);
-extern void func_800495F8(s32 arg0, s32 arg1, s32 arg2, const char *arg3, ...);
-extern void func_800496A4(s32 arg0, s32 arg1);
-extern void func_8004972C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_800497E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void *func_8004C874(s32 arg0, s32 arg1);
 
 // Per-frame draw of the 16-entry selection list. D_8F0008F0 supplies the string archive 0x42
 // entry id of each row; index / 10 selects the column (x = column * 320 + 160) and index % 10 the
@@ -74,7 +74,6 @@ void func_8F000098(void) {
 extern Gfx* D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 /*
  * Draws the scrolling background: the 128x128 RGBA16 image at D_8F000928 (set each frame from
@@ -120,10 +119,6 @@ void func_8F000284(void) {
 }
 
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_8F000098();
-extern void func_8F000284();
 
 void func_8F0004EC(void) {
     BgStage_DrawFrame();
@@ -132,9 +127,6 @@ void func_8F0004EC(void) {
     func_80008648();
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
-extern void func_800226C0(s32);
 
 s32 func_8F000524(s32 incoming) {
     s32 state = incoming;
@@ -184,12 +176,6 @@ s32 func_8F000524(s32 incoming) {
 }
 
 /* Raw six-byte state at offset 0x1E of the node behind object offset 0x1C. */
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern s32 func_80042FBC(void *, s32);
-extern void func_80064D28(void);
-extern s32 func_80043064(void*);
-extern s32 func_80043678(void*);
 
 void func_8F00068C(void) {
     s32 state = 0;
@@ -226,18 +212,8 @@ s32 func_8F0007C8(void) {
     return result;
 }
 
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
 extern s32 func_8004C4B0(s32);
-extern u8* func_80047588(s32, s32);
-extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 

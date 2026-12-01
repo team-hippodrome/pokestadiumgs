@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment51.h"
+#include "3FBE0.h"
 
 
 /* mkdraft:func_86303F50 begin */
@@ -92,8 +93,6 @@ void func_8630421C(void)
 }
 extern u8 *D_863075D8;
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
     u8 *object;
     u8 *base;
@@ -120,7 +119,6 @@ extern s32 D_87F119D8;
 extern void *D_87F119DC;
 extern u8 *D_863075D8;
 extern s32 func_87F026E8(s32, void *);
-extern void func_86304318(f32, f32, f32, f32, u8);
 
 
 void func_863043E4(void)
@@ -166,7 +164,6 @@ void func_863043E4(void)
 }
 /* mkdraft:func_863043E4 end */
 
-extern void func_863043E4(void);
 void func_86304544(u8 *parent) {
     u8 *object;
 

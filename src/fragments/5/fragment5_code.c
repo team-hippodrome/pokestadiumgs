@@ -1,6 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment5.h"
+#include "65820.h"
+#include "78D0.h"
+#include "44E70.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "8470.h"
+extern void _bzero(void *ptr, s32 size);
 
 
 void func_83200020(void) {
@@ -19,10 +28,8 @@ extern Gfx *D_800D0510;
 extern void *Gfx_AllocDisplayList(s32 arg0);
 extern s32 func_8004CA10(void *arg0);
 extern s32 func_8004CA24(void *arg0);
-extern s32 func_8004D1FC(void *arg0);
 extern void func_81801810(u8 *arg0, s32 arg1, s32 arg2);
 extern void func_8180189C(u8 *arg0, void *arg1, f32 arg2);
-extern void Gfx_SetVertexAttributes(Vtx *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9);
 
 
 void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
@@ -74,11 +81,6 @@ void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
 /* mkdraft:func_83200484 begin */
 extern void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2);
 extern u8 *WidgetTexture_GetDescriptor(void *arg0);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void func_818055E0(void *arg0, void *arg1);
 extern Gfx *D_800D0510;
 
@@ -105,10 +107,8 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
 }
 /* mkdraft:func_83200484 end */
 
-extern void _bzero(void *ptr, s32 size);
 extern void func_81804954(void *arg0, s32 arg1, s32 arg2, void *arg3, s32 arg4);
 extern void WidgetTree_OpenMessagePanel_fragment4(void *arg0);
-extern void *func_8004D690(s32 arg0);
 void func_83200744(Frag5Resource *arg0, s32 arg1) {
     _bzero(arg0, 0x48);
     func_81804954(arg0, 0, 2, D_83200D38, arg1);
@@ -122,13 +122,9 @@ void func_83200744(Frag5Resource *arg0, s32 arg1) {
     arg0->flags = 0;
 }
 
-extern void func_80064D28(void);
-extern void StageFade_StartFromOpaque(s32);
-extern s32 StageContext_GetFadeMode();
 extern void func_81804FD0(u8 *);
 extern s32 func_81804A20(u8 *);
 extern void func_800225C4(s32);
-extern void StageFade_StartFromTransparent(s32);
 s32 func_832007D4(s32 arg0) {
     func_80064D28();
     switch (arg0) {
@@ -163,10 +159,8 @@ s32 func_832007D4(s32 arg0) {
     return arg0;
 }
 
-extern void BgStage_DrawFrame(void);
 extern void func_818017A8(void);
 extern void func_81805308(void *);
-extern void func_80008648(void);
 void func_832008F0(s32 arg0) {
     BgStage_DrawFrame();
     func_818017A8();
@@ -182,17 +176,7 @@ void func_8320092C(s32 arg0, s32 arg1) {
     }
 }
 
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
-extern s32 func_80047588(s32, s32);
-extern void func_8004C54C(s32, s32);
-extern void func_80008514(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 extern void func_81801794(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
@@ -218,10 +202,8 @@ void func_8320097C(s32 arg0, s32 arg1) {
     func_81801794();
 }
 
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 void func_83200A84(s32 arg0, s32 arg1) {
     func_80008574();
     func_80047610();
@@ -229,10 +211,6 @@ void func_83200A84(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
 }
 
-extern void main_pool_push_state(s32 arg0);
-extern void main_pool_pop_state(s32 arg0);
-extern void func_8320097C();
-extern void func_8320092C();
 s32 fragment5_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x57445052);
     func_8320097C(arg0, arg1);

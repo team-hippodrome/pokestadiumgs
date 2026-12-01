@@ -40,4 +40,12 @@ void func_82A01098(void);
 void func_82A016C4(void);
 s32 fragment23_main(s32 arg0, s32 arg1);
 
+
+void func_82A00020(void);
+s32 func_82A009A0(s32 arg0);
+s32 func_82A00A04(s32 arg0, s32 arg1);
+void func_82A00C84(s32 arg0, s32 arg1);
+void func_82A011E4(s32 arg0, s16 arg1, s32 arg2);
+void func_82A015C0(void);
+
 #endif // _FRAGMENT23_H_

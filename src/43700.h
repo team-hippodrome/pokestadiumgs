@@ -59,4 +59,9 @@ s32 func_80043678(u8 *arg0);
 void func_800436CC(s32 value);
 s32 func_800436E8(void);
 
+
+s32 func_8004335C(s32 arg0, u8 *arg1);
+void func_80043500(u8 *arg0);
+void func_800435D4(u8 *arg0);
+
 #endif // _43700_H_

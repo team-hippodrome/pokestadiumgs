@@ -33,4 +33,7 @@ void Memmap_RelocateFragment(u32 id, MemmapFragment *fragment);
 s32 Memmap_GetFragmentVaddrMask(s32 arg0, s32 arg1);
 u32 Memmap_GetLoadedFragmentVaddr(u32 addr);
 
+
+u32 Memmap_GetFragmentVaddr(u32 arg0);
+
 #endif // _2CA0_H_

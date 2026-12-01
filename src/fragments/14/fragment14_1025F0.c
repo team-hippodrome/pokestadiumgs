@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment14.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "641E0.h"
+#include "74020.h"
+#include "audio_cue_dispatch.h"
 
 s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     struct Copy { u8 bytes[8]; };
@@ -124,10 +130,6 @@ u8 func_8130A880(u8 arg0) {
     return arg0;
 }
 
-extern void func_8130A778(u8 *, s32, u8 (*)(u8));
-extern u8 func_800637C0(u8);
-extern u8 func_80073450(u8);
-extern u8 func_8130A880(u8);
 void func_8130A88C(u8 *arg0) {
     func_8130A778(arg0, 2, func_8130A880);
     func_8130A778(arg0, 3, func_800637C0);
@@ -291,7 +293,6 @@ extern void func_8160B54C(s32, s32, s16 *);
 
 extern void func_8160B3E0(s32, s32, s32, s32, s32, s32, f32, s32, s16 *, s32, s32, s32, s32, void *);
 
-extern f32 func_8130AAA8(unk_func_8130B06C *, f32, f32);
 
 extern f32 (*D_8160BD08)(f32);
 
@@ -359,7 +360,6 @@ void func_8130AEF4(void *arg0, void *arg1, s32 arg2) {
 }
 /* mkdraft:func_8130AEF4 end */
 
-extern void func_8130AEF4(void *, void *, s32);
 void func_8130AF94(unk_func_8130B06C *arg0) {
     s32 i;
 
@@ -443,7 +443,6 @@ void func_8130B220(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     ((B220J4Tail *)arg0)->word1 = 0;
 }
 
-extern void func_8130A8E0(void *, s32);
 
 void func_8130B320(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     struct S {
@@ -528,7 +527,6 @@ f32 func_8130B4E8(unk_func_8130B06C *arg0, s16 *rect) {
     return scale;
 }
 
-extern f32 func_8130AAA8(unk_func_8130B06C *, f32, f32);
 extern void func_8160B5BC(void *, s16 *);
 extern void func_8130EB04(void *, s32, void *, s32, s32, s16 *, s16 *, s32);
 s32 func_8130B620(void *arg0, s32 arg1)
@@ -575,7 +573,6 @@ s32 func_8130B770(void *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern s32 func_8130B620(void *, s32);
 /* function: func_8130B7F8 */
 s32 func_8130B7F8(void *arg0) {
     struct S { u8 pad[0xE8F0]; f32 first; u8 gap[8]; f32 second; u8 gap2[0x12]; u8 mode; };
@@ -605,7 +602,6 @@ s32 func_8130B88C(void *arg0) {
     return 1;
 }
 
-extern void func_800226C0(s32);
 void func_8130B91C(void *arg0) {
     struct S { u8 pad[0xE912]; u8 state; u8 gap[2]; u8 value; };
     u8 temp_v0 = ((struct S *)arg0)->value;
@@ -616,7 +612,6 @@ void func_8130B91C(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_8130B95C(void *arg0) {
     struct S { u8 pad[0xE912]; u8 state; u8 gap[2]; u8 value; };
     u8 temp_v0 = ((struct S *)arg0)->value;
@@ -627,7 +622,6 @@ void func_8130B95C(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_8130B9A0(void *arg0) {
     struct S { u8 pad[0xE912]; u8 state; u8 gap; u8 value; };
 
@@ -641,7 +635,6 @@ void func_8130B9A0(void *arg0) {
     func_8130B91C(arg0);
 }
 
-extern void func_800226C0(s32);
 void func_8130B9F4(void *arg0) {
     struct S { u8 pad[0xE912]; u8 state; u8 gap; u8 value; };
 
@@ -655,7 +648,6 @@ void func_8130B9F4(void *arg0) {
     func_8130B95C(arg0);
 }
 
-extern void func_800226C0(s32);
 void func_8130BA48(void *arg0) {
     u8 *record = (u8 *)func_8130B1F4((u8 *)arg0);
     u8 *saved = (u8 *)arg0;
@@ -679,7 +671,6 @@ void func_8130BA48(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
 extern u8 D_800CE060[];
 s32 func_8130BADC(void *arg0) {
     struct S { u8 pad[0xE8F0]; f32 f0; f32 f1; f32 f2; f32 f3; u8 pad1[0xC]; s32 word; u8 pad2[2]; u8 state; };
@@ -714,8 +705,6 @@ s32 func_8130BADC(void *arg0) {
 extern u8 D_800CE060[];
 extern s32 func_8160B6E4(s32 arg0);
 extern void func_8160B828(s32 arg0);
-extern void func_800226C0(s32);
-extern s32 func_8130B620(void *arg0, s32 arg1);
 s32 func_8130BC44(void *arg0) {
     struct St {
         u8 pad0[0xE8EC];
@@ -764,7 +753,6 @@ s32 func_8130BD2C(void *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern void func_800226C0(s32);
 extern void func_8160A780(s32, s32);
 extern void func_8160B9A0(u8 *, s32, s32);
 s32 func_8130BDB8(unk_func_8130B06C *arg0) {
@@ -803,7 +791,6 @@ s32 func_8130BDB8(unk_func_8130B06C *arg0) {
 }
 
 extern f32 func_816092FC(void);
-extern void func_800226C0(s32 arg0);
 s32 func_8130BF1C(unk_func_8130B06C *arg0) {
     arg0->unk_E904 += func_816092FC();
     if (arg0->unk_E904 >= 16.0f) {
@@ -850,7 +837,6 @@ s32 func_8130BFF0(void *arg0) {
     return 1;
 }
 extern s32 func_81311C70();
-extern void func_8130A8E0(void *arg0, s32 arg1);
 s32 func_8130C0BC(void *arg0) {
     u8 *new_var;
     u8 *status = ((u8 *)arg0) + 0xE912;
@@ -861,7 +847,6 @@ s32 func_8130C0BC(void *arg0) {
 }
 
 extern s32 func_8160A8DC(s32);
-extern void func_8130A8E0(void *arg0, s32 arg1);
 extern s32 func_81311C70();
 s32 func_8130C14C(void *arg0) {
     s32 id;
@@ -1001,15 +986,6 @@ void func_8130C334(u8 *arg0, void *arg1) {
 
 /* mkdraft:func_8130C570 begin */
 extern f32 __sinf(f32);
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern s32 func_8004C54C(s32 index, s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
-extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 extern void func_816054D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_816054FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -1079,8 +1055,6 @@ void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg
 extern s32 func_81600DA8(s32 arg0, void *arg1);
 extern void func_81608044(s32 a, s32 b, s32 c, s32 d, f32 e, void *f);
 extern void func_81607360(s16 *arg0);
-extern void func_8004B314(s32, s32, s32, s32);
-extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8130CB5C(u8 *arg0, s32 arg1) {
     s32 rec;
     f32 scale;

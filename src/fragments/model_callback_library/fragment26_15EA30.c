@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment26.h"
+#include "fragments/battle_engine/fragment79.h"
+#include "3E40.h"
+#include "3FBE0.h"
 
 
 u32 ParticleGfx_GetFrameDivisor(s32 arg0) {
@@ -142,8 +145,6 @@ u8 func_810009C0(s32 count, u8 *times, u8 *values, u8 frame) {
     return (u8)(u32)total;
 }
 
-extern void *Util_Malloc(s32);
-extern void Util_Free(void *);
 
 u8 *func_81000E54(u8 *dest, ParticleSplineFive26 *settings, u32 frame) {
     u8 *times;
@@ -383,7 +384,6 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                     _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
 }
 
-extern s32 func_84100054(u8 *, s32);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2) {
     s32 result = 0;
     Func810023ACRangeA *range = *(Func810023ACRangeA **)((u8 *)arg0 + 4);
@@ -699,7 +699,6 @@ void func_8100375C(u8 *arg0, s32 arg1) {}
 
 extern u8 D_80128C5C[4];
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-extern void func_8003F498(s32, s32, s32, s32, u8);
 s32 func_81003768(s32 event, u8 *node) {
     if (event == 2) {
         Vec3f_SetComponentsDuplicate(node + 0x30, D_80128C58, D_80128C58, D_80128C58);

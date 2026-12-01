@@ -1,5 +1,17 @@
 #include "global.h"
 #include "fragment24.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "56F90.h"
+#include "615D0.h"
+#include "78D0.h"
+#include "C180.h"
+#include "8470.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
+#include "585D0.h"
+#include "4CC20.h"
+#include "71E10.h"
 
 
 s32 func_82B00020(u8 *arg0) {
@@ -28,20 +40,11 @@ s32 func_82B00020(u8 *arg0) {
 /* mkdraft:func_82B00098 begin */
 extern F82B00098_Entry D_82B087C0[];
 extern u8 func_800060E8(void);
-extern void func_80057908(u8);
-extern void func_8005D9E0(s32, void *);
 extern u8 func_8005D8CC(s32);
 extern u8 func_8005D92C(s32);
 extern u8 func_8005D948(s32);
 extern s32 func_8005DDD4(s32);
-extern u8 func_800606F4(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern void func_80061F44(u8 *);
-extern s32 func_80062304(u8 *);
 extern u8 *func_8004D878(u8 *, s32, u8 *);
-extern void *func_8004C874(s32, s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 
 // Refreshes both controller-port records (0x4D30 bytes each) at D_82B087C0, then
 // loads each present Transfer Pak's deck list and copies the decks it selects.
@@ -107,19 +110,14 @@ void func_82B00098(void) {
 /* mkdraft:func_82B00098 end */
 
 
-extern void func_8004C09C(s32);
 
 extern void func_8004C4B0(s32);
 
-extern void func_8004C8C0(s32);
 
-extern void func_817000A4(void);
 
-extern void func_81700974(s32, s32, s32, s32, void *, void *, void *, s32);
 
 extern void *func_82B01850(s32, u32);
 
-extern void func_81700C70(s32);
 
 extern void func_82B05654(s32, u32, s32, void *, s32, s32);
 
@@ -127,9 +125,7 @@ extern void func_82B05E98();
 
 extern void func_82B05920(void);
 
-extern void func_82B05E3C(s32);
 
-extern void func_82B002B8(u32, s32, s32, s32);
 
 
 void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -171,9 +167,7 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_82B05920();
     func_82B05E3C(D_82B0852C);
 }
-extern void BgStage_DrawFrame();
 extern void func_82B080D0();
-extern void func_80008648();
 void func_82B004FC(s32 arg0) {
     BgStage_DrawFrame();
     func_82B080D0();
@@ -181,7 +175,6 @@ void func_82B004FC(s32 arg0) {
 }
 
 s32 func_8006A600(u16, s32, s32);
-void *func_800718B8(s32);
 s32 func_82B084D4(void);
 
 
@@ -242,9 +235,6 @@ s32 func_82B0069C(void) {
 }
 
 /* mkdraft:func_82B006D8 begin */
-extern u8 StageContext_GetFadeMode(void);
-extern s32 StageFade_StartFromTransparent(s32 duration);
-extern s32 func_81700C0C(s32 arg0);
 // FAKE: func_80035424 returns void (include/229E0.h:961, src/340C0.c:811); the s32
 // return only re-colors the case-3 tail. Score without it: 110.
 extern s32 func_80035424(s32 arg0);
@@ -500,24 +490,12 @@ u32 func_82B00B78(void) {
 }
 
 /* mkdraft:func_82B00BE0 begin */
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
 extern void func_80008624(void);
 extern void func_8004C398(void);
 extern void func_80047610(void);
-extern u8 *func_80047588(s32, s32);
 extern s32 func_80055948(s32);
-extern void func_8005A014(s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-extern void StageLoader_WaitForRetrace(void);
-extern void func_82B002B8(u32, s32, s32, s32);
-extern s32 func_82B00914(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern u8 D_82C00000[], fragment83_ROM_START[], fragment84_ROM_START[];
 

@@ -21,4 +21,15 @@ void func_8FA017B0(void);
 void func_8FA017B8(void);
 s32 fragment75_main(s32 arg0, s32 arg1);
 
+
+void func_8FA00020(s16 x, s16 y, s16 w, s16 h);
+void func_8FA005A0(f32 arg0, void *arg1);
+void func_8FA00F4C(void);
+void func_8FA010B0(s16 arg0, s16 arg1, u8 arg2);
+void func_8FA01110(s16 arg0);
+s32 func_8FA01718(s32 arg0);
+
+
+extern Vec3s D_8FA02048;
+
 #endif // _FRAGMENT75_H_

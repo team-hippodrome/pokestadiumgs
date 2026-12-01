@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "3A00.h"
+#include "3280.h"
+#include "3E40.h"
+#include "269B0.h"
+#include "4EE50.h"
 
 
 void func_8AF035E0(void *arg0) {
@@ -97,7 +103,6 @@ void func_8AF037EC(void) {
 
 extern void func_800231A0(s32, u32, s32, s32);
 extern void func_800238C4(void);
-extern void func_80026068(u32);
 extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
 
@@ -350,7 +355,6 @@ s32 func_8AF03F14(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_8004C874(u16, u16);
-extern s32 func_800472E0(s32);
 s32 func_8AF03F4C(s32 arg0, void *arg1) {
     union { s32 i; s32 pad[5]; } width;
     s32 value;
@@ -620,11 +624,6 @@ s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     return 0;
 }
 extern s32 func_800504BC(s16 *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, s32);
-extern void func_800499EC(void);
 extern s32 func_8004C874(u16, u16);
 void func_8AF04894(s32 arg0, u8 *arg1) {
     s16 pos[5];
@@ -856,10 +855,6 @@ void func_8AF04F38(s32 arg0) {
 /* mkdraft:func_8AF04F38 end */
 
 extern s32 func_8004DC6C(s32);
-extern s32 func_8004EB58(void *, s32);
-extern void *MainPool_AllocState(s32, s32);
-extern s32 main_pool_get_available(void);
-extern void MainPool_FinalizeAllocation(void *);
 extern void func_8AC00DF4(s32);
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_8AC03334(s32, s32, s32, void *);
@@ -1462,9 +1457,7 @@ extern void func_8AC00824(void);
 
 extern void func_8AF258B4(s32, s16);
 
-extern void *Util_Malloc(s32);
 
-extern void Util_Free(void *);
 
 s32 func_8AF065DC(void *arg0) {
     s32 pad0[4]; /* FAKE: reserve the original frame's unused local slots. */
@@ -1720,7 +1713,6 @@ void func_8AF06EA4(void *volatile arg0) {
     D_8AF2C2F0 = 1;
 }
 
-s32 main_pool_alloc(s32, s32);
 extern void func_80025F84(s32);
 extern void func_8AC00FFC(s32);
 

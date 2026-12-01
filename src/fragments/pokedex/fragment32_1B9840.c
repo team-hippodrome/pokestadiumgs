@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment32.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 
 /* mkdraft:func_88308530 begin */
@@ -7,10 +9,7 @@
 // at the end of the header. Same layout as TextureRenderHeader in 4F800.c.
 //@src/4F800.c
 
-extern void GfxRect_DrawTextured(s16, s16, s32, s32, s32, s32, s32, s32, s32);
 extern void func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern unk_func_88308530 *func_8004C990(s32, s32);
-extern s32 func_8004CA60(void *);
 
 // Draws one 20x20 glyph at (x, y) out of the four-column glyph atlas that func_8004C990(0x7B, 0)
 // returns. `code` is a character code whose glyphs start at 0x61 ('a'): the atlas row is

@@ -32,4 +32,11 @@ void func_80057908(u8 arg0);
 void func_80057944(u8 arg0);
 void func_80057970(u8 arg0);
 
+
+s32 GbPak_InitializeCartridge(s32 port);
+s32 GbTower_VerifyPakStillInserted(s32 arg0, u8 *arg1);
+s32 GbPak_ReadCommand(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
+s32 GbPak_WriteCommand(s32 arg0, u8 *arg1, s32 arg2, s32 arg3);
+void func_80057294(u8 arg0, OSGbpakId *arg1, u8 *arg2);
+
 #endif // _56F90_H_

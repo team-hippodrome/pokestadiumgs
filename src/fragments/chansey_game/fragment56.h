@@ -116,4 +116,20 @@ void Fragment56_UpdateModelAnimations(void);
 void Fragment56_RunSceneLoop(void);
 s32 func_8680729C(s32 arg0, void *arg1);
 
+
+void Fragment56_UpdateBallisticModels(s32 group_index);
+void func_86803618(s32 arg0);
+void func_8680422C(s32 arg0);
+void func_86804EE0(void);
+void func_8680537C(void);
+s32 func_86806E94(s32 arg0);
+
+
+extern s32 D_86807C70;
+extern s32 D_86807C78;
+extern u8 D_86809208[];
+extern Fragment56MovingModel D_8681E388[4];
+extern u8 D_8682CD18[];
+extern Fragment56PointGroupView D_8682EE18[4];
+
 #endif // _FRAGMENT56_H_

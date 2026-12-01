@@ -188,4 +188,20 @@ f32 func_82407088(void *arg0);
 f32 Fragment13_GetInterpolatedListPosition(void *arg0);
 s32 Fragment13_FindNearestGroup(Vec3f *arg0);
 
+
+void func_82401DD4(s32 arg0);
+void func_82401E30(s32 arg0, s32 arg1);
+void func_82401F08(s32 arg0, s32 arg1);
+void func_82401FE0(s32 arg0, s32 arg1);
+void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction);
+void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction);
+void Fragment13_DrawPageIndicatorPanel(void *arg0, s32 group, f32 amount, s32 end, s32 start, f32 progress);
+void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 start, f32 progress);
+void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_824048A0(void *arg0, s32 arg1);
+s32 Fragment13_GetGroupedListItem(struct Fragment13GroupedList *arg0, s32 group, s32 index);
+void func_824050A8(void *arg0, f32 arg1);
+void func_82405494(void *arg0, void *arg1, void *arg2, f32 arg3);
+void func_82406560(void *arg0);
+
 #endif // _FRAGMENT13_H_

@@ -1,6 +1,23 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment58.h"
+#include "3FBE0.h"
+#include "3EA20.h"
+#include "44E70.h"
+#include "3A00.h"
+#include "3280.h"
+#include "41B60.h"
+#include "39C70.h"
+#include "38A00.h"
+#include "36220.h"
+#include "4420.h"
+#include "36300.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "4C2E0.h"
+#include "25080.h"
+#include "26850.h"
+#include "65820.h"
 
 
 s32 func_83400020(s32 arg0, s32 arg1) {
@@ -43,8 +60,6 @@ void func_8340010C(Fragment58State *arg0) {
     extern s32 func_8004D19C(s32, s32, s32, s32, s32);
     extern u8 *func_8004CA60(u8 *);
     extern Gfx *D_800D0510;
-    extern void GfxRect_DrawTextured(s16,s16,s16,s16,s16,s16,s16,s16,s32);
-    extern void Gfx_FillRectRgba(s16,s16,s16,s16,u8,u8,u8,u8);
     extern u8 D_80094E38[], D_80094F50[];
     s32 w;
     s32 h;
@@ -121,9 +136,7 @@ void func_8340010C(Fragment58State *arg0) {
     gSPDisplayList((*(Gfx **)&D_800D0510)++,D_80094F50);
 }
 // Fragment state record at D_83404188 (only the fields C code here reads are named).
-extern Fragment58State188 D_83404188;
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 extern Func834006A8Entry D_83403C80[];
@@ -188,7 +201,6 @@ s32 func_834006A8(s32 arg0, u8 *arg1) {
 
 extern u8 *D_80094908;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern Fragment58State188 D_83404188;
 s32 func_83400A64(s32 arg0, u8 *arg1) {
     s32 i;
     u8 *dst = arg1;
@@ -234,20 +246,9 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
 extern F58Blob D_83404808;
 extern F58Blob D_83404828;
 extern Func80041FA0State D_83403EFC;
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
-extern s32 main_pool_get_available(void);
 extern void *func_80037E9C(void *, void *);
-extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_8003F018(void *);
-extern void func_800428F8(s32);
-extern s32 func_800356CC(s32);
-extern void *main_pool_alloc(s32, s32);
 extern void _bzero(void *, s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
-extern void *func_80004B4C(s32, s32);
-extern void func_8003F03C(void *, s32);
-extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern s32 func_80041C98(s32);
 extern s32 func_80040E80(void *, void *);
 extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
@@ -334,7 +335,6 @@ void func_83400B98(void) {
 }
 
 // Position block inside the D_83404188 state record.
-extern u32 func_8003570C(void);
 extern F58Obj *func_87F0328C(F58Blob *, s32, f32, f32, f32, f32, s32);
 void func_83400EA4(s32 arg0) {
     static f32 D_83403F00 = 200.0f;
@@ -895,7 +895,6 @@ extern void func_80025B54(u8);
 // Records copied wholesale by the stage setup cases below: D_83404848 gets
 // 0x40 bytes from D_83403D8C and D_83404188 gets 0xA4 bytes from D_83403CC4.
 // func_834022F8 reads D_83404848 as four sprite slots per field.
-extern Fragment58NodePair D_83404848;
 
 // Words of D_83404188 (Fragment58State188) this function uses as counters and alphas.
 #define STATE58(i) (((s32 *)&D_83404188)[i])
@@ -1017,11 +1016,7 @@ void func_834022F8(void) {
 
 
 extern Gfx *D_800D0510;
-extern Fragment58State188 D_83404188;
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
-extern void GeoRender_AdvanceFrameCounter(void);
-extern void Geo_RenderRootNode(s32);
 extern void func_87F0DFB4(void *);
 extern void func_80008648(void);
 void func_8340295C(void) {
@@ -1049,7 +1044,6 @@ void func_8340295C(void) {
     func_80008648();
 }
 
-extern void func_800226C0(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_83400038(s32 arg0);
 void func_83402A24(void) {
@@ -1071,9 +1065,6 @@ void func_83402A24(void) {
 void func_83402B08(void) {
 }
 
-extern f32 func_8004B888(s32);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(void *, s32);
 
@@ -1145,7 +1136,6 @@ void func_83402D00(void) {
 
 /* mkdraft:func_83402DA8 begin */
 extern void func_83400EA4(s32);
-extern void func_8003F1DC(void *);
 
 
 void func_83402DA8(void) {
@@ -1206,10 +1196,7 @@ void func_83402DA8(void) {
 }
 /* mkdraft:func_83402DA8 end */
 
-extern s32 ModelAnim_IsFinished(u8 *);
-extern void func_80024480(s32, s32);
 extern void ModelAnim_SetResourceAnimation(s32, u8 *, s32);
-extern void ModelAnim_SetEventTrack(u8 *, s32);
 extern void func_83400038(s32);
 void func_83402F08(void) {
     if (ModelAnim_IsFinished(&D_83404250) == 1) {
@@ -1234,15 +1221,12 @@ void func_83402F08(void) {
 }
 
 /* mkdraft:func_83402FE8 begin */
-extern void ModelAnim_SetEventFrame(u8 *arg0, s16 value);
-extern void ModelAnim_SetFrame(u8 *arg0, s16 value);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromOpaque(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_80025B54(u8);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
-extern void func_80025CBC(s32);
 extern void func_8003F210(u8 *, s16);
 extern void func_87F0DBFC(u8 *arg0, s32 arg1, u8 arg2, s32 arg3);
 extern void func_87F0DC3C(u8 *arg0);
@@ -1253,7 +1237,6 @@ extern void func_87F0DC4C(u8 *arg0);
 // bytes from D_83403CC4. The fields are not read individually here; the size
 // is what the copy loop encodes.
 
-extern Fragment58NodePair D_83404848;
 extern Fragment58NodePair D_83403D8C;
 extern Fragment58StageRecord D_83403CC4;
 
@@ -1401,7 +1384,6 @@ extern void func_80054A24(s32, s32);
 extern void func_800086A4(s32);
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 extern s32 func_83402FE8(s32);
 void func_834034CC(void) {
     s32 temp_v0;

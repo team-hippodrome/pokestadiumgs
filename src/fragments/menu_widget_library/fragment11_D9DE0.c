@@ -1,5 +1,18 @@
 #include "global.h"
 #include "fragment11.h"
+#include "44E70.h"
+#include "47580.h"
+#include "585D0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "7A50.h"
+#include "C180.h"
+#include "audio_cue_dispatch.h"
+#include "4AC10.h"
+#include "638E0.h"
+#include "dp_intro.h"
+#include "8470.h"
+extern void _bzero(void *, s32);
 
 
 extern u32 D_800D0510;
@@ -113,7 +126,6 @@ s32 func_81602940(s32 arg0) {
     }
 }
 
-extern f32 func_816092FC(void);
 s32 func_81602AEC(u8 *arg0, u8 *arg1) {
     s32 changed = (arg0 == 0) * 0;
     s32 step = (s32)(func_816092FC() * 0.4f);
@@ -205,7 +217,6 @@ s32 *func_81602D70(s32 arg0) {
     return &D_8160BE4C;
 }
 
-extern void func_8004972C(u8, u8, u8, s32);
 void *func_81602C68(s32 arg0);
 
 void func_81602DA4(s32 arg0) {
@@ -279,7 +290,6 @@ void func_81602DD8(void) {
 }
 
 extern void func_8004C8C0();
-extern void func_81602DD8();
 void func_8160317C(void) { func_8004C8C0(66); func_8004C8C0(65); func_81602DD8(); }
 
 extern void func_8004C4B0(s32); extern void func_8004C8C0(s32); extern void func_81602DD8(void);
@@ -317,7 +327,6 @@ void func_8160324C(f32 alpha) {
 void func_8160335C(u8 *arg0, s32 arg1) {}
 
 
-extern s32 GbSave_GetPortAvailability(s32);
 extern u8 func_8005D92C(s32);
 s32 func_81603368(s32 arg0) {
     if (GbSave_GetPortAvailability(arg0)) {
@@ -351,7 +360,6 @@ s32 func_81603368(s32 arg0) {
 }
 
 extern s32 func_8005D8CC(s32);
-extern s32 func_80057A80(s32);
 extern s32 func_8005F37C(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 func_8005DE68(s32);
 extern s32 func_8005DE8C(s32);
@@ -488,7 +496,6 @@ s32 arg0; s32 arg1; s32 arg2; s32 arg3;
         gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
     }
 }
-extern s32 func_81602940(s32);
 extern void func_8004D1FC(void *);
 void func_81603C84(s32 arg0, s32 arg1, s32 arg2) {
     s32 value;
@@ -532,8 +539,6 @@ void func_81604024(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5, 
 }
 
 /* mkdraft:Fragment11_DrawBorderedPanelFill begin */
-extern void func_81609344(s32, s32, s32, s32, s32);
-extern void func_81607408(void);
 extern void func_8004D1FC(void *);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
@@ -569,7 +574,6 @@ void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s3
 /* mkdraft:Fragment11_DrawBorderedPanelFill end */
 
 extern void Fragment11_DrawThickPanelFrame();
-extern void func_81608044(s32, s32, s32, s32, f32, s32 *);
 void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 #ifdef CC_CHECK
     /* Retail calls this with the caller's registers untouched; the K&R definition above reads as a
@@ -581,15 +585,11 @@ void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     func_81608044(arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13, 0.0f, &D_8160BE50);
 }
 
-extern void Fragment11_DrawTexturedPanelBorder(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81604024(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
     Fragment11_DrawTexturedPanelBorder(arg0, arg1, arg2, arg3, arg4, arg5);
     func_81604024(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, arg4, arg5);
 }
 
-extern void Fragment11_DrawTexturedPanelBorder(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81604024(s32, s32, s32, s32, s32, s32 *, s32 *);
 void func_816049BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Fragment11_DrawTexturedPanelBorder(arg0, arg1, arg2, arg3, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
     func_81604024(0, arg0 + 5, arg1 + 5, arg2 - 0xD, arg3 - 0xD, (s32 *)&D_8160BDC4, (s32 *)&D_8160BDC8);
@@ -616,7 +616,6 @@ void func_81604A44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 /* mkdraft:func_81604A44 end */
 
-extern void func_81604A44(s32, s32, s32, s32, s32);
 void func_816054D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_81604A44(arg0, arg1, arg2, arg3, 1);
 }
@@ -658,7 +657,6 @@ void func_81605598(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 }
 /* mkdraft:func_81605598 end */
 
-extern void func_81605598(s32, s32, s32, s32, s32);
 void func_81605908(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { func_8160551C(); func_81605598(arg0, arg1, arg2, arg3, arg4); }
 
 void func_81605950(void) {
@@ -704,7 +702,6 @@ void func_816059CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *color) {
 }
 /* mkdraft:func_816059CC end */
 
-extern void func_816059CC(s32, s32, s32, s32, u8 *);
 void func_81605CDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { func_81605950(); func_816059CC(arg0, arg1, arg2, arg3, (u8 *)arg4); }
 
 extern u8 D_80094E38[];
@@ -747,12 +744,7 @@ void func_81605F94(s32 arg0, s32 arg1, s32 arg2, u8 *arg3, f32 arg4) {
 const char D_8160C0C0[] = "%d";
 
 /* mkdraft:func_8160615C begin */
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(u8, u8, u8, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
-extern void func_800495BC();
 extern const char D_8160C0C0[];
 
 
@@ -769,18 +761,7 @@ void func_8160615C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
 }
 /* mkdraft:func_8160615C end */
 
-extern u8 func_80062D5C(u8);
-extern u8 func_80062D98(u8);
-extern s32 func_80062CE0(u8);
-extern s32 func_80063270(u8);
-extern u8 func_80062DD4(u8);
 extern s32 func_8004C874();
-extern s32 func_80049148();
-extern void func_800495BC();
-extern void func_800496A4();
-extern void func_8004989C();
-extern void func_800498C4();
-extern void func_800499EC();
 void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u32 idx;
     f32 pct;
@@ -860,9 +841,6 @@ void func_81606800(s32 arg0, s32 arg1) {
 /* mkdraft:func_81606800 end */
 
 extern void func_8004D1FC(void *);
-extern void func_81606694(s32, s32, s32);
-extern void func_81606800(s32, s32);
-extern void func_816077B8(u16, u16, u16);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
@@ -913,9 +891,6 @@ void func_816068C0(s32 arg0, s32 arg1, u16 arg2, u16 arg3) {
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void func_816077B8(u16 arg0, u16 arg1, u16 arg2);
-extern void func_81606694(s32, s32, s32);
-extern void func_81606800(s32, s32);
 extern void func_8004D1FC(void *);
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 
@@ -1009,7 +984,6 @@ void func_81606E84(s16 *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
     arg0[3] = arg2 - arg0[1] + 35;
 }
 
-extern void func_81606E84(s16 *, s32, s32, f32, s32);
 extern void Fragment11_DrawThickPanelFrame();
 void func_81606F88(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     s16 sp20[4];
@@ -1072,7 +1046,6 @@ void func_8160732C(void *arg0, void *arg1) {
     (*(s16 *)((u8 *)(arg0) + (6))) = (s16) ((*(s16 *)((u8 *)(arg1) + (6))) - 0x13);
 }
 
-extern void Fragment11_SetClippedScissor(void *, s16, s16, s16, s16);
 extern u32 D_800D0510;
 void func_81607360(s32 arg0) {
     Fragment11_SetClippedScissor(&D_800D0510, *(s16 *)((u8 *)(arg0) + (0)), *(s16 *)((u8 *)(arg0) + (2)), *(s16 *)((u8 *)(arg0) + (4)), *(s16 *)((u8 *)(arg0) + (6)));
@@ -1087,12 +1060,10 @@ void func_81607408(void) {
 }
 
 /* mkdraft:func_81607440 begin */
-extern void Fragment11_SetClippedScissor(void *, s16, s16, s16, s16);
 extern u32 D_800D0510;
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void func_8004D1FC(void *);
-extern void func_81607408(void);
 
 
 void func_81607440(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
@@ -1179,11 +1150,6 @@ void func_81607834(u16 arg0, u16 arg1, u16 arg2) {
     gDPSetEnvColor((*(Gfx **)&D_800D0510)++, color->r, color->g, color->b, 255);
 }
 
-extern s32 func_80049148();
-extern void func_800495F8();
-extern void func_800496A4();
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 extern s32 func_8004C54C();
 extern s32 func_8004C874();
 extern void *func_8004C8A0();
@@ -1252,7 +1218,6 @@ void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 
 /* mkdraft:func_81607B1C begin */
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern u32 D_800D0510;
 
 // Draws a screen-space gradient quad of four vertices: allocates the vertices,
@@ -1287,7 +1252,6 @@ void func_81607B1C(s32 x, s32 y, s32 width, s32 height, f32 alpha, u8 *color1, u
 
 /* mkdraft:func_81607DB0 begin */
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 
 // Draws a translucent width x height quad at (x, y), shading from color1 on the top edge to
 // color2 on the bottom edge. The fifth argument slot carries a float from the callers, which
@@ -1344,9 +1308,7 @@ void func_81608044(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 *arg5) 
 }
 /* mkdraft:func_81608044 end */
 
-extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern Mtx D_80094890;
 extern u32 D_800D0510;
 void func_816083A4(void) {
@@ -1385,7 +1347,6 @@ void func_81608550(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     }
 }
 
-extern void func_81608550(s32, s32, s32, s32, f32);
 void func_8160877C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     if (arg2 != 0) {
         func_8160852C();
@@ -1393,9 +1354,7 @@ void func_8160877C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     }
 }
 
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern s32 func_80064474(u8, u16);
-extern s32 func_800647C8(u8);
 extern s32 func_8004C874(s32, s32);
 // Selects the gender text shown after a Pokemon's name. func_80064474 reads the
 // species byte at D_80098313[species * 22] and the u16 at +0x16 and returns
@@ -1421,7 +1380,6 @@ s32 func_816087C8(u8 *arg0) {
 }
 
 extern s32 func_80064474(u8, u16);
-extern void func_800495BC(s32, s32, s32);
 extern s32 func_8004C874(s32, s32);
 void func_81608890(s32 arg0, s32 arg1, u8 *arg2) {
     s32 status;
@@ -1438,9 +1396,6 @@ void func_81608890(s32 arg0, s32 arg1, u8 *arg2) {
     }
 }
 
-extern f32 func_8160BCB0(f32, f32);
-extern void func_8004AF18(s32, s32);
-extern f32 func_816092FC(void);
 void func_81608918(s32 arg0, s32 arg1, f32 *arg2) {
     *arg2 = func_8160BCB0(*arg2 + func_816092FC(), 24.0f);
     if (*arg2 < 12.0f) {
@@ -1473,8 +1428,6 @@ s32 func_816089E0(void) {
 
 extern u8 D_80094D90[];
 extern u8 D_80094DB8[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u32, u32, u32);
-extern void Gfx_FillRectRgba(s16, s16, s16, s16, u32, u32, u32, u32);
 extern u32 D_800D0510;
 void func_81608A38(s32 arg0, s32 arg1, u8 arg2, f32 arg3) {
     Gfx *gfx;
@@ -1526,14 +1479,6 @@ void func_81608A38(s32 arg0, s32 arg1, u8 arg2, f32 arg3) {
 }
 
 /* mkdraft:func_81609170 begin */
-extern s32 func_800472E0(s32);
-extern s32 func_80049148(s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
 
 
 void func_81609170(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 arg7, s32 arg8) {
@@ -1555,8 +1500,6 @@ void func_81609170(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
 }
 /* mkdraft:func_81609170 end */
 
-s32 func_80001FF0();
-s32 func_80008970();
 
 f32 func_816092FC(void) {
     s32 sp1C;
@@ -1565,7 +1508,6 @@ f32 func_816092FC(void) {
     return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
 }
 
-extern void Fragment11_SetClippedScissor(void *, s16, s16, s16, s16);
 extern u32 D_800D0510;
 void func_81609344(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){s32 width=arg4?0x280:0x140; s32 height=arg4?0x1E0:0xF0; if(arg0<0){arg2+=arg0;arg0=0;} if(arg1<0){arg3+=arg1;arg1=0;} if(arg0+arg2>=width)arg2=width-arg0; if(arg1+arg3>=height)arg3=height-arg1; if(arg2<=0||arg3<=0||arg0>=width||arg1>=height||arg0+arg2<=0||arg1+arg3<=0)Fragment11_SetClippedScissor(&D_800D0510,0,0,0,0); Fragment11_SetClippedScissor(&D_800D0510,(s16)arg0,(s16)arg1,(s16)arg2,arg3);}
 
@@ -1585,13 +1527,7 @@ void *func_81609530(s32 arg0) {
 /* mkdraft:func_8160955C begin */
 extern const u8 D_8160C180[];
 extern f32 __sinf(f32);
-extern f32 func_816092FC(void);
 extern s32 func_8004C874(s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(u8, u8, u8, s32);
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800499EC(void);
 
 
 void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
@@ -1702,8 +1638,6 @@ void func_81609A90(s16 *arg0, s16 *arg1) {
     }
 }
 
-extern void func_800226C0(s32);
-extern void _bzero(void *, s32);
 void func_81609CB8(void) { if ((D_8160BDF4 >> 31) != 0) func_800226C0(0xA5); if (((D_8160BDF4 << 1) >> 31) != 0) func_800226C0(0xA6); if (((D_8160BDF4 << 2) >> 31) != 0) func_800226C0(0xA9); if (((D_8160BDF4 << 3) >> 31) != 0) func_800226C0(0xA7); if (((D_8160BDF4 << 4) >> 31) != 0) func_800226C0(0xA8); if (((D_8160BDF4 << 5) >> 31) != 0) func_800226C0(0xAA); if (((D_8160BDF4 << 6) >> 31) != 0) func_800226C0(0xAC); if (*(u8 *)&D_8160BDF4 & 1) func_800226C0(0xAB); _bzero(&D_8160BDF4, 4); }
 
 // Builds a 5x4 grid of textured tiles per column: first fills the vertex buffer through the

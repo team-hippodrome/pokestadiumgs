@@ -1,8 +1,12 @@
 #include "global.h"
 #include "fragment31.h"
-
-
+#include "3A00.h"
+#include "517E0.h"
+#include "615D0.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
 extern void _bzero(void *, s32);
+
+
 void func_88203670(s32 type, u8 *entries, u8 count) {
     u32 i;
 
@@ -30,13 +34,7 @@ void func_88203670(s32 type, u8 *entries, u8 count) {
 extern LabPCStorageList D_88234630[];
 extern s32 D_88234660;
 extern u8 D_88006868[];
-extern void *mem_pool_alloc(void *, s32);
 extern s32 GbSave_GetRecordCapacity(s32);
-extern s32 func_80053230(s32);
-extern s32 func_8800005C(void);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_8006229C(u8 *);
 
 void func_88203744(void *pool) {
     // FAKE: preserve the retail function's otherwise unused eight stack bytes.

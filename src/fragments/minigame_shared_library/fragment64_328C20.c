@@ -1,8 +1,8 @@
 #include "global.h"
 #include "fragment64.h"
+#include "36300.h"
 
 
-extern void MtxF_Multiply(void *, void *, void *);
 void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4) {
     f32 tmp[4][4];
     f32 rot[4][4];

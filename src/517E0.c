@@ -1,15 +1,14 @@
 #include "global.h"
 #include "517E0.h"
+#include "3280.h"
+#include "4420.h"
+#include "4CC20.h"
+#include "35D60.h"
+#include "26850.h"
 
 
-extern u8 D_801281F0[];
-extern s32 main_pool_push_state();
-extern s32 main_pool_pop_state();
 extern void func_8004C594();
-extern void func_8004C8A0();
 extern void func_8005487C();
-extern s32 func_80035160();
-extern void func_80025C50();
 extern void func_8002A7E8();
 extern s32 func_80055948(s32 arg0);
 void func_80050BE0(void) {
@@ -412,7 +411,6 @@ void func_800519AC(u8 *arg0, u8 *arg1) {
     _bcopy(arg0, temp_a3 + 0x34, 0x14);
 }
 
-extern s32 D_800972C0;
 s32 func_80051A8C(u32 arg0, s32 arg1, s16 arg2) {
     u8 *entry = NULL;
 
@@ -622,8 +620,6 @@ void func_8005253C(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_80052928 begin */
-extern s32 D_800972C0;
-extern u8 D_801281F0[];
 extern void func_80060D70(u8 *arg0, u8 *arg1);
 extern void *func_80051138(s32 arg0);
 extern s32 func_80050D20(s32 arg0, s32 arg1);
@@ -783,7 +779,6 @@ void func_80052928(s32 arg0, s32 arg1) {
 /* mkdraft:func_80052928 end */
 
 extern void func_80051D64(s32,s32);
-extern s32 D_800972C0;
 void func_80052ECC(s32 arg0) {
     s32 i;
     s32 saved;
@@ -902,7 +897,6 @@ s32 func_800532F0(s32 arg0) {
 
 s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return func_80051A8C(arg0, arg1, 1); }
 
-extern s32 D_800972C0;
 s32 func_800533A4(s32 arg0, s32 arg1) {
     s32 result = -1;
     if (Deck_IsSaveEntryPresent((void *)arg0, (void *)arg1)) {
@@ -924,7 +918,6 @@ s32 func_800533A4(s32 arg0, s32 arg1) {
 }
 
 extern s8 *func_80060C08(s8 *, u8 *);
-extern s32 D_800972C0;
 s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
     u32 result = 0;
     u8 *next;
@@ -972,7 +965,6 @@ void func_80053584(void *arg0, s32 arg1) {
 
 extern s32 func_80051BF0(u32, void *, s16);
 extern void func_80060D70(u8 *, u8 *);
-extern s32 D_800972C0;
 s32 func_800535D4(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
     u8 *p;
     switch (arg0) {
@@ -1172,7 +1164,6 @@ void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];func_800
 void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];func_80060C08((s8 *)(a0+2),(u8 *)(a1+2));}
 
 extern void _bcopy(void *, void *, s32);
-extern s32 D_800972C0;
 
 // One slot of the 0x20C-byte save record (func_80050DE4(0x12)) that func_80051028
 // returns: the slot array starts at record+0x10 and case 18 copies slot arg2 (stride 2)
@@ -1648,9 +1639,6 @@ s32 func_80054E10(u16 *arg0)
 }
 
 /* mkdraft:func_80054E48 begin */
-extern s32 func_80003E84(s32, s32, s32, s32);
-extern s32 func_80003F54(s32);
-extern s32 D_800972B0[];
 extern void _bcopy(void *, void *, s32);
 
 
@@ -1726,10 +1714,7 @@ void Save_ResetBank(s32 arg0, u32 arg1) {
     }
 }
 
-extern s32 main_pool_alloc_with_func(s32, s32, s32, s32);
-extern s32 func_80003E84(s32, s32, s32, s32);
 extern void _bzero(void *, s32);
-extern s32 D_800972B0[];
 s32 func_800550E8(s32 arg0) {
     s32 result = 0;
     s32 size;
@@ -1883,7 +1868,6 @@ void func_80055260(s32 arg0, s32 arg1) {
 
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
 extern void func_80055260(s32, s32);
-extern s32 D_800972C0;
 void func_800555B4(s32 arg0) {
     s32 i;
     s32 saved;
@@ -1905,7 +1889,6 @@ extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
 extern void func_80055260(s32, s32);
 void func_8005565C(s32 arg0) {
     extern void func_80055260(s32, s32);
-    extern s32 D_800972C0;
     s32 j;
     s32 old;
     old = D_800972C0;
@@ -2031,7 +2014,6 @@ void func_80055A34(void) {
 
 s32 func_80055A74(s32 arg0) { extern s32 D_800972C0; s32 old = D_800972C0; if (arg0 >= 0 && arg0 < 6) D_800972C0 = arg0; return old; }
 
-extern s32 D_800972C0;
 s32 func_80055A9C(void *arg0, s32 arg1) {
     typedef struct { s32 words[96]; } Copy80055A9C;
     s32 result = 0;
@@ -2043,7 +2025,6 @@ s32 func_80055A9C(void *arg0, s32 arg1) {
 }
 
 extern s32 func_80051BF0(u32, void *, s16);
-extern s32 D_800972C0;
 s32 func_80055B14(void *arg0, s32 arg1) {
     struct Payload80055B14 { s32 words[96]; };
     struct Payload80055B14 *temp_v0;

@@ -33,4 +33,7 @@ s32 Storage_QueueRomWrite(s32 arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 Storage_QueueSramTransfer(s32 arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 s32 Storage_QueueFlashTransfer(s32 arg0, s32 arg1, s16 arg2, void *arg3, s32 arg4);
 
+
+void Dma_QueueRequestMessage(void *arg0, s32 arg1);
+
 #endif // _7140_H_

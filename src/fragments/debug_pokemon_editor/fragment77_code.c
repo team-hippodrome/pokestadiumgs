@@ -1,6 +1,24 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment77.h"
+#include "47580.h"
+#include "585D0.h"
+#include "74020.h"
+#include "8470.h"
+#include "615D0.h"
+#include "638E0.h"
+#include "4AC10.h"
+#include "4C2E0.h"
+#include "4AAD0.h"
+#include "3280.h"
+#include "78D0.h"
+#include "56F90.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "C180.h"
+#include "65820.h"
+#include "4CC20.h"
+#include "4420.h"
 
 
 /* Existing suffix of D_8F80397C, across the aligned rodata boundary. */
@@ -16,18 +34,10 @@ void func_8F800020(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_8F8000D0 begin */
-extern u8 *D_8F809FB0;
-extern s32 D_8F809FEC;
-extern u16 D_8F809FF0;
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void *func_8004B7A4(s32 arg0);
-extern s32 *func_80062CE0(u8 arg0);
 extern s32 *func_800635E0();
 extern s32 func_800643CC(s32 arg0, u8 arg1, s32 arg2);
 extern s32 func_8006461C(s32 arg0);
-extern void func_800495BC(s32, s32, const char*, ...);
-extern void func_800495F8(s32, s32, s32, const char*, ...);
 
 
 void func_8F8000D0(void *arg0, s32 arg1) {
@@ -163,16 +173,10 @@ void func_8F8000D0(void *arg0, s32 arg1) {
 /* mkdraft:func_8F8000D0 end */
 
 /* mkdraft:func_8F8006B0 begin */
-extern F77EditorState D_8F809FC0;
 extern u16 D_8F809FC2;
 extern s16 D_8F809FC8;
 extern s16 D_8F809FCA;
 extern s32 D_8F803470, D_8F803474;
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
-extern void func_80049628(s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 extern void func_8F800020(s32, s32, s32);
 
 
@@ -215,30 +219,14 @@ s32 func_8F8006B0(void) {
 }
 /* mkdraft:func_8F8006B0 end */
 
-extern F77EditorState D_8F809FC0;
 extern s32 D_8F803470, D_8F803474;
 extern u16 D_8F809FC2, D_8F809FC4;
 extern s16 D_8F809FC8, D_8F809FCA;
 extern s32 D_8F809F98, D_8F809FB4, D_8F809FEC;
-extern u8 *D_8F809FB0;
-extern u16 D_8F8034CC[][17];
-extern u8 D_8F803E08;
 extern char D_8F803930[], D_8F803938[], D_8F80393C[], D_8F803944[], D_8F80394C[];
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_800499EC(void);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
-extern void *func_8004B7A4(s32 arg0);
-extern s32 *func_80062CE0(u8);
 extern s32 *func_800635E0();
 extern s32 func_800643CC(s32, u8, s32);
-extern s32 func_80057A80(s32);
-extern u8 func_80073420(u8);
-extern u8 func_80073510(u8);
-extern u8 func_80073570(u8);
 extern void func_8F800020(s32, s32, s32);
 
 
@@ -334,13 +322,7 @@ void func_8F800924(void) {
                   (D_8F809FC8 - *(s16 *)((u8 *)state + 0xA)) * 20 + 16 + state->numeric.geometry[1], D_8F809FC4);
 }
 
-extern F77EditorState D_8F809FC0;
 extern s32 D_8F803470, D_8F803474;
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_80049628(s32, s32, s32);
-extern void func_800499EC(void);
 extern void func_8F800020(s32, s32, s32);
 void func_8F800E50(void) {
     s32 index;
@@ -384,18 +366,11 @@ void func_8F800F7C(void) {
 }
 
 extern s32 D_8F809F98, D_8F809F9C, D_8F809FA4, D_8F809FB4;
-extern u8 D_8F803E08;
-extern u16 D_8F8034CC[][17];
 extern char D_8F803478[][12], D_8F803848[][12];
 extern char D_8F803954[], D_8F803964[], D_8F80396C[], D_8F803974[], D_8F80397C[];
 extern u16 D_8F809FE6;
 extern u8 D_8F809FE4, D_8F809FE8, D_8F809FE9, D_8F809FEA;
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(Gfx**, u32);
-extern void func_800495F8(s32, s32, s32, const char*, ...);
-extern void func_800495BC(s32, s32, const char*, ...);
 extern s32 func_8005D92C(s32);
-extern s32 func_80057A80(s32);
 extern void func_8F8000D0(void*, s32);
 void func_8F8010E4(void) {
     s32 index;
@@ -423,9 +398,7 @@ void func_8F8010E4(void) {
 extern s32 D_8F809F98, D_8F809F9C, D_8F809FA0, D_8F809FA4;
 extern u8 *D_8F809FA8, *D_8F809FB0;
 extern u8 D_8F803BF0, D_8F803BF4, D_8F803E08;
-extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 func_80062390(void*, s32, u8*);
-extern s32 func_80062304(u8*);
 void func_8F8012C0(u8 slot) {
     u8* data;
 
@@ -448,14 +421,9 @@ void func_8F8012C0(u8 slot) {
 }
 
 extern s32 D_8F809F98;
-extern u16 D_8F809FF0;
 extern u8 D_8F803BF0;
 extern u8 D_8F803BF4;
-extern void func_8005DAC8(s32, u16);
 extern void func_8006249C(void *, s32, u8 *);
-extern void func_8005B058(s32);
-extern void func_80059468(s32);
-extern s32 func_80062304(u8 *);
 void func_8F8013FC(u8 arg0) {
     u8 *sp1C;
 
@@ -475,7 +443,6 @@ void func_8F8013FC(u8 arg0) {
 }
 
 extern s32 D_8F809FB4, D_8F809FB8;
-extern void func_800226C0(s32);
 void func_8F8014E4(void) {
     D_8F809FE4++;
     if (D_8F809FE4 >= 30) {
@@ -498,10 +465,6 @@ void func_8F8014E4(void) {
 }
 
 extern s32 D_8F809FB4, D_8F809F9C;
-extern u8 *D_8F809FB0;
-extern u8 func_80073450(u8);
-extern u8 func_800735A0(u8);
-extern u8 func_80073540(u8);
 extern void _bcopy(const void*, void*, s32);
 void func_8F8015A8(void) {
     s32 kind = D_8F8034CC[D_8F809FB4][0];
@@ -608,17 +571,9 @@ void func_8F8015A8(void) {
 
 extern s32 D_8F809FB4, D_8F809F98, D_8F809FD4;
 extern u16 D_8F8034CC[][17], D_8F809FD6, D_8F809FF0;
-extern u8 func_80073420(u8);
-extern u8 func_80073570(u8);
-extern u8 func_80073510(u8);
-extern u8 func_80062E10(u8);
-extern s32 func_80061B88(s32, u16);
-extern void func_800619E8(u8*);
 extern s32 func_800647C8(u8);
-extern s8* HAL_Strcpy(s8*, s8*);
 extern u16 func_80061ADC(s32, s32, u16, u16, u16);
 extern s16 func_8006183C(s32, s32, s32, s32, s32);
-extern u8* func_80060DDC(u8*, s8*);
 extern void func_8F8012C0(u8);
 void func_8F801988(void) {
     s32 value;
@@ -741,7 +696,6 @@ void func_8F801F44(void) {
     D_8F809FC0.halfwords[3] = D_8F809FC0.halfwords[6] * 20;
 }
 
-extern s32 Input_GetRepeatedDPad(void);
 s32 func_8F801FC4(void) {
     // Function-scope statics at 0x8F809FC8 (cursor, top row, page size, last row):
     // retail never reloads them after a store and rematerializes each address.
@@ -984,7 +938,6 @@ void func_8F8026DC(void) {
     }
 }
 
-extern s32 Input_GetRepeatedDPad(void);
 s32 func_8F8027C4(void) {
     s32 raw;
     s32 result = 0;
@@ -1160,8 +1113,6 @@ s32 func_8F802D0C(void) {
 }
 
 extern s32 D_8F809FB8, D_8F809FB4, D_8F809F9C;
-extern void func_80064D28(void);
-extern void func_80008648(void);
 extern void func_8F8013FC(u8);
 s32 func_8F802DD8(void) {
     s32 result = 1;
@@ -1267,10 +1218,7 @@ void func_8F803130(void) {
 
 extern u16 D_8F809FE6, D_8F809FF0;
 extern void Input_SetRepeatController(s32);
-extern s32 func_8005A134(s32);
 extern void func_8005F37C(s32, s32, s32, s32, s32);
-extern void *func_8005EE88(s32, s32, void*);
-extern s32 func_8005DA1C(s32);
 void func_8F8031F8(s32 id) {
     s32 index;
 
@@ -1293,25 +1241,9 @@ void func_8F8031F8(s32 id) {
     D_8F809FF0 = func_8005DA1C(D_8F809F98);
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
-extern s32 func_8005D8C0(void);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_80047588(s32, s32);
-extern void func_8004C09C(s32);
 extern void func_8004C4B0(s32);
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_8F8031F8(s32);
-extern void func_80057908(s32);
-extern void func_80008514(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
-extern void func_80057944(s32);
-extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 D_8F809FEC;
 extern s32 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];

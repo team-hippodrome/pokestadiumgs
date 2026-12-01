@@ -1,6 +1,10 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "fragment64.h"
+#include "641E0.h"
+#include "7A50.h"
+#include "3280.h"
+#include "3A00.h"
 
 
 s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
@@ -15,7 +19,6 @@ s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s16 func_8004B920(s32 arg0, s32 arg1);
 extern ColorAdjustment func_8003F5AC(u8 *arg0);
-extern s32 func_8006456C(s32 arg0);
 extern s32 func_8004B98C(s32 arg0);
 extern ColorAdjustment func_8004B9E0(s32 arg0);
 
@@ -78,17 +81,12 @@ ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2) {
     return func_87F0ABA4(func_87F0AB60(arg0, arg1, arg2), arg2);
 }
 
-extern s32 func_8006456C(s32);
 s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
     u8 *entry = arg0[arg2].entries[arg1];
     entry += 4;
     return func_8006456C(*(u16 *)(entry + 0x16));
 }
 
-extern s32 main_pool_get_available(void);
-extern void *MainPool_AllocState(s32, s32);
-extern void *MainPool_AllocAligned(void *, s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern void func_87F024F4(void *, u8 *, s32);
 void func_87F0ADE0(u8 *arg0, u32 count) {
     u8 *nodes;
@@ -125,8 +123,6 @@ void func_87F0ADE0(u8 *arg0, u32 count) {
 }
 
 extern u8 *func_87F025B8(void *, void *);
-extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-extern void *func_800071A4(s32, s32, s32, s32, s32);
 u8 *func_87F0AEC0(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     u8 *entry;
     s32 *state;

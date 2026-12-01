@@ -58,7 +58,6 @@ f32 func_8415BCD8(void) {
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern void func_8410971C(s32);
-extern void func_84109B1C(s32);
 s32 Strip400_Update(s32 alternate_anchor) {
     s32 section;
     f32 vertex_x;
@@ -234,7 +233,6 @@ void func_8415C530(void) {
     }
 }
 
-extern u8 *D_84187530;
 void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha, f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
@@ -282,7 +280,6 @@ void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 typ
     }
 }
 
-extern u8 * D_84187530;
 void Radial20_StartYVelocityWave(
     f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
     s16 type, u8 r, u8 g, u8 b, u8 alpha, u8 er,
@@ -591,8 +588,6 @@ s32 func_8415DAE4(void) {
 
 extern Gfx D_84187538[], D_841875C0[];
 extern u8 D_84187610[], D_84187614[], D_84187618[];
-extern void AuxiliaryEffect_Spawn(s16, f32, f32, f32, s16, f32);
-extern Gfx *AuxiliaryEffect_Draw(s16, Gfx *);
 extern void * Gfx_AllocDisplayList(s32);
 Gfx *Radial20_Draw(Gfx *display_list) {
     s32 slot_index;

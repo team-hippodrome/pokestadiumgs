@@ -1,5 +1,12 @@
 #include "global.h"
 #include "65E20.h"
+#include "3280.h"
+#include "65820.h"
+#include "71E10.h"
+#include "72C30.h"
+#include "26CC0.h"
+#include "35D60.h"
+extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_80065220 begin */
@@ -7,23 +14,13 @@ extern u8 D_82900000;
 extern u8 D_82E00000[];
 extern u8 D_83400000[];
 extern u8 D_87F00000[];
-extern u8 fragment4_ROM_START[];
 extern u8 fragment27_ROM_START[];
 extern u8 fragment67_ROM_START;
 extern u8 fragment68_ROM_START;
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
-extern s32 main_pool_alloc(s32, s32);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void _bzero(void *, s32);
-extern void Audio_ResetModeSelector(void);
-extern s32 Audio_SetModeBlocking(s32, s32, s32);
-extern void func_80026938(u16);
 extern void func_800355E4(s32);
-extern s32 func_800718B8(s32);
 extern u32 func_8006C714(void);
-extern s32 Game_SetState(s32);
 
 
 void func_80065220(u32 arg0, s32 arg1) {
@@ -188,8 +185,6 @@ void func_80065814(u32 arg0) {
         fragment79_ROM_START, fragment80_ROM_START, selection, (u32)record);
 }
 
-extern void Audio_ResetRequestId(void);
-extern void func_800727D4(s32);
 void func_80065974(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;
@@ -210,7 +205,6 @@ void func_80065974(u32 arg0) {
     }
 }
 
-extern s32 Game_GetState(void);
 
 void func_80065A18(void) {
     u16 iteration = 0;

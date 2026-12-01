@@ -1,11 +1,9 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3A00.h"
+#include "3280.h"
 
 
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern s32 MainPool_AllocAligned(void *, s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern void *func_80040E80(void *, void *);
 extern s32 func_8004C8C0(u16);
 extern void func_87F0252C(void *, void *, u8 *, s32);

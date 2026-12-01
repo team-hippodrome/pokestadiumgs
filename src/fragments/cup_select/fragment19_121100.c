@@ -1,5 +1,22 @@
 #include "global.h"
 #include "fragment19.h"
+#include "3280.h"
+#include "39C70.h"
+#include "3A00.h"
+#include "3FBE0.h"
+#include "4420.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "517E0.h"
+#include "71E10.h"
+#include "8470.h"
+#include "BF50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
 
 
 // Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
@@ -26,7 +43,6 @@ static f32 sTransitionTail_5EE0;
 static F19State5EE4 sState5EE4;
 
 
-extern s16 D_82305E68[];
 void func_82300020(s32 arg0) {
     s16 *base;
     f32 value;
@@ -49,7 +65,6 @@ void func_82300020(s32 arg0) {
     }
 }
 
-extern void func_82300020(s32);
 void func_8230009C(void) {
     F19State5EE4 *state = &sState5EE4;
     if (D_82305A70[2] == 0) {
@@ -219,8 +234,6 @@ void func_823003B4(s16 *arg0) {
         }
     }
 }
-extern void func_800468A0(s32);
-extern s16 D_82305E68[];
 s32 func_823008CC(s32 arg0) {
     s32 pad0; // FAKE
     s32 pad1; // FAKE
@@ -298,7 +311,6 @@ s32 func_82300AD4(void) {
     return result;
 }
 
-extern void func_800226C0(s32 arg0);
 
 
 // Slides each row in (case 1), then fades it in; case 3 slides all rows back out.
@@ -396,7 +408,6 @@ void func_82300AF8(void) {
 }
 
 
-extern s16 D_82305E68[];
 void func_82300F00(void) { D_82305E68[0x74 / 2] = 0; D_82305E68[0x76 / 2] = 0; (*(f32 *)((u8 *)D_82305E68 + 0x78)) = 0.0f; }
 
 void func_82300F1C(void) {
@@ -519,13 +530,9 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
 }
 /* mkdraft:func_82301140 end */
 
-extern s16 D_82305E68[];
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
 extern f32 D_80088E50[];
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern s32 MathUtil_Random16(void);
 
 
 // Walks the 16 entries of 0x0E bytes that span &D_82305D88 up to &D_82305E68.
@@ -703,7 +710,6 @@ s32 func_82301638(s32 arg0, u8 *arg1)
   return 0;
 }
 
-extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_823068F0[];
 extern unk_D_82305EB0 D_82306900[];
 s32 func_823016B4(s32 arg0, u8 *arg1) {
@@ -743,7 +749,6 @@ s32 func_823016B4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s16 D_82305E68[];
 extern unk_D_82305EB0 D_82306930[];
 extern unk_D_82305EB0 D_82306940[];
 s32 func_82301814(s32 arg0, u8 *arg1) {
@@ -935,9 +940,6 @@ s32 func_82301D78(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
     u8 *tex;
     f32 step;
@@ -1056,34 +1058,11 @@ void func_82302258(u8 *arg0) {
     }
 }
 
-extern s16 D_82305E68[];
-extern s32 func_8004C8C0(u16);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void func_8004E308(void *, void *, void *);
-extern s32 func_8004EB58(s32, s32);
-extern void *func_8005049C(void *, s32);
-extern void *main_pool_get_available(void);
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C874(s32, s32);
 extern void *func_80040E80(void *, void *);
-extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, s32, void *, void *, s32);
-extern void func_81700C70(s32);
-extern s32 func_82301B2C(s32, u8 *);
-extern s32 func_823019F4(s32, u8 *);
-extern s32 func_82301434(s32, u8 *);
-extern s32 func_823015B0(s32, u8 *);
-extern s32 func_823014EC(s32, u8 *);
-extern s32 func_82301964(s32, u8 *);
-extern s32 func_82301C80(s32, u8 *);
-extern s32 func_82301EF0(s32, s16 *);
-extern s32 func_82301638(s32, u8 *);
-extern s32 func_823016B4(s32, u8 *);
-extern s32 func_82301814(s32, u8 *);
 extern s32 D_82305EA8, D_82305EAC;
 extern Color_RGB8 D_82305BA0;
 extern Color_RGB8 D_82305BA4;
@@ -1225,10 +1204,6 @@ void func_82302320(s32 arg0, s32 arg1) {
     func_82300F00();
 }
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800499EC(void);
 void func_82302B44(void) {
     func_800498C4();
     func_800496A4(8, 0);
@@ -1237,9 +1212,6 @@ void func_82302B44(void) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
     u8 *tex;
     f32 scale;
@@ -1264,9 +1236,6 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
     }
 }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Close to func_8260B8CC (fragment20); draws resource 75 instead of 81, returns early when
 // func_8004C990 finds no resource or height is not positive, and passes the resource to
@@ -1301,13 +1270,7 @@ void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void Geo_RenderRootNode(s32);
-extern void func_800503A4(s32);
-extern void func_81700908();
 s32 func_823008CC(s32);
-extern void func_8230125C();
 extern s32 D_82305EAC;
 
 void func_82303038(void) {
@@ -1327,11 +1290,8 @@ s32 func_823030A4(void) {
     return func_823000E8();
 }
 
-extern void func_800226C0(s32 arg0);
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_800718B8(s32 arg0);
 extern void *D_80087200;
-extern s32 D_82305EA8;
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
 // direction bits of the button word at D_80087200+8 select one neighbour index each
@@ -1421,10 +1381,8 @@ s32 func_823030C4(void) {
 }
 
 /* mkdraft:func_82303308 begin */
-extern s16 D_82305E68[];
 extern void *D_80087200;
 s32 func_82305A28();
-extern void func_800226C0(s32 arg0);
 
 // Controller-driven counter: D_82305E6E is stepped down/up by the 0x200/0x100
 // flags at D_80087200+0x8 and clamped to [0, ceiling]. The ceiling is the u16
@@ -1505,16 +1463,9 @@ s32 func_82303308(void)
 }
 /* mkdraft:func_82303308 end */
 
-extern s16 D_82305E68[];
 s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
-extern void StageLoader_WaitForRetrace(void);
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
-extern s32 func_8004D690(s32);
 extern void func_80008624(void);
-extern void func_82300020(s32);
-extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
 
 s32 func_82303508(void) {
@@ -1716,19 +1667,11 @@ s32 func_82303B5C(void) {
 }
 
 /* mkdraft:func_82303B94 begin */
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
-extern s32 func_80047588(s32, s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void func_80055948(s32);
-extern void func_80055EF0(u8 *, s32);
 extern void func_80008624(void);
-extern void StageLoader_WaitForRetrace(void);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern s32 func_82303A04(s32, s32);
-extern s32 D_82305EA8;
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;

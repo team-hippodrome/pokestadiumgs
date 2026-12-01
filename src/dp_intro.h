@@ -80,4 +80,9 @@ void Display_EnableBlackout(void);
 void func_80002084(void);
 f32 func_80002090(void);
 
+
+void func_80001B20(UNUSED void *arg0);
+s32 func_80001CDC(s32 arg0);
+void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7);
+
 #endif // _DP_INTRO_H_

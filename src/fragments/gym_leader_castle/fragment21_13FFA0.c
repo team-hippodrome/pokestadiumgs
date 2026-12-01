@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment21.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 s32 func_82500020(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
@@ -12,7 +14,6 @@ s32 func_82500020(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern s32 D_82508F80;
 s32 func_82500064(s32 arg0, s32 arg1) { switch (arg0) { case 0: D_82508F80 = arg1; break; case 1: break; default: break; } return 0; }
 
 extern f32 D_80088E50[];
@@ -87,9 +88,6 @@ s32 func_825001B4(s32 arg0, void *arg1) {
 
 /* mkdraft:func_825001F8 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_82502120(void *, void *, s32, s32, s32);
 
 
 // Emits one color pair for the entry selected by *(s32 *)(arg1 + 0x20): a display
@@ -193,9 +191,6 @@ f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
 /* mkdraft:func_825004A4 begin */
 extern Gfx *D_800D0510;
 extern u8 D_80094E78[];
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Four-byte colour word read as r, g, b, a by the G_SETENVCOLOR / G_SETPRIMCOLOR
 // packing macros. func_82500EF4, declared further down this file, gives the same

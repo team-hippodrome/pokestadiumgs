@@ -18,4 +18,7 @@ s32 func_800697B8(void);
 void func_80069868(void);
 void func_80069900(void);
 
+
+s32 func_80069750(s32 arg0);
+
 #endif // _69F70_H_

@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment39.h"
+#include "3A00.h"
+#include "517E0.h"
+#include "615D0.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "585D0.h"
 
 
 extern u8 *D_88A01C64;
@@ -43,7 +48,6 @@ s32 func_88A0083C(u8 *arg0) {
     return 0;
 }
 
-extern s32 func_8800005C(void);
 s32 func_88A008CC(arg0)
 u8 *arg0;
 {
@@ -86,7 +90,6 @@ void func_88A00938(u8 *arg0) {
 }
 
 extern void _bcopy(u8 *, u8 *, s32);
-extern u8 D_88A01B80[];
 void func_88A00978(u8 *arg0, u8 *arg1) {
     u32 i;
     u8 *entry;
@@ -176,15 +179,8 @@ void func_88A00B44(u8 *arg0, u8 *arg1) {
 
 /* mkdraft:func_88A00D0C begin */
 extern s8 D_88006868;
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 func_8006229C(u8 *);
-extern u8 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 GbSave_GetRecordCapacity(s32);
 extern void _bcopy(u8 *, u8 *, s32);
-extern u16 func_80053230(s32);
 extern void func_88A00978(u8 *, u8 *);
-extern void func_88A015A0(s32);
-extern u8 *mem_pool_alloc(s32, s32);
 extern u8 *D_88A01C60;
 extern u8 *D_88A01C64;
 
@@ -277,10 +273,7 @@ s32 func_88A01018(u8 arg0) {
 }
 
 extern u8 *D_88A01C64;
-extern s32 func_8800005C(void);
 extern u8 func_8006378C(u8);
-extern s32 func_88A00FD4(u8);
-extern s32 GbSave_GetRecordCapacity(s32);
 
 
 s32 func_88A01074(u8 arg0, u8 arg1, s32 arg2) {
@@ -396,10 +389,7 @@ void func_88A013E8(s32 arg0, s8 arg1) {
     }
 }
 
-extern s32 func_8800005C(void);
 extern u8 func_8006378C(u8);
-extern s32 func_88A00FD4(u8);
-extern void func_88A013E8(s32, s8);
 void func_88A014C8(s32 arg0, u8 arg1, s8 arg2) {
     s32 index;
 
@@ -425,9 +415,6 @@ void func_88A014C8(s32 arg0, u8 arg1, s8 arg2) {
 }
 
 /* mkdraft:func_88A015A0 begin */
-extern u8 *func_88A00710(s32 arg0, s16 arg1);
-extern u8 func_88A007BC(s32 arg0);
-extern void func_88A014C8(s32 arg0, u8 arg1, s8 arg2);
 
 
 void func_88A015A0(s32 arg0) {
@@ -468,9 +455,6 @@ typedef struct Fragment39Entry {
     /* 0x0 */ u8 unk_00;
     /* 0x1 */ u8 unk_01;
 } Fragment39Entry; // size = 0x2
-extern u8 * func_88A00710(s32 arg0, s16 arg1);
-extern u8 func_88A007BC(s32 arg0);
-extern void func_88A014C8(s32 arg0, u8 arg1, s8 arg2);
 void func_88A016F0(s32 arg0, Fragment39Entry *arg1, s16 index) {
     Fragment39Entry *p;
     s32 i;
@@ -494,10 +478,7 @@ void func_88A016F0(s32 arg0, Fragment39Entry *arg1, s16 index) {
 }
 
 /* mkdraft:func_88A017B4 begin */
-extern s32 func_8800005C(void);
 extern u8 func_8006378C(u8);
-extern s32 func_88A00FD4(u8);
-extern s32 func_88A01018(u8);
 extern void func_88A016F0(s32 arg0, Fragment39Entry *arg1, s16 index);
 
 // Adds the two-byte entry {arg0, 1} to the list selected by arg1, unless the
@@ -546,10 +527,6 @@ void func_88A017B4(u8 arg0, s32 arg1) {
 /* mkdraft:func_88A017B4 end */
 
 extern s8 D_88006868;
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_WriteEntries(void *, s32, u8 *);
-extern s32 func_8006229C(u8 *);
-extern void func_88A00B44(u8 *, u8 *);
 // For each of the four pending-write flags at D_88A01C64 + 0x104, opens the
 // matching save handle with func_8006218C, writes that table's entries with
 // Deck_WriteEntries, closes the handle and clears the flag.

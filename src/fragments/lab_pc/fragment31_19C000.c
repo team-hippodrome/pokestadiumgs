@@ -1,10 +1,11 @@
 #include "global.h"
 #include "fragment31.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
 extern void Input_SetRepeatController(s32);
 extern s32 D_80087200;
-extern s32 D_880068B8;
 
 void func_88228D80(void) {
     Input_SetRepeatController(D_80087200);
@@ -12,8 +13,6 @@ void func_88228D80(void) {
 }
 
 extern s32 D_880068B4;
-extern void func_88001900(void);
-extern void Util_Free(s32);
 void func_88228DA8(void) {
     Cleanup_88228DA8 *state = (Cleanup_88228DA8 *)D_882348A0;
 

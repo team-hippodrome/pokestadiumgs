@@ -53,4 +53,12 @@ s32 func_82000D24(s32 arg0, void *arg1);
 s32 func_82000D64(s32 arg0, void *arg1);
 s32 func_82000D80(s32 arg0, void *arg1);
 
+
+void func_820014C4(void);
+void Fragment16_UpdateGridFill(void);
+void func_82000794(void);
+
+
+extern s32 D_82001EB0;
+
 #endif // _FRAGMENT16_H_

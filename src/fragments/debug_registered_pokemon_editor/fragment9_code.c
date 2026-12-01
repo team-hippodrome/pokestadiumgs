@@ -1,5 +1,20 @@
 #include "global.h"
 #include "fragment9.h"
+#include "47580.h"
+#include "517E0.h"
+#include "8470.h"
+#include "74020.h"
+#include "615D0.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "4AC10.h"
+#include "78D0.h"
+#include "3280.h"
+#include "C180.h"
+#include "4C2E0.h"
+#include "7A50.h"
+#include "65820.h"
+#include "6670.h"
 
 
 /* fragment9_code .rodata, 0x8FB038D0-0x8FB03B47: read-only tables and the
@@ -93,8 +108,6 @@ s32 func_8FB00170(void* arg0, void* arg1) {
 }
 
 extern s32 func_800647C8(u8);
-extern void *func_8004C874(s32, s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 s32 func_8FB001C0(u8 *arg0, u8 *arg1) {
     switch (*(u16 *)*(void **)(arg1 + 68)) {
         case 34:
@@ -304,12 +317,7 @@ s32 func_8FB005E4(u8 *arg0) {
 
 /* mkdraft:func_8FB009C0 begin */
 extern const u8 D_8FB038D8[];
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 extern void func_80048E30(s32, s32, s32, u8 *, s32);
-extern void func_80049628(s32, s32, s32);
-extern void func_800499EC(void);
 extern void func_8FB00020(s32, s32, s32);
 
 
@@ -374,9 +382,6 @@ void func_8FB009C0(void *arg0) {
 
 // The leading bytes of the edited Pokemon record: species, held item, then the four moves.
 
-extern u8 func_80073450(u8);
-extern u8 func_800735A0(u8);
-extern u8 func_80073540(u8);
 s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     switch (**(u16 **)(arg1 + 0x44)) {
     case 4:
@@ -432,12 +437,6 @@ s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     }
 }
 
-extern u8 func_80073420(u8);
-extern u8 func_80073570(u8);
-extern u8 func_80073510(u8);
-extern u8 func_80062E10(u8);
-extern s32 func_80061B88(s32, u16);
-extern void func_800619E8(u8*);
 s32 func_8FB00E40(u8* arg0, u8* arg1) {
     switch (**(u16**)(arg1 + 68)) {
     case 4:
@@ -561,18 +560,14 @@ s32 func_8FB00FE8(void *arg0)
 }
 /* mkdraft:func_8FB00FE8 end */
 
-extern void func_8004972C(s32,s32,s32,s32);
 
-extern u8 *func_8004B7A4(s32);
 
-extern u8 *func_80062CE0(u8);
 
 extern u8 *func_800635E0(u8);
 
 extern s32 func_800643CC(s32,u8,s32);
 
 
-extern void func_800495F8(s32, s32, s32, const char *, ...);
 
 void func_8FB011DC(void *arg0, void *arg1) {
     s32 i;
@@ -632,11 +627,6 @@ void func_8FB011DC(void *arg0, void *arg1) {
     func_800499EC();
     func_8FB00020(*(u16 *)((u8 *)arg0 + 0),(*(s16 *)((u8 *)arg0 + 8) - *(s16 *)((u8 *)arg0 + 10)) * 20 + *(u16 *)((u8 *)arg0 + 2) + 16,*(u16 *)((u8 *)arg0 + 4));
 }
-extern s32 Pokemon_StatExpForTarget();
-extern s32 Pokemon_CalculateStat();
-extern s32 func_80062EB0();
-extern void func_800619E8();
-extern s32 func_80061B88(s32, u16);
 s32 func_8FB01634(void *arg0_, void *arg1_) {
     u8 *arg0 = arg0_;
     u8 *arg1 = arg1_;
@@ -882,11 +872,6 @@ s32 func_8FB01CF8(u8 *arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_8FB01CF8 end */
 
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_80049628(s32, s32, s32);
-extern void func_800499EC(void);
 extern void func_8FB00020(s32, s32, s32);
 void func_8FB01EC4(void *arg0) {
     s32 var_s0;
@@ -936,10 +921,6 @@ void func_8FB01FCC(void *arg0) {
     func_8FB00020(state->x + ((state->count - state->offset) * 0x14), state->y + 0x12, 0x14);
 }
 
-extern void func_80055A74(s32);
-extern s32 func_80055A9C(void *, s32);
-extern s32 func_800533A4(s32, s32);
-extern s32 func_80053440(s32, s32, u8 *);
 
 void func_8FB02108(unk_func_8FB02108 *state) {
     s32 i;
@@ -963,13 +944,8 @@ void func_8FB02108(unk_func_8FB02108 *state) {
     }
 }
 
-extern void func_80055A74(s32);
-extern void *func_8004C874(s32, s32);
 extern void func_80051864(s32, s32);
-extern s32 func_80055B14(void *, s32);
-extern s32 func_800535D4(s32, s32, void *, u8 *, u16);
 extern void func_80051D64(s32, s32);
-extern s32 func_80055028(void);
 // _bzero comes from global.h (include/229E0.h).
 
 // Shapes this function needs to compile to the retail code:
@@ -1097,8 +1073,6 @@ void Fragment9_UpdateSelectionPointers(void *state) {
 //@src/fragments/9/fragment9_code.c
 
 extern void func_80055948(s32);
-extern void func_80055A74(s32);
-extern void func_80055BF8(void);
 // Loads the image of each of the six entries (func_8FB02454) and whether its message
 // state has bit 31 of its flags clear (func_8FB02494), then resets the selection.
 void func_8FB02560(unk_D_8FB03DF8 *state) {
@@ -1287,7 +1261,6 @@ void func_8FB029B4(void *arg0) {
     Fragment9_UpdateSelectionPointers(arg0);
 }
 
-extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8006461C(u8);
 void func_8FB02A10(void *arg0, s32 arg1) {
     s32 pad[3]; // FAKE
@@ -1448,10 +1421,6 @@ void func_8FB03164(void *arg0) {
 }
 
 extern const char D_8FB03B2C[];
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(Gfx **, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_80008648(void);
 extern void func_8FB02A10(void *, s32);
 void func_8FB031E0(void *arg0) {
     s32 var_s0;
@@ -1477,7 +1446,6 @@ void func_8FB031E0(void *arg0) {
     func_80008648();
 }
 
-void func_80064D28(void);
 
 void func_8FB032C4(s32 arg0, s32 arg1) {
     if ((*(s32 *)((u8 *)(&D_8FB03DF8) + (0x40))) != 2) {
@@ -1489,15 +1457,7 @@ void func_8FB032C4(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_800060F4(s32, s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
 extern void func_8004C4B0(s32);
-extern s32 func_80047588(s32, s32);
-extern void func_80008514(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 void func_8FB03328(s32 arg0, s32 arg1) {
     s32 sp24;
     func_800060F4(0xF, 2);
@@ -1516,8 +1476,6 @@ void func_8FB03328(s32 arg0, s32 arg1) {
     StageFade_StartFromOpaque(0x10);
 }
 
-extern void Gfx_FreeDisplayListBuffers();
-extern void func_80008574();
 extern void func_80047610();
 extern void func_8004C398();
 
@@ -1530,8 +1488,6 @@ void func_8FB033F0(s32 arg0, s32 arg1) {
 
 extern void func_8FB032C4(s32, s32);
 extern void func_8FB03328(s32, s32);
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
 s32 fragment9_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x52504D45);
     func_8FB03328(arg0, arg1);

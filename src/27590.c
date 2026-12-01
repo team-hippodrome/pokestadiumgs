@@ -1,11 +1,11 @@
 #include "229E0.h"
 #include "27590.h"
+#include "186C0.h"
 
 
 // Sounds per bank, summed by Audio_BuildAndDispatchSoundEvent.
 const u8 D_800A3990[] = { 8, 15, 18, 12, 8, 11, 13, 6, 26, 12, 12, 7, 25 };
 
-extern u32 func_800194A0(void);
 
 
 extern AudioTuneRecord_80026990 D_800918DC[];
@@ -331,8 +331,6 @@ void func_800277F0(u16 resource_id, void *context) {
 }
 
 extern void func_80027BD4(u16, u8, ResourceContext_80027774 *); /* linker alias of Audio_BuildAndDispatchSoundEvent; u8 2nd param = in-place narrowing */
-extern void func_80027E30(void);
-extern void func_80027F4C(void);
 
 /* include/229E0.h declares func_8002781C variadic so func_800277C4's
  * two-argument call leaves a2 untouched (retail does the same). IDO accepts

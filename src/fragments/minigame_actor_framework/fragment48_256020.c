@@ -28,7 +28,6 @@ f64 func_87C00090(f64 arg0, f64 arg1, f64 arg4) {
     return arg1;
 }
 
-extern f64 fragment48_main(f64);
 void func_87C000E4(f64 arg0, f64 arg1) {
     fragment48_main(fragment48_main(arg1) - fragment48_main(arg0));
 }
@@ -179,7 +178,6 @@ void *func_87C004C4(void *arg0, void *arg1, void *arg2) {
     return arg0;
 }
 
-extern void func_87C00BC8();
 void func_87C00628(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp18[8];
     func_87C00BC8(sp18, arg2);
@@ -211,7 +209,6 @@ f64 func_87C006F0(void *arg0, void *arg1) {
 }
 
 extern void * func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
-extern void * func_87C002A8(void *arg0, void *arg1, f64 arg2);
 void *func_87C00718(void *arg0, void *arg1, f64 arg2) {
     f64 length = func_87C00664(arg1);
     if (D_87C03DB0 < length) {
@@ -326,7 +323,6 @@ void *func_87C00B94(void *arg0, void *arg1) {
     return arg0;
 }
 
-extern void* func_87C00AE4(void*, void*); extern void *func_87C00B94(void *, void *);
 void func_87C00BC8(void *arg0, void *arg1) {
     func_87C00AE4(arg0, func_87C00B94(arg0, arg1));
 }
@@ -344,8 +340,6 @@ void* func_87C00BF4(void* arg0, void* arg1, f64 arg2) {
     return arg0;
 }
 
-extern void *func_87C00718(void *, void *, f64);
-extern void* func_87C00BF4(void *, void *, f64);
 void *func_87C00C80(void *arg0, void *arg1) {
     typedef struct { f64 x; f64 y; f64 z; } V3;
     typedef struct { f64 x; f64 y; f64 z; f64 w; } V4;
@@ -402,7 +396,6 @@ f64 MathUtil_Atan2d_fragment48(f64 arg0, f64 arg1) {
 }
 /* mkdraft:MathUtil_Atan2d_fragment48 end */
 
-extern f64 MathUtil_Atan2d_fragment48(f64, f64);
 f64 func_87C00F9C(f64 arg0) {
     f64 root;
     f64 abs_value;
@@ -424,8 +417,6 @@ f64 func_87C00F9C(f64 arg0) {
     return D_87C03DE8;
 }
 
-extern f64 func_87C00F9C(f64);
-extern void* func_87C00BF4(void *, void *, f64);
 void func_87C01048(void *arg0, void *arg1, void *arg2, f64 arg3) {
     typedef struct { f64 x; f64 y; f64 z; } V;
     V cross;
@@ -435,7 +426,6 @@ void func_87C01048(void *arg0, void *arg1, void *arg2, f64 arg3) {
     func_87C00BF4(arg0, &cross, (-angle) * arg3);
   }
 
-extern void func_87C01048(void *, void *, void *, f64);
 void func_87C010AC(void *arg0, void *arg1, void *arg2) {
     func_87C01048(arg0, arg1, arg2, 1.0);
 }

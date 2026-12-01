@@ -32,7 +32,6 @@ void func_87C021A4(u8 *arg0, s32 arg1, u8 *arg2) {
     func_87C00198(arg2, arg2, arg0 + 0x20);
 }
 
-extern f64 func_87C022A0(void *, void *, void *, f64, f64, f64, f64);
 f64 func_87C021FC(u8 *arg0, u8 *arg1, u8 *arg2, f64 arg4, f64 arg6, f64 arg8) {
     f64 temp[7];
     f64 temp_fv0;
@@ -46,9 +45,6 @@ f64 func_87C021FC(u8 *arg0, u8 *arg1, u8 *arg2, f64 arg4, f64 arg6, f64 arg8) {
     return 0.0;
 }
 
-extern void *func_87C002A8(void *, void *, f64);
-extern void *func_87C00718(void *, void *, f64);
-extern void func_87C00628(s32, s32, s32);
 // FAKE: func_87C00438 is defined as returning void in fragment48_256020.c; this
 // local prototype overrides it because the call site here consumes an f64 result.
 extern f64 func_87C00438(void *, void *, void *, void *);
@@ -124,7 +120,6 @@ void func_87C02594(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_87C025FC begin */
-extern void func_87C00628(s32, s32, s32);
 
 
 f64 func_87C025FC(u8 *arg0, u8 *arg1, u8 *arg2) {
@@ -161,8 +156,6 @@ f64 func_87C02690(u8 *arg0, u8 *arg1, f64 arg2, u8 *arg3, u8 *arg4, f64 arg5) {
             arg5);
 }
 
-extern void *func_87C00718(void *, void *, f64);
-extern void *func_87C002A8(void *, void *, f64);
 f64 func_87C02764(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, f64 arg4, f64 arg6, f64 arg8) {
     f64 result;
     f64 var_spE8[3];
@@ -195,7 +188,6 @@ void* func_87C0288C(void* arg0, f64* arg1, f64* arg2, f64* arg3) {
                         (arg2[2] + (arg3[0] - arg3[1]) * arg1[0] * arg1[1]) / arg3[2]);
 }
 
-extern void *func_87C002A8(void *, void *, f64);
 
 
 void func_87C02924(f64 *arg0, f64 *arg1, f64 *arg2, f64 *arg3, f64 arg4) {
@@ -232,7 +224,6 @@ void func_87C02924(f64 *arg0, f64 *arg1, f64 *arg2, f64 *arg3, f64 arg4) {
     arg0[2] = (var_sp30[2] + ((var_sp48[2] + var_sp48[2]) + (var_sp78[2] + (var_sp60[2] + var_sp60[2])))) / 6.0;
 }
 
-extern void func_87C00628(s32, s32, s32);
 
 
 void func_87C02ADC(u8 *arg0, u8 *arg1, f64 arg2) {
@@ -257,7 +248,6 @@ void func_87C02ADC(u8 *arg0, u8 *arg1, f64 arg2) {
     func_87C02538(arg0);
 }
 
-extern void func_87C00628(s32, s32, s32);
 void func_87C02C30(u8 *arg0, void *arg1, void *arg2) {
     f64 var_spA8[3];
     f64 var_sp90[3];

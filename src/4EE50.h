@@ -17,4 +17,8 @@ u16 func_8004EB38(u16 *arg0);
 s32 func_8004EB40(u16 *arg0);
 s32 func_8004EB58(s32 arg0, s32 arg1);
 
+
+void func_8004E748(s32 arg0);
+s32 func_8004EB1C(s32 value);
+
 #endif // _4EE50_H_

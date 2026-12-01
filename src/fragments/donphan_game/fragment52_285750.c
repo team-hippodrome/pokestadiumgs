@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment52.h"
+#include "dp_intro.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "38A00.h"
 
 
 extern void *D_86416C00;
@@ -38,7 +41,6 @@ void func_86407330(f32 a, f32 b, f32 c, f32 d, f32 e, f32 g) {
 
 extern f32 D_80088E50[];
 extern u16 D_80094904;
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 
 // Mode 2 advances once per frame; all modes apply the two camera triplets.
 s32 func_864073B0(s32 arg0, void *arg1) {
@@ -84,9 +86,7 @@ s32 func_864073B0(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_86407610 begin */
-extern s32 func_80001FF0(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
-extern void func_87F0455C(void);
 
 
 void func_86407610(void) {
@@ -109,7 +109,6 @@ void func_86407610(void) {
 
 
 extern void *D_80087208;
-extern void func_87F04894(void);
 void func_864079AC(void) {
     if (*(u16 *)((u8 *)D_80087208 + 8) & 0x10) {
         // karodo: both arms clear the same controller bit.
@@ -124,8 +123,6 @@ void func_864079AC(void) {
     }
 }
 
-extern void func_87F05204(s32 *);
-extern void func_87F09040();
 extern u8 D_800D0510;
 extern void *D_86416C00;
 void func_86407A54(void) {

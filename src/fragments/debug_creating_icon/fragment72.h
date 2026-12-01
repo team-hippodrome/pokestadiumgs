@@ -62,4 +62,9 @@ s32 func_8F401C30(s32 arg0);
 void func_8F401D88(void);
 s32 fragment72_main(s32 arg0, s32 arg1);
 
+
+void func_8F4001CC(void);
+void func_8F400EE0(s32 arg0, s32 arg1);
+void func_8F4015FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+
 #endif // _FRAGMENT72_H_

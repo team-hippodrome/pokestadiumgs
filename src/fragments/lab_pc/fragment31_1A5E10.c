@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
 
 
 // func_882009D4 uses these count/capacity/data/changed fields at a 12-byte stride.
@@ -10,9 +11,7 @@ extern u8 D_8800EF50[];
 extern Gfx *D_800D0510;
 extern u8 D_88234630[];
 extern void *D_882345F4;
-extern void func_8004972C(s32, s32, s32, s32);
 extern void *func_8820137C(void *);
-extern void func_882158E4(s16, s16, s8 *);
 
 void LabPC_DrawRecordTransferHighlights(void) {
     s32 i;

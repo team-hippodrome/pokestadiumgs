@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "641E0.h"
+extern void _bzero(s32 *, s32);
+extern void _bzero(s32 *, s32);
 
 
 void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
@@ -20,10 +25,6 @@ void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
 }
 
-extern u8 func_80063804(u8);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern s16 func_8AF01530(s16);
 // Lists in D_8AF33DC0, terminated by -1, every species from func_80063804(1)
 // through func_80063804(251) whose first or second type (func_8006397C,
 // func_800639C0) maps through func_8AF01530 to arg0; D_8AF340BC counts them.
@@ -84,11 +85,8 @@ extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC05ED4(s32, s32, s32);
 extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC0651C(void *, s16, s16, s16, s16);
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
 extern void func_8AF02DA4(s32, s32);
 extern void func_8004C594(s32, s16);
-extern void _bzero(s32 *, s32);
 
 
 void func_8AF169A4(void) {
@@ -241,12 +239,6 @@ s32 func_8AF16EB0(u8 arg0) {
 }
 
 /* mkdraft:func_8AF16EF0 begin */
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
-extern void _bzero(s32 *, s32);
-extern u8 func_80062D98(u8);
-extern s16 func_8AF01530(s16);
-extern s32 func_8AF16EB0(u8);
 
 
 void func_8AF16EF0(s16 arg0) {
@@ -339,7 +331,6 @@ void func_8AF171D8(s32 arg0) {
     func_8004C594(2, D_8AF34800);
 }
 
-extern void _bzero(s32 *, s32);
 
 void func_8AF1722C(void) {
     D_8AF347F4 = 0;

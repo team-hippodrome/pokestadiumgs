@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment17.h"
+#include "4F800.h"
+#include "517E0.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 /* mkdraft:Fragment17_OptionColorCallback begin */
 
@@ -147,7 +151,6 @@ s32 func_82205E04(s32 mode, void *state) {
 
 /* mkdraft:func_82205F2C begin */
 
-extern void func_800504BC(s16 *);
 extern void func_8220510C(void *, s32, s16, s16);
 extern void func_822056C0(void *, s32, s16, s16, s32);
 
@@ -334,9 +337,7 @@ s32 func_82206400(s32 arg0, void *arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern s32 func_8004C990(s32, s32);
 extern s32 func_80050640(u8 *);
-extern s32 func_8004D1FC(u8 *);
 
 
 s32 func_822064DC(s32 arg0, void *arg1) {
@@ -424,8 +425,6 @@ static F17SceneHeader sSceneHeader[1] = { 0 };
 static s32 sSceneValue[1] = { 0 };
 static F17ScenePair sScenePair[1] = { 0 };
 
-extern void _bzero(void *, s32);
-extern s32 func_80054CC4(u8 *, u8 *);
 
 // Clears the scene record, then stores arg0 and arg1/arg2. +0x10 stays zero when
 // both arg1 and arg2 are set.

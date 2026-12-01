@@ -1,44 +1,22 @@
 #include "global.h"
 #include "69F70.h"
+#include "3280.h"
+#include "65820.h"
+#include "6AA80.h"
+#include "26CC0.h"
+#include "35D60.h"
 
 
 extern SceneConfig69900 D_8009DF40;
-extern SceneContext69900 *BattleScene_ResetParticipantModelFlags(s32);
-extern s32 func_8006A3B8(u16);
-extern s32 func_8006A444(s32);
-extern s32 func_8006A3E0(void);
-extern s32 func_8006A424(void);
-extern s32 func_8006A388(void);
-extern s32 func_8006AB8C(u16, s32, s32);
-extern s16 func_80064CC4(void);
-extern s32 func_8006ABD8(void *);
-extern s32 func_8006AC28(s32);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void *func_8006C58C(void);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-extern s32 func_8006AC4C(s32);
-extern s32 func_8006ACCC(s32);
-extern s32 func_8006AC70(void);
-extern s32 func_8006AD10(u16, s32, s32);
-extern s32 func_8006AE90(s32);
-extern s32 func_8006B0B8(void);
-extern void *func_8006BAC4(void);
-extern s32 func_8006AEB4(void);
-extern void func_80026938(u16);
 extern void func_800355E4(s32);
-extern void *func_8006C664(void);
 extern void *func_8006C644(void);
 extern s32 func_8006A328(u16);
 extern s32 func_8006A2F8(u16);
 extern s32 func_8006A2EC(void);
-extern s32 Game_SetState(s32);
 
-extern u8 D_81600000[];
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
 void func_80069370(void) {
@@ -139,8 +117,6 @@ s32 func_80069750(s32 arg0) {
 }
 
 /* mkdraft:func_800697B8 begin */
-extern s32 Audio_SetModeBlocking(s32, s32, s32);
-extern s32 func_8006A388(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_82900000;
 extern u8 D_82E00000;
@@ -169,7 +145,6 @@ s32 func_800697B8(void) {
 /* mkdraft:func_800697B8 end */
 
 extern s32 func_800354B4(s32, s32, s32);
-extern s32 func_8006A388(void);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_87F00000;
@@ -188,38 +163,12 @@ void func_80069868(void) {
 }
 
 extern SceneConfig69900 D_8009DF50;
-extern SceneContext69900 *BattleScene_ResetParticipantModelFlags(s32);
-extern s32 func_8006A3B8(u16);
-extern s32 func_8006A444(s32);
-extern s32 func_8006A3E0(void);
-extern s32 func_8006A424(void);
-extern s32 func_8006A388(void);
-extern s32 func_8006AB8C(u16, s32, s32);
-extern s32 func_8006ABD8(void *);
-extern s32 func_8006AC28(s32);
-extern s32 func_8006AE90(s32);
 extern s32 func_8006A2EC(void);
-extern void func_80026938(u16);
-extern s32 func_8006A48C(void);
-extern s32 func_8006A51C(s32);
-extern s32 func_8006AC70(void);
-extern s32 func_8006AEB4(void);
 extern void *func_8006C58C(void);
-extern void *func_8006BAC4(void);
 extern void *func_8006C644(void);
-extern void *func_8006C664(void);
-extern void *func_8006B928(void);
-extern s32 func_80069750(s32);
-extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_800355E4(s32);
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern s32 Game_SetState(s32);
-extern u8 D_81600000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
 extern u8 fragment15_ROM_START[];
 extern u8 fragment27_ROM_START[];
 

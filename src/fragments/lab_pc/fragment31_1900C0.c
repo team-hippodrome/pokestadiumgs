@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment31.h"
+#include "3280.h"
+#include "43700.h"
+#include "4C2E0.h"
+#include "585D0.h"
+#include "65820.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3EA20.h"
 
 
 extern s32 func_80055948(s32);
@@ -12,26 +20,17 @@ extern s32 func_800476FC(s32 *, s32);
 extern s32 func_80047738(s32, s32, s32, s32);
 extern void func_8005487C(Quad8821CE40 *);
 extern s32 func_80041C98(s32);
-extern void func_88004014(void);
 extern void func_88200020(s32);
-extern s32 main_pool_push_state(s32);
-extern s32 func_8800005C(void);
-extern s32 func_8005ED78(s8);
-extern void *ModelPreview_Create(void *, s32, s32);
-extern s32 func_80042D54(u8 *, s32);
-extern s32 func_80042FBC(void *, s32);
 extern void func_800371B4(s32, s32, s32, s32, s32);
 extern s32 func_8003F2C4(void *, s32, s32);
 
 extern s32 D_88234568;
 extern s32 D_8823457C;
 extern Quad800548C4 D_88234588;
-extern s32 D_882345C8;
 extern void *D_80128C64;
 extern s32 D_8800ECC0;
 extern s32 D_8800ECC4;
 extern s32 D_8800ECC8;
-extern s32 D_8800ECD8;
 extern s32 D_8800ECDC;
 extern s32 D_8800ECF0;
 extern s32 D_8800ECF4;
@@ -156,13 +155,7 @@ void func_8821D308(void) {
 }
 
 extern u8 *D_88234564;
-extern s32 ModelAnim_IsFinished(void *);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern f32 func_8004B888(s32);
-extern s32 func_80043678(void *);
 extern void func_800088DC(void);
-extern void func_88212EA0(void);
-extern void func_88004180(void);
 extern void func_80008648(void);
 void func_8821D3FC(void) {
     u8 *anim;
@@ -202,9 +195,7 @@ void func_8821D3FC(void) {
 }
 
 /* mkdraft:func_8821D550 begin */
-extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 
 void func_8821D550(void) {
     u32 count;
@@ -222,9 +213,6 @@ void func_8821D550(void) {
 }
 /* mkdraft:func_8821D550 end */
 
-extern s8 D_8800EF40;
-extern void func_80064D28(void);
-extern void func_880040D4(void);
 void func_8821D64C(void) {
     while (D_88234560 != 6) {
         if (D_8800EF40 == -1) {
@@ -256,9 +244,7 @@ void func_8821D64C(void) {
 }
 
 /* mkdraft:func_8821D74C begin */
-extern s32 func_80001FF0(void);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_80064D28(void);
 
 void func_8821D74C(void) {
     u32 count;

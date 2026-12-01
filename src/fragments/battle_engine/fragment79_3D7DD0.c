@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 typedef struct S1_unk_D_843C2C00_064 S1_unk_D_843C2C00_064;
 typedef struct S1_unk_D_843C3508 S1_unk_D_843C3508;
@@ -162,8 +163,6 @@ void BattleAnim_SixSlotTrail_Spawn(s16 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
     }
 }
 
-extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32*, f32*, f32*);
-extern void func_80070C14(f32*, f32*, f32*);
 
 void BattleAnim_SixSlotTrail_ComputeCameraRelativeOffset(s32 arg0, f32* arg1, f32* arg2, f32* arg3, f32 arg4, UNUSED f32 arg5, UNUSED f32 arg6,
                    UNUSED f32 arg7) {
@@ -339,7 +338,6 @@ Gfx* BattleAnim_SixSlotTrail_LoadTextures(Gfx* arg0, S1_unk_D_843C3508* arg1) {
 }
 
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetCombineMode(Gfx *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Builds and draws each active six-slot trail: 40 vertices from the 20 points (offsets from
 // BattleAnim_SixSlotTrail_ComputeRotatedOffset in mode 0, the camera-relative variant in mode
 // 1), then the D_84187DD0 render state, combiner, prim/env colors, textures and segments.

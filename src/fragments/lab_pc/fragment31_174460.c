@@ -1,11 +1,12 @@
 #include "global.h"
 #include "fragment31.h"
+#include "641E0.h"
+#include "C180.h"
+extern void _bzero(void *, s32);
 
 
-extern s32 func_80063754();
 extern s16 func_88A00248(void *, s32 *, u8 **, void *, s32, s8);
 extern void _bcopy(void *, void *, s32);
-extern void _bzero(void *, s32);
 extern s8 D_88006868;
 extern s16 D_882345F0;
 extern s32 D_88A01C30;
@@ -128,7 +129,6 @@ void func_88201420(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_88201420(s32, s32);
 void func_88201608(s32 arg0) {
     func_88201420(arg0, 1);
 }
@@ -178,7 +178,6 @@ void func_88201628(u8 *arg0, u8 *arg1)
 }
 
 /* mkdraft:func_8820172C begin */
-extern s32 func_88204050(void);
 extern void func_88203BE4(void *, void *, s8);
 extern void *func_8820137C(void *arg0);
 extern u8 D_88234630[];
@@ -212,9 +211,6 @@ void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2) {
 }
 /* mkdraft:func_8820172C end */
 
-extern void _bzero(void *, s32);
-extern s32 func_80063754();
-extern void func_88201420(s32, s32);
 extern u8 D_88234630[];
 
 // 0x76-byte Lab PC storage entry; the shift loop copies whole entries and
@@ -277,9 +273,7 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
     *(void **)arg0 = arg1;
 }
 
-extern void func_88201628(u8 *, u8 *);
 extern u8 D_88234630[];
-extern s32 func_80063754();
 extern void * func_8820137C(void *arg0);
 void func_88201A74(u8 *a, u8 *b) {
     u8 **listA;
@@ -426,7 +420,6 @@ s32 func_88201F0C(void) {
     return 1;
 }
 
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern s8 D_8800686D[];
 s32 func_88201F7C(void *arg0) {
     s32 result = 1;

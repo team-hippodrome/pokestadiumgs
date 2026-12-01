@@ -1,12 +1,11 @@
 #include "global.h"
 #include "fragment50.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "36300.h"
 
 
 extern u8 *D_8620E198;
 extern SceneDirectionChoice D_86208F28[5];
-extern f32 func_87D005E8(f32 *, f32 *, f32 *);
-extern u32 func_8003570C(void);
-extern f32 func_87D0059C(f32 *, f32 *);
 
 
 void func_86206790(f32 *arg0, f32 *arg1, s32 *arg2, s32 *arg3) {

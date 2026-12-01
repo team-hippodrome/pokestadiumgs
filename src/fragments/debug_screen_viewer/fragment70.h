@@ -18,4 +18,7 @@ s32 func_8F200588(s32 arg0);
 void func_8F20063C(void);
 s32 fragment70_main(s32 arg0, s32 arg1);
 
+
+s32 func_8F200494(void);
+
 #endif // _FRAGMENT70_H_

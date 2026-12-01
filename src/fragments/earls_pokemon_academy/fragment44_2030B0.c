@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment44.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_8AF14E40 begin */
@@ -21,8 +25,6 @@ void func_8AF14E40(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u32 arg4) {
 }
 /* mkdraft:func_8AF14E40 end */
 
-extern s16 Trade_GetSelectedBox(s16);
-extern u8 func_80063550(u8, u8);
 // Fills D_8AF337E8[attacker][defender] for the 17 type slots. Trade_GetSelectedBox
 // maps a slot to a type id, and func_80063550 looks up the attacker/defender
 // pair in the type matchup triples at D_80097E90.
@@ -67,10 +69,6 @@ void func_8AF15120(u8 arg0) {
     }
 }
 
-extern void _bzero(void *, s32);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern s16 func_8AF01530(s16);
 void func_8AF152A8(void) {
     s32 i;
     s16 a;
@@ -85,7 +83,6 @@ void func_8AF152A8(void) {
     }
 }
 
-extern s32 func_8004D1FC(u8 *);
 void func_8AF15384(u8 arg0) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0xF0A7008, 0);
@@ -137,8 +134,6 @@ extern void func_8AC00738(void);
 extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_8AC043A8(s32, s32, s32);
 extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF0A3A8(s32, s32, s16);
-extern void func_8AF15584(s16, s16, s16);
 
 
 void func_8AF15670(s32 arg0)
@@ -233,9 +228,6 @@ extern void func_8AC00738(void);
 extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_8AC043A8(s32, s32, s32);
 extern void func_8AC043E0(s32, s32, s32);
-extern void func_8AF0A3A8(s32, s32, s16);
-extern void func_8AF14E40(s16, s16, s16, s16, u32);
-extern void func_8AF15954(s16, s16, s16);
 extern s32 D_8AF2BDC4;
 
 
@@ -295,8 +287,6 @@ void func_8AF15AD8(s32 arg0) {
     D_8AF33DB8 = ((s16 *) ((u8 *) &D_8AF33DB0 + 8))[0] + 1;
 }
 
-extern void func_8AF15670(s32);
-extern void func_8AF15AD8(s32);
 s32 func_8AF15E80(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
         switch (D_8AF33C78) {                       /* irregular */
@@ -353,10 +343,6 @@ extern void func_8AC007FC(void);
 extern void func_8AC062A4(void *, u16);
 extern void func_8AC06328(void *, u16);
 extern void func_8AF00130(s32);
-extern void func_8AF15120(u8);
-extern void func_8AF16774(u8);
-extern void func_8AF16878(u8, u8);
-extern void func_8AF16EF0(s16);
 
 // D_8AF263C0 holds &D_8AF2A590, the per-frame copy of ControllerState D_80087200 that
 // func_8AF0007C takes (asm/us/data/fragments/44/fragment44_data.data.s holds the

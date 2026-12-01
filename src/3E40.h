@@ -27,4 +27,9 @@ void func_800034E4(Gfx **dlist);
 void Util_Memclear(u64 *dest, u32 size);
 s32 Util_CheckStubMemArea(u64 *ptr);
 
+
+u32 func_80003240(u32 arg0);
+void * Util_Malloc(s32 arg0);
+void Util_Free(s32 arg0);
+
 #endif // _3E40_H_

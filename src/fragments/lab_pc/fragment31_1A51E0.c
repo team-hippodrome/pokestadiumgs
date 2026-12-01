@@ -1,11 +1,10 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
 
 
 extern void *D_8800EF54;
-extern s16 D_8800EF58;
 extern Gfx *D_800D0510;
-extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, void *);
 
 void LabPC_DrawCrossColumnListMoveHighlights(void) {

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "3280.h"
 
 
 void func_84105CA0(u8 *arg0) {}
@@ -26,7 +27,6 @@ void func_84105CF0(void) {
 
 void func_84105CF8(u8 *arg0) {}
 
-extern u8 *main_pool_alloc(s32, s32);
 void func_84105D00(void) {
     D_84190150 = main_pool_alloc(0x300, 0);
     _bzero(D_84190150, 0x300);
@@ -81,7 +81,6 @@ void func_84105E20(u8 *arg0)
   *((s8 *) (((u8 *) arg0) + 6)) = ((s8) (*((s8 *) (((u8 *) arg0) + 7)))) & 0xFF;
 }
 
-extern void func_84105E20(u8 *);
 void func_84105E3C(void) {
     u8 *ptr = D_84190150;
     s32 i = 0;
@@ -583,9 +582,6 @@ extern s32 func_8411E46C(s32 arg0, s32 arg1);
 extern s32 func_8411E580(s32 arg0, s32 arg1);
 extern s32 func_8411ED40(s32 arg0, s32 arg1);
 extern u32 func_8411EE54(u8 *arg0);
-extern s32 func_8411EE5C(u8 *arg0);
-extern s32 func_8411EE64(u8 *arg0);
-extern s32 func_8411EE6C(u8 *arg0);
 
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
@@ -756,9 +752,6 @@ s32 func_84107948(u8 *arg0) {
     return 0;
 }
 
-extern void func_841072BC();
-extern s32 func_8411E21C(u8 *arg0);
-extern s32 func_8411E224(u8 *arg0);
 extern s32 func_8411E244(u8 *arg0, s32 arg1);
 
 // Queries an id for arg0 and dispatches it through func_841072BC. The record

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "74020.h"
+extern void _bzero(void *dst, s32 size);
 
 
 u8 func_80073420(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
@@ -151,7 +152,6 @@ s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2)
 
 }
 
-extern void _bzero(void *dst, s32 size);
 s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2);
 
 s32 func_80073828(s8 *str1, s8 *str2) {

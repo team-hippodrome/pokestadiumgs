@@ -35,4 +35,10 @@ s32 func_83503678(s32 arg0);
 void func_835038BC(void);
 s32 func_83503918(s32 arg0, void *arg1);
 
+
+void func_83502BFC(void);
+void func_83502EF0(void);
+void func_83503048(void);
+void func_835034A8(void);
+
 #endif // _FRAGMENT1_H_

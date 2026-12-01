@@ -77,4 +77,15 @@ void func_80062BD4(void *arg0, s32 arg1, s32 arg2);
 s32 func_80062C18(s32 arg0);
 void func_80062C30(u8 *arg0);
 
+
+u32 Pokemon_CalculateStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16 dvs);
+u16 Pokemon_LevelFromExp(s32 species, s32 experience);
+s32 Species_ToInternalIndex(s32 index);
+s32 func_80062008(s32 index);
+s32 func_80062030(s32 value);
+void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port);
+void Pokemon_ValidateMovesForGbPort(void *record, u8 port);
+void func_80062978(void *record, s32 mode);
+s32 func_80062C24(s32 arg0);
+
 #endif // _615D0_H_

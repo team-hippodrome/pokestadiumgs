@@ -1,8 +1,9 @@
 #include "global.h"
 #include "fragment64.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 
-extern void func_8004C8C0(s32);
 void func_87F061D0(void) {
     func_8004C8C0(429);
 }
@@ -17,9 +18,6 @@ void func_87F061F0(void) {
 
 
 /* mkdraft:func_87F06240 begin */
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
-extern s32 func_8004D1FC(u8 *arg0);
 
 
 void func_87F06240(s16 x, s16 y, f32 scaleX, f32 scaleY, s32 digit) {

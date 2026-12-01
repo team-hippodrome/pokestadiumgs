@@ -141,4 +141,22 @@ void func_8690DC88(void);
 void func_8690DF18(void);
 void func_8690DF90(s32 arg0, s32 arg1);
 
+
+s32 func_869004AC(s32 arg0, u8 *arg1);
+s32 func_86900698(s32 arg0, u8 *arg1);
+void func_869015F0(s32 arg0);
+s32 func_869053B4(s32 arg0);
+void func_8690AD3C(s32 arg0);
+s32 func_8690C20C(s32 arg0);
+void func_8690C7F0(s32 arg0);
+void func_8690CF8C(s32 arg0);
+
+
+extern s32 D_8690E11C;
+extern s32 D_8690E120;
+extern u8 D_8691A2A0[];
+extern s32 D_8691A424;
+extern s32 D_8691AB68[4];
+extern u8 *D_8691AD58;
+
 #endif // _FRAGMENT59_H_

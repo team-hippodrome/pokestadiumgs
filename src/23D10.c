@@ -1,8 +1,8 @@
 #include "229E0.h"
 #include "23D10.h"
+#include "26CC0.h"
 
 
-extern s32 func_800265B0(u32 arg0, s32 arg1);
 
 extern void func_80025294();
 // Passes 0x66 or 0x65 to func_80025294 for arg0 0 or 1. For arg0 340 it reads

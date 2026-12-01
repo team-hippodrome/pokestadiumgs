@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment35.h"
+#include "4CC20.h"
 
 
 extern u8 *D_88601890;
@@ -47,8 +48,6 @@ s32 func_886000F0(u16 species) {
     return result;
 }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 void func_88600170(s32 x, s32 y, s8 type) {
     s32 texture_index;
 

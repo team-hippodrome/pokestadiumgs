@@ -1,15 +1,15 @@
 #include "global.h"
 #include "fragment52.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "36300.h"
+#include "3EA20.h"
 
 
 /* mkdraft:func_86406EF0 begin */
 extern u8 *D_86416C00;
 extern u8 *D_87F119DC;
-extern u32 func_8003570C(void);
 extern void func_8003F210(void *, s32);
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
-extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(s32, u8, void *);
 
 
@@ -52,8 +52,6 @@ void func_86407034(void) {
 }
 
 extern u8 *func_87F025B8(void *, void *);
-extern void func_87F06430(void *, s32);
-extern void func_86406EF0();
 void func_8640708C(void) {
     s32 i;
     u8 *node;

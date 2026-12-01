@@ -1,12 +1,9 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3280.h"
 
 
 extern void func_87F09120(Gfx **, u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_87F09504(Gfx **, u8 *, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 main_pool_get_available(void);
-extern s32 main_pool_alloc(s32, s32);
-extern void main_pool_try_free(void *);
 s32 func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s32 arg5) {
     s32 i;
     F64Image *img;
@@ -145,7 +142,6 @@ void func_87F088EC(Vtx *vtx, f32 s, f32 t, f32 x_offset, f32 y_offset, f32 scale
     vtx->n.a = 0xFF;
 }
 
-extern s32 main_pool_alloc(s32, s32);
 s32 func_87F08A94(unk_func_87F08A94 *arg0, u16 *arg1) {
     Vtx *var_s1;
     s32 var_s2;
@@ -226,7 +222,6 @@ void func_87F08C68(s8 *arg0, void *arg1)
 }
 /* mkdraft:func_87F08C68 end */
 
-extern void func_87F08C68(s8 *, void *);
 
 s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5) {
     volatile Func87F08D6C_Local local;
@@ -244,7 +239,6 @@ s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5) 
     return result;
 }
 
-extern s32 func_87F08D6C(void *, s32, f32, f32, s32, s32);
 s32 func_87F08DF8(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
     return func_87F08D6C(arg0, 0, arg1, arg2, arg3, 1);
 }

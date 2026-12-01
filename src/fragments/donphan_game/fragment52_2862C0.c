@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment52.h"
+#include "44E70.h"
+#include "36300.h"
+#include "4CC20.h"
 
 
 void func_86407E00(u8 *arg0, f32 arg1, f32 arg2) {
@@ -130,15 +133,10 @@ void func_8640826C(void) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern u32 func_8003570C(void);
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_8004D1FC(void *);
 // Defined without parameters in fragment64; this caller passes the display
 // list it just queued, which is what keeps the address in a0 across the call.
 extern void func_87F061F0(u32);
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F0CB68(void);
 

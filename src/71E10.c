@@ -1,5 +1,6 @@
 #include "global.h"
 #include "71E10.h"
+#include "728D0.h"
 
 
 s32 func_80071210(u8 *arg0) { return arg0 ? ((*(u32 *)(arg0 + 0x40) << 1) >> 31) : 0; }
@@ -12,7 +13,6 @@ s32 func_80071250(u8 *arg0) {
     return value > 0 && value < 5;
 }
 
-extern s32 func_80071CD0(s32, s32);
 
 s32 func_8007126C(s32 arg0, s32 arg1, s32 arg2) {
     if (arg1 >= 0xFB) {

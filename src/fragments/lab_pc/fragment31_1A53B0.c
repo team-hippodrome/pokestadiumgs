@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment31.h"
+#include "C180.h"
+#include "47580.h"
 
 
 typedef struct LabPCListExchangeMotion {
@@ -12,8 +14,6 @@ typedef struct LabPCListExchangeMotion {
 
 extern void *D_8800EF54;
 extern Gfx *D_800D0510;
-extern s16 D_8800EF58;
-extern void func_8004972C(s32, s32, s32, s32);
 extern void func_8820AAD0(s16, s16, void *);
 
 void LabPC_DrawListFadeHighlights(void) {
@@ -86,9 +86,6 @@ void LabPC_SetListExchangeAlphaCompare(u8 alpha) {
 
 extern u8 D_8800EF50[];
 extern s8 **D_88234670[];
-extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_882129DC(s16, s16, s32);
-extern void func_88212A3C(s16, s16, u8);
 
 void LabPC_DrawListExchangeEntries(void) {
     LabPCListExchangeMotion *motion = *(LabPCListExchangeMotion **)(D_8800EF50 + 4);

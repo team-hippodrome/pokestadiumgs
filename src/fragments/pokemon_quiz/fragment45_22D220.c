@@ -1,11 +1,22 @@
 #include "global.h"
 #include "fragment45.h"
+#include "fragments/academy_shared_library/fragment43.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "3A00.h"
+#include "27590.h"
+#include "3280.h"
+#include "4EE50.h"
+#include "39C70.h"
+#include "C180.h"
+#include "dp_intro.h"
+#include "audio_cue_dispatch.h"
 
 extern void *D_80087200;
 extern void func_8AB00B78(s32);
 
 extern s32 TextLabel_DrawCallback(s32, u8 *);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern u8 *D_8AB12668[];
 extern u8 *D_8AB12678[];
 extern s32 func_8004DCFC(s32, s32);
@@ -18,30 +29,18 @@ extern void *func_8AC06D8C(void *, u32, ...);
 // Pointed to by D_8AB1129C in .data; it opens this file's .rodata.
 const char D_8AB11A00[] = "\n";
 
-extern s32 func_8004C8C0(s32);
 extern void _bzero(void *, s32);
 extern s32 func_8004DC6C(s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void *func_8004EB58(s32, s32);
 extern s32 func_80040E80(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
-extern void func_8AC06E98(void *);
 extern void func_8AB01378(void *, u16 *, s16);
 extern s32 func_8AB00548(void);
-extern void func_8AC02C80(void *, s32, s32, void *);
-extern void func_8AC06400(void *, void *);
-extern void func_8AC00DF4(void *);
 extern void func_8AB01C04(void);
 extern s32 TextNumber_DrawCallback(void *);
-extern void func_8AC033B8(void);
 
 extern void *D_8AB11D00;
 extern void *D_8AB12688;
-extern s16 D_8AB12690;
 extern u8 D_8AB16508[];
 extern s32 D_8AB12BA8;
-extern u8 D_8AB126A8[];
 
 
 void *func_8AB080A0(void) {
@@ -332,17 +331,13 @@ s32 func_8AB08C4C(void) {
     return func_8AB08C6C(0);
 }
 
-extern s32 StageContext_GetFadeMode(void);
 extern s32 func_8AB08DBC(s32);
 s32 func_8AB08C6C(s32 arg0) { s32 result = 0x13; switch (arg0) { case 0: func_8AB04AE4(); break; case 1: if (StageContext_GetFadeMode() == 0) result = func_8AB08DBC(0); break; } return result; }
 
 extern s32 func_8AB08D3C(s32);
 s32 func_8AB08CD0(s32 arg0) { s32 result = 0x15; s16 *p; p = &D_8AB16CC8; switch (arg0) { case 0: *p = 0; break; case 1: if (*p >= 0xA) func_8AB08D3C(0); *p += 1; break; } return result; }
 
-extern void StageFade_StartFromTransparent(s32);
-s32 StageContext_GetFadeMode();
 extern void func_800225C4(s32);
-s32 func_8002806C();
 
 s32 func_8AB08D3C(s32 arg0) {
     s32 sp1C;
@@ -369,16 +364,10 @@ extern s32 func_800279C4(s32);
 extern s32 func_8AB00548(void);
 extern void func_8AB00B78(s32);
 extern s32 func_8AB08F58(s32);
-extern void func_8AC063AC(void *, u16);
-extern void func_8AC06400(void *, void *);
 extern void *D_8AB11D00;
 extern void *D_8AB12688;
-extern s16 D_8AB1269C;
 extern s32 D_8AB12BA8;
 extern s32 D_8AB12CBC;
-extern s32 D_8AB12D50;
-extern s32 D_8AB12DE4;
-extern s32 D_8AB12E78;
 
 s32 func_8AB08DBC(s32 arg0) {
     u16 temp_v0; /* unused; its 0x1C home slot places result at 0x18 as in the original frame */
@@ -421,13 +410,7 @@ s32 func_8AB08DBC(s32 arg0) {
 extern s32 func_8AB090B8(s32);
 extern void func_80021ED8(s32);
 extern void func_800225C4(s32);
-extern void Geo_RenderRootNode(s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_87F005F0(f32, f32);
-extern u32 func_87F006AC(void);
-extern void func_87F006BC(void);
 extern void func_8AB00BA4();
-extern u8 D_8AB126A8[];
 s32 func_8AB08F58(s32 arg0) {
     s32 result = 0x17;
     s16 temp_v0;
@@ -464,9 +447,7 @@ s32 func_8AB08F58(s32 arg0) {
 }
 
 extern void func_8004C594(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_8AB00BA4();
-extern u8 D_8AB126A8[];
 extern void *D_8AB11D00;
 extern s32 func_8AB09A28(s32);
 
@@ -527,7 +508,6 @@ s32 func_8AB090B8(s32 mode) {
 }
 
 extern u32 D_8AB1268C;
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
 extern void func_8AB00BA4(s32, s32, s32);
 s32 func_8AB092F4(void) {
     u8 *node;
@@ -786,8 +766,6 @@ s32 func_8AB09A28(s32 arg0) {
 }
 /* mkdraft:func_8AB09A28 end */
 
-extern s16 D_8AB1269C;
-extern s32 func_80001FF0(void);
 extern s32 func_8AB09E28(s32);
 extern void func_8AB00BA4();
 extern s32 func_8AB099BC(s32 arg0);
@@ -832,7 +810,6 @@ s32 func_8AB09BD8(s32 arg0) {
 }
 
 extern u8 D_80088E50[];
-extern s32 StageContext_GetFadeMode(void);
 extern s32 func_8AB06718(s32);
 extern s32 func_8AB08DBC(s32);
 void func_8AB09DCC(void *arg0, s32 arg1) {
@@ -993,7 +970,6 @@ void func_8AB0A1A4(void) {
 
 /* mkdraft:func_8AB0A2D8 begin */
 extern s32 D_8AB13F28;
-extern void func_800226C0(s32);
 
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
@@ -1127,12 +1103,9 @@ s32 func_8AB0A2D8(s32 arg0) {
 
 /* mkdraft:func_8AB0A720 begin */
 extern void *D_8AB11D00;
-extern u8 D_8AB126A8[];
-extern void func_8004C54C(s32, s32);
 extern void func_80021ED8(s32);
 extern s32 func_8AB00618(void);
 extern void func_8AB007E0(void);
-extern void func_80027774(s32, s32);
 extern s32 func_8AB0A8D4(s32);
 
 s32 func_8AB0A720(s32 arg0) {

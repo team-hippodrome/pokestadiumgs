@@ -1,17 +1,18 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_88229AE0(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
-extern void Util_Free(s32);
 extern s32 D_880068B4;
 void func_88229B08(void) {
     Input_SetRepeatController(D_80087200);
@@ -19,12 +20,7 @@ void func_88229B08(void) {
     Util_Free(D_882348C0);
 }
 
-extern void func_800226C0(s32);
-extern void func_88004990(u8, u8);
-extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
-extern void func_8800225C(void *, s16, s16);
-extern void func_88002720(s16 *, u16, void *);
 
 void func_88229B44(void) {
     u8 *menu;
@@ -65,7 +61,6 @@ void func_88229C88(void) {
     func_8821D930((D_882348C0 + 4));
 }
 
-extern void *Util_Malloc(s32);
 extern s32 func_8004C874(s32, s32);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);

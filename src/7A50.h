@@ -24,4 +24,6 @@ s32 func_8000731C(void);
 void GfxImage_SetRenderTarget(Gfx **displayList, GfxImage *image);
 void GfxImage_FillCurrent(void *arg0, u16 arg1);
 
+
+
 #endif // _7A50_H_

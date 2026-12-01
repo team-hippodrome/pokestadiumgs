@@ -1,9 +1,11 @@
 #include "229E0.h"
 #include "290C0.h"
+#include "186C0.h"
+#include "26CC0.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "audio_cue_dispatch.h"
 
-extern void func_8002AAFC(s32);
-extern u32 func_800194A0(void);
-extern void func_800314D4(s32);
 
 // Queued event state at 0x800D1AB8, first in this file's .bss. func_8002A25C and
 // func_8002C2E0 each share one `lui $at` between constant-index accesses to it, which IDO
@@ -69,10 +71,6 @@ u8 Audio_LookupScaledRatio(u16 numerator, u16 denominator) {
 }
 
 u32 func_80028540(u8 arg0, u32 arg1) {
-    extern u8 func_80062D20(u8);
-    extern u8 func_80062D5C(u8);
-    extern u8 func_80062D98(u8);
-    extern u8 func_80063454(u8, u8, u8, s32);
 
     u8 effect;
     u8 base_power;
@@ -398,8 +396,6 @@ s32 func_80028CE8(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_80028D9C begin */
-extern s32 func_80028CE8(void *arg0, s32 arg1);
-extern void func_80028CA8(const void *sound_candidates);
 
 
 void func_80028D9C(void *arg0) {
@@ -460,17 +456,13 @@ extern u8 D_80091C14[], D_80091CB8[], D_80091CE0[], D_80091CA8[], D_80091CD8[], 
 extern u8 D_80091BBC[], D_80091BCC[], D_80091CF8[], D_80091D08[], D_80091D00[], D_80091CB0[], D_80091CE8[], D_80091CF0[];
 extern u8 D_80091C34[], D_80091C3C[], D_80091CD0[], D_80091C60[], D_80091C68[], D_80091C98[], D_80091C70[], D_80091C78[];
 extern u8 D_80091CC0[], D_80091CC8[], D_80091BDC[], D_80091C00[], D_80091BEC[];
-extern u8 D_800D1B3A;
-extern u8 D_80091AD0;
 extern u8 D_800D2698[], D_800D269A[];
 extern u8 D_80091AA0, D_80091AA4;
-extern u8 D_80091AF8;
 extern u8 D_800D26AA[];
 extern u8 D_800D1B62[];
 extern u8 D_80091A70, D_80091A74, D_80091A78;
 extern u8 D_80091AB8, D_80091ABC, D_80091AC0;
 
-extern void func_80031530(u16);
 
 void func_80028ECC(void) {
     u16 pad; // FAKE: frame slot above the flag bytes
@@ -925,13 +917,11 @@ extern u8 D_800D2620[2][7];
 extern u32 D_80091A2C;
 extern u8 D_80091A34;
 extern u8 D_80091AFC;
-extern u8 D_80091B00;
 extern u8 D_80091B04;
 extern s16 D_80091B10;
 extern u32 D_80091A30;
 extern u8 D_80091A40;
 extern u8 D_80091AAC;
-extern u8 D_800D1B3A;
 extern u8 D_800D1B3B;
 extern u8 D_80091ACC;
 extern u8 D_80091AB8;
@@ -952,13 +942,11 @@ extern u8 D_80091A78;
 extern u8 D_80091A7C;
 extern u8 D_80091AA0;
 extern u8 D_80091AA4;
-extern u8 D_80091AF8;
 extern u8 D_80091AE8;
 extern u8 D_80091AEC;
 extern u8 D_80091AF0;
 extern u8 D_80091A80;
 extern u8 D_80091A44;
-extern u8 D_80091AD0;
 extern u8 D_80091AD4;
 extern u8 D_80091AD8;
 extern u8 D_80091ADC;
@@ -1094,8 +1082,6 @@ void func_8002A80C(s32 arg0) {
 
 void func_8002A830(AudioBattleState *arg0) {
     extern BattleMetadata84 D_800D1BEC[];
-    extern u8 *D_800D1C40[];
-    extern void func_8002AAD0(u8);
 
     D_800D1B70 = arg0;
     D_800D1B78[0] = (u8 *)D_800D1B70;
@@ -1145,7 +1131,6 @@ void func_8002AAD0(u8 arg0) {
 
 extern BattleMetadata84 D_800D1BEC[];
 extern const u8 D_80091BA0[], D_80091BB0[];
-extern void func_800226C0(u32 arg0);
 void func_8002AAFC(s32 arg0) {
  s32 i;
  u32 *counter;
@@ -1256,9 +1241,6 @@ void func_8002AAFC(s32 arg0) {
 void func_8002B1A0(void) { func_8002A25C(); func_80024180(0, 0); }
 
 /* mkdraft:func_8002B1CC begin */
-extern s32 func_800265B0();
-extern void func_800314D4(s32);
-extern void func_80031530(u16);
 
 
 void func_8002B1CC(void) {
@@ -1633,8 +1615,6 @@ extern u8 D_80091A48, D_80091A4C, D_80091A50, D_80091A54, D_80091A58, D_80091A5C
 extern u8 D_80091A64, D_80091A68, D_80091A6C, D_80091A80, D_80091A8C, D_80091A90, D_80091A94;
 extern u8 D_80091A98, D_80091A9C, D_80091AA0, D_80091AA4, D_80091AAC, D_80091ACC, D_80091AE4;
 extern u8 D_80091AF0, D_80091AF8, D_80091AFC, D_80091B00, D_80091B04, D_800D1AD2;
-extern s32 D_800D1AD4;
-extern u8 *D_800D1C40[];
 // Commentary candidate lists passed to func_80028CA8.
 extern u8 D_80091D68[], D_80091D78[], D_80091D80[], D_80091D88[], D_80091D98[], D_80091DA8[];
 extern u8 D_80091DC4[], D_80091DD0[], D_80091DDC[], D_80091DE4[], D_80091DF4[], D_80091DFC[];
@@ -2892,7 +2872,6 @@ tail:
 extern u8 D_80091A3C, D_80091AAC, D_80091AB0, D_80091AE4, D_80091AEC, D_80091AE0;
 extern u8 D_80091B00, D_80091AF0, D_80091A40, D_80091AFC, D_80091A4C;
 extern s16 D_80091B10;
-extern s32 D_800D1AD4;
 extern u8 D_800D1AD2;
 extern u8 D_80091DB4[], D_80091EA0[], D_80091E90[], D_80091DFC[];
 extern u8 D_80091E98[], D_80091DD0[], D_80091E04[], D_80092010[], D_80091F90[];

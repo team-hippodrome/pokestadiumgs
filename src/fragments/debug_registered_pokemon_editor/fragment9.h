@@ -82,4 +82,15 @@ void func_8FB031E0(void *arg0);
 void func_8FB033F0(s32 arg0, s32 arg1);
 s32 fragment9_main(s32 arg0, s32 arg1);
 
+
+void func_8FB00020(s32 arg0, s32 arg1, s32 arg2);
+s32 func_8FB00FE8(void *arg0);
+s32 func_8FB01C14(void *arg0, void *arg1, s32 arg2);
+s32 func_8FB01CF8(u8 *arg0, s32 arg1, s32 arg2);
+void func_8FB02A10(void *arg0, s32 arg1);
+void func_8FB032C4(s32 arg0, s32 arg1);
+void func_8FB03328(s32 arg0, s32 arg1);
+
+
+
 #endif // _FRAGMENT9_H_

@@ -1,10 +1,12 @@
 #include "global.h"
 #include "fragment31.h"
+#include "4CC20.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
 
 
 extern void Input_SetRepeatController(s32);
 extern s32 D_80087200;
-extern s32 D_880068B8;
 
 void func_882219B0(void) {
     Input_SetRepeatController(D_80087200);
@@ -22,7 +24,6 @@ void func_882219D8(void) {
     Util_Free(D_88234830);
 }
 
-extern void func_88004990(u8, u8);
 void func_88221A34(s32 (*arg0)()) {
     func_88004990(*(*(u8 **)((u8 *)(D_88234830) + (0))), 0);
     D_880068B8 = 1;
@@ -31,7 +32,6 @@ void func_88221A34(s32 (*arg0)()) {
 }
 
 extern void func_8821B714(s32, s32);
-extern void func_8800225C(void *, s16, s16);
 
 void func_88221A8C(s32 arg0, s32 arg1) {
     func_8821C2F4();
@@ -68,17 +68,13 @@ void func_88221AF0(void) {
     D_880068B8 = 1;
 }
 
-extern void func_800226C0(s32);
 extern void func_882206A0(s32);
 extern s32 func_88229CB0();
 extern s32 func_8822A534();
 extern s32 func_88227224();
 extern s32 func_88223120();
-extern void func_88002720(void *, u16, void *);
-extern void func_88004990(u8, u8);
 extern void func_88221A34(s32 (*arg0)());
 extern s32 D_80087200;
-extern s32 D_880068B8;
 void func_88221C54(void) {
     if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
         func_800226C0(0x5C);
@@ -187,13 +183,10 @@ typedef struct {
 } F31Menu;
 #define M31 ((F31Menu *)D_88234830)
 extern F31Flags D_88006020;
-extern u16 D_88234744;
 extern u8 D_8800ED50[];
 extern void func_882254B8(void);
 extern void *Util_Malloc(s32);
-extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8821B884(u8);
 extern s32 func_8821B8C8(void);
 extern s32 func_8821B8EC(u8);

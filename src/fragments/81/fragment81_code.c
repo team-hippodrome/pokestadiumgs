@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment81.h"
+#include "615D0.h"
+#include "638E0.h"
+#include "6AA80.h"
+#include "36300.h"
 
 
 /* Original debug strings preceding the trainer name and jump tables. */
@@ -22,7 +26,6 @@ const char D_84302B24[] = "SetPokeMonData\n";
 // byte-identical now that the function is C.
 const u8 D_84302B34[] = "DAI8";
 
-extern u32 func_8003570C(void);
 u8 HeldItem_ForSpecies_fragment81(u8 species) {
     u8 item = 0;
 
@@ -216,7 +219,6 @@ void MoveLists_ApplySelectionWeights_fragment81(u8 selected_move) {
 
 
 extern Fragment81RulePrefix *D_84302C9C;
-extern u8 func_80062D20(u8);
 s32 MoveRules_MatchesEffect_fragment81(u8 move) {
     u8 *effects = D_84302C9C->effects;
 
@@ -274,7 +276,6 @@ extern u8 HeldItem_IsRedundantForType_fragment81(u8, u8);
 // rule-table flag as 0/1; see func_82601298.
 //@src/fragments/20/fragment20_128B10.c
 
-extern Fragment81SelectionState D_84302C88;
 u8 func_843007BC(u8 arg0, u8 arg1) {
     s32 i;
     u8 *p;
@@ -295,7 +296,6 @@ u8 func_843007BC(u8 arg0, u8 arg1) {
     return 0;
 }
 
-extern Fragment81SelectionState D_84302C88;
 s32 func_84300858(u8 arg0) {
     u8 *p;
     s32 i;
@@ -325,7 +325,6 @@ s32 func_843008B0(u8 arg0) {
     return var_v1;
 }
 
-extern Fragment81SelectionState D_84302C88;
 s32 func_84300928(u8 arg0) {
     u8 *p;
     u8 *q;
@@ -348,7 +347,6 @@ s32 func_84300928(u8 arg0) {
     return 1;
 }
 
-extern Fragment81SelectionState D_84302C88;
 extern s32 func_84300648(u8);
 extern void func_84300200(u8 *, u8);
 void func_843009A4(u8 arg0) {
@@ -405,7 +403,6 @@ extern s32 Type_IdToChartIndex(s32);
 extern u8 func_8006397C(u8 arg0);
 extern u8 func_800639C0(u8 arg0);
 extern s32 func_84300648(u8);
-extern Fragment81SelectionState D_84302C88;
 u8 func_84300BE8(void) {
     u8 result;
     result = 0;
@@ -475,7 +472,6 @@ u8 MoveSelection_ChooseFirst_fragment81(void) {
     return move;
 }
 
-extern u8 func_80062D98(u8);
 u8 MoveSelection_ChooseSecond_fragment81(u8 *mon) {
     s32 i;
     u8 chosen;
@@ -758,7 +754,6 @@ void func_84301BA4(u8 *arg0) {
     }
 }
 
-extern u8 func_80062E10(u8);
 void func_84301C58(u8 *arg0) {
     s32 i;
     u8 *p;
@@ -796,10 +791,6 @@ void TeamRoster_Shuffle_fragment81(void) {
 }
 
 /* mkdraft:func_84301DEC begin */
-extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
-extern u8 *func_80060EC8(void *, void *);
-extern s32 func_80061B88(s32, u16);
-extern s32 func_800625E0(s32, s32);
 extern void _bzero(void *, s32);
 extern void SpeciesCandidates_PopulateTypes_fragment81(u8);
 
@@ -866,8 +857,6 @@ void func_84301DEC(void *arg0) {
 }
 /* mkdraft:func_84301DEC end */
 
-extern s32 func_8006A388(void);
-extern s32 func_8006A3E0(void);
 s32 func_843020F0(void) {
     s32 mode;
 
@@ -882,8 +871,6 @@ s32 func_843020F0(void) {
 }
 
 extern void _bzero(void *, s32);
-extern void func_80035700(u32);
-extern s32 func_8006A424(void);
 extern Fragment81RulePrefix D_843028DC[];
 extern Fragment81RulePrefix D_84302A44[];
 void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {

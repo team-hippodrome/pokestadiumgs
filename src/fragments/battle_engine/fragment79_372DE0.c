@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "36300.h"
 
 extern u8* D_8418CA20[256];
 extern Gfx* D_800D0510;
@@ -87,7 +88,6 @@ void func_8410373C(void) {
 /* mkdraft:func_8410373C end */
 
 extern unk_D_84190074* D_84190074;
-extern void MtxF_ToFixed(void *, MtxF *);
 
 /* mkdraft:func_841037A0 begin */
 void func_841037A0(MtxF* arg0) {

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "73C80.h"
+#include "517E0.h"
+#include "615D0.h"
 
 
 void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
@@ -11,7 +13,6 @@ void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     temp_v0[0x1D6] = arg4;
 }
 
-extern u8 *func_80060EC8(void *, void *);
 extern void func_80051864(s32, s32);
 void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
     s32 side;
@@ -28,8 +29,6 @@ void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
     arg0->config = *arg1->config;
 }
 
-extern void func_80051830(void *, void *);
-extern void func_80060E48(void *, void *);
 void func_80073208(u8 *arg0, u8 *arg1) {
     s32 side;
     s32 filled;

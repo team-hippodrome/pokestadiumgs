@@ -1,11 +1,9 @@
 #include "global.h"
 #include "fragment65.h"
+#include "36300.h"
 
 
 extern f32 D_87D007D0, D_87D007D4, D_87D007E0;
-extern void MtxF_Identity(f32*);
-extern void MtxF_Copy(void*, void*);
-extern void MtxF_Multiply(void*, void*, void*);
 extern void* Vec3f_CrossProduct(void*, void*, void*);
 extern void* func_80035A10(void*);
 extern f32 __sinf(f32);

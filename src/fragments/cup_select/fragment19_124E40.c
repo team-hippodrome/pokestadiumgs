@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment19.h"
+#include "44E70.h"
+#include "audio_cue_dispatch.h"
+#include "38A00.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "4CC20.h"
 
 
 void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2) { arg0->x = arg1->x + arg2->x; arg0->y = arg1->y + arg2->y; }
@@ -22,7 +30,6 @@ s32 func_82303D84(u32 arg0) {
 
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
-extern void func_800226C0(s32);
 void func_82303E14(u8 *arg0) {
     s32 pad; // FAKE
     f32 ratio;
@@ -89,7 +96,6 @@ void func_82303E14(u8 *arg0) {
 
 /* mkdraft:func_82304260 begin */
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-extern Vec2s D_82306AF4;
 
 
 s32 func_82304260(s32 arg0, u8 *arg1) {
@@ -142,7 +148,6 @@ s32 func_82304260(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_823043D8 begin */
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
 // The return type must also be applied to the file-scope declaration at
 // fragment19_124E40.c:30; Vec3f_SetComponentsDuplicate returns its first argument.
 
@@ -188,8 +193,6 @@ s32 func_823043D8(s32 arg0, void *arg1) {
 
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern Vec2s D_82306AF0;
-extern Vec2s D_82306AF4;
-extern void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
 s32 func_82304520(s32 arg0, s32 arg1) {
     u8 padding[0x14];
     Vec2s sp20;
@@ -208,14 +211,10 @@ s32 func_82304520(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern s32 func_80046540(s32, s32);
-extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 
 
-extern u8 *func_8004CA60();
 
 #define gDPPrim2(pkt, m, l, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); _g->words.w1 = (_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 #define gDPEnv2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
@@ -271,9 +270,6 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
 /* mkdraft:func_823049A8 begin */
 extern void *D_8009491C;
 
-extern s32 func_82303D84(u32);
-extern void *func_8004C990(s32, s32);
-extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
 extern void func_8003CD84(void);
 
 
@@ -321,8 +317,6 @@ s32 func_823049A8(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_82304C88 begin */
 extern void *D_8009491C;
-extern s32 func_82303D84(u32);
-extern void func_82304608(s32, s32, void *, u8 *, u8 *, s32);
 
 s32 func_82304C88(s32 arg0, s32 arg1) {
     s32 sp4C;
@@ -368,17 +362,13 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_82304F5C begin */
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern s32 func_80046540(s32, s32);
-extern s32 func_800464F8(s32, s32);
 extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 
 // Texture data begins after this eight-byte header; same layout as TextureRenderHeader
 // in src/4CC20.c.
 //@src/4CC20.c
 
-extern u8 *func_8004CA60(TextureRenderHeader *);
 
 // The retail words carry alpha in the low byte and pack the colour bytes as g, b, r;
 // PR/gbi.h's gDPSetPrimColor and gDPSetEnvColor use r, g, b, a instead.
@@ -444,9 +434,6 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
 }
 /* mkdraft:func_82304F5C end */
 
-extern void GeoRender_ApplyMaterialState(void);
-extern s32 func_82303D84(u32);
-extern void func_82304F5C(s32, s32, void *, void *, void *, s32);
 s32 func_823052FC(s32 arg0, s32 arg1) {
     u8 *var_a3;
     s32 temp_v1;
@@ -466,14 +453,7 @@ s32 func_823052FC(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern void *func_80040E80(void *, void *);
-extern void func_8003F018(void *);
-extern void func_80037E3C(void *, void *, s32);
-extern void func_8003F114(void *, s32, s32, void *);
-extern s32 func_82304520();
 
 extern Rec_823053A8 D_82306B00[4];
 void func_823053A8(void) {
@@ -534,7 +514,6 @@ void func_823053A8(void) {
 }
 
 /* mkdraft:func_823055DC begin */
-extern void func_800226C0(s32);
 
 
 void func_823055DC(u8 *arg0) {
@@ -629,7 +608,6 @@ void func_8230570C(arg0, var_a1)
     }
 }
 
-extern void func_800226C0(s32);
 void func_8230583C(u8 *arg0)
 {
   s32 var_s2;
@@ -670,7 +648,6 @@ void func_8230583C(u8 *arg0)
 }
 
 extern void func_8230570C();
-extern void func_8230583C(u8 *);
 void func_82305914(void) {
     switch ((*(s16 *)((u8 *)(D_82306AF8) + (2)))) {      /* irregular */
     case 1:

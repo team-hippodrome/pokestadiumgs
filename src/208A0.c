@@ -1,5 +1,6 @@
 #include "global.h"
 #include "208A0.h"
+#include "20C50.h"
 
 
 typedef struct S1_unk_D_800FCED8_0000 S1_unk_D_800FCED8_0000;
@@ -68,7 +69,6 @@ void AudioStream_OpenChannel(S1_unk_D_800FCED8* arg0, s32 arg1, S1_unk_D_800FCED
     arg0->decodeBudget = 2;
 }
 
-extern s32 func_800205C0(void *, void *);
 void func_8001FD50(S1_unk_D_800FCED8* channel) {
     s32 request_bytes;
     s32 budget;

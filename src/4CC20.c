@@ -2,11 +2,17 @@
 #include "color_adjustment.h"
 #include <stdarg.h>
 #include "4CC20.h"
+#include "3280.h"
+#include "44E70.h"
+#include "4C2E0.h"
+#include "4EE50.h"
+#include "641E0.h"
+#include "40600.h"
+#include "36220.h"
 
 s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_800049B8(s32);
 void *func_80004B4C(s32, s32);
-s32 func_800356CC(s32);
 void func_8004C020(void) {
     s32 sp1C;
     s32 temp_v0;
@@ -19,13 +25,11 @@ void func_8004C020(void) {
 }
 
 void func_8004C088(s32 arg0, s32 arg1) {
-    extern s32 D_80097120;
     D_80097120 = 0;
 }
 
 extern s32 main_pool_alloc(s32, s32);
 extern u8* main_pool_set_func(u8*, s32, s32);
-extern s32 D_80097120;
 extern void Fragment_Load(s32, void *, void *);
 extern u8 D_81000000[];
 extern TextureSelectionState D_80128080;
@@ -132,7 +136,6 @@ s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 func_8004C3B0(s32, s32);
-extern s32 main_pool_try_free(s32);
 s32 func_8004C468(s32 arg0, s32 arg1) {
     s32 result;
     s32 value;
@@ -155,7 +158,6 @@ extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; s32 
 
 extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&index>0&&index<10&&value>=0){*(s32*)((u8*)(u32)ptr+index*4+0x2C)=value; result=1;} return result;}
 
-extern s32 D_80097120;
 void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     s8* number;
     s8* start;
@@ -604,7 +606,6 @@ void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...) {
     }
 }
 
-extern s32 D_80097120;
 extern s32 func_8004C3EC(s32, s32, s32);
 s32 func_8004D690(s32 value) { s32 result = 0; s32 ptr = D_80097120; if (ptr != 0 && *(s32 *)((u8 *)(u32)ptr + 0xC) != 0) result = func_8004C3EC(*(s32 *)((u8 *)(u32)ptr + 0xC), value, 1); return result; }
 
@@ -669,9 +670,6 @@ typedef union ResourceIconTint {
 extern S1_arg1_func_80010CA8 func_8003F5AC(u8*);
 extern s32 func_80064728(u8*);
 extern s32 func_8003F954(u16);
-extern s32 func_8006456C(s32);
-extern s32 func_8004B98C(s32);
-extern Result_8004B9E0 func_8004B9E0(s32);
 typedef struct ResourceIconWork {
     s32 mode;
     ResourceIconTint color;
@@ -715,7 +713,6 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
     return result;
 }
 
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
     s32 var_v0;
 
@@ -784,8 +781,6 @@ s32 func_8004DAF0(void *arg0, s32 *arg1) {
     return result.value;
 }
 
-extern u16 func_8004EB38(u16*);
-extern s32 func_8004EB40(u16*);
 s32 func_8004DB5C(u8* cursor, s32* errors) {
     s32 result = 1;
     u8* scan = cursor;
@@ -924,7 +919,6 @@ s32 func_8004DE3C(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern s32 D_80097120;
 extern s32 func_8004C3B0(s32, s32);
 typedef struct HandlerResult_DE84D { u8 pad[8]; s32 *table; } HandlerResult_DE84D;
 s32 func_8004DE84(s32 arg0, s32 arg1) {
@@ -953,7 +947,6 @@ s32 WidgetTree_RunMessagePanelSilent(s32 arg0, s32 arg1) {
     return (s32)func_8004DF38(arg0, arg1, 0);
 }
 
-extern u8* process_geo_layout(s32, void*);
 u8* func_8004DF38(s32 pool, s32 id, s32 index) {
     u8* result = NULL;
     HandlerResult_DE84D* descriptor;
@@ -983,7 +976,6 @@ void *func_8004DFEC(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
     return func_8004E018(arg0, arg1, 0, arg2);
 }
 
-extern u8* process_geo_layout(s32, void*);
 extern void Model_AdjustTextureColors(u8*, Func8004DFECArg);
 void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
     s32 entry;

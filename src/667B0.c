@@ -1,22 +1,15 @@
 #include "global.h"
 #include "667B0.h"
+#include "56F90.h"
+#include "66990.h"
+#include "3280.h"
+#include "65820.h"
 
 
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
 extern u8 fragment17_ROM_START[];
-extern u8 D_81600000[];
-extern void func_80057944(u8);
-extern void main_pool_push_state(u32);
-extern void main_pool_pop_state(u32);
 extern void func_8006CC0C(void);
 extern void Fragment_Load(s32, void *, void *);
-extern s32 func_80064E38(void);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_80064CB8(s16);
-extern void func_80064CD0(s16);
-extern void Game_SetState(s32);
-extern void func_80065D90(s32);
 extern void func_8006CBFC(void);
 void Game_State02_Run(void) {
     s32 ret;

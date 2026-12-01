@@ -1,12 +1,12 @@
 #include "global.h"
 #include "1CDC0.h"
+#include "186C0.h"
+#include "1C2D0.h"
+#include "10BB0.h"
 
 
 extern u8 D_8011BE90[];
-extern void func_8001ED64();
-extern void AudioSequence_Update(u8 *);
 extern void func_80019DE4(void);
-extern void func_8001C744(void *, s32);
 extern s32 func_8001A308(s32, s32);
 s32 func_8001C1C0(u8 **arg0, u8 arg1) {
     u8 value;
@@ -246,8 +246,6 @@ void AudioLayer_Disable(AudioLayerDisablePrefix *layer) {
     }
 }
 
-extern void func_8001CB1C();
-extern void AudioLayer_Disable();
 void func_8001C744(void *arg0, s32 arg1) {
     s32 temp_a2;
     temp_a2 = *(s32 *)((u8 *)arg0 + (arg1 << 2) + 0x54);
@@ -315,7 +313,6 @@ void func_8001C804(void *arg0, u16 arg1) {
 }
 
 extern AudioChannelPrefix D_80121DDC;
-extern void func_8001C794(s32);
 void func_8001C8FC(void *arg0, s32 arg1)
 {
   s32 i;
@@ -358,13 +355,11 @@ void func_8001CA14(u8 *arg0) {
     AudioSequence_Disable(arg0);
 }
 
-extern void func_8001C8FC(void *, s32);
 extern void AudioNotePool_Clear(void *);
 extern s32 func_80014208(s32);
 extern void func_80014328(s32, s32);
 extern s32 func_80014190(s32);
 extern void func_800142F8(s32, s32);
-extern void func_800102BC(s32);
 extern u8 D_8011BE90[];
 void AudioSequence_Disable(u8 *player) {
     typedef struct { u8 enabled:1; u8 finished:1; u8 low:6; } PlayerFlags;
@@ -450,10 +445,7 @@ u32 func_8001CC88(u8 **arg0) {
 extern void func_8001A994(void *);
 typedef struct AudioLayerPreparePrefix AudioLayerPreparePrefix;
 extern void AudioLayer_PrepareNote(AudioLayerPreparePrefix *);
-extern s32 func_8001DA54();
-extern s32 func_8001D340();
 struct SequenceLayer;
-extern s32 func_8001CE70(struct SequenceLayer *, s32);
 void AudioLayer_UpdateScript(AudioLayerUpdatePrefix *layer) {
     typedef struct { u8 high:2; u8 stop:1; u8 low:5; } LayerStopFlags;
     s32 command;
@@ -507,8 +499,6 @@ void AudioLayer_PrepareNote(AudioLayerPreparePrefix *layer) {
 
 
 extern void *AudioVoice_AcquireForRequest(u8 *request);
-extern void AudioVibrato_Init(void *);
-extern void func_8001BDF0(u8 *);
 
 // Same code as Ocarina of Time AudioSeq_SeqLayerProcessScriptStep5 (src/code/audio_seqplayer.c),
 // without the synthetic-wave reinit. A note's parent layer is at note + 0x44.
@@ -1093,12 +1083,9 @@ void func_8001DFD0(void *arg0, u8 arg1) {
 }
 
 extern void ResourcePool_AcquireEntries(void *pool, s32 count);
-extern s32 func_80011250(s32 table_type, s32 cache, s32 id);
-extern void func_80011864(s16 *filter, s32 low_pass_cutoff, s32 high_pass_cutoff);
 extern s32 func_80015E6C(s32 font_id, s32 sample_id, s8 *status);
 extern u8 (*D_8011EBA8[])(s8 value, SequenceChannel *channel);
 extern u8 (*D_80122A24)(s8 value, SequenceChannel *channel);
-extern u32 func_800194A0(void);
 // Close to Majora's Mask AudioScript_SequenceChannelProcessScript (src/audio/lib/seqplayer.c);
 // GS has no commands 0xA7 (shift value) and 0xA8 (random pointer), draws the random values of
 // commands 0xB7 and 0xB8 from func_800194A0 (the generator Majora's Mask calls
@@ -2101,7 +2088,6 @@ void func_8001F7A0(void *arg0) {
     }
 }
 
-extern void func_8001C404(s32);
 void func_8001F7F0(void *arg0) {
     u8 *var_s1;
     s32 var_s0;
@@ -2140,7 +2126,6 @@ void func_8001F7F0(void *arg0) {
 extern u8 D_8011BE90[];
 extern u8 D_8011EBF0[];
 extern s32 func_80010510(u8 *, s32);
-extern void func_8001C404(s32);
 void AudioSequence_AllocateChannels(s32 player_index) {
     typedef struct { u8 enabled:1; u8 low:7; } ChannelEnabledFlag;
     AudioPreallocatePlayer *player;

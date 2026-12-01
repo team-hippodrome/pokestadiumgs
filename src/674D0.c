@@ -1,5 +1,13 @@
 #include "global.h"
 #include "674D0.h"
+#include "66990.h"
+#include "6DDA0.h"
+#include "78D0.h"
+#include "8470.h"
+#include "26CC0.h"
+#include "35D60.h"
+#include "3280.h"
+#include "65820.h"
 
 s32 func_800668D0(s32 a) {
     s32 r = (u32)0xFFFF;
@@ -52,16 +60,9 @@ extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 fragment82_ROM_START[];
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
 extern s32 func_8006A328(u16);
 extern void func_8006A180(void);
-extern s32 Audio_SetModeBlocking(s32, s32, s32);
 extern void func_800355E4(s32);
 extern void *func_8006CA54(s32);
 extern void Fragment_Load(s32, void *, void *);
@@ -91,20 +92,15 @@ extern void func_8006AE90(s32);
 extern void func_8006B0B8(void);
 extern void *func_8006BAC4(void);
 extern s32 func_8006AEB4(void);
-extern void func_80026938(u16);
 extern s32 func_8006A48C(void);
 extern s32 func_8006A51C(s32);
 extern void *func_8006C664(void);
 extern u8 *func_8006C644(void);
-extern s32 func_8006D268(s32);
 extern s32 func_8006A2F8(u16);
 extern s32 func_8006AC90(void);
-extern void Audio_ResetModeSelector(void);
 extern void *func_8006C714(void);
 extern void func_8006C9C0(void *);
 extern void func_8006A2EC(void);
-extern void Game_SetState(s32);
-extern void func_80065D90(s32);
 
 s32 func_800669C4(s32 arg0, u32 *arg1) {
     UNUSED s32 pad54[7];

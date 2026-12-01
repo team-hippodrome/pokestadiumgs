@@ -146,7 +146,6 @@ f32 AudioVibrato_Update(void *arg0) {
     return result;
 }
 
-extern f32 func_8001BA28();
 void func_8001BCA4(u8 *arg0) {
     u8 *state;
     state = arg0;

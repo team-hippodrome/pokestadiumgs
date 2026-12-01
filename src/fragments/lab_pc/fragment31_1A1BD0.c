@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "dp_intro.h"
+#include "44E70.h"
+#include "3280.h"
+#include "audio_cue_dispatch.h"
 
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -55,7 +60,6 @@ void func_8822E950(void) {
     M2C_FIELD(D_88234970, s32 *, 0x18) = func_8004C990(0xF3, 0);
 }
 extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
 void func_8822EA80(void) {
     Util_Free(*(volatile void **)(&D_88234970));
     main_pool_pop_state(0x50495550);
@@ -88,7 +92,6 @@ void func_8822EB10(s32 arg0) {
 
 extern s32 D_880068B8;
 extern s32 D_882345F4;
-extern void func_800226C0(s32);
 extern void func_88004990(u8, s32);
 
 
@@ -157,7 +160,6 @@ extern u8 *D_8800687C;
 extern u8 *D_8800ECC4;
 extern u8 *D_8800ECC8;
 extern char **D_8823466C[];
-extern s32 func_80001FF0(void);
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
@@ -166,22 +168,16 @@ extern void func_8004D40C(s32);
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004CA10(u8 *);
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 extern void func_8004D5B8(s32 x, s32 y, s32 alignment, const char *format, ...);
 extern void func_8004D998(s32, s32, void *, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_880002F4(void *, s16);
 extern s16 Envelope_Advance(void *);
 extern void func_88000308(u8 *, s16);
-extern void func_800496A4(s32, s32);
 extern s32 func_880007B0(u8 *);
 extern void func_88000488(s32 *, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern s32 func_80064474(u8, u16);
 extern void *func_8004C874(s32, s32);
-extern void func_80049064(s32, s32, s32, const char *);
-extern void func_800499EC(void);
-extern void func_800498C4(void);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 #define G8(p, off) (*(u8 *)((u8 *)(p) + (off)))
 #define GP(p, off) (*(u8 **)((u8 *)(p) + (off)))
@@ -339,7 +335,6 @@ void func_8822FA30(void) {
 /* mkdraft:func_8822FA58 begin */
 extern u8 D_8800ED50[];
 extern s32 D_880068B4;
-extern s32 func_80001FF0(void);
 extern u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);

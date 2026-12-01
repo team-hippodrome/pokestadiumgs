@@ -1,6 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment74.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "3280.h"
+#include "4420.h"
+#include "47580.h"
+#include "8470.h"
+extern void _bzero(void *, s32);
 
 
 // The initializer and fragment loader clear this complete runtime block.
@@ -8,7 +17,6 @@
 static F74RuntimeState sRuntimeState;
 
 /* mkdraft:func_8F600020 begin */
-extern void _bzero(void *, s32);
 
 
 void func_8F600020(s32 arg0) {
@@ -50,7 +58,6 @@ void func_8F60009C(s16 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
-extern u8* func_8004CA60(u8*);
 extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_8F6000EC(s32 x, s32 y, u8* image) {
@@ -71,7 +78,6 @@ void func_8F6000EC(s32 x, s32 y, u8* image) {
 }
 
 extern Gfx D_80094E38[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern u8 D_800D0510[];
 void func_8F6001FC(void) {
     Gfx* packet;
@@ -86,15 +92,6 @@ void func_8F6001FC(void) {
     func_8004D19C(coordinates[0], coordinates[1], (s32)D_8F600C08, 0, 0);
 }
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32,s32);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
-extern void func_8004972C(s32,s32,s32,s32);
-extern void func_800497E4(s32,s32,s32,s32);
-extern void* func_8004C874(s32,s32);
-extern void func_800495F8(s32,s32,s32,const char*,...);
-extern void func_800499EC(void);
 void func_8F60028C(void) {
     s32 i;
     s32 y;
@@ -138,9 +135,6 @@ void func_8F60028C(void) {
     func_800499EC();
 }
 
-extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, s32);
-extern void func_80008648(void);
 void func_8F6004D4(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
@@ -150,9 +144,6 @@ void func_8F6004D4(void) {
 }
 
 extern void func_8004E0F0(u8 *, s32, s32);
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
-extern s32 main_pool_alloc(s32, s32);
-extern s32 main_pool_try_free(s32);
 
 // Archive header at the input state's +0x28: `data` is the payload base and each 16-byte entry
 // from +0x10 holds that image's offset into it.
@@ -278,8 +269,6 @@ s32 func_8F600610(void) {
     return result;
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 s32 func_8F600948(s32 arg0) {
     s32 sp1C;
     s32 temp_v0;
@@ -311,14 +300,6 @@ s32 func_8F600948(s32 arg0) {
     return sp1C;
 }
 
-extern s32 StageContext_Allocate(s8, s8, s8, s8, s8, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
-extern void main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
 void func_8F6009F0(void) {
     s32 state = 0;
     s32 repeat;
@@ -348,15 +329,9 @@ void func_8F6009F0(void) {
     } while (repeat);
 }
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 func_8004C09C(s32);
 extern void func_8004C4B0(s32);
-extern void func_80047588(s32, s32);
-extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void func_8F600020(s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];

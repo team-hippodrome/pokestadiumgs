@@ -1,10 +1,10 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4CC20.h"
 
 
 extern Snapshot_8AF09B60 *D_8AF27930;
 extern Snapshot_8AF09B60 D_8AF37868;
-extern s16 D_8AF37798;
 
 void func_8AF1DB40(void) {
     *D_8AF27930 = D_8AF37868;
@@ -54,10 +54,7 @@ extern void func_8AC02C80(u8 *, s32, s32, u8 *);
 extern void func_8AC06400(u8 *, u8 *);
 extern void func_8AC0651C(u8 *, s16, s16, s16, s16);
 extern Blob14_8AF1DCD4 D_8AF37F48;
-extern s16 D_8AF37798;
 extern s16 D_8AF2BA90[];
-extern s32 func_8004C874(s32, s32);
-extern void func_8004C54C(s32, s32);
 extern s32 func_8004C594(s32, s32);
 extern s32 func_8AF01718(void *, s32);
 extern s32 func_8AF02DA4(void *, s32);
@@ -141,7 +138,6 @@ extern s32 func_8AF0326C(void *);
 
 extern void func_8AF00130(s32);
 
-extern u8 func_8AF01654(u8);
 
 extern void func_8AC0686C(void *, s16);
 

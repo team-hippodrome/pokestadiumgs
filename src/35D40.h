@@ -3,4 +3,7 @@
 
 #include "global.h"
 
+
+s32 func_8003514C(void);
+
 #endif // _35D40_H_

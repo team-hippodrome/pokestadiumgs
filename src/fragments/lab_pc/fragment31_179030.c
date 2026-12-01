@@ -1,8 +1,13 @@
 #include "global.h"
 #include "fragment31.h"
+#include "35D40.h"
+#include "3E40.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
 
 
-extern void Util_Free(void *);
 
 void func_88205DB0(void) {
     (*(s32 (**)())((u8 *)(D_882346F8) + (0x9C)))();
@@ -13,7 +18,6 @@ extern void func_88200134();
 void func_88205DE8(void) { func_88200134(0, 1); func_88200134(1, 1); }
 
 extern void D_88000E4C(void);
-extern void func_882000AC(u8, s16, s16, u16, u16, s32, s32, u8);
 void func_88205E18(void) {
     func_882000AC(2, *(s16 *)((u8 *)D_882346F8 + 0xA), *(s16 *)((u8 *)D_882346F8 + 0xC),
                   *(u16 *)((u8 *)D_882346F8 + 0xE), *(s16 *)((u8 *)D_882346F8 + 0x10), (s32)D_88000E4C,
@@ -165,13 +169,11 @@ void func_882064B4(s32 arg0, s32 *arg1, void *arg2, void *arg3) {
     func_880022B4(arg3, 0xF00, mode);
 }
 
-extern void func_800226C0(s32);
 extern void func_88903C50(void *, s16, s16, s32, u8, u8, u8, u8, u8,
                          s32 *, s32 *, void (*)(void), void (*)(void));
 extern void func_88903B00(void);
 extern void D_88000E4C(void);
 extern s32 D_880068B4;
-extern s32 D_880068B8;
 
 void func_88206508(void *arg0, u8 *arg1) {
     *arg1 = 2;
@@ -200,10 +202,8 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern u8 *D_8800ECC0;
-extern void func_882001E8(void);
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern void func_88002BA0(u8, u8, u8);
-extern void func_88200180(u8);
 
 void func_88206668(void) {
     func_882001E8();
@@ -217,16 +217,13 @@ void func_88206668(void) {
 }
 
 /* mkdraft:func_88206714 begin */
-extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
-extern s32 func_8003514C(void);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002CB8(s16, s16, u16, u16);
 extern u8 *D_8800ECC4;
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_88206714(s32 **arg0, u8 arg1) {
@@ -314,7 +311,6 @@ void func_88206714(s32 **arg0, u8 arg1) {
 }
 /* mkdraft:func_88206714 end */
 
-extern s32 D_882346F0;
 extern u8 *D_8800ECC8;
 extern u8 *D_8800ECFC;
 extern u8 *D_8800ED04;
@@ -481,9 +477,7 @@ void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *ar
     }
     }
 }
-extern void Gfx_SetScissorRect(Gfx **, s16, s16, s16, s16);
 s32 func_880032C4();
-extern void func_882001E8();
 extern Gfx *D_800D0510;
 
 void func_88207D14(u8 *arg0) {
@@ -502,11 +496,8 @@ void func_88207D14(u8 *arg0) {
 // D_882346F8 is already declared as `extern void *D_882346F8;` at the top of
 // src/fragments/31/fragment31_179030.c; it is repeated here so this file
 // stands alone.
-extern s16 D_8800EF58;
 extern s32 D_880068B4;
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
-extern void func_8004B2CC(s32, s32, s32, s32, u8, u8, u8, s32);
-extern void func_8004B314(s32, s32, s32, s32);
 
 // Draws list row arg2: the background rectangle at +0x4A/+0x4C (x/y), +0x4E
 // (width) and row_height = byte +1 (height), then the slot highlight expanded

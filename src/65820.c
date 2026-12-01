@@ -1,5 +1,31 @@
 #include "global.h"
 #include "65820.h"
+#include "36220.h"
+#include "4AAD0.h"
+#include "517E0.h"
+#include "56F90.h"
+#include "65E20.h"
+#include "6670.h"
+#include "667B0.h"
+#include "66990.h"
+#include "66B50.h"
+#include "66DF0.h"
+#include "672F0.h"
+#include "674C0.h"
+#include "674D0.h"
+#include "67F00.h"
+#include "68F90.h"
+#include "69650.h"
+#include "69F70.h"
+#include "6AA10.h"
+#include "6DEC0.h"
+#include "72C30.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "35D60.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "585D0.h"
 
 
 s32 func_80064C20(s32 arg0) {
@@ -54,17 +80,9 @@ s32 Fragment_LoadAndCall(s32 arg0, u8* romStart, u8* romEnd, u32 arg3, u32 arg4)
     return result;
 }
 
-extern void Cont_StartReadInputs();
-extern void func_80005F0C();
-extern void func_80049ED0();
 void func_80064D28(void) { Cont_StartReadInputs(); func_80005F0C(); func_80049ED0(); }
 
-extern void GbTower_PowerOffAllPaks(void);
-extern void Audio_StopProcessing(void);
 extern void Display_ClearFramebufferLine(s32);
-extern void Display_ApplyPendingVideoMode(void);
-extern void Display_WaitForFrames(s32);
-extern void main_pool_pop_state(s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
     osViBlack(1U);
@@ -94,8 +112,6 @@ s32 func_80064E38(void) {
     return D_80128BE4;
 }
 
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
 extern u8 fragment22_ROM_START;
 void Game_State11_Options(void) {
     s32 sp24;
@@ -112,8 +128,6 @@ void Game_State11_Options(void) {
 
 extern void __osSetFpcCsr(s32);
 extern void func_8000644C();
-extern void func_80035620();
-extern void func_80046980();
 void func_80035140(s32 value);
 void func_8004C020(void);
 void func_80041B84(void);
@@ -133,11 +147,6 @@ void Game_ThreadInit(void) {
     main_pool_push_state(0x47414D45);
 }
 
-extern void func_8004B6E0(void);
-extern void func_80050BE0(void);
-extern void main_pool_push_state(s32);
-extern void func_8005AEA0(void);
-extern void main_pool_pop_state(s32);
 void func_80064F54(void) {
     if (D_8009DE90 == 0) {
         D_8009DE90 = 1;
@@ -149,29 +158,8 @@ void func_80064F54(void) {
     }
 }
 
-extern s32 func_80064C20(s32);
 extern void func_800354B4(s32, s32, s32);
 extern void func_800355E4(s32);
-extern void func_80065A18(void);
-extern void Game_State02_Run(void);
-extern void func_80065D9C(void);
-extern void func_80065F50(void);
-extern void func_800661F0(void);
-extern void func_8006D440(void);
-extern void func_800666F0(void);
-extern void func_80066D24(void);
-extern void func_80067B8C(void);
-extern void func_800727D4(s32);
-extern void Audio_ResetRequestId(void);
-extern void Game_State12_Nop(void);
-extern void func_800684F0(void);
-extern void func_80069370(void);
-extern void func_80069900(void);
-extern void func_80068E14(void);
-extern void Game_State17_Boot(void);
-extern void Game_State18_Run(void);
-extern void Game_State19_Run(void);
-extern void Game_State18_Run(void);
 void Game_Thread(s32 arg0) {
     s32 state;
 

@@ -63,4 +63,13 @@ void func_80019398(void);
 u32 func_800194A0(void);
 void func_8001951C(void);
 
+
+void func_800185A8(s32 arg0, s32 arg1);
+void func_800185E8(s32 arg0, s32 arg1);
+void func_80018704(s32 arg0, f32 arg1);
+s32 func_800187AC(void);
+void func_8001895C(u32 msg);
+s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt);
+s32 func_800193B8(s32 flags);
+
 #endif // _186C0_H_

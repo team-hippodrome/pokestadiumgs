@@ -71,4 +71,23 @@ void func_82E04734(void);
 s32 func_82E04AE4(s32 arg0, s32 arg1);
 s32 func_82E04E60(s32 arg0, s32 arg1);
 
+
+s32 func_82E00E5C(s32 kind, u8 *event);
+void func_82E02658(void);
+void Font_EndTexturedTextRendering_fragment66(void);
+void func_82E02AA4(s32 arg0);
+void func_82E02CA4(s32 arg0);
+void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2);
+void func_82E02EB0(s32 arg0, s32 arg1, s32 arg2);
+void func_82E02F00(s32 x, s32 y, u8 opacity);
+void func_82E04040(s32 scene);
+void func_82E0424C(s32 arg0);
+void func_82E047C4(s32 arg0);
+void func_82E04B28(s32 arg0);
+
+
+extern s32 D_82E05650;
+extern F66RecView D_82E05968[100];
+extern F66ViewState D_82E06138;
+
 #endif // _FRAGMENT66_H_

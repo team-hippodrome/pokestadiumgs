@@ -49,7 +49,6 @@ s32 func_87F0E420(u8 *arg0, u8 *arg1, s32 arg2) {
     return result;
 }
 
-extern s32 func_87F0E420(u8 *, u8 *, s32);
 void func_87F0E504(u8* arg0, u8* arg1) {
     func_87F0E420(arg0, arg1, 1);
 }

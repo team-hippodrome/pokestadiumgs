@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment14.h"
+#include "3280.h"
+#include "4CC20.h"
+#include "C180.h"
+#include "6670.h"
 
 
 /* Keep the original named rodata ahead of this file's seven switch tables. */
@@ -11,8 +15,6 @@ extern s32 func_8131109C(void *);
 extern void func_8130F7B8(s32, s32);
 extern void _bzero(void *, s32);
 
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
 extern void func_80057908(u8);
 extern s32 func_8005A0B4(s32);
 void func_81300020(s32 arg0) {
@@ -74,7 +76,6 @@ s32 func_813000E4(void *arg0) {
 
 extern s32 func_81700B8C(s32, char *);
 extern s32 func_81700CDC(s32);
-extern void *func_8004C874(s32, s32);
 void Fragment14_UpdateTitleText(void *arg0, s32 arg1) {
     char *text;
 
@@ -147,7 +148,6 @@ void func_81300350(void) {
 }
 
 extern void *func_81609530(s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern void func_81307DC0(void *, s32, s32, s32, void *);
 extern void func_8005D9E0(s32, void *);
 extern void func_81302EE4(void *, void *, void *, s32, void *, void *);
@@ -276,7 +276,6 @@ extern void func_80041E2C(void);
 extern s32 func_80041C98(s32);
 extern s32 ModelPreview_Create(s32, s32, s32);
 extern s32 func_8004D878(u8 *, s32, u8 *);
-extern void func_800060F4(s16, s16);
 extern s32 func_80055948(s32);
 extern s32 func_80055A74(s32);
 extern void func_80055BF8(void);

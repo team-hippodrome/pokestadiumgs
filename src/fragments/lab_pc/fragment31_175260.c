@@ -1,12 +1,18 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "615D0.h"
+#include "63CF0.h"
+#include "fragments/lab_common_support/fragment39.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
 
 
 /* mkdraft:func_88201FE0 begin */
 u8 func_80062F68(u8);
 u8 func_80063014(u8);
 s32 func_88A008CC(u8 *);
-extern u8 D_88A01B80[];
 
 u8 func_88201FE0(u8 *arg0) {
     s32 i;
@@ -181,7 +187,6 @@ s32 func_882025B4(u32 mode, u8 slot) {
 
 extern s32 func_80063754(s32);
 extern u8 *func_8820137C(u8 *);
-extern void func_88203ED8(u8 *, s32);
 extern void func_88A017B4(u8, s16);
 
 void func_882026A4(u8 *arg0, s32 arg1) {
@@ -227,9 +232,6 @@ void func_882026A4(u8 *arg0, s32 arg1) {
 //@src/fragments/31/fragment31_189760.c
 
 extern s32 func_88A008CC(u8 *);
-extern void func_880006E0(Color88217F70 *);
-extern Color88217F70 *func_88000510(Color88217F70 *, s8);
-extern void *func_8004C874(s32, s32);
 extern u8 func_80062D5C(u8);
 extern u8 func_80062D98(u8);
 extern u8 func_80062DD4(u8);
@@ -238,9 +240,7 @@ extern u8 func_80062DD4(u8);
 //@src/638E0.c
 extern s32 func_80062E10(u8); // FAKE: declared s32 (real return type u8, //@src/638E0.c); diff score 8 with the u8 prototype.
 extern s32 func_80062CE0(u8);
-extern s32 func_80063270(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
 extern Color88217F70 D_88005FA0;
 extern s32 D_8800687C;
 
@@ -307,10 +307,6 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
 }
 /* mkdraft:func_882027F0 end */
 
-extern u8 *func_88A00710(s32 arg0, s16 arg1);
-extern u8 func_88A007BC(s32 arg0);
-extern void func_88A014C8(s32 arg0, u8 arg1, s8 arg2);
-extern void func_88A015A0(s32 arg0);
 
 
 void func_88202AA0(u8 *arg0, s16 arg1) {
@@ -391,10 +387,7 @@ void func_88202AA0(u8 *arg0, s16 arg1) {
     }
 }
 
-extern s32 func_88202098(u8);
 extern s32 func_88A008CC(u8 *);
-extern s32 func_88A0083C(u8 *);
-extern void func_88A015A0(s32);
 extern u8 *D_88A01C64;
 
 void func_88202F0C(u8 *arg0) {
@@ -420,10 +413,6 @@ void func_88202FA0(void *a0, u8 *a1) {
     func_88202F0C(a1);
 }
 
-extern u8 D_8800686C;
-extern u8 LabPC_FindFireStoneEvolution(u8 species);
-extern u8 LabPC_FindLeafStoneEvolution(u8 species);
-extern u8 LabPC_FindWaterStoneEvolution(u8 species);
 // FAKE: src/641E0.c defines these as void with a wider second parameter.
 // They are declared s32 here because the target tail-returns their v0, and
 // the second parameter must be u8 for the target's register allocation
@@ -431,11 +420,6 @@ extern u8 LabPC_FindWaterStoneEvolution(u8 species);
 extern s32 func_80063C90(u8 arg0, u8 arg1);
 extern s32 func_80063EE4(u8 arg0, u8 arg1);
 extern s32 func_80063F18(u8 arg0, u8 arg1);
-extern s32 func_88202158(u8 *, s32);
-extern s32 func_88902BA0(void *arg0, u8 arg1);
-extern u8 func_88903084(u8 arg0);
-extern u8 func_8890311C(u8 arg0);
-extern u8 func_889031EC(u8 arg0);
 
 
 s32 func_88202FD4(u8 *arg0, u8 *arg1) {
@@ -520,11 +504,8 @@ s32 func_88202FD4(u8 *arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_882033B0 begin */
-extern s32 func_88202158(u8 *, s32);
 extern void func_88902BE0(u8 *, u8);
-extern s32 func_80061B88(s32, u16);
 extern u8 func_80062E4C(u8);
-extern s32 func_8800005C(void);
 extern s8 D_889041A0;
 
 

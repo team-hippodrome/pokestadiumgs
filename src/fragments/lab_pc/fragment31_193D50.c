@@ -1,17 +1,23 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "4CC20.h"
+#include "641E0.h"
+#include "C180.h"
+#include "fragments/lab_pc_support/fragment36.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "35D40.h"
+#include "3E40.h"
+extern void _bzero(void *, s32);
 
 
 extern s32 func_88203FB4(void);
 extern s32 func_8004C594(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_88903C50(void *, s16, s16, s32, u8, u8, u8, u8, u8,
                          s32 *, s32 *, void (*)(void), void (*)(void));
-extern void func_88903B00(void);
 extern void D_88000E4C(void);
 extern s32 D_880068B4;
-extern s32 D_880068B8;
 extern s32 D_88234660;
 
 void func_88220AD0(s16 arg0, s16 arg1) {
@@ -24,8 +30,6 @@ void func_88220AD0(s16 arg0, s16 arg1) {
     D_88234660 = 0;
 }
 
-extern void func_88004990(u8, u8);
-extern s32 D_880068B8;
 void func_88220B80(void) {
     func_88004990(**D_88234800, 0);
     D_880068B8 = 1;
@@ -42,14 +46,8 @@ extern u8 *D_88234620;
 extern u8 D_88234630[];
 extern s8 D_8800686D[];
 extern s32 D_88234660;
-extern s32 *func_800635E0(u8 arg0);
-extern s8 *HAL_Strcpy(s8 *arg0, s8 *arg1);
 extern void func_80060D70(void *arg0, void *arg1);
 extern void func_80062C30(void *arg0);
-extern s32 func_8003514C(void);
-extern s32 func_88204050(void);
-extern void func_88221034(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
-extern void func_887009A0(void);
 extern void _bcopy(void *, void *, s32);
 void Util_Free(s32 arg0);
 
@@ -111,13 +109,6 @@ void func_88220BDC(void) {
     Util_Free((s32)D_88234800);
 }
 
-extern void *Util_Malloc(s32);
-extern void _bzero(void *, s32);
-extern void func_88700364(u32, u8 *, u32);
-extern s32 func_887002F4(void);
-extern s32 func_8870032C(void);
-extern void func_88700CE4(void);
-extern void func_88701240(void);
 extern u8 D_8800ED50[];
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8,
                          s32 *, s32 *, s32 *, s32 *, u8, u8);
@@ -169,7 +160,6 @@ void func_88220FB8(void) {
     }
 }
 
-extern void func_889033A0(s32);
 void func_8822100C(void) {
     func_889033A0((D_88234810 + 4));
 }

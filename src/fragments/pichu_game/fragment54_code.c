@@ -1,6 +1,20 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment54.h"
+#include "27590.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "3EA20.h"
+#include "4CC20.h"
+#include "47580.h"
+#include "36300.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "4420.h"
+#include "3D630.h"
+#include "3A00.h"
+#include "39C70.h"
 
 // This file's .data, [0x866066F0, 0x86606EE0): D_866066F0, the D_866066F4 table
 // (read by func_86600678 and func_86602828) and D_8660670C here, the tables
@@ -27,8 +41,6 @@ static s32 D_8660AB00[2];
 /* mkdraft:func_86600020 begin */
 extern void func_8003CD84(void);
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 
 
 void func_86600020(s32 arg0, s32 arg1) {
@@ -63,9 +75,6 @@ void func_86600020(s32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern s32 D_86606714;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_86600160(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -83,7 +92,6 @@ void func_86600160(s32 arg0, s32 arg1) {
 }
 
 extern u8 D_86606788;
-extern u32 func_8003570C(void);
 extern s32 D_866067E4[];
 extern s32 D_8660694C[][4];
 extern s32 D_86606ACC[];
@@ -195,7 +203,6 @@ extern s32 D_866066F4[];
 extern u8 D_86606788;
 extern s32 D_86606710;
 extern s32 D_8660670C;
-extern u32 func_8003570C(void);
 #define G54 ((St54 *)&D_86606788)
 #define REC (((Rec54 *)D_8660A990)[i])
 void func_86600678(void) {
@@ -425,7 +432,6 @@ extern s32 D_8660671C;
 extern s32 D_86606720;
 extern s32 D_86606724;
 extern f32 D_8660673C;
-extern u32 func_8003570C(void);
 extern void func_87F03B8C(u8 *);
 extern void func_87F0CB58(void);
 
@@ -509,7 +515,6 @@ extern s32 D_86606728;
 extern s32 D_866067FC;
 extern u8 D_86606AFC[];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
-extern u32 func_8003570C(void);
 
 
 void func_86601188(s32 arg0, s32 arg1) {
@@ -579,7 +584,6 @@ extern s32 D_86606B1C;
 extern s32 D_86606B20[];
 extern f32 D_80088E50[];
 extern f32 D_80087E50[];
-extern u32 func_8003570C(void);
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 
 
@@ -643,7 +647,6 @@ void func_86601408(s32 arg0) {
 
 extern s32 D_86606B40[][2];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
-extern u32 func_8003570C(void);
 void func_866016D0(s32 arg0) {
     volatile s32 pad[3];
     u32 rand1;
@@ -707,8 +710,6 @@ void func_866017E0(s32 arg0) {
 extern s32 D_866066F0;
 extern s32 D_86606B60;
 extern s32 D_8660AB00[];
-extern void ModelAnim_SetSpeed(void *, s32);
-extern void ModelAnim_SetEventFrame(void *, s16);
 extern void func_8003F3BC(void *, s32);
 extern s32 D_8660678C;
 #ifdef CC_CHECK
@@ -740,12 +741,8 @@ func_86601910(s32 arg0, void *arg1) {
 
 extern s32 D_866066F4[];
 extern s32 D_86606748;
-extern s32 ModelAnim_IsFinished();
 extern s32 func_8003F210(void *, s32);
-extern void ModelAnim_SetFrame(void *, s16);
-extern void ModelAnim_SetEventFrame(void *, s16);
 extern void func_8003F3BC(void *, s32);
-extern void func_80027A28(u16, u8);
 
 
 void func_86601A04(void *arg0, s32 arg1) {
@@ -954,9 +951,7 @@ extern s32 D_86606B80[][4];
 extern s32 D_86606BC0[][4];
 extern f32 D_86606718;
 extern void ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetEventFrame(void *, s16);
 extern void func_8003F3BC(void *, s32);
-extern void func_80027A28(u16, u8);
 void func_86601F70(void *arg0, s32 arg1) {
     u8 *record;
     u8 *position;
@@ -1029,12 +1024,10 @@ void func_86601F70(void *arg0, s32 arg1) {
 /* mkdraft:func_86602260 begin */
 extern s32 D_8660678C;
 extern s32 D_86606714;
-extern void ModelAnim_SetSpeed(void *, s32);
 extern void func_86601A04(void *, s32);
 extern s32 func_86601C98(void *, s32);
 extern void func_866017E0(s32);
 extern void func_86601F70(void *, s32);
-extern void func_80027A28(u16, u8);
 extern u8 D_866098A0[];
 
 
@@ -1091,9 +1084,6 @@ extern s32 D_8660678C;
 extern u8 D_866098A0[];
 extern s32 func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
-extern void ModelAnim_SetEventFrame(void *, s16);
-extern void ModelAnim_SetFrame(void *, s16);
-extern void ModelAnim_SetSpeed(void *, s32);
 
 
 void func_866023F4(s32 mode, void *arg1) {
@@ -1237,7 +1227,6 @@ extern u8 D_87F15B70[];
 extern void *D_86606C08[];
 extern void *D_86606D24[];
 extern void *D_86606754[];
-extern void func_8003F114(void *, s32, s32, s32);
 extern s32 D_86606DD4[];
 extern s32 D_86606DF4[];
 extern s32 D_86606B64[];
@@ -1249,13 +1238,9 @@ extern s32 D_866066F4[];
 extern u8 D_86606788;
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern void func_8004DDF4(s32);
 extern void *func_80040E80(void *, void *);
-extern s32 WidgetTree_RunMessagePanelSilent(void *, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern F54Ret func_87F0AD50(void *, s32, s32);
 extern s32 func_8004DFEC(void *, s32, F54Ret);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_87F01870(void *);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F03700(void *, s32);
@@ -1263,8 +1248,6 @@ extern void func_87F034F0(void *, void *, s32);
 extern void func_87F09EBC(void *, void *);
 extern void func_80041E2C(void);
 extern void func_80037E9C(s32, void *);
-extern void func_8003F018(void *);
-extern void func_8003F03C(void *, void *);
 extern void func_80037E3C(void *, void *, s32);
 extern void func_87F06430(void *, s32);
 #define F54(p, o) (*(f32 *)((u8 *)(p) + (o)))
@@ -1425,14 +1408,6 @@ void func_86603100(void) {
 }
 
 /* mkdraft:func_86603108 begin */
-extern void Font_DisableTwoCycleTexturing(void);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800497E4(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 extern void func_87F09040(void);
 extern s32 D_866066F0;
 extern s32 D_86606720;
@@ -1537,9 +1512,6 @@ extern s32 D_86606E3C[];
 extern s32 D_86606E4C[][2];
 extern s32 D_86606E6C[][2];
 extern s32 D_86606E94[][2];
-extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8004D1FC(u8 *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 // .bss block from 0x86607224, viewed as one record so the function shares its address.
 #define F54REC(r, o) (*(s32 *)((u8 *)(r) + (o)))
@@ -1728,9 +1700,7 @@ void func_86604084(void) {
 }
 
 extern void func_800088DC(void);
-extern void GfxImage_FillCurrent(Gfx **, u16);
 extern s32 D_86606714;
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(void *);
 extern void func_87F0CB68(void);
 extern void func_87F07FE8(void *);
@@ -1819,12 +1789,6 @@ void func_866040B8(void) {
     func_80008648();
 }
 
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
-extern void func_8003EF70(void *);
-extern void ModelAnim_SetFrame(void *, s16);
-extern void ModelAnim_SetEventFrame(void *, s16);
-extern void ModelAnim_SetSpeed(void *, s32);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern void ModelAnim_SetAnimation(void *, s32);
@@ -1872,13 +1836,7 @@ extern s32 D_8660678C;
 extern u8 D_86606788;
 extern s32 D_866067A0;
 extern u8 D_86606884[];
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
 extern void func_8003F3BC(void *, s32);
-extern void ModelAnim_SetEventFrame(void *, s16);
-extern void ModelAnim_SetFrame(void *, s16);
-extern void ModelAnim_SetSpeed(void *, s32);
-extern void func_80027A28(u16, u8);
 extern void func_866016D0(s32);
 extern void StageFade_StartFromOpaque(s32);
 void func_87F00688(void);
@@ -1970,7 +1928,6 @@ extern u8 func_87F08208(void *);
 extern void StageContext_SetClearColor(s32);
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
-extern void func_800226C0(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern u8 D_86606788;
 void func_8660484C(void) {
@@ -2034,8 +1991,6 @@ s32 func_86604954(void) {
 extern u8 D_86606788;
 extern void func_800279C4(s32);
 extern void func_86601188(s32, s32);
-extern void func_8003EF60(void *);
-extern u32 func_8003570C(void);
 #define S54(o) (*(s32 *)((u8 *)&D_86606788 + (o)))
 #define R54(rec, o) (*(s32 *)((u8 *)(rec) + (o)))
 #define M54(i) (D_86607410 + (i) * 0x168)
@@ -2439,7 +2394,6 @@ void func_86605098(void) {
 }
 
 extern s32 D_8660679C;
-extern u32 func_8003570C(void);
 void func_866055C8(void) {
     s32 value;
     D_8660A980[0] = D_8660679C / 1800;
@@ -2804,25 +2758,18 @@ void func_866061E0(void) {
 }
 /* mkdraft:func_866061E0 end */
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574();
-extern void func_8004C8C0(s32);
 extern void func_86602828();
 extern void func_866061E0();
 extern void func_87F00030();
 extern void func_87F01F34(void *);
 extern void func_87F06EAC(s32, s32 *, void *);
 extern void func_87F0F480(void *);
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
 extern u8 D_446E30;
 extern s32 D_86606814;
 extern void func_80027EE0(u16);
-extern void func_8004C09C(s32 arg0);
-extern s32 func_80047588(s32 arg0, s32 arg1);
-u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];
 void func_87F0C980(void);
@@ -2830,7 +2777,6 @@ void func_80047610(void);
 void func_8004C398(void);
 void Gfx_FreeDisplayListBuffers(void);
 s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 void func_87F0C980(void);
 void func_80047610(void);
 void func_8004C398(void);

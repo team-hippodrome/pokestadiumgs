@@ -1,8 +1,14 @@
 #include "global.h"
 #include "fragment64.h"
+#include "44E70.h"
+#include "4CC20.h"
+#include "4EE50.h"
+#include "dp_intro.h"
+#include "3A00.h"
+#include "3280.h"
+extern void _bzero(void *, s32);
 
 
-extern u8 D_87F113D0[18];
 void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot) {
     s32 row;
     s32 kind;
@@ -27,7 +33,6 @@ void Fragment64_IncrementMatchingCounters(u8 *root, s32 slot) {
     }
 }
 
-extern void _bzero(void *, s32);
 void func_87F09870(s32 *arg0) { _bzero(arg0, 0x1C); *arg0 = 0; }
 
 extern void Audio_PlayDefaultSound(u16);
@@ -95,10 +100,6 @@ void Fragment64_AdvancePanelAnimation(Fragment64MotionState *state) {
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[], D_80094F50[];
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
     F64TextureExtent *texture;
     if (state->mode != 0) {
@@ -128,12 +129,7 @@ void Fragment64_DrawExpandingPanel(Fragment64MotionState *state) {
 
 extern void func_87F0E390(u8 *, s32);
 extern s32 func_8004DC6C(s32);
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 func_8004C8C0(u16);
 
 void func_87F09EBC(u8 *arg0, s32 arg1) {
     u8 *sp2C;
@@ -263,7 +259,6 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
     }
 }
 
-extern s32 func_80001FF0(void);
 s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     Fragment64MotionState *panel;
     s32 done;

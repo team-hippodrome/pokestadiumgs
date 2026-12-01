@@ -1,6 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment30.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "4AC10.h"
+#include "517E0.h"
+extern void _bzero(void *, s32);
 
 
 extern s8 D_88006868;
@@ -10,7 +19,6 @@ extern void func_8005DFD4(s32, s32);
 extern s32 func_8005B120(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void GbTower_StartPortSession(s8);
-extern void func_80052ECC(s32);
 extern void func_80054E48(s32);
 
 s32 func_88102F60(void) {
@@ -42,13 +50,11 @@ s32 func_88102F60(void) {
 }
 
 extern void Input_SetRepeatController(void *);
-extern s32 D_880068B8;
 void func_88103058(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
-extern void Util_Free(void *);
 extern s32 D_880068B4;
 void func_88103080(void) {
     Input_SetRepeatController(D_80087200);
@@ -56,17 +62,13 @@ void func_88103080(void) {
     Util_Free(D_88104E90);
 }
 
-extern void func_88004990(s32, s32);
 void func_881030BC(void) {
     func_88004990(**(u8 **)(D_88104E90), 0);
     D_880068B8 = 1;
 }
 
 /* mkdraft:func_881030F4 begin */
-extern void func_800226C0(s32);
 extern s32 func_8005A228(s8);
-extern void func_88002720(void *, u16, void *);
-extern s8 D_8800EF40;
 extern s8 D_8800EF41;
 
 // Per-frame update of the GB Tower port menu state at D_88104E90. The u8 at +0xD0 counts
@@ -160,19 +162,8 @@ void func_881030F4(void) {
 /* mkdraft:func_881030F4 end */
 
 extern s32 D_8800687C;
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void *func_8004C874(s32, s32);
-extern void func_80049064(s32, s32, s32, s32);
-extern void func_800499EC(void);
-extern s32 func_800472E0(s32);
-extern void func_8004989C(s32);
-extern s32 *func_800635E0(u8);
-extern s32 func_8004C54C(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_80048E30(s32, s32, s32, void *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
-extern void Ui_DrawAnimatedTextureMarker(s32, s16);
 
 void func_881033FC(void) {
     typedef struct {
@@ -219,8 +210,6 @@ void func_881033FC(void) {
 extern unk_func_881035C0 D_88006020;
 extern u8 D_8800686D[];
 extern u8 D_8800ED50[];
-extern void *Util_Malloc(s32);
-extern void _bzero(void *, s32);
 extern u8 func_88A01074(u8, u8, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);

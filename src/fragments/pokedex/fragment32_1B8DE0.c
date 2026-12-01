@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment32.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "63CF0.h"
 
 
 extern s8 D_88601894;
@@ -36,8 +39,6 @@ s32 func_88307AD0(s32 list, s8 offset) {
 }
 
 extern s32 func_88307AD0(s32, s8);
-extern void *func_8004C874(s32, s32);
-extern s32 func_80063270(u8);
 s32 func_88307BCC(s32 arg0, u8 arg1) {
     s32 value = func_88307AD0(arg0, arg1);
     s8 narrowed = value;
@@ -104,10 +105,7 @@ void func_88307DA4(void) {
 
 extern Gfx *D_800D0510;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_80049064(s32, s32, s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 extern void func_88000510(u8 *, s8);
-extern s32 func_88307BCC(s32, u8);
 extern s32 func_88307AD0(s32, s8);
 void func_88307DE8(void) {
     s32 i;

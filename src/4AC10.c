@@ -1,5 +1,9 @@
 #include "global.h"
 #include "4AC10.h"
+#include "44E70.h"
+#include "7A50.h"
+#include "8470.h"
+#include "4CC20.h"
 
 
 extern Gfx *D_800D0510;
@@ -65,7 +69,6 @@ void Ui_DrawBorderStyleC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 StageContext_IsHighResolution(void);
 extern u8 D_80094DE0[];
 void Ui_FillInsetRectangleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -78,7 +81,6 @@ void Ui_FillInsetRectangleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 StageContext_IsHighResolution(void);
 extern u8 D_80094DE0[];
 void Ui_FillInsetRectangleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -91,10 +93,7 @@ void Ui_FillInsetRectangleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 }
 
 /* mkdraft:Ui_DrawGradientQuad begin */
-extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
 
 void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
@@ -129,7 +128,6 @@ void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *a
 /* mkdraft:Ui_DrawGradientQuad end */
 
 extern Gfx *D_800D0510;
-extern s32 StageContext_IsHighResolution(void);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
@@ -146,7 +144,6 @@ void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 StageContext_IsHighResolution(void);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -167,7 +164,6 @@ void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 }
 
 extern Gfx *D_800D0510;
-extern s32 StageContext_IsHighResolution(void);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
@@ -184,9 +180,6 @@ void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 StageContext_IsHighResolution(void);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
-extern void func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 void func_8004AF18(s32 arg0, s32 arg1) {
@@ -207,7 +200,6 @@ void func_8004AF18(s32 arg0, s32 arg1) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern void func_8004AF18(s32, s32);
 void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 {
   s16 phase = D_800950D0;
@@ -228,8 +220,6 @@ void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 }
 
 /* mkdraft:func_8004B09C begin */
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 func_8004D1FC(u8 *arg0);
 extern f32 D_80087E50[];
 
 // Draws the four 0x10x0xF textured corners of the arg0/arg1/arg2/arg3 rectangle.
@@ -269,7 +259,6 @@ s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8
 }
 /* mkdraft:func_8004B09C end */
 
-extern s32 func_8004B09C(s32, s32, s32, s32, u16 *, u8, u8, u8, s32);
 void func_8004B2CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7) {
     func_8004B09C(arg0, arg1, arg2, arg3, D_80095110, arg4, arg5, arg6, arg7);
 }
@@ -278,9 +267,7 @@ void func_8004B314(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_8004B09C(arg0, arg1, arg2, arg3, D_80095114, 0xF0, 0xD4, 0x68, 1);
 }
 
-extern u8 *func_8004CA60(void *texture);
 extern void func_800459AC(u8 *image, u8 format, u8 size, u16 width, s32 height, s32 swapped, s32 palette, s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 // Draws a nine-slice frame from the single texture in arg4. The four corners are drawn at the texture's own size and
 // the four edges are stretched between them; an edge passes 0 for the texture coordinate of the axis it stretches,

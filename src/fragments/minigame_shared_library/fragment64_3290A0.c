@@ -1,5 +1,11 @@
 #include "global.h"
 #include "fragment64.h"
+#include "3280.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "4EE50.h"
 
 
 /* mkdraft:func_87F06430 begin */
@@ -171,8 +177,6 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern void func_800504BC(s16 *);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     s32 x;
@@ -349,21 +353,16 @@ extern void func_8004C4B0(s32);
 
 extern s32 func_8004DC6C(s32);
 
-extern s32 main_pool_get_available(void);
 
-extern s32 MainPool_AllocState(s32, s32);
 
 extern s32 func_80040E80(s32, void *);
 
 extern void func_80037E9C(s32, void *);
 
-extern s32 func_8004EB58(s32, s32);
 
-extern void MainPool_FinalizeAllocation(s32);
 
 extern void func_8004DCFC(s32, u32 *);
 
-extern s32 func_8004C8C0(s32);
 
 extern void func_87F0A6C8(s32, u32, u32 *, u32 *);
 
@@ -534,14 +533,6 @@ func_87F06734(arg0, arg1, arg2);
 }
 extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D1FC(void *);
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_87F0785C(u8 *arg0) {

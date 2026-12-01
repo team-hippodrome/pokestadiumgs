@@ -71,4 +71,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1);
 s32 func_80044144(unk_func_80044144_arg0* arg0);
 s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
+
+s32 func_80043AEC(CopyState_80043AEC *arg0, s32 arg1, void *arg2);
+
 #endif // _44300_H_

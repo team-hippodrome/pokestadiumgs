@@ -253,4 +253,11 @@ void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2);
 void func_8000DEA0(void);
 
+
+Acmd * func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr);
+Acmd * func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
+Acmd * func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
+Acmd * func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
+Acmd * func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesisStateGS *synthState, s16 *aiBuf, s32 numSamplesPerUpdate, Acmd *cmd, s32 updateIndex);
+
 #endif // _CE80_H_

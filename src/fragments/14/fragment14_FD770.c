@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment14.h"
+#include "47580.h"
+#include "72720.h"
+#include "audio_cue_dispatch.h"
+#include "4CC20.h"
+#include "641E0.h"
 
 
 /* Preserve the original named zero word in this file's readonly data. */
@@ -77,11 +82,6 @@ f32 Fragment14_ComputeGridRectangles(void *arg0, void *arg1, void *arg2, void *a
 
 extern void func_816048E0(s32, s32, s32, s32, f32);
 extern void func_816073A0(void *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern s32 func_8004C874(s32, s32);
-extern void func_800495BC(s32, s32, s32);
-extern void func_800499EC(void);
 extern void func_81607408(void);
 void func_81305A10(void *arg0, void *arg1, f32 arg2) {
     s16 temp_a3;
@@ -123,7 +123,6 @@ void Fragment14_ComputeGridCursorPosition(u8 *arg0, s16 *arg1) {
 }
 
 /* mkdraft:func_81305BA8 begin */
-extern f32 func_80071CA0(f32 value, f32 *whole);
 
 
 void func_81305BA8(void *arg0, s32 *arg1, s32 *arg2) {
@@ -143,10 +142,6 @@ void func_81305BA8(void *arg0, s32 *arg1, s32 *arg2) {
 /* mkdraft:func_81305C54 begin */
 extern void func_816048E0(s32, s32, s32, s32, f32);
 extern void func_816073A0(void *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern s32 func_800635E0(u8);
-extern void func_800499EC(void);
 extern void func_81607408(void);
 extern void func_8160732C(void *, void *);
 extern void func_8160724C(s16 *, s16 *);
@@ -255,7 +250,6 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
 /* mkdraft:func_81305C54 end */
 
 extern Gfx *D_800D0510;
-extern void func_8004989C(s32);
 extern s32 func_816020BC(u8);
 void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
     s32 result;
@@ -285,9 +279,6 @@ void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
     }
 }
 
-extern void func_81305A10(void *, void *, f32);
-extern void func_81305C54(void *, void *, f32);
-extern void func_81305FB4(void *, void *, f32);
 extern s32 func_81600DA8(void *, void *);
 void func_813060C8(void *arg0, void *arg1) {
     u8 sp38[8];
@@ -310,7 +301,6 @@ void func_813060C8(void *arg0, void *arg1) {
 }
 
 extern s32 func_81601980(s32 *, s32);
-extern void func_800226C0(s32);
 void Fragment14_ConfirmGridSelection(u8 *arg0) {
     s32 selected = func_81305634(arg0);
 
@@ -329,7 +319,6 @@ void func_813061E8(u8 *arg0) {
     *(f32 *)(arg0 + 0x78) = 4.0f;
 }
 
-extern void func_800226C0(s32);
 // The cursor cell (column, row) at +8, copied to +0xC as the previous cell.
 
 void func_81306208(u8 *arg0) {

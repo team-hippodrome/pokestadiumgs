@@ -32,4 +32,9 @@ void * mem_pool_alloc(MemPool3A00 *node, s32 size);
 void mem_pool_free(S1_MemoryPool* pool, void* addr);
 void MainPool_ResetState(u8 *arg0);
 
+
+u8 * MainPool_AllocState(s32 arg0, s32 arg1);
+void MainPool_FinalizeAllocation(struct S1_MemoryBlock* block);
+s32 MainPool_AllocAligned(MainPoolState *state, s32 arg1, s32 arg2);
+
 #endif // _3A00_H_

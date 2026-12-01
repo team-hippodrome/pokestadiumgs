@@ -1,6 +1,18 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment41.h"
+#include "44E70.h"
+#include "4AAD0.h"
+#include "56F90.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "3E40.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
 
 
 extern void Input_SetRepeatController(void *);
@@ -14,10 +26,8 @@ void func_88C00020(Frag41_Input *arg0) {
     Input_SetRepeatController(D_80087200);
 }
 
-extern void func_800226C0(s32);
 extern s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds);
 extern void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
-extern s32 Input_GetRepeatedDPad(void);
 extern u32 D_800CDA34;
 
 // View of the play clock at the top of Frag41_State: days/hours/minutes/seconds at
@@ -209,8 +219,6 @@ void func_88C006B8(void) {
 
 /* mkdraft:func_88C00AB0 begin */
 extern u32 D_800CDA34;
-extern s32 func_80001FF0(void);
-extern void func_800226C0(s32);
 
 // View of D_88C01A60 as a wall clock: func_88C00AB0 advances unk0C by the frame
 // count elapsed since the unk08 timestamp, then cascades unk04/unk03/unk02/unk00
@@ -289,12 +297,7 @@ void MathUtil_BuildTransformMtx_fragment41(Mtx* arg0, f32 arg1, f32 arg2, f32 ar
 }
 
 /* mkdraft:func_88C00CE4 begin */
-extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void MathUtil_BuildTransformMtx_fragment41(Mtx *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 
 void func_88C00CE4(f32 arg0, s32 arg1) {
@@ -348,11 +351,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
 /* mkdraft:func_88C00CE4 end */
 
 extern u8 D_80094E38[];
-extern void GfxImage_FillCurrent(void *arg0, u16 arg1);
-extern s32 func_80008648(void);
 extern void func_800088DC(void);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
-extern s32 func_8004D19C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 extern Color_RGB8 D_88C01890[7];
 extern Color_RGB8 D_88C018A8[7];
@@ -383,10 +382,6 @@ void func_88C0107C(s32 arg0) {
     func_80008648();
 }
 
-extern s32 func_80001FF0(void);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
-extern void func_88C0107C(s32);
 void func_88C01398(void) {
     u16 count;
     s32 i;
@@ -414,7 +409,6 @@ void func_88C01494(void) {
 }
 
 extern void func_800225C4(s32);
-extern void StageFade_StartFromTransparent(s32);
 void func_88C014D8(void) {
     u16 count;
     s32 i;
@@ -432,14 +426,11 @@ void func_88C014D8(void) {
 }
 
 /* mkdraft:func_88C015DC begin */
-extern void func_8004C8C0(s32);
-extern void func_80057908(s32);
 extern void func_8005A014(s32);
 extern void func_8005A034(s32);
 extern s32 func_8005D92C(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 func_8005F3B0(s32, s32, s32, s32, s32);
-extern void *Util_Malloc(s32);
 extern u32 D_800CDA34;
 
 // Fields func_88C015DC writes into the 0x30-byte block D_88C01A60 points at.
@@ -501,13 +492,6 @@ void func_88C015DC(void) {
 }
 /* mkdraft:func_88C015DC end */
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
-extern void func_80008574();
-extern void func_88C015DC();
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
 s32 fragment41_main(s32 arg0, s32 arg1) {
     s32 sp24;
 
