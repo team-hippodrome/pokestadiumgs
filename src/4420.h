@@ -24,6 +24,61 @@ typedef struct PresJpegHeader {
 
 typedef void (*S1_ret_func_80004454)(void);
 
+typedef struct S1_JpegHuffmanTable {
+    u8 codeOffs[16];
+    u16 codesA[16];
+    u16 codesB[16];
+    u8 *symbols;
+} S1_JpegHuffmanTable;
+
+typedef struct S1_unk_func_80003680_sp27 {
+    u32 unk_00;
+    u8 chromaSubsamplingMode;
+    u8 subsamplingVariant;
+    S1_JpegHuffmanTable *dcLumaTable;
+    S1_JpegHuffmanTable *acLumaTable;
+    S1_JpegHuffmanTable *dcChromaTable;
+    S1_JpegHuffmanTable *acChromaTable;
+    s8 unk_18;
+} S1_unk_func_80003680_sp27;
+
+typedef struct S1_PERSSZP {
+    /* 0x00 */ char magic[0x8];
+    /* 0x08 */ u32 header_size;
+    /* 0x0C */ u32 decompressed_size1;
+    /* 0x10 */ u32 decompressed_size2;
+    /* 0x14 */ u32 relocationCount;
+} S1_PERSSZP;
+
+struct S1_MainPoolBlock;
+typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock *, u32);
+typedef struct S1_MainPoolBlock {
+    struct S1_MainPoolBlock *prev;
+    struct S1_MainPoolBlock *next;
+    S1_AllocateFunc func;
+    s32 arg;
+} S1_MainPoolBlock;
+
+typedef struct S1_MainPoolState {
+    s32 freeSpace;
+    S1_MainPoolBlock *listHeadL;
+    S1_MainPoolBlock *listHeadR;
+    struct S1_MainPoolState *prev;
+} S1_MainPoolState;
+
+typedef struct S1_Fragment {
+    u32 inst[2];
+    union {
+        char magic[8];
+        u32 magicWords[2];
+    };
+    u32 headerSize;
+    u32 relocOffset;
+    u32 sizeInRom;
+    u32 sizeInRam;
+    char data[1];
+} S1_Fragment;
+
 typedef struct S1_BinArchiveFile4420 {
     u32 offset;
     u32 size;

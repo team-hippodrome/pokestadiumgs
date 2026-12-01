@@ -10,6 +10,14 @@ typedef struct LearnEntry {
     /* 0x2 */ u8 mask;
 } LearnEntry; // size = 0x3
 
+typedef struct unk_Pokemon_GetDisplaySpecies {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 pad_01[0x15];
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ u8 pad_18[6];
+    /* 0x1E */ u8 unk_1E;
+} unk_Pokemon_GetDisplaySpecies;
+
 
 /* Function prototypes */
 s32 * func_800635E0(u8 arg0);

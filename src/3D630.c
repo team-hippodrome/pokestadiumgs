@@ -82,7 +82,7 @@ void GeoRender_SetFogColor(SceneMaterialParameters *node) {
 }
 
 void GeoRender_RestoreRenderMode(s32 arg0) {
-    if ((*(s32 *)((u8 *)(D_801263A8) + (0x14))) & 0xFF) {
+    if (((SceneMaterialState *)D_801263A8)->fogColor.rgba & 0xFF) {
         GeoRender_SetRenderMode();
     }
 }
@@ -99,14 +99,14 @@ void GeoRender_SetPrimitiveColor(ScenePrimitiveColor *node) {
 }
 
 void func_8003D188(u8 *arg0) {
-    if (((u8 *)D_801263A8)[0x25] != arg0[0]) {
+    if (((SceneMaterialState *)D_801263A8)->combineMode != arg0[0]) {
         func_8003CBD4();
         func_8003CB3C(D_800D0510++, arg0[0], arg0[1]);
-        ((u8 *)D_801263A8)[0x25] = arg0[0];
+        ((SceneMaterialState *)D_801263A8)->combineMode = arg0[0];
     }
 }
 
-void func_8003D1F8(s32 arg0) { if (func_8003CD58(((u8 *)D_801263A8)[0x25]) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } *(s32 *)((u8 *)D_801263A8 + 0x18) = 0; *(s32 *)((u8 *)D_801263A8 + 0x1C) = 0; *(s32 *)((u8 *)D_801263A8 + 0x20) = 0; }
+void func_8003D1F8(s32 arg0) { if (func_8003CD58(((SceneMaterialState *)D_801263A8)->combineMode) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } ((SceneMaterialState *)D_801263A8)->unknown18 = 0; ((SceneMaterialState *)D_801263A8)->unknown1C = 0; ((SceneMaterialState *)D_801263A8)->unknown20 = 0; }
 
 void GeoRender_BindTexture(SceneMaterialParameters *node) {
     SceneBoundTexture *texture;

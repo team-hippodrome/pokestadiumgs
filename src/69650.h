@@ -2,11 +2,20 @@
 #define _69650_H_
 
 #include "global.h"
+#include "68F90.h"
 
 
 #pragma pack(1)
 typedef struct { s32 a; s32 b; u8 c; } Copy9Layout;
 #pragma pack(0)
+
+typedef struct unk_func_80068A50 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 pad_01[3];
+    /* 0x04 */ Copy9Layout unk_04;
+    /* 0x0D */ u8 pad_0D[0x4B];
+    /* 0x58 */ u8 unk_58;
+} unk_func_80068A50;
 
 typedef struct SceneConfig69650 {
     s32 unk_00;
@@ -32,7 +41,7 @@ typedef struct Unk68B78 {
 
 typedef struct SceneContext69650 {
     u8 unk_00[0x2C];
-    void *unk_2C;
+    unk_func_800684F0_2C *unk_2C;
 } SceneContext69650;
 
 

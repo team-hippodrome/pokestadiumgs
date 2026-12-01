@@ -2,6 +2,12 @@
 #define _67F00_H_
 
 #include "global.h"
+#include "68F90.h"
+
+typedef struct unk_func_80067300_arg0 {
+    /* 0x000 */ u8 pad_000[0x93C];
+    /* 0x93C */ s8 unk_93C;
+} unk_func_80067300_arg0;
 
 typedef struct unk_func_80067300 {
     s16 unk_00;
@@ -33,7 +39,7 @@ typedef struct SceneContext67B8C {
     u8 unk_00[0x24];
     u8 *unk_24;
     u8 unk_28[4];
-    void *unk_2C;
+    unk_func_800684F0_2C *unk_2C;
 } SceneContext67B8C;
 
 typedef struct UnkCAE0 {

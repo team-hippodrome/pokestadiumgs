@@ -16,6 +16,59 @@ typedef struct S1_DeckHandle {
     /* 0x0A */ s16 cursor; // Deck_SetCursor
 } S1_DeckHandle;
 
+typedef struct unk_func_80060FF8 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02[4];
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u32 unk_08;
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u16 unk_0E;
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ u16 unk_12;
+    /* 0x14 */ u16 unk_14;
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ u8 unk_18[4];
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+    /* 0x1F */ u8 pad_1F;
+    /* 0x20 */ u8 unk_20;
+    /* 0x21 */ u8 unk_21;
+    /* 0x22 */ u8 unk_22;
+    /* 0x23 */ u8 pad_23;
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ u8 pad_25;
+    /* 0x26 */ u16 unk_26;
+    /* 0x28 */ u16 unk_28;
+    /* 0x2A */ u16 unk_2A;
+    /* 0x2C */ u16 unk_2C;
+    /* 0x2E */ u16 unk_2E;
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ u16 unk_32;
+} unk_func_80060FF8;
+
+typedef struct unk_func_8006276C_arg0 {
+    /* 0x00 */ u8 pad_00[0x21];
+    /* 0x21 */ u8 unk_21[0x8];
+    /* 0x29 */ u8 unk_29;
+    /* 0x2A */ u8 unk_2A;
+    /* 0x2B */ u8 unk_2B[2];
+    /* 0x2D */ u8 unk_2D;
+    /* 0x2E */ u8 unk_2E;
+} unk_func_8006276C_arg0;
+
+typedef struct unk_func_8006276C_arg1 {
+    /* 0x00 */ u8 pad_00[0x42];
+    /* 0x42 */ u8 unk_42[2];
+    /* 0x44 */ u8 unk_44[0x21];
+    /* 0x65 */ u8 unk_65;
+    /* 0x66 */ u8 unk_66[0xC];
+    /* 0x72 */ u16 unk_72;
+    /* 0x74 */ u8 unk_74;
+    /* 0x75 */ u8 unk_75;
+} unk_func_8006276C_arg1;
+
 
 /* Function prototypes */
 void func_800609D0(void);

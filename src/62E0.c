@@ -76,8 +76,8 @@ void func_800058B4(UNUSED void *arg0) {
     scale = 1.0f;
     while (1) {
         func_80004F34(D_800CDA60);
-        if (*(s16 *)((u8 *)D_800CD020 + 0xA38) != 0) {
-            if ((u32)*(s32 *)(D_800CDA60 + 0x5E0) < 16) {
+        if (((unk_D_800CD020_62E0 *)D_800CD020)->unk_A38 != 0) {
+            if ((u32)((unk_D_800CDA60 *)D_800CDA60)->unk_5E0 < 16) {
                 temp_v0 = func_80001FE4();
                 if (temp_v0 != NULL) {
                     if (temp_v0->width == 320) {
@@ -90,11 +90,11 @@ void func_800058B4(UNUSED void *arg0) {
                 } else {
                     SoftReset_ClearLines320(osViGetCurrentFramebuffer());
                 }
-                (*(s32 *)(D_800CDA60 + 0x5E0))++;
-            } else if (*(s32 *)(D_800CDA60 + 0x5E0) == 16) {
+                ((unk_D_800CDA60 *)D_800CDA60)->unk_5E0++;
+            } else if (((unk_D_800CDA60 *)D_800CDA60)->unk_5E0 == 16) {
                 osViBlack(1);
                 osViSetYScale(scale);
-                (*(s32 *)(D_800CDA60 + 0x5E0))++;
+                ((unk_D_800CDA60 *)D_800CDA60)->unk_5E0++;
             }
         }
     }
@@ -103,7 +103,7 @@ void func_800058B4(UNUSED void *arg0) {
 extern void Sched_InitClientQueue(void *, s32, s32);
 void SoftReset_CreateThread(void) {
     Sched_InitClientQueue(D_800CDA60, 2, 1);
-    *(s32 *)(D_800CDA60 + 0x5E0) = 0;
+    ((unk_D_800CDA60 *)D_800CDA60)->unk_5E0 = 0;
     osCreateThread((OSThread *)D_800CDA60, 0x15, func_800058B4, NULL, &D_800CE040, 0x1E);
     osStartThread((OSThread *)D_800CDA60);
 }

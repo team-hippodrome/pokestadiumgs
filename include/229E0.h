@@ -568,27 +568,45 @@ extern u8 D_800D2B41; void func_800331B8(void) ;
 extern u8 D_800D2B41; void func_800331C8(void) ;
 
 typedef struct GbAudioStreamRecord {
-    s16 unk_00;
-    u8 unk_02;
-    u8 flags_03;
-    u8 flags_04;
-    u8 unk_05[15];
-    u8 flags_14;
-    u8 unk_15;
-    u8 unk_16;
-    u8 unk_17;
-    u16 unk_18;
-    u8 unk_1A;
-    u8 unk_1B;
-    u8 unk_1C;
-    u8 unk_1D;
-    u8 unk_1E[6];
-    u8 unk_24;
-    u8 unk_25;
-    u8 unk_26;
-    u8 unk_27;
-    u8 unk_28[20];
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 flags_03;
+    /* 0x04 */ u8 flags_04;
+    /* 0x05 */ u8 unk_05;
+    /* 0x06 */ u8 pad_06[2];
+    /* 0x08 */ u8 *unk_08;
+    /* 0x0C */ u8 *unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ u8 flags_14;
+    /* 0x15 */ u8 unk_15;
+    /* 0x16 */ u8 unk_16;
+    /* 0x17 */ u8 unk_17;
+    /* 0x18 */ u16 unk_18;
+    /* 0x1A */ u8 unk_1A;
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ u8 unk_1E;
+    /* 0x1F */ u8 unk_1F;
+    /* 0x20 */ u8 unk_20;
+    /* 0x21 */ u8 pad_21;
+    /* 0x22 */ u16 unk_22;
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ u8 unk_25;
+    /* 0x26 */ u8 unk_26;
+    /* 0x27 */ u8 unk_27;
+    /* 0x28 */ u8 unk_28[8];
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ u8 unk_32[4];
+    /* 0x36 */ u8 unk_36;
+    /* 0x37 */ u8 unk_37[5];
 } GbAudioStreamRecord;
+
+typedef struct unk_func_80034CA0 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 pad_01[3];
+    /* 0x04 */ u8 *unk_04;
+} unk_func_80034CA0;
 
 void GbAudio_UpdateChannelIfEnabled(u8 channel) ;
 
@@ -1344,6 +1362,7 @@ struct S1_unk_D_86002F58_004_000_040 {
 };
 struct S1_unk_D_86002F58_004_000_054 {
     /* 0x00 */ s16 unk_00;
+    /* 0x02 */ u16 unk_02;
     /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
     /* 0x08 */ s16 unk_08;
     /* 0x0A */ u16 unk_0A;
@@ -1852,7 +1871,8 @@ extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeType3Pass(s32 arg0) ;
 
 typedef struct {
-    u8 pad[0x1A];
+    u8 pad[0x18];
+    s16 unk_18;
     u16 unk_1A;
     s8 lightCount;
     s8 unknown1D;
@@ -2352,6 +2372,8 @@ typedef struct {
     u8 unknown06[6];
     void **transformTracks;
     void **eventTracks;
+    void *unknown14;
+    void *unknown18;
 } SceneAnimationBank;
 typedef SceneAnimationBank *(*SceneAnimationBankGetter)(s32, s32);
 typedef struct {
@@ -2787,5 +2809,39 @@ extern s32 D_80126F24;
 S1_arg1_func_80019420 *BattleAnim_LoadResourceTable(s32 arg0) ;
 
 s32 func_80042ADC(u8 *arg0) ;
+
+typedef struct unk_func_8003A3EC {
+    /* 0x00 */ S1_GraphNode unk_00;
+    /* 0x18 */ S1_GraphNode *unk_18;
+} unk_func_8003A3EC;
+
+typedef struct unk_func_8003ABA0 {
+    /* 0x00 */ S1_GraphNode unk_00;
+    /* 0x18 */ s32 unk_18;
+} unk_func_8003ABA0;
+
+typedef struct unk_func_8003BC48 {
+    /* 0x00 */ S1_GraphNode unk_00;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s16 unk_1C;
+} unk_func_8003BC48;
+
+typedef struct unk_func_8003BEF0 {
+    /* 0x00 */ S1_GraphNode unk_00;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ MtxF unk_1C;
+} unk_func_8003BEF0;
+
+typedef struct unk_func_8003BF9C {
+    /* 0x00 */ S1_GraphNode unk_00;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ S1_Vec3f unk_1C;
+    /* 0x28 */ f32 unk_28;
+} unk_func_8003BF9C;
+
+typedef struct unk_func_8003C38C {
+    /* 0x00 */ S1_GraphNode unk_00;
+    /* 0x18 */ s16 unk_18;
+} unk_func_8003C38C;
 
 #endif

@@ -63,7 +63,7 @@ u8 *func_800411F0(void *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     u8 *sp1C;
 
     if (arg1 == NULL) {
-        var_a1 = MainPool_AllocAligned(arg0, *(u32 *)((u8 *)arg3 + 0x10), 0x10);
+        var_a1 = MainPool_AllocAligned(arg0, ((unk_func_800411F0 *)arg3)->unk_10, 0x10);
     } else {
         var_a1 = arg1;
     }
@@ -120,26 +120,27 @@ s32 func_800413E8(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) 
 }
 
 s32 func_80041430(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    s32 base = arg2;
+    unk_func_80041430 *base = (unk_func_80041430 *)arg2;
     s32 result = 0;
-    s32 *entry;
-    if ((u32)arg3 < *(u32 *)((u8 *)base + 0xC)) {
-        if (*(u16 *)base & 1) {
-            result = (arg2 += *(s32 *)((u8 *)base + arg3 * 0x10 + 0x10));
+    unk_func_80041430_entry *entry;
+    if ((u32)arg3 < base->unk_0C) {
+        if (base->unk_00 & 1) {
+            result = (arg2 += base->unk_10[arg3].unk_00);
         } else {
-            if (!(*(u16 *)base & 4)) {
-                if (*(s32 *)((u8 *)base + arg3 * 0x10 + 0x18) != 0) {
-                    result = *(s32 *)((u8 *)base + arg3 * 0x10 + 0x18);
+            if (!(base->unk_00 & 4)) {
+                if (base->unk_10[arg3].unk_08 != 0) {
+                    result = base->unk_10[arg3].unk_08;
                     goto done;
                 }
             }
-            entry = (s32 *)((u8 *)base + arg3 * 0x10 + 0x10);
-            result = func_800413E8(arg0, arg1, (s32 *)base, entry, arg4, arg5);
+            entry = &base->unk_10[arg3];
+            result = func_800413E8(arg0, arg1, (s32 *)base, (s32 *)entry, arg4, arg5);
             if (result != 0 && arg1 == 0) {
-                if (*(s32 *)(result + 8) == 0x46524147 && *(s32 *)(result + 12) == 0x4D454E54) {
-                    func_800413A0((S1_MainPoolState *)arg0, *(u16 *)((u8 *)base + 2), (S1_Fragment *)result);
+                if (((unk_func_80041430_frag *)result)->unk_08 == 0x46524147 &&
+                    ((unk_func_80041430_frag *)result)->unk_0C == 0x4D454E54) {
+                    func_800413A0((S1_MainPoolState *)arg0, base->unk_02, (S1_Fragment *)result);
                 }
-                entry[2] = result;
+                entry->unk_08 = result;
             }
         }
     }
@@ -194,8 +195,8 @@ void func_800416C8(SceneWorkerMessageLoad *message) {
 
     buffer = message->buffer;
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
-    fragment = func_80041430((s32)pool, 0, *(s32 *)((u8 *)&D_80126530 + 0x9E8), message->id,
-                             *(s32 *)((u8 *)&D_80126530 + 0x9FC), 0xF000);
+    fragment = func_80041430((s32)pool, 0, ((unk_D_80126530 *)&D_80126530)->unk_9E8, message->id,
+                             ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
     if (fragment != 0) {
         message->data = Fragment_ProcessGeoLayout(pool, fragment, message->adjustment, buffer, message->variant);
     } else {
@@ -215,8 +216,8 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
     ids = (s16 *)message->source;
     while (*ids != -1) {
-        fragment = func_80041430((s32)pool, 0, *(s32 *)((u8 *)&D_80126530 + 0x9F4), *ids,
-                                 *(s32 *)((u8 *)&D_80126530 + 0x9FC), 0xF000);
+        fragment = func_80041430((s32)pool, 0, ((unk_D_80126530 *)&D_80126530)->unk_9F4, *ids,
+                                 ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
         if (fragment == 0) {
             break;
         }
@@ -238,14 +239,14 @@ void PokeIcon_LoadResourceList(SceneWorkerMessageLoad *message) {
 
 void func_8004186C(void *arg0)
 {
-    u8 *base;
-    u8 *table;
+    unk_func_80041430 *base;
+    unk_func_80041430_entry *table;
     u8 *temp;
     S1_MemoryBlock *pool;
     u8 *record;
     unk_func_8004186C *result;
-    u8 *aligned;
-    u8 *node;
+    unk_func_80041430 *aligned;
+    unk_func_80041430 *node;
     s32 *fragment;
     s32 count;
     s32 size;
@@ -254,24 +255,24 @@ void func_8004186C(void *arg0)
     // parameter; name the SceneWorkerMessageLoad layout for the field accesses.
     SceneWorkerMessageLoad *message = (SceneWorkerMessageLoad *)arg0;
 
-    base = (u8 *)D_80126F1C;
-    table = ((u8 (*)[0x10])base)[message->id] + 0x10;
+    base = (unk_func_80041430 *)D_80126F1C;
+    table = &base->unk_10[message->id];
     pool = (S1_MemoryBlock *)MainPool_InitState(message->destination, message->size);
     result = NULL;
     temp = Util_Malloc(47);
     if (temp != NULL) {
-        record = (u8 *)(*(s32 *)table + *(s32 *)(base + 4));
-        aligned = (u8 *)(((u32)temp + 0xF) & ~0xF);
-        func_80003F74(aligned, record, record + 0x20, 0);
-        count = *(s32 *)(aligned + 0xC);
+        record = (u8 *)(base->unk_04 + table->unk_00);
+        aligned = (unk_func_80041430 *)(((u32)temp + 0xF) & ~0xF);
+        func_80003F74((u8 *)aligned, record, record + 0x20, 0);
+        count = aligned->unk_0C;
         Util_Free(temp);
         size = count << 4;
-        node = MainPool_AllocAligned(pool, size + 0x10, 0x10);
+        node = (unk_func_80041430 *)MainPool_AllocAligned(pool, size + 0x10, 0x10);
         if (node != NULL) {
-            func_80003F74(node, record, record + size + 0x10, 0);
-            *(u32 *)(node + 4) = (u32)record;
-            *(u16 *)(node + 0) |= 2;
-            *(u16 *)(node + 0) |= 4;
+            func_80003F74((u8 *)node, record, record + size + 0x10, 0);
+            node->unk_04 = (u32)record;
+            node->unk_00 |= 2;
+            node->unk_00 |= 4;
             fragment = (s32 *)func_80041430((s32)pool, 0, (s32)node, message->buffer,
                                             D_80126F2C, 0xF000);
             if (fragment != NULL) {
@@ -297,12 +298,15 @@ void func_8004186C(void *arg0)
 void func_80041A18(void *arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_80041430(0, (*(s32 *)((u8 *)(arg0) + (0x14))), (*(s32 *)((u8 *)(&D_80126530) + (0x9F8))), (*(s16 *)((u8 *)(arg0) + (2))), (*(s32 *)((u8 *)(&D_80126530) + (0x9FC))), 0xF000);
+    temp_v0 = func_80041430(0, (s32)((SceneWorkerMessageLoad *)arg0)->destination,
+                            ((unk_D_80126530 *)&D_80126530)->unk_9F8,
+                            ((SceneWorkerMessageLoad *)arg0)->id,
+                            ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
     if (temp_v0 != 0) {
-        (*(s32 *)((u8 *)(arg0) + (0xC))) = temp_v0;
+        ((SceneWorkerMessageLoad *)arg0)->data = (void *)temp_v0;
         return;
     }
-    (*(s32 *)((u8 *)(arg0) + (0xC))) = 0;
+    ((SceneWorkerMessageLoad *)arg0)->data = NULL;
 }
 
 void func_80041A78(void *arg0) {
@@ -312,14 +316,14 @@ void func_80041A78(void *arg0) {
     __osSetFpcCsr(0x1000C01);
     for (;;) {
         osRecvMesg(queue, &msg, 1);
-        switch (*(s16 *)msg) {
+        switch (((SceneWorkerMessageLoad *)msg)->kind) {
         case 1: func_800416C8(msg); break;
         case 2: PokeIcon_LoadResourceList(msg); break;
         case 4: func_8004186C(msg); break;
         case 8: func_80041A18(msg); break;
         }
-        if (*(OSMesgQueue **)((u8 *)msg + 8) != NULL) {
-            osSendMesg(*(OSMesgQueue **)((u8 *)msg + 8), msg, 1);
+        if (((SceneWorkerMessageLoad *)msg)->reply != NULL) {
+            osSendMesg(((SceneWorkerMessageLoad *)msg)->reply, msg, 1);
         }
     }
 }
@@ -400,12 +404,12 @@ SceneLoadContext *PokeIcon_AllocSpecialModelContext(u16 modelId) {
 }
 
 void PokeIcon_InitResourceArchives(void) {
-    *(s32 *)((u8 *)&D_80126530 + 0x9e8) = BinArchive_Open(func_800356CC(6), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9f4) = BinArchive_Open(func_800356CC(5), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9ec) = BinArchive_Open(func_800356CC(7), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9f0) = BinArchive_Open(func_800356CC(14), 0, 1, 1);
-    *(s32 *)((u8 *)&D_80126530 + 0x9F8) = 0;
-    *(s32 *)((u8 *)&D_80126530 + 0x9FC) = main_pool_alloc(0xF000, 1);
+    ((unk_D_80126530 *)&D_80126530)->unk_9E8 = BinArchive_Open(func_800356CC(6), 0, 1, 1);
+    ((unk_D_80126530 *)&D_80126530)->unk_9F4 = BinArchive_Open(func_800356CC(5), 0, 1, 1);
+    ((unk_D_80126530 *)&D_80126530)->unk_9EC = BinArchive_Open(func_800356CC(7), 0, 1, 1);
+    ((unk_D_80126530 *)&D_80126530)->unk_9F0 = BinArchive_Open(func_800356CC(14), 0, 1, 1);
+    ((unk_D_80126530 *)&D_80126530)->unk_9F8 = 0;
+    ((unk_D_80126530 *)&D_80126530)->unk_9FC = main_pool_alloc(0xF000, 1);
     Fragment_Load(((((u32)D_81000000 & 0x0FF00000) >> 20) - 0x10), fragment26_ROM_START, fragment27_ROM_START);
 }
 
@@ -438,14 +442,14 @@ s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     SceneLoadResult *msg;
     s32 slot;
 
-    if (((u8 *)arg0)[3] != 0 && arg1 != 0xFC && ((s32)arg1) != 0x118) {
+    if (((SceneLoadContext *)arg0)->bufferCount != 0 && arg1 != 0xFC && ((s32)arg1) != 0x118) {
         return 0;
     }
-    if ((((u8 *)arg0)[0] & 1) && !(((u8 *)arg0)[1] & 1)) {
+    if ((((SceneLoadContext *)arg0)->flags & 1) && !(((SceneLoadContext *)arg0)->pending & 1)) {
         msg = Util_Malloc(0x20);
         if (msg != NULL) {
-            slot = ((u8 *)arg0)[2];
-            if (((u8 *)arg0)[0] & 4) {
+            slot = ((SceneLoadContext *)arg0)->variant;
+            if (((SceneLoadContext *)arg0)->flags & 4) {
                 slot ^= 1;
             }
             msg->kind = 1;
@@ -456,11 +460,11 @@ s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
             } else {
                 msg->variant = 0;
             }
-            msg->reply = (OSMesgQueue *)(arg0 + 0x50);
+            msg->reply = &((SceneLoadContext *)arg0)->queues[0].queue;
             msg->data = NULL;
             msg->source = 0;
-            msg->destination = (void *)(*(s32 *)(((u8 (*)[4])arg0)[slot] + 4));
-            msg->size = *(s32 *)((u8 *)arg0 + 0x20);
+            msg->destination = ((SceneLoadContext *)arg0)->modelBuffers[slot];
+            msg->size = ((SceneLoadContext *)arg0)->modelBufferSize;
             switch (msg->variant) {
             case 1:
                 msg->adjustment.raw = 0;
@@ -472,18 +476,18 @@ s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
                 *(Func80041FA0State *)&msg->adjustment = arg2;
                 break;
             }
-            if (*(u8 **)((u8 *)arg0 + 0x38) != NULL &&
-                *(u16 *)*(u8 **)((u8 *)arg0 + 0x38) == ((s32)arg1) &&
-                msg->adjustment.raw == *(s32 *)((u8 *)arg0 + 0x48) &&
-                msg->variant == *(s16 *)((u8 *)arg0 + 0x4C) &&
+            if (((SceneLoadContext *)arg0)->loadedModel != NULL &&
+                ((SceneProcessedModel *)((SceneLoadContext *)arg0)->loadedModel)->species == ((s32)arg1) &&
+                ((SceneLoadContext *)arg0)->colorAdjust.raw == msg->adjustment.raw &&
+                (s16)((SceneLoadContext *)arg0)->species == msg->variant &&
                 func_80041F60((s16 *)(u32)((s32)arg1)) == 0) {
                 osSendMesg(msg->reply, (OSMesg)msg, 1);
             } else {
-                *(s32 *)(((u8 (*)[4])arg0)[slot] + 0x10) = 0;
-                *(s32 *)(((u8 (*)[4])arg0)[slot] + 0x24) = 0;
+                ((SceneLoadContext *)arg0)->animationBuffers[slot] = NULL;
+                ((SceneLoadContext *)arg0)->animationBufferSizes[slot] = 0;
                 osSendMesg(&D_80126F00, (OSMesg)msg, 1);
             }
-            ((u8 *)arg0)[1] |= 1;
+            ((SceneLoadContext *)arg0)->pending |= 1;
             result = 1;
         }
     }
@@ -493,22 +497,23 @@ s32 func_80041FD0(s32 arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
 
 s32 func_800421E0(u8 *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
-    u8 *msg;
-    if ((arg0[0] & 2) != 0) {
-        if ((arg0[1] & 2) == 0) {
+    SceneLoadResult *msg;
+    SceneLoadContext *ctx = (SceneLoadContext *)arg0;
+    if ((ctx->flags & 2) != 0) {
+        if ((ctx->pending & 2) == 0) {
             msg = Util_Malloc(0x20);
             if (msg != NULL) {
-                *(s16 *)(msg + 0) = 2;
-                *(s16 *)(msg + 2) = 0;
-                *(s16 *)(msg + 4) = 0;
-                msg[6] = 0;
-                *(void **)(msg + 8) = arg0 + 0x70;
-                *(s32 *)(msg + 0xC) = arg2;
-                *(s32 *)(msg + 0x10) = arg1;
-                *(s32 *)(msg + 0x14) = *(s32 *)(arg0 + 0xC);
-                *(s32 *)(msg + 0x18) = 0x18000;
+                msg->kind = 2;
+                msg->id = 0;
+                msg->buffer = 0;
+                msg->variant = 0;
+                msg->reply = &ctx->queues[1].queue;
+                msg->data = (void *)arg2;
+                msg->source = arg1;
+                msg->destination = ctx->backgroundBuffer;
+                msg->size = 0x18000;
                 osSendMesg(&D_80126F00, (OSMesg)msg, 1);
-                arg0[1] |= 2;
+                ctx->pending |= 2;
                 result = 1;
             }
         }
@@ -518,21 +523,21 @@ s32 func_800421E0(u8 *arg0, s32 arg1, s32 arg2) {
 
 s32 func_800422B4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3) {
     s32 result = 0;
-    u8 *msg;
-    if ((arg0[0] & 1) && !(arg0[1] & 4) && arg1 < 2 && *(s32 *)(((u8 (*)[4])arg0)[arg1] + 0x10)) {
+    SceneLoadResult *msg;
+    if ((((SceneLoadContext *)arg0)->flags & 1) && !(((SceneLoadContext *)arg0)->pending & 4) && arg1 < 2 && ((SceneLoadContext *)arg0)->animationBuffers[arg1] != NULL) {
         msg = Util_Malloc(0x20);
         if (msg != NULL) {
-            *(u16 *)(msg + 0) = 4;
-            *(u16 *)(msg + 2) = arg2;
-            *(u16 *)(msg + 4) = arg3;
-            msg[6] = 0;
-            *(void **)(msg + 8) = arg0 + 0x90;
-            *(s32 *)(msg + 0xC) = 0;
-            *(s32 *)(msg + 0x10) = 0;
-            *(s32 *)(msg + 0x14) = *(s32 *)(((u8 (*)[4])arg0)[arg1] + 0x10);
-            *(s32 *)(msg + 0x18) = *(s32 *)(((u8 (*)[4])arg0)[arg1] + 0x24);
+            msg->kind = 4;
+            msg->id = arg2;
+            msg->buffer = arg3;
+            msg->variant = 0;
+            msg->reply = &((SceneLoadContext *)arg0)->queues[2].queue;
+            msg->data = NULL;
+            msg->source = 0;
+            msg->destination = ((SceneLoadContext *)arg0)->animationBuffers[arg1];
+            msg->size = ((SceneLoadContext *)arg0)->animationBufferSizes[arg1];
             osSendMesg(&D_80126F00, msg, 1);
-            arg0[1] |= 4;
+            ((SceneLoadContext *)arg0)->pending |= 4;
             result = 1;
         }
     }
@@ -541,26 +546,25 @@ s32 func_800422B4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3) {
 
 s32 func_8004239C(u8 *arg0, s32 arg1) {
     s32 result = 0;
-    u8 *msg;
+    SceneLoadResult *msg;
     s32 index;
-    u32 base;
-    if ((arg0[0] & 0x10) && !(arg0[1] & 8)) {
+    SceneLoadContext *ctx = (SceneLoadContext *)arg0;
+    if ((ctx->flags & 0x10) && !(ctx->pending & 8)) {
         msg = Util_Malloc(0x20);
         if (msg != NULL) {
-            index = arg0[2];
-            if (arg0[0] & 4) { index ^= 1; }
-            *(u16 *)(msg + 0) = 8;
-            *(u16 *)(msg + 2) = arg1;
-            *(u16 *)(msg + 4) = index;
-            msg[6] = 0;
-            base = (u32)arg0 + 0xB0;
-            *(void **)(msg + 8) = (void *)base;
-            *(s32 *)(msg + 0xC) = 0;
-            *(s32 *)(msg + 0x10) = 0;
-            *(s32 *)(msg + 0x14) = *(s32 *)((u8 *)arg0 + (index << 2) + 0x18);
-            *(s32 *)(msg + 0x18) = 0x25C00;
+            index = ctx->variant;
+            if (ctx->flags & 4) { index ^= 1; }
+            msg->kind = 8;
+            msg->id = arg1;
+            msg->buffer = index;
+            msg->variant = 0;
+            msg->reply = &ctx->queues[3].queue;
+            msg->data = NULL;
+            msg->source = 0;
+            msg->destination = ctx->imageBuffers[index];
+            msg->size = 0x25C00;
             osSendMesg(&D_80126F00, msg, 1);
-            arg0[1] |= 8;
+            ctx->pending |= 8;
             result = 1;
         }
     }
@@ -610,8 +614,8 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
                 u32 address;
                 address = Model_FindLowestTextureAddress(((SceneProcessedModel *)context->loadedModel)->geometry[0]);
                 if (address != 0) {
-                    func_80041430(0, address, *(s32 *)((u8 *)&D_80126530 + 0x9F0), message->id,
-                                  *(s32 *)((u8 *)&D_80126530 + 0x9FC), 0xF000);
+                    func_80041430(0, address, ((unk_D_80126530 *)&D_80126530)->unk_9F0, message->id,
+                                  ((unk_D_80126530 *)&D_80126530)->unk_9FC, 0xF000);
                 }
             }
             context->animationBuffers[buffer] = (u8 *)context->modelBuffers[buffer] + context->modelSize;
@@ -659,7 +663,7 @@ s32 func_800427B8(s32 arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x50), &sp1C, 0) != -1) {
+    if (osRecvMesg(&((SceneLoadContext *)arg0)->queues[0].queue, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
@@ -669,7 +673,7 @@ s32 func_80042808(s32 arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x70), &sp1C, 0) != -1) {
+    if (osRecvMesg(&((SceneLoadContext *)arg0)->queues[1].queue, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
@@ -679,7 +683,7 @@ s32 func_80042858(s32 arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x90), &sp1C, 0) != -1) {
+    if (osRecvMesg(&((SceneLoadContext *)arg0)->queues[2].queue, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
@@ -689,7 +693,7 @@ s32 func_800428A8(s32 arg0) {
     void *sp1C;
     s32 sp18 = 0;
 
-    if (osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0xB0), &sp1C, 0) != -1) {
+    if (osRecvMesg(&((SceneLoadContext *)arg0)->queues[3].queue, &sp1C, 0) != -1) {
         sp18 = PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
     }
     return sp18;
@@ -698,33 +702,33 @@ s32 func_800428A8(s32 arg0) {
 void func_800428F8(s32 arg0) {
     void *sp1C;
 
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x50), &sp1C, 1);
+    osRecvMesg(&((SceneLoadContext *)arg0)->queues[0].queue, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
 void PokeIcon_WaitBackgroundLoad(s32 arg0) {
     void *sp1C;
 
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x70), &sp1C, 1);
+    osRecvMesg(&((SceneLoadContext *)arg0)->queues[1].queue, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
 void func_80042968(s32 arg0) {
     void *sp1C;
 
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0x90), &sp1C, 1);
+    osRecvMesg(&((SceneLoadContext *)arg0)->queues[2].queue, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
 void func_800429A0(s32 arg0) {
     void *sp1C;
 
-    osRecvMesg((OSMesgQueue *)(u32)(arg0 + 0xB0), &sp1C, 1);
+    osRecvMesg(&((SceneLoadContext *)arg0)->queues[3].queue, &sp1C, 1);
     PokeIcon_ApplyResourceLoadResult(arg0, sp1C);
 }
 
 u8 *func_800429D8(s32 arg0, s32 arg1) {
-    u8 *bank;
+    SceneProcessedModel *bank;
     Func80041FA0State state;
     s32 resource;
     s32 format;
@@ -736,15 +740,15 @@ u8 *func_800429D8(s32 arg0, s32 arg1) {
     if (!arg0) {} // FAKE
     func_80041FA0(resource, id, state);
     func_800428F8(resource);
-    bank = *(u8 **)(resource + 0x38);
-    if (bank != NULL && bank[4] > 0) {
-        format = func_80042ADC(bank);
+    bank = (SceneProcessedModel *)((SceneLoadContext *)resource)->loadedModel;
+    if (bank != NULL && bank->transformCount > 0) {
+        format = func_80042ADC((u8 *)bank);
         if (format >= 0) {
             func_800422B4((u8 *)resource, format, id, 0);
             func_80042968(resource);
         }
     }
-    return bank;
+    return (u8 *)bank;
 }
 
 s32 func_80042A64(s32 arg0) { return 0; }

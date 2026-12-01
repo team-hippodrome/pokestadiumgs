@@ -8,14 +8,16 @@
 extern void osWritebackDCacheAll(void);
 
 void Sched_ResetTaskState(u8 *arg0) {
+    S1_UnkStruct80001380 *task = (S1_UnkStruct80001380 *)arg0;
+
     osWritebackDCacheAll();
-    *(u16 *)(arg0 + 0x1C) = 0;
-    *(u16 *)(arg0 + 0x1E) = 0;
+    task->state = 0;
+    task->notifyFlag = 0;
 }
 
 s32 func_80004BEC(u8 *arg0) {
     OSMesg msg;
-    return osRecvMesg((OSMesgQueue *)(arg0 + 4), &msg, 1);
+    return osRecvMesg(&((S1_UnkStruct80001380 *)arg0)->queue, &msg, 1);
 }
 
 s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
@@ -53,14 +55,15 @@ s32 func_80004C14(S1_UnkStruct80001380 *arg0) {
 }
 
 s32 Sched_RequestTaskYield(u32 arg0) {
+    S1_UnkStruct80001380 *task = (S1_UnkStruct80001380 *)arg0;
     u32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = *(u32 *)((u8 *)(u32)arg0 + 0x20);
+    temp_v0 = task->task.t.type;
     var_v1 = 0;
     if ((temp_v0 == 1) || (temp_v0 == 4)) {
-        if (*(u16 *)((u8 *)(u32)arg0 + 0x1C) == 1) {
-            *(u16 *)((u8 *)(u32)arg0 + 0x1C) = 2;
+        if (task->state == 1) {
+            task->state = 2;
             osSpTaskYield();
             var_v1 = 1;
         }
@@ -74,55 +77,57 @@ s32 Sched_HandleRspCompletion(u8 *arg0) {
     u16 state;
 
     result = 0;
-    state = *(u16 *)(arg0 + 0x1C);
+    state = ((S1_UnkStruct80001380 *)arg0)->state;
     if (state == 2) {
-        if (osSpTaskYielded((OSTask *)(arg0 + 0x20)) == 0) {
-            taskType = *(s32 *)(arg0 + 0x20);
-            *(u16 *)(arg0 + 0x1C) = 3;
+        if (osSpTaskYielded(&((S1_UnkStruct80001380 *)arg0)->task) == 0) {
+            taskType = ((S1_UnkStruct80001380 *)arg0)->task.t.type;
+            ((S1_UnkStruct80001380 *)arg0)->state = 3;
             switch (taskType) {
             case 1:
                 profiler_log_gfx_time(1);
-                if (*(u16 *)(arg0 + 0x1E) == 2) {
-                    osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+                if (((S1_UnkStruct80001380 *)arg0)->notifyFlag == 2) {
+                    osSendMesg(&((S1_UnkStruct80001380 *)arg0)->queue, (OSMesg)0x444F4E45, 0);
                 }
                 break;
             case 4:
-                osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+                osSendMesg(&((S1_UnkStruct80001380 *)arg0)->queue, (OSMesg)0x444F4E45, 0);
                 break;
             }
         }
         result = 1;
     } else {
-        taskType = *(s32 *)(arg0 + 0x20);
+        taskType = ((S1_UnkStruct80001380 *)arg0)->task.t.type;
         switch (taskType) {
         case 2:
             if (state == 1) {
                 profiler_log_vblank_time();
-                osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+                osSendMesg(&((S1_UnkStruct80001380 *)arg0)->queue, (OSMesg)0x444F4E45, 0);
             }
             break;
         case 1:
             profiler_log_gfx_time(1);
-            if (*(u16 *)(arg0 + 0x1E) == 2) {
-                osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+            if (((S1_UnkStruct80001380 *)arg0)->notifyFlag == 2) {
+                osSendMesg(&((S1_UnkStruct80001380 *)arg0)->queue, (OSMesg)0x444F4E45, 0);
             }
             break;
         case 4:
-            osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+            osSendMesg(&((S1_UnkStruct80001380 *)arg0)->queue, (OSMesg)0x444F4E45, 0);
             break;
         }
-        *(u16 *)(arg0 + 0x1C) = 3;
+        ((S1_UnkStruct80001380 *)arg0)->state = 3;
     }
     return result;
 }
 
 
 void Sched_HandleRdpCompletion(u8 *arg0) {
+    S1_UnkStruct80001380 *task = (S1_UnkStruct80001380 *)arg0;
+
     profiler_log_gfx_time(2);
-    if (*(u16 *)(arg0 + 0x1C) == 3) {
-        osSendMesg((OSMesgQueue *)(arg0 + 4), (OSMesg)0x444F4E45, 0);
+    if (task->state == 3) {
+        osSendMesg(&task->queue, (OSMesg)0x444F4E45, 0);
     }
-    *(u16 *)(arg0 + 0x1E) = 2;
+    task->notifyFlag = 2;
 }
 
 typedef struct S1_UnkStruct80083CA0_2 S1_UnkStruct80083CA0_2;
@@ -202,7 +207,7 @@ void Sched_InitClientQueue(S1_UnkStruct80083CA0_2* arg0, s32 arg1, s32 arg2) {
 
 OSMesg func_80004F34(u8 *arg0) {
     OSMesg msg;
-    osRecvMesg((OSMesgQueue *)(arg0 + 0x1C0), &msg, 1);
+    osRecvMesg(&((S1_UnkStruct80083CA0_2 *)arg0)->unk_1C0, &msg, 1);
     return msg;
 }
 
@@ -233,21 +238,30 @@ void func_80004FF4(void) {
 }
 
 typedef struct SchedState57C0 {
-    u8 padA10[0xA10];
-    S1_unk_D_800AA660 *clientList;
-    u8 padA14[0x24];
-    s16 shutdownCounter;
+    /* 0x000 */ u8 pad_000[0xA08];
+    /* 0xA08 */ OSTime unk_A08;
+    /* 0xA10 */ S1_unk_D_800AA660 *clientList;
+    /* 0xA14 */ u32 unk_A14;
+    /* 0xA18 */ u32 unk_A18;
+    /* 0xA1C */ u32 unk_A1C;
+    /* 0xA20 */ u32 unk_A20;
+    /* 0xA24 */ u32 unk_A24;
+    /* 0xA28 */ u32 unk_A28;
+    /* 0xA2C */ u32 unk_A2C;
+    /* 0xA30 */ u32 unk_A30;
+    /* 0xA34 */ u32 unk_A34;
+    /* 0xA38 */ s16 shutdownCounter;
 } SchedState57C0;
 void Sched_NotifyClients(u32 arg0) {
-    S1_unk_D_800AA660 *var_s0 = *(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10);
+    S1_unk_D_800AA660 *var_s0 = ((SchedState57C0 *)D_800CD020)->clientList;
     if (var_s0 != NULL) {
         do {
-            if (*(s16 *)((u8 *)D_800CD020 + 0xA38) == 0) {
+            if (((SchedState57C0 *)D_800CD020)->shutdownCounter == 0) {
                 if (var_s0->eventFilter != 2) {
-                    osSendMesg((OSMesgQueue *)((u8 *)var_s0 + 0x1C0), (OSMesg)arg0, 0);
+                    osSendMesg(&var_s0->queue1, (OSMesg)arg0, 0);
                 }
             } else if (var_s0->eventFilter != 0) {
-                osSendMesg((OSMesgQueue *)((u8 *)var_s0 + 0x1C0), (OSMesg)arg0, 0);
+                osSendMesg(&var_s0->queue1, (OSMesg)arg0, 0);
             }
             var_s0 = var_s0->nextClient;
         } while (var_s0 != NULL);
@@ -307,12 +321,12 @@ void Sched_HandlePreNMI(void) {
 // names the linker symbol SP_STATUS_REG (linker_scripts/us/hardware_regs.ld) instead.
 extern s32 osAfterPreNMI(void);
 void func_800051B0(void) {
-    *(OSTime *)((u8 *)D_800CD020 + 0xA08) = osGetTime();
-    D_800CD020[0xA34 / 4]++;
+    ((SchedState57C0 *)D_800CD020)->unk_A08 = osGetTime();
+    ((SchedState57C0 *)D_800CD020)->unk_A34++;
 
-    if ((*(s16 *)((u8 *)D_800CD020 + 0xA38) > 0) && (*(s16 *)((u8 *)D_800CD020 + 0xA38) < 30)) {
-        (*(s16 *)((u8 *)D_800CD020 + 0xA38))++;
-        if (*(s16 *)((u8 *)D_800CD020 + 0xA38) == 26) {
+    if ((((SchedState57C0 *)D_800CD020)->shutdownCounter > 0) && (((SchedState57C0 *)D_800CD020)->shutdownCounter < 30)) {
+        ((SchedState57C0 *)D_800CD020)->shutdownCounter++;
+        if (((SchedState57C0 *)D_800CD020)->shutdownCounter == 26) {
             while (osAfterPreNMI() != 0) {
                 *(vu32 *)PHYS_TO_K1(SP_STATUS_REG) = 0x8000;
             }
@@ -370,7 +384,7 @@ void Sched_HandleRspEvent(void) {
 
 void Sched_HandleRdpEvent(void) {
     Sched_HandleRdpCompletion((u8 *)D_800CD020[0xA1C / 4]);
-    if (*(u16 *)((u8 *)D_800CD020[0xA1C / 4] + 0x1C) == 3) {
+    if (((S1_UnkStruct80001380 *)D_800CD020[0xA1C / 4])->state == 3) {
         D_800CD020[0xA1C / 4] = 0;
         D_800CD020[0xA2C / 4] = 0;
     }
@@ -429,10 +443,10 @@ void Thread3_CreateThread(void) {
 void func_80005568(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 *var_v1;
     S1_unk_D_800AA660 *var_a1;
-    if (*(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10) == NULL) {
-        *(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10) = arg0;
+    if (((SchedState57C0 *)D_800CD020)->clientList == NULL) {
+        ((SchedState57C0 *)D_800CD020)->clientList = arg0;
     } else {
-        var_v1 = *(S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10);
+        var_v1 = ((SchedState57C0 *)D_800CD020)->clientList;
         var_a1 = var_v1->nextClient;
         while (var_a1 != NULL) {
             var_v1 = var_a1;
@@ -444,7 +458,7 @@ void func_80005568(S1_unk_D_800AA660 *arg0) {
 }
 
 void func_800055B0(S1_unk_D_800AA660 *arg0) {
-    S1_unk_D_800AA660 **var_v0 = (S1_unk_D_800AA660 **)((u8 *)D_800CD020 + 0xA10);
+    S1_unk_D_800AA660 **var_v0 = &((SchedState57C0 *)D_800CD020)->clientList;
     S1_unk_D_800AA660 *var_v1 = D_800CDA30;
 
     while (var_v1 != NULL) {
@@ -462,7 +476,7 @@ void Sched_SubmitTask(void *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         Sched_ResetTaskState((u8 *)arg0);
-        taskType = *(s32 *)((u8 *)arg0 + 0x20);
+        taskType = ((S1_UnkStruct80001380 *)arg0)->task.t.type;
         switch (taskType) {
         case 2:
             D_800CD020[0xA20 / 4] = (u32)arg0;

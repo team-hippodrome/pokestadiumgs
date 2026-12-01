@@ -3,12 +3,12 @@
 #include "728D0.h"
 
 
-s32 func_80071210(u8 *arg0) { return arg0 ? ((*(u32 *)(arg0 + 0x40) << 1) >> 31) : 0; }
+s32 func_80071210(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 1) >> 31) : 0; }
 
-s32 func_80071230(u8 *arg0) { return arg0 ? ((*(u32 *)(arg0 + 0x40) << 2) >> 31) : 0; }
+s32 func_80071230(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 2) >> 31) : 0; }
 
 s32 func_80071250(u8 *arg0) {
-    s16 value = *(s16 *)(arg0 + 0x34);
+    s16 value = ((unk_func_80071210 *)arg0)->unk_34;
 
     return value > 0 && value < 5;
 }
@@ -19,19 +19,19 @@ s32 func_8007126C(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if (arg0 != 0) {
-        return arg2 >= *(u8 *)((u8 *)arg0 + 0x36) &&
-               arg2 <= *(u8 *)((u8 *)arg0 + 0x37) &&
-               func_80071CD0(arg0 + 0x14, arg1) != 0;
+        return arg2 >= ((unk_func_80071210 *)arg0)->unk_36 &&
+               arg2 <= ((unk_func_80071210 *)arg0)->unk_37 &&
+               func_80071CD0((s32)((unk_func_80071210 *)arg0)->unk_14, arg1) != 0;
     } else {
         return 1;
     }
 }
 
 s32 func_800712DC(s32 arg0, void *arg1) {
-    u8 value = *(u8 *)arg1;
+    u8 value = ((R *)arg1)->pad[0];
     s32 result = 0;
     if (value <= 0) goto empty;
-    result = func_8007126C(arg0, value - 1, *(u8 *)((u8 *)arg1 + 0x1D));
+    result = func_8007126C(arg0, value - 1, ((R *)arg1)->value);
     goto finish;
 empty:
     result = 0;
@@ -59,7 +59,7 @@ s32 func_800714E8(void *rules, R *roster) {
     if (team_count == 0) {
         return 0;
     }
-    if ((*(u32 *)((u8 *)rules + 0x40) >> 31) != 0 && team_count < 6) {
+    if ((((unk_func_80071210 *)rules)->unk_40 >> 31) != 0 && team_count < 6) {
         return 0;
     }
     for (index_or_limit = 0; index_or_limit < team_count; index_or_limit++) {
@@ -68,15 +68,15 @@ s32 func_800714E8(void *rules, R *roster) {
             return 0;
         }
     }
-    if ((*(u32 *)((u8 *)rules + 0x40) >> 31) != 0) {
+    if ((((unk_func_80071210 *)rules)->unk_40 >> 31) != 0) {
         index_or_limit = level_sum;
     } else {
         index_or_limit = func_8007131C(roster);
     }
-    if (*(u16 *)((u8 *)rules + 0x38) < index_or_limit) {
+    if (((unk_func_80071210 *)rules)->unk_38 < index_or_limit) {
         return 0;
     }
-    if (((*(u32 *)((u8 *)rules + 0x40) << 1) >> 31) == 0) {
+    if (((((unk_func_80071210 *)rules)->unk_40 << 1) >> 31) == 0) {
         for (index_or_limit = 0; index_or_limit < team_count; index_or_limit++) {
             for (other_index = index_or_limit + 1; other_index < team_count; other_index++) {
                 if (roster[index_or_limit].pad[0] == roster[other_index].pad[0]) {
@@ -85,7 +85,7 @@ s32 func_800714E8(void *rules, R *roster) {
             }
         }
     }
-    if (((*(u32 *)((u8 *)rules + 0x40) << 2) >> 31) == 0) {
+    if (((((unk_func_80071210 *)rules)->unk_40 << 2) >> 31) == 0) {
         for (index_or_limit = 0; index_or_limit < team_count; index_or_limit++) {
             u8 item = roster[index_or_limit].pad[1];
             if (item == 0) {
@@ -107,7 +107,7 @@ s32 func_800714E8(void *rules, R *roster) {
 s32 func_80071890(void *arg0, s32 arg1) {
     u16 temp_v1;
 
-    if ((arg0 == NULL) || (temp_v1 = (*(u16 *)((u8 *)(arg0) + (0x38))), (temp_v1 == 0))) {
+    if ((arg0 == NULL) || (temp_v1 = ((unk_func_80071210 *)arg0)->unk_38, (temp_v1 == 0))) {
         return 1;
     }
     return (s32) temp_v1 >= arg1;
@@ -115,8 +115,8 @@ s32 func_80071890(void *arg0, s32 arg1) {
 
 s32 func_800718B8(s32 arg0) { extern s32 D_8009F828[]; if (arg0 < 0 || arg0 >= 0xF) return 0; return D_8009F828[arg0]; }
 
-s32 func_800718E4(u8 *arg0) { return func_8004D690(arg0 != NULL ? *(u16 *)(arg0 + 0x3A) : 8); }
+s32 func_800718E4(u8 *arg0) { return func_8004D690(arg0 != NULL ? ((unk_func_80071210 *)arg0)->unk_3A : 8); }
 
 s16 func_80071914(void *arg0) {
-    return arg0 ? *(s16 *)((u8 *)arg0 + 0x3C) : -1;
+    return arg0 ? ((unk_func_80071210 *)arg0)->unk_3C : -1;
 }

@@ -290,7 +290,12 @@ void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
     }
 }
 
-void ModelAnim_ClearTransformChannel(u8 *arg0) { *(s16 *)(arg0 + 0x40) = -1; *(s32 *)(arg0 + 0x44) = 0; }
+void ModelAnim_ClearTransformChannel(u8 *arg0) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+
+    obj->unk_040.unk_00 = -1;
+    obj->unk_040.unk_04 = NULL;
+}
 
 s32 ModelAnim_BindTransformCurve(S1_unk_D_86002F58_004_000* arg0, s16 arg1, void* arg2, s32 arg3) {
     S1_unk_D_86002F58_004_000_040_004* temp_v0 = func_80003240(arg2);
@@ -306,15 +311,24 @@ s32 ModelAnim_BindTransformCurve(S1_unk_D_86002F58_004_000* arg0, s16 arg1, void
     return ptr->unk_08 >> 0x10;
 }
 
-s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1) { *(s32 *)(arg0 + 0x4C) = arg1; return *(s32 *)(arg0 + 0x48) >> 16; }
+s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
 
-void ModelAnim_SetFrame(u8 *arg0, s16 value) { *(s32 *)(arg0 + 0x48) = ((s32)value << 16) - *(s32 *)(arg0 + 0x4C); }
+    obj->unk_040.unk_0C = arg1;
+    return obj->unk_040.unk_08 >> 16;
+}
+
+void ModelAnim_SetFrame(u8 *arg0, s16 value) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+
+    obj->unk_040.unk_08 = ((s32)value << 16) - (s32)obj->unk_040.unk_0C;
+}
 
 s32 ModelAnim_HasCrossedFrame(ModelAnim *arg0, s16 arg1) { struct { s16 pad0; void *data; s32 frame; s32 speed; } *ptr = &arg0->curve; s32 temp_v0 = ptr->frame + ptr->speed; s32 arg = arg1 << 16; s32 var_a2; s32 v = ptr->speed; if (v >= 0) { var_a2 = ptr->frame < arg; if (var_a2 != 0) var_a2 = temp_v0 >= arg; } else { var_a2 = arg < ptr->frame; if (var_a2 != 0) var_a2 = arg >= temp_v0; } return var_a2; }
 
 s32 ModelAnim_IsAnimationDone(ModelAnim *arg0) { return ModelAnim_HasCrossedFrame(arg0, ((EventData *)arg0->curve.data)->frameCount - 1); }
 
-s32 ModelAnim_IsFinished(Func3EC34 *arg0) { return arg0->value48 >= ((*(u16 *)(arg0->value44 + 0xA) - 1) << 16); }
+s32 ModelAnim_IsFinished(Func3EC34 *arg0) { return arg0->value48 >= ((((S1_unk_D_86002F58_004_000_040_004 *)arg0->value44)->unk_0A - 1) << 16); }
 
 s32 func_8003EC54(Func3EC54 *arg0) { s32 value = arg0->value48 + arg0->value4C; return (s16)(value >> 16); }
 
@@ -350,7 +364,7 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
     if (D_80126410 < 2) {
         context = &((SceneEventContext *)D_801263F0)[D_80126410];
         if (state->unk_04 != NULL) {
-            if (advance != 0 && (*(u16 *)((u8 *)state + 2) & 1) == 0) {
+            if (advance != 0 && (state->unk_02 & 1) == 0) {
                 state->unk_08 = ModelAnim_AdvanceEventFrame(state, renderFrame);
             }
             state->unk_0A = renderFrame;
@@ -371,19 +385,22 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
  void ModelAnim_EndEventContext(void) { if (D_80126410 >= 0) { D_80126410--; } }
 
 void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) {
-    u8 *record;
-    s32 index;
+    SceneEventContext *record;
     if (D_80126410 < 0) { return; }
     if (D_80126410 >= 2) { return; }
-    record = D_801263F0 + (D_80126410 * 0x10);
-    if (record[0] != 1) { return; }
+    record = &((SceneEventContext *)D_801263F0)[D_80126410];
+    if (record->active != 1) { return; }
     if (arg2 < 0) { return; }
-    if (arg2 >= (*((u16 *) ((*((u32 *) (record + 4))) + 8)))) { return; }
-    ;
-    *arg0 = ((*((u8 *) ((*((u32 *) (record + 0xC))) + ModelAnim_ResolveEventIndex(*((s16 *) (record + 2)), (void *) (*((u32 *) (record + 8))), arg2)))) * 12) + arg1;
+    if (arg2 >= record->data->unk_08) { return; }
+    *arg0 = (record->values[ModelAnim_ResolveEventIndex(record->frame, record->indices, arg2)] * 12) + arg1;
 }
 
-void ModelAnim_ClearEventTrack(u8 *arg0) { *(s16 *)(arg0 + 0x54) = -1; *(s32 *)(arg0 + 0x58) = 0; }
+void ModelAnim_ClearEventTrack(u8 *arg0) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+
+    obj->unk_054.unk_00 = -1;
+    obj->unk_054.unk_04 = NULL;
+}
 
 s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2) {
     S1_unk_D_86002F58_004_000_054_004* temp_v0 = func_80003240(arg2);
@@ -398,15 +415,31 @@ s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2
     return ptr->unk_08;
 }
 
-void ModelAnim_SetEventFrame(u8 *arg0, s16 value) { *(s16 *)(arg0 + 0x5C) = value - 1; }
+void ModelAnim_SetEventFrame(u8 *arg0, s16 value) {
+    ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 = value - 1;
+}
 
-void func_8003EF60(u8 *arg0) { *(u16 *)(arg0 + 0x56) |= 1; }
+void func_8003EF60(u8 *arg0) {
+    ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_02 |= 1;
+}
 
-void func_8003EF70(u8 *arg0) { *(u16 *)(arg0 + 0x56) &= (u16)~1; }
+void func_8003EF70(u8 *arg0) {
+    ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_02 &= (u16)~1;
+}
 
-s32 ModelAnim_IsEventFrame(u8 *arg0, s16 value) { return value == *(s16 *)(arg0 + 0x5C) + 1; }
+s32 ModelAnim_IsEventFrame(u8 *arg0, s16 value) {
+    return value == ((S1_unk_D_86002F58_004_000 *)arg0)->unk_054.unk_08 + 1;
+}
 
-s32 ModelAnim_IsEventTrackNearEnd(u8 *arg0) { return *(u16 *)(*(s32 *)(arg0 + 0x58) + 0xA) == *(s16 *)(arg0 + 0x5C) + 2; }
+s32 ModelAnim_IsEventTrackNearEnd(u8 *arg0) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
 
-s32 ModelAnim_IsEventTrackDone(u8 *arg0) { return *(u16 *)(*(s32 *)(arg0 + 0x58) + 0xA) == *(s16 *)(arg0 + 0x5C) + 1; }
+    return obj->unk_054.unk_08 + 2 == obj->unk_054.unk_04->unk_0A;
+}
+
+s32 ModelAnim_IsEventTrackDone(u8 *arg0) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+
+    return obj->unk_054.unk_08 + 1 == obj->unk_054.unk_04->unk_0A;
+}
 

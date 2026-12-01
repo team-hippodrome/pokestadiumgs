@@ -17,8 +17,31 @@ typedef struct {
     u16 unk_24;
     u8 unk_26[2];
     WholeCopyDestination60 entries[6];
-    u8 unk_190[76];
+    RosterCopy730BC unk_190;
+    u8 unk_1D4[3];
+    u8 unk_1D7;
+    u8 unk_1D8[4];
 } WholeCopyDestination476;
+
+typedef struct unk_func_80073208 {
+    /* 0x000 */ u8 pad_000[2];
+    /* 0x002 */ u8 unk_002;
+    /* 0x003 */ u8 unk_003;
+    /* 0x004 */ u8 unk_004;
+    /* 0x005 */ u8 unk_005;
+    /* 0x006 */ u8 pad_006[1];
+    /* 0x007 */ u8 unk_007;
+    /* 0x008 */ u8 unk_008;
+    /* 0x009 */ u8 pad_009[1];
+    /* 0x00A */ u8 unk_00A;
+    /* 0x00B */ u8 pad_00B[0xD];
+    /* 0x018 */ WholeCopySource88 unk_018[6];
+    /* 0x228 */ u8 pad_228[0x264];
+    /* 0x48C */ u8 unk_48C[0xE];
+    /* 0x49A */ u8 unk_49A;
+    /* 0x49B */ u8 pad_49B[1];
+    /* 0x49C */ RosterCopy730BC unk_49C;
+} unk_func_80073208;
 
 typedef struct {
     WholeCopyDestination476 sides[2];

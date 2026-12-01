@@ -29,8 +29,8 @@ s32 func_80067300(u8 *arg0) {
     if (sp28 == 2) {
         sp24 = 1;
     } else {
-        if (*(s8 *)(arg0 + 0x93C) >= 0 && *(s8 *)(arg0 + 0x93C) < 4 &&
-            !GbSave_GetPortAvailability(*(s8 *)(arg0 + 0x93C))) {
+        if (((unk_func_80067300_arg0 *)arg0)->unk_93C >= 0 && ((unk_func_80067300_arg0 *)arg0)->unk_93C < 4 &&
+            !GbSave_GetPortAvailability(((unk_func_80067300_arg0 *)arg0)->unk_93C)) {
             sp30 = 1;
         }
         sp24 = 0;
@@ -432,8 +432,8 @@ void func_80067B8C(void) {
             state = 5;
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 1, context->unk_2C);
-                func_8006AC4C(*(s16 *)((u8 *)context->unk_2C + 0x88));
-                func_8006ACCC(*(s16 *)((u8 *)context->unk_2C + 0x8A));
+                func_8006AC4C(context->unk_2C->unk_88);
+                func_8006ACCC(context->unk_2C->unk_8A);
                 func_8006AE90(func_8006AD10(func_8006A3E0(), func_8006A424(), func_8006AC70()));
             }
             break;

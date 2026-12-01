@@ -3,87 +3,87 @@
 
 
 extern void func_8001CA3C(void *);
-void AudioChannel_Update(void *arg0, s32 updateVolume, s32 updateFrequency) {
+void AudioChannel_Update(unk_func_8001B6D0 *chan, s32 updateVolume, s32 updateFrequency) {
     typedef struct { u8 frequency:1; u8 volume:1; u8 pan:1; u8 other:5; } ChannelUpdateFlags;
     typedef struct { u32 reserved:9; u32 volumeChanged:1; u32 panChanged:1; u32 rest:21; } ChannelWordFlags;
     typedef struct { u32 reserved:2; u32 muted:1; u32 rest:29; } SequenceWordFlags;
-    typedef struct { u32 reserved:17; u32 ignoreFrequency:1; u32 tail:14; } LayerFrequencyFlags;
     typedef struct { u16 ignoreVolume:1; u16 tail:15; } LayerVolumeFlags;
     typedef struct { u8 ignorePan:1; u8 tail:7; } LayerPanFlags;
     s32 i;
-    u8 *layer;
+    unk_func_8001B6D0_54 *layer;
     u8 *updates;
     f32 volume;
     f32 frequency;
 
-    if (((ChannelWordFlags *)arg0)->volumeChanged || updateVolume) {
-        volume = *(f32 *)(*(u8 **)(((u8 *)arg0) + 0x50) + 0x30) * (*(f32 *)(((u8 *)arg0) + 0x2C) * *(f32 *)(((u8 *)arg0) + 0x30));
-        if (((SequenceWordFlags *)(*(u8 **)(((u8 *)arg0) + 0x50)))->muted && (((u8 *)arg0)[3] & 0x20)) {
-            volume = *(f32 *)(*(u8 **)(((u8 *)arg0) + 0x50) + 0x28) * volume;
+    if (((ChannelWordFlags *)chan)->volumeChanged || updateVolume) {
+        volume = (chan->unk_30 * chan->unk_2C) * chan->unk_50->unk_30;
+        if (((SequenceWordFlags *)chan->unk_50)->muted && (chan->unk_03 & 0x20)) {
+            volume = chan->unk_50->unk_28 * volume;
         }
-        *(f32 *)(((u8 *)arg0) + 0x38) = volume * volume;
+        chan->unk_38 = volume * volume;
     }
-    if (((ChannelWordFlags *)arg0)->panChanged) { *(s32 *)(((u8 *)arg0) + 0x34) = ((u8 *)arg0)[0xB] * ((u8 *)arg0)[0xA]; }
-    frequency = *(f32 *)(((u8 *)arg0) + 0x3C);
+    if (((ChannelWordFlags *)chan)->panChanged) { chan->unk_34 = chan->unk_0A * chan->unk_0B; }
+    frequency = chan->unk_3C;
     if (updateFrequency) {
-        frequency *= *(f32 *)(*(u8 **)(((u8 *)arg0) + 0x50) + 0x34);
-        ((ChannelUpdateFlags *)((u8 *)arg0 + 1))->frequency = 1;
+        frequency *= chan->unk_50->unk_34;
+        ((ChannelUpdateFlags *)&chan->unk_01)->frequency = 1;
     }
 
     for (i = 0; i < 6; i++) {
-        layer = ((u8 **)(((u8 *)arg0) + 0x54))[i];
-        if (layer != NULL && (*(u32 *)layer >> 31) && *(u8 **)(layer + 0x3C) != NULL) {
-            updates = ((u8 *)arg0) + 1;
-            if (layer[0] & 1) {
+        layer = chan->unk_54[i];
+        if (layer != NULL && (*(u32 *)layer >> 31) && layer->unk_3C != NULL) {
+            updates = &chan->unk_01;
+            if (layer->unk_00 & 1) {
                 updates = D_8008FC20;
-                layer[0] &= 0xFFFE;
+                layer->unk_00 &= 0xFFFE;
             }
             if (((ChannelUpdateFlags *)updates)->frequency) {
-                if (((LayerFrequencyFlags *)(layer + 8))->ignoreFrequency == 0) { *(f32 *)(layer + 0x54) = *(f32 *)(layer + 0x40); }
-                else { *(f32 *)(layer + 0x54) = *(f32 *)(layer + 0x40) * frequency; }
+                if (layer->unk_08_17 == 0) { layer->unk_54 = layer->unk_40; }
+                else { layer->unk_54 = layer->unk_40 * frequency; }
             }
             if (((ChannelUpdateFlags *)updates)->volume || updateVolume) {
-                if (((LayerVolumeFlags *)(layer + 0xA))->ignoreVolume == 0) { *(f32 *)(layer + 0x50) = *(f32 *)(layer + 0x48); }
-                else { *(f32 *)(layer + 0x50) = *(f32 *)(((u8 *)arg0) + 0x38) * *(f32 *)(layer + 0x48); }
+                if (((LayerVolumeFlags *)((u8 *)layer + 0xA))->ignoreVolume == 0) { layer->unk_50 = layer->unk_48; }
+                else { layer->unk_50 = layer->unk_48 * chan->unk_38; }
             }
             if (((ChannelUpdateFlags *)updates)->pan) {
-                if (((LayerPanFlags *)(layer + 0xB))->ignorePan == 0) { *(f32 *)(layer + 0x50) = (f32)(u32)layer[6]; }
-                else { layer[7] = (layer[6] * (128 - ((u8 *)arg0)[0xB]) + *(s32 *)(((u8 *)arg0) + 0x34)) >> 7; }
+                if (((LayerPanFlags *)((u8 *)layer + 0xB))->ignorePan == 0) { layer->unk_50 = (f32)(u32)layer->unk_06; }
+                else { layer->unk_07 = (chan->unk_34 + layer->unk_06 * (128 - chan->unk_0B)) >> 7; }
             }
         }
     }
-    ((u8 *)arg0)[1] = 0;
+    chan->unk_01 = 0;
 }
 
 void AudioSequence_Update(u8 *sequence) {
     typedef struct { u8 reserved:5; u8 recalculateVolume:1; u8 reserved1:1; u8 applyBend:1; } SequenceUpdates;
+    unk_func_8001B8D0 *seq = (unk_func_8001B8D0 *)sequence;
     s32 i;
-    u8 *channel;
+    unk_func_8001B6D0 *channel;
 
-    if (*(u16 *)(sequence + 0x12) != 0 && *(u32 *)(sequence + 0xDC) == 0) {
-        *(f32 *)(sequence + 0x1C) += *(f32 *)(sequence + 0x20);
-        ((SequenceUpdates *)sequence)->recalculateVolume = 1;
-        if (*(f32 *)(sequence + 0x1C) > 1.0f) { *(f32 *)(sequence + 0x1C) = 1.0f; }
-        if (*(f32 *)(sequence + 0x1C) < 0.0f) { *(f32 *)(sequence + 0x1C) = 0.0f; }
-        (*(u16 *)(sequence + 0x12))--;
-        if (*(u16 *)(sequence + 0x12) == 0) {
-            if (sequence[1] == 2) {
-                func_8001CA3C(sequence);
+    if (seq->unk_12 != 0 && seq->unk_DC == 0) {
+        seq->unk_1C += seq->unk_20;
+        ((SequenceUpdates *)seq)->recalculateVolume = 1;
+        if (seq->unk_1C > 1.0f) { seq->unk_1C = 1.0f; }
+        if (seq->unk_1C < 0.0f) { seq->unk_1C = 0.0f; }
+        seq->unk_12--;
+        if (seq->unk_12 == 0) {
+            if (seq->unk_01 == 2) {
+                func_8001CA3C(seq);
                 return;
             }
         }
     }
-    if (((*(u32 *)sequence << 5) >> 31)) {
-        *(f32 *)(sequence + 0x30) = *(f32 *)(sequence + 0x2C) * *(f32 *)(sequence + 0x1C);
+    if (((*(u32 *)seq << 5) >> 31)) {
+        seq->unk_30 = seq->unk_1C * seq->unk_2C;
     }
     for (i = 0; i < 16; i++) {
-        channel = ((u8 **)(sequence + 0x38))[i];
+        channel = seq->unk_38[i];
         if ((*(u32 *)channel >> 31) == 1) {
-            AudioChannel_Update(channel, ((*(u32 *)sequence << 5) >> 31), (sequence[0] & 1));
+            AudioChannel_Update(channel, ((*(u32 *)seq << 5) >> 31), (seq->unk_00 & 1));
         }
 
     }
-    ((SequenceUpdates *)sequence)->recalculateVolume = 0;
+    ((SequenceUpdates *)seq)->recalculateVolume = 0;
 }
 
 f32 func_8001BA28(void *arg0) {
@@ -104,10 +104,11 @@ f32 func_8001BA28(void *arg0) {
 }
 
 s32 func_8001BA84(u8 *arg0) {
+    unk_func_8001BA84 *state = (unk_func_8001BA84 *)arg0;
     u32 index;
-    *(u32 *)(arg0 + 4) += (s32)*(f32 *)(arg0 + 0x10);
-    index = (*(u32 *)(arg0 + 4) >> 10) & 0x3F;
-    return (*(s16 **)(arg0 + 8))[index];
+    state->unk_04 += (s32)state->unk_10;
+    index = (state->unk_04 >> 10) & 0x3F;
+    return state->unk_08[index];
 }
 
 f32 AudioVibrato_Update(void *arg0) {
@@ -147,13 +148,13 @@ f32 AudioVibrato_Update(void *arg0) {
 }
 
 void func_8001BCA4(u8 *arg0) {
-    u8 *state;
-    state = arg0;
-    if (state[0x80] != 0) {
-        *(f32 *)(state + 0x38) = func_8001BA28(state + 0x80);
+    unk_func_8001BCA4 *state;
+    state = (unk_func_8001BCA4 *)arg0;
+    if (*(u8 *)&state->unk_80 != 0) {
+        state->unk_38 = func_8001BA28(&state->unk_80);
     }
-    if (state[0xA0] != 0) {
-        *(f32 *)(state + 0x3C) = AudioVibrato_Update(state + 0x8C);
+    if (state->unk_A0 != 0) {
+        state->unk_3C = AudioVibrato_Update(state->unk_8C);
     }
 }
 
@@ -190,21 +191,22 @@ void AudioVibrato_Init(void *arg0) {
 }
 
 void func_8001BDF0(u8 *arg0) {
-    struct Vector { s32 x, y, z; };
+    unk_func_8001BCA4 *note = (unk_func_8001BCA4 *)arg0;
 
-    *(f32 *)(arg0 + 0x38) = 1.0f;
-    *(struct Vector *)(arg0 + 0x80) =
-        *(struct Vector *)(*(u8 **)(arg0 + 0x44) + 0x30);
+    note->unk_38 = 1.0f;
+    note->unk_80 = note->unk_44->unk_30;
 }
 
 void func_8001BE1C(void *arg0, s32 arg1, s32 arg2) {
-    (*(s8 *)((u8 *)(arg0) + (0))) = 0;
-    (*(s16 *)((u8 *)(arg0) + (2))) = 0;
-    (*(s32 *)((u8 *)(arg0) + (0x1C))) = arg1;
-    (*(f32 *)((u8 *)(arg0) + (4))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (0x10))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (8))) = 0.0f;
-    (*(f32 *)((u8 *)(arg0) + (0xC))) = 0.0f;
+    unk_func_8001BE1C *adsr = arg0;
+
+    adsr->unk_00 = 0;
+    adsr->unk_02 = 0;
+    adsr->unk_1C = arg1;
+    adsr->unk_04 = 0.0f;
+    adsr->unk_10 = 0.0f;
+    adsr->unk_08 = 0.0f;
+    adsr->unk_0C = 0.0f;
 }
 
 f32 AudioAdsr_Update(void *arg0) {

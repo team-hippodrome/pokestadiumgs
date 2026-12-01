@@ -389,7 +389,7 @@ extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 extern void func_8005F9CC(s32 arg0, u16 arg1);
 s32 GbSave_ReadGiftDataAndSyncFlags(s32 index) {
     s32 result;
-    u8 *buffer = *(u8 **)(D_801285D8 + index * 112);
+    u8 *buffer = ((unk_D_801285D0 *)D_801285D8)[index].unk_00;
     s32 i;
 
     result = GbPak_ReadCommand(index, buffer, 0x600, 0x640) == 0;
@@ -477,7 +477,7 @@ s32 func_80058D18(s32 arg0)
 }
 
 s32 func_80058D98(s32 arg0) {
-    return func_80057BCC(arg0, *(s32 *)(D_801285D8 + arg0 * 112), 0x600, 0x640);
+    return func_80057BCC(arg0, (s32)((unk_D_801285D0 *)D_801285D8)[arg0].unk_00, 0x600, 0x640);
 }
 void func_80058D98_padding(void) {}
 void func_80058D98_padding2(void) {}
@@ -487,7 +487,7 @@ s32 func_80058DE4(s32 arg0)
     struct Local { u8 *p; } data; // FAKE: the struct copy keeps the pointer in a stack slot that each use reloads
     volatile s64 padding; // FAKE: pads the frame; never accessed
 
-    data = *(struct Local *)(D_80128570 + arg0 * 112 + 0x60);
+    data = *(struct Local *)&((GbSavePortView *)D_80128570)[arg0].save_data;
     GbSave_ComputeChecksum(data.p + 0x18, data.p + 0xFA3);
     data.p[0xFA3] ^= 0xFF;
     return func_80057BCC(arg0, (s32)(data.p + 0xFA0), 0x3520, 0x20);
@@ -498,7 +498,7 @@ s32 func_80058E60(s32 arg0) {
     s32 result;
     volatile s64 padding; // FAKE: grows the frame from 0x28 to 0x30 bytes; never accessed
 
-    data = *(struct Local *)(D_80128570 + arg0 * 112 + 0x60);
+    data = *(struct Local *)&((GbSavePortView *)D_80128570)[arg0].save_data;
     GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xD68, data.p + 0xD69);
     *(u16 *)(data.p + 0xD69) ^= 0xFFFF;
     result = func_80057BCC(arg0, (s32)(data.p + 0xD00), 0x2D00, 0x20);
@@ -511,7 +511,7 @@ s32 func_80058F18(s32 arg0) {
     s32 result;
     volatile s64 padding; // FAKE: pads the frame; never accessed
 
-    data = *(struct Local *)(D_80128570 + arg0 * 112 + 0x60);
+    data = *(struct Local *)&((GbSavePortView *)D_80128570)[arg0].save_data;
     GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xB82, data.p + 0xD0D);
     *(u16 *)(data.p + 0xD0D) ^= 0xFFFF;
     result = func_80057BCC(arg0, (s32)(data.p + 0xD00), 0x2D00, 0x20);
@@ -542,7 +542,7 @@ s32 func_80058FD0(s32 arg0) {
 extern s32 GbPak_ReadCommand(s32, u8 *, s32, s32);
 extern s32 func_800591BC(s32, s32);
 s32 func_80059050(s32 arg0, s32 arg1) {
-    s32 base = *(s32 *)(D_801285D4 + arg0 * 112);
+    s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
     return GbPak_ReadCommand(arg0, base + arg1 * 0x1A60, size, 0x1A60) == 0;
 }
@@ -557,7 +557,7 @@ s32 func_800590CC(s32 arg0) {
 extern s32 GbSave_ReadRtcTime(u8, u16 *, u8 *, u8 *, u8 *, u8);
 extern s32 GbPak_ReadCommand();
 s32 func_8005910C(s32 arg0) {
-    return GbPak_ReadCommand(arg0, *(s32 *)(D_801285D4 + arg0 * 112), 0x4000, 0x3E40) == 0;
+    return GbPak_ReadCommand(arg0, ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40) == 0;
 }
 
 s32 func_8005914C(s32 arg0) {
@@ -580,7 +580,7 @@ s32 func_8005914C(s32 arg0) {
 }
 
 s32 func_800591BC(s32 arg0, s32 arg1) {
-    s32 base = *(s32 *)(D_801285D4 + arg0 * 112);
+    s32 base = (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     s32 size = (arg1 == 0) ? 0x4000 : 0x6000;
     return func_80057BCC(arg0, base + arg1 * 0x1A60, size, 0x1A60);
 }
@@ -593,7 +593,7 @@ s32 func_80059234(s32 arg0) {
 }
 
 s32 func_80059274(s32 arg0) {
-    func_80057BCC(arg0, *(s32 *)(D_801285D4 + arg0 * 112), 0x4000, 0x3E40);
+    func_80057BCC(arg0, (s32)((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40);
 }
 
 s32 func_800592B0(s32 arg0) {
@@ -655,7 +655,7 @@ void func_80059488(s32 arg0)
     s32 i;
     struct Buffer { u8 *data; } buffer;
 
-    buffer = *(struct Buffer *)(D_80128570 + arg0 * 112 + 0x64);
+    buffer = *(struct Buffer *)&((GbSavePortView *)D_80128570)[arg0].unk_64;
     HAL_Memset(buffer.data, 0xFF, 0x34C0);
     for (i = 0; i < 6; i++) {
         buffer.data[i * 0x462] = 0;
@@ -668,7 +668,7 @@ void func_80059578(s32 arg0)
     s32 i;
     Batch59578Buffer buffer;
 
-    buffer = *(Batch59578Buffer *)(D_80128570 + arg0 * 112 + 0x64);
+    buffer = *(Batch59578Buffer *)&((GbSavePortView *)D_80128570)[arg0].unk_64;
     HAL_Memset(buffer.data, 0xFF, 0x3E40);
     for (i = 0; i < 7; i++) {
         buffer.data[i * 0x450] = 0;
@@ -690,40 +690,40 @@ void func_80059670(s32 arg0) {
 }
 
 void func_800596D0(s32 arg0, u32 arg1) {
-    u8 *record;
+    GbSavePortView *record;
     s32 index;
     if (arg1 >= 0x44415430U && arg1 < 0x44415434U) {
         index = arg1 - 0x44415430U;
-        record = D_80128570 + index * 0x70;
-        *(u32 *)record &= 0xDFFFFFFE;
-        *(u32 *)(record + 0x60) = 0;
+        record = &((GbSavePortView *)D_80128570)[index];
+        record->flags &= 0xDFFFFFFE;
+        record->save_data = NULL;
         return;
     }
     if (arg1 >= 0x424F5830U && arg1 < 0x424F5834U) {
         index = arg1 - 0x424F5830U;
-        record = D_80128570 + index * 0x70;
-        *(u32 *)record &= 0xBFFFFFFB;
-        *(u32 *)(record + 0x64) = 0;
+        record = &((GbSavePortView *)D_80128570)[index];
+        record->flags &= 0xBFFFFFFB;
+        record->unk_64 = NULL;
         return;
     }
     if (arg1 >= 0x44543230U && arg1 < 0x44543234U) {
         index = arg1 - 0x44543230U;
-        record = D_80128570 + index * 0x70;
-        *(u32 *)record &= 0xDFFFFFFD;
-        *(u32 *)(record + 0x68) = 0;
+        record = &((GbSavePortView *)D_80128570)[index];
+        record->flags &= 0xDFFFFFFD;
+        record->unk_68 = NULL;
         return;
     }
     if (arg1 >= 0x50545030U && arg1 < 0x50545034U) {
         index = arg1 - 0x50545030U;
-        record = D_80128570 + index * 0x70;
-        *(u32 *)record &= 0xDFFFFFF7;
-        *(u32 *)(record + 0x6C) = 0;
+        record = &((GbSavePortView *)D_80128570)[index];
+        record->flags &= 0xDFFFFFF7;
+        record->unk_6C = NULL;
         return;
     }
     if (arg1 >= 0x444C4430U && arg1 < 0x444C4434U) {
         index = arg1 - 0x444C4430U;
-        record = D_80128570 + index * 0x70;
-        *(u32 *)record &= 0xDFFFFFEF;
+        record = &((GbSavePortView *)D_80128570)[index];
+        record->flags &= 0xDFFFFFEF;
         D_80128730[index] = 0;
     }
 }
@@ -785,13 +785,13 @@ void func_8005989C(s32 arg0) {
     }
 }
 
-extern u8 D_80128570[]; s32 func_80059AE0(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x10000) != 0; }
+extern u8 D_80128570[]; s32 func_80059AE0(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x10000) != 0; }
 
 extern s32 func_800587BC(s32 arg0);
 extern u8 func_8005D92C(s32 index);
 s8 GbSave_LoadMainSave(s32 port) {
     s32 result = 0;
-    if (*(u32 *)(D_80128570 + port * 112) & 1) {
+    if (((GbSavePortView *)D_80128570)[port].flags & 1) {
         return 0;
     }
     switch ((u32)func_8005D92C(port)) {
@@ -799,33 +799,33 @@ s8 GbSave_LoadMainSave(s32 port) {
     case 2:
     case 3:
     case 4:
-        *(s32 *)(D_80128570 + port * 112 + 96) = main_pool_alloc_with_func(4032, 0, port + 0x44415430, func_800596D0);
+        ((GbSavePortView *)D_80128570)[port].save_data = (u8 *)main_pool_alloc_with_func(4032, 0, port + 0x44415430, func_800596D0);
         break;
     case 5:
     case 6:
-        *(s32 *)(D_80128570 + port * 112 + 96) = main_pool_alloc_with_func(3456, 0, port + 0x44415430, func_800596D0);
+        ((GbSavePortView *)D_80128570)[port].save_data = (u8 *)main_pool_alloc_with_func(3456, 0, port + 0x44415430, func_800596D0);
         break;
     case 7:
-        *(s32 *)(D_80128570 + port * 112 + 96) = main_pool_alloc_with_func(3360, 0, port + 0x44415430, func_800596D0);
+        ((GbSavePortView *)D_80128570)[port].save_data = (u8 *)main_pool_alloc_with_func(3360, 0, port + 0x44415430, func_800596D0);
         break;
     }
-    if (*(s32 *)(D_80128570 + port * 112 + 96) != 0) {
-        *(u32 *)(D_80128570 + port * 112) |= 1;
+    if (((GbSavePortView *)D_80128570)[port].save_data != NULL) {
+        ((GbSavePortView *)D_80128570)[port].flags |= 1;
         result = func_800587BC(port);
         if (result == 0) {
-            main_pool_try_free(*(s32 *)(D_80128570 + port * 112 + 96));
+            main_pool_try_free(((GbSavePortView *)D_80128570)[port].save_data);
         }
     }
     if (result != 0) {
         switch ((u32)func_8005D92C(port)) {
         case 5:
         case 6:
-            if ((*(u8 **)(D_80128570 + port * 112 + 96))[8] == 99 && (*(u8 **)(D_80128570 + port * 112 + 96))[3435] == 127) {
+            if (((GbSavePortView *)D_80128570)[port].save_data[8] == 99 && ((GbSavePortView *)D_80128570)[port].save_data[3435] == 127) {
                 break;
             }
             return 5;
         case 7:
-            if ((*(u8 **)(D_80128570 + port * 112 + 96))[8] == 99 && (*(u8 **)(D_80128570 + port * 112 + 96))[3343] == 127) {
+            if (((GbSavePortView *)D_80128570)[port].save_data[8] == 99 && ((GbSavePortView *)D_80128570)[port].save_data[3343] == 127) {
                 break;
             }
             return 5;
@@ -838,12 +838,12 @@ s8 GbSave_LoadMainSave(s32 port) {
 extern s32 GbSave_ReadGiftDataAndSyncFlags(s32);
 s32 func_80059D00(s32 arg0) {
     s32 result = 0;
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 2) != 0) return 1;
-    *(s32 *)(D_80128570 + arg0 * 112 + 0x68) = main_pool_alloc_with_func(0x640, 0, arg0 + 0x44543230, (s32)func_800596D0);
-    if (*(s32 *)(D_80128570 + arg0 * 112 + 0x68) != 0) {
-        *(s32 *)(D_80128570 + arg0 * 112) |= 2;
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 2) != 0) return 1;
+    ((GbSavePortView *)D_80128570)[arg0].unk_68 = (u8 *)main_pool_alloc_with_func(0x640, 0, arg0 + 0x44543230, (s32)func_800596D0);
+    if (((GbSavePortView *)D_80128570)[arg0].unk_68 != NULL) {
+        ((GbSavePortView *)D_80128570)[arg0].flags |= 2;
         result = GbSave_ReadGiftDataAndSyncFlags(arg0);
-        if (result == 0) main_pool_try_free(*(s32 *)(D_80128570 + arg0 * 112 + 0x68));
+        if (result == 0) main_pool_try_free(((GbSavePortView *)D_80128570)[arg0].unk_68);
     }
     return result;
 }
@@ -856,10 +856,10 @@ s32 func_80059DD0(s32 arg0)
     u8 pad[8];
     s32 result;
     s32 flags;
-    u8 *p;
+    GbSavePortView *p;
 
-    p = D_80128570 + arg0 * 112;
-    flags = *(s32 *)p;
+    p = &((GbSavePortView *)D_80128570)[arg0];
+    flags = p->flags;
     result = 0;
     if (!(flags & 1)) {
         return 0;
@@ -868,16 +868,16 @@ s32 func_80059DD0(s32 arg0)
         return 1;
     }
     if (func_80057A80(arg0) != 0) {
-        *(s32 *)(p + 0x64) = main_pool_alloc_with_func(0x34C0, 0, arg0 + 0x424F5830, func_800596D0);
+        p->unk_64 = (u8 *)main_pool_alloc_with_func(0x34C0, 0, arg0 + 0x424F5830, func_800596D0);
     } else {
-        *(s32 *)(p + 0x64) = main_pool_alloc_with_func(0x3E40, 0, arg0 + 0x424F5830, func_800596D0);
+        p->unk_64 = (u8 *)main_pool_alloc_with_func(0x3E40, 0, arg0 + 0x424F5830, func_800596D0);
     }
-    if (*(s32 *)(p + 0x64) != 0) {
-        *(s32 *)p |= 4;
+    if (p->unk_64 != NULL) {
+        p->flags |= 4;
         if (func_8005DB84(arg0) > 0) {
             result = func_8005914C(arg0);
             if (result == 0) {
-                main_pool_try_free(*(s32 *)(p + 0x64));
+                main_pool_try_free(p->unk_64);
             }
         } else {
             func_8005AFF4(arg0);
@@ -971,9 +971,9 @@ void GbSave_ResetPortCache(u8 port) {
     identity = (s64 *)((u8 *)record + 80);
     record->flags = 0x80000000;
     record->save_data = NULL;
-    *(u32 *)record->unk_64 = 0;
-    *(u32 *)(record->unk_64 + 4) = 0;
-    *(u32 *)(record->unk_64 + 8) = 0;
+    record->unk_64 = NULL;
+    record->unk_68 = NULL;
+    record->unk_6C = NULL;
     record->state = 1;
     record->version = 0;
     record->unk_48 = 0;
@@ -1073,26 +1073,26 @@ void func_8005A468(s32 port) {
     u8 item;
     u8 *save_data;
 
-    save_data = *(u8 **)(D_80128570 + port * 112 + 0x60);
-    *(u8 *)(D_80128570 + port * 112 + 0x48) = func_8005CF20(32, port, 0);
+    save_data = ((GbSavePortView *)D_80128570)[port].save_data;
+    ((GbSavePortView *)D_80128570)[port].unk_48 = func_8005CF20(32, port, 0);
     if (*(s8 *)(save_data + 0x477) & 0x20) {
-        *(u32 *)(D_80128570 + port * 112) |= 0x200;
+        ((GbSavePortView *)D_80128570)[port].flags |= 0x200;
     }
     if (*(s8 *)(save_data + 0x51D) & 1) {
-        *(u32 *)(D_80128570 + port * 112) |= 0x400;
+        ((GbSavePortView *)D_80128570)[port].flags |= 0x400;
     }
     item_count = func_8005CF20(43, port, 0);
     for (item_index = 0; item_index < item_count; item_index++) {
         item = save_data[item_index * 2 + 0x4A];
         if (item == 69) {
-            *(u32 *)(D_80128570 + port * 112) |= 0x4000;
+            ((GbSavePortView *)D_80128570)[port].flags |= 0x4000;
         }
     }
     item_count = func_8005CF20(34, port, 0);
     for (item_index = 0; item_index < item_count; item_index++) {
         item = save_data[item_index * 2 + 0x267];
         if (item == 69) {
-            *(u32 *)(D_80128570 + port * 112) |= 0x4000;
+            ((GbSavePortView *)D_80128570)[port].flags |= 0x4000;
         }
     }
 }
@@ -1133,7 +1133,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     u8 *payload;
     u8 command_block[32];
     port_state = (D_80128570 + port * 112);
-    save_data = *(u8 **)(port_state + 96);
+    save_data = ((GbSavePortView *)port_state)->save_data;
     payload = save_data + 9;
     port_state[72] = func_8005CF20(32, port, 0);
     if (GbPak_ReadCommand(port, command_block, 0xBE0, 32) == 0 && command_block[5] != 255) {
@@ -1248,7 +1248,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
     u8 command_block[32];
     struct { u16 unknown_00; u16 flags; u32 unknown_04[3]; } persistent_status;
     port_state = (D_80128570 + port * 112);
-    save_data = *(u8 **)(port_state + 96);
+    save_data = ((GbSavePortView *)port_state)->save_data;
     payload = save_data + 9;
     port_state[72] = func_8005CF20(32, port, 0);
     if (GbPak_ReadCommand(port, command_block, 0xBE0, 32) == 0 && command_block[5] != 255) {
@@ -1422,7 +1422,7 @@ s32 func_8005AEA0(void) {
     func_80054E48(3);
 
     if (D_8012874C != 0) {
-        GbTower_SetPollMask(*(u8 *)((u8 *)&D_80128748 + 3));
+        GbTower_SetPollMask(((unk_D_80128748 *)&D_80128748)->unk_03);
     }
 
     return D_80128748;
@@ -1435,7 +1435,7 @@ void func_8005AFF4(s32 arg0) {
     s32 record;
     u16 value;
     if (func_80057A80(arg0) != 0) {
-        record = *(s32 *)(D_801285D0 + arg0 * 112);
+        record = (s32)((unk_D_801285D0 *)D_801285D0)[arg0].unk_00;
         value = func_80060A4C((u8 *)(record + 0x2CC));
         if ((value & 0x8000) == 0) {
             func_80060A84((u8 *)(record + 0x2CC), value | 0x8000);
@@ -1490,9 +1490,9 @@ void GbSave_RequirePakPresent(s32 arg0) {
 s32 func_8005B1C4(s32 arg0, s32 arg1) {
     s32 result = 0;
     u32 state = (u32)func_8005DB84(arg0);
-    u8 *record = D_80128570 + arg0 * 112;
-    s32 base = *(s32 *)(record + 0x60);
-    s32 field = *(s32 *)(record + 0x64);
+    GbSavePortView *record = &((GbSavePortView *)D_80128570)[arg0];
+    s32 base = (s32)record->save_data;
+    s32 field = (s32)record->unk_64;
     s32 product = arg1 * 0x462;
     if ((s32)state > 0) {
         if ((u32)(arg1 + 1) == state) result = base + 0xB40;
@@ -1505,7 +1505,7 @@ s32 func_8005B1C4(s32 arg0, s32 arg1) {
 u8 *GbSave_GetGen2BoxBuffer(s32 index, s32 box) {
     u8 *result = 0;
     s32 state = func_8005DB84(index);
-    u8 *base = *(u8 **)(D_801285D4 + index * 112);
+    u8 *base = ((unk_D_801285D0 *)D_801285D4)[index].unk_00;
     s32 offset = box * 0x450;
     if (state > 0) {
         if (box >= 7) {
@@ -1539,7 +1539,7 @@ void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *save;
     u8 *party;
     u8 *row;
-    save = *(u8 **)(D_80128570 + port * 112 + 96);
+    save = ((GbSavePortView *)D_80128570)[port].save_data;
     party = save + 2476;
     func_800612B8(out, save + 2484 + slot * 44);
     func_80062BD4(out, port, 1);
@@ -1547,10 +1547,11 @@ void GbSave_ReadGen1PartyPokemon(u8 *out, s32 port, s32 slot) {
     bcopy(row + 272, out + 76, 11);
     row = func_8004B7A4(out[0]);
     func_8005B314(out + 52, (((GbSaveBoxName *)party)[slot]) + 338, row);
-    func_8005B314(out + 64, (((GbSaveBoxName *)party)[slot]) + 272, D_80128570 + port * 112 + 82);
+    func_8005B314(out + 64, (((GbSaveBoxName *)party)[slot]) + 272, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
-    if (out[0] == 25 && (D_80128570 + port * 112)[4] == 4 && *(u16 *)(out + 6) == *(u16 *)(D_80128570 + port * 112 + 80) &&
-        HAL_Strcmp((const s8 *)(out + 64), (const s8 *)(D_80128570 + port * 112 + 82)) == 0) {
+    if (out[0] == 25 && ((GbSavePortView *)D_80128570)[port].version == 4 &&
+        ((unk_func_8005B6F0 *)out)->unk_06 == ((GbSavePortView *)D_80128570)[port].trainer_id &&
+        HAL_Strcmp((const s8 *)(out + 64), (const s8 *)((GbSavePortView *)D_80128570)[port].trainer_name) == 0) {
         out[30] |= 2;
     }
 }
@@ -1560,7 +1561,7 @@ void GbSave_ReadGsPartyPokemon(u8 *out, s32 port, s32 slot) {
     u8 *save;
     u8 *party;
     u8 *row;
-    save = *(u8 **)(D_80128570 + port * 112 + 96);
+    save = ((GbSavePortView *)D_80128570)[port].save_data;
     party = save + 2186;
     func_8006136C(out, save + 2194 + slot * 48);
     func_80062BD4(out, port, 1);
@@ -1568,7 +1569,7 @@ void GbSave_ReadGsPartyPokemon(u8 *out, s32 port, s32 slot) {
     bcopy(row + 296, out + 76, 11);
     row = func_8004B7A4(out[0]);
     func_8005B314(out + 52, (((GbSaveBoxName *)party)[slot]) + 362, row);
-    func_8005B314(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, D_80128570 + port * 112 + 82);
+    func_8005B314(out + 64, (((GbSaveBoxName *)party)[slot]) + 296, ((GbSavePortView *)D_80128570)[port].trainer_name);
     out[30] = 0;
     if (*(party + slot + 1) == 0xFD) {
         out[30] |= 1;
@@ -1633,7 +1634,7 @@ extern u8 *func_80060EC8(void *, void *);
 void func_8005B848(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
-    base = *(s32 *)(D_801285D0 + arg1 * 112);
+    base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     record = base + 0x88A;
     func_800616BC((u8 *)base + arg2 * 48 + 0x892, arg0);
     _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 11 + 0x128, 11);
@@ -1647,7 +1648,7 @@ extern void func_800616BC(u8 *arg0, u8 *arg1);
 void func_8005B924(u8 *arg0, s32 arg1, s32 arg2) {
     s32 base;
     s32 record;
-    base = *(s32 *)(D_801285D0 + arg1 * 0x70);
+    base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     record = base + 0x865;
     func_800616BC((u8 *)base + arg2 * 0x30 + 0x86D, arg0);
     _bcopy(arg0 + 0x4C, (u8 *)record + arg2 * 0xB + 0x128, 0xB);
@@ -1690,7 +1691,7 @@ void GbSave_ReadGen1BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
         func_8005B314(mon + 64, base->trainer_names[slot], ((GbSavePortView *)D_80128570)[port].trainer_name);
         mon[30] = 0;
         if (mon[0] == 25 && ((GbSavePortView *)D_80128570)[port].version == 4 &&
-            *(u16 *)(mon + 6) == ((GbSavePortView *)D_80128570)[port].trainer_id &&
+            ((unk_func_8005B6F0 *)mon)->unk_06 == ((GbSavePortView *)D_80128570)[port].trainer_id &&
             HAL_Strcmp((s8 *)(mon + 64), (s8 *)(((GbSavePortView *)D_80128570)[port].trainer_name)) == 0) {
             mon[30] |= 2;
         }
@@ -1849,7 +1850,7 @@ void func_8005C060(s32 arg0, s32 arg1, s32 arg2) {
 extern s32 func_8005CF20(s32, s32, s32);
 void func_8005C0B0(s32 arg0, s32 arg1, s32 arg2) {
     typedef struct {u8 first; u8 second;} Pair;
-    s32 base = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     if (arg2 >= 0) {
         if (func_8005CF20(0x22, arg1, 0) >= arg2) {
             *(Pair *)arg0 = ((Pair *)(base + 0x267))[arg2];
@@ -1859,7 +1860,7 @@ void func_8005C0B0(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
 void func_8005C12C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 base = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     base += 9;
     if (arg2 >= 0) {
         if (func_8005CF20(0x22, arg1, 0) >= arg2) {
@@ -1870,7 +1871,7 @@ void func_8005C12C(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
 void func_8005C1AC(s32 arg0, s32 arg1, s32 arg2) {
-    s32 base = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     base += 9;
     if (arg2 >= 0) {
         if (func_8005CF20(0x22, arg1, 0) >= arg2) {
@@ -1903,7 +1904,7 @@ void func_8005C22C(s32 arg0, s32 arg1, s32 arg2) {
 
 void GbSave_SetGen1ItemPair(s32 source, s32 port, s32 entry) {
     typedef struct { u8 first; u8 second; } Pair;
-    s32 base = *(s32 *)(D_801285D0 + port * 112);
+    s32 base = (s32)((unk_D_801285D0 *)D_801285D0)[port].unk_00;
     if ((entry >= 0) && (entry < 50)) {
         ((Pair *)(base + 0x267))[entry] = *(Pair *)source;
     }
@@ -1913,7 +1914,7 @@ void func_8005C2FC(s32 arg0, s32 arg1, s32 arg2)
 {
     typedef struct { u8 first; u8 second; } Pair;
     s32 temp_v0;
-    temp_v0 = *(s32 *)(D_801285D0 + arg1 * 112) + 9;
+    temp_v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00 + 9;
     if ((arg2 >= 0) && (arg2 < 50)) {
         ((Pair *)(temp_v0 + 0x476))[arg2] = *(Pair *)arg0;
     }
@@ -1923,7 +1924,7 @@ void func_8005C348(s32 arg0, s32 arg1, s32 arg2)
 {
     typedef struct { u8 first; u8 second; } Pair;
     s32 temp_v0;
-    temp_v0 = *(s32 *)(D_801285D0 + arg1 * 112) + 9;
+    temp_v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00 + 9;
     if ((arg2 >= 0) && (arg2 < 50)) {
         ((Pair *)(temp_v0 + 0x477))[arg2] = *(Pair *)arg0;
     }
@@ -1998,18 +1999,18 @@ void GbSave_ClampInventoryPacket(u8 *data) {
 
 extern void _bzero(s32, s32);
 void func_8005C52C(s32 arg0, s32 arg1) {
-    s32 v0 = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bzero(arg0, 0x98);
     _bcopy(v0 + 0x49, arg0 + 0x39, 0x2A);
 }
 
 void func_8005C584(s32 arg0, s32 arg1) {
-    s32 v0 = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(v0 + 0x3E6, arg0, 0x98);
 }
 
 void func_8005C5CC(s32 arg0, s32 arg1) {
-    s32 v0 = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(v0 + 0x3E7, arg0, 0x98);
 }
 
@@ -2033,17 +2034,17 @@ void func_8005C614(s32 arg0, s32 arg1) {
 }
 
 void func_8005C694(s32 arg0, s32 arg1) {
-    s32 v0 = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0 + 0x39, v0 + 0x49, 0x2A);
 }
 
 void func_8005C6D8(s32 arg0, s32 arg1) {
-    s32 v0 = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0, v0 + 0x3E6, 0x98);
 }
 
 void func_8005C714(s32 arg0, s32 arg1) {
-    s32 v0 = *(s32 *)(D_801285D0 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     _bcopy(arg0, v0 + 0x3E7, 0x98);
 }
 
@@ -2072,7 +2073,7 @@ void func_8005C750(s32 arg0, s32 arg1) {
 
 void func_8005C7D0(u8 *dest, s32 port, s32 entry) {
     GbSaveBoxName name;
-    u8 *mail = *(u8 **)(((GbSavePortView *)D_80128570)[port].unk_64 + 4);
+    u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;
 
 
     bcopy((((u8 (*)[47])mail)[entry]) + 1069, name, 8);
@@ -2087,13 +2088,13 @@ void func_8005C7D0(u8 *dest, s32 port, s32 entry) {
 extern void func_8006276C(s32, s32);
 void func_8005C880(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
-    s32 v0 = *(s32 *)(D_801285D8 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
     func_8006276C(v0 + offset + 0x40C, arg0);
 }
 
 void func_8005C8D8(u8 *dest, s32 port, s32 entry) {
     GbSaveBoxName name;
-    u8 *mail = *(u8 **)(((GbSavePortView *)D_80128570)[port].unk_64 + 4);
+    u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;
 
 
     bcopy((((u8 (*)[47])mail)[entry]) + 315, name, 8);
@@ -2107,14 +2108,14 @@ void func_8005C8D8(u8 *dest, s32 port, s32 entry) {
 
 void func_8005C988(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
-    s32 v0 = *(s32 *)(D_801285D8 + arg1 * 112);
+    s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
     func_8006276C(v0 + offset + 0x11A, arg0);
 }
 
 s32 GbSave_IsRecordTypeAvailable(u8 port, u8 selector) {
     switch (selector) {
     case 33:
-        if ((*(u32 *)(D_80128570 + port * 112) & 4) == 0) {
+        if ((((GbSavePortView *)D_80128570)[port].flags & 4) == 0) {
             return 0;
         }
     case 32:
@@ -2124,13 +2125,13 @@ s32 GbSave_IsRecordTypeAvailable(u8 port, u8 selector) {
     case 43:
     case 44:
     case 45:
-        if (*(u32 *)(D_80128570 + port * 112) & 1) {
+        if (((GbSavePortView *)D_80128570)[port].flags & 1) {
             break;
         }
         return 0;
     case 36:
     case 37:
-        if (*(u32 *)(D_80128570 + port * 112) & 2) {
+        if (((GbSavePortView *)D_80128570)[port].flags & 2) {
             break;
         }
         return 0;
@@ -2246,24 +2247,24 @@ extern s32 GbSave_GetBoxCount(s32, s32);
 extern s32 GbSave_GetRecordCapacity(s32);
 s32 func_8005CC14(s32 arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
-    s32 record = *(s32 *)(D_801285D0 + arg1 * 112);
+    u8 *record = ((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     s32 ret;
 
     switch (arg0) {
     case 0x20:
-        result = *(u8 *)(record + 0x9AC);
+        result = record[0x9AC];
         break;
     case 0x21:
         result = GbSave_GetBoxCount(arg1, arg2);
         break;
     case 0x22:
-        result = *(u8 *)(record + 0x266);
+        result = record[0x266];
         break;
     case 0x23:
         result = 1;
         break;
     case 0x2B:
-        result = *(u8 *)(record + 0x49);
+        result = record[0x49];
         break;
     }
 
@@ -2279,9 +2280,9 @@ extern s32 GbSave_GetBoxCount(s32 index, s32 box);
 extern s32 GbSave_GetRecordCapacity(s32 selector);
 s32 GbSave_GetGsRecordCount(s32 selector, s32 port, s32 box) {
     s32 result = 0;
-    u8 *record = D_80128570 + port * 112;
-    u8 *data = *(u8 **)(record + 96);
-    u8 *mail = *(u8 **)(record + 104);
+    GbSavePortView *record = &((GbSavePortView *)D_80128570)[port];
+    u8 *data = record->save_data;
+    u8 *mail = record->unk_68;
     s32 ret;
 
     switch (selector) {
@@ -2331,9 +2332,9 @@ extern s32 GbSave_GetBoxCount(s32 index, s32 box);
 extern s32 GbSave_GetRecordCapacity(s32 selector);
 s32 GbSave_GetCrystalRecordCount(s32 selector, s32 port, s32 box) {
     s32 result = 0;
-    u8 *record = D_80128570 + port * 112;
-    u8 *data = *(u8 **)(record + 96);
-    u8 *mail = *(u8 **)(record + 104);
+    GbSavePortView *record = &((GbSavePortView *)D_80128570)[port];
+    u8 *data = record->save_data;
+    u8 *mail = record->unk_68;
     s32 ret;
 
     switch (selector) {
@@ -2414,19 +2415,19 @@ s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2) {
 
 extern s32 func_8005CF20(s32, s32, s32);
 void func_8005CFE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 record = *(s32 *)(D_801285D0 + arg1 * 112);
+    u8 *record = ((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     if (arg3 < func_8005CF20(arg0, arg1, arg2)) {
         switch (arg0) {
         case 0x20:
-            *(u8 *)(record + 0x9AC) = arg3;
-            *(u8 *)(record + arg3 + 0x9AD) = 0xFF;
+            record[0x9AC] = arg3;
+            record[arg3 + 0x9AD] = 0xFF;
             break;
         case 0x21:
             func_8005C060(arg1, arg2, arg3);
             break;
         case 0x22:
-            *(u8 *)(record + 0x266) = arg3;
-            *(u8 *)(record + arg3 * 2 + 0x267) = 0xFF;
+            record[0x266] = arg3;
+            record[arg3 * 2 + 0x267] = 0xFF;
             break;
         case 0x23:
             break;
@@ -2436,24 +2437,24 @@ void func_8005CFE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern s32 func_8005CF20(s32, s32, s32);
 void func_8005D0B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 base = *(s32 *)(D_80128570 + arg1 * 112 + 0x60);
-    s32 data = *(s32 *)(D_80128570 + arg1 * 112 + 0x68);
+    u8 *base = ((GbSavePortView *)D_80128570)[arg1].save_data;
+    unk_func_8005DF98_mail *data = (unk_func_8005DF98_mail *)((GbSavePortView *)D_80128570)[arg1].unk_68;
     if (arg3 < func_8005CF20(arg0, arg1, arg2)) {
         switch (arg0) {
         case 0x20:
-            *(u8 *)(base + 0x88A) = arg3;
-            *(u8 *)(base + arg3 + 0x88B) = 0xFF;
+            base[0x88A] = arg3;
+            base[arg3 + 0x88B] = 0xFF;
             break;
         case 0x21:
             func_8005C060(arg1, arg2, arg3);
             break;
         case 0x22:
-            *(u8 *)(base + 0x47E) = arg3;
-            *(u8 *)(base + arg3 * 2 + 0x47F) = 0xFF;
-            *(u8 *)(base + arg3 * 2 + 0x480) = 1;
+            base[0x47E] = arg3;
+            base[arg3 * 2 + 0x47F] = 0xFF;
+            base[arg3 * 2 + 0x480] = 1;
             break;
         case 0x24:
-            *(u8 *)(data + 0x40B) = arg3;
+            data->unk_40B = arg3;
             break;
         }
     }
@@ -2461,8 +2462,8 @@ void func_8005D0B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern s32 func_8005CF20(s32 arg0, s32 arg1, s32 arg2);
 void GbSave_TruncateCrystalRecordCount(s32 selector, s32 port, s32 box, s32 count) {
-    u8 *data = *(u8 **)((D_80128570 + port * 112) + 96);
-    u8 *mail = *(u8 **)((D_80128570 + port * 112) + 104);
+    u8 *data = ((GbSavePortView *)D_80128570)[port].save_data;
+    u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;
 
     if (count < func_8005CF20(selector, port, box)) {
         switch (selector) {
@@ -2527,7 +2528,7 @@ void func_8005D348(s32 arg0, s32 arg1, s32 arg2)
     u8 *data;
     s32 count;
 
-    data = *(u8 **)(D_801285D0 + arg1 * 112);
+    data = ((unk_D_801285D0 *)D_801285D0)[arg1].unk_00;
     count = func_8005CC14(arg0, arg1, arg2);
     if (count < GbSave_GetRecordCapacity(arg0)) {
         count++;
@@ -2552,25 +2553,25 @@ void func_8005D348(s32 arg0, s32 arg1, s32 arg2)
 extern s32 GbSave_GetRecordCapacity(s32);
 extern s32 GbSave_GetGsRecordCount(s32, s32, s32);
 void func_8005D418(s32 arg0, s32 arg1, s32 arg2) {
-    s32 base = *(s32 *)(D_80128570 + arg1 * 112 + 0x60);
-    s32 data = *(s32 *)(D_80128570 + arg1 * 112 + 0x68);
+    u8 *base = ((GbSavePortView *)D_80128570)[arg1].save_data;
+    unk_func_8005DF98_mail *data = (unk_func_8005DF98_mail *)((GbSavePortView *)D_80128570)[arg1].unk_68;
     s32 result = GbSave_GetGsRecordCount(arg0, arg1, arg2);
     if (result < GbSave_GetRecordCapacity(arg0)) {
         result++;
         switch (arg0) {
         case 0x20:
-            *(u8 *)(base + 0x88A) = result;
-            *(u8 *)(base + result + 0x88B) = 0xFF;
+            base[0x88A] = result;
+            base[result + 0x88B] = 0xFF;
             break;
         case 0x21:
             func_8005C060(arg1, arg2, result);
             break;
         case 0x22:
-            *(u8 *)(base + 0x47E) = result;
-            *(u8 *)(base + result * 2 + 0x47F) = 0xFF;
+            base[0x47E] = result;
+            base[result * 2 + 0x47F] = 0xFF;
             break;
         case 0x24:
-            *(u8 *)(data + 0x40B) = result;
+            data->unk_40B = result;
             break;
         }
     }
@@ -2579,8 +2580,8 @@ void func_8005D418(s32 arg0, s32 arg1, s32 arg2) {
 extern s32 GbSave_GetCrystalRecordCount(s32 selector, s32 port, s32 box);
 extern s32 GbSave_GetRecordCapacity(s32 selector);
 void GbSave_IncrementCrystalRecordCount(s32 selector, s32 port, s32 box) {
-    u8 *data = *(u8 **)((D_80128570 + port * 112) + 96);
-    u8 *mail = *(u8 **)((D_80128570 + port * 112) + 104);
+    u8 *data = ((GbSavePortView *)D_80128570)[port].save_data;
+    u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;
     s32 count;
 
     count = GbSave_GetCrystalRecordCount(selector, port, box);
@@ -2741,20 +2742,25 @@ extern u8 D_801285B8[]; u8 func_8005D948(s32 index) { return D_801285B8[index * 
 extern void _bzero(s32, s32);
 extern s32 func_8005DA1C(s32 arg0);
 s32 func_8005D964(s32 arg0) {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
-    *(u16 *)(D_80128570 + arg0 * 112 + 0x50) = func_8005DA1C(arg0);
-    func_8005DC48(arg0, D_80128570 + arg0 * 112 + 0x52);
-    _bzero(D_80128570 + arg0 * 112 + 0x5E, 2);
+    ((GbSavePortView *)D_80128570)[arg0].trainer_id = func_8005DA1C(arg0);
+    func_8005DC48(arg0, (s32)((GbSavePortView *)D_80128570)[arg0].trainer_name);
+    _bzero((s32)((GbSavePortView *)D_80128570)[arg0].reserved_5E, 2);
     return 1;
 }
 
-void func_8005D9E0(s32 arg0, void *arg1) { u8 *record = D_80128570 + arg0 * 112; *(s64 *)((u8 *)arg1 + 0) = *(s64 *)(record + 0x50); *(s64 *)((u8 *)arg1 + 8) = *(s64 *)(record + 0x58); }
+void func_8005D9E0(s32 arg0, void *arg1) {
+    unk_func_8005D9E0 *dst = (unk_func_8005D9E0 *)arg1;
+    unk_func_8005D9E0 *src = (unk_func_8005D9E0 *)&((GbSavePortView *)D_80128570)[arg0].trainer_id;
+    dst->unk_00 = src->unk_00;
+    dst->unk_08 = src->unk_08;
+}
 
 s32 func_8005DA1C(s32 arg0)
 {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0)
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0)
     {
         return -1;
     }
@@ -2764,12 +2770,12 @@ s32 func_8005DA1C(s32 arg0)
         case 2:
         case 3:
         case 4:
-            return func_80060A4C(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x85);
+            return func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 0x85);
         case 5:
         case 6:
-            return func_80060A4C(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 9);
+            return func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 9);
         case 7:
-            return func_80060A4C(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 9);
+            return func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 9);
     }
 }
 
@@ -2777,16 +2783,16 @@ extern u8 func_8005D92C(s32 index);
 extern void func_80060A84(u8 *arg0, s32 arg1);
 
 void func_8005DAC8(s32 arg0, u16 arg1) {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) != 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) != 0) {
         switch (func_8005D92C(arg0)) {
             case 1: case 2: case 3: case 4:
-                func_80060A84(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x85, arg1);
+                func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data + 0x85, arg1);
                 break;
             case 5: case 6:
-                func_80060A84(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x9, arg1);
+                func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data + 0x9, arg1);
                 break;
             case 7:
-                func_80060A84(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x9, arg1);
+                func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data + 0x9, arg1);
                 break;
         }
     }
@@ -2795,23 +2801,23 @@ void func_8005DAC8(s32 arg0, u16 arg1) {
 extern u8 func_8005D92C(s32 index);
 extern u16 func_80060A4C(const u8* arg0);
 
-s32 func_8005DB84(s32 arg0) { s32 result = -1; if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) != 0) { switch (func_8005D92C(arg0)) { case 1: case 2: case 3: case 4: result = func_80060A4C(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x2CC) >> 8; if ((result & 0x80) != 0) result = (result & 0x7F) + 1; else result = 0; break; case 5: case 6: result = (*(u8 **)(D_80128570 + arg0 * 112 + 0x60))[0x724] + 1; break; case 7: result = (*(u8 **)(D_80128570 + arg0 * 112 + 0x60))[0x700] + 1; break; } } return result; }
+s32 func_8005DB84(s32 arg0) { s32 result = -1; if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) != 0) { switch (func_8005D92C(arg0)) { case 1: case 2: case 3: case 4: result = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 0x2CC) >> 8; if ((result & 0x80) != 0) result = (result & 0x7F) + 1; else result = 0; break; case 5: case 6: result = ((GbSavePortView *)D_80128570)[arg0].save_data[0x724] + 1; break; case 7: result = ((GbSavePortView *)D_80128570)[arg0].save_data[0x700] + 1; break; } } return result; }
 
 extern u8 func_8005D92C(s32 index);
 extern void func_80060E48(void *arg0, void *arg1);
 s32 func_8005DC48(s32 arg0, s32 arg1) {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
-            func_80060E48(arg1, *(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x18);
+            func_80060E48((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data + 0x18);
             break;
         case 5: case 6:
-            func_80060E48(arg1, *(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0xB);
+            func_80060E48((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data + 0xB);
             break;
         case 7:
-            func_80060E48(arg1, *(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0xB);
+            func_80060E48((void *)arg1, ((GbSavePortView *)D_80128570)[arg0].save_data + 0xB);
             break;
         default:
             return 0;
@@ -2827,53 +2833,53 @@ extern u8 *func_80060EC8(void *, void *);
 #define RETURN_NO_VALUE return
 #endif
 s32 func_8005DD14(s32 arg0, void *arg1) {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
-            func_80060EC8(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x18, arg1);
+            func_80060EC8(((GbSavePortView *)D_80128570)[arg0].save_data + 0x18, arg1);
             RETURN_NO_VALUE;
         case 5: case 6:
-            func_80060EC8(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0xB, arg1);
+            func_80060EC8(((GbSavePortView *)D_80128570)[arg0].save_data + 0xB, arg1);
             RETURN_NO_VALUE;
         case 7:
-            func_80060EC8(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0xB, arg1);
+            func_80060EC8(((GbSavePortView *)D_80128570)[arg0].save_data + 0xB, arg1);
             RETURN_NO_VALUE;
     }
     return 0;
 }
 #undef RETURN_NO_VALUE
 
-extern u8 D_80128570[]; s32 func_8005DDD4(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x100) != 0; }
+extern u8 D_80128570[]; s32 func_8005DDD4(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x100) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DDF8(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x200) != 0; }
+extern u8 D_80128570[]; s32 func_8005DDF8(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x200) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DE1C(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x200000) != 0; }
+extern u8 D_80128570[]; s32 func_8005DE1C(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x200000) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DE44(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x400) != 0; }
+extern u8 D_80128570[]; s32 func_8005DE44(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x400) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DE68(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x1000) != 0; }
+extern u8 D_80128570[]; s32 func_8005DE68(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x1000) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DE8C(s32 index) { return !((*(u32 *)(D_80128570 + index * 112) & 0x2000) != 0); }
+extern u8 D_80128570[]; s32 func_8005DE8C(s32 index) { return !((((GbSavePortView *)D_80128570)[index].flags & 0x2000) != 0); }
 
-extern u8 D_80128570[]; s32 func_8005DEB4(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x800) != 0; }
+extern u8 D_80128570[]; s32 func_8005DEB4(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x800) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DED8(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x4000) != 0; }
+extern u8 D_80128570[]; s32 func_8005DED8(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x4000) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DEFC(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x8000) != 0; }
+extern u8 D_80128570[]; s32 func_8005DEFC(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x8000) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DF20(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x40000) != 0; }
+extern u8 D_80128570[]; s32 func_8005DF20(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x40000) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DF48(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x80000) != 0; }
+extern u8 D_80128570[]; s32 func_8005DF48(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x80000) != 0; }
 
-extern u8 D_80128570[]; s32 func_8005DF70(s32 index) { return (*(u32 *)(D_80128570 + index * 112) & 0x100000) != 0; }
+extern u8 D_80128570[]; s32 func_8005DF70(s32 index) { return (((GbSavePortView *)D_80128570)[index].flags & 0x100000) != 0; }
 
 u8 func_8005DF98(s32 i) {
-    u8 *p = (u8 *)D_80128570 + i * 0x70;
+    GbSavePortView *p = &((GbSavePortView *)D_80128570)[i];
     u8 r = 0;
-    if (*(s32 *)p & 2)
-        r = *(u8 *)(*(s32 *)(p + 0x68) + 0x5e4);
+    if (p->flags & 2)
+        r = ((unk_func_8005DF98_mail *)p->unk_68)->unk_5E4;
     return r;
 }
 
@@ -2881,11 +2887,11 @@ extern void func_8005F9CC(s32, u16);
 extern void func_8005F9F4(s32, u16);
 void func_8005DFD4(s32 arg0, u8 arg1)
 {
-  u8 *rec = D_80128570 + (arg0 * 112);
-  if ((*((u32 *) rec)) & 2)
+  GbSavePortView *rec = &((GbSavePortView *)D_80128570)[arg0];
+  if (rec->flags & 2)
   {
-    s32 t0 = *((s32 *) (rec + 0x68));
-    *((u8 *) ((*((s32 *) (rec + 0x68))) + 0x5E4)) = arg1;
+    s32 t0 = (s32)rec->unk_68;
+    ((unk_func_8005DF98_mail *)rec->unk_68)->unk_5E4 = arg1;
     if (arg1 == 0)
     {
       func_8005F9CC(arg0, 0x711);
@@ -2898,38 +2904,38 @@ void func_8005DFD4(s32 arg0, u8 arg1)
 }
 
 u8 func_8005E03C(s32 arg0) {
-    u8 *entry = D_80128570 + (arg0 * 0x70);
-    if (*(u32 *)entry & 2) {
-        return *(u8 *)(*(u8 **)(entry + 0x68) + 0x5E5);
+    GbSavePortView *entry = &((GbSavePortView *)D_80128570)[arg0];
+    if (entry->flags & 2) {
+        return ((unk_func_8005DF98_mail *)entry->unk_68)->unk_5E5;
     }
     return 0;
 }
 
-void func_8005E07C(s32 arg0, u8 arg1) { u8 *entry = D_80128570 + arg0 * 0x70; if ((*(u32 *)entry & 2) != 0) *(u8 *)(*(u8 **)(entry + 0x68) + 0x5E5) = arg1; }
+void func_8005E07C(s32 arg0, u8 arg1) { GbSavePortView *entry = &((GbSavePortView *)D_80128570)[arg0]; if ((entry->flags & 2) != 0) ((unk_func_8005DF98_mail *)entry->unk_68)->unk_5E5 = arg1; }
 
 extern void func_80060A84(u8* arg0, s32 arg1);
 void func_8005E0BC(s32 arg0, u8 arg1, u16 arg2) {
-    u8 *entry = D_80128570 + arg0 * 112;
+    GbSavePortView *entry = &((GbSavePortView *)D_80128570)[arg0];
     u8 index = arg1;
     u16 value = arg2;
-    if ((*(u32 *)entry & 2) != 0 && index < 5) {
-        func_80060A84(*(u8 **)(entry + 0x68) + index * 2 + 0x5E6, value);
+    if ((entry->flags & 2) != 0 && index < 5) {
+        func_80060A84(entry->unk_68 + index * 2 + 0x5E6, value);
     }
 }
 
 extern u16 func_80060A4C(const u8 *);
 s32 GbSave_IsGiftTrainerUnrecorded(s32 index, u16 value) {
-    u8 *record = D_80128570 + index * 112;
+    GbSavePortView *record = &((GbSavePortView *)D_80128570)[index];
     u8 count;
     s32 result = 0;
     s32 i;
 
-    if ((*(u32 *)record & 2) != 0) {
-        count = (*(u8 **)(record + 0x68))[0x5E5];
+    if ((record->flags & 2) != 0) {
+        count = ((unk_func_8005DF98_mail *)record->unk_68)->unk_5E5;
         if (count != 0xFF) {
             result = 1;
             for (i = 0; i < count; i++) {
-                if (value == func_80060A4C(*(u8 **)(record + 0x68) + i * 2 + 0x5E6)) {
+                if (value == func_80060A4C(record->unk_68 + i * 2 + 0x5E6)) {
                     result = 0;
                     break;
                 }
@@ -2941,32 +2947,34 @@ s32 GbSave_IsGiftTrainerUnrecorded(s32 index, u16 value) {
 
 void func_8005E1F0(u8 arg0, void *arg1) {
     typedef struct { u8 bytes[0x32]; } Copy32;
-    u8 *entry;
+    GbSavePortView *entry;
 
-    entry = D_80128570 + arg0 * 0x70;
-    (*(u8 **)(entry + 0x68))[0x5FD] = 1;
-    *(Copy32 *)((*(u8 **)(entry + 0x68)) + 0x5FE) = *(Copy32 *)arg1;
+    entry = &((GbSavePortView *)D_80128570)[arg0];
+    ((unk_func_8005DF98_mail *)entry->unk_68)->unk_5FD = 1;
+    *(Copy32 *)((unk_func_8005DF98_mail *)entry->unk_68)->unk_5FE = *(Copy32 *)arg1;
 }
 
 void func_8005E278(u8 arg0, void *arg1) {
     s32 idx = arg0;
-    _bcopy(*(s32 *)(D_801285D8 + idx * 112) + 0x5FA, arg1, 3);
+    _bcopy(((unk_D_801285D0 *)D_801285D8)[idx].unk_00 + 0x5FA, arg1, 3);
 }
 
 void func_8005E2BC(u8 arg0, void *arg1) {
-    _bcopy(arg1, *(s32 *)(D_801285D8 + arg0 * 112) + 0x5FA, 3);
+    _bcopy(arg1, ((unk_D_801285D0 *)D_801285D8)[arg0].unk_00 + 0x5FA, 3);
 }
 
 s32 func_8005E304(s32 arg0, void *arg1) {
     s32 temp_v1;
-    void *temp_v0;
+    GbSavePortView *temp_v0;
+    unk_func_8005E304_arg1 *dst;
 
-    temp_v0 = (arg0 * 0x70) + D_80128570;
-    temp_v1 = ((*(s32 *)((u8 *)(temp_v0) + (0))) & 1) != 0;
+    temp_v0 = &((GbSavePortView *)D_80128570)[arg0];
+    dst = (unk_func_8005E304_arg1 *)arg1;
+    temp_v1 = (temp_v0->flags & 1) != 0;
     if (temp_v1 != 0) {
-        (*(u8 *)((u8 *)(arg1) + (0))) = (u8) (*(u8 *)((u8 *)(temp_v0) + (4)));
-        (*(s8 *)((u8 *)(arg1) + (1))) = (s8) (*(u16 *)((u8 *)(temp_v0) + (6)));
-        (*(u16 *)((u8 *)(arg1) + (2))) = (u16) (*(u16 *)((u8 *)(temp_v0) + (0x50)));
+        dst->unk_00 = temp_v0->version;
+        dst->unk_01 = (s8)temp_v0->unk_06;
+        dst->unk_02 = temp_v0->trainer_id;
     }
     return temp_v1;
 }
@@ -2990,10 +2998,10 @@ void GbSave_BuildGen1SpeciesBitmap(s32 port) {
     s32 bitmap;
     s32 offset;
     u8 *second_bank;
-    boxes = *(u8 **)(D_80128570 + port * 112 + 100);
-    save = *(u8 **)(D_80128570 + port * 112 + 96);
-    second_bank = *(u8 **)(D_80128570 + port * 112 + 100) + 6752;
-    bitmap = (s32)(D_80128570 + port * 112 + 8);
+    boxes = ((GbSavePortView *)D_80128570)[port].unk_64;
+    save = ((GbSavePortView *)D_80128570)[port].save_data;
+    second_bank = ((GbSavePortView *)D_80128570)[port].unk_64 + 6752;
+    bitmap = (s32)((GbSavePortView *)D_80128570)[port].unk_08;
     _bzero(bitmap, 32);
     func_8005E350(bitmap, save[2476], (s32)(save + 2477), 0);
     func_8005E350(bitmap, save[2880], (s32)(save + 2881), 0);
@@ -3012,15 +3020,15 @@ void func_8005E524(u8 arg0, s32 arg1) {
     s32 address1;
     s32 address2;
 
-    base = *(u8 **)(D_801285D4 + arg0 * 112);
+    base = ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00;
     offset = 0;
     saved_arg1 = arg1;
     limit = 0x1E30;
     address1 = (s32)base + 1;
     address2 = (s32)base + 0x2001;
     do {
-        func_8005E350(saved_arg1, *(u8 *)(base + offset), address1, 1);
-        func_8005E350(saved_arg1, *(u8 *)(base + offset + 0x2000), address2, 1);
+        func_8005E350(saved_arg1, base[offset], address1, 1);
+        func_8005E350(saved_arg1, base[offset + 0x2000], address2, 1);
         offset += 0x450;
         address1 += 0x450;
         address2 += 0x450;
@@ -3032,23 +3040,23 @@ extern void func_8005E350(s32, s32, s32, s32);
 extern void func_8005E524(u8, s32);
 void func_8005E5D8(s32 arg0) {
     s32 sp1C;
-    s32 sp20;
+    u8 *sp20;
 
-    sp20 = *(s32 *)(D_80128570 + arg0 * 112 + 0x60);
-    sp1C = (s32)(D_80128570 + arg0 * 112 + 8);
+    sp20 = ((GbSavePortView *)D_80128570)[arg0].save_data;
+    sp1C = (s32)((GbSavePortView *)D_80128570)[arg0].unk_08;
     _bzero(sp1C, 0x20);
-    func_8005E350(sp1C, *(u8 *)(sp20 + 0x88A), sp20 + 0x88B, 1);
+    func_8005E350(sp1C, sp20[0x88A], (s32)(sp20 + 0x88B), 1);
     func_8005E524((u8)arg0, sp1C);
 }
 
 void func_8005E648(s32 arg0) {
     s32 sp1C;
-    s32 sp20;
+    u8 *sp20;
 
-    sp20 = *(s32 *)(D_80128570 + arg0 * 112 + 0x60);
-    sp1C = (s32)(D_80128570 + arg0 * 112 + 8);
+    sp20 = ((GbSavePortView *)D_80128570)[arg0].save_data;
+    sp1C = (s32)((GbSavePortView *)D_80128570)[arg0].unk_08;
     _bzero(sp1C, 0x20);
-    func_8005E350(sp1C, *(u8 *)(sp20 + 0x865), sp20 + 0x866, 1);
+    func_8005E350(sp1C, sp20[0x865], (s32)(sp20 + 0x866), 1);
     func_8005E524((u8)arg0, sp1C);
 }
 
@@ -3081,19 +3089,19 @@ s32 func_8005E728(s32 arg0, s32 arg1) {
         case 2:
         case 3:
         case 4:
-            first = (u8 *)(*(s32 *)(D_801285D0 + arg0 * 112) + 0x23);
-            second = (u8 *)(*(s32 *)(D_801285D0 + arg0 * 112) + 0x36);
+            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x23;
+            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x36;
             limit = 151;
             break;
         case 5:
         case 6:
-            first = (u8 *)(*(s32 *)(D_801285D0 + arg0 * 112) + 0xA4C);
-            second = (u8 *)(*(s32 *)(D_801285D0 + arg0 * 112) + 0xA6C);
+            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA4C;
+            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA6C;
             limit = 251;
             break;
         case 7:
-            first = (u8 *)(*(s32 *)(D_801285D0 + arg0 * 112) + 0xA27);
-            second = (u8 *)(*(s32 *)(D_801285D0 + arg0 * 112) + 0xA47);
+            first = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA27;
+            second = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA47;
             limit = 251;
             break;
     }
@@ -3197,7 +3205,7 @@ extern u8 func_8005D92C(s32 index);
 // Forward the saved bitmap count consumed by func_88308080.
 //@src/fragments/32/fragment32_1B9390.c
 s32 func_8005ECA4(s32 arg0) {
-    s32 address;
+    u8 *address;
     u8 value;
 
     switch (func_8005D92C(arg0)) {
@@ -3205,20 +3213,20 @@ s32 func_8005ECA4(s32 arg0) {
     case 2:
     case 3:
     case 4:
-        address = *(s32 *)(D_801285D0 + arg0 * 112) + 0x36;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x36;
         value = 0x97;
         break;
     case 5:
     case 6:
-        address = *(s32 *)(D_801285D0 + arg0 * 112) + 0xA6C;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA6C;
         value = 0xFB;
         break;
     case 7:
-        address = *(s32 *)(D_801285D0 + arg0 * 112) + 0xA47;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA47;
         value = 0xFB;
         break;
     }
-    return GbSave_CountBitmapBits((void *)address, value);
+    return GbSave_CountBitmapBits(address, value);
 }
 
 extern u8 func_8005D92C(s32 index);
@@ -3226,7 +3234,7 @@ extern u8 func_8005D92C(s32 index);
 // Forward the saved bitmap count consumed by func_88308080.
 //@src/fragments/32/fragment32_1B9390.c
 s32 func_8005ED78(s32 arg0) {
-    s32 address;
+    u8 *address;
     u8 value;
 
     switch (func_8005D92C(arg0)) {
@@ -3234,33 +3242,33 @@ s32 func_8005ED78(s32 arg0) {
     case 2:
     case 3:
     case 4:
-        address = *(s32 *)(D_801285D0 + arg0 * 112) + 0x23;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0x23;
         value = 0x97;
         break;
     case 5:
     case 6:
-        address = *(s32 *)(D_801285D0 + arg0 * 112) + 0xA4C;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA4C;
         value = 0xFB;
         break;
     case 7:
-        address = *(s32 *)(D_801285D0 + arg0 * 112) + 0xA27;
+        address = ((unk_D_801285D0 *)D_801285D0)[arg0].unk_00 + 0xA27;
         value = 0xFB;
         break;
     }
-    return GbSave_CountBitmapBits((void *)address, value);
+    return GbSave_CountBitmapBits(address, value);
 }
 
 
 // Forward the saved bitmap count consumed by func_88308080.
 //@src/fragments/32/fragment32_1B9390.c
 s32 func_8005EE4C(s32 arg0) {
-    return GbSave_CountBitmapBits((arg0 * 0x70) + 8 + D_80128570, 0xFB);
+    return GbSave_CountBitmapBits(((GbSavePortView *)D_80128570)[arg0].unk_08, 0xFB);
 }
 
 extern void func_8004C594(s32, s32);
 extern void func_80060EF8(void *, void *);
 void *func_8005EE88(s32 arg0, s32 arg1, void *arg2) {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
     switch (func_8005D92C(arg0)) {
@@ -3273,10 +3281,10 @@ void *func_8005EE88(s32 arg0, s32 arg1, void *arg2) {
             break;
         case 5:
         case 6:
-            func_80060EF8(arg2, *(u8 **)(D_80128570 + arg0 * 112 + 0x60) + arg1 * 9 + 0x727);
+            func_80060EF8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data + arg1 * 9 + 0x727);
             break;
         case 7:
-            func_80060EF8(arg2, *(u8 **)(D_80128570 + arg0 * 112 + 0x60) + arg1 * 9 + 0x703);
+            func_80060EF8(arg2, ((GbSavePortView *)D_80128570)[arg0].save_data + arg1 * 9 + 0x703);
             break;
     }
     return arg2;
@@ -3287,17 +3295,17 @@ extern u8 func_8005D92C(s32 index);
 s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text) {
     s32 result = 0;
 
-    if ((*(u32 *)(D_80128570 + port * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[port].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(port)) {
     case 5:
     case 6:
-        func_80060F38(*(u8 **)((D_80128570 + port * 112) + 96) + box * 9 + 1831, text);
+        func_80060F38(((GbSavePortView *)D_80128570)[port].save_data + box * 9 + 1831, text);
         result = 1;
         break;
     case 7:
-        func_80060F38(*(u8 **)((D_80128570 + port * 112) + 96) + box * 9 + 1795, text);
+        func_80060F38(((GbSavePortView *)D_80128570)[port].save_data + box * 9 + 1795, text);
         result = 1;
         break;
     }
@@ -3476,17 +3484,17 @@ void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
 
 s32 func_8005F668(s32 arg0, u8 arg1, u8 arg2)
 {
-    u8 *record;
+    GbSavePortView *record;
     u8 *ptr;
     s32 result;
 
-    record = D_80128570 + arg0 * 112;
+    record = &((GbSavePortView *)D_80128570)[arg0];
     result = 0;
-    if (!(*(s32 *)record & 2)) {
+    if (!(record->flags & 2)) {
         return 0;
     }
     if (arg1 < 0x50) {
-        ptr = *(u8 **)(record + 0x68) + (u8)(arg1 / 8) + 0x5F0;
+        ptr = record->unk_68 + (u8)(arg1 / 8) + 0x5F0;
         switch (arg2) {
         case 0:
             return (*ptr & (1 << (u8)(arg1 % 8))) != 0;
@@ -3521,16 +3529,16 @@ s32 GbSave_AccessEventFlag(s32 index, u16 flag, u8 mode) {
     s32 flag_index;
     u8 *base;
 
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        base = *(u8 **)(D_80128570 + index * 112 + 0x60) + 0x61F;
+        base = ((GbSavePortView *)D_80128570)[index].save_data + 0x61F;
         break;
     case 7:
-        base = *(u8 **)(D_80128570 + index * 112 + 0x60) + 0x600;
+        base = ((GbSavePortView *)D_80128570)[index].save_data + 0x600;
         break;
     }
     flag_index = flag;
@@ -3565,135 +3573,135 @@ void func_8005F9F4(s32 arg0, u16 arg1) {
 u8 *GbSave_GetRoomDecorations(s32 index) {
     u8 *result;
 
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        result = *(u8 **)(D_80128570 + index * 112 + 0x60) + 0x7C1;
+        result = ((GbSavePortView *)D_80128570)[index].save_data + 0x7C1;
         break;
     case 7:
-        result = *(u8 **)(D_80128570 + index * 112 + 0x60) + 0x79D;
+        result = ((GbSavePortView *)D_80128570)[index].save_data + 0x79D;
         break;
     }
     return result;
 }
 
 u8 GbSave_GetSavedMapX(s32 index) {
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return (*(u8 **)(D_80128570 + index * 112 + 0x60))[0x86B];
+        return ((GbSavePortView *)D_80128570)[index].save_data[0x86B];
     case 7:
-        return (*(u8 **)(D_80128570 + index * 112 + 0x60))[0x846];
+        return ((GbSavePortView *)D_80128570)[index].save_data[0x846];
     }
 }
 
 u8 GbSave_GetSavedMapY(s32 index) {
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return (*(u8 **)(D_80128570 + index * 112 + 0x60))[0x86A];
+        return ((GbSavePortView *)D_80128570)[index].save_data[0x86A];
     case 7:
-        return (*(u8 **)(D_80128570 + index * 112 + 0x60))[0x845];
+        return ((GbSavePortView *)D_80128570)[index].save_data[0x845];
     }
 }
 
 extern u8 func_8005D92C(s32 index);
 void func_8005FBCC(s32 arg0, u8 arg1, u8 arg2) {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) != 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) != 0) {
         switch (func_8005D92C(arg0)) {
         case 5:
         case 6:
-            *(u8 *)(*(s32 *)(D_80128570 + arg0 * 112 + 0x60) + 0x86B) = arg1;
-            *(u8 *)(*(s32 *)(D_80128570 + arg0 * 112 + 0x60) + 0x86A) = arg2;
+            ((GbSavePortView *)D_80128570)[arg0].save_data[0x86B] = arg1;
+            ((GbSavePortView *)D_80128570)[arg0].save_data[0x86A] = arg2;
             break;
         case 7:
-            *(u8 *)(*(s32 *)(D_80128570 + arg0 * 112 + 0x60) + 0x846) = arg1;
-            *(u8 *)(*(s32 *)(D_80128570 + arg0 * 112 + 0x60) + 0x845) = arg2;
+            ((GbSavePortView *)D_80128570)[arg0].save_data[0x846] = arg1;
+            ((GbSavePortView *)D_80128570)[arg0].save_data[0x845] = arg2;
             break;
         }
     }
 }
 
 void GbSave_SetRoomMapBlock(s32 index, u8 entry, u8 value) {
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) != 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) != 0) {
         switch ((u32)func_8005D92C(index)) {
         case 5:
         case 6:
-            (*(u8 **)(D_80128570 + index * 112 + 0x60))[entry + 0x86C] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data[entry + 0x86C] = value;
             break;
         case 7:
-            (*(u8 **)(D_80128570 + index * 112 + 0x60))[entry + 0x847] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data[entry + 0x847] = value;
             break;
         }
     }
 }
 
 u8 *GbSave_GetRoomSpriteIds(s32 index) {
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return *(u8 **)(D_80128570 + index * 112 + 0x60) + 0x3BD;
+        return ((GbSavePortView *)D_80128570)[index].save_data + 0x3BD;
     case 7:
-        return *(u8 **)(D_80128570 + index * 112 + 0x60) + 0x3BC;
+        return ((GbSavePortView *)D_80128570)[index].save_data + 0x3BC;
     }
 }
 
 void GbSave_SetMapObjectState(s32 index, u8 entry, u8 value) {
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) != 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) != 0) {
         switch ((u32)func_8005D92C(index)) {
         case 5:
         case 6:
-            (*(u8 **)(D_80128570 + index * 112 + 0x60))[entry + 0x3AD] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data[entry + 0x3AD] = value;
             break;
         case 7:
-            (*(u8 **)(D_80128570 + index * 112 + 0x60))[entry + 0x3AC] = value;
+            ((GbSavePortView *)D_80128570)[index].save_data[entry + 0x3AC] = value;
             break;
         }
     }
 }
 
 u8 *GbSave_GetMapActor(s32 index, u8 entry) {
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return *(u8 **)(D_80128570 + index * 112 + 0x60) + entry * 40 + 0x65;
+        return ((GbSavePortView *)D_80128570)[index].save_data + entry * 40 + 0x65;
     case 7:
-        return *(u8 **)(D_80128570 + index * 112 + 0x60) + entry * 40 + 0x64;
+        return ((GbSavePortView *)D_80128570)[index].save_data + entry * 40 + 0x64;
     }
 }
 
 u8 *GbSave_GetMapObject(s32 index, u8 entry) {
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        return *(u8 **)(D_80128570 + index * 112 + 0x60) + entry * 16 + 0x2AD;
+        return ((GbSavePortView *)D_80128570)[index].save_data + entry * 16 + 0x2AD;
     case 7:
-        return *(u8 **)(D_80128570 + index * 112 + 0x60) + entry * 16 + 0x2AC;
+        return ((GbSavePortView *)D_80128570)[index].save_data + entry * 16 + 0x2AC;
     }
 }
 
 u8 GbSave_GetRoomDecoration(s32 index, u8 category) {
     u8 *decorations;
 
-    if ((*(u32 *)(D_80128570 + index * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[index].flags & 1) == 0) {
         return 0;
     }
     decorations = GbSave_GetRoomDecorations(index);
@@ -3720,30 +3728,30 @@ u8 GbSave_GetRoomDecoration(s32 index, u8 category) {
 
 extern u8 func_8005D92C(s32 index);
 s32 func_80060110(s32 arg0) {
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
             return 0;
         case 5: case 6:
-            return (*(u8 **)(D_80128570 + arg0 * 112 + 0x60))[0xAA7];
+            return ((GbSavePortView *)D_80128570)[arg0].save_data[0xAA7];
         case 7:
-            return (*(u8 **)(D_80128570 + arg0 * 112 + 0x60))[0xA82];
+            return ((GbSavePortView *)D_80128570)[arg0].save_data[0xA82];
     }
 }
 
 extern u8 func_8005D92C(s32 index);
 s32 GbSave_GetUnownDexEntry(s32 index, u8 entry) {
-    u8 *record = D_80128570 + index * 112;
-    if ((*(u32 *)record & 1) != 0) {
+    GbSavePortView *record = &((GbSavePortView *)D_80128570)[index];
+    if ((record->flags & 1) != 0) {
         if (entry < 26) {
             switch ((u32)func_8005D92C(index)) {
             case 5:
             case 6:
-                return (*(u8 **)(record + 0x60) + 0xA8C)[entry];
+                return (record->save_data + 0xA8C)[entry];
             case 7:
-                return (*(u8 **)(record + 0x60) + 0xA67)[entry];
+                return (record->save_data + 0xA67)[entry];
             }
         }
     }
@@ -3789,19 +3797,19 @@ extern u16 func_80060A4C(const u8 *arg0);
 s32 func_80060368(s32 arg0) {
     u16 result = 0;
     u16 value;
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
     switch (func_8005D92C(arg0)) {
         case 1: case 2: case 3: case 4:
-            value = func_80060A4C(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x2D0);
+            value = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 0x2D0);
             result = ((value & 0xF000) >> 12) % 10 * 1000 + ((value & 0xF00) >> 8) % 10 * 100 + ((value & 0xF0) >> 4) % 10 * 10 + (value & 0xF) % 10;
             break;
         case 5: case 6:
-            result = func_80060A4C(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x3E2);
+            result = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 0x3E2);
             break;
         case 7:
-            result = func_80060A4C(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x3E3);
+            result = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 0x3E3);
             break;
     }
     return result;
@@ -3811,7 +3819,7 @@ extern u8 func_8005D92C(s32 index);
 extern void func_80060A84(u8 *arg0, s32 arg1);
 s32 func_80060538(s32 arg0, u16 arg1) {
     s32 packed;
-    if ((*(s32 *)(D_80128570 + arg0 * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;
     }
     if (arg1 >= 10000) {
@@ -3826,13 +3834,13 @@ s32 func_80060538(s32 arg0, u16 arg1) {
             packed |= (arg1 / 10) << 4;
             arg1 %= 10;
             packed |= arg1;
-            func_80060A84(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x2D0, packed & 0xFFFF);
+            func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data + 0x2D0, packed & 0xFFFF);
             break;
         case 5: case 6:
-            func_80060A84(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x3E2, arg1);
+            func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data + 0x3E2, arg1);
             break;
         case 7:
-            func_80060A84(*(u8 **)(D_80128570 + arg0 * 112 + 0x60) + 0x3E3, arg1);
+            func_80060A84(((GbSavePortView *)D_80128570)[arg0].save_data + 0x3E3, arg1);
             break;
     }
     return 1;
@@ -3848,12 +3856,12 @@ s32 func_800606E8(s32 arg0) {
 
 u8 func_800606F4(s32 arg0) {
     u8 var_v1;
-    void *temp_v0;
+    GbSavePortView *temp_v0;
 
-    temp_v0 = (arg0 * 0x70) + D_80128570;
+    temp_v0 = &((GbSavePortView *)D_80128570)[arg0];
     var_v1 = 0;
-    if ((*(u8 *)((u8 *)(temp_v0) + (4))) == 7) {
-        var_v1 = (*(u8 *)((u8 *)(temp_v0) + (0x49)));
+    if (temp_v0->version == 7) {
+        var_v1 = temp_v0->unk_49;
     }
     return var_v1;
 }
@@ -3877,10 +3885,10 @@ s32 GbSave_RepairCrystalEggTrainerNames(s32 port) {
     if (func_8005D92C(port) != 7) {
         return 0;
     }
-    if ((*(u32 *)(D_80128570 + port * 112) & 1) == 0) {
+    if ((((GbSavePortView *)D_80128570)[port].flags & 1) == 0) {
         return 0;
     }
-    save = *(u8 **)(D_80128570 + port * 112 + 96);
+    save = ((GbSavePortView *)D_80128570)[port].save_data;
     key_count = func_8005CF20(44, port, 0);
     party_count = party_index = func_8005CF20(32, port, 0);
     cursor = save + 9;
@@ -3921,10 +3929,10 @@ s32 GbSave_GetGen2HeaderFlag80(s32 index) {
     switch ((u32)func_8005D92C(index)) {
     case 5:
     case 6:
-        result = ((*(u8 **)(D_801285D0 + index * 112))[0x50] & 0x80) != 0;
+        result = (((unk_D_801285D0 *)D_801285D0)[index].unk_00[0x50] & 0x80) != 0;
         break;
     case 7:
-        result = ((*(u8 **)(D_801285D0 + index * 112))[0x50] & 0x80) != 0;
+        result = (((unk_D_801285D0 *)D_801285D0)[index].unk_00[0x50] & 0x80) != 0;
         break;
     }
     return result;

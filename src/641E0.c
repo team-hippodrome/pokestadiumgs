@@ -406,23 +406,23 @@ s32 func_80064700(s32 arg0) {
 u16 Pokemon_GetDisplaySpecies(u8 *mon) {
     u16 result = 252;
 
-    if (mon[0x1E] & 1) {
+    if (((unk_Pokemon_GetDisplaySpecies *)mon)->unk_1E & 1) {
         result = 253;
     } else {
-        switch (mon[0]) {
+        switch (((unk_Pokemon_GetDisplaySpecies *)mon)->unk_00) {
         case 201:
-            result = func_80064700(func_80064520(*(u16 *)(mon + 0x16)) & 0xFF);
+            result = func_80064700(func_80064520(((unk_Pokemon_GetDisplaySpecies *)mon)->unk_16) & 0xFF);
             break;
         case 25:
-            if (mon[0x1E] & 2) {
+            if (((unk_Pokemon_GetDisplaySpecies *)mon)->unk_1E & 2) {
                 result = 279;
             } else {
                 result = 25;
             }
             break;
         default:
-            if (mon[0] > 0 && mon[0] < 252) {
-                result = mon[0];
+            if (((unk_Pokemon_GetDisplaySpecies *)mon)->unk_00 > 0 && ((unk_Pokemon_GetDisplaySpecies *)mon)->unk_00 < 252) {
+                result = ((unk_Pokemon_GetDisplaySpecies *)mon)->unk_00;
             }
             break;
         }

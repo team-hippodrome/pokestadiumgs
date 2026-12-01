@@ -15,19 +15,36 @@ typedef struct unk_func_8006E1C8 {
     u32 unk_00[8];
 } unk_func_8006E1C8;
 
+typedef struct ModelTransformCmd6E850 {
+    /* 0x00 */ s16 targetIndex;
+    /* 0x02 */ s16 sourceIndex;
+    /* 0x04 */ s16 enableFrom;
+    /* 0x06 */ s16 enableTo;
+    /* 0x08 */ f32 blendWeight;
+} ModelTransformCmd6E850;
+
 typedef struct {
-    /* 0x00 */ u8 unk_00[0xC];
+    /* 0x00 */ Vec3f unk_00;
     /* 0x0C */ Vec3f base;
     /* 0x18 */ Vec3f offset;
     /* 0x24 */ Vec3f color;
-    /* 0x30 */ u8 unk_30[0x8];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+    /* 0x34 */ u8 unk_34;
+    /* 0x35 */ u8 pad_35;
+    /* 0x36 */ u16 unk_36;
     /* 0x38 */ u16 drawGroup;
-} VertexPosBlend;
+    /* 0x3A */ s16 unk_3A;
+} VertexPosBlend; // size = 0x3C
 
 typedef struct {
-    /* 0x00 */ u8 unk_00[0x14];
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ u8 pad_06[2];
+    /* 0x08 */ ModelTransformCmd6E850 unk_08;
     /* 0x14 */ VertexPosBlend position;
-} ModelAnimVertex;
+} ModelAnimVertex; // size = 0x50
 
 typedef struct {
     /* 0x00 */ u8 unk_00[0x4];
@@ -42,14 +59,6 @@ typedef struct {
 typedef struct BlendWeight1F { f32 t; } BlendWeight1F;
 
 typedef struct Copy60 { s32 words[15]; } Copy60;
-
-typedef struct ModelTransformCmd6E850 {
-    /* 0x00 */ s16 targetIndex;
-    /* 0x02 */ s16 sourceIndex;
-    /* 0x04 */ s16 enableFrom;
-    /* 0x06 */ s16 enableTo;
-    /* 0x08 */ f32 blendWeight;
-} ModelTransformCmd6E850;
 
 typedef struct ModelVertex6E850 {
     /* 0x00 */ s16 jointIndex;
@@ -85,11 +94,29 @@ typedef struct {
 } ModelSegment_8006FF80;
 
 typedef struct {
-    /* 0x00 */ u8 unk_00[0x4];
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
     /* 0x04 */ u32 modelSegment;
-    /* 0x08 */ u8 unk_08[0x38];
+    /* 0x08 */ unk_func_8006E1C8 unk_08;
+    /* 0x28 */ u8 pad_28[0x18];
     /* 0x40 */ ModelVertex_8006FF80 mvtx;
 } Model_8006FF80;
+
+typedef struct unk_func_8007074C_arg0 {
+    /* 0x00 */ u8 pad_00[0x1A];
+    /* 0x1A */ s16 unk_1A;
+    /* 0x1C */ u8 pad_1C;
+    /* 0x1D */ u8 unk_1D;
+} unk_func_8007074C_arg0;
+
+typedef struct unk_func_8007074C_state {
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ u8 pad_08[4];
+    /* 0x0C */ Model_8006FF80 *unk_0C[3];
+} unk_func_8007074C_state;
 
 typedef struct S1_SomeStruct {
     u32 padding[0x0C];

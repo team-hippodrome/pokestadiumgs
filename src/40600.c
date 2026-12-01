@@ -14,7 +14,7 @@ void geo_layout_cmd_branch_and_link(void)
   D_80126458[D_8012651A] = (D_80126518 << 16) + D_8012651E;
   D_8012651A = D_8012651A + 1;
   D_8012651E = D_8012651A;
-  D_80126520 = (s32) func_80003240(*((s32 *) (((u8 *) p) + 4)));
+  D_80126520 = (s32) func_80003240(((unk_geo_layout_cmd_branch *) p)->unk_04);
 }
 
 void geo_layout_cmd_2A(void) {
@@ -46,8 +46,8 @@ void func_8003FB2C(void) {
 }
 
 void geo_layout_cmd_jump(void) {
-    void *p = (void *)(u32)D_80126520;
-    D_80126520 = (s32)func_80003240(*(s32 *)((u8 *)p + 4));
+    unk_geo_layout_cmd_branch *p = (unk_geo_layout_cmd_branch *)(u32)D_80126520;
+    D_80126520 = (s32)func_80003240(p->unk_04);
 }
 
 void func_8003FBE0(void) {
@@ -229,9 +229,9 @@ void geo_layout_cmd_create_light(void) {
 }
 
 void geo_layout_cmd_28(void) {
-    s32 *node = (s32 *)D_80126498[D_80126518];
+    S1_GraphNode *node = (S1_GraphNode *)D_80126498[D_80126518];
     if (node != NULL) {
-        *((u8 *)node + 2) |= 1;
+        node->unk_02 |= 1;
     }
     D_80126520 += 4;
 }
@@ -255,10 +255,10 @@ void geo_layout_cmd_17(void) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((*(u8 *)((u8 *)(D_80126520) + (1))) & 1) {
+    if (((unk_geo_layout_cmd_17 *)D_80126520)->unk_01 & 1) {
         var_v1 = 1;
     }
-    func_8003FD34(func_800384C0(D_80126450, 0, (*(s16 *)((u8 *)(D_80126520) + (2))), (*(s32 *)((u8 *)(D_80126520) + (8))), (s32) (*(s16 *)((u8 *)(D_80126520) + (4))), (*(s32 *)((u8 *)(D_80126520) + (0xC))), (s32) (*(s16 *)((u8 *)(D_80126520) + (6))), (*(s32 *)((u8 *)(D_80126520) + (0x10))), var_v1));
+    func_8003FD34(func_800384C0(D_80126450, 0, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_02, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_08, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_04, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_0C, (s32)((unk_geo_layout_cmd_17 *)D_80126520)->unk_06, ((unk_geo_layout_cmd_17 *)D_80126520)->unk_10, var_v1));
     D_80126520 += 0x14;
 }
 

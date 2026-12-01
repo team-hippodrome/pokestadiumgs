@@ -93,8 +93,8 @@ s32 func_80006778(void *arg0) {
 
 s32 Storage_ReadFlashArray(u8 *arg0) {
     OSIoMesg msg;
-    osInvalDCache(*(void **)(arg0 + 0x20), 0x80);
-    osFlashReadArray(&msg, 0, *(s32 *)(arg0 + 0x1C), *(void **)(arg0 + 0x20), 1, &D_800D0474);
+    osInvalDCache(((struct S1_UnkStruct80000E80 *)arg0)->unk20, 0x80);
+    osFlashReadArray(&msg, 0, ((struct S1_UnkStruct80000E80 *)arg0)->unk1C, ((struct S1_UnkStruct80000E80 *)arg0)->unk20, 1, &D_800D0474);
     osRecvMesg(&D_800D0474, &D_800D0440, 1);
     return 0;
 }

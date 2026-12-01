@@ -94,10 +94,10 @@ extern void guMtxXFMF(f32 (*arg0)[4], f32, f32, f32, f32 *, f32 *, f32 *);
 
 void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     s16 *temp_s2_2;
-    u8 *temp_s6;
-    u8 *temp_v0;
-    u8 *var_s1;
-    u8 *var_v1;
+    ModelAnimVertex *temp_s6;
+    S1_ModelSegment *temp_v0;
+    ModelAnimVertex *var_s1;
+    Vtx *var_v1;
     s32 var_s0;
     s16 sp7A;
     s16 temp_v0_2;
@@ -105,59 +105,59 @@ void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     u16 temp_s4;
     s32 var_s3;
     s32 var_s3_2;
-    u8 *temp_s0;
-    u8 *temp_s2;
+    VertexPosBlend *temp_s0;
+    VertexPosBlend *temp_s2;
     f32 sp64;
     f32 sp60;
     f32 sp5C;
-    u8 *temp_p;
+    ModelAnimVertex *temp_p;
 
-    temp_v0 = (u8 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 4));
-    temp_s6 = arg0 + 0x40;
+    temp_v0 = (S1_ModelSegment *)Memmap_GetSegmentVaddr(((Model_8006FF80 *)arg0)->modelSegment);
+    temp_s6 = (ModelAnimVertex *)(arg0 + 0x40);
     var_s1 = temp_s6;
-    var_v1 = (u8 *)Memmap_GetSegmentVaddr(*(u32 *)(temp_v0 + 0x18));
-    temp_s4 = *(u16 *)(temp_v0 + 4);
+    var_v1 = (Vtx *)Memmap_GetSegmentVaddr(temp_v0->vertexSegment);
+    temp_s4 = temp_v0->vertexCount;
     var_s3 = 0;
     if ((s32) temp_s4 > 0) {
         do {
-            temp_s2 = var_s1 + 0x14;
+            temp_s2 = &var_s1->position;
             temp_s0 = temp_s2;
-            sp64 = (f32) *(s16 *)(var_v1 + 0);
-            sp60 = (f32) *(s16 *)(var_v1 + 2);
-            sp5C = (f32) *(s16 *)(var_v1 + 4);
+            sp64 = (f32) var_v1->n.ob[0];
+            sp60 = (f32) var_v1->n.ob[1];
+            sp5C = (f32) var_v1->n.ob[2];
             if (arg2 != 0) {
                 guMtxXFMF(arg2, sp64, sp60, sp5C, &sp64, &sp60, &sp5C);
             }
             var_s3 += 1;
-            var_s1 += 0x50;
-            *(f32 *)(temp_s0 + 0) = sp64;
-            var_v1 += 0x10;
-            *(f32 *)(temp_s0 + 4) = sp60;
-            *(f32 *)(temp_s0 + 8) = sp5C;
-            *(f32 *)(temp_s0 + 0x24) = (f32) *(s8 *)(var_v1 - 4);
-            *(f32 *)(temp_s0 + 0x28) = (f32) *(s8 *)(var_v1 - 3);
-            *(f32 *)(temp_s0 + 0x2C) = (f32) *(s8 *)(var_v1 - 2);
-            *(s16 *)(temp_s0 + 0x30) = *(s16 *)(var_v1 - 8);
-            *(s16 *)(temp_s0 + 0x32) = *(s16 *)(var_v1 - 6);
-            *(u8 *)(temp_s0 + 0x34) = *(u8 *)(var_v1 - 1);
-            *(f32 *)(temp_s0 + 0x18) = 0.0f;
-            *(f32 *)(temp_s0 + 0x1C) = 0.0f;
-            *(f32 *)(temp_s2 + 0x20) = 0.0f;
-            *(s16 *)(temp_s2 + 0x36) = 0;
-            *(s16 *)(temp_s2 + 0x38) = 0;
+            var_s1++;
+            temp_s0->unk_00.x = sp64;
+            var_v1++;
+            temp_s0->unk_00.y = sp60;
+            temp_s0->unk_00.z = sp5C;
+            temp_s0->color.x = (f32) var_v1[-1].n.n[0];
+            temp_s0->color.y = (f32) var_v1[-1].n.n[1];
+            temp_s0->color.z = (f32) var_v1[-1].n.n[2];
+            temp_s0->unk_30 = var_v1[-1].n.tc[0];
+            temp_s0->unk_32 = var_v1[-1].n.tc[1];
+            temp_s0->unk_34 = var_v1[-1].n.a;
+            temp_s0->offset.x = 0.0f;
+            temp_s0->offset.y = 0.0f;
+            temp_s2->offset.z = 0.0f;
+            temp_s2->unk_36 = 0;
+            temp_s2->drawGroup = 0;
         } while (var_s3 != temp_s4);
         var_s1 = temp_s6;
     }
-    func_8006EA18(temp_v0, arg1, temp_s6);
+    func_8006EA18((u8 *)temp_v0, arg1, (u8 *)temp_s6);
     var_s3_2 = 0;
     var_s0 = 0;
     do {
-        temp_s2_2 = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(temp_v0 + 0x10));
+        temp_s2_2 = (s16 *)Memmap_GetSegmentVaddr(temp_v0->tableSegment);
         if ((s32) temp_s4 > 0) {
             do {
                 if (var_s3_2 == (func_8006DDE8(temp_s2_2, var_s0) & 0xFFFF)) {
-                    *(s16 *)var_s1 = var_s0;
-                    var_s1 += 0x50;
+                    var_s1->unk_00 = var_s0;
+                    var_s1++;
                 }
                 var_s0 += 1;
             } while (var_s0 != temp_s4);
@@ -168,28 +168,28 @@ void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     var_s1 = temp_s6;
     sp7A = 0;
     var_a1 = sp7A;
-    var_v1 = (u8 *)Memmap_GetSegmentVaddr(*(u32 *)(temp_v0 + 0xC));
+    var_v1 = (Vtx *)Memmap_GetSegmentVaddr(temp_v0->childIndexSegment);
     if ((s32) temp_s4 > 0) {
         do {
-            *(s16 *)(var_s1 + 4) = var_a1;
+            var_s1->unk_04 = var_a1;
 loop_16:
             temp_v0_2 = *(s16 *)var_v1;
-            var_v1 += 2;
+            var_v1 = (Vtx *)((s16 *)var_v1 + 1);
             var_a1 += 1;
             if (temp_v0_2 != -1) {
                 goto loop_16;
             }
             var_s0 += 1;
-            var_s1 += 0x50;
+            var_s1++;
         } while (var_s0 != temp_s4);
         var_s1 = temp_s6;
         var_s0 = 0;
     }
     var_s1 = temp_s6;
     for (var_s0 = 0; var_s0 < (s32) temp_s4; var_s0++) {
-        temp_p = (u8 *)((*(s16 *)var_s1 * 0x50) + temp_s6);
-        *(s16 *)(var_s1 + 2) = *(s16 *)(temp_p + 4);
-        var_s1 += 0x50;
+        temp_p = &temp_s6[var_s1->unk_00];
+        var_s1->unk_02 = temp_p->unk_04;
+        var_s1++;
     }
 }
 
@@ -208,9 +208,9 @@ void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     }
     scale = 0.1f;
     D_80128C70 = arg1;
-    *(unk_func_8006E1C8 *)((u8 *)arg0 + 8) = *(unk_func_8006E1C8 *)arg3;
-    *(s16 *)arg0 = 1;
-    *(void **)((u8 *)arg0 + 4) = (u8 *)arg0 + 8;
+    ((Model_8006FF80 *)arg0)->unk_08 = *(unk_func_8006E1C8 *)arg3;
+    ((Model_8006FF80 *)arg0)->unk_00 = 1;
+    ((Model_8006FF80 *)arg0)->modelSegment = (u32)&((Model_8006FF80 *)arg0)->unk_08;
     guScale(&D_80129038, scale, scale, scale);
     func_8006DEBC(arg0, arg2, arg4);
     func_8006F23C(arg0);
@@ -354,13 +354,13 @@ void func_8006E7DC(f32 (*arg0)[4], void *arg1) {
     f32 sp38;
     f32 sp34;
 
-    sp3C = (*(f32 *)((u8 *)(arg1) + (0)));
-    sp38 = (*(f32 *)((u8 *)(arg1) + (4)));
-    sp34 = (*(f32 *)((u8 *)(arg1) + (8)));
+    sp3C = ((VertexPosBlend *)arg1)->unk_00.x;
+    sp38 = ((VertexPosBlend *)arg1)->unk_00.y;
+    sp34 = ((VertexPosBlend *)arg1)->unk_00.z;
     guMtxXFMF(arg0, sp3C, sp38, sp34, &sp3C, &sp38, &sp34);
-    (*(f32 *)((u8 *)(arg1) + (0xC))) = sp3C;
-    (*(f32 *)((u8 *)(arg1) + (0x10))) = sp38;
-    (*(f32 *)((u8 *)(arg1) + (0x14))) = sp34;
+    ((VertexPosBlend *)arg1)->base.x = sp3C;
+    ((VertexPosBlend *)arg1)->base.y = sp38;
+    ((VertexPosBlend *)arg1)->base.z = sp34;
 }
 
 void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
@@ -372,22 +372,22 @@ void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
     f32 dz;
     s32 pad[3]; // FAKE: unused stack padding; diff score 201 without it.
 
-    x = (*(f32 *)((u8 *)(arg1) + (0)));
-    y = (*(f32 *)((u8 *)(arg1) + (4)));
-    z = (*(f32 *)((u8 *)(arg1) + (8)));
+    x = ((VertexPosBlend *)arg1)->unk_00.x;
+    y = ((VertexPosBlend *)arg1)->unk_00.y;
+    z = ((VertexPosBlend *)arg1)->unk_00.z;
     guMtxXFMF(mtx, x, y, z, &x, &y, &z);
-    dx = x - (*(f32 *)((u8 *)(arg1) + (0xC)));
-    dy = y - (*(f32 *)((u8 *)(arg1) + (0x10)));
-    dz = z - (*(f32 *)((u8 *)(arg1) + (0x14)));
+    dx = x - ((VertexPosBlend *)arg1)->base.x;
+    dy = y - ((VertexPosBlend *)arg1)->base.y;
+    dz = z - ((VertexPosBlend *)arg1)->base.z;
     dx *= weight;
     dy *= weight;
     dz *= weight;
-    (*(f32 *)((u8 *)(arg1) + (0xC))) += dx;
-    (*(f32 *)((u8 *)(arg1) + (0x10))) += dy;
-    (*(f32 *)((u8 *)(arg1) + (0x14))) += dz;
-    (*(f32 *)((u8 *)(arg1) + (0x18))) += dx * 0.5f;
-    (*(f32 *)((u8 *)(arg1) + (0x1C))) += dy * 0.5f;
-    (*(f32 *)((u8 *)(arg1) + (0x20))) += dz * 0.5f;
+    ((VertexPosBlend *)arg1)->base.x += dx;
+    ((VertexPosBlend *)arg1)->base.y += dy;
+    ((VertexPosBlend *)arg1)->base.z += dz;
+    ((VertexPosBlend *)arg1)->offset.x += dx * 0.5f;
+    ((VertexPosBlend *)arg1)->offset.y += dy * 0.5f;
+    ((VertexPosBlend *)arg1)->offset.z += dz * 0.5f;
 }
 
 /* mkdraft:func_8006E944 begin */
@@ -395,20 +395,20 @@ void func_8006E858(f32 (*mtx)[4], void *arg1, f32 weight) {
 void func_8006E944(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
     f32 x; f32 y; f32 z;
     f32 dx; f32 dy; f32 dz;
-    x = (*(f32 *)((u8 *)(arg1) + (0)));
-    y = (*(f32 *)((u8 *)(arg1) + (4)));
-    z = (*(f32 *)((u8 *)(arg1) + (8)));
+    x = ((VertexPosBlend *)arg1)->unk_00.x;
+    y = ((VertexPosBlend *)arg1)->unk_00.y;
+    z = ((VertexPosBlend *)arg1)->unk_00.z;
     guMtxXFMF(arg0, x, y, z, &x, &y, &z);
     if (arg2.t == 0.0f) { dx = (f32) 1; dy = (f32) 1; dz = (f32) 1; }
-    dx = x - (*(f32 *)((u8 *)(arg1) + (0xC)));
-    dy = y - (*(f32 *)((u8 *)(arg1) + (0x10)));
-    dz = z - (*(f32 *)((u8 *)(arg1) + (0x14)));
+    dx = x - ((VertexPosBlend *)arg1)->base.x;
+    dy = y - ((VertexPosBlend *)arg1)->base.y;
+    dz = z - ((VertexPosBlend *)arg1)->base.z;
     dx = dx * arg2.t;
     dy = dy * arg2.t;
     dz = dz * arg2.t;
-    (*(f32 *)((u8 *)(arg1) + (0x18))) += dx * (f32) 1;
-    (*(f32 *)((u8 *)(arg1) + (0x1C))) += dy * (f32) 1;
-    (*(f32 *)((u8 *)(arg1) + (0x20))) += dz * (f32) 1;
+    ((VertexPosBlend *)arg1)->offset.x += dx * (f32) 1;
+    ((VertexPosBlend *)arg1)->offset.y += dy * (f32) 1;
+    ((VertexPosBlend *)arg1)->offset.z += dz * (f32) 1;
 }
 /* mkdraft:func_8006E944 end */
 
@@ -416,29 +416,29 @@ void func_8006EA18(u8 *model, u8 *transforms, u8 *out) {
     u8 *vertices;
     s32 count;
     s32 i;
-    u8 *node;
-    u8 *entry;
+    ModelAnimVertex *node;
+    VertexPosBlend *entry;
 
-    vertices = (u8 *)Memmap_GetSegmentVaddr(*(s32 *)(model + 0x10));
-    Memmap_GetSegmentVaddr(*(s32 *)(model + 0x14));
-    count = *(u16 *)(model + 4);
-    node = out;
-    for (i = 0; i < count; i++, node += 0x50) {
+    vertices = (u8 *)Memmap_GetSegmentVaddr(((S1_ModelSegment *)model)->tableSegment);
+    Memmap_GetSegmentVaddr(((S1_ModelSegment *)model)->remapSegment);
+    count = ((S1_ModelSegment *)model)->vertexCount;
+    node = (ModelAnimVertex *)out;
+    for (i = 0; i < count; i++, node++) {
         switch (Model_GetVertexClass(vertices, i)) {
             case 0:
             default:
-                entry = node + 0x14;
+                entry = &node->position;
                 func_8006E7DC(transforms, entry);
-                *(f32 *)(entry + 0x18) = 0.0f;
-                *(f32 *)(entry + 0x1C) = 0.0f;
-                *(f32 *)(entry + 0x20) = 0.0f;
+                entry->offset.x = 0.0f;
+                entry->offset.y = 0.0f;
+                entry->offset.z = 0.0f;
                 break;
             case 4:
-                entry = node + 0x14;
+                entry = &node->position;
                 func_8006E7DC(transforms + (func_8006DE74(vertices, i) << 6), entry);
-                *(f32 *)(entry + 0x18) = 0.0f;
-                *(f32 *)(entry + 0x1C) = 0.0f;
-                *(f32 *)(entry + 0x20) = 0.0f;
+                entry->offset.x = 0.0f;
+                entry->offset.y = 0.0f;
+                entry->offset.z = 0.0f;
                 break;
         }
     }
@@ -642,7 +642,7 @@ void func_8006F23C(void *arg0) {
     f32 weight;
     ModelTransformCmd6E850 *cmd;
 
-    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg0 + 4));
+    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(((Model_8006FF80 *)arg0)->modelSegment);
     temp_s3 = (s16 *)Memmap_GetSegmentVaddr(segment->tableSegment);
     sp64 = (s16 *)Memmap_GetSegmentVaddr(segment->remapSegment);
     sp60 = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)segment->unk_0C);
@@ -688,10 +688,10 @@ void func_8006F23C(void *arg0) {
 
 void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
-  u8 *record;
-  u8 *item;
-  u8 *objA;
-  u8 *objB;
+  ModelAnimVertex *record;
+  ModelTransformCmd6E850 *item;
+  ModelAnimVertex *objA;
+  ModelAnimVertex *objB;
   f32 *posA;
   f32 *posB;
   s16 indexA;
@@ -701,35 +701,35 @@ void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
   s16 flagB;
   f32 weight;
   f32 computed;
-  record = arg1;
+  record = (ModelAnimVertex *)arg1;
   for (;;)
   {
-    item = record + 8;
-    record += 0x50;
-    indexA = *((s16 *) item);
+    item = &record->unk_08;
+    record++;
+    indexA = item->targetIndex;
     if (indexA == (-1))
     {
       break;
     }
-    indexB = *((s16 *) (item + 2));
-    flagA = *((s16 *) (item + 4));
-    flagB = *((s16 *) (item + 6));
-    weight = *((f32 *) (item + 8));
-    objA = arg1 + (indexA * 0x50);
-    if ((*((u16 *) (objA + 0x4A))) != 0)
+    indexB = item->sourceIndex;
+    flagA = item->enableFrom;
+    flagB = item->enableTo;
+    weight = item->blendWeight;
+    objA = (ModelAnimVertex *)(arg1 + (indexA * 0x50));
+    if (objA->position.unk_36 != 0)
     {
       flagA = 0;
     }
-    objB = arg1 + (indexB * 0x50);
-    new_var = (u16 *) (objB + 0x4A);
+    objB = (ModelAnimVertex *)(arg1 + (indexB * 0x50));
+    new_var = &objB->position.unk_36;
     if ((*new_var) != 0)
     {
       flagB = 0;
     }
     if ((flagB != 0) || (flagA != 0))
     {
-      posA = (f32 *) (objA + 0x14);
-      posB = (f32 *) (objB + 0x14);
+      posA = (f32 *)&objA->position;
+      posB = (f32 *)&objB->position;
       computed = func_8006EF04(posA, posB);
       func_8006EFF0(posA, posB, weight, computed, arg3);
     }
@@ -739,10 +739,10 @@ void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 
 void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
 {
-  u8 *record;
-  u8 *item;
-  u8 *objA;
-  u8 *objB;
+  ModelAnimVertex *record;
+  ModelTransformCmd6E850 *item;
+  ModelAnimVertex *objA;
+  ModelAnimVertex *objB;
   f32 *posA;
   f32 *posB;
   s16 indexA;
@@ -752,35 +752,35 @@ void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
   s16 flagB;
   f32 weight;
   f32 computed;
-  record = arg1;
+  record = (ModelAnimVertex *)arg1;
   for (;;)
   {
-    item = record + 8;
-    record += 0x50;
-    indexA = *((s16 *) item);
+    item = &record->unk_08;
+    record++;
+    indexA = item->targetIndex;
     if (indexA == (-1))
     {
       break;
     }
-    indexB = *((s16 *) (item + 2));
-    flagA = *((s16 *) (item + 4));
-    flagB = *((s16 *) (item + 6));
-    weight = *((f32 *) (item + 8));
-    objA = arg1 + (indexA * 0x50);
-    if ((*((u16 *) (objA + 0x4A))) != 0)
+    indexB = item->sourceIndex;
+    flagA = item->enableFrom;
+    flagB = item->enableTo;
+    weight = item->blendWeight;
+    objA = (ModelAnimVertex *)(arg1 + (indexA * 0x50));
+    if (objA->position.unk_36 != 0)
     {
       flagA = 0;
     }
-    objB = arg1 + (indexB * 0x50);
-    new_var = (u16 *) (objB + 0x4A);
+    objB = (ModelAnimVertex *)(arg1 + (indexB * 0x50));
+    new_var = &objB->position.unk_36;
     if ((*new_var) != 0)
     {
       flagB = 0;
     }
     if ((flagB != 0) || (flagA != 0))
     {
-      posA = (f32 *) (objA + 0x14);
-      posB = (f32 *) (objB + 0x14);
+      posA = (f32 *)&objA->position;
+      posB = (f32 *)&objB->position;
       computed = func_8006EF04(posA, posB);
       func_8006F0A8(posA, posB, weight, computed, arg3);
     }
@@ -794,20 +794,20 @@ void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
     s32 cls;
     s32 i;
     u16 count;
-    u8 *record;
+    ModelAnimVertex *record;
 
-    classes = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 0x10));
-    indices = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 0x14));
-    count = *(u16 *)(arg0 + 4);
-    record = arg1;
+    classes = (s16 *)Memmap_GetSegmentVaddr(((S1_ModelSegment *)arg0)->tableSegment);
+    indices = (s16 *)Memmap_GetSegmentVaddr(((S1_ModelSegment *)arg0)->remapSegment);
+    count = ((S1_ModelSegment *)arg0)->vertexCount;
+    record = (ModelAnimVertex *)arg1;
     i = 0;
     while (i < count) {
         cls = Model_GetVertexClass(classes, i);
         if ((cls != 0) && (cls != 1) && (i == *indices)) {
-            *(f32 *)(record + 0x24) += arg2;
+            record->position.base.y += arg2;
         }
         i++;
-        record += 0x50;
+        record++;
         indices++;
     }
 }
@@ -819,15 +819,15 @@ void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2) {
     s32 cls2;
     s32 i;
     u16 count;
-    u8 *record;
-    u8 *target;
+    ModelAnimVertex *record;
+    VertexPosBlend *target;
     int new_var;
 
-    classes = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + 0x10));
+    classes = (s16 *)Memmap_GetSegmentVaddr(((S1_ModelSegment *)arg0)->tableSegment);
     new_var = 0x14;
     indices = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + new_var));
-    count = *(u16 *)(arg0 + 4);
-    record = arg1;
+    count = ((S1_ModelSegment *)arg0)->vertexCount;
+    record = (ModelAnimVertex *)arg1;
     i = 0;
     while (i < count) {
         cls1 = Model_GetVertexClass(classes, i);
@@ -835,17 +835,17 @@ void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2) {
             cls2 = func_8006DE9C(classes, i);
             switch (cls2) {
             case 1:
-                target = record + new_var;
-                *(f32 *)(target + 0x10) += arg2;
+                target = (VertexPosBlend *)((u8 *)record + new_var);
+                target->base.y += arg2;
                 break;
             case 2:
-                target = record + new_var;
-                *(f32 *)(target + 0x10) += arg2 * 0.25f;
+                target = (VertexPosBlend *)((u8 *)record + new_var);
+                target->base.y += arg2 * 0.25f;
                 break;
             }
         }
         i++;
-        record += 0x50;
+        record++;
         indices++;
     }
 }
@@ -859,11 +859,11 @@ void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
   float new_var2;
   s32 i;
   u16 count;
-  u8 *record;
+  ModelAnimVertex *record;
   f32 new_var3;
-  u8 *target;
+  VertexPosBlend *target;
   int new_var;
-  classes = (s16 *) Memmap_GetSegmentVaddr(*((u32 *) (arg0 + 0x10)));
+  classes = (s16 *) Memmap_GetSegmentVaddr(((S1_ModelSegment *)arg0)->tableSegment);
   if (1)
   {
   }
@@ -885,8 +885,8 @@ void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
   new_var2 = 0.25f;
   new_var = 0x14;
   indices = (s16 *) Memmap_GetSegmentVaddr(*((u32 *) (arg0 + new_var)));
-  count = *((u16 *) (arg0 + 4));
-  record = arg1;
+  count = ((S1_ModelSegment *)arg0)->vertexCount;
+  record = (ModelAnimVertex *)arg1;
   i = 0;
   new_var3 = arg2;
   while (i < count)
@@ -898,24 +898,24 @@ void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
       switch (cls2)
       {
         case 1:
-          target = record + new_var;
-          *((f32 *) (target + 0xC)) += new_var3 * ((f32) 0);
-          *((f32 *) (target + 0x10)) += new_var3 * ((f32) 1);
-          *((f32 *) (target + 0x14)) += new_var3 * ((f32) 0);
+          target = (VertexPosBlend *)((u8 *)record + new_var);
+          target->base.x += new_var3 * ((f32) 0);
+          target->base.y += new_var3 * ((f32) 1);
+          target->base.z += new_var3 * ((f32) 0);
           break;
 
         case 2:
-          target = record + new_var;
-          *((f32 *) (target + 0xC)) += (new_var3 * new_var2) * ((f32) 0);
-          *((f32 *) (target + 0x10)) += (new_var2 * arg2) * ((f32) 1);
-          *((f32 *) (target + 0x14)) += (new_var3 * new_var2) * ((f32) 0);
+          target = (VertexPosBlend *)((u8 *)record + new_var);
+          target->base.x += (new_var3 * new_var2) * ((f32) 0);
+          target->base.y += (new_var2 * arg2) * ((f32) 1);
+          target->base.z += (new_var3 * new_var2) * ((f32) 0);
           break;
 
       }
 
     }
     i++;
-    record += 0x50;
+    record++;
     indices++;
   }
 
@@ -993,8 +993,8 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
     s16 *remap;
     s16 *cursor;
 
-    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg0 + 4));
-    count = *(u16 *)((u8 *)segment + 4);
+    segment = (ModelSegmentAnimDesc *)Memmap_GetSegmentVaddr(((Model_8006FF80 *)arg0)->modelSegment);
+    count = (u16)segment->vertexCount;
     switch (*(u16 *)segment) {
     case 3:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
@@ -1081,7 +1081,7 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
             dst->position.color.x = src->position.color.x;
             dst->position.color.y = src->position.color.y;
             dst->position.color.z = src->position.color.z;
-            dst->position.unk_30[4] = src->position.unk_30[4];
+            dst->position.unk_34 = src->position.unk_34;
         }
         i++;
         cursor++;
@@ -1124,15 +1124,15 @@ void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf) {
 }
 
 Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
-    void *segment;
-    segment = (void *)(u32)Memmap_GetSegmentVaddr(*(u32 *)((u8 *)arg1 + 4));
-    if (*(u16 *)segment >= 0xF) {
+    S1_ModelSegment *segment;
+    segment = (S1_ModelSegment *)(u32)Memmap_GetSegmentVaddr(((Model_8006FF80 *)arg1)->modelSegment);
+    if (segment->type >= 0xF) {
         return arg0;
     }
     func_8006FF80(arg1, arg2);
     gMoveWd(arg0++, G_MW_SEGMENT, 0x38, arg2);
     gSPMatrix(arg0++, &D_80129038, G_MTX_PUSH);
-    gSPDisplayList(arg0++, *(void **)((u8 *)segment + 0x1C));
+    gSPDisplayList(arg0++, segment->displayList);
     gSPPopMatrixN(arg0++, G_MTX_MODELVIEW, 1);
     return arg0;
 }
@@ -1148,21 +1148,21 @@ s16 ModelRenderer_GetObjectType(void) {
 extern s16 D_80129078;
 void func_8007074C(void *arg0)
 {
-  u32 new_var;
-  u16 *state = func_8003F54C(arg0);
+  Model_8006FF80 *new_var;
+  unk_func_8007074C_state *state = (unk_func_8007074C_state *)func_8003F54C(arg0);
   s16 *result;
   if (state != 0)
   {
     s32 i;
-    if ((*((s16 *) (((u8 *) arg0) + 0x1A))) != 0xDB)
+    if (((unk_func_8007074C_arg0 *)arg0)->unk_1A != 0xDB)
     {
       for (i = 0; i < 3; i++)
       {
-        new_var = *((u32 *) ((((u8 *) state) + (i * 4)) + 0xC));
-        *((s16 *) (new_var + 2)) = 0;
+        new_var = state->unk_0C[i];
+        new_var->unk_02 = 0;
       }
 
-      *((s16 *) (((u8 *) state) + 2)) = 0;
+      state->unk_02 = 0;
       D_80129078 = 0;
       result = func_80003240((s32) func_81003ECC);
       if (result != 0)
@@ -1177,7 +1177,7 @@ extern u16 D_80094904[];
 void func_800707D0(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
-    if ((state != NULL) && (*(s16 *)((u8 *)arg0 + 0x1A) != 0xDB)) {
+    if ((state != NULL) && (((unk_func_8007074C_arg0 *)arg0)->unk_1A != 0xDB)) {
         state[0] = 0;
         state[1]++;
         if (state[2] == D_80094904[0]) {
@@ -1194,20 +1194,20 @@ extern s16 D_80129078; void func_80070860(s32 arg0) { D_80129078++; }
 
 void func_80071068(f32 arg0[4][4]);
 void func_8007087C(void) {
-    u16 *state;
-    u8 *entry;
+    unk_func_8007074C_state *state;
+    Model_8006FF80 *entry;
     f32 scaleMtx[4][4];
 
-    state = func_8003F54C((void *)D_8009491C);
+    state = (unk_func_8007074C_state *)func_8003F54C((void *)D_8009491C);
     if (state != NULL) {
-        entry = *(u8 **)(((u8 (*)[4])state)[(s16)*state] + 0xC);
+        entry = state->unk_0C[state->unk_00];
         MtxF_Copy(D_80129120[0], func_8003936C(0));
         func_80070FDC(D_80129120);
         func_80071068(D_80129120);
-        if ((*(s16 *)(entry + 2) == 0) || (*(s16 *)((u8 *)state + 6) == 0)) {
+        if ((entry->unk_02 == 0) || (state->unk_06 == 0)) {
             guScaleF(scaleMtx, 1.0f, 1.0f, 1.0f);
             func_8006E1C8(entry, D_80129080, D_80129120, D_8009F3B0, scaleMtx);
-            *(s16 *)(entry + 2) = 1;
+            entry->unk_02 = 1;
         } else {
             func_8006FBC4(entry, D_80129120);
         }
@@ -1239,9 +1239,9 @@ Gfx *func_80070974(Gfx *arg0) {
 Gfx *func_80070A4C(Gfx *gfx) {
     u8 material_alpha;
 
-    material_alpha = *(u8 *)((u8 *)D_8009491C + 29);
+    material_alpha = ((unk_func_8007074C_arg0 *)D_8009491C)->unk_1D;
     gSPDisplayList(gfx++, D_8009F448);
-    switch (*(s16 *)((u8 *)D_8009491C + 26)) {
+    switch (((unk_func_8007074C_arg0 *)D_8009491C)->unk_1A) {
         default:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 255);
             gDPSetEnvColor(gfx++, 180 - (D_80094904[0] % 8) * 10, 32, 0, 0);
