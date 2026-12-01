@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment73.h"
+#include "3280.h"
+#include "4420.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
 
 
 extern s32 func_80041C98(s32);
@@ -49,19 +57,8 @@ void func_8F500020(void) {
     func_800371B4(p + 0xB4, p + 0xA8, 1250.0f, 0x71C, 0);
 }
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Font_DisableTwoCycleTexturing(void);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern void* func_8004C874(s32, s32);
-extern void func_800495F8(s32, s32, s32, const char*, ...);
 extern s32 func_8004C594(s32, s32);
-extern void* func_8004C8A0(void*, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char*, ...);
-extern void func_8004989C(s32);
-extern void func_800499EC(void);
 s16 D_8F500980[2] = { 0x28, 0x29 };
 void func_8F500130(void) {
     s16* selected;
@@ -102,7 +99,6 @@ void func_8F500130(void) {
 
 extern Gfx* D_800D0510;
 extern Gfx D_80094E38[];
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 void func_8F5002F4(void) {
     static s32 sX = 0xC0;
     static s32 sY = 0x118;
@@ -126,7 +122,6 @@ extern s32 ModelAnim_IsFinished(void*);
 extern void ModelAnim_SetResourceAnimation(void*, void*, s32);
 extern s32 func_80043678(void*);
 extern void BgStage_DrawFrame(void);
-extern void func_800468A0(s32);
 extern Gfx* D_800D0510;
 extern Gfx D_80094E38[];
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
@@ -160,11 +155,11 @@ void func_8F500414(void) {
 }
 
 #include "controller.h"
+#include "35D60.h"
 
 
 extern void func_800225C4(s32);
 extern void func_80022644(s32);
-extern void func_800226C0(s32);
 
 
 s32 func_8F500544(void) {
@@ -239,7 +234,6 @@ s32 func_8F500544(void) {
 
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_80035424(s32);
 s32 func_8F500774(s32 incoming) {
     s32 state = incoming;
     switch (incoming) {
@@ -266,7 +260,6 @@ s32 func_8F500774(s32 incoming) {
 
 extern void StageFade_StartFromOpaque(s32);
 extern void func_800086A4(s32);
-extern void func_80064D28();
 void func_8F500810(void) {
     s32 temp_v0;
     s32 var_s0;
@@ -282,17 +275,9 @@ void func_8F500810(void) {
     } while (temp_v0 != 3);
 }
 
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
-extern s32 func_8004C8C0(u16);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004D690(s32);
-extern u8* func_80047588(s32, s32);
-extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80008514(s32);
 extern void func_80008574(void);

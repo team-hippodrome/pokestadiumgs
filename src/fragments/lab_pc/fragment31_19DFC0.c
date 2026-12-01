@@ -1,9 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
-extern s32 D_880068B8;
 void func_8822AD40(void) {
     D_880068B8 = 0;
 }
@@ -11,9 +15,7 @@ void func_8822AD40(void) {
 extern void func_88220AD0(s32, s32);
 extern s32 D_88234660;
 void Input_SetRepeatController(s32 value);
-extern void func_88001900();
 extern s32 D_880068B4;
-extern void Util_Free(s32);
 void func_8822AD4C(void) {
     if (D_88234660 != 0) {
         func_88220AD0(0x17C, 0x11F);
@@ -25,7 +27,6 @@ void func_8822AD4C(void) {
     Util_Free((s32) D_882348F0);
 }
 
-extern void func_88004990(u8, u8);
 void func_8822ADB0(void) {
     if (D_80087200->buttonsPressed & 0xC000) {
         func_88004990(**(u8 **)D_882348F0, 0);
@@ -33,7 +34,6 @@ void func_8822ADB0(void) {
     }
 }
 
-extern void func_889033A0(s32);
 void func_8822AE04(void) {
     func_889033A0((D_882348F0 + 4));
 }
@@ -56,13 +56,11 @@ extern s32 D_8800EF54;
 extern s32 D_882345F4;
 extern s32 D_880068B4;
 extern volatile unsigned char D_8800ED50;
-extern void *func_8004B7A4(s32 arg0);
 extern s32 func_8004C594(s32 index, s32 value);
 extern s32 func_88002AA8();
 s32 func_8004C54C(s32, s32);
 s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
-extern char *func_8822AE2C(char *, u8, u8);
 
 
 void func_8822AF00(s32 arg0) {
@@ -152,9 +150,6 @@ void func_8822B284(void) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
 extern u8 *D_8800687C;
-extern void func_880008B0(s16, s16, s16);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
 // FAKE: int return, not the callee's real void *. func_8822AE2C calls
 // func_8004C874 before any declaration, creating an implicit int() prototype in
 // this file; a pointer-returning declaration here conflicts with it. Only the
@@ -163,10 +158,6 @@ extern void func_800496A4(s32, s32);
 extern int func_8004C874(s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_8004989C(s32);
-extern void func_80047634(s32);
-extern void func_80049064(s32, s32, s32, s32);
 extern void func_80047650(s32);
 
 // Storage entry at D_88234900+4: byte 0x66 is the entry's name, halfword 0x72 its

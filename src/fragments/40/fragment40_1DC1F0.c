@@ -1,7 +1,16 @@
 #include "global.h"
 #include "fragment40.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "56F90.h"
+#include "65820.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/88/fragment88.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
 
-extern u32 Credits_RandomRange(u32);
 
 
 /* mkdraft:func_88B00020 begin */
@@ -106,9 +115,7 @@ void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2) {
 /* mkdraft:func_88B003B0 begin */
 extern s32 D_800CDA34[];
 extern s32 func_80025D44(s32, s32);
-extern s32 func_80001FF0(void);
 extern void func_80021ED8(s32);
-extern void func_800226C0(s32);
 
 // Clock view of D_88B05F60 + 0x1C used by func_88B003B0. unkC accumulates the frames
 // elapsed since the unk8 timestamp; every whole period of them advances unk5, which
@@ -240,7 +247,6 @@ void func_88B00700(s16 *arg0) {
 extern s8 D_88006868;
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
-extern s8 D_8800EF40;
 extern s8 D_8800EF41;
 extern s32 func_8005A228(s8);
 extern s32 func_88B04420(void);
@@ -521,9 +527,7 @@ void MathUtil_BuildTransformMtx_fragment40(Mtx* arg0, f32 arg1, f32 arg2, f32 ar
 
 /* mkdraft:func_88B010A0 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 
@@ -578,9 +582,7 @@ void func_88B010A0(f32 arg0, s32 arg1) {
 /* mkdraft:func_88B010A0 end */
 
 extern Gfx *D_800D0510;
-extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
 // Draws an arg2 x arg3 quad at (arg0, arg1) in an orthographic screen projection, shaded
@@ -631,8 +633,6 @@ void func_88B01438(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *arg5) {
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern s32 func_8004D27C(u8 *, s32, s32);
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Draws a 24-pixel frame around the rectangle at (x, y) with the given width and height:
 // a 24x24 corner from tile 0, then left, top, right and bottom strips from tiles 1-3.
@@ -659,7 +659,6 @@ void func_88B01824(s32 x, s32 y, s32 width, s32 height) {
 /* mkdraft:func_88B01824 end */
 
 /* mkdraft:func_88B01A60 begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
 
 
@@ -681,8 +680,6 @@ void func_88B01A60(u8 *tex, s32 left, s32 top, s32 width, s32 height) {
 }
 /* mkdraft:func_88B01A60 end */
 
-extern s32 func_80001FF0(void);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern Gfx * D_800D0510;
 void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height) {
     Gfx *gfx;
@@ -710,22 +707,17 @@ void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height)
     }
 }
 
-extern u8 D_8800686C;
 extern s8 D_88006868;
 extern s32 D_8800687C;
 extern u8 D_8800686D[];
-extern s8 D_8800EF40;
 extern Gfx D_80094E00[];
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern s32 func_80001FF0(void);
 extern void func_88B003B0(s32);
 extern void func_800088DC(void);
 extern void func_88B010A0(f32, s32);
-extern void func_8004B35C(s32, s32, s32, s32, u8 *);
 extern void func_88B01824(s32, s32, s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_88000808(u8, s16, s16, s32, s32);
 extern s32 func_80048E30(s32, s32, s32, s32, s32);
 extern void func_800495F8(s32, s32, s32, void *, s32);
 extern void func_800496A4(s32, s32);
@@ -982,9 +974,7 @@ after_timers:
     func_80008648();
 }
 
-extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 extern void func_88B01FE0(s32);
 void func_88B038E8(void) {
     u16 count;
@@ -1002,10 +992,7 @@ void func_88B038E8(void) {
     }
 }
 
-extern void func_800226C0(s32);
-extern void func_80064D28(void);
 extern void func_88B01FE0(s32);
-extern s8 D_8800EF40;
 void func_88B039E4(void) {
     func_800226C0(4);
     while (*(s32 *)((u8 *)D_88B05F60 + 0x248) == 0) {
@@ -1017,10 +1004,8 @@ void func_88B039E4(void) {
     }
 }
 
-extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_80064D28(void);
 extern void func_88B01FE0(s32);
 void func_88B03A70(void) {
     u16 count;
@@ -1046,8 +1031,6 @@ extern s32 D_8800ECC4;
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
 extern s16 D_88B05F6E;
-extern s32 func_80001FF0(void);
-extern void func_80057908(u8);
 extern void func_8005A014(s32);
 extern void func_8005A034(s32);
 extern void func_80055948(s32);
@@ -1061,10 +1044,8 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D690(s32);
 extern s32 func_800635E0(s32);
 extern s32 func_800562B8(s32);
-extern void func_81C007A4(u8, u16);
 extern s32 func_88B04ADC(u16);
 extern s32 func_88B04C38(u16);
-extern void func_88004014(void);
 extern void *Util_Malloc(s32);
 
 
@@ -1181,7 +1162,6 @@ void func_88B03B78(s32 arg0)
 
 extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);
 extern s32 func_80047588(s32, s32);
@@ -1193,8 +1173,6 @@ extern void GbTower_StartPortSession(s8, s32);
 extern void Util_Free(void *);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
-extern void func_80057944(u8);
 extern s8 D_88006868;
 extern s32 D_8800687C;
 s32 fragment40_main(s32 arg0, s32 arg1) {
@@ -1244,9 +1222,8 @@ void func_88B04170(void *arg0, s8 *arg1, s32 arg2) {
 
 /* mkdraft:func_88B041C4 begin */
 #include "controller.h"
+#include "35D40.h"
 
-extern s32 func_8003514C(void);
-extern void func_800226C0(s32);
 
 
 s32 func_88B041C4(u8 *arg0) {

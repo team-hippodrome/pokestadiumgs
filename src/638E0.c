@@ -1,8 +1,8 @@
 #include "global.h"
 #include "638E0.h"
+#include "4CC20.h"
 
 
-extern s32 func_8004C874(s32, s32);
 s32 *func_80062CE0(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;

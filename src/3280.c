@@ -59,7 +59,6 @@ s32 main_pool_alloc_from_pool(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s32 main_pool_get_available(void);
 s32 func_800027F0(s32 arg0, s32 arg1) {
     PoolBlock3280 *target;
     PoolBlock3280 *block;
@@ -94,8 +93,6 @@ s32 func_800027F0(s32 arg0, s32 arg1) {
     return main_pool_get_available();
 }
 
-extern s32 main_pool_alloc_from_pool(s32, s32);
-extern u8 *main_pool_set_func(u8 *, s32, s32);
 s32 main_pool_alloc_with_func(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 result;
     osRecvMesg(&D_800CCDB4, NULL, 1);
@@ -116,8 +113,6 @@ s32 main_pool_alloc(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_800027F0(s32, s32);
-extern s32 main_pool_get_available(void);
 s32 main_pool_try_free(s32 arg0) {
     if (arg0 != 0) {
         osRecvMesg(&D_800CCDB4, NULL, 1);
@@ -127,9 +122,6 @@ s32 main_pool_try_free(s32 arg0) {
     return main_pool_get_available();
 }
 
-extern s32 main_pool_alloc_from_pool(s32, s32);
-extern u8 *main_pool_set_func(u8 *, s32, s32);
-extern s32 func_800027F0(s32, s32);
 u8 *main_pool_realloc(u8 *arg0, u32 arg1)
 {
   PoolBlock3280 *prior = (PoolBlock3280 *) (((u8 *) arg0) - 0x10);

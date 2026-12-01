@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment29.h"
+#include "dp_intro.h"
+#include "3E40.h"
 
 
 extern F29Callbacks D_8800EF50;
-extern void Util_Free(void *);
 
-extern s32 func_80001FF0(void);
 void func_88005B60(s32 mode, void (*update)(void), void (*tick)(void), void (*done)(void)) {
     D_8800EF50.mode = mode;
     D_8800EF50.update = update;

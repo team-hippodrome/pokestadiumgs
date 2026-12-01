@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment34.h"
+#include "4CC20.h"
+#include "44E70.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "BF50.h"
+#include "4C2E0.h"
 
 
 // Unreferenced debug message ("%s: bug technique (%d) found!"); it opens this file's
@@ -185,7 +192,6 @@ void func_88508B98(unk_D_88523100 *arg0) {
     }
 }
 
-extern s32 MathUtil_Random16(void);
 void func_88508BEC(u8 *arg0) {
     *(s16 *)(arg0 + 0x14) = *(s16 *)(arg0 + 0x14) + 1;
     *(s16 *)(arg0 + 8) = *(s16 *)(arg0 + 0x14) + *(s16 *)(arg0 + 8);
@@ -286,9 +292,6 @@ void func_88508E34(void) {
     }
 }
 
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88508F78(s16 x, s16 y, f32 scale, s16 idx) {
     u8 *entry = &D_8850D2EC[idx];
@@ -322,7 +325,6 @@ void func_88508F78(s16 x, s16 y, f32 scale, s16 idx) {
     }
 }
 
-extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
 extern void func_88508F78(s16, s16, f32, s16);
 extern Gfx *D_800D0510;
 void func_88509290(void) {
@@ -414,7 +416,6 @@ void func_88509538(u8 *arg0) {
 }
 
 extern f32 D_80088E50[];
-extern void func_800226C0(s32);
 // Close to Pokemon Stadium's TradeCable_UpdateBallSpinPulse; GS uses 0x50-byte ball records,
 // keeps the ball index in a u8 for func_88509418, and plays sound 0x144.
 void func_885095EC(unk_func_88509418 *ball) {
@@ -516,7 +517,6 @@ void func_88509870(u8 *arg0) {
 extern s32 D_88523018;
 extern s32 func_8850CED8(s32);
 extern void func_88509418(u8, s32);
-extern void func_800226C0(s32);
 void func_8850998C(void) {
     s32 i;
     u8 *ptr;
@@ -606,7 +606,6 @@ void func_88509E74(void) {
 
 extern u8 D_8850D6D8;
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
-extern s32 D_880068B8;
 extern void func_8004D878(s32, s32, s32);
 void func_8850A0A0(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 void func_88509EC8(void) {
@@ -617,7 +616,6 @@ void func_88509EC8(void) {
     }
 }
 
-extern void func_88900494();
 extern s32 D_880068B4;
 
 void func_88509F40(void) {
@@ -626,9 +624,7 @@ void func_88509F40(void) {
 }
 
 extern u8 *func_88500CF0(u8);
-extern void LabPC_InitEvolutionView(void);
 extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s32);
-extern void *func_8004B7A4(s32);
 extern s32 D_880068B4;
 extern u8 D_8850D6D8;
 void func_88509F68(s16 arg0) {
@@ -983,8 +979,6 @@ void func_8850AEA8(void) {
 }
 
 /* mkdraft:func_8850AFDC begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern s32 func_8004D1FC(u8 *arg0);
 
 
 void func_8850AFDC(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6) {
@@ -1131,21 +1125,18 @@ void func_8850B2DC(u8 *tex0, u8 *tex1, s16 x, s16 y, f32 scale, s16 arg5, s16 ar
 }
 
 
-s32 func_8004C990(s32, s32);
 extern void func_8850B2DC(u8 *, u8 *, s16, s16, f32, s16, s16, s16, u16, s16);
 
 void func_8850B914(s16 arg0, s16 arg1, f32 arg2) {
     func_8850B2DC((u8 *)func_8004C990(0x147, 0), 0, arg0, arg1, arg2, 0, 0xE4, 0, 0xE4, -0x10);
 }
 
-s32 func_8004C990(s32, s32);
 
 void func_8850B980(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5) {
     func_8850B2DC((u8 *)func_8004C990(0x148, 1), 0, arg0, arg1, arg2, (s32) arg3, (s32) arg4, (s32) arg5, 0x64, 0);
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
 extern void func_8850B2DC(u8 *, u8 *, s16, s16, f32, s16, s16, s16, u16, s16);
 void func_8850B9F4(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     s32 local[4];
@@ -1155,9 +1146,6 @@ void func_8850B9F4(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5, s
     func_8850B2DC((u8 *)local[0], (u8 *)func_8004C990(0x148, 1), arg0, arg1, arg2, arg3, arg4, arg5, 0x64, 0);
 }
 
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Draws the 0x14A image twice at arg0/arg1 scaled by arg2: the whole texture at arg3 and
 // its horizontal mirror at arg4, both offset by arg5 vertically. The image header's first
@@ -1235,7 +1223,6 @@ void func_8850BDE8(void) {
 
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
 
 
 void func_8850C514(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5)
@@ -1298,7 +1285,6 @@ void func_8850C514(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5)
   GfxRect_DrawTextured(arg0 + sp64, arg1 + sp62, sp72, sp70, ((tex[0] - 1) << 5), 0, ((f32) step) + ((-1024.0f) / arg2), (s16) sp68, 0x100000);
 }
 
-s32 func_800071A4(s32, s32, s32, s32, s32);
 extern void func_88508490();
 
 void func_8850C948(void) {

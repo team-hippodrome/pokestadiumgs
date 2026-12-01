@@ -1,6 +1,9 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment20.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "8470.h"
 
 
 s32 D_82615330 = 0;
@@ -8,13 +11,7 @@ void func_826005F0(s32 arg0) {
     D_82615330 = arg0;
 }
 
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
 extern s32 func_8004C874(s32, s32);
-extern void func_800499EC(void);
 // IDO copies the two initialized colors from anonymous .data templates (D_82615334, D_82615338).
 void func_826005FC(void) {
     s32 i;
@@ -47,9 +44,6 @@ void func_826005FC(void) {
     func_800499EC();
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_826005FC();
 extern void func_82602710(s32);
 extern void func_826042A0();
 s32 D_8261533C = 1;
@@ -66,7 +60,6 @@ void func_826007E4(void) {
 /* D_82615330 is declared s32 earlier in this file; the (u8 *)D_82615330 casts
  * load that value and dereference it as the stage-state pointer. */
 
-extern s32 StageContext_GetFadeMode(void);
 
 s32 func_82600838(s32 arg0) {
     s32 var_a2;

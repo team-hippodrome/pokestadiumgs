@@ -1,9 +1,12 @@
 #include "global.h"
 #include "fragment29.h"
+#include "44E70.h"
+#include "4AC10.h"
+#include "7A50.h"
+#include "47580.h"
+#include "4CC20.h"
 
 
-extern u8 D_8800686C;
-extern s32 fragment29_main(u8);
 s32 fragment29_main(u8 arg0) {
     s32 result = 0;
     switch (arg0) {
@@ -142,7 +145,6 @@ Color_88000510 *func_88000578(Color_88000510 *dest, u8 arg1) {
 extern u8 D_8800ED28[];
 void func_880006BC(u8 *arg0) { struct S { u8 a,b,c; }; *(struct S *)&D_8800ED28 = *(struct S *)arg0; }
 
-extern void func_8004972C(s32, s32, s32, s32);
 // Passes the color with alpha 0xFF to func_8004972C only when it differs from
 // the copy cached in D_8800ED28, then updates that copy.
 void func_880006E0(Color_88000510 *color) {
@@ -176,7 +178,6 @@ s32 func_88000770(u8 *arg0)
   return result;
 }
 
-extern s32 func_88000770(u8 *);
 s32 func_880007B0(u8 *arg0) {
     s32 result = 0;
     if ((arg0[0] > 0) && (arg0[0] < 0x98) && ((arg0[0x1E] & 1) == 0)) {
@@ -189,8 +190,6 @@ s32 func_880007B0(u8 *arg0) {
     return result;
 }
 
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_88000808(u8 type, s16 x, s16 y, s32 arg3, s32 arg4) {
     s32 icon;
 
@@ -235,7 +234,6 @@ void func_880008B0(s16 arg0, s16 arg1, s16 arg2) {
     }
 }
 
-extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
 void func_880009A8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     if (arg0 != 0) {
         func_8004B314(arg1 - arg5, arg2 - arg6, arg3 + (arg5 * 2), arg4 + (arg6 * 2));
@@ -247,8 +245,6 @@ void func_880009A8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
 extern s16 *D_8800ECFC;
 extern s16 *D_8800ED00;
 extern s16 *D_8800ED04;
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 void func_88000A5C(s16 x, s16 y, u32 kind) {
     switch (kind) {
     case 0:
@@ -358,8 +354,6 @@ void func_88000EC0(s8 *arg0, s16 arg1, s32 arg2) {
     }
     arg0[0] = arg1;
 }
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
-extern void func_88000EC0(s8 *, s16, s32);
 
 // Draws the two digits of `first`/`second` as a 2x2 block. func_88000EC0 converts
 // each s16 into `digits`; GfxRect_DrawTextured then draws it at (x, y) in an 8x14
@@ -400,8 +394,6 @@ void func_88000FC4(s32 x, s32 y, s32 dx, s32 dy, s16 first, s16 second)
     }
 }
 
-extern S1_unk_D_800A7440 *GfxRect_SetBounds(S1_unk_D_800A7440 *, s16, s16, s16, s16);
-extern s32 GfxRect_ClipToScissor(S1_unk_D_800A7440 *);
 extern Gfx *D_800D0510;
 void func_88001144(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     S1_unk_D_800A7440 rect;
@@ -604,10 +596,7 @@ u16 func_880014A4(s32 arg0, u16 arg1) {
 }
 
 /* mkdraft:func_880015F4 begin */
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 extern void func_800459AC(s32 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80046204(s32, s32, s32, u32, u32, u32, u32, u32, u32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_88001234(s32, u16, s32);
 
 
 void func_880015F4(s16 arg0, s16 arg1, u16 arg2, u16 arg3, s16 *arg4, s32 arg5, s32 arg6, s32 arg7)

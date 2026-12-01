@@ -1,14 +1,26 @@
 #include "global.h"
 #include "fragment34.h"
+#include "44E70.h"
+#include "47580.h"
+#include "56F90.h"
+#include "65820.h"
+#include "BF50.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "39C70.h"
+#include "3E40.h"
+#include "4AC10.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 
 
 extern void func_8003CD84(void);
 struct TextureRenderHeader;
-extern struct TextureRenderHeader *func_8004C990(s32, s32);
-extern u16 *func_8004CA60(struct TextureRenderHeader *);
 // Slot records indexed from 0 (index - 1 is compared with D_88523009); field offsets are
 // Stadium 1 TradeSlotInfo + 6, from the accesses in func_88505264.
-extern unk_D_885229B0 D_885229B0[];
 
 // Draw callback listed in the fragment34 table entry at 0x8850D24C; mode 5 appends the trade
 // slot's two texture segments and the caller's display list (arg1 + 0x14) to D_800D0510, calls
@@ -186,11 +198,6 @@ void func_88504828(void) {
     }
 }
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32 arg0, s32 arg1);
-extern s32 process_geo_layout(s32 arg0, void *arg1);
-extern void MainPool_FinalizeAllocation(s32 arg0);
-extern s32 func_80064C88(void);
 void func_88504A54(void) {
     s32 state;
     state = MainPool_AllocState(main_pool_get_available(), 0);
@@ -209,10 +216,7 @@ void func_88504A54(void) {
 // layout as TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
 
-extern TextureRenderHeader *func_8004C990(s32, s32);
-extern u16 *func_8004CA60(TextureRenderHeader *);
 extern void func_800459AC(u16 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Phase of the horizontal wobble; bits 4-15 index the D_80087E50 sine table.
 extern f32 D_80087E50[];
 
@@ -248,7 +252,6 @@ void func_88504AF0(s16 x, s16 y) {
 }
 
 
-extern void func_8004AF18(s32 arg0, s16 arg1);
 extern f32 D_80087E50[];
 void func_88504D9C(void) {
     s16 sp1E;
@@ -279,14 +282,12 @@ s32 func_88504E94(u8 arg0) {
     return D_8852300C[arg0];
 }
 
-extern s32 D_880068B8;
 
 void func_88504EAC(void) {
     D_880068B8 = 0;
 }
 
 extern s32 D_880068B4;
-extern void Util_Free(void *);
 void func_88504EB8(void) {
     D_880068B4 = 1;
     Util_Free(D_885229A0);
@@ -319,7 +320,6 @@ void func_88504EE8(void) {
 
 // Slot record at D_885229B0[index]; offsets are Stadium 1 TradeSlotInfo + 6, from the
 // accesses in func_88505264. The 0x194-byte stride backs the signed slot-index division.
-extern unk_D_885229B0 D_885229B0[];
 
 // Per-slot animation setup for the box slots in D_885229B0. State 0 clears the enable bit
 // at +0x29, states 1 and 2 reset the scale fields and place the slot at x = slot index *
@@ -405,7 +405,6 @@ void func_88505038(void *arg0, s32 arg1) {
 }
 
 extern f32 D_80088E50[];
-extern s32 MathUtil_Random16(void);
 // Bob/sway animation of one slot: unk_00C and unk_018 follow the sine of phase unk_012, the
 // scales unk_020/unk_024 follow phase unk_014; the slot after D_88523009 moves at double
 // amplitude. D_8850D2C2[index] is the per-slot phase step. Same body as Pokemon Stadium 1
@@ -439,7 +438,6 @@ void func_88505264(unk_D_885229B0 *arg0) {
     arg0->unk_014 += var_a3 + ((MathUtil_Random16() & 0xF) * 16);
 }
 
-extern void func_88505038(void *arg0, s32 arg1);
 void func_885053E8(void *arg0) {
     s16 value;
     *(s16 *)((u8 *)arg0 + 0x16) = *(s16 *)((u8 *)arg0 + 0x16) - 1;
@@ -454,7 +452,6 @@ void func_88505440(unk_D_885229B0 *arg0) {
     func_88505264(arg0);
 }
 
-extern void func_88505038(void *arg0, s32 arg1);
 void func_88505460(void *arg0) {
     s16 value;
     *(s16 *)((u8 *)arg0 + 0x16) = *(s16 *)((u8 *)arg0 + 0x16) - 1;
@@ -550,7 +547,6 @@ void func_885055A0(void) {
 }
 /* mkdraft:func_885055A0 end */
 
-extern void func_80057944(u8);
 void func_88505718(void) {
     s32 i;
 
@@ -576,12 +572,7 @@ void func_885057BC(void) {
 }
 
 /* mkdraft:func_885057F4 begin */
-extern void func_800226C0(s32);
-extern void func_880002F4(u8 *arg0, s16 arg1);
-extern void func_88004990(u8 slot, u8 amount);
 extern void *D_80087200;
-extern unk_D_885229B0 D_885229B0[];
-extern s32 D_880068B8;
 // Menu handler for the trade-machine slot list: D_80087200 controller press word bits 0x8000
 // (confirm) and 0x4000 (confirm with reset of the selected slot) move D_8852300A to 1 and play
 // slot sound 3; bits 0x800/0x400 step D_8852300A down/up by one within 0..1. current keeps the
@@ -634,11 +625,7 @@ void func_885057F4(void) {
 }
 /* mkdraft:func_885057F4 end */
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32 arg0, s32 arg1);
-extern s32 func_8004C874(s32 arg0, s32 arg1);
 extern void func_80048E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern void func_800499EC(void);
 extern s32 D_8800687C;
 void func_885059B8(void) {
     s32 i;
@@ -673,14 +660,7 @@ void func_88505A7C(void) {
 
 /* mkdraft:func_88505B58 begin */
 extern void LabPC_OpenMessageDialog();
-extern void func_800226C0(s32);
-extern void func_80057908(u8 arg0);
-extern void func_88004990(u8 slot, u8 amount);
 extern void *D_80087200;
-extern unk_D_885229B0 D_885229B0[];
-extern s32 D_880068B8;
-extern s32 func_8004C874(s32, s32);
-extern void func_88505038(void*, s32);
 
 
 void func_88505B58(void)
@@ -803,7 +783,6 @@ void func_88505B58(void)
 }
 /* mkdraft:func_88505B58 end */
 
-extern void func_88505A7C();
 
 void func_88505E9C(void) {
     (*(s16 *)((u8 *)(&D_885229A8) + (4))) = (s16) ((*(s16 *)((u8 *)(&D_885229A8) + (4))) - 1);
@@ -830,8 +809,6 @@ void func_88505E9C(void) {
 // Score 0 in the GS decomp tree (build/pokestadiumgs-us.z64: OK); the
 // formatting constraints that hold the match are annotated below.
 extern u8 D_8850D678[];
-extern void func_88505038(void *arg0, s32 arg1);
-extern void func_88505B58(void);
 
 /* mkdraft:func_88505EDC begin */
 
@@ -883,13 +860,8 @@ extern Gfx *D_800D0510;
 extern u8 D_80094DB8[];
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_8004972C(s32, s32, s32, s32);
 extern s32 Envelope_Advance(void *);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_8003C6B8(s32);
-extern void func_88504AF0(s16 x, s16 y);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
 // line from D_8850D678, and the two player-name rows selected by D_8852300C.
 #define MENU_STATE (*(s32 *)&D_885229A8)
@@ -1003,11 +975,8 @@ void func_88506018(void) {
     }
 }
 
-extern void *Util_Malloc(s32);
 extern u8 D_8800ED50;
-extern void func_88505EDC(void);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_80001FF0(void);
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 extern u8 D_88000E4C;
 extern s32 D_880068B4;

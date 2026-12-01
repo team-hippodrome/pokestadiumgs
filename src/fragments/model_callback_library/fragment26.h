@@ -361,4 +361,15 @@ void func_81005FE0(u8 *arg0, s32 arg1);
 void func_81005FF8(u8 *arg0, s32 arg1);
 void func_8100600C(u8 *arg0, s32 arg1);
 
+
+Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* addresses, s32 index);
+void DisplayList_BuildTwoSegmentChain(Gfx* gfx, u32* addresses);
+void DisplayList_BuildConditionalSegment(Gfx* gfx, u32* addresses);
+void func_81003E60(Func81003E60State *arg0);
+Gfx * Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot, void *raw_resources, s16 legacy_slot);
+
+
+extern Func81003E60StateRetry *D_81006780;
+extern Func81003ECCHeaderRetry *D_8100678C;
+
 #endif // _FRAGMENT26_H_

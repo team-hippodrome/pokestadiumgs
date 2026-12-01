@@ -29,4 +29,7 @@ void RoomDecor_RestoreSavedView_fragment87(u8 slot);
 void RoomDecor_SetByCategory_fragment87(u8 slot, u8 category, u8 decoration);
 void func_81B00F78(u8 arg0);
 
+
+void RoomDecor_RebuildObjects_fragment87(u8 slot);
+
 #endif // _FRAGMENT87_H_

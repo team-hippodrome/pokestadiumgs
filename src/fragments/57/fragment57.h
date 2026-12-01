@@ -114,4 +114,7 @@ void func_83306D0C_padding(void);
 void func_833078C4(void);
 s32 func_8330853C(s32 arg0, u8 *arg1);
 
+
+extern s32 D_83308E84[6];
+
 #endif // _FRAGMENT57_H_

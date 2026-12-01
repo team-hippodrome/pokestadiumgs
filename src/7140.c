@@ -1,8 +1,8 @@
 #include "global.h"
 #include "7140.h"
-
-
 extern void _bzero(void *, s32);
+
+
 
 OSPiHandle *func_80006540(void) {
     static OSPiHandle sramHandle;
@@ -25,8 +25,6 @@ OSPiHandle *func_80006540(void) {
 }
 s32 Storage_ReadSram(void *arg0) {
     struct Func800065DCState { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     struct Func800065DCState *p = (struct Func800065DCState *)arg0;
@@ -44,8 +42,6 @@ s32 Storage_ReadSram(void *arg0) {
 
 s32 func_80006664(void *arg0) {
     struct Func80006664State { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     struct Func80006664State *p = (struct Func80006664State *)arg0;
@@ -63,8 +59,6 @@ s32 func_80006664(void *arg0) {
 
 s32 func_800066EC(void *arg0, s32 arg1) {
     struct Func800066ECState { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     struct Func800066ECState *p = (struct Func800066ECState *)arg0;
@@ -82,8 +76,6 @@ s32 func_800066EC(void *arg0, s32 arg1) {
 
 s32 func_80006778(void *arg0) {
     struct Func80006778State { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     OSPiHandle *handle;
     struct Func80006778State *p = (struct Func80006778State *)arg0;
@@ -100,8 +92,6 @@ s32 func_80006778(void *arg0) {
 }
 
 s32 Storage_ReadFlashArray(u8 *arg0) {
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     osInvalDCache(*(void **)(arg0 + 0x20), 0x80);
     osFlashReadArray(&msg, 0, *(s32 *)(arg0 + 0x1C), *(void **)(arg0 + 0x20), 1, &D_800D0474);
@@ -111,8 +101,6 @@ s32 Storage_ReadFlashArray(u8 *arg0) {
 
 s32 Storage_StartFlashWriteBuffer(void *arg0) {
     struct Func80006870State { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
-    extern OSMesgQueue D_800D0474;
-    extern OSMesg D_800D0440;
     OSIoMesg msg;
     struct Func80006870State *p = (struct Func80006870State *)arg0;
     osFlashWriteBuffer(&msg, 0, p->vaddr, &D_800D0474);
@@ -122,7 +110,6 @@ s32 Storage_StartFlashWriteBuffer(void *arg0) {
 
 void func_800068C4(void *arg0) {
     struct unk_func_800068C4 { u8 unk0; u8 filler[0x27]; s32 unk28; };
-    extern OSMesgQueue D_800D045C;
     struct unk_func_800068C4 *req;
     OSMesg result;
 
@@ -159,8 +146,6 @@ void func_800068C4(void *arg0) {
         Util_Free(req);
     }
 }
-extern OSMesgQueue D_800D045C;
-extern OSMesgQueue D_800D0474;
 void rsp_init(void) {
     osCreateMesgQueue(&D_800D0474, &D_800D043C, 1);
     osCreateMesgQueue(&D_800D045C, &D_800D03FC, 0x10);
@@ -170,7 +155,6 @@ void rsp_init(void) {
 }
 
 void Dma_QueueRequestMessage(void *arg0, s32 arg1) {
-    extern OSMesgQueue D_800D045C;
     if (arg1 == 1) {
         osJamMesg(&D_800D045C, arg0, OS_MESG_BLOCK);
         return;
@@ -227,7 +211,6 @@ s32 Storage_QueueSramTransfer(s32 arg0, void* arg1, s32 arg2, s32 arg3, s32 arg4
     return temp_v0 == NULL;
 }
 
-extern void Dma_QueueRequestMessage(void *, s32);
 s32 Storage_QueueFlashTransfer(s32 arg0, s32 arg1, s16 arg2, void *arg3, s32 arg4) {
     Req *p = Util_Malloc(0x2C);
     if (p != NULL) {

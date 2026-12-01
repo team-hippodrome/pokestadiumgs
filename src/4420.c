@@ -452,11 +452,9 @@ void func_800045E0(void *base_addr, u32 addr) {
     }
 }
 
-extern u8 *func_800042C0(u8 *, u8 *, s32, s32);
 extern s32 MainPool_GetAllocationSize(u8 *);
 extern void Memmap_SetSegmentMap(s32, u8 *, s32);
 extern void main_pool_set_func(u8 *, s32, void *);
-extern void func_800045E0(void *, u32);
 u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3) {
     u8 *vaddr = func_800042C0(rom_start, rom_end, arg3, 0);
     if (vaddr != NULL && id > 0) {
@@ -608,7 +606,6 @@ void func_800049B8(void) {
 
 struct S1_BinArchive;
 struct S1_BinArchiveFile4420;
-extern u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
 u8 *func_800049D8(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_BinArchiveFile4420 *arg2) {
     UNUSED s32 pad;
     u8 *start;

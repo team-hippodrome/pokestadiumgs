@@ -1,13 +1,14 @@
 #include "global.h"
 #include "fragment31.h"
+#include "3A00.h"
+#include "615D0.h"
+#include "641E0.h"
+#include "71E10.h"
+#include "728D0.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
 
-extern s32 func_8821BA34(u16, void *);
 
-extern u8 func_8006397C(u8), func_800639C0(u8);
 extern s32 func_80064474(u8, u16);
-extern s32 func_8006456C(s32), func_80063754(s32);
-extern s32 func_80071CD0(s32, s32);
-extern s32 func_88000770(u8 *);
 extern u8 D_88234761;
 extern u16 D_88234758;
 // Nonzero bytes collected by func_88224688 from its four input slots.
@@ -29,8 +30,6 @@ void func_8821B3E0(void) {
     }
 }
 
-extern s32 D_88234778;
-extern s32 D_8823477C;
 void func_8821B438(void) {
     func_8821B3E0();
     D_88234778 = 0;
@@ -39,12 +38,8 @@ void func_8821B438(void) {
 
 extern u16 D_88234758; extern s32 D_88234778; s32 func_8821B468(void) { s32 result = 0; if (D_88234758 == 0) { if (D_88234778 == 0) result = 1; } return result; }
 
-extern s32 func_8800005C(void);
-extern s32 func_880007B0(u8 *);
-extern s32 func_8006461C(s32);
 extern s16 D_882345F0;
 extern u8 (*D_88A01C38)[96];
-extern u16 D_88234744;
 extern u8 * D_88234750;
 // Collect eligible 96-byte records and optionally update the one-time byte-40 marker.
 //@src/fragments/29/fragment29_166060.c
@@ -75,7 +70,6 @@ void StorageList_BuildPointers(s32 detect_marker) {
 }
 
 struct MemPool3A00;
-extern void *mem_pool_alloc(struct MemPool3A00 *, s32);
 typedef struct {
     s32 references[3];
     u8 count;
@@ -84,11 +78,6 @@ typedef struct {
 } EntryCache186690;
 extern EntryCache186690 *D_882347C4;
 extern u8 *D_882345F4;
-extern u32 D_882347B4;
-extern s32 func_800718B8(s32);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_80062304(u8 *);
 
 extern u8 D_882347B8[];
 extern void func_8821B498(s32 arg0);
@@ -324,17 +313,9 @@ u16 StorageList_FilterPointers(u16 filter, u16 count) {
     return count;
 }
 
-extern u16 StorageList_FilterPointers(u16, u16);
-extern u32 func_8821B9EC(s32);
-extern void StorageList_BuildPointers(s32);
 extern void func_8821B714(s32, s32);
-extern void func_88001C24(void *, u16, u8);
-extern void func_88001D0C(void *);
 extern u8 *D_882345F4;
-extern u16 D_88234744;
 extern u16 D_88234758;
-extern s32 D_88234778;
-extern s32 D_8823477C;
 
 
 s32 func_8821C0B0(void) {

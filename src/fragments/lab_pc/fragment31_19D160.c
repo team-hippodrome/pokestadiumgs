@@ -1,17 +1,22 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+extern void _bzero(void *, s32);
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_88229EE0(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
-extern void Util_Free(s32);
 extern s32 D_880068B4;
 
 void func_88229F08(void) {
@@ -20,7 +25,6 @@ void func_88229F08(void) {
     Util_Free(D_882348D0);
 }
 
-extern void func_88004990(u8, u8);
 void func_88229F44(void) {
     s32 offset;
 
@@ -30,11 +34,7 @@ void func_88229F44(void) {
     D_880068B8 = 1;
 }
 
-extern void func_800226C0(s32);
-extern void func_8821B980(u16, s32);
 extern void func_8821C0B0(void);
-extern void func_8800225C(void *, s16, s16);
-extern void func_88002720(s16 *, u16, void *);
 // The record cache declared as EntryCache186690 in fragment31_189760.c: three
 // reference handles, the deck-entry count at 0xC, then 0x44-byte entries. Here the
 // state at D_882348D0 + 0x50 selects a references[] handle and the cursor at
@@ -123,12 +123,6 @@ s32 func_88229FB0(void) {
 
 /* mkdraft:func_8822A2B4 begin */
 extern void func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8004989C(s32);
-extern void func_800498C4(void);
-extern void func_8004B314(s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, s32);
 extern void func_8821D930(s32);
 extern s32 D_8800687C;
@@ -186,13 +180,10 @@ extern u8 D_88000E4C[];
 extern u8 D_8800ED50[];
 extern u8 D_88234758[];
 extern u8 *D_882347C4;
-extern void *Util_Malloc(s32 arg0);
-extern void _bzero(void *, s32);
 extern s32 func_80049290(s32 font, s32 flags, s32 text);
 extern s32 func_88002958();
 extern s32 func_88002AA8();
 extern s32 func_88004804();
-extern s32 func_88229FB0();
 
 
 void func_8822A534(void) {

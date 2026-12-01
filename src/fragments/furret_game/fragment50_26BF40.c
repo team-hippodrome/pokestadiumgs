@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment50.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragments/minigame_physics_support/fragment65.h"
 
 
 /* The first 24 bytes of the per-player model metadata. */
@@ -14,7 +16,6 @@ extern s32 ModelAnim_IsFinished(u8 *);
 extern s32 func_8003EC54(u8 *);
 extern void func_87F02684(s32);
 extern s32 func_8620581C(s32, u8 *, u8 *);
-extern void func_87C03B60(u8 *, f32 *, f32 *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_HasCrossedFrame(u8 *, s16);
@@ -117,7 +118,6 @@ void SceneMotion_RemoveInwardVelocity(u8 *object, f32 *normal) {
 }
 
 /* mkdraft:func_8620581C begin */
-extern f32 func_87D005E8(f32 *, f32 *, f32 *);
 
 extern SceneDirectionChoice D_86208F28[5];
 
@@ -426,11 +426,9 @@ void SceneModel_InitPlayers(void) {
 }
 
 #include "color_adjustment.h"
-extern void *MainPool_AllocState(s32, s32);
-extern s32 main_pool_get_available(void);
-extern void MainPool_FinalizeAllocation(void *);
-extern void *MainPool_AllocAligned(void *, u32, s32);
-extern void func_8004DDF4(s32);
+#include "3A00.h"
+#include "3280.h"
+#include "4CC20.h"
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
 extern s32 func_8004DFEC(void *, s32, ColorAdjustment);

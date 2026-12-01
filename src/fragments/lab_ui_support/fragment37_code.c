@@ -1,19 +1,25 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment37.h"
+#include "3E40.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "43700.h"
+#include "3280.h"
+#include "63CF0.h"
+#include "4C2E0.h"
+#include "36300.h"
 
 
-extern void main_pool_push_state(s32);
-extern void *Util_Malloc(s32);
-extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
 extern void func_88004FF0(s32);
 extern void func_8004C4B0(s32);
 extern void *D_80128C64;
-extern void *ModelPreview_Create(void *, s32, s32);
-extern void func_80042D74(void *, void *);
 extern void func_88005714(void);
-extern s32 func_80001FF0(void);
 void func_88800020(void) {
 
     main_pool_push_state(0x504D494E);
@@ -50,8 +56,6 @@ void func_88800020(void) {
     }
 }
 
-extern void Util_Free(void *);
-extern void main_pool_pop_state(s32);
 void func_888002DC(void) {
     Util_Free(D_88804050);
     main_pool_pop_state(0x504D494E);
@@ -102,9 +106,6 @@ void func_888003CC(void) {
 }
 
 /* mkdraft:func_888003EC begin */
-extern s16 D_8800EF58;
-extern void func_800226C0(s32);
-extern s32 func_8880030C(void);
 extern void func_88004990(u8, u8);
 extern void func_88002720(s16 *, u16, u8 *);
 
@@ -222,22 +223,10 @@ void func_888003EC(void)
 struct Color88800DC0;
 extern u8 *D_8800687C;
 extern u8 D_88005FA0[];
-extern s16 D_8800EF58;
 extern struct Color88800DC0 *func_88000510(struct Color88800DC0 *, s8);
 extern void func_880006E0(struct Color88800DC0 *);
 extern void func_880006BC(void *);
-extern const char *func_8004C874(s32, s32);
-extern const char *func_80062CE0(u8);
-extern u8 func_80062D98(u8);
-extern u8 func_80062D5C(u8);
-extern u8 func_80062DD4(u8);
-extern s8 *func_80063270(u8);
 extern s8 *func_80049290(s32, s8, s8 *);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800498C4(void);
-extern void func_8004989C(s32);
-extern void func_800499EC(void);
-extern void func_800496A4(s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 
 // Draws the move summary panel: the move name (func_8004C874 table 0x26), a 0..100
@@ -303,9 +292,7 @@ void func_88800714(void) {
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
-extern void func_800226C0(s32);
 extern u8 D_8800ED50[];
-extern void func_888003EC(void);
 void func_88800A30(void) {
     s32 result;
 
@@ -317,7 +304,6 @@ void func_88800A30(void) {
     func_800226C0(*(s32 *)(D_88804050 + 0x354));
 }
 
-extern s32 func_80001FF0(void);
 extern void func_880002F4(u8 *, s16);
 void func_88800B24(void) {
     ((s8 *)D_88804050)[0x27] = -1;
@@ -332,7 +318,6 @@ void func_88800B24(void) {
     }
 }
 
-extern u8 func_80062EB0(u8, u8);
 extern void func_88000FC4(s32, s32, s32, s32, s16, s16);
 void func_88800D34(s8 slot) {
     // Byte arrays indexed by move slot: move IDs at +2, PP bytes at +0x18 (low 6 bits = current PP).
@@ -345,10 +330,6 @@ void func_88800D34(s8 slot) {
 extern u8 *D_8800687C;
 extern Color88800DC0 *func_88000510(Color88800DC0 *, s8);
 extern void func_880006E0(Color88800DC0 *);
-extern u8 func_80062D98(u8);
-extern const char *func_80062CE0(u8);
-extern const char *func_8004C874(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 void func_88800DC0(s8 index, u8 alpha) {
     u8 move;
@@ -367,9 +348,6 @@ void func_88800DC0(s8 index, u8 alpha) {
     func_80048E30(D_8800687C, 0x87, index * 27 + 0x100, move == 252 ? func_8004C874(0x26, 0x2A) : func_80062CE0(move), 1);
 }
 
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 func_8004D1FC(u8 *arg0);
-extern u8 func_80062D98(u8);
 void func_88800EC8(s8 arg0) {
     u8 value;
     void *ptr;
@@ -414,9 +392,7 @@ void func_88800EC8(s8 arg0) {
         0, 0, 1024, 1024, 0);
 }
 
-extern void func_800496A4(s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern s32 func_8004B7A4(s32);
 extern u8 *D_8800687C;
 void func_888010B0(void) {
     func_800496A4(4, 1);
@@ -544,26 +520,19 @@ extern u8 D_80094DE0[];
 extern u8 D_80094E00[];
 extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
 extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
-extern s32 func_80043678(s32);
 extern void func_800088DC(void);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_80006F70(Gfx **, s32, s32, s32, s32);
 extern s32 func_8004CA10(u8 *);
 extern void func_88002BA0(s32, s32, s32);
-extern void func_8004D334(s32, s32);
-extern void func_8004D40C(s32);
 extern s32 func_88005CC0(s32, s8 *);
-extern void func_8004D27C(u8 *, s32, s32);
 extern void func_88002EC0(s32, s32, s32, s32, s32);
 extern void func_88002CB8(s32, s32, s32, s32);
 extern u8 func_8006461C(u8);
 extern s32 Envelope_Advance(u8 *);
-extern void *Color_SetRGB(void *, u8, u8, u8);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_880008B0(s32, s32, s32);
 extern s32 func_8006397C(u8);
 extern s32 func_800639C0(u8);
-extern void func_80049064(s32, s32, s32, const char *);
 extern const char *func_800646C8(u16, u8);
 extern void func_88000308(u8 *, s16);
 extern s32 func_8006456C(u16);
@@ -571,8 +540,6 @@ extern s32 func_80063754(u8);
 extern s32 func_8006483C(u8 *);
 extern void func_88005F08(void);
 extern void func_880015F4(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8004B314(s32, s32, s32, s32);
 extern s32 func_8800335C(void);
 
 #define DU8(o) (D_88804050[o])
@@ -942,7 +909,6 @@ extern s32 func_88002958(u8 **, u16, s32, s16);
 
 void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void), void (*close)(void), void *swap, u8 arg6, u8 arg7) {
     extern void func_88005048(void);
-    extern void func_80042F94(void *, void *);
     s32 i;
     s32 value;
     s32 message;

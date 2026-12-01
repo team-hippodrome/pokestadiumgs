@@ -1,9 +1,9 @@
 #include "global.h"
 #include "fragment31.h"
+#include "3E40.h"
 
 
 extern s32 D_882345F4;
-extern s32 D_880068B8;
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -38,7 +38,6 @@ void func_8822B580(s32 arg0) {
 }
 extern void Input_SetRepeatController(s32);
 extern s32 D_80087200;
-extern s32 D_880068B8;
 
 void func_8822B614(void) {
     Input_SetRepeatController(D_80087200);
@@ -137,7 +136,6 @@ extern s32 *func_800635E0(u8);
 extern s32 func_8004C54C(s32, s32);
 extern void *func_8004C874(s32, s32);
 extern void func_88001900(void);
-extern void Util_Free(s32);
 
 void func_8822B9EC(void) {
     if (*(s32 *)(D_88234910 + 400) != 0) {
@@ -276,7 +274,6 @@ extern u8 D_88233910[], D_88233914[], D_8823391C[];
 
 extern u8 D_8800686D[], D_8800ED50[];
 
-extern void *Util_Malloc(s32);
 
 extern void _bzero(void *, s32);
 

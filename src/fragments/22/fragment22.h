@@ -142,4 +142,16 @@ void func_82702DF8(void *record, s32 selected);
 void func_82702E78(void *record);
 s32 func_82703188(void);
 
+
+void func_827000B8(void);
+s32 func_82700998(s32 state);
+void * func_82700E70(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+void func_82701300(void *arg0, u8 *arg1, s32 arg2);
+s32 func_827015A4(s32 arg0, s32 arg1);
+void func_82702954(void *record, s32 selected);
+void func_82702A2C(void *arg0, s32 arg1);
+
+
+extern Fragment22ModelPreview *D_827031C4;
+
 #endif // _FRAGMENT22_H_

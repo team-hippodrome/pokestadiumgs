@@ -1,17 +1,27 @@
 #include "global.h"
 #include "fragment21.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "36220.h"
+#include "517E0.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
+#include "3280.h"
+#include "3A00.h"
+#include "8470.h"
+extern void _bzero(void *, s32);
 
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
-extern s32 D_82508F80;
 extern f32 D_80088E50[];
 extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_82502120(void *, void *, s32, s32, s32);
 extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 s32 func_825001F8(s32 arg0, void *arg1);
 #ifndef ROUND_MAX
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -72,7 +82,6 @@ extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 s32 func_82500D68(s32 arg0, u8 *arg1) {
     s32 pad0; // FAKE
     s32 index;
@@ -201,11 +210,6 @@ s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)
 
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
-extern s32 main_pool_get_available(void);
-extern void *MainPool_AllocState(s32, s32);
-extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
-extern void *func_8005049C(void *, s32);
 extern void func_8004E308(void *, void *, s32);
 void func_825012B4(void) {
     u8 *cfg;
@@ -437,9 +441,6 @@ void func_82501754(u16 *arg0) {
     }
 }
 
-extern void func_800226C0(s32);
-extern s32 func_8250865C(void);
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
 void func_82501814(u16 *arg0_) {
     static s16 D_825087C0 = 0x1E;
     static s16 D_825087C4 = 0xA;
@@ -558,9 +559,7 @@ void func_82501CDC(void *arg0) {
 }
 
 
-extern void func_800226C0(s32);
 extern void func_800225C4(s32);
-extern s32 func_80001FF0(void);
 extern void func_82508620(void);
 
 void func_82501D18(Fragment21Fade *fade) {
@@ -653,8 +652,6 @@ void func_8250202C(void) {
 }
 
 extern void func_8250850C(void);
-extern s32 func_8250865C(void);
-extern void func_800503A4(s32);
 void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { func_8250850C(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
 
 
@@ -793,10 +790,7 @@ void func_82502528(void) {
 extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
 extern void *func_8004C874(s32, s32);
-extern void func_80049C70(s32 *, s32 *, void *);
 extern s32 func_8004E0F0(s32, s32, s32);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
 
 
 void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) {
@@ -849,9 +843,6 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
 // loaded data. IDO shares one lui across the three stores, so the record is
 // defined here and pinned by datamig_bss.ld.
 extern s32 BinArchive_Open(s32, s32, s32, s32);
-extern s32 func_800356CC(s32);
-extern void func_80055EF0(void *, s32);
-extern void _bzero(void *, s32);
 void func_82502854(s32 arg0) {
     static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08 = { 0 };
     s32 enabled;
@@ -1094,19 +1085,10 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
 
 extern void func_82500780();
 extern s32 func_8004D690(s32);
-extern void func_800226C0(s32);
 extern void func_8004C8C0(s32);
 extern void func_800355E4(s32);
-extern s32 func_82502DDC(void *, s32, u16);
-extern s32 func_82502E20(void *, s32, s32);
-extern s32 func_82502E60(s32, s32, s32, void *, u16);
-extern s32 func_82501490(s32, s32, void *, u8, s32);
-extern void func_817000A4(void);
-extern void func_81700974(s32, s32, s32, s32, void *, void *, void *, s32);
-extern void func_81700C70(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void *func_8004C874(s32, s32);
-extern s32 func_8004EB58(s32, s32);
 void func_82502EBC(s32 arg0, s32 arg1) {
     static struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; } D_82508F70;
     s32 res;
@@ -1318,8 +1300,6 @@ void func_82503748(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void func_82502120();
-extern void func_80046634();
 void func_82503750(void) {
     s32 pad[2];
     Color_RGBA8 prim;
@@ -1332,13 +1312,6 @@ void func_82503750(void) {
     func_80046634(D_82508D00);
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_800503A4(s32);
-extern void func_81700908();
-extern void func_825020A8();
-extern void func_82503750();
-extern void func_8250771C();
 s32 func_8250865C();
 
 void func_82503840(void) {
@@ -1374,12 +1347,6 @@ s32 func_82503954(s32 arg0) {
     return result;
 }
 
-extern s32 func_82503954(s32);
-extern s32 func_82501490(s32, s32, void *, u8, s32);
-extern s32 Fragment21_SetRecordColorTransition(s32, void *, s16, s16, s16, s16, s32);
-extern void func_800226C0(s32);
-extern void func_825015D8(u16);
-extern s32 func_80001FF0(void);
 extern void func_800225C4(s32);
 s32 func_82503988(void) {
     s32 ret;

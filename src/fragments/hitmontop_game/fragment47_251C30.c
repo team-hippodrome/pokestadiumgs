@@ -105,7 +105,6 @@ extern u8 D_8600DF00[];
 extern u8 D_8600DF18[];
 extern u8 D_8600DF20[];
 extern u8 D_8600E0DC[];
-extern u8 D_87F0FB30[];
 extern u8 D_8600E100[];
 extern u8 D_8600DED8[];
 extern u8 D_8600DEE0[];
@@ -185,10 +184,9 @@ void func_8600BA50(void) {
 }
 
 #include "color_adjustment.h"
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
-extern s32 func_8004DDF4(s32);
+#include "3A00.h"
+#include "4CC20.h"
+#include "3280.h"
 extern void *func_8004DFEC(s32, s32, ColorAdjustment);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
 void func_8600CD10(void **arg0, s32 arg1) {

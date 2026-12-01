@@ -1,5 +1,11 @@
 #include "global.h"
 #include "728D0.h"
+#include "615D0.h"
+#include "638E0.h"
+#include "C180.h"
+#include "4C2E0.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 
 s32 func_80071CD0(s32 arg0, s32 arg1) {
@@ -46,7 +52,6 @@ void func_80071D98(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_80071DD8 begin */
-extern s32 func_8004B7A4(s32);
 
 void func_80071DD8(s32 arg0) {
     s32 i;
@@ -67,11 +72,6 @@ void func_80071DD8(s32 arg0) {
 }
 /* mkdraft:func_80071DD8 end */
 
-extern void _bzero(void *, s32);
-extern s32 func_80061B88(s32, s32);
-extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
-extern char *HAL_Strcpy(char *, const char *);
-extern u8 func_80062EB0(u8, u8);
 
 void func_80071E48(u8 *dst, u8 *src) {
     char *name;

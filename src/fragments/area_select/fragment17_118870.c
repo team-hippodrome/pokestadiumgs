@@ -1,11 +1,26 @@
 #include "global.h"
 #include "fragment17.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4EE50.h"
+#include "audio_cue_dispatch.h"
+#include "35D60.h"
+#include "38A00.h"
+#include "39C70.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "40600.h"
+#include "3280.h"
+#include "4F800.h"
+#include "4CC20.h"
+#include "7A50.h"
+extern void _bzero(u8 *, size_t);
 
 
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
 // func_8220AA54 initializes enabled in six consecutive 28-byte records.
-extern Fragment17ChoiceEntry D_8220DEF4[];
 // Loader-cleared transition record at 0x822106B0 (a .bss static, pinned in
 // datamig_bss.ld; +0x20/+0x22 are cleared by func_82208EB0). The scene's state machine
 // value is at +2 (also read as D_822106B2); func_82209360 sets the 0x14/0x18
@@ -25,101 +40,34 @@ typedef struct F17TransitionRecord {
 } F17TransitionRecord;
 static F17TransitionRecord sTransitionRecord;
 extern s16 D_822106CC, D_822106CE;
-extern void func_800226C0(s32);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800503A4(s32);
 
 
 extern Gfx *D_800D0510;
 // Declarations shared with fragment17_1162A0.c (one object before the split).
-extern Fragment17TextureRecord D_8220F290[];
-extern Fragment17TextureRecord D_8220F9D8[];
-extern Fragment17TextureRecord D_8220FFA8[];
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern f32 D_80087E50[];
-extern s32 D_8220DA0C;
 extern s32 StageContext_GetFadeMode(void);
 extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 extern s32 StageFade_StartFromTransparent(s32);
-extern s32 func_800071A4(s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D690(s32);
-extern s32 func_8004EB58(u8 *, s32);
-extern s32 func_8005049C(s32, s32);
 extern s32 func_80054E10(s32);
 extern s32 func_800562B8(s32);
-extern s32 func_82205A14(s32, void *);
-extern s32 func_82205A48(s32, void *);
-extern s32 func_82205A8C(s32, void *);
 extern s32 func_82205B00(s32, void *);
 extern s32 func_82205C14(s32, void *);
-extern s32 func_82205CE8(s32, void *);
-extern s32 func_82205D78(s32, void *);
-extern s32 func_82205E04(s32, void *);
-extern s32 func_822061A8(s32, void *);
-extern s32 func_82206304(s32, u8 *);
-extern s32 func_822064DC(s32, void *);
-extern s32 func_8220ADE0(s32);
-extern s32 main_pool_get_available(void);
 extern u32 func_800060E8(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern u8 D_8220EC28[];
-extern u8 func_80050518(u8);
 extern void *D_80087200;
-extern void *func_8004C874(s32, s32);
-extern void *process_geo_layout(struct S1_MemoryBlock *, void *);
 extern void BgStage_DrawFrame();
-extern void Font_DisableTwoCycleTexturing(void);
-extern void Font_EnableTwoCycleTexturing(void);
-extern void Geo_RenderRootNode(s32);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-extern void MainPool_FinalizeAllocation(struct S1_MemoryBlock *);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void StageContext_SetClearColor(u16);
-extern void _bzero(u8 *, size_t);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_80008648();
 extern void func_800225C4(s32);
-extern void func_80035424(s32);
-extern void func_80037E3C(void *, Fragment17NodeCallback, void *);
 extern void func_8003CD84(void);
-extern void func_8003F018(s32);
-extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80046634();
-extern void func_800468A0(s32 arg0);
-extern void func_800495BC(s32, s32, const char *);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_8004C8C0(s32);
 extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
-extern void func_8005053C(s32, u8 *);
-extern void func_80050578(s32, void *);
 extern void func_8005487C(u8 *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
-extern void func_82204430(s32);
-extern void func_82206854(s32, s32, s32);
 extern void func_822068E0(void);
-extern void func_822069A4();
-extern void func_82206A2C();
-extern void func_82206BA4(s32, s32, s32, s32, u8 *, s32, s32, s32, s32, s32);
-extern void func_82207714(s32);
-extern void func_822083C4();
-extern void func_82208954(s32);
-extern void func_8220AA54(s32, s32);
-extern void func_8220AD38(s32, void *);
-extern void func_8220AD70(s32, void *);
-extern void func_8220ADA8(s32, void *);
-extern void func_8220B478();
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
-extern void func_8220B984();
-extern void func_8220BF68(s32);
-extern void func_8220D560();
 s32 func_82208EB0(void *arg0) {
     F17TransitionRecord *rec = &sTransitionRecord;
     s32 idx = *(s32 *)((u8 *)arg0 + 0x14);
@@ -158,7 +106,6 @@ s32 func_82208EB0(void *arg0) {
     *(s32 *)((u8 *)arg0 + 0x16C) = func_8004C990(D_8220DEE0[idx][0], D_8220DEE0[idx][1]);
 }
 
-extern s16 D_822106D4;
 // Moves the menu selection (sTransitionRecord.unk_08) in direction arg0 and starts the
 // transition when it changes. Writing the record through a local pointer gives retail's
 // per-access `lui` (shared for the +2/+4 pair) instead of a hoisted base register.
@@ -304,7 +251,6 @@ void func_82209360(void) {
     }
 }
 
-extern s16 D_822106D4;
 // Idle animation and input for the transition menu: bobs the record's scale
 // (state[6]/unk_14), sways the cursor (unk_1C/1E by unk_20/22) and handles A/B
 // and the D-pad.
@@ -645,8 +591,6 @@ void func_8220A1C4(s32 texture) {
     }
 }
 
-extern void GeoRender_ApplyMaterialState();
-extern void func_8220A1C4(s32);
 s32 func_8220A5BC(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5) && (D_82210844 != 0)) {
         func_8220A1C4(D_82210844);
@@ -719,7 +663,6 @@ void func_8220A608(s32 texture) {
     }
 }
 
-extern void func_8220A608(s32);
 s32 func_8220AA08(s32 arg0, s32 arg1) {
     if ((arg0 != 0) && (arg0 == 5) && (D_822109B4 != 0)) {
         func_8220A608(D_822109B4);
@@ -784,7 +727,6 @@ s32 func_8220AC38(void) {
 }
 /* mkdraft:func_8220AC38 end */
 
-extern s16 D_822106D4;
 s32 func_8220AC64(void) {
     F17TransitionState *state = &sTransitionRecord.transition;
     s32 result = 0;

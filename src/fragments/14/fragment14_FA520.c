@@ -1,5 +1,18 @@
 #include "global.h"
 #include "fragment14.h"
+#include "8470.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "78D0.h"
+#include "36220.h"
+#include "71E10.h"
+#include "72720.h"
+#include "65820.h"
+#include "4420.h"
+#include "47580.h"
 
 // The empty record func_8130251C copies into the selection slots.
 const u8 D_813122A0[16] = { 0 };
@@ -9,16 +22,13 @@ const u8 D_813122A0[16] = { 0 };
 extern unk_D_81327800 D_81327800;
 
 
-extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void func_81302390(void *arg0) {
     func_81600A34(arg0, D_81331970, 0, 0, 0, 0x280, 0x1E0);
     func_81600A34(arg0, (u8 *)D_81331970 + 2, 0, 0, 0xF0, 0x280, 0xF0);
     func_81600A34(arg0, (u8 *)D_81331970 + 1, 1, 0, 0, 0x280, 0x46);
 }
 
-extern s32 func_81600DA8(void *, void *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
-extern void func_81700908(void);
 void func_81302438(void *arg0) {
     if (func_81600DA8(arg0, D_81327800.unk_A170)) {
         func_81600F0C(D_81327800.unk_A170, 0, 0, 640, 480);
@@ -36,14 +46,7 @@ void func_81302438(void *arg0) {
 
 
 extern void func_8000612C(void);
-extern s32 func_800356CC(s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
-extern s32 func_80071914(s32);
-extern s32 func_80071B20(s32, s32);
-extern s32 main_pool_get_available(void);
-extern void *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(void *);
-extern u8 *func_81600E28(void *, s32, s32);
 extern void func_81300830(void *, s32, u8 *, u8 *);
 extern void func_800355E4(s32);
 s32 func_8130251C() {
@@ -65,9 +68,7 @@ s32 func_8130251C() {
 }
 
 
-extern void BgStage_DrawFrame(void);
 extern void Fragment14_DrawSelectionState(void *, void *);
-extern void func_80008648(void);
 void func_81302634(void) {
     BgStage_DrawFrame();
     func_81302438(D_81331974);
@@ -76,7 +77,6 @@ void func_81302634(void) {
 }
 
 extern s32 func_8006CBB8(s32);
-extern void StageContext_SetClearColor(s32);
 void func_8130267C(u8 *arg0) {
     if (*(s16 *)(*(u8 **)(arg0 + 0x940) + 0x34) == 6) {
         s32 result = func_8006CBB8(*(u16 *)(arg0 + 0x952));
@@ -85,10 +85,7 @@ void func_8130267C(u8 *arg0) {
     }
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
-extern void func_81700D44(s32);
 extern s32 func_81300B50(void *);
 extern s32 D_81311D60;
 
@@ -160,13 +157,6 @@ s32 func_813026D0(s32 arg0) {
     return next_state;
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
-extern void func_816018CC(s32);
-extern void func_81600954(void *);
-extern void func_8170024C(void);
 extern void func_8130209C(u8 *, void *);
 extern void func_81600B30(void *);
 extern s32 func_813026D0(s32);
@@ -190,7 +180,6 @@ void func_81302854(void) {
     } while (state != 4);
 }
 
-extern s32 func_8004D690(s32);
 void Fragment14_PreloadSelectionResource(u8 *arg0) {
     u16 message;
     u8 *metadata = *(u8 **)(arg0 + 0x940);
@@ -225,23 +214,11 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
 }
 
 /* mkdraft:func_813029F0 begin */
-s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
-s32 Gfx_FreeDisplayListBuffers();
-s32 Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageLoader_WaitForRetrace();
 s32 _bzero(s32 *, s32);
 s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-s32 func_80008494();
-s32 func_80008514(s32);
-s32 func_80008574();
 s32 func_80008624();
-s32 func_80047588(s32, s32);
-s32 func_8004C09C(s32);
 s32 func_8004C398();
 s32 func_81302920(s32);
-s32 func_816031F4();
-s32 main_pool_pop_state(s32);
-s32 main_pool_push_state(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;

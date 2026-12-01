@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment31.h"
+#include "44E70.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
 
 
 extern u8 *D_88234564;
@@ -40,7 +42,6 @@ void func_88200134(u8 arg0, u8 arg1) {
     }
 }
 
-extern void func_88003FBC(void *);
 extern void func_88002CB8(s16, s16, u16, u16);
 
 void func_88200180(u8 arg0) {
@@ -54,7 +55,6 @@ void func_88200180(u8 arg0) {
 }
 
 /* mkdraft:func_882001E8 begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8004D1FC(u8 *);
 extern Gfx *D_800D0510;

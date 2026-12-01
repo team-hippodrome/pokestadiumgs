@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment79.h"
+#include "fragments/model_callback_library/fragment26.h"
+#include "3EA20.h"
+#include "3E40.h"
+#include "3280.h"
 
 void func_84100020(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x14) |= arg1;
@@ -51,7 +55,6 @@ s32 func_8410009C(u8 *arg0) {
     return result;
 }
 
-extern u8 *main_pool_alloc(s32 arg0, s32 arg1);
 void func_84100134(void) {
     D_8418C950 = main_pool_alloc(0xB6D0, 0);
     _bzero(D_8418C950, 0xB6D0);
@@ -182,9 +185,7 @@ void func_84100350(u8 *arg0) {
 }
 
 /* mkdraft:func_841003AC begin */
-extern void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 extern void func_84104818(s32 arg0);
-extern s32 func_8411E188(s8 arg0);
 extern u8 D_84190218[];
 extern s32 D_84193DD0;
 
@@ -298,7 +299,6 @@ s16 func_84100688(Func84100688Table *arg0, u32 arg1) {
     return arg0->count - 1;
 }
 
-extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 u8 *func_84100710(u8 *out, Func84100688Table **anim, s32 time) {
     s16 index;
     Func84100688Table *table;
@@ -325,7 +325,6 @@ u8 *func_84100710(u8 *out, Func84100688Table **anim, s32 time) {
     return out;
 }
 
-extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 u8 *func_84100874(u8 *out, Func84100688Table **anim, s32 time) {
     s16 index;
     Func84100688Table *table;
@@ -352,7 +351,6 @@ u8 *func_84100874(u8 *out, Func84100688Table **anim, s32 time) {
     return out;
 }
 
-extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 u8 *func_841009D8(u8 *out, Func84100688Table **anim, s32 time) {
     s16 index;
     Func84100688Table *table;
@@ -379,7 +377,6 @@ u8 *func_841009D8(u8 *out, Func84100688Table **anim, s32 time) {
     return out;
 }
 
-extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
 
 void func_84100B3C(u8 *arg0) {
     u32 mode;
@@ -574,7 +571,6 @@ void func_84100DE4(u8 *arg0) {
 }
 /* mkdraft:func_84100DE4 end */
 
-extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_84101084(Func84100688Table **arg0, u8 *arg1) {
     Func84100688Table *table;
     s16 index;
@@ -844,7 +840,6 @@ void func_84101AF4(u8 *arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_84101C00 begin */
-extern s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 
 // Samples the animation table pair at *arg1 and writes the record's size at 0x1C, which
 // func_84100174 initializes to 1.0f and func_84101AF4 multiplies into the scale at 0x18.
@@ -890,7 +885,6 @@ extern void fragment27_main(u32 *,u32);
 
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
 
-extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
 
 void func_84101D54(u8 *arg0) {
     f32 scale;
@@ -1123,7 +1117,6 @@ void func_841027B4(u8 *arg0) {
 
 extern s32 ParticleMath_LacksBits(void *arg0, s32 arg1);
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
-extern s32 ModelAnim_IsFinished(void *arg0);
 void func_8410291C(u8 *arg0) {
     u8 *state = *(u8 **)(arg0 + 0x10);
     if (*(u8 **)(arg0 + 0xC) == NULL) return;
@@ -1136,7 +1129,6 @@ void func_8410291C(u8 *arg0) {
     } else if (ModelAnim_IsFinished(*(u8 **)(arg0 + 0xC)) != 0) func_84100094(arg0);
 }
 
-extern void BattleAnim_GetPointAlongCameraRay(u8 *, f32);
 
 // Updates each active record (nonzero byte 0x98) of the 300 156-byte records at
 // D_8418C950 according to its mode byte at offset 0x7C.
@@ -1189,10 +1181,6 @@ void func_841029DC(void) {
     }
 }
 
-extern void func_841039AC(s16, s16, s16, f32);
-extern void func_841039F4(s16, s16, s16, f32);
-extern void func_841043AC(Vec3f, Vec3s, f32);
-extern void func_84104428(Vec3f, Vec3s, f32);
 extern void func_84104528(void *, Vec3f, f32);
 extern void func_84104590(void *, Vec3f, f32, s16);
 extern void func_84104668(void *, Vec3f, f32, s16);
@@ -1227,7 +1215,6 @@ void func_84102B3C(u8 *record, void *matrix, s32 type) {
 }
 
 extern s32 func_8411E164(s32);
-extern s32 func_8411EF64(s32);
 extern Gfx *D_800D0510;
 
 // Load the other player's color buffer as an RGBA16 texture.
@@ -1315,9 +1302,6 @@ void func_84102E84(u16 arg0, u8 *arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 *D_8418CA20[];
-extern void *func_80003240();
-extern void func_8100348C();
-extern void func_84102E84(u16, u8 *);
 void func_841031F4(u8 *record, void *arg1, s32 matrix) {
     s16 *id;
     u8 *entry;
@@ -1344,9 +1328,6 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
 }
 
 extern Gfx *D_800D0510;
-extern void *func_80003240();
-extern void func_8100348C();
-extern void func_84102E84(u16, u8 *);
 void func_841032F0(u8 *record, s32 matrix) {
     s32 pad[2]; // FAKE
     u8 *model;
@@ -1363,7 +1344,6 @@ void func_841032F0(u8 *record, s32 matrix) {
 }
 
 extern u8 *D_80094910;
-extern void func_841031F4(u8 *, void *, s32);
 void func_84103394(s32 arg0) {
     s32 i;
     s32 result;
@@ -1389,8 +1369,6 @@ void func_84103394(s32 arg0) {
     }
 }
 
-extern void func_841032F0(u8 *, s32);
-extern void func_841031F4(u8 *, void *, s32);
 void func_84103478(s32 arg0) {
     s32 mask = 0x100800;
     s32 i;

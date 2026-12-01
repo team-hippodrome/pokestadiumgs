@@ -1,11 +1,14 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment4.h"
+#include "47580.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "4CC20.h"
 
 
 // Named bits in the selection script's flag word at offset 16.
 
-extern u8 *func_818054D0(void *, u8);
 void WidgetResources_Release(s32 arg0) {
     u8 *entry;
 
@@ -31,7 +34,6 @@ void WidgetResources_Release(s32 arg0) {
     }
 }
 
-extern void func_8004C8C0(s32 arg0);
 void func_818047E0(s32 arg0) {
     s32 var_s0;
     s32 var_a1;
@@ -106,7 +108,6 @@ void WidgetState_Initialize(Fragment4StateView *state, s32 controller, s32 count
     WidgetDefinitions_Initialize(definitions, state);
 }
 
-extern void func_81804858(s32);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0) {
     func_81804858(*(s32 *)arg0);
 }
@@ -161,7 +162,6 @@ s32 WidgetResources_UseTransitionWeight(void *arg0, void *arg1) {
     return 1;
 }
 
-extern void func_800226C0(s32);
 extern Fragment4TransitionFlags D_81805C50;
 void WidgetState_RefreshTransitionStatus(void *arg0) {
     s16 screen[4];
@@ -259,8 +259,6 @@ void WidgetState_RefreshTransitionStatus(void *arg0) {
     state->unk_30 = changed;
 }
 
-extern void func_81600954(void *);
-extern void func_81600A34(void *, void *, s32, s32, s32, s32, s32);
 void WidgetState_Update(Fragment4StateView *state) {
     s32 done = 0;
     s32 result;
@@ -369,7 +367,6 @@ void WidgetState_Update(Fragment4StateView *state) {
 
 extern void func_81800A90(void);
 extern void func_81600B30(s32);
-extern s32 func_81600DA8(void *, void *);
 void WidgetDefinitions_Draw(Fragment4StateView *state) {
     Fragment4DrawResourceView *resource;
     Fragment4DefinitionView **list;
@@ -496,8 +493,6 @@ f32 func_818055E0(void *arg0, u8 *arg1) {
     return result;
 }
 
-extern void WidgetResources_DrawSelection(s32, s32, s32);
-extern void WidgetResources_DrawRecords(s32, s32, s32);
 
 void func_81805644(s32 arg0, s32 arg1, s32 arg2) {
     WidgetResources_DrawRecords(arg0, arg1, arg2);
@@ -526,9 +521,6 @@ void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_81802EA0(void *, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_8004972C(s32, s32, s32, s32);
 extern void func_81803558(u8 *, u8 *, f32, s32);
 extern void func_81803964(u8 *, u8 *, f32, s32);
 void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {

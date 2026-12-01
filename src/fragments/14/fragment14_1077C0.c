@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment14.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "585D0.h"
+#include "audio_cue_dispatch.h"
 
 // The three command lists D_813120E0's records point at.
 const s16 D_81312880[4] = { 96, 2, -1, 0 };
@@ -161,7 +165,6 @@ s32 func_8130F970(void *arg0, s32 arg1) {
 
 extern s32 func_81603404(s32, u8);
 extern s32 func_81603368(s32);
-extern void func_8005D9E0(s32, void *);
 void func_8130FA0C(u8 *arg0) {
     u8 status;
     s32 i;
@@ -254,7 +257,6 @@ void func_8130FC80(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 /* mkdraft:func_8130FC80 end */
 
 // The two 8-byte records func_8130FD10 copies into its object at 0x20 and 0x28.
-extern void func_800226C0(s32);
 void func_8130FD10(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, unk_D_8130FD10 *arg6,
                    unk_D_8130FD10 *arg7, s32 arg8, s32 arg9) {
     *(unk_D_8130FD10 *)(arg0 + 0x20) = *arg6;
@@ -464,7 +466,6 @@ s32 func_813102A4(u8 *arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:func_8131058C begin */
 extern u8 D_800CE060[];
-extern s32 func_813102A4(u8 *, s32, s32);
 
 
 s32 func_8131058C(u8 *arg0) {
@@ -578,12 +579,6 @@ extern void func_81604944(s32, s32, s32, s32, u8 *, u8 *);
 extern void func_81605D24(s32, s32, s32, s32, u8 *);
 extern void func_8160615C(s32, s32, s32, f32);
 extern void func_81605F94(s32, s32, s32, u8 *, f32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void *func_8004C874(s32, s32);
-extern void func_800499EC(void);
 void func_81310894(u8 *arg0, void *arg1) {
     s32 result = 0;
     u8 unusedColor[3] = { 0xFF, 0xFF, 0xFF }; // unused: retail copies the template and never reads it
@@ -661,15 +656,7 @@ extern void func_816048E0(s16, s16, s16, s16, f32);
 extern void func_816073A0(s16 *);
 extern void func_81603598(s16, s16, s32, s32, f32);
 extern void func_81608918(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_8004989C(s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void *func_8004C874(s32, s32);
 extern void func_8004C594(s32, s32);
-extern void *func_8004C8A0(void *, s32, s32, s32);
-extern void func_800499EC(void);
 extern const s16 D_81312898[70];
 #define R143 ((const s16 (*)[10])D_81312898)
 

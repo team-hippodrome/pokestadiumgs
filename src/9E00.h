@@ -26,4 +26,7 @@ void func_80009EB4(s32 arg0, s32 arg1, s32 arg2);
 void crash_screen_init(void);
 void crash_screen_printf_with_bg(s16 x, s16 y, const char* fmt, ...);
 
+
+void crash_screen_draw_glyph(s32 x, s32 y, s32 glyph);
+
 #endif // _9E00_H_

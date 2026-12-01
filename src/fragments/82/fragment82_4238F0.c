@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment82.h"
+#include "4AC10.h"
+#include "44E70.h"
+#include "fragments/lab_pc_support/fragment36.h"
+#include "641E0.h"
 
 
 /* Shared clipping rectangle, loaded as four halfwords by the draw traversal. */
@@ -111,7 +115,6 @@ void func_82D02DA8(void *arg0) {
 /* Clipped rectangle drawing with signed-halfword coordinates and increments.
  * The address-keyed declaration above preserves the legacy caller context. */
 //@src/44E70.c
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_82D02F78(s16 x, s16 y, u16 width, u16 height) {
     if (width >= 48 && height >= 48) {
@@ -237,7 +240,6 @@ void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
 }
 
 extern Gfx D_80094DE0[];
-extern void Ui_DrawAnimatedTextureMarker(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
@@ -247,10 +249,6 @@ extern void func_8004972C(s32, s32, s32, s32);
 extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
 extern u8 D_82D07310[], D_82D07318[], D_82D07320[], D_82D07324[];
 extern void func_800495BC(s32, s32, s32, s32);
-extern void func_8004B314(s32, s32, s32, s32);
-extern void func_8004B2CC(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_88701240(void);
-extern void func_8004AF18(s32, s32);
 extern s32 func_8004C594(s32, s32);
 extern void func_8004C8A0(u8 *, s32, s32, s32);
 extern void func_82D03BEC(s16, s16, u16);
@@ -459,7 +457,6 @@ skip:
 
 extern u16 D_82D23D98[2], D_82D23D9A;
 extern void func_8004989C(s32);
-extern void Ui_DrawAnimatedTextureMarker(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);
 extern void func_800498C4(void);
@@ -561,8 +558,6 @@ extern Gfx D_80094DE0[];
 extern Gfx D_80094E38[];
 extern void func_8004D878(void *, u16, s32);
 extern void func_8004D998(s32, s32, void *, s32, s32);
-extern s32 func_800647C8(s32);
-extern void func_8004B314(s32, s32, s32, s32);
 #define SCIS_RECT_G(pkt, ulx, uly, lrx, lry) \
 { \
     g = (Gfx *)(pkt); \

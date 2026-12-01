@@ -72,4 +72,17 @@ void func_88B052B0(u16 arg0);
 void func_88B05494(u16 arg0);
 void func_88B05650(s16 *arg0);
 
+
+void func_88B003B0(s32 arg0);
+void func_88B010A0(f32 arg0, s32 arg1);
+void func_88B01824(s32 x, s32 y, s32 width, s32 height);
+void func_88B01FE0(s32 arg0);
+void func_88B03B78(s32 arg0);
+s32 func_88B04380(u8 arg0);
+s32 func_88B048C4(void);
+s32 func_88B04A08(u16 arg0);
+s32 func_88B04ADC(u16 arg0);
+s32 func_88B04C38(u16 arg0);
+s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3);
+
 #endif // _FRAGMENT40_H_

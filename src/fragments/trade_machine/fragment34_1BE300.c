@@ -1,5 +1,17 @@
 #include "global.h"
 #include "fragment34.h"
+#include "47580.h"
+#include "3280.h"
+#include "3A00.h"
+#include "615D0.h"
+#include "dp_intro.h"
+#include "641E0.h"
+#include "44E70.h"
+#include "3E40.h"
+#include "fragments/lab_ui_support/fragment37.h"
+#include "36300.h"
+#include "35D40.h"
+#include "C180.h"
 
 
 extern u8 D_8850D6D8;
@@ -71,7 +83,6 @@ s8 func_88500E4C(void) {
 }
 
 extern void func_88004990(u8, s32);
-extern s32 D_880068B8;
 void func_88500E80(void) {
     *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 0) + 0x34) = 1;
     *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x34) = 1;
@@ -84,7 +95,6 @@ void func_88500EF4(void) {
     *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x30) = 0;
 }
 
-extern s32 func_80001FF0(void);
 extern void func_880002F4(u8 *, s16);
 void func_88500F08(void) {
     *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x30) = 1;
@@ -225,7 +235,6 @@ s32 func_88501380(void) {
 extern u8 D_8850D6D8;
 extern u8 *D_80087200;
 extern s32 fragment29_main(u8);
-extern s32 func_80063754(s32);
 extern void func_800226C0(s32, ...);
 extern u8 *func_88500CF0(u8);
 extern s32 func_8850130C(u8 *, s32, s32);
@@ -374,7 +383,6 @@ void func_88501570(void) {
 }
 
 extern Fragment34Entry D_8850D678[];
-extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern u8 D_80094E00[];
 extern u8 D_80094E38[];
 extern u8 D_80094DE0[];
@@ -389,7 +397,6 @@ extern s32 GbSave_GetRecordCapacity(s32);
 extern void func_88002C2C(u8, u8, u8);
 extern s32 func_8004D1FC(s32);
 extern s32 func_8004CA10(s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern void func_88000808(u8, s16, s16, s32, s32);
 extern s32 func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_88001144(s16, s16, s16, s16, s32);
@@ -401,17 +408,12 @@ extern s32 func_8004D19C(s16, s32, s32, s32, s32);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
 extern void func_8004D5B8(s32, s32, s32, char *, s32);
-extern void func_80044424(s16, s16, s16, s16, s16, s16, s16, s16, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
-extern void func_800498C4(void);
 extern u8 *func_88000308(Color_RGBA8 *, s16);
-extern void func_800496A4(s32, s32);
 extern void func_88000488(u8 *, s32);
 extern s32 func_80048E30(s32, s32, s32, u8 *, s32);
 extern s32 func_80064474(s32, s32);
 extern Gfx *D_800D0510;
-extern void func_800495F8(s32, s32, s32, char *, ...);
-extern void func_800499EC(void);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
 
@@ -739,9 +741,7 @@ void func_88501AE8(void) {
 
 extern s32 func_88504E94(u8);
 extern s32 fragment29_main(u8);
-extern s32 func_80063754(s32);
 extern s32 func_8004C990(s32, s32);
-extern void func_80047738(s32, s32, s32, s32);
 
 // Picks the value passed to func_88501274: 26 after clearing the word at
 // D_8850D6D0 + 0x84, or 25 after passing a value mapped from the byte
@@ -795,9 +795,6 @@ void func_88503644(void) {
 }
 
 extern s32 D_880068B4;
-extern void Util_Free(u8 *);
-extern void func_888002DC(void);
-extern void main_pool_pop_state(s32);
 void func_885037EC(void) {
     D_880068B4 = 1;
     Util_Free(D_8850D6D0);
@@ -806,22 +803,9 @@ void func_885037EC(void) {
 }
 
 extern Fragment34Node D_8800ED50[];
-extern void main_pool_push_state(s32);
-extern void func_88800020(void);
-extern void *Util_Malloc(s32);
 extern s32 GbSave_GetRecordCapacity(s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void *MainPool_AllocAligned(s32, s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_8004C8C0(s32);
-extern s32 func_8003514C(void);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern u8 Deck_ReadEntries(u8 *, s32, u8 *);
 extern void func_8005EE88(s32, s32, u8 *);
-extern void func_80062304(u8 *);
-extern void HAL_Strcpy(u8 *, s32);
-extern s32 func_80001FF0(void);
 extern void func_880024FC(u8 *, u8 *, u8, s32, s32, s32, s32, s32, s32);
 extern u8 *func_88000578(u8 *, u8);
 extern s32 func_88004804(s32, s32, s16, s32, s32, s32, s32, s32, s32, u8 *, u8 *, u8 *, u8 *, s32, s32);

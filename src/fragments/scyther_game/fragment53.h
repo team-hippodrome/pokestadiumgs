@@ -114,4 +114,22 @@ void func_86503B98_padding(void);
 void Fragment53_UpdateActorModelHeights(s32 arg0, void *arg1);
 s32 func_865046A8(s32 arg0, s32 arg1);
 
+
+void func_86506B2C(s32 arg0);
+void func_86506E78(s32 arg0, s32 arg1);
+s32 func_86509E54(s32 arg0);
+s32 func_86501280(void);
+void func_86502B88(void);
+void func_86502D80(s32 arg0);
+void func_86503178(s32 arg0);
+void func_865040E4(s32 arg0);
+
+
+extern s32 D_8650C49C[4];
+extern s32 D_8650D2EC[];
+extern s32 D_8650D2FC[];
+extern struct Fragment53Model D_8650E120[];
+extern struct Fragment53Model D_8650E6C0[];
+extern struct Fragment53ActorState D_86511698[];
+
 #endif // _FRAGMENT53_H_

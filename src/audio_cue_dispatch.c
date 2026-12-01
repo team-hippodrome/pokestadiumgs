@@ -1,11 +1,10 @@
 #include "229E0.h"
 #include "audio_cue_dispatch.h"
+#include "186C0.h"
+#include "25B20.h"
 
 
 extern u8 D_80090BAC;
-extern u32 func_800194A0(void);
-extern void func_80025294(s32, s32, s32);
-extern void func_800258F4(s32);
 void func_800226C0(u32 arg0) {
     s32 cue;
     union { u8 *bank; s32 stop_id; } scratch;

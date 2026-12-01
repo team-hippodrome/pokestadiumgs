@@ -1,12 +1,25 @@
 #include "global.h"
 #include "fragment22.h"
+#include "3280.h"
+#include "43700.h"
+#include "4CC20.h"
+#include "65820.h"
+#include "dp_intro.h"
+#include "39C70.h"
+#include "3FBE0.h"
+#include "40600.h"
+#include "3A00.h"
+#include "78D0.h"
+#include "517E0.h"
+#include "3EA20.h"
+#include "4420.h"
+#include "47580.h"
 
 
 /* Model preview record initialized by ModelPreview_Create. */
 //@src/43700.c
 
 
-extern s32 func_80001FF0(void);
 
 /* Shared by func_82700020 and func_827000B8. Defined in this file so that IDO's
  * assembler keeps one `lui $at` for adjacent field stores; the fragment loader
@@ -31,9 +44,7 @@ void func_82700020(void *arg0) {
 }
 
 /* mkdraft:func_827000B8 begin */
-extern Fragment22ModelPreview *D_827031C4;
 
-s32 ModelAnim_IsFinished(u8 *);
 s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
 s32 func_8003F2C4(void *, u8 *, s16);
 extern void *D_80087200;
@@ -227,23 +238,12 @@ void func_827005E4(u16 *arg0, u8 *arg1) {
 
 extern s32 D_827031B4;
 extern void func_827030D0(s32);
-extern Fragment22ModelPreview *D_827031C4;
 extern u8 D_827031CC[], D_8270321C[], D_82703340[], D_82703350[];
-extern s32 func_8004C09C(u32);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(u16);
 extern void func_827013F0(void *, void *);
 extern void PokeIcon_InitResourceArchives(void);
 extern void *PokeIcon_AllocLoadContext(u32);
-extern void *ModelPreview_Create(void *, s32, s32);
-extern s32 func_80042D54(u8 *, u16);
-extern s32 func_80042FBC(void *, s32);
 
-extern void ModelRenderer_InitDisplayRoots(void);
-extern s32 main_pool_get_available(void);
-extern void *MainPool_AllocState(s32, s32);
-extern void *process_geo_layout(void *, void *);
-extern void MainPool_FinalizeAllocation(void *);
 /* Camera prefix shared with the geometry renderer. */
 //@src/229E0.c
 
@@ -282,8 +282,6 @@ void func_82700604(void) {
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {
@@ -309,9 +307,7 @@ void func_82700788(void) {
     }
 }
 
-extern s32 func_80043678(void *);
 extern void BgStage_DrawFrame(void);
-extern void Geo_RenderRootNode(void *);
 extern void func_82702F70(void);
 extern void func_80008648(void);
 void func_82700924(void) {
@@ -386,10 +382,7 @@ extern void func_80008624(void);
 extern s32 StageContext_GetFadeMode(void);
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 extern void func_82702658(void);
-extern void func_827000B8(void);
-extern s32 func_82700998(s32);
 extern void StageLoader_WaitForRetrace(void);
 void func_82700AF4(void) {
     s32 temp_v0;
@@ -418,22 +411,14 @@ extern s32 D_1000000, D_446E30, D_447D00, D_82D00000, D_88700000;
 extern s32 fragment36_ROM_START, fragment37_ROM_START, fragment82_ROM_START, fragment83_ROM_START;
 extern s32 D_827031B0, D_827031B4, D_827031BC;
 extern u8 D_82703340[], D_82703350[];
-extern s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32);
 extern s32 Fragment_Load(s32, s32 *, s32 *);
 extern s32 Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
-extern s32 Gfx_FreeDisplayListBuffers();
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_80008514(s32);
 extern s32 func_80008574();
-extern s32 func_80047588(s32, s32);
 extern s32 func_80047610();
 extern s32 func_8004C398();
 extern s32 func_8005487C(u8 *);
-extern s32 func_80055028();
-extern s32 func_80055A34();
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
 
 
 u32 func_82700B84(s32 arg0, s32 arg1) {

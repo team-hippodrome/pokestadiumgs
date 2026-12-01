@@ -290,4 +290,43 @@ void func_8600CE2C(s32 arg0);
 void func_8600CF80(void);
 s32 func_8600CFDC(s32 arg0, void *arg1);
 
+
+s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2);
+void func_86001838(s32 arg0, u8 *arg1);
+void func_86001AFC(s32 arg0);
+void func_86001BFC(u8 *arg0);
+void func_86002070(void *arg0, s32 index, f32 radius, void *input_callback, void *context);
+s32 func_86002780(s32 event, u8 *node);
+s32 func_8600297C(s32 arg0, u8 *arg1);
+void func_86003868(u8 *first, u8 *second, void *sound_context, f64 impact);
+void func_86003EFC(void *arg0, s32 arg1);
+void func_860043B4(register u8 *arg0, void *arg1);
+s32 func_86004494(void *arg0, f64 arg1);
+void func_86004968(void *arg0);
+f64 func_86004EA8(void *arg0, void *arg1);
+void func_860057D0(s32 arg0, f64 arg1);
+void func_86005CB4(s32 state, f64 step, s32 enabled);
+void func_86006364(s32 arg0);
+s32 func_860065E8(s32 arg0);
+void func_86007300(s32 arg0);
+void func_8600734C(s32 arg0);
+void func_86007428(s32 arg0);
+void func_86007648(s32 arg0, s32 arg1);
+void func_860076EC(s32 arg0);
+void func_86007A80(void *arg0, f64 arg1);
+void func_86007AF8(void *arg0, f64 arg1);
+void func_86007B4C(void *arg0, f64 radius);
+void func_86007BE4(void *arg0, s32 arg1);
+void func_86007E4C(u8 *arg0, s32 arg1, s32 arg2);
+f64 func_86008BB4(Fragment47MotionPrefix *object, s32 flag, u8 *point, void *normal, f64 divisor, f64 coefficient, f64 tangent_scale);
+f64 func_86008D2C(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47SteeringVector *normal, f64 divisor, void *contact);
+s32 func_86008E64(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47SteeringVector *normal);
+f64 func_86009C98(void *arg0, f64 arg1, f64 arg2);
+void func_86009D7C(void *arg0, f64 arg1, f64 arg2, f64 arg3, s32 arg4);
+void func_86009E54(void *destination, void *config, f64 parameter, f64 angle, s32 flags);
+void func_8600AB6C(s32 slot, s32 variant, void *context);
+
+
+extern f64 D_8600E028;
+
 #endif // _FRAGMENT47_H_

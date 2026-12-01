@@ -1,11 +1,19 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
+#include "dp_intro.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragments/minigame_physics_support/fragment65.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3FBE0.h"
+#include "3D630.h"
+#include "40600.h"
+#include "36300.h"
+#include "39C70.h"
 
 
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
@@ -37,9 +45,6 @@ void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E15920(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -57,8 +62,6 @@ void func_87E15920(s32 arg0, s32 arg1) {
 }
 void func_87E15920_padding(void) {}
 
-s32 process_geo_layout(s32, s32 *);
-s32 func_8004C990(s32, s32);
 s32 func_87F08E3C(s32, s32);
 void func_87E15A08(void *arg0) {
     s32 sp1C;
@@ -79,7 +82,6 @@ void func_87E15A78(void *arg0) {
 
 extern void func_80035A10(f32 *);
 extern void Vec3f_CrossProduct(f32 *, f32 *, f32 *);
-extern u32 func_8003570C(void);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern f32 D_87E1B344[][3];
 void func_87E15AD0(f32 *arg0) {
@@ -286,7 +288,6 @@ void func_87E16738(void *arg0) {
 }
 
 extern void func_87C037C0(void *, void *);
-extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
 
 // Bounces the 8 records at arg0+0x40 (6 floats each: position, then velocity) off y = 0, playing
@@ -353,7 +354,6 @@ void func_87E16AA4(void *arg0) {
     func_87E1643C(arg0, v0, v1, v2);
 }
 
-extern void func_87D00354(void *arg0, f32 *arg1);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // The file declares D_800CE060 as u8[] further down (line ~544), so a typed
 // `extern ControllerState D_800CE060[4]` is a hard conflicting-types error at
@@ -455,7 +455,6 @@ void func_87E16DC0(void *a0) {
     }
 }
 
-extern s32 func_80001FF0(void);
 void func_87E16FC4(void *arg0) {
     s32 i;
 
@@ -565,9 +564,6 @@ s32 func_87E176A0(s32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E176FC(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -586,9 +582,7 @@ void func_87E176FC_padding(void) {}
 
 extern u8 *D_87F119DC;
 extern void func_87C037C0(void *, void *);
-extern void func_87C03B60(void *, void *, void *);
 extern void func_8002781C(u16, u8, void *);
-extern void MtxF_Copy(void *, void *);
 void func_87E177E0(void) {
     s8 screen[8];
 
@@ -643,8 +637,6 @@ void func_87E17928(u8 *arg0) {
 
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
-extern s32 process_geo_layout(s32, s32 *);
-extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 void func_87E179F4(u8 *arg0, s32 arg1) {
     void *pool;
@@ -729,7 +721,6 @@ s32 func_87E17B34(void *arg0) {
 /* mkdraft:func_87E17B34 end */
 
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern void Geo_RenderRootNode(s32);
 extern Gfx * D_800D0510;
 void func_87E17D40(u8 *arg0) {
     D_87E1EC88 = arg0;
@@ -796,7 +787,6 @@ s32 func_87E17EC8(u8 *arg0) {
     return *(s8 *)(arg0 + 1);
 }
 
-extern s32 main_pool_push_state(s32);
 extern void func_87E03594(void *, s32);
 extern void func_87E03CEC(void *);
 void func_87E17ED0(void *arg0) {
@@ -807,7 +797,6 @@ void func_87E17ED0(void *arg0) {
 
 extern void func_87E01628();
 extern void func_87E03D28(s32);
-extern void main_pool_pop_state(s32);
 
 void func_87E17F14(s32 arg0) {
     func_87E03D28(arg0 + 0x30);
@@ -821,7 +810,6 @@ void func_87E17F48(void) {
     main_pool_pop_state(0x4D514D53);
 }
 
-extern s32 main_pool_push_state(s32);
 extern void func_87E18A14(void *, s32, s32);
 void func_87E17F74(void *arg0, void *arg1) {
     s32 state;

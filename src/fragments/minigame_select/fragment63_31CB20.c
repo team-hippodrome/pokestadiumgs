@@ -1,6 +1,8 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment63.h"
+#include "47580.h"
+#include "585D0.h"
 
 
 void func_87E191B0(u8 *arg0, s32 arg1) {
@@ -24,13 +26,7 @@ void func_87E191C4(void *arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, const char *, ...);
-extern void func_800499EC(void);
 extern s32 func_8005DED8(s32);
-extern s32 func_80060368(s32);
 
 
 void func_87E1921C(F87E1921C_State *state) {

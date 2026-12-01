@@ -2,27 +2,10 @@
 #include "controller.h"
 #include "fragment79.h"
 
-extern u8 *D_841911E0;
-extern u8 *D_841911E8;
-extern u8 D_8418393C;
-extern s32 func_8411DC80(u16, s32 *, s32);
 extern void func_841203B4(u8 *, f32, f32);
-extern void func_84120BB4(u8 *, s32);
-extern void func_8410DFC4(u8 *, void *);
 extern u8 *D_84193DD0;
-extern s32 D_841911EC;
-extern s32 D_84184148;
-extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
-extern void BattleAnim_UpdateCameraWave(u8 *, s32);
 
-extern void func_8410DFC4(u8 *, void *);
-extern s32 func_8411DC80(u16, s32 *, s32);
 void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
-    extern u8 *D_841911E8;
-    extern s32 func_8411DC80(u16, s32 *, s32);
-    extern void func_8410DFC4(u8 *, void *);
-    extern void func_8410E688(u8 *, void *);
-    extern u8 D_8418393C;
 
     D_841911E8 = func_8410B330(arg0);
     func_841203B4(arg0 + 0x2C, *(f32 *)(D_841911E8 + 0x88), 0.05f);
@@ -33,13 +16,6 @@ void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
     }
 }
 
-extern void func_8411EF20(u8 *);
-extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
-extern void func_8411EF08(u8 *arg0);
-extern s32 D_84184148;
-extern u8 * D_841911E0;
-extern u8 * D_841911E8;
-extern s32 D_841911EC;
 void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1) {
  D_841911E8=func_8410B330(arg0);
  if(D_841911E8==D_841911E0){func_8410AFD4();func_8411EF08(arg1);}else{func_8411EF20(arg1);}
@@ -47,13 +23,6 @@ void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1) {
  *(s32 *)(D_841911E8+D_841911EC*8+8)=D_84184148;
 }
 
-extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
-extern void func_8411EF08(u8 *arg0);
-extern void func_8411EF20(u8 *arg0);
-extern s32 D_84184148;
-extern u8 * D_841911E0;
-extern u8 * D_841911E8;
-extern s32 D_841911EC;
 void BattleAnim_ModelDispatch_141(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     if (D_841911E8 == D_841911E0) {
@@ -89,7 +58,6 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
     }
 }
 
-extern u8 *D_841911E8;
 extern u8 *D_84193DD0;
 extern s32 D_8419120C;
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
@@ -125,9 +93,6 @@ void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
         *(f32 *)(D_841911E8 + 116), *(s16 *)(D_841911E8 + 144), *(s16 *)(D_841911E8 + 146));
 }
 
-extern void BattleAnim_UpdateCameraWave(u8 *, s32);
-extern void func_8410DFC4(u8 *, void *);
-extern s32 func_8411DC80(u16, s32 *, s32);
 void BattleAnim_ModelDispatch_009(u8 *arg0, s32 arg1) {
     s32 index;
 

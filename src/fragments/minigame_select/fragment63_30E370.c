@@ -1,5 +1,13 @@
 #include "global.h"
 #include "fragment63.h"
+#include "audio_cue_dispatch.h"
+#include "36300.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 
 
 extern void func_87E10EA8(s32);
@@ -35,7 +43,6 @@ void func_87E0AA8C(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E0AAE4(s32 arg0, s32 arg1) {
     void *context;
 
@@ -50,15 +57,10 @@ void func_87E0AAE4(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_8004C8C0(s32);
 void func_87E0AB9C(void) {
     func_8004C8C0(425);
 }
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 process_geo_layout(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
 void func_87E0ABBC(u8 *arg0) {
     s32 temp = MainPool_AllocState(main_pool_get_available(), 0);
     *(s32 *)(arg0 + 0x18) = process_geo_layout(temp, D_87E1A200);
@@ -67,7 +69,6 @@ void func_87E0ABBC(u8 *arg0) {
 
 extern void func_87F024CC(void);
 extern void func_87F0ADE0(void *, u32);
-extern void *main_pool_alloc(s32, s32);
 
 void func_87E0AC0C(u8 *arg0) {
     s32 offset;
@@ -86,8 +87,6 @@ void func_87E0AC6C(s32 arg0) {
 }
 
 /* mkdraft:func_87E0AC8C begin */
-extern void func_8003F114(u8 *node, s16 animation, s16 model, void *data);
-extern void func_8003F1DC(void *arg0);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
 extern void func_87E13480(u8 *arg0);
 extern void func_87E13490(void);
@@ -129,7 +128,6 @@ void func_87E0AC8C(u8 *arg0) {
 }
 /* mkdraft:func_87E0AC8C end */
 
-extern void func_87E11C38(s32);
 void func_87F061D0(void);
 void func_87E0ADA8(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
     (*(s32 *)((u8 *)(arg0) + (0))) = 0;
@@ -190,7 +188,6 @@ void func_87E0AE64(void *arg0) {
     }
 }
 
-extern u32 func_8003570C(void);
 
 // Walks the node list at arg0 + 0x28 and for each node submits its state
 // (the object at node + 0x38's offset 0xC) to func_87F0B1A4 with the node's
@@ -230,7 +227,6 @@ void func_87E0AF44(void *arg0) {
 extern s32 func_87F0E610(u8 *, u8 *);
 extern s32 func_87F0E630(u8 *, u8 *);
 extern s32 func_800279C4(s32);
-extern void func_800226C0(s32);
 extern void func_87F0277C(s32);
 
 
@@ -297,8 +293,6 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
 extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_87F061F0(void);
 extern void func_87F06240(s32, s32, f32, f32, s32);
 extern f32 D_80087E50[];

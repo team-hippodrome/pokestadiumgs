@@ -1,10 +1,14 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_88229110(void) {
     Input_SetRepeatController(D_80087200);
@@ -12,8 +16,6 @@ void func_88229110(void) {
 }
 
 extern s32 D_880068B4;
-extern void func_88001900(void);
-extern void Util_Free(s32);
 void func_88229138(void) {
     Cleanup_88229138 *state = (Cleanup_88229138 *)D_882348B0;
 
@@ -29,16 +31,10 @@ void func_88229138(void) {
 
 /* mkdraft:func_882291A4 begin */
 extern s8 D_88006868;
-extern s8 D_8800EF40;
 extern s8 D_8800EF41;
-extern s32 D_880068B8;
 extern s32 func_8005A228(s8);
-extern void func_800226C0(s32);
-extern void func_88004990(u8, s32);
-extern void func_88002720(void *, u16, void *);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8004C874(s32, s32);
-extern s32 func_800472B8(s32);
 extern s32 Envelope_Advance(void *);
 
 
@@ -151,11 +147,8 @@ void func_882295BC(void) {
     func_8821D930((D_882348B0 + 4));
 }
 
-extern void *Util_Malloc(u32);
 extern u8 D_88006020[];
 extern u8 D_8800ED50[];
-extern u32 Credits_RandomRange(u32);
-extern s32 func_80001FF0(void);
 extern s32 func_8004C54C(s32, s32);
 extern s32 func_8004C874(s32, s32);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);

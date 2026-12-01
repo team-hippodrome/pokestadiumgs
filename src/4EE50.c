@@ -1,5 +1,6 @@
 #include "global.h"
 #include "4EE50.h"
+#include "3A00.h"
 
 
 void func_8004E250(void *arg0, void *arg1) {
@@ -79,7 +80,6 @@ void func_8004E308(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) 
     }
 }
 
-extern s32 MainPool_AllocAligned(s32, s32, s32);
 void func_8004E298(s32, u8, s32, s16, s16, s16, s16);
 s32 func_8004E368(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
@@ -291,7 +291,6 @@ void func_8004E7FC(void) {
 }
 
 s32 func_8004E368(s32, s32);
-extern void func_8004E748(s32);
 
 void func_8004E828(void) {
     func_8004E748(func_8004E368(D_80128090, 0));

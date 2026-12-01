@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "615D0.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
 // Coordinate prefix; func_8800225C updates y from the active row and row height.
@@ -7,28 +12,18 @@
 extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern Gfx *D_800D0510;
-extern s32 func_88216D98(s8, s8);
-extern s32 func_88216E28(s8, s8);
-extern void func_800496A4(s32, s32);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_88217C90(s8, s16, s16);
 
-extern void func_800226C0(s32);
-extern void func_800619E8(u8 *);
 extern s32 func_88902E8C(u8 *, s32);
 extern s32 func_88902E4C(u32 *, u8 *, s8);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(void *);
-extern void func_88001900(void);
 extern u8 *D_882345F4;
 extern u8 *D_88234620;
 extern s8 D_88006868;
 extern u8 D_88234746;
 extern s32 D_880068B4;
-extern void *Util_Malloc(s32);
-extern s32 func_88202158(u8 *, s32);
 extern void func_882033B0(void *, void *);
-extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 void LabPC_FinishStatChangeAnimation(void) {
     LabPCStatFieldMotion *motion = D_8800EF54;
     u8 *data;

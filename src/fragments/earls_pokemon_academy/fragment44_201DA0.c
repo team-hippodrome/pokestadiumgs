@@ -1,15 +1,17 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "641E0.h"
+extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_8AF13B30 begin */
 /* m2c field-access helper (see matching_notes/TECHNIQUES.md). */
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
-extern void *func_8004B7A4(s32 arg0);
-extern s32 func_8004C54C(s32 index,s32 value);
 extern s32 func_8004C594(s32 index,s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
-extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern int sprintf(char *, const char *, ...);
 
 
@@ -176,13 +178,6 @@ void func_8AF13B30(void *arg0) {
 }
 /* mkdraft:func_8AF13B30 end */
 
-extern void _bzero(void *, s32);
-extern s32 func_80064800(u8 arg0);
-extern u8 func_80062F68(u8 arg0);
-extern u8 func_80063014(u8 arg0);
-extern s32 func_80063BF4(u8 arg0, u8 arg1);
-extern s32 func_80063CC4(u8 arg0, u8 arg1);
-extern s32 Pokemon_CanLearnGen1Machine(u8 arg0, u8 arg1);
 
 // arg0 selects one 14-byte record in D_8AF31E48; arg1 is an s16 key whose low byte
 // func_80064800 uses as a lookup index. The record is cleared, then filled from the
@@ -348,15 +343,7 @@ void func_8AF145B4(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
     *(unk_func_8AF145B4*)(arg0 + 40) = *arg13;
 }
 
-extern void func_800476A0(u8 *arg0, s32 arg1);
-extern s32 func_800476FC(s32 arg0, s32 arg1);
-extern s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8004C4B0(s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
-extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
-extern u8 func_80063804(u8 arg0);
-extern s32 func_800643CC(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8AC02C80(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 extern void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8AC0651C(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);

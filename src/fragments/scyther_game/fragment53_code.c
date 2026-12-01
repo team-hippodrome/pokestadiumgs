@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment53.h"
+#include "36300.h"
+#include "3EA20.h"
+#include "3FBE0.h"
+#include "27590.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "3D630.h"
 
 extern struct Fragment53ActorState D_86511698[];
 extern struct Fragment53Model D_8650E120[];
@@ -191,8 +198,6 @@ void func_86500D5C(s32 arg0, void *arg1) {
 
 /* mkdraft:func_86500EF8 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 
@@ -262,7 +267,6 @@ s32 func_8650123C(s32 arg0, s32 arg1) {
 }
 
 extern s32 D_8650C5E0;
-extern u32 func_8003570C(void);
 // Words of the per-player actor records, addressed through D_86511698 so that
 // IDO knows the stores do not alias the score globals.
 #define ACT_F18(i) (*(s32 *)((u8 *)&D_86511698[i] + 0x18))
@@ -459,7 +463,6 @@ void Fragment53_CountTrajectorySamplesInRange(void) {
     }
 }
 
-extern u32 func_8003570C(void);
 void Fragment53_SelectDifficultyOffset(void) {
     s32 maximum;
     s32 minimum;
@@ -493,8 +496,6 @@ void Fragment53_SelectDifficultyOffset(void) {
 void func_86501F98(void) {
 }
 
-extern s32 StageContext_GetFadeMode(void);
-extern s32 StageFade_StartFromOpaque(s32);
 extern void func_87F00688(void);
 void Fragment53_UpdateTrajectoryPosition(void) {
     if (D_8650C5EC == 10) {
@@ -619,10 +620,8 @@ extern f32 D_8650D098;
 extern s32 D_8650C5E0;
 extern s32 D_8650D9D8;
 extern struct Fragment53ModelPos D_8650F200[];
-extern u32 func_8003570C(void);
 extern void func_87F034CC(void *);
 extern s32 func_86501280(void);
-extern void func_8003F1DC(void *);
 void Fragment53_InitRoundState(void) {
     s32 i;
     s32 j;
@@ -688,7 +687,6 @@ void Fragment53_InitRoundState(void) {
 
 extern s32 D_8650C49C[];
 extern s32 D_8650C5E0;
-extern u32 func_8003570C(void);
 extern void func_87F034CC(void *);
 void Fragment53_InitActorStateAndOrder(void) {
     s32 i;
@@ -795,7 +793,6 @@ void func_86502B88(void)
 
 }
 
-extern u32 func_8003570C(void);
 extern void *func_87F0328C(void *, s32, f32, f32, f32, f32, s32);
 
 #define RAND01() ((f32)func_8003570C() / 4294967296.0f)
@@ -860,9 +857,6 @@ void func_86502D80(s32 arg0) {
 }
 
 extern f32 D_8650D094, D_8650D098, D_8650D09C, D_8650D0A0;
-extern void ModelAnim_SetFrame(u8 *, s16);
-extern void func_80027A28(u16, u8);
-extern u32 func_8003570C(void);
 
 // Fragment53ActorState / fragment-53 entity fields accessed by raw offset.
 #define ACTOR_S32(o) (*(s32 *)((u8 *)&D_86511698[arg0] + (o)))
@@ -963,7 +957,6 @@ void func_86503178(s32 arg0) {
 #undef ENTITY_F32
 
 extern void ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetFrame(u8 *, s16);
 void Fragment53_ApplyPendingPrimaryAnimation(s32 arg0) {
     if (D_86511698[arg0].pending == 1) {
         ModelAnim_SetAnimation((u8 *)&D_8650E120[arg0], D_86511698[arg0].animation);
@@ -973,8 +966,6 @@ void Fragment53_ApplyPendingPrimaryAnimation(s32 arg0) {
 }
 
 extern s32 D_8650C5E0;
-extern void func_80027A28(u16,u8);
-extern void ModelAnim_SetFrame(u8 *, s16);
 extern void ModelAnim_SetAnimation(void *, s32);
 void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
     s32 index;
@@ -1047,15 +1038,8 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
 
 extern struct Fragment53ControllerRecord D_800CE060[];
 extern u8 D_86510010[];
-extern u32 func_8003570C(void);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F210(void *, s32);
-extern void func_8003F1DC(void *);
 extern void func_8003F3BC(void *, s32);
-extern void func_80027A28(u16, u8);
-extern void ModelAnim_SetEventFrame(u8 *, s16);
-extern s32 ModelAnim_SetSpeed(u8 *, s32);
-extern s32 ModelAnim_IsFinished(void *);
 extern void func_86503178(s32);
 extern void func_865038A8(s32);
 extern void func_86503938(s32);
@@ -1162,9 +1146,6 @@ extern s32 D_8650C5E0;
 extern s32 D_8650C49C[4];
 extern s32 D_8650C4A0, D_8650C4A4, D_8650C4A8;
 extern s32 D_8650D13C[];
-extern void func_8003F114(void *, s32, s32, s32);
-extern void func_8003F1DC(void *);
-extern u32 func_8003570C(void);
 void func_865040E4(s32 arg0) {
     static f32 D_8650D134 = 0.0f;
     static s32 D_8650D138 = 0;
@@ -1289,7 +1270,6 @@ void Fragment53_UpdateActorModelHeights(s32 arg0, void *arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern void GeoRender_ApplyMaterialState();
 s32 func_865046A8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPSetEnvColor(D_800D0510++, 255, 100, 100, 255);

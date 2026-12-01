@@ -91,7 +91,6 @@ const u8 D_87F11494[4] = { 0 };
 const u8 D_87F11498[4] = { 0 };
 const u8 D_87F1149C[4] = { 0 };
 const u8 D_87F114A0[4] = { 0 };
-extern const u8 D_87F0FB30[];
 void func_87F0455C(void) {
     u8 *end;
     Entry *entry;
@@ -472,15 +471,12 @@ void func_87F05954(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 /* mkdraft:func_87F05954 end */
 
-extern void func_87F05954(s32, s32, s32, s32);
 
 void func_87F05B88(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_87F05930((Gfx **)arg0);
     func_87F05954(arg0, arg1, arg2, arg3);
 }
 
-extern s32 func_87F056E0(void *, s32);
-extern void func_87F05B88(s32, s32, s32, s32);
 void func_87F05BC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp[16];
     func_87F056E0(temp, arg3);
@@ -493,13 +489,10 @@ void func_87F05C0C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_87F05954(arg0, arg1, arg2, (s32)temp);
 }
 
-extern void func_87F057EC(void *, s32, s32);
 void func_87F05C50(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { s32 temp[16]; func_87F057EC(temp, arg3, arg4); func_87F05B88(arg0, arg1, arg2, (s32)temp); }
 
 void func_87F05C98(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) { s32 temp[16]; func_87F057EC(temp, arg3, arg4); func_87F05954(arg0, arg1, arg2, (s32)temp); }
 
-extern s32 func_87F056E0(void *, s32);
-extern void func_87F05954(s32, s32, s32, s32);
 void func_87F05CE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 pad[4];
     s32 temp[16];

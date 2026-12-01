@@ -171,4 +171,39 @@ void func_86A0C8DC(s32 arg0);
 s32 func_86A0C9AC(s32 arg0);
 void func_86A0CED8(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3);
 
+
+void func_86A01480(s32 arg0);
+void func_86A03234(void);
+void func_86A03B10(s32 arg0, s32 arg1);
+s32 ItemQueue_TryPush(s32 player, s32 item);
+s32 func_86A0405C(s32 arg0);
+void func_86A046A4(void);
+s32 func_86A04C04(s32 arg0);
+s32 func_86A05344(f32 arg0, f32 arg1);
+s32 PlayerBounds_ContainsPointExceptPlayer(s32 excluded_player, f32 point_x, f32 point_z);
+s32 ItemBounds_ContainsRotatedOffset(s32 player, f32 point_x, f32 point_z);
+s32 ItemBounds_ContainsPlayerPosition(s32 arg0, f32 arg1, f32 arg2, s32 arg3);
+s32 func_86A05AAC(s32 arg0, f32 arg1, f32 arg2);
+s32 ItemBounds_SumCostsAtPoint(f32 point_x, f32 point_z);
+s32 ItemBounds_AnyContainsPoint(f32 point_x, f32 point_z);
+void func_86A05DCC(void);
+void func_86A0638C(s32 arg0, f32 arg1, f32 arg2);
+void func_86A06400(s32 arg0, f32 arg1, f32 arg2);
+void func_86A06474(s32 arg0);
+void func_86A0B6F8(f32 arg0, f32 arg1, f32 arg2);
+void func_86A0B7A0(void);
+void func_86A0BA80(s32 arg0);
+s32 func_86A0BD34(s32 player_index, f32 *stick_x, f32 *stick_y);
+s32 func_86A0C9B4(s32 arg0, s32 arg1);
+f32 func_86A0CF80(f32 *arg0, f32 *arg1, s32 arg2);
+
+
+extern s32 D_86A0FD0C;
+extern u8 D_86A11190;
+extern u8 D_86A1AAD0;
+extern u8 D_86A2DD40;
+extern u8 D_86A40FA0;
+extern unk_D_86A443F0 D_86A443F0;
+extern s32 D_86A452B0;
+
 #endif // _FRAGMENT60_H_

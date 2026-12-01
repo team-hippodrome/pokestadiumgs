@@ -98,4 +98,36 @@ void func_86B0B9A0(void);
 void func_86B0BA28(s32 arg0, s32 arg1);
 void func_86B0BB24(s32 arg0);
 
+
+void func_86B01720(s32 arg0);
+s32 func_86B023FC(s32 arg0, u8 *arg1);
+s32 func_86B03228(s32 arg0, s32 arg1);
+s32 func_86B0355C(s32 arg0, u8 *arg1);
+void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5, f32 arg6);
+void func_86B052BC(s32 arg0);
+f32 func_86B05738(f32 arg0);
+void func_86B08214(void);
+void D_86B0B600(void);
+void func_86B0B608(s32 arg0);
+void func_86B0B7B4(void);
+s32 func_86B0BF2C(u8 *arg0);
+void func_86B0CB1C(s32 arg0);
+
+
+extern s32 D_86B0D160;
+extern s32 D_86B0E188;
+extern s32 D_86B0E194;
+extern s32 D_86B0E198;
+extern u8 D_86B0E1A8;
+extern u8 D_86B0E7F8;
+extern u8 D_86B0E9A0;
+extern u8 D_86B0EE60;
+extern u8 D_86B12AD0;
+extern u8 D_86B13A68;
+extern u8 D_86B16DA0[];
+extern u8 D_86B17340[];
+extern u8 D_86B17F30;
+extern u8 *D_86B181C0;
+
 #endif // _FRAGMENT61_H_

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
 
 
 void func_8AF07CB0(u8 *arg0, s32 arg1, s32 arg2) {
@@ -397,8 +398,6 @@ s16 func_8AF087D4(void) {
 }
 /* mkdraft:func_8AF087D4 end */
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void func_8AF0894C(void) {
     func_800498C4();
     func_800499EC();

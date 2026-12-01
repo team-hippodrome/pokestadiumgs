@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment64.h"
+#include "44E70.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "38A00.h"
+#include "3A00.h"
 
 
 u8 *func_87F0D1A0(u8 *arg0) {
@@ -53,14 +58,8 @@ void func_87F0D44C(u8 *arg0) {
 }
 
 
-extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(void *, s32);
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
 extern void *func_80040E80(void *, void *);
-extern void MainPool_FinalizeAllocation(void *);
-extern s32 main_pool_alloc(s32, s32);
 extern void func_87F0252C(void *, void *, u8 *, s32);
 
 void func_87F0D48C(u8 *arg0, void *arg1, void *arg2) {
@@ -102,9 +101,6 @@ void func_87F0D5B8(u8 *arg0) {
 /* mkdraft:func_87F0D600 begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
-extern s32 func_8004C990(s32 arg0, s32 arg1);
-extern s32 func_8004D1FC(u8 *arg0);
 extern Gfx *D_800D0510;
 
 
@@ -192,7 +188,6 @@ s32 func_87F0D96C(s32 arg0, unk_func_87F0D96C *arg1) {
 /* mkdraft:func_87F0DA08 begin */
 extern Gfx *D_800D0510;
 extern unk_func_87F0D96C *D_8009491C;
-extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 // Color byte view of unk_3C, whose four bytes gDPSetEnvColor takes as separate
@@ -229,7 +224,6 @@ void func_87F0DA08(s32 arg0, s32 arg1) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void func_80037E3C(void *, s32 (*)(s32, unk_func_87F0D96C *), void *);
 
 // When arg0 + 0x20 holds model data, takes a free 0x18C-byte object from the pool
 // at arg0 + 0xC with func_87F025B8, initializes the object's model node at +0x24 with

@@ -75,4 +75,41 @@ void func_86605DCC(void);
 s32 func_86605F04(s32 arg0);
 s32 fragment54_main(s32 arg0, void *arg1);
 
+
+void func_86600298(void);
+void func_86600C70(s32 arg0);
+void func_86600CC4(void);
+void func_86601188(s32 arg0, s32 arg1);
+void func_86601398(s32 arg0);
+void func_86601408(s32 arg0);
+void func_866016D0(s32 arg0);
+void func_866017E0(s32 arg0);
+void func_86601A04(void *arg0, s32 arg1);
+s32 func_86601C98(void *arg0v, s32 arg1);
+void func_86601F70(void *arg0, s32 arg1);
+void func_86602828(void);
+void func_866061E0(void);
+
+
+extern s32 D_866066F0;
+extern s32 D_866066F4[];
+extern s32 D_8660670C;
+extern s32 D_86606710;
+extern s32 D_86606714;
+extern s32 D_86606720;
+extern s32 D_86606724;
+extern s32 D_86606728;
+extern s32 D_8660672C;
+extern s32 D_86606738;
+extern f32 D_8660673C;
+extern s32 D_86606744;
+extern s32 D_86606748;
+extern s32 D_8660674C;
+extern f32 D_86606750;
+extern u8 D_86606788;
+extern s32 D_8660678C;
+extern s32 D_866067A0;
+extern s32 D_866067FC;
+extern u8 D_86606884[];
+
 #endif // _FRAGMENT54_H_

@@ -1,10 +1,10 @@
 #include "global.h"
 #include "fragment35.h"
+#include "641E0.h"
+#include "dp_intro.h"
+#include "4CC20.h"
 
 
-extern void func_8004C8C0(s32);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_80001FF0(void);
 void func_88600270(void) {
     func_8004C8C0(2);
     D_886018A8 = func_8004C990(2, 0);
@@ -148,8 +148,6 @@ void func_88600860(s32 first_type, s32 second_type, s32 mode, u8 step) {
 }
 
 extern s32 func_886000F0(u16);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 void func_88600C38(u16 species, s32 mode) {
     u8 type2;
     u8 type1;
@@ -183,7 +181,6 @@ void func_88600CC8(u16 species) {
 }
 
 extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88600D64(s32 translucent) {
@@ -314,7 +311,6 @@ void func_886013BC(s32 arg0, s32 arg1) {
         (s32)(var_fa1 + temp_fa0), (s32)(var_fv1 + temp_fv0), 0x100000);
 }
 
-extern void func_886013BC(s32, s32);
 void func_886014D8(s32 arg0) {
     func_886013BC(arg0, 0);
 }

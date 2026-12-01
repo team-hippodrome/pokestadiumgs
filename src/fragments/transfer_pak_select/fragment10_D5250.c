@@ -1,15 +1,17 @@
 #include "global.h"
 #include "fragment10.h"
-extern s32 func_800472E0(s32);
-extern void func_81607408(void);
+#include "47580.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "4CC20.h"
+#include "56F90.h"
+#include "585D0.h"
+#include "517E0.h"
+#include "audio_cue_dispatch.h"
 extern f32 D_8280283C, D_82802840;
-extern f32 func_816092FC(void);
 extern f32 __sinf(f32);
 
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 void func_82800620(s32 arg0, s32 arg1, f32 arg2) {
     gDPPipeSync(D_800D0510++);
@@ -65,8 +67,6 @@ void func_82800984(s32 arg0, f32 arg1) {
 
 extern void func_82800864(f32, s16 *);
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_82800AE0(u8 *arg0) {
     s16 coords[2];
 
@@ -87,17 +87,7 @@ s32 func_82800BB4(u8 *arg0) {
 
 /* mkdraft:func_82800BC8 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004C874(s32, s32);
-extern s32 func_80049148(s32, s32, s32);
 extern s32 func_8004CA10(s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, s32 *);
-extern void func_800499EC(void);
-extern void Fragment11_DrawBorderedPanelFill(s32, s32, s32, s32, s32, void *);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 
@@ -207,14 +197,6 @@ void func_8280105C(u8 *arg0, s16 *arg1, s32 arg2) {
 // Unreferenced static empty function: the trailing jr ra; nop at 0x8280113C
 // that IDO keeps because statics are never dead-stripped.
 static void func_8280113C(void) {}
-extern s32 func_8004C874(s32, s32);
-extern void Fragment11_DrawBorderedPanelFill(s32, s32, s32, s32, s32, void *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_800495BC(s32, s32, s32 *);
-extern void func_800495F8();
-extern void func_800499EC(void);
 void func_82801144(void) {
     s32 result1;
     s32 result2;
@@ -258,14 +240,10 @@ s32 func_828011F8(s32 arg0) {
     }
 }
 
-extern s32 func_81603404(s32, s32);
-extern s32 func_81603368(s32);
-extern void func_8005D9E0(s32, void *);
 // The final loop switches on func_8005D8CC's result. An s32 return type makes
 // uopt emit the comparison with the result as the first operand
 // (`beq $v0,$s6`); a u8 return type emits `beq $s6,$v0`, one differing word.
 extern s32 func_8005D8CC(s32);
-extern s32 func_8004C874(s32, s32);
 
 
 void func_82801278(u8 *arg0, volatile s32 arg1)
@@ -367,7 +345,6 @@ void func_82801278(u8 *arg0, volatile s32 arg1)
 
 }
 
-extern s32 func_800606E8(s32);
 
 u8 func_828014AC(void) {
     u8 result = 0;
@@ -382,11 +359,7 @@ loop:
 
 /* mkdraft:func_82801510 begin */
 extern void _bzero(void *, s32);
-extern s32 func_8004C8C0(u16);
-extern void func_80054210(void *);
 extern s32 func_80055948(s32);
-extern void func_80057908(u8);
-extern void func_80057944(u8);
 void func_82801278(u8 *arg0, volatile s32 arg1);
 
 // Mode bits of the word at arg0+0x0: 0x20000 gates the func_80055948/func_80054210
@@ -452,7 +425,6 @@ s32 func_828016AC(u8 *arg0) {
     return 0;
 }
 
-extern f32 func_816092FC(void);
 s32 func_828016BC(u8 *arg0) {
     f32 step = func_816092FC();
     *(f32 *)(arg0 + 4) += step;
@@ -494,8 +466,6 @@ s32 func_82801718(u8 *arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:func_82801774 begin */
 extern s32 func_82801718(u8 *, s32, s32);
-extern void func_800226C0(s32);
-extern void func_80057908(u8);
 extern u8 D_800CE060[];
 
 // The selected slot is the s32 at +0x10 (-1 when nothing is selected) and the four bytes at
@@ -651,8 +621,6 @@ void func_82801BE8(u8 *arg0, void *arg1) {
     }
 }
 
-extern s32 func_800472E0(s32);
-extern void func_81607408(void);
 void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     // Last panel color, a function-scope static at 0x82802A60; storing it inside
     // the call argument gives retail's store placement.
@@ -692,8 +660,6 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_82801F88 begin */
-extern s32 func_800472E0(s32);
-extern void func_81607408(void);
 
 // Draws the box behind the annotation text of entry arg1: 122 pixels wide,
 // (line count * 20) + 14 tall, at the position func_8280105C computes for the entry,
@@ -737,7 +703,6 @@ void func_82801F88(u8 *arg0, s32 arg1) {
 /* mkdraft:func_828020C4 begin */
 extern f32 __sinf(f32);
 extern Gfx *D_800D0510;
-extern f32 func_816092FC(void);
 extern void func_82800620(s32, s32, f32);
 extern void func_82800984(s32, f32);
 
@@ -820,8 +785,6 @@ void func_828020C4(u8 *arg0)
 /* mkdraft:func_828020C4 end */
 
 extern void func_80006F70(Gfx **, s32, s32, s32, s32);
-extern void func_81603598(s32, s32, s32, s32, f32);
-extern void func_81608918(s32, s32, void *);
 extern f32 func_818014A8(void);
 extern void func_82801F88(u8 *, s32);
 extern void func_82800BC8(s32, f32);
@@ -908,7 +871,6 @@ s32 func_8280276C(u8 *arg0) {
     return *(s32 *)(arg0 + 0x10);
 }
 
-extern void func_80054248(void *);
 extern void func_80051D64(s32, s32);
 extern void func_80054E48(s32);
 void func_828027C0(u8 *arg0) {

@@ -307,4 +307,38 @@ void func_800179B4_padding2(void);
 void func_800179CC(s32 arg0, s32 arg1, s8 *arg2);
 void func_80017A38(void);
 
+
+s32 func_80013A40(u32 devAddr, u8 *ramAddr, u32 size, s32 medium);
+void func_800142F8(s32 arg0, s32 arg1);
+void func_80014328(s32 arg0, s32 arg1);
+void func_80014358(s32 arg0, s32 arg1);
+s32 func_80014448(s32 arg0, void *arg1);
+s32 func_8001454C(Sample *arg0, s32 arg1);
+void func_80014708(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_80014900(s32 arg0);
+s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2);
+s32 func_80014BD4(s32 arg0);
+s32 func_80014C28(s32 arg0, s32 arg1);
+s32 func_80014C48(s32 arg0, s32 arg1, s32 arg2);
+s32 func_80014D64(s32 arg0);
+s32 func_80014E68(s32 arg0, s32 arg1, void *arg2);
+s32 func_8001510C(s32 arg0, s32 arg1);
+s32 func_80015148(s32 arg0, s32 arg1);
+s32 func_8001519C(s32 arg0);
+void func_8001544C(u32 arg0, u8 *arg1, u32 arg2, s32 arg3);
+void func_80015570(s32 a0, s32 a1, s32 a2, s32 a3);
+s32 func_80015584(void *arg0, s32 priority, s32 direction, s32 devAddr, s32 ramAddr, s32 size, void *reqQueue, s32 medium, void *dmaFuncType);
+s32 func_80015684(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void func_80015A58(s32 fontId);
+void func_80016148(s32 arg0);
+void * func_8001647C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void * func_80016500(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_80016624(s32 resetStatus);
+void func_80016A24(u8 *arg0, s32 arg1);
+void func_80016AB4(BackgroundCopyRequest *arg0, s32 arg1);
+void func_80016B24(s32 a0, s32 a1, s32 a2, s32 a3);
+void func_80016C78(s32 fontId, s32 fontData, SampleBankRelocInfo *sampleBankReloc, s32 isAsync);
+s32 func_80017070(s32 resetStatus);
+void func_800173F8(s32 fontId, s32 async, SampleBankRelocInfo *sampleBankReloc);
+
 #endif

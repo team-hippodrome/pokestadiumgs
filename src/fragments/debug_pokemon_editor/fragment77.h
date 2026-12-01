@@ -50,4 +50,20 @@ s32 func_8F802ECC(void);
 void func_8F803130(void);
 s32 fragment77_main(s32 arg0, s32 arg1);
 
+
+void func_8F800020(s32 arg0, s32 arg1, s32 arg2);
+void func_8F8000D0(void *arg0, s32 arg1);
+void func_8F8012C0(u8 slot);
+void func_8F8013FC(u8 arg0);
+s32 func_8F8023B8(void);
+void func_8F8031F8(s32 id);
+
+
+extern u16 D_8F8034CC[][17];
+extern u8 D_8F803E08;
+extern u8 *D_8F809FB0;
+extern F77EditorState D_8F809FC0;
+extern s32 D_8F809FEC;
+extern u16 D_8F809FF0;
+
 #endif // _FRAGMENT77_H_

@@ -1,5 +1,16 @@
 #include "global.h"
 #include "fragment23.h"
+#include "44E70.h"
+#include "4F800.h"
+#include "78D0.h"
+#include "7A50.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "47580.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4EE50.h"
+#include "4420.h"
 
 
 /* mkdraft:func_82A00020 begin */
@@ -63,8 +74,6 @@ void func_82A00020(void)
 }
 /* mkdraft:func_82A00020 end */
 
-extern s32 func_800506A4(u8 *);
-extern void func_80050578(u8 *, s32);
 s32 func_82A00178(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
         func_80050578(arg1, D_82A01898[guRandom() & 3]);
@@ -73,13 +82,8 @@ s32 func_82A00178(s32 arg0, u8 *arg1) {
 }
 
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 extern Mtx D_80094890;
-extern s32 func_8000731C(void);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
 
 // Draws a textured band from (x0, y0) to (x1, y1) in an orthographic screen projection: a quad
 // whose top edge spans x0 - 3 .. x0 + 4 at row y0 and bottom edge x1 - 3 .. x1 + 4 at row y1
@@ -224,9 +228,6 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
 
 static Vec2s sTextOrigin[1] = { 0 };
 
-extern s32 func_800472B8(s32);
-extern s32 func_800472E0(u8 *);
-extern void *func_8004C8A0(void *, s32, s32, s32);
 
 // Widget callback. Mode 0 saves the position at +0x8 and stores
 // func_800472B8(+0x24) + D_82A018B4 at +0x26. Mode 1 sets flag 2 while
@@ -295,7 +296,6 @@ s32 func_82A009A0(s32 arg0) {
     return var_v1;
 }
 
-extern s32 func_82A009A0(s32);
 
 s32 func_82A00A04(s32 arg0, s32 arg1) {
     s32 var_v1;
@@ -343,7 +343,6 @@ s32 func_82A00A90(void *arg0) {
 }
 
 /* mkdraft:func_82A00ABC begin */
-extern s32 func_82A00A04(s32, s32);
 
 
 s32 func_82A00ABC(s32 arg0, u8 *arg1) {
@@ -418,13 +417,7 @@ void func_82A00BF4(void)
 }
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32 *);
-extern s32 main_pool_get_available(void);
-extern void *MainPool_AllocState(s32, s32);
-extern u8 *func_8004EB58(void *, s32);
-extern void MainPool_FinalizeAllocation(void *);
-extern void *func_8005049C(void *, s32);
 extern void func_8004E308(void *, void *, s32);
-extern void func_8005053C(void *, u8 *);
 
 // Loads the three scene models and binds their node callbacks. The setup state is a
 // static of this function at 0x82A01990 (pinned in datamig_bss.ld); the other
@@ -482,8 +475,6 @@ void func_82A00C84(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
@@ -517,9 +508,6 @@ void func_82A01098(void) {
         row_y += 32;
     } while (row != 4);
 }
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
@@ -576,9 +564,6 @@ void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
     }
 }
 
-extern void BgStage_DrawFrame(void);
-extern void func_800503A4(u8 *);
-extern s32 func_80008648(void);
 extern void func_82A011E4(s16, s16, s32, Gfx **);
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
@@ -593,7 +578,6 @@ void func_82A015C0(void) {
     func_80008648();
 }
 
-extern s32 StageContext_GetFadeMode(void);
 s32 func_82A01654(s32 arg0) {
     s32 var_v1;
     s32 sp1C;
@@ -617,10 +601,6 @@ s32 func_82A01654(s32 arg0) {
     return var_v1;
 }
 
-extern void StageFade_StartFromOpaque(s32);
-extern void func_800086A4(s32);
-extern void func_82A00020();
-extern void func_82A015C0();
 s32 func_82A01654(s32);
 
 void func_82A016C4(void) {
@@ -638,18 +618,7 @@ void func_82A016C4(void) {
     } while (temp_v0 != 3);
 }
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
-extern void func_80008574();
-extern void func_8004C8C0(s32);
-extern void func_82A00C84(s32, s32);
-extern void main_pool_pop_state(s32);
-extern void main_pool_push_state(s32);
 extern u8 D_446E30;
-extern void func_8004C09C(s32 arg0);
-extern s32 func_80047588(s32 arg0, s32 arg1);
-u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];
 void func_80047610(void);

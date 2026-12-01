@@ -24,4 +24,8 @@ void MoveSelection_AssignThree_fragment86(u8 *mon, u8 *other);
 void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group);
 void Teams_GenerateLevel100_fragment86(u8 *teams, u32 selector);
 
+
+s32 func_84400394(u32 arg0);
+u8 MoveSelection_ChooseSlot_fragment86(u8 *mon, u8 *other, u8 slot);
+
 #endif // _FRAGMENT86_H_

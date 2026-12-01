@@ -1,9 +1,8 @@
 #include "229E0.h"
 #include "23DA0.h"
+#include "290C0.h"
 
 
-extern u8 D_80091B00;
-extern void func_8003121C(u8, s32, s32);
 void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
     u8 flag;
     u8 v;

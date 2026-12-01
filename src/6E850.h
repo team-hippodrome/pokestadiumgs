@@ -200,4 +200,14 @@ void func_800711A8(void);
 s32 func_800711B0(void);
 void func_800711EC(s32 arg0);
 
+
+s16 func_8006DE74(s16 *arg0, s32 arg1);
+void func_8006E1C8(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
+void func_8006EFF0(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness);
+void func_8006F0A8(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness);
+void func_8006FBC4(void *arg0, f32 (*arg1)[4]);
+void func_8006FF80(Model_8006FF80 *model, Vtx *vtxBuf);
+Gfx * Model_Draw(Gfx *arg0, void *arg1, s32 arg2);
+void Vec3f_CrossProductComponents(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 *o0, f32 *o1, f32 *o2);
+
 #endif // _6E850_H_

@@ -21,4 +21,7 @@ void func_80064A10(u8 arg0, u8 arg1);
 void func_80064AC8(void);
 void func_80064B84(u8 arg0);
 
+
+u8 func_80064A7C(u8 arg0);
+
 #endif // _654A0_H_

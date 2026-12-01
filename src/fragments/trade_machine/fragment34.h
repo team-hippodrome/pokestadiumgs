@@ -210,4 +210,35 @@ void func_8850B980(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
 void func_8850B9F4(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_8850BDE8(void);
 
+
+void func_885002A0(s32 mode);
+u8 * func_88500CF0(u8 arg0);
+void func_88500D60(s8 arg0);
+void func_88501274(s16 arg0);
+s32 func_8850130C(u8 *arg0, s32 arg1, s32 arg2);
+void func_88504AF0(s16 x, s16 y);
+void func_88505038(void *arg0, s32 arg1);
+void func_88505A7C(void);
+void func_88505B58(void);
+void func_88505EDC(void);
+void func_88506AA8(void);
+void func_8850716C(void);
+void func_88507370(void);
+void func_885075A8(void);
+void func_88507FA8(s32 arg0);
+void func_88508490(void);
+void func_885084EC(u8 arg0, s32 arg1);
+void func_88508F78(s16 x, s16 y, f32 scale, s16 idx);
+void func_88509418(u8 arg0, s32 arg1);
+void func_8850A0EC(s32 arg0);
+void func_8850AFDC(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4, s16 arg5, s16 arg6);
+void func_8850B2DC(u8 *tex0, u8 *tex1, s16 x, s16 y, f32 scale, s16 arg5, s16 arg6, s16 arg7, u16 arg8, s16 arg9);
+void func_8850BACC(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
+void func_8850C514(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5);
+s32 func_8850CED8(s32 arg0);
+
+
+extern unk_D_885229B0 D_885229B0[];
+extern F34ConfirmMenu *D_88523010;
+
 #endif // _FRAGMENT34_H_

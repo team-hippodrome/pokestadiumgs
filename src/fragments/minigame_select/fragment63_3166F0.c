@@ -1,8 +1,14 @@
 #include "global.h"
 #include "fragment63.h"
+#include "39C70.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "4CC20.h"
+#include "40600.h"
+#include "3280.h"
 
 
-extern void func_8004C8C0(s32);
 extern void func_87F0277C(s32);
 
 
@@ -59,8 +65,6 @@ void func_87E12D80(void) {
 }
 extern void *D_8009491C;
 extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState();
 
 // Same code as fragment63's func_87E05874, but GS selects the texture (0x258) and the
 // display list (0x260) by the index at 0x4 of the model data.
@@ -81,8 +85,6 @@ void func_87E130F0(s32 arg0, s32 arg1) {
     }
 }
 extern void *func_87F025B8(void *, void (*)(void));
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 void func_87E131D8(void *arg0) {
     void *temp_v0;
     void *temp_a0;
@@ -101,18 +103,12 @@ void func_87E13248(void) {
     func_8004C8C0(361);
 }
 
-extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 
 void func_87E13268(Func87E13268_State *arg0) {
     s32 sp24;
     s32 temp_v0;
-    extern u8 D_87E1EBC0;
-    extern s32 process_geo_layout(s32, s32 *);
-    extern s32 MainPool_AllocState(s32, s32);
-    extern s32 main_pool_get_available(void);
-    extern void MainPool_FinalizeAllocation(s32);
 
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp24 = temp_v0;
@@ -126,12 +122,7 @@ void func_87E13268(Func87E13268_State *arg0) {
     func_87E131D8(arg0);
 }
 
-s32 process_geo_layout(s32, s32 *);
-extern u8 D_87E1EBC0;
 extern void GeoNode_CreateContainer(s32, void *);
-extern s32 MainPool_AllocState(s32, s32);
-s32 main_pool_get_available(void);
-extern void MainPool_FinalizeAllocation(s32);
 void func_87E1331C(void *arg0) {
     s32 sp1C;
     s32 temp_v0;
@@ -143,7 +134,6 @@ void func_87E1331C(void *arg0) {
     MainPool_FinalizeAllocation(sp1C);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E13380(void *arg0) {
     D_87E1EBD8 = arg0;
     *(s32 *)((u8 *)arg0 + 0x00) = 4;
@@ -162,7 +152,6 @@ void func_87E13380(void *arg0) {
     func_87E13268(arg0);
 }
 
-extern u8 *D_87E1EBD8;
 void func_87E133F0(void) {
     func_87F0277C((s32) (D_87E1EBD8 + 0x2C));
     if ((*(s32 *)((u8 *)(D_87E1EBD8) + (0))) & 4) {
@@ -173,7 +162,6 @@ void func_87E133F0(void) {
     }
 }
 
-extern void Geo_RenderRootNode(s32);
 void func_87E13458(void) {
     Geo_RenderRootNode(*(s32*)(D_87E1EBD8 + 0x28));
 }
@@ -217,12 +205,10 @@ void func_87E13558(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4) {
 }
 
 void func_87E13654(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 |= 4;
 }
 
 void func_87E1366C(void) {
-    extern u8 *D_87E1EBD8;
     *(u32 *)D_87E1EBD8 &= 0xFFFFFFFB;
 }
 

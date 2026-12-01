@@ -156,4 +156,40 @@ void func_8670A404(void);
 void Stage55_RunStage(void);
 s32 func_8670A96C(s32 arg0, u8 *arg1);
 
+
+s32 func_86700FD4(s32 arg0, s32 arg1);
+s32 func_8670122C(s32 arg0);
+void func_86701C6C(s32 idx);
+void func_86702434(void);
+void func_86702B28(void);
+void func_86702E50(s32 idx);
+void func_867036B4(s32 arg0);
+s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2);
+s16 func_86703D98(s8 arg0, s8 arg1);
+void func_86703DF4(s32 arg0);
+void func_86703E9C(s32 arg0);
+void Stage55_UpdateModelSounds(s32 arg0);
+void func_867043AC(s32 arg0, u8 *arg1);
+void Stage55_SpawnVariantEffect(s32 arg0);
+void func_86706AC8(s32 arg0);
+void func_86706B88(void);
+void func_86706D3C(s32 arg0);
+void func_86708B18(void);
+s32 func_8670A4D4(s32 arg0);
+
+
+extern s32 D_8670B3D8;
+extern f32 D_8670BAE8[];
+extern f32 D_8670BE7C;
+extern s16 D_8670BE80;
+extern s16 D_8670BE84;
+extern Stage55Slot D_8670C980[4][60];
+extern s32 D_8670FF08[12];
+extern Row86706A30 D_867100C8[];
+extern Row86706A30 D_86710C20[];
+extern Row86706A30 D_867111C0[];
+extern Row86706A30 D_867111E4[];
+extern Row86706A30 D_86711760[4][60];
+extern State86703DF4 D_86728408[];
+
 #endif // _FRAGMENT55_H_

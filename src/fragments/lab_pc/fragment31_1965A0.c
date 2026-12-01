@@ -1,17 +1,23 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "63CF0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B8;
 
 void func_88223320(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
-extern void Util_Free(s32);
 extern s32 D_880068B4;
 void func_88223348(void) {
     Input_SetRepeatController(D_80087200);
@@ -19,13 +25,11 @@ void func_88223348(void) {
     Util_Free(D_88234850);
 }
 
-extern void func_88004990(u8, s32);
 void func_88223384(void) {
     func_88004990(*(*(u8 **)((u8 *)(D_88234850) + 0)), 0);
     D_880068B8 = 1;
 }
 
-extern void func_880022B4(s32, s32, s32);
 void func_882233BC(s32 arg0) {
     (*(s32 *)((u8 *)(D_88234850) + (0x30))) = arg0;
     if (arg0 != 0) {
@@ -36,7 +40,6 @@ void func_882233BC(s32 arg0) {
 }
 
 /* mkdraft:func_88223418 begin */
-extern void func_800226C0(s32);
 
 // The current slot and two choices occupy the last four bytes of menu state.
 // func_882241B8 allocates 56 bytes and initializes this tail at offset 0x34.
@@ -104,12 +107,8 @@ s32 func_88223554(void) {
 /* mkdraft:func_88223554 end */
 
 extern u8 D_88006020[];
-extern void func_88001900(void);
 extern s32 func_880020CC();
-extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
-extern void func_88002720(void *arg0, u16 arg1, void *arg2);
 extern s32 func_8821B7C0(void);
-extern void func_8821B980(u16 arg0, s32 arg1);
 extern s32 func_8821C0B0(void);
 // FAKE: the state block is read through a pointer-typed load of D_88234850
 // (`*(u8 **)&D_88234850`). This file declares the global as s32, so the plain
@@ -203,29 +202,8 @@ extern u8 *D_8800ECFC;
 extern u8 *D_8800ED04;
 extern u8 *D_8800ECC8;
 extern u8 *D_8800687C;
-extern void func_880008B0(s16, s16, s16);
-extern void func_88002BA0(u8, u8, u8);
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D27C(u8 *, s32, s32);
-extern void func_88002EC0(s16, s16, u16, u16, u8);
-extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern s32 func_8004D334(s32, s32);
-extern void func_8004D40C(s32);
-extern void func_8004D5B8(s32, s32, s32, const char *, ...);
-extern void func_800498C4();
-extern void func_880006BC(u8 *);
-extern void func_800496A4();
-extern void *func_88000510(void *, s8);
-extern void func_880006E0(void *);
-extern s32 func_80063270(u8);
 extern void func_80048E30(void *, s32, s32, s32, s32);
-extern void *func_8004C874(s32, s32);
-extern void func_80049064(s32, s32, s32, const char *);
-extern void func_8004972C();
-extern void func_800499EC();
-extern void func_8004B314(s32, s32, s32, s32);
-extern void func_8004B2CC(s32, s32, s32, s32, u8, u8, u8, s32);
 #define ST ((u8 *)D_88234850)
 #define F(o, t) (*(t *)(ST + (o)))
 #define SELECTED(i) D_882338E0[F(0xE, s16) + (i)]
@@ -368,12 +346,9 @@ void func_88223850(void) {
     }
 }
 
-extern void *Util_Malloc(s32);
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
-extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
-extern s32 func_80001FF0(void);
 extern u8 D_8800ED50[];
 
 void func_882241B8(void) {

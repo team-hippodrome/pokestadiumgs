@@ -215,4 +215,19 @@ s32 func_818055A4(void *arg0, u8 *arg1);
 f32 func_818055E0(void *arg0, u8 *arg1);
 void func_81805644(s32 arg0, s32 arg1, s32 arg2);
 
+
+void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 fmt, s32 size, s32 swapped);
+void func_81801810(u8 *arg0, s32 arg1, s32 arg2);
+void func_8180194C(u8 *arg0, u8 *arg1, u8 *arg2, f32 arg3);
+void func_81802208(s32 arg0, f32 arg1);
+void func_81802308(s32 arg0);
+void func_81802438(s32 arg0);
+void func_81802754(void *arg0, void *arg1, f32 arg2);
+s32 func_81802BF0(s32 arg0);
+s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_81804858(s32 arg0);
+u8 * func_818054D0(void *arg0, u8 arg1);
+void WidgetResources_DrawSelection(s32 arg0, s32 arg1, s32 arg2);
+void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2);
+
 #endif // _FRAGMENT4_H_

@@ -1,10 +1,13 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment64.h"
+#include "4EE50.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "3A00.h"
 
 
 /* mkdraft:func_87F01DA0 begin */
-extern u8 *D_87F11980;
 
 
 void func_87F00944(void *arg0, Color_RGBA8_u32 c1, Color_RGBA8_u32 c2, s32 arg3);
@@ -52,7 +55,6 @@ s32 func_87F01DA0(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_87F01DA0 end */
 
-extern u8 *D_87F11980;
 void func_87F01E8C(s32 arg0, u8 *arg1) {
     s32 flag;
     u32 mode;
@@ -84,15 +86,8 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_87F01F34 begin */
-extern u8 *D_87F11980;
-extern s32 func_87F01DA0(s32, void *);
-extern void func_87F01E8C(s32, u8 *);
 extern void func_87F0E390(u8 *, s32);
 extern s32 func_8004DC6C(s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 func_8004EB58(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void func_87F0AB08(s32, s32, void (*)(s32, u8 *), s32);
 extern void func_87F0AA80(s32, s32, void *);
@@ -132,9 +127,7 @@ void func_87F01F34(s32 arg0) {
 /* mkdraft:func_87F01F34 end */
 
 /* mkdraft:func_87F02104 begin */
-extern s32 func_80001FF0(void);
 extern void func_800279C4(u16);
-extern u8 *D_87F11980;
 
 s32 func_87F02104(void) {
     s32 result;

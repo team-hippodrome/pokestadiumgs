@@ -1,13 +1,17 @@
 #include "global.h"
 #include "44300.h"
+#include "641E0.h"
+#include "7A50.h"
+#include "39C70.h"
+#include "3EA20.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+extern void _bzero(void *, s32);
 
 
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 process_geo_layout(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_80043714(void *arg0, s32 arg1, s32 arg2) {
@@ -27,10 +31,6 @@ void func_80043714(void *arg0, s32 arg1, s32 arg2) {
 // Render list made by func_800437B4; func_80043714 sets the geo layout at 0x14 and
 // D_80094CF0 at 0x18.
 
-extern void *main_pool_alloc(s32, s32);
-extern void *func_800071A4(s32, s32, s32, s32, s32);
-extern void GfxImage_AttachDepthBuffer(u8 *, u8 *);
-extern void _bzero(void *, s32);
 
 // Same code as Pokemon Stadium's PokeIcon_CreateRenderList (src/poke_icon.c): allocates
 // arg1 slots, each with an arg2 x arg3 16-bit color image cleared to 0 and sharing the
@@ -210,20 +210,13 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_80043C14 begin */
 extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
-extern void GeoRender_AdvanceFrameCounter(void);
-extern void func_8003C964(s32);
-extern void Geo_RenderRootNode(s32);
-extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
 extern void ModelAnim_SetResourceAnimation(void *, void *, s32);
 extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
-extern void ModelAnim_SetFrame(u8 *, s16);
 
 // Three-component vector copied into the model's 0x24 field.
 
@@ -292,8 +285,6 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 
 
 extern u16 func_80037B08(u16, Func80041FA0State);
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
-extern s32 func_8006456C(s32);
 extern s32 func_800427B8(s32);
 extern s32 func_800428F8(s32);
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
@@ -403,7 +394,6 @@ extern s32 func_8004BB58(s32, s32);
 extern s32 func_8004BC6C(s32, s32);
 extern f32 func_8004BAE8(s32, s32);
 extern void func_8004BBA8(s32, s32, void *);
-extern s32 func_80043AEC(CopyState_80043AEC *, s32, void *);
 s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
     u8 sp28[0xC];

@@ -1,20 +1,28 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment34.h"
+#include "44E70.h"
+#include "47580.h"
+#include "615D0.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
+#include "4AC10.h"
+#include "4C2E0.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 /* Runtime menu allocated by func_88507FA8 (48 bytes). */
 
 
-extern void Util_Free(s32);
 extern s32 D_880068B4;
-extern F34ConfirmMenu *D_88523010;
 
 void func_88506990(void) {
     D_880068B4 = 1;
     Util_Free((s32)D_88523010);
 }
 
-extern void func_800226C0(s32);
 extern void func_8850A0A0(s32, s32, s32, s32);
 void func_885069C0(void) {
     if ((*(s32 *)((u8 *)(D_88523010) + (0x18))) != 0) {
@@ -25,12 +33,10 @@ void func_885069C0(void) {
     func_8850A0A0(0x28, 0x14, 0x230, 0x100);
 }
 
-extern void func_88004990(s32,s32);
 void func_88506A20(void){func_8850A0A0(0,0,0x280,0x1E0);func_88004990(0,0);func_88004990(1,0);func_88004990(2,0);if(*(s32 *)((u8 *)D_88523010+0x18)!=0)func_88004990(3,0);func_88004990(4,0);func_88004990(5,0);}
 
 extern s8 D_8800EF41;
 extern u8 D_8850D6D8;
-extern s8 D_8800EF40;
 void func_88506AA8(void) {
     s16 temp_v1;
     s8 *var_a0;
@@ -48,18 +54,9 @@ void func_88506AA8(void) {
 }
 
 /* mkdraft:func_88506B2C begin */
-extern F34ConfirmMenu *D_88523010;
 extern u8 D_8850D6D8;
 extern u8 D_8850D678[];
 
-extern u8 *func_88500CF0(u8);
-extern s32 fragment29_main(u8);
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_80062304(u8 *);
-extern void _bzero(void *, s32);
-extern s32 func_80063754(s32);
 extern s32 func_80058FD0(s32);
 extern s32 func_80059468(s32);
 extern s32 func_8005B078(s32);
@@ -388,11 +385,9 @@ void func_88507370(void) {
 }
 /* mkdraft:func_88507370 end */
 
-extern s32 func_8004C874(s32, s32);
 extern s32 func_88002958(s32 *, s32, s32, s32);
 // Returns the selected resource address as a 32-bit word.
 //@src/4CC20.c
-extern s32 func_8004C990(s32, s32);
 extern void func_880048D4(s32, s32, s16, s16, s32, s32, u8, u8, u8,
                            s32 *, s32 *, s32 *, s32 *, u8, u8, s32);
 extern void D_88000E4C(void);
@@ -425,10 +420,6 @@ void func_885075A8(void) {
     }
 }
 
-extern void func_88506AA8();
-extern void func_8850716C();
-extern void func_88507370();
-extern void func_885075A8();
 extern MenuResult D_88523018;
 void func_88507724(void) {
     switch (D_88523018.state) {                           /* irregular */
@@ -455,17 +446,8 @@ extern s32 D_8800687C;
 
 extern f32 D_80087E50[];
 extern Gfx *D_800D0510;
-extern void func_88504AF0(s16, s16);
-extern void func_88000808(s32, s32, s32, s32, s32);
 extern void func_80049668(s32);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_800496A4(s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern s32 func_8004B7A4(s32);
 extern s32 func_80048E30(s32, s32, s32, s32, s32);
-extern void func_8004AF18(s32, s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 #define GFXW(a, b) do { Gfx *_g = D_800D0510++; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)
 void func_8850779C(void) {
     static s16 D_8850D2D0 = 0;

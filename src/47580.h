@@ -99,4 +99,23 @@ void Font_EndTexturedTextRendering(void);
 void func_80049C70(s32 *first, s32 *second, u8 *text);
 void func_80049D9C(u8 *first, u8 *second, u8 *third, u8 *text);
 
+
+s32 func_80046B2C(u8 *state, s32 mode, s32 font);
+s32 func_80046CA8(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a);
+s32 func_80046E64(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a);
+void func_80046F2C(u8 *arg0, s32 arg1);
+s32 func_80047058(u16 arg0);
+s32 func_80047104(s32 arg0);
+s32 func_80047158(s32 arg0);
+s32 func_80047244(u8 *state, s32 font);
+void func_80047398(s32 font, s32 width, s32 height);
+u8 * func_80047558(s32 arg0, s32 arg1);
+s32 func_80047738(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_800481C0(u8 *arg0, s32 value);
+u8 * func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw);
+s32 func_80048830(u8 *state, s32 x, s32 y, s32 character, s32 draw);
+void func_800496D8(s32 arg0, s32 arg1);
+
+void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
+
 #endif // _47580_H_

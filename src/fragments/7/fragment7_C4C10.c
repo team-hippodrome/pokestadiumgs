@@ -1,8 +1,9 @@
 #include "global.h"
 #include "fragment7.h"
-
-
+#include "615D0.h"
 extern void _bzero(void *, s32);
+
+
 void func_8300A9E0(void *arg0) {
     s32 index;
     u8 *dst;
@@ -22,9 +23,6 @@ typedef struct { u32 words[17]; } Fragment7RuleRecord;
 extern ColorAdjustment func_8003F5AC(u8 *);
 
 typedef struct { Fragment7BankHeader header; Fragment7RuleRecord records[8]; } Fragment7RuleBank;
-extern u8 *func_8006218C(s32, s32, s32, s32);
-extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
-extern s32 func_80062304(u8 *);
 void Fragment7_InitializeRuleBank(void *bank, s32 expanded, s32 source) {
     _bzero(bank, sizeof(Fragment7RuleBank));
     ((Fragment7RuleBank *)bank)->header.capacity = expanded ? 8 : 5;
@@ -80,8 +78,6 @@ void Fragment7_SwapRuleRecords(void *bank, s32 first, s32 second) {
     }
 }
 
-extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
-extern u8 * func_8006218C(s32, s32, s32, s32);
 void Fragment7_SaveRuleBank(void *bank) {
     u8 *handle = NULL;
 

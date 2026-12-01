@@ -58,4 +58,10 @@ void func_800049B8(void);
 void func_80004B78(void);
 s32 BinArchive_GetCachedFile(BinArchive *archive, s32 file_number);
 
+
+void func_80003F74(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3);
+u8 * func_800042C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3);
+void func_800045E0(void *base_addr, u32 addr);
+void * func_80004B4C(s32 arg0, s32 arg1);
+
 #endif // _4420_H_

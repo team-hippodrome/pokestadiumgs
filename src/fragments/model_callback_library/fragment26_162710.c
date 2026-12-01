@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment26.h"
+#include "6E850.h"
+#include "36300.h"
+#include "39C70.h"
+#include "3FBE0.h"
 
 
 extern Vec3f D_8100614C;
@@ -13,10 +17,6 @@ void func_81003E60(Func81003E60State *arg0) {
     arg0->misc = 0;
 }
 
-extern Func81003ECCHeaderRetry *D_8100678C;
-extern Func81003E60StateRetry *D_81006780;
-extern void *func_8003F54C(void *);
-extern void func_81003E60();
 void func_81003ECC(void *context) {
     s32 i;
     D_8100678C = func_8003F54C(context);
@@ -41,7 +41,6 @@ void func_81003F44(void) {
 extern ParticleEffectModel26 *D_8009491C;
 extern ParticleTriggerFrames26 D_81006020[];
 extern Vec3f D_81006188;
-extern void *func_8003936C(s32);
 // Initializes an inactive slot from the current and parent matrix origins.
 // Species select particle scale, position jitter, velocity, and slot count.
 void Particle31_SpawnSpeciesEffect(Func81003E60State *slot) {
@@ -247,8 +246,6 @@ void Particle31_UpdateSpeciesEffectTrigger(Func81003E60State *slot) {
 extern u8 *D_80094920;
 extern Color_RGB8 D_81006194, D_81006198, D_8100619C, D_810061A0;
 extern u8 *D_80094908;
-extern void func_80070DEC(f32 [4][4], void *);
-extern void MtxF_Copy(u32 *, u32 *);
 extern u32 Gfx_AllocDisplayList(s32);
 // Draws one species effect and advances its motion when the pool is enabled.
 Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot, void *raw_resources, s16 legacy_slot) {
@@ -435,7 +432,6 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
     return gfx;
 }
 
-extern Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *, Func81005480Slot *, void *, s16);
 Gfx *Particle31_BuildDisplayList(Gfx *gfx, Func81005480Slot *slots, void *arg2, s16 arg3) {
     s32 i;
     for (i = 0; i < 10; i++, slots++) {
@@ -480,9 +476,6 @@ void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state
 
 /* mkdraft:func_81005628 begin */
 extern ParticleEffectModel26 *D_8009491C;
-extern Func81003ECCHeaderRetry *D_8100678C;
-extern Func81003E60StateRetry *D_81006780;
-extern void *func_8003F54C(void *);
 
 
 void func_81005628(u8 *arg0) {
@@ -545,9 +538,6 @@ void func_81005628(u8 *arg0) {
 
 /* mkdraft:func_81005758 begin */
 extern ParticleEffectModel26 *D_8009491C;
-extern Func81003ECCHeaderRetry *D_8100678C;
-extern Func81003E60StateRetry *D_81006780;
-extern void *func_8003F54C(void *);
 
 
 void func_81005758(ParticleEffectModel26 *model, u8 *data) {

@@ -1,9 +1,11 @@
 #include "global.h"
 #include "fragment18.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
 
 
 extern void _bzero(void *, s32);
-extern s32 func_8004C8C0(s32);
 void fragment18_main(u8 *arg0) {
     _bzero(arg0, 0x24);
     *(s16 *)(arg0 + 0x00) = -1;
@@ -105,16 +107,6 @@ s32 func_8170024C(void)
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern u16 *func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D19C(s32, s32, u16 *, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800499EC(void);
-extern s32 func_800472B8(s32);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // IDO 7.1 puts the more complex operand subtree in src1 of addu. Writing the
 // coordinate as a plain local in this arm makes the *mid load win src1 and the
@@ -215,7 +207,6 @@ s32 func_8170031C(u8 *arg0) {
 }
 
 extern void _bzero(void *, s32);
-extern s32 func_8004C8C0(s32);
 extern void func_81700020(u8 *);
 s32 func_81700908(void)
 {
@@ -225,8 +216,6 @@ s32 func_81700908(void)
 }
 
 /* mkdraft:func_81700974 begin */
-extern u16 *func_8004C990(s32, s32);
-extern s32 func_80049148(s32, s32, const char *, ...);
 
 // Fills in the 0x24-byte move record D_81700DB0[arg0] and returns 1, or returns 0
 // when arg0 >= 4 or the record's s16 at +4 is already non-zero. Stores, in order:
@@ -311,7 +300,6 @@ s32 func_81700B2C(s32 arg0) { s32 result = 0; if (arg0 < 4) result = *(s16 *)((u
 s32 func_81700B58(s32 arg0) { s32 result = 0; if (arg0 < 4) result = (*(u16 *)((u8 *)D_81700DBC + arg0 * 36) & 2) != 0; return result; }
 
 /* mkdraft:func_81700B8C begin */
-extern s32 func_80049148(s32, s32, const char *, ...);
 
 s32 func_81700B8C(s32 arg0, const char *arg1) {
     unk_D_81700DB0 *entry;

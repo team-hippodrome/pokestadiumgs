@@ -1,5 +1,8 @@
 #include "global.h"
 #include "3E40.h"
+#include "3280.h"
+#include "4420.h"
+#include "95C0.h"
 
 
 u32 Memmap_GetFragmentVaddr(u32);
@@ -30,8 +33,6 @@ void Util_Memcpy(u32 *dst, const u32 *src, s32 wordCount) {
     }
 }
 
-extern void main_pool_init(void *, s32);
-extern void Dma_InitializeCompletionQueue(void);
 extern void *mem_pool_try_init(s32, s32);
 extern u32 D_800871F0;
 extern u32 D_800871F4;
@@ -81,8 +82,6 @@ void Util_DrawRect(Gfx** dlist, s32 ulx, s32 lrx, u16 color) {
 
 
 extern Pool3280 *func_80002DF0(void);
-extern s32 main_pool_get_available(void);
-extern s32 HAL_Printf(s16, s16, const char *, ...);
 
 void func_800034E4(Gfx **dlist) {
     Pool3280 *pool;

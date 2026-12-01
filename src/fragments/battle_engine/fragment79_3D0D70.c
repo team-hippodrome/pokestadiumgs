@@ -1,8 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
-extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
-extern void FlatGrid16_RecomputeNormal(s32, s32);
 extern f32 sqrtf(f32);
 extern f32 __sinf(f32);
 extern const f64 D_8418C780, D_8418C790;
@@ -33,8 +32,6 @@ extern Fragment79FlatGridState *D_84187790;
 extern s16 D_841A4DA0, D_841A4DA2, D_841A4DA4;
 extern struct S1_TexturedRibbonSheet *D_84187840;
 extern void *Gfx_AllocDisplayList(s32);
-extern void func_80070C14(f32 *, f32 *, f32 *);
-extern void func_80070C68(Mtx *, f32, f32, f32, f32, f32, f32);
 void FlatGrid16_Initialize(s16 duration) {
     s32 row;
     s32 column;

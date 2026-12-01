@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment67.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 
 extern void func_82902808(s32 arg0, s32 arg1);
@@ -91,11 +93,9 @@ s32 func_8290074C(f32 arg0) {
 void func_82900798(void) {
 }
 
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 extern s32 func_800459AC(u8 *, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-extern void func_829007A0(s32, s16, u16, u16, u16, u16, u8 *, s32, s32, s32);
 
 void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9) {
     s32 y;
@@ -163,9 +163,6 @@ void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
 /* mkdraft:func_82900AFC begin */
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9);
 
 void func_82900AFC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u16 *arg4) {

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
+#include "641E0.h"
+#include "3E40.h"
 
 
 // One entry per script command: handler and command length in bytes.
@@ -29,8 +31,6 @@ void func_84107D4C(void) {
     D_84190170 += 0x10;
 }
 
-extern s32 D_8416A210;
-extern ScriptCommand D_8416A218[];
 // Script command handler: steps the script pointer D_84190170 past this command, then
 // skips whole commands (length from the command's D_8416A218 entry) until it reaches
 // command 3 or the command 10 whose zero-based occurrence number equals D_8416A210.
@@ -59,7 +59,6 @@ void func_84107E08(void) {
     D_84190170 += 4;
 }
 
-extern ScriptCommand D_8416A218[];
 
 void func_84107E20(void) {
     u8 cmd;
@@ -76,13 +75,9 @@ void func_84107E20(void) {
         D_84190170 += *(s32 *)((u8 *)D_8416A218 + cmd * 8 + 4);
     }
 }
-extern s32 D_8416A210;
 extern s16 D_8416A214;
-extern ScriptCommand D_8416A218[];
 extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(s32);
-extern s32 func_8006456C(s32);
-extern u32 func_80003240(u32);
 extern s32 func_84105DD0(void);
 void func_84107E70(void) {
     u8 *ptr;

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "6E850.h"
 
 extern f32 __sinf(f32);
 void func_84169B80(void) {
@@ -80,7 +81,6 @@ void AuxiliaryEffect_Update(s16 arg0) {
 
 extern u32 Gfx_AllocDisplayList(s32);
 extern u8 *D_80094908;
-extern void func_80070DEC(f32 [4][4], void *);
 Gfx* AuxiliaryEffect_DrawOne(Gfx* gfx, AuxiliaryEffectNode* node, Mtx* billboard_matrix) {
     f32 x;
     f32 y;

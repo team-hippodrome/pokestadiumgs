@@ -1,6 +1,17 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment67.h"
+#include "3FBE0.h"
+#include "3EA20.h"
+#include "36300.h"
+#include "39C70.h"
+#include "6670.h"
+#include "65820.h"
+#include "3A00.h"
+#include "44E70.h"
+#include "7A50.h"
+#include "25B20.h"
+#include "3280.h"
 
 
 s32 func_82900BA0(s32 arg0, void *arg1) {
@@ -21,7 +32,6 @@ s32 func_82900BD0(s32 arg0, void *arg1) {
 }
 
 extern void PokeIcon_InitResourceArchives(void);
-extern void func_8003F018(s32);
 extern s32 PokeIcon_AllocLoadContext(s32);
 void func_82900C04(s32 arg0) {
     PokeIcon_InitResourceArchives();
@@ -30,9 +40,6 @@ void func_82900C04(s32 arg0) {
 }
 
 
-extern void *Vec3s_SetComponents(void *arg0, s16 arg1, s16 arg2, s16 arg3);
-extern void func_8003F114();
-extern void func_8003F1DC();
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void func_800428F8(s32 arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
@@ -140,7 +147,6 @@ void func_82900FDC(void) {
     func_8290299C(D_82918859);
 }
 
-extern void ModelAnim_SetFrame(s32, s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 
@@ -168,9 +174,6 @@ void func_8290102C(void) {
 }
 
 extern s32 ModelAnim_IsAnimationDone(s32);
-extern s32 ModelAnim_IsEventTrackDone(s32);
-extern void ModelAnim_SetEventFrame(s32, s32);
-extern void ModelAnim_SetFrame(s32, s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 
@@ -236,7 +239,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_82900E98(void);
 void func_829013F8(void) {
-    extern s32 D_829188A4;
     D_829188A0 = *(void **)((u8 *)(u32)D_829188A4 + 0xC);
     D_829188A8 = 0;
     D_829188AA = 0;
@@ -286,7 +288,6 @@ void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, s32, s32, s32);
 void func_82901628(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb(arg0, arg1, arg2, arg3, 0, 0, 0);
@@ -336,9 +337,7 @@ void func_829016B0(void) {
 }
 /* mkdraft:func_829016B0 end */
 
-extern void Geo_RenderRootNode(s32);
 extern void func_82902EC0(u8, s16, s16, s16, s32);
-extern s32 D_829188A4;
 void func_82901A6C(void) {
     if (D_82918868[0x31] != 3 && D_82918868[0x32] != 0 && D_82918868[0x32] != 6) {
         func_82902EC0(D_82918859, D_829188B0[3], D_829188B0[4], D_829188B0[1], D_829188B0[2]);
@@ -347,7 +346,6 @@ void func_82901A6C(void) {
 }
 
 /* mkdraft:func_82901AE0 begin */
-extern s32 func_800061EC(void);
 extern void *func_8004C874(s32 arg0, s32 arg1);
 extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
 extern void func_800498C4(void);
@@ -384,10 +382,7 @@ void func_82901AE0(void) {
 /* mkdraft:func_82901AE0 end */
 
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, u16);
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
-extern s32 func_800061EC(void);
-extern void GeoRender_AdvanceFrameCounter(void);
 extern void func_80008648(void);
 extern Gfx *D_800D0510;
 void func_82901BA8(void) {
@@ -407,7 +402,6 @@ void func_82901BA8(void) {
     func_80008648();
 }
 
-f32 Math_StepToF(f32, f32, f32, f32);
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -456,7 +450,6 @@ void func_82901C98(void) {
     func_829012E4();
 }
 
-extern f32 Math_StepToF(f32, f32, f32, f32);
 void func_82901DD4(void) {
     f32 temp_fv0;
     f32 target;
@@ -568,7 +561,6 @@ void func_82902268(void) {
 
 /* mkdraft:func_829022E8 begin */
 extern void func_8002596C(s32);
-extern void func_80025ACC(s32);
 
 
 void func_829022E8(s32 arg0) {
@@ -674,7 +666,6 @@ void func_82902634(void) {
 
 extern void StageFade_StartFromOpaque(s32);
 extern void StageContext_SetClearColor(s32);
-extern void func_80064D28();
 extern void func_82901BA8();
 void func_8290263C(void) {
     s32 var_s0;
@@ -689,7 +680,6 @@ void func_8290263C(void) {
     } while (var_s0 != 0x10);
 }
 
-extern void func_80064D28(void);
 extern void func_82901BA8(void);
 void func_82902694(void) {
     if (D_829188EC != 0) {
@@ -721,10 +711,6 @@ void func_82902714(void) {
 }
 
 /* mkdraft:func_8290277C begin */
-extern s32 main_pool_get_available(void);
-extern u8 *MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(u8 *);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern s32 func_80040E80(u8 *, void *);
 
 s32 func_8290277C(void) {

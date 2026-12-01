@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment63.h"
+#include "3FBE0.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "4CC20.h"
 
 
 extern void *D_87F119DC;
@@ -26,7 +31,6 @@ extern Gfx *D_800D0510;
 
 extern void *D_8009491C;
 
-extern void *func_8004CA60(void *);
 
 extern void func_8003CD84(void);
 
@@ -70,12 +74,9 @@ void func_87E121AC(s32 arg0, s32 arg1) {
         func_8003CD84();
     }
 }
-extern s32 func_8004C990(s32, s32);
 extern void *func_87F025B8(void *, void (*)(void));
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0AFD0(void *, void *, void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 
 
 void func_87E123B8(s32 arg0) {
@@ -126,7 +127,6 @@ void func_87E123B8(s32 arg0) {
     }
 }
 
-extern s32 process_geo_layout(s32, s32 *);
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E12568(s32 arg0) {
     u8 *sp24;
@@ -140,13 +140,7 @@ void func_87E12568(s32 arg0) {
     u8 *var_t0;
     u8 *var_v0;
     u8 *var_v1;
-    extern void *main_pool_alloc(s32, s32);
     extern void func_87F0252C(void *, void *, void *, s32);
-    extern s32 main_pool_get_available(void);
-    extern s32 MainPool_AllocState(s32, s32);
-    extern s32 process_geo_layout(s32, s32 *);
-    extern void MainPool_FinalizeAllocation(s32);
-    extern void func_87E123B8(s32);
 
     sp24 = (u8 *)main_pool_alloc(0xC60, 0);
     sp20 = (u8 *)main_pool_alloc(0x4A0, 0);
@@ -186,8 +180,6 @@ void func_87E12568(s32 arg0) {
     func_87E123B8(arg0);
 }
 
-extern void func_8004C8C0(s32);
-extern void func_87E12568(s32);
 void func_87E12674(s32 arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
     func_8004C8C0(0x167);
@@ -202,7 +194,6 @@ void func_87E126B4(s32 arg0) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-extern s32 func_8004C990(s32, s32);
 void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *var_s0;
     u8 *var_s2 = *(u8 **)(arg0 + 12);
@@ -243,7 +234,6 @@ void func_87E127B8(void *arg0, s32 arg1, void **arg2, void **arg3) {
     }
 }
 
-extern void func_87E126D4(s32, void *, s32, s32, s32);
 void func_87E127FC(s32 arg0) {
     func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
 }

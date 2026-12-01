@@ -26,4 +26,7 @@ void func_80064F54(void);
 void Game_Thread(s32 arg0);
 void func_80065210(s32 arg0);
 
+
+s32 func_80064C20(s32 arg0);
+
 #endif // _65820_H_

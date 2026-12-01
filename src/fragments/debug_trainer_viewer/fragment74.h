@@ -36,4 +36,7 @@ s32 func_8F600948(s32 arg0);
 void func_8F6009F0(void);
 s32 fragment74_main(s32 arg0, s32 arg1);
 
+
+void func_8F600020(s32 arg0);
+
 #endif // _FRAGMENT74_H_

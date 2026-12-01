@@ -16,4 +16,7 @@ s32 func_8006D424(void);
 void func_8006D440(void);
 void Game_State19_Run(void);
 
+
+void func_8006D2C0(void);
+
 #endif // _6DEC0_H_

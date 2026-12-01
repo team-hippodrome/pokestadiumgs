@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment17.h"
+#include "3280.h"
+#include "3A00.h"
+#include "4420.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "4EE50.h"
+#include "4F800.h"
+#include "78D0.h"
+#include "8470.h"
 
 // This object's .data (0x8220D6F0-0x8220D770): four animation key lists, the
 // records that point at them, the record table used by func_822000F0, and the
@@ -80,8 +89,6 @@ s32 func_82200020(s32 arg0, void *arg1) {
 /* mkdraft:func_82200020 end */
 
 /* mkdraft:func_822000F0 begin */
-extern s32 func_800506A4(void *);
-extern void func_80050578(void *, s32);
 
 s32 func_822000F0(s32 arg0, void *arg1) {
     s32 index = *(s32 *)((u8 *)arg1 + 0x20);
@@ -106,19 +113,9 @@ s32 func_822000F0(s32 arg0, void *arg1) {
 
 /* mkdraft:func_82200184 begin */
 extern void _bzero(void *, s32);
-extern u8 *func_80047588(s32 flags, s32 side);
-extern s32 func_8004C8C0(u16 arg0);
-extern s32 func_8004D690(s32 value);
 extern s32 func_8004DC6C(s32 arg0);
 extern void func_8004DCFC(u8 *cursor, s32 *flags);
 extern void func_8004E308(void *arg0, void *arg1, void *arg2);
-extern s32 func_8004EB58(s32 pool_state, s32 arg1);
-extern void *func_8005049C(void *arg0, s32 arg1);
-extern void func_8005053C(void *arg0, u8 *arg1);
-extern void func_80050578(void *arg0, s32 arg1);
-extern void *main_pool_get_available(void);
-extern void *MainPool_AllocState(s32 arg0, s32 arg1);
-extern void MainPool_FinalizeAllocation(void *arg0);
 
 // Slide state kept between this fragment's geo callbacks; func_822003EC passes
 // the address of D_8220E2D0 to func_82200184. Fields 0x8-0x18 hold the cursors
@@ -216,21 +213,12 @@ s32 func_82200374(void) {
 }
 /* mkdraft:func_82200374 end */
 
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern s32 func_8004C09C(s32);
 extern void func_80055948(s32);
 extern void func_80054E48(s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_82200184(s32 *, s32);
 extern void func_822033BC(s32 *);
 extern void func_8220792C(s32 *, s32);
 

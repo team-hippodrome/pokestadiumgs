@@ -33,4 +33,14 @@ void func_82802224(u8 *arg0, void *arg1);
 s32 func_8280276C(u8 *arg0);
 void func_828027C0(u8 *arg0);
 
+
+s32 func_828001FC(u8 *arg0);
+void func_82800620(s32 arg0, s32 arg1, f32 arg2);
+void func_82800864(f32 arg0, s16* arg1);
+void func_82800984(s32 arg0, f32 arg1);
+void func_82800BC8(s32 arg0, f32 arg1);
+s32 func_82801718(u8 *arg0, s32 arg1, s32 arg2);
+void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2);
+void func_82801F88(u8 *arg0, s32 arg1);
+
 #endif // _FRAGMENT10_H_

@@ -1,21 +1,33 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment38.h"
+#include "269B0.h"
+#include "3280.h"
+#include "36220.h"
+#include "36300.h"
+#include "3E40.h"
+#include "3EA20.h"
+#include "4420.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4C2E0.h"
+#include "4CC20.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "C180.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
 
 u8 *fragment38_main(void) {
     return D_88904190 + 0x6C;
 }
 
-extern s32 main_pool_push_state(s32);
-extern void *Util_Malloc(s32);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(s32);
 extern void func_88004FF0(s32);
 extern void *D_80128C64;
 extern ModelPreviewState *ModelPreview_Create(void *,s32,s32);
 extern s32 func_80042D74(u8 *,s32);
 extern void func_88005714(void *);
-extern s32 func_80001FF0(void);
 
 void LabPC_InitEvolutionView(void) {
     main_pool_push_state(0x45564F56);
@@ -34,8 +46,6 @@ void LabPC_InitEvolutionView(void) {
     func_80042D74(*(u8 **)(D_88904190 + 96), (s32)func_88005714);
 }
 
-extern void Util_Free(void *arg0);
-extern void main_pool_pop_state(s32 arg0);
 void func_88900494(void) {
     Util_Free(D_88904190);
     main_pool_pop_state(0x45564F56);
@@ -110,11 +120,9 @@ void func_8890077C(void) {
 }
 
 
-extern void func_800226C0(s32);
 extern void func_88002720(s16 *,u16,void *);
 extern void func_88004990(u8, s32);
 
-extern void LabPC_OpenChoiceWindow(s32 mode);
 
 
 void LabPC_HandleChoiceInput(void) {
@@ -243,7 +251,6 @@ void func_88900C54(void) {
 extern u8 D_889041A0;
 
 extern u8 D_88006020[];
-extern void LabPC_OpenChoiceWindow(s32);
 
 void LabPC_HandleMovePaneInput(void) {
     LabPCControllerMovePane *pane = (LabPCControllerMovePane *)(D_88904190 + 72);
@@ -308,11 +315,9 @@ void func_88900EE4(void) {
     ((void (*)(void))(u32)*(u32 *)(D_88904190 + 0x130))();
 }
 
-extern s8 *func_8004B7A4(s32);
 
 extern void func_80060F68(s8 *, s8 *);
 
-extern s32 HAL_Strcmp(s8 *, s8 *);
 
 extern u8 func_880032C4(void);
 
@@ -322,26 +327,18 @@ extern void func_800225C4(s32);
 
 extern void func_88902BE0(u8 *, u8);
 
-extern s32 func_88902CF0(void *, u8 *, s8);
 
-extern void func_800619E8(void *);
 
 extern s32 func_8003F2C4(void *, void *, s32);
 
-extern s32 ModelAnim_IsFinished(void *);
 
-extern s32 func_8000204C(void);
 
-extern void func_80026068(s32);
 
 extern void func_80042F94(void *, void *);
 
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 
 
-extern s32 func_88902E4C(u32 *, u8 *, s8);
 
-extern char *LabPC_FormatColoredMoveName(char *, u8);
 
 void func_88900F54(void) {
     enum { ready_status = 1 };
@@ -548,24 +545,12 @@ extern u8 D_80094F50[];
 extern f32 D_80087E50[];
 extern s32 func_80043678(u8 *);
 extern void func_800088DC(void);
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D27C(u8 *, s32, s32);
 extern void func_88002C2C(s32, s32, s32);
 extern s32 func_8004CA10(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern void func_88002CB8(s16, s16, s32, s32);
 extern void func_88002EC0(s16, s16, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern s32 func_88900528(s32);
-extern s32 func_8004C54C(s32, void *);
 
-extern void *func_8004C8A0(void *, s32, s32, s32);
 extern void func_80048E30(u8 *, s32, s32, void *, s32);
-extern void func_800499EC(void);
 extern void func_80006F70(Gfx **, s16, s16, s32, s32);
 extern void func_880015F4(s16, s16, s32, s32, s32, s32, s32, s32);
 
@@ -744,8 +729,6 @@ void func_88901A24(void) {
 #undef PY
 
 extern void *BinArchive_Open();
-extern void *func_80004B4C(s32 arg0, s32 arg1);
-extern s32 func_800356CC(s32 arg0);
 
 // Evolution dispatcher for the lab PC's evolution view (LabPC_OpenEvolutionView
 // passes its kind/mode through). Mode 0 evolves by level through
@@ -795,15 +778,8 @@ void func_88902624(s32 mode, u8 *pokemon, s8 level) {
     }
 }
 
-extern Color_RGBA8 *Color_SetRGB(Color_RGBA8 *, u8, u8, u8);
 extern void func_80042F94(void *, void *);
-extern void Audio_InitializeBufferMemory(void *);
 extern u8 D_880068C0[];
-extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern s32 func_8005DC48(s32, s32);
-extern void func_88902624(s32, u8 *, s8);
-extern s32 func_88902E4C(u32 *, u8 *, s8);
-extern char *LabPC_FormatColoredMoveName(char *, u8);
 extern void func_88005048(void);
 
 u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,

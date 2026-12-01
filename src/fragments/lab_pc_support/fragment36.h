@@ -50,4 +50,7 @@ void func_88700CE4(void);
 s16 func_8870118C(s16 arg0);
 void func_88701240(void);
 
+
+extern Fragment36NameEntry *D_88701E00;
+
 #endif // _FRAGMENT36_H_

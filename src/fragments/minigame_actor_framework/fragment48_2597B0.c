@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment48.h"
+#include "36300.h"
 
 
 void func_87C037B0(void) {}
@@ -10,8 +11,6 @@ extern void guOrthoF(f32 mf[4][4], f32 l, f32 r, f32 b, f32 t, f32 n, f32 f, f32
 extern void guPerspectiveF(f32 mf[4][4], u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far, f32 scale);
 extern void guLookAtReflectF(f32 mf[4][4], LookAt *l, f32 xEye, f32 yEye, f32 zEye, f32 xAt, f32 yAt, f32 zAt, f32 xUp, f32 yUp, f32 zUp);
 extern void guMtxCatF(f32 m[4][4], f32 n[4][4], f32 r[4][4]);
-extern void MtxF_Copy(u32 *dest, u32 *src);
-extern void MtxF_Identity(f32 *arg0);
 
 
 void func_87C037C0(u8 *arg0, F48Camera *camera) {

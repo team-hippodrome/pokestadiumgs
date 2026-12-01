@@ -33,4 +33,10 @@ void func_8F7011C8(void);
 void func_8F701224(void);
 s32 fragment76_main(s32 arg0, s32 arg1);
 
+
+void func_8F700420(void);
+void func_8F70058C(u8 arg0);
+void func_8F7007B8(u8 arg0);
+void func_8F70107C(void);
+
 #endif // _FRAGMENT76_H_

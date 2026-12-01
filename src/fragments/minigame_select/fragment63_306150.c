@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment63.h"
+#include "585D0.h"
+#include "8470.h"
+#include "audio_cue_dispatch.h"
+#include "36300.h"
+#include "3D630.h"
+#include "3FBE0.h"
+#include "4CC20.h"
 
 
 s32 func_87E10E64(s32);
@@ -86,7 +93,6 @@ void func_87E028D8(void *arg0) {
 }
 /* mkdraft:func_87E028D8 end */
 
-extern void func_8004C8C0(s32);
 void func_87E02A28(void) { func_8004C8C0(0x1A8); func_8004C8C0(0x1B2); func_8004C8C0(0x1A3); func_8004C8C0(0x1A5); func_8004C8C0(0x1A6); func_8004C8C0(0x1A7); }
 
 void func_87E02A70(void *arg0) {
@@ -116,8 +122,6 @@ void func_87E02A70(void *arg0) {
 extern void *D_87F119DC;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 void func_87E02B60(void) {
     u8 *obj;
     s32 sel[1];
@@ -175,7 +179,6 @@ void func_87E02B60(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E02F40(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -195,10 +198,7 @@ void func_87E02F40(s32 arg0, s32 arg1) {
 
 void D_87E03018(void) {}
 
-extern s32 GbSave_GetPortAvailability(s32);
 extern u8 func_8005D92C(s32 index);
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 void func_87E03020(void *arg0) {
     s32 result = -1;
     if (GbSave_GetPortAvailability(*(u8 *)((u8 *)arg0 + 8)) != 1) {
@@ -220,7 +220,6 @@ void func_87E03020(void *arg0) {
 }
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E030F0(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -246,14 +245,9 @@ extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 extern void func_80007328(Gfx **, s32);
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);
 // The frame helpers forward the texture address returned by func_8004C990.
 //@src/fragments/63/fragment63_305090.c
-extern s32 func_87E01798(s32);
-extern s32 func_87E017CC(s32);
-extern s32 func_87E01834(s32);
 // The record pointer arrives in $a0 (retail `lw $s3, 0x14($a0)` at 0x306B5C and
 // `or $s4, $a0, $zero` at 0x306B64), so func_87E031C0 and its func_87E03448 caller below
 // take one argument. func_87E03448 forwards $a0 without writing it, so its bytes are
@@ -314,7 +308,6 @@ void func_87E031C0(void *arg0) {
 }
 /* mkdraft:func_87E031C0 end */
 
-extern void BgStage_DrawFrame(void);
 void func_87E03448(u8 *arg0) {
     func_87E031C0(arg0);
     BgStage_DrawFrame();
@@ -411,7 +404,6 @@ void func_87E035E4(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E0375C(s32 arg0, s32 arg1) {
     u8 *context;
     Func87E0375CColor *temp_a0;
@@ -437,8 +429,6 @@ extern void func_87F02684(s32);
 extern s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation);
 extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 
 
 void func_87E03850(void *arg0) {
@@ -530,7 +520,6 @@ void func_87E03A08(void *arg0) {
   }
  }
 }
-extern void func_8003F1DC(void *arg0);
 extern void *func_87F025B8(void *arg0, void *arg1);
 extern void func_87F02684(s32);
 
@@ -646,7 +635,6 @@ void func_87E03D80(u8 *arg0) {
 /* mkdraft:func_87E03E48 begin */
 extern void func_87F0B1A4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
-extern u32 func_8003570C(void);
 
 // Walks the list at arg0 + 0x14. Each entry's object pointer at offset 0x20
 // names a state block at object + 0x10, which func_87F0B1A4 receives with the
@@ -685,7 +673,6 @@ void func_87E03E48(void *arg0) {
 }
 /* mkdraft:func_87E03E48 end */
 
-extern s32 func_87E016D8(void *);
 s32 func_87E03FF0(void *arg0) {
     s32 result;
     void *p;
@@ -726,10 +713,8 @@ void func_87E04048(void *arg0) {
 }
 
 /* mkdraft:func_87E04114 begin */
-extern void func_800226C0(s32);
 extern s32 func_800279C4(s32);
 extern void func_87E0168C(s32 arg0, u8 arg1, s32 arg2);
-extern void func_87E027E0(void *arg0);
 extern void func_87F0277C(void *arg0);
 extern s32 func_87F0E610(u8 *arg0, u8 *arg1);
 

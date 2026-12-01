@@ -1,11 +1,12 @@
 #include "global.h"
 #include "fragment79.h"
+#include "638E0.h"
+#include "615D0.h"
 
 
 extern u8 *D_841951F8[];
 extern u8 *D_84195200[];
 extern u8 *D_84195208[];
-extern void func_84125508(u8 *, u16, u8);
 void BattleMoveState_RefreshSelectedStats(u8 side) {
     u8 *stat_base;
     u8 selected_record;
@@ -28,7 +29,6 @@ void BattleMoveState_RefreshSelectedStats(u8 side) {
     ((MoveStatSide *)D_8419EE00)[1 - side].records[D_841951F8[1 - side][10]].unk_0B = D_84195200[1 - side][1];
 }
 
-extern void BattleMoveState_RefreshSelectedStats(u8);
 void func_84155A1C(void) {
     BattleMoveState_RefreshSelectedStats(0);
     BattleMoveState_RefreshSelectedStats(1);
@@ -50,8 +50,6 @@ void BattleMoveState_CopySelectedMoves(u8 side) {
     }
 }
 
-extern u8 func_80062D5C(u8);
-extern u8 func_80062D20(u8);
 void BattleMoveState_RecordMoveAgainstSlot(u8 side, u8 selected, u8 opposing, u8 move) {
     if (func_80062D5C(move) != 0) {
         switch (func_80062D20(move)) {
@@ -114,7 +112,6 @@ u8 func_84155D5C(u8 arg0, u8 arg1, u8 arg2) {
     return D_8419EE17[arg0 * 0x132 + arg1 * 0x18 + arg2];
 }
 
-extern u8 func_84154B24(void);
 extern s32 func_800630C0(u8);
 u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
     u8 active_side;
@@ -154,9 +151,7 @@ u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
 
 extern u8 *func_8414A3A0(u8);
 
-extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
 
-extern void func_84155F28(u8, u8);
 
 void func_84155F28(u8 arg0, u8 arg1) {
     MoveStatRecord *record;
@@ -235,7 +230,6 @@ void BattleMoveState_CopyPartyStatToRecord(u8 side, u8 slot, u8 stat) {
     }
 }
 
-extern void func_84155F28(u8, u8);
 void func_84156464(u8 arg0) {
     s32 i;
     D_8419EE01[arg0 * 0x132] = 1;
@@ -247,7 +241,6 @@ void func_84156464(u8 arg0) {
     BattleMoveState_RefreshSelectedMoves(arg0);
 }
 
-extern void func_84156464(u8);
 void func_84156510(void) {
     s32 i;
     i = 0;

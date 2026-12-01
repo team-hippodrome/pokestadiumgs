@@ -1,12 +1,13 @@
 #include "global.h"
 #include "fragment31.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "3E40.h"
 
 
-extern void func_800226C0(s32);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
 extern void func_88220AD0(s16, s16);
-extern void func_88001900(void);
 extern s8 *D_882345F4;
 extern s32 D_88234660;
 extern s32 D_880068B4;
@@ -31,7 +32,6 @@ void func_88230F5C(void) {
                      D_882349C0->x + D_882349C0->width, D_882349C0->y + 20);
 }
 
-extern s16 D_8800EF58;
 void func_88230FF4(void) {
     s16 half;
     s16 alpha;
@@ -48,10 +48,6 @@ void func_88230FF4(void) {
 }
 
 extern void *D_8800EF54;
-extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern s32 func_88216D98(s8, s8);
-extern s32 func_88216E28(s8, s8);
-extern void *Util_Malloc(s32);
 void func_882310A0(void) {
     func_88005B60(1, func_88230F5C, func_88230FF4, func_88230EE0);
     D_882349C0 = Util_Malloc(8);

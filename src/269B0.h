@@ -14,4 +14,9 @@ typedef struct {
 } unk_D_800D1930;
 
 
+
+s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3);
+void Audio_InitializeBufferMemory(void *buffer);
+void func_80026068(u32 arg0);
+
 #endif // _269B0_H_

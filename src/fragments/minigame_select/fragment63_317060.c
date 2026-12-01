@@ -1,6 +1,14 @@
 #include "global.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
+#include "641E0.h"
+#include "4CC20.h"
+#include "3EA20.h"
+#include "36300.h"
+#include "3A00.h"
+#include "3D630.h"
+#include "3280.h"
+#include "39C70.h"
 
 
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -41,9 +49,6 @@ void func_87E1374C(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E13848(s32 arg0, s32 arg1) {
     u8 *context;
     void *temp_v0;
@@ -116,7 +121,6 @@ void *func_87E13C94(u8 *arg0) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern void GeoRender_ApplyMaterialState(void);
 void func_87E13D18(s32 arg0, s32 arg1) {
     Func87E13D18Context *context;
     void *temp_v0;
@@ -134,7 +138,6 @@ void func_87E13D18(s32 arg0, s32 arg1) {
 }
 
 extern f32 D_80087E50[];
-extern u32 func_8003570C(void);
 extern void func_87E13924(void *, s32);
 extern void * D_87F119DC;
 void func_87E13E04(void) {
@@ -160,7 +163,6 @@ void func_87E13E04(void) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-extern u32 func_8003570C(void);
 
 
 void func_87E13F84(s32 arg0, s32 arg1) {
@@ -255,9 +257,7 @@ void func_87E14458(void) {
     func_87E13924(D_87F119DC, (*(s32 *)((u8 *)(D_87F119DC) + (0x20))));
 }
 
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern ColorAdjustment func_8003F5AC(u8 *);
-extern s32 func_8006456C(s32);
 extern void func_80041FA0(u8 *, u16, ColorAdjustment);
 extern s32 func_80041FD0(u8 *, u16, ColorAdjustment, s32);
 extern void func_800428F8(u8 *);
@@ -370,8 +370,6 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_87E146DC end */
 
-extern s32 ModelAnim_IsFinished(void *);
-extern void ModelAnim_SetFrame(void *, s32);
 extern void ModelAnim_SetResourceAnimation(s32, void *, s32);
 extern void func_8003F3BC(void *, s32);
 extern void * D_87F119DC;
@@ -396,8 +394,6 @@ void func_87E14898(void *arg0) {
     }
 }
 
-extern s32 ModelAnim_IsEventTrackDone(u8 *);
-extern u32 func_8003570C(void);
 extern void ModelAnim_SetEventTrack(u8 *, s32);
 void func_87E14984(void *arg0) {
     s32 sp1C;
@@ -464,8 +460,6 @@ void func_87E14A60(void) {
 }
 /* mkdraft:func_87E14A60 end */
 
-extern s32 ModelAnim_IsFinished(void *);
-extern void ModelAnim_SetFrame(void *, s32);
 extern void * D_87F119DC;
 void func_87E14BA8(void) {
     extern void ModelAnim_SetAnimation(void *, s32);
@@ -609,17 +603,10 @@ void func_87E14F98(s32 arg0) {
 }
 
 extern void func_87F0C094(void *, f32, f32, f32, f32, s32, s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
 extern s32 func_80040E80(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
 extern void *func_80037E9C(s32, void *);
 extern void func_80041E2C(void);
-extern void func_8004DDF4(s32);
 extern void func_87E11E48(void *, u8 *, s32);
-extern void func_8004C8C0(s32);
-extern u8 *MainPool_AllocAligned(s32, s32, s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 extern s32 func_87F08E3C(s32, s32);
 extern void func_87F0252C(void *, u8 *, u8 *, s32);
 extern s32 func_80041C98(s32);
@@ -777,7 +764,6 @@ void func_87E155E8(F155E8I7Owner *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4, 
     arg0->records[arg2].flags.next = arg5;
 }
 
-extern void Geo_RenderRootNode(s32);
 void WidgetTree_OpenMessagePanel_fragment63(u8 *arg0) {
     Geo_RenderRootNode(*(s32 *)(arg0 + 0x170));
 }

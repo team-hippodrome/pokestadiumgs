@@ -1,26 +1,19 @@
 #include "global.h"
 #include "66990.h"
+#include "56F90.h"
+#include "3280.h"
+#include "65820.h"
 
 
 void func_80065D90(s32 arg0) {
     D_8009DEC0 = arg0;
 }
 
-extern u8 D_81600000[];
-extern u8 D_81800000[];
 
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
-extern u8 fragment4_ROM_START[];
-extern u8 fragment5_ROM_START[];
 extern u8 fragment26_ROM_START[];
 
-extern void func_80057944(u8);
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void Game_SetState(s32);
 
 void func_80065D9C(void) {
     s32 i;

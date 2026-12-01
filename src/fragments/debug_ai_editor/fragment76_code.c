@@ -1,6 +1,15 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment76.h"
+#include "4420.h"
+#include "4AC10.h"
+#include "65820.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
+#include "3280.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "8470.h"
 
 /* The title ends across the aligned data/rodata boundary. Preserve its
  * final eight bytes before this file's jump tables. */
@@ -11,8 +20,6 @@ void func_8F700020(void) {
 
 extern u16 D_8F702288, D_8F70228C;
 extern char D_8F7022A0[], D_8F7022A4[], D_8F7022AC[], D_8F7022B4[], D_8F7022BC[], D_8F7022C4[], D_8F7022CC[];
-extern void func_800495F8(s32, s32, s32, const char*, ...);
-extern void func_800495BC(s32, s32, const char*, ...);
 void func_8F700028(void* opaque) {
     F76MenuEntry* entry = opaque;
     if (D_8F7023B0 == entry->bank) {
@@ -53,12 +60,7 @@ void func_8F700028(void* opaque) {
 }
 
 extern F76MenuEntry D_8F701358[];
-extern void Ui_DrawGradientPanel(s32, s32, s32, s32, s32, s32);
 extern s32 D_8F701350, D_8F701354;
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800499EC(void);
 void func_8F700420(void) {
     s32 index;
 
@@ -82,9 +84,6 @@ void func_8F700420(void) {
     func_800499EC();
 }
 
-extern u8 D_15833A0[];
-extern void Dma_CopyChunks(u8 *, u8 *, u8 *);
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 
 void func_8F700538(volatile u8 arg0) {
     if (arg0 != 0) {
@@ -153,7 +152,6 @@ void func_8F7006F0(void* opaque, s32 value) {
     }
 }
 
-extern void func_800226C0(s32);
 
 void func_8F7007B8(u8 arg0) {
     s32 sp1C;
@@ -428,7 +426,6 @@ void func_8F700F90(void) {
     func_8F700EF4();
 }
 
-extern void func_8F70058C(u8);
 void func_8F700FD8(void) {
     s32 temp_v0;
     temp_v0 = ((u8*)D_8F701358)[D_8F7023B4 * 0x30];
@@ -450,7 +447,6 @@ void func_8F70104C(void) {
     D_8F7023B4 = 2;
 }
 
-extern void func_8F7007B8(u8);
 void func_8F70107C(void) {
     s32 temp_v0;
 
@@ -517,11 +513,6 @@ common_tail:
     }
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
-extern void func_80064D28();
-extern void func_8F700420();
-extern void func_8F70107C();
 void func_8F7011C8(void) {
     do {
         func_80064D28();
@@ -544,18 +535,7 @@ void func_8F701224(void) {
     func_8F700538(D_8F702360);
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80047588(s32, s32);
-extern void func_8004C09C(s32);
-extern void func_80008514(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 s32 fragment76_main(s32 arg0, s32 arg1) {
     s32 sp24;
     main_pool_push_state(0x41494544);

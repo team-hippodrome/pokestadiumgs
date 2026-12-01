@@ -99,4 +99,13 @@ void func_83402F08(void);
 void func_834034CC(void);
 s32 func_83403560(s32 arg0, s16 *arg1);
 
+
+void func_83400038(s32 arg0);
+void func_83400EA4(s32 arg0);
+s32 func_83402FE8(s32 arg0);
+
+
+extern Fragment58State188 D_83404188;
+extern Fragment58NodePair D_83404848;
+
 #endif // _FRAGMENT58_H_

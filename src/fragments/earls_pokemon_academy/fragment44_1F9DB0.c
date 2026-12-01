@@ -1,8 +1,13 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "638E0.h"
+#include "641E0.h"
+#include "4CC20.h"
+extern void _bzero(s32 *, s32);
+extern void _bzero(s32 *, s32);
 
 
-extern u8 func_80062D98(u8);
 s32 func_8AF0BB40(s16 move) {
     s32 result = 1;
     u8 type = func_80062D98(move);
@@ -56,7 +61,6 @@ void func_8AF0BBF0(void *arg0) {
 /* mkdraft:func_8AF0BD2C begin */
 extern int sprintf(char *, const char *, ...);
 extern s32 func_8004C594(s32 index, s32 value);
-extern void *func_8004C8A0(void *dst, s32 size, s32 arg2, s32 arg3);
 
 
 void func_8AF0BD2C(void *arg0) {
@@ -155,15 +159,7 @@ void func_8AF0BD2C(void *arg0) {
 /* mkdraft:func_8AF0BD2C end */
 
 /* mkdraft:func_8AF0C1D8 begin */
-extern s16 D_8AF2ECF8;
-extern s32 func_8004C54C(s32 index, s32 value);
 extern s32 func_8004C594(s32 index, s32 value);
-extern void *func_8004C874(s32 arg0, s32 arg1);
-extern u8 func_80062D5C(u8 arg0);
-extern u8 func_80062DD4(u8 arg0);
-extern u8 func_80062E10(u8 arg0);
-extern u8 func_80062D98(u8 arg0);
-extern s16 func_8AF01530(s16 arg0);
 extern int sprintf(char *, const char *, ...);
 
 
@@ -327,10 +323,6 @@ init_2:
 }
 /* mkdraft:func_8AF0C6F8 end */
 
-extern void _bzero(s32 *, s32);
-extern u8 D_8AF2D5C8[];
-extern u8 D_8AF2D758[];
-extern u8 D_8AF2D8E8[];
 
 s16 func_8AF0C758(void) {
     s16 total;
@@ -408,9 +400,6 @@ u8 func_8AF0C96C(u8 *arg0) {
     return minimum;
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern u8 *func_80064800(u8);
 void func_8AF0CA00(s16 arg0) {
     s32 i;
     s32 j;
@@ -518,9 +507,6 @@ void func_8AF0CA00(s16 arg0) {
     }
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern u8 *func_80064800(u8);
 extern u8 D_8AF2D302[];
 
 void func_8AF0CE6C(s16 arg0, s16 arg1) {
@@ -620,7 +606,6 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
     }
 }
 
-extern u8 D_8AF2D8E8[];
 s32 func_8AF0D29C(s16 id) {
     s32 i;
 
@@ -639,15 +624,6 @@ s32 func_8AF0D29C(s16 id) {
 }
 
 /* mkdraft:func_8AF0D398 begin */
-extern void *func_8004C874(s32, s32);
-extern u8 func_80062F68(u8);
-extern u8 func_80063014(u8);
-extern s32 func_80063CC4(u8, u8);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern s32 func_80063BF4(u8, u8);
-extern s32 Pokemon_CanLearnGen1Machine(u8, u8);
-extern s16 func_8AF01530(s16);
 
 
 // Builds the 200-entry learnset table at D_8AF2D8E8 (func_8AF0D29C scans it in
@@ -720,7 +696,6 @@ void func_8AF0D398(s16 arg0) {
 }
 /* mkdraft:func_8AF0D398 end */
 
-extern s16 D_8AF2ECF8;
 void func_8AF0D704(void) {
     switch (D_8AF2ECF8) {
         case 0:
@@ -744,11 +719,7 @@ void func_8AF0D704(void) {
 extern s16 D_8AF2F990, D_8AF2E898, D_8AF2E89A, D_8AF2ECFA, D_8AF2ECFC, D_8AF2ECFE, D_8AF2E894, D_8AF2E896;
 extern u8 D_8AF2E9F8[], D_8AF2EA08[], D_8AF2EA18[];
 extern u8 D_8AF2EA28[], D_8AF2EAA0[], D_8AF2EB18[], D_8AF2EB90[], D_8AF2EC08[], D_8AF2EC80[];
-extern void *D_8AF2E8A4;
-extern void *D_8AF2E8A8;
-extern void *D_8AF2E8AC;
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
 extern void func_8AF00504(s32);
 extern s32 func_8AF003A8(s32);
 extern void func_8AC06E98(s32);
@@ -762,9 +733,6 @@ extern void func_8AC02C80(s32, s32, s32, void *);
 extern void func_8AC05ED4(s32, s32, void *);
 extern void func_8AC0651C(void *, s16, s32, s32, s32);
 extern s16 func_8AC00FAC(u8);
-extern void func_8AF0D398(s16);
-extern void func_8AF0CA00(s16);
-extern void func_8AF0CE6C(s16, s16);
 // Sets up the screen that page 0x45 holds. It looks up the eleven 'ers1'..'er11'
 // elements and gives each one Fragment43_FillRectangleCallback. It caches the
 // other named elements, then counts the filled entries of the three 0x14-byte
@@ -916,10 +884,6 @@ void func_8AF0D7C8(void) {
 extern void func_8AF00130(s32);
 extern s16 D_8AF2E894;
 extern s16 D_8AF2E896;
-extern s16 D_8AF2E89A;
-extern void *D_8AF2E8A4;
-extern s16 D_8AF2ECF8;
-extern s16 D_8AF2ECFA;
 void func_8AF0E084(void) {
     func_8AF00130(1);
     D_8AF2ECF8 = 0;
@@ -928,8 +892,6 @@ void func_8AF0E084(void) {
     D_8AF2E89A = D_8AF2ECFA;
 }
 
-extern void *D_8AF2E8A8;
-extern s16 D_8AF2ECFC;
 void func_8AF0E0D8(void) {
     func_8AF00130(1);
     D_8AF2ECF8 = 1;
@@ -938,9 +900,6 @@ void func_8AF0E0D8(void) {
     D_8AF2E89A = D_8AF2ECFC;
 }
 
-extern s16 D_8AF2E898;
-extern void *D_8AF2E8AC;
-extern s16 D_8AF2ECFE;
 void func_8AF0E130(void) {
     func_8AF00130(1);
     D_8AF2ECF8 = 2;
@@ -957,19 +916,9 @@ extern void func_8AC0602C(void *, u16, s32);
 extern void func_8AC060E4(void *, u16, s32);
 extern void func_8AF00130(s32);
 extern void *D_8AF263C0;
-extern s16 D_8AF2E898;
-extern s16 D_8AF2E89A;
-extern s16 D_8AF2ECF8;
-extern s16 D_8AF2ECFA;
-extern s16 D_8AF2ECFC;
-extern s16 D_8AF2ECFE;
-extern s16 D_8AF2F990;
 extern u8 D_8AF2E9F8[];
 extern u8 D_8AF2EA08[];
 extern u8 D_8AF2EA18[];
-extern u8 D_8AF2D5C8[];
-extern u8 D_8AF2D758[];
-extern u8 D_8AF2D8E8[];
 extern u8 D_8AF2EA28[];
 extern u8 D_8AF2EAA0[];
 extern u8 D_8AF2EB18[];
@@ -1127,11 +1076,6 @@ s16 func_8AF0E190(void) {
 
 extern void func_8AC04418(s32, s32, s32, s32);
 extern void func_8AC0077C(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, s32);
-extern void func_800499EC(void);
 extern void func_8AC00738(void);
 extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
@@ -1143,7 +1087,6 @@ extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern u8 D_8AC081B0[][4];
-extern s16 D_8AF2F990;
 extern u32 D_8AF2BDC4;
 extern void *D_8AF2E8A4, *D_8AF2E8A8, *D_8AF2E8AC;
 extern s16 D_8AF2E894, D_8AF2E896, D_8AF2E898, D_8AF2E89A;

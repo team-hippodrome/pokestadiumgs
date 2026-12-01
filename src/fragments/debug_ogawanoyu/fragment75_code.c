@@ -1,13 +1,24 @@
 #include "global.h"
 #include "fragment75.h"
+#include "47580.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3FBE0.h"
+#include "3A00.h"
+#include "78D0.h"
+#include "95C0.h"
+#include "7A50.h"
+#include "6DEC0.h"
+#include "39C70.h"
+#include "3EA20.h"
+#include "65820.h"
+#include "4420.h"
 
 
 extern Gfx *D_800D0510;
-extern u8 *func_8004CA60(u8 *);
 extern s32 func_8004CA10(u8 *);
 extern s32 func_8004CA24(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
@@ -135,7 +146,6 @@ void func_8FA005A0(f32 arg0, void *arg1) {
 
 void func_8FA00694_padding(void) {}
 
-extern s32 main_pool_alloc(s32, s32);
 extern u8* func_8004D878(u8*, s32, u8*);
 extern s32 D_8FA01950[], D_8FA01958[];
 void func_8FA0069C(void) {
@@ -149,29 +159,19 @@ void func_8FA0069C(void) {
 void func_8FA0071C(void) {
 }
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80054410(s32);
 extern void func_8FA010B0(s16, s16, u8);
 extern void func_8FA01110(s16);
 extern s32 func_80040E80(s32, void *);
 extern void func_8FA005A0(f32, void *);
-extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_80041E2C(void);
-extern void func_8003F018(void *);
 extern s32 func_80041C98(s32);
 extern void func_80041FA0(s32, u16, F75Arg4);
 extern void func_800428F8(s32);
-extern void func_8003F1DC(s32);
-extern void func_8003F114(s32, s32, s16, s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
 extern F75Arg4 D_8FA02040;
 extern Vec3s D_800948DC;
-extern Vec3s D_8FA02048;
 extern s32 D_8FA01950[];
 void func_8FA00724(void) {
     s32 alloc;
@@ -244,12 +244,6 @@ void func_8FA00724(void) {
 void func_8FA00AC0(void) {
 }
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s16, s16, const char *, ...);
-extern void HAL_Printf(s16, s16, const char *, ...);
 extern s32 func_80054410(s32);
 extern u8 func_8005453C(s32);
 extern u8 func_8005431C(void);
@@ -303,14 +297,9 @@ const char D_8FA01CDC[] = "--- Ogawa No Yu   GameProc() start ---\n";
 
 
 extern Gfx *D_800D0510;
-extern void GfxImage_FillCurrent(Gfx **, s32);
 extern void func_800088DC(void);
-extern void func_8006D2C0(void);
-extern s32 func_80008648(void);
 extern void func_8003C6B8(s32);
 extern void func_8003F2C4(s32, s32, s32);
-extern void GeoRender_AdvanceFrameCounter(void);
-extern s32 ModelAnim_IsFinished(void *);
 extern void func_8FA00020(s16, s16, s16, s16);
 
 
@@ -347,7 +336,6 @@ void func_8FA00E2C(void) {
 
 /* mkdraft:func_8FA00F4C begin */
 extern u8 *D_80087200;
-extern Vec3s D_8FA02048;
 extern void func_8FA005A0(f32, void *);
 
 
@@ -601,8 +589,6 @@ s32 func_8FA0125C(void) {
 }
 /* mkdraft:func_8FA0125C end */
 
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromTransparent(s32);
 
 // Same code as fragment63's func_87E0132C; in state 1 GS advances to state 2 and
 // starts StageFade_StartFromTransparent(5) when func_8FA0125C returns 1.
@@ -638,26 +624,11 @@ s32 func_8FA01718(s32 arg0) {
 void func_8FA017B0(void) {
 }
 
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 extern void func_8FA00F4C(void);
 extern s32 func_8FA01718(s32);
 extern s32 func_80055948(s32);
 extern s32 func_80054E48(s32);
-extern void Gfx_InitDisplayListBuffers(s32,s32);
-extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s8,s8,s8,s8,s8,s32);
-extern s32 func_8004C09C(s32);
-extern s32 func_8004C8C0(u16);
-extern s32 func_8004C990(s32,s32);
-extern u8* func_80047588(s32,s32);
-extern u8* Asset_LoadToSegment(s32,u8*,u8*,s32);
 extern u8 D_1000000[],D_446E30[],D_447D00[];
-extern void func_80008514(s32);
-extern void func_80008574(void);
 extern void func_80051D64(s32,s32);
 extern void func_80047610(void);
 void func_8FA017B8(void) {

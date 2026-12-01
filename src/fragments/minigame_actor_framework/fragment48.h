@@ -154,4 +154,22 @@ f32 func_87C039D4(u8 *arg0, Vec3f *arg1, f32 *arg2);
 f32 func_87C03B10(u8 *arg0, f32 *arg1);
 void func_87C03B60(u8 *arg0, Vec3f *arg1, s8 *arg2);
 
+
+f64 fragment48_main(f64 arg0);
+void * func_87C002A8(void *arg0, void *arg1, f64 arg2);
+void func_87C00628(s32 arg0, s32 arg1, s32 arg2);
+void * func_87C00718(void *arg0, void *arg1, f64 arg2);
+void func_87C00BC8(void *arg0, void *arg1);
+void* func_87C00BF4(void* arg0, void* arg1, f64 arg2);
+f64 MathUtil_Atan2d_fragment48(f64 arg0, f64 arg1);
+f64 func_87C00F9C(f64 arg0);
+void func_87C01048(void *arg0, void *arg1, void *arg2, f64 arg3);
+u8 * func_87C017D0(void **arg0, s32 arg1);
+u8 * func_87C0182C(void **arg0, s32 arg1);
+void func_87C02080(u8 *arg0, f64 arg3, u8 *arg4);
+f64 func_87C022A0(void *arg0, void *arg1, void *arg2, f64 arg3, f64 arg4, f64 arg5, f64 arg6);
+
+
+extern u8 D_87C04168[];
+
 #endif // _FRAGMENT48_H_

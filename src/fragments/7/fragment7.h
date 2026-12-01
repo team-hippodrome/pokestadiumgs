@@ -599,4 +599,30 @@ void Fragment7_SaveProfileBank(void *bank);
 void Fragment7_LoadProfileBank(void *bank);
 s32 func_8300B988(void *arg0);
 
+
+void func_8300021C(s32 arg0);
+s32 func_83000274(void *arg0, void *arg1, void *arg2);
+void func_830009D8(s32 arg0, void *arg1, void *arg2);
+s32 Fragment7_ClassifyHeldItem(u8 item);
+void func_83000E40(s32 arg0, s32 arg1);
+void func_83000F04(s32 arg0, s32 arg1, s32 arg2);
+void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4);
+void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight);
+void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 weight, s32 compact);
+void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memory, s32 controller);
+void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *state, s32 resource_id);
+void func_8300A208(void);
+void func_8300A45C(s32 arg0);
+void func_8300A4BC(s32 arg0, s32 arg1);
+void func_8300A5B4(s32 arg0, s32 arg1);
+void func_8300A81C(s32 arg0, s32 arg1, s32 arg2);
+void func_8300AB58(void *arg0, void *arg1, s32 arg2);
+void func_8300AFD8(void *arg0, void *arg1, s32 arg2);
+void func_8300B410(void *arg0, void *arg1, s32 arg2);
+
+
+extern u8 D_8300F82C[];
+extern u8 D_8300FD00;
+extern u8 D_8304FBCC;
+
 #endif // _FRAGMENT7_H_

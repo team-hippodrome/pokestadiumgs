@@ -47,4 +47,7 @@ s32 StageContext_GetCurrentImage(void);
 s32 func_80008970(void);
 s32 StageContext_IsHighResolution(void);
 
+
+s32 func_80008494(void);
+
 #endif // _8470_H_

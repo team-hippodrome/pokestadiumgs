@@ -1,5 +1,6 @@
 #include "global.h"
 #include "20C50.h"
+extern void _bzero(void *, s32);
 
 
 extern void func_80021834(void *, s32, s32);
@@ -79,7 +80,6 @@ s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *ar
     return 0;
 }
 
-extern void _bzero(void *, s32);
 #define GSM_STREAM_WORD(state, pos) (((u32 *)(state)->unk_1598)[((pos) >> 5) & 0x3FF])
 #define READ_BITS(dst, n) if (bitsLeft > (n)) { (dst) = window & ((1 << (n)) - 1); window >>= (n); bitsLeft -= (n); } else { (dst) = window & ((1 << bitsLeft) - 1); pos += 32; window = GSM_STREAM_WORD(state, pos); if (bitsLeft != (n)) { (dst) |= (window & ((1 << ((n) - bitsLeft)) - 1)) << bitsLeft; } window >>= (n) - bitsLeft; bitsLeft += 32 - (n); }
 s32 func_800205C0(GS_DecodeState* state, void* arg1) {

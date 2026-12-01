@@ -69,4 +69,9 @@ void func_88C01494(void);
 void func_88C014D8(void);
 s32 fragment41_main(s32 arg0, s32 arg1);
 
+
+void MathUtil_BuildTransformMtx_fragment41(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 argA);
+void func_88C0107C(s32 arg0);
+void func_88C015DC(void);
+
 #endif // _FRAGMENT41_H_

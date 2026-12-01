@@ -1,10 +1,20 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment67.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "3280.h"
+#include "78D0.h"
+#include "36300.h"
+#include "audio_cue_dispatch.h"
+#include "4AC10.h"
+#include "44E70.h"
+#include "65820.h"
+#include "4420.h"
 
 
 extern F67DisplayRecord D_8291BE80, D_8291BE98;
-void func_800476A0(void *, s32);
 
 extern F67Flow D_8291BE78;
 
@@ -63,7 +73,6 @@ void func_8290FE04(s16 arg0) {
 
 extern F67ColorRow D_82917318[], D_82917314[];
 extern u8 D_829172D0[3], D_829172D4[3];
-extern s32 Math_StepToS32(s32, s32, s32, s32);
 
 void func_8290FF14(F67DisplayRecord* state) {
     switch (state->flags) {
@@ -102,7 +111,6 @@ void func_8290FF14(F67DisplayRecord* state) {
     }
 }
 
-extern void func_800226C0(s32);
 extern void func_80021ED8(s32);
 void func_82910258(void) {
     /* Dispatch reads unsigned phase bits; transitions use signed halfwords. */
@@ -170,8 +178,6 @@ void func_82910258(void) {
 
 extern Gfx D_80094E78[];
 extern Gfx* D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8*);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height) {
     struct {
@@ -238,9 +244,7 @@ void func_82910740(F67DisplayRecord* state, s32 x, s32 y, s32 width, s32 height)
     }
 }
 
-extern void Ui_DrawBorderedPanel(s32, s32, s32, s32, u16);
 extern Gfx D_80094E38[];
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 void func_82910B30(void) {
     s16 originX, originY;
     s32 stripWidth, textureHeight;
@@ -310,14 +314,6 @@ extern F67TextRow D_829172F8[], D_829172FC[], D_82917300[];
 const char D_829177C0[] = "%s";
 const char D_829177C4[] = "%s";
 const char D_829177C8[] = "%s";
-extern s32 func_800476FC(s32, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void* func_8004C874(s32, s32);
-extern void func_800495F8(s32, s32, s32, const char*, ...);
-extern void func_800499EC(void);
 
 void func_82911418(void) {
     func_800476FC((s32)D_8291BEB0, 4);
@@ -334,7 +330,6 @@ void func_82911418(void) {
     func_800499EC();
 }
 
-extern void func_800468A0(s32);
 void func_829115E0(void) {
     func_800468A0(D_8291BE74);
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -355,15 +350,12 @@ void func_829115E0(void) {
     func_82911418();
 }
 
-extern void BgStage_DrawFrame(void);
-extern void func_80008648(void);
 void func_82911850(void) {
     BgStage_DrawFrame();
     func_829115E0();
     func_80008648();
 }
 
-extern void StageFade_StartFromOpaque(s32);
 void func_82911880(void) {
     s32 var_s0;
 
@@ -376,7 +368,6 @@ void func_82911880(void) {
     D_8291BE70 = 1;
 }
 
-extern void func_80064D28();
 extern void func_82910258();
 void func_829118D4(void) {
     if (D_8291BE70 != 0) {
@@ -388,7 +379,6 @@ void func_829118D4(void) {
     }
 }
 
-extern void StageFade_StartFromTransparent(s32);
 void func_8291192C(void) {
     s32 var_s0;
 
@@ -406,19 +396,7 @@ void func_82911974(s16 arg0) {
     func_8290FE04(arg0);
 }
 
-extern s32 main_pool_push_state(s32);
-extern s32 main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern u8* func_80047588(s32, s32);
-extern s32 func_8004C09C(s32);
-extern s32 func_8004D690(s32);
-extern s32 func_8004C8C0(u16);
 extern s32 func_8004C4B0(s32);
-extern u8* Asset_LoadToSegment(s32, u8*, u8*, s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern u8 D_1000000[], D_446E30[], D_447D00[];

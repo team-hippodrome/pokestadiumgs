@@ -1,10 +1,11 @@
 #include "global.h"
 #include "fragment62.h"
+#include "fragments/minigame_shared_math/fragment3.h"
+#include "585D0.h"
+#include "7A50.h"
+#include "65820.h"
 
 
-extern void fragment3_main(void *);
-extern void func_81A005F0(void *);
-extern void func_8005A0B4(s32);
 void func_86C00020(void) {
     fragment3_main(D_86C00350);
     func_81A005F0(D_86C00350);
@@ -16,8 +17,6 @@ void func_86C00020(void) {
 
 extern u8 D_800D0510[];
 extern void BgStage_DrawFrame(void);
-extern void GfxImage_FillCurrent(void *, s32);
-extern void func_81A0022C(void *);
 extern void func_80008648(void);
 void func_86C00070(void) {
     BgStage_DrawFrame();
@@ -55,7 +54,6 @@ s32 func_86C000B4(s32 arg0) {
 
 extern void func_800086A4(s32);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 void func_86C00148(void) {
     s32 state = 0;
     s32 value;
@@ -126,7 +124,6 @@ s32 func_86C001CC(s32 arg0, M2C_UNK arg1) {
     main_pool_pop_state(0x47424552);
     return 0;
 }
-s32 func_81A00074(u8 *, s32);
 s32 func_86C002C4(void) {
     s32 sp18;
     s32 temp_v0;

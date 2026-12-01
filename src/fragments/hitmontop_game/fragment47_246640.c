@@ -1,12 +1,8 @@
 #include "global.h"
 #include "fragment47.h"
+#include "BF50.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
 
-extern void *func_87C00160(void *, void *, void *);
-extern f64 func_87C00208(void *, void *);
-extern f64 func_87C00664(void *);
-extern f64 func_87C0068C(void *);
-extern void *func_87C00198(void *, void *, void *);
-extern void *func_87C002A8(void *, void *, f64);
 
 f64 func_86000020(u8 *arg0, u8 *arg1, f64 horizon) {
     f64 closest_time;
@@ -165,8 +161,6 @@ next_object:
     return closest;
 }
 
-extern void * func_87C00160(void *, void *, void *);
-extern f64 MathUtil_Atan2d_fragment48(f64,f64);
 f32 func_860004C8(void *arg0, void *arg1) {
     u8 value[0x18];
     func_87C00160(value, arg1, arg0);
@@ -175,7 +169,6 @@ f32 func_860004C8(void *arg0, void *arg1) {
 void func_860004C8_padding(void) {}
 void func_860004C8_padding2(void) {}
 
-extern void *func_87C00718(void *, void *, f64);
 
 
 void func_8600050C(u8 *arg0, void *arg1, void *arg2, f64 arg3, f32 arg4, f32 *arg5, f32 *arg6) {
@@ -200,10 +193,6 @@ void func_8600050C(u8 *arg0, void *arg1, void *arg2, f64 arg3, f32 arg4, f32 *ar
     *arg6 = -direction.z;
 }
 
-extern f64 MathUtil_Atan2d_fragment48(f64, f64);
-extern f64 fragment48_main(f64);
-extern f32 MathUtil_Random_ZeroOne(void);
-extern void *func_87C00718(void *, void *, f64);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 

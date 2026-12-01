@@ -1,10 +1,10 @@
 #include "global.h"
 #include "fragment51.h"
+#include "dp_intro.h"
+#include "fragments/minigame_shared_library/fragment64.h"
 
 
 extern u8 *D_863075D8;
-extern s32 func_80001FF0(void);
-extern void func_87F0455C(void);
 extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *, void *, void *);
 void func_86303C00(Fragment51Vec3 *arg0) {
     ((Fragment51SettingsState *)D_863075D8)->ballSpeed = 4.0f;
@@ -23,7 +23,6 @@ void func_86303C00(Fragment51Vec3 *arg0) {
 extern u8 *D_863075D8;
 
 extern void *D_80087208;
-extern void func_87F04894(void);
 void func_86303E54(void) {
     if (*(u16 *)((u8 *)D_80087208 + 8) & 0x10) {
         // karodo: both arms clear the same controller bit.
@@ -40,8 +39,6 @@ void func_86303E54(void) {
 
 extern u8 *D_863075D8;
 extern Gfx *D_800D0510;
-extern void func_87F05204(Gfx **);
-extern void func_87F09040(void);
 void func_86303F00(void) {
     if ((u32)D_863075D8[0x8F51] >> 7) {
         func_87F05204(&D_800D0510);

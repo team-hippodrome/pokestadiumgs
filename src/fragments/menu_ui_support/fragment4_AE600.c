@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment4.h"
+#include "26850.h"
+#include "44E70.h"
+#include "4CC20.h"
+#include "7A50.h"
 
 
 void func_81800020(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale, f32 vscale) {
@@ -36,8 +40,6 @@ f32 func_818006B4(void) {
 extern u32 D_800D0510;
 extern u8 D_80094D90[];
 extern u8 D_80094DB8[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
-extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 
 // Fills a black rectangle (arg0, arg1, arg2, 1) and a white one one row lower through
 // Gfx_FillRectRgb/Gfx_FillRectRgba (//@src/44E70.c), opaque when alpha exceeds D_81805C60
@@ -101,9 +103,7 @@ s32 func_818008E4(s32 arg0) {
 }
 
 /* mkdraft:Gfx_SetupOrthoProjection begin */
-extern s32 func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern Mtx D_80094890;
 
 void Gfx_SetupOrthoProjection(void) {
@@ -122,7 +122,6 @@ void Gfx_SetupOrthoProjection(void) {
 }
 /* mkdraft:Gfx_SetupOrthoProjection end */
 
-extern void func_8004D1FC(s32);
 extern void func_81800020(f32, f32, f32, f32, s16, s16, f32, f32);
 
 // Draws arg2 digits of arg3, right to left, 9 pixels apart starting at (arg0, arg1).
@@ -153,7 +152,6 @@ void func_81800E30(void) {
 
 extern void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
                           s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
-extern void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle);
 
 void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 fmt, s32 size, s32 swapped) {
     s32 left;
@@ -232,10 +230,6 @@ void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 
 /* mkdraft:func_818011EC begin */
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern u8 *func_8004CA60(u8 *);
-extern s32 func_8004CA38(u8 *);
-extern s32 func_8004CA4C(u8 *);
-extern void func_81800E38(s16, s16, u16, u16, u16, u16, u8 *, s32, s32, s32);
 
 void func_818011EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
     s32 sp44;
@@ -252,7 +246,6 @@ void func_818011EC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, void *arg4) {
 }
 /* mkdraft:func_818011EC end */
 
-extern s32 func_8004CA4C(u8 *);
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 s32 func_8180128C(u8 *arg0) {
@@ -293,7 +286,6 @@ s32 func_8180132C(s32 arg0) {
 
 extern s32 StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
-extern void func_80025CBC(s32);
 // In fade mode 0, starts a stage fade and the audio fade picked by audio_fade (1 = func_800225C4,
 // 2 = func_80025CBC; both queue 0x830x0000 audio commands with duration * 3). Returns 1 only in
 // fade mode 1.

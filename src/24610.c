@@ -1,12 +1,12 @@
 #include "229E0.h"
 #include "24610.h"
+#include "23DA0.h"
 
 
 s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
 }
 
-extern void func_800231A0();
 void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
     u8 kind;
     u8 idx;

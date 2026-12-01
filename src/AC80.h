@@ -66,4 +66,7 @@ void clear_profiler_data(void);
 void func_8000B28C(void);
 u32 func_8000B2A4(s32 arg0);
 
+
+void draw_profiler_rect(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+
 #endif // _AC80_H_

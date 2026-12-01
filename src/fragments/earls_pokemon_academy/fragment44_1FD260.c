@@ -1,8 +1,14 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "638E0.h"
+#include "641E0.h"
+#include "4AC10.h"
+#include "4F800.h"
+#include "4C2E0.h"
+#include "44E70.h"
 
 
-extern void Ui_DrawGradientQuad(s32, s32, u16, u16, s32 *, s32 *);
 s32 func_8AF0EFF0(void *arg0) {
     void *temp_v0;
 
@@ -12,8 +18,6 @@ s32 func_8AF0EFF0(void *arg0) {
 }
 
 extern s32 func_8004C594(s32, s32);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004C54C(u32, void *);
 extern s16 func_8AF01530(s16);
@@ -45,7 +49,6 @@ s32 func_8AF0F040(s32 mode, void *record) {
     return 0;
 }
 
-extern void func_800504BC(s16 *);
 
 void func_8AF0F1A0(s32 mode, void *record) {
     s16 index;
@@ -62,8 +65,6 @@ void func_8AF0F1A0(s32 mode, void *record) {
     }
 }
 
-extern s32 func_80063BB8(u8);
-extern u8 func_80062D98(u8);
 extern u8 *func_8AF12410(u8 *, s16);
 
 void func_8AF0F220(u8 code) {
@@ -104,11 +105,7 @@ extern void func_8AF0F220(u8);
 
 extern void func_8004C4B0();
 extern s32 func_8004C8C0(s32);
-extern void func_800476A0(void *, s32);
-extern void func_800476FC(void *, s32);
 extern s32 func_8004C990(s32, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
-extern s32 func_8004B7A4(s32);
 extern s32 func_8AC00FAC(u8);
 extern s32 func_80041C98(s32);
 extern s32 func_800437B4(void *, s32, s32, s32);
@@ -475,7 +472,6 @@ s32 func_8AF1025C(s16 code) {
     return result;
 }
 
-extern void Gfx_DrawTextureRgba16(s16, s16, s16, s16, u8 *, s16, s32);
 
 /* Preserve one logical source line for IDO's instruction scheduling. */
 void func_8AF102AC(s16 x, s16 y, u8 *image) { \
@@ -1187,8 +1183,6 @@ s16 func_8AF113D8(void) {
 }
 
 
-extern void func_800498C4(void);
-extern void func_800499EC(void);
 void func_8AF12398(void) {
     func_800498C4();
     func_800499EC();
@@ -1231,7 +1225,6 @@ u8 *func_8AF12410(u8 *pixels, s16 count) {
     return pixels;
 }
 
-extern struct MenuGridEntry D_8AF316C8[];
 
 
 void func_8AF124A8(s16 category) {
@@ -1274,7 +1267,6 @@ void func_8AF124A8(s16 category) {
     func_8AF12410(destination, count);
 }
 
-extern struct MenuGridEntry D_8AF316C8[];
 
 u8 *func_8AF125D0(s16 category) {
     u8 *output;
@@ -1402,9 +1394,6 @@ s32 func_8AF129F8(u8 arg0) {
     }
 }
 
-extern u8 func_80062D5C(u8);
-extern u8 func_80062E10(u8);
-extern u8 func_80062DD4(u8);
 
 void func_8AF12A4C(u8 *record) {
     u8 id;
@@ -1690,14 +1679,10 @@ s32 func_8AF133C0(void) {
 }
 
 extern void func_8AC0077C(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC(s32, s32, void *);
 extern void func_8AC00738(void);
 extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
 extern void func_8AC05F00(void *);
-extern void func_8004B314(s32, s32, s32, s32);
 extern Color_RGBA8 D_8AC081B0[];
 extern u32 D_8AF2BDC4;
 

@@ -207,4 +207,27 @@ void func_82D0697C(Fragment82MenuRow *row, s32 delay);
 void func_82D06CC0(Fragment82MenuRow *row);
 void func_82D06D50(void);
 
+
+void func_82D00020(u8 arg0);
+s32 func_82D00030(u8 *arg0, u8 arg1);
+void func_82D000A0(u8 *arg0, u8 arg1);
+void MenuSelection_StepSkipping_fragment82(s8 *selection, u8 first, u8 last, u8 skip);
+void func_82D00590(u8 arg0);
+void func_82D0087C(void);
+void func_82D0125C(void);
+void func_82D023EC(void);
+void func_82D027D4(void);
+void func_82D02B44(s16 x, s16 y, u16 width, u16 height);
+void func_82D02D5C(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
+void func_82D03830(s16 arg0, s16 arg1, u16 arg2, u16 arg3);
+void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2);
+void func_82D05C90(void);
+void func_82D068A0(void);
+void func_82D06B34(u8 index, u8 phase, s32 delay);
+
+
+extern u8 D_82D2382A;
+extern u8 D_82D23D84;
+extern u16 D_82D23D88;
+
 #endif // _FRAGMENT82_H_

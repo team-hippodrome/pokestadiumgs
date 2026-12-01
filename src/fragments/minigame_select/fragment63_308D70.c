@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment63.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3A00.h"
+#include "3FBE0.h"
+#include "36300.h"
+#include "7A50.h"
+#include "40600.h"
+#include "audio_cue_dispatch.h"
+#include "8470.h"
 
 s32 func_87E05400(u32 arg0) {
     s32 var_v1;
@@ -86,7 +95,6 @@ void func_87E055B0(void) {
 
 extern Gfx *D_800D0510;
 extern void *D_8009491C;
-extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState();
 void func_87E05874(s32 arg0, s32 arg1) {
     u8 *context;
@@ -214,7 +222,6 @@ void func_87E05BF0(s32 arg0, s32 arg1) {
 extern Func80041FA0State D_87E1A174;
 extern void func_80041FA0(s32, u16, Func80041FA0State);
 extern void func_800428F8(s32);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void ModelAnim_SetResourceAnimation(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -226,8 +233,6 @@ void func_87E05CE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     func_8003F3BC(arg2, arg4);
 }
 
-extern void func_8003F1DC(void *);
-extern u32 func_8003570C(void);
 extern s32 func_8003F2C4(s32, void *, s32);
 void func_87E05D74(void) {
     u8 *obj;
@@ -284,9 +289,7 @@ void func_87E05D74(void) {
 extern void func_87F0252C(u8 *, s32, s32, s32);
 extern u8 D_80126420;
 void func_87F024CC(void);
-s32 main_pool_alloc(s32 arg0, s32 arg1);
 void func_87F024CC(void);
-s32 main_pool_alloc(s32 arg0, s32 arg1);
 void func_87E06068(s32 arg0) {
     func_87F024CC();
     func_87F0252C(&D_87E1B9C0, arg0 + 0x18, main_pool_alloc(0x141C, 0), 0xD);
@@ -294,11 +297,8 @@ void func_87E06068(s32 arg0) {
     func_87F0252C(&D_87E1B9D8, arg0 + 0x40, main_pool_alloc(0x318, 0), 2);
 }
 
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0AFD0(void *, void *, void *, void *);
-extern s32 func_8004C990(s32, s32);
 
 void func_87E06100(void *arg0) {
     f32 temp_fs0;
@@ -455,7 +455,6 @@ extern u8 D_80094F50[];
 extern void func_80007328(Gfx **, void *);
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 extern void func_87F0BD48(u8 *);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 // FAKE: K&R implicit-int parameter; the natural ANSI form fails to build because the already-matched caller func_87E079FC calls it with no arguments.
 
@@ -487,10 +486,6 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
 
 extern Gfx *D_800D0510;
 extern u8 D_80094E38[];
-extern void GfxImage_SetRenderTarget(Gfx **, s32);
-extern void GfxImage_FillCurrent(Gfx **, u16);
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_87E06808(s32 arg0) {
     u8 *var_s1;
     s32 var_s2;
@@ -505,7 +500,6 @@ void func_87E06808(s32 arg0) {
     }
 }
 
-extern void func_8004C8C0(s32);
 void func_87E06908(s32 arg0) {
     func_8004C8C0(0x18B);
     func_8004C8C0(0x177);
@@ -526,12 +520,8 @@ void func_87E06908(s32 arg0) {
 }
 
 /* mkdraft:func_87E069A4 begin */
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
-extern s32 func_8004C990(s32, s32);
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
 void func_87E069A4(u8 *arg0) {
@@ -571,7 +561,6 @@ void func_87E069A4(u8 *arg0) {
 }
 /* mkdraft:func_87E069A4 end */
 
-s32 func_800071A4(s32, s32, s32, s32, s32);
 
 void func_87E06B18(void *arg0) {
     (*(s32 *)((u8 *)(arg0) + (0x5C))) = func_800071A4(0, 2, 0x102, 0x17, 0);
@@ -592,9 +581,6 @@ void func_87E06B54(s32 arg0) {
 }
 
 /* mkdraft:func_87E06BCC begin */
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 
@@ -621,13 +607,8 @@ void func_87E06BCC(u8 *arg0) {
 }
 /* mkdraft:func_87E06BCC end */
 
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
-extern s32 process_geo_layout(s32, void *);
 extern s32 func_87F08E3C(s32, s32);
 extern s32 func_87F08DF8(s32, s32, s32, s32);
-extern s32 func_8004C990(s32, s32);
 void func_87E06CB4(void *arg0) {
     s32 state;
 
@@ -648,7 +629,6 @@ void func_87E06CB4(void *arg0) {
 
 void func_87E06D84(u8 *arg0) {}
 
-extern s32 main_pool_push_state(s32);
 extern void func_87F0BD10(void);
 extern void PokeIcon_InitResourceArchives(void);
 extern void func_87E10E64(s32);
@@ -751,7 +731,6 @@ void *arg0;
 
 extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 extern void func_87F0B2F4(s32, void *, f32, f32, f32, s32, s32);
-extern u32 func_8003570C(void);
 void func_87E07040(s32 arg0, void *arg1, s32 arg2) {
     u8 *temp_s0;
     u32 temp_v0;
@@ -933,7 +912,6 @@ u16 func_87E074BC(u8 *arg0) {
 
 extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
-extern void func_800226C0(s32);
 extern u8 D_800CE060[];
 
 void func_87E076E0(void *arg0) {
@@ -1034,7 +1012,6 @@ s32 func_87E078DC(s32 arg0) {
     return sp20;
 }
 
-extern void BgStage_DrawFrame();
 extern void func_87E0664C();
 extern void func_87E06808(s32);
 
@@ -1075,7 +1052,6 @@ s32 func_87E07A2C(u8 *state) {
     return selection;
 }
 /* mkdraft:func_87E07A2C end */
-extern u32 func_8003570C(void);
 void func_87E07AC4(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0) = 0;
     *(s32 *)(arg0 + 8) = (s32)*(s8 *)((u8 *)*(void **)(arg0 + 0x170) + 0x2183);
@@ -1098,7 +1074,6 @@ void func_87E07AC4(u8 *arg0, s32 arg1) {
 
 extern void func_87F02684(s32);
 extern void func_87E01628(void);
-extern void main_pool_pop_state(s32);
 void func_87E07B74(s32 arg0) {
     func_87F02684(arg0 + 0x18);
     func_87F02684(arg0 + 0x2C);

@@ -1,5 +1,8 @@
 #include "global.h"
 #include "fragment79.h"
+#include "fragments/battle_engine_support/fragment27.h"
+#include "36300.h"
+#include "BF50.h"
 
 
 extern Vec3f *func_80035A10(Vec3f *);
@@ -24,7 +27,6 @@ void BattleAnim_GetPointAlongCameraRay(u8 *arg0, f32 arg1) {
 }
 
 extern u8 *D_84190090;
-extern s32 MathUtil_Atan2s(f32, f32);
 void func_84105988(u8 *arg0, u8 *arg1) {
     f32 x = *(f32 *)(D_84190090 + 0xA8) - *(f32 *)(D_84190090 + 0xB4);
     f32 y = *(f32 *)(D_84190090 + 0xAC) - *(f32 *)(D_84190090 + 0xB8);
@@ -71,8 +73,6 @@ void func_84105B7C(u8 *arg0) {
     *(s16 *)arg0 = *(s16 *)(D_84190114 + 0x72);
 }
 
-extern void MtxF_Copy(u32 *, u32 *);
-extern void ParticleMath_CopyVec3f(f32 *, f32 *);
 
 void func_84105B90(u8 *arg0) {
     u8 *var_s0;

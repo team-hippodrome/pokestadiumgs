@@ -1,13 +1,20 @@
 #include "global.h"
 #include "fragment36.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "35D40.h"
+#include "3E40.h"
+#include "3280.h"
+extern void _bzero(void *, s32);
 
 
 /* The 412-byte name-entry state allocated by func_88700364. */
 
-extern Fragment36NameEntry *D_88701E00;
 extern s32 func_80049290(s32, s32, const char *);
-extern void func_80049628(s32, s32, s32);
-extern void func_800226C0(s32);
 /* Center one glyph within a 16-pixel keyboard cell. */
 void func_88700020(s32 x, s32 y, s32 character) {
     char text[2];
@@ -83,16 +90,9 @@ s32 func_8870032C(void) {
     return result;
 }
 
-extern s32 main_pool_push_state(s32);
-extern void *Util_Malloc(s32);
 extern s32 func_8004C4B0(s32);
-extern s32 func_8004C8C0(u16);
-extern s32 func_8003514C(void);
 extern void _bcopy(void *, void *, s32);
-extern void _bzero(void *, s32);
-extern void *func_8004C874(s32, s32);
 extern void func_8000612C(void);
-extern s32 func_80001FF0(void);
 extern u16 D_88701B00[], D_88701BD4[], D_88701CC4[];
 /* Allocate the name-entry state and select its keyboard, sounds and pulse. */
 void func_88700364(u32 mode, u8 *output, u32 callback) {
@@ -190,7 +190,6 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
     D_88701E00->error_flash = 0;
 }
 
-extern void main_pool_pop_state(s32);
 void Util_Free(s32 arg0);
 s32 func_8000204C(void);
 void func_887009A0(void) {
@@ -278,7 +277,6 @@ void func_88700C34(void) {
 }
 
 /* mkdraft:func_88700CE4 begin */
-extern Fragment36NameEntry *D_88701E00;
 extern void *D_80087200;
 
 
@@ -439,17 +437,6 @@ s16 func_887011E8(s16 arg0)
 extern u8 D_80094DE0[];
 extern u8 D_80094E38[];
 extern Gfx *D_800D0510;
-extern s32 func_8004C990(s32, s32);
-extern void *func_8004C874(s32, s32);
-extern void func_80049064(s32, s32, s32, const char *);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_8004B314(s32, s32, s32, s32);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 void func_88701240(void) {

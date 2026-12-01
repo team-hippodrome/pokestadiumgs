@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4AC10.h"
+#include "4CC20.h"
 
 
 extern Snapshot_8AF09B60 *D_8AF27960;
@@ -69,9 +71,7 @@ extern void func_8AC02C80(s32, s32, s32, void *);
 
 extern void func_8AC05ED4(s32, s32, void *);
 
-extern s32 func_8004C874(s32, s32);
 
-extern void func_8004C54C(s32, s32);
 
 extern s16 *func_8AF01718(void *, s16);
 
@@ -202,7 +202,6 @@ s16 func_8AF1EEA8(void) {
     return result;
 }
 extern void func_8AC007B8(s32, s32, s32, s32);
-extern void func_8004B314(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 extern void func_8AC05F00(void *);
 extern s32 func_8AC0665C(s16 *, s16);

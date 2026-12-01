@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment51.h"
+#include "fragments/minigame_actor_framework/fragment48.h"
 
 
 /* mkdraft:func_86304DF0 begin */
@@ -57,7 +58,6 @@ void func_8630500C(void *a) {
 }
 
 extern u8 *D_863075D8;
-extern void func_87C03B60(void *, void *, void *);
 extern void func_800277F0(u16, void *);
 void func_86305038(u8 *arg0, u8 *arg1) {
     f32 x;

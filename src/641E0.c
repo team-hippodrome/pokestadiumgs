@@ -1,8 +1,10 @@
 #include "global.h"
 #include "641E0.h"
+#include "4C2E0.h"
+#include "638E0.h"
+#include "4CC20.h"
 
 
-extern s32 func_8004C874(s32, s32);
 /* Original read-only fallback records, including their measured zero words. */
 const u32 D_800A5150[] = { 0 };
 const u32 D_800A5154[] = { 0, 0, 0 };
@@ -37,7 +39,6 @@ u8 func_80063660(u8 arg0) { return arg0 == 0 ? 0 : D_80097FED[arg0 * 3]; }
 
 u8 func_80063690(u8 arg0) { return arg0 == 0 ? 0 : D_80097FEE[arg0 * 3]; }
 
-extern u8 func_80063660(u8);
 s32 func_800636C0(u8 arg0, u8 arg1) {
     u8 *p = D_800982F0;
     while (*p != 0xFF) {
@@ -131,7 +132,6 @@ s32 func_80063BB8(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) 
 
 s32 func_80063BF4(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0xFC) && (arg1 > 0) && (arg1 < 0x3A)) { bit_index = arg1 - 1; return (D_80098318[index * 22 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
 
-extern u8 func_80062F98(u8);
 s32 func_80063C90(u8 arg0, u8 arg1) {
     u8 a = arg0;
     return func_80063BF4(a, func_80062F98(arg1));
@@ -206,7 +206,6 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
     return 0;
 }
 
-extern u8 func_80063044(u8);
 void func_80063EE4(u8 arg0, u8 arg1) {
     u8 a = arg0;
     func_80063CC4(a, func_80063044(arg1));
@@ -254,7 +253,6 @@ s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag) {
     return 0;
 }
 
-extern s32 func_80063F4C(u8, u8, u8, u8, u8);
 s32 func_80064070(u8 arg0, u8 arg1, u8 arg2) {
     return func_80063F4C(arg0, arg1, arg2, 0xF, 1) != 0;
 }
@@ -432,7 +430,6 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
     return result;
 }
 
-extern void *func_8004B7A4(s32);
 s32 func_800647C8(u8 arg0) {
     void *v;
     v = func_8004B7A4(arg0);

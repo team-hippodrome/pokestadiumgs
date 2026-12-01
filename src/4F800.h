@@ -67,4 +67,11 @@ void func_80050994(void *arg0);
 void * GbTower_RecvExitMesg(void);
 void func_80050B40(void *arg0);
 
+
+void func_8004EC00(s32 arg0, s32 arg1);
+void func_8004ECD4(void *arg0, s32 arg1, s32 arg2);
+void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2);
+void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y);
+u8 func_80050518(u8 arg0);
+
 #endif // _4F800_H_

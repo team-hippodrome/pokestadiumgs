@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
 
 
 extern void func_8AF00504(s32);
@@ -19,11 +20,6 @@ s32 func_8AF07180(void) {
     return var_v1;
 }
 
-extern void func_800495BC(s32, s32, s32 *);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800498C4();
-extern void func_800499EC();
 void func_8AF071A8(void) {
     func_800498C4();
     func_800496A4(0x10, 0);

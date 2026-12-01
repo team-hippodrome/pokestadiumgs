@@ -1,5 +1,6 @@
 #include "global.h"
 #include "63CF0.h"
+#include "4CC20.h"
 
 
 const u32 D_800A5090[1] = { 0 };
@@ -86,7 +87,6 @@ s32 Type_ChartIndexToId(s32 arg0) {
     }
     return 0;
 }
-extern s32 func_8004C874(s32, s32);
 s32 func_80063270(u8 arg0) {
     s32 result;
     if (arg0 < 0x1C) {

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "62E0.h"
+#include "57C0.h"
+#include "dp_intro.h"
 
 
 void SoftReset_ClearLines320(u16* buf) {
@@ -64,9 +66,6 @@ void func_800057DC(void) {
 extern u8 D_800CD020[];
 extern void __osSetFpcCsr(s32);
 extern void func_80005568(void *);
-extern void func_80004F34(void *);
-extern struct_80001FE4 *func_80001FE4(void);
-extern s32 Display_IsCurrentFramebuffer(void);
 
 void func_800058B4(UNUSED void *arg0) {
     f32 scale;

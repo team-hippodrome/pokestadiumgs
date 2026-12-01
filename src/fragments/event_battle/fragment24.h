@@ -177,4 +177,33 @@ s32 func_82B084FC(void);
 s32 func_82B08508(void);
 s32 func_82B08514(void);
 
+
+void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_82B00914(s32 arg0);
+s32 func_82B00E34(s32 arg0);
+void * func_82B00F14(s32 arg0);
+s32 func_82B00F68(s32 arg0);
+void func_82B01054(s32 arg0);
+s32 func_82B011C0(s32 arg0, s32 arg1);
+s32 func_82B01254(void *arg0, s32 arg1);
+s32 func_82B0173C(s32 arg0, s32 arg1);
+void * func_82B02800(s32 arg0, s32 arg1);
+void func_82B02924(void *arg0, s32 arg1);
+void func_82B029B8(u8 *arg0, s32 arg1);
+void func_82B02A34(void *arg0, s32 arg1);
+void func_82B0341C(u8 *arg0, s32 arg1);
+void Panel_DrawHeadingAndOptions(u8 *panel, s32 animate);
+void func_82B03934(s32 arg0, s32 arg1);
+void func_82B05494(void *arg0, s32 arg1);
+void func_82B05E3C(s32 arg0);
+void func_82B05F60(void);
+s32 func_82B060A0(s32 arg0);
+void func_82B06360(s32 arg0);
+void func_82B070B8(s32 arg0, s32 arg1);
+void ImageFade_UpdateAndDraw(s32 skip_background);
+void func_82B07F84(s32 arg0);
+
+
+extern u8 D_82B12450[];
+
 #endif // _FRAGMENT24_H_

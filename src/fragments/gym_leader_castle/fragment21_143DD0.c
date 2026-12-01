@@ -1,11 +1,19 @@
 #include "global.h"
 #include "fragment21.h"
+#include "4420.h"
+#include "65820.h"
+#include "6DDA0.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "8470.h"
+#include "fragments/battle_setup_ui_support/fragment18.h"
 extern void func_800355E4(s32);
-extern void func_800226C0(s32);
 extern void *D_80087200;
 extern void func_8004C4B0();
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
 void func_82502854(s32 arg0);
 s16 func_825028E8(u8 *arg0);
 s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);
@@ -14,7 +22,6 @@ s32 func_82503DDC(void);
 
 s32 func_82503E50(void) { s32 result; result = 0; if (func_82502104() != 0) { if (func_82502114() == 0x201) { result = 2; } else { result = 1; } } return result; }
 
-extern s32 func_82507CF4();
 s32 func_82503E98(void) {
     s32 result = 0;
     if (func_82507CF4() != 0) {
@@ -40,12 +47,7 @@ s32 func_82503EF8(void) {
 }
 
 extern void func_82507B6C(s32, s16);
-extern s32 StageContext_GetFadeMode(void);
 extern s32 func_82507AF4(void);
-extern void func_81700C0C(s32);
-extern void StageContext_SetClearColor(s32);
-extern void StageFade_StartFromTransparent(s32);
-extern s32 func_80001FF0(void);
 s32 func_82503F28(s32 arg0, s32 arg1) {
     static struct {
         s16 unk0;
@@ -211,19 +213,10 @@ end:
 }
 
 
-extern void func_8004C09C();
 extern void func_8004C4B0();
 extern void func_8004C398();
 extern void func_80008624();
-extern void func_800086A4();
-extern s32 StageContext_GetFadeMode(void);
-extern void StageFade_StartFromOpaque();
-extern void StageLoader_WaitForRetrace(void);
-extern void func_80064D28();
-extern void func_8170024C();
 extern void func_825075B0();
-extern void func_82502EBC();
-extern s32 func_82503F28();
 s32 func_825043AC(s32 arg0, s32 arg1) {
     s32 state = 0;
     s32 result;
@@ -316,24 +309,11 @@ s32 func_825045EC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80047588(s32, s32);
-extern u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32);
 extern void func_80055948(s32);
-extern void func_82502854(s32);
-extern void func_80008514(s32);
-extern s32 func_8006D268(s32);
-extern s32 func_82504BA0(s32 *, s32);
-extern void func_80008574(void);
 extern void func_80047610(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 
-extern void StageLoader_WaitForRetrace(void);
 extern void func_800355E4(s32);
-extern void func_80064D28();
 extern void * D_80087200;
 void func_82504628(s32 arg0, u8 *arg1) {
     s32 state;

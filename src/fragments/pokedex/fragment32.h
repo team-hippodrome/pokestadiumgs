@@ -114,4 +114,30 @@ void func_88308080(void);
 u8 func_883083C8(u8 *arg0);
 u8 func_88308464(const u8 *arg0);
 
+
+void func_8830032C(s32 arg0);
+void func_883004E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_8830058C(u8 value);
+void func_883005B8(s32 arg0);
+void func_88300AC4(u16 arg0);
+void func_88301C00(s32 arg0);
+void func_88305CA8(void);
+s32 func_8830609C(void);
+void func_8830610C(s16 x, s16 y, u16 width, u16 height);
+void func_88306404(s32 arg0);
+void func_88306430(void);
+void func_883064C8(s32 arg0);
+void func_883067C4(s32 arg0);
+void func_88306F90(void);
+void func_8830700C(void);
+void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3);
+s32 func_88307BCC(s32 arg0, u8 arg1);
+void func_88307DA4(void);
+s32 func_88307F28(void);
+void func_88308530(s32 x, s32 y, s32 code);
+void func_8830865C(s32 x, s32 y, s32 align, s8 *str);
+
+
+extern s32 D_88308948[5];
+
 #endif // _FRAGMENT32_H_

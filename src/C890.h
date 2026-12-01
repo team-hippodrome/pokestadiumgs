@@ -38,4 +38,7 @@ s32 Jpeg_DecodeMcus(JpegMcuConfig* config, s16* output, u32 mcuCount, u8 resume,
 s32 Jpeg_DecodeBlock(JpegHuffmanTable* dcTable, JpegHuffmanTable* acTable, s16* coefficients, s16* dcPredictor);
 s32 Jpeg_DecodeHuffmanSymbol(JpegHuffmanTable* hTable, s16* outCoeff, s8* outZeroCount);
 
+
+u16 Jpeg_ReadBits(u8 len);
+
 #endif // _C890_H_

@@ -50,4 +50,7 @@ void func_81900214(s32 arg0);
 void func_8190037C(s32 arg0);
 void func_81900500(s32 arg0, s32 arg1);
 
+
+void func_819006A0(void *arg0);
+
 #endif // _FRAGMENT2_H_

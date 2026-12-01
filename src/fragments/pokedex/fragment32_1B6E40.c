@@ -1,5 +1,14 @@
 #include "global.h"
 #include "fragment32.h"
+#include "44E70.h"
+#include "585D0.h"
+#include "641E0.h"
+#include "74020.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "269B0.h"
+#include "3E40.h"
 
 
 void func_88305B30(State_88305B30 *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4) {
@@ -25,7 +34,6 @@ void func_88305B30(State_88305B30 *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4)
 
 static F32AnimState sAnimState = { 0 };
 
-extern s32 func_80001FF0(void);
 
 // Sets the wind-up length (8 frames at 60 Hz, otherwise 6), arms the four nodes
 // and gives each its box.
@@ -53,9 +61,6 @@ void func_88305B84(void) {
 extern u8 D_88308E38;
 extern u16 D_88308DF8;
 extern u8 D_88308E09;
-extern void func_800226C0(s32);
-extern void func_80026068(u32);
-extern void func_8830058C(u8);
 extern void func_88307FB0(void *);
 
 
@@ -191,7 +196,6 @@ s32 func_8830609C(void) {
 }
 
 /* mkdraft:func_8830610C begin */
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Draws the 8-pixel border of the width x height box at (x, y) from one texture.
 // The four 8x8 corner tiles are drawn at full texture scale; each edge repeats the
@@ -214,7 +218,6 @@ void func_8830610C(s16 x, s16 y, u16 width, u16 height) {
 }
 /* mkdraft:func_8830610C end */
 
-extern void func_8830610C(s16, s16, u16, u16);
 extern u8 D_88308E38;
 void func_8830639C(void) {
     s32 var_s1;
@@ -269,13 +272,7 @@ void func_88306430(void)
 }
 extern u16 D_88308DF8;
 extern u8 *D_88601890; extern void **D_88601898;
-extern u8 func_80063804(u8 arg0);
-extern u8 func_80073420(u8 arg0);
 extern s32 func_886000F0(u16 species);
-extern void func_88001C24(void *arg0, u16 arg1, u8 arg2);
-extern void func_88001D0C(void *arg0);
-extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
-extern void func_88306430(void);
 
 
 void func_883064C8(s32 arg0)
@@ -379,18 +376,10 @@ void func_883064C8(s32 arg0)
 }
 
 extern u16 D_88308DF8;
-extern u8 func_8006397C(u8 arg0);
-extern u8 func_800639C0(u8 arg0);
-extern void func_8800225C(void *arg0, s16 arg1, s16 arg2);
 extern u8 func_88307AD0(s32 list, s8 offset);
 extern s32 func_886000F0(u16 species);
 
 extern s8 D_88601894[];
-extern s32 func_80001FF0(void);
-extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
-extern void *Util_Malloc(s32);
-extern s32 func_80060110(s32);
-extern s32 func_80064700(s32);
 void func_883064C8(s32);
 extern s8 D_88006868;
 extern u8 * D_88601890;
@@ -471,11 +460,6 @@ void func_883067C4(s32 arg0) {
 }
 
 extern s8 D_88601894[];
-extern s32 func_80001FF0(void);
-extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
-extern void *Util_Malloc(s32);
-extern s32 func_80060110(s32);
-extern s32 func_80064700(s32);
 void func_883064C8(s32);
 extern s8 D_88006868;
 extern u8 * D_88601890;

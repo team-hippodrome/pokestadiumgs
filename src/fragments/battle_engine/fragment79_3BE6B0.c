@@ -77,9 +77,7 @@ void func_8414EFD0(u8 *arg0) {
 /* mkdraft:func_8414EFF0 begin */
 extern void *D_841951F0;
 extern void BattleEffects_PlanResidualDamage(u8 *state, u8 side);
-extern void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side);
 extern u8 func_84148C74(u8);
-extern void func_8414C9AC(u8 *arg0, u8 arg1);
 extern void func_8414D198(u8 *arg0, u8 arg1);
 extern void func_8414D51C(u8 *arg0, u8 arg1);
 extern void func_8414D610(u8 *arg0, u8 arg1);
@@ -87,10 +85,6 @@ extern void func_8414EDB4(u8 *arg0);
 extern void func_8414FC30(u8 *arg0, u8 arg1);
 extern void func_84150330(u8 *plan, u8 side);
 extern void func_84153E28(u8 *arg0, u8 arg1);
-extern void func_84154820(u8, u8);
-extern u8 func_84154B24(void);
-extern u8 *func_84154B64(u8 arg0);
-extern void func_841557B0(void);
 
 
 void func_8414EFF0(u8 *arg0) {

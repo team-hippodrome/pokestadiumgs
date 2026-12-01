@@ -1,9 +1,12 @@
 #include "global.h"
 #include "fragment44.h"
+#include "4F800.h"
+#include "4C2E0.h"
+#include "4CC20.h"
+extern void _bzero(void *, s32);
 
 
 /* mkdraft:func_8AF20950 begin */
-extern void func_800504BC(s16 *);
 extern void func_8AC007B8(s32, s32, s32, s32);
 extern void func_8AC00738(void);
 
@@ -53,7 +56,6 @@ void func_8AF209E4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 }
 
 
-extern void _bzero(void *, s32);
 void func_8AF20A78(void *arg0, u8 *destination) {
     unk_func_8AF145B4 packet;
     u8 *node;
@@ -90,12 +92,7 @@ extern s32 D_8AF39840;
 extern s32 D_8AF398B8;
 extern s32 D_8AF39930;
 extern s32 D_8AF2BE28;
-extern s16 D_8AF37798;
-extern u8 D_8AF37799;
 
-extern s32 func_8004B7A4(s16);
-extern s32 func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
 extern void func_8004E308(void *, void (*)(s32, u8 *), u8 *);
 extern void func_8AC02C80(s32, s32, s32, s32 *);
 extern void func_8AC05ED4(s32, s32, s32 *);
@@ -104,7 +101,6 @@ extern void *func_8AC06D8C(s32, s32);
 extern void func_8AC06E98(s32);
 extern s32 func_8AF003A8(s32);
 extern void func_8AF00504(s32);
-extern u8 func_8AF01654(u8);
 extern void func_8AF02C28(u8 *, s32 *, s32 *, s32);
 extern void func_8AF1E32C(s16 *, u8);
 

@@ -1,4 +1,6 @@
 #include "229E0.h"
+#include "25B20.h"
+#include "26CC0.h"
 
 
 f32 func_80021DE0(s32 arg0) {
@@ -13,8 +15,6 @@ f32 func_80021DE0(s32 arg0) {
 /* mkdraft:func_80021ED8 begin */
 extern u8 D_80090BA8;
 extern s8 D_80090BAC;
-extern void func_80025294();
-extern s32 func_800265B0(u32 arg0, s32 arg1);
 
 
 void func_80021ED8(s32 arg0) {

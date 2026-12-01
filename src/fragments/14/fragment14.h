@@ -620,4 +620,37 @@ void func_81309DD8(void *arg0);
 f32 func_81309E80(f32 arg0);
 void func_81309EB0(void *arg0);
 
+
+s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3);
+void func_8130A778(u8 *arg0, s32 arg1, u8 (*callback)(u8));
+u8 func_8130A880(u8 arg0);
+void func_8130A8E0(void *arg0, s32 arg1);
+f32 func_8130AAA8(unk_func_8130B06C *arg0, f32 arg1, f32 arg2);
+void func_8130AEF4(void *arg0, void *arg1, s32 arg2);
+void func_8130B220(void *arg0, void *arg1, s32 arg2, s32 arg3);
+void func_8130B320(void *arg0, void *arg1, s32 arg2, s32 arg3);
+s32 func_8130B620(void *arg0, s32 arg1);
+void func_8130E99C(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3);
+s32 func_813102A4(u8 *arg0, s32 arg1, s32 arg2);
+void func_813000BC(void *arg0, s32 arg1);
+void Fragment14_UpdateTitleText(void *arg0, s32 arg1);
+void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1);
+void func_81300BE8(void *arg0, void *arg1, s32 arg2);
+void func_81301648(Fragment14SetupState *arg0, s32 arg1);
+s32 func_813026D0(s32 arg0);
+void func_81302E58(void *arg0, s32 arg1);
+s32 func_81304178(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void func_81304788(u8 *arg0, s32 *arg1, s32 arg2);
+void func_81304C3C(u8 *arg0, s32 arg1, s32 arg2);
+void func_81305A10(void *arg0, void *arg1, f32 arg2);
+void func_81305C54(void *arg0, void *arg1, f32 arg2);
+void func_81305FB4(void *arg0, void *arg1, f32 arg2);
+void Fragment14_ResetGrid(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+s32 func_81307600(void *arg0p, s32 arg1);
+s32 func_8130785C(void *arg0, void *arg1, s32 arg2);
+void func_81307DC0(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5);
+void func_81309740(void *arg0, s32 arg1, s32 arg2);
+
 #endif // _FRAGMENT14_H_

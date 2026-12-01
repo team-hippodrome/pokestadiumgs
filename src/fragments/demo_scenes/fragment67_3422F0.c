@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment67.h"
+#include "40600.h"
 
 
 s32 func_829057F0(s32 arg0, u8 *arg1) {
@@ -199,7 +200,6 @@ void func_82906170(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 extern void func_82906170(u8, u8, u8, u8);
-extern void *process_geo_layout(void *, void *);
 
 void func_829061CC(s32 arg0, void *arg1, s32 (*arg2)(s32, s32)) {
     D_82919D24 = arg0;

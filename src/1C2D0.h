@@ -15,4 +15,7 @@ void func_8001BDF0(u8 *arg0);
 void func_8001BE1C(void *arg0, s32 arg1, s32 arg2);
 f32 AudioAdsr_Update(void *arg0);
 
+
+f32 func_8001BA28(void *arg0);
+
 #endif // _1C2D0_H_

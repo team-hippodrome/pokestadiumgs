@@ -1,8 +1,11 @@
 #include "global.h"
 #include "fragment44.h"
+#include "47580.h"
+#include "4AC10.h"
+#include "4CC20.h"
+#include "4F800.h"
 
 
-extern void func_800504BC(s16 *);
 
 s32 func_8AF1B960(s32 arg0, u8 *arg1) {
     s16 position[2];
@@ -38,8 +41,6 @@ s32 func_8AF1B9C0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern s32 func_800472E0(void *);
-extern void *func_8004C874(s32, s32);
 
 s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
     switch (arg0) {
@@ -74,7 +75,6 @@ s32 func_8AF1BA18(s32 arg0, u8 *arg1) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-extern void Ui_DrawGradientQuad(s32, s32, s32, s32, u8 *, u8 *);
 
 s32 func_8AF1BAE8(s32 arg0, void *arg1) {
     s16 temp_a0;
@@ -104,7 +104,6 @@ void func_8AF1BB84(s16 arg0) {
 
 /* mkdraft:func_8AF1BB9C begin */
 extern void func_8AF00504(s32);
-extern u8* func_8AF00410(s16);
 extern void* func_8AF003A8(s16);
 extern void func_8004E308();
 extern s32 func_8AC06D8C(s32, s32);
@@ -248,10 +247,6 @@ s16 func_8AF1BF38(void) {
 }
 /* mkdraft:func_8AF1BF38 end */
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800499EC(void);
 extern void func_8AC05F00(void *);
 
 void func_8AF1C31C(void) {

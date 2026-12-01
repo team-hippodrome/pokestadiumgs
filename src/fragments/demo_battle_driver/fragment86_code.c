@@ -1,15 +1,14 @@
 #include "global.h"
 #include "fragment86.h"
+#include "615D0.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "C180.h"
+#include "36300.h"
+#include "4C2E0.h"
 
-extern u32 func_8003570C(void);
-extern s32 func_80061B88(s32, u16);
-extern s32 func_8004B7A4(s32);
-extern s8 *HAL_Strcpy(s8 *, s8 *);
-extern void func_800619E8(u8 *);
-extern void func_80061F44(u8 *);
 const char D_84400C40[] = "SATORU";
-extern u8 func_80062E10(u8);
-extern u8 MoveSelection_ChooseSlot_fragment86(u8 *, u8 *, u8);
 
 // Seven bytes copied from the original trainer-name string "SATORU".
 
@@ -42,7 +41,6 @@ u8 ByteList_ChooseRandom_fragment86(u8 *list) {
     return list[index];
 }
 
-extern u32 func_8003570C(void);
 
 
 u8 func_844001E0(u8 *list) {
@@ -133,11 +131,6 @@ s32 func_84400394(u32 arg0) {
     return result;
 }
 
-extern u8 func_80062D20(u8);
-extern u8 func_80062D98(u8);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
-extern u8 func_80063454(u8, u8, u8, s32);
 // Route unused moves into preferred or fallback pools using effect and type effectiveness.
 void MovePools_ClassifyCandidate_fragment86(u8 move, u8 *mon) {
     u8 effect;
@@ -250,7 +243,6 @@ void MovePools_ClassifyCandidate_fragment86(u8 move, u8 *mon) {
     }
 }
 
-extern s32 func_800643CC(s32, s32, s32);
 // Prefer eligible moves for this slot, then record the chosen move and its group.
 u8 MoveSelection_ChooseSlot_fragment86(u8 *mon, u8 *other, u8 slot) {
     s32 i;
@@ -350,8 +342,6 @@ void Pokemon_GenerateLevel100_fragment86(u8 *mon, u8 group) {
     }
 }
 
-extern void func_80035700(u32);
-extern s32 func_84400394(u32);
 // Generate two three-Pokemon teams, then choose moves against the opposing team.
 void Teams_GenerateLevel100_fragment86(u8 *teams, u32 selector) {
     s32 j;

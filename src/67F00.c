@@ -76,12 +76,6 @@ void func_800675A0(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
     arg0->record = arg1->records[arg1->index];
 }
 
-extern u8 D_81600000[];
-extern u8 D_81800000[];
-extern u8 fragment11_ROM_START[];
-extern u8 fragment12_ROM_START[];
-extern u8 fragment4_ROM_START[];
-extern u8 fragment5_ROM_START[];
 void main_pool_push_state(s32);
 void main_pool_pop_state(s32);
 void func_800354B4(s32, s32, s32);

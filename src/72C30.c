@@ -1,5 +1,7 @@
 #include "global.h"
 #include "72C30.h"
+#include "35D60.h"
+#include "3280.h"
 
 
 extern s32 func_87F0EFA0;
@@ -126,7 +128,6 @@ struct unk_D_8012B3E8;
 // before it uses only D_8012B3E8's address.
 extern struct unk_D_8012B3E8 D_8012B3E8;
 extern unk_func_800720A8 D_8012B368;
-extern void func_80072264(u8 *, u8 *, s32);
 extern void Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 
@@ -310,13 +311,9 @@ void Minigame_ResetRoundPlayers(u8 *arg0) {
 }
 
 #define SEG(x) (((((u32)(x)) & 0x0FF00000) >> 20) - 0x10)
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
-extern void func_80035424(s32);
 static const s16 D_800A5B00[] = { 1, 0, 3, 4, 6, 2, 5, 8, 10, 7, 9, 11 };
 extern u8 D_87F00000[];
 extern u8 D_81000000[];
-extern u8 fragment4_ROM_START[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
 #define G ((u8 *)&D_801291E0)

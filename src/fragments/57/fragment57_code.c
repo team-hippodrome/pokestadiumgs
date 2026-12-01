@@ -2,6 +2,9 @@
 #include "controller.h"
 #include "color_adjustment.h"
 #include "fragment57.h"
+#include "audio_cue_dispatch.h"
+#include "25B20.h"
+#include "65820.h"
 
 // Dialog geometry, transition state, counters and applied fraction.
 // Copied as a 48-byte record by func_83306D0C.
@@ -3087,7 +3090,6 @@ extern s32 D_8330921C;
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromTransparent(s32 duration);
 extern s32 func_800225C4(s32);
-extern void func_800226C0(s32);
 extern void func_87F034CC(void *);
 
 void func_83306D0C(void) {
@@ -3573,7 +3575,6 @@ void func_83307088(void)
 }
 /* mkdraft:func_83307088 end */
 
-extern void Audio_SetPreset(s32);
 
 // Chooses an audio preset from the high halfword of one of the selection
 // words: D_8330A2C0 picks D_8330A680 (1), D_8330A7E8 (2) or D_8330A950 (3);
@@ -3944,7 +3945,6 @@ s32 func_83307C7C(s32 arg0) {
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromOpaque(s32 duration);
 extern s32 func_800086A4(s32);
-extern void func_80064D28(void);
 extern s32 func_83307C7C();
 
 

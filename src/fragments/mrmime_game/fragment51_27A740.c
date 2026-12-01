@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment51.h"
+#include "fragments/minigame_physics_support/fragment65.h"
 
 
 /* mkdraft:func_86304920 begin */
@@ -38,7 +39,6 @@ s32 func_86304920(f32 point_x, f32 point_z, f32 first_x, f32 first_z,
 /* mkdraft:func_86304920 end */
 
 
-extern f32 func_87D0059C(f32 *, f32 *);
 
 s32 func_86304ACC(void *arg0, Vec2f *arg1,
                 Vec2f *arg2, Vec2f *arg3, f32 *arg4) {

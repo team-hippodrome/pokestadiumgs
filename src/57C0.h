@@ -24,4 +24,8 @@ void Sched_HandleRdpEvent(void);
 void func_800053D4(void *arg0);
 void Thread3_CreateThread(void);
 
+
+OSMesg func_80004F34(u8 *arg0);
+void Sched_SubmitTask(void *arg0, s32 arg1);
+
 #endif // _57C0_H_

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "fragment17.h"
+#include "44E70.h"
+#include "4CC20.h"
 
 
 extern f32 D_80087E50[];
@@ -75,9 +77,6 @@ void func_8220B248(s16 *arg0)
 
 /* mkdraft:func_8220B478 begin */
 extern Gfx *D_800D0510;
-extern s32 func_8004D1FC(u8 *);
-extern void func_8220B248(s16 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 
 extern Fragment17SpriteSlot D_822109D8[16];

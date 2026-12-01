@@ -1,8 +1,8 @@
 #include "global.h"
 #include "1A360.h"
+#include "1C2D0.h"
 
 
-extern void AudioNote_SetResamplingRate(u8 *, f32);
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
     typedef struct {
         u8 high:2;
@@ -174,7 +174,6 @@ void AudioNote_SetResamplingRate(u8 *note, f32 rate) {
     *(s16 *)(note + 0xDC) = (s32)(result * 32768.0f);
 }
 extern Copy32_1A360 D_8008F1E4;
-extern void func_8001BE1C(void *, s32, s32);
 void func_80019CC0(void *arg0) {
     void *obj = *(void **)((u8 *)arg0 + 0x44);
     if (*(u8 *)((u8 *)obj + 0x28) == 0) {
@@ -230,10 +229,6 @@ void func_80019D80(u8 *arg0) {
 extern u8 D_8011BE90[];
 extern void func_8001C794(u8 *);
 extern void func_8001CB1C(void *, void *);
-extern void AudioVibrato_Init(void *);
-extern void func_8001BDF0(u8 *);
-extern f32 AudioAdsr_Update(void *);
-extern void func_8001BCA4(u8 *);
 void func_80019DE4(void) {
     s32 pad;
     s32 playbackStatus;

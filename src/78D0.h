@@ -11,4 +11,6 @@ void Gfx_SwapDisplayListBuffer(void);
 void Gfx_GetDisplayListRange(void **arg0, s32 *arg1);
 s32 Gfx_GetDisplayListRemaining(void);
 
+
+
 #endif // _78D0_H_

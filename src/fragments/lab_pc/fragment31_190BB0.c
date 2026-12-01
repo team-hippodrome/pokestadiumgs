@@ -1,20 +1,22 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment31.h"
-extern s32 func_8004D1FC(u8 *);
-extern s32 func_8004D27C(u8 *,s32,s32);
-extern void func_80049064(s32,s32,s32,const char *);
-extern void func_880006BC(void *);
-extern void func_880006E0(void *);
-extern void func_88002BA0(u8,u8,u8);
+#include "3A00.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "517E0.h"
+#include "641E0.h"
+#include "74020.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/lab_widget_tree/fragment38.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "36300.h"
+extern void _bzero(void *, s32);
 extern void func_80006F70(Gfx **,s16,s16,s16,s16);
-extern void *Color_SetRGB(void *,u8,u8,u8);
 extern void *func_88A00938(void *);
 extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
-extern void func_88002EC0(s16,s16,s16,s16,s16);
-extern void func_88000C2C(u16,s16,s16,s16,s16,u16,s16,s16,s32,s16);
 extern void func_882027F0(void *,s16,s16,s16,s32,s32,s32);
-extern s32 func_8800005C(void);
 extern s32 func_88203FB4(void);
 extern Gfx D_80094E38[];
 extern u8 *D_8800ECFC;
@@ -27,15 +29,7 @@ extern u8 D_88233700[];
 
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[];
-extern void func_880008B0(s16, s16, s16);
-extern void func_800498C4(void);
-extern void func_8004989C(s32);
-extern void func_800496A4(s32, s16);
-extern void func_800495F8(s32, s32, s32, const char *, ...);
-extern void func_8004972C(s32, s32, s32, s32);
 extern void func_88002820(s16, s16, s8, u8 **, u16, s16, void *);
-extern void func_800499EC(void);
-extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
 
 void func_8821D930(u8 *arg0) {
@@ -56,8 +50,6 @@ void func_8821D930(u8 *arg0) {
                   26 * *(s16 *)(entry + 0x28) + *(s16 *)(entry + 2), *(s16 *)(entry + 0xE), 0x14, 6, 6);
 }
 
-extern u8 *func_88216D54(s32);
-extern u8 *func_88213A3C(s32);
 u8 *func_8821DA70(s32 arg0) {
     switch (arg0) {
         case 0:
@@ -72,10 +64,6 @@ u8 *func_8821DA70(s32 arg0) {
 }
 
 extern s32 GbSave_GetRecordCapacity(s32);
-extern s32 func_80053230(s32);
-extern void *mem_pool_alloc(void *, s32);
-extern s32 func_80001FF0(void);
-extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 
 
 void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
@@ -97,10 +85,6 @@ void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
 
 extern u16 D_882345F0;
 extern s32 GbSave_GetRecordCapacity(s32);
-extern s32 func_80053230(s32);
-extern void *mem_pool_alloc(void *, s32);
-extern s32 func_80001FF0(void);
-extern void func_88001C6C(void *, u16, u8, s16, u8, s16, s16, s16, s16, s16, s32);
 void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {
     s16 count;
     u8 *entries[3];
@@ -134,12 +118,6 @@ void func_8821DE04(void) {
 extern s32 D_882345F4;
 extern void *D_88234620;
 extern void D_88000E4C(void);
-extern s32 func_8821E73C();
-extern s32 func_88202158();
-extern void *func_8004C874(s32, s32);
-extern s32 func_8004C54C(s32, s32);
-extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
 
 // Menu update for the LabPC screen holding the record at D_882345F4. Each test asks
 // func_88202158 for one action mask; a hit either stores a new mode (3 or 4) for
@@ -211,7 +189,6 @@ void func_8821E13C(s32 arg0) {
     }
 }
 
-extern void func_88001900(void);
 void func_8821E174(s32 arg0) {
     D_889041B4 = 0;
     (*(s32 *)((u8 *)(*(void **)((u8 *)(D_882347F0) + 8)) + 0x2C)) = 1;
@@ -225,8 +202,6 @@ void func_8821E174(s32 arg0) {
     func_88001900();
 }
 
-extern void func_88004990(u8, s32);
-extern s32 D_880068B8;
 void func_8821E1E4(void) {
     func_88004990(*(*(u8 **)((u8 *)(D_882347F0) + (8))), 0);
     D_880068B8 = 1;
@@ -235,13 +210,7 @@ void func_8821E1E4(void) {
 /* mkdraft:func_8821E21C begin */
 extern void D_88000E4C(void);
 extern s32 D_880068B4;
-extern s32 D_880068B8;
 extern s32 D_882345F4;
-extern char *LabPC_FormatColoredMoveName(char *output, u8 move);
-extern void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
-extern s32 func_8004C54C(s32 index,s32 value);
-extern void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_88903B00(void);
 
 
 void func_8821E21C(u8 arg0, s32 arg1) {
@@ -276,9 +245,7 @@ void func_8821E490(void) {
 extern void *D_88234620;
 extern s32 D_882345F4;
 extern u8 D_889041A0;
-extern s32 func_88202158();
 extern void func_882033B0(void *, void *);
-extern void func_8821E21C(u8, s32);
 
 
 void func_8821E4B4(void)
@@ -340,9 +307,6 @@ void func_8821E4B4(void)
 }
 /* mkdraft:func_8821E4B4 end */
 
-extern void func_88004990(u8, s32);
-extern void func_800226C0(s32);
-extern void func_88002720(void *, u16, void *);
 void func_8821E5F8(void) {
     void *temp_v0;
     u16 temp_a0;
@@ -387,10 +351,7 @@ void func_8821E710(void) {
 
 /* mkdraft:func_8821E73C begin */
 extern void LabPC_InitTwoChoiceDialog(void *);
-extern s32 func_880007B0(u8 *);
 extern s32 func_88004804(s32,s32,s16,s16,s32,s32,s32,s32,s32, void (*)(void),void (*)(void),void (*)(void), void (*)(void),s32,s32);
-extern void func_8821E21C(u8, s32);
-extern void func_8821E4B4(void);
 extern u8 D_8800ED50[];
 extern s32 D_882345F4;
 
@@ -457,10 +418,8 @@ void func_8821E8EC(void) {
     }
 }
 
-extern void func_8821E21C(u8, s32);
 extern u8 D_88006020[];
 extern u8 D_889041A0;
-extern s32 func_8821E73C();
 void func_8821E964(void) {
     u8 *record;
     record = (u8 *)D_882347F0 + 0x58;
@@ -521,21 +480,13 @@ void func_8821EB00(void) {
     (*(s32 *)((u8 *)(*(void **)((u8 *)(*global) + 8)) + 0x2C)) = 0;
 }
 
-extern void func_88001900(void);
 void func_8821EC10(void) {
     func_88001900();
     D_880068B8 = 0;
 }
 
 /* mkdraft:func_8821EC34 begin */
-extern s32 D_882346F4;
-extern s32 *func_800635E0(u8 arg0);
-extern void func_88214330(void);
-extern void func_882206A0(s32);
-extern void func_88220E08(s32);
-extern void func_88221034(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
 extern s32 func_88230B64();
-extern s32 func_80063754(s32);
 
 // Dispatches on the record list's mode (D_882347F0->unk_0), then frees the list.
 // The trailing mode check (5, 6, 7) only runs when no mode handled above matched.
@@ -831,14 +782,9 @@ s32 func_8821FFB4(u8 *arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_88220050 begin */
-extern s32 func_8800005C(void);
-extern s32 func_80063754(s32);
 extern u8 *func_88A00710(s32, s32);
 extern u32 func_88A007BC(s32);
-extern s32 func_88202158(u8 *, s32);
 extern void func_88004B60(u8 *, s16, s32 (*)(u8 *, u8 *));
-extern s32 func_800735A0(u8);
-extern s32 func_80073600(u8);
 
 
 void func_88220050(s32 arg0, u8 *arg1) {
@@ -919,8 +865,6 @@ next:
 }
 /* mkdraft:func_88220050 end */
 
-extern s32 func_8800005C(void);
-extern s32 func_80063754(s32);
 extern s32 func_88203FB4(void);
 s32 func_88220248(u8 *arg0) {
     s32 result = 0;
@@ -936,7 +880,6 @@ s32 func_88220248(u8 *arg0) {
     return result;
 }
 
-extern u8 func_80063660(u8);
 s32 func_882202E8(u8 species, u8 item) {
     s32 result = 0;
 
@@ -981,7 +924,6 @@ s32 func_882202E8(u8 species, u8 item) {
 
 extern u16 D_882345F0;
 extern u8 *D_88A01C38;
-extern s32 func_80063754(s32);
 void func_88220400(s32 mode, u8 *list) {
     u8 *entry;
     u8 **dst;
@@ -1007,10 +949,7 @@ void func_88220400(s32 mode, u8 *list) {
     }
 }
 
-extern void func_88220050(s32, u8 *);
 extern s32 func_88202FD4(void *, void *);
-extern void _bzero(void *, s32);
-extern s32 func_80063754(s32);
 extern s32 D_882345F4;
 void func_882204F8(s32 mode, u8 *list) {
     s32 kind = mode;
@@ -1050,8 +989,6 @@ void func_882204F8(s32 mode, u8 *list) {
 }
 
 /* mkdraft:func_882206A0 begin */
-extern void func_88001C24(void *, u16, u8);
-extern void func_88001D0C(void *);
 
 
 void func_882206A0(s32 arg0) {

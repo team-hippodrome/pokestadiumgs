@@ -1,5 +1,9 @@
 #include "global.h"
 #include "dp_intro.h"
+#include "9E00.h"
+#include "AC80.h"
+#include "4420.h"
+#include "7A50.h"
 
 
 #define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
@@ -32,7 +36,6 @@ void func_80001684(void *arg0, void *arg1, s32 arg2) {
 }
 
 
-extern s32 osTvType;
 extern OSViMode osViModeTable[];
 extern u8 leoDiskID[];
 
@@ -81,8 +84,6 @@ extern s32 D_800871D0;
 extern void func_80004BEC(void *);
 extern s32 func_80004F34(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
-extern void func_80009EB4(void *, u16, s32);
-extern void profiler_log_worker_time(s32);
 
 /* A local `ctx` variable holding this cast (computed once) makes IDO
  * spill/rematerialize the pointer across calls instead of keeping it live
@@ -191,11 +192,9 @@ void DisplayWorker_DrainEvents(void) {
 }
 
 extern void __osSetFpcCsr(u32);
-extern void func_80001FA8(u8 *, u8, u8, u8, u8, s32, s32, s32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
 extern u8 D_800CD020[];
-extern void profiler_log_worker_time(s32);
 
 void func_80001B20(UNUSED void *arg0) {
     OSMesg msg;
@@ -249,12 +248,7 @@ void func_80001CD4(void) {
 
 s32 func_80001CDC(s32 arg0) { return func_80001CB0(arg0); }
 
-extern s32 func_80001CDC(s32);
-extern void func_80001B20(void *);
-extern s32 func_800071A4(s32, s32, s32, s32, s32);
 extern void Display_ClearFramebufferLine(u16);
-extern void func_80003F74(u8 *, u8 *, u8 *, s32);
-extern u8 *D_800AB3C0;
 void Thread5_CreateThread(void) {
     OSThread *thread = (OSThread *)leoDiskID;
     if (func_80001CDC(osTvType) == 0) {
@@ -278,7 +272,6 @@ void Thread5_CreateThread(void) {
 void Display_ClearFramebufferLine(u16 color) { s32 width = 640; u16 *buf = *(u16 **)(*(u8 **)(leoDiskID + 0x9E0) + 8); while (width-- > 0) { *buf++ = color; } osWritebackDCache(*(void **)(*(u8 **)(leoDiskID + 0x9E0) + 8), 0x500); }
 
 
-extern u8 *D_800AB3C0;
 s32 func_80001E70(void) {
     s32 result = 1;
     u16 *ptr = *(u16 **)(D_800AB3C0 + 8);

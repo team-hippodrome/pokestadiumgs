@@ -30,4 +30,7 @@ typedef struct SceneSub68F90 {
 s32 func_80068464(u8 *arg0);
 void func_800684F0(void);
 
+
+void func_80068390(s32 arg0);
+
 #endif // _68F90_H_

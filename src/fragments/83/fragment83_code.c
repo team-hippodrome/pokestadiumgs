@@ -968,6 +968,8 @@ u16 func_82C03134(void) {
 
 /* mkdraft:func_82C0329C begin */
 #include "global.h"
+#include "C180.h"
+#include "3280.h"
 extern void func_800226C0(s32);
 extern void func_82C02834();
 
@@ -1067,7 +1069,6 @@ void func_82C03524(void) { func_8004C8C0(0x101); func_8004C8C0(0x102); func_8004
 extern void func_8004C4B0();
 void func_82C03574(void) { func_8004C4B0(21); func_8004C4B0(19); }
 
-extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern s32 func_8004C594(s32, s32);
 extern s8 * func_8004C874(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
@@ -1091,7 +1092,6 @@ s32 func_82C0359C(s32 *arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern s8 *func_8004C874(s32, s32);
 s32 func_82C03674(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
@@ -1342,7 +1342,6 @@ s32 func_82C03D50(s32 arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
-extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern s8 * func_8004C874(s32, s32);
 s32 func_82C03DC0(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
@@ -1381,7 +1380,6 @@ s32 func_82C03EE0(s8 *arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-extern s8 * HAL_Strcpy(s8 *, s8 *);
 extern s8 * func_8004C874(s32, s32);
 s32 func_82C03F40(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
@@ -1437,7 +1435,6 @@ s32 func_82C0405C(s32 arg0, s32 arg1, void *arg2) {
     return result;
 }
 
-extern s8 *HAL_Strcpy(s8 *, s8 *);
 extern s8 *func_8004C874(s32, s32);
 s32 func_82C0412C(s32 arg0, s32 arg1, void *arg2) {
     s32 var_v1;
@@ -1645,8 +1642,6 @@ s32 func_82C047C4(s32 arg0, s32 arg1) {
     func_82C04778();
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
 extern s32 func_82C047C4(s32, s32);
 extern void func_80008624(void);
 extern void StageLoader_WaitForRetrace(void);

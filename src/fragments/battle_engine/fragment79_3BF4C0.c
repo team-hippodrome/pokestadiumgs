@@ -1,12 +1,10 @@
 #include "global.h"
 #include "fragment79.h"
+#include "638E0.h"
 
 
-extern u8 *func_84154B64(u8);
-extern u8 *func_84154B30(u8);
 extern void *func_84156590(u8);
 extern s32 func_84156618(u8, u8, s32);
-extern u8 func_80062D20(u8);
 void func_8414FC30(u8 *plan, u8 side) {
     u8 *slot;
     u8 *own;
@@ -95,7 +93,6 @@ void func_8414FC30(u8 *plan, u8 side) {
 }
 
 extern void func_8414A180(u8 *, u8, u8);
-extern u8 * func_84154B64(u8);
 void BattlePlan_UpdateMoveAccuracy(u8 *plan, u8 side) {
     u8 move;
     u8 *entry;
@@ -121,9 +118,6 @@ void BattlePlan_ApplyPursuitMultiplier(u8 *state, u8 side) {
     }
 }
 
-extern u16 func_84148520(u16, u16, u8);
-extern u8 * func_84154B30(u8);
-extern s32 func_84155544(u8 *, u8);
 void func_84150330(void *plan, u8 side) {
     s32 base;
     u8 *mon;

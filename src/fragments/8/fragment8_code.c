@@ -1,5 +1,22 @@
 #include "global.h"
 #include "fragment8.h"
+#include "56F90.h"
+#include "585D0.h"
+#include "641E0.h"
+#include "78D0.h"
+#include "C180.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/menu_widget_library/fragment11.h"
+#include "47580.h"
+#include "8470.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "65820.h"
+#include "4420.h"
+#include "3A00.h"
+#include "63CF0.h"
+extern void _bzero(void *, s32);
+extern void _bzero(void *, s32);
 
 extern s32 func_80062CE0(u8);
 
@@ -47,8 +64,6 @@ s32 func_82F00020(u32 arg0) {
     }
 }
 
-extern s32 func_80064800(u8 arg0);
-extern s32 Pokemon_GetMoveLearnLevelForVersion(u8 version, u8 species, u8 move, u8 level);
 
 
 void func_82F001CC(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -115,7 +130,6 @@ void func_82F001CC(u8 *arg0, u8 *arg1, s32 arg2) {
 }
 
 /* mkdraft:func_82F00460 begin */
-s32 func_8004C54C(s32 index, s32 value);
 
 u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
 void func_82F001CC(u8 *, u8 *, s32);
@@ -157,7 +171,6 @@ void func_82F00580(u8 *arg0) {
     func_8004C54C(66, func_80062CE0(((u8(*)[0x58])arg0)[arg0[0xECE]][arg0[0xED0] - 31]));
 }
 
-extern void func_800226C0(s32);
 void func_82F005F8(void *arg0, s32 arg1) {
     if (arg1 == 1) {
         *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 0;
@@ -170,7 +183,6 @@ void func_82F005F8(void *arg0, s32 arg1) {
     }
 }
 
-extern void func_800226C0(s32);
 
 void func_82F00644(void *arg0, s32 arg1) {
     if (arg1 != 0) {
@@ -257,11 +269,6 @@ extern f32 func_818055E0(void *, u8 *);
 extern u8 *func_818054D0(void *, u8);
 extern void func_818057D0(s32, void *, void *);
 extern void func_8180567C(s32, void *, void *);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800495BC();
-extern void func_800499EC(void);
 
 void func_82F00860(s32 arg0, void *arg1, void *arg2) {
     u8 *entry;
@@ -299,7 +306,6 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
 }
 /* mkdraft:func_82F00860 end */
 
-extern void func_800226C0(s32);
 void func_82F00A3C(void *arg0, s32 arg1) {
     if (arg1 < 0) {
         *(u8 *)((u8 *)(u32)arg0 + 0x1E) = 10;
@@ -328,7 +334,6 @@ void func_82F00A3C(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82F00B28 begin */
-extern void func_800226C0(s32);
 extern s32 func_80062F98(u8);
 extern s32 func_80063044(u8);
 
@@ -387,9 +392,6 @@ void func_82F00B28(void *arg0, s32 arg1) {
 /* mkdraft:func_82F00B28 end */
 
 extern s32 func_80064474(u8, u16);
-extern s32 func_800647C8(u8);
-extern s32 HAL_Strcmp(const s8 *, const s8 *);
-extern u8 *func_8004C874(s32, s32);
 // Returns the gender-symbol string shown after a Pokemon's name. func_80064474
 // returns 0 (genderless), 1 or 2 from the species byte at +0x0 and the word at
 // +0x16. Species 29 and 32 (Nidoran) get the empty string D_82F031CC while the
@@ -421,13 +423,9 @@ extern void WidgetResources_DrawSelection(s32, s32, s32);
 extern s32 func_80062D98(u8);
 extern u8 *func_81602C68(s32);
 extern void func_818006FC(s32, s32, s32, f32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
 // FAKE: func_8004D998 is void in src/4CC20.c; an int-returning declaration keeps $v0 busy after
 // the call so the display-list pointers below land in $v1 as in the ROM.
 extern s32 func_8004D998(s32, s32, s32, s32, s32);
-extern void func_800495F8();
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
 // 0x58-byte party records; arg1[0xECE] selects one (1-based) from the array at arg1 + 0x38.
@@ -497,7 +495,6 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     }
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
-extern void func_800226C0(s32);
 void func_82F01220(void *arg0, s32 arg1) {
     if (arg1 < 0) {
         ((u8 *)arg0)[0x1E] = 1;
@@ -569,10 +566,7 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
 extern s32 func_80062D5C(u8);
-extern s32 func_80049148();
-extern s8 *func_80063270(u8);
 extern u32 func_80062DD4(u8);
-extern void func_8004989C(s32);
 void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     f32 pct;
     s32 level;
@@ -613,7 +607,6 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
 
 extern void WidgetResources_DrawRecords(s32, s32, s32);
 extern void WidgetResources_DrawSelection(s32, s32, s32);
-extern void func_82F01658(s32, s32, s32, f32);
 void func_82F01958(void *arg0, void *arg1, s16 *arg2) {
     s32 value;
     f32 weight;
@@ -636,9 +629,6 @@ void func_82F019CC(void *arg0, void *arg1, s16 *arg2) {
     WidgetResources_DrawSelection((s32)arg0, (s32)arg1, (s32)arg2);
 }
 
-extern s32 GbSave_GetPortAvailability(s32);
-extern void _bzero(void *, s32);
-extern void func_80057908(u8);
 extern u8 func_8005D92C(s32);
 extern s32 func_8005DF20(s32);
 
@@ -700,7 +690,6 @@ s32 func_82F01A5C(void *arg0) {
     return 1;
 }
 
-extern void _bzero(void *, s32);
 extern void func_81804954(void *, s32, s32, void *, s32);
 s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
     _bzero(arg0, 0xEF8);
@@ -722,27 +711,16 @@ s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2) {
 extern void func_8180132C(s32);
 s32 func_81801388(s32, s32);
 extern void func_81804FD0(u8 *);
-void func_80064D28(void);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_80008514(s32);
-extern void func_8004C8C0(s32);
 extern u8 D_446E30;
-u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 extern u8 D_1000000[];
 extern u8 D_447D00[];
-extern void func_8004C09C(s32 arg0);
 s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
-extern s32 func_80047588(s32 arg0, s32 arg1);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
 void func_81801794(void);
 extern void func_80021ED8(s32);
 s32 func_81801388(s32, s32);
-void func_80064D28(void);
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2);
 s32 func_82F01C34(s32 arg0) {
     func_80064D28();
@@ -770,8 +748,6 @@ s32 func_82F01C34(s32 arg0) {
     return arg0;
 }
 
-extern void func_80008648();
-extern void BgStage_DrawFrame();
 extern void func_818017A8();
 extern void func_81805308(s32 *);
 
@@ -795,8 +771,6 @@ void func_82F01D74(s32 arg0, s32 arg1) {
     } while (var_s0 != 1);
 }
 
-s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3);
 s32 func_8004C4B0(s32 value);
 void WidgetTree_OpenMessagePanel_fragment4(u8 *arg0);
 void func_81801F60(u8 *arg0);
@@ -824,8 +798,6 @@ void func_82F01DC4(s32 arg0, s32 arg1) {
     func_80021ED8(0x5E);
 }
 
-extern void Gfx_FreeDisplayListBuffers();
-extern void func_80008574();
 extern void func_80047610();
 extern void func_8004C398();
 
@@ -836,16 +808,6 @@ void func_82F01EC8(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
 }
 
-extern void main_pool_push_state(s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern void *func_81600E28(s32, s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
-extern s32 func_82F01BAC(void *, s32, void *);
-extern void func_82F01DC4(s32, s32);
-extern void func_82F01D74(s32, s32);
-extern void func_82F01EC8(s32, s32);
-extern void main_pool_pop_state(s32);
 s32 fragment8_main(s32 arg0, s32 arg1) {
     s32 state;
     s32 result;

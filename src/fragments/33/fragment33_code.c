@@ -1,6 +1,25 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment33.h"
+#include "43700.h"
+#include "44E70.h"
+#include "4C2E0.h"
+#include "641E0.h"
+#include "65820.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
+#include "dp_intro.h"
+#include "fragments/pokedex_support/fragment35.h"
+#include "fragments/pokemon_lab_support/fragment29.h"
+#include "269B0.h"
+#include "36300.h"
+#include "3E40.h"
+#include "3280.h"
+#include "3A00.h"
+#include "40600.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "8470.h"
 extern s32 D_8800687C;
 
 
@@ -50,7 +69,6 @@ s32 func_88400034(s32 arg0, u8 *arg1) {
 }
 
 /* mkdraft:ModelPreview_UpdateAutoRotation_fragment33 begin */
-extern s16 Math_StepToS(s16, s16, s16);
 
 void ModelPreview_UpdateAutoRotation_fragment33(void *state) {
     s16 step;
@@ -111,10 +129,7 @@ void func_884001CC(u8 *arg0) {
 }
 
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern u8 *func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8800528C(s32);
 void func_88400284(s32 arg0) {
     s16 var_s0;
     s16 var_s1;
@@ -141,7 +156,6 @@ void func_88400284(s32 arg0) {
     } while (var_s3 != 5);
 }
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32); //@src/44E70.c
 
 // Draws a frame around (x, y, width, height) from 8x8 texture tiles: the top edge, the left and
 // right edges, the two bottom corners and the bottom edge, selecting each tile by its s
@@ -158,7 +172,6 @@ void func_8840045C(s16 x, s16 y, s16 width, s16 height) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094DE0[], D_80094DB8[], D_80094E38[], D_80094F50[];
 extern s32 func_886000F0(s32);
-extern char *func_8004B7A4(s32);
 void func_800498C4(void);
 void func_800499EC(void);
 void func_800496A4(s32, s32);
@@ -247,10 +260,6 @@ void func_88400610(void) {
     gDPFillRectangle(D_800D0510++, D_884017E0->unk_3E - 1, 193, D_884017E0->unk_3E + D_884017E0->unk_40 + 1, 219);
     func_80008648();
 }
-extern s32 func_80001FF0(void);
-extern void func_800086A4(s32);
-extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 void func_88400F48(void) {
     s32 count;
     s32 i;
@@ -269,10 +278,7 @@ void func_88400F48(void) {
 }
 
 /* mkdraft:func_8840104C begin */
-extern void func_800226C0(s32);
-extern void func_80026068(u32);
 extern s32 func_80026098(void);
-extern void func_80064D28(void);
 
 
 extern Vec3s D_800948DC;
@@ -321,10 +327,6 @@ void func_8840104C(void) {
 }
 /* mkdraft:func_8840104C end */
 
-extern s32 func_80001FF0(void);
-extern void func_80064D28(void);
-extern void func_88600020(void *);
-extern void StageFade_StartFromTransparent(s32);
 void func_88401200(void) {
     u16 count;
     s32 i;
@@ -352,21 +354,9 @@ void func_88401200(void) {
 
 extern s32 D_80128C64;
 extern void func_8004C4B0(s32);
-extern void func_8004C8C0(s32);
-extern void *Util_Malloc(s32);
-extern s8 func_8006397C(u8);
-extern s8 func_800639C0(u8);
-extern s32 func_8004C874(s32, s32);
 extern s32 func_80049290(s32, s32, s32);
-extern s32 func_80001FF0(void);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern u8 *process_geo_layout(s32, void *);
-extern void MainPool_FinalizeAllocation(s32);
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern void func_80042FE4(void *, u16);
-extern void func_88600074(void *);
 // Allocates D_884017E0 for species `arg0`, fills its unk_34..unk_48 fields, and initializes its
 // preview fields the way ModelPreview_Create does (320x240 viewport, 30/100/12800 perspective).
 // It then selects the species with func_80042FE4 and copies the saved rotation, rotationStep
@@ -437,21 +427,9 @@ void func_88401364(s32 arg0) {
     D_884017E0->unk_31 = 0;
 }
 
-extern void main_pool_push_state(s32);
-extern void main_pool_pop_state(s32);
-extern void Gfx_InitDisplayListBuffers(s32, s32);
-extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
-extern void func_8004C09C(s32);
-extern s32 func_80047588(s32, s32);
 extern s32 D_8800687C;
-extern void Font_EnableLineBreak(void);
-extern void func_88401364(s32);
-extern void func_80008514(s32);
-extern void func_80008574(void);
-extern void Util_Free(void *);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void Gfx_FreeDisplayListBuffers(void);
 s32 fragment33_main(s32 arg0, s32 arg1) {
     s32 sp24;
 

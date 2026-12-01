@@ -1,5 +1,6 @@
 #include "global.h"
 #include "2CA0.h"
+extern void _bzero(void *, s32);
 
 extern u8 D_800CC5B0[]; void Memmap_SetSegmentMap(s32 index, s32 value1, s32 value2) { *(s32 *)(D_800CC5B0 + index * 8) = value1; *(s32 *)(D_800CC5B0 + index * 8 + 4) = value2; }
 
@@ -27,7 +28,6 @@ s32 Memmap_GetSegmentVaddrMask(s32 arg0, s32 arg1) {
 extern u8 D_800CC5B0[]; void Memmap_ClearSegmentMemmap(s32 index) { *(s32 *)(D_800CC5B0 + index * 8) = 0; *(s32 *)(D_800CC5B0 + index * 8 + 4) = 0; }
 
 extern u8 D_800CC5B0[];
-extern u8 D_800CC630[];
 
 void Memmap_SetSegments(Gfx **gdl_p) {
     SegmentEntry2CA0 *entry;
@@ -42,9 +42,7 @@ void Memmap_SetSegments(Gfx **gdl_p) {
     *gdl_p = gdl;
 }
 
-extern u32 Memmap_GetFragmentVaddr(u32);
 extern void Memmap_SetFragmentMap(s32, s32, s32);
-extern void _bzero(void *, s32);
 
 
 void Memmap_RelocateFragment(u32 id, MemmapFragment *fragment) {
@@ -122,7 +120,6 @@ u32 Memmap_GetFragmentVaddr(u32 arg0) {
     return arg0;
 }
 
-extern u8 D_800CC630[];
 s32 Memmap_GetFragmentVaddrMask(s32 arg0, s32 arg1) {
     u8 *ptr = D_800CC630 + arg0 * 8;
     u32 offset = (u32)arg1 - *(u32 *)(ptr + 0);

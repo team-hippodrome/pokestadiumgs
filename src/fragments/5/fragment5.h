@@ -37,4 +37,8 @@ void func_832008F0(s32 arg0);
 void func_83200A84(s32 arg0, s32 arg1);
 s32 fragment5_main(s32 arg0, s32 arg1);
 
+
+void func_8320092C(s32 arg0, s32 arg1);
+void func_8320097C(s32 arg0, s32 arg1);
+
 #endif // _FRAGMENT5_H_

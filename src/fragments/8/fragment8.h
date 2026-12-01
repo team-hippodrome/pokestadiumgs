@@ -44,4 +44,11 @@ s32 func_82F01A5C(void *arg0);
 void func_82F01D38(s32 arg0);
 s32 fragment8_main(s32 arg0, s32 arg1);
 
+
+void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3);
+s32 func_82F01BAC(void *arg0, s32 arg1, void *arg2);
+void func_82F01D74(s32 arg0, s32 arg1);
+void func_82F01DC4(s32 arg0, s32 arg1);
+void func_82F01EC8(s32 arg0, s32 arg1);
+
 #endif // _FRAGMENT8_H_

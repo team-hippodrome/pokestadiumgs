@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment79.h"
+#include "638E0.h"
 
 
 void func_8414F260(void) {
 }
 
-extern u8 func_84154B24(void);
 void func_8414F268(void *arg0) {
     s32 value;
     s32 amount;
@@ -28,8 +28,6 @@ void func_8414F268(void *arg0) {
 }
 
 /* mkdraft:func_8414F2F4 begin */
-extern u8 func_84154B24(void);
-extern u8 *func_8414C960(u8);
 extern u8 *D_841951F8[];
 
 // Stores the magnitude at +0x14 of arg0, negated, at +0x18: scaled by (level + 10) / 255
@@ -74,7 +72,6 @@ void func_8414F2F4(void *arg0) {
 }
 /* mkdraft:func_8414F2F4 end */
 
-extern u8 func_84154B24(void);
 void func_8414F3FC(void *arg0) {
     u8 value = func_84154B24();
     if (*(u16 *)((u8 *)arg0 + value * 2 + 2) < 0xB2) {
@@ -82,8 +79,6 @@ void func_8414F3FC(void *arg0) {
     }
 }
 
-extern u8 *func_84154B64(u8);
-extern s32 func_841556C4(u8 *, u8);
 void func_8414F444(u8 *arg0, u8 arg1) {
     u8 value = func_84154B24();
     if (func_841556C4(func_84154B64(1 - value), arg1) != 0) {
@@ -92,9 +87,6 @@ void func_8414F444(u8 *arg0, u8 arg1) {
 }
 
 /* mkdraft:func_8414F4A0 begin */
-extern u8 *func_8414C960(u8 arg0);
-extern u8 func_84154B24(void);
-extern u8 *func_84154B64(u8 arg0);
 
 
 void func_8414F4A0(s32 arg0, s32 arg1) {
@@ -152,7 +144,6 @@ void func_8414F618(void *arg0) {
 }
 
 extern u8 *func_8414A3A0(u8);
-extern void func_8414F444(u8 *, u8);
 void func_8414F668(u8 *arg0) {
     u8 value = func_84154B24();
     u8 *ptr = func_8414A3A0(value);
@@ -181,9 +172,6 @@ void func_8414F6D0(void *arg0) {
 /* mkdraft:func_8414F748 begin */
 extern u8 *D_841951F8[];
 extern u8 *D_84195208[];
-extern u8 func_84154B24(void);
-extern s32 func_84126440(u8 arg0);
-extern u8 *func_8414C960(u8 arg0);
 
 // Averages the s32 fields at +0x1C and +0x20 of each qualifying move's D_8419D7C0
 // record (func_8414C960) over the party record at D_84195208[side], then adds that
@@ -223,7 +211,6 @@ void func_8414F748(void *arg0) {
 }
 /* mkdraft:func_8414F748 end */
 
-extern void func_8414F4A0(s32, s32);
 void func_8414F894(s32 arg0) {
     func_8414F4A0(arg0, 83);
 }
@@ -243,8 +230,6 @@ void func_8414F8B4(s32 arg0) {
 }
 
 /* mkdraft:func_8414F93C begin */
-extern s32 func_8414C924(u8 arg0, u8 arg1);
-extern u8 *func_8414C960(u8 arg0);
 
 
 void func_8414F93C(void *arg0) {
@@ -283,7 +268,6 @@ void func_8414F93C(void *arg0) {
 }
 /* mkdraft:func_8414F93C end */
 
-extern u8 *func_84154B30(u8);
 void func_8414FA3C(void *arg0) {
     u8 side = func_84154B24();
     u8 other = 1 - side;
@@ -315,7 +299,6 @@ void func_8414FA3C(void *arg0) {
     }
 }
 
-extern u8 func_80062D20(u8);
 
 void func_8414FB24(u8 *arg0) {
     switch (func_80062D20(((unk_func_8414FB24 *)arg0)->unk_2E[func_84154B24()])) {

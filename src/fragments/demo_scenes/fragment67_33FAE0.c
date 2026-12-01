@@ -1,6 +1,11 @@
 #include "global.h"
 #include "controller.h"
 #include "fragment67.h"
+#include "44E70.h"
+#include "641E0.h"
+#include "65820.h"
+#include "78D0.h"
+#include "audio_cue_dispatch.h"
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
@@ -14,7 +19,6 @@ void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
 
 // Record of the D_82912DB8 table, one entry per model slot (stride 0x1C). Same
 // layout as the Rec28_82912DB8 typedef already in the file.
-extern Rec28_82912DB8 D_82912DB8[];
 
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_82902FE0(f32 *, f32 *, s16);
@@ -77,9 +81,7 @@ void func_8290325C(void *arg0) {
 }
 
 /* mkdraft:func_82903298 begin */
-extern u16 Pokemon_GetDisplaySpecies(u8 *);
 extern void func_8003F1DC(void *);
-extern s32 func_8006456C(u16);
 extern void func_800428F8(s32);
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F9AC(void *, s16, u16);
@@ -273,7 +275,6 @@ void func_8290379C(void *arg0) {
 // clear G_FOG, and adds G_SHADING_SMOOTH to the geometry mode.
 extern GfxImage *func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
-extern void Gfx_SetViewportDimensions(void *, s16, s16);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Gfx *D_800D0510;
 extern Mtx D_80094890;
@@ -310,8 +311,6 @@ void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
 extern Gfx *D_800D0510;
 extern u8 D_80094DB8[];
 extern u8 D_80094D90[];
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u8, u8, u8);
-extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 void func_82903BA4(void) {
     gSPDisplayList(D_800D0510++, D_80094DB8);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFE793C);
@@ -462,7 +461,6 @@ void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-extern Rec28_82912DB8 D_82912DB8[];
 
 /* mkdraft:func_8290430C begin */
 void func_8290430C(u8 *arg0) {
@@ -623,7 +621,6 @@ void func_82904794(void) {
     }
 }
 
-extern void func_800226C0(s32);
 void func_82904824(void *arg0) {
     ((u8 *)arg0)[5] &= 0xFFFE;
     ((u8 *)D_82919A08)[1] |= 1;
@@ -637,9 +634,9 @@ void func_82904824(void *arg0) {
 
 /* mkdraft:func_829048A0 begin */
 #include "global.h"
+#include "36220.h"
 
 extern Vec4 D_829120A8;
-extern void func_800226C0(s32);
 
 void func_829048A0(void *arg0) {
     u8 *p;
@@ -950,7 +947,6 @@ void func_829051AC(void) {
 }
 /* mkdraft:func_829051AC end */
 
-extern void func_80064D28(void);
 void func_829053F8(void) {
     s32 var_s0;
     var_s0 = 1;
@@ -966,7 +962,6 @@ void func_829053F8(void) {
 
 extern void StageFade_StartFromTransparent(s32);
 extern void func_800225C4(s32);
-extern void func_80064D28(void);
 void func_82905488(void) {
     s32 i;
 
@@ -1036,18 +1031,15 @@ void func_829054F8(void) {
 }
 /* mkdraft:func_829054F8 end */
 
-extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
 extern void func_80047588(s32, s32);
-extern s32 func_800356CC(s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_8004C09C(s32);
 extern void func_8004C8C0(s32);
 extern void func_8004C4B0(s32);
 extern void Asset_LoadToSegment(s32, u8 *, u8 *, s32);
-extern void Gfx_FreeDisplayListBuffers(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void main_pool_pop_state(s32);

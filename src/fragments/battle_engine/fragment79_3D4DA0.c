@@ -69,8 +69,6 @@ struct S1_DoubleTextureTrail {
 //@src/fragments/79/fragment79_3C60B0.c
 extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
-extern u8 *func_84109B88(Vec3f, u8);
-extern void func_84109BA4(u8 *, Vec3f);
 
 void OwnerAnchoredFourStream_Init(void) {
     s32 i;

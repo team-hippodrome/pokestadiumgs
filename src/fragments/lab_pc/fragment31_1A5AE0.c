@@ -1,7 +1,9 @@
 #include "global.h"
 #include "fragment31.h"
+#include "47580.h"
+#include "641E0.h"
+#include "audio_cue_dispatch.h"
 
-extern void func_800226C0(s32);
 extern void func_88220AD0(s32, s32);
 extern s32 D_88234660;
 void func_8821C298(void);
@@ -23,12 +25,7 @@ extern void *D_8800EF54;
 extern u8 D_8800EF50[];
 extern Gfx *D_800D0510;
 extern u8 *D_8800687C;
-extern s32 func_88216D98(s8, s8);
-extern s32 func_88216E28(s8, s8);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
 extern void func_88201A74(void *, void *);
-extern s32 *func_800635E0(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 
 void LabPC_DrawFieldSwapHighlights(void) {

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment64.h"
+#include "44E70.h"
 
 
 s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation) {
@@ -127,6 +128,7 @@ void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 
 /* mkdraft:func_87F0B2F4 begin */
 #include "global.h"
+#include "4CC20.h"
 
 // Degree-valued counterpart of func_87F0B1A4 and func_87F0B24C. The requested
 // components (arg2..arg4) are scaled by 65536/360 and rounded to the nearest
@@ -383,7 +385,6 @@ u32 func_87F0B4AC(void *state, f32 *arg1, f32 *arg2, s16 *arg3) {
     }
     return ((struct MotionState *)state)->flags;
 }
-extern void func_8004C8C0(s32);
 void func_87F0BD10(void) {
     func_8004C8C0(447);
 }
@@ -398,9 +399,6 @@ void func_87F0BD30(u8 *arg0, u16 arg1, u16 arg2, s32 arg3) {
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094F50[];
-extern s32 func_8004C990(s32, s32);
-extern s32 func_8004D1FC(u8 *);
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 // Layout of arg0 as passed by ListSlots_DrawPanel, which declares the same
 // types locally: a 16-bit panel width and height, then an RGBA word.

@@ -1,5 +1,12 @@
 #include "global.h"
 #include "fragment32.h"
+#include "dp_intro.h"
+#include "3280.h"
+#include "44E70.h"
+#include "641E0.h"
+#include "65820.h"
+#include "4C2E0.h"
+#include "audio_cue_dispatch.h"
 
 
 extern void func_8004300C();
@@ -13,7 +20,6 @@ extern s32 D_88601898;
 extern u16 D_88308DF8[];
 extern void func_88001D0C(void *);
 extern void func_88307FB0(void *);
-extern void *func_8004B7A4(s32);
 extern s32 func_80042FBC(void *, s32);
 extern void func_88600C38(u16, s32);
 void func_88300054(s16 arg0, u8 arg1, u8 arg2) {
@@ -88,13 +94,10 @@ void func_88300304(void) { func_8004C8C0(155); func_8004C8C0(265); }
 extern s8 D_88006868;
 extern u8 D_88308E18[];
 extern s32 D_88601890;
-extern s32 func_8000204C(void);
 extern s32 func_8005DE1C(s32 index);
 extern s32 func_8800005C(void);
 extern void func_880002F4(u8 *arg0, s16 arg1);
 extern void func_880022F0(void);
-extern s32 main_pool_pop_state(s32);
-extern s32 main_pool_push_state(s32);
 
 // Screen-mode switcher for fragment 32, storing arg0 in D_88308930. Mode 0
 // (or leaving mode 0) clears D_88308E05. Mode 1 (or coming from mode 0)
@@ -311,8 +314,6 @@ extern void func_88307DA4();
 extern s32 func_88307F28();
 extern void func_88305CA8();
 extern s32 func_80043064(void *);
-extern s32 func_80001FF0();
-extern void func_800226C0();
 extern void func_880020CC();
 extern s32 D_80087200;
 
@@ -656,7 +657,6 @@ end:
 #undef SEL
 
 
-extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 /* r2_00 draft of func_88301C00 */
 #define GW(a, b) { Gfx *_g = (Gfx *)(D_800D0510++); _g->words.w0 = (a); _g->words.w1 = (b); }
 #define COLPS(p) (((u32)(((p)[0]) & 0xFF) << 24) | ((u32)(((p)[1]) & 0xFF) << 16) | ((u32)(((p)[2]) & 0xFF) << 8) | 0xFF)
@@ -667,9 +667,7 @@ extern Gfx D_80094F50[];
 extern Gfx D_80094EC0[];
 extern Gfx D_80094E00[];
 extern u8 D_88308E38[];
-extern s32 D_880068AC;
 extern s32 D_8800687C;
-extern s32 D_88308948[];
 extern s32 D_88308968;
 extern s32 D_8800ECFC;
 extern s32 D_8800ED04;
@@ -679,7 +677,6 @@ extern s32 func_80043064(void *);
 extern s32 func_80043678(void *);
 extern void func_886013BC(s32, s32);
 extern void func_88005390();
-extern void func_800468A0(s32);
 extern s32 func_8800005C(void);
 extern void func_88000C2C(u16, s16, s16, s16, s16, u16, s16, s16, s16, s16);
 extern void func_88307938();
@@ -700,8 +697,6 @@ extern s32 func_88307BCC(s32, u8);
 extern void func_800499EC(void);
 extern void func_8830865C();
 extern void func_883005B8(s32);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
 extern void func_88600170(s32, s32, s8);
 extern void func_883074E4(s32, s16, s16, u16);
 extern s16 Envelope_Advance(void *);
@@ -1296,9 +1291,7 @@ L_tail:
 
 
 /* mkdraft:func_88304E60 begin */
-extern s32 func_80001FF0(void);
 extern void StageFade_StartFromOpaque(s32);
-extern void func_80064D28(void);
 extern void func_88301C00(s32);
 
 void func_88304E60(void) {
@@ -1352,8 +1345,6 @@ void func_88304F5C(void) {
 
 extern u8 D_88308E38[];
 
-extern s32 func_80001FF0(void);
-extern void func_80064D28(void);
 extern void func_88301C00(s32);
 extern void func_88300AC4(u16);
 extern void StageFade_StartFromTransparent(s32);
@@ -1396,7 +1387,6 @@ void func_88305020(void) {
     }
 }
 
-extern M2C_UNK main_pool_push_state(M2C_UNK);
 #ifndef M2C_FIELD /* m2c --valid-syntax helpers */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -1431,12 +1421,9 @@ M2C_UNK func_88307C2C();                            /* extern */
 M2C_UNK func_88600270();                            /* extern */
 M2C_UNK func_88600CC8(u16);                         /* extern */
 extern s32 D_80128C64;
-extern u8 D_8800686C;
-extern s32 D_880068AC;
 extern M2C_UNK D_880068C0;
 extern s32 D_8800ECFC;
 extern s32 D_8800ED04;
-extern s32 D_88308948[5];
 extern M2C_UNK D_88308968;
 
 

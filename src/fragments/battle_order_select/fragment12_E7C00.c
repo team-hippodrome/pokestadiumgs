@@ -1,5 +1,16 @@
 #include "global.h"
 #include "fragment12.h"
+#include "44E70.h"
+#include "47580.h"
+#include "4CC20.h"
+#include "638E0.h"
+#include "63CF0.h"
+#include "641E0.h"
+#include "73C80.h"
+#include "7A50.h"
+#include "audio_cue_dispatch.h"
+#include "fragments/battle_order_select_support/fragment80.h"
+#include "fragments/menu_widget_library/fragment11.h"
 
 
 // This file's .rodata tables, in retail order (D_81407954 is an alias for D_81407950[0][1]).
@@ -101,7 +112,6 @@ void func_81402CD8(void *arg0, f32 arg1) {
         *(f32 *)((u8 *)arg0 + 0xCA8) = arg1;
 }
 
-extern f32 func_816092FC(void);
 extern f32 func_8000B770(f32);
 extern f32 sqrtf(f32);
 void func_81402D08(void *arg0) {
@@ -391,7 +401,6 @@ void func_81403828(void *arg0, void *arg1) {
     (*(s16 *)((u8 *)(arg1) + (6))) = temp_v0;
 }
 
-extern void func_814029AC(void *, f32);
 void func_81403894(void *arg0, s32 arg1) {
     void *temp_a0;
     *(s32 *)((u8 *)arg0 + 0xCC4) = arg1;
@@ -417,7 +426,6 @@ void func_814038D4(void *arg0, void *arg1) {
     }
 }
 
-extern void func_81403244(Fragment12Rows *, s32, s32);
 void func_81403918(s32 arg0, s32 arg1, s32 arg2) {
     func_81403244((Fragment12Rows *)(arg0 + 8), arg1, arg2);
 }
@@ -521,7 +529,6 @@ s32 func_81403B18(void *arg0) {
     return 1;
 }
 
-extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_81403B7C(u8 *arg0, void *arg1)
 {
     s16 out[4];
@@ -546,14 +553,6 @@ void func_81403B7C(u8 *arg0, void *arg1)
     func_81600A34(arg1, arg0, result, out[0], out[1], out[2], out[3]);
 }
 
-extern s32 func_81600DA8(void *, void *);
-extern s32 func_81602D70(s32);
-extern void Gfx_SetScissorRect(Gfx **, s32, s32, s32, s32);
-extern void func_81607360(void *);
-extern void func_81607408(void);
-extern void Fragment12_DrawUpperAnimatedPanel(s32, s32, u8, u8 *, u8 *, s32);
-extern void Fragment12_DrawLowerAnimatedPanel(s32, s32, u8, u8 *, u8 *, s32);
-extern void func_81403400(void *, s32, s32, s32);
 extern Gfx *D_800D0510;
 void func_81403CD0(void *arg0, void *arg1) {
     u8 bits;
@@ -656,8 +655,6 @@ s32 func_81404030(u8 *arg0) {
     return 0;
 }
 
-extern f32 func_816092FC(void);
-extern void func_800226C0(s32 arg0);
 s32 func_81404040(void *arg0) {
     *(f32 *)((u8 *)arg0 + 4) += func_816092FC();
     if (16.0f <= *(f32 *)((u8 *)arg0 + 4)) {
@@ -780,7 +777,6 @@ s32 func_81404334(void *arg0) {
     return 1;
 }
 
-extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_8140438C(void *arg0, void *arg1) {
     void *result;
     s16 rect[4];
@@ -812,7 +808,6 @@ extern void func_81400884(s32, s32, s32, s32, f32, s32, s32, void *);
 extern void func_81400C24(s32, s32, s32, s32, f32, s32);
 extern void func_81400DE8(s32, s32, s32, s32, s32, f32, s32);
 extern void func_81400FA4(s32, s32, s32, s32, s32, f32, s32);
-extern s32 func_81600DA8(void *, void *);
 void func_81404470(void *arg0, void *arg1) {
     s16 rect[4];
 
@@ -1219,7 +1214,6 @@ s32 Fragment12_HandleSelectionInput(void *state) {
     return changed;
 }
 
-extern s32 func_81403938(s32 arg0);
 s32 func_814050EC(void *arg0) {
     typedef struct {
         u8 pad0[4];
@@ -1278,7 +1272,6 @@ s32 func_814050EC(void *arg0) {
     return mode;
 }
 
-extern s32 func_81403938(s32 arg0);
 
 s32 func_81405208(void *arg0) {
     typedef struct {
@@ -1320,7 +1313,6 @@ s32 func_81405208(void *arg0) {
     return var_v1;
 }
 
-extern s32 func_81403938(s32 arg0);
 s32 func_814052F4(void *arg0) {
     typedef struct {
         u8 pad0[4];
@@ -1377,8 +1369,6 @@ s32 func_814052F4(void *arg0) {
     return mode;
 }
 
-extern void func_814047C0(void *arg0, void *arg1);
-extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void func_814053E4(void *arg0, void *arg1, void *arg2) {
     s16 first[4];
     s16 second[4];
@@ -1417,7 +1407,6 @@ void func_814054CC(u8 *arg0, void *arg1)
 /* mkdraft:func_81405514 begin */
 extern s32 func_81404E68(void *arg0);
 extern void func_8140487C(void *arg0, void *arg1, s32 arg2);
-extern void func_81600A34(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 
 
 void func_81405514(void *arg0, void *arg1) {
@@ -1487,23 +1476,7 @@ void func_81405514(void *arg0, void *arg1) {
 /* mkdraft:func_814057CC begin */
 extern u8 D_80094E38[];
 extern u8 D_80094F50[];
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void *func_8004C874(s32 arg0, s32 arg1);
 extern void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4);
-extern void *func_80062CE0(u8 arg0);
-extern u8 func_80062D98(u8 arg0);
-extern s32 func_80063270(u8 arg0);
-extern u8 func_8006397C(u8 arg0);
-extern u8 func_800639C0(u8 arg0);
-extern void func_81602DA4(s32 arg0);
-extern void func_81603C84(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8160877C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
-extern void func_81608890(s32 arg0, s32 arg1, u8 *arg2);
 
 extern const char D_81407A6C[4];
 extern const char D_81407A70[4];
@@ -1577,10 +1550,7 @@ void func_814057CC(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
 }
 /* mkdraft:func_814057CC end */
 
-extern void func_81602240(f32, f32, f32, f32, s32, s32, f32, f32);
-extern void func_814024B4(s32, s32, s32);
 extern s32 func_80064474(u8, u16);
-extern void Gfx_FillRectRgb(s16, s16, s16, s16, u32, u32, u32);
 extern u8 D_80094D90[];
 
 void func_81405CC4(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1660,9 +1630,6 @@ void func_81405CC4(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
-extern void func_81607B1C(s32, s32, s32, s32, f32, u8 *, u8 *);
-extern void func_816073A0(void *);
-extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 // Draw the animated image and label panels in mode-dependent layer order.
 void Fragment12_DrawImageAndLabelPanels(void *state, void *manager) {
     if (*(s32 *)((u8 *)state + 20) != 0) {
@@ -1707,8 +1674,6 @@ void Fragment12_DrawImageAndLabelPanels(void *state, void *manager) {
     }
 }
 
-extern void func_81604944(s32, s32, s32, s32, s32 *, s32 *);
-extern void func_81405CC4(u8 *, s32, s32);
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 // Draw selection panels and their content in the current animation/layer order.
 void Fragment12_DrawSelectionPanels(u8 *state, void *manager) {
@@ -1917,7 +1882,6 @@ void func_81406AAC(void *arg0, void *arg1)
   *((void **) (((u8 *) arg0) + 0x14F30)) = arg1;
 }
 
-extern void func_800226C0(s32 arg0);
 void func_81406EA8(void *arg0) {
     s32 i;
 
@@ -1930,7 +1894,6 @@ void func_81406EA8(void *arg0) {
     func_81403A18((u8 *)arg0 + 0xCC8);
 }
 
-extern void func_81403B7C(u8 *arg0, void *arg1);
 extern void func_800225C4(s32 arg0);
 void func_81406F44(void *arg0, void *arg1) {
     s32 i;
@@ -2018,10 +1981,6 @@ s32 func_81407258(void *arg0) {
 }
 
 #define MGR (*(u8 **)(arg0 + 0x14F30))
-extern void func_842033EC(void *, void *);
-extern void func_80073080(u8 *, u8, u8, u8, u8);
-extern void func_84203360(u8);
-extern void func_800730BC(void *, void *);
 
 void func_81407310(u8 *arg0) {
     s32 i;

@@ -1,24 +1,21 @@
 #include "global.h"
 #include "fragment50.h"
+#include "fragments/minigame_shared_library/fragment64.h"
+#include "36300.h"
+#include "3EA20.h"
+#include "4CC20.h"
+#include "3280.h"
+#include "3A00.h"
 
 
 extern u8 *D_87F119DC;
-extern u32 func_8003570C(void);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 ModelAnim_SetAnimation(void *, s32);
-extern void ModelAnim_SetFrame(u8 *, s16);
 extern u8 *func_87F025B8(void *, void (*)(void));
-extern void func_87F06430(f32 *, s32);
 extern u8 *D_8620E198;
 extern void func_87F02684(void *);
-extern void func_87F0277C(void *);
 extern u8 D_87F15B70[];
-extern s32 func_8004DDF4(s32);
-extern s32 main_pool_get_available(void);
-extern s32 MainPool_AllocState(s32, s32);
-extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
-extern void MainPool_FinalizeAllocation(s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 
 void SceneModels_SelectAlternateAnimation(void) {

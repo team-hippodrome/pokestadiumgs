@@ -1,5 +1,10 @@
 #include "global.h"
 #include "fragment88.h"
+#include "4CC20.h"
+#include "585D0.h"
+#include "615D0.h"
+#include "36300.h"
+extern void _bzero(void *, s32);
 
 
 u16 fragment88_main(u8 arg0) {
@@ -12,7 +17,6 @@ u16 fragment88_main(u8 arg0) {
     return result;
 }
 
-extern u32 func_8003570C(void);
 // D_81C0089C maps these weighted indices to Mystery Gift item IDs.
 u8 MysteryGift_RollItemIndex_fragment88(u8 first_bits, u8 second_bits) {
     u8 index;
@@ -92,12 +96,6 @@ void func_81C002E4(void *arg0, void *arg1, u8 arg2) {
     (*(s8 *)((u8 *)(arg1) + (2))) = MysteryGift_RollDecorationIndex_fragment88((*(u8 *)((u8 *)(arg0) + (1))), (*(u8 *)((u8 *)(arg0) + (0))), arg2);
 }
 
-extern void func_80035700(u32);
-extern void func_8005D9E0(s32, void *);
-extern void func_80060A84(u8 *, s32);
-extern u8 func_8005E03C(s32);
-extern void func_8005E0BC(s32, u8, u16);
-extern void func_8005E07C(s32, u8);
 // Record this save's ID while under the five-entry limit, then roll both selections.
 s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special) {
     u8 count;
@@ -123,10 +121,6 @@ s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special) {
     return result;
 }
 
-extern s32 func_8005F790(s32, u8);
-extern void func_8005F7B8(s32, u8);
-extern void func_8005F9CC(s32, u16);
-extern void func_8005DFD4(s32, u8);
 // Updates the saved gift and decoration flags for D_81C00972's selection.
 //@src/585D0.c
 u16 MysteryGift_ReceiveReward_fragment88(u8 slot) {
@@ -181,11 +175,7 @@ u16 MysteryGift_SelectReward_fragment88(s32 decoration_flags_addr) {
     return result;
 }
 
-extern void _bzero(void *, s32);
-extern void *func_8004C874(s32, s32);
-extern u8 *func_80060EC8(void *, void *);
 extern u8 func_8005D92C(s32);
-extern void func_8005E1F0(u8, void *);
 extern Fragment88GiftPokemon D_81C00830[3][6];
 extern Fragment88GiftTeam D_81C00940;
 // Fill and save a six-Pokemon Mystery Gift team from one of three ROM templates.
@@ -221,9 +211,6 @@ void func_81C00740(u8 arg0, s16 *arg1, s16 *arg2, s32 arg3, u8 arg4) {
 }
 
 /* mkdraft:func_81C007A4 begin */
-extern void func_8005E07C(s32, u8);
-extern void func_8005E278(u8 arg0, void *arg1);
-extern void func_8005E2BC(u8 arg0, void *arg1);
 // Read the slot's three bytes at D_801285D8[...] + 0x5FA, subtract
 // (arg1 - data[1]) from data[0], adding 140 when that subtrahend is negative,
 // write data[0] = 1 and data[1] = arg1's low byte back, then clear the

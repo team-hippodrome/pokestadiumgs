@@ -1,5 +1,9 @@
 #include "global.h"
 #include "fragment11.h"
+#include "4420.h"
+#include "audio_cue_dispatch.h"
+#include "36220.h"
+#include "3A00.h"
 
 
 f32 fragment11_main(f32 arg0) {
@@ -369,7 +373,6 @@ void func_81600954(void *arg0) {
     }
 }
 
-extern s32 func_816007F8(void *arg0, s32 arg1);
 void func_816009C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *temp_v0;
 
@@ -407,7 +410,6 @@ void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 he
 }
 
 s32 func_816007F8();
-extern void func_816009C0(s32, s32, s32, s32);
 
 void func_81600AF0(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
@@ -543,7 +545,6 @@ void func_81600E04(void *arg0)
   }
 }
 
-extern void *MainPool_AllocAligned(void *, s32, s32);
 
 
 void *func_81600E28(void *pool, s32 arg1, s32 count) {
@@ -716,9 +717,6 @@ void func_816013EC(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
 
 extern u8 *D_8008720C;
 extern void *osViGetCurrentFramebuffer(void);
-extern s32 func_800356CC(s32);
-extern void Dma_CopyChunks(s32, s32, s32);
-extern void func_800226C0(s32);
 void func_816018CC(s32 arg0) {
     s32 pad_frame[2];
     s32 sp1C;
