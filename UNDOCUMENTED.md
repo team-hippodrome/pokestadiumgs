@@ -3,14 +3,14 @@
 # Undocumented code
 
 <!-- AUTO_UNDOCUMENTED:START -->
-- Functions defined in `src/` with a `/* ... */` comment: **72 / 10,531 (0.7%)**
+- Functions defined in `src/` with a `/* ... */` comment: **78 / 10,539 (0.7%)**
 - Functions with a real name: **1,937 / 10,904 (17.8%)** (8,967 still `func_XXXXXXXX`)
-- Variables with a real name: **248 / 9,246 (2.7%)** (8,998 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
-- Functions still using m2c `temp_*` / `var_*` locals: **1,181**
-- Functions with generic `arg0`, `arg1`, ... parameters: **6,294 / 10,531 (59.8%)**
-- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,501 / 2,690**
-- Struct fields with a real name: **7,332 / 12,178 (60.2%)**
-- Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **19,153**
+- Variables with a real name: **248 / 9,112 (2.7%)** (8,864 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
+- Functions still using m2c `temp_*` / `var_*` locals: **1,179**
+- Functions with generic `arg0`, `arg1`, ... parameters: **6,295 / 10,539 (59.7%)**
+- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,568 / 2,442**
+- Struct fields with a real name: **6,515 / 12,366 (52.7%)**
+- Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **17,703**
 <!-- AUTO_UNDOCUMENTED:END -->
 
 A function counts as commented when a `/* ... */` block ends on the line directly above its definition.
@@ -24,481 +24,481 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | File | Defined | No comment | `func_` | `D_/jtbl_` | `temp_/var_` locals | `arg{n}` | Raw offsets |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `src/C1E0.c` | 12 | 12 | 2,018 | 0 | 0 | 0 | 0 |
-| `src/fragments/79/fragment79_380A00.c` | 238 | 235 | 233 | 80 | 19 | 221 | 560 |
-| `src/fragments/20/fragment20_12C460.c` | 144 | 144 | 194 | 165 | 34 | 134 | 674 |
-| `src/fragments/79/fragment79_3ADCA0.c` | 164 | 164 | 206 | 300 | 23 | 135 | 315 |
-| `src/fragments/61/fragment61_code.c` | 63 | 63 | 148 | 144 | 7 | 29 | 728 |
-| `src/fragments/49/fragment49_code.c` | 120 | 120 | 204 | 37 | 23 | 60 | 563 |
-| `src/fragments/52/fragment52_27E4E0.c` | 58 | 56 | 167 | 57 | 7 | 29 | 619 |
-| `src/fragments/79/fragment79_37A6E0.c` | 83 | 82 | 75 | 27 | 16 | 75 | 615 |
-| `src/fragments/79/fragment79_393CA0.c` | 275 | 275 | 222 | 65 | 19 | 77 | 134 |
-| `src/fragments/59/fragment59_code.c` | 48 | 48 | 147 | 141 | 6 | 16 | 396 |
-| `src/fragments/55/fragment55_code.c` | 59 | 58 | 137 | 256 | 5 | 25 | 259 |
-| `src/fragments/60/fragment60_code.c` | 72 | 72 | 146 | 162 | 9 | 33 | 281 |
-| `src/fragments/47/fragment47_2471D0.c` | 61 | 61 | 116 | 43 | 5 | 57 | 412 |
-| `src/585D0.c` | 221 | 221 | 203 | 21 | 10 | 139 | 86 |
-| `src/fragments/79/fragment79_38FB60.c` | 70 | 70 | 77 | 86 | 8 | 70 | 338 |
-| `src/fragments/54/fragment54_code.c` | 43 | 43 | 130 | 154 | 2 | 18 | 259 |
-| `src/fragments/56/fragment56_code.c` | 46 | 46 | 127 | 132 | 8 | 15 | 277 |
-| `src/fragments/79/fragment79_3A4030.c` | 159 | 159 | 202 | 72 | 5 | 117 | 48 |
-| `src/fragments/24/fragment24_150C10.c` | 88 | 85 | 127 | 68 | 15 | 51 | 214 |
-| `src/fragments/7/fragment7_BA250.c` | 100 | 100 | 188 | 87 | 14 | 57 | 103 |
-| `src/fragments/46/fragment46_code.c` | 81 | 81 | 122 | 215 | 7 | 54 | 48 |
-| `src/fragments/57/fragment57_code.c` | 33 | 33 | 104 | 116 | 5 | 18 | 244 |
-| `src/fragments/43/fragment43_1E5A10.c` | 114 | 114 | 139 | 75 | 21 | 99 | 62 |
-| `src/fragments/13/fragment13_EEC50.c` | 79 | 78 | 93 | 57 | 6 | 69 | 196 |
-| `src/fragments/12/fragment12_E7C00.c` | 73 | 73 | 115 | 28 | 11 | 64 | 203 |
-| `src/fragments/53/fragment53_28E360.c` | 30 | 29 | 118 | 204 | 5 | 11 | 112 |
-| `src/fragments/50/fragment50_266A60.c` | 55 | 55 | 140 | 31 | 6 | 17 | 220 |
-| `src/fragments/45/fragment45_2251A0.c` | 79 | 78 | 144 | 125 | 9 | 30 | 81 |
-| `src/fragments/9/fragment9_code.c` | 34 | 34 | 86 | 60 | 9 | 28 | 230 |
-| `src/fragments/44/fragment44_1F1850.c` | 46 | 46 | 100 | 101 | 3 | 36 | 158 |
-| `src/fragments/17/fragment17_10FFC0.c` | 56 | 55 | 96 | 69 | 13 | 38 | 172 |
-| `src/517E0.c` | 113 | 113 | 123 | 6 | 30 | 98 | 64 |
-| `src/fragments/47/fragment47_24AE60.c` | 42 | 42 | 129 | 45 | 3 | 33 | 162 |
+| `src/fragments/battle_engine/fragment79_380A00.c` | 238 | 235 | 233 | 80 | 19 | 221 | 560 |
+| `src/fragments/battle_prep/fragment20_12C460.c` | 144 | 144 | 194 | 165 | 34 | 134 | 674 |
+| `src/fragments/battle_engine/fragment79_3ADCA0.c` | 164 | 164 | 206 | 300 | 23 | 135 | 315 |
+| `src/fragments/eevee_game/fragment61_code.c` | 63 | 63 | 148 | 132 | 7 | 29 | 728 |
+| `src/fragments/golbat_game/fragment49_code.c` | 120 | 120 | 204 | 37 | 23 | 60 | 563 |
+| `src/fragments/donphan_game/fragment52_27E4E0.c` | 58 | 56 | 167 | 36 | 7 | 29 | 619 |
+| `src/fragments/battle_engine/fragment79_37A6E0.c` | 83 | 82 | 75 | 27 | 16 | 75 | 615 |
+| `src/fragments/battle_engine/fragment79_393CA0.c` | 275 | 275 | 222 | 64 | 19 | 77 | 134 |
+| `src/fragments/cleffa_game/fragment59_code.c` | 48 | 48 | 147 | 137 | 6 | 16 | 396 |
+| `src/fragments/togepi_game/fragment55_code.c` | 59 | 58 | 137 | 246 | 5 | 25 | 259 |
+| `src/fragments/delibird_game/fragment60_code.c` | 72 | 72 | 146 | 162 | 9 | 33 | 281 |
+| `src/fragments/hitmontop_game/fragment47_2471D0.c` | 61 | 61 | 116 | 43 | 5 | 57 | 412 |
+| `src/fragments/battle_engine/fragment79_38FB60.c` | 70 | 70 | 75 | 85 | 8 | 70 | 338 |
+| `src/585D0.c` | 221 | 221 | 203 | 21 | 10 | 139 | 14 |
+| `src/fragments/chansey_game/fragment56_code.c` | 46 | 46 | 127 | 132 | 8 | 15 | 277 |
+| `src/fragments/pichu_game/fragment54_code.c` | 43 | 43 | 130 | 153 | 2 | 18 | 259 |
+| `src/fragments/battle_engine/fragment79_3A4030.c` | 159 | 159 | 202 | 70 | 5 | 117 | 48 |
+| `src/fragments/event_battle/fragment24_150C10.c` | 88 | 85 | 127 | 66 | 15 | 51 | 214 |
+| `src/fragments/mobile_stadium/fragment7_BA250.c` | 100 | 100 | 188 | 87 | 14 | 57 | 103 |
+| `src/fragments/pokedex_area_map/fragment46_code.c` | 81 | 81 | 122 | 215 | 7 | 54 | 48 |
+| `src/fragments/move_relearner_scene/fragment57_code.c` | 33 | 33 | 104 | 116 | 5 | 18 | 244 |
+| `src/fragments/academy_shared_library/fragment43_1E5A10.c` | 114 | 114 | 139 | 75 | 21 | 99 | 62 |
+| `src/fragments/my_room/fragment13_EEC50.c` | 79 | 78 | 93 | 57 | 6 | 69 | 196 |
+| `src/fragments/battle_order_select/fragment12_E7C00.c` | 73 | 73 | 115 | 28 | 11 | 64 | 203 |
+| `src/fragments/scyther_game/fragment53_28E360.c` | 30 | 29 | 118 | 202 | 5 | 11 | 112 |
+| `src/fragments/furret_game/fragment50_266A60.c` | 55 | 55 | 140 | 31 | 6 | 17 | 220 |
+| `src/fragments/pokemon_quiz/fragment45_2251A0.c` | 79 | 78 | 144 | 125 | 9 | 30 | 81 |
+| `src/fragments/debug_registered_pokemon_editor/fragment9_code.c` | 34 | 33 | 86 | 60 | 9 | 28 | 230 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F1850.c` | 46 | 46 | 100 | 101 | 3 | 36 | 158 |
+| `src/fragments/area_select/fragment17_10FFC0.c` | 56 | 55 | 96 | 69 | 13 | 38 | 172 |
+| `src/fragments/hitmontop_game/fragment47_24AE60.c` | 42 | 42 | 129 | 45 | 3 | 33 | 162 |
 | `src/290C0.c` | 49 | 48 | 50 | 275 | 0 | 28 | 0 |
-| `src/fragments/63/fragment63_312AE0.c` | 58 | 58 | 90 | 45 | 9 | 44 | 152 |
-| `src/fragments/63/fragment63_30B540.c` | 51 | 49 | 158 | 6 | 9 | 45 | 125 |
-| `src/fragments/44/fragment44_1FD260.c` | 39 | 36 | 104 | 159 | 1 | 6 | 80 |
-| `src/fragments/21/fragment21_140B40.c` | 38 | 38 | 97 | 57 | 3 | 22 | 158 |
-| `src/fragments/63/fragment63_308D70.c` | 38 | 38 | 82 | 21 | 13 | 32 | 185 |
-| `src/14640.c` | 76 | 76 | 95 | 46 | 5 | 51 | 93 |
-| `src/fragments/11/fragment11_D9DE0.c` | 82 | 80 | 123 | 94 | 2 | 65 | 2 |
-| `src/fragments/67/fragment67_33FAE0.c` | 44 | 43 | 96 | 58 | 7 | 29 | 128 |
-| `src/fragments/31/fragment31_179030.c` | 15 | 15 | 47 | 31 | 0 | 9 | 236 |
-| `src/fragments/51/fragment51_275E40.c` | 39 | 39 | 111 | 34 | 3 | 14 | 136 |
-| `src/fragments/67/fragment67_344D70.c` | 95 | 95 | 105 | 79 | 6 | 25 | 25 |
-| `src/615D0.c` | 67 | 67 | 78 | 8 | 4 | 47 | 122 |
-| `src/fragments/53/fragment53_code.c` | 27 | 27 | 35 | 115 | 1 | 15 | 127 |
-| `src/fragments/66/fragment66_code.c` | 37 | 34 | 67 | 89 | 3 | 16 | 109 |
-| `src/fragments/58/fragment58_code.c` | 26 | 26 | 97 | 97 | 3 | 11 | 82 |
-| `src/fragments/63/fragment63_317060.c` | 32 | 32 | 61 | 15 | 4 | 26 | 178 |
-| `src/fragments/69/fragment69_code.c` | 47 | 46 | 99 | 119 | 11 | 20 | 18 |
-| `src/fragments/31/fragment31_197640.c` | 38 | 38 | 110 | 34 | 3 | 10 | 113 |
-| `src/fragments/21/fragment21_144790.c` | 46 | 45 | 60 | 42 | 8 | 25 | 127 |
-| `src/fragments/31/fragment31_189760.c` | 16 | 16 | 106 | 74 | 1 | 7 | 99 |
-| `src/fragments/44/fragment44_20F140.c` | 25 | 25 | 83 | 120 | 4 | 8 | 62 |
-| `src/fragments/44/fragment44_1EE290.c` | 39 | 39 | 181 | 51 | 8 | 20 | 1 |
-| `src/fragments/31/fragment31_190BB0.c` | 32 | 32 | 101 | 25 | 3 | 12 | 125 |
-| `src/6AA80.c` | 62 | 61 | 87 | 10 | 4 | 30 | 105 |
-| `src/fragments/83/fragment83_code.c` | 64 | 64 | 90 | 46 | 9 | 35 | 53 |
-| `src/fragments/19/fragment19_121100.c` | 54 | 54 | 107 | 74 | 3 | 23 | 35 |
-| `src/fragments/82/fragment82_4238F0.c` | 58 | 58 | 90 | 40 | 5 | 38 | 58 |
-| `src/fragments/79/fragment79_36F8B0.c` | 42 | 42 | 64 | 14 | 5 | 32 | 127 |
-| `src/10BB0.c` | 54 | 54 | 72 | 40 | 5 | 34 | 78 |
-| `src/fragments/14/fragment14_F81B0.c` | 55 | 55 | 110 | 5 | 7 | 54 | 50 |
-| `src/fragments/14/fragment14_FAD40.c` | 46 | 46 | 91 | 22 | 9 | 46 | 67 |
-| `src/340C0.c` | 83 | 83 | 80 | 35 | 4 | 59 | 11 |
-| `src/fragments/32/fragment32_1B1330.c` | 22 | 22 | 133 | 90 | 1 | 9 | 16 |
-| `src/fragments/4/fragment4_AFAA0.c` | 74 | 74 | 82 | 28 | 2 | 61 | 23 |
-| `src/fragments/17/fragment17_118870.c` | 30 | 30 | 121 | 79 | 3 | 14 | 21 |
-| `src/fragments/79/fragment79_3C60B0.c` | 114 | 114 | 80 | 54 | 2 | 5 | 13 |
-| `src/fragments/63/fragment63_310270.c` | 43 | 43 | 72 | 12 | 7 | 33 | 100 |
-| `src/fragments/37/fragment37_code.c` | 16 | 16 | 89 | 38 | 1 | 2 | 118 |
-| `src/fragments/63/fragment63_319010.c` | 44 | 44 | 76 | 19 | 4 | 39 | 81 |
-| `src/fragments/40/fragment40_1DC1F0.c` | 20 | 20 | 85 | 33 | 4 | 13 | 105 |
-| `src/fragments/14/fragment14_1025F0.c` | 50 | 49 | 104 | 18 | 5 | 50 | 32 |
-| `src/fragments/63/fragment63_303990.c` | 40 | 40 | 121 | 14 | 5 | 17 | 60 |
+| `src/fragments/minigame_select/fragment63_312AE0.c` | 58 | 58 | 90 | 45 | 9 | 44 | 152 |
+| `src/fragments/minigame_select/fragment63_30B540.c` | 51 | 49 | 158 | 6 | 9 | 45 | 125 |
+| `src/fragments/earls_pokemon_academy/fragment44_1FD260.c` | 39 | 36 | 104 | 159 | 1 | 6 | 80 |
+| `src/517E0.c` | 113 | 113 | 123 | 6 | 30 | 98 | 0 |
+| `src/fragments/gym_leader_castle/fragment21_140B40.c` | 38 | 38 | 95 | 54 | 3 | 22 | 158 |
+| `src/fragments/minigame_select/fragment63_308D70.c` | 38 | 37 | 82 | 21 | 13 | 32 | 185 |
+| `src/fragments/menu_widget_library/fragment11_D9DE0.c` | 82 | 80 | 123 | 93 | 2 | 65 | 2 |
+| `src/fragments/demo_scenes/fragment67_33FAE0.c` | 44 | 43 | 96 | 58 | 7 | 29 | 128 |
+| `src/fragments/lab_pc/fragment31_179030.c` | 15 | 15 | 47 | 31 | 0 | 9 | 236 |
+| `src/fragments/mrmime_game/fragment51_275E40.c` | 39 | 39 | 111 | 34 | 3 | 14 | 136 |
+| `src/fragments/demo_scenes/fragment67_344D70.c` | 95 | 95 | 103 | 79 | 6 | 25 | 25 |
+| `src/fragments/minigame_select/fragment63_317060.c` | 32 | 32 | 61 | 15 | 4 | 26 | 178 |
+| `src/fragments/prize_pokemon_award/fragment58_code.c` | 26 | 26 | 97 | 97 | 3 | 11 | 82 |
+| `src/fragments/scyther_game/fragment53_code.c` | 27 | 27 | 35 | 109 | 1 | 15 | 127 |
+| `src/fragments/credits/fragment66_code.c` | 37 | 34 | 67 | 84 | 3 | 16 | 109 |
+| `src/fragments/debug_model_viewer/fragment69_code.c` | 47 | 46 | 99 | 119 | 11 | 20 | 18 |
+| `src/fragments/lab_pc/fragment31_197640.c` | 38 | 38 | 110 | 34 | 3 | 10 | 113 |
+| `src/fragments/gym_leader_castle/fragment21_144790.c` | 46 | 45 | 60 | 37 | 8 | 25 | 127 |
+| `src/fragments/earls_pokemon_academy/fragment44_20F140.c` | 25 | 25 | 83 | 119 | 4 | 8 | 62 |
+| `src/fragments/earls_pokemon_academy/fragment44_1EE290.c` | 39 | 39 | 181 | 51 | 8 | 20 | 1 |
+| `src/fragments/lab_pc/fragment31_190BB0.c` | 32 | 32 | 101 | 25 | 3 | 12 | 125 |
+| `src/fragments/battle_rules_viewer/fragment83_code.c` | 64 | 64 | 90 | 46 | 9 | 35 | 53 |
+| `src/fragments/lab_pc/fragment31_189760.c` | 16 | 16 | 105 | 66 | 1 | 7 | 99 |
+| `src/fragments/custom_rules_editor/fragment82_4238F0.c` | 58 | 58 | 90 | 40 | 5 | 38 | 58 |
+| `src/fragments/battle_engine/fragment79_36F8B0.c` | 42 | 42 | 64 | 14 | 5 | 32 | 127 |
+| `src/fragments/cup_select/fragment19_121100.c` | 54 | 54 | 107 | 59 | 3 | 23 | 35 |
+| `src/fragments/team_entry/fragment14_F81B0.c` | 55 | 55 | 110 | 5 | 7 | 54 | 50 |
+| `src/fragments/team_entry/fragment14_FAD40.c` | 46 | 46 | 91 | 22 | 9 | 46 | 67 |
+| `src/14640.c` | 76 | 75 | 95 | 46 | 4 | 51 | 0 |
+| `src/fragments/pokedex/fragment32_1B1330.c` | 22 | 22 | 133 | 90 | 1 | 9 | 16 |
+| `src/fragments/menu_ui_support/fragment4_AFAA0.c` | 74 | 74 | 82 | 28 | 2 | 61 | 23 |
+| `src/fragments/battle_engine/fragment79_3C60B0.c` | 114 | 114 | 80 | 54 | 2 | 5 | 13 |
+| `src/fragments/minigame_select/fragment63_310270.c` | 43 | 43 | 72 | 12 | 7 | 33 | 100 |
+| `src/fragments/minigame_select/fragment63_319010.c` | 44 | 44 | 76 | 19 | 4 | 39 | 81 |
+| `src/fragments/mystery_gift/fragment40_1DC1F0.c` | 20 | 20 | 85 | 33 | 4 | 13 | 105 |
+| `src/340C0.c` | 83 | 83 | 80 | 32 | 4 | 59 | 0 |
+| `src/fragments/team_entry/fragment14_1025F0.c` | 50 | 49 | 104 | 18 | 5 | 50 | 32 |
+| `src/fragments/minigame_select/fragment63_303990.c` | 40 | 40 | 121 | 14 | 5 | 17 | 60 |
 | `src/21C0.c` | 1 | 1 | 252 | 0 | 0 | 0 | 0 |
-| `src/fragments/44/fragment44_1F9DB0.c` | 20 | 20 | 67 | 88 | 2 | 10 | 65 |
-| `src/fragments/45/fragment45_22FAD0.c` | 26 | 26 | 81 | 109 | 5 | 20 | 11 |
-| `src/fragments/79/fragment79_3B7EA0.c` | 50 | 50 | 88 | 25 | 1 | 30 | 58 |
-| `src/186C0.c` | 37 | 37 | 65 | 26 | 2 | 18 | 102 |
-| `src/fragments/14/fragment14_FF070.c` | 40 | 40 | 100 | 16 | 6 | 38 | 50 |
-| `src/4CC20.c` | 59 | 59 | 81 | 10 | 14 | 41 | 44 |
-| `src/fragments/14/fragment14_104FC0.c` | 26 | 26 | 73 | 21 | 2 | 26 | 101 |
-| `src/fragments/17/fragment17_1162A0.c` | 23 | 23 | 112 | 63 | 5 | 6 | 39 |
-| `src/fragments/6/fragment6_code.c` | 39 | 39 | 83 | 36 | 11 | 33 | 46 |
-| `src/fragments/45/fragment45_22D220.c` | 25 | 25 | 79 | 106 | 3 | 17 | 12 |
-| `src/CE80.c` | 71 | 71 | 58 | 18 | 1 | 25 | 68 |
-| `src/fragments/44/fragment44_207AF0.c` | 28 | 28 | 78 | 81 | 9 | 19 | 26 |
-| `src/fragments/79/fragment79_3BFC40.c` | 61 | 61 | 70 | 2 | 0 | 32 | 75 |
-| `src/47580.c` | 74 | 73 | 82 | 23 | 5 | 41 | 13 |
-| `src/fragments/47/fragment47_24E0A0.c` | 42 | 42 | 66 | 12 | 2 | 31 | 83 |
-| `src/fragments/67/fragment67_33D6A0.c` | 37 | 37 | 74 | 33 | 5 | 9 | 78 |
-| `src/fragments/63/fragment63_306150.c` | 29 | 29 | 76 | 20 | 7 | 25 | 75 |
-| `src/fragments/25/fragment25_15A060.c` | 30 | 30 | 78 | 22 | 5 | 25 | 71 |
-| `src/6E850.c` | 58 | 58 | 53 | 36 | 4 | 39 | 40 |
-| `src/fragments/45/fragment45_22AB80.c` | 24 | 24 | 70 | 95 | 3 | 20 | 18 |
-| `src/fragments/79/fragment79_3C40B0.c` | 23 | 23 | 29 | 9 | 3 | 15 | 151 |
-| `src/fragments/14/fragment14_1077C0.c` | 30 | 28 | 63 | 19 | 1 | 28 | 87 |
-| `src/fragments/84/fragment84_code.c` | 49 | 49 | 77 | 38 | 6 | 9 | 47 |
-| `src/fragments/77/fragment77_code.c` | 30 | 30 | 81 | 81 | 0 | 4 | 26 |
-| `src/fragments/14/fragment14_FD770.c` | 31 | 31 | 54 | 6 | 4 | 30 | 96 |
-| `src/fragments/51/fragment51_27B9E0.c` | 16 | 16 | 29 | 24 | 2 | 14 | 136 |
-| `src/fragments/34/fragment34_1C5AA0.c` | 52 | 52 | 64 | 34 | 9 | 25 | 33 |
-| `src/fragments/47/fragment47_251C30.c` | 3 | 3 | 7 | 106 | 0 | 1 | 100 |
-| `src/fragments/79/fragment79_38D510.c` | 36 | 36 | 38 | 9 | 2 | 35 | 93 |
-| `src/fragments/8/fragment8_code.c` | 32 | 32 | 89 | 11 | 1 | 31 | 49 |
-| `src/fragments/22/fragment22_14B090.c` | 38 | 38 | 60 | 25 | 6 | 20 | 61 |
-| `src/1CDC0.c` | 36 | 36 | 50 | 24 | 5 | 18 | 76 |
-| `src/fragments/10/fragment10_D5250.c` | 28 | 28 | 65 | 25 | 0 | 25 | 66 |
-| `src/fragments/79/fragment79_375530.c` | 36 | 36 | 52 | 11 | 1 | 19 | 86 |
-| `src/fragments/48/fragment48_256020.c` | 51 | 49 | 49 | 12 | 1 | 50 | 40 |
-| `src/fragments/79/fragment79_3BC290.c` | 36 | 36 | 43 | 1 | 3 | 19 | 98 |
-| `src/fragments/31/fragment31_17F280.c` | 28 | 28 | 102 | 30 | 0 | 4 | 35 |
-| `src/fragments/44/fragment44_20D3A0.c` | 16 | 16 | 49 | 35 | 8 | 8 | 81 |
-| `src/fragments/45/fragment45_2324B0.c` | 23 | 23 | 62 | 87 | 1 | 12 | 11 |
-| `src/fragments/1/fragment1_code.c` | 19 | 19 | 46 | 67 | 4 | 4 | 53 |
-| `src/fragments/72/fragment72_code.c` | 22 | 22 | 75 | 35 | 6 | 10 | 45 |
-| `src/fragments/31/fragment31_17B150.c` | 18 | 18 | 102 | 23 | 0 | 6 | 41 |
-| `src/fragments/79/fragment79_377F80.c` | 43 | 41 | 67 | 27 | 8 | 28 | 14 |
-| `src/fragments/29/fragment29_168330.c` | 30 | 30 | 45 | 17 | 2 | 8 | 81 |
-| `src/fragments/34/fragment34_1C1BC0.c` | 29 | 29 | 57 | 34 | 4 | 10 | 48 |
-| `src/39C70.c` | 55 | 55 | 33 | 21 | 7 | 25 | 39 |
-| `src/fragments/12/fragment12_E5330.c` | 25 | 25 | 71 | 64 | 6 | 10 | 3 |
-| `src/1A360.c` | 30 | 29 | 28 | 16 | 1 | 20 | 84 |
-| `src/fragments/19/fragment19_124E40.c` | 20 | 20 | 34 | 34 | 4 | 11 | 73 |
-| `src/fragments/38/fragment38_1D5610.c` | 21 | 21 | 72 | 20 | 0 | 1 | 62 |
-| `src/fragments/85/fragment85_code.c` | 36 | 36 | 71 | 27 | 2 | 13 | 27 |
-| `src/fragments/30/fragment30_16D4F0.c` | 16 | 16 | 78 | 36 | 2 | 8 | 35 |
-| `src/fragments/80/fragment80_4194A0.c` | 55 | 55 | 58 | 1 | 0 | 54 | 7 |
-| `src/fragments/34/fragment34_1BE300.c` | 16 | 14 | 66 | 26 | 0 | 6 | 62 |
-| `src/fragments/44/fragment44_1F0680.c` | 18 | 18 | 22 | 12 | 0 | 16 | 103 |
-| `src/fragments/44/fragment44_212740.c` | 22 | 22 | 52 | 83 | 2 | 4 | 8 |
-| `src/fragments/31/fragment31_186690.c` | 22 | 22 | 85 | 34 | 5 | 3 | 20 |
-| `src/fragments/45/fragment45_2348E0.c` | 18 | 18 | 57 | 62 | 1 | 12 | 19 |
-| `src/fragments/31/fragment31_183700.c` | 21 | 21 | 83 | 25 | 2 | 11 | 26 |
-| `src/fragments/44/fragment44_204950.c` | 14 | 14 | 53 | 45 | 1 | 6 | 47 |
-| `src/fragments/82/fragment82_420EA0.c` | 39 | 39 | 47 | 28 | 3 | 7 | 40 |
-| `src/fragments/81/fragment81_code.c` | 34 | 34 | 39 | 45 | 1 | 17 | 26 |
-| `src/fragments/75/fragment75_code.c` | 20 | 20 | 72 | 46 | 2 | 7 | 14 |
-| `src/fragments/11/fragment11_E1E10.c` | 29 | 29 | 68 | 15 | 4 | 28 | 13 |
-| `src/41B60.c` | 40 | 40 | 33 | 9 | 3 | 28 | 41 |
-| `src/fragments/30/fragment30_170D70.c` | 10 | 10 | 53 | 25 | 1 | 2 | 63 |
-| `src/fragments/11/fragment11_D7BC0.c` | 41 | 39 | 39 | 7 | 10 | 38 | 20 |
-| `src/fragments/44/fragment44_205C30.c` | 14 | 14 | 41 | 72 | 1 | 3 | 22 |
-| `src/fragments/18/fragment18_code.c` | 17 | 16 | 28 | 7 | 5 | 14 | 81 |
-| `src/fragments/20/fragment20_128B10.c` | 35 | 35 | 64 | 12 | 3 | 14 | 23 |
-| `src/fragments/51/fragment51_27AC10.c` | 13 | 13 | 20 | 2 | 1 | 9 | 106 |
-| `src/641E0.c` | 41 | 41 | 43 | 27 | 3 | 34 | 1 |
-| `src/fragments/63/fragment63_305090.c` | 21 | 21 | 58 | 14 | 3 | 19 | 34 |
-| `src/fragments/23/fragment23_code.c` | 19 | 19 | 52 | 25 | 7 | 14 | 31 |
-| `src/fragments/44/fragment44_201DA0.c` | 6 | 6 | 46 | 42 | 3 | 3 | 48 |
-| `src/fragments/63/fragment63_30F070.c` | 25 | 25 | 41 | 14 | 9 | 23 | 36 |
-| `src/fragments/63/fragment63_307D60.c` | 17 | 17 | 59 | 12 | 3 | 15 | 41 |
-| `src/fragments/44/fragment44_1F85B0.c` | 16 | 15 | 53 | 61 | 4 | 7 | 5 |
-| `src/fragments/79/fragment79_3B9B80.c` | 28 | 28 | 48 | 7 | 5 | 13 | 41 |
-| `src/fragments/44/fragment44_20A610.c` | 13 | 13 | 28 | 50 | 0 | 3 | 46 |
-| `src/fragments/64/fragment64_3290A0.c` | 13 | 12 | 43 | 54 | 0 | 7 | 16 |
-| `src/fragments/29/fragment29_167940.c` | 9 | 9 | 10 | 3 | 4 | 8 | 96 |
-| `src/fragments/80/fragment80_41AC50.c` | 34 | 34 | 34 | 36 | 0 | 18 | 7 |
-| `src/fragments/17/fragment17_113A60.c` | 14 | 14 | 23 | 37 | 1 | 11 | 40 |
-| `src/4F800.c` | 31 | 31 | 49 | 22 | 0 | 18 | 5 |
-| `src/fragments/63/fragment63_315A90.c` | 21 | 21 | 37 | 8 | 9 | 20 | 30 |
-| `src/fragments/79/fragment79_38EFE0.c` | 34 | 34 | 48 | 7 | 0 | 30 | 6 |
-| `src/fragments/17/fragment17_11B210.c` | 28 | 28 | 49 | 21 | 3 | 13 | 8 |
-| `src/fragments/44/fragment44_1F6BF0.c` | 12 | 12 | 28 | 38 | 0 | 3 | 40 |
-| `src/44300.c` | 16 | 16 | 36 | 5 | 8 | 16 | 35 |
-| `src/fragments/48/fragment48_257730.c` | 22 | 22 | 26 | 0 | 2 | 20 | 46 |
-| `src/fragments/64/fragment64_324FB0.c` | 15 | 15 | 24 | 10 | 1 | 13 | 53 |
-| `src/fragments/79/fragment79_373F70.c` | 15 | 15 | 23 | 9 | 0 | 13 | 55 |
-| `src/fragments/17/fragment17_1154C0.c` | 14 | 14 | 27 | 27 | 2 | 12 | 32 |
-| `src/4420.c` | 31 | 31 | 26 | 6 | 6 | 23 | 21 |
-| `src/fragments/44/fragment44_2030B0.c` | 15 | 15 | 46 | 32 | 2 | 8 | 10 |
-| `src/fragments/63/fragment63_30E370.c` | 15 | 15 | 50 | 10 | 2 | 13 | 23 |
-| `src/43700.c` | 24 | 24 | 29 | 6 | 1 | 15 | 37 |
-| `src/fragments/63/fragment63_31BD80.c` | 11 | 11 | 48 | 9 | 4 | 10 | 30 |
-| `src/fragments/64/fragment64_3235A0.c` | 11 | 10 | 27 | 16 | 1 | 5 | 53 |
-| `src/fragments/34/fragment34_1C3FA0.c` | 11 | 11 | 41 | 23 | 4 | 1 | 31 |
-| `src/fragments/44/fragment44_209BD0.c` | 10 | 10 | 36 | 39 | 1 | 5 | 18 |
-| `src/fragments/16/fragment16_10E250.c` | 16 | 16 | 59 | 28 | 3 | 2 | 0 |
-| `src/fragments/31/fragment31_19D160.c` | 6 | 6 | 26 | 11 | 0 | 0 | 65 |
-| `src/fragments/33/fragment33_code.c` | 12 | 12 | 51 | 14 | 4 | 6 | 21 |
-| `src/fragments/44/fragment44_20CBF0.c` | 6 | 6 | 37 | 21 | 0 | 1 | 43 |
-| `src/72C30.c` | 17 | 17 | 14 | 34 | 2 | 15 | 25 |
-| `src/fragments/31/fragment31_1900C0.c` | 7 | 7 | 58 | 36 | 0 | 2 | 4 |
-| `src/fragments/31/fragment31_1A1BD0.c` | 17 | 17 | 58 | 17 | 3 | 3 | 9 |
-| `src/3EA20.c` | 31 | 31 | 8 | 4 | 14 | 30 | 18 |
-| `src/fragments/31/fragment31_175260.c` | 12 | 12 | 49 | 8 | 3 | 10 | 22 |
-| `src/fragments/44/fragment44_1F5F20.c` | 14 | 14 | 33 | 28 | 5 | 7 | 17 |
+| `src/fragments/battle_engine/fragment79_3B7EA0.c` | 50 | 50 | 88 | 25 | 1 | 30 | 58 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F9DB0.c` | 20 | 20 | 67 | 88 | 2 | 10 | 65 |
+| `src/fragments/pokemon_quiz/fragment45_22FAD0.c` | 26 | 26 | 81 | 109 | 5 | 20 | 11 |
+| `src/fragments/lab_ui_support/fragment37_code.c` | 16 | 16 | 89 | 25 | 1 | 2 | 118 |
+| `src/fragments/team_entry/fragment14_FF070.c` | 40 | 40 | 100 | 16 | 6 | 38 | 50 |
+| `src/fragments/team_entry/fragment14_104FC0.c` | 26 | 26 | 73 | 21 | 2 | 26 | 101 |
+| `src/fragments/free_battle_rules/fragment6_code.c` | 39 | 39 | 83 | 36 | 11 | 33 | 46 |
+| `src/fragments/pokemon_quiz/fragment45_22D220.c` | 25 | 25 | 79 | 106 | 3 | 17 | 12 |
+| `src/fragments/earls_pokemon_academy/fragment44_207AF0.c` | 28 | 28 | 78 | 81 | 9 | 19 | 26 |
+| `src/fragments/area_select/fragment17_1162A0.c` | 23 | 23 | 111 | 56 | 5 | 6 | 39 |
+| `src/fragments/battle_engine/fragment79_3BFC40.c` | 61 | 61 | 66 | 2 | 0 | 32 | 75 |
+| `src/fragments/demo_scenes/fragment67_33D6A0.c` | 37 | 37 | 74 | 33 | 5 | 9 | 78 |
+| `src/fragments/hitmontop_game/fragment47_24E0A0.c` | 42 | 42 | 66 | 12 | 2 | 31 | 83 |
+| `src/fragments/minigame_select/fragment63_306150.c` | 29 | 29 | 76 | 20 | 7 | 25 | 75 |
+| `src/fragments/stadium_select/fragment25_15A060.c` | 30 | 30 | 78 | 22 | 5 | 25 | 71 |
+| `src/fragments/pokemon_quiz/fragment45_22AB80.c` | 24 | 24 | 70 | 95 | 3 | 20 | 18 |
+| `src/fragments/battle_engine/fragment79_3C40B0.c` | 23 | 22 | 29 | 9 | 3 | 15 | 151 |
+| `src/fragments/debug_making_vs/fragment84_code.c` | 49 | 49 | 77 | 38 | 6 | 9 | 47 |
+| `src/fragments/team_entry/fragment14_1077C0.c` | 30 | 28 | 63 | 19 | 1 | 28 | 87 |
+| `src/47580.c` | 74 | 72 | 82 | 23 | 4 | 41 | 0 |
+| `src/fragments/debug_pokemon_editor/fragment77_code.c` | 30 | 30 | 81 | 81 | 0 | 4 | 26 |
+| `src/fragments/mrmime_game/fragment51_27B9E0.c` | 16 | 16 | 29 | 24 | 2 | 14 | 136 |
+| `src/fragments/team_entry/fragment14_FD770.c` | 31 | 31 | 54 | 6 | 4 | 30 | 96 |
+| `src/fragments/hitmontop_game/fragment47_251C30.c` | 3 | 3 | 7 | 106 | 0 | 1 | 100 |
+| `src/fragments/trade_machine/fragment34_1C5AA0.c` | 52 | 52 | 64 | 34 | 9 | 25 | 33 |
+| `src/fragments/battle_engine/fragment79_38D510.c` | 36 | 36 | 38 | 9 | 2 | 35 | 93 |
+| `src/fragments/move_relearner_select/fragment8_code.c` | 32 | 32 | 89 | 11 | 1 | 31 | 49 |
+| `src/6AA80.c` | 62 | 61 | 87 | 10 | 4 | 30 | 20 |
+| `src/fragments/options/fragment22_14B090.c` | 38 | 38 | 60 | 25 | 6 | 20 | 61 |
+| `src/fragments/transfer_pak_select/fragment10_D5250.c` | 28 | 28 | 65 | 25 | 0 | 25 | 66 |
+| `src/10BB0.c` | 54 | 54 | 72 | 40 | 5 | 34 | 0 |
+| `src/4CC20.c` | 59 | 59 | 81 | 10 | 14 | 41 | 0 |
+| `src/fragments/battle_engine/fragment79_375530.c` | 36 | 36 | 52 | 11 | 1 | 19 | 86 |
+| `src/615D0.c` | 67 | 67 | 78 | 8 | 4 | 47 | 0 |
+| `src/fragments/minigame_actor_framework/fragment48_256020.c` | 51 | 49 | 49 | 12 | 1 | 50 | 40 |
+| `src/fragments/battle_engine/fragment79_3BC290.c` | 36 | 36 | 43 | 1 | 3 | 19 | 98 |
+| `src/fragments/lab_pc/fragment31_17F280.c` | 28 | 28 | 102 | 30 | 0 | 4 | 35 |
+| `src/fragments/earls_pokemon_academy/fragment44_20D3A0.c` | 16 | 16 | 49 | 35 | 8 | 8 | 81 |
+| `src/fragments/debug_creating_icon/fragment72_code.c` | 22 | 22 | 75 | 35 | 6 | 10 | 45 |
+| `src/fragments/gym_leader_castle_clear/fragment1_code.c` | 19 | 19 | 46 | 67 | 4 | 4 | 53 |
+| `src/fragments/pokemon_quiz/fragment45_2324B0.c` | 23 | 23 | 62 | 84 | 1 | 12 | 11 |
+| `src/6E850.c` | 58 | 58 | 53 | 36 | 4 | 39 | 0 |
+| `src/fragments/lab_pc/fragment31_17B150.c` | 18 | 18 | 102 | 23 | 0 | 6 | 41 |
+| `src/fragments/battle_engine/fragment79_377F80.c` | 43 | 41 | 67 | 27 | 8 | 28 | 14 |
+| `src/fragments/pokemon_lab_support/fragment29_168330.c` | 30 | 30 | 45 | 17 | 2 | 8 | 81 |
+| `src/fragments/trade_machine/fragment34_1C1BC0.c` | 29 | 29 | 57 | 34 | 4 | 10 | 48 |
+| `src/fragments/battle_order_select/fragment12_E5330.c` | 25 | 25 | 71 | 64 | 6 | 10 | 3 |
+| `src/fragments/cup_select/fragment19_124E40.c` | 21 | 21 | 34 | 34 | 4 | 12 | 73 |
+| `src/fragments/debug_message_debug/fragment85_code.c` | 36 | 36 | 71 | 27 | 2 | 13 | 27 |
+| `src/fragments/lab_widget_tree/fragment38_1D5610.c` | 21 | 21 | 72 | 20 | 0 | 1 | 62 |
+| `src/fragments/battle_order_select_support/fragment80_4194A0.c` | 55 | 55 | 58 | 1 | 0 | 54 | 7 |
+| `src/fragments/pokemon_lab/fragment30_16D4F0.c` | 16 | 16 | 78 | 36 | 2 | 8 | 35 |
+| `src/fragments/trade_machine/fragment34_1BE300.c` | 16 | 14 | 66 | 26 | 0 | 6 | 62 |
+| `src/CE80.c` | 71 | 71 | 58 | 18 | 1 | 25 | 0 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F0680.c` | 18 | 18 | 22 | 12 | 0 | 16 | 103 |
+| `src/fragments/earls_pokemon_academy/fragment44_212740.c` | 22 | 22 | 52 | 83 | 2 | 4 | 8 |
+| `src/fragments/pokemon_quiz/fragment45_2348E0.c` | 18 | 18 | 57 | 62 | 1 | 12 | 19 |
+| `src/fragments/lab_pc/fragment31_183700.c` | 21 | 21 | 83 | 25 | 2 | 11 | 26 |
+| `src/fragments/lab_pc/fragment31_186690.c` | 22 | 22 | 85 | 32 | 5 | 3 | 20 |
+| `src/fragments/earls_pokemon_academy/fragment44_204950.c` | 14 | 14 | 53 | 45 | 1 | 6 | 47 |
+| `src/fragments/custom_rules_editor/fragment82_420EA0.c` | 39 | 39 | 47 | 28 | 3 | 7 | 40 |
+| `src/fragments/battle_preview_ai/fragment81_code.c` | 34 | 34 | 39 | 45 | 1 | 17 | 26 |
+| `src/fragments/debug_ogawanoyu/fragment75_code.c` | 20 | 20 | 72 | 46 | 2 | 7 | 14 |
+| `src/fragments/area_select/fragment17_118870.c` | 30 | 30 | 60 | 31 | 3 | 14 | 21 |
+| `src/fragments/menu_widget_library/fragment11_E1E10.c` | 29 | 29 | 68 | 15 | 4 | 28 | 13 |
+| `src/fragments/pokemon_lab/fragment30_170D70.c` | 10 | 10 | 53 | 25 | 1 | 2 | 63 |
+| `src/fragments/earls_pokemon_academy/fragment44_205C30.c` | 14 | 14 | 41 | 72 | 1 | 3 | 22 |
+| `src/fragments/menu_widget_library/fragment11_D7BC0.c` | 41 | 39 | 39 | 7 | 10 | 38 | 20 |
+| `src/fragments/battle_prep/fragment20_128B10.c` | 35 | 35 | 64 | 12 | 3 | 14 | 23 |
+| `src/fragments/battle_setup_ui_support/fragment18_code.c` | 17 | 16 | 28 | 7 | 5 | 14 | 81 |
+| `src/fragments/mrmime_game/fragment51_27AC10.c` | 13 | 13 | 20 | 2 | 1 | 9 | 106 |
+| `src/fragments/minigame_select/fragment63_305090.c` | 21 | 21 | 58 | 14 | 3 | 19 | 34 |
+| `src/641E0.c` | 41 | 41 | 43 | 27 | 3 | 34 | 0 |
+| `src/fragments/earls_pokemon_academy/fragment44_201DA0.c` | 6 | 6 | 46 | 42 | 3 | 3 | 48 |
+| `src/fragments/minigame_select/fragment63_30F070.c` | 25 | 25 | 41 | 14 | 9 | 23 | 36 |
+| `src/fragments/transfer_pak_error/fragment23_code.c` | 19 | 19 | 52 | 25 | 7 | 14 | 31 |
+| `src/186C0.c` | 37 | 37 | 65 | 25 | 2 | 18 | 0 |
+| `src/fragments/minigame_select/fragment63_307D60.c` | 17 | 17 | 59 | 12 | 3 | 15 | 41 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F85B0.c` | 16 | 15 | 53 | 61 | 4 | 7 | 5 |
+| `src/fragments/battle_engine/fragment79_3B9B80.c` | 28 | 28 | 48 | 7 | 5 | 13 | 41 |
+| `src/39C70.c` | 55 | 55 | 33 | 21 | 7 | 25 | 0 |
+| `src/fragments/earls_pokemon_academy/fragment44_20A610.c` | 13 | 13 | 28 | 50 | 0 | 3 | 46 |
+| `src/1CDC0.c` | 36 | 36 | 50 | 24 | 5 | 18 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_3290A0.c` | 13 | 12 | 43 | 54 | 0 | 7 | 16 |
+| `src/fragments/pokemon_lab_support/fragment29_167940.c` | 9 | 9 | 10 | 3 | 4 | 8 | 96 |
+| `src/fragments/battle_order_select_support/fragment80_41AC50.c` | 34 | 34 | 34 | 36 | 0 | 18 | 7 |
+| `src/fragments/battle_engine/fragment79_38EFE0.c` | 34 | 34 | 48 | 7 | 0 | 30 | 6 |
+| `src/fragments/minigame_select/fragment63_315A90.c` | 21 | 21 | 37 | 8 | 9 | 20 | 30 |
+| `src/fragments/area_select/fragment17_11B210.c` | 28 | 28 | 49 | 20 | 3 | 13 | 8 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F6BF0.c` | 12 | 12 | 28 | 38 | 0 | 3 | 40 |
+| `src/4F800.c` | 31 | 31 | 49 | 22 | 0 | 18 | 0 |
+| `src/fragments/minigame_actor_framework/fragment48_257730.c` | 22 | 22 | 26 | 0 | 2 | 20 | 46 |
+| `src/fragments/minigame_shared_library/fragment64_324FB0.c` | 15 | 15 | 24 | 10 | 1 | 13 | 53 |
+| `src/fragments/battle_engine/fragment79_373F70.c` | 15 | 15 | 23 | 9 | 0 | 13 | 55 |
+| `src/fragments/area_select/fragment17_113A60.c` | 14 | 14 | 22 | 26 | 1 | 11 | 40 |
+| `src/41B60.c` | 40 | 40 | 33 | 9 | 3 | 28 | 0 |
+| `src/fragments/area_select/fragment17_1154C0.c` | 14 | 14 | 26 | 27 | 2 | 12 | 32 |
+| `src/fragments/earls_pokemon_academy/fragment44_2030B0.c` | 15 | 15 | 46 | 32 | 2 | 8 | 10 |
+| `src/fragments/minigame_select/fragment63_30E370.c` | 15 | 15 | 50 | 10 | 2 | 13 | 23 |
+| `src/fragments/minigame_select/fragment63_31BD80.c` | 11 | 11 | 48 | 9 | 4 | 10 | 30 |
+| `src/fragments/minigame_shared_library/fragment64_3235A0.c` | 11 | 10 | 27 | 16 | 1 | 5 | 53 |
+| `src/fragments/trade_machine/fragment34_1C3FA0.c` | 11 | 11 | 41 | 22 | 4 | 1 | 31 |
+| `src/fragments/earls_pokemon_academy/fragment44_209BD0.c` | 10 | 10 | 36 | 39 | 1 | 5 | 18 |
+| `src/fragments/earls_pokemon_academy/fragment44_20CBF0.c` | 6 | 6 | 37 | 21 | 0 | 1 | 43 |
+| `src/fragments/lab_pc/fragment31_19D160.c` | 6 | 6 | 26 | 11 | 0 | 0 | 65 |
+| `src/fragments/pokedex_model_viewer/fragment33_code.c` | 12 | 12 | 51 | 14 | 4 | 6 | 21 |
+| `src/fragments/lab_pc/fragment31_1900C0.c` | 7 | 7 | 58 | 36 | 0 | 2 | 4 |
+| `src/fragments/lab_pc/fragment31_1A1BD0.c` | 17 | 17 | 58 | 17 | 3 | 3 | 9 |
+| `src/fragments/title_screen/fragment16_10E250.c` | 16 | 15 | 59 | 28 | 3 | 2 | 0 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F5F20.c` | 14 | 14 | 33 | 28 | 5 | 7 | 17 |
+| `src/fragments/lab_pc/fragment31_175260.c` | 12 | 12 | 49 | 8 | 3 | 10 | 22 |
 | `src/36300.c` | 52 | 52 | 7 | 7 | 6 | 31 | 0 |
-| `src/dp_intro.c` | 27 | 27 | 22 | 23 | 0 | 9 | 22 |
-| `src/fragments/31/fragment31_1A03C0.c` | 17 | 17 | 40 | 18 | 0 | 2 | 26 |
-| `src/fragments/4/fragment4_B2D00.c` | 24 | 24 | 43 | 7 | 3 | 19 | 6 |
-| `src/fragments/64/fragment64_325920.c` | 7 | 7 | 20 | 10 | 1 | 6 | 58 |
-| `src/27590.c` | 32 | 32 | 29 | 24 | 0 | 12 | 2 |
-| `src/fragments/13/fragment13_EE5B0.c` | 10 | 10 | 44 | 25 | 1 | 8 | 11 |
-| `src/fragments/44/fragment44_1F7DD0.c` | 6 | 6 | 35 | 24 | 0 | 1 | 33 |
-| `src/38A00.c` | 40 | 40 | 13 | 3 | 5 | 36 | 1 |
-| `src/fragments/30/fragment30_170430.c` | 7 | 7 | 34 | 12 | 0 | 1 | 41 |
-| `src/fragments/44/fragment44_20C560.c` | 8 | 8 | 35 | 13 | 0 | 3 | 36 |
-| `src/fragments/76/fragment76_code.c` | 23 | 23 | 38 | 25 | 4 | 5 | 0 |
-| `src/fragments/31/fragment31_19E800.c` | 13 | 13 | 36 | 16 | 0 | 3 | 26 |
-| `src/fragments/31/fragment31_19F570.c` | 16 | 16 | 41 | 18 | 2 | 3 | 14 |
-| `src/fragments/67/fragment67_34C8B0.c` | 16 | 16 | 48 | 23 | 3 | 4 | 0 |
-| `src/fragments/24/fragment24_14FE20.c` | 10 | 10 | 59 | 16 | 2 | 6 | 0 |
-| `src/fragments/40/fragment40_1E0550.c` | 22 | 22 | 37 | 19 | 0 | 14 | 1 |
-| `src/fragments/41/fragment41_code.c` | 12 | 12 | 40 | 31 | 0 | 6 | 4 |
-| `src/4EE50.c` | 16 | 16 | 22 | 7 | 1 | 8 | 38 |
-| `src/8470.c` | 29 | 29 | 17 | 12 | 2 | 5 | 27 |
-| `src/fragments/78/fragment78_code.c` | 18 | 18 | 37 | 24 | 5 | 7 | 1 |
-| `src/fragments/79/fragment79_3BEAF0.c` | 16 | 16 | 25 | 3 | 3 | 15 | 30 |
-| `src/3FBE0.c` | 25 | 25 | 31 | 6 | 1 | 18 | 10 |
-| `src/fragments/31/fragment31_18E660.c` | 12 | 12 | 42 | 22 | 2 | 4 | 9 |
-| `src/fragments/34/fragment34_1BD630.c` | 8 | 8 | 48 | 32 | 1 | 2 | 0 |
-| `src/fragments/50/fragment50_26BF40.c` | 17 | 17 | 23 | 4 | 1 | 3 | 43 |
-| `src/fragments/29/fragment29_166060.c` | 26 | 26 | 31 | 12 | 1 | 20 | 0 |
-| `src/fragments/48/fragment48_258080.c` | 17 | 17 | 35 | 2 | 6 | 17 | 12 |
-| `src/fragments/5/fragment5_code.c` | 11 | 11 | 43 | 11 | 0 | 10 | 14 |
-| `src/fragments/64/fragment64_3312D0.c` | 21 | 21 | 39 | 7 | 2 | 16 | 4 |
-| `src/fragments/79/fragment79_372DE0.c` | 27 | 23 | 24 | 9 | 7 | 25 | 1 |
-| `src/fragments/22/fragment22_14A2E0.c` | 12 | 12 | 45 | 22 | 4 | 5 | 0 |
-| `src/fragments/71/fragment71_code.c` | 8 | 8 | 39 | 29 | 2 | 2 | 8 |
-| `src/fragments/14/fragment14_109280.c` | 14 | 14 | 38 | 8 | 0 | 14 | 13 |
-| `src/fragments/21/fragment21_143DD0.c` | 10 | 10 | 48 | 15 | 0 | 3 | 11 |
-| `src/fragments/48/fragment48_258D80.c` | 11 | 11 | 29 | 10 | 0 | 10 | 27 |
-| `src/fragments/52/fragment52_2862C0.c` | 9 | 8 | 19 | 5 | 0 | 3 | 52 |
-| `src/4C2E0.c` | 25 | 25 | 29 | 8 | 4 | 20 | 0 |
+| `src/fragments/lab_pc/fragment31_1A03C0.c` | 17 | 17 | 40 | 18 | 0 | 2 | 26 |
+| `src/fragments/menu_ui_support/fragment4_B2D00.c` | 24 | 24 | 43 | 7 | 3 | 19 | 6 |
+| `src/fragments/minigame_shared_library/fragment64_325920.c` | 7 | 7 | 20 | 10 | 1 | 6 | 58 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F7DD0.c` | 6 | 6 | 35 | 24 | 0 | 1 | 33 |
+| `src/fragments/my_room/fragment13_EE5B0.c` | 10 | 10 | 44 | 25 | 1 | 8 | 11 |
+| `src/27590.c` | 32 | 32 | 29 | 24 | 0 | 12 | 0 |
+| `src/38A00.c` | 40 | 40 | 13 | 3 | 5 | 36 | 0 |
+| `src/fragments/debug_ai_editor/fragment76_code.c` | 23 | 23 | 38 | 25 | 4 | 5 | 0 |
+| `src/fragments/earls_pokemon_academy/fragment44_20C560.c` | 8 | 8 | 35 | 13 | 0 | 3 | 36 |
+| `src/fragments/pokemon_lab/fragment30_170430.c` | 7 | 7 | 34 | 12 | 0 | 1 | 41 |
+| `src/1A360.c` | 30 | 29 | 28 | 16 | 1 | 20 | 0 |
+| `src/fragments/demo_scenes/fragment67_34C8B0.c` | 16 | 16 | 48 | 23 | 3 | 4 | 0 |
+| `src/fragments/lab_pc/fragment31_19E800.c` | 13 | 13 | 36 | 16 | 0 | 3 | 26 |
+| `src/fragments/lab_pc/fragment31_19F570.c` | 16 | 16 | 41 | 18 | 2 | 3 | 14 |
+| `src/fragments/debug_clock_editor/fragment41_code.c` | 12 | 12 | 40 | 31 | 0 | 6 | 4 |
+| `src/fragments/event_battle/fragment24_14FE20.c` | 10 | 10 | 59 | 16 | 2 | 6 | 0 |
+| `src/fragments/mystery_gift/fragment40_1E0550.c` | 22 | 22 | 37 | 19 | 0 | 14 | 1 |
+| `src/4420.c` | 31 | 31 | 26 | 6 | 6 | 23 | 0 |
+| `src/fragments/battle_engine/fragment79_3BEAF0.c` | 16 | 16 | 25 | 3 | 3 | 15 | 30 |
+| `src/fragments/debug_gb_sram_editor/fragment78_code.c` | 18 | 18 | 37 | 24 | 5 | 7 | 1 |
+| `src/fragments/furret_game/fragment50_26BF40.c` | 17 | 17 | 23 | 4 | 1 | 3 | 43 |
+| `src/fragments/trade_machine/fragment34_1BD630.c` | 8 | 8 | 48 | 32 | 1 | 2 | 0 |
+| `src/72C30.c` | 17 | 17 | 14 | 34 | 2 | 15 | 8 |
+| `src/fragments/pokemon_lab_support/fragment29_166060.c` | 26 | 26 | 31 | 12 | 1 | 20 | 0 |
+| `src/fragments/analog_clock/fragment5_code.c` | 11 | 11 | 43 | 11 | 0 | 10 | 14 |
+| `src/fragments/battle_engine/fragment79_372DE0.c` | 27 | 23 | 24 | 9 | 7 | 25 | 1 |
+| `src/fragments/minigame_actor_framework/fragment48_258080.c` | 17 | 17 | 35 | 2 | 6 | 17 | 12 |
+| `src/fragments/debug_backup_editor/fragment71_code.c` | 8 | 8 | 39 | 29 | 2 | 2 | 8 |
+| `src/fragments/lab_pc/fragment31_18E660.c` | 12 | 12 | 42 | 19 | 2 | 4 | 9 |
+| `src/fragments/minigame_shared_library/fragment64_3312D0.c` | 21 | 21 | 39 | 6 | 2 | 16 | 4 |
+| `src/fragments/options/fragment22_14A2E0.c` | 12 | 12 | 45 | 22 | 4 | 5 | 0 |
+| `src/3EA20.c` | 31 | 31 | 8 | 4 | 14 | 30 | 0 |
+| `src/fragments/donphan_game/fragment52_2862C0.c` | 9 | 8 | 19 | 5 | 0 | 3 | 52 |
+| `src/fragments/gym_leader_castle/fragment21_143DD0.c` | 10 | 10 | 48 | 15 | 0 | 3 | 11 |
+| `src/fragments/minigame_actor_framework/fragment48_258D80.c` | 11 | 11 | 29 | 10 | 0 | 10 | 27 |
+| `src/fragments/team_entry/fragment14_109280.c` | 14 | 14 | 38 | 8 | 0 | 14 | 13 |
 | `src/56F90.c` | 31 | 31 | 15 | 17 | 2 | 21 | 0 |
-| `src/67F00.c` | 10 | 10 | 44 | 16 | 2 | 9 | 5 |
-| `src/fragments/63/fragment63_3166F0.c` | 18 | 18 | 30 | 8 | 4 | 7 | 19 |
-| `src/fragments/67/fragment67_343510.c` | 13 | 13 | 21 | 40 | 0 | 12 | 0 |
-| `src/fragments/31/fragment31_177430.c` | 8 | 8 | 42 | 30 | 0 | 2 | 3 |
-| `src/fragments/67/fragment67_34B0F0.c` | 15 | 15 | 46 | 17 | 4 | 3 | 0 |
-| `src/fragments/14/fragment14_FCD40.c` | 14 | 14 | 31 | 5 | 0 | 14 | 19 |
-| `src/fragments/25/fragment25_15BBC0.c` | 10 | 9 | 22 | 16 | 6 | 9 | 21 |
-| `src/fragments/31/fragment31_1965A0.c` | 9 | 9 | 46 | 18 | 0 | 1 | 9 |
-| `src/fragments/32/fragment32_1B6E40.c` | 12 | 12 | 32 | 18 | 6 | 4 | 11 |
-| `src/fragments/47/fragment47_246640.c` | 12 | 12 | 17 | 6 | 0 | 8 | 40 |
-| `src/57C0.c` | 24 | 24 | 9 | 6 | 7 | 15 | 21 |
-| `src/fragments/26/fragment26_15EA30.c` | 29 | 29 | 28 | 9 | 2 | 14 | 0 |
-| `src/fragments/44/fragment44_20BDB0.c` | 6 | 6 | 36 | 19 | 0 | 1 | 20 |
-| `src/fragments/64/fragment64_322C90.c` | 10 | 10 | 26 | 18 | 3 | 3 | 22 |
-| `src/fragments/47/fragment47_2507E0.c` | 14 | 14 | 29 | 19 | 1 | 9 | 9 |
-| `src/fragments/64/fragment64_32DC40.c` | 11 | 11 | 15 | 19 | 1 | 10 | 25 |
-| `src/fragments/79/fragment79_379E90.c` | 9 | 9 | 28 | 29 | 1 | 3 | 10 |
-| `src/fragments/39/fragment39_1DA9F0.c` | 16 | 16 | 24 | 4 | 2 | 15 | 16 |
-| `src/674D0.c` | 5 | 5 | 49 | 14 | 2 | 3 | 3 |
-| `src/fragments/31/fragment31_174460.c` | 16 | 16 | 26 | 15 | 1 | 14 | 4 |
-| `src/fragments/31/fragment31_1A3960.c` | 13 | 13 | 34 | 17 | 0 | 1 | 11 |
-| `src/fragments/35/fragment35_1CCE70.c` | 11 | 10 | 21 | 40 | 1 | 4 | 0 |
-| `src/fragments/14/fragment14_FA520.c` | 9 | 9 | 42 | 10 | 1 | 6 | 7 |
-| `src/fragments/31/fragment31_193D50.c` | 10 | 10 | 34 | 15 | 1 | 3 | 12 |
-| `src/fragments/52/fragment52_2871C0.c` | 9 | 9 | 23 | 6 | 0 | 6 | 31 |
-| `src/fragments/64/fragment64_326ED0.c` | 17 | 17 | 17 | 25 | 0 | 15 | 0 |
+| `src/fragments/demo_scenes/fragment67_343510.c` | 13 | 13 | 21 | 40 | 0 | 12 | 0 |
+| `src/fragments/minigame_select/fragment63_3166F0.c` | 18 | 18 | 30 | 8 | 4 | 7 | 19 |
+| `src/fragments/demo_scenes/fragment67_34B0F0.c` | 15 | 15 | 46 | 17 | 4 | 3 | 0 |
+| `src/fragments/lab_pc/fragment31_177430.c` | 8 | 8 | 42 | 30 | 0 | 2 | 3 |
+| `src/fragments/hitmontop_game/fragment47_246640.c` | 12 | 12 | 17 | 6 | 0 | 8 | 40 |
+| `src/fragments/lab_pc/fragment31_1965A0.c` | 9 | 9 | 46 | 18 | 0 | 1 | 9 |
+| `src/fragments/pokedex/fragment32_1B6E40.c` | 12 | 12 | 32 | 18 | 6 | 4 | 11 |
+| `src/fragments/stadium_select/fragment25_15BBC0.c` | 10 | 9 | 22 | 16 | 6 | 9 | 21 |
+| `src/fragments/team_entry/fragment14_FCD40.c` | 14 | 14 | 31 | 5 | 0 | 14 | 19 |
+| `src/fragments/earls_pokemon_academy/fragment44_20BDB0.c` | 6 | 6 | 36 | 19 | 0 | 1 | 20 |
+| `src/fragments/minigame_shared_library/fragment64_322C90.c` | 10 | 10 | 26 | 18 | 3 | 3 | 22 |
+| `src/fragments/model_callback_library/fragment26_15EA30.c` | 29 | 29 | 28 | 9 | 2 | 14 | 0 |
+| `src/3FBE0.c` | 25 | 25 | 31 | 6 | 1 | 18 | 0 |
+| `src/44300.c` | 16 | 16 | 36 | 5 | 8 | 16 | 0 |
+| `src/67F00.c` | 10 | 10 | 44 | 16 | 2 | 9 | 0 |
+| `src/dp_intro.c` | 27 | 27 | 22 | 23 | 0 | 9 | 0 |
+| `src/fragments/hitmontop_game/fragment47_2507E0.c` | 14 | 14 | 29 | 19 | 1 | 9 | 9 |
+| `src/fragments/minigame_shared_library/fragment64_32DC40.c` | 11 | 11 | 15 | 19 | 1 | 10 | 25 |
+| `src/4C2E0.c` | 25 | 25 | 29 | 2 | 4 | 20 | 0 |
+| `src/fragments/battle_engine/fragment79_379E90.c` | 9 | 9 | 28 | 29 | 1 | 3 | 10 |
+| `src/fragments/lab_common_support/fragment39_1DA9F0.c` | 16 | 16 | 24 | 4 | 2 | 15 | 16 |
+| `src/fragments/lab_pc/fragment31_174460.c` | 16 | 16 | 26 | 15 | 1 | 14 | 4 |
+| `src/fragments/lab_pc/fragment31_1A3960.c` | 13 | 13 | 34 | 17 | 0 | 1 | 11 |
+| `src/fragments/pokedex_support/fragment35_1CCE70.c` | 11 | 10 | 21 | 40 | 1 | 4 | 0 |
+| `src/43700.c` | 24 | 24 | 29 | 6 | 1 | 15 | 0 |
+| `src/fragments/donphan_game/fragment52_2871C0.c` | 9 | 9 | 23 | 6 | 0 | 6 | 31 |
+| `src/fragments/lab_pc/fragment31_193D50.c` | 10 | 10 | 34 | 15 | 1 | 3 | 12 |
+| `src/fragments/team_entry/fragment14_FA520.c` | 9 | 9 | 42 | 10 | 1 | 6 | 7 |
 | `src/40600.c` | 44 | 44 | 14 | 10 | 4 | 1 | 0 |
 | `src/65820.c` | 19 | 19 | 39 | 8 | 0 | 7 | 0 |
-| `src/fragments/31/fragment31_194C30.c` | 8 | 8 | 37 | 12 | 0 | 3 | 13 |
-| `src/fragments/31/fragment31_19DFC0.c` | 11 | 11 | 34 | 18 | 0 | 3 | 5 |
-| `src/fragments/79/fragment79_3C50B0.c` | 26 | 26 | 24 | 8 | 0 | 13 | 0 |
-| `src/fragments/31/fragment31_18F6D0.c` | 19 | 18 | 23 | 3 | 1 | 19 | 6 |
-| `src/fragments/32/fragment32_1B8010.c` | 14 | 14 | 28 | 18 | 1 | 9 | 0 |
-| `src/fragments/70/fragment70_code.c` | 10 | 9 | 31 | 15 | 1 | 2 | 12 |
-| `src/fragments/79/fragment79_3749B0.c` | 9 | 9 | 27 | 21 | 0 | 5 | 8 |
-| `src/fragments/44/fragment44_1F5480.c` | 5 | 5 | 20 | 27 | 0 | 0 | 17 |
-| `src/fragments/74/fragment74_code.c` | 11 | 11 | 33 | 20 | 1 | 4 | 0 |
-| `src/fragments/79/fragment79_375110.c` | 11 | 11 | 11 | 3 | 1 | 11 | 32 |
+| `src/674D0.c` | 5 | 5 | 49 | 14 | 2 | 3 | 0 |
+| `src/fragments/lab_pc/fragment31_194C30.c` | 8 | 8 | 37 | 12 | 0 | 3 | 13 |
+| `src/fragments/lab_pc/fragment31_19DFC0.c` | 11 | 11 | 34 | 18 | 0 | 3 | 5 |
+| `src/fragments/minigame_shared_library/fragment64_326ED0.c` | 17 | 17 | 17 | 22 | 0 | 15 | 0 |
+| `src/fragments/battle_engine/fragment79_3749B0.c` | 9 | 9 | 27 | 21 | 0 | 5 | 8 |
+| `src/fragments/battle_engine/fragment79_3C50B0.c` | 26 | 26 | 24 | 7 | 0 | 13 | 0 |
+| `src/fragments/debug_screen_viewer/fragment70_code.c` | 10 | 9 | 31 | 15 | 1 | 2 | 12 |
+| `src/fragments/lab_pc/fragment31_18F6D0.c` | 19 | 18 | 23 | 3 | 1 | 19 | 6 |
+| `src/fragments/pokedex/fragment32_1B8010.c` | 14 | 14 | 28 | 18 | 1 | 9 | 0 |
+| `src/fragments/battle_engine/fragment79_375110.c` | 11 | 11 | 11 | 3 | 1 | 11 | 32 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F5480.c` | 5 | 5 | 20 | 27 | 0 | 0 | 17 |
 | `src/6DEC0.c` | 6 | 6 | 13 | 46 | 1 | 2 | 0 |
-| `src/fragments/10/fragment10_D4C50.c` | 5 | 5 | 35 | 5 | 1 | 5 | 17 |
-| `src/fragments/31/fragment31_1736F0.c` | 10 | 10 | 28 | 10 | 1 | 3 | 16 |
-| `src/fragments/42/fragment42_code.c` | 7 | 7 | 36 | 21 | 0 | 1 | 3 |
-| `src/fragments/73/fragment73_code.c` | 8 | 8 | 42 | 15 | 1 | 1 | 1 |
-| `src/fragments/31/fragment31_195910.c` | 5 | 5 | 33 | 16 | 0 | 0 | 13 |
-| `src/1C2D0.c` | 10 | 10 | 6 | 4 | 0 | 9 | 37 |
+| `src/fragments/debug_item_editor/fragment42_code.c` | 7 | 7 | 36 | 21 | 0 | 1 | 3 |
+| `src/fragments/debug_music_room/fragment73_code.c` | 8 | 8 | 42 | 15 | 1 | 1 | 1 |
+| `src/fragments/lab_pc/fragment31_1736F0.c` | 10 | 10 | 28 | 10 | 1 | 3 | 16 |
+| `src/fragments/transfer_pak_select/fragment10_D4C50.c` | 5 | 5 | 35 | 5 | 1 | 5 | 17 |
+| `src/fragments/lab_pc/fragment31_195910.c` | 5 | 5 | 33 | 16 | 0 | 0 | 13 |
 | `src/33A40.c` | 6 | 6 | 18 | 39 | 0 | 2 | 0 |
-| `src/fragments/31/fragment31_194450.c` | 6 | 6 | 33 | 13 | 0 | 2 | 11 |
-| `src/fragments/38/fragment38_1D8990.c` | 10 | 10 | 36 | 15 | 2 | 2 | 0 |
-| `src/fragments/51/fragment51_279D70.c` | 6 | 6 | 13 | 9 | 1 | 2 | 33 |
-| `src/68F90.c` | 3 | 3 | 37 | 10 | 3 | 2 | 8 |
-| `src/fragments/36/fragment36_code.c` | 15 | 9 | 34 | 9 | 0 | 3 | 8 |
-| `src/fragments/44/fragment44_20EBC0.c` | 6 | 6 | 32 | 13 | 1 | 3 | 8 |
-| `src/fragments/87/fragment87_code.c` | 15 | 15 | 27 | 9 | 4 | 8 | 0 |
-| `src/69650.c` | 5 | 5 | 35 | 12 | 3 | 4 | 3 |
-| `src/fragments/16/fragment16_code.c` | 14 | 14 | 23 | 20 | 0 | 5 | 0 |
-| `src/fragments/17/fragment17_10F9E0.c` | 5 | 5 | 28 | 14 | 0 | 4 | 11 |
-| `src/fragments/79/fragment79_377570.c` | 20 | 20 | 24 | 10 | 1 | 1 | 6 |
-| `src/69F70.c` | 5 | 5 | 34 | 14 | 3 | 1 | 4 |
-| `src/fragments/4/fragment4_AE600.c` | 16 | 16 | 28 | 8 | 1 | 8 | 0 |
-| `src/3D630.c` | 22 | 22 | 9 | 15 | 1 | 10 | 3 |
-| `src/fragments/64/fragment64_324A10.c` | 4 | 4 | 19 | 6 | 1 | 3 | 27 |
-| `src/fragments/67/fragment67_3422F0.c` | 12 | 12 | 14 | 14 | 0 | 11 | 9 |
-| `src/fragments/67/fragment67_342DB0.c` | 7 | 7 | 11 | 7 | 3 | 5 | 26 |
-| `src/fragments/64/fragment64_32C420.c` | 9 | 9 | 18 | 5 | 1 | 5 | 20 |
+| `src/8470.c` | 29 | 29 | 17 | 12 | 2 | 5 | 0 |
+| `src/fragments/debug_trainer_viewer/fragment74_code.c` | 11 | 11 | 33 | 16 | 1 | 4 | 0 |
+| `src/fragments/lab_pc/fragment31_194450.c` | 6 | 6 | 33 | 13 | 0 | 2 | 11 |
+| `src/fragments/lab_widget_tree/fragment38_1D8990.c` | 10 | 10 | 36 | 15 | 2 | 2 | 0 |
+| `src/fragments/mrmime_game/fragment51_279D70.c` | 6 | 6 | 13 | 9 | 1 | 2 | 33 |
+| `src/fragments/lab_pc_support/fragment36_code.c` | 15 | 9 | 34 | 9 | 0 | 3 | 8 |
+| `src/fragments/my_room_decor/fragment87_code.c` | 15 | 15 | 27 | 9 | 4 | 8 | 0 |
+| `src/fragments/area_select/fragment17_10F9E0.c` | 5 | 5 | 28 | 14 | 0 | 4 | 11 |
+| `src/fragments/battle_engine/fragment79_377570.c` | 20 | 20 | 24 | 10 | 1 | 1 | 6 |
+| `src/fragments/earls_pokemon_academy/fragment44_20EBC0.c` | 6 | 6 | 32 | 12 | 1 | 3 | 8 |
+| `src/fragments/title_screen/fragment16_code.c` | 14 | 14 | 23 | 20 | 0 | 5 | 0 |
+| `src/57C0.c` | 24 | 24 | 9 | 6 | 7 | 15 | 0 |
+| `src/fragments/menu_ui_support/fragment4_AE600.c` | 16 | 16 | 28 | 8 | 1 | 8 | 0 |
+| `src/fragments/demo_scenes/fragment67_3422F0.c` | 12 | 12 | 14 | 14 | 0 | 11 | 9 |
+| `src/fragments/minigame_shared_library/fragment64_324A10.c` | 4 | 4 | 19 | 6 | 1 | 3 | 27 |
+| `src/69650.c` | 5 | 5 | 35 | 12 | 3 | 4 | 0 |
+| `src/fragments/demo_scenes/fragment67_342DB0.c` | 7 | 7 | 11 | 7 | 3 | 5 | 26 |
+| `src/fragments/minigame_shared_library/fragment64_32C420.c` | 9 | 9 | 18 | 5 | 1 | 5 | 20 |
+| `src/3D630.c` | 22 | 22 | 9 | 15 | 1 | 10 | 0 |
+| `src/69F70.c` | 5 | 5 | 34 | 14 | 3 | 1 | 0 |
 | `src/4AC10.c` | 16 | 16 | 13 | 10 | 1 | 16 | 0 |
-| `src/fragments/2/fragment2_code.c` | 7 | 7 | 22 | 20 | 1 | 6 | 0 |
-| `src/fragments/79/fragment79_379450.c` | 12 | 12 | 13 | 14 | 0 | 11 | 6 |
-| `src/fragments/79/fragment79_380210.c` | 10 | 10 | 16 | 13 | 0 | 10 | 7 |
-| `src/AC80.c` | 15 | 14 | 5 | 11 | 0 | 4 | 21 |
-| `src/fragments/21/fragment21_13FFA0.c` | 8 | 8 | 13 | 13 | 1 | 8 | 12 |
-| `src/fragments/64/fragment64_326820.c` | 5 | 5 | 17 | 9 | 0 | 5 | 19 |
+| `src/fragments/battle_engine/fragment79_379450.c` | 12 | 12 | 13 | 14 | 0 | 11 | 6 |
+| `src/fragments/battle_engine/fragment79_380210.c` | 10 | 10 | 16 | 13 | 0 | 10 | 7 |
+| `src/68F90.c` | 3 | 3 | 37 | 10 | 3 | 2 | 0 |
+| `src/fragments/gym_leader_castle/fragment21_13FFA0.c` | 8 | 8 | 13 | 13 | 1 | 8 | 12 |
+| `src/fragments/minigame_shared_graphics/fragment2_code.c` | 7 | 7 | 22 | 19 | 1 | 6 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_326820.c` | 5 | 5 | 17 | 9 | 0 | 5 | 19 |
+| `src/4EE50.c` | 16 | 16 | 22 | 7 | 1 | 8 | 0 |
 | `src/638E0.c` | 13 | 13 | 15 | 9 | 4 | 13 | 0 |
 | `src/74020.c` | 14 | 14 | 13 | 15 | 0 | 12 | 0 |
-| `src/fragments/20/fragment20_1286C0.c` | 5 | 5 | 17 | 7 | 2 | 2 | 21 |
-| `src/9E00.c` | 13 | 13 | 4 | 28 | 0 | 2 | 6 |
-| `src/fragments/31/fragment31_19C390.c` | 5 | 5 | 20 | 10 | 0 | 1 | 17 |
-| `src/fragments/48/fragment48_2597B0.c` | 6 | 6 | 5 | 4 | 0 | 4 | 34 |
-| `src/fragments/68/fragment68_code.c` | 8 | 6 | 32 | 13 | 1 | 1 | 0 |
-| `src/fragments/79/fragment79_38EBD0.c` | 8 | 8 | 16 | 7 | 0 | 7 | 15 |
-| `src/fragments/44/fragment44_1F5BD0.c` | 6 | 5 | 17 | 17 | 1 | 3 | 9 |
-| `src/fragments/64/fragment64_32FE10.c` | 9 | 9 | 24 | 6 | 2 | 9 | 2 |
-| `src/fragments/67/fragment67_33CB20.c` | 11 | 11 | 24 | 6 | 3 | 8 | 0 |
+| `src/fragments/battle_prep/fragment20_1286C0.c` | 5 | 5 | 17 | 7 | 2 | 2 | 21 |
+| `src/fragments/battle_engine/fragment79_38EBD0.c` | 8 | 8 | 16 | 7 | 0 | 7 | 15 |
+| `src/fragments/debug_menu/fragment68_code.c` | 8 | 6 | 32 | 13 | 1 | 1 | 0 |
+| `src/fragments/lab_pc/fragment31_19C390.c` | 5 | 5 | 20 | 10 | 0 | 1 | 17 |
+| `src/fragments/minigame_actor_framework/fragment48_2597B0.c` | 6 | 6 | 5 | 4 | 0 | 4 | 34 |
+| `src/fragments/demo_scenes/fragment67_33CB20.c` | 11 | 11 | 24 | 6 | 3 | 8 | 0 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F5BD0.c` | 6 | 5 | 17 | 17 | 1 | 3 | 9 |
+| `src/fragments/minigame_shared_library/fragment64_32FE10.c` | 9 | 9 | 24 | 6 | 2 | 9 | 2 |
 | `src/6670.c` | 16 | 15 | 16 | 12 | 4 | 4 | 0 |
 | `src/44E70.c` | 22 | 22 | 9 | 2 | 2 | 15 | 0 |
-| `src/728D0.c` | 5 | 5 | 8 | 0 | 1 | 4 | 32 |
-| `src/fragments/7/fragment7_C4C10.c` | 28 | 27 | 13 | 0 | 0 | 10 | 0 |
-| `src/71E10.c` | 11 | 11 | 13 | 1 | 1 | 10 | 13 |
-| `src/fragments/1/fragment1_tail.c` | 4 | 4 | 28 | 10 | 1 | 2 | 3 |
-| `src/fragments/29/fragment29_16B030.c` | 6 | 6 | 27 | 14 | 0 | 1 | 0 |
-| `src/fragments/86/fragment86_code.c` | 15 | 15 | 20 | 7 | 0 | 6 | 0 |
-| `src/fragments/11/fragment11_D9520.c` | 13 | 12 | 18 | 1 | 1 | 13 | 2 |
-| `src/35D60.c` | 13 | 13 | 15 | 14 | 0 | 2 | 2 |
-| `src/fragments/20/fragment20_1280F0.c` | 3 | 3 | 23 | 2 | 0 | 3 | 15 |
-| `src/fragments/31/fragment31_1732A0.c` | 9 | 9 | 13 | 5 | 1 | 7 | 11 |
-| `src/fragments/67/fragment67_33F420.c` | 6 | 6 | 10 | 27 | 0 | 3 | 0 |
-| `src/fragments/80/fragment80_41A5F0.c` | 10 | 10 | 14 | 7 | 0 | 10 | 5 |
-| `src/fragments/52/fragment52_2853B0.c` | 3 | 3 | 13 | 4 | 0 | 0 | 25 |
-| `src/fragments/25/fragment25_15CBC0.c` | 13 | 13 | 14 | 4 | 0 | 13 | 0 |
-| `src/fragments/31/fragment31_1768F0.c` | 10 | 10 | 18 | 10 | 2 | 4 | 0 |
-| `src/fragments/38/fragment38_1D8160.c` | 13 | 13 | 19 | 3 | 1 | 7 | 1 |
-| `src/7140.c` | 14 | 14 | 5 | 9 | 2 | 12 | 1 |
-| `src/fragments/47/fragment47_2533F0.c` | 5 | 5 | 27 | 4 | 2 | 4 | 1 |
-| `src/fragments/52/fragment52_285750.c` | 6 | 6 | 13 | 20 | 0 | 2 | 2 |
-| `src/fragments/64/fragment64_326160.c` | 6 | 6 | 19 | 11 | 0 | 5 | 2 |
-| `src/fragments/64/fragment64_32D260.c` | 10 | 10 | 17 | 2 | 1 | 9 | 4 |
-| `src/fragments/88/fragment88_code.c` | 10 | 10 | 20 | 9 | 0 | 4 | 0 |
-| `src/fragments/3/fragment3_code.c` | 5 | 5 | 22 | 3 | 0 | 4 | 8 |
+| `src/fragments/mobile_stadium/fragment7_C4C10.c` | 28 | 27 | 13 | 0 | 0 | 10 | 0 |
+| `src/fragments/demo_battle_driver/fragment86_code.c` | 15 | 15 | 20 | 7 | 0 | 6 | 0 |
+| `src/fragments/gym_leader_castle_clear/fragment1_tail.c` | 4 | 4 | 28 | 10 | 1 | 2 | 3 |
+| `src/fragments/pokemon_lab_support/fragment29_16B030.c` | 6 | 6 | 27 | 14 | 0 | 1 | 0 |
+| `src/9E00.c` | 13 | 13 | 4 | 28 | 0 | 2 | 0 |
+| `src/fragments/menu_widget_library/fragment11_D9520.c` | 13 | 12 | 18 | 1 | 1 | 13 | 2 |
+| `src/fragments/battle_order_select_support/fragment80_41A5F0.c` | 10 | 10 | 14 | 7 | 0 | 10 | 5 |
+| `src/fragments/battle_prep/fragment20_1280F0.c` | 3 | 3 | 23 | 2 | 0 | 3 | 15 |
+| `src/fragments/demo_scenes/fragment67_33F420.c` | 6 | 6 | 10 | 27 | 0 | 3 | 0 |
+| `src/fragments/lab_pc/fragment31_1732A0.c` | 9 | 9 | 13 | 5 | 1 | 7 | 11 |
+| `src/fragments/donphan_game/fragment52_2853B0.c` | 3 | 3 | 13 | 4 | 0 | 0 | 25 |
+| `src/35D60.c` | 13 | 13 | 15 | 14 | 0 | 2 | 0 |
+| `src/fragments/lab_pc/fragment31_1768F0.c` | 10 | 10 | 18 | 10 | 2 | 4 | 0 |
+| `src/fragments/lab_widget_tree/fragment38_1D8160.c` | 13 | 13 | 19 | 3 | 1 | 7 | 1 |
+| `src/fragments/stadium_select/fragment25_15CBC0.c` | 13 | 13 | 14 | 4 | 0 | 13 | 0 |
+| `src/fragments/donphan_game/fragment52_285750.c` | 6 | 6 | 13 | 20 | 0 | 2 | 2 |
+| `src/fragments/hitmontop_game/fragment47_2533F0.c` | 5 | 5 | 27 | 4 | 2 | 4 | 1 |
+| `src/fragments/minigame_shared_library/fragment64_326160.c` | 6 | 6 | 19 | 11 | 0 | 5 | 2 |
+| `src/fragments/minigame_shared_library/fragment64_32D260.c` | 10 | 10 | 17 | 2 | 1 | 9 | 4 |
+| `src/fragments/mystery_gift_support/fragment88_code.c` | 10 | 10 | 20 | 9 | 0 | 4 | 0 |
+| `src/7140.c` | 14 | 14 | 5 | 9 | 2 | 12 | 0 |
+| `src/fragments/minigame_shared_math/fragment3_code.c` | 5 | 5 | 22 | 3 | 0 | 4 | 8 |
 | `src/229E0.c` | 6 | 6 | 15 | 14 | 0 | 5 | 0 |
 | `src/325D0.c` | 8 | 8 | 7 | 20 | 1 | 4 | 0 |
-| `src/65E20.c` | 6 | 6 | 11 | 16 | 2 | 3 | 2 |
-| `src/fragments/26/fragment26_162710.c` | 10 | 10 | 8 | 18 | 1 | 3 | 0 |
-| `src/fragments/31/fragment31_19DCA0.c` | 5 | 5 | 19 | 10 | 0 | 2 | 4 |
+| `src/fragments/lab_pc/fragment31_19DCA0.c` | 5 | 5 | 19 | 10 | 0 | 2 | 4 |
+| `src/fragments/model_callback_library/fragment26_162710.c` | 10 | 10 | 8 | 18 | 1 | 3 | 0 |
 | `src/26CC0.c` | 6 | 6 | 15 | 16 | 0 | 2 | 0 |
-| `src/fragments/13/fragment13_EE0A0.c` | 6 | 6 | 12 | 6 | 1 | 6 | 8 |
-| `src/fragments/64/fragment64_32D7D0.c` | 8 | 8 | 19 | 1 | 1 | 8 | 2 |
-| `src/fragments/64/fragment64_32F5F0.c` | 8 | 8 | 13 | 8 | 0 | 2 | 8 |
-| `src/fragments/15/fragment15_code.c` | 6 | 6 | 22 | 5 | 2 | 2 | 0 |
-| `src/fragments/27/fragment27_code.c` | 13 | 13 | 5 | 3 | 3 | 13 | 0 |
-| `src/fragments/31/fragment31_19BCA0.c` | 5 | 5 | 13 | 6 | 0 | 1 | 12 |
-| `src/fragments/31/fragment31_19C000.c` | 5 | 5 | 14 | 7 | 0 | 1 | 10 |
-| `src/fragments/62/fragment62_code.c` | 6 | 6 | 21 | 6 | 2 | 2 | 0 |
-| `src/fragments/64/fragment64_32AEF0.c` | 11 | 11 | 13 | 0 | 3 | 10 | 0 |
-| `src/fragments/79/fragment79_3BE6B0.c` | 4 | 4 | 25 | 1 | 0 | 4 | 2 |
-| `src/fragments/51/fragment51_27A440.c` | 5 | 5 | 14 | 7 | 0 | 0 | 9 |
-| `src/fragments/79/fragment79_3D0D70.c` | 12 | 12 | 6 | 14 | 1 | 2 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_32D7D0.c` | 8 | 8 | 19 | 1 | 1 | 8 | 2 |
+| `src/fragments/minigame_shared_library/fragment64_32F5F0.c` | 8 | 8 | 13 | 8 | 0 | 2 | 8 |
+| `src/fragments/my_room/fragment13_EE0A0.c` | 6 | 6 | 12 | 6 | 1 | 6 | 8 |
+| `src/65E20.c` | 6 | 6 | 11 | 16 | 2 | 3 | 0 |
+| `src/fragments/battle_engine_support/fragment27_code.c` | 13 | 13 | 5 | 3 | 3 | 13 | 0 |
+| `src/fragments/gameboy_debug/fragment62_code.c` | 6 | 6 | 21 | 6 | 2 | 2 | 0 |
+| `src/fragments/lab_pc/fragment31_19BCA0.c` | 5 | 5 | 13 | 6 | 0 | 1 | 12 |
+| `src/fragments/lab_pc/fragment31_19C000.c` | 5 | 5 | 14 | 7 | 0 | 1 | 10 |
+| `src/fragments/minigame_shared_library/fragment64_32AEF0.c` | 11 | 11 | 13 | 0 | 3 | 10 | 0 |
+| `src/fragments/n64_logo/fragment15_code.c` | 6 | 6 | 22 | 5 | 2 | 2 | 0 |
+| `src/71E10.c` | 11 | 11 | 13 | 1 | 1 | 10 | 0 |
+| `src/fragments/battle_engine/fragment79_3BE6B0.c` | 4 | 4 | 25 | 1 | 0 | 4 | 2 |
+| `src/fragments/battle_engine/fragment79_3D0D70.c` | 12 | 12 | 6 | 14 | 1 | 2 | 0 |
+| `src/fragments/menu_widget_library/fragment11_E35C0.c` | 12 | 12 | 11 | 0 | 0 | 12 | 0 |
+| `src/fragments/mrmime_game/fragment51_27A440.c` | 5 | 5 | 14 | 7 | 0 | 0 | 9 |
 | `src/25B20.c` | 8 | 8 | 11 | 9 | 0 | 6 | 0 |
 | `src/66DF0.c` | 1 | 1 | 22 | 11 | 0 | 0 | 0 |
-| `src/fragments/31/fragment31_19CD60.c` | 5 | 5 | 17 | 8 | 0 | 0 | 4 |
+| `src/AC80.c` | 15 | 14 | 5 | 11 | 0 | 4 | 0 |
+| `src/fragments/lab_pc/fragment31_19CD60.c` | 5 | 5 | 17 | 8 | 0 | 0 | 4 |
 | `src/23DA0.c` | 7 | 7 | 14 | 9 | 0 | 3 | 0 |
-| `src/fragments/11/fragment11_E35C0.c` | 11 | 11 | 11 | 0 | 0 | 11 | 0 |
-| `src/fragments/79/fragment79_3CB430.c` | 13 | 13 | 8 | 9 | 2 | 1 | 0 |
-| `src/fragments/67/fragment67_34AB40.c` | 6 | 6 | 6 | 15 | 0 | 5 | 0 |
-| `src/fragments/79/fragment79_3D7DD0.c` | 9 | 9 | 5 | 7 | 5 | 6 | 0 |
-| `src/3280.c` | 13 | 12 | 2 | 4 | 0 | 12 | 1 |
-| `src/fragments/20/fragment20_12BB60.c` | 8 | 8 | 9 | 9 | 0 | 5 | 0 |
-| `src/fragments/21/fragment21_140700.c` | 1 | 1 | 5 | 15 | 0 | 1 | 9 |
-| `src/fragments/21/fragment21_147D10.c` | 11 | 11 | 8 | 8 | 0 | 4 | 0 |
-| `src/fragments/32/fragment32_1B8DE0.c` | 6 | 6 | 15 | 8 | 1 | 1 | 0 |
-| `src/fragments/50/fragment50_26D1D0.c` | 7 | 7 | 9 | 4 | 2 | 2 | 7 |
-| `src/fragments/64/fragment64_32F2C0.c` | 6 | 6 | 19 | 4 | 0 | 2 | 0 |
-| `src/fragments/31/fragment31_1A6360.c` | 4 | 4 | 16 | 10 | 0 | 0 | 0 |
+| `src/fragments/battle_engine/fragment79_3CB430.c` | 13 | 13 | 8 | 9 | 2 | 1 | 0 |
+| `src/fragments/battle_engine/fragment79_3D7DD0.c` | 9 | 9 | 5 | 7 | 5 | 6 | 0 |
+| `src/fragments/demo_scenes/fragment67_34AB40.c` | 6 | 6 | 6 | 15 | 0 | 5 | 0 |
+| `src/fragments/battle_prep/fragment20_12BB60.c` | 8 | 8 | 9 | 9 | 0 | 5 | 0 |
+| `src/fragments/furret_game/fragment50_26D1D0.c` | 7 | 7 | 9 | 4 | 2 | 2 | 7 |
+| `src/fragments/gym_leader_castle/fragment21_140700.c` | 1 | 1 | 5 | 15 | 0 | 1 | 9 |
+| `src/fragments/gym_leader_castle/fragment21_147D10.c` | 11 | 11 | 8 | 8 | 0 | 4 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_32F2C0.c` | 6 | 6 | 19 | 4 | 0 | 2 | 0 |
+| `src/fragments/pokedex/fragment32_1B8DE0.c` | 6 | 6 | 15 | 8 | 1 | 1 | 0 |
+| `src/3280.c` | 13 | 12 | 2 | 4 | 0 | 12 | 0 |
+| `src/fragments/lab_pc/fragment31_1A6360.c` | 4 | 4 | 16 | 10 | 0 | 0 | 0 |
 | `src/226C0.c` | 5 | 5 | 14 | 9 | 0 | 1 | 0 |
-| `src/269B0.c` | 5 | 5 | 12 | 8 | 1 | 2 | 1 |
-| `src/fragments/31/fragment31_1A43F0.c` | 3 | 3 | 16 | 9 | 0 | 1 | 0 |
-| `src/fragments/31/fragment31_1A60F0.c` | 4 | 4 | 15 | 10 | 0 | 0 | 0 |
-| `src/fragments/79/fragment79_3D59C0.c` | 6 | 6 | 8 | 7 | 4 | 4 | 0 |
+| `src/fragments/battle_engine/fragment79_3D59C0.c` | 6 | 6 | 8 | 7 | 4 | 4 | 0 |
+| `src/fragments/lab_pc/fragment31_1A43F0.c` | 3 | 3 | 16 | 9 | 0 | 1 | 0 |
+| `src/fragments/lab_pc/fragment31_1A60F0.c` | 4 | 4 | 15 | 10 | 0 | 0 | 0 |
+| `src/1C2D0.c` | 10 | 10 | 6 | 4 | 0 | 8 | 0 |
 | `src/254A0.c` | 8 | 8 | 9 | 6 | 1 | 4 | 0 |
+| `src/269B0.c` | 5 | 5 | 12 | 8 | 1 | 2 | 0 |
 | `src/654A0.c` | 8 | 8 | 9 | 5 | 0 | 6 | 0 |
-| `src/fragments/17/fragment17_11A7F0.c` | 5 | 5 | 7 | 14 | 0 | 2 | 0 |
-| `src/fragments/31/fragment31_1A4160.c` | 4 | 4 | 16 | 8 | 0 | 0 | 0 |
-| `src/fragments/51/fragment51_279A20.c` | 3 | 3 | 9 | 13 | 0 | 1 | 2 |
-| `src/fragments/64/fragment64_331000.c` | 9 | 9 | 8 | 1 | 1 | 9 | 0 |
-| `src/fragments/79/fragment79_3D67F0.c` | 8 | 8 | 8 | 3 | 4 | 5 | 0 |
-| `src/fragments/31/fragment31_1A5AE0.c` | 4 | 4 | 17 | 6 | 0 | 0 | 0 |
-| `src/fragments/64/fragment64_32EC70.c` | 5 | 5 | 6 | 10 | 1 | 5 | 0 |
+| `src/fragments/area_select/fragment17_11A7F0.c` | 5 | 5 | 7 | 14 | 0 | 2 | 0 |
+| `src/fragments/battle_engine/fragment79_3D67F0.c` | 8 | 8 | 8 | 3 | 4 | 5 | 0 |
+| `src/fragments/lab_pc/fragment31_1A4160.c` | 4 | 4 | 16 | 8 | 0 | 0 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_331000.c` | 9 | 9 | 8 | 1 | 1 | 9 | 0 |
+| `src/fragments/mrmime_game/fragment51_279A20.c` | 3 | 3 | 9 | 13 | 0 | 1 | 2 |
+| `src/fragments/lab_pc/fragment31_1A5AE0.c` | 4 | 4 | 17 | 6 | 0 | 0 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_32EC70.c` | 5 | 5 | 6 | 10 | 1 | 5 | 0 |
 | `src/3E40.c` | 9 | 9 | 5 | 8 | 1 | 3 | 0 |
-| `src/fragments/31/fragment31_1A3540.c` | 4 | 4 | 15 | 5 | 0 | 0 | 2 |
-| `src/fragments/31/fragment31_1A53B0.c` | 8 | 8 | 12 | 5 | 0 | 1 | 0 |
-| `src/fragments/43/fragment43_1EC950.c` | 5 | 5 | 7 | 9 | 2 | 3 | 0 |
+| `src/fragments/academy_shared_library/fragment43_1EC950.c` | 5 | 5 | 7 | 9 | 2 | 3 | 0 |
+| `src/fragments/lab_pc/fragment31_1A3540.c` | 4 | 4 | 15 | 5 | 0 | 0 | 2 |
+| `src/fragments/lab_pc/fragment31_1A53B0.c` | 8 | 8 | 12 | 5 | 0 | 1 | 0 |
 | `src/1A140.c` | 6 | 6 | 6 | 6 | 2 | 5 | 0 |
-| `src/7A50.c` | 13 | 13 | 2 | 2 | 0 | 7 | 1 |
-| `src/fragments/35/fragment35_1CCC20.c` | 5 | 5 | 7 | 1 | 0 | 2 | 10 |
-| `src/fragments/79/fragment79_3BF4C0.c` | 4 | 4 | 14 | 0 | 0 | 0 | 7 |
-| `src/208A0.c` | 5 | 5 | 6 | 1 | 1 | 4 | 7 |
-| `src/62E0.c` | 5 | 5 | 5 | 6 | 1 | 1 | 6 |
-| `src/fragments/32/fragment32_1B9390.c` | 3 | 3 | 15 | 4 | 0 | 2 | 0 |
-| `src/fragments/52/fragment52_285F60.c` | 5 | 5 | 15 | 4 | 0 | 0 | 0 |
-| `src/fragments/63/fragment63_31CB20.c` | 3 | 3 | 10 | 9 | 0 | 2 | 0 |
-| `src/fragments/65/fragment65_code.c` | 9 | 9 | 9 | 3 | 1 | 2 | 0 |
-| `src/fragments/79/fragment79_3D4DA0.c` | 6 | 6 | 5 | 6 | 4 | 3 | 0 |
-| `src/fragments/64/fragment64_330850.c` | 5 | 5 | 5 | 4 | 1 | 4 | 4 |
+| `src/fragments/battle_engine/fragment79_3BF4C0.c` | 4 | 4 | 14 | 0 | 0 | 0 | 7 |
+| `src/fragments/pokedex_support/fragment35_1CCC20.c` | 5 | 5 | 7 | 1 | 0 | 2 | 10 |
+| `src/7A50.c` | 13 | 13 | 2 | 2 | 0 | 7 | 0 |
+| `src/fragments/battle_engine/fragment79_3D4DA0.c` | 6 | 6 | 5 | 6 | 4 | 3 | 0 |
+| `src/fragments/donphan_game/fragment52_285F60.c` | 5 | 5 | 15 | 4 | 0 | 0 | 0 |
+| `src/fragments/minigame_physics_support/fragment65_code.c` | 9 | 9 | 9 | 3 | 1 | 2 | 0 |
+| `src/fragments/minigame_select/fragment63_31CB20.c` | 3 | 3 | 10 | 9 | 0 | 2 | 0 |
+| `src/fragments/pokedex/fragment32_1B9390.c` | 3 | 3 | 15 | 4 | 0 | 2 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_330850.c` | 5 | 5 | 5 | 4 | 1 | 4 | 4 |
 | `src/24610.c` | 4 | 4 | 7 | 7 | 0 | 4 | 0 |
-| `src/3A00.c` | 10 | 10 | 0 | 0 | 1 | 7 | 4 |
-| `src/fragments/31/fragment31_1A46B0.c` | 7 | 7 | 11 | 4 | 0 | 0 | 0 |
-| `src/fragments/31/fragment31_1A4B70.c` | 6 | 6 | 12 | 4 | 0 | 0 | 0 |
-| `src/fragments/39/fragment39_1DA300.c` | 3 | 3 | 9 | 4 | 0 | 2 | 4 |
-| `src/fragments/79/fragment79_3D9410.c` | 9 | 9 | 4 | 3 | 3 | 3 | 0 |
+| `src/fragments/battle_engine/fragment79_3D9410.c` | 9 | 9 | 4 | 3 | 3 | 3 | 0 |
+| `src/fragments/lab_common_support/fragment39_1DA300.c` | 3 | 3 | 9 | 4 | 0 | 2 | 4 |
+| `src/fragments/lab_pc/fragment31_1A46B0.c` | 7 | 7 | 11 | 4 | 0 | 0 | 0 |
+| `src/fragments/lab_pc/fragment31_1A4B70.c` | 6 | 6 | 12 | 4 | 0 | 0 | 0 |
 | `src/26850.c` | 5 | 5 | 10 | 2 | 1 | 3 | 0 |
-| `src/fragments/50/fragment50_26DCC0.c` | 5 | 5 | 12 | 3 | 0 | 0 | 1 |
-| `src/fragments/79/fragment79_3D4060.c` | 6 | 6 | 5 | 3 | 3 | 4 | 0 |
+| `src/fragments/battle_engine/fragment79_3D4060.c` | 6 | 6 | 5 | 3 | 3 | 4 | 0 |
+| `src/fragments/furret_game/fragment50_26DCC0.c` | 5 | 5 | 12 | 3 | 0 | 0 | 1 |
 | `src/63CF0.c` | 6 | 6 | 5 | 3 | 0 | 6 | 0 |
 | `src/95C0.c` | 9 | 9 | 0 | 5 | 2 | 4 | 0 |
-| `src/fragments/31/fragment31_1A5E10.c` | 3 | 3 | 11 | 5 | 0 | 1 | 0 |
-| `src/72540.c` | 5 | 5 | 7 | 0 | 1 | 5 | 1 |
-| `src/fragments/26/fragment26_164860.c` | 6 | 6 | 6 | 1 | 0 | 6 | 0 |
-| `src/fragments/79/fragment79_393B40.c` | 5 | 5 | 5 | 3 | 0 | 3 | 3 |
-| `src/fragments/31/fragment31_1A3730.c` | 1 | 1 | 9 | 4 | 0 | 0 | 4 |
-| `src/fragments/79/fragment79_3D3260.c` | 6 | 6 | 1 | 4 | 3 | 4 | 0 |
+| `src/fragments/lab_pc/fragment31_1A5E10.c` | 3 | 3 | 11 | 5 | 0 | 1 | 0 |
+| `src/2CA0.c` | 13 | 13 | 0 | 2 | 1 | 3 | 0 |
+| `src/fragments/battle_engine/fragment79_393B40.c` | 5 | 5 | 5 | 3 | 0 | 3 | 3 |
+| `src/fragments/model_callback_library/fragment26_164860.c` | 6 | 6 | 6 | 1 | 0 | 6 | 0 |
+| `src/3A00.c` | 10 | 10 | 0 | 0 | 1 | 7 | 0 |
+| `src/62E0.c` | 5 | 5 | 5 | 6 | 1 | 1 | 0 |
+| `src/72540.c` | 5 | 5 | 7 | 0 | 1 | 5 | 0 |
+| `src/728D0.c` | 5 | 5 | 8 | 0 | 1 | 4 | 0 |
+| `src/fragments/battle_engine/fragment79_3D3260.c` | 6 | 6 | 1 | 4 | 3 | 4 | 0 |
+| `src/fragments/lab_pc/fragment31_1A3730.c` | 1 | 1 | 9 | 4 | 0 | 0 | 4 |
+| `src/208A0.c` | 5 | 5 | 6 | 1 | 1 | 4 | 0 |
 | `src/66B50.c` | 1 | 1 | 13 | 3 | 0 | 0 | 0 |
 | `src/73C80.c` | 4 | 4 | 8 | 0 | 1 | 4 | 0 |
 | `src/audio_cue_dispatch.c` | 1 | 1 | 9 | 5 | 0 | 1 | 0 |
-| `src/fragments/31/fragment31_1A1AF0.c` | 4 | 4 | 7 | 4 | 0 | 1 | 0 |
-| `src/fragments/50/fragment50_26E090.c` | 4 | 4 | 8 | 4 | 0 | 0 | 0 |
-| `src/78D0.c` | 6 | 6 | 0 | 4 | 0 | 3 | 2 |
-| `src/fragments/26/fragment26_1624E0.c` | 4 | 4 | 2 | 2 | 2 | 4 | 1 |
-| `src/fragments/31/fragment31_1A4FF0.c` | 3 | 3 | 9 | 3 | 0 | 0 | 0 |
-| `src/fragments/44/fragment44_1F53D0.c` | 3 | 3 | 9 | 2 | 1 | 0 | 0 |
-| `src/fragments/79/fragment79_3CFAE0.c` | 7 | 7 | 4 | 4 | 0 | 0 | 0 |
+| `src/fragments/furret_game/fragment50_26E090.c` | 4 | 4 | 8 | 4 | 0 | 0 | 0 |
+| `src/fragments/lab_pc/fragment31_1A1AF0.c` | 4 | 4 | 7 | 4 | 0 | 1 | 0 |
+| `src/fragments/battle_engine/fragment79_3CFAE0.c` | 7 | 7 | 4 | 4 | 0 | 0 | 0 |
+| `src/fragments/earls_pokemon_academy/fragment44_1F53D0.c` | 3 | 3 | 9 | 2 | 1 | 0 | 0 |
+| `src/fragments/lab_pc/fragment31_1A4FF0.c` | 3 | 3 | 9 | 3 | 0 | 0 | 0 |
+| `src/fragments/model_callback_library/fragment26_1624E0.c` | 4 | 4 | 2 | 2 | 2 | 4 | 1 |
 | `src/72720.c` | 4 | 4 | 6 | 0 | 0 | 4 | 0 |
 | `src/C380.c` | 8 | 6 | 8 | 0 | 0 | 0 | 0 |
-| `src/fragments/79/fragment79_3CE960.c` | 6 | 6 | 4 | 4 | 0 | 0 | 0 |
+| `src/fragments/battle_engine/fragment79_3CE960.c` | 6 | 6 | 4 | 4 | 0 | 0 | 0 |
 | `src/20C50.c` | 4 | 4 | 5 | 0 | 0 | 4 | 0 |
-| `src/2CA0.c` | 7 | 7 | 0 | 2 | 1 | 3 | 0 |
-| `src/fragments/26/fragment26_1646B0.c` | 3 | 3 | 3 | 3 | 1 | 3 | 0 |
-| `src/fragments/31/fragment31_1A51E0.c` | 3 | 3 | 7 | 3 | 0 | 0 | 0 |
-| `src/fragments/64/fragment64_32BC10.c` | 4 | 4 | 4 | 3 | 0 | 2 | 0 |
-| `src/fragments/79/fragment79_374840.c` | 3 | 3 | 4 | 2 | 0 | 2 | 2 |
+| `src/78D0.c` | 6 | 6 | 0 | 4 | 0 | 3 | 0 |
+| `src/fragments/battle_engine/fragment79_374840.c` | 3 | 3 | 4 | 2 | 0 | 2 | 2 |
+| `src/fragments/lab_pc/fragment31_1A51E0.c` | 3 | 3 | 7 | 3 | 0 | 0 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_32BC10.c` | 4 | 4 | 4 | 3 | 0 | 2 | 0 |
+| `src/fragments/model_callback_library/fragment26_1646B0.c` | 3 | 3 | 3 | 3 | 1 | 3 | 0 |
 | `src/35BE0.c` | 3 | 3 | 3 | 5 | 0 | 1 | 0 |
-| `src/fragments/26/fragment26_162090.c` | 6 | 6 | 1 | 2 | 0 | 3 | 0 |
-| `src/fragments/51/fragment51_27A740.c` | 4 | 3 | 6 | 0 | 0 | 3 | 0 |
-| `src/fragments/64/fragment64_328E40.c` | 3 | 3 | 6 | 3 | 0 | 0 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_328E40.c` | 3 | 3 | 6 | 3 | 0 | 0 | 0 |
+| `src/fragments/model_callback_library/fragment26_162090.c` | 6 | 6 | 1 | 2 | 0 | 3 | 0 |
+| `src/fragments/mrmime_game/fragment51_27A740.c` | 4 | 3 | 6 | 0 | 0 | 3 | 0 |
 | `src/25080.c` | 2 | 2 | 4 | 5 | 0 | 0 | 0 |
 | `src/28D40.c` | 4 | 4 | 3 | 4 | 0 | 0 | 0 |
 | `src/667B0.c` | 1 | 1 | 7 | 3 | 0 | 0 | 0 |
 | `src/6DDA0.c` | 2 | 2 | 3 | 4 | 0 | 2 | 0 |
 | `src/66990.c` | 2 | 2 | 3 | 4 | 0 | 1 | 0 |
-| `src/fragments/29/fragment29_16BBA0.c` | 4 | 4 | 5 | 1 | 0 | 0 | 0 |
-| `src/fragments/52/fragment52_2870A0.c` | 3 | 3 | 5 | 1 | 0 | 1 | 0 |
+| `src/fragments/donphan_game/fragment52_2870A0.c` | 3 | 3 | 5 | 1 | 0 | 1 | 0 |
+| `src/fragments/pokemon_lab_support/fragment29_16BBA0.c` | 4 | 4 | 5 | 1 | 0 | 0 | 0 |
 | `src/672F0.c` | 1 | 1 | 1 | 7 | 0 | 0 | 0 |
-| `src/fragments/25/fragment25_15C920.c` | 1 | 1 | 1 | 6 | 0 | 1 | 0 |
-| `src/fragments/79/fragment79_3B7DB0.c` | 3 | 3 | 3 | 0 | 0 | 3 | 0 |
-| `src/23D10.c` | 1 | 1 | 3 | 3 | 0 | 1 | 0 |
+| `src/fragments/battle_engine/fragment79_3B7DB0.c` | 3 | 3 | 3 | 0 | 0 | 3 | 0 |
+| `src/fragments/stadium_select/fragment25_15C920.c` | 1 | 1 | 1 | 6 | 0 | 1 | 0 |
 | `src/C180.c` | 4 | 4 | 1 | 0 | 1 | 2 | 0 |
 | `src/C890.c` | 4 | 4 | 0 | 4 | 0 | 0 | 0 |
-| `src/fragments/26/fragment26_164280.c` | 2 | 2 | 4 | 2 | 0 | 0 | 0 |
-| `src/fragments/64/fragment64_328C20.c` | 2 | 2 | 2 | 2 | 0 | 2 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_328C20.c` | 2 | 2 | 2 | 2 | 0 | 2 | 0 |
+| `src/fragments/model_callback_library/fragment26_164280.c` | 2 | 2 | 4 | 2 | 0 | 0 | 0 |
 | `src/36220.c` | 2 | 2 | 3 | 1 | 0 | 1 | 0 |
 | `src/6AA10.c` | 6 | 6 | 1 | 0 | 0 | 0 | 0 |
-| `src/fragments/29/fragment29_16AA30.c` | 3 | 3 | 1 | 0 | 1 | 2 | 0 |
-| `src/fragments/32/fragment32_1B9840.c` | 2 | 2 | 5 | 0 | 0 | 0 | 0 |
-| `src/fragments/79/fragment79_3D2C10.c` | 1 | 1 | 2 | 2 | 1 | 1 | 0 |
-| `src/fragments/26/fragment26_164400.c` | 2 | 2 | 1 | 3 | 0 | 0 | 0 |
-| `src/fragments/28/fragment28_code.c` | 1 | 1 | 2 | 2 | 0 | 1 | 0 |
-| `src/fragments/29/fragment29_16AEF0.c` | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
-| `src/fragments/50/fragment50_26E4C0.c` | 5 | 5 | 1 | 0 | 0 | 0 | 0 |
+| `src/fragments/battle_engine/fragment79_3D2C10.c` | 1 | 1 | 2 | 2 | 1 | 1 | 0 |
+| `src/fragments/pokedex/fragment32_1B9840.c` | 2 | 2 | 5 | 0 | 0 | 0 | 0 |
+| `src/fragments/pokemon_lab_support/fragment29_16AA30.c` | 3 | 3 | 1 | 0 | 1 | 2 | 0 |
+| `src/fragments/furret_game/fragment50_26E4C0.c` | 5 | 5 | 1 | 0 | 0 | 0 | 0 |
+| `src/fragments/model_callback_library/fragment26_164400.c` | 2 | 2 | 1 | 3 | 0 | 0 | 0 |
+| `src/fragments/pokemon_lab_support/fragment29_16AEF0.c` | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
+| `src/fragments/room_of_legend/fragment28_code.c` | 1 | 1 | 2 | 2 | 0 | 1 | 0 |
+| `src/23D10.c` | 1 | 1 | 2 | 1 | 0 | 1 | 0 |
 | `src/4AAD0.c` | 2 | 2 | 1 | 2 | 0 | 0 | 0 |
 | `src/BF50.c` | 4 | 4 | 0 | 1 | 0 | 0 | 0 |
-| `src/fragments/26/fragment26_1622D0.c` | 2 | 2 | 1 | 1 | 0 | 1 | 0 |
-| `src/fragments/26/fragment26_162370.c` | 2 | 2 | 0 | 2 | 0 | 1 | 0 |
-| `src/fragments/32/fragment32_1B92C0.c` | 1 | 1 | 1 | 2 | 0 | 1 | 0 |
-| `src/fragments/64/fragment64_3320F0.c` | 1 | 1 | 3 | 0 | 0 | 1 | 0 |
-| `src/fragments/79/fragment79_38EFA0.c` | 3 | 3 | 2 | 0 | 0 | 0 | 0 |
+| `src/fragments/battle_engine/fragment79_38EFA0.c` | 3 | 3 | 2 | 0 | 0 | 0 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_3320F0.c` | 1 | 1 | 3 | 0 | 0 | 1 | 0 |
+| `src/fragments/model_callback_library/fragment26_1622D0.c` | 2 | 2 | 1 | 1 | 0 | 1 | 0 |
+| `src/fragments/model_callback_library/fragment26_162370.c` | 2 | 2 | 0 | 2 | 0 | 1 | 0 |
+| `src/fragments/pokedex/fragment32_1B92C0.c` | 1 | 1 | 1 | 2 | 0 | 1 | 0 |
 | `src/35D40.c` | 1 | 1 | 2 | 1 | 0 | 0 | 0 |
-| `src/fragments/79/fragment79_393BF0.c` | 1 | 1 | 1 | 1 | 0 | 1 | 0 |
-| `src/fragments/11/fragment11_E3850.c` | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
-| `src/fragments/80/fragment80_41C930.c` | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
+| `src/fragments/battle_engine/fragment79_393BF0.c` | 1 | 1 | 1 | 1 | 0 | 1 | 0 |
+| `src/fragments/battle_order_select_support/fragment80_41C930.c` | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
+| `src/fragments/menu_widget_library/fragment11_E3850.c` | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
 | `src/C290.c` | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
-| `src/fragments/79/fragment79_3D99F0.c` | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| `src/fragments/battle_engine/fragment79_3D99F0.c` | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | `src/main.c` | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `src/20860.c` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `src/674C0.c` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -508,43 +508,43 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 
 | Struct | File | Fields | Generic |
 | --- | --- | ---: | ---: |
+| `s` | `src/10BB0.h` | 100 | 63 |
+| `AudioContext` | `src/14640.h` | 95 | 52 |
 | `AudioConfig` | `include/229E0.h` | 47 | 47 |
-| `unk_D_86A443F0` | `src/fragments/60/fragment60_code.c` | 40 | 38 |
-| `State86703DF4` | `src/fragments/55/fragment55_code.c` | 36 | 36 |
-| `unk_D_8330A2B0` | `src/fragments/57/fragment57_code.c` | 32 | 29 |
-| `ProvisionalContext` | `src/dp_intro.c` | 24 | 24 |
-| `S1_DoubleTextureTrail` | `src/fragments/79/fragment79_3D4DA0.c` | 23 | 23 |
-| `S1_DoubleTextureTrail` | `src/fragments/79/fragment79_3D67F0.c` | 23 | 23 |
-| `s` | `src/10BB0.c` | 59 | 22 |
-| `ListConfig_8AF09CF4` | `src/fragments/44/fragment44_1F7DD0.c` | 21 | 21 |
-| `unk_D_8691A448` | `src/fragments/59/fragment59_code.c` | 22 | 21 |
-| `S1_unk_D_843C3508` | `src/fragments/79/fragment79_3D7DD0.c` | 20 | 20 |
-| `Unk881024F8` | `src/fragments/30/fragment30_16D4F0.c` | 20 | 20 |
-| `AudioContext` | `src/14640.h` | 61 | 18 |
-| `LabPCListChoiceState` | `src/fragments/31/fragment31_1A03C0.c` | 20 | 18 |
-| `unk_func_87F0C358` | `src/fragments/64/fragment64_32EC70.c` | 18 | 18 |
+| `unk_D_86A443F0` | `src/fragments/delibird_game/fragment60.h` | 40 | 38 |
+| `State86703DF4` | `src/fragments/togepi_game/fragment55.h` | 36 | 36 |
+| `unk_func_80019DE4_chan` | `src/1A360.h` | 32 | 32 |
+| `unk_func_80019DE4_note` | `src/1A360.h` | 41 | 32 |
+| `ProvisionalContext` | `src/dp_intro.h` | 31 | 31 |
+| `SequencePlayer` | `src/14640.h` | 31 | 30 |
+| `GbAudioStreamRecord` | `include/229E0.h` | 32 | 29 |
+| `unk_D_8330A2B0` | `src/fragments/move_relearner_scene/fragment57.h` | 32 | 29 |
+| `unk_func_80060FF8` | `src/615D0.h` | 29 | 29 |
+| `unk_D_8009DF70_2C` | `src/6AA80.h` | 25 | 25 |
+| `unk_func_80018ED4` | `src/186C0.h` | 24 | 24 |
+| `S1_DoubleTextureTrail` | `src/fragments/battle_engine/fragment79_3D4DA0.c` | 23 | 23 |
+| `S1_DoubleTextureTrail` | `src/fragments/battle_engine/fragment79_3D67F0.c` | 23 | 23 |
+| `unk_func_80071E48_arg0` | `src/728D0.h` | 23 | 23 |
+| `unk_D_8009DF70` | `src/6AA80.h` | 22 | 22 |
+| `unk_func_80019DE4_layer` | `src/1A360.h` | 25 | 22 |
+| `ListConfig_8AF09CF4` | `src/fragments/earls_pokemon_academy/fragment44.h` | 21 | 21 |
+| `unk_D_8691A448` | `src/fragments/cleffa_game/fragment59.h` | 22 | 21 |
+| `unk_func_80019DE4_pb` | `src/1A360.h` | 23 | 21 |
+| `S1_unk_D_843C3508` | `src/fragments/battle_engine/fragment79_3D7DD0.c` | 20 | 20 |
+| `Unk881024F8` | `src/fragments/pokemon_lab/fragment30.h` | 20 | 20 |
+| `LabPCListChoiceState` | `src/fragments/lab_pc/fragment31.h` | 20 | 18 |
+| `unk_func_87F0C358` | `src/fragments/minigame_shared_library/fragment64.h` | 18 | 18 |
 | `AudioLayerAllocateRecord` | `src/1CDC0.c` | 36 | 17 |
-| `GbAudioStreamRecord` | `include/229E0.h` | 20 | 17 |
 | `S1_unk_D_86002F58_004_000` | `include/229E0.h` | 24 | 17 |
-| `S1_unk_D_86002F58_004_000` | `src/fragments/67/fragment67_33FAE0.c` | 24 | 17 |
-| `unk_func_8130B06C` | `src/fragments/14/fragment14_1025F0.c` | 17 | 17 |
-| `Frag41_Clock` | `src/fragments/41/fragment41_code.c` | 16 | 16 |
-| `Frag41_Rtc` | `src/fragments/41/fragment41_code.c` | 16 | 16 |
-| `Frag41_SaveState` | `src/fragments/41/fragment41_code.c` | 16 | 16 |
+| `S1_unk_D_86002F58_004_000` | `src/fragments/demo_scenes/fragment67_33FAE0.c` | 24 | 17 |
+| `unk_D_8011BE90` | `src/CE80.h` | 17 | 17 |
+| `unk_func_80073208` | `src/73C80.h` | 17 | 17 |
+| `unk_func_8130B06C` | `src/fragments/team_entry/fragment14.h` | 17 | 17 |
+| `Frag41_Rtc` | `src/fragments/debug_clock_editor/fragment41.h` | 16 | 16 |
+| `Frag41_SaveState` | `src/fragments/debug_clock_editor/fragment41.h` | 16 | 16 |
 | `S1_arg1_func_81407874_014_000_010` | `include/229E0.h` | 16 | 16 |
-| `State8261A490` | `src/fragments/20/fragment20_12C460.c` | 18 | 16 |
-| `unk_desc_826057A8` | `src/fragments/20/fragment20_12C460.c` | 16 | 16 |
-| `F43C10StateCandidate` | `src/fragments/43/fragment43_1E5A10.c` | 15 | 15 |
-| `Fragment4StateView` | `src/fragments/4/fragment4_B2D00.c` | 19 | 15 |
-| `Fragment58State` | `src/fragments/58/fragment58_code.c` | 15 | 15 |
-| `Rec_823053A8` | `src/fragments/19/fragment19_124E40.c` | 17 | 15 |
-| `Strip400State_79` | `src/fragments/79/fragment79_3CB430.c` | 19 | 15 |
-| `unk_D_882348B0` | `src/fragments/31/fragment31_19C390.c` | 15 | 15 |
-| `unk_D_885229B0` | `src/fragments/34/fragment34_1C1BC0.c` | 15 | 15 |
-| `unk_func_82605110` | `src/fragments/20/fragment20_12C460.c` | 15 | 15 |
-| `Ent86728328` | `src/fragments/55/fragment55_code.c` | 14 | 14 |
-| `Frag79Eval` | `src/fragments/79/fragment79_3BC290.c` | 16 | 14 |
-| `S1_unk_func_88316128` | `src/fragments/31/fragment31_18F6D0.c` | 14 | 14 |
-| `State` | `src/fragments/12/fragment12_E7C00.c` | 14 | 14 |
-| `State` | `src/fragments/12/fragment12_E7C00.c` | 14 | 14 |
-| `State` | `src/fragments/12/fragment12_E7C00.c` | 14 | 14 |
+| `State8261A490` | `src/fragments/battle_prep/fragment20.h` | 18 | 16 |
+| `unk_desc_826057A8` | `src/fragments/battle_prep/fragment20.h` | 16 | 16 |
+| `unk_func_8001B6D0` | `src/1C2D0.h` | 16 | 16 |
+| `unk_func_8001B6D0_54` | `src/1C2D0.h` | 16 | 16 |
+| `unk_func_8004E438` | `src/4EE50.h` | 16 | 16 |
