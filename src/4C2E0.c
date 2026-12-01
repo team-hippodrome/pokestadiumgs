@@ -54,7 +54,7 @@ s32 func_8004B7E0(s32 arg0, Vec3f *arg1) {
     value = func_8004B754(arg0);
     *arg1 = D_800948D0;
     if (value >= 0) {
-        packed = *(u32 *)((u8 *)D_801270BC + (value * 16));
+        packed = ((unk_D_801270B0 *)&D_801270B0)[value].unk_0C;
         vec.x = (s16)(packed >> 16) >> 6;
         vec.y = (s16)(packed >> 6) >> 4;
         vec.z = (s16)(packed << 6) >> 6;
@@ -68,7 +68,7 @@ f32 func_8004B888(s32 arg0) {
     f32 result = 1.0f;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        result = (f32)*(s16 *)((u8 *)&D_801270B0 + (value << 4)) / 100;
+        result = (f32)((unk_D_801270B0 *)&D_801270B0)[value].unk_00 / 100;
     }
     return result;
 }
@@ -77,7 +77,7 @@ s32 func_8004B8E4(s32 arg0) {
     s32 result = 0;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        result = D_801270B2[value << 4];
+        result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_02;
     }
     return result;
 }
@@ -88,10 +88,10 @@ s16 func_8004B920(s32 arg0, s32 arg1) {
     if (value >= 0) {
         switch (arg1) {
         case 0:
-            result = *(s16 *)((u8 *)(u32)D_801270B8 + (value * 16));
+            result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_08;
             break;
         case 1:
-            result = *(s16 *)((u8 *)(u32)D_801270BA + (value * 16));
+            result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_0A;
             break;
         }
         }
@@ -102,7 +102,7 @@ s32 func_8004B98C(s32 arg0) {
     s32 result = 0;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        result = *(s32 *)(D_801270B4 + (value << 4));
+        result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_04;
         if (result != -1) {
             result = 2;
         } else {
@@ -121,7 +121,7 @@ Result_8004B9E0 func_8004B9E0(s32 arg0) {
 
     local.result.value = 0;
     if (index >= 0) {
-        local.result.value = *(s32 *)(D_801270B4 + (index << 4));
+        local.result.value = ((unk_D_801270B0 *)&D_801270B0)[index].unk_04;
     }
     return local.result;
 }
@@ -130,7 +130,7 @@ s32 func_8004BA34(s32 arg0) {
     s16 result = 0;
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        result = D_801270B3[value << 4];
+        result = ((unk_D_801270B0 *)&D_801270B0)[value].unk_03;
     }
     return result;
 }
@@ -155,7 +155,7 @@ f32 func_8004BAE8(s32 arg0, s32 arg1) {
     f32 result = 1.0f;
     s32 value = func_8004B754(arg1);
     if ((arg0 != 0) && (value >= 0)) {
-        result = (f32)*(s16 *)((u8 *)((value * 0xC) + arg0)) / 100;
+        result = (f32)(value + (unk_func_8004BAE8 *)arg0)->unk_00 / 100;
     }
     return result;
 }
@@ -164,7 +164,7 @@ s16 func_8004BB58(s32 arg0, s32 arg1) {
     s16 result = 0;
     s32 value = func_8004B754(arg1);
     if ((arg0 != 0) && (value >= 0)) {
-        result = *(s16 *)((u8 *)((value * 0xC) + arg0) + 2);
+        result = (value + (unk_func_8004BAE8 *)arg0)->unk_02;
     }
     return result;
 }
@@ -178,9 +178,9 @@ s32 func_8004BBA8(s32 arg0, s32 arg1, Vec3f *arg2) {
     value = func_8004B754(arg1);
     *arg2 = D_800948D0;
     if ((arg0 != 0) && (value >= 0)) {
-        vec.x = (s16)(*(u32 *)((value * 12) + (u8 *)arg0 + 4) >> 16) >> 6;
-        vec.y = (s16)(*(u32 *)((value * 12) + (u8 *)arg0 + 4) >> 6) >> 4;
-        vec.z = (s16)(*(u32 *)((value * 12) + (u8 *)arg0 + 4) << 6) >> 6;
+        vec.x = (s16)((value + (unk_func_8004BAE8 *)arg0)->unk_04 >> 16) >> 6;
+        vec.y = (s16)((value + (unk_func_8004BAE8 *)arg0)->unk_04 >> 6) >> 4;
+        vec.z = (s16)((value + (unk_func_8004BAE8 *)arg0)->unk_04 << 6) >> 6;
         Vec3f_FromVec3s(arg2, &vec);
         result = 1;
     }
@@ -191,7 +191,7 @@ s32 func_8004BC6C(s32 arg0, s32 arg1) {
     s16 result = 0;
     s32 value = func_8004B754(arg1);
     if ((arg0 != 0) && (value >= 0)) {
-        result = *(u8 *)((u8 *)((value * 0xC) + arg0) + 8);
+        result = (value + (unk_func_8004BAE8 *)arg0)->unk_08;
     }
     return result;
 }
@@ -201,7 +201,7 @@ void func_8004BCBC(s32 arg0, s32 arg1) {
     struct { Vec3s vec; s16 pad[3]; } storage;
     if (value >= 0) {
         Vec3s_FromVec3f(&storage.vec, (Vec3f *)(u32)arg1);
-        *((s32 *)(D_801270BC + (value << 4))) =
+        ((unk_D_801270B0 *)&D_801270B0)[value].unk_0C =
             ((((unsigned short)(storage.vec.x ^ 0)) << 22) |
              ((storage.vec.y & 0xFFF) << 10)) | (storage.vec.z & 0x3FF);
     }
@@ -210,14 +210,14 @@ void func_8004BCBC(s32 arg0, s32 arg1) {
 void func_8004BD28(s32 arg0, f32 arg1) {
     s32 value = func_8004B754(arg0);
     if (value >= 0) {
-        *(s16 *)((u8 *)&D_801270B0 + (value << 4)) = (s16)(arg1 * 100.0f);
+        ((unk_D_801270B0 *)&D_801270B0)[value].unk_00 = (s16)(arg1 * 100.0f);
     }
 }
 
 void func_8004BD78(s32 a, s16 b) {
     s32 i = func_8004B754(a);
     if (i >= 0)
-        D_801270B3[i << 4] = (u8)b;
+        ((unk_D_801270B0 *)&D_801270B0)[i].unk_03 = (u8)b;
 }
 
 void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2) {
@@ -225,10 +225,10 @@ void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2) {
     if (value >= 0) {
         switch (arg1) {
         case 0:
-            *(s16 *)((u8 *)(u32)D_801270B8 + (value << 4)) = arg2;
+            ((unk_D_801270B0 *)&D_801270B0)[value].unk_08 = arg2;
             break;
         case 1:
-            *(s16 *)((u8 *)(u32)D_801270BA + (value << 4)) = arg2;
+            ((unk_D_801270B0 *)&D_801270B0)[value].unk_0A = arg2;
             break;
         }
     }
@@ -237,7 +237,7 @@ void func_8004BDB0(s32 arg0, s32 arg1, s16 arg2) {
 void func_8004BE18(s32 a, s32 b) {
     s32 i = func_8004B754(a);
     if (i >= 0)
-        *(s32 *)(D_801270B4 + (i << 4)) = b;
+        ((unk_D_801270B0 *)&D_801270B0)[i].unk_04 = b;
 }
 
 s32 func_800356CC(s32);
@@ -252,7 +252,7 @@ void func_8004BE50(void) {
 void func_8004BE84(s32 arg0, s32 arg1, f32 arg2) {
     s32 value = func_8004B754(arg1);
     if ((arg0 != 0) && (value >= 0)) {
-        *(s16 *)((u8 *)((value * 0xC) + arg0)) = (s16)(arg2 * 100.0f);
+        (value + (unk_func_8004BAE8 *)arg0)->unk_00 = (s16)(arg2 * 100.0f);
     }
 }
 
@@ -262,7 +262,7 @@ void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2) {
 
     temp_v0 = func_8004B754(arg1);
     if ((arg0 != 0) && (temp_v0 >= 0)) {
-        (*(s16 *)((u8 *)(((temp_v0 * 0xC) + arg0)) + (2))) = arg2;
+        (temp_v0 + (unk_func_8004BAE8 *)arg0)->unk_02 = arg2;
     }
 }
 
@@ -271,7 +271,7 @@ void func_8004BF3C(s32 arg0, s32 arg1, s32 arg2) {
     struct { Vec3s vec; s16 pad[3]; } storage;
     if ((arg0 != 0) && (value >= 0)) {
         Vec3s_FromVec3f(&storage.vec, (Vec3f *)(u32)arg2);
-        *((s32 *)((value * 0xC) + (u8 *)(u32)arg0 + 4)) =
+        (value + (unk_func_8004BAE8 *)arg0)->unk_04 =
             ((((unsigned short)(storage.vec.x ^ 0)) << 22) |
              ((storage.vec.y & 0xFFF) << 10)) | (storage.vec.z & 0x3FF);
     }
@@ -282,6 +282,6 @@ void func_8004BFC4(s32 arg0, s32 arg1, s16 arg2) {
 
     temp_v0 = func_8004B754(arg1);
     if ((arg0 != 0) && (temp_v0 >= 0)) {
-        (*(s8 *)((u8 *)(((temp_v0 * 0xC) + arg0)) + (8))) = (s8) arg2;
+        (temp_v0 + (unk_func_8004BAE8 *)arg0)->unk_08 = (u8) arg2;
     }
 }

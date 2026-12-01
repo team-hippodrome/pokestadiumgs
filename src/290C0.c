@@ -288,11 +288,11 @@ u32 func_80028540(u8 arg0, u32 arg1) {
     }
 
     if (special == 0) {
-        attack = *(u16 *)(attacker + 50);
-        defense = *(u16 *)(defender + 52);
+        attack = ((AudioRosterMember *)attacker)->unk_32;
+        defense = ((AudioRosterMember *)defender)->unk_34;
     } else {
-        attack = *(u16 *)(attacker + 56);
-        defense = *(u16 *)(defender + 58);
+        attack = ((AudioRosterMember *)attacker)->unk_38;
+        defense = ((AudioRosterMember *)defender)->unk_3A;
     }
     damage = (f32)(u32)(((own->unk00[29] * 2 / 5 + 2) * base_power * attack) / defense / 50);
     effectiveness = (f32)(u32)func_80063454(type, defender[1], defender[2], 0) / 10.0f;
@@ -1062,7 +1062,7 @@ void func_8002A25C(void) {
     }
 }
 
-void func_8002A7A8(s32 arg0, s32 arg1) { D_800D2650[0] = arg0; D_800D2650[1] = arg1; D_800D2650[3] = D_80090BA0; if (D_80090BA0 == 1) D_800D2650[2] = 1; else D_800D2650[2] = 0; D_800D2650[4] = 0; *(u32 *)(D_800D2650 + 8) = 0; }
+void func_8002A7A8(s32 arg0, s32 arg1) { D_800D2650[0] = arg0; D_800D2650[1] = arg1; D_800D2650[3] = D_80090BA0; if (D_80090BA0 == 1) D_800D2650[2] = 1; else D_800D2650[2] = 0; D_800D2650[4] = 0; ((unk_D_800D2650 *)D_800D2650)->unk_08 = 0; }
 
 void func_8002A7E8(s32 arg0) {
     if (arg0 != 0) {
@@ -1393,7 +1393,7 @@ void func_8002B5B0(u8 arg0, u32 arg1) {
         active_index = D_800D1B78[arg0][10];
         D_800D1B38[arg0] = active_index;
         D_800D1B88[arg0] = (unk_D_800D1B88 *)(D_800D1B78[arg0] + active_index * 88 + 24);
-        D_800D1B98[arg0] = *(BattleMetadata84 *)(D_800D1B78[arg0] + 1080);
+        D_800D1B98[arg0] = ((AudioRoster *)D_800D1B78[arg0])->metadata;
         if (D_800D1B78[arg0][10] < D_800D1B78[arg0][3]) {
             roster_kind = 0;
         } else {
@@ -1449,7 +1449,7 @@ void func_8002B5B0(u8 arg0, u32 arg1) {
                     func_800314D4(8369);
                 } else {
                     if ((f32)(u32)D_800D1B88[arg0]->unk26 <
-                        ((f32)(u32)*(u16 *)((u8 *)D_800D1B88[arg0] + 40)) * 0.2f) {
+                        ((f32)(u32)D_800D1B88[arg0]->unk28) * 0.2f) {
                         func_80028CA8(D_80091F38);
                     } else if (!(D_800D1B88[arg0]->unk00[36] & 0x7F)) {
                         if (D_800D1B6C[arg0] != 0 && D_800D1B6C[arg0 ^ 1] == 0 && D_80091A44 == 0) {
@@ -1482,7 +1482,7 @@ void func_8002B5B0(u8 arg0, u32 arg1) {
                                             D_800D269C[arg0] = 1;
                                         } else {
                                             if ((f32)(u32)D_800D1B88[arg0 ^ 1]->unk26 <
-                                                ((f32)(u32)*(u16 *)((u8 *)D_800D1B88[arg0] + 40)) * 0.1f &&
+                                                ((f32)(u32)D_800D1B88[arg0]->unk28) * 0.1f &&
                                                 D_800D1B88[arg0 ^ 1]->unk26 > 0) {
                                                 func_80028CA8(D_80091F40);
                                             }
@@ -1568,7 +1568,7 @@ void func_8002BE44(u8 arg0) {
             func_80031530(70);
             func_800314D4(8417);
         } else {
-            if (D_800D2618[arg0] >= (s32)*(u16 *)((u8 *)D_800D1B88[arg0] + 40)) {
+            if (D_800D2618[arg0] >= (s32)D_800D1B88[arg0]->unk28) {
                 if (D_80091AE8 == 0 &&
                     D_800D1B6A[arg0] == 0 &&
                     D_800D1B78[arg0][1] != 174 &&
@@ -3045,11 +3045,11 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
     D_80091A80 = 0;
     if (D_800D1B38[arg0] == D_800D1B78[arg0][10]) {
         D_800D1B88[arg0] = (unk_D_800D1B88 *)(D_800D1B78[arg0][10] * 88 + D_800D1B78[arg0] + 24);
-        D_800D1B98[arg0] = *(BattleMetadata84 *)(D_800D1B78[arg0] + 1080);
+        D_800D1B98[arg0] = ((AudioRoster *)D_800D1B78[arg0])->metadata;
     }
     if (D_800D1B38[arg0 ^ 1] == D_800D1B78[arg0 ^ 1][10]) {
         D_800D1B88[arg0 ^ 1] = (unk_D_800D1B88 *)(D_800D1B78[arg0 ^ 1][10] * 88 + D_800D1B78[arg0 ^ 1] + 24);
-        D_800D1B98[arg0 ^ 1] = *(BattleMetadata84 *)(D_800D1B78[arg0 ^ 1] + 1080);
+        D_800D1B98[arg0 ^ 1] = ((AudioRoster *)D_800D1B78[arg0 ^ 1])->metadata;
     }
     if (D_80091AB4 != arg0) {
         D_80091AB4 = arg0;
@@ -3173,8 +3173,8 @@ void func_80030AD4(u8 arg0, u32 arg1, u32 arg2) {
                 }
             }
         }
-        if ((*(u16 *)((u8 *)D_800D1B88[arg0 ^ 1] + 40)) != 0) {
-            percent = amount * 100 / (*(u16 *)((u8 *)D_800D1B88[arg0 ^ 1] + 40));
+        if ((D_800D1B88[arg0 ^ 1]->unk28) != 0) {
+            percent = amount * 100 / (D_800D1B88[arg0 ^ 1]->unk28);
         } else {
             percent = 0;
         }

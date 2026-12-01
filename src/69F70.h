@@ -2,13 +2,14 @@
 #define _69F70_H_
 
 #include "global.h"
+#include "68F90.h"
 
 
 typedef struct SceneConfig69900 { s32 words[4]; } SceneConfig69900;
 
 typedef struct SceneContext69900 {
     u8 unk_00[0x2C];
-    void *unk_2C;
+    unk_func_800684F0_2C *unk_2C;
 } SceneContext69900;
 
 

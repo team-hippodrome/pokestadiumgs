@@ -47,8 +47,8 @@ void func_80065220(u32 arg0, s32 arg1) {
         _bzero((void *) sp38, 0x9DC);
         sp34 = main_pool_alloc(0x490, 0);
         _bzero((void *) sp34, 0x490);
-        *(s32 *) (sp38 + 0x9D8) = sp34 + 0x3B8;
-        *(s32 *) (sp38 + 0x9D4) = func_800718B8(0xC);
+        ((unk_func_80065220 *)sp38)->unk_9D8 = (void *)(sp34 + 0x3B8);
+        ((unk_func_80065220 *)sp38)->unk_9D4 = func_800718B8(0xC);
         Fragment_Load(((u32) ((s32) D_81100000_ptr & 0x0FF00000) >> 20) - 0x10,
             fragment27_ROM_START, fragment28_ROM_START);
         Fragment_LoadAndCall(((u32) ((s32) D_84100000 & 0x0FF00000) >> 20) - 0x10,
@@ -170,9 +170,9 @@ void func_80065814(u32 arg0) {
     _bzero(buffer, 1168);
     record = (u8 *)(u32)main_pool_alloc(2524, 0);
     _bzero(record, 2524);
-    record[2499] = 1;
-    *(u8 **)(record + 2520) = buffer + 952;
-    *(s32 *)(record + 2516) = func_800718B8(12);
+    ((unk_func_80065220 *)record)->unk_9C3 = 1;
+    ((unk_func_80065220 *)record)->unk_9D8 = buffer + 952;
+    ((unk_func_80065220 *)record)->unk_9D4 = func_800718B8(12);
     selection = choices.values[arg0 % 6U];
     func_80026938(selection);
     Audio_SetModeBlocking(8, 19, 0);

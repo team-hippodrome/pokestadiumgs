@@ -14,17 +14,17 @@ void profiler_log_worker_time(s32 arg0) {
     extern OSTime D_800CDA28;
     extern OSTime osGetTime(void);
     if (arg0 == 0) {
-        ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = D_800CDA28;
+        ((ProfilerRecordWorker *)&D_800D0F90)[((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1].times[arg0] = D_800CDA28;
     } else {
-        ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].times[arg0] = osGetTime();
+        ((ProfilerRecordWorker *)&D_800D0F90)[((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1].times[arg0] = osGetTime();
     }
     if (arg0 == 3) {
-        if (*(s16 *)((u8 *)&D_800D0F90 + 0x25A) == 2) {
-            *(s16 *)((u8 *)&D_800D0F90 + 0x25A) = 0;
+        if (((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 2) {
+            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 = 0;
         } else {
-            *(s16 *)((u8 *)&D_800D0F90 + 0x25A) += 1;
+            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 += 1;
         }
-        ((ProfilerRecordWorker *)&D_800D0F90)[*(s16 *)((u8 *)&D_800D0F90 + 0x25A)].count = 0;
+        ((ProfilerRecordWorker *)&D_800D0F90)[((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1].count = 0;
     }
 }
 /* mkdraft:profiler_log_worker_time end */
@@ -32,7 +32,7 @@ void profiler_log_worker_time(s32 arg0) {
 extern OSTime osGetTime(void);
 void profiler_log_thread4_time(void) {
     ProfilerRecordA170 *record = (ProfilerRecordA170 *)&D_800D0F90;
-    record += *(s16 *)((u8 *)&D_800D0F90 + 0x25A);
+    record += ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1;
     if (record->count < 8) {
         record->times[record->count] = osGetTime();
         record->count++;
@@ -43,22 +43,22 @@ extern OSTime osGetTime(void);
 OSTime profiler_log_gfx_time(s32 arg0) {
     OSTime time;
     if (arg0 == 0) {
-        if (*(s16 *)((u8 *)&D_800D0F90 + 0x25C) == 2) {
-            *(s16 *)((u8 *)&D_800D0F90 + 0x25C) = 0;
+        if (((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 == 2) {
+            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 = 0;
         } else {
-            *(s16 *)((u8 *)&D_800D0F90 + 0x25C) += 1;
+            ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 += 1;
         }
-        ((ProfilerRecordA1E8 *)&D_800D0F90 + *(s16 *)((u8 *)&D_800D0F90 + 0x25C))->count = 0;
+        ((ProfilerRecordA1E8 *)&D_800D0F90 + ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2)->count = 0;
     }
     time = osGetTime();
-    ((ProfilerRecordA1E8 *)&D_800D0F90 + *(s16 *)((u8 *)&D_800D0F90 + 0x25C))->times[arg0] = time;
+    ((ProfilerRecordA1E8 *)&D_800D0F90 + ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2)->times[arg0] = time;
     return time;
 }
 
 extern OSTime osGetTime(void);
 void profiler_log_vblank_time(void) {
     ProfilerRecord *record = (ProfilerRecord *)&D_800D0F90;
-    record += *(s16 *)((u8 *)&D_800D0F90 + 0x25C);
+    record += ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2;
     if (record->count < 8) {
         record->times[record->count] = osGetTime();
         record->count++;
@@ -127,9 +127,9 @@ void draw_reference_profiler_bars(void) {
 void func_8000A730(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
-        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25A) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25A) - 1];
+        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
     ProfilerFrameDataAC80 *profiler_2 =
-        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25C) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25C) - 1];
+        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 - 1];
     OSTime clockStart = profiler->gameTimes[0] - 0xBC0F8;
 
     draw_profiler_bar_cpu(clockStart, profiler->gameTimes[0], profiler->gameTimes[1], 212, 0xFFCB);
@@ -158,13 +158,13 @@ void func_8000A730(void) {
 void func_8000AA2C(void) {
     s32 i;
     ProfilerFrameDataAC80 *profiler =
-        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25A) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25A) - 1];
+        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx1 - 1];
     OSTime clockStart = profiler->gameTimes[0] <= profiler->soundTimes[0] ? profiler->gameTimes[0] : profiler->soundTimes[0];
     OSTime gameDuration = profiler->gameTimes[1] - clockStart;
     OSTime renderDuration = profiler->gameTimes[2] - profiler->gameTimes[1];
     OSTime taskStart = 0;
     ProfilerFrameDataAC80 *profiler_2 =
-        &(*(ProfilerFrameDataAC80 (*)[3])&D_800D0F90)[(*(s16 *)((u8 *)&D_800D0F90 + 0x25C) == 0) ? 2 : *(s16 *)((u8 *)&D_800D0F90 + 0x25C) - 1];
+        &((ProfilerStateAC80 *)&D_800D0F90)->data[(((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 == 0) ? 2 : ((ProfilerStateAC80 *)&D_800D0F90)->frameIdx2 - 1];
     OSTime rspDuration = profiler_2->gfxTimes[1] - profiler_2->gfxTimes[0];
     OSTime rdpDuration = profiler_2->gfxTimes[2] - profiler_2->gfxTimes[0];
     OSTime vblank = 0;

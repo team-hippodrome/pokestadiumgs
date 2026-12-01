@@ -92,7 +92,7 @@ void *func_800380B8(S1_MainPoolState *arg0, s32 arg1, s16 arg2) {
     }
     if (arg1 != 0) {
         GeoNode_Init((S1_GraphNode *)arg1, 5U);
-        *(u8 *)(arg1 + 2) = *(u8 *)(arg1 + 2) | (arg2 & 7);
+        ((S1_GraphNode *)arg1)->unk_02 |= (arg2 & 7);
     }
     return (void *)arg1;
 }
@@ -103,7 +103,7 @@ void *func_8003811C(S1_MainPoolState *arg0, s32 arg1, s16 arg2) {
     }
     if (arg1 != 0) {
         GeoNode_Init((S1_GraphNode *)arg1, 6);
-        *(u8 *)(arg1 + 2) = *(u8 *)(arg1 + 2) | (arg2 & 7);
+        ((S1_GraphNode *)arg1)->unk_02 |= (arg2 & 7);
     }
     return (void *)arg1;
 }
@@ -178,19 +178,19 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
 
 void func_80038390(void *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
     if (arg0 != NULL) {
-        *(S1_Vec3s *)((u8 *)arg0 + 0x20) = *arg1;
-        ((u8 *)arg0)[0x28] = arg2;
-        ((u8 *)arg0)[0x29] = arg3;
-        ((u8 *)arg0)[0x2A] = arg4;
-        ((u8 *)arg0)[0x2B] = 1;
+        ((SceneDirectionalLight *)arg0)->direction = *arg1;
+        ((SceneDirectionalLight *)arg0)->red = arg2;
+        ((SceneDirectionalLight *)arg0)->green = arg3;
+        ((SceneDirectionalLight *)arg0)->blue = arg4;
+        ((SceneDirectionalLight *)arg0)->overrideDirection = 1;
     }
 }
 
 void func_800383DC(void *arg0, s16 arg1, s16 arg2) {
     if (arg0 != NULL) {
-        (*(s16 *)((u8 *)(arg0) + (0x1C))) = arg1;
-        (*(s16 *)((u8 *)(arg0) + (0x1E))) = arg2;
-        (*(s8 *)((u8 *)(arg0) + (0x2B))) = 0;
+        ((SceneDirectionalLight *)arg0)->pitch = arg1;
+        ((SceneDirectionalLight *)arg0)->yaw = arg2;
+        ((SceneDirectionalLight *)arg0)->overrideDirection = 0;
     }
 }
 
@@ -374,7 +374,7 @@ S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *pool, void 
         node->unk_040.unk_0C = 0x10000;
         node->unk_040.unk_12 = 0;
         node->unk_054.unk_00 = 0;
-        *(s16 *)((u8 *)node + 0x56) = 0;
+        node->unk_054.unk_02 = 0;
         node->unk_054.unk_04 = NULL;
         node->unk_054.unk_08 = 0;
         node->unk_054.unk_0A = 0;

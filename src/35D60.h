@@ -3,6 +3,16 @@
 
 #include "global.h"
 
+typedef struct unk_D_800CD020_35D60 {
+    /* 0x000 */ u8 pad_000[0xA38];
+    /* 0xA38 */ s16 unk_A38;
+} unk_D_800CD020_35D60;
+
+typedef struct unk_func_80035424 {
+    /* 0x00 */ u8 pad_00[0x10];
+    /* 0x10 */ s8 unk_10;
+} unk_func_80035424;
+
 
 s32 func_80035160(s32 index);
 void func_8003539C(void);

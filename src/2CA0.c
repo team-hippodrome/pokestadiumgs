@@ -1,31 +1,42 @@
 #include "global.h"
 #include "2CA0.h"
 extern void _bzero(void *, s32);
-
-extern u8 D_800CC5B0[]; void Memmap_SetSegmentMap(s32 index, s32 value1, s32 value2) { *(s32 *)(D_800CC5B0 + index * 8) = value1; *(s32 *)(D_800CC5B0 + index * 8 + 4) = value2; }
-
-extern u8 D_800CC5B0[]; s32 Memmap_GetSegmentBaseVaddr(s32 index) { return *(s32 *)(D_800CC5B0 + index * 8); }
-
 extern u8 D_800CC5B0[];
+extern u8 D_800CC630[];
+
+void Memmap_SetSegmentMap(s32 index, s32 value1, s32 value2) {
+    SegmentEntry2CA0 *table = (SegmentEntry2CA0 *)D_800CC5B0;
+    table[index].base = (void *)value1;
+    table[index].size = value2;
+}
+
+s32 Memmap_GetSegmentBaseVaddr(s32 index) {
+    return (s32)((SegmentEntry2CA0 *)D_800CC5B0)[index].base;
+}
+
 u32 Memmap_GetSegmentVaddr(u32 mask) {
     if ((mask >> 0x1C) == 0) {
         u32 id = (mask & 0x0F000000) >> 0x18;
         u32 value = mask & 0x00FFFFFF;
-        if (*(u32 *)(D_800CC5B0 + id * 8) != 0) {
-            mask = *(u32 *)(D_800CC5B0 + id * 8) + value;
+        if ((u32)((SegmentEntry2CA0 *)D_800CC5B0)[id].base != 0) {
+            mask = (u32)((SegmentEntry2CA0 *)D_800CC5B0)[id].base + value;
         }
     }
     return mask;
 }
 
 s32 Memmap_GetSegmentVaddrMask(s32 arg0, s32 arg1) {
-    u8 *ptr = D_800CC5B0 + arg0 * 8;
-    u32 offset = (u32)arg1 - *(u32 *)(ptr + 0);
-    if (offset >= *(u32 *)(ptr + 4)) return 0;
+    SegmentEntry2CA0 *ptr = &((SegmentEntry2CA0 *)D_800CC5B0)[arg0];
+    u32 offset = (u32)arg1 - (u32)ptr->base;
+    if (offset >= ptr->size) return 0;
     return (arg0 << 24) | offset;
 }
 
-extern u8 D_800CC5B0[]; void Memmap_ClearSegmentMemmap(s32 index) { *(s32 *)(D_800CC5B0 + index * 8) = 0; *(s32 *)(D_800CC5B0 + index * 8 + 4) = 0; }
+void Memmap_ClearSegmentMemmap(s32 index) {
+    SegmentEntry2CA0 *table = (SegmentEntry2CA0 *)D_800CC5B0;
+    table[index].base = 0;
+    table[index].size = 0;
+}
 
 extern u8 D_800CC5B0[];
 
@@ -102,9 +113,15 @@ void Memmap_RelocateFragment(u32 id, MemmapFragment *fragment) {
     osWritebackDCache(fragment, fragment->sizeInRam);
 }
 
-extern u8 D_800CC630[]; void Memmap_SetFragmentMap(s32 index, s32 value1, s32 value2) { *(s32 *)(D_800CC630 + index * 8) = value1; *(s32 *)(D_800CC630 + index * 8 + 4) = value2; }
+void Memmap_SetFragmentMap(s32 index, s32 value1, s32 value2) {
+    SegmentEntry2CA0 *table = (SegmentEntry2CA0 *)D_800CC630;
+    table[index].base = (void *)value1;
+    table[index].size = value2;
+}
 
-extern u8 D_800CC630[]; s32 Memmap_GetFragmentBaseVaddr(s32 index) { return *(s32 *)(D_800CC630 + index * 8); }
+s32 Memmap_GetFragmentBaseVaddr(s32 index) {
+    return (s32)((SegmentEntry2CA0 *)D_800CC630)[index].base;
+}
 
 u32 Memmap_GetFragmentVaddr(u32 arg0) {
     u32 index;
@@ -113,21 +130,25 @@ u32 Memmap_GetFragmentVaddr(u32 arg0) {
     if ((arg0 >= 0x81000000U) && (arg0 < 0x90000000U)) {
         index = ((arg0 & 0x0FF00000) >> 0x14) - 0x10;
         value = arg0 & 0xFFFFF;
-        if (*(u32 *)(D_800CC630 + index * 8) != 0) {
-            arg0 = *(u32 *)(D_800CC630 + index * 8) + value;
+        if ((u32)((SegmentEntry2CA0 *)D_800CC630)[index].base != 0) {
+            arg0 = (u32)((SegmentEntry2CA0 *)D_800CC630)[index].base + value;
         }
     }
     return arg0;
 }
 
 s32 Memmap_GetFragmentVaddrMask(s32 arg0, s32 arg1) {
-    u8 *ptr = D_800CC630 + arg0 * 8;
-    u32 offset = (u32)arg1 - *(u32 *)(ptr + 0);
-    if (offset >= *(u32 *)(ptr + 4)) return 0;
+    SegmentEntry2CA0 *ptr = &((SegmentEntry2CA0 *)D_800CC630)[arg0];
+    u32 offset = (u32)arg1 - (u32)ptr->base;
+    if (offset >= ptr->size) return 0;
     return (((arg0 + 0x10) << 20) | 0x80000000) | offset;
 }
 
-extern u8 D_800CC630[]; void Memmap_ClearFragmentMemmap(s32 index) { *(s32 *)(D_800CC630 + index * 8) = 0; *(s32 *)(D_800CC630 + index * 8 + 4) = 0; }
+void Memmap_ClearFragmentMemmap(s32 index) {
+    SegmentEntry2CA0 *table = (SegmentEntry2CA0 *)D_800CC630;
+    table[index].base = 0;
+    table[index].size = 0;
+}
 
 u32 Memmap_GetLoadedFragmentVaddr(u32 addr) {
     typedef struct {

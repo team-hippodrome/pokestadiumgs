@@ -88,7 +88,7 @@ void Audio_ProcessChannelEvent(AudioChannelEvent *event, s32 arg1) {
         }
         entry = &D_80090C84[event->slot];
     }
-    if (event->sound != *(u16 *)((u8 *)entry + 4)) {
+    if (((unk_D_80090C84 *)entry)->unk_04 != event->sound) {
         D_800918E8 = Audio_ConfigureEventChannel(event, D_800918E8);
         return;
     }
@@ -108,15 +108,15 @@ s32 Audio_ConfigureEventChannel(AudioChannelEvent *event, u8 request) {
     u8 channel;
     func_80026ED8(event->slot);
     channel = Audio_SetupEventVoice(event, request);
-    ((u8 *)&D_80090C84[event->slot])[1] = channel;
-    *(u16 *)((u8 *)&D_80090C84[event->slot] + 4) = event->sound;
-    ((u8 *)&D_80090C84[event->slot])[3] = event->kind;
+    ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_01 = channel;
+    ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_04 = event->sound;
+    ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_03 = event->kind;
     if (event->kind == 0) {
-        ((u8 *)&D_80090C84[event->slot])[0] = 1;
+        ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_00 = 1;
     } else {
-        ((u8 *)&D_80090C84[event->slot])[0] = 4;
+        ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_00 = 4;
     }
-    ((u8 *)&D_80090C84[event->slot])[6] = 1;
+    ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_06 = 1;
     return func_8002738C(channel);
 }
 
@@ -137,28 +137,28 @@ u8 Audio_SetupEventVoice(AudioChannelEvent *arg0, u8 request) {
 
 void Audio_UpdateEventVoiceParameters(void *arg0, u8 channel, u8 reset) {
     if (reset) {
-        ((u8 *)(&D_80090BB8[channel]))[0] = ((u8 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound * 16 + 1];
-        ((s8 *)(&D_80090BB8[channel]))[1] = ((s8 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound * 16 + 8];
+        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_00 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_01;
+        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_01 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_08;
     }
-    *(f32 *)((u8 *)(&D_80090BB8[channel]) + 4) = *(f32 *)((u8 *)D_80090D28 + ((AudioVoiceParameters *)arg0)->sound * 16 + 4) * ((AudioVoiceParameters *)arg0)->pitch;
-    if (*(f32 *)((u8 *)(&D_80090BB8[channel]) + 4) > 4.0) {
-        *(f32 *)((u8 *)(&D_80090BB8[channel]) + 4) = 4.0f;
-    } else if (*(f32 *)((u8 *)(&D_80090BB8[channel]) + 4) < 0.01) {
-        *(f32 *)((u8 *)(&D_80090BB8[channel]) + 4) = 0.01f;
+    ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_04 * ((AudioVoiceParameters *)arg0)->pitch;
+    if (((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 > 4.0) {
+        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 = 4.0f;
+    } else if (((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 < 0.01) {
+        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 = 0.01f;
     }
-    if (((u8 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound * 16 + 13] & 0xF0) {
-        *(f32 *)((u8 *)(&D_80090BB8[channel]) + 4) *= func_80026990(((u8 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound * 16 + 13] >> 4);
+    if (((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D & 0xF0) {
+        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 *= func_80026990(((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D >> 4);
     }
-    if (((u8 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound * 16 + 13] & 1) {
+    if (((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D & 1) {
         if (*((AudioVoiceParameters *)arg0)->pan >= 64) {
-            ((u8 *)(&D_80090BB8[channel]))[2] = 127;
+            ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = 127;
         } else if (*((AudioVoiceParameters *)arg0)->pan < -64) {
-            ((u8 *)(&D_80090BB8[channel]))[2] = 0;
+            ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = 0;
         } else {
-            ((u8 *)(&D_80090BB8[channel]))[2] = *((AudioVoiceParameters *)arg0)->pan + 64;
+            ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = *((AudioVoiceParameters *)arg0)->pan + 64;
         }
     } else {
-        ((u8 *)(&D_80090BB8[channel]))[2] = ((AudioVoiceParameters *)arg0)->balance;
+        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = ((AudioVoiceParameters *)arg0)->balance;
     }
 }
 
@@ -448,11 +448,11 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
     if (event->sound >= total) event->sound = total - 1;
     event->count = 0;
     for (i = 0; i < 16; i++) {
-        if ((*(u16 *)(D_80090D28[event->sound] + 10) >> i) & 1) {
+        if ((((unk_D_80090D28 *)D_80090D28)[event->sound].unk_0A >> i) & 1) {
             event->count++;
         }
     }
-    event->mask = *(u16 *)(D_80090D28[event->sound] + 10);
+    event->mask = ((unk_D_80090D28 *)D_80090D28)[event->sound].unk_0A;
     if (event->bank != 6 && ((D_80090D28[event->sound][13] >> 1) & 1)) {
         if ((u8)offset * event->count >= 49) return;
         for (i = 0; i < (u8)offset * event->count; i++) {
@@ -557,12 +557,12 @@ void func_80028014(void) {
 }
 
 s32 func_8002806C(void) {
-    u8 *base;
+    unk_D_8011BE90 *base;
     s32 result;
 
-    base = &D_8011BE90;
-    result = *(u8 *)(base + 0x3470) - 0x27;
-    if (((u32)*(s32 *)(base + 0x346C) >> 31) == 0) {
+    base = (unk_D_8011BE90 *)&D_8011BE90;
+    result = base->unk_3470 - 0x27;
+    if (((u32)base->unk_346C >> 31) == 0) {
         return 0;
     }
     return result;

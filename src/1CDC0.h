@@ -255,6 +255,22 @@ typedef struct {
 
 typedef struct { u8 unknown00[56]; AudioPreallocatedChannel *channels[16]; } AudioPreallocatePlayer;
 
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x44];
+    /* 0x44 */ void *unk_44;
+} unk_func_8001CE70;
+
+typedef struct {
+    /* 0x00 */ u8 pad_00[0x03];
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u8 *unk_04;
+} unk_func_8001DEB0;
+
+typedef struct {
+    /* 0x0000 */ u8 pad_0000[0x3B4C];
+    /* 0x3B4C */ SequenceLayer unk_3B4C[64];
+} unk_D_8011BE90;
+
 /* Function prototypes */
 s32 func_8001C1C0(u8 **arg0, u8 arg1);
 s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg);

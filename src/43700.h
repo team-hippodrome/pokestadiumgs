@@ -3,6 +3,33 @@
 
 #include "global.h"
 
+typedef struct unk_func_80042BC0 {
+    /* 0x00 */ u8 pad_00[0xC];
+    /* 0x0C */ void *unk_0C;
+} unk_func_80042BC0;
+
+typedef struct unk_func_800430A0_44 {
+    /* 0x00 */ u8 pad_00[0xA];
+    /* 0x0A */ u16 unk_0A;
+} unk_func_800430A0_44;
+
+typedef struct unk_func_800430A0 {
+    /* 0x00 */ u8 pad_00[0x2];
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 pad_03[0x1B];
+    /* 0x1E */ Vec3s unk_1E;
+    /* 0x24 */ Vec3f unk_24;
+    /* 0x30 */ f32 unk_30[3];
+    /* 0x3C */ u8 pad_3C[0x8];
+    /* 0x44 */ unk_func_800430A0_44 *unk_44;
+    /* 0x48 */ s32 unk_48;
+} unk_func_800430A0;
+
+typedef struct unk_func_80042D94 {
+    /* 0x00 */ u8 pad_00[0x16];
+    /* 0x16 */ u16 unk_16;
+} unk_func_80042D94;
+
 typedef struct ModelPreviewState {
     u16 flags, clearColor;
     s16 width, height;
@@ -10,16 +37,16 @@ typedef struct ModelPreviewState {
     s16 countdown, rotationStep;
     f32 scale;
     void *resource;
-    void *layout;
-    u8 *model;
-    u8 *image;
+    unk_func_80042BC0 *layout;
+    unk_func_800430A0 *model;
+    GfxImage *image;
     u8 *depth;
     u8 selection[8];
 } ModelPreviewState;
 
 typedef struct PreviewSelectionRecord { u16 flags, unknown02; u32 value; } PreviewSelectionRecord;
 
-typedef struct { u8 unknown00[8]; void **models; } PreviewResourceModel;
+typedef struct { u16 unk_00; u8 unknown02[6]; void **models; } PreviewResourceModel;
 
 typedef struct { u8 unknown00[56]; PreviewResourceModel *model; } PreviewResourceView;
 

@@ -250,8 +250,8 @@ u8 *main_pool_search(u32 arg0, s32 *arg1) {
 
 u8 *main_pool_set_func(u8 *arg0, s32 arg1, s32 arg2) {
     arg0 -= 0x10;
-    *(s32 *)(arg0 + 8) = arg2;
-    *(s32 *)(arg0 + 0xC) = arg1;
+    ((PoolBlock3280 *)arg0)->func = (PoolFunc3280)arg2;
+    ((PoolBlock3280 *)arg0)->arg = arg1;
     return arg0;
 }
 

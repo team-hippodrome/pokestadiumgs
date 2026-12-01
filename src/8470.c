@@ -13,26 +13,26 @@
 extern Gfx *D_800D0510;
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
-    if (((u8 *)(u32)D_800D0554)[0x11] != 0) {
-        red = (*(u16 *)(((u8 *)(u32)D_800D0554) + 0x14) & 0xF800) >> 11;
-        green = (*(u16 *)(((u8 *)(u32)D_800D0554) + 0x14) & 0x7C0) >> 6;
-        blue = (*(u16 *)(((u8 *)(u32)D_800D0554) + 0x14) & 0x3E) >> 1;
+    if (((StageContextRecord *)(u32)D_800D0554)->fadeMode != 0) {
+        red = (((StageContextRecord *)(u32)D_800D0554)->clearColor & 0xF800) >> 11;
+        green = (((StageContextRecord *)(u32)D_800D0554)->clearColor & 0x7C0) >> 6;
+        blue = (((StageContextRecord *)(u32)D_800D0554)->clearColor & 0x3E) >> 1;
         red = (red << 3) | (red >> 2);
         green = (green << 3) | (green >> 2);
         blue = (blue << 3) | (blue >> 2);
-        switch (((u8 *)(u32)D_800D0554)[0x11]) {
+        switch (((StageContextRecord *)(u32)D_800D0554)->fadeMode) {
             case 1: alpha = 255; break;
-            case 2: alpha = 255 - (((u8 *)(u32)D_800D0554)[0x13] * 255) / ((u8 *)(u32)D_800D0554)[0x12]; break;
-            case 3: alpha = (((u8 *)(u32)D_800D0554)[0x13] * 255) / ((u8 *)(u32)D_800D0554)[0x12]; break;
+            case 2: alpha = 255 - (((StageContextRecord *)(u32)D_800D0554)->progress * 255) / ((StageContextRecord *)(u32)D_800D0554)->duration; break;
+            case 3: alpha = (((StageContextRecord *)(u32)D_800D0554)->progress * 255) / ((StageContextRecord *)(u32)D_800D0554)->duration; break;
         }
         if (alpha != 0) {
             gDPSetEnvColor(D_800D0510++, red, green, blue, alpha);
             gSPDisplayList(D_800D0510++, D_800872D8);
         }
-        if (((u8 *)(u32)D_800D0554)[0x11] != 1) {
-            ((u8 *)(u32)D_800D0554)[0x13]++;
-            if (((u8 *)(u32)D_800D0554)[0x12] == ((u8 *)(u32)D_800D0554)[0x13]) {
-                if (((u8 *)(u32)D_800D0554)[0x11] == 2) { ((u8 *)(u32)D_800D0554)[0x11] = 0; } else { ((u8 *)(u32)D_800D0554)[0x11] = 1; }
+        if (((StageContextRecord *)(u32)D_800D0554)->fadeMode != 1) {
+            ((StageContextRecord *)(u32)D_800D0554)->progress++;
+            if (((StageContextRecord *)(u32)D_800D0554)->progress == ((StageContextRecord *)(u32)D_800D0554)->duration) {
+                if (((StageContextRecord *)(u32)D_800D0554)->fadeMode == 2) { ((StageContextRecord *)(u32)D_800D0554)->fadeMode = 0; } else { ((StageContextRecord *)(u32)D_800D0554)->fadeMode = 1; }
             }
         }
     }
@@ -41,14 +41,14 @@ void StageFade_Update(void) {
 s32 StageFade_Start(s32 duration) {
     s32 result = 0;
     s32 one = 1;
-    u8 *fade = (u8 *)(u32)D_800D0554;
+    StageContextRecord *fade = (StageContextRecord *)(u32)D_800D0554;
     s32 mode;
     if (fade != 0) {
-        mode = fade[0x11];
+        mode = fade->fadeMode;
         if (one == mode || mode == 0) {
-            if (one == mode) { fade[0x11] = 2; } else { fade[0x11] = 3; }
-            ((u8 *)(u32)D_800D0554)[0x13] = 0;
-            ((u8 *)(u32)D_800D0554)[0x12] = duration;
+            if (one == mode) { fade->fadeMode = 2; } else { fade->fadeMode = 3; }
+            ((StageContextRecord *)(u32)D_800D0554)->progress = 0;
+            ((StageContextRecord *)(u32)D_800D0554)->duration = duration;
             result = 1;
         }
     }
@@ -57,7 +57,7 @@ s32 StageFade_Start(s32 duration) {
 
 s32 StageFade_StartFromOpaque(s32 duration) {
     s32 result = 0;
-    if ((D_800D0554 != 0) && (*(u8 *)((u8 *)(u32)D_800D0554 + 0x11) == 1)) {
+    if ((D_800D0554 != 0) && (((StageContextRecord *)(u32)D_800D0554)->fadeMode == 1)) {
         result = StageFade_Start(duration);
     }
     return result;
@@ -67,7 +67,7 @@ s32 StageFade_StartFromTransparent(s32 duration) {
     s32 var_v1;
 
     var_v1 = 0;
-    if ((D_800D0554 != 0) && ((*(u8 *)((u8 *)(D_800D0554) + (0x11))) == 0)) {
+    if ((D_800D0554 != 0) && (((StageContextRecord *)(u32)D_800D0554)->fadeMode == 0)) {
         var_v1 = StageFade_Start(duration);
     }
     return var_v1;
@@ -75,9 +75,9 @@ s32 StageFade_StartFromTransparent(s32 duration) {
 
 void StageFade_SetMode(s32 arg0) {
     if (D_800D0554 != 0) {
-        ((u8 *)(u32)D_800D0554)[0x11] = arg0;
-        ((u8 *)(u32)D_800D0554)[0x13] = 0;
-        ((u8 *)(u32)D_800D0554)[0x12] = 0;
+        ((StageContextRecord *)(u32)D_800D0554)->fadeMode = arg0;
+        ((StageContextRecord *)(u32)D_800D0554)->progress = 0;
+        ((StageContextRecord *)(u32)D_800D0554)->duration = 0;
     }
 }
 
@@ -122,19 +122,19 @@ void func_80007E18(void) {
 extern s32 D_80087234;
 extern u32 Gfx_AllocDisplayList(s32);
 void StageLoader_SetupFrame(void) {
-    GfxImage_SetRenderTarget(&D_800D0510, ((s32 *)((u8 *)(u32)D_800D0554 + 0x18))[*(s8 *)((u8 *)(u32)D_800D0554 + 0x16)]);
+    GfxImage_SetRenderTarget(&D_800D0510, ((StageContextRecord *)(u32)D_800D0554)->images[((StageContextRecord *)(u32)D_800D0554)->currentImage]);
     guOrtho(&D_800D0558, 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
     Gfx_SetDefaultRenderState();
     Gfx_SetDefaultGeometryState();
     gSPMatrix(D_800D0510++, (u32)&D_80087238 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPMatrix(D_800D0510++, (u32)&D_800D0558 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
-    if (*(s8 *)((u8 *)(u32)D_800D0554 + 0xC) == 1) {
+    if (((StageContextRecord *)(u32)D_800D0554)->resolution == 1) {
         gSPViewport(D_800D0510++, (u32)&D_80087288 & 0x1FFFFFFF);
     } else {
         gSPViewport(D_800D0510++, (u32)&D_80087278 & 0x1FFFFFFF);
     }
-    Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)((u8 *)(u32)D_800D0554), *(s16 *)((u8 *)(u32)D_800D0554 + 2));
+    Gfx_SetScissorRect(&D_800D0510, 0, 0, ((StageContextRecord *)(u32)D_800D0554)->width, ((StageContextRecord *)(u32)D_800D0554)->height);
     StageFade_Update();
     if (D_80087230 != 0) { func_8000B0F0(); }
     TextRenderer_FlushQueuedStrings(&D_800D0510, StageContext_IsHighResolution());
@@ -148,32 +148,31 @@ void StageLoader_SetupFrame(void) {
 void StageLoader_SwapDisplayListAndReset(void) { Gfx_SwapDisplayListBuffer(); func_80007E18(); }
 
 void StageLoader_BeginFrame(void) {
-    u8 *context;
-    u8 *request;
+    StageContextRecord *context;
+    unk_D_800D0540 *request;
     StageLoader_SetupFrame();
-    context = (u8 *)(u32)D_800D0554;
-    request = (u8 *)&D_800D0540;
-    request[0] = *(s8 *)(context + 0x10);
-    request[1] = *(s8 *)(context + 0xC);
-    request[2] = *(s8 *)(context + 0xD);
-    request[3] = *(s8 *)(context + 0x16);
-    *(s32 *)((u8 *)&D_800D0540 + 0xC) = ((s32 *)(context + 0x18))[*(s8 *)(context + 0x16)];
+    context = (StageContextRecord *)(u32)D_800D0554;
+    request = (unk_D_800D0540 *)&D_800D0540;
+    request->unk_00 = context->type;
+    request->unk_01 = context->resolution;
+    request->unk_02 = context->mode;
+    request->unk_03 = context->currentImage;
+    request->unk_0C = context->images[context->currentImage];
     Gfx_GetDisplayListRange((void **)&D_800D0544, &D_800D0548);
-    (*(s8 *)((u8 *)(u32)D_800D0554 + 0x16))++;
-    if (*(s8 *)((u8 *)(u32)D_800D0554 + 0xE) == *(s8 *)((u8 *)(u32)D_800D0554 + 0x16)) {
-        *(s8 *)((u8 *)(u32)D_800D0554 + 0x16) = 0;
+    ((StageContextRecord *)(u32)D_800D0554)->currentImage++;
+    if (((StageContextRecord *)(u32)D_800D0554)->currentImage == ((StageContextRecord *)(u32)D_800D0554)->imageCount) {
+        ((StageContextRecord *)(u32)D_800D0554)->currentImage = 0;
     }
 }
 
 void func_80008188(void) {
-    typedef struct { s16 width, height; s16 left, right, top, bottom; } ClearFrameRect;
     BgStage_DrawFrame();
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_FILL);
     gDPSetRenderMode(D_800D0510++, G_RM_NOOP, G_RM_NOOP2);
     gDPSetAlphaCompare(D_800D0510++, G_AC_NONE);
-    gDPSetFillColor(D_800D0510++, *(u16 *)((u8 *)(u32)D_800D0554 + 0x14) | (*(u16 *)((u8 *)(u32)D_800D0554 + 0x14) << 16));
-    gDPFillRectangle(D_800D0510++, ((ClearFrameRect *)(u32)D_800D0554)->left, ((ClearFrameRect *)(u32)D_800D0554)->top, ((ClearFrameRect *)(u32)D_800D0554)->right, ((ClearFrameRect *)(u32)D_800D0554)->bottom);
+    gDPSetFillColor(D_800D0510++, (((StageContextRecord *)(u32)D_800D0554)->clearColor << 16) | ((StageContextRecord *)(u32)D_800D0554)->clearColor);
+    gDPFillRectangle(D_800D0510++, ((StageContextRecord *)(u32)D_800D0554)->left, ((StageContextRecord *)(u32)D_800D0554)->top, ((StageContextRecord *)(u32)D_800D0554)->right, ((StageContextRecord *)(u32)D_800D0554)->bottom);
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
 }
@@ -228,21 +227,22 @@ s32 func_80008494(void) {
 
 
 u8 StageContext_GetFadeMode(void) {
-    return ((u8 *)(u32)D_800D0554)[0x11];
+    return ((StageContextRecord *)(u32)D_800D0554)->fadeMode;
 }
 
 void StageContext_SaveAndSwitch(void *arg0) {
+    StageContextRecord *next = (StageContextRecord *)arg0;
     s8 temp_v0;
 
-    (*(u8 *)((u8 *)(arg0) + (0x11))) = (u8) (*(u8 *)((u8 *)(D_800D0554) + (0x11)));
-    (*(u8 *)((u8 *)(arg0) + (0x12))) = (u8) (*(u8 *)((u8 *)(D_800D0554) + (0x12)));
-    (*(u8 *)((u8 *)(arg0) + (0x13))) = (u8) (*(u8 *)((u8 *)(D_800D0554) + (0x13)));
-    (*(u16 *)((u8 *)(arg0) + (0x14))) = (u16) (*(u16 *)((u8 *)(D_800D0554) + (0x14)));
-    temp_v0 = (*(s8 *)((u8 *)(D_800D0554) + (0x16)));
-    if (temp_v0 < (*(s8 *)((u8 *)(arg0) + (0xE)))) {
-        (*(s8 *)((u8 *)(arg0) + (0x16))) = temp_v0;
+    next->fadeMode = ((StageContextRecord *)(u32)D_800D0554)->fadeMode;
+    next->duration = ((StageContextRecord *)(u32)D_800D0554)->duration;
+    next->progress = ((StageContextRecord *)(u32)D_800D0554)->progress;
+    next->clearColor = ((StageContextRecord *)(u32)D_800D0554)->clearColor;
+    temp_v0 = ((StageContextRecord *)(u32)D_800D0554)->currentImage;
+    if (temp_v0 < next->imageCount) {
+        next->currentImage = temp_v0;
     } else {
-        (*(s8 *)((u8 *)(arg0) + (0x16))) = 0;
+        next->currentImage = 0;
     }
     D_800D0554 = (s32) arg0;
 }
@@ -253,8 +253,8 @@ void func_80008514(s32 arg0) {
     func_8003539C();
     Display_QueueFramebufferRequest(0);
     Display_WaitForCompletion();
-    *(u8 *)((u8 *)(u32)D_800D0554 + 0x17) = func_80002014();
-    Display_ClearFramebufferLine(*(u16 *)((u8 *)(u32)arg0 + 0x14));
+    ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();
+    Display_ClearFramebufferLine(((StageContextRecord *)(u32)arg0)->clearColor);
     StageLoader_SwapDisplayListAndReset();
 }
 
@@ -265,7 +265,7 @@ void func_80008574(void) {
         func_8003539C();
         Display_QueueFramebufferRequest((s32)&D_800D0540);
         Display_WaitForCompletion();
-        *(u8 *)((u8 *)(u32)D_800D0554 + 0x17) = func_80002014();
+        ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();
         Display_WaitForFrames(2);
         D_800D0554 = 0;
     }
@@ -288,9 +288,9 @@ s32 func_80008648(void) {
     func_8003539C();
     Display_QueueFramebufferRequest((s32)&D_800D0540);
     Display_WaitForCompletion();
-    *(u8 *)((u8 *)(u32)D_800D0554 + 0x17) = func_80002014();
+    ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();
     StageLoader_SwapDisplayListAndReset();
-    return *(s8 *)((u8 *)(u32)D_800D0554 + 0x17);
+    return ((StageContextRecord *)(u32)D_800D0554)->status;
 }
 
 void func_800086A4(s32 frames) {
@@ -302,7 +302,7 @@ void func_800086A4(s32 frames) {
         func_8003539C();
         Display_QueueFramebufferRequest((s32)request);
         Display_WaitForCompletion();
-        ((u8 *)(u32)D_800D0554)[0x17] = func_80002014();
+        ((StageContextRecord *)(u32)D_800D0554)->status = func_80002014();
         StageLoader_SwapDisplayListAndReset();
     }
 }
@@ -311,12 +311,12 @@ s32 BgStage_RunUntilCondition(u32 frames, s32 (*callback)(s32)) {
     s32 result = 0;
     if (frames == 0) {
         do {
-            result = callback(((u8 *)(u32)D_800D0554)[0x11]);
+            result = callback(((StageContextRecord *)(u32)D_800D0554)->fadeMode);
             func_80008648();
         } while (result == 0);
     } else {
         while (frames-- > 0) {
-            result = callback(((u8 *)(u32)D_800D0554)[0x11]);
+            result = callback(((StageContextRecord *)(u32)D_800D0554)->fadeMode);
             func_80008648();
             if (result != 0) break;
         }
@@ -330,14 +330,14 @@ s32 BgStage_WaitForCondition(s32 (*callback)(s32), s32 opaqueFrames, s32 transpa
     s32 value;
     StageFade_StartFromOpaque(opaqueFrames);
     while (active) {
-        value = callback(((u8 *)(u32)D_800D0554)[0x11]);
+        value = callback(((StageContextRecord *)(u32)D_800D0554)->fadeMode);
         if (result == 0) {
             if (value != 0) {
                 result = value;
                 StageFade_StartFromTransparent(transparentFrames);
             }
         } else {
-            if (((u8 *)(u32)D_800D0554)[0x11] == 1) active = 0;
+            if (((StageContextRecord *)(u32)D_800D0554)->fadeMode == 1) active = 0;
         }
         func_80008648();
     }
@@ -346,15 +346,15 @@ s32 BgStage_WaitForCondition(s32 (*callback)(s32), s32 opaqueFrames, s32 transpa
 
 void StageContext_SetClearColor(u16 arg0) {
     if (D_800D0554 != 0) {
-        *(u16 *)((u8 *)(u32)D_800D0554 + 0x14) = arg0 | 1;
+        ((StageContextRecord *)(u32)D_800D0554)->clearColor = arg0 | 1;
         Display_ClearFramebufferLine(arg0);
     }
 }
 
 void BgStage_DrawFrame(void) {
-    u8 *context = (u8 *)(u32)D_800D0554;
+    StageContextRecord *context = (StageContextRecord *)(u32)D_800D0554;
     if (context != 0) {
-        GfxImage_SetRenderTarget(&D_800D0510, ((s32 *)(context + 0x18))[*(s8 *)(context + 0x16)]);
+        GfxImage_SetRenderTarget(&D_800D0510, context->images[context->currentImage]);
         gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
     }
 }
@@ -362,12 +362,12 @@ void BgStage_DrawFrame(void) {
 s32 StageContext_GetCurrentImage(void) {
     s32 result = 0;
     if (D_800D0554 != 0) {
-        Func80008944State *p = (Func80008944State *)(u32)D_800D0554;
-        result = *(s32 *)((u8 *)p + (p->index16 << 2) + 0x18);
+        StageContextRecord *p = (StageContextRecord *)(u32)D_800D0554;
+        result = p->images[p->currentImage];
     }
     return result;
 }
 
-s32 func_80008970(void) { s32 value = 0; if (D_800D0554 != 0) { value = *(s8 *)((u8 *)(u32)D_800D0554 + 0x17); } return value; }
+s32 func_80008970(void) { s32 value = 0; if (D_800D0554 != 0) { value = ((StageContextRecord *)(u32)D_800D0554)->status; } return value; }
 
-s32 StageContext_IsHighResolution(void) { extern s32 D_800D0554; s32 value = 0; if (D_800D0554 != 0) { value = ((s8 *)((u8 *)(u32)D_800D0554))[0xC] == 1; } return value; }
+s32 StageContext_IsHighResolution(void) { extern s32 D_800D0554; s32 value = 0; if (D_800D0554 != 0) { value = ((StageContextRecord *)(u32)D_800D0554)->resolution == 1; } return value; }

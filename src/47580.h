@@ -24,13 +24,6 @@ struct FontTableBlob { u8 bytes[1]; };
 struct PackedWord { s32 value; };
 #pragma pack(0)
 
-struct FontHeightState {
-    struct FontHeightRecord fonts[6];
-    u8 unk48[0x2C];
-    u8 fontStack[4];
-    u8 attributes[8];
-};
-
 struct FontQueuedItem {
     s16 x;
     s16 y;
@@ -41,7 +34,19 @@ struct FontQueuedItem {
 struct FontItemGroup {
     struct FontQueuedItem *head;
     u16 *asset;
-    u8 unk08[8];
+    void (*unk_08)(void *, void *);
+    s32 unk_0C;
+};
+
+struct FontHeightState {
+    /* 0x00 */ struct FontHeightRecord fonts[6];
+    /* 0x48 */ void *unk_48;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ struct FontItemGroup *unk_50;
+    /* 0x54 */ u32 unk_54[4];
+    /* 0x64 */ u32 unk_64[4];
+    /* 0x74 */ u8 fontStack[4];
+    /* 0x78 */ u8 attributes[8];
 };
 
 

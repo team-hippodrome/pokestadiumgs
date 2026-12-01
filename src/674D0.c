@@ -217,8 +217,8 @@ void func_80066D24(void) {
             Audio_SetModeBlocking(9, 0, 0);
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 1, context->unk_2C);
-                func_8006AC4C(*(s16 *)((u8 *)context->unk_2C + 0x88));
-                func_8006ACCC(*(s16 *)((u8 *)context->unk_2C + 0x8A));
+                func_8006AC4C(context->unk_2C->unk_88);
+                func_8006ACCC(context->unk_2C->unk_8A);
                 func_8006AE90(func_8006AD10(func_8006A3E0(), func_8006A424(), func_8006AC70()));
                 if ((func_8006A3E0() & 0xFF) == 2U) {
                     func_8006B0B8();
@@ -247,7 +247,7 @@ void func_80066D24(void) {
             sp2A4 = func_8006C644();
             if (sp2A4 != NULL) {
                 temp_s0 = Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 2, sp2A4);
-                func_8006B7D8(*(s16 *)(sp2A4 + 0x8C));
+                func_8006B7D8(((unk_func_800684F0_2C *)sp2A4)->unk_8C);
                 if (func_8006D268(0x102) != 0) {
                     state = 4;
                 } else {

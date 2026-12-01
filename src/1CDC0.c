@@ -48,7 +48,7 @@ s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
 
         case 0xFC: // Call.
             state->stack[depth = state->depth++] = state->pc;
-            state->pc = *(u8 **) (player + 0x18) + (u16) cmd_arg;
+            state->pc = ((SequencePlayer *)player)->seqData + (u16) cmd_arg;
             break;
 
         case 0xF8: // Loop start.
@@ -82,7 +82,7 @@ s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
             if ((cmd == 0xF5) && (state->value < 0)) {
                 break;
             }
-            state->pc = *(u8 **) (player + 0x18) + (u16) cmd_arg;
+            state->pc = ((SequencePlayer *)player)->seqData + (u16) cmd_arg;
             break;
 
         case 0xF2: // Relative branch if value < 0.
@@ -104,67 +104,63 @@ s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
 extern void func_8001A9E4(void *);
 // Same code as Majora's Mask AudioScript_InitSequenceChannel (src/audio/lib/seqplayer.c).
 void func_8001C404(s32 arg0) {
-    typedef struct {
-        u8 enabled:1; u8 finished:1; u8 stop_script:1; u8 muted:1;
-        u8 has_instrument:1; u8 stereo_headset_effects:1; u8 large_notes:1; u8 unused:1;
-    } ChannelFlags;
-    u8 *channel = (u8 *) arg0;
+    SequenceChannel *channel = (SequenceChannel *) arg0;
     s32 i;
 
-    if (channel == D_8011BE90 + 0x5F4C) {
+    if (channel == (SequenceChannel *)(D_8011BE90 + 0x5F4C)) {
         return;
     }
 
-    ((ChannelFlags *) channel)->enabled = 0;
-    ((ChannelFlags *) channel)->finished = 0;
-    ((ChannelFlags *) channel)->stop_script = 0;
-    ((ChannelFlags *) channel)->muted = 0;
-    ((ChannelFlags *) channel)->has_instrument = 0;
-    ((ChannelFlags *) channel)->stereo_headset_effects = 0;
-    *(s16 *) (channel + 0x2A) = 0;
-    ((ChannelFlags *) channel)->large_notes = 0;
-    channel[0x9] = 0;
-    channel[0xE0] = 0;
-    channel[0x1] = 0xFF;
-    channel[0x84] = 0;
-    channel[0xA] = 64;
-    channel[0xB] = 128;
-    channel[0x10] = 0xFF;
-    channel[0xD] = 0;
-    channel[0xE] = 0;
-    *(void **) (channel + 0x44) = NULL;
-    channel[0x8] = 0;
-    channel[0x4] = 0;
-    channel[0xC] = 0;
-    channel[0x5] = 3;
-    channel[0x6] = 1;
-    *(s16 *) (channel + 0x22) = 0;
-    *(u8 **) (channel + 0x8C) = D_8008F1B4;
-    channel[0x88] = 240;
-    channel[0x89] = 0;
-    *(u16 *) (channel + 0x18) = 0x800;
-    *(u16 *) (channel + 0x14) = 0x800;
-    *(u16 *) (channel + 0x1A) = 0;
-    *(u16 *) (channel + 0x16) = 0;
-    *(u16 *) (channel + 0x1C) = 0;
-    *(u16 *) (channel + 0x1E) = 0;
-    *(u16 *) (channel + 0x20) = 0;
-    *(void **) (channel + 0xDC) = NULL;
-    *(u16 *) (channel + 0x24) = 0;
-    channel[0xF] = 0;
-    *(f32 *) (channel + 0x30) = 1.0f;
-    *(f32 *) (channel + 0x2C) = 1.0f;
-    *(f32 *) (channel + 0x3C) = 1.0f;
+    channel->enabled = 0;
+    channel->finished = 0;
+    channel->stopScript = 0;
+    channel->muted = 0;
+    channel->hasInstrument = 0;
+    channel->stereoHeadsetEffects = 0;
+    channel->transposition = 0;
+    channel->largeNotes = 0;
+    channel->bookOffset = 0;
+    channel->stereoData.asByte = 0;
+    channel->changes.asByte = 0xFF;
+    channel->scriptState.depth = 0;
+    channel->newPan = 64;
+    channel->panChannelWeight = 128;
+    channel->surroundEffectIndex = 0xFF;
+    channel->velocityRandomVariance = 0;
+    channel->gateTimeRandomVariance = 0;
+    channel->noteUnused = NULL;
+    channel->reverbIndex = 0;
+    channel->targetReverbVol = 0;
+    channel->gain = 0;
+    channel->notePriority = 3;
+    channel->someOtherPriority = 1;
+    channel->delay = 0;
+    channel->adsr.envelope = D_8008F1B4;
+    channel->adsr.decayIndex = 240;
+    channel->adsr.sustain = 0;
+    channel->vibrato.vibratoRateTarget = 0x800;
+    channel->vibrato.vibratoRateStart = 0x800;
+    channel->vibrato.vibratoDepthTarget = 0;
+    channel->vibrato.vibratoDepthStart = 0;
+    channel->vibrato.vibratoRateChangeDelay = 0;
+    channel->vibrato.vibratoDepthChangeDelay = 0;
+    channel->vibrato.vibratoDelay = 0;
+    channel->filter = NULL;
+    channel->combFilterGain = 0;
+    channel->combFilterSize = 0;
+    channel->volume = 1.0f;
+    channel->volumeScale = 1.0f;
+    channel->freqScale = 1.0f;
 
     for (i = 0; i < 8; i++) {
-        ((s8 *) (channel + 0xD0))[i] = -1;
+        channel->seqScriptIO[i] = -1;
     }
 
-    ((ChannelFlags *) channel)->unused = 0;
-    func_8001A9E4(channel + 0x90);
-    *(s32 *) (channel + 0xE4) = 0;
-    *(s32 *) (channel + 0xE8) = 0;
-    *(void **) (channel + 0xD8) = NULL;
+    channel->unused = 0;
+    func_8001A9E4(&channel->notePool);
+    channel->startSamplePos = 0;
+    channel->unk_E0 = 0;
+    channel->sfxState = NULL;
 }
 
 extern void func_8001A994(void *);
@@ -247,12 +243,12 @@ void AudioLayer_Disable(AudioLayerDisablePrefix *layer) {
 }
 
 void func_8001C744(void *arg0, s32 arg1) {
-    s32 temp_a2;
-    temp_a2 = *(s32 *)((u8 *)arg0 + (arg1 << 2) + 0x54);
-    if (temp_a2 != 0) {
-        func_8001CB1C(D_80121EF4, (void *)(u32)(temp_a2 + 0x80));
-        AudioLayer_Disable(temp_a2);
-        *(s32 *)((u8 *)arg0 + (arg1 << 2) + 0x54) = 0;
+    SequenceLayer *temp_a2;
+    temp_a2 = ((SequenceChannel *)arg0)->layers[arg1];
+    if (temp_a2 != NULL) {
+        func_8001CB1C(D_80121EF4, &temp_a2->listItem);
+        AudioLayer_Disable((AudioLayerDisablePrefix *)temp_a2);
+        ((SequenceChannel *)arg0)->layers[arg1] = NULL;
     }
 }
 
@@ -260,52 +256,53 @@ void func_8001C744();
 void func_8001AAD8();
 void func_8001C794(s32 arg0)
 {
-  u32 new_var;
+  SequenceChannel *channel;
   s32 i;
+  channel = (SequenceChannel *)arg0;
   i = 0;
-  *((u8 *) ((u32) arg0)) = (u8) (((*((u8 *) (new_var = (u32) arg0))) & 0xFFFFu) | 0x40);
+  channel->finished = 1;
   do
   {
-    func_8001C744((void *) ((u32) arg0), i);
+    func_8001C744(channel, i);
     i++;
   }
   while (i != 6);
-  func_8001AAD8((void *) ((u32) (arg0 + 0x90)));
-  *((u8 *) ((u32) ((arg0 & 0xFFFFFFFFFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu))) = (u8) ((*((u8 *) ((u32) arg0))) & 0xFF7F);
+  func_8001AAD8(&channel->notePool);
+  channel->enabled = 0;
 }
 
 void func_8001C804(void *arg0, u16 arg1) {
     s32 i;
-    u8 *dst;
+    SequenceChannel *dst;
 
     i = 0;
     do {
         if (arg1 & 1) {
-            dst = *(u8 **)((u8 *)arg0 + (i * 4) + 0x38);
-            dst[7] = *((u8 *)arg0 + 5);
-            dst[3] = *((u8 *)arg0 + 3);
-            dst[2] = *((u8 *)arg0 + 2);
+            dst = ((SequencePlayer *)arg0)->channels[i];
+            dst->fontId = ((SequencePlayer *)arg0)->defaultFont;
+            dst->muteFlags = ((SequencePlayer *)arg0)->muteFlags;
+            dst->noteAllocPolicy = ((SequencePlayer *)arg0)->noteAllocPolicy;
         }
         arg1 = (arg1 >> 1) & 0xFFFF;
         if (arg1 & 1) {
-            dst = *(u8 **)((u8 *)arg0 + (i * 4) + 0x3C);
-            dst[7] = *((u8 *)arg0 + 5);
-            dst[3] = *((u8 *)arg0 + 3);
-            dst[2] = *((u8 *)arg0 + 2);
+            dst = ((SequencePlayer *)arg0)->channels[i + 1];
+            dst->fontId = ((SequencePlayer *)arg0)->defaultFont;
+            dst->muteFlags = ((SequencePlayer *)arg0)->muteFlags;
+            dst->noteAllocPolicy = ((SequencePlayer *)arg0)->noteAllocPolicy;
         }
         arg1 = (arg1 >> 1) & 0xFFFF;
         if (arg1 & 1) {
-            dst = *(u8 **)((u8 *)arg0 + (i * 4) + 0x40);
-            dst[7] = *((u8 *)arg0 + 5);
-            dst[3] = *((u8 *)arg0 + 3);
-            dst[2] = *((u8 *)arg0 + 2);
+            dst = ((SequencePlayer *)arg0)->channels[i + 2];
+            dst->fontId = ((SequencePlayer *)arg0)->defaultFont;
+            dst->muteFlags = ((SequencePlayer *)arg0)->muteFlags;
+            dst->noteAllocPolicy = ((SequencePlayer *)arg0)->noteAllocPolicy;
         }
         arg1 = (arg1 >> 1) & 0xFFFF;
         if (arg1 & 1) {
-            dst = *(u8 **)((u8 *)arg0 + (i * 4) + 0x44);
-            dst[7] = *((u8 *)arg0 + 5);
-            dst[3] = *((u8 *)arg0 + 3);
-            dst[2] = *((u8 *)arg0 + 2);
+            dst = ((SequencePlayer *)arg0)->channels[i + 3];
+            dst->fontId = ((SequencePlayer *)arg0)->defaultFont;
+            dst->muteFlags = ((SequencePlayer *)arg0)->muteFlags;
+            dst->noteAllocPolicy = ((SequencePlayer *)arg0)->noteAllocPolicy;
         }
         i += 4;
         arg1 = (arg1 >> 1) & 0xFFFF;
@@ -316,37 +313,36 @@ extern AudioChannelPrefix D_80121DDC;
 void func_8001C8FC(void *arg0, s32 arg1)
 {
   s32 i;
-  u8 *entry;
+  SequencePlayer *entry;
   s32 value;
   s32 different;
   i = ((s32) ((u32) (&D_80121DDC))) * 0;
-  entry = (u8 *) arg0;
+  entry = (SequencePlayer *) arg0;
   do
   {
-    value = *((s32 *) (entry + 0x38));
+    value = (s32) entry->channels[0];
     different = value != ((s32) ((u32) (&D_80121DDC)));
     if (different == 1)
     {
       func_8001C794(value);
     }
     i += 4;
-    entry += 4;
+    entry = (SequencePlayer *)((u8 *)entry + 4);
   }
   while (i != 0x40);
 }
 
 void AudioChannel_StartScript(u8 *player, u8 index, u8 *script) {
-    typedef struct { u8 enabled:1; u8 finished:1; u8 low:6; } ChannelFlags;
-    u8 *channel;
+    SequenceChannel *channel;
     s32 i;
-    channel = ((u8 **)(player + 0x38))[index];
-    channel[0x84] = 0;
-    *(u8 **)(channel + 0x6C) = script;
-    ((ChannelFlags *)channel)->enabled = 1;
-    ((ChannelFlags *)channel)->finished = 0;
-    *(s16 *)(channel + 0x22) = 0;
+    channel = ((SequencePlayer *)player)->channels[index];
+    channel->scriptState.depth = 0;
+    channel->scriptState.pc = script;
+    channel->enabled = 1;
+    channel->finished = 0;
+    channel->delay = 0;
     for (i = 0; i != 6; i++) {
-        if (*(u8 **)(channel + 0x54 + i * 4) != NULL) { func_8001C744(channel, i); }
+        if (channel->layers[i] != NULL) { func_8001C744(channel, i); }
     }
 }
 
@@ -366,7 +362,7 @@ void AudioSequence_Disable(u8 *player) {
     s32 was_finished;
     was_finished = ((*(u32 *)player << 1) >> 31);
     func_8001C8FC(player, 0xFFFF);
-    AudioNotePool_Clear(player + 0x9C);
+    AudioNotePool_Clear(&((SequencePlayer *)player)->notePool);
     if ((*(u32 *)player >> 31) != 0) {
         ((PlayerFlags *)player)->enabled = 0;
         ((PlayerFlags *)player)->finished = 1;
@@ -375,47 +371,50 @@ void AudioSequence_Disable(u8 *player) {
             func_800142F8(player[5], 4);
             if (was_finished) { func_800102BC(player[5]); }
         }
-        if (player[5] == *(s16 *)(D_8011BE90 + 0x2FC2)) {
-            *(s32 *)(D_8011BE90 + 0x2FA4) = 1;
-        } else if (player[5] == *(s16 *)(D_8011BE90 + 0x2FCE)) {
-            *(s32 *)(D_8011BE90 + 0x2FA4) = 0;
+        if (((AudioContext *)D_8011BE90)->s.unk_2FC2 == ((SequencePlayer *)player)->defaultFont) {
+            ((AudioContext *)D_8011BE90)->s.unk_2FA4 = 1;
+        } else if (((AudioContext *)D_8011BE90)->s.unk_2FCE == ((SequencePlayer *)player)->defaultFont) {
+            ((AudioContext *)D_8011BE90)->s.unk_2FA4 = 0;
         }
     }
 }
 
 void func_8001CB1C(void *arg0, void *arg1)
 {
-  if ((*((void **) (((u8 *) arg1) + 0))) == 0)
+  AudioListItem *list = arg0;
+  AudioListItem *item = arg1;
+  if (item->prev == NULL)
   {
-    *((void **) (((u8 *) (*((void **) (((u8 *) arg0) + 0)))) + 4)) = arg1;
-    *((void **) (((u8 *) arg1) + 0)) = *((void **) (((u8 *) arg0) + 0));
-    *((void **) (((u8 *) arg1) + 4)) = arg0;
-    *((void **) (((u8 *) arg0) + 0)) = arg1;
-    *((s32 *) (((u8 *) arg0) + 8)) = (*((s32 *) (((u8 *) arg0) + 8))) + 1;
-    *((s32 *) (((u8 *) arg1) + 0xC)) = *((s32 *) (((u8 *) arg0) + 0xC));
+    list->prev->next = item;
+    item->prev = list->prev;
+    item->next = list;
+    list->prev = item;
+    list->value = (void *)((s32)list->value + 1);
+    item->pool = list->pool;
   }
 }
 
 s32 func_8001CB5C(void *arg0) {
-    void *node = *(void **)arg0;
-    if (node == arg0) return 0;
-    *(void **)((u8 *)*(void **)node + 4) = arg0;
-    *(void **)arg0 = *(void **)node;
-    *(void **)node = NULL;
-    *(s32 *)((u8 *)arg0 + 8) = *(s32 *)((u8 *)arg0 + 8) - 1;
-    return *(s32 *)((u8 *)node + 8);
+    AudioListItem *list = arg0;
+    AudioListItem *node = list->prev;
+    if (node == list) return 0;
+    node->prev->next = list;
+    list->prev = node->prev;
+    node->prev = NULL;
+    list->value = (void *)((s32)list->value - 1);
+    return (s32)node->value;
 }
 
 void AudioLayerPool_Init(void) {
     s32 i;
-    *(u8 **)(D_8011BE90 + 0x6064) = D_80121EF4;
-    *(u8 **)(D_8011BE90 + 0x6068) = D_80121EF4;
-    *(s32 *)(D_8011BE90 + 0x606C) = 0;
-    *(void **)(D_8011BE90 + 0x6070) = NULL;
+    ((AudioContext *)D_8011BE90)->s.unk_6064 = D_80121EF4;
+    ((AudioContext *)D_8011BE90)->s.unk_6068 = D_80121EF4;
+    ((AudioContext *)D_8011BE90)->s.unk_606C = 0;
+    ((AudioContext *)D_8011BE90)->s.unk_6070 = NULL;
     i = 0;
     do {
-        *(u8 **)(D_8011BE90 + 0x3BD4 + i * 144) = D_8011F9DC + i * 144;
-        *(void **)(D_8011BE90 + 0x3BCC + i * 144) = NULL;
+        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].listItem.value = D_8011F9DC + i * 144;
+        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].listItem.prev = NULL;
         func_8001CB1C(D_80121EF4, D_8011FA5C + i * 144);
         i += 1;
     } while (i != 64);
@@ -510,19 +509,19 @@ s32 func_8001CE70(SequenceLayer *layer, s32 sameSound) {
     }
 
     if ((layer->continuousNotes == 1) && (layer->note != NULL) && layer->bit3 && (sameSound == 1U) &&
-        (*(void **)(layer->note + 0x44) == layer)) {
+        (((unk_func_8001CE70 *)layer->note)->unk_44 == layer)) {
         // OoT reinitializes a synthetic wave here; GS has no such call.
     } else {
         if (sameSound == 0) {
             func_8001A994(layer);
         }
         layer->note = AudioVoice_AcquireForRequest((u8 *)layer);
-        if ((layer->note != NULL) && (*(void **)(layer->note + 0x44) == layer)) {
+        if ((layer->note != NULL) && (((unk_func_8001CE70 *)layer->note)->unk_44 == layer)) {
             AudioVibrato_Init(layer->note);
         }
     }
 
-    if ((layer->note != NULL) && (*(void **)(layer->note + 0x44) == layer)) {
+    if ((layer->note != NULL) && (((unk_func_8001CE70 *)layer->note)->unk_44 == layer)) {
         note = layer->note;
         func_8001BDF0(note);
     }
@@ -536,9 +535,9 @@ s32 func_8001CF5C(void *arg0) {
         u8 bit3:1; u8 ignore_drum_pan:1; u8 bit1:1; u8 bit0:1;
     } LayerFlags;
     u8 *layer = arg0;
-    u8 *channel = *(u8 **) (layer + 0x60);
-    u8 **state = (u8 **) (layer + 0x64);
-    u8 *player = *(u8 **) (channel + 0x50);
+    SequenceChannel *channel = ((SequenceLayer *)layer)->channel;
+    u8 **state = &((SequenceLayer *)layer)->scriptState.pc;
+    SequencePlayer *player = channel->seqPlayer;
     u8 cmd;
     u8 cmd_arg8;
     u16 cmd_arg16;
@@ -555,7 +554,7 @@ s32 func_8001CF5C(void *arg0) {
         // Control-flow commands.
         if (cmd >= 0xF2) {
             // func_8001C1C0 already masks its result to 16 bits.
-            if (func_8001C228(player, (AudioScriptState *) state, cmd, func_8001C1C0(state, cmd)) == 0) {
+            if (func_8001C228((u8 *)player, (AudioScriptState *) state, cmd, func_8001C1C0(state, cmd)) == 0) {
                 continue;
             }
             AudioLayer_Disable((AudioLayerDisablePrefix *) layer);
@@ -567,9 +566,9 @@ s32 func_8001CF5C(void *arg0) {
             case 0xCA: // Set pan.
                 cmd_arg8 = *((*state)++);
                 if (cmd == 0xC1) {
-                    *(f32 *) (layer + 0x4C) = (cmd_arg8 * cmd_arg8) / (127.0f * 127.0f);
+                    ((SequenceLayer *)layer)->velocitySquare = (cmd_arg8 * cmd_arg8) / (127.0f * 127.0f);
                 } else {
-                    layer[0x6] = cmd_arg8;
+                    ((SequenceLayer *)layer)->pan = cmd_arg8;
                 }
                 break;
 
@@ -577,9 +576,9 @@ s32 func_8001CF5C(void *arg0) {
             case 0xC2: // Set transposition in semitones.
                 cmd_arg8 = *((*state)++);
                 if (cmd == 0xC9) {
-                    layer[0x3] = cmd_arg8;
+                    ((SequenceLayer *)layer)->gateTime = cmd_arg8;
                 } else {
-                    *(s16 *) (layer + 0x22) = cmd_arg8;
+                    ((SequenceLayer *)layer)->transposition = cmd_arg8;
                 }
                 break;
 
@@ -596,65 +595,65 @@ s32 func_8001CF5C(void *arg0) {
 
             case 0xC3: // Set short-note default delay.
                 cmd_arg16 = func_8001CC88(state);
-                *(s16 *) (layer + 0x24) = cmd_arg16;
+                ((SequenceLayer *)layer)->shortNoteDefaultDelay = cmd_arg16;
                 break;
 
             case 0xC6: // Set instrument.
                 cmd = func_8001CC3C(state);
                 if (cmd >= 0x7E) {
                     if (cmd == 0x7E) {
-                        layer[0x2] = 1;
+                        ((SequenceLayer *)layer)->instOrWave = 1;
                     } else if (cmd == 0x7F) {
-                        layer[0x2] = 0;
+                        ((SequenceLayer *)layer)->instOrWave = 0;
                     } else {
-                        layer[0x2] = cmd;
-                        *(u8 **) (layer + 0x58) = NULL;
+                        ((SequenceLayer *)layer)->instOrWave = cmd;
+                        ((SequenceLayer *)layer)->instrument = NULL;
                     }
 
                     if (cmd == 0xFF) {
-                        layer[0x28] = 0;
+                        ((SequenceLayer *)layer)->adsr.decayIndex = 0;
                     }
                 } else {
-                    if ((layer[0x2] = AudioChannel_ResolveInstrument(channel, cmd, (u8 **) (layer + 0x58),
-                                                                     layer + 0x28)) == 0) {
-                        layer[0x2] = 0xFF;
+                    if ((((SequenceLayer *)layer)->instOrWave = AudioChannel_ResolveInstrument((u8 *)channel, cmd, &((SequenceLayer *)layer)->instrument,
+                                                                     (u8 *)&((SequenceLayer *)layer)->adsr)) == 0) {
+                        ((SequenceLayer *)layer)->instOrWave = 0xFF;
                     }
                 }
                 break;
 
             case 0xC7: // Enable portamento.
-                layer[0x30] = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->portamento.mode = func_8001CC3C(state);
 
                 cmd = func_8001CC3C(state);
-                cmd += *(s16 *) (channel + 0x2A);
-                cmd += *(s16 *) (layer + 0x22);
-                cmd += *(s16 *) (player + 0xE);
+                cmd += channel->transposition;
+                cmd += ((SequenceLayer *)layer)->transposition;
+                cmd += player->transposition;
 
                 if (cmd >= 0x80) {
                     cmd = 0;
                 }
 
-                layer[0x5] = cmd;
+                ((SequenceLayer *)layer)->portamentoTargetNote = cmd;
 
                 // Bit 7 of the portamento mode selects a u8 time instead of a compressed u16.
-                if (layer[0x30] & 0x80) {
-                    *(s16 *) (layer + 0x20) = *((*state)++);
+                if (((SequenceLayer *)layer)->portamento.mode & 0x80) {
+                    ((SequenceLayer *)layer)->portamentoTime = *((*state)++);
                     break;
                 }
 
                 cmd_arg16 = func_8001CC88(state);
-                *(s16 *) (layer + 0x20) = cmd_arg16;
+                ((SequenceLayer *)layer)->portamentoTime = cmd_arg16;
                 break;
 
             case 0xC8: // Disable portamento.
-                layer[0x30] = 0;
+                ((SequenceLayer *)layer)->portamento.mode = 0;
                 break;
 
             case 0xCB: // Set envelope, then fall through to set the release rate.
                 cmd_arg16 = func_8001CC50(state);
-                *(u8 **) (layer + 0x2C) = *(u8 **) (player + 0x18) + cmd_arg16;
+                ((SequenceLayer *)layer)->adsr.envelope = player->seqData + cmd_arg16;
             case 0xCF: // Set release rate.
-                layer[0x28] = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->adsr.decayIndex = func_8001CC3C(state);
                 break;
 
             case 0xCC: // Ignore drum pan.
@@ -662,32 +661,32 @@ s32 func_8001CF5C(void *arg0) {
                 break;
 
             case 0xCD: // Set stereo effects.
-                layer[0x1] = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->stereoData.asByte = func_8001CC3C(state);
                 break;
 
             case 0xCE: // Bend pitch.
                 cmd_arg8 = func_8001CC3C(state);
-                *(f32 *) (layer + 0x44) = D_8008EB94[(u8) (cmd_arg8 + 0x80)];
+                ((SequenceLayer *)layer)->bend = D_8008EB94[(u8) (cmd_arg8 + 0x80)];
                 break;
 
             case 0xF0:
                 cmd_arg16 = func_8001CC50(state);
-                *(u16 *) (layer + 0xA) &= (cmd_arg16 ^ 0xFFFF);
+                ((SequenceLayer *)layer)->unk_0A &= (cmd_arg16 ^ 0xFFFF);
                 break;
 
             case 0xF1:
-                layer[0x8] = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->surroundEffectIndex = func_8001CC3C(state);
                 break;
 
             default:
                 switch (cmd & 0xF0) {
                     case 0xD0: // Set short-note velocity from the player's table.
-                        velocity = (*(u8 **) (player + 0x94))[cmd & 0xF];
-                        *(f32 *) (layer + 0x4C) = (velocity * velocity) / (127.0f * 127.0f);
+                        velocity = player->shortNoteVelocityTable[cmd & 0xF];
+                        ((SequenceLayer *)layer)->velocitySquare = (velocity * velocity) / (127.0f * 127.0f);
                         break;
 
                     case 0xE0: // Set short-note gate time from the player's table.
-                        layer[0x3] = (*(u8 **) (player + 0x98))[cmd & 0xF];
+                        ((SequenceLayer *)layer)->gateTime = player->shortNoteGateTimeTable[cmd & 0xF];
                         break;
                 }
                 break;
@@ -1049,37 +1048,36 @@ void func_8001DE58(u8 *arg0, u8 arg1) {
 
 u8 AudioChannel_ResolveInstrument(u8 *channel, u8 program, u8 **out_instrument, u8 *adsr) {
     u8 *instrument;
-    instrument = (u8 *)func_8001A308(channel[7], program);
+    instrument = (u8 *)func_8001A308(((SequenceChannel *)channel)->fontId, program);
     if (instrument == NULL) { *out_instrument = NULL; return 0; }
-    *(u32 *)(adsr + 4) = *(u32 *)(instrument + 4);
-    adsr[0] = instrument[3];
+    ((AdsrSettings *)adsr)->envelope = ((unk_func_8001DEB0 *)instrument)->unk_04;
+    ((AdsrSettings *)adsr)->decayIndex = ((unk_func_8001DEB0 *)instrument)->unk_03;
     *out_instrument = instrument;
     program += 2;
     return program;
 }
 
 void AudioChannel_SetProgram(u8 *channel, u8 program) {
-    typedef struct { u8 high:4; u8 has_instrument:1; u8 low:3; } ChannelFlags;
     if (program >= 0x80) {
-        *(s16 *)(channel + 0x28) = program;
-        *(u32 *)(channel + 0x4C) = 0;
+        ((SequenceChannel *)channel)->instOrWave = program;
+        ((SequenceChannel *)channel)->instrument = NULL;
     } else if (program == 0x7F) {
-        *(s16 *)(channel + 0x28) = 0;
-        *(u32 *)(channel + 0x4C) = 1;
+        ((SequenceChannel *)channel)->instOrWave = 0;
+        ((SequenceChannel *)channel)->instrument = (u8 *)1;
     } else if (program == 126) {
-        *(s16 *)(channel + 0x28) = 1;
-        *(u32 *)(channel + 0x4C) = 2;
+        ((SequenceChannel *)channel)->instOrWave = 1;
+        ((SequenceChannel *)channel)->instrument = (u8 *)2;
     } else {
-        if ((*(s16 *)(channel + 0x28) = AudioChannel_ResolveInstrument(channel, program, (u8 **)(channel + 0x4C), channel + 0x88)) == 0) { ((ChannelFlags *)channel)->has_instrument = 0; goto done; }
+        if ((((SequenceChannel *)channel)->instOrWave = AudioChannel_ResolveInstrument(channel, program, &((SequenceChannel *)channel)->instrument, (u8 *)&((SequenceChannel *)channel)->adsr)) == 0) { ((SequenceChannel *)channel)->hasInstrument = 0; goto done; }
     }
-    ((ChannelFlags *)channel)->has_instrument = 1;
+    ((SequenceChannel *)channel)->hasInstrument = 1;
 done:
     return;
 }
 
 void func_8001DFD0(void *arg0, u8 arg1) {
     s32 value = arg1;
-    *(f32 *)((u8 *)arg0 + 0x30) = (f32)value / 127.0f;
+    ((SequenceChannel *)arg0)->volume = (f32)value / 127.0f;
 }
 
 extern void ResourcePool_AcquireEntries(void *pool, s32 count);
@@ -1748,17 +1746,17 @@ void func_8001ED64(SequencePlayer *seq_player) {
     seq_player->scriptCounter++;
 
     tempo_change = seq_player->tempo + seq_player->tempoChange;
-    if (tempo_change > *(s16 *)(D_8011BE90 + 0x2C2C)) {
-        tempo_change = *(s16 *)(D_8011BE90 + 0x2C2C);
+    if (tempo_change > ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative) {
+        tempo_change = ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative;
     }
 
     seq_player->tempoAcc += tempo_change;
 
-    if (seq_player->tempoAcc < *(s16 *)(D_8011BE90 + 0x2C2C)) {
+    if (seq_player->tempoAcc < ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative) {
         return;
     }
 
-    seq_player->tempoAcc -= (u16)*(s16 *)(D_8011BE90 + 0x2C2C);
+    seq_player->tempoAcc -= (u16)((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative;
     seq_player->unk_16++;
 
     if (seq_player->stopScript == TRUE) {
@@ -1811,8 +1809,8 @@ void func_8001ED64(SequencePlayer *seq_player) {
 
                     case 0xDD: // Set tempo in beats per minute.
                         seq_player->tempo = func_8001CC3C(&seq_script->pc) * 48;
-                        if (seq_player->tempo > *(s16 *)(D_8011BE90 + 0x2C2C)) {
-                            seq_player->tempo = *(s16 *)(D_8011BE90 + 0x2C2C);
+                        if (seq_player->tempo > ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative) {
+                            seq_player->tempo = ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative;
                         }
 
                         if ((s16)seq_player->tempo <= 0) {
@@ -2062,8 +2060,8 @@ void func_8001ED64(SequencePlayer *seq_player) {
 void Audio_UpdateSequencesAndNotes(s32 update_index) {
     u32 i;
     u8 *sequence;
-    *(u32 *)(D_8011BE90 + 0x6060) = *(u32 *)(D_8011BE90 + 0x2C28) * (*(s16 *)(D_8011BE90 + 0x2BE8) - update_index - 1);
-    for (i = 0; i < *(s16 *)(D_8011BE90 + 0x2BF0); i++) {
+    ((AudioContext *)D_8011BE90)->s.unk_6060 = (((AudioContext *)D_8011BE90)->s.updatesPerFrame - update_index - 1) * (u32)((AudioContext *)D_8011BE90)->s.numNotes;
+    for (i = 0; i < ((AudioContext *)D_8011BE90)->s.numSequencePlayers; i++) {
         sequence = D_8011BE90 + i * 352 + 0x346C;
         if ((*(u32 *)sequence >> 31) == 1) {
             func_8001ED64(sequence);
@@ -2079,47 +2077,47 @@ extern void func_8001B8D0(void *);
 void func_8001F7A0(void *arg0) {
     s32 temp_t8;
 
-    if (*(s32 *)((u8 *)arg0 + 0xDC) > 0) {
+    if (((SequencePlayer *)arg0)->skipTicks > 0) {
         do {
             func_8001ED64(arg0);
             func_8001B8D0(arg0);
-            temp_t8 = --(*(s32 *)((u8 *)arg0 + 0xDC));
+            temp_t8 = --(((SequencePlayer *)arg0)->skipTicks);
         } while (temp_t8 > 0);
     }
 }
 
 void func_8001F7F0(void *arg0) {
-    u8 *var_s1;
+    SequencePlayer *player;
     s32 var_s0;
 
     AudioSequence_Disable((u8 *)arg0);
-    var_s1 = (u8 *)arg0;
+    player = (SequencePlayer *)arg0;
     var_s0 = 0;
-    var_s1 = var_s1;
+    player = player;
 
-    *(u8 *)(var_s1 + 0) = *(u8 *)(var_s1 + 0) & 0xFFFD;
-    *(u16 *)(var_s1 + 0x10) = 0;
-    *(u8 *)(var_s1 + 1) = 1;
-    *(u16 *)(var_s1 + 0x12) = 0;
-    *(u16 *)(var_s1 + 0x14) = 0;
-    *(u16 *)(var_s1 + 0xA) = 0;
-    *(u16 *)(var_s1 + 8) = 0x1680;
-    *(u16 *)(var_s1 + 0xC) = 0;
-    *(u16 *)(var_s1 + 0xE) = 0;
-    *(u8 *)(var_s1 + 2) = 0;
-    *(u32 *)(var_s1 + 0x94) = (u32)D_8008F194;
-    *(u32 *)(var_s1 + 0x98) = (u32)D_8008F1A4;
-    *(u32 *)(var_s1 + 0xE0) = 0;
-    *(u16 *)(var_s1 + 0x16) = 0;
-    *(f32 *)(var_s1 + 0x1C) = 1.0f;
-    *(f32 *)(var_s1 + 0x20) = 0.0f;
-    *(f32 *)(var_s1 + 0x24) = 0.0f;
-    *(f32 *)(var_s1 + 0x28) = 0.5f;
+    player->stopScript = 0;
+    player->delay = 0;
+    player->state = 1;
+    player->fadeTimer = 0;
+    player->storedFadeTimer = 0;
+    player->tempoAcc = 0;
+    player->tempo = 0x1680;
+    player->tempoChange = 0;
+    player->transposition = 0;
+    player->noteAllocPolicy = 0;
+    player->shortNoteVelocityTable = D_8008F194;
+    player->shortNoteGateTimeTable = D_8008F1A4;
+    player->scriptCounter = 0;
+    player->unk_16 = 0;
+    player->fadeVolume = 1.0f;
+    player->fadeVelocity = 0.0f;
+    player->volume = 0.0f;
+    player->muteVolumeScale = 0.5f;
 
     do {
-        func_8001C404(*(s32 *)(var_s1 + 0x38));
+        func_8001C404((s32)player->channels[0]);
         var_s0 += 4;
-        var_s1 += 4;
+        player = (SequencePlayer *)((u8 *)player + 4);
     } while (var_s0 != 0x40);
 }
 
@@ -2153,24 +2151,25 @@ void AudioSequence_AllocateChannels(s32 player_index) {
 extern void func_8001A9E4(void *);
 extern AudioChannelPrefix D_80121DDC;
 void func_8001F9B0(void *arg0) {
+    SequencePlayer *player = (SequencePlayer *)arg0;
     s32 i;
     s32 j;
     for (i = 0; i != 16; i++) {
-        *(u8 **)((u8 *)arg0 + 0x38 + i * 4) = (u8 *)&D_80121DDC;
+        player->channels[i] = (SequenceChannel *)&D_80121DDC;
     }
-    *(u8 *)arg0 &= 0xFF7F;
-    *(u8 *)arg0 &= 0xDF;
-    *(u8 *)arg0 &= 0xF7;
-    *(u8 *)arg0 &= 0xEF;
-    *(u8 *)arg0 &= 0xFE;
+    player->enabled = 0;
+    player->muted = 0;
+    player->fontDmaInProgress = 0;
+    player->seqDmaInProgress = 0;
+    player->applyBend = 0;
     for (j = 0; j != 8; j++) {
-        *((s8 *)arg0 + 0x158 + j) = -1;
+        player->seqScriptIO[j] = -1;
     }
-    *((u8 *)arg0 + 3) = 0x60;
-    *(f32 *)((u8 *)arg0 + 0x2C) = 1.0f;
-    *(f32 *)((u8 *)arg0 + 0x34) = 1.0f;
-    func_8001A9E4((u8 *)arg0 + 0x9C);
-    func_8001F7F0(arg0);
+    player->muteFlags = 0x60;
+    player->fadeVolumeScale = 1.0f;
+    player->bend = 1.0f;
+    func_8001A9E4(&player->notePool);
+    func_8001F7F0(player);
 }
 
 /* mkdraft:func_8001FA80 begin */
@@ -2189,11 +2188,11 @@ void func_8001FA80(void) {
 
     AudioLayerPool_Init();
     for (i = 0; i < 64; i++) {
-        *(u8 **)(D_8011BE90 + i * 0x90 + 0x3B4C + 0x60) = NULL;
-        *(u8 *)(D_8011BE90 + i * 0x90 + 0x3B4C) &= 0xFF7F;
+        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].channel = NULL;
+        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].enabled = 0;
     }
     for (i = 0, player = (SequencePlayer *)D_8011F2FC; i < 5; i++) {
-        *(u8 **)(D_8011BE90 + i * 4 + 0x604C) = (u8 *)player;
+        ((AudioContext *)D_8011BE90)->s.seqPlayers[i] = player;
         func_8001F9B0(player);
         player = (SequencePlayer *)((u8 *)player + 0x160);
     }

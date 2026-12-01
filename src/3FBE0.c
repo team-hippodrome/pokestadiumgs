@@ -15,45 +15,53 @@ void func_8003F018(s32 arg0) {
 }
 
 void func_8003F03C(s32 arg0, void *arg1) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)(u32)arg0;
+
     GeoNode_CreateModelPart(NULL, (void *) arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
     func_80038F8C(arg1, (void *) arg0);
-    (*(u8 *)((u8 *)(arg0) + (1))) = (u8) ((*(u8 *)((u8 *)(arg0) + (1))) & 0xFFFE);
+    obj->unk_000.unk_01 &= ~1;
 }
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+
     GeoNode_CreateModelPart(NULL, arg0, 0, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
     func_80038F8C(D_80126438, arg0);
-    (*(u8 *)((u8 *)(arg0) + (1))) = (u8) ((*(u8 *)((u8 *)(arg0) + (1))) & 0xFFFE);
+    obj->unk_000.unk_01 &= ~1;
 }
 
 void func_8003F114(u8 *node, s16 animation, s16 model, void *data) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)node;
+
     func_80038F8C(node, data);
-    MtxF_Identity((f32 *)(node + 0x60));
-    *(s16 *)(node + 0x18) = animation;
-    *(s16 *)(node + 0x1A) = model;
-    node[0x1D] = 0xFF;
-    node[0x1C] = 0;
-    node[1] |= 1;
-    node[2] &= ~4;
-    node[2] |= 0x20;
-    node[2] |= 0x40;
-    node[2] &= ~2;
-    *(u32 *)(node + 0xA0) = 0xFFFFFF00U;
-    *(u32 *)(node + 0x3C) = 0xFFFFFF00U;
-    node[0xA6] = 0;
-    *(s16 *)(node + 0x40) = -1;
-    *(void **)(node + 0x44) = NULL;
-    *(s16 *)(node + 0x54) = -1;
-    *(void **)(node + 0x58) = NULL;
-    node[2] &= ~8;
+    MtxF_Identity((f32 *)&obj->unk_060);
+    obj->animType = animation;
+    obj->modelId = model;
+    obj->materialAlpha = 0xFF;
+    obj->textureMode = 0;
+    obj->unk_000.unk_01 |= 1;
+    obj->unk_000.unk_02 &= ~4;
+    obj->unk_000.unk_02 |= 0x20;
+    obj->unk_000.unk_02 |= 0x40;
+    obj->unk_000.unk_02 &= ~2;
+    obj->unk_0A0.rgba = 0xFFFFFF00U;
+    obj->unk_03C.rgba = 0xFFFFFF00U;
+    obj->poolIndex = 0;
+    obj->unk_040.unk_00 = -1;
+    obj->unk_040.unk_04 = NULL;
+    obj->unk_054.unk_00 = -1;
+    obj->unk_054.unk_04 = NULL;
+    obj->unk_000.unk_02 &= ~8;
     if (model >= 0) func_8007074C(node);
     func_8006D430((s32)node);
 }
 
 void func_8003F1DC(void *arg0) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+
     func_8006D438();
-    (*(s32 *)((u8 *)(arg0) + (0xC))) = 0;
-    (*(u8 *)((u8 *)(arg0) + (1))) = (u8) ((*(u8 *)((u8 *)(arg0) + (1))) & 0xFFFE);
+    obj->unk_000.unk_0C = NULL;
+    obj->unk_000.unk_01 &= ~1;
 }
 
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
@@ -100,41 +108,55 @@ s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *resource, u8 *object,
     return result;
 }
 
-s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) { struct CallbackData { char pad[0x2C]; void *(*callback)(s32, s32); } *data; void *result; data = *(struct CallbackData **)((u8 *)arg0 + 0x0C); result = data->callback(0, 0); if (arg1 == -1) { ModelAnim_ClearEventTrack(arg0); } else if (arg1 < *(u8 *)((u8 *)result + 5)) { ModelAnim_BindEventTrack(arg0, (s16)arg1, ((s32 *)*(void **)((u8 *)result + 0x10))[arg1]); return 1; } return 0; }
+s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) {
+    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
+    SceneAnimationAsset *data;
+    SceneAnimationBank *result;
+
+    data = (SceneAnimationAsset *)obj->unk_000.unk_0C;
+    result = data->getAnimationBank(0, 0);
+    if (arg1 == -1) {
+        ModelAnim_ClearEventTrack(arg0);
+    } else if (arg1 < result->eventCount) {
+        ModelAnim_BindEventTrack(arg0, (s16)arg1, (s32)result->eventTracks[arg1]);
+        return 1;
+    }
+    return 0;
+}
 
 void func_8003F454(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    Color_SetRGBA((Color_RGBA8 *)(u32)(arg0 + 0xA0), arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
 void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
-    Color_SetRGBA((Color_RGBA8 *)(u32)(arg0 + 0xA0), arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
+    Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
-void func_8003F4DC(u8 *arg0, u8 value) { arg0[0x1D] = value; }
+void func_8003F4DC(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->materialAlpha = value; }
 
-void func_8003F4E8(u8 *arg0, u8 value) { arg0[0x1C] = value; }
+void func_8003F4E8(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->textureMode = value; }
 
 s32 func_8003F4F4(void *arg0, s32 arg1) {
     s32 result = 0;
-    void *entry;
+    SceneAnimationAsset *entry;
     if (arg0 == NULL) arg0 = D_8009491C;
     if (arg0 != NULL) {
-        entry = *(void **)((u8 *)arg0 + 0xC);
-        result = (*(s32 (**)())((u8 *)entry + 0x2C))(arg1, 0);
+        entry = (SceneAnimationAsset *)((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C;
+        result = (s32)entry->getAnimationBank(arg1, 0);
     }
     return result;
 }
 
 void *func_8003F54C(void *arg0) {
     void *result = NULL;
-    void *entry;
-    void *value;
+    SceneAnimationAsset *entry;
+    SceneAnimationBank *value;
 
-    entry = *(void **)((u8 *)arg0 + 0xC);
+    entry = (SceneAnimationAsset *)((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C;
     if (entry != NULL) {
-        value = (*(void *(**)(s32, s32))((u8 *)entry + 0x2C))(0, 0);
-        if (*(void **)((u8 *)value + 0x18) != NULL) {
-            result = func_80003240(*(void **)((u8 *)value + 0x18));
+        value = entry->getAnimationBank(0, 0);
+        if (value->unknown18 != NULL) {
+            result = func_80003240(value->unknown18);
         }
     }
     return result;
@@ -198,15 +220,15 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     low = func_8004B920(arg2, 0);
     high = func_8004B920(arg2, 1);
     result.raw = 0;
-    func_800625E0((s32)speciesName, arg1[0]);
-    storedName = (s8 *)(arg1 + 0x34);
-    func_80060F68(nickname, storedName);
-    if (arg1[0] != 0xEB && HAL_Strcmp(nickname, speciesName) != 0) {
-        sum = ((u8)*((u16 *)(arg1 + 6))) + ((u8)((*((u16 *)(arg1 + 6))) >> 8));
-        for (p = (s8 *)(arg1 + 0x34); *p; p++) {
+    func_800625E0((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
+    storedName = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34;
+    func_80060F68(nickname, (char *)storedName);
+    if (((unk_func_8003F5AC_arg1 *)arg1)->species != 0xEB && HAL_Strcmp((const s8 *)nickname, (const s8 *)speciesName) != 0) {
+        sum = ((u8)(((unk_func_8003F5AC_arg1 *)arg1)->unk_06 >> 8)) + ((u8)((unk_func_8003F5AC_arg1 *)arg1)->unk_06);
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34; *p; p++) {
             sum += *p & 0xff;
         }
-        for (p = (s8 *)(arg1 + 0x40); *p; p++) {
+        for (p = ((unk_func_8003F5AC_arg1 *)arg1)->unk_40; *p; p++) {
             sum += *p & 0xff;
         }
         result.value = (s16)(((high - low) << 6) * sum / 255 + (low << 6));
@@ -220,9 +242,19 @@ void func_8003F818(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
 }
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) { arg0[4] |= 0x80; *(u32 *)(arg0 + 8) = value1; *(u32 *)(arg0 + 0xC) = value2; }
+void func_8003F84C(u8 *arg0, u32 value1, u32 value2) {
+    SceneBackgroundRequest *req = (SceneBackgroundRequest *)arg0;
 
-void func_8003F864(u8 *arg0) { arg0[4] = (u8)(arg0[4] & ~0x10); }
+    req->flags |= 0x80;
+    req->source = value1;
+    req->background = value2;
+}
+
+void func_8003F864(u8 *arg0) {
+    SceneBackgroundRequest *req = (SceneBackgroundRequest *)arg0;
+
+    req->flags = (u8)(req->flags & ~0x10);
+}
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
@@ -231,15 +263,19 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
             PokeIcon_WaitBackgroundLoad((s32)request->context);
-            request->background = *(s32 *)(request->context + 0x3C);
+            request->background = (s32)((SceneLoadContext *)request->context)->loadedBackground;
             request->flags &= ~0xE0;
         }
     }
 }
 
 void func_8003F904(u8 *arg0) {
-    if (func_80042808(*(s32 *)arg0)) {
-        *(s32 *)(arg0 + 0xC) = *(s32 *)(*(s32 *)arg0 + 0x3C), arg0[4] = (arg0[4] & ~0xE0), arg0[4] |= 0x10;
+    SceneBackgroundRequest *req = (SceneBackgroundRequest *)arg0;
+
+    if (func_80042808((s32)req->context)) {
+        req->background = (s32)((SceneLoadContext *)req->context)->loadedBackground;
+        req->flags = (req->flags & ~0xE0);
+        req->flags |= 0x10;
     }
 }
 
@@ -256,7 +292,7 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object[0xA6] = func_8003F970(kind, value);
+        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value);
         result = 1;
     }
     return result;

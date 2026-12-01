@@ -20,14 +20,21 @@ typedef struct ProvisionalContext {
     u8 padding1CC[0x814];
     FramebufferInfo *unk9E0;
 
-    u8 padding9E4[0xA8];
+    u8 padding9E4[0x48];
+    s32 unkA2C;
+
+    u8 paddingA30[0x58];
+    s16 unkA88;
+    u8 unkA8A;
+    u8 unkA8B;
     f32 unkA8C;
 
-    u8 paddingA90[3];
+    u8 unkA90;
+    u8 unkA91;
+    u8 unkA92;
     u8 unkA93;
     s32 unkA94;
-
-    u8 paddingA98[4];
+    s32 unkA98;
     s32 unkA9C;
 
     u8 unkAA0;
@@ -47,6 +54,21 @@ typedef struct ProvisionalContext {
     u8 paddingAB4[8];
     s32 unkABC;
 } ProvisionalContext;
+
+typedef struct unk_func_80001FA8 {
+    u8 unk_00;
+    u8 unk_01;
+    u8 unk_02;
+    u8 unk_03;
+    s32 unk_04;
+    s32 unk_08;
+    s32 unk_0C;
+} unk_func_80001FA8;
+
+typedef struct unk_D_800CD020 {
+    u8 pad_00[0xA38];
+    s16 unk_A38;
+} unk_D_800CD020;
 
 typedef struct FourWords {
     u32 word0;

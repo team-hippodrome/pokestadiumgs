@@ -6,6 +6,19 @@
 
 typedef struct {u8 pad[0x1D];u8 value;u8 rest[0x3A];} R;
 
+typedef struct unk_func_80071210 {
+    /* 0x00 */ u8 pad_00[0x14];
+    /* 0x14 */ u8 unk_14[0x20];
+    /* 0x34 */ s16 unk_34;
+    /* 0x36 */ u8 unk_36;
+    /* 0x37 */ u8 unk_37;
+    /* 0x38 */ u16 unk_38;
+    /* 0x3A */ u16 unk_3A;
+    /* 0x3C */ s16 unk_3C;
+    /* 0x3E */ u8 pad_3E[2];
+    /* 0x40 */ u32 unk_40;
+} unk_func_80071210;
+
 
 /* Function prototypes */
 s32 func_80071210(u8 *arg0);

@@ -2,6 +2,7 @@
 #define _674D0_H_
 
 #include "global.h"
+#include "68F90.h"
 
 
 typedef struct SceneConfig674D0 {
@@ -10,7 +11,7 @@ typedef struct SceneConfig674D0 {
 
 typedef struct SceneContext674D0 {
     u8 unk_00[0x2C];
-    void *unk_2C;
+    unk_func_800684F0_2C *unk_2C;
 } SceneContext674D0;
 
 

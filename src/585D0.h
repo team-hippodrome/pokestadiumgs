@@ -5,18 +5,61 @@
 
 
 typedef struct {
-    u32 flags;
-    u8 version;
-    u8 state;
-    u8 unk_06[66];
-    u8 unk_48;
-    u8 unk_49[7];
-    u16 trainer_id;
-    u8 trainer_name[12];
-    u8 reserved_5E[2];
-    u8 *save_data;
-    u8 unk_64[12];
+    /* 0x00 */ u32 flags;
+    /* 0x04 */ u8 version;
+    /* 0x05 */ u8 state;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u8 unk_08[0x40];
+    /* 0x48 */ u8 unk_48;
+    /* 0x49 */ u8 unk_49;
+    /* 0x4A */ u8 pad_4A[6];
+    /* 0x50 */ u16 trainer_id;
+    /* 0x52 */ u8 trainer_name[12];
+    /* 0x5E */ u8 reserved_5E[2];
+    /* 0x60 */ u8 *save_data;
+    /* 0x64 */ u8 *unk_64;
+    /* 0x68 */ u8 *unk_68;
+    /* 0x6C */ u8 *unk_6C;
 } GbSavePortView;
+
+typedef struct unk_D_801285D0 {
+    /* 0x00 */ u8 *unk_00;
+    /* 0x04 */ u8 pad_04[0x6C];
+} unk_D_801285D0; /* size = 0x70 */
+
+typedef struct unk_D_80128748 {
+    /* 0x00 */ u8 pad_00[3];
+    /* 0x03 */ u8 unk_03;
+} unk_D_80128748;
+
+typedef struct unk_func_8005B6F0 {
+    /* 0x00 */ u8 unk_00[6];
+    /* 0x06 */ u16 unk_06;
+} unk_func_8005B6F0;
+
+typedef struct unk_func_8005D9E0 {
+    /* 0x00 */ s64 unk_00;
+    /* 0x08 */ s64 unk_08;
+} unk_func_8005D9E0;
+
+typedef struct unk_func_8005E304_arg1 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ s8 unk_01;
+    /* 0x02 */ u16 unk_02;
+} unk_func_8005E304_arg1;
+
+typedef struct unk_func_8005DF98_mail {
+    /* 0x000 */ u8 pad_000[0x40B];
+    /* 0x40B */ u8 unk_40B;
+    /* 0x40C */ u8 pad_40C[0x1D8];
+    /* 0x5E4 */ u8 unk_5E4;
+    /* 0x5E5 */ u8 unk_5E5;
+    /* 0x5E6 */ u8 unk_5E6[0x0A];
+    /* 0x5F0 */ u8 unk_5F0[0x0A];
+    /* 0x5FA */ u8 unk_5FA[3];
+    /* 0x5FD */ u8 unk_5FD;
+    /* 0x5FE */ u8 unk_5FE[0x20];
+} unk_func_8005DF98_mail;
 
 typedef u8 GbSaveBoxName[11];
 

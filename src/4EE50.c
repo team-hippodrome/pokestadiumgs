@@ -4,22 +4,24 @@
 
 
 void func_8004E250(void *arg0, void *arg1) {
-    void *temp_v0;
-    void *temp_v1;
+    unk_func_8004E250 *parent = (unk_func_8004E250 *)arg0;
+    unk_func_8004E250 *node = (unk_func_8004E250 *)arg1;
+    unk_func_8004E250 *temp_v0;
+    unk_func_8004E250 *temp_v1;
 
-    if ((arg0 != NULL) && (arg1 != NULL)) {
-        temp_v0 = (*(void **)((u8 *)(arg0) + (0x18)));
+    if ((parent != NULL) && (node != NULL)) {
+        temp_v0 = parent->unk_18;
         if (temp_v0 == NULL) {
-            (*(void **)((u8 *)(arg0) + (0x18))) = arg1;
-            (*(void **)((u8 *)(arg1) + (0x10))) = arg1;
-            (*(void **)((u8 *)(arg1) + (0x14))) = arg1;
+            parent->unk_18 = node;
+            node->unk_10 = node;
+            node->unk_14 = node;
             return;
         }
-        temp_v1 = (*(void **)((u8 *)(temp_v0) + (0x10)));
-        (*(void **)((u8 *)(arg1) + (0x14))) = temp_v0;
-        (*(void **)((u8 *)(arg1) + (0x10))) = temp_v1;
-        (*(void **)((u8 *)(temp_v0) + (0x10))) = arg1;
-        (*(void **)((u8 *)(temp_v1) + (0x14))) = arg1;
+        temp_v1 = temp_v0->unk_10;
+        node->unk_14 = temp_v0;
+        node->unk_10 = temp_v1;
+        temp_v0->unk_10 = node;
+        temp_v1->unk_14 = node;
     }
 }
 
@@ -137,21 +139,23 @@ s32 *arg21;
         arg1 = MainPool_AllocAligned(arg0, 0x48, 4);
     }
     if (arg1 != 0) {
-        *(s16 *)(arg1 + 0x24) = arg7;
-        *(s16 *)(arg1 + 0x26) = arg8;
-        *(s16 *)(arg1 + 0x28) = arg9;
-        *(s16 *)(arg1 + 0x2A) = arg10;
-        *(u16 *)(arg1 + 0x2C) = arg11;
-        *(u16 *)(arg1 + 0x2E) = arg12;
-        *(u16 *)(arg1 + 0x30) = arg13;
-        *(u16 *)(arg1 + 0x32) = arg14;
-        *(u16 *)(arg1 + 0x34) = arg15;
-        *(u16 *)(arg1 + 0x36) = arg16;
-        *(u16 *)(arg1 + 0x38) = arg17;
-        *(u16 *)(arg1 + 0x3A) = arg18;
-        *(s32 *)(arg1 + 0x3C) = *arg19;
-        *(s32 *)(arg1 + 0x40) = *arg20;
-        *(s32 *)(arg1 + 0x44) = *arg21;
+        unk_func_8004E438 *node = (unk_func_8004E438 *)arg1;
+
+        node->unk_24 = arg7;
+        node->unk_26 = arg8;
+        node->unk_28 = arg9;
+        node->unk_2A = arg10;
+        node->unk_2C = arg11;
+        node->unk_2E = arg12;
+        node->unk_30 = arg13;
+        node->unk_32 = arg14;
+        node->unk_34 = arg15;
+        node->unk_36 = arg16;
+        node->unk_38 = arg17;
+        node->unk_3A = arg18;
+        node->unk_3C = *arg19;
+        node->unk_40 = *arg20;
+        node->unk_44 = *arg21;
         func_8004E298(arg1, 2, arg2, arg3, arg4, arg5, arg6);
     }
     return arg1;
@@ -176,21 +180,23 @@ u8 arg12;
         arg1 = MainPool_AllocAligned(arg0, 0x38, 4);
     }
     if (arg1 != 0) {
-        *(u16 *)(arg1 + 0x24) = arg7;
-        *(u16 *)(arg1 + 0x26) = arg8;
-        *(u8 *)(arg1 + 0x28) = 1;
-        *(u8 *)(arg1 + 0x29) = arg10;
-        *(u8 *)(arg1 + 0x2A) = arg11;
-        *(u8 *)(arg1 + 0x2B) = arg12;
-        *(s32 *)(arg1 + 0x2C) = -1;
-        *(s32 *)(arg1 + 0x30) = 0xFF;
-        *(s32 *)(arg1 + 0x34) = 0;
+        unk_func_8004E52C *node = (unk_func_8004E52C *)arg1;
+
+        node->unk_24 = arg7;
+        node->unk_26 = arg8;
+        node->unk_28 = 1;
+        node->unk_29 = arg10;
+        node->unk_2A = arg11;
+        node->unk_2B = arg12;
+        node->unk_2C = -1;
+        node->unk_30 = 0xFF;
+        node->unk_34 = 0;
         func_8004E298(arg1, 3, arg2, arg3, arg4, arg5, arg6);
         if (arg9 & 1) {
-            *(u8 *)(arg1 + 1) |= 2;
+            node->unk_00.unk_01 |= 2;
         }
         if (arg9 & 2) {
-            *(u8 *)(arg1 + 1) |= 1;
+            node->unk_00.unk_01 |= 1;
         }
     }
     return arg1;
@@ -217,40 +223,42 @@ u16 arg13;
     }
 
     if (arg1 != 0) {
-        *(u16 *)(arg1 + 0x24) = arg7;
+        unk_func_8004E610 *node = (unk_func_8004E610 *)arg1;
+
+        node->unk_24 = arg7;
         switch (arg7) {
         case 1:
-            *(s8 *)(arg1 + 0x26) = 10;
+            node->unk_26 = 10;
             break;
         case 2:
-            *(s8 *)(arg1 + 0x26) = 12;
+            node->unk_26 = 12;
             break;
         case 4:
-            *(s8 *)(arg1 + 0x26) = 16;
+            node->unk_26 = 16;
             break;
         case 8:
-            *(s8 *)(arg1 + 0x26) = 20;
+            node->unk_26 = 20;
             break;
         case 16:
-            *(s8 *)(arg1 + 0x26) = 24;
+            node->unk_26 = 24;
             break;
         case 32:
-            *(s8 *)(arg1 + 0x26) = 32;
+            node->unk_26 = 32;
             break;
         default:
-            *(s8 *)(arg1 + 0x26) = -2;
+            node->unk_26 = -2;
             break;
         }
 
-        *(s8 *)(arg1 + 0x26) += 2;
+        node->unk_26 += 2;
         {
             s16 shifted_high = arg11 << 4;
-            *(u8 *)(arg1 + 0x27) = shifted_high | (arg10 & 0xF);
+            node->unk_27 = shifted_high | (arg10 & 0xF);
         }
-        *(s32 *)(arg1 + 0x28) = *arg8;
-        *(s32 *)(arg1 + 0x2C) = *arg9;
-        *(u16 *)(arg1 + 0x30) = arg12;
-        *(u16 *)(arg1 + 0x32) = arg13;
+        node->unk_28 = *arg8;
+        node->unk_2C = *arg9;
+        node->unk_30 = arg12;
+        node->unk_32 = arg13;
         func_8004E298(arg1, 4, arg2, arg3, arg4, arg5, arg6);
     }
 
@@ -376,7 +384,7 @@ s32 func_8004EB1C(s32 value) { s32 result = value; if (value > 0) result = 1 << 
 
 u16 func_8004EB38(u16 *arg0) { return *arg0; }
 
-s32 func_8004EB40(u16 *arg0) { u16 index = *arg0; return *(s32 *)(D_80097154 + (index * 8)); }
+s32 func_8004EB40(u16 *arg0) { u16 index = *arg0; return ((unk_D_80097154 *)D_80097154)[index].unk_00; }
 
 s32 func_8004EB58(s32 arg0, s32 arg1) {
     typedef struct CallbackEntry {

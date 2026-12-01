@@ -17,21 +17,21 @@ s32 mem_pool_try_init(s32 arg0, s32 arg1) {
 }
 
 s32 mem_pool_init(s32 arg0, s32 arg1) {
-    u8 *base;
+    MemPoolInit3A00 *pool;
     s32 size;
     OSMesgQueue *queue;
 
-    base = (u8 *)arg0;
+    pool = (MemPoolInit3A00 *)arg0;
     size = (arg1 & ~3) - 0x28;
-    *(s32 *)(base + 0x1C) = size;
-    *(u8 **)(base + 0x20) = base + 0x28;
-    *(u8 **)(base + 0x24) = base + 0x28;
-    *(s32 *)(base + 0x28) = 0;
-    *(s32 *)(base + 0x2C) = size;
-    queue = (OSMesgQueue *)(base + 4);
-    osCreateMesgQueue(queue, (OSMesg *)base, 1);
+    pool->available = size;
+    pool->firstBlock = &pool->initialBlock;
+    pool->freeList = &pool->initialBlock;
+    pool->initialBlock.next = NULL;
+    pool->initialBlock.size = size;
+    queue = &pool->queue;
+    osCreateMesgQueue(queue, pool->msgs, 1);
     osSendMesg(queue, NULL, 0);
-    return (s32)base;
+    return (s32)pool;
 }
 
 void *mem_pool_alloc(MemPool3A00 *node, s32 size) {
@@ -129,12 +129,13 @@ void MainPool_FinalizeAllocation(struct S1_MemoryBlock* block) {
 }
 
 u8 *MainPool_InitState(u8 *arg0, s32 arg1) {
+    MainPoolState *state = (MainPoolState *)arg0;
     s32 value = (arg1 & ~3) - 0x10;
     u8 *ptr = arg0 + 0x10;
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 0) = value;
-    *(u8 **)(arg0 + 8) = ptr;
-    *(u8 **)(arg0 + 0xC) = ptr;
+    state->listHeadL = 0;
+    state->freeSpace = value;
+    state->listHeadR = (s32)ptr;
+    state->prev = (s32)ptr;
     return arg0;
 }
 
@@ -157,11 +158,18 @@ s32 MainPool_AllocAligned(MainPoolState *state, s32 arg1, s32 arg2) {
     return ret;
 }
 
-void MainPool_ResetStateToOffset(u8 *arg0, s32 arg1) { if (*(s32 *)(arg0 + 0) >= arg1) { *(s32 *)(arg0 + 4) = arg1; *(s32 *)(arg0 + 0xC) = *(s32 *)(arg0 + 8) + arg1; } }
+void MainPool_ResetStateToOffset(u8 *arg0, s32 arg1) {
+    MainPoolState *state = (MainPoolState *)arg0;
+    if (state->freeSpace >= arg1) {
+        state->listHeadL = arg1;
+        state->prev = state->listHeadR + arg1;
+    }
+}
 
 void MainPool_ResetState(u8 *arg0) {
+    MainPoolState *state = (MainPoolState *)arg0;
     u8 *ptr = arg0 + 0x10;
-    *(s32 *)(arg0 + 4) = 0;
-    *(u8 **)(arg0 + 8) = ptr;
-    *(u8 **)(arg0 + 0xC) = ptr;
+    state->listHeadL = 0;
+    state->listHeadR = (s32)ptr;
+    state->prev = (s32)ptr;
 }

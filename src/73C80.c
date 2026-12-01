@@ -5,12 +5,12 @@
 
 
 void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
-    u8 *temp_v0;
+    WholeCopyDestination476 *temp_v0;
 
-    temp_v0 = (u8 *)((u32)arg0 + (arg1 * 0x1DC));
-    temp_v0[0x1D4] = arg2;
-    temp_v0[0x1D5] = arg3;
-    temp_v0[0x1D6] = arg4;
+    temp_v0 = &((WholeCopyDestination476 *)arg0)[arg1];
+    temp_v0->unk_1D4[0] = arg2;
+    temp_v0->unk_1D4[1] = arg3;
+    temp_v0->unk_1D4[2] = arg4;
 }
 
 extern void func_80051864(s32, s32);
@@ -38,41 +38,41 @@ void func_80073208(u8 *arg0, u8 *arg1) {
     u8 mask;
     for (side = 0; side != 2; side++) {
         mask = 0;
-        (arg0 + side * 1248)[2] = 1;
-        (arg0 + side * 1248)[3] = 3;
-        (arg0 + side * 1248)[7] = 6;
-        (arg0 + side * 1248)[8] = 3;
-        (arg0 + side * 1248)[10] = 0;
-        (arg0 + side * 1248)[4] = side;
-        (arg0 + side * 1248)[5] = side;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_002 = 1;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_003 = 3;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_007 = 6;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_008 = 3;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_00A = 0;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_004 = side;
+        ((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_005 = side;
         filled = 0;
         for (; filled != 3; filled++) {
-            address_or_index = (s32)((arg0 + side * 1248) + 24 + filled * 88);
-            selected = (arg1 + side * 476)[0x1D4 + filled];
-            func_80051830((void *)address_or_index, (u32 *)(arg1 + side * 476) + selected * 15 + 10);
+            address_or_index = (s32)&((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_018[filled];
+            selected = ((WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)))->unk_1D4[filled];
+            func_80051830((void *)address_or_index, &((WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)))->entries[selected]);
             mask |= 1 << selected;
         }
         while (filled < 6) {
             for (address_or_index = 0; address_or_index != 6; address_or_index++) {
                 if (!(mask & (1U << address_or_index))) {
-                    func_80051830((arg0 + side * 1248) + 24 + filled * 88, (u32 *)(arg1 + side * 476) + address_or_index * 15 + 10);
+                    func_80051830(&((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_018[filled], &((WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)))->entries[address_or_index]);
                     mask |= (1U << address_or_index);
                     break;
                 }
             }
             filled++;
         }
-        func_80060E48(arg0 + side * 1248 + 0x48C, (arg1 + side * 476));
+        func_80060E48(((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_48C, (WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)));
     }
 }
 
 
 void func_80073394(u8 *arg0, u8 *arg1, u8 arg2, u8 arg3) {
-    u8 *src;
-    u8 *dst;
+    WholeCopyDestination476 *src;
+    unk_func_80073208 *dst;
 
-    src = (u8 *)((u32)arg1 + (arg3 * 0x1DC));
-    dst = (u8 *)((u32)arg0 + (arg2 * 0x4E0));
-    *(RosterCopy730BC *)(dst + 0x49C) = *(RosterCopy730BC *)(src + 0x190);
-    dst[0x49A] = 0xFF;
+    src = &((WholeCopyDestination476 *)arg1)[arg3];
+    dst = &((unk_func_80073208 *)arg0)[arg2];
+    dst->unk_49C = src->unk_190;
+    dst->unk_49A = 0xFF;
 }

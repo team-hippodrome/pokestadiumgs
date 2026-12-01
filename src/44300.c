@@ -15,15 +15,17 @@ extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_80043714(void *arg0, s32 arg1, s32 arg2) {
-    s32 camera;
+    void *camera;
     s32 state;
+    PokeIconList44300 *list = (PokeIconList44300 *)arg0;
+
     state = MainPool_AllocState(main_pool_get_available(), 0);
-    *((s32 *)(((u8 *)arg0) + 0x14)) = process_geo_layout(state, &D_80094CF8);
-    *((s32 *)(((u8 *)arg0) + 0x18)) = D_80094CF0;
+    list->unk_14 = (unk_func_80043714 *)process_geo_layout(state, &D_80094CF8);
+    list->unk_18 = (unk_func_80043C14 *)D_80094CF0;
     MainPool_FinalizeAllocation(state);
-    camera = *((s32 *)((u8 *)(u32)(*((u32 *)(((u8 *)arg0) + 0x14))) + 0xC));
-    GeoCamera_SetViewport((void *)(u32)camera, 0, 0, arg1, arg2);
-    GeoCamera_SetPerspective((void *)(u32)camera, 30.0f, 100.0f, 12800.0f);
+    camera = list->unk_14->unk_0C;
+    GeoCamera_SetViewport(camera, 0, 0, arg1, arg2);
+    GeoCamera_SetPerspective(camera, 30.0f, 100.0f, 12800.0f);
 }
 
 // Render slot of a func_800437B4 list, 0x24 bytes; func_80043BD4 sets unk_20.
@@ -60,11 +62,11 @@ PokeIconList44300 *func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             list->slots[i].unk_00 = 0;
             list->slots[i].unk_04 = 0;
             list->slots[i].unk_1C = 0;
-            list->slots[i].image = func_800071A4(0, 2, arg2, arg3, 0);
+            list->slots[i].image = (GfxImage *)func_800071A4(0, 2, arg2, arg3, 0);
             list->slots[i].unk_20 = 0;
-            _bzero(*(void **)(list->slots[i].image + 8), arg2 * arg3 * 2);
+            _bzero(list->slots[i].image->img_p, arg2 * arg3 * 2);
             if (list->depth != NULL) {
-                GfxImage_AttachDepthBuffer(list->slots[i].image, list->depth);
+                GfxImage_AttachDepthBuffer((u8 *)list->slots[i].image, list->depth);
             }
         }
 
@@ -79,31 +81,32 @@ extern f32 func_8004B888(s32);
 s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 pad_frame[2];
     s32 sp24;
-    s32 temp_v0;
+    PokeIconSlot44300 *slots;
     s32 var_a0;
-    u8 *temp_s0;
+    PokeIconSlot44300 *temp_s0;
     s32 offset;
     s32 var_v1 = 0;
-    if ((arg0 != 0) && (arg1 < *((s16 *)((u8 *)arg0 + 2)))) {
-        temp_v0 = *((s32 *)((u8 *)arg0 + 0xC));
-        if (temp_v0 != 0) {
-            offset = arg1 * 0x24;
-            temp_s0 = (u8 *)(temp_v0 + offset);
-            *((u16 *)temp_s0) = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        slots = ((PokeIconList44300 *)arg0)->slots;
+        if (slots != NULL) {
+            offset = arg1 * sizeof(PokeIconSlot44300);
+            temp_s0 = (PokeIconSlot44300 *)((u32)slots + offset);
+            temp_s0->unk_00 = 0;
             if (arg2 != 0) {
                 var_a0 = func_80064728(arg3);
-                *((u16 *)temp_s0) |= 2;
+                temp_s0->unk_00 |= 2;
             } else {
                 var_a0 = arg3;
             }
-            *((u16 *)(temp_s0 + 2)) = 0;
-            *((u16 *)temp_s0) |= 1;
+            temp_s0->unk_02 = 0;
+            temp_s0->unk_00 |= 1;
             sp24 = var_a0;
-            *((s8 *)(temp_s0 + 6)) = func_8004BA34(var_a0);
-            func_8004B7E0(sp24, temp_s0 + 8);
-            *((f32 *)(temp_s0 + 0x14)) = func_8004B888(sp24);
+            temp_s0->unk_06 = func_8004BA34(var_a0);
+            func_8004B7E0(sp24, &temp_s0->unk_08);
+            temp_s0->unk_14 = func_8004B888(sp24);
             var_v1 = 1;
-            *((s32 *)(temp_s0 + 0x1C)) = arg3;
+            temp_s0->unk_1C = arg3;
         }
     }
     return var_v1;
@@ -117,34 +120,28 @@ void func_80043A30(void* arg0, void* arg1, s32 arg2) {
     func_80043950(arg0, arg1, 1, arg2);
 }
 
-s32 func_80043A54(void *arg0, s32 arg1, s16 arg2)
-{
-  s32 temp_v0;
-  u8 *new_var;
-  s32 var_v1;
-  var_v1 = 0;
-  if ((arg0 != 0) && (arg1 < (*((s16 *) (((u8 *) arg0) + 2)))))
-  {
-    ;
-    if ((*((s32 *) (((u8 *) arg0) + 0xC))) != 0)
-    {
-      new_var = (u8 *) ((*((s32 *) (((u8 *) arg0) + 0xC))) + (arg1 * (0x24 & 0xFFu)));
-      *((s16 *) (new_var + 2)) = arg2;
-      var_v1 = 1;
+s32 func_80043A54(void *arg0, s32 arg1, s16 arg2) {
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_02 = arg2;
+            var_v1 = 1;
+        }
     }
-  }
-  return var_v1;
+    return var_v1;
 }
 
 s32 func_80043AA0(void *arg0, s32 arg1, s16 arg2) {
-    s32 temp_v0;
-    u8 *new_var;
-    s32 var_v1;
-    var_v1 = 0;
-    if ((arg0 != 0) && (arg1 < (*((s16 *)(((u8 *)arg0) + 2))))) {
-        if ((*((s32 *)(((u8 *)arg0) + 0xC))) != 0) {
-            new_var = (u8 *)((*((s32 *)(((u8 *)arg0) + 0xC))) + (arg1 * (0x24 & 0xFFu)));
-            *((s8 *)(new_var + 6)) = arg2;
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_06 = arg2;
             var_v1 = 1;
         }
     }
@@ -166,14 +163,13 @@ s32 func_80043AEC(CopyState_80043AEC *arg0, s32 arg1, void *arg2) {
 }
 
 s32 func_80043B48(void *arg0, s32 arg1, f32 arg2) {
-    s32 temp_v0;
-    u8 *new_var;
-    s32 var_v1;
-    var_v1 = 0;
-    if ((arg0 != 0) && (arg1 < (*((s16 *)(((u8 *)arg0) + 2))))) {
-        if ((*((s32 *)(((u8 *)arg0) + 0xC))) != 0) {
-            new_var = (u8 *)((*((s32 *)(((u8 *)arg0) + 0xC))) + (arg1 * (0x24 & 0xFFu)));
-            *((f32 *)(new_var + 0x14)) = arg2;
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_14 = arg2;
             var_v1 = 1;
         }
     }
@@ -181,14 +177,13 @@ s32 func_80043B48(void *arg0, s32 arg1, f32 arg2) {
 }
 
 s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2) {
-    s32 temp_v0;
-    u8 *new_var;
-    s32 var_v1;
-    var_v1 = 0;
-    if ((arg0 != 0) && (arg1 < (*((s16 *)(((u8 *)arg0) + 2))))) {
-        if ((*((s32 *)(((u8 *)arg0) + 0xC))) != 0) {
-            new_var = (u8 *)((*((s32 *)(((u8 *)arg0) + 0xC))) + (arg1 * (0x24 & 0xFFu)));
-            *((u16 *)(new_var + 4)) = arg2;
+    PokeIconSlot44300 *slot;
+    s32 var_v1 = 0;
+
+    if ((arg0 != NULL) && (arg1 < ((PokeIconList44300 *)arg0)->count)) {
+        if (((PokeIconList44300 *)arg0)->slots != NULL) {
+            slot = &((PokeIconList44300 *)arg0)->slots[arg1];
+            slot->unk_04 = arg2;
             var_v1 = 1;
         }
     }
@@ -198,9 +193,9 @@ s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2) {
 s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
     s32 var_v1 = 0;
     if ((arg0 != NULL) && (arg1 < arg0->count)) {
-        if (arg0->base != 0) {
-            arg0 = (Func80043BD4State *)((u8 *)arg0->base + (arg1 * 0x24));
-            (*(s32 *)((u8 *)arg0 + 0x20)) = arg2;
+        if (arg0->base != NULL) {
+            arg0 = (Func80043BD4State *)&arg0->base[arg1];
+            ((PokeIconSlot44300 *)arg0)->unk_20 = arg2;
             var_v1 = 1;
         }
     }
@@ -229,43 +224,43 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
     PokeIconSlot44300 *slot;
     void *model0;
     s32 species;
-    u8 *record;
+    unk_func_80043E70 *record;
     u16 variant;
 
-    camera = *(void **)(arg0->unk_14 + 0xC);
+    camera = arg0->unk_14->unk_0C;
     slot = &arg0->slots[arg1];
-    model0 = **(void ***)(*(u8 **)((u8 *)arg0->unk_08 + 0x38) + 8);
-    if (*(u16 *)((u8 *)slot + 0x0) & 2) {
-        record = (u8 *)slot->unk_1C;
-        species = Pokemon_GetDisplaySpecies(record);
-        variant = *(u16 *)(record + 0x16);
+    model0 = *((unk_func_80043C14_08 *)arg0->unk_08)->unk_38->unk_08;
+    if (slot->unk_00 & 2) {
+        record = (unk_func_80043E70 *)slot->unk_1C;
+        species = Pokemon_GetDisplaySpecies((u8 *)record);
+        variant = record->unk_16;
     } else {
         species = slot->unk_1C;
         variant = 0;
     }
-    *(IconVector44300 *)((u8 *)arg0->unk_18 + 0x24) = *(IconVector44300 *)((u8 *)slot + 0x8);
-    Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0->unk_18 + 0x30), *(f32 *)((u8 *)slot + 0x14), *(f32 *)((u8 *)slot + 0x14), *(f32 *)((u8 *)slot + 0x14));
-    *(s16 *)((u8 *)arg0->unk_18 + 0x20) = *(s16 *)((u8 *)slot + 0x2);
-    func_8003F1DC((void *)arg0->unk_18);
+    arg0->unk_18->unk_24 = slot->unk_08;
+    Vec3f_SetComponentsDuplicate(arg0->unk_18->unk_30, slot->unk_14, slot->unk_14, slot->unk_14);
+    arg0->unk_18->unk_20 = slot->unk_02;
+    func_8003F1DC(arg0->unk_18);
     // The high halfword of species is the second s16 the model setup reads; the
     // byte-cast form keeps the load as the retail lh rather than a shift.
     func_8003F114((u8 *)arg0->unk_18, 0, *(s16 *)((u8 *)&species + 2), model0);
     SceneObject_SetModelVariant((u8 *)arg0->unk_18, species, variant);
     if (D_80094CF4 != -1) {
-        *(s8 *)((u8 *)arg0->unk_18 + 0xA6) = D_80094CF4;
+        arg0->unk_18->unk_A6 = D_80094CF4;
         D_80094CF4 = -1;
     }
-    ModelAnim_SetResourceAnimation((void *)arg0->unk_08, (void *)arg0->unk_18, 1);
-    ModelAnim_SetFrame((u8 *)arg0->unk_18, *(u8 *)((u8 *)slot + 0x6));
-    *(u8 *)((u8 *)arg0->unk_18 + 0x2) &= ~0x40;
-    *(u8 *)((u8 *)arg0->unk_18 + 0x2) |= 0x80;
+    ModelAnim_SetResourceAnimation(arg0->unk_08, arg0->unk_18, 1);
+    ModelAnim_SetFrame((u8 *)arg0->unk_18, slot->unk_06);
+    arg0->unk_18->unk_02 &= ~0x40;
+    arg0->unk_18->unk_02 |= 0x80;
     Camera_ComputeEyeFromAngles((u8 *)camera + 0xB4, (u8 *)camera + 0xA8, 1250.0f, 0x71C, -0xE39);
     GfxImage_SetRenderTarget(&D_800D0510, (s32)arg0->slots[arg1].image);
     GeoRender_AdvanceFrameCounter();
     func_8003C964(3);
-    Geo_RenderRootNode(arg0->unk_14);
+    Geo_RenderRootNode((s32)arg0->unk_14);
     if (slot->unk_20 == 0) {
-        GfxImage_FillCurrent(&D_800D0510, *(u16 *)((u8 *)slot + 0x4));
+        GfxImage_FillCurrent(&D_800D0510, slot->unk_04);
     } else {
         // The callback's value is discarded. Declaration-only change: `s32`
         // instead of `void` keeps that return in $v0 across the two packet
@@ -276,10 +271,10 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
         ((s32 (*)())slot->unk_20)(slot);
         gDPPipeSync(D_800D0510++);
         gDPSetTexturePersp(D_800D0510++, G_TP_PERSP);
-        GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, *(u16 *)((u8 *)slot->image + 0x4), *(u16 *)((u8 *)slot->image + 0x6));
+        GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, slot->image->width, slot->image->height);
     }
     func_8003C964(1);
-    Geo_RenderRootNode(arg0->unk_14);
+    Geo_RenderRootNode((s32)arg0->unk_14);
 }
 /* mkdraft:func_80043C14 end */
 
@@ -294,29 +289,29 @@ extern Func80041FA0State func_8003F5AC(u8 *);
 s32 func_80043E70(u8 *arg0, s32 arg1) {
     s32 result = -1;
 
-    if (*(s16 *)(arg0 + 6) > 0) {
-        *(s16 *)(arg0 + 6) = *(s16 *)(arg0 + 6) - 1;
-        if (*(s16 *)(arg0 + 6) == 0) {
-            u8 *slot = *(s16 *)(arg0 + 4) * 0x24 + *(u8 **)(arg0 + 0xC);
+    if (((PokeIconList44300 *)arg0)->unk_06 > 0) {
+        ((PokeIconList44300 *)arg0)->unk_06 = ((PokeIconList44300 *)arg0)->unk_06 - 1;
+        if (((PokeIconList44300 *)arg0)->unk_06 == 0) {
+            PokeIconSlot44300 *slot = &((PokeIconList44300 *)arg0)->slots[((PokeIconList44300 *)arg0)->unk_04];
             Func80041FA0State adjustment;
 
-            result = *(s16 *)(arg0 + 4);
-            *(u16 *)slot &= ~1;
-            (*(s16 *)(arg0 + 4))++;
-            if (*(s16 *)(arg0 + 4) >= *(s16 *)(arg0 + 2)) {
-                *(s16 *)(arg0 + 4) = 0;
+            result = ((PokeIconList44300 *)arg0)->unk_04;
+            slot->unk_00 &= ~1;
+            ((PokeIconList44300 *)arg0)->unk_04++;
+            if (((PokeIconList44300 *)arg0)->unk_04 >= ((PokeIconList44300 *)arg0)->count) {
+                ((PokeIconList44300 *)arg0)->unk_04 = 0;
             }
-            if (*(u16 *)arg0 & 2) {
-                if (*(u16 *)slot & 2) {
-                    adjustment = func_8003F5AC(*(u8 **)(slot + 0x1C));
+            if (((PokeIconList44300 *)arg0)->unk_00 & 2) {
+                if (slot->unk_00 & 2) {
+                    adjustment = func_8003F5AC((u8 *)slot->unk_1C);
                 } else {
                     adjustment.word = 0;
                 }
                 if (adjustment.word != 0) {
-                    u8 *image = *(u8 **)(slot + 0x18);
-                    s32 total = *(u16 *)(image + 6) * *(u16 *)(image + 4);
+                    GfxImage *image = slot->image;
+                    s32 total = image->width * image->height;
                     s32 i = 0;
-                    u16 *pixels = *(u16 **)(image + 8);
+                    u16 *pixels = (u16 *)image->img_p;
 
                     for (i = 0; i < total; i++, pixels++) {
                         *pixels = func_80037B08(*pixels, adjustment);
@@ -324,48 +319,48 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
                 }
             }
         }
-    } else if (*(u16 *)arg0 & 1) {
-        if ((arg1 != 0) ? func_800428F8(*(s32 *)(arg0 + 8))
-                        : func_800427B8(*(s32 *)(arg0 + 8))) {
-            *(u16 *)arg0 &= ~1;
-            func_80043C14(arg0, *(s16 *)(arg0 + 4));
-            *(s16 *)(arg0 + 6) = D_80094D80;
+    } else if (((PokeIconList44300 *)arg0)->unk_00 & 1) {
+        if ((arg1 != 0) ? func_800428F8((s32)((PokeIconList44300 *)arg0)->unk_08)
+                        : func_800427B8((s32)((PokeIconList44300 *)arg0)->unk_08)) {
+            ((PokeIconList44300 *)arg0)->unk_00 &= ~1;
+            func_80043C14((PokeIconList44300 *)arg0, ((PokeIconList44300 *)arg0)->unk_04);
+            ((PokeIconList44300 *)arg0)->unk_06 = D_80094D80;
         }
     } else {
         s32 i;
-        u8 *slot;
+        PokeIconSlot44300 *slot;
 
-        for (i = 0; i < *(s16 *)(arg0 + 2); i++) {
-            slot = *(u8 **)(arg0 + 0xC) + i * 0x24;
-            if (*(u16 *)slot & 1) {
+        for (i = 0; i < ((PokeIconList44300 *)arg0)->count; i++) {
+            slot = &((PokeIconList44300 *)arg0)->slots[i];
+            if (slot->unk_00 & 1) {
                 s32 species;
                 Func80041FA0State adjustment2;
                 s32 variant = 0;
                 u16 monId;
 
-                *(u16 *)arg0 |= 1;
-                if (*(u16 *)slot & 2) {
-                    u8 *mon = *(u8 **)(slot + 0x1C);
+                ((PokeIconList44300 *)arg0)->unk_00 |= 1;
+                if (slot->unk_00 & 2) {
+                    unk_func_80043E70 *mon = (unk_func_80043E70 *)slot->unk_1C;
 
-                    species = Pokemon_GetDisplaySpecies(mon);
-                    if (*(u16 *)arg0 & 2) {
+                    species = Pokemon_GetDisplaySpecies((u8 *)mon);
+                    if (((PokeIconList44300 *)arg0)->unk_00 & 2) {
                         adjustment2.word = 0;
-                    } else if (*(u16 *)arg0 & 4) {
+                    } else if (((PokeIconList44300 *)arg0)->unk_00 & 4) {
                         adjustment2.word = 0;
                     } else {
-                        adjustment2 = func_8003F5AC(mon);
+                        adjustment2 = func_8003F5AC((u8 *)mon);
                     }
-                    monId = *(u16 *)(mon + 0x16);
+                    monId = mon->unk_16;
                     variant = func_8006456C(monId);
                 } else {
-                    species = *(s32 *)(slot + 0x1C);
+                    species = slot->unk_1C;
                     adjustment2.word = 0;
                 }
-                if (*(u16 *)arg0 & 0x100) {
+                if (((PokeIconList44300 *)arg0)->unk_00 & 0x100) {
                     variant = 1;
                 }
-                func_80041FD0(*(s32 *)(arg0 + 8), (u16)species, adjustment2, variant);
-                *(s16 *)(arg0 + 4) = i;
+                func_80041FD0((s32)((PokeIconList44300 *)arg0)->unk_08, (u16)species, adjustment2, variant);
+                ((PokeIconList44300 *)arg0)->unk_04 = i;
                 break;
             }
         }

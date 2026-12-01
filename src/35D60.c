@@ -21,7 +21,7 @@ void Audio_ThreadMain(void *unused) {
     while (1) {
         func_80004F34((u8 *)&D_80122B20);
         profiler_log_thread4_time();
-        if (D_80122A40 != 0 && *(s16 *)((u8 *)D_800CD020 + 0xA38) < 21) {
+        if (D_80122A40 != 0 && ((unk_D_800CD020_35D60 *)D_800CD020)->unk_A38 < 21) {
             task = (OSTask *)Audio_BuildSchedulerTask();
             if (task != NULL) {
                 D_80122A48[D_80122B18].task = *task;
@@ -64,7 +64,7 @@ void func_80035424(s32 arg0) {
     void *entry = func_80008494();
     if (entry != 0) {
         value = arg0;
-        value *= *(s8 *)((u8 *)entry + 0x10);
+        value *= ((unk_func_80035424 *)entry)->unk_10;
     }
     func_80025CBC(value);
 }

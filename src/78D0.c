@@ -5,8 +5,8 @@
 
 extern s32 D_800D0510;
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
-    *(s16 *)((u8 *)&D_800D0518 + 0x10) = 0;
-    *(s32 *)((u8 *)&D_800D0518 + 0xC) = arg0;
+    ((DisplayListState *)&D_800D0518)->index = 0;
+    ((DisplayListState *)&D_800D0518)->size = arg0;
     D_800D0518 = (void *)main_pool_alloc_with_func(arg0, arg1, 0x44594E30, 0);
     D_800D051C = (void *)main_pool_alloc_with_func(arg0, arg1, 0x44594E31, 0);
     Gfx_SwapDisplayListBuffer();

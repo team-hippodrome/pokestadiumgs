@@ -35,6 +35,13 @@ typedef struct ProfilerFrameDataAC80 {
     OSTime vblankTimes[8];
 } ProfilerFrameDataAC80;
 
+typedef struct ProfilerStateAC80 {
+    /* 0x000 */ ProfilerFrameDataAC80 data[3];
+    /* 0x258 */ s16 unk_258;
+    /* 0x25A */ s16 frameIdx1;
+    /* 0x25C */ s16 frameIdx2;
+} ProfilerStateAC80;
+
 typedef struct ProfilerFrameDataB0F0 {
     /* 0x00 */ u8 unk_00[8];
     /* 0x08 */ OSTime gameTimes[3];

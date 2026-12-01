@@ -100,10 +100,10 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     s16 pan = -1;
     s16 volume = -1;
     f32 pitch;
-    u8 *audio_state = &D_80090AA0;
-    switch (arg0) { case 40: if (arg0 == *(u32 *)(audio_state + 8)) {
+    unk_D_80090AA0 *audio_state = (unk_D_80090AA0 *)&D_80090AA0;
+    switch (arg0) { case 40: if (arg0 == audio_state->unk_08) {
 
-        func_8001874C(((audio_state[0] & 0xFF) << 8) | 0x06020000U | 5, 1);
+        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U | 5, 1);
     }
     break; }
     if (arg0 == 107) D_80090BA8 = 1;
@@ -179,32 +179,32 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 122:
     case 123:
     case 124:
-        audio_state[0] ^= 1;
-        func_8001874C(((audio_state[0] & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        audio_state->unk_00 ^= 1;
+        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
 
-        func_80018704(((audio_state[0] & 0xFF) << 8) | 0x04020000U, 1.0f);
+        func_80018704(((audio_state->unk_00 & 0xFF) << 8) | 0x04020000U, 1.0f);
         break;
     case 95:
-        audio_state[0] ^= 1;
+        audio_state->unk_00 ^= 1;
         if ((func_800194A0() % 3) == 0) arg0 = 94;
         pitch = (f32)(func_800194A0() % 10) / 100.0f + 0.95f;
 
-        func_8001874C(((audio_state[0] & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
 
-        func_80018704(((audio_state[0] & 0xFF) << 8) | 0x04020000U, pitch);
+        func_80018704(((audio_state->unk_00 & 0xFF) << 8) | 0x04020000U, pitch);
         break;
     case 66:
     case 67:
     case 68:
     case 69:
         func_800226C0(163);
-        audio_state[0] ^= 1;
-        func_8001874C(((audio_state[0] & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        audio_state->unk_00 ^= 1;
+        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 88:
         func_800226C0(3);
-        audio_state[0] ^= 1;
-        func_8001874C(((audio_state[0] & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        audio_state->unk_00 ^= 1;
+        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 45:
     case 50:
@@ -228,14 +228,14 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 110:
     case 111:
     case 112:
-        audio_state[4] = (u8)(audio_state[4] + 1) % 3;
-        func_8001874C((((audio_state[4] + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
-        audio_state[16] = audio_state[4] + 3;
+        audio_state->unk_04 = (u8)(audio_state->unk_04 + 1) % 3;
+        func_8001874C((((audio_state->unk_04 + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        audio_state->unk_10 = audio_state->unk_04 + 3;
         break;
     case 10:
     case 70:
-        audio_state[4] = (u8)(audio_state[4] + 1) % 2;
-        func_8001874C((((audio_state[4] + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        audio_state->unk_04 = (u8)(audio_state->unk_04 + 1) % 2;
+        func_8001874C((((audio_state->unk_04 + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 65537:
     case 65538:
@@ -281,12 +281,12 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
         break;
     case 60:
         func_8001874C(0x06020200U, (s8)arg0);
-        audio_state[12] = 0;
+        audio_state->unk_0C = 0;
         break;
     case 62:
-        if (audio_state[12] == 0) {
+        if (audio_state->unk_0C == 0) {
             func_8001874C(0x06020300U, (s8)arg0);
-            audio_state[12] = 1;
+            audio_state->unk_0C = 1;
         } else {
             func_80018704(0x04020300U, 1.2f);
         }
@@ -295,7 +295,7 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
         func_80025848(62);
         func_8001874C(0x06020200U, (s8)arg0);
         func_80018704(0x04020300U, 1.0f);
-        audio_state[12] = 0;
+        audio_state->unk_0C = 0;
         break;
     case 63:
     case 64:
@@ -320,7 +320,7 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     default:
         return;
     }
-    (*(u32 *)(audio_state + 8)) = arg0;
+    audio_state->unk_08 = arg0;
     switch (arg0) {
     case 102:
         pan = arg1 == 0 ? 10 : 117;
@@ -336,8 +336,8 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
         volume = 127;
         break;
     }
-    if (pan != -1) func_8001874C(0x03020000U | ((audio_state[16] & 0xFF) << 8), (s8)pan);
-    if (volume != -1) func_80018704(0x02020000U | ((audio_state[16] & 0xFF) << 8), volume / 127.0f);
+    if (pan != -1) func_8001874C(0x03020000U | ((audio_state->unk_10 & 0xFF) << 8), (s8)pan);
+    if (volume != -1) func_80018704(0x02020000U | ((audio_state->unk_10 & 0xFF) << 8), volume / 127.0f);
 }
 void func_80025848(s32 arg0) {
     switch (arg0) {

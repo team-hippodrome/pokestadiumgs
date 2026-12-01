@@ -45,28 +45,35 @@ void Minigame_ResetPlayerSubstate(s32 *arg0) {
 }
 
 void func_80072184(u8 *arg0) {
-    arg0[0x2183] = 5;
-    arg0[0x2180] = 0;
-    arg0[0x2181] = 1;
+    unk_D_801291E0 *s = (unk_D_801291E0 *)arg0;
+
+    s->unk_2183 = 5;
+    s->unk_2180 = 0;
+    s->unk_2181 = 1;
     // FAKE: s8 store to a byte Minigame_MapControllerButtons reads as u8 bit flags;
     // diff score 130 without it.
-    *(s8 *)(arg0 + 0x2182) = 1;
-    *(s32 *)(arg0 + 0x2184) = 0;
-    func_800720A8((unk_func_800720A8 *)(arg0 + 0x2188));
-    Minigame_ResetPlayerSubstate((s32 *)(arg0 + 0x21F8));
+    *(s8 *)&s->unk_2182 = 1;
+    s->unk_2184 = 0;
+    func_800720A8(&s->unk_2188);
+    Minigame_ResetPlayerSubstate(s->unk_21F8);
 }
 
 void Minigame_SetModeDefaults(u8 *arg0) {
-    *(s16 *)(arg0 + 0) = 4;
-    arg0[0xE] = 1;
+    unk_D_8012B3E8 *s = (unk_D_8012B3E8 *)arg0;
+
+    s->unk_00 = 4;
+    s->unk_0E = 1;
 }
 
 void Minigame_MapControllerButtons(u8 *arg0, u8 *arg1) {
-    arg1[0xE] = 0;
-    if (arg0[0x2182] & 1) arg1[0xE] |= 1;
-    if (arg0[0x2182] & 2) arg1[0xE] |= 2;
-    if (arg0[0x2182] & 4) arg1[0xE] |= 4;
-    if (arg0[0x2182] & 8) arg1[0xE] |= 8;
+    unk_D_801291E0 *src = (unk_D_801291E0 *)arg0;
+    unk_D_8012B3E8 *dst = (unk_D_8012B3E8 *)arg1;
+
+    dst->unk_0E = 0;
+    if (src->unk_2182 & 1) dst->unk_0E |= 1;
+    if (src->unk_2182 & 2) dst->unk_0E |= 2;
+    if (src->unk_2182 & 4) dst->unk_0E |= 4;
+    if (src->unk_2182 & 8) dst->unk_0E |= 8;
 }
 
 
@@ -141,7 +148,7 @@ void func_800723FC(s32 arg0, s32 *arg1)
   int new_var;
   u8 *p3ce = &D_8012B3CE;
   u8 *out = (u8 *) ((u32) (&D_8012B3E8));
-  if (((u8 *) (&D_801291E0))[0x2180] == 4)
+  if (((unk_D_801291E0 *)(&D_801291E0))->unk_2180 == 4)
   {
     *arg1 = 0xFF;
     return;
@@ -158,13 +165,13 @@ void func_800723FC(s32 arg0, s32 *arg1)
     case 2:
       if (arg0 == 2)
     {
-      arg0 = (((((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21A6)))) >> 15) != 0) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21BE)))) >> 15) != 0)) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21D6)))) >> 15) != 0)) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21EE)))) >> 15) != 0));
+      arg0 = (((((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[0].unk_16.unk_02)) >> 15) != 0) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[1].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[2].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[3].unk_16.unk_02)) >> 15) != 0));
       if (arg0 != 1)
       {
         if (out)
         {
         }
-        func_80072264((u8 *) (&D_801291E0), out, ((((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21A6)))) >> 15) != 0) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21BE)))) >> 15) != 0)) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21D6)))) >> 15) != 0)) + ((((unsigned) (*((u16 *) (((u8 *) (&D_801291E0)) + 0x21EE)))) >> 15) != 0));
+        func_80072264((u8 *) (&D_801291E0), out, ((((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[0].unk_16.unk_02)) >> 15) != 0) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[1].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[2].unk_16.unk_02)) >> 15) != 0)) + ((((unsigned) (((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[3].unk_16.unk_02)) >> 15) != 0));
         Fragment_Load(((((u32) D_8AC00000) & 0x0FF00000) >> 20) - 0x10, fragment43_ROM_START, fragment44_ROM_START);
         Fragment_LoadAndCall(((((u32) D_8AB00000) & 0x0FF00000) >> 20) - 0x10, fragment45_ROM_START, fragment46_ROM_START, 0, (u32)out);
 
@@ -231,7 +238,7 @@ void func_800723FC(s32 arg0, s32 *arg1)
   // FAKE: the dead halfword product is load-bearing; it steers uopt's temp
   // coloring.  With a plain `== 0` the call's s0 base is materialized
   // before the bnel and the tail shifts.  diff score 27 without it.
-  if ((*p364) == ((*((u16 *) (((u8 *) (&D_801291E0)) + 0x21BE))) * 0))
+  if ((*p364) == ((((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[1].unk_16.unk_02) * 0))
   {
     func_800720A8(&D_8012B368);
   }
@@ -247,7 +254,7 @@ void func_80072650(u8 *arg0) {
     s32 var_v0;
     u32 temp_v0;
 
-    temp_v0 = *(u32 *)(arg0 + 0x2184);
+    temp_v0 = (u32)((unk_D_801291E0 *)arg0)->unk_2184;
     if (temp_v0 == 3U) {
         goto block_3;
     }
@@ -260,16 +267,16 @@ void func_80072650(u8 *arg0) {
     goto block_default;
 block_3:
     D_8012B3E8.unk_00 = 6;
-    var_v0 = *(s32 *)(arg0 + 0x2200);
+    var_v0 = ((unk_D_801291E0 *)arg0)->unk_21F8[2];
     goto block_6;
 block_4:
     D_8012B3E8.unk_00 = 4;
-    var_v0 = *(s32 *)(arg0 + 0x2204);
+    var_v0 = ((unk_D_801291E0 *)arg0)->unk_21F8[3];
     Minigame_MapControllerButtons(arg0, (u8 *)&D_8012B3E8);
     goto block_6;
 block_default:
     D_8012B3E8.unk_00 = 6;
-    var_v0 = *(s32 *)(arg0 + 0x2200);
+    var_v0 = ((unk_D_801291E0 *)arg0)->unk_21F8[2];
     Minigame_MapControllerButtons(arg0, (u8 *)&D_8012B3E8);
 block_6:
     switch (var_v0) {
@@ -316,7 +323,7 @@ extern u8 D_87F00000[];
 extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];
-#define G ((u8 *)&D_801291E0)
+#define G ((unk_D_801291E0 *)&D_801291E0)
 void func_800727D4(s32 arg0) {
     s32 state;
     main_pool_push_state(0x6D696E69);
@@ -324,8 +331,8 @@ void func_800727D4(s32 arg0) {
     Fragment_Load(SEG(D_87F00000), fragment64_ROM_START, fragment64_ROM_END);
     Fragment_Load(SEG(D_81000000), fragment26_ROM_START, fragment26_ROM_END);
     Fragment_Load(SEG(D_81900000), fragment2_ROM_START, fragment2_ROM_END);
-    func_80072184(G);
-    Minigame_ProcessInput(G);
+    func_80072184((u8 *)G);
+    Minigame_ProcessInput((u8 *)G);
     Minigame_SetModeDefaults((u8 *)&D_8012B3E8);
     switch (arg0) {
         case 0:
@@ -338,24 +345,24 @@ void func_800727D4(s32 arg0) {
             }
             state = D_800A5B00[D_8009F870];
             // s8 store: the stored 1 shares the register of the switch compare
-            *(s8 *)(G + 0x2181) = 1;
-            G[0x2180] = 4;
-            G[0x2182] = 0xF;
-            Minigame_ProcessPlayerEvents(G, G[0x2182], 0);
+            *(s8 *)&G->unk_2181 = 1;
+            G->unk_2180 = 4;
+            G->unk_2182 = 0xF;
+            Minigame_ProcessPlayerEvents((u8 *)G, G->unk_2182, 0);
             break;
     }
-    Minigame_UpdateControllerState(G, G[0x2182]);
-    Minigame_ResetControllerPoll(G);
+    Minigame_UpdateControllerState((u8 *)G, G->unk_2182);
+    Minigame_ResetControllerPoll((u8 *)G);
     // a goto loop (not do/while) gives G s2 and &state s3
 loop:
     main_pool_push_state(0x7A6D676D);
     switch (state) {
     case 0xFE:
-        func_80072650(G);
+        func_80072650((u8 *)G);
         Fragment_Load(SEG(D_8AC00000), fragment43_ROM_START, fragment43_ROM_END);
         Fragment_LoadAndCall(SEG(D_8AB00000), fragment45_ROM_START, fragment45_ROM_END, 0, (u32)&D_8012B3E8);
         if (D_8012B3F8 != 0) {
-            *(s32 *)(G + 0x2184) = 6;
+            G->unk_2184 = 6;
         }
         state = -1;
         break;
@@ -369,15 +376,15 @@ loop:
         func_800723FC(Fragment_LoadAndCall(SEG(D_86000000), fragment47_ROM_START, fragment47_ROM_END, 0, (u32)G), &state);
         break;
     case 2:
-        Minigame_UpdateControllerState(G, G[0x2182]);
+        Minigame_UpdateControllerState((u8 *)G, G->unk_2182);
         func_800723FC(Fragment_LoadAndCall(SEG(D_86500000), fragment53_ROM_START, fragment53_ROM_END, 0, (u32)G), &state);
         break;
     case 5:
-        Minigame_UpdateControllerState(G, G[0x2182]);
+        Minigame_UpdateControllerState((u8 *)G, G->unk_2182);
         func_800723FC(Fragment_LoadAndCall(SEG(D_86600000), fragment54_ROM_START, fragment54_ROM_END, 0, (u32)G), &state);
         break;
     case 8:
-        Minigame_UpdateControllerState(G, G[0x2182]);
+        Minigame_UpdateControllerState((u8 *)G, G->unk_2182);
         func_800723FC(Fragment_LoadAndCall(SEG(D_86700000), fragment55_ROM_START, fragment55_ROM_END, 0, (u32)G), &state);
         break;
     case 10:
@@ -390,7 +397,7 @@ loop:
     case 3:
         Fragment_Load(SEG(D_87D00000), fragment65_ROM_START, fragment65_ROM_END);
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
-        Minigame_UpdateControllerState(G, G[0x2182]);
+        Minigame_UpdateControllerState((u8 *)G, G->unk_2182);
         func_800723FC(Fragment_LoadAndCall(SEG(D_86200000), fragment50_ROM_START, fragment50_ROM_END, 0, (u32)G), &state);
         break;
     case 4:
@@ -405,7 +412,7 @@ loop:
         break;
     case 7:
         Fragment_Load(SEG(D_87C00000), fragment48_ROM_START, fragment48_ROM_END);
-        Minigame_UpdateControllerState(G, G[0x2182]);
+        Minigame_UpdateControllerState((u8 *)G, G->unk_2182);
         func_800723FC(Fragment_LoadAndCall(SEG(D_86900000), fragment59_ROM_START, fragment59_ROM_END, 0, (u32)G), &state);
         break;
     case 9:
@@ -420,7 +427,7 @@ loop:
     }
     main_pool_pop_state(0x7A6D676D);
     if (state != 0xFF) goto loop;
-    Minigame_ResetRoundPlayers(G);
+    Minigame_ResetRoundPlayers((u8 *)G);
     func_80035424(2);
     main_pool_pop_state(0x6D696E69);
 }

@@ -5,18 +5,35 @@
 
 
 typedef struct {
-    s16 width, height, left, right, top, bottom;
-    s8 resolution, mode, imageCount, depthFlag, type;
-    u8 fadeMode, duration, progress;
-    u16 clearColor;
-    s8 currentImage, status;
-    s32 images[3];
+    /* 0x00 */ s16 width;
+    /* 0x02 */ s16 height;
+    /* 0x04 */ s16 left;
+    /* 0x06 */ s16 right;
+    /* 0x08 */ s16 top;
+    /* 0x0A */ s16 bottom;
+    /* 0x0C */ s8 resolution;
+    /* 0x0D */ s8 mode;
+    /* 0x0E */ s8 imageCount;
+    /* 0x0F */ s8 depthFlag;
+    /* 0x10 */ s8 type;
+    /* 0x11 */ u8 fadeMode;
+    /* 0x12 */ u8 duration;
+    /* 0x13 */ u8 progress;
+    /* 0x14 */ u16 clearColor;
+    /* 0x16 */ s8 currentImage;
+    /* 0x17 */ s8 status;
+    /* 0x18 */ s32 images[3];
 } StageContextRecord;
 
 typedef struct {
-    u8 pad16[0x16];
-    s8 index16;
-} Func80008944State;
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ s8 unk_01;
+    /* 0x02 */ s8 unk_02;
+    /* 0x03 */ s8 unk_03;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+} unk_D_800D0540;
 
 
 /* Function prototypes */

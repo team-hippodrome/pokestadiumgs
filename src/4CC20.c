@@ -38,72 +38,72 @@ extern u8 fragment27_ROM_START[];
 
 s32 func_8004C09C(u16 flags) {
     s32 cachedState;
-    s32 state;
+    unk_D_80097120 *state;
     s32 i;
 
     cachedState = D_80097120;
     if (cachedState == 0) {
-        if ((state = main_pool_alloc(0x22C, 0)) != 0) {
-            main_pool_set_func((u8*)(u32)state, 0, (s32)func_8004C088);
-            if ((*(u16*)(u32)state = flags) & 1) {
-                *(s32 *)((u8 *)(u32)state + 4) = BinArchive_Open(func_800356CC(1), 0, 1, 0);
+        if ((state = (unk_D_80097120 *)main_pool_alloc(0x22C, 0)) != NULL) {
+            main_pool_set_func((u8 *)state, 0, (s32)func_8004C088);
+            if ((state->unk_00 = flags) & 1) {
+                state->unk_04 = BinArchive_Open(func_800356CC(1), 0, 1, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 4) = 0;
+                state->unk_04 = 0;
             }
-            if (*(u16 *)(u32)state & 2) {
-                *(s32 *)((u8 *)(u32)state + 8) = BinArchive_Open(func_800356CC(2), 0, 1, 0);
-                *(s32 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)state + 8) + 0x428) = D_80097124;
-                *(s32 *)((u8 *)(u32)*(s32 *)((u8 *)(u32)state + 8) + 0x18) = D_80097128;
+            if (state->unk_00 & 2) {
+                state->unk_08 = BinArchive_Open(func_800356CC(2), 0, 1, 0);
+                ((unk_func_8004C3B0 *)state->unk_08)->unk_10[0x41].unk_08 = D_80097124;
+                ((unk_func_8004C3B0 *)state->unk_08)->unk_10[0].unk_08 = D_80097128;
             } else {
-                *(s32 *)((u8 *)(u32)state + 8) = 0;
+                state->unk_08 = 0;
             }
             for (i = 0; i < 128; i++) {
-                *(s32*)((u8*)(u32)state + 0x2C + i * 4) = 0;
+                state->unk_2C[i] = 0;
             }
-            if (*(u16 *)(u32)state & 4) {
-                *(s32 *)((u8 *)(u32)state + 0xC) = BinArchive_Open(func_800356CC(8), 0, 1, 0);
+            if (state->unk_00 & 4) {
+                state->unk_0C = BinArchive_Open(func_800356CC(8), 0, 1, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0xC) = 0;
+                state->unk_0C = 0;
             }
-            if (*(u16 *)(u32)state & 8) {
-                *(s32 *)((u8 *)(u32)state + 0x10) = BinArchive_Open(func_800356CC(4), 0, 1, 0);
-                *(s32 *)((u8 *)(u32)state + 0x14) = BinArchive_Open(func_800356CC(0x11), 0, 1, 0);
-                *(s32 *)((u8 *)(u32)state + 0x18) = BinArchive_Open(func_800356CC(0x12), 0, 1, 0);
+            if (state->unk_00 & 8) {
+                state->unk_10 = BinArchive_Open(func_800356CC(4), 0, 1, 0);
+                state->unk_14 = BinArchive_Open(func_800356CC(0x11), 0, 1, 0);
+                state->unk_18 = BinArchive_Open(func_800356CC(0x12), 0, 1, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x10) = 0;
-                *(s32 *)((u8 *)(u32)state + 0x14) = 0;
-                *(s32 *)((u8 *)(u32)state + 0x18) = 0;
+                state->unk_10 = 0;
+                state->unk_14 = 0;
+                state->unk_18 = 0;
             }
-            if (*(u16 *)(u32)state & 0x100) {
-                *(s32 *)((u8 *)(u32)state + 0x1C) = BinArchive_Open(func_800356CC(3), 0, 1, 0);
+            if (state->unk_00 & 0x100) {
+                state->unk_1C = BinArchive_Open(func_800356CC(3), 0, 1, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x1C) = 0;
+                state->unk_1C = 0;
             }
-            if (*(u16 *)(u32)state & 0x10) {
-                *(s32 *)((u8 *)(u32)state + 0x20) = BinArchive_Open(func_800356CC(0xD), 0, 1, 0);
+            if (state->unk_00 & 0x10) {
+                state->unk_20 = BinArchive_Open(func_800356CC(0xD), 0, 1, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x20) = 0;
+                state->unk_20 = 0;
             }
-            if (*(u16 *)(u32)state & 0x20) {
-                *(s32 *)((u8 *)(u32)state + 0x24) = BinArchive_Open(func_800356CC(0xC), 0, 1, 1);
+            if (state->unk_00 & 0x20) {
+                state->unk_24 = BinArchive_Open(func_800356CC(0xC), 0, 1, 1);
                 Fragment_Load(((((u32)&D_81000000 & 0x0FF00000) >> 20) - 0x10), &fragment26_ROM_START, &fragment27_ROM_START);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x24) = 0;
+                state->unk_24 = 0;
             }
-            if (*(u16 *)(u32)state & 0x40) {
-                *(s32 *)((u8 *)(u32)state + 0x28) = BinArchive_Open(func_800356CC(0xF), 0, 1, 0);
+            if (state->unk_00 & 0x40) {
+                state->unk_28 = BinArchive_Open(func_800356CC(0xF), 0, 1, 0);
             } else {
-                *(s32 *)((u8 *)(u32)state + 0x28) = 0;
+                state->unk_28 = 0;
             }
-            D_80097120 = state;
+            D_80097120 = (s32)state;
             D_80128080.index = -1;
             D_80128080.spacing = 0;
             D_80128080.texture = NULL;
         }
     } else {
-        state = cachedState;
+        state = (unk_D_80097120 *)cachedState;
     }
-    return state;
+    return (s32)state;
 }
 
 extern s32 D_80097120; void func_8004C398(void) { D_80097120 = 0; }
@@ -112,12 +112,12 @@ void func_8004C3A4(s32 unused, u8 *arg1) { *(s32 *)arg1 = 0; }
 
 s32 func_8004C3B0(s32 arg0, s32 arg1) {
     s32 result;
-    u8 *entry;
+    unk_func_8004C3B0_entry *entry;
     result = 0;
     if (arg0 != 0 && arg1 >= 0) {
-        entry = (u8 *)((u8 *)(u32)arg0 + arg1 * 0x10 + 0x10);
-        if ((u32)arg1 < (u32)*(s32 *)((u8 *)(u32)arg0 + 0xC) && entry != NULL) {
-            result = *(s32 *)(entry + 8);
+        entry = &((unk_func_8004C3B0 *)arg0)->unk_10[arg1];
+        if ((u32)arg1 < ((unk_func_8004C3B0 *)arg0)->unk_0C && entry != NULL) {
+            result = entry->unk_08;
         }
     }
     return result;
@@ -150,13 +150,13 @@ s32 func_8004C468(s32 arg0, s32 arg1) {
 
 extern s32 D_80097120; s32 func_8004C4A4(void) { return D_80097120; }
 
-extern s32 D_80097120; extern s32 func_8004C3EC(s32,s32,s32); s32 func_8004C4B0(s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&func_8004C3EC(*(s32*)((u8*)(u32)ptr+8),value,1)!=0)result=1; return result;}
+extern s32 D_80097120; extern s32 func_8004C3EC(s32,s32,s32); s32 func_8004C4B0(s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&func_8004C3EC(ptr->unk_08,value,1)!=0)result=1; return result;}
 
-extern s32 D_80097120; extern s32 func_8004C468(s32,s32); s32 func_8004C504(s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0)result=func_8004C468(*(s32*)((u8*)(u32)ptr+8),value); return result;}
+extern s32 D_80097120; extern s32 func_8004C468(s32,s32); s32 func_8004C504(s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0)result=func_8004C468(ptr->unk_08,value); return result;}
 
-extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&index>=0xA&&index<0x80){*(s32*)((u8*)(u32)ptr+index*4+0x2C)=value; result=1;} return result;}
+extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&index>=0xA&&index<0x80){ptr->unk_2C[index]=value; result=1;} return result;}
 
-extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; s32 ptr=D_80097120; if(ptr!=0&&*(s32*)((u8*)(u32)ptr+8)!=0&&index>0&&index<10&&value>=0){*(s32*)((u8*)(u32)ptr+index*4+0x2C)=value; result=1;} return result;}
+extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&index>0&&index<10&&value>=0){ptr->unk_2C[index]=value; result=1;} return result;}
 
 void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     s8* number;
@@ -175,7 +175,7 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
                 code = cursor[1] + code * 10 - '0';
                 cursor += 2;
                 if (code > 0 && (number = formatted, code < 10)) {
-                    sprintf((char*)formatted, D_800A4520, *(s32*)((u8*)(u32)D_80097120 + code * 4 + 0x2C));
+                    sprintf((char*)formatted, D_800A4520, ((unk_D_80097120 *)D_80097120)->unk_2C[code]);
                     if (*number != 0) {
                         do {
                             if (output - start < capacity - 1) {
@@ -185,7 +185,7 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
                         } while (*number != 0);
                     }
                 } else if (code >= 10 && code < 128) {
-                    s8* replacement = *(s8**)((u8*)(u32)D_80097120 + code * 4 + 0x2C);
+                    s8* replacement = (s8*)((unk_D_80097120 *)D_80097120)->unk_2C[code];
                     if (replacement != NULL) {
                         s8* scan;
                         s32 value = *replacement;
@@ -215,25 +215,25 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
 
 void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId) {
     void* result = NULL;
-    s32 table;
+    unk_func_8004C7A0* table;
     u8* text;
     if (archiveId >= 0) {
-        table = 0;
+        table = NULL;
         switch (archiveId) {
         case 0x41:
-            table = D_80097124;
+            table = (unk_func_8004C7A0*)D_80097124;
             break;
         case 0:
-            table = D_80097128;
+            table = (unk_func_8004C7A0*)D_80097128;
             break;
         default:
             if (D_80097120 != 0) {
-                table = func_8004C3B0(*(s32*)((u8*)(u32)D_80097120 + 8), archiveId);
+                table = (unk_func_8004C7A0*)func_8004C3B0(((unk_D_80097120 *)D_80097120)->unk_08, archiveId);
             }
             break;
         }
-        if (table != 0 && entryId >= 0 && (u32)entryId < *(u32*)(u32)table) {
-            text = (u8*)(*(u32*)((u8*)(u32)table + entryId * 4 + 4) + (u32)table);
+        if (table != NULL && entryId >= 0 && (u32)entryId < table->unk_00) {
+            text = (u8*)(table->unk_04[entryId] + (u32)table);
             if (destination == NULL) {
                 result = text;
             } else {
@@ -265,19 +265,19 @@ s32 arg0;
     s32 sp18;
     s32 result;
     s32 i;
-    s32 value;
+    unk_func_8004C7A0 *value;
     result = 0;
     if (D_80097120 != 0) {
         sp18 = 0;
-        value = func_8004C3EC(*(s32 *)((u8 *)(u32)D_80097120 + 4), arg0, 1);
+        value = (unk_func_8004C7A0 *)func_8004C3EC(((unk_D_80097120 *)D_80097120)->unk_04, arg0, 1);
         result = sp18;
-        if (value != 0) {
+        if (value != NULL) {
             i = 0;
-            if (*(s32 *)(u32)value != 0) {
+            if (value->unk_00 != 0) {
                 do {
                     i++;
-                    *(s32 *)((u8 *)(u32)value + i * 4) &= 0xFFFFF;
-                } while ((u32)i < (u32)*(s32 *)(u32)value);
+                    ((s32 *)value)[i] &= 0xFFFFF;
+                } while ((u32)i < value->unk_00);
             }
             result = 1;
         }
@@ -291,7 +291,7 @@ s32 func_8004C948(s32 arg0) {
 
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (4)));
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_04;
         if (temp_a0 != 0) {
             var_v1 = func_8004C468(temp_a0, arg0);
         }
@@ -302,12 +302,12 @@ s32 func_8004C948(s32 arg0) {
 extern s32 func_8004C3B0(s32, s32);
 s32 func_8004C990(s32 arg0, s32 arg1) {
     s32 var_v1;
-    s32 temp_v0;
+    unk_func_8004C7A0 *temp_v0;
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_v0 = func_8004C3B0(*(s32 *)((u8 *)(u32)D_80097120 + 4), arg0);
-        if (temp_v0 != 0 && arg1 >= 0 && (u32)arg1 < (u32)*(s32 *)(u32)temp_v0) {
-            var_v1 = *(s32 *)((u8 *)(u32)temp_v0 + arg1 * 4 + 4) + temp_v0 - 8;
+        temp_v0 = (unk_func_8004C7A0 *)func_8004C3B0(((unk_D_80097120 *)D_80097120)->unk_04, arg0);
+        if (temp_v0 != NULL && arg1 >= 0 && (u32)arg1 < temp_v0->unk_00) {
+            var_v1 = (s32)temp_v0->unk_04[arg1] + (s32)temp_v0 - 8;
         }
     }
     return var_v1;
@@ -326,11 +326,11 @@ u8 *func_8004CA60(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0
 s32 func_8004CA74(u8 *arg0) {
     s32 result = 0;
     if (arg0 != NULL) {
-        switch (arg0[5]) {
-        case 0: result = (*(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0)) / 2; break;
-        case 1: result = *(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0); break;
-        case 2: result = (*(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0)) * 2; break;
-        case 3: result = (*(u16 *)(arg0 + 2) * *(u16 *)(arg0 + 0)) * 4; break;
+        switch (((TextureRenderHeader *)arg0)->size) {
+        case 0: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) / 2; break;
+        case 1: result = ((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height; break;
+        case 2: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) * 2; break;
+        case 3: result = (((TextureRenderHeader *)arg0)->width * ((TextureRenderHeader *)arg0)->height) * 4; break;
         default: break;
         }
     }
@@ -474,7 +474,7 @@ s32 func_8004D1FC(u8 *arg0) {
     sp4C = 0;
     if (arg0 != NULL) {
         sp4C = 1;
-        func_800459AC(func_8004CA60(arg0), (*(u8 *)((u8 *)(arg0) + (4))), (*(u8 *)((u8 *)(arg0) + (5))), (*(u16 *)((u8 *)(arg0) + (0))), (s32) (*(u16 *)((u8 *)(arg0) + (2))), 1, 0, 2, 2, 0, 0, 0, 0);
+        func_800459AC(func_8004CA60(arg0), ((TextureRenderHeader *)arg0)->format, ((TextureRenderHeader *)arg0)->size, ((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height, 1, 0, 2, 2, 0, 0, 0, 0);
     }
     return sp4C;
 }
@@ -486,8 +486,8 @@ s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg0 != NULL) {
         sp54 = 1;
         func_80045DB4(func_8004CA60(arg0), arg1, arg2,
-                      *(u8 *)(arg0 + 4), (s32)*(u8 *)(arg0 + 5),
-                      (s32)*(u16 *)(arg0 + 0), (s32)*(u16 *)(arg0 + 2),
+                      ((TextureRenderHeader *)arg0)->format, (s32)((TextureRenderHeader *)arg0)->size,
+                      (s32)((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height,
                       1, 0, 2, 2, 0, 0, 0, 0);
     }
     return sp54;
@@ -499,13 +499,13 @@ s32 func_8004D334(s32 archive, s32 entry) {
     s32 result;
     result = 0;
     D_80128080.texture = (u8*)func_8004C990(archive, entry);
-    if (D_80128080.texture != NULL && *(s32*)((u8*)(u32)D_80097120 + 4) != 0) {
+    if (D_80128080.texture != NULL && ((unk_D_80097120 *)D_80097120)->unk_04 != 0) {
         D_80128080.index = func_8004D314(archive, entry);
         if (D_80128080.index >= 0) {
             result = 1;
             func_800459AC(func_8004CA60(D_80128080.texture),
-                           D_80128080.texture[4], D_80128080.texture[5], *(u16*)D_80128080.texture,
-                           (s32)*(u16*)(D_80128080.texture + 2), 1, 0, 2, 2, 0, 0, 0, 0);
+                           ((TextureRenderHeader *)D_80128080.texture)->format, ((TextureRenderHeader *)D_80128080.texture)->size, ((TextureRenderHeader *)D_80128080.texture)->width,
+                           (s32)((TextureRenderHeader *)D_80128080.texture)->height, 1, 0, 2, 2, 0, 0, 0, 0);
         }
     }
     return result;
@@ -552,7 +552,7 @@ void func_8004D488(s32 x, s32 y, u8* text) {
             glyph = func_8004D43C(D_80128080.index, character);
             if (glyph >= 0) {
                 func_80044270((s16)x, (s16)y, (s16)width,
-                              *(s16*)(D_80128080.texture + 2),
+                              (s16)((TextureRenderHeader *)D_80128080.texture)->height,
                               (width * glyph) << 5, 0, 0x400, 0x400, 0);
             }
             nextCharacter = *cursor;
@@ -607,34 +607,34 @@ void func_8004D5B8(s32 x, s32 y, s32 alignment, const char* format, ...) {
 }
 
 extern s32 func_8004C3EC(s32, s32, s32);
-s32 func_8004D690(s32 value) { s32 result = 0; s32 ptr = D_80097120; if (ptr != 0 && *(s32 *)((u8 *)(u32)ptr + 0xC) != 0) result = func_8004C3EC(*(s32 *)((u8 *)(u32)ptr + 0xC), value, 1); return result; }
+s32 func_8004D690(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C3EC(ptr->unk_0C, value, 1); return result; }
 
 extern s32 func_8004C468(s32, s32);
-s32 func_8004D6D8(s32 value) { s32 result = 0; s32 ptr = D_80097120; if (ptr != 0 && *(s32 *)((u8 *)(u32)ptr + 0xC) != 0) result = func_8004C468(*(s32 *)((u8 *)(u32)ptr + 0xC), value); return result; }
+s32 func_8004D6D8(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = func_8004C468(ptr->unk_0C, value); return result; }
 
 extern void func_80003F74(u8*, u8*, u8*, s32);
 u8* func_8004D720(u8* destination, s32 id, s32 alternate, s32 variant) {
     u8* result = NULL;
-    u8* normalArchive = *(u8**)((u8*)(u32)D_80097120 + 0x10);
-    u8* alternateArchive = *(u8**)((u8*)(u32)D_80097120 + 0x14);
-    u8* specialArchive = *(u8**)((u8*)(u32)D_80097120 + 0x18);
-    u8* entry;
+    unk_func_8004C3B0* normalArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_10;
+    unk_func_8004C3B0* alternateArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_14;
+    unk_func_8004C3B0* specialArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_18;
+    unk_func_8004C3B0_entry* entry;
     u8* start;
     u8* end;
     if (normalArchive != NULL && alternateArchive != NULL && specialArchive != NULL) {
         if (id > 0 && id < 0x118) {
             if (id == 0xEB) {
-                entry = (u8*)((u32)specialArchive + (u32)variant * 0x10);
-                start = (u8*)(*(u32*)(specialArchive + 4) + *(u32*)(entry + 0x10));
-                end = *(u32*)(entry + 0x14) + start;
+                entry = &specialArchive->unk_10[(u32)variant];
+                start = (u8*)(entry->unk_00 + specialArchive->unk_04);
+                end = entry->unk_04 + start;
             } else if (alternate != 0) {
-                entry = (u8*)((u32)alternateArchive + (u32)id * 0x10);
-                start = (u8*)(*(u32*)(alternateArchive + 4) + *(u32*)entry);
-                end = *(u32*)(entry + 4) + start;
+                entry = &((unk_func_8004C3B0_entry*)alternateArchive)[(u32)id];
+                start = (u8*)(entry->unk_00 + alternateArchive->unk_04);
+                end = entry->unk_04 + start;
             } else {
-                entry = (u8*)((u32)normalArchive + (u32)id * 0x10);
-                start = (u8*)(*(u32*)(normalArchive + 4) + *(u32*)entry);
-                end = *(u32*)(entry + 4) + start;
+                entry = &((unk_func_8004C3B0_entry*)normalArchive)[(u32)id];
+                start = (u8*)(entry->unk_00 + normalArchive->unk_04);
+                end = entry->unk_04 + start;
             }
             func_80003F74(destination, start, end, 0);
             result = destination;
@@ -689,9 +689,9 @@ u8* func_8004D878(u8* destination, s32 id, u8* mon) {
             work.mode = 0;
             id = func_80064728(mon);
             if (id == 0xEB) {
-                work.variant = func_8003F954(*(u16*)(mon + 0x16));
+                work.variant = func_8003F954(((unk_func_8004D878 *)mon)->unk_16);
             }
-            if (func_8006456C(*(u16*)(mon + 0x16)) != 0) {
+            if (func_8006456C(((unk_func_8004D878 *)mon)->unk_16) != 0) {
                 work.mode = func_8004B98C(id);
                 switch (work.mode) {
                 case 1:
@@ -735,16 +735,16 @@ s32 func_8004DA18(void *arg0) {
     s32 var_s0;
 
     var_s0 = 1;
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x18)))) == 0) {
+    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_18) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x1C)))) == 0) {
+    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_1C) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x20)))) == 0) {
+    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_20) == 0) {
         var_s0 = 0;
     }
-    if (func_8004C8C0((*(u16 *)((u8 *)(arg0) + (0x24)))) == 0) {
+    if (func_8004C8C0(((unk_func_8004DA18 *)arg0)->unk_24) == 0) {
         var_s0 = 0;
     }
     return var_s0;
@@ -753,9 +753,9 @@ s32 func_8004DA18(void *arg0) {
 extern s32 func_8004C8C0(u16); extern s32 func_8004DD1C(s32);
 s32 func_8004DA8C(u8 *arg0) {
     s32 result = 1;
-    if (arg0[0x15] == 0) {
-        if (func_8004C8C0(*(u16 *)(arg0 + 0x10)) == 0) result = 0;
-    } else if (func_8004DD1C(*(u16 *)(arg0 + 0x12)) == 0) {
+    if (((unk_func_8004DA8C *)arg0)->unk_15 == 0) {
+        if (func_8004C8C0(((unk_func_8004DA8C *)arg0)->unk_10) == 0) result = 0;
+    } else if (func_8004DD1C(((unk_func_8004DA8C *)arg0)->unk_12) == 0) {
         result = 0;
     }
     return result;
@@ -771,8 +771,8 @@ s32 func_8004DAF0(void *arg0, s32 *arg1) {
     s32 flags;
 
     result.value = 1;
-    flags = func_8004EB1C(*(s32 *)((u8 *)arg0 + 0x10));
-    if (func_8004C4B0(*(u16 *)((u8 *)arg0 + 0x20)) == 0) {
+    flags = func_8004EB1C(((unk_func_8004DAF0 *)arg0)->unk_10);
+    if (func_8004C4B0(((unk_func_8004DAF0 *)arg0)->unk_20) == 0) {
         result.value = 0;
     }
     if (arg1 != NULL) {
@@ -821,7 +821,7 @@ s32 func_8004DC6C(s32 arg0) {
 
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x1C)));
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_1C;
         if (temp_a0 != 0) {
             var_v1 = func_8004C3EC(temp_a0, arg0, 1);
         }
@@ -835,7 +835,7 @@ s32 func_8004DCB4(s32 arg0) {
 
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x1C)));
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_1C;
         if (temp_a0 != 0) {
             var_v1 = func_8004C468(temp_a0, arg0);
         }
@@ -853,7 +853,7 @@ s32 func_8004DD1C(s32 arg0) {
 
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x20)));
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_20;
         if (temp_a0 != 0) {
             var_v1 = func_8004C3EC(temp_a0, arg0, 1);
         }
@@ -867,7 +867,7 @@ s32 func_8004DD64(s32 arg0) {
 
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x20)));
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_20;
         if (temp_a0 != 0) {
             var_v1 = func_8004C468(temp_a0, arg0);
         }
@@ -883,7 +883,7 @@ s32 func_8004DDAC(s32 arg0) {
 
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x20)));
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_20;
         if (temp_a0 != 0) {
             var_v1 = func_8004C3B0(temp_a0, arg0);
         }
@@ -897,7 +897,7 @@ s32 func_8004DDF4(s32 arg0) {
 
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = (*(s32 *)((u8 *)(D_80097120) + (0x24)));
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_24;
         if (temp_a0 != 0) {
             var_v1 = func_8004C3EC(temp_a0, arg0, 0);
         }
@@ -911,7 +911,7 @@ s32 func_8004DE3C(s32 arg0, s32 arg1) {
     s32 var_v1;
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a1 = *(s32 *)((u8 *)(D_80097120) + 0x24);
+        temp_a1 = ((unk_D_80097120 *)D_80097120)->unk_24;
         if (temp_a1 != 0) {
             var_v1 = func_80004B78(arg0, temp_a1, arg1);
         }
@@ -927,7 +927,7 @@ s32 func_8004DE84(s32 arg0, s32 arg1) {
     s32 temp_v0;
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_a0 = *(s32 *)((u8 *)(u32)D_80097120 + 0x24);
+        temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_24;
         if (temp_a0 != 0) {
             temp_v0 = func_8004C3B0(temp_a0, arg0);
             if (temp_v0 != 0) {
@@ -956,12 +956,12 @@ u8* func_8004DF38(s32 pool, s32 id, s32 index) {
 
     entry = func_8004DE84(id, index);
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
+        archive = ((unk_D_80097120 *)D_80097120)->unk_24;
         result = process_geo_layout(pool, (void*)(u32)entry);
         if (result != NULL) {
             callback = func_8004C3B0(archive, id);
             descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
+            ((unk_func_8004DF38 *)result)->unk_2C = callback;
             if (index < ((u8*)descriptor)[3]) {
                 descriptor->table[index] = (s32)result;
             }
@@ -985,12 +985,12 @@ void* func_8004E018(s32 pool, s32 id, s32 index, Func8004DFECArg tint) {
     HandlerResult_DE84D* descriptor;
     entry = func_8004DE84(id, index);
     if (entry != 0) {
-        archive = *(s32*)((u8*)(u32)D_80097120 + 0x24);
+        archive = ((unk_D_80097120 *)D_80097120)->unk_24;
         result = process_geo_layout(pool, (void*)(u32)entry);
         if (result != NULL) {
             callback = func_8004C3B0(archive, id);
             descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
-            *(s32*)(result + 0x2C) = callback;
+            ((unk_func_8004DF38 *)result)->unk_2C = callback;
             if (tint.raw != 0) {
                 Model_AdjustTextureColors(result, tint);
             }
@@ -1009,9 +1009,9 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
     s32 lookup;
     u8* chunk;
     u8* end;
-    s32* header;
+    unk_func_8004C7A0* header;
     if (D_80097120 != 0) {
-        lookup = *(s32*)((u8*)(u32)D_80097120 + 0x28);
+        lookup = ((unk_D_80097120 *)D_80097120)->unk_28;
         if (lookup != 0) {
             archiveAddress = (u32)lookup;
             lookup = (u32)id;
@@ -1019,14 +1019,14 @@ u8* func_8004E0F0(u8* destination, s32 id, s32 index) {
                 destination = (u8*)(u32)main_pool_alloc(0x2008, 0);
                 allocated = 1;
             }
-            if (destination != NULL && id >= 0 && (u32)lookup < (u32)*(s32*)((u8*)(u32)archiveAddress + 0xC)) {
-                chunk = (u8*)(u32)(*(s32*)((u32)archiveAddress + (u32)id * 0x10 + 0x10) + *(s32*)((u8*)(u32)archiveAddress + 4));
-                header = (s32*)(u32)main_pool_alloc(0x10, 1);
+            if (destination != NULL && id >= 0 && (u32)lookup < ((unk_func_8004C3B0 *)archiveAddress)->unk_0C) {
+                chunk = (u8*)(u32)((s32)((unk_func_8004C3B0 *)archiveAddress)->unk_10[(u32)id].unk_00 + *(s32*)((u8*)(u32)archiveAddress + 4));
+                header = (unk_func_8004C7A0*)(u32)main_pool_alloc(0x10, 1);
                 if (header != NULL) {
                     end = chunk + 0x10;
                     func_80003F74((u8*)header, chunk, end, 0);
-                    if (index >= 0 && index < header[0]) {
-                        u8* start = *(s32*)((u8*)header + index * 4 + 4) + chunk - 8;
+                    if (index >= 0 && index < (s32)header->unk_00) {
+                        u8* start = (s32)header->unk_04[index] + chunk - 8;
                         end = start;
                         end = end + 0x2008;
                         func_80003F74(destination, start, end, 0);

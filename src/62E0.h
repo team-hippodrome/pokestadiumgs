@@ -10,6 +10,16 @@ typedef struct {
     u16 *buf;
 } struct_80001FE4;
 
+typedef struct {
+    /* 0x000 */ u8 pad_000[0xA38];
+    /* 0xA38 */ s16 unk_A38;
+} unk_D_800CD020_62E0;
+
+typedef struct {
+    /* 0x000 */ u8 pad_000[0x5E0];
+    /* 0x5E0 */ s32 unk_5E0;
+} unk_D_800CDA60;
+
 
 /* Function prototypes */
 void SoftReset_ClearLines320(u16* buf);
