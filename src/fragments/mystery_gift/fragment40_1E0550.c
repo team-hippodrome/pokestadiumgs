@@ -3,7 +3,7 @@
 #include "4CC20.h"
 #include "641E0.h"
 #include "C180.h"
-#include "fragments/88/fragment88.h"
+#include "fragments/mystery_gift_support/fragment88.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 
 
@@ -484,7 +484,7 @@ extern void GbSave_RequirePakPresent(s8 arg0);
 // arg2 != 0 is the short path: func_88B04FB0 appends arg0 to the 16-byte entry list at
 // D_88B0636C, then sound command 3 is sent. Otherwise, when arg3 != 0, func_81C00740
 // writes the receive and select reward ids to D_88B05F6C/D_88B05F6E
-// (@{src/fragments/88/fragment88_code.c}), func_88B04420 resolves both through the
+// (@{src/fragments/mystery_gift_support/fragment88_code.c}), func_88B04420 resolves both through the
 // id-to-pointer lookups (func_800635E0 / func_8004C874), func_88B05494 records the
 // select id, and func_88B052B0 merges arg0 into the 20-byte entry list at D_88B05F82;
 // arg1 appends arg0 to D_88B0636C before that. A nonzero func_8005B120 result is the

@@ -7,7 +7,7 @@
 
 
 /* Keep the original named rodata ahead of this file's seven switch tables. */
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/14/fragment14_F81B0/D_81312180.s")
+#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/team_entry/fragment14_F81B0/D_81312180.s")
 
 
 extern void func_81310894(void *, s32);

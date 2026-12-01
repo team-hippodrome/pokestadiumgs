@@ -304,8 +304,8 @@
     start: 0xAA1E0
     vram: 0x83500000 # unk vram
     subsegments:
-    - [0xAA1E0, textbin, fragments/1/fragment1_header]
-    - [0xAA200, asm,  fragments/1/fragment1_code]
+    - [0xAA1E0, textbin, fragments/gym_leader_castle_clear/fragment1_header]
+    - [0xAA200, asm,  fragments/gym_leader_castle_clear/fragment1_code]
   
   - name: fragment2
     type: code
@@ -340,8 +340,8 @@
     start: 0xB64C0
     vram: 0x83200000 # unk vram
     subsegments:
-    - [0xB64C0, textbin, fragments/5/fragment5_header]
-    - [0xB64E0, asm,  fragments/5/fragment5_code]
+    - [0xB64C0, textbin, fragments/analog_clock/fragment5_header]
+    - [0xB64E0, asm,  fragments/analog_clock/fragment5_code]
 
   - name: fragment6
     type: code
@@ -358,8 +358,8 @@
     start: 0xBB960
     vram: 0x83000000 # unk vram
     subsegments:
-    - [0xBB960, textbin, fragments/7/fragment7_header]
-    - [0xBB980, asm,  fragments/7/fragment7_code]
+    - [0xBB960, textbin, fragments/mobile_stadium/fragment7_header]
+    - [0xBB980, asm,  fragments/mobile_stadium/fragment7_code]
 
   - name: fragment8
     type: code
@@ -367,8 +367,8 @@
     start: 0xCDC00
     vram: 0x82F00000 # unk vram
     subsegments:
-    - [0xCDC00, textbin, fragments/8/fragment8_header]
-    - [0xCDC20, asm,  fragments/8/fragment8_code]
+    - [0xCDC00, textbin, fragments/move_relearner_select/fragment8_header]
+    - [0xCDC20, asm,  fragments/move_relearner_select/fragment8_code]
 
   - name: fragment9
     type: code
@@ -421,8 +421,8 @@
     start: 0xF9590
     vram: 0x81300000 # unk vram
     subsegments:
-    - [0xF9590, textbin, fragments/14/fragment14_header]
-    - [0xF95B0, asm,  fragments/14/fragment14_code]
+    - [0xF9590, textbin, fragments/team_entry/fragment14_header]
+    - [0xF95B0, asm,  fragments/team_entry/fragment14_code]
 
   - name: fragment15
     type: code
@@ -493,8 +493,8 @@
     start: 0x14B3C0
     vram: 0x82700000 # unk vram
     subsegments:
-    - [0x14B3C0, textbin, fragments/22/fragment22_header]
-    - [0x14B3E0, bin,  fragments/22/fragment22_code]
+    - [0x14B3C0, textbin, fragments/options/fragment22_header]
+    - [0x14B3E0, bin,  fragments/options/fragment22_code]
 
   - name: fragment23
     type: code
@@ -502,8 +502,8 @@
     start: 0x14F030
     vram: 0x82A00000 # unk vram
     subsegments:
-    - [0x14F030, textbin, fragments/23/fragment23_header]
-    - [0x14F050, asm,  fragments/23/fragment23_code]
+    - [0x14F030, textbin, fragments/transfer_pak_error/fragment23_header]
+    - [0x14F050, asm,  fragments/transfer_pak_error/fragment23_code]
 
   - name: fragment24
     type: code
@@ -547,8 +547,8 @@
     start: 0x166EC0
     vram: 0x80000000 # unk vram
     subsegments:
-    - [0x166EC0, textbin, fragments/28/fragment28_header]
-    - [0x166EE0, bin,  fragments/28/fragment28_code]
+    - [0x166EC0, textbin, fragments/room_of_legend/fragment28_header]
+    - [0x166EE0, bin,  fragments/room_of_legend/fragment28_code]
 
   - name: fragment29
     type: code
@@ -592,8 +592,8 @@
     start: 0x1BCA20
     vram: 0x88400000 # unk vram
     subsegments:
-    - [0x1BCA20, textbin, fragments/33/fragment33_header]
-    - [0x1BCA40, asm,  fragments/33/fragment33_code]
+    - [0x1BCA20, textbin, fragments/pokedex_model_viewer/fragment33_header]
+    - [0x1BCA40, asm,  fragments/pokedex_model_viewer/fragment33_code]
 
   - name: fragment34
     type: code
@@ -655,8 +655,8 @@
     start: 0x1DCD60
     vram: 0x88B00000 # unk vram
     subsegments:
-    - [0x1DCD60, textbin, fragments/40/fragment40_header]
-    - [0x1DCD80, asm,  fragments/40/fragment40_code]
+    - [0x1DCD60, textbin, fragments/mystery_gift/fragment40_header]
+    - [0x1DCD80, asm,  fragments/mystery_gift/fragment40_code]
 
   - name: fragment41
     type: code
@@ -709,8 +709,8 @@
     start: 0x23C410
     vram: 0x8AE00000 # unk vram
     subsegments:
-    - [0x23C410, textbin, fragments/46/fragment46_header]
-    - [0x23C430, bin,  fragments/46/fragment46_code]
+    - [0x23C410, textbin, fragments/pokedex_area_map/fragment46_header]
+    - [0x23C430, bin,  fragments/pokedex_area_map/fragment46_code]
 
   - name: fragment47
     type: code
@@ -808,8 +808,8 @@
     start: 0x2BB980
     vram: 0x83300000 # unk vram
     subsegments:
-    - [0x2BB980, textbin, fragments/57/fragment57_header]
-    - [0x2BB9A0, bin,  fragments/57/fragment57_code]
+    - [0x2BB980, textbin, fragments/move_relearner_scene/fragment57_header]
+    - [0x2BB9A0, bin,  fragments/move_relearner_scene/fragment57_code]
 
   - name: fragment58
     type: code
@@ -817,8 +817,8 @@
     start: 0x2C8560
     vram: 0x83400000 # unk vram
     subsegments:
-    - [0x2C8560, textbin, fragments/58/fragment58_header]
-    - [0x2C8580, bin,  fragments/58/fragment58_code]
+    - [0x2C8560, textbin, fragments/prize_pokemon_award/fragment58_header]
+    - [0x2C8580, bin,  fragments/prize_pokemon_award/fragment58_code]
 
   - name: fragment59
     type: code
@@ -853,8 +853,8 @@
     start: 0x303750
     vram: 0x86C00000 # unk vram
     subsegments:
-    - [0x303750, textbin, fragments/62/fragment62_header]
-    - [0x303770, asm,  fragments/62/fragment62_code]
+    - [0x303750, textbin, fragments/gameboy_debug/fragment62_header]
+    - [0x303770, asm,  fragments/gameboy_debug/fragment62_code]
 
   - name: fragment63
     type: code
@@ -889,8 +889,8 @@
     start: 0x3363A0
     vram: 0x82E00000 # unk vram
     subsegments:
-    - [0x3363A0, textbin, fragments/66/fragment66_header]
-    - [0x3363C0, asm,  fragments/66/fragment66_code]
+    - [0x3363A0, textbin, fragments/credits/fragment66_header]
+    - [0x3363C0, asm,  fragments/credits/fragment66_code]
 
   - name: fragment67
     type: code
@@ -1025,8 +1025,8 @@
     start: 0x41C610
     vram: 0x84300000 # unk vram
     subsegments:
-    - [0x41C610, textbin, fragments/81/fragment81_header]
-    - [0x41C630, asm,  fragments/81/fragment81_code]
+    - [0x41C610, textbin, fragments/battle_preview_ai/fragment81_header]
+    - [0x41C630, asm,  fragments/battle_preview_ai/fragment81_code]
 
   - name: fragment82
     type: code
@@ -1034,8 +1034,8 @@
     start: 0x41FD40
     vram: 0x82D00000 # unk vram
     subsegments:
-    - [0x41FD40, textbin, fragments/82/fragment82_header]
-    - [0x41FD60, asm,  fragments/82/fragment82_code]
+    - [0x41FD40, textbin, fragments/custom_rules_editor/fragment82_header]
+    - [0x41FD60, asm,  fragments/custom_rules_editor/fragment82_code]
 
   - name: fragment83
     type: code
@@ -1043,8 +1043,8 @@
     start: 0x428720
     vram: 0x82C00000 # unk vram
     subsegments:
-    - [0x428720, textbin, fragments/83/fragment83_header]
-    - [0x428740, bin,  fragments/83/fragment83_code]
+    - [0x428720, textbin, fragments/battle_rules_viewer/fragment83_header]
+    - [0x428740, bin,  fragments/battle_rules_viewer/fragment83_code]
 
   - name: fragment84
     type: code
@@ -1088,8 +1088,8 @@
     start: 0x435A70
     vram: 0x81C00000 # unk vram
     subsegments:
-    - [0x435A70, textbin, fragments/88/fragment88_header]
-    - [0x435A90, bin,  fragments/88/fragment88_code]
+    - [0x435A70, textbin, fragments/mystery_gift_support/fragment88_header]
+    - [0x435A90, bin,  fragments/mystery_gift_support/fragment88_code]
     
   # - [0x440000, bin] # rest of ROM
   - [0x4000000] # end of ROM

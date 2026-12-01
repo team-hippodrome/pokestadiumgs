@@ -29,7 +29,7 @@ SECTIONS
      * IDO pads the object's .data to 16 bytes. */
     .fragment1_statics_data 0x83503CDC (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/1/fragment1_code.o(.data)
+        build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.data)
     }
     ASSERT(SIZEOF(.fragment1_statics_data) == 96,
            "fragment1 statics extent changed")
@@ -38,7 +38,7 @@ SECTIONS
      * fragment's runtime storage. IDO pads the object's .bss to 16 bytes. */
     .fragment1_timer_bss 0x835040E4 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/1/fragment1_code.o(.bss)
+        build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.bss)
     }
     ASSERT(SIZEOF(.fragment1_timer_bss) == 16,
            "fragment1 timer static extent changed")
@@ -59,14 +59,14 @@ SECTIONS
      * (zero in the data image). */
     .fragment7_text_state_bss 0x8300F8D8 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/7/fragment7_BA250.o(.bss)
+        build/src/fragments/mobile_stadium/fragment7_BA250.o(.bss)
     }
 
     /* The preview initializer uses the work record in fragment 22's
      * loaded data. Keep IDO's static storage references on that record. */
     .fragment22_preview_state 0x827034C8 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/22/fragment22_14A2E0.o(.bss)
+        build/src/fragments/options/fragment22_14A2E0.o(.bss)
     }
 
     /* Fragment 58's text overlay state D_83404888, in the fragment's loaded
@@ -76,7 +76,7 @@ SECTIONS
      * statics (0x834048E0-0x834048F4), which IDO pads to 0x70 bytes. */
     .fragment58_state_bss 0x83404888 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/58/fragment58_code.o(.bss)
+        build/src/fragments/prize_pokemon_award/fragment58_code.o(.bss)
     }
 
     /* Fragment 60's active object pointer D_86A465BC, in the fragment's
@@ -98,14 +98,14 @@ SECTIONS
      * of .fragment22_preview_state; both are NOLOAD views of the same data. */
     .fragment22_menu_bss 0x827034E0 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/22/fragment22_14B090.o(.bss)
+        build/src/fragments/options/fragment22_14B090.o(.bss)
     }
 
     /* Fragment 82's deck menu state header (func_82D00590), in the
      * fragment's loaded data at D_82D07428. */
     .fragment82_deck_menu_state_data 0x82D07428 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/82/fragment82_420EA0.o(.data)
+        build/src/fragments/custom_rules_editor/fragment82_420EA0.o(.data)
     }
 
     /* func_826067D4's four function-static timings (D_826155B0..D_826155BC),
@@ -316,7 +316,7 @@ SECTIONS
      * 0x82C05E80-0x82C05FCC. */
     .fragment83_code_bss 0x82C05E80 (NOLOAD) : SUBALIGN(16)
     {
-        build/src/fragments/83/fragment83_code.o(.bss)
+        build/src/fragments/battle_rules_viewer/fragment83_code.o(.bss)
     }
     /* Scene resource, fade controls and two 100-rectangle clipping buffers.
      * This is the real 0x650-byte range cleared by Fragment17_InitFadeState. */
@@ -538,13 +538,13 @@ SECTIONS
      * and reloads each handle after storing it only for a function static. */
     .fragment23_setup_state_bss 0x82A01990 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/23/fragment23_code.o(.bss)
+        build/src/fragments/transfer_pak_error/fragment23_code.o(.bss)
     }
     /* fragment23_code's saved text position (func_82A0089C). The fragment
      * loader clears this runtime area after consuming its relocation table. */
     .fragment23_text_origin_data 0x82A01A24 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/23/fragment23_code.o(.data)
+        build/src/fragments/transfer_pak_error/fragment23_code.o(.data)
     }
     /* Complete fragment 74 runtime state: 24-byte context/state prefix and
      * 8200-byte image view. This is exactly the original loader/initializer
@@ -585,7 +585,7 @@ SECTIONS
      * func_83300CB0's function-scope statics (0x8330ABF8-0x8330ACF8). */
     .fragment57_dialog_context_bss 0x8330ABF8 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/57/fragment57_code.o(.bss)
+        build/src/fragments/move_relearner_scene/fragment57_code.o(.bss)
     }
     /* Fragment 66's loader-cleared runtime memory from the two six-word
      * output bounds records (0x82E05938) through the view-state prefix
@@ -593,13 +593,13 @@ SECTIONS
      * gap arrays stand for objects still owned by asm data. */
     .fragment66_output_bounds_bss 0x82E05938 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/66/fragment66_code.o(.bss)
+        build/src/fragments/credits/fragment66_code.o(.bss)
     }
     /* func_82E01CE8's three function statics in fragment 66's loaded data
      * (D_82E05444..D_82E0544C); the retail data image supplies their values. */
     .fragment66_intro_state_data 0x82E05444 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/66/fragment66_code.o(.data)
+        build/src/fragments/credits/fragment66_code.o(.data)
     }
     /* Real command queue: explicit all-zero C data, loader cleared. */
     .audio_queue_prefix_bss 0x800D1A90 (NOLOAD) : SUBALIGN(8)

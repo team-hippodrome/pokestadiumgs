@@ -8,7 +8,7 @@
 #include "7A50.h"
 #include "audio_cue_dispatch.h"
 #include "dp_intro.h"
-#include "fragments/88/fragment88.h"
+#include "fragments/mystery_gift_support/fragment88.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 
 

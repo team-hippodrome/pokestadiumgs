@@ -53,7 +53,7 @@ s32 func_83503678(s32 arg0) {
 
 /* Keep jtbl_83503E64's first three words in the late-rodata block so the
  * compiler-generated jtbl_83503E50 precedes them at the retail boundary. */
-#pragma GLOBAL_ASM("hand_asm/fragments/1/func_83503720_manual.s")
+#pragma GLOBAL_ASM("hand_asm/fragments/gym_leader_castle_clear/func_83503720_manual.s")
 
 s32 func_83503720(s32);
 void func_835038BC(void) {
