@@ -340,8 +340,8 @@
     start: 0xB64C0
     vram: 0x83200000 # unk vram
     subsegments:
-    - [0xB64C0, textbin, fragments/5/fragment5_header]
-    - [0xB64E0, asm,  fragments/5/fragment5_code]
+    - [0xB64C0, textbin, fragments/analog_clock/fragment5_header]
+    - [0xB64E0, asm,  fragments/analog_clock/fragment5_code]
 
   - name: fragment6
     type: code
@@ -358,8 +358,8 @@
     start: 0xBB960
     vram: 0x83000000 # unk vram
     subsegments:
-    - [0xBB960, textbin, fragments/7/fragment7_header]
-    - [0xBB980, asm,  fragments/7/fragment7_code]
+    - [0xBB960, textbin, fragments/mobile_stadium/fragment7_header]
+    - [0xBB980, asm,  fragments/mobile_stadium/fragment7_code]
 
   - name: fragment8
     type: code
@@ -547,8 +547,8 @@
     start: 0x166EC0
     vram: 0x80000000 # unk vram
     subsegments:
-    - [0x166EC0, textbin, fragments/28/fragment28_header]
-    - [0x166EE0, bin,  fragments/28/fragment28_code]
+    - [0x166EC0, textbin, fragments/room_of_legend/fragment28_header]
+    - [0x166EE0, bin,  fragments/room_of_legend/fragment28_code]
 
   - name: fragment29
     type: code
@@ -853,8 +853,8 @@
     start: 0x303750
     vram: 0x86C00000 # unk vram
     subsegments:
-    - [0x303750, textbin, fragments/62/fragment62_header]
-    - [0x303770, asm,  fragments/62/fragment62_code]
+    - [0x303750, textbin, fragments/gameboy_debug/fragment62_header]
+    - [0x303770, asm,  fragments/gameboy_debug/fragment62_code]
 
   - name: fragment63
     type: code

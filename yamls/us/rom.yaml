@@ -542,9 +542,9 @@
     start: 0xB4D90
     vram: 0x83200000 # unk vram as it seems(?) this isnt loaded. speculated 83200000 based on the calls?
     subsegments:
-    - [0xB4D90, textbin, fragments/5/fragment5_header]
-    - [0xB4DB0, c,       fragments/5/fragment5_code]
-    - [0xB58B0, data,    fragments/5/fragment5_data]
+    - [0xB4D90, textbin, fragments/analog_clock/fragment5_header]
+    - [0xB4DB0, c,       fragments/analog_clock/fragment5_code]
+    - [0xB58B0, data,    fragments/analog_clock/fragment5_data]
 
   # unk fragment
   - name: fragment6
@@ -566,11 +566,11 @@
     start: 0xBA230
     vram: 0x83000000 # unk vram. probably 83000000?
     subsegments:
-    - [0xBA230, textbin, fragments/7/fragment7_header]
-    - [0xBA250, c,       fragments/7/fragment7_BA250]
-    - [0xC4C10, c,       fragments/7/fragment7_C4C10]
-    - [0xC5BD0, data,    fragments/7/fragment7_data]
-    - [0xC9B80, .rodata, fragments/7/fragment7_BA250] # Empty titles, jtbl_8300F958 through jtbl_8300FC30, float constants
+    - [0xBA230, textbin, fragments/mobile_stadium/fragment7_header]
+    - [0xBA250, c,       fragments/mobile_stadium/fragment7_BA250]
+    - [0xC4C10, c,       fragments/mobile_stadium/fragment7_C4C10]
+    - [0xC5BD0, data,    fragments/mobile_stadium/fragment7_data]
+    - [0xC9B80, .rodata, fragments/mobile_stadium/fragment7_BA250] # Empty titles, jtbl_8300F958 through jtbl_8300FC30, float constants
     - [0xC9EF0, rodata]
 
   # unk fragment
@@ -926,9 +926,9 @@
     start: 0x165EC0
     vram: 0x80000000 # unk vram. not loaded
     subsegments:
-    - [0x165EC0, textbin, fragments/28/fragment28_header]
-    - [0x165EE0, c,       fragments/28/fragment28_code]
-    - [0x165FD0, data,    fragments/28/fragment28_data]
+    - [0x165EC0, textbin, fragments/room_of_legend/fragment28_header]
+    - [0x165EE0, c,       fragments/room_of_legend/fragment28_code]
+    - [0x165FD0, data,    fragments/room_of_legend/fragment28_data]
   
   - name: fragment29
     type: code
@@ -1545,9 +1545,9 @@
     start: 0x303510
     vram: 0x86C00000 # unk vram, guessed
     subsegments:
-    - [0x303510, textbin, fragments/62/fragment62_header]
-    - [0x303530, c,       fragments/62/fragment62_code]
-    - [0x303830, data,    fragments/62/fragment62_data]
+    - [0x303510, textbin, fragments/gameboy_debug/fragment62_header]
+    - [0x303530, c,       fragments/gameboy_debug/fragment62_code]
+    - [0x303830, data,    fragments/gameboy_debug/fragment62_data]
 
   - name: fragment63
     type: code

@@ -59,7 +59,7 @@ SECTIONS
      * (zero in the data image). */
     .fragment7_text_state_bss 0x8300F8D8 (NOLOAD) : SUBALIGN(4)
     {
-        build/src/fragments/7/fragment7_BA250.o(.bss)
+        build/src/fragments/mobile_stadium/fragment7_BA250.o(.bss)
     }
 
     /* The preview initializer uses the work record in fragment 22's
