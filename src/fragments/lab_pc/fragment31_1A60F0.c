@@ -23,9 +23,6 @@ void func_88232E70(void) {
 }
 
 
-extern s8 D_889041A0;
-extern u8 D_88234746;
-extern u8 *D_88234620;
 extern void func_882033B0(void *, void *);
 
 

@@ -91,7 +91,6 @@ void func_8AF20A78(void *arg0, u8 *destination) {
 extern s32 D_8AF39840;
 extern s32 D_8AF398B8;
 extern s32 D_8AF39930;
-extern s32 D_8AF2BE28;
 
 extern void func_8004E308(void *, void (*)(s32, u8 *), u8 *);
 extern void func_8AC02C80(s32, s32, s32, s32 *);

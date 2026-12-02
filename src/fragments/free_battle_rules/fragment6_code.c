@@ -847,7 +847,6 @@ extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 extern void func_80008624(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
-extern u8 D_82C00000[];
 void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();

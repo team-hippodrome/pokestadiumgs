@@ -13,8 +13,6 @@ f32 func_80021DE0(s32 arg0) {
 }
 
 /* mkdraft:func_80021ED8 begin */
-extern u8 D_80090BA8;
-extern s8 D_80090BAC;
 
 
 void func_80021ED8(s32 arg0) {

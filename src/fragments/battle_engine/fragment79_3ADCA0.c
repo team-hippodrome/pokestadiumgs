@@ -65,7 +65,6 @@ s32 func_8413E490(u8 arg0)
 
 extern void func_8413E410(u8);
 extern u8 * D_841951F8;
-extern u8 * D_84195200[];
 void func_8413E514(void)
 {
   typedef struct
@@ -114,7 +113,6 @@ extern s32 func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
 extern void func_8413E514(void);
 extern u8 *D_841951F8;
-extern u8 *D_841951FC;
 void func_8413E7A8(u8 arg0) {
     func_8004C4B0(7);
     func_8413E514();
@@ -125,7 +123,7 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(8);
     func_8004C4B0(0xC);
     func_8004C4B0(D_841951F8[0x49B] + 0x4C);
-    func_8004C4B0(D_841951FC[0x49B] + 0x4C);
+    func_8004C4B0(((u8 *)D_841951FC[0])[0x49B] + 0x4C);
     if (arg0 != 0) {
         func_8004C4B0(0x16);
     }
@@ -489,8 +487,6 @@ void func_8413FB80(s16 arg0, s16 arg1) {
     void *value = func_8004C990(0x22, 1);
     func_8004D19C(arg0, arg1, (s32)value, 0, 0);
 }
-extern void *D_84190414;
-extern void *D_84190418;
 
 void func_8413FBC4(s16 arg0, s16 arg1, u8 arg2) {
     void *v0;
@@ -1185,7 +1181,6 @@ void func_84141768(void *arg0) {
     }
 }
 
-extern u8 *D_84195208[];
 extern s32 func_80062D98(u8);
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern s32 Type_IdToChartIndex(s32);
@@ -1223,7 +1218,6 @@ void func_84141BE0(u8 *arg0)
 
 /* mkdraft:func_84141D1C begin */
 extern u8 *D_841951F8;
-extern u8 *D_84195208[];
 extern s16 D_84186D84;
 extern void func_8413F640(s16, s16, s32);
 extern s32 func_80062D98(u8);
@@ -1279,7 +1273,6 @@ void func_84141D1C(u8 *state)
 
 /* mkdraft:func_84141F20 begin */
 extern void func_84141D1C(u8 *);
-extern u8 *D_84195208[];
 extern s32 func_80062D98(u8);
 
 
@@ -1593,7 +1586,6 @@ extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern void func_8413F32C(s16 arg0, s16 arg1, u8 arg2);
 extern void func_8413F390(s16, s16, s16, u16);
 extern void func_8413F498(s16 arg0, s16 arg1, s16 arg2, u16 arg3);
-extern u8 * D_84195208[];
 void func_841430D0(u8 *arg0) {
     u8 **table;
     u8 index;
@@ -1624,7 +1616,6 @@ void func_841430D0(u8 *arg0) {
 }
 
 /* mkdraft:func_8414327C begin */
-extern u8 *D_84195208[];
 extern u8 func_80062D5C(u8);
 extern u8 func_80062DD4(u8);
 extern u8 func_80062EB0(u8, u8);
@@ -1727,7 +1718,6 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
 }
 
 extern u8 *D_841951F8;
-extern u8 *D_84195208[];
 extern s16 D_84186D54,D_84186D64,D_84186D68,D_84186D6C,D_84186D70,D_84186D74,D_84186D84,D_84186D88,D_84186D8C,D_84186D90;
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1902,7 +1892,6 @@ void func_841440B4(void *arg0) {
     func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), (*(s32 *)((u8 *)(temp_v0) + (0))));
 }
 
-extern u8 *D_84195208[];
 extern u8 *D_841951F8;
 extern s32 func_80062CE0(u8);
 extern u8 *func_8413D29C(u8);
@@ -1938,7 +1927,6 @@ void func_84144118(u8 *arg0) {
 extern s32 func_80062CE0(u8);
 extern s32 func_8413E490(u8);
 extern void func_80048E30(void *, s32, s32, s32, s32);
-extern u8 * D_84195208[];
 void func_841442BC(void *arg0)
 {
     u8 id;
@@ -2018,7 +2006,6 @@ void func_84144514(void *arg0) {
 
 /* mkdraft:func_84144634 begin */
 extern u8 *D_841951F8;
-extern u8 *D_84195208[];
 extern void func_80048E30(void *, s32, s32, s32, s32);
 extern s32 func_80062CE0(u8);
 
@@ -2084,7 +2071,6 @@ void func_8414491C(struct R { u8 pad[10]; s16 x; s16 y; } *arg0) {
     func_80048E30(D_8419A0B0, (s32)D_8419D7A6 + arg0->x, arg0->y + D_84186DF8, image, 1);
 }
 
-extern u8 *D_84195200[];
 void func_84144A00(void *arg0) {
     u8 index;
     u8 sp20[0x28];

@@ -125,7 +125,6 @@ void func_8AF15584(s16 arg0, s16 arg1, s16 arg2) {
     }
 }
 
-extern s32 D_8AF2BDC4;
 extern void func_8AC00738(void);
 extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_8AC043A8(s32, s32, s32);
@@ -224,7 +223,6 @@ extern void func_8AC00738(void);
 extern void func_8AC0077C(s32, s32, s32, s32);
 extern void func_8AC043A8(s32, s32, s32);
 extern void func_8AC043E0(s32, s32, s32);
-extern s32 D_8AF2BDC4;
 
 
 void func_8AF15AD8(s32 arg0) {

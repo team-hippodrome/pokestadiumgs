@@ -177,7 +177,6 @@ void func_8822A2B4(void) {
 }
 /* mkdraft:func_8822A2B4 end */
 
-extern u8 D_88000E4C[];
 
 extern u8 D_88234758[];
 extern u8 *D_882347C4;

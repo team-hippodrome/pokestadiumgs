@@ -539,7 +539,6 @@ void func_8AF0454C(u8 *arg0) {
     *(s16 *)(arg0 + 0x26) = 0;
 }
 
-extern u8 *D_8AF2BDD8;
 
 extern u8 func_8AC00334(s16, s16);
 

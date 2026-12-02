@@ -456,7 +456,6 @@ s16 func_8AF174DC(void) {
 }
 /* mkdraft:func_8AF174DC end */
 
-extern u8 D_8AC081B0[][4];
 extern void func_8AC04418(s32, s32, s32, s32);
 extern void func_8AC0077C(s32, s32, s32, s32);
 
@@ -507,7 +506,7 @@ void func_8AF176C4(void) {
                     func_800495BC(px, py, func_8004C874(0x3B, 0xC6));
                 } else if (id != 0xFF) {
                     alpha = (entry[2] == 0) ? 0xFF : 0xA0;
-                    color = D_8AC081B0[entry[1]];
+                    color = &D_8AC081B0[entry[1]];
                     func_8004972C(color[0], color[1], color[2], alpha);
                     func_800495BC(px, py, func_8004C874(6, id - 1));
                 }

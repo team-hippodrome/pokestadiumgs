@@ -706,13 +706,12 @@ void func_81003750(u8 *arg0, s32 arg1) {}
 void func_8100375C(u8 *arg0, s32 arg1) {}
 
 extern f32 D_80128C58;
-extern u8 D_80128C5C[4];
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 extern void func_8003F498(s32, s32, s32, s32, u8);
 s32 func_81003768(s32 event, S1_unk_D_86002F58_004_000 *node) {
     if (event == 2) {
         Vec3f_SetComponentsDuplicate(&node->unk_030, D_80128C58, D_80128C58, D_80128C58);
-        func_8003F498((s32)node, D_80128C5C[0], D_80128C5C[1], D_80128C5C[2], D_80128C5C[3]);
+        func_8003F498((s32)node, ((u8 *)&D_80128C5C)[0], ((u8 *)&D_80128C5C)[1], ((u8 *)&D_80128C5C)[2], ((u8 *)&D_80128C5C)[3]);
     }
     return 0;
 }

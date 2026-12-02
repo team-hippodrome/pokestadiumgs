@@ -187,8 +187,6 @@ void func_84100350(u8 *arg0) {
 
 /* mkdraft:func_841003AC begin */
 extern void func_84104818(s32 arg0);
-extern u8 D_84190218[];
-extern s32 D_84193DD0;
 
 // Per-frame particle-system update: picks the audio channel group when the sound state byte at
 // D_84193DD0+8 is one of 0x27/0x2B/0x86/0xB8, silences the 9 channel bytes of D_84190218, and then
@@ -218,15 +216,15 @@ void func_841003AC(s32 arg0) {
             break;
     }
 
-    D_84190218[0] = 0xFF;
-    D_84190218[1] = 0xFF;
-    D_84190218[2] = 0xFF;
-    D_84190218[4] = 0xFF;
-    D_84190218[5] = 0xFF;
-    D_84190218[6] = 0xFF;
-    D_84190218[8] = 0xFF;
-    D_84190218[9] = 0xFF;
-    D_84190218[10] = 0xFF;
+    ((u8 *) &D_84190218)[0] = 0xFF;
+    ((u8 *) &D_84190218)[1] = 0xFF;
+    ((u8 *) &D_84190218)[2] = 0xFF;
+    ((u8 *) &D_84190218)[4] = 0xFF;
+    ((u8 *) &D_84190218)[5] = 0xFF;
+    ((u8 *) &D_84190218)[6] = 0xFF;
+    ((u8 *) &D_84190218)[8] = 0xFF;
+    ((u8 *) &D_84190218)[9] = 0xFF;
+    ((u8 *) &D_84190218)[10] = 0xFF;
 
     if (arg0 == 1) {
         handle1 = func_8411E188(0);
@@ -471,7 +469,6 @@ void func_84100C68(u8 *arg0) {
 
 /* mkdraft:func_84100DE4 begin */
 extern void func_84100020(u8 *arg0, s32 arg1);
-extern u8 D_84190218[];
 
 // Copies the first three bytes of each active layer's colour entry into
 // D_84190218: layer 0 into bytes 0-2, layer 1 into bytes 4-6, layer 2 into
@@ -522,9 +519,9 @@ void func_84100DE4(u8 *arg0) {
             } else if ((*(u8 **)(layer0 + 0))[0] == 1) {
                 color0 = func_84100710(buf0, (Func84100688Table **)layer0, index);
             }
-            D_84190218[0] = color0[0];
-            D_84190218[1] = color0[1];
-            D_84190218[2] = color0[2];
+            ((u8 *) &D_84190218)[0] = color0[0];
+            ((u8 *) &D_84190218)[1] = color0[1];
+            ((u8 *) &D_84190218)[2] = color0[2];
         }
     }
     if (layer1 != NULL) {
@@ -541,9 +538,9 @@ void func_84100DE4(u8 *arg0) {
             } else if ((*(u8 **)(layer1 + 0))[0] == 1) {
                 color1 = func_84100710(buf1, (Func84100688Table **)layer1, index);
             }
-            D_84190218[4] = color1[0];
-            D_84190218[5] = color1[1];
-            D_84190218[6] = color1[2];
+            ((u8 *) &D_84190218)[4] = color1[0];
+            ((u8 *) &D_84190218)[5] = color1[1];
+            ((u8 *) &D_84190218)[6] = color1[2];
         }
     }
     if (layer2 != NULL) {
@@ -560,9 +557,9 @@ void func_84100DE4(u8 *arg0) {
             } else if ((*(u8 **)(layer2 + 0))[0] == 1) {
                 color2 = func_84100710(buf2, (Func84100688Table **)layer2, index);
             }
-            D_84190218[8] = color2[0];
-            D_84190218[9] = color2[1];
-            D_84190218[10] = color2[2];
+            ((u8 *) &D_84190218)[8] = color2[0];
+            ((u8 *) &D_84190218)[9] = color2[1];
+            ((u8 *) &D_84190218)[10] = color2[2];
         }
     }
     if (ended != 0) {
@@ -1040,7 +1037,6 @@ void func_84101D54(u8 *arg0) {
         }
     }
 }
-extern u8 D_8418C958;
 extern s32 GeoRender_FindAnchorPosition(s32, s16, s32);
 void func_84102750(s32 arg0, void *arg1) {
     void *temp_v0;
@@ -1297,7 +1293,6 @@ void func_84102E84(u16 arg0, u8 *arg1) {
 }
 /* mkdraft:func_84102E84 end */
 
-extern u8 *D_8418CA20[];
 void func_841031F4(u8 *record, void *arg1, s32 matrix) {
     s16 *id;
     u8 *entry;

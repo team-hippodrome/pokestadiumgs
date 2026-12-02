@@ -17,7 +17,7 @@ s32 func_87E05400(u32 arg0) {
     s32 var_v1;
     void *temp_v0;
 
-    temp_v0 = (*(void **)((u8 *)(D_87E1EB90) + (0x158)));
+    temp_v0 = (D_87E1EB90->unk_158);
     var_v1 = (*(s32 *)((u8 *)(temp_v0) + (0x98))) == 0;
     if ((arg0 >= 2U) && (var_v1 == 0) && ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x80))) >= (u32) ((u32) (*(u32 *)((u8 *)(temp_v0) + (0x84))) / arg0))) {
         var_v1 = 1;
@@ -40,7 +40,7 @@ extern void func_87F0B1A4(s32, void *, f32, f32, f32, s32, s32);
 void func_87E05458(void *arg0) {
     u8 *root;
 
-    root = *(u8 **)((u8 *)D_87E1EB90 + 0x158);
+    root = ((u8 *)D_87E1EB90->unk_158);
     if (*(u8 **)(root + 8) == NULL) {
         *(Vec3f *)(*(u8 **)(root + 4) + 0x48) = *(Vec3f *)((u8 *)arg0 + 0x48);
         *(f32 *)(*(u8 **)(root + 4) + 0x48) += -10.0f;
@@ -55,12 +55,12 @@ void func_87E05458(void *arg0) {
                       *(f32 *)((u8 *)arg0 + 0x50),
                       7, 0);
     }
-    if (*(s32 *)((u8 *)D_87E1EB90 + 0x174) == 1) {
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 4) + 0x25) |= 1;
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 0xA0) + 0x25) |= 1;
+    if (D_87E1EB90->unk_174 == 1) {
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 4) + 0x25) |= 1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 0xA0) + 0x25) |= 1;
     } else {
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 4) + 0x25) &= ~1;
-        *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_87E1EB90 + 0x158) + 0xA0) + 0x25) &= ~1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 4) + 0x25) &= ~1;
+        *(u8 *)(*(u8 **)(((u8 *)D_87E1EB90->unk_158) + 0xA0) + 0x25) &= ~1;
     }
 }
 /* mkdraft:func_87E05458 end */
@@ -120,7 +120,7 @@ void func_87E05944(void) {
     temp_t0 = ((s32)D_87F119DC->unk_20);
     var_v1 = (u8 *)temp_t0 + 0x90;
     for (var_a0 = 0; var_a0 != 0xC; var_a0 += 1, var_v1 += 8) {
-        if (var_a0 == *(s32 *)((u8 *)D_87E1EB90 + 8)) {
+        if (var_a0 == D_87E1EB90->unk_08) {
             if (*(u8 *)(var_v1 + 4) >= 0xE7) {
                 *(u8 *)(var_v1 + 4) = 0xFF;
             } else {
@@ -166,7 +166,7 @@ void func_87E05AB0(void) {
 
     object = *(u8 **)((u8 *)D_87F119DC + 0x20);
     func_87F0B4AC(object, (f32 *)((u8 *)D_87F119DC + 0x48), (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
-    if (*(s32 *)((u8 *)D_87E1EB90 + 8) == *(s8 *)(object + 0x98)) {
+    if (D_87E1EB90->unk_08 == *(s8 *)(object + 0x98)) {
         if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 230) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) += 25;
         } else {

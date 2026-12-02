@@ -11,7 +11,6 @@
 
 /* mkdraft:func_88500020 begin */
 extern s8 D_8850D6D8[];
-extern u8 D_8850D678[];
 
 
 extern CopyRecord88500020 D_8850D6E0;
@@ -260,7 +259,6 @@ extern s32 StageFade_StartFromOpaque(s32);
 extern s32 func_880040D4(void);
 extern s32 func_8850AEA8(void);
 extern s32 D_8850D674;
-extern s32 D_88523018;
 
 // Fragment 34's main loop. Starts an opaque fade whose duration is the VI
 // count from func_80001FF0 times 0.3f, halved and truncated to 16 bits
@@ -274,7 +272,7 @@ s32 func_8850089C(void) {
 
     StageFade_StartFromOpaque((u32) (((f32) func_80001FF0() * 0.3f) / 2) & 0xFFFF);
     do {
-        if (D_88523018 != 3) {
+        if (D_88523018.state != 3) {
             func_80064D28();
         }
         func_8850AEA8();
@@ -287,16 +285,11 @@ s32 func_8850089C(void) {
 }
 
 /* mkdraft:func_885009D0 begin */
-extern s32 D_80128C64;
 
 
 
 
-extern s32 D_8800ECF4;
-extern s32 D_8800ECF8;
-extern s32 D_8800ED08;
 extern s32 D_8850D674;
-extern s32 D_88523018;
 
 s32 func_80041C98(s32);          /* extern */
 s32 func_800476A0(s32 *, s32);   /* extern */
@@ -335,9 +328,9 @@ s32 func_885009D0(void) {
     D_8800ECEC = func_8004C990(0x33, 5);
     func_8004C8C0(0xBF);
     D_8800ECF4 = func_8004C990(0xBF, 5);
-    D_8800ECF8 = func_8004C990(0xBF, 4);
-    func_800476A0(&D_8800ED08, 1);
-    func_800476FC(&D_8800ED08, 1);
+    D_8800ECF8 = (u8 *)func_8004C990(0xBF, 4);
+    func_800476A0((s32 *)&D_8800ED08, 1);
+    func_800476FC((s32 *)&D_8800ED08, 1);
     func_8004C8C0(0x147);
     func_8004C8C0(0x148);
     func_8004C8C0(0x146);
@@ -354,7 +347,7 @@ s32 func_885009D0(void) {
     func_8004C4B0(0xC);
     func_8004C4B0(8);
     ModelRenderer_InitDisplayRoots();
-    D_80128C64 = func_80041C98(1);
+    D_80128C64 = (void *)func_80041C98(1);
     D_880068B4 = D_880068B8 = 1;
     D_8850D670 = 0;
     D_8850D674 = 0;
@@ -362,7 +355,7 @@ s32 func_885009D0(void) {
     D_8850D6C9 = -1;
     func_8850C948();
     func_88504A54();
-    D_88523018 = 0;
+    D_88523018.state = 0;
     return func_88004014();
 }
 /* mkdraft:func_885009D0 end */

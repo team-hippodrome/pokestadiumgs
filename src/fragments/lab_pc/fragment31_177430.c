@@ -80,10 +80,8 @@ void func_882041F0(void) {
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern void func_88200134();
 extern void func_88003A00(s32);
-extern void D_88000E4C(void);
 extern void Input_SetRepeatController(s32);
 
-extern s32 D_88234564;
 
 // k frames at 60 fps, scaled to the current frame rate and rounded half away from zero.
 #define FPS_ROUND(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
@@ -123,7 +121,7 @@ void func_88204400(void) {
         }
         break;
     case 3: {
-        if (((s32 *)D_88234564)[7] == 2) {
+        if (((s32 *)(s32)D_88234564)[7] == 2) {
             if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
                 func_800226C0(0x133);
                 switch (*(u16 *)(P + 8)) {
@@ -161,7 +159,7 @@ void func_88204400(void) {
                 func_88002720(&D_88234688, 5, &D_8823468C);
             }
         }
-        func_88003A00(D_88234564);
+        func_88003A00((s32)D_88234564);
         break;
     }
     case 4:
@@ -265,7 +263,7 @@ void func_882052F8(void) {
     gDPSetEnvColor(D_800D0510++,220,150,255,255);
     GfxRect_DrawTextured(393,0,247,304-D_88234680[0].y,0,0,
         (s32)((1024.0f*func_8004CA10(D_8800ECC4)/247.0f)+(1024.0f*func_8004CA10(D_8800ECC4)/247.0f>0.0f?0.5f:-0.5f)),0,0);
-    if(D_88234680[0].state==3 && *(s32 *)(D_88234564+28)==2) {
+    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++,220,220,180,255);
         GfxRect_DrawTextured(D_882346C8+5,326,(u16)D_882346CA-13,83,0,0,
@@ -289,7 +287,7 @@ void func_882052F8(void) {
     func_800498C4();
     func_800496A4(8,2);
     if(D_88234680[0].state!=3) func_80048E30(D_8800687C,82,35-D_88234680[0].x,D_8800686D,1);
-    if(D_88234680[0].state==3 && *(s32 *)(D_88234564+28)==2) {
+    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         func_80049668(1);
         func_8004989C(26);
         func_80048E30(D_8800687C,D_882346C8+15,332,D_882346D0[D_88234680[0].unk_08],1);
@@ -314,7 +312,7 @@ void func_882052F8(void) {
         for(i=0,y=141-D_88234680[0].y;i!=5;i++,y+=32) {
             if(i==4 && D_88234680[0].mask.enabled==1) func_8004972C(255,255,255,100);
             if(D_88234680[0].y<245 && (i==D_88234680[0].unk_08 || (D_88234680[0].state!=6 &&
-                !(D_88234680[0].state==3 && D_88234680[0].unk_28==6 && *(s32 *)(D_88234564+28)==3)))) {
+                !(D_88234680[0].state==3 && D_88234680[0].unk_28==6 && *(s32 *)((s32)D_88234564+28)==3)))) {
                 if(y<35) func_80048E30(D_8800687C,403,35,D_88234568[i],1);
                 else func_80048E30(D_8800687C,403,y,D_88234568[i],1);
             }
@@ -326,13 +324,13 @@ void func_882052F8(void) {
         func_800496A4(4,2);
         func_800495F8(374,39-D_88234680[0].x,2,"%s %05d",func_8004C874(13,9),D_8800686A);
     }
-    if(D_88234680[0].state==3 && *(s32 *)(D_88234564+28)==2) {
+    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         func_800496A4(8,2);
         func_8004972C(255,255,255,Envelope_Advance(&D_882346B0));
         func_80049064(382,207,2,func_8004C874(31,0));
     }
     func_800499EC();
-    if(D_88234680[0].state==3 && *(s32 *)(D_88234564+28)==2) {
+    if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         alpha=Envelope_Advance(&D_882346BC);
         gSPDisplayList(D_800D0510++,D_88233790);
         for(i=0;i<4;i++) {

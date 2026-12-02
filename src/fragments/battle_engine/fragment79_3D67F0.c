@@ -342,7 +342,6 @@ Gfx* DoubleTextureTrail_DrawStrips(Gfx* arg0, S1_DoubleTextureTrail* arg1, s16 a
     return arg0;
 }
 
-extern u8* D_8418CA20[256];
 Gfx* DoubleTextureTrail_LoadTextures(Gfx* arg0, S1_DoubleTextureTrail* arg1) {
     S1_unk_D_843C2C00_064* ptr;
 

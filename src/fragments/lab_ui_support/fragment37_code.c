@@ -19,7 +19,6 @@
 
 extern void func_88004FF0(s32);
 extern void func_8004C4B0(s32);
-extern void *D_80128C64;
 extern void func_88005714(void);
 void func_88800020(void) {
 
@@ -515,7 +514,7 @@ void func_88801138(void) {
     }
 }
 
-extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
+extern s32 D_8800ECDC, D_8800ECF0, D_8800ECD8;
 extern void func_800088DC(void);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_80006F70(Gfx **, s32, s32, s32, s32);
@@ -633,7 +632,7 @@ void func_88801554(void) {
             } else if (v == 2) {
                 gDPSetEnvColor(D_800D0510++, 0, 0, 0, 0xFF);
             }
-            func_8004D19C(400, 211, D_8800ECF8, 0, 0);
+            func_8004D19C(400, 211, (s32)D_8800ECF8, 0, 0);
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
@@ -900,7 +899,6 @@ void func_88801554(void) {
     }
 }
 
-extern void D_88000E4C(void);
 extern s32 func_88002958(u8 **, u16, s32, s16);
 
 void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void), void (*close)(void), void *swap, u8 arg6, u8 arg7) {

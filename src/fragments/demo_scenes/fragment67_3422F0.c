@@ -137,8 +137,6 @@ s32 func_82905EE4(s32 arg0, u8 *arg1) {
 
 s32 func_82905F00(s32 arg0, u8 *arg1) { if (arg0 == 0) *(s16 *)(arg1 + 0x1A) = 0; if (arg0 == 2) { if (D_829199F8 >= 7) *(s16 *)(arg1 + 0x1A) = 1; else *(s16 *)(arg1 + 0x1A) = 0; } return 0; }
 
-extern f32 D_80128C54[];
-extern u8 D_80128C5C[];
 
 
 s32 func_82905F40(s32 arg0) {
@@ -151,11 +149,11 @@ s32 func_82905F40(s32 arg0) {
     r = (v >> 11) & 0x1F;
     g = (v >> 6) & 0x1F;
     b = (v >> 1) & 0x1F;
-    alpha = ((Color_RGBA8 *)D_80128C5C)->a;
+    alpha = ((Color_RGBA8 *)&D_80128C5C)->a;
     if (alpha) {
-        r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->r * alpha)) / 255) >> 3;
-        g = (((((g * 8) + (g >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->g * alpha)) / 255) >> 3;
-        b = (((((b * 8) + (b >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)D_80128C5C)->b * alpha)) / 255) >> 3;
+        r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)&D_80128C5C)->r * alpha)) / 255) >> 3;
+        g = (((((g * 8) + (g >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)&D_80128C5C)->g * alpha)) / 255) >> 3;
+        b = (((((b * 8) + (b >> 2)) * (0xFF - alpha)) + (((Color_RGBA8 *)&D_80128C5C)->b * alpha)) / 255) >> 3;
     }
     return ((((r << 11) | (g << 6)) | (b << 1)) | 1) & 0xFFFF;
 }
@@ -180,16 +178,14 @@ void func_829060BC(void) {
 }
 /* mkdraft:func_829060BC end */
 
-extern f32 D_80128C54[];
 
 void func_82906164(f32 arg0) {
     D_80128C54[1] = arg0;
 }
 
-extern u8 D_80128C5C[];
 
 void func_82906170(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    u8 *ptr = D_80128C5C;
+    u8 *ptr = (u8 *)&D_80128C5C;
     u8 *color = D_82919DD0;
 
     ptr[0] = arg0;

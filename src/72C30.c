@@ -319,7 +319,6 @@ void Minigame_ResetRoundPlayers(u8 *arg0) {
 
 #define SEG(x) (((((u32)(x)) & 0x0FF00000) >> 20) - 0x10)
 static const s16 D_800A5B00[] = { 1, 0, 3, 4, 6, 2, 5, 8, 10, 7, 9, 11 };
-extern u8 D_87F00000[];
 extern u8 D_81000000[];
 extern u8 fragment26_ROM_START[];
 extern u8 fragment27_ROM_START[];

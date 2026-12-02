@@ -48,7 +48,6 @@ void func_81005F38(s32 arg0, Func81003A74State *state) {
     }
 }
 
-extern void *D_80094BB0;
 
 s32 func_81005F80(s32 arg0, void *arg1) {
     if (arg0 == 0) {

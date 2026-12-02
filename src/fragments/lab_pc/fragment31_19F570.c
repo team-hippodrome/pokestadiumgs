@@ -186,7 +186,6 @@ void func_8822C904(void) {
 
 extern void Input_SetRepeatController(void *);
 
-extern s8 D_88234934;
 
 void func_8822C93C(void)
 {

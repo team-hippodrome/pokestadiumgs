@@ -28,7 +28,6 @@ void func_88C00020(Frag41_Input *arg0) {
 
 extern s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds);
 extern void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
-extern u32 D_800CDA34;
 
 // View of the play clock at the top of Frag41_State: days/hours/minutes/seconds at
 // 0x0-0x4, the last tick at 0x8, the sub-second frame counter at 0xC, and the edit
@@ -216,7 +215,6 @@ void func_88C006B8(void) {
 }
 
 /* mkdraft:func_88C00AB0 begin */
-extern u32 D_800CDA34;
 
 // View of D_88C01A60 as a wall clock: func_88C00AB0 advances unk0C by the frame
 // count elapsed since the unk08 timestamp, then cascades unk04/unk03/unk02/unk00
@@ -428,7 +426,6 @@ extern void func_8005A034(s32);
 extern s32 func_8005D92C(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
 extern s32 func_8005F3B0(s32, s32, s32, s32, s32);
-extern u32 D_800CDA34;
 
 // Fields func_88C015DC writes into the 0x30-byte block D_88C01A60 points at.
 // Frag41_State (above) names the 0x20-0x2E words for func_88C00020 and

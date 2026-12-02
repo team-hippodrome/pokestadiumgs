@@ -180,7 +180,6 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
 
 // GB APU channel slots, initialized by func_8000C614 and serviced by func_8000C6D8.
 extern GbApuChannelSlot D_800D1220[7];
-extern u8 D_8011EBF0[];
 void func_8000C614(s32 arg0)
 {
     s32 i;

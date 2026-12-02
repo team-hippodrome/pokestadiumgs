@@ -317,7 +317,6 @@ void func_86001F44(u8 *arg0) {
         (temp->value + D_8600DED8);
 }
 
-extern f64 D_8600DEE0;
 extern f32 __cosf(f32);
 void func_86001FCC(void *arg0) {
     u8 *base;
@@ -941,7 +940,6 @@ void func_8600375C(u8 *arg0, u8 *arg1, f64 arg2) {
 }
 
 extern f64 D_8600DF18;
-extern f64 D_8600DF20;
 extern s32 func_8600472C(u8 *);
 extern void func_87C01DB8();
 void func_860037D8(u8 *arg0, u8 *arg1, s32 *arg2, f64 *arg3) {
@@ -1025,7 +1023,6 @@ void func_86003A98(u8 *arg0) {
 }
 
 extern void func_80027A28(u16, u8);
-extern s32 D_8600E038;
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
 extern void func_8002781C(s32, u8, void *);
 void func_86003B10(u8 *arg0) {

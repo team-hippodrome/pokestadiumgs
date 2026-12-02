@@ -1563,4 +1563,32 @@ typedef struct unk_D_88234980 {
 } unk_D_88234980;
 extern unk_D_88234980 *D_88234980;
 
+extern u8 *D_88234564;
+extern LabPCStorageList D_88234630[];
+extern s32 D_88234660;
+extern u8 *D_88234620;
+extern s8 D_88234746;
+/* Two name tables filled by func_88204080 (mem_pool_alloc results): D_88234670[0] holds
+   9-byte and [1] 18-byte names, indexed one-based via the unk_00[8] byte. */
+extern s8 **D_88234670[];
+/* Count stored from the s16 at D_88234930 + 4; read as unsigned in the column-count
+   arithmetic (zero-extended), stored as a byte in fragment31_19F570.c. */
+extern u8 D_88234934;
+/* Entry count returned by func_88A00248; bounds the record loops in fragment31. */
+extern u16 D_882345F0;
+/* mem_pool_alloc'd array of u8 *entry pointers (D_882345F0 of them), sorted by
+   func_88004B60 and indexed by the selected row. */
+extern u8 **D_88234750;
+/* RGB text colors pushed as <COL1,PUSH,r,g,b,255> / passed to func_880006E0. */
+extern Color_RGB8 D_88233700[];
+/* Accessed through D_88234850 in fragment lab_pc; fields are the offsets those accesses use, size from its allocation. */
+typedef struct unk_D_88234850 {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ s32 unk_30;
+    /* 0x34 */ s16 unk_34;
+    /* 0x36 */ char unk_36[0x2];
+} unk_D_88234850;
+extern unk_D_88234850 *D_88234850;
+
 #endif // _FRAGMENT31_H_

@@ -11,7 +11,6 @@ extern void _bzero(void *, s32);
 
 
 
-extern u8 *D_88601890;
 extern s32 func_886000F0(u16);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
@@ -100,7 +99,6 @@ void func_88308080(void) {
     }
 }
 
-extern u16 **D_88601898;
 extern s32 func_886000F0(u16);
 u8 func_883083C8(u8 *arg0) {
     s32 at_first;
@@ -118,7 +116,7 @@ u8 func_883083C8(u8 *arg0) {
     count = 1;
     i = *(s16 *)(arg0 + 8) - 1;
     while (TRUE) {
-        if (func_886000F0(*D_88601898[i])) {
+        if (func_886000F0(*(u16 *)D_88601898[i])) {
             return count;
         }
         if (i == 0) {
@@ -150,7 +148,7 @@ u8 func_88308464(const u8 *arg0) {
         i = *(s16 *)(arg0 + 8);
         i++;
         count = 1; while (TRUE) {
-            if (func_886000F0(*D_88601898[i])) {
+            if (func_886000F0(*(u16 *)D_88601898[i])) {
                 return count;
             }
             if (i == *(u16 *)(arg0 + 12) - 1) {

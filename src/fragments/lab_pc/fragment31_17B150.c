@@ -18,7 +18,6 @@
 #include "fragment30_globals.h"
 
 
-extern s32 D_88234564;
 
 
 
@@ -93,7 +92,6 @@ extern s32 func_8004C874(s32, s32);
 extern s32 func_80049290(s32, s32, const char *);
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
-extern void D_88000E4C(void);
 extern void func_88205EB0(s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, u8, u8, void (*)(void));
 
 #define RAND_OFFSET(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
@@ -290,7 +288,6 @@ extern s32 func_88207F18(s32, u8);
 extern void func_88001900(void);
 extern void func_882017F8(s32, u8 *, s8);
 extern void func_88220AD0(s32, s32);
-extern s32 D_88234660;
 
 // Per-round update of the two-slot state in D_88234700; the s16 at +8 selects the
 // branch. Case 2 runs the state-2-only setup (actor from func_88207F18 for the

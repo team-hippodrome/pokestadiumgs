@@ -31,7 +31,6 @@ extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,s32 *,s32 *,s32 *,s32 *
 extern void Input_SetRepeatController(s32);
 
 
-extern u8 D_889041B8;
 void LabPC_DrawSelectableTextList(void *parent, LabPCTextList *list) {
     u8 height = func_800472B8(list->font);
 

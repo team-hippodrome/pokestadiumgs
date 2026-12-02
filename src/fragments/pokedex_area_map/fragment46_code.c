@@ -220,10 +220,8 @@ s32 func_8AE00C1C(s32 arg0) {
     return entry;
 }
 
-extern f32 D_80128C54[];
 void func_8AE00C94(u8 arg0, u8 arg1, u8 arg2) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = 0; }
 
-extern f32 D_80128C54[];
 void func_8AE00CBC(f32 arg0) {
     D_80128C54[1] = arg0;
 }

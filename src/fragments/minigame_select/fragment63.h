@@ -722,4 +722,16 @@ typedef struct unk_D_87E1EBB8 {
 } unk_D_87E1EBB8;
 extern unk_D_87E1EBB8 *D_87E1EBB8;
 
+/* Accessed through D_87E1EB90 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB90 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ char unk_0C[0x14C];
+    /* 0x158 */ void *unk_158;
+    /* 0x15C */ char unk_15C[0x18];
+    /* 0x174 */ s32 unk_174;
+} unk_D_87E1EB90;
+extern unk_D_87E1EB90 *D_87E1EB90;
+
 #endif // _FRAGMENT63_H_

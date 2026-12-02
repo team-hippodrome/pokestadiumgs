@@ -7,7 +7,6 @@
 
 /* The first 24 bytes of the per-player model metadata. */
 
-extern s32 D_8620E198;
 extern void func_8003F210(u8 *, s16);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_862055F0(u8 *, s32, s32);
@@ -29,19 +28,19 @@ void SceneModel_InitPlayerAttachment(u8 *source, s32 player_index) {
     u8 *scale_model;
     u8 *attachment_color;
 
-    flag_model = *(u8 **)((u8 *)(u32)D_8620E198 + 469180) + player_index * 396;
+    flag_model = ((u8 *)D_8620E198->unk_728BC) + player_index * 396;
     *(u32 *)(flag_model + 12) &= ~0x10000000;
-    attachment_link = *(u8 **)((u8 *)(u32)D_8620E198 + 469184) + player_index * 24;
+    attachment_link = *(u8 **)((u8 *)D_8620E198 + 469184) + player_index * 24;
     *(u8 **)attachment_link = source + 36;
-    attachment_rotation = *(u8 **)((u8 *)(u32)D_8620E198 + 469184) + player_index * 24;
+    attachment_rotation = *(u8 **)((u8 *)D_8620E198 + 469184) + player_index * 24;
     *(f32 *)(attachment_rotation + 4) = 0.0f;
     *(f32 *)(attachment_rotation + 12) = 0.0f;
     *(f32 *)(attachment_rotation + 8) = 180.0f;
-    scale_model = *(u8 **)((u8 *)(u32)D_8620E198 + 469180) + player_index * 396;
+    scale_model = ((u8 *)D_8620E198->unk_728BC) + player_index * 396;
     *(f32 *)(scale_model + 84) = 4.0f;
     *(f32 *)(scale_model + 88) = 4.0f;
     *(f32 *)(scale_model + 92) = 4.0f;
-    attachment_color = *(u8 **)((u8 *)(u32)D_8620E198 + 469184) + player_index * 24;
+    attachment_color = *(u8 **)((u8 *)D_8620E198 + 469184) + player_index * 24;
     attachment_color[18] = 255;
     attachment_color[19] = 255;
     attachment_color[20] = 255;
@@ -52,25 +51,24 @@ void func_862055E8(void) {
 }
 
 
-extern SceneDirectionChoice D_86208F28[5];
 
 
 void func_862055F0(u8 *arg0, s32 arg1, s32 arg2) {
     f32 temp_fv0;
-    u8 *global;
+    unk_D_8620E198 *global;
     u8 *choice;
     f32 *direction;
 
-    global = (u8 *)(u32)D_8620E198;
+    global = D_8620E198;
     arg1 = *(u8 *)((u8 *)((u64 *)global + arg1 * 3) + 0x73BD2);
     choice = (u8 *)D_86208F28 + (arg2 << 6);
     direction = (f32 *)choice + arg1 * 3;
 
-    *(f32 *)(arg0 + 0x48) = *(f32 *)choice - *(f32 *)(global + 0xCC) * ((5.0f * *(f32 *)(global + 0xD8)) * (direction[3] * 18.0f));
-    global = (u8 *)(u32)D_8620E198;
-    *(f32 *)(arg0 + 0x50) = *(f32 *)(choice + 8) - *(f32 *)(global + 0xCC) * ((5.0f * *(f32 *)(global + 0xD8)) * (direction[5] * 18.0f));
+    *(f32 *)(arg0 + 0x48) = *(f32 *)choice - global->unk_CC * ((5.0f * global->unk_D8) * (direction[3] * 18.0f));
+    global = D_8620E198;
+    *(f32 *)(arg0 + 0x50) = *(f32 *)(choice + 8) - global->unk_CC * ((5.0f * global->unk_D8) * (direction[5] * 18.0f));
     *(f32 *)(arg0 + 0x4C) = 30.0f;
-    temp_fv0 = *(f32 *)((u8 *)(u32)D_8620E198 + 0xD8) * 0.4f;
+    temp_fv0 = D_8620E198->unk_D8 * 0.4f;
     *(f32 *)(arg0 + 0x5C) = temp_fv0;
     *(f32 *)(arg0 + 0x58) = temp_fv0;
     *(f32 *)(arg0 + 0x54) = temp_fv0;
@@ -99,10 +97,10 @@ void func_8620573C(f32 *arg0, f32 *arg1) {
     f32 first;
     f32 third;
 
-    first = *(f32 *)((u8 *)(u32)D_8620E198 + 0x18) * arg1[0];
+    first = D_8620E198->unk_18 * arg1[0];
     arg0[0] += first + first;
-    arg0[1] += *(f32 *)((u8 *)(u32)D_8620E198 + 0x18) * 4.25f;
-    third = *(f32 *)((u8 *)(u32)D_8620E198 + 0x18) * arg1[2];
+    arg0[1] += D_8620E198->unk_18 * 4.25f;
+    third = D_8620E198->unk_18 * arg1[2];
     arg0[2] += third + third;
 }
 
@@ -119,7 +117,6 @@ void SceneMotion_RemoveInwardVelocity(u8 *object, f32 *normal) {
 
 /* mkdraft:func_8620581C begin */
 
-extern SceneDirectionChoice D_86208F28[5];
 
 // Pushes a scene motion node out of the nearest direction choice of its model and
 // records the contact velocity; returns 0 when the node is out of range.
@@ -148,7 +145,7 @@ s32 func_8620581C(s32 arg0, u8 *arg1, u8 *arg2) {
     delta[2] = *(f32 *)(model + 0x14) - *(f32 *)(arg2 + 0x50);
     hit = 0;
     dist = func_87D005E8(&delta[0], &delta[1], &delta[2]);
-    limit = *(f32 *)(metadata + 0x34) * (*(f32 *)((u8 *)(u32)D_8620E198 + 0x64) * 0.75f * 100.0f) + 108.5f;
+    limit = *(f32 *)(metadata + 0x34) * (*(f32 *)((u8 *)(u32)((u8 *)D_8620E198) + 0x64) * 0.75f * 100.0f) + 108.5f;
     if (dist < limit) {
         *(f32 *)(metadata + 0x18) += -delta[0] * (limit - dist);
         *(f32 *)(metadata + 0x1C) += -delta[1] * (limit - dist);
@@ -156,14 +153,14 @@ s32 func_8620581C(s32 arg0, u8 *arg1, u8 *arg2) {
         // Contact only while the node's state counter at arg1+0x1C stays below
         // three times the global limit at D_8620E198+0x3C and the node has not
         // been touched this update (bit 0x1000000 of arg1+0xC).
-        if (*(s32 *)(arg1 + 0x1C) < *(s32 *)((u8 *)(u32)D_8620E198 + 0x3C) * 3 - 1 && !(*(u32 *)(arg1 + 0xC) & 0x1000000)) {
+        if (*(s32 *)(arg1 + 0x1C) < *(s32 *)((u8 *)(u32)((u8 *)D_8620E198) + 0x3C) * 3 - 1 && !(*(u32 *)(arg1 + 0xC) & 0x1000000)) {
             // `hit` holds one plus the byte in the per-player table at
             // D_8620E198+0x73BD2 (0x18-byte stride).  The increment has to be
             // stored in `hit`: keeping the raw index and addressing
             // directions[index] (or `+ (index + 1) * 12` bytes) scores 250,
             // because IDO folds the +1 into the 0xC offset instead of emitting
             // the target's `addiu v1,v1,1` before the 12-byte row scaling.
-            hit = *(u8 *)((u8 *)(u32)D_8620E198 + arg0 * 24 + 0x73BD2) + 1;
+            hit = *(u8 *)((u8 *)(u32)((u8 *)D_8620E198) + arg0 * 24 + 0x73BD2) + 1;
             // Entry `model+4` of the shared table, direction row `hit - 1`.
             normal = &D_86208F28[*(s32 *)(model + 4)].directions[hit - 1][0];
             func_8620573C((f32 *)(metadata + 0x24), normal);
@@ -188,10 +185,10 @@ void SceneMotion_ResolvePlayerContacts(void) {
     u8 *metadata;
     s32 player_index;
 
-    model = (u8 *)(u32)D_8620E198 + 467576;
+    model = (u8 *)D_8620E198 + 467576;
     for (player_index = 0; player_index < 4; player_index++, model += 396) {
         if (*(u32 *)(model + 12) & 0x20000000) {
-            node = *(u8 **)((u8 *)(u32)D_8620E198 + 384);
+            node = ((u8 *)D_8620E198->unk_180);
             while (node != NULL) {
                 metadata = *(u8 **)(node + 32);
                 *(f32 *)(metadata + 32) = 0.0f;
@@ -214,11 +211,11 @@ void SceneModel_StartPlayerAction(s32 player_index) {
     u8 *model;
     u8 *metadata;
 
-    model = (u8 *)(u32)D_8620E198 + player_index * 396 + 467576;
+    model = (u8 *)(u32)((u8 *)D_8620E198) + player_index * 396 + 467576;
     if (!(*(u32 *)(model + 12) & 0x80000000)) {
         metadata = *(u8 **)(model + 32);
         if (!(*(u32 *)(model + 12) & 0x20000000)) {
-            if (*(s32 *)(model + 28) > 6 * *(s32 *)((u8 *)(u32)D_8620E198 + 60) + 3 * *(s32 *)((u8 *)(u32)D_8620E198 + 60)) {
+            if (*(s32 *)(model + 28) > 6 * *(s32 *)((u8 *)(u32)((u8 *)D_8620E198) + 60) + 3 * *(s32 *)((u8 *)(u32)((u8 *)D_8620E198) + 60)) {
                 *(s32 *)(model + 28) = 0;
                 *(u32 *)(model + 12) |= 0x20000000;
                 func_8003F210(model + 36, 2);
@@ -236,11 +233,11 @@ void SceneModel_SelectPlayerDirection(s32 player_index, s32 choice_index) {
     u8 *model;
     u8 *metadata;
 
-    model = (u8 *)(u32)D_8620E198 + player_index * 396 + 467576;
+    model = (u8 *)D_8620E198 + player_index * 396 + 467576;
     metadata = *(u8 **)(model + 32);
     if (!(*(u32 *)(model + 12) & 0x80000000) && choice_index != *(s32 *)(metadata + 4)) {
         if (*(u32 *)(model + 12) & 0x20000000) {
-            if (!(*(u32 *)(model + 12) & 0x40000000) && (*(s32 *)(model + 108) >> 16) < 2 * *(s32 *)((u8 *)(u32)D_8620E198 + 60)) {
+            if (!(*(u32 *)(model + 12) & 0x40000000) && (*(s32 *)(model + 108) >> 16) < 2 * D_8620E198->unk_3C) {
                 *(s32 *)(metadata + 4) = choice_index;
                 func_862055F0(model, player_index, choice_index);
                 func_8003F210(model + 36, 2);
@@ -279,7 +276,7 @@ void SceneModel_UpdateAnimationState(u8 *metadata) {
         if (ModelAnim_IsFinished(((u8 *)D_87F119DC) + 36)) {
             func_8003F210(((u8 *)D_87F119DC) + 36, 1);
         }
-        ticks = *(s32 *)((u8 *)(u32)D_8620E198 + 60);
+        ticks = D_8620E198->unk_3C;
         if (D_87F119DC->unk_1C > 3 * ticks + 6 * ticks) {
             D_87F119DC->unk_0C &= 0x9EFFFFFF;
         }
@@ -302,17 +299,17 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
     s32 ticks;
     s32 counter;
 
-    if (*(u32 *)((u8 *)(u32)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 24 + 474044) & 0x80000000) {
+    if (*(u32 *)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 24 + 474044) & 0x80000000) {
         if (D_87F119DC->unk_64 != 3) {
             func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)(u32)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 3);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 66;
             return;
         }
-        if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 36, 69) && (*(u8 **)(*(u8 **)((u8 *)(u32)D_8620E198 + 244) + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 1728 + 12))[4] == 162) {
+        if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 36, 69) && (*(u8 **)(((u8 *)D_8620E198->unk_F4) + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 1728 + 12))[4] == 162) {
             counter = metadata[26];
-            ticks = *(s32 *)((u8 *)(u32)D_8620E198 + 60);
+            ticks = D_8620E198->unk_3C;
             if ((s32)counter < ticks * 2) {
                 if ((s32)counter % ticks == 0) {
                     func_800277F0(48901, metadata + 24);
@@ -322,18 +319,18 @@ void SceneModel_UpdateAlternateAnimation(u8 *metadata) {
         }
     } else if (ModelAnim_IsFinished(((u8 *)D_87F119DC) + 36)) {
         player_index = ((ScenePlayerSelectionPrefix *)metadata)->player_index;
-        if (*(u32 *)((u8 *)(u32)D_8620E198 + player_index * 24 + 474044) & 0x40000000) {
+        if (*(u32 *)((u8 *)D_8620E198 + player_index * 24 + 474044) & 0x40000000) {
             if (((ScenePlayerSelectionPrefix *)metadata)->choice != 0) {
                 SceneModel_SelectPlayerDirection(player_index, 0);
                 SceneModel_UpdateAnimationState(metadata);
                 return;
             }
-            *(u32 *)((u8 *)(u32)D_8620E198 + player_index * 24 + 474044) |= 0x01000000;
+            *(u32 *)((u8 *)D_8620E198 + player_index * 24 + 474044) |= 0x01000000;
             return;
         }
         if (D_87F119DC->unk_64 != 4) {
             func_8003F1DC(((u8 *)D_87F119DC) + 36);
-            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)(u32)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
+            func_8003F114(((u8 *)D_87F119DC) + 36, 0, -1, *(void **)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)metadata)->player_index * 8 + 336));
             func_8003F210(((u8 *)D_87F119DC) + 36, 4);
             *(s16 *)(((u8 *)D_87F119DC->unk_68) + 6) = 116;
         }
@@ -347,7 +344,7 @@ void SceneModel_UpdateAnimatedPosition(void) {
     s32 frame;
 
     metadata = *(u8 **)(((u8 *)D_87F119DC) + 32);
-    func_87C03B60((u8 *)(u32)D_8620E198 + 474308, (f32 *)(((u8 *)D_87F119DC) + 72), (f32 *)(metadata + 24));
+    func_87C03B60((u8 *)D_8620E198 + 474308, (f32 *)(((u8 *)D_87F119DC) + 72), (f32 *)(metadata + 24));
     if (*(s16 *)(((u8 *)D_87F119DC) + 100) == 2) {
         frame = (*(s32 *)(((u8 *)D_87F119DC) + 108) >> 16) - 4;
         frame = frame < 0 ? 0 : frame;
@@ -358,11 +355,11 @@ void SceneModel_UpdateAnimatedPosition(void) {
     *(f32 *)(metadata + 12) = rotation[0] + *(f32 *)(((u8 *)D_87F119DC) + 72);
     *(f32 *)(metadata + 16) = rotation[1] + *(f32 *)(((u8 *)D_87F119DC) + 76);
     *(f32 *)(metadata + 20) = rotation[2] + *(f32 *)(((u8 *)D_87F119DC) + 80);
-    attachment = *(u32 *)metadata * 24 + *(u8 **)((u8 *)(u32)D_8620E198 + 469184);
+    attachment = *(u32 *)metadata * 24 + *(u8 **)((u8 *)D_8620E198 + 469184);
     *(f32 *)(attachment + 4) = rotation[0];
     *(f32 *)(attachment + 8) = rotation[1] + 180.0f;
     *(f32 *)(attachment + 12) = rotation[2];
-    if (*(s32 *)((u8 *)(u32)D_8620E198 + 232) == 5) {
+    if (D_8620E198->unk_E8 == 5) {
         SceneModel_UpdateAlternateAnimation(metadata);
     } else {
         SceneModel_UpdateAnimationState(metadata);
@@ -371,7 +368,7 @@ void SceneModel_UpdateAnimatedPosition(void) {
 
 
 void func_86206304(void) {
-    func_87F02684(D_8620E198 + 0x72264);
+    func_87F02684(((u8 *)D_8620E198) + 0x72264);
 }
 
 void SceneModel_InitPlayers(void) {
@@ -384,20 +381,20 @@ void SceneModel_InitPlayers(void) {
 
     callback = SceneModel_UpdateAnimatedPosition;
     for (player_index = 0; player_index < 4; player_index++) {
-        model = func_87F025B8((u8 *)(u32)D_8620E198 + 467556, callback);
+        model = func_87F025B8((u8 *)D_8620E198 + 467556, callback);
         if (model != NULL) {
             work = model + 36;
             func_8003F1DC(work);
-            func_8003F114(work, 0, -1, *(void **)((u8 *)(u32)D_8620E198 + player_index * 8 + 332));
+            func_8003F114(work, 0, -1, *(void **)((u8 *)D_8620E198 + player_index * 8 + 332));
             func_8003F210(work, 0);
             work = *(u8 **)(model + 32);
-            scale = *(f32 *)((u8 *)(u32)D_8620E198 + 216) * 0.31f;
+            scale = D_8620E198->unk_D8 * 0.31f;
             *(u32 *)(model + 12) |= 0x80000000;
             *(f32 *)(model + 92) = scale;
             *(f32 *)(model + 88) = scale;
             *(f32 *)(model + 84) = scale;
             work[26] = 0;
-            facing = *(u8 *)((u8 *)(u32)D_8620E198 + ((ScenePlayerSelectionPrefix *)work)->player_index * 24 + 474066);
+            facing = *(u8 *)((u8 *)D_8620E198 + ((ScenePlayerSelectionPrefix *)work)->player_index * 24 + 474066);
             switch (facing) {
             case 0:
                 ((ScenePlayerSelectionPrefix *)work)->choice = 2;
@@ -434,7 +431,7 @@ extern s32 func_8004E018(void *, s32, s32, ColorAdjustment);
 extern s32 func_8004DFEC(void *, s32, ColorAdjustment);
 extern void func_87F024F4(void *, void *, s32);
 
-#define SCENE ((u8 *)(u32)D_8620E198)
+#define SCENE ((u8 *)D_8620E198)
 
 void func_86206508(void) {
     void *pool;

@@ -54,6 +54,10 @@ extern void *D_87F119D8;
  * (every use is address-only). */
 extern u8 D_87F15B70[];
 
+/* Scene buffer passed as the output buffer to func_87F0D48C in fragments 49/59 (decayed);
+ * fragment64 hands its address to GeoNode_CreateContainer/func_87F029EC. */
+extern u8 D_87F119C0[];
+
 /* Accessed through D_87F11980 in fragment 64; fields are the offsets those accesses use. */
 typedef struct unk_D_87F11980 {
     /* 0x00 */ char unk_00[0x4];

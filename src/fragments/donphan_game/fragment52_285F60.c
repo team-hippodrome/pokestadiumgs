@@ -9,7 +9,6 @@
 #include "4CC20.h"
 
 
-extern F52State* D_86416C00;
 extern u8 D_86409800[], D_86409C70[];
 extern Gfx* func_87F08E3C(void*, s32);
 extern void func_87F0252C(void*, F52Group*, F52Item*, s32);
@@ -17,21 +16,21 @@ extern void func_87F026E8(F52Group*, F52Item*);
 void func_86407AA0(void) {
     void* pool;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_86416C00->graph = process_geo_layout(pool, D_86409800);
+    ((F52State *)D_86416C00)->graph = process_geo_layout(pool, D_86409800);
     MainPool_FinalizeAllocation(pool);
     func_8004C8C0(0x157);
     func_8004C8C0(0x133);
-    D_86416C00->displayList = func_87F08E3C(func_8004C990(0x133, 0), 0x0F000000);
-    func_87F0252C(D_86409C70, &D_86416C00->group, D_86416C00->items, 4);
+    ((F52State *)D_86416C00)->displayList = func_87F08E3C(func_8004C990(0x133, 0), 0x0F000000);
+    func_87F0252C(D_86409C70, &((F52State *)D_86416C00)->group, ((F52State *)D_86416C00)->items, 4);
 }
 
 void func_86407B54(void) {
     s32 i;
     F52Item* item;
-    item = D_86416C00->items;
+    item = ((F52State *)D_86416C00)->items;
     i = 0;
-    while (i < D_86416C00->group.count) {
-        func_87F026E8(&D_86416C00->group, item);
+    while (i < ((F52State *)D_86416C00)->group.count) {
+        func_87F026E8(&((F52State *)D_86416C00)->group, item);
         item++;
         i++;
     }
@@ -45,7 +44,7 @@ void func_86407BF0(s32 kind, s32 unused) {
         { Gfx* segment = D_800D0510++;
         segment->words.w0 = 0xDB06003C;
         segment->words.w1 = (u32)func_8004CA60(func_8004C990(0x133, 0)); }
-        gSPDisplayList(D_800D0510++, D_86416C00->displayList);
+        gSPDisplayList(D_800D0510++, ((F52State *)D_86416C00)->displayList);
         GeoRender_ApplyMaterialState();
     }
 }
@@ -82,8 +81,8 @@ extern F52Item* func_87F025B8(F52Group*, void*);
 void func_86407D58(void* argument) {
     F52Item* item;
     /* Keep these statements grouped: their line relationship affects IDO scheduling. */
-    item = func_87F025B8(&D_86416C00->group, 0); if (item != 0) { func_80037E3C((u8*)item + 0x24, func_86407CE0, argument); func_8003F1DC((u8*)item + 0x24);
-        func_8003F114((u8*)item + 0x24, 0, -1, D_86416C00->graph);
+    item = func_87F025B8(&((F52State *)D_86416C00)->group, 0); if (item != 0) { func_80037E3C((u8*)item + 0x24, func_86407CE0, argument); func_8003F1DC((u8*)item + 0x24);
+        func_8003F114((u8*)item + 0x24, 0, -1, ((F52State *)D_86416C00)->graph);
         item->scale[0] = 2.534400225f;
         item->scale[1] = item->scale[2] = 5.28f;
         item->angles[1] = -0x4000;

@@ -90,8 +90,6 @@ s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { ((Mo
 
 s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = (void *)arg1; result = 1; } return result; }
 
-typedef struct { s16 x, y, z; } PreviewRotation;
-extern PreviewRotation D_800948DC;
 extern s32 func_80064728(u8 *);
 extern f32 func_8004B888(s32);
 extern s32 func_8004B7E0(s32, Vec3f *);
@@ -117,7 +115,7 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->countdown = 0;
     ((ModelPreviewState *)state)->scale = func_8004B888(species);
     func_8004B7E0(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
-    *(PreviewRotation *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
+    *(Vec3s *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
     func_8003F1DC(((ModelPreviewState *)state)->model);
     func_8003F114((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
     SceneObject_SetModelVariant(((ModelPreviewState *)state)->model, species, variant);

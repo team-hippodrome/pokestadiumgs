@@ -32,8 +32,6 @@ void func_88203670(s32 type, u8 *entries, u8 count) {
 }
 
 
-extern LabPCStorageList D_88234630[];
-extern s32 D_88234660;
 
 extern s32 GbSave_GetRecordCapacity(s32);
 
@@ -79,7 +77,6 @@ void func_88203744(void *pool) {
 
 // One 0x76-byte Lab PC storage entry (halfword aligned); see func_88203670's 0x76 stride.
 
-extern LabPCStorageList D_88234630[];
 
 /* mkdraft:func_8820390C begin */
 
@@ -160,9 +157,7 @@ void func_88203A58(u8 *arg0) {
 }
 
 /* mkdraft:func_88203BE4 begin */
-extern LabPCStorageList D_88234630[];
 extern LabPCStorageList D_88234648;
-extern s32 D_88234660;
 
 
 void func_88203BE4(u8 *arg0, void *arg1, s8 arg2) {
@@ -245,7 +240,6 @@ loop_1:
 }
 
 
-extern s32 D_88234670[];
 void func_88204080(void *arg0) {
     s32 var_s4;
     s32 var_s6;
@@ -259,19 +253,19 @@ void func_88204080(void *arg0) {
     var_s1 = 0;
     if (var_s4 != 0) {
         do {
-            *(void **)(D_88234670[0] + (var_s1 * 4)) =
+            *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 9);
             func_8005EE88(D_88006868, var_s1,
-                         *(void **)(D_88234670[0] + (var_s1 * 4)));
+                         *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s4);
     }
     var_s1 = 0;
     if (var_s6 != 0) {
         do {
-            *(void **)(D_88234670[1] + (var_s1 * 4)) =
+            *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 18);
-            func_80053524(var_s1, *(void **)(D_88234670[1] + (var_s1 * 4)));
+            func_80053524(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s6);
     }

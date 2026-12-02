@@ -53,14 +53,12 @@ void func_8822AB28(void) {
     func_80048E30(D_8800687C, 182, 189, (const char *)(u32)D_882348E0 + 4, 1);
     func_800499EC();
 }
-extern void D_88000E4C(void);
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
 
 extern void func_8004C54C(s32, void *);
 extern void func_8004C8A0(void *, s32, s32, s32);
-extern u8 D_88234746;
 
 void func_8822ABE8(u8 *arg0) {
     s32 result;

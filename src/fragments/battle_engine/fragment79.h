@@ -2455,4 +2455,76 @@ typedef struct unk_D_84187330 {
 } unk_D_84187330;
 extern unk_D_84187330 *D_84187330;
 
+extern u8 *D_84193DD0;
+extern u8 *D_84195208[];
+extern u8 *D_84195200[];
+extern u8 *D_8418CA20[];
+extern u8 *D_841911E4;
+/* Trail pool zeroed with 0x5C90 bytes in fragment79_3C60B0.c. */
+extern TrailPoolRecord D_8419F070[];
+/* Pointer table indexed as words in fragment79_3BFC40.c/393CA0.c. */
+extern void *D_841951FC[];
+/* 32x32 GfxImage handles from func_800071A4 (depth buffers attached in
+   fragment79_379E90.c). */
+extern u8 *D_84190414;
+extern u8 *D_84190418;
+extern unk_D_84190218 D_84190218;
+/* Anchor-position table with 0xC-byte entries (three f32 offsets), read as
+   ((f32 (*)[3])D_8418C958)[idx] in fragment79_373F70.c. */
+extern u8 D_8418C958[];
+/* Accessed through D_841951F0 in fragment battle_engine; fields are the offsets those accesses use. */
+typedef struct unk_D_841951F0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ char unk_03[0x9BD];
+    /* 0x9C0 */ u8 unk_9C0;
+    /* 0x9C1 */ u8 unk_9C1;
+    /* 0x9C2 */ u8 unk_9C2;
+    /* 0x9C3 */ u8 unk_9C3;
+    /* 0x9C4 */ u8 unk_9C4;
+    /* 0x9C5 */ u8 unk_9C5;
+    /* 0x9C6 */ u8 unk_9C6;
+    /* 0x9C7 */ u8 unk_9C7;
+    /* 0x9C8 */ u8 unk_9C8;
+    /* 0x9C9 */ char unk_9C9[0xB];
+    /* 0x9D4 */ void *unk_9D4;
+    /* 0x9D8 */ void *unk_9D8;
+} unk_D_841951F0;
+extern unk_D_841951F0 *D_841951F0;
+
+/* Accessed through D_84191208 in fragment battle_engine; fields are the offsets those accesses use. */
+typedef struct unk_D_84191208 {
+    /* 0x00 */ char unk_00[0x5BC];
+    /* 0x5BC */ s32 unk_5BC;
+    /* 0x5C0 */ s32 unk_5C0;
+    /* 0x5C4 */ char unk_5C4[0xA8];
+    /* 0x66C */ s32 unk_66C;
+    /* 0x670 */ s32 unk_670;
+    /* 0x674 */ s32 unk_674;
+    /* 0x678 */ char unk_678[0x170];
+    /* 0x7E8 */ s16 unk_7E8;
+    /* 0x7EA */ char unk_7EA[0x2];
+    /* 0x7EC */ u16 unk_7EC;
+} unk_D_84191208;
+extern unk_D_84191208 *D_84191208;
+
+/* Accessed through D_8419120C in fragment battle_engine; fields are the offsets those accesses use. */
+typedef struct unk_D_8419120C {
+    /* 0x00 */ char unk_00[0x1];
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ char unk_02[0x1B];
+    /* 0x1D */ u8 unk_1D;
+    /* 0x1E */ char unk_1E[0x5A2];
+    /* 0x5C0 */ s32 unk_5C0;
+    /* 0x5C4 */ char unk_5C4[0x94];
+    /* 0x658 */ s16 unk_658;
+    /* 0x65A */ char unk_65A[0x12];
+    /* 0x66C */ s32 unk_66C;
+    /* 0x670 */ s32 unk_670;
+    /* 0x674 */ s32 unk_674;
+    /* 0x678 */ char unk_678[0x174];
+    /* 0x7EC */ u16 unk_7EC;
+} unk_D_8419120C;
+extern unk_D_8419120C *D_8419120C;
+
 #endif // _FRAGMENT79_H_

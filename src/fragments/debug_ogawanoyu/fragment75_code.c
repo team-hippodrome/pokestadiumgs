@@ -175,7 +175,6 @@ extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 extern F75Arg4 D_8FA02040;
 extern f32 D_8FA02044[1];
-extern Vec3s D_800948DC;
 extern Vec3s D_8FA02048;
 extern s32 D_8FA01950[];
 void func_8FA00724(void) {

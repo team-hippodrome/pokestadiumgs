@@ -2,7 +2,6 @@
 #include "fragment79.h"
 #include "36300.h"
 
-extern u8* D_8418CA20[256];
 
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0) {
     if (arg0 != NULL) {

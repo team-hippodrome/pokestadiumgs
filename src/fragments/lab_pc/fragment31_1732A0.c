@@ -4,7 +4,6 @@
 #include "fragments/pokemon_lab_support/fragment29.h"
 
 
-extern u8 *D_88234564;
 void func_88200020(u8 count) {
     u32 i;
     u8 *entry;
@@ -17,7 +16,6 @@ void func_88200020(u8 count) {
     }
 }
 
-extern u8 *D_88234564;
 void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, s32 arg5, s32 arg6, u8 arg7) {
     u8 *entry = D_88234564 + arg0 * 0x44;
     *(s16 *)(entry + 0) = 0;
@@ -34,7 +32,6 @@ void func_882000AC(u8 arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4, s32 arg5, s3
     *(s8 *)(entry + 0x20) = -arg7;
 }
 
-extern u8 *D_88234564;
 void func_88200134(u8 arg0, u8 arg1) {
     u8 *entry = D_88234564 + arg0 * 0x44;
     if (*(s32 *)(entry + 0x1C) != 0) {

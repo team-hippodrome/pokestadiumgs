@@ -422,7 +422,6 @@ void func_8AF258B4(s16 arg0, s16 arg1) {
     func_8AF24508(arg1);
 }
 
-extern u8 *D_8AF2BDD8;
 
 void func_8AF25908(void) {
     u8 *entry = D_8AF2BDD8;
@@ -481,7 +480,6 @@ s16 func_8AF25974(void) {
 }
 
 
-extern u8 *D_8AF2BDD8;
 extern void func_8AF00130(s32);
 extern s32 func_8AC004E0(s16);
 

@@ -153,7 +153,6 @@ void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Un
 }
 
 /* mkdraft:func_88A0057C begin */
-extern s32 D_88A01C30;
 
 
 

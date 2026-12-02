@@ -76,7 +76,6 @@ void func_84107E20(void) {
     }
 }
 extern s16 D_8416A214;
-extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(s32);
 extern s32 func_84105DD0(void);
 void func_84107E70(void) {

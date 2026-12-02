@@ -48,7 +48,6 @@ s32 func_8AB0F760(s32 arg0, u8 *arg1) {
 }
 
 extern void *D_8AB17254, *D_8AB17258;
-extern void *D_8AB11D00;
 extern void *D_8AB17360, *D_8AB17364, *D_8AB17368, *D_8AB1736C, *D_8AB17370, *D_8AB17374, *D_8AB17378, *D_8AB1737C;
 extern void *D_8AB17414, *D_8AB1741C, *D_8AB17420, *D_8AB17424, *D_8AB17418;
 extern void *D_8AB17428, *D_8AB1742C, *D_8AB17430, *D_8AB17434;
@@ -202,7 +201,6 @@ s32 func_8AB0FE10(s32 arg0) {
 }
 /* mkdraft:func_8AB0FE10 end */
 
-extern void *D_8AB11D08;
 // Declared without a prototype: func_8AB10D28 (defined below) takes no parameters, but this call
 // site loads 2 into $a0 like the other state handlers.
 extern s32 func_8AB10D28();
@@ -287,7 +285,6 @@ s32 func_8AB100E0(s32 arg0) {
     return result;
 }
 
-extern void *D_8AB11D00;
 
 extern void func_80021ED8(s32);
 extern void func_8AB00B78(s32);
@@ -392,8 +389,6 @@ s32 func_8AB103B0(s32 arg0) {
     return result;
 }
 
-extern u8 *D_8AB12678[];
-extern u32 D_8AB1268C;
 s32 func_8AB104FC(s32 mode) {
     s32 id = 66;
     s32 i;
@@ -459,10 +454,6 @@ s32 func_8AB104FC(s32 mode) {
 }
 
 /* mkdraft:func_8AB1075C begin */
-extern u8 *D_8AB12668[];
-extern u8 *D_8AB1266C;
-extern u8 *D_8AB12670;
-extern u8 *D_8AB12674;
 
 
 s32 func_8AB1075C(s32 arg0) {
@@ -646,8 +637,6 @@ s32 func_8AB10D28(void) {
     return 0x45;
 }
 
-extern u8 *D_8AB12668[];
-extern u8 *D_8AB12678[];
 s32 func_8AB10D30(s32 arg0) {
     s32 result = 70;
     s16 *counter = &D_8AB1744E;
@@ -674,7 +663,6 @@ s32 func_8AB10D30(s32 arg0) {
     return result;
 }
 
-extern void *D_8AB11D00;
 extern void func_800225C4(s32);
 s32 func_8AB10DE4(s32 arg0) {
     s16 *counter = &D_8AB17450;

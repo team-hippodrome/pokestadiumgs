@@ -9,7 +9,6 @@
 
 
 
-extern u8 D_88234630[];
 
 extern void *func_8820137C(void *);
 

@@ -328,5 +328,11 @@ void func_8600AB6C(s32 slot, s32 variant, void *context);
 
 
 extern f64 D_8600E028;
+/* f64 math constants; fragment47_251C30.c also passes their addresses to func_87F04314. */
+extern f64 D_8600DEB0;
+extern f64 D_8600DEE0;
+extern f64 D_8600DF20;
+/* Flag tested against 0 in fragment47_24AE60.c/2471D0.c. */
+extern s32 D_8600E038;
 
 #endif // _FRAGMENT47_H_

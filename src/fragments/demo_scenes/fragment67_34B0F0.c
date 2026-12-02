@@ -475,7 +475,6 @@ extern s32 func_8004D690(s32);
 extern s32 D_1000000;
 extern s32 D_446E30;
 extern s32 D_447D00;
-extern s32 D_82C00000;
 extern s32 fragment83_ROM_START;
 extern s32 fragment84_ROM_START;
 

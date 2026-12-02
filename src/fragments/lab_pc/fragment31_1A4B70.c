@@ -10,7 +10,6 @@
 
 
 
-extern u8 D_88234934;
 extern void func_8820AAD0(s16, s16, void *);
 extern void func_88201CF4(void *, void *);
 void LabPC_DrawQuantityTransferHighlights(void) {

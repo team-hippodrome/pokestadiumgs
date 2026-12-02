@@ -2,7 +2,6 @@
 #include "67F00.h"
 
 
-extern u8 D_87F00000[];
 void Audio_ResetModeSelector(void);
 s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2);
 void Fragment_Load(s32, void *, void *);
@@ -288,7 +287,6 @@ s32 func_80067B48(s32 arg0) {
 }
 
 
-extern SceneConfig67B8C D_8009DF10;
 extern u8 fragment15_ROM_START[];
 extern u8 fragment22_ROM_START[];
 extern u8 fragment27_ROM_START[];
@@ -350,7 +348,7 @@ void func_80067B8C(void) {
     sp2B0 = -1;
     sp74 = 0;
     sp72 = 0;
-    config = D_8009DF10;
+    config = *(SceneConfig67B8C *)&D_8009DF10;
     state = 2;
     var_s5 = 1;
     var_s6 = -1;

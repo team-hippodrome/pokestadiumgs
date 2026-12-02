@@ -115,7 +115,6 @@ void func_88B00288(Func88B00288Rect *arg0, Func88B00288Rect *arg1, s32 arg2) {
 }
 
 /* mkdraft:func_88B003B0 begin */
-extern s32 D_800CDA34[];
 extern s32 func_80025D44(s32, s32);
 extern void func_80021ED8(s32);
 
@@ -1088,7 +1087,7 @@ void func_88B03B78(s32 arg0)
     *((u8 *) (temp_s0 + 5)) = 0;
   }
   *((s8 *) (temp_s0 + 2)) = (*((u16 *) temp_s0)) % 7;
-  *((s32 *) (temp_s0 + 8)) = D_800CDA34[8];
+  *((s32 *) (temp_s0 + 8)) = *(s32 *)((u8 *)&D_800CDA34 + 0x20);
   *((s16 *) (temp_s0 + 0xC)) = 0;
   D_88B05F60->unk_248 = 0;
   D_88B05F60->unk_00 = 3;

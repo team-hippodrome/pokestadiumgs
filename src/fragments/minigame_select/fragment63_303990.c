@@ -624,7 +624,6 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 
-extern u8 D_800CE100[];
 s32 func_87E01424(s32 arg0, s32 arg1) {
     s32 display;
     u8 *ptr;
@@ -635,7 +634,7 @@ s32 func_87E01424(s32 arg0, s32 arg1) {
     func_80027EE0(0xFFF);
     func_80035700(osGetTime());
     // FAKE: both pointer assignments share one source line; diff score 30 without it.
-    ptr = D_800CE060, end = D_800CE100;
+    ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
         func_80006148(ptr);
         ptr += 40;

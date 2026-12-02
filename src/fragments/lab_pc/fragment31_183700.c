@@ -16,7 +16,6 @@
 extern void func_8821CE40(s32);
 extern void func_8822EA80();
 extern void func_888002DC();
-extern s32 D_88234564;
 void func_88210480(void) {
     Util_Free(D_88234564);
     Util_Free(D_88234720);
@@ -27,12 +26,11 @@ void func_88210480(void) {
     D_88234560 = 5;
 }
 
-extern s32 D_88A01C30;
 
 
 void *func_882104DC(s32 mode, u8 slot) {
     s16 index;
-    void **table = ((unk_D_88A01C30_20 *)(D_88A01C30 + 0x20))[slot].unk_00;
+    void **table = ((unk_D_88A01C30_20 *)((u8 *)D_88A01C30 + 0x20))[slot].unk_00;
 
     switch (mode) {
         case 0:
@@ -52,7 +50,6 @@ void *func_882104DC(s32 mode, u8 slot) {
     return table[index];
 }
 
-extern s32 D_88A01C30;
 void Input_SetRepeatController(s32);
 s32 func_8004C4B0(s32);
 void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -64,7 +61,6 @@ s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s3
 s32 func_8822E950();
 s32 func_88800020();
 
-extern s32 D_88000E4C;
 
 
 
@@ -130,7 +126,7 @@ void func_882105B0(void)
       var_fv0 = -0.5f;
     }
     var_fv1 = 600.0f / ((f32) temp_s2);
-    func_88001C6C((D_88234720 + var_s1) + 0xC, *((u8 *) (((u8 *) (D_88A01C30 + var_s0)) + 0x25)), 9, 0x7D, 0x1B, 0xE, (s32) (var_fv0 + var_fv1), 0x30, 0x30, 0xC, 0x46);
+    func_88001C6C((D_88234720 + var_s1) + 0xC, *((u8 *) (((u8 *) ((u8 *)D_88A01C30 + var_s0)) + 0x25)), 9, 0x7D, 0x1B, 0xE, (s32) (var_fv0 + var_fv1), 0x30, 0x30, 0xC, 0x46);
     var_s0 += 0x14;
     var_s1 = var_s1 + 0x2C;
   }
@@ -220,7 +216,6 @@ void func_882105B0(void)
 }
 
 extern s32 func_880007B0(u8 *);
-extern s32 D_88A01C30;
 s32 func_88210D48(void *arg0) {
     s32 result;
     s32 *ptr;
@@ -305,7 +300,6 @@ s32 func_88210ECC(void *arg0) {
     return result;
 }
 
-extern s32 D_88A01C30;
 
 
 s32 func_88210FAC(void) {
@@ -329,7 +323,6 @@ s32 func_88210FAC(void) {
     return result;
 }
 
-extern s32 D_88A01C30;
 
 
 s32 func_88211018(void) {
@@ -790,7 +783,6 @@ done:
     }
     return result;
 }
-extern s32 D_88A01C30;
 
 
 void func_882125C0(u8 arg0, u8 arg1)
@@ -892,7 +884,6 @@ void func_88212A3C(s16 arg0, s16 arg1, u8 arg2) {
 }
 
 /* mkdraft:func_88212A94 begin */
-extern s32 D_88A01C30;
 extern s8 **D_8823466C[];
 extern s32 func_88005CC0(s32, void *);
 extern void func_88000488(s32, s32);
@@ -919,7 +910,7 @@ void func_88212A94(u8 column, u8 limit) {
     Color88217F70 gray;
     unk_func_88212A94 **entry;
 
-    entry = (unk_func_88212A94 **)(((unk_D_88A01C30_20 *)(D_88A01C30 + 0x20))[column].unk_00 +
+    entry = (unk_func_88212A94 **)(((unk_D_88A01C30_20 *)((u8 *)D_88A01C30 + 0x20))[column].unk_00 +
                                    ((State183700 *)D_88234720)->records[column].start);
     x = column == 0 ? 58 : 369;
     limit = limit < ((State183700 *)D_88234720)->records[column].count
@@ -970,7 +961,6 @@ void func_88212E00(void) {
     func_80048E30(D_8800687C, 0x39, 0x19C, func_8004C874(0x22, *(s16 *)((u8 *)D_88234720 + 8)), 1);
 }
 
-extern s32 D_88234564;
 extern s16 Envelope_Advance();
 extern void func_80006F70();
 extern s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

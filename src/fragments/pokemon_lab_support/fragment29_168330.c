@@ -1,4 +1,5 @@
 #include "global.h"
+#include "controller.h"
 #include "fragment29.h"
 #include "35D40.h"
 #include "44E70.h"
@@ -18,18 +19,17 @@ extern s32 func_80049290(s32, s32, const char *);
 extern u8 D_8800ED40; extern u8 D_8800ED41;
 void func_880022F0(void) { D_8800ED40 = 10; D_8800ED41 = 1; }
 
-extern Fragment29Input *D_80087200;
 s16 func_8800230C(Fragment29Node *node) {
     s16 selected = 0;
     s16 enabled = *(s16 *)((u8 *)node + 0x18);
 
-    if ((enabled & 0x200) && (D_80087200->flags & 0x200)) {
+    if ((enabled & 0x200) && (*(u16 *)((u8 *)D_80087200 + 8) & 0x200)) {
         selected = 0x200;
-    } else if ((enabled & 0x100) && (D_80087200->flags & 0x100)) {
+    } else if ((enabled & 0x100) && (*(u16 *)((u8 *)D_80087200 + 8) & 0x100)) {
         selected = 0x100;
-    } else if ((enabled & 0x20) && (D_80087200->flags & 0x20)) {
+    } else if ((enabled & 0x20) && (*(u16 *)((u8 *)D_80087200 + 8) & 0x20)) {
         selected = 0x20;
-    } else if ((enabled & 0x10) && (D_80087200->flags & 0x10)) {
+    } else if ((enabled & 0x10) && (*(u16 *)((u8 *)D_80087200 + 8) & 0x10)) {
         selected = 0x10;
     }
     if (selected != 0) {
@@ -124,11 +124,11 @@ void func_88002640(Fragment29Node *arg0) {
     if (mode == 0x100) goto positive;
     if (mode != 0x200) goto done;
 negative:
-    if (D_80087200->flags & 0x220) arg0->out = -arg0->x;
+    if (*(u16 *)((u8 *)D_80087200 + 8) & 0x220) arg0->out = -arg0->x;
     else arg0->out = -arg0->alt;
     goto done;
 positive:
-    if (D_80087200->flags & 0x110) arg0->out = arg0->x;
+    if (*(u16 *)((u8 *)D_80087200 + 8) & 0x110) arg0->out = arg0->x;
     else arg0->out = arg0->alt;
     goto done;
 set_status:
@@ -336,7 +336,6 @@ void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode) {
 }
 
 
-extern s16 D_8800EF42, D_8800EF44;
 u8 func_880032C4(void) {
     u8 count = 0;
     s32 i;

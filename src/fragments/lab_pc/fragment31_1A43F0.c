@@ -55,7 +55,6 @@ void func_882311B8(void) {
 }
 
 
-extern void D_88000E4C(void);
 
 void func_882313A4(s8 arg0, s8 arg1, u16 arg2) {
     func_88005B60(2, D_88000E4C, func_882311B8, func_88231170);

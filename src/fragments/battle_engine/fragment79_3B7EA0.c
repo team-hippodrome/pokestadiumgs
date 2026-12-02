@@ -160,7 +160,6 @@ void func_84148A4C(u8 *arg0) {
     } while (i != 0xFC);
 }
 
-extern u8 *D_84195208[];
 void func_84148AC8(u8 *arg0) {
     s32 i;
 
@@ -250,7 +249,6 @@ s32 func_84148C74(u8 arg0) {
 extern u8 *D_841951F8[];
 extern u8 func_80062CE0(u8);
 extern s32 func_84156800(u8 *, s32);
-extern u8 *D_84195200[];
 void func_84148D54(u8 arg0) {
     u8 m;
     u8 r3;
@@ -365,7 +363,6 @@ void func_84148D54(u8 arg0) {
 
 /* mkdraft:func_84149294 begin */
 extern u8 *D_841951F8[];
-extern u8 *D_84195208[];
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
@@ -541,7 +538,6 @@ void func_841497E8(void *arg0) {
 }
 
 
-extern u8 *D_841951F0;
 
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
@@ -562,7 +558,7 @@ void func_84149928(void *arg0) {
         }
         return;
     case 41:
-        if ((*(unk_D_841951F0_9D4 **)(D_841951F0 + 0x9D4))->unk_40_27) {
+        if ((((unk_D_841951F0_9D4 *)D_841951F0->unk_9D4))->unk_40_27) {
             ctx->damage = ctx->power;
         } else {
             ctx->damage = 0;

@@ -259,7 +259,6 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
 
 extern void Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
 s32 func_800718B8(s32);
-extern u8 D_82C00000;
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 

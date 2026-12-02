@@ -54,7 +54,6 @@ extern void func_8AC02C80(u8 *, s32, s32, u8 *);
 extern void func_8AC06400(u8 *, u8 *);
 extern void func_8AC0651C(u8 *, s16, s16, s16, s16);
 extern Blob14_8AF1DCD4 D_8AF37F48;
-extern s16 D_8AF2BA90[];
 extern s32 func_8004C594(s32, s32);
 extern s32 func_8AF01718(void *, s32);
 extern s32 func_8AF02DA4(void *, s32);

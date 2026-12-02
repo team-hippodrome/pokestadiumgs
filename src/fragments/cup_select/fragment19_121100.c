@@ -1645,7 +1645,6 @@ extern void func_80008624(void);
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
-extern u8 D_82C00000;
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 

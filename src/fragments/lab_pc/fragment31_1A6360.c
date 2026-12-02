@@ -19,9 +19,7 @@ extern s32 func_88902E4C(u32 *, u8 *, s8);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(void *);
 
-extern u8 *D_88234620;
 
-extern u8 D_88234746;
 
 extern void func_882033B0(void *, void *);
 void LabPC_FinishStatChangeAnimation(void) {

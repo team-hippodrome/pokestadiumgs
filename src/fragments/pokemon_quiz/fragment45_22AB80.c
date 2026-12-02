@@ -35,7 +35,6 @@ const char D_8AB11950[] = "QUIZ_MODE_KENTEI_3 Clear!!!\n";
 
 void func_8AB05A00(void) { s32 i; s32 value; value = -1; i = 2; *(u8 *)(D_8AB11D0C + 0x16) = value; *(u8 *)(D_8AB11D0C + 4) = value; *(u8 *)(D_8AB11D0C + 5) = value; do { *(u8 *)(D_8AB11D0C + i + 4) = value; *(u8 *)(D_8AB11D0C + i + 5) = value; *(u8 *)(D_8AB11D0C + i + 6) = value; *(u8 *)(D_8AB11D0C + i + 7) = value; i += 4; } while (i != 0xA); }
 
-extern void *D_8AB11D08;
 extern s32 func_8AB072E4();
 s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
     s16 offset[2];
@@ -66,7 +65,6 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern void *D_8AB11D00;
 
 extern void func_8004E308(void *, s32 (*)(s32, u8 *), u8 *);
 extern void func_8AC05E40(void *, u32, u8 *);
@@ -304,7 +302,6 @@ s32 func_8AB06650(s32 arg0) { s32 result = 2; switch (arg0) { case 0: func_8AB04
 
 s32 func_8AB066B4(s32 arg0) { s32 result = 3; switch (arg0) { case 0: StageFade_StartFromTransparent(5); break; case 1: if (StageContext_GetFadeMode() == 1) result = 0; break; } return result; }
 
-extern void *D_8AB11D00;
 
 extern void func_8AB00B78(s32);
 s32 func_8AB06718(s32 arg0) {
@@ -411,9 +408,6 @@ s32 func_8AB0699C(s32 arg0) {
     return result;
 }
 
-extern u8 *D_8AB12678[];
-extern void *D_8AB11D00;
-extern u32 D_8AB1268C;
 extern void func_8004C594(s32, s32);
 
 // The walker's register colour depends on this fragment file's
@@ -515,12 +509,8 @@ int func_8AB06AE8(s32 arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 /* mkdraft:func_8AB07F80 end */
 #endif
-extern u8 *D_8AB12668[];
 
 s32 func_8AB07128(M2C_UNK);                         /* extern */
-extern u8 *D_8AB1266C;
-extern u8 *D_8AB12670;
-extern u8 *D_8AB12674;
 
 s32 func_8AB06D78(s32 arg0) {
     u16 temp_v0;
@@ -682,8 +672,6 @@ s32 func_8AB072E4(void) {
     return 0xA;
 }
 
-extern u8 *D_8AB12668[];
-extern u8 *D_8AB12678[];
 extern void func_8AB03ED4(void);
 s32 func_8AB072EC(s32 arg0)
 {

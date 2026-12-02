@@ -2972,7 +2972,6 @@ void func_83009EC4(void *arg0) {
         *(s32 *)((u8 *)arg0 + 0x3FF2C) = 0;
 }
 
-extern u8 D_82C00000[];
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
 s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);

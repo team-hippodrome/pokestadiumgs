@@ -20,7 +20,6 @@ void func_86007AF8(void *arg0, f64 arg1) {
 
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
-extern f64 D_8600DEE0;
 
 void func_86007B4C(void *arg0, f64 radius) {
     f64 value;
@@ -568,7 +567,6 @@ void func_86009674(Fragment47MotionPrefix *object, void *vector, f64 step) {
 }
 
 extern void *func_87C001D0(void *, void *, void *);
-extern f64 D_8600DEB0;
 f64 func_860098A8(u8 *arg0) {
     f64 sp48[3];
     f64 sp30[3];

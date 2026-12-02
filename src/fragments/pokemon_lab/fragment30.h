@@ -23,24 +23,6 @@ typedef struct Unk881024F8 {
     u8 unk38[0xC];
 } Unk881024F8;
 
-typedef struct {
-    s32 enabled;
-    u8 *flags;
-} unk_func_881035C0;
-
-typedef struct {
-    /* 0x00 */ u8 unk_00[4];
-    /* 0x04 */ u16 count;
-    /* 0x06 */ s16 cursor;
-    /* 0x08 */ u8 unk_08[8];
-} unk_D_88104EA0_list; // size = 0x10
-
-typedef struct {
-    /* 0x00 */ u8 unk_00[16];
-    /* 0x10 */ u8 unk_10;
-    /* 0x11 */ u8 unk_11[19];
-    /* 0x24 */ u8 unk_24;
-} unk_D_88A01C30;
 
 
 /* Function prototypes */

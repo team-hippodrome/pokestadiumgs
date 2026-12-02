@@ -15,7 +15,6 @@
 #include "fragment30_globals.h"
 
 
-extern u8 *D_88A01C64;
 extern void func_88A01990(void);
 extern void func_80054E48(s32);
 s32 func_88D00020(void) {
@@ -74,7 +73,6 @@ M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_800498C4();                            /* extern */
 M2C_UNK func_800499EC();                            /* extern */
-extern u8 *D_88A01C64;
 extern M2C_UNK D_88D00940;
 extern M2C_UNK D_88D0094C;
 extern M2C_UNK D_88D00984;

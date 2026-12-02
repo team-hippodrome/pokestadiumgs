@@ -404,7 +404,7 @@ void func_82700AF4(void) {
 }
 
 /* mkdraft:func_82700B84 begin */
-extern s32 D_1000000, D_446E30, D_447D00, D_82D00000, D_88700000;
+extern s32 D_1000000, D_446E30, D_447D00, D_82D00000;
 extern s32 fragment36_ROM_START, fragment37_ROM_START, fragment82_ROM_START, fragment83_ROM_START;
 extern s32 D_827031B0, D_827031B4, D_827031BC;
 extern u8 D_82703340[], D_82703350[];

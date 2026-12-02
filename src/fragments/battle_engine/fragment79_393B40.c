@@ -11,12 +11,10 @@ void func_841242C8(u8 *arg0) {}
 
 void func_841242D0(u8 *arg0) {}
 
-extern u8 *D_84191208;
-extern u8 *D_8419120C;
 void func_841242D8(void) {
     s16 mode;
-    *(u16 *)(D_84191208 + 0x7EC) |= 1;
-    *(u16 *)(D_8419120C + 0x7EC) |= 1;
+    D_84191208->unk_7EC |= 1;
+    D_8419120C->unk_7EC |= 1;
     mode = *(s16 *)(D_84193FA0 + 0x80);
     if (mode == 0)
         goto call_d0;

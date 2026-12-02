@@ -49,7 +49,6 @@ s32 func_885045B0(s32 mode, S1_GraphNode *arg1) {
     return 0;
 }
 
-extern u8 D_8850D678[];
 void func_88504704(void) {
     s32 i;
     u8 *ptr;
@@ -116,7 +115,7 @@ extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 //
 // Preconditions outside this snippet (already above the GLOBAL_ASM pragma in
 // fragment34_1C1BC0.c): the unk_D_885229B0 typedef + `extern unk_D_885229B0 D_885229B0[];`,
-// `extern u8 D_8850D678[];` and the func_88504704 / func_885047B4 definitions.
+// the fragment34.h `extern u8 D_8850D678[];` and the func_88504704 / func_885047B4 definitions.
 
 void func_88504828(void) {
     unk_D_885229B0 *rec;
@@ -289,7 +288,6 @@ void func_88504EB8(void) {
 }
 
 /* mkdraft:func_88504EE8 begin */
-extern u8 D_88000E4C;
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 
 extern u8 D_8800EDE8[];
@@ -638,7 +636,6 @@ void func_885059B8(void) {
 }
 
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
-extern u8 D_88000E4C;
 void func_88505A7C(void) {
     *(s32 *)((u8 *)&D_885229A8 + 0) = 3;
     D_8852300A = 0;
@@ -796,7 +793,6 @@ void func_88505E9C(void) {
 //
 // Score 0 in the GS decomp tree (build/pokestadiumgs-us.z64: OK); the
 // formatting constraints that hold the match are annotated below.
-extern u8 D_8850D678[];
 
 /* mkdraft:func_88505EDC begin */
 
@@ -961,7 +957,6 @@ void func_88506018(void) {
 
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
-extern u8 D_88000E4C;
 
 void func_88506618(void) {
     func_88504828();

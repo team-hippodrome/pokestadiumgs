@@ -497,7 +497,7 @@ extern void func_80047610(void);
 extern s32 func_80055948(s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern u8 D_82C00000[], fragment83_ROM_START[], fragment84_ROM_START[];
+extern u8 fragment83_ROM_START[], fragment84_ROM_START[];
 
 
 u32 func_82B00BE0(u32 arg0, s32 arg1) {

@@ -4,21 +4,19 @@
 #include "36300.h"
 
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
 s32 func_8411F750(s32 arg0) {
     if (arg0 == 0) {
         return D_84191208;
     }
-    return D_8419120C;
+    return (s32)D_8419120C;
 }
 
-s32 func_8411F770(s32 arg0) { if (arg0 == D_84191208) return 0; return 1; }
+s32 func_8411F770(s32 arg0) { if (arg0 == (s32)D_84191208) return 0; return 1; }
 
-extern u8 *D_84193DD0; extern void func_8411FEE8(u16);
+extern void func_8411FEE8(u16);
 s32 func_8411F794(s32 arg0) { if (((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0x12)) & 0x2) != 0) { func_8411FEE8(0); return 1; } return 0; }
 
-extern u8 *D_84193DD0; extern void func_8411FEE8(u16);
+extern void func_8411FEE8(u16);
 s32 func_8411F7E0(s32 arg0) { if (((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0x12)) & 0x4) != 0) { func_8411FEE8(0); return 1; } return 0; }
 
 s32 func_8411F82C(s32 arg0) {
@@ -37,7 +35,7 @@ s32 func_8411F878(s32 arg0) {
     return 0;
 }
 
-extern u8 *D_84193DD0; extern void func_8411FEE8(u16);
+extern void func_8411FEE8(u16);
 s32 func_8411F8C4(s32 arg0) { if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0xE)) == 0) { func_8411FEE8(0); return 1; } return 0; }
 
 extern void func_841125F4(s32, s32);
@@ -47,8 +45,6 @@ void func_8411F90C(s32 arg0, s32 arg1) {
     func_841125F4(func_8411F750(arg0), 0x1F);
 }
 
-extern s32 D_84191208;
-extern s32 D_8419120C;
 extern void func_841125F4(s32, s32);
 extern void func_8411FEE8(u16 arg0);
 void func_8411F94C(void *arg0, void *arg1) {
@@ -173,7 +169,6 @@ void func_8411FEAC(u8 arg0, u16 arg1, u8 arg2) {
     D_84193DD0[8] = arg2;
 }
 
-extern u8 *D_84193DD0;
 void func_8411FEE8(u16 arg0) {
     *(u16 *)(D_84193DD0 + 6) = arg0;
 }

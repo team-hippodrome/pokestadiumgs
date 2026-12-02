@@ -42,7 +42,6 @@ void func_8410878C(s32 arg0, s32 arg1, s32 arg2) {
     D_841901B8 = 1;
 }
 
-extern u8 *D_84193DD0;
 void func_841089D8(s32 arg0);
 void func_841087B8(s32 arg0, s32 arg1, s32 arg2) {
     if (((*(u8 *)((u8 *)(D_84193DD0) + (9))) & 7) == 1) {
@@ -104,7 +103,6 @@ void func_8410890C(s32 arg0, s32 arg1) {
     }
 }
 
-extern u8 D_8418C958;
 void func_84108940(void *arg0, s32 arg1) {
     u8 *p = (u8 *)&D_8418C958 + arg1 * 0xC;
     *(f32 *)((u8 *)arg0 + 0x0) = *(f32 *)(p + 0x0);

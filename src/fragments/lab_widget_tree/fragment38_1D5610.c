@@ -25,7 +25,6 @@ u8 *fragment38_main(void) {
 
 extern s32 func_8004C4B0(s32);
 extern void func_88004FF0(s32);
-extern void *D_80128C64;
 extern ModelPreviewState *ModelPreview_Create(void *,s32,s32);
 extern s32 func_80042D74(u8 *,s32);
 extern void func_88005714(void *);
@@ -245,7 +244,6 @@ void func_88900C54(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-extern u8 D_889041A0;
 
 
 
@@ -280,7 +278,6 @@ void func_88900D8C(void) {
 
 extern void func_889035A0(void *, u8 *, s16, s16);
 
-extern u8 D_88000E4C;
 
 void func_88900DB4(void) {
     s32 result;

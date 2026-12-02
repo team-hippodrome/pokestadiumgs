@@ -127,8 +127,6 @@ s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
     return choice;
 }
 
-extern void *D_8AB11D00;
-extern u8 D_8AB16508;
 
 
 extern s32 func_8004DC6C(s32);
@@ -147,7 +145,6 @@ extern s32 TextNumber_DrawCallback(s32, void *);
 extern s32 func_8AB01C04(s32, void *);
 
 extern s16 D_8AB1269C, D_8AB1721C;
-extern s32 D_8AB12BA8;
 void *func_8AB0D5F4(void) {
     u8 *slot;
     s32 temp_s0;
@@ -435,9 +432,8 @@ s32 func_8AB0E2EC(s32 arg0) {
     return result;
 }
 
-extern void *D_8AB11D00;
-extern u8 D_8AB126A8[], D_8AB127A8[], D_8AB12668[], D_8AB17110[];
-extern s32 D_8AB12CBC, D_8AB12D50, D_8AB12DE4, D_8AB12E78;
+extern u8 D_8AB126A8[], D_8AB127A8[], D_8AB17110[];
+extern s32 D_8AB12D50, D_8AB12DE4, D_8AB12E78;
 extern void func_8AC063AC(void *, u16);
 s32 TextMode8_HandlePromptState(s32 phase) {
     s16 *counter = &D_8AB1723C;
@@ -477,7 +473,6 @@ extern void func_800225C4(s32);
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
-extern void *D_8AB11D00;
 
 s32 func_8AB0E4BC(s32 arg0) {
     s32 sp1C;
@@ -573,15 +568,14 @@ s32 TextMode8_HandlePrePromptState(s32 phase) {
     return result;
 }
 
-extern s32 D_8AB1268C;
 s32 TextMode8_RevealPromptText(void) {
-    u8 *node;
+    unk_D_8AB11D00 *node;
     u8 *cursor;
     u8 *last;
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16FD0, 256, *(u16 *)(node + 48), *(u16 *)(node + 50));
+    func_8004C8A0(D_8AB16FD0, 256, node->unk_30, node->unk_32);
     cursor = D_8AB16FD0;
     for (i = 0; i < D_8AB1722C; i++) {
         last = cursor;

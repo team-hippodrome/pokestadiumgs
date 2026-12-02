@@ -43,7 +43,6 @@ s32 GbPak_EnableRamAccess(u8 port) {
     return result;
 }
 
-extern OSMesgQueue D_800CE100;
 s32 GbPak_SelectRamBank(u8 port, u8 bank) {
     s32 result;
     OSPfs *pfs;
@@ -151,7 +150,6 @@ s32 GbPak_DetectRam(s32 arg0, u8* arg1) {
     return var_s0;
 }
 
-extern OSMesgQueue D_800CE100;
 s32 GbPak_ReadIdAndDetectRam(s32 port, u8 *previous_state, u8 *ram_buffer) {
     u8 status;
     OSGbpakId id;
@@ -257,7 +255,6 @@ s32 func_80056BA4(u8 *arg0) {
     return 0;
 }
 
-extern OSMesgQueue D_800CE100;
 s32 GbPak_InitializePorts(void) {
     s32 port;
     s32 result;
@@ -329,7 +326,6 @@ s32 GbPak_IsCartOn(s32 arg0) {
     return (sp1F & 0x80) != 0;
 }
 
-extern OSMesgQueue D_800CE100;
 s32 GbPak_InitializeCartridge(s32 port) {
     u8 *state = &D_80128550[port];
     u8 status;

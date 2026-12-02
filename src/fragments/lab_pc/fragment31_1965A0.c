@@ -27,17 +27,17 @@ void func_88223348(void) {
 }
 
 void func_88223384(void) {
-    func_88004990(*(*(u8 **)((u8 *)(D_88234850) + 0)), 0);
+    func_88004990(*(((u8 *)D_88234850->unk_00)), 0);
     D_880068B8 = 1;
 }
 
 void func_882233BC(s32 arg0) {
-    (*(s32 *)((u8 *)(D_88234850) + (0x30))) = arg0;
+    (D_88234850->unk_30) = arg0;
     if (arg0 != 0) {
-        func_880022B4(D_88234850 + 4, 0xF00, 0);
+        func_880022B4(((u8 *)D_88234850) + 4, 0xF00, 0);
         return;
     }
-    func_880022B4(D_88234850 + 4, 0xF00, 1);
+    func_880022B4(((u8 *)D_88234850) + 4, 0xF00, 1);
 }
 
 /* mkdraft:func_88223418 begin */
@@ -53,7 +53,7 @@ void func_88223418(void) {
     } change;
     u8 index;
 
-    change.selected = D_882338E0[*(s16 *)((s8 *)(u32)D_88234850 + 0xC)];
+    change.selected = D_882338E0[*(s16 *)((s8 *)D_88234850 + 0xC)];
     change.cleared = 0;
     Input_SetRepeatController(D_80087200);
     func_882233BC(1);
@@ -97,7 +97,7 @@ s32 func_88223554(void) {
         D_88234758[index + 7] = sentinel;
     }
     for (index = 0; index < 2; index = (index + 1) & 0xFF) {
-        value = ((s8 *)(u32)D_88234850)[index + 0x36];
+        value = ((s8 *)D_88234850)[index + 0x36];
         if (sentinel != value) {
             result = 1;
             *output++ = value;
@@ -362,10 +362,10 @@ void func_882241B8(void) {
     *(s16 *)(*(s32 *)D_88234850 + 0x10) = 253;
     *(s16 *)(*(s32 *)D_88234850 + 0x12) = 303;
     D_880068B4 = 0;
-    *(s32 *)((u8 *)D_88234850 + 0x30) = 1;
-    *(s16 *)((u8 *)D_88234850 + 0x34) = 0;
+    D_88234850->unk_30 = 1;
+    D_88234850->unk_34 = 0;
     for (index = 0; index < 2; index = (index + 1) & 0xFF) {
-        ((s8 *)(u32)D_88234850)[index + 0x36] = D_88234758[index + 7];
+        ((s8 *)D_88234850)[index + 0x36] = D_88234758[index + 7];
     }
     first_refresh_rate = func_80001FF0();
     func_88001C6C((u8 *)D_88234850 + 4, 17, 9, 209, 23, 12,

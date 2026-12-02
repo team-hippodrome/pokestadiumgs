@@ -13,7 +13,6 @@
 #include "fragment30_globals.h"
 
 
-extern u8 *D_88234564;
 extern void func_8821CE40(s32);
 void func_88213410(void) {
     Util_Free(D_88234564);
@@ -46,10 +45,7 @@ u8 *StorageList_GetEntry(s32 mode, u8 column) {
 }
 
 
-extern unk_D_8823463C D_88234630[];
-extern u8 D_88234660[];
 
-extern void D_88000E4C(void);
 
 extern void Input_SetRepeatController(void *);
 s32 func_8004C4B0(s32);
@@ -217,11 +213,9 @@ void func_88213BE4(s32 mode, s32 sound) {
 }
 
 
-extern unk_D_8823463C D_88234630[];
 extern u8 D_88234648;
 
 extern u8 func_88903B00[];
-extern void D_88000E4C(void);
 
 extern void func_88001900(void);
 extern void func_882064B4(s32, s32 *, void *, void *);
@@ -351,7 +345,6 @@ extern void func_88002720(u8 *, s32, void *);
 
 extern void func_88206460(void);
 extern void func_882308A0(s32);
-extern u8 *D_88234620;
 extern u8 D_88234648;
 
 #define LIST0_IDLE(v) v = (head0 == 0 && *(s32 *)(s + 0x10) == 0 && *(s16 *)(s + 0x2E) == 0) ? 1 : 0
@@ -360,7 +353,7 @@ extern u8 D_88234648;
 #define SHOW_MESSAGE(n) func_88206508(func_8004C874(0x23, (n)), D_88234730 + 0x64)
 // D_88234730 with the two storage list scroll records at 0xC.
 #define LIST_SCROLL(i) ((u8 *)&((Storage882143EC *)s)->rec[i])
-#define LIST_COUNT(i) (D_88234630[(i) * 2 + 1].unk_00)
+#define LIST_COUNT(i) (((unk_D_8823463C *)D_88234630)[(i) * 2 + 1].unk_00)
 
 void func_882143EC(void) {
     u8 *s;
@@ -693,7 +686,6 @@ done:
 /* mkdraft:func_882152F4 end */
 
 /* mkdraft:func_88215420 begin */
-extern unk_D_8823463C D_88234630[];
 // Storage list header; same layout as LabPCStorageList, which is declared
 // further down this file, after this function.
 
@@ -834,7 +826,6 @@ void StorageList_DrawRows(u8 column, u8 limit) {
 
 // Storage list header, laid out like fragment31_1A5E10's LabPCStorageList.
 //@src/fragments/31/fragment31_1A5E10.c
-extern unk_D_8823463C D_88234630[];
 extern void func_8004D5B8(s32, s32, s32, const char *, ...);
 
 // Prints "count/capacity" of the second storage list of each of the two
@@ -974,7 +965,6 @@ void func_88215E54(void)
 /* mkdraft:func_88215E54 end */
 
 /* mkdraft:func_882160F8 begin */
-extern u8 *D_88234564;
 extern void func_88206714(u8 *, u8);
 extern void func_88207D14(u8 *);
 extern void func_88207D80(u8, s32, s16, u8 *, u8 *, s32);

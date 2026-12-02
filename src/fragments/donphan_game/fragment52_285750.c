@@ -6,7 +6,6 @@
 #include "38A00.h"
 #include "controller.h"
 
-extern void *D_86416C00;
 
 void func_86407290(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     ((unk_func_86407290 *)D_86416C00)->unk_2C = ((unk_func_86407290 *)D_86416C00)->unk_14;
@@ -22,7 +21,6 @@ void func_86407290(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s
 }
 
 /* mkdraft:func_86407330 begin */
-extern void *D_86416C00;
 
 void func_86407330(f32 a, f32 b, f32 c, f32 d, f32 e, f32 g) {
     POSE *s = (POSE *)((u8 *)D_86416C00 + 0x14);
@@ -118,7 +116,6 @@ void func_864079AC(void) {
     }
 }
 
-extern void *D_86416C00;
 void func_86407A54(void) {
     if (((u32) (*(u32 *)((u8 *)(D_86416C00) + (0xC))) >> 0x1F) != 0) {
         func_87F05204(&D_800D0510);

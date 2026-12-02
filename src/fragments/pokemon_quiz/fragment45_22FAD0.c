@@ -18,9 +18,6 @@ extern void _bzero(void *, s32);
 
 // Pointed to by D_8AB112BC in .data; it opens this file's .rodata.
 const char D_8AB11A80[] = "\n";
-extern void *D_8AB11D00;
-extern s32 D_8AB12BA8;
-extern u8 D_8AB16508;
 
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32);
@@ -328,7 +325,6 @@ s32 func_8AB0B54C(s32 arg0) {
     return arg0;
 }
 
-extern u32 D_8AB1268C;
 s32 func_8AB0B5E0(s32 arg0) {
     if ((D_8AB16F6C >= 0) && (((u32) D_8AB1268C % (u32) (func_80001FF0() / 2)) == 0)) {
         D_8AB16F6C -= 1;
@@ -400,9 +396,6 @@ s32 func_8AB0B74C(s32 arg0) {
 extern s32 func_800279C4(s32);
 extern s32 func_8AB00548(void);
 extern s32 func_8AB00B78(s32);
-extern void *D_8AB11D00;
-extern s32 D_8AB12BA8;
-extern s32 D_8AB12CBC;
 
 s32 func_8AB0B7CC(s32 arg0) {
     u16 temp_v0; /* unused; its 0x1C home slot places result at 0x18 as in the original frame */
@@ -486,7 +479,6 @@ s32 func_8AB0B96C(s32 arg0) {
 
 extern s32 func_8AB023EC(s32);
 extern void func_8004C594(s32, s32);
-extern void *D_8AB11D00;
 
 
 s32 func_8AB0BACC(s32 arg0) {
@@ -586,13 +578,13 @@ block_31:
 }
 
 s32 func_8AB0BE4C(void) {
-    u8 *node;
+    unk_D_8AB11D00 *node;
     u8 *cursor;
     u8 *last;
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16D10, 256, *(u16 *)(node + 48), *(u16 *)(node + 50));
+    func_8004C8A0(D_8AB16D10, 256, node->unk_30, node->unk_32);
     cursor = D_8AB16D10;
     for (i = 0; i < D_8AB16F82; i++) {
         last = cursor;
@@ -625,7 +617,6 @@ void func_8AB0BF70(u8 *arg0) {
     *(s16 *)(arg0 + 0x10) = 1;
 }
 
-extern u8 *D_8AB12668[];
 
 
 
@@ -739,8 +730,6 @@ void func_8AB0BF80(void) {
 }
 
 extern void func_8004C594(s32, s32);
-extern u8 *D_8AB12668[];
-extern u8 *D_8AB12678[];
 
 // Close to func_8AB09A28 (fragment45_22AB80.c) with this file's state flags, buffers and
 // handlers; returns state 52 and also clears D_8AB112A0 when entering.
@@ -1057,7 +1046,7 @@ s32 func_8AB0CD00(s32 arg0)
         case 0:
             D_8AB16F96 = 0;
             D_8AB16D08->unk_02 = (u16) ((D_8AB16D08->unk_02) & 0xFFFE);
-            *((u16 *) (((u8 *) D_8AB11D00) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AB11D00) + 2))) & 0xFFFE);
+            D_8AB11D00->unk_02 = (u16) ((D_8AB11D00->unk_02) & 0xFFFE);
             D_8AB16E3C->unk_02 = (u16) ((D_8AB16E3C->unk_02) | 2);
             D_8AB16E40->unk_02 = (u16) ((D_8AB16E40->unk_02) | 2);
             D_8AB16E44->unk_02 = (u16) ((D_8AB16E44->unk_02) | 2);

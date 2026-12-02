@@ -246,8 +246,6 @@ void func_88306404(s32 arg0) {
 
 s32 func_800601A4(s8, s32);
 
-extern u8 *D_88601890;
-extern void **D_88601898;
 
 void func_88306430(void)
 {
@@ -272,7 +270,6 @@ void func_88306430(void)
   }
 }
 extern u16 D_88308DF8;
-extern u8 *D_88601890; extern void **D_88601898;
 extern s32 func_886000F0(u16 species);
 
 
@@ -383,8 +380,6 @@ extern s32 func_886000F0(u16 species);
 extern s8 D_88601894[];
 void func_883064C8(s32);
 
-extern u8 * D_88601890;
-extern void ** D_88601898;
 void func_88306430(void);
 
 // Rebuilds the pointer array D_88601898 and stores its length in D_88601896;
@@ -463,8 +458,6 @@ void func_883067C4(s32 arg0) {
 extern s8 D_88601894[];
 void func_883064C8(s32);
 
-extern u8 * D_88601890;
-extern void ** D_88601898;
 void func_88306B24(void) {
     u32 i;
     u16 *p;

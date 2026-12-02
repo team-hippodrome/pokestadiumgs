@@ -1,4 +1,5 @@
 #include "global.h"
+#include "controller.h"
 #include "fragment44.h"
 #include "3280.h"
 #include "4420.h"
@@ -28,12 +29,11 @@ s32 func_8AF00020(void) {
     return 0;
 }
 
-extern unk_func_8AF0007C *D_80087200;
 extern unk_func_8AF0007C D_8AF2A590;
 
 void func_8AF0007C(s32 arg0) {
     func_80064D28();
-    D_8AF2A590 = *D_80087200;
+    D_8AF2A590 = *(unk_func_8AF0007C *)D_80087200;
     if ((D_8AF2BDDC < 4) || (D_8AF2BDD0 != 0) || (arg0 != 1)) {
         D_8AF263C0->pressed = 0;
         D_8AF263C0->held = 0;
@@ -589,7 +589,6 @@ void func_8AF00E24(void) {
 
 /* mkdraft:func_8AF01020 begin */
 
-extern s32 D_8AF2BDC4;
 
 void func_8AF01020(s16 arg0, s16 arg1) {
     // arg0 converts to float, gains 10.0f * D_80087E50[index], then narrows back to s16 at
@@ -597,7 +596,7 @@ void func_8AF01020(s16 arg0, s16 arg1) {
     // FAKE: ((D_8AF2BDC4 << 6) << 6) folds to << 0xC; the unfolded pair claims one extra
     // temp-walk slot, which puts the index chain's integer temps in retail order
     // (t6, t7, t8, t9, t2, t3). Diff score 350 with a single << 0xC.
-    arg0 += 10.0f * D_80087E50[(((D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
+    arg0 += 10.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8004D1FC((u8 *) D_8AF2BF20);
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + 0x28) << 2, (arg1 + 0x19) << 2, G_TX_RENDERTILE, 0, 0,
@@ -610,7 +609,6 @@ void func_8AF01020(s16 arg0, s16 arg1) {
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 
-extern s32 D_8AF2BDC4;
 
 #define FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
 
@@ -627,7 +625,7 @@ void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     // FAKE: ((D_8AF2BDC4 << 6) << 6) folds to << 0xC; the unfolded pair claims one extra
     // temp-walk slot, which puts the index chain's integer temps in retail order
     // (t6, t7, t8, t9, t2, t3). Diff score 670 with a single << 0xC.
-    temp_s1 += 40.0f * D_80087E50[(((D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
+    temp_s1 += 40.0f * D_80087E50[((((s32)D_8AF2BDC4 << 6) << 6) & 0xFFFF) >> 4];
     sp20 = (FIELD(arg2, u8 *, 1) & 1) != 0;
     gSPDisplayList(D_800D0510++, D_80094E38);
     sp24 = func_8004C990((s32) FIELD(arg2, u16 *, 0x24), (s32) FIELD(arg2, u16 *, 0x26));
@@ -766,8 +764,6 @@ M2C_UNK func_8AF0282C(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8AF2BDE0;
 extern M2C_UNK D_8AF2BDF8;
 extern M2C_UNK D_8AF2BE10;
-extern M2C_UNK D_8AF2BE28;
-extern M2C_UNK D_8AF2BE48;
 extern M2C_UNK D_8AF2BE60;
 
 void func_8AF017A4(void) {
@@ -813,7 +809,6 @@ extern s32 func_8AC00840(void);
 extern void func_8AC00F04(s32);
 extern void func_8AC005D8(void);
 extern void func_80008648(void);
-extern s32 D_8AF2BDC4;
 void func_8AF01910(void) {
     func_8AF10540();
     func_8AF0BB04();
@@ -957,8 +952,6 @@ extern s32 D_8AF2BA8C;
 extern M2C_UNK D_8AF2BDE0;
 extern M2C_UNK D_8AF2BDF8;
 extern M2C_UNK D_8AF2BE10;
-extern M2C_UNK D_8AF2BE28;
-extern M2C_UNK D_8AF2BE48;
 extern M2C_UNK D_8AF2BE60;
 
 void func_8AF01EAC(void) {
@@ -991,7 +984,6 @@ void func_8AF01EAC(void) {
         var_s1 = temp_v0;
     } while (temp_v0 != 4);
 }
-extern s32 D_8AF2BDD8;
 extern void Fragment43_CopyMenuColors(void);
 extern void func_80041E2C(void);
 extern void func_8AC0011C(u8 *bias);
@@ -1083,8 +1075,6 @@ void func_8AF01FFC(void) {
 }
 
 /* mkdraft:func_8AF02208 begin */
-extern s32 D_8AF2BDD8;
-extern s16 *D_8AF2BA90[];
 extern void func_8AC00FEC(void);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_80055948(s32);
