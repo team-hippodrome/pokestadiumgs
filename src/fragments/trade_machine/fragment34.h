@@ -240,6 +240,13 @@ s32 func_8850CED8(s32 arg0);
 extern unk_D_885229B0 D_885229B0[];
 extern F34ConfirmMenu *D_88523010;
 
+/* Four 20-byte player-info records filled by func_88504704; byte offsets are used
+   throughout (e.g. D_8850D67C + base->id * 20 for the sibling record), so the array
+   is declared as bytes rather than Fragment34Entry. */
+extern u8 D_8850D678[];
+/* Trade menu state word plus the two result words; scalar users read/write .state. */
+extern MenuResult D_88523018;
+
 /* Accessed through D_885229A0 in fragment trade_machine; fields are the offsets those accesses use, size from its allocation. */
 typedef struct unk_D_885229A0 {
     /* 0x00 */ void *unk_00;

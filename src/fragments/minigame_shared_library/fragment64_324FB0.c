@@ -77,7 +77,6 @@ void func_87F0242C(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0x1E) = *(s16 *)((u8 *)arg0 + 0x22);
 }
 
-extern u32 D_87F119C0;
 extern void GeoNode_CreateContainer(s32, void *);
 void func_87F024CC(void) {
     GeoNode_CreateContainer(0, &D_87F119C0);
@@ -262,7 +261,6 @@ s32 func_87F02878(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_87F02878 end */
 
-extern u32 D_87F119C0;
 void func_87F029B8(s32 arg0, u8 arg1) {
     func_87F029EC(&D_87F119C0, (u8 *)arg0, arg1);
 }

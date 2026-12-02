@@ -524,4 +524,27 @@ typedef struct unk_D_8AB16A40 {
 } unk_D_8AB16A40;
 extern unk_D_8AB16A40 *D_8AB16A40;
 
+extern u32 D_8AB1268C;
+extern u8 *D_8AB12678[];
+extern u8 *D_8AB12668[];
+extern u8 *D_8AB1266C;
+extern u8 *D_8AB12670;
+extern u8 *D_8AB12674;
+extern u8 D_8AB12BA8[];
+extern Copy34 D_8AB16508;
+/* Accessed through D_8AB11D00 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB11D00 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ u16 unk_32;
+} unk_D_8AB11D00;
+extern unk_D_8AB11D00 *D_8AB11D00;
+/* RGBA16 preview image handle: set from func_8004D690, passed to func_8AC00F04 (s32). */
+extern u32 D_8AB11D08;
+/* Flag cleared to 0 in three fragment45 files; fragment45_2251A0.c also reads the word at
+   + arg0 * 0x94 through a (u8 *) cast. */
+extern s32 D_8AB12CBC;
+
 #endif // _FRAGMENT45_H_

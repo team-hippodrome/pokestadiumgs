@@ -92,7 +92,7 @@ void func_800251F8(s32 arg0) {
     }
 }
 
-extern u8 D_80090AA0, D_80090BA8;
+extern u8 D_80090AA0;
 
 
 

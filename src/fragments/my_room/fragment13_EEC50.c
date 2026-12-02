@@ -1332,7 +1332,6 @@ s32 Fragment13_StepVectorToward(Vec3f *arg0, Vec3f *arg1, f32 step) {
 extern s32 func_82404AE8(void *);
 extern s32 func_82407170(void *);
 extern void func_82405F8C(void *, void *, f32);
-extern u8 D_800CE050[];
 
 // Per-frame mover for one fragment-13 record. The mode buttons at
 // D_800CE060+0xC re-target it (0x82404AE8 lookup, or a group selection through

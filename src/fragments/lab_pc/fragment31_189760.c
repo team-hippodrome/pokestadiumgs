@@ -14,7 +14,6 @@
 #include "fragment30_globals.h"
 
 
-extern u8 *D_88234564;
 extern void func_8821CE40(s32);
 extern s32 func_8821BA34(u16, void *);
 extern void *func_8004C874(s32, s32);
@@ -35,12 +34,8 @@ void func_88216520(void) {
 /* mkdraft:func_88216544 begin */
 extern s32 D_882345CC;
 
-extern u8 D_889041B8;
-extern s8 D_88234746;
 extern u8 D_8823474D;
 extern u16 D_8800EF42;
-extern u16 D_8800EF44;
-extern void D_88000E4C(void);
 
 struct MemPool3A00;
 extern s32 func_8004C4B0(s32);
@@ -247,7 +242,7 @@ void func_88216EFC(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32); extern s8 D_88234746; extern u8 D_882338A4[];
+extern void func_800226C0(s32); extern u8 D_882338A4[];
 void func_88216F74(void) { func_800226C0(0x4B); if ((*(u16 *)((u8 *)D_80087200 + 8) & 2) != 0) { D_88234746--; if (D_88234746 < 0) D_88234746 = 3; } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 1) != 0) { D_88234746++; if (D_88234746 >= 4) D_88234746 = 0; } if (D_882338A4[D_88234746] + 1 < ((s8 *)D_88234740)[4]) ((u8 *)D_88234740)[4] = D_882338A4[D_88234746] + 1; }
 
 
@@ -283,9 +278,7 @@ extern void func_88903B00(void);
 
 extern void LabPC_OpenMessageDialog(s8 *, s16, s16, s32, u8, u8, u8, u8, u8, s32 *, s32 *, s32 *, void (*)(void));
 
-extern u8 **D_88234750;
 
-extern u8 *D_88234620;
 
 
 extern s32 func_88202FD4(u8 *, u8 *);
@@ -474,7 +467,6 @@ void func_88217C90(s8 arg0, s16 arg1, s16 arg2) {
         var_s1 -= 1;
     } while (var_s0 >= 0);
 }
-extern Color88217F70 D_88233700[];
 extern void func_880006E0(Color88217F70 *);
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
@@ -483,10 +475,10 @@ void StorageList_DrawCategoryLabel(s16 x, s16 y, u8 category, u8 ordinal, u8 alp
     const char *text;
     if (alpha == 0) return;
     if (alpha == 255) {
-        func_880006E0(&D_88233700[category]);
+        func_880006E0((Color88217F70 *)&D_88233700[category]);
     } else {
-        func_8004972C(D_88233700[category].red, D_88233700[category].green,
-                     D_88233700[category].blue, alpha);
+        func_8004972C(D_88233700[category].r, D_88233700[category].g,
+                     D_88233700[category].b, alpha);
     }
     if (category == 0) {
         func_80048E30((u8 *)D_8800687C, x + 11, y + 2, (const char *)func_8004C874(37, 9), 1);
@@ -584,10 +576,7 @@ void func_8821E174(s32);
 
 
 
-extern u8 *D_8800ECF4;
-extern u8 *D_8800ECF8;
 
-extern s32 D_8800ED00;
 
 extern u16 D_88234758;
 

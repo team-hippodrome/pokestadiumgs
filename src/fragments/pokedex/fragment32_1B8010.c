@@ -29,7 +29,6 @@ s32 func_88306DAC(u16 *arg0, u16 *arg1) {
 }
 
 extern void func_88004B60(s32, u8, s32 *);
-extern s32 D_88601898;
 void func_88306E18(s32 arg0) {
     s32 *sp1C;
 

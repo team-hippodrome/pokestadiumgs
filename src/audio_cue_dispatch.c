@@ -4,7 +4,6 @@
 #include "25B20.h"
 
 
-extern u8 D_80090BAC;
 void func_800226C0(u32 arg0) {
     s32 cue;
     union { u8 *bank; s32 stop_id; } scratch;

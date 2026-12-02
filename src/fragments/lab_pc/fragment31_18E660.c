@@ -38,9 +38,7 @@ void func_8821B438(void) {
 
 extern u16 D_88234758; extern s32 D_88234778; s32 func_8821B468(void) { s32 result = 0; if (D_88234758 == 0) { if (D_88234778 == 0) result = 1; } return result; }
 
-extern s16 D_882345F0;
 extern u8 (*D_88A01C38)[96];
-extern u8 * D_88234750;
 // Collect eligible 96-byte records and optionally update the one-time byte-40 marker.
 //@src/fragments/29/fragment29_166060.c
 void StorageList_BuildPointers(s32 detect_marker) {
@@ -81,8 +79,6 @@ extern EntryCache186690 *D_882347C4;
 
 extern u8 D_882347B8[];
 extern void func_8821B498(s32 arg0);
-extern s16 D_882345F0;
-extern u8 * D_88234750;
 void StorageList_Initialize(struct MemPool3A00 *pool) {
     u8 *handle;
 

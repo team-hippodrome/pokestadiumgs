@@ -12,7 +12,6 @@ s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
     return 0;
 }
 
-extern u8 *D_84193DD0;
 extern s32 func_8411E1F8(s32);
 void func_8411DCCC(u8 *arg0, f32 *arg1) {
     s32 index;
@@ -153,21 +152,19 @@ void func_8411E0A4(void *arg0, void *arg1, void *arg2) {
     *(f32 *)((u8 *)arg1 + 8) += *(f32 *)((u8 *)arg2 + 0x78) * D_80088E50[*(u16 *)((u8 *)arg0 + 0x20) >> 4];
 }
 
-extern s32 D_84191208;
 s32 func_8411E140(s32 arg0) {
-    if (arg0 == D_84191208) return 0x4000;
+    if (arg0 == (s32)D_84191208) return 0x4000;
     return -0x4000;
 }
 
-extern s32 D_84191208, D_8419120C;
 s32 func_8411E164(s32 arg0) {
-    if (arg0 == D_84191208) return D_8419120C;
-    return D_84191208;
+    if (arg0 == (s32)D_84191208) return (s32)D_8419120C;
+    return (s32)D_84191208;
 }
 
 s32 func_8411E188(s8 arg0) {
-    if (arg0 == 0) return D_84191208;
-    return D_8419120C;
+    if (arg0 == 0) return (s32)D_84191208;
+    return (s32)D_8419120C;
 }
 
 f32 func_8411E1B4(u8 *arg0) {
@@ -183,12 +180,12 @@ f32 func_8411E1CC(u8 *arg0) {
 }
 
 s32 func_8411E1D4(s32 arg0) {
-    if (arg0 == D_84191208) return 1;
+    if (arg0 == (s32)D_84191208) return 1;
     return -1;
 }
 
 s32 func_8411E1F8(s32 arg0) {
-    if (arg0 == D_84191208) return 0;
+    if (arg0 == (s32)D_84191208) return 0;
     return 1;
 }
 
@@ -614,9 +611,8 @@ s32 func_8411EF5C(u8 *arg0) {
     return *(u16 *)(arg0 + 0x1A);
 }
 
-extern s32 D_84191208, D_84190414, D_84190418;
 s32 func_8411EF64(s32 arg0) {
-    if (arg0 == D_84191208) return D_84190414;
+    if (arg0 == (s32)D_84191208) return D_84190414;
     return D_84190418;
 }
 
@@ -642,7 +638,7 @@ f32 func_8411EF90(u8 *arg0) {
 }
 
 void func_8411EFE4(void *arg0) {
-    if ((s32)arg0 == D_84191208) {
+    if ((s32)arg0 == (s32)D_84191208) {
         Vec3s_SetComponents((s16 *)((u8 *)arg0 + 0x1E), 0, 0x4000, 0);
         *(f32 *)((u8 *)arg0 + 0x28) = *(f32 *)((u8 *)arg0 + 0x650);
         if (*(s16 *)((u8 *)arg0 + 0x1A) == 0xD0) {
@@ -684,7 +680,6 @@ void func_8411EFE4(void *arg0) {
 }
 
 /* mkdraft:func_8411F1AC begin */
-extern s32 D_84191208;
 
 // Writes an x offset to arg1[0] (negated when arg0 is D_84191208) chosen by the
 // s16 at arg0+0x1A. Read as National Dex numbers, the special-cased values are

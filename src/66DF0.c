@@ -14,7 +14,6 @@ extern void *Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern void *func_8006C58C(void);
 extern void *func_8006C644(void);
-extern u8 D_87F00000[];
 extern u8 fragment27_ROM_START[];
 void func_800661F0(void) {
     u32 state;

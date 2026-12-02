@@ -280,7 +280,6 @@ void func_88400F48(void) {
 extern s32 func_80026098(void);
 
 
-extern Vec3s D_800948DC;
 
 // Species preview loop. Button input is ignored while the GB audio channel mask is nonzero
 // and for three more frames after it becomes 0; then B (0x4000) queues sound 0x48 and exits,
@@ -351,7 +350,6 @@ void func_88401200(void) {
     func_88600020(D_884017E0);
 }
 
-extern s32 D_80128C64;
 extern void func_8004C4B0(s32);
 extern s32 func_80049290(s32, s32, s32);
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);

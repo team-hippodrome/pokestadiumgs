@@ -3,7 +3,6 @@
 #include "fragment79.h"
 
 extern void func_841203B4(u8 *, f32, f32);
-extern u8 *D_84193DD0;
 
 void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
 
@@ -34,7 +33,6 @@ void BattleAnim_ModelDispatch_141(u8 *arg0, s32 arg1) {
     *(s32 *)(D_841911E8 + (D_841911EC * 8) + 8) = D_84184148;
 }
 
-extern u8 *D_841911E4;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
     f32 vertical;
@@ -56,8 +54,6 @@ void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {
     }
 }
 
-extern u8 *D_84193DD0;
-extern s32 D_8419120C;
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
@@ -68,7 +64,7 @@ void BattleAnim_UpdateCameraFromInput(u8 *arg0, u8 *arg1) {
         Vec3f_SetComponentsDuplicate((f32 *)(*(u8 **)D_841911E8 + 180), 0.0f, 40.0f, 0.0f);
         if (D_80087200->buttonsHeld & 0x400) *(f32 *)(D_841911E8 + 116) -= 8;
         if (D_80087200->buttonsHeld & 0x800) *(f32 *)(D_841911E8 + 116) += 8;
-        ((u8 *)D_8419120C)[1] |= 1;
+        D_8419120C->unk_01 |= 1;
         break;
     default:
         if (*(s16 *)(D_84193FA0 + 144) != 0) {

@@ -199,7 +199,6 @@ void DisplayWorker_DrainEvents(void) {
 extern void __osSetFpcCsr(u32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
-extern u8 D_800CD020[];
 
 void func_80001B20(UNUSED void *arg0) {
     OSMesg msg;

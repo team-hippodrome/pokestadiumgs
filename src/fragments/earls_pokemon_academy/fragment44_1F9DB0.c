@@ -1084,8 +1084,6 @@ extern void func_8004B314(s16, s16, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
-extern u8 D_8AC081B0[][4];
-extern u32 D_8AF2BDC4;
 extern s16 D_8AF2E894, D_8AF2E896, D_8AF2E898, D_8AF2E89A;
 extern s16 D_8AF2ECF8, D_8AF2ECFA, D_8AF2ECFC, D_8AF2ECFE;
 extern u8 D_8AF2E9F8[], D_8AF2EA08[], D_8AF2EA18[];
@@ -1148,7 +1146,7 @@ void func_8AF0E838(void) {
         py = D_8AF2E8A4->unk_0A + i * 20 - *(s16 *)D_8AF2E9F8 + 2;
         if (y - 0x14 < py && py < y2 + 0x14) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
-            col = D_8AC081B0[D_8AF2E888[5]];
+            col = &D_8AC081B0[D_8AF2E888[5]];
             func_8004972C(col[0], col[1], col[2], a);
             func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
@@ -1174,7 +1172,7 @@ void func_8AF0E838(void) {
         py = D_8AF2E8A8->unk_0A + i * 20 - *(s16 *)D_8AF2EA08 + 2;
         if (y - 0x14 < py && py < y2 + 0x14) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
-            col = D_8AC081B0[D_8AF2E888[5]];
+            col = &D_8AC081B0[D_8AF2E888[5]];
             func_8004972C(col[0], col[1], col[2], a);
             func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
@@ -1205,7 +1203,7 @@ void func_8AF0E838(void) {
             py = D_8AF2E8AC->unk_0A + i * 20 - *(s16 *)D_8AF2EA18 + 2;
             if (y - 0x14 < py && py < y2 + 0x14) {
                 a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
-                col = D_8AC081B0[D_8AF2E888[5]];
+                col = &D_8AC081B0[D_8AF2E888[5]];
                 func_8004972C(col[0], col[1], col[2], a);
                 func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
             }

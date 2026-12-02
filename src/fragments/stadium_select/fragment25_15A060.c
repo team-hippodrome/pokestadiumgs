@@ -573,7 +573,6 @@ void func_82101420(s32 arg0) {
 /* mkdraft:func_8210144C begin */
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_82900000[];
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 extern u8 D_1000000[];

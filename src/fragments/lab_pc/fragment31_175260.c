@@ -150,7 +150,6 @@ s32 func_88202158(u8 *arg0, s32 arg1) {
 // Same 12-byte layout as LabPCStorageList in
 //@src/fragments/31/fragment31_1736F0.c
 
-extern LabPCStorageList D_88234630[];
 extern s32 func_88A01074(u8, s32, s32);
 
 s32 func_882025B4(u32 mode, u8 slot) {
@@ -389,7 +388,6 @@ void func_88202AA0(u8 *arg0, s16 arg1) {
 }
 
 extern s32 func_88A008CC(u8 *);
-extern u8 *D_88A01C64;
 
 void func_88202F0C(u8 *arg0) {
     s32 var_v0;
@@ -507,7 +505,6 @@ s32 func_88202FD4(u8 *arg0, u8 *arg1) {
 /* mkdraft:func_882033B0 begin */
 extern void func_88902BE0(u8 *, u8);
 extern u8 func_80062E4C(u8);
-extern s8 D_889041A0;
 
 
 void func_882033B0(u8 *arg0, u8 *arg1) {

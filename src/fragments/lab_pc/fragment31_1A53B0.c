@@ -85,7 +85,6 @@ void LabPC_SetListExchangeAlphaCompare(u8 alpha) {
 // The list's entry pointer and four metadata bytes are exchanged together.
 
 
-extern s8 **D_88234670[];
 
 void LabPC_DrawListExchangeEntries(void) {
     LabPCListExchangeMotion *motion = (D_8800EF50.data);

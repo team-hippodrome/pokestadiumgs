@@ -242,7 +242,6 @@ void func_880009A8(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
 }
 
 
-extern s16 *D_8800ED00;
 
 void func_88000A5C(s16 x, s16 y, u32 kind) {
     switch (kind) {

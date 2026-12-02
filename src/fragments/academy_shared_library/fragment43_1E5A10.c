@@ -54,7 +54,6 @@ const char D_8AC080A8[] = "///// dump_screen //////////\n";
 const char D_8AC080C8[] = "////////// Chousa start !!! ////////// line(%d)\n";
 const char D_8AC080FC[] = "///// found Error! Chousa line [%d] /////\n";
 
-extern u8 D_8AC081B0[];
 void Fragment43_CopyMenuColors(void) {
     typedef struct { u8 rgba[4]; } CopyColor;
     CopyColor *src = (CopyColor *)D_8AC07BA0;
@@ -63,7 +62,6 @@ void Fragment43_CopyMenuColors(void) {
     for (i = 0; i < 18; i++) { dst[i] = src[i]; }
 }
 
-extern u8 D_8AC081B0[];
 // Writes D_8AC081B0 = D_8AC07BA0 + bias for 18 four-byte entries, adding bias[0..3]
 // to bytes 0..3 of each entry and saturating each sum at 0xFF.
 void func_8AC0011C(u8 *bias) {

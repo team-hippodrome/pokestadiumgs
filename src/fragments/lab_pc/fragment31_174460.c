@@ -9,9 +9,6 @@ extern void _bzero(void *, s32);
 extern s16 func_88A00248(void *, s32 *, u8 **, void *, s32, s8);
 extern void _bcopy(void *, void *, s32);
 
-extern s16 D_882345F0;
-extern s32 D_88A01C30;
-extern u8 *D_88A01C34;
 extern u8 (*D_88A01C38)[0x60];
 
 void func_882011E0(void *arg0) {
@@ -20,7 +17,7 @@ void func_882011E0(void *arg0) {
     D_882345F0 = func_88A00248(arg0, &D_88A01C30, &D_88A01C34, &D_88A01C38, 3, D_88006868);
     _bcopy(D_88A01C40, D_882345F8, 30);
     _bzero(D_88234618, 6);
-    for (i = 0; i < D_88A01C34[0x15]; i++) {
+    for (i = 0; i < ((u8 *)D_88A01C34)[0x15]; i++) {
         if (func_80063754(D_88A01C38[i][9]) != 0) {
             D_88234618[i] = 1;
         }
@@ -86,7 +83,6 @@ void *func_8820137C(void *arg0) {
     return D_88234634[type].entries + index * 118;
 }
 
-extern u8 D_88234630[];
 
 // 0x76-byte Lab PC storage entry
 
@@ -110,7 +106,7 @@ void func_88201420(s32 arg0, s32 arg1) {
     // for condition makes IDO reuse one address register for the preheader and
     // the latch load (diff 235); through list0 it rematerialises the address in
     // the preheader like the retail object.
-    list0 = D_88234630;
+    list0 = (u8 *)D_88234630;
     if ((*(u8 **)state)[8] == 0) {
         // Keep this if/else on one line: splitting it changes IDO's scheduling of
         // the copy loop (diff 295).
@@ -137,7 +133,6 @@ void func_88201608(s32 arg0) {
 s32 func_88204050();
 extern void func_88203BE4(void *, void *, s8);
 extern void *func_8820137C(void *);
-extern u8 D_88234630[];
 
 
 void func_88201628(u8 *arg0, u8 *arg1)
@@ -181,7 +176,6 @@ void func_88201628(u8 *arg0, u8 *arg1)
 /* mkdraft:func_8820172C begin */
 extern void func_88203BE4(void *, void *, s8);
 extern void *func_8820137C(void *arg0);
-extern u8 D_88234630[];
 
 
 void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2) {
@@ -212,7 +206,6 @@ void func_8820172C(u8 *arg0, u8 **arg1, s8 arg2) {
 }
 /* mkdraft:func_8820172C end */
 
-extern u8 D_88234630[];
 
 // 0x76-byte Lab PC storage entry; the shift loop copies whole entries and
 // func_88203ED8 assigns the same-sized record into a storage list.
@@ -274,7 +267,6 @@ void func_882017F8(u8 *arg0, u8 *arg1, s8 arg2) {
     *(void **)arg0 = arg1;
 }
 
-extern u8 D_88234630[];
 extern void * func_8820137C(void *arg0);
 void func_88201A74(u8 *a, u8 *b) {
     u8 **listA;
@@ -291,8 +283,8 @@ void func_88201A74(u8 *a, u8 *b) {
     if (func_80063754(a[9]) && func_80063754(b[9])) {
         first = func_8820137C(a);
         func_88200320(first, func_8820137C(b));
-        *(s32 *)(D_88234630 + slotB * 12 + 8) = 1;
-        *(s32 *)(D_88234630 + slotA * 12 + 8) = 1;
+        *(s32 *)((u8 *)D_88234630 + slotB * 12 + 8) = 1;
+        *(s32 *)((u8 *)D_88234630 + slotA * 12 + 8) = 1;
     } else if (func_80063754(a[9])) {
         func_88201628(a, b);
     } else if (func_80063754(b[9])) {
@@ -320,8 +312,8 @@ void func_88201B74(void *arg0, void *arg1) {
         }
         func_88200320(func_8820137C(arg0), func_8820137C(arg1));
 
-        *(s32 *)(D_88234630 + (u32)slotB * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
-        *(s32 *)(D_88234630 + (u32)slotA * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
+        *(s32 *)((u8 *)D_88234630 + (u32)slotB * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
+        *(s32 *)((u8 *)D_88234630 + (u32)slotA * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
         if ((slotA == 2 && slotB == 0) || (slotA == 0 && slotB == 2)) {
             func_882002F8((u8 *)arg0 + 0x27, (u8 *)arg1 + 0x27);
         }
@@ -390,7 +382,6 @@ void func_88201E28(void *arg0, void *arg1) {
     *var_a3 = var_t1;
 }
 
-extern s32 D_88A01C30;
 void *func_88201ED0(u8 arg0, u8 arg1) {
     void **entries = ((EntryRow_88201ED0 *)D_88A01C30)[arg0].entries;
     return entries[arg1];

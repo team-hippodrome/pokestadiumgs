@@ -6,7 +6,6 @@
 #include "fragment30_globals.h"
 
 extern void func_88220AD0(s32, s32);
-extern s32 D_88234660;
 void func_8821C298(void);
 void func_88001900(void);
 

@@ -16,21 +16,6 @@
 #include "fragment30_globals.h"
 
 
-typedef struct unk_func_88103D30 unk_func_88103D30;
-
-typedef struct {
-    unk_func_88103D30 *owner;
-    u8 index;
-    u8 unk_05[91];
-} unk_func_88103D30_entry;
-
-struct unk_func_88103D30 {
-    u8 unk_00[12];
-    s32 unk_0C;
-    unk_func_88103D30_entry **entries;
-    u8 unk_14;
-    u8 count;
-};
 
 // A cursor list: func_88002720 moves cursor with the D-pad within [0, count). func_88103BB8 frees
 // count pointers from the arrays at unk_D_88104EA0.unk_38 (lists[0]) and unk_3C (lists[1]).
@@ -228,8 +213,6 @@ void func_88103D30(unk_func_88103D30 *arg0) {
 
 
 
-extern unk_D_88A01C30 *D_88A01C30;
-extern unk_func_88103D30 *D_88A01C34;
 extern s32 func_8005A228(s8);
 // Per-frame update. unk_16C counts up to 2 and then runs the func_8005A228 checks on port
 // D_88006868 that set the result byte unk_16F; with unk_16C 0 it handles input: after
@@ -447,7 +430,6 @@ extern s32 func_8005CB38(s32, s32);
 extern s32 func_8005EE88(s32, s32, void *);
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 
-extern u8 D_88000E4C[];
 
 
 

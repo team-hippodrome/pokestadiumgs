@@ -387,7 +387,6 @@ extern s32 D_8691A424;
 extern u8 D_86919064[];
 extern SkelF9 D_8690F9A0;
 extern SkelF9 D_8690F9C0;
-extern u8 D_87F119C0[];
 extern f32 D_8690E0B0[];
 extern f32 D_8690E0EC[];
 
@@ -1067,7 +1066,6 @@ void func_869020CC(void) {
 /* mkdraft:func_86902134 begin */
 extern u8 D_8691AD60[];
 
-extern u8 D_800CE100[];
 extern s32 D_1000000;
 extern u8 D_446E30[];
 extern u8 D_447D00[];
@@ -1167,7 +1165,7 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     do {
         func_80006148(var_s0);
         var_s0 += 0x28;
-    } while (var_s0 != D_800CE100);
+    } while (var_s0 != (u8 *)&D_800CE100);
     func_8690073C();
     func_80008514(stage);
     func_869020CC();

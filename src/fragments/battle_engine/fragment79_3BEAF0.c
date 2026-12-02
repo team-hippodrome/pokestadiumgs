@@ -171,7 +171,6 @@ void func_8414F6D0(void *arg0) {
 
 /* mkdraft:func_8414F748 begin */
 extern u8 *D_841951F8[];
-extern u8 *D_84195208[];
 
 // Averages the s32 fields at +0x1C and +0x20 of each qualifying move's D_8419D7C0
 // record (func_8414C960) over the party record at D_84195208[side], then adds that

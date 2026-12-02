@@ -510,7 +510,6 @@ void func_88509870(u8 *arg0) {
     }
 }
 
-extern s32 D_88523018;
 extern s32 func_8850CED8(s32);
 extern void func_88509418(u8, s32);
 void func_8850998C(void) {
@@ -824,7 +823,7 @@ void func_8850A710(void) {
 }
 
 void func_8850A8BC(void) {
-    if (D_88523018 == 1) {
+    if (D_88523018.state == 1) {
         D_88523030.unk_0E &= 0xFFF6;
     } else {
         D_88523030.unk_0E |= 9;

@@ -2122,7 +2122,6 @@ void func_8001F7F0(void *arg0) {
 }
 
 extern u8 D_8011BE90[];
-extern u8 D_8011EBF0[];
 extern s32 func_80010510(u8 *, s32);
 void AudioSequence_AllocateChannels(s32 player_index) {
     typedef struct { u8 enabled:1; u8 low:7; } ChannelEnabledFlag;

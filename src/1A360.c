@@ -469,7 +469,6 @@ s32 *func_8001A4C0(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern u8 *D_8011EA68;
 extern s32 func_80014190(s32);
 s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value) {
     typedef struct {
@@ -603,7 +602,6 @@ void func_8001A9E4(void *arg0) {
     ((unk_func_8001A9E4 *)arg0)->unk_30.unk_0C = (unk_func_8001A9E4 *)arg0;
 }
 
-extern u8 D_80121F04[];
 extern void func_8001CB1C(void *, void *);
 void ResourcePool_InitLists(void) {
     u32 index;
@@ -928,7 +926,6 @@ void *AudioVoice_AcquireForRequest(u8 *request) {
     return NULL;
 }
 
-extern u8 D_8011EBF0[];
 extern Copy32_1A360 D_8008F1C4;
 extern s32 func_800104A0(void *, s32);
 // Initializes each 0x100-byte voice record and allocates its 480-byte buffer.

@@ -318,7 +318,6 @@ Gfx *BattleAnim_SixSlotTrail_DrawSegments(Gfx *arg0, Func84169214State *arg1) {
     return arg0;
 }
 
-extern u8* D_8418CA20[256];
 Gfx* BattleAnim_SixSlotTrail_LoadTextures(Gfx* arg0, S1_unk_D_843C3508* arg1) {
     S1_unk_D_843C2C00_064* ptr;
     UNUSED s32 pad[2];

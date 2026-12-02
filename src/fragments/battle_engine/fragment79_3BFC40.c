@@ -791,7 +791,6 @@ void func_841526CC(void *arg0, u8 arg1) {
     }
 }
 
-extern void *D_841951FC[];
 extern s32 func_841493F4(void);
 extern void * func_8414A3A0(u8);
 void func_84152764(void *arg0, u8 arg1)

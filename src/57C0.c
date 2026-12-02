@@ -221,7 +221,6 @@ s32 Sched_TryReceiveClientQueue(S1_UnkStruct80083CA0_2* arg0) {
     return sp1C;
 }
 
-extern u32 D_800CD020[];
 
 void Sched_PromotePendingTasks(void) {
     if (D_800CD020[0xA18 / 4] == 0 && D_800CD020[0xA20 / 4] != 0) {
@@ -275,7 +274,6 @@ void *Sched_TryStartTask(void *arg0) {
     return arg0;
 }
 
-extern u32 D_800CDA34;
 
 void Sched_StartPendingTask(void) {
     if (D_800CD020[0xA14 / 4] == 0) {

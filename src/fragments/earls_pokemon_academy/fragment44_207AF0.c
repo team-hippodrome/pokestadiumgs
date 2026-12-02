@@ -82,7 +82,6 @@ s32 *func_8AF199D8(s16 arg0) {
     return var_v1;
 }
 
-extern s16 *D_8AF2BA90[];
 s16 func_8AF19A1C(s16 arg0) {
     s16 *source;
     s16 count;
@@ -166,7 +165,6 @@ s32 func_8AF19BDC(u8 arg0) {
     return 1;
 }
 
-extern s16 *D_8AF2BA90[];
 
 
 void func_8AF19CB0(s16 arg0, s16 arg1) {

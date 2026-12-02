@@ -10,7 +10,6 @@ extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
 extern void func_88220AD0(s16, s16);
 
-extern s32 D_88234660;
 
 void func_88230EE0(void) {
     func_800226C0(0x5E);

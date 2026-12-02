@@ -77,9 +77,8 @@ void func_86407E58(u8 *arg0) {
 }
 /* mkdraft:func_86407E58 end */
 
-extern u8 *D_86416C00;
 void func_86408048(void) {
-    u8 *temp = D_86416C00 + 0xCE00;
+    u8 *temp = (u8 *)D_86416C00 + 0xCE00;
     func_86407E58(temp + 0x0C);
     func_86407E58(temp + 0x2C);
     func_86407E58(temp + 0x4C);
@@ -88,7 +87,7 @@ void func_86408048(void) {
 }
 
 void func_864080A0(void) {
-    u8 *temp = D_86416C00 + 0xCE00;
+    u8 *temp = (u8 *)D_86416C00 + 0xCE00;
     s32 i;
 
     *(s32 *)(temp + 8) = 0;
@@ -101,7 +100,7 @@ void func_864080A0(void) {
 }
 
 void func_86408148(void) {
-    u8 *temp = D_86416C00 + 0xCE00;
+    u8 *temp = (u8 *)D_86416C00 + 0xCE00;
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -112,7 +111,7 @@ void func_86408148(void) {
 
 /* mkdraft:func_864081E8 begin */
 void func_864081E8(void) {
-    u8 *temp = D_86416C00 + 0xCE00;
+    u8 *temp = (u8 *)D_86416C00 + 0xCE00;
     u8 *ptr;
     s32 i;
 
@@ -123,7 +122,7 @@ void func_864081E8(void) {
 /* mkdraft:func_864081E8 end */
 
 void func_8640826C(void) {
-    u8 *temp = D_86416C00 + 0xCE00;
+    u8 *temp = (u8 *)D_86416C00 + 0xCE00;
     func_86407E2C(temp + 0x8C, -70.0f, 86.0f, 0x14);
 }
 
@@ -134,13 +133,13 @@ extern void func_87F06240(s32, s32, f32, f32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F0CB68(void);
 
-#define MENU_NODE (*(u8 **)(D_86416C00 + 0x8000 + 0x4DFC))
+#define MENU_NODE (*(u8 **)((u8 *)D_86416C00 + 0x8000 + 0x4DFC))
 // Rounds half away from zero when added to x.
 #define HALF_ROUND(x) (((x) > 0.0f) ? 0.5f : -0.5f)
 // The five eased tiles start at state + 0xC and are 0x20 bytes (8 floats)
 // apart, so float 3 of row n is tile n's x and float 4 its y. Entry i of the
-// 0x5C-byte table at D_86416C00 + 0xCBA0 picks the tile for slot i.
-#define SLOT_TILE(i) ((f32 (*)[8])state)[*(s32 *)(D_86416C00 + 0x8000 + (i) * 0x5C + 0x4BA0)]
+// 0x5C-byte table at (u8 *)D_86416C00 + 0xCBA0 picks the tile for slot i.
+#define SLOT_TILE(i) ((f32 (*)[8])state)[*(s32 *)((u8 *)D_86416C00 + 0x8000 + (i) * 0x5C + 0x4BA0)]
 
 // Draws the menu's frame and its four slots. While the menu node's counter at
 // 0xC is below 2, the frame's environment colour fades from the colour at
@@ -156,8 +155,8 @@ void func_864082A8(void) {
     s32 i;
     f32 f, k, sc;
 
-    state = D_86416C00 + 0xCE00;
-    if (*(u8 *)(*(u8 **)(D_86416C00 + 0x70) + 0x2180) == 4) {
+    state = (u8 *)D_86416C00 + 0xCE00;
+    if (*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2180) == 4) {
         return;
     }
     func_86408048();
@@ -208,7 +207,7 @@ void func_864082A8(void) {
     sc = 0.56f;
     k = 1024.0f / k;
     for (i = 0; i < 4; i++) {
-        tex = (u16 *)func_8004C990(0x1B2, ((*(u8 *)(*(u8 **)(D_86416C00 + 0x70) + 0x2182) & (1 << i)) ? 6 : 2) + i);
+        tex = (u16 *)func_8004C990(0x1B2, ((*(u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2182) & (1 << i)) ? 6 : 2) + i);
         func_8004D1FC(tex);
         GfxRect_DrawTextured((s16)(SLOT_TILE(i)[3] + 18.0f), (s16)SLOT_TILE(i)[4],
                              (s16)((f32)tex[0] * sc + HALF_ROUND((f32)tex[0] * sc)),
@@ -217,7 +216,7 @@ void func_864082A8(void) {
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
     for (i = 0; i < 4; i++) {
-        func_87F0D600(D_86416C00 + 0x74, i, (s32)(SLOT_TILE(i)[3] + 18.0f), (s32)SLOT_TILE(i)[4], sc, sc);
+        func_87F0D600((u8 *)D_86416C00 + 0x74, i, (s32)(SLOT_TILE(i)[3] + 18.0f), (s32)SLOT_TILE(i)[4], sc, sc);
     }
     func_87F0CB68();
 }

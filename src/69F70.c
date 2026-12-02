@@ -118,7 +118,6 @@ s32 func_80069750(s32 arg0) {
 
 /* mkdraft:func_800697B8 begin */
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-extern u8 D_82900000;
 extern u8 D_82E00000;
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
@@ -147,7 +146,6 @@ s32 func_800697B8(void) {
 extern s32 func_800354B4(s32, s32, s32);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
-extern u8 D_87F00000;
 extern u8 D_83400000;
 
 void func_80069868(void) {

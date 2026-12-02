@@ -71,7 +71,6 @@ void func_80068AB0(u32 arg0) {
 }
 
 
-extern SceneConfig69650 D_8009DF30;
 extern void func_8006A444(s32);
 extern void func_8006A4AC(void *);
 extern void func_8006ABD8(void *);
@@ -87,7 +86,7 @@ void func_80068B78(Unk68B78 *arg0) {
     s32 var_a1;
     u16 temp_s0;
 
-    sp38 = D_8009DF30;
+    sp38 = *(SceneConfig69650 *)&D_8009DF30;
     func_80068AB0(arg0->unk_44);
     if (arg0->unk_44 != 0xE) {
         func_8006A444(arg0->unk_44);

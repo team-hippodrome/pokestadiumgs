@@ -37,9 +37,6 @@ extern s32 func_80054E48(s32);
 extern void func_80055948(s32);
 extern void Save_ResetAndCommitTypedRecord(s32, s32);
 extern s16 D_8009DF74;
-extern s32 D_8009DF10;
-extern s32 D_8009DF20;
-extern s32 D_8009DF30;
 extern s32 D_8009DF40;
 
 

@@ -53,6 +53,8 @@ extern unk_D_8800ED50 D_8800ED50[];
 /* Bytes fragment 30 copies the GB Tower port D_88006868 into (D_8800EF41) and its neighbor. */
 extern s8 D_8800EF41;
 extern s8 D_8800EF40;
+/* Text-block y origin set to 240/0x11F in fragments 29/31. */
+extern s16 D_8800EF44;
 
 /* Window-handle pointers fragment 30 stores (assigned from func_8004C990, passed to
  * func_8004D1FC/func_8004D27C in fragments 31/32). */
@@ -66,4 +68,51 @@ typedef struct Color88217F70 {
     u8 blue;
 } Color88217F70;
 extern Color88217F70 D_88005FA0;
+
+typedef struct {
+    s32 enabled;
+    u8 *flags;
+} unk_func_881035C0;
+
+typedef struct {
+    /* 0x00 */ u8 unk_00[4];
+    /* 0x04 */ u16 count;
+    /* 0x06 */ s16 cursor;
+    /* 0x08 */ u8 unk_08[8];
+} unk_D_88104EA0_list; // size = 0x10
+
+typedef struct {
+    /* 0x00 */ u8 unk_00[16];
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ u8 unk_11[19];
+    /* 0x24 */ u8 unk_24;
+} unk_D_88A01C30;
+extern unk_D_88A01C30 *D_88A01C30;
+extern u8 *D_88A01C64;
+extern u8 D_889041B8;
+
+typedef struct unk_func_88103D30 unk_func_88103D30;
+
+typedef struct {
+    unk_func_88103D30 *owner;
+    u8 index;
+    u8 unk_05[91];
+} unk_func_88103D30_entry;
+
+struct unk_func_88103D30 {
+    u8 unk_00[12];
+    s32 unk_0C;
+    unk_func_88103D30_entry **entries;
+    u8 unk_14;
+    u8 count;
+};
+extern unk_func_88103D30 *D_88A01C34;
+void D_88000E4C(void);
+extern s8 D_889041A0;
+extern u8 *D_8800ECF4;
+/* Window handle read as s16 words at +0/+2 in fragment31_189760.c. */
+extern u8 *D_8800ECF8;
+/* Window buffer passed to func_800476A0/func_800476FC in fragments 30/31/34. */
+extern u8 D_8800ED08[];
+extern s16 *D_8800ED00;
 #endif // FRAGMENT30_GLOBALS_H

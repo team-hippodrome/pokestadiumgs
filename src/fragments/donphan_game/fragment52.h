@@ -211,4 +211,5 @@ void func_86408D4C(void);
 
 extern u8 D_86409C70[];
 
+extern unk_D_86416C00 *D_86416C00;
 #endif // _FRAGMENT52_H_

@@ -5,8 +5,6 @@
 
 
 extern u8 *D_841951F8[];
-extern u8 *D_84195200[];
-extern u8 *D_84195208[];
 void BattleMoveState_RefreshSelectedStats(u8 side) {
     u8 *stat_base;
     u8 selected_record;

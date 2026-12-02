@@ -75,7 +75,6 @@ void func_8414EFD0(u8 *arg0) {
 }
 
 /* mkdraft:func_8414EFF0 begin */
-extern void *D_841951F0;
 extern void BattleEffects_PlanResidualDamage(u8 *state, u8 side);
 extern u8 func_84148C74(u8);
 extern void func_8414D198(u8 *arg0, u8 arg1);
@@ -132,7 +131,7 @@ void func_8414EFF0(u8 *arg0) {
         func_8414D610(state, other);
         other_slot = (u8 *)((u32)(state = func_8414C98C(arg0)) + (u32)other);
     }
-    if (((u8 *)D_841951F0)[0x9C5] == 1) {
+    if (D_841951F0->unk_9C5 == 1) {
         ((u8 *)func_84154B0C())[0x198] = 0;
     }
     if (*(u16 *)(func_84154B64(other) + 0x28) == 0) {

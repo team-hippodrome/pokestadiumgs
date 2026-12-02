@@ -45,7 +45,6 @@ void *func_8004B7A4(s32 arg0) {
     return result;
 }
 
-extern Vec3f D_800948D0;
 s32 func_8004B7E0(s32 arg0, Vec3f *arg1) {
     s32 result = 0;
     s32 value;

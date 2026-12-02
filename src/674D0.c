@@ -50,7 +50,6 @@ s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
 
 extern SceneConfig674D0 D_8009DEF8;
 extern u8 D_81600000[];
-extern u8 D_82900000[];
 
 extern u8 fragment11_ROM_START[];
 extern u8 fragment12_ROM_START[];

@@ -1,9 +1,9 @@
 #include "global.h"
 #include "fragment35.h"
+#include "fragments/pokedex/fragment32.h"
 #include "4CC20.h"
 
 
-extern u8 *D_88601890;
 void func_88600020(u8 *arg0) {
     *(s32 *)(D_88601890 + 8) = *(s32 *)(*(u8 **)(arg0 + 0x1C) + 0x48);
     *(Value_88600020 *)(D_88601890 + 0xC) = *(Value_88600020 *)(*(u8 **)(arg0 + 0x1C) + 0x1E);

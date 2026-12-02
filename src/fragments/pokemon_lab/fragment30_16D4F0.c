@@ -509,7 +509,6 @@ extern void func_80048E30(s32,s32,s32,void *,s32),func_800495F8(s32,s32,s32,void
 extern void func_8004C594(s32,s32);
 
 
-extern u8 D_8800ED08[];
 extern s32 D_880068AC;
 
 
@@ -689,11 +688,8 @@ void func_881023CC(void) {
 
 
 
-extern u8 D_8800ED08[];
 
 
-extern u8 D_88A01C30[];
-extern u8 D_88A01C34[];
 extern u8 D_88A01C38[];
 extern u8 *Util_Malloc(s32);
 extern s32 func_8800005C(void);
@@ -772,7 +768,7 @@ s32 func_881024F8(s32 arg0) {
         if (ctx->unk05 != 0 || ctx->unk06 != 0) {
             func_80055948(1);
             func_80055948(2);
-            func_88A00248(pool, D_88A01C30, D_88A01C34, D_88A01C38, 3, D_88006868);
+            func_88A00248(pool, (u8 *)&D_88A01C30, (u8 *)&D_88A01C34, D_88A01C38, 3, D_88006868);
         }
         if (arg0 == 8) {
             ctx->unk08 = -1;

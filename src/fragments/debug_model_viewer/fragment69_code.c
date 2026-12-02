@@ -475,7 +475,6 @@ void func_8F100DCC(void *arg0, void *arg1) {
 // Four signed bytes passed to func_80041FD0 as one word.
 
 
-extern Vec3s D_800948DC;
 extern void func_80037E3C(void *, void *, void *);
 extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
 extern s32 func_80040E80(void *, void *);
@@ -577,7 +576,6 @@ extern void *D_8F1DECB4;
 extern s32 D_8F1DEE24;
 
 extern Unk8F101318_AnimRec *D_8F1DECA0;
-extern void *D_80094BB0;
 
 
 extern s32 ModelAnim_AdvanceCurveFrame(void *, u16);
@@ -1106,7 +1104,6 @@ void func_8F1027F8(void) {
     Dma_CopyChunks((s32 *)D_8F1DEE68, temp_v0, temp_v0 + 0x408);
 }
 
-extern void *D_80094BB0;
 
 void func_8F10282C(void)
 {
@@ -1345,7 +1342,6 @@ s32 func_8F102F94(void) {
     return func_8F100220(2);
 }
 
-extern void *D_80094BB0;
 
 extern f32 func_8004B888(s32);
 extern s32 func_800428F8(s32);

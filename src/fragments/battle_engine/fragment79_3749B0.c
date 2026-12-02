@@ -6,7 +6,6 @@
 /* mkdraft:func_84105120 begin */
 extern s32 D_84190188;
 extern s32 D_841901A8;
-extern s32 D_84190218;
 
 // as1 orders the independent instructions of one block by the .loc line of the
 // statement each came from, and statements on equal lines keep ugen order. ugen

@@ -114,22 +114,20 @@ extern void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s1
 extern s32 func_8AF02C28();
 
 void func_8AF210FC(s16 arg0) {
-    extern u8 D_8AF2BE28[];
-    extern u8 D_8AF2BE48[];
     u8 *ptr;
 
     D_8AF3A008 = arg0;
     switch (D_8AF3A008) {
     case 0:
         func_8AF20FF8((s32)D_8AF3A000, D_8AF279B0);
-        func_8AF02C28(D_8AF279B0, D_8AF39A00, D_8AF2BE28, 0x494C5331);
+        func_8AF02C28(D_8AF279B0, D_8AF39A00, &D_8AF2BE28, 0x494C5331);
         ptr = D_8AF279B0 + 0x28;
         *(s16 *)(ptr + 0x18) = 1;
         func_8AC06570(&D_8AF39FE0, *(s16 *)(ptr + 0x22), 0x41, 3, 2, 0xA);
         break;
     case 1:
         func_8AF20FF8((s32)D_8AF3A004, D_8AF279B0 + 0x52C);
-        func_8AF02C28(D_8AF279B0 + 0x52C, D_8AF39C00, D_8AF2BE48, 0x494C5332);
+        func_8AF02C28(D_8AF279B0 + 0x52C, D_8AF39C00, &D_8AF2BE48, 0x494C5332);
         ptr = D_8AF279B0 + 0x554;
         *(s16 *)(ptr + 0x18) = 1;
         func_8AC06570(&D_8AF39FF0, *(s16 *)(ptr + 0x22), 0x41, 3, 2, 0xA);
@@ -410,7 +408,6 @@ s32 func_8AF219B4(s32 arg0, u8 *arg1) {
     }
     return 0;
 }
-extern u8 *D_8AF2BDD8;
 s16 func_8AF21C04(void) {
     u8 *entry = D_8AF2BDD8;
     s16 result;
@@ -502,7 +499,6 @@ void func_8AF21D14(void) {
 }
 /* mkdraft:func_8AF21D14 end */
 
-extern u8 *D_8AF2BDD8;
 void func_8AF21EE0(void) {
     s16 temp_v0;
     *(u8 *)(D_8AF2BDD8 + 1) = (u8)D_8AF3A082;
@@ -558,7 +554,6 @@ void func_8AF21FBC(s16 arg0) {
     *(s16 *)(D_8AF3A098 + 50) = 242;
 }
 
-extern u8 *D_8AF2BDD8;
 extern u8 D_8AF279F0[];
 extern u8 D_8AF27BCC[];
 extern u8 D_8AF27D20[];
@@ -661,7 +656,6 @@ s32 func_8AF22384(void) {
 
 /* mkdraft:func_8AF223C8 begin */
 extern u8 func_80054410(s32 arg0);
-extern u8 *D_8AF2BDD8;
 
 s32 func_8AF223C8(void) {
     s16 ret;
@@ -718,7 +712,6 @@ extern void func_80051D64(s32, s32);
 extern void func_800545B4(u8, s32);
 extern void func_80054E48(s32);
 s32 func_8AF223C8();
-extern u8 *D_8AF2BDD8;
 
 void func_8AF22594(void) {
     if (func_8AF223C8() >= D_8AF3A19C) {
@@ -1108,9 +1101,7 @@ void func_8AF23B38(void) {
 #include "26850.h"
 extern void func_80021ED8(s32);
 extern void func_8AF00130(s32);
-extern u8 *D_8AF2BDD8;
 extern s32 func_8AC07AF4();
-extern u32 D_8AF2BDC4;
 
 extern void func_8AC006F4(void);
 extern void func_8AC007FC(void);

@@ -75,7 +75,6 @@ s32 func_80068464(u8 *arg0) {
     return result;
 }
 
-extern SceneConfig68F90 D_8009DF20;
 extern SceneContext68F90 *BattleScene_ResetParticipantModelFlags(s32);
 extern SceneSub68F90 *func_8006A278(void);
 extern void func_8006B790(s32);
@@ -127,7 +126,7 @@ void func_800684F0(void) {
     SceneConfig68F90 config;
     s32 temp_v0_4;
 
-    config = D_8009DF20;
+    config = *(SceneConfig68F90 *)&D_8009DF20;
     mode = 0x10000;
     state = 7;
     main_pool_push_state(0x62747063);

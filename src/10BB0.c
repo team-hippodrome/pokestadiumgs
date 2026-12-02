@@ -79,7 +79,6 @@ void func_80010110(void) {
     }
 }
 
-extern u8 D_80121F04;
 extern void func_80019D80(u8 *note);
 extern void func_8001ADB4(u8 *listItem);
 // Same code as Majora's Mask AudioHeap_DiscardFont (src/audio/lib/heap.c).
@@ -324,7 +323,6 @@ void func_800107CC(s32 arg0) {
     D_8011EBD0 = 0;
 }
 
-extern u8 D_8011EBF0;
 extern S1_unk_func_81206FA0 D_8011EC20;
 u8 *func_80012630();
 u8 *func_80012BC4(u32);

@@ -159,7 +159,6 @@ void func_885011EC(u8* arg0) {
 
 s32 func_8004C874(s32, s32);                         /* extern */
 M2C_UNK func_88903C50(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, u8 *, M2C_UNK *, void (*)()); /* extern */
-extern M2C_UNK D_88000E4C;
 
 void func_88501274(s16 arg0) {
     func_88903C50(func_8004C874(0x34, arg0), 0x141, 0x108, 4, 0xFF, 0xAA, 0x8C, 0, 2, M2C_FIELD(D_8850D6D0, s32 *, 4) + 0x2C, D_8850D6D0 + 0x88, &D_88000E4C, func_8000612C);
@@ -384,7 +383,6 @@ void func_88501570(void) {
     }
 }
 
-extern Fragment34Entry D_8850D678[];
 
 
 
@@ -727,7 +725,7 @@ void func_88501AE8(void) {
         func_800495F8(STB(0xA) * 273 + 190, 47, 0, "%s %05d", (s32)func_8004C874(13, 9),
                       *(u16 *)(D_8850D67C + base->id * 20));
         func_800496A4(8, 1);
-        func_80048E30(D_8800687C, STB(0xA) * 273 + 88, 43, (u8 *)&D_8850D678[base->id] + 6, 1);
+        func_80048E30(D_8800687C, STB(0xA) * 273 + 88, 43, &D_8850D678[base->id * 20 + 6], 1);
     }
     func_800499EC();
     if (STH(0x56) == 0) {
@@ -853,7 +851,7 @@ void func_88503830(u8 arg0, s8 arg1) {
         STATE_S16(0x9E) = 150;
         STATE_S16(0xA0) = 99;
         STATE_S16(0xA2) = 509;
-        switch (D_8850D678[arg1].type) {
+        switch (D_8850D678[arg1 * 20 + 1]) {
             case 1:
             case 2:
             case 3:
@@ -917,7 +915,7 @@ void func_88503830(u8 arg0, s8 arg1) {
     D_8850D6D0[0x10] = 0;
     D_8850D6D0[0x11] = 0;
     func_88500D60(0);
-    func_88000578(color, D_8850D678[arg1].type);
+    func_88000578(color, D_8850D678[arg1 * 20 + 1]);
     // FAKE: the u32 conversion keeps arg0 from being shared with the group address computation.
     node = func_88004804(0, 3, (s16)((u32)arg0 * 273 + 51), 32, 0, 1, color[0], color[1], color[2],
                          (u8 *)&D_88000E4C, (u8 *)&D_88000E4C, (u8 *)&D_88000E4C, (u8 *)&D_88000E4C, 0, 0);
@@ -940,7 +938,7 @@ void func_88503830(u8 arg0, s8 arg1) {
                   FRAMES_AT_60HZ(7));
     i = D_88804054 != 0;
     if (i) {
-        i = fragment29_main(D_8850D678[arg1].type) == 0;
+        i = fragment29_main(D_8850D678[arg1 * 20 + 1]) == 0;
     }
     *(s32 *)(D_8850D6D0 + 0x80) = i;
     *(s32 *)(D_8850D6D0 + 0x84) = 1;

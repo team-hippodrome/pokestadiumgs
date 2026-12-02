@@ -46,7 +46,6 @@ void func_8822B614(void) {
     D_880068B8 = 0;
 }
 
-extern s8 D_889041B8;
 void func_8822B63C(void) {
     if (D_88234910->unk_18C == 0) {
         Input_SetRepeatController(D_80087200);
@@ -216,7 +215,6 @@ void func_8822BAF8(void) {
 /* mkdraft:func_8822BAF8 end */
 
 /* mkdraft:func_8822BC58 begin */
-extern u8 D_88234630[];
 extern void func_88002BA0(u8, u8, u8);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
@@ -277,7 +275,6 @@ extern u8 D_88233910[], D_88233914[], D_8823391C[];
 
 extern void _bzero(void *, s32);
 
-extern void D_88000E4C(void);
 
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, void *);
 

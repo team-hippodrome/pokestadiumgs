@@ -346,7 +346,6 @@ extern void func_87C00120(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_86004EA8(void *arg0, void *arg1);
 extern f32 __sinf(f32 arg0);
 extern f32 __cosf(f32 arg0);
-extern s32 D_8600E038;
 
 
 s32 func_86005434(s32 arg0) {
@@ -471,7 +470,6 @@ s32 func_86005434(s32 arg0) {
     return 1;
 }
 
-extern f64 D_8600DEB0;
 extern void func_86007D98(void *arg0, f64 arg1, f64 arg2, f64 arg3);
 extern f64 func_8600853C(void *arg0, void *arg1, f64 arg2, f64 arg3, void *arg4);
 extern void func_86009674(void *arg0, void *arg1, f64 arg2);
@@ -656,7 +654,6 @@ void func_86005CB4(s32 state, f64 step, s32 enabled)
     extern s32 func_86009C08(void *, void *);
     extern void *func_87C002A8(void *, void *, f64);
     extern f64 func_8600853C(void *arg0, void *arg1, f64 arg2, f64 arg3, void *arg4);
-    extern OSMesgQueue D_800CE100;
     // func_87C03B60 writes two signed screen coordinates per contact.
     //@src/fragments/48/fragment48_2597B0.c
     typedef struct {
@@ -1160,7 +1157,6 @@ extern f32 func_87C039D4(void *, void *, f32 *);
 extern void func_86000C6C(u8 *, s32, void *, f32, f32);
 extern void func_86000CCC(u8 *);
 extern Vec3f D_8600D2C0;
-extern f64 D_8600DF20;
 extern s32 D_8600E03C;
 extern void func_8600B474(s32, s32);
 extern void func_87F07FE8(void *);

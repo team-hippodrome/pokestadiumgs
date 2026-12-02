@@ -9,7 +9,6 @@
 // fragment79_3D4DA0.c's .rodata (after func_84165CC0's constants) pad up to that boundary.
 // GS adds a live scalar at 0x0C before the pool node's position.
 //@src/fragments/79/fragment79_3C60B0.c
-extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
 
 // Unlike Stadium 1's fifty-record pool, GS initializes twenty-six records.
@@ -229,7 +228,6 @@ s32 TrailEffectPool_IsComplete(void) {
     return 0;
 }
 
-extern u8 *D_8418CA20[256];
 extern void *Gfx_AllocDisplayList(s32);
 extern void func_8007D454(void *, f32, f32, f32);
 // Draws the 26 pooled trails with texture D_8418CA20[arg1]: an unk014-scaled marker at each

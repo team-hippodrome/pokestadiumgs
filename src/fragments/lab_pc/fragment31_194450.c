@@ -31,9 +31,7 @@ void func_8822123C(s32 arg0) {
     (*(s32 *)((u8 *)D_88234820 + 0x130)) = arg0;
 }
 
-extern void D_88000E4C(void);
 
-extern u8 D_889041B8;
 extern u8 func_88903B00[];
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));

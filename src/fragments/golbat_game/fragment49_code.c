@@ -2657,7 +2657,6 @@ extern void fragment64_main(s32);
 extern void func_87F00688(void);
 extern void func_800225C4(s32);
 
-extern u8 D_87F119C0[];
 
 void func_86107A20(void) {
     void *pool;
@@ -3253,7 +3252,6 @@ void func_86109864(void) {
 
 extern void func_80027EE0(u16);
 
-extern u8 D_800CE100[];
 extern void func_87F09EBC(void *, s32);
 extern void func_87F06EAC(s32, void *, s32);
 extern void func_87F061D0(void);
@@ -3282,7 +3280,7 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
         func_80027EE0(0xFFF);
     }
 
-    ptr = D_800CE060, end = D_800CE100;
+    ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
         func_80006148(ptr);
         ptr += 0x28;

@@ -1327,7 +1327,6 @@ u8 *func_8AF1271C(u8 *output, s16 *table, u16 mask) { \
     return func_8AF12410(destination, count);
 }
 
-extern s16 *D_8AF2BA90[];
 
 void func_8AF127E8(s16 group, s16 selected) {
     char *heading;
@@ -1674,8 +1673,6 @@ extern void func_8AC00738(void);
 extern s32 func_8AC0665C(void *, s16);
 extern s32 func_8AC0672C(void *, s16);
 extern void func_8AC05F00(void *);
-extern Color_RGBA8 D_8AC081B0[];
-extern u32 D_8AF2BDC4;
 
 void func_8AF13718(void) {
     s32 pad;

@@ -5,7 +5,6 @@
 #include "geo.h"
 
 
-extern u8 D_8419F070[];
 void func_84156820(void) {
     func_84169B80();
     _bzero(D_8419F070, 0x5C90);
@@ -1472,7 +1471,6 @@ void BattleAnim_UpdateTerrainGrid(void) {
     D_841A4D64 = (D_841A4D64 - 1) & 0x3FFF;
 }
 
-extern u8 *D_8418CA20[];
 
 Gfx *func_8415ADE0(Gfx *gfx) {
     s32 i;

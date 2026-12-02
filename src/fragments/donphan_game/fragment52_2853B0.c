@@ -7,7 +7,6 @@
 
 
 /* mkdraft:func_86406EF0 begin */
-extern u8 *D_86416C00;
 #include "fragment64_shared.h"
 extern void func_8003F210(void *, s32);
 extern void func_8002781C(s32, u8, void *);
@@ -17,7 +16,7 @@ void func_86406EF0(void) {
     u8 *node;
 
     node = ((u8 *)D_87F119DC->unk_20);
-    switch (*(s32 *)(D_86416C00 + 0x10)) {
+    switch (*(s32 *)((u8 *)D_86416C00 + 0x10)) {
     case 1:
         break;
     case 2:
@@ -30,7 +29,7 @@ void func_86406EF0(void) {
         D_87F119DC->unk_48.y += D_87F119DC->unk_10.y * *(f32 *)(node + 0x18);
         D_87F119DC->unk_48.z += D_87F119DC->unk_10.z * *(f32 *)(node + 0x18);
         if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 0x24, 1) != 0) {
-            func_87C03B60(D_86416C00 + 0xCEC8, ((u8 *)D_87F119DC) + 0x48, node + 0x58);
+            func_87C03B60((u8 *)D_86416C00 + 0xCEC8, ((u8 *)D_87F119DC) + 0x48, node + 0x58);
             func_8002781C(0x5F00, *(u8 *)(node + 3), node + 0x58);
         }
         break;
@@ -38,14 +37,13 @@ void func_86406EF0(void) {
 }
 /* mkdraft:func_86406EF0 end */
 
-extern u8 *D_86416C00;
 extern void func_87F026E8(void *, void *);
 void func_86407034(void) {
-    u8 *entry = *(u8 **)(D_86416C00 + 0xEC);
+    u8 *entry = *(u8 **)((u8 *)D_86416C00 + 0xEC);
 
     if (entry != NULL) {
         do {
-            func_87F026E8(D_86416C00 + 0xE0, entry);
+            func_87F026E8((u8 *)D_86416C00 + 0xE0, entry);
             entry = *(u8 **)(entry + 4);
         } while (entry != NULL);
     }
@@ -57,14 +55,14 @@ void func_8640708C(void) {
     u8 *node;
     u8 *rec;
 
-    for (i = 0; i < *(s32 *)(D_86416C00 + 0xE0); i++) {
-        node = func_87F025B8(D_86416C00 + 0xE0, func_86406EF0);
+    for (i = 0; i < *(s32 *)((u8 *)D_86416C00 + 0xE0); i++) {
+        node = func_87F025B8((u8 *)D_86416C00 + 0xE0, func_86406EF0);
         if (node != NULL) {
             func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)(D_86416C00 + 0x788 + i * 4));
+            func_8003F114(node + 0x24, 0, -1, *(void **)((u8 *)D_86416C00 + 0x788 + i * 4));
             func_8003F210(node + 0x24, 0);
             ModelAnim_SetFrame(node + 0x24, (s16)(func_8003570C() & 0xF));
-            rec = D_86416C00 + 0xCB8C + i * 0x5C;
+            rec = (u8 *)D_86416C00 + 0xCB8C + i * 0x5C;
             *(u8 **)(node + 0x20) = rec;
             func_87F06430(node + 0x48, i);
             *(f32 *)(node + 0x5C) = 0.04f;

@@ -24,7 +24,6 @@ extern s32 func_88203FB4(void);
 
 
 
-extern u8 D_88233700[];
 
 
 extern void func_88002820(s16, s16, s8, u8 **, u16, s16, void *);
@@ -81,7 +80,6 @@ void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
     }
 }
 
-extern u16 D_882345F0;
 extern s32 GbSave_GetRecordCapacity(s32);
 void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {
     s16 count;
@@ -114,8 +112,6 @@ void func_8821DE04(void) {
 }
 
 
-extern void *D_88234620;
-extern void D_88000E4C(void);
 
 // Menu update for the LabPC screen holding the record at D_882345F4. Each test asks
 // func_88202158 for one action mask; a hit either stores a new mode (3 or 4) for
@@ -160,7 +156,6 @@ void func_8821DE58(void) {
 }
 
 
-extern void *D_88234620;
 void func_8821E0BC(void) {
     unk_func_8821E0BC *state;
 
@@ -177,7 +172,6 @@ void func_8821E0BC(void) {
 
 extern void func_88216EFC(s32);
 
-extern s8 D_889041B8;
 
 void func_8821E13C(s32 arg0) {
     D_880068B4 = 0;
@@ -206,7 +200,6 @@ void func_8821E1E4(void) {
 }
 
 /* mkdraft:func_8821E21C begin */
-extern void D_88000E4C(void);
 
 
 
@@ -240,9 +233,7 @@ void func_8821E490(void) {
 }
 
 /* mkdraft:func_8821E4B4 begin */
-extern void *D_88234620;
 
-extern u8 D_889041A0;
 extern void func_882033B0(void *, void *);
 
 
@@ -417,7 +408,6 @@ void func_8821E8EC(void) {
 }
 
 
-extern u8 D_889041A0;
 void func_8821E964(void) {
     u8 *record;
     record = (u8 *)D_882347F0 + 0x58;
@@ -751,7 +741,7 @@ void func_8821F01C(void) {
             func_800496A4(4,2);func_80048E30(D_8800687C,((unk_func_8821EE00_state *)D_882347F0)->text_x,y,*entry+60,1);
             func_800496A4(4,1);
             type=(*(u8 **)(*(u8 **)*entry))[8];
-            func_880006E0(D_88233700+(u32)type*3);
+            func_880006E0(&D_88233700[type]);
             if(type==0) {text=func_8004C874(35,type+32);func_80048E30(D_8800687C,((unk_func_8821EE00_state *)D_882347F0)->text_x2,y,text,1);}
             else {text=func_8004C874(35,type+32);func_800495F8(((unk_func_8821EE00_state *)D_882347F0)->text_x2,y,0,"%s %d",text,(*(u8 **)*entry)[4]+1);}
             func_880006E0(&D_88005FA0);
@@ -920,7 +910,6 @@ s32 func_882202E8(u8 species, u8 item) {
     return result;
 }
 
-extern u16 D_882345F0;
 extern u8 *D_88A01C38;
 void func_88220400(s32 mode, u8 *list) {
     u8 *entry;

@@ -617,6 +617,9 @@ s32 func_8AF25F40(s16 mode);
 
 
 extern s32 D_8AF2BF10;
+/* Row-job object passed by address to func_8AF0282C; the func_8AF02C28 callers pass its
+   address as the output buffer. */
+extern s32 D_8AF2BE48;
 extern u8 D_8AF2D5C8[];
 extern u8 D_8AF2D758[];
 extern u8 D_8AF2D8E8[];
@@ -1394,4 +1397,8 @@ typedef struct unk_D_8AF3A154 {
 } unk_D_8AF3A154;
 extern unk_D_8AF3A154 *D_8AF3A154;
 
+extern u8 *D_8AF2BDD8;
+extern u32 D_8AF2BDC4;
+extern s16 *D_8AF2BA90[];
+extern s32 D_8AF2BE28;
 #endif // _FRAGMENT44_H_

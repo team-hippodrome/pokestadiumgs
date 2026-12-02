@@ -850,7 +850,6 @@ extern AudioThreadTaskBuffer D_80122A48[2];
 extern OSThread D_80122B20;
 extern s32 D_80122A40;
 extern s32 D_80122B18;
-extern u32 D_800CD020[];
 extern s32 D_8009486C;
 extern void __osSetFpcCsr(s32);
 extern void Sched_InitClientQueue(void *, s32, s32);
@@ -967,7 +966,6 @@ void func_80036714(void *a0,s32 a1,s32 a2,s32 a3,f32 a4);
 
 void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *position, s32 rotation_y) ;
 
-extern S1_Vec3f D_800948D0;
 extern void *func_80003240();
 extern Vtx *GeoOverlay_BuildFadeQuad(S1_unk_D_86002F34_00C_0CC *, S1_unk_D_86002F34_00C_040 *);
 extern Mtx D_80094890;
@@ -1041,7 +1039,6 @@ s32 func_8003820C(s32 arg0, s32 arg1) ;
 
 S1_unk_D_8690A610* GeoNode_CreateFog(s32 arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
 
-extern S1_Vec3s D_800948DC;
 void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 yaw, u8 red, u8 green, u8 blue, u8 alpha) ;
 
 typedef struct Candidate38390Node {
@@ -1670,7 +1667,6 @@ void geo_layout_cmd_set_node_flag4(void) ;
 
 void geo_layout_cmd_create_group(void) ;
 
-extern s32 D_80094BB0;
 extern void (*D_80094BB4[])(void);
 void *process_geo_layout(S1_MemoryBlock *pool, void *script) ;
 

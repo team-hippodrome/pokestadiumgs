@@ -66,7 +66,6 @@ struct S1_DoubleTextureTrail {
 // Four 0x41C-byte streams, each retaining fifteen current/previous samples.
 // GS adds a live scalar at 0x0C before the pool node's position.
 //@src/fragments/79/fragment79_3C60B0.c
-extern TrailPoolRecord D_8419F070[];
 extern s16 D_841A4DB4, D_841A4DB2;
 
 void OwnerAnchoredFourStream_Init(void) {

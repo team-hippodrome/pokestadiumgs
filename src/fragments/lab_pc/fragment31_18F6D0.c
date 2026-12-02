@@ -305,7 +305,6 @@ s32 func_8821CC0C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
 }
 
 extern void func_88004B60(void *, s32, void *);
-extern void *D_88234750;
 
 // Sorts the D_88234744 entries at D_88234750 with the comparator selected by
 // sort_mode (1-16); mode 0 leaves the list unsorted. arg1 is stored in D_882347D0.

@@ -14,7 +14,6 @@ void func_8822AD40(void) {
 }
 
 extern void func_88220AD0(s32, s32);
-extern s32 D_88234660;
 void Input_SetRepeatController(s32 value);
 
 void func_8822AD4C(void) {
@@ -40,7 +39,6 @@ void func_8822AE04(void) {
 }
 
 // RGB text colors; the format strings push them as <COL1,PUSH,r,g,b,255>.
-extern Color_RGB8 D_88233700[];
 char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
     Color_RGB8 *color = &D_88233700[arg1];
 

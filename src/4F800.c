@@ -675,7 +675,6 @@ s32 func_800506A4(u8 *arg0) {
     return result;
 }
 
-extern u8 D_800CD020[];
 extern void __osSetFpcCsr();
 extern void Sched_InitClientQueue();
 extern void func_80005568();

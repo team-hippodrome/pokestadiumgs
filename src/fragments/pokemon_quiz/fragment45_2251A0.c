@@ -31,14 +31,8 @@ void func_8AB00020(void) {
     } while (i != 10);
 }
 
-extern u8 D_8AB12668[];
-extern u8 D_8AB12678[];
-extern u8 D_8AB12BA8[];
-extern u32 D_8AB11D00;
-extern u32 D_8AB11D08;
 // RGBA16 preview image address returned by func_80043678.
 //@src/43700.c
-extern u32 D_8AB1268C;
 extern void _bzero(void *, s32);
 void func_8AB00084(void) {
     _bzero(D_8AB11D10, 0x958);
@@ -168,7 +162,6 @@ extern Copy34 D_8AB11130;
 extern Copy34 D_8AB110FC;
 extern Copy34 D_8AB11060;
 extern Copy34 D_8AB11094;
-extern Copy34 D_8AB16508;
 extern s32 func_8004C990(s32, s32);
 void func_8AB00478(void) {
     Copy34 *src;
@@ -477,7 +470,6 @@ void func_8AB01454(s16 arg0) {
 }
 
 /* mkdraft:func_8AB0148C begin */
-extern u8 D_8AB12CBC[];
 
 void func_8AB0148C(s16 arg0) {
     u8 *state;
@@ -496,7 +488,7 @@ void func_8AB0148C(s16 arg0) {
         } else {
             shift = (D_8AB1268C << 12) & 0xFFFF;
         }
-        if (*(s32 *)(D_8AB12CBC + arg0 * 0x94) != 0) {
+        if (*(s32 *)((u8 *)&D_8AB12CBC + arg0 * 0x94) != 0) {
             *(f32 *)(state + 4) = 1.0f;
         } else {
             *(f32 *)(state + 4) = (D_80088E50[shift >> 4] * D_8AB11654) + D_8AB11658;
@@ -604,7 +596,7 @@ s32 TextLabel_DrawCallback(s32 phase, void *record) {
         *(u16 *)(node + 2) &= 0xFFFD;
         break;
     case 1:
-        if (((u32)node == D_8AB11D00) && (text == NULL)) { text = (char *)D_8AB11400; }
+        if (((u32)node == (u32)D_8AB11D00) && (text == NULL)) { text = (char *)D_8AB11400; }
         func_800504BC(coordinates);
         x = *(s16 *)(node + 8) + coordinates[0];
         y = *(s16 *)(node + 10) + coordinates[1];
@@ -1315,10 +1307,10 @@ void func_8AB03394(void) {
         }
         switch ((u16)(v & 0x7FFF)) {
         case 0:
-            *(u16 *)(D_8AB11D00 + 0x30) = s0[0];
+            D_8AB11D00->unk_30 = s0[0];
             s0 += 2;
-            *(u16 *)(D_8AB11D00 + 0x32) = s0[-1];
-            func_8004C8A0(D_8AB126A8, 0x100, *(u16 *)(D_8AB11D00 + 0x30), *(u16 *)(D_8AB11D00 + 0x32));
+            D_8AB11D00->unk_32 = s0[-1];
+            func_8004C8A0(D_8AB126A8, 0x100, D_8AB11D00->unk_30, D_8AB11D00->unk_32);
             break;
         case 1:
             D_8AB14648 = s0[0];
@@ -1652,7 +1644,6 @@ extern void _bzero(void *, s32);
 extern void *func_8AC06D8C(void *, u32, ...);
 extern u8 D_8AB14458[], D_8AB14468[], D_8AB144E0[], D_8AB14558[], D_8AB145D0[];
 extern u8 D_8AB14268[], D_8AB14278[], D_8AB142F0[], D_8AB14368[], D_8AB143E0[];
-extern u8 D_8AB12BA8[];
 
 extern u8 D_8AB12CC8[], D_8AB12D5C[], D_8AB12DF0[], D_8AB12E84[];
 extern s32 func_8AB01C88(s32, u8 *);
@@ -1663,9 +1654,6 @@ extern void *func_8AB0B52C(void);
 extern void *func_8AB0E1FC(void);
 extern s16 D_8AB1418C, D_8AB1418E, D_8AB12690, D_8AB14668;
 extern void func_8AB03CE8(void);
-extern void *D_8AB1266C;
-extern void *D_8AB12670;
-extern void *D_8AB12674;
 extern void func_8004E308(void *, void *, s32);
 void func_8AB04210(void) {
     void *s2;
@@ -1810,8 +1798,6 @@ void func_8AB04210(void) {
     }
 }
 
-extern u8 D_8AB12668[];
-extern u8 D_8AB12678[];
 void func_8AB04AE4(void) {
     s32 i = 0;
     s32 mask = -2;
@@ -1881,8 +1867,6 @@ extern void func_8AB0FF40(s32);
 extern void TextMode8_DrawState(s32);
 extern s16 D_8AB1418C;
 extern s16 D_8AB1418E;
-extern u32 D_8AB11D08;
-extern u32 D_8AB1268C;
 
 void func_8AB04EE8(s32 arg0) {
     s32 state;

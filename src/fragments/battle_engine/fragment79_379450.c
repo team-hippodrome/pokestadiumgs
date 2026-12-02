@@ -5,7 +5,6 @@
 
 
 extern unk_D_841833E0 D_841833E0[];
-extern unk_D_84190218 D_84190218;
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
 // Same code as func_82905830 in fragment67_3422F0.c, on this file's tables: copies the
@@ -117,7 +116,6 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
 }
 
 
-extern Color_RGBA8 D_80128C5C;
 
 
 s32 func_8410A2C8(s32 arg0) {
@@ -156,12 +154,10 @@ void func_8410A444(void) {
     }
 }
 
-extern f32 D_80128C54[];
 void func_8410A4EC(f32 arg0) {
     D_80128C54[1] = arg0;
 }
 
-extern f32 D_80128C54[];
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = arg3; }
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
 extern void func_8410A4EC(f32);
