@@ -719,7 +719,7 @@ extern void *BinArchive_Open();
 // stored at D_88904190->unk_134; when it is nonzero the function pushes the
 // 'EXCL' main-pool state, opens the archive func_800356CC(0) returns, and
 // copies byte 0x13B0 of the entry func_80004B4C selects with species - 1
-// into ((u8 *)D_88904190)[0x135] before popping the state again.
+// into D_88904190[0x135] before popping the state again.
 void func_88902624(s32 mode, u8 *pokemon, s8 level) {
     typedef struct { u8 bytes[0x136]; } ResourceRecord;
     u8 *record;

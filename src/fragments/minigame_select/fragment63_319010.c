@@ -296,7 +296,7 @@ extern void func_8002781C(u16, u8, void *);
 
 // Bounces the 8 records at arg0+0x40 (6 floats each: position, then velocity) off y = 0, playing
 // sound 0x8F01 when the rebound exceeds 5, and clamps x to -500..2700 and z to -1600..500 while
-// the word at ((u8 *)D_87E1EC88)+4 is below 60.
+// the word at D_87E1EC88+4 is below 60.
 void func_87E16894(void *arg0) {
     s32 i;
     f32 *p;

@@ -1015,7 +1015,7 @@ void func_8630271C(void) {
     if ((*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180)) != 4) {
         gSPDisplayList(D_800D0510++, D_80094E38);
 
-        /* Four 0x6F-byte tiles from the box index stored at ((u8 *)D_863075D8)+0x8FDC. */
+        /* Four 0x6F-byte tiles from the box index stored at D_863075D8+0x8FDC. */
         p = (u16 *)func_8004C990(0x1B2, D_863075D8->unk_8FDC);
         func_8004D1FC((u8 *)p);
         scale = 0.8f;

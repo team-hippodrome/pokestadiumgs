@@ -119,7 +119,7 @@ extern s32 D_800CDA34[];
 extern s32 func_80025D44(s32, s32);
 extern void func_80021ED8(s32);
 
-// Clock view of ((u8 *)D_88B05F60) + 0x1C used by func_88B003B0. unkC accumulates the frames
+// Clock view of D_88B05F60 + 0x1C used by func_88B003B0. unkC accumulates the frames
 // elapsed since the unk8 timestamp; every whole period of them advances unk5, which
 // carries into unk4 at 0x3C, unk3 at 0x3C and unk2 at 0x18, with unk2 wrapping at 7.
 // func_88C00AB0, whose asm is at asm/us/nonmatchings/fragments/41/fragment41_code/
