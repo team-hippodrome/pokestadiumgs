@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
 #include "641E0.h"
@@ -48,13 +49,15 @@ void func_87E1374C(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern s32 func_8004C990(s32, s32);
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E13848(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -120,7 +123,7 @@ void *func_87E13C94(u8 *arg0) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E13D18(s32 arg0, s32 arg1) {
     Func87E13D18Context *context;
     void *temp_v0;

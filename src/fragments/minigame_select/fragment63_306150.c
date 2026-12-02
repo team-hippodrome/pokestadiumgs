@@ -7,6 +7,7 @@
 #include "3D630.h"
 #include "3FBE0.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 s32 func_87E10E64(s32);
@@ -178,14 +179,14 @@ void func_87E02B60(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E02F40(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     void *temp_a0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         temp_a0 = *(void **)((u8 *)temp_v0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetTextureFilter(D_800D0510++, G_TF_BILERP);
@@ -219,14 +220,15 @@ void func_87E03020(void *arg0) {
     }
 }
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern void func_87E03020(void *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E030F0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     void *temp_s0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         temp_s0 = *(void **)((u8 *)temp_v0 + 0x20);
         func_87E03020(temp_s0);
         if (*(s32 *)((u8 *)temp_s0 + 4) != 0) {
@@ -403,14 +405,14 @@ void func_87E035E4(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E0375C(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Func87E0375CColor *temp_a0;
     void *temp_a1;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_a0 = *(Func87E0375CColor **)(context + 0x14);
+        context = D_8009491C;
+        temp_a0 = context->unk_000.unk_14;
         temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);

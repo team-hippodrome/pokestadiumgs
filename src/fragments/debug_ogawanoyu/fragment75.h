@@ -2,13 +2,14 @@
 #define _FRAGMENT75_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct { s32 w; } F75Arg4;
 
 /* Function prototypes */
 void func_8FA00380(void);
-s32 func_8FA004CC(s32 arg0, void *arg1);
-s32 func_8FA00534(s32 arg0, void *arg1);
+s32 func_8FA004CC(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_8FA00534(s32 arg0, SceneDirectionalLight *arg1);
 void func_8FA00694_padding(void);
 void func_8FA0069C(void);
 void func_8FA0071C(void);

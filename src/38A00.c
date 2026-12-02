@@ -1,5 +1,4 @@
 #include "229E0.h"
-#include "38A00.h"
 
 
 void GeoNode_Init(S1_GraphNode* arg0, u8 arg1) {
@@ -86,26 +85,26 @@ S1_unk_D_86002F34_alt1* GeoNode_CreateType4(S1_MemoryBlock* arg0, S1_unk_D_86002
     return arg1;
 }
 
-void *func_800380B8(S1_MainPoolState *arg0, s32 arg1, s16 arg2) {
+S1_GraphNode *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
     if (arg0 != NULL) {
-        arg1 = (s32)(u32)MainPool_AllocAligned(arg0, 0x18, 4);
+        arg1 = MainPool_AllocAligned(arg0, 0x18, 4);
     }
-    if (arg1 != 0) {
-        GeoNode_Init((S1_GraphNode *)arg1, 5U);
-        ((S1_GraphNode *)arg1)->unk_02 |= (arg2 & 7);
+    if (arg1 != NULL) {
+        GeoNode_Init(arg1, 5U);
+        arg1->unk_02 = arg1->unk_02 | (arg2 & 7);
     }
-    return (void *)arg1;
+    return arg1;
 }
 
-void *func_8003811C(S1_MainPoolState *arg0, s32 arg1, s16 arg2) {
+S1_GraphNode *func_8003811C(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2) {
     if (arg0 != NULL) {
-        arg1 = (s32)(u32)MainPool_AllocAligned(arg0, 0x18, 4);
+        arg1 = MainPool_AllocAligned(arg0, 0x18, 4);
     }
-    if (arg1 != 0) {
-        GeoNode_Init((S1_GraphNode *)arg1, 6);
-        ((S1_GraphNode *)arg1)->unk_02 |= (arg2 & 7);
+    if (arg1 != NULL) {
+        GeoNode_Init(arg1, 6);
+        arg1->unk_02 = arg1->unk_02 | (arg2 & 7);
     }
-    return (void *)arg1;
+    return arg1;
 }
 
 S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt16* arg1, u8 arg2, u8 arg3, u8 arg4) {
@@ -176,21 +175,21 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
     return light;
 }
 
-void func_80038390(void *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
+void func_80038390(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
     if (arg0 != NULL) {
-        ((SceneDirectionalLight *)arg0)->direction = *arg1;
-        ((SceneDirectionalLight *)arg0)->red = arg2;
-        ((SceneDirectionalLight *)arg0)->green = arg3;
-        ((SceneDirectionalLight *)arg0)->blue = arg4;
-        ((SceneDirectionalLight *)arg0)->overrideDirection = 1;
+        arg0->direction = *arg1;
+        arg0->red = arg2;
+        arg0->green = arg3;
+        arg0->blue = arg4;
+        arg0->overrideDirection = 1;
     }
 }
 
-void func_800383DC(void *arg0, s16 arg1, s16 arg2) {
+void func_800383DC(SceneDirectionalLight *arg0, s16 arg1, s16 arg2) {
     if (arg0 != NULL) {
-        ((SceneDirectionalLight *)arg0)->pitch = arg1;
-        ((SceneDirectionalLight *)arg0)->yaw = arg2;
-        ((SceneDirectionalLight *)arg0)->overrideDirection = 0;
+        arg0->pitch = arg1;
+        arg0->yaw = arg2;
+        arg0->overrideDirection = 0;
     }
 }
 
@@ -515,14 +514,14 @@ void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f
     arg0->unk_24.scale = 1.0f;
 }
 
-void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
+void func_80038E14(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
     f32 inv = (f32)(-1.0 / sqrtf((arg4 - arg1) * (arg4 - arg1) + (arg6 - arg3) * (arg6 - arg3)));
     f32 sx = (arg4 - arg1) * inv;
     f32 sz = (arg6 - arg3) * inv;
-    u8 *ptr = (u8 *)arg0 + 0x60;
-    Vec3f_SetComponentsDuplicate((void *)((u8 *)arg0 + 0xA8), arg1, arg2, arg3);
-    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x54), arg4, arg5, arg6);
-    Vec3f_SetComponentsDuplicate((void *)(ptr + 0x60), D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
+    S1_unk_D_86002F34_00C_060 *ptr = &arg0->unk_60;
+    Vec3f_SetComponentsDuplicate(&arg0->unk_60.eye, arg1, arg2, arg3);
+    Vec3f_SetComponentsDuplicate(&ptr->at, arg4, arg5, arg6);
+    Vec3f_SetComponentsDuplicate(&ptr->up, D_80087E50[arg7 >> 4] * sz, D_80088E50[arg7 >> 4], -D_80087E50[arg7 >> 4] * sx);
 }
 
 void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
@@ -544,40 +543,40 @@ void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8
     }
 }
 
-void func_80038F8C(void *arg0, void *arg1) {
-    void *temp_v0;
-    void *temp_v1;
+void func_80038F8C(S1_GraphNode *arg0, S1_GraphNode *arg1) {
+    S1_GraphNode *temp_v0;
+    S1_GraphNode *temp_v1;
 
     if ((arg0 != NULL) && (arg1 != NULL)) {
-        temp_v0 = (*(void **)((u8 *)(arg0) + (0xC)));
+        temp_v0 = arg0->unk_0C;
         if (temp_v0 == NULL) {
-            (*(void **)((u8 *)(arg0) + (0xC))) = arg1;
-            (*(void **)((u8 *)(arg1) + (4))) = arg1;
-            (*(void **)((u8 *)(arg1) + (8))) = arg1;
+            arg0->unk_0C = arg1;
+            arg1->unk_04 = arg1;
+            arg1->unk_08 = arg1;
             return;
         }
-        temp_v1 = (*(void **)((u8 *)(temp_v0) + (4)));
-        (*(void **)((u8 *)(arg1) + (8))) = temp_v0;
-        (*(void **)((u8 *)(arg1) + (4))) = temp_v1;
-        (*(void **)((u8 *)(temp_v0) + (4))) = arg1;
-        (*(void **)((u8 *)(temp_v1) + (8))) = arg1;
+        temp_v1 = temp_v0->unk_04;
+        arg1->unk_08 = temp_v0;
+        arg1->unk_04 = temp_v1;
+        temp_v0->unk_04 = arg1;
+        temp_v1->unk_08 = arg1;
     }
 }
 
-void GraphNode_RemoveChild(GraphNode38FD4 *root, GraphNodeLink *node) {
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
-    if (node == root->child) {
-        if (node == node->next) {
-            root->child = NULL;
+void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node) {
+    node->unk_04->unk_08 = node->unk_08;
+    node->unk_08->unk_04 = node->unk_04;
+    if (node == root->unk_0C) {
+        if (node == node->unk_08) {
+            root->unk_0C = NULL;
         } else {
-            root->child = node->next;
+            root->unk_0C = node->unk_08;
         }
     }
 }
 
-unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) {
-    unk_func_80039018 *var_v1 = arg0->unk_0C;
+S1_GraphNode *func_80039018(S1_GraphNode *arg0, s32 arg1) {
+    S1_GraphNode *var_v1 = arg0->unk_0C;
     s32 var_v0;
 
     if (var_v1 != NULL) {

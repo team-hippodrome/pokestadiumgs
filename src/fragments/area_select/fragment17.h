@@ -2,6 +2,7 @@
 #define _FRAGMENT17_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct Fragment17AnimKeys {
     /* 0x0 */ s16 unk_0;
@@ -297,10 +298,10 @@ void func_82206804(s32 arg0);
 void Fragment17_InitFadeState(void);
 s32 func_82206950(void);
 s32 func_82206B64(s32 arg0);
-s32 func_82206EB8(s32 mode, void *node);
-s32 func_822072D0(s32 mode, void *node);
-s32 func_82207414(s32 mode, void *node);
-s32 func_822075D0(s32 mode, void *node);
+s32 func_82206EB8(s32 mode, S1_unk_D_86002F58_004_000 *node);
+s32 func_822072D0(s32 mode, S1_GraphNode *node);
+s32 func_82207414(s32 mode, S1_unk_D_86002F58_004_000 *node);
+s32 func_822075D0(s32 mode, S1_GraphNode *node);
 void func_82208518(void);
 s32 func_822085EC(void);
 s32 func_82208678(void);
@@ -321,7 +322,7 @@ void func_82209E90(void);
 s32 func_82209EA8(void);
 s32 func_82209F50(void *arg0);
 s32 func_8220A098(void *arg0);
-s32 func_8220A154(s32 arg0, void *arg1);
+s32 func_8220A154(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_8220A5BC(s32 arg0, s32 arg1);
 s32 func_8220AA08(s32 arg0, s32 arg1);
 s32 func_8220AC38(void);

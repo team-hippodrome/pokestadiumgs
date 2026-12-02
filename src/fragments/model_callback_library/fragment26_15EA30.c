@@ -3,8 +3,12 @@
 #include "fragments/battle_engine/fragment79.h"
 #include "3E40.h"
 #include "3FBE0.h"
+#include "geo.h"
 
-
+extern u32 D_80128C00;
+extern u32 D_80128C30;
+extern u32 D_80128C34;
+extern u32 D_80128C38;
 u32 ParticleGfx_GetFrameDivisor(s32 arg0) {
     u32 ret = D_80128C00;
     switch (arg0) {
@@ -145,6 +149,7 @@ u8 func_810009C0(s32 count, u8 *times, u8 *values, u8 frame) {
     return (u8)(u32)total;
 }
 
+extern void *Util_Malloc(s32);
 
 u8 *func_81000E54(u8 *dest, ParticleSplineFive26 *settings, u32 frame) {
     u8 *times;
@@ -346,17 +351,16 @@ Gfx *func_81001F14(Gfx *gfx, ParticleTextureSettings26 *settings, s32 format, s3
     return gfx;
 }
 
-extern Func810033DCGlobalG2 *D_8009491C;
 
 void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selector) {
-    ParticleCombineContext26 *context;
+    S1_unk_D_86002F58_004_000 *context;
 
     gfx->words.w0 = ((((values->colorA0 & 15) << 20) | ((values->colorC0 & 31) << 15) |
                       ((values->alphaA0 & 7) << 12) | ((values->alphaC0 & 7) << 9) |
                       ((values->colorA1 & 15) << 5) | (values->colorC1 & 31)) & 0xFFFFFF) | 0xFC000000;
     if (mode == 1) {
-        context = (ParticleCombineContext26 *)D_8009491C;
-        if (context->kind == 0xDB && selector == 4) {
+        context = (S1_unk_D_86002F58_004_000 *)D_8009491C;
+        if (context->modelId == 0xDB && selector == 4) {
             gfx->words.w1 = _SHIFTL(values->colorB0, 28, 4) | _SHIFTL(values->colorD0, 15, 3) |
                             _SHIFTL(values->alphaB0, 12, 3) | _SHIFTL(values->alphaD0, 9, 3) |
                             _SHIFTL(values->colorB1, 24, 4) | _SHIFTL(values->alphaA1, 21, 3) |
@@ -364,7 +368,7 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                             _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
             return;
         }
-        if (context->opacity == 0xFF) {
+        if (context->materialAlpha == 0xFF) {
             gfx->words.w1 = _SHIFTL(values->colorB0, 28, 4) | _SHIFTL(values->colorD0, 15, 3) |
                             _SHIFTL(values->alphaB0, 12, 3) | _SHIFTL(values->alphaD0, 9, 3) |
                             _SHIFTL(values->colorB1, 24, 4) | _SHIFTL(7, 21, 3) | _SHIFTL(7, 18, 3) |
@@ -384,6 +388,7 @@ void func_810020E0(Gfx *gfx, ParticleCombineFields26 *values, s32 mode, u8 selec
                     _SHIFTL(values->alphaB1, 3, 3) | _SHIFTL(values->alphaD1, 0, 3);
 }
 
+extern s32 func_84100054(u8 *, s32);
 s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2) {
     s32 result = 0;
     Func810023ACRangeA *range = *(Func810023ACRangeA **)((u8 *)arg0 + 4);
@@ -405,9 +410,13 @@ s32 func_810023AC(Func810023ACRangeA *arg0, u8 *arg1, Func810023ACContextA *arg2
     return result;
 }
 
+typedef struct { u8 r; u8 g; u8 b; u8 a; } DispatchEnv26;
+
+
+
 
 s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8 selector) {
-    DispatchContext26 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Gfx *gfx;
     DispatchObject26 *object;
     DispatchLayer26 *secondary;
@@ -421,10 +430,10 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     gfx = (Gfx *)address;
     object = NULL;
     frame = 0;
-    if (explicitObject == NULL) { context = (DispatchContext26 *)D_8009491C; }
+    if (explicitObject == NULL) { context = (S1_unk_D_86002F58_004_000 *)D_8009491C; }
     if (mode == 0) {
         if (explicitObject != NULL) { object = (DispatchObject26 *)explicitObject; }
-        else { object = (DispatchObject26 *)context->object; }
+        else { object = (DispatchObject26 *)context->unk_000.unk_14; }
     }
     if (primary != NULL) {
         if (primary->color != NULL) {
@@ -436,10 +445,10 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                     if (mode == 2) {
                         gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
                     } else if (mode == 1) {
-                        gDPSetPrimColor(gfx++, 0, context->opacity, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
+                        gDPSetPrimColor(gfx++, 0, context->materialAlpha, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
                     } else if (object == NULL) {
-                        if (context->opacity < 255) {
-                            gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, context->opacity);
+                        if (context->materialAlpha < 255) {
+                            gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, context->materialAlpha);
                         } else {
                             gDPSetPrimColor(gfx++, 0, primary->color->prim->lod, primary->color->prim->r, primary->color->prim->g, primary->color->prim->b, primary->color->prim->a);
                         }
@@ -498,15 +507,15 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                     if (mode == 2) {
                         gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, prim->a);
                     } else if (mode == 1) {
-                        if (context->kind == 0xDB) {
-                            alpha = (context->opacity * prim->a) / 255;
+                        if (context->modelId == 0xDB) {
+                            alpha = (context->materialAlpha * prim->a) / 255;
                             gDPSetPrimColor(gfx++, 0, alpha, prim->r, prim->g, prim->b, alpha);
                         } else {
-                            gDPSetPrimColor(gfx++, 0, context->opacity, prim->r, prim->g, prim->b, prim->a);
+                            gDPSetPrimColor(gfx++, 0, context->materialAlpha, prim->r, prim->g, prim->b, prim->a);
                         }
                     } else if (object == NULL) {
-                        if (context->opacity < 255) {
-                            gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, context->opacity);
+                        if (context->materialAlpha < 255) {
+                            gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, context->materialAlpha);
                         } else {
                             gDPSetPrimColor(gfx++, 0, prim->lod, prim->r, prim->g, prim->b, prim->a);
                         }
@@ -529,10 +538,10 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
                 }
                 if (track->env != NULL) {
                     u8 envBuffer[4];
-                    Color_RGBA8 *env;
+                    DispatchEnv26 *env;
                     if (type == 0) { env = &track->env[index]; }
-                    else if (track->type == 1) { env = (Color_RGBA8 *)func_81000894(envBuffer, track, index); }
-                    else if (track->type == 2) { env = (Color_RGBA8 *)func_8100107C(envBuffer, (ParticleSplineColors26 *)track, index); }
+                    else if (track->type == 1) { env = (DispatchEnv26 *)func_81000894(envBuffer, track, index); }
+                    else if (track->type == 2) { env = (DispatchEnv26 *)func_8100107C(envBuffer, (ParticleSplineColors26 *)track, index); }
                     if (object == NULL) {
                         gDPSetEnvColor(gfx++, env->r, env->g, env->b, env->a);
                     } else if (func_84100054((u8 *)object, 8)) {
@@ -580,13 +589,13 @@ void func_8100338C(s32 arg0, Func8100338CStateK *state) {
     }
 }
 
-extern Func810033DCGlobalG2 *D_8009491C;
+
 void func_810033DC(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        Func810033DCGlobalG2 *global = D_8009491C;
+        S1_unk_D_86002F58_004_000 *global = D_8009491C;
         Func8100338CStateK *temp = state;
         void *value = temp->unk_14;
-        if (global->unk_1C == 0) {
+        if (global->textureMode == 0) {
             D_800D0510 = func_810024E0(D_800D0510, value, 1, 0, temp->unk_03);
         }
     }
@@ -620,7 +629,7 @@ void func_81003510(s32 arg0) {
 }
 void func_81003524(s32 arg0, s32 arg1) { if (arg0 == 5) { arg1 = arg1; } }
 
-extern ParticleMeshCopy26 *D_80094920;
+
 extern void *Gfx_AllocDisplayList(s32);
 void func_8100352C(s32 event, void *node)
 {
@@ -632,9 +641,9 @@ void func_8100352C(s32 event, void *node)
     ParticleCopyShort26 locals;
     ParticleVertex26 *allocated;
     src = (ParticleVertex26 *)D_8009491C;
-    locals.object = ((ParticleMeshContextCopy26 *)src)->object;
-    locals.source = (ParticleVertex26 *)D_80094920->vertices;
-    locals.count = D_80094920->count;
+    locals.object = (ParticleOpacityCopy26 *)((S1_unk_D_86002F58_004_000 *)src)->unk_000.unk_14;
+    locals.source = (ParticleVertex26 *)D_80094920->unk_20;
+    locals.count = D_80094920->unk_26;
     allocated = (ParticleVertex26 *)Gfx_AllocDisplayList(locals.count * 16);
     i = 0;
     if (locals.count > 0)
@@ -697,11 +706,13 @@ void func_81003750(u8 *arg0, s32 arg1) {}
 
 void func_8100375C(u8 *arg0, s32 arg1) {}
 
+extern f32 D_80128C58;
 extern u8 D_80128C5C[4];
 extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
-s32 func_81003768(s32 event, u8 *node) {
+extern void func_8003F498(s32, s32, s32, s32, u8);
+s32 func_81003768(s32 event, S1_unk_D_86002F58_004_000 *node) {
     if (event == 2) {
-        Vec3f_SetComponentsDuplicate(node + 0x30, D_80128C58, D_80128C58, D_80128C58);
+        Vec3f_SetComponentsDuplicate(&node->unk_030, D_80128C58, D_80128C58, D_80128C58);
         func_8003F498((s32)node, D_80128C5C[0], D_80128C5C[1], D_80128C5C[2], D_80128C5C[3]);
     }
     return 0;

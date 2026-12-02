@@ -46,10 +46,28 @@ typedef struct Result_8004B9E0 {
     s32 value;
 } Result_8004B9E0;
 
+typedef unsigned int S1_uintptr_t;
+
 typedef struct S1_MemoryBlock {
     /* 0x00 */ struct S1_MemoryBlock *next;
     /* 0x04 */ u32 size;
 } S1_MemoryBlock;
+
+struct S1_MainPoolBlock;
+typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock *, u32);
+typedef struct S1_MainPoolBlock {
+    struct S1_MainPoolBlock *prev;
+    struct S1_MainPoolBlock *next;
+    S1_AllocateFunc func;
+    s32 arg;
+} S1_MainPoolBlock;
+
+typedef struct S1_MainPoolState {
+    s32 freeSpace;
+    S1_MainPoolBlock *listHeadL;
+    S1_MainPoolBlock *listHeadR;
+    struct S1_MainPoolState *prev;
+} S1_MainPoolState;
 
 typedef struct S1_arg1_func_80019420 {
     /* 0x00 */ s8 unk_00;

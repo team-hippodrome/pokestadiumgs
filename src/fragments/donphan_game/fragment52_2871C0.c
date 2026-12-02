@@ -4,13 +4,13 @@
 #include "3280.h"
 #include "3A00.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 extern void func_87F05FB0(s32, s32, s32, s32, s32);
-extern s32 D_80094908;
-void func_86408D00(s32 arg0, s32 arg1) {
+void func_86408D00(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     if (arg0 == 2) {
-        func_87F05FB0(arg1 + 0x60, D_80094908 + 0x64, arg1 + 0x24, arg1 + 0x1E, arg1 + 0x30);
+        func_87F05FB0(&arg1->unk_060, D_80094908->unk_60.mtxf.mf, &arg1->unk_024, &arg1->unk_01E, &arg1->unk_030);
     }
 }
 
@@ -69,14 +69,13 @@ void func_86408D4C(void)
 /* mkdraft:func_86408D4C end */
 
 /* mkdraft:func_86408F84 begin */
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 extern u8 D_864095D0[];
 
 
 void func_86408F84(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     u8 *state;
     u8 *node;
     u8 *prim;
@@ -84,7 +83,7 @@ void func_86408F84(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         context = D_8009491C;
-        state = *(u8 **)(context + 0x14);
+        state = context->unk_000.unk_14;
         if (*(s32 *)(state + 4) & 0x10000000) {
             node = *(u8 **)(*(u8 **)(state + 0xC) + 0x20);
             prim = D_864095D0 + (*(s32 *)node << 3);
@@ -94,11 +93,11 @@ void func_86408F84(s32 arg0, s32 arg1) {
             gDPSetCombine(D_800D0510++, 0x30D3FF, 0x5FFEFE38);
             // Both palette colors take their opacity from the context.
             gDPSetColor(D_800D0510++, G_SETPRIMCOLOR,
-                (_SHIFTL(context[0x1D], 0, 8) |
+                (_SHIFTL(context->materialAlpha, 0, 8) |
                  ((_SHIFTL(prim[1], 16, 8) | _SHIFTL(prim[2], 8, 8)) |
                   _SHIFTL(prim[0], 24, 8))));
             gDPSetColor(D_800D0510++, G_SETENVCOLOR,
-                (_SHIFTL(context[0x1D], 0, 8) |
+                (_SHIFTL(context->materialAlpha, 0, 8) |
                  ((_SHIFTL(env[1], 16, 8) | _SHIFTL(env[2], 8, 8)) |
                   _SHIFTL(env[0], 24, 8))));
             gSPSegment(D_800D0510++, 15, func_8004CA60(func_8004C990(384, 0)));

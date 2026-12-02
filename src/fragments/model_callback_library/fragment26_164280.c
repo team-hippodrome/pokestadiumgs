@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment26.h"
 #include "6E850.h"
+#include "geo.h"
 
 
 #define Func810059D0_LoadTextureBlock(pkt, timg) { \
@@ -21,8 +22,9 @@ Gfx *DisplayList_BuildAnimatedModelTexture(Gfx *gfx, DisplayListAddresses26 *add
     return gfx;
 }
 
-typedef struct { u8 pad[0x14]; DisplayListAddresses26 *addresses; Gfx *gfx; } AnimatedModelTextureState26;
-extern u8 *D_8009491C; extern u16 D_80094904; extern void *func_8003F54C(void *); extern u32 Gfx_AllocDisplayList(s32);
+typedef struct { u8 pad[0x14]; u8 *addresses; } Func810059D0Addresses;
+typedef struct { u8 pad[0x14]; Func810059D0Addresses *addresses; Gfx *gfx; } AnimatedModelTextureState26;
+extern void *func_8003F54C(void *); extern u32 Gfx_AllocDisplayList(s32);
 void func_81005AC0(s32 phase, AnimatedModelTextureState26 *state) {
     Gfx *gfx;
     DisplayListAddresses26 *addresses;

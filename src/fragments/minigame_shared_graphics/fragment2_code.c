@@ -5,7 +5,7 @@
 #include "3280.h"
 #include "3A00.h"
 #include "4CC20.h"
-
+#include "geo.h"
 // Defined here (pinned at 0x81900820 by datamig_bss.ld) so as1 can fold the
 // shared `lui $at` for stores to its fields, as in func_81900020.
 static Fragment2State D_81900820;
@@ -139,7 +139,6 @@ void func_8190037C(s32 arg0) {
 // The env color reuses primAlpha because the table has no separate env alpha.
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern Fragment2Color D_81900784[];
 extern void func_8003CD84(void);
 

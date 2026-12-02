@@ -1,74 +1,74 @@
 #include "global.h"
 #include "fragment79.h"
 #include "40600.h"
+#include "geo.h"
 
 
 extern unk_D_841833E0 D_841833E0[];
 extern unk_D_84190218 D_84190218;
-extern void *D_80094908;
-extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
 // Same code as func_82905830 in fragment67_3422F0.c, on this file's tables: copies the
 // first color (bytes 0-2) of the 12-byte D_841833E0 row D_84190208 into node bytes
 // 0x18-0x1A, scaled by the first tint in D_84190218 unless that tint is white, and
 // offsets the angles from func_80037120 into node halfwords 0x1C/0x1E.
 //@src/fragments/67/fragment67_3422F0.c
-s32 func_84109BC0(s32 arg0, u8 *arg1) {
+s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0, pad1, pad2; // FAKE: unused locals that set the frame size; diff score 27 without them.
     s16 sp30;
     s16 sp2E;
     s16 sp2C;
 
     if (arg0 == 0) {
-        arg1[0x18] = D_841833E0[D_84190208].unk_00[0];
-        arg1[0x19] = D_841833E0[D_84190208].unk_00[1];
-        arg1[0x1A] = D_841833E0[D_84190208].unk_00[2];
+        arg1->color.r = D_841833E0[D_84190208].unk_00[0];
+        arg1->color.g = D_841833E0[D_84190208].unk_00[1];
+        arg1->color.b = D_841833E0[D_84190208].unk_00[2];
     }
     if (arg0 == 2) {
         // FAKE: the white test reads the tint through pointer arithmetic on tints; diff score 20 without it.
         if ((D_84190218.tints->r & D_84190218.tints->g & D_84190218.tints->b) == 0xFF) {
-            arg1[0x18] = D_841833E0[D_84190208].unk_00[0];
-            arg1[0x19] = D_841833E0[D_84190208].unk_00[1];
-            arg1[0x1A] = D_841833E0[D_84190208].unk_00[2];
+            arg1->color.r = D_841833E0[D_84190208].unk_00[0];
+            arg1->color.g = D_841833E0[D_84190208].unk_00[1];
+            arg1->color.b = D_841833E0[D_84190208].unk_00[2];
         } else {
-            arg1[0x18] = (D_84190218.tints[0].r * D_841833E0[D_84190208].unk_00[0]) / 255;
-            arg1[0x19] = (D_84190218.tints[0].g * D_841833E0[D_84190208].unk_00[1]) / 255;
-            arg1[0x1A] = (D_84190218.tints[0].b * D_841833E0[D_84190208].unk_00[2]) / 255;
+            arg1->color.r = (D_84190218.tints[0].r * D_841833E0[D_84190208].unk_00[0]) / 255;
+            arg1->color.g = (D_84190218.tints[0].g * D_841833E0[D_84190208].unk_00[1]) / 255;
+            arg1->color.b = (D_84190218.tints[0].b * D_841833E0[D_84190208].unk_00[2]) / 255;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = sp2E + 0x2000;
-        *(s16 *)(arg1 + 0x1E) = sp2C - 0x2000;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = sp2E + 0x2000;
+        arg1->yaw = sp2C - 0x2000;
     }
     return 0;
 }
 
 // Same code as func_84109BC0 for the second color (row bytes 4-6) and the second tint;
 // the halfword at 0x1C is -0x2000 minus the angle and the one at 0x1E adds 24576.
-s32 func_84109E18(s32 arg0, u8 *arg1) {
+s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0, pad1, pad2; // FAKE: unused locals that set the frame size; diff score 27 without them.
     s16 sp30;
     s16 sp2E;
     s16 sp2C;
 
     if (arg0 == 0) {
-        arg1[0x18] = D_841833E0[D_84190208].unk_00[4];
-        arg1[0x19] = D_841833E0[D_84190208].unk_00[5];
-        arg1[0x1A] = D_841833E0[D_84190208].unk_00[6];
+        arg1->color.r = D_841833E0[D_84190208].unk_00[4];
+        arg1->color.g = D_841833E0[D_84190208].unk_00[5];
+        arg1->color.b = D_841833E0[D_84190208].unk_00[6];
     }
     if (arg0 == 2) {
         // FAKE: the white test reads the tint through pointer arithmetic on tints; diff score 20 without it.
         if (((D_84190218.tints + 1)->r & (D_84190218.tints + 1)->g & (D_84190218.tints + 1)->b) == 0xFF) {
-            arg1[0x18] = D_841833E0[D_84190208].unk_00[4];
-            arg1[0x19] = D_841833E0[D_84190208].unk_00[5];
-            arg1[0x1A] = D_841833E0[D_84190208].unk_00[6];
+            arg1->color.r = D_841833E0[D_84190208].unk_00[4];
+            arg1->color.g = D_841833E0[D_84190208].unk_00[5];
+            arg1->color.b = D_841833E0[D_84190208].unk_00[6];
         } else {
-            arg1[0x18] = (D_84190218.tints[1].r * D_841833E0[D_84190208].unk_00[4]) / 255;
-            arg1[0x19] = (D_84190218.tints[1].g * D_841833E0[D_84190208].unk_00[5]) / 255;
-            arg1[0x1A] = (D_84190218.tints[1].b * D_841833E0[D_84190208].unk_00[6]) / 255;
+            arg1->color.r = (D_84190218.tints[1].r * D_841833E0[D_84190208].unk_00[4]) / 255;
+            arg1->color.g = (D_84190218.tints[1].g * D_841833E0[D_84190208].unk_00[5]) / 255;
+            arg1->color.b = (D_84190218.tints[1].b * D_841833E0[D_84190208].unk_00[6]) / 255;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = -0x2000 - sp2E;
-        *(s16 *)(arg1 + 0x1E) = sp2C + 24576;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = -0x2000 - sp2E;
+        arg1->yaw = sp2C + 24576;
     }
     return 0;
 }
@@ -100,19 +100,18 @@ s32 func_8410A274(u8 *arg0, s32 arg1) {
     return 0;
 }
 
-extern u8 *D_80094910;
 s32 func_8410A284(s32 arg0, s32 arg1) {
-    u8 *ptr = D_80094910;
+    S1_unk_D_86002F34_alt1 *ptr = D_80094910;
     if (arg0 == 2) {
-        *(s16 *)(ptr + 0x18) = 3;
+        ptr->unk_18 = 3;
     }
     return 0;
 }
 
 s32 func_8410A2A8(s32 arg0, s32 arg1) {
-    u8 *ptr = D_80094910;
+    S1_unk_D_86002F34_alt1 *ptr = D_80094910;
     if (arg0 == 2) {
-        *(s16 *)(ptr + 0x18) = 0;
+        ptr->unk_18 = 0;
     }
     return 0;
 }

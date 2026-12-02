@@ -2,6 +2,7 @@
 #define _FRAGMENT34_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct Item88500020 {
     s32 words[0x16];
@@ -145,7 +146,7 @@ void func_88501570(void);
 void func_88501AE8(void);
 void func_88503644(void);
 void func_885037EC(void);
-s32 func_885045B0(s32 mode, void *arg1);
+s32 func_885045B0(s32 mode, S1_GraphNode *arg1);
 void func_88504704(void);
 s16 func_885047B4(u8 *arg0);
 void func_88504828(void);

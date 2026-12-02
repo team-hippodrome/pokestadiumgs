@@ -2,6 +2,7 @@
 #define _FRAGMENT79_H_
 
 #include "global.h"
+#include "geo.h"
 #include "color_adjustment.h"
 
 typedef struct Func8410056CParticleS8 {
@@ -816,7 +817,7 @@ s32 BattleAnim_IsModelAnimComplete(u8 *arg0);
 void func_84104A00(u8 *arg0);
 u8 * func_84104F54(u8 *arg0);
 s32 func_84104FB0(u8 *arg0);
-void func_841050E4(s32 arg0, u8 *arg1);
+void func_841050E4(s32 arg0, S1_GraphNode *arg1);
 void func_84105120(void);
 void func_841052AC(void);
 void func_8410545C(void);
@@ -902,8 +903,8 @@ void func_84109780(void *position);
 s32 func_841097E4(s32 arg0);
 void func_84109A18(u8 *arg0, Vec3f *pos);
 void func_84109B9C(u8 *arg0);
-s32 func_84109BC0(s32 arg0, u8 *arg1);
-s32 func_84109E18(s32 arg0, u8 *arg1);
+s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_8410A074(s32 arg0, u8 *node);
 s32 func_8410A274(u8 *arg0, s32 arg1);
 s32 func_8410A284(s32 arg0, s32 arg1);
@@ -911,7 +912,7 @@ s32 func_8410A2A8(s32 arg0, s32 arg1);
 void func_8410A444(void);
 void func_8410A600(void);
 void func_8410A6A4(void);
-s32 func_8410A9D4(s32 arg0, u8 *arg1);
+s32 func_8410A9D4(s32 arg0, S1_GraphNode *arg1);
 void func_8410A9D4_tail_void(void);
 s32 func_8410AE34(s32 arg0, s32 arg1);
 void func_8410AF1C(void);

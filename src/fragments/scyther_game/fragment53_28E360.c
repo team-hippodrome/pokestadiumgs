@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "fragment53.h"
 #include "27590.h"
@@ -17,6 +18,11 @@
 #include "36300.h"
 #include "audio_cue_dispatch.h"
 
+extern S1_unk_D_86002F58_004_000 D_8650DB80[];
+extern S1_unk_D_86002F58_004_000 D_8650E6E4[];
+extern S1_unk_D_86002F58_004_000 D_8650EC60[];
+extern S1_unk_D_86002F58_004_000 D_8650F7A0[];
+
 
 extern struct Fragment53ActorState D_86511698[];
 extern struct Fragment53Model D_8650E120[];
@@ -24,7 +30,10 @@ extern struct Fragment53Model D_8650E120[];
 extern struct Fragment53ActorState D_86511698[];
 
 
-void func_86504EB0(s32 arg0, void *arg1) {
+
+
+
+void func_86504EB0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 pad[6]; // FAKE: unused; 24 bytes set the 0x20 stack frame. diff score 10 without it.
     f32 *temp_a1;
     f32 temp_ft2;
@@ -41,7 +50,7 @@ void func_86504EB0(s32 arg0, void *arg1) {
     struct Fragment53ActorState *temp_a0;
     u8 *temp_v1;
 
-    temp_v0 = *(s32 *)((u8 *)arg1 + 0x14);
+    temp_v0 = ((s32)arg1->unk_000.unk_14);
     switch (arg0) {
     case 0:
         temp_v1 = (u8 *)D_865105B0 + temp_v0 * 0x2D0;
@@ -95,7 +104,9 @@ void func_86504EB0(s32 arg0, void *arg1) {
 
 s32 D_8650D1B0 = 0;
 extern Ctrl5E0 D_8650C5E0;
-extern u8 D_8650F200[];
+extern s32 D_8650C4CC;
+extern u8 D_865110F0[];
+extern S1_unk_D_86002F58_004_000 D_8650F200[];
 extern void func_80021ED8(s32);
 
 /* Records are 0x168 bytes (Fragment53Model); the actor-pair records at
@@ -213,32 +224,30 @@ s32 func_86505858(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 func_865058CC(s32 arg0, void *arg1) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_865058CC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(sp26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(sp26 + 0x2000);
+        arg1->yaw = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 func_86505934(s32 arg0, void *arg1) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_86505934(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -354,9 +363,10 @@ typedef struct F53Obj {
 } F53Obj;
 #define OBJ(sym) (*(F53Obj (*)[])(sym))
 #define OBJ2(sym) (*(F53Obj (*)[][2])(sym))
-extern u8 D_86510010[];
+extern S1_unk_D_86002F58_004_000 D_86510010[];
 extern struct Fragment53Model D_8650E6C0[];
-extern u8 D_8650F200[];
+extern S1_unk_D_86002F58_004_000 D_8650F200[];
+extern u8 D_865110F0[];
 extern F53Obj D_8650FD40;
 extern u8 D_87F15B70[];
 extern void func_80037E9C(s32, void *);
@@ -371,7 +381,7 @@ extern void func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
 extern void func_80037E3C(void *, void *, s32);
 extern void func_86502958(void);
-extern void func_86503B98(s32, void *);
+extern void func_86503B98(s32, S1_unk_D_86002F58_004_000 *);
 extern void func_8650455C(s32, void *);
 extern void func_86504740(s32, void *);
 
@@ -987,6 +997,8 @@ void Fragment53_DrawSceneFrame(void) {
 }
 
 extern struct Fragment53Model D_8650E6C0[];
+extern s32 D_8650DB28[];
+extern u8 D_865118F8[];
 extern void func_8003F114(void *, s32, s32, s32);
 extern void func_8003F3BC(void *, s32);
 extern void func_87F06430(void *, s32);
@@ -1002,7 +1014,7 @@ void Fragment53_InitActorModels(void) {
         ModelAnim_SetFrame((u8 *)&D_8650E6C0[index], (s16)(guRandom() % 15 + 15));
         ModelAnim_SetEventFrame((u8 *)&D_8650E6C0[index], 0);
         func_8003F3BC((u8 *)&D_8650E6C0[index], 0);
-        func_87F06430(D_8650E6E4 + index * 0x168, index);
+        func_87F06430(&D_8650E6E4[index], index);
         *(f32 *)((u8 *)&D_8650E6C0[index] + 0x38) = 0.095f;
         *(f32 *)((u8 *)&D_8650E6C0[index] + 0x34) = 0.095f;
         *(f32 *)((u8 *)&D_8650E6C0[index] + 0x30) = 0.095f;
@@ -1010,11 +1022,11 @@ void Fragment53_InitActorModels(void) {
         *(s16 *)((u8 *)&D_8650E6C0[index] + 0x1E) = 0;
         D_86511698[index].animation = 0;
         D_86511698[index].pending = 0;
-        func_8003F1DC(D_8650EC60 + index * 0x168);
+        func_8003F1DC(&D_8650EC60[index]);
         func_8003F1DC((u8 *)&D_8650E120[index]);
         *(s16 *)((u8 *)&D_8650E6C0[index] + 0x20) = 0;
-        func_8003F1DC(D_8650DB80 + index * 0x168);
-        func_8003F1DC(D_8650F7A0 + index * 0x168);
+        func_8003F1DC(&D_8650DB80[index]);
+        func_8003F1DC(&D_8650F7A0[index]);
     }
     func_819006A0(*(void **)D_865118F8);
     Fragment53_InitActorStateAndOrder();
@@ -1156,13 +1168,13 @@ s32 Fragment53_UpdateStartState(void) {
         func_80027774(0x1B06, 140);
         *(s32 *)((u8 *)&D_8650C5E0 + 0x38) = 1;
         for (i = 0; i < 4; i++) {
-            func_8003F114(D_8650DB80 + i * 0x168, 0, -1, D_8650DB40[i]);
-            func_8003F114(D_8650F7A0 + i * 0x168, 0, -1, D_8650DB70[0]);
+            func_8003F114(&D_8650DB80[i], 0, -1, D_8650DB40[i]);
+            func_8003F114(&D_8650F7A0[i], 0, -1, D_8650DB70[0]);
         }
     }
 }
 
-extern u8 D_86510010[];
+extern S1_unk_D_86002F58_004_000 D_86510010[];
 extern void osSyncPrintf(const char *, ...);
 #define C5E0F(o) (*(f32 *)((u8 *)&D_8650C5E0 + (o)))
 #define C5E0I(o) (*(s32 *)((u8 *)&D_8650C5E0 + (o)))
@@ -1389,7 +1401,7 @@ void func_86509318(void)
       temp_s1 = (struct F53ModelF *)&D_8650E120[var_s2];
       if (((*((s32 *) (((u8 *) temp_s1) + 0x48))) >> 0x10) >= 0x3C)
       {
-        temp_s0 = (struct F53NodeF *)&D_8650EC60[var_s2 * 0x168];
+        temp_s0 = (struct F53NodeF *)&D_8650EC60[var_s2];
         if (((*((s32 *) (((u8 *) temp_s1) + 0x48))) >> 0x10) == 0x3C)
         {
           func_8003F114((u8 *) temp_s0, 0, -1, D_8650DB7C);
@@ -1399,7 +1411,7 @@ void func_86509318(void)
              can move the three model loads ahead of the three zero stores in the
              block below. Reusing temp_s0 here leaves the pointer unclassified and
              the loads stay under the stores. */
-          *((u8 *) (((u8 *) &D_8650EC60[var_s2 * 0x168]) + 0x1D)) = 0;
+          *((u8 *) (((u8 *) &D_8650EC60[var_s2]) + 0x1D)) = 0;
           dy = *sc;
           zero = dy;
         }
@@ -1456,7 +1468,21 @@ void func_86509480(void) {
     }
 }
 
-extern u8 D_8650F200[];
+extern s32 D_8650C494;
+extern f32 D_8650C508;
+extern f32 D_8650D12C;
+extern f32 D_86511690;
+extern f32 D_8650C4B8;
+extern s32 D_8650C4AC;
+extern s32 D_8650C4B0;
+extern s32 D_8650C4C8;
+extern s32 D_8650DB38[];
+extern s32 D_8650DB40[];
+extern u8 D_865110F0[];
+extern u8 D_865118F8[];
+extern S1_unk_D_86002F58_004_000 D_8650F200[];
+extern u8 D_865105B0[];
+extern f32 D_865119A0[];
 extern s32 D_865116A0, D_865116A4, D_865116A8;
 extern s32 D_86511718, D_86511738, D_8651173C, D_86511740;
 extern s32 D_865117B0, D_865117D0, D_865117D4, D_865117D8;
@@ -1621,20 +1647,20 @@ void func_8650952C(void) {
             D_865119A0[i] = 0.0f;
             r = func_8003570C() % 11;
             if (r >= 6) {
-                *(s16 *)(D_8650F200 + i * 0x168 + 0x1E) = (r * 256) / 2;
+                D_8650F200[i].unk_01E.x = (r * 256) / 2;
             } else {
-                *(s16 *)(D_8650F200 + i * 0x168 + 0x1E) = (r * -256) / 2;
+                D_8650F200[i].unk_01E.x = (r * -256) / 2;
             }
             if ((r & 1) == 0) {
-                *(s16 *)(D_8650F200 + i * 0x168 + 0x22) = r * 32;
+                D_8650F200[i].unk_01E.z = r * 32;
             } else {
-                *(s16 *)(D_8650F200 + i * 0x168 + 0x22) = r * -32;
+                D_8650F200[i].unk_01E.z = r * -32;
             }
             *(f32 *)(D_865105B0 + i * 0x2D0 + 0x18C) = *(f32 *)((u8 *)&D_8650E120[i] + 0x24);
             *(f32 *)(D_865105B0 + i * 0x2D0 + 0x194) = 40.0f;
-            *(f32 *)(D_865105B0 + i * 0x2D0 + 0x198) = *(f32 *)(D_8650F200 + i * 0x168 + 0x30);
-            *(f32 *)(D_865105B0 + i * 0x2D0 + 0x19C) = *(f32 *)(D_8650F200 + i * 0x168 + 0x34);
-            *(f32 *)(D_865105B0 + i * 0x2D0 + 0x1A0) = *(f32 *)(D_8650F200 + i * 0x168 + 0x38);
+            *(f32 *)(D_865105B0 + i * 0x2D0 + 0x198) = D_8650F200[i].unk_030.x;
+            *(f32 *)(D_865105B0 + i * 0x2D0 + 0x19C) = D_8650F200[i].unk_030.y;
+            *(f32 *)(D_865105B0 + i * 0x2D0 + 0x1A0) = D_8650F200[i].unk_030.z;
             *(s32 *)((u8 *)&D_86511698[i] + 0x34) = 0;
             *(s32 *)((u8 *)&D_86511698[i] + 0x30) = 0;
             *(s16 *)(D_865105B0 + i * 0x2D0 + 0x18A) = 0;
@@ -1646,8 +1672,8 @@ void func_8650952C(void) {
                 *(s32 *)((u8 *)&D_86511698[i] + 0x18) += *(s32 *)((u8 *)&D_86511698[i] + 8);
             }
             if (D_8650C5E0.f00 != D_8650C4B0) {
-                func_8003F114(D_8650DB80 + i * 0x168, 0, -1, D_8650DB40[i]);
-                func_8003F114(D_8650F7A0 + i * 0x168, 0, -1, D_8650DB70[0]);
+                func_8003F114(&D_8650DB80[i], 0, -1, D_8650DB40[i]);
+                func_8003F114(&D_8650F7A0[i], 0, -1, D_8650DB70[0]);
             }
         }
         func_86502720();

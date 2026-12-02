@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "fragment58.h"
 #include "3FBE0.h"
@@ -199,8 +200,8 @@ s32 func_834006A8(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern u8 *D_80094908;
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
+extern Fragment58State188 D_83404188;
 s32 func_83400A64(s32 arg0, u8 *arg1) {
     s32 i;
     u8 *dst = arg1;
@@ -215,7 +216,7 @@ s32 func_83400A64(s32 arg0, u8 *arg1) {
             if (++i == 3) break;
         }
         dst[0x1B] = D_83404188.colorA[3];
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &distance, &angleX, &angleY);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = angleX + 0x2000;
         *(s16 *)(dst + 0x1E) = angleY;
     }
@@ -236,7 +237,7 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
             if (++i == 3) break;
         }
         dst[0x1B] = D_83404188.colorB[3];
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &distance, &angleX, &angleY);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = -0x2000 - angleX;
         *(s16 *)(dst + 0x1E) = angleY;
     }
@@ -1119,7 +1120,9 @@ void func_83402C80(void) {
     GeoRender_FindAnchorPosition(&D_83404250, 0x64, &D_834041D4);
 }
 
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern f32 D_83404274[3];
+extern f32 D_83403D80[3];
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 extern void Camera_ComputeEyeFromAngles(void *, void *, f32, s16, s16);
 void func_83402D00(void) {
     f32 position[3];

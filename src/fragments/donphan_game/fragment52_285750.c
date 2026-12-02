@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "fragment52.h"
 #include "dp_intro.h"
 #include "fragments/minigame_shared_library/fragment64.h"
@@ -40,7 +41,6 @@ void func_86407330(f32 a, f32 b, f32 c, f32 d, f32 e, f32 g) {
 /* mkdraft:func_86407330 end */
 
 extern f32 D_80088E50[];
-extern u16 D_80094904;
 
 // Mode 2 advances once per frame; all modes apply the two camera triplets.
 s32 func_864073B0(s32 arg0, void *arg1) {

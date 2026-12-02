@@ -13,7 +13,6 @@ struct S1_UnkStruct80000E80 {
     s32 unk28;
 };
 
-typedef unsigned int S1_uintptr_t;
 
 typedef struct { u8 unk0; u8 filler[0x18]; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; } Req;
 

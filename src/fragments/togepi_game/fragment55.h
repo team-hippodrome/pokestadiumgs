@@ -2,6 +2,7 @@
 #define _FRAGMENT55_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct {
     s32 mode;
@@ -125,7 +126,7 @@ void func_86700318(s32 arg0, s32 arg1);
 void func_86700418(s32 arg0, s32 arg1);
 void func_86700588(s32 arg0, s32 arg1);
 void func_867006C4(s32 arg0, s32 arg1);
-void func_867007B4(s32 arg0, u8 *arg1);
+void func_867007B4(s32 arg0, S1_GraphNode *arg1);
 void func_86701224_padding(void);
 void func_8670211C(void);
 void func_867035A8(void);
@@ -133,7 +134,7 @@ void func_86703DF4_padding(void);
 void func_86703F9C(void);
 void Stage55_UpdateModelFade(s32 arg0);
 s32 func_8670675C(s32 arg0, s32 arg1);
-s32 GeoCallback_OrientToCamera(s32 arg0, void *arg1);
+s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1);
 void func_867068DC(void);
 void D_867068E4(void);
 void func_86706A30(void);

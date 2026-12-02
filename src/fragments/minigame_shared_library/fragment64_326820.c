@@ -4,6 +4,7 @@
 #include "38A00.h"
 #include "3A00.h"
 #include "3280.h"
+#include "geo.h"
 
 
 extern void *func_80040E80(void *, void *);
@@ -26,15 +27,14 @@ void func_87F03BB0(u8 *arg0, s32 arg1) {
     }
 }
 
-extern u16 D_80094904;
-extern void *D_80094908;
 extern void func_87F026E8(void *, u8 *);
-s32 func_87F03D9C(s32 arg0, u8 *arg1) {
+extern void func_87F05FB0(f32 [4][4], f32 [4][4], f32 *, u16 *, void *);
+s32 func_87F03D9C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *object;
     f32 *scale;
     u8 *record;
 
-    object = *(u8 **)(arg1 + 20);
+    object = arg1->unk_000.unk_14;
     record = *(u8 **)(object + 32);
     if (D_80094904 != *(u16 *)(record + 14) && arg0 == 2) {
         *(s32 *)(object + 28) += 1;
@@ -51,7 +51,7 @@ s32 func_87F03D9C(s32 arg0, u8 *arg1) {
             scale[1] *= *(f32 *)(record + 24);
             scale[2] *= *(f32 *)(record + 24);
             func_87F05FB0((f32 (*)[4])(object + 132),
-                          (f32 (*)[4])((u8 *)D_80094908 + 100),
+                          (f32 (*)[4])(D_80094908->unk_60.mtxf.mf),
                           (f32 *)(object + 72), (u16 *)(object + 66), scale);
         }
     }
@@ -77,6 +77,7 @@ void func_87F03EDC(u8 *arg0, u8 *arg1) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void *func_8003F114(void *, s32, s32, s32);
+extern s32 func_87F03D9C(s32, S1_unk_D_86002F58_004_000 *);
 
 u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     u8 *obj;
@@ -108,14 +109,13 @@ u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s3
 /* mkdraft:func_87F04018 begin */
 
 
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 
 
 void func_87F04018(s32 arg0, s32 arg1) {
     // Declaration order fixes IDO's stack slots: scale spills to 0x18(sp) and state to 0x24(sp).
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *node;
     unk_func_87F04018 *state;
     s32 index;
@@ -124,7 +124,7 @@ void func_87F04018(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         context = D_8009491C;
-        node = *(void **)((u8 *)context + 20);
+        node = context->unk_000.unk_14;
         state = *(unk_func_87F04018 **)((u8 *)node + 32);
         scale = 2.0f * (1.0f - (f32)(*(s32 *)((u8 *)node + 28)) / (f32)state->unk_04);
         if (scale > 1.0f) {

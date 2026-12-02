@@ -5,6 +5,7 @@
 #include "3A00.h"
 #include "40600.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 extern void *D_87F119DC;
@@ -29,17 +30,16 @@ void func_87E12120(void) {
 
 extern Gfx *D_800D0510;
 
-extern void *D_8009491C;
 
 
 extern void func_8003CD84(void);
 
 void func_87E121AC(s32 arg0, s32 arg1) {
-    u8 *var_v0;
+    S1_unk_D_86002F58_004_000 *var_v0;
     u8 *var_a3;
     if (arg0 == 5) {
         var_v0 = D_8009491C;
-        var_a3 = *(u8 **)(var_v0 + 20);
+        var_a3 = var_v0->unk_000.unk_14;
         {
             volatile Gfx *pipe = D_800D0510++;
             pipe->words.w1 = 0;
@@ -62,11 +62,7 @@ void func_87E121AC(s32 arg0, s32 arg1) {
             break;
         case 4: case 5: case 6: case 7:
             gDPSetCombine(D_800D0510++, 0x50FFFF, 0xFFFFF238);
-            {
-                Gfx *env = D_800D0510++;
-                env->words.w0 = 0xFB000000;
-                env->words.w1 = (_SHIFTL(var_v0[63], 0, 8) | (_SHIFTL(var_v0[62], 8, 8) | (_SHIFTL(var_v0[61], 16, 8) | _SHIFTL(var_v0[60], 24, 8))));
-            }
+            gDPSetEnvColor(D_800D0510++, var_v0->unk_03C.r, var_v0->unk_03C.g, var_v0->unk_03C.b, var_v0->unk_03C.a);
             break;
         }
         gSPSegment(D_800D0510++, 15, func_8004CA60(*(void **)(var_a3 + 4)));

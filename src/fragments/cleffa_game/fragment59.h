@@ -2,6 +2,7 @@
 #define _FRAGMENT59_H_
 
 #include "global.h"
+#include "geo.h"
 
 
 typedef struct unk_D_8691A448_entry {
@@ -101,8 +102,8 @@ typedef struct { s32 unk_00[7]; } unk_D_8690EF78_type;
 
 /* Function prototypes */
 s32 GeoCallback_InitCamera(s32 arg0, void *arg1);
-s32 func_869000D0(s32 arg0, void *arg1);
-s32 func_86900138(s32 arg0, void *arg1);
+s32 func_869000D0(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_86900138(s32 arg0, SceneDirectionalLight *arg1);
 void func_86900138_padding(void);
 void func_869001AC(void);
 void func_869003C8(void);
@@ -143,7 +144,7 @@ void func_8690DF90(s32 arg0, s32 arg1);
 
 
 s32 func_869004AC(s32 arg0, u8 *arg1);
-s32 func_86900698(s32 arg0, u8 *arg1);
+s32 func_86900698(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_869015F0(s32 arg0);
 s32 func_869053B4(s32 arg0);
 void func_8690AD3C(s32 arg0);

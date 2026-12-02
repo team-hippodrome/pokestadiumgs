@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment51.h"
 #include "3FBE0.h"
+#include "geo.h"
 
 
 /* mkdraft:func_86303F50 begin */
 extern Gfx *D_800D0510;
-extern u8 *D_8009491C;
 extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
@@ -13,7 +13,7 @@ extern void func_8003CD84(void);
 
 
 void func_86303F50(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
 
     if (arg0 == 5) {
         context = D_8009491C;
@@ -24,17 +24,8 @@ void func_86303F50(s32 arg0, s32 arg1) {
         gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0, &D_800D0510, context)));
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x309BFF, 0x5FFEFE38);
-        /* G_SETPRIMCOLOR, m = l = context[0x1D], RGBA = context[0xA0..0xA3].
-           IDO emits the terms of a left-associative | chain starting with the last
-           one listed, so the terms are written rotated by one (g, b, a, r) and the
-           stored word still packs as ((r << 24) | (g << 16) | (b << 8)) | a. */
-        { Gfx *_g = (Gfx *)(D_800D0510++);
-          _g->words.w0 = _SHIFTL(0xFA, 24, 8) | _SHIFTL(context[0x1D], 0, 8) | _SHIFTL(context[0x1D], 8, 8);
-          _g->words.w1 = _SHIFTL(context[0xA1], 16, 8) | _SHIFTL(context[0xA2], 8, 8) | _SHIFTL(context[0xA3], 0, 8) | _SHIFTL(context[0xA0], 24, 8); }
-        /* G_SETENVCOLOR, RGBA = 0x3C..0x3E and 0x1D; operand order as above. */
-        { Gfx *_g = (Gfx *)(D_800D0510++);
-          _g->words.w0 = _SHIFTL(0xFB, 24, 8);
-          _g->words.w1 = _SHIFTL(context[0x3D], 16, 8) | _SHIFTL(context[0x3E], 8, 8) | _SHIFTL(context[0x1D], 0, 8) | _SHIFTL(context[0x3C], 24, 8); }
+        gDPSetPrimColor(D_800D0510++, context->materialAlpha, context->materialAlpha, context->unk_0A0.r, context->unk_0A0.g, context->unk_0A0.b, context->unk_0A0.a);
+        gDPSetEnvColor(D_800D0510++, context->unk_03C.r, context->unk_03C.g, context->unk_03C.b, context->materialAlpha);
         gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
         func_8003CD84();
     }
@@ -43,7 +34,6 @@ void func_86303F50(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_863040C4 begin */
 extern Gfx *D_800D0510;
-extern u8 *D_8009491C;
 extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
@@ -51,21 +41,15 @@ extern void func_8003CD84(void);
 
 
 void func_863040C4(s32 arg0, s32 arg1) {
-    u8 *node;
+    S1_unk_D_86002F58_004_000 *node;
 
     if (arg0 == 5) {
         node = D_8009491C;
         gSPSegment(D_800D0510++, 0xF, func_8004CA60(func_8004C990(0x97, 0, &D_800D0510, node)));
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x371BFF, 0x5FFEFE38);
-        {
-            Gfx *_g = D_800D0510++;
-            _g->words.w0 = 0xFA000000 | node[0x1D] | (node[0x1D] << 8);
-            // FAKE: gDPSetPrimColor's w1 channels ORed green, blue, alpha, red;
-            // diff score 575 with the macro's red, green, blue, alpha order.
-            _g->words.w1 = _SHIFTL(node[0xA1], 16, 8) | _SHIFTL(node[0xA2], 8, 8) | _SHIFTL(node[0xA3], 0, 8) | _SHIFTL(node[0xA0], 24, 8);
-        }
-        gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, node[0x1D]);
+        gDPSetPrimColor(D_800D0510++, node->materialAlpha, node->materialAlpha, node->unk_0A0.r, node->unk_0A0.g, node->unk_0A0.b, node->unk_0A0.a);
+        gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, node->materialAlpha);
         gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
         func_8003CD84();
     }

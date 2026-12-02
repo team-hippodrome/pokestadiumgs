@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "fragment75.h"
 #include "47580.h"
 #include "8470.h"
@@ -14,6 +15,9 @@
 #include "3EA20.h"
 #include "65820.h"
 #include "4420.h"
+#include "geo.h"
+
+extern S1_unk_D_86002F58_004_000 D_8FA01D40[];
 
 
 extern Gfx *D_800D0510;
@@ -102,30 +106,29 @@ void func_8FA00380(void) {
 }
 /* mkdraft:func_8FA00380 end */
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 func_8FA004CC(s32 arg0, void *arg1) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_8FA004CC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(sp26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(sp26 + 0x2000);
+        arg1->yaw = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
-s32 func_8FA00534(s32 arg0, void *arg1) {
+s32 func_8FA00534(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -171,7 +174,9 @@ extern void func_800428F8(s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8003F3BC(s32, s32);
 extern F75Arg4 D_8FA02040;
+extern f32 D_8FA02044[1];
 extern Vec3s D_800948DC;
+extern Vec3s D_8FA02048;
 extern s32 D_8FA01950[];
 void func_8FA00724(void) {
     s32 alloc;
@@ -217,7 +222,7 @@ void func_8FA00724(void) {
     ModelRenderer_InitDisplayRoots();
     func_80041E2C();
     for (i = 0; i < 2; i++) {
-        D_8FA02010 = (s32)(D_8FA01D40 + i * 0x168);
+        D_8FA02010 = (s32)&D_8FA01D40[i];
         D_8FA02034 = D_8FA01950[i];
         func_8003F018((void *)D_8FA02010);
         *(f32 *)(D_8FA02010 + 0x24) = (i - 1) * 50.0f;
@@ -301,6 +306,15 @@ extern void func_800088DC(void);
 extern void func_8003C6B8(s32);
 extern void func_8003F2C4(s32, s32, s32);
 extern void func_8FA00020(s16, s16, s16, s16);
+extern void func_8FA00AC8(void);
+
+extern s32 D_8FA01D30[];
+extern s32 D_8FA01D38;
+extern s32 D_8FA02010;
+extern s32 D_8FA02014;
+extern s32 D_8FA02024;
+extern s32 D_8FA02038;
+
 
 
 void func_8FA00E2C(void) {

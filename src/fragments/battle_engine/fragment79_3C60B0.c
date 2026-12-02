@@ -2,7 +2,7 @@
 #include "fragment79.h"
 #include "6E850.h"
 #include "BF50.h"
-extern void _bzero(void *, s32);
+#include "geo.h"
 
 
 extern u8 D_8419F070[];
@@ -1111,12 +1111,16 @@ void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
     D_800D0510 = func_84169618(D_800D0510);
 }
 
-extern u8 *D_80094908;
+extern f32 D_8418C5F0;
+extern f32 D_8418C5F4;
+extern void func_80070C14(f32 *, f32 *, f32 *);
+extern void Vec3f_CrossProductComponents(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *);
+extern f32 Math_AbsF32(f32);
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
 void BattleAnim_BuildTerrainCameraBounds(void *output) {
-    u8 *camera = D_80094908;
+    S1_unk_D_86002F34_00C *camera = D_80094908;
     f32 eyeXOrHalfHeight;
     f32 eyeY;
     f32 eyeZ;
@@ -1147,19 +1151,19 @@ void BattleAnim_BuildTerrainCameraBounds(void *output) {
     f32 aspect;
     f32 angle;
 
-    eyeXOrHalfHeight = *(f32 *)(camera + 0xA8);
-    eyeY = *(f32 *)(camera + 0xAC);
-    eyeZ = *(f32 *)(camera + 0xB0);
-    atX = *(f32 *)(camera + 0xB4);
-    atY = *(f32 *)(camera + 0xB8);
-    atZ = *(f32 *)(camera + 0xBC);
-    upX = *(f32 *)(camera + 0xC0);
-    upY = *(f32 *)(camera + 0xC4);
-    upZ = *(f32 *)(camera + 0xC8);
-    fovy = *(f32 *)(camera + 0x2C);
+    eyeXOrHalfHeight = camera->unk_60.eye.x;
+    eyeY = camera->unk_60.eye.y;
+    eyeZ = camera->unk_60.eye.z;
+    atX = camera->unk_60.at.x;
+    atY = camera->unk_60.at.y;
+    atZ = camera->unk_60.at.z;
+    upX = camera->unk_60.up.x;
+    upY = camera->unk_60.up.y;
+    upZ = camera->unk_60.up.z;
+    fovy = camera->unk_24.fovy;
     ratio = fovy / 30.0f;
-    nearPlane = *(f32 *)(camera + 0x34);
-    aspect = *(f32 *)(camera + 0x30);
+    nearPlane = camera->unk_24.near;
+    aspect = camera->unk_24.aspect;
     dx = atX - eyeXOrHalfHeight;
     dy = atY - eyeY;
     dz = atZ - eyeZ;

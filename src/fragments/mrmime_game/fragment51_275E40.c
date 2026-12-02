@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "fragment51.h"
 #include "27590.h"
@@ -716,15 +717,16 @@ void func_863013C8(void)
   func_86300EF8(D_87F119DC);
 }
 
-extern void *D_8009491C;
+typedef struct { f32 r, g, b; } Fragment51EnvironmentColor;
+extern Gfx D_86307020[];
 void Fragment51_DrawTintedMaterial(s32 arg0, void *arg1) {
-    u8 *scene_object;
+    S1_unk_D_86002F58_004_000 *scene_object;
     u8 *material;
     Color_RGBf color;
     if (arg0 == 5) {
         color.r = 255.0f;
         scene_object = D_8009491C;
-        material = *(u8 **)(scene_object + 0x14);
+        material = scene_object->unk_000.unk_14;
         if (((*(u32 *)(material + 0xC)) & 0x40000000) != 0) {
             color.g = color.b = ((f32)(*(s32 *)(material + 0x1C)) / 31.0f) * 255.0f;
         } else {

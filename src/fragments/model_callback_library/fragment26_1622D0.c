@@ -1,10 +1,10 @@
 #include "global.h"
 #include "fragment26.h"
+#include "geo.h"
 
 
-extern u8 *D_8009491C;
 void DisplayList_BuildOptionalPlusSegment(Gfx *gfx, u32 *addresses) {
-    if (((u8 *)D_8009491C)[0x1C] == 0) {
+    if (D_8009491C->textureMode == 0) {
         gSPDisplayList(gfx++, addresses[0]);
     }
     gSPDisplayList(gfx++, addresses[1]);

@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment26.h"
+#include "geo.h"
 
 
 Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* addresses, s32 index) {
@@ -17,7 +18,7 @@ Gfx* DisplayList_BuildIndexedTextureSegment(Gfx* gfx, DisplayListAddresses26* ad
 }
 
 extern void* Gfx_AllocDisplayList();
-extern u16 D_80094904;
+extern Gfx* DisplayList_BuildIndexedTextureSegment();
 
 void DisplayList_InitIndexedTextureSegment(s32 arg0, Func810038BCState* state) {
     Gfx* gfx;
@@ -48,10 +49,9 @@ void DisplayList_InitTwoSegmentChain(s32 arg0, Func810038BCState* state) {
     }
 }
 
-extern u8* D_8009491C;
 
 void DisplayList_BuildConditionalSegment(Gfx* gfx, u32* addresses) {
-    if (((u8*)D_8009491C)[0x1C] == 0) {
+    if (D_8009491C->textureMode == 0) {
         gSPDisplayList(gfx++, addresses[0]);
     }
     gSPEndDisplayList(gfx++);

@@ -14,7 +14,7 @@ void func_8003F018(s32 arg0) {
     func_8003F03C(arg0, D_80126420);
 }
 
-void func_8003F03C(s32 arg0, void *arg1) {
+void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)(u32)arg0;
 
     GeoNode_CreateModelPart(NULL, (void *) arg0, -1, &D_800948D0, &D_800948DC, (S1_Vec3f *) D_800948E4);
@@ -30,38 +30,34 @@ void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
     obj->unk_000.unk_01 &= ~1;
 }
 
-void func_8003F114(u8 *node, s16 animation, s16 model, void *data) {
-    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)node;
-
+void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) {
     func_80038F8C(node, data);
-    MtxF_Identity((f32 *)&obj->unk_060);
-    obj->animType = animation;
-    obj->modelId = model;
-    obj->materialAlpha = 0xFF;
-    obj->textureMode = 0;
-    obj->unk_000.unk_01 |= 1;
-    obj->unk_000.unk_02 &= ~4;
-    obj->unk_000.unk_02 |= 0x20;
-    obj->unk_000.unk_02 |= 0x40;
-    obj->unk_000.unk_02 &= ~2;
-    obj->unk_0A0.rgba = 0xFFFFFF00U;
-    obj->unk_03C.rgba = 0xFFFFFF00U;
-    obj->poolIndex = 0;
-    obj->unk_040.unk_00 = -1;
-    obj->unk_040.unk_04 = NULL;
-    obj->unk_054.unk_00 = -1;
-    obj->unk_054.unk_04 = NULL;
-    obj->unk_000.unk_02 &= ~8;
+    MtxF_Identity( (f32 *)&node->unk_060);
+    node->animType = animation;
+    node->modelId = model;
+    node->materialAlpha = 0xFF;
+    node->textureMode = 0;
+    node->unk_000.unk_01 |= 1;
+    node->unk_000.unk_02 &= ~4;
+    node->unk_000.unk_02 |= 0x20;
+    node->unk_000.unk_02 |= 0x40;
+    node->unk_000.unk_02 &= ~2;
+    node->unk_0A0.rgba = 0xFFFFFF00U;
+    node->unk_03C.rgba = 0xFFFFFF00U;
+    node->poolIndex = 0;
+    node->unk_040.unk_00 = -1;
+    node->unk_040.unk_04 = NULL;
+    node->unk_054.unk_00 = -1;
+    node->unk_054.unk_04 = NULL;
+    node->unk_000.unk_02 &= ~8;
     if (model >= 0) func_8007074C(node);
     func_8006D430((s32)node);
 }
 
-void func_8003F1DC(void *arg0) {
-    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
-
+void func_8003F1DC(S1_unk_D_86002F58_004_000 *arg0) {
     func_8006D438();
-    obj->unk_000.unk_0C = NULL;
-    obj->unk_000.unk_01 &= ~1;
+    arg0->unk_000.unk_0C = NULL;
+    arg0->unk_000.unk_01 = (u8) (arg0->unk_000.unk_01 & 0xFFFE);
 }
 
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
@@ -83,7 +79,7 @@ s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) {
     return result;
 }
 
-s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *resource, u8 *object, s32 animation) {
+s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58_004_000 *object, s32 animation) {
     s32 result = 0;
     SceneAnimationAsset *asset;
     SceneAnimationBank *bank;
@@ -98,8 +94,8 @@ s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *resource, u8 *object,
             s32 format;
             format = func_80042ADC((u8 *)bank);
             if (format >= 0) {
-                func_800422B4((u8 *)resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
-                func_80042968((s32)resource);
+                func_800422B4(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
+                func_80042968(resource);
             }
         }
         ModelAnim_BindTransformCurve(object, (s16)animation, resource->loadedCurve, 0x10000);
@@ -108,21 +104,7 @@ s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *resource, u8 *object,
     return result;
 }
 
-s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) {
-    S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)arg0;
-    SceneAnimationAsset *data;
-    SceneAnimationBank *result;
-
-    data = (SceneAnimationAsset *)obj->unk_000.unk_0C;
-    result = data->getAnimationBank(0, 0);
-    if (arg1 == -1) {
-        ModelAnim_ClearEventTrack(arg0);
-    } else if (arg1 < result->eventCount) {
-        ModelAnim_BindEventTrack(arg0, (s16)arg1, (s32)result->eventTracks[arg1]);
-        return 1;
-    }
-    return 0;
-}
+s32 ModelAnim_SetEventTrack(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) { struct CallbackData { char pad[0x2C]; void *(*callback)(s32, s32); } *data; void *result; data = arg0->unk_000.unk_0C; result = data->callback(0, 0); if (arg1 == -1) { ModelAnim_ClearEventTrack(arg0); } else if (arg1 < *(u8 *)((u8 *)result + 5)) { ModelAnim_BindEventTrack(arg0, (s16)arg1, ((s32 *)*(void **)((u8 *)result + 0x10))[arg1]); return 1; } return 0; }
 
 void func_8003F454(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
@@ -132,27 +114,27 @@ void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
-void func_8003F4DC(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->materialAlpha = value; }
+void func_8003F4DC(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
 
-void func_8003F4E8(u8 *arg0, u8 value) { ((S1_unk_D_86002F58_004_000 *)arg0)->textureMode = value; }
+void func_8003F4E8(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
 
-s32 func_8003F4F4(void *arg0, s32 arg1) {
+s32 func_8003F4F4(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) {
     s32 result = 0;
     SceneAnimationAsset *entry;
     if (arg0 == NULL) arg0 = D_8009491C;
     if (arg0 != NULL) {
-        entry = (SceneAnimationAsset *)((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C;
-        result = (s32)entry->getAnimationBank(arg1, 0);
+        entry = arg0->unk_000.unk_0C;
+        result = (*(s32 (**)())((u8 *)entry + 0x2C))(arg1, 0);
     }
     return result;
 }
 
-void *func_8003F54C(void *arg0) {
+void *func_8003F54C(S1_unk_D_86002F58_004_000 *arg0) {
     void *result = NULL;
     SceneAnimationAsset *entry;
     SceneAnimationBank *value;
 
-    entry = (SceneAnimationAsset *)((S1_unk_D_86002F58_004_000 *)arg0)->unk_000.unk_0C;
+    entry = arg0->unk_000.unk_0C;
     if (entry != NULL) {
         value = entry->getAnimationBank(0, 0);
         if (value->unknown18 != NULL) {
@@ -237,24 +219,14 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
 }
 /* mkdraft:func_8003F6E0 end */
 
-void func_8003F818(s32 *arg0, s32 arg1) {
+void func_8003F818(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
     _bzero(arg0, 0x10);
-    *arg0 = arg1;
+    arg0->context = arg1;
 }
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) {
-    SceneBackgroundRequest *req = (SceneBackgroundRequest *)arg0;
+void func_8003F84C(SceneBackgroundRequest *arg0, u32 value1, u32 value2) { arg0->flags |= 0x80; arg0->source = value1; arg0->background = value2; }
 
-    req->flags |= 0x80;
-    req->source = value1;
-    req->background = value2;
-}
-
-void func_8003F864(u8 *arg0) {
-    SceneBackgroundRequest *req = (SceneBackgroundRequest *)arg0;
-
-    req->flags = (u8)(req->flags & ~0x10);
-}
+void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flags & ~0x10); }
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
@@ -262,20 +234,16 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
-            PokeIcon_WaitBackgroundLoad((s32)request->context);
-            request->background = (s32)((SceneLoadContext *)request->context)->loadedBackground;
+            PokeIcon_WaitBackgroundLoad(request->context);
+            request->background = (s32)request->context->loadedBackground;
             request->flags &= ~0xE0;
         }
     }
 }
 
-void func_8003F904(u8 *arg0) {
-    SceneBackgroundRequest *req = (SceneBackgroundRequest *)arg0;
-
-    if (func_80042808((s32)req->context)) {
-        req->background = (s32)((SceneLoadContext *)req->context)->loadedBackground;
-        req->flags = (req->flags & ~0xE0);
-        req->flags |= 0x10;
+void func_8003F904(SceneBackgroundRequest *arg0) {
+    if (func_80042808(arg0->context)) {
+        arg0->background = (s32)arg0->context->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }
 
@@ -289,10 +257,10 @@ s32 func_8003F970(s32 arg0, u16 arg1) {
     return result;
 }
 
-s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) {
+s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        ((S1_unk_D_86002F58_004_000 *)object)->poolIndex = func_8003F970(kind, value);
+        object->poolIndex = func_8003F970(kind, value);
         result = 1;
     }
     return result;

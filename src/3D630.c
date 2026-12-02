@@ -34,11 +34,11 @@ void GeoRender_SetRenderMode(void) {
     D_801261A8 = 1;
     gDPPipeSync(D_800D0510++);
     ((SceneMaterialState *)D_801263A8)->fogColor.rgba = 0;
-    gDPSetColor(D_800D0510++, G_SETFOGCOLOR, D_80094910->unknown20);
+    gDPSetColor(D_800D0510++, G_SETFOGCOLOR, D_80094910->unk_20);
     if ((D_801261A4 & 1) && D_801261A0 == 1 && (((SceneMaterialState *)D_801263A8)->unknown24 == 6 || ((SceneMaterialState *)D_801263A8)->unknown24 == 8)) {
         mode = 0x107A58;
     }
-    if (D_80094910->unknown1D != 0) {
+    if (D_80094910->unk_1D != 0) {
         gDPSetRenderMode(D_800D0510++, mode, 0xC8000000);
     } else {
         gDPSetRenderMode(D_800D0510++, mode, 0x0C080000);
@@ -67,7 +67,7 @@ void GeoRender_ApplyMaterialState(void) {
     gSPSetGeometryMode(D_800D0510++, G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH);
     gSPClearGeometryMode(D_800D0510++, G_FOG | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR);
     gSPLookAt(D_800D0510++, (u32)((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat & 0x1FFFFFFF);
-    if (D_80094910->unknown1D != 0) {
+    if (D_80094910->unk_1D != 0) {
         gSPSetGeometryMode(D_800D0510++, G_FOG);
     }
 }
@@ -263,7 +263,7 @@ void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) 
     D_801261B0.unknown02 = flags;
 }
 
-void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) {
+void GeoRender_SetMaterialTexture(s32 arg0, S1_Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) {
     D_801261B0.mode = arg0;
     D_801261B0.primitiveColor.rgba = arg1.rgba;
     D_801261B0.texture = arg2;

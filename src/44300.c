@@ -7,7 +7,7 @@
 #include "3280.h"
 #include "3A00.h"
 #include "40600.h"
-extern void _bzero(void *, s32);
+#include "geo.h"
 
 
 extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80094CF0 = arg1; } return 0; }
@@ -206,12 +206,15 @@ s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
 extern s8 D_80094CF4;
 extern Gfx *D_800D0510;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void func_8003F1DC(S1_unk_D_86002F58_004_000 *);
+extern void func_8003F114(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
+extern void GeoRender_AdvanceFrameCounter(void);
+extern void func_8003C964(s32);
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s16);
-extern void ModelAnim_SetResourceAnimation(void *, void *, s32);
-extern s32 SceneObject_SetModelVariant(u8 *, s32, u16);
+extern void ModelAnim_SetResourceAnimation(void *, S1_unk_D_86002F58_004_000 *, s32);
+extern s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *, s32, u16);
+extern void ModelAnim_SetFrame(S1_unk_D_86002F58_004_000 *, s16);
 
 // Three-component vector copied into the model's 0x24 field.
 

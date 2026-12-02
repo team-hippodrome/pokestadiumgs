@@ -8,6 +8,7 @@
 #include "3A00.h"
 #include "4CC20.h"
 #include "7A50.h"
+#include "geo.h"
 
 
 s32 func_87E01720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
@@ -86,16 +87,15 @@ void func_87E01868(void) {
 
 /* mkdraft:func_87E01A5C begin */
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void func_8003CD84(void);
 
 void func_87E01A5C(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Func87E0375CColor *temp_a0;
     void *temp_a1;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_a0 = *(Func87E0375CColor **)(context + 0x14);
+        context = D_8009491C;
+        temp_a0 = context->unk_000.unk_14;
         temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);

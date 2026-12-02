@@ -926,7 +926,6 @@ void func_84122DD8(void *arg0) {
     }
 }
 
-typedef Vec3f S1_Vec3f;
 void GalleryCamera_RotateVecByMatrix(S1_Vec3f* arg0, MtxF* arg1) {
     f32 x = (arg1->mf[0][0] * arg0->x) + (arg1->mf[0][1] * arg0->y) + (arg1->mf[0][2] * arg0->z);
     f32 y = (arg1->mf[1][0] * arg0->x) + (arg1->mf[1][1] * arg0->y) + (arg1->mf[1][2] * arg0->z);

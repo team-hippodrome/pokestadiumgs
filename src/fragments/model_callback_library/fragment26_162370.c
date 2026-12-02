@@ -1,5 +1,5 @@
 #include "global.h"
-#include "fragment26.h"
+#include "geo.h"
 
 
 Gfx *DisplayList_BuildSelectedTextureSegment(Gfx *gfx, u32 *textures, s32 index) {
@@ -10,8 +10,11 @@ Gfx *DisplayList_BuildSelectedTextureSegment(Gfx *gfx, u32 *textures, s32 index)
     return gfx;
 }
 
-extern GlobalState81003B78h2 *D_8009491C;
-extern u16 D_80094904;
+typedef struct {
+    unsigned char pad[0x14];
+    u32 *textures;
+    Gfx *gfx;
+} TextureState81003B78h2;
 extern void *Gfx_AllocDisplayList();
 void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState81003B78h2 *state) {
     s32 index;
@@ -20,10 +23,10 @@ void DisplayList_InitSelectedTextureSegment(s32 arg0, TextureState81003B78h2 *st
         textures = state->textures;
         state->gfx = (Gfx *)Gfx_AllocDisplayList(0x50);
         if (D_8009491C->modelId == 0x58) {
-            index = D_8009491C->unk_48 >> 16;
+            index = D_8009491C->unk_040.unk_08 >> 16;
             if (index >= 0x42) index -= 0x42; else index = 0;
             if (index >= 8) index = 0;
-            if (D_8009491C->unk_40 >= 2) index = 0;
+            if (D_8009491C->unk_040.unk_00 >= 2) index = 0;
         } else {
             index = D_80094904 & 7;
         }

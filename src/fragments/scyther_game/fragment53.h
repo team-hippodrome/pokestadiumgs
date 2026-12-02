@@ -2,6 +2,7 @@
 #define _FRAGMENT53_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct { s32 f00; s32 f04; s32 f08; s32 f0C; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; s32 f28; s32 f2C; s32 f30; s32 f34; s32 f38; s32 f3C; s32 f40; s32 f44; s32 f48; s32 f4C; s32 f50; s32 f54; s32 f58; s32 f5C; } Ctrl5E0;
 
@@ -70,11 +71,11 @@ struct Fragment53ControllerRecord {
 
 
 /* Function prototypes */
-void func_86504EB0(s32 arg0, void *arg1);
+void func_86504EB0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_8650515C(s32 arg0, void *arg1);
 s32 func_86505858(s32 arg0, s32 arg1);
-s32 func_865058CC(s32 arg0, void *arg1);
-s32 func_86505934(s32 arg0, void *arg1);
+s32 func_865058CC(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_86505934(s32 arg0, SceneDirectionalLight *arg1);
 void func_865059A0(void);
 void func_86505EA8(void);
 void func_865064B0(void);
@@ -96,8 +97,8 @@ void func_86509D8C(void);
 void func_8650A074(void);
 void Fragment53_RunSceneTransition(void);
 s32 Fragment53_RunScene(s32 arg0, void *context);
-void func_86500780(s32 arg0, void *arg1);
-void func_86500D5C(s32 arg0, void *arg1);
+void func_86500780(s32 arg0, S1_GraphNode *arg1);
+void func_86500D5C(s32 arg0, S1_GraphNode *arg1);
 s32 func_8650123C(s32 arg0, s32 arg1);
 void Fragment53_CountTrajectorySamplesInRange(void);
 void Fragment53_SelectDifficultyOffset(void);
@@ -111,7 +112,7 @@ void Fragment53_InitActorStateAndOrder(void);
 void Fragment53_ApplyPendingPrimaryAnimation(s32 arg0);
 void Fragment53_UpdatePrimaryAnimationState(s32 arg0);
 void func_86503B98_padding(void);
-void Fragment53_UpdateActorModelHeights(s32 arg0, void *arg1);
+void Fragment53_UpdateActorModelHeights(s32 arg0, S1_GraphNode *arg1);
 s32 func_865046A8(s32 arg0, s32 arg1);
 
 

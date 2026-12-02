@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "fragment67.h"
 #include "44E70.h"
@@ -521,32 +522,6 @@ void func_829043B4(u8 *arg0) {
 void func_82904554(void) {
 }
 
-typedef struct S1_unk_D_86002F58_004_000 {
-    /* 0x000 */ S1_unk_D_86002F58_004_000_000 unk_000;
-    /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
-    /* 0x01A */ s16 modelId; // Model_InitDisplayObject's arg2; a species id in most battle-scene consumers
-    /* 0x01C */ u8 textureMode; // Model_SetMaterialTextureMode
-    /* 0x01D */ u8 materialAlpha; // Model_SetMaterialAlpha
-    /* 0x01E */ Vec3s unk_01E;			//	total Rotation
-    /* 0x024 */ Vec3f unk_024;			//	global Position
-    /* 0x030 */ Vec3f unk_030;			//	scale
-    /* 0x03C */ S1_Color_RGBA8_u32 unk_03C;
-    /* 0x040 */ S1_unk_D_86002F58_004_000_040 unk_040;
-    /* 0x054 */ S1_unk_D_86002F58_004_000_054 unk_054;
-    /* 0x060 */ MtxF unk_060;
-    /* 0x0A0 */ S1_Color_RGBA8_u32 unk_0A0;    //  vertex color ?
-    /* 0x0A4 */ char unk0A4[2];
-    /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
-    /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
-    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[1]; // declared size undersells - indexed up to anchorCount (max 12)
-    /* 0x0B8 */ char unk0B8[0x24];
-    /* 0x0DC */ Vec3f unk_0DC;
-    /* 0x0E0 */ char unk0E0[0x4];
-    /* 0x0EC */ Vec3f unk_0EC;
-    /* 0x0F8 */ char unk0F8[0x4];
-    /* 0x0FC */ Vec3f unk_0FC;
-    /* 0x108 */ char unk108[0x60];
-} S1_unk_D_86002F58_004_000;
 s32 Intro_StepRotationOvershoot(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s16 arg2) {
     if (arg1 > 0) {
         arg0->unk_01E.y -= arg1;

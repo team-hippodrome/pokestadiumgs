@@ -15,6 +15,7 @@
 #include "3280.h"
 #include "4C2E0.h"
 #include "4420.h"
+#include "geo.h"
 
 
 // Model display object at 0x004 of each D_8291A7C0 record. func_8003F018 attaches it to a
@@ -33,9 +34,9 @@
 
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
-extern void *D_80094908;
-extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
-s32 func_82908270(s32 arg0, u8 *arg1) {
+extern u8 D_82913210[];
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
+s32 func_82908270(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
@@ -44,17 +45,17 @@ s32 func_82908270(s32 arg0, u8 *arg1) {
     s16 sp2C;
 
     if (arg0 == 2) {
-        *(u8 *)(arg1 + 0x18) = D_82916B80[D_8291A7C0.unk_1068].unk0;
-        *(u8 *)(arg1 + 0x19) = D_82916B80[D_8291A7C0.unk_1068].unk1;
-        *(u8 *)(arg1 + 0x1A) = D_82916B80[D_8291A7C0.unk_1068].unk2;
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = D_82916B80[D_8291A7C0.unk_1068].unkA + sp2E;
-        *(s16 *)(arg1 + 0x1E) = D_82916B80[D_8291A7C0.unk_1068].unkC + sp2C;
+        arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk0;
+        arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk1;
+        arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk2;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkA + sp2E;
+        arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unkC + sp2C;
     }
     return 0;
 }
 
-s32 func_82908370(s32 arg0, u8 *arg1) {
+s32 func_82908370(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad0;
     s16 pad1;
     s16 pad2;
@@ -63,12 +64,12 @@ s32 func_82908370(s32 arg0, u8 *arg1) {
     s16 sp2C;
 
     if (arg0 == 2) {
-        *(u8 *)(arg1 + 0x18) = D_82916B80[D_8291A7C0.unk_1068].unk3;
-        *(u8 *)(arg1 + 0x19) = D_82916B80[D_8291A7C0.unk_1068].unk4;
-        *(u8 *)(arg1 + 0x1A) = D_82916B80[D_8291A7C0.unk_1068].unk5;
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &sp30, &sp2E, &sp2C);
-        *(s16 *)(arg1 + 0x1C) = D_82916B80[D_8291A7C0.unk_1068].unkE + sp2E;
-        *(s16 *)(arg1 + 0x1E) = D_82916B80[D_8291A7C0.unk_1068].unk10 + sp2C;
+        arg1->color.r = D_82916B80[D_8291A7C0.unk_1068].unk3;
+        arg1->color.g = D_82916B80[D_8291A7C0.unk_1068].unk4;
+        arg1->color.b = D_82916B80[D_8291A7C0.unk_1068].unk5;
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
+        arg1->pitch = D_82916B80[D_8291A7C0.unk_1068].unkE + sp2E;
+        arg1->yaw = D_82916B80[D_8291A7C0.unk_1068].unk10 + sp2C;
     }
     return 0;
 }
@@ -623,6 +624,8 @@ void func_8290A0D0(f32 *arg0, u16 *arg1) {
     arg0[15] = 1.0f;
 }
 
+extern void MtxF_SetTranslation(f32 *, f32 *);
+extern void MtxF_Multiply(MtxF *, MtxF *, MtxF *);
 void Scene67_UpdateRecordTransform(s32 index) {
     f32 offset[3];
     f32 position[3];
@@ -1441,7 +1444,9 @@ void Scene67_UpdateStaggeredAnimations(void) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_80037120(void *, void *, s16 *, s16 *, s16 *);
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
+extern void Scene67_UpdateRecordTransform(s32);
+extern void func_8290B264(void);
 void func_8290CFD8(void) {
     f32 sp6C[3];
     s16 pad6A;
