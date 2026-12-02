@@ -363,7 +363,7 @@ typedef struct F53Obj {
 } F53Obj;
 #define OBJ(sym) (*(F53Obj (*)[])(sym))
 #define OBJ2(sym) (*(F53Obj (*)[][2])(sym))
-extern u8 D_86510010[];
+extern S1_unk_D_86002F58_004_000 D_86510010[];
 extern struct Fragment53Model D_8650E6C0[];
 extern S1_unk_D_86002F58_004_000 D_8650F200[];
 extern u8 D_865110F0[];
@@ -1174,7 +1174,7 @@ s32 Fragment53_UpdateStartState(void) {
     }
 }
 
-extern u8 D_86510010[];
+extern S1_unk_D_86002F58_004_000 D_86510010[];
 extern void osSyncPrintf(const char *, ...);
 #define C5E0F(o) (*(f32 *)((u8 *)&D_8650C5E0 + (o)))
 #define C5E0I(o) (*(s32 *)((u8 *)&D_8650C5E0 + (o)))

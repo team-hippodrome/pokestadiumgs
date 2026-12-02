@@ -118,7 +118,7 @@ s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
         record = D_82306AF8 + index * 0x2F0 + 8;
         func_82303E14(record);
         if (*(s16 *)(record + 0x2D4) != 0) {
-            /* Index-dependent id written to the renderable at ((u8 *)arg1)+0x1D. */
+            /* Index-dependent alpha written to arg1->materialAlpha (+0x1D). */
             if (index < *(s16 *)D_82306AF8) {
                 arg1->materialAlpha = 0xFF;
             } else {
