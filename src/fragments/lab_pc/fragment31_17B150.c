@@ -14,6 +14,8 @@
 #include "3E40.h"
 #include "3280.h"
 #include "36300.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 extern s32 D_88234564;
@@ -85,8 +87,8 @@ extern void func_882011E0(void *);
 extern void func_88A00D0C(void *);
 extern void func_88203744(void *);
 extern void Input_SetRepeatController(s32);
-extern s32 D_80087200;
-extern s32 D_880068B4;
+
+
 extern s32 func_8004C874(s32, s32);
 extern s32 func_80049290(s32, s32, const char *);
 extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
@@ -269,7 +271,7 @@ s32 func_88208B38(u8 *arg0) {
 // 8-byte record allocated by func_88208FF0 and published through D_8800EF54.
 
 extern s32 func_88207F18(s32, u8);
-extern void *D_8800EF54;
+
 void func_88208FF0(void) {
     unk_func_88208FF0 *record;
 
@@ -350,9 +352,9 @@ extern s32 func_88200D04();
 extern void func_88228F30();
 extern void func_882295E4();
 extern void func_88228BCC();
-extern s8 D_88006868;
-extern u8 D_88006020[];
-extern s32 D_882345F4;
+
+
+
 
 #define DP ((u8 *)D_88234700)
 #define D8(o) (*(u8 *)(DP + (o)))
@@ -739,9 +741,6 @@ s32 func_8820A56C(u8 arg0, u8 arg1) {
 /* mkdraft:func_8820A56C end */
 
 extern u8 *func_88201ED0(u8, u8);
-extern Gfx *D_800D0510;
-
-
 void func_8820A638(u8 arg0, u8 arg1)
 {
   s16 x;
@@ -832,7 +831,7 @@ void func_8820A638(u8 arg0, u8 arg1)
   }
 }
 
-extern s32 D_8800687C;
+
 extern s32 func_80048E30();
 extern void func_88000488(s32 *arg0, s32 arg1);
 extern s32 func_880007B0(u8 *arg0);
@@ -900,7 +899,7 @@ extern s32 func_88005CC0(s32, void *);
 
 extern void func_880006E0(void *);
 extern void func_8820AAD0(s16, s16, u8 *);
-extern u8 D_88005FA0[];
+
 
 
 void func_8820ACD0(u8 slot, u8 limit) {
@@ -931,7 +930,7 @@ void func_8820ACD0(u8 slot, u8 limit) {
                     if (func_88208B38(*entry) != 0 && slot == D_88234700->index) {
                         func_880006E0(Color_SetRGB(&gray, 150, 150, 150));
                     } else {
-                        func_880006E0(D_88005FA0);
+                        func_880006E0(&D_88005FA0);
                     }
                 } else {
                     func_880006E0(Color_SetRGB(&gray, 150, 150, 150));
@@ -988,8 +987,8 @@ s32 func_8820B09C(void) {
     return result;
 }
 
-extern s32 D_8800687C;
-extern u8 D_88005FA0[];
+
+
 extern s32 func_80049290(s32, s32, const char *);
 extern s32 func_80049668(s32);
 extern void func_88000488(s32 *, s32);
@@ -1038,7 +1037,7 @@ void func_8820B124(void) {
         }
         i = 0;
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
-        func_880006E0(D_88005FA0);
+        func_880006E0(&D_88005FA0);
         if (record[0] == 0xFC) {
             func_80049064(0xE6, 0x14F, 2, func_8004C874(0x20, 0x18));
         } else {
@@ -1060,7 +1059,7 @@ void func_8820B124(void) {
                     goto nxt;
                 }
                 tmp = func_8004C874(0x20, i + 0x14);
-                func_880006E0(D_88005FA0);
+                func_880006E0(&D_88005FA0);
                 func_80048E30((u8 *)D_8800687C, 0x8E, y, (const char *)tmp, 1);
                 func_880006E0(func_88000510(color, (s8)genders[i]));
                 func_80048E30((u8 *)D_8800687C,
@@ -1072,7 +1071,7 @@ void func_8820B124(void) {
             y = 0x14F;
         nxt: ;
         }
-        func_880006E0(D_88005FA0);
+        func_880006E0(&D_88005FA0);
         tmp = func_8004C874(0x20, 0x16);
         func_80048E30((u8 *)D_8800687C, 0x4E, 0x19E, (const char *)tmp, 1);
         func_80048E30((u8 *)D_8800687C,
@@ -1123,9 +1122,8 @@ void func_8820B6C8(void) {
     extern s32 func_8004D19C(s32, s32, s32, s32, s32);
     extern void func_88207D14(u8 *);
     extern s32 func_880032C4(void);
-    extern Gfx D_80094E00[], D_80094F50[], D_80094DE0[];
-    extern u8 D_882337C0[], D_8800686C;
-    extern s8 D_88006868;
+    extern u8 D_882337C0[];
+
     extern s16 Envelope_Advance(void *);
     extern void func_88000308(void *, s16);
     extern void func_880002F4(void *, s16);
@@ -1185,7 +1183,7 @@ void func_8820B6C8(void) {
             }
             func_88005C7C();
             func_800498C4();
-            func_880006BC(D_88005FA0);
+            func_880006BC(&D_88005FA0);
             *(s32 *)((u8 *)D_88234700+132)=0;
             if(func_880032C4()!=0 || D_8800EF58!=0) {
                 func_880002F4((u8 *)D_88234700+118,(s32)(5.0f*func_80001FF0()/60.0f+(5.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f))+(s32)(8.0f*func_80001FF0()/60.0f+(8.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f))+(s32)(30.0f*func_80001FF0()/60.0f+(30.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f)));
@@ -1206,7 +1204,7 @@ void func_8820B6C8(void) {
             func_80006F70(&D_800D0510,368,125,197,161);
             func_8820ACD0(1,(u8)modes[1]);
             func_80006F70(&D_800D0510,44,72,553,383);
-            func_880006E0(D_88005FA0);
+            func_880006E0(&D_88005FA0);
             func_88000488((s32 *)((u8 *)D_88234700+132),0);
             if(*(s32 *)((u8 *)D_88234700+4)) func_8820B020();
             else if(active) func_8820B124();

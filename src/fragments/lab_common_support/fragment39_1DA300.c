@@ -7,6 +7,7 @@
 #include "517E0.h"
 #include "585D0.h"
 #include "615D0.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 
@@ -153,7 +154,7 @@ void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Un
 
 /* mkdraft:func_88A0057C begin */
 extern s32 D_88A01C30;
-extern s8 D_88006868;
+
 
 
 void func_88A0057C(void) {

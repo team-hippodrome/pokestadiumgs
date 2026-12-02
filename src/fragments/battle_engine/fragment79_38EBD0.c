@@ -8,9 +8,6 @@
 /* mkdraft:func_8411F340 begin */
 extern void func_80007328(Gfx **, void *);
 extern void func_8003C6B8(u8 *);
-extern Gfx *D_800D0510;
-
-
 void func_8411F340(u8 *arg0, void *arg1) {
     u8 *sub = *(u8 **)(arg0 + 0xC);
     UnkStruct8411F340 saved;

@@ -10,7 +10,6 @@
 #include "7A50.h"
 
 
-extern Gfx *D_800D0510;
 void StageFade_Update(void) {
     u8 alpha, red, green, blue;
     if (((StageContextRecord *)(u32)D_800D0554)->fadeMode != 0) {
@@ -281,7 +280,7 @@ void StageLoader_WaitForRetrace(void) {
     }
 }
 
-extern Gfx *D_800D0510; void func_80008624(void) { func_80002178(&D_800D0510); }
+void func_80008624(void) { func_80002178(&D_800D0510); }
 
 s32 func_80008648(void) {
     StageLoader_BeginFrame();

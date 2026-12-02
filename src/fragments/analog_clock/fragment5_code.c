@@ -24,7 +24,6 @@ void func_83200028(void *arg0, void *arg1, void *arg2) {
 
 
 /* mkdraft:func_83200078 begin */
-extern Gfx *D_800D0510;
 extern void *Gfx_AllocDisplayList(s32 arg0);
 extern s32 func_8004CA10(void *arg0);
 extern s32 func_8004CA24(void *arg0);
@@ -82,9 +81,6 @@ void func_83200078(void *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
 extern void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2);
 extern u8 *WidgetTexture_GetDescriptor(void *arg0);
 extern void func_818055E0(void *arg0, void *arg1);
-extern Gfx *D_800D0510;
-
-
 extern WidgetTextureRefList D_83200CF8;
 
 

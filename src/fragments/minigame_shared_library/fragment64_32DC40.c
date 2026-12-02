@@ -2,7 +2,6 @@
 #include "fragment64.h"
 #include "44E70.h"
 
-
 s32 func_87F0AFD0(u8 *arg0, f32 *arg1, f32 *arg2, s16 *rotation) {
     /* Byte 0x68 holds the two flags func_87F0B154 tests (bit31/bit30 of its word). */
     struct unk_func_87F0AFD0 {
@@ -141,7 +140,6 @@ void func_87F0B24C(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
 // IDO 7.1 breaks scheduling ties with .loc line numbers; splitting them moves
 // the lwc1 of arg3 (0x24(sp)) after the 0.5f constant and changes two words.
 
-
 void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, s32 arg6) {
     f32 temp_fv0;
     f32 temp_fv0_2;
@@ -191,11 +189,6 @@ void func_87F0B2F4(u8 *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, 
     } while (0);
 }
 /* mkdraft:func_87F0B2F4 end */
-
-extern f32 D_80088E50[];
-
-extern f32 D_80087E50[];
-
 
 extern void func_800279C4(u16);
 
@@ -396,20 +389,15 @@ void func_87F0BD30(u8 *arg0, u16 arg1, u16 arg2, s32 arg3) {
 }
 
 /* mkdraft:func_87F0BD48 begin */
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 
 // Layout of arg0 as passed by ListSlots_DrawPanel, which declares the same
 // types locally: a 16-bit panel width and height, then an RGBA word.
-
 
 // Draws the four-corner panel background. Texture 0x1BF supplies four frames;
 // frame 0/1/2/3 fills the top-left, top-right, bottom-left and bottom-right
 // region. Each region is inset by the frame's own texel size (texture[0] and
 // texture[1]), so the quadrants stretch over the middle of the panel, and each
 // is drawn as one full-texture rectangle (0..0x400 in both axes).
-
 
 void func_87F0BD48(SlotPanelBackground *arg0) {
     u16 *texture;

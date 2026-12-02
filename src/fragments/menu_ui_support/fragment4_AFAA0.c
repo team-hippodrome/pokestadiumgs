@@ -60,7 +60,6 @@ void func_81801794(void) {
 }
 
 extern Rect818017A8 D_81805FE0;
-extern Gfx * D_800D0510;
 void func_818017A8(void) {
     Gfx_SetScissorRect(&D_800D0510, *(s16 *)(D_81805930 + 0), *(s16 *)(D_81805930 + 2), *(s16 *)(D_81805930 + 4), *(s16 *)(D_81805930 + 6));
     D_81805FE0 = *(Rect818017A8 *)D_81805930;
@@ -255,8 +254,6 @@ u8 *WidgetTexture_GetDescriptor(void *arg0) {
     return value;
 }
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
@@ -433,8 +430,6 @@ s32 func_81802C14(u8 *arg0) {
 }
 
 extern s32 func_8004D1FC(u8 *);
-extern u8 D_80094D90[];
-extern u8 D_80094DB8[];
 u8 *func_81802CA8(void *arg0, s32 arg1) {
     u8 *value;
     value = WidgetTexture_GetDescriptor(arg0);

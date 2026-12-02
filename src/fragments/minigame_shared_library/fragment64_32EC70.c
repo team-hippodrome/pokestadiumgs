@@ -1,9 +1,6 @@
 #include "global.h"
 #include "fragment64.h"
-
-
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+#include "controller.h"
 
 void func_87F0C000(unk_func_87F0C000* arg0) {
     f32 var_fv0;
@@ -28,7 +25,6 @@ void func_87F0C094(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5,
 }
 
 /* mkdraft:func_87F0C0FC begin */
-#include "controller.h"
 
 // Aim-point record: three f32 components at 0x00/0x04/0x08 are the base position func_87F0C000
 // offsets from, three more at 0x0C/0x10/0x14 hold the aim direction/position it accumulates,
@@ -36,9 +32,7 @@ void func_87F0C094(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5,
 // scales them by D_87F11714, so the pair is s16.
 //@src/fragments/64/fragment64_32EC70.c
 
-
 extern void func_80035A10(Vec3f *arg0);
-
 
 void func_87F0C0FC(unk_87F0C0FC *arg0) {
     Vec3f dir;
@@ -82,7 +76,6 @@ void func_87F0C0FC(unk_87F0C0FC *arg0) {
 }
 /* mkdraft:func_87F0C0FC end */
 
-
 void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3,
                    f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
     f32 factor;
@@ -104,7 +97,6 @@ void func_87F0C358(unk_func_87F0C358 *arg0, s32 arg1, f32 arg2, f32 arg3,
 }
 
 /* mkdraft:func_87F0C3EC begin */
-extern f32 D_80088E50[];
 
 // Advances the pose blend armed by func_87F0C358: over unk_28 samples the keys
 // recorded in unk_2C/unk_38/unk_3C/unk_40 ease toward the target keys in
@@ -115,7 +107,6 @@ extern f32 D_80088E50[];
 //@src/340C0.c
 // func_87F0C000 then rebuilds unk_00..unk_08 from the blended anchor, height
 // and yaw/pitch pair.
-
 
 void func_87F0C3EC(unk_func_87F0C358 *arg0) {
     f32 weight;

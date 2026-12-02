@@ -704,7 +704,7 @@ M2C_UNK func_8AC0686C(M2C_UNK *, s16);              /* extern */
 M2C_UNK func_8AF00130(M2C_UNK);                     /* extern */
 s32 func_8AF0326C(u8 *);                          /* extern */
 M2C_UNK func_8AF1F978();                            /* extern */
-extern u8 *D_8AF263C0;
+
 extern M2C_UNK D_8AF39498;
 extern M2C_UNK D_8AF39510;
 extern M2C_UNK D_8AF39588;

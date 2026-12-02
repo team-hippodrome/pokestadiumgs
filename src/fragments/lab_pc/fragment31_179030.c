@@ -6,6 +6,7 @@
 #include "4AC10.h"
 #include "7A50.h"
 #include "audio_cue_dispatch.h"
+#include "fragment30_globals.h"
 
 
 
@@ -173,13 +174,13 @@ extern void func_88903C50(void *, s16, s16, s32, u8, u8, u8, u8, u8,
                          s32 *, s32 *, void (*)(void), void (*)(void));
 extern void func_88903B00(void);
 extern void D_88000E4C(void);
-extern s32 D_880068B4;
+
 
 void func_88206508(void *arg0, u8 *arg1) {
     *arg1 = 2;
     func_800226C0(73);
     func_88903C50(arg0, 320, 240, 4, 255, 170, 140, 2, 0,
-                 &D_880068B4, &D_880068B8, func_88903B00, D_88000E4C);
+                 &D_880068B4,&D_880068B8, func_88903B00, D_88000E4C);
 }
 
 s32 func_8004C990(s32, s32);
@@ -198,10 +199,7 @@ void func_8820659C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     }
     func_8004D150(arg0, arg1, arg2, 0, flag, 0);
 }
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern u8 *D_8800ECC0;
+
 extern s32 func_8004D27C(u8 *, s32, s32);
 extern void func_88002BA0(u8, u8, u8);
 
@@ -223,7 +221,7 @@ extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
 extern void func_88002C2C(u8, u8, u8);
 extern void func_88002CB8(s16, s16, u16, u16);
-extern u8 *D_8800ECC4;
+
 
 
 void func_88206714(s32 **arg0, u8 arg1) {
@@ -311,9 +309,9 @@ void func_88206714(s32 **arg0, u8 arg1) {
 }
 /* mkdraft:func_88206714 end */
 
-extern u8 *D_8800ECC8;
-extern u8 *D_8800ECFC;
-extern u8 *D_8800ED04;
+
+
+
 extern u8 *D_8800ED00;
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
@@ -478,8 +476,6 @@ void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *ar
     }
 }
 s32 func_880032C4();
-extern Gfx *D_800D0510;
-
 void func_88207D14(u8 *arg0) {
     if (*arg0 != 0) {
         Gfx_SetScissorRect(&D_800D0510, 0x2C, 0x48, 0x229, 0x17F);
@@ -496,7 +492,7 @@ void func_88207D14(u8 *arg0) {
 // D_882346F8 is already declared as `` at the top of
 // src/fragments/31/fragment31_179030.c; it is repeated here so this file
 // stands alone.
-extern s32 D_880068B4;
+
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
 // Draws list row arg2: the background rectangle at +0x4A/+0x4C (x/y), +0x4E

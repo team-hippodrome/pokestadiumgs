@@ -6,21 +6,21 @@
 #include "fragments/lab_ui_support/fragment37.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
-extern void **D_882345F4;
+
 void func_88231170(void) {
     func_800226C0(0x5E);
     Input_SetRepeatController(D_80087200);
     func_88800B24();
-    (*(s32 *)((u8 *)(*D_882345F4) + (0xC))) = 1;
+    (*(s32 *)((u8 *)(*(u8 **)D_882345F4) + (0xC))) = 1;
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
-extern u8 D_88005FA0[];
+
 void func_882311B8(void) {
     u32 i;
     s16 half;
@@ -48,13 +48,13 @@ void func_882311B8(void) {
     }
     func_800498C4();
     func_800496A4(8, 1);
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     for (i = 0; i != 2; i++) {
         func_88800DC0(((s8 *)D_882349D0)[i], alpha);
     }
 }
 
-extern void *D_8800EF54;
+
 extern void D_88000E4C(void);
 
 void func_882313A4(s8 arg0, s8 arg1, u16 arg2) {

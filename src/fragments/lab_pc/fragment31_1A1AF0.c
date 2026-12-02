@@ -1,8 +1,9 @@
 #include "global.h"
 #include "fragment31.h"
+#include "fragment30_globals.h"
 
 
-extern s32 D_880068B8;
+
 void func_8822E870(void) {
     D_880068B8 = 0;
 }
@@ -11,7 +12,7 @@ void func_8822E87C(void) {
     D_880068B8 = 1;
 }
 
-extern s32 D_880068B4;
+
 void func_8822E88C(void) {
     D_880068B4 = 1;
     if ((D_88234960 == 4) && (D_88804058 != 0)) {

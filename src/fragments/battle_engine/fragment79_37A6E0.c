@@ -3,7 +3,6 @@
 #include "dp_intro.h"
 #include "3280.h"
 
-
 void func_8410AE50(u8 *arg0, s16 a1, s16 a2, s16 a3, s16 a4) {
     *(s16 *)(arg0 + 0x9A) = a1;
     *(s16 *)(arg0 + 0x9C) = a2;
@@ -268,8 +267,6 @@ void func_8410B884(u8 *arg0, void *arg1, u8 *arg2, s16 arg3) {
     *(f32 *)(arg2 + 0x48) = *(f32 *)((u8 *)temp_v1 + 0x18);
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 void func_8410B8FC(f32 *arg0, f32 *arg1, s16 arg2) {
     s32 index;
 
@@ -286,8 +283,7 @@ extern void func_8410B8FC(f32 *, f32 *, s16);
 extern void func_8411E0A4(void *, void *, void *);
 extern s32 func_8411E1F8(void *);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 // Sets the model target point at D_841911E8 + 0x5C and + 0x50 from position, which
@@ -296,7 +292,6 @@ extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // The result is copied to the eye at arg0 + 0xB4. While the arg1 + 0x7EA flag is set,
 // func_8411E0A4 supplies an alternate position whose distance is compared against the
 // radius at D_841911E8 + 0x80 before the eye is refreshed.
-
 
 void func_8410B974(u8 *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4) {
     f32 position[3];
@@ -378,7 +373,6 @@ void func_8410B974(u8 *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4) {
 }
 /* mkdraft:func_8410B974 end */
 
-
 extern s16 D_84190520[];
 
 extern s16 func_8411E1D4(void *);
@@ -446,7 +440,6 @@ void func_8410C304(u8 *arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_8410C400 begin */
 extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
 
-
 void func_8410C400(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5) {
     f32 target[3];
     f32 pos[3];
@@ -485,7 +478,6 @@ extern void func_84120BB4(u8 *, s32);
 extern void func_8410B974(u8 *, void *, s16, s32, s32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-
 
 void func_8410C544(u8 *arg0, void *arg1, s32 arg2) {
     s16 angle;
@@ -643,7 +635,6 @@ extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
-
 void func_8410CC90(u8 *arg0, s32 arg1, s16 arg2) {
     s16 var_a2;
     u8 *arg1_ptr = (u8 *)(u32)arg1;
@@ -675,7 +666,6 @@ extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 /* arg2 is an index into the 0x1C-byte camera parameter table at D_8418455C.
    The retail code reads it as a full word (lw at 0x48(sp), no sign extension),
    so the definition takes s32 even though callers pass an s16. */
-
 
 void func_8410CD3C(u8 *arg0, s32 arg1, s32 arg2) {
     s16 var_s2;
@@ -772,7 +762,6 @@ extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
-
 
 void func_8410D174(u8 *arg0, void *arg1) {
     f32 target[3];
@@ -931,7 +920,6 @@ extern void func_8411E0A4(void *, void *, void *);
 // 0x57, 0x9C, 0x49 and 0x71 use AdjustCameraDistanceStrong, 0x9B uses
 // AdjustCameraDistance (and the 1.2f/1.1f rate pair), everything else
 // AdjustCameraDistanceMild.
-
 
 void func_8410DFC4(u8 *arg0, void *arg1)
 {
@@ -1158,12 +1146,10 @@ void func_8410E878(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8410E8E4 begin */
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_84120BB4(u8 *, s32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
-
 
 void func_8410E8E4(u8 *arg0, u8 *arg1) {
     f32 sp44;
@@ -1219,7 +1205,6 @@ static s32 arg1;
 #else
 #define FUNC_8410EB50_PARAMS arg0, arg1
 #endif
-
 
 f32 func_8410EB50(FUNC_8410EB50_PARAMS) {
     f32 target[3];
@@ -1285,7 +1270,6 @@ extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 // A set bit 4 forces the camera height to 10. The final point is copied to the
 // camera state at D_841911E8 + 0x50, and func_80037120 writes its distance and
 // two rotation angles from the eye into that state at 0x40, 0x3C and 0x3E.
-
 
 void func_8410ED98(u8 *arg0, s32 arg1, s32 arg2) {
     f32 vec[3];
@@ -1415,7 +1399,6 @@ void BattleAnim_ModelDispatch_127(u8 *arg0, u8 *arg1) {
 // sp40 receives the three floats Vec3f_SetComponentsDuplicate writes, and its 12-byte
 // home is what places sp4C at sp+0x4C; sp4C is only reached through its address.
 
-
 void func_8410F3E8(u8 *arg0, void *arg1) {
     s16 temp_a0;
     u8 *sp28;
@@ -1541,7 +1524,6 @@ void func_8410F92C(u8 *arg0, f32 arg1) {
         Vec3f_SetComponentsDuplicate((f32 *)(*(u8 **)D_841911E8 + 0xA8), -100.0f, 30.0f, 0.0f);
     }
 }
-
 
 void BattleAnim_ModelDispatch_162(u8 *arg0, s32 arg1) {}
 
@@ -1682,7 +1664,6 @@ void BattleAnim_ModelDispatch_065(u8 *arg0, s32 arg1) {
     Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, (*(f32 *)((u8 *)(D_841911E8) + (0x74))), (*(s16 *)((u8 *)(D_841911E8) + (0x90))), (s32) (*(s16 *)((u8 *)(D_841911E8) + (0x92))));
     (*(f32 *)((u8 *)(arg0) + (0xB0))) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + (0xB0))) * 0.599999999999999978);
 }
-
 
 /* mkdraft:func_84110118 begin */
 void func_84110118(u8 *arg0, s32 arg1) {

@@ -2,8 +2,6 @@
 #include "fragment64.h"
 
 
-extern Gfx *D_800D0510;
-
 // D_87F11190 is the mode-setting Gfx display list in this fragment's data
 // (asm/us/data/fragments/64/fragment64_data.data.s:2071, ends with G_ENDDL);
 // D_800D0510 is the shared display-list cursor (the file-idiom Gfx * extern).
@@ -20,7 +18,6 @@ void func_87F08FA0(u8 arg0) {
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, arg0);
     gSPTextureRectangle(D_800D0510++, 0, 0, 320 << 2, 240 << 2, G_TX_RENDERTILE, 0, 0, 1024, 1024);
 }
-extern Gfx D_80094DE0[];
 void func_87F09040(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);

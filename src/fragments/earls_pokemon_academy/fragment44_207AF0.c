@@ -637,7 +637,7 @@ extern s32 func_8AC0660C(s16);
 extern s32 func_8AC06630(s16, void *);
 extern void func_8AC0619C(void *, u16);
 extern void func_8AC06220(void *, u16);
-extern void *D_8AF263C0;
+
 extern void func_8AF00130(s32);
 
 // The list scroll state at 0x8AF357C0 (the D_8AF357C0/C2/C4 externs used by
@@ -872,7 +872,7 @@ void func_8AF1B5E0(void) {
 /* mkdraft:func_8AF1B5E0 end */
 
 /* mkdraft:func_8AF1B770 begin */
-extern void *D_8AF263C0;
+
 extern s32 func_8AC06400(u8 *, u8 *);
 extern void func_8AF00130(s32);
 extern void func_8AF1BB84(s32);

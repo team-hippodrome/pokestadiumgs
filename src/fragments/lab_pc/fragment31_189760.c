@@ -10,13 +10,15 @@
 #include "4AAD0.h"
 #include "36300.h"
 #include "4C2E0.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 extern u8 *D_88234564;
 extern void func_8821CE40(s32);
 extern s32 func_8821BA34(u16, void *);
 extern void *func_8004C874(s32, s32);
-extern s32 D_8800687C;
+
 void func_882164E0(void) {
     Util_Free(D_88234564);
     main_pool_pop_state(0x4C495354);
@@ -33,14 +35,14 @@ void func_88216520(void) {
 /* mkdraft:func_88216544 begin */
 extern s32 D_882345CC;
 extern s32 D_882345D0;
-extern s32 D_880068B4;
+
 extern u8 D_889041B8;
 extern s8 D_88234746;
 extern u8 D_8823474D;
 extern u16 D_8800EF42;
 extern u16 D_8800EF44;
 extern void D_88000E4C(void);
-extern void *D_80087200;
+
 struct MemPool3A00;
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C8C0(u16);
@@ -229,7 +231,7 @@ void func_88216E80(void) {
     func_88228BCC(0x17C, 0x11F, func_88216520);
 }
 
-extern void *D_80087200;
+
 extern void func_880022B4(void *, s32, s32);
 extern void func_88001900(void);
 extern void Input_SetRepeatController(void *);
@@ -246,10 +248,10 @@ void func_88216EFC(void *arg0) {
     }
 }
 
-extern void func_800226C0(s32); extern void *D_80087200; extern u8 *D_88234740; extern s8 D_88234746; extern u8 D_882338A4[];
+extern void func_800226C0(s32); extern u8 *D_88234740; extern s8 D_88234746; extern u8 D_882338A4[];
 void func_88216F74(void) { func_800226C0(0x4B); if ((*(u16 *)((u8 *)D_80087200 + 8) & 2) != 0) { D_88234746--; if (D_88234746 < 0) D_88234746 = 3; } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 1) != 0) { D_88234746++; if (D_88234746 >= 4) D_88234746 = 0; } if (D_882338A4[D_88234746] + 1 < ((s8 *)D_88234740)[4]) D_88234740[4] = D_882338A4[D_88234746] + 1; }
 
-extern u8 *D_882345F4;
+
 
 extern s32 func_88202158(u8 *, s32);
 
@@ -579,20 +581,15 @@ void func_88005F08(void);
 void func_88200180(u8);
 void func_882001E8(void);
 void func_8821E174(s32);
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern Gfx *D_800D0510;
-extern s32 D_8800ECC0;
-extern Gfx D_80094E00[];
-extern u8 D_88005FA0[];
-extern s32 D_8800ECC4;
-extern s32 D_8800ECC8;
+
+
+
+
 extern u8 *D_8800ECF4;
 extern u8 *D_8800ECF8;
-extern s32 D_8800ECFC;
+
 extern s32 D_8800ED00;
-extern s32 D_8800ED04;
+
 extern u16 D_88234758;
 
 
@@ -856,7 +853,7 @@ void func_8821811C(void) {
             } gSPDisplayList(D_800D0510++, D_80094F50);
         }
         func_800498C4();
-        func_880006BC(D_88005FA0);
+        func_880006BC(&D_88005FA0);
         if (D_8823474C != 0) {
             func_800496A4(8, 1);
             func_80048E30(D_8800687C, 0x66, 0x51, func_8004C874(0x25, 1), 1); func_80049064(0x176, 0x51, 1, func_8004C874(0x25, 2));
@@ -889,14 +886,14 @@ void func_8821811C(void) {
                 if (s5[0x25] < ((u8 *)&D_88234758)[0x1C]) { func_880006E0(D_8823370C);
                 } else if (((u8 *)&D_88234758)[0x1D] < s5[0x25]) { func_880006E0(D_8823370F);
                 } else {
-                    func_880006E0(D_88005FA0);
+                    func_880006E0(&D_88005FA0);
                 } } else {
-                func_880006E0(D_88005FA0); }
+                func_880006E0(&D_88005FA0); }
             func_80049668(1);
             s6 = y + 2; func_80048E30(D_8800687C, 0x52, s6, func_8004B7A4(s0), 1); switch (D_88234746) { case 0:
             case 1:
             case 3:
-                func_880006E0(D_88005FA0);
+                func_880006E0(&D_88005FA0);
                 break;
             case 2: func_80049668(0);
                 break;
@@ -986,7 +983,7 @@ void func_8821811C(void) {
                         break;
                     case 3:
                         if (!(q[0x1E] & 1) && q[1] != 0 && func_88005CC0(0xE, s5) == 0) {
-                            func_880006E0(D_88005FA0); func_80048E30(D_8800687C, s3 + 5, s6, func_800635E0(q[1]), 1); }
+                            func_880006E0(&D_88005FA0); func_80048E30(D_8800687C, s3 + 5, s6, func_800635E0(q[1]), 1); }
                         break;
                     } break;
                 }

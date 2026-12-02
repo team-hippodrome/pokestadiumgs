@@ -105,8 +105,6 @@ s32 func_8170024C(void)
 }
 /* mkdraft:func_8170024C end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 
 // IDO 7.1 puts the more complex operand subtree in src1 of addu. Writing the
 // coordinate as a plain local in this arm makes the *mid load win src1 and the

@@ -618,6 +618,21 @@ typedef struct {
     s32 background;
 } SceneBackgroundRequest;
 
+/* Matrix stack of the graph walk (//@src/39C70.c GeoRender_PushMultipliedMatrix): float matrices, their
+ * fixed-point copies on top of the stack, and per-level flags. */
+typedef struct {
+    MtxF matrices[64];
+    Mtx *stack[32];
+    s8 flags[32];
+    s32 top;
+} SceneTransformPool;
+
+/* Scale vectors accumulated by the graph walk (func_800393F0 pushes the product with the top). */
+typedef struct {
+    S1_Vec3f vectors[32];
+    s32 top;
+} SceneScaleStack;
+
 /*
  * Render state of the graph walk (//@src/39C70.c). Each word is set by the node handler named
  * here while that node's children are drawn, and cleared afterwards.
@@ -632,6 +647,8 @@ extern void *D_80094918;
 extern S1_unk_D_86002F58_004_000 *D_8009491C; // display object: Geo_NodeModelPart
 extern unk_func_800384C0 *D_80094920; // node of type 0x0E: func_8003B350
 extern void *D_80094924[]; // handler per node type 0x00-0x1D
+extern SceneTransformPool D_80124F68; // its top is also labelled D_80126008
+extern SceneScaleStack D_80126010; // its top is also labelled D_80126190
 
 
 #endif // GEO_H

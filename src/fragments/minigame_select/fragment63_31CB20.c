@@ -25,7 +25,6 @@ void func_87E191C4(void *arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8005DED8(s32);
 
 

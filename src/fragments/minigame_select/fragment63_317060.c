@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
@@ -11,44 +12,41 @@
 #include "3280.h"
 #include "39C70.h"
 
-
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
 s32 func_87E136F0(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)(&D_87E1EC10) + (0))), (*(s32 *)((u8 *)(&D_87E1EC10) + (4))), (*(s32 *)((u8 *)(&D_87E1EC10) + (8))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0xC))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x10))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x14))), 0);
     return 1;
 }
 
-extern void *D_87F119DC;
 void func_87E1374C(void) {
     s32 *state_ptr;
     s32 state;
 
-    state_ptr = *(s32 **)((u8 *)D_87F119DC + 0x38);
+    state_ptr = ((s32 *)D_87F119DC->unk_38);
     state = *state_ptr;
     switch (state) {
     case 1:
-        *(f32 *)((u8 *)D_87F119DC + 0x18) -= 2.5f;
-        *(f32 *)((u8 *)D_87F119DC + 0x50) += *(f32 *)((u8 *)D_87F119DC + 0x18);
-        if (*(f32 *)((u8 *)D_87F119DC + 0x50) < 0.0f) {
-            *(f32 *)((u8 *)D_87F119DC + 0x50) = 0.0f;
-            *(f32 *)((u8 *)D_87F119DC + 0x18) *= -0.2f;
+        D_87F119DC->unk_10.z -= 2.5f;
+        D_87F119DC->unk_48.z += D_87F119DC->unk_10.z;
+        if (D_87F119DC->unk_48.z < 0.0f) {
+            D_87F119DC->unk_48.z = 0.0f;
+            D_87F119DC->unk_10.z *= -0.2f;
             return;
         }
         break;
     case 0:
         return;
     case 2:
-        *(f32 *)((u8 *)D_87F119DC + 0x14) += 5.5f;
-        *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14);
-        if (*(f32 *)((u8 *)D_87F119DC + 0x4C) > 360.0f) {
-            *(u8 *)((u8 *)D_87F119DC + 0x25) &= 0xFFFE;
+        D_87F119DC->unk_10.y += 5.5f;
+        D_87F119DC->unk_48.y += D_87F119DC->unk_10.y;
+        if (D_87F119DC->unk_48.y > 360.0f) {
+            D_87F119DC->unk_25 &= 0xFFFE;
             *state_ptr = 0;
         }
         break;
     }
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
@@ -122,7 +120,6 @@ void *func_87E13C94(u8 *arg0) {
     return obj;
 }
 
-extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E13D18(s32 arg0, s32 arg1) {
     Func87E13D18Context *context;
@@ -140,25 +137,23 @@ void func_87E13D18(s32 arg0, s32 arg1) {
     }
 }
 
-extern f32 D_80087E50[];
 extern void func_87E13924(void *, s32);
-extern void * D_87F119DC;
 void func_87E13E04(void) {
-    if (!(*(u32 *)((u8 *)D_87F119DC + 0xC) & 0x10000000)) {
-        func_87E13924(D_87F119DC, *(s32 *)((u8 *)D_87F119DC + 0x20));
+    if (!(((u32)D_87F119DC->unk_0C) & 0x10000000)) {
+        func_87E13924(D_87F119DC, ((s32)D_87F119DC->unk_20));
     }
-    *(s16 *)((u8 *)D_87F119DC + 0x42) += func_8003570C() & 0xFFF;
-    *(s16 *)((u8 *)D_87F119DC + 0x44) += func_8003570C() & 0xFFF;
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u8 *)D_87F119DC + 0x10) + *(f32 *)((u8 *)D_87F119DC + 0x18) * D_80087E50[(u16)((*(u32 *)((u8 *)D_87F119DC + 0x1C) % 360U) * 0x2FF) >> 4];
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14);
-    if (*(f32 *)((u8 *)D_87F119DC + 0x4C) < -200.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x4C) = 200.0f;
+    D_87F119DC->unk_42.x += func_8003570C() & 0xFFF;
+    D_87F119DC->unk_42.y += func_8003570C() & 0xFFF;
+    D_87F119DC->unk_48.x += D_87F119DC->unk_10.x + D_87F119DC->unk_10.z * D_80087E50[(u16)((((u32)D_87F119DC->unk_1C) % 360U) * 0x2FF) >> 4];
+    D_87F119DC->unk_48.y += D_87F119DC->unk_10.y;
+    if (D_87F119DC->unk_48.y < -200.0f) {
+        D_87F119DC->unk_48.y = 200.0f;
     }
-    if (*(f32 *)((u8 *)D_87F119DC + 0x48) > 200.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x48) += -400.0f;
+    if (D_87F119DC->unk_48.x > 200.0f) {
+        D_87F119DC->unk_48.x += -400.0f;
     }
-    if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -200.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x48) += 400.0f;
+    if (D_87F119DC->unk_48.x < -200.0f) {
+        D_87F119DC->unk_48.x += 400.0f;
     }
 }
 
@@ -166,7 +161,6 @@ void func_87E13E04(void) {
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
-
 
 void func_87E13F84(s32 arg0, s32 arg1) {
     s32 i;
@@ -201,8 +195,6 @@ void func_87E13F84(s32 arg0, s32 arg1) {
 /* mkdraft:func_87E13F84 end */
 
 /* mkdraft:func_87E1425C begin */
-extern f32 D_80088E50[];
-
 
 void func_87E1425C(s32 arg0) {
     u8 *record;
@@ -254,7 +246,6 @@ void func_87E1425C(s32 arg0) {
 /* mkdraft:func_87E1425C end */
 
 extern void func_87E13924(void *, s32);
-extern void *D_87F119DC;
 
 void func_87E14458(void) {
     func_87E13924(D_87F119DC, (*(s32 *)((u8 *)(D_87F119DC) + (0x20))));
@@ -286,7 +277,6 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
     func_8003F3BC(model, arg4);
     model[0x1D] = 0;
 }
-
 
 s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
     u8 *base;
@@ -343,7 +333,6 @@ s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
 extern s32 func_87E14578();
 extern void func_87F0C358(void *, s32, f32, f32, f32, f32, f32, f32);
 
-
 s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     s32 out0;
@@ -375,7 +364,6 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
 
 extern void ModelAnim_SetResourceAnimation(s32, void *, s32);
 extern void func_8003F3BC(void *, s32);
-extern void * D_87F119DC;
 void func_87E14898(void *arg0) {
     s32 anim;
     u8 *entry;
@@ -384,7 +372,7 @@ void func_87E14898(void *arg0) {
         if ((((u32 (*)[3])(*(u8 **)((u8 *)arg0 + 4) + 0x90))[*(s32 *)((u8 *)arg0 + 8)][0] >> 31) != 0) {
             entry = *(u8 **)((u8 *)arg0 + 0xC);
             anim = *(s32 *)(entry + 4);
-            if (anim == *(s16 *)((u8 *)D_87F119DC + 0x64)) {
+            if (anim == D_87F119DC->unk_64) {
                 ModelAnim_SetResourceAnimation(*(s32 *)arg0, (u8 *)D_87F119DC + 0x24, *(s32 *)(entry + 0x10));
                 func_8003F3BC((u8 *)D_87F119DC + 0x24, -1);
                 func_8003F3BC((u8 *)D_87F119DC + 0x24, *(s32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x14));
@@ -427,80 +415,77 @@ void func_87E14984(void *arg0) {
 }
 
 /* mkdraft:func_87E14A60 begin */
-extern void * D_87F119DC;
 extern s32 func_87E146DC(void *, s32, s32);
-
 
 void func_87E14A60(void) {
     void *ptr;
     void *sub;
-    ptr = *((void **) (((u8 *) D_87F119DC) + 0x20));
+    ptr = D_87F119DC->unk_20;
     // FAKE: the zero product keeps the child pointer, loaded from ptr + 4, in $a1 for
     // the 0x164 test; comparing against a plain 0 loads it into $v0 instead and copies
     // it with an extra move (diff score 340). The product is zero for every pointer.
     if ((*((s32 *) (((u8 *) (*((void **) (((u8 *) ptr) + 4)))) + 0x164))) == (((s32) (*((void **) (((u8 *) ptr) + 4)))) * 0)) {
-        if (!((*((s32 *) (((u8 *) D_87F119DC) + 0xC))) & 0x10000000)) {
+        if (!((D_87F119DC->unk_0C) & 0x10000000)) {
             func_87E146DC(((u8 *) D_87F119DC), (s32) ptr, 1);
             sub = *((void **) (((u8 *) (*((void **) (((u8 *) ptr) + 4)))) + 0x40));
             if (sub != NULL) {
-                *((f32 *) (((u8 *) D_87F119DC) + 0x48)) += *(((f32 *) sub) + 0x34);
-                *((f32 *) (((u8 *) D_87F119DC) + 0x4C)) += *((f32 *) (((u8 *) (*((void **) (((u8 *) (*((void **) (((u8 *) ptr) + 4)))) + 0x40)))) + 0xD4));
-                *((f32 *) (((u8 *) D_87F119DC) + 0x50)) += *((f32 *) (((u8 *) (*((void **) (((u8 *) (*((void **) (((u8 *) ptr) + 4)))) + 0x40)))) + 0xD8));
+                D_87F119DC->unk_48.x += *(((f32 *) sub) + 0x34);
+                D_87F119DC->unk_48.y += *((f32 *) (((u8 *) (*((void **) (((u8 *) (*((void **) (((u8 *) ptr) + 4)))) + 0x40)))) + 0xD4));
+                D_87F119DC->unk_48.z += *((f32 *) (((u8 *) (*((void **) (((u8 *) (*((void **) (((u8 *) ptr) + 4)))) + 0x40)))) + 0xD8));
             }
-            *((u32 *) (((u8 *) D_87F119DC) + 0xC)) |= 0x10000000;
+            D_87F119DC->unk_0C |= 0x10000000;
         }
     } else {
-        *((u32 *) (((u8 *) D_87F119DC) + 0xC)) &= ~0x10000000;
+        D_87F119DC->unk_0C &= ~0x10000000;
     }
     func_87E13924(((u8 *) D_87F119DC), (s32) (*((void **) (((u8 *) ptr) + 4))));
-    if ((*((u8 *) (((u8 *) D_87F119DC) + 0x41))) == 0) {
-        *((u8 *) (((u8 *) D_87F119DC) + 0x25)) = (*((u8 *) (((u8 *) D_87F119DC) + 0x25)) & 0xFFFE);
+    if ((D_87F119DC->unk_41) == 0) {
+        D_87F119DC->unk_25 = (D_87F119DC->unk_25 & 0xFFFE);
     } else {
-        *((u8 *) (((u8 *) D_87F119DC) + 0x25)) |= 1;
+        D_87F119DC->unk_25 |= 1;
     }
     func_87E14898(ptr);
     func_87E14984(ptr);
 }
 /* mkdraft:func_87E14A60 end */
 
-extern void * D_87F119DC;
 void func_87E14BA8(void) {
     extern void ModelAnim_SetAnimation(void *, s32);
     s32 state;
-    u8 *ctx;
+    unk_func_87F0277C *ctx;
     void *ptr;
     f32 value;
     ctx = D_87F119DC;
-    ptr = *((void **) (ctx + 0x20));
+    ptr = ctx->unk_20;
     do { state = *((s32 *) (((u8 *) (*((void **) ptr))) + 0x164)); } while (0);
     switch (state) {
     case 1:
     case 2:
-        if ((*((s32 *) (((u8 *) D_87F119DC) + 0xC))) & 0x10000000) {
-            ModelAnim_SetSpeed(((u8 *) D_87F119DC) + 0x24, 0x10000);
-            ModelAnim_SetFrame(((u8 *) D_87F119DC) + 0x24, 0);
-            *((u32 *) (((u8 *) D_87F119DC) + 0xC)) &= ~0x10000000;
+        if ((D_87F119DC->unk_0C) & 0x10000000) {
+            ModelAnim_SetSpeed(&D_87F119DC->unk_24, 0x10000);
+            ModelAnim_SetFrame(&D_87F119DC->unk_24, 0);
+            D_87F119DC->unk_0C &= ~0x10000000;
         }
-        if (ModelAnim_HasCrossedFrame(((u8 *) D_87F119DC) + 0x24, 30)) {
-            ModelAnim_SetSpeed(((u8 *) D_87F119DC) + 0x24, 0);
+        if (ModelAnim_HasCrossedFrame(&D_87F119DC->unk_24, 30)) {
+            ModelAnim_SetSpeed(&D_87F119DC->unk_24, 0);
         }
         break;
     case 3:
-        ModelAnim_SetSpeed(((u8 *) D_87F119DC) + 0x24, 0x10000);
-        if (ModelAnim_IsFinished(((u8 *) D_87F119DC) + 0x24)) {
-            ModelAnim_SetAnimation(((u8 *) D_87F119DC) + 0x24, -1);
-            ModelAnim_SetAnimation(((u8 *) D_87F119DC) + 0x24, 0);
-            ModelAnim_SetSpeed(((u8 *) D_87F119DC) + 0x24, 0);
-            *((u32 *) (((u8 *) D_87F119DC) + 0xC)) |= 0x10000000;
+        ModelAnim_SetSpeed(&D_87F119DC->unk_24, 0x10000);
+        if (ModelAnim_IsFinished(&D_87F119DC->unk_24)) {
+            ModelAnim_SetAnimation(&D_87F119DC->unk_24, -1);
+            ModelAnim_SetAnimation(&D_87F119DC->unk_24, 0);
+            ModelAnim_SetSpeed(&D_87F119DC->unk_24, 0);
+            D_87F119DC->unk_0C |= 0x10000000;
         }
         break;
     case 4:
-        ModelAnim_SetSpeed(((u8 *) D_87F119DC) + 0x24, 0x30000);
-        if (ModelAnim_IsFinished(((u8 *) D_87F119DC) + 0x24)) {
-            *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) = 0.0f;
-            value = *((f32 *) (((u8 *) D_87F119DC) + 0x5C));
-            *((f32 *) (((u8 *) D_87F119DC) + 0x58)) = value;
-            *((f32 *) (((u8 *) D_87F119DC) + 0x54)) = value;
+        ModelAnim_SetSpeed(&D_87F119DC->unk_24, 0x30000);
+        if (ModelAnim_IsFinished(&D_87F119DC->unk_24)) {
+            D_87F119DC->unk_54.z = 0.0f;
+            value = D_87F119DC->unk_54.z;
+            D_87F119DC->unk_54.y = value;
+            D_87F119DC->unk_54.x = value;
         }
         break;
     }
@@ -512,7 +497,7 @@ void func_87E14D24(void) {
     f32 scaled;
     s32 *child; // FAKE: single-use copy of the pointer at +0x20; diff score 75 without it.
 
-    child = *(s32 **)((u8 *)D_87F119DC + 0x20);
+    child = ((s32 *)D_87F119DC->unk_20);
     func_87E13924(D_87F119DC, *child);
     *((u8 *)D_87F119DC + 0x41) = 0xFF;
     ratio = *((u8 *)D_87F119DC + 0xC7) / 255.0f;

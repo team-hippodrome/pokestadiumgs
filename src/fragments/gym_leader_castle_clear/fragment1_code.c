@@ -12,7 +12,6 @@
 #include "8470.h"
 #include "geo.h"
 
-extern Gfx *D_800D0510;
 void func_83500020(s32 arg0, s32 arg1) {
     s32 pad[2];
     if (arg0 == 0) {
@@ -27,8 +26,6 @@ void func_83500020(s32 arg0, s32 arg1) {
         GeoRender_ApplyMaterialState();
     }
 }
-
-extern f32 D_80088E50[];
 
 s32 func_83500124(s32 arg0, s32 arg1) {
     func_80038E14(arg1, 0, 0.0f, D_80088E50[D_83503C20 >> 4] * 1700.0f, 0.0f, 0.0f, 0.0f, 0);
@@ -145,8 +142,6 @@ void func_83500300(void) {
 }
 
 /* mkdraft:func_83500708 begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
@@ -154,7 +149,6 @@ extern u8 D_80094F50[];
 // IDO 7.1 emits retail's store order here: the w1 store precedes the w0 store
 // for every packet except E200001C. Writing each assignment on its own line
 // emits w0 before w1 throughout and does not match.
-
 
 void func_83500708(void) {
     UNUSED s32 pad; // FAKE: unused slots; they place y at sp+0x88 and texture at sp+0x80 (score 18 without pad/pad2)
@@ -197,7 +191,6 @@ void func_83500708(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 /* mkdraft:func_83500708 end */
-
 
 // Draws six 0xAA0-byte strips of the texture from asset (68, D_83503E84 ? 1 : 0)
 // in two passes: pass 0 at prim alpha 80, shifted down by D_83503AF0, then pass 1
@@ -264,9 +257,6 @@ void func_83500C14(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
 // Draws eight 0xB00-byte pages of the texture strip from asset (68, 3): for
@@ -277,7 +267,6 @@ extern u8 D_80094F50[];
 // rectangle sizes, the per-row y step and the two texture scales. Byte
 // identical to asm/us/nonmatchings/fragments/1/fragment1_code/func_835012C8.s
 // and to the retail ROM.
-
 
 void func_835012C8(void) {
     s32 archive;
@@ -376,7 +365,6 @@ void func_8350182C(void) {
     if (0) { pass = pass + (pass ? 1 : 2); }
 }
 
-
 void func_83501D3C(void) {
     switch (D_83503BB4) {
         case 2:
@@ -393,11 +381,8 @@ void func_83501D3C(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern void func_8003F114(void *, s32, s32, s32);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern f32 D_80087E50[];
+
 extern unk_D_83503B00 D_83503E88;
 
 #define ROUND_MAX(x) ((x) + ((x) > 0.0f ? 0.5f : -0.5f))
@@ -614,10 +599,6 @@ void func_83501DC0(void) {
 }
 
 /* mkdraft:func_83502BFC begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-
 
 void func_83502BFC(void)
 {
@@ -705,7 +686,6 @@ extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern void func_800088DC(void);
 extern void func_8003C6B8(u8 *);
 
-
 void func_83502EF0(void) {
     func_800088DC();
     if (D_83503F50 == 0) {
@@ -749,7 +729,6 @@ void func_83502EF0(void) {
 /* mkdraft:func_83502EF0 end */
 
 /* mkdraft:func_83503048 begin */
-
 
 void func_83503048(void)
 {
@@ -808,7 +787,6 @@ void func_83503048(void)
 // Arena timer state; D_83503BA8+0xC / +0x10 are its two counters.
 // func_835034A8 (below in this file) drives the same block.
 
-
 void func_83503188(void) {
     f32 *D_83503DA4_ptr = &D_83503DA4;
     f32 temp_fa0;
@@ -851,7 +829,6 @@ void func_83503188(void) {
 /* mkdraft:func_83503188 end */
 
 /* mkdraft:func_83503324 begin */
-
 
 void func_83503324(void) {
     f32 *D_83503DA8_ptr = &D_83503DA8;

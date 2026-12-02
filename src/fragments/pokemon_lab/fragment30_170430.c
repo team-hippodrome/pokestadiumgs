@@ -9,10 +9,11 @@
 #include "3E40.h"
 #include "4AC10.h"
 #include "517E0.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 
-extern s8 D_88006868;
+
 extern void func_88A017B4(u8, s16);
 extern void func_88A01990(void);
 extern void func_8005DFD4(s32, s32);
@@ -55,7 +56,7 @@ void func_88103058(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
+
 void func_88103080(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -69,7 +70,7 @@ void func_881030BC(void) {
 
 /* mkdraft:func_881030F4 begin */
 extern s32 func_8005A228(s8);
-extern s8 D_8800EF41;
+
 
 // Per-frame update of the GB Tower port menu state at D_88104E90. The u8 at +0xD0 counts
 // 0 -> 1 -> 2 and then runs the sequence held in the s8 at +0xD1: 1 runs the func_8005A228
@@ -161,7 +162,7 @@ void func_881030F4(void) {
 }
 /* mkdraft:func_881030F4 end */
 
-extern s32 D_8800687C;
+
 extern s32 func_80048E30(s32, s32, s32, void *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
 
@@ -207,9 +208,9 @@ void func_881033FC(void) {
                    (s16)(*(s16 *)((u8 *)D_88104E90 + 0x2C) * 0x1A + 0xC5));
 }
 
-extern unk_func_881035C0 D_88006020;
-extern u8 D_8800686D[];
-extern u8 D_8800ED50[];
+
+
+
 extern u8 func_88A01074(u8, u8, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
@@ -218,7 +219,7 @@ s32 func_881035C0(u8 arg0) {
     u32 i;
     s16 selected = 0;
     u8 slot;
-    unk_func_881035C0 mask = D_88006020;
+    unk_func_881035C0 mask = *(unk_func_881035C0 *)D_88006020;
     u8 *node;
 
     D_88104E90 = Util_Malloc(212);
@@ -248,7 +249,7 @@ s32 func_881035C0(u8 arg0) {
     slot = func_88004804(0, 3, 80, 140, 0, 3, 255, 255, 255,
                          (s32 *)func_881030F4, (s32 *)func_881033FC,
                          (s32 *)func_88103058, (s32 *)func_88103080, 0, 0);
-    node = D_8800ED50 + slot * 76;
+    node = (u8 *)D_8800ED50 + slot * 76;
     *(u8 **)D_88104E90 = node;
     *(s16 *)(*(u8 **)D_88104E90 + 16) = 479;
     *(s16 *)(*(u8 **)D_88104E90 + 18) = 146;

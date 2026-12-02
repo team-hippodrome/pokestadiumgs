@@ -6,6 +6,7 @@
 #include "44E70.h"
 #include "3280.h"
 #include "audio_cue_dispatch.h"
+#include "fragment30_globals.h"
 
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -90,8 +91,8 @@ void func_8822EB10(s32 arg0) {
     (*(s32 *)((u8 *)(*D_88234970) + (0x2C))) = 0;
 }
 
-extern s32 D_880068B8;
-extern s32 D_882345F4;
+
+
 extern void func_88004990(u8, s32);
 
 
@@ -152,13 +153,9 @@ void func_8822EB78(void) {
 
 #define SCALE_ROUND(k, v, d) ((k) * (v) / (d) + (((v) * (k) / (d) > 0.0f) ? 0.5f : -0.5f))
 #define RAND_OFFSET(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern u8 *D_8800687C;
-extern u8 *D_8800ECC4;
-extern u8 *D_8800ECC8;
+
+
+
 extern char **D_8823466C[];
 extern void func_88002BA0(u8, u8, u8);
 extern void func_88002C2C(u8, u8, u8);
@@ -317,7 +314,7 @@ void func_8822EDA8(void) {
     func_880009A8(GW(GP(GRID, 0), 0x2C), GH(GRID, 4) * 87 + 0x3B, GH(GRID, 6) * 66 + 0x73, 0x56, 0x41, 0, 0);
 }
 
-extern s32 D_880068B8;
+
 
 void func_8822FA0C(void) {
     func_8000612C();
@@ -325,7 +322,7 @@ void func_8822FA0C(void) {
 }
 
 extern void func_88001900();
-extern s32 D_880068B4;
+
 
 void func_8822FA30(void) {
     func_88001900();
@@ -333,8 +330,8 @@ void func_8822FA30(void) {
 }
 
 /* mkdraft:func_8822FA58 begin */
-extern u8 D_8800ED50[];
-extern s32 D_880068B4;
+
+
 extern u8 *func_8004D878(u8 *destination, s32 id, u8 *mon);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
@@ -348,7 +345,7 @@ void func_8822FA58(void *arg0) {
     u8 *node;
 
     src = *(u8 ***)((u8 *)arg0 + 0x10);
-    node = D_8800ED50 + func_88004804(0, 3, 0x33, 0x49, 0, 2, 0xDC, 0xDC, 0xB4, &func_8822EB78, &func_8822EDA8, (s32 *)func_8822FA0C, (s32 *)func_8822FA30, 0, 0) * 0x4C;
+    node = (u8 *)D_8800ED50 + func_88004804(0, 3, 0x33, 0x49, 0, 2, 0xDC, 0xDC, 0xB4, &func_8822EB78, &func_8822EDA8, (s32 *)func_8822FA0C, (s32 *)func_8822FA30, 0, 0) * 0x4C;
     *(void **)((u8 *)D_88234970 + 0) = node;
     *(s16 *)((u8 *)*(void **)((u8 *)D_88234970 + 0) + 0x10) = 0x21C;
     *(s16 *)((u8 *)*(void **)((u8 *)D_88234970 + 0) + 0x12) = 0x17E;
@@ -417,8 +414,8 @@ void func_882300E4(void) {
 }
 
 /* mkdraft:func_8823010C begin */
-extern u8 D_88006020[];
-extern u8 D_8800ED50[];
+
+
 extern void *func_8004C874(s32, s32);
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
@@ -440,7 +437,7 @@ void func_8823010C(s32 arg0) {
     M2C_FIELD(D_88234980, s32 *, 0x10) = 4;
     M2C_FIELD(D_88234980, s16 *, 0x14) = 1;
     M2C_FIELD(D_88234980, s16 *, 0x16) = 4;
-    M2C_FIELD(D_88234980, void **, 0) = (void *) ((func_88004804(D_88234980 + 4, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4, (s32 *) func_88230048, (s32 *) func_882300E4, (s32 *) func_8822FF80, (s32 *) func_8822FFA8, 0, 0) * 0x4C) + D_8800ED50);
+    M2C_FIELD(D_88234980, void **, 0) = (void *) ((func_88004804(D_88234980 + 4, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4, (s32 *) func_88230048, (s32 *) func_882300E4, (s32 *) func_8822FF80, (s32 *) func_8822FFA8, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
     D_880068B4 = 0;
     D_88234724 = 1;
 }

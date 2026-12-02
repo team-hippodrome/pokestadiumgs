@@ -11,7 +11,6 @@
 
 extern F52State* D_86416C00;
 extern u8 D_86409800[], D_86409C70[];
-extern Gfx* D_800D0510;
 extern Gfx* func_87F08E3C(void*, s32);
 extern void func_87F0252C(void*, F52Group*, F52Item*, s32);
 extern void func_87F026E8(F52Group*, F52Item*);

@@ -28,7 +28,6 @@ void func_82900020(s32 arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
 void func_829000A0(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82911B00; }
 
 void func_829000CC(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82911B40; }
@@ -50,9 +49,6 @@ void func_829001E4(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 /* mkdraft:func_82900254 begin */
-extern Gfx D_80094DE0[];
-extern Gfx *D_800D0510;
-
 // Paints the window (arg4, arg5, arg4+arg6, arg5+arg7) minus the box
 // (arg0, arg1, arg0+arg2, arg1+arg3) as eight clamped fill rectangles: the
 // corner and side strips around the box, split so each piece stays axis-aligned.

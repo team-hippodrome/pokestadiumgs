@@ -9,9 +9,10 @@
 #include "fragments/lab_widget_tree/fragment38.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
-
 
 void func_8822C2F0(void) {
     D_880068B8 = 0;
@@ -23,7 +24,7 @@ void func_8822C2FC(void) {
 
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
-extern s32 D_880068B4;
+
 
 void func_8822C30C(void) {
     s8 text[0x20];
@@ -38,10 +39,10 @@ void func_8822C30C(void) {
     }
 }
 
-extern u8 *D_882345F4;
-extern s8 D_88006868;
+
+
 extern u8 LabPC_OpenEvolutionView(s32, u8 *, s32, s32, void *, void *, void *, s32);
-extern s32 D_880068B4;
+
 void func_8822C374(s32 arg0) {
     LabPC_InitEvolutionView();
     LabPC_OpenEvolutionView(arg0, D_882345F4 + 8, D_88006868, (**(u8 ***)D_882345F4)[8] == 2,
@@ -49,7 +50,6 @@ void func_8822C374(s32 arg0) {
                             (u16)(u32)((f32)func_80001FF0() * 0.5f / 2));
     D_880068B4 = 0;
 }
-
 
 void func_8822C4A0(void) {
     s32 sp1C;
@@ -79,20 +79,19 @@ void func_8822C4A0(void) {
     func_80049064(0x140, 0x183, 1, func_8004C874(0x21, var_a1));
 }
 extern void Input_SetRepeatController(void *);
-extern void *D_80087200;
+
 void func_8822C53C(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
     D_88234714 = 1;
 }
 
-extern s32 D_880068B4;
+
 void func_8822C570(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
     Util_Free(*(volatile void **)(&D_88234920));
 }
-
 
 void func_8822C5AC(void) {
     func_88004990(**D_88234920, 0);
@@ -100,7 +99,7 @@ void func_8822C5AC(void) {
     D_88234714 = 0;
 }
 
-extern u8 D_88006020[];
+
 // A plays sound 73 if unk_4C[cursor] is set, otherwise passes cursor to func_8820C114 and
 // closes; B closes; any other input goes to func_88002720 to move the cursor.
 void func_8822C5EC(void) {
@@ -130,7 +129,7 @@ void func_8822C6AC(void) {
 
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8, s32 *, s32 *, s32 *, s32 *, u8, u8);
-extern u8 D_8800ED50[];
+
 void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     s32 i;
     s32 x;
@@ -168,15 +167,14 @@ void func_8822C6D8(u8 arg0, s32 *arg1, u8 *arg2) {
     slot = func_88004804((s32)((u8 *)D_88234920 + 24), 0, (s16)x, 104, 1, 1,
                          220, 220, 180, (s32 *)func_8822C5EC, (s32 *)func_8822C6AC,
                          (s32 *)func_8822C53C, (s32 *)func_8822C570, 0, 0);
-    *D_88234920 = D_8800ED50 + slot * 76;
+    *D_88234920 = (u8 *)D_8800ED50 + slot * 76;
     D_880068B4 = 0;
 }
 
-extern void * D_80087200;
+
 void func_8822C8E0(void) {
     Input_SetRepeatController(D_80087200);
 }
-
 
 void func_8822C904(void) {
     func_88001900();
@@ -185,11 +183,10 @@ void func_8822C904(void) {
 }
 
 /* mkdraft:func_8822C93C begin */
-extern s32 D_880068B4;
-extern void Input_SetRepeatController(void *);
-extern void *D_80087200;
-extern s8 D_88234934;
 
+extern void Input_SetRepeatController(void *);
+
+extern s8 D_88234934;
 
 void func_8822C93C(void)
 {
@@ -311,14 +308,9 @@ void func_8822C93C(void)
 }
 /* mkdraft:func_8822C93C end */
 
-extern f32 D_80087E50[];
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern Gfx *D_800D0510;
-extern void *D_8800687C;
+
 extern s32 D_882345D0;
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-
 
 void func_8822CC50(void) {
     s32 x;
@@ -405,7 +397,7 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     slot = func_88004804(0, 3, x, y, 0, 1, 220, 220, 180,
                          (s32 *)func_8822C93C, (s32 *)func_8822CC50,
                          (s32 *)func_8822C8E0, (s32 *)func_8822C904, 2, 0);
-    *(u8 **)D_88234930 = D_8800ED50 + slot * 76;
+    *(u8 **)D_88234930 = (u8 *)D_8800ED50 + slot * 76;
     *(s16 *)(*(u8 **)D_88234930 + 16) = width;
     *(s16 *)(*(u8 **)D_88234930 + 18) = 61;
     D_880068B4 = 0;

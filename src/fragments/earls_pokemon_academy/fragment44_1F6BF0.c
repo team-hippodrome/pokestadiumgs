@@ -223,7 +223,7 @@ void func_8AF090F0(f32 *arg0, f32 arg1, f32 arg2) {
 }
 
 
-extern u8 *D_8AF263C0;
+
 extern void func_8AF00130(s32);
 extern void func_8AF09CC8(void);
 extern void func_8AC06400(void *, void *);
@@ -238,7 +238,7 @@ s16 func_8AF09130(void) {
     u16 h;
     switch (D_8AF2CB74) {
     case 0:
-        b = *(u16 *)(D_8AF263C0 + 8);
+        b = *(u16 *)(((u8 *)D_8AF263C0) + 8);
         if (b & 0x4000) {
             func_8AF00130(3);
             ret = 7;
@@ -278,7 +278,7 @@ s16 func_8AF09130(void) {
         }
         break;
     case 1:
-        b = *(u16 *)(D_8AF263C0 + 8);
+        b = *(u16 *)(((u8 *)D_8AF263C0) + 8);
         if (b & 0x8000) {
             func_8AF00130(0xC1);
             D_8AF2CB80 = 0;
@@ -288,7 +288,7 @@ s16 func_8AF09130(void) {
             func_8AF00130(3);
             D_8AF2CB74 = 5;
         } else {
-            h = *(u16 *)(D_8AF263C0 + 0xC);
+            h = *(u16 *)(((u8 *)D_8AF263C0) + 0xC);
             if ((h & 0x800) && D_8AF2C9E0 > 0) {
                 func_8AF00130(1);
                 D_8AF2C9E0--;
@@ -299,7 +299,7 @@ s16 func_8AF09130(void) {
         }
         break;
     case 2:
-        h = *(u16 *)(D_8AF263C0 + 0xC);
+        h = *(u16 *)(((u8 *)D_8AF263C0) + 0xC);
         if ((h & 0x800) && D_8AF2CB62 > 0) {
             D_8AF2CB62--;
             func_8AF00130(1);
@@ -313,7 +313,7 @@ s16 func_8AF09130(void) {
             D_8AF2CB60++;
             func_8AF00130(1);
         } else {
-            b = *(u16 *)(D_8AF263C0 + 8);
+            b = *(u16 *)(((u8 *)D_8AF263C0) + 8);
             if (b & 0x8000) {
                 if (D_8AF2C9E2 < 0x11) {
                     func_8AF00130(0xC1);

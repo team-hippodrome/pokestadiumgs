@@ -135,9 +135,6 @@ void func_82508268(void) {
 }
 
 /* mkdraft:func_825082C8 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
-extern u8 D_80094E38[];
 
 // Walks the 160-by-120 two-bit cell mask that starts 8 bytes into the transition
 // state and emits one gDPFillRectangle per horizontal run of set (or unset) cells,
@@ -205,7 +202,6 @@ void func_825082C8(s16 *arg0) {
 }
 /* mkdraft:func_825082C8 end */
 
-extern Gfx *D_800D0510;
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 void CellularTransition_Draw(void) {
     switch (D_82509680) {

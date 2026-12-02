@@ -49,11 +49,7 @@ void func_87F0CB58(void) {
 }
 
 
-extern Gfx D_80094E38[];
 
-extern Gfx D_80094F50[];
-
-extern Gfx *D_800D0510;
 
 void func_87F0CB68(void) {
     f64 time;

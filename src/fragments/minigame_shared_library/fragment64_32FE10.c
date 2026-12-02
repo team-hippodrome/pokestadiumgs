@@ -100,11 +100,6 @@ void func_87F0D5B8(u8 *arg0) {
     func_87F0277C(arg0 + 0xC);
 }
 /* mkdraft:func_87F0D600 begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern Gfx *D_800D0510;
-
-
 void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     s32 sp6C;
     u8 *sp68;
@@ -187,7 +182,6 @@ s32 func_87F0D96C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 /* mkdraft:func_87F0DA08 begin */
-extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 
 // Color byte view of unk_3C, whose four bytes gDPSetEnvColor takes as separate

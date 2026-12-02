@@ -2,7 +2,6 @@
 #include "fragment64.h"
 #include "36300.h"
 
-
 void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *arg4) {
     f32 tmp[4][4];
     f32 rot[4][4];
@@ -32,8 +31,6 @@ void func_87F05FB0(f32 out[4][4], f32 basis[4][4], f32 *pos, u16 *angles, void *
 }
 
 /* mkdraft:func_87F06094 begin */
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 
 void func_87F06094(f32 *arg0, u16 *arg1) {
     f32 sx;

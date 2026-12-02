@@ -7,6 +7,7 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 
@@ -17,7 +18,7 @@ void func_88229EE0(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
+
 
 void func_88229F08(void) {
     Input_SetRepeatController(D_80087200);
@@ -125,7 +126,7 @@ s32 func_88229FB0(void) {
 extern void func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, s32);
 extern void func_8821D930(s32);
-extern s32 D_8800687C;
+
 // EntryCache186690 *: byte 0xC is the count of entries Deck_ReadEntries filled.
 //@{src/fragments/31/fragment31_189760.c}
 extern u8 *D_882347C4;
@@ -177,7 +178,7 @@ void func_8822A2B4(void) {
 /* mkdraft:func_8822A2B4 end */
 
 extern u8 D_88000E4C[];
-extern u8 D_8800ED50[];
+
 extern u8 D_88234758[];
 extern u8 *D_882347C4;
 extern s32 func_80049290(s32 font, s32 flags, s32 text);
@@ -238,10 +239,10 @@ void func_8822A534(void) {
     *(s16 *)((u8 *)(u32)D_882348D0 + 0x1E) = 4;
 
     *(s32 *)((u8 *)(u32)D_882348D0 + 0) = func_88004804((u8 *)(u32)D_882348D0 + 0xC, 2, 0xA7, 0x7C, 0, 1, 0xDC, 0xDC, 0xB4,
-                           func_88229FB0, func_8822A2B4, func_88229EE0, func_88229F08, 2, 0) * 76 + D_8800ED50;
+                           func_88229FB0, func_8822A2B4, func_88229EE0, func_88229F08, 2, 0) * 76 + (u8 *)D_8800ED50;
 
     *(s32 *)((u8 *)(u32)D_882348D0 + 4) = func_88004804(0, 3, (s16)(*(u16 *)((u8 *)*(s32 *)(u32)D_882348D0 + 0x10) + 0xAB), 0x7C, 0, 1, 0x96, 0x96, 0x82,
-                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + D_8800ED50;
+                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + (u8 *)D_8800ED50;
     *(u16 *)((u8 *)*(s32 *)((u8 *)(u32)D_882348D0 + 4) + 0x12) = *(u16 *)((u8 *)*(s32 *)(u32)D_882348D0 + 0x12);
 
     if (D_882347C4[0xC] == 0) {
@@ -258,7 +259,7 @@ void func_8822A534(void) {
              : 61) + 41;
 
     *(s32 *)((u8 *)(u32)D_882348D0 + 8) = func_88004804(0, 3, 0xA7, 311, 0, 1, 0xDC, 0xDC, 0xB4,
-                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + D_8800ED50;
+                           D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 2, 0) * 76 + (u8 *)D_8800ED50;
     *(s16 *)((u8 *)*(s32 *)((u8 *)(u32)D_882348D0 + 8) + 0x10) = 311;
     *(s16 *)((u8 *)*(s32 *)((u8 *)(u32)D_882348D0 + 8) + 0x12) = 123;
     D_880068B4 = 0;

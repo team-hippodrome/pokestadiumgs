@@ -1,4 +1,5 @@
 #include "global.h"
+extern Gfx D_80097218[];
 #include "4F800.h"
 #include "44E70.h"
 #include "4AC10.h"
@@ -215,8 +216,6 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DB8[], D_80094DE0[], D_80097218[];
 // Fills the panel interior, draws its texture border, then traverses child nodes.
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y) {
     s32 fill_value;
@@ -359,7 +358,6 @@ void UiImageNode_SetRenderState(u8 *node) {
     }
 }
 
-extern Gfx D_80094F50[];
 // Resolves the animated image entry, clips it, and draws at its native dimensions.
 // Palette lookup is enabled only for CI images and restored before the default display list.
 //@src/4CC20.c

@@ -3,7 +3,6 @@
 #include "3280.h"
 
 
-extern s32 D_800D0510;
 void Gfx_InitDisplayListBuffers(s32 arg0, s32 arg1) {
     ((DisplayListState *)&D_800D0518)->index = 0;
     ((DisplayListState *)&D_800D0518)->size = arg0;
@@ -25,7 +24,7 @@ void Gfx_SwapDisplayListBuffer(void) {
     state->index = state->index ^ 1;
     entry = state->entries + state->index;
     state->entries[2] = *entry + state->size;
-    D_800D0510 = *entry;
+    D_800D0510 = (Gfx *)*entry;
 }
 
 void Gfx_GetDisplayListRange(void **arg0, s32 *arg1) {
@@ -35,7 +34,7 @@ void Gfx_GetDisplayListRange(void **arg0, s32 *arg1) {
         s16 index;
     };
     struct DisplayListState *state = (struct DisplayListState *)&D_800D0518;
-    *arg1 = D_800D0510 - state->entries[state->index];
+    *arg1 = (s32)D_800D0510 - state->entries[state->index];
     *arg0 = (void *)state->entries[state->index];
 }
 
@@ -52,5 +51,4 @@ u32 Gfx_AllocDisplayList(s32 arg0) {
     return result;
 }
 
-extern s32 D_800D0510;
-s32 Gfx_GetDisplayListRemaining(void) { return D_800D0520 - D_800D0510; }
+s32 Gfx_GetDisplayListRemaining(void) { return D_800D0520 - (s32)D_800D0510; }

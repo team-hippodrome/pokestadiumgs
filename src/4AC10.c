@@ -5,8 +5,6 @@
 #include "8470.h"
 #include "4CC20.h"
 
-
-extern Gfx *D_800D0510;
 extern void func_80044270(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 void Ui_DrawTexturedRect8x8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4) {
     s32 local0;
@@ -68,8 +66,6 @@ void Ui_DrawBorderStyleC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
 void Ui_FillInsetRectangleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, (arg4 << 16) | arg4);
@@ -80,8 +76,6 @@ void Ui_FillInsetRectangleA(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
 void Ui_FillInsetRectangleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPSetFillColor(D_800D0510++, (arg4 << 16) | arg4);
@@ -127,9 +121,6 @@ void Ui_DrawGradientQuad(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, u8 *a
 }
 /* mkdraft:Ui_DrawGradientQuad end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (StageContext_IsHighResolution() != 0) {
@@ -143,9 +134,6 @@ void Ui_DrawBorderedPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     if (arg2 >= 15 && arg3 >= 15) {
         if (StageContext_IsHighResolution() != 0) {
@@ -163,9 +151,6 @@ void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (StageContext_IsHighResolution() != 0) {
@@ -179,9 +164,6 @@ void func_8004AE3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void func_8004AF18(s32 arg0, s32 arg1) {
     s32 result;
     if (StageContext_IsHighResolution() != 0) {
@@ -220,13 +202,11 @@ void Ui_DrawAnimatedTextureMarker(s16 arg0, s16 arg1)
 }
 
 /* mkdraft:func_8004B09C begin */
-extern f32 D_80087E50[];
 
 // Draws the four 0x10x0xF textured corners of the arg0/arg1/arg2/arg3 rectangle.
 // arg4 points at a u16 angle; the corner inset follows that angle's sine
 // (D_80087E50 is the 512-entry sine table indexed by angle >> 4) and advances
 // by 0x2000 per frame when arg8 is nonzero.
-
 
 s32 func_8004B09C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 *arg4, u8 arg5, u8 arg6, u8 arg7, s32 arg8) {
     s32 sp6C;
@@ -273,7 +253,6 @@ extern void func_800459AC(u8 *image, u8 format, u8 size, u16 width, s32 height, 
 // the four edges are stretched between them; an edge passes 0 for the texture coordinate of the axis it stretches,
 // together with dsdx or dtdy 0, which repeats the corner's first column or row across the edge. The nine-slice
 // center is not drawn. tex_s and tex_t are the texture coordinates of the last texel.
-
 
 void func_8004B35C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     TextureRenderHeader *hdr;

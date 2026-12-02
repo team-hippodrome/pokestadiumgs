@@ -40,7 +40,6 @@ extern struct Fragment13GroupAnchor D_82407370[];
 extern struct Fragment13GroupItemSpan D_824073A4[];
 
 
-extern Gfx *D_800D0510;
 void Fragment13_DrawClippedTextureRect(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, f32 arg6, f32 arg7) {
     f32 right;
     f32 bottom;
@@ -110,10 +109,6 @@ void func_82401000(void) {
     D_82407860 = func_8004C990(0xEB, 3);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern u8 D_80094DB8[];
 void func_82401198(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg2 < 4 || arg3 < 4) {
         return;
@@ -194,7 +189,6 @@ void func_82401DD4(s32 arg0) {
     func_800495F8(0xA0, 0x12, 1, (const char *)(u32)value);
 }
 
-extern Gfx *D_800D0510;
 void func_82401E30(s32 arg0, s32 arg1) {
     gDPSetEnvColor(D_800D0510++, 0xAA, 0xAA, 0xFF, 0xFF);
     func_8004D1FC((u8 *)(u32)D_82407838);
@@ -207,7 +201,6 @@ void func_82401F08(s32 arg0, s32 arg1) {
     Fragment13_DrawClippedTextureRect((f32)arg0, (f32)arg1, (f32)*(u16 *)(u8 *)(u32)D_8240783C, (f32)*(u16 *)((u8 *)(u32)D_8240783C + 2), 0, 0, 1.0f, 1.0f);
 }
 
-extern Gfx *D_800D0510;
 void func_82401FE0(s32 arg0, s32 arg1) {
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
     func_8004D1FC((u8 *)(u32)D_82407830);
@@ -238,9 +231,6 @@ void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
 
 extern void func_82401DD4(s32);
 extern void func_82401F08(s32, s32);
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void func_824021AC(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_800498C4();
@@ -261,9 +251,6 @@ extern void func_82401DD4(s32);
 extern void func_82401FE0(s32, s32);
 extern void func_82401E30(s32, s32);
 extern void func_82401F08(s32, s32);
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void func_8240227C(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         func_800498C4();
@@ -284,7 +271,6 @@ void func_8240227C(s32 arg0, s32 arg1) {
     func_800499EC();
 }
 
-extern Gfx * D_800D0510;
 void Fragment13_DrawTintedPanel(void *context, s32 x_center, s32 y_center, u16 *size, void *selector, f32 amount, u8 *color) {
     f32 texture_scale;
     f32 blend;
@@ -417,9 +403,6 @@ void Fragment13_DrawScrollIndicatorPanel(void *arg0, void *list, f32 selection, 
 
 extern Color_RGB8 D_82407870;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern Gfx * D_800D0510;
 void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, s16 group, f32 amount, s32 base_y, s32 show, s32 direction) {
     s32 y;
     s32 x;
@@ -592,7 +575,6 @@ void func_82403624(s32 arg0, void *arg1, s32 group, f32 amount, s32 end, s32 sta
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern void func_82400BD0(f32, f32, f32, f32, s32, s32, f32, f32);
-extern u8 D_80094EC0[];
 
 
 void func_82403C84(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
@@ -648,9 +630,6 @@ f32 func_82403F10(void) {
     return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void func_82403F58(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
@@ -658,9 +637,6 @@ void func_82403F58(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 void func_82404000(void) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
@@ -1317,7 +1293,6 @@ void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s3
     }
 }
 
-extern Gfx *D_800D0510;
 extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 s32 func_82405EE0(s32 arg0, S1_GraphNode *arg1) {

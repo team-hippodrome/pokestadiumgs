@@ -73,6 +73,7 @@ s32 func_84134A10(u16 arg0, s16 *arg1, u16 *arg2) {
 }
 
 #include "color_adjustment.h"
+#include "controller.h"
 
 
 /* The prefix used here; the full snapshot occupies 640 bytes. */
@@ -2462,7 +2463,6 @@ void func_8413C6AC(u8 arg0, u16 arg1) {
 }
 
 extern void GfxImage_FillCurrent(s32 *, s32);
-extern u8 D_800D0510;
 void func_8413C7C0(void) {
     GfxImage_FillCurrent(&D_800D0510, 1);
     if ((*(u8 *)((u8 *)(D_84195280) + (0x4B02))) != 0) {
@@ -2704,7 +2704,7 @@ M2C_UNK func_8413CE84();                            /* extern */
 M2C_UNK func_84145BA0(u8);                          /* extern */
 M2C_UNK func_8414605C();                            /* extern */
 M2C_UNK func_841482BC();                            /* extern */
-extern u8 *D_80087200;
+
 extern s32 D_84186150;
 extern s32 D_84186174;
 
@@ -2872,7 +2872,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
     func_80062304(handle);
 }
 
-extern u8 D_800CE060[];
+
 void Battle_InitializeSideDisplayStates(void) {
     s32 i;
     u8 side;

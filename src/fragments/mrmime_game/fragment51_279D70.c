@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment51.h"
 #include "3FBE0.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 
 /* mkdraft:func_86303F50 begin */
-extern Gfx *D_800D0510;
 extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
@@ -33,7 +33,6 @@ void func_86303F50(s32 arg0, s32 arg1) {
 /* mkdraft:func_86303F50 end */
 
 /* mkdraft:func_863040C4 begin */
-extern Gfx *D_800D0510;
 extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
@@ -57,9 +56,6 @@ void func_863040C4(s32 arg0, s32 arg1) {
 /* mkdraft:func_863040C4 end */
 
 s32 func_87F026E8(s32, void *);
-extern s32 D_87F119D8;
-extern void *D_87F119DC;
-
 void func_8630421C(void)
 {
   s32 temp_v0;
@@ -73,7 +69,7 @@ void func_8630421C(void)
  dummy_label_621702: ;
   new_var = 1.0f - (((f32) (*((s32 *) (0x1C + ((u8 *) D_87F119DC))))) / 7.0f);
   temp_v0 = (s8) ((u32) (200.0f * new_var));
-  *((s8 *) (((u8 *) D_87F119DC) + 0x41)) = temp_v0;
+  *((s8 *) (&D_87F119DC->unk_41)) = temp_v0;
 }
 extern u8 *D_863075D8;
 extern void *func_87F025B8(void *, void *);
@@ -99,8 +95,6 @@ void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
 }
 
 /* mkdraft:func_863043E4 begin */
-extern s32 D_87F119D8;
-extern void *D_87F119DC;
 extern u8 *D_863075D8;
 extern s32 func_87F026E8(s32, void *);
 
@@ -111,7 +105,7 @@ void func_863043E4(void)
     void *owner;
     f32 scale;
 
-    parent = *((void **) (((u8 *) D_87F119DC) + 0x38));
+    parent = D_87F119DC->unk_38;
     if (!(*((s32 *) (((u8 *) parent) + 0xC)) & 1))
     {
         func_87F026E8(D_87F119D8, D_87F119DC);

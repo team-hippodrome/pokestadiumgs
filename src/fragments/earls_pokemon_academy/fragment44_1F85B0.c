@@ -43,8 +43,6 @@ void func_8AF0A340(void) {
 }
 /* mkdraft:func_8AF0A340 end */
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 void func_8AF0A3A8(s32 x, s32 y, s16 index) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8004D1FC(D_8AF2D510[index]);
@@ -53,7 +51,6 @@ void func_8AF0A3A8(s32 x, s32 y, s16 index) {
 }
 
 /* mkdraft:func_8AF0A4AC begin */
-extern Gfx D_80094F50[];
 extern s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2);
 
 
@@ -451,7 +448,7 @@ s32 func_8AC006F4();
 s32 func_8AC007FC();
 s32 func_8AC063AC(s32 *, u16, s16);
 s32 func_8AF00130(s32);
-extern void *D_8AF263C0;
+
 
 s16 func_8AF0B544(void)
 {
@@ -532,8 +529,6 @@ s16 func_8AF0B544(void)
   D_8AF2D508 += 1;
   return var_a2;
 }
-
-extern Gfx *D_800D0510;
 
 void func_8AF0B724(s32 arg0, s32 arg1) {
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2,

@@ -5,6 +5,8 @@
 #include "audio_cue_dispatch.h"
 #include "dp_intro.h"
 #include "65820.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 /* mkdraft:func_88500020 begin */
@@ -136,8 +138,8 @@ void func_88500494(void) {
     func_88004180();
     func_80008648();
 }
-extern s32 D_880068B4;
-extern u8 *D_80087200;
+
+
 extern s32 func_88504E94(s32);
 extern s32 fragment29_main(u8);
 
@@ -156,10 +158,10 @@ s32 func_8850052C(void) {
                 }
                 break;
             case 1:
-                if (*(u16 *)(D_80087200 + 8) & 0x4000) {
+                if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
                     func_800226C0(3);
                     func_885002A0(7);
-                } else if (*(u16 *)(D_80087200 + 8) & 0x8000) {
+                } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
                     func_800226C0(2);
                     func_885002A0(2);
                 }
@@ -286,10 +288,10 @@ s32 func_8850089C(void) {
 
 /* mkdraft:func_885009D0 begin */
 extern s32 D_80128C64;
-extern s32 D_880068B4;
-extern s32 D_8800ECC0;
-extern s32 D_8800ECC4;
-extern s32 D_8800ECC8;
+
+
+
+
 extern s32 D_8800ECF4;
 extern s32 D_8800ECF8;
 extern s32 D_8800ED08;
@@ -396,7 +398,7 @@ M2C_UNK func_8850089C();                            /* extern */
 M2C_UNK func_885009D0();                            /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
-extern s32 D_8800687C;
+
 
 s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
     s32 sp24;

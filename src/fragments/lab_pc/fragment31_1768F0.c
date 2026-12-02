@@ -4,6 +4,7 @@
 #include "517E0.h"
 #include "615D0.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 
@@ -33,7 +34,7 @@ void func_88203670(s32 type, u8 *entries, u8 count) {
 
 extern LabPCStorageList D_88234630[];
 extern s32 D_88234660;
-extern u8 D_88006868[];
+
 extern s32 GbSave_GetRecordCapacity(s32);
 
 void func_88203744(void *pool) {
@@ -52,7 +53,7 @@ void func_88203744(void *pool) {
             case 0:
             case 1:
                 list->capacity = GbSave_GetRecordCapacity(D_88233760[i]);
-                bank = *(s8 *)D_88006868;
+                bank = D_88006868;
                 break;
             case 2:
             case 3:
@@ -243,7 +244,7 @@ loop_1:
     return var_v1 & 0xFF;
 }
 
-extern u8 D_88006868[];
+
 extern s32 D_88234670[];
 void func_88204080(void *arg0) {
     s32 var_s4;
@@ -251,7 +252,7 @@ void func_88204080(void *arg0) {
     s32 var_s0;
     s32 var_s1;
 
-    var_s4 = func_8005CB38(*(s8 *)D_88006868, 33);
+    var_s4 = func_8005CB38(D_88006868, 33);
     var_s6 = func_800532C4(17);
     D_88234670[0] = mem_pool_alloc(arg0, var_s4 << 2);
     D_88234670[1] = mem_pool_alloc(arg0, var_s6 << 2);
@@ -260,7 +261,7 @@ void func_88204080(void *arg0) {
         do {
             *(void **)(D_88234670[0] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 9);
-            func_8005EE88(*(s8 *)D_88006868, var_s1,
+            func_8005EE88(D_88006868, var_s1,
                          *(void **)(D_88234670[0] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s4);

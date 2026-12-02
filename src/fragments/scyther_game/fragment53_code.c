@@ -16,7 +16,6 @@ extern struct Fragment53ActorState D_86511698[];
 extern struct Fragment53Model D_8650E120[];
 
 
-extern Gfx *D_800D0510;
 extern void *Gfx_AllocDisplayList(s32 arg0);
 extern void func_8003CD84(void);
 extern s32 D_8650C5E0;
@@ -45,7 +44,6 @@ void func_86500020(s32 arg0, void *arg1)
   }
 }
 
-extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 extern void *Gfx_AllocDisplayList(s32 arg0);
 
@@ -162,7 +160,6 @@ void func_86500780(s32 arg0, S1_GraphNode *arg1) {
 }
 
 /* mkdraft:func_86500D5C begin */
-extern Gfx *D_800D0510;
 extern Gfx D_8650CEA8[];
 extern Vtx D_8650BFC0;
 extern Vtx D_8650BFD0;
@@ -207,7 +204,6 @@ void func_86500D5C(s32 arg0, S1_GraphNode *arg1) {
 /* mkdraft:func_86500D5C end */
 
 /* mkdraft:func_86500EF8 begin */
-extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 
 
@@ -1298,7 +1294,6 @@ void Fragment53_UpdateActorModelHeights(s32 arg0, S1_GraphNode *arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
 s32 func_865046A8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPSetEnvColor(D_800D0510++, 255, 100, 100, 255);

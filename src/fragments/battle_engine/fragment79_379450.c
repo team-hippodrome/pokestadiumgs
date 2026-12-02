@@ -139,21 +139,20 @@ s32 func_8410A2C8(s32 arg0) {
     return ((((r << 11) | (g << 6)) | (b << 1)) | 1) & 0xFFFF;
 }
 
-extern u8 D_800D0510[];
 extern void GfxImage_ClearDepthRectangle(u8 *, s32, s32, s32, s32);
 extern void GfxImage_FillCurrent(u8 *, s32);
 extern s32 func_8410A2C8(s32);
 void func_8410A444(void) {
     s32 value = D_84190204;
     if (value == 0) {
-        GfxImage_ClearDepthRectangle(D_800D0510, 0, 0, 0x140, 0xF0);
+        GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     } else if (value == -1) {
-        GfxImage_FillCurrent(D_800D0510, 1);
+        GfxImage_FillCurrent(&D_800D0510, 1);
     } else if ((u32)value < 0x10000) {
         s32 converted = func_8410A2C8(value & 0xFFFF);
-        GfxImage_FillCurrent(D_800D0510, converted & 0xFFFF);
+        GfxImage_FillCurrent(&D_800D0510, converted & 0xFFFF);
     } else {
-        GfxImage_FillCurrent(D_800D0510, 1);
+        GfxImage_FillCurrent(&D_800D0510, 1);
     }
 }
 

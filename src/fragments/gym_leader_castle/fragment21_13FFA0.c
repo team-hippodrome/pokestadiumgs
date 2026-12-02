@@ -16,7 +16,6 @@ s32 func_82500020(s32 arg0, void *arg1) {
 
 s32 func_82500064(s32 arg0, s32 arg1) { switch (arg0) { case 0: D_82508F80 = arg1; break; case 1: break; default: break; } return 0; }
 
-extern f32 D_80088E50[];
 s32 func_8250008C(s32 arg0, u8 *arg1) {
     u16 *state;
     u16 value;
@@ -46,7 +45,6 @@ s32 func_8250008C(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern f32 D_80088E50[];
 s32 func_82500120(s32 arg0, u8 *arg1) {
     u16 *state;
     u16 value;
@@ -87,9 +85,6 @@ s32 func_825001B4(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_825001F8 begin */
-extern Gfx *D_800D0510;
-
-
 // Emits one color pair for the entry selected by *(s32 *)(arg1 + 0x20): a display
 // list from D_82508760, then gDPSetPrimColor/gDPSetEnvColor built from the two RGBA
 // quadruples that func_82502120 writes to prim/env. The two colors are read from the
@@ -97,7 +92,6 @@ extern Gfx *D_800D0510;
 // is set, and from arg1 + 0x24/0x26 otherwise; a negative second component falls back
 // to the 0x20/0x28 pair of the table. func_8004C990 packs the pair, and func_8004D19C
 // receives the packed color with the halfwords at arg1 + 8/0xA and two zero arguments.
-
 
 s32 func_825001F8(s32 arg0, void *arg1)
 {
@@ -189,8 +183,6 @@ f32 func_825003DC(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 *arg5) {
 }
 
 /* mkdraft:func_825004A4 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
 
 // Four-byte colour word read as r, g, b, a by the G_SETENVCOLOR / G_SETPRIMCOLOR
 // packing macros. func_82500EF4, declared further down this file, gives the same

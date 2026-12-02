@@ -177,7 +177,6 @@ void func_82907188(void) {
 }
 
 
-extern Gfx *D_800D0510;
 extern char D_829174E0[], D_829174E4[], D_829174E8[], D_829174EC[], D_829174F0[], D_829174F4[];
 
 void func_82907274(s16 arg0) {

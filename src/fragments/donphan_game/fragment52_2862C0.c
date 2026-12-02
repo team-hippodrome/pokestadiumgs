@@ -4,7 +4,6 @@
 #include "36300.h"
 #include "4CC20.h"
 
-
 void func_86407E00(u8 *arg0, f32 arg1, f32 arg2) {
     *(s32 *)(arg0 + 0x18) = 0;
     *(s32 *)(arg0 + 0x1C) = 0;
@@ -27,7 +26,6 @@ void func_86407E2C(u8 *arg0, f32 arg1, f32 arg2, s32 arg3) {
 
 /* mkdraft:func_86407E58 begin */
 extern u32 func_87F00930(void);
-extern f32 D_80088E50[];
 
 // Eases one menu tile from its start position (0x8, 0xC) toward its end position
 // (0x10, 0x14) and writes the rounded result to (0x0, 0x4). 0x18 counts elapsed
@@ -37,7 +35,6 @@ extern f32 D_80088E50[];
 // reports that rendering advances the frame, the same test func_861086AC uses
 // before GeoRender_AdvanceFrameCounter. func_86407E2C sets both positions and the
 // total; func_864082A8 calls func_86408048, which eases each of the five tiles.
-
 
 void func_86407E58(u8 *arg0) {
     f32 angle;
@@ -130,9 +127,6 @@ void func_8640826C(void) {
     func_86407E2C(temp + 0x8C, -70.0f, 86.0f, 0x14);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 // Defined without parameters in fragment64; this caller passes the display
 // list it just queued, which is what keeps the address in a0 across the call.
 extern void func_87F061F0(u32);

@@ -142,7 +142,7 @@ void func_8AF09CF4(void) {
     *(u16 *)((u8 *)btn + 2) |= 2;
 }
 
-extern void *D_8AF263C0;
+
 extern u8 D_8AF2BDC4[];
 extern s16 D_8AF2D302;
 extern void func_8AC0619C(void *, u16);

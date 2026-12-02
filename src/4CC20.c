@@ -351,7 +351,6 @@ u8 *func_8004CB28(u8 *arg0) {
     return result;
 }
 
-extern Gfx *D_800D0510;
 extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.

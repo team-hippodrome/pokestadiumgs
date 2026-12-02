@@ -14,6 +14,7 @@
 #include "7A50.h"
 #include "geo.h"
 #include "fragment17.h"
+#include "controller.h"
 
 // Legacy D_8220EC40..D_8220EC4A views address this same loader-cleared state.
 static F17FadeRenderState sFadeState;
@@ -70,13 +71,11 @@ s32 func_82206950(void) {
     return alpha;
 }
 
-extern Gfx *D_800D0510;
 void func_822069A4(void) { s16 *count_ptr = &D_8220EC44; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, D_8220DBC8); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); func_80046634(((s32 *)D_8220DA08)[1]); } }
 
 /* mkdraft:func_82206A2C begin */
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
-
 
 void func_82206A2C(void) {
     s16 *D_8220EC48_ptr = &D_8220EC48;
@@ -165,8 +164,6 @@ void func_82206BA4(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
         }
     }
 }
-
-extern f32 D_80087E50[];
 
 s32 func_82206EB8(s32 mode, S1_unk_D_86002F58_004_000 *node) {
     s32 index = ((s32)node->unk_000.unk_14);
@@ -294,7 +291,6 @@ s32 func_822071E8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1)
   return 0;
 }
 
-
 s32 func_822072D0(s32 mode, S1_GraphNode *node) {
     s32 index = ((s32)node->unk_14);
     s32 offset = index * 4;
@@ -323,7 +319,6 @@ s32 func_822072D0(s32 mode, S1_GraphNode *node) {
     }
     return 0;
 }
-
 
 s32 func_82207414(s32 mode, S1_unk_D_86002F58_004_000 *node) {
     s32 index = ((s32)node->unk_000.unk_14);
@@ -432,7 +427,6 @@ void func_82207714(s32 arg0) {
     }
 }
 
-
 extern void func_8005487C(u8 *);
 extern s32 func_800562B8(s32);
 extern void func_822068E0(void);
@@ -442,7 +436,6 @@ extern void func_8005053C(s32, u8 *);
 extern void func_80050578(s32, void *);
 extern s32 func_82205B00(s32, void *);
 extern s32 func_82205C14(s32, void *);
-
 
 // Defined in src/fragments/17/fragment17_113A60.c.
 
@@ -724,7 +717,6 @@ void func_82208518(void) {
     func_80008648();
 }
 
-
 s32 func_822085EC(void) {
     s32 var_v0 = 0;
     u8 *var_v1 = (u8 *)D_8220EB80;
@@ -745,7 +737,7 @@ s32 func_822085EC(void) {
 
 /* mkdraft:func_82208678 begin */
 extern u32 func_800060E8(void);
-extern void *D_80087200;
+
 
 // Selection update for the two modes of this fragment's menu, dispatched on D_8220EC38.
 // Mode 1 clamps the s16 cursor at node + 0x2, mode 2 the one at node + 0x4, where "node" is
@@ -757,7 +749,6 @@ extern void *D_80087200;
 // mode's cursor set to 1; bit 0x4000 in mode 2 switches back to mode 1. Returns 1 when a
 // confirmation was accepted (func_8220AC64 is then called for its switch side effects) and
 // -1 when bit 0x4000 was seen in mode 1.
-
 
 s32 func_82208678(void) {
     s32 old_cursor;
@@ -992,7 +983,6 @@ s32 func_82208A1C(s32 arg0) {
     }
     return state;
 }
-
 
 extern s32 StageContext_GetFadeMode(void); extern void func_800086A4(s32); extern void StageFade_StartFromOpaque(s32); extern void func_80064D28(void); extern void func_8220B930(void); extern void func_8220C340(void); extern void func_82204148(void); extern s32 func_82208A1C(s32); extern void func_800548C4(void *); extern void func_80051D64(s32, s32); extern s32 D_8220DA0C; extern u8 D_8220EC28[];
 void func_82208DCC(void) {

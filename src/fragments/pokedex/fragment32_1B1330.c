@@ -7,6 +7,8 @@
 #include "65820.h"
 #include "4C2E0.h"
 #include "audio_cue_dispatch.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 extern void func_8004300C();
@@ -91,7 +93,7 @@ void func_883002B8(void) {
 
 void func_88300304(void) { func_8004C8C0(155); func_8004C8C0(265); }
 
-extern s8 D_88006868;
+
 extern u8 D_88308E18[];
 extern s32 D_88601890;
 extern s32 func_8005DE1C(s32 index);
@@ -202,9 +204,9 @@ void func_883005B8(s32 arg0) {
     func_80044270((s32) (s16) ((arg0 * 0x3C) + 0x43), 0xD5, 0x3C, 0x3E, -0x10, -0x10, 0x400, 0x400, 0);
 }
 
-extern s32 D_8800687C;
+
 extern s32 D_88601890;
-extern u8 D_8800686D[];
+
 
 void func_88300640(void) {
     s32 i;
@@ -237,7 +239,6 @@ void func_88300640(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 void func_8830088C(void) {
@@ -315,7 +316,7 @@ extern s32 func_88307F28();
 extern void func_88305CA8();
 extern s32 func_80043064(void *);
 extern void func_880020CC();
-extern s32 D_80087200;
+
 
 #define SEL ((u8 *)D_8860189C)
 #define SELS(o) (*(s16 *)(SEL + (o)))
@@ -661,16 +662,11 @@ end:
 #define GW(a, b) { Gfx *_g = (Gfx *)(D_800D0510++); _g->words.w0 = (a); _g->words.w1 = (b); }
 #define COLPS(p) (((u32)(((p)[0]) & 0xFF) << 24) | ((u32)(((p)[1]) & 0xFF) << 16) | ((u32)(((p)[2]) & 0xFF) << 8) | 0xFF)
 
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern Gfx D_80094EC0[];
-extern Gfx D_80094E00[];
 extern u8 D_88308E38[];
-extern s32 D_8800687C;
+
 extern s32 D_88308968;
-extern s32 D_8800ECFC;
-extern s32 D_8800ED04;
+
+
 extern s32 func_8830609C(void);
 extern void func_800088DC();
 extern s32 func_80043064(void *);
@@ -1422,8 +1418,8 @@ M2C_UNK func_88600270();                            /* extern */
 M2C_UNK func_88600CC8(u16);                         /* extern */
 extern s32 D_80128C64;
 extern M2C_UNK D_880068C0;
-extern s32 D_8800ECFC;
-extern s32 D_8800ED04;
+
+
 extern M2C_UNK D_88308968;
 
 
@@ -1597,7 +1593,7 @@ M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
-extern s32 D_8800687C;
+
 extern s32 D_88601890;
 extern s32 D_88601898;
 

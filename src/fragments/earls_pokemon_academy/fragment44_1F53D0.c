@@ -8,7 +8,7 @@ void func_8AF07160(void) {
     func_8AF00504(27);
 }
 
-extern void *D_8AF263C0;
+
 
 s32 func_8AF07180(void) {
     s32 var_v1;

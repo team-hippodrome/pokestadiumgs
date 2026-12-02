@@ -134,7 +134,7 @@ void func_8AF073B4(void) {
 }
 
 /* mkdraft:func_8AF0769C begin */
-extern u8 *D_8AF263C0;
+
 extern void func_8AC007FC(void);
 extern void func_8AC06A94(void *, void *, void *, void *);
 extern void func_8AF00130(s32);

@@ -8,8 +8,8 @@
 #include "3A00.h"
 #include "40600.h"
 #include "4CC20.h"
+#include "fragment64_shared.h"
 #include "geo.h"
-
 
 int ListSlots_FindSelectedRecord(void *context) {
     typedef struct { s32 count; u8 unk_04[16]; u32 upper : 16; u32 selected : 1; u32 lower : 15; } SlotSelectionRecord;
@@ -28,18 +28,13 @@ int ListSlots_FindSelectedRecord(void *context) {
     return result;
 }
 
-extern void *D_87F119DC;
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 void func_87E0C93C(void) {
-    void *state = D_87F119DC;
+    unk_func_87F0277C *state = D_87F119DC;
     func_87F0B4AC(
-        *(void **)((u8 *)*(void **)((u8 *)state + 0x38) + 0x0C),
-        (f32 *)((u8 *)state + 0x48),
-        (f32 *)((u8 *)state + 0x54),
-        (s16 *)((u8 *)state + 0x42));
+        *(void **)((u8 *)state->unk_38 + 0x0C), (f32 *)&state->unk_48, (f32 *)&state->unk_54, (s16 *)&state->unk_42);
 }
 
-extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState();
 void func_87E0C974(s32 arg0, s32 arg1) {
     void *context;
@@ -91,7 +86,6 @@ void func_87E0CA2C(void *arg0, s32 arg1) {
     func_87F0BD30(entry + 0xDC, 0x140, 0x24, color1);
     ListSlots_ResetEntryState(arg0, arg1);
 }
-
 
 void func_87E0CB88(void) {
     func_8004C8C0(0x1B2);
@@ -510,7 +504,6 @@ void func_87E0DAE0(void *arg0, s32 arg1) {
     func_87E0CC18(arg0);
 }
 
-
 extern void func_87E13558(u8 *, f32, f32, f32, s32);
 extern void Audio_PlayDefaultSound(u16);
 void ListSlots_UpdateEntryCycling(u8 *context) {
@@ -553,14 +546,12 @@ s32 func_87E0DC78(u8 *arg0) {
     return result;
 }
 
-extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
-extern f32 D_80087E50[];
+
 extern void Audio_PlayDefaultSound(u16);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
-extern void * D_87F119DC;
 void ListSlots_UpdateTransferAnimation(void) {
-    u8 *state;
+    unk_func_87F0277C *state;
     u8 *context;
     u8 *model;
     f32 angle;
@@ -568,10 +559,10 @@ void ListSlots_UpdateTransferAnimation(void) {
     f32 sine;
     s32 rounded;
     s32 selected;
-    context = *(u8 **)((u8 *)D_87F119DC + 32);
+    context = ((u8 *)D_87F119DC->unk_20);
     state = D_87F119DC;
-    model = *(u8 **)(state + 56) + 4;
-    func_87F0B4AC(model, (f32 *)(state + 72), (f32 *)(state + 84), (s16 *)(state + 66));
+    model = ((u8 *)state->unk_38) + 4;
+    func_87F0B4AC(model, (f32 *)&state->unk_48, (f32 *)&state->unk_54, (s16 *)&state->unk_42);
     if (*(s32 *)(model + 132) != 0) {
         angle = ((f32)*(s32 *)(model + 108) / (f32)*(s32 *)(model + 112)) * 180.0f * 182.04167f;
         if (angle >= 0.0f) {
@@ -581,12 +572,12 @@ void ListSlots_UpdateTransferAnimation(void) {
         }
         sine = D_80087E50[(u16)rounded >> 4];
         scale = 0.5f * sine + 1.0f;
-        *(f32 *)((u8 *)D_87F119DC + 92) = scale;
-        *(f32 *)((u8 *)D_87F119DC + 88) = scale;
-        *(f32 *)((u8 *)D_87F119DC + 84) = scale;
+        D_87F119DC->unk_54.z = scale;
+        D_87F119DC->unk_54.y = scale;
+        D_87F119DC->unk_54.x = scale;
         Audio_PlayDefaultSound(0xCE0E);
     }
-    if (*(s32 *)(*(u8 **)((u8 *)D_87F119DC + 56) + 136) == 0) {
+    if (*(s32 *)(((u8 *)D_87F119DC->unk_38) + 136) == 0) {
         selected = ListSlots_FindSelectedRecord(context);
         if (selected != -1) {
             (*(s32 *)(*(u8 **)(context + 4) + selected * 24 + 8592))++;
@@ -598,7 +589,6 @@ void ListSlots_UpdateTransferAnimation(void) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-
 
 void func_87E0DE34(void *arg0)
 {
@@ -661,7 +651,6 @@ void func_87E0DE34(void *arg0)
   }
 }
 
-
 s32 func_87E0E110(void *arg0) {
     s32 sp24 = 0;
     s32 *sp20;
@@ -693,7 +682,6 @@ s32 func_87E0E110(void *arg0) {
     return sp24;
 }
 
-
 void func_87E0E2C8(void *arg0) {
     s32 *var_v1 = *(s32 **)((u8 *)arg0 + 56);
     u8 *var_a2 = *(u8 **)((u8 *)arg0 + 32);
@@ -710,24 +698,23 @@ void func_87E0E2C8(void *arg0) {
 extern void func_8002781C(s32, u8, void *);
 extern s32 func_800279C4(s32);
 
-
 void func_87E0E32C(void) {
     u8 *node;
     u8 *model;
     u8 buf[4];
 
-    node = *(u8 **)((u8 *)D_87F119DC + 0x38);
+    node = ((u8 *)D_87F119DC->unk_38);
     // FAKE: the repeated load is uopt's copy-propagation block for model; with a
     // single load, model's uses fold into a compiler temp at 0x28(sp) instead of
     // model's own slot at 0x30(sp) (diff score 16). The load is CSE'd, so it
     // emits no instruction.
-    model = *(u8 **)((u8 *)D_87F119DC + 0x38) + 4;
-    func_87F0B4AC(model, (f32 *)((u8 *)D_87F119DC + 0x48), (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
+    model = ((u8 *)D_87F119DC->unk_38) + 4;
+    func_87F0B4AC(model, (f32 *)&D_87F119DC->unk_48, (f32 *)&D_87F119DC->unk_54, (s16 *)&D_87F119DC->unk_42);
     if (*(s32 *)(model + 0x84) != 0) {
         func_87E015F4((s32)((u8 *)D_87F119DC + 0x48), (s32)buf);
         func_8002781C(0xCE0E, node[3], buf);
     }
-    if (*(s32 *)(*(u8 **)((u8 *)D_87F119DC + 0x38) + 0x88) == 0) {
+    if (*(s32 *)(((u8 *)D_87F119DC->unk_38) + 0x88) == 0) {
         func_87E0E2C8(D_87F119DC);
         func_87F026E8(D_87F119D8, D_87F119DC);
         func_800279C4(0xCF0C);
@@ -736,7 +723,6 @@ void func_87E0E32C(void) {
 /* mkdraft:func_87E0E32C end */
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
-
 
 void func_87E0E3EC(u8 *arg0) {
     SlotRecord *record = (SlotRecord *)(*(u8 **)(arg0 + 4) + 0x2190);
@@ -794,7 +780,6 @@ void func_87E0E3EC(u8 *arg0) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
 
 s32 func_87E0E714(u8 *arg0) {
     s32 sp24;
@@ -889,10 +874,7 @@ s32 ListSlots_UpdateState(u8 *state) {
 extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
 extern void func_87F0BD48(void *);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
-extern f32 D_80088E50[];
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern Gfx * D_800D0510;
+
 void ListSlots_DrawPanel(void *context) {
     typedef union { struct { u8 r, g, b, a; } channels; u32 packed; } SlotPanelColor;
     typedef struct { u8 flags; u8 unk_01[3]; SlotPanelColor color; } SlotPanelIcon;

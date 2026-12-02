@@ -8,6 +8,7 @@
 #include "3A00.h"
 #include "4EE50.h"
 #include "8470.h"
+#include "controller.h"
 
 
 // Pointed to by D_8AB112F8 in .data; it opens this file's .rodata.
@@ -147,7 +148,7 @@ void func_8AB0FE08(void) {
 /* mkdraft:func_8AB0FE10 begin */
 extern void func_8AB00B78(s32);
 extern s32 func_8AB10D28();
-extern void *D_80087200;
+
 
 // Runs one update step of stage state arg0 and returns the next state. Each
 // handler is launched with mode 1 and its result becomes the state that the
@@ -287,7 +288,7 @@ s32 func_8AB100E0(s32 arg0) {
 }
 
 extern void *D_8AB11D00;
-extern void *D_80087200;
+
 extern void func_80021ED8(s32);
 extern void func_8AB00B78(s32);
 s32 func_8AB10144(s32 arg0) {
@@ -705,7 +706,7 @@ s32 func_8AB10DE4(s32 arg0) {
     return result;
 }
 
-extern void *D_80087200;
+
 extern void func_80021ED8(s32);
 extern void func_8AB00B78(s32);
 s32 func_8AB10F14(s32 arg0) {

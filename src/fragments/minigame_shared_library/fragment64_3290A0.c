@@ -7,16 +7,12 @@
 #include "4CC20.h"
 #include "4EE50.h"
 
-
 /* mkdraft:func_87F06430 begin */
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
 
 // Writes a three-component vector to arg0; callers copy the components in order into
 // consecutive f64 fields of a position. x varies with the row index arg1, y is constant
 // and z is zero. Both x and y are scaled by the sine/cosine ratio (a tangent) at table
 // element 113, byte offset 0x1C4.
-
 
 void func_87F06430(f32 *arg0, s32 arg1) {
     arg0[0] = D_80087E50[113] / D_80088E50[113] * 1000.0f * 1.3333334f * (2.0f * ((46.5f + (f32) arg1 * 39.0f) / 320.0f) - 1.0f);
@@ -173,9 +169,6 @@ void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
 // FAKE: this aggregate preserves the packed color's stack home in
 // func_87F06D24; a plain u32 keeps that caller's color in a register.
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern void func_800504BC(s16 *);
 
 void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
@@ -196,7 +189,6 @@ void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     func_8004D19C(x, y, texture, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
-
 
 void func_87F0691C(s32 kind, u8 *node) {
     s32 value;
@@ -288,12 +280,9 @@ void func_87F06AA8(s32 kind, u8 *node) {
 
 /* mkdraft:func_87F06D24 begin */
 
-extern f32 D_80087E50[];
-
 // The literals 182.0416718f and 455.0f land at .rodata +0x94/+0x98, the slots the
 // replaced pragma filled with D_87F115D4 and D_87F115D8.
 //@asm/us/nonmatchings/fragments/64/fragment64_3290A0/func_87F06D24.s
-
 
 void func_87F06D24(s32 kind, u8 *node) {
     // FAKE: unused; it shifts the other locals so the frame stays 0x38
@@ -340,8 +329,6 @@ void func_87F06D24(s32 kind, u8 *node) {
 /* mkdraft:func_87F06D24 end */
 
 
-extern u32 D_87F15B70[];
-
 
 extern void func_80055948(s32);
 
@@ -353,16 +340,11 @@ extern void func_8004C4B0(s32);
 
 extern s32 func_8004DC6C(s32);
 
-
-
 extern s32 func_80040E80(s32, void *);
 
 extern void func_80037E9C(s32, void *);
 
-
-
 extern void func_8004DCFC(s32, u32 *);
-
 
 extern void func_87F0A6C8(s32, u32, u32 *, u32 *);
 
@@ -531,9 +513,6 @@ arg1[16] = arg2[0x2182];
 func_87F06734(arg0, arg1, arg2);
 }
 }
-extern Gfx *D_800D0510;
-extern f32 D_80087E50[];
-
 
 void func_87F0785C(u8 *arg0) {
     f32 alpha;
@@ -631,12 +610,9 @@ void func_87F0785C(u8 *arg0) {
 }
 
 /* mkdraft:func_87F07FE8 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
 extern void func_8000766C(void **, s32, s32, s32, s32);
 extern void func_800503A4(s32);
 extern void func_8003C6B8(s32);
-
 
 void func_87F07FE8(u8 *arg0) {
     D_87F15B88 = arg0;

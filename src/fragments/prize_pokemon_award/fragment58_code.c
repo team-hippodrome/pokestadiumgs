@@ -20,7 +20,6 @@
 #include "26850.h"
 #include "65820.h"
 
-
 s32 func_83400020(s32 arg0, s32 arg1) {
     return arg0 + arg1 / 2;
 }
@@ -60,8 +59,6 @@ void func_8340010C(Fragment58State *arg0) {
     extern s32 func_8004C990(s32, s32);
     extern s32 func_8004D19C(s32, s32, s32, s32, s32);
     extern u8 *func_8004CA60(u8 *);
-    extern Gfx *D_800D0510;
-    extern u8 D_80094E38[], D_80094F50[];
     s32 w;
     s32 h;
     s32 frame;
@@ -81,30 +78,30 @@ void func_8340010C(Fragment58State *arg0) {
     tick = *counter + 1;
     *counter = tick;
     if (tick >= 30) *counter = 0;
-    gDPPipeSync((*(Gfx **)&D_800D0510)++);
-    gDPSetCycleType((*(Gfx **)&D_800D0510)++,G_CYC_1CYCLE);
-    gDPSetPrimColor((*(Gfx **)&D_800D0510)++,0,0,255,255,200,alpha);
-    gDPSetCombine((*(Gfx **)&D_800D0510)++,0xFFFFFF,0xFFFDF6FB);
-    gDPSetRenderMode((*(Gfx **)&D_800D0510)++,G_RM_XLU_SURF,G_RM_XLU_SURF2);
+    gDPPipeSync(D_800D0510++);
+    gDPSetCycleType(D_800D0510++,G_CYC_1CYCLE);
+    gDPSetPrimColor(D_800D0510++,0,0,255,255,200,alpha);
+    gDPSetCombine(D_800D0510++,0xFFFFFF,0xFFFDF6FB);
+    gDPSetRenderMode(D_800D0510++,G_RM_XLU_SURF,G_RM_XLU_SURF2);
     Gfx_FillRectRgba((s16)(x+5),(s16)(y+5),(s16)(w-10),(s16)(h-10),10,50,160,128);
     tick = *counter;
     frame = tick / 10;
-    gDPPipeSync((*(Gfx **)&D_800D0510)++);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++,D_80094E38);
+    gDPPipeSync(D_800D0510++);
+    gSPDisplayList(D_800D0510++,D_80094E38);
     frame=func_8004C990(356,frame);
     if(arg0->unk1C==1) {
-        gDPSetPrimColor((*(Gfx **)&D_800D0510)++,0,0,255,255,255,arg0->unk30);
-        gDPSetCombine((*(Gfx **)&D_800D0510)++,0xFFB3FF,0xFF64FE7F);
-        gDPSetRenderMode((*(Gfx **)&D_800D0510)++,G_RM_XLU_SURF,G_RM_XLU_SURF2);
+        gDPSetPrimColor(D_800D0510++,0,0,255,255,255,arg0->unk30);
+        gDPSetCombine(D_800D0510++,0xFFB3FF,0xFF64FE7F);
+        gDPSetRenderMode(D_800D0510++,G_RM_XLU_SURF,G_RM_XLU_SURF2);
         func_8004D19C(x+w-30,y+h-30,frame,1,0);
     }
-    gSPDisplayList((*(Gfx **)&D_800D0510)++,D_80094F50);
-    gSPDisplayList((*(Gfx **)&D_800D0510)++,D_80094E38);
+    gSPDisplayList(D_800D0510++,D_80094F50);
+    gSPDisplayList(D_800D0510++,D_80094E38);
     frame=(s32)func_8004CA60((u8 *)func_8004C990(78,0));
     i=0;
     counter=(s32 *)frame;
     for(;i<4;i++,counter+=64) {
-        gDPLoadTextureBlockS((*(Gfx **)&D_800D0510)++,counter,G_IM_FMT_IA,G_IM_SIZ_8b,16,16,0,G_TX_NOMIRROR|G_TX_WRAP,G_TX_NOMIRROR|G_TX_WRAP,G_TX_NOMASK,G_TX_NOMASK,G_TX_NOLOD,G_TX_NOLOD);
+        gDPLoadTextureBlockS(D_800D0510++,counter,G_IM_FMT_IA,G_IM_SIZ_8b,16,16,0,G_TX_NOMIRROR|G_TX_WRAP,G_TX_NOMIRROR|G_TX_WRAP,G_TX_NOMASK,G_TX_NOMASK,G_TX_NOLOD,G_TX_NOLOD);
         switch(i) {
         case 0:
             qx=x;
@@ -134,12 +131,11 @@ void func_8340010C(Fragment58State *arg0) {
         }
         GfxRect_DrawTextured((s16)qx,(s16)qy,(s16)qw,(s16)qh,0,0,1024,1024,0);
     }
-    gSPDisplayList((*(Gfx **)&D_800D0510)++,D_80094F50);
+    gSPDisplayList(D_800D0510++,D_80094F50);
 }
 // Fragment state record at D_83404188 (only the fields C code here reads are named).
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern Func834006A8Entry D_83403C80[];
 
 s32 func_834006A8(s32 arg0, u8 *arg1) {
@@ -444,7 +440,6 @@ f32 D_83403F1C = 0.0f;
 // that struct declares its word s32.
 // D_83403F18 is initialised to 32.0f above, after func_83400EA4.
 
-
 void func_8340135C(Fragment58State *arg0) {
     f32 *offset_accum = &D_83403F18;
     f32 half_span;
@@ -510,7 +505,6 @@ f32 D_83403F24 = 0.0f;
 // FAKE: the always-true block keeps uopt from hoisting the 12.0f clamp constant into
 // the unk1C == -1 branch's delay slot (bne becomes bnel and the FP results move to
 // ft0/fv0/fv1/ft1); diff score 530 without it.
-
 
 s32 func_83401454(Fragment58State *arg0) {
     f32 *offset_accum = &D_83403F20;
@@ -744,12 +738,10 @@ void func_83401AAC(void) {
 // Target x/y position for func_834022F8's sliding sprites.
 s32 D_83403F2C[2] = { 0x43, 0x43 };
 
-
 #define STATE ((unk_83401E64_State *)&D_83404188)
 
 // D_83404188 (Fragment58State188) and D_80087200 (ControllerState *) are
 // already declared by fragment58_code.c.
-
 
 void func_83401E64(void) {
     s32 step;
@@ -887,8 +879,6 @@ void func_83401E64(void) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[], D_80094F50[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_80025B54(u8);
@@ -960,11 +950,11 @@ void func_834022F8(void) {
             count = 1;
             STATE58(0x11) = 0;
         }
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
-        gDPPipeSync((*(Gfx **)&D_800D0510)++);
-        gDPSetPrimColor((*(Gfx **)&D_800D0510)++, 0, 0, 0xFF, 0xFF, 0xFF, STATE58(0xF));
-        gDPSetRenderMode((*(Gfx **)&D_800D0510)++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-        gDPSetCombine((*(Gfx **)&D_800D0510)++, 0xFFB3FF, 0xFF64FE7F);
+        gSPDisplayList(D_800D0510++, D_80094E38);
+        gDPPipeSync(D_800D0510++);
+        gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0xFF, STATE58(0xF));
+        gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+        gDPSetCombine(D_800D0510++, 0xFFB3FF, 0xFF64FE7F);
         tex = func_8004C990(0xF9, 0);
         sy = ROUND_DIFF58((f32)(D_83404848.unk00[i + 4] + 0x34), 52.0f * D_83403F3C);
         sx = ROUND_DIFF58((f32)(D_83404848.unk00[i] + 0x68), 104.0f * D_83403F3C);
@@ -972,7 +962,7 @@ void func_834022F8(void) {
         y2 = D_83403F2C[1] + (D_83403F2C[1] - sy) * D_83404848.unk00[i + 12];
         func_8004D19C(sx, sy, tex, 0, 0);
         func_8004D19C(x2, y2, tex, 0, 0);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList(D_800D0510++, D_80094F50);
     }
     if (count == 1) {
         D_83403F34++;
@@ -1004,19 +994,17 @@ void func_834022F8(void) {
         if (STATE58(0xF) <= 0) {
             STATE58(0xF) = 0;
         }
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
-        gDPSetPrimColor((*(Gfx **)&D_800D0510)++, 0, 0, 0xFF, 0xFF, 0xFF, STATE58(0x10));
-        gDPSetEnvColor((*(Gfx **)&D_800D0510)++, 0, 0xFF, 0xFF, 0xFF);
-        gDPSetRenderMode((*(Gfx **)&D_800D0510)++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
-        gDPSetCombine((*(Gfx **)&D_800D0510)++, 0x309661, 0x552EFF7F);
+        gSPDisplayList(D_800D0510++, D_80094E38);
+        gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0xFF, STATE58(0x10));
+        gDPSetEnvColor(D_800D0510++, 0, 0xFF, 0xFF, 0xFF);
+        gDPSetRenderMode(D_800D0510++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+        gDPSetCombine(D_800D0510++, 0x309661, 0x552EFF7F);
         tex = func_8004C990(0xF8, 0);
         func_8004D19C(0x43, 0x43, tex, 0, 0);
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+        gSPDisplayList(D_800D0510++, D_80094F50);
     }
 }
 
-
-extern Gfx *D_800D0510;
 extern void BgStage_DrawFrame(void);
 extern void func_87F0DFB4(void *);
 extern void func_80008648(void);
@@ -1140,7 +1128,6 @@ void func_83402D00(void) {
 /* mkdraft:func_83402DA8 begin */
 extern void func_83400EA4(s32);
 
-
 void func_83402DA8(void) {
     // Three 32-bit words of a position; D_834046AC receives a copy of D_834041D4.
     typedef struct { s32 x, y, z; } Fragment58PositionWords;
@@ -1242,7 +1229,6 @@ extern void func_87F0DC4C(u8 *arg0);
 
 extern Fragment58NodePair D_83403D8C;
 extern Fragment58StageRecord D_83403CC4;
-
 
 s32 func_83402FE8(s32 arg0) {
     s32 unused;
@@ -1438,7 +1424,6 @@ s32 main_pool_push_state(s32);                  /* extern */
 extern s32 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
-
 
 s32 func_83403560(s32 arg0, s16 *arg1) {
     s32 sp4C;

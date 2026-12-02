@@ -260,7 +260,6 @@ void func_814005B0(void) {
     func_800476FC(&D_81420B20, 1);
     func_80047738(0, func_8004C990(0x31, 0), 0, 0);
 }
-extern Gfx *D_800D0510;
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 void func_80006F70(Gfx **, s16, s16, s16, s16);
 void func_800498C4(void);
@@ -448,9 +447,6 @@ void func_81401178(s32 arg0) {
 }
 
 /* mkdraft:func_814011B4 begin */
-extern Gfx *D_800D0510;
-
-
 void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
     f32 d;
     f32 w;
@@ -475,8 +471,6 @@ void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
 }
 /* mkdraft:func_814011B4 end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 void func_81401394(void) {
     func_8004D1FC(D_814077C0);
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -499,7 +493,6 @@ void func_81401404(s32 arg0, s32 arg1, f32 arg2) {
 }
 
 /* mkdraft:func_814014C8 begin */
-extern Gfx *D_800D0510;
 extern Gfx *Gfx_AllocDisplayList(s32);
 
 
@@ -535,7 +528,6 @@ u8 D_81407870[4] = { 100, 100, 100, 100 };
 u8 D_81407874[6] = { 0, 0, 0, 100, 100, 100 };
 f32 __sinf(f32);
 s32 func_814028A0(s32);
-extern u8 D_80094F50[];
 
 // Draw the upper panel from the screen top, its type image, and sine-faded ornaments.
 //@src/fragments/12/fragment12_E7C00.c

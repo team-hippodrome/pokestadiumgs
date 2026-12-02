@@ -258,10 +258,9 @@ void func_82F007C0(void *arg0, s32 arg1) {
     }
 }
 
-extern u8 D_800D0510[];
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
 void func_82F00818(s32 arg0, s32 arg1, s32 arg2) {
-    GfxImage_FillRectangle(D_800D0510, 0, 0, 0x280, 0x1E0, 0);
+    GfxImage_FillRectangle(&D_800D0510, 0, 0, 0x280, 0x1E0, 0);
 }
 
 /* mkdraft:func_82F00860 begin */
@@ -426,8 +425,6 @@ extern void func_818006FC(s32, s32, s32, f32);
 // FAKE: func_8004D998 is void in src/4CC20.c; an int-returning declaration keeps $v0 busy after
 // the call so the display-list pointers below land in $v1 as in the ROM.
 extern s32 func_8004D998(s32, s32, s32, s32, s32);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 // 0x58-byte party records; arg1[0xECE] selects one (1-based) from the array at arg1 + 0x38.
 void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     s16 x;
@@ -449,8 +446,8 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
     func_818006FC(x + 0xC, y + 0x68, 0x82, fade);
     func_818006FC(x + 0xC, y + 0xD8, 0x82, fade);
     if (mon[0] > 0) {
-        gSPDisplayList((*(Gfx **)D_800D0510)++, D_80094E38);
-        gDPSetEnvColor((*(Gfx **)D_800D0510)++, 0xFF, 0xFF, 0xFF, (u32)(255.0f * fade));
+        gSPDisplayList(D_800D0510++, D_80094E38);
+        gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, (u32)(255.0f * fade));
         for (i = 0; i < 4; i++) {
             alpha = func_80062D98(mon[2 + i]);
             if (mon[2 + i] != 0) {
@@ -462,7 +459,7 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
             func_8004D19C(x + 0x56, y + 0x4E, (s32)func_82F00020(func_800639C0(mon[0])), 0, 0);
         }
         func_8004D998(x + 0xC, y + 0x24, (s32)arg1 + 0x248, 0, 1);
-        gSPDisplayList((*(Gfx **)D_800D0510)++, D_80094F50);
+        gSPDisplayList(D_800D0510++, D_80094F50);
         func_800498C4();
         alpha = 255.0f * fade;
         func_8004972C(0xFF, 0xFF, 0xFF, alpha);
@@ -562,7 +559,7 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
             func_8004D19C(x, y, func_82F00020(type), 0, 0);
         }
     }
-    gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094F50);
+    gSPDisplayList(D_800D0510++, D_80094F50);
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
 extern s32 func_80062D5C(u8);

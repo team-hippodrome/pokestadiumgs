@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "geo.h"
+#include "fragment64_shared.h"
 
 typedef union { u8 rgba[4]; u32 word; } unk_func_87F01110_color;
 
@@ -22,16 +23,6 @@ typedef struct {
     u8 pad_04[4];
     u8 *items;
 } F2684State;
-
-typedef struct unk_func_87F0277C {
-    struct unk_func_87F0277C *unk_00;
-    struct unk_func_87F0277C *unk_04;
-    void (*unk_08)(void);
-    u32 unk_0C;
-    u8 unk_10[12];
-    s32 unk_1C;
-} unk_func_87F0277C;
-
 
 typedef struct {
     f32 mf[4][4];
@@ -563,6 +554,5 @@ void func_87F0F158(void *arg0, s32 arg1);
 
 extern u8 *D_87F0F610;
 extern u8 D_87F113D0[18];
-extern u8 *D_87F11980;
 
 #endif // _FRAGMENT64_H_

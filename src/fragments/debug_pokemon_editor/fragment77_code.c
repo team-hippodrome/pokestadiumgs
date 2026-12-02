@@ -24,8 +24,6 @@
 /* Existing suffix of D_8F80397C, across the aligned rodata boundary. */
 const u32 D_8F803990[1] = { 0x32640000 };
 
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
 void func_8F800020(s32 arg0, s32 arg1, s32 arg2) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);

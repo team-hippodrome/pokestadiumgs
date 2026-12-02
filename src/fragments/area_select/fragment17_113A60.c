@@ -195,8 +195,6 @@ s32 func_822047BC(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern Gfx *D_800D0510;
-
 extern void func_80007328(Gfx **, s32, s32, u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -294,7 +292,6 @@ void func_82204804(s32 arg0) {
     }
 }
 
-extern u8 D_80094EC0[];
 extern void func_800088DC(void);
 void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;

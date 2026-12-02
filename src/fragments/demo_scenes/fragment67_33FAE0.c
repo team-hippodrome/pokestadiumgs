@@ -8,8 +8,6 @@
 #include "78D0.h"
 #include "audio_cue_dispatch.h"
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 void func_82902FE0(f32 *arg0, f32 *arg1, s16 arg2) {
     s32 index;
 
@@ -277,7 +275,6 @@ void func_8290379C(void *arg0) {
 extern GfxImage *func_8000731C(void);
 extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
-extern Gfx *D_800D0510;
 extern Mtx D_80094890;
 void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     GfxImage *temp_s1 = func_8000731C();
@@ -309,9 +306,6 @@ void func_82903808(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094DB8[];
-extern u8 D_80094D90[];
 void func_82903BA4(void) {
     gSPDisplayList(D_800D0510++, D_80094DB8);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFE793C);
@@ -461,7 +455,6 @@ void func_829042A4(f32 *arg0, f32 arg1, f32 arg2) {
         *arg0 = 0.0f;
     }
 }
-
 
 /* mkdraft:func_8290430C begin */
 void func_8290430C(u8 *arg0) {

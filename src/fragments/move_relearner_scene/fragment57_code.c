@@ -1,14 +1,25 @@
+#include <ultra64.h>
+// D_800D0510 and D_80094908 are declared here before global.h and geo.h on purpose: when the first
+// declaration of either is in a header, IDO places func_83303640's function-scope static D_8330ABFC
+// after D_8330AC00 instead of before it.
+extern Gfx *D_800D0510;
+extern Gfx D_80094E38[], D_80094EC0[], D_80094F50[];
+extern f32 D_80087E50[];
+extern f32 D_80088E50[];
+// These shared symbols are declared here, before global.h and geo.h, on purpose: when the first
+// declaration of one of them is in a header, IDO places func_83303640's function-scope static
+// D_8330ABFC after D_8330AC00 instead of before it.
 #include "global.h"
 // Declared here before geo.h on purpose: with the first declaration of D_80094908 in a header,
 // IDO places func_83303640's function-scope static D_8330ABFC after D_8330AC00 instead of before it.
 extern struct S1_unk_D_86002F34_00C *D_80094908;
 #include "geo.h"
-#include "controller.h"
 #include "color_adjustment.h"
 #include "fragment57.h"
 #include "audio_cue_dispatch.h"
 #include "25B20.h"
 #include "65820.h"
+#include "controller.h"
 
 // Dialog geometry, transition state, counters and applied fraction.
 // Copied as a 48-byte record by func_83306D0C.
@@ -33,7 +44,6 @@ static f32 D_8330ACD0;
 static f32 D_8330ACD4;
 static f32 D_8330ACD8;
 static f32 D_8330ACDC;
-
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 struct unk_D_8330A2B0;
@@ -128,7 +138,6 @@ s32 func_83300398(s32 arg0, s32 arg1) {
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
-
 void func_833003B0(s32 arg0) {
     s32 off;
     s32 temp;
@@ -190,12 +199,9 @@ void func_833003B0(s32 arg0) {
     }
 }
 
-extern void *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern u8 *func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, u8 *, s32, s32);
-#define gDL (*(Gfx **)&D_800D0510)
+#define gDL D_800D0510
 #define A2B0_I(o) (*(s32 *)((u8 *)&D_8330A2B0 + (o)))
 
 void func_833005F0(Arg833005F0 *arg0) {
@@ -249,21 +255,16 @@ void func_833005F0(Arg833005F0 *arg0) {
     gSPDisplayList(gDL++, D_80094F50);
 }
 
-
-extern void *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern void Gfx_FillRectRgba(s16, s16, s16, s16, u8, u8, u8, u8);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern u8 *func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 
-#define gDL (*(Gfx **)&D_800D0510)
+#define gDL D_800D0510
 
 // The result of func_8004CA60() is parked in an untyped temp `p` first, so the
 // copy into the callee-saved `tex` register is emitted at loop entry, after
 // the `i = 0` move (target order: or s3,zero,zero then or s6,zero,v0).
-
 
 void func_8330084C(unk_8330084C *arg0) {
     s32 pad[4]; // FAKE: pads the frame to 0x90 bytes; never accessed
@@ -338,8 +339,7 @@ extern void func_83300020(s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 extern void func_800371B4(void *, f32 *, f32, s16, s16);
 extern f32 D_8330ACDC;
@@ -490,12 +490,10 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-
 /* mkdraft:func_833015C8 begin */
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-
 
 s32 func_833015C8(s32 arg0, u8 *arg1) {
     typedef struct {
@@ -544,7 +542,6 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
-
 
 s32 func_8330173C(s32 arg0, u8 *arg1) {
     typedef struct {
@@ -819,7 +816,6 @@ s32 func_83301C60(void) {
 // func_8340135C in fragment58 is the same routine against D_83403F18.
 // D_833091E4 is defined in asm/us/data/fragments/57/fragment57_data.data.s.
 
-
 void func_83302088(void *arg0) {
     f32 *offset_accum = &D_833091E4;
     f32 half_span;
@@ -866,7 +862,6 @@ void func_83302088(void *arg0) {
 
 /* mkdraft:func_83302180 begin */
 
-
 void func_83302180(void *arg0) {
     f32 *D_833091EC_ptr = &D_833091EC;
     f32 temp_fv0;
@@ -894,7 +889,6 @@ void func_83302180(void *arg0) {
     (*D_833091EC_ptr) = temp_fv0;
 }
 /* mkdraft:func_83302180 end */
-
 
 extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
 extern void func_800496A4(s32, s32);
@@ -1134,7 +1128,6 @@ extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
 extern u8 func_80062E10(u8);
 
-
 void func_8330309C(s32 arg0) {
     u8 buffer[30][0x58];
     u8 *handle;
@@ -1171,10 +1164,6 @@ void func_8330309C(s32 arg0) {
 }
 
 /* mkdraft:func_83303220 begin */
-extern void *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094EC0[];
-extern u8 D_80094F50[];
 s32 D_833091F8 = 0;
 s32 D_833091FC = 15;
 s32 D_83309200 = 0;
@@ -1196,7 +1185,6 @@ extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32,
 // and `-pos` from a2 to a1. Without that line the tail's 8 instructions still differ
 // in register names only and the file scores 55.
 
-
 void func_83303220(void) {
     s32 sp6C;
     s32 sp68;
@@ -1204,14 +1192,14 @@ void func_83303220(void) {
     sp6C = (s32) func_8004CA60(func_8004C990(0x137, 1));
     sp68 = (s32) func_8004CA60(func_8004C990(0x137, 0));
 
-    gSPDisplayList((*(Gfx **) &D_800D0510)++, D_80094E38);
-    gSPDisplayList((*(Gfx **) &D_800D0510)++, D_80094EC0);
-    gDPPipeSync((*(Gfx **) &D_800D0510)++);
-    gDPSetTextureFilter((*(Gfx **) &D_800D0510)++, G_TF_BILERP);
-    gDPSetRenderMode((*(Gfx **) &D_800D0510)++, G_RM_PASS, G_RM_AA_XLU_SURF2);
-    gDPSetEnvColor((*(Gfx **) &D_800D0510)++, 0x64, 0xFF, 0x64, 0x96);
-    gDPSetPrimColor((*(Gfx **) &D_800D0510)++, 0, 0xC8, 0xFF, 0x37, 0x96, 0xFF);
-    gDPSetCombine((*(Gfx **) &D_800D0510)++, 0x772C60, 0x3514E37F);
+    gSPDisplayList(D_800D0510++, D_80094E38);
+    gSPDisplayList(D_800D0510++, D_80094EC0);
+    gDPPipeSync(D_800D0510++);
+    gDPSetTextureFilter(D_800D0510++, G_TF_BILERP);
+    gDPSetRenderMode(D_800D0510++, G_RM_PASS, G_RM_AA_XLU_SURF2);
+    gDPSetEnvColor(D_800D0510++, 0x64, 0xFF, 0x64, 0x96);
+    gDPSetPrimColor(D_800D0510++, 0, 0xC8, 0xFF, 0x37, 0x96, 0xFF);
+    gDPSetCombine(D_800D0510++, 0x772C60, 0x3514E37F);
 
     D_833091F8++;
 
@@ -1221,16 +1209,15 @@ void func_83303220(void) {
     {
         s32 pos = D_833091F8;
         if (D_83309200) {} // karodo: the compare never reaches the object; the D_83309200 reference only shifts uopt's register walk
-        gDPTileSync((*(Gfx **) &D_800D0510)++);
-        gDPSetTileSize((*(Gfx **) &D_800D0510)++, 0, pos * 2, -pos, 0xFD, 0xF9);
-        gDPSetTileSize((*(Gfx **) &D_800D0510)++, 1, pos * -2, -pos, 0xFB, 0xF9);
+        gDPTileSync(D_800D0510++);
+        gDPSetTileSize(D_800D0510++, 0, pos * 2, -pos, 0xFD, 0xF9);
+        gDPSetTileSize(D_800D0510++, 1, pos * -2, -pos, 0xFB, 0xF9);
     }
-    gSPTextureRectangle((*(Gfx **) &D_800D0510)++, 0, 0, 0x500, 0x3C0, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
-    gSPDisplayList((*(Gfx **) &D_800D0510)++, D_80094F50);
+    gSPTextureRectangle(D_800D0510++, 0, 0, 0x500, 0x3C0, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
+    gSPDisplayList(D_800D0510++, D_80094F50);
 }
 /* mkdraft:func_83303220 end */
 
-extern void *D_800D0510;
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillCurrent(void *, u16);
 extern void GeoRender_AdvanceFrameCounter(void);
@@ -1351,7 +1338,6 @@ void func_83303640() {
 s32 D_8330921C = 0;
 // Unreferenced zero words that end this object's .data at 0x83309230.
 s32 D_83309220[4] = { 0 };
-
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
@@ -2556,9 +2542,7 @@ void func_83303AB0(s32 arg0) {
     Vec3f_SetComponentsDuplicate(D_8330A368, 0.0f, 0.0f, 0.0f);
 }
 
-
 /* mkdraft:func_83305C1C begin */
-
 
 void func_83305C1C(s32 arg0) {
     switch (arg0) {
@@ -3202,11 +3186,10 @@ void func_83306D0C_padding(void) {}
 // In cases 3-6 of both branches the +0x1C record pointer is computed a second
 // time after the byte store; retail reloads +0x1C and remultiplies by 0x14
 // there (0x833071C4, 0x833073F0), so those recomputations are marked // FAKE:.
-extern ControllerState *D_80087200;
+
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
-
 
 void func_83307088(void)
 {
@@ -3589,7 +3572,6 @@ void func_83307088(void)
 }
 /* mkdraft:func_83307088 end */
 
-
 // Chooses an audio preset from the high halfword of one of the selection
 // words: D_8330A2C0 picks D_8330A680 (1), D_8330A7E8 (2) or D_8330A950 (3);
 // func_83307C7C stores the same halfwords as the list cursor at offset 0xC.
@@ -3706,8 +3688,6 @@ s32 func_83307C2C(s32 arg0) {
     }
     return arg0;
 }
-
-
 
 extern S1_unk_D_86002F58_004_000 D_8330A638[];
 extern u8 D_8330A7A0[];
@@ -3958,13 +3938,11 @@ s32 func_83307C7C(s32 arg0) {
 #undef S32
 #undef F32
 
-
 /* mkdraft:func_833084B0 begin */
 extern void StageContext_SetClearColor(u16 arg0);
 extern s32 StageFade_StartFromOpaque(s32 duration);
 extern s32 func_800086A4(s32);
 extern s32 func_83307C7C();
-
 
 s32 func_833084B0(void) {
     s32 value;

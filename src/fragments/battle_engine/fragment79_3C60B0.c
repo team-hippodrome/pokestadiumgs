@@ -164,10 +164,9 @@ void func_84156C40(void) {
     BattleAnim_UpdateTerrainGrid();
 }
 
-extern s32 D_800D0510;
 void func_84156C60(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415ADE0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415ADE0(D_800D0510);
 }
 
 void func_84156CB4(void) {
@@ -224,7 +223,7 @@ s32 func_84156E8C(void) {
 extern s32 func_8415DBBC();
 void func_84156EFC(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
 }
 
 extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -249,7 +248,7 @@ void func_84156FC8(void) {
 extern s32 func_8415C2E0();
 void func_84156FE8(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
 }
 
 extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -272,7 +271,7 @@ void func_841570B4(void) {
 
 void func_841570D4(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
 }
 
 extern void func_84162798(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, f32, s16);
@@ -327,7 +326,7 @@ s32 BattleAnim_StartEffect7TexturedRibbonSheet_Update(void) {
 extern s32 func_84162DE8();
 void BattleAnim_StartEffect7TexturedRibbonSheet_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84162DE8(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84162DE8(D_800D0510);
 }
 
 extern void func_8415C884(f32, f32, f32, f32, f32, f32, s16, u8, u8, u8, u8, u8, u8, u8, f32, f32, f32, s16);
@@ -375,7 +374,7 @@ s32 BattleAnim_StartEffect33Radial20_Update(void) {
 
 void BattleAnim_StartEffect33Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
 }
 
 extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -398,7 +397,7 @@ void func_841576CC(void) {
 
 void BattleAnim_EndEffect32Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
 }
 
 extern void func_8415BBA0(f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -421,7 +420,7 @@ void func_841577B8(void) {
 
 void BattleAnim_EndEffect33Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415C2E0(D_800D0510);
 }
 
 void BattleAnim_StartEffect98Radial20_EmitVariantD(void) {
@@ -465,7 +464,7 @@ s32 BattleAnim_StartEffect98Radial20_Update(void) {
 
 void BattleAnim_StartEffect98Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
 }
 
 extern void func_84166130(void);
@@ -507,8 +506,8 @@ s32 BattleAnim_StartEffect11Trail50Alt_Update(void) {
 
 extern s32 func_84166A64(s32, s32);
 void func_84157C58(void) {
-    s32 temp = D_800D0510;
-    D_800D0510 += 8;
+    s32 temp = (s32)D_800D0510;
+    D_800D0510++;
     gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
     D_800D0510 = func_84166A64(D_800D0510, 0x22);
 }
@@ -550,8 +549,8 @@ s32 BattleAnim_StartEffect57Trail50_Update(void) {
 }
 
 void func_84157E58(void) {
-    s32 temp = D_800D0510;
-    D_800D0510 += 8;
+    s32 temp = (s32)D_800D0510;
+    D_800D0510++;
     gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
     D_800D0510 = func_84166A64(D_800D0510, 0x23);
 }
@@ -573,7 +572,7 @@ void BattleAnim_StartEffect42Trail40_Update(void) {
 extern s32 func_8415FD8C();
 void BattleAnim_StartEffect42Trail40_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415FD8C(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415FD8C(D_800D0510);
 }
 
 void BattleAnim_StartEffect43Trail40Variant_Init(void) {
@@ -591,7 +590,7 @@ void BattleAnim_StartEffect43Trail40Variant_Update(void) {
 extern s32 func_84161018();
 void BattleAnim_StartEffect43Trail40Variant_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84161018(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84161018(D_800D0510);
 }
 
 void BattleAnim_StartEffect44Trail40GridAlt_Init(void) {
@@ -610,7 +609,7 @@ void BattleAnim_StartEffect44Trail40GridAlt_Update(void) {
 extern s32 func_841621A4();
 void BattleAnim_StartEffect44Trail40GridAlt_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_841621A4(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_841621A4(D_800D0510);
 }
 
 void BattleAnim_StartEffect45FourStreamTrail_Init(void) {
@@ -673,8 +672,8 @@ extern s32 func_84164280(s32);
 extern s32 func_841650A8(s32);
 void BattleAnim_StartEffect45FourStreamTrail_Draw(void) {
     if (*(s16 *)&D_841A4D00 >= 2) {
-        s32 temp = D_800D0510;
-        D_800D0510 += 8;
+        s32 temp = (s32)D_800D0510;
+        D_800D0510++;
         gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
         D_800D0510 = func_84164280(D_800D0510);
     }
@@ -716,8 +715,8 @@ s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
 
 void BattleAnim_StartEffect62OwnerLinkedFourStream_Draw(void) {
     if (*(s16 *)&D_841A4D02 >= 2) {
-        s32 temp = D_800D0510;
-        D_800D0510 += 8;
+        s32 temp = (s32)D_800D0510;
+        D_800D0510++;
         gSPMatrix((Gfx *)(u32)temp, &D_841A4D08, G_MTX_MODELVIEW | G_MTX_LOAD);
         D_800D0510 = func_841650A8(D_800D0510);
     }
@@ -756,7 +755,7 @@ s32 BattleAnim_StartEffect67OwnerAnchoredFourStream_Update(void) {
 extern s32 func_84165CC0();
 void BattleAnim_StartEffect67OwnerAnchoredFourStream_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84165CC0(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84165CC0(D_800D0510);
 }
 
 extern void func_8415C644(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, f32, f32, f32, s32);
@@ -786,7 +785,7 @@ s32 BattleAnim_StartEffect78Radial20_Update(void) {
 
 void BattleAnim_StartEffect78Radial20_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_8415DBBC(D_800D0510);
 }
 
 typedef struct S1_unk_D_843C2C00_024 {
@@ -856,7 +855,7 @@ void BattleAnim_StartEffect26DoubleTextureTrail_Update(void) {
 extern s32 func_84168000();
 void BattleAnim_StartEffect26DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
 }
 
 extern f32 __cosf(f32);
@@ -902,7 +901,7 @@ s32 BattleAnim_StartEffect47SixSlotTrail_Update(void) {
 extern s32 func_84169618();
 void BattleAnim_StartEffect47SixSlotTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84169618(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84169618(D_800D0510);
 }
 
 void BattleAnim_StartEffect4DoubleTextureTrail_Emit(void) {
@@ -946,7 +945,7 @@ void BattleAnim_StartEffect4DoubleTextureTrail_Update(void) {
 
 void BattleAnim_StartEffect4DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
 }
 
 void BattleAnim_StartEffect77DoubleTextureTrail_Emit(void) {
@@ -990,7 +989,7 @@ void BattleAnim_StartEffect77DoubleTextureTrail_Update(void) {
 
 void BattleAnim_StartEffect77DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
 }
 
 void BattleAnim_StartEffect70DoubleTextureTrail_Emit(void) {
@@ -1026,7 +1025,7 @@ void BattleAnim_StartEffect70DoubleTextureTrail_Update(void) {
 
 void BattleAnim_StartEffect70DoubleTextureTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp) D_800D0510 = func_84168000(D_800D0510);
 }
 
 extern S1_unk_D_843C2C00_024 D_84187270;
@@ -1106,7 +1105,7 @@ void BattleAnim_StartEffect39CombinedTrail_Update(void) {
 
 void BattleAnim_StartEffect39CombinedTrail_Draw(void) {
     #define EMIT_GFX(pkt) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = 0xDA380003; _g->words.w1 = (u32)&D_841A4D08; }
-    s32 temp = D_800D0510; D_800D0510 += 8; EMIT_GFX(temp)
+    s32 temp = (s32)D_800D0510; D_800D0510++; EMIT_GFX(temp)
     D_800D0510 = func_84168000(D_800D0510);
     D_800D0510 = func_84169618(D_800D0510);
 }

@@ -9,6 +9,7 @@
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "35D40.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 
@@ -17,7 +18,7 @@ extern s32 func_8004C594(s32, s32);
 extern void func_88903C50(void *, s16, s16, s32, u8, u8, u8, u8, u8,
                          s32 *, s32 *, void (*)(void), void (*)(void));
 extern void D_88000E4C(void);
-extern s32 D_880068B4;
+
 extern s32 D_88234660;
 
 void func_88220AD0(s16 arg0, s16 arg1) {
@@ -25,7 +26,7 @@ void func_88220AD0(s16 arg0, s16 arg1) {
 
     func_8004C594(4, func_88203FB4());
     func_88903C50(func_8004C8A0(var_v0, 512, 31, 19), arg0, arg1, 4,
-                 220, 220, 180, 2, 0, &D_880068B4, &D_880068B8,
+                 220, 220, 180, 2, 0, &D_880068B4,&D_880068B8,
                  func_88903B00, D_88000E4C);
     D_88234660 = 0;
 }
@@ -41,10 +42,10 @@ void func_88220BB8(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_882345F4;
+
 extern u8 *D_88234620;
 extern u8 D_88234630[];
-extern s8 D_8800686D[];
+
 extern s32 D_88234660;
 extern void func_80060D70(void *arg0, void *arg1);
 extern void func_80062C30(void *arg0);
@@ -109,7 +110,7 @@ void func_88220BDC(void) {
     Util_Free((s32)D_88234800);
 }
 
-extern u8 D_8800ED50[];
+
 extern u8 func_88004804(s32, s32, s16, s16, s32, s32, u8, u8, u8,
                          s32 *, s32 *, s32 *, s32 *, u8, u8);
 void func_88220E08(s32 arg0) {
@@ -126,7 +127,7 @@ void func_88220E08(s32 arg0) {
     index = func_88004804(0, 3, x, y, 0, 1, 220, 220, 180,
         (s32 *)func_88700CE4, (s32 *)func_88701240,
         (s32 *)func_88220BB8, (s32 *)func_88220BDC, 0, 0);
-    *D_88234800 = D_8800ED50 + index * 76;
+    *D_88234800 = (u8 *)D_8800ED50 + index * 76;
     *(s16 *)(*D_88234800 + 16) = 385;
     *(s16 *)(*D_88234800 + 18) = 348;
     D_880068B4 = 0;
@@ -140,7 +141,7 @@ extern void func_88220AD0(s16, s16);
 extern s32 D_88234660;
 void Input_SetRepeatController(s32 value);
 void func_88001900(void);
-extern s32 D_880068B4;
+
 void Util_Free(s32 arg0);
 void func_88220F4C(void) {
     if (D_88234660 != 0) {
@@ -164,8 +165,8 @@ void func_8822100C(void) {
     func_889033A0((D_88234810 + 4));
 }
 
-extern u8 D_88006020[];
-extern u8 D_8800ED50[];
+
+
 void func_88221034(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     D_88234810 = Util_Malloc(576);
     *(s16 *)((u8 *)D_88234810 + 0x23C) = arg0;
@@ -175,7 +176,6 @@ void func_88221034(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     *(s32 *)((u8 *)D_88234810 + 0x38) = func_8004C8A0(D_88234810 + 0x3C, 512, 31, 20);
     func_88002AA8(D_88234810 + 4, 0, D_88234810 + 0x38, 1, 8, 1, 6, 15, 18, 13, 16, 0, 0, D_88006020);
     *(s32 *)D_88234810 = func_88004804(D_88234810 + 4, 0, arg0, arg1, 4, 1, 219, 220, 180, &func_88220FB8,
-                                       &func_8822100C, &func_88220F40, &func_88220F4C, 0, 0) * 76 +
-                         D_8800ED50;
+                                       &func_8822100C, &func_88220F40, &func_88220F4C, 0, 0) * 76 + (u8 *)D_8800ED50;
     D_880068B4 = 0;
 }

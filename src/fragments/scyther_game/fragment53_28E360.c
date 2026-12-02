@@ -17,6 +17,7 @@
 #include "39C70.h"
 #include "36300.h"
 #include "audio_cue_dispatch.h"
+#include "fragment64_shared.h"
 
 extern S1_unk_D_86002F58_004_000 D_8650DB80[];
 extern S1_unk_D_86002F58_004_000 D_8650E6E4[];
@@ -368,7 +369,7 @@ extern struct Fragment53Model D_8650E6C0[];
 extern S1_unk_D_86002F58_004_000 D_8650F200[];
 extern u8 D_865110F0[];
 extern F53Obj D_8650FD40;
-extern u8 D_87F15B70[];
+
 extern void func_80037E9C(s32, void *);
 extern void func_87F0D48C(void *, void *, s32);
 extern void func_87F02CE0(void *, void *, s32);
@@ -598,7 +599,6 @@ void func_86506B2C(s32 arg0) {
     extern s32 D_8650D348[37];
     extern s32 D_8650D2FC[];
     extern s32 D_8650D2EC[];
-    extern Gfx *D_800D0510;
     extern s32 func_8004D1FC(u8 *);
     u16 *texture;
     f32 scale;
@@ -634,7 +634,6 @@ void func_86506B2C(s32 arg0) {
                         (s32)(1024.0f / scale + (1024.0f / scale > 0.0f ? 0.5f : -0.5f)), 0);
 }
 
-extern Gfx *D_800D0510;
 extern s32 D_8650D2EC[];
 extern s32 D_8650D2FC[];
 extern s32 func_8004D1FC(u8 *);
@@ -750,7 +749,7 @@ void func_86506E78(s32 arg0, s32 arg1) {
 // The fragment's .data tables from D_8650D1E0 up to func_86507AFC's statics live in
 // this file so that the function-scope statics D_8650D3DC/D_8650D3E0 keep their
 // retail addresses (IDO addresses statics section-relative, unlike externs).
-extern u8 D_80126420[];
+
 extern u8 D_81900DE0[];
 f32 D_8650D1E0 = 45.0f;
 s32 D_8650D1E4 = 0;
@@ -794,9 +793,6 @@ s32 D_8650D348[37] = {
     15, 15, 100, 60, 60,
 };
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094E78[];
-extern Gfx D_80094F50[];
 extern Ctrl5E0 D_8650C5E0;
 extern s32 D_8650D3E4[];
 extern u8 *D_8650D9D8;
@@ -934,7 +930,6 @@ void func_86508294(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern Ctrl5E0 D_8650C5E0;
 extern void func_800088DC(void);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);

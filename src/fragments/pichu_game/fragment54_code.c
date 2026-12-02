@@ -16,6 +16,7 @@
 #include "3D630.h"
 #include "3A00.h"
 #include "39C70.h"
+#include "fragment64_shared.h"
 
 extern S1_unk_D_86002F58_004_000 D_86607410[];
 extern S1_unk_D_86002F58_004_000 D_866079B0[];
@@ -43,12 +44,8 @@ static S1_unk_D_86002F58_004_000 D_866098A0[4];
 static u8 sBss_86609E40[0xCC0];
 static s32 D_8660AB00[2];
 
-
 /* mkdraft:func_86600020 begin */
 extern void func_8003CD84(void);
-extern Gfx *D_800D0510;
-
-
 void func_86600020(s32 arg0, s32 arg1) {
     s32 pad[4]; // FAKE: unused; enlarges the frame from 0x20 to the retail 0x30 bytes; diff score 26 without it.
     Gfx *gfx;
@@ -79,7 +76,6 @@ void func_86600020(s32 arg0, s32 arg1) {
 }
 /* mkdraft:func_86600020 end */
 
-extern Gfx *D_800D0510;
 extern s32 D_86606714;
 void func_86600160(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
@@ -347,7 +343,6 @@ void func_86600678(void) {
     }
 }
 
-
 extern s32 D_866066F4[];
 void func_86600C70(s32 arg0) {
     u8 *record;
@@ -369,7 +364,6 @@ extern s32 D_8660674C;
 extern u8 D_86606788;
 extern s32 D_86606798;
 extern s32 D_86606ADC;
-
 
 void func_86600CC4(void)
 {
@@ -408,7 +402,6 @@ void func_86600CC4(void)
       *((s32 *) ((((u8 *) (&D_8660A990)) + (i * 0x58)) + 0x14)) = 0;
   }
 
-
   func_86600298();
 }
 /* mkdraft:func_86600CC4 end */
@@ -441,7 +434,6 @@ extern s32 D_86606724;
 extern f32 D_8660673C;
 extern void func_87F03B8C(u8 *);
 extern void func_87F0CB58(void);
-
 
 void func_86600EEC(void) {
     s32 i;
@@ -525,7 +517,6 @@ extern u8 D_86607260[];
 extern u8 D_8660A998[];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 
-
 void func_86601188(s32 arg0, s32 arg1) {
     // Stack filler: retail keeps the named locals at 0x30-0x4C and spills arg0
     // at 0x58; dropping these two slots moves every local and breaks the frame.
@@ -592,10 +583,8 @@ void func_86601398(s32 arg0) {
 extern u8 D_8660A990[];
 extern s32 D_86606B1C;
 extern s32 D_86606B20[];
-extern f32 D_80088E50[];
-extern f32 D_80087E50[];
-extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 
+extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 
 void func_86601408(s32 arg0) {
     s32 table_index;
@@ -681,7 +670,6 @@ extern void func_86600C70(s32);
 extern void func_86601398(s32);
 extern void func_86601408(s32);
 
-
 void func_866017E0(s32 arg0) {
     u8 *record;
 
@@ -756,7 +744,6 @@ extern s32 D_86606748;
 extern s32 func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
 
-
 void func_86601A04(void *arg0, s32 arg1) {
     s32 index;
 
@@ -821,7 +808,6 @@ extern u8 D_86606788;
 // record+8) while a state at record+0x1C is still zero. mode >= 2 goes through
 // the low-nibble path, mode < 2 through the mask/0xC000 path. The tail compares
 // record+0x14 against D_86606788. Returns 1 on any transition.
-
 
 s32 func_86601C98(void *arg0v, s32 arg1) {
     s32 temp;
@@ -1044,8 +1030,6 @@ extern void func_86601F70(void *, s32);
 extern void func_80027A28(u16, u8);
 extern S1_unk_D_86002F58_004_000 D_866098A0[];
 
-
-
 void func_86602260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 temp_s0;
     s32 temp_v0;
@@ -1104,7 +1088,6 @@ extern s32 D_8660AAE4;
 extern u8 D_8660AAF0[];
 extern s32 func_8003F210(void *, s32);
 extern void func_8003F3BC(void *, s32);
-
 
 void func_866023F4(s32 mode, S1_unk_D_86002F58_004_000 *arg1) {
     s32 idx;
@@ -1241,7 +1224,6 @@ void func_8660278C(void) {
 }
 
 
-extern u8 D_87F15B70[];
 extern void *D_86606C08[];
 extern void *D_86606D24[];
 extern void *D_86606754[];
@@ -1441,7 +1423,6 @@ void func_86602828(void) {
     }
 }
 
-
 void func_86603100(void) {
 }
 
@@ -1456,7 +1437,6 @@ extern s32 D_86606748;
 extern f32 D_86606750;
 extern s32 D_86606790;
 extern s32 D_86606E20;
-
 
 void func_86603108(void) {
     func_87F09040();
@@ -1542,8 +1522,6 @@ void func_86603108(void) {
 }
 /* mkdraft:func_86603108 end */
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern s32 D_86606808;
 extern s32 D_86606E2C[];
 extern s32 D_86606E3C[];
@@ -1727,7 +1705,6 @@ void func_86603604(void) {
 }
 #undef F54REC
 
-
 s32 func_87F00930();
 extern void func_87F01D44();
 
@@ -1752,7 +1729,6 @@ extern void func_80008648(void);
 extern s32 D_86606728;
 extern s32 D_866067FC;
 extern s32 D_8660682C;
-extern Gfx * D_800D0510;
 extern u8 D_86606788;
 void func_866040B8(void) {
     func_800088DC();
@@ -1882,7 +1858,6 @@ extern u8 D_8660A990[];
 extern void func_8003F3BC(void *, s32);
 extern void func_866016D0(s32);
 void func_87F00688(void);
-
 
 void func_866044F0(void) {
     s32 i;
@@ -2036,7 +2011,7 @@ extern void func_86601188(s32, s32);
 
 // This file's .data from D_86606710 up to func_866049D4's statics
 // (0x86606710 .. 0x86606EBF).
-extern u8 D_80126420[];
+
 extern u8 D_1000000[];
 s32 D_86606710 = 0x0;
 s32 D_86606714 = 0x0;
@@ -2282,7 +2257,6 @@ void func_866049D4(void) {
     S54(0)++;
 }
 
-
 extern s32 D_86606738;
 extern s32 D_86606720;
 extern s32 D_86606724;
@@ -2520,7 +2494,6 @@ s32 func_866056B8(void) {
     func_86600678();
 }
 
-
 // D_86606788 record fields: 0x04 state, 0x1C f32[6] current values, 0x54 target row, 0x58 base step.
 #define ABC_S32(off) (*(s32 *)(&D_86606788 + (off)))
 #define ABC_F32(off) (*(f32 *)(&D_86606788 + (off)))
@@ -2746,7 +2719,6 @@ extern s32 D_8660672C;
 extern s32 D_866067A0;
 extern u8 D_86606884[];
 extern s32 func_8003F210(void *, s32);
-
 
 void func_866061E0(void) {
     u8 *src;

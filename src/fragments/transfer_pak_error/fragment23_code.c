@@ -12,10 +12,7 @@
 #include "4EE50.h"
 #include "4420.h"
 
-
 /* mkdraft:func_82A00020 begin */
-extern f32 D_80087E50[];
-
 
 void func_82A00020(void)
 {
@@ -82,7 +79,6 @@ s32 func_82A00178(s32 arg0, u8 *arg1) {
 }
 
 extern void *Gfx_AllocDisplayList(s32);
-extern Gfx *D_800D0510;
 extern Mtx D_80094890;
 
 // Draws a textured band from (x0, y0) to (x1, y1) in an orthographic screen projection: a quad
@@ -135,7 +131,6 @@ void func_82A001DC(x0, y0, x1, y1)
     gSPVertex(D_800D0510++, (u32)vertices & 0x1FFFFFFF, 4, 0);
     gSP2Triangles(D_800D0510++, 0, 2, 3, 0, 0, 3, 1, 0);
 }
-
 
 // One 0x10-byte record per D_82A01990 slot in D_82A019C8.
 
@@ -228,7 +223,6 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
 
 static Vec2s sTextOrigin[1] = { 0 };
 
-
 // Widget callback. Mode 0 saves the position at +0x8 and stores
 // func_800472B8(+0x24) + D_82A018B4 at +0x26. Mode 1 sets flag 2 while
 // D_82A01994 is positive: it formats the text for +0x30 and D_82A01994 - 1, then
@@ -296,7 +290,6 @@ s32 func_82A009A0(s32 arg0) {
     return var_v1;
 }
 
-
 s32 func_82A00A04(s32 arg0, s32 arg1) {
     s32 var_v1;
 
@@ -343,7 +336,6 @@ s32 func_82A00A90(void *arg0) {
 }
 
 /* mkdraft:func_82A00ABC begin */
-
 
 s32 func_82A00ABC(s32 arg0, u8 *arg1) {
     s32 var_a1;
@@ -474,7 +466,6 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
@@ -508,7 +499,6 @@ void func_82A01098(void) {
         row_y += 32;
     } while (row != 4);
 }
-
 
 void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
 #define PASTE(x, y) x##y
@@ -565,8 +555,6 @@ void func_82A011E4(s32 arg0, s16 arg1, s32 arg2) {
 }
 
 extern void func_82A011E4(s16, s16, s32, Gfx **);
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 void func_82A015C0(void) {
     BgStage_DrawFrame();
     func_82A01098();

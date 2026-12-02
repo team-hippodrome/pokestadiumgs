@@ -1152,9 +1152,6 @@ void func_86006D64(s32 state) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern s32 func_8004C990(s32, s32);
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);

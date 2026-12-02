@@ -5,24 +5,24 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 // Coordinate prefix; func_8800225C updates y from the active row and row height.
 //@src/fragments/29/fragment29_167940.c
-extern void *D_8800EF54;
-extern u8 D_8800EF50[];
-extern Gfx *D_800D0510;
+
+
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 
 extern s32 func_88902E8C(u8 *, s32);
 extern s32 func_88902E4C(u32 *, u8 *, s8);
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(void *);
-extern u8 *D_882345F4;
+
 extern u8 *D_88234620;
-extern s8 D_88006868;
+
 extern u8 D_88234746;
-extern s32 D_880068B4;
+
 extern void func_882033B0(void *, void *);
 void LabPC_FinishStatChangeAnimation(void) {
     LabPCStatFieldMotion *motion = D_8800EF54;
@@ -74,8 +74,8 @@ void LabPC_DrawStatChangeValues(void) {
     s16 y;
     LabPCStatFieldMotion *motion;
 
-    delta = *(s16 *)(D_8800EF50 + 10) - *(s16 *)(D_8800EF50 + 8);
-    motion = *(LabPCStatFieldMotion **)(D_8800EF50 + 4);
+    delta = D_8800EF50.limit - D_8800EF50.count;
+    motion = (D_8800EF50.data);
     y = ((LabPCWindowCoordinates *)D_88006880)->y - delta;
     func_800496A4(4, 1);
     func_80006F70(&D_800D0510, 0, ((LabPCWindowCoordinates *)D_88006880)->y, 640, 20);

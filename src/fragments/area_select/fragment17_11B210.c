@@ -5,6 +5,7 @@
 #include "audio_cue_dispatch.h"
 #include "4AC10.h"
 #include "4CC20.h"
+#include "controller.h"
 extern void _bzero(s32 *, s32);
 
 
@@ -49,8 +50,6 @@ void func_8220B930(void) {
     } while (cursor != end);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_8220B984(void) {
@@ -256,7 +255,7 @@ void func_8220C030(void *arg0) {
 }
 
 
-extern void *D_80087200;
+
 
 void func_8220C08C(void *arg0) {
     Fragment17MenuPrefix *menu = (Fragment17MenuPrefix *)arg0;
@@ -397,7 +396,6 @@ void func_8220C42C(u8 *arg0, u8 *arg1, s16 *arg2) {
     arg1[2] = 0;
 }
 
-extern u8 D_80094E78[];
 
 // Same code as fragment20's func_8260899C; GS reads the size from pair_06 instead of
 // 0x24/0x26, always sets up the render mode and texture, and takes its colors from
@@ -562,7 +560,6 @@ void func_8220CE10(Fragment17Panel *panel) {
     }
 }
 
-extern u8 D_80094D90[];
 extern s32 func_8004C594(s32, s32);
 extern void func_800495F8(s32, s32, s32, s32);
 extern void func_800496A4(s32, s32);

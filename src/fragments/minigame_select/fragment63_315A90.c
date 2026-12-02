@@ -8,29 +8,22 @@
 #include "geo.h"
 
 
-extern void *D_87F119DC;
+#include "fragment64_shared.h"
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 extern void func_87F0D1A8(void *, void *, s32, s32, s32);
 void func_87E12120(void) {
     s32 temp_v1;
     s32 temp_v0;
 
-    temp_v1 = *(s32 *)((u8 *)D_87F119DC + 0x38);
-    func_87F0B4AC((void *)(temp_v1 + 0xC),
-        (f32 *)((u8 *)D_87F119DC + 0x48),
-        (f32 *)((u8 *)D_87F119DC + 0x54),
-        (s16 *)((u8 *)D_87F119DC + 0x42));
+    temp_v1 = ((s32)D_87F119DC->unk_38);
+    func_87F0B4AC((void *)(temp_v1 + 0xC), (f32 *)&D_87F119DC->unk_48, (f32 *)&D_87F119DC->unk_54, (s16 *)&D_87F119DC->unk_42);
     temp_v0 = *(s32 *)(temp_v1 + 0x0);
     if ((temp_v0 == 4) || (temp_v0 == 5) ||
         (temp_v0 == 6) || (temp_v0 == 7)) {
         func_87F0D1A8((u8 *)D_87F119DC + 0x60, &D_87E1AC24,
-            6, *(s32 *)((u8 *)D_87F119DC + 0x1C), 10);
+            6, D_87F119DC->unk_1C, 10);
     }
 }
-
-extern Gfx *D_800D0510;
-
-
 
 extern void func_8003CD84(void);
 

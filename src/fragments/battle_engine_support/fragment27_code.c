@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment27.h"
 
-
 void fragment27_main(u32 *arg0, u32 arg1) {
     *arg0 |= arg1;
 }
@@ -37,7 +36,6 @@ s32 func_81100120(s32 arg0, s32 arg1) {
     return ParticleMath_RandomRange(arg0) + arg1;
 }
 
-
 s32 func_81100144(s32 arg0, s32 arg1) {
     return ParticleMath_RandomSigned(arg0) + arg1;
 }
@@ -54,8 +52,6 @@ s32 ParticleMath_RandomSignedOffsetBySign(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 f32 *ParticleMath_RotateVec3fY(f32 *arg0, Frag27FloatBits arg1, Frag27FloatBits arg2, Frag27FloatBits arg3, u16 arg4) {
     s32 index = arg4 >> 4;
     f32 temp_fv0 = D_80087E50[index];

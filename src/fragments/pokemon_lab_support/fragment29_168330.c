@@ -7,9 +7,10 @@
 #include "4CC20.h"
 #include "audio_cue_dispatch.h"
 #include "dp_intro.h"
+#include "fragment30_globals.h"
 
 
-extern u8 D_8800ED50[];
+
 
 extern s32 func_88002958(u8 **, u16, s32, s16);
 extern s32 func_80049290(s32, s32, const char *);
@@ -287,7 +288,6 @@ again:
     return node;
 }
 
-extern Gfx *D_800D0510;
 void func_88002BA0(u8 arg0, u8 arg1, u8 arg2) {
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, arg0, arg1, arg2, 0xFF);
@@ -335,12 +335,12 @@ void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode) {
     }
 }
 
-extern s8 D_8800EF40, D_8800EF41;
+
 extern s16 D_8800EF42, D_8800EF44;
 u8 func_880032C4(void) {
     u8 count = 0;
     s32 i;
-    u8 *node = D_8800ED50;
+    u8 *node = (u8 *)D_8800ED50;
 
     for (i = 0; i < 6; i++, node += 0x4C) {
         if (*(s32 *)(node + 0x20) != 0) {
@@ -368,7 +368,7 @@ u8 func_8800335C(void) {
 s32 func_88003430(u8 id) {
     s32 i = 0; // FAKE: initializer overwritten by the loop; diff score 260 without it.
     s32 found = 0;
-    u8 *node = D_8800ED50;
+    u8 *node = (u8 *)D_8800ED50;
 
     // FAKE: do-while (0) wrapper; diff score 55 without it.
     do {
@@ -631,7 +631,7 @@ void func_88003FBC(void *arg0) {
 
 void func_88004014(void) {
     s32 i;
-    u8 *node = D_8800ED50;
+    u8 *node = (u8 *)D_8800ED50;
 
     for (i = 0; i < 6; i++, node += 0x4C) {
         node[0] = i;
@@ -644,7 +644,7 @@ void func_88004014(void) {
     D_8800EF44 = 240;
 }
 
-extern u8 D_8800ED50[]; extern void func_88003A00(u8 *);
+extern void func_88003A00(u8 *);
 void func_880040D4(void) {
     u8 *entry;
     u32 i;
@@ -652,7 +652,7 @@ void func_880040D4(void) {
     u8 *child;
     void (*callback)(void);
 
-    entry = D_8800ED50;
+    entry = (u8 *)D_8800ED50;
     i = 0;
     state = 2;
     do {
@@ -667,7 +667,7 @@ void func_880040D4(void) {
         entry += 0x4C;
     } while (i < 6);
 
-    entry = D_8800ED50;
+    entry = (u8 *)D_8800ED50;
     i = 0;
     do {
         if (*(s32 *)(entry + 0x20) != 0) {
@@ -678,12 +678,9 @@ void func_880040D4(void) {
     } while (i != 6);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern u8 *D_8800ECC0;
-extern u8 *D_8800ECC4;
-extern u8 D_8800ED50[];
+
+
+
 
 extern s32 func_8004CA10(u16 *);
 
@@ -707,7 +704,7 @@ void func_88004180(void)
       {
         if (D_80128C60 == 7)
         {
-          node = D_8800ED50;
+          node = (u8 *)D_8800ED50;
           i = 0;
           do
           {
@@ -724,7 +721,7 @@ void func_88004180(void)
           }
           while (i != 6);
         }
- { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0)); _g->words.w1 = (unsigned int) D_80094E38; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xe2) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((32 - 0) - 2)) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (2 - 1)) & ((0x01 << 8) - 1)) << 0)); _g->words.w1 = (unsigned int) (0 << 0); } ; drawn = 0; drawn2 = 0; if (D_80128C60 == 7) { i = 0; node = D_8800ED50; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) != 0) && ((*((s32 *) (child + 0x30))) != 0)) && ((*((s32 *) (child + 0x14))) == 3)) { func_8004B35C(*((s16 *) child), *((s16 *) (child + 2)), *((u16 *) (child + 4)), *((u16 *) (child + 6)), func_8004C990(0x14E, 1)); } } i += 1; node += 0x4C; } while (i != 6); } node = D_8800ED50; i = 0; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) == 2) && ((*((s32 *) (child + 0x14))) == 1)) && ((*((s32 *) (child + 0x30))) != 0)) { if (drawn == 0) { func_8004D1FC(D_8800ECC4); drawn = 1; func_88002C2C(*((u8 *) (child + 0x18)), *((u8 *) (child + 0x19)), *((u8 *) (child + 0x1A))); } else { { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xe7) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = 0; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xfb) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) ((((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x19)))) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x1A)))) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x18)))) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 255) & ((0x01 << 8) - 1)) << 0))); } ; } value = func_8004CA10((u16 *) D_8800ECC4); GfxRect_DrawTextured((*((s16 *) child)) + 5, (*((s16 *) (child + 2))) + 5, (*((u16 *) (child + 4))) - 13, (*((u16 *) (child + 6))) - 13, 0, 0, (s32) (((1024.0f * ((f32) value)) / ((f32) ((*((u16 *) (child + 4))) - 13))) + (((((f32) func_8004CA10((u16 *) D_8800ECC4)) * 1024.0f) / ((f32) ((*((u16 *) (child + 4))) - 13))) > 0.0f ? 0.5f : -0.5f)), 0, 0); } } i += 1; node += 0x4C; } while (i < 6); node = D_8800ED50; i = 0;
+ { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0)); _g->words.w1 = (unsigned int) D_80094E38; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xe2) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((32 - 0) - 2)) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (2 - 1)) & ((0x01 << 8) - 1)) << 0)); _g->words.w1 = (unsigned int) (0 << 0); } ; drawn = 0; drawn2 = 0; if (D_80128C60 == 7) { i = 0; node = (u8 *)D_8800ED50; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) != 0) && ((*((s32 *) (child + 0x30))) != 0)) && ((*((s32 *) (child + 0x14))) == 3)) { func_8004B35C(*((s16 *) child), *((s16 *) (child + 2)), *((u16 *) (child + 4)), *((u16 *) (child + 6)), func_8004C990(0x14E, 1)); } } i += 1; node += 0x4C; } while (i != 6); } node = (u8 *)D_8800ED50; i = 0; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) == 2) && ((*((s32 *) (child + 0x14))) == 1)) && ((*((s32 *) (child + 0x30))) != 0)) { if (drawn == 0) { func_8004D1FC(D_8800ECC4); drawn = 1; func_88002C2C(*((u8 *) (child + 0x18)), *((u8 *) (child + 0x19)), *((u8 *) (child + 0x1A))); } else { { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xe7) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = 0; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xfb) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) ((((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x19)))) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x1A)))) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x18)))) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 255) & ((0x01 << 8) - 1)) << 0))); } ; } value = func_8004CA10((u16 *) D_8800ECC4); GfxRect_DrawTextured((*((s16 *) child)) + 5, (*((s16 *) (child + 2))) + 5, (*((u16 *) (child + 4))) - 13, (*((u16 *) (child + 6))) - 13, 0, 0, (s32) (((1024.0f * ((f32) value)) / ((f32) ((*((u16 *) (child + 4))) - 13))) + (((((f32) func_8004CA10((u16 *) D_8800ECC4)) * 1024.0f) / ((f32) ((*((u16 *) (child + 4))) - 13))) > 0.0f ? 0.5f : -0.5f)), 0, 0); } } i += 1; node += 0x4C; } while (i < 6); node = (u8 *)D_8800ED50; i = 0;
         do
         {
           if (n == node[1])
@@ -770,7 +767,7 @@ void func_88004180(void)
           _g->words.w1 = (unsigned int) D_80094F50;
         }
         ;
-        node = D_8800ED50;
+        node = (u8 *)D_8800ED50;
         i = 0;
         do
         {
@@ -841,7 +838,7 @@ u8 func_88004804(s32 payload, s32 mode, s16 x, s16 y, s32 a, s32 b,
                  u8 delay, u8 kind) {
     s32 i;
     u8 *node;
-    for (i = 0, node = D_8800ED50; i != 6; i++, node += 0x4C) {
+    for (i = 0, node = (u8 *)D_8800ED50; i != 6; i++, node += 0x4C) {
         if (*(s32 *)(node + 0x20) == 0) {
             func_880046EC(payload, mode, x, y, a, b, r, g, blue, p0, p1, p2, p3, delay, kind, node);
             return i;
@@ -857,7 +854,7 @@ void func_880048D4(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5,
                    s32 *arg11, s32 *arg12, u8 arg13, u8 arg14, s32 arg15) {
     u8 *entry;
 
-    entry = D_8800ED50 + ((u8)arg15 * 0x4C);
+    entry = (u8 *)D_8800ED50 + ((u8)arg15 * 0x4C);
     if (*(s32 *)(entry + 0x20) == 0) {
         func_880046EC(arg0, arg1, arg2, arg3, arg4, arg5,
                        arg6, arg7, arg8, arg9, arg10, arg11, arg12,
@@ -866,7 +863,7 @@ void func_880048D4(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5,
 }
 
 void func_88004990(u8 slot, u8 amount) {
-    u8 *node = D_8800ED50 + slot * 0x4C;
+    u8 *node = (u8 *)D_8800ED50 + slot * 0x4C;
     u8 *inner = node + 4;
 
     if (*(s32 *)(node + 0x20) != 0) {

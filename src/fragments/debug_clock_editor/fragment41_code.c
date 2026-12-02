@@ -163,8 +163,6 @@ s32 func_88C00084(void) {
     return result;
 }
 
-extern Gfx* D_800D0510;
-
 void func_88C006B8(void) {
     func_80007444(&D_800D0510, 50, 90, 293, 155, 0x7C67);
     func_800498C4();
@@ -350,7 +348,6 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
 }
 /* mkdraft:func_88C00CE4 end */
 
-extern u8 D_80094E38[];
 extern void func_800088DC(void);
 
 extern Color_RGB8 D_88C01890[7];

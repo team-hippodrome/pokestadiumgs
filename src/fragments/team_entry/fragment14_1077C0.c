@@ -4,6 +4,7 @@
 #include "4CC20.h"
 #include "585D0.h"
 #include "audio_cue_dispatch.h"
+#include "controller.h"
 
 // The three command lists D_813120E0's records point at.
 const s16 D_81312880[4] = { 96, 2, -1, 0 };
@@ -465,7 +466,7 @@ s32 func_813102A4(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_8131058C begin */
-extern u8 D_800CE060[];
+
 
 
 s32 func_8131058C(u8 *arg0) {
@@ -477,7 +478,7 @@ s32 func_8131058C(u8 *arg0) {
     // D_800CE060 holds four 0x28-byte ControllerState records; +0x8 is buttonsPressed and
     // +0xC is buttonsRepeat.
     //@include/controller.h
-    entry = D_800CE060 + arg0[0x39] * 0x28;
+    entry = (u8 *)D_800CE060 + arg0[0x39] * 0x28;
     *(f32 *)(arg0 + 0x30) = 16.0f;
     if (*(s32 *)(arg0 + 0xA8) == 0) {
         func_800226C0(5);

@@ -12,8 +12,9 @@
 #include "C180.h"
 #include "dp_intro.h"
 #include "audio_cue_dispatch.h"
+#include "controller.h"
 
-extern void *D_80087200;
+
 extern void func_8AB00B78(s32);
 
 extern s32 TextLabel_DrawCallback(s32, u8 *);
@@ -41,7 +42,6 @@ extern void *D_8AB11D00;
 extern void *D_8AB12688;
 extern u8 D_8AB16508[];
 extern s32 D_8AB12BA8;
-
 
 void *func_8AB080A0(void) {
     s32 i;
@@ -174,7 +174,6 @@ void *func_8AB080A0(void) {
     return D_8AB16A40;
 }
 
-
 s32 func_8AB0896C(s32 arg0) {
     extern s32 func_8AB08C6C(s32);
     extern s32 func_8AB08D3C(s32);
@@ -192,7 +191,7 @@ s32 func_8AB0896C(s32 arg0) {
     extern s32 func_8AB0A720(s32);
     extern s32 func_8AB0A8D4(s32);
     extern s32 func_8AB0148C(s16);
-    extern void *D_80087200;
+    
     extern s32 func_800279C4(s32);
 
     s32 i;
@@ -251,7 +250,6 @@ extern s32 func_8AB09FC4(s32);
 extern s32 func_8AB0A074(s32);
 extern s32 func_8AB0A2D8(s32);
 extern s32 func_8AB0A720(s32);
-
 
 void func_8AB08B14(s32 arg0) {
     extern s32 func_8AB08C6C(s32);
@@ -359,7 +357,7 @@ s32 func_8AB08D3C(s32 arg0) {
     return sp1C;
 }
 
-extern void *D_80087200;
+
 extern s32 func_800279C4(s32);
 extern s32 func_8AB00548(void);
 extern void func_8AB00B78(s32);
@@ -450,7 +448,6 @@ extern void func_8004C594(s32, s32);
 extern void func_8AB00BA4();
 extern void *D_8AB11D00;
 extern s32 func_8AB09A28(s32);
-
 
 s32 func_8AB090B8(s32 mode) {
     s16 *timer = &D_8AB16CCA;
@@ -549,9 +546,9 @@ void func_8AB09418(u8 *arg0) {
     *(s16 *)(arg0 + 0x10) = 1;
 }
 
-extern void *D_80087204;
-extern void *D_80087208;
-extern void *D_8008720C;
+
+
+
 extern u8 *D_8AB1266C;
 extern u8 *D_8AB12670;
 extern u8 *D_8AB12674;
@@ -560,7 +557,6 @@ extern void func_8AB01414(s16);
 extern void func_8AB01454(s16);
 extern void func_8AB03DFC(s16, s16);
 extern void func_8AB00B98(u8 *, u32);
-
 
 void func_8AB09428(void) {
     u32 row_address;
@@ -809,7 +805,6 @@ s32 func_8AB09BD8(s32 arg0) {
     return result;
 }
 
-extern u8 D_80088E50[];
 extern s32 func_8AB06718(s32);
 extern s32 func_8AB08DBC(s32);
 void func_8AB09DCC(void *arg0, s32 arg1) {
@@ -971,7 +966,6 @@ void func_8AB0A1A4(void) {
 /* mkdraft:func_8AB0A2D8 begin */
 extern s32 D_8AB13F28;
 
-
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -987,7 +981,6 @@ extern s32 D_8AB13F28;
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
 
 s32 func_8AB0A2D8(s32 arg0) {
     s32 temp_v0;

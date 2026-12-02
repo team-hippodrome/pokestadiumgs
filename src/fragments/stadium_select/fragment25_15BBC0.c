@@ -249,9 +249,6 @@ f32 D_82103DB0 = 0.0f;
 f32 D_82103DB4 = 2.094395161f;
 
 extern u8 *D_82103DC8[3];
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 void func_82102444(s32 arg0, s32 arg1) {
     static s32 D_82103DB8 = 150;
     static s32 D_82103DBC = 250;

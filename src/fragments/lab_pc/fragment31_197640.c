@@ -11,20 +11,22 @@
 #include "audio_cue_dispatch.h"
 #include "dp_intro.h"
 #include "3280.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
 
 extern void Input_SetRepeatController(void *);
-extern void *D_80087200;
-extern s32 D_880068B8;
+
+
 
 void func_882243C0(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
+
 void func_882243E8(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -80,7 +82,7 @@ void func_882244F8(s32 arg0) {
 }
 
 extern void Input_SetRepeatController(void *);
-extern void * D_80087200;
+
 void func_88224554(void) {
     u8 i;
     u8 value;
@@ -139,14 +141,14 @@ s32 func_88224688(void) {
 }
 
 /* mkdraft:func_882246FC begin */
-extern u8 D_88006020[];
+
 extern void func_88001900(void);
 extern void func_880020CC(void *);
 extern void func_8800225C(void *, s16, s16);
 extern void func_88002720(s16 *, u16, void *);
 extern s32 func_8821B79C(void);
 extern void func_8821C0B0(void);
-extern void *D_80087200;
+
 extern u8 D_88234758[];
 
 
@@ -234,14 +236,11 @@ void func_882246FC(void) {
 }
 /* mkdraft:func_882246FC end */
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E38[];
-extern u8 D_88005FA0[];
-extern u8 *D_8800ECFC;
-extern u8 *D_8800ED04;
-extern u8 *D_8800ECC8;
-extern void *D_8800687C;
+
+
+
+
+
 extern void func_880008B0(s16, s16, s16);
 extern void func_88002BA0();
 extern void func_8004D1FC();
@@ -359,7 +358,7 @@ void func_8822497C(void) {
         func_8004D5B8(0x17E, y, 2, "%d", i + MENU->top + 1);
     }
     func_800498C4();
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     func_88000308(color, Envelope_Advance(MENU->envelope));
     // gDPSetPrimColor(color[0], color[1], color[2], 255), with the channels in the order retail ORs them.
     {
@@ -385,14 +384,14 @@ void func_8822497C(void) {
 
     func_800496A4(4, 1);
     gDPPipeSync(D_800D0510++);
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     SET_COMBINE_DEFAULT();
     func_80048E30(D_8800687C, 0xB2, 0x87, func_8004C874(0x25, 0x35), 1);
     func_800496A4(8, 1);
     for (i = 0, y = 0xAD; i < 4; i++, y += 0x26) {
         gDPPipeSync(D_800D0510++);
         if (*((u8 *)D_88234860 + i + 0x36) == 0) {
-            func_880006E0(D_88005FA0);
+            func_880006E0(&D_88005FA0);
             SET_COMBINE_DEFAULT();
             func_80049064(0x104, y, 1, func_8004C874(0x25, 0x38));
         } else {
@@ -407,7 +406,7 @@ void func_8822497C(void) {
         }
     }
     gDPPipeSync(D_800D0510++);
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     SET_COMBINE_DEFAULT();
     for (i = 0, y = 0x146; i < 2; i++, y += 0x24) {
         func_80049064(0x103, y, 1, func_8004C874(0x25, i + 0x32));
@@ -441,9 +440,9 @@ const char D_882343B4[] = "";
 const char D_882343B8[] = "";
 const char D_882343BC[] = "";
 
-extern s32 D_880068B4;
+
 extern u8 D_88234758[];
-extern u8 D_8800ED50[];
+
 extern s32 func_8800005C(void);
 extern void func_88000288(void *arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7);
 extern void func_88001C6C(void *arg0, u16 arg1, u8 arg2, s16 arg3, u8 arg4, s16 arg5, s16 arg6, s16 arg7, s16 arg8, s16 arg9, s32 arg10);
@@ -479,7 +478,7 @@ void func_882254B8(void)
   u8 temp_v0;
   void *temp_t0;
   D_88234860 = Util_Malloc(0x144);
-    *((void **) (((u8 *) D_88234860) + 0)) = (void *) ((func_88004804(NULL, 3, 0xA7, 0x7C, 0, 1, 0xDC, 0xDC, 0xB4, &func_882246FC, &func_8822497C, (s32 *) func_882243C0, (s32 *) func_882243E8, 0, 0) * 0x4C) + D_8800ED50);
+    *((void **) (((u8 *) D_88234860) + 0)) = (void *) ((func_88004804(NULL, 3, 0xA7, 0x7C, 0, 1, 0xDC, 0xDC, 0xB4, &func_882246FC, &func_8822497C, (s32 *) func_882243C0, (s32 *) func_882243E8, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
     *((s16 *) (((u8 *) (*((void **) (((u8 *) D_88234860) + 0)))) + 0x10)) = 0x16F;
       // FAKE: the stores below and the fill loop share one physical source
       // line. Splitting them changes IDO's line-based grouping of statements and
@@ -987,11 +986,7 @@ void func_88226378(void) {
 
 extern s32 func_80049290(s32,s32,void *);
 extern void func_88002820(s16,s16,s32,void *,s32,s32,void *);
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern u8 *D_8800ECC8;
+
 extern u8 *D_882345CC;
 extern u8 *D_88A01C30;
 extern u8 *D_88A01C34;
@@ -1167,7 +1162,7 @@ const char D_882343C8[] = "";
 const char D_882343CC[] = "";
 
 extern u8 D_88000E4C[];
-extern s8 D_88006868;
+
 extern void *func_8004C874(s32, void *);
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
@@ -1228,7 +1223,7 @@ void func_88227224(void) {
     } else {
         var_s1_2 = 2;
     }
-    M2C_FIELD(D_88234870, void **, 4) = (void *) ((func_88004804(NULL, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, &func_88226378, &func_88226918, func_88225C20, func_88225C48, var_s1_2, 0) * 0x4C) + D_8800ED50);
+    M2C_FIELD(D_88234870, void **, 4) = (void *) ((func_88004804(NULL, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, &func_88226378, &func_88226918, func_88225C20, func_88225C48, var_s1_2, 0) * 0x4C) + (u8 *)D_8800ED50);
     M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x10) = 0xCA;
     M2C_FIELD(M2C_FIELD(D_88234870, void **, 4), s16 *, 0x12) = 0xA7;
     if (func_8003514C() == 0) {
@@ -1236,11 +1231,11 @@ void func_88227224(void) {
     } else {
         var_v0 = 0x7E;
     }
-    M2C_FIELD(D_88234870, void **, 8) = (void *) ((func_88004804(D_88234870 + 0x10, 1, 0x175, var_v0, 0, 1, 0x96, 0x96, 0x82, (s32) D_88000E4C, (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0) * 0x4C) + D_8800ED50);
+    M2C_FIELD(D_88234870, void **, 8) = (void *) ((func_88004804(D_88234870 + 0x10, 1, 0x175, var_v0, 0, 1, 0x96, 0x96, 0x82, (s32) D_88000E4C, (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0) * 0x4C) + (u8 *)D_8800ED50);
     if (M2C_FIELD(D_88234870, u8 *, 0) == 3) {
         M2C_FIELD(D_88234870, void **, 0x74) = func_8004C874(0x25, (void *)0x36);
         func_88002AA8(D_88234870 + 0x40, 0, D_88234870 + 0x74, 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
-        M2C_FIELD(D_88234870, void **, 0xC) = (void *) ((func_88004804(D_88234870 + 0x40, 0, 0x170, 0x13D, 2, 1, 0x96, 0x96, 0x82, (s32) D_88000E4C, (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0) * 0x4C) + D_8800ED50);
+        M2C_FIELD(D_88234870, void **, 0xC) = (void *) ((func_88004804(D_88234870 + 0x40, 0, 0x170, 0x13D, 2, 1, 0x96, 0x96, 0x82, (s32) D_88000E4C, (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, (void (*)()) (s32) D_88000E4C, var_s1_2, 0) * 0x4C) + (u8 *)D_8800ED50);
     }
     D_880068B4 = 0;
     M2C_FIELD(D_88234870, u8 **, 0x98) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18));
@@ -1303,7 +1298,7 @@ void func_88227974(void *arg0) {
 }
 
 extern void func_882017F8(s32, void *, s8);
-extern s32 D_882345F4;
+
 extern s8 D_88234746;
 void func_88227A04(void *arg0) {
     func_800226C0(0x5D);
@@ -1318,8 +1313,8 @@ void func_88227A04(void *arg0) {
 extern s32 func_8800005C(void);
 extern void func_88002720(s16 *, u16, void *);
 extern s32 func_88203FB4(void);
-extern void *D_80087200;
-extern s32 D_882345F4;
+
+
 extern u8 *D_88A01C30;
 extern u8 *D_88A01C34;
 extern u8 D_889041B8;
@@ -1419,11 +1414,8 @@ void func_88227A60(void) {
 
 extern s32 func_8004D334(s32,s32);
 
-extern Gfx *D_800D0510;
 
-extern Gfx D_80094DE0[], D_80094E38[], D_80094F50[];
 
-extern void *D_8800687C;
 
 extern void func_880008B0(s16,s16,s16);
 
@@ -1598,7 +1590,7 @@ void func_88228390(void) {
     }
     idx = func_88004804(0, 3, 0xA7, 0x92, 0, 1, 0xDC, 0xDC, 0xB4, func_88227A60, func_88227EE8, func_882277D0,
                         func_882278EC, 2, 0);
-    *(u8 **)D_88234880 = &D_8800ED50[idx * 0x4C];
+    *(u8 **)D_88234880 = &((u8 *)D_8800ED50)[idx * 0x4C];
     *(s16 *)(*(u8 **)D_88234880 + 0x10) = 0xB0;
     *(s16 *)(*(u8 **)D_88234880 + 0x12) = 0x97;
     if (func_8003514C() == 0) {

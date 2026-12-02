@@ -1,9 +1,9 @@
 #include "global.h"
 #include "fragment25.h"
+#include "controller.h"
 
 
 /* mkdraft:func_82100020 begin */
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
@@ -89,9 +89,6 @@ void func_82100214(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094E78[];
 extern void func_82100020(s32, s32, s32, s32, u8 *, u8 *);
 
 // arg1[4]-arg1[7] are passed as the x, y, width and height parameters of func_82100214;
@@ -146,7 +143,6 @@ void func_821006AC(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82100764 begin */
-extern u8 D_80094F50[];
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 
 // Emits the E38 display list, an env colour and a prim colour that share the
@@ -265,7 +261,7 @@ s32 func_82100C14(s32 arg0, void *arg1) {
     return result;
 }
 
-extern void *D_80087200;
+
 extern f32 func_82101AB4();
 extern f32 func_82101AFC();
 extern f32 func_82101B44();

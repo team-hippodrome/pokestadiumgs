@@ -3,6 +3,11 @@
 
 #include "global.h"
 
+/* Byte block of fragment 31 that the Lab PC code assigns to (D_882345F4 = obj) and then
+ * reads/writes by byte offset. */
+extern u8 *D_882345F4;
+#include "fragment30_globals.h"
+
 typedef struct unk_func_88200320_record {
     u16 halfwords[59];
 } unk_func_88200320_record;
@@ -55,11 +60,6 @@ typedef struct {
     u32 unused;
 } EntryRow_88201ED0;
 
-typedef struct Color88217F70 {
-    u8 red;
-    u8 green;
-    u8 blue;
-} Color88217F70;
 
 typedef struct {
     u8 unk_00;

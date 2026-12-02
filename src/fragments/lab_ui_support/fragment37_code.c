@@ -14,6 +14,7 @@
 #include "63CF0.h"
 #include "4C2E0.h"
 #include "36300.h"
+#include "fragment30_globals.h"
 
 
 extern void func_88004FF0(s32);
@@ -221,8 +222,8 @@ void func_888003EC(void)
 
 /* mkdraft:func_88800714 begin */
 struct Color88800DC0;
-extern u8 *D_8800687C;
-extern u8 D_88005FA0[];
+
+
 extern struct Color88800DC0 *func_88000510(struct Color88800DC0 *, s8);
 extern void func_880006E0(struct Color88800DC0 *);
 extern void func_880006BC(void *);
@@ -265,7 +266,7 @@ void func_88800714(void) {
         sp3E = func_80062D5C(sp43);
         func_800498C4();
         func_8004989C(0x14);
-        func_880006BC(D_88005FA0);
+        func_880006BC(&D_88005FA0);
         func_800496A4(4, 0);
         func_80048E30(D_8800687C, 0x1BB, 0x103, sp44, 1);
         if ((sp3E == 0) || (sp3E == 1)) {
@@ -292,13 +293,13 @@ void func_88800714(void) {
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
-extern u8 D_8800ED50[];
+
 void func_88800A30(void) {
     s32 result;
 
     result = func_88004804(0, 3, 292, 244, 0, 1, D_88804050[0x34A], D_88804050[0x34B], D_88804050[0x34C],
                            func_888003EC, func_88800714, func_88800354, func_888003CC, 0, D_88804050[0x5C]);
-    *(u8 **)(D_88804050 + 0x20) = D_8800ED50 + result * 0x4C;
+    *(u8 **)(D_88804050 + 0x20) = (u8 *)D_8800ED50 + result * 0x4C;
     *(s16 *)(*(u8 **)(D_88804050 + 0x20) + 0x10) = 279;
     *(s16 *)(*(u8 **)(D_88804050 + 0x20) + 0x12) = 129;
     func_800226C0(*(s32 *)(D_88804050 + 0x354));
@@ -327,7 +328,7 @@ void func_88800D34(s8 slot) {
     }
 }
 
-extern u8 *D_8800687C;
+
 extern Color88800DC0 *func_88000510(Color88800DC0 *, s8);
 extern void func_880006E0(Color88800DC0 *);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
@@ -393,7 +394,7 @@ void func_88800EC8(s8 arg0) {
 }
 
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern u8 *D_8800687C;
+
 void func_888010B0(void) {
     func_800496A4(4, 1);
     func_80048E30(D_8800687C, 0x170, 0x62, (const char *)(D_88804050 + 0x335), 1);
@@ -513,12 +514,7 @@ void func_88801138(void) {
         }
     }
 }
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern u8 D_80094DE0[];
-extern u8 D_80094E00[];
-extern u8 *D_8800ECC4, *D_8800ECC8, *D_8800ECC0;
+
 extern s32 D_8800ECF8, D_8800ECDC, D_8800ECF0, D_8800ECD8, D_8800ECF4;
 extern void func_800088DC(void);
 extern void func_88002C2C(u8, u8, u8);
@@ -680,7 +676,7 @@ void func_88801554(void) {
     if (DU8(0x10) != 0) {
         if (!(BU8(0x1E) & 1)) {
             func_800496A4(8, 1);
-            func_880006BC(D_88005FA0);
+            func_880006BC(&D_88005FA0);
             if (BU8(0) == 252) {
                 func_80048E30(D_8800687C, 311, 127, func_8004C874(12, 9), 1);
                 func_800495F8(281, 181, 0, "%s%s%s", str, func_8004C874(38, 7), str);
@@ -693,7 +689,7 @@ void func_88801554(void) {
                     func_880006E0(func_88000510(&col2, (s8)DU8(0x29)));
                     func_80048E30(D_8800687C, 311, 151, (const char *)func_80063270(DU8(0x29)), 1);
                 }
-                func_880006E0((struct Color88800DC0 *)D_88005FA0);
+                func_880006E0((struct Color88800DC0 *)&D_88005FA0);
                 func_800495F8(281, 181, 0, "%d%s%d", *(u16 *)(D_880068B0 + 38), func_8004C874(38, 7), *(u16 *)(D_880068B0 + 40));
             }
             func_800496A4(4, 1);
@@ -775,7 +771,7 @@ void func_88801554(void) {
                 break;
         }
     }
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     if (BU8(0x1E) & 1) {
         func_8004989C(27);
         func_80049064(201, 0x100, 1, func_8004C874(38, func_8006483C(D_880068B0) + 37));
@@ -799,7 +795,7 @@ void func_88801554(void) {
         gDPSetCombine(D_800D0510++, 0x509AA1, 0x3335FEFF);
         gDPSetPrimColor(D_800D0510++, 0, 0, col2.red, col2.green, col2.blue, 0xFF);
         if (BU8(0x1E) & 1) {
-            func_880006E0((struct Color88800DC0 *)D_88005FA0);
+            func_880006E0((struct Color88800DC0 *)&D_88005FA0);
             func_80048E30(D_8800687C, 465, 94, (const char *)func_8004B7A4(253), 1);
         } else {
             idx = 0;
@@ -813,11 +809,11 @@ void func_88801554(void) {
                 idx++;
             } while (idx < 4);
             if (DU8(0x2A) & 1) {
-                func_880006E0((struct Color88800DC0 *)D_88005FA0);
+                func_880006E0((struct Color88800DC0 *)&D_88005FA0);
                 func_888010B0();
             }
         }
-        func_880006E0((struct Color88800DC0 *)D_88005FA0);
+        func_880006E0((struct Color88800DC0 *)&D_88005FA0);
         if (DS32(0) == 3 && DS32(0x3B8) != 0) {
             func_80048E30(D_8800687C, DS16(0x3BC), 413, DPTR(0x5D), 1);
         }
@@ -933,7 +929,7 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
         *(s32 *)(D_88804050 + 0x35C) = 73;
     }
     value = func_88004804(0, 3, 61, 79, 0, 1, D_88804050[0x34A], D_88804050[0x34B], D_88804050[0x34C], func_88801138, func_88801554, open, draw, arg6, arg7);
-    *(u8 **)(D_88804050 + 0x1C) = D_8800ED50 + value * 0x4C;
+    *(u8 **)(D_88804050 + 0x1C) = (u8 *)D_8800ED50 + value * 0x4C;
     *(s16 *)(*(u8 **)(D_88804050 + 0x1C) + 0x10) = 520;
     *(s16 *)(*(u8 **)(D_88804050 + 0x1C) + 0x12) = 368;
     *(void (**)(void))(D_88804050 + 0x54) = close;

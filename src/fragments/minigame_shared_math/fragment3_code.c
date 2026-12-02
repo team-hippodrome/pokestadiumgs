@@ -99,9 +99,6 @@ s32 func_81A00074(void *arg0, s32 arg1) {
 }
 /* mkdraft:func_81A00074 end */
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 extern s32 func_8004C594(s32, s32);
 

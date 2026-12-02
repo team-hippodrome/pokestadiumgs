@@ -71,9 +71,6 @@ void func_8F000098(void) {
 }
 /* mkdraft:func_8F000098 end */
 
-extern Gfx* D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 /*
  * Draws the scrolling background: the 128x128 RGBA16 image at D_8F000928 (set each frame from

@@ -9,11 +9,7 @@
 #include "8470.h"
 #include "C180.h"
 #include "4AC10.h"
-extern Gfx D_80094E38[], D_80094F50[];
 extern u32 Gfx_AllocDisplayList(s32);
-
-
-
 
 void fragment43_main(void) {
 }
@@ -207,7 +203,6 @@ s32 func_8AC004E0(s16 arg0) {
     return result;
 }
 
-extern Gfx *D_800D0510;
 void func_8AC005D8(void) { gDPPipeSync(D_800D0510++); gDPSetScissor(D_800D0510++, G_SC_NON_INTERLACE, D_8AC08514, D_8AC08516, D_8AC08518, D_8AC0851A); }
 
 extern void func_8AC005D8();
@@ -281,7 +276,6 @@ s32 func_8AC00840(void) {
     }
     return 0;
 }
-
 
 s32 func_8AC008E4(void) {
     if (D_8AC08520 == 0) {
@@ -366,7 +360,6 @@ void func_8AC00DE8(void) {
     D_8AC08524 = 0;
 }
 
-
 // Looks up the nodes tagged "WP00" to "WP99" under arg0 (D_8AC07E50 is the format "%02d"),
 // appends each one found to the D_8AC08528 list and sets bit 1 of its halfword at +2.
 void func_8AC00DF4(s32 arg0) {
@@ -436,7 +429,6 @@ void func_8AC00FEC(void) {
     D_8AC086B8 = 1;
 }
 
-
 // Main-pool marks: the push mark (tag word, active byte) followed by the two
 // pop marks. 24 bytes, pinned at 0x8AC09798 by
 // linker_scripts/us/datamig_bss.ld.
@@ -447,7 +439,6 @@ void func_8AC00FEC(void) {
 // a file-scope static is materialised into a general register first
 // (`lui a0, %hi(SYM)` / `addiu a0, a0, %lo(SYM)`) and costs an extra
 // instruction for the same two stores.
-
 
 void func_8AC00FFC(s32 arg0) {
     static struct {
@@ -464,9 +455,6 @@ void func_8AC00FFC(s32 arg0) {
     D_8AC086C0[D_8AC086B8] = result;
     D_8AC086B8++;
 }
-
-
-
 
 void func_8AC01064(s32 arg0) {
     static Fragment43PoolPopMark sPoolPopMark;
@@ -492,7 +480,6 @@ s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2) {
     return 1;
 }
 
-extern Gfx * D_800D0510;
 void Fragment43_DrawDarkOverlayRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPDisplayList(D_800D0510++, D_8AC07C10);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0, 0, 0, 128);
@@ -500,7 +487,6 @@ void Fragment43_DrawDarkOverlayRect(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     gSPTextureRectangle(D_800D0510++, arg0 * 4, arg1 * 4,
         (arg0 + arg2) * 4, (arg1 + arg3) * 4, G_TX_RENDERTILE, 0, 0, 0, 0);
 }
-
 
 s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
     s16 count;
@@ -579,7 +565,6 @@ void func_8AC015B0(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4) {
     func_8004B314(D_8AC099B8, D_8AC099BA, 0x1E, 0x1E);
 }
 
-
 void func_8AC01634(void *arg0) {
     void *temp_v0;
 
@@ -598,8 +583,6 @@ void func_8AC01664(void *arg0)
   *((s16 *) (((u8 *) temp_v0) + 0xA)) = (s16) (((*((s16 *) (((u8 *) temp_v1) + 0x10))) + (*((s16 *) (((u8 *) arg0) + 0x1A)))) - (*((s16 *) (((u8 *) (&D_8AC099BC)) + 2))));
 }
 
-extern Gfx D_80094DB8[];
-extern Gfx * D_800D0510;
 void func_8AC016A8(void *arg0)
 {
     s16 x, y, dx, dy;
@@ -624,7 +607,6 @@ void func_8AC016A8(void *arg0)
     Gfx_FillRectRgba((s16)(x + p->left), (s16)(y + p->top), (s16)(dx + p->right), (s16)(dy + p->bottom), r, g, b, a);
 }
 
-extern Gfx * D_800D0510;
 void Fragment43_DrawForwardTextureStrip(void *arg0) {
     u32 r, g, b;
     s16 x, y, dx, dy;
@@ -655,7 +637,6 @@ void Fragment43_DrawForwardTextureStrip(void *arg0) {
         G_TX_RENDERTILE, 0, 0, 0, 0x400);
 }
 
-extern Gfx * D_800D0510;
 void Fragment43_DrawReverseTextureStrip(void *arg0) {
     u32 r, g, b;
     s16 x, y, dx, dy;
@@ -686,7 +667,6 @@ void Fragment43_DrawReverseTextureStrip(void *arg0) {
         G_TX_RENDERTILE, 0, draw->bottom << 5, 0, -0x400);
 }
 
-extern Gfx * D_800D0510;
 void func_8AC01B74(void *arg0)
 {
     F43RectDest16A8 *node;
@@ -724,7 +704,6 @@ void func_8AC01B74(void *arg0)
         0, 0, 0, 0, 0x400);
 }
 
-extern Gfx * D_800D0510;
 void func_8AC01D88(void *arg0)
 {
     F43D88COwner *p = arg0;
@@ -775,8 +754,6 @@ void func_8AC01F20(void *arg0) {
     func_8AC0077C(D_8AC099C0, D_8AC099C2, D_8AC099C4, D_8AC099C6);
 }
 
-
-extern f32 D_80087E50[];
 void func_8AC01F8C(unk_func_8AC01F8C *arg0) {
     unk_func_8AC01F8C_output *output;
 
@@ -793,7 +770,6 @@ void func_8AC01F8C(unk_func_8AC01F8C *arg0) {
 // linker_scripts/us/datamig_bss.ld.
 static u8 D_8AC097B0[0x218];
 
-extern Gfx * D_800D0510;
 void func_8AC0202C(void *arg0) {
     static unk_D_8AC099C8 D_8AC099C8;
     F43_202CDraw *d;
@@ -868,10 +844,7 @@ void func_8AC0202C(void *arg0) {
     }
 }
 
-
 extern s32 func_8AC02564(s32, void *);
-
-
 
 s32 func_8AC02564(s32 arg0, void *arg1) {
     u8 *s0 = *(u8 **)((u8 *)arg1 + 0x20);
@@ -1018,7 +991,6 @@ s32 func_8AC02998(s32 arg0, void *arg1) {
 
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern Gfx * D_800D0510;
 s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1100,7 +1072,6 @@ s32 func_8AC02D04(s32 arg0, void *arg1) {
 
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern Gfx * D_800D0510;
 s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1172,7 +1143,6 @@ s32 func_8AC03050(s32 arg0, void *arg1) {
 
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern Gfx * D_800D0510;
 s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
     DualTexture43Node *node = arg1;
     DualTexture43State *state;
@@ -1229,9 +1199,6 @@ void func_8AC03334(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern Gfx *D_800D0510;
-
-
 s32 func_8AC033B8(s32 arg0, void *arg1) {
     s16 pos[2];
     s16 x, y, w, h;
@@ -1319,7 +1286,6 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern Gfx * D_800D0510;
 s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
     s16 pos[2];
     s16 x;
@@ -1418,7 +1384,6 @@ s32 func_8AC03C74(s16 arg0)
     return result;
 }
 
-extern Gfx * D_800D0510;
 s32 func_8AC03D24(s32 arg0, void *arg1)
 {
     s16 pos[2];
@@ -1461,21 +1426,18 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
     return 0;
 }
 
-extern Gfx * D_800D0510;
 void func_8AC03F64(s32 arg0, s32 arg1, s32 arg2, Color_RGBA8 color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     gSPTextureRectangle(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + arg2) << 2, (arg1 + 2) << 2, 0, 0, 0, 0, 0x400);
 }
 
-extern Gfx *D_800D0510;
 void func_8AC0405C(s32 arg0, s32 arg1, s32 arg2, Color_RGBA8 color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
     gSPTextureRectangleFlip(D_800D0510++, arg0 << 2, arg1 << 2, (arg0 + 2) << 2, (arg1 + arg2) << 2, 0, 0, 0, 0x400, 0);
 }
 
-extern Gfx * D_800D0510;
 void func_8AC04154(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Color_RGBA8 color) {
     gSPDisplayList(D_800D0510++, D_8AC07D90);
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, color.a);
@@ -1559,7 +1521,6 @@ s32 func_8AC0456C(s32 arg0, void *arg1) {
     return 0;
 }
 
-extern f32 D_80087E50[];
 s32 func_8AC04604(s32 arg0, void *arg1) { s32 red; s16 index; s16 *entry; char *buffer; f32 value; f32 inverse; index=*(s16 *)((u8 *)arg1+0x22); switch(arg0) { case 0: D_8AC08508[index]=0; break; case 1: entry=&D_8AC08508[index]; value=D_80087E50[(u16)*entry>>4]*0.5f+0.5f; inverse=1.0f-value; buffer=D_8AC08208+(index<<7); red=(s32)(240.0f*value+255.0f*inverse); sprintf(buffer,D_8AC07FBC,red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse),red,(s32)(155.0f*value+150.0f*inverse),(s32)(100.0f*value+255.0f*inverse)); func_8004C54C(0x47,(s32)buffer); *entry+=0x790; } return 0; }
 
 extern void func_8004E308(s32, s32 *, s32 *);
@@ -1769,7 +1730,6 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
     return 0;
 }
 
-
 extern s32 func_8AC049A8(s32, void *);
 extern void func_8004E308(s32, s32 *, s32 *);
 extern s32 func_8AC06D8C(s32, s32);
@@ -1781,7 +1741,6 @@ void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2) {
     *(s16 *)((u8 *)arg2 + 0x70) = 1;
 }
 
-extern Gfx *D_800D0510;
 void func_8AC05F00(void *arg0) {
     Gfx *temp_v1;
     if (*(s16 *)((u8 *)arg0 + 0x70) != 0) {
@@ -1790,7 +1749,6 @@ void func_8AC05F00(void *arg0) {
         temp_v1->words.w1 = *(s32 *)((u8 *)arg0 + 0x3C);
     }
 }
-
 
 void func_8AC05F38(Fragment43Motion602C *arg0) {
     f32 step;
@@ -1820,7 +1778,6 @@ void func_8AC05F38(Fragment43Motion602C *arg0) {
     }
 }
 
-extern f32 D_80088E50[];
 void func_8AC0602C(Fragment43Motion602C *arg0, u16 arg1, s32 arg2) {
     f32 *temp_v0;
     f32 temp_fv0;
@@ -1905,7 +1862,6 @@ void func_8AC06328(Fragment43Motion602C *arg0, u16 arg1) {
     arg0->unk48 = arg0->unk50 - ((f32)arg0->unk58 * 0.5f * (1.0f - arg0->unk40));
 }
 
-extern f32 D_80088E50[];
 void func_8AC063AC(Fragment43Motion602C *arg0, u16 arg1) {
     f32 *temp_v0;
     f32 temp_fv0;

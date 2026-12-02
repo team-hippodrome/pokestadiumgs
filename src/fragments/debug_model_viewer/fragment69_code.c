@@ -26,7 +26,7 @@ static Frag69Entry D_8F1DEE68[0x81];
 
 s32 func_8F10008C(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_8F1000F4(s32 arg0, SceneDirectionalLight *arg1);
-extern u8 D_80126420;
+
 extern u8 D_1000000[];
 
 u32 D_8F103900[] = {
@@ -547,8 +547,6 @@ void func_8F100E78(void) {
     func_8F100160();
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 void func_8F10128C(void) {
     u8 *texture;
 

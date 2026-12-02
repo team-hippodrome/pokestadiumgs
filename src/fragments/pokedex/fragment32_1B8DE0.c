@@ -103,7 +103,6 @@ void func_88307DA4(void) {
 }
 
 
-extern Gfx *D_800D0510;
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_88000510(u8 *, s8);
 extern s32 func_88307AD0(s32, s8);

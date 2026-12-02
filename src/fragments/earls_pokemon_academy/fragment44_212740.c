@@ -480,7 +480,7 @@ s16 func_8AF25974(void) {
     return var_v0;
 }
 
-extern void *D_8AF263C0;
+
 extern u8 *D_8AF2BDD8;
 extern void func_8AF00130(s32);
 extern s32 func_8AC004E0(s16);
@@ -595,7 +595,7 @@ s16 func_8AF25A84(s16 arg0) {
     return arg0;
 }
 
-extern void *D_8AF263C0;
+
 extern void func_8AF00130(s32);
 
 void func_8AF25DF0(void) {
@@ -724,7 +724,7 @@ void func_8AF26154(void) {
 }
 
 extern void func_8AF00130(s32);
-extern void *D_8AF263C0;
+
 void func_8AF261C0(void) {
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x30))) = 0x36;
     (*(s16 *)((u8 *)(D_8AF3A3C0) + (0x32))) = 0x4C;

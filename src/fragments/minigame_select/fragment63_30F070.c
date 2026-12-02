@@ -7,9 +7,9 @@
 #include "40600.h"
 #include "4CC20.h"
 #include "geo.h"
+#include "fragment64_shared.h"
 
 
-extern void *D_87F119DC;
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 void func_87E0B700(void) {
     void *state = D_87F119DC;
@@ -21,7 +21,6 @@ void func_87E0B700(void) {
         (s16 *)((u8 *)state + 0x42));
 }
 
-extern Gfx *D_800D0510;
 extern void GeoRender_ApplyMaterialState();
 void func_87E0B73C(s32 arg0, s32 arg1) {
     void *context;
@@ -449,8 +448,6 @@ s32 func_87E0C664(s32 *arg0) {
 
 /* mkdraft:func_87E0C6CC begin */
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 
 void func_87E0C6CC(void *arg0) {

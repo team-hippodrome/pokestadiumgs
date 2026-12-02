@@ -180,7 +180,6 @@ void func_88600CC8(u16 species) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88600D64(s32 translucent) {

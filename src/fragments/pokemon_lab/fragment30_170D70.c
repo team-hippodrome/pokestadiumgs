@@ -13,6 +13,7 @@
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "36300.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 typedef struct unk_func_88103D30 unk_func_88103D30;
@@ -114,7 +115,7 @@ void func_881038A0(void) {
 // second list; otherwise it reads the pak status of port D_88006868, requires the pak to stay
 // inserted and calls func_8005ADD8 when the status is nonzero. Returns the status (1 when the
 // unk_44 == 2 path runs); a zero result clears unk_168 so the screen returns to the pak prompt.
-extern s8 D_88006868;
+
 extern s32 func_8005B120(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
@@ -196,7 +197,7 @@ void func_88103BB8(void) {
     Util_Free(D_88104EA0);
 }
 
-extern s32 D_880068B4;
+
 void func_88103CAC(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -225,8 +226,8 @@ void func_88103D30(unk_func_88103D30 *arg0) {
 }
 
 
-extern s8 D_88006868;
-extern s8 D_8800EF41;
+
+
 extern unk_D_88A01C30 *D_88A01C30;
 extern unk_func_88103D30 *D_88A01C34;
 extern s32 func_8005A228(s8);
@@ -348,10 +349,7 @@ void func_88103DC8(void) {
 extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
 extern s32 func_80049290(s32 font, s32 flags, const char *text);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
-extern u8 *D_8800687C;
+
 
 
 void func_88104214(void)
@@ -448,9 +446,9 @@ void func_88104214(void)
 extern s32 func_8005CB38(s32, s32);
 extern s32 func_8005EE88(s32, s32, void *);
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
-extern s32 D_880068B4;
+
 extern u8 D_88000E4C[];
-extern unk_D_8800ED50 D_8800ED50[];
+
 
 
 s32 func_88104730(u8 arg0) {

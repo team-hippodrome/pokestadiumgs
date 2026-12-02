@@ -172,7 +172,7 @@ s32 func_8AF1BF00(void) {
 }
 
 /* mkdraft:func_8AF1BF38 begin */
-extern s32 D_8AF263C0;
+
 extern void func_8AC007FC(void);
 extern void func_8AC0619C(u8 *, u16);
 extern void func_8AC06220(u8 *, u16);

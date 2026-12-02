@@ -1,4 +1,5 @@
 #include "global.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
@@ -12,6 +13,7 @@
 #include "40600.h"
 #include "36300.h"
 #include "39C70.h"
+#include "controller.h"
 
 
 extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
@@ -44,7 +46,6 @@ void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
     arg0[2] = arg1[0] * arg2[2] + arg1[1] * arg2[6] + arg1[2] * arg2[10] + arg2[14];
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
@@ -363,7 +364,7 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // that later declaration. The array-pointer cast below keeps the declaration
 // compatible while giving ugen the *array* subscript lowering (base web created
 // before the index-scale multiply) that the retail object shows.
-extern u8 D_800CE060[];
+
 
 
 void func_87E16B50(void *arg0) {
@@ -565,7 +566,6 @@ s32 func_87E176A0(s32 arg0, s32 arg1) {
     return 1;
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
@@ -585,14 +585,13 @@ void func_87E176FC(s32 arg0, s32 arg1) {
 }
 void func_87E176FC_padding(void) {}
 
-extern u8 *D_87F119DC;
 extern void func_87C037C0(void *, void *);
 extern void func_8002781C(u16, u8, void *);
 void func_87E177E0(void) {
     s8 screen[8];
 
     func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(*(u8 **)((u8 *)D_87E1EC88 + 0xC) + 0xC));
-    func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, D_87F119DC + 0x48, screen);
+    func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, ((u8 *)D_87F119DC) + 0x48, screen);
     switch (((u8 *)D_87E1EC88)[1]) {
     case 0:
     case 2:
@@ -602,18 +601,18 @@ void func_87E177E0(void) {
         func_8002781C(0xC009, ((u8 *)D_87E1EC88)[2], screen);
         break;
     case 3:
-        if ((*(s32 *)(D_87F119DC + 0xC) << 2) < 0) {
+        if ((D_87F119DC->unk_0C << 2) < 0) {
             func_8002781C(0xCF0D, ((u8 *)D_87E1EC88)[2], screen);
-            *(s32 *)(D_87F119DC + 0xC) &= ~0x20000000;
+            D_87F119DC->unk_0C &= ~0x20000000;
         }
         break;
     case 5:
-        *(f32 *)(D_87F119DC + 0x54) *= 0.8f;
-        *(f32 *)(D_87F119DC + 0x58) *= 0.8f;
-        *(f32 *)(D_87F119DC + 0x5C) *= 0.8f;
+        D_87F119DC->unk_54.x *= 0.8f;
+        D_87F119DC->unk_54.y *= 0.8f;
+        D_87F119DC->unk_54.z *= 0.8f;
         break;
     }
-    MtxF_Copy(D_87F119DC + 0x84, (u8 *)D_87E1EC88 + 0x348);
+    MtxF_Copy(((u8 *)D_87F119DC) + 0x84, (u8 *)D_87E1EC88 + 0x348);
 }
 
 extern void func_87E177E0();
@@ -667,7 +666,7 @@ void func_87E179F4(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E17B34 begin */
-extern u8 D_800CE060[];
+
 extern void func_800279C4(s32);
 extern void func_87F0277C(void *);
 
@@ -686,7 +685,7 @@ s32 func_87E17B34(void *arg0) {
     switch (((s8 *)D_87E1EC88)[1]) {
     case 1:
         if ((1 << ((s8 *)arg0)[2]) & *(u8 *)(*(u8 **)((u8 *)arg0 + 8) + 0x2182)) {
-            if (*(u16 *)(D_800CE060 + ((s8 *)arg0)[2] * 40 + 8) & 0x8000) {
+            if (*(u16 *)(((u8 *)D_800CE060) + ((s8 *)arg0)[2] * 40 + 8) & 0x8000) {
                 ((s8 *)D_87E1EC88)[1] = 2;
             }
         } else if (*(u32 *)((u8 *)D_87E1EC88 + 4) > ((func_8003570C() % 31u) + 15u)) {
@@ -726,7 +725,6 @@ s32 func_87E17B34(void *arg0) {
 /* mkdraft:func_87E17B34 end */
 
 extern void GfxImage_ClearDepthRectangle(Gfx **, s32, s32, s32, s32);
-extern Gfx * D_800D0510;
 void func_87E17D40(u8 *arg0) {
     D_87E1EC88 = arg0;
     GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 320, 240);

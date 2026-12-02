@@ -157,7 +157,7 @@ void func_8AF169A4(void) {
     func_8AC0651C(&D_8AF341B0, (*(s32 *)(sprite + 0x20) - 1) / 6, 0x3C, 3, 0xA);
 }
 
-extern void *D_8AF263C0;
+
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 extern void func_8AC0686C(void *, s16);

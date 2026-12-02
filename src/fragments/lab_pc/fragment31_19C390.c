@@ -6,6 +6,7 @@
 #include "dp_intro.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
@@ -15,7 +16,7 @@ void func_88229110(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
+
 void func_88229138(void) {
     Cleanup_88229138 *state = (Cleanup_88229138 *)D_882348B0;
 
@@ -30,8 +31,8 @@ void func_88229138(void) {
 }
 
 /* mkdraft:func_882291A4 begin */
-extern s8 D_88006868;
-extern s8 D_8800EF41;
+
+
 extern s32 func_8005A228(s8);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
 extern s32 func_8004C874(s32, s32);
@@ -147,8 +148,8 @@ void func_882295BC(void) {
     func_8821D930((D_882348B0 + 4));
 }
 
-extern u8 D_88006020[];
-extern u8 D_8800ED50[];
+
+
 extern s32 func_8004C54C(s32, s32);
 extern s32 func_8004C874(s32, s32);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
@@ -156,7 +157,7 @@ extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32,
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern int sprintf(char *, const char *, ...);
 
-extern s32 D_880068B4;
+
 
 // Spawns the "<COL1,LOAD,240,120,30,%d>" load/credits object: allocates 0x1B8 bytes at
 // D_882348B0 and fills a display-list head, four rounded random values, a formatted string at
@@ -234,7 +235,7 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   *((s16 *) (((u8 *) D_882348B0) + 0x14)) = 1;
   *((s16 *) (((u8 *) D_882348B0) + 0x16)) = 4;
 
-  *((void **) (((u8 *) D_882348B0) + 0)) = (void *) ((func_88004804(((u8 *) D_882348B0) + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_882291A4, (s32 *) func_882295BC, (s32 *) func_88229110, (s32 *) func_88229138, 0, 0) * 0x4C) + D_8800ED50);
+  *((void **) (((u8 *) D_882348B0) + 0)) = (void *) ((func_88004804(((u8 *) D_882348B0) + 4, 2, arg0, arg1, 4, 1, 0xDC, 0xDC, 0xB4, &func_882291A4, (s32 *) func_882295BC, (s32 *) func_88229110, (s32 *) func_88229138, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
   D_880068B4 = 0;
   *((s32 *) (((u8 *) D_882348B0) + 0x1B4)) = arg2;
 

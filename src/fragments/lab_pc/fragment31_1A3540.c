@@ -2,6 +2,7 @@
 #include "fragment31.h"
 #include "3E40.h"
 #include "fragments/lab_pc_support/fragment36.h"
+#include "fragment30_globals.h"
 
 
 extern void func_88004990(u8, s32);
@@ -20,7 +21,7 @@ void func_882302F8(void) {
 
 extern void func_88001900(void);
 extern void func_88211168(s32, s8 *);
-extern s32 D_880068B4;
+
 
 void func_8823031C(void) {
     func_88001900();
@@ -35,7 +36,7 @@ void func_8823031C(void) {
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
-extern u8 D_8800ED50[];
+
 
 void func_88230384(void) {
     s32 result;
@@ -48,7 +49,7 @@ void func_88230384(void) {
     val2 = func_8870032C();
     result = func_88004804(0, 3, sp4A, val2, 0, 1, 0xDC, 0xDC, 0xB4,
                            func_88700CE4, func_88701240, func_882302F8, func_8823031C, 0, 0);
-    *D_88234990 = D_8800ED50 + (result * 0x4C);
+    *D_88234990 = (u8 *)D_8800ED50 + (result * 0x4C);
     *(s16 *)((*D_88234990) + 0x10) = 0x181;
     *(s16 *)((*D_88234990) + 0x12) = 0x15C;
     D_880068B4 = 0;

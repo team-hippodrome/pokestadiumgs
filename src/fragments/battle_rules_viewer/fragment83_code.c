@@ -8,7 +8,6 @@
 static Fragment83OrderState D_82C05E80;
 
 
-extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment83(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
 }
@@ -31,7 +30,6 @@ void func_82C0012C(s32 arg0) {
     }
 }
 
-extern Gfx* D_800D0510;
 void func_82C00164(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s16 right;
     s16 bottom;
@@ -107,8 +105,6 @@ void func_82C00804(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
 }
 
 /* mkdraft:func_82C008BC begin */
-extern Gfx *D_800D0510;
-
 void func_82C008BC(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 w = arg2;
     if (w > 0 && arg3 > 0) {
@@ -131,7 +127,6 @@ void func_82C00A70(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     func_82C00624(arg0, arg1, arg2, arg3);
 }
 
-extern Gfx* D_800D0510;
 void func_82C00AE8(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
     s16 temp0;
     s16 temp1;
@@ -144,7 +139,6 @@ void func_82C00AE8(s16 arg0, s16 arg1, u16 arg2, f32 arg3) {
     }
 }
 
-extern Gfx D_80094DE0[];
 
 // Screen rectangle read by func_82C002B8 (scissor) as four s16 values.
 
@@ -193,7 +187,6 @@ void func_82C00C78(void) {
     }
 }
 
-extern u8 D_80094E38[];
 extern void func_8004D878(void *, s32, s32);
 extern void func_8004D998(s32, s32, void *, s32, s32);
 extern void func_800498C4(void);
@@ -418,7 +411,6 @@ void func_82C01E24(void) {
 }
 
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern Gfx* D_800D0510;
 void func_82C01E98(void) {
     s32 i;
     s32 y;
@@ -444,7 +436,6 @@ void func_82C01E98(void) {
     }
 }
 
-extern u8 D_80094E38[];
 void func_82C01FE4(void) {
     if ((D_82C04C39 == 1) || (D_82C04C39 == 2) || (D_82C04C39 == 4)) {
         gSPDisplayList(D_800D0510++, D_80094E38);

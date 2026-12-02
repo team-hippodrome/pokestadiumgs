@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 s32 func_8411DC80(u16 arg0, s32 *arg1, s32 arg2) {
     arg2 >>= 1;
     while (arg2--) {
@@ -39,7 +38,6 @@ extern void Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 // func_8411DD8C() with no arguments (the retail object does not set a0/a1
 // there; //!bug), so the declaration below and this definition cannot be
 // prototypes with parameters.
-
 
 void func_8411DD8C(arg0, arg1)
 void *arg0;
@@ -145,8 +143,6 @@ void func_8411E084(void) {
 #endif
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 void func_8411E0A4(void *arg0, void *arg1, void *arg2) {
 #ifndef CC_CHECK
     extern void func_8411DD8C();
@@ -502,7 +498,6 @@ u8 func_8411E580(void *arg0, s32 arg1) {
         return 0;
     }
 }
-
 
 u8 func_8411ED40(void *arg0, s32 arg1) {
     switch (arg1) {

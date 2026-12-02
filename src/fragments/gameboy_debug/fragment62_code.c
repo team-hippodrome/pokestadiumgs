@@ -15,7 +15,6 @@ void func_86C00020(void) {
     func_8005A0B4(3);
 }
 
-extern u8 D_800D0510[];
 extern void BgStage_DrawFrame(void);
 extern void func_80008648(void);
 void func_86C00070(void) {

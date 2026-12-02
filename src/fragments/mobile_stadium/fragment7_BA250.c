@@ -460,8 +460,6 @@ void func_8300136C(s32 arg0, s32 arg1, s32 arg2) {
 
 extern Fragment7TextRecord D_8300BEBC;
 extern u8 D_8300BE3C[], D_8300BE5C[], D_8300BE7C[], D_8300BE9C[];
-extern Gfx D_80094E38[];
-extern Gfx *D_800D0510;
 extern f32 func_818055E0(void *, u8 *);
 extern void WidgetTexture_DrawRecord(u8 *, u8 *, f32, s32);
 extern void WidgetText_DrawRecordWithSetup(void *, void *, f32, s32);
@@ -588,7 +586,6 @@ void func_83001788(void *arg0, s32 arg1) {
     }
 }
 
-extern Gfx D_80094D90[];
 extern void WidgetResources_DrawRecords(s32, s32, s32);
 extern void func_830043F0(void *, void *, void *, Vec2s *, f32, s32);
 extern void func_81800C18(s32, s32, s32, s32);
@@ -822,7 +819,6 @@ extern void func_81801D04(u8 *);
 extern void func_818017A8(void);
 extern void WidgetResources_DrawSelection(s32, s32, s32);
 extern void func_830020CC(void *arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4);
-extern Gfx * D_800D0510;
 void Fragment7_DrawSecondTeamListPanel(s32 definition, void *memory, Vec2s *origin) {
     Fragment7SecondTeamPanelState *state = memory;
     f32 weight;
@@ -1083,7 +1079,6 @@ void func_83003320(void *arg0, void *arg1) {
     }
 }
 
-extern Gfx D_80094F50[];
 extern u8 D_8300BC40[];
 extern void func_818011EC(s16, s16, u16, u16, void *);
 extern f32 func_818014A8(void);
@@ -1199,7 +1194,6 @@ void func_830034C8(u8 *state, u8 *record, Vec2s *origin, f32 weight) {
 
 extern u8 D_8300CD00[];
 extern u8 D_8300F8B0[], D_8300CEA0[];
-extern Gfx D_80094F50[];
 extern void func_830034C8(u8 *, u8 *, Vec2s *, f32);
 extern void func_818011EC(s16, s16, u16, u16, void *);
 void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, void *memory, void *origin_memory) {

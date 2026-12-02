@@ -11,6 +11,7 @@
 #include "3A00.h"
 #include "4EE50.h"
 #include "27590.h"
+#include "controller.h"
 extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
@@ -629,10 +630,10 @@ void func_8AB0BF70(u8 *arg0) {
 }
 
 extern u8 *D_8AB12668[];
-extern void *D_80087200;
-extern void *D_80087204;
-extern void *D_80087208;
-extern void *D_8008720C;
+
+
+
+
 
 
 void func_8AB0BF80(void) {

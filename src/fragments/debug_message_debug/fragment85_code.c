@@ -24,7 +24,6 @@ s32 func_8FD00020(f32 arg0) {
 void func_8FD0006C(void) {
 }
 
-extern Gfx *D_800D0510;
 void func_8FD00074(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
     gDPPipeSync(D_800D0510++);
     gDPSetPrimColor(D_800D0510++, 0, 0, arg0, arg1, arg2, arg3);
@@ -201,7 +200,6 @@ void func_8FD008E8(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     }
 }
 
-extern Gfx *D_800D0510;
 void func_8FD009B4(void) {
     gSPDisplayList(D_800D0510++, D_8FD01FB8);
     func_8FD000E4(&D_8FD020A0, 0xFF);
@@ -247,7 +245,6 @@ void func_8FD00A5C(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 void func_8FD00B28(void) {
     gSPDisplayList(D_800D0510++, D_8FD02060);
     if ((D_8FD02188 == 2) || (D_8FD02188 == 4)) {
@@ -358,7 +355,6 @@ void func_8FD00CD0(void) {
 }
 /* mkdraft:func_8FD00CD0 end */
 
-extern Gfx *D_800D0510;
 void func_8FD01120(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);

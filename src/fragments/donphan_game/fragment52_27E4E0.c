@@ -12,8 +12,9 @@
 #include "3280.h"
 #include "7A50.h"
 #include "65820.h"
+#include "fragment64_shared.h"
 #include "geo.h"
-
+#include "controller.h"
 
 void func_86400020(void) {
 }
@@ -113,9 +114,6 @@ s32 func_864001E0(f32 *arg0, f32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg
 /* mkdraft:func_864001E0 end */
 
 extern s32 func_87F026E8(s32, void *);
-extern s32 D_87F119D8;
-extern void *D_87F119DC;
-
 /* Per-frame update callback of the D_87F119DC node (registered through
  * func_87F025B8 in func_86400804; the fragment 64 walker invokes it at
  * node offset 8 and increments the 0x1C counter it tests here):
@@ -133,25 +131,25 @@ void func_864002CC(void) {
     f32 var_fv1;
     s32 var_a0;
 
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u8 *)D_87F119DC + 0x10);
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14);
-    *(f32 *)((u8 *)D_87F119DC + 0x50) += *(f32 *)((u8 *)D_87F119DC + 0x18);
-    var_fv0 = (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x10000000) ? 1.06f : 1.05f;
+    D_87F119DC->unk_48.x += D_87F119DC->unk_10.x;
+    D_87F119DC->unk_48.y += D_87F119DC->unk_10.y;
+    D_87F119DC->unk_48.z += D_87F119DC->unk_10.z;
+    var_fv0 = (D_87F119DC->unk_0C & 0x10000000) ? 1.06f : 1.05f;
     var_fv1 = 0.8f;
     if (var_fv1 == var_fv1) {} // FAKE: fully-DCE'd self-compare (nothing reaches the ROM - not original karodo); the dead compare still mentions var_fv1 in uopt's FPR walk, demoting it behind var_fv0 (f0) so var_fv1 takes f2
-    *(f32 *)((u8 *)D_87F119DC + 0x54) = *(f32 *)((u8 *)D_87F119DC + 0x54) * var_fv0;
-    *(f32 *)((u8 *)D_87F119DC + 0x58) = *(f32 *)((u8 *)D_87F119DC + 0x58) * var_fv0;
-    *(f32 *)((u8 *)D_87F119DC + 0x5C) = *(f32 *)((u8 *)D_87F119DC + 0x5C) * var_fv0;
-    *(f32 *)((u8 *)D_87F119DC + 0x10) = *(f32 *)((u8 *)D_87F119DC + 0x10) * var_fv1;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) = *(f32 *)((u8 *)D_87F119DC + 0x14) * 0.95f;
-    *(f32 *)((u8 *)D_87F119DC + 0x18) = *(f32 *)((u8 *)D_87F119DC + 0x18) * var_fv1;
-    *(s16 *)((u8 *)D_87F119DC + 0x46) = *(s16 *)((u8 *)D_87F119DC + 0x46) + 0xFF;
+    D_87F119DC->unk_54.x = D_87F119DC->unk_54.x * var_fv0;
+    D_87F119DC->unk_54.y = D_87F119DC->unk_54.y * var_fv0;
+    D_87F119DC->unk_54.z = D_87F119DC->unk_54.z * var_fv0;
+    D_87F119DC->unk_10.x = D_87F119DC->unk_10.x * var_fv1;
+    D_87F119DC->unk_10.y = D_87F119DC->unk_10.y * 0.95f;
+    D_87F119DC->unk_10.z = D_87F119DC->unk_10.z * var_fv1;
+    D_87F119DC->unk_42.z = D_87F119DC->unk_42.z + 0xFF;
     if ((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f) {
         var_a0 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f);
     } else {
         var_a0 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f);
     }
-    if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= var_a0) {
+    if (D_87F119DC->unk_1C >= var_a0) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
@@ -159,13 +157,11 @@ void func_864002CC(void) {
 void * func_8004C990();
 extern void *func_8004CA60(void *);
 extern void func_8003CD84(void);
-extern Gfx *D_800D0510;
 extern u8 D_86409718[];
 extern u8 D_864098C0[];
 /* Draws one HUD-style quad: picks a palette entry from D_86409718 and a colour from the
  * object's flags at 0xC, fades it out by the rounded 10Hz frame count, then queues
  * pipe-sync / env-colour / segment / display-list into D_800D0510 and flushes. */
-
 
 void func_864004B4(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *link;
@@ -256,8 +252,6 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
 
 /* mkdraft:func_864009D4 begin */
 extern s32 func_87F026E8(s32, void *);
-extern s32 D_87F119D8;
-extern void *D_87F119DC;
 extern u8 *D_86416C00;
 
 // Per-frame callback of the D_87F119DC effect node. func_864012A0 registers it
@@ -281,32 +275,31 @@ extern u8 *D_86416C00;
 // returns 50 or 60 from osTvType, so N is a 60 Hz frame count scaled to the
 // console's refresh rate; func_864002CC converts the same way.
 
-
 void func_864009D4(void) {
     s32 *counter;
     u8 *entry;
     s32 state;
     s32 threshold;
 
-    counter = *(s32 **)((u8 *)D_87F119DC + 0x20);
+    counter = ((s32 *)D_87F119DC->unk_20);
     *counter += 1;
-    *(f32 *)((u8 *)D_87F119DC + 0x48) += *(f32 *)((u8 *)D_87F119DC + 0x10);
-    *(f32 *)((u8 *)D_87F119DC + 0x4C) += *(f32 *)((u8 *)D_87F119DC + 0x14);
-    *(f32 *)((u8 *)D_87F119DC + 0x50) += *(f32 *)((u8 *)D_87F119DC + 0x18);
-    *(f32 *)((u8 *)D_87F119DC + 0x10) *= 0.95f;
-    *(f32 *)((u8 *)D_87F119DC + 0x14) *= 0.95f;
-    *(f32 *)((u8 *)D_87F119DC + 0x18) *= 0.95f;
-    state = *(s32 *)((u8 *)D_87F119DC + 0xC);
+    D_87F119DC->unk_48.x += D_87F119DC->unk_10.x;
+    D_87F119DC->unk_48.y += D_87F119DC->unk_10.y;
+    D_87F119DC->unk_48.z += D_87F119DC->unk_10.z;
+    D_87F119DC->unk_10.x *= 0.95f;
+    D_87F119DC->unk_10.y *= 0.95f;
+    D_87F119DC->unk_10.z *= 0.95f;
+    state = D_87F119DC->unk_0C;
     if (state & 0x10000000) {
         if ((((f32)func_80001FF0() / 60.0f) * 5.0f) >= 0.0f) {
             threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 5.0f) + 0.5f);
         } else {
             threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 5.0f) - 0.5f);
         }
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= threshold) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC) &= 0xEFFFFFFF;
-            *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x20000000;
-            *(s32 *)((u8 *)D_87F119DC + 0x1C) = 0;
+        if (D_87F119DC->unk_1C >= threshold) {
+            D_87F119DC->unk_0C &= 0xEFFFFFFF;
+            D_87F119DC->unk_0C |= 0x20000000;
+            D_87F119DC->unk_1C = 0;
         }
     } else if (state & 0x40000000) {
         if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
@@ -314,7 +307,7 @@ void func_864009D4(void) {
         } else {
             threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
         }
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= threshold) {
+        if (D_87F119DC->unk_1C >= threshold) {
             entry = ((u8 (*)[0x5C]) (D_86416C00 + 0x8000))[*(u8 *)((u8 *)counter + 4)];
             *(s32 *)(entry + 0x4BC8) -= 1;
             func_87F026E8(D_87F119D8, D_87F119DC);
@@ -325,10 +318,10 @@ void func_864009D4(void) {
         } else {
             threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 175.0f) - 0.5f);
         }
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= threshold) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC) &= 0xDFFFFFFF;
-            *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x40000000;
-            *(s32 *)((u8 *)D_87F119DC + 0x1C) = 0;
+        if (D_87F119DC->unk_1C >= threshold) {
+            D_87F119DC->unk_0C &= 0xDFFFFFFF;
+            D_87F119DC->unk_0C |= 0x40000000;
+            D_87F119DC->unk_1C = 0;
         }
     }
 }
@@ -338,7 +331,6 @@ extern float sqrtf(float value);
 extern u8 *D_86416C00;
 extern void func_8003CD84(void);
 extern u8 D_864095D0;
-
 
 void func_86400DDC(s32 arg0, s32 arg1)
 {
@@ -380,35 +372,35 @@ void func_86400DDC(s32 arg0, s32 arg1)
       level = 200;
     }
     {
-      Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++);
+      Gfx *_g = (Gfx *) (D_800D0510++);
       _g->words.w0 = (unsigned int) ((((unsigned int) 0xe7) & ((0x01 << 8) - 1)) << 24);
       _g->words.w1 = 0;
     }
     ;
     {
-      Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++);
+      Gfx *_g = (Gfx *) (D_800D0510++);
       _g->words.w0 = ((unsigned int) ((((unsigned int) 0xfc) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((((((unsigned int) ((((unsigned int) 3) & ((0x01 << 4) - 1)) << 20)) | ((unsigned int) ((((unsigned int) 1) & ((0x01 << 5) - 1)) << 15))) | ((unsigned int) ((((unsigned int) 5) & ((0x01 << 3) - 1)) << 12))) | ((unsigned int) ((((unsigned int) 1) & ((0x01 << 3) - 1)) << 9))) | (((unsigned int) ((((unsigned int) 15) & ((0x01 << 4) - 1)) << 5)) | ((unsigned int) ((((unsigned int) 31) & ((0x01 << 5) - 1)) << 0))))) & ((0x01 << 24) - 1)) << 0)); _g->words.w1 = (unsigned int) ((((((unsigned int) ((((unsigned int) 5) & ((0x01 << 4) - 1)) << 28)) | ((unsigned int) ((float) ((((unsigned int) 5) & ((0x01 << 3) - 1)) << 15)))) | ((unsigned int) ((((unsigned int) 7) & ((0x01 << 3) - 1)) << 12))) | ((unsigned int) ((((unsigned int) 7) & ((0x01 << 3) - 1)) << 9))) | (((((((unsigned int) ((((unsigned int) 15) & ((0x01 << 4) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 7) & ((0x01 << 3) - 1)) << 21))) | ((unsigned int) ((((unsigned int) 7) & ((0x01 << 3) - 1)) << 18))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 3) - 1)) << 6))) | ((unsigned int) ((((unsigned int) 7) & ((0x01 << 3) - 1)) << 3))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 3) - 1)) << 0))));
     }
     ;
     {
-      Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++);
+      Gfx *_g = (Gfx *) (D_800D0510++);
       _g->words.w0 = (((unsigned int) ((((unsigned int) 0xfa) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 8) - 1)) << 0));
       _g->words.w1 = ((((unsigned int) ((((unsigned int) colors[1]) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) colors[2]) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) level) & ((0x01 << 8) - 1)) << 0))) | ((unsigned int) ((((unsigned int) colors[0]) & ((0x01 << 8) - 1)) << 24));
     }
     ;
     {
-      Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++);
+      Gfx *_g = (Gfx *) (D_800D0510++);
       _g->words.w0 = (unsigned int) ((((unsigned int) 0xfb) & ((0x01 << 8) - 1)) << 24);
       _g->words.w1 = ((((unsigned int) ((((unsigned int) env_colors[1]) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) env_colors[2]) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) level) & ((0x01 << 8) - 1)) << 0))) | ((unsigned int) ((((unsigned int) env_colors[0]) & ((0x01 << 8) - 1)) << 24));
     }
     ;
     {
-      Gfx *segment = (*((Gfx **) (&D_800D0510)))++;
+      Gfx *segment = D_800D0510++;
       segment->words.w0 = 0xDB06003C;
       segment->words.w1 = (u32) func_8004CA60(func_8004C990(0x96, alpha, &D_800D0510));
     }
     {
-      Gfx *_g = (Gfx *) ((*((Gfx **) (&D_800D0510)))++);
+      Gfx *_g = (Gfx *) (D_800D0510++);
       _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0));
       _g->words.w1 = (unsigned int) (*((s32 *) (D_86416C00 + 0xB550)));
     }
@@ -454,7 +446,6 @@ void func_864012A0_padding(void) {
 
 /* mkdraft:func_864013A8 begin */
 
-
 extern u8 *D_86416C00;
 
 // Frame update for the node in arg0. arg0+0x1C takes the TV refresh rate
@@ -464,7 +455,6 @@ extern u8 *D_86416C00;
 // of the word shifted left 13) selects the -0.1 decay of arg0+0x10 and
 // arg0+0x18 over copying arg2's floats at 0 and 4 into them and arg2's 0x8
 // halfword into the f32 at arg1+0x48.
-
 
 void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
     f32 rate = 2.0f;
@@ -486,7 +476,6 @@ void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
     }
 }
 /* mkdraft:func_864013A8 end */
-
 
 void func_86401550(void) {
     u8 *state;
@@ -576,7 +565,6 @@ void func_864018B0(u8 *arg0, u8 *arg1) {
 
 extern f32 sqrtf(f32);
 extern u8 *D_86416C00;
-
 
 void func_86401920(void *arg0, void *arg1) {
     Vec3f v;
@@ -724,7 +712,6 @@ s32 func_86401F60(void *arg0) {
     return var_v1;
 }
 
-
 // arg1 holds direction bits 0x100-0x800. The bits func_86401F60 returns for the position limits
 // and the bits the mode at state + 4 excludes are cleared; the highest remaining bit selects a
 // record. If the pair at +0x10/+0x18 has a non-negative dot product with the record's (x, z), the
@@ -788,7 +775,6 @@ void func_86402158(u8 *arg0, u16 arg1) {
 extern float sqrtf(float value);
 extern void func_8002781C(s32, u8, void *);
 extern u8 *D_86416C00;
-
 
 void func_86402304(u8 *arg0) {
     f32 temp_fa0;
@@ -889,7 +875,6 @@ void func_86402688(u8 *arg0, u16 arg1) {
 /* mkdraft:func_864028B8 begin */
 extern void func_8002781C(s32, u8, void *);
 
-
 s32 func_864028B8(u8 *arg0, u8 *arg1, u16 *arg2) {
     s32 flags;
     s32 ret;
@@ -935,7 +920,6 @@ s32 func_864028B8(u8 *arg0, u8 *arg1, u16 *arg2) {
 }
 /* mkdraft:func_864028B8 end */
 
-
 void func_86402A2C(u8 *arg0) {
     s32 flags = *(s32 *)(arg0 + 0xC);
 
@@ -964,7 +948,6 @@ extern void func_87C03B60(u8 *, void *, void *);
 void func_864012A0(void *, f32, f32, f32);
 void func_86402158(u8 *, u16);
 void func_86402688(u8 *, u16);
-
 
 void func_86402B1C(u8 *arg0, u16 arg1) {
     u8 *state;
@@ -1126,7 +1109,6 @@ extern u8 *D_86416C00;
 // descending order of the f32 at +0x10, stores the winning record's pointer at
 // D_86416C00 + 0x8000 + 0x4DFC, then writes each record's sorted position
 // (0 = highest f32) into the s32 at +0x14.
-
 
 void func_864033AC(void) {
     u8 *entries[4];
@@ -1292,7 +1274,6 @@ s32 func_864037C0(void *arg0, u8 *arg1, f32 arg2, f32 *arg3, f32 *arg4, void *ar
 
 /* mkdraft:func_86403B3C begin */
 
-
 f32 func_86403B3C(u8 *arg0, void *arg1, f32 arg2, f32 *arg3, void *arg4) {
     f32 current;
     f32 result;
@@ -1386,7 +1367,6 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
 
 extern u8 *D_86416C00;
 extern s32 func_86403CDC(void *, void *, f32);
-
 
 u16 func_86403F5C(u8 *arg0) {
     u8 *state;
@@ -1647,7 +1627,6 @@ s32 func_86404824(u8 *arg0) {
 /* mkdraft:func_86404A0C begin */
 extern void func_8003F210(u8 *, s16);
 
-
 void func_86404A0C(u8 *arg0) {
     u8 *child;
     s32 mode;
@@ -1733,7 +1712,7 @@ void func_86404D48(u8 *arg0, u8 *arg1) {
 // (fraction < 0.25 with all of flags 0xF00000 set) decrements child + 0xC and calls
 // func_86403550. Pass 3 adjusts the goal counter at child + 0x44 and plays the result sounds.
 // The loops share i, which keeps loop 1's exit test as slti like the ROM.
-extern u8 D_800CE060[];
+
 extern void func_86409378(u8 *, u8 *, s32);
 extern void func_864094BC(u8 *, u8 *, s32);
 extern void func_800279C4(s32);
@@ -1885,8 +1864,6 @@ void func_86405138(void) {
 }
 
 // Sine and cosine tables indexed by a 16-bit angle >> 4, as in SINS/COSS. //@include/229E0.h
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 
 // For each of the four 396-byte records from D_86416C00 + 0x7D0, updates the node scale at
 // child + 0x18 (child = record + 0x20): while flag 0x20000 at +0xC is set, the scale grows by
@@ -1944,7 +1921,6 @@ void func_8640533C(void) {
         func_86404A0C(state);
     }
 }
-
 
 // For each of the four 0x18C-byte records from D_86416C00 + 0x7D0, decays the node scale at
 // +0x18 by 0.8 and advances +0x48 by +0x10 times that scale. Once the scale drops below 1 it
@@ -2007,7 +1983,6 @@ extern u8 *func_87F025B8(void *, void *);
 extern void func_86407D58(u8 *, u8 *);
 extern void func_8640912C(u8 *, u8 *);
 extern u8 *D_86416C00;
-
 
 void func_864057E0(void) {
     u8 *child;
@@ -2126,7 +2101,6 @@ extern void func_87F0CB58(void);
 // func_86407330 takes six f32 parameters and stores them at D_86416C00+0x14..0x28
 // //@asm/us/nonmatchings/fragments/52/fragment52_285750/func_86407330.s
 
-
 void func_86405CB4(void) {
     s32 i;
     u8 *entry;
@@ -2200,7 +2174,7 @@ void func_86405EA4(void) {
 }
 
 extern u8 *D_86416C00;
-extern u8 D_87F15B70[];
+
 // include/color_adjustment.h declares this union; it is flattened to one line here because this
 // file does not include that header.
 // The tag and members are the header's.
@@ -2237,7 +2211,6 @@ extern void func_87F00688(void);
 // to +0xE34/0xFC0/0x114C/0x12D8 + 0x630*n. When byte 0x2180 of the struct at
 // *(u8 **)(obj + 0x70) reads 4 the tail also runs func_87F0C694(obj + 0x9C, 0x14) up front
 // and, at the end, stores 3 to obj + 0x10 and runs three setup calls.
-
 
 void func_86405F28(void)
 {
@@ -2353,7 +2326,6 @@ extern void func_80027774(s32, s32);
 extern void func_800279C4(s32);
 extern void func_87F0CA58(void);
 
-
 s32 func_8640633C(void) {
     s32 should_stop;
     s32 result;
@@ -2431,7 +2403,6 @@ void func_864064DC(void) {
 
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
-extern Gfx *D_800D0510;
 extern u8 *D_86416C00;
 extern void func_87F0A5BC(u8 *);
 extern void func_87F07FE8(u8 *);
@@ -2522,7 +2493,7 @@ void func_86406710(void) {
     }
 }
 
-extern u8 D_800CE060[];
+
 extern s32 func_87F01A40(void);
 extern s32 func_87F006AC(void);
 extern void func_86408CA0(s32, s32);

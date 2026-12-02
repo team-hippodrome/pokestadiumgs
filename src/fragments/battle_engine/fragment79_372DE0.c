@@ -3,9 +3,7 @@
 #include "36300.h"
 
 extern u8* D_8418CA20[256];
-extern Gfx* D_800D0510;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
+
 void BattleAnim_RegisterAssetTable(S1_arg1_func_80019420* arg0) {
     if (arg0 != NULL) {
         do {
@@ -364,8 +362,7 @@ void ParticleGfx_BuildBillboardRotatedMatrix(MtxF* arg0, MtxF* arg1, Vec3f arg2,
 
 #define COSS(x) D_80088E50[(u16) (x) >> 4]
 #define SINS(x) D_80087E50[(u16) (x) >> 4]
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
+
 void ParticleGfx_BuildBillboardRotatedMatrixYScaled(MtxF* arg0, MtxF* arg1, Vec3f arg2, f32 arg3, s16 arg4) {
     f32 temp_fv0 = SINS(arg4);
     f32 temp_fv1 = COSS(arg4);

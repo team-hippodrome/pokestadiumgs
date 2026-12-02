@@ -378,7 +378,6 @@ u8 *func_841009D8(u8 *out, Func84100688Table **anim, s32 time) {
     return out;
 }
 
-
 void func_84100B3C(u8 *arg0) {
     u32 mode;
     u8 *result;
@@ -658,8 +657,7 @@ void func_8410119C(u8 *arg0, u8 *arg1) {
 }
 
 extern Vec3f *ParticleMath_RotateVec3fY(Vec3f *, Vec3f, Vec3s);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern u32 func_8411E358(s32 arg0, s32 arg1);
 extern u32 func_8411EE54(u8 *arg0);
 
@@ -885,7 +883,6 @@ void func_84101C00(u8 *arg0, Func84100688Table **arg1, u8 *arg2) {
 extern void fragment27_main(u32 *,u32);
 
 extern s32 ParticleMath_HasBits(void *arg0, s32 arg1);
-
 
 void func_84101D54(u8 *arg0) {
     f32 scale;
@@ -1130,7 +1127,6 @@ void func_8410291C(u8 *arg0) {
     } else if (ModelAnim_IsFinished(*(u8 **)(arg0 + 0xC)) != 0) func_84100094(arg0);
 }
 
-
 // Updates each active record (nonzero byte 0x98) of the 300 156-byte records at
 // D_8418C950 according to its mode byte at offset 0x7C.
 void func_841029DC(void) {
@@ -1182,7 +1178,6 @@ void func_841029DC(void) {
     }
 }
 
-
 extern void func_841039AC(s16, s16, s16, f32);
 extern void func_841039F4(s16, s16, s16, f32);
 extern void func_841043AC(S1_Vec3f, S1_Vec3s, f32);
@@ -1221,8 +1216,6 @@ void func_84102B3C(u8 *record, void *matrix, s32 type) {
 }
 
 extern s32 func_8411E164(s32);
-extern Gfx *D_800D0510;
-
 // Load the other player's color buffer as an RGBA16 texture.
 //@src/fragments/79/fragment79_38D510.c
 //@src/7A50.c
@@ -1244,8 +1237,6 @@ Gfx *func_84102D38(Gfx *arg0, Gfx **arg1) {
 }
 
 /* mkdraft:func_84102E84 begin */
-extern Gfx *D_800D0510;
-
 void func_84102E84(u16 arg0, u8 *arg1) {
     u16 flags = arg0;
 
@@ -1306,7 +1297,6 @@ void func_84102E84(u16 arg0, u8 *arg1) {
 }
 /* mkdraft:func_84102E84 end */
 
-extern Gfx *D_800D0510;
 extern u8 *D_8418CA20[];
 void func_841031F4(u8 *record, void *arg1, s32 matrix) {
     s16 *id;
@@ -1333,7 +1323,6 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
     }
 }
 
-extern Gfx *D_800D0510;
 void func_841032F0(u8 *record, s32 matrix) {
     s32 pad[2]; // FAKE
     u8 *model;

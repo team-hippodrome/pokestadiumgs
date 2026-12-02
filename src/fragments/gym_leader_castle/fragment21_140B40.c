@@ -12,15 +12,14 @@
 #include "3280.h"
 #include "3A00.h"
 #include "8470.h"
+#include "controller.h"
 extern void _bzero(void *, s32);
 
 /* Declarations carried over from fragment21_13FFA0.c, which this file
  * continued before func_82500780 was given its own file. */
-extern f32 D_80088E50[];
-extern Gfx *D_800D0510;
+
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern u8 D_80094E78[];
 extern s32 func_8004D1FC(u8 *);
 s32 func_825001F8(s32 arg0, void *arg1);
 #ifndef ROUND_MAX
@@ -78,8 +77,6 @@ s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20
 
 s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
 s32 func_82500D68(s32 arg0, u8 *arg1) {
@@ -123,9 +120,6 @@ s32 func_82500D68(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E78[];
-extern u8 D_80094F50[];
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
@@ -546,7 +540,7 @@ void func_82501814(u16 *arg0_) {
     }
 }
 
-extern void *D_80087200;
+
 
 void func_82501CDC(void *arg0) {
     if ((*(u16 *)((u8 *)(D_80087200) + (8))) & 0x8000) {
@@ -557,7 +551,6 @@ void func_82501CDC(void *arg0) {
         (*(s16 *)((u8 *)(arg0) + (0xA))) = 0;
     }
 }
-
 
 extern void func_800225C4(s32);
 extern void func_82508620(void);
@@ -653,7 +646,6 @@ void func_8250202C(void) {
 
 extern void func_8250850C(void);
 void func_825020A8(void) { u32 index; if (D_82508F8C != 0) { func_8250850C(); if (func_8250865C() != 0) { index = D_82508F88 & 0xFF; func_800503A4(D_82508F9C[index]); } } }
-
 
 s32 func_82502104(void) {
     return D_82508F8C == 0;
@@ -760,7 +752,6 @@ s32 func_82502404(s16 *arg0, s16 *arg1, s32 arg2, u16 arg3, u8 arg4, s32 arg5, s
     return result;
 }
 
-
 void func_82502528(void) {
     u8 *state;
     u16 flags;
@@ -791,7 +782,6 @@ extern s32 func_8006AB68(s32, s32, s32);
 extern void func_8004C4B0();
 extern void *func_8004C874(s32, s32);
 extern s32 func_8004E0F0(s32, s32, s32);
-
 
 void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) {
     s32 pad; // FAKE
@@ -883,15 +873,12 @@ s16 func_82502924(u8 *arg0) {
     return result;
 }
 
-
 extern void Fragment21_SetRecordDefaults(void *arg0, s32 arg1, s32 arg2, s32 arg3,
                                          void *arg4, void *arg5, void *arg6, s32 arg7, s32 arg8);
-
 
 extern void Fragment21_CreateType1Record(s32 arg0, void *arg1, s16 arg2, s16 arg3, s32 arg4);
 
 extern void Fragment21_CreateType1RecordWithValues(s32 arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
-
 
 void func_82502960(void) {
     s32 extra_w;
@@ -1081,7 +1068,6 @@ s32 func_82502E60(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4) {
     }
     return result;
 }
-
 
 extern void func_82500780();
 extern s32 func_8004D690(s32);
@@ -1299,7 +1285,6 @@ void func_82502EBC(s32 arg0, s32 arg1) {
 void func_82503748(void) {
 }
 
-extern Gfx *D_800D0510;
 void func_82503750(void) {
     s32 pad[2];
     Color_RGBA8 prim;

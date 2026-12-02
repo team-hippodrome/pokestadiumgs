@@ -1,3 +1,4 @@
+#include "fragment64_shared.h"
 #include "global.h"
 #include "fragment51.h"
 #include "fragments/minigame_actor_framework/fragment48.h"
@@ -80,8 +81,6 @@ void func_86305E20(u8 *arg0) {
     }
 }
 
-extern void *D_87F119DC;
-
 typedef struct {
     f32 x;
     f32 y;
@@ -108,9 +107,9 @@ u8 *arg0;
     f32 pad1[5]; // FAKE: never referenced; reserves the 5-word slot at 0x60..0x70 between dir and out.
     f32 out[2];
 
-    enemy = *(u8 **)((u8 *)D_87F119DC + 0x20);
-    rel[0] = *(f32 *)((u8 *)D_87F119DC + 0x48) - *(f32 *)enemy;
-    rel[1] = *(f32 *)((u8 *)D_87F119DC + 0x4C) - *(f32 *)(enemy + 4);
+    enemy = ((u8 *)D_87F119DC->unk_20);
+    rel[0] = D_87F119DC->unk_48.x - *(f32 *)enemy;
+    rel[1] = D_87F119DC->unk_48.y - *(f32 *)(enemy + 4);
     result = 1;
     entry = D_86307254;
     i = 0;
@@ -201,14 +200,12 @@ void func_863060CC(s32 arg0) {
 
 /* mkdraft:func_863060FC begin */
 extern u8 *D_863075D8;
-extern void *D_87F119DC;
 extern f32 D_86307590;
 extern f32 D_86307594;
 extern f32 D_86307598;
 extern f32 D_8630759C;
 extern f32 D_863075A0;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
+
 extern void func_800277F0(u16, void *);
 
 // Per-frame update of the overlay state at D_87F119DC, gated on the mode word
@@ -294,8 +291,6 @@ void func_863060FC(void **arg0) {
 }
 /* mkdraft:func_863060FC end */
 
-extern void *D_87F119DC;
-
 // Advances the screen tint state at D_87F119DC by one frame. The mode word at
 // +0xC holds two fade bits: while 0x1000000 is set the tint is white and its
 // alpha at +0xC7 fades from 255 to 0 as the frame counter at +0x1C goes from 0
@@ -306,41 +301,41 @@ extern void *D_87F119DC;
 void func_863063C0(void *arg0) {
     s32 elapsed;
 
-    if ((*(s32 *)((u8 *)D_87F119DC + 0xC)) & 0x3000000) {
-        if ((*(s32 *)((u8 *)D_87F119DC + 0xC)) & 0x1000000) {
-            (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFFF00;
-            elapsed = (*(s32 *)((u8 *)D_87F119DC + 0x1C));
+    if ((D_87F119DC->unk_0C) & 0x3000000) {
+        if ((D_87F119DC->unk_0C) & 0x1000000) {
+            (D_87F119DC->unk_C4) = 0xFFFFFF00;
+            elapsed = (D_87F119DC->unk_1C);
             if (elapsed >= 0x10) {
-                (*(s32 *)((u8 *)D_87F119DC + 0xC)) &= ~0x1000000;
+                (D_87F119DC->unk_0C) &= ~0x1000000;
                 (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = 0;
             } else {
                 (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = (u8)(255.0f - (((f32)elapsed / 15.0f) * 255.0f));
             }
         } else {
-            if ((*(s32 *)((u8 *)D_87F119DC + 0x1C)) < 3) {
-                (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFFF00;
+            if ((D_87F119DC->unk_1C) < 3) {
+                (D_87F119DC->unk_C4) = 0xFFFFFF00;
             } else {
                 switch (*(s8 *)((u8 *)arg0 + 0x20)) {
                     case 0:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xAAAAFF00;
+                        (D_87F119DC->unk_C4) = 0xAAAAFF00;
                         break;
                     case 1:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xAAFFAA00;
+                        (D_87F119DC->unk_C4) = 0xAAFFAA00;
                         break;
                     case 2:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFAAAA00;
+                        (D_87F119DC->unk_C4) = 0xFFAAAA00;
                         break;
                     case 3:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFAA00;
+                        (D_87F119DC->unk_C4) = 0xFFFFAA00;
                         break;
                     default:
-                        (*(s32 *)((u8 *)D_87F119DC + 0xC4)) = 0xFFFFFF00;
+                        (D_87F119DC->unk_C4) = 0xFFFFFF00;
                         break;
                 }
             }
-            elapsed = (*(s32 *)((u8 *)D_87F119DC + 0x1C));
+            elapsed = (D_87F119DC->unk_1C);
             if (elapsed >= 61) {
-                (*(s32 *)((u8 *)D_87F119DC + 0xC)) &= ~0x2000000;
+                (D_87F119DC->unk_0C) &= ~0x2000000;
                 (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = 0;
             } else {
                 (*(u8 *)((u8 *)D_87F119DC + 0xC7)) = (u8)(255.0f - (((f32)elapsed / 60.0f) * 255.0f));
@@ -378,7 +373,6 @@ void func_86306690(u8 *arg0, s8 *arg1) {
 // leaving +-250 updates the scores and sets the flag.
 extern f32 D_863075A4;
 extern f32 D_863075A8;
-extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 
 typedef struct {
@@ -432,7 +426,7 @@ void func_86306710(void **arg0) {
         if (*(f32 *)((u8 *)D_87F119DC + 0x48) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x48) > 350.0f ||
             *(f32 *)((u8 *)D_87F119DC + 0x4C) < -350.0f || *(f32 *)((u8 *)D_87F119DC + 0x4C) > 350.0f ||
             *(u8 *)((u8 *)D_87F119DC + 0x41) == 0) {
-            func_87F026E8(D_87F119D8, D_87F119DC);
+            func_87F026E8(D_87F119D8, ((u8 *)D_87F119DC));
             ((Unk86306710Ctx *)D_863075D8)->unk_8F28 = 1;
             ((Unk86306710Ctx *)D_863075D8)->unk_8F2C = 0;
         }
@@ -450,7 +444,7 @@ void func_86306710(void **arg0) {
     if (*(s32 *)D_863075D8 == 5) {
         *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x20000000;
     }
-    func_86306690(D_87F119DC, arg0);
+    func_86306690(((u8 *)D_87F119DC), arg0);
     func_8630665C(arg0);
 }
 

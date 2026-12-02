@@ -10,6 +10,8 @@
 #include "dp_intro.h"
 #include "fragments/mystery_gift_support/fragment88.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 
@@ -243,11 +245,10 @@ void func_88B00700(s16 *arg0) {
     }
 }
 
-#include "controller.h"
-extern s8 D_88006868;
+
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
-extern s8 D_8800EF41;
+
 extern s32 func_8005A228(s8);
 extern s32 func_88B04420(void);
 
@@ -526,7 +527,6 @@ void MathUtil_BuildTransformMtx_fragment40(Mtx* arg0, f32 arg1, f32 arg2, f32 ar
 }
 
 /* mkdraft:func_88B010A0 begin */
-extern Gfx *D_800D0510;
 extern void *Gfx_AllocDisplayList(s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
@@ -581,7 +581,6 @@ void func_88B010A0(f32 arg0, s32 arg1) {
 }
 /* mkdraft:func_88B010A0 end */
 
-extern Gfx *D_800D0510;
 extern void *Gfx_AllocDisplayList(s32);
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 extern Mtx D_80094890;
@@ -659,9 +658,6 @@ void func_88B01824(s32 x, s32 y, s32 width, s32 height) {
 /* mkdraft:func_88B01824 end */
 
 /* mkdraft:func_88B01A60 begin */
-extern Gfx * D_800D0510;
-
-
 void func_88B01A60(u8 *tex, s32 left, s32 top, s32 width, s32 height) {
     s32 x;
     s32 y;
@@ -680,7 +676,6 @@ void func_88B01A60(u8 *tex, s32 left, s32 top, s32 width, s32 height) {
 }
 /* mkdraft:func_88B01A60 end */
 
-extern Gfx * D_800D0510;
 void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height) {
     Gfx *gfx;
     s32 x;
@@ -707,12 +702,9 @@ void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height)
     }
 }
 
-extern s8 D_88006868;
-extern s32 D_8800687C;
-extern u8 D_8800686D[];
-extern Gfx D_80094E00[];
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
+
+
+
 extern void func_88B003B0(s32);
 extern void func_800088DC(void);
 extern void func_88B010A0(f32, s32);
@@ -1024,10 +1016,10 @@ void func_88B03A70(void) {
     }
 }
 
-extern s8 D_88006868;
-extern u8 D_8800686D[];
-extern s32 D_8800ECC0;
-extern s32 D_8800ECC4;
+
+
+
+
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
 extern s16 D_88B05F6E;
@@ -1173,8 +1165,8 @@ extern void GbTower_StartPortSession(s8, s32);
 extern void Util_Free(void *);
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern s8 D_88006868;
-extern s32 D_8800687C;
+
+
 s32 fragment40_main(s32 arg0, s32 arg1) {
     s32 temp_s0;
     s32 temp_a1;
@@ -1221,7 +1213,6 @@ void func_88B04170(void *arg0, s8 *arg1, s32 arg2) {
 }
 
 /* mkdraft:func_88B041C4 begin */
-#include "controller.h"
 #include "35D40.h"
 
 

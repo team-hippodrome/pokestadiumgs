@@ -8,7 +8,7 @@
 
 /* mkdraft:func_86406EF0 begin */
 extern u8 *D_86416C00;
-extern u8 *D_87F119DC;
+#include "fragment64_shared.h"
 extern void func_8003F210(void *, s32);
 extern void func_8002781C(s32, u8, void *);
 
@@ -16,21 +16,21 @@ extern void func_8002781C(s32, u8, void *);
 void func_86406EF0(void) {
     u8 *node;
 
-    node = *(u8 **)(D_87F119DC + 0x20);
+    node = ((u8 *)D_87F119DC->unk_20);
     switch (*(s32 *)(D_86416C00 + 0x10)) {
     case 1:
         break;
     case 2:
-        if (*(s16 *)(D_87F119DC + 0x64) != 1) {
-            func_8003F210(D_87F119DC + 0x24, 1);
-            ModelAnim_SetFrame(D_87F119DC + 0x24, (s16)(func_8003570C() % 7U));
+        if (D_87F119DC->unk_64 != 1) {
+            func_8003F210(((u8 *)D_87F119DC) + 0x24, 1);
+            ModelAnim_SetFrame(((u8 *)D_87F119DC) + 0x24, (s16)(func_8003570C() % 7U));
         }
         *(f32 *)(node + 0x18) += 3.5f;
-        *(f32 *)(D_87F119DC + 0x48) += *(f32 *)(D_87F119DC + 0x10) * *(f32 *)(node + 0x18);
-        *(f32 *)(D_87F119DC + 0x4C) += *(f32 *)(D_87F119DC + 0x14) * *(f32 *)(node + 0x18);
-        *(f32 *)(D_87F119DC + 0x50) += *(f32 *)(D_87F119DC + 0x18) * *(f32 *)(node + 0x18);
-        if (ModelAnim_HasCrossedFrame(D_87F119DC + 0x24, 1) != 0) {
-            func_87C03B60(D_86416C00 + 0xCEC8, D_87F119DC + 0x48, node + 0x58);
+        D_87F119DC->unk_48.x += D_87F119DC->unk_10.x * *(f32 *)(node + 0x18);
+        D_87F119DC->unk_48.y += D_87F119DC->unk_10.y * *(f32 *)(node + 0x18);
+        D_87F119DC->unk_48.z += D_87F119DC->unk_10.z * *(f32 *)(node + 0x18);
+        if (ModelAnim_HasCrossedFrame(((u8 *)D_87F119DC) + 0x24, 1) != 0) {
+            func_87C03B60(D_86416C00 + 0xCEC8, ((u8 *)D_87F119DC) + 0x48, node + 0x58);
             func_8002781C(0x5F00, *(u8 *)(node + 3), node + 0x58);
         }
         break;

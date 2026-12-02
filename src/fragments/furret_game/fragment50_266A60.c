@@ -17,7 +17,8 @@
 #include "geo.h"
 
 extern void *D_8620E198;
-extern void *D_87F119DC;
+#include "fragment64_shared.h"
+#include "controller.h"
 extern void func_862005B4(s32, s32, s32);
 void func_86200020(s32 arg0) {
     *(s32 *)((u8 *)D_8620E198 + 0x73CC0) = arg0;
@@ -76,7 +77,6 @@ void func_862002A4(void) {
 }
 
 /* mkdraft:func_86200344 begin */
-extern Gfx *D_800D0510;
 extern void *D_8620E198;
 extern void func_8003CD84(void);
 
@@ -430,14 +430,11 @@ void func_86201418(s32 arg0, s32 arg1, void *arg2) {
     *(f32 *)((u8 *)arg1 + 0x50) = ((Vec3f *)arg2)->z;
 }
 
-extern void *D_87F119D8;
-extern void *D_87F119DC;
 extern void func_87F026E8(void *, void *);
 void func_8620148C(void) {
     func_87F026E8(D_87F119D8, D_87F119DC);
 }
 
-extern Gfx *D_800D0510;
 void func_862014B8(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -490,7 +487,6 @@ void func_86201620(void) {
     }
 }
 
-
 // Shuffles order[0..3] (initially 0, 1, 2, 3) with up to ten random swaps, then clears unk73BB8.
 void func_8620169C(void) {
     s32 i;
@@ -514,25 +510,23 @@ void func_8620169C(void) {
     ((unk_func_8620169C *)D_8620E198)->unk73BB8 = 0;
 }
 
-extern void * D_87F119DC;
 s32 SceneMotion_IsCrossXZNonnegative(f32 start_x, f32 start_z, f32 end_x, f32 end_z) {
     OrientedSideDelta start;
     OrientedSideDelta end;
-    u8 *origin;
+    unk_func_87F0277C *origin;
     s32 result;
     origin = D_87F119DC;
     result = 0;
-    start.x = start_x - *(f32 *)(origin + 72);
-    start.z = start_z - *(f32 *)(origin + 80);
-    end.x = end_x - *(f32 *)(origin + 72);
-    end.z = end_z - *(f32 *)(origin + 80);
+    start.x = start_x - origin->unk_48.x;
+    start.z = start_z - origin->unk_48.z;
+    end.x = end_x - origin->unk_48.x;
+    end.z = end_z - origin->unk_48.z;
     if (start.x * end.z >= end.x * start.z) result = 1;
     return result;
 }
 
 /* mkdraft:func_862017F8 begin */
 extern void *D_8620E198;
-extern void *D_87F119DC;
 extern s32 SceneMotion_IsCrossXZNonnegative(f32, f32, f32, f32);
 
 void func_862017F8(void *arg0) {
@@ -543,24 +537,24 @@ void func_862017F8(void *arg0) {
     index = -1;
     entry = NULL;
     if (*(s32 *)((u8 *)D_8620E198 + 0x73BAC) > 0) {
-        if ((*(s32 *)((u8 *)D_87F119DC + 0xC) << 3) < 0) return;
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) <= 0.0f &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) < 0.0f &&
+        if ((D_87F119DC->unk_0C << 3) < 0) return;
+        if (D_87F119DC->unk_48.x <= 0.0f &&
+            D_87F119DC->unk_48.z < 0.0f &&
             SceneMotion_IsCrossXZNonnegative(0.0f, -1200.0f, -1200.0f, 0.0f)) {
             index = 0;
         }
-        if (0.0f < *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            *(f32 *)((u8 *)D_87F119DC + 0x50) <= 0.0f &&
+        if (0.0f < D_87F119DC->unk_48.x &&
+            D_87F119DC->unk_48.z <= 0.0f &&
             SceneMotion_IsCrossXZNonnegative(1200.0f, 0.0f, 0.0f, -1200.0f)) {
             index = 1;
         }
-        if (*(f32 *)((u8 *)D_87F119DC + 0x48) < 0.0f &&
-            0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (D_87F119DC->unk_48.x < 0.0f &&
+            0.0f <= D_87F119DC->unk_48.z &&
             SceneMotion_IsCrossXZNonnegative(-1200.0f, 0.0f, 0.0f, 1200.0f)) {
             index = 2;
         }
-        if (0.0f <= *(f32 *)((u8 *)D_87F119DC + 0x48) &&
-            0.0f < *(f32 *)((u8 *)D_87F119DC + 0x50) &&
+        if (0.0f <= D_87F119DC->unk_48.x &&
+            0.0f < D_87F119DC->unk_48.z &&
             SceneMotion_IsCrossXZNonnegative(0.0f, 1200.0f, 1200.0f, 0.0f)) {
             index = 3;
         }
@@ -571,14 +565,13 @@ void func_862017F8(void *arg0) {
                     func_80027A28(0xBF02, (u8)i);
                 }
             }
-            *(s32 *)((u8 *)D_87F119DC + 0xC) |= 0x10000000;
+            D_87F119DC->unk_0C |= 0x10000000;
             *(s32 *)entry += *(s32 *)((u8 *)arg0 + 0x30);
         }
     }
 }
 /* mkdraft:func_862017F8 end */
 
-extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 #define G ((u8 *)D_8620E198)
 #define O ((u8 *)D_87F119DC)
@@ -667,7 +660,6 @@ void func_86201A58(void) {
 #undef O
 #undef F
 
-extern Gfx *D_800D0510;
 void func_86201DE4(s32 arg0, s32 arg1) {
     if (arg0 == 5) {
         gDPPipeSync(D_800D0510++);
@@ -1093,14 +1085,7 @@ extern void func_87F00030(void);
 
 extern void func_87F0455C(void);
 
-
-
-
 extern void *func_80040E80(void *,void *);
-
-
-
-
 
 extern void func_80037E9C(s32,void *);
 
@@ -1115,7 +1100,6 @@ extern void func_87F029B8(void *,s32);
 extern void func_87F0D48C(void *,void *,s32);
 
 extern s32 func_87F04314(s16,s8,s8,s32,s8,s8,s8,s8,s8,void *,void *,void *);
-
 
 extern void func_87F00688(void);
 
@@ -1338,8 +1322,6 @@ void SceneMotion_RunSubsteps(void) {
     func_86203BEC();
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 extern void func_87F0C000(f32 *);
 extern void * D_8620E198;
 void func_86203D50(void) { if (*(s32 *)((u8 *)D_8620E198 + 0x90) == 0) { *(s16 *)((u8 *)D_8620E198 + 0x8E) += 0x2E; *(f32 *)((u8 *)D_8620E198 + 0x7C) = D_80087E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; *(f32 *)((u8 *)D_8620E198 + 0x84) = D_80088E50[(*(u16 *)((u8 *)D_8620E198 + 0x8E)) >> 4] * -400.0f; func_87F0C000((f32 *)((u8 *)D_8620E198 + 0x70)); } }
@@ -1378,7 +1360,6 @@ void func_86203ED8(void) {
 }
 
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern Gfx * D_800D0510;
 void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r1, g1, b1, 0xFF);
     gDPSetEnvColor(D_800D0510++, r2, g2, b2, 0xFF);
@@ -1393,10 +1374,7 @@ void func_86203F50(s32 n, s32 x, s32 y, u8 r1, u8 g1, u8 b1, u8 r2, u8 g2, u8 b2
 extern void func_80044270(s32, s32, s16, s16, s32, s32, s32, s32, s32);
 extern void func_87F0D600(void *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern void func_87F06240(s32, s32, f32, f32, s32);
-extern Gfx * D_800D0510;
 extern void * D_8620E198;
 void func_862040AC(void) {
     s32 amount;
@@ -1748,7 +1726,7 @@ void func_862052A0(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_800CE060[];
+
 extern u8 D_800CE100[];
 s32 func_86205308(s32 arg0, s32 arg1) {
     u8 *var_v0;
