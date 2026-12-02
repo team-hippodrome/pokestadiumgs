@@ -595,7 +595,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            *(s16 *)(node + 0x6C) = *(s16 *)((u8 *)D_84190194 + 0x20);
+            *(s16 *)(node + 0x6C) = D_84190194->unk_20;
             if (*(u32 *)(child + 4) & 0x80) {
                 scale = 1.0f;
             } else if (*(u32 *)(child + 4) & 8) {
@@ -794,7 +794,7 @@ s32 func_84107998(u8 *arg0) {
             }
         }
     } else {
-        count = *((u8 *) (((u8 *) D_84190194) + 0xA7));
+        count = D_84190194->unk_A7;
         if (count == 0) {
             RETURN_NO_VALUE;
         }

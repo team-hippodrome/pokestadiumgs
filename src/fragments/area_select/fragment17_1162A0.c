@@ -473,7 +473,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     D_8220DA0C = (s32) (*(s16 *)((u8 *)(temp_s0) + 0));
     (*(s16 *)((u8 *)(temp_s0) + 2)) = 0;
     (*(s16 *)((u8 *)(temp_s0) + 4)) = 0;
-    (*(s32 *)((u8 *)(D_8220DA08) + 0)) = -1;
+    (D_8220DA08->unk_00) = -1;
     func_822068E0();
     var_s2_2 = (u8 *)&D_8220EB98, var_s2 = D_8220EBE0;
     do {
@@ -486,9 +486,9 @@ void func_8220792C(void *arg0, s32 arg1) {
         var_s2_2 += 0x18;
     } while ((u32) var_s2_2 < (u32) var_s2);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8220DA14 = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x10)));
-    D_8220DA18 = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x14)));
-    D_8220DA1C = func_8004EB58(temp_v0, (*(s32 *)((u8 *)(D_8220DA08) + 0x18)));
+    D_8220DA14 = func_8004EB58(temp_v0, (D_8220DA08->unk_10));
+    D_8220DA18 = func_8004EB58(temp_v0, (D_8220DA08->unk_14));
+    D_8220DA1C = func_8004EB58(temp_v0, (D_8220DA08->unk_18));
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *) temp_v0);
     for (var_s1 = 0; var_s1 < 3; var_s1++) {
         func_8004E308(func_8005049C(D_8220DA14, var_s1 + 0x47544530), func_82205F2C, var_s1);
@@ -642,7 +642,7 @@ void func_8220792C(void *arg0, s32 arg1) {
     func_822040A0(func_8005049C(D_8220DA18, 0x4D57494E));
     func_8220B770();
     func_8220B900();
-    func_8220BF68((*(s32 *)((u8 *)(D_8220DA08) + 0x20)) + 8);
+    func_8220BF68((((s32)D_8220DA08->unk_20)) + 8);
 }
 
 /* mkdraft:func_822083C4 begin */
@@ -707,7 +707,7 @@ void func_82208518(void) {
     func_8220B984();
     func_8220B478();
     func_822083C4();
-    func_800503A4((*(s32 *)((u8 *)(D_8220DA08) + (0x1C))));
+    func_800503A4((*(s32 *)((u8 *)D_8220DA08 + 0x1C)));
     func_8220D560();
     if (D_8220EB82 & 1) {
         D_8220DA40 += 0x200;
@@ -758,7 +758,7 @@ s32 func_82208678(void) {
     s32 flags[2];
     u8 mask;
 
-    node = *(u8 **)((u8 *)D_8220DA08 + 0x20);
+    node = ((u8 *)D_8220DA08->unk_20);
     mask = func_800060E8();
     for (i = 0; i < 2; i++) {
         flags[i] = (mask & (1 << i)) != 0;
@@ -830,7 +830,7 @@ s32 func_82208678(void) {
 }
 /* mkdraft:func_82208678 end */
 
-s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 0; } else { *(s16 *)((u8 *)D_8220DA08 + 0x24) = 1; } } return result; }
+s32 func_822088FC(void) { s32 result = 0; s32 value = func_8220D670(); if (value != -1) { result = 1; if (value == 0) { D_8220DA08->unk_24 = 0; } else { D_8220DA08->unk_24 = 1; } } return result; }
 
 extern void func_8220B7A0(s16, s16, u8 *, u8 *);
 void func_82208954(s32 arg0) {
@@ -873,7 +873,7 @@ s32 func_82208A1C(s32 arg0) {
     case 2:
         guRandom();
         if (func_8220AE10() != 0 && D_8220DA10 != 0 && (*(u16 *)((u8 *)D_80087200 + 8) & 1)) {
-            s16 *p = *(s16 **)((u8 *)D_8220DA08 + 0x20);
+            s16 *p = ((s16 *)D_8220DA08->unk_20);
             *p ^= 1;
             func_800226C0(0x12);
         }
@@ -888,10 +888,10 @@ s32 func_82208A1C(s32 arg0) {
             break;
         case 1:
             *(s32 *)D_8220DA08 = v;
-            if (func_80054E10(*(s32 *)((u8 *)D_8220DA08 + 0x20) + 8) != 0) {
+            if (func_80054E10(((s32)D_8220DA08->unk_20) + 8) != 0) {
                 state = 6;
                 func_8220D630();
-                *(s16 *)((u8 *)D_8220DA08 + 0x26) = 1;
+                D_8220DA08->unk_26 = 1;
             } else {
                 state = 7;
                 func_82208954(v);
@@ -961,7 +961,7 @@ s32 func_82208A1C(s32 arg0) {
             StageContext_SetClearColor(0xFFFF);
             StageFade_StartFromTransparent(5);
             arg0 = (s32)(D_8220D8D0 + *(s32 *)D_8220DA08 * 52);
-            if (*(s16 *)((u8 *)D_8220DA08 + 0x24) != 0) {
+            if (D_8220DA08->unk_24 != 0) {
                 func_80035424(5);
             } else {
                 switch (*(s16 *)arg0) {
@@ -1010,8 +1010,8 @@ void func_82208DCC(void) {
         var_s0 = temp_v0;
     } while (temp_v0 != var_s1);
     ;
-    if (D_8220DA0C != (*((s16 *) (*((u8 **) (((u8 *) D_8220DA08) + 0x20)))))) {
-        if ((*((s16 *) (*((u8 **) (((u8 *) D_8220DA08) + 0x20))))) == 0) {
+    if (D_8220DA0C != (*((s16 *) (((u8 *)D_8220DA08->unk_20))))) {
+        if ((*((s16 *) (((u8 *)D_8220DA08->unk_20)))) == 0) {
             *((u16 *) (D_8220EC28 + 2)) &= 0xFFFE;
         } else {
             *((u16 *) (D_8220EC28 + 2)) |= 1;

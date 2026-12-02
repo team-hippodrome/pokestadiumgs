@@ -230,6 +230,298 @@ extern u8 D_8AB14458[];
 extern s16 D_8AB14668;
 extern s16 D_8AB1466A;
 extern s16 D_8AB17238;
-extern void *D_8AB1725C;
+
+/* Accessed through D_8AB12688 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB12688 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB12688;
+extern unk_D_8AB12688 *D_8AB12688;
+
+/* Accessed through D_8AB16D08 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16D08 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16D08;
+extern unk_D_8AB16D08 *D_8AB16D08;
+
+/* Accessed through D_8AB16A58 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16A58 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16A58;
+extern unk_D_8AB16A58 *D_8AB16A58;
+
+/* Accessed through D_8AB16FC8 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16FC8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16FC8;
+extern unk_D_8AB16FC8 *D_8AB16FC8;
+
+/* Accessed through D_8AB16974 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16974 {
+    /* 0x00 */ char unk_00[0x26];
+    /* 0x26 */ s16 unk_26;
+    /* 0x28 */ char unk_28[0x4];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} unk_D_8AB16974;
+extern unk_D_8AB16974 *D_8AB16974;
+
+/* Accessed through D_8AB16E3C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E3C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E3C;
+extern unk_D_8AB16E3C *D_8AB16E3C;
+
+/* Accessed through D_8AB16E40 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E40 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E40;
+extern unk_D_8AB16E40 *D_8AB16E40;
+
+/* Accessed through D_8AB16E44 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E44 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E44;
+extern unk_D_8AB16E44 *D_8AB16E44;
+
+/* Accessed through D_8AB16E48 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E48 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E48;
+extern unk_D_8AB16E48 *D_8AB16E48;
+
+/* Accessed through D_8AB17380 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17380 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB17380;
+extern unk_D_8AB17380 *D_8AB17380;
+
+/* Accessed through D_8AB1725C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1725C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB1725C;
+extern unk_D_8AB1725C *D_8AB1725C;
+
+/* Accessed through D_8AB16960 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16960 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16960;
+extern unk_D_8AB16960 *D_8AB16960;
+
+/* Accessed through D_8AB168D0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB168D0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB168D0;
+extern unk_D_8AB168D0 *D_8AB168D0;
+
+/* Accessed through D_8AB167AC in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB167AC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB167AC;
+extern unk_D_8AB167AC *D_8AB167AC;
+
+/* Accessed through D_8AB13F28 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB13F28 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u16 unk_08;
+} unk_D_8AB13F28;
+extern unk_D_8AB13F28 *D_8AB13F28;
+
+/* Accessed through D_8AB16E4C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16E4C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16E4C;
+extern unk_D_8AB16E4C *D_8AB16E4C;
+
+/* Accessed through D_8AB11D04 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB11D04 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB11D04;
+extern unk_D_8AB11D04 *D_8AB11D04;
+
+/* Accessed through D_8AB16B9C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16B9C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16B9C;
+extern unk_D_8AB16B9C *D_8AB16B9C;
+
+/* Accessed through D_8AB1740C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1740C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB1740C;
+extern unk_D_8AB1740C *D_8AB1740C;
+
+/* Accessed through D_8AB1695C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1695C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB1695C;
+extern unk_D_8AB1695C *D_8AB1695C;
+
+/* Accessed through D_8AB16968 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16968 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16968;
+extern unk_D_8AB16968 *D_8AB16968;
+
+/* Accessed through D_8AB17250 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17250 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB17250;
+extern unk_D_8AB17250 *D_8AB17250;
+
+/* Accessed through D_8AB17410 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17410 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB17410;
+extern unk_D_8AB17410 *D_8AB17410;
+
+/* Accessed through D_8AB167A0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB167A0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB167A0;
+extern unk_D_8AB167A0 *D_8AB167A0;
+
+/* Accessed through D_8AB16970 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16970 {
+    /* 0x00 */ char unk_00[0x2C];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} unk_D_8AB16970;
+extern unk_D_8AB16970 *D_8AB16970;
+
+/* Accessed through D_8AB1696C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB1696C {
+    /* 0x00 */ char unk_00[0x2C];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ s32 unk_30;
+} unk_D_8AB1696C;
+extern unk_D_8AB1696C *D_8AB1696C;
+
+/* Accessed through D_8AB16978 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16978 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16978;
+extern unk_D_8AB16978 *D_8AB16978;
+
+/* Accessed through D_8AB16964 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16964 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB16964;
+extern unk_D_8AB16964 *D_8AB16964;
+
+/* Accessed through D_8AB16A0C in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16A0C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16A0C;
+extern unk_D_8AB16A0C *D_8AB16A0C;
+
+/* Accessed through D_8AB16CF0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16CF0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16CF0;
+extern unk_D_8AB16CF0 *D_8AB16CF0;
+
+/* Accessed through D_8AB16F64 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16F64 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB16F64;
+extern unk_D_8AB16F64 *D_8AB16F64;
+
+/* Accessed through D_8AB16FA0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16FA0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16FA0;
+extern unk_D_8AB16FA0 *D_8AB16FA0;
+
+/* Accessed through D_8AB17220 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB17220 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AB17220;
+extern unk_D_8AB17220 *D_8AB17220;
+
+/* Accessed through D_8AB141AC in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141AC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141AC;
+extern unk_D_8AB141AC *D_8AB141AC;
+
+/* Accessed through D_8AB141B0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141B0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141B0;
+extern unk_D_8AB141B0 *D_8AB141B0;
+
+/* Accessed through D_8AB141B4 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141B4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141B4;
+extern unk_D_8AB141B4 *D_8AB141B4;
+
+/* Accessed through D_8AB141B8 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141B8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141B8;
+extern unk_D_8AB141B8 *D_8AB141B8;
+
+/* Accessed through D_8AB141BC in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141BC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141BC;
+extern unk_D_8AB141BC *D_8AB141BC;
+
+/* Accessed through D_8AB141C0 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB141C0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB141C0;
+extern unk_D_8AB141C0 *D_8AB141C0;
+
+/* Accessed through D_8AB16A40 in fragment pokemon_quiz; fields are the offsets those accesses use. */
+typedef struct unk_D_8AB16A40 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AB16A40;
+extern unk_D_8AB16A40 *D_8AB16A40;
 
 #endif // _FRAGMENT45_H_

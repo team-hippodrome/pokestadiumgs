@@ -137,4 +137,12 @@ extern s32 D_8AE098E8;
 extern s32 D_8AE098EC;
 extern s32 D_8AE098F0;
 
+/* Accessed through D_8AE084BC in fragment pokedex_area_map; fields are the offsets those accesses use. */
+typedef struct unk_D_8AE084BC {
+    /* 0x00 */ char unk_00[0x34];
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
+} unk_D_8AE084BC;
+extern unk_D_8AE084BC *D_8AE084BC;
+
 #endif // _FRAGMENT46_H_

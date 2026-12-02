@@ -50,14 +50,14 @@ void func_87E01868(void) {
 
     obj = ((u8 *)D_87F119DC->unk_20);
     if ((*(s32 *)D_87E1EB50 == 2) &&
-        (*(s32 *)((u8 *)D_87E1EB50 + 4) == *(s32 *)(obj + 4)) &&
+        (D_87E1EB50->unk_04 == *(s32 *)(obj + 4)) &&
         (*(s32 *)(obj + 0x94) == 0)) {
         func_87F0B2F4(obj + 0x10, (u8 *)D_87F119DC + 0x42, 0.0f, 90.0f, 0.0f,
                       0xA, 0x8000);
     }
     func_87F0B4AC(obj + 0x10, (u8 *)D_87F119DC + 0x48, (u8 *)D_87F119DC + 0x54,
                   (u8 *)D_87F119DC + 0x42);
-    if (*(s32 *)((u8 *)D_87E1EB50 + 4) == *(s32 *)(obj + 4)) {
+    if (D_87E1EB50->unk_04 == *(s32 *)(obj + 4)) {
         if ((s32)D_87F119DC->unk_60 < 245) {
             D_87F119DC->unk_60 = D_87F119DC->unk_60 + 0xA;
         } else {

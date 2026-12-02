@@ -1334,7 +1334,7 @@ void func_822033BC(void *arg0)
     func_82200D28((u8 *) (&D_8220E4E0) + index * 0x18C, D_8220E310[index * 0x14 + 1]);
   }
   pool = (struct S1_MemoryBlock *) MainPool_AllocState(main_pool_get_available(), 0);
-  D_8220E364 = func_8004EB58((s32) pool, *((s32 *) (((u8 *) D_8220E360) + 0xC)));
+  D_8220E364 = func_8004EB58((s32) pool, D_8220E360->unk_0C);
   MainPool_FinalizeAllocation(pool);
   *((s32 *) D_8220E360) = -1;
   _bzero(D_8220E468, 0x28);
@@ -1429,7 +1429,7 @@ void func_822039C8(void) {
     func_81600F0C(((s32 *)D_8220E360)[1], *(s16 *)D_8220E4C8, D_8220E4CA, D_8220E4CC, D_8220E4CE);
     Gfx_SetScissorRect(&D_800D0510, 0, 0, *(s16 *)(image + 4), *(u16 *)(image + 6));
     func_800503A4(D_8220E364);
-    func_800503A4(*(u8 **)((u8 *)D_8220E360 + 0x1C));
+    func_800503A4(((u8 *)D_8220E360->unk_1C));
     func_822037E4();
     func_80008648();
     D_8220D770 += 1;

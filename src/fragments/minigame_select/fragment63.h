@@ -650,8 +650,76 @@ s32 func_87E18ECC(void *arg0);
 void func_87E1918C(s32 arg0);
 
 
-extern u32 D_87E1EBB8;
 extern u8 D_87E1EBC0;
 extern u8 *D_87E1EBD8;
+
+/* Accessed through D_87E1EC88 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EC88 {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ s8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ void *unk_0C;
+    /* 0x10 */ char unk_10[0x1AD];
+    /* 0x1BD */ u8 unk_1BD;
+} unk_D_87E1EC88;
+extern unk_D_87E1EC88 *D_87E1EC88;
+
+/* Accessed through D_87E1BA20 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1BA20 {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ void *unk_20;
+    /* 0x24 */ s32 unk_24;
+    /* 0x28 */ char unk_28[0x275C];
+    /* 0x2784 */ s32 unk_2784;
+    /* 0x2788 */ char unk_2788[0x67C];
+    /* 0x2E04 */ s32 unk_2E04;
+    /* 0x2E08 */ char unk_2E08[0x30C];
+    /* 0x3114 */ s32 unk_3114;
+} unk_D_87E1BA20;
+extern unk_D_87E1BA20 *D_87E1BA20;
+
+/* Accessed through D_87E1EB78 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB78 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ char unk_08[0x1FC];
+    /* 0x204 */ void *unk_204;
+} unk_D_87E1EB78;
+extern unk_D_87E1EB78 *D_87E1EB78;
+
+/* Accessed through D_87E1EB80 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB80 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+} unk_D_87E1EB80;
+extern unk_D_87E1EB80 *D_87E1EB80;
+
+/* Accessed through D_87E1EB50 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EB50 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+} unk_D_87E1EB50;
+extern unk_D_87E1EB50 *D_87E1EB50;
+
+/* Accessed through D_87E1EBB8 in fragment minigame_select; fields are the offsets those accesses use. */
+typedef struct unk_D_87E1EBB8 {
+    /* 0x00 */ char unk_00[0x2C4];
+    /* 0x2C4 */ void *unk_2C4;
+    /* 0x2C8 */ char unk_2C8[0x644];
+    /* 0x90C */ s32 unk_90C;
+    /* 0x910 */ char unk_910[0x28];
+    /* 0x938 */ s8 unk_938;
+} unk_D_87E1EBB8;
+extern unk_D_87E1EBB8 *D_87E1EBB8;
 
 #endif // _FRAGMENT63_H_

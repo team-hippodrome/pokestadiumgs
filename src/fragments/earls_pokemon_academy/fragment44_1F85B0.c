@@ -516,13 +516,13 @@ s16 func_8AF0B544(void)
   }
   if (D_8AF2D304 == 1)
   {
-    *((u16 *) (((u8 *) D_8AF2D3C4) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C4) + 2))) | 1);
-    *((u16 *) (((u8 *) D_8AF2D3C8) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C8) + 2))) & 0xFFFE);
+    D_8AF2D3C4->unk_02 = (u16) ((D_8AF2D3C4->unk_02) | 1);
+    D_8AF2D3C8->unk_02 = (u16) ((D_8AF2D3C8->unk_02) & 0xFFFE);
   }
   else
   {
-    *((u16 *) (((u8 *) D_8AF2D3C4) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C4) + 2))) & 0xFFFE);
-    *((u16 *) (((u8 *) D_8AF2D3C8) + 2)) = (u16) ((*((u16 *) (((u8 *) D_8AF2D3C8) + 2))) | 1);
+    D_8AF2D3C4->unk_02 = (u16) ((D_8AF2D3C4->unk_02) & 0xFFFE);
+    D_8AF2D3C8->unk_02 = (u16) ((D_8AF2D3C8->unk_02) | 1);
   }
   var_a2 = var_a2;
   func_8AC063AC(&D_8AF2D490, D_8AF2BDC6, var_a2);

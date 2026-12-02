@@ -89,50 +89,48 @@ void func_8AF17AF8(void) {
     }
 }
 
-extern s32 D_8AF34FC0, D_8AF34FC4, D_8AF34FC8, D_8AF34FCC, D_8AF34FD0, D_8AF34FD4, D_8AF34FD8, D_8AF34FDC;
-extern u8 *D_8AF34FE0, *D_8AF34FE4, *D_8AF34FE8, *D_8AF34FEC;
 //!bug Declared s32 to agree with the later prototype, but never returns a value.
 s32 func_8AF17BA8() {
-    *(u16 *)((u8 *)D_8AF34FE0 + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)D_8AF34FD0 + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)D_8AF34FE4 + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)D_8AF34FD4 + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)D_8AF34FE8 + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)D_8AF34FD8 + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)D_8AF34FEC + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)D_8AF34FDC + 2) &= 0xFFFD;
+    D_8AF34FE0->unk_02 &= 0xFFFD;
+    D_8AF34FD0->unk_02 &= 0xFFFD;
+    D_8AF34FE4->unk_02 &= 0xFFFD;
+    D_8AF34FD4->unk_02 &= 0xFFFD;
+    D_8AF34FE8->unk_02 &= 0xFFFD;
+    D_8AF34FD8->unk_02 &= 0xFFFD;
+    D_8AF34FEC->unk_02 &= 0xFFFD;
+    D_8AF34FDC->unk_02 &= 0xFFFD;
     switch (D_8AF3500C) {
     case 0:
-        *(u16 *)((u8 *)D_8AF34FC8 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FCC + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FC0 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF34FC4 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF34FE8 + 2) |= 0x2;
-        *(u16 *)((u8 *)D_8AF34FD8 + 2) |= 0x2;
-        *(u16 *)((u8 *)D_8AF34FEC + 2) |= 0x2;
-        *(u16 *)((u8 *)D_8AF34FDC + 2) |= 0x2;
+        D_8AF34FC8->unk_02 |= 0x1;
+        D_8AF34FCC->unk_02 |= 0x1;
+        D_8AF34FC0->unk_02 &= 0xFFFE;
+        D_8AF34FC4->unk_02 &= 0xFFFE;
+        D_8AF34FE8->unk_02 |= 0x2;
+        D_8AF34FD8->unk_02 |= 0x2;
+        D_8AF34FEC->unk_02 |= 0x2;
+        D_8AF34FDC->unk_02 |= 0x2;
         break;
     case 8:
-        *(u16 *)((u8 *)D_8AF34FC8 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FCC + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FC0 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF34FC4 + 2) &= 0xFFFE;
+        D_8AF34FC8->unk_02 |= 0x1;
+        D_8AF34FCC->unk_02 |= 0x1;
+        D_8AF34FC0->unk_02 &= 0xFFFE;
+        D_8AF34FC4->unk_02 &= 0xFFFE;
         break;
     case 7:
-        *(u16 *)((u8 *)D_8AF34FC8 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FCC + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FC0 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FC4 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FE0 + 2) |= 0x2;
-        *(u16 *)((u8 *)D_8AF34FD0 + 2) |= 0x2;
-        *(u16 *)((u8 *)D_8AF34FE4 + 2) |= 0x2;
-        *(u16 *)((u8 *)D_8AF34FD4 + 2) |= 0x2;
+        D_8AF34FC8->unk_02 |= 0x1;
+        D_8AF34FCC->unk_02 |= 0x1;
+        D_8AF34FC0->unk_02 |= 0x1;
+        D_8AF34FC4->unk_02 |= 0x1;
+        D_8AF34FE0->unk_02 |= 0x2;
+        D_8AF34FD0->unk_02 |= 0x2;
+        D_8AF34FE4->unk_02 |= 0x2;
+        D_8AF34FD4->unk_02 |= 0x2;
         break;
     case 9:
-        *(u16 *)((u8 *)D_8AF34FC8 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FCC + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FC0 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF34FC4 + 2) &= 0xFFFE;
+        D_8AF34FC8->unk_02 |= 0x1;
+        D_8AF34FCC->unk_02 |= 0x1;
+        D_8AF34FC0->unk_02 &= 0xFFFE;
+        D_8AF34FC4->unk_02 &= 0xFFFE;
         break;
     case 1:
     case 2:
@@ -140,16 +138,16 @@ s32 func_8AF17BA8() {
     case 4:
     case 5:
     case 6:
-        *(u16 *)((u8 *)D_8AF34FC8 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FCC + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FC0 + 2) |= 0x1;
-        *(u16 *)((u8 *)D_8AF34FC4 + 2) |= 0x1;
+        D_8AF34FC8->unk_02 |= 0x1;
+        D_8AF34FCC->unk_02 |= 0x1;
+        D_8AF34FC0->unk_02 |= 0x1;
+        D_8AF34FC4->unk_02 |= 0x1;
         break;
     default:
-        *(u16 *)((u8 *)D_8AF34FC0 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF34FC4 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF34FC8 + 2) &= 0xFFFE;
-        *(u16 *)((u8 *)D_8AF34FCC + 2) &= 0xFFFE;
+        D_8AF34FC0->unk_02 &= 0xFFFE;
+        D_8AF34FC4->unk_02 &= 0xFFFE;
+        D_8AF34FC8->unk_02 &= 0xFFFE;
+        D_8AF34FCC->unk_02 &= 0xFFFE;
         break;
     }
 }
@@ -176,10 +174,6 @@ void func_8AF17F0C(u8 *arg0, s32 arg1, s32 arg2) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-extern u8 *D_8AF34FE0;
-extern u8 *D_8AF34FE4;
-extern u8 *D_8AF34FE8;
-extern u8 *D_8AF34FEC;
 
 void func_8AF17F18(void) {
     M2C_FIELD(D_8AF34FB0, u16 *, 2) = (u16) (M2C_FIELD(D_8AF34FB0, u16 *, 2) & 0xFFFE);
@@ -257,14 +251,6 @@ extern void func_8AC06E98(void *arg0);
 extern s32 func_8AF003A8(s16 arg0);
 extern void func_8AF00504(s32);
 
-extern s32 D_8AF34FC0;
-extern s32 D_8AF34FC4;
-extern s32 D_8AF34FC8;
-extern s32 D_8AF34FCC;
-extern s32 D_8AF34FD0;
-extern s32 D_8AF34FD4;
-extern s32 D_8AF34FD8;
-extern s32 D_8AF34FDC;
 extern void func_8AF013D8(void);
 
 
@@ -333,19 +319,19 @@ void func_8AF181F4(void) {
     D_8AF34FEC = func_8AC06D8C((s32) temp_v0, 0x675F665F);
     D_8AF35020 = func_8AC06D8C((s32) temp_v0, 0x6E6E6E6E);
     D_8AF35024 = func_8AC06D8C((s32) temp_v0, 0x6E5F6E5F);
-    *(u16 *)((u8 *)(D_8AF35020) + 2) = (u16) (*(u16 *)((u8 *)(D_8AF35020) + 2) & 0xFFFE);
-    *(u16 *)((u8 *)(D_8AF35020) + 2) = (u16) (*(u16 *)((u8 *)(D_8AF35020) + 2) & 0xFFFD);
+    D_8AF35020->unk_02 = (u16) (D_8AF35020->unk_02 & 0xFFFE);
+    D_8AF35020->unk_02 = (u16) (D_8AF35020->unk_02 & 0xFFFD);
     D_8AF35028 = func_8AC06D8C((s32) temp_v0, 0x6B6B6B6B);
     D_8AF3502C = func_8AC06D8C((s32) temp_v0, 0x6B5F6B5F);
-    *(u16 *)((u8 *)(D_8AF35028) + 2) = (u16) (*(u16 *)((u8 *)(D_8AF35028) + 2) & 0xFFFE);
-    *(u16 *)((u8 *)(D_8AF35028) + 2) = (u16) (*(u16 *)((u8 *)(D_8AF35028) + 2) & 0xFFFD);
+    D_8AF35028->unk_02 = (u16) (D_8AF35028->unk_02 & 0xFFFE);
+    D_8AF35028->unk_02 = (u16) (D_8AF35028->unk_02 & 0xFFFD);
     func_8004E308(D_8AF35024, (s32 *) func_8AF179C0, NULL);
     func_8004E308(D_8AF3502C, (s32 *) func_8AF17A5C, NULL);
     temp_v0_2 = func_8AF003A8(0x35);
     temp_v0_3 = func_8AC06D8C(temp_v0_2, 0x7469746C);
     D_8AF34FF0 = temp_v0_3;
-    *(s16 *)((u8 *)(D_8AF34FF0) + 0x30) = 0x36;
-    *(s16 *)((u8 *)(D_8AF34FF0) + 0x32) = 0x10;
+    D_8AF34FF0->unk_30 = 0x36;
+    D_8AF34FF0->unk_32 = 0x10;
     func_8AC02C80(temp_v0_2, 0x74697431, 0x74697432, &D_8AF34F80);
     func_8AF17AF8();
     func_8AF17F18();

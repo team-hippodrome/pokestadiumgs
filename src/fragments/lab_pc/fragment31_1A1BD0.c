@@ -373,10 +373,10 @@ void func_8822FF80(void) {
 
 extern void func_88211168(s32, s32);
 void func_8822FFA8(void) {
-    if ((*(s32 *)((u8 *)(D_88234980) + (0x5C))) != 0) {
+    if ((D_88234980->unk_5C) != 0) {
         func_88001900();
     } else {
-        func_88211168(1 - (*(s16 *)((u8 *)(D_88234980) + (0x48))), 0);
+        func_88211168(1 - (*(s16 *)((u8 *)D_88234980 + 0x48)), 0);
     }
     D_880068B4 = 1;
     Util_Free((void *) D_88234980);
@@ -395,14 +395,14 @@ void func_88230048(void) {
     if (D_80087200->buttonsPressed & 0x4000) {
         func_800226C0(72);
         func_88230010();
-        *(s32 *)((u8 *)D_88234980 + 0x5C) = 1;
+        D_88234980->unk_5C = 1;
         D_88234724 = 0;
         return;
     }
     if (D_80087200->buttonsPressed & 0x8000) {
         func_800226C0(93);
         func_88230010();
-        *(s32 *)((u8 *)D_88234980 + 0x5C) = 0;
+        D_88234980->unk_5C = 0;
         return;
     }
     func_88002720(temp_v0 + 0x28, *(u16 *)(temp_v0 + 0xC), temp_v0 + 0x2C);
@@ -410,7 +410,7 @@ void func_88230048(void) {
 
 extern void func_8821D930(s32);
 void func_882300E4(void) {
-    func_8821D930(D_88234980 + 4);
+    func_8821D930(((u8 *)D_88234980) + 4);
 }
 
 /* mkdraft:func_8823010C begin */
@@ -429,15 +429,15 @@ void func_8823010C(s32 arg0) {
     D_88234980 = Util_Malloc(0x60);
     for (var_s0 = 0; var_s0 != 2; var_s0++) {
         temp_v0 = func_8004C874(0x22, var_s0 + 0x13);
-        M2C_FIELD(D_88234980 + var_s0 * 4, void **, 0x54) = temp_v0;
+        M2C_FIELD(((u8 *)D_88234980) + var_s0 * 4, void **, 0x54) = temp_v0;
     }
-    func_88002AA8(D_88234980 + 0x20, 0, D_88234980 + 0x54, 2U, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
+    func_88002AA8(((u8 *)D_88234980) + 0x20, 0, ((u8 *)D_88234980) + 0x54, 2U, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
     M2C_FIELD(D_88234980, s32 *, 0xC) = arg0;
     M2C_FIELD(D_88234980, s32 *, 8) = 0;
     M2C_FIELD(D_88234980, s32 *, 0x10) = 4;
     M2C_FIELD(D_88234980, s16 *, 0x14) = 1;
     M2C_FIELD(D_88234980, s16 *, 0x16) = 4;
-    M2C_FIELD(D_88234980, void **, 0) = (void *) ((func_88004804(D_88234980 + 4, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4, (s32 *) func_88230048, (s32 *) func_882300E4, (s32 *) func_8822FF80, (s32 *) func_8822FFA8, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
+    M2C_FIELD(D_88234980, void **, 0) = (void *) ((func_88004804(((u8 *)D_88234980) + 4, 2, 0x140, 0xF0, 4, 1, 0xDC, 0xDC, 0xB4, (s32 *) func_88230048, (s32 *) func_882300E4, (s32 *) func_8822FF80, (s32 *) func_8822FFA8, 0, 0) * 0x4C) + (u8 *)D_8800ED50);
     D_880068B4 = 0;
     D_88234724 = 1;
 }

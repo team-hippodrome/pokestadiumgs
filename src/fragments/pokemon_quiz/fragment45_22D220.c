@@ -39,7 +39,6 @@ extern void func_8AB01C04(void);
 extern s32 TextNumber_DrawCallback(void *);
 
 extern void *D_8AB11D00;
-extern void *D_8AB12688;
 extern u8 D_8AB16508[];
 extern s32 D_8AB12BA8;
 
@@ -73,8 +72,8 @@ void *func_8AB080A0(void) {
     D_8AB16CC4 = func_80040E80(pool, D_8AB11284);
     MainPool_FinalizeAllocation(pool);
     func_8AC06E98(D_8AB16A40);
-    *(u16 *)((u8 *)D_8AB16A40 + 2) |= 1;
-    *(u16 *)((u8 *)D_8AB16A40 + 2) |= 2;
+    D_8AB16A40->unk_02 |= 1;
+    D_8AB16A40->unk_02 |= 2;
     D_8AB16A48[0] = func_8AC06D8C(D_8AB16A40, 0x706C6931);
     D_8AB16A48[1] = func_8AC06D8C(D_8AB16A40, 0x706C6932);
     D_8AB16A48[2] = func_8AC06D8C(D_8AB16A40, 0x706C6933);
@@ -116,7 +115,7 @@ void *func_8AB080A0(void) {
     func_8004E308(D_8AB11D00, &TextLabel_DrawCallback, D_8AB126A8);
     temp = func_8AC06D8C(D_8AB16A40, 0x72756C65);
     D_8AB12688 = temp;
-    *(u16 *)((u8 *)D_8AB12688 + 2) &= m1;
+    D_8AB12688->unk_02 &= m1;
     func_8004E308(D_8AB12688, &TextLabel_DrawCallback, &D_8AB12BA8);
     temp = func_8AC06D8C(D_8AB16A40, 0x74696D77);
     D_8AB16CA8 = temp;
@@ -165,8 +164,8 @@ void *func_8AB080A0(void) {
     *(u16 *)(D_8AB16B90 + 2) &= m2;
     *(u16 *)(D_8AB16B94 + 2) &= m2;
     *(u16 *)(D_8AB16B98 + 2) &= m2;
-    *(u16 *)((u8 *)D_8AB16A58 + 2) &= m1;
-    *(u16 *)((u8 *)D_8AB16A58 + 2) &= m2;
+    D_8AB16A58->unk_02 &= m1;
+    D_8AB16A58->unk_02 &= m2;
     *(u16 *)((u8 *)D_8AB11D00 + 2) &= m1;
     D_8AB16CB4 = 0;
     *(s32 *)(D_8AB11D0C + 0x10) = 0;
@@ -363,7 +362,6 @@ extern s32 func_8AB00548(void);
 extern void func_8AB00B78(s32);
 extern s32 func_8AB08F58(s32);
 extern void *D_8AB11D00;
-extern void *D_8AB12688;
 extern s32 D_8AB12BA8;
 extern s32 D_8AB12CBC;
 
@@ -377,11 +375,11 @@ s32 func_8AB08DBC(s32 arg0) {
         func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 3);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 8);
-        *(u16 *)((u8 *)D_8AB12688 + 2) = (u16)(*(u16 *)((u8 *)D_8AB12688 + 2) | 1);
+        D_8AB12688->unk_02 = (u16)(D_8AB12688->unk_02 | 1);
         func_8AB00B98(D_8AB12688, -1U);
         func_8AB04AE4();
         func_8AC06400(&D_8AB16BA0, D_8AB16B9C);
-        *(u16 *)((u8 *)D_8AB16B9C + 2) = (u16)(*(u16 *)((u8 *)D_8AB16B9C + 2) | 1);
+        D_8AB16B9C->unk_02 = (u16)(D_8AB16B9C->unk_02 | 1);
         D_8AB12CBC = 0;
         D_8AB12D50 = 0;
         D_8AB12DE4 = 0;
@@ -393,8 +391,8 @@ s32 func_8AB08DBC(s32 arg0) {
     case 1:
         func_8AC063AC(&D_8AB16BA0, D_8AB1268E);
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
-            *(u16 *)((u8 *)D_8AB16B9C + 2) = (u16)(*(u16 *)((u8 *)D_8AB16B9C + 2) & 0xFFFE);
-            *(u16 *)((u8 *)D_8AB12688 + 2) = (u16)(*(u16 *)((u8 *)D_8AB12688 + 2) & 0xFFFE);
+            D_8AB16B9C->unk_02 = (u16)(D_8AB16B9C->unk_02 & 0xFFFE);
+            D_8AB12688->unk_02 = (u16)(D_8AB12688->unk_02 & 0xFFFE);
             func_800279C4(0xCF0B);
             result = func_8AB08F58(0);
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
@@ -476,7 +474,7 @@ s32 func_8AB090B8(s32 mode) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
         }
         func_8AB04AE4();
-        *(u16 *)((u8 *)D_8AB16A58 + 2) &= ~1;
+        D_8AB16A58->unk_02 &= ~1;
         // D_8AB16C98 is the first of four consecutive pointer globals
         // (0x8AB16C98..0x8AB16CA4). Indexing one array lets ugen unroll the loop
         // into the four clears; func_8AB0A074 above uses the same array-loop form
@@ -719,7 +717,7 @@ s32 func_8AB09A28(s32 arg0) {
             D_8AB16CCC = new_var;
             D_8AB16CCE = 0;
             _bzero(&D_8AB16A60, 0x100);
-            *(u16 *)((u8 *)D_8AB16A58 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16A58 + 2) | 1);
+            D_8AB16A58->unk_02 = (u16)(D_8AB16A58->unk_02 | 1);
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
             func_8AB04BD4();
             // &D_8AB12668[4] is D_8AB12678 spelled through a different symbol: uopt CSE-merges
@@ -923,7 +921,7 @@ s32 func_8AB0A074(s32 arg0) {
             D_8AB16C20[i][1] &= ~2;
         }
         func_8004C8A0(D_8AB126A8, 256, 57, 389);
-        *(u16 *)((u8 *)D_8AB16A58 + 2) &= ~1;
+        D_8AB16A58->unk_02 &= ~1;
         func_8AB00BA4(102, 0, 0);
         Audio_PlayDefaultSound(52998);
         func_800225C4(40);
@@ -964,7 +962,6 @@ void func_8AB0A1A4(void) {
 }
 
 /* mkdraft:func_8AB0A2D8 begin */
-extern s32 D_8AB13F28;
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -1001,7 +998,7 @@ s32 func_8AB0A2D8(s32 arg0) {
     switch (arg0) {                                 /* switch 1; irregular */
     case 0:                                         /* switch 1 */
         D_8AB16CDE = 0;
-        *(u16 *)((u8 *)D_8AB16A58 + 2) &= ~1;
+        D_8AB16A58->unk_02 &= ~1;
         if (D_8AB16CC0 == 0) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
             func_8AB005B0();
@@ -1113,7 +1110,7 @@ s32 func_8AB0A720(s32 arg0) {
     switch (arg0) {
     case 0:
         *counter = 0;
-        *(u16 *)((u8 *)D_8AB16A58 + 2) = (u16)(*(u16 *)((u8 *)D_8AB16A58 + 2) & 0xFFFE);
+        D_8AB16A58->unk_02 = (u16)(D_8AB16A58->unk_02 & 0xFFFE);
         func_8AB04AE4();
         *((u16 *)((u8 *)(*p_c98) + 2)) = (u16)(*((u16 *)((u8 *)(*p_c98) + 2)) & 0xFFFD);
         *((u16 *)((u8 *)(*p_c9c) + 2)) = (u16)(*((u16 *)((u8 *)(*p_c9c) + 2)) & 0xFFFD);

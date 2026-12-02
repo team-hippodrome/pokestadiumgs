@@ -2426,7 +2426,6 @@ void func_86706D3C(s32 arg0) {
     }
 }
 
-extern void *D_8670FEB0;
 extern u8 D_8670FEB8[];
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
@@ -2485,7 +2484,7 @@ M2C_UNK func_86706E34() {
     s32 j;
     ColorAdjustment tint;
 
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4) {
+    if (D_8670FEB0->unk_2180 == 4) {
         func_87F0C650(D_8670FEB8);
         func_87F0C694(D_8670FEB8, 0x14);
     }
@@ -2554,18 +2553,18 @@ M2C_UNK func_86706E34() {
             D_8670FF38[i] = func_80040E80(pool, D_8670BA0C);
             break;
         }
-        if (*(u8 *)((u8 *)D_8670FEB0 + 0x2182) & (1 << i)) {
+        if (D_8670FEB0->unk_2182 & (1 << i)) {
             (&D_8670B374)[i] = 0; *(s32 *)((u8 *)&D_86728408[i] + 0x50) = i + 5;
             *(s32 *)(D_86728358 + i * 0x38) = -1;
         } else {
-            (&D_8670B374)[i] = 4 - *(s8 *)((u8 *)D_8670FEB0 + 0x2181);
+            (&D_8670B374)[i] = 4 - D_8670FEB0->unk_2181;
             *(s32 *)((u8 *)&D_86728408[i] + 0x50) = i + 1;
         }
-        if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4) {
-            (&D_8670B374)[i] = 4 - *(s8 *)((u8 *)D_8670FEB0 + 0x2181);
+        if (D_8670FEB0->unk_2180 == 4) {
+            (&D_8670B374)[i] = 4 - D_8670FEB0->unk_2181;
         }
     }
-    D_8670BB74 = 0x10 - *(u8 *)((u8 *)D_8670FEB0 + 0x2182);
+    D_8670BB74 = 0x10 - D_8670FEB0->unk_2182;
     MainPool_FinalizeAllocation(pool);
     for (i = 0; i < 4; i++) {
         *(s32 *)((u8 *)&D_86728408[i] + 0x98) = *(u8 *)(*(u8 **)((u8 *)D_8670FEB0 + i * 0x6C0 + 0x20) + 4);
@@ -2905,7 +2904,7 @@ void func_86708720(void) {
         GeoRender_AdvanceFrameCounter();
     }
     func_8003C6B8(D_8670FEC4);
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) != 4) {
+    if (D_8670FEB0->unk_2180 != 4) {
         func_87F0CB68();
     }
     switch (gStage55MainState.mode) {
@@ -2931,7 +2930,7 @@ void func_86708720(void) {
     case 0:
     case 4:
     case 10:
-        if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) != 4) {
+        if (D_8670FEB0->unk_2180 != 4) {
             func_87F07FE8(&D_8670D880);
         }
         break;
@@ -2955,7 +2954,7 @@ void func_86708720(void) {
         func_87F022F0();
         break;
     }
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4) {
+    if (D_8670FEB0->unk_2180 == 4) {
         func_87F0C88C(D_8670FEB8);
     }
     func_80008648();
@@ -3123,7 +3122,7 @@ void Stage55_UpdateTransition(void) {
 }
 
 void func_86709040(void) {
-    if ((*(u8 *)((u8 *)(D_8670FEB0) + (0x2180))) == 4) {
+    if ((D_8670FEB0->unk_2180) == 4) {
         StageFade_StartFromOpaque(0x14);
         func_87F00688();
         D_8670BB48 = 0xD;
@@ -3728,7 +3727,7 @@ extern void StageContext_SetClearColor(u16);
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 func_87F00930();
 s32 func_8670A4D4(s32 arg0) {
-    if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 4 && func_87F0C6F4(D_8670FEB8) != 0) {
+    if (D_8670FEB0->unk_2180 == 4 && func_87F0C6F4(D_8670FEB8) != 0) {
         gStage55MainState.mode = 3;
         gStage55MainState.exit_result = 3;
     }
@@ -3756,7 +3755,7 @@ s32 func_8670A4D4(s32 arg0) {
     case 8:
         func_86709128();
         if (Fragment64_UpdateBounceAndConfirm(D_8670D8B8) != 0) {
-            if (*(u8 *)((u8 *)D_8670FEB0 + 0x2180) == 1) {
+            if (D_8670FEB0->unk_2180 == 1) {
                 gStage55MainState.exit_result = 2;
                 gStage55MainState.mode = 2;
                 gStage55MainState.transition_mode = 0;

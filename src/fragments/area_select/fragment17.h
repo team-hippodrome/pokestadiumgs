@@ -421,4 +421,27 @@ extern Fragment17TextureRecord D_8220F9D8[];
 extern Fragment17TextureRecord D_8220FFA8[];
 extern s16 D_822106D4;
 
+/* Accessed through D_8220DA08 in fragment area_select; fields are the offsets those accesses use. */
+typedef struct unk_D_8220DA08 {
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ char unk_04[0xC];
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ char unk_1C[0x4];
+    /* 0x20 */ void *unk_20;
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+} unk_D_8220DA08;
+extern unk_D_8220DA08 *D_8220DA08;
+
+/* Accessed through D_8220E360 in fragment area_select; fields are the offsets those accesses use. */
+typedef struct unk_D_8220E360 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ char unk_10[0xC];
+    /* 0x1C */ void *unk_1C;
+} unk_D_8220E360;
+extern unk_D_8220E360 *D_8220E360;
+
 #endif // _FRAGMENT17_H_

@@ -68,7 +68,7 @@ s32 func_86B001C4(s32 arg0, s32 arg1) {
     s32 i;
     s32 val;
 
-    if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4) {
+    if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4) {
         if (*(s32 *)D_86B181C0 != 0 && *(s32 *)D_86B181C0 != 1 && *(s32 *)D_86B181C0 != 2 && D_86B0D160 == 0) {
             gSPDisplayList(D_800D0510++, D_80094E38);
             for (j = 0; j < 2; j++) {
@@ -127,7 +127,7 @@ static State86B17A78 sState;
 void func_86B007D0(void) {
     f32 *p;
     s32 i;
-    u8 *q;
+    unk_D_86B181C0 *q;
     s32 flags;
     func_87F02684(&D_86B0E9A0);
     func_87F02684(&D_86B0EE60);
@@ -141,14 +141,14 @@ void func_86B007D0(void) {
         sBlob.vel[i][1] = sBlob.mag[i] * __sinf(sBlob.angle[i]);
     }
     q = D_86B181C0;
-    flags = *(s8 *)(*(u8 **)(q + 0xC) + 0x2181);
+    flags = *(s8 *)(((u8 *)q->unk_0C) + 0x2181);
     switch (flags) {
     case 0: sBlob.mode = 0; break;
     case 1: sBlob.mode = 1; break;
     case 2: sBlob.mode = 2; break;
     case 3: sBlob.mode = 3; break;
     }
-    flags = *(u8 *)(*(u8 **)(q + 0xC) + 0x2182);
+    flags = *(u8 *)(((u8 *)q->unk_0C) + 0x2182);
     if ((flags & 1) && (flags & 2) && (flags & 4) && (flags & 8)) {
         sBlob.all = 1;
         sBlob.mode = 2;
@@ -158,7 +158,7 @@ void func_86B007D0(void) {
     func_87F02328();
 }
 
-extern s32 D_86B0D160; extern s32 D_86B0D164; extern void *D_86B0E0A8; extern u8 *D_86B181C0; extern s32 func_87F08208(void *); extern void StageContext_SetClearColor(s32); extern void StageFade_StartFromTransparent(s32); extern void func_800225C4(s32); extern void Audio_PlayDefaultSound(s32); extern void func_800226C0(s32); extern void func_86B01720(s32);
+extern s32 D_86B0D160; extern s32 D_86B0D164; extern void *D_86B0E0A8; extern s32 func_87F08208(void *); extern void StageContext_SetClearColor(s32); extern void StageFade_StartFromTransparent(s32); extern void func_800225C4(s32); extern void Audio_PlayDefaultSound(s32); extern void func_800226C0(s32); extern void func_86B01720(s32);
 void func_86B00994(void) {
     s32 temp_v0;
     D_86B0D164 = 0;
@@ -247,12 +247,12 @@ void func_86B00A3C(void) {
     } else {
         D_86B0E0A0 = 0;
     }
-    func_87F0C650(D_86B181C0 + 0x1C);
-    if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 4) {
-        func_87F0C694(D_86B181C0 + 0x1C, 0x14);
+    func_87F0C650(((u8 *)D_86B181C0) + 0x1C);
+    if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 4) {
+        func_87F0C694(((u8 *)D_86B181C0) + 0x1C, 0x14);
     }
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    *(s32 *)(D_86B181C0 + 8) = func_80040E80(pool, &D_86B0D9A8);
+    *(s32 *)(((u8 *)D_86B181C0) + 8) = func_80040E80(pool, &D_86B0D9A8);
     D_86B0E7F0 = func_80040E80(pool, &D_86B0D18C);
     D_86B0E99C = func_80040E80(pool, &D_86B0D1C0);
     D_86B180D4 = func_80040E80(pool, &D_86B0D88C);
@@ -268,8 +268,8 @@ void func_86B00A3C(void) {
     MainPool_FinalizeAllocation(pool);
     ModelRenderer_InitDisplayRoots();
     func_87F024CC();
-    func_87F01870(*(void **)(D_86B181C0 + 0xC));
-    func_87F01F34(*(void **)(D_86B181C0 + 0xC));
+    func_87F01870(D_86B181C0->unk_0C);
+    func_87F01F34(D_86B181C0->unk_0C);
     func_87F00030();
     func_87F024F4(&D_86B0E9A0, &D_86B0E9B8, 3);
     func_87F024F4(&D_86B0EE60, &D_86B0EE78, 0x27);
@@ -344,7 +344,7 @@ void func_86B00A3C(void) {
     for (i = 0; i < 4; i++) {
         func_8004DDF4(0x8F);
         pool = MainPool_AllocState(main_pool_get_available(), 0);
-        tint = func_87F0AD50(*(s32 *)(D_86B181C0 + 0xC), 0xB, i);
+        tint = func_87F0AD50(((s32)D_86B181C0->unk_0C), 0xB, i);
         D_86B16D90[i] = func_8004E018(pool, 0x8F, 0, tint);
         MainPool_FinalizeAllocation(pool);
     }
@@ -377,7 +377,7 @@ void func_86B00A3C(void) {
     func_87F024F4(&D_86B0E1A8, &D_86B0E1C0, 4);
     func_87F024F4(&D_86B0E7F8, &D_86B0E810, 1);
     func_87F03BB0(&D_86B178E8, 0x63);
-    func_87F029B8(&D_86B181F0, *(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182));
+    func_87F029B8(&D_86B181F0, *(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182));
     for (i = 0; i < 4; i++) {
         ep2 = &D_86B181F0.unk18[i];
         ep2->unk00 = 0;
@@ -396,7 +396,7 @@ void func_86B00A3C(void) {
         ep->unk15 = 0;
     }
     func_86B007D0();
-    if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 4) {
+    if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 4) {
         for (i = 0; i < 4; i++) {
             func_8003F114(&D_86B16DA0[i], 0, -1, D_86B16D90[i]);
             func_86B0B608(i);
@@ -442,8 +442,8 @@ void func_86B014E8(void) {
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();
     }
-    func_8003C6B8(*(void **)(D_86B181C0 + 8));
-    if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4) {
+    func_8003C6B8(D_86B181C0->unk_08);
+    if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4) {
         mode = *(s32 *)D_86B181C0;
         if (mode != 0 && mode != 1 && mode != 2 && D_86B0D160 == 0) {
             func_86B0990C();
@@ -499,16 +499,16 @@ void func_86B014E8(void) {
     if (func_87F00930() == 1) {
         func_87F01D44();
     }
-    func_87F0C88C(D_86B181C0 + 0x1C);
+    func_87F0C88C(((u8 *)D_86B181C0) + 0x1C);
     func_80008648();
 }
 
 extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 void func_86B01720(s32 arg0) {
-    *(s32 *)(D_86B181C0 + 0x18) = arg0;
+    D_86B181C0->unk_18 = arg0;
     *(s32 *)D_86B181C0 = 0xC;
-    *(s32 *)(D_86B181C0 + 4) = 0xD;
+    D_86B181C0->unk_04 = 0xD;
     StageContext_SetClearColor((u16)0xFFFF);
     StageFade_StartFromTransparent(0xA);
 }
@@ -614,7 +614,6 @@ extern s32 func_87F00930(void);
 extern void func_87F006BC(void);
 extern void func_87F0277C(s32 *);
 extern u8 D_86B17F30;
-extern u8 *D_86B181C0;
 extern u8 *D_86B18208;
 extern s32 D_86B17910;
 extern s32 StageContext_GetFadeMode(void);
@@ -636,7 +635,7 @@ extern void func_80021ED8(s32);
 #define FRAG_CONFIRM() \
     if (*(s32 *)(D_86B17A78 + 0x35C) != 0) { \
         if (Fragment64_UpdateBounceAndConfirm(D_86B0E0E0) != 0) { \
-            if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 1) { \
+            if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 1) { \
                 func_86B01720(2); \
             } else { \
                 *(s32 *)D_86B181C0 = 0xB; \
@@ -776,7 +775,7 @@ void func_86B01A94(void) {
         case 2:
             func_86B09380();
             if (Fragment64_UpdateBounceAndConfirm(D_86B0E0E0) != 0) {
-                if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 1) {
+                if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 1) {
                     func_86B01720(2);
                 } else {
                     *(s32 *)D_86B181C0 = 0xB;
@@ -794,7 +793,7 @@ void func_86B01A94(void) {
     case 10:
         func_86B09380();
         if (Fragment64_UpdateBounceAndConfirm(D_86B0E0E0) != 0) {
-            if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 1) {
+            if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 1) {
                 func_86B01720(2);
             } else {
                 *(s32 *)D_86B181C0 = 0xB;
@@ -808,7 +807,7 @@ void func_86B01A94(void) {
         case 1:
             StageContext_SetClearColor(0);
             *(s32 *)D_86B181C0 = 0xC;
-            *(s32 *)(D_86B181C0 + 4) = 0;
+            D_86B181C0->unk_04 = 0;
             StageFade_StartFromTransparent(0xA);
             for (i = 0; i < 4; i++) {
                 func_8003F03C(&D_86B17340[i], &D_87F15B70);
@@ -833,7 +832,7 @@ void func_86B01A94(void) {
     case 12:
         func_86B09834();
         if (StageContext_GetFadeMode() == 1) {
-            *(s32 *)D_86B181C0 = *(s32 *)(D_86B181C0 + 4);
+            *(s32 *)D_86B181C0 = D_86B181C0->unk_04;
             if (*(s32 *)D_86B181C0 == 0) {
                 func_86B007D0();
                 StageFade_StartFromOpaque(0xA);
@@ -842,8 +841,8 @@ void func_86B01A94(void) {
         break;
     }
     func_87F0D5B8(D_86B0E148);
-    if (func_87F0C6F4(D_86B181C0 + 0x1C) != 0) {
-        *(s32 *)(D_86B181C0 + 0x18) = 3;
+    if (func_87F0C6F4(((u8 *)D_86B181C0) + 0x1C) != 0) {
+        D_86B181C0->unk_18 = 3;
         *(s32 *)D_86B181C0 = 0xD;
     }
 }
@@ -862,17 +861,17 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
 
     main_pool_push_state(0x4B414D45);
     D_86B181C0 = D_86B181C8;
-    *(void **)((u8 *)D_86B181C0 + 0xC) = arg1;
-    if ((*(u8 **)((u8 *)D_86B181C0 + 0xC))[0x2180] == 4) {
+    D_86B181C0->unk_0C = arg1;
+    if ((((u8 *)D_86B181C0->unk_0C))[0x2180] == 4) {
         func_80027EE0(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     stage = func_800082E0(0, 0, 2, 1, 2, 1);
     func_8004C09C(303);
     D_86B0E0A4 = func_8004D690(44);
-    func_87F06EAC(105, &D_86B0E0A8, *(void **)((u8 *)D_86B181C0 + 0xC));
-    func_87F09EBC(D_86B0E0E0, *(void **)((u8 *)D_86B181C0 + 0xC));
-    func_87F0D48C(D_86B0E148, *(void **)((u8 *)D_86B181C0 + 0xC), 0);
+    func_87F06EAC(105, &D_86B0E0A8, D_86B181C0->unk_0C);
+    func_87F09EBC(D_86B0E0E0, D_86B181C0->unk_0C);
+    func_87F0D48C(D_86B0E148, D_86B181C0->unk_0C, 0);
     func_8004DDF4(151);
     func_8004DDF4(216);
     func_8004DDF4(211);
@@ -895,15 +894,14 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4B414D45);
-    func_87F0F480(*(void **)((u8 *)D_86B181C0 + 0xC));
+    func_87F0F480(D_86B181C0->unk_0C);
     func_80027EE0(0xFFE);
-    return *(s32 *)((u8 *)D_86B181C0 + 0x18);
+    return D_86B181C0->unk_18;
 }
 
 extern u16 D_86B12AE8[];
 extern u8 D_86B17A78[];
 extern u8 *D_86B18208;
-extern u8 *D_86B181C0;
 extern s32 D_86B17C18;
 extern f32 D_86B0D20C[];
 extern f32 D_86B0D2D4[];
@@ -2064,7 +2062,6 @@ f32 func_86B05738(f32 arg0) { f32 angle = arg0;
 extern int guRandom(void);
 
 extern s32 D_86B0E0A0;
-extern u8 *D_86B181C0;
 extern f32 D_86B0D1FC[];
 extern f32 D_86B0D1F4;
 extern f32 D_86B0D1F8;
@@ -2862,7 +2859,7 @@ void func_86B08214(void)
   void *temp_v0_8;
   void *temp_v1;
  for (var_s7 = 0; var_s7 != 4; var_s7++) { new_var = (u8 *) (D_86B17A78 + (var_s7 * 4)); if ((((*((s32 *) (new_var + 0x374))) - D_86B17D00) - 5) >= 0) { temp_v0 = *((s32 *) (new_var + 0x394)); if (temp_v0 != 0) { temp_t1 = (var_s7 * 0xC) + D_86B17A78; temp_v1 = D_86B0DA94 + (var_s7 * 0x18); if (D_86B18210 != D_80094904) { *((s32 *) (((u8 *) (D_86B17A78 + (var_s7 * 4))) + 0x394)) = (s32) (temp_v0 - 1); } temp_s4 = (s32) ((*((f32 *) (((u8 *) temp_t1) + 0x468))) - 36.0f);
-          temp_s3 = (s32) (*((f32 *) (((u8 *) temp_t1) + 0x46C))); { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0)); _g->words.w1 = (unsigned int) D_80094E78; } ; gDPSetPrimColor(D_800D0510++, 0, 0, *((s32 *) (((u8 *) temp_v1) + 0)), *((s32 *) (((u8 *) temp_v1) + 4)), *((s32 *) (((u8 *) temp_v1) + 8)), 0xFF); gDPSetEnvColor(D_800D0510++, *((s32 *) (((u8 *) temp_v1) + 0xC)), *((s32 *) (((u8 *) temp_v1) + 0x10)), *((s32 *) (((u8 *) temp_v1) + 0x14)), 0xFF); { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFC30B261; _g->words.w1 = 0x5566FF7F; } func_8004D1FC(D_86B1817C); glyph_w0 = (f32) ((u32) (*((u16 *) (((u8 *) D_86B1817C) + 0)))); if (glyph_w0 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h1 = (f32) ((u32) (*((u16 *) (((u8 *) D_86B1817C) + 2)))); if (glyph_h1 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) temp_s4, (s16) temp_s3, (s16) ((s32) (round_w + glyph_w0)), (s16) ((s32) (round_h + glyph_h1)), 0, 0, 0x400, 0x400, 0); { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFB000000; _g->words.w1 = -1U; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFC61FEC3; _g->words.w1 = -0xC07U; } func_8004D1FC(D_86B18180[((s32) (*((s32 *) (new_var + 0x3A4)))) / 100]); temp_v0_8 = D_86B18180[((s32) (*((s32 *) (((u8 *) (D_86B17A78 + (var_s7 * 4))) + 0x3A4)))) / 100]; temp_s2 = temp_s3 + 3; glyph_w1 = (f32) (*((u16 *) (((u8 *) temp_v0_8) + 0))); if (glyph_w1 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h0 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_8) + 2)))); if (glyph_h0 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) (temp_s4 + 8), temp_s2, (s16) ((s32) (round_w + glyph_w1)), (s16) ((s32) (round_h + glyph_h0)), 0, 0, 0x400, 0x400, 0); func_8004D1FC(D_86B18180[(((s32) (*((s32 *) (new_var + 0x3A4)))) / 10) % 10]); temp_v0_10 = D_86B18180[(((s32) (*((s32 *) (new_var + 0x3A4)))) / 10) % 10]; glyph_w2 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 0)))); if (glyph_w2 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h2 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 2)))); if (glyph_h2 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) (temp_s4 + 0x14), temp_s2, (s16) ((s32) (round_w + glyph_w2)), (s16) ((s32) (round_h + glyph_h2)), 0, 0, 0x400, 0x400, 0); func_8004D1FC(D_86B18180[((s32) (*((s32 *) (((u8 *) (D_86B17A78 + (var_s7 * 4))) + 0x3A4)))) % 10]); temp_v0_10 = D_86B18180[((s32) (*((s32 *) (new_var + 0x3A4)))) % 10]; glyph_w3 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 0)))); if (glyph_w3 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h3 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 2)))); if (glyph_h3 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) (temp_s4 + 0x1C), temp_s2, (s16) ((s32) (round_w + glyph_w3)), (s16) ((s32) (round_h + glyph_h3)), 0, 0, 0x400, 0x400, 0); { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = ((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16)); _g->words.w1 = (unsigned int) D_80094F50; } ; } } } 
+          temp_s3 = (s32) (*((f32 *) (((u8 *) temp_t1) + 0x46C))); { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0)); _g->words.w1 = (unsigned int) D_80094E78; } ; gDPSetPrimColor(D_800D0510++, 0, 0, *((s32 *) (((u8 *) temp_v1) + 0)), *((s32 *) (((u8 *) temp_v1) + 4)), *((s32 *) (((u8 *) temp_v1) + 8)), 0xFF); gDPSetEnvColor(D_800D0510++, *((s32 *) (((u8 *) temp_v1) + 0xC)), *((s32 *) (((u8 *) temp_v1) + 0x10)), *((s32 *) (((u8 *) temp_v1) + 0x14)), 0xFF); { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFC30B261; _g->words.w1 = 0x5566FF7F; } func_8004D1FC(D_86B1817C); glyph_w0 = (f32) ((u32) (D_86B1817C->unk_00)); if (glyph_w0 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h1 = (f32) ((u32) (D_86B1817C->unk_02)); if (glyph_h1 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) temp_s4, (s16) temp_s3, (s16) ((s32) (round_w + glyph_w0)), (s16) ((s32) (round_h + glyph_h1)), 0, 0, 0x400, 0x400, 0); { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFB000000; _g->words.w1 = -1U; } { Gfx *_g = D_800D0510++; _g->words.w0 = 0xFC61FEC3; _g->words.w1 = -0xC07U; } func_8004D1FC(D_86B18180[((s32) (*((s32 *) (new_var + 0x3A4)))) / 100]); temp_v0_8 = D_86B18180[((s32) (*((s32 *) (((u8 *) (D_86B17A78 + (var_s7 * 4))) + 0x3A4)))) / 100]; temp_s2 = temp_s3 + 3; glyph_w1 = (f32) (*((u16 *) (((u8 *) temp_v0_8) + 0))); if (glyph_w1 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h0 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_8) + 2)))); if (glyph_h0 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) (temp_s4 + 8), temp_s2, (s16) ((s32) (round_w + glyph_w1)), (s16) ((s32) (round_h + glyph_h0)), 0, 0, 0x400, 0x400, 0); func_8004D1FC(D_86B18180[(((s32) (*((s32 *) (new_var + 0x3A4)))) / 10) % 10]); temp_v0_10 = D_86B18180[(((s32) (*((s32 *) (new_var + 0x3A4)))) / 10) % 10]; glyph_w2 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 0)))); if (glyph_w2 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h2 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 2)))); if (glyph_h2 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) (temp_s4 + 0x14), temp_s2, (s16) ((s32) (round_w + glyph_w2)), (s16) ((s32) (round_h + glyph_h2)), 0, 0, 0x400, 0x400, 0); func_8004D1FC(D_86B18180[((s32) (*((s32 *) (((u8 *) (D_86B17A78 + (var_s7 * 4))) + 0x3A4)))) % 10]); temp_v0_10 = D_86B18180[((s32) (*((s32 *) (new_var + 0x3A4)))) % 10]; glyph_w3 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 0)))); if (glyph_w3 > 0.0f) { round_w = 0.5f; } else { round_w = -0.5f; } glyph_h3 = (f32) ((u32) (*((u16 *) (((u8 *) temp_v0_10) + 2)))); if (glyph_h3 > 0.0f) { round_h = 0.5f; } else { round_h = -0.5f; } GfxRect_DrawTextured((s16) (temp_s4 + 0x1C), temp_s2, (s16) ((s32) (round_w + glyph_w3)), (s16) ((s32) (round_h + glyph_h3)), 0, 0, 0x400, 0x400, 0); { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = ((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16)); _g->words.w1 = (unsigned int) D_80094F50; } ; } } } 
   D_86B18210 = D_80094904;
 }
 /* mkdraft:func_86B08214 end */
@@ -3026,8 +3023,8 @@ void func_86B08F20(void) {
         D_86B18218 = 0;
         sState.unk_19C = 1;
     }
-    if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 4) {
-        func_87F0C930(D_86B181C0 + 0x1C);
+    if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 4) {
+        func_87F0C930(((u8 *)D_86B181C0) + 0x1C);
     }
     // Read through a pointer so the compare's load stays a scratch temp (t9) shared with the increment.
     p = &D_86B18214;
@@ -3058,10 +3055,10 @@ void func_86B08F20(void) {
         D_86B18218++;
         if (sState.countDone != 0) {
             func_86B0B500();
-            if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) == 4) {
-                func_87F0C930(D_86B181C0 + 0x1C);
+            if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) == 4) {
+                func_87F0C930(((u8 *)D_86B181C0) + 0x1C);
             } else {
-                Fragment64_StartPlayerPanel(D_86B0E0E0, *(void **)(D_86B181C0 + 0xC), 0xB, sState.panelArg[0], sState.panelArg[1], sState.panelArg[2], sState.panelArg[3]);
+                Fragment64_StartPlayerPanel(D_86B0E0E0, D_86B181C0->unk_0C, 0xB, sState.panelArg[0], sState.panelArg[1], sState.panelArg[2], sState.panelArg[3]);
             }
             for (i = 0; i < 4; i++) {
                 sState.panelMode[i] = (&D_86B17CEC)[i] ? 0xD : 0x13;
@@ -3271,7 +3268,7 @@ void func_86B09834(void) {
 #define F61_H1(tex) ((f32)(u32)((u16 *)(tex))[1])
 #define F61_DRAW(tex, x, y, d) GfxRect_DrawTextured(x, y, (s16)(s32)(F61_W1(tex) + F61_RND(F61_W1(tex))), (s16)(s32)(F61_H1(tex) + F61_RND(F61_H1(tex))), 0, 0, d, d, 0);
 #define F61_PANEL(bit, idx, x, y) \
-    if (*(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & (bit)) { \
+    if (*(((u8 *)D_86B181C0->unk_0C) + 0x2182) & (bit)) { \
         func_8004D1FC(D_86B180F8[idx]); F61_DRAW_S(D_86B180F8[idx], x, y, 0.8f, 0x500) \
     } else { \
         func_8004D1FC(D_86B18108[idx]); F61_DRAW_S(D_86B18108[idx], x, y, 0.8f, 0x500) \
@@ -3362,7 +3359,7 @@ void func_86B0990C(void) {
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
 
-    if ((*(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4) && (*(s32 *)D_86B181C0 != 0) && (*(s32 *)D_86B181C0 != 1) && (*(s32 *)D_86B181C0 != 2) && (D_86B0D160 == 0)) {
+    if ((*(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4) && (*(s32 *)D_86B181C0 != 0) && (*(s32 *)D_86B181C0 != 1) && (*(s32 *)D_86B181C0 != 2) && (D_86B0D160 == 0)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         i = 2;
         do {
@@ -3734,22 +3731,22 @@ void func_86B0BB24(s32 arg0) {
     }
     switch (arg0) {
         case 0:
-            if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 && (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 1)) {
+            if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 && (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 1)) {
                 return;
             }
             break;
         case 1:
-            if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 && (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 2)) {
+            if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 && (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 2)) {
                 return;
             }
             break;
         case 2:
-            if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 && (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 4)) {
+            if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 && (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 4)) {
                 return;
             }
             break;
         case 3:
-            if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 && (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 8)) {
+            if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 && (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 8)) {
                 return;
             }
             break;
@@ -4216,26 +4213,26 @@ void func_86B0CB1C(s32 arg0) {
         for (i = 0; i != 4; i++) {
             switch (i) {
             case 0:
-                if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 &&
-                    (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 1)) {
+                if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 &&
+                    (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 1)) {
                     continue;
                 }
                 break;
             case 1:
-                if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 &&
-                    (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 2)) {
+                if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 &&
+                    (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 2)) {
                     continue;
                 }
                 break;
             case 2:
-                if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 &&
-                    (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 4)) {
+                if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 &&
+                    (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 4)) {
                     continue;
                 }
                 break;
             case 3:
-                if (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2180) != 4 &&
-                    (*(u8 *)(*(u8 **)(D_86B181C0 + 0xC) + 0x2182) & 8)) {
+                if (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2180) != 4 &&
+                    (*(u8 *)(((u8 *)D_86B181C0->unk_0C) + 0x2182) & 8)) {
                     continue;
                 }
                 break;

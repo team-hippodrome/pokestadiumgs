@@ -57,7 +57,6 @@ void func_8630500C(void *a) {
     );
 }
 
-extern u8 *D_863075D8;
 extern void func_800277F0(u16, void *);
 void func_86305038(u8 *arg0, u8 *arg1) {
     f32 x;
@@ -79,7 +78,7 @@ void func_86305038(u8 *arg0, u8 *arg1) {
     } else if (0.012f < length) {
         sound = 28424;
     }
-    func_87C03B60(D_863075D8 + 36700, *(u8 **)(arg0 + 12) + 72, position);
+    func_87C03B60(((u8 *)D_863075D8) + 36700, *(u8 **)(arg0 + 12) + 72, position);
     func_800277F0(sound, position);
     if (sound == 28426 || sound == 28423) {
         func_800277F0(28428, position);
@@ -115,8 +114,8 @@ void func_86305144(u8 *arg0, s32 arg1) {
         dy = y - *(f32 *)(*(u8 **)(arg0 + 4) + 0x4C);
     }
     func_87D0059C(&dx, &dy);
-    speed += 1.0f; if (*(f32 *)(D_863075D8 + 0x8F34) < speed) { // one line: as1 schedules the 1.0f mtc1 like retail
-        speed = *(f32 *)(D_863075D8 + 0x8F34);
+    speed += 1.0f; if (D_863075D8->unk_8F34 < speed) { // one line: as1 schedules the 1.0f mtc1 like retail
+        speed = D_863075D8->unk_8F34;
     }
     *(f32 *)(*(u8 **)(arg0 + 0xC) + 0x10) = dx * speed;
     *(f32 *)(*(u8 **)(arg0 + 0xC) + 0x14) = dy * speed;
@@ -333,7 +332,6 @@ void func_86305840(u8 *arg0) {
 
 /* mkdraft:func_86305A04 begin */
 struct unk_func_86305B44;
-extern u8 *D_863075D8;
 extern s32 func_86305448();
 extern void func_86305840();
 
@@ -354,7 +352,7 @@ void func_86305A04(struct unk_func_86305B44 *arg0) {
     *(f32 *)((u8 *)arg0 + 0x88) =
         *(f32 *)(*(u8 **)((u8 *)arg0 + 8) + 0x24) * *(f32 *)((u8 *)arg0 + 0x6C) +
         *(f32 *)((u8 *)arg0 + 0x68) * *(f32 *)(*(u8 **)((u8 *)arg0 + 8) + 0x20);
-    *(u8 **)((u8 *)arg0 + 0xC) = *(u8 **)(D_863075D8 + 0xDC0);
+    *(u8 **)((u8 *)arg0 + 0xC) = ((u8 *)D_863075D8->unk_DC0);
     while (*(u8 **)((u8 *)arg0 + 0xC) != NULL) {
         *(f32 *)((u8 *)arg0 + 0x10) = *(f32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x48);
         *(f32 *)((u8 *)arg0 + 0x14) = *(f32 *)(*(u8 **)((u8 *)arg0 + 0xC) + 0x4C);
@@ -370,13 +368,12 @@ void func_86305A04(struct unk_func_86305B44 *arg0) {
 /* mkdraft:func_86305A04 end */
 
 
-extern u8 *D_863075D8;
 extern void func_86305A04(unk_func_86305B44 *);
 
 void func_86305B44(void) {
     unk_func_86305B44 state;
 
-    state.entry = D_863075D8 + 320;
+    state.entry = ((u8 *)D_863075D8) + 320;
     state.index = 0;
     do {
         state.node = *(u8 **)(state.entry + 32);

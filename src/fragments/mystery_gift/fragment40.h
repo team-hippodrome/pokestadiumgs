@@ -85,4 +85,40 @@ s32 func_88B04ADC(u16 arg0);
 s32 func_88B04C38(u16 arg0);
 s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3);
 
+/* Accessed through D_88B05F60 in fragment mystery_gift; fields are the offsets those accesses use, size from its allocation. */
+typedef struct unk_D_88B05F60 {
+    /* 0x00 */ s8 unk_00;
+    /* 0x01 */ char unk_01[0x1];
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ s8 unk_0A;
+    /* 0x0B */ u8 unk_0B;
+    /* 0x0C */ char unk_0C[0x10];
+    /* 0x1C */ u16 unk_1C;
+    /* 0x1E */ char unk_1E[0xA];
+    /* 0x28 */ u16 unk_28;
+    /* 0x2A */ char unk_2A[0x216];
+    /* 0x240 */ s32 unk_240;
+    /* 0x244 */ s32 unk_244;
+    /* 0x248 */ s32 unk_248;
+    /* 0x24C */ u8 unk_24C;
+    /* 0x24D */ char unk_24D[0x203];
+    /* 0x450 */ void *unk_450;
+    /* 0x454 */ s32 unk_454;
+    /* 0x458 */ s32 unk_458;
+    /* 0x45C */ s16 unk_45C;
+    /* 0x45E */ char unk_45E[0x2];
+    /* 0x460 */ s32 unk_460;
+    /* 0x464 */ s32 unk_464;
+    /* 0x468 */ s32 unk_468;
+    /* 0x46C */ s8 unk_46C;
+    /* 0x46D */ s8 unk_46D;
+    /* 0x46E */ s8 unk_46E;
+    /* 0x46F */ s8 unk_46F;
+} unk_D_88B05F60;
+extern unk_D_88B05F60 *D_88B05F60;
+
 #endif // _FRAGMENT40_H_

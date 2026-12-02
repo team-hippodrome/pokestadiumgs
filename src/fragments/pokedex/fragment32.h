@@ -140,4 +140,14 @@ void func_8830865C(s32 x, s32 y, s32 align, s8 *str);
 
 extern s32 D_88308948[5];
 
+/* Accessed through D_88308DF0 in fragment pokedex; fields are the offsets those accesses use. */
+typedef struct unk_D_88308DF0 {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ char unk_02[0x1A];
+    /* 0x1C */ void *unk_1C;
+    /* 0x20 */ char unk_20[0x8];
+    /* 0x28 */ u16 unk_28;
+} unk_D_88308DF0;
+extern unk_D_88308DF0 *D_88308DF0;
+
 #endif // _FRAGMENT32_H_

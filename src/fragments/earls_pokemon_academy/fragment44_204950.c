@@ -108,8 +108,8 @@ void func_8AF169A4(void) {
     func_8AC06E98((void *)page);
     wi1 = (void *)func_8AC06D8C(page, 0x77695F31);
     D_8AF340B4 = (void *)func_8AC06D8C(page, 0x7469746C);
-    *(s16 *)((u8 *)D_8AF340B4 + 0x30) = 0x3B;
-    *(s16 *)((u8 *)D_8AF340B4 + 0x32) = 0xC3;
+    D_8AF340B4->unk_30 = 0x3B;
+    D_8AF340B4->unk_32 = 0xC3;
     if (D_8AF341BE != D_8AF341BF) {
         name = func_8004C874(0xC, D_8AF263C4[D_8AF341BE]);
         sprintf((char *)((u8 *)D_8AF27150 + 0x52C), D_8AF298E0, name,
@@ -120,8 +120,8 @@ void func_8AF169A4(void) {
     }
     func_8004C54C(0x3D, (s32)((u8 *)D_8AF27150 + 0x52C));
     D_8AF340B8 = (void *)func_8AC06D8C(page, 0x736C6966);
-    *(s16 *)((u8 *)D_8AF340B8 + 0x30) = 0x3B;
-    *(s16 *)((u8 *)D_8AF340B8 + 0x32) = 0x1C;
+    D_8AF340B8->unk_30 = 0x3B;
+    D_8AF340B8->unk_32 = 0x1C;
     func_8004C594(2, D_8AF340BC);
     func_8AC05ED4(page, 0x79613175, (s32)&D_8AF340C0);
     func_8AC05ED4(page, 0x79613173, (s32)&D_8AF34138);
@@ -152,7 +152,7 @@ void func_8AF169A4(void) {
     func_8AF166E0((u8 *)D_8AF27150, 0xA, b, a, 8, 0, 0, 0, 0x64, 0x64, 0x64, 4, 0xB,
                   (const unk_func_8AF145B4 *)conf);
     func_8AF02DA4((s32)D_8AF27150, (s32)D_8AF33DC0);
-    *(s16 *)((u8 *)D_8AF27150 + 0x40) = 1;
+    D_8AF27150->unk_40 = 1;
     sprite = (u8 *)D_8AF27150 + 0x28;
     func_8AC0651C(&D_8AF341B0, (*(s32 *)(sprite + 0x20) - 1) / 6, 0x3C, 3, 0xA);
 }
@@ -165,7 +165,7 @@ extern void func_8AC0619C(s32 *, u16);
 extern void func_8AC06220(s32 *, u16);
 s16 func_8AF16D2C(void) {
     s16 result = 0x11;
-    void *state = D_8AF27150;
+    unk_D_8AF27150 *state = D_8AF27150;
     if (func_8AF0326C(state) == 0) {
         if ((*(u16 *)((u8 *)D_8AF263C0 + 8)) & 0x4000) {
             func_8AF00130(3);
@@ -179,13 +179,13 @@ s16 func_8AF16D2C(void) {
 }
 
 void func_8AF16DC8(void) {
-    u8 *state;
+    unk_D_8AF27150 *state;
     u8 *sprite;
     s32 one = 1; // FAKE: always-true condition variable; diff score 23 without it and its if.
 
     state = D_8AF27150;
-    sprite = state + 0x28;
-    func_8AC007B8(*(s32 *)(state + 8), *(s32 *)(state + 0xC), *(s16 *)(state + 0x28), 260);
+    sprite = ((u8 *)state) + 0x28;
+    func_8AC007B8(*(s32 *)(((u8 *)state) + 8), *(s32 *)(((u8 *)state) + 0xC), *(s16 *)(((u8 *)state) + 0x28), 260);
     if (one) {
         func_8AF02F18(state);
         func_8AC00738();
@@ -382,18 +382,18 @@ loop_1:
     }
     temp_v0_3 = func_8AC06D8C((s32) temp_v0, 0x7469746C);
     D_8AF342EC = temp_v0_3;
-    (*(s16 *) ((u8 *) D_8AF342EC + 0x30)) = 0x3B;
-    (*(s16 *) ((u8 *) D_8AF342EC + 0x32)) = 0xC5;
+    (D_8AF342EC->unk_30) = 0x3B;
+    (D_8AF342EC->unk_32) = 0xC5;
     temp_v0_4 = func_8AC06D8C((s32) temp_v0, 0x736C6966);
     D_8AF342E4 = temp_v0_4;
-    (*(s16 *) ((u8 *) D_8AF342E4 + 0x30)) = 0x3B;
-    (*(s16 *) ((u8 *) D_8AF342E4 + 0x32)) = 0x67;
+    (D_8AF342E4->unk_30) = 0x3B;
+    (D_8AF342E4->unk_32) = 0x67;
     D_8AF342E0 = func_8AC06D8C((s32) temp_v0, 0x62756E31);
     temp_v0_5 = func_8AC06D8C((s32) temp_v0, 0x77695F31);
     D_8AF342E8 = temp_v0_5;
-    D_8AF347F0 = *(s16 *) ((u8 *) D_8AF342E8 + 8);
-    D_8AF347F2 = *(s16 *) ((u8 *) D_8AF342E8 + 0xA);
-    sp2A = (s16) ((s16) (*(s16 *) ((u8 *) D_8AF342E8 + 0xE)) / 20);
+    D_8AF347F0 = D_8AF342E8->unk_08;
+    D_8AF347F2 = D_8AF342E8->unk_0A;
+    sp2A = (s16) ((s16) (D_8AF342E8->unk_0E) / 20);
     D_8AF347F8 = func_8004C874(0x3B, 0x3D);
     D_8AF347FC = func_8004C874(0x3B, 0x46);
     func_8AC02C80((s32) temp_v0, 0x725F6C5F, 0x725F725F, &D_8AF34D38);
@@ -481,13 +481,13 @@ void func_8AF176C4(void) {
     s16 skip;
     s32 pad3; // FAKE
 
-    skip = *(s16 *)(D_8AF342E8 + 0xE) / 16;
+    skip = *(s16 *)(((u8 *)D_8AF342E8) + 0xE) / 16;
     rows = (D_8AF34C32 + 3) / 4 - 1;
-    x = *(s16 *)(D_8AF342E8 + 0x8);
-    y = *(s16 *)(D_8AF342E8 + 0xA);
-    right = *(s16 *)(D_8AF342E8 + 0xC) + *(s16 *)(D_8AF342E8 + 0x8);
-    bottom = *(s16 *)(D_8AF342E8 + 0xE) + *(s16 *)(D_8AF342E8 + 0xA);
-    func_8AC04418(*(s16 *)(D_8AF342E8 + 0x8), y, right, bottom);
+    x = *(s16 *)(((u8 *)D_8AF342E8) + 0x8);
+    y = *(s16 *)(((u8 *)D_8AF342E8) + 0xA);
+    right = *(s16 *)(((u8 *)D_8AF342E8) + 0xC) + *(s16 *)(((u8 *)D_8AF342E8) + 0x8);
+    bottom = *(s16 *)(((u8 *)D_8AF342E8) + 0xE) + *(s16 *)(((u8 *)D_8AF342E8) + 0xA);
+    func_8AC04418(*(s16 *)(((u8 *)D_8AF342E8) + 0x8), y, right, bottom);
     func_8AC0077C(x, y, right, bottom);
     func_800498C4();
     func_800496A4(4, 0);
@@ -499,8 +499,8 @@ void func_8AF176C4(void) {
                 i = skip;
                 break;
             }
-            px = *(s16 *)(D_8AF342E8 + 0x8) + j * 130 + 6;
-            py = *(s16 *)(D_8AF342E8 + 0xA) + i * 20 - *(s16 *)&D_8AF34808 + 4;
+            px = *(s16 *)(((u8 *)D_8AF342E8) + 0x8) + j * 130 + 6;
+            py = *(s16 *)(((u8 *)D_8AF342E8) + 0xA) + i * 20 - *(s16 *)&D_8AF34808 + 4;
             if (py > y - 20 && py < bottom + 20) {
                 if (D_8AF34D66 > 0 && id == 0xFE) {
                     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);

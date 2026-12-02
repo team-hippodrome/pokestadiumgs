@@ -1253,19 +1253,19 @@ f32 BattleAnim_SampleTerrainHeightAndSlope(f32 x, f32 z, f32 *slope) {
     if (j >= 15) {
         j = 14;
     }
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j];
     ax = point->field_00;
     ay = point->field_04;
     az = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i + 1][j];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i + 1][j];
     bx = point->field_00;
     by = point->field_04;
     bz = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j + 1];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j + 1];
     cx = point->field_00;
     cy = point->field_04;
     cz = point->field_08;
-    point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i + 1][j + 1];
+    point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i + 1][j + 1];
     dx = point->field_00;
     dy = point->field_04;
     dz = point->field_08;
@@ -1419,11 +1419,11 @@ void BattleAnim_InitializeTerrainGrid(s32 orientation, s16 warmup, s32 duration)
     Fragment79TerrainPointView *point;
 
     D_841A4D60 = 0;
-    *(s16 *)(D_84187330 + 4) = 0;
+    D_84187330->unk_04 = 0;
     *(f32 *)D_84187330 = 0.0f;
-    *(s16 *)(D_84187330 + 6) = warmup;
-    *(s16 *)(D_84187330 + 8) = 30000;
-    point = (Fragment79TerrainPointView *)(D_84187330 + 0x1010);
+    D_84187330->unk_06 = warmup;
+    D_84187330->unk_08 = 30000;
+    point = (Fragment79TerrainPointView *)(((u8 *)D_84187330) + 0x1010);
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 16; j++) {
             point->field_00 = (f32)orientation * (((f32)i * 150.0f - 1200.0f) - 440.0f);
@@ -1452,7 +1452,7 @@ void BattleAnim_SetTerrainGridPointValue(u8 value) {
 
     for (i = 1; i < 15; i++) {
         for (j = 1; j < 15; j++) {
-            point = &((Fragment79TerrainPointView (*)[16])(D_84187330 + 0x1010))[i][j];
+            point = &((Fragment79TerrainPointView (*)[16])(((u8 *)D_84187330) + 0x1010))[i][j];
             point->value = value;
         }
     }
@@ -1464,7 +1464,7 @@ void BattleAnim_UpdateTerrainGrid(void) {
 
     status = (s32)func_841094EC();
     if (status == 1 && D_841A4D60 == 0) {
-        *(s16 *)(D_84187330 + 8) = *(s16 *)(D_84187330 + 4) + 0x463C;
+        D_84187330->unk_08 = D_84187330->unk_04 + 0x463C;
         D_841A4D60 = 1;
     }
     func_8415A364();
@@ -1508,9 +1508,9 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     f32 z3;
     s32 pad;
 
-    *(Vtx **)(D_84187330 + 0xC) = Gfx_AllocDisplayList(0x1000);
-    vtx = *(Vtx **)(D_84187330 + 0xC);
-    point = (Fragment79TerrainPointView *)(D_84187330 + 0x1010);
+    D_84187330->unk_0C = Gfx_AllocDisplayList(0x1000);
+    vtx = ((Vtx *)D_84187330->unk_0C);
+    point = (Fragment79TerrainPointView *)(((u8 *)D_84187330) + 0x1010);
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 16; j++) {
             vtx->v.ob[0] = point->field_00;
@@ -1525,10 +1525,10 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     }
     gSPDisplayList(gfx++, D_84187338);
     gDPPipeSync(gfx++);
-    if (*(s16 *)(D_84187330 + 4) < 20) {
-        alpha = *(s16 *)(D_84187330 + 4) * 255 / 20;
-    } else if (*(s16 *)(D_84187330 + 8) - 20 < *(s16 *)(D_84187330 + 4)) {
-        alpha = (*(s16 *)(D_84187330 + 8) - *(s16 *)(D_84187330 + 4)) * 255 / 20;
+    if (D_84187330->unk_04 < 20) {
+        alpha = D_84187330->unk_04 * 255 / 20;
+    } else if (D_84187330->unk_08 - 20 < D_84187330->unk_04) {
+        alpha = (D_84187330->unk_08 - D_84187330->unk_04) * 255 / 20;
     } else {
         alpha = 255;
     }
@@ -1540,7 +1540,7 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     gDPSetTileSize(gfx++, G_TX_RENDERTILE, D_841A4D62, 0, D_841A4D62 + 31, 31);
     gDPLoadMultiTile_4b(gfx++, D_8418CA20[0x20], 0x100, 1, G_IM_FMT_I, 32, 32, 0, 0, 31, 31, 0, G_TX_WRAP, G_TX_WRAP, 5, 5, 0, 0);
     gDPSetTileSize(gfx++, 1, D_841A4D64, 0, D_841A4D64 + 31, 31);
-    vtx = *(Vtx **)(D_84187330 + 0xC);
+    vtx = ((Vtx *)D_84187330->unk_0C);
     for (i = 0; i < 15; i++) {
         for (j = 0; j < 15; j++) {
             c = i * 16 + j;

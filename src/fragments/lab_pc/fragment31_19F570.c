@@ -309,7 +309,6 @@ void func_8822C93C(void)
 /* mkdraft:func_8822C93C end */
 
 
-extern s32 D_882345D0;
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 
 void func_8822CC50(void) {
@@ -322,12 +321,12 @@ void func_8822CC50(void) {
     s8 *digit;
 
     shade = (s8)(D_80087E50[(*(u16 *)((u8 *)D_88234930 + 0x10)) >> 4] * 2);
-    y = *(s16 *)(*(u8 **)((u8 *)D_88234930) + 0xE);
+    y = *(s16 *)(*(u8 **)((u8 *)D_88234930 + 0) + 0xE);
     func_800498C4();
     func_800496A4(8, 1);
-    func_80048E30(D_8800687C, *(s16 *)((u8 *)D_88234930 + 8), y + 19,
+    func_80048E30(D_8800687C, D_88234930->unk_08, y + 19,
                   func_8004C874(33, 30), 1);
-    func_88000EC0(digits, *(s16 *)((u8 *)D_88234930 + 4), 1);
+    func_88000EC0(digits, D_88234930->unk_04, 1);
     i = 2;
     digit = &digits[1];
     do {
@@ -342,11 +341,11 @@ void func_8822CC50(void) {
         func_88002BA0(0xFF, 0xFF, 0);
     default:
         func_8004D1FC((u8 *)D_882345D0);
-        x = ((s16 *)((u8 *)D_88234930 + 0xC))[0 - ((*(s16 *)((u8 *)D_88234930 + 0xE)))] + 1;
-        GfxRect_DrawTextured(x, (y + 9) + shade, *(s16 *)((u8 *)D_882345D0),
+        x = ((s16 *)((u8 *)D_88234930 + 0xC))[0 - ((D_88234930->unk_0E))] + 1;
+        GfxRect_DrawTextured(x, (y + 9) + shade, D_882345D0->unk_00,
                              *(s16 *)((u8 *)D_882345D0 + 2), 0, 0, 0x400, 0x400, 0);
-        height = *(u16 *)((u8 *)D_882345D0 + 2);
-        GfxRect_DrawTextured(x, (y - shade) + 40, *(s16 *)((u8 *)D_882345D0),
+        height = D_882345D0->unk_02;
+        GfxRect_DrawTextured(x, (y - shade) + 40, D_882345D0->unk_00,
                              height, 0, (height - 1) << 5, 0x400, -0x400, 0);
     { Gfx *_g = (Gfx *)(D_800D0510++); _g->words.w0 = 0xDE000000; _g->words.w1 = (u32)D_80094F50; }
         break;
@@ -384,15 +383,15 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     } else {
         y = arg1 + 27;
     }
-    *(s16 *)((u8 *)D_88234930 + 8) = x + 13;
-    position = *(s16 *)((u8 *)D_88234930 + 8) + label_width + 1;
+    D_88234930->unk_08 = x + 13;
+    position = D_88234930->unk_08 + label_width + 1;
     for (i = 1; i >= 0; position += digit_width + 1, i--) {
         ((s16 *)((u8 *)D_88234930 + 10))[i] = position;
     }
-    *(s16 *)((u8 *)D_88234930 + 14) = 1;
-    *(s16 *)((u8 *)D_88234930 + 4) = arg2;
+    D_88234930->unk_0E = 1;
+    D_88234930->unk_04 = arg2;
     *((u8 *)D_88234930 + 6) = arg2;
-    *(s16 *)((u8 *)D_88234930 + 16) = 0;
+    D_88234930->unk_10 = 0;
     *(void (**)(void))((u8 *)D_88234930 + 20) = arg3;
     slot = func_88004804(0, 3, x, y, 0, 1, 220, 220, 180,
                          (s32 *)func_8822C93C, (s32 *)func_8822CC50,

@@ -125,14 +125,14 @@ void func_87E02B60(void) {
     s32 sel[1];
     s32 angle;
     f32 frac;
-    u8 *ctx;
+    unk_D_87E1EB78 *ctx;
     u8 *st;
 
     obj = ((u8 *)D_87F119DC->unk_20);
-    ctx = D_87E1EB78; st = *(u8 **)((u8 *)D_87E1EB78 + 0x204);
-    if ((1 << *(s32 *)obj) & *(u8 *)(*(u8 **)((u8 *)D_87E1EB78 + 0x204) + 0x2182)) {
+    ctx = D_87E1EB78; st = ((u8 *)D_87E1EB78->unk_204);
+    if ((1 << *(s32 *)obj) & *(u8 *)(((u8 *)D_87E1EB78->unk_204) + 0x2182)) {
         sel[0] = *(s32 *)obj + 6;
-        if (*(s32 *)((u8 *)D_87E1EB78 + 4) == 0) {
+        if (D_87E1EB78->unk_04 == 0) {
             *(f32 *)(obj + 0xC) += 255.0f;
             if (*(f32 *)(obj + 0xC) > 4095.0f) {
                 *(f32 *)(obj + 0xC) = 4095.0f;
@@ -152,7 +152,7 @@ void func_87E02B60(void) {
             }
         }
     } else {
-        if (*(u8 *)(*(u8 **)((u8 *)D_87E1EB78 + 0x204) + 0x2180) == 3) {
+        if (*(u8 *)(((u8 *)D_87E1EB78->unk_204) + 0x2180) == 3) {
             sel[0] = 0;
         } else {
             sel[0] = 1;
@@ -368,7 +368,7 @@ void func_87E035E4(void) {
     obj = *(u8 **)((u8 *)D_87F119DC + 0x20);
     func_87F0B4AC(obj + 0x10, (u8 *)D_87F119DC + 0x48,
                   (u8 *)D_87F119DC + 0x54, (u8 *)D_87F119DC + 0x42);
-    if (*(s32 *)((u8 *)D_87E1EB78 + 4) == *(s32 *)(obj + 4)) {
+    if (D_87E1EB78->unk_04 == *(s32 *)(obj + 4)) {
         if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 230) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) += 25;
         } else {

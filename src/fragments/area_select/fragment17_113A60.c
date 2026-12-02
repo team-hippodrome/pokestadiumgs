@@ -226,7 +226,7 @@ void func_82204804(s32 arg0) {
     tex1 = (void *)func_8004C990(2, *(u16 *)(base + 0xE));
     prim = base + 0x2A;
     env = base + 0x2D;
-    if (*(s16 *)(*(u8 **)((u8 *)D_8220DA08 + 0x20)) != 0) {
+    if (*(s16 *)(((u8 *)D_8220DA08->unk_20)) != 0) {
         switch (arg0) {
         case 0:
             prim = D_8220DBB0;
@@ -422,7 +422,7 @@ s32 func_82205A8C(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8220DA10 != 0) {
             *(u16 *)((u8 *)arg1 + 2) |= 2;
-            if (*(s16 *)*(u8 **)((u8 *)D_8220DA08 + 0x20) == 0) {
+            if (*(s16 *)((u8 *)D_8220DA08->unk_20) == 0) {
                 *(u16 *)((u8 *)arg1 + 0x32) = 0x44;
             } else {
                 *(u16 *)((u8 *)arg1 + 0x32) = 0x45;

@@ -327,7 +327,7 @@ extern void func_880020CC();
 #define PAD(o) (*(u16 *)(*(u8 **)&D_80087200 + (o)))
 #define BTN PAD(8)
 #define SEL_EMPTY ((SELS(0) == 0 && SELW(4) == 0 && SELS(0x22) == 0) ? 1 : 0)
-#define CONF (D_88308DF8[0] == ENT0 && (*(u16 *)((u8 *)D_88308DF0 + 0x28) & 2) == 0 && SEL_EMPTY != 0 && D_88308E09[0] == 0 && D_88308E0F == 0)
+#define CONF (D_88308DF8[0] == ENT0 && (D_88308DF0->unk_28 & 2) == 0 && SEL_EMPTY != 0 && D_88308E09[0] == 0 && D_88308E0F == 0)
 
 void func_88300B48(void) {
     s32 r;
@@ -1355,10 +1355,10 @@ void func_88305020(void) {
 
     delay_frames = (u16)((f32)func_80001FF0() * D_88308924 / 2);
     D_886017AC = 0;
-    *(u16 *)((u8 *)D_88308DF0 + 0) &= ~4;
+    D_88308DF0->unk_00 &= ~4;
     *(u16 *)((u8 *)D_88308DE8 + 0) &= ~4;
     *(u16 *)((u8 *)D_88308DE8 + 0) &= ~2;
-    *((s32 *)(*(u8 **)((u8 *)D_88308DF0 + 0x1C) + 0x4C)) = 0;
+    *((s32 *)(((u8 *)D_88308DF0->unk_1C) + 0x4C)) = 0;
     *((s32 *)(*(u8 **)((u8 *)D_88308DE8 + 0x1C) + 0x4C)) = 0;
     func_88300AC4((D_88006860 ^ 7) == 0);
     // Same source line on purpose: as1 breaks scheduling ties by .loc line, so

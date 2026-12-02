@@ -80,7 +80,6 @@ s32 func_8AE002AC(s32 arg0, SceneDirectionalLight *arg1) { u8 out[12]; if (arg0 
 
 s32 func_8AE00314(s32 arg0, SceneDirectionalLight *arg1) { u8 out[3][4]; if (arg0 == 2) { func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, (s32 *)&out[1][0], (s16 *)&out[0][2], (s16 *)&out[0][0]); arg1->pitch = -0x2000 - *(s16 *)&out[0][2]; arg1->yaw = *(s16 *)&out[0][0] + 0x6000; } return 0; }
 
-extern void *D_8AE084BC;
 extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 void func_8AE00380(void) {
@@ -247,8 +246,8 @@ s32 func_8AE00CC8(s32 arg0) {
     func_8AE01F74();
     *(Triple32 *)((u8 *)D_8AE084BC + 0xB4) = D_8AE098B8;
     *(Triple32 *)((u8 *)D_8AE084BC + 0xA8) = D_8AE098C8;
-    *(f32 *)((u8 *)D_8AE084BC + 0x34) = 100.0f;
-    *(f32 *)((u8 *)D_8AE084BC + 0x38) = 12800.0f;
+    D_8AE084BC->unk_34 = 100.0f;
+    D_8AE084BC->unk_38 = 12800.0f;
 }
 /* mkdraft:func_8AE00CC8 end */
 
