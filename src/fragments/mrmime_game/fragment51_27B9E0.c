@@ -49,7 +49,7 @@ void func_86305C78(u8* arg0, f32* arg1) {
 /* mkdraft:func_86305C78 end */
 
 // Rescales the 2D vector at +0x10/+0x14 to length (its current length + 1),
-// clamped to the f32 limit at ((u8 *)D_863075D8) + 0x8F34. A zero vector is left unchanged.
+// clamped to the f32 limit at D_863075D8 + 0x8F34. A zero vector is left unchanged.
 void func_86305D88(u8 *arg0) {
     f32 max_length;
     f32 x = *(f32 *)(arg0 + 0x10);

@@ -420,7 +420,7 @@ s16 func_8AF16064(void) {
 
     switch (D_8AF33C78) {
     case 0:
-        // Bit 0 of the u16 at ((u8 *)D_8AF337E4) + 2 is raised while the grid is in mode 0 and
+        // Bit 0 of the u16 at D_8AF337E4 + 2 is raised while the grid is in mode 0 and
         // cleared in mode 3; D_8AF337E4 is the object func_8AF15F28 looks up under the
         // ASCII tag "onof".
         D_8AF337E4->unk_02 |= 1;

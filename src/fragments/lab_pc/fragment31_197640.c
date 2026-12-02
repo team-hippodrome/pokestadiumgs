@@ -1323,11 +1323,11 @@ void func_88227A60(void) {
     switch (D_88234880->unk_44) {
     case 1:
         list = (u8 *)D_88234880 + 0xC;
-        target = (u8 *)((Unk88227A60Entry *)(u8 *)D_88A01C34 + *(s16 *)(list + 6) + ((u8 *)D_88A01C30)[0x10]);
+        target = (u8 *)((Unk88227A60Entry *)D_88A01C34 + *(s16 *)(list + 6) + ((u8 *)D_88A01C30)[0x10]);
         break;
     case 2:
         list = (u8 *)D_88234880 + 0x1C;
-        target = (u8 *)((Unk88227A60Entry *)(u8 *)D_88A01C34 + ((u8 *)D_88A01C30)[0x10] +
+        target = (u8 *)((Unk88227A60Entry *)D_88A01C34 + ((u8 *)D_88A01C30)[0x10] +
                         *(s16 *)(list + 6) + ((u8 *)D_88A01C30)[0x24]);
         break;
     }

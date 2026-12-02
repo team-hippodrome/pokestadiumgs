@@ -80,7 +80,6 @@ void func_88005714(void *arg0) {
 }
 
 
-extern s16 D_8800EF42;
 
 
 extern void func_8004C594(s32, s32);

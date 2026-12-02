@@ -2640,7 +2640,7 @@ void func_8413D2C0(u8 arg0, s32 arg1) {
 
 extern void func_8413C6AC(u8, u16);
 void func_8413D2E4(u8 arg0) {
-    (*(u8 *)((u8 *) (u8 *)D_841951F0 + 0x9C6)) = arg0;
+    (*(u8 *)((u8 *)D_841951F0 + 0x9C6)) = arg0;
     if ((*(u16 *)((u8 *) D_84195200[0] + 0x26)) != 0 ||
         (*(u16 *)((u8 *) D_84195200[1] + 0x26)) != 0) {
         func_8413C6AC(arg0, 0x67);

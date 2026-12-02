@@ -35,7 +35,6 @@ void func_88216520(void) {
 extern s32 D_882345CC;
 
 extern u8 D_8823474D;
-extern u16 D_8800EF42;
 
 struct MemPool3A00;
 extern s32 func_8004C4B0(s32);

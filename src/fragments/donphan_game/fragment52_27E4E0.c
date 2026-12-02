@@ -985,7 +985,7 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
         }
         if (*(f32 *)(arg0 + 0x4C) <= 0.0f) {
             value = *(s32 *)(state + 0x14);
-            limit = *(f32 *)(u8 *)D_86416C00;
+            limit = *(f32 *)D_86416C00;
             switch (value) {
                 case 0:
                     limit *= 0.85f;
@@ -1066,7 +1066,7 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
             if (*(s32 *)(state + 0xC) >= 2) {
                 *(f32 *)(state + 0x1C) = *(f32 *)D_86416C00 * 0.9f * 0.3f;
             } else {
-                *(f32 *)(state + 0x18) = *(f32 *)(u8 *)D_86416C00;
+                *(f32 *)(state + 0x18) = *(f32 *)D_86416C00;
                 *(f32 *)(state + 0x1C) = *(f32 *)D_86416C00 * 0.9f;
             }
             func_864012A0(state, *(f32 *)(arg0 + 0x48), *(f32 *)(arg0 + 0x4C) + 23.2f, *(f32 *)(arg0 + 0x50));
@@ -2286,7 +2286,7 @@ void func_86405F28(void)
   func_87F0D48C((u8 *)D_86416C00 + 0x74, *((u8 **) ((u8 *)D_86416C00 + 0x70)), 0);
   func_87F02CB0((s32) ((u8 *)D_86416C00 + 0xCDDC), 0x1E);
   func_86400028();
-  *((s32 *) ((u8 *) ((s32) (u8 *)D_86416C00 + 0xCEB0))) = 0;
+  *((s32 *) ((u8 *) ((s32) D_86416C00 + 0xCEB0))) = 0;
   func_86405CB4();
   // Tail of the same obj + 0x2180 == 4 branch as the entry guard: the two per-scene
   // registrations func_86407034/func_864057E0, the store of render mode 3 to obj + 0x10,

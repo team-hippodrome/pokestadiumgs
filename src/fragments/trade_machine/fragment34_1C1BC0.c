@@ -294,7 +294,7 @@ extern u8 D_8800EDE8[];
 
 // Create the two secondary trade-machine panels in func_880048D4 node slots 1 and 2, then give
 // their rects their retail sizes: slot 1 is 0x1C7 x 0xA7 at (0x5E, 0xDA) and slot 2 is
-// 0x1CC x 0x31 at (0x5B, 0x18F). ((u8 *)D_885229A0)[slot] holds the 0x4C-byte node; its width and
+// 0x1CC x 0x31 at (0x5B, 0x18F). D_885229A0[slot] holds the 0x4C-byte node; its width and
 // height sit at +0x10/+0x12 (F29Rect at node + 4 in fragment29).
 //@src/fragments/29/fragment29_168330.c
 
@@ -788,7 +788,7 @@ void func_88505E9C(void) {
 // hides the slot with func_88505038(slot, 0).
 //
 // The switch then dispatches on the state word: 1 enters func_88505B58 when the
-// menu object's +0x20 word is 2 and ((u8 *)D_885229A0)+0x1C is set, 2 counts down via
+// menu object's +0x20 word is 2 and D_885229A0+0x1C is set, 2 counts down via
 // func_88505E9C, 3 does nothing. func_885055A0 runs every frame.
 //
 // Score 0 in the GS decomp tree (build/pokestadiumgs-us.z64: OK); the

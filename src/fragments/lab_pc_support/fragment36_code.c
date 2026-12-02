@@ -294,7 +294,7 @@ void func_88700CE4(void) {
     // 0x0C field is buttonsRepeat. Both are read raw because only those two words of the record
     // are used here.
     //@include/controller.h
-    pressed = *(u16 *) ((u8 *) (u8 *)D_80087200 + 8);
+    pressed = *(u16 *) ((u8 *)D_80087200 + 8);
     if (pressed & 0x8000) {
         if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
             if (D_88701E00->keyboard_column < 5) {
@@ -337,7 +337,7 @@ void func_88700CE4(void) {
                 func_88700B58();
             }
         } else {
-            repeat = *(u16 *) ((u8 *) (u8 *)D_80087200 + 0xC);
+            repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
             if (repeat & 2) {
                 old_cursor = D_88701E00->cursor;
                 if (old_cursor != 0) {
@@ -372,7 +372,7 @@ void func_88700CE4(void) {
                 // plays only when the keyboard position actually changed.
                 previous_position[0] = D_88701E00->keyboard_column;
                 previous_position[1] = D_88701E00->keyboard_row;
-                repeat = *(u16 *) ((u8 *) (u8 *)D_80087200 + 0xC);
+                repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
                 if (repeat & 0x200) {
                     if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
                         if (D_88701E00->keyboard_column >= 5) {
@@ -396,7 +396,7 @@ void func_88700CE4(void) {
                         }
                     }
                 }
-                repeat = *(u16 *) ((u8 *) (u8 *)D_80087200 + 0xC);
+                repeat = *(u16 *) ((u8 *)D_80087200 + 0xC);
                 if (repeat & 0x800) {
                     D_88701E00->keyboard_row--;
                     if (D_88701E00->keyboard_row < 0) {

@@ -38,8 +38,8 @@ void func_88229F44(void) {
 extern void func_8821C0B0(void);
 // The record cache declared as EntryCache186690 in fragment31_189760.c: three
 // reference handles, the deck-entry count at 0xC, then 0x44-byte entries. Here the
-// state at ((u8 *)D_882348D0) + 0x50 selects a references[] handle and the cursor at
-// ((u8 *)D_882348D0) + 0x9C selects an entry; the two bytes copied to D_88234758 + 0x1C and
+// state at D_882348D0 + 0x50 selects a references[] handle and the cursor at
+// D_882348D0 + 0x9C selects an entry; the two bytes copied to D_88234758 + 0x1C and
 // +0x1D are at +0x36/+0x37 of either record.
 //@src/fragments/31/fragment31_189760.c
 typedef struct {

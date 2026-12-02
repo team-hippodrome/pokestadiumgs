@@ -82,7 +82,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
         case 8:
             func_800495F8(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), 2, (const char *)D_8F8038BC, (const char *)((u8 *)arg0 + 0x10));
             // FAKE: the [0][...] indirection through a one-element array exists only
-            // to make ugen emit the address add as (base, index); plain ((u8 *)D_8F809FB0)[...]
+            // to make ugen emit the address add as (base, index); plain D_8F809FB0[...]
             // scores 10. Both uses below share this shape.
             if (((u8 (*)[1])D_8F809FB0)[0][*(u16 *)((u8 *)arg0) - 3] == 0) {
                 return;
@@ -130,7 +130,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
         case 20:
             func_800495F8(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), 2, (const char *)D_8F8038F4, (const char *)((u8 *)arg0 + 0x10));
             // FAKE: the [0][...] indirection through a one-element array exists only
-            // to make ugen emit the address add as (base, index); plain ((u8 *)D_8F809FB0)[...]
+            // to make ugen emit the address add as (base, index); plain D_8F809FB0[...]
             // scores 20.
             func_800495BC(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)D_8F8038F8, ((u8 (*)[1])D_8F809FB0)[0][*(u16 *)((u8 *)arg0) + 0xD]);
             break;
@@ -154,7 +154,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
         case 22:
             func_800495F8(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), 2, (const char *)D_8F803914, (const char *)((u8 *)arg0 + 0x10));
             // FAKE: the [0][...] indirection through a one-element array exists only
-            // to make ugen emit the address add as (base, index); plain ((u8 *)D_8F809FB0)[...]
+            // to make ugen emit the address add as (base, index); plain D_8F809FB0[...]
             // scores 20.
             func_800495BC(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)D_8F803918, ((u8 (*)[1])D_8F809FB0)[0][*(u16 *)((u8 *)arg0) + 7]);
             break;

@@ -741,7 +741,7 @@ extern u32 func_800060E8(void);
 
 // Selection update for the two modes of this fragment's menu, dispatched on D_8220EC38.
 // Mode 1 clamps the s16 cursor at node + 0x2, mode 2 the one at node + 0x4, where "node" is
-// the object at ((u8 *)D_8220DA08) + 0x20. Every test reads the input halfword at D_80087200 + 8
+// the object at D_8220DA08 + 0x20. Every test reads the input halfword at D_80087200 + 8
 // afresh; the pointer itself is re-materialized after each func_800226C0 call. flags[] holds
 // whether
 // bit 0 and bit 1 of func_800060E8's low byte are set, i.e. whether cursor entry 0 or 1 may

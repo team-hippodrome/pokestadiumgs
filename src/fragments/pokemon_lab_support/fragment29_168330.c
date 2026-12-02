@@ -336,7 +336,6 @@ void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode) {
 }
 
 
-extern s16 D_8800EF42;
 u8 func_880032C4(void) {
     u8 count = 0;
     s32 i;

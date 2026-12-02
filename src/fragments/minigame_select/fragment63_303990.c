@@ -73,7 +73,7 @@ void func_87E00204(void) {
 }
 
 // Returns the index of the lowest set bit among bits 0-3 of the byte at
-// arg0 + 0x2182, or -1. arg0 is the pointer word at ((u8 *)D_87E1BA20) + 0x0, which this
+// arg0 + 0x2182, or -1. arg0 is the pointer word at D_87E1BA20 + 0x0, which this
 // file passes as s32 (see func_87E0027C).
 s32 func_87E0023C(s32 arg0) {
     s32 result = -1;

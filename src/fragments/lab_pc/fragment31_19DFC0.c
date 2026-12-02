@@ -157,7 +157,7 @@ extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
 extern void func_80047650(s32);
 
-// Storage entry at ((u8 *)D_88234900)+4: byte 0x66 is the entry's name, halfword 0x72 its
+// Storage entry at D_88234900+4: byte 0x66 is the entry's name, halfword 0x72 its
 // value. Header + first two rows are drawn unconditionally; the name value row,
 // the count row and the textured panel only when the entry has a name.
 

@@ -4,8 +4,9 @@
 #include "global.h"
 
 /*
- * Globals of fragment 30, which stays loaded at 0x88000000 while fragments 29-42 run; those fragments
- * read and write them directly.
+ * Shared globals of the Pokemon Lab fragment group: fragment 30 (loaded at 0x88000000 while
+ * fragments 29-42 run), plus cross-fragment globals owned by fragments 38 (0x8890xxxx) and
+ * 39 (0x88A0xxxx).
  */
 
 extern s32 D_880068B4;
@@ -53,7 +54,8 @@ extern unk_D_8800ED50 D_8800ED50[];
 /* Bytes fragment 30 copies the GB Tower port D_88006868 into (D_8800EF41) and its neighbor. */
 extern s8 D_8800EF41;
 extern s8 D_8800EF40;
-/* Text-block y origin set to 240/0x11F in fragments 29/31. */
+/* Text-block x/y origin set to (320, 240) / (380, 287) in fragments 29/31. */
+extern s16 D_8800EF42;
 extern s16 D_8800EF44;
 
 /* Window-handle pointers fragment 30 stores (assigned from func_8004C990, passed to
