@@ -106,7 +106,7 @@ void *func_8AB080A0(void) {
     func_8004E308(D_8AB16A58, &TextLabel_DrawCallback, D_8AB16A60);
     temp = func_8AC06D8C(D_8AB16A40, 0x6D657373);
     D_8AB11D00 = temp;
-    *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= m1;
+    *(u16 *)((u8 *)D_8AB11D00 + 2) &= m1;
     func_8004E308(D_8AB11D00, &TextLabel_DrawCallback, D_8AB126A8);
     temp = func_8AC06D8C(D_8AB16A40, 0x72756C65);
     D_8AB12688 = temp;
@@ -161,7 +161,7 @@ void *func_8AB080A0(void) {
     *(u16 *)(D_8AB16B98 + 2) &= m2;
     D_8AB16A58->unk_02 &= m1;
     D_8AB16A58->unk_02 &= m2;
-    *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= m1;
+    *(u16 *)((u8 *)D_8AB11D00 + 2) &= m1;
     D_8AB16CB4 = 0;
     *(s32 *)(D_8AB11D0C + 0x10) = 0;
     D_8AB16CAC = -1;
@@ -365,7 +365,7 @@ s32 func_8AB08DBC(s32 arg0) {
     switch (arg0) {
     case 0:
         func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 3);
-        *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) | 1);
+        *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 8);
         D_8AB12688->unk_02 = (u16)(D_8AB12688->unk_02 | 1);
         func_8AB00B98(D_8AB12688, -1U);
@@ -450,7 +450,7 @@ s32 func_8AB090B8(s32 mode) {
         D_8AB16CC0 = 0;
         *timer = 0;
         if (D_8AB12694 + D_8AB12698 > 0) {
-            *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) |= 1;
+            *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB16CB4 != 0) {
                 func_8004C8A0(D_8AB126A8, 256, 58, 398);
@@ -462,7 +462,7 @@ s32 func_8AB090B8(s32 mode) {
                 func_8004C8A0(D_8AB126A8, 256, 58, func_8AB023EC(9) + 388);
             }
         } else {
-            *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= ~1;
+            *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
         }
         func_8AB04AE4();
         D_8AB16A58->unk_02 &= ~1;
@@ -705,7 +705,7 @@ s32 func_8AB09A28(s32 arg0) {
             D_8AB16CCE = 0;
             _bzero(&D_8AB16A60, 0x100);
             D_8AB16A58->unk_02 = (u16)(D_8AB16A58->unk_02 | 1);
-            *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= 0xFFFE;
+            *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
             func_8AB04BD4();
             // &D_8AB12668[4] is D_8AB12678 spelled through a different symbol: uopt CSE-merges
             // two D_8AB12678 address loads into one shared register here, which the retail
@@ -735,7 +735,7 @@ s32 func_8AB09A28(s32 arg0) {
             if (new_var == D_8AB16CD0) {
                 result = func_8AB09E28(0);
                 if (D_8AB16CCE == 0) {
-                    func_8004C8A0(D_8AB16A60, 0x100, *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 0x32));
+                    func_8004C8A0(D_8AB16A60, 0x100, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
                 }
             }
             result = func_8AB099BC(result);
@@ -903,7 +903,7 @@ s32 func_8AB0A074(s32 arg0) {
     switch (arg0) {
     case 0:
         *counter = 0;
-        *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) |= 1;
+        *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         for (i = 0; i < 4; i++) {
             D_8AB16C20[i][1] &= ~2;
         }
@@ -987,7 +987,7 @@ s32 func_8AB0A2D8(s32 arg0) {
         D_8AB16CDE = 0;
         D_8AB16A58->unk_02 &= ~1;
         if (D_8AB16CC0 == 0) {
-            *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= ~1;
+            *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
             func_8AB005B0();
         }
         M2C_FIELD(D_8AB16B8C, u16 *, 2) = (u16) (M2C_FIELD(D_8AB16B8C, u16 *, 2) | 2);
@@ -1105,7 +1105,7 @@ s32 func_8AB0A720(s32 arg0) {
         func_8004C54C(0xF, (s32)"");
         func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB16CAC + 0x224);
         dummy2 = D_8AB11D00; if (dummy2 == 0) {} // FAKE
-        *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) | 1);
+        *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         D_8AB16CC0 = 1;
         func_80021ED8(0x37);
         dummy3 = D_8AB16C20[1]; if (dummy3 == 0) {} // FAKE

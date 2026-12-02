@@ -18,7 +18,7 @@ extern s8 D_88006868;
 
 /* Text handle passed to func_80048E30, pointer, and handles passed to func_8004D27C and friends. */
 extern u8 *D_8800687C;
-extern void *D_8800EF54;
+extern void *D_8800EF54; // alias of D_8800EF50.data (offset +0x04 of F29Callbacks)
 extern u8 *D_8800ECC0;
 extern u8 *D_8800ECC4;
 extern u8 *D_8800ECC8;

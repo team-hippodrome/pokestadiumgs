@@ -151,11 +151,11 @@ s32 func_8620581C(s32 arg0, u8 *arg1, u8 *arg2) {
         *(f32 *)(metadata + 0x1C) += -delta[1] * (limit - dist);
         *(f32 *)(metadata + 0x20) += -delta[2] * (limit - dist);
         // Contact only while the node's state counter at arg1+0x1C stays below
-        // three times the global limit at ((u8 *)D_8620E198)+0x3C and the node has not
+        // three times the global limit at D_8620E198+0x3C and the node has not
         // been touched this update (bit 0x1000000 of arg1+0xC).
         if (*(s32 *)(arg1 + 0x1C) < *(s32 *)((u8 *)(u32)((u8 *)D_8620E198) + 0x3C) * 3 - 1 && !(*(u32 *)(arg1 + 0xC) & 0x1000000)) {
             // `hit` holds one plus the byte in the per-player table at
-            // ((u8 *)D_8620E198)+0x73BD2 (0x18-byte stride).  The increment has to be
+            // D_8620E198+0x73BD2 (0x18-byte stride).  The increment has to be
             // stored in `hit`: keeping the raw index and addressing
             // directions[index] (or `+ (index + 1) * 12` bytes) scores 250,
             // because IDO folds the +1 into the 0xC offset instead of emitting

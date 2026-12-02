@@ -1,9 +1,10 @@
 // Declared here before global.h on purpose: with the first declaration of D_800CE060 in a
 // header, IDO places the function-scope statics (D_8691ADB0/D_8691ADB8) differently.
 extern unsigned char D_800CE060[];
-// Same reason: with the first declaration of D_87F15B70 in a header, IDO places the
-// function-scope statics (D_8691ADB0/D_8691ADB8) differently.
+// Same reason: with the first declaration of D_87F15B70/D_87F119C0 in a header, IDO places
+// the function-scope statics (D_8691ADB0/D_8691ADB8) differently.
 extern unsigned char D_87F15B70[];
+extern unsigned char D_87F119C0[];
 #include "global.h"
 #include "fragment59.h"
 #include "fragment64_shared.h"

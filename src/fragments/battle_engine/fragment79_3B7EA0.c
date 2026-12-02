@@ -541,7 +541,7 @@ void func_841497E8(void *arg0) {
 
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
-// while bit 27 of the word at ((u8 *)D_841951F0 + 0x9D4)->0x40 is set (0 damage otherwise).
+// while bit 27 of the word at (D_841951F0 + 0x9D4)->0x40 is set (0 damage otherwise).
 //@src/fragments/80/fragment80_41A5F0.c
 void func_84149928(void *arg0) {
     Fragment79DamageContext *ctx = arg0;

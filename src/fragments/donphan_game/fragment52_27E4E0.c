@@ -253,7 +253,7 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
 extern s32 func_87F026E8(s32, void *);
 
 // Per-frame callback of the D_87F119DC effect node. func_864012A0 registers it
-// through func_87F025B8((u8 *)D_86416C00 + 0xE00, func_864009D4) and sets the fields
+// through func_87F025B8(D_86416C00 + 0xE00, func_864009D4) and sets the fields
 // read here: word 0xC = 0x10000000, counter 0x1C = 0, position 0x48/0x4C/0x50 =
 // its three f32 arguments, scale 0x54/0x58/0x5C = 2.5f, velocity 0x10/0x14/0x18
 // = 0.0f, and the u8 at (*(node + 0x20)) + 4.
@@ -267,7 +267,7 @@ extern s32 func_87F026E8(s32, void *);
 //   bit28 and bit30 clear (the only arm left for bit29): 175 frames, clear
 //     bit29, set bit30;
 //   bit30 set: 10 frames, then decrement the s32 at 0x4BC8 of record
-//     (*(u8 *) (node + 0x20) + 4) in the (u8 *)D_86416C00 + 0x8000 array of 0x5C-byte
+//     (*(u8 *) (node + 0x20) + 4) in the D_86416C00 + 0x8000 array of 0x5C-byte
 //     records, and hand the node to func_87F026E8(D_87F119D8, D_87F119DC).
 // The frame count is ((f32)func_80001FF0() / 60.0f) * N and func_80001FF0
 // returns 50 or 60 from osTvType, so N is a 60 Hz frame count scaled to the
@@ -445,7 +445,7 @@ void func_864012A0_padding(void) {
 
 // Frame update for the node in arg0. arg0+0x1C takes the TV refresh rate
 // (func_80001FF0 returns 50 or 60) as ((f32)refresh / 60.0f) * 2.0f, rounded to
-// s32, times 1 - arg1's 0x18 float / the f32 at (u8 *)D_86416C00; 0x10000000 is then
+// s32, times 1 - arg1's 0x18 float / the f32 at D_86416C00; 0x10000000 is then
 // ORed into arg0+0xC. When arg2 is non-NULL, bit 18 of the 0x0C word (the sign
 // of the word shifted left 13) selects the -0.1 decay of arg0+0x10 and
 // arg0+0x18 over copying arg2's floats at 0 and 4 into them and arg2's 0x8
@@ -1094,9 +1094,9 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
 
 /* mkdraft:func_864033AC begin */
 
-// Sorts pointers to the four records at (u8 *)D_86416C00 + 0xCB8C (stride 0x5C) in
+// Sorts pointers to the four records at D_86416C00 + 0xCB8C (stride 0x5C) in
 // descending order of the f32 at +0x10, stores the winning record's pointer at
-// (u8 *)D_86416C00 + 0x8000 + 0x4DFC, then writes each record's sorted position
+// D_86416C00 + 0x8000 + 0x4DFC, then writes each record's sorted position
 // (0 = highest f32) into the s32 at +0x14.
 
 void func_864033AC(void) {
@@ -1272,7 +1272,7 @@ f32 func_86403B3C(u8 *arg0, void *arg1, f32 arg2, f32 *arg3, void *arg4) {
     void *tag;
     u8 *node;
 
-    node = *(u8 **)((u8 *)(u8 *)D_86416C00 + 0x7C8);
+    node = *(u8 **)((u8 *)D_86416C00 + 0x7C8);
     result = 0.0f;
     while (node != NULL) {
         tag = *(void **)(node + 0x20);
@@ -1299,7 +1299,7 @@ f32 func_86403B3C(u8 *arg0, void *arg1, f32 arg2, f32 *arg3, void *arg4) {
 }
 /* mkdraft:func_86403B3C end */
 
-// Walks the list at (u8 *)D_86416C00 + 0xE0C to its end. There is no return statement:
+// Walks the list at D_86416C00 + 0xE0C to its end. There is no return statement:
 // the walk leaves the final (NULL) link in v0, and func_86403CDC tests that value.
 // The unprototyped K&R definition lets that caller pass its arg1 as well.
 s32 func_86403CB4() {
@@ -1691,7 +1691,7 @@ void func_86404D48(u8 *arg0, u8 *arg1) {
     *(f32 *)(arg1 + 0x34) = 0.0f;
 }
 
-// Per-frame update of the four 0x18C-byte records at (u8 *)D_86416C00 + 0x7D0. Pass 1 classifies
+// Per-frame update of the four 0x18C-byte records at D_86416C00 + 0x7D0. Pass 1 classifies
 // each record's zone, feeds it controller input (pad buttons for human players, func_86403F5C
 // otherwise) and counts frames. Pass 2 moves the record, takes the angle from the zone offset
 // in D_86409628 as a 0..1 fraction, rotated by a quarter turn per child + 8, and on a goal
@@ -1804,7 +1804,7 @@ void func_86404D8C(void) {
 extern void func_86407290(f32, f32, f32, f32, f32, f32, s32); //@src/fragments/52/fragment52_285750.c
 
 // Averages the positions (+0x48/+0x4C/+0x50) of the four 0x18C-byte records from
-// (u8 *)D_86416C00 + 0x7D0 whose word +0xC has flag 0x10000, or of all four when none has it, and
+// D_86416C00 + 0x7D0 whose word +0xC has flag 0x10000, or of all four when none has it, and
 // passes func_86407290 two points offset from that average.
 void func_86405138(void) {
     f32 x;
@@ -1851,13 +1851,13 @@ void func_86405138(void) {
 
 // Sine and cosine tables indexed by a 16-bit angle >> 4, as in SINS/COSS. //@include/229E0.h
 
-// For each of the four 396-byte records from (u8 *)D_86416C00 + 0x7D0, updates the node scale at
+// For each of the four 396-byte records from D_86416C00 + 0x7D0, updates the node scale at
 // child + 0x18 (child = record + 0x20): while flag 0x20000 at +0xC is set, the scale grows by
 // 0.13 for the first 20 frames counted at +0x1C and then decays by 0.9; otherwise it decays by
 // 0.94. The position at +0x48/+0x50 advances by the direction at +0x10/+0x18 times the scale.
 // In the second pass, a record whose scale has dropped below 1 and whose flag 0x20000 is clear
 // sets flag 0x10000000 on the entry indexed by child + 0 in the 396-byte array at
-// (u8 *)D_86416C00 + 0xCDD0, sets its own flag 0x20000 (record 0 first calls func_86405138), and,
+// D_86416C00 + 0xCDD0, sets its own flag 0x20000 (record 0 first calls func_86405138), and,
 // unless flag 0x10000 is set, restarts the counter, points +0x10/+0x18 along the angle at +0x44
 // (cosine, negated sine) and clears the scale.
 void func_8640533C(void) {
@@ -1908,7 +1908,7 @@ void func_8640533C(void) {
     }
 }
 
-// For each of the four 0x18C-byte records from (u8 *)D_86416C00 + 0x7D0, decays the node scale at
+// For each of the four 0x18C-byte records from D_86416C00 + 0x7D0, decays the node scale at
 // +0x18 by 0.8 and advances +0x48 by +0x10 times that scale. Once the scale drops below 1 it
 // is cleared (record 0 first calls func_86407290 while it is still positive) and, when +0x64
 // is 1, the animation at +0x24 restarts at a random frame 0-15.
@@ -2072,7 +2072,7 @@ extern void func_86409240(s32);
 extern void func_86407330(f32, f32, f32, f32, f32, f32);
 extern void func_87F0CB58(void);
 
-// Field accesses (not `*(s32 *)((u8 *)D_86416C00 + n)`) make IDO split each displacement
+// Field accesses (not `*(s32 *)(D_86416C00 + n)`) make IDO split each displacement
 // at 0x7FFF (`addiu at, base, 0x7FFF`); the pointer-arithmetic spelling instead
 // materializes 0x8000 and adds it.
 
@@ -2080,7 +2080,7 @@ extern void func_87F0CB58(void);
 // before the run's first entry: 4 entries at 0x7D0, 24 at 0xE14, 80 at 0x3348.
 // The first two loops count with `i < n` (slti); the 80-entry loop counts with
 // `i != 80` (bne against a register holding 0x50), so the source compares differ.
-// unk_CDFC receives a pointer to (u8 *)D_86416C00 + 0xCB8C, unk_CEAC is cleared.
+// unk_CDFC receives a pointer to D_86416C00 + 0xCB8C, unk_CEAC is cleared.
 // func_86407330 takes six f32 parameters and stores them at D_86416C00+0x14..0x28
 // //@asm/us/nonmatchings/fragments/52/fragment52_285750/func_86407330.s
 

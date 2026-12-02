@@ -825,7 +825,7 @@ void func_86202574(void) {
     }
 }
 
-// For each node in the list at ((u8 *)D_8620E198) + 0x180, picks one of the four 12-byte D_8620DF60
+// For each node in the list at D_8620E198 + 0x180, picks one of the four 12-byte D_8620DF60
 // entries from the signs of the node's floats at +0x48 and +0x50 rotated by 45 degrees
 // (a quadrant test on what are likely the x and z coordinates).
 void func_862025E0(void) {
@@ -854,8 +854,8 @@ void func_862025E0(void) {
 
 // Fills word +0xC of records that func_862028F0 marks with 0x20000000. That function
 // stores 0x10000000 in the first word of a record when the record's bit is set in the byte
-// at +0x2182 of the object at ((u8 *)D_8620E198) + 0xF4, and 0x20000000 otherwise; this function
-// counts the four 24-byte records at ((u8 *)D_8620E198) + 0x73BBC that carry 0x20000000, selects a
+// at +0x2182 of the object at D_8620E198 + 0xF4, and 0x20000000 otherwise; this function
+// counts the four 24-byte records at D_8620E198 + 0x73BBC that carry 0x20000000, selects a
 // 16-byte table from D_862090A8..D_862090B4 by the byte at +0x2181 of the same object,
 // shuffles the table with 256 exchanges indexed by func_8003570C() % count, and then writes
 // table[count++] to word +0xC of each counted record in slot order.
@@ -924,9 +924,9 @@ void func_862026C8(void) {
 
 /* mkdraft:func_862028F0 begin */
 
-// Initializes the four 24-byte slots at ((u8 *)D_8620E198) + 0x73BBC. The word at slot +0x0 is
+// Initializes the four 24-byte slots at D_8620E198 + 0x73BBC. The word at slot +0x0 is
 // 0x10000000 when the slot's bit is set in the byte at +0x2182 of the object whose pointer
-// sits at ((u8 *)D_8620E198) + 0xF4, and 0x20000000 otherwise; func_862026C8 counts the slots that
+// sits at D_8620E198 + 0xF4, and 0x20000000 otherwise; func_862026C8 counts the slots that
 // carry the 0x20000000 bit. The signed halfword at slot +0x10 is copied from
 // D_86208F28 + 0x3C, and the byte at slot +0x16 starts as the slot's own index; the first
 // and last of those bytes are then exchanged, and when the byte at +0x60 is nonzero they
@@ -973,7 +973,7 @@ extern OSTime osGetTime(void);
 extern void func_87F026E8(void *, void *);
 extern void func_87F0C094(void *, f32, f32, f32, f32, s16, s16);
 // The 0x73BAC field is accessed through this padded struct rather than a raw
-// (u8 *)D_8620E198 + 0x73BAC sum: that keeps the 0x70000 part of the offset in
+// D_8620E198 + 0x73BAC sum: that keeps the 0x70000 part of the offset in
 // $at for each store instead of $s0 kept live across the calls (diff 215 without it).
 
 // Feeds the stage geometry lists into the renderer (0x80 models from +0x188,

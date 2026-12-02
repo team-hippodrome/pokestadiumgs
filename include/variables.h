@@ -51,11 +51,8 @@ extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 
-/* Core scene-graph object passed to GeoNode_CreateContainer (src/3FBE0.c) and func_8003F03C/func_86109F78/func_87F0252C; every use is address-only. */
+/* Core scene-graph object passed to GeoNode_CreateContainer (//@src/3FBE0.c) and func_8003F03C/func_86109F78/func_87F0252C; every use is address-only. */
 extern u8 D_80126420[];
-
-/* Scene buffer passed as the output buffer to func_87F0D48C in fragments 49/59 (decayed); fragment64 hands its address to GeoNode_CreateContainer/func_87F029EC. */
-extern u8 D_87F119C0[];
 
 // Shared display lists in the 906A0 data block, drawn with gSPDisplayList.
 extern Gfx D_80094D90[];
@@ -280,13 +277,13 @@ extern u8 D_80090A9C;
 extern u8 D_80090AAC[];
 extern u8 D_80090AB0[];
 extern u8 D_80090AB4;
-/* Audio-cue flags: D_80090BA8 set when a cue is pending (src/25B20.c), D_80090BAC the
-   cue counter (incremented in audio_cue_dispatch.c, reset in src/229E0.c). */
-extern u8 D_80090BA8;
-extern u8 D_80090BAC;
 extern s32 D_80090B5C;
 extern s32 D_80090B94;
 extern s32 D_80090B98;
+/* Audio-cue flags: D_80090BA8 set when a cue is pending (//@src/25B20.c), D_80090BAC the
+   cue counter (incremented in //@src/audio_cue_dispatch.c, reset in //@src/229E0.c). */
+extern u8 D_80090BA8;
+extern u8 D_80090BAC;
 extern u16 D_80091814[];
 extern f32 D_800918BC[4][2];
 extern f32 D_800918C0[4][2];
@@ -372,8 +369,8 @@ extern s32 D_8009DEB0;
 extern s32 D_8009DEC0;
 extern s32 D_8009DEDC[];
 extern u16 D_8009DEF0[];
-/* 16-byte scene config blocks (SceneConfig67B8C/68F90/69650 in src/67F00.h, 68F90.h,
-   69650.h) bitmask-tested as words in src/6AA80.c. */
+/* 16-byte scene config blocks (SceneConfig67B8C/68F90/69650 in //@src/67F00.h, //@src/68F90.h,
+   //@src/69650.h) bitmask-tested as words in //@src/6AA80.c. */
 extern s32 D_8009DF10;
 extern s32 D_8009DF20;
 extern s32 D_8009DF30;
@@ -473,7 +470,7 @@ extern u8 D_800CDA60[];
 extern u32 D_800CE040;
 extern s32 D_800CE048;
 extern s32 D_800CE04C;
-/* Color word written in src/62E0.c; fragment13 reads it and its neighbors D_800CE060/
+/* Color word written in //@src/62E0.c; fragment13 reads it and its neighbors D_800CE060/
    D_800CE070 through (u8 *)&D_800CE050 + offset (overlapping views of one block). */
 extern s32 D_800CE050;
 extern u8 D_800CE070[];
@@ -526,11 +523,11 @@ extern u8 D_800D2D1F;
 extern u8 D_800D2D80[];
 extern s16* D_8011BEA0;
 extern u8 D_8011C990[];
-/* Audio note pool (PoolNode in src/1A360.c), passed decayed to func_8001Bxxx and by
-   address to func_8001CB1C in src/10BB0.c. */
+/* Audio note pool (PoolNode in //@src/1A360.c), passed decayed to func_8001Bxxx and by
+   address to func_8001CB1C in //@src/10BB0.c. */
 extern u8 D_80121F04[];
-/* Sound-font table (struct SoundFont in src/14640.h) indexed in src/14640.c and cast
-   to ResourceCatalog * in src/1A360.c. */
+/* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/14640.c and cast
+   to ResourceCatalog * in //@src/1A360.c. */
 extern struct SoundFont *D_8011EA68;
 extern OSMesgQueue D_8011DE50;
 extern OSMesgQueue D_8011DFC0;
@@ -6122,7 +6119,6 @@ extern u8 D_82800000[];
 extern u8 D_87F0FB30[];
 extern s32 D_880068AC;
 
-extern s8 D_8800EF40;
 extern s16 D_8800EF58;
 extern u8 D_88A01B80[];
 extern u8 fragment10_ROM_START[];
@@ -6136,13 +6132,13 @@ extern OSMesgQueue D_800CE100;
 extern void *D_80128C64;
 extern u8 D_8011EBF0[];
 extern u32 D_800CD020[];
-/* Scheduler task handle from Sched_TryStartTask (src/57C0.c); the frame counter at +0x20
+/* Scheduler task handle from Sched_TryStartTask (//@src/57C0.c); the frame counter at +0x20
    is read through (u8 *) casts in fragment40/fragment41. */
 extern u32 D_800CDA34;
 extern u8 D_87F00000[];
 extern u8 D_82C00000[];
 /* Fragment-load target whose address is masked to derive the fragment id
-   (src/6DEC0.c, fragment22_14A2E0.c). */
+   (//@src/6DEC0.c, fragment22_14A2E0.c). */
 extern u8 D_88700000[];
 extern f32 D_80128C54[];
 extern u8 D_82900000[];

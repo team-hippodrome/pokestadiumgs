@@ -5,7 +5,7 @@
 #include "geo.h"
 
 /*
- * Entry of the update list run by func_87F0277C (//@src/fragments/64/fragment64_324FB0.c): for each
+ * Entry of the update list run by func_87F0277C (//@src/fragments/minigame_shared_library/fragment64_324FB0.c): for each
  * entry with bit 0 of unk_0C set it calls unk_08 and increments unk_1C. D_87F119DC is the entry being
  * updated; the update callbacks of fragments 49-64 read their entry through it. unk_20 points to
  * data owned by the entry's fragment. Layout from the accesses in those fragments; unlisted bytes
@@ -53,6 +53,10 @@ extern void *D_87F119D8;
 /* Byte buffer in fragment 64's overlay that fragments 47-61 pass to func_8003F03C/func_87F0252C
  * (every use is address-only). */
 extern u8 D_87F15B70[];
+
+/* Scene buffer passed as the output buffer to func_87F0D48C in fragments 49/59 (decayed);
+ * fragment64 hands its address to GeoNode_CreateContainer/func_87F029EC. */
+extern u8 D_87F119C0[];
 
 /* Accessed through D_87F11980 in fragment 64; fields are the offsets those accesses use. */
 typedef struct unk_D_87F11980 {

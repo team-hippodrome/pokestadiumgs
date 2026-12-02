@@ -85,7 +85,7 @@ void *func_8AB0F87C(void) {
     func_8004E308(D_8AB1725C, TextLabel_DrawCallback, D_8AB17260);
     func_8AB00B98(D_8AB1725C, -1);
     D_8AB11D00 = func_8AC06D8C(D_8AB17250, 0x6D657373);
-    *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= ~1;
+    *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
     func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
     func_8AB00B98(D_8AB11D00, -1);
     D_8AB17360 = func_8AC06D8C(D_8AB17250, 0x70696331);
@@ -136,7 +136,7 @@ void *func_8AB0F87C(void) {
     *(u16 *)((u8 *)ap + 2) &= ~1;
     ap = (void **)*bp;
     *(u16 *)((u8 *)ap + 2) &= 0xFFFD;
-    *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= ~1;
+    *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
     D_8AB12690 = 1;
     return D_8AB17250;
 }
@@ -295,7 +295,7 @@ s32 func_8AB10144(s32 arg0) {
     switch (arg0) {
     case 0:
         func_8004C8A0(D_8AB126A8, 256, 57, 652);
-        *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) |= 1;
+        *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AC06400(D_8AB17388, D_8AB17380);
         D_8AB17380->unk_02 |= 1;
         break;
@@ -366,7 +366,7 @@ s32 func_8AB103B0(s32 arg0) {
         func_8AB00BA4(0x10006, 0, 0);
         *counter = 0;
         if (D_8AB12694 > 0) {
-            *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) |= 1;
+            *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB12694 < 9) {
                 func_8004C8A0(D_8AB126A8, 256, 57, func_8AB023EC(9) + 377);
@@ -374,7 +374,7 @@ s32 func_8AB103B0(s32 arg0) {
                 func_8004C8A0(D_8AB126A8, 256, 57, 386);
             }
         } else {
-            *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= ~1;
+            *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
         }
         func_8AB04AE4();
         D_8AB1725C->unk_02 &= ~1;
@@ -410,12 +410,12 @@ s32 func_8AB104FC(s32 mode) {
                 *(u16 *)(D_8AB12678[i] + 2) |= 1;
             }
             D_8AB1725C->unk_02 |= 1;
-            *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) &= ~1;
+            *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
             func_8AB04AE4();
             func_8004C594(2, D_8AB12694);
             break;
         case 1:
-            func_8004C8A0(D_8AB17260, 256, *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 0x32));
+            func_8004C8A0(D_8AB17260, 256, *(u16 *)((u8 *)D_8AB11D00 + 0x30), *(u16 *)((u8 *)D_8AB11D00 + 0x32));
             // Walk D_8AB17442 characters (one byte for ASCII and '\n', two for a
             // high-bit lead byte) and cut the string after them.
             p = D_8AB17260;
@@ -672,7 +672,7 @@ s32 func_8AB10DE4(s32 arg0) {
     switch (arg0) {
     case 0:
         *counter = 0;
-        *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) |= 1;
+        *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
         func_8004C8A0(D_8AB126A8, 256, 57, 389);
         D_8AB1725C->unk_02 &= ~1;
@@ -708,7 +708,7 @@ s32 func_8AB10F14(s32 arg0) {
         } else {
             func_8004C8A0(D_8AB126A8, 256, 57, 17);
         }
-        *(u16 *)((u8 *)(u8 *)D_8AB11D00 + 2) |= 1;
+        *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_8AB04AE4();
         func_80021ED8(7);
         D_8AB17380->unk_02 |= 1;

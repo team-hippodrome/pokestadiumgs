@@ -2464,7 +2464,7 @@ extern u8 *D_841911E4;
 extern TrailPoolRecord D_8419F070[];
 /* Pointer table indexed as words in fragment79_3BFC40.c/393CA0.c. */
 extern void *D_841951FC[];
-/* 0x20x0x20 GfxImage handles from func_800071A4 (depth buffers attached in
+/* 32x32 GfxImage handles from func_800071A4 (depth buffers attached in
    fragment79_379E90.c). */
 extern u8 *D_84190414;
 extern u8 *D_84190418;

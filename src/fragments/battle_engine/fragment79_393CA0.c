@@ -1095,7 +1095,7 @@ void func_84126FA0(u8 arg0) {
 
 
 // Stores (arg0 & 1) << 4 | (arg1 & 0xF) into the first 0xFF byte of the
-// 12-byte table at (u8 *)D_841951F0 + 0x9C8. Declared s32 but has no return on the
+// 12-byte table at D_841951F0 + 0x9C8. Declared s32 but has no return on the
 // path that reaches the end; its caller discards the result.
 s32 func_841270D8(u8 arg0, u8 arg1)
 {
@@ -2967,7 +2967,7 @@ void BattleDamage_ApplySpecialFormula(void) {
         D_841951C2 = 1;
         break;
     default:
-        if ((D_841951BF == 49 || D_841951BF == 82) && ((((SpecialDamageBits *)*(void **)((u8 *)(u8 *)D_841951F0 + 2516))->fixed_damage) == 0)) {
+        if ((D_841951BF == 49 || D_841951BF == 82) && ((((SpecialDamageBits *)*(void **)((u8 *)D_841951F0 + 2516))->fixed_damage) == 0)) {
             D_841951C8 = 0;
             D_841951D2 = 1;
         } else {
@@ -3973,8 +3973,8 @@ extern void func_841366C4(u8, s16);
 extern void func_84135B40(u16);
 extern s32 func_84136124(u8, s16, u16, u8, u8);
 void BattleAnim_Table_84186004_016(void) {
-    (*(u8 *)((u8 *)(u8 *)D_841951F0 + 0x9C4)) = 1;
-    (*(u8 *)((u8 *)(u8 *)D_841951F0 + 0x9C5)) = 5;
+    (*(u8 *)((u8 *)D_841951F0 + 0x9C4)) = 1;
+    (*(u8 *)((u8 *)D_841951F0 + 0x9C5)) = 5;
     func_84136218(D_841951BC, 6);
     func_841366C4(D_841951BC, -1);
     func_84135B40(0x23);
@@ -3982,8 +3982,8 @@ void BattleAnim_Table_84186004_016(void) {
 }
 
 void BattleAnim_Table_84186004_017(void) {
-    (*(u8 *)((u8 *)(u8 *)D_841951F0 + 0x9C4)) = 2;
-    (*(u8 *)((u8 *)(u8 *)D_841951F0 + 0x9C5)) = 5;
+    (*(u8 *)((u8 *)D_841951F0 + 0x9C4)) = 2;
+    (*(u8 *)((u8 *)D_841951F0 + 0x9C5)) = 5;
     func_84136218(D_841951BC, 6);
     func_841366C4(D_841951BC, -1);
     func_84135B40(0x8A);
@@ -4359,7 +4359,7 @@ void BattleAnim_Table_84186004_062(void) {
 }
 
 void BattleAnim_Table_84186004_063(void) {
-    u8 value = *(u8 *)((u8 *)(u8 *)D_841951F0 + 0x9C4);
+    u8 value = *(u8 *)((u8 *)D_841951F0 + 0x9C4);
     if (value != 1) {
         if (value == 2) {
             D_841951C4 = 0x80;
@@ -5754,14 +5754,14 @@ void func_841341D8(void) {
 void func_8413425C(void) {
     u8 i;
 
-    Battle_SeedRandomByteBuffer(**(void ***)((u8 *)(u8 *)D_841951F0 + 0x9D8));
+    Battle_SeedRandomByteBuffer(**(void ***)((u8 *)D_841951F0 + 0x9D8));
     func_841341D8();
     D_841951F0->unk_9C7 = 1;
     D_841951F0->unk_9C4 = 0;
     D_841951F0->unk_9C5 = 0;
     D_841951F0->unk_9C6 = 0;
     // Mark every slot of the 12-byte table filled by func_841270D8 as empty (0xFF).
-    HAL_Memset((u8 *)(u8 *)D_841951F0 + 0x9C8, 0xFF, 12);
+    HAL_Memset((u8 *)D_841951F0 + 0x9C8, 0xFF, 12);
     for (i = 0; i < 2; i++) {
         func_84134170(i);
         func_84126994(i);

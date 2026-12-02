@@ -138,7 +138,7 @@ extern void func_87F0CB68(void);
 #define HALF_ROUND(x) (((x) > 0.0f) ? 0.5f : -0.5f)
 // The five eased tiles start at state + 0xC and are 0x20 bytes (8 floats)
 // apart, so float 3 of row n is tile n's x and float 4 its y. Entry i of the
-// 0x5C-byte table at (u8 *)D_86416C00 + 0xCBA0 picks the tile for slot i.
+// 0x5C-byte table at D_86416C00 + 0xCBA0 picks the tile for slot i.
 #define SLOT_TILE(i) ((f32 (*)[8])state)[*(s32 *)((u8 *)D_86416C00 + 0x8000 + (i) * 0x5C + 0x4BA0)]
 
 // Draws the menu's frame and its four slots. While the menu node's counter at
