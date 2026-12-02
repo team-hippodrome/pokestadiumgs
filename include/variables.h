@@ -51,7 +51,7 @@ extern Gfx *D_800D0510;
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 
-/* Core scene-graph object passed to GeoNode_CreateContainer (src/3FBE0.c) and func_8003F03C/func_86109F78/func_87F0252C; every use is address-only. */
+/* Core scene-graph object passed to GeoNode_CreateContainer (//@src/3FBE0.c) and func_8003F03C/func_86109F78/func_87F0252C; every use is address-only. */
 extern u8 D_80126420[];
 
 // Shared display lists in the 906A0 data block, drawn with gSPDisplayList.

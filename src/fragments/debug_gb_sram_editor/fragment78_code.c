@@ -181,7 +181,7 @@ s32 func_8F900690(void) {
             break;
         }
     }
-    buttons = *(u16 *)((u8 *)(u32)(u8 *)D_80087200 + 8);
+    buttons = *(u16 *)((u8 *)(u32)D_80087200 + 8);
     if (buttons & 0x8000) {
         value = 0;
         for (index = state->numeric.last; index >= 0; index--) {

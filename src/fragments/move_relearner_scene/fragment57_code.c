@@ -1,17 +1,13 @@
 #include <ultra64.h>
-// D_800D0510 and D_80094908 are declared here before global.h and geo.h on purpose: when the first
-// declaration of either is in a header, IDO places func_83303640's function-scope static D_8330ABFC
-// after D_8330AC00 instead of before it.
+// Declared here before global.h and geo.h on purpose: when the first declaration of any of these
+// symbols is in a header, IDO places func_83303640's function-scope static D_8330ABFC after
+// D_8330AC00 instead of before it.
 extern Gfx *D_800D0510;
 extern Gfx D_80094E38[], D_80094EC0[], D_80094F50[];
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-// These shared symbols are declared here, before global.h and geo.h, on purpose: when the first
-// declaration of one of them is in a header, IDO places func_83303640's function-scope static
-// D_8330ABFC after D_8330AC00 instead of before it.
 #include "global.h"
-// Declared here before geo.h on purpose: with the first declaration of D_80094908 in a header,
-// IDO places func_83303640's function-scope static D_8330ABFC after D_8330AC00 instead of before it.
+// Same reason as above (must precede geo.h).
 extern struct S1_unk_D_86002F34_00C *D_80094908;
 #include "geo.h"
 #include "color_adjustment.h"

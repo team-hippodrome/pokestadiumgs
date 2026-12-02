@@ -4718,7 +4718,7 @@ void func_8690CA50(void) {
 
 // Copies a camera pose from the D_86919D00 table into the object
 // D_87F119DC points at: three floats to offsets 0x48/0x4C/0x50 and a
-// halfword to 0x44. The selector is the word at ((u8 *)D_87F119DC) + 0x20; cases
+// halfword to 0x44. The selector is the word at D_87F119DC + 0x20; cases
 // 0..11 pick source triples at offsets 0xAC, 0xBC, 0xCC, 0x214, 0x224,
 // 0x234, 0x37C, 0x38C, 0x39C, 0x4E4, 0x4F4 and 0x504, and halfwords at
 // 0x20 (cases 0..2), 0x188 (cases 3..5), 0x2F0 (cases 6..8) and 0x458

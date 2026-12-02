@@ -1,7 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "geo.h"
-// ControllerState (include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
+// ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
 extern u16 *D_80087200;
 
 
@@ -25,7 +25,7 @@ void func_8410A608(void) {
     func_8410580C(2, D_84190428, 0);
 }
 
-// ControllerState (include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
+// ControllerState (//@include/controller.h) read as halfwords: [3] buttonsHeld, [4] buttonsPressed.
 
 void func_8410A6A4(void) {
 
