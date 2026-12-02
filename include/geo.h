@@ -509,7 +509,7 @@ struct S1_unk_D_800ABE00_cmd23 {
     /* 0x01 */ u8 colorOverrideFlag; // Geo_NodeShadowTexture: ==1 forces the shadow color to opaque white
     /* 0x02 */ s16 eventFrame; // ModelAnim_GetEventAtFrame's frame arg
     /* 0x04 */ Gfx* displayList;
-    /* 0x07 */ s16 textureIndex1; // indexes D_8006F0A0's first texture array when >= 0
+    /* 0x08 */ s16 textureIndex1; // indexes D_8006F0A0's first texture array when >= 0
     /* 0x0A */ s16 textureIndex2; // indexes D_8006F0A0's second texture array when >= 0
     /* 0x0C */ u8 r;
     /* 0x0D */ u8 g;
@@ -627,7 +627,7 @@ extern u16 D_80094904; // frame counter, advanced by GeoRender_AdvanceFrameCount
 extern S1_unk_D_86002F34_00C *D_80094908; // camera node: func_8003A4CC
 extern s32 D_8009490C; // Geo_NodeType3Pass
 extern S1_unk_D_86002F34_alt1 *D_80094910; // Geo_NodeModelRoot
-extern S1_unk_D_86002F34_00C *D_80094914; // Geo_NodeModelPartRoot
+extern S1_GraphNode *D_80094914; // Geo_NodeModelPartRoot
 extern void *D_80094918;
 extern S1_unk_D_86002F58_004_000 *D_8009491C; // display object: Geo_NodeModelPart
 extern unk_func_800384C0 *D_80094920; // node of type 0x0E: func_8003B350

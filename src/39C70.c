@@ -409,7 +409,7 @@ void Geo_NodeModelPartRoot(void *root) {
     void *node;
     node = root;
     if (D_80094914 == NULL && ((S1_GraphNode *)node)->unk_0C != NULL) {
-        D_80094914 = (S1_unk_D_86002F34_00C *)node;
+        D_80094914 = (S1_GraphNode *)node;
         GeoRender_InitMaterialState(((S1_GraphNode *)node)->unk_02 & 7, D_80094900);
         Geo_ProcessNodeChildren(root);
         GeoRender_FlushMaterialSlots();

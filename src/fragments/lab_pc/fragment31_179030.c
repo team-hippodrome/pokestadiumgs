@@ -493,9 +493,6 @@ void func_88207D14(u8 *arg0) {
 /* mkdraft:func_88207D80 begin */
 // func_88207D80 -- matched, ROM-gated (build/pokestadiumgs-us.z64: OK,
 // md5 1561c75d11cedf356a8ddb1a4a5f9d5d) on gs-night-4, 2026-10-30.
-// D_882346F8 is already declared as `` at the top of
-// src/fragments/31/fragment31_179030.c; it is repeated here so this file
-// stands alone.
 extern s32 D_880068B4;
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
