@@ -225,7 +225,7 @@ s32 func_82100AEC(s32 a, void *p) {
     if (a == 1 && *(u8 *)p == 4) {
         *(s16 *)((u8 *)p + 0x30) = 0x1c;
         *(s16 *)((u8 *)p + 0x32) =
-            *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x14);
+            *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x14);
     }
     return 0;
 }
@@ -234,7 +234,7 @@ s32 func_82100B2C(s32 a, void *p) {
     if (a == 1 && *(u8 *)p == 4) {
         *(s16 *)((u8 *)p + 0x30) = 0x1c;
         *(s16 *)((u8 *)p + 0x32) =
-            *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x10);
+            *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x10);
     }
     return 0;
 }
@@ -244,12 +244,12 @@ extern s32 func_80049148(u16, s32, s32, void *);
 s32 func_82100B6C(s32 arg0, void *arg1) {
     if (arg0 == 1) {
         if (*(u8 *)arg1 == 4) {
-            s32 value = func_8004C874(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 8) + 0x10));
+            s32 value = func_8004C874(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x10));
             *(s16 *)((u8 *)arg1 + 0xC) =
                 *(s32 *)((u8 *)arg1 + 0x20) +
                 func_80049148(*(u16 *)((u8 *)arg1 + 0x24), 0, value, arg1) + 0x1A;
         }
-        return func_82100514(arg0, arg1, *(void **)((u8 *)*(void **)((u8 *)D_8210418C + 4) + 4));
+        return func_82100514(arg0, arg1, *(void **)((u8 *)D_8210418C->unk_04 + 4));
     }
     return 0;
 }

@@ -57,14 +57,14 @@ void func_87E044B8(void) {
 
     node = ((u8 *)D_87F119DC->unk_20);
     if ((*(s32 *)D_87E1EB80 == 2) &&
-        (*(s32 *)((u8 *)D_87E1EB80 + 4) == *(s32 *)node) &&
+        (D_87E1EB80->unk_04 == *(s32 *)node) &&
         (*(s32 *)(node + 0x90) == 0)) {
         func_87F0B2F4(node + 0xC, (u8 *)D_87F119DC + 0x42, 100.0f, 0.0f, 0.0f, 10,
                       0x10000);
     }
     func_87F0B4AC(node + 0xC, (u8 *)D_87F119DC + 0x48, (u8 *)D_87F119DC + 0x54,
                   (u8 *)D_87F119DC + 0x42);
-    if (*(s32 *)((u8 *)D_87E1EB80 + 4) == *(s32 *)node) {
+    if (D_87E1EB80->unk_04 == *(s32 *)node) {
         if (*(u8 *)((u8 *)D_87F119DC + 0x60) < 0xE6) {
             *(u8 *)((u8 *)D_87F119DC + 0x60) = *(u8 *)((u8 *)D_87F119DC + 0x60) + 0x19;
         } else {

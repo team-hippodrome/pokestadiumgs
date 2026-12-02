@@ -659,7 +659,7 @@ void func_86506E78(s32 arg0, s32 arg1) {
 
     first_digit = -1;
     divisor = 100;
-    if (*(u8 *)((u8 *)D_8650DB10 + 0x2180) != 4) {
+    if (D_8650DB10->unk_2180 != 4) {
         gDPSetPrimColor(D_800D0510++, 0, 0, D_8650C680[arg0].prim_r, D_8650C680[arg0].prim_g,
                         D_8650C680[arg0].prim_b, D_8650C680[arg0].prim_a);
         gDPSetEnvColor(D_800D0510++, D_8650C680[arg0].env_r, D_8650C680[arg0].env_g,
@@ -965,7 +965,7 @@ void Fragment53_DrawSceneFrame(void) {
         case 0:
         case 4:
         case 5:
-            if (*(u8 *)((u8 *)D_8650DB10 + 0x2180) != 4) {
+            if (D_8650DB10->unk_2180 != 4) {
                 func_87F07FE8(&D_8650DAD8);
             }
             break;
@@ -985,7 +985,7 @@ void Fragment53_DrawSceneFrame(void) {
             func_87F022F0();
             break;
     }
-    if (*(u8 *)((u8 *)D_8650DB10 + 0x2180) == 4) {
+    if (D_8650DB10->unk_2180 == 4) {
         func_87F0C88C(D_8650DA60);
     }
     func_80008648();
@@ -1134,7 +1134,7 @@ void func_86508A14(void) {
 
 void func_86508ABC(void) {
     if (StageContext_GetFadeMode() == 0) {
-        if ((*(u8 *)((u8 *)(D_8650DB10) + (0x2180))) == 4) {
+        if ((D_8650DB10->unk_2180) == 4) {
             StageFade_StartFromOpaque(0x14);
             func_87F00688();
             D_8650C5EC = 6;
@@ -1735,7 +1735,7 @@ s32 func_86509E54(s32 arg0) {
     // FAKE: returning through a u32 local reproduces the original's return-value registers.
     u32 state;
 
-    if ((((u8 *)D_8650DB10)[0x2180] == 4) && (func_87F0C6F4(D_8650DA60) != 0)) {
+    if ((D_8650DB10->unk_2180 == 4) && (func_87F0C6F4(D_8650DA60) != 0)) {
         D_8650C5EC = 3;
         D_8650C638 = 3;
     }
@@ -1760,7 +1760,7 @@ s32 func_86509E54(s32 arg0) {
             func_81900214(*(s32 *)D_865118F8);
             func_86509318();
             if (Fragment64_UpdateBounceAndConfirm(D_8650DA70) != 0) {
-                if (((u8 *)D_8650DB10)[0x2180] == 1) {
+                if (D_8650DB10->unk_2180 == 1) {
                     StageContext_SetClearColor(0xFFFF);
                     StageFade_StartFromTransparent(10);
                     D_8650C638 = 2;
@@ -1886,7 +1886,7 @@ void Fragment53_RunSceneTransition(void) {
     s32 result;
 
     func_800086A4(2);
-    if (*(u8 *)((u8 *)D_8650DB10 + 0x2180) == 4) {
+    if (D_8650DB10->unk_2180 == 4) {
         secondary = (u8 *)D_8650E6C0; model = (u8 *)D_8650E120;
         resource = D_8650DB28; state = D_86511698; do {
             func_8003F1DC(secondary);
@@ -1937,7 +1937,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
         D_8650C508 = 1.2f;
     }
     D_8650DB10 = context;
-    if (*(u8 *)((u8 *)D_8650DB10 + 0x2180) == 4) {
+    if (D_8650DB10->unk_2180 == 4) {
         func_80027EE0(0xFFF);
     }
     main_pool_push_state(0x4D523031);

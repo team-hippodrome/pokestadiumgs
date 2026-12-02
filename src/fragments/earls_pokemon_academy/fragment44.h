@@ -622,9 +622,6 @@ extern u8 D_8AF2D758[];
 extern u8 D_8AF2D8E8[];
 extern s16 D_8AF2E898;
 extern s16 D_8AF2E89A;
-extern void *D_8AF2E8A4;
-extern void *D_8AF2E8A8;
-extern void *D_8AF2E8AC;
 extern s16 D_8AF2ECF8;
 extern s16 D_8AF2ECFA;
 extern s16 D_8AF2ECFC;
@@ -651,5 +648,750 @@ extern s16 D_8AF3A082;
 extern u8 *D_8AF3A124;
 extern u8 *D_8AF3A198;
 extern void *D_8AF3A664;
+
+/* Accessed through D_8AF37718 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37718 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF37718;
+extern unk_D_8AF37718 *D_8AF37718;
+
+/* Accessed through D_8AF2CAE4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CAE4 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF2CAE4;
+extern unk_D_8AF2CAE4 *D_8AF2CAE4;
+
+/* Accessed through D_8AF300B8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300B8 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF300B8;
+extern unk_D_8AF300B8 *D_8AF300B8;
+
+/* Accessed through D_8AF31184 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF31184 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+} unk_D_8AF31184;
+extern unk_D_8AF31184 *D_8AF31184;
+
+/* Accessed through D_8AF3118C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3118C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF3118C;
+extern unk_D_8AF3118C *D_8AF3118C;
+
+/* Accessed through D_8AF35198 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF35198 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF35198;
+extern unk_D_8AF35198 *D_8AF35198;
+
+/* Accessed through D_8AF2BF44 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2BF44 {
+    /* 0x00 */ char unk_00[0xC];
+    /* 0x0C */ s32 unk_0C;
+    /* 0x10 */ s32 unk_10;
+    /* 0x14 */ char unk_14[0x4];
+    /* 0x18 */ s32 unk_18;
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ char unk_20[0x8];
+    /* 0x28 */ s32 unk_28;
+    /* 0x2C */ s32 unk_2C;
+} unk_D_8AF2BF44;
+extern unk_D_8AF2BF44 *D_8AF2BF44;
+
+/* Accessed through D_8AF37244 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37244 {
+    /* 0x00 */ char unk_00[0xA];
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AF37244;
+extern unk_D_8AF37244 *D_8AF37244;
+
+/* Accessed through D_8AF31188 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF31188 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF31188;
+extern unk_D_8AF31188 *D_8AF31188;
+
+/* Accessed through D_8AF30134 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF30134 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF30134;
+extern unk_D_8AF30134 *D_8AF30134;
+
+/* Accessed through D_8AF3013C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3013C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF3013C;
+extern unk_D_8AF3013C *D_8AF3013C;
+
+/* Accessed through D_8AF30144 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF30144 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF30144;
+extern unk_D_8AF30144 *D_8AF30144;
+
+/* Accessed through D_8AF3014C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3014C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF3014C;
+extern unk_D_8AF3014C *D_8AF3014C;
+
+/* Accessed through D_8AF3771C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3771C {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF3771C;
+extern unk_D_8AF3771C *D_8AF3771C;
+
+/* Accessed through D_8AF37720 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37720 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF37720;
+extern unk_D_8AF37720 *D_8AF37720;
+
+/* Accessed through D_8AF34FC8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FC8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FC8;
+extern unk_D_8AF34FC8 *D_8AF34FC8;
+
+/* Accessed through D_8AF34FCC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FCC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FCC;
+extern unk_D_8AF34FCC *D_8AF34FCC;
+
+/* Accessed through D_8AF34FC0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FC0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FC0;
+extern unk_D_8AF34FC0 *D_8AF34FC0;
+
+/* Accessed through D_8AF34FC4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FC4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FC4;
+extern unk_D_8AF34FC4 *D_8AF34FC4;
+
+/* Accessed through D_8AF35194 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF35194 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF35194;
+extern unk_D_8AF35194 *D_8AF35194;
+
+/* Accessed through D_8AF35184 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF35184 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF35184;
+extern unk_D_8AF35184 *D_8AF35184;
+
+/* Accessed through D_8AF2CAE8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CAE8 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF2CAE8;
+extern unk_D_8AF2CAE8 *D_8AF2CAE8;
+
+/* Accessed through D_8AF300BC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300BC {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF300BC;
+extern unk_D_8AF300BC *D_8AF300BC;
+
+/* Accessed through D_8AF300C0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300C0 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF300C0;
+extern unk_D_8AF300C0 *D_8AF300C0;
+
+/* Accessed through D_8AF32E14 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF32E14 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF32E14;
+extern unk_D_8AF32E14 *D_8AF32E14;
+
+/* Accessed through D_8AF2BF50 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2BF50 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2BF50;
+extern unk_D_8AF2BF50 *D_8AF2BF50;
+
+/* Accessed through D_8AF2BF54 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2BF54 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2BF54;
+extern unk_D_8AF2BF54 *D_8AF2BF54;
+
+/* Accessed through D_8AF27150 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF27150 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ s16 unk_40;
+} unk_D_8AF27150;
+extern unk_D_8AF27150 *D_8AF27150;
+
+/* Accessed through D_8AF351A0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF351A0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF351A0;
+extern unk_D_8AF351A0 *D_8AF351A0;
+
+/* Accessed through D_8AF2CB48 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CB48 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2CB48;
+extern unk_D_8AF2CB48 *D_8AF2CB48;
+
+/* Accessed through D_8AF2CB50 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CB50 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2CB50;
+extern unk_D_8AF2CB50 *D_8AF2CB50;
+
+/* Accessed through D_8AF31190 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF31190 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF31190;
+extern unk_D_8AF31190 *D_8AF31190;
+
+/* Accessed through D_8AF2E8A4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2E8A4 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AF2E8A4;
+extern unk_D_8AF2E8A4 *D_8AF2E8A4;
+
+/* Accessed through D_8AF2D3C4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2D3C4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2D3C4;
+extern unk_D_8AF2D3C4 *D_8AF2D3C4;
+
+/* Accessed through D_8AF2D3C8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2D3C8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2D3C8;
+extern unk_D_8AF2D3C8 *D_8AF2D3C8;
+
+/* Accessed through D_8AF35020 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF35020 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF35020;
+extern unk_D_8AF35020 *D_8AF35020;
+
+/* Accessed through D_8AF35028 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF35028 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF35028;
+extern unk_D_8AF35028 *D_8AF35028;
+
+/* Accessed through D_8AF3518C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3518C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF3518C;
+extern unk_D_8AF3518C *D_8AF3518C;
+
+/* Accessed through D_8AF35190 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF35190 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF35190;
+extern unk_D_8AF35190 *D_8AF35190;
+
+/* Accessed through D_8AF3519C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3519C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF3519C;
+extern unk_D_8AF3519C *D_8AF3519C;
+
+/* Accessed through D_8AF31180 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF31180 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF31180;
+extern unk_D_8AF31180 *D_8AF31180;
+
+/* Accessed through D_8AF32E10 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF32E10 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x2C];
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF32E10;
+extern unk_D_8AF32E10 *D_8AF32E10;
+
+/* Accessed through D_8AF3375C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3375C {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+    /* 0x04 */ char unk_04[0x20];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+} unk_D_8AF3375C;
+extern unk_D_8AF3375C *D_8AF3375C;
+
+/* Accessed through D_8AF2BF68 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2BF68 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2BF68;
+extern unk_D_8AF2BF68 *D_8AF2BF68;
+
+/* Accessed through D_8AF2E8C4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2E8C4 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF2E8C4;
+extern unk_D_8AF2E8C4 *D_8AF2E8C4;
+
+/* Accessed through D_8AF342E8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF342E8 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+} unk_D_8AF342E8;
+extern unk_D_8AF342E8 *D_8AF342E8;
+
+/* Accessed through D_8AF337E4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF337E4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF337E4;
+extern unk_D_8AF337E4 *D_8AF337E4;
+
+/* Accessed through D_8AF32E0C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF32E0C {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF32E0C;
+extern unk_D_8AF32E0C *D_8AF32E0C;
+
+/* Accessed through D_8AF33754 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF33754 {
+    /* 0x00 */ char unk_00[0x24];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+} unk_D_8AF33754;
+extern unk_D_8AF33754 *D_8AF33754;
+
+/* Accessed through D_8AF33758 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF33758 {
+    /* 0x00 */ char unk_00[0x24];
+    /* 0x24 */ s16 unk_24;
+    /* 0x26 */ s16 unk_26;
+} unk_D_8AF33758;
+extern unk_D_8AF33758 *D_8AF33758;
+
+/* Accessed through D_8AF32E08 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF32E08 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AF32E08;
+extern unk_D_8AF32E08 *D_8AF32E08;
+
+/* Accessed through D_8AF2E88C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2E88C {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF2E88C;
+extern unk_D_8AF2E88C *D_8AF2E88C;
+
+/* Accessed through D_8AF2E890 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2E890 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF2E890;
+extern unk_D_8AF2E890 *D_8AF2E890;
+
+/* Accessed through D_8AF2E8CC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2E8CC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF2E8CC;
+extern unk_D_8AF2E8CC *D_8AF2E8CC;
+
+/* Accessed through D_8AF2E8A8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2E8A8 {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AF2E8A8;
+extern unk_D_8AF2E8A8 *D_8AF2E8A8;
+
+/* Accessed through D_8AF2E8AC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2E8AC {
+    /* 0x00 */ char unk_00[0x8];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+} unk_D_8AF2E8AC;
+extern unk_D_8AF2E8AC *D_8AF2E8AC;
+
+/* Accessed through D_8AF377BC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF377BC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF377BC;
+extern unk_D_8AF377BC *D_8AF377BC;
+
+/* Accessed through D_8AF377C4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF377C4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF377C4;
+extern unk_D_8AF377C4 *D_8AF377C4;
+
+/* Accessed through D_8AF377CC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF377CC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF377CC;
+extern unk_D_8AF377CC *D_8AF377CC;
+
+/* Accessed through D_8AF37790 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37790 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF37790;
+extern unk_D_8AF37790 *D_8AF37790;
+
+/* Accessed through D_8AF37708 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37708 {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF37708;
+extern unk_D_8AF37708 *D_8AF37708;
+
+/* Accessed through D_8AF3770C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3770C {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF3770C;
+extern unk_D_8AF3770C *D_8AF3770C;
+
+/* Accessed through D_8AF37710 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37710 {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF37710;
+extern unk_D_8AF37710 *D_8AF37710;
+
+/* Accessed through D_8AF37714 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37714 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF37714;
+extern unk_D_8AF37714 *D_8AF37714;
+
+/* Accessed through D_8AF34FE0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FE0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FE0;
+extern unk_D_8AF34FE0 *D_8AF34FE0;
+
+/* Accessed through D_8AF34FD0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FD0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FD0;
+extern unk_D_8AF34FD0 *D_8AF34FD0;
+
+/* Accessed through D_8AF34FE4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FE4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FE4;
+extern unk_D_8AF34FE4 *D_8AF34FE4;
+
+/* Accessed through D_8AF34FD4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FD4 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FD4;
+extern unk_D_8AF34FD4 *D_8AF34FD4;
+
+/* Accessed through D_8AF34FE8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FE8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FE8;
+extern unk_D_8AF34FE8 *D_8AF34FE8;
+
+/* Accessed through D_8AF34FD8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FD8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FD8;
+extern unk_D_8AF34FD8 *D_8AF34FD8;
+
+/* Accessed through D_8AF34FEC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FEC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FEC;
+extern unk_D_8AF34FEC *D_8AF34FEC;
+
+/* Accessed through D_8AF34FDC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FDC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF34FDC;
+extern unk_D_8AF34FDC *D_8AF34FDC;
+
+/* Accessed through D_8AF34FF0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF34FF0 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF34FF0;
+extern unk_D_8AF34FF0 *D_8AF34FF0;
+
+/* Accessed through D_8AF340B4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF340B4 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF340B4;
+extern unk_D_8AF340B4 *D_8AF340B4;
+
+/* Accessed through D_8AF340B8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF340B8 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF340B8;
+extern unk_D_8AF340B8 *D_8AF340B8;
+
+/* Accessed through D_8AF342EC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF342EC {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF342EC;
+extern unk_D_8AF342EC *D_8AF342EC;
+
+/* Accessed through D_8AF342E4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF342E4 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF342E4;
+extern unk_D_8AF342E4 *D_8AF342E4;
+
+/* Accessed through D_8AF3517C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3517C {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF3517C;
+extern unk_D_8AF3517C *D_8AF3517C;
+
+/* Accessed through D_8AF37274 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF37274 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF37274;
+extern unk_D_8AF37274 *D_8AF37274;
+
+/* Accessed through D_8AF2CB58 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CB58 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF2CB58;
+extern unk_D_8AF2CB58 *D_8AF2CB58;
+
+/* Accessed through D_8AF2CAD8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CAD8 {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF2CAD8;
+extern unk_D_8AF2CAD8 *D_8AF2CAD8;
+
+/* Accessed through D_8AF2CADC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CADC {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF2CADC;
+extern unk_D_8AF2CADC *D_8AF2CADC;
+
+/* Accessed through D_8AF2CAE0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF2CAE0 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF2CAE0;
+extern unk_D_8AF2CAE0 *D_8AF2CAE0;
+
+/* Accessed through D_8AF300C8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300C8 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF300C8;
+extern unk_D_8AF300C8 *D_8AF300C8;
+
+/* Accessed through D_8AF300CC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300CC {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF300CC;
+extern unk_D_8AF300CC *D_8AF300CC;
+
+/* Accessed through D_8AF300D0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300D0 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF300D0;
+extern unk_D_8AF300D0 *D_8AF300D0;
+
+/* Accessed through D_8AF30114 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF30114 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF30114;
+extern unk_D_8AF30114 *D_8AF30114;
+
+/* Accessed through D_8AF300A8 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300A8 {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF300A8;
+extern unk_D_8AF300A8 *D_8AF300A8;
+
+/* Accessed through D_8AF300AC in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300AC {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF300AC;
+extern unk_D_8AF300AC *D_8AF300AC;
+
+/* Accessed through D_8AF300B0 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300B0 {
+    /* 0x00 */ char unk_00[0x48];
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+} unk_D_8AF300B0;
+extern unk_D_8AF300B0 *D_8AF300B0;
+
+/* Accessed through D_8AF300B4 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF300B4 {
+    /* 0x00 */ char unk_00[0x40];
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+} unk_D_8AF300B4;
+extern unk_D_8AF300B4 *D_8AF300B4;
+
+/* Accessed through D_8AF31178 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF31178 {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF31178;
+extern unk_D_8AF31178 *D_8AF31178;
+
+/* Accessed through D_8AF3117C in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3117C {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ s16 unk_30;
+    /* 0x32 */ s16 unk_32;
+} unk_D_8AF3117C;
+extern unk_D_8AF3117C *D_8AF3117C;
+
+/* Accessed through D_8AF31194 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF31194 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF31194;
+extern unk_D_8AF31194 *D_8AF31194;
+
+/* Accessed through D_8AF3A154 in fragment earls_pokemon_academy; fields are the offsets those accesses use. */
+typedef struct unk_D_8AF3A154 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ u16 unk_02;
+} unk_D_8AF3A154;
+extern unk_D_8AF3A154 *D_8AF3A154;
 
 #endif // _FRAGMENT44_H_

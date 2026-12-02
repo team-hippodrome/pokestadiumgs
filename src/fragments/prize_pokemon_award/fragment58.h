@@ -108,4 +108,13 @@ s32 func_83402FE8(s32 arg0);
 extern Fragment58State188 D_83404188;
 extern Fragment58NodePair D_83404848;
 
+/* Accessed through D_83404164 in fragment prize_pokemon_award; fields are the offsets those accesses use. */
+typedef struct unk_D_83404164 {
+    /* 0x00 */ char unk_00[0x2D4];
+    /* 0x2D4 */ void *unk_2D4;
+    /* 0x2D8 */ char unk_2D8[0x380];
+    /* 0x658 */ s16 unk_658;
+} unk_D_83404164;
+extern unk_D_83404164 *D_83404164;
+
 #endif // _FRAGMENT58_H_

@@ -129,6 +129,23 @@ extern u8 D_86B13A68;
 extern S1_unk_D_86002F58_004_000 D_86B16DA0[];
 extern S1_unk_D_86002F58_004_000 D_86B17340[];
 extern u8 D_86B17F30;
-extern u8 *D_86B181C0;
+
+/* Accessed through D_86B181C0 in fragment eevee_game; fields are the offsets those accesses use. */
+typedef struct unk_D_86B181C0 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ void *unk_0C;
+    /* 0x10 */ char unk_10[0x8];
+    /* 0x18 */ s32 unk_18;
+} unk_D_86B181C0;
+extern unk_D_86B181C0 *D_86B181C0;
+
+/* Accessed through D_86B1817C in fragment eevee_game; fields are the offsets those accesses use. */
+typedef struct unk_D_86B1817C {
+    /* 0x00 */ u16 unk_00;
+    /* 0x02 */ u16 unk_02;
+} unk_D_86B1817C;
+extern unk_D_86B1817C *D_86B1817C;
 
 #endif // _FRAGMENT61_H_

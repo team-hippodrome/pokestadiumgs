@@ -193,4 +193,13 @@ extern Row86706A30 D_867111E4[];
 extern Row86706A30 D_86711760[4][60];
 extern State86703DF4 D_86728408[];
 
+/* Accessed through D_8670FEB0 in fragment togepi_game; fields are the offsets those accesses use. */
+typedef struct unk_D_8670FEB0 {
+    /* 0x00 */ char unk_00[0x2180];
+    /* 0x2180 */ u8 unk_2180;
+    /* 0x2181 */ s8 unk_2181;
+    /* 0x2182 */ u8 unk_2182;
+} unk_D_8670FEB0;
+extern unk_D_8670FEB0 *D_8670FEB0;
+
 #endif // _FRAGMENT55_H_

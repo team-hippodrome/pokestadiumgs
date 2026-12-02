@@ -93,4 +93,53 @@ s32 func_88902CF0(void *arg0, u8 *arg1, s8 arg2);
 s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot);
 void LabPC_OpenMessageDialog(s8 *title,s16 x,s16 y,s32 style,u8 red,u8 green,u8 blue,u8 delay,u8 kind,s32 *done,s32 *cancel,s32 *extra,void (*callback)(void));
 
+/* Accessed through D_88904190 in fragment lab_widget_tree; fields are the offsets those accesses use, size from its allocation. */
+typedef struct unk_D_88904190 {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ char unk_08[0x3C];
+    /* 0x44 */ s32 unk_44;
+    /* 0x48 */ void *unk_48;
+    /* 0x4C */ char unk_4C[0x10];
+    /* 0x5C */ s32 unk_5C;
+    /* 0x60 */ void *unk_60;
+    /* 0x64 */ void *unk_64;
+    /* 0x68 */ void *unk_68;
+    /* 0x6C */ char unk_6C[0xAE];
+    /* 0x11A */ s8 unk_11A;
+    /* 0x11B */ char unk_11B[0x1];
+    /* 0x11C */ s32 unk_11C;
+    /* 0x120 */ s32 unk_120;
+    /* 0x124 */ s32 unk_124;
+    /* 0x128 */ u8 unk_128;
+    /* 0x129 */ u8 unk_129;
+    /* 0x12A */ u8 unk_12A;
+    /* 0x12B */ u8 unk_12B;
+    /* 0x12C */ u8 unk_12C;
+    /* 0x12D */ s8 unk_12D;
+    /* 0x12E */ s8 unk_12E;
+    /* 0x12F */ char unk_12F[0x1];
+    /* 0x130 */ u32 unk_130;
+    /* 0x134 */ u8 unk_134;
+    /* 0x135 */ s8 unk_135;
+    /* 0x136 */ char unk_136[0x6];
+    /* 0x13C */ u8 unk_13C;
+    /* 0x13D */ u8 unk_13D;
+    /* 0x13E */ s16 unk_13E;
+    /* 0x140 */ s8 unk_140;
+    /* 0x141 */ char unk_141[0x1];
+    /* 0x142 */ s16 unk_142;
+    /* 0x144 */ s16 unk_144;
+    /* 0x146 */ s16 unk_146;
+    /* 0x148 */ s32 unk_148;
+    /* 0x14C */ s32 unk_14C;
+    /* 0x150 */ s16 unk_150;
+    /* 0x152 */ s16 unk_152;
+    /* 0x154 */ s16 unk_154;
+    /* 0x156 */ s16 unk_156;
+    /* 0x158 */ s16 unk_158;
+    /* 0x15A */ s16 unk_15A;
+} unk_D_88904190;
+extern unk_D_88904190 *D_88904190;
+
 #endif // _FRAGMENT38_H_

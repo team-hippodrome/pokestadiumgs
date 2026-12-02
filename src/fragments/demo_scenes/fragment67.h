@@ -495,4 +495,57 @@ extern s16 D_8291B85C;
 extern s16 D_8291B85E;
 extern s16 D_8291B860;
 
+/* Accessed through D_82919C14 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_82919C14 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+} unk_D_82919C14;
+extern unk_D_82919C14 *D_82919C14;
+
+/* Accessed through D_829188A0 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_829188A0 {
+    /* 0x00 */ char unk_00[0x1C];
+    /* 0x1C */ s16 unk_1C;
+    /* 0x1E */ s16 unk_1E;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+    /* 0x24 */ char unk_24[0x8];
+    /* 0x2C */ s32 unk_2C;
+    /* 0x30 */ char unk_30[0x4];
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
+    /* 0x3C */ char unk_3C[0x6C];
+    /* 0xA8 */ s32 unk_A8;
+    /* 0xAC */ s32 unk_AC;
+    /* 0xB0 */ s32 unk_B0;
+    /* 0xB4 */ f32 unk_B4;
+    /* 0xB8 */ f32 unk_B8;
+    /* 0xBC */ f32 unk_BC;
+} unk_D_829188A0;
+extern unk_D_829188A0 *D_829188A0;
+
+/* Accessed through D_82919C38 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_82919C38 {
+    /* 0x00 */ char unk_00[0x2C];
+    /* 0x2C */ f32 unk_2C;
+    /* 0x30 */ char unk_30[0x78];
+    /* 0xA8 */ f32 unk_A8;
+    /* 0xAC */ f32 unk_AC;
+    /* 0xB0 */ f32 unk_B0;
+    /* 0xB4 */ char unk_B4[0x4];
+    /* 0xB8 */ f32 unk_B8;
+} unk_D_82919C38;
+extern unk_D_82919C38 *D_82919C38;
+
+/* Accessed through D_82919A08 in fragment demo_scenes; fields are the offsets those accesses use. */
+typedef struct unk_D_82919A08 {
+    /* 0x00 */ char unk_00[0x1];
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ char unk_02[0x26];
+    /* 0x28 */ f32 unk_28;
+} unk_D_82919A08;
+extern unk_D_82919A08 *D_82919A08;
+
 #endif // _FRAGMENT67_H_

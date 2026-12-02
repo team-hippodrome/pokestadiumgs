@@ -197,7 +197,7 @@ s32 func_82205F2C(s32 arg0, u8 *arg1) {
         if (*counter <= 0) {
             break;
         }
-        flag = *(s16 *)((u8 *)*(void **)((u8 *)D_8220DA08 + 0x20)) != 0;
+        flag = *(s16 *)((u8 *)D_8220DA08->unk_20) != 0;
         if (func_8220D6AC() != 0 && idx == 1) {
             break;
         }
@@ -234,7 +234,7 @@ s32 func_822061A8(s32 arg0, void *arg1) {
             bit = ((flags & 0xFF & (1 << index)) != 0);
             if (bit != 0) {
                 // The selected entry (index at +2 of D_8220DA08->[0x20]) is yellow.
-                if (index == *(s16 *)((u8 *)*(void **)((u8 *)D_8220DA08 + 0x20) + 2)) {
+                if (index == *(s16 *)((u8 *)D_8220DA08->unk_20 + 2)) {
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.r = 0xFF;
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.g = 0xFF;
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.b = 0;
@@ -280,7 +280,7 @@ s32 func_82206304(s32 arg0, u8 *arg1) {
     case 1:
         if (D_8220EC38 == 2) {
             var_v1 = 1;
-            if (var_v0 == *(s16 *)((u8 *)*(void **)((u8 *)D_8220DA08 + 32) + 4)) {
+            if (var_v0 == *(s16 *)((u8 *)D_8220DA08->unk_20 + 4)) {
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.r = 0xFF;
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.g = 0xFF;
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.b = 0;
@@ -312,7 +312,7 @@ s32 func_82206400(s32 arg0, void *arg1) {
     mask = func_800060E8();
     if ((arg0 != 0) && (arg0 == 1)) {
         if ((D_8220EC38 == 1) &&
-            (index == *(s16 *)((u8 *)*(u8 **)((u8 *)D_8220DA08 + 0x20) + 2))) {
+            (index == *(s16 *)((u8 *)((u8 *)D_8220DA08->unk_20) + 2))) {
             show = 1;
             {
                 s32 bit = ((mask & 0xFF & (1 << index)) != 0);
@@ -359,7 +359,7 @@ s32 func_822064DC(s32 arg0, void *arg1) {
         break;
     case 1:
         if ((D_8220EC38 == 2) &&
-            (index == *(s16 *)((u8 *)*(u8 **)((u8 *)D_8220DA08 + 0x20) + 4))) {
+            (index == *(s16 *)((u8 *)((u8 *)D_8220DA08->unk_20) + 4))) {
             show = 1;
         }
         if (show != 0) {
@@ -438,7 +438,7 @@ void func_82206854(s32 arg0, s32 arg1, s32 arg2) {
     if ((arg1 != 0) && (arg2 != 0)) {
         sScenePair[i].unk_00 = 0;
     }
-    func_80054CC4((u8 *)*(void **)((u8 *)D_8220DA08 + 0x20) + 8, NULL);
+    func_80054CC4((u8 *)D_8220DA08->unk_20 + 8, NULL);
 }
 
 

@@ -296,19 +296,19 @@ extern u8 D_8800EDE8[];
 
 // Create the two secondary trade-machine panels in func_880048D4 node slots 1 and 2, then give
 // their rects their retail sizes: slot 1 is 0x1C7 x 0xA7 at (0x5E, 0xDA) and slot 2 is
-// 0x1CC x 0x31 at (0x5B, 0x18F). D_885229A0[slot] holds the 0x4C-byte node; its width and
+// 0x1CC x 0x31 at (0x5B, 0x18F). ((u8 *)D_885229A0)[slot] holds the 0x4C-byte node; its width and
 // height sit at +0x10/+0x12 (F29Rect at node + 4 in fragment29).
 //@src/fragments/29/fragment29_168330.c
 
 void func_88504EE8(void) {
     func_880048D4(0, 3, 0x5E, 0xDA, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((u32) &D_88000E4C), (void (*)(void)) ((u32) &D_88000E4C), func_88504EAC, (void (*)(void)) ((u32) &D_88000E4C), 0, 0, 1); // FAKE: keeping the node callback address as a u32 expression makes IDO spill it at 0x4C; spelling it as a plain address rematerializes the constant (diff 2001).
-    *(void **)((u8 *)D_885229A0 + 4) = &D_8800ED9C;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x10) = 0x1C7;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 4) + 0x12) = 0xA7;
+    D_885229A0->unk_04 = &D_8800ED9C;
+    *(s16 *)((u8 *)D_885229A0->unk_04 + 0x10) = 0x1C7;
+    *(s16 *)((u8 *)D_885229A0->unk_04 + 0x12) = 0xA7;
     func_880048D4(0, 3, 0x5B, 0x18F, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((u32) &D_88000E4C), (void (*)(void)) ((u32) &D_88000E4C), (void *) ((u32) &D_88000E4C), (void (*)(void)) ((u32) &D_88000E4C), 0, 0, 2);
-    *(void **)((u8 *)D_885229A0 + 8) = &D_8800EDE8;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x10) = 0x1CC;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 8) + 0x12) = 0x31;
+    D_885229A0->unk_08 = &D_8800EDE8;
+    *(s16 *)((u8 *)D_885229A0->unk_08 + 0x10) = 0x1CC;
+    *(s16 *)((u8 *)D_885229A0->unk_08 + 0x12) = 0x31;
 }
 /* mkdraft:func_88504EE8 end */
 
@@ -643,9 +643,9 @@ void func_88505A7C(void) {
     *(s32 *)((u8 *)&D_885229A8 + 0) = 3;
     D_8852300A = 0;
     func_880048D4(0, 3, 0xC5, 0xF1, 0, 1, 0xE6, 0xFF, 0xF0, func_885057F4, func_885059B8, &D_88000E4C, func_885057BC, 0, 0, 3);
-    *(void **)((u8 *)D_885229A0 + 0x0C) = &D_8800EE34;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0x0C) + 0x10) = 0xF9;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0x0C) + 0x12) = 0x79;
+    D_885229A0->unk_0C = &D_8800EE34;
+    *(s16 *)((u8 *)D_885229A0->unk_0C + 0x10) = 0xF9;
+    *(s16 *)((u8 *)D_885229A0->unk_0C + 0x12) = 0x79;
 }
 
 /* mkdraft:func_88505B58 begin */
@@ -791,7 +791,7 @@ void func_88505E9C(void) {
 // hides the slot with func_88505038(slot, 0).
 //
 // The switch then dispatches on the state word: 1 enters func_88505B58 when the
-// menu object's +0x20 word is 2 and D_885229A0+0x1C is set, 2 counts down via
+// menu object's +0x20 word is 2 and ((u8 *)D_885229A0)+0x1C is set, 2 counts down via
 // func_88505E9C, 3 does nothing. func_885055A0 runs every frame.
 //
 // Score 0 in the GS decomp tree (build/pokestadiumgs-us.z64: OK); the
@@ -830,7 +830,7 @@ void func_88505EDC(void)
     case 3:
       break;
     case 1:
-      if (((*((s32 *) (((u8 *) (*((void **) (((u8 *) D_885229A0) + 4)))) + 0x20))) == 2) && ((*((s32 *) (((u8 *) D_885229A0) + 0x1C))) != 0)) {
+      if (((*((s32 *) (((u8 *) (D_885229A0->unk_04)) + 0x20))) == 2) && ((D_885229A0->unk_1C) != 0)) {
         func_88505B58();
       }
       break;
@@ -972,11 +972,11 @@ void func_88506618(void) {
         D_88523009 = 0;
     }
     func_880048D4(0, 3, 0x41, 0x3E, 0, 1, 0xE6, 0xFF, 0xF0, func_88505EDC, func_88506018, &D_88000E4C, func_88504EB8, 0, 0, 0);
-    *(void **)((u8 *)D_885229A0 + 0) = (u8 *)&D_8800ED50;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x10) = 0x201;
-    *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x12) = 0x8E;
+    D_885229A0->unk_00 = (u8 *)&D_8800ED50;
+    *(s16 *)((u8 *)D_885229A0->unk_00 + 0x10) = 0x201;
+    *(s16 *)((u8 *)D_885229A0->unk_00 + 0x12) = 0x8E;
     func_88504EE8();
     func_88000288((u8 *)D_885229A0 + 0x10, 0, 0xAA, 0x46, (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     D_880068B4 = 0;
-    *(s32 *)((u8 *)D_885229A0 + 0x1C) = 1;
+    D_885229A0->unk_1C = 1;
 }

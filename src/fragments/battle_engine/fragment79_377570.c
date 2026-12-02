@@ -260,7 +260,7 @@ void func_841083B0(void) {
         case 231:
         case 232:
             D_8416A210 = 0;
-            switch (*(s16 *)((u8 *)(u32)D_84190194 + 0x1A)) {
+            switch (*(s16 *)((u8 *)D_84190194 + 0x1A)) {
                 case 0x23:
                 case 0x34:
                 case 0x42:

@@ -240,4 +240,16 @@ s32 func_8850CED8(s32 arg0);
 extern unk_D_885229B0 D_885229B0[];
 extern F34ConfirmMenu *D_88523010;
 
+/* Accessed through D_885229A0 in fragment trade_machine; fields are the offsets those accesses use, size from its allocation. */
+typedef struct unk_D_885229A0 {
+    /* 0x00 */ void *unk_00;
+    /* 0x04 */ void *unk_04;
+    /* 0x08 */ void *unk_08;
+    /* 0x0C */ void *unk_0C;
+    /* 0x10 */ char unk_10[0xC];
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ char unk_20[0x4];
+} unk_D_885229A0;
+extern unk_D_885229A0 *D_885229A0;
+
 #endif // _FRAGMENT34_H_

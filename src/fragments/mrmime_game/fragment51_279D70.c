@@ -6,7 +6,6 @@
 
 
 /* mkdraft:func_86303F50 begin */
-extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
 extern void func_8003CD84(void);
@@ -26,14 +25,13 @@ void func_86303F50(s32 arg0, s32 arg1) {
         gDPSetCombine(D_800D0510++, 0x309BFF, 0x5FFEFE38);
         gDPSetPrimColor(D_800D0510++, context->materialAlpha, context->materialAlpha, context->unk_0A0.r, context->unk_0A0.g, context->unk_0A0.b, context->unk_0A0.a);
         gDPSetEnvColor(D_800D0510++, context->unk_03C.r, context->unk_03C.g, context->unk_03C.b, context->materialAlpha);
-        gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
+        gSPDisplayList(D_800D0510++, D_863075D8->unk_8F20);
         func_8003CD84();
     }
 }
 /* mkdraft:func_86303F50 end */
 
 /* mkdraft:func_863040C4 begin */
-extern u8 *D_863075D8;
 extern s32 func_8004C990(s32, s32, Gfx **, u8 *);
 extern s32 func_8004CA60(s32);
 extern void func_8003CD84(void);
@@ -49,7 +47,7 @@ void func_863040C4(s32 arg0, s32 arg1) {
         gDPSetCombine(D_800D0510++, 0x371BFF, 0x5FFEFE38);
         gDPSetPrimColor(D_800D0510++, node->materialAlpha, node->materialAlpha, node->unk_0A0.r, node->unk_0A0.g, node->unk_0A0.b, node->unk_0A0.a);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, node->materialAlpha);
-        gSPDisplayList(D_800D0510++, *(s32 *)(D_863075D8 + 0x8F20));
+        gSPDisplayList(D_800D0510++, D_863075D8->unk_8F20);
         func_8003CD84();
     }
 }
@@ -71,17 +69,16 @@ void func_8630421C(void)
   temp_v0 = (s8) ((u32) (200.0f * new_var));
   *((s8 *) (&D_87F119DC->unk_41)) = temp_v0;
 }
-extern u8 *D_863075D8;
 extern void *func_87F025B8(void *, void *);
 void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
     u8 *object;
     u8 *base;
 
-    object = func_87F025B8(D_863075D8 + 0x1F84, func_8630421C);
+    object = func_87F025B8(((u8 *)D_863075D8) + 0x1F84, func_8630421C);
     if (object != NULL) {
         base = object + 0x24;
         func_8003F1DC(base);
-        func_8003F114(base, 0, -1, *(s32 *)(D_863075D8 + 0x128));
+        func_8003F114(base, 0, -1, D_863075D8->unk_128);
         *(f32 *)(object + 0x48) = x;
         *(f32 *)(object + 0x4C) = y;
         *(f32 *)(object + 0x50) = z;
@@ -95,7 +92,6 @@ void func_86304318(f32 x, f32 y, f32 z, f32 scale, u8 kind) {
 }
 
 /* mkdraft:func_863043E4 begin */
-extern u8 *D_863075D8;
 extern s32 func_87F026E8(s32, void *);
 
 
@@ -145,13 +141,13 @@ void func_863043E4(void)
 void func_86304544(u8 *parent) {
     u8 *object;
 
-    object = func_87F025B8(D_863075D8 + 0x8298, func_863043E4);
+    object = func_87F025B8(((u8 *)D_863075D8) + 0x8298, func_863043E4);
     if (object != NULL) {
         f32 scale;
         u8 *owner;
 
         func_8003F1DC(object + 0x24);
-        func_8003F114(object + 0x24, 0, -1, *(s32 *)(D_863075D8 + 0x124));
+        func_8003F114(object + 0x24, 0, -1, D_863075D8->unk_124);
         scale = D_86307548;
         owner = *(u8 **)(parent + 0x20);
         *(u8 **)(object + 0x38) = parent;

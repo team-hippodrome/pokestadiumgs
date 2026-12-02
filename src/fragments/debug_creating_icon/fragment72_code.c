@@ -322,7 +322,7 @@ void func_8F4001CC(void)
       if (D_8F4020E4 != 0)
     {
       value = func_8004BC6C(D_8F4020E4, D_8F4020C2);
-      maximum = *((s16 *) (((u8 *) (*((u8 **) (((u8 *) (*((u8 **) (((u8 *) D_8F4020CC) + 0x1C)))) + 0x44)))) + 0xA));
+      maximum = *((s16 *) (((u8 *) (*((u8 **) (((u8 *) (((u8 *)D_8F4020CC->unk_1C))) + 0x44)))) + 0xA));
       ;
       if ((*((u16 *) (((u8 *) D_80087200) + 0xC))) & 0x200)
       {
@@ -339,7 +339,7 @@ void func_8F4001CC(void)
       return;
     }
       value = func_8004BA34(D_8F4020C2);
-      maximum = *((s16 *) (((u8 *) (*((u8 **) (((u8 *) (*((u8 **) (((u8 *) D_8F4020CC) + 0x1C)))) + 0x44)))) + 0xA));
+      maximum = *((s16 *) (((u8 *) (*((u8 **) (((u8 *) (((u8 *)D_8F4020CC->unk_1C))) + 0x44)))) + 0xA));
       if ((*((u16 *) (((u8 *) D_80087200) + 0xC))) & 0x200)
     {
       if (value > 0)
@@ -494,8 +494,8 @@ void func_8F400C58(void) {
         break;
     case 2:
         *counter_ptr += 1;
-        func_8F400B88(*(u16**)((u8*)D_8F4020D4 + 8), func_8004410C(*base_ptr, 0));
-        func_8F400C08(*counter_ptr, *(u16**)((u8*)D_8F4020D4 + 8));
+        func_8F400B88(((u16*)D_8F4020D4->unk_08), func_8004410C(*base_ptr, 0));
+        func_8F400C08(*counter_ptr, ((u16*)D_8F4020D4->unk_08));
         if (*counter_ptr < (D_8F402104 - 1)) {
             *state_ptr = 0;
             if (state_ptr[-1] != 2) { // FAKE: D_8F4020FC read through state_ptr (diff score 420 without it); same base symbol stops IDO hoisting the load above the store.
@@ -595,17 +595,17 @@ void func_8F400EE0(s32 arg0, s32 arg1) {
         func_800495F8(400, 100, 0, "%03d", D_8F4020C2);
         func_800495F8(400, 120, 0, "%s", func_8004B7A4(D_8F4020C2));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
-        func_800495F8(400, 140, 0, "%4d", (s32)*(f32 *)(*(u8 **)((u8 *)D_8F4020CC + 0x1C) + 0x24));
+        func_800495F8(400, 140, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x24));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
-        func_800495F8(400, 160, 0, "%4d", (s32)*(f32 *)(*(u8 **)((u8 *)D_8F4020CC + 0x1C) + 0x28));
+        func_800495F8(400, 160, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x28));
         func_8F400E74(D_8F4020E8, 3, D_8F4020F2);
-        func_800495F8(400, 180, 0, "%4d", (s32)*(f32 *)(*(u8 **)((u8 *)D_8F4020CC + 0x1C) + 0x2C));
+        func_800495F8(400, 180, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x2C));
         func_8F400E74(D_8F4020E8, 4, D_8F4020F4);
-        func_800495F8(400, 200, 0, "%04X", *(u16 *)(*(u8 **)((u8 *)D_8F4020CC + 0x1C) + 0x20));
+        func_800495F8(400, 200, 0, "%04X", *(u16 *)(((u8 *)D_8F4020CC->unk_1C) + 0x20));
         func_8F400E74(D_8F4020E8, 5, D_8F4020F6);
-        func_800495F8(400, 220, 0, "%5.2f", *(f32 *)((u8 *)D_8F4020CC + 0x10));
+        func_800495F8(400, 220, 0, "%5.2f", D_8F4020CC->unk_10);
         func_8F400E74(D_8F4020E8, 6, D_8F4020F8);
-        func_800495F8(400, 240, 0, "%3d", *(s32 *)(*(u8 **)((u8 *)D_8F4020CC + 0x1C) + 0x48) >> 16);
+        func_800495F8(400, 240, 0, "%3d", *(s32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x48) >> 16);
     }
     func_800499EC();
 }
@@ -707,7 +707,7 @@ void func_8F401828(void) {
         y = (*index / 16) % 10;
         gSPDisplayList(GFX_DL++, D_80094E38);
         Gfx_DrawTextureRgba16((x * 40) + D_8F402048, (y * 40) + D_8F40204C, 40, 40,
-                              *(u8 **)((u8 *)D_8F4020D4 + 8), 40, 0);
+                              ((u8 *)D_8F4020D4->unk_08), 40, 0);
     }
 }
 /* mkdraft:func_8F401828 end */

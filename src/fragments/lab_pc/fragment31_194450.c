@@ -19,16 +19,16 @@ extern void func_88001900();
 
 void func_882211F8(void) {
     func_88001900();
-    D_880068B4 = (*(s32 *)((u8 *)(D_88234820) + (0x130)));
-    D_88234748 = (*(s16 *)((u8 *)(D_88234820) + (0x2C)));
+    D_880068B4 = (*(s32 *)((u8 *)D_88234820 + 0x130));
+    D_88234748 = (*(s16 *)((u8 *)D_88234820 + 0x2C));
     Util_Free(D_88234820);
 }
 
 extern void func_88004990(u8, s32);
 void func_8822123C(s32 arg0) {
-    func_88004990(*(*(u8 **)((u8 *)(D_88234820) + (0))), 0);
+    func_88004990(*(*(u8 **)((u8 *)D_88234820 + 0)), 0);
     D_880068B8 = 1;
-    (*(s32 *)((u8 *)(D_88234820) + (0x130))) = arg0;
+    (*(s32 *)((u8 *)D_88234820 + 0x130)) = arg0;
 }
 
 extern void D_88000E4C(void);
@@ -47,7 +47,7 @@ extern void func_88225BC0(s32);
 extern void func_8822B43C(u8);
 extern void func_8822BE00(s32);
 // Input handler for the menu at D_88234820; nothing runs while D_889041B8 is set. A calls
-// func_800226C0(92), then dispatches on the selected entry (the u16 at D_88234820 + 0x2C) with
+// func_800226C0(92), then dispatches on the selected entry (the u16 at ((u8 *)D_88234820) + 0x2C) with
 // the record at D_882345F4; entry 5 opens a LabPC message dialog when record byte 9 is
 // nonzero. B calls func_800226C0(72) and func_8822123C(1). Any other input goes to
 // func_88002720 with the selection, the u16 at +0x10 and the buffer at +0x30.
@@ -55,7 +55,7 @@ void func_8822128C(void) {
     if (!D_889041B8) {
         if (D_80087200->buttonsPressed & A_BUTTON) {
             func_800226C0(92);
-            switch (*(u16 *)((u8 *)D_88234820 + 0x2C)) {
+            switch (D_88234820->unk_2C) {
                 case 0:
                     func_8821C2F4();
                     if (D_882345F4[0x26] & 1) {
@@ -63,7 +63,7 @@ void func_8822128C(void) {
                     } else {
                         D_8823475C = D_882345F4[8];
                     }
-                    func_8821B980(16, *(s32 *)((u8 *)D_88234820 + 0x128));
+                    func_8821B980(16, D_88234820->unk_128);
                     func_8821C0B0();
                     func_8822123C(1);
                     break;
@@ -71,7 +71,7 @@ void func_8822128C(void) {
                     func_8821C2F4();
                     D_8823475D = func_8006397C(D_882345F4[8]);
                     D_8823475E = func_800639C0(D_882345F4[8]);
-                    func_8821B980(8, *(s32 *)((u8 *)D_88234820 + 0x12C));
+                    func_8821B980(8, D_88234820->unk_12C);
                     func_8821C0B0();
                     func_8822123C(1);
                     break;
@@ -115,7 +115,7 @@ void func_8822128C(void) {
             func_800226C0(72);
             func_8822123C(1);
         } else {
-            func_88002720((u8 *)D_88234820 + 0x2C, *(u16 *)((u8 *)D_88234820 + 0x10), (u8 *)D_88234820 + 0x30);
+            func_88002720((u8 *)D_88234820 + 0x2C, D_88234820->unk_10, (u8 *)D_88234820 + 0x30);
         }
     }
 }
@@ -149,27 +149,27 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
     if (D_882345F4[8] == 0xFC) {
         a3 = 0x19;
     } else {
-        *((s32 *)(((u8 *)D_88234820) + 0x128)) = 1 - func_8821B7E4(arg0);
-        if (*((s32 *)(((u8 *)D_88234820) + 0x128)) == 0) {
+        D_88234820->unk_128 = 1 - func_8821B7E4(arg0);
+        if (D_88234820->unk_128 == 0) {
             a3 = 0x1A;
         } else {
             a3 = 0x19;
         }
     }
-    *((s32 *)(((u8 *)D_88234820) + 0x38)) = func_8004C8A0(((u8 *)D_88234820) + 0x65, 0x40, 0x25, a3);
+    D_88234820->unk_38 = func_8004C8A0(((u8 *)D_88234820) + 0x65, 0x40, 0x25, a3);
 
     if (((D_882345F4[0x26] & 1) != 0) || (D_882345F4[8] == 0xFC)) {
         a3 = 0x1B;
     } else {
         col = func_8006397C(arg0);
-        *((s32 *)(((u8 *)D_88234820) + 0x12C)) = 1 - func_8821B81C(col, func_800639C0(arg0));
-        if (*((s32 *)(((u8 *)D_88234820) + 0x12C)) == 0) {
+        D_88234820->unk_12C = 1 - func_8821B81C(col, func_800639C0(arg0));
+        if (D_88234820->unk_12C == 0) {
             a3 = 0x1C;
         } else {
             a3 = 0x1B;
         }
     }
-    *((s32 *)(((u8 *)D_88234820) + 0x3C)) = func_8004C874(0x25, a3);
+    D_88234820->unk_3C = func_8004C874(0x25, a3);
 
     for (i = 2; i < 9; i++) {
         *((s32 *)((((u8 *)D_88234820) + 0x38) + (i * 4))) = func_8004C874(0x25, i + 0x1B);

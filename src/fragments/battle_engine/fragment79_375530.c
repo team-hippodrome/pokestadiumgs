@@ -595,7 +595,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            *(s16 *)(node + 0x6C) = *(s16 *)((u8 *)D_84190194 + 0x20);
+            *(s16 *)(node + 0x6C) = D_84190194->unk_20;
             if (*(u32 *)(child + 4) & 0x80) {
                 scale = 1.0f;
             } else if (*(u32 *)(child + 4) & 8) {
@@ -749,8 +749,8 @@ extern s32 func_8411E244(u8 *arg0, s32 arg1);
 // behind arg0 selects the query: bit 0 of record+8 gates the id lookups, bit 3
 // of record+4 selects the second lookup path, and bit 25 of record+4 chooses
 // between the two single-lookup paths. When bit 0 is clear, the ids live in the
-// 0x10-byte elements at D_84190194+0xA8, counted by the byte at
-// D_84190194+0xA7; ids 0xFF and 0x64 are skipped.
+// 0x10-byte elements at ((u8 *)D_84190194)+0xA8, counted by the byte at
+// ((u8 *)D_84190194)+0xA7; ids 0xFF and 0x64 are skipped.
 
 // Retail returns without a value on this path; clang requires one for an s32 function.
 #ifdef CC_CHECK
@@ -794,7 +794,7 @@ s32 func_84107998(u8 *arg0) {
             }
         }
     } else {
-        count = *((u8 *) (((u8 *) D_84190194) + 0xA7));
+        count = D_84190194->unk_A7;
         if (count == 0) {
             RETURN_NO_VALUE;
         }

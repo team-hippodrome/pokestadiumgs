@@ -228,4 +228,17 @@ s32 func_8250865C(void);
 
 extern s32 D_82508F80;
 
+/* Accessed through D_82508680 in fragment gym_leader_castle; fields are the offsets those accesses use. */
+typedef struct unk_D_82508680 {
+    /* 0x00 */ char unk_00[0x2];
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ u16 unk_04;
+    /* 0x06 */ char unk_06[0x2];
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ s16 unk_0E;
+} unk_D_82508680;
+extern unk_D_82508680 *D_82508680;
+
 #endif // _FRAGMENT21_H_

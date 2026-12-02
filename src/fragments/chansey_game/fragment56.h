@@ -132,4 +132,11 @@ extern Fragment56MovingModel D_8681E388[4];
 extern u8 D_8682CD18[];
 extern Fragment56PointGroupView D_8682EE18[4];
 
+/* Accessed through D_86808590 in fragment chansey_game; fields are the offsets those accesses use. */
+typedef struct unk_D_86808590 {
+    /* 0x00 */ char unk_00[0x2180];
+    /* 0x2180 */ u8 unk_2180;
+} unk_D_86808590;
+extern unk_D_86808590 *D_86808590;
+
 #endif // _FRAGMENT56_H_

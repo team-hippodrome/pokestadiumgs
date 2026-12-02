@@ -82,4 +82,11 @@ void func_82101FB4(u8 *arg0, f32 *arg1, f32 arg2);
 void func_82102444(s32 arg0, s32 arg1);
 void func_82102B94(u8 *arg0, f32 arg1, f32 arg2);
 
+/* Accessed through D_8210418C in fragment stadium_select; fields are the offsets those accesses use. */
+typedef struct unk_D_8210418C {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ void *unk_04;
+} unk_D_8210418C;
+extern unk_D_8210418C *D_8210418C;
+
 #endif // _FRAGMENT25_H_

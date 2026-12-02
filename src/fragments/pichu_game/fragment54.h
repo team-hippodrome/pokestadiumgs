@@ -113,4 +113,13 @@ extern s32 D_866067A0;
 extern s32 D_866067FC;
 extern u8 D_86606884[];
 
+/* Accessed through D_86607230 in fragment pichu_game; fields are the offsets those accesses use. */
+typedef struct unk_D_86607230 {
+    /* 0x00 */ char unk_00[0x2180];
+    /* 0x2180 */ u8 unk_2180;
+    /* 0x2181 */ s8 unk_2181;
+    /* 0x2182 */ u8 unk_2182;
+} unk_D_86607230;
+extern unk_D_86607230 *D_86607230;
+
 #endif // _FRAGMENT54_H_

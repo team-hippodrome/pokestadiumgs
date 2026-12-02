@@ -2433,4 +2433,26 @@ extern u8 D_84199D81;
 extern u8 D_8419A006;
 extern struct unk_D_8419A008 D_8419A008[];
 
+/* Accessed through D_84190194 in fragment battle_engine; fields are the offsets those accesses use. */
+typedef struct unk_D_84190194 {
+    /* 0x00 */ char unk_00[0x1E];
+    /* 0x1E */ s16 unk_1E;
+    /* 0x20 */ s16 unk_20;
+    /* 0x22 */ s16 unk_22;
+    /* 0x24 */ char unk_24[0x83];
+    /* 0xA7 */ u8 unk_A7;
+} unk_D_84190194;
+extern unk_D_84190194 *D_84190194;
+
+/* Accessed through D_84187330 in fragment battle_engine; fields are the offsets those accesses use. */
+typedef struct unk_D_84187330 {
+    /* 0x00 */ char unk_00[0x4];
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ char unk_0A[0x2];
+    /* 0x0C */ void *unk_0C;
+} unk_D_84187330;
+extern unk_D_84187330 *D_84187330;
+
 #endif // _FRAGMENT79_H_
