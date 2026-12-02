@@ -5,7 +5,7 @@
 #include "geo.h"
 
 /*
- * Entry of the update list run by func_87F0277C (//@src/fragments/64/fragment64_324FB0.c): for each
+ * Entry of the update list run by func_87F0277C (//@src/fragments/minigame_shared_library/fragment64_324FB0.c): for each
  * entry with bit 0 of unk_0C set it calls unk_08 and increments unk_1C. D_87F119DC is the entry being
  * updated; the update callbacks of fragments 49-64 read their entry through it. unk_20 points to
  * data owned by the entry's fragment. Layout from the accesses in those fragments; unlisted bytes
