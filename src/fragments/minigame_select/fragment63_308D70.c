@@ -9,6 +9,7 @@
 #include "40600.h"
 #include "audio_cue_dispatch.h"
 #include "8470.h"
+#include "geo.h"
 
 s32 func_87E05400(u32 arg0) {
     s32 var_v1;
@@ -94,15 +95,15 @@ void func_87E055B0(void) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern u8 *func_8004CA60(u8 *);
 extern void GeoRender_ApplyMaterialState();
 void func_87E05874(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -140,15 +141,14 @@ void func_87E05944(void) {
                   (f32 *)((u8 *)D_87F119DC + 0x54), (s16 *)((u8 *)D_87F119DC + 0x42));
 }
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void GeoRender_ApplyMaterialState();
 void func_87E059F4(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     void *temp_a0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         temp_a0 = *(void **)((u8 *)temp_v0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
@@ -197,16 +197,15 @@ void func_87E05AB0(void) {
 
 /* mkdraft:func_87E05BF0 begin */
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
 extern void func_8003CD84(void);
 
 void func_87E05BF0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     Func87E0375CColor *temp_a0;
     void *temp_a1;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_a0 = *(Func87E0375CColor **)(context + 0x14);
+        context = D_8009491C;
+        temp_a0 = context->unk_000.unk_14;
         temp_a1 = *(void **)((u8 *)temp_a0 + 0x20);
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x50FFFF, -0xDC8);

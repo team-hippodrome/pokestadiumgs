@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "color_adjustment.h"
 #include "fragment60.h"
 #include "3280.h"
@@ -17,13 +18,14 @@
 #include "4CC20.h"
 #include "8470.h"
 
+extern S1_unk_D_86002F58_004_000 D_86A43E50[];
+extern S1_unk_D_86002F58_004_000 D_86A42D70[];
+extern S1_unk_D_86002F58_004_000 D_86A43310[];
+
 extern u8 D_800CE060[];
 
 // Five-entry ring queue for one player in D_86A443F0. ItemQueue_TryPush appends at head + count;
 // func_86A0405C removes the entry at head, wraps head at five entries, and returns the value.
-
-// RGBA color. func_86A07334 copies whole colors and reads the channels; the u32 member gives the
-// union 4-byte alignment, so a copy compiles to one lw/sw pair.
 
 // Fragment60 minigame state. Most members are per-player arrays indexed by the player number
 // (0-3). Spans that only unmatched code touches are left as byte arrays until their element
@@ -43,32 +45,31 @@ s32 func_86A00020(s32 arg0, void *camera) {
     return 1;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 func_86A000DC(s32 arg0, void *arg1) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_86A000DC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(sp26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(sp26 + 0x2000);
+        arg1->yaw = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
-s32 func_86A00144(s32 arg0, void *arg1) {
+s32 func_86A00144(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -130,6 +131,10 @@ void StageState_ResetPoolsAndDefaults(void) {
     func_87F02328();
 }
 
+extern u8 *D_86A46548;
+extern s32 D_86A0D4D0;
+extern s32 D_86A0D4D4;
+extern u8 D_86A0F8E8[];
 extern void func_800225C4(s32);
 extern void func_800279C4(u16);
 extern s32 func_8003EC54(u8 *);
@@ -172,7 +177,29 @@ extern u8 *D_86A464E0[10]; extern s32 D_86A46510[4]; extern u8 *D_86A46520[10];
 extern u8 *D_86A464D8; extern s32 D_86A464DC; extern u8 *D_86A46508;
 extern void func_87F00688();
 extern void *func_87F025B8(void *, void *);
+extern s32 D_86A45240;
+extern s32 D_86A0F8E0;
+extern s32 D_86A0FD00;
+extern s32 D_86A0FD04;
+extern s32 D_86A0FD08;
+extern s32 D_86A104E8;
+extern s32 D_86A104EC;
+extern s32 D_86A11180;
+extern u32 D_86A11184;
+extern u8 *D_86A11188;
+extern u8 D_86A42D50[];
+extern s32 D_86A42D60[4];
+extern s32 D_86A45AC0;
+extern s32 D_86A45AC4;
+extern f32 D_86A45AC8;
+extern f32 D_86A45ACC;
+extern u8 *D_86A46470[4];
+extern u8 *D_86A46480[4];
+extern u8 *D_86A46490[10];
+extern u8 *D_86A464B8;
 extern Color_RGBA8_u32 D_86A464C0[6];
+extern s32 main_pool_get_available(void);
+extern s32 func_80001FF0(void);
 extern void func_80055948(s32);
 extern void func_8005493C(u16 *);
 extern void func_87F0C650(u8 *);
@@ -192,7 +219,7 @@ extern void func_87F06430(u8 *, s32);
 extern void func_80037E3C(u8 *, void *, s32);
 extern s32 func_87F08DF8(s32, f32, f32, s32);
 extern void func_87F029B8(void *, s32);
-s32 func_86A01EF0(s32, u8 *);
+s32 func_86A01EF0(s32, S1_unk_D_86002F58_004_000 *);
 extern u8 D_86A0F184[], D_86A0D4F8[], D_86A0D52C[];
 extern s32 D_86A0FD0C, D_86A0FD10, D_86A0FD14, D_86A0FD18, D_86A0FD1C, D_86A0FD20, D_86A0FD24, D_86A0FD28, D_86A0FD2C, D_86A0FD30;
 extern u8 D_86A0F880[], D_86A0F898[], D_86A0F9B0[], D_86A0F9C8[], D_86A0FB58[], D_86A0FB70[];
@@ -595,7 +622,7 @@ void func_86A0167C(void) {
     switch (*(u32 *)D_86A46548) {
     case 0:
         for (i = 0; i < 4; i++) {
-            func_8003F1DC((u8 *)&D_86A42D70 + i * 0x168);
+            func_8003F1DC(&D_86A42D70[i]);
             ent = (u8 *)&D_86A46578.unk_18[i];
             ent[0x12] = 0xFF;
             ent[0x13] = 0xFF;
@@ -607,13 +634,13 @@ void func_86A0167C(void) {
             ent[0x15] = 0;
         }
         for (i = 0; i < 4; i++) {
-            func_8003F1DC((u8 *)&D_86A43310 + i * 0x168);
+            func_8003F1DC(&D_86A43310[i]);
         }
         for (i = 0; i < 4; i++) {
-            func_8003F210(D_86A43E50 + i * 0x168, 0xB);
-            if (func_8003EC54(D_86A43E50 + i * 0x168) > 0) {
-                ModelAnim_SetFrame(D_86A43E50 + i * 0x168, 0);
-                ModelAnim_SetSpeed(D_86A43E50 + i * 0x168, 0x18000);
+            func_8003F210(&D_86A43E50[i], 0xB);
+            if (func_8003EC54(&D_86A43E50[i]) > 0) {
+                ModelAnim_SetFrame(&D_86A43E50[i], 0);
+                ModelAnim_SetSpeed(&D_86A43E50[i], 0x18000);
             }
         }
         if (StageContext_GetFadeMode() == 0) {
@@ -808,10 +835,13 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
 }
 
 
-extern u16 D_80094904;
+extern u16 D_86A2DD30[];
+extern f32 D_86A0D7B8[];
+extern f32 D_86A0D890[];
 extern void func_8002781C(s32, s32, void *);
+extern u8 *D_86A46590;
 
-s32 func_86A01EF0(s32 arg0, u8 *arg1) {
+s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *model;
     u8 *anim;
     s32 player;
@@ -820,23 +850,23 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
     s32 pad; // FAKE
     s32 frame;
 
-    player = *(s32 *)(arg1 + 0x14);
+    player = ((s32)arg1->unk_000.unk_14);
     if (D_86A2DD30[player] != D_80094904) {
         switch (arg0) {
             case 0:
                 break;
             case 2:
                 idx = player % 4;
-                *(f32 *)(arg1 + 0x24) = D_86A443F0.position[idx][0];
-                *(f32 *)(arg1 + 0x2C) = D_86A443F0.position[idx][1];
-                *(s16 *)(arg1 + 0x20) = D_86A443F0.unk_0E64[player];
+                arg1->unk_024.x = D_86A443F0.position[idx][0];
+                arg1->unk_024.z = D_86A443F0.position[idx][1];
+                arg1->unk_01E.y = D_86A443F0.unk_0E64[player];
                 if (player < 4) {
                     switch (D_86A443F0.unk_0024[player]) {
                         case 0:
-                            func_8003F210(&D_86A42D70 + player * 360, 0);
+                            func_8003F210(&D_86A42D70[player], 0);
                             break;
                         case 1:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 1);
                             if (func_8003EC54(model) == 3 || func_8003EC54(model) == 7) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
@@ -845,7 +875,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                             }
                             break;
                         case 2:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 2);
                             if (func_8003EC54(model) == 5 || func_8003EC54(model) == 10) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
@@ -854,7 +884,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                             }
                             break;
                         case 3:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 3);
                             if (func_8003EC54(model) == 5 || func_8003EC54(model) == 14) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
@@ -863,7 +893,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                             }
                             break;
                         case 4:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 4);
                             if (func_8003EC54(model) == 10 || func_8003EC54(model) == 23) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
@@ -872,7 +902,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                             }
                             break;
                         case 5:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 5);
                             if (func_8003EC54(model) == 15 || func_8003EC54(model) == 35) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
@@ -881,35 +911,35 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                             }
                             break;
                         case 6:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 6);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 9);
                             }
                             break;
                         case 7:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 7);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 42);
                             }
                             break;
                         case 8:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 8);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
                             }
                             break;
                         case 9:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 9);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
                             }
                             break;
                         case 10:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 10);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
@@ -924,12 +954,12 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                         case 6:
                         {
                             u8 *a;
-                            a = D_86A46590 + player * 0x18, *(f32 *)(a + 4) = D_86A443F0.position[player][0], *(f32 *)(a + 8) = D_86A0D7B8[func_8003EC54(&D_86A42D70 + player * 360)] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
+                            a = D_86A46590 + player * 0x18, *(f32 *)(a + 4) = D_86A443F0.position[player][0], *(f32 *)(a + 8) = D_86A0D7B8[func_8003EC54(&D_86A42D70[player])] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
                             *(f32 *)(a + 0xC) = D_86A443F0.position[player][1];
                             break;
                         }
                         case 10:
-                            model = D_86A46590 + player * 0x18, *(f32 *)(model + 4) = D_86A443F0.position[player][0], *(f32 *)(model + 8) = D_86A0D890[func_8003EC54(&D_86A42D70 + player * 360)] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
+                            model = D_86A46590 + player * 0x18, *(f32 *)(model + 4) = D_86A443F0.position[player][0], *(f32 *)(model + 8) = D_86A0D890[func_8003EC54(&D_86A42D70[player])] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
                             *(f32 *)(model + 0xC) = D_86A443F0.position[player][1];
                             break;
                     }
@@ -944,7 +974,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                                 case 4: frame = 45; break;
                                 case 5: frame = 56; break;
                             }
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 11);
                             if (frame < func_8003EC54(model)) {
                                 ModelAnim_SetFrame(model, frame - 1);
@@ -970,7 +1000,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                                     func_8002781C(0x8F11, idx & 0xFF, D_86A443F0.unk_0E48[idx]);
                                     break;
                             }
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 11);
                             if (frame < func_8003EC54(model)) {
                                 ModelAnim_SetFrame(model, frame - 1);
@@ -985,7 +1015,7 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                                 case 4: frame = 45; break;
                                 case 5: frame = 56; break;
                             }
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 11);
                             ModelAnim_SetSpeed(model, -0x19249);
                             if (func_8003EC54(model) < frame - 11) {
@@ -993,13 +1023,13 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
                             }
                             break;
                         case 6:
-                            func_8003F210(&D_86A42D70 + player * 360, 13);
+                            func_8003F210(&D_86A42D70[player], 13);
                             break;
                         case 7:
-                            func_8003F210(&D_86A42D70 + player * 360, 14);
+                            func_8003F210(&D_86A42D70[player], 14);
                             break;
                         case 10:
-                            model = &D_86A42D70 + player * 360;
+                            model = &D_86A42D70[player];
                             func_8003F210(model, 12);
                             if (ModelAnim_IsFinished(model)) {
                                 ModelAnim_SetFrame(model, 0);
@@ -1017,6 +1047,10 @@ s32 func_86A01EF0(s32 arg0, u8 *arg1) {
 void func_86A02A94(void) {
 }
 
+extern s32 D_86A0D638[][4];
+extern u8 D_86A0D560[];
+extern f32 D_86A0F278[];
+extern u8 D_86A45F20[];
 extern void *D_87F119DC;
 extern s32 D_87F119D8;
 extern void func_87F026E8(s32, void *);
@@ -1127,7 +1161,7 @@ void func_86A02A9C(void) {
             flag = 1;
         } else {
             if ((*(s32 *)((u8 *)D_87F119DC + 0x1C) >= 9) && (*(s32 *)((u8 *)D_87F119DC + 0x1C) < 0x12)) {
-                spot = (u8 *)&D_86A42D70 + player * 0x168;
+                spot = &D_86A42D70[player];
                 *(f32 *)((u8 *)D_87F119DC + 0x48) = *(f32 *)(spot + 0xBC);
                 *(f32 *)((u8 *)D_87F119DC + 0x4C) = (f32)((f64)*(f32 *)(spot + 0xC0) - (f64)(D_86A0F278[*(s32 *)((u8 *)D_87F119DC + 0x1C) - 9] * 100.0f) * 0.1111111111111111);
                 *(f32 *)((u8 *)D_87F119DC + 0x50) = *(f32 *)(spot + 0xC4);
@@ -2707,6 +2741,13 @@ void func_86A06D88(void) {
 void func_86A06E0C(void) {
 }
 
+extern u8 D_86A42D50[];
+extern s32 D_86A42D60[4];
+extern u8 D_86A438B0;
+extern u8 *D_86A46590;
+extern s32 D_86A45240;
+extern u8 StageContext_GetFadeMode(void);
+extern void func_86A0B7F0(s32 arg0);
 extern void func_87F00688();
 
 
@@ -2747,7 +2788,7 @@ void func_86A06E14(void) {
 
         model = &D_86A43310;
         for (i = 4; i < 8; i++) {
-            func_8003F114((u8 *)&D_86A43310 + (i - 4) * 360, 0, -1, D_86A42D60[i % 4]);
+            func_8003F114((u8 *)D_86A43310 + (i - 4) * 360, 0, -1, D_86A42D60[i % 4]);
         }
 
         for (i = 0; i < 4; i++) {
@@ -2855,7 +2896,6 @@ extern Gfx *D_800D0510;
 extern Gfx D_80094E38[];
 extern Gfx D_80094E78[];
 extern Gfx D_80094F50[];
-extern Color_RGBA8_u32 D_86A464C0[6];
 
 // Texture width (u16 at 0) or height (u16 at 2) times scale, rounded half away from zero; the
 // textures are the ones func_8004D1FC loads before each GfxRect_DrawTextured call.
@@ -3396,7 +3436,7 @@ void func_86A0B7A0(void)
   s32 new_var;
   void *temp_a0;
   new_var = *((s32 *) (((u8 *) D_87F119DC) + 0x20));
-  temp_a0 = (new_var * 0x168) + (&D_86A42D70);
+  temp_a0 = (new_var * 0x168) + (u8 *)D_86A42D70;
   *((f32 *) (((u8 *) D_87F119DC) + 0x48)) = (f32) (*((f32 *) (((u8 *) temp_a0) + 0x24)));
   *((f32 *) (((u8 *) D_87F119DC) + 0x50)) = (f32) (*((f32 *) (((u8 *) temp_a0) + 0x2C)));
 }
@@ -3491,14 +3531,15 @@ void func_86A0BA80(s32 arg0) {
     }
 }
 
-extern void *D_8009491C;
+extern u32 D_86A11184;
+extern u8 *D_86A11188;
 void func_86A0BB40(s32 arg0, s32 arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     s32 temp_v0;
 
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_v0 = *(s32 *)((u8 *)context + 0x14);
+        temp_v0 = ((s32)context->unk_000.unk_14);
         switch (temp_v0) {
         case 0:
             gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF);

@@ -50,22 +50,6 @@ typedef struct S1_PERSSZP {
     /* 0x14 */ u32 relocationCount;
 } S1_PERSSZP;
 
-struct S1_MainPoolBlock;
-typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock *, u32);
-typedef struct S1_MainPoolBlock {
-    struct S1_MainPoolBlock *prev;
-    struct S1_MainPoolBlock *next;
-    S1_AllocateFunc func;
-    s32 arg;
-} S1_MainPoolBlock;
-
-typedef struct S1_MainPoolState {
-    s32 freeSpace;
-    S1_MainPoolBlock *listHeadL;
-    S1_MainPoolBlock *listHeadR;
-    struct S1_MainPoolState *prev;
-} S1_MainPoolState;
-
 typedef struct S1_Fragment {
     u32 inst[2];
     union {

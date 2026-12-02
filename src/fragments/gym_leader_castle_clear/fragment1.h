@@ -2,6 +2,7 @@
 #define _FRAGMENT1_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct unk_D_83503B00 {
     s32 unk_00[42];
@@ -17,8 +18,8 @@ typedef struct {
 /* Function prototypes */
 void func_83500020(s32 arg0, s32 arg1);
 s32 func_83500124(s32 arg0, s32 arg1);
-s32 func_83500198(s32 arg0, void *arg1);
-s32 func_83500200(s32 arg0, void *arg1);
+s32 func_83500198(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_83500200(s32 arg0, SceneDirectionalLight *arg1);
 void func_8350026C(void);
 void func_83500300(void);
 void func_83500708(void);

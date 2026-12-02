@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "geo.h"
 
 
 /* mkdraft:func_84105120 begin */
@@ -212,7 +213,6 @@ extern u32 Gfx_AllocDisplayList(s32);
 extern void func_84103394(void *);
 extern void func_84103478(u8 *);
 extern void func_8410933C(u8 *);
-extern u8 *D_80094908;
 extern Gfx *D_800D0510;
 extern s32 D_84190074;
 
@@ -221,7 +221,7 @@ void func_84105630(u8 *arg0, s32 arg1) {
     // Active scene transform state. Geo_NodePerspective reads the same
     // projection (0x24, 0x28) and camera (0x60) fields.
     //@src/340C0.c
-    u8 *scene = D_80094908;
+    S1_unk_D_86002F34_00C *scene = D_80094908;
 
     switch (arg1) {
     case 0:
@@ -234,9 +234,9 @@ void func_84105630(u8 *arg0, s32 arg1) {
         break;
     case 3:
         func_8410933C(arg0);
-        gSPPerspNormalize(D_800D0510++, *(u16 *)(scene + 0x28));
-        gSPMatrix(D_800D0510++, *(u32 *)(scene + 0x24), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-        gSPMatrix(D_800D0510++, *(u32 *)(scene + 0x60), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+        gSPPerspNormalize(D_800D0510++, scene->unk_24.perspNorm);
+        gSPMatrix(D_800D0510++, ((u32)scene->unk_24.mtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+        gSPMatrix(D_800D0510++, ((u32)scene->unk_60.p_mtxf), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
         gSPDisplayList(D_800D0510++, D_8416A1C0);
         func_84103394(scene);
         gSPDisplayList(D_800D0510++, D_8416A170);

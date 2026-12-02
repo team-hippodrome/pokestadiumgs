@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "43700.h"
 #include "4C2E0.h"
@@ -89,9 +90,15 @@ s32 func_80042D54(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { ((Mo
 
 s32 func_80042D74(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = (void *)arg1; result = 1; } return result; }
 
-extern Vec3s D_800948DC;
+typedef struct { s16 x, y, z; } PreviewRotation;
+extern PreviewRotation D_800948DC;
 extern s32 func_80064728(u8 *);
-extern s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *, u8 *, s32);
+extern f32 func_8004B888(s32);
+extern s32 func_8004B7E0(s32, Vec3f *);
+extern void func_8003F1DC(S1_unk_D_86002F58_004_000 *);
+extern void func_8003F114(S1_unk_D_86002F58_004_000 *, s16, s16, void *);
+extern s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *, s32, u16);
+extern s32 ModelAnim_SetResourceAnimation(SceneLoadContext *, S1_unk_D_86002F58_004_000 *, s32);
 // Resolve the pending record/species selection into the preview display object.
 void ModelPreview_RefreshSelection(void *state) {
     PreviewSelectionRecord *selection = (PreviewSelectionRecord *)((ModelPreviewState *)state)->selection;
@@ -109,14 +116,14 @@ void ModelPreview_RefreshSelection(void *state) {
     ((ModelPreviewState *)state)->rotationStep = 256;
     ((ModelPreviewState *)state)->countdown = 0;
     ((ModelPreviewState *)state)->scale = func_8004B888(species);
-    func_8004B7E0(species, &((ModelPreviewState *)state)->model->unk_24);
-    ((ModelPreviewState *)state)->model->unk_1E = D_800948DC;
-    func_8003F1DC((u8 *)((ModelPreviewState *)state)->model);
+    func_8004B7E0(species, (Vec3f *)((u8 *)((ModelPreviewState *)state)->model + 0x24));
+    *(PreviewRotation *)((u8 *)((ModelPreviewState *)state)->model + 0x1E) = D_800948DC;
+    func_8003F1DC(((ModelPreviewState *)state)->model);
     func_8003F114((u8 *)((ModelPreviewState *)state)->model, 0, (s16)species, ((PreviewResourceView *)((ModelPreviewState *)state)->resource)->model->models[0]);
-    SceneObject_SetModelVariant((u8 *)((ModelPreviewState *)state)->model, species, variant);
-    ModelAnim_SetResourceAnimation((SceneAnimationResource *)((ModelPreviewState *)state)->resource, (u8 *)((ModelPreviewState *)state)->model, 1);
-    ((ModelPreviewState *)state)->model->unk_02 &= ~0x40;
-    ((ModelPreviewState *)state)->model->unk_02 |= 0x80;
+    SceneObject_SetModelVariant(((ModelPreviewState *)state)->model, species, variant);
+    ModelAnim_SetResourceAnimation((SceneLoadContext *)((ModelPreviewState *)state)->resource, ((ModelPreviewState *)state)->model, 1);
+    ((u8 *)((ModelPreviewState *)state)->model)[2] &= ~0x40;
+    ((u8 *)((ModelPreviewState *)state)->model)[2] |= 0x80;
     func_80042BB0((u16 *)selection);
 }
 

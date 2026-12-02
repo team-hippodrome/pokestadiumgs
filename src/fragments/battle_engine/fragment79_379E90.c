@@ -1,5 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
+#include "geo.h"
 
 
 void func_8410A600(void) {
@@ -93,9 +94,10 @@ void func_8410A9B4(void) {
     func_8411DBF4(5);
 }
 
-s32 func_8410A9D4(s32 arg0, u8 *arg1) {
+extern s32 func_8410580C(s32, u8 *, s32);
+s32 func_8410A9D4(s32 arg0, S1_GraphNode *arg1) {
     if (arg0 == 2) {
-        func_8410580C(5, D_84190428, *(s32 *)(arg1 + 0x14));
+        func_8410580C(5, D_84190428, ((s32)arg1->unk_14));
     }
     return 0;
 }

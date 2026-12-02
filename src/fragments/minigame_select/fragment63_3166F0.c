@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "fragment63.h"
 #include "39C70.h"
 #include "3D630.h"
@@ -63,19 +64,18 @@ void func_87E12D80(void) {
         D_87F119DC[37] &= 0xFFFE;
     }
 }
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 
 // Same code as fragment63's func_87E05874, but GS selects the texture (0x258) and the
 // display list (0x260) by the index at 0x4 of the model data.
 //@src/fragments/63/fragment63_308D70.c
 void func_87E130F0(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,

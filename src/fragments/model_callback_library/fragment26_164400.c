@@ -1,9 +1,9 @@
 #include "global.h"
 #include "fragment26.h"
+#include "geo.h"
 
 
-extern u8 *D_8009491C;
-extern u16 D_80094904;
+extern Gfx D_810061B0[];
 // Configures two wrapping RGBA16 tiles with offsets derived from the frame counter.
 // The source shape follows Stadium 1's func_81002530 (particle_data_library_2577F0.c).
 // Tile 1 retains the retail horizontal start/end coordinates, which are equal.
@@ -12,7 +12,7 @@ void DisplayList_BuildScrollingDualTexture(Gfx *gfx, u32 *textures) {
     s16 u;
     s16 v;
     s16 second_v;
-    if (D_8009491C[0x1C] == 0) {
+    if (D_8009491C->textureMode == 0) {
         phase = (s16)(-D_80094904 * 16);
         u = phase >> 4;
         v = 0x4000 - (phase >> 4);

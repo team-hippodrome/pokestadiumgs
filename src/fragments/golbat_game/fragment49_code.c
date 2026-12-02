@@ -22,6 +22,7 @@
 #include "BF50.h"
 #include "47580.h"
 #include "4420.h"
+#include "geo.h"
 
 void func_86100020(s8 *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4) {
     s32 value;
@@ -364,37 +365,35 @@ void func_86100A58(void) {
 }
 void func_86100A58_padding(void) {}
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 func_86100ACC(s32 a, void *p) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_86100ACC(s32 a, SceneDirectionalLight *p) {
     s16 pad;
     s32 x;
     s16 y;
     s16 z;
     if (a == 2) {
         func_80037120(
-            D_80094908 + 0xB4,
-            D_80094908 + 0xA8,
+            &D_80094908->unk_60.at,
+            &D_80094908->unk_60.eye,
             &x, &y, &z
         );
-        *(s16 *)((u8 *)p + 0x1C) = y + 0x2000;
-        *(s16 *)((u8 *)p + 0x1E) = z - 0x2000;
+        p->pitch = y + 0x2000;
+        p->yaw = z - 0x2000;
     }
     return 0;
 }
 
-extern s32 D_80094908;
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 
-s32 func_86100B34(s32 arg0, void *arg1) {
+s32 func_86100B34(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -1974,10 +1973,14 @@ void func_86105950(void) {
     }
 }
 
-extern void * D_8009491C;
+extern u8 D_8610A0D0[];
+extern Gfx D_8610A970[];
+extern void GeoRender_ApplyMaterialState(void);
+extern s32 func_8004C990(s32, s32);
+extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
 void func_86105AD8(s32 arg0, s32 arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     s32 *countPtr;
     s32 divisor;
@@ -1985,7 +1988,7 @@ void func_86105AD8(s32 arg0, s32 arg1) {
 
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_v0 = *(void **)((u8 *)context + 0x14);
+        temp_v0 = context->unk_000.unk_14;
         countPtr = *(s32 **)((u8 *)temp_v0 + 0x20);
         if (*(s32 *)((u8 *)temp_v0 + 0xC) & 0x10000000) {
             divisor = 1;
@@ -2120,13 +2123,15 @@ void func_86105CD8(void) {
 /* mkdraft:func_86105CD8 end */
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern s32 func_8004C990(s32, s32);
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_86105F68(s32 arg0, s32 arg1) {
-    void *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
         context = D_8009491C;
-        temp_v0 = *(void **)((u8 *)context + 0x14);
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0xDD, *(s32 *)temp_v0)));
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
@@ -2468,10 +2473,13 @@ void func_86106C54(void) {
 }
 /* mkdraft:func_86106C54 end */
 
-extern void * D_8009491C;
+extern u8 D_8610A890[];
+extern void GeoRender_ApplyMaterialState(void);
+extern s32 func_8004C990(s32, s32);
+extern u8 * func_8004CA60(u8 *);
 extern Gfx * D_800D0510;
 void func_86106E7C(s32 arg0, s32 arg1) {
-    u8 *root;
+    S1_unk_D_86002F58_004_000 *root;
     u8 *temp_a1;
     u8 *temp_a2;
     s32 temp;
@@ -2481,7 +2489,7 @@ void func_86106E7C(s32 arg0, s32 arg1) {
         return;
     }
     root = D_8009491C;
-    temp_a1 = *(u8 **)(root + 0x14);
+    temp_a1 = root->unk_000.unk_14;
     temp_a2 = *(u8 **)(temp_a1 + 0x20);
     gDPPipeSync(D_800D0510++);
     if ((*(s32 *)(temp_a1 + 0xC) << 1) < 0) {
@@ -3344,7 +3352,9 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
     return *(s32 *)((u8 *)D_8610AD20 + 0x97E8);
 }
 
-void func_86109AE0(s32 arg0, u8 *arg1) {
+extern u8 D_8610A224[];
+typedef struct { f32 x, y, z; } Vec_86109AE0;
+void func_86109AE0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 pad; // FAKE: retail frame is 0x28
     u8 *p;
     u8 *a;
@@ -3355,7 +3365,7 @@ void func_86109AE0(s32 arg0, u8 *arg1) {
     f32 dist;
 
     if (arg0 == 2) {
-        p = *(u8 **)(arg1 + 0x14);
+        p = arg1->unk_000.unk_14;
         a = D_8610A224 + *(u8 *)(p + 0x10) * 8;
         if (func_87F00930() == 0) {
             *(u32 *)(p + 0xC) += 1;
@@ -3374,26 +3384,27 @@ void func_86109AE0(s32 arg0, u8 *arg1) {
                 a[3] = a[3] - 1;
             } else {
                 a[3] = 0;
-                arg1[1] = arg1[1] & 0xFFFE;
+                arg1->unk_000.unk_01 = arg1->unk_000.unk_01 & 0xFFFE;
             }
         }
         q = *(u8 **)(p + 8);
         dist = sqrtf(*(f32 *)(q + 0x14) * *(f32 *)(q + 0x14) + *(f32 *)(q + 0x10) * *(f32 *)(q + 0x10)) / sqrtf(450.0f);
-        *(Vec3f *)(arg1 + 0x24) = *(Vec3f *)(q + 0xD0);
-        *(f32 *)(arg1 + 0x2C) = *(f32 *)(arg1 + 0x2C) - 20.0f;
-        *(f32 *)(arg1 + 0x30) = *(f32 *)(arg1 + 0x34) = *(f32 *)(arg1 + 0x38) = (0.1f * sinv + 2.25f) + (2.25f * dist * 0.5f);
+        *(Vec_86109AE0 *)&arg1->unk_024 = *(Vec_86109AE0 *)(q + 0xD0);
+        arg1->unk_024.z = arg1->unk_024.z - 20.0f;
+        arg1->unk_030.x = arg1->unk_030.y = arg1->unk_030.z = (0.1f * sinv + 2.25f) + (2.25f * dist * 0.5f);
     }
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern u8 D_8610A224[];
+extern void GeoRender_ApplyMaterialState(void);
 void func_86109D64(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *record;
     Func86109D64Color *color;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        record = *(void **)(context + 0x14);
+        context = D_8009491C;
+        record = context->unk_000.unk_14;
         color = (Func86109D64Color *)(D_8610A224 + (*(u8 *)((u8 *)record + 0x10) << 3));
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0x30E7FF, 0x5FFE9E38);

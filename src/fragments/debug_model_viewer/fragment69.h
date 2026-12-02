@@ -2,6 +2,7 @@
 #define _FRAGMENT69_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct {
     s16 id;
@@ -52,9 +53,9 @@ typedef struct {
 } Unk8F103194_Obj;
 
 /* Function prototypes */
-s32 func_8F100020(s32 arg0, u8 *arg1);
-s32 func_8F10008C(s32 arg0, void *arg1);
-s32 func_8F1000F4(s32 arg0, void *arg1);
+s32 func_8F100020(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 func_8F10008C(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_8F1000F4(s32 arg0, SceneDirectionalLight *arg1);
 void func_8F100160(void);
 void func_8F100218(void);
 void func_8F100290(void *arg0);

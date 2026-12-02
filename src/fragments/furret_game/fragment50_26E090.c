@@ -1,4 +1,6 @@
 #include "global.h"
+
+typedef struct { f32 x, y, z; } AuxPosition3;
 #include "fragment50.h"
 #include "fragments/minigame_shared_library/fragment64.h"
 #include "38A00.h"
@@ -7,6 +9,7 @@
 #include "40600.h"
 #include "3280.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 struct S1_GraphNode;
@@ -14,42 +17,45 @@ struct S1_MemoryBlock;
 
 extern u8 *D_8620E198;
 extern Gfx *D_800D0510;
-extern u8 *D_8009491C;
+extern u32 D_862091F0[];
+extern s32 func_8004C990(s32, s32);
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 extern u8 *func_87F025B8(void *, void (*)(void));
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern void func_87F024F4(void *, u8 *, s32);
 
-void SceneAux_UpdatePosition(s32 event, u8 *node) {
+void SceneAux_UpdatePosition(s32 event, S1_unk_D_86002F58_004_000 *node) {
     u32 index;
     if (event == 2) {
-        index = *(u32 *)(node + 20);
+        index = ((u32)node->unk_000.unk_14);
         switch (index) {
             case 0:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466576);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466576);
                 break;
             case 1:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466560);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466560);
                 break;
             case 2:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466608);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466608);
                 break;
             case 3:
-                *(Vec3f *)(node + 36) = *(Vec3f *)(D_8620E198 + 466592);
+                *(AuxPosition3 *)&node->unk_024 = *(AuxPosition3 *)(D_8620E198 + 466592);
                 break;
         }
-        *(f32 *)(node + 40) += 1.0f;
+        node->unk_024.y += 1.0f;
     }
 }
 
 void SceneAux_RenderModel(s32 event, void *node) {
-    u8 *current;
+    S1_unk_D_86002F58_004_000 *current;
     if (event == 5) {
         current = D_8009491C;
         gDPPipeSync(D_800D0510++);
         gDPSetCombineLERP(D_800D0510++, 0, 0, 0, TEXEL0, ENVIRONMENT, 0, TEXEL0, 0, 0, 0, 0, COMBINED, 0, 0, 0, COMBINED);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 150);
-        gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)func_8004C990(434, (*(AuxTextureIds *)(D_8620E198 + 474296))[*(u32 *)(current + 20)])));
+        gSPSegment(D_800D0510++, 15, func_8004CA60((u8 *)func_8004C990(434, (*(AuxTextureIds *)(D_8620E198 + 474296))[((u32)current->unk_000.unk_14)])));
         gSPDisplayList(D_800D0510++, *(Gfx **)(D_8620E198 + 473984));
         GeoRender_ApplyMaterialState();
     }

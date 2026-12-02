@@ -14,6 +14,7 @@
 #include "3D630.h"
 #include "39C70.h"
 #include "3280.h"
+#include "geo.h"
 
 extern void *D_8620E198;
 extern void *D_87F119DC;
@@ -181,9 +182,8 @@ s32 func_86200738(s32 arg0, s32 arg1) {
     return 1;
 }
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 func_86200794(s32 a, void *p) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_86200794(s32 a, SceneDirectionalLight *p) {
     s16 pad;
     s32 x;
     s16 y;
@@ -191,29 +191,28 @@ s32 func_86200794(s32 a, void *p) {
 
     if (a == 2) {
         func_80037120(
-            D_80094908 + 0xB4,
-            D_80094908 + 0xA8,
+            &D_80094908->unk_60.at,
+            &D_80094908->unk_60.eye,
             &x,
             &y,
             &z
         );
-        *(s16 *)((u8 *)p + 0x1C) = y + 0x2000;
-        *(s16 *)((u8 *)p + 0x1E) = z - 0x2000;
+        p->pitch = y + 0x2000;
+        p->yaw = z - 0x2000;
     }
     return 0;
 }
 
-extern s32 D_80094908;
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-s32 func_862007FC(s32 arg0, void *arg1) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }

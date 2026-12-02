@@ -1,4 +1,8 @@
 #include "global.h"
+// Declared here before geo.h on purpose: with the first declaration of D_80094908 in a header,
+// IDO places func_83303640's function-scope static D_8330ABFC after D_8330AC00 instead of before it.
+extern struct S1_unk_D_86002F34_00C *D_80094908;
+#include "geo.h"
 #include "controller.h"
 #include "color_adjustment.h"
 #include "fragment57.h"
@@ -34,6 +38,8 @@ static f32 D_8330ACDC;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
+extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
+extern u8 D_8330A338[];
 #define F338 (*(f32 *)D_8330A338)
 extern s32 func_8003C9B8();
 extern void func_8003F1DC(void *);
@@ -334,7 +340,7 @@ extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 extern void func_800371B4(void *, f32 *, f32, s16, s16);
 extern f32 D_8330ACDC;
 extern Func83300CB0Entry D_83308E9C[];
@@ -486,8 +492,7 @@ s32 func_83300CB0(s32 arg0, u8 *arg1) {
 
 
 /* mkdraft:func_833015C8 begin */
-extern void *D_80094908;
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
@@ -527,7 +532,7 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
         if (*(s32 *)((u8 *)&D_8330A2B0 + 0x10) > 0 && *(s32 *)((u8 *)&D_8330A2B0 + 0x10) < 4) {
             mode_flag = 0;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &distance, &angleX, &angleY);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = (*(s16 *)((u8 *)&D_8330A2B0 + 0xF4) + angleX) + 0x2000;
         *(s16 *)(dst + 0x1E) = angleY - ((*(s16 *)((u8 *)&D_8330A2B0 + 0xF6) + 0x2000) * mode_flag);
     }
@@ -536,8 +541,7 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
 /* mkdraft:func_833015C8 end */
 
 /* mkdraft:func_8330173C begin */
-extern void *D_80094908;
-extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, f32 *, s16 *, s16 *);
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
 
@@ -577,7 +581,7 @@ s32 func_8330173C(s32 arg0, u8 *arg1) {
         if (*(s32 *)((u8 *)&D_8330A2B0 + 0x10) > 0 && *(s32 *)((u8 *)&D_8330A2B0 + 0x10) < 4) {
             mode_flag = 0;
         }
-        func_80037120((u8 *)D_80094908 + 0xB4, (u8 *)D_80094908 + 0xA8, &distance, &angleX, &angleY);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
         *(s16 *)(dst + 0x1C) = -0x2000 - (u32)(*(s16 *)((u8 *)&D_8330A2B0 + 0x108) + angleX);
         *(s16 *)(dst + 0x1E) = (*(s16 *)((u8 *)&D_8330A2B0 + 0x10A) + 0x6000) * mode_flag + angleY;
     }
@@ -633,6 +637,8 @@ extern s32 func_800428F8(s32);
 extern void *func_80004B4C(s32, s32);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
+extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
+extern s32 D_8330ABE0;
 extern void func_83303AB0(s32);
 extern void func_83305C1C(s32);
 extern void main_pool_push_state(s32);
@@ -719,6 +725,8 @@ extern void func_8003F03C(s32, void *);
 extern s32 func_800356CC(s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern ColorAdjustment D_833091E0;
+extern s32 D_8330AA70[];
+extern S1_unk_D_86002F58_004_000 D_8330A638[];
 
 s32 func_83301C60(void) {
     void *block;
@@ -754,11 +762,11 @@ s32 func_83301C60(void) {
     }
     n = 1;
     for (i = 0; i < n; i++) {
-        func_8003F018((u8 *)&D_8330A4D0 + i * 0x168);
+        func_8003F018(&D_8330A4D0[i]);
         D_8330ABD8 = *(u8 *)(D_83308E34 + 4);
-        *(f32 *)((u8 *)&D_8330A4D0 + i * 0x168 + 0x30) = 8.0f;
-        *(f32 *)((u8 *)&D_8330A4D0 + i * 0x168 + 0x38) = 8.0f;
-        *(f32 *)((u8 *)&D_8330A4D0 + i * 0x168 + 0x34) = 8.0f;
+        D_8330A4D0[i].unk_030.x = 8.0f;
+        D_8330A4D0[i].unk_030.z = 8.0f;
+        D_8330A4D0[i].unk_030.y = 8.0f;
         if (D_833090AC == 1) {
             D_8330ABDC = func_8003570C() % 101 + 1;
             D_8330ABE0 = func_8003570C() % 101 + 1;
@@ -789,13 +797,13 @@ s32 func_83301C60(void) {
     *(f32 *)((u8 *)D_8330AA70 + 0x2C) = 0.0f;
     *(f32 *)((u8 *)D_8330AA70 + 0x28) = 0.0f;
     for (i = 0; i < 3; i++) {
-        func_8003F018(D_8330A638 + i * 0x168);
-        *(f32 *)(D_8330A638 + i * 0x168 + 0x30) = 1.0f;
-        *(f32 *)(D_8330A638 + i * 0x168 + 0x38) = 1.0f;
-        *(f32 *)(D_8330A638 + i * 0x168 + 0x34) = 1.0f;
-        *(f32 *)(D_8330A638 + i * 0x168 + 0x24) = 0.0f;
-        *(f32 *)(D_8330A638 + i * 0x168 + 0x2C) = 0.0f;
-        *(f32 *)(D_8330A638 + i * 0x168 + 0x28) = 0.0f;
+        func_8003F018(&D_8330A638[i]);
+        D_8330A638[i].unk_030.x = 1.0f;
+        D_8330A638[i].unk_030.z = 1.0f;
+        D_8330A638[i].unk_030.y = 1.0f;
+        D_8330A638[i].unk_024.x = 0.0f;
+        D_8330A638[i].unk_024.z = 0.0f;
+        D_8330A638[i].unk_024.y = 0.0f;
     }
 }
 
@@ -3055,6 +3063,11 @@ M2C_UNK func_8003F2C4(s32, M2C_UNK *, s32);         /* extern */
 M2C_UNK func_8003F3BC(M2C_UNK *, s32);              /* extern */
 void func_83300020(s32);                     /* extern */
 void func_833003B0(s32 arg0);                     /* extern */
+void func_83303640();
+extern u8 *D_83308E34;
+extern s32 D_8330A4CC;
+extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
+extern s32 D_8330ABD8;
 
 void func_83306BF0(void) {
     func_83300020(1);
@@ -3192,6 +3205,7 @@ void func_83306D0C_padding(void) {}
 extern ControllerState *D_80087200;
 struct unk_D_8330A2B0;
 extern struct unk_D_8330A2B0 D_8330A2B0;
+extern S1_unk_D_86002F58_004_000 D_8330A4D0[];
 
 
 void func_83307088(void)
@@ -3694,6 +3708,10 @@ s32 func_83307C2C(s32 arg0) {
 }
 
 
+
+extern S1_unk_D_86002F58_004_000 D_8330A638[];
+extern u8 D_8330A7A0[];
+extern u8 D_8330A908[];
 extern s32 D_8330AC58;
 extern s32 D_83308E84[];
 extern s32 StageContext_GetFadeMode(void);

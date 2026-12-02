@@ -1,10 +1,9 @@
 #include "global.h"
 #include "fragment26.h"
+#include "geo.h"
 
 
 // Texture record read by func_81005E00: a scroll multiplier and eight RGBA16 64x32 frames.
-extern u8 *D_8009491C;
-extern u16 D_80094904;
 // Loads frame (D_80094904 & 7) of arg1 as a 64x32 RGBA16 texture with an s-scroll of
 // 0x4000 - unk_00 * D_80094904, unless byte 0x1C of D_8009491C is set; always ends the list.
 // Same body as Pokemon Stadium 1 LoadTextureBlockWithTileSize
@@ -18,7 +17,7 @@ void func_81005E00(Gfx *gfx, u32 *arg1) {
     s16 temp_v0;
 
     var_a4 = 1; // FAKE
-    if (D_8009491C[0x1C] == 0) {
+    if (D_8009491C->textureMode == 0) {
         ptr = (unk_func_81005E00 *)arg1;
         var_a3 = D_80094904;
         temp_v0 = 0x4000 - (ptr->unk_00 * var_a3);

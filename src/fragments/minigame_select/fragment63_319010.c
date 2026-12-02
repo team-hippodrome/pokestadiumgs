@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "color_adjustment.h"
 #include "fragment63.h"
 #include "dp_intro.h"
@@ -44,18 +45,20 @@ void func_87E15874(f32 *arg0, f32 *arg1, f32 *arg2) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern s32 func_8004C990(s32, s32);
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E15920(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCFC38);
         gSPSegment(D_800D0510++, 0xF,
                    func_8004CA60((u8 *)func_8004C990(
-                       0x1B2, *(s32 *)(context + 0x3C) + 2)));
+                       0x1B2, ((s32)context->unk_03C.rgba) + 2)));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 0x108));
         GeoRender_ApplyMaterialState();
     }
@@ -563,13 +566,15 @@ s32 func_87E176A0(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern s32 func_8004C990(s32, s32);
+extern u8 *func_8004CA60(u8 *);
+extern void GeoRender_ApplyMaterialState(void);
 void func_87E176FC(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCFC38);
         gSPSegment(D_800D0510++, 0xF,

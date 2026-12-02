@@ -2,6 +2,7 @@
 #define _FRAGMENT49_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef union { f32 f; s32 i; } Coord86100F1C;
 
@@ -90,8 +91,8 @@ void func_86100874(void);
 void func_861008E8(void);
 void func_86100A58(void);
 void func_86100A58_padding(void);
-s32 func_86100ACC(s32 a, void *p);
-s32 func_86100B34(s32 arg0, void *arg1);
+s32 func_86100ACC(s32 a, SceneDirectionalLight *p);
+s32 func_86100B34(s32 arg0, SceneDirectionalLight *arg1);
 s32 func_86100BA0(s32 arg0, void *arg1);
 void func_86100BE0(void *arg0);
 void func_86100CFC(void *arg0);
@@ -163,7 +164,7 @@ void func_86109404(void);
 void func_86109510(void);
 void func_86109864(void);
 s32 fragment49_main(s32 arg0, s32 arg1);
-void func_86109AE0(s32 arg0, u8 *arg1);
+void func_86109AE0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_86109D64(s32 arg0, s32 arg1);
 void func_86109F78(void *arg0, void *arg1);
 

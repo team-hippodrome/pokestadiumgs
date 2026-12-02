@@ -2,6 +2,7 @@
 #define _FRAGMENT19_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct F19WipeSetup {
     /* 0x00 */ s16 unk_00;
@@ -159,8 +160,8 @@ s32 func_8230362C(s32 arg0, s32 arg1);
 s32 func_82303B5C(void);
 void func_82303B94(s32 arg0, s8 *arg1);
 void func_82303E14(u8 *arg0);
-s32 func_82304260(s32 arg0, u8 *arg1);
-s32 func_823043D8(s32 arg0, void *arg1);
+s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 func_823043D8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_823049A8(s32 arg0, s32 arg1);
 s32 func_82304C88(s32 arg0, s32 arg1);
 s32 func_823052FC(s32 arg0, s32 arg1);
@@ -190,7 +191,7 @@ s32 func_82301EF0(s32 arg0, s16 *arg1);
 s32 func_82303A04(s32 arg0, s32 arg1);
 void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
 s32 func_82303D84(u32 arg0);
-s32 func_82304520(s32 arg0, s32 arg1);
+s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s32 alpha);
 void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBottom, s32 alpha);
 void func_8230583C(u8 *arg0);

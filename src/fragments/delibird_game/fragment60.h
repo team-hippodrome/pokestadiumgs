@@ -2,6 +2,7 @@
 #define _FRAGMENT60_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct unk_D_86A443F0_108 {
     /* 0x00 */ s32 count;
@@ -125,8 +126,8 @@ typedef struct {
 
 /* Function prototypes */
 s32 func_86A00020(s32 arg0, void *camera);
-s32 func_86A000DC(s32 arg0, void *arg1);
-s32 func_86A00144(s32 arg0, void *arg1);
+s32 func_86A000DC(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_86A00144(s32 arg0, SceneDirectionalLight *arg1);
 void StageState_ResetPoolsAndDefaults(void);
 void func_86A003A8(void);
 void func_86A004AC(void);

@@ -4,6 +4,7 @@
 #include "3EA20.h"
 #include "3E40.h"
 #include "3280.h"
+#include "geo.h"
 
 void func_84100020(u8 *arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x14) |= arg1;
@@ -1181,9 +1182,14 @@ void func_841029DC(void) {
     }
 }
 
-extern void func_84104528(void *, Vec3f, f32);
-extern void func_84104590(void *, Vec3f, f32, s16);
-extern void func_84104668(void *, Vec3f, f32, s16);
+
+extern void func_841039AC(s16, s16, s16, f32);
+extern void func_841039F4(s16, s16, s16, f32);
+extern void func_841043AC(S1_Vec3f, S1_Vec3s, f32);
+extern void func_84104428(S1_Vec3f, S1_Vec3s, f32);
+extern void func_84104528(void *, S1_Vec3f, f32);
+extern void func_84104590(void *, S1_Vec3f, f32, s16);
+extern void func_84104668(void *, S1_Vec3f, f32, s16);
 
 // Passes the record's position (0x20), rotation (0x6A) and scale (0x18) to the
 // handler for type, all defined in fragment79_372DE0.
@@ -1343,7 +1349,9 @@ void func_841032F0(u8 *record, s32 matrix) {
     gSPDisplayList(D_800D0510++, *(u32 *)(model + 8));
 }
 
-extern u8 *D_80094910;
+extern void func_841031F4(u8 *, void *, s32);
+extern s32 func_84100054(u8 *arg0, s32 arg1);
+extern s32 func_84100074(u8 *arg0, s32 arg1);
 void func_84103394(s32 arg0) {
     s32 i;
     s32 result;
@@ -1360,7 +1368,7 @@ void func_84103394(s32 arg0) {
                     if ((child != NULL) && ((*(u32 *)((u8 *)child + 8) & 2) != 0)) {
                         result = 3;
                     }
-                    if (result == *(s16 *)(D_80094910 + 0x18)) {
+                    if (result == D_80094910->unk_18) {
                         func_841031F4(record, child, arg0);
                     }
                 }

@@ -12,6 +12,7 @@
 #include "3280.h"
 #include "7A50.h"
 #include "65820.h"
+#include "geo.h"
 
 
 void func_86400020(void) {
@@ -159,14 +160,15 @@ void * func_8004C990();
 extern void *func_8004CA60(void *);
 extern void func_8003CD84(void);
 extern Gfx *D_800D0510;
-extern void *D_8009491C;
+extern u8 D_86409718[];
+extern u8 D_864098C0[];
 /* Draws one HUD-style quad: picks a palette entry from D_86409718 and a colour from the
  * object's flags at 0xC, fades it out by the rounded 10Hz frame count, then queues
  * pipe-sync / env-colour / segment / display-list into D_800D0510 and flushes. */
 
 
 void func_864004B4(s32 arg0, s32 arg1) {
-    u8 *link;
+    S1_unk_D_86002F58_004_000 *link;
     u8 *obj;
     f32 alpha;
     u8 r;
@@ -177,7 +179,7 @@ void func_864004B4(s32 arg0, s32 arg1) {
         return;
     }
     link = D_8009491C;
-    obj = *(u8 **)((u8 *)link + 0x14);
+    obj = link->unk_000.unk_14;
     idx = D_86409718[(*((s32 *)(obj + 0x1C)) % 16) / 2];
     alpha = 255.0f; alpha -= (255.0f * (f32)*((s32 *)(obj + 0x1C))) / (f32)((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f ? (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f) : (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f));
     if (*((s32 *)(obj + 0xC)) & 0x01000000) {
@@ -209,10 +211,9 @@ void func_864004B4(s32 arg0, s32 arg1) {
 }
 
 extern void func_87F05FB0(s32, s32, s32, s32, s32);
-extern s32 D_80094908;
-void func_864007B8(s32 arg0, s32 arg1) {
+void func_864007B8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     if (arg0 == 2) {
-        func_87F05FB0(arg1 + 0x60, D_80094908 + 0x64, arg1 + 0x24, arg1 + 0x1E, arg1 + 0x30);
+        func_87F05FB0(&arg1->unk_060, D_80094908->unk_60.mtxf.mf, &arg1->unk_024, &arg1->unk_01E, &arg1->unk_030);
     }
 }
 

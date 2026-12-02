@@ -1,10 +1,10 @@
 #include "global.h"
+#include "geo.h"
 #include "6DEC0.h"
 #include "56F90.h"
 #include "585D0.h"
 
 
-extern u16 D_80094904;
 extern u32 D_80128C54;
 
 // Close to Pokemon Stadium's Particle_UpdateFrameCounters; GS copies the u16 frame

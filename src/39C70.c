@@ -313,18 +313,18 @@ void Geo_PrepareShadowChildren(s32 root) {
     }
 }
 
-void Geo_NodeReference(void *arg0) {
+void Geo_NodeReference(S1_unk_D_86002F34_alt2 *arg0) {
     S1_func_D_86002F34_000_010 callback;
     S1_GraphNode *child;
-    callback = NULL;
-    child = ((unk_func_8003A3EC *)arg0)->unk_18;
-    if (child != NULL && (child->unk_01 & 1) != 0) {
+    callback = 0;
+    child = arg0->unk_18;
+    if (child != 0 && (child->unk_01 & 1) != 0) {
         D_80124D60 = 0;
         callback = child->unk_10;
-        if (callback != NULL) {
+        if (callback != 0) {
             D_80124D60 = callback(2, child);
         }
-        ((void (*)(void *))((void **)D_80094924)[child->unk_00])(child);
+        ((void (*)(S1_GraphNode *))D_80094924[child->unk_00])(child);
     }
     Geo_ProcessNodeChildren(arg0);
 }
@@ -377,10 +377,10 @@ void Geo_NodeType3Pass(s32 arg0) {
 }
 
 void Geo_NodeModelRoot(void *root) {
-    ModelFrame *node = (ModelFrame *)root;
+    S1_unk_D_86002F34_alt1 *node = (S1_unk_D_86002F34_alt1 *)root;
     if (((S1_GraphNode *)root)->unk_0C != NULL) {
-        node->unknown1D = 0;
-        node->unknown20 = -1;
+        node->unk_1D = 0;
+        node->unk_20 = -1;
         node->lights = (Lights7 *)Gfx_AllocDisplayList(sizeof(Lights7));
         node->lightCount = 0;
         node->activeLights = 0;
@@ -438,15 +438,10 @@ void Geo_NodePerspective(void *root) {
     }
 }
 
-void Geo_NodeBackground(u8 *arg0) {
-    S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18;
-    GfxImage_FillRectangle(&D_800D0510, state->x, state->y, state->width, state->height, ((unk_func_8003ABA0 *)arg0)->unk_18);
-    gDPPipeSync(D_800D0510++);
-    gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000);
-}
+void Geo_NodeBackground(S1_unk_D_86002F34_alt16 *arg0) { S1_unk_D_86002F34_00C_018 *state = &D_80094908->unk_18; GfxImage_FillRectangle(&D_800D0510, state->x, state->y, state->width, state->height, arg0->unk_18); gDPPipeSync(D_800D0510++); gSPSetOtherMode(D_800D0510++, G_SETOTHERMODE_H, 20, 2, 0x100000); }
 
 void Geo_NodeClearDepth(s32 arg0) {
-    S1_unk_D_86002F34_00C_018 *state = &((S1_unk_D_86002F34_00C *)D_80094908)->unk_18;
+    S1_unk_D_86002F34_00C_018 *state = &D_80094908->unk_18;
     GfxImage_ClearDepthRectangle(&D_800D0510, state->x, state->y, state->width, state->height);
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_2CYCLE);
@@ -456,8 +451,8 @@ void func_8003AC84(s32 arg0) {}
 
 void Geo_NodeFog(S1_GraphNode *root) {
     S1_unk_D_86002F34_alt3 *node = (S1_unk_D_86002F34_alt3 *)root;
-    D_80094910->unknown1D = 1;
-    D_80094910->unknown20 = node->unk_1C;
+    D_80094910->unk_1D = 1;
+    D_80094910->unk_20 = node->unk_1C;
     gSPFogPosition(D_800D0510++, node->unk_18, node->unk_1A);
     gSPSetGeometryMode(D_800D0510++, G_FOG);
     gDPSetColor(D_800D0510++, G_SETFOGCOLOR, node->unk_1C);
@@ -545,7 +540,8 @@ extern void func_8003D888(s16, Mtx *);
 extern void func_8003A370(s32);
 
 
-void func_8003B350(u8 *arg0) {
+
+void func_8003B350(unk_func_800384C0 *arg0) {
     s32 pad[2];
     MtxF *matrix;
     Vec3f position;
@@ -553,9 +549,9 @@ void func_8003B350(u8 *arg0) {
     s32 index;
 
     matrix = &((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top];
-    if (((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_000.unk_02 & 2) {
+    if (D_8009491C->unk_000.unk_02 & 2) {
         Vec3f_SetComponentsDuplicate(&position, matrix->mf[3][0], 0.0f, matrix->mf[3][2]);
-        Vec3s_SetComponents(&rotation, 0, ((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_01E.y, 0);
+        Vec3s_SetComponents(&rotation, 0, D_8009491C->unk_01E.y, 0);
         MtxF_SetRotationTranslationF(((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top + 1].mf, &position, &rotation);
         ((SceneTransformPool *)&D_80124F68)->top++;
         func_800390D8(NULL);
@@ -565,9 +561,9 @@ void func_8003B350(u8 *arg0) {
     }
     // FAKE: alias write of D_80094920 (the word after D_8009491C); the named form
     // folds the address into $s0 and costs an instruction. See func_8003B350.report.md.
-    ((u8 **)&D_8009491C)[1] = arg0;
+    ((unk_func_800384C0 **)&D_8009491C)[1] = arg0;
     for (index = 0; index < 128; index++) D_80124D68[index] = 0;
-    if (((unk_D_80094920 *)arg0)->unk_28 & 1) {
+    if (arg0->unk_28 & 1) {
         func_8003A370((s32)arg0);
     }
     func_8003A2C8(arg0);
@@ -601,27 +597,27 @@ void Geo_NodeSwitchCase(S1_GraphNode *root) {
     }
 }
 
-void func_8003B5AC(u8 *arg0) {
+void func_8003B5AC(S1_unk_D_86002F34_alt5 *arg0) {
     struct {
         u8 unused[8];
         f32 matrix[4][4];
     } scratch;
 
-    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f *)(arg0 + 0x18), (Vec3s *)(arg0 + 0x24));
+    MtxF_SetRotationTranslationF(scratch.matrix, (Vec3f *)&arg0->unk_18, (Vec3s *)&arg0->unk_24);
     GeoRender_PushMultipliedMatrix((MtxF *)scratch.matrix, NULL);
     Geo_ProcessNodeChildren(arg0);
     ((SceneTransformPool *)&D_80124F68)->top--;
 }
 
-void func_8003B600(u8 *arg0) {
+void func_8003B600(S1_unk_D_86002F34_alt22 *arg0) {
     s32 status = 0;
-    if (D_80094920 != NULL && (((unk_D_80094920 *)D_80094920)->unk_28 & 1) != 0) {
+    if (D_80094920 != NULL && (D_80094920->unk_28 & 1) != 0) {
         status = 1;
     }
     if (status != 0) {
-        GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), (Mtx *)D_8009499C);
+        GeoRender_PushScaledMatrix(&arg0->unk_18, (Mtx *)D_8009499C);
     } else {
-        D_8009499C = (s32)GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), NULL);
+        D_8009499C = (s32)GeoRender_PushScaledMatrix(&arg0->unk_18, NULL);
     }
     Geo_ProcessNodeChildren(arg0);
     ((SceneTransformPool *)&D_80124F68)->top--;
@@ -643,7 +639,7 @@ void Geo_NodeAnimatedPart(s32 root) {
     s32 reuse;
     pushed = 0;
     reuse = 0;
-    if (D_80094920 != NULL && (((unk_D_80094920 *)D_80094920)->unk_28 & 1) != 0) {
+    if (D_80094920 != NULL && (D_80094920->unk_28 & 1) != 0) {
         reuse = 1;
     }
     rotation = node->unk_1E;
@@ -734,12 +730,10 @@ void Geo_PrepareAnimatedPart(s32 root) {
     }
 }
 
-void func_8003BC48(void *arg0) {
-    unk_func_8003BC48 *node = (unk_func_8003BC48 *)arg0;
-
-    if (node->unk_18 != 0) {
-        GeoRender_SubmitMaterial(node->unk_00.unk_03, (Mtx *)D_80124D68[node->unk_1C]);
-        func_8003DA20(node->unk_18, (node->unk_00.unk_02 & 4) != 0);
+void func_8003BC48(S1_unk_D_86002F34_alt7 *arg0) {
+    if (arg0->unk_18 != 0) {
+        GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124D68[arg0->unk_1C]);
+        func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0);
     }
     Geo_ProcessNodeChildren(arg0);
 }
@@ -786,35 +780,18 @@ void Geo_NodeModelPart(void *root) {
     }
 }
 
-void func_8003BEF0(void *arg0) {
-    unk_func_8003BEF0 *node = (unk_func_8003BEF0 *)arg0;
-    s32 *counter = &D_80126008;
+void func_8003BEF0(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D_80126008; GeoRender_PushMultipliedMatrix(&arg0->unk_1C, 0); if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) { GeoRender_SubmitMaterial(arg0->unk_00.unk_03, ((s32 *)&D_80124F68)[*(s32 *)((u8 *)&D_80124F68 + 0x10A0) + 0x400]); if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00); func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
 
-    GeoRender_PushMultipliedMatrix(&node->unk_1C, NULL);
-    if (node->unk_18 != 0 || node->unk_00.unk_10 != NULL) {
-        GeoRender_SubmitMaterial(node->unk_00.unk_03, ((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top]);
-        if (node->unk_00.unk_10 != NULL) {
-            node->unk_00.unk_10(5, &node->unk_00);
-        }
-        func_8003DA20(node->unk_18, (node->unk_00.unk_02 & 4) != 0);
-    }
-    Geo_ProcessNodeChildren(arg0);
-    *counter = *counter - 1;
-}
-
-void func_8003BF9C(void *arg0) {
+void func_8003BF9C(S1_unk_D_86002F34_alt9 *arg0) {
     MtxF sp30;
-    unk_func_8003BF9C *node = (unk_func_8003BF9C *)arg0;
-
-    func_80036714(&sp30, (s32)&((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.mtxf, (s32)&((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top], (s32)&node->unk_1C, node->unk_28);
-    ((SceneTransformPool *)&D_80124F68)->top++;
-    GeoRender_SetMatrix(&sp30, NULL);
-    if (node->unk_18 != 0 || node->unk_00.unk_10 != NULL) {
-        GeoRender_SubmitMaterial(node->unk_00.unk_03, ((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top]);
-        if (node->unk_00.unk_10 != NULL) {
-            node->unk_00.unk_10(5, &node->unk_00);
-        }
-        func_8003DA20(node->unk_18, (node->unk_00.unk_02 & 4) != 0);
+    u8 (*pool)[0x40] = (u8 (*)[0x40])(void *)&D_80124F68;
+    func_80036714(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)pool[*(s32 *)((u8 *)&D_80124F68 + 0x10A0)], (s32)&arg0->unk_1C, arg0->unk_28);
+    (*(s32 *)((u8 *)&D_80124F68 + 0x10A0))++;
+    GeoRender_SetMatrix(&sp30, 0);
+    if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) {
+        GeoRender_SubmitMaterial(arg0->unk_00.unk_03, ((s32 *)&D_80124F68)[*(s32 *)((u8 *)&D_80124F68 + 0x10A0) + 0x400]);
+        if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00);
+        func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0);
     }
     Geo_ProcessNodeChildren(arg0);
     ((SceneTransformPool *)&D_80124F68)->top--;
@@ -835,7 +812,7 @@ void Geo_NodeDisplayList(void *arg0) {
 }
 
 void Geo_NodeShadowTexture(void *root) {
-    Color_RGBA8_u32 color;
+    S1_Color_RGBA8_u32 color;
     S1_unk_D_86002F34_alt10 *node = (S1_unk_D_86002F34_alt10 *)root;
     s32 texture;
     s32 material;
@@ -849,28 +826,27 @@ void Geo_NodeShadowTexture(void *root) {
         color.rgba = node->unk_24.rgba;
     }
     if (node->unk_1C >= 0) {
-        texture = ((unk_D_80094920 *)D_80094920)->unk_18 + node->unk_1C * 12;
+        texture = D_80094920->unk_18 + node->unk_1C * 12;
     }
     if (node->unk_1E >= 0) {
-        material = ((unk_D_80094920 *)D_80094920)->unk_1C + node->unk_1E * 12;
+        material = D_80094920->unk_1C + node->unk_1E * 12;
     }
     if (D_8009491C != NULL) {
-        color.r = (color.r * ((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_03C.r) / 255;
-        color.g = (color.g * ((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_03C.g) / 255;
-        color.b = (color.b * ((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_03C.b) / 255;
+        color.r = (color.r * D_8009491C->unk_03C.r) / 255;
+        color.g = (color.g * D_8009491C->unk_03C.g) / 255;
+        color.b = (color.b * D_8009491C->unk_03C.b) / 255;
     }
-    func_8003EE20(&texture, ((unk_D_80094920 *)D_80094920)->unk_18, node->unk_20);
+    func_8003EE20(&texture, D_80094920->unk_18, node->unk_20);
     GeoRender_SetMaterialTexture(node->unk_22, color, (void *)texture, (void *)material, display_list);
     Geo_ProcessNodeChildren(root);
 }
 
 void func_8003C2D8(s32 id) {
     MtxF *matrix;
-    SceneAnchorPosition *anchor;
-    if (((SceneDisplayObjectAnchors *)D_8009491C) != NULL) {
-        if (((SceneDisplayObjectAnchors *)D_8009491C)->anchorCount < 12) {
-            anchor = &((SceneDisplayObjectAnchors *)D_8009491C)->anchors[
-                ((SceneDisplayObjectAnchors *)D_8009491C)->anchorCount++];
+    S1_unk_D_86002F58_004_000_0A8 *anchor;
+    if (D_8009491C != NULL) {
+        if (D_8009491C->anchorCount < 12) {
+            anchor = &D_8009491C->anchors[D_8009491C->anchorCount++];
             matrix = &((SceneTransformPool *)&D_80124F68)->matrices[
                 ((SceneTransformPool *)&D_80124F68)->top];
             anchor->id = id;
@@ -881,8 +857,8 @@ void func_8003C2D8(s32 id) {
     }
 }
 
-void Geo_NodeAnchor(void *arg0) {
-    func_8003C2D8(((unk_func_8003C38C *)arg0)->unk_18);
+void Geo_NodeAnchor(S1_unk_D_86002F34_alt23 *arg0) {
+    func_8003C2D8(arg0->unk_18);
     Geo_ProcessNodeChildren(arg0);
 }
 
@@ -904,7 +880,7 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
     }
     Vec3f_SetComponentsDuplicate(&position, current->mf[3][0], current->mf[3][1] + node->unk_1E, current->mf[3][2]);
     position.y = 0.0f;
-    if (((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_000.unk_02 & 0x40) {
+    if (D_8009491C->unk_000.unk_02 & 0x40) {
         Vec3f_SetComponentsDuplicate(&up, 0.0f, 1.0f, 0.0f);
         func_80036D8C(&current->mf[0][0], &scale.x);
         height_scale = 1.0f - ((current->mf[3][1] - position.y) / 1000.0f);
@@ -916,7 +892,7 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
         }
         scale.x *= (node->unk_1A / 100.0f) * height_scale;
         scale.z *= (node->unk_1C / 100.0f) * height_scale;
-        MtxF_SetOrthonormalBasis(basis.mf, &up, &position, ((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_01E.y);
+        MtxF_SetOrthonormalBasis(basis.mf, &up, &position, D_8009491C->unk_01E.y);
         MtxF_ScaleRows(&((SceneTransformPool *)&D_80124F68)->matrices[((SceneTransformPool *)&D_80124F68)->top + 1], &basis, &scale);
         ((SceneTransformPool *)&D_80124F68)->top++;
         GeoRender_CommitMatrix(NULL);
@@ -926,13 +902,13 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
             gSPBranchList(&commands[1], func_80003240(D_1000D08));
         }
         gDPSetEnvColor(&commands[0], 0, 0, 0, (s32)(120.0f * height_scale));
-        if (((S1_unk_D_86002F58_004_000 *)D_8009491C)->unk_000.unk_02 & 2) {
+        if (D_8009491C->unk_000.unk_02 & 2) {
             GeoRender_SubmitMaterial(7, ((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top]);
         } else {
             GeoRender_SubmitMaterial(6, ((SceneTransformPool *)&D_80124F68)->stack[((SceneTransformPool *)&D_80124F68)->top]);
         }
         gDPSetFogColor(D_800D0510++, 255, 255, 255, 0);
-        gDPSetPrimColor(D_800D0510++, 0, ((S1_unk_D_86002F58_004_000 *)D_8009491C)->materialAlpha, 255, 255, 255, 255);
+        gDPSetPrimColor(D_800D0510++, 0, D_8009491C->materialAlpha, 255, 255, 255, 255);
         func_8003DA20((u32)commands & 0x1FFFFFFF, 1);
         Geo_ProcessNodeChildren(node);
         ((SceneTransformPool *)&D_80124F68)->top--;
@@ -1003,14 +979,14 @@ void GeoRender_AdvanceFrameCounter(void) { D_80094904++; }
 
 s32 GeoRender_IsModelFrameCurrent(void) { s32 var_v1 = 1; if (D_80094910 != NULL) { var_v1 = D_80094910->unk_1A == D_80094904; } return var_v1; }
 
-S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out) {
+S1_Vec3f *GeoRender_FindAnchorPosition(S1_unk_D_86002F58_004_000 *object, s16 id, S1_Vec3f *out) {
     s32 i;
-    for (i = 0; i < ((SceneDisplayObjectAnchors *)object)->anchorCount; i++) {
-        if (id == ((SceneDisplayObjectAnchors *)object)->anchors[i].id) {
+    for (i = 0; i < object->anchorCount; i++) {
+        if (id == object->anchors[i].id) {
             if (out != NULL) {
-                *out = ((SceneDisplayObjectAnchors *)object)->anchors[i].position;
+                *out = object->anchors[i].position;
             }
-            return &((SceneDisplayObjectAnchors *)object)->anchors[i].position;
+            return &object->anchors[i].position;
         }
     }
     return NULL;

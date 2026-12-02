@@ -1,5 +1,4 @@
 #include "global.h"
-#include "fragment17.h"
 #include "44E70.h"
 #include "47580.h"
 #include "4EE50.h"
@@ -15,8 +14,8 @@
 #include "4F800.h"
 #include "4CC20.h"
 #include "7A50.h"
-extern void _bzero(u8 *, size_t);
-
+#include "fragment17.h"
+#include "geo.h"
 
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
@@ -521,7 +520,10 @@ s32 func_8220A098(void *arg0) {
     Vec3f_SetComponentsDuplicate((f32 *)((u8 *)arg0 + 0x30), x, D_822106C8, 1.0f);
 }
 
-s32 func_8220A154(s32 arg0, void *arg1) { s32 flag = *(s32 *)((u8 *)arg1 + 0x14); switch (arg0) { case 0: func_82208EB0(arg1); break; case 2: if (flag == 0) { func_82209EA8(); func_82209F50(arg1); } else { func_8220A098(arg1); } break; } return 0; }
+extern s32 func_82208EB0(void *);
+extern s32 func_82209F50(void *);
+extern s32 func_8220A098(void *);
+s32 func_8220A154(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) { s32 flag = ((s32)arg1->unk_000.unk_14); switch (arg0) { case 0: func_82208EB0(arg1); break; case 2: if (flag == 0) { func_82209EA8(); func_82209F50(arg1); } else { func_8220A098(arg1); } break; } return 0; }
 
 void func_8220A1C4(s32 texture) {
     s32 alpha;

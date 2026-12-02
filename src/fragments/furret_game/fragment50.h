@@ -2,6 +2,7 @@
 #define _FRAGMENT50_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct F86200080Node {
     f32 r;
@@ -90,8 +91,8 @@ void func_86200344(s32 arg0, s32 arg1);
 void SceneMotion_CreateThreeModels(void);
 void func_862006C8(void);
 s32 func_86200738(s32 arg0, s32 arg1);
-s32 func_86200794(s32 a, void *p);
-s32 func_862007FC(s32 arg0, void *arg1);
+s32 func_86200794(s32 a, SceneDirectionalLight *p);
+s32 func_862007FC(s32 arg0, SceneDirectionalLight *arg1);
 void func_862007FC_padding(void);
 s32 func_86200870(void *arg0);
 s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *first, f32 *second, f32 *third);
@@ -155,7 +156,7 @@ void func_8620736C(void);
 void func_8620739C(void);
 void SceneModels_CreatePairs(void);
 void func_862075BC(void);
-void SceneAux_UpdatePosition(s32 event, u8 *node);
+void SceneAux_UpdatePosition(s32 event, S1_unk_D_86002F58_004_000 *node);
 void SceneAux_RenderModel(s32 event, void *node);
 void SceneAux_CreateModels(void);
 void SceneAux_LoadResources(void);

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "6E850.h"
 #include "2CA0.h"
 #include "fragments/model_callback_library/fragment26.h"
@@ -1138,10 +1139,9 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
 }
 
 extern s16 *func_80003240(s32);
-extern s32 D_8009491C;
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = *func_80003240(D_8009491C + 0x1A);
+    result = *func_80003240((s32)&D_8009491C->modelId);
     return result;
 }
 
@@ -1173,19 +1173,20 @@ void func_8007074C(void *arg0)
   }
 }
 
-extern u16 D_80094904[];
+extern void func_81003F44(void);
 void func_800707D0(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
     if ((state != NULL) && (((unk_func_8007074C_arg0 *)arg0)->unk_1A != 0xDB)) {
         state[0] = 0;
         state[1]++;
-        if (state[2] == D_80094904[0]) {
+        // FAKE: the counter is read as a one-element array; the scalar reads allocate registers differently.
+        if (state[2] == (&D_80094904)[0]) {
             state[3] = 0;
         } else {
             state[3] = 1;
         }
-        state[2] = D_80094904[0];
+        state[2] = (&D_80094904)[0];
         ((void (*)(void))func_80003240((s32)func_81003F44))();
     }
 }
@@ -1239,12 +1240,12 @@ Gfx *func_80070974(Gfx *arg0) {
 Gfx *func_80070A4C(Gfx *gfx) {
     u8 material_alpha;
 
-    material_alpha = ((unk_func_8007074C_arg0 *)D_8009491C)->unk_1D;
+    material_alpha = D_8009491C->materialAlpha;
     gSPDisplayList(gfx++, D_8009F448);
-    switch (((unk_func_8007074C_arg0 *)D_8009491C)->unk_1A) {
+    switch (D_8009491C->modelId) {
         default:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 255);
-            gDPSetEnvColor(gfx++, 180 - (D_80094904[0] % 8) * 10, 32, 0, 0);
+            gDPSetEnvColor(gfx++, 180 - (D_80094904 % 8) * 10, 32, 0, 0);
             break;
         case 146:
             gDPSetPrimColor(gfx++, 0, material_alpha, 255, 255, 255, 200);
@@ -1355,10 +1356,9 @@ void func_80070FDC(f32 arg0[4][4]) {
     guMtxCatF(scaleMtx, translateMtx, arg0);
 }
 
-extern u8 *D_80094908;
 void func_80071068(float arg0[4][4]) {
     float temp[18];
-    func_80070DEC((float (*)[4])(temp + 1), D_80094908 + 0x64);
+    func_80070DEC((float (*)[4])(temp + 1), D_80094908->unk_60.mtxf.mf[0]);
     guMtxCatF((float (*)[4])(temp + 1), arg0, arg0);
 }
 

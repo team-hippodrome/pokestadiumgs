@@ -2,6 +2,7 @@
 #define _FRAGMENT13_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct { s32 a, b, c; } Unk12;
 
@@ -119,7 +120,7 @@ void func_82400438(u8 *arg0);
 void * func_82400520(void *arg0, void *arg1);
 s32 func_82400530(s32 arg0, s32 arg1);
 void func_82400578(u8 *arg0, s32 arg1);
-s32 func_82400584(s32 arg0, u8 *arg1);
+s32 func_82400584(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_824005D8(s32 arg0, void *arg1);
 void func_824006C8(s32 arg0, s32 arg1);
 void func_82400704(s32 arg0);
@@ -172,11 +173,11 @@ void func_82405718(void *dst, void *state);
 void Fragment13_UpdateSceneLightNode(s32 arg0, void *arg1);
 void Fragment13_UpdateSceneDirectionalLightNode(s32 arg0, void *arg1);
 void func_82405A58(s32 arg0, void *arg1);
-void Fragment13_UpdateClockHourHand(s32 arg0, void *arg1);
-void Fragment13_UpdateClockMinuteHand(s32 arg0, void *arg1);
-void func_82405BAC(s32 arg0, void *arg1);
+void Fragment13_UpdateClockHourHand(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+void Fragment13_UpdateClockMinuteHand(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+void func_82405BAC(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void Fragment13_ResetGroupCamera(struct Fragment13CameraState *arg0);
-s32 func_82405EE0(s32 arg0, void *arg1);
+s32 func_82405EE0(s32 arg0, S1_GraphNode *arg1);
 s32 Fragment13_StepVectorToward(Vec3f *arg0, Vec3f *arg1, f32 step);
 void func_82406060(void *arg0);
 void func_8240641C(void *arg0);

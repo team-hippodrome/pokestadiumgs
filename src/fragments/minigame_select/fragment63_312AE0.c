@@ -11,6 +11,7 @@
 #include "40600.h"
 #include "3280.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 void func_87E0F170(void) {
@@ -181,15 +182,14 @@ void func_87E0F33C(void) {
 }
 /* mkdraft:func_87E0F33C end */
 
-extern void *D_8009491C;
 extern Gfx *D_800D0510;
 void func_87E0F664(s32 arg0, s32 arg1) {
     void *temp_v0;
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
 
     if (arg0 == 5) {
-        context = (u8 *)D_8009491C;
-        temp_v0 = *(void **)(context + 0x14);
+        context = D_8009491C;
+        temp_v0 = context->unk_000.unk_14;
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFCFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
@@ -630,6 +630,13 @@ void func_87E1078C(void) {
     func_87F02684(D_87E1EBB8 + 712);
 }
 
+extern s32 D_87E1AA4C;
+extern u8 D_87E1EBA0;
+extern s32 main_pool_get_available(void);
+extern u8 *MainPool_AllocState(s32, s32);
+extern void MainPool_FinalizeAllocation(S1_MemoryBlock *);
+extern void *process_geo_layout(S1_MemoryBlock *, void *);
+extern s32 func_8004C990(s32, s32);
 extern s32 func_87F08DF8(void *, f32, f32, s32);
 extern void func_87F0252C(void *, void *, void *, s32);
 void func_87E107B4(void *arg0) {
@@ -1166,7 +1173,7 @@ void func_87E11CC0(void) {
 
 
 void func_87E11D00(s32 arg0, s32 arg1) {
-    u8 *context;
+    S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
     u8 *model;
     s32 index;
@@ -1176,13 +1183,13 @@ void func_87E11D00(s32 arg0, s32 arg1) {
     }
 
 
-    context = (u8 *)D_8009491C;
-    temp_v0 = *(void **)(context + 0x14);
+    context = D_8009491C;
+    temp_v0 = context->unk_000.unk_14;
     model = *(u8 **)((u8 *)temp_v0 + 0x90);
 
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0xFCFFD3FF, 0xFFFCFE38);
-    gDPSetEnvColor(D_800D0510++, 0, 0, 0, context[0x1D]);
+    gDPSetEnvColor(D_800D0510++, 0, 0, 0, context->materialAlpha);
     index = *(u32 *)((u8 *)temp_v0 + 0x8C) % 7;
     gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(352, D_87E1AB14[index])));
     gSPDisplayList(D_800D0510++, *(void **)(model + 0x14));

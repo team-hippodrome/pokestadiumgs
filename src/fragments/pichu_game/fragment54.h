@@ -2,6 +2,7 @@
 #define _FRAGMENT54_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef u8 Fragment54Model[0x168];
 
@@ -49,11 +50,11 @@ void func_86600160(s32 arg0, s32 arg1);
 void func_86600678(void);
 void func_86600E00(void);
 void func_86600EEC(void);
-void func_86602260(s32 arg0, void *arg1);
-void func_866023F4(s32 mode, void *arg1);
+void func_86602260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+void func_866023F4(s32 mode, S1_unk_D_86002F58_004_000 *arg1);
 s32 func_8660265C(s32 arg0, s32 arg1);
-s32 func_866026B8(s32 arg0, void *arg1);
-s32 func_86602720(s32 arg0, void *arg1);
+s32 func_866026B8(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_86602720(s32 arg0, SceneDirectionalLight *arg1);
 void func_8660278C(void);
 void func_86603100(void);
 void func_86603108(void);

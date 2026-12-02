@@ -2,6 +2,7 @@
 #define _FRAGMENT56_H_
 
 #include "global.h"
+#include "geo.h"
 
 typedef struct Fragment56PointGroupView {
     u8 unk_000[8];
@@ -72,15 +73,14 @@ typedef struct Fragment56MotionRecord {
     f32 horizontal_offset;
 } Fragment56MotionRecord;
 
-typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
 
 /* Function prototypes */
 s32 func_86800020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void Fragment56_TextureFadeCallback(s32 event, void *arg1);
 void Fragment56_AnimatedTextureCallback(s32 event, void *node);
 s32 func_868003E4(s32 arg0, void *arg1);
-s32 func_86800434(s32 arg0, void *arg1);
-s32 func_8680049C(s32 arg0, void *arg1);
+s32 func_86800434(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_8680049C(s32 arg0, SceneDirectionalLight *arg1);
 void func_86800508(void);
 void func_86800594(void);
 void func_86800A7C(void);
@@ -89,7 +89,7 @@ void Fragment56_InitStateRecords(void);
 void func_8680105C(s32 arg0);
 void func_868014C0(s32 arg0);
 void func_868014C0_padding(void);
-s32 func_86801E8C(s32 arg0, void *arg1);
+s32 func_86801E8C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_86802740(void);
 void func_86802EE8(void);
 void func_8680349C(s32 arg0);

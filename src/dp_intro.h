@@ -4,7 +4,6 @@
 #include "global.h"
 
 
-typedef unsigned int S1_uintptr_t;
 
 typedef struct FramebufferInfo {
     u8 padding00[4];

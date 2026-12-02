@@ -2,6 +2,19 @@
 #define CORE_229E0_H
 
 #include "global.h"
+#include "geo.h"
+
+/* Node creators and child-list helpers (//@src/38A00.c) */
+S1_GraphNode *func_800380B8(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
+S1_GraphNode *func_8003811C(S1_MainPoolState *arg0, S1_GraphNode *arg1, s16 arg2);
+void func_80038390(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4);
+void func_800383DC(SceneDirectionalLight *arg0, s16 arg1, s16 arg2);
+void func_80038E14(S1_unk_D_86002F34_00C *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7);
+void func_80038F8C(S1_GraphNode *arg0, S1_GraphNode *arg1);
+void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node);
+S1_GraphNode *func_80039018(S1_GraphNode *arg0, s32 arg1);
+
+
 
 extern void func_80021ED8(s32);
 extern u8 D_800D2B58;
@@ -1035,8 +1048,6 @@ void MtxF_Identity(f32 *arg0) ;
 extern void MtxF_Identity(f32 *arg0);
 void MtxF_SetTranslation(f32 *dest, f32 *source) ;
 
-typedef Vec3s S1_Vec3s;
-typedef Vec3f S1_Vec3f;
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
@@ -1059,554 +1070,10 @@ void MtxF_SetOrthonormalBasis(f32 matrix[4][4], Vec3f *up_direction, Vec3f *posi
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
 extern S1_Vec3f D_800948D0;
-typedef union S1_Vec2s_s32 S1_Vec2s_s32;
-union S1_Vec2s_s32 {
-    struct {
-        /* 0x0 */ s16 x;
-        /* 0x2 */ s16 y;
-    };
-    s32 xy;
-};
-typedef Color_RGBA8_u32 S1_Color_RGBA8_u32;
-typedef struct S1_GraphNode S1_GraphNode;
-typedef struct S1_unk_D_86002F34_00C S1_unk_D_86002F34_00C;
-typedef struct S1_unk_D_86002F34_00C_040 S1_unk_D_86002F34_00C_040;
-typedef struct S1_unk_D_86002F34_00C_0CC S1_unk_D_86002F34_00C_0CC;
-typedef struct S1_unk_D_86002F34_00C_060 S1_unk_D_86002F34_00C_060;
-typedef struct S1_unk_D_86002F34_00C_024 S1_unk_D_86002F34_00C_024;
-typedef struct S1_unk_D_86002F34_00C_018 S1_unk_D_86002F34_00C_018;
-typedef s32 (*S1_func_D_86002F34_000_010)(s32, struct S1_GraphNode*);
 extern void *func_80003240();
-struct S1_GraphNode {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ struct S1_GraphNode* unk_04;
-    /* 0x08 */ struct S1_GraphNode* unk_08;
-    /* 0x0C */ struct S1_unk_D_86002F34_00C* unk_0C;
-    /* 0x10 */ S1_func_D_86002F34_000_010 unk_10;
-    /* 0x14 */ void* unk_14;
-};
-struct S1_unk_D_86002F34_00C_040 {
-    /* 0x00 */ Mtx* mtx;
-    /* 0x04 */ f32 l;
-    /* 0x08 */ f32 r;
-    /* 0x0C */ f32 b;
-    /* 0x10 */ f32 t;
-    /* 0x14 */ f32 n;
-    /* 0x18 */ f32 f;
-    /* 0x1C */ f32 scale;
-};
-struct S1_unk_D_86002F34_00C_0CC {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ S1_Color_RGBA8_u32 color;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10;
-    /* 0x12 */ s16 unk_12;
-    /* 0x14 */ s16 unk_14;
-    /* 0x16 */ s16 unk_16;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ u8* texture;
-};
-struct S1_unk_D_86002F34_00C_024 {
-    /* 0x00 */ Mtx* mtx;
-    /* 0x04 */ u16 perspNorm;
-    /* 0x08 */ f32 fovy;
-    /* 0x0C */ f32 aspect;
-    /* 0x10 */ f32 near;
-    /* 0x14 */ f32 far;
-    /* 0x18 */ f32 scale;
-};
-struct S1_unk_D_86002F34_00C_060 {
-    /* 0x00 */ MtxF* p_mtxf;
-    /* 0x04 */ MtxF mtxf;
-    /* 0x44 */ LookAt* lookat;
-    /* 0x48 */ S1_Vec3f eye;
-    /* 0x54 */ S1_Vec3f at;
-    /* 0x60 */ S1_Vec3f up;
-};
-struct S1_unk_D_86002F34_00C_018 {
-    /* 0x00 */ Vp* vp;
-    /* 0x04 */ s16 x;
-    /* 0x06 */ s16 y;
-    /* 0x08 */ s16 width;
-    /* 0x0A */ s16 height;
-};
-struct S1_unk_D_86002F34_00C {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ S1_unk_D_86002F34_00C_018 unk_18;	//	viewPort
-    /* 0x24 */ S1_unk_D_86002F34_00C_024 unk_24;	//	projection
-    /* 0x40 */ S1_unk_D_86002F34_00C_040 unk_40;
-    /* 0x60 */ S1_unk_D_86002F34_00C_060 unk_60;	//	camera
-    /* 0xCC */ S1_unk_D_86002F34_00C_0CC unk_CC;
-    /* 0xEC */ char unkEC[0x4];
-};
 extern Vtx *GeoOverlay_BuildFadeQuad(S1_unk_D_86002F34_00C_0CC *, S1_unk_D_86002F34_00C_040 *);
-typedef struct S1_MainPoolState S1_MainPoolState;
-typedef struct S1_MainPoolBlock S1_MainPoolBlock;
-struct S1_MainPoolState {
-    /* 0x00 */ s32 freeSpace;
-    /* 0x04 */ S1_MainPoolBlock *listHeadL;
-    /* 0x08 */ S1_MainPoolBlock *listHeadR;
-    /* 0x0C */ struct S1_MainPoolState *prev;
-};
-typedef void (*S1_AllocateFunc)(struct S1_MainPoolBlock*, u32);
-struct S1_MainPoolBlock {
-    /* 0x00 */ struct S1_MainPoolBlock *prev;
-    /* 0x04 */ struct S1_MainPoolBlock *next;
-    /* 0x08 */ S1_AllocateFunc func;
-    /* 0x0C */ s32 arg; // passed into func as the 2nd argument.
-};
-typedef struct S1_unk_D_86002F34_alt2 S1_unk_D_86002F34_alt2;
-struct S1_unk_D_86002F34_alt2 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ S1_GraphNode* unk_18;
-};
-typedef struct S1_unk_D_86002F34_alt13 S1_unk_D_86002F34_alt13;
-struct S1_unk_D_86002F34_alt13 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-};
-typedef struct S1_unk_D_86002F34_alt1 S1_unk_D_86002F34_alt1;
-struct S1_unk_D_86002F34_alt1 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ u16 unk_1A;
-    /* 0x1C */ s8 unk_1C;
-    /* 0x1D */ s8 unk_1D;
-    /* 0x20 */ s32 unk_20;
-    /* 0x24 */ Lights7* lights;
-};
-typedef struct S1_unk_D_86002F34_alt14 S1_unk_D_86002F34_alt14;
-struct S1_unk_D_86002F34_alt14 {
-    /* 0x00 */ S1_GraphNode unk_00;
-};
-typedef struct S1_unk_D_86002F34_alt14 S1_unk_D_86002F34_alt15;
-typedef struct S1_unk_D_86002F34_alt16 S1_unk_D_86002F34_alt16;
-struct S1_unk_D_86002F34_alt16 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ u32 unk_18;
-};
-typedef struct S1_unk_D_8690A610 S1_unk_D_8690A610;
-typedef struct S1_unk_D_8690A610_018 S1_unk_D_8690A610_018;
-typedef ColorAdjustment S1_arg1_func_80010CA8;
-struct S1_unk_D_8690A610_018 {
-    /* 0x00 */ s16 fogNear; // GeoNode_CreateFog's arg2
-    /* 0x02 */ s16 fogFar; // GeoNode_CreateFog's arg3
-    /* 0x04 */ S1_Color_RGBA8_u32 fogColor;
-};
-struct S1_unk_D_8690A610 {
-    /* 0x00 */ S1_unk_D_86002F58_004_000_000 unk_00;
-    /* 0x18 */ S1_unk_D_8690A610_018 unk_18;
-};
-typedef struct S1_unk_D_86002F34_alt19 S1_unk_D_86002F34_alt19;
-struct S1_unk_D_86002F34_alt19 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ u8 r;
-    /* 0x19 */ u8 g;
-    /* 0x1A */ u8 b;
-};
-typedef struct S1_unk_D_86002F34_alt12 S1_unk_D_86002F34_alt12;
-struct S1_unk_D_86002F34_alt12 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-};
-typedef struct S1_unk_D_86002F34_alt20 S1_unk_D_86002F34_alt20;
-struct S1_unk_D_86002F34_alt20 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-};
-typedef struct S1_unk_D_86002F34_alt20 S1_unk_D_86002F34_alt21;
-typedef struct S1_unk_D_86002F34_alt5 S1_unk_D_86002F34_alt5;
-struct S1_unk_D_86002F34_alt5 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ S1_Vec3f unk_18;
-    /* 0x24 */ S1_Vec3s unk_24;
-};
-typedef struct S1_unk_D_86002F34_alt22 S1_unk_D_86002F34_alt22;
-struct S1_unk_D_86002F34_alt22 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ S1_Vec3f unk_18;
-};
-typedef struct S1_unk_D_86002F34_alt6 S1_unk_D_86002F34_alt6;
-struct S1_unk_D_86002F34_alt6 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ S1_Vec3s unk_18;
-    /* 0x1E */ S1_Vec3s unk_1E;
-    /* 0x24 */ S1_Vec3f unk_24;
-    /* 0x30 */ u8 unk_30;
-    /* 0x31 */ u8 unk_31;
-    /* 0x32 */ s16 unk_32;
-};
-typedef struct S1_unk_D_86002F34_alt7 S1_unk_D_86002F34_alt7;
-struct S1_unk_D_86002F34_alt7 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ Gfx* unk_18;
-    /* 0x1C */ s16 unk_1C;
-};
-typedef struct S1_unk_D_86002F34_alt8 S1_unk_D_86002F34_alt8;
-struct S1_unk_D_86002F34_alt8 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ Gfx* unk_18;
-    /* 0x1C */ MtxF unk_1C;
-};
-typedef struct S1_unk_D_86002F34_alt9 S1_unk_D_86002F34_alt9;
-struct S1_unk_D_86002F34_alt9 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ Gfx* unk_18;
-    /* 0x1C */ S1_Vec3f unk_1C;
-    /* 0x28 */ f32 unk_28;
-};
-typedef struct S1_unk_func_80011B94 S1_unk_func_80011B94;
-struct S1_unk_func_80011B94 {
-    /* 0x00 */ S1_unk_D_86002F58_004_000_000 unk_00;
-    /* 0x18 */ Gfx* displayList; // GeoNode_CreateDisplayList's arg3
-};
-typedef struct S1_unk_D_86002F34_alt10 S1_unk_D_86002F34_alt10;
-struct S1_unk_D_86002F34_alt10 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ Gfx* unk_18;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ s16 unk_20;
-    /* 0x22 */ u8 unk_22;
-    /* 0x24 */ S1_Color_RGBA8_u32 unk_24;
-};
-typedef struct S1_unk_D_86002F34_alt13 S1_unk_D_86002F34_alt23;
-typedef struct S1_unk_D_86002F34_alt24 S1_unk_D_86002F34_alt24;
-struct S1_unk_D_86002F34_alt24 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C;
-    /* 0x1E */ s16 unk_1E;
-    /* 0x20 */ s16 unk_20;
-    /* 0x22 */ s16 unk_22;
-    /* 0x24 */ s32 unk_24;
-    /* 0x28 */ S1_Color_RGBA8_u32 unk_28;
-};
 extern Gfx* D_800D0510;
 extern Mtx D_80094890;
-typedef struct S1_unk_D_86002F34_alt3 S1_unk_D_86002F34_alt3;
-struct S1_unk_D_86002F34_alt3 {
-    /* 0x00 */ S1_GraphNode unk_00;
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s32 unk_1C;
-};
-typedef struct S1_unk_D_800ABCC0_008 S1_unk_D_800ABCC0_008;
-typedef struct S1_unk_D_800ABCC0 S1_unk_D_800ABCC0;
-struct S1_unk_D_800ABCC0_008 {
-    /* 0x00 */ u8 translationKeyCount; // ModelAnim_EvaluateTranslationChannel: ==1 means a static (non-animated) value
-    /* 0x01 */ u8 rotationKeyCount;
-    /* 0x02 */ u8 scaleKeyCount;
-    /* 0x03 */ u8 unk_03;
-    /* 0x04 */ u16 translationBaseIndex; // index into the context's translation value array
-    /* 0x06 */ u16 rotationBaseIndex; // packed-bits index into the context's rotation value array
-    /* 0x08 */ u16 scaleBaseIndex; // packed-bits index into the context's scale value array
-};
-struct S1_unk_D_800ABCC0 {
-    /* 0x00 */ u8 isActive; // ModelAnim_BeginCurveContext: 1 when curveData != NULL, else 0
-    /* 0x01 */ u8 flags; // mirrors curveData->unk_00; bit2 selects 16-bit vs 12-bit packed scale format
-    /* 0x02 */ s16 currentFrame;
-    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* curveData;
-    /* 0x08 */ S1_unk_D_800ABCC0_008* channels; // per-joint-axis channel descriptors, indexed by ModelAnim_EvaluateJointTransform's arg3
-    /* 0x0C */ s16* translationValues; // raw keyframe values, scaled by /1000.0f
-    /* 0x10 */ s16* rotationValues; // PackedBits_ReadSigned source
-    /* 0x14 */ s16* scaleValues; // PackedBits_ReadSigned source
-};
-typedef struct S1_unk_func_80016B30_arg0 S1_unk_func_80016B30_arg0;
-struct S1_unk_func_80016B30_arg0 {
-    /* 0x00 */ S1_Vec3s vec;
-    /* 0x06 */ s16 unk_06;
-};
-typedef struct S1_unk_D_86002F58_004_000_040_raw S1_unk_D_86002F58_004_000_040_raw;
-typedef union S1_unk_D_86002F58_004_000_040_raw_08 S1_unk_D_86002F58_004_000_040_raw_08;
-union S1_unk_D_86002F58_004_000_040_raw_08 {
-    struct {
-        s16 unk_00;
-        s16 unk_02;
-    };
-    s32 raw;
-};
-struct S1_unk_D_86002F58_004_000_040_raw {
-    /* 0x00 */ s16 unk_00;
-    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
-    /* 0x08 */ S1_unk_D_86002F58_004_000_040_raw_08 unk_08;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ char unk10[0x2];
-    /* 0x12 */ u16 unk_12;
-};
-typedef struct S1_unk_D_86002F58_004_000_040 S1_unk_D_86002F58_004_000_040;
-typedef struct S1_unk_D_86002F58_004_000 S1_unk_D_86002F58_004_000;
-typedef struct S1_unk_D_86002F58_004_000_054 S1_unk_D_86002F58_004_000_054;
-typedef struct S1_unk_D_86002F58_004_000_0A8 S1_unk_D_86002F58_004_000_0A8;
-typedef struct S1_unk_D_86002F58_004_000_054_004 S1_unk_D_86002F58_004_000_054_004;
-struct S1_unk_D_86002F58_004_000_040 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x04 */ S1_unk_D_86002F58_004_000_040_004* unk_04;
-    /* 0x08 */ s32 unk_08;
-    /* 0x0C */ u32 unk_0C;
-    /* 0x10 */ char unk10[0x2];
-    /* 0x12 */ u16 unk_12;
-};
-struct S1_unk_D_86002F58_004_000_054 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 unk_02;
-    /* 0x04 */ S1_unk_D_86002F58_004_000_054_004* unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-};
-struct S1_unk_D_86002F58_004_000_0A8 {
-    /* 0x00 */ u16 unk_00;
-    /* 0x02 */ u8 unk_02;
-    /* 0x04 */ S1_Vec3f unk_04;
-};
-struct S1_unk_D_86002F58_004_000 {
-    /* 0x000 */ S1_unk_D_86002F58_004_000_000 unk_000;
-    /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
-    /* 0x01A */ s16 modelId; // Model_InitDisplayObject's arg2; a species id in most battle-scene consumers
-    /* 0x01C */ u8 textureMode; // Model_SetMaterialTextureMode
-    /* 0x01D */ u8 materialAlpha; // Model_SetMaterialAlpha
-    /* 0x01E */ S1_Vec3s unk_01E;			//	total Rotation
-    /* 0x024 */ S1_Vec3f unk_024;			//	global Position
-    /* 0x030 */ S1_Vec3f unk_030;			//	scale
-    /* 0x03C */ S1_Color_RGBA8_u32 unk_03C;
-    /* 0x040 */ S1_unk_D_86002F58_004_000_040 unk_040;
-    /* 0x054 */ S1_unk_D_86002F58_004_000_054 unk_054;
-    /* 0x060 */ MtxF unk_060;
-    /* 0x0A0 */ S1_Color_RGBA8_u32 unk_0A0;    //  vertex color ?
-    /* 0x0A4 */ char unk0A4[2];
-    /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
-    /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
-    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[1]; // declared size undersells - indexed up to anchorCount (max 12)
-    /* 0x0B8 */ char unk0B8[0x24];
-    /* 0x0DC */ S1_Vec3f unk_0DC;
-    /* 0x0E0 */ char unk0E0[0x4];
-    /* 0x0EC */ S1_Vec3f unk_0EC;
-    /* 0x0F8 */ char unk0F8[0x4];
-    /* 0x0FC */ S1_Vec3f unk_0FC;
-    /* 0x108 */ char unk108[0x60];
-};
-struct S1_unk_D_86002F58_004_000_054_004 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ char unk_02[0x2];
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ u16 unk_08;
-    /* 0x0A */ u16 unk_0A;
-    /* 0x0C */ void* unk_0C;
-    /* 0x10 */ void* unk_10;
-};
-typedef unsigned int S1_uintptr_t;
-typedef struct S1_unk_D_800ABE00_cmd8 S1_unk_D_800ABE00_cmd8;
-typedef struct S1_unk_D_86002F34_000_014 S1_unk_D_86002F34_000_014;
-struct S1_unk_D_800ABE00_cmd8 {
-    /* 0x00 */ u8 cmd;
-    /* 0x04 */ S1_func_D_86002F34_000_010 callback; // func_80037E3C's arg1
-    /* 0x08 */ S1_unk_D_86002F34_000_014* callbackData; // func_80037E3C's arg2
-};
-struct S1_unk_D_86002F34_000_014 {
-    /* 0x00 */ u8* unk_00;
-    /* 0x04 */ u8* unk_04;
-};
-typedef struct S1_unk_D_800ABE00_cmd9 S1_unk_D_800ABE00_cmd9;
-struct S1_unk_D_800ABE00_cmd9 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ char pad[3];
-};
-typedef struct S1_unk_D_800ABE00_cmdA S1_unk_D_800ABE00_cmdA;
-struct S1_unk_D_800ABE00_cmdA {
-    /* 0x00 */ u8 cmd;
-    /* 0x04 */ S1_GraphNode* refNode; // GeoNode_CreateWithReference's arg1
-};
-typedef struct S1_unk_D_800ABE00_cmdB S1_unk_D_800ABE00_cmdB;
-struct S1_unk_D_800ABE00_cmdB {
-    /* 0x00 */ u8 cmd;
-    /* 0x02 */ u16 fovy;
-    /* 0x04 */ u16 viewportX;
-    /* 0x06 */ u16 viewportY;
-    /* 0x08 */ s16 viewportWidth;
-    /* 0x0A */ s16 viewportHeight;
-    /* 0x0C */ S1_Vec3s lookAt;
-    /* 0x12 */ s16 yaw;
-    /* 0x14 */ s16 pitch;
-    /* 0x16 */ s16 eyeDistance;
-};
-typedef struct S1_unk_D_800ABE00_cmdC S1_unk_D_800ABE00_cmdC;
-struct S1_unk_D_800ABE00_cmdC {
-    /* 0x00 */ u8 cmd;
-    /* 0x02 */ s16 unk_02;
-};
-typedef struct S1_unk_D_800ABE00_cmdC S1_unk_D_800ABE00_cmdD;
-typedef struct S1_unk_D_800ABE00_cmdC S1_unk_D_800ABE00_cmdE;
-typedef struct S1_unk_D_800ABE00_cmdC S1_unk_D_800ABE00_cmdF;
-typedef struct S1_unk_D_800ABE00_cmd10 S1_unk_D_800ABE00_cmd10;
-struct S1_unk_D_800ABE00_cmd10 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 r;
-    /* 0x02 */ u8 g;
-    /* 0x03 */ u8 b;
-};
-typedef struct S1_unk_D_800ABE00_cmd13 S1_unk_D_800ABE00_cmd13;
-struct S1_unk_D_800ABE00_cmd13 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 r;
-    /* 0x02 */ u8 g;
-    /* 0x03 */ u8 b;
-    /* 0x04 */ s16 fogNear;
-    /* 0x06 */ s16 fogFar;
-};
-typedef struct S1_unk_D_800ABE00_cmd14 S1_unk_D_800ABE00_cmd14;
-struct S1_unk_D_800ABE00_cmd14 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ char pad[0x3];
-    /* 0x04 */ s16 pitch; // GeoNode_CreateLight's arg2, scaled (val<<0xF)/180
-    /* 0x06 */ s16 yaw; // GeoNode_CreateLight's arg3, scaled (val<<0xF)/180
-    /* 0x08 */ u8 r;
-    /* 0x09 */ u8 g;
-    /* 0x0A */ u8 b;
-    /* 0x0B */ u8 a;
-};
-typedef struct S1_unk_D_800ABE00_cmd18 S1_unk_D_800ABE00_cmd18;
-struct S1_unk_D_800ABE00_cmd18 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-};
-typedef struct S1_unk_D_800ABE00_cmd19 S1_unk_D_800ABE00_cmd19;
-struct S1_unk_D_800ABE00_cmd19 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ char pad[0x3];
-    /* 0x04 */ s16 nearDistance; // Distance-cull node: children render only when nearDistance <= depth < farDistance
-    /* 0x06 */ s16 farDistance;
-};
-typedef struct S1_unk_D_800ABE00_cmd1A S1_unk_D_800ABE00_cmd1A;
-struct S1_unk_D_800ABE00_cmd1A {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ s16 caseIndex; // Switch-case node: walks this many siblings from the first child before dispatching
-};
-typedef struct S1_unk_D_800ABE00_cmd1B S1_unk_D_800ABE00_cmd1B;
-struct S1_unk_D_800ABE00_cmd1B {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ char pad[0x3];
-    /* 0x04 */ s16 rotX; // degrees, scaled (val<<0xF)/180
-    /* 0x06 */ s16 rotY;
-    /* 0x08 */ s16 rotZ;
-    /* 0x0A */ S1_Vec3s translation;
-};
-typedef struct S1_unk_D_800ABE00_cmd1C S1_unk_D_800ABE00_cmd1C;
-struct S1_unk_D_800ABE00_cmd1C {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ char pad[0x3];
-    /* 0x04 */ u32 translateX; // Q16 fixed point, /65536.0f
-    /* 0x08 */ u32 translateY;
-    /* 0x0C */ u32 translateZ;
-};
-typedef struct S1_unk_D_800ABE00_cmd1D S1_unk_D_800ABE00_cmd1D;
-struct S1_unk_D_800ABE00_cmd1D {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 partIndex; // GeoNode_CreateAnimatedPart's arg2
-    /* 0x02 */ u8 flags; // bit0/bit1 remapped into GeoNode_CreateAnimatedPart's arg3
-    /* 0x03 */ u8 animIndex; // GeoNode_CreateAnimatedPart's arg4
-    /* 0x04 */ S1_Vec3s rotationA; // GeoNode_CreateAnimatedPart's arg5
-    /* 0x0A */ S1_Vec3s rotationB; // GeoNode_CreateAnimatedPart's arg6
-    /* 0x10 */ u32 translateX; // Q16 fixed point, /65536.0f
-    /* 0x14 */ u32 translateY;
-    /* 0x18 */ u32 translateZ;
-};
-typedef struct S1_unk_D_800ABE00_cmd1E S1_unk_D_800ABE00_cmd1E;
-struct S1_unk_D_800ABE00_cmd1E {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 partIndex; // GeoNode_CreateDisplayListPart's arg2
-    /* 0x02 */ s16 unk_02; // GeoNode_CreateDisplayListPart's arg4
-    /* 0x04 */ Gfx* displayList;
-};
-typedef struct S1_unk_D_800ABE00_cmd1F S1_unk_D_800ABE00_cmd1F;
-struct S1_unk_D_800ABE00_cmd1F {
-    /* 0x00 */ u8 cmd;
-    /* 0x02 */ s16 modelIndex; // GeoNode_CreateModelPart's arg2
-    /* 0x04 */ s16 rotX; // degrees, scaled (val<<0xF)/180
-    /* 0x06 */ s16 rotY;
-    /* 0x08 */ s16 rotZ;
-    /* 0x0A */ S1_Vec3s position;
-    /* 0x10 */ s16 scaleX; // /100.0f
-    /* 0x12 */ s16 scaleY;
-    /* 0x14 */ s16 scaleZ;
-    /* 0x16 */ char pad[0x2];
-};
-typedef struct S1_unk_D_800ABE00_cmd20 S1_unk_D_800ABE00_cmd20;
-struct S1_unk_D_800ABE00_cmd20 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 partIndex; // GeoNode_CreateDisplayListMatrixFromTransform's arg2
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 rotX; // degrees, scaled (val<<0xF)/180
-    /* 0x06 */ s16 rotY;
-    /* 0x08 */ s16 rotZ;
-    /* 0x0A */ S1_Vec3s position;
-    /* 0x10 */ Gfx* displayList;
-};
-typedef struct S1_unk_D_800ABE00_cmd21 S1_unk_D_800ABE00_cmd21;
-struct S1_unk_D_800ABE00_cmd21 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 partIndex; // GeoNode_CreateScale's arg2
-    /* 0x02 */ S1_Vec3s position;
-    /* 0x08 */ u32 scale; // Q16 fixed point, /65536.0f
-    /* 0x0C */ Gfx* displayList;
-};
-typedef struct S1_unk_D_800ABE00_cmd22 S1_unk_D_800ABE00_cmd22;
-struct S1_unk_D_800ABE00_cmd22 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 partIndex; // GeoNode_CreateDisplayList's arg2
-    /* 0x04 */ Gfx* displayList;
-};
-typedef struct S1_unk_D_800ABE00_cmd23 S1_unk_D_800ABE00_cmd23;
-struct S1_unk_D_800ABE00_cmd23 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 colorOverrideFlag; // Geo_NodeShadowTexture: ==1 forces the shadow color to opaque white
-    /* 0x02 */ s16 eventFrame; // ModelAnim_GetEventAtFrame's frame arg
-    /* 0x04 */ Gfx* displayList;
-    /* 0x07 */ s16 textureIndex1; // indexes D_8006F0A0's first texture array when >= 0
-    /* 0x0A */ s16 textureIndex2; // indexes D_8006F0A0's second texture array when >= 0
-    /* 0x0C */ u8 r;
-    /* 0x0D */ u8 g;
-    /* 0x0E */ u8 b;
-    /* 0x0F */ u8 a;
-};
-typedef struct S1_unk_D_800ABE00_cmd24 S1_unk_D_800ABE00_cmd24;
-struct S1_unk_D_800ABE00_cmd24 {
-    /* 0x00 */ u8 cmd;
-    /* 0x02 */ s16 anchorId; // GeoNode_CreateAnchor's arg2
-};
-typedef struct S1_unk_D_800ABE00_cmd26 S1_unk_D_800ABE00_cmd26;
-struct S1_unk_D_800ABE00_cmd26 {
-    /* 0x00 */ u8 cmd;
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ s8 unk_03;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s32 unk_0C;
-    /* 0x10 */ u8 r;
-    /* 0x11 */ u8 g;
-    /* 0x12 */ u8 b;
-    /* 0x13 */ u8 a;
-};
 void MtxF_Multiply(MtxF* arg0, MtxF* arg1, MtxF* arg2) ;
 
 void MtxF_ScaleRows(MtxF* dest, MtxF* mtx, S1_Vec3f* s) ;
@@ -1665,7 +1132,6 @@ S1_unk_D_86002F34_alt2* GeoNode_CreateWithReference(S1_MainPoolState* arg0, S1_u
 
 extern void GeoCamera_SetViewport(S1_unk_D_86002F34_00C *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C *, f32, f32, f32);
-extern void func_80038E14(void *, f32, f32, f32, f32, f32, f32, u16);
 extern void GeoCamera_SetBackground(S1_unk_D_86002F34_00C *, s16, s16, u8, u8, u8);
 S1_unk_D_86002F34_00C *GeoNode_CreateCamera(S1_MainPoolState *pool, S1_unk_D_86002F34_00C *node, s16 x, s16 y, s16 width, s16 height) ;
 
@@ -1673,9 +1139,7 @@ S1_unk_D_86002F34_alt13* GeoNode_CreateType3(S1_MemoryBlock* arg0, S1_unk_D_8600
 
 S1_unk_D_86002F34_alt1* GeoNode_CreateType4(S1_MemoryBlock* arg0, S1_unk_D_86002F34_alt1* arg1, s16 arg2) ;
 
-void *func_800380B8(S1_MainPoolState *arg0, s32 arg1, s16 arg2) ;
 
-void *func_8003811C(S1_MainPoolState *arg0, s32 arg1, s16 arg2) ;
 
 S1_unk_D_86002F34_alt16* GeoNode_CreateBackground(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt16* arg1, u8 arg2, u8 arg3, u8 arg4) ;
 
@@ -1684,18 +1148,6 @@ s32 func_8003820C(s32 arg0, s32 arg1) ;
 S1_unk_D_8690A610* GeoNode_CreateFog(s32 arg0, S1_unk_D_8690A610* arg1, s16 arg2, s16 arg3, u8 r, u8 g, u8 b, u8 a) ;
 
 extern S1_Vec3s D_800948DC;
-typedef struct {
-    S1_GraphNode node;
-    S1_Color_RGBA8_u32 color;
-    s16 pitch;
-    s16 yaw;
-    S1_Vec3s direction;
-    u16 pad26;
-    u8 red;
-    u8 green;
-    u8 blue;
-    u8 overrideDirection;
-} SceneDirectionalLight;
 void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 yaw, u8 red, u8 green, u8 blue, u8 alpha) ;
 
 typedef struct Candidate38390Node {
@@ -1712,9 +1164,7 @@ typedef struct Candidate38390UnsignedVector {
     u16 y;
     u16 z;
 } Candidate38390UnsignedVector;
-void func_80038390(void *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) ;
 
-void func_800383DC(void *arg0, s16 arg1, s16 arg2) ;
 
 S1_unk_D_86002F34_alt19* GeoNode_CreateAmbientLight(S1_MainPoolState* arg0, S1_unk_D_86002F34_alt19* arg1, u8 r, u8 g, u8 b) ;
 
@@ -1765,31 +1215,13 @@ void GeoCamera_SetPerspective(S1_unk_D_86002F34_00C* arg0, f32 arg1, f32 arg2, f
 
 extern f32 D_80087E50[];
 extern f32 D_80088E50[0x1000];
-void func_80038E14(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) ;
 
 void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) ;
 
-void func_80038F8C(void *arg0, void *arg1) ;
 
-typedef struct GraphNodeLink {
-    char pad0[4];
-    struct GraphNodeLink *prev;
-    struct GraphNodeLink *next;
-} GraphNodeLink;
-typedef struct {
-    char pad[0xC];
-    GraphNodeLink *child;
-} GraphNode38FD4;
 
-void GraphNode_RemoveChild(GraphNode38FD4 *root, GraphNodeLink *node) ;
 
-typedef struct unk_func_80039018 {
-    u32 unk_00[2];
-    struct unk_func_80039018 *unk_08;
-    struct unk_func_80039018 *unk_0C;
-} unk_func_80039018;
 
-unk_func_80039018 *func_80039018(unk_func_80039018 *arg0, s32 arg1) ;
 
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void MtxF_ToFixed(void *, MtxF *);
@@ -1843,7 +1275,7 @@ void GeoOverlay_DrawRotatingQuad(S1_unk_D_86002F34_00C_0CC* arg0, UNUSED S1_unk_
 void GeoOverlay_Draw(S1_unk_D_86002F34_00C_0CC* arg0, S1_unk_D_86002F34_00C_040* arg1) ;
 
 extern s32 D_80124D60;
-extern void *D_80094924[];
+
 void Geo_ProcessNodeChildren(void *root) ;
 
 extern s32 D_80124D60;
@@ -1852,13 +1284,13 @@ extern void Geo_PrepareAnimatedPart(s32);
 void Geo_PrepareShadowChildren(s32 root) ;
 
 extern s32 D_80124D60;
-extern void *D_80094924[];
+
 extern void Geo_ProcessNodeChildren(void *);
-void Geo_NodeReference(void *arg0) ;
+void Geo_NodeReference(S1_unk_D_86002F34_alt2 *arg0) ;
 
 /* mkdraft:func_8003A4CC begin */
 extern Gfx *D_800D0510;
-extern void *D_80094908;
+
 extern void Gfx_ApplyScissorRect(void **);
 extern void func_80077DC0(Mtx *, u16 *, f32, f32, f32, f32, f32);
 extern void func_8003A2C8(void *);
@@ -1866,23 +1298,12 @@ extern void func_8003A2C8(void *);
 void func_8003A4CC(S1_GraphNode *arg0) ;
 /* mkdraft:func_8003A4CC end */
 
-extern s32 D_8009490C;
+
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeType3Pass(s32 arg0) ;
 
-typedef struct {
-    u8 pad[0x18];
-    s16 unk_18;
-    u16 unk_1A;
-    s8 lightCount;
-    s8 unknown1D;
-    s8 activeLights;
-    s8 extraGeometryMode;
-    u32 unknown20;
-    Lights7 *lights;
-} ModelFrame;
-extern ModelFrame *D_80094910;
-extern u16 D_80094904;
+
+
 extern void ModelAnim_ResetCurveContext(void);
 extern void ModelAnim_ResetEventContext(void);
 extern void Geo_ProcessNodeChildren(void *);
@@ -1890,33 +1311,33 @@ extern Gfx* D_800D0510;
 extern u8 D_80124F68;
 void Geo_NodeModelRoot(void *root) ;
 
-extern S1_unk_D_86002F34_00C *D_80094914;
-extern s32 D_80094900;
+
+
 extern void GeoRender_InitMaterialState(s32, s32);
 extern void GeoRender_FlushMaterialSlots(void);
 void Geo_NodeModelPartRoot(void *root) ;
 
-extern S1_unk_D_86002F34_00C *D_80094914;
+
 extern void Geo_NodeModelPartRoot(void *);
-extern void * D_80094908;
+
 extern Gfx* D_800D0510;
 void Geo_NodeOrtho(void *root) ;
 
 void Geo_NodePerspective(void *root) ;
 
-extern void *D_80094908;
+
 extern void GfxImage_FillRectangle(Gfx **, s16, s16, s16, s16, s32);
 extern Gfx* D_800D0510;
-void Geo_NodeBackground(u8 *arg0) ;
+void Geo_NodeBackground(S1_unk_D_86002F34_alt16 *arg0) ;
 
-extern void *D_80094908;
+
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern Gfx* D_800D0510;
 void Geo_NodeClearDepth(s32 arg0) ;
 
 void func_8003AC84(s32 arg0) ;
 
-extern ModelFrame *D_80094910;
+
 extern Gfx* D_800D0510;
 void Geo_NodeFog(S1_GraphNode *root) ;
 
@@ -1948,20 +1369,20 @@ extern Gfx* D_800D0510;
 void Geo_NodeUpdateLights(S1_GraphNode *root) ;
 
 extern void Geo_ProcessNodeChildren(void *root);
-extern void * D_80094908;
+
 extern u8 D_80124F68;
 void Geo_NodeCullDistance(S1_GraphNode *root) ;
 
-extern void * D_80094924[];
+
 void Geo_NodeSwitchCase(S1_GraphNode *root) ;
 
 extern void GeoRender_PushMultipliedMatrix(MtxF *, Mtx *);
-void func_8003B5AC(u8 *arg0) ;
+void func_8003B5AC(S1_unk_D_86002F34_alt5 *arg0) ;
 
-extern u8 *D_80094920;
+
 extern s32 D_8009499C;
 extern Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
-void func_8003B600(u8 *arg0) ;
+void func_8003B600(S1_unk_D_86002F34_alt22 *arg0) ;
 
 Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
 extern void Geo_PrepareShadowChildren(s32);
@@ -1980,11 +1401,11 @@ typedef struct {
     s32 top;
 } SceneScaleStack;
 extern void GeoRender_CommitMatrix(Mtx *fixed);
-extern void * D_80094908;
+
 extern u8 D_80124F68;
 extern u8 D_80126010;
 extern void Geo_ProcessNodeChildren(void *root);
-extern u8 * D_80094920;
+
 void Geo_NodeAnimatedPart(s32 root) ;
 
 void Geo_PrepareAnimatedPart(s32 root) ;
@@ -1993,12 +1414,12 @@ extern s32 D_80124D68[];
 extern void GeoRender_SubmitMaterial(s16, Mtx *);
 extern void func_8003DA20(s32, s32);
 extern void Geo_ProcessNodeChildren(void *);
-void func_8003BC48(void *arg0) ;
+void func_8003BC48(S1_unk_D_86002F34_alt7 *arg0) ;
 
-extern ModelFrame *D_80094910;
-extern void *D_8009491C;
-extern void *D_80094908;
-extern u16 D_80094904;
+
+
+
+
 extern void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *, u16, s32);
 extern void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *, u16, s32);
 extern void ModelAnim_EndCurveContext(void);
@@ -2016,60 +1437,36 @@ extern void func_8003DA20(s32, s32);
 extern s32 D_80126008;
 extern void Geo_ProcessNodeChildren(void *);
 extern u8 D_80124F68;
-void func_8003BEF0(void *arg0) ;
+void func_8003BEF0(S1_unk_D_86002F34_alt8 *arg0) ;
 
 extern Mtx *GeoRender_SetMatrix(MtxF *, Mtx *);
 extern void Geo_ProcessNodeChildren(void *);
-extern void * D_80094908;
+
 extern u8 D_80124F68;
-void func_8003BF9C(void *arg0) ;
+void func_8003BF9C(S1_unk_D_86002F34_alt9 *arg0) ;
 
 extern void Geo_ProcessNodeChildren(void *);
 extern u8 D_80124F68;
 void Geo_NodeDisplayList(void *arg0) ;
 
-extern u8 *D_80094920;
-extern void *D_8009491C;
+
+
 extern void func_8003EE20(s32 *, s32, s32);
-extern void GeoRender_SetMaterialTexture(s32, Color_RGBA8_u32, void *, void *, s32);
+extern void GeoRender_SetMaterialTexture(s32, S1_Color_RGBA8_u32, void *, void *, s32);
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeShadowTexture(void *root) ;
 
-extern void *D_8009491C;
+
 extern u8 D_80124F68;
-typedef struct {
-    u16 id;
-    u8 unknown02;
-    S1_Vec3f position;
-} SceneAnchorPosition;
-typedef struct {
-    S1_unk_D_86002F58_004_000_000 header;
-    s16 animation;
-    s16 model;
-    u8 textureMode;
-    u8 materialAlpha;
-    S1_Vec3s rotation;
-    S1_Vec3f position;
-    S1_Vec3f scale;
-    S1_Color_RGBA8_u32 tint;
-    S1_unk_D_86002F58_004_000_040 transform;
-    S1_unk_D_86002F58_004_000_054 events;
-    MtxF matrix;
-    S1_Color_RGBA8_u32 color;
-    u16 unknownA4;
-    u8 poolIndex;
-    u8 anchorCount;
-    SceneAnchorPosition anchors[12];
-} SceneDisplayObjectAnchors;
 void func_8003C2D8(s32 id) ;
 
 extern void func_8003C2D8(s32);
 extern void Geo_ProcessNodeChildren(void *);
-void Geo_NodeAnchor(void *arg0) ;
+void Geo_NodeAnchor(S1_unk_D_86002F34_alt23 *arg0) ;
 
 extern void Geo_ProcessNodeChildren(void *); void Geo_NodeGroup(void *arg0) ;
 
-extern S1_Vec3f *GeoRender_FindAnchorPosition(u8 *, s16, S1_Vec3f *);
+
 extern u8 D_1000C80[];
 extern u8 D_1000D08[];
 extern Gfx* D_800D0510;
@@ -2077,25 +1474,25 @@ extern u8 D_80124F68;
 // Project the model shadow onto y = 0 and fade it with height.
 void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) ;
 
-extern s32 D_80094900;
+
 extern void func_8006D2C0(void);
 void Geo_RenderRootNode(u8 *node) ;
 
-extern void *D_80094918;
-extern void * D_80094908;
-extern void * D_8009491C;
+
+
+
 void Geo_ProcessCallbacks(S1_GraphNode *root, s32 event) ;
 
-extern s32 D_80094900;
+
 void func_8003C964(s32 value) ;
 
-extern u16 D_80094904;
+
 void GeoRender_AdvanceFrameCounter(void) ;
 
-extern ModelFrame *D_80094910; extern u16 D_80094904;
-s32 GeoRender_IsModelFrameCurrent(void) ;
 
-S1_Vec3f *GeoRender_FindAnchorPosition(u8 *object, s16 id, S1_Vec3f *out) ;
+s32 GeoRender_IsS1_unk_D_86002F34_alt1Current(void) ;
+
+S1_Vec3f *GeoRender_FindAnchorPosition(S1_unk_D_86002F58_004_000 *object, s16 id, S1_Vec3f *out) ;
 /* Preserve the two zero words at the end of the original assembly owner. */
 
 typedef struct S1_arg1_func_81407874_014_000_010 S1_arg1_func_81407874_014_000_010;
@@ -2152,7 +1549,7 @@ void GeoRender_SetRenderMode(void) ;
 s32 func_8003CD58(s32 arg0) ;
 
 extern void func_8003CB3C(Gfx *arg0, u8 arg1, u8 arg2);
-extern void * D_80094908;
+
 extern Gfx* D_800D0510;
 extern void * D_801263A8;
 void GeoRender_ApplyMaterialState(void) ;
@@ -2249,7 +1646,7 @@ void func_8003DA20(s32 arg0, s32 arg1) ;
 
 void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) ;
 
-void GeoRender_SetMaterialTexture(s32 arg0, Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) ;
+void GeoRender_SetMaterialTexture(s32 arg0, S1_Color_RGBA8_u32 arg1, void *arg2, void *arg3, s32 arg4) ;
 
 extern Gfx* D_800D0510;
 extern void * D_801263A8;
@@ -2285,24 +1682,21 @@ extern s32 D_801263E0; void ModelAnim_EndCurveContext(void) ;
 extern S1_unk_D_800ABCC0 D_801263B0[2];
 void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) ;
 
-void ModelAnim_ClearTransformChannel(u8 *arg0) ;
+void ModelAnim_ClearTransformChannel(S1_unk_D_86002F58_004_000 *arg0) ;
 
 s32 ModelAnim_BindTransformCurve(S1_unk_D_86002F58_004_000* arg0, s16 arg1, void* arg2, s32 arg3) ;
 
-s32 ModelAnim_SetSpeed(u8 *arg0, s32 arg1) ;
+s32 ModelAnim_SetSpeed(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) ;
 
-void ModelAnim_SetFrame(u8 *arg0, s16 value) ;
+void ModelAnim_SetFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) ;
 
-typedef struct { char pad[0x40]; struct { s16 pad0; void *data; s32 frame; s32 speed; } curve; } ModelAnim;
-s32 ModelAnim_HasCrossedFrame(ModelAnim *arg0, s16 arg1) ;
+s32 ModelAnim_HasCrossedFrame(S1_unk_D_86002F58_004_000 *arg0, s16 arg1) ;
 
-typedef struct { s16 flags; char pad2[4]; s16 fallback; char pad8[2]; u16 frameCount; } EventData;
-s32 ModelAnim_IsAnimationDone(ModelAnim *arg0) ;
+s32 ModelAnim_IsAnimationDone(S1_unk_D_86002F58_004_000 *arg0) ;
 
-s32 ModelAnim_IsFinished(Func3EC34 *arg0) ;
+s32 ModelAnim_IsFinished(S1_unk_D_86002F58_004_000 *arg0) ;
 
-typedef struct { u8 pad[0x48]; s32 value48; s32 value4C; } Func3EC54;
-s32 func_8003EC54(Func3EC54 *arg0) ;
+s32 func_8003EC54(S1_unk_D_86002F58_004_000 *arg0) ;
 
 typedef struct { u16 keyCount; u16 baseIndex; } EventIndex;
 s32 ModelAnim_ResolveEventIndex(s32 arg0, EventIndex* arg1, s32 arg2) ;
@@ -2327,54 +1721,44 @@ extern s32 D_80126410; void ModelAnim_EndEventContext(void) ;
 extern u8 D_801263F0[];
 void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) ;
 
-void ModelAnim_ClearEventTrack(u8 *arg0) ;
+void ModelAnim_ClearEventTrack(S1_unk_D_86002F58_004_000 *arg0) ;
 
 s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2) ;
 
-void ModelAnim_SetEventFrame(u8 *arg0, s16 value) ;
+void ModelAnim_SetEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) ;
 
-void func_8003EF60(u8 *arg0) ;
+void func_8003EF60(S1_unk_D_86002F58_004_000 *arg0) ;
 
-void func_8003EF70(u8 *arg0) ;
+void func_8003EF70(S1_unk_D_86002F58_004_000 *arg0) ;
 
-s32 ModelAnim_IsEventFrame(u8 *arg0, s16 value) ;
+s32 ModelAnim_IsEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) ;
 
-s32 ModelAnim_IsEventTrackNearEnd(u8 *arg0) ;
+s32 ModelAnim_IsEventTrackNearEnd(S1_unk_D_86002F58_004_000 *arg0) ;
 
-s32 ModelAnim_IsEventTrackDone(u8 *arg0) ;
+s32 ModelAnim_IsEventTrackDone(S1_unk_D_86002F58_004_000 *arg0) ;
 
 extern S1_GraphNode* GeoNode_CreateContainer(S1_MainPoolState*, S1_GraphNode*);
 extern u8 D_80126420[];
 extern u8 D_80126438[];
 void ModelRenderer_InitDisplayRoots(void) ;
 
-extern void func_8003F03C(s32, void *);
+extern void func_8003F03C(s32, S1_unk_D_86002F58_004_000 *);
 void func_8003F018(s32 arg0) ;
 
 extern S1_unk_D_86002F58_004_000 *GeoNode_CreateModelPart(S1_MainPoolState *, void *, s16, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern S1_Vec3s D_800948DC;
-void func_8003F03C(s32 arg0, void *arg1) ;
+void func_8003F03C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) ;
 
 void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) ;
 
 extern void func_8007074C(void *);
 extern void func_8006D430(s32);
-void func_8003F114(u8 *node, s16 animation, s16 model, void *data) ;
+void func_8003F114(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) ;
 
 extern void func_8006D438();
 
-void func_8003F1DC(void *arg0) ;
+void func_8003F1DC(S1_unk_D_86002F58_004_000 *arg0) ;
 
-typedef struct {
-    u32 unknown00;
-    u8 transformCount;
-    u8 eventCount;
-    u8 unknown06[6];
-    void **transformTracks;
-    void **eventTracks;
-    void *unknown14;
-    void *unknown18;
-} SceneAnimationBank;
 typedef SceneAnimationBank *(*SceneAnimationBankGetter)(s32, s32);
 typedef struct {
     S1_GraphNode node;
@@ -2384,58 +1768,45 @@ typedef struct {
 s32 ModelAnim_SetAnimation(S1_unk_D_86002F58_004_000 *object, s32 animation) ;
 
 extern s32 func_80042ADC(u8 *);
-extern s32 func_800422B4(u8 *, s32, u16, u16);
-extern void func_80042968(s32);
 typedef struct {
     u16 first;
     u16 second;
 } SceneAnimationTransfer;
 
-typedef struct { u8 unknown00[0x40]; void *loadedCurve; } SceneAnimationResource;
-s32 ModelAnim_SetResourceAnimation(SceneAnimationResource *resource, u8 *object, s32 animation) ;
+s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58_004_000 *object, s32 animation) ;
 
-s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1) ;
+s32 ModelAnim_SetEventTrack(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) ;
 
 void func_8003F454(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
 
 void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
 
-void func_8003F4DC(u8 *arg0, u8 value) ;
+void func_8003F4DC(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
 
-void func_8003F4E8(u8 *arg0, u8 value) ;
+void func_8003F4E8(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
 
-extern void *D_8009491C;
-s32 func_8003F4F4(void *arg0, s32 arg1) ;
+
+s32 func_8003F4F4(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) ;
 
 extern void *func_80003240();
-void *func_8003F54C(void *arg0) ;
+void *func_8003F54C(S1_unk_D_86002F58_004_000 *arg0) ;
 
 extern void _bzero(void *arg0, s32 arg1);
-void func_8003F818(s32 *arg0, s32 arg1) ;
+void func_8003F818(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) ;
 
-void func_8003F84C(u8 *arg0, u32 value1, u32 value2) ;
+void func_8003F84C(SceneBackgroundRequest *arg0, u32 value1, u32 value2) ;
 
-void func_8003F864(u8 *arg0) ;
+void func_8003F864(SceneBackgroundRequest *arg0) ;
 
-extern s32 func_800421E0(u8 *, s32, s32);
-extern void PokeIcon_WaitBackgroundLoad(s32);
-typedef struct {
-    u8 *context;
-    u8 flags;
-    u8 unknown05[3];
-    s32 source;
-    s32 background;
-} SceneBackgroundRequest;
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) ;
 
-extern s32 func_80042808(s32);
-void func_8003F904(u8 *arg0) ;
+void func_8003F904(SceneBackgroundRequest *arg0) ;
 
 s32 func_8003F954(u16 value) ;
 
 s32 func_8003F970(s32 arg0, u16 arg1) ;
 
-s32 SceneObject_SetModelVariant(u8 *object, s32 kind, u16 value) ;
+s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value) ;
 
 extern void func_80027E30(void);
 extern void func_80027F4C(void);
@@ -2478,14 +1849,11 @@ void geo_layout_cmd_open_node(void) ;
 void geo_layout_cmd_close_node(void) ;
 
 extern void *D_80126454;
-extern void func_80038F8C(void *arg0, void *arg1);
 extern s16 D_80126518;
 void func_8003FD34(void *arg0) ;
 
 extern S1_MainPoolState *D_80126450;
 extern void func_8003FD34(void *);
-extern void *func_800380B8(S1_MainPoolState *, s32, s16);
-extern void *func_8003811C(S1_MainPoolState *, s32, s16);
 void geo_layout_cmd_attach_node(void) ;
 
 extern s16 D_80126518;
@@ -2695,33 +2063,6 @@ extern void *D_80126EE0;
 extern OSMesgQueue D_80126F00;
 void func_80041B84(void) ;
 
-typedef struct {
-    OSMesgQueue queue;
-    OSMesg messages[2];
-} SceneLoadQueue;
-typedef struct {
-    u8 flags;
-    u8 pending;
-    u8 variant;
-    u8 bufferCount;
-    void *modelBuffers[2];
-    void *backgroundBuffer;
-    void *animationBuffers[2];
-    void *imageBuffers[2];
-    s32 modelBufferSize;
-    s32 animationBufferSizes[2];
-    s32 modelSize;
-    s32 backgroundSize;
-    s32 curveSize;
-    SceneAnimationBank *loadedModel;
-    void *loadedBackground;
-    void *loadedCurve;
-    u32 unknown44;
-    S1_arg1_func_80010CA8 colorAdjust;
-    u16 species;
-    u16 unknown4E;
-    SceneLoadQueue queues[4];
-} SceneLoadContext;
 void PokeIcon_InitLoadContext(SceneLoadContext *context, s32 flags, s32 modelBufferSize) ;
 
 extern s32 main_pool_alloc(s32, s32);
@@ -2748,18 +2089,18 @@ extern s16 D_8009F428[];
 s32 func_80041F60(s16 *arg0) ;
 
 typedef Func80041FA0State Func80041FA0Packed;
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
-void func_80041FA0(s32 arg0, u16 arg1, Func80041FA0State arg2) ;
+s32 func_80041FD0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) ;
+void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) ;
 
 extern void *Util_Malloc(s32);
 extern OSMesgQueue D_80126F00;
-s32 func_800421E0(u8 *arg0, s32 arg1, s32 arg2) ;
+s32 func_800421E0(SceneLoadContext *arg0, s32 arg1, s32 arg2) ;
 
 extern OSMesgQueue D_80126F00;
-s32 func_800422B4(u8 *arg0, s32 arg1, u16 arg2, u16 arg3) ;
+s32 func_800422B4(SceneLoadContext *arg0, s32 arg1, u16 arg2, u16 arg3) ;
 
 extern OSMesgQueue D_80126F00;
-s32 func_8004239C(u8 *arg0, s32 arg1) ;
+s32 func_8004239C(SceneLoadContext *arg0, s32 arg1) ;
 
 u32 Model_FindLowestTextureAddress(SceneTextureModel *model) ;
 
@@ -2781,23 +2122,23 @@ s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *context, SceneLoadResult 
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
 
-s32 func_800427B8(s32 arg0) ;
+s32 func_800427B8(SceneLoadContext *arg0) ;
 
-s32 func_80042808(s32 arg0) ;
+s32 func_80042808(SceneLoadContext *arg0) ;
 
-s32 func_80042858(s32 arg0) ;
+s32 func_80042858(SceneLoadContext *arg0) ;
 
-s32 func_800428A8(s32 arg0) ;
+s32 func_800428A8(SceneLoadContext *arg0) ;
 
 extern s32 PokeIcon_ApplyResourceLoadResult(SceneLoadContext *, SceneLoadResult *);
 
-void func_800428F8(s32 arg0) ;
+void func_800428F8(SceneLoadContext *arg0) ;
 
-void PokeIcon_WaitBackgroundLoad(s32 arg0) ;
+void PokeIcon_WaitBackgroundLoad(SceneLoadContext *arg0) ;
 
-void func_80042968(s32 arg0) ;
+void func_80042968(SceneLoadContext *arg0) ;
 
-void func_800429A0(s32 arg0) ;
+void func_800429A0(SceneLoadContext *arg0) ;
 
 s32 func_80042A64(s32 arg0) ;
 

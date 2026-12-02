@@ -15,6 +15,7 @@
 #include "3A00.h"
 #include "40600.h"
 #include "4CC20.h"
+#include "geo.h"
 
 
 extern void func_8003CD84(void);
@@ -29,20 +30,19 @@ struct TextureRenderHeader;
 // color. Segment 0xF loads entry slot + 0x190 from texture group 0x39 and segment 0xE loads the
 // slot's unk_004 from group 0x104, both through func_8004C990. A slot whose unk_004 is -1 gets
 // only the pipe sync and env color before func_8003CD84.
-s32 func_885045B0(s32 mode, void *arg1) {
+s32 func_885045B0(s32 mode, S1_GraphNode *arg1) {
     extern Gfx *D_800D0510;
-    extern void *D_8009491C;
-    s32 index;
+        s32 index;
 
     if (mode == 5) {
-        index = *(s32 *)((u8 *)D_8009491C + 0x14);
+        index = ((s32)D_8009491C->unk_000.unk_14);
         gDPPipeSync(D_800D0510++);
-        gDPSetEnvColor(D_800D0510++, 0, 0, 0, ((u8 *)D_8009491C)[0x1D]);
+        gDPSetEnvColor(D_800D0510++, 0, 0, 0, D_8009491C->materialAlpha);
         if (D_885229B0[index].unk_004 != -1) {
             gSPSegment(D_800D0510++, 0xF,
                        func_8004CA60(func_8004C990(0x39, *(u16 *)((u8 *)&D_885229B0[index] + 0x190))));
             gSPSegment(D_800D0510++, 0xE, func_8004CA60(func_8004C990(0x104, D_885229B0[index].unk_004)));
-            gSPDisplayList(D_800D0510++, *(void **)((u8 *)arg1 + 0x14));
+            gSPDisplayList(D_800D0510++, arg1->unk_14);
         }
         func_8003CD84();
     }

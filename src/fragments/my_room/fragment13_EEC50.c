@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "fragment13.h"
 #include "47580.h"
@@ -1219,33 +1220,33 @@ void func_82405A58(s32 arg0, void *arg1) {
     }
 }
 
-void Fragment13_UpdateClockHourHand(s32 arg0, void *arg1) {
-    u8 *data = *(u8 **)((u8 *)arg1 + 0x14);
+void Fragment13_UpdateClockHourHand(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+    u8 *data = arg1->unk_000.unk_14;
     s32 angle;
 
     if (arg0 == 2) {
         /* Preserve the integer angle and truncate before negating. */
         angle = (s32)((((f32)data[7] + *(f32 *)data / 60.0f) / 60.0f + (f32)data[6]) / 12.0f * 65535.0f);
-        *(s16 *)((u8 *)arg1 + 0x22) = -angle;
+        arg1->unk_01E.z = -angle;
     }
 }
 
-void Fragment13_UpdateClockMinuteHand(s32 arg0, void *arg1) {
-    u8 *data = *(u8 **)((u8 *)arg1 + 0x14);
+void Fragment13_UpdateClockMinuteHand(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+    u8 *data = arg1->unk_000.unk_14;
     f32 value;
 
     if (arg0 == 2) {
         /* The fractional term comes first in the original IDO expression. */
         value = (f32)data[8] / 60.0f + (f32)data[7];
-        *(s16 *)((u8 *)arg1 + 0x22) = (s16)(-(value * 65535.0f / 60.0f));
+        arg1->unk_01E.z = (s16)(-(value * 65535.0f / 60.0f));
     }
 }
 
-void func_82405BAC(s32 arg0, void *arg1) {
-    u8 *ptr = *(u8 **)((u8 *)arg1 + 0x14);
+void func_82405BAC(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
+    u8 *ptr = arg1->unk_000.unk_14;
     if (arg0 == 2) {
         f32 value = (f32)ptr[8];
-        *(s16 *)((u8 *)arg1 + 0x22) = (s16)(-(value * 65535.0f / 60.0f));
+        arg1->unk_01E.z = (s16)(-(value * 65535.0f / 60.0f));
     }
 }
 
@@ -1319,10 +1320,10 @@ void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s3
 extern Gfx *D_800D0510;
 extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
-s32 func_82405EE0(s32 arg0, void *arg1) {
+s32 func_82405EE0(s32 arg0, S1_GraphNode *arg1) {
     void *record;
 
-    record = *(void **)((u8 *)arg1 + 0x14);
+    record = arg1->unk_14;
     if (arg0 == 0) {
         return 1;
     }

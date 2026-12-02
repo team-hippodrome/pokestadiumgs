@@ -1,4 +1,5 @@
 #include "global.h"
+#include "geo.h"
 #include "controller.h"
 #include "fragment69.h"
 #include "47580.h"
@@ -23,6 +24,8 @@
 static Frag69Entry D_8F1DEE68[0x81];
 
 
+s32 func_8F10008C(s32 arg0, SceneDirectionalLight *arg1);
+s32 func_8F1000F4(s32 arg0, SceneDirectionalLight *arg1);
 extern u8 D_80126420;
 extern u8 D_1000000[];
 
@@ -61,7 +64,7 @@ u8 D_8F103A48[] = "Quit ?";
 
 // Debug toggle on the Z trigger; the flag is a function-local static, which is why every access
 // re-forms its address instead of reusing one base register.
-s32 func_8F100020(s32 arg0, u8 *arg1) {
+s32 func_8F100020(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     static s32 sDebugFlag = 1;
 
     if (arg0 == 2) {
@@ -69,41 +72,40 @@ s32 func_8F100020(s32 arg0, u8 *arg1) {
             sDebugFlag ^= 1;
         }
         if (sDebugFlag) {
-            arg1[2] |= 0x40;
+            arg1->unk_000.unk_02 |= 0x40;
         } else {
-            arg1[2] &= ~0x40;
+            arg1->unk_000.unk_02 &= ~0x40;
         }
     }
     return 0;
 }
 
 
-extern void func_80037120(s32, s32, s32 *, s16 *, s16 *);
-extern s32 D_80094908;
-s32 func_8F10008C(s32 arg0, void *arg1) {
+extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
+s32 func_8F10008C(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(sp26 + 0x2000);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 - 0x2000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(sp26 + 0x2000);
+        arg1->yaw = (s16)(sp24 - 0x2000);
     }
     return 0;
 }
 
-s32 func_8F1000F4(s32 arg0, void *arg1) {
+s32 func_8F1000F4(s32 arg0, SceneDirectionalLight *arg1) {
     s16 pad;
     s32 sp28;
     s16 sp26;
     s16 sp24;
 
     if (arg0 == 2) {
-        func_80037120(D_80094908 + 0xB4, D_80094908 + 0xA8, &sp28, &sp26, &sp24);
-        *(s16 *)((u8 *)arg1 + 0x1C) = (s16)(-0x2000 - sp26);
-        *(s16 *)((u8 *)arg1 + 0x1E) = (s16)(sp24 + 0x6000);
+        func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
+        arg1->pitch = (s16)(-0x2000 - sp26);
+        arg1->yaw = (s16)(sp24 + 0x6000);
     }
     return 0;
 }
@@ -555,8 +557,28 @@ void func_8F10128C(void) {
     Gfx_DrawTextureRgba16(0xA0, 0x1E, 0x28, 0x28, texture, 0x28, 0);
 }
 
+extern s32 D_8F1DEE28;
+extern s32 D_8F1DEE2C;
+extern s32 D_8F1DEE38;
+extern s32 D_8F1DEE3C;
+extern s8 D_8F1DEE48[];
+extern s8 D_8F1DEE4A;
+extern s8 D_8F1DEE4B;
+extern s32 D_8F1DEE58;
+extern s32 D_8F1DEE5C;
+extern s32 D_8F1DEE60;
+extern s8 D_8F1DED4E;
+extern u8 D_8F1DECC4;
+extern u8 D_8F1DECC5;
+extern u8 D_8F1DECE8[];
+extern s16 *D_8F1DECEC;
+extern u8 D_8F1DECFC[];
+extern void *D_8F1DECB4;
 
-extern u16 D_80094904;
+
+extern s32 D_8F1DEE24;
+
+extern Unk8F101318_AnimRec *D_8F1DECA0;
 extern void *D_80094BB0;
 
 
