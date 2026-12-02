@@ -4,11 +4,10 @@
 #ifndef FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #define FRAGMENT46_LOOKUP_ENTRY_DEFINED
 #endif
-extern f32 D_80087E50[], D_80088E50[];
+
 extern Gfx D_8AE07330[], D_8AE07368[], D_8AE07380[], D_8AE07398[], D_8AE073F0[], D_8AE07460[], D_8AE07478[], D_8AE07590[], D_8AE075D0[], D_8AE075E0[];
 extern Vtx D_8AE07490[], D_8AE07510[];
 extern s32 D_8AE098EC, D_8AE098F0;
-#include "controller.h"
 #include "4CC20.h"
 #include "47580.h"
 #include "4F800.h"
@@ -24,10 +23,9 @@ extern s32 D_8AE098EC, D_8AE098F0;
 #include "7A50.h"
 #include "6DEC0.h"
 #include "39C70.h"
-extern Gfx *D_800D0510;
+#include "controller.h"
 extern u8 D_8AE071E8[], D_8AE07228[];
 extern s32 D_8AE09918, D_8AE09900, D_8AE09908, D_8AE09910, D_8AE09914;
-
 
 void Fragment46_PlaySound(s32 sound) {
     func_800226C0(sound);
@@ -103,9 +101,6 @@ void func_8AE003F8(void) {
     func_8004D878((void *)D_8AE0A164, D_8AE0A15E, 0);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E00[];
-extern u8 D_80094F50[];
 void func_8AE0043C(void) {
     gSPDisplayList(D_800D0510++, D_80094E00);
     gDPSetEnvColor(D_800D0510++, 0xC8, 0xFF, 0xFF, 0xB4);
@@ -915,7 +910,6 @@ s32 func_8AE02470(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_8AE02470 end */
 
-
 s32 func_8AE02568(s32 arg0, void *arg1) {
     s16 cur;
     s16 target;
@@ -1005,7 +999,6 @@ s32 func_8AE026C8(s32 arg0, void *arg1) {
 }
 /* mkdraft:func_8AE026C8 end */
 
-extern f32 D_80088E50[];
 void func_8AE027B0(s32 arg0, void *arg1, u16 *arg2, void *arg3, s32 arg4) {
     switch (arg0) {
     case 0:
@@ -1675,7 +1668,6 @@ void func_8AE04618(s16 arg0, s16 arg1, s16 w, s16 h) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern u8 D_8AE07228[];
 
 void func_8AE04BFC(s32 arg0, s32 arg1, u16 arg2)
@@ -1715,7 +1707,6 @@ void func_8AE04BFC(s32 arg0, s32 arg1, u16 arg2)
 
 }
 
-extern Gfx *D_800D0510;
 void func_8AE04EB8(s32 arg0, s32 arg1) {
     gSPDisplayList(D_800D0510++, D_8AE07268);
     arg0 *= 4;
@@ -1760,7 +1751,6 @@ void func_8AE050AC(s32 arg0, s16 arg1, s16 arg2) {
     func_8004D19C(x + arg1 - 4, y + arg2 - 4, D_8AE09944, 0, 0);
 }
 
-extern u8 D_80094E38[];
 extern s16 D_8AE076A0[], D_8AE07758[], D_8AE0781C[];
 extern s16 D_8AE084F8, D_8AE084FA;
 extern s32 D_8AE098D8, D_8AE098E0, D_8AE098E8;
@@ -1768,7 +1758,6 @@ extern void func_800088DC(void);
 extern void func_8003C6B8(u8 *);
 extern void func_8AE04618(s16, s16, s16, s16);
 extern void func_8AE04BFC(s32, s32, u16);
-extern Gfx * D_800D0510;
 void Fragment46_DrawSelectionFrame(void) {
 
     func_800088DC();

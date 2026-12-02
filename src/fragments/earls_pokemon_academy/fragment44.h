@@ -3,6 +3,16 @@
 
 #include "global.h"
 
+/* Controller input state of fragment 44; D_8AF263C0 points to it. */
+typedef struct MenuInputState {
+    u8 header[6];
+    /* 0x06 */ u16 held;
+    /* 0x08 */ u16 pressed;
+    /* 0x0A */ u16 released;
+    /* 0x0C */ u16 repeat;
+} MenuInputState;
+extern MenuInputState *D_8AF263C0;
+
 typedef struct unk_func_8AF0007C {
     u32 unk_00;
     s16 unk_04;

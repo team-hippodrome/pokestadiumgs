@@ -915,7 +915,7 @@ extern void func_8AC0686C(void *, s16);
 extern void func_8AC0602C(void *, u16, s32);
 extern void func_8AC060E4(void *, u16, s32);
 extern void func_8AF00130(s32);
-extern void *D_8AF263C0;
+
 extern u8 D_8AF2E9F8[];
 extern u8 D_8AF2EA08[];
 extern u8 D_8AF2EA18[];
@@ -1084,8 +1084,6 @@ extern void func_8004B314(s16, s16, s32, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 // Declared with an int return (as an implicit declaration would give); the call's v0 def affects register allocation.
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 extern u8 D_8AC081B0[][4];
 extern u32 D_8AF2BDC4;
 extern void *D_8AF2E8A4, *D_8AF2E8A8, *D_8AF2E8AC;

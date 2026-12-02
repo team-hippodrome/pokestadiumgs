@@ -43,6 +43,27 @@ typedef struct
 
 extern LEODiskID D_800AA9E0;
 
+// Display-list write cursor: commands are emitted as gSPDisplayList(D_800D0510++, ...).
+extern Gfx *D_800D0510;
+
+// 4096-entry trigonometric tables indexed by (u16 angle) >> 4: func_80038E14 builds its up vector as
+// (D_80087E50[a] * sz, D_80088E50[a], -D_80087E50[a] * sx).
+extern f32 D_80087E50[];
+extern f32 D_80088E50[];
+
+/* Core scene-graph object passed to GeoNode_CreateContainer (//@src/3FBE0.c) and func_8003F03C/func_86109F78/func_87F0252C; every use is address-only. */
+extern u8 D_80126420[];
+
+// Shared display lists in the 906A0 data block, drawn with gSPDisplayList.
+extern Gfx D_80094D90[];
+extern Gfx D_80094DB8[];
+extern Gfx D_80094DE0[];
+extern Gfx D_80094E00[];
+extern Gfx D_80094E38[];
+extern Gfx D_80094E78[];
+extern Gfx D_80094EC0[];
+extern Gfx D_80094F50[];
+
 /* Fragment ROM bounds */
 extern u8 fragment1_ROM_START[];
 extern u8 fragment2_ROM_END[];
@@ -6204,7 +6225,6 @@ extern u8 Jpeg_LastByteWasFF;
 extern f32 gFragment46CameraTarget[3];
 extern u8 jtbl_82409058[];
 
-
 extern u8 D_15833A0[];
 extern s16 D_80087E30;
 extern s32 D_8008FA78;
@@ -6237,10 +6257,8 @@ extern u8 D_81600000[];
 extern u8 D_81800000[];
 extern u8 D_82800000[];
 extern u8 D_87F0FB30[];
-extern u8 D_8800686C;
 extern s32 D_880068AC;
-extern s32 D_880068B8;
-extern s8 D_8800EF40;
+
 extern s16 D_8800EF58;
 extern u8 D_88A01B80[];
 extern u8 fragment10_ROM_START[];

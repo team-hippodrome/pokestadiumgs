@@ -4,6 +4,7 @@
 #include "638E0.h"
 #include "641E0.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 
 
 s32 func_88902B70(u8 *arg0) {
@@ -107,7 +108,7 @@ s32 func_88902E4C(u32 *cursor, u8 *pokemon, s8 slot) {
 }
 
 extern void func_8005F37C(s32, s32, s32, s32, s32);
-extern u8 D_88006868;
+
 s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     u8 *rule;
     u16 days;
@@ -133,7 +134,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
                         return rule[2];
                     }
                     if (use_clock != 0) {
-                        func_8005F37C(D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
+                        func_8005F37C((u8)D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
                         if (hour >= 4 && hour < 18) {
                             return 196;
                         }

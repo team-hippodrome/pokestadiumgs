@@ -15,13 +15,9 @@ extern u8 D_8AF39E00, D_8AF39E78, D_8AF39EF0, D_8AF39F68;
 extern u8 D_8AF39FE0, D_8AF39FF0;
 extern u8 *D_8AF3A03C, *D_8AF3A040, *D_8AF3A044, *D_8AF3A048;
 
-
 extern s16 D_8AF3A080, D_8AF3A082;
 extern u8 *D_8AF3A198, *D_8AF3A124;
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-
 
 // Not referenced by code or data (debug format strings); they open this file's .rodata.
 const char D_8AF2A0F0[] = "ogSetPage_EGG_NAME_S1() target = [%s]\n";
@@ -62,7 +58,6 @@ s32 func_8AF20ED0(s32 arg0, u8 *arg1) {
     return 0;
 }
 /* mkdraft:func_8AF20ED0 end */
-
 
 void func_8AF20F64(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8 arg6, u8 arg7,
                    u8 arg8, u8 arg9, u8 arg10, s32 arg11, s32 arg12, const unk_func_8AF145B4* arg13) {
@@ -117,7 +112,6 @@ void func_8AF20FF8(s32 arg0, u8 *destination) {
 /* mkdraft:func_8AF210FC begin */
 extern void func_8AC06570(void *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5);
 extern s32 func_8AF02C28();
-
 
 void func_8AF210FC(s16 arg0) {
     extern u8 D_8AF2BE28[];
@@ -259,7 +253,7 @@ extern void func_8AC0602C(void *, u16, s32);
 extern void func_8AC060E4(void *, u16, s32);
 extern void func_8AC0686C(void *, s16);
 extern void func_8AF00130(s32);
-extern u8 *D_8AF263C0;
+
 
 s16 func_8AF21610(void) {
     s16 result = 0x1B;
@@ -292,13 +286,13 @@ s16 func_8AF21610(void) {
         break;
     }
     if (temp == 0) {
-        if ((D_8AF3A008 == 0) && (*(u16 *)(D_8AF263C0 + 8) & 0x100)) {
+        if ((D_8AF3A008 == 0) && (*(u16 *)(((u8 *)D_8AF263C0) + 8) & 0x100)) {
             func_8AF00130(1);
             D_8AF3A008 = 1;
-        } else if ((D_8AF3A008 == 1) && (*(u16 *)(D_8AF263C0 + 8) & 0x200)) {
+        } else if ((D_8AF3A008 == 1) && (*(u16 *)(((u8 *)D_8AF263C0) + 8) & 0x200)) {
             func_8AF00130(1);
             D_8AF3A008 = 0;
-        } else if (*(u16 *)(D_8AF263C0 + 8) & 0x4000) {
+        } else if (*(u16 *)(((u8 *)D_8AF263C0) + 8) & 0x4000) {
             func_8AF00130(3);
             D_8AF3A008 = -1;
             result = 0x18;
@@ -338,7 +332,6 @@ void func_8AF21864(void) {
 }
 
 /* mkdraft:func_8AF21960 begin */
-extern f32 D_80088E50[];
 
 void func_8AF21960(void *arg0, u16 *arg1) {
     f32 scale;
@@ -440,7 +433,6 @@ s16 func_8AF21C04(void) {
     return result;
 }
 
-
 void func_8AF21C58(void) {
     unk_func_8AF21C58 *record = D_8AF3A082 + (unk_func_8AF21C58 *)D_8AF3A198;
     s16 mode = record->unk_40;
@@ -463,7 +455,6 @@ void func_8AF21C58(void) {
 
 /* mkdraft:func_8AF21D14 begin */
 extern u8 func_80054410(s32 arg0);
-
 
 void func_8AF21D14(void) {
     s16 value;
@@ -671,7 +662,6 @@ s32 func_8AF22384(void) {
 /* mkdraft:func_8AF223C8 begin */
 extern u8 func_80054410(s32 arg0);
 extern u8 *D_8AF2BDD8;
-
 
 s32 func_8AF223C8(void) {
     s16 ret;
@@ -944,7 +934,6 @@ void func_8AF22608(s16 arg0) {
     }
 }
 
-
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 extern void func_800476A0(u8 *, s32);
@@ -1122,12 +1111,11 @@ extern void func_8AF00130(s32);
 extern u8 *D_8AF2BDD8;
 extern s32 func_8AC07AF4();
 extern u32 D_8AF2BDC4;
-extern u8 *D_8AF263C0;
+
 extern void func_8AC006F4(void);
 extern void func_8AC007FC(void);
 extern void func_8AC0080C(s32);
 extern void func_8AC00824(void);
-
 
 s16 func_8AF23B64(void)
 {

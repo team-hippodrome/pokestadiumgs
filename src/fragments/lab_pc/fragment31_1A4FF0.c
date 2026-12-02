@@ -1,11 +1,11 @@
 #include "global.h"
 #include "fragment31.h"
 #include "47580.h"
+#include "fragment30_globals.h"
 
 
-extern void *D_8800EF54;
-extern u8 D_8800EF50[];
-extern Gfx *D_800D0510;
+
+
 extern void func_8820AAD0(s16, s16, void *);
 extern void func_88201CF4(void *, void *);
 
@@ -29,12 +29,12 @@ void LabPC_DrawCrossColumnListSwapEntries(void) {
     s16 alpha;
     s16 x;
     s16 y;
-    LabPCCrossListSwap *motion = *(LabPCCrossListSwap **)(D_8800EF50 + 4);
+    LabPCCrossListSwap *motion = (D_8800EF50.data);
 
     func_88230D80(&half, &alpha);
-    if (half >= *(s16 *)(D_8800EF50 + 8)) {
+    if (half >= D_8800EF50.count) {
         alpha = -alpha;
-        if (half == *(s16 *)(D_8800EF50 + 8)) {
+        if (half == D_8800EF50.count) {
             func_88201CF4(motion->lists[0], motion->lists[1]);
             func_8820030C((u32 *)&motion->lists[0], (u32 *)&motion->lists[1]);
         }

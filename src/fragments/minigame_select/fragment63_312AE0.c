@@ -11,8 +11,9 @@
 #include "40600.h"
 #include "3280.h"
 #include "4CC20.h"
+#include "fragment64_shared.h"
 #include "geo.h"
-
+#include "controller.h"
 
 void func_87E0F170(void) {
     u8 *base = (u8 *)(u32)D_87E1EBB8;
@@ -22,8 +23,6 @@ void func_87E0F170(void) {
 }
 
 void func_87E0F188(s32 arg0) { u8 *base = (u8 *)(u32)D_87E1EBB8; if ((*(s32 *)base != arg0) && ((*(s8 *)(base + 4) & 1) == 0)) { *(s32 *)base = arg0; *(s16 *)(base + 6) = 0; *(u8 *)(base + 4) = 1; } }
-
-
 
 s32 func_87E0F1C4(void)
 {
@@ -94,9 +93,6 @@ void func_87E0F288(void *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_87E0F33C begin */
-extern void *D_87F119DC;
-extern f32 D_80088E50[];
-
 
 void func_87E0F33C(void) {
     s32 rounded;
@@ -107,13 +103,13 @@ void func_87E0F33C(void) {
     // bits 28..30. An `& 0x40000000` test instead shares that constant with the
     // 0x40000000 call argument below, which loads a1 in the entry block rather than at
     // 87E0F4B8.
-    if ((*(s32 *)((u8 *)D_87F119DC + 0xC) << 1) < 0) {
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= 5) {
-            *(s16 *)((u8 *)D_87F119DC + 0x46) = 0;
-            *(s32 *)((u8 *)D_87F119DC + 0xC) &= ~0x40000000;
-            *(s32 *)((u8 *)D_87F119DC + 0x1C) = 0;
+    if ((D_87F119DC->unk_0C << 1) < 0) {
+        if (D_87F119DC->unk_1C >= 5) {
+            D_87F119DC->unk_42.z = 0;
+            D_87F119DC->unk_0C &= ~0x40000000;
+            D_87F119DC->unk_1C = 0;
         } else {
-            angle = ((f32)*(s32 *)((u8 *)D_87F119DC + 0x1C) / 4) * 90.0f * 182.04167f;
+            angle = ((f32)D_87F119DC->unk_1C / 4) * 90.0f * 182.04167f;
             if (angle >= 0.0f) {
                 rounded = (s32)(angle + 0.5f);
             } else {
@@ -127,19 +123,19 @@ void func_87E0F33C(void) {
                 angle = 90.0f * cos_value * 182.04167f;
             }
             if (angle >= 0.0f) {
-                *(s16 *)((u8 *)D_87F119DC + 0x46) = (s16)(s32)(angle + 0.5f);
+                D_87F119DC->unk_42.z = (s16)(s32)(angle + 0.5f);
             } else {
-                *(s16 *)((u8 *)D_87F119DC + 0x46) = (s16)(s32)(angle - 0.5f);
+                D_87F119DC->unk_42.z = (s16)(s32)(angle - 0.5f);
             }
         }
     }
 
-    if (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x20000000) {
-        if (*(s32 *)((u8 *)D_87F119DC + 0x1C) >= 5) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC) &= ~0x20000000;
+    if (D_87F119DC->unk_0C & 0x20000000) {
+        if (D_87F119DC->unk_1C >= 5) {
+            D_87F119DC->unk_0C &= ~0x20000000;
             func_87E0F288(D_87F119DC, 0x40000000);
         } else {
-            angle = ((f32)*(s32 *)((u8 *)D_87F119DC + 0x1C) / 4) * 90.0f * 182.04167f;
+            angle = ((f32)D_87F119DC->unk_1C / 4) * 90.0f * 182.04167f;
             if (angle >= 0.0f) {
                 rounded = (s32)(angle + 0.5f);
             } else {
@@ -153,36 +149,35 @@ void func_87E0F33C(void) {
                 angle = ((f32)1 - cos_value) * 90.0f * 182.04167f;
             }
             if (angle >= 0.0f) {
-                *(s16 *)((u8 *)D_87F119DC + 0x46) = (s16)(s32)(angle + 0.5f);
+                D_87F119DC->unk_42.z = (s16)(s32)(angle + 0.5f);
             } else {
-                *(s16 *)((u8 *)D_87F119DC + 0x46) = (s16)(s32)(angle - 0.5f);
+                D_87F119DC->unk_42.z = (s16)(s32)(angle - 0.5f);
             }
         }
     }
 
-    if (*(s32 *)((u8 *)D_87F119DC + 0xC) & 0x10000000) {
-        *(f32 *)((u8 *)D_87F119DC + 0x5C) += 0.25f;
+    if (D_87F119DC->unk_0C & 0x10000000) {
+        D_87F119DC->unk_54.z += 0.25f;
     } else {
-        *(f32 *)((u8 *)D_87F119DC + 0x5C) -= 0.25f;
+        D_87F119DC->unk_54.z -= 0.25f;
     }
 
-    level = *(f32 *)((u8 *)D_87F119DC + 0x5C);
+    level = D_87F119DC->unk_54.z;
     if (level > 1.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x5C) = 1.0f;
-        level = *(f32 *)((u8 *)D_87F119DC + 0x5C);
+        D_87F119DC->unk_54.z = 1.0f;
+        level = D_87F119DC->unk_54.z;
     }
 
     if (level < 0.0f) {
-        *(f32 *)((u8 *)D_87F119DC + 0x5C) = 0.0f;
-        level = *(f32 *)((u8 *)D_87F119DC + 0x5C);
+        D_87F119DC->unk_54.z = 0.0f;
+        level = D_87F119DC->unk_54.z;
     }
 
-    *(f32 *)((u8 *)D_87F119DC + 0x58) = level;
-    *(f32 *)((u8 *)D_87F119DC + 0x54) = level;
+    D_87F119DC->unk_54.y = level;
+    D_87F119DC->unk_54.x = level;
 }
 /* mkdraft:func_87E0F33C end */
 
-extern Gfx *D_800D0510;
 void func_87E0F664(s32 arg0, s32 arg1) {
     void *temp_v0;
     S1_unk_D_86002F58_004_000 *context;
@@ -205,11 +200,7 @@ void func_87E0F740(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = 0;
 }
 
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern Gfx *D_800D0510;
 extern void func_800504BC(s16 *);
-extern u8 D_800CE060[];
 
 
 void func_87E0F74C(s32 arg0, void *arg1)
@@ -365,10 +356,8 @@ void func_87E0FC90(s32 arg0, u8 *arg1, void *arg2, u32 arg3, u32 arg4) {
 
 }
 
-
 // arg1: 0x00 frame counter, 0x0C state index, 0x10 current frame data,
 // 0x14 flags (bit 1 set while a frame sequence is running).
-
 
 void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4) {
     if (arg0 != 0) {
@@ -423,9 +412,6 @@ void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern void func_800504BC(s16 *);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_87E0FFA0(void *arg0, s32 arg1) {
@@ -523,7 +509,6 @@ void func_87E10214(s32 arg0, void *arg1) {
 // FAKE: s32 preserves register allocation for the final display-list append.
 // func_87E1087C registers this as a void callback with func_87F0AB08;
 // callers consume no return value.
-
 
 s32 func_87E102D4(s32 arg0, u8 *arg1) {
     s16 sp58[4];
@@ -720,7 +705,6 @@ extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 
 // FAKE: func_8004DCFC returns void; the s32 declaration leaves v0 reserved so uopt
 // colors the D_87E1EBB8 load temp v1. Measured diff score without it: 60.
-
 
 void func_87E10B30(void) {
     u8 *slot;
@@ -965,7 +949,6 @@ s32 func_87E11534(s32 count, s32 selected, u8 *entry, u8 inc, u8 dec) {
 
 /* mkdraft:func_87E1162C begin */
 
-
 void func_87E1162C(s32 *arg0, s32 *arg1, s32 *arg2) {
     s32 advance;
     u8 *node;
@@ -1156,8 +1139,6 @@ void func_87E11C38(s32 arg0) {
     func_8004C54C(0x54, func_8004C874(0x32, *((s32 *)(entry + 4))));
 }
 
-extern void *D_87F119DC;
-
 void func_87E11CC0(void) {
     s32 (*temp_v1)();
     void *temp_v0;
@@ -1171,7 +1152,6 @@ void func_87E11CC0(void) {
 
 }
 
-
 void func_87E11D00(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
     void *temp_v0;
@@ -1181,7 +1161,6 @@ void func_87E11D00(s32 arg0, s32 arg1) {
     if (arg0 != 5) {
         return;
     }
-
 
     context = D_8009491C;
     temp_v0 = context->unk_000.unk_14;
@@ -1197,7 +1176,7 @@ void func_87E11D00(s32 arg0, s32 arg1) {
 }
 
 extern void func_87E11E48(s32 *, s32, s32);
-extern u8 D_80126420;
+
 
 void func_87E11E18(s32 arg0, s32 arg1) {
     func_87E11E48(&D_80126420, arg0, arg1);

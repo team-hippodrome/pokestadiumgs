@@ -138,7 +138,6 @@ void func_8F200258(void) {
     func_800499EC();
 }
 
-extern u8 D_800D0510[];
 void func_8F200424(void) {
     u8 *value;
     BgStage_DrawFrame();

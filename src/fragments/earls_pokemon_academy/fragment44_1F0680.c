@@ -9,8 +9,6 @@
 
 extern struct Fragment44RowJob D_8AF2BDF8;
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 extern s32 Ui_DrawGradientQuad(s32, s32, s32, s32, void *, void *);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
@@ -353,9 +351,6 @@ void func_8AF02DD0(void *arg0) {
 }
 /* mkdraft:func_8AF02DD0 end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E00[];
-extern u8 D_80094F50[];
 void func_8AF02F18(void *arg0) {
     s32 i;
     u8 *ptr;
@@ -464,7 +459,7 @@ void Fragment44_AlignAndStepScrollDown(void *arg0) {
 /* mkdraft:func_8AF0326C begin */
 extern void func_8AC007FC(void);
 extern void func_8AF00130(s32);
-extern void *D_8AF263C0;
+
 
 
 s32 func_8AF0326C(s32 *arg0)

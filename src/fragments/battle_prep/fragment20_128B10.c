@@ -823,7 +823,6 @@ void func_82602708(u8 *arg0) {
     *(u16 *)(arg0 + 0xA0) = 0;
 }
 
-extern Gfx *D_800D0510;
 extern void GfxImage_FillCurrent(Gfx **, u16);
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 void func_82602710(u8 *arg0) {

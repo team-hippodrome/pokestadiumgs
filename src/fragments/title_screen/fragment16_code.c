@@ -95,8 +95,6 @@ void Fragment16_UpdateGridFill(void) {
 /* mkdraft:Fragment16_UpdateGridFill end */
 
 /* mkdraft:func_820001F0 begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 
 
 void func_820001F0(s16 *arg0) {
@@ -259,8 +257,6 @@ void func_82000794(void) {
 }
 
 extern Fragment16Fade D_82001EA4;
-extern u8 D_80094E38[];
-extern Gfx *D_800D0510;
 void Fragment16_DrawFadingOverlay(void) {
     s32 texture;
     if (D_82001EA0 != 0 && D_82001EA4.alpha > 0) {

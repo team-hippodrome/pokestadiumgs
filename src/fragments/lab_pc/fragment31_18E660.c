@@ -77,7 +77,7 @@ typedef struct {
     u8 entries[8][68];
 } EntryCache186690;
 extern EntryCache186690 *D_882347C4;
-extern u8 *D_882345F4;
+
 
 extern u8 D_882347B8[];
 extern void func_8821B498(s32 arg0);
@@ -314,7 +314,7 @@ u16 StorageList_FilterPointers(u16 filter, u16 count) {
 }
 
 extern void func_8821B714(s32, s32);
-extern u8 *D_882345F4;
+
 extern u16 D_88234758;
 
 

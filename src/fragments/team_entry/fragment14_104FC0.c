@@ -10,6 +10,7 @@
 #include "641E0.h"
 #include "audio_cue_dispatch.h"
 #include "fragments/menu_widget_library/fragment11.h"
+#include "controller.h"
 
 
 s32 func_8130CE30(u8 *arg0) {
@@ -175,9 +176,6 @@ void func_8130D45C(u8* arg0, unk_func_8130D45C* arg1, unk_func_8130D45C* arg2) {
 const s16 D_81312750[4] = { 24, 48, 24, 0 };
 const s16 D_81312758[4] = { 0, 24, 48, 24 };
 const u16 D_81312760[4] = { 6, 5, 3, 4 };
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 void func_8130D4E0(u8 *arg0, s16 *pos) {
     static f32 D_813120B0 = 0.0f;
     s32 i;
@@ -332,7 +330,6 @@ void func_8130DA04(u8 *arg0, void *arg1) {
 
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern s32 D_813120C4, D_813120C8, D_813120CC, D_813120D0, D_813120D4;
-extern Gfx D_80094E38[], D_80094F50[];
 extern const s32 D_813127C0[4];
 extern const s32 D_813127D0[];
 void func_8130DEB8(u8 *arg0, void *arg1) {
@@ -587,7 +584,7 @@ void func_8130EC94(u8 *arg0) {
 
 /* mkdraft:func_8130EC9C begin */
 extern void func_81306C18(void *, s32, s32 *, s32);
-extern u8 D_800CE060[];
+
 
 /* m2c field-access helper (see matching_notes/TECHNIQUES.md). */
 #define M2C_FIELD(expr, type, offset) (*(type)((u8*)(expr) + (offset)))
@@ -608,7 +605,7 @@ void func_8130EC9C(u8 *arg0) {
     u8 temp_v0_3;
 
     sp34 = 0;
-    temp_v1 = (M2C_FIELD(arg0, u8 *, 0x37) * 0x28) + D_800CE060;
+    temp_v1 = (M2C_FIELD(arg0, u8 *, 0x37) * 0x28) + (u8 *)D_800CE060;
     sp2C = M2C_FIELD(arg0, s32 *, 0x6C);
     sp28 = -1;
     sp26 = M2C_FIELD(temp_v1, u16 *, 0xC);
@@ -694,9 +691,9 @@ void func_8130EC9C(u8 *arg0) {
 }
 /* mkdraft:func_8130EC9C end */
 
-extern u8 D_800CE060[];
+
 void func_8130EF88(u8 *arg0) {
-    u8 *input = D_800CE060 + arg0[0x37] * 40;
+    u8 *input = ((u8 *)D_800CE060) + arg0[0x37] * 40;
     u8 *counts = *(u8 **)(arg0 + 0x6C);
     s32 dir = -1;
     s32 cur;

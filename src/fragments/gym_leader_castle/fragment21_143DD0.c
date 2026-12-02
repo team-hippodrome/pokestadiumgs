@@ -11,8 +11,9 @@
 #include "4CC20.h"
 #include "8470.h"
 #include "fragments/battle_setup_ui_support/fragment18.h"
+#include "controller.h"
 extern void func_800355E4(s32);
-extern void *D_80087200;
+
 extern void func_8004C4B0();
 void func_82502854(s32 arg0);
 s16 func_825028E8(u8 *arg0);
@@ -314,7 +315,7 @@ extern void func_80055948(s32);
 extern void func_80047610(void);
 
 extern void func_800355E4(s32);
-extern void * D_80087200;
+
 void func_82504628(s32 arg0, u8 *arg1) {
     s32 state;
     s32 prev;

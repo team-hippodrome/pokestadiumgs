@@ -5,7 +5,7 @@
 #include "3A00.h"
 #include "40600.h"
 #include "3280.h"
-
+#include "fragment64.h"
 
 void fragment64_main(s32 value) {
     *(s32 *)D_87F11768 = value;
@@ -34,10 +34,6 @@ void func_87F00030(void) {
 }
 
 extern void func_87F026E8(void *, void *);
-extern void *D_87F119DC;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
-
 
 void func_87F00138(void) {
     f32 temp_fa0;
@@ -100,9 +96,7 @@ void func_87F00138(void) {
 }
 
 /* mkdraft:func_87F003F8 begin */
-extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
-
 
 void func_87F003F8(s32 arg0, s32 arg1) {
     u8 *state;
@@ -167,7 +161,6 @@ void func_87F00688(void) {
 u32 func_87F006AC(void) {
     return *(u32 *)((u8 *)D_87F11768 + 0xC);
 }
-
 
 s32 func_87F006BC(void) {
     *(s32 *)((u8 *)D_87F11768 + 12) = 0;

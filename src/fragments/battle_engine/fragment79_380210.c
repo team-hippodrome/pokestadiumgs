@@ -34,8 +34,6 @@ void BattleAnim_ModelDispatch_141(u8 *arg0, s32 arg1) {
     *(s32 *)(D_841911E8 + (D_841911EC * 8) + 8) = D_84184148;
 }
 
-extern f32 D_80088E50[];
-extern f32 D_80087E50[];
 extern u8 *D_841911E4;
 extern void func_80037120(void *, void *, f32 *, s16 *, s16 *);
 void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1) {

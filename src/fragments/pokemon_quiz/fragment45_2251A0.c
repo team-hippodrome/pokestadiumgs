@@ -17,7 +17,6 @@
 #include "C180.h"
 #include "65820.h"
 
-
 void func_8AB00020(void) {
     s32 i;
     ((s8 *)D_8AB11D0C)[4] = -1;
@@ -69,7 +68,6 @@ void func_8AB00084(void) {
     D_8AB13F28 = D_8AB13F00;
     D_8AB13F2C = 0;
 }
-
 
 s32 func_8AB0019C(void) {
     s32 var_v1;
@@ -281,8 +279,6 @@ void func_8AB007E0(void) {
     func_8AB00618();
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -371,7 +367,6 @@ void func_8AB00BA4(s32 event, s32 parameter, s32 variant) {
 }
 
 extern s32 func_8004C990(s32, s32);
-extern Gfx * D_800D0510;
 void func_8AB00BC4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
     gSPDisplayList(D_800D0510++, D_8AB11168);
     gDPSetEnvColor(D_800D0510++, arg3, arg4, arg5, 255);
@@ -397,7 +392,6 @@ void func_8AB00BC4(s16 arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5) {
 }
 
 extern s32 func_8004C990(s32, s32);
-extern Gfx * D_800D0510;
 void func_8AB00FF8(s16 arg0, s16 arg1) {
     u8 color[8];
     *(u32 *)color = 0xFF500080;
@@ -408,7 +402,6 @@ void func_8AB00FF8(s16 arg0, s16 arg1) {
 }
 
 extern s32 func_8004C990(s32, s32);
-extern Gfx * D_800D0510;
 void func_8AB01140(s16 arg0, s16 arg1) {
     u8 color[8];
     *(u32 *)color = 0x1E82FF80;
@@ -477,7 +470,6 @@ void func_8AB01414(s16 arg0) {
     *(s16 *)((u8 *)temp_v0 + 0x14) = -0xF;
 }
 
-
 void func_8AB01454(s16 arg0) {
     void *temp_v0;
 
@@ -488,8 +480,6 @@ void func_8AB01454(s16 arg0) {
 
 /* mkdraft:func_8AB0148C begin */
 extern u8 D_8AB12CBC[];
-extern f32 D_80088E50[];
-
 
 void func_8AB0148C(s16 arg0) {
     u8 *state;
@@ -644,9 +634,6 @@ s32 TextLabel_DrawCallback(s32 phase, void *record) {
 }
 
 /* mkdraft:func_8AB019B8 begin */
-extern f32 D_80087E50[];
-extern Gfx D_80094F50[];
-
 
 void func_8AB019B8(s16 arg0, s16 arg1, void *arg2) {
     s16 x;
@@ -703,9 +690,6 @@ s32 func_8AB01C04(s32 mode, void *record) {
     return 0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E00[];
-extern Gfx D_80094F50[];
 extern u8 *func_8004D878(u8 *, s32, u8 *);
 
 s32 func_8AB01C88(s32 arg0, u8 *arg1) {
@@ -777,7 +761,6 @@ void func_8AB01F80(s16 arg0) {
     D_8AB126A0 = 1;
 }
 
-
 void func_8AB01FBC(void) {
     D_8AB126A0 = 0;
 }
@@ -787,7 +770,6 @@ void TextPreview_DrawRgba16Rect(s16 x, s16 y, s16 width, s16 height, void *image
     gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + width) << 2, (y + height) << 2, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
 }
 
-extern Gfx D_80094F50[];
 void TextPreview_DrawImage80(s32 x, s32 y, u8 *image, s16 lod_fraction) {
     s32 row;
     gSPDisplayList(D_800D0510++, D_8AB111B0);
@@ -823,7 +805,6 @@ void func_8AB0234C(void)
     D_8AB126A0 = 1;
   }
 }
-
 
 u16 func_8AB023EC(u32 arg0) {
     if (arg0 == 0) {
@@ -957,7 +938,6 @@ void TextReference_BuildShuffledRange(u16 count, u16 start) {
     }
 }
 
-
 s32 func_8AB02BA8(void) {
     u8 state;
     s32 result;
@@ -983,7 +963,6 @@ s32 func_8AB02BA8(void) {
     }
     return result;
 }
-
 
 s32 func_8AB02C20(void) {
     u8 state;
@@ -1228,7 +1207,6 @@ void func_8AB0318C(void) {
 // increment keeps the second store's source a bare temporary (`lhu $t6, 2($s1)`), while
 // `second` reloads the halfword just written at the same textual address (`-2($dest)`);
 // as1 forwards that reload, so the argument becomes `andi $a1, $t6, 0xFFFF`.
-
 
 s32 func_8AB03194(void) {
     u16 *source;
@@ -1560,7 +1538,6 @@ void func_8AB03394(void) {
     }
 }
 
-
 extern void func_8AB01288(void); extern void TextReference_BuildModeSelection(void); void func_8AB03CE8(void) { func_8AB01288(); TextReference_BuildModeSelection(); }
 
 void TextRow_SetOrangeState(s16 row_index) {
@@ -1591,7 +1568,6 @@ void TextRow_SetOrangeState(s16 row_index) {
 /* mkdraft:func_8AB03DFC begin */
 extern void func_8AB00BA4(s32, s32, s32);
 
-
 void func_8AB03DFC(s16 arg0, s16 arg1)
 {
     u8 *row;
@@ -1620,7 +1596,7 @@ void func_8AB03DFC(s16 arg0, s16 arg1)
 /* mkdraft:func_8AB03DFC end */
 
 extern u8 D_8AB12CC8[];
-extern f32 D_80088E50[];
+
 void TextHighlight_AnimateScales(void) {
     s32 i;
     u8 *highlight;
@@ -1909,7 +1885,6 @@ extern s16 D_8AB1418C;
 extern s16 D_8AB1418E;
 extern u32 D_8AB11D08;
 extern u32 D_8AB1268C;
-
 
 void func_8AB04EE8(s32 arg0) {
     s32 state;

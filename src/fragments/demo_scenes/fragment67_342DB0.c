@@ -4,10 +4,6 @@
 #include "36300.h"
 #include "4CC20.h"
 
-
-extern f32 D_80088E50[];
-extern Gfx *D_800D0510;
-
 extern s32 Gfx_AllocDisplayList(s32);
 
 void func_829062B0(s32 arg0) {
@@ -119,9 +115,6 @@ void func_82906748(void *arg0) {
 /* mkdraft:func_82906748 end */
 
 /* mkdraft:func_82906808 begin */
-extern Gfx *D_800D0510;
-
-
 void func_82906808(void) {
     u8 *texture;
     u8 *entry;

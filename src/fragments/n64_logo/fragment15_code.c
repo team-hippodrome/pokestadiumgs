@@ -8,13 +8,10 @@ void func_83F00020(void) {
     D_83F003F0 = 0;
 }
 
-extern Gfx *D_800D0510;
 extern void func_800088DC(void);
 extern void func_80008648(void);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 void func_83F0002C(void) {
     u16 *image = (u16 *)func_8004C990(0xED, 0);
 

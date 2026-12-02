@@ -5,11 +5,12 @@
 #include "585D0.h"
 #include "641E0.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
 
-extern s8 D_88006868;
+
 extern u8 *D_88601890;
 extern s32 func_886000F0(u16);
 extern u8 *func_8006218C(s32, s32, s32, s32);

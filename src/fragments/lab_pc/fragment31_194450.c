@@ -4,6 +4,7 @@
 #include "641E0.h"
 #include "audio_cue_dispatch.h"
 #include "4C2E0.h"
+#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
@@ -15,7 +16,7 @@ void func_882211D0(void) {
 
 extern void Util_Free(void *);
 extern void func_88001900();
-extern s32 D_880068B4;
+
 void func_882211F8(void) {
     func_88001900();
     D_880068B4 = (*(s32 *)((u8 *)(D_88234820) + (0x130)));
@@ -31,7 +32,7 @@ void func_8822123C(s32 arg0) {
 }
 
 extern void D_88000E4C(void);
-extern u8 *D_882345F4;
+
 extern u8 D_889041B8;
 extern u8 func_88903B00[];
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
@@ -131,15 +132,15 @@ extern void *func_8004C874(s32 arg0, s32 arg1);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B7E4(u8 arg0);
-extern F31TextMask D_88006020;
-extern u8 D_8800ED50[];
+
+
 
 
 void func_882215A8(volatile u8 arg0, s16 arg1) {
     s32 a3;
     u8 col;
     s32 i;
-    F31TextMask state = D_88006020;
+    F31TextMask state = *(F31TextMask *)D_88006020;
     D_88234820 = Util_Malloc(0x134);
     if ((D_882345F4[0x26] & 1) != 0) {
         arg0 = 0xFD;
@@ -209,7 +210,7 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
                   &state);
     *((void **)D_88234820) = (void *)((func_88004804(((u8 *)D_88234820) + 4, 0, 0xA8, arg1, 0, 1, 0xDC, 0xDC, 0xB4,
                                                     &func_8822128C, &func_8822157C, &func_882211D0, &func_882211F8, 0,
-                                                    0) * 0x4C) + D_8800ED50);
+                                                    0) * 0x4C) + (u8 *)D_8800ED50);
     D_880068B4 = 0;
 }
 /* mkdraft:func_882215A8 end */

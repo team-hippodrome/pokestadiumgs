@@ -9,7 +9,7 @@
 #include "4EE50.h"
 #include "35D60.h"
 #include "65820.h"
-
+#include "controller.h"
 
 s32 func_82200600(u8 *arg0, u16 arg1) {
     typedef struct { u8 a, b, c; } Color;
@@ -44,8 +44,6 @@ s32 func_82200694(void *arg0) {
 }
 /* mkdraft:func_82200694 end */
 
-extern f32 D_80088E50[];
-extern f32 D_80087E50[];
 void func_822006CC(F822006CC_Particle *arg0, s32 arg1, s32 arg2) {
     u16 angle;
     f32 radius;
@@ -63,8 +61,6 @@ void func_822006CC(F822006CC_Particle *arg0, s32 arg1, s32 arg2) {
 
 extern s32 func_8004C990();
 extern s32 func_8004D1FC(u8 *);
-extern Gfx *D_800D0510;
-
 void func_822007D8(u8 *arg0) {
     s32 i;
     F822006CC_Particle *particle;
@@ -130,7 +126,6 @@ void func_82200C3C(u8* arg0) {
 }
 
 /* mkdraft:func_82200C60 begin */
-
 
 s32 func_82200C60(void) {
     u8 *var_a0;
@@ -261,9 +256,7 @@ s32 func_82200E04(struct Func82201460Record *arg0, s32 x, s32 y, u8 kind, s32 ar
     return value;
 }
 
-extern u8 D_80094E38[];
 extern s32 func_8004C990();
-extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
@@ -274,7 +267,6 @@ extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32
    is the target's plain `lw a2,0x10(s0)`. */
 
 /* Image header returned by func_8004C990 for the 0x95 archive entry. */
-
 
 void func_822011AC(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     Func822011ACSprite *sprite;
@@ -401,7 +393,7 @@ void Fragment17_ResetAnimationEntries(s32 inactive) {
         *(f32 *)(p + 0xC) = 0.0f;
     }
 }
-extern f32 D_80087E50[];
+
 void func_822017B0(u8* arg0) {
     s16 var_v0;
     s16 var_v1;
@@ -416,7 +408,6 @@ void func_822017B0(u8* arg0) {
 }
 
 /* mkdraft:func_82201834 begin */
-
 
 s32 func_82201834(s16 *arg0) {
     u8 *p = (u8 *)arg0;
@@ -454,14 +445,12 @@ s32 func_82201834(s16 *arg0) {
 }
 /* mkdraft:func_82201834 end */
 
-
 // Alignment-1 four-byte blob: the copy from 0x2C to 0x20 is emitted as unaligned
 // lwl/lwr + swl/swr word moves, not a plain lw/sw pair.
 
 // Runs on the four 0x3C-byte entries at D_8220E378 while an entry's state word (+0) is
 // 1; func_82201B70 dispatches on that word. The state 0 handler func_822017B0 and the
 // state 2 handler func_82201AE0 write the same coordinate halfwords at 0x20/0x22.
-
 
 void func_82201960(u8 *arg0) {
     f32 elapsed;
@@ -505,7 +494,6 @@ void func_82201960(u8 *arg0) {
     }
 }
 
-extern f32 D_80087E50[];
 void func_82201AE0(u8 *arg0) {
     s16 deltaX;
     s16 deltaY;
@@ -680,8 +668,6 @@ s32 func_82201EB4(s32 arg0, u8 *arg1) {
 }
 
 extern void *Gfx_AllocDisplayList(s32);
-extern Gfx *D_800D0510;
-extern u8 D_80094F50[];
 extern Mtx D_80094890;
 extern s32 func_8004D1FC(u8 *);
 
@@ -691,7 +677,6 @@ extern s32 func_8004D1FC(u8 *);
 // surface mode, textured with the image func_8004C990(14, 1) returns. The projection setup
 // and vertex order follow func_88100C80's gradient quad.
 //@src/fragments/30/fragment30_16D4F0.c
-
 
 void func_82201FBC(s32 x0, s32 y0, s32 x1, s32 y1) {
     // func_8000731C returns the screen dimensions; only the width at +4 and height at +6
@@ -889,10 +874,8 @@ s32 func_8220268C(s32 arg0, s32 arg1) {
     return sp1C;
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
 extern s32 func_82200E04(Func82201460Record *, s32, s32, u8, s32);
-
 
 s32 func_82202718(s32 arg0, u8 *arg1)
 {
@@ -1017,7 +1000,6 @@ s32 func_82202718(s32 arg0, u8 *arg1)
   return 0;
 }
 
-
 s32 func_82202A84(s32 arg0, u8 *arg1) {
     void *sp1C; s32 temp_v1; void *temp_v0; s32 sp30; s32 pad0; s32 pad1;
     temp_v1 = *(s32 *)(arg1 + 0x20);
@@ -1078,7 +1060,6 @@ s32 func_82202B80(s32 arg0, u8 *arg1) {
 #define M2C_CARRY 0
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
-
 
 s32 func_82202BE4(s32 arg0, F82201C70_Input *arg1) {
     M2C_UNK *var_t0;
@@ -1281,7 +1262,6 @@ s32 func_822031D0(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_82203210 begin */
 
-
 s32 func_82203210(s32 arg0, u8 *arg1) {
     s32 index = *(s32 *)(arg1 + 0x20);
     u8 *p = (u8 *)&D_8220E378 + index * 0x3C;
@@ -1319,7 +1299,6 @@ s32 func_82203210(s32 arg0, u8 *arg1) {
 }
 /* mkdraft:func_82203210 end */
 
-extern Gfx *D_800D0510;
 s32 func_8220336C(s32 arg0, s32 arg1) { gDPPipeSync(D_800D0510++); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF); return 0; }
 
 extern void func_82200D28(void *, s32);
@@ -1338,7 +1317,6 @@ extern s32 func_822030BC(s32, u8 *);
 extern s32 func_822031D0(s32, u8 *);
 extern s32 func_82203210(s32, u8 *);
 extern s32 func_8220336C(s32, s32);
-
 
 void func_822033BC(void *arg0)
 {
@@ -1376,7 +1354,6 @@ void func_822033BC(void *arg0)
 }
 
 /* mkdraft:func_822037E4 begin */
-
 
 void func_822037E4(void) {
     u8 **slot;
@@ -1443,7 +1420,6 @@ void func_822037E4(void) {
 /* mkdraft:func_822037E4 end */
 
 extern void func_81600F0C(s32, s16, s16, s16, s32);
-extern Gfx * D_800D0510;
 void func_822039C8(void) {
     s32 pad;
     u8 *image;
@@ -1487,7 +1463,7 @@ s32 func_82203A98(void) {
     return result;
 }
 
-extern void *D_80087200; extern void func_800226C0(s32);
+extern void func_800226C0(s32);
 s32 func_82203B3C(void) { s32 result = 0; if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) { func_800226C0(0x33); result = 1; } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) != 0) { func_800226C0(3); result = -1; } return result; }
 
 void func_82203B98(void) {
@@ -1496,7 +1472,6 @@ void func_82203B98(void) {
     func_82201D08(D_8220E490);
     D_8220D784 = 1;
 }
-
 
 #define F17_EASE(n) (((n) > 0 ? (n) : 0))
 
@@ -1562,7 +1537,6 @@ s32 func_82203BD8(void)
 
 extern void func_822014D8();
 void func_82203E40(void) { func_822014D8(); StageFade_StartFromTransparent(5); func_80035424(15); }
-
 
 s32 func_82203E70(s32 arg0) {
     s32 result;

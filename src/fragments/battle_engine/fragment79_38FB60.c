@@ -65,8 +65,6 @@ void func_841203B4(f32 *arg0, f32 arg1, f32 arg2) {
     }
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
 void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2) {
     s32 index;
 
@@ -75,8 +73,6 @@ void BattleAnim_Vec3fSetPolarXZ(void *arg0, f32 arg1, s16 arg2) {
     (*(f32 *)((u8 *)(arg0) + (8))) = D_80087E50[index] * arg1;
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
 void BattleAnim_InitSwayOffset(void *arg0, f32 arg1, s16 arg2) {
     (*(f32 *)((u8 *)(arg0) + (0x608))) = arg1;
     (*(f32 *)((u8 *)(arg0) + (0x5F8))) = D_80088E50[(u16) arg2 >> 4] * arg1;
@@ -579,7 +575,7 @@ void func_841218EC(u8 *arg0) {
 
 extern Vec3f D_84183CAC;
 extern Vec3f D_84183D3C;
-extern f32 D_80087E50[];
+
 extern void func_8411EFE4(s32);
 extern void func_841203B4(f32 *arg0, f32 arg1, f32 arg2);
 void BattleAnim_UpdateWideOscillation(u8 *arg0) {
@@ -611,8 +607,7 @@ void BattleAnim_UpdateWideOscillation(u8 *arg0) {
 }
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
+
 void func_84121AB8(void *arg0) {
     Vec3f_SetComponentsDuplicate((f32 *)((u8 *)(*(void **)D_841911E0) + 0xC0), 0.0f, 1.0f, 0.0f);
     (*(s16 *)((u8 *)(arg0) + (0x5FE))) = 0;
@@ -623,8 +618,7 @@ void func_84121AB8(void *arg0) {
 }
 
 /* mkdraft:func_84121B18 begin */
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern f32 sqrtf(f32);
 #define COSS(x) D_80088E50[(u16)(x) >> 4]
 #define SINS(x) D_80087E50[(u16)(x) >> 4]
@@ -745,9 +739,6 @@ void func_8412230C(u8 *arg0) {
     }
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
-
 void func_84122448(u8 *arg0) {
     s32 i;
     f32 tmp;
@@ -827,7 +818,6 @@ void func_84122A78(void *arg0) {
 }
 
 /* mkdraft:func_84122AB8 begin */
-extern f32 D_80087E50[];
 
 void func_84122AB8(u8 *arg0) {
     f32 distance;
@@ -891,7 +881,6 @@ void func_84122C94(void *arg0) {
     (*(f32 *)((u8 *)(arg0) + (0x5F8))) = (f32) (*(f32 *)((u8 *)(arg0) + (0x38)));
 }
 
-extern f32 D_80087E50[];
 void func_84122CCC(void *arg0)
 {
   f32 *sample;
@@ -1185,8 +1174,7 @@ void func_84123A90(void *arg0) {
 }
 
 /* mkdraft:func_84123B08 begin */
-extern f32 D_80087E50[];
-extern f32 D_80088E50[0x1000];
+
 extern void func_80037120(u8 *, u8 *, f32 *, s16 *, s16 *);
 extern void func_841203B4(f32 *, f32, f32);
 

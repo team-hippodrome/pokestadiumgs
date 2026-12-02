@@ -15,6 +15,8 @@
 #include "38A00.h"
 #include "39C70.h"
 #include "geo.h"
+#include "controller.h"
+#include "fragment64_shared.h"
 
 extern S1_unk_D_86002F58_004_000 D_86808C68[];
 extern S1_unk_D_86002F58_004_000 D_8681E3AC[];
@@ -34,7 +36,6 @@ extern s32 D_8682F2A8;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
-extern Gfx *D_800D0510;
 void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
     s32 alpha;
     s32 asset;
@@ -71,7 +72,6 @@ void Fragment56_TextureFadeCallback(s32 event, void *arg1) {
 }
 
 extern void func_8003CD84(void);
-extern Gfx * D_800D0510;
 void Fragment56_AnimatedTextureCallback(s32 event, void *node) {
     s32 asset;
     static s32 frame_counter;
@@ -609,7 +609,7 @@ extern s32 func_8003F210(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 ModelAnim_IsFinished(S1_unk_D_86002F58_004_000 *);
 
-extern u8 D_800CE060[];
+
 s32 func_86801E8C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 index = ((s32)arg1->unk_000.unk_14);
     s32 pad[2];
@@ -622,7 +622,7 @@ s32 func_86801E8C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     if (arg0 != 0) {
     if (arg0 == 2) {
         if (D_8682F2A8 == 1 && *(s32 *)((u8 *)&D_8682F2A8 + 12) != 1) {
-            input = *(u16 *)(D_800CE060 + index * 40 + 6);
+            input = *(u16 *)(((u8 *)D_800CE060) + index * 40 + 6);
             buttons = 0;
             if (input & 0xF00) { state = (u8 *)&D_8682EE18[index]; }
             else if (input & 0xF) { state = (u8 *)&D_8682EE18[index]; }
@@ -756,7 +756,7 @@ extern void func_87F06430(f32 *, s32);
 extern void func_8003F018(void *);
 extern void ModelAnim_SetFrame(u8 *, s16);
 extern void func_80037E3C(void *, void *, s32);
-extern u8 D_87F15B70[];
+
 extern s32 D_8682CCF8;
 extern s32 D_868086C4;
 extern void *D_8682CD10;
@@ -1082,8 +1082,6 @@ void func_86803618(s32 arg0) {
 }
 /* mkdraft:func_86803618 end */
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
 extern void func_87F061F0(void);
 extern void func_86803618(s32);
@@ -1154,7 +1152,6 @@ void func_86803EA4(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern void func_800088DC(void);
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);
@@ -2241,7 +2238,7 @@ void Fragment56_UpdateModelGridTransforms(void) {
     func_86800508();
 }
 
-extern void *D_80087200;
+
 extern void func_8680671C(s32, s32);
 
 

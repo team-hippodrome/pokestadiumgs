@@ -5,6 +5,7 @@
 #include "35D40.h"
 #include "3280.h"
 #include "8470.h"
+#include "controller.h"
 
 extern void func_87E0D520(void *);
 extern void func_87E0C5E4(void *);
@@ -55,7 +56,7 @@ void func_87E07CB0(void) {
 
 /* mkdraft:func_87E07CD0 begin */
 extern void func_800279C4(s32);
-extern void *D_80087200;
+
 
 
 void func_87E07CD0(void) {
@@ -689,7 +690,7 @@ void func_87E08D70(void *arg0) {
     }
 }
 
-extern u8 D_800CE060[];
+
 
 // Returns 1 for a port whose bit is set in the byte at +0x2182 of the shared state
 // when bit 0x8000 (A_BUTTON) is set in the halfword at +8 of that port's 0x28-byte
@@ -701,7 +702,7 @@ s32 func_87E08E8C(u8 *state, s32 port, u32 threshold) {
     s32 result = 0;
 
     if (*(u8 *)(*(u8 **)(state + 0x20) + 0x2182) & (1 << port)) {
-        if ((*(u16 *)(D_800CE060 + port * 40 + 8) & A_BUTTON) != 0) {
+        if ((*(u16 *)(((u8 *)D_800CE060) + port * 40 + 8) & A_BUTTON) != 0) {
             result = 1;
         }
     } else if (threshold < *(u32 *)(state + 0x7B8)) {
@@ -748,7 +749,7 @@ void func_87E08EF0(void *arg0) {
         case 1:
             if (selected == 0) {
                 *(s32 *)((u8 *)arg0 + 8) = 2;
-                *(s32 *)((u8 *)arg0 + 0x18) = (s32)(D_800CE060 + *(s8 *)((u8 *)arg0 + 0x494) * 40);
+                *(s32 *)((u8 *)arg0 + 0x18) = (s32)(((u8 *)D_800CE060) + *(s8 *)((u8 *)arg0 + 0x494) * 40);
                 func_87E0C3F8((u8 *)arg0 + 0x60);
                 func_87E0D500((u8 *)arg0 + 0x8C);
                 *(u32 *)((u8 *)arg0 + 0x7B8) = 0;

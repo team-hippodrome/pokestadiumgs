@@ -351,7 +351,6 @@ void func_80043500(u8 *arg0) {
     Vec3f_SetComponentsDuplicate(((ModelPreviewState *)arg0)->model->unk_30, scale, scale, scale);
 }
 
-extern Gfx *D_800D0510;
 extern void GfxImage_ClearDepthRectangle();
 void func_800435D4(u8 *arg0) {
     ModelPreviewState *state = (ModelPreviewState *)arg0;

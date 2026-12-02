@@ -7,7 +7,6 @@
 
 
 void func_81800020(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale, f32 vscale) {
-    extern u32 D_800D0510;
     enum { ZERO = 0 };
     if (x < ((f32)ZERO)) {
         s -= x * hscale;
@@ -21,7 +20,7 @@ void func_81800020(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale
     if (480.0f <= y + height) height = 480.0f - y;
     if (width <= ((f32)ZERO) || height <= ((f32)ZERO) || 640 <= x || 480 <= y) return;
     if (x + width <= ((f32)ZERO) || y + height <= ((f32)ZERO)) return;
-    gSPScisTextureRectangle((*(Gfx **)&D_800D0510)++, x * 4.0f, y * 4.0f, (x + width) * 4.0f, (y + height) * 4.0f,
+    gSPScisTextureRectangle(D_800D0510++, x * 4.0f, y * 4.0f, (x + width) * 4.0f, (y + height) * 4.0f,
                             G_TX_RENDERTILE, s << 5, t << 5,
                             (s16)((hscale * 1024.0f) + ((hscale * 1024.0f > 0.0f) ? 0.5f : -0.5f)),
                             (s16)((vscale * 1024.0f) + ((vscale * 1024.0f > 0.0f) ? 0.5f : -0.5f)));
@@ -37,20 +36,17 @@ f32 func_818006B4(void) {
     return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
 }
 
-extern u32 D_800D0510;
-extern u8 D_80094D90[];
-extern u8 D_80094DB8[];
 
 // Fills a black rectangle (arg0, arg1, arg2, 1) and a white one one row lower through
 // Gfx_FillRectRgb/Gfx_FillRectRgba (//@src/44E70.c), opaque when alpha exceeds D_81805C60
 // (the .data float 0.99) and with prim alpha 255 * alpha otherwise.
 void func_818006FC(s32 arg0, s32 arg1, s32 arg2, f32 alpha, s16 arg4, s16 arg5) {
     if (alpha > D_81805C60) {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094D90);
+        gSPDisplayList(D_800D0510++, D_80094D90);
         Gfx_FillRectRgb(arg0, arg1, arg2, 1, 0, 0, 0);
         Gfx_FillRectRgb(arg0, arg1 + 1, arg2, 1, 0xFF, 0xFF, 0xFF);
     } else {
-        gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094DB8);
+        gSPDisplayList(D_800D0510++, D_80094DB8);
         Gfx_FillRectRgba(arg0, arg1, arg2, 1, 0, 0, 0, (u32)(255.0f * alpha));
         Gfx_FillRectRgba(arg0, arg1 + 1, arg2, 1, 0xFF, 0xFF, 0xFF, (u32)(255.0f * alpha));
     }
@@ -114,11 +110,11 @@ void Gfx_SetupOrthoProjection(void) {
     matrix = Gfx_AllocDisplayList(0x40);
     viewport = Gfx_AllocDisplayList(0x10);
     Gfx_SetViewportDimensions(viewport, dims[2], dims[3]);
-    gSPViewport((*(Gfx **)&D_800D0510)++, (u32)viewport & 0x1FFFFFFF);
+    gSPViewport(D_800D0510++, (u32)viewport & 0x1FFFFFFF);
     guOrtho(matrix, 0.5f, (f32)(u16)dims[2] - 0.5f, (f32)(u16)dims[3] - 0.5f, 0.5f, -2.0f, 2.0f, 1.0f);
-    gSPPerspNormalize((*(Gfx **)&D_800D0510)++, 0xFFFF);
-    gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    gSPMatrix((*(Gfx **)&D_800D0510)++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
+    gSPPerspNormalize(D_800D0510++, 0xFFFF);
+    gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+    gSPMatrix(D_800D0510++, (u32)&D_80094890 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
 }
 /* mkdraft:Gfx_SetupOrthoProjection end */
 

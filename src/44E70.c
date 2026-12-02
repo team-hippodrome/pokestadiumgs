@@ -4,8 +4,6 @@
 #include "8470.h"
 
 
-extern Gfx *D_800D0510;
-
 void GfxRect_DrawTextured(s16 x, s16 y, s16 width, s16 height, s16 s, s16 t, s16 dsdx, s16 dtdy, s32 cycle) {
     S1_unk_D_800A7440 rect;
 

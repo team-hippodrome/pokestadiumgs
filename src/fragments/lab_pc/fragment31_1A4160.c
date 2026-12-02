@@ -3,14 +3,15 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(s8 *);
 extern void func_88220AD0(s16, s16);
-extern s8 *D_882345F4;
+
 extern s32 D_88234660;
-extern s32 D_880068B4;
+
 void func_88230EE0(void) {
     func_800226C0(0x5E);
     if (func_8821C0B0() == 0) {
@@ -25,7 +26,6 @@ void func_88230EE0(void) {
 
 
 extern unk_D_882349C0 *D_882349C0;
-extern Gfx *D_800D0510;
 void func_88230F5C(void) {
     func_88230E38();
     gDPFillRectangle(D_800D0510++, D_882349C0->x, D_882349C0->y,
@@ -47,7 +47,7 @@ void func_88230FF4(void) {
     }
 }
 
-extern void *D_8800EF54;
+
 void func_882310A0(void) {
     func_88005B60(1, func_88230F5C, func_88230FF4, func_88230EE0);
     D_882349C0 = Util_Malloc(8);

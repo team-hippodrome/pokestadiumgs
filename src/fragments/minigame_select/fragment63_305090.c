@@ -8,6 +8,7 @@
 #include "3A00.h"
 #include "4CC20.h"
 #include "7A50.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 
@@ -35,7 +36,6 @@ s32 func_87E01834(s32 arg0) {
 }
 
 /* mkdraft:func_87E01868 begin */
-extern void *D_87F119DC;
 extern void func_87F0B154(void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
 extern void func_87E13558(void *, f32, f32, f32, s32);
@@ -48,7 +48,7 @@ void func_87E01868(void) {
     Func87E01868Vec saved;
     u8 alpha;
 
-    obj = *(u8 **)((u8 *)D_87F119DC + 0x20);
+    obj = ((u8 *)D_87F119DC->unk_20);
     if ((*(s32 *)D_87E1EB50 == 2) &&
         (*(s32 *)((u8 *)D_87E1EB50 + 4) == *(s32 *)(obj + 4)) &&
         (*(s32 *)(obj + 0x94) == 0)) {
@@ -58,35 +58,34 @@ void func_87E01868(void) {
     func_87F0B4AC(obj + 0x10, (u8 *)D_87F119DC + 0x48, (u8 *)D_87F119DC + 0x54,
                   (u8 *)D_87F119DC + 0x42);
     if (*(s32 *)((u8 *)D_87E1EB50 + 4) == *(s32 *)(obj + 4)) {
-        if ((s32)((u8 *)D_87F119DC)[0x60] < 245) {
-            ((u8 *)D_87F119DC)[0x60] = ((u8 *)D_87F119DC)[0x60] + 0xA;
+        if ((s32)D_87F119DC->unk_60 < 245) {
+            D_87F119DC->unk_60 = D_87F119DC->unk_60 + 0xA;
         } else {
-            ((u8 *)D_87F119DC)[0x60] = 0xFF;
+            D_87F119DC->unk_60 = 0xFF;
         }
         *(s32 *)obj += 1;
-        saved = *(Func87E01868Vec *)((u8 *)D_87F119DC + 0x48);
-        *(f32 *)((u8 *)D_87F119DC + 0x50) += 30.0f;
+        saved = *(Func87E01868Vec *)&D_87F119DC->unk_48;
+        D_87F119DC->unk_48.z += 30.0f;
         func_87E13558(D_87F119DC, -56.0f, 26.0f, 0.0f, 6);
-        *(Func87E01868Vec *)((u8 *)D_87F119DC + 0x48) = saved;
+        *(Func87E01868Vec *)&D_87F119DC->unk_48 = saved;
         if (*(s32 *)D_87E1EB50 != 2) {
             func_87F0B0FC(obj + 0x10, -50.0f, 30.0f, 10.0f, 6);
         }
     } else {
-        ((u8 *)D_87F119DC)[0x60] = ((u8 *)D_87F119DC)[0x60] - 0xA;
-        if ((s32)((u8 *)D_87F119DC)[0x60] < 200) {
-            ((u8 *)D_87F119DC)[0x60] = 200;
+        D_87F119DC->unk_60 = D_87F119DC->unk_60 - 0xA;
+        if ((s32)D_87F119DC->unk_60 < 200) {
+            D_87F119DC->unk_60 = 200;
         }
         *(s32 *)obj = 0;
         func_87F0B154(obj + 0x10);
     }
-    alpha = ((u8 *)D_87F119DC)[0x60];
-    ((u8 *)D_87F119DC)[0x62] = alpha;
-    ((u8 *)D_87F119DC)[0x61] = alpha;
+    alpha = D_87F119DC->unk_60;
+    D_87F119DC->unk_62 = alpha;
+    D_87F119DC->unk_61 = alpha;
 }
 /* mkdraft:func_87E01868 end */
 
 /* mkdraft:func_87E01A5C begin */
-extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 
 void func_87E01A5C(s32 arg0, s32 arg1) {
@@ -404,8 +403,6 @@ void func_87E02470(u8 *arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[], D_80094F50[];
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, u16);
 
 void func_87E02538(u8 *arg0) {

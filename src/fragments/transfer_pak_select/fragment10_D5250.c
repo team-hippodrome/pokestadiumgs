@@ -7,11 +7,10 @@
 #include "585D0.h"
 #include "517E0.h"
 #include "audio_cue_dispatch.h"
+#include "controller.h"
 extern f32 D_8280283C, D_82802840;
 extern f32 __sinf(f32);
 
-
-extern Gfx *D_800D0510;
 
 void func_82800620(s32 arg0, s32 arg1, f32 arg2) {
     gDPPipeSync(D_800D0510++);
@@ -66,7 +65,6 @@ void func_82800984(s32 arg0, f32 arg1) {
 }
 
 extern void func_82800864(f32, s16 *);
-extern Gfx *D_800D0510;
 void func_82800AE0(u8 *arg0) {
     s16 coords[2];
 
@@ -86,10 +84,7 @@ s32 func_82800BB4(u8 *arg0) {
 }
 
 /* mkdraft:func_82800BC8 begin */
-extern Gfx *D_800D0510;
 extern s32 func_8004CA10(s32);
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 
 // Draws the selectable-entry panel: a bordered fill with the entry texture on
 // its left and two stacked label rows on its right. arg0 selects which row is
@@ -466,7 +461,7 @@ s32 func_82801718(u8 *arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:func_82801774 begin */
 extern s32 func_82801718(u8 *, s32, s32);
-extern u8 D_800CE060[];
+
 
 // The selected slot is the s32 at +0x10 (-1 when nothing is selected) and the four bytes at
 // +0x18 are per-slot enable flags; func_82801718 walks those flags from a start index in steps
@@ -480,7 +475,7 @@ s32 func_82801774(u8 *arg0) {
     u8 *record;
     s32 index;
 
-    record = D_800CE060 + arg0[0xD] * 40;
+    record = ((u8 *)D_800CE060) + arg0[0xD] * 40;
     *(f32 *)(arg0 + 4) = 12.0f;
     if (func_82800B94(arg0) != 0 && arg0[0x90] == 0) {
         if (*(u16 *)(record + 8) & 0x200) {
@@ -702,7 +697,6 @@ void func_82801F88(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_828020C4 begin */
 extern f32 __sinf(f32);
-extern Gfx *D_800D0510;
 extern void func_82800620(s32, s32, f32);
 extern void func_82800984(s32, f32);
 

@@ -11,12 +11,12 @@
 #include "4AC10.h"
 #include "4C2E0.h"
 #include "4CC20.h"
+#include "fragment30_globals.h"
 extern void _bzero(void *, s32);
 
 /* Runtime menu allocated by func_88507FA8 (48 bytes). */
 
 
-extern s32 D_880068B4;
 
 void func_88506990(void) {
     D_880068B4 = 1;
@@ -35,7 +35,7 @@ void func_885069C0(void) {
 
 void func_88506A20(void){func_8850A0A0(0,0,0x280,0x1E0);func_88004990(0,0);func_88004990(1,0);func_88004990(2,0);if(*(s32 *)((u8 *)D_88523010+0x18)!=0)func_88004990(3,0);func_88004990(4,0);func_88004990(5,0);}
 
-extern s8 D_8800EF41;
+
 extern u8 D_8850D6D8;
 void func_88506AA8(void) {
     s16 temp_v1;
@@ -65,7 +65,6 @@ extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
 extern void func_8005B140(s32);
 extern void GbSave_SetSeenOwnedBits(s32, s32, u16, s32);
-
 
 s32 func_88506B2C(void) {
     /* 0x76-byte deck record (halfword aligned) */
@@ -220,7 +219,6 @@ extern MenuResult D_88523018;
 s32 func_8005A228(s8);
 s32 func_88506B2C();
 
-
 void func_8850716C(void) {
     s16 temp_v1;
     s32 temp_v0;
@@ -301,7 +299,6 @@ extern MenuResult D_88523018;
 // FAKE: REWRITE_FUNCTION_HEX + RELOC_TARGET rotate 56 words (offsets 0x100..0x1DC)
 // FAKE: without them this C body scores 520 on the differ (as1 delay-slot placement
 // FAKE: of the D_88523018 store: retail has la before beql, C gives la inside the block).
-
 
 void func_88507370(void) {
     s32 var_a3;
@@ -439,13 +436,8 @@ void func_88507724(void) {
 }
 
 extern u8 D_8850D6E0[];
-extern u8 D_80094E00[];
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern s32 D_8800687C;
 
-extern f32 D_80087E50[];
-extern Gfx *D_800D0510;
+
 extern void func_80049668(s32);
 extern s32 func_80048E30(s32, s32, s32, s32, s32);
 #define GFXW(a, b) do { Gfx *_g = D_800D0510++; _g->words.w0 = (a); _g->words.w1 = (b); } while (0)
@@ -559,7 +551,6 @@ void func_8850779C(void) {
     }
 }
 
-extern u8 D_8800ED50[];
 
 
 void func_88507FA8(s32 arg0) {
@@ -572,7 +563,7 @@ void func_88507FA8(s32 arg0) {
     D_88523018.unk_04 = 0;
     D_88523018.unk_08 = 0;
     for (i = 0; i < 6; i++) {
-        D_88523010->windows[i] = D_8800ED50 + i * 76;
+        D_88523010->windows[i] = (u8 *)D_8800ED50 + i * 76;
     }
     func_880048D4(0, 3, 73, 88, 0, 1, 230, 255, 240,
         (s32 *)func_88507724, (s32 *)func_8850779C,

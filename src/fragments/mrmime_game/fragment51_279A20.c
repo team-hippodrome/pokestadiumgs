@@ -2,6 +2,7 @@
 #include "fragment51.h"
 #include "dp_intro.h"
 #include "fragments/minigame_shared_library/fragment64.h"
+#include "controller.h"
 
 
 extern u8 *D_863075D8;
@@ -22,7 +23,7 @@ void func_86303C00(Fragment51Vec3 *arg0) {
 
 extern u8 *D_863075D8;
 
-extern void *D_80087208;
+
 void func_86303E54(void) {
     if (*(u16 *)((u8 *)D_80087208 + 8) & 0x10) {
         // karodo: both arms clear the same controller bit.
@@ -38,7 +39,6 @@ void func_86303E54(void) {
 }
 
 extern u8 *D_863075D8;
-extern Gfx *D_800D0510;
 void func_86303F00(void) {
     if ((u32)D_863075D8[0x8F51] >> 7) {
         func_87F05204(&D_800D0510);

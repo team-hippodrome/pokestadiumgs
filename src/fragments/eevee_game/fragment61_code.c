@@ -3,8 +3,9 @@
 #include "44E70.h"
 #include "dp_intro.h"
 #include "fragments/minigame_actor_framework/fragment48.h"
+#include "fragment64_shared.h"
 #include "geo.h"
-
+#include "controller.h"
 
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 extern f32 __sinf(f32);
@@ -53,9 +54,6 @@ s32 func_86B00158(s32 arg0, SceneDirectionalLight *arg1) {
 
 extern s32 D_86B18118[];
 extern s32 D_86B18128[];
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern s32 func_8004D1FC(u8 *arg0);
 
 #define TEX_W_86B001C4(t) ((f32)(u32)((u16 *)(t))[0])
@@ -116,7 +114,6 @@ s32 func_86B001C4(s32 arg0, s32 arg1) {
 extern void func_87F02684(void *);
 extern void func_87F02328(void);
 extern u8 D_86B0E9A0, D_86B0EE60, D_86B12AD0, D_86B13A68, D_86B0E1A8, D_86B0E7F8;
-
 
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
@@ -222,7 +219,7 @@ extern s32 D_86B180F8[], D_86B18108[], D_86B18150[], D_86B18178, D_86B181A8[], D
 extern u8 D_86B0E070, D_86B17F30, D_86B17F48;
 extern u8 D_86B17364[];
 extern u32 D_86B16D90[];
-extern u8 D_87F15B70;
+
 extern u8 D_86B0E1A8, D_86B0E1C0, D_86B0E7F8, D_86B0E810, D_86B178E8;
 extern s32 func_86B023FC();
 extern s32 func_86B03228();
@@ -425,7 +422,6 @@ void func_86B00A3C(void) {
 }
 
 extern void func_800088DC(void);
-extern Gfx *D_800D0510;
 extern void func_8000766C(Gfx **, s32, s32, s32, s32);
 extern s32 func_87F00930(void);
 extern void GeoRender_AdvanceFrameCounter(void);
@@ -537,7 +533,6 @@ extern void func_80021ED8(s32);
 // code is added. Without the parameter the score is 8. The definition is K&R
 // style so func_86B01A94 can make that argument-less call.
 
-
 void func_86B01770(counter)
     s32 counter;
 {
@@ -633,7 +628,7 @@ extern void StageContext_SetClearColor(s32);
 extern void StageFade_StartFromTransparent(s32);
 extern void StageFade_StartFromOpaque(s32);
 extern u8 D_86B17364[];
-extern u8 D_87F15B70;
+
 extern void func_87F0D5B8(void *);
 extern s32 func_87F0C6F4(void *);
 extern void func_800279C4(s32);
@@ -852,7 +847,6 @@ void func_86B01A94(void) {
         *(s32 *)D_86B181C0 = 0xD;
     }
 }
-
 
 extern void func_800086A4(s32);
 void func_86B02180(void) { s32 mode; u8 **state; func_800086A4(2); StageFade_StartFromOpaque(0xA); mode = 0xD; state = (u8 **)((u8 *)&D_86B181C0 + 0); do { func_80064D28(); func_86B01A94(); func_86B014E8(); } while (*(s32 *)*state != mode); }
@@ -1228,7 +1222,6 @@ s32 func_86B03228(s32 arg0, s32 arg1) {
     return 0;
 }
 
-
 extern u8 D_86B17A78[];
 void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3);
 extern s32 func_8003EC54(s32 *);
@@ -1250,17 +1243,14 @@ s32 func_86B0355C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     return 0;
 }
 
-extern void *D_87F119DC;
-extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 extern s32 D_86B17B44, D_86B17B48, D_86B17B4C;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern f32 func_86B05738(f32);
 extern void func_86B04970(s32, s32, s32, s32, f32, f32, f32);
 extern void func_86B052BC(s32);
 extern void func_8003EF60(void *);
-#define V20 (*(u32 *)((u8 *)D_87F119DC + 0x20))
+#define V20 (((u32)D_87F119DC->unk_20))
 void func_86B03628(void) {
     u32 m;
     s32 i;
@@ -1331,11 +1321,11 @@ void func_86B03628(void) {
     st = *(s32 *)(D_86B17A78 + 0x344);
     if (st != 0) {
         if (st < 0x47) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0x9F;
+            D_87F119DC->unk_C4 = 0x9F;
         } else if (st < 0x6E) {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0x1B7 - st * 4;
+            D_87F119DC->unk_C4 = 0x1B7 - st * 4;
         } else {
-            *(s32 *)((u8 *)D_87F119DC + 0xC4) = 0;
+            D_87F119DC->unk_C4 = 0;
         }
     }
 
@@ -1361,9 +1351,9 @@ void func_86B03628(void) {
                         ((s32 *)(D_86B17A78 + 0xC8))[i] = 0xD;
                         func_8002781C(0xAF05, i, D_86B17A78 + i * 2 + 0x49C);
                         func_86B04970(mode, d2, buttons, result,
-                                      *(f32 *)((u8 *)D_87F119DC + 0x48),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x4C),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x50));
+                                      D_87F119DC->unk_48.x,
+                                      D_87F119DC->unk_48.y,
+                                      D_87F119DC->unk_48.z);
                         *(s32 *)(D_86B17A78 + 0x354) = 1;
                     } else {
                         if (((s32 *)(D_86B17A78 + 0x34))[i] == 6 || ((s32 *)(D_86B17A78 + 0x34))[i] == 10) {
@@ -1461,9 +1451,9 @@ void func_86B03628(void) {
                         ((s32 *)(D_86B17A78 + 0xC8))[i] = 0xD;
                         func_8002781C(0xAF05, i, D_86B17A78 + i * 2 + 0x49C);
                         func_86B04970(mode, d2, D_86B0D838[i], result,
-                                      *(f32 *)((u8 *)D_87F119DC + 0x48),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x4C),
-                                      *(f32 *)((u8 *)D_87F119DC + 0x50));
+                                      D_87F119DC->unk_48.x,
+                                      D_87F119DC->unk_48.y,
+                                      D_87F119DC->unk_48.z);
                         *(s32 *)(D_86B17A78 + 0x354) = 1;
                     } else {
                         if (((s32 *)(D_86B17A78 + 0x34))[i] == 6 || ((s32 *)(D_86B17A78 + 0x34))[i] == 10) {
@@ -1615,7 +1605,6 @@ extern void func_8003F114(u8 *, s32, s32, s32);
 extern void func_8003F1DC(u8 *);
 extern u8 *func_87F025B8(u8 *, void (*)(void));
 
-
 void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 pad[2]; // FAKE: 8 unused bytes of frame; without them IDO sizes the frame 0x28, moving the argument home slots from 0x30..0x3C to 0x28..0x34 (score 146)
     u8 *result;
@@ -1676,24 +1665,22 @@ void func_86B04500(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* mkdraft:func_86B04500 end */
 
 extern void func_87F026E8(void *, void *);
-extern void *D_87F119D8;
-extern void * D_87F119DC;
 void func_86B04870(void) {
     s32 result = 0;
     s32 divisor = 30;
-    u8 *obj;
+    unk_func_87F0277C *obj;
     obj = D_87F119DC;
-    *(f32 *)(obj + 0x48) += *(f32 *)(obj + 0x10);
+    obj->unk_48.x += obj->unk_10.x;
     obj = D_87F119DC;
-    *(f32 *)(obj + 0x4C) += *(f32 *)(obj + 0x14);
+    obj->unk_48.y += obj->unk_10.y;
     obj = D_87F119DC;
-    *(f32 *)(obj + 0x50) += *(f32 *)(obj + 0x18);
+    obj->unk_48.z += obj->unk_10.z;
     obj = D_87F119DC;
-    *(f32 *)(obj + 0x14) -= (f32)(*(u32 *)(obj + 0x20) / divisor);
+    obj->unk_10.y -= (f32)(((u32)obj->unk_20) / divisor);
     obj = D_87F119DC;
-    *(u8 *)(obj + 0x41) -= *(u32 *)(obj + 0x20) % divisor;
+    obj->unk_41 -= ((u32)obj->unk_20) % divisor;
     obj = D_87F119DC;
-    if (*(s32 *)(obj + 0x1C) >= 25) result = 1;
+    if (obj->unk_1C >= 25) result = 1;
     if (result) func_87F026E8(D_87F119D8, obj);
 }
 
@@ -1703,7 +1690,6 @@ extern void func_8003F1DC(u8 *);
 extern void func_8003F210(void *, s32);
 extern s32 ModelAnim_SetSpeed(u8 *, s32);
 extern s32 D_86B0E18C;
-
 
 void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
                    f32 arg5, f32 arg6) {
@@ -1887,8 +1873,6 @@ void func_86B04970(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4,
     }
 }
 
-extern void *D_87F119DC;
-extern void *D_87F119D8;
 extern void func_87F026E8(void *, void *);
 extern void func_86B052BC(s32);
 void func_86B05194(void) {
@@ -1940,8 +1924,7 @@ extern u8 *func_87F025B8(u8 *, void (*)(void));
 extern void func_8003F1DC(u8 *);
 extern void func_8003F114(u8 *, s32, s32, s32);
 extern void ModelAnim_SetAnimation(u8 *, s32);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern s32 D_86B0E19C;
 extern s32 D_86B0E1A0;
 void func_86B052BC(s32 arg0) {
@@ -1983,8 +1966,6 @@ void func_86B052BC(s32 arg0) {
 }
 
 extern void func_87F026E8(void *, void *);
-extern void *D_87F119D8;
-extern void *D_87F119DC;
 void func_86B05428(void) {
     s32 var_v0;
 
@@ -2025,7 +2006,6 @@ void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
         ModelAnim_SetAnimation(base, 0);
     }
 }
-
 
 // ORs into *arg0 the D_86B0D838 flag word of each of the four D_86B17AC0 thresholds that are at
 // most 45.0f, and returns how many passed.
@@ -2082,15 +2062,14 @@ f32 func_86B05738(f32 arg0) { f32 angle = arg0;
 }
 
 extern int guRandom(void);
-extern u8 D_800CE060[];
+
 extern s32 D_86B0E0A0;
 extern u8 *D_86B181C0;
 extern f32 D_86B0D1FC[];
 extern f32 D_86B0D1F4;
 extern f32 D_86B0D1F8;
 extern u8 D_86B17E2C;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
+
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern void func_8002781C(u16 resource_id, u8 mode, ...);
@@ -2144,7 +2123,7 @@ void func_86B057B0(void) {
         BY(0x49D) = (s32)(P(0x18) * 64.0f / 200.0f);
         if (GW(0x354) == 0 && GW(0x284) < GW(0x288) + 100 && *(s32 *)D_86B181C0 == 6 && W(0x34) == 2 && F(0x48) == 130.0f) {
             if ((f64)func_86B080D4(F(0xFC), G(0xF8)) <= 0.032) {
-                pressed = *(u16 *)(D_800CE060 + i * 0x28 + 8);
+                pressed = *(u16 *)(((u8 *)D_800CE060) + i * 0x28 + 8);
                 if (pressed & 0x8000) {
                     W(0x374) = GW(0x284);
                     W(0x34) = 6;
@@ -2713,7 +2692,6 @@ void func_86B057B0(void) {
     }
 }
 
-
 s16 func_86B07D58(f32 arg0, f32 arg1) {
     return (s16) ((s32) (MathUtil_Atan2s(arg0, -arg1) + 0x3FFF) % 65535);
 }
@@ -2725,7 +2703,6 @@ s16 func_86B07D58(f32 arg0, f32 arg1) {
 // unlike the s16 fields, which are indexed by arg0 * 2); states 2 and 9 instead take a
 // quarter of the largest threshold that still exceeds func_86B08088's distance between
 // the 0xF0 and 0xE8 fields.
-
 
 void func_86B07D94(s32 arg0, s32 arg1) {
     s16 field_e8;
@@ -2859,14 +2836,8 @@ void func_86B081B4(void) {
     func_87F0277C(&D_86B0E7F8);
 }
 
-
 /* mkdraft:func_86B08214 begin */
-extern u8 D_80094E78[];
-extern u8 D_80094F50[];
 extern s32 func_8004D1FC(u8 *arg0);
-extern Gfx *D_800D0510;
-
-
 void func_86B08214(void)
 {
   Gfx *temp_v0_5;
@@ -3131,12 +3102,10 @@ void func_86B08F20(void) {
     }
 }
 
-
 void func_86B09378(void) {
 }
 
 /* mkdraft:func_86B09380 begin */
-
 
 void func_86B09380(void) {
     s32 found;
@@ -3178,12 +3147,12 @@ void func_86B09480(void) {
     s32 done = 0;
     f32 value;
 
-    frame = *(s32 *)((u8 *)D_87F119DC + 28);
+    frame = D_87F119DC->unk_1C;
     if (frame > 10) {
         value = (f64)(frame - 10) * 0.06 + 2.0;
-        *(f32 *)((u8 *)D_87F119DC + 92) = value;
-        *(f32 *)((u8 *)D_87F119DC + 88) = value;
-        *(f32 *)((u8 *)D_87F119DC + 84) = value;
+        D_87F119DC->unk_54.z = value;
+        D_87F119DC->unk_54.y = value;
+        D_87F119DC->unk_54.x = value;
         *(s32 *)(D_86B17A78 + 148) -= 12;
     }
     if (frame > 30) {
@@ -3217,10 +3186,8 @@ void func_86B0952C(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
-
 
 void func_86B095B4(s32 arg0, Gfx *arg1) {
     u8 *tex;
@@ -3311,7 +3278,6 @@ void func_86B09834(void) {
     }
 #define COL86B0990C(off) (*(s32 *)(D_86B17A78 + (off)))
 extern void func_87F0D600(u8 *, s32, s32, s32, f32, f32);
-extern u8 D_80094E38[];
 
 void func_86B0990C(void) {
     f32 inv;
@@ -3321,7 +3287,6 @@ void func_86B0990C(void) {
     s32 x_off;
     s32 k;
     Gfx *_gs;
-
 
     { _gs = (Gfx *)(D_800D0510++); _gs->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8); _gs->words.w1 = (unsigned int)(D_80094E38); }
 
@@ -3432,9 +3397,7 @@ void func_86B0990C(void) {
     }
 }
 
-
 extern s32 func_86B0BF2C(u8 *);
-
 
 void func_86B0B04C(void) {
     s32 i;
@@ -3589,7 +3552,6 @@ void func_86B0B04C(void) {
 
 /* mkdraft:func_86B0B500 begin */
 
-
 void func_86B0B500(void) {
     // FAKE: the pointer copies give D_86B17CF0/D_86B17CF8 their own store temps;
     // diff score 460 without them.
@@ -3650,7 +3612,6 @@ void func_86B0B608(s32 arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 void func_86B0B6CC(s32 arg0, s32 arg1) {
@@ -3682,32 +3643,32 @@ void func_86B0B7B4(void)
   switch (D_86B17ABC)
   {
     case 0:
-      *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) = 7.0f;
-      temp_fv0 = *((f32 *) (((u8 *) D_87F119DC) + 0x5C));
-      *((f32 *) (((u8 *) D_87F119DC) + 0x58)) = temp_fv0;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x54)) = temp_fv0;
+      D_87F119DC->unk_54.z = 7.0f;
+      temp_fv0 = D_87F119DC->unk_54.z;
+      D_87F119DC->unk_54.y = temp_fv0;
+      D_87F119DC->unk_54.x = temp_fv0;
       new_var = 0xFF;
-      *((s8 *) (((u8 *) D_87F119DC) + 0x41)) = new_var;
+      *((s8 *) (&D_87F119DC->unk_41)) = new_var;
       return;
 
     case 1:
       temp_fv0_2 = (f64) (((f32) (func_8003EC54(&D_86B17910) - 1)) / 30.0f);
       temp_fv1 = 1.0 - temp_fv0_2;
       temp_fa0 = (f32) ((temp_fv1 * 7.0) + (3.5 * temp_fv0_2));
-      *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) = temp_fa0;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x58)) = temp_fa0;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x54)) = temp_fa0;
-      *((s32 *) (((u8 *) D_87F119DC) + 0x38)) = (s32) ((temp_fv1 * 128.0) + (64.0 * temp_fv0_2));
+      D_87F119DC->unk_54.z = temp_fa0;
+      D_87F119DC->unk_54.y = temp_fa0;
+      D_87F119DC->unk_54.x = temp_fa0;
+      *((s32 *) (&D_87F119DC->unk_38)) = (s32) ((temp_fv1 * 128.0) + (64.0 * temp_fv0_2));
       return;
 
     case 2:
       temp_fv1_2 = ((f32) (func_8003EC54(&D_86B17910) - 1)) / 27.0f;
       temp_fv0_3 = 1.0 - ((f64) temp_fv1_2);
       temp_fa0_2 = (f32) ((temp_fv0_3 * 3.5) + ((f64) (7.0f * temp_fv1_2)));
-      *((f32 *) (((u8 *) D_87F119DC) + 0x5C)) = temp_fa0_2;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x58)) = temp_fa0_2;
-      *((f32 *) (((u8 *) D_87F119DC) + 0x54)) = temp_fa0_2;
-      *((s8 *) (((u8 *) D_87F119DC) + 0x41)) = (s8) ((s32) ((temp_fv0_3 * 64.0) + ((f64) (128.0f * temp_fv1_2))));
+      D_87F119DC->unk_54.z = temp_fa0_2;
+      D_87F119DC->unk_54.y = temp_fa0_2;
+      D_87F119DC->unk_54.x = temp_fa0_2;
+      *((s8 *) (&D_87F119DC->unk_41)) = (s8) ((s32) ((temp_fv0_3 * 64.0) + ((f64) (128.0f * temp_fv1_2))));
       return;
 
   }
@@ -3743,7 +3704,6 @@ void func_86B0B9A0(void) {
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_8004C990(s32, s32);
 extern u8 * func_8004CA60(u8 *);
-extern Gfx * D_800D0510;
 void func_86B0BA28(s32 arg0, s32 arg1) {
     s32 pad0[2];
     s32 alpha;
@@ -3764,7 +3724,7 @@ void func_86B0BA28(s32 arg0, s32 arg1) {
     }
 }
 
-extern u8 D_800CE060[];
+
 
 void func_86B0BB24(s32 arg0) {
     s32 i;
@@ -3794,78 +3754,76 @@ void func_86B0BB24(s32 arg0) {
             }
             break;
     }
-    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0xC000;
+    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0xC000;
     for (i = 0; i < 4; i += 2) {
         if (D_86B17CFC == ((s32 (*)[10])(D_86B17A78 + 0x28C))[arg0][i]) {
-            *(u16 *)(D_800CE060 + arg0 * 40 + 8) |= 0x8000;
+            *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) |= 0x8000;
         }
         if (D_86B17CFC == ((s32 (*)[10])(D_86B17A78 + 0x28C))[arg0][i + 4]) {
-            *(u16 *)(D_800CE060 + arg0 * 40 + 8) |= 0x4000;
+            *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) |= 0x4000;
         }
         if (D_86B17CFC == ((s32 (*)[10])(D_86B17A78 + 0x28C))[arg0][i + 1]) {
-            *(u16 *)(D_800CE060 + arg0 * 40 + 8) |= 0x8000;
+            *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) |= 0x8000;
         }
         if (D_86B17CFC == ((s32 (*)[10])(D_86B17A78 + 0x28C))[arg0][i + 5]) {
-            *(u16 *)(D_800CE060 + arg0 * 40 + 8) |= 0x4000;
+            *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) |= 0x4000;
         }
     }
     if (D_86B17CFC == *(s32 *)(D_86B17A78 + arg0 * 40 + 0x2AC)) {
-        *(u16 *)(D_800CE060 + arg0 * 40 + 8) |= 0x8000;
+        *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) |= 0x8000;
     }
     if (*(s32 *)(D_86B17A78 + arg0 * 40 + 0x2B0) > 0 && D_86B17CFC >= *(s32 *)(D_86B17A78 + arg0 * 40 + 0x2B0)) {
-        *(u16 *)(D_800CE060 + arg0 * 40 + 8) |= 0x8000;
+        *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) |= 0x8000;
     }
     switch (*(s32 *)(D_86B17A78 + 0x68)) {
         case 0:
             if (D_86B0E0A0 != 0) {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 23) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             } else {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 18) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             }
             break;
         case 1:
             if (D_86B0E0A0 != 0) {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 17) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             } else {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 13) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             }
             break;
         case 2:
             if (D_86B0E0A0 != 0) {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 14) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             } else {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 11) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             }
             break;
         case 3:
             if (D_86B0E0A0 != 0) {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 13) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             } else {
                 if (D_86B17CFC >= *(s32 *)(D_86B17A78 + 0x288) && D_86B17CFC < *(s32 *)(D_86B17A78 + 0x288) + 10) {
-                    *(u16 *)(D_800CE060 + arg0 * 40 + 8) &= ~0x8000;
+                    *(u16 *)(((u8 *)D_800CE060) + arg0 * 40 + 8) &= ~0x8000;
                 }
             }
             break;
     }
 }
 
-
 /* mkdraft:func_86B0BF2C begin */
-
 
 s32 func_86B0BF2C(u8 *arg0)
 {
@@ -4226,7 +4184,6 @@ s32 func_86B0BF2C(u8 *arg0)
 /* mkdraft:func_86B0BF2C end */
 
 /* mkdraft:func_86B0CB1C begin */
-
 
 void func_86B0CB1C(s32 arg0) {
     // FAKE: the four unreferenced slots below are what makes IDO reserve the

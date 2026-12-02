@@ -97,8 +97,6 @@ void func_8F500130(void) {
     func_800499EC();
 }
 
-extern Gfx* D_800D0510;
-extern Gfx D_80094E38[];
 void func_8F5002F4(void) {
     static s32 sX = 0xC0;
     static s32 sY = 0x118;
@@ -122,8 +120,6 @@ extern s32 ModelAnim_IsFinished(void*);
 extern void ModelAnim_SetResourceAnimation(void*, void*, s32);
 extern s32 func_80043678(void*);
 extern void BgStage_DrawFrame(void);
-extern Gfx* D_800D0510;
-extern Gfx D_80094E38[];
 extern void Ui_DrawAnimatedTextureMarker(s16, s16);
 extern void func_80008648(void);
 void func_8F500414(void) {
@@ -154,8 +150,8 @@ void func_8F500414(void) {
     func_80008648();
 }
 
-#include "controller.h"
 #include "35D60.h"
+#include "controller.h"
 
 
 extern void func_800225C4(s32);

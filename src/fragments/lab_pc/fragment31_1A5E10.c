@@ -1,16 +1,16 @@
 #include "global.h"
 #include "fragment31.h"
 #include "47580.h"
+#include "fragment30_globals.h"
 
 
 // func_882009D4 uses these count/capacity/data/changed fields at a 12-byte stride.
 //@src/fragments/31/fragment31_1736F0.c
 
-extern void *D_8800EF54;
-extern u8 D_8800EF50[];
-extern Gfx *D_800D0510;
+
+
 extern u8 D_88234630[];
-extern void *D_882345F4;
+
 extern void *func_8820137C(void *);
 
 void LabPC_DrawRecordTransferHighlights(void) {
@@ -35,16 +35,16 @@ void LabPC_DrawRecordTransferEntries(void) {
     s16 alpha;
     s16 x;
     s16 y;
-    LabPCRecordTransferMotion *motion = *(LabPCRecordTransferMotion **)(D_8800EF50 + 4);
+    LabPCRecordTransferMotion *motion = (D_8800EF50.data);
 
     func_88230D80(&half, &alpha);
-    if (half >= *(s16 *)(D_8800EF50 + 8)) {
-        if (*(s32 *)D_8800EF50 == 18) {
+    if (half >= D_8800EF50.count) {
+        if (D_8800EF50.mode == 18) {
             return;
         }
         alpha *= -1;
-        if (half == *(s16 *)(D_8800EF50 + 8)) {
-            switch (*(s32 *)D_8800EF50) {
+        if (half == D_8800EF50.count) {
+            switch (D_8800EF50.mode) {
             case 15:
                 func_88200458((u32 *)&motion->entries[0], (u32 *)&motion->entries[1]);
                 break;

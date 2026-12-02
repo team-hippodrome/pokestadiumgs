@@ -7,7 +7,6 @@
 #include "269B0.h"
 #include "4EE50.h"
 
-
 void func_8AF035E0(void *arg0) {
     u32 count = D_8AF2C548;
     if (count < 0xA) {
@@ -73,7 +72,6 @@ s32 func_8AF03730(s32 arg0, u8 *arg1)
 }
 /* mkdraft:func_8AF03730 end */
 
-extern f32 D_80088E50[];
 void func_8AF03798(void) {
     s32 angle = D_8AF2C560;
     s32 increment;
@@ -105,7 +103,6 @@ extern void func_800231A0(s32, u32, s32, s32);
 extern void func_800238C4(void);
 extern s32 func_80026098();
 extern s32 func_800504BC(s16 *);
-
 
 s32 func_8AF03878(s32 arg0, void *arg1) {
     s16 pad0;
@@ -182,7 +179,6 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
     }
     return 0;
 }
-
 
 s32 func_8AF03B38(void) {
     s32 i;
@@ -276,7 +272,6 @@ s32 func_8AF03D34(s32 arg0, void *arg1) {
     return 0;
 }
 
-
 s32 func_8AF03DA8(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
         if (D_8AF2BF44 != 0) {
@@ -287,7 +282,6 @@ s32 func_8AF03DA8(s32 arg0, void *arg1) {
     }
     return 0;
 }
-
 
 s32 func_8AF03DF0(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
@@ -375,11 +369,10 @@ s32 func_8AF03F4C(s32 arg0, void *arg1) {
 }
 
 /* mkdraft:func_8AF03FF8 begin */
-extern void *D_8AF263C0;
+
 extern s32 func_80026098(); /* FAKE: void in src/229E0.c; s32 here so the caller's `bnez v0` test exists (score without the s32 typing: 1085) */
 extern s32 func_8004C594(s32, s32);
 extern void func_8AF00130(s32);
-
 
 s32 func_8AF03FF8(s32 arg0, void *arg1) {
     void *node;
@@ -546,14 +539,11 @@ void func_8AF0454C(u8 *arg0) {
     *(s16 *)(arg0 + 0x26) = 0;
 }
 
-
 extern u8 *D_8AF2BDD8;
-
 
 extern u8 func_8AC00334(s16, s16);
 
 extern void func_8AF01020(s16, s16);
-
 
 s32 func_8AF0455C(s32 arg0, u8 *arg1) {
     u8 *inner;
@@ -673,7 +663,6 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_8AF04A54 begin */
 
-
 // Case 0 blends the working color D_8AF2C590 with D_8AF2C594, weighting the D_8AF2C594 bytes
 // 217/292 and the D_8AF2C590 bytes 75/292, and stores the result in the two RGBA fields
 // arg1+0x2C and arg1+0x30 (func_8AF04530 writes 0xDC0000FF, opaque red, to arg1+0x2C).
@@ -681,7 +670,6 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 // The byte loads reach both words through these two pointers rather than through the symbols
 // themselves so they cannot be hoisted above the word stores that initialize the words: the
 // retail code loads each byte after the store that wrote it.
-
 
 s32 func_8AF04A54(s32 arg0, u8 *arg1) {
     s32 pad; // FAKE: never read or written; as the first auto it moves c from sp+0xC
@@ -1076,14 +1064,12 @@ extern s32 func_8004C4B0(s32);
 extern void func_8AC006F4(void);
 extern u8 *func_8AF04D68(void);
 
-
 // Resets the per-mode id buffer at arg0 + 0x28, then replays the id list
 // returned by func_8AF04D68 through func_8AF0501C.
 //
 // func_8AF0501C reads the entry counter at arg0 + 0x4D8 (sub->unk_4B0) and
 // returns without recording the id once the counter reaches 100, so the
 // counter is incremented here after every call.
-
 
 void func_8AF05C10(void *arg0) {
     s32 var_a2;
@@ -1256,7 +1242,6 @@ extern s32 func_8AC06D8C(s32, s32);
 extern void func_8AC00FFC(s32);
 extern s32 func_8004DCFC(u8 *, s32 *);
 extern void func_80021ED8(s32);
-
 
 void func_8AF05EE0(void *arg0) {
     u8 *sub;
@@ -1450,14 +1435,11 @@ void func_8AF06450(void *arg0, s32 arg1) {
     func_80021ED8(7);
 }
 
-
 extern s32 func_8AC008E4(void);
 
 extern void func_8AC00824(void);
 
 extern void func_8AF258B4(s32, s16);
-
-
 
 s32 func_8AF065DC(void *arg0) {
     s32 pad0[4]; /* FAKE: reserve the original frame's unused local slots. */
@@ -1670,7 +1652,6 @@ extern u8 *func_8AF04D68();
 // for each func_8AF06E74 call; retail keeps that reload and spends the
 // callee-saved registers on the loop-invariant panel addresses instead.
 // Score without it: 1153.
-
 
 void func_8AF06EA4(void *volatile arg0) {
     u8 *state = func_8AF04D68();

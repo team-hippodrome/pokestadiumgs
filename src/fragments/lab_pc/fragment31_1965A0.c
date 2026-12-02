@@ -9,6 +9,7 @@
 #include "dp_intro.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
@@ -18,7 +19,7 @@ void func_88223320(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
+
 void func_88223348(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -106,7 +107,7 @@ s32 func_88223554(void) {
 }
 /* mkdraft:func_88223554 end */
 
-extern u8 D_88006020[];
+
 extern s32 func_880020CC();
 extern s32 func_8821B7C0(void);
 extern s32 func_8821C0B0(void);
@@ -194,14 +195,11 @@ void func_882235CC(void) {
 }
 
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E38[];
-extern u8 D_88005FA0[];
-extern u8 *D_8800ECFC;
-extern u8 *D_8800ED04;
-extern u8 *D_8800ECC8;
-extern u8 *D_8800687C;
+
+
+
+
+
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_80048E30(void *, s32, s32, s32, s32);
 #define ST ((u8 *)D_88234850)
@@ -301,7 +299,7 @@ void func_88223850(void) {
         func_8004D5B8(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
     }
     func_800498C4();
-    func_880006BC(D_88005FA0);
+    func_880006BC(&D_88005FA0);
     func_800496A4(4, 2);
     y = 0xD4 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
@@ -311,13 +309,13 @@ void func_88223850(void) {
     }
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
     func_800496A4(4, 1);
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     func_80048E30(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x34), 1);
     func_800496A4(8, 1);
     y = 0xC3;
     for (i = 0; i < 2; i++, y += 0x26) {
         if (((s8 *)(ST + 0x36))[i] == -1) {
-            func_880006E0(D_88005FA0);
+            func_880006E0(&D_88005FA0);
             func_80049064(0xE7, y, 1, func_8004C874(0x25, 0x39));
         } else {
             c = ((s8 *)(ST + 0x36))[i];
@@ -325,7 +323,7 @@ void func_88223850(void) {
             func_80049064(0xE7, y, 1, func_80063270(c));
         }
     }
-    func_880006E0(D_88005FA0);
+    func_880006E0(&D_88005FA0);
     for (i = 0, y = 0x110; i < 2; i++, y += 0x24) {
         func_80049064(0xE7, y, 1, func_8004C874(0x25, i + 0x32));
         if (func_8821B7C0() == 0) {
@@ -349,7 +347,7 @@ void func_88223850(void) {
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),
                          void (*)(void), s32, s32);
-extern u8 D_8800ED50[];
+
 
 void func_882241B8(void) {
     s32 result;
@@ -360,7 +358,7 @@ void func_882241B8(void) {
     result = func_88004804(0, 3, 167, 146, 0, 1, 220, 220, 180,
                            func_882235CC, func_88223850, func_88223320,
                            func_88223348, 0, 0);
-    *(void **)D_88234850 = D_8800ED50 + result * 0x4C;
+    *(void **)D_88234850 = (u8 *)D_8800ED50 + result * 0x4C;
     *(s16 *)(*(s32 *)D_88234850 + 0x10) = 253;
     *(s16 *)(*(s32 *)D_88234850 + 0x12) = 303;
     D_880068B4 = 0;

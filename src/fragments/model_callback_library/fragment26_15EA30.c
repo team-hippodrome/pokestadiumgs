@@ -582,10 +582,9 @@ s32 func_810024E0(s32 address, void *layerData, s32 mode, u8 *explicitObject, u8
     return (s32)gfx;
 }
 
-extern s32 D_800D0510;
 void func_8100338C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 0, 0, state->unk_03);
+        D_800D0510 = (Gfx *)func_810024E0((s32)D_800D0510, state->unk_14, 0, 0, state->unk_03);
     }
 }
 
@@ -596,25 +595,25 @@ void func_810033DC(s32 arg0, Func8100338CStateK *state) {
         Func8100338CStateK *temp = state;
         void *value = temp->unk_14;
         if (global->textureMode == 0) {
-            D_800D0510 = func_810024E0(D_800D0510, value, 1, 0, temp->unk_03);
+            D_800D0510 = (Gfx *)func_810024E0((s32)D_800D0510, value, 1, 0, temp->unk_03);
         }
     }
 }
 
 void func_8100343C(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 2, 0, state->unk_03);
+        D_800D0510 = (Gfx *)func_810024E0((s32)D_800D0510, state->unk_14, 2, 0, state->unk_03);
     }
 }
 
 void func_8100348C(s32 arg0, s32 arg1) {
     s32 value = 0;
-    D_800D0510 = func_810024E0(D_800D0510, arg1, 0, arg0, value);
+    D_800D0510 = (Gfx *)func_810024E0((s32)D_800D0510, arg1, 0, arg0, value);
 }
 
 void func_810034C0(s32 arg0, Func8100338CStateK *state) {
     if (arg0 == 5) {
-        D_800D0510 = func_810024E0(D_800D0510, state->unk_14, 4, 0, state->unk_03);
+        D_800D0510 = (Gfx *)func_810024E0((s32)D_800D0510, state->unk_14, 4, 0, state->unk_03);
     }
 }
 
@@ -673,7 +672,7 @@ void func_8100352C(s32 event, void *node)
     /* Keep the allocation result live here for the original IDO register
      * reservation. This side-effect-free check emits no instructions. */
     if (allocated != NULL) { }
-    gSPSegment((*((Gfx **)(&D_800D0510)))++, 15, osVirtualToPhysical(allocated));
+    gSPSegment(D_800D0510++, 15, osVirtualToPhysical(allocated));
   }
 }
 

@@ -29,7 +29,7 @@ void func_87F034F0(void *arg0, u8 *arg1, s32 arg2) {
 }
 
 extern void func_87F034F0(void *, u8 *, s32);
-extern u8 D_80126420;
+
 
 void func_87F03700(s32 arg0, s32 arg1) {
     func_87F034F0(&D_80126420, (u8 *)arg0, arg1);
@@ -127,8 +127,6 @@ u8 *func_87F03884(u8 *arg0, s32 arg1, void *arg2, f32 arg3, f32 arg4,
 extern void func_8003CD84(void);
 extern s32 func_8004C990(s32, s32, void *);
 extern s32 func_8004CA60(s32);
-extern Gfx *D_800D0510;
-
 // On animation event 5, selects the palette row from the object's entry byte and
 // emits pipe sync, env/prim color, a texture segment and a display list, then
 // calls func_8003CD84.

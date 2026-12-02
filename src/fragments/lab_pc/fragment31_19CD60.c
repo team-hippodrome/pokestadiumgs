@@ -4,6 +4,7 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
@@ -13,7 +14,7 @@ void func_88229AE0(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
+
 void func_88229B08(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
@@ -65,8 +66,8 @@ extern s32 func_8004C874(s32, s32);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B924(u8);
-extern u8 D_8800ED50[];
-extern s32 D_880068B4;
+
+
 
 /* Menu state at D_882348C0: four label ids at 0x54, the menu at 0x20, and the
  * three-entry selection mask at 0x64 that func_88002AA8 receives as its {1, data}

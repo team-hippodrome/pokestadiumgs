@@ -65,7 +65,6 @@ void profiler_log_vblank_time(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 void draw_profiler_rect(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 y;
     s32 y2;
@@ -212,7 +211,6 @@ void func_8000AA2C(void) {
 
     draw_reference_profiler_bars();
 }
-extern Gfx* D_800D0510;
 void draw_profiler(s32 profiler_mode) {
     s32 ulx;
     s32 uly;

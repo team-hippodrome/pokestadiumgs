@@ -9,6 +9,8 @@
 #include "3A00.h"
 #include "641E0.h"
 #include "36300.h"
+#include "controller.h"
+#include "fragment30_globals.h"
 
 
 extern void func_8821CE40(s32);
@@ -61,9 +63,9 @@ s32 func_88204080(s32);
 s32 func_88205EB0(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void (*)());
 s32 func_8822E950();
 s32 func_88800020();
-extern s32 D_80087200;
+
 extern s32 D_88000E4C;
-extern s32 D_880068B4;
+
 
 
 void func_882105B0(void)
@@ -401,7 +403,7 @@ typedef struct LabPCListExchangeMotion {
 
 // Published through D_8800EF54; size 0x50.
 
-extern void *D_8800EF54;
+
 extern s8 **D_8823466C[];
 extern void func_88232820(s32);
 
@@ -492,9 +494,9 @@ void func_882114EC(void) {
     }
 }
 
-extern s32 D_80087200;
-extern s32 D_880068B4;
-extern u8 D_88006020[];
+
+
+
 extern s32 func_8004C874(s32, s32);
 extern void func_88206508(s32, void *);
 extern void func_88001900(void);
@@ -788,7 +790,6 @@ done:
     }
     return result;
 }
-extern Gfx *D_800D0510;
 extern s32 D_88A01C30;
 
 
@@ -877,7 +878,7 @@ void func_882125C0(u8 arg0, u8 arg1)
 
 extern void func_80047650(s32);
 extern void func_80048E30(s32, s16, s16, s32, s32);
-extern s32 D_8800687C;
+
 void func_882129DC(s16 arg0, s16 arg1, s32 arg2) {
     func_800496A4(8, 2);
     func_80047634(1);
@@ -905,7 +906,7 @@ extern s32 func_8800005C(void);
 // unk_00 is a pointer, unk_04 and unk_15 are the bytes this function reads. The
 // remaining fields are not identified.
 
-extern Color88217F70 D_88005FA0;
+
 extern void func_880006E0(Color88217F70 *);
 
 // Draw the rows of one column's scroll window that are visible in the list: each row is
@@ -970,10 +971,6 @@ void func_88212E00(void) {
 }
 
 extern s32 D_88234564;
-extern Gfx *D_800D0510;
-extern Gfx D_80094DE0[];
-extern Gfx D_80094E00[];
-extern Gfx D_80094F50[];
 extern s16 Envelope_Advance();
 extern void func_80006F70();
 extern s32 func_8004D19C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

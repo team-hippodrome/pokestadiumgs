@@ -17,7 +17,6 @@
 #include "4420.h"
 #include "geo.h"
 
-
 // Model display object at 0x004 of each D_8291A7C0 record. func_8003F018 attaches it to a
 // display root, func_8003F114 initializes it, and the ModelAnim_* functions read its animation
 // channel at 0x040. Only the members this file uses are broken out.
@@ -30,7 +29,6 @@
 // Fragment67 scene state: the model records followed by the scene selector and activation count.
 // func_82908270 and func_8290894C address 0x1068 from the D_8291A7C0 base, so the fields after the
 // records belong to the same object.
-
 
 extern Fragment67Entry D_82916B80[];
 extern unk_D_8291A7C0 D_8291A7C0;
@@ -86,7 +84,6 @@ s32 func_82908470(s32 arg0, u8 *arg1) {
 void func_829084DC(void) {
 }
 
-
 void func_829084E4(s32 arg0) {
     void *temp_v0;
 
@@ -96,7 +93,6 @@ void func_829084E4(s32 arg0) {
     (*(s32 *)((u8 *)(&D_8291B838) + (8))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (8)));
     (*(s32 *)((u8 *)(&D_8291B838) + (0xC))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (0xC)));
 }
-
 
 void func_82908520(void) {
     for (D_8291B858 = 0; D_8291B858 < 4; D_8291B858++) {
@@ -108,7 +104,6 @@ extern void PokeIcon_InitResourceArchives(void);
 extern s32 PokeIcon_AllocLoadContext(s32);
 void func_82908594(void) { u8 *temp_s0; u8 *temp_s1; PokeIcon_InitResourceArchives(); temp_s0 = (u8 *)&D_8291A7C0.records[0].model; temp_s1 = (u8 *)&D_8291A7C0.records[10].model; do { func_8003F018((s32)temp_s0); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 < temp_s1); temp_s0 = (u8 *)&D_8291A7C0.records[0]; temp_s1 = (u8 *)&D_8291A7C0.records[4]; do { ((unk_D_8291A7C0_000 *)temp_s0)->loadContext = PokeIcon_AllocLoadContext(5); temp_s0 += sizeof(unk_D_8291A7C0_000); } while (temp_s0 != temp_s1); }
 
-
 void func_82908608(void) {
     func_82908520();
     D_8291B862 += 1;
@@ -116,7 +111,6 @@ void func_82908608(void) {
 
 void func_82908638(void) {
 }
-
 
 void func_82908640(s32 arg0) {
     void *temp_v0;
@@ -127,7 +121,6 @@ void func_82908640(s32 arg0) {
     (*(s32 *)((u8 *)(&D_8291B848) + (8))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (8)));
     (*(s32 *)((u8 *)(&D_8291B848) + (0xC))) = (s32) (*(s32 *)((u8 *)(temp_v0) + (0xC)));
 }
-
 
 void func_8290867C(void) {
     for (D_8291B858 = 0; D_8291B858 < 4; D_8291B858++) {
@@ -162,7 +155,6 @@ void func_829087E0(void) {
     func_8290E014();
 }
 
-extern u8 D_800D0510;
 void func_82908800(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -263,7 +255,6 @@ s32 func_82908A54(s32 arg0, s32 arg1) {
     return 0;
 }
 
-
 // File-scope bss, pinned at 0x8291B880 by linker_scripts/us/datamig_bss.ld.
 static unk_D_8291B880 D_8291B880[14];
 
@@ -342,7 +333,6 @@ void func_82908E90(s32 arg0, s32 arg1) {
     }
 }
 
-
 void func_82908F60(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 0:
@@ -384,7 +374,6 @@ void func_82908F60(s32 arg0, s32 arg1) {
             return;
     }
 }
-
 
 void func_829090A0(s32 arg0, s32 arg1) {
     switch (arg0) {
@@ -537,7 +526,6 @@ void func_829092AC(void)
 }
 /* mkdraft:func_829092AC end */
 
-
 void func_8290954C(void) {
     s32 i;
     s32 val;
@@ -559,18 +547,18 @@ void func_8290954C(void) {
             halfW = func_80049148(4, 0, str) / 2;
             func_800498C4();
             func_800496A4(4, 0);
-            gSPDisplayList((*(Gfx **)&D_800D0510)++, D_82912F18);
-            gDPPipeSync((*(Gfx **)&D_800D0510)++);
-            gDPSetEnvColor((*(Gfx **)&D_800D0510)++, (u8)((f32 *)D_8291B880[i].unk_08)[4], (u8)((f32 *)D_8291B880[i].unk_08)[5], (u8)((f32 *)D_8291B880[i].unk_08)[6], 255);
-            gDPSetPrimColor((*(Gfx **)&D_800D0510)++, 0, 0, (u8)((f32 *)D_8291B880[i].unk_08)[0], (u8)((f32 *)D_8291B880[i].unk_08)[1], (u8)((f32 *)D_8291B880[i].unk_08)[2], (u8)((f32 *)D_8291B880[i].unk_08)[3]);
+            gSPDisplayList(D_800D0510++, D_82912F18);
+            gDPPipeSync(D_800D0510++);
+            gDPSetEnvColor(D_800D0510++, (u8)((f32 *)D_8291B880[i].unk_08)[4], (u8)((f32 *)D_8291B880[i].unk_08)[5], (u8)((f32 *)D_8291B880[i].unk_08)[6], 255);
+            gDPSetPrimColor(D_800D0510++, 0, 0, (u8)((f32 *)D_8291B880[i].unk_08)[0], (u8)((f32 *)D_8291B880[i].unk_08)[1], (u8)((f32 *)D_8291B880[i].unk_08)[2], (u8)((f32 *)D_8291B880[i].unk_08)[3]);
             func_800495BC(D_82913784[id][0] - halfW, D_82913784[id][1] - 8, "%s", str);
             func_800499EC();
             func_800498C4();
             func_800496A4(4, 0);
-            gSPDisplayList((*(Gfx **)&D_800D0510)++, D_82912F48);
-            gDPPipeSync((*(Gfx **)&D_800D0510)++);
-            gDPSetEnvColor((*(Gfx **)&D_800D0510)++, (u8)((f32 *)D_8291B880[i].unk_08)[11], (u8)((f32 *)D_8291B880[i].unk_08)[12], (u8)((f32 *)D_8291B880[i].unk_08)[13], 255);
-            gDPSetPrimColor((*(Gfx **)&D_800D0510)++, 0, 0, (u8)((f32 *)D_8291B880[i].unk_08)[7], (u8)((f32 *)D_8291B880[i].unk_08)[8], (u8)((f32 *)D_8291B880[i].unk_08)[9], (u8)((f32 *)D_8291B880[i].unk_08)[10]);
+            gSPDisplayList(D_800D0510++, D_82912F48);
+            gDPPipeSync(D_800D0510++);
+            gDPSetEnvColor(D_800D0510++, (u8)((f32 *)D_8291B880[i].unk_08)[11], (u8)((f32 *)D_8291B880[i].unk_08)[12], (u8)((f32 *)D_8291B880[i].unk_08)[13], 255);
+            gDPSetPrimColor(D_800D0510++, 0, 0, (u8)((f32 *)D_8291B880[i].unk_08)[7], (u8)((f32 *)D_8291B880[i].unk_08)[8], (u8)((f32 *)D_8291B880[i].unk_08)[9], (u8)((f32 *)D_8291B880[i].unk_08)[10]);
             func_800495BC(D_82913784[id][0] - halfW - (s16)(D_8291B880[i].unk_04 * 1.2f), D_82913784[id][1] - 8, "%s", str);
             func_800495BC(D_82913784[id][0] + (s16)(D_8291B880[i].unk_04 * 1.2f) - halfW, D_82913784[id][1] - 8, "%s", str);
             func_800495BC(D_82913784[id][0] - halfW, D_82913784[id][1] - (s16)D_8291B880[i].unk_04 - 8, "%s", str);
@@ -580,13 +568,10 @@ void func_8290954C(void) {
     }
 }
 
-
 void func_8290A0B0(s32 model_id, f32 *offset) {
     func_8004B7E0(model_id, offset);
 }
 
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 void func_8290A0D0(f32 *arg0, u16 *arg1) {
     f32 sx;
     f32 cx;
@@ -799,7 +784,6 @@ void func_8290AC2C(s32 arg0, s32 arg1) {
     D_8291A7C0.unk_1071++;
 }
 
-
 void func_8290ACA8(void) {
     u8 *model;
     u8 *scale;
@@ -984,14 +968,12 @@ void func_8290B264(void) {
     }
 }
 
-
 s32 func_8290B3BC(void) {
     if (D_8291A7C0.unk_1071 == 0xE) {
         return 1;
     }
     return 0;
 }
-
 
 s32 func_8290B3E4(void) {
     if (D_8291A7C0.unk_1071 == 0x1A) {
@@ -1574,7 +1556,6 @@ void Scene67_UpdateDirectionalMotion(void) {
     func_8290B264();
 }
 
-
 void func_8290D72C(void) {
     D_8291B864 = 0;
 }
@@ -1693,14 +1674,12 @@ void func_8290DED4(void) {
 }
 void func_8290DED4_padding(void) {}
 
-extern u8 D_80094E38[];
-extern u8 D_800D0510;
 void func_8290DF6C(void) {
     do {
         if (((D_8291A7C0.unk_1068 == 0x24) || (D_8291A7C0.unk_1068 == 0x25)) || (D_8291A7C0.unk_1068 == 0x26)) {
             if (D_8291B87A != 0) {
                 D_8291B870 = func_8004C990(0xC1, 0);
-                gSPDisplayList((*(Gfx **)&D_800D0510)++, D_80094E38);
+                gSPDisplayList(D_800D0510++, D_80094E38);
                 func_8004D19C(D_8291B874, D_8291B876, D_8291B870, 0, 0);
             }
         }

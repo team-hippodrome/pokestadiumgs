@@ -5,12 +5,13 @@
 #include "fragments/lab_widget_tree/fragment38.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern s32 func_8821C0B0(void);
 extern void func_8822AF00(void *);
-extern u8 *D_882345F4;
-extern s32 D_880068B4;
+
+
 void func_88232E70(void) {
     func_800226C0(0x60);
     if (func_8821C0B0() == 0) {
@@ -21,8 +22,7 @@ void func_88232E70(void) {
     }
 }
 
-extern void *D_8800EF54;
-extern Gfx *D_800D0510;
+
 extern s8 D_889041A0;
 extern u8 D_88234746;
 extern u8 *D_88234620;

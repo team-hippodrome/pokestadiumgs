@@ -2,7 +2,6 @@
 #include "fragment79.h"
 #include "3280.h"
 
-
 void func_84105CA0(u8 *arg0) {}
 
 void func_84105CA8(void) {
@@ -123,10 +122,7 @@ void func_84105F10(Vec3f *pos, Vec3f velocity, f32 scale) {
     pos->z += rotated.z * scale;
 }
 
-
 extern s32 ParticleMath_RandomRange(s32 arg0);
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
 
 // Writes a three-component velocity to arg0. Modes 0 and 1 store
 // func_84105E9C offsets drawn from range.x, range.y and range.z. Modes 2, 3 and
@@ -134,7 +130,6 @@ extern f32 D_80088E50[];
 // ParticleMath_RandomRange(range.x) + range.y; modes 2 and 3 rotate about all
 // three axes (D_80087E50 holds sine, D_80088E50 cosine of angle >> 4), while
 // mode 5 uses the x angle only.
-
 
 void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
     f32 temp;
@@ -178,7 +173,6 @@ void func_84105FC8(f32 *arg0, s16 arg1, ParticleEulerRange range, u8 *arg4) {
         arg0[2] = 0.0f;
     }
 }
-
 
 // Adds func_84105E9C offsets to rect's first three halfwords: mode 0 draws them
 // with sign 0 (ParticleMath_RandomRange), mode 1 with sign 1
@@ -285,7 +279,6 @@ void func_8410668C(u8 *arg0) {
 
 s32 ParticleMath_LacksBits();
 extern void fragment27_main(u32 *, u32);
-
 
 void func_8410679C(u8 *arg0, u8 *arg1, u32 arg2, f32 arg3)
 {
@@ -468,7 +461,6 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
 
 extern void fragment27_main(u32 *, u32);
 
-
 void func_84106F34(u8 *arg0, u8 *arg1) {
     if (*(u8 **)(arg1 + 0x14) != NULL) {
         if (*(u8 **)(*(u8 **)(arg1 + 0x14) + 8) != NULL) {
@@ -582,7 +574,6 @@ extern s32 func_8411E46C(s32 arg0, s32 arg1);
 extern s32 func_8411E580(s32 arg0, s32 arg1);
 extern s32 func_8411ED40(s32 arg0, s32 arg1);
 extern u32 func_8411EE54(u8 *arg0);
-
 
 void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
     u8 *child;
@@ -760,7 +751,6 @@ extern s32 func_8411E244(u8 *arg0, s32 arg1);
 // between the two single-lookup paths. When bit 0 is clear, the ids live in the
 // 0x10-byte elements at D_84190194+0xA8, counted by the byte at
 // D_84190194+0xA7; ids 0xFF and 0x64 are skipped.
-
 
 // Retail returns without a value on this path; clang requires one for an s32 function.
 #ifdef CC_CHECK

@@ -7,6 +7,7 @@
 #include "fragments/lab_pc_support/fragment36.h"
 #include "3280.h"
 #include "8470.h"
+#include "controller.h"
 extern void _bzero(void *, s32);
 
 
@@ -1095,7 +1096,7 @@ void DeckMenu_DispatchState_fragment82(void) {
     }
 }
 
-extern void *D_80087200;
+
 void func_80064D28(void);
 void func_82D027D4(void) {
     func_80064D28();

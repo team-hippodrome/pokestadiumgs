@@ -57,7 +57,6 @@ void func_88200180(u8 arg0) {
 /* mkdraft:func_882001E8 begin */
 extern void func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_8004D1FC(u8 *);
-extern Gfx *D_800D0510;
 extern u8 *D_8823457C;
 
 

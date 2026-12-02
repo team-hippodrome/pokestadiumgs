@@ -38,7 +38,7 @@ void func_8AF1EA34(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
 extern Blob14_8AF1DCD4 D_8AF39190; extern s32 D_8AF27968; void func_8AF1EAC8(void) { _bzero(&D_8AF39190, 0xE); D_8AF27968 = 0; }
 
 extern Blob14_8AF1DCD4 D_8AF391A0;
-extern void *D_8AF263C0;
+
 extern s16 D_8AF2D302;
 extern u8 D_8AF2BDC4[];
 extern s32 func_8AF0326C(void *);

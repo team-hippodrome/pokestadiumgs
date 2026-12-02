@@ -16,7 +16,6 @@
 #include "6670.h"
 #include "35D40.h"
 
-
 s32 func_8AF244D0();
 
 s32 func_8AF00020(void) {
@@ -29,10 +28,8 @@ s32 func_8AF00020(void) {
     return 0;
 }
 
-
 extern unk_func_8AF0007C *D_80087200;
 extern unk_func_8AF0007C D_8AF2A590;
-extern unk_func_8AF0007C *D_8AF263C0;
 
 void func_8AF0007C(s32 arg0) {
     func_80064D28();
@@ -200,7 +197,6 @@ extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern s32 func_8AC00DF4();
 
-
 u8 *func_8AF00504(s16 arg0) {
     static F44LoadState sLoadState;
     F44LoadWork load;
@@ -258,7 +254,6 @@ void func_8AF00620(void) {
 
 /* mkdraft:func_8AF00690 begin */
 extern void func_8AC01064(s32);
-
 
 void func_8AF00690(void) {
     u8 *entry;
@@ -593,12 +588,8 @@ void func_8AF00E24(void) {
 }
 
 /* mkdraft:func_8AF01020 begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern Gfx *D_800D0510;
-extern f32 D_80087E50[];
-extern s32 D_8AF2BDC4;
 
+extern s32 D_8AF2BDC4;
 
 void func_8AF01020(s16 arg0, s16 arg1) {
     // arg0 converts to float, gains 10.0f * D_80087E50[index], then narrows back to s16 at
@@ -616,16 +607,12 @@ void func_8AF01020(s16 arg0, s16 arg1) {
 /* mkdraft:func_8AF01020 end */
 
 /* mkdraft:func_8AF0118C begin */
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern s32 func_8004CA10(u16 *);
 extern s32 func_8004CA24(u16 *);
-extern Gfx *D_800D0510;
-extern f32 D_80087E50[];
+
 extern s32 D_8AF2BDC4;
 
 #define FIELD(expr, type, offset) (*(type)((u8 *)(expr) + (offset)))
-
 
 void func_8AF0118C(s16 arg0, s16 arg1, void *arg2) {
     s16 temp_s1;
@@ -733,8 +720,6 @@ u8 func_8AF01654(u8 arg0) {
     return result;
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
 void func_8AF016BC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     Ui_DrawGradientPanel(arg0, arg1, arg2, arg3, arg4, arg5);
@@ -759,7 +744,6 @@ void func_8AF01750(void) {
     func_8AF00D90();
 }
 
-extern Gfx *D_800D0510;
 void Font_EndTexturedTextRendering_fragment44(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_8AF26418; }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -865,8 +849,6 @@ void func_8AF01A0C(s16 x, s16 y, s16 width, s16 height, void *image, s16 stride)
     gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + width) << 2, (y + height) << 2, G_TX_RENDERTILE, 0, 0, 0x400, 0x400);
 }
 
-extern u8 D_80094F50[];
-
 // Draws a 96-pixel-wide image as 28 strips of 4 rows: after the D_80094E38 display list and a
 // white primitive color, strip i shows rows 4i-4i+3 of arg2 (0x300 bytes per strip) at
 // (arg0, arg1 + 4i) through func_8AF01A0C; the D_80094F50 display list follows.
@@ -882,7 +864,6 @@ void func_8AF01C84(s32 arg0, s32 arg1, u8 *arg2) {
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
-
 
 s32 func_8AF01D7C(s32 arg0)
 {

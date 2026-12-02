@@ -7,6 +7,7 @@
 #include "36300.h"
 #include "3FBE0.h"
 #include "4CC20.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 
@@ -41,7 +42,6 @@ void func_87E04400(void *arg0) {
     func_87E10EA8(var_v0->unk_04);
     func_87E10F2C(var_v0->unk_08);
 }
-extern u8 *D_87F119DC;
 extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 extern void func_87F0B4AC(void *, void *, void *, void *);
 extern void func_87F0B0FC(void *, f32, f32, f32, s32);
@@ -55,7 +55,7 @@ void func_87E044B8(void) {
     u8 level;
     u8 level2;
 
-    node = *(u8 **)((u8 *)D_87F119DC + 0x20);
+    node = ((u8 *)D_87F119DC->unk_20);
     if ((*(s32 *)D_87E1EB80 == 2) &&
         (*(s32 *)((u8 *)D_87E1EB80 + 4) == *(s32 *)node) &&
         (*(s32 *)(node + 0x90) == 0)) {
@@ -94,7 +94,6 @@ void func_87E044B8(void) {
 }
 
 /* mkdraft:func_87E0469C begin */
-extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 
 void func_87E0469C(s32 arg0, s32 arg1) {
@@ -483,9 +482,6 @@ void func_87E0520C(void *arg0, s32 arg1) {
 
 extern void func_80007328(Gfx **, s32);
 extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
 
 // Draws one framed 100x26 panel per entry of the list at arg0 + 0x14, walking the
 // entries through their 0x04 link and taking the panel's resource from the entry

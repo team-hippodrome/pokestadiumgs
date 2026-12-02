@@ -7,7 +7,6 @@
 #include "3280.h"
 #include "4CC20.h"
 
-
 // This file's .data (16-byte section at 0x87F0F600): two prim/env colour
 // endpoint pairs blended by func_87F00944, D_87F0F610, and func_87F00944's
 // pulse timer static.
@@ -24,10 +23,6 @@ u32 func_87F00930(void) {
 // and rebuilds each as (r << 24) | (g << 16) | (b << 8) | a, so the word
 // stores big-endian RGBA.
 
-extern Gfx *D_800D0510;
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern f32 D_80088E50[];
 // Declared with a return value so $v0 counts as live after the call, which
 // gives retail's temp registers.
 extern s32 func_800504BC(s16 *);
@@ -101,7 +96,6 @@ extern void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01
 // D_87F0F610 + 0x30 must equal the pair's value (row 0: columns 0/1/2 require
 // 2/3/4; rows 1 and 2: columns 0/1 require 2 and 4). func_87F01870 writes the
 // row word. //@{src/fragments/64/fragment64_3235A0.c}
-
 
 s32 func_87F01110(s32 arg0, u8 *arg1) {
     u32 mode;
@@ -278,7 +272,6 @@ extern s32 func_8004DCFC(u8 *cursor, s32 *errors);
 // Not declared by the included headers; the prototype is required because an
 // implicit int result also keeps v0 reserved after the call (score 15).
 
-
 void func_87F014C4(s32 arg0, s32 arg1) {
     u8 *pool_block;
     s32 pad[8]; // FAKE: named-local area; without it the callback pointer spills to 0x24 instead of 0x20 (score 202)
@@ -396,7 +389,6 @@ extern void func_80028014(void);
 // by `|=`; its temp folds into the `ori` and claims the colour that the
 // `lbu`'s temp would otherwise take. Without the shift form the function
 // scores 390, without the mask 365.
-
 
 s32 func_87F01A40(void) {
     s32 result;

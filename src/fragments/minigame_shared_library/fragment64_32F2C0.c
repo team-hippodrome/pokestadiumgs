@@ -39,8 +39,6 @@ void func_87F0C694(void *arg0, s32 arg1) {
     state->pending = 0;
 }
 
-extern Gfx* D_800D0510;
-extern Gfx D_80094E38[], D_80094F50[];
 s32 func_87F0C6F4(FadeTimer* timer) {
     s32 result = 0;
     s32 finished;

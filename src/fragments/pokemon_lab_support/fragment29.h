@@ -2,6 +2,7 @@
 #define _FRAGMENT29_H_
 
 #include "global.h"
+#include "fragment30_globals.h"
 
 typedef struct { s16 tick, value, start, end; u8 delay, rise, hold, fall; } Fragment29Envelope;
 
@@ -51,12 +52,6 @@ typedef struct {
     u16 width, total_width;
 } unk_func_880036CC;
 
-typedef struct {
-    s32 mode;
-    void *data;
-    s16 count, limit;
-    void (*update)(void), (*tick)(void), (*done)(void);
-} F29Callbacks;
 
 /* Function prototypes */
 s32 func_8800005C(void);

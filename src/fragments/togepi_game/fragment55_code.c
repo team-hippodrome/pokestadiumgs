@@ -12,10 +12,11 @@
 #include "39C70.h"
 #include "audio_cue_dispatch.h"
 #include "65820.h"
+#include "fragment64_shared.h"
 #include "geo.h"
+#include "controller.h"
 
 extern Stage55MainState gStage55MainState;
-
 
 struct Stage55FadeModel {
     u8 unk00[0x1D];
@@ -25,8 +26,6 @@ struct Stage55FadeModel {
     u8 unk3C[0x12C];
 };
 
-
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 extern void func_8003F114(u8 *, s16, s16, void *);
@@ -39,7 +38,6 @@ void func_86700020(s32 arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 void func_867000C8(s32 arg0, s32 arg1) {
@@ -58,7 +56,6 @@ extern u32 func_8003570C(void);
 extern void GeoRender_ApplyMaterialState(void);
 extern s32 func_8004C990(s32, s32);
 extern u8 * func_8004CA60(u8 *);
-extern Gfx * D_800D0510;
 void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
     u32 advance;
     s32 frame;
@@ -96,7 +93,6 @@ void Stage55_DrawAnimatedResource(s32 arg0, s32 arg1) {
 
 extern s32 func_8004C990(s32, s32);
 extern u8 * func_8004CA60(u8 *);
-extern Gfx * D_800D0510;
 void func_86700318(s32 arg0, s32 arg1) {
     s32 temp_v0;
     if (arg0 == 0) { D_8670C970 = func_8004C990(0xE3, 0); }
@@ -108,7 +104,6 @@ void func_86700318(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_86700418 begin */
-extern Gfx *D_800D0510;
 extern s32 D_8670BBA4;
 extern s32 D_8670BD38[];
 extern s32 D_8670AB90[];
@@ -120,7 +115,6 @@ extern u8 *func_8004CA60(u8 *);
 extern void func_8003CD84(void);
 
 /* function: func_86700418 */
-
 
 void func_86700418(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
@@ -185,7 +179,6 @@ void func_86700588(s32 arg0, s32 arg1) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern s32 func_8004C990(s32, s32);
 extern u8 *func_8004CA60(u8 *);
 /* function: func_867006C4 */
@@ -209,8 +202,6 @@ void func_867006C4(s32 arg0, s32 arg1) {
 /* mkdraft:func_867007B4 begin */
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-
-
 
 void func_867007B4(s32 arg0, S1_GraphNode *arg1) {
     s32 index = ((s32)arg1->unk_14);
@@ -272,7 +263,6 @@ void func_867007B4(s32 arg0, S1_GraphNode *arg1) {
 }
 /* mkdraft:func_867007B4 end */
 
-
 // Scans the 60 slots of row arg0 in groups of four and keeps the highest index whose z
 // is not above the running limit, not below the row z, and whose unk04[0] flag word is
 // not negative. arg1 != 0 uses a 1000.0f limit and returns the plain index; arg1 == 0
@@ -329,7 +319,6 @@ s32 func_86700FD4(s32 arg0, s32 arg1) {
 void func_86701224_padding(void) {}
 
 extern s32 D_86728328;
-
 
 s32 func_8670122C(s32 arg0) {
     State86703DF4 *state;
@@ -581,7 +570,6 @@ void func_86701874(s32 idx, Ctx86701C6C *ctx) {
 #undef row
 #undef e
 
-
 extern Ctx86701C6C D_8670C838;
 extern s32 func_8670122C(s32);
 extern void func_867014C0(s32, Ctx86701C6C *);
@@ -701,7 +689,6 @@ void func_8670211C(void) {
     }
 }
 
-
 /* mkdraft:func_86702434 begin */
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -721,7 +708,6 @@ void func_8670211C(void) {
 
 extern M2C_UNK D_8670BDC8;
 extern M2C_UNK D_86728328;
-
 
 void func_86702434(void)
 {
@@ -837,7 +823,6 @@ void func_86702434(void)
 extern void func_86702434(void);
 extern void func_87F0CB58(void);
 extern int guRandom(void);
-
 
 void func_86702B28(void)
 {
@@ -1136,7 +1121,7 @@ loop:
 s32 func_8670675C(s32 arg0, s32 arg1);
 s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1);
 extern s32 D_1000000;
-extern u8 D_80126420[];
+
 f32 D_8670BE6C = 3.0f;
 f32 D_8670BE70 = 0.55f;
 s16 D_8670BE74[2] = { 0x2C0, 0 };
@@ -1193,7 +1178,7 @@ f32 D_8670C0E8[4] = { -400.0f, -120.0f, 120.0f, 400.0f };
 s32 D_8670C0F8 = 40;
 s16 D_8670C0FC[2] = { 0x0D6D, 0 };
 
-extern u8 D_800CE060[];
+
 void func_867035A8(void) {
     f32 scale;
     s32 i;
@@ -1202,7 +1187,7 @@ void func_867035A8(void) {
     D_8670C8A0 = D_8670B3C8 * 40.0f;
     D_8670C89C = D_86710C20[0].z + 8.0f * D_8670B3C8;
     for (i = 0; i < 4; i++) {
-        *(f32 *)(D_800CE060 + i * 0x28 + 0x1C) = 0.0f;
+        *(f32 *)((u8 *)D_800CE060 + i * 0x28 + 0x1C) = 0.0f;
         *(f32 *)((u8 *)&D_86710C20[i] + 0x38) = scale;
         *(f32 *)((u8 *)&D_86710C20[i] + 0x34) = scale;
         *(f32 *)((u8 *)&D_86710C20[i] + 0x30) = scale;
@@ -1218,7 +1203,6 @@ void func_867035A8(void) {
 }
 
 extern void func_8003F1DC(void *);
-
 
 void func_867036B4(s32 arg0) {
     s32 i;
@@ -1523,8 +1507,7 @@ void Stage55_UpdateModelFade(s32 arg0) {
 
 // D_8670B3D4f and D_86728408x are linker aliases (aliases.ld) of D_8670B3D4 / D_86728408.
 extern State86703DF4 D_86728408x[];
-extern f32 D_80088E50[];
-extern f32 D_80087E50[];
+
 extern s32 func_8003F210(void *, s32);
 extern void func_800279C4(u16);
 extern f32 D_8670BE70;
@@ -1660,7 +1643,6 @@ void func_867043AC(s32 arg0, u8 *arg1) {
             cc = PF(pad_, 0x1C);
         }
     }
-
 
     fv1 = ((f32)idx * 120.0f + -180.0f) * D_8670B3C4;
     sp38 = PF(row, 0x24);
@@ -2263,12 +2245,9 @@ void func_867043AC(s32 arg0, u8 *arg1) {
     }
 }
 
-
 extern s16 D_8670BE88;
-extern f32 D_80087E50[];
-extern f32 D_80088E50[];
-extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 
+extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 
 s32 func_8670675C(s32 arg0, s32 arg1) {
     s16 shift;
@@ -2354,8 +2333,7 @@ void Stage55_SpawnVariantEffect(s32 arg0) {
     }
 }
 
-extern State86706A30 *D_87F119DC;
-void func_86706A30(void) { f32 temp_fv0; temp_fv0 = D_87F119DC->in54; D_87F119DC->out58 = temp_fv0; D_8670C974 = temp_fv0; D_87F119DC->out48 = D_86710C20[D_87F119DC->index].x; D_87F119DC->out4C = D_86710C20[D_87F119DC->index].y + 120.0f; D_87F119DC->out50 = D_86710C20[D_87F119DC->index].z - 50.0f; }
+void func_86706A30(void) { f32 temp_fv0; temp_fv0 = D_87F119DC->unk_54.x; D_87F119DC->unk_54.y = temp_fv0; D_8670C974 = temp_fv0; D_87F119DC->unk_48.x = D_86710C20[(s32)D_87F119DC->unk_38].x; D_87F119DC->unk_48.y = D_86710C20[(s32)D_87F119DC->unk_38].y + 120.0f; D_87F119DC->unk_48.z = D_86710C20[(s32)D_87F119DC->unk_38].z - 50.0f; }
 
 void func_86706AC8(s32 arg0) {
     u8 *entry;
@@ -2375,10 +2353,8 @@ void func_86706AC8(s32 arg0) {
 }
 
 /* mkdraft:func_86706B88 begin */
-extern State86706A30 *D_87F119DC;
 extern f32 D_8670C068;
 extern s32 D_8670C06C;
-
 
 void func_86706B88(void) {
     f32 *camera_depth = &D_8670C068;
@@ -2395,7 +2371,7 @@ void func_86706B88(void) {
     // retail) and one slot later without it (v1, diff 60). It emits no instructions.
     if (D_87F119DC == NULL) {
     }
-    index = D_87F119DC->index;
+    index = (s32)D_87F119DC->unk_38;
     if ((u32) index < 3U) {
         tier = 0;
     } else if ((u32) index < 6U) {
@@ -2406,17 +2382,17 @@ void func_86706B88(void) {
         tier = 3;
     }
     target_variant = D_8670BD38[index];
-    D_87F119DC->pad3C[5] = 0x8C;
+    D_87F119DC->unk_41 = 0x8C;
     from_variant = &D_86728408[target_variant];
-    D_87F119DC->out48 = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
-    D_87F119DC->out4C = 120.0f;
-    *(s16 *)((u8 *)D_87F119DC + 0x42) = (s16)(D_8670C06C << 8);
+    D_87F119DC->unk_48.x = *(f32 *)((u8 *)from_variant + 0x78) + ((-180.0f + (120 * (f32)tier)) * D_8670B3C4);
+    D_87F119DC->unk_48.y = 120.0f;
+    D_87F119DC->unk_42.x = (s16)(D_8670C06C << 8);
     variant_z = D_86710C20[tier].z;
     to_variant = &D_86728408[tier];
-    D_87F119DC->out50 = (variant_z + (D_86710C20[target_variant].z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
-    spawn_z = D_87F119DC->out50;
+    D_87F119DC->unk_48.z = (variant_z + (D_86710C20[target_variant].z - variant_z)) - ((((f32)(*(s32 *)((u8 *)to_variant + 0x24) << 5) + *(f32 *)((u8 *)to_variant + 0x28)) - (*(f32 *)((u8 *)from_variant + 0x28) + (f32)(*(s32 *)((u8 *)from_variant + 0x24) << 5))) / *camera_depth);
+    spawn_z = D_87F119DC->unk_48.z;
     if ((spawn_z > 600.0f) || (spawn_z < -600.0f)) {
-        D_87F119DC->out50 = -5000.0f;
+        D_87F119DC->unk_48.z = -5000.0f;
     }
 }
 /* mkdraft:func_86706B88 end */
@@ -2495,7 +2471,7 @@ extern Model86726A48 D_86727420;
 extern Model86726A48 D_86727588;
 extern Model86726A48 D_867272B8;
 extern Model86726A48 D_867268E0;
-extern u8 D_87F15B70[];
+
 extern s32 D_8670C070[];
 extern s32 D_8670C084[];
 
@@ -2922,7 +2898,6 @@ extern void func_87F022F0(void);
 extern void func_87F0A5BC(void *);
 extern void func_87F0C88C(void *);
 extern void func_80008648(void);
-extern Gfx * D_800D0510;
 void func_86708720(void) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, (D_8670C0C8 << 11) | (D_8670C0CC << 6) | (D_8670C0D0 << 1) | 1);
@@ -2992,7 +2967,6 @@ extern void func_8003F1DC(void *);
 extern void func_87F03B8C(u8 *);
 extern void func_87F06430(void *, s32);
 
-
 void func_86708944(void) {
     s32 i;
     s32 j;
@@ -3026,7 +3000,6 @@ extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
 extern s32 func_8003F210(void *, s32);
 extern void func_87F00688(void);
-
 
 void func_86708B18(void)
 {
@@ -3184,21 +3157,20 @@ void func_86709128(void) {
 }
 
 /* mkdraft:func_86709130 begin */
-extern u8 *D_80087200;
 
 
 void func_86709130(void) {
-    if (*(u16 *)(D_80087200 + 8) & 0x400) {
+    if (*(u16 *)((u8 *)D_80087200 + 8) & 0x400) {
         *(s32 *)((u8 *)&D_8670BB48 + 4) = *(s32 *)((u8 *)&D_8670BB48 + 4) + 1;
         if (*(s32 *)((u8 *)&D_8670BB48 + 4) > 16) {
             *(s32 *)((u8 *)&D_8670BB48 + 4) = 16;
         }
-    } else if (*(u16 *)(D_80087200 + 8) & 0x800) {
+    } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x800) {
         *(s32 *)((u8 *)&D_8670BB48 + 4) = *(s32 *)((u8 *)&D_8670BB48 + 4) - 1;
         if (*(s32 *)((u8 *)&D_8670BB48 + 4) <= 0) {
             *(s32 *)((u8 *)&D_8670BB48 + 4) = 1;
         }
-    } else if ((*(u16 *)(D_80087200 + 8) & 0x100) || (*(u16 *)(D_80087200 + 6) & 1)) {
+    } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x100) || (*(u16 *)((u8 *)D_80087200 + 6) & 1)) {
         switch (*(s32 *)((u8 *)&D_8670BB48 + 4)) {
         case 1:
             *(f32 *)((u8 *)&D_8670BB48 + 0x60) += 0.01;
@@ -3261,7 +3233,7 @@ void func_86709130(void) {
             }
             break;
         }
-    } else if ((*(u16 *)(D_80087200 + 8) & 0x200) || (*(u16 *)(D_80087200 + 6) & 2)) {
+    } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x200) || (*(u16 *)((u8 *)D_80087200 + 6) & 2)) {
         switch (*(s32 *)((u8 *)&D_8670BB48 + 4)) {
         case 1:
             *(f32 *)((u8 *)&D_8670BB48 + 0x60) -= 0.01;
@@ -3336,19 +3308,19 @@ void func_86709130(void) {
         }
     }
     if (*(s32 *)((u8 *)&D_8670BB48 + 4) == 6) {
-        if ( *(u16 *)(D_80087200 + 6) & 8) {
+        if ( *(u16 *)((u8 *)D_80087200 + 6) & 8) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x24) -= 20.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 4) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 4) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x24) += 20.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 1) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 1) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x20) += 10.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 2) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 2) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x20) -= 10.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x8000) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 0x8000) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x1C) -= 40.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x4000) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 0x4000) {
             *(f32 *)((u8 *)&D_8670BB48 + 0x1C) += 40.0f;
-        } else if (*(u16 *)(D_80087200 + 6) & 0x2000) {
+        } else if (*(u16 *)((u8 *)D_80087200 + 6) & 0x2000) {
             osSyncPrintf("cameray =%f cameraz=%f objectx =%f objecty=%f \n",
                          *(f32 *)((u8 *)&D_8670BB48 + 0x18),
                          *(f32 *)((u8 *)&D_8670BB48 + 0x1C),
@@ -3388,7 +3360,6 @@ void func_8670972C(void) {
     }
 }
 
-
 extern Flags8670C0D8 D_8670C0D8;
 // D_8672843C is declared earlier in fragment55_code.c (anon struct with unk_00);
 // do NOT redeclare it here - a second anonymous struct definition is a different
@@ -3398,7 +3369,6 @@ extern Flags8670C0D8 D_8670C0D8;
 // highest unk10 among unranked records, gives the tied records the same rank
 // (written as rank + 1 at offset 0x34), then repeats until all four are ranked.
 // Afterwards four optional words are copied into the targets they feed.
-
 
 void func_867097D8(void) {
     f32 max;

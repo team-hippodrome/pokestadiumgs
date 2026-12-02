@@ -176,8 +176,6 @@ void func_82910258(void) {
     }
 }
 
-extern Gfx D_80094E78[];
-extern Gfx* D_800D0510;
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82910510(F67DisplayRecord* state, s16 x, s16 y, s32 width, s32 height) {
     struct {
@@ -244,7 +242,6 @@ void func_82910740(F67DisplayRecord* state, s32 x, s32 y, s32 width, s32 height)
     }
 }
 
-extern Gfx D_80094E38[];
 void func_82910B30(void) {
     s16 originX, originY;
     s32 stripWidth, textureHeight;

@@ -15,6 +15,7 @@
 #include "3A00.h"
 #include "40600.h"
 #include "4CC20.h"
+#include "controller.h"
 /* Two six-word bounds records used by the event callbacks and renderer. */
 static F66OutputBounds sFirstBounds;
 static F66OutputBounds sSecondBounds;
@@ -22,7 +23,6 @@ static F66OutputBounds sSecondBounds;
 static u8 sBoundsToViewGap[0x7D0];
 static F66OwnedViewPrefix sOwnedView;
 static u8 sViewToEventGap[0x2918];
-
 
 #ifndef CC_CHECK
 F66RecView;
@@ -32,7 +32,6 @@ F66RecView;
 #endif
 #define F66_TIMERS ((F66Timer *)&D_82E07130)
 extern F66TimerTable D_82E04F84;
-
 
 s32 func_82E00020(s32 arg0, u8 *arg1) {
     s32 numerator = 5;
@@ -74,10 +73,8 @@ s32 func_82E00020(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern f32 D_80087E50[];
 // Depends on the file's existing func_82E00020 declarations: F66RecView,
 // F66Timer, D_82E05968, F66_RECS and F66_TIMERS (fragment66_code.c).
-
 
 s32 func_82E0048C(s32 phase, u8 *memory) {
     s32 diff;
@@ -410,7 +407,6 @@ s32 func_82E019B0(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_82E01A00 begin */
 
-
 /* Initialize the alternate bounds and the view dimensions from node parameters. */
 s32 func_82E01A00(s32 kind, u8 *state)
 {
@@ -455,7 +451,7 @@ s32 func_82E01A00(s32 kind, u8 *state)
 }
 /* mkdraft:func_82E01A00 end */
 
-extern u8 *D_80087200;
+
 s32 func_82E01CE8(s32 kind, u8 *event) {
     static s32 D_82E05444 = 1;
     static s32 D_82E05448 = 0;
@@ -513,17 +509,17 @@ s32 func_82E01CE8(s32 kind, u8 *event) {
             }
         }
         if (D_82E07610 != 0) {
-            if ((*(u16 *)(D_80087200 + 8) & 0x8000) && D_82E05448 != 0) {
+            if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) && D_82E05448 != 0) {
                 D_82E0544C = 1;
             }
         } else {
-            if (((*(u16 *)(D_80087200 + 8) & 0x8000) || (*(u16 *)(D_80087200 + 8) & 0x4000) ||
-                 (*(u16 *)(D_80087200 + 8) & 0x800) || (*(u16 *)(D_80087200 + 8) & 0x400) ||
-                 (*(u16 *)(D_80087200 + 8) & 0x100) || (*(u16 *)(D_80087200 + 8) & 0x200) ||
-                 (*(u16 *)(D_80087200 + 8) & 8) || (*(u16 *)(D_80087200 + 8) & 4) || (*(u16 *)(D_80087200 + 8) & 1) ||
-                 (*(u16 *)(D_80087200 + 8) & 2) || (*(u16 *)(D_80087200 + 8) & 0x2000) ||
-                 (*(u16 *)(D_80087200 + 8) & 0x10) || (*(u16 *)(D_80087200 + 8) & 0x20) ||
-                 (*(u16 *)(D_80087200 + 8) & 0x1000)) &&
+            if (((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) || (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) ||
+                 (*(u16 *)((u8 *)D_80087200 + 8) & 0x800) || (*(u16 *)((u8 *)D_80087200 + 8) & 0x400) ||
+                 (*(u16 *)((u8 *)D_80087200 + 8) & 0x100) || (*(u16 *)((u8 *)D_80087200 + 8) & 0x200) ||
+                 (*(u16 *)((u8 *)D_80087200 + 8) & 8) || (*(u16 *)((u8 *)D_80087200 + 8) & 4) || (*(u16 *)((u8 *)D_80087200 + 8) & 1) ||
+                 (*(u16 *)((u8 *)D_80087200 + 8) & 2) || (*(u16 *)((u8 *)D_80087200 + 8) & 0x2000) ||
+                 (*(u16 *)((u8 *)D_80087200 + 8) & 0x10) || (*(u16 *)((u8 *)D_80087200 + 8) & 0x20) ||
+                 (*(u16 *)((u8 *)D_80087200 + 8) & 0x1000)) &&
                 D_82E05448 != 0) {
                 D_82E0544C = 1;
             }
@@ -675,7 +671,6 @@ void func_82E02508(void) {
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
 extern void func_80008648(void);
-extern Gfx *D_800D0510;
 extern s32 D_82E05654;
 void func_82E02658(void) {
     BgStage_DrawFrame();
@@ -798,7 +793,6 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
 }
 /* mkdraft:func_82E0292C end */
 
-extern Gfx *D_800D0510;
 void Font_EndTexturedTextRendering_fragment66(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_82E05450; }
 
 void func_82E02A9C(void) {
@@ -827,12 +821,10 @@ void func_82E02AA4(s32 arg0) {
 }
 /* mkdraft:func_82E02AA4 end */
 
-
 void func_82E02CA4(s32 arg0) {
     Font_EndTexturedTextRendering_fragment66();
     func_82E02AA4(arg0);
 }
-
 
 void func_82E02CCC(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -862,7 +854,7 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
 #define PH82E05950 ((F66Phase *)&D_82E05950)
 extern void func_8003F114(u8*, s32, s32, s32);
 extern void func_8003F1DC(void*);
-extern f32 D_80088E50[];
+
 extern f32 D_82E05684, D_82E05688, D_82E057EC, D_82E057F0;
 
 void func_82E030B0(void) {
@@ -1017,7 +1009,6 @@ void func_82E030B0(void) {
     *(s16 *)(D_82E057C8 + 0x20) = rot;
     *(s16 *)(D_82E05660 + 0x20) = *(s16 *)(D_82E057C8 + 0x20);
 }
-
 
 void func_82E0393C(void) {
     f32 ratio;
@@ -1255,9 +1246,7 @@ void func_82E04734(void) {
     }
 }
 
-extern Gfx *D_800D0510;
 extern Gfx *Gfx_AllocDisplayList(s32);
-
 
 void func_82E047C4(s32 arg0) {
     Vtx *vertices;
@@ -1321,7 +1310,6 @@ s32 func_82E04AE4(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_82E04B28 begin */
-extern Gfx *D_800D0510;
 extern Gfx *Gfx_AllocDisplayList(s32);
 
 void func_82E04B28(s32 arg0) {

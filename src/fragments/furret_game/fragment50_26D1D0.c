@@ -2,6 +2,7 @@
 #include "fragment50.h"
 #include "fragments/minigame_physics_support/fragment65.h"
 #include "36300.h"
+#include "controller.h"
 
 
 extern u8 *D_8620E198;
@@ -280,7 +281,7 @@ out:
 
 extern u8 *D_8620E198;
 extern SceneDirectionChoice D_86208F28[5];
-extern u8 D_800CE060[];
+
 
 
 void func_862070B0(void)

@@ -26,10 +26,9 @@ void func_8600CDD0(s32 arg0) {
 
 extern void GfxImage_ClearDepthRectangle(void *, s32, s32, s32, s32);
 extern void func_86006F20(void *);
-extern u8 D_800D0510[];
 void func_8600CE2C(s32 arg0) {
     BgStage_DrawFrame();
-    GfxImage_ClearDepthRectangle(D_800D0510, 0, 0, 0x140, 0xF0);
+    GfxImage_ClearDepthRectangle(&D_800D0510, 0, 0, 0x140, 0xF0);
     func_86006F20(D_8600E110);
     func_80008648();
 }

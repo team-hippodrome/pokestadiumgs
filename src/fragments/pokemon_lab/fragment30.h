@@ -2,6 +2,7 @@
 #define _FRAGMENT30_H_
 
 #include "global.h"
+#include "fragment30_globals.h"
 
 typedef struct unk_func_881000B8 {
     s16 unk_00;
@@ -41,9 +42,6 @@ typedef struct {
     /* 0x24 */ u8 unk_24;
 } unk_D_88A01C30;
 
-typedef struct {
-    u8 unk_00[0x4C];
-} unk_D_8800ED50;
 
 /* Function prototypes */
 void func_881000B8(void);

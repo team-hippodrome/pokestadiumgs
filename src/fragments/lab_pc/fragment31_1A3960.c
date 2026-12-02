@@ -7,6 +7,7 @@
 #include "fragments/lab_widget_tree/fragment38.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 extern void Input_SetRepeatController(s32);
@@ -17,7 +18,7 @@ void func_882306E0(void) {
 }
 
 void func_88001900(void);
-extern s32 D_880068B4;
+
 void Util_Free(s32 arg0);
 void func_88230708(void) {
     if ((*(s32 *)((u8 *)(D_882349A0) + (0xE4))) != 0) {
@@ -63,9 +64,9 @@ void func_88230878(void) {
     func_8821D930(D_882349A0 + 4);
 }
 
-extern u8 D_8800ED50[];
+
 void func_882308A0(u8 arg0) {
-    extern s32 D_880068B4;
+    
     s32 idx;
 
     D_882349A0 = (s32)Util_Malloc(232);
@@ -90,7 +91,7 @@ void func_882308A0(u8 arg0) {
         0,
         0
     );
-    *(void **)D_882349A0 = (void *)((idx * 76) + D_8800ED50);
+    *(void **)D_882349A0 = (void *)((idx * 76) + (u8 *)D_8800ED50);
     D_880068B4 = 0;
     D_882346F4 = 1;
 }
@@ -121,7 +122,7 @@ void func_88230A38(void) {
 }
 
 extern s32 func_882026A4(s32, s32);
-extern s32 D_882345F4;
+
 void func_88230A88(void) {
     u8 *menu = (u8 *)D_882349B0 + 0x24;
     u32 buttons = D_80087200->buttonsPressed;
@@ -143,11 +144,11 @@ void func_88230B2C(void) { func_889033A0((D_882349B0 + 236)); func_8821D930((D_8
 
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
 extern void func_880048D4(s32, s32, s16, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32, s32);
-extern u8 D_88006020[];
+
 extern void D_88000E4C(void);
 extern u8 *D_88234620;
-extern s32 D_880068B4;
-extern s32 D_882345F4;
+
+
 void func_88230B64(void) {
     s16 x;
 
@@ -173,15 +174,15 @@ void func_88230B64(void) {
 // Viewed as s16 words: [4] and [5] are the count and limit fields of the F29Callbacks
 // transition state that func_88005B60 initializes.
 //@src/fragments/29/fragment29_16BBA0.c
-extern s16 D_8800EF50[];
+
 // Writes half the transition length to *half and maps the remaining count onto a
 // rounded alpha ramp, 255 at the start through 0 at the midpoint to -255 at the end.
 void func_88230D80(s16 *half, s16 *alpha) {
     f32 value;
     f32 rounding;
 
-    *half = D_8800EF50[5] >> 1;
-    value = 255.0f * (D_8800EF50[4] - *half) / *half;
+    *half = D_8800EF50.limit >> 1;
+    value = 255.0f * (D_8800EF50.count - *half) / *half;
     if (value > 0.0f) {
         rounding = 0.5f;
     } else {
@@ -195,7 +196,6 @@ void func_88230D80(s16 *half, s16 *alpha) {
     }
 }
 
-extern Gfx *D_800D0510;
 void func_88230E38(void) {
     s16 half;
     s16 alpha;

@@ -5,6 +5,7 @@
 #include "C180.h"
 #include "fragments/mystery_gift_support/fragment88.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 
 
 s32 func_88B04380(u8 arg0) {
@@ -166,7 +167,7 @@ void func_88B04724(void) {
     }
 }
 
-extern u8 D_88006868[];
+
 extern s32 func_8005F9A4(s32, u16);
 s32 func_88B048C4(void)
 {
@@ -174,10 +175,10 @@ s32 func_88B048C4(void)
   u16 *ptr;
   s32 i;
   result = 0;
- do { ptr = &D_88B05D1C; i = 0; do { if (func_8005F9A4(*((s8 *) D_88006868), *ptr) != 0) { func_88B043EC(i); result = (result + 1) & 0xFF; } i += 1; ptr += 1; } while (i != 0x24); return result; } while (0);
+ do { ptr = &D_88B05D1C; i = 0; do { if (func_8005F9A4(D_88006868, *ptr) != 0) { func_88B043EC(i); result = (result + 1) & 0xFF; } i += 1; ptr += 1; } while (i != 0x24); return result; } while (0);
 }
 
-extern s8 D_8800686D[];
+
 s32 func_88B04950(void) {
     s32 result;
     u8 *ptr;
@@ -188,7 +189,7 @@ s32 func_88B04950(void) {
     i = 0;
     if (D_88B05F80[0] != 0) {
         do {
-            if ((*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 4)) &&
+            if ((*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 4)) &&
                 (HAL_Strcmp((s8 *)(ptr + 8), D_8800686D) == 0)) {
                 result = 0;
                 break;
@@ -210,7 +211,7 @@ s32 func_88B04A08(u16 arg0) {
     i = 0;
     if (D_88B05F80[0] != 0) {
         do {
-            if ((arg0 == *(u16 *)ptr) && (*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 4)) &&
+            if ((arg0 == *(u16 *)ptr) && (*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 4)) &&
                 (HAL_Strcmp((s8 *)(ptr + 8), D_8800686D) == 0)) {
                 result = 1;
                 break;
@@ -232,7 +233,7 @@ s32 func_88B04ADC(u16 arg0) {
     i = 0;
     if (D_88B05F80[0x3EA] != 0) {
         do {
-            if ((arg0 == *(u16 *)ptr) && (*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
+            if ((arg0 == *(u16 *)ptr) && (*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
                 (HAL_Strcmp((s8 *)(ptr + 4), D_8800686D) == 0)) {
                 result = 0;
                 break;
@@ -256,8 +257,8 @@ u32 func_88B04BB4(void) {
 }
 
 /* mkdraft:func_88B04C38 begin */
-extern s8 D_8800686D[];
-extern u8 D_88006868[];
+
+
 
 
 s32 func_88B04C38(u16 arg0) {
@@ -271,7 +272,7 @@ s32 func_88B04C38(u16 arg0) {
     state = 0;
     i = 0;
     while (i < D_88B05F80[0x3EA]) {
-        if ((*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
+        if ((*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
             (HAL_Strcmp((s8 *)(ptr + 4), D_8800686D) == 0)) {
             switch (state) {
             case 0:
@@ -296,7 +297,7 @@ s32 func_88B04C38(u16 arg0) {
     state = 0;
     i = 0;
     while (i < D_88B05F80[0x3EA]) {
-        if ((*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
+        if ((*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
             (HAL_Strcmp((s8 *)(ptr + 4), D_8800686D) == 0)) {
             if (state == 0) {
                 state++;
@@ -323,7 +324,7 @@ s32 func_88B04C38(u16 arg0) {
     ptr = &D_88B05F80[D_88B05F80[0x3EA] * 16] + 0x3DC;
     i = 0;
     while (i < D_88B05F80[0x3EA]) {
-        if ((*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
+        if ((*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
             (HAL_Strcmp((s8 *)(ptr + 4), D_8800686D) == 0)) {
             if (arg0 - 3 >= *(u16 *)ptr) {
                 return 3;
@@ -338,7 +339,7 @@ s32 func_88B04C38(u16 arg0) {
     i = 0;
     state = 0;
     while (i < D_88B05F80[0x3EA]) {
-        if ((*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
+        if ((*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 2)) &&
             (HAL_Strcmp((s8 *)(ptr + 4), D_8800686D) == 0)) {
             if (arg0 - state == *(u16 *)ptr + 1) {
                 state++;
@@ -420,7 +421,7 @@ void func_88B052B0(u16 arg0) {
     void *handle;
 
     for (i = 0, ptr = D_88B05F82; i < 50; i++, ptr += 0x14) {
-        if ((*(u16 *)(D_88006868 + 2) == *(u16 *)(ptr + 4)) && (HAL_Strcmp((s8 *)(ptr + 8), D_8800686D) == 0)) {
+        if ((*(u16 *)(&D_88006868 + 2) == *(u16 *)(ptr + 4)) && (HAL_Strcmp((s8 *)(ptr + 8), D_8800686D) == 0)) {
             break;
         }
     }
@@ -506,16 +507,16 @@ s32 func_88B0552C(u16 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 func_88B04FB0(arg0);
             }
             func_88B052B0(arg0);
-            func_81C00740(*D_88006868, (s16 *)&D_88B05F6C, (s16 *)&D_88B05F6E, (s32)D_88B069CE, D_88B05F64);
+            func_81C00740(*(u8 *)&D_88006868, (s16 *)&D_88B05F6C, (s16 *)&D_88B05F6E, (s32)D_88B069CE, D_88B05F64);
             func_88B04420(D_88B05F6C);
             func_88B04420(D_88B05F6E);
             func_88B05494(D_88B05F6E);
             func_80052ECC(3);
             func_80054E48(3);
         }
-        result = func_8005B120((s8)*D_88006868);
+        result = func_8005B120((s8)*(u8 *)&D_88006868);
         if (arg3 == 0) {
-            GbSave_RequirePakPresent((s8)*D_88006868);
+            GbSave_RequirePakPresent((s8)*(u8 *)&D_88006868);
         }
         if (result != 0) {
             D_88B05F68 = 1;

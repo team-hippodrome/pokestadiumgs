@@ -3,6 +3,7 @@
 #include "3280.h"
 #include "3A00.h"
 #include "4CC20.h"
+#include "fragment64.h"
 #include "geo.h"
 
 
@@ -19,7 +20,7 @@ void func_87F02340(F2340State *arg0) {
 extern void func_87F026E8(F2684State *, u8 *);
 
 
-extern u8 D_80126420[];
+
 
 void func_87F02388(void *arg0) {
     func_87F023B0(D_80126420, arg0);
@@ -184,8 +185,6 @@ void func_87F026E8(F2684State *state, u8 *item) {
 }
 
 
-extern void *D_87F119D8;
-extern unk_func_87F0277C *D_87F119DC;
 void func_87F0277C(void *arg0) {
     D_87F119D8 = arg0;
     D_87F119DC = *(unk_func_87F0277C **)((u8 *)arg0 + 12);
@@ -220,7 +219,6 @@ s32 func_87F02800(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 /* mkdraft:func_87F02878 begin */
-extern Gfx *D_800D0510;
 extern s32 D_87F0F640[];
 extern s32 D_87F0F650[];
 extern Gfx D_87F0F6C0[];

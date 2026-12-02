@@ -9,6 +9,7 @@
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "269B0.h"
 #include "3E40.h"
+#include "fragment30_globals.h"
 
 
 void func_88305B30(State_88305B30 *arg0, s16 arg1, s16 arg2, u16 arg3, u16 arg4) {
@@ -244,7 +245,7 @@ void func_88306404(s32 arg0) {
 }
 
 s32 func_800601A4(s8, s32);
-extern s8 D_88006868;
+
 extern u8 *D_88601890;
 extern void **D_88601898;
 
@@ -381,7 +382,7 @@ extern s32 func_886000F0(u16 species);
 
 extern s8 D_88601894[];
 void func_883064C8(s32);
-extern s8 D_88006868;
+
 extern u8 * D_88601890;
 extern void ** D_88601898;
 void func_88306430(void);
@@ -461,7 +462,7 @@ void func_883067C4(s32 arg0) {
 
 extern s8 D_88601894[];
 void func_883064C8(s32);
-extern s8 D_88006868;
+
 extern u8 * D_88601890;
 extern void ** D_88601898;
 void func_88306B24(void) {

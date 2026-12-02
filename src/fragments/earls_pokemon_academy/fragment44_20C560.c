@@ -170,7 +170,7 @@ void func_8AF1E54C(void) {
 }
 /* mkdraft:func_8AF1E54C end */
 
-extern void *D_8AF263C0;
+
 extern s32 func_8AF0326C(void *);
 extern void func_8AF00130(s32);
 extern void func_8AC0686C(void *, s16);

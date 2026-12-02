@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "geo.h"
+#include "fragment30_globals.h"
 
 typedef struct Item88500020 {
     s32 words[0x16];
@@ -60,9 +61,6 @@ typedef struct { u8 pad00[0x30]; s8 cur; s8 sel[2]; } Fragment34SelView;
 
 typedef struct { u8 pad00[0x2C]; u8 curRecord; } Fragment34RecordView;
 
-typedef struct {
-    u8 data[0x4C];
-} Fragment34Node;
 
 typedef struct {
     /* 0x000 */ u8 unk_000[4];

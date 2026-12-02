@@ -10,6 +10,7 @@
 #include "3A00.h"
 #include "4CC20.h"
 #include "8470.h"
+#include "controller.h"
 
 
 void func_87E00020(void) {
@@ -189,8 +190,6 @@ void func_87E00590(void) {
     Geo_RenderRootNode((*(s32 *)((u8 *)(D_87E1BA20) + (0x20))));
 }
 
-extern Gfx* D_800D0510;
-extern Gfx D_80094F50[];
 
 void func_87E005C0(void) {
     s32 var_sp24;
@@ -201,8 +200,6 @@ void func_87E005C0(void) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-extern Gfx D_80094E38[];
-extern Gfx D_80094DE0[];
 void func_87E00648(s32 arg0) {
     switch (arg0) {
         case 2:
@@ -219,9 +216,6 @@ void func_87E00648(s32 arg0) {
             break;
     }
 }
-
-extern Gfx *D_800D0510;
-
 
 void func_87E0072C(void) {
     s32 i;
@@ -629,7 +623,7 @@ void func_87E013AC(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern u8 D_800CE060[];
+
 extern u8 D_800CE100[];
 s32 func_87E01424(s32 arg0, s32 arg1) {
     s32 display;
@@ -690,7 +684,7 @@ void func_87E015F4(s32 arg0, s32 arg1) {
 }
 
 extern void func_87F02340(s32 *);
-extern u8 D_80126420;
+
 void func_87E01628(void) {
     func_87F02340(&D_80126420);
     func_87F02340(&D_87E1B9C0);

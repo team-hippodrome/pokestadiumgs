@@ -14,6 +14,7 @@
 #include "3EA20.h"
 #include "4420.h"
 #include "47580.h"
+#include "controller.h"
 
 
 /* Model preview record initialized by ModelPreview_Create. */
@@ -47,7 +48,7 @@ void func_82700020(void *arg0) {
 
 s32 Vec3f_SetComponentsDuplicate(s32 *, f32, f32, s32);
 s32 func_8003F2C4(void *, u8 *, s16);
-extern void *D_80087200;
+
 
 
 void func_827000B8(void)
@@ -162,8 +163,6 @@ void func_827000B8(void)
 
 /* mkdraft:func_8270030C begin */
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern Gfx *D_800D0510;
-
 u32 Gfx_AllocDisplayList(s32);                  /* extern */
 void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
 
@@ -280,8 +279,6 @@ void func_82700604(void) {
     func_82700020(model);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {

@@ -8,7 +8,7 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
-
+#include "fragment30_globals.h"
 
 // The "9" digit string that func_88223120 measures with func_80049290. The function's
 // nonmatchings .s carried these bytes in its .rodata section; this definition now
@@ -16,14 +16,13 @@
 // fragments/31/fragment31_195910] subsegment).
 const char D_88234390[] = "9";
 
-
 void func_88222690(void) {
     func_88004EB0();
     D_880068B8 = 0;
 }
 
 extern void Input_SetRepeatController(s32);
-extern s32 D_880068B4;
+
 
 void func_882226B4(void) {
     Input_SetRepeatController(D_80087200);
@@ -31,21 +30,13 @@ void func_882226B4(void) {
     Util_Free(D_88234840);
 }
 
-
-
-
-
-
 extern void func_8821B700(s32, s32);
 
 extern s32 func_8821C0B0(void);
 
-
-
 extern s32 func_8821B778(void);
 
 extern u8 D_88234758[];
-
 
 void func_882226F0(void) {
     s16 old[2];
@@ -156,18 +147,13 @@ void func_882226F0(void) {
     }
 }
 /* mkdraft:func_88222CBC begin */
-extern Gfx *D_800D0510;
-extern u8 D_80094DE0[];
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
-extern f32 D_80087E50[];
-extern u8 *D_8800687C;
-extern u8 *D_8800ECC8;
+
+
+
 extern u8 *D_882345D0;
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
 extern s32 func_8821B778(void);
-
 
 void func_88222CBC(void) {
     s16 y;
@@ -231,7 +217,7 @@ void func_88222CBC(void) {
 /* mkdraft:func_88222CBC end */
 
 /* mkdraft:func_88223120 begin */
-extern u8 D_8800ED50[];
+
 extern u8 D_88234758[];
 extern const char D_88234390[];
 extern s32 func_80049290(s32 font, s32 flags, const char *text);
@@ -243,13 +229,12 @@ extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, 
 // fields (0x4, 0x6) copied from D_88234758[2..3], a u8 measured text width at 0x8, and two
 // three-entry s16 tables at 0xC and 0x12 whose entries are one measured width plus one pixel apart.
 
-
 void func_88223120(void) {
     s8 i;
     s16 y;
 
     D_88234840 = Util_Malloc(0x20);
-    *(void **) D_88234840 = (void *) (D_8800ED50 + func_88004804(NULL, 3, 167, 146, 0, 1, 220, 220, 180, &func_882226F0, &func_88222CBC, (s32 *) func_88222690, (s32 *) func_882226B4, 2, 0) * 0x4C);
+    *(void **) D_88234840 = (void *) ((u8 *)D_8800ED50 + func_88004804(NULL, 3, 167, 146, 0, 1, 220, 220, 180, &func_882226F0, &func_88222CBC, (s32 *) func_88222690, (s32 *) func_882226B4, 2, 0) * 0x4C);
     *(s16 *) ((u8 *) *(void **) D_88234840 + 0x10) = 272;
     *(s16 *) ((u8 *) *(void **) D_88234840 + 0x12) = 126;
     *(s16 *) (D_88234840 + 4) = D_88234758[2];

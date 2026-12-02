@@ -5,6 +5,7 @@
 #include "615D0.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "585D0.h"
+#include "fragment30_globals.h"
 
 
 extern u8 *D_88A01C64;
@@ -178,7 +179,7 @@ void func_88A00B44(u8 *arg0, u8 *arg1) {
 }
 
 /* mkdraft:func_88A00D0C begin */
-extern s8 D_88006868;
+
 extern void _bcopy(u8 *, u8 *, s32);
 extern void func_88A00978(u8 *, u8 *);
 extern u8 *D_88A01C60;
@@ -526,7 +527,7 @@ void func_88A017B4(u8 arg0, s32 arg1) {
 }
 /* mkdraft:func_88A017B4 end */
 
-extern s8 D_88006868;
+
 // For each of the four pending-write flags at D_88A01C64 + 0x104, opens the
 // matching save handle with func_8006218C, writes that table's entries with
 // Deck_WriteEntries, closes the handle and clears the flag.

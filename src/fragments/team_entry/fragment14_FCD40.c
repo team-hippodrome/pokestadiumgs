@@ -216,8 +216,6 @@ void Fragment14_UpdatePanelState(u8 *arg0, void *arg1) {
     func_81600A34(arg1, arg0, active, rectangle[0], rectangle[1], rectangle[2], rectangle[3]);
 }
 
-extern Gfx *D_800D0510;
-extern u8 D_80094D90[];
 void Fragment14_DrawPanelContents(Fragment14PanelRect *rectangle, f32 arg1, s32 arg2, f32 *arg3, void *arg4) {
     s32 lower_height;
     s32 lower_y;

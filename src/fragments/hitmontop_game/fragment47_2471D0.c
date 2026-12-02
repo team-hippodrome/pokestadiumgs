@@ -5,6 +5,7 @@
 #include "4CC20.h"
 #include "72540.h"
 #include "BF50.h"
+#include "fragment64_shared.h"
 
 extern void *func_87C00160(void *, void *, void *);
 extern f64 func_87C00208(void *, void *);
@@ -56,8 +57,6 @@ void func_86000C6C(u8* arg0, s32 arg1, unk_func_86000C6C* arg2, f32 arg3, f32 ar
 
 
 extern Fragment47TrailColorTable D_8600D1A0;
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 
 void func_86000CCC(Fragment47TrailBuffer *arg0) {
     s32 resource;
@@ -188,7 +187,7 @@ void func_86001A58(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
 }
 
-extern u8 D_87F15B70[];
+
 extern void func_87C01888(void *, void *, void *);
 extern void func_80037E3C(void *, void (*)(s32, u8 *), void *);
 extern void func_86001B1C(u8 *);
@@ -1280,8 +1279,6 @@ s32 func_86004494(void *arg0, f64 arg1) {
 }
 
 extern f64 D_8600DEF8;
-extern Gfx *D_800D0510;
-extern Gfx D_80094D90[];
 extern f32 __sinf(f32);
 void func_86004544(u8 *arg0) {
     u8 pad[4];

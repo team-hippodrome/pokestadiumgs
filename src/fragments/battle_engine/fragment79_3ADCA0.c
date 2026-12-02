@@ -79,7 +79,6 @@ void func_8413E514(void)
   do { u8 **p; u8 value; p = &D_841951F8; do { for (i = 0; i < (*p)[8]; i++) { for (j = 0; j < 4; j++) { value = ((Record *) (*p))[i].values[j]; if (value == 0) { break; } func_8413E410(value); } } p++; } while (p != D_84195200); } while (0);
 }
 
-extern Gfx* D_800D0510;
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
 }
@@ -549,8 +548,6 @@ u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
     return result;
 }
 
-extern Gfx D_80094DE0[];
-extern Gfx* D_800D0510;
 void func_8413FDB0(void *arg0) {
     struct { s16 pad[5]; s16 x; s16 y; s16 dx; s16 dy; } *s = arg0;
     gSPDisplayList(D_800D0510++, D_80094DE0);
@@ -2226,7 +2223,6 @@ void func_84144C88(void *arg0) {
 /* mkdraft:func_84144C88 end */
 
 extern s16 D_84186D20, D_84186D24, D_84186D28;
-extern Gfx *D_800D0510;
 void BattlePanel_DrawVerticalBorders(u8 *state) {
     u16 x;
     u16 y;
@@ -2327,9 +2323,6 @@ void func_841457C4(void *arg0) {
     }
 }
 
-extern Gfx *D_800D0510;
-
-
 void func_84145830(arg0) void *arg0; {
     Gfx *temp_v1;
     Gfx *temp_v2;
@@ -2350,10 +2343,8 @@ void func_84145830(arg0) void *arg0; {
     temp_v1->words.w1 = (((state->x + state->w) & 0x3FF) << 14) | (((state->y - 1) & 0x3FF) << 2);
 }
 
-extern Gfx* D_800D0510;
 void func_841459E8(arg0) void *arg0; { struct { s16 pad[5]; s16 x; s16 y; } *state=arg0; gDPFillRectangle(D_800D0510++,state->x-1,state->y-1,state->x+0x40,state->y); gDPFillRectangle(D_800D0510++,state->x-1,state->y+0xE,state->x+0x40,state->y+0x10); }
 
-extern Gfx* D_800D0510;
 void func_84145AB4(arg0) void *arg0; { Gfx *temp_v1; struct { s16 pad0[5]; s16 x; s16 y; } *state; state = arg0; temp_v1 = D_800D0510++; temp_v1->words.w0 = ((((state->x + 0xDC) & 0x3FF) << 14) | 0xF6000000) | (((state->y + 0x3C) & 0x3FF) << 2); temp_v1->words.w1 = (((state->x - 0x14) & 0x3FF) << 14) | (((state->y - 0xA) & 0x3FF) << 2); }
 
 void func_84145B24(void) {

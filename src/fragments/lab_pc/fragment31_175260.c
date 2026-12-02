@@ -7,6 +7,7 @@
 #include "fragments/lab_common_support/fragment39.h"
 #include "fragments/lab_widget_tree/fragment38.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
+#include "fragment30_globals.h"
 
 
 /* mkdraft:func_88201FE0 begin */
@@ -241,8 +242,8 @@ extern u8 func_80062DD4(u8);
 extern s32 func_80062E10(u8); // FAKE: declared s32 (real return type u8, //@src/638E0.c); diff score 8 with the u8 prototype.
 extern s32 func_80062CE0(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern Color88217F70 D_88005FA0;
-extern s32 D_8800687C;
+
+
 
 // Draws the three-part readout for one record `arg0`: its first byte is a species id,
 // which func_88201FE0 resolves to the six-byte-stride table index used by the

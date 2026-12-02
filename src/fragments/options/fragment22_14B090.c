@@ -927,8 +927,6 @@ s32 func_82702658(void) {
     return (D_827034EC & 1U) != 0;
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);

@@ -9,6 +9,7 @@
 #include "4CC20.h"
 #include "517E0.h"
 #include "8470.h"
+#include "controller.h"
 
 
 extern void func_8005487C(void *);
@@ -149,8 +150,6 @@ void func_8F3000E8(void) {
 }
 /* mkdraft:func_8F3000E8 end */
 
-extern u8 D_800D0510;
-
 void func_8F300770(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
@@ -158,7 +157,7 @@ void func_8F300770(void) {
     func_80008648();
 }
 
-extern u8 *D_80087200;
+
 extern void func_80051D64(s32, s32);
 
 // Bits 0x800/0x400 of the halfword at D_80087200 + 0xC move the cursor D_8F300E10
@@ -170,22 +169,22 @@ s32 func_8F3007B0(void) {
     u8 *record;
     u8 *counter;
 
-    if (*(u16 *)(D_80087200 + 0xC) & 0x800) {
+    if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x800) {
         if (--*(s32 *)D_8F300E10 < 0) {
             *(s32 *)D_8F300E10 = 0;
         }
     }
-    if (*(u16 *)(D_80087200 + 0xC) & 0x400) {
+    if (*(u16 *)((u8 *)D_80087200 + 0xC) & 0x400) {
         if (++*(s32 *)D_8F300E10 >= 14) {
             *(s32 *)D_8F300E10 = 13;
         }
     }
-    if (*(u16 *)(D_80087200 + 8) & 1) {
+    if (*(u16 *)((u8 *)D_80087200 + 8) & 1) {
         *(s32 *)D_8F300E14 ^= 1;
     }
     record = D_8F300F48 + *(s32 *)D_8F300E14 * 24;
     counter = (*(s32 *)D_8F300E10 == 0) ? D_8F300F28 : D_8F300F28 + 1;
-    if (*(u16 *)(D_80087200 + 8) & 0x8000) {
+    if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
         switch (*(s32 *)D_8F300E10) {
             case 0:
             case 1:
@@ -278,7 +277,7 @@ s32 func_8F3007B0(void) {
                 }
                 break;
         }
-    } else if (*(u16 *)(D_80087200 + 8) & 0x4000) {
+    } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
         func_80054248(D_8F300F28);
         func_800548C4(D_8F300F30);
         func_80054974(D_8F300F40);

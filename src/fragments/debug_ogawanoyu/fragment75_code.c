@@ -16,11 +16,11 @@
 #include "65820.h"
 #include "4420.h"
 #include "geo.h"
+#include "controller.h"
 
 extern S1_unk_D_86002F58_004_000 D_8FA01D40[];
 
 
-extern Gfx *D_800D0510;
 extern s32 func_8004CA10(u8 *);
 extern s32 func_8004CA24(u8 *);
 extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -301,7 +301,6 @@ const char D_8FA01CC0[] = "TAPE_WK_TYPE\t%d * %d = %d\n";
 const char D_8FA01CDC[] = "--- Ogawa No Yu   GameProc() start ---\n";
 
 
-extern Gfx *D_800D0510;
 extern void func_800088DC(void);
 extern void func_8003C6B8(s32);
 extern void func_8003F2C4(s32, s32, s32);
@@ -349,7 +348,7 @@ void func_8FA00E2C(void) {
 }
 
 /* mkdraft:func_8FA00F4C begin */
-extern u8 *D_80087200;
+
 extern void func_8FA005A0(f32, void *);
 
 
@@ -468,7 +467,7 @@ extern s32 func_80054488(s32 arg0, u8 arg1);
 extern u8 func_8005453C(s32 arg0);
 extern s32 func_800545B4(s32 arg0, u8 arg1);
 extern void func_8FA01110(s16 arg0);
-extern u8 *D_80087200;
+
 
 
 s32 func_8FA0125C(void) {

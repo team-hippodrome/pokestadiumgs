@@ -3,6 +3,7 @@
 #include "3280.h"
 #include "fragments/minigame_shared_math/fragment3.h"
 #include "36300.h"
+#include "controller.h"
 
 
 void func_87F0E660(unk_func_87F0E660 *arg0) {
@@ -150,7 +151,7 @@ void func_87F0E9D8(void *arg0, void *arg1, s32 arg2) {
 #define NULL ((void *)0)
 
 
-extern u8 D_800CE060[];
+
 
 
 void func_87F0EA40(Elem *arg0, u8 arg1)

@@ -20,7 +20,6 @@ Gfx *func_84104FB8(Gfx *gfx, s32 frame) {
     return gfx;
 }
 
-extern Gfx *D_800D0510;
 extern Gfx *func_84104FB8(Gfx *, s32);
 void func_841050E4(s32 arg0, S1_GraphNode *arg1) {
     if (arg0 == 5) {

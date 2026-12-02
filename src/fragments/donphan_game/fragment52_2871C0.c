@@ -4,6 +4,7 @@
 #include "3280.h"
 #include "3A00.h"
 #include "4CC20.h"
+#include "fragment64_shared.h"
 #include "geo.h"
 
 
@@ -15,7 +16,6 @@ void func_86408D00(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 /* mkdraft:func_86408D4C begin */
-extern u8 *D_87F119DC;
 
 
 void func_86408D4C(void)
@@ -25,18 +25,18 @@ void func_86408D4C(void)
   s32 masked;
   f32 alpha;
   f32 beta;
-  record = *((u8 **) (D_87F119DC + 0x38));
+  record = *((u8 **) (((u8 *)D_87F119DC) + 0x38));
   if ((*((s32 *) (record + 4))) & 0x10000000)
   {
-    *((Vec3f *) (D_87F119DC + 0x48)) = *((Vec3f *) ((*((u8 **) (record + 0x0C))) + 0x48));
-    *((f32 *) (D_87F119DC + 0x48)) += (-30.0f) + (30.0f * ((f32) (*((s32 *) record))));
-    *((f32 *) (D_87F119DC + 0x4C)) += 110.0f;
-    *((s16 *) (D_87F119DC + 0x46)) += 0xFFF;
+    *((Vec3f *) (((u8 *)D_87F119DC) + 0x48)) = *((Vec3f *) ((*((u8 **) (record + 0x0C))) + 0x48));
+    *((f32 *) (((u8 *)D_87F119DC) + 0x48)) += (-30.0f) + (30.0f * ((f32) (*((s32 *) record))));
+    *((f32 *) (((u8 *)D_87F119DC) + 0x4C)) += 110.0f;
+    *((s16 *) (((u8 *)D_87F119DC) + 0x46)) += 0xFFF;
     flags = *((s32 *) (record + 4));
     if (flags & 0x20000000)
     {
-      alpha = ((f32) (*((s32 *) (D_87F119DC + 0x1C)))) / 10.0f;
-      if ((*((s32 *) (D_87F119DC + 0x1C))) >= 11)
+      alpha = ((f32) (*((s32 *) (((u8 *)D_87F119DC) + 0x1C)))) / 10.0f;
+      if ((*((s32 *) (((u8 *)D_87F119DC) + 0x1C))) >= 11)
       {
         masked = flags & 0xDFFFFFFF;
         *((s32 *) (record + 4)) = masked;
@@ -44,32 +44,31 @@ void func_86408D4C(void)
       }
       else
       {
-        *((f32 *) (D_87F119DC + 0x54)) = ((1.0f - alpha) * 1.5f) + 1.5f;
-        beta = *((f32 *) (D_87F119DC + 0x54));
-        *((f32 *) (D_87F119DC + 0x5C)) = beta;
-        *((f32 *) (D_87F119DC + 0x58)) = beta;
+        *((f32 *) (((u8 *)D_87F119DC) + 0x54)) = ((1.0f - alpha) * 1.5f) + 1.5f;
+        beta = *((f32 *) (((u8 *)D_87F119DC) + 0x54));
+        *((f32 *) (((u8 *)D_87F119DC) + 0x5C)) = beta;
+        *((f32 *) (((u8 *)D_87F119DC) + 0x58)) = beta;
       }
     }
     flags = *((s32 *) (record + 4));
     if (flags & 0x40000000)
     {
-      alpha = ((f32) (*((s32 *) (D_87F119DC + 0x1C)))) / 10.0f;
-      if ((*((s32 *) (D_87F119DC + 0x1C))) >= 11)
+      alpha = ((f32) (*((s32 *) (((u8 *)D_87F119DC) + 0x1C)))) / 10.0f;
+      if ((*((s32 *) (((u8 *)D_87F119DC) + 0x1C))) >= 11)
       {
         *((s32 *) (record + 4)) = flags & 0xAFFFFFFF;
         return;
       }
-      *((s16 *) (D_87F119DC + 0x46)) += 0xFFF;
-      *((s32 *) (D_87F119DC + 0xC4)) = -1;
-      *((u8 *) (D_87F119DC + 0xC7)) = (u8) ((1.0f - alpha) * 255.0f);
-      *((u8 *) (D_87F119DC + 0x41)) = *((u8 *) (D_87F119DC + 0xC7));
+      *((s16 *) (((u8 *)D_87F119DC) + 0x46)) += 0xFFF;
+      *((s32 *) (((u8 *)D_87F119DC) + 0xC4)) = -1;
+      *((u8 *) (((u8 *)D_87F119DC) + 0xC7)) = (u8) ((1.0f - alpha) * 255.0f);
+      *((u8 *) (((u8 *)D_87F119DC) + 0x41)) = *((u8 *) (((u8 *)D_87F119DC) + 0xC7));
     }
   }
 }
 /* mkdraft:func_86408D4C end */
 
 /* mkdraft:func_86408F84 begin */
-extern Gfx *D_800D0510;
 extern void func_8003CD84(void);
 extern u8 D_864095D0[];
 

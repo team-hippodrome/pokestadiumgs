@@ -16,7 +16,8 @@
 #include "40600.h"
 #include "4CC20.h"
 #include "geo.h"
-
+#include "controller.h"
+#include "fragment30_globals.h"
 
 extern void func_8003CD84(void);
 struct TextureRenderHeader;
@@ -31,8 +32,7 @@ struct TextureRenderHeader;
 // slot's unk_004 from group 0x104, both through func_8004C990. A slot whose unk_004 is -1 gets
 // only the pipe sync and env color before func_8003CD84.
 s32 func_885045B0(s32 mode, S1_GraphNode *arg1) {
-    extern Gfx *D_800D0510;
-        s32 index;
+    s32 index;
 
     if (mode == 5) {
         index = ((s32)D_8009491C->unk_000.unk_14);
@@ -117,7 +117,6 @@ extern void func_8003F114(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 // Preconditions outside this snippet (already above the GLOBAL_ASM pragma in
 // fragment34_1C1BC0.c): the unk_D_885229B0 typedef + `extern unk_D_885229B0 D_885229B0[];`,
 // `extern u8 D_8850D678[];` and the func_88504704 / func_885047B4 definitions.
-
 
 void func_88504828(void) {
     unk_D_885229B0 *rec;
@@ -218,7 +217,6 @@ void func_88504A54(void) {
 
 extern void func_800459AC(u16 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Phase of the horizontal wobble; bits 4-15 index the D_80087E50 sine table.
-extern f32 D_80087E50[];
 
 // Draws texture 324 twice: once at x shifted right by the wobble offset, and once mirrored
 // (s from the last column, dsdx -1024) at x + 12 shifted left by the same offset, 36 pixels
@@ -251,8 +249,6 @@ void func_88504AF0(s16 x, s16 y) {
     D_8850D2BC = (s16)D_8850D2BC + 0x1000;
 }
 
-
-extern f32 D_80087E50[];
 void func_88504D9C(void) {
     s16 sp1E;
     s16 sp1C;
@@ -282,12 +278,11 @@ s32 func_88504E94(u8 arg0) {
     return D_8852300C[arg0];
 }
 
-
 void func_88504EAC(void) {
     D_880068B8 = 0;
 }
 
-extern s32 D_880068B4;
+
 void func_88504EB8(void) {
     D_880068B4 = 1;
     Util_Free(D_885229A0);
@@ -304,7 +299,6 @@ extern u8 D_8800EDE8[];
 // 0x1CC x 0x31 at (0x5B, 0x18F). D_885229A0[slot] holds the 0x4C-byte node; its width and
 // height sit at +0x10/+0x12 (F29Rect at node + 4 in fragment29).
 //@src/fragments/29/fragment29_168330.c
-
 
 void func_88504EE8(void) {
     func_880048D4(0, 3, 0x5E, 0xDA, 0, 1, 0xE6, 0xFF, 0xF0, (void (*)(void)) ((u32) &D_88000E4C), (void (*)(void)) ((u32) &D_88000E4C), func_88504EAC, (void (*)(void)) ((u32) &D_88000E4C), 0, 0, 1); // FAKE: keeping the node callback address as a u32 expression makes IDO spill it at 0x4C; spelling it as a plain address rematerializes the constant (diff 2001).
@@ -326,7 +320,6 @@ void func_88504EE8(void) {
 // 0x8E + 0x24 (0x165 for state 2), state 3 picks the rock phase from slot parity, state 4
 // places the slot without touching the scale, and states 5 and 6 only restart the timer at
 // +0x16. The index is `slot - D_885229B0` (signed division by the 0x194-byte stride).
-
 
 void func_88505038(void *arg0, s32 arg1) {
     unk_D_885229B0 *slot = (unk_D_885229B0 *)arg0;
@@ -404,7 +397,6 @@ void func_88505038(void *arg0, s32 arg1) {
     }
 }
 
-extern f32 D_80088E50[];
 // Bob/sway animation of one slot: unk_00C and unk_018 follow the sine of phase unk_012, the
 // scales unk_020/unk_024 follow phase unk_014; the slot after D_88523009 moves at double
 // amplitude. D_8850D2C2[index] is the per-slot phase step. Same body as Pokemon Stadium 1
@@ -490,7 +482,6 @@ extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 // The embedded object's field layout (alpha at 0x1D, rotation at 0x1E, position at 0x24,
 // scale at 0x30) is S1_unk_D_86002F58_004_000's; //@include/229E0.h
 
-
 void func_885055A0(void) {
     struct SlotModel {
         u8 unk_000[0x1D];
@@ -572,12 +563,11 @@ void func_885057BC(void) {
 }
 
 /* mkdraft:func_885057F4 begin */
-extern void *D_80087200;
+
 // Menu handler for the trade-machine slot list: D_80087200 controller press word bits 0x8000
 // (confirm) and 0x4000 (confirm with reset of the selected slot) move D_8852300A to 1 and play
 // slot sound 3; bits 0x800/0x400 step D_8852300A down/up by one within 0..1. current keeps the
 // pre-step value so the change sound only plays when the selection actually moved.
-
 
 void func_885057F4(void) {
     s32 pressed;
@@ -626,7 +616,7 @@ void func_885057F4(void) {
 /* mkdraft:func_885057F4 end */
 
 extern void func_80048E30(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern s32 D_8800687C;
+
 void func_885059B8(void) {
     s32 i;
     s32 value;
@@ -660,7 +650,6 @@ void func_88505A7C(void) {
 
 /* mkdraft:func_88505B58 begin */
 extern void LabPC_OpenMessageDialog();
-extern void *D_80087200;
 
 
 void func_88505B58(void)
@@ -783,7 +772,6 @@ void func_88505B58(void)
 }
 /* mkdraft:func_88505B58 end */
 
-
 void func_88505E9C(void) {
     (*(s16 *)((u8 *)(&D_885229A8) + (4))) = (s16) ((*(s16 *)((u8 *)(&D_885229A8) + (4))) - 1);
     if ((*(s16 *)((u8 *)(&D_885229A8) + (4))) <= 0) {
@@ -811,7 +799,6 @@ void func_88505E9C(void) {
 extern u8 D_8850D678[];
 
 /* mkdraft:func_88505EDC begin */
-
 
 void func_88505EDC(void)
 {
@@ -856,10 +843,6 @@ void func_88505EDC(void)
 }
 /* mkdraft:func_88505EDC end */
 
-extern Gfx *D_800D0510;
-extern u8 D_80094DB8[];
-extern u8 D_80094E38[];
-extern u8 D_80094F50[];
 extern s32 Envelope_Advance(void *);
 extern void func_8003C6B8(s32);
 // Draws the three-slot menu panel: the prompt strings, each slot's name and "%s %05d" score
@@ -975,11 +958,11 @@ void func_88506018(void) {
     }
 }
 
-extern u8 D_8800ED50;
+
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_880048D4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void (*arg9)(void), void (*arg10)(void), void *arg11, void (*arg12)(void), s32 arg13, s32 arg14, s32 arg15);
 extern u8 D_88000E4C;
-extern s32 D_880068B4;
+
 void func_88506618(void) {
     func_88504828();
     D_885229A0 = Util_Malloc(0x24);
@@ -989,7 +972,7 @@ void func_88506618(void) {
         D_88523009 = 0;
     }
     func_880048D4(0, 3, 0x41, 0x3E, 0, 1, 0xE6, 0xFF, 0xF0, func_88505EDC, func_88506018, &D_88000E4C, func_88504EB8, 0, 0, 0);
-    *(void **)((u8 *)D_885229A0 + 0) = &D_8800ED50;
+    *(void **)((u8 *)D_885229A0 + 0) = (u8 *)&D_8800ED50;
     *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x10) = 0x201;
     *(s16 *)((u8 *)*(void **)((u8 *)D_885229A0 + 0) + 0x12) = 0x8E;
     func_88504EE8();

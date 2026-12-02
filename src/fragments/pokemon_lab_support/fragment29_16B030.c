@@ -3,9 +3,9 @@
 #include "47580.h"
 #include "dp_intro.h"
 #include "44E70.h"
+#include "fragment30_globals.h"
 
 
-extern Gfx *D_800D0510;
 extern s32 Envelope_Advance(void *);
 extern s32 func_8004C8C0();
 extern s32 func_8004C990(s32, s32);
@@ -39,7 +39,6 @@ void func_8800528C(s32 mode) {
     }
 }
 
-extern Gfx D_80094DE0[];
 extern s32 func_8004D1FC(u8 *);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 /* The legacy wrapper forwards an opaque fourth argument that retail ignores. */
@@ -80,13 +79,11 @@ void func_88005714(void *arg0) {
     func_88005390(0, (*(s16 *)((u8 *)(arg0) + (4))), (*(s16 *)((u8 *)(arg0) + (6))), arg0);
 }
 
-extern u8 D_8800EF41;
+
 extern s16 D_8800EF42;
 extern s16 D_8800EF44;
-extern u8 *D_8800ECC0;
-extern u8 *D_8800ECC4;
-extern Gfx D_80094E38[];
-extern Gfx D_80094F50[];
+
+
 extern void func_8004C594(s32, s32);
 extern void *func_8004C874(s32, s32);
 extern void *func_8004C8A0(void *, s32, s32, s32);
@@ -111,7 +108,7 @@ void func_88005740(void) {
     s16 ys[4];
     s32 n;
 
-    func_8004C594(1, D_8800EF41 + 1);
+    func_8004C594(1, *(u8 *)&D_8800EF41 + 1);
     strs[0] = func_8004C874(0x27, 9);
     strs[1] = func_8004C8A0(buf, 0x80, 0x27, 10);
     strs[2] = func_8004C874(0x27, 11);

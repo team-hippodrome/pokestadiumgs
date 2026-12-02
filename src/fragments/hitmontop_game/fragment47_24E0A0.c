@@ -2,7 +2,6 @@
 #include "fragment47.h"
 #include "3A00.h"
 
-
 extern void *func_87C00120(void *, f64, f64, f64);
 void func_86007A80(void *arg0, f64 arg1) {
     f64 t = (2.0 * arg1) / 3.0;
@@ -196,7 +195,6 @@ f64 func_86008224(Fragment47MotionPrefix *first, Fragment47MotionPrefix *second,
 extern f64 func_87C00664(void *);
 extern void *func_87C00308(void *, void *, void *, f64);
 
-
 f64 func_8600853C(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4) {
     f64 result;
     f64 total;
@@ -224,7 +222,6 @@ f64 func_8600853C(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4) {
 
 extern f64 func_87C00664(void *);
 extern void *func_87C00308(void *, void *, void *, f64);
-
 
 f64 func_860086A4(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4, s32 arg5, s32 arg6) {
     f64 result;
@@ -374,7 +371,6 @@ extern void *func_87C00160(u8 *, s32, u8 *);
 // function `extern void func_86008D2C(void *, s32, void *, void *, f64, void *)`
 // while it was still a GLOBAL_ASM stub; that prototype is retyped to this
 // definition. The retype leaves func_86009260's object code unchanged.
-
 
 f64 func_86008D2C(Fragment47MotionPrefix *object, s32 flag, f64 *point, Fragment47SteeringVector *normal, f64 divisor, void *contact) {
     f64 unused0[3]; // FAKE: unreferenced locals pin retail's frame layout; diff score 1060 without all four
@@ -605,7 +601,6 @@ void func_86009934(Fragment47MotionPrefix *object, f64 parameter) {
     func_87C00718((u8 *)object + 0x30, (u8 *)object + 0x30, scale_30);
 }
 
-extern f32 D_80088E50[];
 void func_86009A90(Fragment47CurvePrefix *config, f64 first_angle, f64 second_angle, f64 *destination) {
     f64 projection;
 
@@ -641,7 +636,6 @@ extern float sqrtf(float value);
 // radius^2 - min(point_y^2, horizontal_distance^2). point_y is the f64 at arg0+0x8 and the
 // horizontal distance runs from the center (arg0+0x10, arg0+0x20) to the query point. The
 // sign is the flag at arg0+0x48: nonzero gives +1, zero gives -1.
-
 
 f64 func_86009C98(void *arg0, f64 arg1, f64 arg2) {
     // FAKE: the copy pins the incoming arg1 into $f12; subtracting arg1 directly makes cfe
@@ -682,7 +676,6 @@ f64 func_86009C98(void *arg0, f64 arg1, f64 arg2) {
     return *(f64 *)((u8 *)arg0 + 0x18) + sqrtf((f32)value) * (f32)sign;
 }
 /* mkdraft:func_86009C98 end */
-
 
 void func_86009D7C(void *arg0, f64 arg1, f64 arg2, f64 arg3, s32 arg4) {
     f32 cosine;

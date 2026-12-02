@@ -12,12 +12,12 @@
 #include "3A00.h"
 #include "4EE50.h"
 #include "8470.h"
+#include "controller.h"
 extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
-extern void *D_80087200;
+
 extern void func_8AB00B78(s32);
-
 
 // Quiz debug strings. No retail code references them.
 const char D_8AB11810[] = "Clear ReTest_koumoku[] !!!!!!!!!!!!!\n";
@@ -77,7 +77,6 @@ extern s32 func_80040E80(s32, void *);
 extern s32 TextLabel_DrawCallback(s32, u8 *);
 extern s32 func_8AC00270(s32, u8 *);
 extern s32 func_8AC03D24(s32, u8 *);
-
 
 void *func_8AB05B88(void) {
     s32 temp_v0;
@@ -187,7 +186,6 @@ void *func_8AB05B88(void) {
     return D_8AB167A0;
 }
 
-extern u8 D_80088E50[];
 void func_8AB06270(void *arg0, u16 arg1) {
     f32 *temp;
     f32 scale;
@@ -307,7 +305,7 @@ s32 func_8AB06650(s32 arg0) { s32 result = 2; switch (arg0) { case 0: func_8AB04
 s32 func_8AB066B4(s32 arg0) { s32 result = 3; switch (arg0) { case 0: StageFade_StartFromTransparent(5); break; case 1: if (StageContext_GetFadeMode() == 1) result = 0; break; } return result; }
 
 extern void *D_8AB11D00;
-extern void *D_80087200;
+
 extern void func_8AB00B78(s32);
 s32 func_8AB06718(s32 arg0) {
     s32 result = 4;
@@ -425,7 +423,6 @@ extern void func_8004C594(s32, s32);
 // The return type is int, not s32, to agree with the implicit int prototype the
 // caller func_8AB0699C uses at line 199 of the fragment file.
 
-
 int func_8AB06AE8(s32 arg0) {
     s32 result = 7;
     s32 i;
@@ -524,7 +521,6 @@ s32 func_8AB07128(M2C_UNK);                         /* extern */
 extern u8 *D_8AB1266C;
 extern u8 *D_8AB12670;
 extern u8 *D_8AB12674;
-
 
 s32 func_8AB06D78(s32 arg0) {
     u16 temp_v0;
@@ -625,7 +621,6 @@ s32 func_8AB06D78(s32 arg0) {
 
 /* mkdraft:func_8AB07128 begin */
 extern s16 D_8AB11210[][3];
-
 
 s32 func_8AB07128(s32 arg0) {
     s16 *counter = &D_8AB16A28;
@@ -848,7 +843,6 @@ extern int func_8AB023EC();
 extern void func_80021ED8(s32);
 extern void func_800545B4(s32, s32);
 
-
 s32 func_8AB07A34(s32 arg0) {
     static s16 D_8AB16A32;
     s32 result = 0xE;
@@ -904,7 +898,7 @@ s32 func_8AB07A34(s32 arg0) {
 /* mkdraft:func_8AB07C34 begin */
 s32 func_8AB066B4(s32 arg0);
 u8 func_8005453C(s32);
-extern void *D_80087200;
+
 extern void func_8AB00B78(s32);
 extern void func_80021ED8(s32);
 s32 func_8AB07C34(s32 arg0) {
@@ -977,7 +971,7 @@ s32 func_8AB07DC4(s32 arg0)
 }
 
 /* mkdraft:func_8AB07E6C begin */
-extern void *D_80087200;
+
 extern void func_8AB00B78(s32);
 extern void func_80021ED8(s32);
 
@@ -1016,7 +1010,6 @@ s32 func_8AB07E6C(s32 arg0) {
 /* mkdraft:func_8AB07E6C end */
 
 /* mkdraft:func_8AB07F80 begin */
-
 
 s32 func_8AB07F80(s32 arg0) {
     s16 *D_8AB16A3A_ptr = &D_8AB16A3A;

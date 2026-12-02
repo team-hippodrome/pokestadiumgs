@@ -5,6 +5,7 @@
 #include "audio_cue_dispatch.h"
 #include "4CC20.h"
 #include "641E0.h"
+#include "controller.h"
 
 
 /* Preserve the original named zero word in this file's readonly data. */
@@ -249,7 +250,6 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
 }
 /* mkdraft:func_81305C54 end */
 
-extern Gfx *D_800D0510;
 extern s32 func_816020BC(u8);
 void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
     s32 result;
@@ -455,14 +455,14 @@ void func_8130662C(u8 *grid) {
     }
 }
 
-extern u8 D_800CE060[];
+
 void func_81306780(u8 *arg0) {
     u16 flags;
     u8 *entry;
 
     // D_800CE060 holds four 0x28-byte ControllerState records; +0xC is buttonsRepeat.
     //@include/controller.h
-    entry = D_800CE060 + *(u8 *)(arg0 + 0x89) * 0x28;
+    entry = (u8 *)D_800CE060 + *(u8 *)(arg0 + 0x89) * 0x28;
     flags = *(u16 *)(entry + 0xC);
     // FAKE: the first two tests reread entry + 0xC instead of flags; diff score 600 without it.
     if (*(u16 *)(entry + 0xC) & 0x8000) {

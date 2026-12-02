@@ -406,7 +406,7 @@ extern void func_8AC007FC(void);
 extern s32 func_80044144(s32);
 extern void func_8AF00130(s32);
 extern void func_8AC06D70(void *, u32, u32, s32);
-extern void *D_8AF263C0;
+
 
 s32 func_8AF1000C(void) {
     s16 result;
@@ -510,8 +510,6 @@ void func_8AF102AC(s16 x, s16 y, u8 *image) { \
 
 struct B4410State;
 extern s32 func_8004410C(struct B4410State *, s32);
-extern Gfx *D_800D0510;
-extern Gfx D_80094E38[];
 
 void func_8AF1043C(void) {
     s32 i;
@@ -1599,13 +1597,6 @@ extern s32 func_8AC06630(s16, void *);
 extern void func_8AC0619C(void *, u16);
 extern void func_8AC06220(void *, u16);
 extern void func_8AC063AC(void *, u16);
-struct MenuInputState {
-    u8 header[6];
-    u16 held;
-    u16 pressed;
-    u16 unknown;
-    u16 repeat;
-};
 
 s32 func_8AF133C0(void) {
     s16 result;

@@ -2,6 +2,7 @@
 #include "fragment14.h"
 #include "71E10.h"
 #include "C180.h"
+#include "controller.h"
 
 // The record the owner's entry pointer at 0x940 leads to; bit 31 of its word at 0x40 is a flag.
 // The owner's selected entry: a byte per slot at 0x900 and the record at 0x940.
@@ -522,7 +523,7 @@ s32 func_81303A38(void *arg0) {
     return *(u16 *)((u8 *)entry + 0x38) < func_8160A9F0();
 }
 
-extern u8 D_800CE060[];
+
 extern void func_81311B98(s32, u8 *, s32, s32);
 extern void func_81311C18(s32);
 extern void func_8160B6E4(void *);
@@ -530,7 +531,7 @@ extern s32 func_8160A8DC(u8 *);
 extern s32 func_8160A920(u8 *);
 void func_81303A88(unk_func_81303648 *arg0) {
     s32 last;
-    u8 *input = D_800CE060 + arg0->slots[0].unk_00A * 40;
+    u8 *input = (u8 *)D_800CE060 + arg0->slots[0].unk_00A * 40;
     u16 held = *(u16 *)(input + 0xC);
 
     func_81311B98((s32)arg0->unk_4DA0->unk_00074, D_81311D84, -1, -1);

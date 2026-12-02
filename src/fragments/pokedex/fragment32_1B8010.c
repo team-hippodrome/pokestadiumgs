@@ -8,7 +8,6 @@
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "4CC20.h"
 
-
 s32 func_88306D00(u16 *arg0, u16 *arg1) {
     struct { u8 pad[3]; u8 first; u32 unused; } result;
     s32 normalized = (*arg0 >= 0xFE) ? 0xC9 : *arg0;
@@ -133,9 +132,7 @@ void func_8830700C(void) {
     }
 }
 /* mkdraft:func_88307294 begin */
-extern Gfx *D_800D0510;
-extern f32 D_80088E50[];
-extern f32 D_80087E50[];
+
 extern u8 *D_88308EA4;
 
 // Draws four copies of the texture at D_88308EA4 on a circle of radius 12
@@ -145,7 +142,6 @@ extern u8 *D_88308EA4;
 // indexed by (u16)angle >> 4; the texture's first two u16s are its width and
 // height, which centre each rectangle on its point of the circle.
 //@src/340C0.c
-
 
 void func_88307294(void) {
     s16 angle;
@@ -169,7 +165,6 @@ void func_88307294(void) {
 }
 /* mkdraft:func_88307294 end */
 
-extern Gfx *D_800D0510;
 extern u8 *D_88308EA8;
 extern u8 *D_88308EAC;
 void func_88307468(void) {
@@ -180,7 +175,6 @@ void func_88307468(void) {
 }
 
 /* mkdraft:func_883074E4 begin */
-
 
 void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3) {
     u16 sp40;
@@ -200,7 +194,6 @@ void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3) {
 
 /* mkdraft:func_8830765C begin */
 
-
 void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
     GfxRect_DrawTextured(arg2, arg3, (s16)((F32TextureSize *)arg0)->width, (s16)(arg4 - ((F32TextureSize *)arg1)->height),
                          -0x10, -0x10, 0x400, 0x400, 0);
@@ -217,7 +210,6 @@ void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
 
 /* mkdraft:func_8830780C begin */
 extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-
 
 void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
     unk_func_8830780C_pos var_v1;

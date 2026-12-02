@@ -467,7 +467,7 @@ void func_8AF14648(void) {
     *(u16 *)((u8 *)D_8AF32E14 + 2) = (u16) (*(u16 *)((u8 *)D_8AF32E14 + 2) | 1);
 }
 
-extern void *D_8AF263C0;
+
 void func_8AC0619C(u8 *, u16);
 void func_8AC06220(u8 *, u16);
 void func_8AC0686C(u8 *, s16);

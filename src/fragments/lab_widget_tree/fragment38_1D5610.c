@@ -17,6 +17,7 @@
 #include "C180.h"
 #include "audio_cue_dispatch.h"
 #include "dp_intro.h"
+#include "fragment30_globals.h"
 
 u8 *fragment38_main(void) {
     return D_88904190 + 0x6C;
@@ -94,7 +95,6 @@ void func_8890055C(void) {
     *(s16 *)(D_88904190 + 0x13E) = (s16)(u32)((f32)func_80001FF0() / 2);
 }
 
-
 void func_88900638(void) {
     *(s32 *)(D_88904190 + 0x120) = 0;
     if ((func_88902B70(*(u8 **)(D_88904190 + 0x68)) != 4) &&
@@ -119,11 +119,8 @@ void func_8890077C(void) {
     Input_SetRepeatController(D_80087200);
 }
 
-
 extern void func_88002720(s16 *,u16,void *);
 extern void func_88004990(u8, s32);
-
-
 
 void LabPC_HandleChoiceInput(void) {
     LabPCTextList *list = (LabPCTextList *)(D_88904190 + 8);
@@ -215,7 +212,7 @@ typedef struct LabPCChoiceDialog LabPCChoiceDialog;
 extern void func_889034DC(LabPCChoiceDialog *);
 extern u8 func_88004804(s32,s32,s16,s16,s32,s32,u8,u8,u8,
                          s32 *,s32 *,s32 *,s32 *,u8,u8);
-extern u8 D_8800ED50[];
+
 
 void LabPC_OpenChoiceWindow(s32 mode) {
     u8 slot;
@@ -240,7 +237,7 @@ void LabPC_OpenChoiceWindow(s32 mode) {
         (s32)(D_88904190 + 8), 0, x, y, style, 1,
         *(u8 *)(D_88904190 + 297), *(u8 *)(D_88904190 + 298), *(u8 *)(D_88904190 + 299),
         (s32 *)LabPC_HandleChoiceInput, (s32 *)func_88900ADC, (s32 *)func_8890077C, (s32 *)func_88900754, 1, 2);
-    *(u8 **)(D_88904190 + 4) = D_8800ED50 + slot * 76;
+    *(u8 **)(D_88904190 + 4) = (u8 *)D_8800ED50 + slot * 76;
     *(u8 *)(D_88904190 + 300) = 3;
 }
 
@@ -250,7 +247,7 @@ void func_88900C54(void) {
 
 extern u8 D_889041A0;
 
-extern u8 D_88006020[];
+
 
 void LabPC_HandleMovePaneInput(void) {
     LabPCControllerMovePane *pane = (LabPCControllerMovePane *)(D_88904190 + 72);
@@ -299,7 +296,7 @@ void func_88900DB4(void) {
         *(u8 *)(D_88904190 + 0x12A),
         *(u8 *)(D_88904190 + 0x12B),
         (s32 *)LabPC_HandleMovePaneInput, (s32 *)func_88900D8C, (s32 *)func_88900C54, (s32 *)&D_88000E4C, 1, 1);
-    *(u8 **)(D_88904190 + 0x48) = D_8800ED50 + result * 0x4C;
+    *(u8 **)(D_88904190 + 0x48) = (u8 *)D_8800ED50 + result * 0x4C;
     *(s16 *)(*(u8 **)(D_88904190 + 0x48) + 0x10) = 0xBE;
     *(s16 *)(*(u8 **)(D_88904190 + 0x48) + 0x12) = 0xC5;
     *(u8 *)(D_88904190 + 0x12C) = 3;
@@ -315,9 +312,7 @@ void func_88900EE4(void) {
     ((void (*)(void))(u32)*(u32 *)(D_88904190 + 0x130))();
 }
 
-
 extern void func_80060F68(s8 *, s8 *);
-
 
 extern u8 func_880032C4(void);
 
@@ -327,18 +322,9 @@ extern void func_800225C4(s32);
 
 extern void func_88902BE0(u8 *, u8);
 
-
-
 extern s32 func_8003F2C4(void *, void *, s32);
 
-
-
-
 extern void func_80042F94(void *, void *);
-
-
-
-
 
 void func_88900F54(void) {
     enum { ready_status = 1 };
@@ -534,15 +520,11 @@ void func_88900F54(void) {
     }
 }
 
-extern Gfx *D_800D0510;
-extern u8 *D_8800ECC4;
-extern u8 *D_8800ECC0;
-extern u8 *D_8800ECC8;
-extern u8 *D_8800687C;
-extern u8 D_80094E38[];
-extern u8 D_80094E00[];
-extern u8 D_80094F50[];
-extern f32 D_80087E50[];
+
+
+
+
+
 extern s32 func_80043678(u8 *);
 extern void func_800088DC(void);
 extern void func_88002C2C(s32, s32, s32);
@@ -557,7 +539,6 @@ extern void func_880015F4(s16, s16, s32, s32, s32, s32, s32, s32);
 #define GW(a, b) { Gfx *g_ = D_800D0510++; ((u32 *)g_)[0] = (a); ((u32 *)g_)[1] = (b); }
 #define PX(d) ((s16)(*(s8 *)(D_88904190 + 0x12D) + (d)))
 #define PY(d) ((s16)(*(s8 *)(D_88904190 + 0x12E) + (d)))
-
 
 void func_88901A24(void) {
     u32 i;
@@ -799,7 +780,7 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
         *(s32 *)(D_88904190 + 328) = 71;
         *(s32 *)(D_88904190 + 332) = 72;
     }
-    *(u8 **)(D_88904190 + 0) = D_8800ED50 + func_88004804(
+    *(u8 **)(D_88904190 + 0) = (u8 *)D_8800ED50 + func_88004804(
         0, 3, (s16)(*(s8 *)(D_88904190 + 301) + 159),
         (s16)(*(s8 *)(D_88904190 + 302) + 146), 0, 2,
         *(u8 *)(D_88904190 + 297), *(u8 *)(D_88904190 + 298), *(u8 *)(D_88904190 + 299),

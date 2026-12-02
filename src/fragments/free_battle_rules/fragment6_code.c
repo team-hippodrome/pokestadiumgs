@@ -16,6 +16,7 @@
 #include "audio_cue_dispatch.h"
 #include "fragments/battle_setup_ui_support/fragment18.h"
 #include "fragments/menu_widget_library/fragment11.h"
+#include "controller.h"
 
 
 // The 0x28-byte table at 0x831038E0. The bytes from +0x1F on are the
@@ -78,10 +79,10 @@ void func_831000FC(void *arg0) {
 }
 
 /* mkdraft:func_831001A8 begin */
-extern void *D_80087200;
-extern void *D_80087204;
-extern void *D_80087208;
-extern void *D_8008720C;
+
+
+
+
 
 #ifndef M2C_FIELD /* mkdraft: m2c --valid-syntax helpers */
 #define M2C_UNK s32
@@ -611,8 +612,6 @@ void Fragment6_DrawSelectionControls(void *definition, u8 *state, u8 *origin) {
     WidgetResources_DrawSelection((s32)definition, (s32)state, (s32)origin);
 }
 
-extern Gfx *D_800D0510;
-extern Gfx D_80094DB8[];
 extern u8 D_83103208[], D_83103228[];
 void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) {
     s32 selected;

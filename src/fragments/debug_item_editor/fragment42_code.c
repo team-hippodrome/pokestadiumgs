@@ -12,6 +12,7 @@
 #include "585D0.h"
 #include "3280.h"
 #include "4CC20.h"
+#include "fragment30_globals.h"
 
 
 extern u8 *D_88A01C64;
@@ -73,7 +74,6 @@ M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_800498C4();                            /* extern */
 M2C_UNK func_800499EC();                            /* extern */
-extern M2C_UNK D_800D0510;
 extern u8 *D_88A01C64;
 extern M2C_UNK D_88D00940;
 extern M2C_UNK D_88D0094C;
@@ -163,15 +163,15 @@ void func_88D004C8(void) {
 extern u8 func_8005D92C(s32);
 extern s32 func_80055948(s32);
 extern void func_88A00D0C(s32);
-extern s8 D_88006868[];
-extern u8 D_8800686D[];
+
+
 void func_88D005CC(void) {
     s32 pool = mem_pool_try_init(0x14000, 0);
     func_80057908(0);
-    D_88006868[0] = 0;
-    *(s16 *)(D_88006868 + 2) = func_8005DA1C(D_88006868[0]);
-    D_88006868[4] = func_8005D92C(D_88006868[0]);
-    func_8005DC48(D_88006868[0], D_8800686D);
+    D_88006868 = 0;
+    *(s16 *)(&D_88006868 + 2) = func_8005DA1C(D_88006868);
+    *(&D_88006868 + 4) = func_8005D92C(D_88006868);
+    func_8005DC48(D_88006868, D_8800686D);
     func_8005A014(0);
     func_8005A034(0);
     func_80055948(3);
@@ -179,7 +179,7 @@ void func_88D005CC(void) {
 }
 
 extern s32 func_80047588(s32 arg0, s32 arg1);
-extern s32 D_8800687C;
+
 extern void func_80047610(void);
 extern void func_8004C398(void);
 s32 fragment42_main(s32 arg0, s32 arg1) {

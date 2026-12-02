@@ -30,12 +30,12 @@ void func_8003CBD4(void) {
 }
 
 void GeoRender_SetRenderMode(void) {
-    s32 mode = D_800949A4[D_801261A0][((SceneMaterialState *)D_801263A8)->unknown24];
+    s32 mode = D_800949A4[D_801261A0][D_801263A8->unknown24];
     D_801261A8 = 1;
     gDPPipeSync(D_800D0510++);
-    ((SceneMaterialState *)D_801263A8)->fogColor.rgba = 0;
+    D_801263A8->fogColor.rgba = 0;
     gDPSetColor(D_800D0510++, G_SETFOGCOLOR, D_80094910->unk_20);
-    if ((D_801261A4 & 1) && D_801261A0 == 1 && (((SceneMaterialState *)D_801263A8)->unknown24 == 6 || ((SceneMaterialState *)D_801263A8)->unknown24 == 8)) {
+    if ((D_801261A4 & 1) && D_801261A0 == 1 && (D_801263A8->unknown24 == 6 || D_801263A8->unknown24 == 8)) {
         mode = 0x107A58;
     }
     if (D_80094910->unk_1D != 0) {
@@ -49,21 +49,21 @@ s32 func_8003CD58(s32 arg0) { s32 var_v1; if ((arg0 != 0) && (arg0 != 5) && (arg
 
 void GeoRender_ApplyMaterialState(void) {
     S1_Color_RGBA8_u32 color;
-    color.rgba = ((SceneMaterialState *)D_801263A8)->primitiveColor.rgba;
-    ((SceneMaterialState *)D_801263A8)->unknown18 = NULL;
-    ((SceneMaterialState *)D_801263A8)->unknown1C = NULL;
-    ((SceneMaterialState *)D_801263A8)->unknown0C = NULL;
-    ((SceneMaterialState *)D_801263A8)->unknown27 = 0;
+    color.rgba = D_801263A8->primitiveColor.rgba;
+    D_801263A8->unknown18 = NULL;
+    D_801263A8->unknown1C = NULL;
+    D_801263A8->unknown0C = NULL;
+    D_801263A8->unknown27 = 0;
     D_801261A8 = 1;
     gDPPipeSync(D_800D0510++);
-    gDPSetPrimColor(D_800D0510++, 0, ((SceneMaterialState *)D_801263A8)->primitiveLevel, color.r, color.g, color.b, color.a);
+    gDPSetPrimColor(D_800D0510++, 0, D_801263A8->primitiveLevel, color.r, color.g, color.b, color.a);
     gDPSetTextureLUT(D_800D0510++, G_TT_NONE);
-    if (func_8003CD58(((SceneMaterialState *)D_801263A8)->combineMode) != 0) {
+    if (func_8003CD58(D_801263A8->combineMode) != 0) {
         gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_OFF);
     } else {
         gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     }
-    func_8003CB3C(D_800D0510++, ((SceneMaterialState *)D_801263A8)->combineMode, ((SceneMaterialState *)D_801263A8)->primitiveLevel);
+    func_8003CB3C(D_800D0510++, D_801263A8->combineMode, D_801263A8->primitiveLevel);
     gSPSetGeometryMode(D_800D0510++, G_SHADE | G_CULL_BACK | G_SHADING_SMOOTH);
     gSPClearGeometryMode(D_800D0510++, G_FOG | G_TEXTURE_GEN | G_TEXTURE_GEN_LINEAR);
     gSPLookAt(D_800D0510++, (u32)((S1_unk_D_86002F34_00C *)D_80094908)->unk_60.lookat & 0x1FFFFFFF);
@@ -73,49 +73,49 @@ void GeoRender_ApplyMaterialState(void) {
 }
 
 void GeoRender_SetFogColor(SceneMaterialParameters *node) {
-    if (node->fogColor.rgba != ((SceneMaterialState *)D_801263A8)->fogColor.rgba) {
+    if (node->fogColor.rgba != D_801263A8->fogColor.rgba) {
         func_8003CBD4();
         gDPSetColor(D_800D0510++, G_SETFOGCOLOR, node->fogColor.rgba);
-        gDPSetRenderMode(D_800D0510++, D_800949A4[D_801261A0][((SceneMaterialState *)D_801263A8)->unknown24], 0xC4000000);
-        ((SceneMaterialState *)D_801263A8)->fogColor.rgba = node->fogColor.rgba;
+        gDPSetRenderMode(D_800D0510++, D_800949A4[D_801261A0][D_801263A8->unknown24], 0xC4000000);
+        D_801263A8->fogColor.rgba = node->fogColor.rgba;
     }
 }
 
 void GeoRender_RestoreRenderMode(s32 arg0) {
-    if (((SceneMaterialState *)D_801263A8)->fogColor.rgba & 0xFF) {
+    if (D_801263A8->fogColor.rgba & 0xFF) {
         GeoRender_SetRenderMode();
     }
 }
 
 void GeoRender_SetPrimitiveColor(ScenePrimitiveColor *node) {
-    if (node->color.rgba != ((SceneMaterialState *)D_801263A8)->primitiveColor.rgba ||
-        node->level != ((SceneMaterialState *)D_801263A8)->primitiveLevel) {
+    if (node->color.rgba != D_801263A8->primitiveColor.rgba ||
+        node->level != D_801263A8->primitiveLevel) {
         func_8003CBD4();
         gDPSetPrimColor(D_800D0510++, 0, node->level, node->color.r, node->color.g,
                        node->color.b, node->color.a);
-        ((SceneMaterialState *)D_801263A8)->primitiveColor.rgba = node->color.rgba;
-        ((SceneMaterialState *)D_801263A8)->primitiveLevel = node->level;
+        D_801263A8->primitiveColor.rgba = node->color.rgba;
+        D_801263A8->primitiveLevel = node->level;
     }
 }
 
 void func_8003D188(u8 *arg0) {
-    if (((SceneMaterialState *)D_801263A8)->combineMode != arg0[0]) {
+    if (D_801263A8->combineMode != arg0[0]) {
         func_8003CBD4();
         func_8003CB3C(D_800D0510++, arg0[0], arg0[1]);
-        ((SceneMaterialState *)D_801263A8)->combineMode = arg0[0];
+        D_801263A8->combineMode = arg0[0];
     }
 }
 
-void func_8003D1F8(s32 arg0) { if (func_8003CD58(((SceneMaterialState *)D_801263A8)->combineMode) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } ((SceneMaterialState *)D_801263A8)->unknown18 = 0; ((SceneMaterialState *)D_801263A8)->unknown1C = 0; ((SceneMaterialState *)D_801263A8)->unknown20 = 0; }
+void func_8003D1F8(s32 arg0) { if (func_8003CD58(D_801263A8->combineMode) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } D_801263A8->unknown18 = NULL; D_801263A8->unknown1C = NULL; D_801263A8->unknown20 = NULL; }
 
 void GeoRender_BindTexture(SceneMaterialParameters *node) {
     SceneBoundTexture *texture;
     s32 imageSize;
-    if (func_8003CD58(((SceneMaterialState *)D_801263A8)->combineMode)) {
+    if (func_8003CD58(D_801263A8->combineMode)) {
         gSPTexture(D_800D0510++, 0xFFFF, 0xFFFF, 0, G_TX_RENDERTILE, G_ON);
     }
     if (node->texture != NULL && node->displayList != NULL) {
-        if (node->texture != ((SceneMaterialState *)D_801263A8)->unknown18 || node->displayList != ((SceneMaterialState *)D_801263A8)->unknown20) {
+        if (node->texture != D_801263A8->unknown18 || node->displayList != D_801263A8->unknown20) {
             texture = node->texture;
             if (node->material != NULL) {
                 gSPDisplayList(D_800D0510++, ((SceneBoundPalette *)node->material)->displayList);
@@ -140,15 +140,15 @@ void GeoRender_BindTexture(SceneMaterialParameters *node) {
             }
             gSPDisplayList(D_800D0510++, node->displayList);
         }
-        ((SceneMaterialState *)D_801263A8)->unknown18 = node->texture;
-        ((SceneMaterialState *)D_801263A8)->unknown1C = node->material;
-        ((SceneMaterialState *)D_801263A8)->unknown20 = node->displayList;
+        D_801263A8->unknown18 = node->texture;
+        D_801263A8->unknown1C = node->material;
+        D_801263A8->unknown20 = node->displayList;
     }
 }
 
 void GeoRender_EnableTextureGeneration(SceneMaterialParameters *node) {
     void *texture;
-    if (((SceneMaterialState *)D_801263A8)->unknown27 == 0) {
+    if (D_801263A8->unknown27 == 0) {
         texture = D_1000000;
         switch (node->textureVariant) {
         case 1:
@@ -163,7 +163,7 @@ void GeoRender_EnableTextureGeneration(SceneMaterialParameters *node) {
         gSPSetGeometryMode(D_800D0510++, G_TEXTURE_GEN);
         gSPClearGeometryMode(D_800D0510++, G_TEXTURE_GEN_LINEAR);
         gDPSetCombineMode(D_800D0510++, G_CC_MODULATEIDECALA, G_CC_PASS2);
-        ((SceneMaterialState *)D_801263A8)->unknown27 = 1;
+        D_801263A8->unknown27 = 1;
     }
 }
 
@@ -171,14 +171,14 @@ void GeoRender_SelectMaterialSlot(s16 slot) {
     if (slot == D_801263AC) {
         return;
     }
-    ((SceneMaterialState *)D_801263A8)->unknown08 = D_800D0510;
+    D_801263A8->unknown08 = D_800D0510;
     gSPBranchList(D_800D0510++, NULL);
     D_801263AC = slot;
     D_801263A8 = &D_801261C8[D_801263AC];
-    if (((SceneMaterialState *)D_801263A8)->unknown04 == NULL) {
-        ((SceneMaterialState *)D_801263A8)->unknown04 = D_800D0510;
-    } else if (((SceneMaterialState *)D_801263A8)->unknown08 != NULL) {
-        gSPBranchList((Gfx *)((SceneMaterialState *)D_801263A8)->unknown08, D_800D0510);
+    if (D_801263A8->unknown04 == NULL) {
+        D_801263A8->unknown04 = D_800D0510;
+    } else if (D_801263A8->unknown08 != NULL) {
+        gSPBranchList((Gfx *)D_801263A8->unknown08, D_800D0510);
     }
 }
 
@@ -193,7 +193,7 @@ void func_8003D7B8(s16 arg0) {
 s16 func_8003D808(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;
-    if (D_801261B1 < 0xFF) {
+    if (D_801261B0.level < 0xFF) {
         switch (value) {
         case 1: result = 5; break;
         case 2: result = 7; break;
@@ -209,10 +209,10 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
         func_8003D7B8(format);
         GeoRender_SelectMaterialSlot(func_8003D808(format));
         D_801261A8 = 0;
-        if (((SceneMaterialState *)D_801263A8)->unknown00 == 0) {
+        if (D_801263A8->unknown00 == 0) {
             GeoRender_SetRenderMode();
             GeoRender_ApplyMaterialState();
-            ((SceneMaterialState *)D_801263A8)->unknown00 = 1;
+            D_801263A8->unknown00 = 1;
         }
         if (D_801261B0.fogColor.rgba & 0xFF) {
             GeoRender_SetFogColor((&D_801261B0));
@@ -222,7 +222,7 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
         if (D_801261B0.textureVariant != 0) {
             GeoRender_EnableTextureGeneration((&D_801261B0));
         } else {
-            if (((SceneMaterialState *)D_801263A8)->unknown27 == 1) {
+            if (D_801263A8->unknown27 == 1) {
                 GeoRender_ApplyMaterialState();
             }
             if (func_8003CD58(D_801261B0.mode)) {
@@ -233,15 +233,15 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
             GeoRender_SetPrimitiveColor((ScenePrimitiveColor *)(&D_801261B0));
             func_8003D188((u8 *)(&D_801261B0));
         }
-        if (matrix != ((SceneMaterialState *)D_801263A8)->unknown0C) {
-            ((SceneMaterialState *)D_801263A8)->unknown0C = matrix;
+        if (matrix != D_801263A8->unknown0C) {
+            D_801263A8->unknown0C = matrix;
             gSPMatrix(D_800D0510++, (u32)matrix & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         }
     }
 }
 
 void func_8003DA20(s32 arg0, s32 arg1) {
-    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B1 > 0) {
+    if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) {
         if (arg0 != 0) {
             if ((u32)arg0 >= 0x81000000U && (u32)arg0 < 0x90000000U) {
                 Gfx *command = D_800D0510++;
