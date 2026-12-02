@@ -6103,7 +6103,6 @@ extern u8 D_82800000[];
 extern u8 D_87F0FB30[];
 extern s32 D_880068AC;
 
-extern s8 D_8800EF40;
 extern s16 D_8800EF58;
 extern u8 D_88A01B80[];
 extern u8 fragment10_ROM_START[];
