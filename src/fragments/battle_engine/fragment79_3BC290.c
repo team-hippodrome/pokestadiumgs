@@ -715,55 +715,51 @@ extern s32 func_800630C0(u8);
 void func_8414E2A8(u8 *arg0, u8 arg1, s32 arg2) {
     u8 other_index;
     u32 record_index;
-    u8 *base;
+    u32 base;
     u8 *opponent;
 
     other_index = 1 - arg1;
     record_index = arg1;
     func_84154B64(record_index);
     opponent = func_84154B64(other_index);
-    base = arg0 + 4;
+    base = (u32)arg0 + 4;
     if ((u32)other_index == arg0[5]) {
-        // FAKE: this (u8 *)(u32) round trip puts the pointer in the first ADDU source
-        // slot; with plain arg0 + record_index * 2 the function scores 10.
-        if (((unk_D_84195200 *)opponent)->unk_28 < *(u16 *)((u8 *)(u32)arg0 + record_index * 2 + 0xE)) {
+        if (((unk_D_84195200 *)opponent)->unk_28 < ((u16 *)(arg0 + 0xE))[record_index]) {
             return;
         }
     }
     if (opponent[0x19] & 0x10) {
         return;
     }
-    // FAKE: the (u8 *)(u32) round trips on base below put the pointer in the first
-    // ADDU source slot; as plain base[...] accesses the function scores 165.
-    if (func_800630C0(*(u8 *)((u8 *)(u32)base + record_index + 2))) {
+    if (func_800630C0(*(u8 *)((u8 *)base + record_index + 2))) {
         if (func_84149424() < 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)[1], 4)) {
-                if (*(u8 *)((u8 *)(u32)base + other_index + 6) * *(u16 *)((u8 *)(u32)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)(u32)base + record_index + 6) * *(u16 *)((u8 *)(u32)base + record_index * 2 + 0xA)) {
-                    base[1] = record_index;
-                    *(u8 *)((u8 *)(u32)base + other_index + 2) = 0x44;
-                    *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+                if (*(u8 *)((u8 *)base + other_index + 6) * *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
+                    *(u8 *)((u8 *)base + record_index + 6) * *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
+                    ((u8 *)base)[1] = record_index;
+                    *(u8 *)((u8 *)base + other_index + 2) = 0x44;
+                    *(u8 *)((u8 *)base + other_index + 8) = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)(u32)base + other_index + 2) == 0x44) {
-            base[1] = record_index;
-            *(u8 *)((u8 *)(u32)base + other_index + 2) = 0xF3;
-            *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0x44) {
+            ((u8 *)base)[1] = record_index;
+            *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
+            *(u8 *)((u8 *)base + other_index + 8) = 0;
         }
     } else {
         if (func_84149424() >= 0x80 || arg2 != 0 || (arg0[1] & 2)) {
             if (func_84156618(other_index, func_84154B30(other_index)[1], 8)) {
-                if (*(u8 *)((u8 *)(u32)base + other_index + 6) * *(u16 *)((u8 *)(u32)base + other_index * 2 + 0xA) <
-                    *(u8 *)((u8 *)(u32)base + record_index + 6) * *(u16 *)((u8 *)(u32)base + record_index * 2 + 0xA)) {
-                    base[1] = record_index;
-                    *(u8 *)((u8 *)(u32)base + other_index + 2) = 0xF3;
-                    *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+                if (*(u8 *)((u8 *)base + other_index + 6) * *(u16 *)((u8 *)base + other_index * 2 + 0xA) <
+                    *(u8 *)((u8 *)base + record_index + 6) * *(u16 *)((u8 *)base + record_index * 2 + 0xA)) {
+                    ((u8 *)base)[1] = record_index;
+                    *(u8 *)((u8 *)base + other_index + 2) = 0xF3;
+                    *(u8 *)((u8 *)base + other_index + 8) = 0;
                 }
             }
-        } else if (*(u8 *)((u8 *)(u32)base + other_index + 2) == 0xF3) {
-            base[1] = record_index;
-            *(u8 *)((u8 *)(u32)base + other_index + 2) = 0x44;
-            *(u8 *)((u8 *)(u32)base + other_index + 8) = 0;
+        } else if (*(u8 *)((u8 *)base + other_index + 2) == 0xF3) {
+            ((u8 *)base)[1] = record_index;
+            *(u8 *)((u8 *)base + other_index + 2) = 0x44;
+            *(u8 *)((u8 *)base + other_index + 8) = 0;
         }
     }
 }
