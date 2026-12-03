@@ -252,14 +252,14 @@ extern s32 func_80054410(s32);
 extern u8 func_8005453C(s32);
 extern u8 func_8005431C(void);
 void func_8FA00AC8(void) {
-    s32 pad; // FAKE
+    s32 k2 = 2;
     u8 b5C[16];
     u8 b4C[16]; // FAKE size
     s32 i;
 
     D_8FA02014 = D_8FA01D30[0];
     func_800498C4();
-    func_800496A4(2, 0);
+    func_800496A4(k2, 0);
     func_8004972C(255, 255, 255, 255);
     // "モデル %dK" in EUC-JP (asm-processor no longer runs on this file to convert it).
     func_800495BC(30, 190, "\xA5\xE2\xA5\xC7\xA5\xEB %dK", (u32)(*(s32 *)(D_8FA02014 + 0x2C) + 0x3FF) >> 10);
