@@ -31,9 +31,9 @@ loop:
 }
 void func_841035DC(s16 arg0) {
     s32 i = 0;
-    u8 *ptr = D_84182A60[arg0][0];
+    u8 *ptr = D_84182A5C[arg0].resources;
 
-    while (*ptr != 131) { // list terminator
+    while (*ptr != MOVE_ANIM_RESOURCE_LIST_END) {
         D_8418D240[i] = *ptr++;
         i++;
     }

@@ -46,17 +46,19 @@ u8 func_80073600(u8 arg0) {
 void func_80073600_padding(void) {}
 
 
-// FAKE: the `& 0xFF` chains below are u8-to-u8 masks that uopt folds away, so none
-// of them change the emitted instructions; each one only reserves expression-temp
-// slots, and the number of slots before a statement decides which of t6..t9 the
-// surrounding loads and results get. Retail's build shows the same four-register
-// rotation, so the masks are reproduced to place each temp on retail's register.
-// Removing all of them scores 49 differing instructions of 124; per group (differ
-// score with that group alone reverted): the three `| 1` stores 47, the 0xDC store
-// 26, the twelve double-glyph loads 16, the lowercase `& 0xFFu` 56.
+typedef struct SortKeyChar {
+    /* 0x0 */ u8 base;
+    /* 0x1 */ u8 accent : 7;
+    /* 0x1 */ u8 lower : 1;
+} SortKeyChar; /* size = 0x2 */
 
+extern SortKeyChar D_800A0068;
+extern SortKeyChar D_800A006C;
+extern SortKeyChar D_800A0070;
+extern SortKeyChar D_800A0074;
+extern SortKeyChar D_800A0078;
 
-s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2)
+s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2)
 {
   s32 i = 0;
   s8 value = arg0[0];
@@ -64,10 +66,9 @@ s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2)
   {
     if ((value >= 0x61) && (value < 0x7B))
     {
-      arg1[i * 2] = value - 0x20;
-      // FAKE: one masked-away slot; reverting this line alone scores 56.
-      arg1[(i * 2) + 1] = (arg1[(i * 2) + 1] & 0xFF01) & 0xFFu;
-      arg1[(i * 2) + 1] |= 1;
+      arg1[i].base = value - 0x20;
+      arg1[i].accent = 0;
+      arg1[i].lower = 1;
       i++;
     }
     else
@@ -75,122 +76,97 @@ s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2)
       switch (value)
       {
         case 0xE4:
-          // FAKE: one masked-away slot. Reverting the three `| 1` stores of cases
-          // 0xE4, 0xF6 and 0xFC to plain `|= 1` scores 47.
-          arg1[(i * 2) + 1] = (arg1[(i * 2) + 1] & 0xFF) | 1;
-
+          arg1[i].lower = 1;
         case 0xC4:
-          arg1[i * 2] = 0x41;
-          arg1[(i * 2) + 1] = (arg1[(i * 2) + 1] & 0xFF01) | 0xA;
+          arg1[i].base = 0x41;
+          arg1[i].accent = 5;
           i++;
           break;
 
         case 0xF6:
-          // FAKE: one masked-away slot, as in case 0xE4.
-          arg1[(i * 2) + 1] = (arg1[(i * 2) + 1] & 0xFF) | 1;
-
+          arg1[i].lower = 1;
         case 0xD6:
-          arg1[i * 2] = 0x4F;
-          arg1[(i * 2) + 1] = (arg1[(i * 2) + 1] & 0xFF01) | 0xA;
+          arg1[i].base = 0x4F;
+          arg1[i].accent = 5;
           i++;
           break;
 
         case 0xFC:
-          // FAKE: one masked-away slot, as in case 0xE4.
-          arg1[(i * 2) + 1] = (arg1[(i * 2) + 1] & 0xFF) | 1;
-
+          arg1[i].lower = 1;
         case 0xDC:
-          arg1[i * 2] = 0x55;
-          // FAKE: three masked-away slots; reverting them scores 26. Their count is
-          // what puts the first double-glyph load of case 0xDF on retail's t9.
-          arg1[(i * 2) + 1] = ((arg1[(i * 2) + 1] & 0xFF01) | 0xA) & 0xFF & 0xFF & 0xFF;
+          arg1[i].base = 0x55;
+          arg1[i].accent = 5;
           i++;
           break;
-          // FAKE: unreachable (after the break) but kept because uopt allocates its
-          // temp slot before the following cases; without it the score is 2.
-          return i;
 
         case 0xDF:
-          // FAKE: two masked-away slots per store. Each store then advances the temp
-          // pool by three, which is why the four stores read t9,t8,t7,t6 instead of
-          // counting upwards. Reverting the twelve double-glyph stores of cases 0xDF,
-          // 0xBC and 0xBD scores 16.
-          arg1[i * 2] = D_800A0078[0] & 0xFF & 0xFF;
-          arg1[(i * 2) + 1] = D_800A0078[1] & 0xFF & 0xFF;
-          arg1[(i * 2) + 2] = D_800A0078[0] & 0xFF & 0xFF;
-          arg1[(i * 2) + 3] = D_800A0078[1] & 0xFF & 0xFF;
+          arg1[i] = D_800A0078;
+          arg1[i + 1] = D_800A0078;
           i += 2;
           break;
 
         case 0xBC:
-          arg1[i * 2] = D_800A0068[0] & 0xFF & 0xFF;
-          arg1[(i * 2) + 1] = D_800A0068[1] & 0xFF & 0xFF;
-          arg1[(i * 2) + 2] = D_800A006C[0] & 0xFF & 0xFF;
-          arg1[(i * 2) + 3] = D_800A006C[1] & 0xFF & 0xFF;
+          arg1[i] = D_800A0068;
+          arg1[i + 1] = D_800A006C;
           i += 2;
           break;
 
         case 0xBD:
-          arg1[i * 2] = D_800A0070[0] & 0xFF & 0xFF;
-          arg1[(i * 2) + 1] = D_800A0070[1] & 0xFF & 0xFF;
-          arg1[(i * 2) + 2] = D_800A0074[0] & 0xFF & 0xFF;
-          arg1[(i * 2) + 3] = D_800A0074[1] & 0xFF & 0xFF;
+          arg1[i] = D_800A0070;
+          arg1[i + 1] = D_800A0074;
           i += 2;
           break;
 
         default:
-          arg1[i * 2] = value;
+          arg1[i].base = value;
           i++;
           break;
-
       }
-
     }
     value = arg0[1];
     arg0++;
   }
-
 }
 
-s32 func_80073638(u8 *arg0, u8 *arg1, s32 arg2);
+s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2);
 
 s32 func_80073828(s8 *str1, s8 *str2) {
     s32 i;
-    u8 buf1[0x100];
-    u8 buf2[0x100];
+    SortKeyChar buf1[0x80];
+    SortKeyChar buf2[0x80];
 
-    _bzero(buf1, 0x100);
+    _bzero(buf1, sizeof(buf1));
     func_80073638(str1, buf1, 0x80);
-    _bzero(buf2, 0x100);
+    _bzero(buf2, sizeof(buf2));
     func_80073638(str2, buf2, 0x80);
 
-    for (i = 0; i < 0x80 && buf1[i * 2] != 0; i++) {
-        if (buf2[i * 2] < buf1[i * 2]) {
+    for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
+        if (buf2[i].base < buf1[i].base) {
             return 1;
         }
-        if (buf1[i * 2] < buf2[i * 2]) {
+        if (buf1[i].base < buf2[i].base) {
             return -1;
         }
     }
 
-    if (buf2[i * 2] != 0) {
+    if (buf2[i].base != 0) {
         return 1;
     }
 
-    for (i = 0; i < 0x80 && buf1[i * 2] != 0; i++) {
-        if ((s32)((u32)buf2[i * 2 + 1] >> 1) < (s32)((u32)buf1[i * 2 + 1] >> 1)) {
+    for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
+        if (buf2[i].accent < buf1[i].accent) {
             return 1;
         }
-        if ((s32)((u32)buf1[i * 2 + 1] >> 1) < (s32)((u32)buf2[i * 2 + 1] >> 1)) {
+        if (buf1[i].accent < buf2[i].accent) {
             return -1;
         }
     }
 
-    for (i = 0; i < 0x80 && buf1[i * 2] != 0; i++) {
-        if ((buf2[i * 2 + 1] & 1) < (buf1[i * 2 + 1] & 1)) {
+    for (i = 0; i < 0x80 && buf1[i].base != 0; i++) {
+        if (buf2[i].lower < buf1[i].lower) {
             return 1;
         }
-        if ((buf1[i * 2 + 1] & 1) < (buf2[i * 2 + 1] & 1)) {
+        if (buf1[i].lower < buf2[i].lower) {
             return -1;
         }
     }
@@ -210,7 +186,7 @@ s8 *func_800739EC(u8 *arg0, s8 *arg1) {
     u8 c;
     u8 d;
     s32 t;
-    s32 base;
+    u8 base;
 
     if (arg1 == NULL) {
         arg1 = &D_8012B410;
@@ -237,23 +213,8 @@ s8 *func_800739EC(u8 *arg0, s8 *arg1) {
             } else {
                 base = 0xB1;
             }
-            // FAKE: no-code use of t that ends its live range before the base
-            // constants are materialized; uopt then colours base t0 (0x71/0xB1
-            // into t0) instead of reusing t's v0. Without this block the two
-            // base constants land in v0 (2 instructions differ).
-            if (t) {
-            }
-
-            t = base;
-            t += (c - 1) / 2;
-            *p = t;
-            // FAKE: second no-code use of t; it makes the t = base assignment
-            // above a real definition instead of folding it into the store, so
-            // the sum stays in t's v0 (addu v0,t0,t8 / sb v0). Without this
-            // block the sum is a fresh temp (addu t9,t0,t8 / sb t9, 2
-            // instructions differ).
-            if (t) {
-            }
+            c = base + (c - 1) / 2;
+            *p = c;
             p[1] = d;
 
             p += 2;

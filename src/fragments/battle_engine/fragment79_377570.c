@@ -7,7 +7,7 @@
 // One entry per script command: handler and command length in bytes.
 
 void func_84107CE0(void) {
-    D_84190170 = 0;
+    D_84190170 = NULL;
 }
 
 void func_84107CEC(void) {
@@ -26,7 +26,7 @@ void func_84107D24(void) {
 }
 
 void func_84107D4C(void) {
-    u8 *ptr = (u8 *)(u32)D_84190170;
+    u8 *ptr = D_84190170;
     (*(void (**)(s32, s32))(ptr + 4))(*(s32 *)(ptr + 8), *(s32 *)(ptr + 0xC));
     D_84190170 += 0x10;
 }
@@ -45,7 +45,7 @@ void func_84107D90(void) {
     index = 0;
     D_84190170 += 4;
     while (TRUE) {
-        cmd = *(u8 *)(u32)D_84190170;
+        cmd = *D_84190170;
         if (cmd == 10) {
             if (index == D_8416A210) {
                 break;
@@ -68,7 +68,7 @@ void func_84107E20(void) {
 
     D_84190170 += 4;
     while (TRUE) {
-        cmd = *(u8 *)(u32)D_84190170;
+        cmd = *D_84190170;
         if (cmd == 3) {
             break;
         }
@@ -85,11 +85,11 @@ void func_84107E70(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u8 *)((u8 *)(u32)source + 0);
@@ -105,11 +105,11 @@ void func_84107F18(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u8 *)((u8 *)(u32)source + 0);
@@ -125,11 +125,11 @@ void func_84107FC4(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u8 *)((u8 *)(u32)source + 0);
@@ -144,11 +144,11 @@ void func_84108060(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u32 *)((u8 *)(u32)source + 0);
@@ -163,11 +163,11 @@ void func_841080F8(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u32 *)((u8 *)(u32)source + 0);
@@ -182,11 +182,11 @@ void func_84108190(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u32 *)((u8 *)(u32)source + 0);
@@ -201,11 +201,11 @@ void func_84108228(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u16 *)((u8 *)(u32)source + 0);
@@ -220,11 +220,11 @@ void func_841082C0(void) {
     u8 *ptr;
     u32 source;
 
-    ptr = (u8 *)(u32)D_84190170;
+    ptr = D_84190170;
     source = func_80003240(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
-        D_84190170 = 0;
+        D_84190170 = NULL;
     } else {
         *(s32 *)((u8 *)(u32)D_84190174 + 0) = source;
         *(u8 *)((u8 *)(u32)D_84190174 + 4) = *(u16 *)((u8 *)(u32)source + 0);
@@ -320,18 +320,18 @@ void func_84108654(u16 arg0, u16 arg1) {
         void (*callback)(void);
         s32 unk_04;
     } unk_D_8416A218;
-    s32 temp_s0;
+    u8 *temp_s0;
     u8 *var_p;
 
     D_84190170 = D_84182154[arg0];
     D_8416A214 = arg1;
     temp_s0 = D_84190170;
     var_p = (u8 *)D_8416A218;
-    if (temp_s0 != 0) {
+    if (temp_s0 != NULL) {
         do {
-            ((unk_D_8416A218 *)var_p)[*(u8 *)temp_s0].callback();
+            ((unk_D_8416A218 *)var_p)[*temp_s0].callback();
             temp_s0 = D_84190170;
-        } while (temp_s0 != 0);
+        } while (temp_s0 != NULL);
     }
 }
 s32 D_8416A210 = 0;

@@ -662,7 +662,6 @@ void func_80028ECC(void) {
                 default:
                     if (D_800D1B80[0][1] != D_800D1B80[1][1] && D_800D1B80[0][1] != D_800D1B80[1][2]
                         && D_800D1B80[0][2] != D_800D1B80[1][1] && D_800D1B80[0][2] != D_800D1B80[1][2]) {
-                        if (D_800D1B88[0] == 0) {} // FAKE
                         if ((func_800194A0() & 3) != 0) {
                             func_80028CA8(D_80091CF8);
                         } else {
@@ -765,7 +764,6 @@ void func_80028ECC(void) {
     }
     max0 = D_800D1B88[0]->unk28;
     if (max0 == 0) {} // FAKE
-    if (D_800D1B88[0] == 0) {} // FAKE
     if (max0 == 0) {} // FAKE
     if (sp1D == 0) {} // FAKE
     hp0 = D_800D1B88[0]->unk26;
@@ -858,7 +856,6 @@ void func_80028ECC(void) {
             if (D_800D1B88[0] == 0) {} // FAKE
             break;
     }
-    if (D_800D1B78[0] == 0) {} // FAKE
 end:
     if (D_800D2652 != 0 && ((u8 *)D_800D1B70)[0x9C4] == 1 && D_80091AB8 == 0) {
         func_80031530(200);
@@ -1252,37 +1249,28 @@ void func_8002B1CC(void) {
         func_800314D4(0x3117);
         return;
     }
-    index = D_80090B94;
-    if ((index < 0xA) || (index >= 0x10)) {
+    if ((D_80090B94 < 0xA) || (D_80090B94 >= 0x10)) {
         if (D_80090B98 == 0xA) {
             func_800314D4(0x310C);
             func_80031530(6);
-            index = D_80090B94;
         } else if (D_80090B98 == 0xB) {
             func_800314D4(0x3116);
             func_80031530(6);
-            index = D_80090B94;
         }
-        if (index == 0x10) {
+        if (D_80090B94 == 0x10) {
             func_800314D4(0x3115);
             return;
         }
-        if (index == 0x11) {
+        if (D_80090B94 == 0x11) {
             func_800314D4(0x3114);
             return;
         }
     }
-    // FAKE: empty block; it ends the outer if's basic block. Without it the tail
-    // D_80090B98 load is `lui a1; lw a1,(a1)` instead of `lui v0; lw a1,(v0)`; diff score 10.
-    if (1) {
-    }
     sel = D_80090B98;
-    if ((sel == 0xB) && ((index < 0xA) || (index >= 0x10))) {
+    if ((D_80090B98 == 0xB) && ((D_80090B94 < 0xA) || (D_80090B94 >= 0x10))) {
         sel = 0xA;
     }
-    // FAKE: ^ 0 is a no-op. Without it IDO keeps index in a2 rather than v1 for the rest of
-    // the tail; diff score 95.
-    index = func_800265B0(index ^ 0, sel);
+    index = func_800265B0(D_80090B94, sel);
     if (index < 0) {
         index = 0;
     }
@@ -2910,11 +2898,17 @@ void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                 percent = 0x64;
             }
             ret = func_80062D20(arg1);
-            if ((ret != 0x1D) && (ret != 0x2C) && (ret != 0x4D) && (ret != 0x68) && (ret != 0x9A)) {
-                D_80091A3C = 0;
-            } else {
-                if (0) { } // FAKE: no-op block; IDO only hoists the D_80091A4C/0xA setup below when this block is non-empty
-                D_80091A3C = 1;
+            switch (ret) {
+                case 0x1D:
+                case 0x2C:
+                case 0x4D:
+                case 0x68:
+                case 0x9A:
+                    D_80091A3C = 1;
+                    break;
+                default:
+                    D_80091A3C = 0;
+                    break;
             }
             if (D_80091A3C != 0) {
                 if (D_80091A4C == 0) {

@@ -243,17 +243,11 @@ void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
   f32 ny;
   f32 nz;
   f32 len;
-  int zero; /* FAKE: always 0; comparing len against this int reproduces
-               retail's zero materialization (a literal 0 compare compiles
-               to different bytes; the Stadium 1 donor spells it (s32)len > 0) */
   s16 i1;
   s16 i2;
-  u16 triangleCountCopy; /* FAKE: never read; using the chained assignment's
-                            value keeps triangleCount's u16 field unfused
-                            (lhu + sh + lh readback through its stack slot) */
   f32 scale;
   f32 y2;
-  s32 pad0[5]; /* FAKE: frame pad; sizes the array region below the
+  s32 pad0[7]; /* FAKE: frame pad; sizes the array region below the
                   float locals so their spill slots sit where retail puts them */
   s16 triangleCount;
   s16 *indices;
@@ -266,7 +260,7 @@ void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
   VertexNormalCounter *counter;
   s32 pad[1]; /* FAKE: frame pad below the pointer locals */
   s16 *remap;
-  triangleCountCopy = (triangleCount = segment->triangleCount);
+  triangleCount = segment->triangleCount;
   vertexCount = segment->vertexCount;
   indices = (s16 *) Memmap_GetSegmentVaddr(segment->indexSegment);
   remap = (s16 *) Memmap_GetSegmentVaddr(segment->remapSegment);
@@ -304,8 +298,7 @@ void func_8006E2F8(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
     nz = ((x1 - x0) * (y2 - y1)) - ((y1 - y0) * (x2 - x1));
     scale = nx;
     len = sqrtf(((scale * scale) + (ny * ny)) + (nz * nz));
-    zero = 0;
-    if (len > zero)
+    if (len > 0.0f)
     {
       scale = 120.0f / len;
       nx *= scale;

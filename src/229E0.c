@@ -42,12 +42,7 @@ void func_80021ED8(s32 arg0) {
         case 0x55:
             break;
         default:
-            // FAKE: wrapper block; as a bare assignment diff score 175, because IDO then merges
-            // the store into the 0x55 compare's branch delay slot instead of branching to it.
-            if (1) {
-                D_80090BAC = 3;
-            }
-            break;
+            D_80090BAC = 3;
         }
         if (arg0 == 0x51) {
             D_800901A8 = 0;
@@ -99,9 +94,7 @@ void func_80021ED8(s32 arg0) {
                 } else {
                     D_800901A8 = 0;
                 }
-                // FAKE: the (u32) conversion orders the argument registers; without it
-                // diff score 340 (D_80090B94 is an s32 global).
-                index = func_800265B0((u32) D_80090B94, blend);
+                index = func_800265B0(D_80090B94, blend);
                 if (index < 0) {
                     index = 0;
                 }

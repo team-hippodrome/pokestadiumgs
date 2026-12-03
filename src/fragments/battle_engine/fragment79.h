@@ -5,12 +5,6 @@
 #include "geo.h"
 #include "color_adjustment.h"
 
-typedef struct Func8410056CParticleS8 {
-    u8 pad[0x98];
-    s8 active;
-    u8 tail[3];
-} Func8410056CParticleS8;
-
 typedef struct {
     u8 pad_00[1];
     u8 mode;
@@ -2741,15 +2735,23 @@ typedef struct unk_3ADCA0 {
 } unk_3ADCA0; // size = 0x28
 
 /* Battle effect/particle node used across fragment79_36F8B0.c and fragment79_375530.c (size = 0xA0). */
-typedef struct unk_36F8B0 {
-    /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ u8 *unk_04;
+/*
+ * Particle record. func_84100134 allocates PARTICLE_COUNT of them in one pool
+ * (D_8418C950, still declared as a byte pointer); func_84100260 claims a free one
+ * (inUse == 0) round-robin from D_8418C954 and resets it with func_84100174, and
+ * func_84100350 unlinks and frees it. func_841029DC updates every record in use
+ * according to unk_7C.
+ */
+//@src/fragments/battle_engine/fragment79_36F8B0.c
+typedef struct Particle {
+    /* 0x00 */ u8 *prev; // func_84100350 links prev->next = next and next->prev = prev
+    /* 0x04 */ u8 *next;
     /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ u8 *unk_0C;
+    /* 0x0C */ u8 *unk_0C; // freed with func_84104818 by func_841003AC
     /* 0x10 */ u8 *unk_10;
-    /* 0x14 */ u32 unk_14;
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
+    /* 0x14 */ u32 unk_14; // flags; func_84100054/func_84100030/func_84100074 test and set bits
+    /* 0x18 */ f32 unk_18; // func_84100174 sets 1.0f
+    /* 0x1C */ f32 unk_1C; // func_84100174 sets 1.0f
     /* 0x20 */ Vec3f unk_20;
     /* 0x2C */ f32 unk_2C;
     /* 0x30 */ f32 unk_30;
@@ -2773,9 +2775,94 @@ typedef struct unk_36F8B0 {
     /* 0x70 */ s16 unk_70;
     /* 0x72 */ s16 unk_72;
     /* 0x74 */ s16 unk_74;
-    /* 0x76 */ u8 unk_76[0x22];
-    /* 0x98 */ s8 unk_98;
-    /* 0x99 */ u8 unk_99[0x7];
-} unk_36F8B0; // size = 0xA0
+    /* 0x76 */ u8 unk_76[6];
+    /* 0x7C */ u8 unk_7C; // update mode switched on by func_841029DC; 2 routes frames to Audio_SetChannelGroupCounts
+    /* 0x7D */ u8 unk_7D;
+    /* 0x7E */ u8 unk_7E;
+    /* 0x7F */ u8 unk_7F; // animation frame index used by func_84100688; 0xFF tested by func_8410009C
+    /* 0x80 */ u8 unk_80;
+    /* 0x81 */ u8 unk_81;
+    /* 0x82 */ u8 unk_82;
+    /* 0x83 */ u8 unk_83[6]; // func_84100174 sets 0xFF
+    /* 0x89 */ u8 unk_89;
+    /* 0x8A */ u8 unk_8A;
+    /* 0x8B */ u8 unk_8B[5]; // func_84100174 sets 0xFF; animation frames write 0x8B-0x8E
+    /* 0x90 */ u8 unk_90;
+    /* 0x91 */ u8 unk_91;
+    /* 0x92 */ u8 unk_92; // func_84100174 sets, func_84100094 clears, func_8410009C tests
+    /* 0x93 */ u8 unk_93[2];
+    /* 0x95 */ u8 unk_95;
+    /* 0x96 */ u8 unk_96[2];
+    /* 0x98 */ s8 inUse; // set by func_84100260 when claimed, cleared by func_84100350
+    /* 0x99 */ u8 unk_99[3];
+} Particle; // size = 0x9C
+
+#define PARTICLE_COUNT 300
+
+/*
+ * Move animation words. func_841052AC reads one 16-bit word per animation and
+ * func_841051D8 decodes it:
+ *   word & MOVE_ANIM_WORD_LIST: run the zero-terminated word list
+ *       D_84182A30[word - MOVE_ANIM_WORD_LIST] (func_84105250).
+ *   word & MOVE_ANIM_WORD_INDIRECT (mode 0 only): replace the word with
+ *       D_84182A18[word - MOVE_ANIM_WORD_INDIRECT].mode0Word.
+ *   word < MOVE_ANIM_WORD_EFFECT: run script D_84182154[word] (func_84108654).
+ *   otherwise: start effect word - MOVE_ANIM_WORD_EFFECT (func_8410922C), or
+ *       word - (MOVE_ANIM_WORD_EFFECT | MOVE_ANIM_WORD_EFFECT_PERSIST) with
+ *       D_841901AC set, which stops func_84109460(0) from clearing the slots.
+ */
+#define MOVE_ANIM_WORD_EFFECT_PERSIST 0x1000
+#define MOVE_ANIM_WORD_EFFECT 0x2000
+#define MOVE_ANIM_WORD_INDIRECT 0x4000
+#define MOVE_ANIM_WORD_LIST 0x8000
+
+// Ends each resource list that MoveAnimRecord.resources points to (func_841035DC).
+#define MOVE_ANIM_RESOURCE_LIST_END 131
+
+/*
+ * One record per animation ID, 304 in all: IDs 0-251 are move IDs (moves.h),
+ * IDs 252-303 are animations queued by func_8410890C (for example 252-254,
+ * 256, 284-287 and 300-301 from fragment79_380A00.c and fragment79_377F80.c).
+ */
+//@src/fragments/battle_engine/fragment79_3749B0.c
+typedef struct MoveAnimRecord {
+    /* 0x00 */ u16 animWord;      // read by func_841052AC modes 0 and 1 and by func_8410545C
+    /* 0x02 */ u16 mode2Word;     // read by func_841052AC mode 2
+    /* 0x04 */ u8 *resources;     // resource IDs ended by MOVE_ANIM_RESOURCE_LIST_END
+} MoveAnimRecord; // size = 0x8
+
+#define MOVE_ANIM_RECORD_COUNT 304
+
+// Target of an animWord with MOVE_ANIM_WORD_INDIRECT set.
+typedef struct MoveAnimIndirectWords {
+    /* 0x00 */ u16 mode0Word; // used by func_841052AC mode 0
+    /* 0x02 */ u16 mode1Word; // used by func_841052AC mode 1
+} MoveAnimIndirectWords; // size = 0x4
+
+// Effect callbacks, indexed by effect number. func_8410922C calls the start
+// callback once and puts the update and draw callbacks in one of 8 slots
+// (D_841901C0, D_841901E0). func_841092B8 runs the updates and frees a slot
+// when its update returns nonzero; func_8410933C runs the draws.
+typedef void (*MoveAnimEffectStart)(s32 effect);
+typedef s32 (*MoveAnimEffectUpdate)(void);
+typedef void (*MoveAnimEffectDraw)(void);
+
+#define MOVE_ANIM_EFFECT_COUNT 30
+#define MOVE_ANIM_EFFECT_SLOT_COUNT 8
+
+// Move animation scripts: byte streams of commands, each starting with an opcode
+// byte that indexes the command table D_8416A218 (handler and command size).
+// func_84108654 runs script D_84182154[n] through the cursor D_84190170 until a
+// handler sets the cursor to NULL.
+extern u8 *D_84182154[];
+extern u8 *D_84190170;
+extern MoveAnimIndirectWords D_84182A18[6];
+extern u16 *D_84182A30[11];
+extern MoveAnimRecord D_84182A5C[MOVE_ANIM_RECORD_COUNT];
+extern MoveAnimEffectStart D_84183700[MOVE_ANIM_EFFECT_COUNT];
+extern MoveAnimEffectUpdate D_84183778[MOVE_ANIM_EFFECT_COUNT];
+extern MoveAnimEffectDraw D_841837F0[MOVE_ANIM_EFFECT_COUNT];
+extern MoveAnimEffectUpdate D_841901C0[MOVE_ANIM_EFFECT_SLOT_COUNT];
+extern MoveAnimEffectDraw D_841901E0[MOVE_ANIM_EFFECT_SLOT_COUNT];
 
 #endif // _FRAGMENT79_H_
