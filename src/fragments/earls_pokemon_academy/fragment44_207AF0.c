@@ -512,7 +512,7 @@ extern void *D_8AF37074, *D_8AF37078;
 
 void func_8AF1A764(void) {
     s32 i;
-    s32 pad; // FAKE: unused; reserves the stack slot that puts the er-slot handles at 0x38-0x44.
+    s32 k8 = 8;
     s32 page;
     s16 visible;
     s32 ers0;
@@ -521,7 +521,7 @@ void func_8AF1A764(void) {
     s32 ers3;
     u8 *p;
 
-    func_8004C4B0(8);
+    func_8004C4B0(k8);
     func_8004C4B0(0xA);
     func_8004C4B0(9);
     func_8004C4B0(0xB);
