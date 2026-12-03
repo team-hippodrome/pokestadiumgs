@@ -2741,7 +2741,8 @@ typedef struct unk_3ADCA0 {
  * (inUse == 0) round-robin from D_8418C954 and resets it with func_84100174, and
  * func_84100350 unlinks and frees it. func_841029DC updates every record in use
  * according to unk_7C.
- *///@src/fragments/battle_engine/fragment79_36F8B0.c
+ */
+//@src/fragments/battle_engine/fragment79_36F8B0.c
 typedef struct Particle {
     /* 0x00 */ u8 *prev; // func_84100350 links prev->next = next and next->prev = prev
     /* 0x04 */ u8 *next;
@@ -2822,7 +2823,8 @@ typedef struct Particle {
  * One record per animation ID, 304 in all: IDs 0-251 are move IDs (moves.h),
  * IDs 252-303 are animations queued by func_8410890C (for example 252-254,
  * 256, 284-287 and 300-301 from fragment79_380A00.c and fragment79_377F80.c).
- *///@src/fragments/battle_engine/fragment79_3749B0.c
+ */
+//@src/fragments/battle_engine/fragment79_3749B0.c
 typedef struct MoveAnimRecord {
     /* 0x00 */ u16 animWord;      // read by func_841052AC modes 0 and 1 and by func_8410545C
     /* 0x02 */ u16 mode2Word;     // read by func_841052AC mode 2
