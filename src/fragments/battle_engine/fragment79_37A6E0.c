@@ -1124,10 +1124,10 @@ extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 void func_8410E8E4(u8 *arg0, u8 *arg1) {
     f32 sp44;
     f32 sp40;
-    f32 zf; // FAKE: 4th Vec3f argument kept in a named local; diff score 20 when inlined into the call
+    f32 zf;
     f32 sp38;
     s16 sp36;
-    s16 sp34; // FAKE: the s16 assignment truncates func_8411E1D4's product in place; diff score 368 with an s32 local
+    s16 sp34;
 
     func_84120BB4(arg0, arg1);
     ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 80.0f;
