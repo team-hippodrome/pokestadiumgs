@@ -84,8 +84,7 @@ void func_800101D8(s32 arg0) {
     s32 i;
 
     for (i = 0; i < gAudioContext.numNotes; i++) {
-        // FAKE: same note-address form as func_800102BC.
-        u8 *note = (u8 *)(i * 0x100 + (u32)gAudioContext.notes);
+        u8 *note = gAudioContext.notes + i * 0x100;
 
         if (note[0x33] == arg0) {
             if ((note[0x34] == 0) && (note[0x30] != 0)) {
@@ -105,9 +104,7 @@ void func_800102BC(s32 arg0) {
     s32 i;
 
     for (i = 0; i < gAudioContext.numNotes; i++) {
-        // FAKE: integer addition through a struct member; the plain
-        // &notes[i] form swaps the addu operands (diff score 10).
-        u8 *note = (u8 *)(i * 0x100 + (u32)gAudioContext.notes);
+        u8 *note = gAudioContext.notes + i * 0x100;
         u8 *playbackState = note + 0x30;
 
         if (playbackState[3] == arg0) {
