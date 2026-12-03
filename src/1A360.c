@@ -242,8 +242,7 @@ void func_80019DE4(void) {
     u32 i;
 
     for (i = 0; i < gAudioContext.numNotes; i++) {
-        // FAKE: integer add of the array pointer; diff score 10 with (u8 *)notes + i * 0x100.
-        note = (unk_func_80019DE4_note *)(i * 0x100 + (u32)((unk_func_80019DE4_note *)gAudioContext.notes));
+        note = (unk_func_80019DE4_note *)(gAudioContext.notes + i * 0x100);
         playbackState = (unk_func_80019DE4_pb *)&note->unk_30;
         if (playbackState->unk_14 != (unk_func_80019DE4_layer *)-1) {
             if ((u32)playbackState->unk_14 < 0x7FFFFFFF) {
