@@ -4,12 +4,17 @@
 #include "global.h"
 
 
-typedef struct {
-    u8 threadAndStack[0x9CC];
-    u16 *frameBuf;
-    u16 width;
-    u16 height;
-} CrashScreenView;
+typedef struct CrashScreen {
+    /* 0x000 */ OSThread thread;
+    /* 0x1B0 */ u8 stack[0x800];
+    /* 0x9B0 */ OSMesgQueue queue;
+    /* 0x9C8 */ OSMesg mesg;
+    /* 0x9CC */ u16 *frameBuf;
+    /* 0x9D0 */ u16 width;
+    /* 0x9D2 */ u16 height;
+} CrashScreen; // size = 0x9D4
+
+extern CrashScreen D_800D05B0;
 
 
 /* Function prototypes */
@@ -22,7 +27,7 @@ void crash_screen_print_fpcsr(u32 fpcsr);
 void crash_screen_draw(OSThread* faultedThread);
 OSThread* crash_screen_get_faulted_thread(void);
 void crash_screen_thread_entry(void *arg0);
-void func_80009EB4(s32 arg0, s32 arg1, s32 arg2);
+void func_80009EB4(u16 *frameBuf, u16 width, u16 height);
 void crash_screen_init(void);
 void crash_screen_printf_with_bg(s16 x, s16 y, const char* fmt, ...);
 
