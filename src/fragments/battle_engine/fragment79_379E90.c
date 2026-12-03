@@ -10,8 +10,10 @@ void func_8410A600(void) {
 
 extern void func_8411DBF4(s32);
 extern void func_84111868(s32, u8 *, u8 *);
-extern void func_8411F694(s32, u8 *, u8 *);
-extern void func_8411F340(u32, u32);
+// Defined void in fragment79_38EBD0.c; retail callers here treat it as returning int
+// (as if implicitly declared), which keeps the D_84190420 loads in place.
+extern s32 func_8411F340(u32, u32);
+extern s32 func_8411F340(u32, u32);
 void func_8410A608(void) {
     D_84190410 = 0;
     D_84190411 = 0;
@@ -57,8 +59,6 @@ void func_8410A6A4(void) {
         if (D_84190411 != 0) {
             func_8411F340(D_84190420, D_84190418);
         }
-        // FAKE: empty repeated test of D_84190420; diff score 80 without it.
-        if (D_84190420 && D_84190420 && D_84190420) {}
         if (D_84190411 != 0) {
             func_8410580C(2, D_84190428, 0);
         }
