@@ -230,12 +230,12 @@ void func_8414D008(void *state, u8 side, u8 move) {
 void func_8414D198(void *state, u8 side) {
     u8 move;
     u8 weather;
-    s32 pad; // FAKE: unreferenced; grows the frame from 0x20 to 0x28 and places the byte copy of move at 0x27 instead
-             // of 0x1E; diff score 154 without it.
+    s32 effect;
 
     move = *((u8 *)state + side + 6);
     if (move != 0) {
-        switch (func_80062D20(move)) {
+        effect = func_80062D20(move);
+        switch (effect) {
         case 0:
         case 2:
         case 4:
