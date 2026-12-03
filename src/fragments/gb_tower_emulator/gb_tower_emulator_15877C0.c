@@ -92,6 +92,10 @@ extern GbEmuContext* D_8152EA30;
 extern u8* D_8152EA48[2]; // access overlay images
 extern u16 D_81510B64[]; // cartridge version colors
 extern u8 D_8152FC7B;
+extern u8 D_81510464[]; // boot logo tiles
+extern u8 D_8152FC89;
+extern s32 D_8152EA60;
+void func_815099E0(GbEmuContext* emu);
 void func_815090B8(u16* fb, s32 index);
 s32 func_815091B0(s32 index);
 typedef struct {
@@ -760,7 +764,76 @@ s32 func_81503AD8(s32 screen_base, s32 framebuffer) {
     return redraw;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81503C28.s")
+void func_81503C28(GbEmuContext* emu) {
+    s32 i;
+    s32 var_a0;
+
+    bzero(emu->unk_0000, 0x208);
+    bzero(emu->unk_0208, 0x40);
+    bzero(emu->unk_0248, 0x40);
+    bzero(emu->unk_0388, 0x400);
+    bzero(emu->unk_0790, 0x4000);
+    bzero(emu->unk_54A8, 0x80);
+    bzero(emu->unk_5528, 0x10);
+    bzero(emu->unk_5538, 0x40);
+    bzero(emu->unk_5578, 0x40);
+    bzero(emu->unk_57B8, 0x200);
+    bzero(emu->unk_59B8, 0x200);
+    bzero(emu->unk_55B8, 0x200);
+    bzero(emu->unk_53C0, 0x6000);
+
+    for (i = 0; i < 0x200; i++) {
+        emu->unk_57B8[i] = 0xFE;
+        emu->unk_59B8[i] = 0xFF;
+    }
+
+    for (i = 0; i < 0x400; i++) {
+        emu->unk_0388[i] = 0xFF;
+    }
+
+    var_a0 = 0;
+    for (i = 0x10; i < 0x1A0; i += 2) {
+        emu->unk_0790[i] = D_81510464[var_a0];
+        var_a0++;
+    }
+
+    var_a0 = 1;
+    for (i = 0x1904; i < 0x1910; i++) {
+        emu->unk_0790[i] = var_a0;
+        emu->unk_0790[i + 32] = var_a0 + 0xC;
+        var_a0 += 1;
+    }
+    emu->unk_0790[i] = 0x19;
+
+    for (i = 1; i < 0x1A; i++) {
+        emu->unk_0388[i] = 0;
+    }
+
+    for (i = 0x190; i < 0x193; i++) {
+        emu->unk_0388[i] = 0;
+    }
+
+    emu->unk_53A8 = 0x25800;
+    emu->unk_5408 = 0;
+    emu->unk_5409 = 0;
+    emu->unk_53FA = 0x140;
+    if (D_8152FC89 != 0) {
+        emu->unk_540A = 0x30;
+        emu->unk_53FC = 0x7C;
+    } else {
+        emu->unk_540A = 0x2C;
+        emu->unk_53FC = 0x60;
+    }
+    emu->unk_5491 = 2;
+    emu->unk_539C = 0;
+    emu->unk_549A = 1;
+    emu->unk_53A0 = 0x8000;
+    emu->unk_53A4 = 0x20000;
+    emu->unk_5D7C = 2;
+    emu->unk_5D7A = (D_8152EA60 + 0x80000) / 0x4000;
+
+    func_815099E0(emu);
+}
 
 void func_81503E60(void) {
     bzero(D_8152E950->img_p, 0x2D000);

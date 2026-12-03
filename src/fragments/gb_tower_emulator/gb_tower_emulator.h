@@ -7,14 +7,40 @@
 // libultra osGbpak* calls, and the handwritten core (gb_tower_emulator_core) keeps a
 // pointer to it in $gp. Stadium 1's equivalent is unk_D_8122B2C0 (different layout).
 typedef struct GbEmuContext {
-    /* 0x0000 */ u8 unk_0000[0x53FC];
+    /* 0x0000 */ u8 unk_0000[0x208];
+    /* 0x0208 */ u8 unk_0208[0x40];
+    /* 0x0248 */ u8 unk_0248[0x40];
+    /* 0x0288 */ u8 unk_0288[0x100];
+    /* 0x0388 */ u8 unk_0388[0x400];
+    /* 0x0788 */ u8 unk_0788[0x8];
+    /* 0x0790 */ u8 unk_0790[0x4000];
+    /* 0x4790 */ u8 unk_4790[0xC0C];
+    /* 0x539C */ s32 unk_539C;
+    /* 0x53A0 */ s32 unk_53A0;
+    /* 0x53A4 */ s32 unk_53A4;
+    /* 0x53A8 */ s32 unk_53A8;
+    /* 0x53AC */ u8 unk_53AC[0x14];
+    /* 0x53C0 */ u8* unk_53C0;
+    /* 0x53C4 */ u8 unk_53C4[0x36];
+    /* 0x53FA */ u16 unk_53FA;
     /* 0x53FC */ u16 unk_53FC;
-    /* 0x53FE */ u8 unk_53FE[0x93];
+    /* 0x53FE */ u8 unk_53FE[0xA];
+    /* 0x5408 */ u8 unk_5408;
+    /* 0x5409 */ u8 unk_5409;
+    /* 0x540A */ u8 unk_540A;
+    /* 0x540B */ u8 unk_540B[0x86];
     /* 0x5491 */ u8 unk_5491;
-    /* 0x5492 */ u8 unk_5492[0x526];
-    /* 0x59B8 */ u8 unk_59B8[0x100]; // per 256-byte page of cartridge RAM; nonzero entries set to 2 once written back
-    /* 0x5AB8 */ u8 unk_5AB8;
-    /* 0x5AB9 */ u8 unk_5AB9[0x12B];
+    /* 0x5492 */ u8 unk_5492[0x8];
+    /* 0x549A */ u8 unk_549A;
+    /* 0x549B */ u8 unk_549B[0xD];
+    /* 0x54A8 */ u8 unk_54A8[0x80];
+    /* 0x5528 */ u8 unk_5528[0x10];
+    /* 0x5538 */ u8 unk_5538[0x40];
+    /* 0x5578 */ u8 unk_5578[0x40];
+    /* 0x55B8 */ u8 unk_55B8[0x200];
+    /* 0x57B8 */ u8 unk_57B8[0x200];
+    /* 0x59B8 */ u8 unk_59B8[0x200]; // per 256-byte page of cartridge RAM; nonzero entries set to 2 once written back
+    /* 0x5BB8 */ u8 unk_5BB8[0x2C];
     /* 0x5BE4 */ OSGbpakId cartridgeId; // cartridge header read at startup; later reads must match it
     /* 0x5C34 */ OSGbpakId gbpakId; // cartridge header read before each transfer
     /* 0x5C84 */ OSPfs pfs;
@@ -41,6 +67,9 @@ typedef struct GbEmuContext {
     /* 0x5D5A */ u8 rtcRegisters[5]; // cartridge MBC3 clock registers 0x08-0x0C, latched by func_815009E0
     /* 0x5D5F */ u8 unk_5D5F[0xE];
     /* 0x5D6D */ u8 unk_5D6D[5]; // clock register values func_81500B4C writes to the cartridge
+    /* 0x5D72 */ u8 unk_5D72[0x8];
+    /* 0x5D7A */ u16 unk_5D7A;
+    /* 0x5D7C */ u16 unk_5D7C;
 } GbEmuContext;
 
 // Bump allocator for the audio output buffers. Same shape and semantics as libultra's
