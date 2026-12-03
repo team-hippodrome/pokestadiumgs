@@ -4238,7 +4238,6 @@ extern s32 D_882347C0;
 extern s32 D_882347D0;
 extern u8* D_882347E0;
 extern s32 D_882347E4;
-extern u32 D_882347F0;
 extern u8** D_88234800;
 extern u8* D_88234870;
 extern u32 D_882348B0;
