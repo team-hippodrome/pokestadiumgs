@@ -1279,7 +1279,6 @@ void func_8002B1CC(void) {
     }
     func_800314D4(D_80091900[index]);
 }
-
 /* mkdraft:func_8002B1CC end */
 
 // The two mode dispatch tables are shared with the original loaded rodata.
@@ -2902,11 +2901,17 @@ void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
                 percent = 0x64;
             }
             ret = func_80062D20(arg1);
-            if ((ret != 0x1D) && (ret != 0x2C) && (ret != 0x4D) && (ret != 0x68) && (ret != 0x9A)) {
-                D_80091A3C = 0;
-            } else {
-                if (0) { } // FAKE: no-op block; IDO only hoists the D_80091A4C/0xA setup below when this block is non-empty
-                D_80091A3C = 1;
+            switch (ret) {
+                case 0x1D:
+                case 0x2C:
+                case 0x4D:
+                case 0x68:
+                case 0x9A:
+                    D_80091A3C = 1;
+                    break;
+                default:
+                    D_80091A3C = 0;
+                    break;
             }
             if (D_80091A3C != 0) {
                 if (D_80091A4C == 0) {
