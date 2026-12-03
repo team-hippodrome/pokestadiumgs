@@ -3468,14 +3468,7 @@ void func_84147E50(u8 *arg0) {
         break;
     case 20:
         arg0[8] &= ~1;
-        /* The (u16) casts are value-preserving here (D_84186F04 is u8, so the
-         * u8-narrowing andi for arg1 and the s16 negation for arg2 produce the
-         * same values without them), but they are load-bearing for codegen:
-         * typed u16, the shared subexpression forms one web that IDO colors
-         * into a3 and reads directly by both the negu for arg2 and the
-         * andi 0xff in the jal delay slot for arg1. Plain, (s16)-typed, or
-         * named-local spellings color the same load v0 instead. */
-        func_84147270(arg0, (u16)D_84186F04, -(u16)D_84186F04); // FAKE
+        func_84147270(arg0, D_84186F04, -D_84186F04);
         break;
     case 23:
         func_84147B20(arg0);
