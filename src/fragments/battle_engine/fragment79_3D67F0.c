@@ -52,7 +52,7 @@ struct S1_DoubleTextureTrail {
     /* 0x00C */ f32 unk_00C;
     /* 0x010 */ f32 unk_010;
     /* 0x014 */ f32 unk_014;
-    /* 0x018 */ Vtx* unk_018;
+    /* 0x018 */ Vtx *unk_018;
     /* 0x01C */ s32 unk_01C;
     /* 0x020 */ s32 unk_020;
     /* 0x024 */ S1_unk_D_843C2C00_024 unk_024;
@@ -68,12 +68,11 @@ struct S1_DoubleTextureTrail {
     /* 0x096 */ char unk096[0x1A];
     /* 0x0B0 */ S1_unk_D_843C2C00_0B0 unk_0B0[10];
 };
-
 void DoubleTextureTrail_InitPool(void) {
     s32 i;
     s32 j;
-    S1_DoubleTextureTrail* var_v0 = (S1_DoubleTextureTrail *)D_84187D40;
-    S1_unk_D_843C2C00_0B0* var_a0;
+    S1_DoubleTextureTrail *var_v0 = (S1_DoubleTextureTrail *)D_84187D40;
+    S1_unk_D_843C2C00_0B0 *var_a0;
 
     for (i = 0; i < 4; i++, var_v0++) {
         var_v0->unk_000 = 0;
@@ -95,14 +94,13 @@ void DoubleTextureTrail_InitPool(void) {
         }
     }
 }
-
-void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9,
-                   f32 argA, s16 argB, s32 argC, s32 argD, s16 argE, s16 argF, s16 arg10, s16 arg11, s16 arg12,
-                   s16 arg13, s16 arg14, s16 arg15, S1_unk_D_843C2C00_024* arg16, S1_unk_D_843C2C00_024* arg17, u8 arg18,
-                   u8 arg19, u8 arg1A, u8 arg1B, u8 arg1C, u8 arg1D, u8 arg1E, u8 arg1F, u8 arg20, u8 arg21, u8 arg22,
-                   u8 arg23, u8 arg24) {
-    S1_DoubleTextureTrail* var_v0;
-    S1_unk_D_843C2C00_0B0* var_a0;
+void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8,
+                              f32 arg9, f32 argA, s16 argB, s32 argC, s32 argD, s16 argE, s16 argF, s16 arg10,
+                              s16 arg11, s16 arg12, s16 arg13, s16 arg14, s16 arg15, S1_unk_D_843C2C00_024 *arg16,
+                              S1_unk_D_843C2C00_024 *arg17, u8 arg18, u8 arg19, u8 arg1A, u8 arg1B, u8 arg1C, u8 arg1D,
+                              u8 arg1E, u8 arg1F, u8 arg20, u8 arg21, u8 arg22, u8 arg23, u8 arg24) {
+    S1_DoubleTextureTrail *var_v0;
+    S1_unk_D_843C2C00_0B0 *var_a0;
     s32 i;
     s32 j;
     S1_Vec3f sp3C;
@@ -192,11 +190,10 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     guRotateF(sp30, (360.0f * arg0) / 6.2831855f, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
-
 // Blend the ten samples between owner anchors, then shrink them in phase 2.
 //@src/fragments/79/fragment79_377F80.c
 void DoubleTextureTrail_Update(S1_DoubleTextureTrail *arg0) {
-    S1_unk_D_843C2C00_0B0* var_v0;
+    S1_unk_D_843C2C00_0B0 *var_v0;
     s32 i;
     s32 state_flag;
     Vec3f sp58;
@@ -293,14 +290,13 @@ s32 DoubleTextureTrail_UpdateAll(void) {
     } while (i != 4);
     return 0;
 }
-
 // Pass 0 updates alpha; both passes draw nine strips of eight quads each.
-Gfx* DoubleTextureTrail_DrawStrips(Gfx* arg0, S1_DoubleTextureTrail* arg1, s16 arg2, s16 arg3) {
+Gfx *DoubleTextureTrail_DrawStrips(Gfx *arg0, S1_DoubleTextureTrail *arg1, s16 arg2, s16 arg3) {
     s32 i;
     s32 j;
-    Vtx* sp44;
-    S1_unk_D_84389CE0* temp_v0 = &arg1->unk_081;
-    S1_unk_D_84389CE0* temp_v1 = &arg1->unk_07C;
+    Vtx *sp44;
+    S1_unk_D_84389CE0 *temp_v0 = &arg1->unk_081;
+    S1_unk_D_84389CE0 *temp_v1 = &arg1->unk_07C;
     u8 a1;
     u8 a2;
     s16 tmp;
@@ -341,9 +337,8 @@ Gfx* DoubleTextureTrail_DrawStrips(Gfx* arg0, S1_DoubleTextureTrail* arg1, s16 a
 
     return arg0;
 }
-
-Gfx* DoubleTextureTrail_LoadTextures(Gfx* arg0, S1_DoubleTextureTrail* arg1) {
-    S1_unk_D_843C2C00_064* ptr;
+Gfx *DoubleTextureTrail_LoadTextures(Gfx *arg0, S1_DoubleTextureTrail *arg1) {
+    S1_unk_D_843C2C00_064 *ptr;
 
     ptr = &arg1->unk_064;
     gDPLoadTextureTile_4b(arg0++, D_8418CA20[arg1->unk_01C], G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
@@ -364,19 +359,19 @@ typedef struct {
 } TrailCameraView;
 extern u32 Gfx_AllocDisplayList(s32);
 // Builds ten nine-vertex rings, then draws front- and back-culled texture passes.
-Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
+Gfx *DoubleTextureTrail_DrawAll(Gfx *gfx) {
     s32 i;
     s32 j;
     s32 k;
-    S1_DoubleTextureTrail* trail;
-    S1_unk_D_843C2C00_0B0* node;
+    S1_DoubleTextureTrail *trail;
+    S1_unk_D_843C2C00_0B0 *node;
     S1_Vec3f vertex_offset;
     S1_Vec3f first_position;
     S1_Vec3f last_position;
     S1_Vec3f camera_eye;
-    TrailCameraView* camera;
+    TrailCameraView *camera;
     s32 texture_v;
-    Vtx* vertex;
+    Vtx *vertex;
     u32 vertex_buffer_address;
     f32 vertex_angle;
 
@@ -425,8 +420,8 @@ Gfx* DoubleTextureTrail_DrawAll(Gfx* gfx) {
                 camera_eye.x = camera->eye.x;
                 camera_eye.y = camera->eye.y;
                 camera_eye.z = camera->eye.z;
-                gfx = func_84163380(gfx, &first_position, &last_position, &camera_eye, 20.0f, trail->unk_086.r, trail->unk_086.g,
-                                     trail->unk_086.b, trail->unk_086.a * trail->unk_08C);
+                gfx = func_84163380(gfx, &first_position, &last_position, &camera_eye, 20.0f, trail->unk_086.r,
+                                    trail->unk_086.g, trail->unk_086.b, trail->unk_086.a * trail->unk_08C);
             }
 
             gSPDisplayList(gfx++, D_84187D48);
