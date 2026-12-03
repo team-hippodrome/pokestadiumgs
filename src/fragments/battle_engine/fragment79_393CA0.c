@@ -5588,9 +5588,8 @@ void func_841331F8(void) {
     for (i = 0; i != 2; i++) {
         if (D_84195208[i][0x11] & 0x10) {
             D_84195208[i][0x16]--;
-            // FAKE: adding the index before the record pointer orders the addu operands like
-            // the original; diff score 10 without it.
-            if (D_84195208[i][0x16] == 0 || !((D_84195208[i][4] + D_84195208[i])[9] & 0x3F)) {
+            if (D_84195208[i][0x16] == 0 ||
+                !(((unk_D_84195208 *)D_84195208[i])->unk_00[((unk_D_84195208 *)D_84195208[i])->unk_00[4] + 9] & 0x3F)) {
                 D_84195208[i][0x11] &= ~0x10;
                 func_84136678(i, -1);
                 func_8004C54C(0x1C, (s32)(D_84195200[i] + 0x34));
