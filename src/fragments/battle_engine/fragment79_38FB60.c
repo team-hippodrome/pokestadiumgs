@@ -342,10 +342,11 @@ void func_84120F5C(u8 *arg0, s16 step) {
     f32 distance;
     s16 rotationX;
     s16 rotationY;
-    UNUSED s32 pad;   // FAKE: unused 4-byte stack home; diff score 25 without it.
+    s16 target;
     Vec3f ratio = D_84183C98;
     Vec3s reduction = D_84183CA4;
 
+    target = step;
     for (i = 0; i < 2; i++) {
         func_8003F2C4(*(u8 **)(arg0 + 0x5C0), arg0 + 0x2D8 + i * 368,
                       *(s16 *)(arg0 + 0x40));
@@ -355,7 +356,7 @@ void func_84120F5C(u8 *arg0, s16 step) {
         func_800371B4(arg0 + 0x24, arg0 + 0x2FC + i * 368, distance * ((f32 *)&ratio)[i],
                       rotationX, rotationY);
         BattleAnim_StepToS16((s16 *)(arg0 + 0x2F8 + i * 368), ((unk_D_84191200 *)arg0)->unk_000.unk_01E.y,
-                             step - ((s16 *)&reduction)[i]);
+                             target - ((s16 *)&reduction)[i]);
     }
 }
 /* mkdraft:func_84120F5C end */
