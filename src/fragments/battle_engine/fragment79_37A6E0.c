@@ -662,17 +662,17 @@ extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
 void func_8410CC90(u8 *arg0, s32 arg1, s16 arg2) {
     s16 var_a2;
+    s16 var_t6 = 1;
     u8 *arg1_ptr = (u8 *)(u32)arg1;
 
     D_841911E8 = func_8410B330(arg0);
-    var_a2 = arg1_ptr[0x61F];
-    if (func_8411DC80(var_a2, (s32 *)&D_8418393C, 8) != 0) {
-        func_8411E140(arg1);
+    if (func_8411DC80(arg1_ptr[0x61F], (s32 *)&D_8418393C, 8) != 0) {
+        var_a2 = (s16)func_8411E140(arg1);
     } else {
         var_a2 = *(s16 *)(arg1_ptr + 0x20);
-        // FAKE: self-assign keeps var_a2 live across the branch, which forces the D_841911E8 `la` temp into t0 on both
-        // paths
-        var_a2 = var_a2;
+    }
+    if (var_a2 < 0) {
+        var_t6 = -1;
     }
     ((unk_D_841911E0 *)D_841911E8)->unk_44 = 0.0f;
     ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 45.0f;
