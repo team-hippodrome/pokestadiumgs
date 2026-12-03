@@ -2024,8 +2024,6 @@ void func_84144634(u8 *state) {
     u8 move;
     u8 name;
     s32 *image;
-    // FAKE: declared after `image` only to land its stack home at 0x54; the natural
-    // order (before `image`) compiles the same body but spills it at 0x58 (diff 24).
     Candidate84141D1CPokemon *pokemon;
 
     side = state[1];
