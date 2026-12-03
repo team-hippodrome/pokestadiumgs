@@ -704,8 +704,7 @@ void func_826020C0(u8 *context)
       RecordNames_FormatTwoSlots(context);
       if (sub == 2)
     {
-      /* FAKE: the (0, ...) comma is load-bearing; without it the differ scores 130. */
-      RecordSelection_InitializePartyRecords(context, (0, (*((s8 *) (state + 14))) == 0), 1, *((s16 *) ((*((u8 **) context)) + 12)), 0);
+      RecordSelection_InitializePartyRecords(context, !(*((s8 *) (state + 14))), 1, *((s16 *) ((*((u8 **) context)) + 12)), 0);
     }
       break;
 
@@ -726,10 +725,8 @@ void func_826020C0(u8 *context)
         {
           update_history = 0;
         }
-          /* FAKE: without the (0, ...) comma here the differ scores 10. */
-          RecordSelection_LoadSelectedParties(context, (0, (*((s8 *) (state + 14))) == 0));
-          /* FAKE: without the (0, ...) comma here the differ scores 10. */
-          RecordSelection_InitializePartyRecords(context, (0, (*((s8 *) (state + 14))) == 0), 0, -1, update_history);
+          RecordSelection_LoadSelectedParties(context, !(*((s8 *) (state + 14))));
+          RecordSelection_InitializePartyRecords(context, !(*((s8 *) (state + 14))), 0, -1, update_history);
           break;
 
       }
