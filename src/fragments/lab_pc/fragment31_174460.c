@@ -156,9 +156,6 @@ void func_88201628(u8 *arg0, u8 *arg1)
             return;
         }
         ts.slot = (s8)func_88204050();
-        if ((!ts.types) && (!ts.types))  // FAKE: always false (an array decays to a non-null pointer); the reference fixes the epilogue temporaries to t8/t0/t9/t2/t1 (diff score 110 without it).
-        {
-        }
         arg1[0x27] = ts.slot + 1;
     }
     else
@@ -170,7 +167,7 @@ void func_88201628(u8 *arg0, u8 *arg1)
     {
         ((u8 *)entry)[0x75] = arg0[9];
     }
-    func_88203BE4(entry, (u8 *)D_88234630 + ts.types[0] * 12, ts.slot);
+    func_88203BE4(entry, &D_88234630[ts.types[0]], ts.slot);
 }
 
 /* mkdraft:func_8820172C begin */
