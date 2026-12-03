@@ -5624,6 +5624,7 @@ void func_826127A4(void *arg0) {
     u16 flags;
     u32 state;
 
+    state = 2;
     first = func_82604C40(5, 0, (u8 *)arg0 + 0x114, 0x14);
     second = func_82604C40(6, 1, (u8 *)arg0 + 0x114, 0x14);
     switch (*(s16 *)(first + 6)) {
@@ -5649,8 +5650,6 @@ void func_826127A4(void *arg0) {
                     *(s16 *)((u8 *)arg0 + 2) = 14;
                     *(s16 *)((u8 *)arg0 + 6) = 0;
                 } else {
-                    state = 2;
-                    if (!arg0) {} // FAKE
                     *(s16 *)((u8 *)arg0 + 2) = 19;
                     *(s16 *)((u8 *)arg0 + 6) = 0;
                     *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = state;
