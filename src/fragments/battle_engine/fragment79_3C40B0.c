@@ -330,18 +330,16 @@ void func_841551D4(u8 *arg0, u8 arg1, u8 arg2) {
     sp1C = func_841565E0(arg1);
     temp_v0 = func_84156590(arg1, arg2);
     temp_v1 = D_84195208[arg1];
-    temp_a1 = D_841951F8[arg1] + arg2 * 0x58;
+    temp_a1 = D_841951F8[arg1] + arg2 * 0x58 + 0x18;
     arg0[0] = temp_v1[0];
     arg0[1] = temp_v0[0xB];
-    *(s16 *)(arg0 + 0x26) = *(u8 *)(temp_a1 + 0x3C);
-    temp_a1 += 0x18;
+    *(s16 *)(arg0 + 0x26) = temp_a1[0x24];
     arg0[2] = temp_v1[1];
     arg0[3] = temp_v1[2];
     arg0[4] = sp1C[1];
     arg0[5] = sp1C[2];
     arg0[6] = sp1C[3];
     arg0[7] = sp1C[4];
-    if (!sp1C && !sp1C && !sp1C) {} // FAKE: triplicated empty test; still load-bearing
     arg0[8] = temp_v1[9];
     arg0[9] = temp_v1[0xA];
     arg0[0xA] = temp_v1[0xB];
