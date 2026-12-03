@@ -813,96 +813,75 @@ void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
     }
 }
 
-void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2) {
-    s16 *classes;
-    s16 *indices;
-    s32 cls1;
-    s32 cls2;
+void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 yOffset) {
+    s16 *indexTable;
+    s16 *remap;
+    s32 type;
+    ModelAnimVertex *vertex;
     s32 i;
+    VertexPosBlend *position;
     u16 count;
-    ModelAnimVertex *record;
-    VertexPosBlend *target;
-    int new_var;
 
-    classes = (s16 *)Memmap_GetSegmentVaddr(((S1_ModelSegment *)arg0)->tableSegment);
-    new_var = 0x14;
-    indices = (s16 *)Memmap_GetSegmentVaddr(*(u32 *)(arg0 + new_var));
-    count = ((S1_ModelSegment *)arg0)->vertexCount;
-    record = (ModelAnimVertex *)arg1;
-    i = 0;
-    while (i < count) {
-        cls1 = Model_GetVertexClass(classes, i);
-        if ((cls1 != 0) && (i == *indices)) {
-            cls2 = func_8006DE9C(classes, i);
-            switch (cls2) {
-            case 1:
-                target = (VertexPosBlend *)((u8 *)record + new_var);
-                target->base.y += arg2;
-                break;
-            case 2:
-                target = (VertexPosBlend *)((u8 *)record + new_var);
-                target->base.y += arg2 * 0.25f;
-                break;
+    indexTable = Memmap_GetSegmentVaddr(segment->tableSegment);
+    remap = Memmap_GetSegmentVaddr(segment->remapSegment);
+    count = segment->vertexCount;
+    vertex = vertices;
+    for (i = 0; i < count; i++) {
+        if ((Model_GetVertexClass(indexTable, i) != 0) && (i == *remap)) {
+            type = func_8006DE9C(indexTable, i);
+            position = &vertex->position;
+            switch (type) {
+                case 1:
+                    position->base.y += yOffset;
+                    break;
+                case 2:
+                    position->base.y += yOffset * 0.25f;
+                    break;
             }
         }
-        i++;
-        record++;
-        indices++;
+        vertex++;
+        remap++;
     }
 }
 
-void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
-{
-  s16 *classes;
-  s16 *indices;
-  s32 cls1;
-  s32 cls2;
-  float new_var2;
-  s32 i;
-  u16 count;
-  ModelAnimVertex *record;
-  f32 new_var3;
-  VertexPosBlend *target;
-  int new_var;
-  classes = (s16 *) Memmap_GetSegmentVaddr(((S1_ModelSegment *)arg0)->tableSegment);
-  new_var2 = 0.25f;
-  new_var = 0x14;
-  indices = (s16 *) Memmap_GetSegmentVaddr(*((u32 *) (arg0 + new_var)));
-  count = ((S1_ModelSegment *)arg0)->vertexCount;
-  record = (ModelAnimVertex *)arg1;
-  i = 0;
-  new_var3 = arg2;
-  while (i < count)
-  {
-    cls1 = Model_GetVertexClass(classes, i);
-    if ((cls1 != 0) && (i == (*indices)))
-    {
-      cls2 = func_8006DE9C(classes, i);
-      switch (cls2)
-      {
-        case 1:
-          target = (VertexPosBlend *)((u8 *)record + new_var);
-          target->base.x += new_var3 * ((f32) 0);
-          target->base.y += new_var3 * ((f32) 1);
-          target->base.z += new_var3 * ((f32) 0);
-          break;
+void func_8006F83C(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 arg2, void *arg3) {
+    s16 *indexTable;
+    s16 *remap;
+    s32 type;
+    ModelAnimVertex *vertex;
+    s32 i;
+    VertexPosBlend *position;
+    u16 count;
+    f32 zero = 0.0f;
+    f32 one = 1.0f;
+    f32 quarter = 0.25f;
 
-        case 2:
-          target = (VertexPosBlend *)((u8 *)record + new_var);
-          target->base.x += (new_var3 * new_var2) * ((f32) 0);
-          target->base.y += (new_var2 * arg2) * ((f32) 1);
-          target->base.z += (new_var3 * new_var2) * ((f32) 0);
-          break;
-
-      }
-
+    indexTable = Memmap_GetSegmentVaddr(segment->tableSegment);
+    remap = Memmap_GetSegmentVaddr(segment->remapSegment);
+    count = segment->vertexCount;
+    vertex = vertices;
+    for (i = 0; i < count; i++) {
+        if ((Model_GetVertexClass(indexTable, i) != 0) && (i == *remap)) {
+            type = func_8006DE9C(indexTable, i);
+            position = &vertex->position;
+            switch (type) {
+                case 1:
+                    position->base.x += zero;
+                    position->base.y += arg2 * one;
+                    position->base.z += zero;
+                    break;
+                case 2:
+                    position->base.x = position->base.x + zero;
+                    position->base.y = position->base.y + (quarter * arg2 * one);
+                    position->base.z = position->base.z + zero;
+                    break;
+            }
+        }
+        vertex++;
+        remap++;
     }
-    i++;
-    record++;
-    indices++;
-  }
-
 }
+
 
 // Close to Pokemon Stadium's Model_IntegrateVertexOffsets; GS vertices are 0x50
 // bytes with the blend block at 0x14, and the vertex count is read once before the loop.
@@ -1009,13 +988,13 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
         break;
     case 10:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        Model_OffsetVertexHeightsByClass((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), 160.0f);
+        Model_OffsetVertexHeightsByClass(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f);
         func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F548(segment, (u8 *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
     case 11:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F83C((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), 160.0f, arg0);
+        func_8006F83C(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f, arg0);
         func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F548(segment, (u8 *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
