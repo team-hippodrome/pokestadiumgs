@@ -31,14 +31,61 @@ typedef struct { u8 pad[0x8DE0]; E8610 entries[4]; } C8610;
 typedef struct { u32 b31 : 1; u32 b30 : 1; u32 b29 : 1; u32 b28 : 1; u32 rest : 28; } Bf8610;
 
 typedef struct {
-    u8 pad0000[0x9768];
-    f32 f9768;
+    u8 time;
+    u8 param;
+    u8 kind;
+    u8 pad;
+} Event86100418;
+
+typedef struct {
+    u8 unk_00[0xC];
+    s32 flags;
+    u8 unk_10[0x17C];
+} Golbat49Slot; /* 0x18C bytes */
+
+/* Game context that D_8610AD20 holds the address of (D_8610AD20 is an s32). */
+typedef struct {
+    /* 0x0000 */ s32 unk_00;
+    /* 0x0004 */ u8 pad0004[0x34];
+    /* 0x0038 */ s32 unk_38;
+    /* 0x003C */ s32 mode;
+    /* 0x0040 */ s32 unk_40;
+    /* 0x0044 */ u8 pad0044[8];
+    /* 0x004C */ s32 unk_4C;
+    /* 0x0050 */ u8 pad0050[0x670];
+    /* 0x06C0 */ s32 unk_6C0;
+    /* 0x06C4 */ s32 unk_6C4;
+    /* 0x06C8 */ s32 unk_6C8;
+    /* 0x06CC */ u8 pad06CC[0x10];
+    /* 0x06DC */ s32 unk_6DC;
+    /* 0x06E0 */ s32 unk_6E0;
+    /* 0x06E4 */ s32 unk_6E4;
+    /* 0x06E8 */ u8 pad06E8[0x14];
+    /* 0x06FC */ Golbat49Slot slots[4];
+    /* 0x0D2C */ u8 pad0D2C[0x8DE0 - 0xD2C];
+    /* 0x8DE0 */ E8610 entries[4];
+    /* 0x8E90 */ u8 pad8E90[0x8F18 - 0x8E90];
+    /* 0x8F18 */ s32 unk_8F18;
+    /* 0x8F1C */ u8 pad8F1C[8];
+    /* 0x8F24 */ f32 timer;
+    /* 0x8F28 */ s32 sequence[42];
+    /* 0x8FD0 */ Event86100418 *current;
+    /* 0x8FD4 */ s32 index;
+    /* 0x8FD8 */ u8 pad8FD8[0x96F4 - 0x8FD8];
+    /* 0x96F4 */ s32 unk_96F4;
+    /* 0x96F8 */ s32 unk_96F8;
+    /* 0x96FC */ s32 unk_96FC;
+    /* 0x9700 */ s32 unk_9700;
+    /* 0x9704 */ u8 pad9704[0x9724 - 0x9704];
+    /* 0x9724 */ s32 unk_9724;
+    /* 0x9728 */ u8 pad9728[0x9768 - 0x9728];
+    /* 0x9768 */ f32 f9768;
     f32 f976C;
     f32 f9770;
     f32 f9774;
     f32 f9778;
     f32 f977C;
-    s8 s9780;
+    u8 s9780;
     s8 s9781;
     s8 s9782;
     s8 s9783;
@@ -64,7 +111,20 @@ typedef struct {
     f32 f97D0;
     f32 f97D4;
     s8 s97D8;
-} Context86107360;
+    u8 s97D9;
+    u8 pad97DA[2];
+    s32 unk_97DC;
+    s32 unk_97E0;
+    s8 s97E4;
+    u8 pad97E5[3];
+    s32 unk_97E8;
+} Golbat49Context;
+
+/* The two spellings differ only in IDO's view of the expression; which one a function
+ * needs follows its original source, and mixing them in one function changes codegen. */
+#define GOLBAT_CTX ((Golbat49Context *)D_8610AD20)
+#define GOLBAT_CTX_U32 ((Golbat49Context *)(u32)D_8610AD20)
+
 
 typedef struct {
     u8 prim_r;
