@@ -63,7 +63,6 @@ s32 func_82E00020(s32 arg0, u8 *arg1) {
                 break;
             }
             *(s16 *)(arg1 + 8) = D_82E07620[*(u32 *)(arg1 + 0x20)] + ((D_82E07940[*(u32 *)(arg1 + 0x20)] * diff * denominator) / numerator) / 10;
-            do { } while (0);
             *(s16 *)(arg1 + 0xA) = D_82E077B0[*(u32 *)(arg1 + 0x20)] + ((D_82E07AD0[*(u32 *)(arg1 + 0x20)] * diff * denominator) / numerator) / 10;
             break;
         }

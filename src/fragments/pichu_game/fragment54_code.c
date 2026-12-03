@@ -1667,7 +1667,6 @@ void func_86603604(void) {
                         GfxRect_DrawTextured((s16)(D_86606E6C[i][0] + 5), (s16)(D_86606E6C[i][1] + 3),
                                              (s16)(s32)(val + ((val > 0.0f) ? 0.5f : -0.5f)), *(s16 *)(tex + 2),
                                              0, 0, (s32)(inv0 + ((inv0 > 0.0f) ? 0.5f : -0.5f)), 0x400, 0);
-                                             if (alpha == 0) {} // FAKE
                         tex = (u8 *)func_8004C990(0x199, 1);
                         func_8004D1FC(tex);
                         g2 = D_800D0510++; g2->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8)); g2->words.w1 = (_SHIFTL(0xFF, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0xFF, 8, 8) | _SHIFTL(((10 - F54REC(rec, 0x54)) < 0 ? -(10 - F54REC(rec, 0x54)) : (10 - F54REC(rec, 0x54))) * 20, 0, 8));
