@@ -147,7 +147,7 @@ extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
                    s32 arg8, s32 arg9) {
     s32 y;
-    s32 last_row; // FAKE: unused; 16th declared local keeps the frame at 0xD8 and lands spilled locals in retail slots.
+    s32 tmem_size;
     s32 height;
     s32 texture_step;
     s32 remaining;
@@ -163,6 +163,8 @@ void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
     f32 row_ratio;
     s32 d0;
 
+    // Bytes of texture memory per load; 4-bit textures (step 0) fit twice the texels.
+    tmem_size = 0x1000;
     if (arg6 != NULL && arg2 != 0 && arg3 != 0) {
         width = arg2;
         w = func_8413E890((f32)arg4 / arg2);
@@ -186,9 +188,9 @@ void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
         }
         i = 0;
         if (texture_step != 0) {
-            step = 0x1000 / texture_step;
+            step = tmem_size / texture_step;
         } else {
-            step = 0x2000;
+            step = tmem_size * 2;
         }
         row_ratio = 0.0f;
         step_rows = (step / arg4) & ~1;
