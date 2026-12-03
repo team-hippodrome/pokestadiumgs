@@ -85,6 +85,9 @@ extern u32 D_815310B0;
 extern u32 D_815310B4;
 extern u8 D_815310B8;
 extern u8 D_815310B9; // active controller port
+extern u8* D_81531098; // loading screen origin for the active port
+extern u8* D_8152EA64; // emulator heap cursor
+void func_815024B8(u16* dst);
 void func_8150327C(s32 dst, s32 frame);
 void func_815039B4(u16* src, u16* overlay, s16* dst, s32 height, s32 scroll_x);
 extern u8 D_8152FC86;
@@ -744,7 +747,107 @@ void func_8150327C(s32 dst, s32 frame) {
     func_81501CDC((u16*)dst, (u16*)(D_8153108C + 0x70E8), 0, 8, 8);
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815034AC.s")
+void func_815034AC(u16* dst, u16 (*party_icons)[6][0x640], s32 port, s32 version_index) {
+    s32 x;
+    s32 y;
+    s32 step;
+    u16* row;
+    s32 j;
+
+    step = 0x5000;
+    for (y = 0; y < 0x14000; y += step) {
+        row = dst + y;
+        for (x = 0; x != 320u; x += 64) {
+            func_81501CDC(row, (u16*)(D_8153108C + 0x400), 0xFFFF, 64, (y == 0xF000) ? 48 : 64);
+            row += 64;
+        }
+    }
+
+    if (D_81531090 == 0) {
+        D_81531090 = (s32)D_8152EA64;
+        D_8152EA64 += 0x2580;
+        _bcopy(dst + 0x10540, (void*)D_81531090, 0x2580);
+        D_81531094 = (s32)D_8152EA64;
+        D_8152EA64 += 0x2580;
+        bzero((void*)D_81531094, 0x2580);
+        D_8152FC87 = 2;
+        func_815090B8((u16*)D_81531094, 0x17);
+    }
+
+    for (x = 0; x < 6; x++) {
+        func_815024B8(dst + 0xB916 + x * 46);
+        if (party_icons != NULL) {
+            osInvalDCache((*party_icons) + (0, x), sizeof((*party_icons)[x]));
+            func_81501CDC(dst + 0xBCD9 + x * 46, (*party_icons) + (0, x), 0, 40, 40);
+        }
+    }
+
+    for (j = 0; j < 6; j++) {
+        for (x = 0; x < 320; x++) {
+            dst[(j + 27) * 320 + x] = 0x25A;
+            dst[(j + 121) * 320 + x] = 0x25A;
+        }
+    }
+
+    for (x = 0; x < 320; x += 8) {
+        func_81501CDC(dst + 33 * 320 + x, (u16*)(D_8153108C + 0x2400), 0xFFFF, 8, 8);
+        func_81501CDC(dst + 113 * 320 + x, (u16*)(D_8153108C + 0x2480), 0xFFFF, 8, 8);
+    }
+
+    for (j = 0; j < 72; j++) {
+        for (x = 0; x < 320; x++) {
+            dst[(j + 41) * 320 + x] = 0x2BA4;
+        }
+    }
+
+    switch (port) {
+        case 1:
+            D_81531098 = (u8*)dst + 2;
+            break;
+        case 2:
+            D_81531098 = (u8*)dst + 4;
+            break;
+        case 3:
+            D_81531098 = (u8*)dst + 6;
+            break;
+        default:
+            D_81531098 = (u8*)dst;
+            break;
+    }
+
+    func_81501CDC(dst + 0x4E38, (u16*)(D_8153108C + 0x2500), 0, 0x56, 0x21);
+    func_81501CDC((u16*)(D_81531098 + 0x61E0), (u16*)(D_8153108C + 0x3BB0), 0, 0x3C, 0x4B);
+
+    switch (version_index) {
+        case 0:
+            func_81501CDC((u16*)(D_81531098 + 0x6706), (u16*)(D_8153108C + 0x5ED8), 0, 0x17, 0x19);
+            break;
+        case 1:
+            func_81501CDC((u16*)(D_81531098 + 0x6706), (u16*)(D_8153108C + 0xAAF0), 0, 0x17, 0x19);
+            break;
+        case 2:
+            func_81501CDC((u16*)(D_81531098 + 0x6706), (u16*)(D_8153108C + 0x6388), 0, 0x17, 0x19);
+            break;
+        case 3:
+            func_81501CDC((u16*)(D_81531098 + 0x6706), (u16*)(D_8153108C + 0x6838), 0, 0x17, 0x19);
+            break;
+        case 4:
+            func_81501CDC((u16*)(D_81531098 + 0x6706), (u16*)(D_8153108C + 0xAFA0), 0, 0x17, 0x19);
+            break;
+        case 5:
+            func_81501CDC((u16*)(D_81531098 + 0x6706), (u16*)(D_8153108C + 0xB450), 0, 0x17, 0x19);
+            break;
+        case 6:
+            func_81501CDC((u16*)(D_81531098 + 0x6706), (u16*)(D_8153108C + 0xB900), 0, 0x17, 0x19);
+            break;
+    }
+
+    D_815310B9 = port;
+    func_8150327C((s32)(D_81531098 + 0x87BA), 0);
+    D_815310B8 = 0;
+    D_815310B0 = 0x800000;
+    D_815310AC = 0xA0;
+}
 
 void func_815039B4(u16* src, u16* overlay, s16* dst, s32 height, s32 scroll_x) {
     s32 i;
