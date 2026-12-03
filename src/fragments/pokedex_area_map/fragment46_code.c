@@ -2151,9 +2151,9 @@ s32 func_8AE0605C(s32 arg0) {
             Fragment46_PlaySound(0x48);
         }
         break;
-    if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
     case 2:
         if (StageContext_GetFadeMode() == 1) {
+            if (1) {} // FAKE
             sp1C = 3;
         }
         break;
