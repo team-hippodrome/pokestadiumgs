@@ -1396,11 +1396,10 @@ void func_826067D4(arg0)
 
     done = 0;
     mode = 0;
+    a = 0;
     if (5 == arg0[0]) {
         mode = 1;
     }
-    a++; // FAKE
-    a--; // FAKE
     if (mode == 1) {
         t = arg0[4];
         if (D_826155B4 + D_826155B8 > t) {
@@ -1435,7 +1434,6 @@ void func_826067D4(arg0)
             arg0[4] = t + 1;
         } else {
             done = 1;
-            do { } while (0); // FAKE
         }
     }
     if (done) {
