@@ -1,4 +1,5 @@
 #include "229E0.h"
+#include <PR/os_internal_reg.h>
 #include "35D60.h"
 
 
