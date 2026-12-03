@@ -1461,6 +1461,8 @@ void BattleDamage_ApplyTypeAndWeather(void) {
 }
 
 
+// Scales the damage at D_841951C8 by a random 217..255 out of 255, then raises a
+// zero result to 1. //@pokestadium0/src/fragments/battle/turn_order.c Battle_RandomizeDamage
 void func_84128204(void) {
     u8 r;
 
