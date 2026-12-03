@@ -559,10 +559,11 @@ void func_8410C840(u8 *arg0, void *arg1, u8 *arg2, u8 *arg3) {
     f32 distance;
     s16 angle1;
     s16 angle0;
-    s32 pad[2]; // FAKE: unused; restores the original 0x50-byte frame.
+    f32 speed = 0.2f;
+    f32 accel = 0.06f;
 
     BattleAnim_StepToS16((s16 *)(arg2 + 0x3C), 0xAAA, 100);
-    func_841203B4(arg2 + 0x44, 0.2f, 0.06f);
+    func_841203B4(arg2 + 0x44, speed, accel);
     func_800371B4(arg3, (u8 *)target, ((unk_D_841911E0 *)arg2)->unk_40, ((unk_D_841911E0 *)arg2)->unk_3C,
                   ((unk_D_841911E0 *)arg2)->unk_3E);
     Vec3f_SetComponentsDuplicate(pos, ((S1_unk_D_86002F34_00C *)arg0)->unk_60.eye.x,
