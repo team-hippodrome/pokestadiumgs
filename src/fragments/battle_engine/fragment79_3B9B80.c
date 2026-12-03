@@ -280,12 +280,14 @@ void func_8414B574(void)
   s32 var_s2;
   u8 *var_s0;
   u8 *temp_t0;
-  u8 **new_var;
+  u8 **slot;
   temp_v0 = func_84154B24();
   if (func_8414A3C0((u8) temp_v0, 4) == 0)
   {
     func_84149294(1 - temp_v0);
   }
+  // The side's record pointer is re-read on every pass; the calls below can replace it.
+  slot = &D_841951F8[temp_v0];
   // Comma init/incr keeps both walkers in one for-clause; this is what lets the
   // loop-invariant &D_841951F8 / &D_84195208 bases materialize before the
   // var_s0 / var_s2 initializations in the target's prologue.
@@ -293,9 +295,7 @@ void func_8414B574(void)
   {
     if ((*var_s0) & 1)
     {
-      // FAKE: pointer-to-pointer alias retained only for codegen; the plain
-      // `temp_t0 = D_841951F8[temp_v0]` scores 320.
-      temp_t0 = *(new_var = &D_841951F8[temp_v0]);
+      temp_t0 = *slot;
       if ((var_s2 / 4) == temp_t0[0xA])
       {
         if (((&D_84195208[temp_v0][var_s2 % 4])[9] & 0x3F) > 0)
