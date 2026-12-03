@@ -3,7 +3,6 @@
 #include "40600.h"
 #include "geo.h"
 
-
 extern unk_D_841833E0 D_841833E0[];
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
@@ -94,10 +93,7 @@ s32 func_8410A074(s32 arg0, u8 *node) {
     }
     return 0;
 }
-
-s32 func_8410A274(u8 *arg0, s32 arg1) {
-    return 0;
-}
+s32 func_8410A274(u8 *arg0, s32 arg1) { return 0; }
 
 s32 func_8410A284(s32 arg0, s32 arg1) {
     S1_unk_D_86002F34_alt1 *ptr = D_80094910;
@@ -153,10 +149,7 @@ void func_8410A444(void) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     }
 }
-
-void func_8410A4EC(f32 arg0) {
-    D_80128C54[1] = arg0;
-}
+void func_8410A4EC(f32 arg0) { D_80128C54[1] = arg0; }
 
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = arg3; }
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
