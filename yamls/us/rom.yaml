@@ -806,6 +806,7 @@
     - [0x13D3F0, data,    fragments/battle_prep/fragment20_data]
     - [0x13D400, .data,   fragments/battle_prep/fragment20_1286C0] # D_82615330, func_826005FC's two color templates, D_8261533C
     - [0x13D410, data,    fragments/battle_prep/fragment20_data_13D410]
+    - [0x13D490, .data,   fragments/battle_prep/fragment20_12C460] # 0x826153C0..0x826157DF, with the function statics in source order
     - [0x13D8B0, .rodata, fragments/battle_prep/fragment20_12C460] # jtbl_826157E0 (+2 more)
     - [0x13DB50, rodata]
 

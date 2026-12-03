@@ -3,7 +3,6 @@
 #include "controller.h"
 extern s32 D_826153D4, D_826153D8, D_826153DC;
 
-extern s16 D_8261575C, D_82615760, D_82615764;
 extern s32 D_826153C8, D_826153CC;
 extern s32 D_826155F4, D_826155F8, D_826155FC;
 extern s32 func_8006CBA0(s32, s32);
@@ -298,7 +297,7 @@ block_2:
     if (arg2 < 6) {
         arg0[result] = func_8004C990(0x6E, 0);
         result = result + 1;
-        arg0[result] = func_8004C990(0x65, D_82615532[arg2]);
+        arg0[result] = func_8004C990(0x65, D_8261552C[3 + arg2]);
         result = result + 1;
     }
 
@@ -355,13 +354,13 @@ s32 func_82604A78(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     case 11:
         arg0[0] = func_8004C990(0x6B, 0);
         result = result + 1;
-        arg0[result] = func_8004C990(0x65, D_82615542[arg2]);
+        arg0[result] = func_8004C990(0x65, D_8261552C[11 + arg2]);
         result = result + 1;
         break;
     case 14:
         arg0[0] = func_8004C990(0x6F, 1);
         result = result + 1;
-        arg0[result] = func_8004C990(0x65, D_82615542[arg2]);
+        arg0[result] = func_8004C990(0x65, D_8261552C[11 + arg2]);
         result = result + 1;
         break;
     case 24:
@@ -378,7 +377,7 @@ indexed_default:
         if (arg2 >= 6) goto done_default;
         arg0[0] = func_8004C990(0x6F, 2);
         result = result + 1;
-        arg0[result] = func_8004C990(0x65, D_82615542[arg2]);
+        arg0[result] = func_8004C990(0x65, D_8261552C[11 + arg2]);
         result = result + 1;
 done_default:
         break;
@@ -1370,6 +1369,36 @@ void func_826065B0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     }
 }
 
+/* fragment20_12C460 .data, 0x826153C0..0x826155AF */
+s32 D_826153C0 = 40;
+s32 D_826153C4 = 120;
+s32 D_826153C8 = 5;
+s32 D_826153CC = 2;
+s32 D_826153D0 = 60;
+s32 D_826153D4 = 4;
+s32 D_826153D8 = 8;
+s32 D_826153DC = 30;
+u8 D_826153E0[] = { 0x00, 0x00, 0x00, 0x02, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x06, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x06, 0x00, 0x02, 0x00, 0x00, 0x00, 0x02, 0x00, 0x06, 0x00, 0x03, 0x00, 0x00, 0x00, 0x02, 0x00, 0x06, 0x00, 0x04, 0x00, 0x00, 0x00, 0x02, 0x00, 0x06, 0x00, 0x05, 0x00, 0x00, 0x00, 0x01, 0x00, 0x08, 0xFF, 0xFF, 0x00, 0x00, 0x00, 0x01, 0x00, 0x07, 0xFF, 0xFF };
+u8 D_82615420[] = { 0x00, 0x01, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x01, 0x00, 0x00, 0x00, 0x93, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x05, 0x00, 0x00, 0x00, 0x85, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03 };
+u8 D_82615444[] = { 0x00, 0x01, 0x00, 0x00, 0x00, 0x11, 0x00, 0x02, 0x00, 0x00, 0x00, 0x93, 0x00, 0x01, 0x00, 0x00, 0x00, 0x12, 0x00, 0x07, 0x00, 0x00, 0x00, 0x83 };
+u8 D_8261545C[] = { 0x00, 0x00, 0x00, 0x01, 0x00, 0x14, 0x00, 0x06, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00, 0x01, 0x00, 0x12, 0x00, 0x07, 0x00, 0x00, 0x00, 0x83, 0x00, 0x01, 0x00, 0x00, 0x00, 0x15, 0x00, 0x03, 0x00, 0x00, 0x00, 0x84, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03 };
+u8 D_8261548C[] = { 0x00, 0x00, 0x00, 0x01, 0x00, 0x14, 0x00, 0x06, 0x00, 0x00, 0x00, 0x82, 0x00, 0x00, 0x00, 0x01, 0x00, 0x12, 0x00, 0x07, 0x00, 0x00, 0x00, 0x83, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03 };
+u8 D_826154B0[] = { 0x00, 0x01, 0x00, 0x00, 0x00, 0x15, 0x00, 0x03, 0x00, 0x00, 0x00, 0x84, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03 };
+u8 D_826154C8[] = { 0x00, 0x01, 0x00, 0x00, 0x00, 0x19, 0x00, 0x03, 0x00, 0x00, 0x00, 0x85, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03 };
+u8 D_826154E0[] = { 0x00, 0x01, 0x00, 0x00, 0x00, 0x0D, 0x00, 0x06, 0x00, 0x00, 0x00, 0x93, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0E, 0x00, 0x01, 0x00, 0x00, 0x00, 0x93, 0x00, 0x01, 0x00, 0x00, 0x00, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03 };
+s16 D_82615504[] = { 0, 147, 54, 54, 201, 0, 201, 201, 198, 0, 91, 321 };
+u8 D_8261551C[] = { 0xFF, 0xFF, 0xFF };
+u8 D_82615520[] = { 0x00, 0xFF, 0xFF };
+u8 D_82615524[3] = { 0xFF, 0xFF, 0xFF };
+u8 D_82615528[3] = { 0x00, 0xFF, 0x64 };
+s16 D_8261552C[18] = { 53, 54, -1, 0, 1, 2, 3, 4, 5, 0, -1, 0, 1, 2, 3, 4, 5, 0 };
+s16 D_82615550[] = { 0, 1, 2, 5, 4, 3 };
+s16 D_8261555C[] = { 5, 4, 3, 0, 1, 2 };
+s16 D_82615568[] = { 0, 1, 6, 7, 9, 8, 3, 2, 4, 5, 10, 11 };
+s16 D_82615580[] = { 11, 10, 5, 4, 2, 3, 8, 9, 7, 6, 1, 0 };
+s16 D_82615598[] = { 0, 1, 2, 5, 4, 3 };
+s16 D_826155A4[] = { 5, 4, 3, 0, 1, 2 };
+
 void func_8260675C(u8 *arg0) {
     if (arg0 != NULL && *(s16 *)(arg0 + 6) == 0) {
         *(s16 *)(arg0 + 6) = 1;
@@ -1785,14 +1814,12 @@ void func_82607734(void *arg0, s32 arg1) {
 }
 
 void func_82607790(unk_func_82607790 *arg0) {
+    static s32 D_82615600 = 5;
     s32 total;
     s32 step;
 
-    step = 0; // FAKE
-    if (1) { // FAKE
-        total = D_82615600;
-        arg0->unk_08++;
-    }
+    total = D_82615600;
+    arg0->unk_08++;
     step = arg0->unk_08;
     if (step < total) {
         arg0->unk_14.unk_00 = (arg0->unk_20.unk_00 - arg0->unk_1C.unk_00) * step / total + arg0->unk_1C.unk_00;
@@ -1896,15 +1923,13 @@ void func_826078B4(void *arg0) {
 }
 
 void func_82607AA0(s16 *arg0) {
+    static s32 D_82615604 = 8;
     s32 total;
     s32 step;
 
-    step = 0; // FAKE
-    if (1) { // FAKE
-        total = D_82615604;
-        arg0[4]++;
-    }
+    arg0[4]++;
     step = arg0[4];
+    total = D_82615604;
     if (step < total) {
         arg0[8] = (arg0[12] * step) / total;
         arg0[9] = (arg0[13] * step) / total;
@@ -1941,6 +1966,14 @@ void func_82607B74(void *arg0) {
 }
 
 void func_82607BF4(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4) {
+    static u8 D_82615608[3] = { 0xFF, 0xFF, 0xFF };
+    static u8 D_8261560C[3] = { 0x00, 0x00, 0x00 };
+    static u8 D_82615610[3] = { 0xFF, 0xFF, 0xFF };
+    static u8 D_82615614[3] = { 0x00, 0x00, 0x00 };
+    static u8 D_82615618[3] = { 0xDC, 0x96, 0x96 };
+    static u8 D_8261561C[3] = { 0x00, 0x00, 0x00 };
+    static Color_RGB8 D_82615620 = { 0xFF, 0xFF, 0xFF };
+    static Color_RGB8 D_82615624 = { 0x00, 0xFF, 0xFF };
     u8 *from_prim;
     u8 *from_env;
     s32 max = 255;
@@ -1955,48 +1988,57 @@ void func_82607BF4(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4) {
         from_prim = D_82615608;
         from_env = D_8261560C;
     }
-    arg1[0] = from_prim[0] + (D_82615620 - from_prim[0]) * arg3 / max;
-    arg1[1] = from_prim[1] + (D_82615621 - from_prim[1]) * arg3 / max;
-    arg1[2] = from_prim[2] + (D_82615622 - from_prim[2]) * arg3 / max;
-    arg2[0] = from_env[0] + (D_82615624 - from_env[0]) * arg3 / max;
-    arg2[1] = from_env[1] + (D_82615625 - from_env[1]) * arg3 / max;
-    arg2[2] = from_env[2] + (D_82615626 - from_env[2]) * arg3 / max;
+    arg1[0] = from_prim[0] + (D_82615620.r - from_prim[0]) * arg3 / max;
+    arg1[1] = from_prim[1] + (D_82615620.g - from_prim[1]) * arg3 / max;
+    arg1[2] = from_prim[2] + (D_82615620.b - from_prim[2]) * arg3 / max;
+    arg2[0] = from_env[0] + (D_82615624.r - from_env[0]) * arg3 / max;
+    arg2[1] = from_env[1] + (D_82615624.g - from_env[1]) * arg3 / max;
+    arg2[2] = from_env[2] + (D_82615624.b - from_env[2]) * arg3 / max;
 }
 
 void func_82607E40(u8 *arg0, u8 *arg1, u8 *arg2, u8 *arg3, s32 arg4) {
-    register s32 b0;
-    register s32 b1;
-    register s32 b2;
-    register s32 b3;
-
-    b0 = D_82615628;
-    arg0[0] = (((arg2[0] - b0) * arg4) / 255) + b0;
-    arg0[1] = (((arg2[1] - (b1 = D_82615629)) * arg4) / 255) + b1;
-    arg0[2] = (((arg2[2] - (b2 = D_8261562A)) * arg4) / 255) + b2;
-    arg1[0] = (((arg3[0] - (b3 = D_8261562C)) * arg4) / 255) + b3;
-    arg1[1] = (((arg3[1] - D_8261562D) * arg4) / 255) + D_8261562D;
-    arg1[2] = (((arg3[2] - D_8261562E) * arg4) / 255) + D_8261562E;
+    static Color_RGB8 D_82615628 = { 0xFF, 0xFF, 0xFF };
+    static Color_RGB8 D_8261562C = { 0xFF, 0xFF, 0xFF };
+    arg0[0] = (((arg2[0] - D_82615628.r) * arg4) / 255) + D_82615628.r;
+    arg0[1] = (((arg2[1] - D_82615628.g) * arg4) / 255) + D_82615628.g;
+    arg0[2] = (((arg2[2] - D_82615628.b) * arg4) / 255) + D_82615628.b;
+    arg1[0] = (((arg3[0] - D_8261562C.r) * arg4) / 255) + D_8261562C.r;
+    arg1[1] = (((arg3[1] - D_8261562C.g) * arg4) / 255) + D_8261562C.g;
+    arg1[2] = (((arg3[2] - D_8261562C.b) * arg4) / 255) + D_8261562C.b;
 }
 
 void func_82608054(u8 *arg0, u8 *arg1, s32 arg2) {
-    arg0[0] = (((D_82615638 - D_82615630) * arg2) / 255) + D_82615630;
-    arg0[1] = (((D_82615639 - D_82615631) * arg2) / 255) + D_82615631;
-    arg0[2] = (((D_8261563A - D_82615632) * arg2) / 255) + D_82615632;
-    arg1[0] = (((D_8261563C - D_82615634) * arg2) / 255) + D_82615634;
-    if (0) { }
-    arg1[1] = (((D_8261563D - D_82615635) * arg2) / 255) + D_82615635;
-    arg1[2] = (((D_8261563E - D_82615636) * arg2) / 255) + D_82615636;
+    static Color_RGB8 D_82615630 = { 0xFF, 0xFF, 0xFF };
+    static Color_RGB8 D_82615634 = { 0x00, 0x00, 0xFF };
+    static Color_RGB8 D_82615638 = { 0xFF, 0xFF, 0xFF };
+    static Color_RGB8 D_8261563C = { 0xFF, 0x00, 0xFF };
+    arg0[0] = (((D_82615638.r - D_82615630.r) * arg2) / 255) + D_82615630.r;
+    arg0[1] = (((D_82615638.g - D_82615630.g) * arg2) / 255) + D_82615630.g;
+    arg0[2] = (((D_82615638.b - D_82615630.b) * arg2) / 255) + D_82615630.b;
+    arg1[0] = (((D_8261563C.r - D_82615634.r) * arg2) / 255) + D_82615634.r;
+    arg1[1] = (((D_8261563C.g - D_82615634.g) * arg2) / 255) + D_82615634.g;
+    arg1[2] = (((D_8261563C.b - D_82615634.b) * arg2) / 255) + D_82615634.b;
 }
 
-extern Color_RGB8 D_82615640;
-extern Color_RGB8 D_82615644[];
 void func_82608270(Color_RGB8 *arg0, Color_RGB8 *arg1, s32 arg2) {
+    static Color_RGB8 D_82615640 = { 0xFF, 0xFF, 0xFF };
+    static Color_RGB8 D_82615644[] = {
+        { 0xA0, 0x5F, 0x00 },
+        { 0xFF, 0xAF, 0x00 },
+        { 0x00, 0x5A, 0x5A },
+        { 0xC8, 0x3C, 0xC8 },
+        { 0x00, 0x00, 0x5A },
+        { 0x82, 0xA0, 0x00 },
+        { 0x82, 0x50, 0xFF },
+        { 0xE1, 0x00, 0x00 },
+    };
     *arg0 = D_82615640;
     *arg1 = D_82615644[arg2];
 }
 
-extern Color_RGB8 D_8261565C;
 void func_826082C0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+    static Color_RGB8 D_8261565C = { 0xFF, 0xFF, 0xFF };
+    static u8 D_82615660[] = { 0xFF, 0xFF, 0xFF, 0x64, 0x37, 0x00, 0xA5, 0x64, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x37, 0x00, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0x32, 0x9B, 0xFF, 0x0F, 0x9B, 0x00, 0xFF, 0xFF, 0xFF, 0xE6, 0x87, 0xFF, 0xD7, 0x87, 0x64, 0xFF, 0xFF, 0xFF, 0x00, 0x87, 0xFF, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0x32, 0x9B, 0x00, 0x0F, 0x9B, 0x00, 0xFF, 0xFF, 0xFF, 0x9B, 0x87, 0xFF, 0x37, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x87, 0xFF, 0xFF };
     u8 *row;
     s32 step;
     s32 steps;
@@ -2243,6 +2285,7 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 void func_8260933C(u8 *arg0, s32 arg1) {
+    static s16 D_826156A8[] = { 7, 2, 3, 0, 5, 6, 1, 4 };
     s32 i;
     u8 *border;
     s32 k;
@@ -2292,12 +2335,12 @@ void func_8260933C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260933C end */
 
-extern Color_RGB8 D_826156B8;
-extern Color_RGB8 D_826156BC;
 extern void func_800459AC();
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern u8 *func_8004CA60(u8 *);
 void func_82609584(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    static Color_RGB8 D_826156B8 = { 0xFF, 0xFF, 0xFF };
+    static Color_RGB8 D_826156BC = { 0x80, 0x80, 0x80 };
     u8 *texture;
     Color_RGB8 *color;
     Color_RGB8 on;
@@ -2354,6 +2397,8 @@ void func_82609730(void *arg0, s32 arg1) {
 }
 
 void func_82609868(void *arg0, s32 arg1, s32 arg2) {
+    static s16 D_826156C0[] = { 8, 416 };
+    static s16 D_826156C4[] = { 9, 61 };
     s16 temp_s6;
     s16 temp_s5;
     s32 index;
@@ -2393,6 +2438,8 @@ extern s32 func_8004410C();
 
 void func_82609A88(void *arg0, s32 arg1)
 {
+    static u8 D_826156C8[] = { 0x00, 0x95, 0x00, 0x11 };
+    static u8 D_826156CC[] = { 0x00, 0x91, 0x00, 0x0D };
     s32 index;
     u8 *base;
     s32 s1;
@@ -2478,6 +2525,8 @@ void func_82609A88(void *arg0, s32 arg1)
 extern s32 func_8004410C();
 
 void func_82609D84(void *arg0, s32 arg1) {
+    static s16 D_826156D0[] = { 151, 16 };
+    static s16 D_826156D4[] = { 149, 17 };
     s32 pad; // FAKE: unused slot above the locals; diff score 76 without it.
     u8 *base;
     s32 tilew;
@@ -2535,6 +2584,8 @@ extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 
 void func_8260A0B8(void *arg0, s32 arg1) {
+    static s16 D_826156D8[] = { 145, 13 };
+    static s16 D_826156DC[] = { 142, 10 };
     u8 *rows;
     u16 *texture;
     s32 stripWidth;
@@ -2605,6 +2656,8 @@ void func_8260A0B8(void *arg0, s32 arg1) {
 }
 
 void func_8260A6B4(void *arg0, s32 arg1) {
+    static s16 D_826156E0[] = { 147, 12 };
+    static s16 D_826156E4[] = { 145, 13 };
     u8 *rows;
     u16 *texture;
     s32 stripWidth;
@@ -2903,11 +2956,13 @@ void func_8260BE24(u8 *arg0, s32 arg1) {
 
 /* mkdraft:func_8260BEF4 begin */
 s32 func_80064590(s32, s32);                        /* extern */
-extern Color_RGBA8 D_826156F0;
-extern Color_RGBA8 D_826156F4;
-extern Color_RGBA8 D_826156F8;
 
 void func_8260BEF4(u8 *arg0, s32 arg1) {
+    static s16 D_826156E8[] = { 151, 16 };
+    static s16 D_826156EC[] = { 150, 18 };
+    static Color_RGBA8 D_826156F0 = { 0x9B, 0xFF, 0xFF, 0x00 };
+    static Color_RGBA8 D_826156F4 = { 0xFF, 0xFF, 0x9B, 0x00 };
+    static Color_RGBA8 D_826156F8 = { 0xFF, 0x64, 0xFF, 0x00 };
     s32 pad0;   // FAKE: holds the frame at 0x90 so sp88/sp8A sit at 0x88/0x8A
     s16 sp8A;
     s16 sp88;
@@ -2995,9 +3050,6 @@ extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (((Y) + (H)) - textureHeight), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) (((Y) + (H)) - textureHeight), (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) ((Y) + textureHeight), (s16) stripWidth, (s16) ((H) - (textureHeight * 2)), (s16) ((stripWidth * 3) << 5), 0, 0x400, 0, 0)
-/* Filler for D_82615600..D_826156FB (fragment20 data blob), so
- * func_8260C2B0's statics land at D_826156FC (.data pinned in datamig_bss.ld). */
-static u8 sFragment20DataGap0[0xFC] = { 0 };
 
 void func_8260C2B0(u8 *arg0, s32 arg1) {
     u8 *sub;
@@ -3071,6 +3123,8 @@ void func_8260C7D4(void *arg0, s32 arg1) {
 extern void func_8004D150(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 void func_8260C988(void *arg0, s32 arg1) {
+    static s16 D_82615708[] = { 163, 28 };
+    static s16 D_8261570C[] = { 161, 29 };
     s32 pad1; // FAKE: keeps the 0x70 frame; differ score 38 without it
     s32 px; s32 yoff; volatile s16 y; s16 x; s32 result;
     u8 *base; s32 index; s16 *table; s32 row; s32 cols; s32 step = 0x87;
@@ -3156,6 +3210,8 @@ extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 
 void func_8260CF84(u8 *arg0, s32 arg1)
 {
+    static s16 D_82615710[] = { 149, 17 };
+    static s16 D_82615714[] = { 145, 13 };
   u8 *base;
   s32 i;
   s32 col;
@@ -3285,6 +3341,8 @@ extern void func_8004D1C4(s32, s32, s32, s32, u8 *, s32, s32);
 extern s32 func_80008494(void);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 void func_8260D440(void *arg0, s32 arg1) {
+    static s16 D_82615718[] = { 151, 16 };
+    static s16 D_8261571C[] = { 149, 17 };
     u8 *base;
     s32 unused; /* FAKE: reserves 0xB8; 192 without it */
     s16 *img;
@@ -3433,6 +3491,12 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
 void func_8260DB98(u8 *arg0, s32 arg1) {
+    static u8 D_82615720[3] = { 0xFF, 0xFF, 0xFF };
+    static u8 D_82615724[3] = { 0xFF, 0x9B, 0x00 };
+    static u8 D_82615728[3] = { 0xFF, 0xFF, 0xFF };
+    static u8 D_8261572C[3] = { 0x00, 0xFF, 0xFF };
+    static u8 D_82615730[] = { 0x00, 0x97, 0x00, 0x10 };
+    static u8 D_82615734[] = { 0x00, 0x95, 0x00, 0x11 };
     s32 tex;
     Color_RGBA8 *env;
     Color_RGBA8 *prim;
@@ -3580,6 +3644,9 @@ void func_800496A4(s32 a0, s32 a1);
 void func_8004989C(s32 arg0);
 extern void func_800495BC(s32, s32, s32 *);
 void func_8260E1B4(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4) {
+    static u8 D_82615738[] = { 0x00, 0x0D, 0x01, 0xA5 };
+    static u8 D_8261573C[] = { 0x00, 0x8D, 0x00, 0x09 };
+    static u8 D_82615740[] = { 0x00, 0xAC, 0x00, 0x29 };
     s16 sp26;
     s16 sp24;
     s32 idx;
@@ -3640,6 +3707,7 @@ extern void func_8004972C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800498C4(void);
 extern void func_800499EC(void);
 void func_8260E398(void *arg0, s32 arg1) {
+    static u8 D_82615744[] = { 0xB4, 0x73, 0x78, 0xFF, 0xC3, 0x14, 0x32, 0x96, 0x96, 0xDC, 0xB4, 0xDC, 0x3C, 0x3C, 0xFF, 0x96, 0xB4, 0x14, 0x96, 0x64, 0xFF, 0xF5, 0x14, 0x19 };
     s16 y;
     s16 x;
     s32 index;
@@ -3926,7 +3994,7 @@ void func_8260ED40(void *arg0, s32 arg1) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
         func_800495F8(sp38, spD2 + 0xBC + arg1 * 0x1F, 0,
-                      func_8004C874(0x12, *(&D_8261552C + arg1)));
+                      func_8004C874(0x12, D_8261552C[arg1]));
     }
     func_8004972C(0xD2, 0, 0, 0xFF);
     func_800495F8(spD0 + 0x5C, spD2 + 0x2A, 0,
@@ -3982,6 +4050,9 @@ void func_8260F0DC(u8 *arg0) {
 }
 
 void func_8260F108(unk_func_8260F108 *state) {
+    static s16 D_8261575C = 10;
+    static s16 D_82615760 = 10;
+    static s16 D_82615764 = 20;
     s16 timer;
     s16 duration;
     s32 column;
@@ -4855,9 +4926,9 @@ void func_82610EE8(s16 *arg0) {
     }
 }
 
-extern s32 D_82615768;
 extern void func_826078B4(void *);
 void func_82610FF8(s16 *arg0) {
+    static s32 D_82615768 = 45;
     s32 i;
     u8 *entry;
 
@@ -5022,10 +5093,6 @@ void func_826112CC(u8 *arg0) {
 }
 
 extern s32 D_826153C0;
-extern s32 D_8261576C;
-extern s32 D_82615770;
-extern s32 D_82615774;
-extern s32 D_82615778;
 
 extern void func_826078B4(void *arg0);
 extern void func_826026E8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -5039,6 +5106,11 @@ extern void func_8260675C(u8 *arg0);
 // arg0+8 counts blocked frames, and arg0+0x18 is the entry count for the walk
 // over arg0+0x34F4 in the completed branch. D_8261576C is the start timestamp,
 // D_82615770/74/78 are the fade-in, fade-out and hold lengths.
+
+s32 D_8261576C = 20;
+s32 D_82615770 = 15;
+s32 D_82615774 = 30;
+s32 D_82615778 = 15;
 
 void func_826114DC(u8 *arg0) {
     s32 i;
@@ -5308,10 +5380,6 @@ void func_826119DC(void *arg0_) {
 #undef arg0
 #undef arg0
 
-/* Filler for D_82615708..D_8261577B, which stay in the fragment20 data blob.
- * It keeps func_82611D44's timing statics at their retail offset from
- * func_8260C2B0's statics (this .data is pinned in datamig_bss.ld). */
-static u8 sFragment20DataGap[0x74] = { 0 };
 
 
 extern void func_82602708(s32);
@@ -5501,12 +5569,14 @@ void func_826122A4(u8 *arg0) {
 }
 
 /* mkdraft:func_826123B0 begin */
-extern s32 D_82615794;
-extern s32 D_82615798;
-extern s32 D_8261579C;
 extern void func_82602708(s32 arg0);
 
 void func_826123B0(void *arg0) {
+    static s32 D_82615794 = 15;
+    static s32 D_82615798 = 40;
+    static s32 D_8261579C = 20;
+    static s32 D_826157A0 = 10;
+    static s32 D_826157A4 = 10;
     u8 *records;
     s32 seg1;
     s32 seg2;
@@ -5521,7 +5591,8 @@ void func_826123B0(void *arg0) {
     s32 hold;
     u8 *cursor;
 
-    seg1 = D_82615794; seg2 = D_82615798; // FAKE: one source line gives both loads the same .loc, which fixes the lui/lw interleaving; diff score 30 without it.
+    seg1 = D_82615794;
+    seg2 = D_82615798;
     seg3 = D_8261579C;
     (*(s16 *)((u8 *)arg0 + 6))++;
     pos = *(s16 *)((u8 *)arg0 + 6);
@@ -5734,9 +5805,9 @@ void func_826129AC(void *arg0) {
     }
 }
 
-extern s16 D_826157A8;
-extern s16 D_826157AC;
 void func_82612BD0(void *arg0) {
+    static s16 D_826157A8 = 30;
+    static s16 D_826157AC = 60;
     u8 *first;
     u8 *entry;
     u8 *sub;
@@ -5901,8 +5972,9 @@ void func_82612E1C(u8 *arg0) {
     }
 }
 
-extern s16 D_826157B0;
 void func_826131A4(u8 *arg0) {
+    static s16 D_826157B0 = 20;
+    static s16 D_826157B4 = 10;
     s32 i;
     s32 done;
     s32 ready;
@@ -6774,11 +6846,11 @@ void func_82614570(void *arg0) {
     } while (var_s2 != 0x33E0);
 }
 
-extern s16 D_826157B8[];
 extern s32 func_8004C990(s32, s32);
 extern void func_826082C0(u8 *, u8 *, s32, s32);
 
 void func_82614630(void *arg0) {
+    static s16 D_826157B8[] = { 0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 0 };
     struct State { u8 pad[2]; s16 alpha; };
     s32 result;
     struct Color { u8 r; u8 g; u8 b; } color1;
@@ -6822,8 +6894,8 @@ void func_8261479C(void *arg0) {
     func_8004D19C(0x141, 0xD0, result, 1, 0);
 }
 
-extern u8 D_82615524;
-extern u8 D_82615528;
+extern u8 D_82615524[];
+extern u8 D_82615528[];
 void func_826148D4(void *arg0) {
     struct State { u8 pad[0xE]; s16 index; s16 alpha; };
     s32 result;
@@ -6832,7 +6904,7 @@ void func_826148D4(void *arg0) {
 
     result = func_8004C990(0x5F, 0);
     gSPDisplayList(D_800D0510++, D_80094E78);
-    func_82607E40(&color1.r, &color2.r, &D_82615524, &D_82615528, ((struct State *)arg0)->index);
+    func_82607E40(&color1.r, &color2.r, D_82615524, D_82615528, ((struct State *)arg0)->index);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, color1.r, color1.g, color1.b, ((struct State *)arg0)->alpha);
     gDPSetPrimColor(D_800D0510++, 0, 0, color2.r, color2.g, color2.b, 0xFF);
@@ -7155,3 +7227,6 @@ void func_826150A4(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, int arg5) {
     }
 }
 /* mkdraft:func_826150A4 end */
+
+char D_826157D0[] = "%s %s";
+char D_826157D8[] = "RAND %d";

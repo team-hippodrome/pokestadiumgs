@@ -1885,10 +1885,10 @@ SECTIONS
         build/src/fragments/battle_prep/fragment20_128B10.o(.data);
         fragments_battle_prep_fragment20_12BB60 = .;
         build/src/fragments/battle_prep/fragment20_12BB60.o(.data);
-        fragments_battle_prep_fragment20_12C460 = .;
-        build/src/fragments/battle_prep/fragment20_12C460.o(.data);
         fragments_battle_prep_fragment20_data_13D410_data = .;
         build/asm/us/data/fragments/battle_prep/fragment20_data_13D410.data.o(.data);
+        fragments_battle_prep_fragment20_12C460 = .;
+        build/src/fragments/battle_prep/fragment20_12C460.o(.data);
         fragment20_DATA_END = .;
         fragment20_DATA_SIZE = ABSOLUTE(fragment20_DATA_END - fragment20_DATA_START);
         fragment20_RODATA_START = .;
