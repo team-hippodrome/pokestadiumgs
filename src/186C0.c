@@ -926,9 +926,7 @@ s32 func_800193B8(s32 flags) {
 
     count = 0;
     for (i = 0; i < gAudioContext.numNotes; i++) {
-        // FAKE: adding the note array after the index orders the addu operands like the
-        // original; diff score 10 without it.
-        note = i + (Note *)gAudioContext.notes;
+        note = (Note *)(gAudioContext.notes + i * 0x100);
         playback = note->playback;
         if (((NoteSampleFlags *)note->sample_state)->enabled) {
             sample_state = note->sample_state;
