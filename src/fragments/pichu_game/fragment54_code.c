@@ -212,7 +212,6 @@ void func_86600678(void) {
     s32 pad[4]; // FAKE
     s32 flagB;
     s32 flagA;
-    s32 pad2; // FAKE
     s32 r;
     s32 a0;
     s32 base;
@@ -1599,7 +1598,6 @@ void func_86603604(void) {
     scale2 = scale = (f32)((f64)alpha * 0.02 + 0.7);
     h = 1024.0f;
     off = (0.7 - (f64)scale) / 2; // FAKE
-    off = (0.7 - (f64)scale) / 2; // FAKE
     for (i = 0; i < 4; i++) {
         if (*(u8 *)((u8 *)D_86607224.panel + 0x2180) != 4) {
             g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
@@ -1625,7 +1623,6 @@ void func_86603604(void) {
             if (alpha == 0) {} // FAKE
             func_87F0D600(&D_86607224.unk14, i, D_86606E4C[i][0] + D_86606E94[i][0] * alpha + ox,
                           D_86606E4C[i][1] + D_86606E94[i][1] * alpha + oy, scale, scale);
-                          if (i == 0) {} // FAKE
             if (D_8660680C == 0) {} else {
                 g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
                 tex = (u8 *)func_8004C990(0x19A, 0);
@@ -1640,7 +1637,6 @@ void func_86603604(void) {
                         D_86606808--;
             if (ox == 0) {} // FAKE
                     }
-                    v = *p86606824; v = v; // FAKE
                 } else {
                     zero = 0;
                     jitter = zero;

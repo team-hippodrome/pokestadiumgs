@@ -138,7 +138,6 @@ void func_861001A0(void) {
     goto end; // FAKE: the jump to the next statement keeps the retail register allocation.
 end:
     ((Context861001A0 *)(u32)D_8610AD20)->index = 42;
-    if (c6 == 0) {} // FAKE
     func_86100120();
 }
 
