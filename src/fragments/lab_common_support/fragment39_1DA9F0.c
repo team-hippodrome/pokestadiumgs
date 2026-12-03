@@ -188,7 +188,7 @@ void func_88A00D0C(s32 arg0) {
     s32 pad[2]; // FAKE: dead stack pad; DIFF 2 without it
     u16 sp3C[2]; // FAKE: 2-element array only to force the 4-byte-aligned frame slot at 0x3c; DIFF 2 as a scalar u16
     s32 sp38_arr[2];
-    s32 sp2C; // FAKE: dead store; DIFF 13 without it
+    s32 pad2C;
     s32 temp_a1;
     s32 temp_s1;
     s32 temp_s1_2;

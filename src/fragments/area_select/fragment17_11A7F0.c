@@ -126,31 +126,25 @@ void func_8220B770(void) {
     D_822109D4 = func_8004C990(0x93, 0);
 }
 
-/* The overlay header at 0x822109C0 (D_822109C0 above). linker_scripts/us/datamig_bss.ld
- * pins this object's .data there. func_8220B7A0 uses this definition because IDO's
- * assembler gives its four stores one lui only when the symbol is defined in this
- * file. FAKE: the one-element array, indexed by a variable, keeps IDO from loading
- * the address into a base register. */
-
-static F17OverlayHeader sOverlayHeader[1] = { 0 };
-
 // Starts the overlay when it is idle: stores the position and the two colors
 // (D_822109CC, with alpha D_822109C8 = 255, and D_822109CF) that func_8220B478
 // draws with. Returns 1 when started and 0 when the overlay was already active.
 s32 func_8220B7A0(s32 x, s32 y, u8 *color, u8 *color2) {
     s32 result = 0;
-    s32 i = 0; // FAKE: constant index written as a variable (see F17OverlayHeader)
+    /* The overlay header at 0x822109C0 (D_822109C0 above); linker_scripts/us/datamig_bss.ld
+     * pins this object's .data there. */
+    static F17OverlayHeader sOverlayHeader = { 0 };
 
-    if (sOverlayHeader[i].state == 0) {
-        sOverlayHeader[i].state = 1;
-        sOverlayHeader[i].unk_02 = 0;
-        sOverlayHeader[i].x = x;
-        sOverlayHeader[i].y = y;
+    if (sOverlayHeader.state == 0) {
+        sOverlayHeader.state = 1;
+        sOverlayHeader.unk_02 = 0;
+        sOverlayHeader.x = x;
+        sOverlayHeader.y = y;
         *(Color_RGB8 *)D_822109CC = *(Color_RGB8 *)color;
         result = 1;
         *(Color_RGB8 *)D_822109CF = *(Color_RGB8 *)color2;
         D_822109C8 = 0xFF;
-        func_8220AE30(sOverlayHeader);
+        func_8220AE30(&sOverlayHeader);
     }
     return result;
 }
