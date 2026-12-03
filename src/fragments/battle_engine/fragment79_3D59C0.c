@@ -116,14 +116,18 @@ extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
 void func_841665D4(TrailPoolRecord *arg0) {
-    UNUSED f32 pad[5]; // FAKE: unreferenced local slots the frame reserves.
+    f64 grow = 2.0;
+    f32 floor_y = 0.0f;
+    f32 gain = 20.0f;
+    s32 next_age = 1;
     s32 i;
     f32 wave_scale = arg0->unk014;
     TrailPoolSample *var_s0 = &arg0->samples[0];
     f32 denom;
     f32 dy;
     Vec3f anchor;
-    UNUSED f32 pad2[3]; // FAKE: unreferenced local slots between the anchor and the frame bottom.
+    f64 step = 2.0;
+    s32 trigger = 21;
 
     for (i = 0; i < 10; i++, var_s0++) {
         if (i == 0) {
@@ -140,16 +144,16 @@ void func_841665D4(TrailPoolRecord *arg0) {
                 var_s0->angle += arg0->unk010;
                 var_s0->acceleration.x += __sinf(var_s0->angle) * wave_scale;
                 var_s0->acceleration.z += __cosf(var_s0->angle) * wave_scale;
-                if (arg0->unk004 >= 21) {
-                    arg0->age = 1;
+                if (arg0->unk004 >= trigger) {
+                    arg0->age = next_age;
                     arg0->unk004 = 0;
                     func_841098FC(&anchor);
                     denom = Math_AbsF32(anchor.x - var_s0->position.x);
-                    if (anchor.y < 0.0f) {
-                        anchor.y = 0.0f;
+                    if (anchor.y < floor_y) {
+                        anchor.y = floor_y;
                     }
                     dy = anchor.y - var_s0->position.y;
-                    var_s0->velocity.y = (dy * 20.0f) / denom;
+                    var_s0->velocity.y = (dy * gain) / denom;
                 }
                 break;
 
@@ -159,12 +163,12 @@ void func_841665D4(TrailPoolRecord *arg0) {
                 var_s0->position.z += var_s0->velocity.z;
                 var_s0->angle += arg0->unk010;
                 if (arg0->unk008 > 0) {
-                    var_s0->velocity.x += 2.0;
+                    var_s0->velocity.x += step;
                     if (var_s0->velocity.x > 20.0f) {
                         var_s0->velocity.x = 20.0f;
                     }
                 } else {
-                    var_s0->velocity.x -= 2.0;
+                    var_s0->velocity.x -= step;
                     if (var_s0->velocity.x < -20.0f) {
                         var_s0->velocity.x = -20.0f;
                     }
@@ -172,7 +176,7 @@ void func_841665D4(TrailPoolRecord *arg0) {
                 break;
             }
 
-            var_s0->scale += 2.0;
+            var_s0->scale += grow;
             if (arg0->unk018 < var_s0->scale) {
                 var_s0->scale = arg0->unk018;
             }
