@@ -2590,7 +2590,7 @@ void func_8260A0B8(void *arg0, s32 arg1) {
         for (i = 0; i < (*((s16 *) (rows + 6))); i++) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (stepX * (i % cols));
             y = (originY + yBase) + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (x + stripWidth), (s16) y, (s16) (width - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + width) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) x, (s16) (y + textureHeight), (s16) stripWidth, (s16) (height - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2672,7 +2672,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             xb = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             y = yA + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (x + stripWidth), (s16) y, (s16) (widthA - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) x, (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightA - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2681,7 +2681,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) ((y + heightA) - textureHeight), (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightA - (textureHeight * 2)), (s16) ((stripWidth * 3) << 5), 0, 0x400, 0, 0);
             y = yB + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) xb, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) xb, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (xb + stripWidth), (s16) y, (s16) (widthB - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((xb + widthB) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) xb, (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightB - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2740,7 +2740,7 @@ void func_8260AF30(void *arg0, s32 arg1) {
         for (i = 0; i < 4; i++) {
             x = (origin_x + x_base) + (step_x * (i % cols));
             y = (origin_y + y_base) + (step_y * (i / cols));
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
@@ -2793,7 +2793,7 @@ void func_8260B424(void *arg0, s32 arg1) {
         for (i = 0; i < 2; i++) {
             x = origin_x + x_base;
             y = (origin_y + y_base) + (step_y * i);
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
