@@ -829,6 +829,8 @@
     - [0x144790, c,       fragments/gym_leader_castle/fragment21_144790]
     - [0x147D10, c,       fragments/gym_leader_castle/fragment21_147D10]
     - [0x148600, data,    fragments/gym_leader_castle/fragment21_data]
+    - [0x148740, .data,   fragments/gym_leader_castle/fragment21_140B40] # the eight timing statics D_825087C0..D_825087DC of func_82501814/func_82501D18
+    - [0x148760, data,    fragments/gym_leader_castle/fragment21_data_148760]
     - [0x148C50, .rodata, fragments/gym_leader_castle/fragment21_143DD0] # func_82503F28's jump table, the last object before the relocation table
     - [0x148C80, data,    fragments/gym_leader_castle/fragment21_data_148C80]
 

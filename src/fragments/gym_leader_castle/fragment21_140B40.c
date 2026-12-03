@@ -624,11 +624,6 @@ void func_82501D18(Fragment21Fade *fade) {
     }
 }
 
-/* Filler for D_825087E0..D_82508D07, which stay in the fragment21 data blob.
- * It keeps func_82502854's D_82508D08 at its retail offset from the
- * timing statics above (this .data is pinned in datamig_bss.ld). */
-static u8 sFragment21DataGap[0x528] = { 0 };
-
 void func_8250202C(void) {
     func_82508268();
     switch (D_82508F8C) {                           /* irregular */
@@ -834,7 +829,7 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
 // defined here and pinned by datamig_bss.ld.
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 void func_82502854(s32 arg0) {
-    static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08 = { 0 };
+    static struct { s32 archive; s16 unk4; s16 unk6; } D_82508D08;
     s32 enabled;
     D_82508D08.archive = BinArchive_Open(func_800356CC(0xB), 0, 1, 1);
     D_82508D08.unk4 = 0;
@@ -1075,6 +1070,10 @@ extern void func_8004C8C0(s32);
 extern void func_800355E4(s32);
 extern void func_8004DCFC(u8 *, s32 *);
 extern void *func_8004C874(s32, s32);
+/* Runtime storage between func_82502854's record (0x82508D08) and
+ * func_82502EBC's (0x82508F70); other objects live there in retail. */
+static u8 sFragment21RuntimeGap[0x260];
+
 void func_82502EBC(s32 arg0, s32 arg1) {
     static struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; } D_82508F70;
     s32 res;

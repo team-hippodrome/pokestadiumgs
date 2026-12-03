@@ -383,20 +383,11 @@ SECTIONS
         build/src/fragments/gym_leader_castle/fragment21_144790.o(.data)
     }
 
-    /* func_82501814's five timing halfwords (D_825087C0..D_825087D0), a
-     * filler up to D_82508D08, then func_82502854's archive handle and two
-     * state halfwords, all in fragment 21's loaded data. IDO keeps those
-     * values in registers across stores (and shares one lui) only when they
-     * are function-scope statics. */
-    .fragment21_archive_8D08_data 0x825087C0 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data)
-    }
-
-    /* func_82502EBC's four state halfwords at D_82508F70. IDO shares one
-     * lui across the stores only when the record is a function-scope
-     * static. */
-    .fragment21_state_8F70_bss 0x82508F70 (NOLOAD) : SUBALIGN(2)
+    /* func_82502854's archive handle record at D_82508D08 and func_82502EBC's
+     * D_82508F70 record are fragment21_140B40's .bss, on the fragment's runtime
+     * storage after its data. IDO keeps those values in registers across
+     * stores (and shares one lui) only when they are function-scope statics. */
+    .fragment21_state_8D08_bss 0x82508D08 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/gym_leader_castle/fragment21_140B40.o(.bss)
     }
@@ -525,8 +516,6 @@ SECTIONS
            "fragment84 text entry buffer extent changed")
 }
 
-ASSERT(SIZEOF(.fragment21_archive_8D08_data) == 0x550,
-       "fragment21 archive record must retain its compiler section footprint");
 
 ASSERT(SIZEOF(.fragment73_preview_9A0_bss) == 32,
        "fragment73 preview state must keep its 0x20-byte footprint");

@@ -1949,7 +1949,6 @@ SECTIONS
         fragments_gym_leader_castle_fragment21_140700 = .;
         build/src/fragments/gym_leader_castle/fragment21_140700.o(.data);
         fragments_gym_leader_castle_fragment21_140B40 = .;
-        build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data);
         fragments_gym_leader_castle_fragment21_143DD0 = .;
         build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.data);
         fragments_gym_leader_castle_fragment21_144790 = .;
@@ -1958,6 +1957,9 @@ SECTIONS
         build/src/fragments/gym_leader_castle/fragment21_147D10.o(.data);
         fragments_gym_leader_castle_fragment21_data_data = .;
         build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o(.data);
+        build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data);
+        fragments_gym_leader_castle_fragment21_data_148760_data = .;
+        build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o(.data);
         build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata);
         fragments_gym_leader_castle_fragment21_data_148C80_data = .;
         build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o(.data);
