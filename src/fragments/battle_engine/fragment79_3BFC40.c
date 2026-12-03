@@ -1302,22 +1302,21 @@ void BattlePlan_AddPsychUpBonus(u8 *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-void func_84153D94(void *arg0, u8 arg1)
-{
-  s32 base;
-  void *table;
-  u8 *new_var;
-  volatile unsigned char amount;
-  base = ((s32) ((u32) arg0)) + 4;
-  if ((*((u8 *) (((u8 *) func_84154B64(arg1)) + 0x22))) == 0)
-  {
-    *((u8 *) ((((u8 *) ((u32) base)) + ((u32) arg1)) + 8)) = 0xFF;
-    amount = func_8414A2D0();
-    table = func_8414A3A0(arg1);
-    new_var = (u8 *) table;
-    *((u32 *) ((((u8 *) ((u32) base)) + (((u32) arg1) << 2)) + 0x34)) += (*((u8 *) (new_var + 0x3C))) * amount;
-    *((u8 *) ((u32) base)) |= 2;
-  }
+void func_84153D94(void *arg0, u8 arg1) {
+    u8 *base;
+    void *table;
+    u8 *entry;
+    u8 amount;
+
+    base = (u8 *)arg0 + 4;
+    if (func_84154B64(arg1)[0x22] == 0) {
+        base[arg1 + 8] = 0xFF;
+        amount = func_8414A2D0();
+        table = func_8414A3A0(arg1);
+        entry = table;
+        ((u32 *)(base + 0x34))[arg1] += entry[0x3C] * amount;
+        *base |= 2;
+    }
 }
 
 
