@@ -2130,8 +2130,10 @@ void func_8413AD98(u8 arg0, u8 arg1, u8 arg2) {
         func_84147228(13, arg0, 0, 7, arg2);
     }
 }
-// FAKE: volatile makes each use of arg1 reload it from its stack home; diff score 784 without it.
-void func_8413B08C(u8 arg0, volatile u8 arg1) {
+void func_8413B08C(arg0, arg1)
+    u8 arg0;
+    u8 arg1;
+{
     switch (((u8 *)D_84195248)[(u32)arg0 * 24 + 13]) {
     case 6:
         func_84147228(7, arg0, 0, 10, 0);

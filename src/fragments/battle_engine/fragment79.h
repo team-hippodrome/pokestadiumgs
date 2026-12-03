@@ -1569,7 +1569,7 @@ void func_8413A340(u8 arg0);
 void func_8413A8C4(u8 arg0);
 void func_8413AB2C(u8 arg0, u8 arg1, s8 arg2, u8 arg3);
 void func_8413AD98(u8 arg0, u8 arg1, u8 arg2);
-void func_8413B08C(u8 arg0, volatile u8 arg1);
+void func_8413B08C(u8 arg0, u8 arg1);
 void func_8413B254(u8 arg0);
 void func_8413BBEC(s32 arg0);
 void func_8413BD94(u8 arg0);
