@@ -1350,7 +1350,6 @@ SECTIONS
         fragments_menu_widget_library_fragment11_D9520 = .;
         build/src/fragments/menu_widget_library/fragment11_D9520.o(.data);
         fragments_menu_widget_library_fragment11_D9DE0 = .;
-        build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.data);
         fragments_menu_widget_library_fragment11_E1E10 = .;
         build/src/fragments/menu_widget_library/fragment11_E1E10.o(.data);
         fragments_menu_widget_library_fragment11_E35C0 = .;
@@ -1359,6 +1358,9 @@ SECTIONS
         build/src/fragments/menu_widget_library/fragment11_E3850.o(.data);
         fragments_menu_widget_library_fragment11_data_data = .;
         build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o(.data);
+        build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.data);
+        fragments_menu_widget_library_fragment11_data_E3A00_data = .;
+        build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o(.data);
         fragment11_DATA_END = .;
         fragment11_DATA_SIZE = ABSOLUTE(fragment11_DATA_END - fragment11_DATA_START);
         fragment11_RODATA_START = .;

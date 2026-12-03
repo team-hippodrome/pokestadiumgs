@@ -631,6 +631,8 @@
     - [0xE35C0, c,       fragments/menu_widget_library/fragment11_E35C0]
     - [0xE3850, c,       fragments/menu_widget_library/fragment11_E3850]
     - [0xE38A0, data,    fragments/menu_widget_library/fragment11_data]
+    - [0xE39F0, .data,   fragments/menu_widget_library/fragment11_D9DE0] # D_8160BE50 and func_81606800's sPanelColor
+    - [0xE3A00, data,    fragments/menu_widget_library/fragment11_data_E3A00]
     - [0xE3BB0, .rodata, fragments/menu_widget_library/fragment11_D9520] # func_816020BC's empty-string default and func_81601FA0's jump table.
     - [0xE3C60, .rodata, fragments/menu_widget_library/fragment11_D9DE0] # all of this object's strings, tables and jump tables, then the float literals of func_81603598 through func_81609A90
     - [0xE3E80, rodata]

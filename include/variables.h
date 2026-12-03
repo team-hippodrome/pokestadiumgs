@@ -845,8 +845,6 @@ extern u8 D_8160BE38[];
 extern u8 D_8160BE3C[];
 extern u8 D_8160BE40;
 extern u8 D_8160BE4C;
-extern u8 D_8160BE50;
-extern s32 D_8160BE5C;
 extern u32 D_8160BE60;
 extern u32 D_8160BE64;
 extern u32 D_8160BE68;

@@ -175,13 +175,6 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.bss)
     }
 
-    /* Four-byte panel color cache. Its original loaded zero word stays in
-     * the fragment data image; compiler BSS alignment has no load image. */
-    .fragment11_panel_color_cache_bss 0x8160BE5C (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.bss)
-    }
-
     /* fragment77_code.c defines D_8F809FC0 (36 bytes) ahead of func_8F801FC4's
      * statics; the symbol itself stays pinned at 0x8F809FC0 by undefined_syms_auto.ld,
      * so the section starts 36 bytes early to keep the statics at 0x8F809FC8. */
@@ -605,9 +598,6 @@ ASSERT(SIZEOF(.fragment66_output_bounds_bss) == 0x3150,
 
 ASSERT(SIZEOF(.fragment19_transition_5E68_bss) == 128,
        "fragment19 transition records must retain their native aligned input footprint");
-
-ASSERT(SIZEOF(.fragment11_panel_color_cache_bss) == 16,
-       "fragment11 panel color cache must retain its native aligned input footprint");
 
 ASSERT(SIZEOF(.fragment44_load_state_bss) == 16,
        "fragment44 loader state must retain its native aligned input footprint");
