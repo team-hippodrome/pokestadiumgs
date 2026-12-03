@@ -1313,7 +1313,7 @@ s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
 
 s32 func_8AC03AFC(s32 arg0, void *arg1) {
     s16 pos[2];
-    s32 k8 = 8;
+    s32 pad; // FAKE
     s32 unused; // FAKE
     if ((arg0 != 0) && (arg0 == 1)) {
         func_800504BC(pos);
@@ -1323,7 +1323,7 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
             s16 y;
             s16 w;
             s16 h;
-            x = *(s16 *)((u8 *)arg1 + k8) + pos[0];
+            x = *(s16 *)((u8 *)arg1 + 8) + pos[0];
             y = *(s16 *)((u8 *)arg1 + 0xA) + pos[1];
             w = *(s16 *)((u8 *)arg1 + 0xC);
             h = *(s16 *)((u8 *)arg1 + 0xE);
