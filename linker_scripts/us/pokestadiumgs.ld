@@ -905,8 +905,6 @@ SECTIONS
         build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.data);
         fragments_1_fragment1_tail = .;
         build/src/fragments/gym_leader_castle_clear/fragment1_tail.o(.data);
-        fragments_1_fragment1_data_data = .;
-        build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o(.data);
         fragment1_DATA_END = .;
         fragment1_DATA_SIZE = ABSOLUTE(fragment1_DATA_END - fragment1_DATA_START);
         fragment1_RODATA_START = .;
@@ -1041,11 +1039,13 @@ SECTIONS
         build/src/fragments/menu_ui_support/fragment4_B2D00.o(.data);
         fragments_menu_ui_support_fragment4_data_data = .;
         build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o(.data);
+        build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata);
+        fragments_menu_ui_support_fragment4_data_B42C0_data = .;
+        build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o(.data);
         fragment4_DATA_END = .;
         fragment4_DATA_SIZE = ABSOLUTE(fragment4_DATA_END - fragment4_DATA_START);
         fragment4_RODATA_START = .;
         build/asm/us/data/fragments/menu_ui_support/fragment4_header.o(.rodata);
-        build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata);
         build/src/fragments/menu_ui_support/fragment4_AFAA0.o(.rodata);
         build/src/fragments/menu_ui_support/fragment4_B2D00.o(.rodata);
         build/asm/us/data/fragments/menu_ui_support/fragment4_rodata_tail.rodata.o(.rodata);
@@ -1168,11 +1168,11 @@ SECTIONS
         fragments_7_fragment7_header = .;
         build/asm/us/data/fragments/mobile_stadium/fragment7_header.o(.data);
         fragments_7_fragment7_BA250 = .;
-        build/src/fragments/mobile_stadium/fragment7_BA250.o(.data);
         fragments_7_fragment7_C4C10 = .;
         build/src/fragments/mobile_stadium/fragment7_C4C10.o(.data);
         fragments_7_fragment7_data_data = .;
         build/asm/us/data/fragments/mobile_stadium/fragment7_data.data.o(.data);
+        build/src/fragments/mobile_stadium/fragment7_BA250.o(.data);
         fragment7_DATA_END = .;
         fragment7_DATA_SIZE = ABSOLUTE(fragment7_DATA_END - fragment7_DATA_START);
         fragment7_RODATA_START = .;
@@ -1302,8 +1302,6 @@ SECTIONS
         build/src/fragments/transfer_pak_select/fragment10_D4C50.o(.data);
         fragments_transfer_pak_select_fragment10_D5250 = .;
         build/src/fragments/transfer_pak_select/fragment10_D5250.o(.data);
-        fragments_transfer_pak_select_fragment10_data_data = .;
-        build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o(.data);
         fragment10_DATA_END = .;
         fragment10_DATA_SIZE = ABSOLUTE(fragment10_DATA_END - fragment10_DATA_START);
         fragment10_RODATA_START = .;
@@ -1354,7 +1352,6 @@ SECTIONS
         fragments_menu_widget_library_fragment11_D9520 = .;
         build/src/fragments/menu_widget_library/fragment11_D9520.o(.data);
         fragments_menu_widget_library_fragment11_D9DE0 = .;
-        build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.data);
         fragments_menu_widget_library_fragment11_E1E10 = .;
         build/src/fragments/menu_widget_library/fragment11_E1E10.o(.data);
         fragments_menu_widget_library_fragment11_E35C0 = .;
@@ -1363,6 +1360,9 @@ SECTIONS
         build/src/fragments/menu_widget_library/fragment11_E3850.o(.data);
         fragments_menu_widget_library_fragment11_data_data = .;
         build/asm/us/data/fragments/menu_widget_library/fragment11_data.data.o(.data);
+        build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.data);
+        fragments_menu_widget_library_fragment11_data_E3A00_data = .;
+        build/asm/us/data/fragments/menu_widget_library/fragment11_data_E3A00.data.o(.data);
         fragment11_DATA_END = .;
         fragment11_DATA_SIZE = ABSOLUTE(fragment11_DATA_END - fragment11_DATA_START);
         fragment11_RODATA_START = .;
@@ -1659,8 +1659,8 @@ SECTIONS
         fragment16_DATA_START = .;
         fragments_title_screen_fragment16_header = .;
         build/asm/us/data/fragments/title_screen/fragment16_header.o(.data);
-        fragments_title_screen_fragment16_data_data = .;
-        build/asm/us/data/fragments/title_screen/fragment16_data.data.o(.data);
+        fragments_title_screen_fragment16_code_data = .;
+        build/src/fragments/title_screen/fragment16_code.o(.data);
         fragments_title_screen_fragment16_10E250 = .;
         build/src/fragments/title_screen/fragment16_10E250.o(.data);
         fragments_title_screen_fragment16_10F180_data = .;
@@ -1673,7 +1673,6 @@ SECTIONS
         build/asm/us/data/10F1C0.rodata.o(.rodata);
         build/asm/us/data/fragments/title_screen/fragment16_header.o(.rodata);
         fragments_title_screen_fragment16_code = .;
-        build/src/fragments/title_screen/fragment16_code.o(.data);
         fragments_title_screen_fragment16_tail_data = .;
         build/asm/us/data/fragments/title_screen/fragment16_tail.data.o(.data);
         fragment16_RODATA_END = .;
@@ -1890,10 +1889,10 @@ SECTIONS
         build/src/fragments/battle_prep/fragment20_128B10.o(.data);
         fragments_battle_prep_fragment20_12BB60 = .;
         build/src/fragments/battle_prep/fragment20_12BB60.o(.data);
-        fragments_battle_prep_fragment20_12C460 = .;
-        build/src/fragments/battle_prep/fragment20_12C460.o(.data);
         fragments_battle_prep_fragment20_data_13D410_data = .;
         build/asm/us/data/fragments/battle_prep/fragment20_data_13D410.data.o(.data);
+        fragments_battle_prep_fragment20_12C460 = .;
+        build/src/fragments/battle_prep/fragment20_12C460.o(.data);
         fragment20_DATA_END = .;
         fragment20_DATA_SIZE = ABSOLUTE(fragment20_DATA_END - fragment20_DATA_START);
         fragment20_RODATA_START = .;
@@ -1950,7 +1949,6 @@ SECTIONS
         fragments_gym_leader_castle_fragment21_140700 = .;
         build/src/fragments/gym_leader_castle/fragment21_140700.o(.data);
         fragments_gym_leader_castle_fragment21_140B40 = .;
-        build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data);
         fragments_gym_leader_castle_fragment21_143DD0 = .;
         build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.data);
         fragments_gym_leader_castle_fragment21_144790 = .;
@@ -1959,6 +1957,12 @@ SECTIONS
         build/src/fragments/gym_leader_castle/fragment21_147D10.o(.data);
         fragments_gym_leader_castle_fragment21_data_data = .;
         build/asm/us/data/fragments/gym_leader_castle/fragment21_data.data.o(.data);
+        build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data);
+        fragments_gym_leader_castle_fragment21_data_148760_data = .;
+        build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148760.data.o(.data);
+        build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata);
+        fragments_gym_leader_castle_fragment21_data_148C80_data = .;
+        build/asm/us/data/fragments/gym_leader_castle/fragment21_data_148C80.data.o(.data);
         fragment21_DATA_END = .;
         fragment21_DATA_SIZE = ABSOLUTE(fragment21_DATA_END - fragment21_DATA_START);
         fragment21_RODATA_START = .;
@@ -1966,7 +1970,6 @@ SECTIONS
         build/src/fragments/gym_leader_castle/fragment21_13FFA0.o(.rodata);
         build/src/fragments/gym_leader_castle/fragment21_140700.o(.rodata);
         build/src/fragments/gym_leader_castle/fragment21_140B40.o(.rodata);
-        build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata);
         build/src/fragments/gym_leader_castle/fragment21_144790.o(.rodata);
         build/src/fragments/gym_leader_castle/fragment21_147D10.o(.rodata);
         fragment21_RODATA_END = .;
@@ -3421,7 +3424,6 @@ SECTIONS
         fragments_earls_pokemon_academy_fragment44_1F5BD0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_1F5BD0.o(.data);
         fragments_earls_pokemon_academy_fragment44_1F5F20 = .;
-        build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data);
         fragments_earls_pokemon_academy_fragment44_1F6BF0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_1F6BF0.o(.data);
         fragments_earls_pokemon_academy_fragment44_1F7DD0 = .;
@@ -3437,7 +3439,6 @@ SECTIONS
         fragments_earls_pokemon_academy_fragment44_2030B0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.data);
         fragments_earls_pokemon_academy_fragment44_204950 = .;
-        build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.data);
         fragments_earls_pokemon_academy_fragment44_205C30 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_205C30.o(.data);
         fragments_earls_pokemon_academy_fragment44_207AF0 = .;
@@ -3462,6 +3463,12 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.data);
         fragments_earls_pokemon_academy_fragment44_data_data = .;
         build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o(.data);
+        build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data);
+        fragments_earls_pokemon_academy_fragment44_data_214810_data = .;
+        build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o(.data);
+        build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.data);
+        fragments_earls_pokemon_academy_fragment44_data_2153E0_data = .;
+        build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o(.data);
         fragment44_DATA_END = .;
         fragment44_DATA_SIZE = ABSOLUTE(fragment44_DATA_END - fragment44_DATA_START);
         fragment44_RODATA_START = .;
@@ -4193,8 +4200,6 @@ SECTIONS
         build/asm/us/data/fragments/chansey_game/fragment56_header.o(.data);
         fragments_chansey_game_fragment56_code = .;
         build/src/fragments/chansey_game/fragment56_code.o(.data);
-        fragments_chansey_game_fragment56_data_data = .;
-        build/asm/us/data/fragments/chansey_game/fragment56_data.data.o(.data);
         fragment56_DATA_END = .;
         fragment56_DATA_SIZE = ABSOLUTE(fragment56_DATA_END - fragment56_DATA_START);
         fragment56_RODATA_START = .;
@@ -4814,8 +4819,6 @@ SECTIONS
         build/asm/us/data/fragments/credits/fragment66_header.o(.data);
         fragments_66_fragment66_code = .;
         build/src/fragments/credits/fragment66_code.o(.data);
-        fragments_66_fragment66_data_data = .;
-        build/asm/us/data/fragments/credits/fragment66_data.data.o(.data);
         fragment66_DATA_END = .;
         fragment66_DATA_SIZE = ABSOLUTE(fragment66_DATA_END - fragment66_DATA_START);
         fragment66_RODATA_START = .;

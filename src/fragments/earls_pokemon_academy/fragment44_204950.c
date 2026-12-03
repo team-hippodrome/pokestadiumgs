@@ -3,6 +3,9 @@
 #include "4CC20.h"
 #include "638E0.h"
 #include "641E0.h"
+
+unk_D_8AF27150 *D_8AF27150 = (unk_D_8AF27150 *)D_8AF2A5B8;
+s32 D_8AF27154[3] = { 0, 0, 0 };
 extern void _bzero(s32 *, s32);
 extern void _bzero(s32 *, s32);
 
@@ -461,7 +464,7 @@ extern void func_8AC0077C(s32, s32, s32, s32);
 
 void func_8AF176C4(void) {
     // Function-scope static: retail reloads it with separate lui/lh and lui/sh.
-    static s16 sRedrawCount;
+    static s16 sRedrawCount = 0;
     s32 i;
     s32 j;
     u8 *entry;

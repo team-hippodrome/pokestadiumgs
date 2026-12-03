@@ -7,18 +7,18 @@
 #include "audio_cue_dispatch.h"
 
 
-// Queued event state at 0x800D1AB8, first in this file's .bss. func_8002A25C and
-// func_8002C2E0 each share one `lui $at` between constant-index accesses to it, which IDO
-// emits only for a symbol defined in the same file.
+// Audio command queue at 0x800D1A90, first in this file's .bss.
+s32 gAudioCommandQueue[10];
+
+// Queued event state at 0x800D1AB8. func_8002A25C and func_8002C2E0 each share one
+// `lui $at` between constant-index accesses to it, which IDO emits only for a symbol
+// defined in the same file.
 AudioQueuedState gAudioQueuedState;
 
 // func_800289B0 shifts these 24 IDs toward the oldest entry.
 u32 gAudioRecentSoundHistory[24];
 
 
-// Spell out the initializer to retain the correct ELF object size in IDO.
-// NOLOAD places this zero-initialized queue at its loader-cleared address.
-s32 gAudioCommandQueue[10] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 AudioHistorySelection gAudioHistorySelection;
 
 extern BattleMetadata84 D_800D1B98[];
@@ -36,8 +36,8 @@ extern u8 D_800D26A0[], D_800D26A2[], D_800D26A4[], D_800D26A6[], D_800D26A8[], 
 extern u8 *D_800D2608[];
 extern u8 D_80091F08[], D_80091F18[], D_80091F20[], D_80091F28[], D_80091F30[], D_80091F38[], D_80091F40[];
 extern u8 D_80091F48[], D_80091F50[], D_80091F58[], D_80091F6C[];
-// This file defines the audio run 0x800D1A90..0x800D2630: the command queue (.data), then
-// in .bss the queued state, the 24-word history, the selection and the remaining state.
+// This file defines the audio run 0x800D1A90..0x800D2630 in .bss: the command queue, the
+// queued state, the 24-word history, the selection and the remaining state.
 // IDO lays .bss out in the order each symbol is first declared, so these definitions sit
 // ahead of every extern use. datamig_bss.ld retains all runtime addresses.
 // func_8002C2E0 shares one `lui`

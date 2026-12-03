@@ -9,6 +9,32 @@
 #include "4CC20.h"
 extern void _bzero(void *, s32);
 
+// Read by fragment16_10E250.c.
+s16 D_82001C10[20] = { 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 69, 70, 71, 72, 0 };
+s32 D_82001C38[][2] = {
+    { 0, 5 },
+    { 0, 4 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+    { 0, 5 },
+};
+void *D_82001CD0 = NULL;
+s32 D_82001CD4 = 0;
+
 
 // The initializer clears this 0x144-byte state: a 22-byte header,
 // a 15-by-20 signed-byte grid, and natural trailing alignment.
@@ -180,9 +206,8 @@ s32 func_8200070C(void) {
 // mode-2 blink; mode 3 pulses until the overlay is opaque past the limit, then
 // mode 4 ramps it back to clear and finishes in mode 5.
 void func_82000794(void) {
-    // Phase lengths in frames (retail D_82001CD8..D_82001CEC; datamig_bss.ld
-    // pins this object's .rodata there). IDO reloads them after calls only
-    // as statics of this function.
+    // Phase lengths in frames (D_82001CD8..D_82001CEC). IDO reloads them
+    // after calls only as statics of this function.
     static s32 sBlinkFadeIn = 16;
     static s32 sBlinkHold = 20;
     static s32 sBlinkFadeOut = 16;
@@ -255,6 +280,12 @@ void func_82000794(void) {
             break;
     }
 }
+
+// Gradient colours read by fragment16_10E250.c.
+Color_RGB8 D_82001CF0 = { 0x00, 0x00, 0x1E };
+Color_RGB8 D_82001CF4 = { 0x00, 0x00, 0x96 };
+Color_RGB8 D_82001CF8 = { 0x00, 0x00, 0x1E };
+Color_RGB8 D_82001CFC = { 0x00, 0x00, 0x96 };
 
 extern Fragment16Fade D_82001EA4;
 void Fragment16_DrawFadingOverlay(void) {

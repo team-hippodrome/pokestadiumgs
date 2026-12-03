@@ -21,19 +21,6 @@ SECTIONS
     ASSERT(ADDR(.audio_request_state_data) == D_800918EC,
            "audio request tick address changed")
 
-
-    /* Fragment 1's function-scope statics in the fragment's loaded data:
-     * D_83503CDC..D_83503CF8 (func_83500300), D_83503CFC/D_83503D00
-     * (func_8350182C) and D_83503D10..D_83503D30 (func_83501DC0), with the
-     * unreferenced words between them. The data image supplies the values.
-     * IDO pads the object's .data to 16 bytes. */
-    .fragment1_statics_data 0x83503CDC (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.data)
-    }
-    ASSERT(SIZEOF(.fragment1_statics_data) == 96,
-           "fragment1 statics extent changed")
-
     /* Fragment 1's D_835040E4 (func_83501DC0's frame timer), in the
      * fragment's runtime storage. IDO pads the object's .bss to 16 bytes. */
     .fragment1_timer_bss 0x835040E4 (NOLOAD) : SUBALIGN(4)
@@ -52,15 +39,6 @@ SECTIONS
     }
     ASSERT(SIZEOF(.fragment69_table_bss) == 0x410,
            "fragment69 table extent changed")
-
-    /* Fragment 7's text-style slots D_8300F8D8..D_8300F8F0 (function-scope
-     * statics of func_830043F0), D_8300F8F8/D_8300F900 (func_83004FC0) and
-     * D_8300F908/D_8300F910 (func_83005740), in the fragment's loaded data
-     * (zero in the data image). */
-    .fragment7_text_state_bss 0x8300F8D8 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/mobile_stadium/fragment7_BA250.o(.bss)
-    }
 
     /* The preview initializer uses the work record in fragment 22's
      * loaded data. Keep IDO's static storage references on that record. */
@@ -108,17 +86,6 @@ SECTIONS
         build/src/fragments/custom_rules_editor/fragment82_420EA0.o(.data)
     }
 
-    /* func_826067D4's four function-static timings (D_826155B0..D_826155BC),
-     * then func_82606B28's two function-static limits (6 and 3) at
-     * D_826155C0/D_826155C4, all in fragment 20's loaded data; IDO only
-     * reloads them after calls when they are statics of those functions. A
-     * filler then reaches func_82611D44's six timing statics at
-     * D_8261577C..D_82615790. */
-    .fragment20_slot_fade_data 0x826155B0 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/battle_prep/fragment20_12C460.o(.data)
-    }
-
     /* Fragment 20's mode state block D_8261A490 (0x35DC bytes). It is
      * defined in fragment20_12C460.c so as1 folds the shared-page `lui $at`
      * for stores to its fields, as in func_82614CE0. */
@@ -127,22 +94,10 @@ SECTIONS
         build/src/fragments/battle_prep/fragment20_12C460.o(.bss)
     }
 
-    /* func_82801A08's pulse period and phase statics (60.0f, 0.0f). */
-    .fragment10_pulse_data 0x8280283C (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/transfer_pak_select/fragment10_D5250.o(.data)
-    }
-
     /* func_82801D7C's last-color static, in fragment 10's loaded data. */
     .fragment10_panel_color_bss 0x82802A60 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/transfer_pak_select/fragment10_D5250.o(.bss)
-    }
-
-    /* func_8AF176C4's redraw counter static, in fragment 44's loaded data. */
-    .fragment44_redraw_count_bss 0x8AF27160 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.bss)
     }
 
     .fragment61_state_bss 0x86B17A78 (NOLOAD) : SUBALIGN(4)
@@ -161,13 +116,6 @@ SECTIONS
     .fragment79_random_bytes 0x84195188 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/battle_engine/fragment79_393CA0.o(.bss)
-    }
-
-    /* The compiled switch addresses the retail table in fragment 4's
-     * loaded data. Its 108-byte table is followed by IDO alignment. */
-    .fragment4_archive_dispatch_table 0x81805C64 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata)
     }
 
     /* fragment45_22AB80's function statics: func_8AB07538's state
@@ -220,35 +168,12 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.bss)
     }
 
-    /* Four-byte panel color cache. Its original loaded zero word stays in
-     * the fragment data image; compiler BSS alignment has no load image. */
-    .fragment11_panel_color_cache_bss 0x8160BE5C (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/menu_widget_library/fragment11_D9DE0.o(.bss)
-    }
-
     /* fragment77_code.c defines D_8F809FC0 (36 bytes) ahead of func_8F801FC4's
      * statics; the symbol itself stays pinned at 0x8F809FC0 by undefined_syms_auto.ld,
      * so the section starts 36 bytes early to keep the statics at 0x8F809FC8. */
     .fragment77_list_cursor_bss 0x8F809FA4 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/debug_pokemon_editor/fragment77_code.o(.bss)
-    }
-
-    /* Pool-drain counter, explicitly initialized to zero. Its retail zero
-     * word remains in the loaded data blob. Only this scalar belongs here;
-     * compiler alignment bytes have no load image. */
-    .fragment56_drain_counter_data 0x86808048 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/chansey_game/fragment56_code.o(.data)
-    }
-
-    /* Texture callback's four-byte frame counter. The loaded data blob keeps
-     * the retail zero initializer; compiler section alignment contributes only
-     * NOLOAD tail space. This word overlays the fragment's loaded image. */
-    .fragment56_texture_counter_bss 0x86807CFC (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/chansey_game/fragment56_code.o(.bss)
     }
 
     /* Spline trio (func_8290E040/E0FC/E1D8) function statics: retail stores
@@ -360,13 +285,6 @@ SECTIONS
     {
         build/src/fragments/area_select/fragment17_1154C0.o(.bss)
     }
-    /* func_8230010C's sDuration and func_82300AF8's slide/fade frame counts
-     * (function statics) over the loaded words at 0x82305B84..0x82305B93 in
-     * fragment 19's data. */
-    .fragment19_wipe_duration_5B84_data 0x82305B84 (NOLOAD) : SUBALIGN(2)
-    {
-        build/src/fragments/cup_select/fragment19_121100.o(.data)
-    }
     /* Fragment 19's wipe setup record (sWipeSetup at 0x82305E68, used by
      * func_82302320), then the loader-cleared color/state header, transition
      * rows and state halfwords (sState5EE4). The input sections contain the
@@ -392,14 +310,6 @@ SECTIONS
     .fragment45_panel_phase_data 0x8AB12CB0 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.data)
-    }
-    /* fragment44's selection pulse statics at 0x8AF26580 (func_8AF08390's
-     * sObjs pointer table and sPhase counter, function-scope statics so IDO
-     * keeps the retail lui/addiu bases). NOLOAD view of bytes in the loaded
-     * fragment44 data. */
-    .fragment44_select_pulse_data 0x8AF26580 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data)
     }
     /* fragment79's side flags at 0x8419E918 (sFlags, a function-scope static
      * in func_84154948 so as1 shares the `lui $at` for its stores). NOLOAD view
@@ -435,14 +345,6 @@ SECTIONS
     .fragment16_state_1D58_bss 0x82001D58 (NOLOAD) : SUBALIGN(2)
     {
         build/src/fragments/title_screen/fragment16_code.o(.bss)
-    }
-    /* func_82000794's six function-static phase lengths live in fragment
-     * 16's loaded data at D_82001CD8..D_82001CEC; IDO only reloads them
-     * after calls when they are statics of that function. The data image
-     * supplies their values. */
-    .fragment16_fade_lengths_data 0x82001CD8 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/title_screen/fragment16_code.o(.data)
     }
     /* Adjacent state halfwords used by the fragment 17 panel helpers. */
     .fragment17_state_10C32_bss 0x82210C32 (NOLOAD) : SUBALIGN(2)
@@ -481,20 +383,11 @@ SECTIONS
         build/src/fragments/gym_leader_castle/fragment21_144790.o(.data)
     }
 
-    /* func_82501814's five timing halfwords (D_825087C0..D_825087D0), a
-     * filler up to D_82508D08, then func_82502854's archive handle and two
-     * state halfwords, all in fragment 21's loaded data. IDO keeps those
-     * values in registers across stores (and shares one lui) only when they
-     * are function-scope statics. */
-    .fragment21_archive_8D08_data 0x825087C0 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/gym_leader_castle/fragment21_140B40.o(.data)
-    }
-
-    /* func_82502EBC's four state halfwords at D_82508F70. IDO shares one
-     * lui across the stores only when the record is a function-scope
-     * static. */
-    .fragment21_state_8F70_bss 0x82508F70 (NOLOAD) : SUBALIGN(2)
+    /* func_82502854's archive handle record at D_82508D08 and func_82502EBC's
+     * D_82508F70 record are fragment21_140B40's .bss, on the fragment's runtime
+     * storage after its data. IDO keeps those values in registers across
+     * stores (and shares one lui) only when they are function-scope statics. */
+    .fragment21_state_8D08_bss 0x82508D08 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/gym_leader_castle/fragment21_140B40.o(.bss)
     }
@@ -513,14 +406,6 @@ SECTIONS
     .fragment21_timer_8F78_bss 0x82508F78 (NOLOAD) : SUBALIGN(2)
     {
         build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.bss)
-    }
-
-    /* func_82503F28's compiled switch addresses the retail table at
-     * jtbl_82508CD0 in fragment 21's loaded data (nine cases, then IDO
-     * alignment). */
-    .fragment21_state_dispatch_table 0x82508CD0 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata)
     }
 
     .fragment21_state_8FF0_bss 0x82508FF0 (NOLOAD) : SUBALIGN(2)
@@ -595,21 +480,10 @@ SECTIONS
     {
         build/src/fragments/credits/fragment66_code.o(.bss)
     }
-    /* func_82E01CE8's three function statics in fragment 66's loaded data
-     * (D_82E05444..D_82E0544C); the retail data image supplies their values. */
-    .fragment66_intro_state_data 0x82E05444 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/credits/fragment66_code.o(.data)
-    }
-    /* Real command queue: explicit all-zero C data, loader cleared. */
-    .audio_queue_prefix_bss 0x800D1A90 (NOLOAD) : SUBALIGN(8)
-    {
-        build/src/290C0.o(.data)
-    }
-    /* Queued event state, the twenty-four recent sound IDs (shifted by
-     * func_800289B0), two active slots, following bytes, and all remaining
-     * audio objects. */
-    .audio_remaining_bss 0x800D1AB8 (NOLOAD) : SUBALIGN(8)
+    /* The command queue, the queued event state, the twenty-four recent
+     * sound IDs (shifted by func_800289B0), two active slots, following
+     * bytes, and all remaining audio objects. */
+    .audio_remaining_bss 0x800D1A90 (NOLOAD) : SUBALIGN(8)
     {
         build/src/290C0.o(.bss)
     }
@@ -642,8 +516,6 @@ SECTIONS
            "fragment84 text entry buffer extent changed")
 }
 
-ASSERT(SIZEOF(.fragment21_archive_8D08_data) == 0x550,
-       "fragment21 archive record must retain its compiler section footprint");
 
 ASSERT(SIZEOF(.fragment73_preview_9A0_bss) == 32,
        "fragment73 preview state must keep its 0x20-byte footprint");
@@ -697,16 +569,9 @@ ASSERT(SIZEOF(.fragment57_dialog_context_bss) == 0x100,
 
 ASSERT(SIZEOF(.fragment66_output_bounds_bss) == 0x3150,
        "fragment66 runtime bss must end after func_82E01CE8's counters");
-ASSERT(SIZEOF(.fragment66_intro_state_data) == 16,
-       "fragment66 intro state must retain its 16-byte aligned footprint");
 
-ASSERT(SIZEOF(.fragment19_wipe_duration_5B84_data) == 16,
-       "fragment19 wipe duration must retain its native aligned input footprint");
 ASSERT(SIZEOF(.fragment19_transition_5E68_bss) == 128,
        "fragment19 transition records must retain their native aligned input footprint");
-
-ASSERT(SIZEOF(.fragment11_panel_color_cache_bss) == 16,
-       "fragment11 panel color cache must retain its native aligned input footprint");
 
 ASSERT(SIZEOF(.fragment44_load_state_bss) == 16,
        "fragment44 loader state must retain its native aligned input footprint");
@@ -715,9 +580,7 @@ ASSERT(SIZEOF(.fragment44_row_job_bss) == 16,
 
 ASSERT(audio_storage_RAM_START == 0x800D1A90 && audio_storage_RAM_END == 0x800D2630,
        "audio RAM reservation endpoints moved");
-ASSERT(SIZEOF(.audio_queue_prefix_bss) == 48,
-       "audio command queue must retain its native aligned input footprint");
-ASSERT(SIZEOF(.audio_remaining_bss) == 2944,
+ASSERT(SIZEOF(.audio_remaining_bss) == 2976,
        "audio input BSS footprint changed");
 ASSERT(gAudioCommandQueue == 0x800D1A90 && gAudioQueuedState == 0x800D1AB8,
        "audio queue prefix moved");
@@ -730,21 +593,13 @@ ASSERT(ADDR(.fragment16_state_1D58_bss) == 0x82001D58 &&
        SIZEOF(.fragment16_state_1D58_bss) == 352,
        "fragment 16 grid state input footprint changed");
 
-ASSERT(SIZEOF(.fragment4_archive_dispatch_table) == 112,
-       "fragment 4 archive dispatch table footprint changed");
-
-ASSERT(SIZEOF(.fragment21_state_dispatch_table) == 48,
-       "fragment21 state dispatch table must keep nine cases plus IDO alignment");
 
 ASSERT(SIZEOF(.fragment21_timer_8F78_bss) == 16,
        "fragment21 timer halfwords must keep their 16-byte compiler footprint");
 
-
 /* The assembly switch table targets these return blocks in the C function. */
 .L81307278 = func_81307228 + 0x50;
 .L81307280 = func_81307228 + 0x58;
-ASSERT(SIZEOF(.fragment20_slot_fade_data) == 0x1F0, "fragment 20 slot fade limits footprint changed");
-ASSERT(SIZEOF(.fragment16_fade_lengths_data) == 0x20, "fragment 16 fade lengths footprint changed");
 ASSERT(SIZEOF(.fragment10_panel_color_bss) == 16, "fragment 10 panel color footprint changed");
 ASSERT(SIZEOF(.fragment22_preview_state) == 32, "fragment 22 preview state footprint changed");
 ASSERT(SIZEOF(.fragment79_random_bytes) == 16, "fragment 79 random buffer footprint changed");
@@ -761,7 +616,6 @@ ASSERT(SIZEOF(.fragment82_deck_menu_state_data) == 272,
 .L8002B400 = func_8002B2FC + 0x104;
 .L8002B424 = func_8002B2FC + 0x128;
 
-ASSERT(SIZEOF(.fragment10_pulse_data) == 16, "fragment 10 pulse statics footprint changed");
 /* Case targets for fragment 45's command dispatch table. */
 .L8AB06518 = func_8AB064C4 + 0x54;
 .L8AB06528 = func_8AB064C4 + 0x64;
