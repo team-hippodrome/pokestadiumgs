@@ -103,7 +103,7 @@ extern u8 D_81510464[]; // boot logo tiles
 extern u8 D_8152FC89;
 extern s32 D_8152EA60;
 void func_815099E0(GbEmuContext* emu);
-void func_815090B8(u16* fb, s32 index);
+s32 func_815090B8(u16* fb, s32 index);
 s32 func_815091B0(s32 index);
 typedef struct {
     /* 0x0000 */ u8 unk_0000[0x21E4];
@@ -735,7 +735,44 @@ void func_81502CC0(u16* dst, s32 direction, s32 frame) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502E1C.s")
+void func_81502E1C(s32 overlay_index, s32 text_offset) {
+    s32 x;
+    s32 version;
+    s32 unused;
+    u8* fb;
+    s32 text;
+    s32 width;
+    s32 count;
+    s32 tmp;
+    u8* pos;
+
+    fb = D_8152EA48[overlay_index];
+    bzero(D_8152EA48[overlay_index], 0x2800);
+
+    version = D_8152EA30->unk_5D45;
+    if (version != 0) {
+        version--;
+    }
+    if (text_offset != 0) {
+        text = 2;
+    } else {
+        text = 1;
+    }
+    width = func_815091B0(text);
+    x = (D_8152EA30->unk_53FC - width + 0x68) / 2;
+    tmp = (s32)(fb + x * 2);
+    func_81502BBC(tmp, D_81510B64[version], width + 0x3A);
+    D_8152FC87 = 2;
+    func_815090B8((u16*)(tmp + 8), text);
+    tmp = x + width;
+    pos = fb + tmp * 2;
+    func_81501CDC((u16*)(pos + 0x790), (u16*)(D_8153108C + 0x9970), 0, 0x10, 0xA);
+    count = version * 0x90;
+    func_81501CDC((u16*)(pos + 0x554), (u16*)(count * 2 + D_8153108C + 0xBDB0), 0, 0xC, 0xC);
+    D_8152FC86 = tmp + 0x1A;
+    D_8152FC7B = 0;
+    func_81502CC0((u16*)fb, text_offset, 0);
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502FBC.s")
 
@@ -1603,7 +1640,7 @@ u8 func_8150FD68(u16 address);
 s32 func_81509FB4(GbEmuContext* emu, s32 cycles);
 void func_8150665C(GbEmuContext* emu);
 void func_815049AC(GbEmuContext* emu);
-void func_81509810(GbEmuContext* emu, u8* border);
+s32 func_81509810(GbEmuContext* emu, u8* border);
 extern u8* D_8152FC94; // byte in the cartridge ROM image patched every frame
 extern u32 D_8151092C[8]; // cartridge ROM sizes by header code
 extern u8 D_8152FC84;
@@ -1621,12 +1658,12 @@ extern u8 D_8152E390[];
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506D9C.s")
 
-void func_815090B8(u16* fb, s32 index) {
+s32 func_815090B8(u16* fb, s32 index) {
     if (index < 0) {
-        func_81501DCC(fb, *(D_81530F74->x - index), *(D_81530F74->y - index), *(D_81530F74->lineHeight - index),
+        return func_81501DCC(fb, *(D_81530F74->x - index), *(D_81530F74->y - index), *(D_81530F74->lineHeight - index),
                       *(D_81530F74->fontSize - index), *(D_81530F74->palette - index), D_81530F78);
     } else {
-        func_81501DCC(fb, D_81530F74->x[index], D_81530F74->y[index], D_81530F74->lineHeight[index],
+        return func_81501DCC(fb, D_81530F74->x[index], D_81530F74->y[index], D_81530F74->lineHeight[index],
                       D_81530F74->fontSize[index], D_81530F74->palette[index], (u8*)D_81530CB0[index]);
     }
 }
