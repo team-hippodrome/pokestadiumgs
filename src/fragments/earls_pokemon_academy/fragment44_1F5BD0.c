@@ -89,7 +89,7 @@ extern s32 D_8AF2BDCC;
 void func_8AF07AAC(s32 arg0)
 {
   u8 *object;
-  s16 pad; // FAKE: unused; home slot 0x18(sp) for entry instead of 0x1c(sp); diff score 8 without it.
+  s32 kxAB = 0xAB;
   u8 *entry;
   u8 *other;
   s32 temp_v0;
@@ -97,7 +97,7 @@ void func_8AF07AAC(s32 arg0)
   D_8AF2BE84 = arg0;
   func_8AF05C10(D_8AF26560);
   *((s32 *) D_8AF26560) = 4;
-  func_8004C8C0(0xAB);
+  func_8004C8C0(kxAB);
   D_8AF2BDCC = func_8004C990(0xAB, 2);
   if (D_8AF26564 != 0)
   {
