@@ -1,7 +1,15 @@
 #include "global.h"
 #include "fragment79.h"
+#include "moves.h"
 
 extern u8 *D_84190198;
+// Queues animation ID arg0 (a MoveAnimRecord index) for func_841052AC and stores the
+// two participants it is played between in D_84190198 and D_8419019C.
+// func_841088CC (mode 1) is called as (move, attacker, opponent) and func_841087B8
+// (mode 2) as (move, opponent, attacker), so D_84190198 and D_8419019C swap roles
+// between the modes; D_84190194 ends up as the attacker in both, the participant
+// whose byte at 0x618 holds the move ID.
+//@src/fragments/battle_engine/fragment79_380A00.c
 void func_841086F0(arg0, arg1, arg2) s32 arg0;
 u8 *arg1;
 u8 *arg2;
@@ -43,28 +51,28 @@ void func_841089D8(s32 arg0);
 void func_841087B8(s32 arg0, s32 arg1, s32 arg2) {
     if ((*(u8 *)((u8 *)(D_84193DD0) + (9)) & 7) == 1) {
         switch (arg0) { /* irregular */
-        case 0x2D:
+        case GROWL:
             func_8410874C(arg0, arg1, arg2);
             return;
-        case 0x2F:
+        case SING:
             func_8410874C(arg0, arg1, arg2);
             return;
-        case 0x30:
+        case SUPERSONIC:
             func_8410874C(arg0, arg1, arg2);
             return;
-        case 0x5F:
+        case HYPNOSIS:
             func_8410874C(arg0, arg1, arg2);
             return;
-        case 0x67:
+        case SCREECH:
             func_8410874C(arg0, arg1, arg2);
             return;
-        case 0xAD:
+        case SNORE:
             func_8410874C(arg0, arg1, arg2);
             return;
-        case 0x39:
+        case SURF:
             func_8410878C(arg0, arg1, arg2);
             return;
-        case 0xC3:
+        case PERISH_SONG:
             func_8410874C(arg0, arg1, arg2);
             return;
         default:
@@ -86,11 +94,13 @@ void func_841088CC(s32 arg0) {
     func_841086F0();
 #endif
     D_84190188 = 1;
-    if (arg0 == 0x5B) {
+    if (arg0 == DIG) {
         D_841901A8 = 1;
     }
 }
 
+// Second queue: animation ID arg0 for participant arg1, run by func_8410545C. Its IDs
+// are the non-move records (252 and up).
 void func_8410890C(s32 arg0, s32 arg1) {
     D_8419018C = arg0;
     D_84190190 = 1;
@@ -109,7 +119,7 @@ void func_84108940(void *arg0, s32 arg1) {
 
 void func_84108974(s32 arg0) {
     s32 one = 1;
-    if ((D_841901A8 != 0) && (arg0 == one) && (one == D_84190188) && (D_84190180 == 0x5B)) {
+    if ((D_841901A8 != 0) && (arg0 == one) && (one == D_84190188) && (D_84190180 == DIG)) {
         func_8410890C(0x12D, D_84190194);
         D_841901A8 = 0;
     }
@@ -125,7 +135,7 @@ void func_84108A10(s32 arg0) {
     u8 *obj;
 
     record = D_8418C950;
-    for (i = 0; i < 300; i++) {
+    for (i = 0; i < PARTICLE_COUNT; i++) {
         if ((*(s8 *)(record + 0x98) != 0) && (func_84100054(record, 0x10000) != 0) && (arg0 == *(s32 *)(record + 8))) {
             func_84100030(record, 0x10080U);
             if (func_84100054(record, 0x8000) != 0) {
@@ -136,7 +146,7 @@ void func_84108A10(s32 arg0) {
                 }
             }
         }
-        record += 0x9C;
+        record += sizeof(Particle);
     }
 }
 /* mkdraft:func_84108A10 end */
@@ -152,7 +162,7 @@ void func_84108AF8(u8 *arg0) {
     u8 result;
 
     entry = D_8418C950;
-    for (index = 0; index < 300; index++, entry += 156) {
+    for (index = 0; index < PARTICLE_COUNT; index++, entry += sizeof(Particle)) {
         if ((*(s8 *)(entry + 152) != 0) && (func_84100054(entry, 0x10000) != 0) && (*(u8 **)(entry + 8) == arg0)) {
             result = 0;
             // Both locals read entry+0x10. IDO folds the second read into a copy of
@@ -206,7 +216,7 @@ void func_84108CE8(s32 arg0) {
     void *temp_v0_2;
 
     var_s0 = D_8418C950;
-    for (var_s1 = 0; var_s1 != 0x12C; var_s0 += 0x9C) {
+    for (var_s1 = 0; var_s1 != PARTICLE_COUNT; var_s0 += sizeof(Particle)) {
         if ((*(s8 *)((u8 *)var_s0 + 0x98) != 0) && (func_84100054(var_s0, 0x10000) != 0) &&
             (arg0 == *(s32 *)((u8 *)var_s0 + 8)) &&
             ((temp_v0 = *(void **)((u8 *)var_s0 + 0x10), (temp_v0 == NULL)) ||
@@ -298,8 +308,8 @@ void func_84108E00(s32 arg0, s32 arg1) {
             }
         }
         var_s1 += 1;
-        var_s0 += 0x9C;
-    } while (var_s1 != 0x12C);
+        var_s0 += sizeof(Particle);
+    } while (var_s1 != PARTICLE_COUNT);
 }
 void func_84108F88(s32 arg0, s32 arg1) {
     u8 *record;
@@ -356,8 +366,8 @@ void func_84108F88(s32 arg0, s32 arg1) {
         if (found) {
             return;
         }
-        record += 156;
-    } while (i != 300);
+        record += sizeof(Particle);
+    } while (i != PARTICLE_COUNT);
 }
 
 void func_84109118(s32 arg0) {
@@ -372,13 +382,13 @@ void func_84109118(s32 arg0) {
         return;
     }
     flag = 0x40080;
-    for (i = 0; i != 300; i++) {
+    for (i = 0; i != PARTICLE_COUNT; i++) {
         if (*(s8 *)(record + 0x98) != 0) {
             if (func_84100054(record, 0x40000) != 0) {
                 func_84100030(record, flag);
             }
         }
-        record += 156;
+        record += sizeof(Particle);
     }
 }
 
@@ -388,8 +398,8 @@ void func_841091CC(void) {
 
     D_841901B4 = 0;
     for (index = 0; index < 8; index++) {
-        D_841901C0[index] = 0;
-        D_841901E0[index] = 0;
+        D_841901C0[index] = NULL;
+        D_841901E0[index] = NULL;
     }
     D_841901AC = 0;
     D_841901B0 = 0;
@@ -397,14 +407,14 @@ void func_841091CC(void) {
 /* mkdraft:func_8410922C begin */
 
 void func_8410922C(s32 arg0) {
-    ((void (*)(s32))D_84183700[arg0])(arg0);
+    D_84183700[arg0](arg0);
     if (*(s8 *)((u8 *)&D_841901B4 + 0) >= 8) {
         D_841901B4 = 0;
     }
     // FAKE: dead address comparison forces IDO to materialize the destination base with `la`
     // (lui+addiu+addu) while the source load stays folded (lui %hi + addu + lw %lo); without
     // this line the store folds too and the function is 34 instructions (score 955).
-    if (&D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] == (s32 *)0) {
+    if (&D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] == NULL) {
     }
     D_841901C0[*(s8 *)((u8 *)&D_841901B4 + 0)] = D_84183778[arg0];
     D_841901E0[*(s8 *)((u8 *)&D_841901B4 + 0)] = D_841837F0[arg0];
@@ -417,9 +427,9 @@ void func_841092B8(void *arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if ((D_841901C0[i] != 0) && (((s32(*)(void))D_841901C0[i])() != 0)) {
-            D_841901C0[i] = 0;
-            D_841901E0[i] = 0;
+        if ((D_841901C0[i] != NULL) && (D_841901C0[i]() != 0)) {
+            D_841901C0[i] = NULL;
+            D_841901E0[i] = NULL;
         }
     }
 }
@@ -430,8 +440,8 @@ void func_8410933C(void *arg0) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (D_841901E0[i] != 0) {
-            ((void (*)(void))D_841901E0[i])();
+        if (D_841901E0[i] != NULL) {
+            D_841901E0[i]();
         }
     }
 }
@@ -442,8 +452,8 @@ void func_84109394(void) {
 
     D_841901B4 = 0;
     for (i = 0; i < 8; i++) {
-        D_841901C0[i] = 0;
-        D_841901E0[i] = 0;
+        D_841901C0[i] = NULL;
+        D_841901E0[i] = NULL;
     }
 }
 
@@ -452,8 +462,8 @@ void func_841093E8(void) {
 
     D_841901B4 = 0;
     for (var_v0 = 0; var_v0 < 8; var_v0++) {
-        D_841901C0[var_v0] = 0;
-        D_841901E0[var_v0] = 0;
+        D_841901C0[var_v0] = NULL;
+        D_841901E0[var_v0] = NULL;
     }
     D_841901AC = 0;
     D_841901B0 = 0;
