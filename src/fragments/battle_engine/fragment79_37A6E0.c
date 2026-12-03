@@ -13,7 +13,11 @@ void func_8410AE50(u8 *arg0, s16 a1, s16 a2, s16 a3, s16 a4) {
 extern void GeoCamera_SetViewport(u8 *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(u8 *, s32, f32, f32);
 extern void func_80038E14(u8 *, s32, s32, s32, f32, f32, f32, s32);
-void func_8410AE8C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) { GeoCamera_SetViewport(arg0, arg1, arg2, arg3, *(s16 *)((u8 *)&arg4 + 2)); GeoCamera_SetPerspective(arg0, *(s32 *)(arg0 + 0x2C), 20.0f, 6400.0f); func_80038E14(arg0, *(s32 *)(arg0 + 0xA8), *(s32 *)(arg0 + 0xAC), *(s32 *)(arg0 + 0xB0), *(f32 *)(arg0 + 0xB4), *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC), 0); }
+void func_8410AE8C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
+    GeoCamera_SetViewport(arg0, arg1, arg2, arg3, *(s16 *)((u8 *)&arg4 + 2));
+    GeoCamera_SetPerspective(arg0, *(s32 *)(arg0 + 0x2C), 20.0f, 6400.0f);
+    func_80038E14(arg0, *(s32 *)(arg0 + 0xA8), *(s32 *)(arg0 + 0xAC), *(s32 *)(arg0 + 0xB0), *(f32 *)(arg0 + 0xB4), *(f32 *)(arg0 + 0xB8), *(f32 *)(arg0 + 0xBC), 0);
+}
 
 extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
 void func_8410AF1C(void) {
@@ -481,8 +485,14 @@ void func_8410C544(u8 *arg0, void *arg1, s32 arg2) {
     side = 1;
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, (s32)arg1);
-    if (func_8411DC80(*(u8 *)((u8 *)arg1 + 0x61F), (s32 *)&D_8418393C, 8)) { angle = func_8411E140((s32)arg1); } else { angle = *(s16 *)((u8 *)arg1 + 0x20); }
-    if (angle < 0) { side = -1; }
+    if (func_8411DC80(*(u8 *)((u8 *)arg1 + 0x61F), (s32 *)&D_8418393C, 8)) {
+        angle = func_8411E140((s32)arg1);
+    } else {
+        angle = *(s16 *)((u8 *)arg1 + 0x20);
+    }
+    if (angle < 0) {
+        side = -1;
+    }
     *(f32 *)(D_841911E8 + 0x44) = 0.0f;
     func_8410B974(arg0, arg1, angle, arg2, 1);
     *(s16 *)(D_841911E8 + 0x90) = *(s16 *)(record + arg2 * 0x1C);
@@ -518,7 +528,7 @@ void func_8410C720(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
     s16 angle0;
 
     D_841911E8 = func_8410B330(arg0);
-    BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x3C), -0xE38, *(s16 *)((u8 *)&arg5 + 2));
+    BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x3C), -0xE38, (s16)arg5);
     func_841203B4(arg0 + 0xB8, arg3, *(f32 *)(D_841911E8 + 0x44) * arg4);
     *(f32 *)(D_841911E8 + 0x54) = *(f32 *)(arg0 + 0xB8);
     func_841203B4(D_841911E8 + 0x44, 0.15f, 0.03f);
