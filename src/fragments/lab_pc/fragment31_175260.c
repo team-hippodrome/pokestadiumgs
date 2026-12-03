@@ -3,6 +3,7 @@
 #include "47580.h"
 #include "4CC20.h"
 #include "615D0.h"
+#include "638E0.h"
 #include "63CF0.h"
 #include "fragments/lab_common_support/fragment39.h"
 #include "fragments/lab_widget_tree/fragment38.h"
@@ -232,12 +233,6 @@ void func_882026A4(u8 *arg0, s32 arg1) {
 //@src/fragments/31/fragment31_189760.c
 
 extern s32 func_88A008CC(u8 *);
-extern u8 func_80062D5C(u8);
-extern u8 func_80062D98(u8);
-extern u8 func_80062DD4(u8);
-//@src/638E0.c
-extern u8 func_80062E10(u8);
-extern s32 func_80062CE0(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 
 
