@@ -19,6 +19,34 @@
 #include "fragments/battle_setup_ui_support/fragment18.h"
 #include "controller.h"
 
+extern u8 D_1000000;
+
+
+// Start of this file's .data (0x82305A70); func_8230010C's and func_82300AF8's
+// statics follow, then D_82305B94..D_82305BA4.
+s8 *D_82305A70 = NULL;
+unk_D_82305A74 D_82305A74[4] = {
+    { 0, 1, 8, 0, 8, 0, 0, 640, { -1, 1, 3, -1 }, 24, 28, { -32768, 16384, -16384, 0 } },
+    { 1, 4, 9, 2, 9, 0, 2, 640, { 0, 2, 3, -1 }, 16, 8, { 28672, 12288, -20480, -4096 } },
+    { 3, 1, 11, 3, 10, 0, 3, 640, { 1, -1, 3, -1 }, 36, 12, { -24576, 24576, -8192, 8192 } },
+    { 2, 4, 10, 1, 11, 1, 1, -640, { -1, -1, -1, 1 }, 20, 8, { -28672, 20480, -12288, 4096 } },
+};
+u8 D_82305B04[] = {
+    0x00, 0x01, 0x8C, 0x00, 0xDC, 0x00,
+    0x00, 0x01, 0xAA, 0x1E, 0xFA, 0x00,
+    0x00, 0x01, 0x78, 0x00, 0xF0, 0x00,
+    0x00, 0x01, 0x96, 0x1E, 0xFF, 0x00,
+    0x00, 0x01, 0x64, 0x00, 0xFF, 0x00,
+    0x00, 0x01, 0x82, 0x1E, 0xFF, 0x00,
+    0x00, 0x00, 0xA0, 0x00, 0xD2, 0x00,
+    0x00, 0x00, 0xBE, 0x1E, 0xF0, 0x00,
+};
+u32 D_82305B34[] = {
+    0x0C000000, 0x05000000, 0x0B00002D, 0x00000000, 0x028001E0, 0x00000000, 0xFDBD0000, 0x00000243,
+    0x05000000, 0x0D000000, 0x05000000, 0x0F000000, 0x05000000, 0x0A000000, (u32)D_80126420, 0x06000000,
+    0x06000000, 0x06000000, 0x06000000, (u32)&D_1000000,
+};
+
 // Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
 // file's .bss (pinned in datamig_bss.ld) so the transition header lands at 0x82305EB0. The
 // function reaches it through a pointer local: as1 then shares the `lui $at` of the
@@ -87,7 +115,7 @@ s32 func_823000F8(void) {
 
 // Steps the grid wipe: opens alternating rows from opposite sides, fades each opened
 // cell over sDuration frames, and sets the state to 2 (or 0 when reversed) once every
-// cell is done. sDuration is a function static (at 0x82305B84, see datamig_bss.ld):
+// cell is done. sDuration is a function static (at 0x82305B84):
 // as an extern IDO reloads it after every cell store instead of keeping it in a temp.
 void func_8230010C(Wipe_8230010C *w) {
     static s32 sDuration = 10;
@@ -272,7 +300,7 @@ void func_8230099C(void) {
     sTransitionHeader.unk_06 = -enabled;
     sTransitionRows.unk_00 = 0;
     for (i = 0; i < 4; i++) {
-        sTransitionRows.x_offsets[i] = ((unk_D_82305A74 *)D_82305A74)[i].unk_0E;
+        sTransitionRows.x_offsets[i] = D_82305A74[i].unk_0E;
         sTransitionRows.unk_0A[i] = -1;
         sTransitionRows.unk_12[i] = 0;
         sTransitionRows.unk_1A[i] = 0;
@@ -331,8 +359,8 @@ void func_82300AF8(void) {
                     sTransitionHeader.unk_06 = sTransitionHeader.unk_06 + 1;
                 }
             }
-            for (i = 0, ent = (unk_D_82305A74 *)D_82305A74; i < 4; i++, ent++) {
-                if (*(s16 *)&ent->unk_00[0xC] < D_82305EB6) {
+            for (i = 0, ent = D_82305A74; i < 4; i++, ent++) {
+                if (ent->unk_0C < D_82305EB6) {
                     if (D_82305E68[0x5A / 2 + i] < sSlideInFrames) {
                         D_82305E68[0x5A / 2 + i]++;
                     }
@@ -370,7 +398,7 @@ void func_82300AF8(void) {
             break;
         case 3:
             done = 1;
-            for (i = 0, ent = (unk_D_82305A74 *)D_82305A74, ent2 = (unk_D_82305A74 *)D_82305A98; i < 4; i += 2, ent += 2, ent2 += 2) {
+            for (i = 0, ent = D_82305A74, ent2 = &D_82305A74[1]; i < 4; i += 2, ent += 2, ent2 += 2) {
                 if (D_82305E68[0x5A / 2 + i] < sSlideOutFrames) {
                     D_82305E68[0x5A / 2 + i]++;
                 }
@@ -396,6 +424,12 @@ void func_82300AF8(void) {
             break;
     }
 }
+
+s32 D_82305B94 = 5;
+s32 D_82305B98 = 5;
+s16 D_82305B9C = 0;
+Color_RGB8 D_82305BA0 = { 0x00, 0x00, 0xFF };
+Color_RGB8 D_82305BA4 = { 0x64, 0xFF, 0xFF };
 
 void func_82300F00(void) { D_82305E68[0x74 / 2] = 0; D_82305E68[0x76 / 2] = 0; (*(f32 *)((u8 *)D_82305E68 + 0x78)) = 0.0f; }
 
@@ -679,7 +713,7 @@ s32 func_82301638(s32 arg0, u8 *arg1)
     }
       *((u16 *) (arg1 + 2)) |= 2;
       *((u16 *) (arg1 + 0x30)) = 0x2E;
-      *((s16 *) (arg1 + 0x32)) = *((s16 *) (D_82305A78 + (index * 36)));
+      *((s16 *) (arg1 + 0x32)) = D_82305A74[index].unk_04;
       break;
 
     default:
@@ -777,7 +811,7 @@ s32 func_82301964(s32 arg0, u8 *arg1) {
             break;
         }
         *(u16 *)(arg1 + 2) |= 2;
-        *(s16 *)(arg1 + 0x26) = *(s16 *)(D_82305A7A + index * 36);
+        *(s16 *)(arg1 + 0x26) = D_82305A74[index].unk_06;
         break;
     default:
         break;
@@ -822,7 +856,7 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
             }
             // FAKE: D_82305B9C re-read through its record table, so IDO does not reuse the
             // address it already formed for the read above.
-            arg0 = *(s16 *)(D_82305A78 + 0x124);
+            arg0 = *(s16 *)((u8 *)D_82305A74 + 4 + 0x124);
             if (!(D_82305E72 & 4) && index == 0) {
                 arg0 = (s16)((arg0 + 1) % 12);
                 D_82305B9C = arg0;
@@ -854,7 +888,7 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
             sub->unk_08 = *(s16 *)(arg1 + 8);
             sub->unk_0A = *(s16 *)(arg1 + 0xA);
             if (*flags & (1 << bit)) {
-                entry = (unk_D_82305A74 *)(D_82305A74 + index * 36);
+                entry = &D_82305A74[index];
                 sub->unk_0C = func_823010EC(sub->unk_08 + entry->unk_18, sub->unk_0A + entry->unk_1A, entry->unk_1C[bit]);
             } else {
                 sub->unk_0C = NULL;
@@ -999,8 +1033,8 @@ void func_823020EC(u8 *arg0) {
         for (j = 0; j < 4; j++) {
             if (flags & (1 << j)) {
                 ((u16 *)(arg0 + 0x1C))[i] = j + 2;
-                if (*(s16 *)&((unk_D_82305A74 *)D_82305A74)[i].unk_00[2] < ((u16 *)(arg0 + 0x1C))[i]) {
-                    ((u16 *)(arg0 + 0x1C))[i] = *(s16 *)&((unk_D_82305A74 *)D_82305A74)[i].unk_00[2];
+                if (D_82305A74[i].unk_02 < ((u16 *)(arg0 + 0x1C))[i]) {
+                    ((u16 *)(arg0 + 0x1C))[i] = D_82305A74[i].unk_02;
                 }
             }
         }
@@ -1093,8 +1127,8 @@ void func_82302320(s32 arg0, s32 arg1) {
     fl |= 3;
     D_82305E72 = fl;
     for (i = 0; i < 4; i++) {
-        if (((unk_D_82305A74 *)D_82305A74)[i].unk_18) {} // FAKE
-        (&D_82305EB4)[i + 3] = ((unk_D_82305A74 *)D_82305A74)[i].unk_0E;
+        if (D_82305A74[i].unk_18) {} // FAKE
+        (&D_82305EB4)[i + 3] = D_82305A74[i].unk_0E;
         (&D_82305EB4)[i + 7] = -one;
         (&D_82305EB4)[i + 11] = 0;
         (&D_82305EB4)[i + 15] = 0;
@@ -1112,7 +1146,7 @@ void func_82302320(s32 arg0, s32 arg1) {
     func_8004C4B0(0x2E);
     node = MainPool_AllocState((s32)main_pool_get_available(), 0);
     setup->unk_38 = func_8004EB58((s32)node, setup->unk_34);
-    D_82305EAC = (s32)func_80040E80(node, D_82305B34);
+    D_82305EAC = (s32)func_80040E80(node, (u8 *)D_82305B34);
     MainPool_FinalizeAllocation(node);
     func_8004E308(func_8005049C((void *)setup->unk_38, 0x42414259), func_82301434, 0);
     func_8004E308(func_8005049C((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);
@@ -1295,7 +1329,7 @@ s32 func_823030C4(void) {
     }
     buttons = *(u16 *)((u8 *)(*pool_ptr) + 8);
     if (buttons & 0x800) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_a = *(s16 *)(entry + 0x10);
         if (next_a >= 0) {
             (*index_ptr) = next_a;
@@ -1303,7 +1337,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x400) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_b = *(s16 *)(entry + 0x12);
         if (next_b >= 0) {
             (*index_ptr) = next_b;
@@ -1311,7 +1345,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x200) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_c = *(s16 *)(entry + 0x14);
         if (next_c >= 0) {
             (*index_ptr) = next_c;
@@ -1319,7 +1353,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x100) {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         next_d = *(s16 *)(entry + 0x16);
         if (next_d >= 0) {
             (*index_ptr) = next_d;
@@ -1329,7 +1363,7 @@ s32 func_823030C4(void) {
         func_800226C0(1);
     }
     {
-        entry = &D_82305A74[(*index_ptr) * 36];
+        entry = (u8 *)&D_82305A74[*index_ptr];
         buttons_final = *(u16 *)((u8 *)(*pool_ptr) + 8);
         if (buttons_final & 0x8000) {
             result = 1;
@@ -1445,7 +1479,7 @@ s32 func_82303508(void) {
     s16 *counter;
 
     result = 0;
-    entry = &D_82305A74[D_82305E6C * 36];
+    entry = (u8 *)&D_82305A74[D_82305E6C];
     counter = D_82305E68;
     ready = func_82305A4C();
     if (ready == 0) {
@@ -1503,18 +1537,18 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
             timer[3] = 0;
             timer[4] = -1;
             if ((timer[2]) >= 0) {
-                entry = &((unk_D_82305A74 *)D_82305A74)[(timer[2])];
-                if (*(s16 *)&entry->unk_00[2] >= 2) {
+                entry = &D_82305A74[(timer[2])];
+                if (entry->unk_02 >= 2) {
                     timer[3] = (u16)D_82305E68[(timer[2]) + 14] - 1;
                     func_81700B8C(2, (const char *)func_8004C874((u16)D_82305E68[(timer[2]) + 6], (u16)D_82305E68[(timer[2]) + 10]));
                     func_81700C0C(2);
                     result = 3;
-                    func_82305988(*(u16 *)entry->unk_00, D_82305E84[timer[2]]);
+                    func_82305988((u16)entry->unk_00, D_82305E84[timer[2]]);
                     func_823059D4();
                     func_82300A78();
                     *(u16 *)((u8 *)reset - 38) &= 0xFFFE;
                     func_82300F34();
-                } else if (*(s16 *)&entry->unk_00[10] == 0) {
+                } else if (entry->unk_0A == 0) {
                     result = 5;
                     *reset = 0;
                     *(u16 *)((u8 *)reset - 38) |= 4;
@@ -1546,8 +1580,8 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
         if (func_82303308() != 0) {
             if (timer[4] >= 0) {
                 unk_D_82305A74 *entry;
-                entry = &((unk_D_82305A74 *)D_82305A74)[timer[2]];
-                if (*(s16 *)&entry->unk_00[10] == 0) {
+                entry = &D_82305A74[timer[2]];
+                if (entry->unk_0A == 0) {
                     result = 5;
                     *reset = 0;
                     *(u16 *)((u8 *)reset - 38) |= 4;
@@ -1602,7 +1636,7 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     D_82305E94 = func_8004D690(12);
     func_82302320(arg0, arg1);
     main_pool_push_state(0x63776C70);
-    entry = &D_82305A74[D_82305E6A * 36];
+    entry = (u8 *)&D_82305A74[D_82305E6A];
     D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {

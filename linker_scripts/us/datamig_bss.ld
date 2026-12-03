@@ -342,13 +342,6 @@ SECTIONS
     {
         build/src/fragments/area_select/fragment17_1154C0.o(.bss)
     }
-    /* func_8230010C's sDuration and func_82300AF8's slide/fade frame counts
-     * (function statics) over the loaded words at 0x82305B84..0x82305B93 in
-     * fragment 19's data. */
-    .fragment19_wipe_duration_5B84_data 0x82305B84 (NOLOAD) : SUBALIGN(2)
-    {
-        build/src/fragments/cup_select/fragment19_121100.o(.data)
-    }
     /* Fragment 19's wipe setup record (sWipeSetup at 0x82305E68, used by
      * func_82302320), then the loader-cleared color/state header, transition
      * rows and state halfwords (sState5EE4). The input sections contain the
@@ -674,8 +667,6 @@ ASSERT(SIZEOF(.fragment66_output_bounds_bss) == 0x3150,
 ASSERT(SIZEOF(.fragment66_intro_state_data) == 16,
        "fragment66 intro state must retain its 16-byte aligned footprint");
 
-ASSERT(SIZEOF(.fragment19_wipe_duration_5B84_data) == 16,
-       "fragment19 wipe duration must retain its native aligned input footprint");
 ASSERT(SIZEOF(.fragment19_transition_5E68_bss) == 128,
        "fragment19 transition records must retain their native aligned input footprint");
 

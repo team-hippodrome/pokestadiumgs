@@ -785,7 +785,8 @@
     - [0x1210E0, textbin, fragments/cup_select/fragment19_header]
     - [0x121100, c,       fragments/cup_select/fragment19_121100]
     - [0x124E40, c,       fragments/cup_select/fragment19_124E40]
-    - [0x126B50, data,    fragments/cup_select/fragment19_data]
+    - [0x126B50, .data,   fragments/cup_select/fragment19_121100]
+    - [0x126C90, data,    fragments/cup_select/fragment19_data]
     - [0x126DF0, .rodata, fragments/cup_select/fragment19_121100] # jtbl_82305D10 and jtbl_82305D30
     - [0x126E30, .rodata, fragments/cup_select/fragment19_124E40]
     - [0x126E50, rodata,  fragments/cup_select/fragment19_tail]
