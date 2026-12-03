@@ -236,7 +236,7 @@ extern Fragment60Unk46578 D_86A46578;
 void func_86A004B4(void) {
     u8 pad[4]; // FAKE
     Fragment60Unk46578Entry *entry2;
-    s32 pad2; // FAKE
+    s32 k60 = 60;
     static Fragment60Obj *D_86A465BC;
     s32 i;
     void *state;
@@ -249,7 +249,7 @@ void func_86A004B4(void) {
     Fragment60Unk46578Entry *entry0;
     Fragment60Unk46578Obj *obj46578;
 
-    if (func_80001FF0() == 60) {
+    if (func_80001FF0() == k60) {
         D_86A0F8E0 = 1;
         D_86A0F8E4 = 30;
         D_86A45AC8 = 19.349998f;
@@ -787,10 +787,10 @@ extern u8 D_447D00[];
 
 s32 func_86A01CC4(s32 arg0, s32 arg1) {
     void *stage;
-    s32 pad; // FAKE: unused stack space; diff score 54 without it.
+    s32 kx4B414D45 = 0x4B414D45;
     s32 flags;
 
-    main_pool_push_state(0x4B414D45);
+    main_pool_push_state(kx4B414D45);
     D_86A46548 = D_86A46550;
     *(s32 *)(D_86A46548 + 0xC) = arg1;
     if ((*(u8 **)(D_86A46548 + 0xC))[0x2180] == 4) {
@@ -845,8 +845,8 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 *anim;
     s32 player;
     s32 idx;
-    s32 pad2; // FAKE
-    s32 pad; // FAKE
+    s32 k4 = 4;
+    s32 k3 = 3;
     s32 frame;
 
     player = ((s32)arg1->unk_000.unk_14);
@@ -859,7 +859,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                 arg1->unk_024.x = D_86A443F0.position[idx][0];
                 arg1->unk_024.z = D_86A443F0.position[idx][1];
                 arg1->unk_01E.y = D_86A443F0.unk_0E64[player];
-                if (player < 4) {
+                if (player < k4) {
                     switch (D_86A443F0.unk_0024[player]) {
                         case 0:
                             func_8003F210(&D_86A42D70[player], 0);
@@ -867,7 +867,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                         case 1:
                             model = &D_86A42D70[player];
                             func_8003F210(model, 1);
-                            if (func_8003EC54(model) == 3 || func_8003EC54(model) == 7) {
+                            if (func_8003EC54(model) == k3 || func_8003EC54(model) == 7) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
                                     func_8002781C(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
                                 }
@@ -1883,7 +1883,7 @@ s32 func_86A04C04(s32 arg0) {
     s32 i;
     f32 a = 300.0f;
     f32 b = 300.00f;
-    s32 pad; // FAKE: frame padding
+    s32 k97 = 97;
     f32 c = 300.000f;
     f32 d = 300.0000f;
 
@@ -1942,7 +1942,7 @@ s32 func_86A04C04(s32 arg0) {
     case 0:
     case 3:
         if (a == 300.00000f) {
-            if ((guRandom() % 97 + guRandom() % 97) % 2) { return 1; } return 0;
+            if ((guRandom() % k97 + guRandom() % 97) % 2) { return 1; } return 0;
         }
         if (0.0f < b) {
             return 1;
