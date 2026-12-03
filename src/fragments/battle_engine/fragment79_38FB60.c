@@ -109,7 +109,7 @@ void func_841204BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     sp3C.y = ((unk_func_841204BC *)arg0)->unk_5F0.y;
     ((unk_func_841204BC *)arg0)->unk_5F0.x = 0.0f;
 
-    BattleAnim_Vec3fSetPolarXZ(&sp3C, ((unk_func_841204BC *)arg0)->unk_5F0.z, ((unk_func_841204BC *)arg0)->rotationY + 0x4000);
+    BattleAnim_Vec3fSetPolarXZ(&sp3C, ((unk_func_841204BC *)arg0)->unk_5F0.z, ((unk_func_841204BC *)arg0)->rotationY + DEG_TO_BINANG(90));
     Vec3f_AddInPlace((f32 *)&((unk_func_841204BC *)arg0)->unk_024, (f32 *)&sp3C);
 }
 
@@ -745,7 +745,7 @@ void func_84122448(u8 *arg0) {
         *(s16 *)(arg0 + i * 0x170 + 0x444) = Math_StepToS32(*(s16 *)(arg0 + i * 0x170 + 0x444), 0x222, 0x64, 0x64);
         *(s16 *)(arg0 + i * 0x170 + 0x442) = *(s16 *)(arg0 + i * 0x170 + 0x444) + *(s16 *)(arg0 + i * 0x170 + 0x442);
         angle = *(s16 *)(arg0 + i * 0x170 + 0x442);
-        if (angle >= 0x4000) {
+        if (angle >= DEG_TO_BINANG(90)) {
             *(s16 *)(arg0 + i * 0x170 + 0x442) = 0x3F46;
             angle = *(s16 *)(arg0 + i * 0x170 + 0x442);
         }
@@ -759,13 +759,13 @@ void func_84122448(u8 *arg0) {
     }
 
     fangle = *(s16 *)(arg0 + 0x442);
-    if (fangle >= 0 && fangle < 0x4000) {
+    if (fangle >= 0 && fangle < DEG_TO_BINANG(90)) {
         ((unk_D_84191200 *)arg0)->unk_000.materialAlpha = ((D_80088E50[(u16)fangle >> 4] * D_84189C94 + 1.0f) * 255.0f);
-    } else if (fangle >= 0x4000 && fangle < 0x8000) {
-        ((unk_D_84191200 *)arg0)->unk_000.materialAlpha = ((D_80088E50[(u16)(fangle + 0x8000) >> 4] * D_84189C98 + 1.0f) * 255.0f);
-    } else if (fangle >= -0x8000 && fangle < -0x4000) {
+    } else if (fangle >= DEG_TO_BINANG(90) && fangle < DEG_TO_BINANG(180)) {
+        ((unk_D_84191200 *)arg0)->unk_000.materialAlpha = ((D_80088E50[(u16)(fangle + DEG_TO_BINANG(180)) >> 4] * D_84189C98 + 1.0f) * 255.0f);
+    } else if (fangle >= -DEG_TO_BINANG(180) && fangle < -DEG_TO_BINANG(90)) {
         ((unk_D_84191200 *)arg0)->unk_000.materialAlpha = ((D_80087E50[(u16)fangle >> 4] * D_84189C9C + 1.0f) * 255.0f);
-    } else if (fangle >= -0x4000 && fangle < 0) {
+    } else if (fangle >= -DEG_TO_BINANG(90) && fangle < 0) {
         ((unk_D_84191200 *)arg0)->unk_000.materialAlpha = ((D_80087E50[(u16)fangle >> 4] * D_84189CA0 + 1.0f) * 255.0f);
     }
     if (((unk_D_84191200 *)arg0)->unk_000.materialAlpha < 0x81) {
@@ -1174,7 +1174,7 @@ void func_84123B08(u8 *arg0) {
     s16 sp2C;
 
     radius = 12.0f;
-    angle_step = 0x71C;
+    angle_step = DEG_TO_BINANG(10);
     ((unk_D_84191200 *)arg0)->unk_623 += 1;
     if (((unk_D_84191200 *)arg0)->unk_623 >= 0x13) {
         func_841203B4((f32 *)(arg0 + 0x38), 0.2f, 0.5f);

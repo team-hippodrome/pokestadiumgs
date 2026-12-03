@@ -91,8 +91,8 @@ s32 func_83500198(s32 arg0, SceneDirectionalLight *arg1) {
     s16 v24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
-        arg1->pitch = (s16)(v26 + 0x2000);
-        arg1->yaw = (s16)(v24 - 0x2000);
+        arg1->pitch = (s16)(v26 + DEG_TO_BINANG(45));
+        arg1->yaw = (s16)(v24 - DEG_TO_BINANG(45));
     }
     return 0;
 }
@@ -105,8 +105,8 @@ s32 func_83500200(s32 arg0, SceneDirectionalLight *arg1) {
     s16 v24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &v28, &v26, &v24);
-        arg1->pitch = (s16)(-0x2000 - v26);
-        arg1->yaw = (s16)(v24 + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - v26);
+        arg1->yaw = (s16)(v24 + DEG_TO_BINANG(135));
     }
     return 0;
 }

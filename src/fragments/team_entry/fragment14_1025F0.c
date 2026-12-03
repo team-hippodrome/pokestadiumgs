@@ -1010,7 +1010,7 @@ void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg
     } else {
         var_fs0 = 30.0f * arg1;
     }
-    phase = (__sinf(((f32) D_813120A4 * 6.2831855f) / (f32) D_813120A0) * 0.5f) + 0.5f;
+    phase = (__sinf(((f32) D_813120A4 * TWO_PI_F) / (f32) D_813120A0) * 0.5f) + 0.5f;
     // FAKE: stores D_813120A4 through the address of the word before it (D_813120A0 + 4 is
     // D_813120A4). Two spellings of that address stop IDO from folding the load and the store
     // into one register: the target materializes the load as lui t9/lw t9 and the store as

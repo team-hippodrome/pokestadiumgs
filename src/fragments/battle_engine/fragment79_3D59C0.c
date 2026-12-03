@@ -96,7 +96,7 @@ void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
             for (j = 0; j < 10; j++, var_s0++) {
                 var_s0->alpha = (arg9 * (9 - j)) / 10;
                 var_s0->scale = argB;
-                var_s0->angle = ((guRandom() % 120) * 6.2831855f) / 120.0;
+                var_s0->angle = ((guRandom() % 120) * TWO_PI_F) / 120.0;
                 var_s0->position = sp7C;
                 var_s0->velocity = sp70;
                 var_s0->acceleration = sp64;
@@ -108,7 +108,7 @@ void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32
 
 void func_8416654C(f32 arg0, f32 *arg1, f32 arg2) {
     f32 sp30[4][4];
-    f32 angle = (arg0 * 360.0) / 6.2831854820251465;
+    f32 angle = (arg0 * 360.0) / (f64)TWO_PI_F;
     guRotateRPYF(sp30, 90.0f, angle, angle);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
@@ -260,7 +260,7 @@ Gfx *func_84166A64(Gfx *arg0, s32 arg1) {
             temp_s0 = &var_s5->samples[0];
             tmp = var_s5->unk014;
             if (temp_s0->position.y > 0.0f) {
-                temp_fs1 = (temp_s0->angle * 360.0f) / 6.2831854820251465;
+                temp_fs1 = (temp_s0->angle * 360.0f) / (f64)TWO_PI_F;
                 temp_v0 = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
                 guTranslate(temp_v0, temp_s0->position.x, temp_s0->position.y, temp_s0->position.z);
                 func_8007D454(&sp100, 90.0f, temp_fs1, temp_fs1);
@@ -293,7 +293,7 @@ Gfx *func_84166A64(Gfx *arg0, s32 arg1) {
                 var_s0->v.cn[3] = temp_s0->alpha;
                 var_s0++;
 
-                func_8416654C(temp_s0->angle + 3.1415927f, &sp184.x, temp_s0->scale * tmp);
+                func_8416654C(temp_s0->angle + M_PI_F, &sp184.x, temp_s0->scale * tmp);
 
                 var_s3 = temp_s0->position.y + sp184.y;
                 if (var_s3 < 0) {

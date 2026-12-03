@@ -32,8 +32,8 @@ s32 func_86B000F0(s32 arg0, SceneDirectionalLight *arg1) {
 
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
-        arg1->pitch = (s16)(sp26 + 0x2000);
-        arg1->yaw = (s16)(sp24 - 0x2000);
+        arg1->pitch = (s16)(sp26 + DEG_TO_BINANG(45));
+        arg1->yaw = (s16)(sp24 - DEG_TO_BINANG(45));
     }
     return 0;
 }
@@ -46,8 +46,8 @@ s32 func_86B00158(s32 arg0, SceneDirectionalLight *arg1) {
     s16 sp24;
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp28, &sp26, &sp24);
-        arg1->pitch = (s16)(-0x2000 - sp26);
-        arg1->yaw = (s16)(sp24 + 0x6000);
+        arg1->pitch = (s16)(-DEG_TO_BINANG(45) - sp26);
+        arg1->yaw = (s16)(sp24 + DEG_TO_BINANG(135));
     }
     return 0;
 }
@@ -548,7 +548,7 @@ void func_86B01770(counter)
         *(f32 *)(D_86B17A78 + 0xF8) = (f32)((f64)*(f32 *)(D_86B17A78 + 0xF8) - 0.01911111111111111);
     }
     if (*(f32 *)(D_86B17A78 + 0xF8) < 0.0f) {
-        *(f32 *)(D_86B17A78 + 0xF8) += 6.2831855f;
+        *(f32 *)(D_86B17A78 + 0xF8) += TWO_PI_F;
     }
     func_86B057B0();
     func_86B0CB1C(counter);
@@ -1415,7 +1415,7 @@ void func_86B03628(void) {
                         ang = D_86B0D1FC[i];
                         ((f32 *)(D_86B17A78 + 0xFC))[i] = fv - ang;
                         if (fv < ang) {
-                            ((f32 *)(D_86B17A78 + 0xFC))[i] += 6.2831855f;
+                            ((f32 *)(D_86B17A78 + 0xFC))[i] += TWO_PI_F;
                         }
                     }
                 }
@@ -1516,7 +1516,7 @@ void func_86B03628(void) {
                         ang = D_86B0D1FC[i];
                         ((f32 *)(D_86B17A78 + 0xFC))[i] = fv - ang;
                         if (fv < ang) {
-                            ((f32 *)(D_86B17A78 + 0xFC))[i] += 6.2831855f;
+                            ((f32 *)(D_86B17A78 + 0xFC))[i] += TWO_PI_F;
                         }
                     }
                 }
@@ -2049,7 +2049,7 @@ s32 func_86B05610(f32 arg0) {
 }
 
 f32 func_86B05738(f32 arg0) { f32 angle = arg0;
-    f32 limit = 6.2831855f;
+    f32 limit = TWO_PI_F;
     f64 step = 0.016;
     do {
         if (!func_86B05610(angle)) break;
@@ -2084,7 +2084,7 @@ extern u8 *func_87F03F38(u8 *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 a
 #define BY(o) (((u8 (*)[2])(D_86B17A78 + (o)))[i][0])
 #define RND(a) ((a) >= 0 ? (s32)((a) + 0.5f) : (s32)((a) - 0.5f))
 #define SMOOTH(a) ((f32)(((f64)D_80087E50[(u16)RND(a) >> 4] + 1.0 - (f64)D_80088E50[(u16)RND(a) >> 4]) * 0.5))
-#define TWO_PI 6.2831855f
+#define TWO_PI TWO_PI_F
 #define UPD_BYTES(arg) \
     BY(0x49C) = (s32)(P(0x14) * 64.0f / 200.0f); \
     BY(0x49D) = (s32)(P(0x18) * 64.0f / 200.0f); \
@@ -2164,7 +2164,7 @@ void func_86B057B0(void) {
                     F(0x11C) = 130.0f;
                     W(0x12C) = (s32)(50.0f / D_86B0D1F4);
                     W(0x13C) = 0;
-                    if ((F(0x14C) = F(0xFC) + D_86B0D1FC[i]) > 6.28318548202514648) {
+                    if ((F(0x14C) = F(0xFC) + D_86B0D1FC[i]) > (f64)TWO_PI_F) {
                         F(0x14C) = F(0x14C) - TWO_PI;
                     }
                     F(0x15C) = (f32)(((f64)G(0xF8) - 0.016 * (f64)W(0x12C)) + (f64)D_86B0D1FC[i]);
@@ -2197,7 +2197,7 @@ void func_86B057B0(void) {
             if ((f64)func_86B080D4(F(0xFC), G(0xF8)) > 0.032) {
                 F(0xFC) = (f32)((f64)F(0xFC) - 0.032);
                 if (F(0xFC) < 0.0f) {
-                    F(0xFC) = (f32)((f64)F(0xFC) + 6.28318548202514648);
+                    F(0xFC) = (f32)((f64)F(0xFC) + (f64)TWO_PI_F);
                 }
                 F(0x58) = F(0xFC) + D_86B0D1FC[i];
             } else {
@@ -2263,7 +2263,7 @@ void func_86B057B0(void) {
                 if (fs0 < 0.0f) {
                     fs0 = fs0 + TWO_PI;
                 }
-                if ((f64)fs0 > 6.28318548202514648) {
+                if ((f64)fs0 > (f64)TWO_PI_F) {
                     fs0 = fs0 - TWO_PI;
                 }
                 cx = __cosf(fs0) * spd;
@@ -2286,7 +2286,7 @@ void func_86B057B0(void) {
                 if (F(0x58) < 0.0f) {
                     F(0x58) = F(0x58) + TWO_PI;
                 }
-                if ((f64)F(0x58) > 6.28318548202514648) {
+                if ((f64)F(0x58) > (f64)TWO_PI_F) {
                     F(0x58) = F(0x58) - TWO_PI;
                 }
                 fs1 = F(0x48) * __cosf(F(0x58));
@@ -2405,7 +2405,7 @@ void func_86B057B0(void) {
                 F(0x10C) = F(0x48);
                 W(0x12C) = (s32)((130.0f - F(0x48)) / 3.75f);
                 F(0x14C) = F(0xFC) + D_86B0D1FC[i];
-                if ((f64)F(0x14C) > 6.28318548202514648) {
+                if ((f64)F(0x14C) > (f64)TWO_PI_F) {
                     F(0x14C) = F(0x14C) - TWO_PI;
                 }
                 F(0x15C) = (f32)(((f64)G(0xF8) - 0.016 * (f64)W(0x12C)) + (f64)D_86B0D1FC[i]);
@@ -2455,7 +2455,7 @@ void func_86B057B0(void) {
                 if (fs0 < 0.0f) {
                     fs0 = fs0 + TWO_PI;
                 }
-                if ((f64)fs0 > 6.28318548202514648) {
+                if ((f64)fs0 > (f64)TWO_PI_F) {
                     fs0 = fs0 - TWO_PI;
                 }
                 cx = __cosf(fs0) * spd;
@@ -2478,7 +2478,7 @@ void func_86B057B0(void) {
                 if (F(0x58) < 0.0f) {
                     F(0x58) = F(0x58) + TWO_PI;
                 }
-                if ((f64)F(0x58) > 6.28318548202514648) {
+                if ((f64)F(0x58) > (f64)TWO_PI_F) {
                     F(0x58) = F(0x58) - TWO_PI;
                 }
                 fs1 = F(0x48) * __cosf(F(0x58));
@@ -2502,7 +2502,7 @@ void func_86B057B0(void) {
             if ((f64)func_86B080D4(F(0xFC), G(0xF8)) > 0.032) {
                 F(0xFC) = (f32)((f64)F(0xFC) - 0.032);
                 if (F(0xFC) < 0.0f) {
-                    F(0xFC) = (f32)((f64)F(0xFC) + 6.28318548202514648);
+                    F(0xFC) = (f32)((f64)F(0xFC) + (f64)TWO_PI_F);
                 }
                 F(0x58) = F(0xFC) + D_86B0D1FC[i];
             } else {
@@ -2580,7 +2580,7 @@ void func_86B057B0(void) {
             }
             W(0x13C) = 0;
             F(0x14C) = F(0xFC) + D_86B0D1FC[i];
-            if ((f64)F(0x14C) > 6.28318548202514648) {
+            if ((f64)F(0x14C) > (f64)TWO_PI_F) {
                 F(0x14C) = F(0x14C) - TWO_PI;
             }
             F(0x15C) = (f32)(((f64)G(0xF8) - 0.024 * (f64)W(0x12C)) + (f64)D_86B0D1FC[i]);
@@ -2631,7 +2631,7 @@ void func_86B057B0(void) {
                 if (ang < 0.0f) {
                     ang = ang + TWO_PI;
                 }
-                if ((f64)ang > 6.28318548202514648) {
+                if ((f64)ang > (f64)TWO_PI_F) {
                     ang = ang - TWO_PI;
                 }
                 cx = __cosf(ang) * spd;
@@ -2654,7 +2654,7 @@ void func_86B057B0(void) {
                 if (F(0x58) < 0.0f) {
                     F(0x58) = F(0x58) + TWO_PI;
                 }
-                if ((f64)F(0x58) > 6.28318548202514648) {
+                if ((f64)F(0x58) > (f64)TWO_PI_F) {
                     F(0x58) = F(0x58) - TWO_PI;
                 }
                 fs1 = F(0x48) * __cosf(F(0x58));
@@ -2801,8 +2801,8 @@ f32 func_86B080D4(f32 arg0, f32 arg1) {
     } else {
         var_fv1 = arg1 - arg0;
     }
-    if (3.1415927f < var_fv1) {
-        var_fv1 = (f32) (6.283185482025146484375 - (f64) var_fv1);
+    if (M_PI_F < var_fv1) {
+        var_fv1 = (f32) ((f64)TWO_PI_F - (f64) var_fv1);
     }
     return var_fv1;
 }
@@ -2811,8 +2811,8 @@ f32 func_86B08120(f32 arg0, f32 arg1) {
     f32 wrap;
     f32 delta;
     f32 result = arg0 - arg1;
-    if (arg0 < 0.0f) { wrap = 6.2831855f; arg0 += wrap; }
-    wrap = 6.2831855f;
+    if (arg0 < 0.0f) { wrap = TWO_PI_F; arg0 += wrap; }
+    wrap = TWO_PI_F;
     if (wrap < arg0) arg0 -= wrap;
     if (arg1 < 0.0f) arg1 += wrap;
     if (wrap < arg1) arg1 -= wrap;
@@ -2956,7 +2956,7 @@ void func_86B08CF4(void) {
     s32 state;
     *(f32 *)(D_86B17A78 + 0xF8) = (f32)((f64)*(f32 *)(D_86B17A78 + 0xF8) - 0.016);
     if (*(f32 *)(D_86B17A78 + 0xF8) < 0.0f) {
-        *(f32 *)(D_86B17A78 + 0xF8) += 6.2831855f;
+        *(f32 *)(D_86B17A78 + 0xF8) += TWO_PI_F;
     }
     func_86B057B0();
     func_86B081B4();
@@ -2985,7 +2985,7 @@ void func_86B08E10(void) {
     s32 old;
     *(f32 *)(D_86B17A78 + 0xF8) = (f32)((f64)*(f32 *)(D_86B17A78 + 0xF8) - 0.016);
     if (*(f32 *)(D_86B17A78 + 0xF8) < 0.0f) {
-        *(f32 *)(D_86B17A78 + 0xF8) += 6.2831855f;
+        *(f32 *)(D_86B17A78 + 0xF8) += TWO_PI_F;
     }
     func_86B057B0();
     old = *(s32 *)D_86B17A78;
@@ -3031,7 +3031,7 @@ void func_86B08F20(void) {
     if (sState.countDone == 0) {
         sState.phase = (f32)((f64)sState.phase - 0.016);
         if (sState.phase < 0.0f) {
-            sState.phase += 6.2831855f;
+            sState.phase += TWO_PI_F;
         }
         func_86B057B0();
         func_86B081B4();
@@ -3092,7 +3092,7 @@ void func_86B08F20(void) {
     if (sState.countDone != 0) {
         sState.phase = (f32)((f64)sState.phase - 0.024);
         if (sState.phase < 0.0f) {
-            sState.phase += 6.2831855f;
+            sState.phase += TWO_PI_F;
         }
         func_86B057B0();
         func_86B081B4();
@@ -3129,7 +3129,7 @@ void func_86B09380(void) {
         *(f32 *)(D_86B17A78 + 0xF8) = (f32)((f64)*(f32 *)(D_86B17A78 + 0xF8) - 0.07200000000000001);
     }
     if (*(f32 *)(D_86B17A78 + 0xF8) < 0.0f) {
-        *(f32 *)(D_86B17A78 + 0xF8) += 6.2831855f;
+        *(f32 *)(D_86B17A78 + 0xF8) += TWO_PI_F;
     }
     func_86B057B0();
     func_86B081B4();
@@ -3252,7 +3252,7 @@ void func_86B09834(void) {
             *(f32 *)(D_86B17A78 + 0xF8) = (f32)((f64)*(f32 *)(D_86B17A78 + 0xF8) - 0.07200000000000001);
         }
         if (*(f32 *)(D_86B17A78 + 0xF8) < 0.0f) {
-            *(f32 *)(D_86B17A78 + 0xF8) += 6.2831855f;
+            *(f32 *)(D_86B17A78 + 0xF8) += TWO_PI_F;
         }
         func_86B057B0();
         func_86B081B4();

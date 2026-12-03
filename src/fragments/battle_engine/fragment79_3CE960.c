@@ -214,7 +214,7 @@ s32 RippleGrid16_Update(void) {
     for (row = 0; row < 16; row++) {
         for (column = 0; column < 16; column++, node++) {
             falloff = 1.0 - (sqrtf(node->x * node->x + node->z * node->z) / 76.3667984f);
-            height = __sinf((((f32)(D_84187630->age % 20) / 20.0) + (3.0 * falloff)) * 6.2831854820251465) *
+            height = __sinf((((f32)(D_84187630->age % 20) / 20.0) + (3.0 * falloff)) * (f64)TWO_PI_F) *
                   ((f64)D_84187630->amplitude * falloff);
             node->y = height;
         }

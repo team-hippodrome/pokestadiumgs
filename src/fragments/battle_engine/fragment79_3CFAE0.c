@@ -19,9 +19,9 @@ void PhaseGrid16_AddRipple(s16 origin_column, s16 origin_row) {
             row_delta = origin_row - row;
 
             if ((column_delta == 0.0f) && (row_delta == 0.0f)) {
-                node->phase += 1.5707963705062866;
+                node->phase += (f64)HALF_PI_F;
             } else {
-                node->phase += 1.5707963705062866 / sqrtf(column_delta * column_delta + row_delta * row_delta);
+                node->phase += (f64)HALF_PI_F / sqrtf(column_delta * column_delta + row_delta * row_delta);
             }
             node++;
         }

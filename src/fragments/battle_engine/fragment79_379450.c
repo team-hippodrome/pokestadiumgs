@@ -13,8 +13,8 @@ extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 //@src/fragments/67/fragment67_3422F0.c
 s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
     s16 white = 0xFF;
-    s16 pitch_bias = 0x2000;
-    s16 yaw_bias = 0x2000;
+    s16 pitch_bias = DEG_TO_BINANG(45);
+    s16 yaw_bias = DEG_TO_BINANG(45);
     s16 sp30;
     s16 sp2E;
     s16 sp2C;
@@ -45,7 +45,7 @@ s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
 // the halfword at 0x1C is -0x2000 minus the angle and the one at 0x1E adds 24576.
 s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
     s16 white = 0xFF;
-    s16 pitch_bias = 0x2000;
+    s16 pitch_bias = DEG_TO_BINANG(45);
     s16 yaw_bias = 24576;
     s16 sp30;
     s16 sp2E;

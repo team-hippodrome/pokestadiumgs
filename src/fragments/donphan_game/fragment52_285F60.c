@@ -85,7 +85,7 @@ void func_86407D58(void* argument) {
         func_8003F114((u8*)item + 0x24, 0, -1, ((F52State *)D_86416C00)->graph);
         item->scale[0] = 2.534400225f;
         item->scale[1] = item->scale[2] = 5.28f;
-        item->angles[1] = -0x4000;
+        item->angles[1] = -DEG_TO_BINANG(90);
     }
 }
 

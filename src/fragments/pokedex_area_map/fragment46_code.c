@@ -76,9 +76,9 @@ extern void Fragment46_PlaySound(s32 sound);
 void func_8AE00230(s32 arg0) { if (arg0 != 0) { if ((D_8AE084EC != 1) && (D_8AE09B54 == 1)) { Fragment46_PlaySound(0x48); } } D_8AE09B54 = 0; D_8AE09B44 = func_8004C874(0x2B, 5); D_8AE09B48 = func_80049148(1, 0, D_8AE09B44); }
 
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
-s32 func_8AE002AC(s32 arg0, SceneDirectionalLight *arg1) { u8 out[12]; if (arg0 == 2) { func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, (s32 *)(out + 4), (s16 *)(out + 2), (s16 *)out); arg1->pitch = *(s16 *)(out + 2) + 0x2000; arg1->yaw = *(s16 *)out - 0x2000; } return 0; }
+s32 func_8AE002AC(s32 arg0, SceneDirectionalLight *arg1) { u8 out[12]; if (arg0 == 2) { func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, (s32 *)(out + 4), (s16 *)(out + 2), (s16 *)out); arg1->pitch = *(s16 *)(out + 2) + DEG_TO_BINANG(45); arg1->yaw = *(s16 *)out - DEG_TO_BINANG(45); } return 0; }
 
-s32 func_8AE00314(s32 arg0, SceneDirectionalLight *arg1) { u8 out[3][4]; if (arg0 == 2) { func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, (s32 *)&out[1][0], (s16 *)&out[0][2], (s16 *)&out[0][0]); arg1->pitch = -0x2000 - *(s16 *)&out[0][2]; arg1->yaw = *(s16 *)&out[0][0] + 0x6000; } return 0; }
+s32 func_8AE00314(s32 arg0, SceneDirectionalLight *arg1) { u8 out[3][4]; if (arg0 == 2) { func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, (s32 *)&out[1][0], (s16 *)&out[0][2], (s16 *)&out[0][0]); arg1->pitch = -DEG_TO_BINANG(45) - *(s16 *)&out[0][2]; arg1->yaw = *(s16 *)&out[0][0] + DEG_TO_BINANG(135); } return 0; }
 
 extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
