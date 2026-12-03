@@ -45,7 +45,9 @@ s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
 // Same code as func_84109BC0 for the second color (row bytes 4-6) and the second tint;
 // the halfword at 0x1C is -0x2000 minus the angle and the one at 0x1E adds 24576.
 s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
-    s16 pad0, pad1, pad2; // FAKE: unused locals that set the frame size; diff score 27 without them.
+    s16 white = 0xFF;
+    s16 pitch_bias = 0x2000;
+    s16 yaw_bias = 24576;
     s16 sp30;
     s16 sp2E;
     s16 sp2C;
@@ -57,7 +59,7 @@ s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
     }
     if (arg0 == 2) {
         // FAKE: the white test reads the tint through pointer arithmetic on tints; diff score 20 without it.
-        if (((D_84190218.tints + 1)->r & (D_84190218.tints + 1)->g & (D_84190218.tints + 1)->b) == 0xFF) {
+        if (((D_84190218.tints + 1)->r & (D_84190218.tints + 1)->g & (D_84190218.tints + 1)->b) == white) {
             arg1->color.r = D_841833E0[D_84190208].unk_00[4];
             arg1->color.g = D_841833E0[D_84190208].unk_00[5];
             arg1->color.b = D_841833E0[D_84190208].unk_00[6];
@@ -67,8 +69,8 @@ s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.b = (D_84190218.tints[1].b * D_841833E0[D_84190208].unk_00[6]) / 255;
         }
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
-        arg1->pitch = -0x2000 - sp2E;
-        arg1->yaw = sp2C + 24576;
+        arg1->pitch = -pitch_bias - sp2E;
+        arg1->yaw = sp2C + yaw_bias;
     }
     return 0;
 }
