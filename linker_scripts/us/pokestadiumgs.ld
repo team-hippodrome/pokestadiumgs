@@ -6098,6 +6098,84 @@ SECTIONS
     _437610_ROM_END = __romPos;
     _437610_VRAM_END = .;
 
+    gb_tower_emulator_ROM_START = __romPos;
+    gb_tower_emulator_VRAM = ADDR(.gb_tower_emulator);
+    .gb_tower_emulator 0x81500000 : AT(gb_tower_emulator_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        gb_tower_emulator_TEXT_START = .;
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_header.o(.text);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.o(.text);
+        build/asm/us/fragments/gb_tower_emulator/gb_tower_emulator_core.o(.text);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15953C0.o(.text);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_1595740.o(.text);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15957C0.o(.text);
+        gb_tower_emulator_TEXT_END = .;
+        gb_tower_emulator_TEXT_SIZE = ABSOLUTE(gb_tower_emulator_TEXT_END - gb_tower_emulator_TEXT_START);
+        gb_tower_emulator_DATA_START = .;
+        fragments_gb_tower_emulator_gb_tower_emulator_header = .;
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_header.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_15877C0 = .;
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_core = .;
+        build/asm/us/fragments/gb_tower_emulator/gb_tower_emulator_core.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_15953C0 = .;
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15953C0.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_1595740 = .;
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_1595740.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_15957C0 = .;
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15957C0.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_data_data = .;
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_data.data.o(.data);
+        gb_tower_emulator_DATA_END = .;
+        gb_tower_emulator_DATA_SIZE = ABSOLUTE(gb_tower_emulator_DATA_END - gb_tower_emulator_DATA_START);
+        gb_tower_emulator_RODATA_START = .;
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_header.o(.rodata);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.o(.rodata);
+        build/asm/us/fragments/gb_tower_emulator/gb_tower_emulator_core.o(.rodata);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15953C0.o(.rodata);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_1595740.o(.rodata);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15957C0.o(.rodata);
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_rodata.rodata.o(.rodata);
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_reloc.rodata.o(.rodata);
+        gb_tower_emulator_RODATA_END = .;
+        gb_tower_emulator_RODATA_SIZE = ABSOLUTE(gb_tower_emulator_RODATA_END - gb_tower_emulator_RODATA_START);
+    }
+    gb_tower_emulator_bss_VRAM = ADDR(.gb_tower_emulator_bss);
+    .gb_tower_emulator_bss (NOLOAD) : SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        gb_tower_emulator_BSS_START = .;
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_header.o(.bss);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.o(.bss);
+        build/asm/us/fragments/gb_tower_emulator/gb_tower_emulator_core.o(.bss);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15953C0.o(.bss);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_1595740.o(.bss);
+        build/src/fragments/gb_tower_emulator/gb_tower_emulator_15957C0.o(.bss);
+        gb_tower_emulator_BSS_END = .;
+        gb_tower_emulator_BSS_SIZE = ABSOLUTE(gb_tower_emulator_BSS_END - gb_tower_emulator_BSS_START);
+    }
+    __romPos += SIZEOF(.gb_tower_emulator);
+    gb_tower_emulator_ROM_END = __romPos;
+    gb_tower_emulator_VRAM_END = .;
+    __romPos = ALIGN(__romPos, 16);
+    . = ALIGN(., 16);
+
+    _15B9B60_ROM_START = __romPos;
+    _15B9B60_VRAM = ADDR(._15B9B60);
+    ._15B9B60 : AT(_15B9B60_ROM_START) SUBALIGN(16)
+    {
+        FILL(0x00000000);
+        _15B9B60_DATA_START = .;
+        _15B9B60 = .;
+        build/assets/us/15B9B60.o(.data);
+        _15B9B60_DATA_END = .;
+        _15B9B60_DATA_SIZE = ABSOLUTE(_15B9B60_DATA_END - _15B9B60_DATA_START);
+    }
+    __romPos += SIZEOF(._15B9B60);
+    _15B9B60_ROM_END = __romPos;
+    _15B9B60_VRAM_END = .;
+
     /DISCARD/ :
     {
         *(*);

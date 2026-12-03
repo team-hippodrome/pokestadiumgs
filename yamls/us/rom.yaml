@@ -2040,4 +2040,24 @@
     - [0x437450, data,    fragments/mystery_gift_support/fragment88_data]
 
   - [0x437610, bin] # rest of ROM
+
+  # GB Tower Game Boy emulator, loaded by src/4F800.c with Fragment_Load(5, D_15877A0, D_15B9B60).
+  - name: gb_tower_emulator
+    type: code
+    bss_size: 0x0
+    start: 0x15877A0
+    vram: 0x81500000
+    subsegments:
+    - [0x15877A0, textbin, fragments/gb_tower_emulator/gb_tower_emulator_header]
+    - [0x15877C0, c,       fragments/gb_tower_emulator/gb_tower_emulator_15877C0]
+    # Handwritten CPU core: $gp holds the emulator context and CPU state stays in fixed registers.
+    - [0x1590FB0, hasm,    fragments/gb_tower_emulator/gb_tower_emulator_core]
+    - [0x15953C0, c,       fragments/gb_tower_emulator/gb_tower_emulator_15953C0]
+    - [0x1595740, c,       fragments/gb_tower_emulator/gb_tower_emulator_1595740]
+    - [0x15957C0, c,       fragments/gb_tower_emulator/gb_tower_emulator_15957C0]
+    - [0x1597C00, data,    fragments/gb_tower_emulator/gb_tower_emulator_data]
+    - [0x15B5BF0, rodata,  fragments/gb_tower_emulator/gb_tower_emulator_rodata]
+    - [0x15B60F0, rodata,  fragments/gb_tower_emulator/gb_tower_emulator_reloc]
+
+  - [0x15B9B60, bin]
   - [0x4000000] # end of ROM
