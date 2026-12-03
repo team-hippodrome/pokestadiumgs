@@ -1490,17 +1490,11 @@ void BattleAnim_ModelDispatch_134(u8 *arg0, s32 arg1) {
 }
 
 void func_8410F92C(u8 *arg0, f32 arg1) {
-    u8 *value;
-
-    value = D_841911E8 = func_8410B330(arg0);
-    // FAKE: the multiply by one keeps 30.0f out of the register the later calls reuse;
-    // diff score 255 without it.
-    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 30.0f * 1.0f;
+    D_841911E8 = func_8410B330(arg0);
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 30.0;
     Vec3f_SetComponentsDuplicate((f32 *)(*(u8 **)D_841911E8 + 0xB4), 0.0f, 30.0f, 0.0f);
     if (D_841911E8 == D_841911E0) {
-        // FAKE: reloading through value selects $v1; diff score 30 without it.
-        value = D_841911E8;
-        Vec3f_SetComponentsDuplicate((f32 *)(*(u8 **)value + 0xA8), 100.0f, 30.0f, 0.0f);
+        Vec3f_SetComponentsDuplicate((f32 *)(*(u8 **)D_841911E8 + 0xA8), 100.0f, 30.0f, 0.0f);
     } else {
         Vec3f_SetComponentsDuplicate((f32 *)(*(u8 **)D_841911E8 + 0xA8), -100.0f, 30.0f, 0.0f);
     }
