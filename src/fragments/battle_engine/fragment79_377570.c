@@ -35,7 +35,10 @@ void func_84107D4C(void) {
 // skips whole commands (length from the command's D_8416A218 entry) until it reaches
 // command 3 or the command 10 whose zero-based occurrence number equals D_8416A210.
 void func_84107D90(void) {
-    typedef struct { void (*callback)(void); s32 unk_04; } unk_D_8416A218;
+    typedef struct {
+        void (*callback)(void);
+        s32 unk_04;
+    } unk_D_8416A218;
     s32 index;
     u8 cmd;
 
@@ -313,7 +316,10 @@ void func_84108630(void) {
 }
 
 void func_84108654(u16 arg0, u16 arg1) {
-    typedef struct { void (*callback)(void); s32 unk_04; } unk_D_8416A218;
+    typedef struct {
+        void (*callback)(void);
+        s32 unk_04;
+    } unk_D_8416A218;
     s32 temp_s0;
     u8 *var_p;
 

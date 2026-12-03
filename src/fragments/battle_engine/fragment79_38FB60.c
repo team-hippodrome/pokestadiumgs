@@ -366,7 +366,18 @@ void func_841210CC(s32 arg0) {
     BattleAnim_InitSwayOffset((void *)arg0, D_84183C90, 0x4000);
 }
 
-void func_84121130(void *arg0) { f32 d = ((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650; if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) { ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f; return; } func_841204BC(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f); ; if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) { ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f; } }
+void func_84121130(void *arg0) {
+    f32 d = ((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650;
+    if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) {
+        ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f;
+        return;
+    }
+    func_841204BC(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f);
+    ;
+    if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) {
+        ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f;
+    }
+}
 
 s32 func_841211CC(void *arg0, s16 arg1, s16 arg2) {
     if ((s32)arg0 != (s32)D_84191208) {
@@ -788,7 +799,9 @@ void BattleAnim_UpdateTerrainPose(u8 *arg0) {
 }
 
 void func_84122A78(void *arg0) {
-    (((unk_D_84191200 *)arg0)->unk_5FC) = 0x16C; (((unk_D_84191200 *)arg0)->unk_5FE) = 0; (((unk_D_84191200 *)arg0)->unk_600) = 0;
+    (((unk_D_84191200 *)arg0)->unk_5FC) = 0x16C;
+    (((unk_D_84191200 *)arg0)->unk_5FE) = 0;
+    (((unk_D_84191200 *)arg0)->unk_600) = 0;
     (((unk_D_84191200 *)arg0)->unk_60C) = D_84189CB8;
     (((unk_D_84191200 *)arg0)->unk_5F0.x) = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x;
     (((unk_D_84191200 *)arg0)->unk_5E4.x) = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x;
@@ -1225,7 +1238,15 @@ void BattleAnim_UpdateTimedOscillation(u8 *arg0) {
 
 }
 
-void func_84123E74(u8 *arg0) { f32 v = ((unk_D_84191200 *)arg0)->unk_000.unk_030.y; f32 s = D_84189D34; ((unk_D_84191200 *)arg0)->unk_5E4.y = v + v; ((unk_D_84191200 *)arg0)->unk_5E4.z = ((unk_D_84191200 *)arg0)->unk_000.unk_030.z * s;((unk_D_84191200 *)arg0)->unk_5E4.x = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x * s;*(u8 *)(arg0 + 0x623) = 0; ((unk_D_84191200 *)arg0)->unk_60C = 0.0f; }
+void func_84123E74(u8 *arg0) {
+    f32 v = ((unk_D_84191200 *)arg0)->unk_000.unk_030.y;
+    f32 s = D_84189D34;
+    ((unk_D_84191200 *)arg0)->unk_5E4.y = v + v;
+    ((unk_D_84191200 *)arg0)->unk_5E4.z = ((unk_D_84191200 *)arg0)->unk_000.unk_030.z * s;
+    ((unk_D_84191200 *)arg0)->unk_5E4.x = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x * s;
+    *(u8 *)(arg0 + 0x623) = 0;
+    ((unk_D_84191200 *)arg0)->unk_60C = 0.0f;
+}
 
 void func_84123EB0(u8 *arg0) {
     ((unk_D_84191200 *)arg0)->unk_623 = ((unk_D_84191200 *)arg0)->unk_623 + 1;

@@ -535,21 +535,33 @@ u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
 }
 
 void func_8413FDB0(void *arg0) {
-    struct { s16 pad[5]; s16 x; s16 y; s16 dx; s16 dy; } *s = arg0;
+    struct {
+        s16 pad[5];
+        s16 x;
+        s16 y;
+        s16 dx;
+        s16 dy;
+    } *s = arg0;
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_8413E63C(0, 0, 0, 1);
     if (s->x > 0) {
-        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, 0, 0, s->x, s->y);
-        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, 0, s->y + s->dy, s->x, 0xF0);
+        if (s->y > 0)
+            gDPScisFillRectangle(D_800D0510++, 0, 0, s->x, s->y);
+        if (s->y + s->dy < 0xF0)
+            gDPScisFillRectangle(D_800D0510++, 0, s->y + s->dy, s->x, 0xF0);
         gDPScisFillRectangle(D_800D0510++, 0, s->y, s->x, s->y + s->dy);
     }
     if (s->x + s->dx < 0x140) {
-        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, s->x + s->dx, 0, 0x140, s->y);
-        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y + s->dy, 0x140, 0xF0);
+        if (s->y > 0)
+            gDPScisFillRectangle(D_800D0510++, s->x + s->dx, 0, 0x140, s->y);
+        if (s->y + s->dy < 0xF0)
+            gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y + s->dy, 0x140, 0xF0);
         gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y, 0x140, s->y + s->dy);
     }
-    if (s->y > 0) gDPScisFillRectangle(D_800D0510++, s->x, 0, s->x + s->dx, s->y);
-    if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, s->x, s->y + s->dy, s->x + s->dx, 0xF0);
+    if (s->y > 0)
+        gDPScisFillRectangle(D_800D0510++, s->x, 0, s->x + s->dx, s->y);
+    if (s->y + s->dy < 0xF0)
+        gDPScisFillRectangle(D_800D0510++, s->x, s->y + s->dy, s->x + s->dx, 0xF0);
 }
 
 extern void func_8413EC88(s16, s16, u16, u16, void *);
@@ -1611,7 +1623,12 @@ extern s32 func_8413E840(f32);
 
 
 void func_8414327C(u8 *arg0) {
-u8 move; u8 pp; u16 x; u16 y; u16 power; u8 index;
+    u8 move;
+    u8 pp;
+    u16 x;
+    u16 y;
+    u16 power;
+    u8 index;
     index = ((Unk8414327C *)arg0)->index;
     move = D_84195208[index][((Unk8414327C *)arg0)->unk4 + 5];
     pp = D_84195208[index][((Unk8414327C *)arg0)->unk4 + 9];
@@ -2103,16 +2120,25 @@ void func_84144A90(void *arg0) {
 
 extern s16 D_84186E10, D_84186E14;
 void func_84144B98(void *arg0) {
-    struct S { s32 *resource; s32 pad; } local;
+    struct S {
+        s32 *resource;
+        s32 pad;
+    } local;
 
     local.resource = func_8413D260();
     func_8004989C(D_84186E18);
-    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_84186E10,
-                  ((unk_3ADCA0 *)arg0)->unk_0C + D_84186E14,
-                  local.resource);
+    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_84186E10, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186E14, local.resource);
 }
 
-void func_84144BF4(void *arg0) { s32 resource = func_8004C874(0x16, 0); ((unk_3ADCA0 *)arg0)->unk_0A = ((unk_3ADCA0 *)arg0)->unk_0A - 1; if (((unk_3ADCA0 *)arg0)->unk_0A < -(s32)D_8419D7A0) { ((unk_3ADCA0 *)arg0)->unk_0A = 0; } func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource); func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_8419D7A0, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource); }
+void func_84144BF4(void *arg0) {
+    s32 resource = func_8004C874(0x16, 0);
+    ((unk_3ADCA0 *)arg0)->unk_0A = ((unk_3ADCA0 *)arg0)->unk_0A - 1;
+    if (((unk_3ADCA0 *)arg0)->unk_0A < -(s32)D_8419D7A0) {
+        ((unk_3ADCA0 *)arg0)->unk_0A = 0;
+    }
+    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource);
+    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_8419D7A0, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource);
+}
 
 /* mkdraft:func_84144C88 begin */
 extern void func_84144118();
@@ -2293,11 +2319,18 @@ void func_841457C4(void *arg0) {
     }
 }
 
-void func_84145830(arg0) void *arg0; {
+void func_84145830(arg0) void *arg0;
+{
     Gfx *temp_v1;
     Gfx *temp_v2;
     Gfx *temp_v3;
-    struct { s16 pad0[5]; s16 x; s16 y; s16 w; s16 h; } *state;
+    struct {
+        s16 pad0[5];
+        s16 x;
+        s16 y;
+        s16 w;
+        s16 h;
+    } *state;
     state = arg0;
     temp_v1 = D_800D0510++;
     temp_v1->words.w0 = ((((state->x + state->w) & 0x3FF) << 14) | 0xF6000000) | ((state->y & 0x3FF) << 2);
@@ -2306,16 +2339,39 @@ void func_84145830(arg0) void *arg0; {
     temp_v2->words.w0 = ((((state->x) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h) & 0x3FF) << 2);
     temp_v2->words.w1 = (((state->x - 2) & 0x3FF) << 14) | (((state->y - 1) & 0x3FF) << 2);
     temp_v3 = D_800D0510++;
-    temp_v3->words.w0 = ((((state->x + state->w) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
+    temp_v3->words.w0 =
+        ((((state->x + state->w) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
     temp_v3->words.w1 = (((state->x - 2) & 0x3FF) << 14) | (((state->y + state->h + 2) & 0x3FF) << 2);
     temp_v1 = D_800D0510++;
-    temp_v1->words.w0 = ((((state->x + state->w + 4) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
+    temp_v1->words.w0 =
+        ((((state->x + state->w + 4) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
     temp_v1->words.w1 = (((state->x + state->w) & 0x3FF) << 14) | (((state->y - 1) & 0x3FF) << 2);
 }
 
-void func_841459E8(arg0) void *arg0; { struct { s16 pad[5]; s16 x; s16 y; } *state=arg0; gDPFillRectangle(D_800D0510++,state->x-1,state->y-1,state->x+0x40,state->y); gDPFillRectangle(D_800D0510++,state->x-1,state->y+0xE,state->x+0x40,state->y+0x10); }
+void func_841459E8(arg0) void *arg0;
+{
+    struct {
+        s16 pad[5];
+        s16 x;
+        s16 y;
+    } *state = arg0;
+    gDPFillRectangle(D_800D0510++, state->x - 1, state->y - 1, state->x + 0x40, state->y);
+    gDPFillRectangle(D_800D0510++, state->x - 1, state->y + 0xE, state->x + 0x40, state->y + 0x10);
+}
 
-void func_84145AB4(arg0) void *arg0; { Gfx *temp_v1; struct { s16 pad0[5]; s16 x; s16 y; } *state; state = arg0; temp_v1 = D_800D0510++; temp_v1->words.w0 = ((((state->x + 0xDC) & 0x3FF) << 14) | 0xF6000000) | (((state->y + 0x3C) & 0x3FF) << 2); temp_v1->words.w1 = (((state->x - 0x14) & 0x3FF) << 14) | (((state->y - 0xA) & 0x3FF) << 2); }
+void func_84145AB4(arg0) void *arg0;
+{
+    Gfx *temp_v1;
+    struct {
+        s16 pad0[5];
+        s16 x;
+        s16 y;
+    } *state;
+    state = arg0;
+    temp_v1 = D_800D0510++;
+    temp_v1->words.w0 = ((((state->x + 0xDC) & 0x3FF) << 14) | 0xF6000000) | (((state->y + 0x3C) & 0x3FF) << 2);
+    temp_v1->words.w1 = (((state->x - 0x14) & 0x3FF) << 14) | (((state->y - 0xA) & 0x3FF) << 2);
+}
 
 void func_84145B24(void) {
 }
@@ -3457,7 +3513,15 @@ void func_84148054(void *arg0) {
     }
 }
 
-void func_841480C0(u8 *arg0) { u8 value = arg0[9]; if (arg0[0] == 1) { func_84146D38(arg0); if (value >= 2) { ((unk_3ADCA0 *)arg0)->unk_0A += value * (((value & 1) << 1) - 1); } } }
+void func_841480C0(u8 *arg0) {
+    u8 value = arg0[9];
+    if (arg0[0] == 1) {
+        func_84146D38(arg0);
+        if (value >= 2) {
+            ((unk_3ADCA0 *)arg0)->unk_0A += value * (((value & 1) << 1) - 1);
+        }
+    }
+}
 
 void func_84148128(u8 *arg0) {
     s32 temp_v1;
