@@ -801,16 +801,10 @@ void func_83502EF0(void) {
 
 /* mkdraft:func_83503048 begin */
 
-f32 D_83503DA0 = 0.0f;
-f32 D_83503DA4 = 0.0f;
-f32 D_83503DA8 = 0.0f;
-s32 D_83503DAC = 0; // used by func_83503720 in fragment1_tail.c
-
 void func_83503048(void)
 {
-  f32 **new_var2;
+  static f32 D_83503DA0 = 0.0f;
   f32 new_var;
-  f32 *D_83503DA0_ptr = &D_83503DA0;
   f32 temp_fa1;
   f32 temp_ft4;
   f32 var_fv1;
@@ -823,7 +817,7 @@ void func_83503048(void)
   {
     var_fv1 = -0.5f;
   }
-  new_var = *D_83503DA0_ptr;
+  new_var = D_83503DA0;
   temp_fa1 = ((f32) D_83503AD4) + (new_var * new_var);
   temp_ft4 = 320.0f - (120.0f * D_83503BE8);
   if (((f32) ((s32) (var_fv1 + temp_ft4))) <= temp_fa1)
@@ -851,9 +845,7 @@ void func_83503048(void)
   else
   {
     D_83503AD4 = (s32) temp_fa1;
-    new_var2 = &D_83503DA0_ptr;
-    new_var = (f32) (((f64) new_var) + 0.5);
-    *(*new_var2) = new_var;
+    D_83503DA0 = D_83503DA0 + 0.5;
   }
 }
 /* mkdraft:func_83503048 end */
@@ -864,7 +856,7 @@ void func_83503048(void)
 // func_835034A8 (below in this file) drives the same block.
 
 void func_83503188(void) {
-    f32 *D_83503DA4_ptr = &D_83503DA4;
+    static f32 D_83503DA4 = 0.0f;
     f32 temp_fa0;
     f32 var_fa1;
     f32 var_fv0;
@@ -877,7 +869,7 @@ void func_83503188(void) {
         var_fv1 = -0.5f;
     }
     var_fa1 = 155.0f - var_fv0;
-    temp_fa0 = ((*D_83503DA4_ptr) * (*D_83503DA4_ptr)) + (f32) (*(s32 *) ((u8 *) (&D_83503AD4) + 0xC));
+    temp_fa0 = (D_83503DA4 * D_83503DA4) + (f32) (*(s32 *) ((u8 *) (&D_83503AD4) + 0xC));
     if ((f32) (s32) (var_fv1 + var_fa1) <= temp_fa0) {
         if (D_83503AC0[1] == 0) {
             func_800226C0(0x66);
@@ -899,12 +891,16 @@ void func_83503188(void) {
 
     } else {
         (*(s32 *) ((u8 *) (&D_83503AD4) + 0xC)) = (s32) temp_fa0;
-        (*D_83503DA4_ptr) = (f32) ((f64) (*D_83503DA4_ptr) + (0.7));
+        D_83503DA4 = D_83503DA4 + 0.7;
     }
 }
 /* mkdraft:func_83503188 end */
 
 /* mkdraft:func_83503324 begin */
+
+f32 D_83503DA8 = 0.0f;
+s32 D_83503DAC = 0; // used by func_83503720 in fragment1_tail.c
+
 
 void func_83503324(void) {
     f32 *D_83503DA8_ptr = &D_83503DA8;
