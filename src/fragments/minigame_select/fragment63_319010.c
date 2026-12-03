@@ -433,12 +433,12 @@ void func_87E16DC0(void *a0) {
     u8 *arg0 = a0;
     f32 acc[3];
     f32 zero;
-    s32 kx40 = 0x40;
+    s32 pad; // FAKE
     f32 *p;
     f32 *base;
     s32 i;
 
-    base = (f32 *)(arg0 + kx40);
+    base = (f32 *)(arg0 + 0x40);
     if (!zero) {} // FAKE
     p = base;
     for (i = 0; i < 8; i++) {
