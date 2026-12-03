@@ -104,13 +104,13 @@ void func_87F09504(Gfx **displayList, u8 *image, s32 format, s32 size, u32 width
     u32 renderLine;
     u32 loadLine;
     s32 renderTile;
-    s32 k7 = 7;
+    s32 pad; // FAKE: declared-only stack slot; the ugen temporaries shift by 4 bytes without it (diff score 36)
 
     cmd = *displayList;
     switch (size) {
     case 0:
         width >>= 1;
-        renderLine = loadLine = ((((lrs - uls + 1) >> 1) + k7) >> 3);
+        renderLine = loadLine = ((((lrs - uls + 1) >> 1) + 7) >> 3);
         size = G_IM_SIZ_8b;
         break;
     case 1:
