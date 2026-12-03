@@ -579,9 +579,9 @@ s32 func_80062008(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; ret
 
 s32 func_80062030(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
 
-void func_80062054(u8 *arg0) {
+void func_80062054(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
-    s0 = (S1_DeckHandle *)arg0;
+    s0 = arg0;
     if (s0->mode == 1) {
         s0->dirty = s0->dirty | 1;
         func_80053808(s0->deckType, s0->slot, 0);
@@ -599,9 +599,9 @@ void func_80062054(u8 *arg0) {
 extern s32 func_8005CBA0(s32);
 extern s32 func_8005CAA4(s32);
 extern s32 func_8005CF20(s32, s32, s32);
-void func_800620E8(u8 *arg0) {
+void func_800620E8(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
-    s0 = (S1_DeckHandle *)arg0;
+    s0 = arg0;
     if (s0->mode == 1) {
         func_8005D2BC(s0->deckType, s0->port, s0->slot, 0);
     }
@@ -666,30 +666,30 @@ extern s32 func_80051D64(s32, s32);
 extern void Util_Free(void *);
 s32 func_80062304(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80051D64(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
-s32 func_8006236C(u8 *arg0, s32 arg1) { s32 result = 0; if (((S1_DeckHandle *)arg0)->recordSize >= arg1) { ((S1_DeckHandle *)arg0)->cursor = arg1; result = 1; } return result; }
+s32 func_8006236C(S1_DeckHandle *arg0, s32 arg1) { s32 result = 0; if (arg0->recordSize >= arg1) { arg0->cursor = arg1; result = 1; } return result; }
 
 extern s32 func_80053B38(s32, s32, s32, u8 *);
 extern s32 func_8005D698(s32, s32, s32, s32, u8 *);
-s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle) {
+s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
     s32 success;
     s32 transferred = 0;
-    while (remaining-- > 0 && ((cursor = ((S1_DeckHandle *)handle)->cursor) < ((S1_DeckHandle *)handle)->recordSize)) {
+    while (remaining-- > 0 && ((cursor = handle->cursor) < handle->recordSize)) {
         success = 0;
-        switch (((S1_DeckHandle *)handle)->deckType & 0xF0) {
+        switch (handle->deckType & 0xF0) {
         case 0x10:
-            success = func_80053B38(((S1_DeckHandle *)handle)->deckType, ((S1_DeckHandle *)handle)->slot, cursor, buffer);
+            success = func_80053B38(handle->deckType, handle->slot, cursor, buffer);
             break;
         case 0x20:
-            success = func_8005D698(((S1_DeckHandle *)handle)->deckType, ((S1_DeckHandle *)handle)->port, ((S1_DeckHandle *)handle)->slot, cursor, buffer);
+            success = func_8005D698(handle->deckType, handle->port, handle->slot, cursor, buffer);
             break;
         }
         if (success == 0) {
             break;
         }
-        ((S1_DeckHandle *)handle)->cursor++;
+        handle->cursor++;
         transferred++;
-        buffer += ((S1_DeckHandle *)handle)->count;
+        buffer += handle->count;
     }
     return transferred;
 }
@@ -697,29 +697,29 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, u8 *handle) {
 extern s32 func_80053F04(s32, s32, s32, u8 *);
 extern s32 func_8005D778(s32, s32, s32, s32, u8 *);
 extern s32 func_8005CF20(s32, s32, s32);
-s32 Deck_WriteEntries(u8 *buffer, s32 remaining, u8 *handle) {
+s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
     s32 success;
     s32 transferred = 0;
-    while (remaining-- > 0 && ((cursor = ((S1_DeckHandle *)handle)->cursor) < ((S1_DeckHandle *)handle)->capacity)) {
+    while (remaining-- > 0 && ((cursor = handle->cursor) < handle->capacity)) {
         success = 0;
-        switch (((S1_DeckHandle *)handle)->deckType & 0xF0) {
+        switch (handle->deckType & 0xF0) {
         case 0x10:
-            success = func_80053F04(((S1_DeckHandle *)handle)->deckType, ((S1_DeckHandle *)handle)->slot, cursor, buffer);
-            ((S1_DeckHandle *)handle)->recordSize = func_8005370C(((S1_DeckHandle *)handle)->deckType, ((S1_DeckHandle *)handle)->slot);
+            success = func_80053F04(handle->deckType, handle->slot, cursor, buffer);
+            handle->recordSize = func_8005370C(handle->deckType, handle->slot);
             break;
         case 0x20:
-            success = func_8005D778(((S1_DeckHandle *)handle)->deckType, ((S1_DeckHandle *)handle)->port, ((S1_DeckHandle *)handle)->slot, cursor, buffer);
-            ((S1_DeckHandle *)handle)->recordSize = func_8005CF20(((S1_DeckHandle *)handle)->deckType, ((S1_DeckHandle *)handle)->port, ((S1_DeckHandle *)handle)->slot);
+            success = func_8005D778(handle->deckType, handle->port, handle->slot, cursor, buffer);
+            handle->recordSize = func_8005CF20(handle->deckType, handle->port, handle->slot);
             break;
         }
         if (success == 0) {
             break;
         }
-        ((S1_DeckHandle *)handle)->cursor++;
+        handle->cursor++;
         transferred++;
-        buffer += ((S1_DeckHandle *)handle)->count;
-        ((S1_DeckHandle *)handle)->dirty |= 1;
+        buffer += handle->count;
+        handle->dirty |= 1;
     }
     return transferred;
 }
