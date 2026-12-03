@@ -144,7 +144,7 @@ s32 Strip400_Update(s32 alternate_anchor) {
         // M_PI * 22
         primary_angle = (((age + section) % 200) * 69.1150403022766113) / 200.0;
         // M_PI * 4
-        secondary_angle = (((age + section) % 200) * 12.566370964050293) / 200.0;
+        secondary_angle = (((age + section) % 200) * (f64)DEG_TO_RAD(720)) / 200.0;
 
         vertex_x = (__sinf(primary_angle) * extent) + anchor_x;
         center_y = (__sinf(secondary_angle) * (0.7 * extent)) + anchor_y;
@@ -343,9 +343,9 @@ void Radial20_StartYVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
                 node->angle = 0.0f;
                 node->position = position;
                 node->velocity = velocity;
-                sine = __sinf(((phase2 % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
-                node->velocity.y += 2.0 * __sinf(((phase1 % period1) * 6.2831854820251465) / period1) * sine;
-                node->velocity.z += 0.5 * __sinf(((phase2 % period2) * 6.2831854820251465) / period2);
+                sine = __sinf(((phase2 % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
+                node->velocity.y += 2.0 * __sinf(((phase1 % period1) * (f64)TWO_PI_F) / period1) * sine;
+                node->velocity.z += 0.5 * __sinf(((phase2 % period2) * (f64)TWO_PI_F) / period2);
                 node->position.x += node->velocity.x * ((j * 0.5) - (s32)(j * 0.5));
             }
             break;
@@ -403,9 +403,9 @@ void Radial20_StartZVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
                 node->angle = 0.0f;
                 node->position = position;
                 node->velocity = velocity;
-                sine = __sinf(((phase2 % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
-                node->velocity.z += 2.5 * __sinf(((phase1 % period1) * 6.2831854820251465) / period1) * sine;
-                node->velocity.y += 0.5 * __sinf(((phase2 % period2) * 6.2831854820251465) / period2);
+                sine = __sinf(((phase2 % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
+                node->velocity.z += 2.5 * __sinf(((phase1 % period1) * (f64)TWO_PI_F) / period1) * sine;
+                node->velocity.y += 0.5 * __sinf(((phase2 % period2) * (f64)TWO_PI_F) / period2);
                 node->position.x += node->velocity.x * ((j * 0.5) - (s32)(j * 0.5));
             }
             break;
@@ -454,10 +454,10 @@ void Radial20_StartPositionWaves(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s1
                 node->scale = scale;
                 node->angle = 0.0f;
                 node->position = position;
-                node->position.y += 5.0 * __sinf((((seed1 + j) % period1) * 6.2831854820251465) / period1) *
-                                    __sinf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
-                node->position.z += 5.0 * __cosf((((seed1 + j) % period1) * 6.2831854820251465) / period1) *
-                                    __cosf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
+                node->position.y += 5.0 * __sinf((((seed1 + j) % period1) * (f64)TWO_PI_F) / period1) *
+                                    __sinf((((seed2 + j) % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
+                node->position.z += 5.0 * __cosf((((seed1 + j) % period1) * (f64)TWO_PI_F) / period1) *
+                                    __cosf((((seed2 + j) % (period2 + 20)) * (f64)TWO_PI_F) / (period2 + 20));
                 node->velocity = velocity;
                 node->position.x += node->velocity.x * ((j * 0.5) - (s32)(j * 0.5));
                 node++;
@@ -471,7 +471,7 @@ void Radial20_RotateVertexOffset(f32 arg0, f32 *arg1, f32 *arg2, f32 arg3, f32 a
     UNUSED f32 pad[16];
     f32 sp30[4][4];
     UNUSED s32 pad2[2];
-    guRotateF(sp30, (arg0 * 360.0) / 6.2831854820251465, 1.0f, 0.0f, 0.0f);
+    guRotateF(sp30, (arg0 * 360.0) / (f64)TWO_PI_F, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }
 
@@ -628,7 +628,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
                     vertex++;
 
                     if (node->ordinal <= 0.0) {
-                        Radial20_RotateVertexOffset(node->angle + 3.14159274101257324f, &node->velocity.x, &offset.x,
+                        Radial20_RotateVertexOffset(node->angle + M_PI_F, &node->velocity.x, &offset.x,
                                                     node->scale, 1.0f, 0.0f, 0.0f);
                     }
 
@@ -659,7 +659,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
                     vertex++;
 
                     if (node->ordinal <= 0.0) {
-                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883, &node->velocity.x, &offset.x,
+                        Radial20_RotateVertexOffset(node->angle + (f64)DEG_TO_RAD(120), &node->velocity.x, &offset.x,
                                                     node->scale, 1.0f, 0.0f, 0.0f);
                     }
 
@@ -673,7 +673,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
                     vertex++;
 
                     if (node->ordinal <= 0.0) {
-                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883 * 2, &node->velocity.x, &offset.x,
+                        Radial20_RotateVertexOffset(node->angle + (f64)DEG_TO_RAD(120) * 2, &node->velocity.x, &offset.x,
                                                     node->scale, 1.0f, 0.0f, 0.0f);
                     }
 
@@ -706,7 +706,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
                     vertex++;
 
                     if (node->ordinal <= 0.0) {
-                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883, &node->velocity.x, &offset.x,
+                        Radial20_RotateVertexOffset(node->angle + (f64)DEG_TO_RAD(120), &node->velocity.x, &offset.x,
                                                     node->scale, 1.0f, 0.0f, 0.0f);
                     }
 
@@ -720,7 +720,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
                     vertex++;
 
                     if (node->ordinal <= 0.0) {
-                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883 * 2, &node->velocity.x, &offset.x,
+                        Radial20_RotateVertexOffset(node->angle + (f64)DEG_TO_RAD(120) * 2, &node->velocity.x, &offset.x,
                                                     node->scale, 1.0f, 0.0f, 0.0f);
                     }
 
@@ -741,7 +741,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
 
                 for (j = 0; j < 20; j++, node++) {
                     for (x = 0; x < 6; x++) {
-                        Radial20_RotateVertexOffset(node->angle + ((2.0 * x * 3.14159274101257324f) / 6.0),
+                        Radial20_RotateVertexOffset(node->angle + ((2.0 * x * M_PI_F) / 6.0),
                                                     &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f, 0.0f);
 
                         vertex->v.ob[0] = node->position.x + offset.x;
@@ -766,7 +766,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
                             f32 vertex_x, vertex_y, vertex_z;
 
                             Radial20_RotateVertexOffset(
-                                node->angle + ((6.2831854820251465f * y) / 12.0f) + ((6.2831854820251465f * x) / 3.0f),
+                                node->angle + ((TWO_PI_F * y) / 12.0f) + ((TWO_PI_F * x) / 3.0f),
                                 &node->velocity.x, &offset.x, D_8418761C[y] * node->scale, 1.0f, 0.0f, 0.0f);
 
                             vertex_x = node->position.x + offset.x;

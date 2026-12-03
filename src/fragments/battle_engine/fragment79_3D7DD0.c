@@ -208,7 +208,7 @@ void BattleAnim_SixSlotTrail_ComputeRotatedOffset(f32 arg0, f32* arg1, f32* arg2
     Mtx sp30;
     f32 angle;
 
-    angle = (360.0f * arg0) / 6.2831855f;
+    angle = (360.0f * arg0) / TWO_PI_F;
     guRotateF(&sp30, angle, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(&sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }
@@ -237,10 +237,10 @@ void BattleAnim_SixSlotTrail_UpdateSlot(S1_unk_D_843C3508* trail) {
             depth_shift = (guRandom() % 20) + 2;
             depth_period = (guRandom() % 10) + 4;
 
-            vertical_modulation = __sinf((((phase + modulation_shift) % modulation_period) * 6.2831854820251465) / modulation_period);
+            vertical_modulation = __sinf((((phase + modulation_shift) % modulation_period) * (f64)TWO_PI_F) / modulation_period);
             vertical_offset =
-                __sinf((((phase + depth_shift) % (depth_period + 20)) * 6.2831854820251465) / (depth_period + 20)) * (10.0 * vertical_modulation);
-            depth_offset = __sinf((((phase + depth_shift) % depth_period) * 6.2831854820251465) / depth_period) * 10.0;
+                __sinf((((phase + depth_shift) % (depth_period + 20)) * (f64)TWO_PI_F) / (depth_period + 20)) * (10.0 * vertical_modulation);
+            depth_offset = __sinf((((phase + depth_shift) % depth_period) * (f64)TWO_PI_F) / depth_period) * 10.0;
             func_84109780(anchor_pointer);
             node->unk_0C.x = anchor.x;
             node->unk_0C.y = anchor.y + vertical_offset;
@@ -370,7 +370,7 @@ Gfx *func_84169618(Gfx *arg0) {
                     switch (var_s6->unk_002) {
                         case 0:
                             if (var_s0->unk_00 <= 0.0) {
-                                BattleAnim_SixSlotTrail_ComputeRotatedOffset(var_s0->unk_08 + ((k % 2) * 3.1415927f), &var_s0->unk_18.x, &spF0.x,
+                                BattleAnim_SixSlotTrail_ComputeRotatedOffset(var_s0->unk_08 + ((k % 2) * M_PI_F), &var_s0->unk_18.x, &spF0.x,
                                               var_s0->unk_04, 1.0f, 0.0f, 0.0f);
                             }
                             break;

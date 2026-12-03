@@ -1484,7 +1484,7 @@ void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
     pb = &D_8160BE90;
     value = elapsed[0];
     period = D_8160BE90;
-    t = (__sinf(((f32)value * 6.2831855f) / (f32)period) * 0.5f) + 0.5f;
+    t = (__sinf(((f32)value * TWO_PI_F) / (f32)period) * 0.5f) + 0.5f;
     color[0] = (u32)((f32)(D_8160C180[0] - D_8160C180[3]) * t + (f32)(u32)D_8160C180[3]);
     color[1] = (u32)((f32)(D_8160C180[1] - D_8160C180[4]) * t + (f32)(u32)D_8160C180[4]);
     color[2] = (u32)((f32)(D_8160C180[2] - D_8160C180[5]) * t + (f32)(u32)D_8160C180[5]);

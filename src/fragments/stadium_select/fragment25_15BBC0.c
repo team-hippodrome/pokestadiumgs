@@ -35,7 +35,7 @@ f32 *func_82101B94(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
     if (arg0 != NULL) {
         arg1 = MainPool_AllocAligned(arg0, 0x2C, 4);
     }
-    *(f32 *)((u8 *)arg1 + 0) = arg3 + 1.570796371f;
+    *(f32 *)((u8 *)arg1 + 0) = arg3 + HALF_PI_F;
     func_82102D34(arg1);
     *(f32 *)((u8 *)arg1 + 0x28) = arg2;
     for (var_s0 = 0, var_s1 = arg1; var_s0 != 4; var_s0++, var_s1 += 2) {
@@ -62,10 +62,10 @@ void func_82101CB4(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
         *(f32 *)((u8 *)var_s1 + 8) = (__cosf(temp_fs0) * arg3) + arg2;
     }
 }
-/* The anonymous 6.2831855f literal in the loop is load-bearing for .rodata:
+/* The anonymous TWO_PI_F literal in the loop is load-bearing for .rodata:
  * as1 materializes it as the pool word D_8210411C (0x40C90FDB) at the front
  * of this function's .rodata slice, because this function precedes
- * func_82101E70 in the file. func_82101E70's own inline 6.2831855f supplies
+ * func_82101E70 in the file. func_82101E70's own inline TWO_PI_F supplies
  * the following word, so the C in this file reproduces the whole
  * [0x82104110, 0x82104120) slice without asm-processor .late_rodata dummies. */
 
@@ -80,7 +80,7 @@ void func_82101D88(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
          var_s0++, var_s1 += 0x2C, var_s2 += 4, var_s3 += 0x2C) {
         func_82101CB4((f32 *)var_s1, arg1, arg2, arg3,
                       *(f32 *)((u8 *)arg0 + 0x94),
-                      ((f32)var_s0 * 6.2831855f) / 3);
+                      ((f32)var_s0 * TWO_PI_F) / 3);
         *(u8 **)(var_s2 + 0x84) = var_s3;
     }
 }
@@ -102,7 +102,7 @@ f32 *func_82101E70(void *arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4,
     *(f32 *)((u8 *)arg1 + 0x9C) = arg6;
     for (var_s0 = 0, var_s1 = arg1, var_s2 = arg1, var_s3 = arg1; var_s0 != 3;
          var_s0++, var_s1 += 11, var_s2 += 1, var_s3 += 11) {
-        func_82101B94(NULL, var_s1, arg4, ((f32) var_s0 * 6.2831855f) / 3, arg2,
+        func_82101B94(NULL, var_s1, arg4, ((f32) var_s0 * TWO_PI_F) / 3, arg2,
                       arg7, arg8, arg9);
         *(f32 **)((u8 *)var_s2 + 0x84) = var_s3;
     }
@@ -246,7 +246,7 @@ void func_821023F4(s32 arg0) {
 }
 
 f32 D_82103DB0 = 0.0f;
-f32 D_82103DB4 = 2.094395161f;
+f32 D_82103DB4 = DEG_TO_RAD(120);
 
 extern u8 *D_82103DC8[3];
 void func_82102444(s32 arg0, s32 arg1) {

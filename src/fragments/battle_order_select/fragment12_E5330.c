@@ -573,7 +573,7 @@ void Fragment12_DrawUpperAnimatedPanel(s32 x, s32 y, u8 type_index, u8 *edge_col
             ornament_y = y - func_814028A0(i);
             phase_index = (i * 65 + ornament_phase) % 75;
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255,
-                (u32)((__sinf((f32)phase_index * 6.2831855f / 75.0f) * 0.5f + 0.5f) * 205.0f + 50.0f));
+                (u32)((__sinf((f32)phase_index * TWO_PI_F / 75.0f) * 0.5f + 0.5f) * 205.0f + 50.0f));
             func_81401404(center_x, ornament_y, 1.0f);
             i++;
         } while (i != ornament_count);
@@ -626,7 +626,7 @@ void Fragment12_DrawLowerAnimatedPanel(s32 x, s32 y, u8 type_index, u8 *edge_col
             ornament_y = func_814028A0(i) + y;
             phase_index = (i * 65 + ornament_phase) % 75;
             gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255,
-                (u32)((__sinf((f32)phase_index * 6.2831855f / 75.0f) * 0.5f + 0.5f) * 255.0f));
+                (u32)((__sinf((f32)phase_index * TWO_PI_F / 75.0f) * 0.5f + 0.5f) * 255.0f));
             func_81401404(center_x, ornament_y, 1.0f);
             i++;
         } while (i != ornament_count);

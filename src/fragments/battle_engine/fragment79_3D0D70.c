@@ -436,7 +436,7 @@ void TexturedRibbonSheet_Start(f32 x, f32 y, f32 z, f32 velocity_x, f32 velocity
             for (node_index = 0; node_index < 10; node_index++, node++) {
                 node->unk_00 = node_index;
                 node->unk_04 = (alpha * (9 - node_index)) / 10;
-                node->unk_08 = ((guRandom() % 100) * 6.2831854820251465) / 100.0;
+                node->unk_08 = ((guRandom() % 100) * (f64)TWO_PI_F) / 100.0;
                 node->unk_0C = position;
                 node->unk_18 = velocity;
                 node->unk_24 = acceleration;
@@ -448,7 +448,7 @@ void TexturedRibbonSheet_Start(f32 x, f32 y, f32 z, f32 velocity_x, f32 velocity
 
 void TexturedRibbonSheet_Update(f32 arg0, f32 *arg1, f32 arg2) {
     f32 sp30[4][4];
-    f32 angle = (arg0 * 360.0) / 6.2831854820251465;
+    f32 angle = (arg0 * 360.0) / (f64)TWO_PI_F;
     guRotateRPYF(sp30, 90.0f, angle, angle);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
@@ -568,7 +568,7 @@ Gfx* TexturedRibbonSheet_Draw(Gfx* display_list) {
 
             matrix = Gfx_AllocDisplayList(sizeof(Mtx) * 1);
 
-            rotation_degrees = (node->unk_08 * 360.0) / 6.2831854820251465;
+            rotation_degrees = (node->unk_08 * 360.0) / (f64)TWO_PI_F;
             guTranslate(matrix, node->unk_0C.x, node->unk_0C.y, node->unk_0C.z);
 
             if (record->unk_002 == 0) {
@@ -592,7 +592,7 @@ Gfx* TexturedRibbonSheet_Draw(Gfx* display_list) {
                 if ((node_index == 0) || (record->unk_004 < 2)) {
                     for (edge = 0, cached_vertex = &node->unk_30[0]; edge < 2; edge++) {
                         if (node->unk_00 <= 0.0) {
-                            TexturedRibbonSheet_Update(node->unk_08 + ((2.0 * edge * 3.1415927410125732) / 2), &offset.x,
+                            TexturedRibbonSheet_Update(node->unk_08 + ((2.0 * edge * (f64)M_PI_F) / 2), &offset.x,
                                           (10.0f * model_scale) * 0.8f);
                         }
 

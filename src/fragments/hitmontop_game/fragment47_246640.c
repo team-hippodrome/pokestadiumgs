@@ -256,7 +256,7 @@ s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
                               *(f64 *)arg0 * *(f64 *)arg0)) {
                 MathUtil_Atan2d_fragment48(-*(f64 *)arg0, -*(f64 *)(arg0 + 0x10));
                 angle = fragment48_main(
-                    fragment48_main((f64)(func_860004C8(arg0, target) + 3.1415927f)) *
+                    fragment48_main((f64)(func_860004C8(arg0, target) + M_PI_F)) *
                         (one - zero) + zero);
                 *arg2 = -__cosf((f32)angle) * config->speed;
                 *arg1 = __sinf((f32)angle) * config->speed;

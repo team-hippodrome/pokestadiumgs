@@ -668,15 +668,15 @@ void func_841013F4(u8 *arg0, s16 arg1) {
         ParticleMath_RotateVec3fY(&rotated, velocity, angles);
         break;
     case 1:
-        angles.y += 0x8000;
+        angles.y += DEG_TO_BINANG(180);
         ParticleMath_RotateVec3fY(&rotated, velocity, angles);
         break;
     case 2:
-        angles.y += 0x4000;
+        angles.y += DEG_TO_BINANG(90);
         ParticleMath_RotateVec3fY(&rotated, velocity, angles);
         break;
     case 3:
-        angles.y += 0xC000;
+        angles.y += DEG_TO_BINANG(270);
         ParticleMath_RotateVec3fY(&rotated, velocity, angles);
         break;
     case 4:

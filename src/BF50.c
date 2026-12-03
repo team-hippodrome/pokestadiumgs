@@ -21,14 +21,14 @@ s16 MathUtil_Atan2s(f32 y, f32 x) {
             if (y >= x) {
                 ret = MathUtil_Atan2Lookup(x, y);
             } else {
-                ret = 0x4000 - MathUtil_Atan2Lookup(y, x);
+                ret = DEG_TO_BINANG(90) - MathUtil_Atan2Lookup(y, x);
             }
         } else {
             y = -y;
             if (y < x) {
-                ret = 0x4000 + MathUtil_Atan2Lookup(y, x);
+                ret = DEG_TO_BINANG(90) + MathUtil_Atan2Lookup(y, x);
             } else {
-                ret = 0x8000 - MathUtil_Atan2Lookup(x, y);
+                ret = DEG_TO_BINANG(180) - MathUtil_Atan2Lookup(x, y);
             }
         }
     } else {
@@ -36,13 +36,13 @@ s16 MathUtil_Atan2s(f32 y, f32 x) {
         if (y < 0) {
             y = -y;
             if (y >= x) {
-                ret = 0x8000 + MathUtil_Atan2Lookup(x, y);
+                ret = DEG_TO_BINANG(180) + MathUtil_Atan2Lookup(x, y);
             } else {
-                ret = 0xC000 - MathUtil_Atan2Lookup(y, x);
+                ret = DEG_TO_BINANG(270) - MathUtil_Atan2Lookup(y, x);
             }
         } else {
             if (y < x) {
-                ret = 0xC000 + MathUtil_Atan2Lookup(y, x);
+                ret = DEG_TO_BINANG(270) + MathUtil_Atan2Lookup(y, x);
             } else {
                 ret = -MathUtil_Atan2Lookup(x, y);
             }

@@ -214,7 +214,7 @@ s32 func_863005B8(void) {
     u8 *obj;
     f32 step;
     f32 angle;
-    step = 1.5707964f;
+    step = HALF_PI_F;
     angle = 0.1f;
     for (i = 0; i < 4; i++) {
         obj = func_87F025B8((u8 *)D_863075D8 + 0x1488, func_863004E8);

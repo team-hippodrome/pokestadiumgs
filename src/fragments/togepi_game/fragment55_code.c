@@ -1390,7 +1390,7 @@ s16 func_86703D98(s8 arg0, s8 arg1) {
     if (arg1 > 0) {
         arg1 = 0;
     }
-    return MathUtil_Atan2s(arg0, arg1) - 0xC000;
+    return MathUtil_Atan2s(arg0, arg1) - DEG_TO_BINANG(270);
 }
 
 void func_86703DF4(s32 arg0) {
@@ -2285,8 +2285,8 @@ s32 GeoCallback_OrientToCamera(s32 arg0, SceneDirectionalLight *arg1) {
 
     if (arg0 == 2) {
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &x, &y, &z);
-        arg1->pitch = y + 0x2000;
-        arg1->yaw = z - 0x2000;
+        arg1->pitch = y + DEG_TO_BINANG(45);
+        arg1->yaw = z - DEG_TO_BINANG(45);
     }
     return 0;
 }
