@@ -863,7 +863,6 @@ void func_88301C00(s32 arg0) {
                 GfxRect_DrawTextured(0x137, s4, 0x108, *(s16 *)(2 + posX), -0x10, -0x10, 0x400, 0x400, 0);
             }
         }
-        if (s4) { } // FAKE
         s6 = 0;
         GW(0xE7000000, 0); GW(0xFB000000, 0x5AB4FFFF); GfxRect_DrawTextured(0x137, s3, 0x108, *(s16 *)(2 + posX), -0x10, -0x10, 0x400, 0x400, 0);
         if (!((u32)count < D_88601896)) {

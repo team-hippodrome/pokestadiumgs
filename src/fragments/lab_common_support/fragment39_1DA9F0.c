@@ -208,7 +208,6 @@ void func_88A00D0C(s32 arg0) {
     sp38_arr[0] = (s32) sp3C[0];
     *(u8 **)((u8 *)D_88A01C60 + 0xA4) = mem_pool_alloc(arg0, temp_s1_2);
     temp_a1 = (sp38_arr[0] * 2) + 2;
-    sp2C = temp_a1; // FAKE: dead store; DIFF 13 without it
     *(u8 **)((u8 *)D_88A01C64 + 0xF8) = mem_pool_alloc(arg0, temp_a1);
     *(u8 **)((u8 *)D_88A01C60 + 0xAC) = mem_pool_alloc(arg0, temp_s1_2);
     *(u8 **)((u8 *)D_88A01C64 + 0x100) = mem_pool_alloc(arg0, temp_a1);

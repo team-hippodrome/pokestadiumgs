@@ -1865,10 +1865,6 @@ void func_81406AAC(void *arg0, void *arg1)
       // the spare search from $s3 to $s2; without it the score is 130.
       if (spare == 0) {}
   ((F81406AACStoreView *) arg0)->finished = 0;
-      // FAKE: empty test of the per-side cursor. It pins `row` to $s4 for both
-      // loops, which is where the target keeps it in the per-side arm; without it
-      // the score is 145.
-      if (row) {}
       // FAKE: empty test of the per-side tail pointer. With the private refill
       // cursor it restores tail=$s5 so `row` keeps $s4; without it row and tail
       // are swapped ($s5/$s4) and seven per-side rows differ.
