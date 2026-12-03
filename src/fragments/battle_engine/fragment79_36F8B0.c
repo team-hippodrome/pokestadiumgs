@@ -1375,7 +1375,8 @@ void func_841031F4(u8 *record, void *arg1, s32 matrix) {
 }
 
 void func_841032F0(u8 *record, s32 matrix) {
-    s32 pad[2]; // FAKE
+    s32 count_offset = 6;
+    s32 dl_offset = 8;
     u8 *model;
     u16 type;
     void (*draw)(u8 *, s32);
@@ -1385,8 +1386,8 @@ void func_841032F0(u8 *record, s32 matrix) {
     draw = (void (*)(u8 *, s32))func_80003240(func_8100348C);
     func_84102B3C(record, (void *)matrix, type);
     draw(record, *(s32 *)model);
-    func_84102E84(*(u16 *)(model + 6), record);
-    gSPDisplayList(D_800D0510++, *(u32 *)(model + 8));
+    func_84102E84(*(u16 *)(model + count_offset), record);
+    gSPDisplayList(D_800D0510++, *(u32 *)(model + dl_offset));
 }
 
 extern void func_841031F4(u8 *, void *, s32);
