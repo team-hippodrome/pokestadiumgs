@@ -924,9 +924,7 @@ void func_82605908(void *arg0, void *arg1) {
         *(s16 *)(((u8 *)arg1) + 0x12) = 480;
         *(s16 *)(((u8 *)arg1) + 0x16) = 242;
     }
-    /* FAKE: the 4-byte copy goes through a byte array so IDO emits
-       lwl/lwr/swl/swr; two halfword copies score worse. */
-    *(B4 *)(((u8 *)arg1) + 0x18) = *(B4 *)(((u8 *)arg1) + 0x10);
+    *(Func82604D40Pair *)(((u8 *)arg1) + 0x18) = *(Func82604D40Pair *)(((u8 *)arg1) + 0x10);
     *(s16 *)(((u8 *)arg1) + 0x24) = 554;
     *(s16 *)(((u8 *)arg1) + 0x26) = D_82615504[*(s16 *)(((u8 *)arg1) + 0)];
     if (((ST *)state)->f[*(s16 *)(((u8 *)arg1) + 2)] == -1) {
