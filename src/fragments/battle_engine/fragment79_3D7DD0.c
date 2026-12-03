@@ -206,9 +206,10 @@ void BattleAnim_SixSlotTrail_ComputeCameraRelativeOffset(s32 arg0, f32* arg1, f3
 void BattleAnim_SixSlotTrail_ComputeRotatedOffset(f32 arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     UNUSED Mtx sp70;
     Mtx sp30;
-    UNUSED s32 pad;
+    f32 angle;
 
-    guRotateF(&sp30, (360.0f * arg0) / 6.2831855f, 1.0f, 0.0f, 0.0f);
+    angle = (360.0f * arg0) / 6.2831855f;
+    guRotateF(&sp30, angle, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(&sp30, 0.0f, 0.0f, arg3, &arg2[0], &arg2[1], &arg2[2]);
 }
 
@@ -320,17 +321,20 @@ Gfx *BattleAnim_SixSlotTrail_DrawSegments(Gfx *arg0, Func84169214State *arg1) {
 
 Gfx* BattleAnim_SixSlotTrail_LoadTextures(Gfx* arg0, S1_unk_D_843C3508* arg1) {
     S1_unk_D_843C2C00_064* ptr;
-    UNUSED s32 pad[2];
+    s32 tile;
+    s32 tmem;
 
+    tile = 1;
+    tmem = 0x0100;
     ptr = &arg1->unk_068;
     gDPLoadTextureTile_4b(arg0++, D_8418CA20[arg1->unk_020], G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
                           G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, ptr->unk_08, ptr->unk_0A);
     gDPSetTileSize(arg0++, G_TX_RENDERTILE, ptr->unk_00, ptr->unk_02, (ptr->unk_00 + 31) << 2, (ptr->unk_02 + 31) << 2);
 
     ptr = &arg1->unk_074;
-    gDPLoadMultiTile_4b(arg0++, D_8418CA20[arg1->unk_024], 0x0100, 1, G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
+    gDPLoadMultiTile_4b(arg0++, D_8418CA20[arg1->unk_024], tmem, tile, G_IM_FMT_I, 32, 0, 0, 0, 31, 31, 0,
                         G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMIRROR | G_TX_WRAP, 5, 5, ptr->unk_08, ptr->unk_0A);
-    gDPSetTileSize(arg0++, 1, ptr->unk_00, ptr->unk_02, (ptr->unk_00 + 31) << 2, (ptr->unk_02 + 31) << 2);
+    gDPSetTileSize(arg0++, tile, ptr->unk_00, ptr->unk_02, (ptr->unk_00 + 31) << 2, (ptr->unk_02 + 31) << 2);
 
     return arg0;
 }
