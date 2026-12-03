@@ -111,22 +111,19 @@ s32 func_88223554(void) {
 extern s32 func_880020CC();
 extern s32 func_8821B7C0(void);
 extern s32 func_8821C0B0(void);
-// FAKE: the state block is read through a pointer-typed load of D_88234850
-// (`*(u8 **)&D_88234850`). This file declares the global as s32, so the plain
-// (u8 *)D_88234850 cast leaves an extra int-to-pointer copy in a1: diff 130.
 
 
 void func_882235CC(void) {
     s32 index;
 
-    if (*(s32 *)((*(u8 **)&D_88234850) + 0x30) != 0) {
+    if (D_88234850->unk_30 != 0) {
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) != 0) {
             func_800226C0(0x48);
             func_88223384();
             return;
         }
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) {
-            switch (*(s16 *)((*(u8 **)&D_88234850) + 0x34)) {
+            switch (D_88234850->unk_34) {
             case 2:
                 func_800226C0(0x5C);
                 func_8821C2F4();
@@ -153,19 +150,19 @@ void func_882235CC(void) {
                 return;
             }
         } else {
-            func_880020CC(*(u8 **)&D_88234850 + 4);
+            func_880020CC((u8 *)D_88234850 + 4);
             if (func_8821B7C0() != 0) {
-                func_88002720((*(u8 **)&D_88234850) + 0x34, 4, D_88006020);
+                func_88002720(((u8 *)D_88234850) + 0x34, 4, D_88006020);
             } else {
-                func_88002720((*(u8 **)&D_88234850) + 0x34, 3, D_88006020);
+                func_88002720(((u8 *)D_88234850) + 0x34, 3, D_88006020);
             }
         }
     } else {
         // `index` doubles as the loop counter in case 3; the two uses never
         // overlap, and a second local adds a stack home (diff 595).
-        if ((*(s16 *)((*(u8 **)&D_88234850) + 4) == 0) &&
-            (*(s32 *)((*(u8 **)&D_88234850) + 8) == 0) &&
-            (*(s16 *)((*(u8 **)&D_88234850) + 0x26) == 0)) {
+        if ((*(s16 *)(((u8 *)D_88234850) + 4) == 0) &&
+            (*(s32 *)(((u8 *)D_88234850) + 8) == 0) &&
+            (*(s16 *)(((u8 *)D_88234850) + 0x26) == 0)) {
             index = 1;
         } else {
             index = 0;
@@ -177,9 +174,9 @@ void func_882235CC(void) {
                 return;
             }
         }
-        if ((*(s16 *)((*(u8 **)&D_88234850) + 4) == 0) &&
-            (*(s32 *)((*(u8 **)&D_88234850) + 8) == 0) &&
-            (*(s16 *)((*(u8 **)&D_88234850) + 0x26) == 0)) {
+        if ((*(s16 *)(((u8 *)D_88234850) + 4) == 0) &&
+            (*(s32 *)(((u8 *)D_88234850) + 8) == 0) &&
+            (*(s16 *)(((u8 *)D_88234850) + 0x26) == 0)) {
             index = 1;
         } else {
             index = 0;
@@ -190,7 +187,7 @@ void func_882235CC(void) {
                 return;
             }
         }
-        func_880020CC(*(u8 **)&D_88234850 + 4);
+        func_880020CC((u8 *)D_88234850 + 4);
     }
 }
 

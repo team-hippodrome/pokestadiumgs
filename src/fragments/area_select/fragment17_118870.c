@@ -334,7 +334,7 @@ void func_8220980C(void) {
     s16 *state = (s16 *)D_822106B0;
     s16 *entry;
     s16 *pt; // FAKE: second name for D_822106D4
-    s32 z = 0; // FAKE: zero index
+    F17TransitionRecord *zp = &sTransitionRecord;
     F17TransitionRecord *rec = &sTransitionRecord;
     f32 progress;
     f32 v;
@@ -346,9 +346,9 @@ void func_8220980C(void) {
     if (state[2] < 5) {
         progress = D_822106B4 / 5.0f;
         v = (entry[6] - ((Vec2s *)&D_822106D4)->x) * progress + ((Vec2s *)pt)->x;
-        (&sTransitionRecord)[z].unk_1C = ((v > 0.0f) ? 0.5f : -0.5f) + v;
+        zp->unk_1C = ((v > 0.0f) ? 0.5f : -0.5f) + v;
         v2 = *(s16 *)((u8 *)rec + 0x26) + (entry[7] - *(s16 *)((u8 *)rec + 0x26)) * progress;
-        (&sTransitionRecord)[z].unk_1E = ((v2 > 0.0f) ? 0.5f : -0.5f) + v2;
+        zp->unk_1E = ((v2 > 0.0f) ? 0.5f : -0.5f) + v2;
     } else {
         rec->transition.state = 3;
         rec->transition.unk_02 = 0;

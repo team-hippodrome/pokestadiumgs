@@ -1211,7 +1211,7 @@ s32 func_8AE03214(s16 arg0) {
 
 extern void _bzero(void *, s32);
 s32 func_8AE032C8(arg0, arg1)
-volatile int arg0;
+int arg0;
 s32 arg1;
 {
     char *result;
@@ -1651,7 +1651,6 @@ void func_8AE04618(s16 arg0, s16 arg1, s16 w, s16 h) {
         bottom = y + h;
         gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + 8) << 2, (y + 8) << 2, 0, 0, 0, 0x400, 0x400);
         gSPTextureRectangle(D_800D0510++, (x + 8) << 2, y << 2, (right - 1) << 2, (y + 5) << 2, 0, 0xA0, 0, 0, 0x400);
-        if (x != y) {} // FAKE: keeps x and y live here for the register picks
         gSPTextureRectangle(D_800D0510++, x << 2, (y + 8) << 2, (x + 5) << 2, bottom << 2, 0, 0, 0xA0, 0x400, 0);
         func_8004D1FC((u8 *)D_8AE09908);
         gSPTextureRectangle(D_800D0510++, x << 2, bottom << 2, (x + 8) << 2, (bottom + 8) << 2, 0, 0, 0, 0x400, 0x400);
@@ -2152,9 +2151,9 @@ s32 func_8AE0605C(s32 arg0) {
             Fragment46_PlaySound(0x48);
         }
         break;
-    if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
     case 2:
         if (StageContext_GetFadeMode() == 1) {
+            if (1) {} // FAKE
             sp1C = 3;
         }
         break;

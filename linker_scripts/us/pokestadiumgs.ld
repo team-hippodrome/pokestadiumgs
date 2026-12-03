@@ -754,7 +754,6 @@ SECTIONS
         build/src/4420.o(.bss);
         build/src/57C0.o(.bss);
         build/src/62E0.o(.bss);
-        build/asm/us/data/unk_bss.bss.o(.bss);
         build/asm/us/data/unk_bss2.bss.o(.bss);
         build/src/6670.o(.bss);
         build/asm/us/data/unk_bss2b.bss.o(.bss);
@@ -763,7 +762,6 @@ SECTIONS
         build/src/7A50.o(.bss);
         build/src/8470.o(.bss);
         build/src/95C0.o(.bss);
-        build/src/9E00.o(.bss);
         build/src/AC80.o(.bss);
         build/src/BF50.o(.bss);
         build/src/C180.o(.bss);
@@ -800,6 +798,8 @@ SECTIONS
         build/src/28D40.o(.bss);
         build/src/290C0.o(.bss);
         build/asm/us/data/unk_bss3.bss.o(.bss);
+        build/src/9E00.o(.bss);
+        build/asm/us/data/unk_bss3b.bss.o(.bss);
         /* datamig_bss.ld places the real C audio objects (src/290C0.o)
          * separately. Keep their original 0x800D1A90..0x800D2630
          * loader-cleared RAM span here. */
@@ -913,7 +913,7 @@ SECTIONS
         build/asm/us/data/AC8C0.rodata.o(.rodata);
         build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.rodata);
         build/src/fragments/gym_leader_castle_clear/fragment1_tail.o(.rodata);
-        build/asm/us/data/AC8F0.rodata.o(.rodata);
+        build/asm/us/data/AC900.rodata.o(.rodata);
         fragment1_RODATA_END = .;
         fragment1_RODATA_SIZE = ABSOLUTE(fragment1_RODATA_END - fragment1_RODATA_START);
     }

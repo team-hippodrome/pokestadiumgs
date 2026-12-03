@@ -47,11 +47,6 @@ typedef struct {
     /* 0x0F */ u8 unk_0F;
 } unk_D_80090D28;
 
-typedef struct {
-    /* 0x0000 */ u8 pad_0000[0x346C];
-    /* 0x346C */ s32 unk_346C;
-    /* 0x3470 */ u8 unk_3470;
-} unk_D_8011BE90;
 
 
 /* Function prototypes */

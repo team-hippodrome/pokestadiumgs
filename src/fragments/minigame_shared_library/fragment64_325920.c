@@ -210,6 +210,6 @@ void func_87F0339C(s32 arg0, void *arg1) {
 
 extern void func_87F02684();
 
-void func_87F034CC(void) {
-    func_87F02684();
+void func_87F034CC(void *arg0) {
+    func_87F02684(arg0);
 }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include <PR/os_internal_reg.h>
 #include "65820.h"
 #include "36220.h"
 #include "4AAD0.h"
@@ -31,8 +32,8 @@
 s32 func_80064C20(s32 arg0) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
-    if ((*(volatile u32 *)0xA4600010 & 3) == 0) {
-        if ((*(volatile u32 *)0xB0000E38 & 0xFFFF) != 0x828A) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY))) {
+        if ((IO_READ(PI_DOM1_ADDR2 + 0xE38) & 0xFFFF) != 0x828A) {
             arg0 = -16;
         }
     }
@@ -126,7 +127,6 @@ void Game_State11_Options(void) {
     Game_SetState(1);
 }
 
-extern void __osSetFpcCsr(s32);
 extern void func_8000644C();
 void func_80035140(s32 value);
 void func_8004C020(void);

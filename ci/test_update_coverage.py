@@ -28,6 +28,24 @@ class InstructionCoverageTests(unittest.TestCase):
         self.assertEqual(buckets[9:], [[2, 1], [3, 0]])
         self.assertEqual(sum(sum(pair) for pair in buckets), sum(totals))
 
+    def test_hand_asm_copies_of_compiler_output_are_owners(self):
+        def owner(line):
+            match = coverage.PRAGMA_RE.search(line)
+            return match and (match.group(1) or match.group(2))
+        self.assertEqual(owner('#pragma GLOBAL_ASM("asm/us/nonmatchings/a/func_80000000.s")'), "func_80000000")
+        self.assertEqual(owner('#pragma GLOBAL_ASM("hand_asm/23D10/func_80024974_manual.s")'), "func_80024974")
+        self.assertEqual(owner('#pragma GLOBAL_ASM("hand_asm/fragments/x/func_86106784_rodata_manual.s")'), "func_86106784")
+        self.assertIsNone(owner('#pragma GLOBAL_ASM("hand_asm/C2C0/func_8000B6C0.s")'))
+
+    def test_matchings_tree_is_used_for_hand_asm_owners(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "matchings" / "test" / "f.s"
+            path.parent.mkdir(parents=True)
+            path.write_text("/* 0000 80000000 00000000 */ nop\n" * 150)
+            buckets = coverage.instruction_buckets({"src/test.c": {"f"}}, [1] * 11, root / "nonmatchings")
+        self.assertEqual(buckets[1], [0, 1])
+
     def test_baseline_totals_are_read_from_existing_table(self):
         buckets = [[3, 2]] * 11
         snapshot = coverage.CoverageSnapshot(33, 55, 60, {}, buckets)

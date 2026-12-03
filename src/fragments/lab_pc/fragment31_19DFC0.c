@@ -3,6 +3,7 @@
 #include "fragment31.h"
 #include "47580.h"
 #include "4C2E0.h"
+#include "4CC20.h"
 #include "fragments/lab_widget_tree/fragment38.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "3E40.h"
@@ -58,7 +59,6 @@ char *func_8822AE2C(char *arg0, u8 arg1, u8 arg2) {
 extern s32 func_8004C594(s32 index, s32 value);
 extern s32 func_88002AA8();
 s32 func_8004C54C(s32, s32);
-s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 
 
@@ -119,7 +119,7 @@ void func_8822AF00(s32 arg0) {
             result = 0x81;
             break;
         }
-        *(s32 *)(D_882348F0 + 0x38) = func_8004C8A0((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
+        *(s32 *)(D_882348F0 + 0x38) = (s32)func_8004C8A0((void *)(D_882348F0 + 0x3C), 0x200, 0x25, result);
         func_88002AA8((void *)(D_882348F0 + 4), 0, (void *)(D_882348F0 + 0x38), 1, 8, 1, 6, 0xF, 0x12, 0xD, 0x10, 0, 0, &D_88006020);
         *((void **)((u8 *)D_882348F0)) = (void *)((func_88004804((s32)(D_882348F0 + 4), 0, 0x17C, 0x11F, 4, 1, 0xFF, 0xAA, 0x8C, &func_8822ADB0, &func_8822AE04, &func_8822AD40, &func_8822AD4C, 0, 0) * 0x4C) + ((u8 *)&D_8800ED50));
         D_880068B4 = 0;
@@ -147,12 +147,6 @@ void func_8822B284(void) {
 
 /* mkdraft:func_8822B2D8 begin */
 
-// FAKE: int return, not the callee's real void *. func_8822AE2C calls
-// func_8004C874 before any declaration, creating an implicit int() prototype in
-// this file; a pointer-returning declaration here conflicts with it. Only the
-// value is forwarded to func_80048E30, so the return type does not affect
-// codegen. Without this line the build fails on "conflicting types".
-extern int func_8004C874(s32, s32);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 extern void func_80049668(s32);
 extern void func_80047650(s32);
@@ -185,7 +179,6 @@ void func_8822B2D8(void) {
 /* mkdraft:func_8822B2D8 end */
 
 s32 func_8004C54C(s32, s32);
-s32 func_8004C8A0(void *, s32, s32, s32);
 s32 func_800635E0(u8);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 s32 func_8820137C(s32);

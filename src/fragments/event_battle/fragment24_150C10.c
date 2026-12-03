@@ -171,35 +171,30 @@ s32 func_82B010BC(void) {
 /* mkdraft:func_82B010BC end */
 
 s32 func_82B01130(void) {
-    s32 index;
+    s32 i;
     s32 result;
     u16 *dest;
-    u8 *base;
+    u16 *slots;
 
-    base = func_82B02800(10, 0);
+    dest = (u16 *)((u8 *)func_82B02800(10, 0) + 0x50);
     result = 0;
     D_82B13008 = 1;
-    index = 0;
-    // FAKE: the loop head shares a line with the dest initialization, as in
-    // func_82B010BC; the assembler orders the address setup by source line.
-    // Diff score 45 without it.
-    dest = (u16 *)(base + 0x50); do {
-        switch (*(u16 *)((u8 *)((s16 *)D_82B12450 + index) + 0xBDC)) {
+    slots = (u16 *)D_82B12450;
+    for (i = 0; i < 2; i++) {
+        switch (*(u16 *)((u8 *)&slots[i] + 0xBDC)) {
             case 1:
             case 2:
             case 3:
             case 4:
             case 5:
                 result = 1;
-                *dest = *(u16 *)((u8 *)((s16 *)D_82B12450 + index) + 0xBDC);
+                dest[i] = *(u16 *)((u8 *)&slots[i] + 0xBDC);
                 break;
             default:
-                *dest = 0;
+                dest[i] = 0;
                 break;
         }
-        index++;
-        dest++;
-    } while ((u8 *)&D_82B12454 != (u8 *)((s16 *)D_82B12450 + index));
+    }
     return result;
 }
 

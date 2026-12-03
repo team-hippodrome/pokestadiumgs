@@ -15,8 +15,6 @@
 //@src/CE80.c
 
 
-extern AudioContext D_8011BE90;
-#define D_8011BE90 (D_8011BE90.raw)
 
 // Bit 4 of a note's ADSR action byte (playback state + 0x30) requests release.
 
@@ -33,25 +31,25 @@ extern f32 D_8011EA8C; f32 func_8000FFB0(f32 arg0) { return 256.0f * D_8011EA8C 
 void func_8000FFCC(void) {
     s32 i;
 
-    ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[255] = func_8000FFB0(0.25f);
-    ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[254] = func_8000FFB0(0.33f);
-    ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[253] = func_8000FFB0(0.5f);
-    ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[252] = func_8000FFB0(0.66f);
-    ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[251] = func_8000FFB0(0.75f);
+    ((f32 *)gAudioContext.adsrDecayTable)[255] = func_8000FFB0(0.25f);
+    ((f32 *)gAudioContext.adsrDecayTable)[254] = func_8000FFB0(0.33f);
+    ((f32 *)gAudioContext.adsrDecayTable)[253] = func_8000FFB0(0.5f);
+    ((f32 *)gAudioContext.adsrDecayTable)[252] = func_8000FFB0(0.66f);
+    ((f32 *)gAudioContext.adsrDecayTable)[251] = func_8000FFB0(0.75f);
 
     for (i = 128; i < 251; i++) {
-        ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[i] = func_8000FFB0(251 - i);
+        ((f32 *)gAudioContext.adsrDecayTable)[i] = func_8000FFB0(251 - i);
     }
 
     for (i = 16; i < 128; i++) {
-        ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[i] = func_8000FFB0(4 * (143 - i));
+        ((f32 *)gAudioContext.adsrDecayTable)[i] = func_8000FFB0(4 * (143 - i));
     }
 
     for (i = 1; i < 16; i++) {
-        ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[i] = func_8000FFB0(60 * (23 - i));
+        ((f32 *)gAudioContext.adsrDecayTable)[i] = func_8000FFB0(60 * (23 - i));
     }
 
-    ((f32 *)((AudioContext *)D_8011BE90)->s.adsrDecayTable)[0] = 0.0f;
+    ((f32 *)gAudioContext.adsrDecayTable)[0] = 0.0f;
 }
 
 // Same code as Star Fox 64 AudioHeap_ResetLoadStatus (src/audio/audio_heap.c).
@@ -61,20 +59,20 @@ void func_80010110(void) {
     s32 i;
 
     for (i = 0; i < 100; i++) {
-        if (D_8011BE90[i + 0x3364] != 5) {
-            D_8011BE90[i + 0x3364] = 0;
+        if (gAudioContext.fontLoadStatus[i] != 5) {
+            gAudioContext.fontLoadStatus[i] = 0;
         }
     }
 
     for (i = 0; i < 100; i++) {
-        if (D_8011BE90[i + 0x3300] != 5) {
-            D_8011BE90[i + 0x3300] = 0;
+        if (gAudioContext.sampleBankLoadStatus[i] != 5) {
+            gAudioContext.sampleBankLoadStatus[i] = 0;
         }
     }
 
     for (i = 0; i < 140; i++) {
-        if (D_8011BE90[i + 0x33C8] != 5) {
-            D_8011BE90[i + 0x33C8] = 0;
+        if (gAudioContext.seqLoadStatus[i] != 5) {
+            gAudioContext.seqLoadStatus[i] = 0;
         }
     }
 }
@@ -85,9 +83,9 @@ extern void func_8001ADB4(u8 *listItem);
 void func_800101D8(s32 arg0) {
     s32 i;
 
-    for (i = 0; i < ((AudioContext *)D_8011BE90)->s.numNotes; i++) {
+    for (i = 0; i < gAudioContext.numNotes; i++) {
         // FAKE: same note-address form as func_800102BC.
-        u8 *note = (u8 *)(i * 0x100 + (u32)((AudioNoteArrayField *)(D_8011BE90 + 0x3468))->notes);
+        u8 *note = (u8 *)(i * 0x100 + (u32)gAudioContext.notes);
 
         if (note[0x33] == arg0) {
             if ((note[0x34] == 0) && (note[0x30] != 0)) {
@@ -106,16 +104,16 @@ void func_800101D8(s32 arg0) {
 void func_800102BC(s32 arg0) {
     s32 i;
 
-    for (i = 0; i < ((AudioContext *)D_8011BE90)->s.numNotes; i++) {
+    for (i = 0; i < gAudioContext.numNotes; i++) {
         // FAKE: integer addition through a struct member; the plain
         // &notes[i] form swaps the addu operands (diff score 10).
-        u8 *note = (u8 *)(i * 0x100 + (u32)((AudioNoteArrayField *)(D_8011BE90 + 0x3468))->notes);
+        u8 *note = (u8 *)(i * 0x100 + (u32)gAudioContext.notes);
         u8 *playbackState = note + 0x30;
 
         if (playbackState[3] == arg0) {
             if (playbackState[0] != 0) {
                 playbackState[0] = 1;
-                ((unk_func_800102BC *)playbackState)->unk_3C = ((AudioContext *)D_8011BE90)->s.updatesPerFrameInv;
+                ((unk_func_800102BC *)playbackState)->unk_3C = gAudioContext.updatesPerFrameInv;
                 ((AdsrActionBits *)(playbackState + 0x30))->release = 1;
             }
         }
@@ -127,17 +125,17 @@ void func_80010334(s32 arg0)
 {
   s32 index;
   index = 0;
-  if (((AudioContext *)D_8011BE90)->s.numSequencePlayers > 0)
+  if (gAudioContext.numSequencePlayers > 0)
   {
     do
     {
-      if (((((u32) ((AudioContext *)D_8011BE90)->s.unk_346C[index].unk_00) >> 31) != 0) && (arg0 == ((AudioContext *)D_8011BE90)->s.unk_346C[index].unk_04))
+      if ((((AudioEnabledBit *)&gAudioContext.seqPlayerRecords[index])->enabled) && (arg0 == gAudioContext.seqPlayerRecords[index].unk_04))
       {
-        func_8001CA3C((s32)((AudioContext *)D_8011BE90)->s.seqPlayers[index]);
+        func_8001CA3C((s32)gAudioContext.seqPlayers[index]);
       }
       index++;
     }
-    while (index < ((AudioContext *)D_8011BE90)->s.numSequencePlayers);
+    while (index < gAudioContext.numSequencePlayers);
   }
 }
 
@@ -319,7 +317,7 @@ extern u8 D_8011EBE0;
 
 void func_800107CC(s32 arg0) {
     GbApu_InitAllocator(&D_8011EBE0, D_8011F2F0, arg0);
-    GbApu_InitAllocator(&D_8011EBC0, ((AudioContext *)D_8011BE90)->s.unk_3460 + arg0, ((AudioContext *)D_8011BE90)->s.unk_3464 - arg0);
+    GbApu_InitAllocator(&D_8011EBC0, (s32)gAudioContext.unk_3460 + arg0, gAudioContext.unk_3464 - arg0);
     D_8011EBD0 = 0;
 }
 
@@ -327,19 +325,19 @@ extern S1_unk_func_81206FA0 D_8011EC20;
 u8 *func_80012630();
 u8 *func_80012BC4(u32);
 void func_8001082C(void *arg0) {
-    ((AudioContext *)D_8011BE90)->s.unk_2D34 = ((AudioContext *)D_8011BE90)->s.unk_2D30;
+    gAudioContext.unk_2D34 = gAudioContext.unk_2D30;
     GbApu_InitAllocator(&D_8011EBF0, GbApu_Alloc(&D_8011EBC0, ((AudioSessionPoolSplit *)arg0)->wantSeq), ((AudioSessionPoolSplit *)arg0)->wantSeq);
     GbApu_InitAllocator((u8 *)&D_8011EC20, GbApu_Alloc(&D_8011EBC0, ((AudioSessionPoolSplit *)arg0)->wantCustom), ((AudioSessionPoolSplit *)arg0)->wantCustom);
 }
 
 void func_800108B0(void *arg0) {
-    ((AudioContext *)D_8011BE90)->s.unk_2D94 = ((AudioContext *)D_8011BE90)->s.unk_2D90;
+    gAudioContext.unk_2D94 = gAudioContext.unk_2D90;
     GbApu_InitAllocator(&D_8011EC30, GbApu_Alloc(&D_8011EC20, ((AudioCachePoolSplit *)arg0)->persistentCommonPoolSize), ((AudioCachePoolSplit *)arg0)->persistentCommonPoolSize);
     GbApu_InitAllocator(&D_8011EC40, GbApu_Alloc(&D_8011EC20, ((AudioCachePoolSplit *)arg0)->temporaryCommonPoolSize), ((AudioCachePoolSplit *)arg0)->temporaryCommonPoolSize);
 }
 
 void func_80010934(void *arg0) {
-    ((AudioContext *)D_8011BE90)->s.unk_2DA4 = ((AudioContext *)D_8011BE90)->s.unk_2DA0;
+    gAudioContext.unk_2DA4 = gAudioContext.unk_2DA0;
     GbApu_InitAllocator(&D_8011EC54, GbApu_Alloc(&D_8011EC30, ((AudioCommonPoolSplit *)arg0)->seqCacheSize), ((AudioCommonPoolSplit *)arg0)->seqCacheSize);
     GbApu_InitAllocator(&D_8011ED64, GbApu_Alloc(&D_8011EC30, ((AudioCommonPoolSplit *)arg0)->fontCacheSize), ((AudioCommonPoolSplit *)arg0)->fontCacheSize);
     GbApu_InitAllocator(&D_8011EE74, GbApu_Alloc(&D_8011EC30, ((AudioCommonPoolSplit *)arg0)->sampleBankCacheSize), ((AudioCommonPoolSplit *)arg0)->sampleBankCacheSize);
@@ -349,7 +347,7 @@ void func_80010934(void *arg0) {
 }
 
 void func_800109F8(void *arg0) {
-    ((AudioContext *)D_8011BE90)->s.unk_2DB4 = ((AudioContext *)D_8011BE90)->s.unk_2DB0;
+    gAudioContext.unk_2DB4 = gAudioContext.unk_2DB0;
     GbApu_InitAllocator(&D_8011ED28, GbApu_Alloc(&D_8011EC40, ((AudioCommonPoolSplit *)arg0)->seqCacheSize), ((AudioCommonPoolSplit *)arg0)->seqCacheSize);
     GbApu_InitAllocator(&D_8011EE38, GbApu_Alloc(&D_8011EC40, ((AudioCommonPoolSplit *)arg0)->fontCacheSize), ((AudioCommonPoolSplit *)arg0)->fontCacheSize);
     GbApu_InitAllocator(&D_8011EF48, GbApu_Alloc(&D_8011EC40, ((AudioCommonPoolSplit *)arg0)->sampleBankCacheSize), ((AudioCommonPoolSplit *)arg0)->sampleBankCacheSize);
@@ -461,8 +459,8 @@ void *func_80010ABC(s32 tableType, s32 size, s32 cache, s32 id) {
             if (tableType == 0) {
                 if (loadStatusEntry0 == 2) {
                     for (i = 0; i < D_8011EA80; i++) {
-                        if (((AudioEnabledBit *)(D_8011BE90 + i * 0x160 + 0x346C))->enabled &&
-                            *(D_8011BE90 + i * 0x160 + 0x3470) == temporaryCache->entries[0].id) {
+                        if (((AudioEnabledBit *)&gAudioContext.seqPlayerRecords[i])->enabled &&
+                            gAudioContext.seqPlayerRecords[i].unk_04 == temporaryCache->entries[0].id) {
                             break;
                         }
                     }
@@ -475,8 +473,8 @@ void *func_80010ABC(s32 tableType, s32 size, s32 cache, s32 id) {
 
                 if (loadStatusEntry1 == 2) {
                     for (i = 0; i < D_8011EA80; i++) {
-                        if (((AudioEnabledBit *)(D_8011BE90 + i * 0x160 + 0x346C))->enabled &&
-                            *(D_8011BE90 + i * 0x160 + 0x3470) == temporaryCache->entries[1].id) {
+                        if (((AudioEnabledBit *)&gAudioContext.seqPlayerRecords[i])->enabled &&
+                            gAudioContext.seqPlayerRecords[i].unk_04 == temporaryCache->entries[1].id) {
                             break;
                         }
                     }
@@ -658,7 +656,7 @@ s32 func_80011250(s32 arg0, s32 arg1, s32 arg2) {
     return func_800112A8(arg0, arg1, arg2);
 }
 
-s32 func_800112A8(s32 arg0, volatile s32 arg1, s32 arg2)
+s32 func_800112A8(s32 arg0, s32 arg1, s32 arg2)
 {
     AudioTemporaryCacheT *temp;
     AudioCacheT *base;
@@ -778,12 +776,12 @@ void func_80011A48(void) {
     s32 mode;
     s32 i;
     s32 j;
-    if (((AudioContext *)D_8011BE90)->s.specUnk4 == 2) mode = 2; else mode = 1;
+    if (gAudioContext.specUnk4 == 2) mode = 2; else mode = 1;
     i = 0;
-    while (i < ((AudioContext *)D_8011BE90)->s.numSynthesisReverbs) {
+    while (i < gAudioContext.numSynthesisReverbs) {
         j = 0;
         while (j < mode) {
-            func_80011A40((u8 *)&((AudioContext *)D_8011BE90)->s.synthesisReverbs[i]);
+            func_80011A40((u8 *)&gAudioContext.synthesisReverbs[i]);
             j++;
         }
         i++;
@@ -795,11 +793,11 @@ void func_80011B0C(void)
     s32 index;
     s32 i;
 
-    index = ((AudioContext *)D_8011BE90)->s.unk_2C3C;
+    index = gAudioContext.unk_2C3C;
     i = 0;
-    ((AudioContext *)D_8011BE90)->s.unk_2D04[index] = ((AudioContext *)D_8011BE90)->s.minAiBufferLength;
+    gAudioContext.unk_2D04[index] = gAudioContext.minAiBufferLength;
     do {
-        ((AudioContext *)D_8011BE90)->s.unk_2CF8[index][i] = 0;
+        gAudioContext.unk_2CF8[index][i] = 0;
         i++;
     } while (i != 0x540);
 }
@@ -819,54 +817,54 @@ s32 func_80011B78(void) {
     s32 j;
     s32 count;
 
-    if (((AudioContext *)D_8011BE90)->s.specUnk4 == 2) {
+    if (gAudioContext.specUnk4 == 2) {
         count = 2;
     } else {
         count = 1;
     }
 
-    switch (((AudioContext *)D_8011BE90)->s.unk_3454) {
+    switch (gAudioContext.unk_3454) {
         case 5:
-            for (i = 0; i < ((AudioContext *)D_8011BE90)->s.numSequencePlayers; i++) {
-                func_8001CA14(((AudioContext *)D_8011BE90)->s.seqPlayers[i]);
+            for (i = 0; i < gAudioContext.numSequencePlayers; i++) {
+                func_8001CA14(gAudioContext.seqPlayers[i]);
             }
-            ((AudioContext *)D_8011BE90)->s.unk_3458 = 2 / count;
-            ((AudioContext *)D_8011BE90)->s.unk_3454--;
+            gAudioContext.unk_3458 = 2 / count;
+            gAudioContext.unk_3454--;
             break;
 
         case 4:
-            if (((AudioContext *)D_8011BE90)->s.unk_3458 != 0) {
-                ((AudioContext *)D_8011BE90)->s.unk_3458--;
+            if (gAudioContext.unk_3458 != 0) {
+                gAudioContext.unk_3458--;
                 func_80011A48();
             } else {
-                for (i = 0; i < ((AudioContext *)D_8011BE90)->s.numNotes; i++) {
-                    if (((unk_func_800101D8 *)((AudioContext *)D_8011BE90)->s.notes)[i].unk_D0.enabled &&
-                        ((unk_func_800101D8 *)((AudioContext *)D_8011BE90)->s.notes)[i].unk_60.status != 0) {
-                        ((unk_func_800101D8 *)((AudioContext *)D_8011BE90)->s.notes)[i].unk_6C = ((AudioContext *)D_8011BE90)->s.updatesPerFrameInv;
-                        ((unk_func_800101D8 *)((AudioContext *)D_8011BE90)->s.notes)[i].unk_60.release = TRUE;
+                for (i = 0; i < gAudioContext.numNotes; i++) {
+                    if (((unk_func_800101D8 *)gAudioContext.notes)[i].unk_D0.enabled &&
+                        ((unk_func_800101D8 *)gAudioContext.notes)[i].unk_60.status != 0) {
+                        ((unk_func_800101D8 *)gAudioContext.notes)[i].unk_6C = gAudioContext.updatesPerFrameInv;
+                        ((unk_func_800101D8 *)gAudioContext.notes)[i].unk_60.release = TRUE;
                     }
                 }
-                ((AudioContext *)D_8011BE90)->s.unk_3458 = 8 / count;
-                ((AudioContext *)D_8011BE90)->s.unk_3454--;
+                gAudioContext.unk_3458 = 8 / count;
+                gAudioContext.unk_3454--;
             }
             break;
 
         case 3:
-            if (((AudioContext *)D_8011BE90)->s.unk_3458 != 0) {
-                ((AudioContext *)D_8011BE90)->s.unk_3458--;
+            if (gAudioContext.unk_3458 != 0) {
+                gAudioContext.unk_3458--;
                 func_80011A48();
             } else {
-                ((AudioContext *)D_8011BE90)->s.unk_3458 = 2 / count;
-                ((AudioContext *)D_8011BE90)->s.unk_3454--;
+                gAudioContext.unk_3458 = 2 / count;
+                gAudioContext.unk_3454--;
             }
             break;
 
         case 2:
             func_80011B0C();
-            if (((AudioContext *)D_8011BE90)->s.unk_3458 != 0) {
-                ((AudioContext *)D_8011BE90)->s.unk_3458--;
+            if (gAudioContext.unk_3458 != 0) {
+                gAudioContext.unk_3458--;
             } else {
-                ((AudioContext *)D_8011BE90)->s.unk_3454--;
+                gAudioContext.unk_3454--;
                 func_80012CA0();
                 func_80013174();
             }
@@ -874,25 +872,23 @@ s32 func_80011B78(void) {
 
         case 1:
             func_80011E7C();
-            ((AudioContext *)D_8011BE90)->s.unk_3454 = 0;
+            gAudioContext.unk_3454 = 0;
             for (i = 0; i < 3; i++) {
-                ((AudioContext *)D_8011BE90)->s.unk_2D04[i] = ((AudioContext *)D_8011BE90)->s.maxAiBufferLength;
+                gAudioContext.unk_2D04[i] = gAudioContext.maxAiBufferLength;
                 for (j = 0; j < 0x540; j++) {
-                    ((AudioContext *)D_8011BE90)->s.unk_2CF8[i][j] = 0;
+                    gAudioContext.unk_2CF8[i][j] = 0;
                 }
             }
             break;
     }
 
-    if (((AudioContext *)D_8011BE90)->s.unk_3454 < 3) {
+    if (gAudioContext.unk_3454 < 3) {
         return FALSE;
     }
 
     return TRUE;
 }
 
-#undef D_8011BE90
-#define D_8011BE90 (D_8011BE90.s)
 
 
 extern AudioSpec D_80094658[];
@@ -920,121 +916,121 @@ void func_80011E7C(void) {
     s32 sessionPoolSize;
     OSIntMask intMask;
 
-    spec = &D_80094658[D_8011BE90.specId];
-    D_8011BE90.sampleDmaCount = 0;
+    spec = &D_80094658[gAudioContext.specId];
+    gAudioContext.sampleDmaCount = 0;
 
-    D_8011BE90.samplingFrequency = spec->samplingFrequency;
-    D_8011BE90.aiFrequency = osAiSetFrequency(D_8011BE90.samplingFrequency);
+    gAudioContext.samplingFrequency = spec->samplingFrequency;
+    gAudioContext.aiFrequency = osAiSetFrequency(gAudioContext.samplingFrequency);
 
-    D_8011BE90.samplesPerFrameTarget = ((D_8011BE90.samplingFrequency / D_8011BE90.refreshRate) + 0xF) & 0xFFF0;
-    D_8011BE90.minAiBufferLength = D_8011BE90.samplesPerFrameTarget - 0x10;
-    D_8011BE90.maxAiBufferLength = D_8011BE90.samplesPerFrameTarget + 0x10;
-    D_8011BE90.updatesPerFrame = ((D_8011BE90.samplesPerFrameTarget + 0x10) / 0xD0) + 1;
-    D_8011BE90.samplesPerUpdate = (D_8011BE90.samplesPerFrameTarget / D_8011BE90.updatesPerFrame) & ~7;
-    D_8011BE90.samplesPerUpdateMax = D_8011BE90.samplesPerUpdate + 8;
-    D_8011BE90.samplesPerUpdateMin = D_8011BE90.samplesPerUpdate - 8;
+    gAudioContext.samplesPerFrameTarget = ((gAudioContext.samplingFrequency / gAudioContext.refreshRate) + 0xF) & 0xFFF0;
+    gAudioContext.minAiBufferLength = gAudioContext.samplesPerFrameTarget - 0x10;
+    gAudioContext.maxAiBufferLength = gAudioContext.samplesPerFrameTarget + 0x10;
+    gAudioContext.updatesPerFrame = ((gAudioContext.samplesPerFrameTarget + 0x10) / 0xD0) + 1;
+    gAudioContext.samplesPerUpdate = (gAudioContext.samplesPerFrameTarget / gAudioContext.updatesPerFrame) & ~7;
+    gAudioContext.samplesPerUpdateMax = gAudioContext.samplesPerUpdate + 8;
+    gAudioContext.samplesPerUpdateMin = gAudioContext.samplesPerUpdate - 8;
 
-    D_8011BE90.resampleRate = 32000.0f / (s32)D_8011BE90.samplingFrequency;
-    D_8011BE90.updatesPerFrameInvScaled = (1.0f / 256.0f) / D_8011BE90.updatesPerFrame;
-    D_8011BE90.updatesPerFrameScaled = D_8011BE90.updatesPerFrame / 4.0f;
-    D_8011BE90.updatesPerFrameInv = 1.0f / D_8011BE90.updatesPerFrame;
+    gAudioContext.resampleRate = 32000.0f / (s32)gAudioContext.samplingFrequency;
+    gAudioContext.updatesPerFrameInvScaled = (1.0f / 256.0f) / gAudioContext.updatesPerFrame;
+    gAudioContext.updatesPerFrameScaled = gAudioContext.updatesPerFrame / 4.0f;
+    gAudioContext.updatesPerFrameInv = 1.0f / gAudioContext.updatesPerFrame;
 
-    D_8011BE90.sampleDmaBufSize1 = spec->sampleDmaBufSize1;
-    D_8011BE90.sampleDmaBufSize2 = spec->sampleDmaBufSize2;
+    gAudioContext.sampleDmaBufSize1 = spec->sampleDmaBufSize1;
+    gAudioContext.sampleDmaBufSize2 = spec->sampleDmaBufSize2;
 
-    D_8011BE90.numNotes = spec->numNotes;
-    D_8011BE90.numSequencePlayers = spec->numSequencePlayers;
-    if (D_8011BE90.numSequencePlayers > 5) {
-        D_8011BE90.numSequencePlayers = 5;
+    gAudioContext.numNotes = spec->numNotes;
+    gAudioContext.numSequencePlayers = spec->numSequencePlayers;
+    if (gAudioContext.numSequencePlayers > 5) {
+        gAudioContext.numSequencePlayers = 5;
     }
 
-    D_8011BE90.unk_2D2C = 8;
-    D_8011BE90.unk_02 = spec->unk_14;
+    gAudioContext.unk_2D2C = 8;
+    gAudioContext.unk_0002 = spec->unk_14;
 
-    D_8011BE90.maxTempoMultiplicative = (u16)(D_8011BE90.updatesPerFrame * 2880000.0f / D_800A42A2 / D_8011BE90.unk_2CF0);
+    gAudioContext.maxTempoMultiplicative = (u16)(gAudioContext.updatesPerFrame * 2880000.0f / D_800A42A2 / gAudioContext.unk_2CF0);
 
-    D_8011BE90.unk_2C04 = D_8011BE90.refreshRate;
-    D_8011BE90.unk_2C04 *= D_8011BE90.updatesPerFrame;
-    D_8011BE90.unk_2C04 /= (u32)D_8011BE90.aiFrequency;
-    D_8011BE90.unk_2C04 /= D_8011BE90.maxTempoMultiplicative;
+    gAudioContext.unk_2C04 = gAudioContext.refreshRate;
+    gAudioContext.unk_2C04 *= gAudioContext.updatesPerFrame;
+    gAudioContext.unk_2C04 /= (u32)gAudioContext.aiFrequency;
+    gAudioContext.unk_2C04 /= gAudioContext.maxTempoMultiplicative;
 
-    D_8011BE90.specUnk4 = spec->unk_04;
-    D_8011BE90.samplesPerFrameTarget *= D_8011BE90.specUnk4;
-    D_8011BE90.maxAiBufferLength *= D_8011BE90.specUnk4;
-    D_8011BE90.minAiBufferLength *= D_8011BE90.specUnk4;
-    D_8011BE90.updatesPerFrame *= D_8011BE90.specUnk4;
+    gAudioContext.specUnk4 = spec->unk_04;
+    gAudioContext.samplesPerFrameTarget *= gAudioContext.specUnk4;
+    gAudioContext.maxAiBufferLength *= gAudioContext.specUnk4;
+    gAudioContext.minAiBufferLength *= gAudioContext.specUnk4;
+    gAudioContext.updatesPerFrame *= gAudioContext.specUnk4;
 
-    if (D_8011BE90.specUnk4 >= 2) {
-        D_8011BE90.maxAiBufferLength -= 0x10;
+    if (gAudioContext.specUnk4 >= 2) {
+        gAudioContext.maxAiBufferLength -= 0x10;
     }
 
-    D_8011BE90.maxAudioCmds = D_8011BE90.numNotes * 20 * D_8011BE90.updatesPerFrame + spec->numReverbs * 30 + 0x190;
+    gAudioContext.maxAudioCmds = gAudioContext.numNotes * 20 * gAudioContext.updatesPerFrame + spec->numReverbs * 30 + 0x190;
 
     persistentSize = spec->persistentSeqCacheSize + spec->persistentFontCacheSize + spec->persistentSampleBankCacheSize + 0x10;
     temporarySize = spec->temporarySeqCacheSize + spec->temporaryFontCacheSize + spec->temporarySampleBankCacheSize + 0x10;
     totalSize = persistentSize + temporarySize;
-    sessionPoolSize = D_8011BE90.audioSessionPoolSize - totalSize - 0x100;
+    sessionPoolSize = gAudioContext.audioSessionPoolSize - totalSize - 0x100;
 
-    if (D_8011BE90.externalPoolStartAddr != 0) {
-        D_8011BE90.externalPoolCurAddr = D_8011BE90.externalPoolStartAddr;
+    if (gAudioContext.externalPoolStartAddr != 0) {
+        gAudioContext.externalPoolCurAddr = gAudioContext.externalPoolStartAddr;
     }
 
-    D_8011BE90.sessionPoolSplit.wantSeq = sessionPoolSize;
-    D_8011BE90.sessionPoolSplit.wantCustom = totalSize;
-    func_8001082C(&D_8011BE90.sessionPoolSplit);
+    gAudioContext.sessionPoolSplit.wantSeq = sessionPoolSize;
+    gAudioContext.sessionPoolSplit.wantCustom = totalSize;
+    func_8001082C(&gAudioContext.sessionPoolSplit);
 
-    D_8011BE90.cachePoolSplit.persistentCommonPoolSize = persistentSize;
-    D_8011BE90.cachePoolSplit.temporaryCommonPoolSize = temporarySize;
-    func_800108B0(&D_8011BE90.cachePoolSplit);
+    gAudioContext.cachePoolSplit.persistentCommonPoolSize = persistentSize;
+    gAudioContext.cachePoolSplit.temporaryCommonPoolSize = temporarySize;
+    func_800108B0(&gAudioContext.cachePoolSplit);
 
-    D_8011BE90.persistentCommonPoolSplit.seqCacheSize = spec->persistentSeqCacheSize;
-    D_8011BE90.persistentCommonPoolSplit.fontCacheSize = spec->persistentFontCacheSize;
-    D_8011BE90.persistentCommonPoolSplit.sampleBankCacheSize = spec->persistentSampleBankCacheSize;
-    func_80010934(&D_8011BE90.persistentCommonPoolSplit);
+    gAudioContext.persistentCommonPoolSplit.seqCacheSize = spec->persistentSeqCacheSize;
+    gAudioContext.persistentCommonPoolSplit.fontCacheSize = spec->persistentFontCacheSize;
+    gAudioContext.persistentCommonPoolSplit.sampleBankCacheSize = spec->persistentSampleBankCacheSize;
+    func_80010934(&gAudioContext.persistentCommonPoolSplit);
 
-    D_8011BE90.temporaryCommonPoolSplit.seqCacheSize = spec->temporarySeqCacheSize;
-    D_8011BE90.temporaryCommonPoolSplit.fontCacheSize = spec->temporaryFontCacheSize;
-    D_8011BE90.temporaryCommonPoolSplit.sampleBankCacheSize = spec->temporarySampleBankCacheSize;
-    func_800109F8(&D_8011BE90.temporaryCommonPoolSplit);
+    gAudioContext.temporaryCommonPoolSplit.seqCacheSize = spec->temporarySeqCacheSize;
+    gAudioContext.temporaryCommonPoolSplit.fontCacheSize = spec->temporaryFontCacheSize;
+    gAudioContext.temporaryCommonPoolSplit.sampleBankCacheSize = spec->temporarySampleBankCacheSize;
+    func_800109F8(&gAudioContext.temporaryCommonPoolSplit);
 
     func_80010110();
 
-    D_8011BE90.notes = func_80010510(&D_8011EBF0, D_8011BE90.numNotes * 0x100);
+    gAudioContext.notes = func_80010510(&D_8011EBF0, gAudioContext.numNotes * 0x100);
     AudioVoicePool_Init();
     ResourcePool_InitLists();
-    D_8011BE90.unk_14 = (void *)func_80010510(&D_8011EBF0, D_8011BE90.updatesPerFrame * D_8011BE90.numNotes * 0x20);
+    gAudioContext.unk_0014 = (void *)func_80010510(&D_8011EBF0, gAudioContext.updatesPerFrame * gAudioContext.numNotes * 0x20);
 
     for (i = 0; i < 2; i++) {
-        D_8011BE90.abiCmdBufs[i] = func_800104D8(&D_8011EBF0, D_8011BE90.maxAudioCmds * 8);
+        gAudioContext.abiCmdBufs[i] = func_800104D8(&D_8011EBF0, gAudioContext.maxAudioCmds * 8);
     }
 
-    D_8011BE90.adsrDecayTable = GbApu_Alloc((S1_unk_func_81206FA0 *)&D_8011EBF0, 0x400);
+    gAudioContext.adsrDecayTable = GbApu_Alloc((S1_unk_func_81206FA0 *)&D_8011EBF0, 0x400);
     func_8000FFCC();
 
     for (j = 0; j < 3; j++) {
-        D_8011BE90.synthesisReverbs[j].useReverb = 0;
+        gAudioContext.synthesisReverbs[j].useReverb = 0;
     }
 
-    D_8011BE90.numSynthesisReverbs = spec->numReverbs;
-    for (j = 0; j < D_8011BE90.numSynthesisReverbs; j++) {
+    gAudioContext.numSynthesisReverbs = spec->numReverbs;
+    for (j = 0; j < gAudioContext.numSynthesisReverbs; j++) {
         func_800137AC(j, &spec->reverbSettings[j], 1);
     }
 
     func_8001FA80();
 
-    for (i = 0; i < D_8011BE90.numSequencePlayers; i++) {
+    for (i = 0; i < gAudioContext.numSequencePlayers; i++) {
         AudioSequence_AllocateChannels(i);
-        func_8001F7F0(D_8011BE90.seqPlayers[i]);
+        func_8001F7F0(gAudioContext.seqPlayers[i]);
     }
 
     func_80012598(spec->persistentSampleCacheSize, spec->temporarySampleCacheSize);
     func_8000C614(spec->unk_07 & 7);
-    func_80013EF8(D_8011BE90.numNotes);
-    D_8011BE90.preloadSampleStackTop = 0;
+    func_80013EF8(gAudioContext.numNotes);
+    gAudioContext.preloadSampleStackTop = 0;
     func_80015E58();
     func_80017A90();
     GbApu_ResetSlotFlags();
-    D_8011BE90.unk_04 = 0x1000;
+    gAudioContext.unk_0004 = 0x1000;
     func_80017874();
 
     intMask = osSetIntMask(OS_IM_NONE);
@@ -1042,14 +1038,12 @@ void func_80011E7C(void) {
     osSetIntMask(intMask);
 }
 
-#undef D_8011BE90
-#define D_8011BE90 (D_8011BE90.raw)
 
 s32 func_8001244C(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < D_8011EF8C; i++) {
-        if (arg0 == ((AudioContext *)D_8011BE90)->s.unk_3100[i].tableType && arg1 == ((AudioContext *)D_8011BE90)->s.unk_3100[i].id) {
-            return (s32)((AudioContext *)D_8011BE90)->s.unk_3100[i].addr;
+        if (arg0 == gAudioContext.unk_3100[i].tableType && arg1 == gAudioContext.unk_3100[i].id) {
+            return (s32)gAudioContext.unk_3100[i].addr;
         }
     }
     return 0;
@@ -1062,15 +1056,15 @@ s32 func_800124A4(s32 arg0, s32 arg1, s32 arg2)
   s32 result;
   locals[0] = D_8011EF8C;
   result = GbApu_Alloc(&D_8011EF80, arg2);
-  ((AudioContext *)D_8011BE90)->s.unk_3100[locals[0]].addr = (u8 *)result;
+  gAudioContext.unk_3100[locals[0]].addr = (u8 *)result;
   if (result == 0)
   {
     return 0;
     return result;
   }
-  ((AudioContext *)D_8011BE90)->s.unk_3100[locals[0]].tableType = arg0;
-  ((AudioContext *)D_8011BE90)->s.unk_3100[locals[0]].id = arg1;
-  ((AudioContext *)D_8011BE90)->s.unk_3100[locals[0]].size = arg2;
+  gAudioContext.unk_3100[locals[0]].tableType = arg0;
+  gAudioContext.unk_3100[locals[0]].id = arg1;
+  gAudioContext.unk_3100[locals[0]].size = arg2;
 }
 
 s32 func_80012528(s32 arg0, s32 arg1, s32 arg2, s8 arg3, s32 arg4) {
@@ -1097,20 +1091,20 @@ void func_80012598(s32 persistentSize, s32 temporarySize) {
 
     addr = func_80010448(&D_8011EBF0, persistentSize);
     if (addr == 0) {
-        ((AudioContext *)D_8011BE90)->s.unk_3288 = 0;
+        gAudioContext.persistentSampleCache.pool.size = 0;
     } else {
         GbApu_InitAllocator(&D_8011F110, addr, persistentSize);
     }
 
     addr = func_80010448(&D_8011EBF0, temporarySize);
     if (addr == 0) {
-        ((AudioContext *)D_8011BE90)->s.unk_32B0 = 0;
+        gAudioContext.temporarySampleCache.pool.size = 0;
     } else {
         GbApu_InitAllocator(&D_8011F138, addr, temporarySize);
     }
 
-    ((AudioContext *)D_8011BE90)->s.unk_32A4 = 0;
-    ((AudioContext *)D_8011BE90)->s.unk_32CC = 0;
+    gAudioContext.persistentSampleCache.numEntries = 0;
+    gAudioContext.temporarySampleCache.numEntries = 0;
 }
 
 // Sample cache entry, laid out like Majora's Mask SampleCacheEntry
@@ -1142,7 +1136,7 @@ u8 *func_80012630(u32 size) {
     u8 *start_addr;
     u8 *end_addr;
 
-    cache = (AudioSampleCache *)(D_8011BE90 + 0x32A8);
+    cache = &gAudioContext.temporarySampleCache;
     alloc_before = cache->pool.curAddr;
     addr = (void *)GbApu_Alloc((S1_unk_func_81206FA0 *)&cache->pool, size);
     if (addr == NULL) {
@@ -1162,8 +1156,8 @@ u8 *func_80012630(u32 size) {
     alloc_after = cache->pool.curAddr;
 
     index = -1;
-    for (i = 0; i < ((AudioContext *)D_8011BE90)->s.preloadSampleStackTop; i++) {
-        preload = &((AudioPreloadReq *)(D_8011BE90 + 0xAB8))[i];
+    for (i = 0; i < gAudioContext.preloadSampleStackTop; i++) {
+        preload = &gAudioContext.preloadSampleStack[i];
         if (preload->isFree == FALSE) {
             start_addr = preload->ramAddr;
             end_addr = preload->ramAddr + ((AudioSampleSize *)preload->sample)->size - 1;
@@ -1241,7 +1235,7 @@ void func_8001291C(u8 *entry, s32 fontId) {
     s32 drumId;
     s32 sfxId;
 
-    for (instId = 0; instId < ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].numInstruments; instId++) {
+    for (instId = 0; instId < gAudioContext.soundFonts[fontId].numInstruments; instId++) {
         inst = func_8001A308(fontId, instId);
         if (inst != NULL) {
             if (inst[1] != 0) {
@@ -1254,14 +1248,14 @@ void func_8001291C(u8 *entry, s32 fontId) {
         }
     }
 
-    for (drumId = 0; drumId < ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].numDrums; drumId++) {
+    for (drumId = 0; drumId < gAudioContext.soundFonts[fontId].numDrums; drumId++) {
         drum = func_8001A3DC(fontId, drumId);
         if (drum != NULL) {
             func_80012B80(entry, ((unk_func_8001291C_drum *)drum)->unk_04);
         }
     }
 
-    for (sfxId = 0; sfxId < ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].numSfx; sfxId++) {
+    for (sfxId = 0; sfxId < gAudioContext.soundFonts[fontId].numSfx; sfxId++) {
         soundEffect = func_8001A4C0(fontId, sfxId);
         if (soundEffect != NULL) {
             func_80012B80(entry, ((unk_func_8001291C_sfx *)soundEffect)->unk_00);
@@ -1278,10 +1272,10 @@ void func_80012A90(u8 *entry) {
     s32 sampleBankId2;
     s32 fontId;
 
-    numFonts = ((AudioContext *)D_8011BE90)->s.unk_2BC4->numEntries;
+    numFonts = gAudioContext.soundFontTable->numEntries;
     for (fontId = 0; fontId < numFonts; fontId++) {
-        sampleBankId1 = ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].sampleBankId1;
-        sampleBankId2 = ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].sampleBankId2;
+        sampleBankId1 = gAudioContext.soundFonts[fontId].sampleBankId1;
+        sampleBankId2 = gAudioContext.soundFonts[fontId].sampleBankId2;
         if (((sampleBankId1 != 0xFF) && (entry[2] == sampleBankId1)) ||
             ((sampleBankId2 != 0xFF) && (entry[2] == sampleBankId2)) || (entry[2] == 0) ||
             (entry[2] == 0xFE)) {
@@ -1342,10 +1336,10 @@ void func_80012CA0(void) {
     s32 fontId;
     s32 j;
 
-    numFonts = ((AudioContext *)D_8011BE90)->s.unk_2BC4->numEntries;
+    numFonts = gAudioContext.soundFontTable->numEntries;
     for (fontId = 0; fontId < numFonts; fontId++) {
-        sampleBankId1 = ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].sampleBankId1;
-        sampleBankId2 = ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].sampleBankId2;
+        sampleBankId1 = gAudioContext.soundFonts[fontId].sampleBankId1;
+        sampleBankId2 = gAudioContext.soundFonts[fontId].sampleBankId2;
         if ((sampleBankId1 == 0xFF) && (sampleBankId2 == 0xFF)) {
             continue;
         }
@@ -1353,11 +1347,11 @@ void func_80012CA0(void) {
             continue;
         }
 
-        for (j = 0; j < ((AudioContext *)D_8011BE90)->s.unk_32A4; j++) {
-            func_80012C64(D_8011BE90 + 0x3290 + j * 0x14, sampleBankId1, sampleBankId2, fontId);
+        for (j = 0; j < gAudioContext.persistentSampleCache.numEntries; j++) {
+            func_80012C64((u8 *)&gAudioContext.persistentSampleCache.entries[j], sampleBankId1, sampleBankId2, fontId);
         }
-        for (j = 0; j < ((AudioContext *)D_8011BE90)->s.unk_32CC; j++) {
-            func_80012C64(D_8011BE90 + 0x32B8 + j * 0x14, sampleBankId1, sampleBankId2, fontId);
+        for (j = 0; j < gAudioContext.temporarySampleCache.numEntries; j++) {
+            func_80012C64((u8 *)&gAudioContext.temporarySampleCache.entries[j], sampleBankId1, sampleBankId2, fontId);
         }
     }
 }
@@ -1413,8 +1407,8 @@ void func_80012F08(s32 apply, s32 sampleBankId) {
     u32 *newAddr;
     s32 pad[4];
 
-    sampleBankTable = ((AudioContext *)D_8011BE90)->s.unk_2BC8;
-    numFonts = ((AudioContext *)D_8011BE90)->s.unk_2BC4->numEntries;
+    sampleBankTable = gAudioContext.sampleBankTable;
+    numFonts = gAudioContext.soundFontTable->numEntries;
     change.oldAddr = func_80011250(2, 2, sampleBankId);
     if (change.oldAddr == 0) {
         return;
@@ -1436,8 +1430,8 @@ void func_80012F08(s32 apply, s32 sampleBankId) {
     }
 
     for (fontId = 0; fontId < numFonts; fontId++) {
-        sampleBankId1 = ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].sampleBankId1;
-        sampleBankId2 = ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].sampleBankId2;
+        sampleBankId1 = gAudioContext.soundFonts[fontId].sampleBankId1;
+        sampleBankId2 = gAudioContext.soundFonts[fontId].sampleBankId2;
         if ((sampleBankId1 != 0xFF) || (sampleBankId2 != 0xFF)) {
             if (!func_80014190(fontId) || func_80011250(1, 2, fontId) == 0) {
                 continue;
@@ -1449,7 +1443,7 @@ void func_80012F08(s32 apply, s32 sampleBankId) {
                 continue;
             }
 
-            for (instId = 0; instId < ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].numInstruments; instId++) {
+            for (instId = 0; instId < gAudioContext.soundFonts[fontId].numInstruments; instId++) {
                 inst = func_8001A308(fontId, instId);
                 if (inst != NULL) {
                     if (inst[1] != 0) {
@@ -1462,14 +1456,14 @@ void func_80012F08(s32 apply, s32 sampleBankId) {
                 }
             }
 
-            for (drumId = 0; drumId < ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].numDrums; drumId++) {
+            for (drumId = 0; drumId < gAudioContext.soundFonts[fontId].numDrums; drumId++) {
                 drum = func_8001A3DC(fontId, drumId);
                 if (drum != NULL) {
                     func_80012DF0(&change, ((unk_func_8001291C_drum *)drum)->unk_04);
                 }
             }
 
-            for (sfxId = 0; sfxId < ((AudioContext *)D_8011BE90)->s.unk_2BD8[fontId].numSfx; sfxId++) {
+            for (sfxId = 0; sfxId < gAudioContext.soundFonts[fontId].numSfx; sfxId++) {
                 soundEffect = func_8001A4C0(fontId, sfxId);
                 if (soundEffect != NULL) {
                     func_80012DF0(&change, ((unk_func_8001291C_sfx *)soundEffect)->unk_00);
@@ -1489,7 +1483,7 @@ void func_80013174(void) {
     AudioTemporaryCacheT *temporary;
     u32 i;
 
-    cache = (AudioCacheT *)(D_8011BE90 + 0x2FE0);
+    cache = &gAudioContext.cache;
     temporary = &cache->temporary;
 
     if (temporary->entries[0].id != -1) {
@@ -1514,7 +1508,7 @@ void func_80013174(void) {
 // effect extra samples.
 void func_80013210(s32 reverb_index, u32 data_type, s32 data, s32 is_first_init) {
     s32 pad; // FAKE: unused stack slot where Majora's Mask keeps delayNumSamples; diff score 368 without it.
-    SynthesisReverb *reverb = &((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index];
+    SynthesisReverb *reverb = &gAudioContext.synthesisReverbs[reverb_index];
 
     switch (data_type) {
         case 0:
@@ -1559,23 +1553,23 @@ void func_80013210(s32 reverb_index, u32 data_type, s32 data, s32 is_first_init)
             break;
 
         case 2:
-            ((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].decayRatio = data;
+            gAudioContext.synthesisReverbs[reverb_index].decayRatio = data;
             break;
 
         case 3:
-            ((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].subVolume = data;
+            gAudioContext.synthesisReverbs[reverb_index].subVolume = data;
             break;
 
         case 4:
-            ((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].volume = data;
+            gAudioContext.synthesisReverbs[reverb_index].volume = data;
             break;
 
         case 5:
-            ((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].leakRtl = data;
+            gAudioContext.synthesisReverbs[reverb_index].leakRtl = data;
             break;
 
         case 6:
-            ((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index].leakLtr = data;
+            gAudioContext.synthesisReverbs[reverb_index].leakLtr = data;
             break;
 
         case 7:
@@ -1633,7 +1627,7 @@ void func_80013210(s32 reverb_index, u32 data_type, s32 data, s32 is_first_init)
 // Same code as Majora's Mask AudioHeap_InitReverb (src/audio/lib/heap.c).
 // D_8011EBF0 is the misc allocation pool (D_8011BE90 + 0x2D60).
 void func_800137AC(s32 reverb_index, ReverbSettings *settings, s32 is_first_init) {
-    SynthesisReverb *reverb = &((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index];
+    SynthesisReverb *reverb = &gAudioContext.synthesisReverbs[reverb_index];
 
     if (is_first_init) {
         reverb->delayNumSamplesAfterDownsampling = settings->delayNumSamples / settings->downsampleRate;

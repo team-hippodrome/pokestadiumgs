@@ -41,7 +41,7 @@ void func_8FC00B68(void);
 void func_8FC00F34(u8 *arg0, s32 arg1);
 void func_8FC00F88(void);
 void func_8FC00FD0(void);
-void func_8FC00FF8(void *dst, volatile u8 index);
+void func_8FC00FF8(void *dst, u8 index);
 void func_8FC01068(void);
 void func_8FC01408(void);
 void func_8FC01530(void);

@@ -134,7 +134,7 @@ extern s32 func_8821B7E4(u8 arg0);
 
 
 
-void func_882215A8(volatile u8 arg0, s16 arg1) {
+void func_882215A8(u8 arg0, s16 arg1) {
     s32 a3;
     u8 col;
     s32 i;
@@ -194,10 +194,7 @@ void func_882215A8(volatile u8 arg0, s16 arg1) {
         state.flags[6] = state.flags[7];
         if (D_882345F4[0x26] & 1) {
             state.flags[5] = 1;
-            // FAKE: the inner assignment holds both stores in one register; two separate
-            // statements abandon the match (465).
-            a3 = (state.flags[4] = state.flags[5]);
-            state.flags[1] = a3;
+            state.flags[1] = state.flags[4] = state.flags[5];
         }
     }
     if (func_80063754(D_882345F4[9]) == 0) {

@@ -3617,15 +3617,15 @@ s32 func_86A0BD34(s32 player_index, f32 *stick_x, f32 *stick_y) {
     switch (mode) {
     case 0:
         D_86A443F0.unk_16A4 = 1;
-        mode = *(volatile s8 *)(*(u8 **)(D_86A46548 + 12) + 0x2181);
+        mode = *(s8 *)(*(u8 **)(D_86A46548 + 12) + 0x2181);
         break;
     case 1:
         D_86A443F0.unk_16A4 = 1;
-        mode = *(volatile s8 *)(*(u8 **)(D_86A46548 + 12) + 0x2181);
+        mode = *(s8 *)(*(u8 **)(D_86A46548 + 12) + 0x2181);
         break;
     case 2:
         D_86A443F0.unk_16A4 = 1;
-        mode = *(volatile s8 *)(*(u8 **)(D_86A46548 + 12) + 0x2181);
+        mode = *(s8 *)(*(u8 **)(D_86A46548 + 12) + 0x2181);
         break;
     case 3:
         if (D_86A443F0.unk_0000 < (D_86A0F8E4) * 40) {

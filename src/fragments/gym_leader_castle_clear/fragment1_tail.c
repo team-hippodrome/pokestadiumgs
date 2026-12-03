@@ -9,6 +9,17 @@
 #include "65820.h"
 #include "47580.h"
 #include "4420.h"
+#include "audio_cue_dispatch.h"
+
+extern unk_D_83503E80 D_83503E80;
+// fragment1_code.c defines these as separate words; func_83503678/func_83503720
+// index the run from D_83503BA8.
+extern s32 D_83503BA8[];
+extern s32 D_83503DAC;
+extern s32 D_83503AC0[];
+
+void func_80021ED8(s32 arg0);
+void func_800225C4(s32 arg0);
 
 void func_835035F0(void) {
     switch (D_83503BB4) {
@@ -30,32 +41,73 @@ void func_835035F0(void) {
     }
 }
 
-extern void func_800226C0(s32, s32);
 s32 func_83503678(s32 arg0) {
-    s32 result = arg0;
-    if (*(s32 *)((u8 *)&D_83503BA8 + 4) == 2) {
-        result = arg0 + 1;
+    if (D_83503BA8[1] == 2) {
+        arg0++;
     }
-    if (((D_80087200->buttonsPressed & 0x8000) != 0) &&
-        (*(s32 *)((u8 *)&D_83503BA8 + 0x14) == 1) &&
-        (*(s32 *)((u8 *)&D_83503BA8 + 0x30) == 0xFF)) {
-        *(s32 *)((u8 *)&D_83503BA8 + 0x2C) = -1;
-        arg0 = result;
-        func_800226C0(2, result);
-        result = arg0;
-        if (*(s32 *)((u8 *)&D_83503BA8 + 4) >= 2) {
-            *(s32 *)((u8 *)&D_83503BA8 + 4) = 2;
-            return 0x1770;
+    if ((D_80087200->buttonsPressed & 0x8000) && (D_83503BA8[5] == 1) && (D_83503BA8[12] == 0xFF)) {
+        D_83503BA8[11] = -1;
+        func_800226C0(2);
+        if (D_83503BA8[1] >= 2) {
+            D_83503BA8[1] = 2;
+            return 6000;
         }
     }
-    return result;
+    return arg0;
 }
 
-/* Keep jtbl_83503E64's first three words in the late-rodata block so the
- * compiler-generated jtbl_83503E50 precedes them at the retail boundary. */
-#pragma GLOBAL_ASM("hand_asm/fragments/gym_leader_castle_clear/func_83503720_manual.s")
+s32 func_83503720(s32 arg0) {
+    D_83503BA8[0] = arg0;
+    switch (arg0) {
+        case 0:
+            D_83503DAC = 0;
+            if (StageContext_GetFadeMode() == 0) {
+                D_83503BA8[0] = 2;
+                if (D_83503E80.unk_04 == 0 && D_83503E80.unk_00 == 1) {
+                    func_80021ED8(0x58);
+                } else {
+                    func_80021ED8(0x5F);
+                }
+                if (D_83503AC0[0] == 0) {
+                    func_800226C0(0xA5);
+                    D_83503AC0[0] = 1;
+                }
+            }
+            break;
+        case 1:
+            D_83503F50 = 0;
+            if (D_83503BA8[5] == 1) {
+                D_83503DAC = func_83503678(D_83503DAC);
+            }
+            if (D_83503DAC >= 6010) {
+                func_800225C4(2);
+                D_83503BA8[0] = 3;
+                StageContext_SetClearColor(1);
+                StageFade_StartFromTransparent(15);
+            }
+            break;
+        case 2:
+            func_835035F0();
+            break;
+        case 3:
+            if (StageContext_GetFadeMode() == 1) {
+                D_83503BA8[2] = 2;
+                func_87F034CC(&D_83503F30);
+                D_83503BA8[0] = 4;
+                D_83503BA8[4] = 0;
+            }
+            break;
+        case 4:
+            D_83503BA8[4]++;
+            if (D_83503BA8[4] >= 6) {
+                D_83503BA8[0] = 5;
+            }
+            break;
+    }
+    func_87F0DC4C(D_83503F58);
+    return D_83503BA8[0];
+}
 
-s32 func_83503720(s32);
 void func_835038BC(void) {
     s32 temp_v0;
     s32 var_s0;
@@ -77,7 +129,6 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 
 
-extern unk_D_83503E80 D_83503E80;
 
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_8004C4B0(s32);

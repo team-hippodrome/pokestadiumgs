@@ -16,10 +16,7 @@ s32 func_82604390(s32 arg0) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    // FAKE: the u-suffixed second mask is codegen load-bearing - a single & 0xFFFF
-    // on the s32-typed global emits a lui+and pair, while the doubled form emits the
-    // target's single andi.
-    if (!(IO_READ(PI_STATUS_REG) & 0x3) && ((D_B0000800 & 0xFFFF) & 0xFFFFu) != 1) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0x800) & 0xFFFF) != 1) {
         arg0 = -0x80;
     }
     osSetIntMask(old_mask);
@@ -923,9 +920,7 @@ void func_82605908(void *arg0, void *arg1) {
         *(s16 *)(((u8 *)arg1) + 0x12) = 480;
         *(s16 *)(((u8 *)arg1) + 0x16) = 242;
     }
-    /* FAKE: the 4-byte copy goes through a byte array so IDO emits
-       lwl/lwr/swl/swr; two halfword copies score worse. */
-    *(B4 *)(((u8 *)arg1) + 0x18) = *(B4 *)(((u8 *)arg1) + 0x10);
+    *(Func82604D40Pair *)(((u8 *)arg1) + 0x18) = *(Func82604D40Pair *)(((u8 *)arg1) + 0x10);
     *(s16 *)(((u8 *)arg1) + 0x24) = 554;
     *(s16 *)(((u8 *)arg1) + 0x26) = D_82615504[*(s16 *)(((u8 *)arg1) + 0)];
     if (((ST *)state)->f[*(s16 *)(((u8 *)arg1) + 2)] == -1) {
@@ -1027,7 +1022,7 @@ void func_82605E04(void *arg0, void *arg1) {
 
     state = **(u8 ***)((u8 *)arg0 + 0x110);
     count = *(s16 *)(state + 0x88);
-    quotient = *(s16 *)(state + 0x88) / 4; // FAKE: count
+    quotient = *(s16 *)(state + 0x88) / 4;
     remainder = count % 4;
     desc->unk_10.unk_00 = 0;
     desc->unk_14 = 44;
@@ -1425,11 +1420,10 @@ void func_826067D4(arg0)
 
     done = 0;
     mode = 0;
+    a = 0;
     if (5 == arg0[0]) {
         mode = 1;
     }
-    a++; // FAKE
-    a--; // FAKE
     if (mode == 1) {
         t = arg0[4];
         if (D_826155B4 + D_826155B8 > t) {
@@ -1464,7 +1458,6 @@ void func_826067D4(arg0)
             arg0[4] = t + 1;
         } else {
             done = 1;
-            do { } while (0); // FAKE
         }
     }
     if (done) {
@@ -2643,7 +2636,7 @@ void func_8260A0B8(void *arg0, s32 arg1) {
         for (i = 0; i < (*((s16 *) (rows + 6))); i++) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (stepX * (i % cols));
             y = (originY + yBase) + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (x + stripWidth), (s16) y, (s16) (width - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + width) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) x, (s16) (y + textureHeight), (s16) stripWidth, (s16) (height - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2686,11 +2679,10 @@ void func_8260A6B4(void *arg0, s32 arg1) {
     stripWidth = ((s32) texture[0]) / 4;
     textureHeight = texture[1];
     if (texture != 0) {
-        yBaseA = 0xD;
-        if (yBaseB) {} // FAKE
-        yBaseB = 0xAC;
         originX = (*((s16 *) (((u8 *) arg0) + 0x14))) + (*((s16 *) (((u8 *) arg0) + 0x10)));
         originY = (*((s16 *) (((u8 *) arg0) + 0x16))) + (*((s16 *) (((u8 *) arg0) + 0x12)));
+        yBaseA = 0xD;
+        yBaseB = 0xAC;
         cols = 3;
         if ((*((s16 *) (rows + 4))) != 0) {
             offsets = D_826156E4;
@@ -2727,7 +2719,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             xb = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             y = yA + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (x + stripWidth), (s16) y, (s16) (widthA - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) x, (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightA - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2736,7 +2728,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) ((y + heightA) - textureHeight), (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightA - (textureHeight * 2)), (s16) ((stripWidth * 3) << 5), 0, 0x400, 0, 0);
             y = yB + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) xb, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) xb, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (xb + stripWidth), (s16) y, (s16) (widthB - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((xb + widthB) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) xb, (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightB - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2795,7 +2787,7 @@ void func_8260AF30(void *arg0, s32 arg1) {
         for (i = 0; i < 4; i++) {
             x = (origin_x + x_base) + (step_x * (i % cols));
             y = (origin_y + y_base) + (step_y * (i / cols));
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
@@ -2848,7 +2840,7 @@ void func_8260B424(void *arg0, s32 arg1) {
         for (i = 0; i < 2; i++) {
             x = origin_x + x_base;
             y = (origin_y + y_base) + (step_y * i);
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
@@ -3042,7 +3034,7 @@ extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 #define FRAME9(X, Y, W, H) \
-    GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0); \
+    GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, 0, 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (Y), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) (X), (s16) ((Y) + textureHeight), (s16) stripWidth, (s16) ((H) - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0); \
@@ -3126,7 +3118,7 @@ void func_8260C988(void *arg0, s32 arg1) {
     static s16 D_82615708[] = { 163, 28 };
     static s16 D_8261570C[] = { 161, 29 };
     s32 pad1; // FAKE: keeps the 0x70 frame; differ score 38 without it
-    s32 px; s32 yoff; volatile s16 y; s16 x; s32 result;
+    s32 px; s32 yoff; s16 y; s16 x; s32 result;
     u8 *base; s32 index; s16 *table; s32 row; s32 cols; s32 step = 0x87;
     base = (u8 *)arg0 + 0x30;
     if (*(s16 *)((u8 *)arg0 + 0x34) != 0) {
@@ -3619,7 +3611,7 @@ void func_8260E03C(u8 *arg0, s32 arg1) {
     case 6: var_v0 = 0x1E; var_v1 = 9; break;
     case 7: var_v0 = 0x1E; var_v1 = 9; break;
     }
-    // FAKE: the struct member read leaves `y + var_v1` as the left operand of the
+    // The struct member read leaves `y + var_v1` as the left operand of the
     // outer `+`, producing retail's `addu a1,t2,t4`; the plain
     // `*(s16 *)(arg0 + 0x32)` spelling orders the x25 multiply first (diff score 65).
     Ui_DrawAnimatedTextureMarker((s16)(x + var_v0),
@@ -4283,7 +4275,6 @@ s32 func_8260F7FC(s32 arg0) {
     if (func_8004C8C0(0x6D)) {
         flags |= 0x80;
     }
-    flags++; // FAKE
     flags--; // FAKE
     if (func_8004C8C0(0x68)) {
         if (i == 0) {} // FAKE
@@ -4425,63 +4416,49 @@ s32 func_8260F7FC(s32 arg0) {
     return (st->unk_04 & 1) != 0;
 }
 
-void func_8260FFE8(void *arg0, u32 arg1)
-{
-  u8 *state;
-  s32 count;
-  u8 *table;
-  u8 *p;
-  s32 used[12];
-  s32 i;
-  s32 slot;
-  u8 b;
-  u8 c;
-  u8 d;
-  count = *((s16 *) ((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x110))) + 4))) + 2));
-  state = *((u8 **) (((u8 *) arg0) + 0x110));
-  table = *((u8 **) state);
-  i = 0;
-  if (i < count)
-  {
-    do
-    {
-      used[i] = 0;
-      i++;
-    }
-    while (i < count);
-  }
-  slot = 0;
-  // FAKE: reads uninitialized b; without it the score is 55 (keeps b in v1 across the prologue)
-  if (b) {
-  }
-  p = table;
-  for (i = 0; i < 12; i++, p++)
-  {
-    b = p[0x10];
-    if (b != 0xFF)
-    {
-      c = ((b >> 4) & 0xF);
-      d = (b & 0xF);
-      ((u16 *) (((u8 *) arg0) + 0x20))[slot] = (c * arg1) + d;
-      used[(c * arg1) + d] = 1;
-      slot++;
-    }
-    else
-    {
-      i = 0;
-      break;
-    }
-  }
+void func_8260FFE8(void *arg0, u32 arg1) {
+    u8 *state;
+    s32 count;
+    u8 *table;
+    u8 *p;
+    s32 used[12];
+    s32 i;
+    s32 slot;
+    u8 b;
+    u8 c;
+    u8 d;
 
-  i = 0;
-  ((u16 *) (((u8 *) arg0) + 0x1C))[0] = slot;
-  for (; i < count; i++)
-  {
-    if (used[i] == 0)
-    {
-      ((u16 *) (((u8 *) arg0) + 0x20))[slot++] = i;
+    count = *(s16 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x110) + 4) + 2);
+    state = *(u8 **)((u8 *)arg0 + 0x110);
+    table = *(u8 **)state;
+    i = 0;
+    if (i < count) {
+        do {
+            used[i] = 0;
+            i++;
+        } while (i < count);
     }
-  }
+    b = 0;
+    slot = 0;
+    p = table;
+    for (i = 0; i < 12; i++, p++) {
+        b = p[0x10];
+        if (b != 0xFF) {
+            c = (b >> 4) & 0xF;
+            d = b & 0xF;
+            ((u16 *)((u8 *)arg0 + 0x20))[slot] = c * arg1 + d;
+            used[c * arg1 + d] = 1;
+            slot++;
+        } else {
+            break;
+        }
+    }
+    ((u16 *)((u8 *)arg0 + 0x1C))[0] = slot;
+    for (i = 0; i < count; i++) {
+        if (used[i] == 0) {
+            ((u16 *)((u8 *)arg0 + 0x20))[slot++] = i;
+        }
+    }
 }
 
 s32 func_826101B4(s32 arg0) {
@@ -4491,7 +4468,7 @@ s32 func_826101B4(s32 arg0) {
     u8 *B;
     s32 i;
     s32 v;
-    volatile s32 m;
+    s32 m;
     Sub826 *rec;
     Sub826 *sub;
     Rec826 *r3;
@@ -4844,56 +4821,27 @@ s16 *arg0;
 }
 
 void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
-s32 func_82610E34(s32 arg0)
-{
-  s16 new_var2;
-  s32 new_var;
-  s32 found;
-  s32 i;
-  s32 j;
-  u8 *entry;
-  u8 *sub;
-  u8 *walker;
-  found = 1;
-  i = 0;
-  // FAKE: 0xFF & 2 is the constant 2.
-  while (i != (0xFF & 2))
-  {
-    entry = func_82604C40(6, i, ((u8 *) arg0) + 0x114, 0x14);
-    i += 1;
-    sub = entry + 0x30;
-    // FAKE: new_var is a second name for 0; j starts from it below.
-    new_var = 0;
-    // FAKE: - (-0x36) is + 0x36.
-    if ((*((s16 *) (((u8 *) entry) - (-0x36)))) > 0)
-    {
-      j = new_var;
-      new_var2 = *((s16 *) (sub + 6));
-      walker = sub;
-      do
-      {
-        j += 2;
-        if ((*((s16 *) (walker + 0x208))) > 0)
-        {
-          found = 0;
-        }
-        // FAKE: arithmetic nop; new_var stays 0.
-        new_var++;
-        new_var--;
-        walker += 2;
-      }
-      while (j < (new_var2 * 2));
-      // FAKE: arithmetic nop; sub is not read again.
-      sub++;
-      sub--;
-    }
-    if (found == 0)
-    {
-      break;
-    }
-  }
+s32 func_82610E34(s32 arg0) {
+    s32 found;
+    s32 i;
+    s32 j;
+    u8 *entry;
+    u8 *sub;
 
-  return found;
+    found = 1;
+    for (i = 0; i != 2; i++) {
+        entry = func_82604C40(6, i, (u8 *)arg0 + 0x114, 0x14);
+        sub = entry + 0x30;
+        for (j = 0; j < *(s16 *)(sub + 6); j++) {
+            if (((s16 *)(sub + 0x208))[j] > 0) {
+                found = 0;
+            }
+        }
+        if (found == 0) {
+            break;
+        }
+    }
+    return found;
 }
 extern s32 func_80001FF0(void);
 #ifdef CC_CHECK
@@ -5124,9 +5072,6 @@ void func_826114DC(u8 *arg0) {
     s16 old_alpha;
     s32 k;
     u8 *walk;
-    u8 *spot;
-    s16 raw;
-    s32 zero;
     u8 *sub;
 
     base = arg0 + 0x114;
@@ -5183,8 +5128,6 @@ void func_826114DC(u8 *arg0) {
     } else {
         if (elapsed == p + q) {
             s32 blocked;
-            // FAKE: the 1/0 value is written through a second local so that the
-            // join keeps the flag in memory as the target does.
             blocked = 0;
             // D_80087200 is the port-1 ControllerState; +8 is buttonsPressed, so
             // 0x8000 is the A button (include/controller.h). Holding it keeps the
@@ -5208,26 +5151,10 @@ void func_826114DC(u8 *arg0) {
     for (i = 0; i < 2; i++) {
         entry = func_82604C40(4, i, base, 0x14);
         walk = entry + 0x30;
-        // FAKE: zero is a second name for 0; k counts bytes and spot walks the
-        // same s16 records, both advancing by 2 per element.
-        zero = 0;
-        if (*(s16 *)(entry + 0x36) > 0) {
-            k = zero;
-            raw = *(s16 *)(walk + 6);
-            spot = walk;
-            do {
-                k += 2;
-                if (*(s16 *)(spot + 0x14) > 0) {
-                    ready = 0;
-                }
-                // FAKE: arithmetic nop; zero stays 0.
-                zero++;
-                zero--;
-                spot += 2;
-            } while (k < raw * 2);
-            // FAKE: arithmetic nop; walk is not read again.
-            walk++;
-            walk--;
+        for (k = 0; k < *(s16 *)(walk + 6); k++) {
+            if (((s16 *)(walk + 0x14))[k] > 0) {
+                ready = 0;
+            }
         }
         if (ready == 0) {
             break;
@@ -5698,6 +5625,7 @@ void func_826127A4(void *arg0) {
     u16 flags;
     u32 state;
 
+    state = 2;
     first = func_82604C40(5, 0, (u8 *)arg0 + 0x114, 0x14);
     second = func_82604C40(6, 1, (u8 *)arg0 + 0x114, 0x14);
     switch (*(s16 *)(first + 6)) {
@@ -5723,8 +5651,6 @@ void func_826127A4(void *arg0) {
                     *(s16 *)((u8 *)arg0 + 2) = 14;
                     *(s16 *)((u8 *)arg0 + 6) = 0;
                 } else {
-                    state = 2;
-                    if (!arg0) {} // FAKE
                     *(s16 *)((u8 *)arg0 + 2) = 19;
                     *(s16 *)((u8 *)arg0 + 6) = 0;
                     *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = state;
@@ -5752,6 +5678,7 @@ void func_826129AC(void *arg0) {
     u32 mode;
 
     ready = 1;
+    mode = 2;
     first = func_82604C40(7, 0, (u8 *)arg0 + 0x114, 0x14);
     state = **(u8 ***)((u8 *)arg0 + 0x110);
     for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
@@ -5782,8 +5709,6 @@ void func_826129AC(void *arg0) {
                             if (*(u16 *)((u8 *)arg0 + 4) & 0x10) {
                                 *(s16 *)((u8 *)arg0 + 2) = 14;
                             } else {
-                                mode = 2;
-                                if (!arg0) {} // FAKE
                                 *(s16 *)((u8 *)arg0 + 2) = 19;
                                 *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = mode;
                             }

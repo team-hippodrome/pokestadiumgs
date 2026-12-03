@@ -426,7 +426,21 @@ void func_8415178C(void *arg0, u8 arg1, u8 arg2) {
 }
 
 extern void * func_8414A3A0(u8);
-void func_84151838(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30(arg1)[3] & 8) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x25) * amount; *(u8 *)(u32)base |= 2; } }
+void func_84151838(void *arg0, u8 arg1) {
+    s32 base;
+    void *table;
+    u32 *entry;
+    u8 amount;
+    base = (s32)(u32)arg0 + 4;
+    if ((func_84154B30(arg1)[3] & 8) == 0) {
+        *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
+        amount = func_8414A2AC();
+        table = func_8414A3A0(arg1);
+        entry = (u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34);
+        *entry += *(u8 *)((u8 *)table + 0x25) * amount;
+        *(u8 *)(u32)base |= 2;
+    }
+}
 
 
 void func_841518D0(void *arg0, u8 arg1, u8 arg2) {
@@ -518,12 +532,43 @@ void func_84151B8C(s32 arg0, u8 arg1, u8 arg2) {
     *(u8 *)(u32)base |= 2;
 }
 
-void func_84151CD8(void *arg0, u8 arg1) { s32 base; base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)func_84154B64((1 - arg1) & 0xFF) + 0x19) & 8) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; *(u8 *)((u8 *)(u32)base) |= 2; } }
+void func_84151CD8(void *arg0, u8 arg1) {
+    s32 base;
+    base = (s32)(u32)arg0 + 4;
+    if ((*(u8 *)((u8 *)func_84154B64((1 - arg1) & 0xFF) + 0x19) & 8) == 0) {
+        *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
+        *(u8 *)((u8 *)(u32)base) |= 2;
+    }
+}
 
 extern void *func_8414A3A0(u8);
-void func_84151D3C(void *arg0, u8 arg1) { void *state; void *table; s32 base; u8 value; state = func_84154B30(arg1); base = (s32)(u32)arg0 + 4; if ((*(u8 *)((u8 *)state + 3) & 0x10) == 0) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; value = func_8414A2AC(); table = func_8414A3A0(arg1); *(u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34) += (*(u8 *)((u8 *)table + 0x28)) * value; *(u8 *)((u8 *)(u32)base) |= 2; } }
+void func_84151D3C(void *arg0, u8 arg1) {
+    void *state;
+    void *table;
+    s32 base;
+    u8 value;
+    state = func_84154B30(arg1);
+    base = (s32)(u32)arg0 + 4;
+    if ((*(u8 *)((u8 *)state + 3) & 0x10) == 0) {
+        *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
+        value = func_8414A2AC();
+        table = func_8414A3A0(arg1);
+        *(u32 *)((u8 *)(u32)base + (arg1 << 2) + 0x34) += (*(u8 *)((u8 *)table + 0x28)) * value;
+        *(u8 *)((u8 *)(u32)base) |= 2;
+    }
+}
 
-void func_84151DD4(void *arg0, u8 arg1) { void *state; s32 base; state = func_84154B64(arg1); base = (s32)(u32)arg0 + 4; if (((*(u8 *)((u8 *)state + 0x18) & 0x10) == 0) && (((s32)*(u16 *)((u8 *)state + 0x2A) >> 2) < (s32)*(u16 *)((u8 *)state + 0x28))) { *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF; *(u8 *)((u8 *)(u32)base) |= 2; } }
+void func_84151DD4(void *arg0, u8 arg1) {
+    void *state;
+    s32 base;
+    state = func_84154B64(arg1);
+    base = (s32)(u32)arg0 + 4;
+    if (((*(u8 *)((u8 *)state + 0x18) & 0x10) == 0) &&
+        (((s32) * (u16 *)((u8 *)state + 0x2A) >> 2) < (s32) * (u16 *)((u8 *)state + 0x28))) {
+        *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
+        *(u8 *)((u8 *)(u32)base) |= 2;
+    }
+}
 
 void BattlePlan_AddMimicBonus(u8 *plan, u8 side) {
     u8 *own;
@@ -714,28 +759,17 @@ void func_84152408(void *arg0, u8 arg1) {
 
 
 // Counts the side's entries that are active and have hp left.
-// K&R definition: `side` is a FAKE second parameter, written before it is
-// read, so the side pointer is allocated to $a1 as in the target.
-u8 func_841524B4(arg0, side)
-    u8 arg0;
-    B0Side841524B4 *side;
-{
+u8 func_841524B4(u8 arg0) {
     u8 count = 0;
     s32 i;
-    B0Ent841524B4 *ent;
     B0Ent841524B4 *e;
 
-    side = ((B0Side841524B4 **)D_841951F8)[arg0];
-    for (i = 0; i < side->count; i++) {
-        ent = side->ents;
-        e = ent;
-        e += i;
+    for (i = 0; i < ((B0Side841524B4 **)D_841951F8)[arg0]->count; i++) {
+        e = &((B0Side841524B4 **)D_841951F8)[arg0]->ents[i];
         if (e->hp > 0 && e->active) {
             count++;
         }
     }
-    // FAKE: dead store; keeps the entry pointer copied into $v0 as in the target.
-    e = ent;
     return count;
 }
 
@@ -751,8 +785,7 @@ void BattlePlan_AddHealBellBonus(u8 *plan, u8 side) {
         *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
         table = func_8414A3A0(side);
         amount = table[52] * func_8414A2AC();
-        // func_841524B4 has a K&R definition, so narrow the argument here.
-        ((u32 *)(u32)base)[(u32)side + 13] += amount * func_841524B4(side & 0xFF);
+        ((u32 *)(u32)base)[(u32)side + 13] += amount * func_841524B4(side);
     }
 }
 
@@ -895,7 +928,21 @@ void func_84152AC0(void *arg0, u8 arg1) {
 }
 
 extern void * func_8414A3A0(u8);
-void func_84152C34(void *arg0, u8 arg1) { s32 base; void *table; u32 *entry; u8 amount; base = (s32)(u32)arg0 + 4; if ((func_84154B30((0x1 - (u32)arg1) & 0xFF)[3] & 1) == 0) { *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF; amount = func_8414A2AC(); table = func_8414A3A0(arg1); entry = (u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34); *entry += *(u8 *)((u8 *)table + 0x38) * amount; *(u8 *)(u32)base |= 2; } }
+void func_84152C34(void *arg0, u8 arg1) {
+    s32 base;
+    void *table;
+    u32 *entry;
+    u8 amount;
+    base = (s32)(u32)arg0 + 4;
+    if ((func_84154B30((0x1 - (u32)arg1) & 0xFF)[3] & 1) == 0) {
+        *(u8 *)((u8 *)(u32)base + (u32)arg1 + 8) = 0xFF;
+        amount = func_8414A2AC();
+        table = func_8414A3A0(arg1);
+        entry = (u32 *)((u8 *)(u32)base + ((u32)arg1 << 2) + 0x34);
+        *entry += *(u8 *)((u8 *)table + 0x38) * amount;
+        *(u8 *)(u32)base |= 2;
+    }
+}
 
 s32 BattlePlan_HasOnlyNormalOrFightingMoves(u8 *state) {
     s32 i;
@@ -1110,7 +1157,21 @@ mark_plan:
 }
 
 u8 *func_84154B30(u8);
-u8 func_84153718(u8 arg0) { u8 *state; u8 result; state = func_84154B30(arg0); result = 0; if ((state[0x20] & 0x80) != 0) result = 1; if ((state[3] & 1) != 0) { result++; result &= 0xFF; } if (state[0x2B] > 0) result++; return result; }
+u8 func_84153718(u8 arg0) {
+    u8 *state;
+    u8 result;
+    state = func_84154B30(arg0);
+    result = 0;
+    if ((state[0x20] & 0x80) != 0)
+        result = 1;
+    if ((state[3] & 1) != 0) {
+        result++;
+        result &= 0xFF;
+    }
+    if (state[0x2B] > 0)
+        result++;
+    return result;
+}
 
 void BattlePlan_AddConditionCountBonus(u8 *state, u8 side) {
     s32 base;
@@ -1229,28 +1290,27 @@ void BattlePlan_AddPsychUpBonus(u8 *plan, u8 side) {
 }
 
 extern void * func_8414A3A0(u8);
-void func_84153D94(void *arg0, u8 arg1)
-{
-  s32 base;
-  void *table;
-  u8 *new_var;
-  volatile unsigned char amount;
-  base = ((s32) ((u32) arg0)) + 4;
-  if ((*((u8 *) (((u8 *) func_84154B64(arg1)) + 0x22))) == 0)
-  {
-    *((u8 *) ((((u8 *) ((u32) base)) + ((u32) arg1)) + 8)) = 0xFF;
-    amount = func_8414A2D0();
-    table = func_8414A3A0(arg1);
-    new_var = (u8 *) table;
-    *((u32 *) ((((u8 *) ((u32) base)) + (((u32) arg1) << 2)) + 0x34)) += (*((u8 *) (new_var + 0x3C))) * amount;
-    *((u8 *) ((u32) base)) |= 2;
-  }
+void func_84153D94(void *arg0, u8 arg1) {
+    u8 *base;
+    void *table;
+    u8 *entry;
+    u8 amount;
+
+    base = (u8 *)arg0 + 4;
+    if (func_84154B64(arg1)[0x22] == 0) {
+        base[arg1 + 8] = 0xFF;
+        amount = func_8414A2D0();
+        table = func_8414A3A0(arg1);
+        entry = table;
+        ((u32 *)(base + 0x34))[arg1] += entry[0x3C] * amount;
+        *base |= 2;
+    }
 }
 
 
 
 void func_84153E28(void *arg0, u8 arg1) {
-    s32 unused; // FAKE: unused; without it the byte locals move to 0x2e/0x2f.
+    s32 effect;
     u8 selected_move;
     u8 roll;
 
@@ -1259,302 +1319,301 @@ void func_84153E28(void *arg0, u8 arg1) {
     if (selected_move == 0)
         return;
     if (func_84154B24() == arg1) {
-        do {
-            switch (func_80062D20(selected_move)) {
-            case 1:
-            BattlePlan_ScoreSleep(arg0, arg1, 0xFF);
-                break;
-            case 33:
-            case 66:
-            BattlePlan_ScorePoison(arg0, arg1, selected_move, 0xFF);
-                break;
-            case 2:
-            case 77:
-            BattlePlan_ScorePoison(arg0, arg1, selected_move, roll);
-                break;
-            case 4:
-            case 108:
-            case 125:
-            BattlePlan_ScoreBurn(arg0, arg1, selected_move, roll);
-                break;
-            case 5:
-            BattlePlan_ScoreFreeze(arg0, arg1, selected_move, roll);
-                break;
-            case 67:
-            BattlePlan_ScoreParalysis(arg0, arg1, selected_move, 0xFF);
-                break;
-            case 6:
-            case 152:
-            BattlePlan_ScoreParalysis(arg0, arg1, selected_move, roll);
-                break;
-            case 10:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 0, 1);
-                break;
-            case 50:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 0, 2);
-                break;
-            case 139:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 0, 2);
-                break;
-            case 11:
-            case 145:
-            case 156:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 1, 1);
-                break;
-            case 51:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 1, 2);
-                break;
-            case 138:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 1, 2);
-                break;
-            case 12:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 2, 1);
-                break;
-            case 52:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 2, 2);
-                break;
-            case 13:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 3, 1);
-                break;
-            case 53:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 3, 2);
-                break;
-            case 14:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 4, 1);
-                break;
-            case 54:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 4, 2);
-                break;
-            case 15:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 5, 1);
-                break;
-            case 55:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 5, 2);
-                break;
-            case 16:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 6, 1);
-                break;
-            case 56:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 6, 2);
-                break;
-            case 140:
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 0, 1);
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 1, 1);
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 2, 1);
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 3, 1);
-            BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 4, 1);
-                break;
-            case 18:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 0, 1);
-                break;
-            case 58:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 0, 2);
-                break;
-            case 68:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 0, 1);
-                break;
-            case 19:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 1, 1);
-                break;
-            case 59:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 1, 2);
-                break;
-            case 69:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 1, 1);
-                break;
-            case 20:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 2, 1);
-                break;
-            case 60:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 2, 2);
-                break;
-            case 70:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 2, 1);
-                break;
-            case 21:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 3, 1);
-                break;
-            case 61:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 3, 2);
-                break;
-            case 71:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 3, 1);
-                break;
-            case 22:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 4, 1);
-                break;
-            case 62:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 4, 2);
-                break;
-            case 72:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 4, 1);
-                break;
-            case 23:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 5, 1);
-                break;
-            case 63:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 5, 2);
-                break;
-            case 73:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 5, 1);
-                break;
-            case 24:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 6, 1);
-                break;
-            case 64:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 6, 2);
-                break;
-            case 74:
-            BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 6, 1);
-                break;
-            case 25:
-            BattlePlan_ScoreHaze(arg0, arg1);
-                break;
-            case 27:
-            BattlePlan_AddRampageBonus(arg0, arg1);
-                break;
-            case 28:
-            func_8415132C(arg0, arg1);
-                break;
-            case 30:
-            BattlePlan_AddConversionBonus(arg0, arg1);
-                break;
-            case 141:
-            BattlePlan_AddFlinchBonus(arg0, arg1, 0xFF);
-                break;
-            case 31:
-            case 146:
-            BattlePlan_AddFlinchBonus(arg0, arg1, roll);
-                break;
-            case 32:
-            case 132:
-            case 133:
-            case 134:
-            func_8415178C(arg0, arg1, selected_move);
-                break;
-            case 35:
-            func_84151838(arg0, arg1);
-                break;
-            case 36:
-            func_841518D0(arg0, arg1, roll);
-                break;
-            case 42:
-            func_84151940(arg0, arg1);
-                break;
-            case 46:
-            func_84151A5C(arg0, arg1);
-                break;
-            case 47:
-            func_84151AF4(arg0, arg1);
-                break;
-            case 49:
-            func_84151B8C((s32)arg0, arg1, 0xFF);
-                break;
-            case 76:
-            func_84151B8C((s32)arg0, arg1, roll);
-                break;
-            case 57:
-            func_84151CD8(arg0, arg1);
-                break;
-            case 65:
-            func_84151D3C(arg0, arg1);
-                break;
-            case 79:
-            func_84151DD4(arg0, arg1);
-                break;
-            case 82:
-            BattlePlan_AddMimicBonus(arg0, arg1);
-                break;
-            case 83:
-            func_84151F20(arg0, arg1);
-                break;
-            case 84:
-            BattlePlan_AddLeechSeedBonus(arg0, arg1);
-                break;
-            case 86:
-            func_84152088(arg0, arg1);
-                break;
-            case 90:
-            func_84152140(arg0, arg1);
-                break;
-            case 93:
-            func_8415220C(arg0, arg1);
-                break;
-            case 94:
-            func_84152308(arg0, arg1);
-                break;
-            case 98:
-            func_841523BC(arg0, arg1);
-                break;
-            case 100:
-            func_84152408(arg0, arg1);
-                break;
-            case 102:
-            BattlePlan_AddHealBellBonus(arg0, arg1);
-                break;
-            case 105:
-            BattlePlan_AddStealableItemBonus(arg0, arg1);
-                break;
-            case 97:
-            func_841526CC(arg0, arg1);
-                break;
-            case 106:
-            func_84152764(arg0, arg1);
-                break;
-            case 107:
-            func_841528C4(arg0, arg1);
-                break;
-            case 109:
-            BattlePlan_ScoreCurse(arg0, arg1);
-                break;
-            case 111:
-            func_84152AC0(arg0, arg1);
-                break;
-            case 112:
-            func_84152C34(arg0, arg1);
-                break;
-            case 113:
-            BattlePlan_AddHitObstacleBonus(arg0, arg1);
-                break;
-            case 114:
-            BattlePlan_AddPerishSongBonus(arg0, arg1);
-                break;
-            case 115:
-            BattlePlan_AddSandstormBonus(arg0, arg1);
-                break;
-            case 116:
-            BattlePlan_ScoreEndure(arg0, arg1);
-                break;
-            case 118:
-            func_84153304(arg0, arg1, roll);
-                break;
-            case 120:
-            func_8415335C(arg0, arg1);
-                break;
-            case 124:
-            func_84153454(arg0, arg1);
-                break;
-            case 127:
-            BattlePlan_AddBatonPassBonus(arg0, arg1);
-                break;
-            case 129:
-            BattlePlan_AddConditionCountBonus(arg0, arg1);
-                break;
-            case 136:
-            BattlePlan_AddRainDanceBonus(arg0, arg1);
-                break;
-            case 137:
-            BattlePlan_AddSunnyDayBonus(arg0, arg1);
-                break;
-            case 142:
-            func_84153A64(arg0, arg1);
-                break;
-            case 143:
-            BattlePlan_AddPsychUpBonus(arg0, arg1);
-                break;
-            case 148:
-            func_84153D94(arg0, arg1);
-            }
-        } while (0);
+        effect = func_80062D20(selected_move);
+        switch (effect) {
+        case 1:
+        BattlePlan_ScoreSleep(arg0, arg1, 0xFF);
+            break;
+        case 33:
+        case 66:
+        BattlePlan_ScorePoison(arg0, arg1, selected_move, 0xFF);
+            break;
+        case 2:
+        case 77:
+        BattlePlan_ScorePoison(arg0, arg1, selected_move, roll);
+            break;
+        case 4:
+        case 108:
+        case 125:
+        BattlePlan_ScoreBurn(arg0, arg1, selected_move, roll);
+            break;
+        case 5:
+        BattlePlan_ScoreFreeze(arg0, arg1, selected_move, roll);
+            break;
+        case 67:
+        BattlePlan_ScoreParalysis(arg0, arg1, selected_move, 0xFF);
+            break;
+        case 6:
+        case 152:
+        BattlePlan_ScoreParalysis(arg0, arg1, selected_move, roll);
+            break;
+        case 10:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 0, 1);
+            break;
+        case 50:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 0, 2);
+            break;
+        case 139:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 0, 2);
+            break;
+        case 11:
+        case 145:
+        case 156:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 1, 1);
+            break;
+        case 51:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 1, 2);
+            break;
+        case 138:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 1, 2);
+            break;
+        case 12:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 2, 1);
+            break;
+        case 52:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 2, 2);
+            break;
+        case 13:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 3, 1);
+            break;
+        case 53:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 3, 2);
+            break;
+        case 14:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 4, 1);
+            break;
+        case 54:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 4, 2);
+            break;
+        case 15:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 5, 1);
+            break;
+        case 55:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 5, 2);
+            break;
+        case 16:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 6, 1);
+            break;
+        case 56:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, 0xFF, 6, 2);
+            break;
+        case 140:
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 0, 1);
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 1, 1);
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 2, 1);
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 3, 1);
+        BattlePlan_ScoreStatIncrease(arg0, arg1, selected_move, roll, 4, 1);
+            break;
+        case 18:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 0, 1);
+            break;
+        case 58:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 0, 2);
+            break;
+        case 68:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 0, 1);
+            break;
+        case 19:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 1, 1);
+            break;
+        case 59:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 1, 2);
+            break;
+        case 69:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 1, 1);
+            break;
+        case 20:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 2, 1);
+            break;
+        case 60:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 2, 2);
+            break;
+        case 70:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 2, 1);
+            break;
+        case 21:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 3, 1);
+            break;
+        case 61:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 3, 2);
+            break;
+        case 71:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 3, 1);
+            break;
+        case 22:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 4, 1);
+            break;
+        case 62:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 4, 2);
+            break;
+        case 72:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 4, 1);
+            break;
+        case 23:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 5, 1);
+            break;
+        case 63:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 5, 2);
+            break;
+        case 73:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 5, 1);
+            break;
+        case 24:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 6, 1);
+            break;
+        case 64:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, 0xFF, 6, 2);
+            break;
+        case 74:
+        BattlePlan_ScoreStatReduction(arg0, arg1, selected_move, roll, 6, 1);
+            break;
+        case 25:
+        BattlePlan_ScoreHaze(arg0, arg1);
+            break;
+        case 27:
+        BattlePlan_AddRampageBonus(arg0, arg1);
+            break;
+        case 28:
+        func_8415132C(arg0, arg1);
+            break;
+        case 30:
+        BattlePlan_AddConversionBonus(arg0, arg1);
+            break;
+        case 141:
+        BattlePlan_AddFlinchBonus(arg0, arg1, 0xFF);
+            break;
+        case 31:
+        case 146:
+        BattlePlan_AddFlinchBonus(arg0, arg1, roll);
+            break;
+        case 32:
+        case 132:
+        case 133:
+        case 134:
+        func_8415178C(arg0, arg1, selected_move);
+            break;
+        case 35:
+        func_84151838(arg0, arg1);
+            break;
+        case 36:
+        func_841518D0(arg0, arg1, roll);
+            break;
+        case 42:
+        func_84151940(arg0, arg1);
+            break;
+        case 46:
+        func_84151A5C(arg0, arg1);
+            break;
+        case 47:
+        func_84151AF4(arg0, arg1);
+            break;
+        case 49:
+        func_84151B8C((s32)arg0, arg1, 0xFF);
+            break;
+        case 76:
+        func_84151B8C((s32)arg0, arg1, roll);
+            break;
+        case 57:
+        func_84151CD8(arg0, arg1);
+            break;
+        case 65:
+        func_84151D3C(arg0, arg1);
+            break;
+        case 79:
+        func_84151DD4(arg0, arg1);
+            break;
+        case 82:
+        BattlePlan_AddMimicBonus(arg0, arg1);
+            break;
+        case 83:
+        func_84151F20(arg0, arg1);
+            break;
+        case 84:
+        BattlePlan_AddLeechSeedBonus(arg0, arg1);
+            break;
+        case 86:
+        func_84152088(arg0, arg1);
+            break;
+        case 90:
+        func_84152140(arg0, arg1);
+            break;
+        case 93:
+        func_8415220C(arg0, arg1);
+            break;
+        case 94:
+        func_84152308(arg0, arg1);
+            break;
+        case 98:
+        func_841523BC(arg0, arg1);
+            break;
+        case 100:
+        func_84152408(arg0, arg1);
+            break;
+        case 102:
+        BattlePlan_AddHealBellBonus(arg0, arg1);
+            break;
+        case 105:
+        BattlePlan_AddStealableItemBonus(arg0, arg1);
+            break;
+        case 97:
+        func_841526CC(arg0, arg1);
+            break;
+        case 106:
+        func_84152764(arg0, arg1);
+            break;
+        case 107:
+        func_841528C4(arg0, arg1);
+            break;
+        case 109:
+        BattlePlan_ScoreCurse(arg0, arg1);
+            break;
+        case 111:
+        func_84152AC0(arg0, arg1);
+            break;
+        case 112:
+        func_84152C34(arg0, arg1);
+            break;
+        case 113:
+        BattlePlan_AddHitObstacleBonus(arg0, arg1);
+            break;
+        case 114:
+        BattlePlan_AddPerishSongBonus(arg0, arg1);
+            break;
+        case 115:
+        BattlePlan_AddSandstormBonus(arg0, arg1);
+            break;
+        case 116:
+        BattlePlan_ScoreEndure(arg0, arg1);
+            break;
+        case 118:
+        func_84153304(arg0, arg1, roll);
+            break;
+        case 120:
+        func_8415335C(arg0, arg1);
+            break;
+        case 124:
+        func_84153454(arg0, arg1);
+            break;
+        case 127:
+        BattlePlan_AddBatonPassBonus(arg0, arg1);
+            break;
+        case 129:
+        BattlePlan_AddConditionCountBonus(arg0, arg1);
+            break;
+        case 136:
+        BattlePlan_AddRainDanceBonus(arg0, arg1);
+            break;
+        case 137:
+        BattlePlan_AddSunnyDayBonus(arg0, arg1);
+            break;
+        case 142:
+        func_84153A64(arg0, arg1);
+            break;
+        case 143:
+        BattlePlan_AddPsychUpBonus(arg0, arg1);
+            break;
+        case 148:
+        func_84153D94(arg0, arg1);
+        }
     }
 }

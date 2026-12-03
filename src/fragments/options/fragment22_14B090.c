@@ -19,7 +19,7 @@ s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    if (!(IO_READ(PI_STATUS_REG) & 3) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
         value = -64;
     }
     osSetIntMask(old_mask);
@@ -237,26 +237,27 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
 
 // The menu record lives in fragment 22's loaded data. It is defined here, with its
 // .bss pinned onto that address in datamig_bss.ld, so as1 folds the shared
-// `lui $at` of back-to-back field stores as retail does. The FAKE zero index z
-// keeps uopt from holding the record's address in a register.
+// `lui $at` of back-to-back field stores as retail does. Field stores go through
+// a pointer local so uopt does not hold the record's address in a register.
 static Fragment22Menu D_827034E0;
 extern Quad800548C4 *D_82703500;
 
 s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     s32 i;
     void *entry;
-    s32 z = 0; // FAKE: zero index, see the comment above
+    Fragment22Menu *zp = &D_827034E0;
+    s32 z = 0; // FAKE: zero index for the arg1 home store below
 
     _bzero(&D_827034E0, 0x2B4);
     if (func_8004C8C0(0xF7) != 0) {
-        (&D_827034E0)[z].state = 0;
-        (&D_827034E0)[z].unk_0a = -2;
-        (&D_827034E0)[z].flags |= 1;
-        (&D_827034E0)[z].unk_16 = 2;
-        (&D_827034E0)[z].unk_18 = &(&D_827034E0)[z].unk_04;
-        (&D_827034E0)[z].unk_1c = (&arg1)[z]; // FAKE: keeps arg1 in its stack home
-        (&D_827034E0)[z].settings = arg0;
-        (&D_827034E0)[z].settings_backup = *arg0;
+        zp->state = 0;
+        zp->unk_0a = -2;
+        zp->flags |= 1;
+        zp->unk_16 = 2;
+        zp->unk_18 = &zp->unk_04;
+        zp->unk_1c = (&arg1)[z]; // FAKE: keeps arg1 in its stack home
+        zp->settings = arg0;
+        zp->settings_backup = *arg0;
         entry = func_82700E38(D_82703514, 0x10);
         if (entry != 0) {
             func_8270103C(entry, 1, 0);
@@ -694,7 +695,7 @@ void func_827020F4(void *arg0)
 void func_8270216C(void *arg0) {
     void *sp34;
     void *sp20;
-    volatile s32 reserve[2];
+    s32 reserve[2];
     void *temp_v0;
 
     sp20 = (u8 *)arg0 + 0x34;
@@ -829,7 +830,7 @@ void func_82702528(void *arg0) {
     void *sp24;
     void *temp_a2;
     void *temp_v0;
-    volatile s32 reserve[2];
+    s32 reserve[2];
 
     temp_a2 = (u8 *)arg0 + 0x34;
     sp24 = temp_a2;
@@ -978,7 +979,7 @@ void func_82702A2C(void *arg0, s32 arg1) {
         s16 unk_02;
         void *data;
     } *panel;
-    volatile s32 reserve[4];
+    s32 reserve[4];
     extern struct IDs5 { s16 a, b, c, d, e; } D_827032D8;
     struct IDs5 sp38;
     u8 *sp34;
@@ -1018,7 +1019,7 @@ void func_82702BC8(arg0, arg1)
 void *arg0;
 s32 arg1;
 {
-    volatile s32 reserve[2];
+    s32 reserve[2];
     s32 sp2C;
     s32 sp28;
     u8 *sp24;
@@ -1045,7 +1046,7 @@ s32 arg1;
 
 extern struct IDs { s16 a, b, c; } D_827032E8;
 void func_82702CD8(arg0, arg1) void *arg0; s32 arg1; {
-    volatile s32 reserve[2];
+    s32 reserve[2];
     struct IDs sp30;
     s32 sp2C;
     u8 *sp28;

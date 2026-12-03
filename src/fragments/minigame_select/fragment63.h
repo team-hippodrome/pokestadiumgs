@@ -3,6 +3,7 @@
 
 #include "global.h"
 #include "color_adjustment.h"
+#include "72C30.h"
 
 typedef struct unk_func_87E00D54_Record {
     /* 0x000 */ u8 unk_000[0x6B8];
@@ -75,29 +76,25 @@ typedef struct {
 } F63_Record;
 
 typedef struct {
-    u8 pad[0x14];
-    s16 unk14;
-    u8 pad16[0x218C - 0x16];
-    s8 value218C;
-    s8 value218D;
-    s8 value218E;
-    u8 pad218F[0x2190 - 0x218F];
-    F63_Record records[4];
-} F63_OwnerData;
-
-typedef struct {
-    u8 pad[4];
-    s32 state;
-    s32 pad8;
-    s32 mode;
-    s32 submode;
-    u8 pad14[0x20 - 0x14];
-    F63_OwnerData *data;
-    u8 pad24[0x60 - 0x24];
-    u8 widget60[0x8C - 0x60];
-    u8 widget8C[0x628 - 0x8C];
-    u8 widget628[0x1998 - 0x628];
-    s32 selection;
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 state;
+    /* 0x08 */ s32 pad8;
+    /* 0x0C */ s32 mode;
+    /* 0x10 */ s32 submode;
+    /* 0x14 */ s32 unk_14;
+    /* 0x18 */ u8 pad_18[4];
+    /* 0x1C */ s32 unk_1C;
+    /* 0x20 */ unk_D_801291E0 *data;
+    /* 0x24 */ u8 widget24[0x60 - 0x24];
+    /* 0x60 */ u8 widget60[0x84 - 0x60];
+    /* 0x84 */ s8 *unk_84;
+    /* 0x88 */ u8 pad_88[4];
+    /* 0x8C */ u8 widget8C[0x628 - 0x8C];
+    /* 0x628 */ u8 widget628[0x644 - 0x628];
+    /* 0x644 */ u8 widget644[0x7B8 - 0x644];
+    /* 0x7B8 */ u32 unk_7B8;
+    /* 0x7BC */ u8 widget7BC[0x1998 - 0x7BC];
+    /* 0x1998 */ s32 selection;
 } F63_088E0_Owner;
 
 typedef struct D6BCNode {
@@ -360,17 +357,17 @@ void func_87E07F98(void *arg0);
 s32 func_87E0808C(void *arg0);
 void func_87E08168(void *arg0);
 void func_87E081A0(void *arg0);
-s32 func_87E0835C(void *arg0, s32 arg1);
+s32 func_87E0835C(F63_088E0_Owner *arg0, s32 arg1);
 s32 func_87E08564(s32 arg0);
 void func_87E087B0(void *arg0);
 void func_87E088E0(F63_088E0_Owner *p);
 void func_87E08B90(s32 arg0);
 void func_87E08CD8(s32 arg0);
-void func_87E08D70(void *arg0);
+void func_87E08D70(F63_088E0_Owner *arg0);
 void func_87E08EF0(void *arg0);
 void func_87E094C0(void *arg0);
 void func_87E09514(F63_088E0_Owner *arg0);
-void func_87E09654(u8 *arg0);
+void func_87E09654(F63_088E0_Owner *arg0);
 s32 func_87E09BDC(void *arg0, s32 arg1);
 void func_87E09C20(s32 arg0);
 void func_87E09F20(u8 *arg0);
@@ -576,12 +573,12 @@ void func_87E07CB0(void);
 s32 func_87E07DD0(s32 arg0);
 s32 func_87E07ED8(s32 arg0);
 void func_87E080F8(s32 arg0);
-void func_87E082E4(void *arg0, s32 arg1);
-void func_87E085CC(u8 *arg0, s32 arg1);
+void func_87E082E4(F63_088E0_Owner *arg0, s32 arg1);
+void func_87E085CC(F63_088E0_Owner *arg0, s32 arg1);
 void func_87E08810(s32 arg0);
 void func_87E08844(s32 arg0, s32 arg1);
 void func_87E08B14(s32 arg0);
-s32 func_87E08E8C(u8 *state, s32 port, u32 threshold);
+s32 func_87E08E8C(F63_088E0_Owner *state, s32 port, u32 threshold);
 void func_87E0A7A0(s32 arg0);
 void func_87E0A7C8(s32 arg0);
 void func_87E0A800(s32 arg0);

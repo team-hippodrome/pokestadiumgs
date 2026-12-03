@@ -104,11 +104,6 @@ extern void func_80024480(s32, s32);
 
 void func_80024E8C(s32 arg0) ;
 
-/* func_80024F20 is still GLOBAL_ASM, but its .s is hand-maintained (not the
- * splat-generated asm/us/nonmatchings/229E0/func_80024F20.s) so that it can
- * also carry 3 extra .late_rodata padding words ahead of jtbl_800A32C0. See
- * the comment in hand_asm/229E0/func_80024F20_manual.s for why. */
-
 extern void func_80018704(s32, f32);
 void func_800251F8(s32 arg0) ;
 
@@ -301,7 +296,6 @@ extern void Audio_PlayDefaultSound(u16);
 
 void func_80028014(void) ;
 
-extern u8 D_8011BE90;
 extern u16 D_800D2B44;
 extern s16 D_800D2BA8;
 extern u8 D_800D2B78;
@@ -851,7 +845,6 @@ extern OSThread D_80122B20;
 extern s32 D_80122A40;
 extern s32 D_80122B18;
 extern s32 D_8009486C;
-extern void __osSetFpcCsr(s32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
 extern OSMesg func_80004F34(u8 *);
