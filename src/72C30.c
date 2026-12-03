@@ -224,9 +224,6 @@ void func_800723FC(s32 arg0, s32 *arg1)
       if (out[0xF] == 9)
       {
       }
-      if (!out)
-      {
-      }
     }
     else
     {

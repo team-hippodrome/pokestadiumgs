@@ -63,7 +63,6 @@ s32 func_82E00020(s32 arg0, u8 *arg1) {
                 break;
             }
             *(s16 *)(arg1 + 8) = D_82E07620[*(u32 *)(arg1 + 0x20)] + ((D_82E07940[*(u32 *)(arg1 + 0x20)] * diff * denominator) / numerator) / 10;
-            do { } while (0);
             *(s16 *)(arg1 + 0xA) = D_82E077B0[*(u32 *)(arg1 + 0x20)] + ((D_82E07AD0[*(u32 *)(arg1 + 0x20)] * diff * denominator) / numerator) / 10;
             break;
         }
@@ -941,7 +940,6 @@ void func_82E030B0(void) {
                 if (D_82E07130 < fadeEnd) {
                     alpha = ((D_82E07130 - fadeStart) * 255) / (fadeEnd - fadeStart);
                 } else {
-                    if (0) {} // FAKE
                     D_82E05660[1] &= ~1;
                     alpha = 0xFF;
                 }
@@ -977,7 +975,6 @@ void func_82E030B0(void) {
             } else {
                 value = 0;
             }
-            if (value == 0) {} // FAKE
             D_82E05660[0x1D] = value;
 
             off = (s32)((f32)*(u16 *)((u8 *)&D_82E06138 + 0x20) * ((1.0f - D_80088E50[((u16)*(s16 *)(D_82E05660 + 0x20)) >> 4]) * 2.0f + 0.5f));

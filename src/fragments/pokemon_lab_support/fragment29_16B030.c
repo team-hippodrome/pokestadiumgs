@@ -24,8 +24,12 @@ void func_88004FF0(s32 archive) {
 }
 
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
+
+// n * func_80001FF0() / 60, rounded half away from zero.
+#define FRAMES(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
+
 void func_88005048(void) {
-    func_88000288(D_8800EF30, 0, 0xFF, 0x96, (s32)((f32)0 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)0 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)40 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)40 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)0 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)0 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)40 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)40 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+    func_88000288(D_8800EF30, 0, 0xFF, 0x96, FRAMES(0), FRAMES(40), FRAMES(0), FRAMES(40));
 }
 
 void func_8800528C(s32 mode) {

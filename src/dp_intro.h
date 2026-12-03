@@ -12,75 +12,61 @@ typedef struct FramebufferInfo {
     void *unk8;
 } FramebufferInfo;
 
-typedef struct ProvisionalContext {
-    u8 padding000[0x1C8];
-    s32 unk1C8;
 
-    u8 padding1CC[0x814];
-    FramebufferInfo *unk9E0;
-
-    u8 padding9E4[0x48];
-    s32 unkA2C;
-
-    u8 paddingA30[0x58];
-    s16 unkA88;
-    u8 unkA8A;
-    u8 unkA8B;
-    f32 unkA8C;
-
-    u8 unkA90;
-    u8 unkA91;
-    u8 unkA92;
-    u8 unkA93;
-    s32 unkA94;
-    s32 unkA98;
-    s32 unkA9C;
-
-    u8 unkAA0;
-    u8 unkAA1;
-    u8 unkAA2;
-    u8 paddingAA3;
-    s32 unkAA4;
-
-    u8 paddingAA8[4];
-    FramebufferInfo *unkAAC;
-
-    u8 unkAB0;
-    u8 unkAB1;
-    u8 unkAB2;
-    u8 unkAB3;
-
-    u8 paddingAB4[8];
-    s32 unkABC;
-} ProvisionalContext;
 
 typedef struct unk_func_80001FA8 {
-    u8 unk_00;
-    u8 unk_01;
-    u8 unk_02;
-    u8 unk_03;
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0C;
-} unk_func_80001FA8;
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s32 unk_08;
+    /* 0x0C */ FramebufferInfo *unk_0C;
+} unk_func_80001FA8; // size = 0x10
+
+// Stadium 1's SchedClient: the header of every thread registered with the scheduler.
+typedef struct S1_SchedClient {
+    /* 0x000 */ OSThread thread;
+    /* 0x1B0 */ OSMesg msgs[4];
+    /* 0x1C0 */ OSMesgQueue queue;
+    /* 0x1D8 */ struct S1_SchedClient *next;
+    /* 0x1DC */ s32 type;
+} S1_SchedClient; // size = 0x1E0
+
+// Thread 5's state (Stadium 1's UnkStruct80083CA0_2, with an f32 added at 0xA8C).
+typedef struct UnkStruct800AA9E0 {
+    /* 0x000 */ S1_SchedClient client;
+    /* 0x1E0 */ u8 stack[0x800]; // Thread5_CreateThread passes &unk_9E0 as the stack top.
+    /* 0x9E0 */ FramebufferInfo *unk_9E0;
+    /* 0x9E4 */ OSMesg unk_9E4;
+    /* 0x9E8 */ OSMesg unk_9E8;
+    /* 0x9EC */ OSMesgQueue unk_9EC;
+    /* 0xA04 */ OSMesgQueue unk_A04;
+    /* 0xA1C */ u8 unk_A1C[4];
+    /* 0xA20 */ S1_UnkStruct80001380 unk_A20;
+    /* 0xA88 */ s16 unk_A88;
+    /* 0xA8A */ u8 unk_A8A;
+    /* 0xA8B */ u8 unk_A8B;
+    /* 0xA8C */ f32 unk_A8C;
+    /* 0xA90 */ unk_func_80001FA8 unk_A90;
+    /* 0xAA0 */ unk_func_80001FA8 unk_AA0;
+    /* 0xAB0 */ unk_func_80001FA8 unk_AB0;
+} UnkStruct800AA9E0; // size = 0xAC0
+
+extern UnkStruct800AA9E0 D_800AA9E0;
 
 typedef struct unk_D_800CD020 {
     u8 pad_00[0xA38];
     s16 unk_A38;
 } unk_D_800CD020;
 
-typedef struct FourWords {
-    u32 word0;
-    u32 word4;
-    u32 word8;
-    u32 wordC;
-} FourWords;
+
 
 
 /* Function prototypes */
 void func_80001684(void *arg0, void *arg1, s32 arg2);
 void Vi_SelectMode(s8 arg0, s8 arg1);
-void func_8000177C(u8 *arg0);
+void func_8000177C(unk_func_80001FA8 *req);
 s32 func_800017F8(void);
 void DisplayWorker_DrainEvents(void);
 void func_80001CA8(void);

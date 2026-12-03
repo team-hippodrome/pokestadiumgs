@@ -186,7 +186,7 @@ void func_87F0EA40(Elem *arg0, u8 arg1)
         else
           if (D_87F113E4[(row * 3) + m] != (-1))
         {
-          records[m] = (void *) ((((u8 *) arg0) + (D_87F113E4[(row * 3) + m] * 0x5C)) + (0, 0x1B00)); // FAKE: diff score 20 without the comma; it flips the addu operand order.
+          records[m] = (void *) &((unk_func_87F0E660 *) arg0)[4].unk_000[D_87F113E4[(row * 3) + m]];
         }
         else
         {

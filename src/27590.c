@@ -1,6 +1,7 @@
 #include "229E0.h"
 #include "27590.h"
 #include "186C0.h"
+#include "audio_context.h"
 
 
 // Sounds per bank, summed by Audio_BuildAndDispatchSoundEvent.
@@ -557,12 +558,10 @@ void func_80028014(void) {
 }
 
 s32 func_8002806C(void) {
-    unk_D_8011BE90 *base;
     s32 result;
 
-    base = (unk_D_8011BE90 *)&D_8011BE90;
-    result = base->unk_3470 - 0x27;
-    if (((u32)base->unk_346C >> 31) == 0) {
+    result = gAudioContext.seqPlayerRecords[0].unk_04 - 0x27;
+    if (((F78Flags *)&gAudioContext.seqPlayerRecords[0])->enabled == 0) {
         return 0;
     }
     return result;

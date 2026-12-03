@@ -1,7 +1,6 @@
 #include "global.h"
 #include "fragment79.h"
 
-
 extern Strip400State_79 *D_84187498;
 void Strip400_Initialize(f32 x, f32 y, f32 z, f32 scale, u8 r, u8 g, u8 b, u8 er, u8 eg, u8 eb) {
     Strip400State_79 *state;
@@ -54,7 +53,6 @@ f32 func_8415BCD8(void) {
     tmp = (ptr->nodes[0].unk_0C * 2.0f) / (ptr->unk_14 + ptr->unk_18);
     return tmp;
 }
-
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 extern void func_8410971C(s32);
@@ -66,7 +64,7 @@ s32 Strip400_Update(s32 alternate_anchor) {
     f32 secondary_angle;
     f32 vertex_z;
     f32 y_delta;
-    Strip400Node_79 * node;
+    Strip400Node_79 *node;
     Strip400State_79 *state = D_84187498;
     f32 anchor_x;
     f32 anchor_y;
@@ -165,7 +163,6 @@ s32 Strip400_Update(s32 alternate_anchor) {
 
     return 0;
 }
-
 extern void *Gfx_AllocDisplayList(s32);
 Gfx *Strip400_Draw(Gfx *display_list) {
     s32 i;
@@ -207,7 +204,8 @@ Gfx *Strip400_Draw(Gfx *display_list) {
     }
     gSPDisplayList(display_list++, D_841874A0);
     gDPSetPrimColor(display_list++, 0, 0, state->color.r, state->color.g, state->color.b, 200);
-    gDPSetEnvColor(display_list++, state->environment_color.r, state->environment_color.g, state->environment_color.b, 0);
+    gDPSetEnvColor(display_list++, state->environment_color.r, state->environment_color.g, state->environment_color.b,
+                   0);
     vertex = state->vertices;
     for (i = 0; i < state->unk_28 - 1; i++) {
         gSPVertex(display_list++, vertex, 4, 0);
@@ -216,19 +214,34 @@ Gfx *Strip400_Draw(Gfx *display_list) {
     }
     return display_list;
 }
-
-extern u8 *D_84187530; extern s16 func_84169BA8(void);
+extern u8 *D_84187530;
+extern s16 func_84169BA8(void);
 void func_8415C530(void) {
-    s16 temp_v0; s32 i; s32 j; Radial20_79 *var_a2; Radial20Node_79 *var_v1;
-    temp_v0=func_84169BA8(); var_a2=(Radial20_79 *)(D_84187530+0x3C8);
-    for(i=0;i<10;i++) {
-        var_a2->unk_000=0; var_a2->unk_004=0; var_a2->unk_006=0; var_v1=&var_a2->unk_048[0];
-        for(j=0;j<20;j++,var_v1++) {
-            var_v1->unk_00=0.0f; var_v1->unk_04=0; var_v1->unk_08=1.0f; var_v1->unk_0C=0.0f;
-            var_v1->unk_10=0.0f; var_v1->unk_14=0.0f; var_v1->unk_18=0.0f; var_v1->unk_1C=0.0f;
-            var_v1->unk_20=0.0f; var_v1->unk_24=0.0f;
+    s16 temp_v0;
+    s32 i;
+    s32 j;
+    Radial20_79 *var_a2;
+    Radial20Node_79 *var_v1;
+    temp_v0 = func_84169BA8();
+    var_a2 = (Radial20_79 *)(D_84187530 + 0x3C8);
+    for (i = 0; i < 10; i++) {
+        var_a2->unk_000 = 0;
+        var_a2->unk_004 = 0;
+        var_a2->unk_006 = 0;
+        var_v1 = &var_a2->unk_048[0];
+        for (j = 0; j < 20; j++, var_v1++) {
+            var_v1->unk_00 = 0.0f;
+            var_v1->unk_04 = 0;
+            var_v1->unk_08 = 1.0f;
+            var_v1->unk_0C = 0.0f;
+            var_v1->unk_10 = 0.0f;
+            var_v1->unk_14 = 0.0f;
+            var_v1->unk_18 = 0.0f;
+            var_v1->unk_1C = 0.0f;
+            var_v1->unk_20 = 0.0f;
+            var_v1->unk_24 = 0.0f;
         }
-        var_a2->unk_002=temp_v0;
+        var_a2->unk_002 = temp_v0;
         var_a2++;
     }
 }
@@ -279,11 +292,8 @@ void Radial20_StartStraight(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 typ
         }
     }
 }
-
-void Radial20_StartYVelocityWave(
-    f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
-    s16 type, u8 r, u8 g, u8 b, u8 alpha, u8 er,
-    u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
+void Radial20_StartYVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
+                                 u8 er, u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
     s32 i;
@@ -342,11 +352,8 @@ void Radial20_StartYVelocityWave(
         }
     }
 }
-
-void Radial20_StartZVelocityWave(
-    f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
-    s16 type, u8 r, u8 g, u8 b, u8 alpha, u8 er,
-    u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
+void Radial20_StartZVelocityWave(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
+                                 u8 er, u8 eg, u8 eb, f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
     s32 i;
@@ -405,11 +412,8 @@ void Radial20_StartZVelocityWave(
         }
     }
 }
-
-void Radial20_StartPositionWaves(
-    f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz,
-    s16 type, u8 r, u8 g, u8 b, u8 alpha, f32 field_18,
-    f32 scale, f32 field_14, s16 duration) {
+void Radial20_StartPositionWaves(f32 x, f32 y, f32 z, f32 vx, f32 vy, f32 vz, s16 type, u8 r, u8 g, u8 b, u8 alpha,
+                                 f32 field_18, f32 scale, f32 field_14, s16 duration) {
     Fragment79RadialState *state;
     Fragment79RadialNode *node;
     s32 i;
@@ -450,8 +454,10 @@ void Radial20_StartPositionWaves(
                 node->scale = scale;
                 node->angle = 0.0f;
                 node->position = position;
-                node->position.y += 5.0 * __sinf((((seed1 + j) % period1) * 6.2831854820251465) / period1) * __sinf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
-                node->position.z += 5.0 * __cosf((((seed1 + j) % period1) * 6.2831854820251465) / period1) * __cosf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
+                node->position.y += 5.0 * __sinf((((seed1 + j) % period1) * 6.2831854820251465) / period1) *
+                                    __sinf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
+                node->position.z += 5.0 * __cosf((((seed1 + j) % period1) * 6.2831854820251465) / period1) *
+                                    __cosf((((seed2 + j) % (period2 + 20)) * 6.2831854820251465) / (period2 + 20));
                 node->velocity = velocity;
                 node->position.x += node->velocity.x * ((j * 0.5) - (s32)(j * 0.5));
                 node++;
@@ -562,7 +568,6 @@ void Radial20_UpdateNodes(Fragment79RadialState *state) {
         break;
     }
 }
-
 extern void func_84169DBC(s16);
 s32 func_8415DAE4(void) {
     s32 i;
@@ -582,13 +587,13 @@ s32 func_8415DAE4(void) {
             func_84169DBC(var_s0->resource);
         }
     }
-    if (var_s2 > 0) return 0;
+    if (var_s2 > 0)
+        return 0;
     return -1;
 }
-
 extern Gfx D_84187538[], D_841875C0[];
 extern u8 D_84187610[], D_84187614[], D_84187618[];
-extern void * Gfx_AllocDisplayList(s32);
+extern void *Gfx_AllocDisplayList(s32);
 Gfx *Radial20_Draw(Gfx *display_list) {
     s32 slot_index;
     s32 x;
@@ -596,7 +601,7 @@ Gfx *Radial20_Draw(Gfx *display_list) {
     s32 y;
     Fragment79RadialRenderState *state;
     Fragment79RadialNode *node;
-    Vtx* vertex;
+    Vtx *vertex;
     Vec3f offset;
 
     state = (Fragment79RadialRenderState *)(D_84187530 + 0x3C8);
@@ -606,87 +611,138 @@ Gfx *Radial20_Draw(Gfx *display_list) {
             node = &state->nodes[0];
 
             switch (state->type) {
-                case 0:
-                case 2:
-                    vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 40);
-                    state->vertices = vertex;
+            case 0:
+            case 2:
+                vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 40);
+                state->vertices = vertex;
 
-                    for (j = 0; j < 20; j++, vertex++) {
-                        Radial20_RotateVertexOffset(node->angle, &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f, 0.0f);
+                for (j = 0; j < 20; j++, vertex++) {
+                    Radial20_RotateVertexOffset(node->angle, &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f,
+                                                0.0f);
 
-                        vertex->v.ob[0] = node->position.x + offset.x;
-                        vertex->v.ob[1] = node->position.y + offset.y;
-                        vertex->v.ob[2] = node->position.z + offset.z;
-                        vertex->v.tc[0] = (j * 8) << 5;
-                        vertex->v.tc[1] = 0;
-                        vertex++;
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.tc[0] = (j * 8) << 5;
+                    vertex->v.tc[1] = 0;
+                    vertex++;
 
-                        if (node->ordinal <= 0.0) {
-                            Radial20_RotateVertexOffset(node->angle + 3.14159274101257324f, &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f,
-                                          0.0f);
-                        }
-
-                        vertex->v.ob[0] = node->position.x + offset.x;
-                        vertex->v.ob[1] = node->position.y + offset.y;
-                        vertex->v.ob[2] = node->position.z + offset.z;
-                        vertex->v.tc[0] = (j * 8) << 5;
-                        vertex->v.tc[1] = 0x200;
-                        node++;
+                    if (node->ordinal <= 0.0) {
+                        Radial20_RotateVertexOffset(node->angle + 3.14159274101257324f, &node->velocity.x, &offset.x,
+                                                    node->scale, 1.0f, 0.0f, 0.0f);
                     }
-                    break;
 
-                case 1:
-                    vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 60);
-                    state->vertices = vertex;
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.tc[0] = (j * 8) << 5;
+                    vertex->v.tc[1] = 0x200;
+                    node++;
+                }
+                break;
 
-                    for (j = 0; j < 20; j++, vertex++) {
-                        Radial20_RotateVertexOffset(node->angle, &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f, 0.0f);
+            case 1:
+                vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 60);
+                state->vertices = vertex;
 
-                        vertex->v.ob[0] = node->position.x + offset.x;
-                        vertex->v.ob[1] = node->position.y + offset.y;
-                        vertex->v.ob[2] = node->position.z + offset.z;
-                        vertex->v.cn[0] = 0xFF;
-                        vertex->v.cn[1] = 0x40;
-                        vertex->v.cn[2] = 0x40;
-                        vertex->v.cn[3] = node->alpha;
-                        vertex++;
+                for (j = 0; j < 20; j++, vertex++) {
+                    Radial20_RotateVertexOffset(node->angle, &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f,
+                                                0.0f);
 
-                        if (node->ordinal <= 0.0) {
-                            Radial20_RotateVertexOffset(node->angle + 2.09439516067504883, &node->velocity.x, &offset.x, node->scale, 1.0f,
-                                          0.0f, 0.0f);
-                        }
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.cn[0] = 0xFF;
+                    vertex->v.cn[1] = 0x40;
+                    vertex->v.cn[2] = 0x40;
+                    vertex->v.cn[3] = node->alpha;
+                    vertex++;
 
-                        vertex->v.ob[0] = node->position.x + offset.x;
-                        vertex->v.ob[1] = node->position.y + offset.y;
-                        vertex->v.ob[2] = node->position.z + offset.z;
-                        vertex->v.cn[0] = 0;
-                        vertex->v.cn[1] = 0xA0;
-                        vertex->v.cn[2] = 0xFF;
-                        vertex->v.cn[3] = node->alpha;
-                        vertex++;
-
-                        if (node->ordinal <= 0.0) {
-                            Radial20_RotateVertexOffset(node->angle + 2.09439516067504883 * 2, &node->velocity.x, &offset.x, node->scale, 1.0f,
-                                          0.0f, 0.0f);
-                        }
-
-                        vertex->v.ob[0] = node->position.x + offset.x;
-                        vertex->v.ob[1] = node->position.y + offset.y;
-                        vertex->v.ob[2] = node->position.z + offset.z;
-                        vertex->v.cn[0] = 0xFF;
-                        vertex->v.cn[1] = 0xFF;
-                        vertex->v.cn[2] = 0;
-                        vertex->v.cn[3] = node->alpha;
-                        node++;
+                    if (node->ordinal <= 0.0) {
+                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883, &node->velocity.x, &offset.x,
+                                                    node->scale, 1.0f, 0.0f, 0.0f);
                     }
-                    break;
 
-                case 3:
-                    vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 60);
-                    state->vertices = vertex;
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.cn[0] = 0;
+                    vertex->v.cn[1] = 0xA0;
+                    vertex->v.cn[2] = 0xFF;
+                    vertex->v.cn[3] = node->alpha;
+                    vertex++;
 
-                    for (j = 0; j < 20; j++, vertex++) {
-                        Radial20_RotateVertexOffset(node->angle, &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f, 0.0f);
+                    if (node->ordinal <= 0.0) {
+                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883 * 2, &node->velocity.x, &offset.x,
+                                                    node->scale, 1.0f, 0.0f, 0.0f);
+                    }
+
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.cn[0] = 0xFF;
+                    vertex->v.cn[1] = 0xFF;
+                    vertex->v.cn[2] = 0;
+                    vertex->v.cn[3] = node->alpha;
+                    node++;
+                }
+                break;
+
+            case 3:
+                vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 60);
+                state->vertices = vertex;
+
+                for (j = 0; j < 20; j++, vertex++) {
+                    Radial20_RotateVertexOffset(node->angle, &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f,
+                                                0.0f);
+
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.cn[0] = state->color.r;
+                    vertex->v.cn[1] = state->color.g;
+                    vertex->v.cn[2] = state->color.b;
+                    vertex->v.cn[3] = node->alpha;
+                    vertex++;
+
+                    if (node->ordinal <= 0.0) {
+                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883, &node->velocity.x, &offset.x,
+                                                    node->scale, 1.0f, 0.0f, 0.0f);
+                    }
+
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.cn[0] = state->color.r;
+                    vertex->v.cn[1] = state->color.g;
+                    vertex->v.cn[2] = state->color.b;
+                    vertex->v.cn[3] = node->alpha;
+                    vertex++;
+
+                    if (node->ordinal <= 0.0) {
+                        Radial20_RotateVertexOffset(node->angle + 2.09439516067504883 * 2, &node->velocity.x, &offset.x,
+                                                    node->scale, 1.0f, 0.0f, 0.0f);
+                    }
+
+                    vertex->v.ob[0] = node->position.x + offset.x;
+                    vertex->v.ob[1] = node->position.y + offset.y;
+                    vertex->v.ob[2] = node->position.z + offset.z;
+                    vertex->v.cn[0] = state->color.r;
+                    vertex->v.cn[1] = state->color.g;
+                    vertex->v.cn[2] = state->color.b;
+                    vertex->v.cn[3] = node->alpha;
+                    node++;
+                }
+                break;
+
+            case 4:
+                vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 20 * 6);
+                state->vertices = vertex;
+
+                for (j = 0; j < 20; j++, node++) {
+                    for (x = 0; x < 6; x++) {
+                        Radial20_RotateVertexOffset(node->angle + ((2.0 * x * 3.14159274101257324f) / 6.0),
+                                                    &node->velocity.x, &offset.x, node->scale, 1.0f, 0.0f, 0.0f);
 
                         vertex->v.ob[0] = node->position.x + offset.x;
                         vertex->v.ob[1] = node->position.y + offset.y;
@@ -694,218 +750,172 @@ Gfx *Radial20_Draw(Gfx *display_list) {
                         vertex->v.cn[0] = state->color.r;
                         vertex->v.cn[1] = state->color.g;
                         vertex->v.cn[2] = state->color.b;
-                        vertex->v.cn[3] = node->alpha;
+                        vertex->v.cn[3] = 0x64;
                         vertex++;
-
-                        if (node->ordinal <= 0.0) {
-                            Radial20_RotateVertexOffset(node->angle + 2.09439516067504883, &node->velocity.x, &offset.x, node->scale, 1.0f,
-                                          0.0f, 0.0f);
-                        }
-
-                        vertex->v.ob[0] = node->position.x + offset.x;
-                        vertex->v.ob[1] = node->position.y + offset.y;
-                        vertex->v.ob[2] = node->position.z + offset.z;
-                        vertex->v.cn[0] = state->color.r;
-                        vertex->v.cn[1] = state->color.g;
-                        vertex->v.cn[2] = state->color.b;
-                        vertex->v.cn[3] = node->alpha;
-                        vertex++;
-
-                        if (node->ordinal <= 0.0) {
-                            Radial20_RotateVertexOffset(node->angle + 2.09439516067504883 * 2, &node->velocity.x, &offset.x, node->scale, 1.0f,
-                                          0.0f, 0.0f);
-                        }
-
-                        vertex->v.ob[0] = node->position.x + offset.x;
-                        vertex->v.ob[1] = node->position.y + offset.y;
-                        vertex->v.ob[2] = node->position.z + offset.z;
-                        vertex->v.cn[0] = state->color.r;
-                        vertex->v.cn[1] = state->color.g;
-                        vertex->v.cn[2] = state->color.b;
-                        vertex->v.cn[3] = node->alpha;
-                        node++;
                     }
-                    break;
+                }
+                break;
 
-                case 4:
-                    vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 20 * 6);
-                    state->vertices = vertex;
+            case 5:
+                vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 20 * 3 * 3);
+                state->vertices = vertex;
 
-                    for (j = 0; j < 20; j++, node++) {
-                        for (x = 0; x < 6; x++) {
-                            Radial20_RotateVertexOffset(node->angle + ((2.0 * x * 3.14159274101257324f) / 6.0), &node->velocity.x, &offset.x,
-                                          node->scale, 1.0f, 0.0f, 0.0f);
+                for (j = 0; j < 20; j++, node++) {
+                    for (x = 0; x < 3; x++) {
+                        for (y = 0; y < 3; y++) {
+                            f32 vertex_x, vertex_y, vertex_z;
 
-                            vertex->v.ob[0] = node->position.x + offset.x;
-                            vertex->v.ob[1] = node->position.y + offset.y;
-                            vertex->v.ob[2] = node->position.z + offset.z;
-                            vertex->v.cn[0] = state->color.r;
-                            vertex->v.cn[1] = state->color.g;
-                            vertex->v.cn[2] = state->color.b;
-                            vertex->v.cn[3] = 0x64;
+                            Radial20_RotateVertexOffset(
+                                node->angle + ((6.2831854820251465f * y) / 12.0f) + ((6.2831854820251465f * x) / 3.0f),
+                                &node->velocity.x, &offset.x, D_8418761C[y] * node->scale, 1.0f, 0.0f, 0.0f);
+
+                            vertex_x = node->position.x + offset.x;
+                            vertex_y = node->position.y + offset.y;
+                            vertex_z = node->position.z + offset.z;
+
+                            vertex->v.ob[0] = vertex_x;
+                            vertex->v.ob[1] = vertex_y;
+                            vertex->v.ob[2] = vertex_z;
+
+                            if ((y == 0) && (((s32)guRandom() % 100) == 0)) {
+                                AuxiliaryEffect_Spawn(state->resource, vertex_x, vertex_y, vertex_z, 10, 0.75f);
+                            }
+
+                            vertex->v.cn[0] = ((D_84187610[x] * (0xFF - node->alpha)) + (node->alpha * 0xFF)) / 255;
+                            vertex->v.cn[1] = ((D_84187614[x] * (0xFF - node->alpha)) + (node->alpha * 0xFF)) / 255;
+                            vertex->v.cn[2] = ((D_84187618[x] * (0xFF - node->alpha)) + (node->alpha * 0xFF)) / 255;
+                            vertex->v.cn[3] = node->alpha;
                             vertex++;
                         }
                     }
-                    break;
+                }
+                break;
 
-                case 5:
-                    vertex = Gfx_AllocDisplayList(sizeof(Vtx) * 20 * 3 * 3);
-                    state->vertices = vertex;
-
-                    for (j = 0; j < 20; j++, node++) {
-                        for (x = 0; x < 3; x++) {
-                            for (y = 0; y < 3; y++) {
-                                f32 vertex_x, vertex_y, vertex_z;
-
-                                Radial20_RotateVertexOffset(node->angle + ((6.2831854820251465f * y) / 12.0f) + ((6.2831854820251465f * x) / 3.0f),
-                                              &node->velocity.x, &offset.x, D_8418761C[y] * node->scale, 1.0f, 0.0f, 0.0f);
-
-                                vertex_x = node->position.x + offset.x;
-                                vertex_y = node->position.y + offset.y;
-                                vertex_z = node->position.z + offset.z;
-
-                                vertex->v.ob[0] = vertex_x;
-                                vertex->v.ob[1] = vertex_y;
-                                vertex->v.ob[2] = vertex_z;
-
-                                if ((y == 0) && (((s32)guRandom() % 100) == 0)) {
-                                    AuxiliaryEffect_Spawn(state->resource, vertex_x, vertex_y, vertex_z, 10, 0.75f);
-                                }
-
-                                vertex->v.cn[0] = ((D_84187610[x] * (0xFF - node->alpha)) + (node->alpha * 0xFF)) / 255;
-                                vertex->v.cn[1] = ((D_84187614[x] * (0xFF - node->alpha)) + (node->alpha * 0xFF)) / 255;
-                                vertex->v.cn[2] = ((D_84187618[x] * (0xFF - node->alpha)) + (node->alpha * 0xFF)) / 255;
-                                vertex->v.cn[3] = node->alpha;
-                                vertex++;
-                            }
-                        }
-                    }
-                    break;
-
-                default:
-                    break;
+            default:
+                break;
             }
 
             vertex = state->vertices;
             for (x = 0; x < 19; x++) {
                 switch (state->type) {
-                    case 0:
-                    case 2:
-                        gSPDisplayList(display_list++, D_84187538);
-                        gDPSetPrimColor(display_list++, 0, 0, state->color.r, state->color.g, state->color.b,
-                                        state->color.a);
-                        gDPSetEnvColor(display_list++, state->environment_color.r, state->environment_color.g, state->environment_color.b, 0);
-                        gSPVertex(display_list++, vertex, 4, 0);
-                        gSP2Triangles(display_list++, 0, 2, 1, 0, 2, 3, 1, 0);
-                        vertex += 2;
-                        break;
+                case 0:
+                case 2:
+                    gSPDisplayList(display_list++, D_84187538);
+                    gDPSetPrimColor(display_list++, 0, 0, state->color.r, state->color.g, state->color.b,
+                                    state->color.a);
+                    gDPSetEnvColor(display_list++, state->environment_color.r, state->environment_color.g,
+                                   state->environment_color.b, 0);
+                    gSPVertex(display_list++, vertex, 4, 0);
+                    gSP2Triangles(display_list++, 0, 2, 1, 0, 2, 3, 1, 0);
+                    vertex += 2;
+                    break;
 
-                    case 1:
-                    case 3:
-                    default:
-                        gSPDisplayList(display_list++, D_841875C0);
-                        gSPClearGeometryMode(display_list++, G_CULL_BOTH);
-                        gSPSetGeometryMode(display_list++, G_CULL_FRONT);
-                        gSPVertex(display_list++, vertex, 6, 0);
-                        gSP2Triangles(display_list++, 0, 3, 1, 0, 3, 4, 1, 0);
-                        gSP2Triangles(display_list++, 1, 4, 2, 0, 4, 5, 2, 0);
-                        gSP2Triangles(display_list++, 2, 5, 0, 0, 5, 3, 0, 0);
-                        vertex += 3;
-                        break;
+                case 1:
+                case 3:
+                default:
+                    gSPDisplayList(display_list++, D_841875C0);
+                    gSPClearGeometryMode(display_list++, G_CULL_BOTH);
+                    gSPSetGeometryMode(display_list++, G_CULL_FRONT);
+                    gSPVertex(display_list++, vertex, 6, 0);
+                    gSP2Triangles(display_list++, 0, 3, 1, 0, 3, 4, 1, 0);
+                    gSP2Triangles(display_list++, 1, 4, 2, 0, 4, 5, 2, 0);
+                    gSP2Triangles(display_list++, 2, 5, 0, 0, 5, 3, 0, 0);
+                    vertex += 3;
+                    break;
 
-                    case 4:
-                        gSPDisplayList(display_list++, D_841875C0);
-                        gSPClearGeometryMode(display_list++, G_CULL_BOTH);
-                        gSPSetGeometryMode(display_list++, G_CULL_FRONT);
-                        gSPVertex(display_list++, vertex, 12, 0);
+                case 4:
+                    gSPDisplayList(display_list++, D_841875C0);
+                    gSPClearGeometryMode(display_list++, G_CULL_BOTH);
+                    gSPSetGeometryMode(display_list++, G_CULL_FRONT);
+                    gSPVertex(display_list++, vertex, 12, 0);
 
-                        for (j = 0; j < 5; j++) {
-                            gSP2Triangles(display_list++, j + 0, j + 6, j + 1, 0, j + 1, j + 6, j + 7, 0);
-                        }
+                    for (j = 0; j < 5; j++) {
+                        gSP2Triangles(display_list++, j + 0, j + 6, j + 1, 0, j + 1, j + 6, j + 7, 0);
+                    }
 
-                        gSP2Triangles(display_list++, 5, 11, 0, 0, 0, 11, 6, 0);
-                        vertex += 6;
-                        break;
+                    gSP2Triangles(display_list++, 5, 11, 0, 0, 0, 11, 6, 0);
+                    vertex += 6;
+                    break;
 
-                    case 5:
-                        gSPDisplayList(display_list++, D_841875C0);
-                        gSPClearGeometryMode(display_list++, G_CULL_BOTH);
-                        gSPSetGeometryMode(display_list++, G_CULL_FRONT);
-                        gSPVertex(display_list++, vertex, 18, 0);
+                case 5:
+                    gSPDisplayList(display_list++, D_841875C0);
+                    gSPClearGeometryMode(display_list++, G_CULL_BOTH);
+                    gSPSetGeometryMode(display_list++, G_CULL_FRONT);
+                    gSPVertex(display_list++, vertex, 18, 0);
 
-                        for (j = 0; j < 3; j++) {
-                            u8 idx = j * 3;
-                            gSP2Triangles(display_list++, idx + 0, idx + 9, idx + 1, 0, idx + 1, idx + 9, idx + 10, 0);
-                            gSP2Triangles(display_list++, idx + 1, idx + 10, idx + 2, 0, idx + 2, idx + 10, idx + 11, 0);
-                            gSP2Triangles(display_list++, idx + 2, idx + 11, idx + 0, 0, idx + 0, idx + 11, idx + 9, 0);
-                        }
+                    for (j = 0; j < 3; j++) {
+                        u8 idx = j * 3;
+                        gSP2Triangles(display_list++, idx + 0, idx + 9, idx + 1, 0, idx + 1, idx + 9, idx + 10, 0);
+                        gSP2Triangles(display_list++, idx + 1, idx + 10, idx + 2, 0, idx + 2, idx + 10, idx + 11, 0);
+                        gSP2Triangles(display_list++, idx + 2, idx + 11, idx + 0, 0, idx + 0, idx + 11, idx + 9, 0);
+                    }
 
-                        vertex += 9;
-                        break;
+                    vertex += 9;
+                    break;
                 }
             }
 
             vertex = state->vertices;
             for (x = 0; x < 19; x++) {
                 switch (state->type) {
-                    case 0:
-                    case 2:
-                        break;
+                case 0:
+                case 2:
+                    break;
 
-                    default:
-                    case 1:
-                    case 3:
-                        gSPDisplayList(display_list++, D_841875C0);
-                        gSPClearGeometryMode(display_list++, G_CULL_BOTH);
-                        gSPSetGeometryMode(display_list++, G_CULL_BACK);
-                        gSPVertex(display_list++, vertex, 6, 0);
-                        gSP2Triangles(display_list++, 0, 3, 1, 0, 3, 4, 1, 0);
-                        gSP2Triangles(display_list++, 1, 4, 2, 0, 4, 5, 2, 0);
-                        gSP2Triangles(display_list++, 2, 5, 0, 0, 5, 3, 0, 0);
-                        vertex += 3;
-                        break;
+                default:
+                case 1:
+                case 3:
+                    gSPDisplayList(display_list++, D_841875C0);
+                    gSPClearGeometryMode(display_list++, G_CULL_BOTH);
+                    gSPSetGeometryMode(display_list++, G_CULL_BACK);
+                    gSPVertex(display_list++, vertex, 6, 0);
+                    gSP2Triangles(display_list++, 0, 3, 1, 0, 3, 4, 1, 0);
+                    gSP2Triangles(display_list++, 1, 4, 2, 0, 4, 5, 2, 0);
+                    gSP2Triangles(display_list++, 2, 5, 0, 0, 5, 3, 0, 0);
+                    vertex += 3;
+                    break;
 
-                    case 4:
-                        gSPDisplayList(display_list++, D_841875C0);
-                        gSPClearGeometryMode(display_list++, G_CULL_BOTH);
-                        gSPSetGeometryMode(display_list++, G_CULL_BACK);
-                        gSPVertex(display_list++, vertex, 12, 0);
+                case 4:
+                    gSPDisplayList(display_list++, D_841875C0);
+                    gSPClearGeometryMode(display_list++, G_CULL_BOTH);
+                    gSPSetGeometryMode(display_list++, G_CULL_BACK);
+                    gSPVertex(display_list++, vertex, 12, 0);
 
-                        for (j = 0; j < 5; j++) {
-                            gSP2Triangles(display_list++, j + 0, j + 6, j + 1, 0, j + 1, j + 6, j + 7, 0);
-                        }
+                    for (j = 0; j < 5; j++) {
+                        gSP2Triangles(display_list++, j + 0, j + 6, j + 1, 0, j + 1, j + 6, j + 7, 0);
+                    }
 
-                        gSP2Triangles(display_list++, 5, 11, 0, 0, 0, 11, 6, 0);
-                        vertex += 6;
-                        break;
+                    gSP2Triangles(display_list++, 5, 11, 0, 0, 0, 11, 6, 0);
+                    vertex += 6;
+                    break;
 
-                    case 5:
-                        gSPDisplayList(display_list++, D_841875C0);
-                        gSPClearGeometryMode(display_list++, G_CULL_BOTH);
-                        gSPSetGeometryMode(display_list++, G_CULL_BACK);
-                        gSPVertex(display_list++, vertex, 18, 0);
+                case 5:
+                    gSPDisplayList(display_list++, D_841875C0);
+                    gSPClearGeometryMode(display_list++, G_CULL_BOTH);
+                    gSPSetGeometryMode(display_list++, G_CULL_BACK);
+                    gSPVertex(display_list++, vertex, 18, 0);
 
-                        for (j = 0; j < 3; j++) {
-                            u8 idx = j * 3;
-                            gSP2Triangles(display_list++, idx + 0, idx + 9, idx + 1, 0, idx + 1, idx + 9, idx + 10, 0);
-                            gSP2Triangles(display_list++, idx + 1, idx + 10, idx + 2, 0, idx + 2, idx + 10, idx + 11, 0);
-                            gSP2Triangles(display_list++, idx + 2, idx + 11, idx + 0, 0, idx + 0, idx + 11, idx + 9, 0);
-                        }
+                    for (j = 0; j < 3; j++) {
+                        u8 idx = j * 3;
+                        gSP2Triangles(display_list++, idx + 0, idx + 9, idx + 1, 0, idx + 1, idx + 9, idx + 10, 0);
+                        gSP2Triangles(display_list++, idx + 1, idx + 10, idx + 2, 0, idx + 2, idx + 10, idx + 11, 0);
+                        gSP2Triangles(display_list++, idx + 2, idx + 11, idx + 0, 0, idx + 0, idx + 11, idx + 9, 0);
+                    }
 
-                        vertex += 9;
-                        break;
+                    vertex += 9;
+                    break;
                 }
             }
 
             vertex = state->vertices;
             switch (state->type) {
-                case 5:
-                    gSPDisplayList(display_list++, D_841875C0);
-                    gSPClearGeometryMode(display_list++, G_CULL_BOTH);
-                    gSPVertex(display_list++, vertex, 9, 0);
-                    gSP2Triangles(display_list++, 2, 1, 0, 0, 5, 4, 3, 0);
-                    gSP1Triangle(display_list++, 8, 7, 6, 0);
-                    break;
+            case 5:
+                gSPDisplayList(display_list++, D_841875C0);
+                gSPClearGeometryMode(display_list++, G_CULL_BOTH);
+                gSPVertex(display_list++, vertex, 9, 0);
+                gSP2Triangles(display_list++, 2, 1, 0, 0, 5, 4, 3, 0);
+                gSP1Triangle(display_list++, 8, 7, 6, 0);
+                break;
             }
             display_list = AuxiliaryEffect_Draw(state->resource, display_list);
         }

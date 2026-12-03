@@ -61,25 +61,17 @@ void func_888002DC(void) {
     main_pool_pop_state(0x504D494E);
 }
 
-s32 func_8880030C(void)
-{
-  u16 flags;
-  s32 result = 0;
-  if (((D_80087200->buttonsPressed) & 1) != 0)
-  {
-    result = 1;
-  }
-  else
-    if (((D_80087200->buttonsPressed) & 4) != 0)
-  {
-    result = 2;
-  }
-  else
-    if (((D_80087200->buttonsPressed) & 2) != 0)
-  {
-    result = 3;
-  }
-  return result;
+s32 func_8880030C(void) {
+    s32 result = 0;
+
+    if (D_80087200->buttonsPressed & 1) {
+        result = 1;
+    } else if (D_80087200->buttonsPressed & 4) {
+        result = 2;
+    } else if (D_80087200->buttonsPressed & 2) {
+        result = 3;
+    }
+    return result;
 }
 
 void func_88800354(void)

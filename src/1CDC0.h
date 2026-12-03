@@ -222,7 +222,6 @@ typedef struct SequenceLayer {
     /* 0x80 */ AudioListItem listItem;
 } SequenceLayer; // size = 0x90
 
-typedef struct { u8 pad0[0x2BE8]; s16 upf; u8 pad2BEA[0x1A]; f32 f2C04; u8 pad2C08[0x24]; s16 tempoExt; } L340Ctx;
 
 typedef struct { struct { u32 pad0; u32 pad4; struct { u32 pad0; u32 sampleEnd; } *loop; } *sample; f32 tuning; } L340Tuned;
 
@@ -265,11 +264,6 @@ typedef struct {
     /* 0x03 */ u8 unk_03;
     /* 0x04 */ u8 *unk_04;
 } unk_func_8001DEB0;
-
-typedef struct {
-    /* 0x0000 */ u8 pad_0000[0x3B4C];
-    /* 0x3B4C */ SequenceLayer unk_3B4C[64];
-} unk_D_8011BE90;
 
 /* Function prototypes */
 s32 func_8001C1C0(u8 **arg0, u8 arg1);

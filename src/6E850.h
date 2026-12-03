@@ -210,7 +210,7 @@ void func_8006EB14_padding(void);
 f32 func_8006EF04(f32 *arg0, f32 *arg1);
 void func_8006F23C(void *arg0);
 void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2);
-void Model_OffsetVertexHeightsByClass(u8 *arg0, u8 *arg1, f32 arg2);
+void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 yOffset);
 void func_8006F9B0(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices);
 s16 ModelRenderer_GetObjectType(void);
 void func_8007087C(void);

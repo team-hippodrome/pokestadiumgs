@@ -437,9 +437,6 @@ s32 func_81403938(s32 arg0)
     s8 **slot;
     s32 j;
     s32 slotOffset;
-    if (!scan)
-    {
-    }
     j = 0xC60;
     do
     {
@@ -1861,14 +1858,7 @@ void func_81406AAC(void *arg0, void *arg1)
     ((F81406AACTailView *) (((u8 *) arg0) + 0x18000))->active[1] = 0;
     ((F81406AACTailView *) (((u8 *) arg0) + 0x18000))->active[2] = 0;
   }
-      // FAKE: empty test before the finished store. It moves the 4-constant of
-      // the spare search from $s3 to $s2; without it the score is 130.
-      if (spare == 0) {}
   ((F81406AACStoreView *) arg0)->finished = 0;
-      // FAKE: empty test of the per-side cursor. It pins `row` to $s4 for both
-      // loops, which is where the target keeps it in the per-side arm; without it
-      // the score is 145.
-      if (row) {}
       // FAKE: empty test of the per-side tail pointer. With the private refill
       // cursor it restores tail=$s5 so `row` keeps $s4; without it row and tail
       // are swapped ($s5/$s4) and seven per-side rows differ.

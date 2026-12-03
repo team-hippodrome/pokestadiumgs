@@ -393,7 +393,7 @@ void func_87F029B8(s32 arg0, u8 arg1);
 void func_87F02CB0(s32 arg0, s32 arg1);
 void * func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6);
 void func_87F0339C(s32 arg0, void *arg1);
-void func_87F034CC(void);
+void func_87F034CC(void *arg0);
 void func_87F03700(s32 arg0, s32 arg1);
 s32 func_87F03730(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 void func_87F039F0(s32 arg0, s32 arg1);

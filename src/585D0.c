@@ -485,7 +485,7 @@ void func_80058D98_padding2(void) {}
 s32 func_80058DE4(s32 arg0)
 {
     struct Local { u8 *p; } data; // FAKE: the struct copy keeps the pointer in a stack slot that each use reloads
-    volatile s64 padding; // FAKE: pads the frame; never accessed
+    s64 padding; // FAKE: pads the frame; never accessed
 
     data = *(struct Local *)&((GbSavePortView *)D_80128570)[arg0].save_data;
     GbSave_ComputeChecksum(data.p + 0x18, data.p + 0xFA3);
@@ -496,7 +496,7 @@ s32 func_80058DE4(s32 arg0)
 s32 func_80058E60(s32 arg0) {
     struct Local { u8 *p; } data; // FAKE: the struct copy keeps the pointer in a stack slot that each use reloads
     s32 result;
-    volatile s64 padding; // FAKE: grows the frame from 0x28 to 0x30 bytes; never accessed
+    s64 padding; // FAKE: grows the frame from 0x28 to 0x30 bytes; never accessed
 
     data = *(struct Local *)&((GbSavePortView *)D_80128570)[arg0].save_data;
     GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xD68, data.p + 0xD69);
@@ -509,7 +509,7 @@ s32 func_80058E60(s32 arg0) {
 s32 func_80058F18(s32 arg0) {
     struct Local { u8 *p; } data; // FAKE: the struct copy keeps the pointer in a stack slot that each use reloads
     s32 result;
-    volatile s64 padding; // FAKE: pads the frame; never accessed
+    s64 padding; // FAKE: pads the frame; never accessed
 
     data = *(struct Local *)&((GbSavePortView *)D_80128570)[arg0].save_data;
     GbSave_ComputeChecksumRange(data.p + 9, data.p + 0xB82, data.p + 0xD0D);

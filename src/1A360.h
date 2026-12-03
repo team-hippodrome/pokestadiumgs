@@ -314,19 +314,6 @@ typedef struct unk_func_8001A308_font {
     /* 0x10 */ u8 *unk_10;
 } unk_func_8001A308_font; // size = 0x14
 
-typedef struct unk_D_8011BE90_1A360 {
-    /* 0x0000 */ u8 pad_0000[0x2BD8];
-    /* 0x2BD8 */ unk_func_8001A308_font *unk_2BD8;
-    /* 0x2BDC */ u8 pad_2BDC[0x18];
-    /* 0x2BF4 */ f32 unk_2BF4;
-    /* 0x2BF8 */ f32 unk_2BF8;
-    /* 0x2BFC */ u8 pad_2BFC[0x2C];
-    /* 0x2C28 */ u32 unk_2C28;
-    /* 0x2C2C */ u8 pad_2C2C[0xE4];
-    /* 0x2D10 */ s32 unk_2D10;
-    /* 0x2D14 */ u8 pad_2D14[0x754];
-    /* 0x3468 */ unk_func_80019DE4_note *unk_3468;
-} unk_D_8011BE90_1A360;
 
 
 /* Function prototypes */

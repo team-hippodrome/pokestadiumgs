@@ -258,9 +258,6 @@ void func_8F4001CC(void)
       func_8004BF3C(D_8F4020E4, D_8F4020C2, vec);
       return;
     }
-      if ((!D_8F4020E8) && (!D_8F4020E8))
-    {
-    }
       func_8004B7E0(D_8F4020C2, vec);
       if ((*((u16 *) (((u8 *) D_80087200) + 6))) & 0x200)
     {

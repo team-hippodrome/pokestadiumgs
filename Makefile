@@ -137,10 +137,7 @@ $(error Unable to find $(MIPS_BINUTILS_PREFIX)ld. Please install or build MIPS b
 endif
 
 
-# Some matching functions opt into a small post-compile transform that
-# reproduces an IDO linker/assembler artifact. The wrapper delegates to the
-# real compiler and leaves all non-opted-in sources unchanged.
-CC              := $(shell pwd)/tools/coalesce_cc.py
+CC              := $(shell pwd)/tools/ido/$(DETECTED_OS)/7.1/cc
 CC_OLD          := $(shell pwd)/tools/ido/$(DETECTED_OS)/5.3/cc
 
 AS              := $(MIPS_BINUTILS_PREFIX)as

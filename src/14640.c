@@ -18,7 +18,6 @@ s32 func_80013A40(u32 devAddr, u8 *ramAddr, u32 size, s32 medium) {
     //!bug: no return value on success
 }
 
-extern u8 D_8011BE90[];
 void func_80013A8C(void) {
     static const char buffer_name[8] = {66, 85, 70, 70, 69, 82, 0, 0};
     static const char error_message[36] = {84, 89, 80, 69, 32, 37, 100, 58, 73, 68, 32, 37, 100, 32, 105, 115, 32, 110, 111, 116, 32, 69, 120, 116, 101, 114, 110, 97, 108, 32, 77, 97, 112, 46, 10, 0};
@@ -44,41 +43,41 @@ void func_80013A8C(void) {
 void func_80013B54(void) {
     u32 i;
 
-    for (i = 0; i < ((AudioContext *)D_8011BE90)->sampleDmaListSize1; i++) {
+    for (i = 0; i < gAudioContext.sampleDmaListSize1; i++) {
         u8 *dma = (u8 *)(i * 0x10);
 
         // FAKE: adding the base second orders the addu as the target does; the one-line
         // pointer sum leaves 2 instructions different.
-        dma += (u32)((AudioContext *)D_8011BE90)->sampleDmas;
+        dma += (u32)gAudioContext.sampleDmas;
 
         if (((SampleDma *)dma)->ttl != 0) {
             ((SampleDma *)dma)->ttl--;
             if (((SampleDma *)dma)->ttl == 0) {
-                ((SampleDma *)dma)->reuseIndex = ((AudioContext *)D_8011BE90)->sampleDmaReuseQueue1WrPos;
-                ((AudioContext *)D_8011BE90)->sampleDmaReuseQueue1[((AudioContext *)D_8011BE90)->sampleDmaReuseQueue1WrPos] = i;
-                ((AudioContext *)D_8011BE90)->sampleDmaReuseQueue1WrPos++;
+                ((SampleDma *)dma)->reuseIndex = gAudioContext.sampleDmaReuseQueue1WrPos;
+                gAudioContext.sampleDmaReuseQueue1[gAudioContext.sampleDmaReuseQueue1WrPos] = i;
+                gAudioContext.sampleDmaReuseQueue1WrPos++;
             }
         }
     }
 
-    for (i = ((AudioContext *)D_8011BE90)->sampleDmaListSize1; i < ((AudioContext *)D_8011BE90)->sampleDmaCount; i++) {
+    for (i = gAudioContext.sampleDmaListSize1; i < gAudioContext.sampleDmaCount; i++) {
         u8 *dma = (u8 *)(i * 0x10);
 
         // FAKE: adding the base second orders the addu as the target does; the one-line
         // pointer sum leaves 2 instructions different.
-        dma += (u32)((AudioContext *)D_8011BE90)->sampleDmas;
+        dma += (u32)gAudioContext.sampleDmas;
 
         if (((SampleDma *)dma)->ttl != 0) {
             ((SampleDma *)dma)->ttl--;
             if (((SampleDma *)dma)->ttl == 0) {
-                ((SampleDma *)dma)->reuseIndex = ((AudioContext *)D_8011BE90)->sampleDmaReuseQueue2WrPos;
-                ((AudioContext *)D_8011BE90)->sampleDmaReuseQueue2[((AudioContext *)D_8011BE90)->sampleDmaReuseQueue2WrPos] = i;
-                ((AudioContext *)D_8011BE90)->sampleDmaReuseQueue2WrPos++;
+                ((SampleDma *)dma)->reuseIndex = gAudioContext.sampleDmaReuseQueue2WrPos;
+                gAudioContext.sampleDmaReuseQueue2[gAudioContext.sampleDmaReuseQueue2WrPos] = i;
+                gAudioContext.sampleDmaReuseQueue2WrPos++;
             }
         }
     }
 
-    ((AudioContext *)D_8011BE90)->unk_29B8 = 0;
+    gAudioContext.unk_29B8 = 0;
 }
 
 
@@ -246,14 +245,12 @@ s32 func_80014208(s32 arg0) { if (arg0 == 0xFF) { return 1; } if (((u8 *)&D_8011
 
 s32 func_80014280(s32 arg0) { if (arg0 == 0xFF) { return 1; } if (((u8 *)&D_8011F190)[arg0] >= 2) { return 1; } if (((u8 *)&D_8011F190)[func_8001510C(2, arg0)] >= 2) { return 1; } return 0; }
 
-extern u8 D_8011BE90[];
 extern u8 *D_80121EDC[];
-void func_800142F8(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { u8 *ptr = D_8011BE90 + arg0; if (ptr[0x3364] != 5) ptr[0x3364] = arg1; } }
+void func_800142F8(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { if (gAudioContext.fontLoadStatus[arg0] != 5) gAudioContext.fontLoadStatus[arg0] = arg1; } }
 
-void func_80014328(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { u8 *ptr = D_8011BE90 + arg0; if (ptr[0x33C8] != 5) ptr[0x33C8] = arg1; } }
+void func_80014328(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { if (gAudioContext.seqLoadStatus[arg0] != 5) gAudioContext.seqLoadStatus[arg0] = arg1; } }
 
 extern void func_80012ED8(s32);
-extern u8 D_8011BE90[];
 void func_80014358(s32 arg0, s32 arg1)
 {
   int new_var2;
@@ -261,7 +258,7 @@ void func_80014358(s32 arg0, s32 arg1)
   s32 value;
   u8 *new_var;
   new_var2 = 5;
-  new_var = D_8011BE90 + arg0;
+  new_var = (u8 *)&gAudioContext + arg0;
   if (arg0 != 0xFF)
   {
     ptr = new_var;
@@ -278,12 +275,11 @@ void func_80014358(s32 arg0, s32 arg1)
   }
 }
 
-void func_800143B8(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { u8 *ptr = D_8011BE90 + arg0; if (ptr[0x3300] != 5) ptr[0x3300] = arg1; } }
+void func_800143B8(s32 arg0, s32 arg1) { if (arg0 != 0xFF) { if (gAudioContext.sampleBankLoadStatus[arg0] != 5) gAudioContext.sampleBankLoadStatus[arg0] = arg1; } }
 
 void func_800143E8(void *arg0, s32 arg1, u16 arg2) { s32 i; ((AudioTable *)arg0)->romAddr = arg1; ((AudioTable *)arg0)->unkMediumParam = arg2; for (i = 0; i < ((AudioTable *)arg0)->numEntries; i++) { if (((AudioTable *)arg0)->entries[i].size != 0 && ((AudioTable *)arg0)->entries[i].medium == 2) { ((AudioTable *)arg0)->entries[i].romAddr += arg1; } } }
 
-extern u8 D_8011BE90[];
-s32 func_80014448(s32 arg0, void *arg1) { s32 index; s32 count; s32 value; s32 result; index = ((u16 *)((AudioContext *)D_8011BE90)->sequenceFontTable)[arg0]; count = ((AudioContext *)D_8011BE90)->sequenceFontTable[index++]; value = 0xFF; if (count > 0) { do { value = ((AudioContext *)D_8011BE90)->sequenceFontTable[index++]; result = func_80014D64(value); --count; } while (count > 0); } *(s32 *)arg1 = value; return result; }
+s32 func_80014448(s32 arg0, void *arg1) { s32 index; s32 count; s32 value; s32 result; index = ((u16 *)gAudioContext.sequenceFontTable)[arg0]; count = gAudioContext.sequenceFontTable[index++]; value = 0xFF; if (count > 0) { do { value = gAudioContext.sequenceFontTable[index++]; result = func_80014D64(value); --count; } while (count > 0); } *(s32 *)arg1 = value; return result; }
 
 void func_800144E4(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3) {
     s32 temp[2];
@@ -342,12 +338,10 @@ void func_800147C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80014708(1, arg0, 0, arg2, arg3);
 }
 
-extern u8 D_8011BE90[];
-s32 func_8001480C(arg0, arg1) s32 arg0; s32 *arg1; { s32 offset; offset = ((u16 *)((AudioContext *)D_8011BE90)->sequenceFontTable)[arg0]; *arg1 = ((u8 *)offset)[(s32)((AudioContext *)D_8011BE90)->sequenceFontTable]; offset++; if (*arg1 == 0) { return 0; } return (s32)((AudioContext *)D_8011BE90)->sequenceFontTable + offset; }
+s32 func_8001480C(arg0, arg1) s32 arg0; s32 *arg1; { s32 offset; offset = ((u16 *)gAudioContext.sequenceFontTable)[arg0]; *arg1 = ((u8 *)offset)[(s32)gAudioContext.sequenceFontTable]; offset++; if (*arg1 == 0) { return 0; } return (s32)gAudioContext.sequenceFontTable + offset; }
 
 extern s32 func_8001244C();
-extern u8 D_8011BE90[];
-void func_80014850(s32 arg0) { s32 index; s32 count; s32 value; s32 result; index = ((u16 *)((AudioContext *)D_8011BE90)->sequenceFontTable)[arg0]; count = ((AudioContext *)D_8011BE90)->sequenceFontTable[index++]; if (count > 0) { do { --count; value = ((AudioContext *)D_8011BE90)->sequenceFontTable[index++]; result = func_8001510C(1, value); if (func_8001244C(1, result) == 0) { func_80014900(result); func_800142F8(result, 0); } } while (count > 0); } }
+void func_80014850(s32 arg0) { s32 index; s32 count; s32 value; s32 result; index = ((u16 *)gAudioContext.sequenceFontTable)[arg0]; count = gAudioContext.sequenceFontTable[index++]; if (count > 0) { do { --count; value = gAudioContext.sequenceFontTable[index++]; result = func_8001510C(1, value); if (func_8001244C(1, result) == 0) { func_80014900(result); func_800142F8(result, 0); } } while (count > 0); } }
 
 // Same code as Majora's Mask AudioLoad_DiscardFont (src/audio/lib/load.c).
 // The font cache starts at D_8011BE90 + 0x2ED0 (D_8011ED60): a persistent entry count followed by
@@ -357,7 +351,7 @@ void func_80014850(s32 arg0) { s32 index; s32 count; s32 value; s32 result; inde
 extern void func_800101D8(s32);
 void func_80014900(s32 arg0) {
     u32 i;
-    unk_func_80014900 *pool = &((AudioContext *)D_8011BE90)->unk_2ED0;
+    unk_func_80014900 *pool = &gAudioContext.unk_2ED0;
     unk_func_80014900 *persistent;
 
     if (arg0 == pool->unk_E8[0].unk_0A) {
@@ -395,41 +389,40 @@ void func_800149A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 s32 func_80014A18(s32 arg0, s32 arg1, s32 arg2) {
-    if (((AudioContext *)D_8011BE90)->resetTimer != 0) {
+    if (gAudioContext.resetTimer != 0) {
         return 0;
     }
-    ((AudioContext *)D_8011BE90)->seqPlayers[arg0]->unk_DC = 0;
+    gAudioContext.seqPlayers[arg0]->unk_DC = 0;
     return func_80014AA8(arg0, arg1, arg2);
 }
 
 s32 func_80014A5C(s32 arg0, s32 arg1, s32 arg2) {
-    if (((AudioContext *)D_8011BE90)->resetTimer != 0) {
+    if (gAudioContext.resetTimer != 0) {
         return 0;
     }
-    ((AudioContext *)D_8011BE90)->seqPlayers[arg0]->unk_DC = arg2;
+    gAudioContext.seqPlayers[arg0]->unk_DC = arg2;
     return func_80014AA8(arg0, arg1, 0);
 }
 
-extern u8 D_8011BE90[];
 extern void func_8001CA3C(void *);
 extern void func_8001F7F0(void *);
 /* Bitfield view of the slot byte at offset 0: bit 7 is set and bit 6 cleared
    when the slot becomes active (the 0x80/0xBF masks in this function). */
 s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2) {
-    SequencePlayer *obj;
+    SequencePlayerHead *obj;
     s32 index;
     s32 count;
     s32 value;
     s32 result;
 
-    obj = ((AudioContext *)D_8011BE90)->seqPlayers[arg0];
+    obj = gAudioContext.seqPlayers[arg0];
     func_8001CA3C(obj);
     value = 0xFF;
-    index = ((u16 *)((AudioContext *)D_8011BE90)->sequenceFontTable)[arg1];
-    count = ((AudioContext *)D_8011BE90)->sequenceFontTable[index++];
+    index = ((u16 *)gAudioContext.sequenceFontTable)[arg1];
+    count = gAudioContext.sequenceFontTable[index++];
     if (count > 0) {
         do {
-            value = ((AudioContext *)D_8011BE90)->sequenceFontTable[index++];
+            value = gAudioContext.sequenceFontTable[index++];
             func_80014D64(value);
             --count;
         } while (count > 0);
@@ -511,12 +504,12 @@ s32 func_80014D64(s32 arg0) {
     SampleBankRelocInfo sampleBankReloc;
     s32 realFontId = func_8001510C(1, arg0);
 
-    if (D_8011BE90[0x3364 + realFontId] == 1) {
+    if (gAudioContext.fontLoadStatus[realFontId] == 1) {
         return 0;
     }
 
-    sampleBankId1 = ((AudioContext *)D_8011BE90)->soundFonts[realFontId].sampleBankId1;
-    sampleBankId2 = ((AudioContext *)D_8011BE90)->soundFonts[realFontId].sampleBankId2;
+    sampleBankId1 = gAudioContext.soundFonts[realFontId].sampleBankId1;
+    sampleBankId2 = gAudioContext.soundFonts[realFontId].sampleBankId2;
 
     sampleBankReloc.sampleBankId1 = sampleBankId1;
     sampleBankReloc.sampleBankId2 = sampleBankId2;
@@ -822,17 +815,17 @@ s32 func_80015584(void *arg0, s32 priority, s32 direction, s32 devAddr, s32 ramA
     OSIoMesg *mesg = arg0;
     OSPiHandle *handle;
 
-    if (((AudioContext *)D_8011BE90)->resetTimer > 16) {
+    if (gAudioContext.resetTimer > 16) {
         return -1;
     }
 
     switch (medium) {
         case 2: // cartridge
-            handle = ((AudioContext *)D_8011BE90)->unk_2128;
+            handle = gAudioContext.unk_2128;
             break;
 
         case 3: // disk drive
-            handle = ((AudioContext *)D_8011BE90)->unk_212C;
+            handle = gAudioContext.unk_212C;
             break;
 
         default:
@@ -1035,94 +1028,94 @@ void func_80015AB8(void *heap, s32 heapSize) {
     D_80122A2C = NULL;
 
     for (i = 0; i < 4; i++) {
-        ((AudioContext *)D_8011BE90)->unk_2D18[i] = NULL;
+        gAudioContext.unk_2D18[i] = NULL;
     }
 
-    ((AudioContext *)D_8011BE90)->resetTimer = 0;
-    D_8011BE90[0x2D28] = FALSE;
+    gAudioContext.resetTimer = 0;
+    gAudioContext.unk_2D28 = FALSE;
 
-    audioCtxPtr = D_8011BE90;
+    audioCtxPtr = (u8 *)&gAudioContext;
     for (j = 0x6B90; j >= 0; j--) {
         *audioCtxPtr++ = 0;
     }
 
     switch (osTvType) {
         case OS_TV_PAL:
-            ((AudioContext *)D_8011BE90)->unk_2CF0 = 20.03042f;
-            ((AudioContext *)D_8011BE90)->unk_2CF4 = 50;
+            gAudioContext.unk_2CF0 = 20.03042f;
+            gAudioContext.refreshRate = 50;
             break;
 
         case OS_TV_MPAL:
-            ((AudioContext *)D_8011BE90)->unk_2CF0 = 16.546f;
-            ((AudioContext *)D_8011BE90)->unk_2CF4 = 60;
+            gAudioContext.unk_2CF0 = 16.546f;
+            gAudioContext.refreshRate = 60;
             break;
 
         case OS_TV_NTSC:
         default:
-            ((AudioContext *)D_8011BE90)->unk_2CF0 = 16.713f;
-            ((AudioContext *)D_8011BE90)->unk_2CF4 = 60;
+            gAudioContext.unk_2CF0 = 16.713f;
+            gAudioContext.refreshRate = 60;
             break;
     }
 
     func_8001951C();
 
     for (i = 0; i < 3; i++) {
-        ((AudioContext *)D_8011BE90)->unk_2D04[i] = 160;
+        gAudioContext.unk_2D04[i] = 160;
     }
 
-    ((AudioContext *)D_8011BE90)->totalTaskCount = 0;
-    ((AudioContext *)D_8011BE90)->unk_2C38 = 0;
-    ((AudioContext *)D_8011BE90)->unk_2C3C = 0;
-    ((AudioContext *)D_8011BE90)->unk_2C2E = 0;
-    ((AudioContext *)D_8011BE90)->unk_2C4C = NULL;
-    ((AudioContext *)D_8011BE90)->unk_2C50[0].unk_34 = 0;
-    ((AudioContext *)D_8011BE90)->unk_2C50[1].unk_34 = 0;
+    gAudioContext.totalTaskCount = 0;
+    gAudioContext.unk_2C38 = 0;
+    gAudioContext.unk_2C3C = 0;
+    gAudioContext.unk_2C2E = 0;
+    gAudioContext.unk_2C4C = NULL;
+    gAudioContext.unk_2C50[0].unk_34 = 0;
+    gAudioContext.unk_2C50[1].unk_34 = 0;
 
     osCreateMesgQueue(&D_8011E808, &D_8011E820, 1);
     osCreateMesgQueue((OSMesgQueue *)D_8011E0F0, D_8011E108, 64);
     osCreateMesgQueue(&D_8011DFC0, D_8011DFD8, 32);
     osCreateMesgQueue(&D_8011E058, D_8011E070, 32);
-    ((AudioContext *)D_8011BE90)->curAudioFrameDmaCount = 0;
-    ((AudioContext *)D_8011BE90)->sampleDmaCount = 0;
-    ((AudioContext *)D_8011BE90)->unk_2128 = osCartRomInit();
+    gAudioContext.curAudioFrameDmaCount = 0;
+    gAudioContext.sampleDmaCount = 0;
+    gAudioContext.unk_2128 = osCartRomInit();
 
     if (heap == NULL) {
-        ((AudioContext *)D_8011BE90)->unk_3460 = D_800D2D80;
-        ((AudioContext *)D_8011BE90)->unk_3464 = D_800A42A4.heapSize;
+        gAudioContext.unk_3460 = D_800D2D80;
+        gAudioContext.unk_3464 = D_800A42A4.heapSize;
     } else {
         void **hp = &heap;
 
-        ((AudioContext *)D_8011BE90)->unk_3460 = *hp;
-        ((AudioContext *)D_8011BE90)->unk_3464 = heapSize;
+        gAudioContext.unk_3460 = *hp;
+        gAudioContext.unk_3464 = heapSize;
     }
 
-    for (i = 0; i < (((AudioContext *)D_8011BE90)->unk_3464 / (s32)sizeof(u64)); i++) {
-        ((u64 *)((AudioContext *)D_8011BE90)->unk_3460)[i] = 0;
+    for (i = 0; i < (gAudioContext.unk_3464 / (s32)sizeof(u64)); i++) {
+        ((u64 *)gAudioContext.unk_3460)[i] = 0;
     }
 
     func_800107CC(D_800A42A4.initPoolSize);
 
     for (i = 0; i < 3; i++) {
-        ((AudioContext *)D_8011BE90)->unk_2CF8[i] = func_80010510(D_8011EBE0, 1344 * sizeof(s16));
+        gAudioContext.unk_2CF8[i] = func_80010510(D_8011EBE0, 1344 * sizeof(s16));
     }
 
-    ((AudioContext *)D_8011BE90)->sequenceTable = (AudioTable *)D_80086420;
-    ((AudioContext *)D_8011BE90)->soundFontTable = (AudioTable *)D_80085D60;
-    ((AudioContext *)D_8011BE90)->sampleBankTable = (AudioTable *)D_80086330;
-    ((AudioContext *)D_8011BE90)->sequenceFontTable = D_80086CC0;
+    gAudioContext.sequenceTable = (AudioTable *)D_80086420;
+    gAudioContext.soundFontTable = (AudioTable *)D_80085D60;
+    gAudioContext.sampleBankTable = (AudioTable *)D_80086330;
+    gAudioContext.sequenceFontTable = D_80086CC0;
 
-    ((AudioContext *)D_8011BE90)->numSequences = ((AudioContext *)D_8011BE90)->sequenceTable->numEntries;
+    gAudioContext.numSequences = gAudioContext.sequenceTable->numEntries;
 
-    ((AudioContext *)D_8011BE90)->unk_3455 = 0;
-    ((AudioContext *)D_8011BE90)->unk_3454 = 1;
+    gAudioContext.specId = 0;
+    gAudioContext.unk_3454 = 1;
     func_80011B78();
 
-    func_800143E8(((AudioContext *)D_8011BE90)->sequenceTable, (s32)D_14D6660, 0);
-    func_800143E8(((AudioContext *)D_8011BE90)->soundFontTable, (s32)D_4AD450, 0);
-    func_800143E8(((AudioContext *)D_8011BE90)->sampleBankTable, (s32)D_50F7E0, 0);
+    func_800143E8(gAudioContext.sequenceTable, (s32)D_14D6660, 0);
+    func_800143E8(gAudioContext.soundFontTable, (s32)D_4AD450, 0);
+    func_800143E8(gAudioContext.sampleBankTable, (s32)D_50F7E0, 0);
 
-    numFonts = ((AudioContext *)D_8011BE90)->soundFontTable->numEntries;
-    ((AudioContext *)D_8011BE90)->soundFonts = GbApu_Alloc(D_8011EBE0, numFonts * sizeof(SoundFont));
+    numFonts = gAudioContext.soundFontTable->numEntries;
+    gAudioContext.soundFonts = GbApu_Alloc(D_8011EBE0, numFonts * sizeof(SoundFont));
 
     for (i = 0; i < numFonts; i++) {
         func_80015A58(i);
@@ -1134,13 +1127,12 @@ void func_80015AB8(void *heap, s32 heapSize) {
 
     GbApu_InitAllocator((s32 *)D_8011EF80, (s32)addr, D_800A42A4.permanentPoolSize);
     D_8008FA78 = TRUE;
-    osSendMesg(((AudioContext *)D_8011BE90)->unk_6328, (OSMesg)((AudioContext *)D_8011BE90)->totalTaskCount, OS_MESG_NOBLOCK);
+    osSendMesg(gAudioContext.unk_6328, (OSMesg)gAudioContext.totalTaskCount, OS_MESG_NOBLOCK);
 }
 
-extern u8 D_8011BE90[]; void func_80015E58(void) { ((AudioContext *)D_8011BE90)->slowLoads[0].status = 0; ((AudioContext *)D_8011BE90)->slowLoads[1].status = 0; }
+void func_80015E58(void) { gAudioContext.slowLoads[0].status = 0; gAudioContext.slowLoads[1].status = 0; }
 
 extern s32 func_80012528(u32, s32, s32, s8, s32);
-extern u8 D_8011BE90[];
 s32 func_80015E6C(s32 arg0, s32 arg1, u8 *arg2) {
     F15E6CEntry *entry;
     F15E6CSlot *slot;
@@ -1153,7 +1145,7 @@ s32 func_80015E6C(s32 arg0, s32 arg1, u8 *arg2) {
         *arg2 = 2;
         return 0;
     }
-    slot = (F15E6CSlot *)&((AudioContext *)D_8011BE90)->slowLoads[((AudioContext *)D_8011BE90)->slowLoadPos];
+    slot = (F15E6CSlot *)&gAudioContext.slowLoads[gAudioContext.slowLoadPos];
     if (slot->state == 3) {
         slot->state = 0;
     }
@@ -1176,9 +1168,9 @@ s32 func_80015E6C(s32 arg0, s32 arg1, u8 *arg2) {
     slot->id = arg0;
     slot->index = arg1;
     if (slot->type == 1) {
-        slot->field4 = ((AudioContext *)D_8011BE90)->sampleBankTable->unkMediumParam;
+        slot->field4 = gAudioContext.sampleBankTable->unkMediumParam;
     }
-    ((AudioContext *)D_8011BE90)->slowLoadPos ^= 1;
+    gAudioContext.slowLoadPos ^= 1;
     return 0;
 }
 
@@ -1211,7 +1203,7 @@ void func_80016148(s32 arg0) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        slow_load = &((AudioContext *)D_8011BE90)->slowLoads[i];
+        slow_load = &gAudioContext.slowLoads[i];
         switch (slow_load->status) {
             case 2:
                 if (slow_load->medium != 1) {
@@ -1300,12 +1292,11 @@ s32 func_80016368(s32 seqId, u8 *ramAddr, s8 *isDone) {
 }
 
 /* mkdraft:GbApu_ResetSlotFlags begin */
-extern u8 D_8011BE90[];
 
 void GbApu_ResetSlotFlags(void) {
     s32 i;
     for (i = 0; i < 32; i++) {
-        D_8011BE90[i * 0x58 + 0x14C0] = 0;
+        gAudioContext.asyncLoads[i].active = 0;
     }
 }
 /* mkdraft:GbApu_ResetSlotFlags end */
@@ -1323,9 +1314,8 @@ void *func_8001647C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, 
     return sp2C;
 }
 
-extern u8 D_8011BE90[];
 void *func_80016500(s32 arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
-BackgroundCopyRequest *slot; u8 *p=D_8011BE90,*limit; do { limit=D_8011C990; if (((AudioContext *)p)->asyncLoads[0].active==0) { slot=&((AudioContext *)p)->asyncLoads[0]; break; } p+=0x58; } while(p!=limit); if(p==D_8011C990) return NULL;
+BackgroundCopyRequest *slot; u8 *p=(u8 *)&gAudioContext,*limit; do { limit=D_8011C990; if (((AudioContext *)p)->asyncLoads[0].active==0) { slot=&((AudioContext *)p)->asyncLoads[0]; break; } p+=0x58; } while(p!=limit); if(p==D_8011C990) return NULL;
 slot->active = 1;
 slot->source = arg0;
 slot->destination_base = arg1;
@@ -1534,8 +1524,8 @@ void func_80016B38(Sample **arg0, u32 arg1, SampleBankRelocInfo *arg2) {
             sample->isRelocated = 1;
 
             if (sample->unk_bit26 && (sample->medium != 0)) {
-                ((AudioContext *)D_8011BE90)->usedSamples[((AudioContext *)D_8011BE90)->numUsedSamples] = sample;
-                ((AudioContext *)D_8011BE90)->numUsedSamples++;
+                gAudioContext.usedSamples[gAudioContext.numUsedSamples] = sample;
+                gAudioContext.numUsedSamples++;
             }
         }
     }
@@ -1764,7 +1754,6 @@ s32 func_8001726C(s32 arg0, void **arg1) {
     return num_samples;
 }
 
-extern u8 D_8011BE90[];
 void func_800173A0(void *arg0) {
     void *entry;
     u32 value;
@@ -1781,8 +1770,8 @@ void func_800173A0(void *arg0) {
     if (((value << 4) >> 30) == 0) {
         return;
     }
-    ((AudioContext *)D_8011BE90)->usedSamples[((AudioContext *)D_8011BE90)->numUsedSamples] = (Sample *)entry;
-    ((AudioContext *)D_8011BE90)->numUsedSamples = ((AudioContext *)D_8011BE90)->numUsedSamples + 1;
+    gAudioContext.usedSamples[gAudioContext.numUsedSamples] = (Sample *)entry;
+    gAudioContext.numUsedSamples = gAudioContext.numUsedSamples + 1;
 }
 
 // Instrument records returned by func_8001A308/func_8001A3DC/func_8001A4C0; names follow Majora's Mask.
@@ -1932,13 +1921,13 @@ void func_80017874(void) {
     s32 i;
 
     sample_bank_table = (AudioTable *)func_8001519C(2);
-    for (i = 0; i < ((AudioContext *)D_8011BE90)->unk_30FC; i++) {
+    for (i = 0; i < gAudioContext.unk_30FC; i++) {
         SampleBankRelocInfo sample_bank_reloc;
 
-        if (((AudioContext *)D_8011BE90)->unk_3100[i].unk_08 == 1) {
-            font_id = func_8001510C(1, ((AudioContext *)D_8011BE90)->unk_3100[i].unk_0A);
-            sample_bank_reloc.sampleBankId1 = ((AudioContext *)D_8011BE90)->soundFonts[font_id].sampleBankId1;
-            sample_bank_reloc.sampleBankId2 = ((AudioContext *)D_8011BE90)->soundFonts[font_id].sampleBankId2;
+        if (gAudioContext.unk_3100[i].tableType == 1) {
+            font_id = func_8001510C(1, gAudioContext.unk_3100[i].id);
+            sample_bank_reloc.sampleBankId1 = gAudioContext.soundFonts[font_id].sampleBankId1;
+            sample_bank_reloc.sampleBankId2 = gAudioContext.soundFonts[font_id].sampleBankId2;
 
             if (sample_bank_reloc.sampleBankId1 != 0xFF) {
                 sample_bank_reloc.sampleBankId1 = func_8001510C(2, sample_bank_reloc.sampleBankId1);

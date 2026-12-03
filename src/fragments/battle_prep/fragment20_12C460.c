@@ -17,10 +17,7 @@ s32 func_82604390(s32 arg0) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    // FAKE: the u-suffixed second mask is codegen load-bearing - a single & 0xFFFF
-    // on the s32-typed global emits a lui+and pair, while the doubled form emits the
-    // target's single andi.
-    if (!(IO_READ(PI_STATUS_REG) & 0x3) && ((D_B0000800 & 0xFFFF) & 0xFFFFu) != 1) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0x800) & 0xFFFF) != 1) {
         arg0 = -0x80;
     }
     osSetIntMask(old_mask);
@@ -2588,7 +2585,7 @@ void func_8260A0B8(void *arg0, s32 arg1) {
         for (i = 0; i < (*((s16 *) (rows + 6))); i++) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (stepX * (i % cols));
             y = (originY + yBase) + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (x + stripWidth), (s16) y, (s16) (width - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + width) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) x, (s16) (y + textureHeight), (s16) stripWidth, (s16) (height - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2669,7 +2666,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
             x = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             xb = (originX + offsets[*((s16 *) (((u8 *) arg0) + 2))]) + (0x87 * (i % cols));
             y = yA + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) x, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (x + stripWidth), (s16) y, (s16) (widthA - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) x, (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightA - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2678,7 +2675,7 @@ void func_8260A6B4(void *arg0, s32 arg1) {
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) ((y + heightA) - textureHeight), (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 3) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) ((x + widthA) - stripWidth), (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightA - (textureHeight * 2)), (s16) ((stripWidth * 3) << 5), 0, 0x400, 0, 0);
             y = yB + (stepY * (i / cols));
-            GfxRect_DrawTextured((s16) xb, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0);
+            GfxRect_DrawTextured((s16) xb, (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) ((stripWidth * 0) << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) (xb + stripWidth), (s16) y, (s16) (widthB - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0);
             GfxRect_DrawTextured((s16) ((xb + widthB) - stripWidth), (s16) y, (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured((s16) xb, (s16) (y + textureHeight), (s16) stripWidth, (s16) (heightB - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0);
@@ -2737,7 +2734,7 @@ void func_8260AF30(void *arg0, s32 arg1) {
         for (i = 0; i < 4; i++) {
             x = (origin_x + x_base) + (step_x * (i % cols));
             y = (origin_y + y_base) + (step_y * (i / cols));
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
@@ -2790,7 +2787,7 @@ void func_8260B424(void *arg0, s32 arg1) {
         for (i = 0; i < 2; i++) {
             x = origin_x + x_base;
             y = (origin_y + y_base) + (step_y * i);
-            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width * 0), 0, 1024, 1024, 0);
+            GfxRect_DrawTextured((s16)x, (s16)y, (s16)strip_width, (s16)texture_height, (s16)((strip_width * 0) << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)(x + strip_width), (s16)y, (s16)(width - strip_width * 2), (s16)texture_height, (s16)(strip_width << 5), 0, 0, 1024, 0);
             GfxRect_DrawTextured((s16)((x + width) - strip_width), (s16)y, (s16)strip_width, (s16)texture_height, (s16)(strip_width << 5), 0, 1024, 1024, 0);
             GfxRect_DrawTextured((s16)x, (s16)(y + texture_height), (s16)strip_width, (s16)(height - texture_height * 2), (s16)((strip_width * 2) << 5), 0, 1024, 0, 0);
@@ -2982,7 +2979,7 @@ extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 #define FRAME9(X, Y, W, H) \
-    GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0); \
+    GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, 0, 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (Y), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) (X), (s16) ((Y) + textureHeight), (s16) stripWidth, (s16) ((H) - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0); \
@@ -3067,7 +3064,7 @@ extern void func_8004D150(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 void func_8260C988(void *arg0, s32 arg1) {
     s32 pad1; // FAKE: keeps the 0x70 frame; differ score 38 without it
-    s32 px; s32 yoff; volatile s16 y; s16 x; s32 result;
+    s32 px; s32 yoff; s16 y; s16 x; s32 result;
     u8 *base; s32 index; s16 *table; s32 row; s32 cols; s32 step = 0x87;
     base = (u8 *)arg0 + 0x30;
     if (*(s16 *)((u8 *)arg0 + 0x34) != 0) {
@@ -4207,7 +4204,6 @@ s32 func_8260F7FC(s32 arg0) {
     if (func_8004C8C0(0x6D)) {
         flags |= 0x80;
     }
-    flags++; // FAKE
     flags--; // FAKE
     if (func_8004C8C0(0x68)) {
         if (i == 0) {} // FAKE
@@ -4401,7 +4397,7 @@ s32 func_826101B4(s32 arg0) {
     u8 *B;
     s32 i;
     s32 v;
-    volatile s32 m;
+    s32 m;
     Sub826 *rec;
     Sub826 *sub;
     Rec826 *r3;
