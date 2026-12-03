@@ -12,17 +12,17 @@ void func_8410AE50(u8 *arg0, s16 a1, s16 a2, s16 a3, s16 a4) {
 extern void GeoCamera_SetViewport(u8 *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(u8 *, s32, f32, f32);
 extern void func_80038E14(u8 *, s32, s32, s32, f32, f32, f32, s32);
-void func_8410AE8C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
-    GeoCamera_SetViewport(arg0, arg1, arg2, arg3, *(s16 *)((u8 *)&arg4 + 2));
+void func_8410AE8C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4) {
+    GeoCamera_SetViewport(arg0, arg1, arg2, arg3, arg4);
     GeoCamera_SetPerspective(arg0, *(s32 *)(arg0 + 0x2C), 20.0f, 6400.0f);
     func_80038E14(arg0, *(s32 *)(arg0 + 0xA8), *(s32 *)(arg0 + 0xAC), *(s32 *)(arg0 + 0xB0),
                   ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.x, ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.y,
                   ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.z, 0);
 }
 
-extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
+extern void func_8410AE8C(u8 *, s16, s16, s16, s16);
 void func_8410AF1C(void) {
-    extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
+    extern void func_8410AE8C(u8 *, s16, s16, s16, s16);
 
     func_8410AE50(D_841911E0, 0, 0, 0x140, 0x78);
     func_8410AE8C(D_84190428, ((unk_D_841911E0 *)D_841911E0)->unk_9A, ((unk_D_841911E0 *)D_841911E0)->unk_9C,
@@ -32,7 +32,7 @@ void func_8410AF1C(void) {
                   ((unk_D_841911E0 *)D_841911E4)->unk_9E, (s32)((unk_D_841911E0 *)D_841911E4)->unk_A0);
     D_841910E0[1] = (u8)(D_841910E0[1] | 0x10);
 }
-extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
+extern void func_8410AE8C(u8 *, s16, s16, s16, s16);
 void func_8410AFD4(void) {
     func_8410AE50(D_841911E0, 0, 0, 0xA0, 0xF0);
     func_8410AE8C(D_84190428, ((unk_D_841911E0 *)D_841911E0)->unk_9A, ((unk_D_841911E0 *)D_841911E0)->unk_9C,
@@ -43,7 +43,7 @@ void func_8410AFD4(void) {
     D_841910E0[1] = (u8)(D_841910E0[1] | 0x10);
 }
 void func_8410B08C(void) {
-    extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
+    extern void func_8410AE8C(u8 *, s16, s16, s16, s16);
     func_8410AE8C(D_84190428, ((unk_D_841911E0 *)D_841911E0)->unk_9A, ((unk_D_841911E0 *)D_841911E0)->unk_9C,
                   ((unk_D_841911E0 *)D_841911E0)->unk_9E, (s32)((unk_D_841911E0 *)D_841911E0)->unk_A0);
     func_8410AE8C(D_841910E0, ((unk_D_841911E0 *)D_841911E4)->unk_9A, ((unk_D_841911E0 *)D_841911E4)->unk_9C,
@@ -51,7 +51,7 @@ void func_8410B08C(void) {
     D_841910E0[1] = (u8)(D_841910E0[1] | 0x10);
 }
 extern void func_8411EF18(u8 *);
-extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
+extern void func_8410AE8C(u8 *, s16, s16, s16, s16);
 extern void func_841112C8(void);
 void func_8410B104(void) {
     if (D_841910E0[1] & 0x10) {
@@ -68,7 +68,7 @@ void func_8410B104(void) {
     func_8411EF18((u8 *)D_84191208);
     func_8411EF18((u8 *)D_8419120C);
 }
-extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
+extern void func_8410AE8C(u8 *, s16, s16, s16, s16);
 extern void func_84111248();
 void func_8410B1CC(void) {
     func_8410AE8C(D_841910E0, *(s16 *)((u8 *)(D_841911E4) + (0x9A)), *(s16 *)((u8 *)(D_841911E4) + (0x9C)),
