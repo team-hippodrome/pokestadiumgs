@@ -107,8 +107,8 @@ void func_80069370(void) {
 s32 func_80069750(s32 arg0) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
-    if ((*(volatile u32 *)0xA4600010 & 3) == 0) {
-        if ((*(volatile u32 *)0xB0000504 & 0xFFFF) != 0xA460) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY))) {
+        if ((IO_READ(PI_DOM1_ADDR2 + 0x504) & 0xFFFF) != 0xA460) {
             arg0 = -32;
         }
     }

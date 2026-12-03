@@ -161,7 +161,6 @@ extern u8 D_1001950[];
 extern u8 D_14D6660[];
 extern u8 D_15877A0[];
 extern u8 D_15B9B60[];
-extern s32 D_B0000800;
 
 /* Main RAM symbols (0x80000000 - 0x80FFFFFF) */
 extern u8 D_80000460[];

@@ -19,7 +19,7 @@ s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    if (!(IO_READ(PI_STATUS_REG) & 3) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
         value = -64;
     }
     osSetIntMask(old_mask);

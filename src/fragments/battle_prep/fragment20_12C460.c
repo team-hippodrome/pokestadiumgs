@@ -17,10 +17,7 @@ s32 func_82604390(s32 arg0) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    // FAKE: the u-suffixed second mask is codegen load-bearing - a single & 0xFFFF
-    // on the s32-typed global emits a lui+and pair, while the doubled form emits the
-    // target's single andi.
-    if (!(IO_READ(PI_STATUS_REG) & 0x3) && ((D_B0000800 & 0xFFFF) & 0xFFFFu) != 1) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0x800) & 0xFFFF) != 1) {
         arg0 = -0x80;
     }
     osSetIntMask(old_mask);
