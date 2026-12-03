@@ -493,7 +493,7 @@
     - [0xA8A80, textbin, fragments/gym_leader_castle_clear/fragment1_header]
     - [0xA8AA0, c,       fragments/gym_leader_castle_clear/fragment1_code]
     - [0xAC070, c,       fragments/gym_leader_castle_clear/fragment1_tail]
-    - [0xAC540, data,    fragments/gym_leader_castle_clear/fragment1_data]
+    - [0xAC540, .data,   fragments/gym_leader_castle_clear/fragment1_code] # all of fragment 1's .data (D_83503AC0..D_83503DA8)
     - [0xAC830, .rodata, fragments/gym_leader_castle_clear/fragment1_code] # "%s" x3 (func_83502BFC; IDO puts strings first), 1700.0f (func_83500124), func_83500300's literals D_83503DC0..DD0, func_8350182C's 0.1/0.2 + jtbl_83503DE8, func_83501DC0's literals D_83503E00..E30, func_83503188's D_83503E38
     - [0xAC8C0, rodata] # D_83503E40..E48, read through externs by func_83503324
     - [0xAC8D0, .rodata, fragments/gym_leader_castle_clear/fragment1_tail] # jtbl_83503E50 + jtbl_83503E64, padded to 16 bytes
@@ -534,6 +534,8 @@
     - [0xB2D00, c,       fragments/menu_ui_support/fragment4_B2D00]
     - [0xB3F00, .data,   fragments/menu_ui_support/fragment4_AE600] # D_81805920 and func_81801420's phase
     - [0xB3F10, data,    fragments/menu_ui_support/fragment4_data]
+    - [0xB4240, .rodata, fragments/menu_ui_support/fragment4_AE600] # 0.99f, the func_818008E4 jump table, 0.000488f and pi, inside the data blob
+    - [0xB42C0, data,    fragments/menu_ui_support/fragment4_data_B42C0]
     - [0xB4580, .rodata, fragments/menu_ui_support/fragment4_B2D00]
     - [0xB45B0, rodata,  fragments/menu_ui_support/fragment4_rodata_tail]
 
@@ -572,6 +574,7 @@
     - [0xBA250, c,       fragments/mobile_stadium/fragment7_BA250]
     - [0xC4C10, c,       fragments/mobile_stadium/fragment7_C4C10]
     - [0xC5BD0, data,    fragments/mobile_stadium/fragment7_data]
+    - [0xC9B00, .data,   fragments/mobile_stadium/fragment7_BA250] # text-style slots, D_8300F8D0, D_8300F918..D_8300F928
     - [0xC9B80, .rodata, fragments/mobile_stadium/fragment7_BA250] # Empty titles, jtbl_8300F958 through jtbl_8300FC30, float constants
     - [0xC9EF0, rodata]
 
@@ -611,7 +614,7 @@
     - [0xD4C30, textbin, fragments/transfer_pak_select/fragment10_header]
     - [0xD4C50, c,       fragments/transfer_pak_select/fragment10_D4C50]
     - [0xD5250, c,       fragments/transfer_pak_select/fragment10_D5250]
-    - [0xD7460, data,    fragments/transfer_pak_select/fragment10_data]
+    - [0xD7460, .data,   fragments/transfer_pak_select/fragment10_D5250]
     - [0xD7550, .rodata, fragments/transfer_pak_select/fragment10_D5250] # Strings, jump tables, float literals.
     - [0xD75D0, rodata]
 
@@ -632,6 +635,8 @@
     - [0xE35C0, c,       fragments/menu_widget_library/fragment11_E35C0]
     - [0xE3850, c,       fragments/menu_widget_library/fragment11_E3850]
     - [0xE38A0, data,    fragments/menu_widget_library/fragment11_data]
+    - [0xE39F0, .data,   fragments/menu_widget_library/fragment11_D9DE0] # D_8160BE50 and func_81606800's sPanelColor
+    - [0xE3A00, data,    fragments/menu_widget_library/fragment11_data_E3A00]
     - [0xE3BB0, .rodata, fragments/menu_widget_library/fragment11_D9520] # func_816020BC's empty-string default and func_81601FA0's jump table.
     - [0xE3C60, .rodata, fragments/menu_widget_library/fragment11_D9DE0] # all of this object's strings, tables and jump tables, then the float literals of func_81603598 through func_81609A90
     - [0xE3E80, rodata]
@@ -729,7 +734,7 @@
     - [0x10D470, textbin, fragments/title_screen/fragment16_header]
     - [0x10D490, c,       fragments/title_screen/fragment16_code]
     - [0x10E250, c,       fragments/title_screen/fragment16_10E250]
-    - [0x10F080, data,    fragments/title_screen/fragment16_data]
+    - [0x10F080, .data,   fragments/title_screen/fragment16_code]
     - [0x10F170, .data,   fragments/title_screen/fragment16_10E250] # func_82001344's ticker static.
     - [0x10F180, data,    fragments/title_screen/fragment16_10F180]
     - [0x10F1A0, .rodata, fragments/title_screen/fragment16_10E250] # Jump tables.
@@ -787,7 +792,8 @@
     - [0x1210E0, textbin, fragments/cup_select/fragment19_header]
     - [0x121100, c,       fragments/cup_select/fragment19_121100]
     - [0x124E40, c,       fragments/cup_select/fragment19_124E40]
-    - [0x126B50, data,    fragments/cup_select/fragment19_data]
+    - [0x126B50, .data,   fragments/cup_select/fragment19_121100]
+    - [0x126C90, data,    fragments/cup_select/fragment19_data]
     - [0x126DF0, .rodata, fragments/cup_select/fragment19_121100] # jtbl_82305D10 and jtbl_82305D30
     - [0x126E30, .rodata, fragments/cup_select/fragment19_124E40]
     - [0x126E50, rodata,  fragments/cup_select/fragment19_tail]
@@ -807,6 +813,7 @@
     - [0x13D3F0, data,    fragments/battle_prep/fragment20_data]
     - [0x13D400, .data,   fragments/battle_prep/fragment20_1286C0] # D_82615330, func_826005FC's two color templates, D_8261533C
     - [0x13D410, data,    fragments/battle_prep/fragment20_data_13D410]
+    - [0x13D490, .data,   fragments/battle_prep/fragment20_12C460] # 0x826153C0..0x826157DF, with the function statics in source order
     - [0x13D8B0, .rodata, fragments/battle_prep/fragment20_12C460] # jtbl_826157E0 (+2 more)
     - [0x13DB50, rodata]
 
@@ -824,6 +831,10 @@
     - [0x144790, c,       fragments/gym_leader_castle/fragment21_144790]
     - [0x147D10, c,       fragments/gym_leader_castle/fragment21_147D10]
     - [0x148600, data,    fragments/gym_leader_castle/fragment21_data]
+    - [0x148740, .data,   fragments/gym_leader_castle/fragment21_140B40] # the eight timing statics D_825087C0..D_825087DC of func_82501814/func_82501D18
+    - [0x148760, data,    fragments/gym_leader_castle/fragment21_data_148760]
+    - [0x148C50, .rodata, fragments/gym_leader_castle/fragment21_143DD0] # func_82503F28's jump table, the last object before the relocation table
+    - [0x148C80, data,    fragments/gym_leader_castle/fragment21_data_148C80]
 
   - name: fragment22
     type: code
@@ -1244,6 +1255,10 @@
     - [0x20F140, c,       fragments/earls_pokemon_academy/fragment44_20F140]
     - [0x212740, c,       fragments/earls_pokemon_academy/fragment44_212740]
     - [0x214630, data,    fragments/earls_pokemon_academy/fragment44_data]
+    - [0x2147F0, .data,   fragments/earls_pokemon_academy/fragment44_1F5F20] # func_8AF08390's sObjs table and sPhase
+    - [0x214810, data,    fragments/earls_pokemon_academy/fragment44_data_214810]
+    - [0x2153C0, .data,   fragments/earls_pokemon_academy/fragment44_204950] # D_8AF27150 and func_8AF176C4's sRedrawCount
+    - [0x2153E0, data,    fragments/earls_pokemon_academy/fragment44_data_2153E0]
     - [0x2169D0, .rodata, fragments/earls_pokemon_academy/fragment44_1EE290] # Strings, jump tables.
     - [0x216BB0, rodata]
     - [0x216FC0, .rodata, fragments/earls_pokemon_academy/fragment44_1F1850] # Jump tables.
@@ -1471,7 +1486,7 @@
     subsegments:
     - [0x2B1540, textbin, fragments/chansey_game/fragment56_header]
     - [0x2B1560, c,       fragments/chansey_game/fragment56_code]
-    - [0x2B8A00, data,    fragments/chansey_game/fragment56_data]
+    - [0x2B8A00, .data,   fragments/chansey_game/fragment56_code]
     - [0x2B95C0, .rodata, fragments/chansey_game/fragment56_code] # strings, jump tables, float literals
     - [0x2B9A10, rodata, fragments/chansey_game/fragment56_tail] # geo layouts and tables after the code object's rodata
   
@@ -1650,7 +1665,7 @@
     subsegments:
     - [0x3365F0, textbin, fragments/credits/fragment66_header]
     - [0x336610, c,       fragments/credits/fragment66_code]
-    - [0x33B4A0, data,    fragments/credits/fragment66_data]
+    - [0x33B4A0, .data,   fragments/credits/fragment66_code]
     - [0x33BB90, .rodata, fragments/credits/fragment66_code]
     - [0x33BC40, rodata,  fragments/credits/fragment66_tail]
   

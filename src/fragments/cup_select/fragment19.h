@@ -36,9 +36,15 @@ typedef struct F19TransitionRows {
 } F19TransitionRows;
 
 typedef struct unk_D_82305A74 {
-    /* 0x00 */ u8 unk_00[0xE];
+    /* 0x00 */ s16 unk_00;
+    /* 0x02 */ s16 unk_02;
+    /* 0x04 */ s16 unk_04;
+    /* 0x06 */ s16 unk_06;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
     /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ u8 unk_10[8];
+    /* 0x10 */ s16 unk_10[4];
     /* 0x18 */ s16 unk_18;
     /* 0x1A */ s16 unk_1A;
     /* 0x1C */ s16 unk_1C[4];

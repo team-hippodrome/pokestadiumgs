@@ -149,7 +149,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
             }
             break;
 
-        case 3:
+        case 5:
             arg1 = func_82503DDC();
             if (arg1 != 0) {
                 if (arg1 != -1) {
@@ -167,7 +167,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
             }
             break;
 
-        case 4:
+        case 6:
             arg1 = func_82503E50();
             if (arg1 != 0) {
                 if (arg1 == 2) {
@@ -182,13 +182,13 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
             }
             break;
 
-        case 5:
+        case 4:
             if (func_82503EC8() != 0) {
                 state = 9;
             }
             break;
 
-        case 6:
+        case 3:
             if (func_82503EF8() != 0) {
                 state = 9;
             }

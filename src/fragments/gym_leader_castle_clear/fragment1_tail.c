@@ -12,6 +12,11 @@
 #include "audio_cue_dispatch.h"
 
 extern unk_D_83503E80 D_83503E80;
+// fragment1_code.c defines these as separate words; func_83503678/func_83503720
+// index the run from D_83503BA8.
+extern s32 D_83503BA8[];
+extern s32 D_83503DAC;
+extern s32 D_83503AC0[];
 
 void func_80021ED8(s32 arg0);
 void func_800225C4(s32 arg0);
