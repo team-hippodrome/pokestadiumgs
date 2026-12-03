@@ -125,7 +125,31 @@ s32 func_81500358(GbEmuContext* emu) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815003EC.s")
+// Fills probePattern for the writable-RAM probe: mode 3 all zeros, mode 2 all ones,
+// mode 1 DP counters and osGetCount values so the pattern differs each run.
+void func_815003EC(GbEmuContext* emu, s32 mode) {
+    s32 i;
+
+    switch (mode) {
+        case 3:
+            for (i = 0; i < 8; i++) {
+                emu->probePattern[i] = 0;
+            }
+            break;
+        case 2:
+            for (i = 0; i < 8; i++) {
+                emu->probePattern[i] = -1;
+            }
+            break;
+        case 1:
+            osDpGetCounters(&emu->probePattern[0]);
+            emu->probePattern[3] = osGetCount();
+            osWritebackDCacheAll();
+            osDpGetCounters(&emu->probePattern[4]);
+            emu->probePattern[7] = osGetCount();
+            break;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815004B8.s")
 
