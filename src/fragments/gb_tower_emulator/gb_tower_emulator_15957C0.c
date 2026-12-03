@@ -20,7 +20,12 @@ extern s32 D_81512624; // write-timestamp span of one output buffer at normal sp
 extern f32 D_81512628; // divisor that turns a channel frequency into a phase step
 extern s32 D_8151262C; // noise loop start
 extern s32 D_81512630; // noise loop end
+extern u16 D_81512638[]; // noise loop start per (shift, width)
+extern u32 D_815126AC[]; // NR43 clock divider -> 16.16 step (2 / r, r = 0 treated as 0.5)
 extern s32 D_815310C8; // write-timestamp span of one output buffer
+extern u8* D_815310CC; // noise waveforms, 16 KB per (shift, width)
+extern u8 D_81533790[]; // wave RAM samples, one 4-bit sample per byte
+extern s32 D_815337D0; // offset of the selected noise waveform in D_815310CC
 
 void func_8150E020(void) {
 }
@@ -64,14 +69,65 @@ u32 func_8150E0B4(u16 period) {
     return temp;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150E190.s")
+// Applies NR43: selects the 16 KB noise waveform for (shift, width) and its loop start, and
+// returns the playback step for the clock divider.
+u32 func_8150E190(u16 shift, u16 width, u16 divider) {
+    u32 temp;
+    s32 temp2;
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150E2BC.s")
+    D_815337D0 = (width * 16 + shift) << 14;
+    temp = D_815126AC[divider];
+    temp2 = (f32)temp;
+    temp = (temp2 / 48000.0f) * 24000.0f;
+    D_8151262C = D_81512638[shift * 2 + width];
+    return temp;
+}
+
+// Square channels: 131072 / (2048 - period) Hz -> 16.16 phase step.
+u32 func_8150E2BC(u16 period) {
+    u32 temp;
+
+    temp = ((131072.0f / (0x800 - period)) / D_81512628) * 65536;
+    return temp;
+}
 
 void func_8150E38C(void) {
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150E394.s")
+// One sample (0..0x7F) of waveform `type` at step `pos`: 0-3 are the NRx1 duty cycles 12.5%,
+// 25%, 50% and 75% over 32 steps, 6 reads the selected noise waveform, 7 wave RAM (4-bit << 3).
+// Types 4 and 5 return nothing.
+s32 func_8150E394(u32 type, s32 pos) {
+    switch (type) {
+        case 0:
+            if ((pos >= 4) && (pos < 8)) {
+                return 0x7F;
+            }
+            return 0;
+        case 1:
+            if (pos < 8) {
+                return 0x7F;
+            }
+            return 0;
+        case 2:
+            if (pos < 16) {
+                return 0x7F;
+            }
+            return 0;
+        case 3:
+            if (pos < 8) {
+                return 0;
+            }
+            return 0x7F;
+        case 4:
+        case 5:
+            break;
+        case 6:
+            return (u8)(D_815310CC[pos + D_815337D0] & 0x7F);
+        case 7:
+            return (u8)(D_81533790[pos] << 3);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150E470.s")
 
