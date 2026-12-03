@@ -312,8 +312,8 @@ void func_88201B74(void *arg0, void *arg1) {
         }
         func_88200320(func_8820137C(arg0), func_8820137C(arg1));
 
-        *(s32 *)((u8 *)D_88234630 + (u32)slotB * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
-        *(s32 *)((u8 *)D_88234630 + (u32)slotA * 12 + 8) = 1; // FAKE: the (u32) cast; diff score 689 without it.
+        D_88234630[slotB].changed = 1;
+        D_88234630[slotA].changed = 1;
         if ((slotA == 2 && slotB == 0) || (slotA == 0 && slotB == 2)) {
             func_882002F8((u8 *)arg0 + 0x27, (u8 *)arg1 + 0x27);
         }
