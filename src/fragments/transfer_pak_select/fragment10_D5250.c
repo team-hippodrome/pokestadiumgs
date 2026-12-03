@@ -387,9 +387,7 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             break;
         }
     }
-    // FAKE: the u8* cast on the base orders the address add as addu $t2,$s1,$s4;
-    // indexing the already-u8* arg0 emits the operands reversed.
-    if ((arg2 >= 0) && (((u8 *)arg0)[arg2 + 0x18] == 0)) {
+    if ((arg2 >= 0) && ((arg0 + 0x18)[arg2] == 0)) {
         *(s32 *)(arg0 + 0x10) = arg2;
     }
     if (*(s32 *)arg0 & 0x20000) {
