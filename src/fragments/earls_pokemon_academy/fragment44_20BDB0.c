@@ -61,7 +61,7 @@ void func_8AF1DCD4(void) {
     s32 pad0[3]; // FAKE
     s32 h;
     Buf8AF1DCD4 buf;
-    s32 pad2; // FAKE
+    s32 kx89 = 0x89;
     s32 w;
     u8 *n1;
     u8 *n3;
@@ -71,7 +71,7 @@ void func_8AF1DCD4(void) {
     u8 *snap;
     s32 res;
 
-    func_8AF00504(0x89);
+    func_8AF00504(kx89);
     root = (u8 *)func_8AF003A8(0x89);
     n0 = func_8AC06D8C(root, 0x70696330);
     n1 = func_8AC06D8C(root, 0x70696363);
