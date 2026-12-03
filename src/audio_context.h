@@ -89,7 +89,7 @@ typedef struct SampleDma {
 } SampleDma; // size = 0x10
 
 // Leading part of a sequence player (the full layout is in src/1CDC0.c).
-typedef struct SequencePlayer {
+typedef struct SequencePlayerHead {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;
     /* 0x02 */ u8 pad_02[0x02];
@@ -121,7 +121,7 @@ typedef struct SequencePlayer {
     /* 0xDC */ s32 unk_DC;
     /* 0xE0 */ u8 pad_E0[0x78];
     /* 0x158 */ s8 unk_158[8];
-} SequencePlayer; // size = 0x160
+} SequencePlayerHead; // size = 0x160
 
 typedef struct AudioSlowLoad {
     /* 0x00 */ u8 medium;
@@ -157,15 +157,17 @@ typedef struct unk_func_80014900 {
     /* 0x00 */ u32 unk_00;
     /* 0x04 */ u8 pad_04[0x10];
     /* 0x14 */ unk_func_80014900_entry unk_14[16];
-    /* 0xD4 */ u8 pad_D4[0x14];
+    /* 0xD4 */ s32 unk_D4;
+    /* 0xD8 */ u8 pad_D8[0x10];
     /* 0xE8 */ unk_func_80014900_entry unk_E8[2];
 } unk_func_80014900; // size = 0x100
 
-typedef struct unk_func_80017874 {
-    /* 0x00 */ u8 pad_00[0x08];
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-} unk_func_80017874; // size = 0x0C
+typedef struct AudioCacheEntry {
+    /* 0x00 */ u8 *addr;
+    /* 0x04 */ u32 size;
+    /* 0x08 */ s16 tableType;
+    /* 0x0A */ s16 id;
+} AudioCacheEntry; // size = 0x0C
 
 // Audio thread command queued by func_800186B8: opcode, three argument bytes and a data word.
 // func_80018ED4 reads channel commands through it.
@@ -200,10 +202,70 @@ typedef struct BackgroundCopyRequest {
     OSIoMesg request;
 } BackgroundCopyRequest;
 
+typedef struct {
+    /* 0x00 */ u32 wantSeq;
+    /* 0x04 */ u32 wantFont;
+    /* 0x08 */ u32 wantSample;
+    /* 0x0C */ u32 wantCustom;
+} AudioSessionPoolSplit; // size = 0x10
+
+typedef struct {
+    /* 0x00 */ u32 persistentCommonPoolSize;
+    /* 0x04 */ u32 temporaryCommonPoolSize;
+} AudioCachePoolSplit; // size = 0x8
+
+typedef struct {
+    /* 0x00 */ u32 seqCacheSize;
+    /* 0x04 */ u32 fontCacheSize;
+    /* 0x08 */ u32 sampleBankCacheSize;
+} AudioCommonPoolSplit; // size = 0xC
+
+typedef struct {
+    u8 *startAddr;
+    u8 *curAddr;
+    s32 size;
+    s32 numEntries;
+} AudioAllocPoolT;
+
+typedef struct {
+    u32 numEntries;
+    AudioAllocPoolT pool;
+    AudioCacheEntry entries[16];
+} AudioPersistentCacheT;
+
+typedef struct {
+    u32 nextSide;
+    AudioAllocPoolT pool;
+    AudioCacheEntry entries[2];
+} AudioTemporaryCacheT;
+
+typedef struct {
+    AudioPersistentCacheT persistent;
+    AudioTemporaryCacheT temporary;
+} AudioCacheT;
+
+typedef struct {
+    /* 0x00 */ s8 inUse;
+    /* 0x01 */ s8 origMedium;
+    /* 0x02 */ u8 sampleBankId;
+    /* 0x03 */ u8 pad03[5];
+    /* 0x08 */ u8 *allocatedAddr;
+    /* 0x0C */ void *sampleAddr;
+    /* 0x10 */ u32 size;
+} SampleCacheEntry; // size = 0x14
+
+typedef struct {
+    /* 0x00 */ AudioAllocPoolT pool;
+    /* 0x10 */ SampleCacheEntry entries[1];
+    /* 0x24 */ s32 numEntries;
+} AudioSampleCache; // size = 0x28
+
 typedef struct AudioContext {
-    /* 0x0000 */ u8 unk_0000;
+    /* 0x0000 */ s8 unk_0000;
     /* 0x0001 */ s8 numSynthesisReverbs;
-    /* 0x0002 */ u8 pad_0002[0x0E];
+    /* 0x0002 */ u16 unk_0002;
+    /* 0x0004 */ u16 unk_0004;
+    /* 0x0006 */ u8 unk_0006[0x10 - 6];
     /* 0x0010 */ s32 unk_0010;
     /* 0x0014 */ u8 *unk_0014;
     /* 0x0018 */ SynthesisReverb synthesisReverbs[3];
@@ -243,10 +305,11 @@ typedef struct AudioContext {
     /* 0x2BD4 */ u16 numSequences;
     /* 0x2BD8 */ SoundFont *soundFonts;
     /* 0x2BDC */ s16 specUnk4;
-    /* 0x2BDE */ u8 pad_2BDE[0x4];
-    /* 0x2BE2 */ s16 unk_2BE2;
-    /* 0x2BE4 */ s16 unk_2BE4;
-    /* 0x2BE6 */ s16 unk_2BE6;
+    /* 0x2BDE */ u16 samplingFrequency;
+    /* 0x2BE0 */ u16 aiFrequency;
+    /* 0x2BE2 */ s16 samplesPerFrameTarget;
+    /* 0x2BE4 */ s16 maxAiBufferLength;
+    /* 0x2BE6 */ s16 minAiBufferLength;
     /* 0x2BE8 */ s16 updatesPerFrame;
     /* 0x2BEA */ s16 samplesPerUpdate;
     /* 0x2BEC */ s16 samplesPerUpdateMax;
@@ -254,27 +317,29 @@ typedef struct AudioContext {
     /* 0x2BF0 */ s16 numSequencePlayers;
     /* 0x2BF2 */ u8 unk_2BF2[0x2BF4 - 0x2BF2];
     /* 0x2BF4 */ f32 resampleRate;
-    /* 0x2BF8 */ f32 ticksPerUpdateInv;
-    /* 0x2BFC */ u8 unk_2BFC[0x2C08 - 0x2BFC];
+    /* 0x2BF8 */ f32 updatesPerFrameInv;
+    /* 0x2BFC */ f32 updatesPerFrameInvScaled;
+    /* 0x2C00 */ f32 updatesPerFrameScaled;
+    /* 0x2C04 */ f32 unk_2C04;
     /* 0x2C08 */ s32 sampleDmaBufSize1;
     /* 0x2C0C */ s32 sampleDmaBufSize2;
     /* 0x2C10 */ u8 unk_2C10[0x2C20 - 0x2C10];
     /* 0x2C20 */ s32 sampleDmaBufSize;
-    /* 0x2C24 */ u8 unk_2C24[4];
+    /* 0x2C24 */ s32 maxAudioCmds;
     /* 0x2C28 */ s32 numNotes;
-    /* 0x2C2C */ u8 pad_2C2C[2];
+    /* 0x2C2C */ s16 maxTempoMultiplicative;
     /* 0x2C2E */ s8 unk_2C2E;
     /* 0x2C2F */ u8 pad_2C2F[1];
     /* 0x2C30 */ s32 totalTaskCount;
     /* 0x2C34 */ s32 curAudioFrameDmaCount;
     /* 0x2C38 */ s32 unk_2C38;
     /* 0x2C3C */ s32 unk_2C3C;
-    /* 0x2C40 */ s32 unk_2C40[2];
+    /* 0x2C40 */ s32 abiCmdBufs[2];
     /* 0x2C48 */ s32 unk_2C48;
     /* 0x2C4C */ void *unk_2C4C;
     /* 0x2C50 */ unk_func_80015AB8 unk_2C50[2];
     /* 0x2CF0 */ f32 unk_2CF0;
-    /* 0x2CF4 */ s32 unk_2CF4;
+    /* 0x2CF4 */ s32 refreshRate;
     /* 0x2CF8 */ s16 *unk_2CF8[3];
     /* 0x2D04 */ s16 unk_2D04[3];
     /* 0x2D0A */ u8 pad_2D0A[0x2];
@@ -283,24 +348,58 @@ typedef struct AudioContext {
     /* 0x2D14 */ u32 resetTimer;
     /* 0x2D18 */ void *unk_2D18[5];
     /* 0x2D2C */ s32 unk_2D2C;
-    /* 0x2D30 */ u8 pad_2D30[0x2ED0 - 0x2D30];
+    /* 0x2D30 */ s32 unk_2D30;
+    /* 0x2D34 */ s32 unk_2D34;
+    /* 0x2D38 */ s32 audioSessionPoolSize;
+    /* 0x2D3C */ s32 unk_2D3C;
+    /* 0x2D40 */ s32 externalPoolStartAddr;
+    /* 0x2D44 */ s32 externalPoolCurAddr;
+    /* 0x2D48 */ u8 pad_2D48[0x2D90 - 0x2D48];
+    /* 0x2D90 */ s32 unk_2D90;
+    /* 0x2D94 */ s32 unk_2D94;
+    /* 0x2D98 */ u8 pad_2D98[0x08];
+    /* 0x2DA0 */ s32 unk_2DA0;
+    /* 0x2DA4 */ s32 unk_2DA4;
+    /* 0x2DA8 */ u8 pad_2DA8[0x08];
+    /* 0x2DB0 */ s32 unk_2DB0;
+    /* 0x2DB4 */ s32 unk_2DB4;
+    /* 0x2DB8 */ u8 pad_2DB8[0x2ED0 - 0x2DB8];
     /* 0x2ED0 */ unk_func_80014900 unk_2ED0;
-    /* 0x2FD0 */ u8 pad_2FD0[0x30FC - 0x2FD0];
+    /* 0x2FD0 */ u8 pad_2FD0[0x2FE0 - 0x2FD0];
+    /* 0x2FE0 */ AudioCacheT cache;
+    /* 0x30E0 */ u8 pad_30E0[0x30FC - 0x30E0];
     /* 0x30FC */ s32 unk_30FC;
-    /* 0x3100 */ unk_func_80017874 unk_3100[32];
-    /* 0x3280 */ u8 pad_3280[0x3454 - 0x3280];
-    /* 0x3454 */ u8 unk_3454;
-    /* 0x3455 */ u8 unk_3455;
-    /* 0x3456 */ u8 pad_3456[0x0A];
+    /* 0x3100 */ AudioCacheEntry unk_3100[32];
+    /* 0x3280 */ AudioSampleCache persistentSampleCache;
+    /* 0x32A8 */ AudioSampleCache temporarySampleCache;
+    /* 0x32D0 */ AudioSessionPoolSplit sessionPoolSplit;
+    /* 0x32E0 */ AudioCachePoolSplit cachePoolSplit;
+    /* 0x32E8 */ AudioCommonPoolSplit persistentCommonPoolSplit;
+    /* 0x32F4 */ AudioCommonPoolSplit temporaryCommonPoolSplit;
+    /* 0x3300 */ u8 sampleBankLoadStatus[100];
+    /* 0x3364 */ u8 fontLoadStatus[100];
+    /* 0x33C8 */ u8 seqLoadStatus[140];
+    /* 0x3454 */ vu8 unk_3454;
+    /* 0x3455 */ u8 specId;
+    /* 0x3456 */ u8 pad_3456[0x02];
+    /* 0x3458 */ s32 unk_3458;
+    /* 0x345C */ s32 adsrDecayTable;
     /* 0x3460 */ void *unk_3460;
     /* 0x3464 */ s32 unk_3464;
     /* 0x3468 */ u8 *notes; // Note array, 0x100 bytes per note
-    /* 0x346C */ SequencePlayer seqPlayerRecords[5];
+    /* 0x346C */ SequencePlayerHead seqPlayerRecords[5];
     /* 0x3B4C */ u8 unk_3B4C[0x604C - 0x3B4C];
-    /* 0x604C */ SequencePlayer *seqPlayers[5];
-    /* 0x6060 */ u8 unk_6060[0x60EC - 0x6060];
+    /* 0x604C */ SequencePlayerHead *seqPlayers[5];
+    /* 0x6060 */ u32 unk_6060;
+    /* 0x6064 */ u8 *unk_6064;
+    /* 0x6068 */ u8 *unk_6068;
+    /* 0x606C */ s32 unk_606C;
+    /* 0x6070 */ void *unk_6070;
+    /* 0x6074 */ u8 unk_6074[0x60EC - 0x6074];
     /* 0x60EC */ void *unk_60EC;
-    /* 0x60F0 */ u8 pad_60F0[0x6314 - 0x60F0];
+    /* 0x60F0 */ u8 pad_60F0[0x6214 - 0x60F0];
+    /* 0x6214 */ u8 unk_6214;
+    /* 0x6215 */ u8 pad_6215[0x6314 - 0x6215];
     /* 0x6314 */ u8 cmdWrPos;
     /* 0x6315 */ u8 cmdRdPos;
     /* 0x6316 */ u8 cmdQueueFinished;

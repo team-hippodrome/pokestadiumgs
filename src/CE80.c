@@ -573,45 +573,45 @@ Gfx *func_8000D710(Gfx *arg0, s32 arg1, u8 *arg2)
     Gfx *cmd_gfx2;
     SynthesisReverb *reverb = (SynthesisReverb *)arg2;
 
-    if (reverb->unk_270 != 0) {
+    if (reverb->filterLeft != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = reverb->unk_270;
+        cmd_gfx->words.w1 = reverb->filterLeft;
         cmd_gfx2 = arg0++;
         // FAKE: the shift pair folds to << 0x10; the folded first shift
         // claims one IDO temp-walk slot, which the t-register rotation of
         // both slot blocks depends on.
         cmd_gfx2->words.w0 = ((reverb->resampleFlags << 8) << 8) | 0x07000000 | 0xC70;
-        cmd_gfx2->words.w1 = reverb->unk_280;
+        cmd_gfx2->words.w1 = reverb->filterLeftState;
     }
-    if (reverb->unk_274 != 0) {
+    if (reverb->filterRight != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = reverb->unk_274;
+        cmd_gfx->words.w1 = reverb->filterRight;
         cmd_gfx2 = arg0++;
         // FAKE: same << 0x10 fold, spelled differently from the first slot's
         // chain so uopt does not CSE the two folds into one walk-slot claim.
         cmd_gfx2->words.w0 = ((reverb->resampleFlags << 4) << 12) | 0x07000000 | 0xE10;
-        cmd_gfx2->words.w1 = reverb->unk_284;
+        cmd_gfx2->words.w1 = reverb->filterRightState;
     }
     return arg0;
 }
 
 // Same code as Majora's Mask AudioSynth_MixOtherReverbIndex (src/audio/lib/synthesis.c).
 // D_8011BE90 + 1 is the reverb count and D_8011BE90 + 0x18 the SynthesisReverb array;
-// unk_005 is the index of the reverb to mix in and unk_008 its mix gain.
+// mixReverbIndex is the index of the reverb to mix in and mixReverbStrength its mix gain.
 Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 update_index)
 {
     SynthesisReverb *mix_reverb;
 
-    if (reverb->unk_005 >= gAudioContext.numSynthesisReverbs) {
+    if (reverb->mixReverbIndex >= gAudioContext.numSynthesisReverbs) {
         return cmd;
     }
 
-    mix_reverb = &gAudioContext.synthesisReverbs[reverb->unk_005];
+    mix_reverb = &gAudioContext.synthesisReverbs[reverb->mixReverbIndex];
     if (mix_reverb->downsampleRate == 1) {
         cmd = (Acmd *)func_8000D024((s32)cmd, (u8 *)mix_reverb, update_index);
-        aMix_GS(cmd++, 832 >> 4, reverb->unk_008, 0xC70, 0x3D0);
+        aMix_GS(cmd++, 832 >> 4, reverb->mixReverbStrength, 0xC70, 0x3D0);
         cmd = (Acmd *)func_8000D0CC((s32)cmd, (u8 *)mix_reverb, update_index);
     }
 
@@ -975,7 +975,7 @@ typedef struct {
 
             // Mix the wet channel into the dry left/right pair; the volume is
             // signed and stored at +0x00A.
-            aMix_GS(cmd++, 0x340 >> 4, (s16)reverb->unk_00A, 0xC70, 0x930);
+            aMix_GS(cmd++, 0x340 >> 4, (s16)reverb->volume, 0xC70, 0x930);
 
             sub_delay = reverb->subDelay;
             if (sub_delay != 0) {
@@ -983,19 +983,19 @@ typedef struct {
             }
 
             // Decay the wet channel; +0x8000 is -100%.
-            aMix_GS(cmd++, 0x340 >> 4, reverb->unk_00C + 0x8000, 0xC70, 0xC70);
+            aMix_GS(cmd++, 0x340 >> 4, reverb->decayRatio + 0x8000, 0xC70, 0xC70);
 
             if (((reverb->leakRtl != 0) || (reverb->leakLtr != 0)) && (gAudioContext.unk_2C2E != 3)) {
                 cmd = func_8000D174(cmd, reverb);
             }
 
             if (sub_delay != 0) {
-                if (reverb->unk_005 != -1) {
+                if (reverb->mixReverbIndex != -1) {
                     cmd = func_8000D7B8(cmd, reverb, update_index);
                 }
                 cmd = func_8000DF5C(cmd, reverb, (s16)update_index);
                 cmd = (Acmd *)func_8000DEA8((s32)cmd, num_samples_per_update, (u8 *)reverb, (s16)update_index);
-                aMix_GS(cmd++, 0x340 >> 4, reverb->unk_016, 0x3D0, 0xC70);
+                aMix_GS(cmd++, 0x340 >> 4, reverb->subVolume, 0x3D0, 0xC70);
             }
         }
 
@@ -1011,14 +1011,14 @@ typedef struct {
 
         if (use_reverb) {
             // Filter buffers at +0x270/+0x274.
-            if ((reverb->unk_270 != 0) || (reverb->unk_274 != 0)) {
+            if ((reverb->filterLeft != 0) || (reverb->filterRight != 0)) {
                 cmd = (Acmd *)func_8000D710((Gfx *)cmd, num_samples_per_update * 2, (u8 *)reverb);
             }
 
             if (sub_delay != 0) {
                 cmd = (Acmd *)func_8000E13C((s32)cmd, (u8 *)reverb, (s16)update_index);
             } else {
-                if (reverb->unk_005 != -1) {
+                if (reverb->mixReverbIndex != -1) {
                     cmd = func_8000D7B8(cmd, reverb, update_index);
                 }
                 cmd = func_8000DF5C(cmd, reverb, (s16)update_index);

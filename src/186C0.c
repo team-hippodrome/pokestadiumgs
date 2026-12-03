@@ -109,7 +109,7 @@ s32 func_80017B00(void) {
     if (gAudioContext.unk_3454 != 0) {
         if (func_80011B78() == 0) {
             if (gAudioContext.unk_3454 == 0) {
-                osSendMesg(gAudioContext.unk_6324, (OSMesg)(u32)gAudioContext.unk_3455, OS_MESG_NOBLOCK);
+                osSendMesg(gAudioContext.unk_6324, (OSMesg)(u32)gAudioContext.specId, OS_MESG_NOBLOCK);
             }
 
             D_8008FA80 = NULL;
@@ -125,19 +125,19 @@ s32 func_80017B00(void) {
     }
 
     gAudioContext.unk_2C4C = &gAudioContext.unk_2C50[gAudioContext.unk_2C38];
-    gAudioContext.unk_2C48 = gAudioContext.unk_2C40[gAudioContext.unk_2C38];
+    gAudioContext.unk_2C48 = gAudioContext.abiCmdBufs[gAudioContext.unk_2C38];
 
     index = gAudioContext.unk_2C3C;
     curAiBuffer = gAudioContext.unk_2CF8[index];
 
     gAudioContext.unk_2D04[index] =
-        (s16)((((gAudioContext.unk_2BE2 - samplesRemainingInAi) + 0x80) & ~0xF) + 0x10);
-    if (gAudioContext.unk_2D04[index] < gAudioContext.unk_2BE6) {
-        gAudioContext.unk_2D04[index] = gAudioContext.unk_2BE6;
+        (s16)((((gAudioContext.samplesPerFrameTarget - samplesRemainingInAi) + 0x80) & ~0xF) + 0x10);
+    if (gAudioContext.unk_2D04[index] < gAudioContext.minAiBufferLength) {
+        gAudioContext.unk_2D04[index] = gAudioContext.minAiBufferLength;
     }
 
-    if (gAudioContext.unk_2D04[index] > gAudioContext.unk_2BE4) {
-        gAudioContext.unk_2D04[index] = gAudioContext.unk_2BE4;
+    if (gAudioContext.unk_2D04[index] > gAudioContext.maxAiBufferLength) {
+        gAudioContext.unk_2D04[index] = gAudioContext.maxAiBufferLength;
     }
 
     j = 0;
@@ -178,7 +178,7 @@ s32 func_80017B00(void) {
     task->output_buff = NULL;
     task->output_buff_size = NULL;
     if (1) {}
-    task->data_ptr = (u64 *)gAudioContext.unk_2C40[index];
+    task->data_ptr = (u64 *)gAudioContext.abiCmdBufs[index];
     task->data_size = abiCmdCnt * sizeof(Acmd);
     task->yield_data_ptr = NULL;
     task->yield_data_size = 0;
@@ -289,7 +289,7 @@ void func_80018078(AudioCmd *cmd) {
             break;
         case 0xF9:
             gAudioContext.unk_3454 = 5;
-            gAudioContext.unk_3455 = cmd->data.asInt;
+            gAudioContext.specId = cmd->data.asInt;
             break;
         case 0xFA:
             if (cmd->data.asInt == 0) {
@@ -351,9 +351,9 @@ void func_80018078(AudioCmd *cmd) {
     }
 }
 
-void func_800185A8(s32 arg0, s32 arg1) { SequencePlayer *ptr = (SequencePlayer *)D_80121EDC[arg0]; if (arg1 == 0) arg1 = 1; ptr->unk_01 = 2; ptr->unk_12 = arg1; ptr->unk_20 = -(ptr->unk_1C / (f32)arg1); }
+void func_800185A8(s32 arg0, s32 arg1) { SequencePlayerHead *ptr = (SequencePlayerHead *)D_80121EDC[arg0]; if (arg1 == 0) arg1 = 1; ptr->unk_01 = 2; ptr->unk_12 = arg1; ptr->unk_20 = -(ptr->unk_1C / (f32)arg1); }
 
-void func_800185E8(s32 arg0, s32 arg1) { if (arg1 != 0) { SequencePlayer *ptr = (SequencePlayer *)D_80121EDC[arg0]; ptr->unk_01 = 1; ptr->unk_14 = arg1; ptr->unk_12 = arg1; ptr->unk_1C = 0.0f; ptr->unk_20 = 0.0f; } }
+void func_800185E8(s32 arg0, s32 arg1) { if (arg1 != 0) { SequencePlayerHead *ptr = (SequencePlayerHead *)D_80121EDC[arg0]; ptr->unk_01 = 1; ptr->unk_14 = arg1; ptr->unk_12 = arg1; ptr->unk_1C = 0.0f; ptr->unk_20 = 0.0f; } }
 
 
 void func_80018620(void) {
@@ -436,7 +436,7 @@ extern void func_80018ED4(u8 *, AudioCmd *);
 // Same code as Ocarina of Time Audio_ProcessCmd (src/code/audio_thread.c); GS treats every
 // op >= 0xE0 as global and keeps the sequence players as a pointer array.
 void func_80018828(AudioCmd *cmd) {
-    SequencePlayer *seqPlayer;
+    SequencePlayerHead *seqPlayer;
     u16 channelMask;
     s32 i;
 
@@ -542,11 +542,11 @@ s32 func_80018B78(s32 arg0) {
     if (status == 0) {
     } else {
         func_80018810();
-        if (arg0 == gAudioContext.unk_3455) {
+        if (arg0 == gAudioContext.specId) {
             return -2;
         }
         if (status >= 3) {
-            gAudioContext.unk_3455 = arg0;
+            gAudioContext.specId = arg0;
             return -3;
         }
         osRecvMesg(gAudioContext.unk_6324, &local.message, 1);
@@ -572,9 +572,9 @@ void func_80018C14(void) {
 
 s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
 {
-  SequencePlayer *temp_v1;
+  SequencePlayerHead *temp_v1;
   unk_func_80018ED4 *new_var2;
-  temp_v1 = (SequencePlayer *)D_80121EDC[arg0];
+  temp_v1 = (SequencePlayerHead *)D_80121EDC[arg0];
   if (((u32) (*((u32 *) temp_v1))) >> 31)
   {
     new_var2 = (unk_func_80018ED4 *)temp_v1->channels[arg1];
@@ -583,7 +583,7 @@ s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
   return -1;
 }
 
-extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) { return ((SequencePlayer *)D_80121EDC[arg0])->unk_158[arg1]; }
+extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) { return ((SequencePlayerHead *)D_80121EDC[arg0])->unk_158[arg1]; }
 
 extern s32 D_8011EBD0;
 extern void GbApu_InitAllocator(s32 *, s32, s32);
@@ -594,7 +594,7 @@ void func_80018CC0(s32 arg0, s32 arg1) {
 extern s32 D_8011EBD0; void func_80018CF0(void) { D_8011EBD0 = 0; }
 
 // Flag byte at offset 0 of a sequence player; func_80018CFC sets recalculateVolume (0x04)
-// and applyBend (0x01). Names follow the Majora's Mask SequencePlayer bitfield.
+// and applyBend (0x01). Names follow the Majora's Mask SequencePlayerHead bitfield.
 
 // Same code as Majora's Mask AudioThread_ProcessSeqPlayerCmd (src/audio/lib/thread.c).
 // arg1 is an 8-byte audio command: opcode at 0x0, argument bytes at 0x2 and 0x3, data at 0x4.
@@ -603,30 +603,30 @@ void func_80018CFC(u8 *arg0, u8 *arg1) {
 
     switch (((AudioCmd *)arg1)->op) {
         case 0x41:
-            if (((SequencePlayer *)arg0)->unk_2C != ((AudioCmd *)arg1)->data.asFloat) {
-                ((SequencePlayer *)arg0)->unk_2C = ((AudioCmd *)arg1)->data.asFloat;
+            if (((SequencePlayerHead *)arg0)->unk_2C != ((AudioCmd *)arg1)->data.asFloat) {
+                ((SequencePlayerHead *)arg0)->unk_2C = ((AudioCmd *)arg1)->data.asFloat;
                 ((SequencePlayerFlags *)arg0)->recalculateVolume = TRUE;
             }
             break;
 
         case 0x47:
-            ((SequencePlayer *)arg0)->unk_08 = ((AudioCmd *)arg1)->data.asInt * 48;
+            ((SequencePlayerHead *)arg0)->unk_08 = ((AudioCmd *)arg1)->data.asInt * 48;
             break;
 
         case 0x49:
-            ((SequencePlayer *)arg0)->unk_0C = ((AudioCmd *)arg1)->data.asInt * 48;
+            ((SequencePlayerHead *)arg0)->unk_0C = ((AudioCmd *)arg1)->data.asInt * 48;
             break;
 
         case 0x4E:
-            ((SequencePlayer *)arg0)->unk_0C = ((AudioCmd *)arg1)->data.asInt;
+            ((SequencePlayerHead *)arg0)->unk_0C = ((AudioCmd *)arg1)->data.asInt;
             break;
 
         case 0x48:
-            ((SequencePlayer *)arg0)->unk_0E = ((AudioCmd *)arg1)->data.asSbyte;
+            ((SequencePlayerHead *)arg0)->unk_0E = ((AudioCmd *)arg1)->data.asSbyte;
             break;
 
         case 0x46:
-            ((SequencePlayer *)arg0)->unk_158[((AudioCmd *)arg1)->arg2] = ((AudioCmd *)arg1)->data.asSbyte;
+            ((SequencePlayerHead *)arg0)->unk_158[((AudioCmd *)arg1)->arg2] = ((AudioCmd *)arg1)->data.asSbyte;
             break;
 
         case 0x4A:
@@ -634,39 +634,39 @@ void func_80018CFC(u8 *arg0, u8 *arg1) {
             goto apply_fade;
 
         case 0x4B:
-            fade_volume = ((s32)((AudioCmd *)arg1)->arg1 / 100.0f) * ((SequencePlayer *)arg0)->unk_1C;
+            fade_volume = ((s32)((AudioCmd *)arg1)->arg1 / 100.0f) * ((SequencePlayerHead *)arg0)->unk_1C;
         apply_fade:
-            if (((SequencePlayer *)arg0)->unk_01 != 2) {
-                ((SequencePlayer *)arg0)->unk_24 = ((SequencePlayer *)arg0)->unk_1C;
+            if (((SequencePlayerHead *)arg0)->unk_01 != 2) {
+                ((SequencePlayerHead *)arg0)->unk_24 = ((SequencePlayerHead *)arg0)->unk_1C;
                 if (((AudioCmd *)arg1)->data.asInt == 0) {
-                    ((SequencePlayer *)arg0)->unk_1C = fade_volume;
+                    ((SequencePlayerHead *)arg0)->unk_1C = fade_volume;
                 } else {
                     s32 fade_timer = ((AudioCmd *)arg1)->data.asInt;
 
-                    ((SequencePlayer *)arg0)->unk_01 = 0;
-                    ((SequencePlayer *)arg0)->unk_12 = fade_timer;
-                    ((SequencePlayer *)arg0)->unk_20 = (fade_volume - ((SequencePlayer *)arg0)->unk_1C) / fade_timer;
+                    ((SequencePlayerHead *)arg0)->unk_01 = 0;
+                    ((SequencePlayerHead *)arg0)->unk_12 = fade_timer;
+                    ((SequencePlayerHead *)arg0)->unk_20 = (fade_volume - ((SequencePlayerHead *)arg0)->unk_1C) / fade_timer;
                 }
             }
             break;
 
         case 0x4C:
-            if (((SequencePlayer *)arg0)->unk_01 != 2) {
+            if (((SequencePlayerHead *)arg0)->unk_01 != 2) {
                 if (((AudioCmd *)arg1)->data.asInt == 0) {
-                    ((SequencePlayer *)arg0)->unk_1C = ((SequencePlayer *)arg0)->unk_24;
+                    ((SequencePlayerHead *)arg0)->unk_1C = ((SequencePlayerHead *)arg0)->unk_24;
                 } else {
                     s32 fade_timer = ((AudioCmd *)arg1)->data.asInt;
 
-                    ((SequencePlayer *)arg0)->unk_01 = 0;
-                    ((SequencePlayer *)arg0)->unk_12 = fade_timer;
-                    ((SequencePlayer *)arg0)->unk_20 = (((SequencePlayer *)arg0)->unk_24 - ((SequencePlayer *)arg0)->unk_1C) / fade_timer;
+                    ((SequencePlayerHead *)arg0)->unk_01 = 0;
+                    ((SequencePlayerHead *)arg0)->unk_12 = fade_timer;
+                    ((SequencePlayerHead *)arg0)->unk_20 = (((SequencePlayerHead *)arg0)->unk_24 - ((SequencePlayerHead *)arg0)->unk_1C) / fade_timer;
                 }
             }
             break;
 
         case 0x4D:
-            ((SequencePlayer *)arg0)->unk_34 = ((AudioCmd *)arg1)->data.asFloat;
-            if (((SequencePlayer *)arg0)->unk_34 == 1.0f) {
+            ((SequencePlayerHead *)arg0)->unk_34 = ((AudioCmd *)arg1)->data.asFloat;
+            if (((SequencePlayerHead *)arg0)->unk_34 == 1.0f) {
                 ((SequencePlayerFlags *)arg0)->applyBend = FALSE;
             } else {
                 ((SequencePlayerFlags *)arg0)->applyBend = TRUE;
@@ -847,7 +847,7 @@ s32 func_80019230(s32 arg0, s32 arg1, s32 arg2) {
 // Returns TRUE and writes the sample's loop end and the note's integer sample position when
 // the layer's note is still owned by that layer and plays a real sample.
 s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt) {
-    SequencePlayer *seqPlayer = (SequencePlayer *)D_80121EDC[arg0];
+    SequencePlayerHead *seqPlayer = (SequencePlayerHead *)D_80121EDC[arg0];
     unk_func_8001926C_layer *layer;
     unk_func_8001926C_note *note;
     TunedSample *tunedSample;
@@ -948,7 +948,7 @@ s32 func_800193B8(s32 flags) {
 
                 count++;
                 if ((flags & 1) == 1) {
-                    ((unk_func_800193B8_playback *)playback)->unk_3C = gAudioContext.ticksPerUpdateInv;
+                    ((unk_func_800193B8_playback *)playback)->unk_3C = gAudioContext.updatesPerFrameInv;
                     ((AdsrAction *)(playback + 0x30))->release = 1;
                 }
             }

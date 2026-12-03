@@ -4,6 +4,18 @@
 #include "global.h"
 
 typedef struct {
+    u32 unk_0 : 1;
+    u32 codec : 3;
+    u32 medium : 2;
+    u32 unk_bit26 : 1;
+    u32 isRelocated : 1;
+    u32 size : 24;
+    u8 *sampleAddr;
+    void *loop;
+    void *book;
+} ReverbSample; // size = 0x10
+
+typedef struct {
     /* 0x00 */ s16 numSamplesAfterDownsampling;
     /* 0x02 */ s16 numSamples;
     /* 0x04 */ s16 *unk_04;
@@ -22,23 +34,24 @@ typedef struct {
     /* 0x002 */ u8 framesToIgnore;
     /* 0x003 */ u8 curFrame;
     /* 0x004 */ u8 downsampleRate;
-    /* 0x005 */ s8 unk_005;
+    /* 0x005 */ s8 mixReverbIndex;
     /* 0x006 */ u16 delayNumSamples;
-    /* 0x008 */ s16 unk_008;
-    /* 0x00A */ u16 unk_00A;
-    /* 0x00C */ u16 unk_00C;
+    /* 0x008 */ s16 mixReverbStrength;
+    /* 0x00A */ s16 volume;
+    /* 0x00C */ u16 decayRatio;
     /* 0x00E */ u16 downsamplePitch;
     /* 0x010 */ s16 leakRtl;
     /* 0x012 */ s16 leakLtr;
     /* 0x014 */ u16 subDelay;
-    /* 0x016 */ s16 unk_016;
+    /* 0x016 */ s16 subVolume;
     /* 0x018 */ u8 resampleEffectOn;
     /* 0x019 */ s8 resampleEffectExtraSamples;
     /* 0x01A */ u16 resampleEffectLoadUnk;
     /* 0x01C */ u16 resampleEffectSaveUnk;
-    /* 0x01E */ u8 unk_01E[0x20 - 0x1E];
+    /* 0x01E */ u8 delayNumSamplesAfterDownsampling;
+    /* 0x01F */ u8 pad_01F[1];
     /* 0x020 */ s32 nextReverbBufPos;
-    /* 0x024 */ s32 unk_024;
+    /* 0x024 */ s32 delayNumSamplesUnk;
     /* 0x028 */ s16 *leftReverbBuf;
     /* 0x02C */ s16 *rightReverbBuf;
     /* 0x030 */ s16 *leftLoadResampleBuf;
@@ -47,12 +60,22 @@ typedef struct {
     /* 0x03C */ s16 *rightSaveResampleBuf;
     /* 0x040 */ ReverbBufferEntry bufEntry[2][5];
     /* 0x158 */ ReverbBufferEntry subBufEntry[2][5];
-    /* 0x270 */ s32 unk_270;
-    /* 0x274 */ s32 unk_274;
-    /* 0x278 */ u8 pad_278[0x08];
-    /* 0x280 */ s32 unk_280;
-    /* 0x284 */ s32 unk_284;
-    /* 0x288 */ u8 pad_288[0x2D0 - 0x288];
+    /* 0x270 */ s16 *filterLeft;
+    /* 0x274 */ s16 *filterRight;
+    /* 0x278 */ s16 *filterLeftInit;
+    /* 0x27C */ s16 *filterRightInit;
+    /* 0x280 */ s16 *filterLeftState;
+    /* 0x284 */ s16 *filterRightState;
+    /* 0x288 */ ReverbSample *tunedSampleSample;
+    /* 0x28C */ f32 tunedSampleTuning;
+    /* 0x290 */ ReverbSample sample;
+    /* 0x2A0 */ struct {
+        u32 start;
+        u32 loopEnd;
+        u32 count;
+        u32 sampleEnd;
+    } loop;
+    /* 0x2B0 */ u8 unk_2B0[0x2D0 - 0x2B0];
 } SynthesisReverb; // size = 0x2D0
 
 typedef struct unk_func_8000C6D8 {

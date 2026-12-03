@@ -416,7 +416,7 @@ extern void func_8001F7F0(void *);
 /* Bitfield view of the slot byte at offset 0: bit 7 is set and bit 6 cleared
    when the slot becomes active (the 0x80/0xBF masks in this function). */
 s32 func_80014AA8(s32 arg0, s32 arg1, s32 arg2) {
-    SequencePlayer *obj;
+    SequencePlayerHead *obj;
     s32 index;
     s32 count;
     s32 value;
@@ -1049,18 +1049,18 @@ void func_80015AB8(void *heap, s32 heapSize) {
     switch (osTvType) {
         case OS_TV_PAL:
             ((AudioContext *)D_8011BE90)->unk_2CF0 = 20.03042f;
-            ((AudioContext *)D_8011BE90)->unk_2CF4 = 50;
+            ((AudioContext *)D_8011BE90)->refreshRate = 50;
             break;
 
         case OS_TV_MPAL:
             ((AudioContext *)D_8011BE90)->unk_2CF0 = 16.546f;
-            ((AudioContext *)D_8011BE90)->unk_2CF4 = 60;
+            ((AudioContext *)D_8011BE90)->refreshRate = 60;
             break;
 
         case OS_TV_NTSC:
         default:
             ((AudioContext *)D_8011BE90)->unk_2CF0 = 16.713f;
-            ((AudioContext *)D_8011BE90)->unk_2CF4 = 60;
+            ((AudioContext *)D_8011BE90)->refreshRate = 60;
             break;
     }
 
@@ -1113,7 +1113,7 @@ void func_80015AB8(void *heap, s32 heapSize) {
 
     ((AudioContext *)D_8011BE90)->numSequences = ((AudioContext *)D_8011BE90)->sequenceTable->numEntries;
 
-    ((AudioContext *)D_8011BE90)->unk_3455 = 0;
+    ((AudioContext *)D_8011BE90)->specId = 0;
     ((AudioContext *)D_8011BE90)->unk_3454 = 1;
     func_80011B78();
 
@@ -1935,8 +1935,8 @@ void func_80017874(void) {
     for (i = 0; i < ((AudioContext *)D_8011BE90)->unk_30FC; i++) {
         SampleBankRelocInfo sample_bank_reloc;
 
-        if (((AudioContext *)D_8011BE90)->unk_3100[i].unk_08 == 1) {
-            font_id = func_8001510C(1, ((AudioContext *)D_8011BE90)->unk_3100[i].unk_0A);
+        if (((AudioContext *)D_8011BE90)->unk_3100[i].tableType == 1) {
+            font_id = func_8001510C(1, ((AudioContext *)D_8011BE90)->unk_3100[i].id);
             sample_bank_reloc.sampleBankId1 = ((AudioContext *)D_8011BE90)->soundFonts[font_id].sampleBankId1;
             sample_bank_reloc.sampleBankId2 = ((AudioContext *)D_8011BE90)->soundFonts[font_id].sampleBankId2;
 

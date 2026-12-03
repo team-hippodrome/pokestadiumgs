@@ -252,7 +252,7 @@ void func_80019DE4(void) {
 
             if ((note != playbackState->unk_14->unk_3C) && (playbackState->unk_04 == 0)) {
                 playbackState->unk_30.bits.release = TRUE;
-                playbackState->unk_3C = gAudioContext.ticksPerUpdateInv;
+                playbackState->unk_3C = gAudioContext.updatesPerFrameInv;
                 playbackState->unk_00 = 1;
                 playbackState->unk_04 = 2;
                 goto out;
