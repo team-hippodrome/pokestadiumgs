@@ -2079,7 +2079,7 @@ void func_841098FC(Vec3f *arg0);
 void func_84109B1C(s32 arg0);
 u8 * func_84109B88(Vec3f position, u8 kind);
 void func_84109BA4(u8 *particle, Vec3f position);
-s32 func_8410A2C8(s32 arg0);
+s32 func_8410A2C8(u16 arg0);
 void func_8410A4EC(f32 arg0);
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 void func_8410AE50(u8 *arg0, s16 a1, s16 a2, s16 a3, s16 a4);

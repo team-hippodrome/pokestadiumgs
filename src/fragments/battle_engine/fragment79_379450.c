@@ -116,16 +116,14 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
 
 
 
-s32 func_8410A2C8(s32 arg0) {
+s32 func_8410A2C8(u16 arg0) {
     u8 alpha;
     s32 r;
     s32 g;
     s32 b;
-    s32 *p = &arg0; // FAKE: forces the narrow-parameter home store `sw a0,0(sp)`; 110 without it
-    u16 v = arg0;
-    r = (v >> 11) & 0x1F;
-    g = (v >> 6) & 0x1F;
-    b = (v >> 1) & 0x1F;
+    r = (arg0 >> 11) & 0x1F;
+    g = (arg0 >> 6) & 0x1F;
+    b = (arg0 >> 1) & 0x1F;
     alpha = D_80128C5C.a;
     if (alpha) {
         r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (D_80128C5C.r * alpha)) / 255) >> 3;
@@ -137,7 +135,7 @@ s32 func_8410A2C8(s32 arg0) {
 
 extern void GfxImage_ClearDepthRectangle(u8 *, s32, s32, s32, s32);
 extern void GfxImage_FillCurrent(u8 *, s32);
-extern s32 func_8410A2C8(s32);
+extern s32 func_8410A2C8(u16);
 void func_8410A444(void) {
     s32 value = D_84190204;
     if (value == 0) {
@@ -145,7 +143,7 @@ void func_8410A444(void) {
     } else if (value == -1) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     } else if ((u32)value < 0x10000) {
-        s32 converted = func_8410A2C8(value & 0xFFFF);
+        s32 converted = func_8410A2C8(value);
         GfxImage_FillCurrent(&D_800D0510, converted & 0xFFFF);
     } else {
         GfxImage_FillCurrent(&D_800D0510, 1);
