@@ -31,7 +31,7 @@ extern u16 D_81510AE4[16];
 extern u16 D_81510B04[16];
 extern u16 D_81510B24[16];
 extern u16 D_81510B44[16];
-extern u8* D_8152EA70;
+extern u8* D_8152EA70; // from func_80046980
 extern u8 D_8152FC87; // text draw mode: 0 draw, 1 measure only, 2 additive blend
 extern u8 D_8152FC88; // palette swapped in by the \\R escape
 extern u8* D_8153107C; // glyph widths, 10-pixel font
@@ -102,9 +102,29 @@ s32 func_815091B0(s32 index);
 typedef struct {
     /* 0x0000 */ u8 unk_0000[0x21E4];
     /* 0x21E4 */ OSMesgQueue queue;
-    /* 0x21FC */ u8 unk_21FC[0xC];
-    /* 0x2208 */ u16 buttonBindings;
+    /* 0x21FC */ u8* font1;
+    /* 0x2200 */ u8* font2;
+    /* 0x2204 */ s32 partyIcons;
+    /* 0x2208 */ s16 buttonBindings;
+    /* 0x220A */ u8 unk_220A;
+    /* 0x220B */ u8 unk_220B;
+    /* 0x220C */ u8 unk_220C;
 } GbEmuClient;
+extern GbTextLayout D_81511088;
+extern GbTextLayout D_8151109C;
+extern GbTextLayout D_815110B0;
+extern GbTextLayout D_815110C4;
+extern GbTextLayout D_815110D8;
+extern GbTextLayout D_815110EC;
+extern u8 D_8152FC8C;
+extern u8 D_8152FC60;
+extern u8 D_8152FC68;
+extern u8 D_8152FC7C;
+s32 func_8003514C(void);
+u8* func_80046980(void);
+void func_81503F90(s32 tvType, s32 port, s32 threadId, s32 threadPriority, OSMesgQueue* queue, s32 partyIcons);
+void func_81502E1C(s32 overlay_index, s32 text_offset);
+void func_81502FBC(void);
 extern u32 D_81531078;
 extern s32 D_8152FC98;
 extern OSMesg D_8152EA74;
@@ -1039,7 +1059,68 @@ void func_815093F8(u8* dst) {
     func_80003F74(dst, D_1600010, (u8*)(((u32)D_1600630 + 1) & ~1), 0);
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81509440.s")
+void func_81509440(GbEmuClient* client) {
+    switch (func_8003514C()) {
+        case 1:
+            D_81530F74 = &D_8151109C;
+            break;
+        case 2:
+            D_81530F74 = &D_815110B0;
+            break;
+        case 3:
+            D_81530F74 = &D_815110C4;
+            break;
+        case 4:
+            D_81530F74 = &D_815110D8;
+            break;
+        case 5:
+            D_81530F74 = &D_815110EC;
+            break;
+        case 0:
+        default:
+            D_81530F74 = &D_81511088;
+            break;
+    }
+    D_8152FC80 = 0;
+    D_8152FC8C = client->unk_220C;
+    switch (client->unk_220A) {
+        case 1:
+        case 2:
+            D_8152FC60 = client->unk_220A;
+            break;
+        default:
+            D_8152FC60 = 0;
+            break;
+    }
+    switch (client->unk_220B) {
+        case 1:
+        case 2:
+            D_8152FC68 = client->unk_220B;
+            break;
+        default:
+            D_8152FC68 = 0;
+            break;
+    }
+    D_8152FC7E[0] = (client->buttonBindings & 0xFF00) >> 8;
+    D_8152FC7E[1] = (client->buttonBindings + 1) & 0xFF;
+    func_815048A0();
+    D_8152EA70 = func_80046980();
+    D_8153107C = client->font1;
+    D_81531080 = client->font2;
+    if (*D_8152EA70 == 0) {
+        D_81531084 = D_8153107C + 0x100;
+        D_81531088 = D_81531080 + 0x100;
+    } else {
+        D_81531084 = D_8153107C + 0xB0;
+        D_81531088 = D_81531080 + 0xB0;
+    }
+    func_81506360();
+    func_81503F90(osTvType, func_80064C88(), 5, 0x50, &D_800CE100, client->partyIcons);
+    D_8152FC7C = 0xFF;
+    func_81502FBC();
+    func_81502E1C(0, 1);
+    func_81502E1C(1, 1);
+}
 
 void func_81509674(GbEmuClient* client) {
     u32 count;
