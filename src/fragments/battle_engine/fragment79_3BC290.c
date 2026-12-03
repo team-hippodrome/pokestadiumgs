@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "638E0.h"
+#include "moves.h"
 
 void func_8414CA00(s32 arg0, u8 arg1, u8 arg2) {
     u8 rec[0x20];
@@ -308,7 +309,7 @@ void func_8414D198(void *state, u8 side) {
             func_8414CD18((s32)state, side, move);
             break;
         case 32:
-            if (move == 156) {
+            if (move == REST) {
                 func_8414CDB8((u8 *)state, side, 0);
             } else {
                 func_8414CDB8((u8 *)state, side, 1);
@@ -405,10 +406,10 @@ void func_8414D51C(s32 arg0, u8 arg1) {
         } else {
             value[0x17] |= 0x10;
             switch (move) {
-            case 0x13:
+            case FLY:
                 value[0x17] |= 0x40;
                 break;
-            case 0x5B:
+            case DIG:
                 value[0x17] |= 0x20;
                 break;
             }
@@ -530,7 +531,7 @@ void func_8414D9B8(void *state) {
     case 0x91:
         return;
     }
-    if (view->moves[side] == 0x4C && func_84154B18() == 2) {
+    if (view->moves[side] == SOLARBEAM && func_84154B18() == 2) {
         return;
     }
     view->amount_0A[other] *= 2;
@@ -637,7 +638,7 @@ void func_8414DD94(void *state) {
         case 0x92:
         case 0x95:
         case 0x98:
-            if (view->moves[side] == 0x5B) {
+            if (view->moves[side] == DIG) {
                 view->amount_0A[other] = 0;
             } else {
                 view->amount_0A[other] *= 2;
@@ -645,14 +646,14 @@ void func_8414DD94(void *state) {
             break;
         case 0x7E:
         case 0x93:
-            if (view->moves[side] == 0x13) {
+            if (view->moves[side] == FLY) {
                 view->amount_0A[other] = (u32)((f64)view->amount_0A[other] * 0.5);
             } else {
                 view->amount_0A[other] *= 3;
             }
             break;
         case 0x26:
-            if (view->moves[other] != 0x5A || view->moves[side] == 0x5B) {
+            if (view->moves[other] != FISSURE || view->moves[side] == DIG) {
                 view->amount_0A[other] = 0;
             }
             break;
@@ -668,13 +669,13 @@ void func_8414DD94(void *state) {
         case 0x92:
         case 0x95:
         case 0x98:
-            if (view->moves[side] != 0x5B) {
+            if (view->moves[side] != DIG) {
                 view->amount_0A[other] *= 2;
             }
             break;
         case 0x7E:
         case 0x93:
-            if (view->moves[side] != 0x13) {
+            if (view->moves[side] != FLY) {
                 view->amount_0A[other] *= 3;
             }
             break;
@@ -923,7 +924,7 @@ void func_8414E880(s32 arg0) {
 // Clears amount_0A of the active side when the guard bit selected by its move is set in the
 // opposing side record, and clears amount_0A of the inactive side unless the guard bit is set.
 // move is the byte at +2 of view + side, with view at arg0 + 4; bits 0x40, 0x20 and 0x10 of
-// byte 0x17 in the record gate move groups 0x59/0x5A/0xDE, 0x10/0x12/0x57/0xEF and all
+// byte 0x17 in the record gate move groups EARTHQUAKE/FISSURE/MAGNITUDE, GUST/WHIRLWIND/THUNDER/TWISTER and all
 // other moves respectively. Byte arg0 + 5 is the active side; when side differs from it,
 // func_80062D20 runs the move and the guard bit 0x10 is tested against the other side.
 
@@ -945,17 +946,17 @@ void func_8414EA4C(s32 arg0) {
 
     if (side == *((u8 *)(u32)arg0 + 5)) {
         switch (entry[2]) {
-        case 0x59:
-        case 0x5A:
-        case 0xDE:
+        case EARTHQUAKE:
+        case FISSURE:
+        case MAGNITUDE:
             if (*(u8 *)(mon + 0x17) & 0x40) {
                 view->amount_0A[side] = 0;
             }
             break;
-        case 0x10:
-        case 0x12:
-        case 0x57:
-        case 0xEF:
+        case GUST:
+        case WHIRLWIND:
+        case THUNDER:
+        case TWISTER:
             if (*(u8 *)(mon + 0x17) & 0x20) {
                 view->amount_0A[side] = 0;
             }

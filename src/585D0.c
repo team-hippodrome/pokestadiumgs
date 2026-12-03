@@ -7,6 +7,7 @@
 #include "65820.h"
 #include "4CC20.h"
 #include "641E0.h"
+#include "pokemon.h"
 
 extern s32 GbTower_CheckPakRemoved(s32, u8);
 
@@ -1712,7 +1713,7 @@ void GbSave_ReadGen2BoxPokemon(u8 *mon, s32 port, s32 box, s32 slot) {
         func_8005B314(mon + 52, base->nicknames[slot], (u8 *)func_8004B7A4(mon[0]));
         func_8005B314(mon + 64, base->trainer_names[slot], D_80128570 + port * 112 + 0x52);
         mon[30] = 0;
-        if (base->species[slot] == 0xFD) {
+        if (base->species[slot] == EGG) {
             mon[30] |= 1;
         } else {
             mon[30] &= ~1;

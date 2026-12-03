@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "638E0.h"
+#include "moves.h"
 
 
 extern void *func_84156590(u8);
@@ -37,14 +38,14 @@ void func_8414FC30(u8 *plan, u8 side) {
     slot[4] = 0xFF;
     a1 = *(u16 *)(own + 0x26);
     if (a1 & 0x20) {
-        if (move != 0xAC && move != 0xDD) {
+        if (move != FLAME_WHEEL && move != SACRED_FIRE) {
             slot[4] = 0x19;
         }
     } else if (*(u16 *)(own + 0x26) & 7) {
         a1 = func_84154B30(side)[1];
         a3 = ((u8 *)func_84156590(side))[0xD];
         if (func_84156618(side, a1, 0x20) != 0) {
-            if (a3 < 2 && move != 0xD6 && move != 0xAD) {
+            if (a3 < 2 && move != SLEEP_TALK && move != SNORE) {
                 slot[4] = 1;
             } else {
                 slot[4] = 0xFF;
@@ -57,7 +58,7 @@ void func_8414FC30(u8 *plan, u8 side) {
             } else {
                 x = 0xFF;
             }
-            if (move != 0xD6 && move != 0xAD) {
+            if (move != SLEEP_TALK && move != SNORE) {
                 slot[4] = x;
             } else {
                 slot[4] = 0xFF - x;

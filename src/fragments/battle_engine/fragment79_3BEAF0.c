@@ -1,6 +1,7 @@
 #include "global.h"
 #include "fragment79.h"
 #include "638E0.h"
+#include "moves.h"
 
 
 void func_8414F260(void) {
@@ -197,7 +198,7 @@ void func_8414F748(void *arg0) {
         if (move == 0) {
             break;
         }
-        if (func_84126440(move) == 0 && move != 0xD6 && move != D_84195208[side][0x25]) {
+        if (func_84126440(move) == 0 && move != SLEEP_TALK && move != D_84195208[side][0x25]) {
             record = func_8414C960(record_base + i);
             total += *(s32 *)(record + 0x1C);
             total += *(s32 *)(record + 0x20);

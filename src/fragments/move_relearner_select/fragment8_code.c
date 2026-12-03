@@ -15,6 +15,7 @@
 #include "4420.h"
 #include "3A00.h"
 #include "63CF0.h"
+#include "pokemon.h"
 extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
@@ -402,7 +403,7 @@ u8 *func_82F00C2C(u8 *pokemon) {
 
     gender = func_80064474(pokemon[0], *(u16 *)(pokemon + 0x16));
     species = pokemon[0];
-    if (((species == 29) || (species == 32)) &&
+    if (((species == NIDORAN_FEMALE) || (species == NIDORAN_MALE)) &&
         (HAL_Strcmp((s8 *)(pokemon + 0x34), (s8 *)func_800647C8(pokemon[0])) == 0)) {
         return D_82F031CC;
     }

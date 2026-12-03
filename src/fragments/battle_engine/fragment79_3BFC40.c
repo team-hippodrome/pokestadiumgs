@@ -3,6 +3,7 @@
 #include "638E0.h"
 #include "63CF0.h"
 #include "641E0.h"
+#include "moves.h"
 
 
 extern void *func_84156590(u8);
@@ -60,7 +61,7 @@ void BattlePlan_ScorePoison(u8 *plan, u8 side, u8 move, u8 chance) {
     cursor = func_8414A3A0(side);
     amount = cursor[13] * func_8414A264() * chance / 255;
     ((u32 *)(u32)base)[(u32)side + 13] += amount;
-    if (move == 92) { ((u32 *)(u32)base)[(u32)side + 13] += amount >> 1; }
+    if (move == TOXIC) { ((u32 *)(u32)base)[(u32)side + 13] += amount >> 1; }
     if (func_841556C4(own, 111) != 0) {
         ((u32 *)(u32)base)[(u32)side + 13] += amount;
     }
@@ -159,7 +160,7 @@ void BattlePlan_ScoreStatIncrease(u8 *plan, u8 side, u8 move, u8 chance, u8 stag
     other = func_84154B64(1 - side);
     base = (s32)(u32)plan + 4;
     table = func_8414A3A0(side);
-    if (move == 111 && (own[22] & 1) == 0 && BattleRecord_HasMove(own, 205) != 0) {
+    if (move == DEFENSE_CURL && (own[22] & 1) == 0 && BattleRecord_HasMove(own, ROLLOUT) != 0) {
         *(u8 *)((u32)base + (u32)side + 8) = chance;
         ((u32 *)(u32)base)[(u32)side + 13] += table[11] * func_8414A2C4() * chance / 255;
     }
@@ -582,7 +583,7 @@ void BattlePlan_AddMimicBonus(u8 *plan, u8 side) {
     own = func_84154B64(side);
     other = func_84154B64((1 - (u32)side) & 0xFF);
     move = other[36];
-    if ((move != 0) && (move != 165)) {
+    if ((move != 0) && (move != STRUGGLE)) {
         for (i = 0; i < 4; i++) {
             if (own[i + 4] == move) {
                 return;

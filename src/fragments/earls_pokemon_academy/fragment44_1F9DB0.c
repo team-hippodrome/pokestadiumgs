@@ -4,6 +4,8 @@
 #include "638E0.h"
 #include "641E0.h"
 #include "4CC20.h"
+#include "moves.h"
+#include "types.h"
 extern void _bzero(s32 *, s32);
 extern void _bzero(s32 *, s32);
 
@@ -14,14 +16,14 @@ s32 func_8AF0BB40(s16 move) {
     u16 *table;
     u16 mask;
 
-    if (move == 0xF8) {
+    if (move == FUTURE_SIGHT) {
         result = 0;
-    } else if (move == 0xED) {
+    } else if (move == HIDDEN_POWER) {
         result = 0;
-    } else if (move == 0xFB) {
+    } else if (move == BEAT_UP) {
         result = 0;
     } else {
-        if (type == 0x1B) {
+        if (type == DARK) {
             table = D_8AF2BA9C;
             mask = 0x8000;
         } else {

@@ -4,6 +4,7 @@
 #include "638E0.h"
 #include "6AA80.h"
 #include "36300.h"
+#include "types.h"
 
 
 /* Original debug strings preceding the trainer name and jump tables. */
@@ -250,20 +251,20 @@ extern u8 func_800639C0(u8);
 u8 HeldItem_IsRedundantForType_fragment81(u8 species, u8 held_item) {
     switch (held_item) {
     case 74: // PSNCUREBERRY: reject for Poison or Steel typing.
-        if (func_8006397C(species) == 3 || func_800639C0(species) == 3) {
+        if (func_8006397C(species) == POISON || func_800639C0(species) == POISON) {
             return 1;
         }
-        if (func_8006397C(species) == 9 || func_800639C0(species) == 9) {
+        if (func_8006397C(species) == STEEL || func_800639C0(species) == STEEL) {
             return 1;
         }
         break;
     case 80: // ICE_BERRY: reject for Fire typing.
-        if (func_8006397C(species) == 20 || func_800639C0(species) == 20) {
+        if (func_8006397C(species) == FIRE || func_800639C0(species) == FIRE) {
             return 1;
         }
         break;
     case 79: // BURNT_BERRY: reject for Ice typing.
-        if (func_8006397C(species) == 25 || func_800639C0(species) == 25) {
+        if (func_8006397C(species) == ICE || func_800639C0(species) == ICE) {
             return 1;
         }
         break;
