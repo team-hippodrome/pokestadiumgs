@@ -457,17 +457,12 @@ void func_8130662C(u8 *grid) {
 
 
 void func_81306780(u8 *arg0) {
-    u16 flags;
-    u8 *entry;
+    ControllerState *ctl = &D_800CE060[arg0[0x89]];
+    u16 flags = ctl->buttonsRepeat;
 
-    // D_800CE060 holds four 0x28-byte ControllerState records; +0xC is buttonsRepeat.
-    //@include/controller.h
-    entry = (u8 *)D_800CE060 + *(u8 *)(arg0 + 0x89) * 0x28;
-    flags = *(u16 *)(entry + 0xC);
-    // FAKE: the first two tests reread entry + 0xC instead of flags; diff score 600 without it.
-    if (*(u16 *)(entry + 0xC) & 0x8000) {
+    if (ctl->buttonsRepeat & 0x8000) {
         func_81306178();
-    } else if (*(u16 *)(entry + 0xC) & 0x4000) {
+    } else if (ctl->buttonsRepeat & 0x4000) {
         func_813061E8(arg0);
     } else if (flags & 0x200) {
         func_81306208(arg0);
