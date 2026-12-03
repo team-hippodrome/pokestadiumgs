@@ -1252,42 +1252,34 @@ void func_8002B1CC(void) {
         func_800314D4(0x3117);
         return;
     }
-    index = D_80090B94;
-    if ((index < 0xA) || (index >= 0x10)) {
+    if ((D_80090B94 < 0xA) || (D_80090B94 >= 0x10)) {
         if (D_80090B98 == 0xA) {
             func_800314D4(0x310C);
             func_80031530(6);
-            index = D_80090B94;
         } else if (D_80090B98 == 0xB) {
             func_800314D4(0x3116);
             func_80031530(6);
-            index = D_80090B94;
         }
-        if (index == 0x10) {
+        if (D_80090B94 == 0x10) {
             func_800314D4(0x3115);
             return;
         }
-        if (index == 0x11) {
+        if (D_80090B94 == 0x11) {
             func_800314D4(0x3114);
             return;
         }
     }
-    // FAKE: empty block; it ends the outer if's basic block. Without it the tail
-    // D_80090B98 load is `lui a1; lw a1,(a1)` instead of `lui v0; lw a1,(v0)`; diff score 10.
-    if (1) {
-    }
     sel = D_80090B98;
-    if ((sel == 0xB) && ((index < 0xA) || (index >= 0x10))) {
+    if ((D_80090B98 == 0xB) && ((D_80090B94 < 0xA) || (D_80090B94 >= 0x10))) {
         sel = 0xA;
     }
-    // FAKE: ^ 0 is a no-op. Without it IDO keeps index in a2 rather than v1 for the rest of
-    // the tail; diff score 95.
-    index = func_800265B0(index ^ 0, sel);
+    index = func_800265B0(D_80090B94, sel);
     if (index < 0) {
         index = 0;
     }
     func_800314D4(D_80091900[index]);
 }
+
 /* mkdraft:func_8002B1CC end */
 
 // The two mode dispatch tables are shared with the original loaded rodata.
