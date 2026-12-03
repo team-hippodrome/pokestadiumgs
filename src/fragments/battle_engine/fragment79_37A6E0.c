@@ -71,21 +71,19 @@ void func_8410B104(void) {
     func_8411EF18((u8 *)D_84191208);
     func_8411EF18((u8 *)D_8419120C);
 }
-
 extern void func_8410AE8C(u8 *, s16, s16, s16, s32);
 extern void func_84111248();
 void func_8410B1CC(void) {
-    func_8410AE8C(D_841910E0, (*(s16 *)((u8 *)(D_841911E4) + (0x9A))), (*(s16 *)((u8 *)(D_841911E4) + (0x9C))),
-                  (*(s16 *)((u8 *)(D_841911E4) + (0x9E))), (s32)(*(s16 *)((u8 *)(D_841911E4) + (0xA0))));
-    (*(u8 *)((u8 *)(D_84190428) + (1))) = (u8)((*(u8 *)((u8 *)(D_84190428) + (1))) & 0xFFEF);
+    func_8410AE8C(D_841910E0, *(s16 *)((u8 *)(D_841911E4) + (0x9A)), *(s16 *)((u8 *)(D_841911E4) + (0x9C)),
+                  *(s16 *)((u8 *)(D_841911E4) + (0x9E)), (s32)(*(s16 *)((u8 *)(D_841911E4) + (0xA0))));
+    *(u8 *)((u8 *)(D_84190428) + (1)) = (u8)(*(u8 *)((u8 *)(D_84190428) + (1)) & 0xFFEF);
     func_84111248();
 }
-
 extern void func_841112C8();
 void func_8410B224(void) {
-    func_8410AE8C(D_84190428, (*(s16 *)((u8 *)(D_841911E0) + (0x9A))), (*(s16 *)((u8 *)(D_841911E0) + (0x9C))),
-                  (*(s16 *)((u8 *)(D_841911E0) + (0x9E))), (s32)(*(s16 *)((u8 *)(D_841911E0) + (0xA0))));
-    (*(u8 *)((u8 *)(D_841910E0) + (1))) = (u8)((*(u8 *)((u8 *)(D_841910E0) + (1))) & 0xFFEF);
+    func_8410AE8C(D_84190428, *(s16 *)((u8 *)(D_841911E0) + (0x9A)), *(s16 *)((u8 *)(D_841911E0) + (0x9C)),
+                  *(s16 *)((u8 *)(D_841911E0) + (0x9E)), (s32)(*(s16 *)((u8 *)(D_841911E0) + (0xA0))));
+    *(u8 *)((u8 *)(D_841910E0) + (1)) = (u8)(*(u8 *)((u8 *)(D_841910E0) + (1)) & 0xFFEF);
     func_841112C8();
 }
 
@@ -1053,18 +1051,17 @@ void func_8410E688(u8 *arg0, void *arg1) {
     s16 var_a3;
 
     D_841911E8 = func_8410B330(arg0);
-    if (func_8411DC80((*(u8 *)((u8 *)(arg1) + (0x61F))), &D_8418393C, 8) != 0) {
-        if ((*(u8 *)((u8 *)(arg1) + (0x61F))) == 4) {
+    if (func_8411DC80(*(u8 *)((u8 *)(arg1) + (0x61F)), &D_8418393C, 8) != 0) {
+        if (*(u8 *)((u8 *)(arg1) + (0x61F)) == 4) {
             func_8410DFC4(arg0, arg1);
         }
         var_a3 = func_8411E140((s32)arg1);
     } else {
-        var_a3 = (*(s16 *)((u8 *)(arg1) + (0x20)));
+        var_a3 = *(s16 *)((u8 *)(arg1) + (0x20));
     }
     func_8410B884(arg0, arg1, D_841911E8, var_a3);
     func_8410B704(arg0, arg1, D_841911E8, arg0 + 0xB4);
 }
-
 extern void func_8410B884(u8 *arg0, void *arg1, u8 *arg2, s16 arg3);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32 arg0);
@@ -1072,26 +1069,25 @@ void func_8410E73C(u8 *arg0, void *arg1) {
     s16 var_a3;
 
     D_841911E8 = func_8410B330(arg0);
-    if (func_8411DC80((*(u8 *)((u8 *)(arg1) + (0x61F))), &D_8418393C, 8) != 0) {
+    if (func_8411DC80(*(u8 *)((u8 *)(arg1) + (0x61F)), &D_8418393C, 8) != 0) {
         var_a3 = func_8411E140((s32)arg1);
     } else {
-        var_a3 = (*(s16 *)((u8 *)(arg1) + (0x20)));
+        var_a3 = *(s16 *)((u8 *)(arg1) + (0x20));
     }
     func_8410B884(arg0, arg1, D_841911E8, var_a3);
     func_8410B704(arg0, arg1, D_841911E8, D_841911E8 + 0x50);
 }
-
 s32 func_8411DC80(u16, s32 *, s32);
 s32 func_8411E140(s32 arg0);
 void func_8410E7D0(u8 *arg0, void *arg1) {
     s16 var_a3;
 
     D_841911E8 = func_8410B330(arg0);
-    if ((*(u16 *)((u8 *)(D_84193DD0) + (4))) != 0x11) {
-        if (func_8411DC80((*(u8 *)((u8 *)(arg1) + (0x61F))), &D_8418393C, 8) != 0) {
+    if (*(u16 *)((u8 *)(D_84193DD0) + (4)) != 0x11) {
+        if (func_8411DC80(*(u8 *)((u8 *)(arg1) + (0x61F)), &D_8418393C, 8) != 0) {
             var_a3 = func_8411E140((s32)arg1);
         } else {
-            var_a3 = (*(s16 *)((u8 *)(arg1) + (0x20)));
+            var_a3 = *(s16 *)((u8 *)(arg1) + (0x20));
         }
         func_8410B884(arg0, arg1, D_841911E8, var_a3);
         func_8410B704(arg0, arg1, D_841911E8, D_841911E8 + 0x50);
@@ -1196,13 +1192,12 @@ f32 func_8410EB50(FUNC_8410EB50_PARAMS) {
     func_800371B4((u8 *)pos, arg0 + 0xA8, *(f32 *)(D_841911E8 + 0x44) * distance, angle0, angle1);
     return distance;
 }
-
 f32 func_8410EB50();
 extern void func_8411FEE8(s32);
 void BattleAnim_ModelDispatch_072(void) {
     if (func_8410EB50() <= 1.75f) {
         func_8411FEE8(0);
-        (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+        *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
     }
 }
 
@@ -1553,18 +1548,17 @@ void BattleAnim_ModelDispatch_029(u8 *arg0, s32 arg1) {
                                 *(s16 *)((u8 *)D_841911E8 + 0x90), (s32) * (s16 *)((u8 *)D_841911E8 + 0x92));
     *(s32 *)((u8 *)(D_841911E8 + (D_841911EC * 8)) + 8) = D_84184148;
 }
-
 extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 void BattleAnim_ModelDispatch_030(u8 *arg0, s32 arg1) {
     u8 *temp_v0;
 
     temp_v0 = func_8410B330(arg0);
     D_841911E8 = temp_v0;
-    (*(s16 *)((u8 *)(temp_v0) + (0x92))) = (s16)((*(s16 *)((u8 *)(temp_v0) + (0x92))) + 0xE8);
-    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, (*(f32 *)((u8 *)(D_841911E8) + (0x74))),
-                                (*(s16 *)((u8 *)(D_841911E8) + (0x90))), (s32)(*(s16 *)((u8 *)(D_841911E8) + (0x92))));
+    *(s16 *)((u8 *)(temp_v0) + (0x92)) = (s16)(*(s16 *)((u8 *)(temp_v0) + (0x92)) + 0xE8);
+    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, *(f32 *)((u8 *)(D_841911E8) + (0x74)),
+                                *(s16 *)((u8 *)(D_841911E8) + (0x90)), (s32)(*(s16 *)((u8 *)(D_841911E8) + (0x92))));
     if ((f64)(*(f32 *)((u8 *)(arg0) + (0xAC))) <= 10.0) {
-        (*(f32 *)((u8 *)(arg0) + (0xAC))) = 10.0f;
+        *(f32 *)((u8 *)(arg0) + (0xAC)) = 10.0f;
     }
 }
 
@@ -1584,15 +1578,14 @@ void BattleAnim_ModelDispatch_057(u8 *arg0, s32 arg1) {
                                 *(s16 *)((u8 *)D_841911E8 + 0x90), (s32) * (s16 *)((u8 *)D_841911E8 + 0x92));
     *(s32 *)((u8 *)(D_841911E8 + (D_841911EC * 8)) + 8) = D_84184148;
 }
-
 void BattleAnim_ModelDispatch_058(u8 *arg0, s32 arg1) {
     u8 *temp_v0;
 
     temp_v0 = func_8410B330(arg0);
     D_841911E8 = temp_v0;
-    (*(s16 *)((u8 *)(temp_v0) + (0x92))) = (s16)((*(s16 *)((u8 *)(temp_v0) + (0x92))) + 0xE8);
-    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, (*(f32 *)((u8 *)(D_841911E8) + (0x74))),
-                                (*(s16 *)((u8 *)(D_841911E8) + (0x90))), (s32)(*(s16 *)((u8 *)(D_841911E8) + (0x92))));
+    *(s16 *)((u8 *)(temp_v0) + (0x92)) = (s16)(*(s16 *)((u8 *)(temp_v0) + (0x92)) + 0xE8);
+    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, *(f32 *)((u8 *)(D_841911E8) + (0x74)),
+                                *(s16 *)((u8 *)(D_841911E8) + (0x90)), (s32)(*(s16 *)((u8 *)(D_841911E8) + (0x92))));
 }
 
 void BattleAnim_ModelDispatch_064(u8 *arg0, s32 arg1) {
@@ -1612,16 +1605,15 @@ void BattleAnim_ModelDispatch_064(u8 *arg0, s32 arg1) {
                                 *(s16 *)((u8 *)D_841911E8 + 0x90), (s32) * (s16 *)((u8 *)D_841911E8 + 0x92));
     *(s32 *)((u8 *)(D_841911E8 + (D_841911EC * 8)) + 8) = D_84184148;
 }
-
 void BattleAnim_ModelDispatch_065(u8 *arg0, s32 arg1) {
     u8 *temp_v0;
 
     temp_v0 = func_8410B330(arg0);
     D_841911E8 = temp_v0;
-    (*(s16 *)((u8 *)(temp_v0) + (0x92))) = (s16)((*(s16 *)((u8 *)(temp_v0) + (0x92))) + 0xE8);
-    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, (*(f32 *)((u8 *)(D_841911E8) + (0x74))),
-                                (*(s16 *)((u8 *)(D_841911E8) + (0x90))), (s32)(*(s16 *)((u8 *)(D_841911E8) + (0x92))));
-    (*(f32 *)((u8 *)(arg0) + (0xB0))) = (f32)((f64)(*(f32 *)((u8 *)(arg0) + (0xB0))) * 0.599999999999999978);
+    *(s16 *)((u8 *)(temp_v0) + (0x92)) = (s16)(*(s16 *)((u8 *)(temp_v0) + (0x92)) + 0xE8);
+    Camera_ComputeEyeFromAngles(arg0 + 0xB4, arg0 + 0xA8, *(f32 *)((u8 *)(D_841911E8) + (0x74)),
+                                *(s16 *)((u8 *)(D_841911E8) + (0x90)), (s32)(*(s16 *)((u8 *)(D_841911E8) + (0x92))));
+    *(f32 *)((u8 *)(arg0) + (0xB0)) = (f32)((f64)(*(f32 *)((u8 *)(arg0) + (0xB0))) * 0.599999999999999978);
 }
 
 /* mkdraft:func_84110118 begin */
@@ -1650,72 +1642,64 @@ void func_84110264(u8 *arg0, s32 arg1) {
     *(s16 *)(D_841911E8 + 0x3C) = 0;
     *(s32 *)(D_841911E8 + D_841911EC * 8 + 8) = D_84184148;
 }
-
 extern void func_8410CC90(u8 *, s32, s16);
 extern void func_84120BB4(u8 *, s32);
 void BattleAnim_ModelDispatch_190(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);
-    func_8410CC90(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    func_8410CC90(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-
 extern void func_8410C934(u8 *, s32, s16);
 void BattleAnim_ModelDispatch_001(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120BB4(arg0, arg1);
-    func_8410C934(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    func_8410C934(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-
 extern void func_8410CAE4(u8 *, s32, s16);
 extern void func_84120C20(u8 *, s32);
 void BattleAnim_ModelDispatch_078(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120C20(arg0, arg1);
-    func_8410CAE4(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    func_8410CAE4(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-
 extern void func_8410ED98(u8 *, s32, s32);
 extern void func_84120E14(s32);
 void BattleAnim_ModelDispatch_099(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120E14(arg1);
     func_8410ED98(arg0, arg1, 0);
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-
 extern void func_84120960(u8 *, s32);
 void BattleAnim_ModelDispatch_085(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120960(arg0, arg1);
-    func_8410C934(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    func_8410C934(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-
 extern void func_84120A50(u8 *, s32);
 void BattleAnim_ModelDispatch_106(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120A50(arg0, arg1);
-    func_8410CD3C(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    func_8410CD3C(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-
 extern void func_84120CA4(u8 *, s32);
 void BattleAnim_ModelDispatch_036(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120CA4(arg0, arg1);
-    func_8410CC90(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    func_8410CC90(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-
 extern void func_84120D34(u8 *, s32);
 void BattleAnim_ModelDispatch_043(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_84120D34(arg0, arg1);
-    func_8410CC90(arg0, arg1, (*(s16 *)((u8 *)(D_841911E8) + (0x98))));
-    (*(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8))) = (s32)D_84184148;
+    func_8410CC90(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
+    *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
 
 extern void func_8410B420(u8 *, void *, s16);
