@@ -282,12 +282,10 @@ void func_84111DB4(u8 *arg0, s32 arg1) {
     ModelAnim_SetFrame(arg0, (s16) arg1);
 }
 
-extern void ModelAnim_SetEventTrack();
-void func_84111E50(arg0)
-u8 *arg0;
-{
+extern s32 ModelAnim_SetEventTrack(void *arg0, s32 arg1);
+void func_84111E50(u8 *arg0, s32 arg1) {
     if ((*(u16 *)(arg0 + 0x56) & 1) == 0) {
-        ModelAnim_SetEventTrack();
+        ModelAnim_SetEventTrack(arg0, arg1);
     }
 }
 
