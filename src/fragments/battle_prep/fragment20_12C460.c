@@ -1028,7 +1028,7 @@ void func_82605E04(void *arg0, void *arg1) {
 
     state = **(u8 ***)((u8 *)arg0 + 0x110);
     count = *(s16 *)(state + 0x88);
-    quotient = *(s16 *)(state + 0x88) / 4; // FAKE: count
+    quotient = *(s16 *)(state + 0x88) / 4;
     remainder = count % 4;
     desc->unk_10.unk_00 = 0;
     desc->unk_14 = 44;
