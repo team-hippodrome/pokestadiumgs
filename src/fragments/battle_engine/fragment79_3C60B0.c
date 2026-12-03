@@ -73,7 +73,9 @@ void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32
     f32 anchor_x;
     f32 anchor_y;
     f32 anchor_z;
-    UNUSED s32 pad[3];
+    f32 bone_x;
+    f32 bone_y;
+    f32 bone_z;
     f32 diff_x;
     f32 diff_y;
     f32 diff_z;
@@ -85,9 +87,13 @@ void BattleAnim_CalcVectorAtToDm(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f32
     anchor_y = anchor_pos.y;
     anchor_z = anchor_pos.z;
 
-    diff_x = bone_pos.x - anchor_pos.x;
-    diff_y = bone_pos.y - anchor_pos.y;
-    diff_z = bone_pos.z - anchor_pos.z;
+    bone_x = bone_pos.x;
+    bone_y = bone_pos.y;
+    bone_z = bone_pos.z;
+
+    diff_x = bone_x - anchor_pos.x;
+    diff_y = bone_y - anchor_pos.y;
+    diff_z = bone_z - anchor_pos.z;
 
     if (diff_x == 0.0f || diff_y == 0.0f || diff_z == 0.0f) {} // karodo
 
@@ -107,8 +113,9 @@ void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f3
     f32 anchor_x;
     f32 anchor_y;
     f32 anchor_z;
-    UNUSED s32 pad[2];
+    f32 bone_x;
     f32 bone_y;
+    f32 bone_z;
     f32 diff_x;
     f32 diff_y;
     f32 diff_z;
@@ -120,14 +127,16 @@ void BattleAnim_CalcVectorAtToDm2(f32* arg0, f32* arg1, f32* arg2, f32* arg3, f3
     anchor_y = anchor_pos.y;
     anchor_z = anchor_pos.z;
 
+    bone_x = bone_pos.x;
     bone_y = bone_pos.y;
+    bone_z = bone_pos.z;
     if (bone_y < 0.0f) {
         bone_y = 0.0f;
     }
 
-    diff_x = bone_pos.x - anchor_pos.x;
+    diff_x = bone_x - anchor_pos.x;
     diff_y = bone_y - anchor_pos.y;
-    diff_z = bone_pos.z - anchor_pos.z;
+    diff_z = bone_z - anchor_pos.z;
 
     if (diff_x == 0.0f || diff_y == 0.0f || diff_z == 0.0f) {} // karodo
 
