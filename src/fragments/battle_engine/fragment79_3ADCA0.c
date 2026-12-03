@@ -339,19 +339,16 @@ void func_8413F32C(s16 arg0, s16 arg1, u8 arg2) {
 
 void func_8413F390(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
     s32 i;
-    s32 pad[1]; // FAKE
-    {
-        u8 buf[8];
+    u8 buf[10];
 
-        i = 0;
-        do {
-            buf[i++] = arg3 % 10;
-            arg3 /= 10;
-            arg2--;
-        } while ((arg3 > 0) || (arg2 > 0));
-        for (i -= 1; i >= 0; i--, arg0 += 6) {
-            func_8413F32C(arg0, arg1, buf[i]);
-        }
+    i = 0;
+    do {
+        buf[i++] = arg3 % 10;
+        arg3 /= 10;
+        arg2--;
+    } while ((arg3 > 0) || (arg2 > 0));
+    for (i -= 1; i >= 0; i--, arg0 += 6) {
+        func_8413F32C(arg0, arg1, buf[i]);
     }
 }
 
