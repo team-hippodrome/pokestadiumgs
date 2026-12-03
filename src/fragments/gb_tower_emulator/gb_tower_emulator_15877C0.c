@@ -49,6 +49,14 @@ extern GfxImage* D_8152E954;
 extern u8 D_1600010[];
 extern u8 D_1600630[];
 extern u8 D_16061C0[];
+s32 func_80064C88(void);
+s32 func_8005DF48(s32 index);
+s32 func_8150FE44(void);
+void func_81502FBC(void);
+extern u8 D_8152FC5A;
+extern u8* D_8152EA50;
+extern u8 D_8152FC80;
+extern s32 D_8152FC54;
 
 
 // Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
@@ -563,7 +571,20 @@ void func_81503F50(GbEmuContext* emu, s32 value, s32 bank) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506360.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506444.s")
+s32 func_81506444(s32 poly, s32 crc, s32 data) {
+    s32 i;
+
+    for (i = 8; i != 0; i--) {
+        if ((crc ^ data) & 1) {
+            crc >>= 1;
+            crc ^= poly;
+        } else {
+            crc >>= 1;
+        }
+        data >>= 1;
+    }
+    return crc;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815064D8.s")
 
@@ -574,9 +595,27 @@ void func_815067C4(void) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815067CC.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506894.s")
+void func_81506894(u8* arg0) {
+    u16 sum = 0;
+    s32 i;
+    u8* p = arg0 + 0x14F99;
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_8150690C.s")
+    for (i = 0xA009; i < 0xAC8C; i++) {
+        sum += *p++;
+    }
+    arg0[0x15C9D] = sum;
+    arg0[0x15C9E] = sum >> 8;
+}
+
+void func_8150690C(GbEmuContext* emu) {
+    if (emu->unk_5D45 >= 5) {
+        if (func_8005DF48(func_80064C88()) == 0) {
+            D_8152FC5A = 0;
+            bzero(D_8152EA50, 0x2800);
+            func_81502FBC();
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506968.s")
 
@@ -586,7 +625,15 @@ void func_815067C4(void) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815091B0.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815092BC.s")
+void func_815092BC(s32 romAddress, void* dst, s32 size) {
+    if ((u32)size < 0x2000) {
+        osWritebackDCache(dst, size);
+        osInvalDCache(dst, size);
+    } else {
+        osWritebackDCacheAll();
+    }
+    func_80003F74(dst, (u8*)romAddress, (u8*)(romAddress + size), 0);
+}
 
 void func_81509328(s32 romOffset, void* dst, s32 size) {
     func_815092BC(func_800356CC(9) + romOffset, dst, size);
@@ -611,4 +658,8 @@ void func_815093F8(u8* dst) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81509674.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815097B0.s")
+void func_815097B0(UNUSED s32 arg0) {
+    if ((D_800CDA58 == 0) && (D_8152FC80 == 2) && ((D_8152FC54 == 0) || (D_8152FC54 == 6))) {
+        func_8150FE44();
+    }
+}
