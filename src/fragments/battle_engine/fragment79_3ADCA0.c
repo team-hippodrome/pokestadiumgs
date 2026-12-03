@@ -140,11 +140,8 @@ void func_8413E8DC(void) {
 }
 
 extern s32 func_8413E890(f32);
-// FAKE: the 4th parameter is u16 in retail. Declaring it here as unsigned int keeps this
-// function's call site byte-identical (the u16 argument zero-extends into the register the
-// same way) without introducing a u16 prototype, which would change the later
-// func_800459AC callers in this TU from lw to lhu.
-extern s32 func_800459AC(s32, s32, s32, unsigned int, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
+                          s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 
 
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
@@ -626,13 +623,7 @@ void func_84140474(void *arg0) {
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
-    // FAKE: this TU has no prototype for func_800459AC, so the earlier call in
-    // func_841402FC leaves it implicitly declared as returning int and IDO keeps the
-    // unused result in $t2 to the end of the function. A discarded-test position drops
-    // that web; with a plain call the four hoisted rectangle constants move from
-    // $t2..$t5 to $t3,$t4,$t5,$ra (differ: 60 mismatched words).
-    if (func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0)) {
-    }
+    func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
     gSPTextureRectangleFlip(D_800D0510++, 0, ((unk_func_84140474 *)arg0)->y << 2,
                             (((unk_func_84140474 *)arg0)->width - 1) << 2,
                             (((unk_func_84140474 *)arg0)->y + 0x3F) << 2, 0, 0, 0, 0x400, 0);
