@@ -63,6 +63,20 @@ void* func_8004C874(s32 arg0, s32 arg1);
 void func_8004C398(void);
 extern s8 D_8152FCB0[]; // strings copied from the message table
 extern s8* D_81530CB0[0x18];
+typedef struct {
+    /* 0x00 */ u16* x;
+    /* 0x04 */ u8* y;
+    /* 0x08 */ s8* lineHeight;
+    /* 0x0C */ s8* fontSize;
+    /* 0x10 */ s8* palette;
+} GbTextLayout;
+extern GbTextLayout* D_81530F74;
+extern u8 D_81530F78[];
+s32 func_81501DCC(u16* fb, s32 x, s32 y, s32 lineHeight, s32 fontSize, s32 palette, u8* str);
+void func_81502698(s32 dst, u16* src, s32 color, s32 width, s32 height);
+extern u8 D_8152FC7E[2];
+extern u16 D_8152FCAA;
+extern u16 D_8152FCAC;
 
 
 // Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
@@ -526,7 +540,15 @@ void func_815024B8(u16* dst) {
 void func_81502BB4(void) {
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502BBC.s")
+void func_81502BBC(s32 dst, s32 color, s32 width) {
+    s32 i;
+
+    for (i = 8; i < width - 8; i += 8) {
+        func_81502698(dst + i * 2, (u16*)(D_8153108C + 0x84E8), color, 8, 0x10);
+    }
+    func_81502698(dst, (u16*)(D_8153108C + 0x83E8), color, 8, 0x10);
+    func_81502698(dst + (width - 8) * 2, (u16*)(D_8153108C + 0x85E8), color, 8, 0x10);
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502CC0.s")
 
@@ -577,7 +599,22 @@ void func_81503F50(GbEmuContext* emu, s32 value, s32 bank) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81503F90.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815048A0.s")
+void func_815048A0(void) {
+    if ((D_8152FC7E[0] == D_8152FC7E[1]) || (D_8152FC7E[0] >= 5) || (D_8152FC7E[1] >= 5)) {
+        D_8152FC7E[0] = 0;
+        D_8152FC7E[1] = 1;
+    }
+    D_8152FCAA = (D_8152FC7E[0] == 1)   ? 0x20
+                 : (D_8152FC7E[0] == 2) ? 0x10
+                 : (D_8152FC7E[0] == 3) ? 2
+                 : (D_8152FC7E[0] == 4) ? 4
+                                        : 0x1000;
+    D_8152FCAC = (D_8152FC7E[1] == 0)   ? 0x1000
+                 : (D_8152FC7E[1] == 2) ? 0x10
+                 : (D_8152FC7E[1] == 3) ? 2
+                 : (D_8152FC7E[1] == 4) ? 4
+                                        : 0x20;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815049AC.s")
 
@@ -682,9 +719,26 @@ void func_8150690C(GbEmuContext* emu) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506D9C.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815090B8.s")
+void func_815090B8(u16* fb, s32 index) {
+    if (index < 0) {
+        func_81501DCC(fb, *(D_81530F74->x - index), *(D_81530F74->y - index), *(D_81530F74->lineHeight - index),
+                      *(D_81530F74->fontSize - index), *(D_81530F74->palette - index), D_81530F78);
+    } else {
+        func_81501DCC(fb, D_81530F74->x[index], D_81530F74->y[index], D_81530F74->lineHeight[index],
+                      D_81530F74->fontSize[index], D_81530F74->palette[index], (u8*)D_81530CB0[index]);
+    }
+}
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815091B0.s")
+s32 func_815091B0(s32 index) {
+    D_8152FC87 = 1;
+    if (index < 0) {
+        return func_81501DCC(NULL, *(D_81530F74->x - index), *(D_81530F74->y - index), *(D_81530F74->lineHeight - index),
+                             *(D_81530F74->fontSize - index), *(D_81530F74->palette - index), D_81530F78);
+    } else {
+        return func_81501DCC(NULL, D_81530F74->x[index], D_81530F74->y[index], D_81530F74->lineHeight[index],
+                             D_81530F74->fontSize[index], D_81530F74->palette[index], (u8*)D_81530CB0[index]);
+    }
+}
 
 void func_815092BC(s32 romAddress, void* dst, s32 size) {
     if ((u32)size < 0x2000) {
