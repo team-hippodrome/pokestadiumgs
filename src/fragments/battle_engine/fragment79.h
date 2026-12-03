@@ -2737,8 +2737,8 @@ typedef struct unk_3ADCA0 {
     /* 0x23 */ u8 unk_23;
     /* 0x24 */ u8 unk_24;
     /* 0x25 */ u8 unk_25;
-    /* 0x26 */ u8 unk_26[0xA];
-} unk_3ADCA0; // size = 0x30
+    /* 0x26 */ u8 unk_26[0x2];
+} unk_3ADCA0; // size = 0x28
 
 /* Battle effect/particle node used across fragment79_36F8B0.c and fragment79_375530.c (size = 0xA0). */
 typedef struct unk_36F8B0 {
