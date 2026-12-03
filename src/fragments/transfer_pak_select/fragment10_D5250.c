@@ -380,17 +380,13 @@ void func_82801510(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     *(f32 *)(arg0 + 0x08) = 0.0f;
     func_82801278(arg0, 1);
 
-    // FAKE: the do-while(0) keeps the 0x18 byte walk in $v0; a bare loop lets IDO
-    // color it $v1 and the walk pointer at arg0+0x18 diverges.
-    do {
-        for (i = 0; i < 4; i++) {
-            if (arg0[i + 0x18] == 0) {
-                *(f32 *)(arg0 + i * 4 + 0x98) = 0.0f;
-                *(s32 *)(arg0 + 0x10) = i;
-                break;
-            }
+    for (i = 0; i < 4; i++) {
+        if (arg0[i + 0x18] == 0) {
+            *(f32 *)(arg0 + i * 4 + 0x98) = 0.0f;
+            *(s32 *)(arg0 + 0x10) = i;
+            break;
         }
-    } while (0);
+    }
     // FAKE: the u8* cast on the base orders the address add as addu $t2,$s1,$s4;
     // indexing the already-u8* arg0 emits the operands reversed.
     if ((arg2 >= 0) && (((u8 *)arg0)[arg2 + 0x18] == 0)) {
