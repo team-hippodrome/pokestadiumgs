@@ -1657,8 +1657,8 @@ SECTIONS
         fragment16_DATA_START = .;
         fragments_title_screen_fragment16_header = .;
         build/asm/us/data/fragments/title_screen/fragment16_header.o(.data);
-        fragments_title_screen_fragment16_data_data = .;
-        build/asm/us/data/fragments/title_screen/fragment16_data.data.o(.data);
+        fragments_title_screen_fragment16_code_data = .;
+        build/src/fragments/title_screen/fragment16_code.o(.data);
         fragments_title_screen_fragment16_10E250 = .;
         build/src/fragments/title_screen/fragment16_10E250.o(.data);
         fragments_title_screen_fragment16_10F180_data = .;
@@ -1671,7 +1671,6 @@ SECTIONS
         build/asm/us/data/10F1C0.rodata.o(.rodata);
         build/asm/us/data/fragments/title_screen/fragment16_header.o(.rodata);
         fragments_title_screen_fragment16_code = .;
-        build/src/fragments/title_screen/fragment16_code.o(.data);
         fragments_title_screen_fragment16_tail_data = .;
         build/asm/us/data/fragments/title_screen/fragment16_tail.data.o(.data);
         fragment16_RODATA_END = .;

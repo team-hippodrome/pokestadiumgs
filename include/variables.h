@@ -931,7 +931,7 @@ extern u8 D_81C00972[];
 extern u8 D_81C00976[];
 extern u8 D_82000000;
 extern s16 D_82001C10[];
-extern u8 D_82001C38[];
+extern s32 D_82001C38[][2];
 extern void* D_82001CD0;
 extern s32 D_82001CD4;
 extern s32 D_82001D50;

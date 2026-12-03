@@ -424,14 +424,6 @@ SECTIONS
     {
         build/src/fragments/title_screen/fragment16_code.o(.bss)
     }
-    /* func_82000794's six function-static phase lengths live in fragment
-     * 16's loaded data at D_82001CD8..D_82001CEC; IDO only reloads them
-     * after calls when they are statics of that function. The data image
-     * supplies their values. */
-    .fragment16_fade_lengths_data 0x82001CD8 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/title_screen/fragment16_code.o(.data)
-    }
     /* Adjacent state halfwords used by the fragment 17 panel helpers. */
     .fragment17_state_10C32_bss 0x82210C32 (NOLOAD) : SUBALIGN(2)
     {
@@ -732,7 +724,6 @@ ASSERT(SIZEOF(.fragment21_timer_8F78_bss) == 16,
 .L81307278 = func_81307228 + 0x50;
 .L81307280 = func_81307228 + 0x58;
 ASSERT(SIZEOF(.fragment20_slot_fade_data) == 0x1F0, "fragment 20 slot fade limits footprint changed");
-ASSERT(SIZEOF(.fragment16_fade_lengths_data) == 0x20, "fragment 16 fade lengths footprint changed");
 ASSERT(SIZEOF(.fragment10_panel_color_bss) == 16, "fragment 10 panel color footprint changed");
 ASSERT(SIZEOF(.fragment22_preview_state) == 32, "fragment 22 preview state footprint changed");
 ASSERT(SIZEOF(.fragment79_random_bytes) == 16, "fragment 79 random buffer footprint changed");

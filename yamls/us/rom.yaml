@@ -727,7 +727,7 @@
     - [0x10D470, textbin, fragments/title_screen/fragment16_header]
     - [0x10D490, c,       fragments/title_screen/fragment16_code]
     - [0x10E250, c,       fragments/title_screen/fragment16_10E250]
-    - [0x10F080, data,    fragments/title_screen/fragment16_data]
+    - [0x10F080, .data,   fragments/title_screen/fragment16_code]
     - [0x10F170, .data,   fragments/title_screen/fragment16_10E250] # func_82001344's ticker static.
     - [0x10F180, data,    fragments/title_screen/fragment16_10F180]
     - [0x10F1A0, .rodata, fragments/title_screen/fragment16_10E250] # Jump tables.
