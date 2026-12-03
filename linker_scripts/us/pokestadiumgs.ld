@@ -762,7 +762,6 @@ SECTIONS
         build/src/7A50.o(.bss);
         build/src/8470.o(.bss);
         build/src/95C0.o(.bss);
-        build/src/9E00.o(.bss);
         build/src/AC80.o(.bss);
         build/src/BF50.o(.bss);
         build/src/C180.o(.bss);
@@ -799,6 +798,8 @@ SECTIONS
         build/src/28D40.o(.bss);
         build/src/290C0.o(.bss);
         build/asm/us/data/unk_bss3.bss.o(.bss);
+        build/src/9E00.o(.bss);
+        build/asm/us/data/unk_bss3b.bss.o(.bss);
         /* datamig_bss.ld places the real C audio objects (src/290C0.o)
          * separately. Keep their original 0x800D1A90..0x800D2630
          * loader-cleared RAM span here. */
