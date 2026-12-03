@@ -1211,7 +1211,7 @@ s32 func_8AE03214(s16 arg0) {
 
 extern void _bzero(void *, s32);
 s32 func_8AE032C8(arg0, arg1)
-volatile int arg0;
+int arg0;
 s32 arg1;
 {
     char *result;

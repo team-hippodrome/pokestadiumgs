@@ -756,8 +756,7 @@ s32 func_81803D80(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 distance;
     f32 best_distance;
     u8 *node;
-    s32 pad0; // FAKE: unreferenced; together with pad1 it sets the 0xB0 frame and the
-    s32 pad1; // FAKE: spill offsets of the locals above.
+    s32 pad1; // FAKE: unreferenced; sets the frame size and the spill offsets of the locals above.
 
     // Bit 29 of the selected-node word: set when the menu grants free cursor movement.
     wrap = (*(u32 *)((u8 *)arg0 + 16) << 2) >> 31;

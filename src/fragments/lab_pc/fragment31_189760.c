@@ -620,7 +620,6 @@ void func_8821811C(void) {
         if (*(s32 *)(D_88234564 + 0x1C) != 2) {
             func_882001E8();
             func_882052F8();
-    if (i) { } // FAKE
             gSPDisplayList(D_800D0510++, D_80094E38); func_8004D27C(D_8800ECC0, 0x80, 1);
             func_88002BA0(0xDC, 0xDC, 0xB4);
             func_88200180(0);

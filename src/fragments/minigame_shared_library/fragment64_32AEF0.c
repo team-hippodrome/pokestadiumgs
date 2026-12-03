@@ -222,7 +222,7 @@ void func_87F08C68(s8 *arg0, void *arg1)
 
 
 s32 func_87F08D6C(void *arg0, s32 arg1, f32 arg2, f32 arg3, s32 arg4, s32 arg5) {
-    volatile Func87F08D6C_Local local;
+    Func87F08D6C_Local local;
     s32 result;
 
     if (arg0 == NULL) {

@@ -1399,7 +1399,6 @@ void func_826067D4(arg0)
     if (5 == arg0[0]) {
         mode = 1;
     }
-    a++; // FAKE
     a--; // FAKE
     if (mode == 1) {
         t = arg0[4];
@@ -1435,7 +1434,6 @@ void func_826067D4(arg0)
             arg0[4] = t + 1;
         } else {
             done = 1;
-            do { } while (0); // FAKE
         }
     }
     if (done) {
@@ -3072,7 +3070,7 @@ extern void func_8004D150(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C990(s32, s32);
 void func_8260C988(void *arg0, s32 arg1) {
     s32 pad1; // FAKE: keeps the 0x70 frame; differ score 38 without it
-    s32 px; s32 yoff; volatile s16 y; s16 x; s32 result;
+    s32 px; s32 yoff; s16 y; s16 x; s32 result;
     u8 *base; s32 index; s16 *table; s32 row; s32 cols; s32 step = 0x87;
     base = (u8 *)arg0 + 0x30;
     if (*(s16 *)((u8 *)arg0 + 0x34) != 0) {
@@ -4212,7 +4210,6 @@ s32 func_8260F7FC(s32 arg0) {
     if (func_8004C8C0(0x6D)) {
         flags |= 0x80;
     }
-    flags++; // FAKE
     flags--; // FAKE
     if (func_8004C8C0(0x68)) {
         if (i == 0) {} // FAKE
@@ -4420,7 +4417,7 @@ s32 func_826101B4(s32 arg0) {
     u8 *B;
     s32 i;
     s32 v;
-    volatile s32 m;
+    s32 m;
     Sub826 *rec;
     Sub826 *sub;
     Rec826 *r3;

@@ -323,7 +323,6 @@ s32 func_8AF03E38(s32 arg0, void *arg1) {
         bottom = y + h;
         h = 0; // FAKE: kills y + h so bottom stays a var in its own home
         r = func_8AC0077C(x, y, x + w, bottom);
-        if (bottom) {} // FAKE
         if ((y + 0x37) < D_8AF26464) {
             D_8AF2BF6C = 1;
         } else {

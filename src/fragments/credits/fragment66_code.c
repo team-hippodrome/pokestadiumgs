@@ -941,7 +941,6 @@ void func_82E030B0(void) {
                 if (D_82E07130 < fadeEnd) {
                     alpha = ((D_82E07130 - fadeStart) * 255) / (fadeEnd - fadeStart);
                 } else {
-                    if (0) {} // FAKE
                     D_82E05660[1] &= ~1;
                     alpha = 0xFF;
                 }

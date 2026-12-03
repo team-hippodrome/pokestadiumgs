@@ -246,7 +246,6 @@ void func_8AF0AAF8(void)
 {
     u8 *species_byte;
     s32 unused_slot_30; // FAKE: declared-only; reserves the 4-byte stack slot at 0x30(sp)
-    s16 unused_slot_2e; // FAKE: declared-only; reserves the 2-byte stack slot at 0x2e(sp)
     u8 types[2];
     u32 i;
     s32 species_offset;

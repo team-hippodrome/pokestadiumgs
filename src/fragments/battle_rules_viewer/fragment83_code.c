@@ -875,7 +875,6 @@ void func_82C02B84(void) {
     }
 
     while (st->unk_004 < -0x3C) {
-        if (st->unk_002) {} // FAKE
         p = (void *)((u8 *)st + st->unk_002 * 0x4B28 + 0x148);
         for (j = 0; j < 6; j++) {
             i = st->unk_003 * 6 + j + 0x24 + p->unk4 * 0; // FAKE: as above
@@ -889,7 +888,6 @@ void func_82C02B84(void) {
             st->unk_002++;
         }
         st->unk_003 = st->unk_003 + 1;
-        if (p) {} // FAKE
         st->unk_004 = st->unk_004 + 0x3D;
     }
 

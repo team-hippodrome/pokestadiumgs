@@ -62,7 +62,7 @@ void func_8822E950(void) {
 }
 extern void Util_Free(void *);
 void func_8822EA80(void) {
-    Util_Free(*(volatile void **)(&D_88234970));
+    Util_Free(*(void **)(&D_88234970));
     main_pool_pop_state(0x50495550);
 }
 

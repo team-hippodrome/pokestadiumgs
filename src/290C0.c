@@ -486,7 +486,6 @@ void func_80028ECC(void) {
 
     sp1D = -1;
     if (D_800D1B88[0]->unk26 == 0) {} // FAKE
-    if (D_800D1B88[w0] == 0) {} // FAKE
     if ((D_800D1B88[0]->unk26 * 100U) / D_800D1B88[0]->unk28 >= ((u32)D_800D1B88[1]->unk26 * 100U) / (u32)D_800D1B88[1]->unk28) {
     if ((u32)D_800D1B88[1]->unk26 == 0) {} // FAKE
         w1 = 0;
@@ -567,7 +566,6 @@ void func_80028ECC(void) {
             }
             if (D_800D1B78[sp22][9] == 1 && D_800D1B88[sp22]->unk26 == 0) {
             if (D_800D1B88[1] == 0) {} // FAKE
-                if (D_800D2638 == 0) {} // FAKE
                 func_80028CA8(D_80091CA0);
                 goto end;
             }

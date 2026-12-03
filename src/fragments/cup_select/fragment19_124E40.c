@@ -600,7 +600,6 @@ void func_823055DC(u8 *arg0) {
 // It only reuses $a1 as scratch, the way the retail code does for its dead zero.
 void func_8230570C(arg0, var_a1)
     u8 *arg0;
-    s32 var_a1; // FAKE
 {
     s32 var_s1;
     s32 var_s2;
