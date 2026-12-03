@@ -1,16 +1,6 @@
 #include "global.h"
 #include "gb_tower_emulator.h"
 
-// Audio output settings, filled in by func_8150DD20.
-typedef struct GbAudioOutputConfig {
-    /* 0x00 */ u8 pad0[2];
-    /* 0x02 */ u16 frequency; // requested AI sample rate (48000 Hz)
-    /* 0x04 */ s16 actualFrequency; // rate returned by osAiSetFrequency
-    /* 0x06 */ s16 samplesPerFrame; // frequency / D_81535E1C, rounded up to 16
-    /* 0x08 */ s16 maxSamplesPerFrame; // samplesPerFrame + 16
-    /* 0x0A */ s16 minSamplesPerFrame; // samplesPerFrame - 16
-} GbAudioOutputConfig;
-
 // These still live in the fragment's asm data and bss segments.
 extern s32 D_8152C25C; // size in bytes of D_81535E50 to clear
 extern s32 D_8152C260; // usable size of D_81535E50 for D_81535DC0

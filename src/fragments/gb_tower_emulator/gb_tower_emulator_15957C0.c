@@ -99,6 +99,8 @@ typedef struct GbApuStatusOverride {
     /* 0x03 */ u8 noise;
 } GbApuStatusOverride; // size = 0x4
 
+extern s16 D_815310C0; // last output sample, left
+extern s16 D_815310C2; // last output sample, right
 extern s32 D_815310C4; // output samples per frame (48000 / frame rate)
 extern s32 D_815310C8; // write-timestamp span of one output buffer
 extern u8* D_815310CC; // noise waveforms, 16 KB per (shift, width)
@@ -112,6 +114,17 @@ extern GbApuStatusOverride D_815337E0;
 extern OSMesgQueue D_815337E8; // queued register writes, (reg << 24) | (value << 16) | time
 extern OSMesg D_81533800[];
 extern u16 D_815125E6;
+extern GbAudioOutputConfig D_81535DD0;
+extern volatile s32 D_81535E08; // frame count
+extern s32 D_81535E10;
+extern s32 D_81535E14; // buffer rendered most recently (0..2)
+extern s16* D_81535E20[3]; // output buffers
+extern s16 D_81535E2C[3]; // stereo sample pairs in each buffer
+extern u32 D_81535E34;
+extern volatile u32 D_81535E3C;
+void func_8150F55C(s32 sample_count, s16* out);
+void func_81510140(s32 sample_count, s16* out);
+s32 func_8150DFA0(void* buf, u32 size);
 
 void func_8150ED68(u16 reg, u8 value); // offset of the selected noise waveform in D_815310CC
 
@@ -7247,7 +7260,29 @@ void func_8150FB5C(u8* noise_table) {
     func_8150FAB0();
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150FC18.s")
+void func_8150FC18(void) {
+    void* buffer = D_81535E20[0];
+    f32 x = (f32)D_815310C0;
+    f32 y = (f32)D_815310C2;
+    f32 dx = x / 640.0f;
+    f32 dy = y / 640.0f;
+    s32 i;
+    s32 idx;
+
+    func_8150FAB0();
+    for (i = 0, idx = 0; i != 0x280; i++) {
+        ((s16*)buffer)[idx + 0] = x;
+        ((s16*)buffer)[idx + 1] = y;
+        x -= dx;
+        y -= dy;
+        idx += 2;
+    }
+    do {
+    } while (osAiGetStatus() & AI_STATUS_FIFO_FULL);
+    osWritebackDCache(buffer, 0xA00);
+    func_8150DFA0(buffer, 0xA00);
+}
+
 
 void func_8150FD60(void) {
 }
@@ -7285,7 +7320,71 @@ u8 func_8150FD68(u16 address) {
     return ((u8*)&D_815125C0)[(address & 0xFFFF) - 0xFF00];
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150FE44.s")
+s32 func_8150FE44(void) {
+    u32 ai_length;
+    s32 n;
+    s32 idx;
+    s32 status;
+    s16* queued;
+    s16* buf;
+    s32 pad[2];
+    s16* len;
+    s16** buffer_ptr;
+
+    D_81535E08++;
+    D_81535E10 ^= 1;
+    D_81535E14++;
+    D_81535E14 %= 3;
+    idx = (D_81535E14 + 2) % 3;
+    ai_length = osAiGetLength() >> 2;
+
+    if (D_81535E3C < 16) {
+        len = &D_81535E2C[idx];
+        if (*len != 0) {
+            buffer_ptr = &D_81535E20[idx];
+            if (func_8150DFA0(*buffer_ptr, *len * 4) == -1) {
+                status = 0;
+            } else {
+                queued = *buffer_ptr;
+                n = *len;
+                D_815310C0 = queued[n * 2 - 2];
+                D_815310C2 = queued[n * 2 - 1];
+                status = 2;
+            }
+            // Discarded reads; they only steer IDO's register allocation.
+            if (status) {}
+            if (buffer_ptr) {}
+        }
+    }
+
+    if (D_81535E3C > 16) {
+        return 0;
+    }
+    if (D_81535E3C != 0) {
+        D_81535E3C++;
+    }
+
+    idx = D_81535E14;
+    buffer_ptr = &D_81535E20[idx];
+    len = &D_81535E2C[idx];
+    buf = *buffer_ptr;
+    *len = ((D_81535DD0.samplesPerFrame - ai_length + 0x80) & 0xFFF0) + 0x10;
+    if (*len < D_81535DD0.minSamplesPerFrame) {
+        *len = D_81535DD0.minSamplesPerFrame;
+    }
+    if (D_81535DD0.maxSamplesPerFrame < *len) {
+        *len = D_81535DD0.maxSamplesPerFrame;
+    }
+    if (D_815126DC == 0) {
+        func_8150F55C(*len, buf);
+    } else {
+        func_81510140(*len, buf);
+    }
+    osWritebackDCache(buf, *len * 4);
+    D_81535E34 = osGetCount() * (D_81535E34 + D_81535E08);
+    D_81535E34 = D_81535E20[idx][D_81535E08 & 0xFF] + D_81535E34;
+    return 0;
+}
 
 void func_81510128(s32 enabled) {
     D_815126DC = enabled;

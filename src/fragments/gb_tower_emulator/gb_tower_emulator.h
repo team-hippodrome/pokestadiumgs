@@ -39,4 +39,14 @@ typedef struct GbAudioHeap {
     /* 0x0C */ s32 count; // number of successful allocations
 } GbAudioHeap; // size = 0x10
 
+// Audio output settings, filled in by func_8150DD20.
+typedef struct GbAudioOutputConfig {
+    /* 0x00 */ u8 pad0[2];
+    /* 0x02 */ u16 frequency; // requested AI sample rate (48000 Hz)
+    /* 0x04 */ s16 actualFrequency; // rate returned by osAiSetFrequency
+    /* 0x06 */ s16 samplesPerFrame; // frequency / D_81535E1C, rounded up to 16
+    /* 0x08 */ s16 maxSamplesPerFrame; // samplesPerFrame + 16
+    /* 0x0A */ s16 minSamplesPerFrame; // samplesPerFrame - 16
+} GbAudioOutputConfig;
+
 #endif
