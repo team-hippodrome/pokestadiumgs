@@ -90,6 +90,83 @@ u32 D_815126AC[9] = {
     0x00020000, 0x00010000, 0x00008000, 0x00005555, 0x00004000, 0x00003333, 0x00002AAA, 0x00002492, 0x12345678,
 };
 
+// Game Boy sound registers NR10 (0xFF10) through NR52 (0xFF26), mirrored in
+// D_815125D0 (indexed by register address - 0xFF10).
+typedef struct GbApuRegs {
+    /* 0x00 NR10 */ u32 : 1;
+    u32 sweepTime : 3;
+    u32 sweepDir : 1;
+    u32 sweepShift : 3;
+    /* 0x01 NR11 */ u32 duty1 : 2;
+    u32 length1 : 6;
+    /* 0x02 NR12 */ u32 volume1 : 4;
+    u32 envDir1 : 1;
+    u32 envSweep1 : 3;
+    /* 0x03 NR13 */ u32 freqLo1 : 8;
+    /* 0x04 NR14 */ u32 trigger1 : 1;
+    u32 counter1 : 1;
+    u32 : 3;
+    u32 freqHi1 : 3;
+    /* 0x05 */ u32 : 8;
+    /* 0x06 NR21 */ u32 duty2 : 2;
+    u32 length2 : 6;
+    /* 0x07 NR22 */ u32 volume2 : 4;
+    u32 envDir2 : 1;
+    u32 envSweep2 : 3;
+    /* 0x08 NR23 */ u32 freqLo2 : 8;
+    /* 0x09 NR24 */ u32 trigger2 : 1;
+    u32 counter2 : 1;
+    u32 : 3;
+    u32 freqHi2 : 3;
+    /* 0x0A NR30 */ u32 waveOn : 1;
+    u32 : 7;
+    /* 0x0B NR31 */ u32 length3 : 8;
+    /* 0x0C NR32 */ u32 : 1;
+    u32 level3 : 2;
+    u32 : 5;
+    /* 0x0D NR33 */ u32 freqLo3 : 8;
+    /* 0x0E NR34 */ u32 trigger3 : 1;
+    u32 counter3 : 1;
+    u32 : 3;
+    u32 freqHi3 : 3;
+    /* 0x0F */ u32 : 8;
+    /* 0x10 NR41 */ u32 : 2;
+    u32 length4 : 6;
+    /* 0x11 NR42 */ u32 volume4 : 4;
+    u32 envDir4 : 1;
+    u32 envSweep4 : 3;
+    /* 0x12 NR43 */ u16 shift4 : 4;
+    u32 width4 : 1;
+    u32 ratio4 : 3;
+    /* 0x13 NR44 */ u32 trigger4 : 1;
+    u32 counter4 : 1;
+    u32 : 6;
+    /* 0x14 NR50 */ u32 vinLeft : 1;
+    u32 leftVolume : 3;
+    u32 vinRight : 1;
+    u32 rightVolume : 3;
+    /* 0x15 NR51 */ u32 noiseLeft : 1;
+    u32 waveLeft : 1;
+    u32 sq2Left : 1;
+    u32 sq1Left : 1;
+    u32 noiseRight : 1;
+    u32 waveRight : 1;
+    u32 sq2Right : 1;
+    u32 sq1Right : 1;
+    /* 0x16 NR52 */ u32 power : 1;
+    u32 : 7;
+    /* 0x17 */ u32 : 8;
+} GbApuRegs; // size = 0x18
+
+#define GB_APU_REGS (*(GbApuRegs*)D_815125D0)
+
+// A queued sound-register write, packed into an OSMesg as (reg << 24) | (value << 16) | time.
+typedef struct GbApuWrite {
+    /* 0x0 */ u8 reg;
+    /* 0x1 */ u8 value;
+    /* 0x2 */ u16 time;
+} GbApuWrite; // size = 0x4
+
 // Still owned by the fragment's asm data and bss segments.
 // Sound-register writes not yet rendered: 2 = channel triggered (reads as on), 1 = switched off.
 typedef struct GbApuStatusOverride {
@@ -108,8 +185,9 @@ extern GbApuChannelState D_815310D0; // square 1
 extern GbApuChannelState D_81531120; // square 2
 extern GbApuChannelState D_81531170; // wave
 extern GbApuChannelState D_815311C0; // noise
+extern GbApuWrite D_81531210[2400]; // writes drained from D_815337E8 for one buffer
 extern u8 D_81533790[]; // wave RAM samples, one 4-bit sample per byte
-extern s32 D_815337D0;
+extern s32 D_815337D0; // offset of the selected noise waveform in D_815310CC
 extern GbApuStatusOverride D_815337E0;
 extern OSMesgQueue D_815337E8; // queued register writes, (reg << 24) | (value << 16) | time
 extern OSMesg D_81533800[];
@@ -126,7 +204,7 @@ void func_8150F55C(s32 sample_count, s16* out);
 void func_81510140(s32 sample_count, s16* out);
 s32 func_8150DFA0(void* buf, u32 size);
 
-void func_8150ED68(u16 reg, u8 value); // offset of the selected noise waveform in D_815310CC
+void func_8150ED68(u16 reg, u8 value);
 
 void func_8150E020(void) {
 }
@@ -7168,7 +7246,124 @@ s32 D_8152C1DC[9] = {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150ED68.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150F55C.s")
+void func_8150F55C(s32 sample_count, s16* out) {
+    s32 i;
+    u32 square1_right;
+    u32 square1_left;
+    u32 square2_right;
+    u32 square2_left;
+    u32 wave_right;
+    u32 wave_left;
+    u32 noise_right;
+    u32 noise_left;
+    u32 right;
+    u32 left;
+    s32 sq1;
+    s32 sq2;
+    GbApuWrite msg;
+    s32 wave;
+    s32 noise;
+    s32 count;
+    s32 idx;
+    f32 step;
+    f32 pos;
+    s32 flush;
+    s32 first;
+    s32 start_time;
+    u32 last_time;
+    s32 pad[3];
+
+    first = TRUE;
+    count = 0;
+    idx = 0;
+    last_time = 0;
+    while (TRUE) {
+        if (osRecvMesg(&D_815337E8, (OSMesg*)&msg, OS_MESG_NOBLOCK) == -1) {
+            break;
+        }
+        if (first) {
+            start_time = msg.time;
+            first = FALSE;
+        }
+        if (msg.time < last_time) {
+            if (start_time < D_81512634) {
+                osJamMesg(&D_815337E8, *(OSMesg*)&msg, OS_MESG_NOBLOCK);
+                break;
+            }
+            start_time = 0;
+            D_81531210[count++] = msg;
+            last_time = msg.time;
+        } else {
+            D_81531210[count++] = msg;
+            last_time = msg.time;
+        }
+    }
+
+    pos = 0.0f;
+    step = (f32)D_815310C8 / (f32)sample_count;
+    if (sample_count < count) {
+        flush = TRUE;
+    } else {
+        flush = FALSE;
+    }
+
+    for (i = 0; i < sample_count; i++) {
+        pos += step;
+        if (flush) {
+            while (TRUE) {
+                if (count == 0) {
+                    break;
+                }
+                if (((s32)pos & 0xFFFF) < D_81531210[idx].time) {
+                    break;
+                }
+                func_8150ED68(D_81531210[idx].reg, D_81531210[idx].value);
+                count--;
+                idx++;
+            }
+        } else if ((count != 0) && (((s32)pos & 0xFFFF) >= D_81531210[idx].time)) {
+            func_8150ED68(D_81531210[idx].reg, D_81531210[idx].value);
+            count--;
+            idx++;
+        }
+
+        sq1 = func_8150E470();
+        sq2 = func_8150E75C();
+        wave = func_8150E958();
+        noise = func_8150EAF4();
+
+        noise_left = GB_APU_REGS.noiseLeft ? noise : 0;
+        noise_right = GB_APU_REGS.noiseRight ? noise : 0;
+        wave_left = GB_APU_REGS.waveLeft ? wave : 0;
+        wave_right = GB_APU_REGS.waveRight ? wave : 0;
+        square2_left = GB_APU_REGS.sq2Left ? sq2 : 0;
+        square2_right = GB_APU_REGS.sq2Right ? sq2 : 0;
+        square1_left = GB_APU_REGS.sq1Left ? sq1 : 0;
+        square1_right = GB_APU_REGS.sq1Right ? sq1 : 0;
+
+        right = (square1_right + square2_right + wave_right + noise_right) / (8 - GB_APU_REGS.rightVolume);
+        left = (square1_left + square2_left + wave_left + noise_left) / (8 - GB_APU_REGS.leftVolume);
+        if (right >= 0x8000) {
+            right = 0x7FFF;
+        }
+        if (left >= 0x8000) {
+            left = 0x7FFF;
+        }
+        out[i * 2 + 0] = left;
+        out[i * 2 + 1] = right;
+    }
+
+    while (count != 0) {
+        func_8150ED68(D_81531210[idx].reg, D_81531210[idx].value);
+        count--;
+        idx++;
+    }
+
+    D_815337E0.square1 = 0;
+    D_815337E0.square2 = 0;
+    D_815337E0.wave = 0;
+    D_815337E0.noise = 0;
+}
 
 void func_8150F93C(u16 address, u8 value, u16 time) {
     s32 reg;
