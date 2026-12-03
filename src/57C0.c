@@ -326,7 +326,7 @@ void func_800051B0(void) {
         ((SchedState57C0 *)D_800CD020)->shutdownCounter++;
         if (((SchedState57C0 *)D_800CD020)->shutdownCounter == 26) {
             while (osAfterPreNMI() != 0) {
-                *(vu32 *)PHYS_TO_K1(SP_STATUS_REG) = 0x8000;
+                IO_WRITE(SP_STATUS_REG, SP_CLR_SIG3);
             }
         }
     }
