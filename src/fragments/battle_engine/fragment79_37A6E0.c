@@ -130,7 +130,7 @@ extern void func_8410B35C(u8 *, void *, s16);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 extern f32 *Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 
-void func_8410B420(u8 *arg0, void *arg1, s16 arg2) {
+void func_8410B420(u8 *arg0, void *arg1, s32 arg2) {
     s16 var_s2;
     s16 var_t6 = 1;
     u8 *temp_v1;
@@ -145,7 +145,7 @@ void func_8410B420(u8 *arg0, void *arg1, s16 arg2) {
         var_t6 = -1;
     }
     func_8410B35C(arg0, arg1, var_s2);
-    temp_v1 = (u8 *)&D_8418455C + (*(s32 *)((u8 *)&arg2 - 2) * 0x1C);
+    temp_v1 = (u8 *)&D_8418455C + (arg2 * 0x1C);
     ((unk_D_841911E0 *)D_841911E8)->unk_90 = *(s16 *)temp_v1;
     ((unk_D_841911E0 *)D_841911E8)->unk_92 = (*(s16 *)(temp_v1 + 2) * var_t6) + var_s2;
     ((unk_D_841911E0 *)D_841911E8)->unk_74 *= *(f32 *)(temp_v1 + 4);
@@ -1708,7 +1708,7 @@ void BattleAnim_ModelDispatch_043(u8 *arg0, s32 arg1) {
     *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
 
-extern void func_8410B420(u8 *, void *, s16);
+extern void func_8410B420(u8 *, void *, s32);
 extern void func_8410EA58(u8 *, void *, s32);
 void BattleAnim_ModelDispatch_218(u8 *arg0, void *arg1) {
     D_841911E8 = func_8410B330(arg0);
