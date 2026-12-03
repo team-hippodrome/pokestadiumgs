@@ -60,14 +60,11 @@ void func_8414CB74(u8 *arg0, u8 arg1, u8 arg2) {
 
     func_84149D54(&calculation, arg1, arg2);
     func_84149D0C(&calculation);
-    if (*(u8 *)((u8 *)&calculation + 2) == 0xFF) {
-    } // FAKE: empty compare; without it uopt copies the switch's selector load ($5 -> $2) and the function scores 20,
-      // with it 0
-
     amount = calculation.amount;
     hp = *(u16 *)(calculation.opponent + 0x42);
     view = (Fragment79EffectView *)((u8 *)arg0 + 4);
-    switch (*(u8 *)((u8 *)&calculation + 2)) {
+    i = *(u8 *)((u8 *)&calculation + 2);
+    switch (i) {
     case 0x1D:
         step = 3;
         *(u8 *)view |= 1;
