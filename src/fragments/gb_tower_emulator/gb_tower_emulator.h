@@ -16,35 +16,46 @@ typedef struct GbEmuContext {
     /* 0x0790 */ u8 unk_0790[0x4000];
     /* 0x4790 */ u8 unk_4790[0xC00];
     /* 0x5390 */ s32 unk_5390;
-    /* 0x5394 */ u8 unk_5394[0x4];
+    /* 0x5394 */ u32 unk_5394;
     /* 0x5398 */ s32 unk_5398; // frame counter value when the clock was last set
     /* 0x539C */ s32 unk_539C;
     /* 0x53A0 */ u32 unk_53A0; // cartridge ROM size in bytes
-    /* 0x53A4 */ s32 unk_53A4;
+    /* 0x53A4 */ u32 unk_53A4;
     /* 0x53A8 */ s32 unk_53A8;
-    /* 0x53AC */ u8 unk_53AC[0x8];
+    /* 0x53AC */ u8 unk_53AC[0x4];
+    /* 0x53B0 */ u8* unk_53B0;
     /* 0x53B4 */ u8* unk_53B4;
     /* 0x53B8 */ u8* unk_53B8;
     /* 0x53BC */ u8* unk_53BC;
     /* 0x53C0 */ u8* unk_53C0;
     /* 0x53C4 */ u8 unk_53C4[0x4];
     /* 0x53C8 */ u8* unk_53C8; // compressed audio data
-    /* 0x53CC */ u8 unk_53CC[0x2E];
+    /* 0x53CC */ s32 unk_53CC;
+    /* 0x53D0 */ u8 unk_53D0[0x24];
+    /* 0x53F4 */ u16 unk_53F4;
+    /* 0x53F6 */ u8 unk_53F6[0x4];
     /* 0x53FA */ u16 unk_53FA;
     /* 0x53FC */ u16 unk_53FC;
-    /* 0x53FE */ u8 unk_53FE[0x4];
+    /* 0x53FE */ u16 unk_53FE; // buttons held
+    /* 0x5400 */ u8 unk_5400[0x2];
     /* 0x5402 */ u16 unk_5402; // buttons pressed this frame
     /* 0x5404 */ u8 unk_5404[0x4];
-    /* 0x5408 */ u8 unk_5408;
+    /* 0x5408 */ s8 unk_5408;
     /* 0x5409 */ s8 unk_5409; // game screen fade level
     /* 0x540A */ u8 unk_540A;
-    /* 0x540B */ u8 unk_540B[0x86];
+    /* 0x540B */ u8 unk_540B[0x4];
+    /* 0x540F */ u8 unk_540F;
+    /* 0x5410 */ u8 unk_5410;
+    /* 0x5411 */ u8 unk_5411[0x80];
     /* 0x5491 */ u8 unk_5491;
-    /* 0x5492 */ u8 unk_5492[0x8];
+    /* 0x5492 */ u8 unk_5492[0x7];
+    /* 0x5499 */ u8 unk_5499;
     /* 0x549A */ u8 unk_549A;
-    /* 0x549B */ u8 unk_549B[0xD];
-    /* 0x54A8 */ u8 unk_54A8[0x80];
-    /* 0x5528 */ u8 unk_5528[0x10];
+    /* 0x549B */ u8 unk_549B;
+    /* 0x549C */ u8 unk_549C;
+    /* 0x549D */ u8 unk_549D[0xB];
+    /* 0x54A8 */ volatile u8 unk_54A8[0x80];
+    /* 0x5528 */ volatile u8 unk_5528[0x10];
     /* 0x5538 */ u8 unk_5538[0x40];
     /* 0x5578 */ u8 unk_5578[0x40];
     /* 0x55B8 */ u8 unk_55B8[0x200];
@@ -58,7 +69,7 @@ typedef struct GbEmuContext {
     /* 0x5CF0 */ u32 gbAddress; // cartridge address of the current Transfer Pak transfer
     /* 0x5CF4 */ s32 transferSize;
     /* 0x5CF8 */ u32 romChecksum; // running byte sum of the ROM read through the Transfer Pak
-    /* 0x5CFC */ u8 unk_5CFC[0x4];
+    /* 0x5CFC */ u8* unk_5CFC;
     /* 0x5D00 */ u32 probePattern[8]; // 32-byte block written to cartridge RAM and read back
     /* 0x5D20 */ u16 probeAddress; // cartridge RAM offset of the probe block
     /* 0x5D22 */ u16 pakRomBank; // MBC ROM bank last written through the Transfer Pak
@@ -68,8 +79,8 @@ typedef struct GbEmuContext {
     /* 0x5D46 */ u8 unk_5D46;
     /* 0x5D47 */ u8 unk_5D47; // Transfer Pak thread request
     /* 0x5D48 */ volatile u8 unk_5D48; // nonzero while the Transfer Pak thread is busy
-    /* 0x5D49 */ u8 unk_5D49;
-    /* 0x5D4A */ u8 unk_5D4A; // Transfer Pak connected
+    /* 0x5D49 */ volatile u8 unk_5D49;
+    /* 0x5D4A */ volatile u8 unk_5D4A; // Transfer Pak connected
     /* 0x5D4B */ u8 status;
     /* 0x5D4C */ u8 unk_5D4C; // controller port
     /* 0x5D4D */ s8 unk_5D4D; // Transfer Pak retry budget
@@ -86,7 +97,8 @@ typedef struct GbEmuContext {
     /* 0x5D64 */ u8 unk_5D64[6]; // running clock: frames, then the five MBC3 clock registers
     /* 0x5D6A */ u8 unk_5D6A[0x3];
     /* 0x5D6D */ u8 unk_5D6D[5]; // clock register values func_81500B4C writes to the cartridge
-    /* 0x5D72 */ u8 unk_5D72[0x8];
+    /* 0x5D72 */ u8 unk_5D72;
+    /* 0x5D73 */ u8 unk_5D73[0x7];
     /* 0x5D7A */ u16 unk_5D7A;
     /* 0x5D7C */ u16 unk_5D7C;
 } GbEmuContext;
