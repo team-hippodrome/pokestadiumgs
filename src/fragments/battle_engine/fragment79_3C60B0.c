@@ -1661,7 +1661,7 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     f32 uy;
     f32 uz;
     f32 z3;
-    s32 pad;
+    s32 fade;
 
     D_84187330->unk_0C = Gfx_AllocDisplayList(0x1000);
     vtx = ((Vtx *)D_84187330->unk_0C);
@@ -1680,10 +1680,11 @@ Gfx *func_8415ADE0(Gfx *gfx) {
     }
     gSPDisplayList(gfx++, D_84187338);
     gDPPipeSync(gfx++);
-    if (D_84187330->unk_04 < 20) {
-        alpha = D_84187330->unk_04 * 255 / 20;
-    } else if (D_84187330->unk_08 - 20 < D_84187330->unk_04) {
-        alpha = (D_84187330->unk_08 - D_84187330->unk_04) * 255 / 20;
+    fade = 20;
+    if (D_84187330->unk_04 < fade) {
+        alpha = D_84187330->unk_04 * 255 / fade;
+    } else if (D_84187330->unk_08 - fade < D_84187330->unk_04) {
+        alpha = (D_84187330->unk_08 - D_84187330->unk_04) * 255 / fade;
     } else {
         alpha = 255;
     }
