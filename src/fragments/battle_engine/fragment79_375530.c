@@ -57,12 +57,11 @@ u8 *func_84105DD0(void) {
 
     entry = func_84105D40();
     if (entry != NULL) {
-        entry[8] = 0;
         entry[4] = 0;
         entry[5] = 0;
         entry[6] = 0;
         entry[7] = 1;
-        entry[8] = 0; // FAKE: repeated clear before the flag is set
+        entry[8] = 0;
         *(s32 *)entry = 0;
         entry[8] |= 1;
     }
