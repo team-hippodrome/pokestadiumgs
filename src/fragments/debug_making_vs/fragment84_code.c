@@ -306,14 +306,15 @@ void func_8FC00FD0(void) {
 
 extern void func_80003F74(u8 *, u8 *, u8 *, s32);
 void _bcopy(s32 *, s32, s32);
-void func_8FC00FF8(void *dst, volatile u8 index) {
+void func_8FC00FF8(void *dst, u8 index) {
     u8 scratch[0x44 + 16];
     u8 *end;
 
-    if (index != 0) {
-        func_80003F74((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
-        _bcopy((s32 *)((u32)scratch & ~7U), (s32)dst, 0x44);
+    if (!index) {
+        return;
     }
+    func_80003F74((u8 *)((u32)scratch & ~7U), (end = D_15833A0 + index * 0x44) - 0x44, end, 0);
+    _bcopy((s32 *)((u32)scratch & ~7U), (s32)dst, 0x44);
 }
 
 void _bcopy(s32 *, s32, s32);
