@@ -687,106 +687,86 @@ void func_8006F23C(void *arg0) {
     mvtx->cmd.blendWeight = -1.0f;
 }
 
-void func_8006F438(void *arg0, u8 *arg1, void *arg2, f32 arg3)
-{
-  ModelAnimVertex *record;
-  ModelTransformCmd6E850 *item;
-  ModelAnimVertex *objA;
-  ModelAnimVertex *objB;
-  f32 *posA;
-  f32 *posB;
-  s16 indexA;
-  s16 indexB;
-  s16 flagA;
-  u16 *new_var;
-  s16 flagB;
-  f32 weight;
-  f32 computed;
-  record = (ModelAnimVertex *)arg1;
-  for (;;)
-  {
-    item = &record->unk_08;
-    record++;
-    indexA = item->targetIndex;
-    if (indexA == (-1))
-    {
-      break;
-    }
-    indexB = item->sourceIndex;
-    flagA = item->enableFrom;
-    flagB = item->enableTo;
-    weight = item->blendWeight;
-    objA = (ModelAnimVertex *)(arg1 + (indexA * 0x50));
-    if (objA->position.unk_36 != 0)
-    {
-      flagA = 0;
-    }
-    objB = (ModelAnimVertex *)(arg1 + (indexB * 0x50));
-    new_var = &objB->position.unk_36;
-    if ((*new_var) != 0)
-    {
-      flagB = 0;
-    }
-    if ((flagB != 0) || (flagA != 0))
-    {
-      posA = (f32 *)&objA->position;
-      posB = (f32 *)&objB->position;
-      computed = func_8006EF04(posA, posB);
-      func_8006EFF0(posA, posB, weight, computed, arg3);
-    }
-  }
+void func_8006F438(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, void *model, f32 deltaTime) {
+    ModelAnimVertex *cur;
+    ModelTransformCmd6E850 *cmd;
+    ModelAnimVertex *a;
+    ModelAnimVertex *b;
+    s16 target;
+    s16 source;
+    s16 enableFrom;
+    s16 enableTo;
+    f32 weight;
+    f32 *posA;
+    f32 *posB;
 
+    cur = vertices;
+    while (1) {
+        cmd = &cur->unk_08;
+        cur++;
+        target = cmd->targetIndex;
+        if (target == -1) {
+            break;
+        }
+        source = cmd->sourceIndex;
+        enableFrom = cmd->enableFrom;
+        enableTo = cmd->enableTo;
+        weight = cmd->blendWeight;
+        a = &vertices[target];
+        if (a->position.unk_36 != 0) {
+            enableFrom = 0;
+        }
+        b = &vertices[source];
+        if (b->position.unk_36 != 0) {
+            enableTo = 0;
+        }
+        if ((enableTo != 0) || (enableFrom != 0)) {
+            posA = (f32 *)&a->position;
+            posB = (f32 *)&b->position;
+            func_8006EFF0(posA, posB, weight, func_8006EF04(posA, posB), deltaTime);
+        }
+    }
 }
 
-void func_8006F548(void *arg0, u8 *arg1, void *arg2, f32 arg3)
-{
-  ModelAnimVertex *record;
-  ModelTransformCmd6E850 *item;
-  ModelAnimVertex *objA;
-  ModelAnimVertex *objB;
-  f32 *posA;
-  f32 *posB;
-  s16 indexA;
-  s16 indexB;
-  s16 flagA;
-  u16 *new_var;
-  s16 flagB;
-  f32 weight;
-  f32 computed;
-  record = (ModelAnimVertex *)arg1;
-  for (;;)
-  {
-    item = &record->unk_08;
-    record++;
-    indexA = item->targetIndex;
-    if (indexA == (-1))
-    {
-      break;
-    }
-    indexB = item->sourceIndex;
-    flagA = item->enableFrom;
-    flagB = item->enableTo;
-    weight = item->blendWeight;
-    objA = (ModelAnimVertex *)(arg1 + (indexA * 0x50));
-    if (objA->position.unk_36 != 0)
-    {
-      flagA = 0;
-    }
-    objB = (ModelAnimVertex *)(arg1 + (indexB * 0x50));
-    new_var = &objB->position.unk_36;
-    if ((*new_var) != 0)
-    {
-      flagB = 0;
-    }
-    if ((flagB != 0) || (flagA != 0))
-    {
-      posA = (f32 *)&objA->position;
-      posB = (f32 *)&objB->position;
-      computed = func_8006EF04(posA, posB);
-      func_8006F0A8(posA, posB, weight, computed, arg3);
-    }
-  }
+void func_8006F548(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, void *model, f32 deltaTime) {
+    ModelAnimVertex *cur;
+    ModelTransformCmd6E850 *cmd;
+    ModelAnimVertex *a;
+    ModelAnimVertex *b;
+    s16 target;
+    s16 source;
+    s16 enableFrom;
+    s16 enableTo;
+    f32 weight;
+    f32 *posA;
+    f32 *posB;
 
+    cur = vertices;
+    while (1) {
+        cmd = &cur->unk_08;
+        cur++;
+        target = cmd->targetIndex;
+        if (target == -1) {
+            break;
+        }
+        source = cmd->sourceIndex;
+        enableFrom = cmd->enableFrom;
+        enableTo = cmd->enableTo;
+        weight = cmd->blendWeight;
+        a = &vertices[target];
+        if (a->position.unk_36 != 0) {
+            enableFrom = 0;
+        }
+        b = &vertices[source];
+        if (b->position.unk_36 != 0) {
+            enableTo = 0;
+        }
+        if ((enableTo != 0) || (enableFrom != 0)) {
+            posA = (f32 *)&a->position;
+            posB = (f32 *)&b->position;
+            func_8006F0A8(posA, posB, weight, func_8006EF04(posA, posB), deltaTime);
+        }
+    }
 }
 
 void func_8006F658(u8 *arg0, u8 *arg1, f32 arg2) {
@@ -961,7 +941,7 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
         func_8006F658((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F438(segment, (u8 *)((u8 *)arg0 + 0x40), arg0, 0.7f);
+        func_8006F438(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 4:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
@@ -978,25 +958,25 @@ void func_8006FBC4(void *arg0, f32 (*arg1)[4]) {
         func_8006F658((u8 *)segment, (u8 *)((u8 *)arg0 + 0x40), -10.0f);
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F438(segment, (u8 *)((u8 *)arg0 + 0x40), arg0, 0.7f);
+        func_8006F438(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 14:
         func_8006ED10(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006E2F8(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F438(segment, (u8 *)((u8 *)arg0 + 0x40), arg0, 0.7f);
+        func_8006F438(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 0.7f);
         break;
     case 10:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         Model_OffsetVertexHeightsByClass(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f);
         func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F548(segment, (u8 *)((u8 *)arg0 + 0x40), arg0, 1.0f);
+        func_8006F548(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
     case 11:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
         func_8006F83C(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), 160.0f, arg0);
         func_8006F9B0(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
-        func_8006F548(segment, (u8 *)((u8 *)arg0 + 0x40), arg0, 1.0f);
+        func_8006F548(segment, (ModelAnimVertex *)((u8 *)arg0 + 0x40), arg0, 1.0f);
         break;
     case 1:
         func_8006EB54(segment, arg1, (ModelAnimVertex *)((u8 *)arg0 + 0x40));
