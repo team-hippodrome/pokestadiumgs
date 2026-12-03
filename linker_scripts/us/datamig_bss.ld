@@ -417,14 +417,6 @@ SECTIONS
         build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.bss)
     }
 
-    /* func_82503F28's compiled switch addresses the retail table at
-     * jtbl_82508CD0 in fragment 21's loaded data (nine cases, then IDO
-     * alignment). */
-    .fragment21_state_dispatch_table 0x82508CD0 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/gym_leader_castle/fragment21_143DD0.o(.rodata)
-    }
-
     .fragment21_state_8FF0_bss 0x82508FF0 (NOLOAD) : SUBALIGN(2)
     {
         build/src/fragments/gym_leader_castle/fragment21_144790.o(.bss)
@@ -612,8 +604,6 @@ ASSERT(ADDR(.fragment16_state_1D58_bss) == 0x82001D58 &&
        SIZEOF(.fragment16_state_1D58_bss) == 352,
        "fragment 16 grid state input footprint changed");
 
-ASSERT(SIZEOF(.fragment21_state_dispatch_table) == 48,
-       "fragment21 state dispatch table must keep nine cases plus IDO alignment");
 
 ASSERT(SIZEOF(.fragment21_timer_8F78_bss) == 16,
        "fragment21 timer halfwords must keep their 16-byte compiler footprint");
