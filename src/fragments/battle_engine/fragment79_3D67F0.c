@@ -186,8 +186,9 @@ void DoubleTextureTrail_Spawn(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, 
 void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
-    UNUSED s32 pad2[2]; // FAKE: inherited unused local; cleanup remains unresolved.
-    guRotateF(sp30, (360.0f * arg0) / 6.2831855f, 1.0f, 0.0f, 0.0f);
+    f32 degrees = 360.0f;
+    f32 two_pi = 6.2831855f;
+    guRotateF(sp30, (degrees * arg0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
 // Blend the ten samples between owner anchors, then shrink them in phase 2.
