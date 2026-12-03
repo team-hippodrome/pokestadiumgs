@@ -2,7 +2,6 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-
 // Translation unit for the 26-record trail pool (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_354CD0.c). Its .text starts at 0x84166130 and its
 // .rodata at the 16-byte-aligned 0x8418C8E0; the three zero words that end
@@ -13,8 +12,8 @@ extern s16 D_841A4DB4, D_841A4DB2;
 
 // Unlike Stadium 1's fifty-record pool, GS initializes twenty-six records.
 void TrailEffectPool_Init(void) {
-    TrailPoolRecord* var_v0 = &D_8419F070[0];
-    TrailPoolSample* var_a0;
+    TrailPoolRecord *var_v0 = &D_8419F070[0];
+    TrailPoolSample *var_a0;
     s32 i;
     s32 j;
 
@@ -43,10 +42,10 @@ void TrailEffectPool_Init(void) {
     }
 }
 
-void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
-                   f32 argA, f32 argB, f32 argC, s16 argD) {
-    TrailPoolRecord* var_v1;
-    TrailPoolSample* var_s0;
+void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8,
+                           u8 arg9, f32 argA, f32 argB, f32 argC, s16 argD) {
+    TrailPoolRecord *var_v1;
+    TrailPoolSample *var_s0;
     s32 i;
     s32 j;
     Vec3f sp7C;
@@ -136,43 +135,43 @@ void func_841665D4(TrailPoolRecord *arg0) {
             var_s0->previous_velocity = var_s0->velocity;
 
             switch (arg0->age) {
-                case 0:
-                    var_s0->position.x += var_s0->acceleration.x;
-                    var_s0->position.y += var_s0->acceleration.y;
-                    var_s0->position.z += var_s0->acceleration.z;
-                    var_s0->angle += arg0->unk010;
-                    var_s0->acceleration.x += __sinf(var_s0->angle) * wave_scale;
-                    var_s0->acceleration.z += __cosf(var_s0->angle) * wave_scale;
-                    if (arg0->unk004 >= 21) {
-                        arg0->age = 1;
-                        arg0->unk004 = 0;
-                        func_841098FC(&anchor);
-                        denom = Math_AbsF32(anchor.x - var_s0->position.x);
-                        if (anchor.y < 0.0f) {
-                            anchor.y = 0.0f;
-                        }
-                        dy = anchor.y - var_s0->position.y;
-                        var_s0->velocity.y = (dy * 20.0f) / denom;
+            case 0:
+                var_s0->position.x += var_s0->acceleration.x;
+                var_s0->position.y += var_s0->acceleration.y;
+                var_s0->position.z += var_s0->acceleration.z;
+                var_s0->angle += arg0->unk010;
+                var_s0->acceleration.x += __sinf(var_s0->angle) * wave_scale;
+                var_s0->acceleration.z += __cosf(var_s0->angle) * wave_scale;
+                if (arg0->unk004 >= 21) {
+                    arg0->age = 1;
+                    arg0->unk004 = 0;
+                    func_841098FC(&anchor);
+                    denom = Math_AbsF32(anchor.x - var_s0->position.x);
+                    if (anchor.y < 0.0f) {
+                        anchor.y = 0.0f;
                     }
-                    break;
+                    dy = anchor.y - var_s0->position.y;
+                    var_s0->velocity.y = (dy * 20.0f) / denom;
+                }
+                break;
 
-                case 1:
-                    var_s0->position.x += var_s0->velocity.x;
-                    var_s0->position.y += var_s0->velocity.y;
-                    var_s0->position.z += var_s0->velocity.z;
-                    var_s0->angle += arg0->unk010;
-                    if (arg0->unk008 > 0) {
-                        var_s0->velocity.x += 2.0;
-                        if (var_s0->velocity.x > 20.0f) {
-                            var_s0->velocity.x = 20.0f;
-                        }
-                    } else {
-                        var_s0->velocity.x -= 2.0;
-                        if (var_s0->velocity.x < -20.0f) {
-                            var_s0->velocity.x = -20.0f;
-                        }
+            case 1:
+                var_s0->position.x += var_s0->velocity.x;
+                var_s0->position.y += var_s0->velocity.y;
+                var_s0->position.z += var_s0->velocity.z;
+                var_s0->angle += arg0->unk010;
+                if (arg0->unk008 > 0) {
+                    var_s0->velocity.x += 2.0;
+                    if (var_s0->velocity.x > 20.0f) {
+                        var_s0->velocity.x = 20.0f;
                     }
-                    break;
+                } else {
+                    var_s0->velocity.x -= 2.0;
+                    if (var_s0->velocity.x < -20.0f) {
+                        var_s0->velocity.x = -20.0f;
+                    }
+                }
+                break;
             }
 
             var_s0->scale += 2.0;
@@ -325,4 +324,3 @@ Gfx *func_84166A64(Gfx *arg0, s32 arg1) {
 
     return arg0;
 }
-
