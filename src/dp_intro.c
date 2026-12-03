@@ -1,4 +1,5 @@
 #include "global.h"
+#include <PR/os_internal_reg.h>
 #include "dp_intro.h"
 #include "9E00.h"
 #include "AC80.h"
@@ -184,7 +185,6 @@ void DisplayWorker_DrainEvents(void) {
     func_80004F34(&D_800AA9E0);
 }
 
-extern void __osSetFpcCsr(u32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
 

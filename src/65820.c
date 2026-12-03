@@ -1,4 +1,5 @@
 #include "global.h"
+#include <PR/os_internal_reg.h>
 #include "65820.h"
 #include "36220.h"
 #include "4AAD0.h"
@@ -126,7 +127,6 @@ void Game_State11_Options(void) {
     Game_SetState(1);
 }
 
-extern void __osSetFpcCsr(s32);
 extern void func_8000644C();
 void func_80035140(s32 value);
 void func_8004C020(void);
