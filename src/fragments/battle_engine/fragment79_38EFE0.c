@@ -14,13 +14,25 @@ s32 func_8411F750(s32 arg0) {
 s32 func_8411F770(s32 arg0) { if (arg0 == (s32)D_84191208) return 0; return 1; }
 
 extern void func_8411FEE8(u16);
-s32 func_8411F794(s32 arg0) { if (((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0x12)) & 0x2) != 0) { func_8411FEE8(0); return 1; } return 0; }
+s32 func_8411F794(s32 arg0) {
+    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x2) != 0) {
+        func_8411FEE8(0);
+        return 1;
+    }
+    return 0;
+}
 
 extern void func_8411FEE8(u16);
-s32 func_8411F7E0(s32 arg0) { if (((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0x12)) & 0x4) != 0) { func_8411FEE8(0); return 1; } return 0; }
+s32 func_8411F7E0(s32 arg0) {
+    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x4) != 0) {
+        func_8411FEE8(0);
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_8411F82C(s32 arg0) {
-    if (*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0x10) == 0x20) {
+    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_00 == 0x20) {
         func_8411FEE8(0);
         return 1;
     }
@@ -28,7 +40,7 @@ s32 func_8411F82C(s32 arg0) {
 }
 
 s32 func_8411F878(s32 arg0) {
-    if (*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0x10) == 7) {
+    if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_00 == 7) {
         func_8411FEE8(0);
         return 1;
     }
@@ -36,7 +48,13 @@ s32 func_8411F878(s32 arg0) {
 }
 
 extern void func_8411FEE8(u16);
-s32 func_8411F8C4(s32 arg0) { if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0xE)) == 0) { func_8411FEE8(0); return 1; } return 0; }
+s32 func_8411F8C4(s32 arg0) {
+    if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0xE)) == 0) {
+        func_8411FEE8(0);
+        return 1;
+    }
+    return 0;
+}
 
 extern void func_841125F4(s32, s32);
 void func_8411F90C(s32 arg0, s32 arg1) {
@@ -164,32 +182,22 @@ s32 func_8411FE80(void) {
 
 void func_8411FEAC(u8 arg0, u16 arg1, u8 arg2) {
     D_84193DD0[0] = arg0;
-    *(u16 *)(D_84193DD0 + 4) = arg1;
+    ((unk_D_84193DD0 *)D_84193DD0)->unk_04 = arg1;
     D_84193DD0[2] = 1;
     D_84193DD0[8] = arg2;
 }
 
 void func_8411FEE8(u16 arg0) {
-    *(u16 *)(D_84193DD0 + 6) = arg0;
+    ((unk_D_84193DD0 *)D_84193DD0)->unk_06 = arg0;
 }
 
 void func_8411FEFC(void) {
-    if (*(u16 *)(D_84193DD0 + 6) != 0) {
-        *(u16 *)(D_84193DD0 + 6) -= 1;
+    if (((unk_D_84193DD0 *)D_84193DD0)->unk_06 != 0) {
+        ((unk_D_84193DD0 *)D_84193DD0)->unk_06 -= 1;
     }
 }
 
-// Record that D_84193DD0 points to. unk_00 selects one of the 16-byte unk_10 entries;
-// func_8411F794 tests bit 0x2 of unk_10[arg0].unk_02, the halfword tested here for 0x10/0x20/0x40.
-typedef struct unk_D_84193DD0 {
-    /* 0x00 */ u8 unk_00;
-    /* 0x01 */ u8 unk_01[3];
-    /* 0x04 */ u16 unk_04;
-    /* 0x06 */ u16 unk_06;
-    /* 0x08 */ u8 unk_08;
-    /* 0x09 */ u8 unk_09[7];
-    /* 0x10 */ unk_D_84193DD0_entry unk_10[1];
-} unk_D_84193DD0;
+// Record that D_84193DD0 points to (see unk_D_84193DD0 in fragment79.h).
 void func_8411FF1C(void) {
     s32 flags;
     s32 cmd;
