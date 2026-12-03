@@ -2510,24 +2510,17 @@ void func_8414605C(void) {
 
 u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     u8 *result = NULL;
-    // Count of 0x28-byte records within a slot.
-    u32 index;
 
     // Selects a table from the shared blob at D_84186188: area arg0, slot arg1,
-    // and for case 11 a record selected by arg2. Cases 0 and 1 stride by 0xC8
-    // and 0x78 bytes, the other blob cases by 0x28 bytes; cases 16-29 return
-    // fixed tables outside the blob. Unlisted areas return NULL.
+    // and for case 11 a record selected by arg2. Cases 0 and 1 stride by 5 and 3
+    // records (0xC8 and 0x78 bytes), the other blob cases by one 0x28-byte record;
+    // cases 16-29 return fixed tables outside the blob. Unlisted areas return NULL.
     switch (arg0) {
     case 0:
-        // FAKE: splitting the 0xC8-byte stride into 5 * 0x28 reproduces the
-        // retail two-step multiply chain; arg1 * 0xC8 alone scores 1640.
-        index = arg1 * 5;
-        result = &D_84186188[index * 0x28];
+        result = &D_84186188[arg1 * 5 * sizeof(unk_3ADCA0)];
         break;
     case 1:
-        // FAKE: as case 0; 0x78 = 3 * 0x28.
-        index = arg1 * 3;
-        result = &D_84186188[(index * 0x28) + 0x28];
+        result = &D_84186188[(arg1 * 3 * sizeof(unk_3ADCA0)) + 0x28];
         break;
     case 2: result = &D_84186188[(arg1 * 0x28) + 0x50]; break;
     case 3: result = &D_84186188[(arg1 * 0x28) + 0xF0]; break;
@@ -2539,9 +2532,7 @@ u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     case 9: result = &D_84186188[(arg1 * 0x28) + 0x2D0]; break;
     case 10: result = &D_84186188[(arg1 * 0x28) + 0x320]; break;
     case 11:
-        // FAKE: as case 0; arg2's 0x50-byte stride is 2 * 0x28.
-        index = arg2 * 2;
-        result = &D_84186188[(arg1 * 0x28) + (index * 0x28) + 0x370];
+        result = &D_84186188[(arg1 * 0x28) + (arg2 * 2 * sizeof(unk_3ADCA0)) + 0x370];
         break;
     case 12: result = &D_84186188[(arg1 * 0x28) + 0x410]; break;
     case 13: result = &D_84186188[(arg1 * 0x28) + 0x460]; break;
