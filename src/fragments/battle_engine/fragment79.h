@@ -2828,6 +2828,12 @@ typedef void (*MoveAnimEffectDraw)(void);
 #define MOVE_ANIM_EFFECT_COUNT 30
 #define MOVE_ANIM_EFFECT_SLOT_COUNT 8
 
+// Move animation scripts: byte streams of commands, each starting with an opcode
+// byte that indexes the command table D_8416A218 (handler and command size).
+// func_84108654 runs script D_84182154[n] through the cursor D_84190170 until a
+// handler sets the cursor to NULL.
+extern u8 *D_84182154[];
+extern u8 *D_84190170;
 extern MoveAnimIndirectWords D_84182A18[6];
 extern u16 *D_84182A30[11];
 extern MoveAnimRecord D_84182A5C[MOVE_ANIM_RECORD_COUNT];
