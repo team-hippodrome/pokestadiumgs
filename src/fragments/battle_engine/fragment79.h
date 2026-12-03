@@ -2099,7 +2099,7 @@ void func_8410CC90(u8 *arg0, s32 arg1, s16 arg2);
 void func_8410DFC4(u8 *arg0, void *arg1);
 void func_8410E73C(u8 *arg0, void *arg1);
 void func_8410E878(u8 *arg0, s32 arg1);
-void func_8410EA58(u8 *arg0, void *arg1, s16 arg2);
+void func_8410EA58(u8 *arg0, void *arg1, s32 arg2);
 void func_8410ED98(u8 *arg0, s32 arg1, s32 arg2);
 void BattleAnim_UpdateCameraWave(u8 *arg0, s32 arg1);
 void func_84111248(void);

@@ -1146,26 +1146,17 @@ void func_8410E8E4(u8 *arg0, u8 *arg1) {
 }
 /* mkdraft:func_8410E8E4 end */
 
-void func_8410EA58(u8 *arg0, void *arg1, s16 arg2) {
-    u8 *entry;
-    f32 *pos;
-    u8 *eye;
-    f32 **pp;
-
-    eye = arg0 + 0xB4; // FAKE
+void func_8410EA58(u8 *arg0, void *arg1, s32 arg2) {
     D_841911E8 = func_8410B330(arg0);
     func_84120AC4(arg0, arg1);
     ((unk_D_841911E0 *)D_841911E8)->unk_44 = 0.0f;
-    entry = D_841844D0 + *(s32 *)((u8 *)&arg2 - 2) * 0x1C; // FAKE
-    ((unk_D_841911E0 *)D_841911E8)->unk_90 = *(s16 *)entry;
-    ((unk_D_841911E0 *)D_841911E8)->unk_92 = *(s16 *)(entry + 2);
-    ((unk_D_841911E0 *)D_841911E8)->unk_74 = *(f32 *)(entry + 4) * 50.0f;
-    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = ((unk_D_841911E0 *)D_841911E8)->unk_88 = *(f32 *)(entry + 0x10);
-    pos = (f32 *)eye;
-    Vec3f_SetComponentsDuplicate(pos, 0.0f, 40.0f, 0.0f);
-    func_800371B4((u8 *)pos, arg0 + 0xA8, ((unk_D_841911E0 *)D_841911E8)->unk_74,
+    ((unk_D_841911E0 *)D_841911E8)->unk_90 = *(s16 *)(D_841844D0 + arg2 * 0x1C);
+    ((unk_D_841911E0 *)D_841911E8)->unk_92 = *(s16 *)(D_841844D0 + arg2 * 0x1C + 2);
+    ((unk_D_841911E0 *)D_841911E8)->unk_74 = *(f32 *)(D_841844D0 + arg2 * 0x1C + 4) * 50.0f;
+    ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = ((unk_D_841911E0 *)D_841911E8)->unk_88 = *(f32 *)(D_841844D0 + arg2 * 0x1C + 0x10);
+    Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0xB4), 0.0f, 40.0f, 0.0f);
+    func_800371B4(arg0 + 0xB4, arg0 + 0xA8, ((unk_D_841911E0 *)D_841911E8)->unk_74,
                   ((unk_D_841911E0 *)D_841911E8)->unk_90, ((unk_D_841911E0 *)D_841911E8)->unk_92);
-    pp = &pos; // FAKE
 }
 extern void func_841203B4(u8 *, f32, f32);
 extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
@@ -1718,7 +1709,7 @@ void BattleAnim_ModelDispatch_043(u8 *arg0, s32 arg1) {
 }
 
 extern void func_8410B420(u8 *, void *, s16);
-extern void func_8410EA58(u8 *, void *, s16);
+extern void func_8410EA58(u8 *, void *, s32);
 void BattleAnim_ModelDispatch_218(u8 *arg0, void *arg1) {
     D_841911E8 = func_8410B330(arg0);
     func_8410B420(arg0, arg1, ((unk_D_841911E0 *)D_841911E8)->unk_98);
