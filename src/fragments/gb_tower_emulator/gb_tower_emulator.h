@@ -14,7 +14,8 @@ typedef struct GbEmuContext {
     /* 0x0388 */ u8 unk_0388[0x400];
     /* 0x0788 */ u8 unk_0788[0x8];
     /* 0x0790 */ u8 unk_0790[0x4000];
-    /* 0x4790 */ u8 unk_4790[0xC0C];
+    /* 0x4790 */ u8 unk_4790[0xC08];
+    /* 0x5398 */ s32 unk_5398; // frame counter value when the clock was last set
     /* 0x539C */ s32 unk_539C;
     /* 0x53A0 */ s32 unk_53A0;
     /* 0x53A4 */ s32 unk_53A4;
@@ -65,7 +66,9 @@ typedef struct GbEmuContext {
     /* 0x5D52 */ u8 unk_5D52;
     /* 0x5D53 */ u8 unk_5D53[0x7];
     /* 0x5D5A */ u8 rtcRegisters[5]; // cartridge MBC3 clock registers 0x08-0x0C, latched by func_815009E0
-    /* 0x5D5F */ u8 unk_5D5F[0xE];
+    /* 0x5D5F */ u8 unk_5D5F[0x5];
+    /* 0x5D64 */ u8 unk_5D64[6]; // running clock: frames, then the five MBC3 clock registers
+    /* 0x5D6A */ u8 unk_5D6A[0x3];
     /* 0x5D6D */ u8 unk_5D6D[5]; // clock register values func_81500B4C writes to the cartridge
     /* 0x5D72 */ u8 unk_5D72[0x8];
     /* 0x5D7A */ u16 unk_5D7A;

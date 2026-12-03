@@ -127,6 +127,8 @@ void func_81502E1C(s32 overlay_index, s32 text_offset);
 void func_81502FBC(void);
 extern u32 D_81531078;
 extern s32 D_8152FC98;
+extern s32 D_8152FC9C; // D_8152FC98 at the last clock tick
+extern u32 D_8152FCA4; // clock tick accumulator
 extern OSMesg D_8152EA74;
 s32 func_81506D9C(s32 arg0);
 
@@ -952,7 +954,48 @@ s32 func_81506444(s32 poly, s32 crc, s32 data) {
     return crc;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815064D8.s")
+void func_815064D8(GbEmuContext* emu) {
+    s32 i;
+    s32 elapsed;
+    s32 day;
+
+    if (emu->rtcRegisters[4] & 0x40) {
+        for (i = 0; i < 5; i++) {
+            emu->unk_5D64[i + 1] = emu->rtcRegisters[i];
+        }
+        return;
+    }
+    elapsed = D_8152FC98 - emu->unk_5398;
+    emu->unk_5D64[2] = elapsed / 3600;
+    elapsed %= 3600;
+    emu->unk_5D64[1] = elapsed / 60;
+    emu->unk_5D64[0] = elapsed % 60;
+    emu->unk_5D64[1] += emu->rtcRegisters[0];
+    if (emu->unk_5D64[1] >= 60) {
+        emu->unk_5D64[1] = 0;
+        emu->unk_5D64[2]++;
+    }
+    emu->unk_5D64[2] += emu->rtcRegisters[1];
+    emu->unk_5D64[3] = emu->rtcRegisters[2];
+    if (emu->unk_5D64[2] >= 60) {
+        emu->unk_5D64[2] = 0;
+        emu->unk_5D64[3]++;
+    }
+    day = emu->rtcRegisters[3];
+    if (emu->unk_5D64[3] >= 24) {
+        emu->unk_5D64[3] = 0;
+        day++;
+    }
+    emu->unk_5D64[4] = day;
+    emu->unk_5D64[5] = emu->rtcRegisters[4];
+    if (day >= 0x100) {
+        emu->unk_5D64[5]++;
+        if (emu->unk_5D64[5] & 2) {
+            emu->unk_5D64[5] = 0x80;
+        }
+        emu->unk_5D64[5] &= 0x81;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_8150665C.s")
 
