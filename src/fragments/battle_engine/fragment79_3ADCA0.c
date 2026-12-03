@@ -822,13 +822,8 @@ void func_84140D68(u8 *arg0) {
         offset = 0;
         if ((count = party[8]) > 0) {
             do {
-                /* FAKE: the u32 add keeps the record address a runtime word sum, so the
-                 * addu that indexes the record is followed by the target's addiu; typed
-                 * pointer arithmetic folds record + 0x18 into the 0x3E HP and 0x24 status
-                 * displacements and drops the addiu. Pipeline score 285 (12 rows) without
-                 * it. */
                 u8 *record = party + offset;
-                record = (u8 *)((u32)record + 0x18);
+                record += 0x18;
                 if (*(u16 *)(record + 0x26) == 0) {
                     func_8413FB80((s16)x, ((unk_3ADCA0 *)arg0)->unk_0C);
                 } else if (record[0x24] == 0) {
