@@ -438,7 +438,6 @@ void func_83501DC0(void) {
             {
                 done = 0;
                 if (BA8(0x18, s32) < D_83503E88.unk_00[30 + idx]) {
-                    if (idx == 0) {} // FAKE
                     continue;
                 }
                 D_83503E88.unk_00[36 + idx]++;

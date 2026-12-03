@@ -941,7 +941,6 @@ void func_82E030B0(void) {
                 if (D_82E07130 < fadeEnd) {
                     alpha = ((D_82E07130 - fadeStart) * 255) / (fadeEnd - fadeStart);
                 } else {
-                    if (0) {} // FAKE
                     D_82E05660[1] &= ~1;
                     alpha = 0xFF;
                 }
@@ -977,7 +976,6 @@ void func_82E030B0(void) {
             } else {
                 value = 0;
             }
-            if (value == 0) {} // FAKE
             D_82E05660[0x1D] = value;
 
             off = (s32)((f32)*(u16 *)((u8 *)&D_82E06138 + 0x20) * ((1.0f - D_80088E50[((u16)*(s16 *)(D_82E05660 + 0x20)) >> 4]) * 2.0f + 0.5f));

@@ -143,7 +143,7 @@ s32 func_8AF19B40(u8 arg0) {
 }
 
 s32 func_8AF19BA0(s32 arg0) {
-    volatile s32 *p = &arg0;
+    s32 *p = &arg0;
     arg0 &= 0xFF;
     if (arg0 == 0x46 || arg0 == 0x73 || arg0 == 0x74 || arg0 == 0x81) {
         return 1;

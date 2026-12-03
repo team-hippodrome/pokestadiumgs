@@ -255,7 +255,7 @@ void func_80067930(s32, s32 *, s32 *);
 u16 func_8006A3E0(void);
 s32 func_8006AB8C(u16, s32, s32);
 void func_80067AE0(s32 arg0, s32 *arg1, s32 *arg2) {
-    volatile u8 pad[8];
+    u8 pad[8];
     s32 sp1C;
     u16 sp1A;
 

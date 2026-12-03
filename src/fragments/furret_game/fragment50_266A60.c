@@ -611,7 +611,6 @@ void func_86201A58(void) {
     if (F(O, 0x14)) {} if (F(O, 0x18)) {} // FAKE
     if (F(G, 0x24) < len) {
         scale = F(G, 0x24) / len * f;
-    if (f) {} // FAKE
         F(O, 0x10) *= scale;
         F(O, 0x14) *= scale;
         F(O, 0x18) *= scale;

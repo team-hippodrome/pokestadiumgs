@@ -542,7 +542,7 @@ void Fragment7_DrawModeHeader(s32 definition, u8 *state, Vec2s *origin) {
     WidgetText_DrawRecordWithSetup(&record, origin, weight, 0);
 }
 
-void func_830016BC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; volatile s32 *status; if (arg1 == -1) { p[0x1E] = 0x23; func_800226C0(3); } else if (arg1 > 0) { if (arg1 < (s32)p[0x39E49] + 1) { if (p[0x46] == 1) { status = (volatile s32 *)(p + 0x4E040); *status = func_8300AED8(p + 0x3A06C); status = (volatile s32 *)(p + 0x4E040); if (*status != 0) p[0x1E] = 0x28; else p[0x1E] = 0x29; func_800226C0(0x90); } } else { func_800226C0(5); } } }
+void func_830016BC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x23; func_800226C0(3); } else if (arg1 > 0) { if (arg1 < (s32)p[0x39E49] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + 0x4E040); *status = func_8300AED8(p + 0x3A06C); status = (s32 *)(p + 0x4E040); if (*status != 0) p[0x1E] = 0x28; else p[0x1E] = 0x29; func_800226C0(0x90); } } else { func_800226C0(5); } } }
 
 extern void func_8300AC8C(void *, s32, s32, void *);
 extern void func_8300B728(void *, s32, s32, void *);
@@ -657,7 +657,7 @@ void Fragment7_DrawSecondRecordListPanel(s32 definition, void *memory, Vec2s *or
     func_8180567C(definition, state, origin);
 }
 
-void func_83001DAC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; volatile s32 *status; if (arg1 == -1) { p[0x1E] = 0x14; func_800226C0(3); } else if (arg1 > 0) { if (arg1 < (s32)((u8 *)(u32)arg0)[0x3A291] + 1) { if (p[0x46] == 1) { status = (volatile s32 *)(p + 0x4E040); *status = func_8300B31C((u8 *)(u32)arg0 + 0x3BDF4); status = (volatile s32 *)((u8 *)(u32)arg0 + 0x4E040); if (*status != 0) p[0x1E] = 0x19; else p[0x1E] = 0x1A; func_800226C0(0x90); } } else { func_800226C0(5); } } }
+void func_83001DAC(void *arg0, s32 arg1) { u8 *p = (u8 *)arg0; s32 *status; if (arg1 == -1) { p[0x1E] = 0x14; func_800226C0(3); } else if (arg1 > 0) { if (arg1 < (s32)((u8 *)(u32)arg0)[0x3A291] + 1) { if (p[0x46] == 1) { status = (s32 *)(p + 0x4E040); *status = func_8300B31C((u8 *)(u32)arg0 + 0x3BDF4); status = (s32 *)((u8 *)(u32)arg0 + 0x4E040); if (*status != 0) p[0x1E] = 0x19; else p[0x1E] = 0x1A; func_800226C0(0x90); } } else { func_800226C0(5); } } }
 
 extern void func_8300B0DC(void *, s32, s32, void *);
 void func_83001E78(void *arg0, s32 arg1) {
@@ -1674,7 +1674,7 @@ void func_83006308(s32 arg0, s32 arg1) {
 
 void func_83006330(void *arg0, s32 arg1) {
     u8 *state = arg0;
-    volatile s32 *status;
+    s32 *status;
 
     switch (arg1) {
     case -1:
@@ -1698,11 +1698,11 @@ void func_83006330(void *arg0, s32 arg1) {
                 state[0x1E] = 29;
                 func_800226C0(5);
             } else {
-                status = (volatile s32 *)(state + 0x4E040);
+                status = (s32 *)(state + 0x4E040);
                 *status = func_8300B988(state + 0x3EA5C);
                 // FAKE: the repeated assignment forces a reload of the status word;
                 // written once, IDO reuses the stored pointer and the score is 340.
-                status = (volatile s32 *)(state + 0x4E040);
+                status = (s32 *)(state + 0x4E040);
                 state[0x1E] = *status != 0 ? 32 : 33;
                 func_800226C0(2);
             }
