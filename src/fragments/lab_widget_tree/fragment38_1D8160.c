@@ -5,6 +5,8 @@
 #include "641E0.h"
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "fragment30_globals.h"
+#include "pokemon.h"
+#include "items.h"
 
 
 s32 func_88902B70(u8 *arg0) {
@@ -117,7 +119,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     u8 second;
 
     rule = (u8 *)func_80063BB8(pokemon[0]);
-    if (rule != NULL && pokemon[1] != 112) {
+    if (rule != NULL && pokemon[1] != EVERSTONE) {
         while (rule[0] != 0) {
             switch (rule[0]) {
             case 1:
@@ -136,9 +138,9 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
                     if (use_clock != 0) {
                         func_8005F37C((u8)D_88006868, (s32)&days, (s32)&hour, (s32)&minute, (s32)&second);
                         if (hour >= 4 && hour < 18) {
-                            return 196;
+                            return ESPEON;
                         }
-                        return 197;
+                        return UMBREON;
                     }
                     return rule[2];
                 }
@@ -174,20 +176,20 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     return 0;
 }
 
-u8 func_88903084(u8 arg0) { u8 result = 0; switch (arg0) { case 0x1e: result=0x1f; break; case 0x21: result=0x22; break; case 0x23: result=0x24; break; case 0x27: result=0x28; break; default: break; } return result; }
+u8 func_88903084(u8 arg0) { u8 result = 0; switch (arg0) { case NIDORINA: result=NIDOQUEEN; break; case NIDORINO: result=NIDOKING; break; case CLEFAIRY: result=CLEFABLE; break; case JIGGLYPUFF: result=WIGGLYTUFF; break; default: break; } return result; }
 
 u8 LabPC_FindFireStoneEvolution(u8 species) {
     u8 result = 0;
 
     switch (species) {
-    case 133:
-        result = 136;
+    case EEVEE:
+        result = FLAREON;
         break;
-    case 37:
-        result = 38;
+    case VULPIX:
+        result = NINETALES;
         break;
-    case 58:
-        result = 59;
+    case GROWLITHE:
+        result = ARCANINE;
         break;
     }
     return result;
@@ -195,12 +197,12 @@ u8 LabPC_FindFireStoneEvolution(u8 species) {
 
 u8 func_8890311C(u8 arg0) {
     u8 result = 0;
-    if (arg0 != 0x19) {
-        if (arg0 == 0x85) {
-            result = 0x87;
+    if (arg0 != PIKACHU) {
+        if (arg0 == EEVEE) {
+            result = JOLTEON;
         }
     } else {
-        result = 0x1A;
+        result = RAICHU;
     }
     return result;
 }
@@ -209,17 +211,17 @@ u8 LabPC_FindWaterStoneEvolution(u8 species) {
     u8 result = 0;
 
     switch (species) {
-    case 133:
-        result = 134;
+    case EEVEE:
+        result = VAPOREON;
         break;
-    case 61:
-        result = 62;
+    case POLIWHIRL:
+        result = POLIWRATH;
         break;
-    case 90:
-        result = 91;
+    case SHELLDER:
+        result = CLOYSTER;
         break;
-    case 120:
-        result = 121;
+    case STARYU:
+        result = STARMIE;
         break;
     }
     return result;
@@ -229,53 +231,53 @@ u8 LabPC_FindLeafStoneEvolution(u8 species) {
     u8 result = 0;
 
     switch (species) {
-    case 70:
-        result = 71;
+    case WEEPINBELL:
+        result = VICTREEBEL;
         break;
-    case 102:
-        result = 103;
+    case EXEGGCUTE:
+        result = EXEGGUTOR;
         break;
-    case 44:
-        result = 45;
+    case GLOOM:
+        result = VILEPLUME;
         break;
     }
     return result;
 }
 
-u8 func_889031EC(u8 arg0) { u8 result = 0; switch (arg0) { case 0x2c: result=0xb6; break; case 0xbf: result=0xc0; break; default: break; } return result; }
+u8 func_889031EC(u8 arg0) { u8 result = 0; switch (arg0) { case GLOOM: result=BELLOSSOM; break; case SUNKERN: result=SUNFLORA; break; default: break; } return result; }
 
 extern u8 func_8005D92C(s32 index);
 s32 func_88903220(u8 *arg0, s8 arg1) {
     u8 result = 0;
 
     if ((arg0[0x1E] & 1) == 0) {
-        if (arg0[1] != 0x70) {
+        if (arg0[1] != EVERSTONE) {
             switch (arg0[0]) {
-                case 0x40: result = 0x41; break;
-                case 0x43: result = 0x44; break;
-                case 0x4B: result = 0x4C; break;
-                case 0x5D: result = 0x5E; break;
+                case KADABRA: result = ALAKAZAM; break;
+                case MACHOKE: result = MACHAMP; break;
+                case GRAVELER: result = GOLEM; break;
+                case HAUNTER: result = GENGAR; break;
             }
             if (result == 0) {
                 if (fragment29_main(func_8005D92C(arg1)) == 0) {
                     switch (arg0[0]) {
-                        case 0x3D:
-                            if (arg0[1] == 0x52) result = 0xBA;
+                        case POLIWHIRL:
+                            if (arg0[1] == KINGS_ROCK) result = POLITOED;
                             break;
-                        case 0x4F:
-                            if (arg0[1] == 0x52) result = 0xC7;
+                        case SLOWPOKE:
+                            if (arg0[1] == KINGS_ROCK) result = SLOWKING;
                             break;
-                        case 0x5F:
-                            if (arg0[1] == 0x8F) result = 0xD0;
+                        case ONIX:
+                            if (arg0[1] == METAL_COAT) result = STEELIX;
                             break;
-                        case 0x7B:
-                            if (arg0[1] == 0x8F) result = 0xD4;
+                        case SCYTHER:
+                            if (arg0[1] == METAL_COAT) result = SCIZOR;
                             break;
-                        case 0x75:
-                            if (arg0[1] == 0x97) result = 0xE6;
+                        case SEADRA:
+                            if (arg0[1] == DRAGON_SCALE) result = KINGDRA;
                             break;
-                        case 0x89:
-                            if (arg0[1] == 0xAC) result = 0xE9;
+                        case PORYGON:
+                            if (arg0[1] == UP_GRADE) result = PORYGON2;
                             break;
                     }
                 }

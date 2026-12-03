@@ -2,6 +2,7 @@
 #include "fragment79.h"
 #include "dp_intro.h"
 #include "3280.h"
+#include "pokemon.h"
 
 void func_8410AE50(u8 *arg0, s16 a1, s16 a2, s16 a3, s16 a4) {
     *(s16 *)(arg0 + 0x9A) = a1;
@@ -316,13 +317,13 @@ void func_8410B974(u8 *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4) {
         offset = 200.0f + ((unk_D_84191200 *)arg1)->unk_638;
         height = offset;
         species = ((unk_D_84191200 *)arg1)->unk_000.modelId;
-        if (species == 163) {
+        if (species == HOOTHOOT) {
             height = offset + 30.0f;
         }
-        if (species == 84) {
+        if (species == DODUO) {
             height = offset + 50.0f;
         }
-        if (species == 85) {
+        if (species == DODRIO) {
             height = offset + 50.0f;
         }
         Vec3f_SetComponentsDuplicate((f32 *)(D_841911E8 + 0x5C), position[0], height, position[2]);

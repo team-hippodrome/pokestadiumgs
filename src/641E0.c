@@ -3,6 +3,8 @@
 #include "4C2E0.h"
 #include "638E0.h"
 #include "4CC20.h"
+#include "moves.h"
+#include "pokemon.h"
 
 
 /* Original read-only fallback records, including their measured zero words. */
@@ -143,7 +145,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
 {
     if (species > 0 && species < 152) {
         switch (species) {
-        case 6: {
+        case CHARIZARD: {
             s32 compatible;
             compatible = machine == 52;
             if (compatible == 0) {
@@ -151,7 +153,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
             }
             return compatible;
         }
-        case 12: {
+        case BUTTERFREE: {
             s32 compatible;
             compatible = machine == 55;
             if (compatible == 0) {
@@ -159,7 +161,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
             }
             return compatible;
         }
-        case 48: {
+        case VENONAT: {
             s32 compatible;
             compatible = machine == 55;
             if (compatible == 0) {
@@ -167,7 +169,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
             }
             return compatible;
         }
-        case 49: {
+        case VENOMOTH: {
             s32 compatible;
             compatible = machine == 55;
             if (compatible == 0) {
@@ -175,7 +177,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
             }
             return compatible;
         }
-        case 50: {
+        case DIGLETT: {
             s32 compatible;
             compatible = machine == 51;
             if (compatible == 0) {
@@ -183,7 +185,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
             }
             return compatible;
         }
-        case 51: {
+        case DUGTRIO: {
             s32 compatible;
             compatible = machine == 51;
             if (compatible == 0) {
@@ -191,7 +193,7 @@ s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
             }
             return compatible;
         }
-        case 141: {
+        case KABUTOPS: {
             s32 compatible;
             compatible = machine == 51;
             if (compatible == 0) {
@@ -281,14 +283,14 @@ s32 Pokemon_GetMoveLearnLevelForVersion(u8 version, u8 species, u8 move, u8 leve
 
 s32 Pokemon_IsSmeargleMoveAllowed(u8 move) {
     switch (move) {
-    case 102:
-    case 118:
-    case 119:
-    case 144:
-    case 165:
-    case 166:
-    case 214:
-    case 226:
+    case MIMIC:
+    case METRONOME:
+    case MIRROR_MOVE:
+    case TRANSFORM:
+    case STRUGGLE:
+    case SKETCH:
+    case SLEEP_TALK:
+    case BATON_PASS:
         return 0;
     default:
         return 1;
