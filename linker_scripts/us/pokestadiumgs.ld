@@ -905,8 +905,6 @@ SECTIONS
         build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.data);
         fragments_1_fragment1_tail = .;
         build/src/fragments/gym_leader_castle_clear/fragment1_tail.o(.data);
-        fragments_1_fragment1_data_data = .;
-        build/asm/us/data/fragments/gym_leader_castle_clear/fragment1_data.data.o(.data);
         fragment1_DATA_END = .;
         fragment1_DATA_SIZE = ABSOLUTE(fragment1_DATA_END - fragment1_DATA_START);
         fragment1_RODATA_START = .;

@@ -12,6 +12,58 @@
 #include "8470.h"
 #include "geo.h"
 
+extern u8 D_1000000[];
+
+s32 D_83503AC0[5] = { 0, 0, 0, 0, 0 };
+s32 D_83503AD4 = -400;
+s32 D_83503AD8[2] = { 0, 0 };
+s32 D_83503AE0 = -100;
+s32 D_83503AE4 = 0;
+s32 D_83503AE8 = 580;
+s32 D_83503AEC = -50;
+s32 D_83503AF0 = -30;
+s32 D_83503AF4 = 30;
+s32 D_83503AF8[2] = { 0, 0 };
+unk_D_83503B00 D_83503B00 = { { 224, -100, -100, 0, -100, 0, -150, 400, 0, 350, 0, -300, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 15, 17, 15, 36, 42, 45, 0, 0, 0, 0, 0, 0 } };
+s32 D_83503BA8 = 0;
+s32 D_83503BAC = 0;
+s32 D_83503BB0 = 0;
+s32 D_83503BB4 = 0;
+s32 D_83503BB8 = 30;
+s32 D_83503BBC = 0;
+s32 D_83503BC0 = 0;
+s32 D_83503BC4 = 0;
+s32 D_83503BC8 = 1;
+s32 D_83503BCC = 0;
+s32 D_83503BD0[4] = { 0, 1, 0, 0 };
+f32 D_83503BE0 = 4.0f;
+f32 D_83503BE4 = 0.6f;
+f32 D_83503BE8 = 1.4f;
+
+u32 D_83503BEC[] = {
+    0x17000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x05000000, 0x22090000, 0x00000000,
+    0x08000000, (u32)func_83500020, 0x00000000, 0x06000000,
+    (u32)D_1000000,
+};
+
+u16 D_83503C20 = 0;
+
+u32 D_83503C24[] = {
+    0x0C00FFFF, 0x05000000, 0x0B00001E, 0x00000000,
+    0x028001E0, 0x0000000F, 0x00000000, 0x000003E8,
+    0x08000000, (u32)func_83500124, 0x00000000, 0x05000000,
+    0x0D000000, 0x05000000, 0x14000000, 0x002D0019,
+    0xFFFFFF28, 0x08000000, (u32)func_83500198, 0x00000000,
+    0x14000000, 0x002D0019, 0x80808028, 0x08000000,
+    (u32)func_83500200, 0x00000000, 0x16646464, 0x0F000002,
+    0x05000000, 0x1F00FFFF, 0x00000000, 0x00000000,
+    0xFFFF0000, 0x00640064, 0x00640000, 0x06000000,
+    0x0F000002, 0x05000000, 0x0A000000, (u32)D_80126420,
+    0x06000000, 0x06000000, 0x06000000, 0x06000000,
+    (u32)D_1000000, 0x00000000,
+};
+
 void func_83500020(s32 arg0, s32 arg1) {
     s32 pad[2];
     if (arg0 == 0) {
@@ -70,8 +122,8 @@ void func_8350026C(void) {
     s32 temp_v0;
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C[0] = temp_v0;
-    D_83503F54 = process_geo_layout(temp_v0, &D_83503C24);
-    D_83503F6C = process_geo_layout(sp1C[0], &D_83503BEC);
+    D_83503F54 = process_geo_layout(temp_v0, D_83503C24);
+    D_83503F6C = process_geo_layout(sp1C[0], D_83503BEC);
     MainPool_FinalizeAllocation(sp1C[0]);
     ModelRenderer_InitDisplayRoots();
     PokeIcon_InitResourceArchives();
@@ -600,6 +652,25 @@ void func_83501DC0(void) {
 
 /* mkdraft:func_83502BFC begin */
 
+s32 D_83503D34[4] = { 0, 1, 2, 1 };
+s32 D_83503D44 = 0;
+s32 D_83503D48 = 0x208;
+s32 D_83503D4C = 0x194;
+
+// Unreferenced display list (pipe sync, other-mode setup, combine, render mode, geometry mode).
+u32 D_83503D50[] = {
+    0xE7000000, 0x00000000,
+    0xE3001801, 0x00000080,
+    0xE3001A01, 0x00000000,
+    0xE3000A01, 0x00000000,
+    0xE3000C00, 0x00000000,
+    0xE3001201, 0x00000000,
+    0xFCFFFFFF, 0xFFFCF67B,
+    0xE200001C, 0x00504340,
+    0xD9FDFFFE, 0x00000000,
+    0xDF000000, 0x00000000,
+};
+
 void func_83502BFC(void)
 {
   s32 timer;
@@ -730,6 +801,11 @@ void func_83502EF0(void) {
 
 /* mkdraft:func_83503048 begin */
 
+f32 D_83503DA0 = 0.0f;
+f32 D_83503DA4 = 0.0f;
+f32 D_83503DA8 = 0.0f;
+s32 D_83503DAC = 0; // used by func_83503720 in fragment1_tail.c
+
 void func_83503048(void)
 {
   f32 **new_var2;
@@ -803,9 +879,9 @@ void func_83503188(void) {
     var_fa1 = 155.0f - var_fv0;
     temp_fa0 = ((*D_83503DA4_ptr) * (*D_83503DA4_ptr)) + (f32) (*(s32 *) ((u8 *) (&D_83503AD4) + 0xC));
     if ((f32) (s32) (var_fv1 + var_fa1) <= temp_fa0) {
-        if (D_83503AC4 == 0) {
+        if (D_83503AC0[1] == 0) {
             func_800226C0(0x66);
-            D_83503AC4 = 1;
+            D_83503AC0[1] = 1;
             var_fv0 = 27.0f * D_83503BE8;
             var_fa1 = 155.0f - var_fv0;
         }
@@ -854,10 +930,10 @@ void func_83503324(void) {
     // Arena timer read: D_83503AD4+0x14 holds the countdown (580 = 10 s of frames).
     temp_fa0 = ((f32) (*((s32 *) (((u8 *) (&D_83503AD4)) + 0x14)))) - ((*D_83503DA8_ptr) * (*D_83503DA8_ptr));
     if (temp_fa0 <= ((f32) ((s32) (var_fv1 + var_fa0)))) {
-        if (D_83503AC8 == 0) {
+        if (D_83503AC0[2] == 0) {
             func_800226C0(0x66);
             var_fa1 = D_83503E44;
-            D_83503AC8 = 1;
+            D_83503AC0[2] = 1;
             var_fv0 = 32.0f * D_83503BE8;
             var_fa0 = var_fa1 - var_fv0;
         }
@@ -907,7 +983,6 @@ void func_835034A8(void)
     }
   }
 }
-extern unk_D_83503B00 D_83503B00;
 void func_83503548(void) {
     s32 mode;
 
