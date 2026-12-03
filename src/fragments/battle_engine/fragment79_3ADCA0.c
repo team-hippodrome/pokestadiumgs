@@ -1047,39 +1047,41 @@ extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
 void func_84141538(u8 *arg0) {
     u32 sprite;
-    UNUSED u8 pad0; // FAKE: byte stack home only; without pad0+pad1 the color byte spills to 0x23 instead of 0x21 (diff score 20)
-    UNUSED u8 pad1; // FAKE: see pad0
+    u8 alpha;
+    u8 min_count;
     u8 color;
     u8 slot;
     u8 *state;
 
+    alpha = 0xFF;
+    min_count = 4;
     slot = arg0[1];
     if (!(arg0[8] & 2)) {
         state = (&D_841951F8)[slot];
-        if ((state[2] == 1) && (state[8] >= 4)) {
+        if ((state[2] == 1) && (state[8] >= min_count)) {
             switch (*(u32 *)(arg0 + 4)) {
             case 0:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], alpha);
                 color = 1;
                 break;
             case 1:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 3;
                 break;
             case 2:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 5;
                 break;
             case 3:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F68[0], D_84186F68[1], D_84186F68[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F68[0], D_84186F68[1], D_84186F68[2], alpha);
                 color = 0;
                 break;
             case 4:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 2;
                 break;
             case 5:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 4;
                 break;
             }
@@ -1089,7 +1091,7 @@ void func_84141538(u8 *arg0) {
             } else {
                 sprite = *(u32 *)(arg0 + 4) - state[3];
             }
-            ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+            ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
             switch (sprite) {
             case 0:
                 color = 3;
