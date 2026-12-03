@@ -444,17 +444,19 @@ extern s32 BattleAnim_StepToS16(s16 *, s16, s16);
 void func_8410C400(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s16 arg5) {
     f32 target[3];
     f32 pos[3];
-    f32 pad1[3]; // FAKE: never referenced; the original frame leaves 12 unused bytes between pos and distance (score
-                 // without it: 134).
+    f32 zero = 0.0f;
+    f32 speed = 0.15f;
+    f32 accel = 0.03f;
     f32 distance;
     s16 angle1;
     s16 angle0;
-    s32 pad2[2]; // FAKE: never referenced; restores the original 0x60-byte frame (score without it: 146).
+    s32 target_angle = -0xFA4;
+    s16 step = arg5;
 
     D_841911E8 = func_8410B330(arg0);
-    if (arg4 != 0.0f) {
-        BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x3C), -0xFA4, arg5);
-        func_841203B4(D_841911E8 + 0x44, 0.15f, 0.03f);
+    if (arg4 != zero) {
+        BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x3C), target_angle, step);
+        func_841203B4(D_841911E8 + 0x44, speed, accel);
         func_841203B4(arg0 + 0xB8, arg3, ((unk_D_841911E0 *)D_841911E8)->unk_44 * arg4);
         ((unk_D_841911E0 *)D_841911E8)->unk_54 = ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.y;
         func_800371B4(D_841911E8 + 0x50, (u8 *)target, arg2, ((unk_D_841911E0 *)D_841911E8)->unk_3C,
