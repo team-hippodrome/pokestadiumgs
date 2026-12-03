@@ -793,7 +793,9 @@ extern void func_800371B4(u8 *, u8 *, f32, s16, s16);
 
 void func_8410D174(u8 *arg0, void *arg1) {
     f32 target[3];
-    f32 pos[3]; // FAKE: unused; restores the original 0x58-byte frame.
+    s32 table_len = 0x38;
+    s32 model = 0xA1;
+    f32 bonus = 2.0f;
     f32 distance;
     f32 offset;
     s16 angle0;
@@ -809,11 +811,11 @@ void func_8410D174(u8 *arg0, void *arg1) {
     }
     ((unk_D_84191200 *)arg1)->unk_7EA = 1;
     func_80037120(target, arg0 + 0xB4, &distance, &angle0, &angle1);
-    if (func_8411DC80(*(u16 *)((u8 *)arg1 + 0x1A), (s32 *)&D_84183988, 0x38) != 0) {
+    if (func_8411DC80(*(u16 *)((u8 *)arg1 + 0x1A), (s32 *)&D_84183988, table_len) != 0) {
         return;
     }
-    if (((unk_D_84191200 *)arg1)->unk_000.modelId == 0xA1) {
-        offset = 2.0f;
+    if (((unk_D_84191200 *)arg1)->unk_000.modelId == model) {
+        offset = bonus;
     }
     if (distance > ((unk_D_841911E0 *)D_841911E8)->unk_80) {
         func_800371B4((u8 *)target, arg0 + 0xB4, distance * 0.2f + offset, angle0, angle1);
