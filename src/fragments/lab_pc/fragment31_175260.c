@@ -235,10 +235,8 @@ extern s32 func_88A008CC(u8 *);
 extern u8 func_80062D5C(u8);
 extern u8 func_80062D98(u8);
 extern u8 func_80062DD4(u8);
-// The definition in 638E0.c returns u8, but declaring it u8 here makes IDO reserve
-// an extra (unreferenced) stack word, pushing sp46's spill from 0x24 to 0x20 (score 8).
 //@src/638E0.c
-extern s32 func_80062E10(u8); // FAKE: declared s32 (real return type u8, //@src/638E0.c); diff score 8 with the u8 prototype.
+extern u8 func_80062E10(u8);
 extern s32 func_80062CE0(u8);
 extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 
@@ -273,7 +271,8 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
         sp46 = func_80062D5C(sp47);
         sp45 = func_80062D98(sp47);
         sp30 = (s32) func_8004C874(0x1F, 0xB);
-        func_800495F8(arg5, arg1, 0, "%s%d", sp30, func_80062E10(sp47));
+        sp37 = func_80062E10(sp47);
+        func_800495F8(arg5, arg1, 0, "%s%d", sp30, sp37);
         if ((sp46 == 0) || (sp46 == 1)) {
             sp2C = (s32) func_8004C874(0x1F, 0xC);
             func_800495F8(arg3, arg2, 0, "%s%s", sp2C, func_8004C874(0x1F, 0xE));
