@@ -237,62 +237,39 @@ void func_8821E490(void) {
 extern void func_882033B0(void *, void *);
 
 
-void func_8821E4B4(void)
-{
-  s32 temp_v0;
-  if (D_882347F0->unk_54)
-  {
-    temp_v0 = D_882347F0->unk_04;
-    switch (temp_v0)
-    {
-      case 5:
-        func_8821DE04();
-        return;
+void func_8821E4B4(void) {
+    s32 state;
 
-      case 6:
-        D_882347F0->unk_04 = 3;
-        D_882347F0->unk_58.unk_00->unk_2C = 1;
-        return;
-
-      case 7:
-        D_882347F0->unk_04 = 4;
-        D_882347F0->unk_58.unk_00->unk_2C = 1;
- do { } while (0);  // FAKE: temp-pool perturbation; without this empty statement IDO hoists
-                        // the D_88234620/2 compare constants late and the score is 340.
-        return;
-
-      default:
-        return;
-
+    if (D_882347F0->unk_54) {
+        state = D_882347F0->unk_04;
+        switch (state) {
+            case 5:
+                func_8821DE04();
+                break;
+            case 6:
+                D_882347F0->unk_04 = 3;
+                D_882347F0->unk_58.unk_00->unk_2C = 1;
+                break;
+            case 7:
+                D_882347F0->unk_04 = 4;
+                D_882347F0->unk_58.unk_00->unk_2C = 1;
+                break;
+        }
+    } else {
+        state = D_882347F0->unk_04;
+        if (state != 5 && state != 6) {
+            if (state == 7) {
+                func_882033B0((s32) D_882345F4, D_88234620);
+                func_8821E21C(((u8 *) D_882345F4)[(s8) D_889041A0 + 0xA], 1);
+            }
+        } else if (func_88202158(D_88234620, 2) != 0) {
+            LabPC_StartMoveFieldAnimation();
+        } else if (func_88202158(D_88234620, 0xFC00) != 0) {
+            D_8823474F = 3;
+        } else {
+            LabPC_StartStatChangeAnimation();
+        }
     }
-
-  }
-  else
-  {
-    temp_v0 = D_882347F0->unk_04;
-    if ((temp_v0 != 5) && (temp_v0 != 6))
-    {
-      if (temp_v0 == 7)
-      {
-        func_882033B0((s32) D_882345F4, D_88234620);
-        func_8821E21C(((u8 *) D_882345F4)[(s8) D_889041A0 + 0xA], 1);
-      }
-    }
-    else
-      if (func_88202158(D_88234620, 2) != 0)
-    {
-      LabPC_StartMoveFieldAnimation();
-    }
-    else
-      if (func_88202158(D_88234620, 0xFC00) != 0)
-    {
-      D_8823474F = 3;
-    }
-    else
-    {
-      LabPC_StartStatChangeAnimation();
-    }
-  }
 }
 /* mkdraft:func_8821E4B4 end */
 
