@@ -1166,11 +1166,11 @@ SECTIONS
         fragments_7_fragment7_header = .;
         build/asm/us/data/fragments/mobile_stadium/fragment7_header.o(.data);
         fragments_7_fragment7_BA250 = .;
-        build/src/fragments/mobile_stadium/fragment7_BA250.o(.data);
         fragments_7_fragment7_C4C10 = .;
         build/src/fragments/mobile_stadium/fragment7_C4C10.o(.data);
         fragments_7_fragment7_data_data = .;
         build/asm/us/data/fragments/mobile_stadium/fragment7_data.data.o(.data);
+        build/src/fragments/mobile_stadium/fragment7_BA250.o(.data);
         fragment7_DATA_END = .;
         fragment7_DATA_SIZE = ABSOLUTE(fragment7_DATA_END - fragment7_DATA_START);
         fragment7_RODATA_START = .;

@@ -40,15 +40,6 @@ SECTIONS
     ASSERT(SIZEOF(.fragment69_table_bss) == 0x410,
            "fragment69 table extent changed")
 
-    /* Fragment 7's text-style slots D_8300F8D8..D_8300F8F0 (function-scope
-     * statics of func_830043F0), D_8300F8F8/D_8300F900 (func_83004FC0) and
-     * D_8300F908/D_8300F910 (func_83005740), in the fragment's loaded data
-     * (zero in the data image). */
-    .fragment7_text_state_bss 0x8300F8D8 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/mobile_stadium/fragment7_BA250.o(.bss)
-    }
-
     /* The preview initializer uses the work record in fragment 22's
      * loaded data. Keep IDO's static storage references on that record. */
     .fragment22_preview_state 0x827034C8 (NOLOAD) : SUBALIGN(4)
