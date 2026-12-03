@@ -765,19 +765,21 @@ void BattleAnim_ModelDispatch_024(u8 *arg0, s32 arg1) {
 }
 void func_8410D088(u8 *arg0, void *arg1) {
     f32 target[3];
-    f32 pos[3]; // FAKE: unused; restores the original 0x50-byte frame.
+    f32 zero = 0.0f;
+    f32 damping = 0.9f;
+    void *owner = arg1;
     f32 distance;
     s16 angle0;
     s16 angle1;
 
     D_841911E8 = func_8410B330(arg0);
-    if (((unk_D_841911E0 *)D_841911E8)->unk_60 <= 0.0f) {
+    if (((unk_D_841911E0 *)D_841911E8)->unk_60 <= zero) {
         return;
     }
-    func_8411E0A4(arg1, target, D_841911E8);
+    func_8411E0A4(owner, target, D_841911E8);
     func_80037120(target, D_841911E8 + 0x50, &distance, &angle0, &angle1);
     if (((unk_D_841911E0 *)D_841911E8)->unk_80 < distance) {
-        func_800371B4((u8 *)target, D_841911E8 + 0x5C, ((unk_D_841911E0 *)D_841911E8)->unk_84 * 0.9f * distance, angle0,
+        func_800371B4((u8 *)target, D_841911E8 + 0x5C, ((unk_D_841911E0 *)D_841911E8)->unk_84 * damping * distance, angle0,
                       angle1);
         ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.y = ((unk_D_841911E0 *)D_841911E8)->unk_60;
     }
