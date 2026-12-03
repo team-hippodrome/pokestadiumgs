@@ -167,19 +167,19 @@ void func_84108AF8(u8 *arg0) {
             child = *(u8 **)(entry + 16);
             // D_84193DD0 + 16 is an array of 16-byte species records; element 0 is
             // the flag word tested here.
-            if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8((s32)arg0)][0] & 7) != 0) &&
+            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 & 7) != 0) &&
                 (child != NULL) && (*(u8 **)(child + 20) != NULL)) {
                 // Species 18 in the 7-mask case.
                 if (*(s16 *)(*(u8 **)(child + 20)) == 18) {
                     result = 1;
                 }
             }
-            if (((((u16 (*)[8])((D_84193DD0 + 16)))[func_8411E1F8((s32)arg0)][0] == 0x20) &&
+            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 == 0x20) &&
                  (object != NULL) && (*(u8 **)(object + 20) != NULL)) &&
                 (*(s16 *)(*(u8 **)(object + 20)) == 317)) {
                 result = 1;
             }
-            if (((((u16 (*)[8])((D_84193DD0 + 18)))[func_8411E1F8((s32)arg0)][0] & 4) != 0) &&
+            if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_02 & 4) != 0) &&
                 (object != NULL) && (*(u8 **)(object + 20) != NULL)) {
                 // Species 211 in the 4-mask case.
                 if (*(s16 *)(*(u8 **)(object + 20)) == 211) {

@@ -105,7 +105,8 @@ typedef struct {
 typedef struct unk_D_84193DD0_entry {
     /* 0x00 */ u16 unk_00;
     /* 0x02 */ u16 unk_02;
-    /* 0x04 */ u8 unk_04[12];
+    /* 0x04 */ u16 unk_04;
+    /* 0x06 */ u8 unk_06[10];
 } unk_D_84193DD0_entry; // size = 0x10
 
 typedef struct unk_func_841204BC {
@@ -2492,39 +2493,290 @@ typedef struct unk_D_841951F0 {
 } unk_D_841951F0;
 extern unk_D_841951F0 *D_841951F0;
 
-/* Accessed through D_84191208 in fragment battle_engine; fields are the offsets those accesses use. */
-typedef struct unk_D_84191208 {
-    /* 0x00 */ char unk_00[0x5BC];
+typedef struct unk_D_841911E0 {
+    /* 0x00 */ S1_unk_D_86002F34_00C *unk_00;
+    /* 0x04 */ BattleCameraStage unk_04[7];
+    /* 0x3C */ s16 unk_3C;
+    /* 0x3E */ s16 unk_3E;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+    /* 0x50 */ f32 unk_50;
+    /* 0x54 */ f32 unk_54;
+    /* 0x58 */ f32 unk_58;
+    /* 0x5C */ f32 unk_5C;
+    /* 0x60 */ f32 unk_60;
+    /* 0x64 */ f32 unk_64;
+    /* 0x68 */ f32 unk_68;
+    /* 0x6C */ f32 unk_6C;
+    /* 0x70 */ f32 unk_70;
+    /* 0x74 */ f32 unk_74;
+    /* 0x78 */ f32 unk_78;
+    /* 0x7C */ f32 unk_7C;
+    /* 0x80 */ f32 unk_80;
+    /* 0x84 */ f32 unk_84;
+    /* 0x88 */ f32 unk_88;
+    /* 0x8C */ f32 unk_8C;
+    /* 0x90 */ s16 unk_90;
+    /* 0x92 */ s16 unk_92;
+    /* 0x94 */ s16 unk_94;
+    /* 0x96 */ s16 unk_96;
+    /* 0x98 */ s16 unk_98;
+    /* 0x9A */ s16 unk_9A;
+    /* 0x9C */ s16 unk_9C;
+    /* 0x9E */ s16 unk_9E;
+    /* 0xA0 */ s16 unk_A0;
+    /* 0xA2 */ s16 unk_A2;
+} unk_D_841911E0; // size = 0xA4
+
+typedef struct unk_D_84193DD0 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02;
+    /* 0x03 */ u8 unk_03;
+    /* 0x04 */ u16 unk_04;
+    /* 0x06 */ u16 unk_06;
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ u8 unk_0A;
+    /* 0x0B */ u8 unk_0B;
+    /* 0x0C */ u8 unk_0C[4];
+    /* 0x10 */ unk_D_84193DD0_entry unk_10[2];
+} unk_D_84193DD0; // size = 0x30
+
+typedef struct unk_D_84191200_2D8 {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 unk_000;
+    /* 0x168 */ u8 unk_168;
+    /* 0x169 */ u8 unk_169;
+    /* 0x16A */ s16 unk_16A;
+    /* 0x16C */ s16 unk_16C;
+    /* 0x16E */ u8 unk_16E[2];
+} unk_D_84191200_2D8; // size = 0x170
+
+/* Unified side-actor object (D_84191200[0..1], D_84191208, D_8419120C; size = 0x7F8). */
+typedef struct unk_D_84191200 {
+    /* 0x000 */ S1_unk_D_86002F58_004_000 unk_000;
+    /* 0x168 */ S1_unk_D_86002F58_004_000 unk_168;
+    /* 0x2D0 */ u8 unk_2D0[0x4];
+    /* 0x2D4 */ u8 *unk_2D4;
+    /* 0x2D8 */ unk_D_84191200_2D8 unk_2D8[2];
+    /* 0x5B8 */ u8 unk_5B8[0x4];
     /* 0x5BC */ s32 unk_5BC;
     /* 0x5C0 */ s32 unk_5C0;
-    /* 0x5C4 */ char unk_5C4[0xA8];
-    /* 0x66C */ s32 unk_66C;
-    /* 0x670 */ s32 unk_670;
-    /* 0x674 */ s32 unk_674;
-    /* 0x678 */ char unk_678[0x170];
-    /* 0x7E8 */ s16 unk_7E8;
-    /* 0x7EA */ char unk_7EA[0x2];
-    /* 0x7EC */ u16 unk_7EC;
-} unk_D_84191208;
-extern unk_D_84191208 *D_84191208;
-
-/* Accessed through D_8419120C in fragment battle_engine; fields are the offsets those accesses use. */
-typedef struct unk_D_8419120C {
-    /* 0x00 */ char unk_00[0x1];
-    /* 0x01 */ u8 unk_01;
-    /* 0x02 */ char unk_02[0x1B];
-    /* 0x1D */ u8 unk_1D;
-    /* 0x1E */ char unk_1E[0x5A2];
-    /* 0x5C0 */ s32 unk_5C0;
-    /* 0x5C4 */ char unk_5C4[0x94];
+    /* 0x5C4 */ u8 unk_5C4[0x20];
+    /* 0x5E4 */ Vec3f unk_5E4;
+    /* 0x5F0 */ Vec3f unk_5F0;
+    /* 0x5FC */ s16 unk_5FC;
+    /* 0x5FE */ s16 unk_5FE;
+    /* 0x600 */ s16 unk_600;
+    /* 0x602 */ s16 unk_602;
+    /* 0x604 */ s16 unk_604;
+    /* 0x606 */ s16 unk_606;
+    /* 0x608 */ f32 unk_608;
+    /* 0x60C */ f32 unk_60C;
+    /* 0x610 */ u8 unk_610[0x6];
+    /* 0x616 */ s8 unk_616;
+    /* 0x617 */ s8 unk_617;
+    /* 0x618 */ u8 unk_618;
+    /* 0x619 */ s8 unk_619;
+    /* 0x61A */ u8 unk_61A;
+    /* 0x61B */ u8 unk_61B;
+    /* 0x61C */ u8 unk_61C;
+    /* 0x61D */ u8 unk_61D;
+    /* 0x61E */ u8 unk_61E;
+    /* 0x61F */ u8 unk_61F;
+    /* 0x620 */ u8 unk_620;
+    /* 0x621 */ u8 unk_621;
+    /* 0x622 */ u8 unk_622;
+    /* 0x623 */ s8 unk_623;
+    /* 0x624 */ s8 unk_624;
+    /* 0x625 */ u8 unk_625;
+    /* 0x626 */ u8 unk_626;
+    /* 0x627 */ u8 unk_627;
+    /* 0x628 */ s16 unk_628;
+    /* 0x62A */ s16 unk_62A;
+    /* 0x62C */ s16 unk_62C;
+    /* 0x62E */ u8 unk_62E[0x6];
+    /* 0x634 */ f32 unk_634;
+    /* 0x638 */ f32 unk_638;
+    /* 0x63C */ f32 unk_63C;
+    /* 0x640 */ f32 unk_640;
+    /* 0x644 */ f32 unk_644;
+    /* 0x648 */ f32 unk_648;
+    /* 0x64C */ f32 unk_64C;
+    /* 0x650 */ f32 unk_650;
+    /* 0x654 */ f32 unk_654;
     /* 0x658 */ s16 unk_658;
-    /* 0x65A */ char unk_65A[0x12];
+    /* 0x65A */ u8 unk_65A[0x2];
+    /* 0x65C */ u16 unk_65C;
+    /* 0x65E */ u8 unk_65E[0x3];
+    /* 0x661 */ u8 unk_661;
+    /* 0x662 */ u8 unk_662[0x2];
+    /* 0x664 */ s32 unk_664;
+    /* 0x668 */ s32 unk_668;
     /* 0x66C */ s32 unk_66C;
     /* 0x670 */ s32 unk_670;
     /* 0x674 */ s32 unk_674;
-    /* 0x678 */ char unk_678[0x174];
+    /* 0x678 */ u8 *unk_678;
+    /* 0x67C */ u8 *unk_67C;
+    /* 0x680 */ u8 unk_680[0x1E];
+    /* 0x69E */ s16 unk_69E;
+    /* 0x6A0 */ s16 unk_6A0;
+    /* 0x6A2 */ s16 unk_6A2;
+    /* 0x6A4 */ f32 unk_6A4;
+    /* 0x6A8 */ f32 unk_6A8;
+    /* 0x6AC */ f32 unk_6AC;
+    /* 0x6B0 */ u8 unk_6B0[0x138];
+    /* 0x7E8 */ s16 unk_7E8;
+    /* 0x7EA */ s16 unk_7EA;
     /* 0x7EC */ u16 unk_7EC;
-} unk_D_8419120C;
-extern unk_D_8419120C *D_8419120C;
+    /* 0x7EE */ u8 unk_7EE[0x6];
+    /* 0x7F4 */ u16 unk_7F4;
+    /* 0x7F6 */ s8 unk_7F6;
+    /* 0x7F7 */ u8 unk_7F7;
+} unk_D_84191200; // size = 0x7F8
+
+extern unk_D_84191200 *D_84191208;
+extern unk_D_84191200 *D_8419120C;
+
+/* Party / battle slot record (D_84195200[side]; size = 0x58). */
+typedef struct unk_D_84195200 {
+    /* 0x00 */ u8 unk_00[0x8];
+    /* 0x08 */ s32 unk_08;
+    /* 0x0A */ /* note: 0x0A overlaps 0x08 if s32; keep 0x08 as u16[2] or check */
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u16 unk_0E;
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ u16 unk_12;
+    /* 0x14 */ u16 unk_14;
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ u16 unk_18;
+    /* 0x1A */ u16 unk_1A;
+    /* 0x1C */ u16 unk_1C;
+    /* 0x1E */ u16 unk_1E;
+    /* 0x20 */ u8 unk_20[0x4];
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ u8 unk_25;
+    /* 0x26 */ u16 unk_26;
+    /* 0x28 */ u16 unk_28;
+    /* 0x2A */ u16 unk_2A;
+    /* 0x2C */ u16 unk_2C;
+    /* 0x2E */ u16 unk_2E;
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ u16 unk_32;
+    /* 0x34 */ u16 unk_34;
+    /* 0x36 */ u16 unk_36;
+    /* 0x38 */ u16 unk_38;
+    /* 0x3A */ u16 unk_3A;
+    /* 0x3C */ u16 unk_3C;
+    /* 0x3E */ u16 unk_3E;
+    /* 0x40 */ u16 unk_40;
+    /* 0x42 */ u16 unk_42;
+    /* 0x44 */ u16 unk_44;
+    /* 0x46 */ u16 unk_46;
+    /* 0x48 */ u16 unk_48;
+    /* 0x4A */ u16 unk_4A;
+    /* 0x4C */ u32 unk_4C;
+    /* 0x50 */ ColorAdjustment unk_50;
+    /* 0x54 */ u8 unk_54[4];
+} unk_D_84195200; // size = 0x58
+
+/* Active side battle state record (D_84195208[side]; size = 0x58). */
+typedef struct unk_D_84195208 {
+    /* 0x00 */ u8 unk_00[0xF];
+    /* 0x0F */ u8 unk_0F;
+    /* 0x10 */ u8 unk_10;
+    /* 0x11 */ u8 unk_11;
+    /* 0x12 */ u8 unk_12;
+    /* 0x13 */ u8 unk_13[0x8];
+    /* 0x1B */ u8 unk_1B;
+    /* 0x1C */ u8 unk_1C;
+    /* 0x1D */ u8 unk_1D[0xF];
+    /* 0x2C */ u16 unk_2C;
+    /* 0x2E */ u16 unk_2E;
+    /* 0x30 */ u16 unk_30;
+    /* 0x32 */ u16 unk_32;
+    /* 0x34 */ u16 unk_34;
+    /* 0x36 */ u16 unk_36;
+    /* 0x38 */ u16 unk_38;
+    /* 0x3A */ u16 unk_3A;
+    /* 0x3C */ u16 unk_3C;
+    /* 0x3E */ u16 unk_3E;
+    /* 0x40 */ u16 unk_40;
+    /* 0x42 */ u16 unk_42;
+    /* 0x44 */ u16 unk_44;
+    /* 0x46 */ u16 unk_46;
+    /* 0x48 */ u16 unk_48;
+    /* 0x4A */ u16 unk_4A;
+    /* 0x4C */ s32 unk_4C;
+    /* 0x50 */ ColorAdjustment unk_50;
+    /* 0x54 */ u8 unk_54[4];
+} unk_D_84195208; // size = 0x58
+
+/* Widget/state struct used across fragment79_3ADCA0.c (size = 0x30). */
+typedef struct unk_3ADCA0 {
+    /* 0x00 */ u8 unk_00;
+    /* 0x01 */ u8 unk_01;
+    /* 0x02 */ u8 unk_02[2];
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ u8 unk_08;
+    /* 0x09 */ u8 unk_09;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ s16 unk_0C;
+    /* 0x0E */ u16 unk_0E;
+    /* 0x10 */ u16 unk_10;
+    /* 0x12 */ s16 unk_12;
+    /* 0x14 */ s16 unk_14;
+    /* 0x16 */ u16 unk_16;
+    /* 0x18 */ u16 unk_18;
+    /* 0x1A */ u16 unk_1A;
+    /* 0x1C */ u16 unk_1C;
+    /* 0x1E */ u16 unk_1E;
+    /* 0x20 */ u16 unk_20;
+    /* 0x22 */ u8 unk_22;
+    /* 0x23 */ u8 unk_23;
+    /* 0x24 */ u8 unk_24;
+    /* 0x25 */ u8 unk_25;
+    /* 0x26 */ u8 unk_26[0xA];
+} unk_3ADCA0; // size = 0x30
+
+/* Battle effect/particle node used across fragment79_36F8B0.c and fragment79_375530.c (size = 0xA0). */
+typedef struct unk_36F8B0 {
+    /* 0x00 */ u8 *unk_00;
+    /* 0x04 */ u8 *unk_04;
+    /* 0x08 */ u8 *unk_08;
+    /* 0x0C */ u8 *unk_0C;
+    /* 0x10 */ u8 *unk_10;
+    /* 0x14 */ u32 unk_14;
+    /* 0x18 */ f32 unk_18;
+    /* 0x1C */ f32 unk_1C;
+    /* 0x20 */ Vec3f unk_20;
+    /* 0x2C */ f32 unk_2C;
+    /* 0x30 */ f32 unk_30;
+    /* 0x34 */ f32 unk_34;
+    /* 0x38 */ f32 unk_38;
+    /* 0x3C */ f32 unk_3C;
+    /* 0x40 */ f32 unk_40;
+    /* 0x44 */ f32 unk_44;
+    /* 0x48 */ f32 unk_48;
+    /* 0x4C */ f32 unk_4C;
+    /* 0x50 */ f32 unk_50;
+    /* 0x54 */ f32 unk_54;
+    /* 0x58 */ f32 unk_58;
+    /* 0x5C */ f32 unk_5C;
+    /* 0x60 */ s16 unk_60;
+    /* 0x62 */ s16 unk_62;
+    /* 0x64 */ s16 unk_64;
+    /* 0x66 */ s16 unk_66;
+    /* 0x68 */ u16 unk_68;
+    /* 0x6A */ Vec3s unk_6A;
+    /* 0x70 */ s16 unk_70;
+    /* 0x72 */ s16 unk_72;
+    /* 0x74 */ s16 unk_74;
+    /* 0x76 */ u8 unk_76[0x22];
+    /* 0x98 */ s8 unk_98;
+    /* 0x99 */ u8 unk_99[0x7];
+} unk_36F8B0; // size = 0xA0
 
 #endif // _FRAGMENT79_H_

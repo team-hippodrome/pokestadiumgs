@@ -162,7 +162,7 @@ void func_84104A00(u8 *arg0) {
         // enables the block below, which rebuilds the vector from the floats at
         // +0x24, +0x28 and +0x2C of the object at arg0+8.
         index = func_8411E1F8(*(u8 **)(arg0 + 8));
-        if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
+        if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & 4) != 0) {
             if (!ParticleMath_HasBits((s32 *)(obj + 8), 8)) {
                 if (!ParticleMath_HasBits((s32 *)(obj + 4), 0x40000)) {
                     *(f32 *)(arg0 + 0x38) = *(f32 *)(*(u8 **)(arg0 + 8) + 0x24);

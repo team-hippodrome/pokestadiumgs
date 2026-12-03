@@ -236,7 +236,7 @@ void func_84108358(void) {
     s32 index;
 
     index = func_8411E1F8(D_84190194);
-    if (func_8006456C(*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x14)) == 1) {
+    if (func_8006456C(((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04) == 1) {
         D_8416A210 = 1;
     } else {
         D_8416A210 = 0;
@@ -288,7 +288,7 @@ void func_841083B0(void) {
             break;
         case 173:
             index = func_8411E1F8(D_84190198);
-            if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x10) & 7) == 0) {
+            if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_00 & 7) == 0) {
                 D_8416A210 = 0;
             } else if ((D_84193DD0[9] & 7) == 1) {
                 D_8416A210 = 1;

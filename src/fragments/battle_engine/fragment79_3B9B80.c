@@ -150,8 +150,8 @@ void func_8414A59C(u8 *recp, u8 side) {
         hp[other] = ((A59CMon *)D_841951F8[other])[ent->idx[other]].hp;
         hq[side] = ((A59CMon *)D_841951F8[side])[ent->idx[side]].hq;
         hq[other] = ((A59CMon *)D_841951F8[other])[ent->idx[other]].hq;
-        hr[side] = *(u16 *)(D_84195208[side] + 0x46);
-        hr[other] = *(u16 *)(D_84195208[other] + 0x46);
+        hr[side] = ((unk_D_84195208 *)D_84195208[side])->unk_46;
+        hr[other] = ((unk_D_84195208 *)D_84195208[other])->unk_46;
 
         hs[side] = ((hp[other] < rec->ent[i].sub.hA[side]) ? hp[other] : sub->hA[side]) + ((hr[other] < sub->h16[side]) ? hr[other] : sub->h16[side]);
         hs[other] = ((hp[side] < sub->hA[other]) ? hp[side] : sub->hA[other]) + ((hr[side] < sub->h16[other]) ? hr[side] : sub->h16[other]);
@@ -242,8 +242,8 @@ void func_8414A59C(u8 *recp, u8 side) {
             r0 >>= 2;
         }
         if ((rec->flags & 2) && !(rec->flags & 4)) {
-            r0 = r0 * *(u16 *)(D_84195200[side] + 0x26) / *(u16 *)(D_84195200[side] + 0x28);
-            r2 = r2 * *(u16 *)(D_84195200[side] + 0x26) / *(u16 *)(D_84195200[side] + 0x28);
+            r0 = r0 * ((unk_D_84195200 *)D_84195200[side])->unk_26 / ((unk_D_84195200 *)D_84195200[side])->unk_28;
+            r2 = r2 * ((unk_D_84195200 *)D_84195200[side])->unk_26 / ((unk_D_84195200 *)D_84195200[side])->unk_28;
         }
         sub->w2C[side] = r0;
         sub->w2C[other] = r1;
@@ -419,7 +419,7 @@ void func_8414B9D0(void) {
     for (i = lo; i < lo + 4; i++) {
         e = &D_8419D7C0[i * 0xA8];
         if (e[0] & 1) {
-            func_841485A4(&dmg, *(u16 *)(e + 8), *(u16 *)(D_84195200[side] + 0x28));
+            func_841485A4(&dmg, *(u16 *)(e + 8), ((unk_D_84195200 *)D_84195200[side])->unk_28);
             if (dmg < best) {
                 best = dmg;
             }
@@ -427,7 +427,7 @@ void func_8414B9D0(void) {
         }
     }
     party = D_841951F8[side];
-    hp = (*(u16 *)(D_84195200[side] + 0x26) * 0xFF) / *(u16 *)(D_84195200[side] + 0x28);
+    hp = (((unk_D_84195200 *)D_84195200[side])->unk_26 * 0xFF) / ((unk_D_84195200 *)D_84195200[side])->unk_28;
     for (i = 0; i < party[8] * 4; i++) {
         e = &D_8419D7C0[i * 0xA8];
         if ((i & 3) == 0) {
