@@ -759,28 +759,17 @@ void func_84152408(void *arg0, u8 arg1) {
 
 
 // Counts the side's entries that are active and have hp left.
-// K&R definition: `side` is a FAKE second parameter, written before it is
-// read, so the side pointer is allocated to $a1 as in the target.
-u8 func_841524B4(arg0, side)
-    u8 arg0;
-    B0Side841524B4 *side;
-{
+u8 func_841524B4(u8 arg0) {
     u8 count = 0;
     s32 i;
-    B0Ent841524B4 *ent;
     B0Ent841524B4 *e;
 
-    side = ((B0Side841524B4 **)D_841951F8)[arg0];
-    for (i = 0; i < side->count; i++) {
-        ent = side->ents;
-        e = ent;
-        e += i;
+    for (i = 0; i < ((B0Side841524B4 **)D_841951F8)[arg0]->count; i++) {
+        e = &((B0Side841524B4 **)D_841951F8)[arg0]->ents[i];
         if (e->hp > 0 && e->active) {
             count++;
         }
     }
-    // FAKE: dead store; keeps the entry pointer copied into $v0 as in the target.
-    e = ent;
     return count;
 }
 
@@ -796,8 +785,7 @@ void BattlePlan_AddHealBellBonus(u8 *plan, u8 side) {
         *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
         table = func_8414A3A0(side);
         amount = table[52] * func_8414A2AC();
-        // func_841524B4 has a K&R definition, so narrow the argument here.
-        ((u32 *)(u32)base)[(u32)side + 13] += amount * func_841524B4(side & 0xFF);
+        ((u32 *)(u32)base)[(u32)side + 13] += amount * func_841524B4(side);
     }
 }
 
