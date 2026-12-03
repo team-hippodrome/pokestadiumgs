@@ -1095,43 +1095,31 @@ void func_84126FA0(u8 arg0) {
 
 
 // Stores (arg0 & 1) << 4 | (arg1 & 0xF) into the first 0xFF byte of the
-// 12-byte table at D_841951F0 + 0x9C8. Declared s32 but has no return on the
-// path that reaches the end; its caller discards the result.
-s32 func_841270D8(u8 arg0, u8 arg1)
-{
-  s32 slot;
-  slot = 0;
-  if ((D_841951F0->unk_9C8) != 0xFF)
-  {
- while (slot != 11) { slot++; // FAKE: one-line loop head (permuter layout)
-      if ((*((u8 *) ((((u8 *) D_841951F0) + 0x9C8) + slot))) == 0xFF)
-      {
-        break;
-        return slot; // FAKE: unreachable after break
-      }
-    }
+// 12-byte table at D_841951F0 + 0x9C8; when no slot is free it overwrites
+// the last one.
+void func_841270D8(u8 arg0, u8 arg1) {
+    s32 slot = 0;
 
-  }
-  *((u8 *) ((((u8 *) D_841951F0) + 0x9C8) + slot)) = ((arg0 & 1) << 4) | (arg1 & 0xF);
+    while (D_841951F0->unk_9C8[slot] != 0xFF && slot != 11) {
+        slot++;
+    }
+    D_841951F0->unk_9C8[slot] = ((arg0 & 1) << 4) | (arg1 & 0xF);
 }
+
 
 extern void *D_841951F8[];
-s32 func_84127140(u8 a) {
-    u8 *p;
-    u8 x;
-    u8 *new_var;
+s32 func_84127140(u8 arg0) {
+    u8 x = ((u8 *)D_841951F8[arg0])[0x49A];
 
-    p = D_841951F8[a];
-    x = p[0x49A];
-    new_var = p;
-    if (p[0x11] != 0) {
+    if (((u8 *)D_841951F8[arg0])[0x11] != 0) {
         return 0;
     }
-    if ((x > 0) && (x < 0xFF)) {
+    if (x > 0 && x < 0xFF) {
         return 1;
     }
-    return new_var[0x49A] * 0;
+    return 0;
 }
+
 
 extern void *func_84156590(u8, u8);
 extern void func_841566D0(u8, u8, u8);
@@ -5397,7 +5385,7 @@ void func_841331F8(void) {
 }
 
 extern void func_84124E44(u8);
-extern s32 func_841270D8(u8, u8);
+extern void func_841270D8(u8, u8);
 extern void Battle_RunSideCommandSequence(u8);
 extern void func_84134CBC(u8 arg0, u8 arg1);
 extern void func_84135B00(u16);
@@ -5631,7 +5619,7 @@ extern void Battle_RefreshSideAfterSwitch(u8 side);
 extern void func_84124E44(u8 arg0);
 extern s32 func_84126320(u8 arg0);
 extern void func_84126994(u8 arg0);
-extern s32 func_841270D8(u8 arg0, u8 arg1);
+extern void func_841270D8(u8 arg0, u8 arg1);
 extern void Battle_QueueHpLossFeedback(u8);
 extern void func_84134CBC(u8, u8);
 extern void func_84135B00(u16);

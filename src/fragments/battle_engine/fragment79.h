@@ -2200,7 +2200,7 @@ void func_84126BA8(u8 arg0);
 void func_84126BFC(u8 arg0);
 void func_84126C3C(u8 arg0);
 void func_84126FA0(u8 arg0);
-s32 func_841270D8(u8 arg0, u8 arg1);
+void func_841270D8(u8 arg0, u8 arg1);
 void func_84128B30(void);
 s32 func_84129C8C(u8 arg0);
 s32 func_8412A23C(u8 arg0,u8 arg1);
@@ -2486,8 +2486,7 @@ typedef struct unk_D_841951F0 {
     /* 0x9C5 */ u8 unk_9C5;
     /* 0x9C6 */ u8 unk_9C6;
     /* 0x9C7 */ u8 unk_9C7;
-    /* 0x9C8 */ u8 unk_9C8;
-    /* 0x9C9 */ char unk_9C9[0xB];
+    /* 0x9C8 */ u8 unk_9C8[12];
     /* 0x9D4 */ void *unk_9D4;
     /* 0x9D8 */ void *unk_9D8;
 } unk_D_841951F0;
