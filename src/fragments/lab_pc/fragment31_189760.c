@@ -1024,7 +1024,7 @@ void func_8821811C(void) {
             GfxRect_DrawTextured(0x172, 0x6D, 8, 0xE, 0xA00, 0, 0x400, 0x400, 0);
             GfxRect_DrawTextured(0x17C, 0x6D, 8, 0xE, 0x400, 0, 0x400, 0x400, 0);
             if (SB->active != 0) {
-                s3 = 0x4E + w * 0; // FAKE
+                s3 = 0x4E;
                 y = (*(s16 *)(D_88006880 + 0x10));
                 w = 0x58; } else {
                 s8 m = SB->m;

@@ -866,7 +866,7 @@ void func_82C02B84(void) {
         st->unk_003 = st->unk_003 - 1;
         p = (void *)((u8 *)st + st->unk_002 * 0x4B28 + 0x148);
         for (j = 0; j < 6; j++) {
-            i = st->unk_003 * 6 + j + ((s8 *)st)[0] * 0; // FAKE: the load keeps i a variable in the unrolled copies
+            i = st->unk_003 * 6 + j;
             d = (i >= 0) ? st->order[i] : 0;
             p->unk5[j] = d;
             p->unkC[j] = d;

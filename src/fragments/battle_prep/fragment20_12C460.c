@@ -2987,7 +2987,7 @@ extern s32 func_8004D1FC(u8 *);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 #define FRAME9(X, Y, W, H) \
-    GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth * 0), 0, 0x400, 0x400, 0); \
+    GfxRect_DrawTextured((s16) (X), (s16) (Y), (s16) stripWidth, (s16) textureHeight, 0, 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) ((X) + stripWidth), (s16) (Y), (s16) ((W) - (stripWidth * 2)), (s16) textureHeight, (s16) (stripWidth << 5), 0, 0, 0x400, 0); \
     GfxRect_DrawTextured((s16) (((X) + (W)) - stripWidth), (s16) (Y), (s16) stripWidth, (s16) textureHeight, (s16) (stripWidth << 5), 0, 0x400, 0x400, 0); \
     GfxRect_DrawTextured((s16) (X), (s16) ((Y) + textureHeight), (s16) stripWidth, (s16) ((H) - (textureHeight * 2)), (s16) ((stripWidth * 2) << 5), 0, 0x400, 0, 0); \

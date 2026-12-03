@@ -320,7 +320,7 @@ s32 func_8AF03E38(s32 arg0, void *arg1) {
         h = *(s16 *)((u8 *)inner + 0xE);
         D_8AF2BF78 = h;
         D_8AF2BF7C = y;
-        bottom = y + h + r * 0; // FAKE r * 0
+        bottom = y + h;
         h = 0; // FAKE: kills y + h so bottom stays a var in its own home
         r = func_8AC0077C(x, y, x + w, bottom);
         if (bottom) {} // FAKE
@@ -329,7 +329,7 @@ s32 func_8AF03E38(s32 arg0, void *arg1) {
         } else {
             D_8AF2BF6C = 0;
         }
-        if (D_8AF26468 < bottom + r * 0) { // FAKE r * 0
+        if (D_8AF26468 < bottom) {
             D_8AF2BF70 = 1;
         } else {
             D_8AF2BF70 = 0;
