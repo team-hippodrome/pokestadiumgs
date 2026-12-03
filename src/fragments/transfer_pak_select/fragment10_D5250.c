@@ -701,10 +701,8 @@ void func_82801F88(u8 *arg0, s32 arg1) {
     f32 ratio;
     s16 position[2];
 
-    if (*(s32 *)((u8 *)arg0 + arg1 * 4 + 0x74) >= 0) {
-        // FAKE: the (u8 *) casts on this u8 * argument are redundant but set IDO's
-        // temp-register coloring; spelled without them the differ scores 35.
-        text = func_8004C874(0x19, *(s32 *)((u8 *)arg0 + arg1 * 4 + 0x74));
+    if (((s32 *)(arg0 + 0x74))[arg1] >= 0) {
+        text = func_8004C874(0x19, ((s32 *)(arg0 + 0x74))[arg1]);
         lines = func_800472E0(text);
         height = (lines * 20) + 14;
         ratio = D_8160BD08(*(f32 *)(arg0 + 4) / 12.0f);
