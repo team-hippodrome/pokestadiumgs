@@ -4,6 +4,26 @@
 extern u8 D_81530D18[32];
 extern u8 D_81530D38[32];
 extern u8* D_8153108C; // UI graphics
+extern u16 D_815109E4[16]; // text palettes 0-11
+extern u16 D_81510A04[16];
+extern u16 D_81510A24[16];
+extern u16 D_81510A44[16];
+extern u16 D_81510A64[16];
+extern u16 D_81510A84[16];
+extern u16 D_81510AA4[16];
+extern u16 D_81510AC4[16];
+extern u16 D_81510AE4[16];
+extern u16 D_81510B04[16];
+extern u16 D_81510B24[16];
+extern u16 D_81510B44[16];
+extern u8* D_8152EA70;
+extern u8 D_8152FC87; // text draw mode: 0 draw, 1 measure only, 2 additive blend
+extern u8 D_8152FC88; // palette swapped in by the \\R escape
+extern u8* D_8153107C; // glyph widths, 10-pixel font
+extern u8* D_81531080; // glyph widths, other font
+extern u8* D_81531084; // glyph bitmaps, 10-pixel font
+extern u8* D_81531088; // glyph bitmaps, other font
+s32 func_800470B8(s32 c);
 
 
 // Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
