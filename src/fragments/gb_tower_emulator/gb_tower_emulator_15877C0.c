@@ -217,7 +217,86 @@ s32 func_815005D8(GbEmuContext* emu) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815006BC.s")
+// Reads transferSize bytes of cartridge ROM at gbAddress into transferBuffer in 16 KB bank
+// steps and adds every byte to romChecksum.
+s32 func_815006BC(GbEmuContext* emu) {
+    s32 checksum = 0;
+    s32 chunk_size;
+    s32 bank_chunk_size;
+    s32 remaining;
+    s32 ret;
+    u32 rom_address;
+    u8* dst;
+    u32 offset;
+    u32 temp;
+
+    ret = func_815005D8(emu);
+    dst = emu->transferBuffer;
+    rom_address = emu->gbAddress;
+    remaining = emu->transferSize;
+
+    if (ret == 0 && rom_address < 0x4000U) {
+        temp = rom_address;
+        temp += remaining;
+        if (temp >= 0x4001U) {
+            chunk_size = 0x4000 - rom_address;
+        } else {
+            chunk_size = remaining;
+        }
+
+        ret = osGbpakReadWrite(&emu->pfs, 0, rom_address, dst, chunk_size);
+
+        if (ret == 0) {
+            ret = chunk_size;
+
+            while (ret != 0) {
+                checksum += *dst;
+                dst++;
+                ret--;
+            }
+            remaining -= chunk_size;
+            rom_address = 0x4000;
+        }
+    }
+
+    while (ret == 0 && remaining != 0) {
+        ret = func_815001E4(emu, rom_address >> 14);
+        if (ret == 0) {
+            offset = rom_address & 0x3FFF;
+            temp = offset;
+            temp += remaining;
+            if (temp >= 0x4001U) {
+                bank_chunk_size = 0x4000 - offset;
+            } else {
+                bank_chunk_size = remaining;
+            }
+
+            ret = osGbpakReadWrite(&emu->pfs, 0, (offset | 0x4000), dst, bank_chunk_size);
+
+            if (ret == 0) {
+                ret = bank_chunk_size;
+
+                while (ret != 0) {
+                    checksum += *dst;
+                    dst++;
+                    ret--;
+                }
+
+                remaining -= bank_chunk_size;
+                rom_address = (rom_address + 0x4000) & ~0x3FFF;
+            }
+        }
+    }
+
+    if (ret == 0) {
+        ret = func_8150019C(emu);
+        if (ret == 0) {
+            emu->romChecksum += checksum;
+        }
+    }
+
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815008D8.s")
 

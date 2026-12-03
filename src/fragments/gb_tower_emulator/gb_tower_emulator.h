@@ -11,7 +11,11 @@ typedef struct GbEmuContext {
     /* 0x5BE4 */ OSGbpakId cartridgeId; // cartridge header read at startup; later reads must match it
     /* 0x5C34 */ OSGbpakId gbpakId; // cartridge header read before each transfer
     /* 0x5C84 */ OSPfs pfs;
-    /* 0x5CEC */ u8 unk_5CEC[0x14];
+    /* 0x5CEC */ u8* transferBuffer;
+    /* 0x5CF0 */ u32 gbAddress; // cartridge address of the current Transfer Pak transfer
+    /* 0x5CF4 */ s32 transferSize;
+    /* 0x5CF8 */ u32 romChecksum; // running byte sum of the ROM read through the Transfer Pak
+    /* 0x5CFC */ u8 unk_5CFC[0x4];
     /* 0x5D00 */ u32 probePattern[8]; // 32-byte block written to cartridge RAM and read back
     /* 0x5D20 */ u16 probeAddress; // cartridge RAM offset of the probe block
     /* 0x5D22 */ u16 pakRomBank; // MBC ROM bank last written through the Transfer Pak
