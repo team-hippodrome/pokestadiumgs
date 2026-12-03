@@ -10,8 +10,7 @@ extern s32 func_8003F210(void *, s32);
 void func_86304620(void) {
     if (*(s32 *)D_863075D8 == 2) {
         ModelAnim_SetSpeed(((u8 *)D_87F119DC) + 0x24, 0x20000);
-        // FAKE: the comma expression only reorders the loads to match.
-        if (D_87F119DC->unk_64 == (0, D_8630745D)) {
+        if (D_8630745D == D_87F119DC->unk_64) {
             if (func_8003570C() % 6 == 0) {
                 func_8003570C();
                 func_8003F1DC(((u8 *)D_87F119DC) + 0x24);

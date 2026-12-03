@@ -209,7 +209,7 @@ static Fragment45Color sColor;
 // then yellow) and drifts by a per-channel step on the frames in between.
 // The frame timer D_8AB1653C is volatile: retail reloads it after each store.
 void func_8AB00618(void) {
-    s32 z = 0; // FAKE: zero index gives each colour access its own lui
+    Fragment45Color *c = &sColor;
 
     switch (D_8AB1653C) {
     case 0:
@@ -219,9 +219,9 @@ void func_8AB00618(void) {
         D_8AB16541 = 0;
         D_8AB16542 = -10;
         D_8AB16543 = 0;
-        (&sColor)[z].r = D_8AB1653E;
-        (&sColor)[z].g = D_8AB1653F;
-        (&sColor)[z].b = D_8AB16540;
+        c->r = D_8AB1653E;
+        c->g = D_8AB1653F;
+        c->b = D_8AB16540;
         break;
     case 10:
         D_8AB1653F = 0x9B;
@@ -230,9 +230,9 @@ void func_8AB00618(void) {
         D_8AB16541 = 0;
         D_8AB16542 = 10;
         D_8AB16543 = -15;
-        (&sColor)[z].r = D_8AB1653E;
-        (&sColor)[z].g = D_8AB1653F;
-        (&sColor)[z].b = D_8AB16540;
+        c->r = D_8AB1653E;
+        c->g = D_8AB1653F;
+        c->b = D_8AB16540;
         break;
     case 20:
         // One line on purpose: split over three lines, IDO schedules the 0x69 store later.
@@ -240,14 +240,14 @@ void func_8AB00618(void) {
         D_8AB16541 = 0;
         D_8AB16542 = 0;
         D_8AB16543 = 15;
-        (&sColor)[z].r = D_8AB1653E;
-        (&sColor)[z].g = D_8AB1653F;
-        (&sColor)[z].b = D_8AB16540;
+        c->r = D_8AB1653E;
+        c->g = D_8AB1653F;
+        c->b = D_8AB16540;
         break;
     default:
-        (&sColor)[z].r += D_8AB16541;
-        (&sColor)[z].g += D_8AB16542;
-        (&sColor)[z].b += D_8AB16543;
+        c->r += D_8AB16541;
+        c->g += D_8AB16542;
+        c->b += D_8AB16543;
         break;
     }
     D_8AB1653C += 1;
