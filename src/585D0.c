@@ -8,6 +8,7 @@
 #include "4CC20.h"
 #include "641E0.h"
 #include "pokemon.h"
+#include "items.h"
 
 extern s32 GbTower_CheckPakRemoved(s32, u8);
 
@@ -1059,7 +1060,7 @@ s32 GbTower_ValidatePortCartridge(s32 port) {
 extern s32 func_8005CF20(s32, s32, s32);
 // Record GS feature flags for one Transfer Pak port from its cached save data:
 // 0x200 when save_data[0x477] has bit 0x20, 0x400 when save_data[0x51D] has
-// bit 1, and 0x4000 when item 69 appears in either two-byte item list. The list
+// bit 1, and 0x4000 when MYSTERY_EGG appears in either two-byte item list. The list
 // lengths come from func_8005CF20 commands 43 and 34; the lists start at
 // save_data + 0x4A and save_data + 0x267.
 //
@@ -1085,14 +1086,14 @@ void func_8005A468(s32 port) {
     item_count = func_8005CF20(43, port, 0);
     for (item_index = 0; item_index < item_count; item_index++) {
         item = save_data[item_index * 2 + 0x4A];
-        if (item == 69) {
+        if (item == MYSTERY_EGG) {
             ((GbSavePortView *)D_80128570)[port].flags |= 0x4000;
         }
     }
     item_count = func_8005CF20(34, port, 0);
     for (item_index = 0; item_index < item_count; item_index++) {
         item = save_data[item_index * 2 + 0x267];
-        if (item == 69) {
+        if (item == MYSTERY_EGG) {
             ((GbSavePortView *)D_80128570)[port].flags |= 0x4000;
         }
     }
@@ -1168,7 +1169,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
         item_cursor = payload;
         do {
             item = item_cursor[item_index + 1089];
-            if (item == 54) {
+            if (item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
             item_index++;
@@ -1198,7 +1199,7 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
         item_cursor = payload;
         do {
             item = ((u8 (*)[2])(item_cursor + 1142))[item_index][0];
-            if (item == 54) {
+            if (item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
             func_8005A5C4(item, &flags);
@@ -1283,7 +1284,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
         item_cursor = payload;
         do {
             current_item = item_cursor[item_index + 1090];
-            if (current_item == 54) {
+            if (current_item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
             func_8005A8EC(current_item, &((u8 *)&item_and_features)[1]);
@@ -1314,7 +1315,7 @@ void GbSave_CollectCrystalFeatureFlags(s32 port) {
         item_cursor = payload;
         do {
             current_item = ((u8 (*)[2])(item_cursor + 1143))[item_index][0];
-            if (current_item == 54) {
+            if (current_item == COIN_CASE) {
                 *(u32 *)port_state |= 0x4000;
             }
             ((u8 *)&item_and_features)[0] = current_item;

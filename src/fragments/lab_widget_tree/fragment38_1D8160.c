@@ -6,6 +6,7 @@
 #include "fragments/pokemon_lab_support/fragment29.h"
 #include "fragment30_globals.h"
 #include "pokemon.h"
+#include "items.h"
 
 
 s32 func_88902B70(u8 *arg0) {
@@ -118,7 +119,7 @@ s32 LabPC_FindLevelUpEvolution(u8 *pokemon, s32 use_clock) {
     u8 second;
 
     rule = (u8 *)func_80063BB8(pokemon[0]);
-    if (rule != NULL && pokemon[1] != 112) {
+    if (rule != NULL && pokemon[1] != EVERSTONE) {
         while (rule[0] != 0) {
             switch (rule[0]) {
             case 1:
@@ -250,7 +251,7 @@ s32 func_88903220(u8 *arg0, s8 arg1) {
     u8 result = 0;
 
     if ((arg0[0x1E] & 1) == 0) {
-        if (arg0[1] != 0x70) {
+        if (arg0[1] != EVERSTONE) {
             switch (arg0[0]) {
                 case KADABRA: result = ALAKAZAM; break;
                 case MACHOKE: result = MACHAMP; break;
@@ -261,22 +262,22 @@ s32 func_88903220(u8 *arg0, s8 arg1) {
                 if (fragment29_main(func_8005D92C(arg1)) == 0) {
                     switch (arg0[0]) {
                         case POLIWHIRL:
-                            if (arg0[1] == 0x52) result = POLITOED;
+                            if (arg0[1] == KINGS_ROCK) result = POLITOED;
                             break;
                         case SLOWPOKE:
-                            if (arg0[1] == 0x52) result = SLOWKING;
+                            if (arg0[1] == KINGS_ROCK) result = SLOWKING;
                             break;
                         case ONIX:
-                            if (arg0[1] == 0x8F) result = STEELIX;
+                            if (arg0[1] == METAL_COAT) result = STEELIX;
                             break;
                         case SCYTHER:
-                            if (arg0[1] == 0x8F) result = SCIZOR;
+                            if (arg0[1] == METAL_COAT) result = SCIZOR;
                             break;
                         case SEADRA:
-                            if (arg0[1] == 0x97) result = KINGDRA;
+                            if (arg0[1] == DRAGON_SCALE) result = KINGDRA;
                             break;
                         case PORYGON:
-                            if (arg0[1] == 0xAC) result = PORYGON2;
+                            if (arg0[1] == UP_GRADE) result = PORYGON2;
                             break;
                     }
                 }
