@@ -42,7 +42,16 @@ s32 func_815000DC(GbEmuContext* emu) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_8150019C.s")
+// Reads the Transfer Pak status; returns 0 only when bit 7 is set and bit 6 is clear.
+s32 func_8150019C(GbEmuContext* emu) {
+    s32 ret;
+
+    ret = osGbpakGetStatus(&emu->pfs, &emu->status);
+    if (ret == 0) {
+        ret = (emu->status & 0xC0) ^ 0x80;
+    }
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815001E4.s")
 
