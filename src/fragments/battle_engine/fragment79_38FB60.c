@@ -829,9 +829,7 @@ void func_84122AB8(u8 *arg0) {
         ((unk_D_84191200 *)arg0)->unk_000.unk_030.x = base - (((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4]);
         ((unk_D_84191200 *)arg0)->unk_000.unk_030.y = (((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4]) + base;
         ((unk_D_84191200 *)arg0)->unk_000.unk_030.z = base - (((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4]);
-        // FAKE: the repeated half-open test reproduces the target's two `slti v1,0x4000`
-        // guards; a single such test scores 320, `>= 0x4000 && < 0x8000` scores 500.
-        if ((((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000) && (((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000)) {
+        if (((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000) if (((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000) {
             ((unk_D_84191200 *)arg0)->unk_600 = 0x1554;
             *(u8 *)(arg0 + 0x624) = 1;
         }
