@@ -21,7 +21,6 @@ SECTIONS
     ASSERT(ADDR(.audio_request_state_data) == D_800918EC,
            "audio request tick address changed")
 
-
     /* Fragment 1's D_835040E4 (func_83501DC0's frame timer), in the
      * fragment's runtime storage. IDO pads the object's .bss to 16 bytes. */
     .fragment1_timer_bss 0x835040E4 (NOLOAD) : SUBALIGN(4)
@@ -119,12 +118,6 @@ SECTIONS
     .fragment10_panel_color_bss 0x82802A60 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/transfer_pak_select/fragment10_D5250.o(.bss)
-    }
-
-    /* func_8AF176C4's redraw counter static, in fragment 44's loaded data. */
-    .fragment44_redraw_count_bss 0x8AF27160 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.bss)
     }
 
     .fragment61_state_bss 0x86B17A78 (NOLOAD) : SUBALIGN(4)
@@ -351,14 +344,6 @@ SECTIONS
     .fragment45_panel_phase_data 0x8AB12CB0 (NOLOAD) : SUBALIGN(4)
     {
         build/src/fragments/pokemon_quiz/fragment45_2251A0.o(.data)
-    }
-    /* fragment44's selection pulse statics at 0x8AF26580 (func_8AF08390's
-     * sObjs pointer table and sPhase counter, function-scope statics so IDO
-     * keeps the retail lui/addiu bases). NOLOAD view of bytes in the loaded
-     * fragment44 data. */
-    .fragment44_select_pulse_data 0x8AF26580 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data)
     }
     /* fragment79's side flags at 0x8419E918 (sFlags, a function-scope static
      * in func_84154948 so as1 shares the `lui $at` for its stores). NOLOAD view
@@ -679,7 +664,6 @@ ASSERT(SIZEOF(.fragment21_state_dispatch_table) == 48,
 
 ASSERT(SIZEOF(.fragment21_timer_8F78_bss) == 16,
        "fragment21 timer halfwords must keep their 16-byte compiler footprint");
-
 
 /* The assembly switch table targets these return blocks in the C function. */
 .L81307278 = func_81307228 + 0x50;

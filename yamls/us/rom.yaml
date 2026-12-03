@@ -1243,6 +1243,10 @@
     - [0x20F140, c,       fragments/earls_pokemon_academy/fragment44_20F140]
     - [0x212740, c,       fragments/earls_pokemon_academy/fragment44_212740]
     - [0x214630, data,    fragments/earls_pokemon_academy/fragment44_data]
+    - [0x2147F0, .data,   fragments/earls_pokemon_academy/fragment44_1F5F20] # func_8AF08390's sObjs table and sPhase
+    - [0x214810, data,    fragments/earls_pokemon_academy/fragment44_data_214810]
+    - [0x2153C0, .data,   fragments/earls_pokemon_academy/fragment44_204950] # D_8AF27150 and func_8AF176C4's sRedrawCount
+    - [0x2153E0, data,    fragments/earls_pokemon_academy/fragment44_data_2153E0]
     - [0x2169D0, .rodata, fragments/earls_pokemon_academy/fragment44_1EE290] # Strings, jump tables.
     - [0x216BB0, rodata]
     - [0x216FC0, .rodata, fragments/earls_pokemon_academy/fragment44_1F1850] # Jump tables.

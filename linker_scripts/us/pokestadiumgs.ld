@@ -3416,7 +3416,6 @@ SECTIONS
         fragments_earls_pokemon_academy_fragment44_1F5BD0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_1F5BD0.o(.data);
         fragments_earls_pokemon_academy_fragment44_1F5F20 = .;
-        build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data);
         fragments_earls_pokemon_academy_fragment44_1F6BF0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_1F6BF0.o(.data);
         fragments_earls_pokemon_academy_fragment44_1F7DD0 = .;
@@ -3432,7 +3431,6 @@ SECTIONS
         fragments_earls_pokemon_academy_fragment44_2030B0 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_2030B0.o(.data);
         fragments_earls_pokemon_academy_fragment44_204950 = .;
-        build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.data);
         fragments_earls_pokemon_academy_fragment44_205C30 = .;
         build/src/fragments/earls_pokemon_academy/fragment44_205C30.o(.data);
         fragments_earls_pokemon_academy_fragment44_207AF0 = .;
@@ -3457,6 +3455,12 @@ SECTIONS
         build/src/fragments/earls_pokemon_academy/fragment44_212740.o(.data);
         fragments_earls_pokemon_academy_fragment44_data_data = .;
         build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data.data.o(.data);
+        build/src/fragments/earls_pokemon_academy/fragment44_1F5F20.o(.data);
+        fragments_earls_pokemon_academy_fragment44_data_214810_data = .;
+        build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_214810.data.o(.data);
+        build/src/fragments/earls_pokemon_academy/fragment44_204950.o(.data);
+        fragments_earls_pokemon_academy_fragment44_data_2153E0_data = .;
+        build/asm/us/data/fragments/earls_pokemon_academy/fragment44_data_2153E0.data.o(.data);
         fragment44_DATA_END = .;
         fragment44_DATA_SIZE = ABSOLUTE(fragment44_DATA_END - fragment44_DATA_START);
         fragment44_RODATA_START = .;
