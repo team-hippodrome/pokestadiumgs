@@ -2404,23 +2404,13 @@ void func_84145B2C(void *arg0) {
 }
 
 /* mkdraft:func_84145BA0 begin */
-extern u8 D_84186150[];
-extern u8 D_84186154[];
-extern u8 D_84186158[];
-extern u8 D_8418615C[];
-extern u8 D_84186160[];
-extern u8 D_84186164[];
-extern u8 D_84186168[];
-extern u8 D_8418616C[];
-extern u8 D_84186170[];
-extern u8 D_84186174[];
 
 extern void func_84141F20(u8 *arg0);
 extern void func_84142B78(void *);
 
 
 void func_84145BA0(u8 arg0) {
-    u8 *p;
+    s32 i;
 
     func_84140690(D_84186868);
     if (arg0) {
@@ -2436,117 +2426,74 @@ void func_84145BA0(u8 arg0) {
     func_84140CFC(D_841861D8);
     func_84140CFC(D_84186200);
     gSPDisplayList(D_800D0510++, D_84186A20);
-    // Each loop below walks the same 52 entries: the 0x28-byte records from
-    // D_84186188 up to D_841869A8 (0x820 bytes), passing one record at a time to
-    // the loop's list-writing function.
-    //
-    // FAKE: the limits are spelled through 15 different symbols that all fold to
-    // 0x841869A8, the address of D_841869A8, rather than naming D_841869A8 directly.
-    // Given one shared spelling, uopt hoists the limit into $s1 once for the whole
-    // function and compares against that register; the retail routine instead rebuilds
-    // it in a scratch register after every call inside every loop, which this compiler
-    // emits only when the 16 limits are 16 distinct adcons. Both spellings link to the
-    // same word. Diff score 136 without these spellings.
-    p = D_84186188;
-    do {
-        func_84140F1C(p);
-        p += 0x28;
-    } while (p < D_84186150 + 0x858); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84140F1C(D_84186188 + i * 0x28);
+    }
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
-    p = D_84186188;
-    do {
-        func_84140F98(p);
-        p += 0x28;
-    } while (p < D_84186154 + 0x854); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84140F98(D_84186188 + i * 0x28);
+    }
     func_8413EDCC();
-    p = D_84186188;
-    do {
-        func_84141020(p);
-        p += 0x28;
-    } while (p < D_84186158 + 0x850); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84141020(D_84186188 + i * 0x28);
+    }
     func_8413F1F8();
-    p = D_84186188;
-    do {
-        func_841410A0(p);
-        p += 0x28;
-    } while (p < D_8418615C + 0x84C); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_841410A0(D_84186188 + i * 0x28);
+    }
     func_8413F27C();
-    p = D_84186188;
-    do {
-        func_84141BE0(p);
-        p += 0x28;
-    } while (p < D_84186160 + 0x848); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84141BE0(D_84186188 + i * 0x28);
+    }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
-    p = D_84186188;
-    do {
-        func_84141F20(p);
-        p += 0x28;
-    } while (p < D_84186164 + 0x844); // FAKE
-    p = D_84186188;
-    do {
-        func_84141768(p);
-        p += 0x28;
-    } while (p < D_84186168 + 0x840); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84141F20(D_84186188 + i * 0x28);
+    }
+    for (i = 0; i < 52; i++) {
+        func_84141768(D_84186188 + i * 0x28);
+    }
     func_8413F82C();
-    p = D_84186188;
-    do {
-        func_8414216C(p);
-        p += 0x28;
-    } while (p < D_8418616C + 0x83C); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_8414216C(D_84186188 + i * 0x28);
+    }
     func_8413FA34();
-    p = D_84186188;
-    do {
-        func_841420A4(p);
-        p += 0x28;
-    } while (p < D_84186170 + 0x838); // FAKE
-    p = D_84186188;
-    do {
-        func_841427DC(p);
-        p += 0x28;
-    } while (p < D_84186174 + 0x834); // FAKE
-    p = D_84186188;
-    do {
-        func_84142B78(p);
-        p += 0x28;
-    } while (p < D_841869E0 - 0x38); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_841420A4(D_84186188 + i * 0x28);
+    }
+    for (i = 0; i < 52; i++) {
+        func_841427DC(D_84186188 + i * 0x28);
+    }
+    for (i = 0; i < 52; i++) {
+        func_84142B78(D_84186188 + i * 0x28);
+    }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
-    p = D_84186188;
-    do {
-        func_84142DCC(p);
-        p += 0x28;
-    } while (p < D_84186A20 - 0x78); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84142DCC(D_84186188 + i * 0x28);
+    }
     func_84142E44(D_841868B8);
     func_8413F300();
-    p = D_84186188;
-    do {
-        func_84143D8C(p);
-        p += 0x28;
-    } while (p < D_84186188 + 0x820); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84143D8C(D_84186188 + i * 0x28);
+    }
     func_8413E63C(0, 0, 0, 0);
-    p = D_84186188;
-    do {
-        func_84145B2C(p);
-        p += 0x28;
-    } while (p < D_841861D8 + 0x7D0); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84145B2C(D_84186188 + i * 0x28);
+    }
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    p = D_84186188;
-    do {
-        func_84145744(p);
-        p += 0x28;
-    } while (p < D_84186200 + 0x7A8); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84145744(D_84186188 + i * 0x28);
+    }
     gSPDisplayList(D_800D0510++, D_84186A60);
     func_84140D68(D_84186278);
     func_84140D68(D_841862A0);
     func_841457C4(D_84186728);
     func_800498C4();
     func_800496A4(2, -1);
-    p = D_84186188;
-    do {
-        func_84144C88(p);
-        p += 0x28;
-    } while (p != D_841869A8);
+    for (i = 0; i < 52; i++) {
+        func_84144C88(D_84186188 + i * 0x28);
+    }
     func_800499EC();
 }
 /* mkdraft:func_84145BA0 end */
