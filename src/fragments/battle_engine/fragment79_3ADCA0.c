@@ -29,54 +29,47 @@ void func_8413E410(u8 arg0) {
 }
 
 
-s32 func_8413E490(u8 arg0)
-{
-  s32 new_var2;
-  u8 *end;
-  s32 key;
-  u8 *cursor;
-  u32 new_var;
-  // FAKE: the unused `end`, the empty statement, new_var standing in for the
-  // constant offset 0x7A, and the one-line loop head are permuter output.
-  ;
- key = arg0; new_var = 0x7A; cursor = &D_8419C0C0; loop_1: if (key == cursor[0]) { new_var2 = (s32) (cursor + 1); return new_var2; }
-  if (key == cursor[new_var])
-  {
-    return (s32) (cursor + 0x7B);
-  }
-  if (key == cursor[0xF4])
-  {
-    return (s32) (cursor + 0xF5);
-  }
-  if (key == cursor[0x16E])
-  {
-    // FAKE: arithmetic nop on key.
-    key--;
-    key++;
-    return (s32) (cursor + 0x16F);
-  }
-  cursor += 0x1E8;
-  if (((u8 *) (&D_8419D7A0)) != cursor)
-  {
-    goto loop_1;
-  }
-  return (s32) (&D_8418B1C0);
+s32 func_8413E490(u8 arg0) {
+    s32 i;
+
+    for (i = 0; i < 48; i++) {
+        if (arg0 == ((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag) {
+            return (s32)((unk_D_8419C0C0 *)&D_8419C0C0)[i].name;
+        }
+    }
+    return (s32)&D_8418B1C0;
 }
+
 
 extern void func_8413E410(u8);
 extern u8 * D_841951F8;
-void func_8413E514(void)
-{
-  typedef struct
-  {
-    u8 prefix[0x1A];
-    u8 values[4];
-    u8 suffix[0x3A];
-  } Record;
-  s32 j;
-  s32 i;
-  do { u8 **p; u8 value; p = &D_841951F8; do { for (i = 0; i < (*p)[8]; i++) { for (j = 0; j < 4; j++) { value = ((Record *) (*p))[i].values[j]; if (value == 0) { break; } func_8413E410(value); } } p++; } while (p != D_84195200); } while (0);
+void func_8413E514(void) {
+    typedef struct {
+        u8 prefix[0x1A];
+        u8 values[4];
+        u8 suffix[0x3A];
+    } Record;
+    s32 j;
+    s32 i;
+    u8 **p;
+    u8 value;
+
+    // FAKE: `do {` shares the line with the assignment because as1 orders the two
+    // base-address addiu instructions by source line.
+    p = &D_841951F8; do {
+        for (i = 0; i < (*p)[8]; i++) {
+            for (j = 0; j < 4; j++) {
+                value = ((Record *)*p)[i].values[j];
+                if (value == 0) {
+                    break;
+                }
+                func_8413E410(value);
+            }
+        }
+        p++;
+    } while (p != D_84195200);
 }
+
 
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
