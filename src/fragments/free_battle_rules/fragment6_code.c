@@ -118,34 +118,11 @@ void func_831001A8(u8 *arg0) {
     temp_v0 = arg0[0x1D];
 
     *(s32 *)(arg0 + 0x58) = -1;
-    var_a1 = arg0[0xCB] - arg0[0x43];
-    if (var_a1 + 2 >= 2) {
-        *(s32 *)(arg0 + 0x58) &= 0xFFFFFFFE; // FAKE: an all-ones mask; written as ~1 the region scores 1435
-    }
-    var_a1_3 = arg0[0xCB] - arg0[0x43];
-    if (var_a1_3 > 0) {
-        *(s32 *)(arg0 + 0x58) &= 0xFFFFFFFD; // FAKE: an all-ones mask; written as ~2 the region scores 1435
-    }
-    var_v1 = 3;
-    do { // FAKE: loop around body, but without an explicit head
-        var_a1_2 = arg0[0xCB] - arg0[0x43]; // FAKE: redundant reach-around load
-        if (var_v1 < var_a1_2 + 2) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << (var_v1 + 31));
-    }
-        var_a1_2 = arg0[0xCB] - arg0[0x43];
-        if (var_a1_2 >= var_v1) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << var_v1); // FAKE: same mask pair on back-to-back lines
+    for (var_v1 = 1; var_v1 < 11; var_v1++) {
+        if (var_v1 < arg0[0xCB] - arg0[0x43] + 2) {
+            *(s32 *)(arg0 + 0x58) &= ~(1 << (var_v1 - 1));
         }
-        var_a1_2 = arg0[0xCB] - arg0[0x43];
-        if (var_v1 < var_a1_2) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << (var_v1 + 1));
-        }
-        var_a1_2 = arg0[0xCB] - arg0[0x43];
-        if (var_v1 < var_a1_2 - 1) {
-            *(s32 *)(arg0 + 0x58) &= ~(1 << (var_v1 + 2));
-        }
-        var_v1 += 4;
-    } while (var_v1 != 11);
+    }
 
     if ((s32)arg0[0x1F] >= 2) {
         *(s32 *)(arg0 + 0x54) = ~(1 << (arg0[0x41] + 0x1F));
@@ -158,35 +135,35 @@ void func_831001A8(u8 *arg0) {
         M2C_FIELD(arg0, s32 *, 0x50) = 0;
     }
     if ((D_80087200 == NULL) || (temp_a1 = M2C_FIELD(D_80087200, void **, 0x20), (temp_a1 == NULL)) || (M2C_FIELD(temp_a1, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 0xF);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg0, s32 *, 0x50); // FAKE: self-assign; without it the differ scores 730
+        *(s32 *)(arg0 + 0x54) |= 0xF;
+        *(s32 *)(arg0 + 0x50) |= 0;
     }
     if ((D_80087204 == NULL) || (temp_a1_2 = M2C_FIELD(D_80087204, void **, 0x20), (temp_a1_2 == NULL)) || (M2C_FIELD(temp_a1_2, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 2);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x32);
+        *(s32 *)(arg0 + 0x54) |= 2;
+        *(s32 *)(arg0 + 0x50) |= 0x32;
     }
     if ((D_80087208 == NULL) || (temp_a1_3 = M2C_FIELD(D_80087208, void **, 0x20), (temp_a1_3 == NULL)) || (M2C_FIELD(temp_a1_3, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 4);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x54);
+        *(s32 *)(arg0 + 0x54) |= 4;
+        *(s32 *)(arg0 + 0x50) |= 0x54;
     }
     if ((D_8008720C == NULL) || (temp_a1_4 = M2C_FIELD(D_8008720C, void **, 0x20), (temp_a1_4 == NULL)) || (M2C_FIELD(temp_a1_4, u8 *, 3) != 0)) {
-        M2C_FIELD(arg0, s32 *, 0x54) = (s32) (M2C_FIELD(arg0, s32 *, 0x54) | 8);
-        M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x68);
+        *(s32 *)(arg0 + 0x54) |= 8;
+        *(s32 *)(arg0 + 0x50) |= 0x68;
     }
     if ((s32) temp_v0 > 0) {
         temp_v1 = M2C_FIELD(arg0, u8 *, 0x41);
         switch (temp_v1) {                          /* irregular */
         case 1:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(arg0, s32 *, 0x50); // FAKE: self-assign; without it the differ scores 625
+            *(s32 *)(arg0 + 0x50) |= 0;
             break;
         case 2:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x32);
+            *(s32 *)(arg0 + 0x50) |= 0x32;
             break;
         case 3:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x54);
+            *(s32 *)(arg0 + 0x50) |= 0x54;
             break;
         case 4:
-            M2C_FIELD(arg0, s32 *, 0x50) = (s32) (M2C_FIELD(arg0, s32 *, 0x50) | 0x68);
+            *(s32 *)(arg0 + 0x50) |= 0x68;
             break;
         }
     }
@@ -286,14 +263,14 @@ void func_8310065C(void *arg0, s32 arg1) {
             *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(base[0x3D])));
             break;
         case 6:
-            /* FAKE: the (0, 0x88) comma fixes addu operand order; score 620 without it. */
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((base + ((base[0x3F] * 34) * 2)) + (0, 0x88)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = ((Copy8310065C *)(base + 0x88))[base[0x3F]];
             break;
     }
     h = *((Hdr8310065C **)(base + 0x38));
     h->b1 = 3 - base[0x3C];
     h = *((Hdr8310065C **)(base + 0x38));
-    /* FAKE: the (0, 0xAA) comma fixes addu operand order; score 620 without it. */
+    /* FAKE: the (0, 0xAA) comma fixes addu operand order; score 620 without it, and
+     * every plain index spelling tried leaves base and base[0x43] swapped in one addu. */
     h->b2 = D_831038E0[*((s8 *)(base + base[0x43] + base[0x40] + (0, 0xAA)))];
     *((S9_8310065C *)((*((u8 **)(base + 0x38))) + 4)) = *((S9_8310065C *)(base + 0x3C));
     if (base[0x1E] == 8) {
