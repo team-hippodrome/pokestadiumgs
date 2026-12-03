@@ -2057,7 +2057,12 @@ extern void *D_841951F8[];
 extern struct unk_D_84195248 D_84195248[2];
 // Close to func_8413AD98; gated on arg2 being below byte 8 of D_841951F8[arg0] instead of a
 // per-slot flag, has no case 7, and case 6 starts with two calls whose first argument is arg3.
-void func_8413AB2C(u8 arg0, u8 arg1, s8 arg2, u8 arg3) {
+void func_8413AB2C(arg0, arg1, arg2, arg3)
+    u8 arg0;
+    u8 arg1;
+    s8 arg2;
+    u8 arg3;
+{
     if ((u8)arg2 < ((u8 *)D_841951F8[arg0])[8]) {
         switch (((u8 *)D_84195248)[arg0 * 24 + 0xD]) {
         case 5:
@@ -2072,10 +2077,8 @@ void func_8413AB2C(u8 arg0, u8 arg1, s8 arg2, u8 arg3) {
             func_800226C0(8);
             break;
         case 6:
-            // FAKE: reading arg3 through its address reloads it from its stack slot for each
-            // call; diff score 474 with plain arg3.
-            func_84147228(*(u8 *)&arg3, arg0, 0, 4, 1);
-            func_84147228(*(u8 *)&arg3, arg0, 0, 9, 0);
+            func_84147228(arg3, arg0, 0, 4, 1);
+            func_84147228(arg3, arg0, 0, 9, 0);
             func_84147228(20, arg0, 0, 4, 3);
             func_84147228(20, arg0, 0, 9, 0);
             func_84147228(13, arg0, 0, 8, arg1);
