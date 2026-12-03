@@ -317,7 +317,7 @@ void func_81801420(void) {
     if (sPhase > 1.0f) {
         sPhase -= 1.0f;
     }
-    D_81805920 = __sinf((sPhase + sPhase) * 3.14159265f) * 0.5f + 0.5f;
+    D_81805920 = __sinf((sPhase + sPhase) * (f32)M_PI) * 0.5f + 0.5f;
 }
 
 extern f32 D_81805920;
