@@ -93,7 +93,7 @@ extern s32 func_86304CA8(void *, void *, void *, void *, void *, void *, void *)
 s32 func_86305E70(arg0)
 u8 *arg0;
 {
-    s32 pad0; // FAKE: never referenced; reserves the 1-word slot at 0x9C (frame 0xA0); diff score 100 without both pads.
+    s32 k4 = 4;
     f32 rel[2];
     Unk_86307254 *entry;
     u8 *enemy;
@@ -107,7 +107,7 @@ u8 *arg0;
 
     enemy = ((u8 *)D_87F119DC->unk_20);
     rel[0] = D_87F119DC->unk_48.x - *(f32 *)enemy;
-    rel[1] = D_87F119DC->unk_48.y - *(f32 *)(enemy + 4);
+    rel[1] = D_87F119DC->unk_48.y - *(f32 *)(enemy + k4);
     result = 1;
     entry = D_86307254;
     i = 0;
