@@ -87,7 +87,27 @@ s32 func_815001E4(GbEmuContext* emu, s32 rom_bank) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815002BC.s")
+// Selects a cartridge RAM bank through the Transfer Pak (MBC RAM banking mode).
+s32 func_815002BC(GbEmuContext* emu, s32 ram_bank) {
+    s32 ret;
+
+    ret = 0;
+    emu->pakRomBank = 0xFFFF;
+    if (emu->pakMbcMode != 1) {
+        emu->pakRamBank = 0xFFU;
+        ret = func_81500078(emu, 0x6000, 1);
+        if (ret == 0) {
+            emu->pakMbcMode = 1U;
+        }
+    }
+    if ((ret == 0) && (ram_bank != emu->pakRamBank)) {
+        ret = func_81500078(emu, 0x4000, ram_bank);
+        if (ret == 0) {
+            emu->pakRamBank = ram_bank;
+        }
+    }
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500358.s")
 
