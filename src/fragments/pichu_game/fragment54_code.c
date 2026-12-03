@@ -520,7 +520,7 @@ extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 void func_86601188(s32 arg0, s32 arg1) {
     // Stack filler: retail keeps the named locals at 0x30-0x4C and spills arg0
     // at 0x58; dropping these two slots moves every local and breaks the frame.
-    volatile s32 pad[2];
+    s32 pad[2];
     s32 type;
     s32 color;
     s32 zscale;
@@ -648,7 +648,7 @@ extern s32 D_86606B40[][2];
 extern u8 D_866072E8[];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 void func_866016D0(s32 arg0) {
-    volatile s32 pad[3];
+    s32 pad[3];
     u32 rand1;
     u32 rand0;
     u32 rand2;
