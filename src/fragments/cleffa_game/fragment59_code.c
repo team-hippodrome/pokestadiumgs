@@ -1097,12 +1097,12 @@ extern void func_87F0F480(void *);
 
 s32 func_86902134(s32 arg0, s32 arg1) {
     s32 stage;
-    s32 pad; // FAKE: unused stack slot; the frame layout shifts without it (score 78).
+    s32 kx4B414D45 = 0x4B414D45;
     s32 flags;
     u8 *var_s0;
     s32 temp_v0;
 
-    main_pool_push_state(0x4B414D45);
+    main_pool_push_state(kx4B414D45);
     D_8691AD58 = D_8691AD60;
     *(void **)(D_8691AD58 + 0xC) = (void *)arg1;
     if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 4) {
