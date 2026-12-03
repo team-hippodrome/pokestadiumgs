@@ -26,7 +26,21 @@ s32 func_81500078(GbEmuContext* emu, u16 address, s32 value) {
     return osGbpakReadWrite(&emu->pfs, 1, address, D_81530D18, 32);
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815000DC.s")
+// Puts the cartridge MBC into a known state (RAM enable, bank 0, ROM banking mode,
+// ROM bank 1) and records the banks it selected.
+s32 func_815000DC(GbEmuContext* emu) {
+    s32 ret;
+
+    if (!(ret = func_81500078(emu, 0, 0xA)) && !(ret = func_81500078(emu, 0x6000, 1)) &&
+        !(ret = func_81500078(emu, 0x4000, 0)) && !(ret = func_81500078(emu, 0x6000, 0)) &&
+        !(ret = func_81500078(emu, 0x4000, 0)) && !(ret = func_81500078(emu, 0x2100, 1))) {
+        emu->pakRomBank = 1;
+        emu->pakRamBank = 0;
+        emu->pakMbcMode = 0;
+    }
+
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_8150019C.s")
 

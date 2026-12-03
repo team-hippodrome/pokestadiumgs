@@ -9,8 +9,13 @@
 typedef struct GbEmuContext {
     /* 0x0000 */ u8 unk_0000[0x5C84];
     /* 0x5C84 */ OSPfs pfs;
-    /* 0x5CEC */ u8 unk_5CEC[0x5F];
+    /* 0x5CEC */ u8 unk_5CEC[0x36];
+    /* 0x5D22 */ u16 pakRomBank; // MBC ROM bank last written through the Transfer Pak
+    /* 0x5D24 */ u8 unk_5D24[0x27];
     /* 0x5D4B */ u8 status;
+    /* 0x5D4C */ u8 unk_5D4C[0x2];
+    /* 0x5D4E */ u8 pakRamBank; // MBC RAM bank last written through the Transfer Pak
+    /* 0x5D4F */ u8 pakMbcMode; // MBC banking mode last written through the Transfer Pak
 } GbEmuContext;
 
 #endif
