@@ -19,7 +19,107 @@ void func_800248EC(void *arg0) {
     *((u8 *)arg0 + 1) = 1;
 }
 
-#pragma GLOBAL_ASM("hand_asm/23D10/func_80024974_manual.s")
+extern u8 D_80090A58[];
+extern u8 D_800D17C0[][0xA0];
+extern u8 D_80091B04;
+typedef struct { u32 rom; u32 size; } AudioLoadInfo;
+extern AudioLoadInfo D_800D1908;
+void func_80024974(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
+    s32 special;
+    s32 bank;
+    s32 found;
+    u32 i;
+    u8 *entry;
+    u8 lo;
+    u8 hi;
+    u8 count;
+    u8 pitch;
+    u8 *range;
+    u32 fine;
+    s32 side = arg0;
+
+    if (side >= 2) {
+        return;
+    }
+    special = TRUE;
+    if (arg1 >= 0xFE && arg1 < 0x117) {
+        arg1 = 0xC9;
+    }
+    if (arg1 == 0x12C || arg1 == 0x117) {
+        arg1 = 1;
+    } else if (arg1 == 0 || arg1 >= 0xFC) {
+        return;
+    } else {
+        special = FALSE;
+    }
+    arg1--;
+    if (special && D_80091B04 != 0xFB) {
+        func_80024E8C(arg2);
+    }
+    D_80090A54 = 0;
+    if (arg2 != 0 || side == D_80090A78) {
+        func_80018728(0x83030000, 0);
+    }
+    if (arg3 == 1 || arg3 == 2) {
+        for (i = 0; i < 27; i++) {
+            if (arg1 + 1 == D_80090A58[i]) {
+                goto load;
+            }
+        }
+        arg2 = 0;
+    }
+load:
+    found = func_80024E30(arg1 + 1);
+    if (found < 0) {
+        found = Audio_GetOrCacheResourceId(arg1 + 1);
+        func_80035068(D_800D1900 + 4 + arg1 * 8, (u8 *)(u32)&D_800D1908, 8); // FAKE: the (u32) step keeps uopt from giving the address an a1 param hint, so it can take v1 like retail
+        D_800D1908.rom += D_800D1900;
+        func_80035068(D_800D1908.rom, D_800D17C0[found], D_800D1908.size);
+    }
+    entry = D_800D17C0[found];
+    if (entry[0] == 0 || arg2 >= entry[0]) {
+        return;
+    }
+    if (entry[1] == 0) {
+        func_800248EC(entry);
+    }
+    entry = ((u8 **)(entry + 4))[arg2];
+    count = entry[0];
+    if (count == 0) {
+        return;
+    }
+    for (i = 0; i < count; i++) {
+        range = entry + i * 3;
+        lo = range[1];
+        hi = range[2];
+        pitch = range[3];
+        if (arg4 >= lo && hi >= arg4) {
+            goto play;
+        }
+    }
+    return;
+play:
+    fine = hi - arg4;
+    if (arg1 == 0xFA) {
+        bank = 4;
+    } else {
+        bank = arg1 / 50;
+    }
+    func_80018728(0x83030000, 0);
+    bank += 0x23;
+    if (bank != D_80090A50) {
+        func_80018728(0xE3000000, 0);
+    }
+    func_80018728(((bank & 0xFF) << 8) | 0x82030000, 0);
+    func_80018704(0x41030000, 0.63f);
+    D_80090A50 = bank;
+    func_8001874C(0x06030000, pitch);
+    fine *= 6;
+    func_8001874C(0x06030002, ((fine & 0x7F00) >> 8) | 0x80);
+    func_8001874C(0x06030003, fine & 0xFF);
+    D_80090A78 = side;
+    D_80090A54 = 1;
+}
 
 void func_80024D10(s32 arg0) {
     D_80090A54 = 0;
