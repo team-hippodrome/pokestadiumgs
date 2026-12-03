@@ -557,6 +557,7 @@ void Fragment11_DrawBorderedPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s3
 }
 /* mkdraft:Fragment11_DrawBorderedPanelFill end */
 
+u8 D_8160BE50[12] = { 0x32, 0x32, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0x00 };
 extern void Fragment11_DrawThickPanelFrame();
 void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 #ifdef CC_CHECK
@@ -566,7 +567,7 @@ void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
 #else
     Fragment11_DrawThickPanelFrame();
 #endif
-    func_81608044(arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13, 0.0f, &D_8160BE50);
+    func_81608044(arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13, 0.0f, D_8160BE50);
 }
 
 void func_81604944(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 *arg4, s32 *arg5) {
@@ -793,7 +794,7 @@ void func_81606694(s32 arg0, s32 arg1, s32 arg2) {
 
 // Cache the panel frame's color mode; arg1 forces a display-list update.
 void func_81606800(s32 arg0, s32 arg1) {
-    static s32 sPanelColor;
+    static s32 sPanelColor = 0;
 
     if (arg1 != 0 || sPanelColor != arg0) {
         sPanelColor = arg0;

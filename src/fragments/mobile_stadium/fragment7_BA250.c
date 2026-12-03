@@ -1229,6 +1229,7 @@ void Fragment7_DrawProfileRecordRow(Fragment7ProfileRowDefinition *definition, v
 extern void func_81801CB8(u8 *, u8 *, u8 *, s32);
 void func_83004218(s32 a,u8 *b,u8 *c){extern u8 *func_818054D0(void *,u8);extern void func_81801CB8(u8 *,u8 *,u8 *,s32);extern u8 D_8300CD00[];extern u8 D_8300F8C0[];struct L{s32 x;s32 y;};struct L l;u8 *p;u8 *q;l.x=0;p=func_818054D0((void *)a,b[0x1C])+0x10;q=func_818054D0((void *)a,b[0x1D])+0x10;if(((a-(s32)D_8300CD00)/0x34)+1==b[0x43]){switch(b[0x1C]){case 0x11:case 0x12:case 0x13:p=D_8300F8C0;break;}switch(b[0x1D]){case 0x11:case 0x12:case 0x13:q=D_8300F8C0;break;}}func_81801CB8(c,p,q,*(s32 *)(b+0x2C));}
 
+u8 D_8300F8D0[8] = { 0x01, 0x6B, 0x00, 0x70, 0x00, 0xB8, 0x01, 0x0F };
 extern u8 *func_818054D0(void *, u8);
 void func_830042F0(s32 arg0, void *arg1, u8 *arg2) {
     s32 pad;
@@ -1267,10 +1268,10 @@ extern u8 *WidgetTexture_GetDescriptor(void *);
 extern u8 D_8300BC40[], D_8300BC80[], D_8300BCC0[];
 extern void func_81800C18(s32, s32, s32, s32);
 void func_830043F0(void *state, void *team, void *visual, Vec2s *origin, f32 weight, s32 compact) {
-    static F7TextSlot D_8300F8D8;
-    static F7TextSlot D_8300F8E0;
-    static F7TextSlot D_8300F8E8;
-    static F7TextSlot D_8300F8F0;
+    static F7TextSlot D_8300F8D8 = { 3, {0x08,0xFF,0x1A,0x00} };
+    static F7TextSlot D_8300F8E0 = { 0, {0x08,0xFF,0x1A,0x00} };
+    static F7TextSlot D_8300F8E8 = { 4, {0x08,0xFF,0x1A,0x00} };
+    static F7TextSlot D_8300F8F0 = { 0, {0x04,0xFF,0x1A,0x00} };
     s32 i;
     s32 j;
 
@@ -1414,8 +1415,8 @@ extern u8 *WidgetTexture_GetDescriptor(void *);
 #define SL ((F7Slot *)team + slot)
 #define M (SL->mons[i])
 void func_83004FC0(s32 definition, void *memory, Vec2s *origin) {
-    static F7TextSlot D_8300F8F8;
-    static F7TextSlot D_8300F900;
+    static F7TextSlot D_8300F8F8 = { 3, {0x08,0xFF,0x1A,0x00} };
+    static F7TextSlot D_8300F900 = { 0, {0x04,0xFF,0x1A,0x00} };
     u8 *state = memory;
     s32 slot;
     u8 *bank;
@@ -1517,8 +1518,8 @@ extern u8 D_8300CF20[];
 #define ENTRY(o) (state + 0x38000 + i * 0x58)[o]
 void func_83005740(s32 definition, void *memory, Vec2s *origin) {
     s32 pad; // FAKE: frame slot
-    static F7TextSlot D_8300F908;
-    static F7TextSlot D_8300F910;
+    static F7TextSlot D_8300F908 = { 3, {0x08,0xFF,0x1A,0x00} };
+    static F7TextSlot D_8300F910 = { 0, {0x04,0xFF,0x1A,0x00} };
     u8 *state = memory;
     u8 *flags = state + 0x3FF18;
     F7DescA *desc;
@@ -2022,7 +2023,9 @@ void func_83006EB0(void *arg0, s32 arg1) {
     }
 }
 
-extern Pair D_8300F918;
+Pair D_8300F918 = { 0x008D005F, 0x016C0030 };
+s8 D_8300F920[4] = { 0 };
+u8 D_8300F924[4] = { 0 };
 extern u8 * func_818054D0(void *,u8);
 void func_83006F30(s32 arg0, void *arg1, u8 *arg2) {
     struct Arg { u8 pad[0x1C]; u8 a; u8 b; u8 pad2[0xE]; s32 c; u8 pad3[0xE]; u8 flag; };
@@ -2513,7 +2516,13 @@ void Fragment7_DrawRecordStatus(s32 definition, void *memory, void *origin) {
 
 s32 func_83008844(s32 arg0, u8 arg1) { s32 selector; s32 result = 0; selector = arg1; if (arg0 == 13) { switch (selector) { case 1: result = 1; break; case 2: result = 2; break; case 3: case 4: case 6: case 7: result = 3; break; case 5: result = 4; break; } } return result; }
 
-extern Table088A0 D_8300F928;
+Table088A0 D_8300F928 = { {
+    { 0x01, 0x40, 0x00, 0x50, 0x00, 0x00, 0x00, 0x00 },
+    { 0x00, 0x40, 0x00, 0x4C, 0x02, 0x00, 0x00, 0x30 },
+    { 0x00, 0x40, 0x00, 0x4C, 0x02, 0x00, 0x00, 0x30 },
+    { 0x00, 0x40, 0x00, 0x4C, 0x02, 0x00, 0x00, 0x30 },
+    { 0x00, 0x40, 0x00, 0xBE, 0x02, 0x00, 0x00, 0x64 },
+} };
 void func_830088A0(s32 arg0, void *arg1, u8 *arg2) {
     Table088A0 table = D_8300F928;
     u8 *second;
