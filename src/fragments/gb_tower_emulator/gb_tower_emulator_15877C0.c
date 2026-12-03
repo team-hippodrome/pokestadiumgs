@@ -636,7 +636,20 @@ void func_815024B8(u16* dst) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502698.s")
+void func_81502698(s32 dst, u16* src, s32 color, s32 width, s32 height) {
+    s32 x;
+    s32 y;
+    s32 intensity;
+
+    for (y = 0; y < height; y++) {
+        for (x = 0; x < width; x++) {
+            intensity = (src[y * width + x] & 0x3E) >> 1;
+            ((u16*)dst)[y * 320 + x] = ((((color & 0xF800) * intensity) / 31) & 0xF800) |
+                                       ((((color & 0x7C0) * intensity) / 31) & 0x7C0) |
+                                       ((((color & 0x3E) * intensity) / 31) & 0x3E);
+        }
+    }
+}
 
 void func_81502BB4(void) {
 }
