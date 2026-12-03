@@ -1709,7 +1709,7 @@ void func_86404D8C(void) {
     u16 buttons;
     s32 flags[4];
     f32 *ofs;
-    s32 kx7D0 = 0x7D0;
+    s32 unused; // FAKE: an unused local; without it f's spill slot moves from sp+0x64 to sp+0x68.
     u8 *rec;
     u8 *pad;
     u8 *mode;
@@ -1717,7 +1717,7 @@ void func_86404D8C(void) {
     f32 f;
     u8 *state;
 
-    state = (u8 *)D_86416C00 + kx7D0;
+    state = (u8 *)D_86416C00 + 0x7D0;
     pad = D_800CE060;
     for (i = 0; i < 4; i++, state += 0x18C, pad += 0x28) {
         func_86404824(state);
