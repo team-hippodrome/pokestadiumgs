@@ -845,7 +845,6 @@ extern OSThread D_80122B20;
 extern s32 D_80122A40;
 extern s32 D_80122B18;
 extern s32 D_8009486C;
-extern void __osSetFpcCsr(s32);
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void func_80005568(void *);
 extern OSMesg func_80004F34(u8 *);

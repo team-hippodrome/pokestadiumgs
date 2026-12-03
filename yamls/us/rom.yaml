@@ -441,12 +441,14 @@
     
     # .bss
     - {vram: 0x800A7E80, type:  .bss, name: main}
-    - {vram: 0x800AAA00, type:  bss, name: unk_bss}
-    - {vram: 0x800AB3C0, type:  bss, name: unk_bss2}
+    - {vram: 0x800AA9E0, type: .bss, name: dp_intro} # src/dp_intro.c D_800AA9E0 (thread 5 state, 0xAC0 bytes)
+    - {vram: 0x800AB4A0, type:  bss, name: unk_bss2}
     - {vram: 0x800CE060, type: .bss, name: 6670} # src/6670.c D_800CE060 controller records (4 * 0x28)
     - {vram: 0x800CE100, type:  bss, name: unk_bss2b}
     - {vram: 0x800D0490, type: .bss, name: 7140} # src/7140.c sramHandle (0x74 bytes; SUBALIGN(16) pads to 0x80)
     - {vram: 0x800D0510, type:  bss, name: unk_bss3}
+    - {vram: 0x800D05B0, type: .bss, name: 9E00} # src/9E00.c D_800D05B0 crash screen (0x9D4 bytes; SUBALIGN(16) pads to 0x9E0)
+    - {vram: 0x800D0F90, type:  bss, name: unk_bss3b}
     - {vram: 0x800D1A90, type: .bss, name: 290C0}
     - {vram: 0x800D2630, type:  bss, name: unk_bss4}
     - {vram: 0x80124D00, type: .bss, name: 36220} # src/36220.c D_80124D00 (19 words; SUBALIGN(16) pads to 0x50)
