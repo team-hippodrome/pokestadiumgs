@@ -50,15 +50,15 @@ void func_84105120(void) {
 extern s32 func_84108654(u16, u16);
 extern s32 func_8410922C(s32, u16);
 s32 func_841051D8(u16 arg0, u16 arg1) {
-    if (arg0 < 0x2000) {
+    if (arg0 < MOVE_ANIM_WORD_EFFECT) {
         return func_84108654(arg0, arg1);
     }
-    if (arg0 & 0x1000) {
+    if (arg0 & MOVE_ANIM_WORD_EFFECT_PERSIST) {
         D_841901AC = 1;
-        return func_8410922C(arg0 - 0x3000, arg1);
+        return func_8410922C(arg0 - (MOVE_ANIM_WORD_EFFECT | MOVE_ANIM_WORD_EFFECT_PERSIST), arg1);
     }
     D_841901AC = 0;
-    return func_8410922C(arg0 - 0x2000, arg1);
+    return func_8410922C(arg0 - MOVE_ANIM_WORD_EFFECT, arg1);
 }
 
 void func_84105250(u16 *arg0, u16 arg1) {
@@ -74,14 +74,14 @@ void func_84105250(u16 *arg0, u16 arg1) {
 extern s32 D_84190188;
 void func_84105250(u16 *, u16);
 
-// Dispatches on D_84190188 for index D_84190180: reads a 16-bit table word and
-// either plays the list at D_84162A30[word] (0x8000 set) or forwards the word to
-// func_841051D8, then clears D_84190184. Case 0 reads D_84182A5C + index*8 and,
-// when 0x4000 is set, re-indexes through D_84172A18; case 1 reads D_84182A5C +
-// index*8 and uses it as an index into D_84172A1A; case 2 reads
-// D_84182A5E + index*8. Case 1 leaves its index load unnamed, so uopt keeps it
-// as a one-use expression temporary in a `t` register (t5 in the retail body);
-// naming it in a local puts it in a global web register instead (score 130).
+// Dispatches on D_84190188 for animation ID D_84190180 (see MoveAnimRecord): reads
+// a word from the ID's record and decodes it as described above
+// MOVE_ANIM_WORD_LIST, then clears D_84190184. Mode 0 uses animWord and follows
+// MOVE_ANIM_WORD_INDIRECT to mode0Word; mode 1 always treats animWord as an
+// indirect word and uses mode1Word; mode 2 uses mode2Word. Case 1 leaves its
+// index load unnamed, so uopt keeps it as a one-use expression temporary in a
+// `t` register (t5 in the retail body); naming it in a local puts it in a global
+// web register instead (score 130).
 
 void func_841052AC(void) {
     s32 index;
@@ -93,36 +93,36 @@ void func_841052AC(void) {
     switch (D_84190188) {
     case 0:
         index = D_84190180;
-        flag = *(u16 *)(D_84182A5C + index * 8);
-        if (flag & 0x8000) {
-            func_84105250(D_84162A30[flag], index);
-        } else if (flag & 0x4000) {
-            value = *(u16 *)(D_84172A18 + flag * 4);
-            if (value & 0x8000) {
-                func_84105250(D_84162A30[value], index);
+        flag = D_84182A5C[index].animWord;
+        if (flag & MOVE_ANIM_WORD_LIST) {
+            func_84105250(D_84182A30[flag - MOVE_ANIM_WORD_LIST], index);
+        } else if (flag & MOVE_ANIM_WORD_INDIRECT) {
+            value = D_84182A18[flag - MOVE_ANIM_WORD_INDIRECT].mode0Word;
+            if (value & MOVE_ANIM_WORD_LIST) {
+                func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], index);
             } else {
-                func_841051D8(*(u16 *)(D_84172A18 + flag * 4), index);
+                func_841051D8(D_84182A18[flag - MOVE_ANIM_WORD_INDIRECT].mode0Word, index);
             }
         } else {
-            func_841051D8(*(u16 *)(D_84182A5C + index * 8), index);
+            func_841051D8(D_84182A5C[index].animWord, index);
         }
         break;
     case 1:
         index = D_84190180;
-        value = *(u16 *)(D_84172A1A + *(u16 *)(D_84182A5C + index * 8) * 4);
-        if (value & 0x8000) {
-            func_84105250(D_84162A30[value], index);
+        value = D_84182A18[D_84182A5C[index].animWord - MOVE_ANIM_WORD_INDIRECT].mode1Word;
+        if (value & MOVE_ANIM_WORD_LIST) {
+            func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], index);
         } else {
-            func_841051D8(*(u16 *)(D_84172A1A + *(u16 *)(D_84182A5C + index * 8) * 4), index);
+            func_841051D8(D_84182A18[D_84182A5C[index].animWord - MOVE_ANIM_WORD_INDIRECT].mode1Word, index);
         }
         break;
     case 2:
         index = D_84190180;
-        value = *(u16 *)(D_84182A5E + index * 8);
-        if (value & 0x8000) {
-            func_84105250(D_84162A30[value], index);
+        value = D_84182A5C[index].mode2Word;
+        if (value & MOVE_ANIM_WORD_LIST) {
+            func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], index);
         } else {
-            func_841051D8(*(u16 *)(D_84182A5E + index * 8), index);
+            func_841051D8(D_84182A5C[index].mode2Word, index);
         }
         break;
     }
@@ -132,17 +132,18 @@ void func_841052AC(void) {
 
 /* mkdraft:func_8410545C begin */
 
+// Runs the animWord of the second queue's animation ID D_8419018C (func_8410890C).
 void func_8410545C(void) {
     s32 idx;
     s32 value;
 
     if (D_84190190 != 0) {
         idx = D_8419018C;
-        value = *(u16 *)(D_84182A5C + idx * 8);
-        if (value & 0x8000) {
-            func_84105250(D_84162A30[value], idx);
+        value = D_84182A5C[idx].animWord;
+        if (value & MOVE_ANIM_WORD_LIST) {
+            func_84105250(D_84182A30[value - MOVE_ANIM_WORD_LIST], idx);
         } else {
-            func_841051D8(*(u16 *)(D_84182A5C + idx * 8), idx);
+            func_841051D8(D_84182A5C[idx].animWord, idx);
         }
         D_84190190 = 0;
     }

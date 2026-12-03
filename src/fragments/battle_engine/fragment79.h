@@ -2778,4 +2778,63 @@ typedef struct unk_36F8B0 {
     /* 0x99 */ u8 unk_99[0x7];
 } unk_36F8B0; // size = 0xA0
 
+/*
+ * Move animation words. func_841052AC reads one 16-bit word per animation and
+ * func_841051D8 decodes it:
+ *   word & MOVE_ANIM_WORD_LIST: run the zero-terminated word list
+ *       D_84182A30[word - MOVE_ANIM_WORD_LIST] (func_84105250).
+ *   word & MOVE_ANIM_WORD_INDIRECT (mode 0 only): replace the word with
+ *       D_84182A18[word - MOVE_ANIM_WORD_INDIRECT].mode0Word.
+ *   word < MOVE_ANIM_WORD_EFFECT: run script D_84182154[word] (func_84108654).
+ *   otherwise: start effect word - MOVE_ANIM_WORD_EFFECT (func_8410922C), or
+ *       word - (MOVE_ANIM_WORD_EFFECT | MOVE_ANIM_WORD_EFFECT_PERSIST) with
+ *       D_841901AC set, which stops func_84109460(0) from clearing the slots.
+ */
+#define MOVE_ANIM_WORD_EFFECT_PERSIST 0x1000
+#define MOVE_ANIM_WORD_EFFECT 0x2000
+#define MOVE_ANIM_WORD_INDIRECT 0x4000
+#define MOVE_ANIM_WORD_LIST 0x8000
+
+// Ends each resource list that MoveAnimRecord.resources points to (func_841035DC).
+#define MOVE_ANIM_RESOURCE_LIST_END 131
+
+/*
+ * One record per animation ID, 304 in all: IDs 0-251 are move IDs (moves.h),
+ * IDs 252-303 are animations queued by func_8410890C (for example 252-254,
+ * 256, 284-287 and 300-301 from fragment79_380A00.c and fragment79_377F80.c).
+ *///@src/fragments/battle_engine/fragment79_3749B0.c
+typedef struct MoveAnimRecord {
+    /* 0x00 */ u16 animWord;      // read by func_841052AC modes 0 and 1 and by func_8410545C
+    /* 0x02 */ u16 mode2Word;     // read by func_841052AC mode 2
+    /* 0x04 */ u8 *resources;     // resource IDs ended by MOVE_ANIM_RESOURCE_LIST_END
+} MoveAnimRecord; // size = 0x8
+
+#define MOVE_ANIM_RECORD_COUNT 304
+
+// Target of an animWord with MOVE_ANIM_WORD_INDIRECT set.
+typedef struct MoveAnimIndirectWords {
+    /* 0x00 */ u16 mode0Word; // used by func_841052AC mode 0
+    /* 0x02 */ u16 mode1Word; // used by func_841052AC mode 1
+} MoveAnimIndirectWords; // size = 0x4
+
+// Effect callbacks, indexed by effect number. func_8410922C calls the start
+// callback once and puts the update and draw callbacks in one of 8 slots
+// (D_841901C0, D_841901E0). func_841092B8 runs the updates and frees a slot
+// when its update returns nonzero; func_8410933C runs the draws.
+typedef void (*MoveAnimEffectStart)(s32 effect);
+typedef s32 (*MoveAnimEffectUpdate)(void);
+typedef void (*MoveAnimEffectDraw)(void);
+
+#define MOVE_ANIM_EFFECT_COUNT 30
+#define MOVE_ANIM_EFFECT_SLOT_COUNT 8
+
+extern MoveAnimIndirectWords D_84182A18[6];
+extern u16 *D_84182A30[11];
+extern MoveAnimRecord D_84182A5C[MOVE_ANIM_RECORD_COUNT];
+extern MoveAnimEffectStart D_84183700[MOVE_ANIM_EFFECT_COUNT];
+extern MoveAnimEffectUpdate D_84183778[MOVE_ANIM_EFFECT_COUNT];
+extern MoveAnimEffectDraw D_841837F0[MOVE_ANIM_EFFECT_COUNT];
+extern MoveAnimEffectUpdate D_841901C0[MOVE_ANIM_EFFECT_SLOT_COUNT];
+extern MoveAnimEffectDraw D_841901E0[MOVE_ANIM_EFFECT_SLOT_COUNT];
+
 #endif // _FRAGMENT79_H_
