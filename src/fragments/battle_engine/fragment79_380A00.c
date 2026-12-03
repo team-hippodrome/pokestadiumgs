@@ -17,7 +17,7 @@ extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_84120BB4(u8 *, s32);
 extern void func_8410B884(u8 *, void *, u8 *, s16);
 extern void func_8411FEE8(s32);
-extern void func_8410C934(u8 *arg0, s32 arg1, s16 arg2);
+extern void func_8410C934(u8 *arg0, s32 arg1, s32 arg2);
 extern void func_8410E73C();
 extern void func_8410B420(u8 *, void *, s16);
 extern void func_8410EA58(u8 *, void *, s32);
