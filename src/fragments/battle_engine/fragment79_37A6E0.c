@@ -286,14 +286,14 @@ void func_8410B974(u8 *arg0, void *arg1, s16 arg2, s32 arg3, s32 arg4) {
     f32 distance;
     s16 angle1;
     s16 angle2;
-    s32 unused0; // FAKE: unused local preserves the original 0x58 byte stack frame; diff score 256 without it.
+    s32 table_len = 24;
 
     D_841911E8 = func_8410B330(arg0);
     ((unk_D_841911E0 *)D_841911E8)->unk_84 = ((unk_D_84191200 *)arg1)->unk_644;
     ((unk_D_841911E0 *)D_841911E8)->unk_80 = ((unk_D_84191200 *)arg1)->unk_640;
     ((unk_D_841911E0 *)D_841911E8)->unk_7C = ((unk_D_84191200 *)arg1)->unk_654;
     ((unk_D_841911E0 *)D_841911E8)->unk_74 = ((unk_D_84191200 *)arg1)->unk_64C;
-    if (func_8411DC80((u16)arg3, (s32 *)&D_84183970, 24) != 0) {
+    if (func_8411DC80((u16)arg3, (s32 *)&D_84183970, table_len) != 0) {
         if (((unk_D_84191200 *)arg1)->unk_000.modelId == 95) {
             ((unk_D_841911E0 *)D_841911E8)->unk_78 = func_8411E1CC((s32)arg1) * 0.2f;
         } else {
