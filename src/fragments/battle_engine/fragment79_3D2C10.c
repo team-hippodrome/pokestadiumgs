@@ -2,16 +2,15 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-
 #define SQ(x) ((x) * (x))
 // Returns a graphics-buffer address, or zero when space is exhausted.
 //@src/78D0.c
 extern u32 Gfx_AllocDisplayList(s32);
-Gfx* func_84163380(Gfx* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {
+Gfx *func_84163380(Gfx *arg0, Vec3f *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {
     s32 i;
-    Vtx* sp1E8;
+    Vtx *sp1E8;
     s32 pad[2];
-    Mtx* sp1DC;
+    Mtx *sp1DC;
     s32 pad2[42];
     f32 sp130;
     f32 sp12C;
@@ -23,8 +22,8 @@ Gfx* func_84163380(Gfx* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, u
     f32 sp7C;
     f32 sp78;
     s32 pad4[7];
-    Vtx* var_a1;
-    Vtx* temp_v1;
+    Vtx *var_a1;
+    Vtx *temp_v1;
     f32 a1_x;
     f32 a1_y;
     f32 a1_z;
@@ -87,7 +86,8 @@ Gfx* func_84163380(Gfx* arg0, Vec3f* arg1, Vec3f* arg2, Vec3f* arg3, f32 arg4, u
     sp80 = (a2_x * 1.2f) - (a1_x * 0.2f);
     sp7C = (a2_y * 1.2f) - (a1_y * 0.2f);
     sp78 = (a2_z * 1.2f) - (a1_z * 0.2f);
-    if (arg4) {}
+    if (arg4) {
+    }
 
     temp_v1->v.ob[0] = a3_x * 2.0f + a1_x;
     temp_v1->v.ob[1] = a3_y * 2.0f + a1_y;

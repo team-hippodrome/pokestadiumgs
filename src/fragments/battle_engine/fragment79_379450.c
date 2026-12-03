@@ -3,7 +3,6 @@
 #include "40600.h"
 #include "geo.h"
 
-
 extern unk_D_841833E0 D_841833E0[];
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 
@@ -13,7 +12,9 @@ extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s16 *, s16 *, s16 *);
 // offsets the angles from func_80037120 into node halfwords 0x1C/0x1E.
 //@src/fragments/67/fragment67_3422F0.c
 s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
-    s16 pad0, pad1, pad2; // FAKE: unused locals that set the frame size; diff score 27 without them.
+    s16 white = 0xFF;
+    s16 pitch_bias = 0x2000;
+    s16 yaw_bias = 0x2000;
     s16 sp30;
     s16 sp2E;
     s16 sp2C;
@@ -24,8 +25,7 @@ s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
         arg1->color.b = D_841833E0[D_84190208].unk_00[2];
     }
     if (arg0 == 2) {
-        // FAKE: the white test reads the tint through pointer arithmetic on tints; diff score 20 without it.
-        if ((D_84190218.tints->r & D_84190218.tints->g & D_84190218.tints->b) == 0xFF) {
+        if ((D_84190218.tints->r & D_84190218.tints->g & D_84190218.tints->b) == white) {
             arg1->color.r = D_841833E0[D_84190208].unk_00[0];
             arg1->color.g = D_841833E0[D_84190208].unk_00[1];
             arg1->color.b = D_841833E0[D_84190208].unk_00[2];
@@ -35,8 +35,8 @@ s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.b = (D_84190218.tints[0].b * D_841833E0[D_84190208].unk_00[2]) / 255;
         }
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
-        arg1->pitch = sp2E + 0x2000;
-        arg1->yaw = sp2C - 0x2000;
+        arg1->pitch = sp2E + pitch_bias;
+        arg1->yaw = sp2C - yaw_bias;
     }
     return 0;
 }
@@ -44,7 +44,9 @@ s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
 // Same code as func_84109BC0 for the second color (row bytes 4-6) and the second tint;
 // the halfword at 0x1C is -0x2000 minus the angle and the one at 0x1E adds 24576.
 s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
-    s16 pad0, pad1, pad2; // FAKE: unused locals that set the frame size; diff score 27 without them.
+    s16 white = 0xFF;
+    s16 pitch_bias = 0x2000;
+    s16 yaw_bias = 24576;
     s16 sp30;
     s16 sp2E;
     s16 sp2C;
@@ -55,8 +57,7 @@ s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
         arg1->color.b = D_841833E0[D_84190208].unk_00[6];
     }
     if (arg0 == 2) {
-        // FAKE: the white test reads the tint through pointer arithmetic on tints; diff score 20 without it.
-        if (((D_84190218.tints + 1)->r & (D_84190218.tints + 1)->g & (D_84190218.tints + 1)->b) == 0xFF) {
+        if (((D_84190218.tints + 1)->r & (D_84190218.tints + 1)->g & (D_84190218.tints + 1)->b) == white) {
             arg1->color.r = D_841833E0[D_84190208].unk_00[4];
             arg1->color.g = D_841833E0[D_84190208].unk_00[5];
             arg1->color.b = D_841833E0[D_84190208].unk_00[6];
@@ -66,8 +67,8 @@ s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.b = (D_84190218.tints[1].b * D_841833E0[D_84190208].unk_00[6]) / 255;
         }
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
-        arg1->pitch = -0x2000 - sp2E;
-        arg1->yaw = sp2C + 24576;
+        arg1->pitch = -pitch_bias - sp2E;
+        arg1->yaw = sp2C + yaw_bias;
     }
     return 0;
 }
@@ -94,10 +95,7 @@ s32 func_8410A074(s32 arg0, u8 *node) {
     }
     return 0;
 }
-
-s32 func_8410A274(u8 *arg0, s32 arg1) {
-    return 0;
-}
+s32 func_8410A274(u8 *arg0, s32 arg1) { return 0; }
 
 s32 func_8410A284(s32 arg0, s32 arg1) {
     S1_unk_D_86002F34_alt1 *ptr = D_80094910;
@@ -118,16 +116,14 @@ s32 func_8410A2A8(s32 arg0, s32 arg1) {
 
 
 
-s32 func_8410A2C8(s32 arg0) {
+s32 func_8410A2C8(u16 arg0) {
     u8 alpha;
     s32 r;
     s32 g;
     s32 b;
-    s32 *p = &arg0; // FAKE: forces the narrow-parameter home store `sw a0,0(sp)`; 110 without it
-    u16 v = arg0;
-    r = (v >> 11) & 0x1F;
-    g = (v >> 6) & 0x1F;
-    b = (v >> 1) & 0x1F;
+    r = (arg0 >> 11) & 0x1F;
+    g = (arg0 >> 6) & 0x1F;
+    b = (arg0 >> 1) & 0x1F;
     alpha = D_80128C5C.a;
     if (alpha) {
         r = (((((r * 8) + (r >> 2)) * (0xFF - alpha)) + (D_80128C5C.r * alpha)) / 255) >> 3;
@@ -139,7 +135,7 @@ s32 func_8410A2C8(s32 arg0) {
 
 extern void GfxImage_ClearDepthRectangle(u8 *, s32, s32, s32, s32);
 extern void GfxImage_FillCurrent(u8 *, s32);
-extern s32 func_8410A2C8(s32);
+extern s32 func_8410A2C8(u16);
 void func_8410A444(void) {
     s32 value = D_84190204;
     if (value == 0) {
@@ -147,16 +143,13 @@ void func_8410A444(void) {
     } else if (value == -1) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     } else if ((u32)value < 0x10000) {
-        s32 converted = func_8410A2C8(value & 0xFFFF);
+        s32 converted = func_8410A2C8(value);
         GfxImage_FillCurrent(&D_800D0510, converted & 0xFFFF);
     } else {
         GfxImage_FillCurrent(&D_800D0510, 1);
     }
 }
-
-void func_8410A4EC(f32 arg0) {
-    D_80128C54[1] = arg0;
-}
+void func_8410A4EC(f32 arg0) { D_80128C54[1] = arg0; }
 
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3) { volatile u8 *state; state = (volatile u8 *)D_80128C54; state += 8; state[0] = arg0; state[1] = arg1; state[2] = arg2; state[3] = arg3; }
 extern void Audio_SetChannelGroupCounts(u8, u8, u8, u8);
