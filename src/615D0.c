@@ -222,73 +222,73 @@ u8 func_80060F98(u8 arg0) {
 }
 
 extern s32 func_80062008(s32);
-void func_80060FF8(u8 *arg0, u8 *arg1) {
+void func_80060FF8(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
     u8 *dst;
     u8 value;
-    ((unk_func_80060FF8 *)arg0)->unk_00 = func_80062008(arg1[0]);
-    ((unk_func_80060FF8 *)arg0)->unk_01 = func_80060F98(arg1[7]);
-    ((unk_func_80060FF8 *)arg0)->unk_26 = func_80060A4C(arg1 + 1);
-    ((unk_func_80060FF8 *)arg0)->unk_24 = arg1[4];
-    ((unk_func_80060FF8 *)arg0)->unk_06 = func_80060A4C(arg1 + 0xC);
-    ((unk_func_80060FF8 *)arg0)->unk_08 = GbData_ReadU24BE(arg1 + 0xE);
-    ((unk_func_80060FF8 *)arg0)->unk_0C = func_80060A4C(arg1 + 0x11);
-    ((unk_func_80060FF8 *)arg0)->unk_0E = func_80060A4C(arg1 + 0x13);
-    ((unk_func_80060FF8 *)arg0)->unk_10 = func_80060A4C(arg1 + 0x15);
-    ((unk_func_80060FF8 *)arg0)->unk_12 = func_80060A4C(arg1 + 0x17);
-    ((unk_func_80060FF8 *)arg0)->unk_14 = func_80060A4C(arg1 + 0x19);
-    ((unk_func_80060FF8 *)arg0)->unk_16 = func_80060A4C(arg1 + 0x1B);
+    arg0->unk_00 = func_80062008(arg1[0]);
+    arg0->unk_01 = func_80060F98(arg1[7]);
+    arg0->unk_26 = func_80060A4C(arg1 + 1);
+    arg0->unk_24 = arg1[4];
+    arg0->unk_06 = func_80060A4C(arg1 + 0xC);
+    arg0->unk_08 = GbData_ReadU24BE(arg1 + 0xE);
+    arg0->unk_0C = func_80060A4C(arg1 + 0x11);
+    arg0->unk_0E = func_80060A4C(arg1 + 0x13);
+    arg0->unk_10 = func_80060A4C(arg1 + 0x15);
+    arg0->unk_12 = func_80060A4C(arg1 + 0x17);
+    arg0->unk_14 = func_80060A4C(arg1 + 0x19);
+    arg0->unk_16 = func_80060A4C(arg1 + 0x1B);
     for (i = 0; i < 4; i++) {
         if (arg1[i + 8] == 0) {
             break;
         }
-        ((unk_func_80060FF8 *)arg0)->unk_02[i] = arg1[i + 8];
-        ((unk_func_80060FF8 *)arg0)->unk_18[i] = arg1[i + 0x1D];
+        arg0->unk_02[i] = arg1[i + 8];
+        arg0->unk_18[i] = arg1[i + 0x1D];
     }
     for (; i < 4; i++) {
-        ((unk_func_80060FF8 *)arg0)->unk_02[i] = 0;
-        ((unk_func_80060FF8 *)arg0)->unk_18[i] = 0;
+        arg0->unk_02[i] = 0;
+        arg0->unk_18[i] = 0;
     }
-    ((unk_func_80060FF8 *)arg0)->unk_1C = func_80060F88();
-    ((unk_func_80060FF8 *)arg0)->unk_20 = func_80060F90();
-    ((unk_func_80060FF8 *)arg0)->unk_21 = 0;
-    ((unk_func_80060FF8 *)arg0)->unk_22 = 0;
+    arg0->unk_1C = func_80060F88();
+    arg0->unk_20 = func_80060F90();
+    arg0->unk_21 = 0;
+    arg0->unk_22 = 0;
 }
 
 extern s32 func_80062030(s32);
-void func_80061124(u8 *arg0, u8 *arg1) {
+void func_80061124(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
     u8 *dst;
     u8 value;
-    ((unk_func_80060FF8 *)arg0)->unk_00 = func_80062030(arg1[0]);
-    ((unk_func_80060FF8 *)arg0)->unk_01 = arg1[1];
-    ((unk_func_80060FF8 *)arg0)->unk_24 = 0;
-    ((unk_func_80060FF8 *)arg0)->unk_06 = func_80060A4C(arg1 + 6);
-    ((unk_func_80060FF8 *)arg0)->unk_08 = GbData_ReadU24BE(arg1 + 8);
-    ((unk_func_80060FF8 *)arg0)->unk_0C = func_80060A4C(arg1 + 0xB);
-    ((unk_func_80060FF8 *)arg0)->unk_0E = func_80060A4C(arg1 + 0xD);
-    ((unk_func_80060FF8 *)arg0)->unk_10 = func_80060A4C(arg1 + 0xF);
-    ((unk_func_80060FF8 *)arg0)->unk_12 = func_80060A4C(arg1 + 0x11);
-    ((unk_func_80060FF8 *)arg0)->unk_14 = func_80060A4C(arg1 + 0x13);
-    ((unk_func_80060FF8 *)arg0)->unk_16 = func_80060A4C(arg1 + 0x15);
+    arg0->unk_00 = func_80062030(arg1[0]);
+    arg0->unk_01 = arg1[1];
+    arg0->unk_24 = 0;
+    arg0->unk_06 = func_80060A4C(arg1 + 6);
+    arg0->unk_08 = GbData_ReadU24BE(arg1 + 8);
+    arg0->unk_0C = func_80060A4C(arg1 + 0xB);
+    arg0->unk_0E = func_80060A4C(arg1 + 0xD);
+    arg0->unk_10 = func_80060A4C(arg1 + 0xF);
+    arg0->unk_12 = func_80060A4C(arg1 + 0x11);
+    arg0->unk_14 = func_80060A4C(arg1 + 0x13);
+    arg0->unk_16 = func_80060A4C(arg1 + 0x15);
     for (i = 0; i < 4; i++) {
         if (arg1[i + 2] == 0) {
             break;
         }
-        ((unk_func_80060FF8 *)arg0)->unk_02[i] = arg1[i + 2];
-        ((unk_func_80060FF8 *)arg0)->unk_18[i] = arg1[i + 0x17];
+        arg0->unk_02[i] = arg1[i + 2];
+        arg0->unk_18[i] = arg1[i + 0x17];
     }
     for (; i < 4; i++) {
-        ((unk_func_80060FF8 *)arg0)->unk_02[i] = 0;
-        ((unk_func_80060FF8 *)arg0)->unk_18[i] = 0;
+        arg0->unk_02[i] = 0;
+        arg0->unk_18[i] = 0;
     }
-    ((unk_func_80060FF8 *)arg0)->unk_1C = arg1[0x1B];
-    ((unk_func_80060FF8 *)arg0)->unk_1D = arg1[0x1F];
-    ((unk_func_80060FF8 *)arg0)->unk_20 = arg1[0x1C];
-    ((unk_func_80060FF8 *)arg0)->unk_21 = arg1[0x1D];
-    ((unk_func_80060FF8 *)arg0)->unk_22 = arg1[0x1E];
+    arg0->unk_1C = arg1[0x1B];
+    arg0->unk_1D = arg1[0x1F];
+    arg0->unk_20 = arg1[0x1C];
+    arg0->unk_21 = arg1[0x1D];
+    arg0->unk_22 = arg1[0x1E];
 }
 
 void func_80061248(u8 *arg0, u8 *arg1) {
@@ -300,69 +300,69 @@ void func_80061248(u8 *arg0, u8 *arg1) {
 }
 
 extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
-void func_800612B8(u8 *arg0, u8 *arg1) {
+void func_800612B8(unk_func_80060FF8 *arg0, u8 *arg1) {
     func_80060FF8(arg0, arg1);
-    ((unk_func_80060FF8 *)arg0)->unk_1D = arg1[0x21];
-    ((unk_func_80060FF8 *)arg0)->unk_28 = func_80060A4C(arg1 + 0x22);
-    ((unk_func_80060FF8 *)arg0)->unk_26 = func_80060A4C(arg1 + 1);
-    ((unk_func_80060FF8 *)arg0)->unk_2A = func_80060A4C(arg1 + 0x24);
-    ((unk_func_80060FF8 *)arg0)->unk_2C = func_80060A4C(arg1 + 0x26);
-    ((unk_func_80060FF8 *)arg0)->unk_2E = func_80060A4C(arg1 + 0x28);
-    ((unk_func_80060FF8 *)arg0)->unk_30 = Pokemon_CalculateStat(4, ((unk_func_80060FF8 *)arg0)->unk_00, ((unk_func_80060FF8 *)arg0)->unk_14, ((unk_func_80060FF8 *)arg0)->unk_1D, ((unk_func_80060FF8 *)arg0)->unk_16);
-    ((unk_func_80060FF8 *)arg0)->unk_32 = Pokemon_CalculateStat(5, ((unk_func_80060FF8 *)arg0)->unk_00, ((unk_func_80060FF8 *)arg0)->unk_14, ((unk_func_80060FF8 *)arg0)->unk_1D, ((unk_func_80060FF8 *)arg0)->unk_16);
+    arg0->unk_1D = arg1[0x21];
+    arg0->unk_28 = func_80060A4C(arg1 + 0x22);
+    arg0->unk_26 = func_80060A4C(arg1 + 1);
+    arg0->unk_2A = func_80060A4C(arg1 + 0x24);
+    arg0->unk_2C = func_80060A4C(arg1 + 0x26);
+    arg0->unk_2E = func_80060A4C(arg1 + 0x28);
+    arg0->unk_30 = Pokemon_CalculateStat(4, arg0->unk_00, arg0->unk_14, arg0->unk_1D, arg0->unk_16);
+    arg0->unk_32 = Pokemon_CalculateStat(5, arg0->unk_00, arg0->unk_14, arg0->unk_1D, arg0->unk_16);
 }
 
-void func_8006136C(u8 *arg0, u8 *arg1) {
+void func_8006136C(unk_func_80060FF8 *arg0, u8 *arg1) {
     func_80061124(arg0, arg1);
-    ((unk_func_80060FF8 *)arg0)->unk_24 = arg1[0x20];
-    ((unk_func_80060FF8 *)arg0)->unk_28 = func_80060A4C(arg1 + 0x24);
-    ((unk_func_80060FF8 *)arg0)->unk_26 = func_80060A4C(arg1 + 0x22);
-    ((unk_func_80060FF8 *)arg0)->unk_2A = func_80060A4C(arg1 + 0x26);
-    ((unk_func_80060FF8 *)arg0)->unk_2C = func_80060A4C(arg1 + 0x28);
-    ((unk_func_80060FF8 *)arg0)->unk_2E = func_80060A4C(arg1 + 0x2A);
-    ((unk_func_80060FF8 *)arg0)->unk_30 = func_80060A4C(arg1 + 0x2C);
-    ((unk_func_80060FF8 *)arg0)->unk_32 = func_80060A4C(arg1 + 0x2E);
+    arg0->unk_24 = arg1[0x20];
+    arg0->unk_28 = func_80060A4C(arg1 + 0x24);
+    arg0->unk_26 = func_80060A4C(arg1 + 0x22);
+    arg0->unk_2A = func_80060A4C(arg1 + 0x26);
+    arg0->unk_2C = func_80060A4C(arg1 + 0x28);
+    arg0->unk_2E = func_80060A4C(arg1 + 0x2A);
+    arg0->unk_30 = func_80060A4C(arg1 + 0x2C);
+    arg0->unk_32 = func_80060A4C(arg1 + 0x2E);
 }
 
 extern s32 Species_ToInternalIndex(s32);
-void func_800613F8(u8 *arg0, u8 *arg1) {
-    arg0[0] = Species_ToInternalIndex(((unk_func_80060FF8 *)arg1)->unk_00);
-    func_80060A84(arg0 + 1, ((unk_func_80060FF8 *)arg1)->unk_26);
-    arg0[3] = ((unk_func_80060FF8 *)arg1)->unk_1D;
-    arg0[4] = ((unk_func_80060FF8 *)arg1)->unk_24;
-    arg0[5] = func_8006397C(((unk_func_80060FF8 *)arg1)->unk_00);
-    arg0[6] = func_800639C0(((unk_func_80060FF8 *)arg1)->unk_00);
-    arg0[7] = ((unk_func_80060FF8 *)arg1)->unk_01;
-    func_80060A84(arg0 + 0xC, ((unk_func_80060FF8 *)arg1)->unk_06);
-    GbData_WriteU24BE(arg0 + 0xE, ((unk_func_80060FF8 *)arg1)->unk_08);
-    func_80060A84(arg0 + 0x11, ((unk_func_80060FF8 *)arg1)->unk_0C);
-    func_80060A84(arg0 + 0x13, ((unk_func_80060FF8 *)arg1)->unk_0E);
-    func_80060A84(arg0 + 0x15, ((unk_func_80060FF8 *)arg1)->unk_10);
-    func_80060A84(arg0 + 0x17, ((unk_func_80060FF8 *)arg1)->unk_12);
-    func_80060A84(arg0 + 0x19, ((unk_func_80060FF8 *)arg1)->unk_14);
-    func_80060A84(arg0 + 0x1B, ((unk_func_80060FF8 *)arg1)->unk_16);
-    memcpy(arg0 + 8, ((unk_func_80060FF8 *)arg1)->unk_02, 4);
-    memcpy(arg0 + 0x1D, ((unk_func_80060FF8 *)arg1)->unk_18, 4);
+void func_800613F8(u8 *arg0, unk_func_80060FF8 *arg1) {
+    arg0[0] = Species_ToInternalIndex(arg1->unk_00);
+    func_80060A84(arg0 + 1, arg1->unk_26);
+    arg0[3] = arg1->unk_1D;
+    arg0[4] = arg1->unk_24;
+    arg0[5] = func_8006397C(arg1->unk_00);
+    arg0[6] = func_800639C0(arg1->unk_00);
+    arg0[7] = arg1->unk_01;
+    func_80060A84(arg0 + 0xC, arg1->unk_06);
+    GbData_WriteU24BE(arg0 + 0xE, arg1->unk_08);
+    func_80060A84(arg0 + 0x11, arg1->unk_0C);
+    func_80060A84(arg0 + 0x13, arg1->unk_0E);
+    func_80060A84(arg0 + 0x15, arg1->unk_10);
+    func_80060A84(arg0 + 0x17, arg1->unk_12);
+    func_80060A84(arg0 + 0x19, arg1->unk_14);
+    func_80060A84(arg0 + 0x1B, arg1->unk_16);
+    memcpy(arg0 + 8, arg1->unk_02, 4);
+    memcpy(arg0 + 0x1D, arg1->unk_18, 4);
 }
 
-void func_800614EC(u8 *arg0, u8 *arg1) {
-    arg0[0] = ((unk_func_80060FF8 *)arg1)->unk_00;
-    arg0[1] = ((unk_func_80060FF8 *)arg1)->unk_01;
-    func_80060A84(arg0 + 6, ((unk_func_80060FF8 *)arg1)->unk_06);
-    GbData_WriteU24BE(arg0 + 8, ((unk_func_80060FF8 *)arg1)->unk_08);
-    func_80060A84(arg0 + 0xB, ((unk_func_80060FF8 *)arg1)->unk_0C);
-    func_80060A84(arg0 + 0xD, ((unk_func_80060FF8 *)arg1)->unk_0E);
-    func_80060A84(arg0 + 0xF, ((unk_func_80060FF8 *)arg1)->unk_10);
-    func_80060A84(arg0 + 0x11, ((unk_func_80060FF8 *)arg1)->unk_12);
-    func_80060A84(arg0 + 0x13, ((unk_func_80060FF8 *)arg1)->unk_14);
-    func_80060A84(arg0 + 0x15, ((unk_func_80060FF8 *)arg1)->unk_16);
-    arg0[0x1B] = ((unk_func_80060FF8 *)arg1)->unk_1C;
-    arg0[0x1C] = ((unk_func_80060FF8 *)arg1)->unk_20;
-    arg0[0x1D] = ((unk_func_80060FF8 *)arg1)->unk_21;
-    arg0[0x1E] = ((unk_func_80060FF8 *)arg1)->unk_22;
-    arg0[0x1F] = ((unk_func_80060FF8 *)arg1)->unk_1D;
-    memcpy(arg0 + 2, ((unk_func_80060FF8 *)arg1)->unk_02, 4);
-    memcpy(arg0 + 0x17, ((unk_func_80060FF8 *)arg1)->unk_18, 4);
+void func_800614EC(u8 *arg0, unk_func_80060FF8 *arg1) {
+    arg0[0] = arg1->unk_00;
+    arg0[1] = arg1->unk_01;
+    func_80060A84(arg0 + 6, arg1->unk_06);
+    GbData_WriteU24BE(arg0 + 8, arg1->unk_08);
+    func_80060A84(arg0 + 0xB, arg1->unk_0C);
+    func_80060A84(arg0 + 0xD, arg1->unk_0E);
+    func_80060A84(arg0 + 0xF, arg1->unk_10);
+    func_80060A84(arg0 + 0x11, arg1->unk_12);
+    func_80060A84(arg0 + 0x13, arg1->unk_14);
+    func_80060A84(arg0 + 0x15, arg1->unk_16);
+    arg0[0x1B] = arg1->unk_1C;
+    arg0[0x1C] = arg1->unk_20;
+    arg0[0x1D] = arg1->unk_21;
+    arg0[0x1E] = arg1->unk_22;
+    arg0[0x1F] = arg1->unk_1D;
+    memcpy(arg0 + 2, arg1->unk_02, 4);
+    memcpy(arg0 + 0x17, arg1->unk_18, 4);
 }
 
 void func_800615D0(void *arg0, void *arg1) {
@@ -371,29 +371,29 @@ void func_800615D0(void *arg0, void *arg1) {
     func_80060EC8((u8 *)arg0 + 0x24, (u8 *)arg1 + 0x34);
 }
 
-void func_8006162C(u8 *arg0, u8 *arg1) {
+void func_8006162C(u8 *arg0, unk_func_80060FF8 *arg1) {
     func_800613F8(arg0, arg1);
-    arg0[0x21] = ((unk_func_80060FF8 *)arg1)->unk_1D;
-    func_80060A84(arg0 + 0x22, ((unk_func_80060FF8 *)arg1)->unk_28);
-    func_80060A84(arg0 + 0x24, ((unk_func_80060FF8 *)arg1)->unk_2A);
-    func_80060A84(arg0 + 0x26, ((unk_func_80060FF8 *)arg1)->unk_2C);
-    func_80060A84(arg0 + 0x28, ((unk_func_80060FF8 *)arg1)->unk_2E);
-    func_80060A84(arg0 + 0x2A, Pokemon_CalculateStat(6, ((unk_func_80060FF8 *)arg1)->unk_00, ((unk_func_80060FF8 *)arg1)->unk_14, ((unk_func_80060FF8 *)arg1)->unk_1D, ((unk_func_80060FF8 *)arg1)->unk_16));
+    arg0[0x21] = arg1->unk_1D;
+    func_80060A84(arg0 + 0x22, arg1->unk_28);
+    func_80060A84(arg0 + 0x24, arg1->unk_2A);
+    func_80060A84(arg0 + 0x26, arg1->unk_2C);
+    func_80060A84(arg0 + 0x28, arg1->unk_2E);
+    func_80060A84(arg0 + 0x2A, Pokemon_CalculateStat(6, arg1->unk_00, arg1->unk_14, arg1->unk_1D, arg1->unk_16));
 }
 
-void func_800616BC(u8 *arg0, u8 *arg1) {
+void func_800616BC(u8 *arg0, unk_func_80060FF8 *arg1) {
     func_800614EC(arg0, arg1);
-    arg0[0x20] = ((unk_func_80060FF8 *)arg1)->unk_24;
-    if (((unk_func_80060FF8 *)arg1)->unk_1E & 1) {
-        ((unk_func_80060FF8 *)arg1)->unk_26 = 0;
+    arg0[0x20] = arg1->unk_24;
+    if (arg1->unk_1E & 1) {
+        arg1->unk_26 = 0;
     }
-    func_80060A84(arg0 + 0x22, ((unk_func_80060FF8 *)arg1)->unk_26);
-    func_80060A84(arg0 + 0x24, ((unk_func_80060FF8 *)arg1)->unk_28);
-    func_80060A84(arg0 + 0x26, ((unk_func_80060FF8 *)arg1)->unk_2A);
-    func_80060A84(arg0 + 0x28, ((unk_func_80060FF8 *)arg1)->unk_2C);
-    func_80060A84(arg0 + 0x2A, ((unk_func_80060FF8 *)arg1)->unk_2E);
-    func_80060A84(arg0 + 0x2C, ((unk_func_80060FF8 *)arg1)->unk_30);
-    func_80060A84(arg0 + 0x2E, ((unk_func_80060FF8 *)arg1)->unk_32);
+    func_80060A84(arg0 + 0x22, arg1->unk_26);
+    func_80060A84(arg0 + 0x24, arg1->unk_28);
+    func_80060A84(arg0 + 0x26, arg1->unk_2A);
+    func_80060A84(arg0 + 0x28, arg1->unk_2C);
+    func_80060A84(arg0 + 0x2A, arg1->unk_2E);
+    func_80060A84(arg0 + 0x2C, arg1->unk_30);
+    func_80060A84(arg0 + 0x2E, arg1->unk_32);
 }
 
 u16 StatExpSqrt(u16 arg0) { u16 i; for (i = 1; i < 255; i++) { if ((i * i) >= arg0) break; } return i; }
@@ -464,14 +464,14 @@ u16 Pokemon_ClampCurrentStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16
 }
 
 extern u16 Pokemon_LevelFromExp(s32, s32);
-void func_800619E8(u8 *arg0) {
-    ((unk_func_80060FF8 *)arg0)->unk_1D = Pokemon_LevelFromExp(((unk_func_80060FF8 *)arg0)->unk_00, (s32)((unk_func_80060FF8 *)arg0)->unk_08);
-    ((unk_func_80060FF8 *)arg0)->unk_28 = Pokemon_CalculateStat(0, (s32)((unk_func_80060FF8 *)arg0)->unk_00, (s32)((unk_func_80060FF8 *)arg0)->unk_0C, ((unk_func_80060FF8 *)arg0)->unk_1D, (s32)((unk_func_80060FF8 *)arg0)->unk_16);
-    ((unk_func_80060FF8 *)arg0)->unk_2A = Pokemon_CalculateStat(1, (s32)((unk_func_80060FF8 *)arg0)->unk_00, (s32)((unk_func_80060FF8 *)arg0)->unk_0E, (s32)((unk_func_80060FF8 *)arg0)->unk_1D, (s32)((unk_func_80060FF8 *)arg0)->unk_16);
-    ((unk_func_80060FF8 *)arg0)->unk_2C = Pokemon_CalculateStat(2, (s32)((unk_func_80060FF8 *)arg0)->unk_00, (s32)((unk_func_80060FF8 *)arg0)->unk_10, (s32)((unk_func_80060FF8 *)arg0)->unk_1D, (s32)((unk_func_80060FF8 *)arg0)->unk_16);
-    ((unk_func_80060FF8 *)arg0)->unk_2E = Pokemon_CalculateStat(3, (s32)((unk_func_80060FF8 *)arg0)->unk_00, (s32)((unk_func_80060FF8 *)arg0)->unk_12, (s32)((unk_func_80060FF8 *)arg0)->unk_1D, (s32)((unk_func_80060FF8 *)arg0)->unk_16);
-    ((unk_func_80060FF8 *)arg0)->unk_30 = Pokemon_CalculateStat(4, (s32)((unk_func_80060FF8 *)arg0)->unk_00, (s32)((unk_func_80060FF8 *)arg0)->unk_14, (s32)((unk_func_80060FF8 *)arg0)->unk_1D, (s32)((unk_func_80060FF8 *)arg0)->unk_16);
-    ((unk_func_80060FF8 *)arg0)->unk_32 = Pokemon_CalculateStat(5, (s32)((unk_func_80060FF8 *)arg0)->unk_00, (s32)((unk_func_80060FF8 *)arg0)->unk_14, (s32)((unk_func_80060FF8 *)arg0)->unk_1D, (s32)((unk_func_80060FF8 *)arg0)->unk_16);
+void func_800619E8(unk_func_80060FF8 *arg0) {
+    arg0->unk_1D = Pokemon_LevelFromExp(arg0->unk_00, (s32)arg0->unk_08);
+    arg0->unk_28 = Pokemon_CalculateStat(0, (s32)arg0->unk_00, (s32)arg0->unk_0C, arg0->unk_1D, (s32)arg0->unk_16);
+    arg0->unk_2A = Pokemon_CalculateStat(1, (s32)arg0->unk_00, (s32)arg0->unk_0E, (s32)arg0->unk_1D, (s32)arg0->unk_16);
+    arg0->unk_2C = Pokemon_CalculateStat(2, (s32)arg0->unk_00, (s32)arg0->unk_10, (s32)arg0->unk_1D, (s32)arg0->unk_16);
+    arg0->unk_2E = Pokemon_CalculateStat(3, (s32)arg0->unk_00, (s32)arg0->unk_12, (s32)arg0->unk_1D, (s32)arg0->unk_16);
+    arg0->unk_30 = Pokemon_CalculateStat(4, (s32)arg0->unk_00, (s32)arg0->unk_14, (s32)arg0->unk_1D, (s32)arg0->unk_16);
+    arg0->unk_32 = Pokemon_CalculateStat(5, (s32)arg0->unk_00, (s32)arg0->unk_14, (s32)arg0->unk_1D, (s32)arg0->unk_16);
 }
 
 u16 Pokemon_StatExpForTarget(s32 stat, s32 species, u16 target, u16 level, u16 dvs) {
@@ -552,12 +552,12 @@ u16 Pokemon_LevelFromExp(s32 species, s32 experience) {
     return i;
 }
 
-void func_80061F44(u8 *arg0) {
+void func_80061F44(unk_func_80060FF8 *arg0) {
     s32 i;
     u8 *p;
 
-    ((unk_func_80060FF8 *)arg0)->unk_26 = ((unk_func_80060FF8 *)arg0)->unk_28;
-    ((unk_func_80060FF8 *)arg0)->unk_24 = 0;
+    arg0->unk_26 = arg0->unk_28;
+    arg0->unk_24 = 0;
     p = arg0;
     i = 0;
     do {
