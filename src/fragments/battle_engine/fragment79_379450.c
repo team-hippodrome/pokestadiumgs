@@ -25,7 +25,6 @@ s32 func_84109BC0(s32 arg0, SceneDirectionalLight *arg1) {
         arg1->color.b = D_841833E0[D_84190208].unk_00[2];
     }
     if (arg0 == 2) {
-        // FAKE: the white test reads the tint through pointer arithmetic on tints; diff score 20 without it.
         if ((D_84190218.tints->r & D_84190218.tints->g & D_84190218.tints->b) == white) {
             arg1->color.r = D_841833E0[D_84190208].unk_00[0];
             arg1->color.g = D_841833E0[D_84190208].unk_00[1];
@@ -58,7 +57,6 @@ s32 func_84109E18(s32 arg0, SceneDirectionalLight *arg1) {
         arg1->color.b = D_841833E0[D_84190208].unk_00[6];
     }
     if (arg0 == 2) {
-        // FAKE: the white test reads the tint through pointer arithmetic on tints; diff score 20 without it.
         if (((D_84190218.tints + 1)->r & (D_84190218.tints + 1)->g & (D_84190218.tints + 1)->b) == white) {
             arg1->color.r = D_841833E0[D_84190208].unk_00[4];
             arg1->color.g = D_841833E0[D_84190208].unk_00[5];
