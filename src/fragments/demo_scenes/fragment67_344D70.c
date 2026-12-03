@@ -201,12 +201,12 @@ void func_829088EC(void) {
 extern s32 func_80040E80(u8 *, void *);
 // D_8291A962, D_8291AB06, D_8291ACAA and D_8291AE4E are D_8291A7C0.records[0..3].active.
 void func_8290894C(void) {
-    s32 k166 = 166;
+    s32 pad; // FAKE: unused slot that moves pool to sp+0x18; diff score 12 without it.
     u8 *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     D_8291B868 = func_80040E80(pool, &D_82912E80);
-    D_8291B86C = WidgetTree_RunMessagePanelSilent((s32)pool, k166);
+    D_8291B86C = WidgetTree_RunMessagePanelSilent((s32)pool, 166);
     MainPool_FinalizeAllocation((s32)pool);
     ModelRenderer_InitDisplayRoots();
     func_82908594();
