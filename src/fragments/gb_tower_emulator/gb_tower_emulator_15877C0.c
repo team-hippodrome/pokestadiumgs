@@ -298,7 +298,44 @@ s32 func_815006BC(GbEmuContext* emu) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815008D8.s")
+// Reads (is_write == 0) or writes (is_write != 0) transferSize bytes of banked cartridge RAM
+// at gbAddress, selecting each 8 KB bank as it goes.
+s32 func_815008D8(GbEmuContext* emu, s32 is_write) {
+    s32 bank_offset;
+    s32 chunk_size;
+    s32 remaining;
+    u8* buffer;
+    s32 var_v0;
+    s32 var_v1;
+    u32 ram_address;
+
+    var_v0 = func_815005D8(emu);
+    var_v1 = var_v0;
+    buffer = emu->transferBuffer;
+    ram_address = emu->gbAddress;
+    remaining = emu->transferSize;
+    while ((var_v0 == 0) && (remaining != 0)) {
+        var_v0 = func_815002BC(emu, ram_address >> 13);
+        var_v1 = var_v0;
+        if (var_v0 == 0) {
+            bank_offset = ram_address & 0x1FFF;
+            if ((u32)(bank_offset + remaining) >= 0x2001U) {
+                chunk_size = 0x2000 - bank_offset;
+            } else {
+                chunk_size = remaining;
+            }
+            var_v0 = osGbpakReadWrite(&emu->pfs, is_write, (bank_offset | 0xA000) & 0xFFFF, buffer, chunk_size);
+            var_v1 = var_v0;
+            buffer += chunk_size;
+            remaining -= chunk_size;
+            ram_address = (ram_address + 0x2000) & ~0x1FFF;
+        }
+    }
+    if (var_v0 == 0) {
+        var_v1 = func_8150019C(emu);
+    }
+    return var_v1;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815009E0.s")
 
