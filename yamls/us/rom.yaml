@@ -2059,7 +2059,7 @@
     - [0x1599D50, .data,   fragments/gb_tower_emulator/gb_tower_emulator_1595740]
     - [0x1599D60, .data,   fragments/gb_tower_emulator/gb_tower_emulator_15957C0]
     - [0x15B39B0, data,    fragments/gb_tower_emulator/gb_tower_emulator_data_15B39B0]
-    - [0x15B5BF0, rodata,  fragments/gb_tower_emulator/gb_tower_emulator_rodata]
+    - [0x15B5BF0, .rodata, fragments/gb_tower_emulator/gb_tower_emulator_15877C0]
     - [0x15B5E80, .rodata, fragments/gb_tower_emulator/gb_tower_emulator_15953C0] # frame-time floats
     - [0x15B5E90, .rodata, fragments/gb_tower_emulator/gb_tower_emulator_15957C0]
     - [0x15B60F0, rodata,  fragments/gb_tower_emulator/gb_tower_emulator_reloc]

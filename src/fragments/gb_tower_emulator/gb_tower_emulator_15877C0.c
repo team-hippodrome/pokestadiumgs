@@ -92,6 +92,7 @@ extern GbEmuContext* D_8152EA30;
 extern u8* D_8152EA48[2]; // access overlay images
 extern u16 D_81510B64[]; // cartridge version colors
 extern u8 D_8152FC7B;
+extern u8 D_8152FC85;
 extern u8 D_81510464[]; // boot logo tiles
 extern u8 D_8152FC89;
 extern s32 D_8152EA60;
