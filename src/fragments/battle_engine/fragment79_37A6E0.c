@@ -1256,17 +1256,16 @@ void func_8410ED98(u8 *arg0, s32 arg1, s32 arg2) {
     f32 vec[3];
     u8 *obj;
     f32 y1;
-    f32 pad_48; // FAKE: unused local; the three pad_* declarations give retail's slots vec 0x54, y1 0x4C, y2 0x40; diff
-                // score 369 without this one.
-    f32 pad_44; // FAKE: unused local; diff score 369 without it.
+    f32 fov = 35.0f;
+    f32 high = 20.0f;
     f32 y2;
     f32 dist;
     s32 index;
-    f32 pad_34; // FAKE: unused local; diff score 377 without it.
+    f32 low = -20.0f;
 
     obj = func_8411E164(arg1);
     D_841911E8 = func_8410B330(arg0);
-    ((unk_D_841911E0 *)D_841911E8)->unk_88 = 35.0f;
+    ((unk_D_841911E0 *)D_841911E8)->unk_88 = fov;
     ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = ((unk_D_841911E0 *)D_841911E8)->unk_88;
     ((unk_D_841911E0 *)D_841911E8)->unk_44 = 0.0f;
     func_8410B8FC(vec, (f32 *)(arg1 + 0x634), *(s16 *)((u8 *)arg1 + 0x20));
@@ -1283,7 +1282,7 @@ void func_8410ED98(u8 *arg0, s32 arg1, s32 arg2) {
         y2 = 0.0f;
     }
     dist = y1 - y2;
-    if (dist <= -20.0f) {
+    if (dist <= low) {
         vec[1] = *(f32 *)((u8 *)arg1 + 0x28) - *(f32 *)((u8 *)arg1 + 0x638);
         if (vec[1] < 10.0f) {
             vec[1] = 10.0f;
@@ -1292,7 +1291,7 @@ void func_8410ED98(u8 *arg0, s32 arg1, s32 arg2) {
         // FAKE: the multiplied height offset is written first; diff score 10 with the sum first.
         vec[1] = *(f32 *)(obj + 0x638) * 0.1f + (*(f32 *)(obj + 0x638) + *(f32 *)(obj + 0x28));
         vec[1] = vec[1] - *(f32 *)(obj + 0x650);
-    } else if (dist >= 20.0f) {
+    } else if (dist >= high) {
         vec[1] = *(f32 *)((u8 *)arg1 + 0x638) * 1.5f + *(f32 *)((u8 *)arg1 + 0x28);
         Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0xB4), vec[0], vec[1], vec[2]);
         vec[1] = (*(f32 *)(obj + 0x28) + *(f32 *)(obj + 0x638)) - *(f32 *)(obj + 0x638) * 0.1f - *(f32 *)(obj + 0x650);
