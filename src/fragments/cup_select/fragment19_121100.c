@@ -1087,7 +1087,7 @@ void func_82302320(s32 arg0, s32 arg1) {
     rows->unk_00 = 0;
     for (arg0 = 0; arg0 < 4; arg0++) {
         if (arg0 == 4) {
-            fl = fl | arg0 * 0;
+            fl = fl | arg0;
         }
     }
     fl |= 3;

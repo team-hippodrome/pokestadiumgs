@@ -64,7 +64,7 @@ void func_888002DC(void) {
 s32 func_8880030C(void)
 {
   u16 flags;
-  s32 result = 0 * 0;
+  s32 result = 0;
   if (((D_80087200->buttonsPressed) & 1) != 0)
   {
     result = 1;
