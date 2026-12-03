@@ -908,11 +908,11 @@ void func_834022F8(void) {
     s32 sx;
     s32 y2;
     s32 count;
-    s32 unused; // FAKE: an unused local; it moves the two hoisted display-list temps to retail's stack slots.
+    s32 k4 = 4;
     s32 tex;
     s32 sy;
 
-    count = 4;
+    count = k4;
     wrap = 0;
     STATE58(0xE)++;
     for (i = 0; i < count; i++) {
