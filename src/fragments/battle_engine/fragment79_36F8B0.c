@@ -65,32 +65,20 @@ void func_84100134(void) {
 // Resets a 0x9C-byte record that func_84100260 has just claimed from the pool at D_8418C950:
 // clears its fields, sets the bytes at 0x83-0x88 and 0x8B-0x8F to 0xFF and the floats at 0x18
 // and 0x1C to 1.0f, and sets byte 0x92, which func_84100094 clears and func_8410009C tests.
+// The statement order matters: IDO starts a new block after 20 loads of arg0, so the copies
+// from 0x4C re-read it, as in the target.
 void func_84100174(u8 *arg0) {
-    s32 value;
-
-    ((unk_36F8B0 *)arg0)->unk_6A.z = 0;
-    ((unk_36F8B0 *)arg0)->unk_4C = 0.0f;
-    // FAKE: the do-while (0) wrapper; diff score 505 without it.
-    do {
-        // FAKE: the first two statements share a line; diff score 390 without it.
-        value = ((unk_36F8B0 *)arg0)->unk_6A.z; ((unk_36F8B0 *)arg0)->unk_48 = ((unk_36F8B0 *)arg0)->unk_4C;
-        ((unk_36F8B0 *)arg0)->unk_44 = ((unk_36F8B0 *)arg0)->unk_4C;
-        ((unk_36F8B0 *)arg0)->unk_74 = 0;
-        ((unk_36F8B0 *)arg0)->unk_6A.y = value;
-        ((unk_36F8B0 *)arg0)->unk_6A.x = value;
-        value = ((unk_36F8B0 *)arg0)->unk_74;
-        arg0[0x92] = 1;
-        arg0[0x95] = 0;
-        *(u32 *)(arg0 + 0x8) = 0;
-        *(u32 *)(arg0 + 0xC) = 0;
-        *(u32 *)(arg0 + 0x0) = 0;
-        *(u32 *)(arg0 + 0x4) = 0;
-        ((unk_36F8B0 *)arg0)->unk_14 = 0;
-        ((unk_36F8B0 *)arg0)->unk_60 = 0;
-        ((unk_36F8B0 *)arg0)->unk_66 = 0;
-        arg0[0x7F] = 0;
-        arg0[0x80] = 0;
-    } while (0);
+    arg0[0x92] = 1;
+    arg0[0x95] = 0;
+    *(u32 *)(arg0 + 0x8) = 0;
+    *(u32 *)(arg0 + 0xC) = 0;
+    *(u32 *)(arg0 + 0x0) = 0;
+    *(u32 *)(arg0 + 0x4) = 0;
+    ((unk_36F8B0 *)arg0)->unk_14 = 0;
+    ((unk_36F8B0 *)arg0)->unk_60 = 0;
+    ((unk_36F8B0 *)arg0)->unk_66 = 0;
+    arg0[0x7F] = 0;
+    arg0[0x80] = 0;
     arg0[0x81] = 0;
     arg0[0x82] = 0;
     arg0[0x83] = 0xFF;
@@ -98,6 +86,12 @@ void func_84100174(u8 *arg0) {
     arg0[0x86] = 0xFF;
     arg0[0x85] = 0xFF;
     arg0[0x84] = 0xFF;
+    ((unk_36F8B0 *)arg0)->unk_6A.z = 0;
+    ((unk_36F8B0 *)arg0)->unk_4C = 0.0f;
+    ((unk_36F8B0 *)arg0)->unk_74 = 0;
+    ((unk_36F8B0 *)arg0)->unk_44 = ((unk_36F8B0 *)arg0)->unk_48 = ((unk_36F8B0 *)arg0)->unk_4C;
+    ((unk_36F8B0 *)arg0)->unk_6A.x = ((unk_36F8B0 *)arg0)->unk_6A.y = ((unk_36F8B0 *)arg0)->unk_6A.z;
+    ((unk_36F8B0 *)arg0)->unk_70 = ((unk_36F8B0 *)arg0)->unk_72 = ((unk_36F8B0 *)arg0)->unk_74;
     arg0[0x8E] = 0xFF;
     arg0[0x8D] = 0xFF;
     arg0[0x8C] = 0xFF;
@@ -119,8 +113,6 @@ void func_84100174(u8 *arg0) {
     ((unk_36F8B0 *)arg0)->unk_54 = 0.0f;
     ((unk_36F8B0 *)arg0)->unk_50 = 0.0f;
     ((unk_36F8B0 *)arg0)->unk_5C = 0.0f;
-    ((unk_36F8B0 *)arg0)->unk_72 = value;
-    ((unk_36F8B0 *)arg0)->unk_70 = value;
     ((unk_36F8B0 *)arg0)->unk_18 = 1.0f;
     ((unk_36F8B0 *)arg0)->unk_1C = 1.0f;
 }
