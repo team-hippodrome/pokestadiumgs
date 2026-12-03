@@ -3,6 +3,11 @@
 
 extern u8 D_81530D18[32];
 extern u8 D_81530D38[32];
+extern u8 D_815109A6[]; // last of the seven supported cartridge titles, 11 bytes each
+extern u8 D_815109B4[];
+extern u8 D_815109B8[];
+extern u8 D_815109C8[];
+extern u8 D_815109D4[];
 extern u8* D_8153108C; // UI graphics
 extern u16 D_815109E4[16]; // text palettes 0-11
 extern u16 D_81510A04[16];
@@ -362,9 +367,45 @@ s32 func_815008D8(GbEmuContext* emu, s32 is_write) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500B4C.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500DD8.s")
+// Matches an 11-byte cartridge title against the seven supported games. Returns 1-7, or 0.
+s32 func_81500DD8(u8* title) {
+    u8* entry = D_815109A6;
+    s32 i;
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500E44.s")
+    for (i = 7; i != 0; i--) {
+        if (bcmp(entry, title, 11) == 0) {
+            return i;
+        }
+        entry -= 11;
+    }
+    return i;
+}
+
+// Patches three ROM banks of early Japanese cartridge revisions (version 0-1) as they are
+// loaded.
+void func_81500E44(GbEmuContext* emu, s32 bank, u8* data) {
+    if (emu->cartridgeId.country_code != 0) {
+        return;
+    }
+    if ((emu->unk_5D45 != 5) && (emu->unk_5D45 != 6)) {
+        return;
+    }
+    if (emu->cartridgeId.version >= 2) {
+        return;
+    }
+    if ((emu->cartridgeId.version == 0) && (bank == 0x23)) {
+        bcopy(D_815109B4, data + 0x1032, 3);
+        bcopy(D_815109B8, data + 0x3FF0, 15);
+    }
+    if ((emu->cartridgeId.version < 2) && (bank == 0xA)) {
+        bcopy(D_815109B4, data + 0x270B, 3);
+        bcopy(D_815109C8, data + 0x3FF0, 9);
+    }
+    if ((emu->cartridgeId.version < 2) && (bank == 0xD)) {
+        bcopy(D_815109B4, data + 0x51A, 3);
+        bcopy(D_815109D4, data + 0x3FF0, 15);
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500F7C.s")
 

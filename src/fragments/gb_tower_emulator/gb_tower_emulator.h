@@ -21,7 +21,8 @@ typedef struct GbEmuContext {
     /* 0x5D22 */ u16 pakRomBank; // MBC ROM bank last written through the Transfer Pak
     /* 0x5D24 */ u8 unk_5D24[0x20];
     /* 0x5D44 */ u8 probeValid; // set once the probe block has been written and verified
-    /* 0x5D45 */ u8 unk_5D45[0x6];
+    /* 0x5D45 */ u8 unk_5D45;
+    /* 0x5D46 */ u8 unk_5D46[0x5];
     /* 0x5D4B */ u8 status;
     /* 0x5D4C */ u8 unk_5D4C[0x2];
     /* 0x5D4E */ u8 pakRamBank; // MBC RAM bank last written through the Transfer Pak
