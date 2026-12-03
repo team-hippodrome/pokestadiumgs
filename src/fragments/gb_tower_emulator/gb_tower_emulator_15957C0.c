@@ -91,6 +91,15 @@ u32 D_815126AC[9] = {
 };
 
 // Still owned by the fragment's asm data and bss segments.
+// Sound-register writes not yet rendered: 2 = channel triggered (reads as on), 1 = switched off.
+typedef struct GbApuStatusOverride {
+    /* 0x00 */ u8 square1;
+    /* 0x01 */ u8 square2;
+    /* 0x02 */ u8 wave;
+    /* 0x03 */ u8 noise;
+} GbApuStatusOverride; // size = 0x4
+
+extern s32 D_815310C4; // output samples per frame (48000 / frame rate)
 extern s32 D_815310C8; // write-timestamp span of one output buffer
 extern u8* D_815310CC; // noise waveforms, 16 KB per (shift, width)
 extern GbApuChannelState D_815310D0; // square 1
@@ -98,7 +107,13 @@ extern GbApuChannelState D_81531120; // square 2
 extern GbApuChannelState D_81531170; // wave
 extern GbApuChannelState D_815311C0; // noise
 extern u8 D_81533790[]; // wave RAM samples, one 4-bit sample per byte
-extern s32 D_815337D0; // offset of the selected noise waveform in D_815310CC
+extern s32 D_815337D0;
+extern GbApuStatusOverride D_815337E0;
+extern OSMesgQueue D_815337E8; // queued register writes, (reg << 24) | (value << 16) | time
+extern OSMesg D_81533800[];
+extern u16 D_815125E6;
+
+void func_8150ED68(u16 reg, u8 value); // offset of the selected noise waveform in D_815310CC
 
 void func_8150E020(void) {
 }
@@ -7136,23 +7151,142 @@ u32 D_8152C200 = 0;
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150F55C.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150F93C.s")
+void func_8150F93C(u16 address, u8 value, u16 time) {
+    s32 reg;
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150FAB0.s")
+    reg = address + 0xFFFF0100;
+    osSendMesg(&D_815337E8, (OSMesg)((reg << 0x18) | (value << 0x10) | time), 0);
+    D_81512634 = (s32)time;
+    switch (reg) {
+        case 20:
+            if (value & 0x80) {
+                D_815337E0.square1 = 2;
+                return;
+            }
+        default:
+            return;
+        case 25:
+            if (value & 0x80) {
+                D_815337E0.square2 = 2;
+                return;
+            }
+            break;
+        case 30:
+            if (value & 0x80) {
+                D_815337E0.wave = 2;
+                return;
+            }
+            break;
+        case 35:
+            if (value & 0x80) {
+                D_815337E0.noise = 2;
+                return;
+            }
+            break;
+        case 38:
+            if (!(value & 1)) {
+                D_815337E0.square1 = 1;
+            }
+            if (!(value & 2)) {
+                D_815337E0.square2 = 1;
+            }
+            if (!(value & 4)) {
+                D_815337E0.wave = 1;
+            }
+            if (!(value & 8)) {
+                D_815337E0.noise = 1;
+            }
+            if (!(value & 0x80)) {
+                D_815337E0.square1 = 1;
+                D_815337E0.square2 = 1;
+                D_815337E0.wave = 1;
+                D_815337E0.noise = 1;
+            }
+            break;
+    }
+}
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150FB5C.s")
+void func_8150FAB0(void) {
+    s32 pad[6];
+    s32 i;
+    OSMesgQueue sp24;
+    OSMesg sp20;
+
+    osCreateMesgQueue(&sp24, &sp20, 1);
+    osCreateMesgQueue(&D_815337E8, D_81533800, 2400);
+    for (i = 0x50; i > 0xF; i--) {
+        func_8150ED68(i, 0);
+    }
+    D_815310D0.outputAmplitude = 0;
+    D_81531120.outputAmplitude = 0;
+    D_81531170.outputAmplitude = 0;
+    D_815311C0.outputAmplitude = 0;
+    D_815310D0.phase.fixed = 0;
+    D_81531120.phase.fixed = 0;
+    D_81531170.phase.fixed = 0;
+    D_815311C0.phase.fixed = 0;
+}
+
+void func_8150FB5C(u8* noise_table) {
+    D_815310CC = noise_table;
+    if (osTvType == OS_TV_PAL) {
+        D_81512620 = 50;
+        D_81512624 = 0x524B;
+    } else {
+        D_81512620 = 60;
+        D_81512624 = 17784;
+    }
+    D_815310C4 = 48000 / D_81512620;
+    D_815310C8 = D_81512624;
+    func_8150FAB0();
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150FC18.s")
 
 void func_8150FD60(void) {
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150FD68.s")
+u8 func_8150FD68(u16 address) {
+    u8 square2_on;
+    u8 wave_on;
+    u8 noise_on;
+    u8 square1_on;
+    u8 temp;
+    if ((address & 0xFFFF) == 0xFF26) {
+        if (D_815337E0.square1 != 0) {
+            square1_on = (D_815337E0.square1 - 1) & 0xFF;
+        } else {
+            square1_on = D_815310D0.enabled;
+        }
+        if (D_815337E0.square2 != 0) {
+            square2_on = (D_815337E0.square2 - 1) & 0xFF;
+        } else {
+            square2_on = D_81531120.enabled;
+        }
+        if (D_815337E0.wave != 0) {
+            wave_on = (D_815337E0.wave - 1) & 0xFF;
+        } else {
+            wave_on = D_81531170.enabled;
+        }
+        if (D_815337E0.noise != 0) {
+            noise_on = (D_815337E0.noise - 1) & 0xFF;
+        } else {
+            noise_on = D_815311C0.enabled;
+        }
+        temp = ((((u32)D_815125E6 >> 0xF) << 7) | (noise_on * 8) | (wave_on * 4) | (square2_on * 2) | square1_on);
+        return temp;
+    }
+    return ((u8*)&D_815125C0)[(address & 0xFFFF) - 0xFF00];
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150FE44.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_81510128.s")
+void func_81510128(s32 enabled) {
+    D_815126DC = enabled;
+}
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_81510134.s")
+void func_81510134(s32 id) {
+    D_815126E0[0] = id;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_81510140.s")
