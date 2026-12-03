@@ -28,20 +28,17 @@
 static Fragment22PreviewState sPreviewState;
 
 void func_82700020(void *arg0) {
-    // FAKE: indexing through a constant-propagated zero keeps every field store
-    // at sPreviewState+offset; a plain member access makes uopt build a base
-    // register for the struct.
-    s32 i = 0;
+    Fragment22PreviewState *state = &sPreviewState;
 
     func_8003F018((s32)&D_82703360);
-    (&sPreviewState)[i].unk_04 = 0;
-    (&sPreviewState)[i].unk_06 = 0;
-    (&sPreviewState)[i].data = arg0;
-    (&sPreviewState)[i].unk_08 = (func_80001FF0() * 30) / 2;
-    (&sPreviewState)[i].unk_0A = 0;
-    (&sPreviewState)[i].unk_0E = 320;
-    (&sPreviewState)[i].unk_10 = 240;
-    func_8003F114((u8 *)&D_82703360, 0, -1, (&sPreviewState)[i].data);
+    state->unk_04 = 0;
+    state->unk_06 = 0;
+    state->data = arg0;
+    state->unk_08 = (func_80001FF0() * 30) / 2;
+    state->unk_0A = 0;
+    state->unk_0E = 320;
+    state->unk_10 = 240;
+    func_8003F114((u8 *)&D_82703360, 0, -1, state->data);
 }
 
 /* mkdraft:func_827000B8 begin */

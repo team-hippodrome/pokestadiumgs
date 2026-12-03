@@ -245,6 +245,30 @@ extern void func_88002640(u8 *, u8 **);
 extern void func_880002F4(u8 *, s16);
 
 
+// One 0xA960-byte state record at &D_8850D6D8 (see func_88500CF0): a row is a count
+// word followed by thirty 0x58-byte entries.
+typedef struct TradeRow34 {
+    u8 count;
+    u8 pad01[3];
+    u8 items[30][0x58];
+    u8 padA54[0x20];
+} TradeRow34;
+
+typedef struct TradeState34 {
+    u8 pad0000[0xC88];
+    s8 itemIndex;
+    s8 rowIndex;
+    u8 pad0C8A[2];
+    TradeRow34 rows[1];
+} TradeState34;
+
+// View of *D_8850D6D0 used for the selection list: byte 0x30 indexes the s8 ids from 0x31.
+typedef struct TradeCursor34 {
+    u8 pad[0x30];
+    s8 index;
+    s8 ids[1];
+} TradeCursor34;
+
 void func_88501570(void) {
     s8 old30;
     s16 old56;
@@ -298,12 +322,8 @@ void func_88501570(void) {
                 func_88500E80();
             } else if ((*((u16 *) ((u8 *)D_80087200 + 8))) & 0x8000) {
                 *((s8 *) (state + 0xC88)) = ((*((s16 *) (D_8850D6D0 + 0xE))) * 6) + (*((s16 *) (D_8850D6D0 + 0xC)));
-                // FAKE: comma expression ((0, 0x31)) in place of the addend 0x31 (diff score 10
-                // without it).
-                *((s8 *) (state + 0xC89)) = *((s8 *) ((D_8850D6D0 + (*((s8 *) (D_8850D6D0 + 0x30)))) + ((0, 0x31))));
-                // FAKE: comma expression ((0, 0xC8C)) in place of the addend 0xC8C (diff score 10
-                // without it).
-                if ((*((s8 *) (state + 0xC88))) >= ((s32) (*((u8 *) ((state + ((*((s8 *) (state + 0xC89))) * 0xA74)) + ((0, 0xC8C))))))) {
+                *((s8 *) (state + 0xC89)) = ((TradeCursor34 *) D_8850D6D0)->ids[*((s8 *) (D_8850D6D0 + 0x30))];
+                if ((*((s8 *) (state + 0xC88))) >= ((TradeState34 *) state)->rows[((TradeState34 *) state)->rowIndex].count) {
                     func_800226C0(5, &D_80087200, &D_8850D6D0, state);
                 } else {
                     next = -1;
@@ -365,9 +385,7 @@ void func_88501570(void) {
                         if ((!D_8850E361) && (!D_8850E361)) {
                         }
                         if ((*((s16 *) (D_8850D6D0 + 0x44))) == 0x20) {
-                            // FAKE: comma expression ((0, 0x31)) in place of the addend 0x31 (diff
-                            // score 10 without it).
-                            func_88500D60(*((s8 *) ((D_8850D6D0 + (*((s8 *) (D_8850D6D0 + 0x30)))) + ((0, 0x31)))));
+                            func_88500D60(((TradeCursor34 *) D_8850D6D0)->ids[*((s8 *) (D_8850D6D0 + 0x30))]);
                         }
                     } else {
                         func_88500D60(func_88500E4C());
