@@ -520,15 +520,10 @@ SECTIONS
     {
         build/src/fragments/credits/fragment66_code.o(.bss)
     }
-    /* Real command queue: explicit all-zero C data, loader cleared. */
-    .audio_queue_prefix_bss 0x800D1A90 (NOLOAD) : SUBALIGN(8)
-    {
-        build/src/290C0.o(.data)
-    }
-    /* Queued event state, the twenty-four recent sound IDs (shifted by
-     * func_800289B0), two active slots, following bytes, and all remaining
-     * audio objects. */
-    .audio_remaining_bss 0x800D1AB8 (NOLOAD) : SUBALIGN(8)
+    /* The command queue, the queued event state, the twenty-four recent
+     * sound IDs (shifted by func_800289B0), two active slots, following
+     * bytes, and all remaining audio objects. */
+    .audio_remaining_bss 0x800D1A90 (NOLOAD) : SUBALIGN(8)
     {
         build/src/290C0.o(.bss)
     }
@@ -630,9 +625,7 @@ ASSERT(SIZEOF(.fragment44_row_job_bss) == 16,
 
 ASSERT(audio_storage_RAM_START == 0x800D1A90 && audio_storage_RAM_END == 0x800D2630,
        "audio RAM reservation endpoints moved");
-ASSERT(SIZEOF(.audio_queue_prefix_bss) == 48,
-       "audio command queue must retain its native aligned input footprint");
-ASSERT(SIZEOF(.audio_remaining_bss) == 2944,
+ASSERT(SIZEOF(.audio_remaining_bss) == 2976,
        "audio input BSS footprint changed");
 ASSERT(gAudioCommandQueue == 0x800D1A90 && gAudioQueuedState == 0x800D1AB8,
        "audio queue prefix moved");
