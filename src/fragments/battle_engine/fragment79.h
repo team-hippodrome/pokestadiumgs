@@ -1739,7 +1739,7 @@ u8 func_8414A2AC(void);
 u8 func_8414A2B8(void);
 u8 func_8414A2C4(void);
 u8 func_8414A2D0(void);
-void func_8414A2F0(u8 arg0, volatile u8 arg1);
+void func_8414A2F0(u8 arg0, u8 arg1);
 void func_8414A3E8(void);
 void func_8414B73C(void);
 s32 func_8414B7BC(u8 side);
