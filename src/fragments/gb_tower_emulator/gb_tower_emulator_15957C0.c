@@ -525,9 +525,16 @@ u16 func_8150EAF4(void) {
 
 u8 D_815126D4[0x8] = { 0 };
 s32 D_815126DC = 0;
-s32 D_815126E0[2] = { 0, 0 };
-s32 D_815126E8[2] = { 0, 0 };
-s32 D_815126F0[2] = { 0, 0 };
+// A playing menu sound: id (index into D_8152C1B8 / D_8152C1DC) and read position.
+typedef struct GbAudioStream {
+    /* 0x0 */ s32 id;
+    /* 0x4 */ s32 pos;
+} GbAudioStream; // size = 0x8
+
+// Pending, current and previous menu sound; the previous one keeps playing under the new one.
+GbAudioStream D_815126E0 = { 0, 0 };
+GbAudioStream D_815126E8 = { 0, 0 };
+GbAudioStream D_815126F0 = { 0, 0 };
 
 // Menu sounds: signed 8-bit mono PCM played by the menu-sound mixer (same sounds and order as
 // Stadium 1's sGbMenuSound* tables). D_8152C1B8 / D_8152C1DC are the per-id data pointer and length.
@@ -7145,7 +7152,6 @@ s32 D_8152C1DC[9] = {
     0x8, 0x8, 0x6B40, 0x5AF0, 0x28D0, 0x1AE0, 0x4190, 0x3260, 0x1CE0,
 };
 
-u32 D_8152C200 = 0;
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150ED68.s")
 
@@ -7286,7 +7292,69 @@ void func_81510128(s32 enabled) {
 }
 
 void func_81510134(s32 id) {
-    D_815126E0[0] = id;
+    D_815126E0.id = id;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_81510140.s")
+typedef struct GbStereoSample {
+    /* 0x0 */ s16 left;
+    /* 0x2 */ s16 right;
+} GbStereoSample; // size = 0x4
+
+void func_81510140(s32 sample_count, s16* out) {
+    static u32 D_8152C200 = 0;
+
+    s32 i;
+    s8* main_data;
+    s8* alt_data;
+    s32 a;
+    s32 b;
+    s32 main_end;
+    s32 alt_end;
+
+    main_data = NULL;
+    alt_data = NULL;
+    if (D_815126E0.id != 0) {
+        D_815126F0 = D_815126E8;
+        D_815126E8 = D_815126E0;
+        D_815126E8.pos = 0;
+        D_815126E0.id = 0;
+        D_8152C200 = 0x400;
+    }
+    if (D_815126E8.id != 0) {
+        main_data = ((s8**)D_8152C1B8)[D_815126E8.id];
+        main_end = D_8152C1DC[D_815126E8.id];
+    }
+    i = D_815126F0.id;
+    if (i != 0) {
+        alt_data = ((s8**)D_8152C1B8)[i];
+        alt_end = D_8152C1DC[i];
+    }
+
+    for (i = 0; i < sample_count; i++) {
+        if (main_data != NULL) {
+            if (main_end == D_815126E8.pos) {
+                D_815126E8.id = 0;
+                main_data = NULL;
+                a = 0;
+            } else {
+                a = main_data[D_815126E8.pos++];
+            }
+        } else {
+            a = 0;
+        }
+        if (alt_data != NULL) {
+            if (alt_end == D_815126F0.pos) {
+                D_815126F0.id = 0;
+                alt_data = NULL;
+                b = 0;
+            } else {
+                b = alt_data[D_815126F0.pos++];
+                b = (s32)(b * D_8152C200) / 1024;
+            }
+        } else {
+            b = 0;
+        }
+        ((GbStereoSample*)out)[i].left = (a + b) << 6;
+        ((GbStereoSample*)out)[i].right = (a - b) << 6;
+    }
+}
