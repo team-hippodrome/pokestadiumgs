@@ -673,7 +673,11 @@ extern s32 func_84156800(s32, s32);
 
 
 void func_8414C4AC(void) {
-    s32 pad[5]; // FAKE: fixes the 0x50 frame, which makes side spill to 0x38(sp); score 30 without it.
+    s32 num_entries;
+    s32 entry_size;
+    s32 no_index;
+    s32 lowest_score;
+    s32 moves_per_slot;
     s32 side;
     s32 side_offset;
     s32 party_slot;
@@ -690,10 +694,15 @@ void func_8414C4AC(void) {
     u8 flag;
     u8 *command;
     s32 roll;
-    best_value = 0x80000000;
-    best_value_flag10 = 0x80000000;
-    best_index = -1;
-    best_index_flag10 = -1;
+    num_entries = 24;
+    entry_size = 0xA8;
+    no_index = -1;
+    lowest_score = 0x80000000;
+    moves_per_slot = 4;
+    best_value = lowest_score;
+    best_value_flag10 = lowest_score;
+    best_index = no_index;
+    best_index_flag10 = no_index;
     side = func_84154B24();
     entry = D_8419D7C0;
     i = 0;
@@ -707,7 +716,7 @@ void func_8414C4AC(void) {
                 if (best_value_flag10 != (*((s32 *) (((u8 *) entry) + 0x24)))) {
                     goto skip_entry_flag10;
                 }
-                if (best_index_flag10 == (-1)) {
+                if (best_index_flag10 == no_index) {
                     goto accept_entry_flag10;
                 }
                 if (!(func_8003570C() & 1)) {
@@ -726,7 +735,7 @@ void func_8414C4AC(void) {
                 if (best_value != (*((s32 *) (((u8 *) entry) + 0x24)))) {
                     goto skip_entry;
                 }
-                if (best_index == (-1)) {
+                if (best_index == no_index) {
                     goto accept_entry;
                 }
                 if (!(func_8003570C() & 1)) {
@@ -741,21 +750,21 @@ void func_8414C4AC(void) {
             }
         }
         i += 1;
-        entry += 0xA8;
-        if (i < 24) { continue; }
+        entry += entry_size;
+        if (i < num_entries) { continue; }
         break;
     }
-    if ((best_index == (-1)) && (best_index_flag10 != (-1))) {
+    if ((best_index == no_index) && (best_index_flag10 != no_index)) {
         best_index = best_index_flag10;
     }
     side_offset = side * 4;
     record_ptr = (u8 **) (((u8 *) D_841951F8) + side_offset);
     record = *record_ptr;
-    party_slot = best_index / 4;
+    party_slot = best_index / moves_per_slot;
     if (party_slot == (*((u8 *) (((u8 *) record) + 0xA)))) {
         if (func_8414A3C0(side, 0x400U) != 0) {
-            base_index = (*((u8 *) (((u8 *) (*record_ptr)) + 0xA))) * 4;
-            if (((*((u8 *) (((u8 *) D_8419D7C0) + (base_index * 0xA8)))) & 1) && (func_84156774(side, 1) == 0)) {
+            base_index = (*((u8 *) (((u8 *) (*record_ptr)) + 0xA))) * moves_per_slot;
+            if (((*((u8 *) (((u8 *) D_8419D7C0) + (base_index * entry_size)))) & 1) && (func_84156774(side, 1) == 0)) {
                 best_index = base_index;
                 func_84156730(side, 1);
             }
@@ -767,7 +776,7 @@ void func_8414C4AC(void) {
             }
             best_index = func_8414C3BC();
         }
-        move_slot = best_index % 4;
+        move_slot = best_index % moves_per_slot;
         func_84156800((s32) func_80062CE0(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) D_84195208) + side_offset))) + move_slot)) + 5))), 0);
         roll = func_8003570C();
         command = D_84195248 + (side * 0x18);
@@ -776,7 +785,7 @@ void func_8414C4AC(void) {
         return;
     }
     func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
-    func_84156800((s32) func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % 4) + 0x1A]))[0]), 0);
+    func_84156800((s32) func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
     roll = func_8003570C();
     command = D_84195248 + (side * 0x18);
     *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x50);
