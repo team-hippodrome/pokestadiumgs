@@ -177,14 +177,8 @@ s32 func_88216D98(s8 arg0, s8 arg1) {
             i = 0;
             x = 168;
             width = ((u8 *)D_88234740) + 5 + arg0 * 7;
-            // FAKE: guarded do-while; diff score 60 as a multi-line while (i + 2 < arg1) loop.
-            if (i + 2 < arg1) {
-                do {
-                    i++;
-                    x += *width;
-                    width++;
-                } while (i + 2 < arg1);
-            }
+            // One source line: as1 orders the loop's sltu after the sll by .loc line.
+            while (i + 2 < arg1) { i++; x += *width++; }
             break;
     }
     return x;
