@@ -186,9 +186,9 @@ typedef struct AudioCmd {
     } data;
 } AudioCmd; // size = 0x8
 
-// The audio context (Ocarina of Time / Majora's Mask gAudioContext). Only the fields the
-// C functions in this file use are named; the rest of the file still reads it as the raw
-// byte array D_8011BE90. linker_scripts/us/aliases.ld defines gAudioContext there.
+// The audio context (Ocarina of Time / Majora's Mask gAudioContext), shared by every audio
+// source file. Names follow Majora's Mask where the layout matches; unknown ranges are unk_/pad_.
+// linker_scripts/us/aliases.ld defines gAudioContext at 0x8011BE90.
 // Initialized by func_80016500; queue and I/O request begin at 0x24 and 0x40.
 typedef struct BackgroundCopyRequest {
     s8 active, delay, copy_type; u8 unknown_03;
@@ -346,7 +346,9 @@ typedef struct AudioContext {
     /* 0x2D0C */ s32 audioRandom;
     /* 0x2D10 */ s32 unk_2D10;
     /* 0x2D14 */ u32 resetTimer;
-    /* 0x2D18 */ void *unk_2D18[5];
+    /* 0x2D18 */ void *unk_2D18[4];
+    /* 0x2D28 */ u8 unk_2D28;
+    /* 0x2D29 */ u8 pad_2D29[3];
     /* 0x2D2C */ s32 unk_2D2C;
     /* 0x2D30 */ s32 unk_2D30;
     /* 0x2D34 */ s32 unk_2D34;

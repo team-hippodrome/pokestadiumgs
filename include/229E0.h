@@ -301,7 +301,6 @@ extern void Audio_PlayDefaultSound(u16);
 
 void func_80028014(void) ;
 
-extern u8 D_8011BE90;
 extern u16 D_800D2B44;
 extern s16 D_800D2BA8;
 extern u8 D_800D2B78;
