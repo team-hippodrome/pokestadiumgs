@@ -754,7 +754,6 @@ SECTIONS
         build/src/4420.o(.bss);
         build/src/57C0.o(.bss);
         build/src/62E0.o(.bss);
-        build/asm/us/data/unk_bss.bss.o(.bss);
         build/asm/us/data/unk_bss2.bss.o(.bss);
         build/src/6670.o(.bss);
         build/asm/us/data/unk_bss2b.bss.o(.bss);
