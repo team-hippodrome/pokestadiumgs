@@ -51,13 +51,8 @@ s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2) {
 }
 
 void func_841203B4(f32 *arg0, f32 arg1, f32 arg2) {
-    f32 temp_fv0;
-    f64 temp_fv1;
-
-    temp_fv0 = *arg0;
-    *arg0 = ((arg1 - temp_fv0) * arg2) + temp_fv0;
-    temp_fv1 = (f64)*(volatile f32 *)arg0;
-    if ((temp_fv1 < D_84189C30) && (D_84189C38 < temp_fv1)) {
+    *arg0 = *arg0 + (arg1 - *arg0) * arg2;
+    if (*arg0 < D_84189C30 && *arg0 > D_84189C38) {
         *arg0 = 0.0f;
     }
 }
@@ -118,9 +113,13 @@ void func_841204BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     Vec3f_AddInPlace((f32 *)&((unk_func_841204BC *)arg0)->unk_024, (f32 *)&sp3C);
 }
 
-void func_8412060C(arg0)
-void *arg0;
-{ s32 i; s32 mask; u8 *ptr; i = 0; mask = -2; ptr = (u8 *)arg0; do { ptr[0x2D9] &= mask; i++; ptr += 0x170; } while (i != 2); }
+void func_8412060C(u8 *arg0) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        arg0[i * 0x170 + 0x2D9] &= ~1;
+    }
+}
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EFE4(s32);
@@ -138,7 +137,7 @@ void func_841206D0(void *arg0)
 {
   *((u8 *) (((u8 *) arg0) + 2)) = (u8) ((*((u8 *) (((u8 *) arg0) + 2))) & 0xFFFD);
   *(((u8 *) arg0) + 0x61F) = 0xFF;
-  func_8412060C();
+  func_8412060C(arg0);
 }
 
 extern s32 func_8411E1F8(s32);
