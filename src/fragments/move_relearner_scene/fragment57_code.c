@@ -527,8 +527,8 @@ s32 func_833015C8(s32 arg0, u8 *arg1) {
             mode_flag = 0;
         }
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
-        *(s16 *)(dst + 0x1C) = (*(s16 *)((u8 *)&D_8330A2B0 + 0xF4) + angleX) + 0x2000;
-        *(s16 *)(dst + 0x1E) = angleY - ((*(s16 *)((u8 *)&D_8330A2B0 + 0xF6) + 0x2000) * mode_flag);
+        *(s16 *)(dst + 0x1C) = (*(s16 *)((u8 *)&D_8330A2B0 + 0xF4) + angleX) + DEG_TO_BINANG(45);
+        *(s16 *)(dst + 0x1E) = angleY - ((*(s16 *)((u8 *)&D_8330A2B0 + 0xF6) + DEG_TO_BINANG(45)) * mode_flag);
     }
     return 0;
 }
@@ -575,8 +575,8 @@ s32 func_8330173C(s32 arg0, u8 *arg1) {
             mode_flag = 0;
         }
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
-        *(s16 *)(dst + 0x1C) = -0x2000 - (u32)(*(s16 *)((u8 *)&D_8330A2B0 + 0x108) + angleX);
-        *(s16 *)(dst + 0x1E) = (*(s16 *)((u8 *)&D_8330A2B0 + 0x10A) + 0x6000) * mode_flag + angleY;
+        *(s16 *)(dst + 0x1C) = -DEG_TO_BINANG(45) - (u32)(*(s16 *)((u8 *)&D_8330A2B0 + 0x108) + angleX);
+        *(s16 *)(dst + 0x1E) = (*(s16 *)((u8 *)&D_8330A2B0 + 0x10A) + DEG_TO_BINANG(135)) * mode_flag + angleY;
     }
     return 0;
 }

@@ -153,7 +153,7 @@ void func_88307294(void) {
     gDPSetPrimColor(D_800D0510++, 0, 0, 255, 255, 255, 255);
     gDPSetEnvColor(D_800D0510++, 0x9B, 0x9B, 0, 0xFF);
     func_8004D1FC(D_88308EA4);
-    for (i = 0; i != 4; angle -= 0x4000, i++) {
+    for (i = 0; i != 4; angle -= DEG_TO_BINANG(90), i++) {
         index = (u16) angle >> 4;
         texture = (u16 *) D_88308EA4;
         GfxRect_DrawTextured(

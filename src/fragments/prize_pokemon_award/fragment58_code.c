@@ -213,7 +213,7 @@ s32 func_83400A64(s32 arg0, u8 *arg1) {
         }
         dst[0x1B] = D_83404188.colorA[3];
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
-        *(s16 *)(dst + 0x1C) = angleX + 0x2000;
+        *(s16 *)(dst + 0x1C) = angleX + DEG_TO_BINANG(45);
         *(s16 *)(dst + 0x1E) = angleY;
     }
     return 0;
@@ -234,7 +234,7 @@ s32 func_83400AFC(s32 arg0, u8 *arg1) {
         }
         dst[0x1B] = D_83404188.colorB[3];
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &distance, &angleX, &angleY);
-        *(s16 *)(dst + 0x1C) = -0x2000 - angleX;
+        *(s16 *)(dst + 0x1C) = -DEG_TO_BINANG(45) - angleX;
         *(s16 *)(dst + 0x1E) = angleY;
     }
     return 0;

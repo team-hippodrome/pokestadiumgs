@@ -256,7 +256,7 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
     ModelAnim_SetFrame((u8 *)arg0->unk_18, slot->unk_06);
     arg0->unk_18->unk_02 &= ~0x40;
     arg0->unk_18->unk_02 |= 0x80;
-    Camera_ComputeEyeFromAngles((u8 *)camera + 0xB4, (u8 *)camera + 0xA8, 1250.0f, 0x71C, -0xE39);
+    Camera_ComputeEyeFromAngles((u8 *)camera + 0xB4, (u8 *)camera + 0xA8, 1250.0f, DEG_TO_BINANG(10), -0xE39);
     GfxImage_SetRenderTarget(&D_800D0510, (s32)arg0->slots[arg1].image);
     GeoRender_AdvanceFrameCounter();
     func_8003C964(3);

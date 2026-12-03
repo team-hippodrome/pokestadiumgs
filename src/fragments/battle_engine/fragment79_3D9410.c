@@ -95,7 +95,7 @@ Gfx* AuxiliaryEffect_DrawOne(Gfx* gfx, AuxiliaryEffectNode* node, Mtx* billboard
     y = node->unk_0C.y;
     z = node->unk_0C.z;
     scale = node->unk_08;
-    scale *= __sinf((node->unk_04 * 3.1415927f) / 10.0f);
+    scale *= __sinf((node->unk_04 * M_PI_F) / 10.0f);
 
     guScale(&scale_matrix, scale, scale, scale);
     guTranslate(&translation_matrix, x, y, z);

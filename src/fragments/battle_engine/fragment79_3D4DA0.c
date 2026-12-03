@@ -141,7 +141,7 @@ void OwnerAnchoredFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 a
             for (j = 0; j < 15; j++, var_s0++) {
                 var_s0->alpha = (arg9 * (0xE - j)) / 15;
                 var_s0->scale = argB;
-                var_s0->angle = ((guRandom() % 120) * 6.2831855f) / 120.0;
+                var_s0->angle = ((guRandom() % 120) * TWO_PI_F) / 120.0;
                 var_s0->position = sp64;
                 var_s0->velocity = sp58;
             }
@@ -154,7 +154,7 @@ void OwnerAnchoredFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
     f64 two_pi;
-    two_pi = 6.2831854820251465;
+    two_pi = (f64)TWO_PI_F;
     guRotateF(sp30, (arg0 * 360.0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
@@ -254,7 +254,7 @@ Gfx *func_84165CC0(Gfx *arg0) {
             if (temp_s0->position.y > 0.0f) {
                 temp_v0 = (Mtx *)Gfx_AllocDisplayList(sizeof(Mtx) * 1);
                 guTranslate(temp_v0, temp_s0->position.x, temp_s0->position.y, temp_s0->position.z);
-                func_8007D454(&sp100, (temp_s0->angle * -360.0f * var_s5->direction) / 6.2831854820251465,
+                func_8007D454(&sp100, (temp_s0->angle * -360.0f * var_s5->direction) / (f64)TWO_PI_F,
                               90 - (var_s5->direction * 90), 0.0f);
                 guMtxCatL(&sp100, temp_v0, temp_v0);
                 guScale(&spC0, var_s5->marker_scale, var_s5->marker_scale, var_s5->marker_scale);
@@ -285,7 +285,7 @@ Gfx *func_84165CC0(Gfx *arg0) {
                 var_s0->v.cn[3] = temp_s0->alpha;
                 var_s0++;
 
-                OwnerAnchoredFourStream_Update(temp_s0->angle + 3.1415927f, &sp154.x, temp_s0->scale);
+                OwnerAnchoredFourStream_Update(temp_s0->angle + M_PI_F, &sp154.x, temp_s0->scale);
 
                 var_s3 = temp_s0->position.y + sp154.y;
                 if (var_s3 < 0) {

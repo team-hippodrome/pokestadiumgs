@@ -561,7 +561,7 @@ void func_82801A08(u8 *arg0) {
             if (arg0[0xC] == 3 || arg0[0xC] == 0) {
                 sp70[i] = 1.0f;
             } else {
-                sp70[i] = __sinf(6.2831855f * D_82802840 / D_8280283C) * 0.2f + 0.3f;
+                sp70[i] = __sinf(TWO_PI_F * D_82802840 / D_8280283C) * 0.2f + 0.3f;
             }
         } else {
             sp70[i] = 0.0f;
@@ -768,7 +768,7 @@ void func_828020C4(u8 *arg0)
   {
     frame -= D_82802854;
   }
-  new_var2 = (6.2831855f * frame) / D_82802854;
+  new_var2 = (TWO_PI_F * frame) / D_82802854;
   *pf = frame;
   sine = (__sinf(new_var2) * 0.5f) + 0.5f;
   record = arg0;

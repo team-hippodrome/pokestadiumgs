@@ -1027,7 +1027,7 @@ void Scene67_UpdateSpinningMotionNegativeX(void) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
             record->model.unk_002 &= ~0x20;
-            record->rotation[2] += 0x71C;
+            record->rotation[2] += DEG_TO_BINANG(10);
             if (func_80001FF0() == 50) {
                 record->position[0] -= 1.8000001f;
             } else {
@@ -1055,7 +1055,7 @@ void Scene67_UpdateSpinningMotionPositiveX(void) {
         record = &D_8291A7C0.records[i];
         if (record->active == 1) {
             record->model.unk_002 &= ~0x20;
-            record->rotation[2] -= 0x71C;
+            record->rotation[2] -= DEG_TO_BINANG(10);
             if (func_80001FF0() == 50) {
                 record->position[0] += 1.8000001f;
             } else {
@@ -1224,7 +1224,7 @@ void Scene67_UpdateSpinningMotionPositiveY(void) {
             } else {
                 record->position[1] += 2.0f;
             }
-            record->rotation[1] += 0x71C;
+            record->rotation[1] += DEG_TO_BINANG(10);
             Scene67_UpdateRecordTransform(i);
             if (record->position[1] >= 65.0f) {
                 record->active = 0;
@@ -1250,7 +1250,7 @@ void Scene67_UpdateSpinningMotionNegativeY(void) {
             } else {
                 record->position[1] -= 2.0f;
             }
-            record->rotation[1] -= 0x71C;
+            record->rotation[1] -= DEG_TO_BINANG(10);
             Scene67_UpdateRecordTransform(i);
             if (record->position[1] <= -70.0f) {
                 record->active = 0;
@@ -1274,7 +1274,7 @@ void Scene67_UpdateDepthMotion(void) {
             if (func_80001FF0() == 50) record->position[2] += 3.6000001f;
             else record->position[2] += 3.0f;
             if (record->model.modelId == 0x78) {
-                record->rotation[1] += 0xE38;
+                record->rotation[1] += DEG_TO_BINANG(20);
                 record->model.unk_002 &= 0xFFDF;
             }
             Scene67_UpdateRecordTransform(i);
@@ -1330,7 +1330,7 @@ void Scene67_UpdateSpinningHeadingMotion(void) {
             if (func_80001FF0() == 50) func_800371B4(D_8291A7C0.records[i].position, position, 10.8f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
             else func_800371B4(D_8291A7C0.records[i].position, position, 9.0f, D_8291A7C0.records[i].rotation[0], D_8291A7C0.records[i].rotation[1]);
             Vec3f_SetComponentsDuplicate(D_8291A7C0.records[i].position, position[0], position[1], position[2]);
-            D_8291A7C0.records[i].rotation[2] -= 0x71C;
+            D_8291A7C0.records[i].rotation[2] -= DEG_TO_BINANG(10);
             Scene67_UpdateRecordTransform(i);
             if (D_8291A7C0.records[i].position[2] >= 150.0f) {
                 D_8291A7C0.records[i].active = 0;

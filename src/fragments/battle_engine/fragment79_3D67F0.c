@@ -187,7 +187,7 @@ void DoubleTextureTrail_RotateVertexOffset(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
     f32 degrees = 360.0f;
-    f32 two_pi = 6.2831855f;
+    f32 two_pi = TWO_PI_F;
     guRotateF(sp30, (degrees * arg0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
@@ -397,7 +397,7 @@ Gfx *DoubleTextureTrail_DrawAll(Gfx *gfx) {
             for (j = 0; j < 10; j++, node++) {
                 texture_v = (j * 0x400) / 10;
                 for (k = 0; k < 9; k++) {
-                    vertex_angle = node->unk_0C + ((2.0f * (k % 8) * 3.1415927f) / 8);
+                    vertex_angle = node->unk_0C + ((2.0f * (k % 8) * M_PI_F) / 8);
                     DoubleTextureTrail_RotateVertexOffset(vertex_angle, &vertex_offset.x, node->unk_08);
                     vertex->v.ob[0] = node->unk_10.x + vertex_offset.x;
                     vertex->v.ob[1] = node->unk_10.y + vertex_offset.y;

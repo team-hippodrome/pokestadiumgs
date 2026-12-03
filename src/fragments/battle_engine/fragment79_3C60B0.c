@@ -746,7 +746,7 @@ s32 func_841580C8(void) {
         sp60 = sp68[1];
         sp5C = sp68[2];
         sp58 = 1.0f;
-        sp4C = (((*(s16 *)&D_841A4D00 % 3) * 3.1415927f) / 3.0) + 0.5235987901687622;
+        sp4C = (((*(s16 *)&D_841A4D00 % 3) * M_PI_F) / 3.0) + (f64)DEG_TO_RAD(30);
         sp54 = (f64)__sinf(sp4C);
         sp50 = (f64)__cosf(sp4C);
         func_80070C14(&sp58, &sp54, &sp50);
@@ -799,7 +799,7 @@ s32 BattleAnim_StartEffect62OwnerLinkedFourStream_Update(void) {
     *(s16 *)&D_841A4D02 += 1;
     if ((*(s16 *)&D_841A4D02 >> 2) < 4 && (*(s16 *)&D_841A4D02 & 3) == 0) {
         BattleAnim_CalcVectorAtToDm(&x, &y, &z, &vx, &vy, &vz);
-        angle = (2 - (((*(s16 *)&D_841A4D02 >> 2) + 2) % 3)) * 0.5235988f + 0.34906587f;
+        angle = (2 - (((*(s16 *)&D_841A4D02 >> 2) + 2) % 3)) * DEG_TO_RAD(30) + 0.34906587f;
         vx *= 7.0f * __cosf(angle);
         vy = __sinf(angle) * 10.0f;
         vz = 0.0f;
@@ -988,8 +988,8 @@ void BattleAnim_StartEffect47SixSlotTrail_Emit(void) {
     f32 vy;
     f32 vz;
     BattleAnim_CalcVectorAtToDm(&x, &y, &z, &vx, &vy, &vz);
-    vy += 0.2f * __cosf(((guRandom() % 10) * 3.1415927f) / 10.0f);
-    vz += 0.2f * __cosf(((guRandom() % 10) * 3.1415927f) / 10.0f);
+    vy += 0.2f * __cosf(((guRandom() % 10) * M_PI_F) / 10.0f);
+    vz += 0.2f * __cosf(((guRandom() % 10) * M_PI_F) / 10.0f);
     vx *= 12.0f;
     vy *= 12.0f;
     vz *= 12.0f;
@@ -1221,8 +1221,8 @@ void BattleAnim_StartEffect39CombinedTrail_EmitSixSlot(void) {
     f32 vy;
     f32 vz;
     BattleAnim_CalcVectorAtToDm(&x, &y, &z, &vx, &vy, &vz);
-    vy += 0.4f * __cosf(((guRandom() % 10) * 3.1415927f) / 10.0f);
-    vz += 0.4f * __cosf(((guRandom() % 10) * 3.1415927f) / 10.0f);
+    vy += 0.4f * __cosf(((guRandom() % 10) * M_PI_F) / 10.0f);
+    vz += 0.4f * __cosf(((guRandom() % 10) * M_PI_F) / 10.0f);
     vx *= 12.0f;
     vy *= 12.0f;
     vz *= 12.0f;

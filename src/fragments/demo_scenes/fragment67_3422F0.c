@@ -14,8 +14,8 @@ s32 func_829057F0(s32 arg0, SceneDirectionalLight *arg1) {
         arg1->color.r = 0xFF;
         arg1->color.g = 0xFF;
         arg1->color.b = 0xFF;
-        arg1->pitch = D_82919D2E + 0x2000;
-        arg1->yaw = D_82919D30 + 0x2000;
+        arg1->pitch = D_82919D2E + DEG_TO_BINANG(45);
+        arg1->yaw = D_82919D30 + DEG_TO_BINANG(45);
     }
     return 0;
 }
@@ -54,8 +54,8 @@ s32 func_82905830(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.b = (((Fragment67Color *)D_82919DD0)->b * D_829120C0[D_82919D24 * 12 + 2]) / 255;
         }
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
-        arg1->pitch = sp2E + 0x2000;
-        arg1->yaw = sp2C - 0x2000;
+        arg1->pitch = sp2E + DEG_TO_BINANG(45);
+        arg1->yaw = sp2C - DEG_TO_BINANG(45);
     }
     return 0;
 }
@@ -99,8 +99,8 @@ s32 func_82905A88(s32 arg0, SceneDirectionalLight *arg1) {
             arg1->color.b = (((Fragment67Color *)(D_82919DD0 + 4))->b * D_829120C0[D_82919D24 * 12 + 6]) / 255;
         }
         func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, &sp30, &sp2E, &sp2C);
-        arg1->pitch = -0x2000 - sp2E;
-        arg1->yaw = sp2C + 0x6000;
+        arg1->pitch = -DEG_TO_BINANG(45) - sp2E;
+        arg1->yaw = sp2C + DEG_TO_BINANG(135);
     }
     return 0;
 }
