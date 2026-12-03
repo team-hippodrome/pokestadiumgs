@@ -5020,9 +5020,6 @@ void func_826114DC(u8 *arg0) {
     s16 old_alpha;
     s32 k;
     u8 *walk;
-    u8 *spot;
-    s16 raw;
-    s32 zero;
     u8 *sub;
 
     base = arg0 + 0x114;
@@ -5104,26 +5101,10 @@ void func_826114DC(u8 *arg0) {
     for (i = 0; i < 2; i++) {
         entry = func_82604C40(4, i, base, 0x14);
         walk = entry + 0x30;
-        // FAKE: zero is a second name for 0; k counts bytes and spot walks the
-        // same s16 records, both advancing by 2 per element.
-        zero = 0;
-        if (*(s16 *)(entry + 0x36) > 0) {
-            k = zero;
-            raw = *(s16 *)(walk + 6);
-            spot = walk;
-            do {
-                k += 2;
-                if (*(s16 *)(spot + 0x14) > 0) {
-                    ready = 0;
-                }
-                // FAKE: arithmetic nop; zero stays 0.
-                zero++;
-                zero--;
-                spot += 2;
-            } while (k < raw * 2);
-            // FAKE: arithmetic nop; walk is not read again.
-            walk++;
-            walk--;
+        for (k = 0; k < *(s16 *)(walk + 6); k++) {
+            if (((s16 *)(walk + 0x14))[k] > 0) {
+                ready = 0;
+            }
         }
         if (ready == 0) {
             break;
