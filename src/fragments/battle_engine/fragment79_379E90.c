@@ -10,9 +10,9 @@ void func_8410A600(void) {
 
 extern void func_8411DBF4(s32);
 extern void func_84111868(s32, u8 *, u8 *);
+extern void func_8411F694(s32, u8 *, u8 *);
 // Defined void in fragment79_38EBD0.c; retail callers here treat it as returning int
 // (as if implicitly declared), which keeps the D_84190420 loads in place.
-extern s32 func_8411F340(u32, u32);
 extern s32 func_8411F340(u32, u32);
 void func_8410A608(void) {
     D_84190410 = 0;
