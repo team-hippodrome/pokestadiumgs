@@ -266,7 +266,7 @@ void func_8AB007E0(void) {
     dst = &D_8AB16508;
     *dst = *src;
     dst->words[0] = func_8004C990(0x99, 2);
-    *(s16 *)&D_8AB1653C = 0; // plain store (lui at + sh), not the volatile view
+    *(s16 *)&D_8AB1653C = 0; // plain store (lui at + sh), not the view
     func_8AB00618();
 }
 
