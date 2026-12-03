@@ -213,9 +213,9 @@ s32 func_8600062C(u8 *arg0, f32 *arg1, f32 *arg2) {
     u8 *target;
     f64 angle;
     Fragment47SteeringVector direction;
-    s32 pad; /* FAKE: frame pad; without it the score is 18 */
+    s32 kx1894 = 0x1894;
 
-    override = *(Fragment47SteeringConfig **)(arg0 + 0x1894);
+    override = *(Fragment47SteeringConfig **)(arg0 + kx1894);
     if (override != NULL) {
         config = override;
     } else {
