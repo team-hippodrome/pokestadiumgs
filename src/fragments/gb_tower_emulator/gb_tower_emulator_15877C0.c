@@ -1,7 +1,17 @@
 #include "global.h"
+#include "gb_tower_emulator.h"
 
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500020.s")
+// Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
+s32 func_81500020(GbEmuContext* emu) {
+    s32 result;
+
+    result = osGbpakCheckConnector(&emu->pfs, &emu->status);
+    if ((result == 0) && ((emu->status & 9) != 9)) {
+        return 99;
+    }
+    return result;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500078.s")
 
