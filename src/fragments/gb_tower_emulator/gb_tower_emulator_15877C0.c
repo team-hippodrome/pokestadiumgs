@@ -2,6 +2,7 @@
 #include "gb_tower_emulator.h"
 
 extern u8 D_81530D18[32];
+extern u8 D_81530D38[32];
 
 
 // Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
@@ -109,7 +110,20 @@ s32 func_815002BC(GbEmuContext* emu, s32 ram_bank) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500358.s")
+// Reads the 32-byte probe block back from cartridge RAM and compares it with probePattern.
+s32 func_81500358(GbEmuContext* emu) {
+    s32 ret;
+
+    ret = func_815002BC(emu, emu->probeAddress / 8192);
+    if (ret == 0) {
+        ret = osGbpakReadWrite(&emu->pfs, 0, ((emu->probeAddress & 0x1FFF) | 0xA000), D_81530D38,
+                               sizeof(D_81530D38));
+        if (ret == 0) {
+            ret = bcmp(D_81530D38, emu->probePattern, sizeof(D_81530D38));
+        }
+    }
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815003EC.s")
 

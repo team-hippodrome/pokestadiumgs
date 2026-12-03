@@ -9,7 +9,9 @@
 typedef struct GbEmuContext {
     /* 0x0000 */ u8 unk_0000[0x5C84];
     /* 0x5C84 */ OSPfs pfs;
-    /* 0x5CEC */ u8 unk_5CEC[0x36];
+    /* 0x5CEC */ u8 unk_5CEC[0x14];
+    /* 0x5D00 */ u32 probePattern[8]; // 32-byte block written to cartridge RAM and read back
+    /* 0x5D20 */ u16 probeAddress; // cartridge RAM offset of the probe block
     /* 0x5D22 */ u16 pakRomBank; // MBC ROM bank last written through the Transfer Pak
     /* 0x5D24 */ u8 unk_5D24[0x27];
     /* 0x5D4B */ u8 status;
