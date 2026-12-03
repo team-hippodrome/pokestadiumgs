@@ -2803,7 +2803,33 @@ void func_8005DAC8(s32 arg0, u16 arg1) {
 extern u8 func_8005D92C(s32 index);
 extern u16 func_80060A4C(const u8* arg0);
 
-s32 func_8005DB84(s32 arg0) { s32 result = -1; if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) != 0) { switch (func_8005D92C(arg0)) { case 1: case 2: case 3: case 4: result = func_80060A4C(((GbSavePortView *)D_80128570)[arg0].save_data + 0x2CC) >> 8; if ((result & 0x80) != 0) result = (result & 0x7F) + 1; else result = 0; break; case 5: case 6: result = ((GbSavePortView *)D_80128570)[arg0].save_data[0x724] + 1; break; case 7: result = ((GbSavePortView *)D_80128570)[arg0].save_data[0x700] + 1; break; } } return result; }
+s32 func_8005DB84(s32 port) {
+    s32 result = -1;
+
+    if (((GbSavePortView *)D_80128570)[port].flags & 1) {
+        switch (func_8005D92C(port)) {
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+                result = func_80060A4C(((GbSavePortView *)D_80128570)[port].save_data + 0x2CC) >> 8;
+                if (result & 0x80) {
+                    result = (result & 0x7F) + 1;
+                } else {
+                    result = 0;
+                }
+                break;
+            case 5:
+            case 6:
+                result = ((GbSavePortView *)D_80128570)[port].save_data[0x724] + 1;
+                break;
+            case 7:
+                result = ((GbSavePortView *)D_80128570)[port].save_data[0x700] + 1;
+                break;
+        }
+    }
+    return result;
+}
 
 extern u8 func_8005D92C(s32 index);
 extern void func_80060E48(void *arg0, void *arg1);
