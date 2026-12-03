@@ -4188,8 +4188,6 @@ SECTIONS
         build/asm/us/data/fragments/chansey_game/fragment56_header.o(.data);
         fragments_chansey_game_fragment56_code = .;
         build/src/fragments/chansey_game/fragment56_code.o(.data);
-        fragments_chansey_game_fragment56_data_data = .;
-        build/asm/us/data/fragments/chansey_game/fragment56_data.data.o(.data);
         fragment56_DATA_END = .;
         fragment56_DATA_SIZE = ABSOLUTE(fragment56_DATA_END - fragment56_DATA_START);
         fragment56_RODATA_START = .;
