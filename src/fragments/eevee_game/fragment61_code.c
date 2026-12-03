@@ -856,10 +856,10 @@ extern u8 D_447D00[];
 
 s32 func_86B021E8(s32 arg0, void *arg1) {
     void *stage;
-    s32 kx4B414D45 = 0x4B414D45;
+    s32 pad; // FAKE: unused stack space; diff score 54 without it.
     s32 flags;
 
-    main_pool_push_state(kx4B414D45);
+    main_pool_push_state(0x4B414D45);
     D_86B181C0 = D_86B181C8;
     D_86B181C0->unk_0C = arg1;
     if ((((u8 *)D_86B181C0->unk_0C))[0x2180] == 4) {
@@ -1225,10 +1225,10 @@ void func_86B05484(f32 arg0, f32 arg1, f32 arg2, s32 arg3);
 extern s32 func_8003EC54(s32 *);
 s32 func_86B0355C(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 idx = ((s32)arg1->unk_000.unk_14);
-    s32 k2 = 2;
+    s32 pad; // FAKE
     u8 *model;
 
-    if ((arg0 != 0) && (arg0 == k2)) {
+    if ((arg0 != 0) && (arg0 == 2)) {
         model = &D_86B16DA0[idx];
         arg1->unk_024.x = *(f32 *)(model + 0xAC);
         arg1->unk_024.z = *(f32 *)(model + 0xB4);
