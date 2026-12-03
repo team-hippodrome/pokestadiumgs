@@ -119,28 +119,25 @@ extern void func_84105E3C(); extern void func_841003AC(); extern void func_84109
 /* mkdraft:func_84108A10 begin */
 extern float sqrtf(float value);
 
-void func_84108A10(s32 arg0)
-{
-    s32 var_s1;
-    u8 *var_s0;
-    void *temp_v0;
-    var_s0 = D_8418C950;
-    var_s1 = 0; do {
-        if (((*(s8 *)((u8 *)var_s0 + 0x98) != 0) && (func_84100054(var_s0, 0x10000) != 0)) && (arg0 == *(s32 *)((u8 *)var_s0 + 8))) {
-            func_84100030(var_s0, 0x10080U);
-            if (func_84100054(var_s0, 0x8000) != 0) {
-                func_84100348(var_s0);
-                temp_v0 = *(void **)((u8 *)var_s0 + 0xC);
-                if (temp_v0 != NULL)
-                {
-                    *(u8 *)((u8 *)temp_v0 + 1) = (u8)(*(u8 *)((u8 *)temp_v0 + 1) & ~1);
+void func_84108A10(s32 arg0) {
+    s32 i;
+    u8 *record;
+    u8 *obj;
+
+    record = D_8418C950;
+    for (i = 0; i < 300; i++) {
+        if ((*(s8 *)(record + 0x98) != 0) && (func_84100054(record, 0x10000) != 0) && (arg0 == *(s32 *)(record + 8))) {
+            func_84100030(record, 0x10080U);
+            if (func_84100054(record, 0x8000) != 0) {
+                func_84100348(record);
+                obj = *(u8 **)(record + 0xC);
+                if (obj != NULL) {
+                    obj[1] &= ~1;
                 }
             }
         }
-        var_s1 += 1;
-        var_s0 += 0x9C;
+        record += 0x9C;
     }
-    while (var_s1 != 0x12C);
 }
 /* mkdraft:func_84108A10 end */
 
