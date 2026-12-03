@@ -4351,63 +4351,49 @@ s32 func_8260F7FC(s32 arg0) {
     return (st->unk_04 & 1) != 0;
 }
 
-void func_8260FFE8(void *arg0, u32 arg1)
-{
-  u8 *state;
-  s32 count;
-  u8 *table;
-  u8 *p;
-  s32 used[12];
-  s32 i;
-  s32 slot;
-  u8 b;
-  u8 c;
-  u8 d;
-  count = *((s16 *) ((*((u8 **) ((*((u8 **) (((u8 *) arg0) + 0x110))) + 4))) + 2));
-  state = *((u8 **) (((u8 *) arg0) + 0x110));
-  table = *((u8 **) state);
-  i = 0;
-  if (i < count)
-  {
-    do
-    {
-      used[i] = 0;
-      i++;
-    }
-    while (i < count);
-  }
-  slot = 0;
-  // FAKE: reads uninitialized b; without it the score is 55 (keeps b in v1 across the prologue)
-  if (b) {
-  }
-  p = table;
-  for (i = 0; i < 12; i++, p++)
-  {
-    b = p[0x10];
-    if (b != 0xFF)
-    {
-      c = ((b >> 4) & 0xF);
-      d = (b & 0xF);
-      ((u16 *) (((u8 *) arg0) + 0x20))[slot] = (c * arg1) + d;
-      used[(c * arg1) + d] = 1;
-      slot++;
-    }
-    else
-    {
-      i = 0;
-      break;
-    }
-  }
+void func_8260FFE8(void *arg0, u32 arg1) {
+    u8 *state;
+    s32 count;
+    u8 *table;
+    u8 *p;
+    s32 used[12];
+    s32 i;
+    s32 slot;
+    u8 b;
+    u8 c;
+    u8 d;
 
-  i = 0;
-  ((u16 *) (((u8 *) arg0) + 0x1C))[0] = slot;
-  for (; i < count; i++)
-  {
-    if (used[i] == 0)
-    {
-      ((u16 *) (((u8 *) arg0) + 0x20))[slot++] = i;
+    count = *(s16 *)(*(u8 **)(*(u8 **)((u8 *)arg0 + 0x110) + 4) + 2);
+    state = *(u8 **)((u8 *)arg0 + 0x110);
+    table = *(u8 **)state;
+    i = 0;
+    if (i < count) {
+        do {
+            used[i] = 0;
+            i++;
+        } while (i < count);
     }
-  }
+    b = 0;
+    slot = 0;
+    p = table;
+    for (i = 0; i < 12; i++, p++) {
+        b = p[0x10];
+        if (b != 0xFF) {
+            c = (b >> 4) & 0xF;
+            d = b & 0xF;
+            ((u16 *)((u8 *)arg0 + 0x20))[slot] = c * arg1 + d;
+            used[c * arg1 + d] = 1;
+            slot++;
+        } else {
+            break;
+        }
+    }
+    ((u16 *)((u8 *)arg0 + 0x1C))[0] = slot;
+    for (i = 0; i < count; i++) {
+        if (used[i] == 0) {
+            ((u16 *)((u8 *)arg0 + 0x20))[slot++] = i;
+        }
+    }
 }
 
 s32 func_826101B4(s32 arg0) {
