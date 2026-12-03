@@ -57,6 +57,12 @@ extern u8 D_8152FC5A;
 extern u8* D_8152EA50;
 extern u8 D_8152FC80;
 extern s32 D_8152FC54;
+s32 func_8004C09C(u16 flags);
+s32 func_8004C4B0(s32 value);
+void* func_8004C874(s32 arg0, s32 arg1);
+void func_8004C398(void);
+extern s8 D_8152FCB0[]; // strings copied from the message table
+extern s8* D_81530CB0[0x18];
 
 
 // Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
@@ -543,7 +549,15 @@ void func_81503E60(void) {
     bzero(D_8152E954->img_p, 0x2D000);
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81503EA8.s")
+void func_81503EA8(OSTime milliseconds) {
+    OSMesgQueue queue;
+    void* msg;
+    OSTimer timer;
+
+    osCreateMesgQueue(&queue, &msg, 1);
+    osSetTimer(&timer, (1000 * milliseconds) * 64 / 3, 0, &queue, NULL);
+    osRecvMesg(&queue, NULL, 1);
+}
 
 void func_81503F50(GbEmuContext* emu, s32 value, s32 bank) {
     switch (value & 0xC0) {
@@ -569,7 +583,32 @@ void func_81503F50(GbEmuContext* emu, s32 value, s32 bank) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_8150555C.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506360.s")
+s32 func_81506360(void) {
+    s32 i;
+    s8* src;
+    s8* dst;
+
+    if (func_8004C09C(2) == 0) {
+        return 0;
+    }
+    if (func_8004C4B0(0x3E) == 0) {
+        return 0;
+    }
+    dst = D_8152FCB0;
+    for (i = 0; i < 0x18; i++) {
+        src = func_8004C874(0x3E, i);
+        if (src == NULL) {
+            return 0;
+        }
+        D_81530CB0[i] = dst;
+        while (*src != 0) {
+            *dst++ = *src++;
+        }
+        *dst++ = 0;
+    }
+    func_8004C398();
+    return 1;
+}
 
 s32 func_81506444(s32 poly, s32 crc, s32 data) {
     s32 i;
@@ -593,7 +632,29 @@ s32 func_81506444(s32 poly, s32 crc, s32 data) {
 void func_815067C4(void) {
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815067CC.s")
+s32 func_815067CC(u8* arg0) {
+    s32 i;
+    u16 sum;
+    u16 stored;
+    u8* p;
+
+    p = arg0 + 0x14F9B;
+    for (i = 0; i < 6; i++, p++) {
+        if (*p == 0x50) {
+            break;
+        }
+    }
+    if (i == 6) {
+        return i;
+    }
+    stored = arg0[0x15C9D] | (arg0[0x15C9E] << 8);
+    sum = 0;
+    p = arg0 + 0x14F99;
+    for (i = 0xA009; i < 0xAC8C; i++) {
+        sum += *p++;
+    }
+    return sum - stored;
+}
 
 void func_81506894(u8* arg0) {
     u16 sum = 0;
