@@ -39,8 +39,6 @@ void func_8414EE88(u8 *arg0) {
     count = func_841493F4();
     BattleState_PushSnapshot();
     plan = func_8414C98C(arg0);
-    // FAKE: widens count into the s32 word that IDO compares in the tail test; inlining the
-    // comparison as (count > 0) drops the widening and shifts every u8 home by 8 bytes (score 106).
     count_word = count;
     func_8414C9AC(plan, (0xFF - count) & 0xFF);
     *(u8 *)((u32)plan + (u32)other_side + 6) = func_84148C74(other_side);
