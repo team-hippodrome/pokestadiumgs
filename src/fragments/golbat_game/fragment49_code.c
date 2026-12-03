@@ -3314,7 +3314,7 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
 extern u8 D_8610A224[];
 typedef struct { f32 x, y, z; } Vec_86109AE0;
 void func_86109AE0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
-    s32 k2 = 2;
+    s32 pad; // FAKE: retail frame is 0x28
     u8 *p;
     u8 *a;
     u8 *q;
@@ -3323,7 +3323,7 @@ void func_86109AE0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     s32 idx;
     f32 dist;
 
-    if (arg0 == k2) {
+    if (arg0 == 2) {
         p = arg1->unk_000.unk_14;
         a = D_8610A224 + *(u8 *)(p + 0x10) * 8;
         if (func_87F00930() == 0) {
