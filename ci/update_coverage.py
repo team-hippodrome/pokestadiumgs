@@ -38,6 +38,10 @@ BUCKET_LABELS = ("0–99", "100–199", "200–299", "300–399", "400–499",
                  "500–699", "700–999", "1000–1499", "1500–1999", "2000+", "Unknown")
 
 
+# Owner name -> tracked hand_asm file, filled by owners_by_file.
+HAND_ASM_SOURCES: dict[str, Path] = {}
+
+
 @dataclass(frozen=True)
 class CoverageSnapshot:
     covered: int
@@ -66,7 +70,7 @@ def baseline_bucket_totals(path: Path) -> list[int]:
 
 
 def instruction_buckets(owners: dict[str, set[str]], totals: list[int],
-                        asm_root: Path) -> list[list[int]]:
+                        asm_root: Path, hand_asm: dict[str, Path] | None = None) -> list[list[int]]:
     """Subtract open assembly counts from the fixed aggregate US baseline."""
     buckets = [[total, 0] for total in totals]
     for source, names in owners.items():
@@ -77,6 +81,9 @@ def instruction_buckets(owners: dict[str, set[str]], totals: list[int],
                 # splat writes a function whose GLOBAL_ASM names a hand_asm
                 # copy to the sibling matchings tree.
                 path = asm_root.parent / "matchings" / relative / f"{name}.s"
+            if not path.is_file() and hand_asm and name in hand_asm:
+                # Without a matchings tree, size the tracked hand_asm copy.
+                path = hand_asm[name]
             if not path.is_file():
                 raise ValueError(f"missing original assembly for {name}: regenerate the US split")
             count = len(INSTRUCTION.findall(path.read_text(encoding="utf-8")))
@@ -118,6 +125,8 @@ def owners_by_file(repo_root: Path, revision: str, staged: bool) -> dict[str, se
             continue
         match = PRAGMA_RE.search(content)
         name = match and (match.group(1) or match.group(2))
+        if match and match.group(2):
+            HAND_ASM_SOURCES[match.group(2)] = repo_root / re.search(r'"([^"]+)"', match.group(0)).group(1)
         # Shared rodata can use GLOBAL_ASM without representing a function.
         if name and not DATA_OWNER_RE.fullmatch(name):
             owners.setdefault(path, set()).add(name)
@@ -148,7 +157,7 @@ def snapshot(repo_root: Path, revision: str, staged: bool,
         remaining_by_file=remaining_by_file,
         instruction_buckets=instruction_buckets(
             owners,
-            baseline_bucket_totals(baseline), asm_root,
+            baseline_bucket_totals(baseline), asm_root, HAND_ASM_SOURCES,
         ),
     )
 
