@@ -193,7 +193,7 @@ Gfx *func_841650A8(Gfx *arg0) {
     Vtx *var_s0;
     Mtx spD0;
     Mtx sp90;
-    UNUSED s32 pad2; // FAKE
+    f32 scale = 0.09f;
 
     var_s5 = (OwnerTrailStream *)D_84187B70;
     for (i = 0; i < 4; i++, var_s5++) {
@@ -205,7 +205,7 @@ Gfx *func_841650A8(Gfx *arg0) {
                 func_8007D454(&spD0, (temp_s0->angle * -360.0f * var_s5->direction) / 6.2831854820251465, 0.0f,
                               var_s5->marker_rotation_z);
                 guMtxCatL(&spD0, temp_v0, temp_v0);
-                guScale(&sp90, 0.09f, 0.09f, 0.09f);
+                guScale(&sp90, scale, scale, scale);
                 guMtxCatL(&sp90, temp_v0, temp_v0);
 
                 gSPMatrix(arg0++, temp_v0, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);
