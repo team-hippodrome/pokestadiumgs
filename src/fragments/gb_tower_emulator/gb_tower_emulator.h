@@ -19,7 +19,7 @@ typedef struct GbEmuContext {
     /* 0x5394 */ u8 unk_5394[0x4];
     /* 0x5398 */ s32 unk_5398; // frame counter value when the clock was last set
     /* 0x539C */ s32 unk_539C;
-    /* 0x53A0 */ s32 unk_53A0;
+    /* 0x53A0 */ u32 unk_53A0; // cartridge ROM size in bytes
     /* 0x53A4 */ s32 unk_53A4;
     /* 0x53A8 */ s32 unk_53A8;
     /* 0x53AC */ u8 unk_53AC[0x8];

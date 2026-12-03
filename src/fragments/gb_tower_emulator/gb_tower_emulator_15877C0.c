@@ -1201,6 +1201,9 @@ void func_8150690C(GbEmuContext* emu) {
     }
 }
 
+extern s32 D_8151052C[]; // per cartridge type: 8 = has clock, 4 = has RAM
+extern s32 D_8151094C[6]; // RAM size in bytes per header RAM size code
+
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506968.s")
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81506D9C.s")
