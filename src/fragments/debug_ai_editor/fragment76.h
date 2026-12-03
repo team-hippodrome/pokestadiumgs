@@ -15,7 +15,7 @@ typedef struct F76MenuEntry {
 /* Function prototypes */
 void func_8F700020(void);
 void func_8F700028(void* opaque);
-void func_8F700538(volatile u8 arg0);
+void func_8F700538(u8 arg0);
 void func_8F7005D8(void* opaque, s32* result);
 void func_8F700624(void* opaque, s32* value, u8 action);
 void func_8F7006F0(void* opaque, s32 value);
