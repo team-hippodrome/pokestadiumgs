@@ -2,6 +2,7 @@
 #define _14640_H
 
 #include "global.h"
+#include "CE80.h"
 
 // Sound font header, 0x14 bytes per font; func_80015A58 fills the counts and bank IDs from the
 // font table at D_8011BE90 + 0x2BC4, and func_800151E0 stores the relocated list pointers.
@@ -200,7 +201,13 @@ typedef struct BackgroundCopyRequest {
 } BackgroundCopyRequest;
 
 typedef struct AudioContext {
-    /* 0x0000 */ u8 unk_0000[0x8B8];
+    /* 0x0000 */ u8 unk_0000;
+    /* 0x0001 */ s8 numSynthesisReverbs;
+    /* 0x0002 */ u8 pad_0002[0x0E];
+    /* 0x0010 */ s32 unk_0010;
+    /* 0x0014 */ u8 *unk_0014;
+    /* 0x0018 */ SynthesisReverb synthesisReverbs[3];
+    /* 0x0888 */ u8 unk_0888[0x8B8 - 0x888];
     /* 0x08B8 */ Sample *usedSamples[128];
     /* 0x0AB8 */ AudioPreloadReq preloadSampleStack[128];
     /* 0x14B8 */ s32 numUsedSamples;
@@ -240,7 +247,10 @@ typedef struct AudioContext {
     /* 0x2BE2 */ s16 unk_2BE2;
     /* 0x2BE4 */ s16 unk_2BE4;
     /* 0x2BE6 */ s16 unk_2BE6;
-    /* 0x2BE8 */ u8 pad_2BE8[0x8];
+    /* 0x2BE8 */ s16 updatesPerFrame;
+    /* 0x2BEA */ s16 samplesPerUpdate;
+    /* 0x2BEC */ s16 samplesPerUpdateMax;
+    /* 0x2BEE */ s16 samplesPerUpdateMin;
     /* 0x2BF0 */ s16 numSequencePlayers;
     /* 0x2BF2 */ u8 unk_2BF2[0x2BF8 - 0x2BF2];
     /* 0x2BF8 */ f32 ticksPerUpdateInv;
@@ -252,7 +262,7 @@ typedef struct AudioContext {
     /* 0x2C24 */ u8 unk_2C24[4];
     /* 0x2C28 */ s32 numNotes;
     /* 0x2C2C */ u8 pad_2C2C[2];
-    /* 0x2C2E */ u8 unk_2C2E;
+    /* 0x2C2E */ s8 unk_2C2E;
     /* 0x2C2F */ u8 pad_2C2F[1];
     /* 0x2C30 */ s32 totalTaskCount;
     /* 0x2C34 */ s32 curAudioFrameDmaCount;
