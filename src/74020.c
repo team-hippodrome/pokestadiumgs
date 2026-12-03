@@ -186,7 +186,7 @@ s8 *func_800739EC(u8 *arg0, s8 *arg1) {
     u8 c;
     u8 d;
     s32 t;
-    s32 base;
+    u8 base;
 
     if (arg1 == NULL) {
         arg1 = &D_8012B410;
@@ -213,23 +213,8 @@ s8 *func_800739EC(u8 *arg0, s8 *arg1) {
             } else {
                 base = 0xB1;
             }
-            // FAKE: no-code use of t that ends its live range before the base
-            // constants are materialized; uopt then colours base t0 (0x71/0xB1
-            // into t0) instead of reusing t's v0. Without this block the two
-            // base constants land in v0 (2 instructions differ).
-            if (t) {
-            }
-
-            t = base;
-            t += (c - 1) / 2;
-            *p = t;
-            // FAKE: second no-code use of t; it makes the t = base assignment
-            // above a real definition instead of folding it into the store, so
-            // the sum stays in t's v0 (addu v0,t0,t8 / sb v0). Without this
-            // block the sum is a fresh temp (addu t9,t0,t8 / sb t9, 2
-            // instructions differ).
-            if (t) {
-            }
+            c = base + (c - 1) / 2;
+            *p = c;
             p[1] = d;
 
             p += 2;
