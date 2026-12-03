@@ -2321,7 +2321,6 @@ void BattleAnim_DispatchActionFeedback(u8 *arg0) {
 void func_84117C18(void *arg0)
 {
   u8 temp_v0;
-  ;
   if ((*((u8 *) (((u8 *) arg0) + 0x618))) == 0xD9)
   {
     if (((*((s8 *) (((u8 *) arg0) + 0x619))) + 0x39) == (*((s16 *) (((u8 *) arg0) + 0x7E8))))

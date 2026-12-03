@@ -1461,41 +1461,19 @@ void BattleDamage_ApplyTypeAndWeather(void) {
 }
 
 
-// Same function as func_84125080 (undefined_syms.ld); this caller declares the return as
-// unsigned short because that type puts the result in a separate temp, which IDO
-// colors v1 via `move v1,v0` in both loop delay slots. The callee returns an lbu byte.
-extern unsigned short func_84125080_u16();
-void func_84128204(void)
-{
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 new_var2;
-  s32 var_v1;
-  s32 new_var;
-  if (D_841951C8 >= 2)
-  {
-    temp_v0 = func_84125080_u16();
-    var_v1 = temp_v0;
-    if (temp_v0 < 217)
-    {
-      do
-      {
-        temp_v0_2 = func_84125080_u16();
-        var_v1 = temp_v0_2;
-      }
-      while (temp_v0_2 < 217);
+void func_84128204(void) {
+    u8 r;
+
+    if (D_841951C8 >= 2) {
+        r = func_84125080();
+        while (r < 217) {
+            r = func_84125080();
+        }
+        D_841951C8 = (s32)(D_841951C8 * r) / 255;
+        if (D_841951C8 == 0) {
+            D_841951C8++;
+        }
     }
-    // FAKE: xor-0 arithmetic nop; the promotion web its conversion node creates claims a
-    // uopt walk slot (the zero-instruction-temp family - see func_80019C08's documented xor-0).
-    D_841951C8 = ((s32) ((new_var = var_v1 ^ 0) * D_841951C8)) / 255;
-    new_var2 = D_841951C8;
-    // FAKE: multiply-by-zero spells the zero constant as an expression tree, keeping the
-    // compare's operand out of the shared-constant pool (permuter-found, same device family).
-    if (new_var2 == (217 * 0))
-    {
-      D_841951C8 += 1;
-    }
-  }
 }
 
 extern u8 D_841951C3; extern u8 D_841951D2;
@@ -1506,7 +1484,6 @@ s32 func_841282C0(void)
   u8 *temp_v0;
   u8 temp_v1;
   temp_v0 = D_84195208[D_841951BD];
-  ;
   if ((*((u8 *) (((u8 *) temp_v0) + 0x11))) & 0x20)
   {
     *((u8 *) (((u8 *) temp_v0) + 0x11)) = (u8) ((*((u8 *) (((u8 *) temp_v0) + 0x11))) & 0xFFDF);
