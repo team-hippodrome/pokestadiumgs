@@ -188,7 +188,7 @@ void func_88A00D0C(s32 arg0) {
     s32 pad[2]; // FAKE: dead stack pad; DIFF 2 without it
     u16 sp3C[2]; // FAKE: 2-element array only to force the 4-byte-aligned frame slot at 0x3c; DIFF 2 as a scalar u16
     s32 sp38_arr[2];
-    s32 sp2C; // FAKE: dead store; DIFF 13 without it
+    s32 pad2C;
     s32 temp_a1;
     s32 temp_s1;
     s32 temp_s1_2;
@@ -208,7 +208,6 @@ void func_88A00D0C(s32 arg0) {
     sp38_arr[0] = (s32) sp3C[0];
     *(u8 **)((u8 *)D_88A01C60 + 0xA4) = mem_pool_alloc(arg0, temp_s1_2);
     temp_a1 = (sp38_arr[0] * 2) + 2;
-    sp2C = temp_a1; // FAKE: dead store; DIFF 13 without it
     *(u8 **)((u8 *)D_88A01C64 + 0xF8) = mem_pool_alloc(arg0, temp_a1);
     *(u8 **)((u8 *)D_88A01C60 + 0xAC) = mem_pool_alloc(arg0, temp_s1_2);
     *(u8 **)((u8 *)D_88A01C64 + 0x100) = mem_pool_alloc(arg0, temp_a1);
