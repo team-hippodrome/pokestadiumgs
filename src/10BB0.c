@@ -656,7 +656,7 @@ s32 func_80011250(s32 arg0, s32 arg1, s32 arg2) {
     return func_800112A8(arg0, arg1, arg2);
 }
 
-s32 func_800112A8(s32 arg0, volatile s32 arg1, s32 arg2)
+s32 func_800112A8(s32 arg0, s32 arg1, s32 arg2)
 {
     AudioTemporaryCacheT *temp;
     AudioCacheT *base;

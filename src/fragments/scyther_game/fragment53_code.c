@@ -1212,9 +1212,7 @@ void func_865040E4(s32 arg0) {
         t0 = D_865119B8[arg0];
         if (t0 == 0) {
             f = 18.0f * D_8650C508;
-            if (!f) {} // FAKE
             D_8650C49C[arg0] += (s32)(f + (f > 0.0f ? 0.5f : -0.5f));
-            if (f == 0) {} // FAKE
         }
         v1 = 0;
         if (D_8650C49C[arg0] >= D_8650C4AC + D_8650C4CC + 15 || t0 > 0) {
@@ -1228,7 +1226,6 @@ void func_865040E4(s32 arg0) {
                     }
                 }
             }
-            if (arg0 == 0) {} // FAKE
             if (D_8650C470 == 3) {
                 if (t0 < 0x12) {
                     D_865119B8[arg0] = t0 + 1;

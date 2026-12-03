@@ -90,7 +90,7 @@ void func_8822C53C(void) {
 void func_8822C570(void) {
     Input_SetRepeatController(D_80087200);
     D_880068B4 = 1;
-    Util_Free(*(volatile void **)(&D_88234920));
+    Util_Free(*(void **)(&D_88234920));
 }
 
 void func_8822C5AC(void) {

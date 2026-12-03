@@ -134,7 +134,7 @@ extern s32 func_8821B7E4(u8 arg0);
 
 
 
-void func_882215A8(volatile u8 arg0, s16 arg1) {
+void func_882215A8(u8 arg0, s16 arg1) {
     s32 a3;
     u8 col;
     s32 i;

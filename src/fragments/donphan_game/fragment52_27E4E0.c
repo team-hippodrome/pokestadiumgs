@@ -136,7 +136,6 @@ void func_864002CC(void) {
     D_87F119DC->unk_48.z += D_87F119DC->unk_10.z;
     var_fv0 = (D_87F119DC->unk_0C & 0x10000000) ? 1.06f : 1.05f;
     var_fv1 = 0.8f;
-    if (var_fv1 == var_fv1) {} // FAKE: fully-DCE'd self-compare (nothing reaches the ROM - not original karodo); the dead compare still mentions var_fv1 in uopt's FPR walk, demoting it behind var_fv0 (f0) so var_fv1 takes f2
     D_87F119DC->unk_54.x = D_87F119DC->unk_54.x * var_fv0;
     D_87F119DC->unk_54.y = D_87F119DC->unk_54.y * var_fv0;
     D_87F119DC->unk_54.z = D_87F119DC->unk_54.z * var_fv0;
