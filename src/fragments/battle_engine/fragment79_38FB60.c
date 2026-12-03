@@ -1172,12 +1172,14 @@ void func_84123B08(u8 *arg0) {
     f32 sp44[3];
     f32 temp_fv0;
     f32 temp_fv0_2;
-    s32 temp_t2;  // FAKE: unused; reserves the 4-byte home slot at 0x38.  Dropping it costs 6 diff lines.
+    f32 radius;
     f32 sp34;
-    s32 temp_v0;  // FAKE: unused; reserves the 4-byte home slot at 0x30.  Dropping it costs 5 diff lines.
+    s32 angle_step;
     s16 sp2E;
     s16 sp2C;
 
+    radius = 12.0f;
+    angle_step = 0x71C;
     ((unk_D_84191200 *)arg0)->unk_623 += 1;
     if (((unk_D_84191200 *)arg0)->unk_623 >= 0x13) {
         func_841203B4((f32 *)(arg0 + 0x38), 0.2f, 0.5f);
@@ -1185,12 +1187,12 @@ void func_84123B08(u8 *arg0) {
         if (((unk_D_84191200 *)arg0)->unk_606 == -0x4000) {
             func_80037120((*(u8 **)D_841911E0) + 0xB4, (*(u8 **)D_841911E0) + 0xA8, &sp34, &sp2E, &sp2C);
             func_8411F1AC(arg0, sp44);
-            ((unk_D_84191200 *)arg0)->unk_602 = ((unk_D_84191200 *)arg0)->unk_602 + 0x71C;
-            temp_fv0 = D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * 12.0f;
+            ((unk_D_84191200 *)arg0)->unk_602 = ((unk_D_84191200 *)arg0)->unk_602 + angle_step;
+            temp_fv0 = D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * radius;
             ((unk_D_84191200 *)arg0)->unk_000.unk_024.x = sp44[0] + D_80087E50[((u16)(sp2C + 0x4000)) >> 4] * temp_fv0;
             ((unk_D_84191200 *)arg0)->unk_000.unk_024.z = sp44[2] + D_80088E50[((u16)(sp2C + 0x4000)) >> 4] * temp_fv0;
             func_841204BC(arg0, 0x3F71EB85, 0x3CCCCCCD, 0x4000, D_84189D30);
-            sp2E = (s16)(s32)(D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * 12.0f * 262.0f);
+            sp2E = (s16)(s32)(D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * radius * 262.0f);
             temp_fv0_2 = ((unk_D_84191200 *)arg0)->unk_650 + 2.0f;
             if (((unk_D_84191200 *)arg0)->unk_000.unk_024.y < temp_fv0_2) {
                 ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = temp_fv0_2;
