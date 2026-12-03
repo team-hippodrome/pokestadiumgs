@@ -2,7 +2,6 @@
 #include "fragment79.h"
 #include "geo.h"
 
-
 /* mkdraft:func_84105120 begin */
 extern s32 D_84190188;
 extern s32 D_841901A8;
@@ -19,15 +18,15 @@ extern s32 D_841901A8;
 #line 21
 
 void func_84105120(void) {
-    u8 *c = (u8 *) (&D_84190218);
+    u8 *c = (u8 *)(&D_84190218);
 
     D_84190180 = 0;
     D_84190184 = 0;
     D_84190190 = 0;
     D_84190188 = 0;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x0)) = 1.0f;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x4)) = 1.0f;
-    *((f32 *) (((u8 *) (&D_84190078)) + 0x8)) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x0) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x4) = 1.0f;
+    *(f32 *)((u8 *)(&D_84190078) + 0x8) = 1.0f;
     D_841901A8 = 0;
 #line 26
     c[0] = 0xFF;
@@ -37,7 +36,7 @@ void func_84105120(void) {
     c[5] = c[4];
     c[6] = c[5];
     c[8] = c[6];
-    c[9] = c[8] & 0xFFFF; // FAKE: diff 50 without the truncation
+    c[9] = c[8] & 0xFFFF;  // FAKE: diff 50 without the truncation
     c[10] = c[9] & 0xFFFF; // FAKE: diff 50 without the truncation
     func_8410358C();
     func_8410474C();
@@ -71,7 +70,6 @@ void func_84105250(u16 *arg0, u16 arg1) {
         value = *arg0;
     }
 }
-
 /* mkdraft:func_841052AC begin */
 extern s32 D_84190188;
 void func_84105250(u16 *, u16);
@@ -85,13 +83,13 @@ void func_84105250(u16 *, u16);
 // as a one-use expression temporary in a `t` register (t5 in the retail body);
 // naming it in a local puts it in a global web register instead (score 130).
 
-
 void func_841052AC(void) {
     s32 index;
     s32 flag;
     s32 value;
 
-    if (D_84190184 == 0) return;
+    if (D_84190184 == 0)
+        return;
     switch (D_84190188) {
     case 0:
         index = D_84190180;
@@ -207,13 +205,11 @@ void func_841055D8(u8 *arg0) {
     func_841092B8(arg0);
     func_84105CE8();
 }
-
 extern u32 Gfx_AllocDisplayList(s32);
 extern void func_84103394(void *);
 extern void func_84103478(u8 *);
 extern void func_8410933C(u8 *);
 extern s32 D_84190074;
-
 
 void func_84105630(u8 *arg0, s32 arg1) {
     // Active scene transform state. Geo_NodePerspective reads the same
@@ -233,15 +229,14 @@ void func_84105630(u8 *arg0, s32 arg1) {
     case 3:
         func_8410933C(arg0);
         gSPPerspNormalize(D_800D0510++, scene->unk_24.perspNorm);
-        gSPMatrix(D_800D0510++, ((u32)scene->unk_24.mtx), G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-        gSPMatrix(D_800D0510++, ((u32)scene->unk_60.p_mtxf), G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
+        gSPMatrix(D_800D0510++, (u32)scene->unk_24.mtx, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+        gSPMatrix(D_800D0510++, (u32)scene->unk_60.p_mtxf, G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
         gSPDisplayList(D_800D0510++, D_8416A1C0);
         func_84103394(scene);
         gSPDisplayList(D_800D0510++, D_8416A170);
         // Projection matrix occupies the last 0x60 bytes of the 0x5BE0-byte buffer.
         guOrtho((Mtx *)(D_84190074 + 0x5B80), 0.0f, 320.0f, 0.0f, 240.0f, -2.0f, 2.0f, 1.0f);
-        gSPMatrix(D_800D0510++, (D_84190074 + 0x5B80) & 0x1FFFFFFF,
-                  G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
+        gSPMatrix(D_800D0510++, (D_84190074 + 0x5B80) & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
         func_84103478(arg0);
         gSPDisplayList(D_800D0510++, D_8416A170);
         break;
