@@ -32,9 +32,11 @@ typedef struct GbEmuContext {
     /* 0x53CC */ u8 unk_53CC[0x2E];
     /* 0x53FA */ u16 unk_53FA;
     /* 0x53FC */ u16 unk_53FC;
-    /* 0x53FE */ u8 unk_53FE[0xA];
+    /* 0x53FE */ u8 unk_53FE[0x4];
+    /* 0x5402 */ u16 unk_5402; // buttons pressed this frame
+    /* 0x5404 */ u8 unk_5404[0x4];
     /* 0x5408 */ u8 unk_5408;
-    /* 0x5409 */ u8 unk_5409;
+    /* 0x5409 */ s8 unk_5409; // game screen fade level
     /* 0x540A */ u8 unk_540A;
     /* 0x540B */ u8 unk_540B[0x86];
     /* 0x5491 */ u8 unk_5491;

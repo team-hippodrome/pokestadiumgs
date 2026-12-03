@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gb_tower_emulator.h"
+#include "controller.h"
 
 extern u8 D_81530D18[32];
 extern u8 D_81530D38[32];
@@ -1060,6 +1061,14 @@ void func_815048A0(void) {
                  : (D_8152FC7E[1] == 4) ? 4
                                         : 0x20;
 }
+
+extern u8 D_8152FC82; // pause menu state
+extern u8 D_8152FC83; // button config blink timer
+extern u8 D_8152FC8D; // quit countdown
+extern s16 D_8152FCA8; // border fade level
+extern s32 D_8152EA68; // binding before an edit
+extern u32 D_81510460;
+void func_81510134(s32 sound);
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815049AC.s")
 
