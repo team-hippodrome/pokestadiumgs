@@ -2631,11 +2631,10 @@ void func_8260A6B4(void *arg0, s32 arg1) {
     stripWidth = ((s32) texture[0]) / 4;
     textureHeight = texture[1];
     if (texture != 0) {
-        yBaseA = 0xD;
-        if (yBaseB) {} // FAKE
-        yBaseB = 0xAC;
         originX = (*((s16 *) (((u8 *) arg0) + 0x14))) + (*((s16 *) (((u8 *) arg0) + 0x10)));
         originY = (*((s16 *) (((u8 *) arg0) + 0x16))) + (*((s16 *) (((u8 *) arg0) + 0x12)));
+        yBaseA = 0xD;
+        yBaseB = 0xAC;
         cols = 3;
         if ((*((s16 *) (rows + 4))) != 0) {
             offsets = D_826156E4;
