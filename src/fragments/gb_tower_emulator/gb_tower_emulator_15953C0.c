@@ -14,9 +14,6 @@ typedef struct GbAudioOutputConfig {
 // These still live in the fragment's asm data and bss segments.
 extern s32 D_8152C25C; // size in bytes of D_81535E50 to clear
 extern s32 D_8152C260; // usable size of D_81535E50 for D_81535DC0
-extern f32 D_8152E6E0;
-extern f32 D_8152E6E4;
-extern f32 D_8152E6E8;
 extern u64 D_81535D90[];
 extern GbAudioHeap D_81535DC0;
 extern GbAudioOutputConfig D_81535DD0;
@@ -103,16 +100,16 @@ void func_8150DD20(void) {
     }
     switch (osTvType) {
         case OS_TV_PAL:
-            D_81535E18 = D_8152E6E0;
+            D_81535E18 = 20.03042f;
             D_81535E1C = 50;
             break;
         case OS_TV_MPAL:
-            D_81535E18 = D_8152E6E4;
+            D_81535E18 = 16.546f;
             D_81535E1C = 60;
             break;
         case OS_TV_NTSC:
         default:
-            D_81535E18 = D_8152E6E8;
+            D_81535E18 = 16.713f;
             D_81535E1C = 60;
             break;
     }

@@ -6135,10 +6135,11 @@ SECTIONS
         build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_header.o(.rodata);
         build/src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.o(.rodata);
         build/asm/us/fragments/gb_tower_emulator/gb_tower_emulator_core.o(.rodata);
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_rodata.rodata.o(.rodata);
         build/src/fragments/gb_tower_emulator/gb_tower_emulator_15953C0.o(.rodata);
         build/src/fragments/gb_tower_emulator/gb_tower_emulator_1595740.o(.rodata);
         build/src/fragments/gb_tower_emulator/gb_tower_emulator_15957C0.o(.rodata);
-        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_rodata.rodata.o(.rodata);
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_rodata_15B5E90.rodata.o(.rodata);
         build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_reloc.rodata.o(.rodata);
         gb_tower_emulator_RODATA_END = .;
         gb_tower_emulator_RODATA_SIZE = ABSOLUTE(gb_tower_emulator_RODATA_END - gb_tower_emulator_RODATA_START);
