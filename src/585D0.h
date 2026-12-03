@@ -4,6 +4,9 @@
 #include "global.h"
 
 
+// Save-buffer handle; the format validators take it by value.
+typedef struct { u8 *p; } Arg1_80057F58;
+
 typedef struct {
     /* 0x00 */ u32 flags;
     /* 0x04 */ u8 version;
@@ -16,7 +19,7 @@ typedef struct {
     /* 0x50 */ u16 trainer_id;
     /* 0x52 */ u8 trainer_name[12];
     /* 0x5E */ u8 reserved_5E[2];
-    /* 0x60 */ u8 *save_data;
+    /* 0x60 */ Arg1_80057F58 save_data;
     /* 0x64 */ u8 *unk_64;
     /* 0x68 */ u8 *unk_68;
     /* 0x6C */ u8 *unk_6C;
@@ -80,7 +83,6 @@ typedef struct {
     u8 unk_44E[2];
 } GbSaveGen2BoxView;
 
-typedef struct { u8 *p; } Arg1_80057F58;
 
 typedef struct { u8 bytes[0x4DF]; } GbSaveBackupBlock4DF;
 
