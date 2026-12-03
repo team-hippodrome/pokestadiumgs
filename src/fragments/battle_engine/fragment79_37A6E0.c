@@ -620,7 +620,7 @@ extern void Camera_ComputeEyeFromAngles(u8 *, u8 *, f32, s16, s32);
 extern void func_8410B974(u8 *, void *, s16, s32, s32);
 extern s32 func_8411DC80(u16, s32 *, s32);
 extern s32 func_8411E140(s32);
-void func_8410CAE4(u8 *arg0, s32 arg1, s16 arg2) {
+void func_8410CAE4(u8 *arg0, s32 arg1, s32 arg2) {
     s16 var_a2;
     s16 var_t6 = 1;
     u8 *temp_v1;
@@ -636,13 +636,13 @@ void func_8410CAE4(u8 *arg0, s32 arg1, s16 arg2) {
         var_t6 = -1;
     }
     ((unk_D_841911E0 *)D_841911E8)->unk_44 = 0.0f;
-    func_8410B974(arg0, arg1_ptr, var_a2, *(s32 *)((u8 *)&arg2 - 2), 0);
-    temp_v1 = (u8 *)&D_8418455C + (*(s32 *)((u8 *)&arg2 - 2) * 0x1C);
+    func_8410B974(arg0, arg1_ptr, var_a2, arg2, 0);
+    temp_v1 = (u8 *)&D_8418455C + (arg2 * 0x1C);
     ((unk_D_841911E0 *)D_841911E8)->unk_90 = *(s16 *)temp_v1;
     ((unk_D_841911E0 *)D_841911E8)->unk_92 = (*(s16 *)(temp_v1 + 2) * var_t6) + var_a2;
     ((unk_D_841911E0 *)D_841911E8)->unk_74 *= *(f32 *)(temp_v1 + 4);
     ((unk_D_841911E0 *)D_841911E8)->unk_88 = *(f32 *)(temp_v1 + 0x10);
-    if ((*(s32 *)((u8 *)&arg2 - 2) == 0x24) || (temp_v1 == (u8 *)&D_84184968) || (temp_v1 == (u8 *)&D_84184984)) {
+    if ((arg2 == 0x24) || (temp_v1 == (u8 *)&D_84184968) || (temp_v1 == (u8 *)&D_84184984)) {
         ((S1_unk_D_86002F34_00C *)arg0)->unk_24.fovy = 80.0f;
         ((unk_D_841911E0 *)D_841911E8)->unk_88 = 80.0f;
     } else {
@@ -1663,7 +1663,7 @@ void BattleAnim_ModelDispatch_001(u8 *arg0, s32 arg1) {
     func_8410C934(arg0, arg1, *(s16 *)((u8 *)(D_841911E8) + (0x98)));
     *(s32 *)((u8 *)((D_841911E8 + (D_841911EC * 8))) + (8)) = (s32)D_84184148;
 }
-extern void func_8410CAE4(u8 *, s32, s16);
+extern void func_8410CAE4(u8 *, s32, s32);
 extern void func_84120C20(u8 *, s32);
 void BattleAnim_ModelDispatch_078(u8 *arg0, s32 arg1) {
     D_841911E8 = func_8410B330(arg0);
