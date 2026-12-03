@@ -411,7 +411,54 @@ s32 func_815008D8(GbEmuContext* emu, s32 is_write) {
     return var_v1;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815009E0.s")
+// Latches the cartridge MBC3 clock (write 0 then 1 to 0x6000), then reads clock registers
+// 0x08-0x0C into rtcRegisters. The pass is repeated once if the seconds read back as 0.
+s32 func_815009E0(GbEmuContext* emu) {
+    s32 ret;
+    u8 buf[32];
+    s32 i;
+    s32 retry;
+
+    ret = func_815005D8(emu);
+    if (ret == 0) {
+        for (ret = 0x1F; ret >= 0; ret--) {
+            buf[ret] = ret >> 4;
+        }
+        ret = osGbpakReadWrite(&emu->pfs, 1, 0x6000, buf, 0x20);
+        i = 5;
+        retry = 5;
+        if (ret == 0) {
+            do {
+                do {
+                    for (ret = 0x1F; ret >= 0; ret--) {
+                        buf[ret] = i + 7;
+                    }
+                    ret = osGbpakReadWrite(&emu->pfs, 1, 0x4000, buf, 0x20);
+                    if (ret != 0) {
+                        break;
+                    }
+                    ret = osGbpakReadWrite(&emu->pfs, 0, 0xA000, buf, 0x20);
+                    if (ret != 0) {
+                        break;
+                    }
+                    emu->rtcRegisters[i - 1] = buf[0x1F];
+                    i--;
+                    if (i == 0) {
+                        if (emu->rtcRegisters[0] == 0 && !(emu->rtcRegisters[4] & 0x40)) {
+                            i = retry;
+                            retry = 0;
+                        }
+                    }
+                } while (ret == 0 && i != 0);
+            } while (0);
+        }
+    }
+    emu->pakRomBank = 0xFFFF;
+    emu->pakRamBank = 0xFF;
+    emu->pakMbcMode = 1;
+    return ret;
+}
+
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500B4C.s")
 
