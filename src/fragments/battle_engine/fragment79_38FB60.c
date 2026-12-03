@@ -837,9 +837,6 @@ void func_84122AB8(u8 *arg0) {
         }
         return;
     case 1:
-        // FAKE: one read of D_84189CBC into a local makes IDO fold %lo into the load
-        // (`lui at,%hi` + `lwc1 %lo(at)`) and reuse the value in both comparisons;
-        // reading the global in both comparisons scores 1255.
         limit = D_84189CBC;
         ((unk_D_84191200 *)arg0)->unk_5FE += ((unk_D_84191200 *)arg0)->unk_600;
         distance = ((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4];
