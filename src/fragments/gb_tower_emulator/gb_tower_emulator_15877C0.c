@@ -84,6 +84,7 @@ extern u32 D_815310AC;
 extern u32 D_815310B0;
 extern u32 D_815310B4;
 extern u8 D_815310B8;
+extern u8 D_815310B9; // active controller port
 void func_8150327C(s32 dst, s32 frame);
 void func_815039B4(u16* src, u16* overlay, s16* dst, s32 height, s32 scroll_x);
 extern u8 D_8152FC86;
@@ -608,7 +609,53 @@ void func_81502CC0(u16* dst, s32 direction, s32 frame) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502FBC.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_8150327C.s")
+void func_8150327C(s32 dst, s32 frame) {
+    s32 strip_offset;
+    s32 tile_offset;
+    s32 i;
+
+    strip_offset = (frame * 0x28) << 1;
+    for (i = 0; i < 6; i++) {
+        func_81501CDC((u16*)dst, (u16*)(strip_offset + D_8153108C + 0x7568), 0, 8, 5);
+        dst += 0x10;
+    }
+    tile_offset = frame << 6;
+    tile_offset <<= 1;
+    func_81501CDC((u16*)dst, (u16*)(tile_offset + D_8153108C + 0x7BE8), 0, 8, 8);
+    dst += 0x1406;
+    for (i = 0; i < 5; i++) {
+        func_81501CDC((u16*)dst, (u16*)(tile_offset + D_8153108C + 0x6CE8), 0, 8, 8);
+        dst += 0x1400;
+    }
+    func_81501CDC((u16*)dst, (u16*)(tile_offset + D_8153108C + 0x7168), 0, 8, 8);
+    dst += 0x10;
+    switch (D_815310B9) {
+        case 1:
+            i = 7;
+            break;
+        case 2:
+            i = 0xA;
+            break;
+        case 3:
+            i = 0xB;
+            break;
+        default:
+            i = 6;
+            break;
+    }
+    while (i > 0) {
+        func_81501CDC((u16*)(dst + 0x780), (u16*)(strip_offset + D_8153108C + 0x7568), 0, 8, 5);
+        dst += 0x10;
+        i--;
+    }
+    func_81501CDC((u16*)dst, (u16*)(tile_offset + D_8153108C + 0x77E8), 0, 8, 8);
+    dst -= 0x13FA;
+    func_81501CDC((u16*)dst, (u16*)(tile_offset + D_8153108C + 0x7FE8), 0, 8, 8);
+    dst -= 0x1400;
+    func_81501CDC((u16*)dst, (u16*)(tile_offset + D_8153108C + 0x7FE8), 0, 8, 8);
+    dst -= 0x1400;
+    func_81501CDC((u16*)dst, (u16*)(D_8153108C + 0x70E8), 0, 8, 8);
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815034AC.s")
 
@@ -873,7 +920,33 @@ void func_815093F8(u8* dst) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81509440.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81509674.s")
+void func_81509674(GbEmuClient* client) {
+    u32 count;
+    u32 now = (&D_800CDA34)[8];
+
+    count = now;
+    if (count == D_81531078 + 1) {
+        D_8152FC98++;
+    } else if (count == D_81531078 + 2) {
+        D_8152FC98 += 2;
+    }
+    D_81531078 = count;
+    if (func_81506D9C(0) != 0) {
+        client->buttonBindings = (D_8152FC7E[0] << 8) | ((D_8152FC7E[1] - 1) & 0xFF);
+        IO_WRITE(SP_STATUS_REG, 0x8000);
+        osSendMesg(&client->queue, D_8152EA74, 0);
+    }
+
+    if (D_8152FC80 == 0) {
+        if (((D_8152FC54 == 0) || (D_8152FC54 == 6)) && (D_800CDA58 == 0)) {
+            func_8150FE44();
+        }
+    } else if (D_8152FC80 == 1) {
+        D_8152FC80 = 2;
+    } else if (D_8152FC80 == 3) {
+        D_8152FC80 = 0;
+    }
+}
 
 void func_815097B0(UNUSED s32 arg0) {
     if ((D_800CDA58 == 0) && (D_8152FC80 == 2) && ((D_8152FC54 == 0) || (D_8152FC54 == 6))) {
