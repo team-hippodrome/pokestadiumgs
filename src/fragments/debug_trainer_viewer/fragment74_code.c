@@ -155,14 +155,14 @@ void func_8F60051C(void) {
     F74Archive *archive;
     struct F74Entry *entry;
     u8 *src;
-    s32 k2 = 2;
+    s32 pad2; // FAKE
     u8 *buf;
     F74RuntimeState *state = &sRuntimeState;
 
     archive = ((struct InputState *)sRuntimeState.prefix.context)->unk_28;
     if (sRuntimeState.unk_08[0] != 0) {
         state->unk_08[0] = 0;
-        if (state->unk_10[0] != state->unk_08[1] || state->unk_10[1] != state->unk_08[k2]) {
+        if (state->unk_10[0] != state->unk_08[1] || state->unk_10[1] != state->unk_08[2]) {
             entry = &archive->entries[state->unk_08[1]];
             src = archive->data + entry->offset;
             func_8004E0F0(state->image, state->unk_08[1], state->unk_08[2]);
