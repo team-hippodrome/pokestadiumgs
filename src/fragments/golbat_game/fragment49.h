@@ -188,7 +188,7 @@ void func_86106044(f32 arg0);
 void func_861061B0(s32 arg0);
 s32 func_86106504(void *arg0);
 void func_86106630(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
-void func_86106688(void);
+s32 func_86106688(void);
 void func_86107098(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
 void func_861072AC(f32 arg0);
 void func_861086AC(void);
