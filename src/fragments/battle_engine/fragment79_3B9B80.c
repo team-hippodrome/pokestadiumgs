@@ -529,25 +529,19 @@ s32 func_8414BF94(u8 side, u8 slot) {
 
 
 s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
-    // FAKE: u32 copy of arg1 that only steers codegen. The bound test below is
-    // signed (slt), and the two record-stride products keep separate types
-    // (mulu through slot, mul through arg1), so uopt emits retail's two shift
-    // chains and leaves masked arg0 in $a0. Without the copy uopt promotes
-    // arg1 into a fresh register, evicts arg0 to $a3 and the closest signed
-    // spelling scores 76 differences; the closest copy-free source, an unsigned
-    // bound test, scores 2 (sltu for slt).
-    u32 slot = arg1;
+    B0Side841524B4 *side;
 
     if (D_84195256[(u32)arg0 * 24] == 2) {
         return 0;
     }
-    if ((s32)slot >= ((u8 *)D_841951F8[arg0])[8]) {
+    side = ((B0Side841524B4 **)D_841951F8)[arg0];
+    if (arg1 >= side->count) {
         return 0;
     }
-    if (*(u16 *)(((u8 *)D_841951F8[arg0]) + slot * 88 + 62) == 0) {
+    if (side->ents[arg1].hp == 0) {
         return 0;
     }
-    if (((u8 *)D_841951F8[arg0])[arg1 * 88 + 26 + arg2] == 0) {
+    if (side->ents[arg1].unk_00[2 + arg2] == 0) {
         return 0;
     }
     if (D_84195256[(u32)arg0 * 24] != 5) {
