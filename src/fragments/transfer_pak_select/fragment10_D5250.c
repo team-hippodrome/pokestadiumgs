@@ -241,7 +241,7 @@ s32 func_828011F8(s32 arg0) {
 extern s32 func_8005D8CC(s32);
 
 
-void func_82801278(u8 *arg0, volatile s32 arg1)
+void func_82801278(u8 *arg0, s32 arg1)
 {
   u32 new_var;
   u32 flags;
@@ -355,7 +355,7 @@ loop:
 /* mkdraft:func_82801510 begin */
 extern void _bzero(void *, s32);
 extern s32 func_80055948(s32);
-void func_82801278(u8 *arg0, volatile s32 arg1);
+void func_82801278(u8 *arg0, s32 arg1);
 
 // Mode bits of the word at arg0+0x0: 0x20000 gates the func_80055948/func_80054210
 // setup, 0x20000000 gates the func_828014AC slot scan, and 0x200000 suppresses the
