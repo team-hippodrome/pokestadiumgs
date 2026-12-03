@@ -2083,7 +2083,7 @@ s32 func_8410A2C8(s32 arg0);
 void func_8410A4EC(f32 arg0);
 void Audio_SetChannelGroupCounts(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
 void func_8410AE50(u8 *arg0, s16 a1, s16 a2, s16 a3, s16 a4);
-void func_8410AE8C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4);
+void func_8410AE8C(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4);
 void func_8410B104(void);
 void func_8410B35C(u8 *arg0, void *arg1, s16 arg2);
 void func_8410B420(u8 *arg0, void *arg1, s32 arg2);
