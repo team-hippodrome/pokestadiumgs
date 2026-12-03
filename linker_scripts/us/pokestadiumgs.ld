@@ -6121,12 +6121,14 @@ SECTIONS
         build/asm/us/fragments/gb_tower_emulator/gb_tower_emulator_core.o(.data);
         fragments_gb_tower_emulator_gb_tower_emulator_15953C0 = .;
         build/src/fragments/gb_tower_emulator/gb_tower_emulator_15953C0.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_data_data = .;
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_data.data.o(.data);
         fragments_gb_tower_emulator_gb_tower_emulator_1595740 = .;
         build/src/fragments/gb_tower_emulator/gb_tower_emulator_1595740.o(.data);
         fragments_gb_tower_emulator_gb_tower_emulator_15957C0 = .;
         build/src/fragments/gb_tower_emulator/gb_tower_emulator_15957C0.o(.data);
-        fragments_gb_tower_emulator_gb_tower_emulator_data_data = .;
-        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_data.data.o(.data);
+        fragments_gb_tower_emulator_gb_tower_emulator_data_1599D60_data = .;
+        build/asm/us/data/fragments/gb_tower_emulator/gb_tower_emulator_data_1599D60.data.o(.data);
         gb_tower_emulator_DATA_END = .;
         gb_tower_emulator_DATA_SIZE = ABSOLUTE(gb_tower_emulator_DATA_END - gb_tower_emulator_DATA_START);
         gb_tower_emulator_RODATA_START = .;
