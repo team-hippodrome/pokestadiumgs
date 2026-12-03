@@ -532,6 +532,8 @@
     - [0xB2D00, c,       fragments/menu_ui_support/fragment4_B2D00]
     - [0xB3F00, .data,   fragments/menu_ui_support/fragment4_AE600] # D_81805920 and func_81801420's phase
     - [0xB3F10, data,    fragments/menu_ui_support/fragment4_data]
+    - [0xB4240, .rodata, fragments/menu_ui_support/fragment4_AE600] # 0.99f, the func_818008E4 jump table, 0.000488f and pi, inside the data blob
+    - [0xB42C0, data,    fragments/menu_ui_support/fragment4_data_B42C0]
     - [0xB4580, .rodata, fragments/menu_ui_support/fragment4_B2D00]
     - [0xB45B0, rodata,  fragments/menu_ui_support/fragment4_rodata_tail]
 

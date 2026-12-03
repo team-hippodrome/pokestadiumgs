@@ -1039,11 +1039,13 @@ SECTIONS
         build/src/fragments/menu_ui_support/fragment4_B2D00.o(.data);
         fragments_menu_ui_support_fragment4_data_data = .;
         build/asm/us/data/fragments/menu_ui_support/fragment4_data.data.o(.data);
+        build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata);
+        fragments_menu_ui_support_fragment4_data_B42C0_data = .;
+        build/asm/us/data/fragments/menu_ui_support/fragment4_data_B42C0.data.o(.data);
         fragment4_DATA_END = .;
         fragment4_DATA_SIZE = ABSOLUTE(fragment4_DATA_END - fragment4_DATA_START);
         fragment4_RODATA_START = .;
         build/asm/us/data/fragments/menu_ui_support/fragment4_header.o(.rodata);
-        build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata);
         build/src/fragments/menu_ui_support/fragment4_AFAA0.o(.rodata);
         build/src/fragments/menu_ui_support/fragment4_B2D00.o(.rodata);
         build/asm/us/data/fragments/menu_ui_support/fragment4_rodata_tail.rodata.o(.rodata);

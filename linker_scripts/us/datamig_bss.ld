@@ -118,13 +118,6 @@ SECTIONS
         build/src/fragments/battle_engine/fragment79_393CA0.o(.bss)
     }
 
-    /* The compiled switch addresses the retail table in fragment 4's
-     * loaded data. Its 108-byte table is followed by IDO alignment. */
-    .fragment4_archive_dispatch_table 0x81805C64 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/menu_ui_support/fragment4_AE600.o(.rodata)
-    }
-
     /* fragment45_22AB80's function statics: func_8AB07538's state
      * (0x8AB169A6, the 0x86 bytes used by address from other functions, and
      * the counters at 0x8AB16A2E/30), func_8AB07A34's counter at 0x8AB16A32,
@@ -618,9 +611,6 @@ ASSERT(D_800D1B40 == 0x800D1B40 && D_800D262E + 2 == 0x800D2630,
 ASSERT(ADDR(.fragment16_state_1D58_bss) == 0x82001D58 &&
        SIZEOF(.fragment16_state_1D58_bss) == 352,
        "fragment 16 grid state input footprint changed");
-
-ASSERT(SIZEOF(.fragment4_archive_dispatch_table) == 112,
-       "fragment 4 archive dispatch table footprint changed");
 
 ASSERT(SIZEOF(.fragment21_state_dispatch_table) == 48,
        "fragment21 state dispatch table must keep nine cases plus IDO alignment");
