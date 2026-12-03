@@ -1314,7 +1314,7 @@ void func_800711B8(s32 arg0)
 {
   s32 var_v0;
   s32 var_v1;
- do { var_v0 = 0; do { var_v1 = 8 * 0; loop_2: var_v1 += 1; if (var_v1 != 2) { goto loop_2; } var_v0 += 1; } while (var_v0 != 8); } while (0);
+ do { var_v0 = 0; do { var_v1 = 0; loop_2: var_v1 += 1; if (var_v1 != 2) { goto loop_2; } var_v0 += 1; } while (var_v0 != 8); } while (0);
 }
 
 void func_800711EC(s32 arg0) {

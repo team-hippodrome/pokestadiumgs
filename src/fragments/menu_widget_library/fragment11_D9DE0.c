@@ -125,7 +125,7 @@ s32 func_81602940(s32 arg0) {
 }
 
 s32 func_81602AEC(u8 *arg0, u8 *arg1) {
-    s32 changed = (arg0 == 0) * 0;
+    s32 changed = 0;
     s32 step = (s32)(func_816092FC() * 0.4f);
     if (step <= 0) step = 1;
     if (arg1[0] != arg0[0]) {

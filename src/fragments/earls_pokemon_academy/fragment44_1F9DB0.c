@@ -382,7 +382,7 @@ s32 func_8AF0C7C8(u8 *arg0, u8 *arg1) {
 /* mkdraft:func_8AF0C7C8 end */
 
 u8 func_8AF0C96C(u8 *arg0) {
-    volatile u8 pad; // FAKE: never accessed; without it the function does not match (diff score 40)
+    u8 pad; // FAKE: never accessed; without it the function does not match (diff score 40)
     u8 values[4];
     u8 minimum;
     u32 index;

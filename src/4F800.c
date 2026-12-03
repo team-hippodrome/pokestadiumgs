@@ -1,4 +1,5 @@
 #include "global.h"
+#include <PR/os_internal_reg.h>
 extern Gfx D_80097218[];
 #include "4F800.h"
 #include "44E70.h"
@@ -675,7 +676,6 @@ s32 func_800506A4(u8 *arg0) {
     return result;
 }
 
-extern void __osSetFpcCsr();
 extern void Sched_InitClientQueue();
 extern void func_80005568();
 void GbTower_AudioThread(s32 arg0) {

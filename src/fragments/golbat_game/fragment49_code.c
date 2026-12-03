@@ -2325,23 +2325,23 @@ void func_86106630(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     o->f50 = arg4;
 }
 
-void func_86106688(void) {
+s32 func_86106688(void) {
     f32 var_fv0;
 
     var_fv0 = (*(f32 *)((u8 *)(D_87F119DC) + (0x4C)));
-    if (D_8610AC74 < var_fv0) {
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) = (f32) D_8610AC74;
+    if (199.3542f < var_fv0) {
+        (*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) = 199.3542f;
         (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x14))) * -1.0f);
         var_fv0 = (*(f32 *)((u8 *)(D_87F119DC) + (0x4C)));
     }
-    if (var_fv0 < D_8610AC78) {
-        (*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) = (f32) D_8610AC78;
+    if (var_fv0 < -209.00037f) {
+        (*(f32 *)((u8 *)(D_87F119DC) + (0x4C))) = -209.00037f;
         (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) = (f32) ((*(f32 *)((u8 *)(D_87F119DC) + (0x14))) * -1.0f);
     }
 }
 
 void func_86106710(void) {
-    f32 scale = D_8610AC7C;
+    f32 scale = 0.97f;
 
     D_87F119DC->unk_10.x *= scale;
     D_87F119DC->unk_10.y *= scale;
@@ -2349,7 +2349,81 @@ void func_86106710(void) {
     D_87F119DC->unk_48.y += D_87F119DC->unk_10.y;
 }
 
-#pragma GLOBAL_ASM("hand_asm/fragments/golbat_game/func_86106784_rodata_manual.s")
+s32 func_86106784(void) {
+    s32 result;
+    unk_func_87F0277C *other;
+    u8 *slot;
+    f32 dir_x;
+    f32 dir_y;
+    void *obj;
+    u8 *color;
+    s32 limit = 60;
+    s32 interval = 3;
+    u32 rand3;
+    u32 rand2;
+    u32 rand1;
+    u32 rand0;
+
+    other = D_87F119DC->unk_20;
+    result = func_86106504(D_87F119DC);
+    if ((other != NULL) && (other->unk_0C & 0x100000)) {
+        slot = (u8 *)(u32)D_8610AD20 + (s32)other->unk_20 * 0x2C + 0x8DE0;
+        if (D_87F119DC->unk_0C & 0x2000000) {
+            D_87F119DC->unk_48.x = other->unk_48.x + D_87F119DC->unk_10.x;
+            D_87F119DC->unk_48.y = other->unk_48.y + D_87F119DC->unk_10.y;
+        } else {
+            dir_x = ((D_87F119DC->unk_48.x < other->unk_48.x) ? 1.0f : -1.0f) * 0.5f;
+            dir_y = ((D_87F119DC->unk_48.y < other->unk_48.y) ? 1.0f : -1.0f) * 0.5f;
+            D_87F119DC->unk_10.x += dir_x;
+            D_87F119DC->unk_10.y += dir_y;
+            func_86106710();
+            if (func_861060F8(D_87F119DC, other)) {
+                D_87F119DC->unk_0C |= 0x2000000;
+                D_87F119DC->unk_10.x = D_87F119DC->unk_48.x - other->unk_48.x;
+                D_87F119DC->unk_10.y = D_87F119DC->unk_48.y - other->unk_48.y;
+                *(s32 *)(slot + 0x28) += 1;
+            }
+            if (*(s32 *)(slot + 0x28) > 0) {
+                func_861061B0((s32)other->unk_20);
+                D_87F119DC->unk_0C |= 0x40000000;
+                D_87F119DC->unk_1C = 0;
+                D_87F119DC->unk_10.x = D_87F119DC->unk_10.y = 0.0f;
+                D_87F119DC->unk_0C &= 0x7FFFFFFF;
+                D_87F119DC->unk_10.x = ((2.0f * ((f32)func_8003570C() / 4294967296.0f)) - 1.0f) * 30.0f;
+                D_87F119DC->unk_10.y = ((2.0f * ((f32)func_8003570C() / 4294967296.0f)) - 1.0f) * 30.0f;
+                D_87F119DC->unk_1C = 0;
+                D_87F119DC->unk_20 = NULL;
+            }
+        }
+    } else {
+        func_86106710();
+        D_87F119DC->unk_48.x += -4.0f;
+    }
+    func_86106688();
+    if ((D_87F119DC->unk_1C < limit) && ((D_87F119DC->unk_1C % interval) == 0)) {
+        rand0 = func_8003570C();
+        rand1 = func_8003570C();
+        rand2 = func_8003570C();
+        // rand3 and the call share one line: as1 schedules by source line.
+        rand3 = func_8003570C(); obj = func_87F0328C((u8 *)(u32)D_8610AD20 + 0x8FF8, 1,
+                            ((2.0 * ((f32)rand0 / 4294967296.0f)) - 1.0) * 30.0 + D_87F119DC->unk_48.x,
+                            ((2.0 * ((f32)rand1 / 4294967296.0f)) - 1.0) * 30.0 + D_87F119DC->unk_48.y,
+                            ((2.0 * ((f32)rand2 / 4294967296.0f)) - 1.0) * 30.0 + D_87F119DC->unk_48.z,
+                            1.5f, (rand3 & 0xF) + 0xF);
+        if (obj != NULL) {
+            color = *(u8 **)((u8 *)obj + 0x20);
+            color[0x10] = 0xFF;
+            color[0x11] = 0xFF;
+            color[0x12] = 0xFF;
+            color[0x13] = 0xFF;
+            color[0x14] = 0xFF;
+            color[0x15] = 0xFF;
+            color[0x17] = 0xFF;
+            color[0x16] = 0;
+        }
+    }
+    return result;
+}
 
 // Retail passes func_86106504's return through in v0 (jal, result not consumed;
 // epilogue restores ra and returns without touching v0), so the wrapper is

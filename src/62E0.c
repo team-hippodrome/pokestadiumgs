@@ -1,4 +1,5 @@
 #include "global.h"
+#include <PR/os_internal_reg.h>
 #include "62E0.h"
 #include "57C0.h"
 #include "dp_intro.h"
@@ -62,7 +63,6 @@ void func_800057DC(void) {
 }
 
 
-extern void __osSetFpcCsr(s32);
 extern void func_80005568(void *);
 
 void func_800058B4(UNUSED void *arg0) {

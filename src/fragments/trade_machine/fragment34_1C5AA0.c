@@ -749,6 +749,9 @@ void func_8850A2F4(void) {
     }
 }
 
+// base - t * delta / 10, rounded half away from zero.
+#define STEP_ROUND(base, t, delta) (s16)(((base) - ((t) * (delta)) / 10.0f) + (((base) > ((t) * (delta)) / 10.0f) ? 0.5f : -0.5f))
+
 // Same body as Pokemon Stadium's TradeCable_UpdateSequenceSlideVertical, computed in floats:
 // counts unk_18 down, interpolates unk_04, unk_06, unk_10 and unk_0C (state 4 runs the
 // countdown in reverse), and at 0 moves to sequence state 5 (from state 4) or 3.
@@ -760,10 +763,10 @@ void func_8850A3F0(void) {
     if (D_88523030.unk_00 == 4) {
         var_v0 = 10 - var_v0;
     }
-    D_88523030.unk_04 = (s16)((190.0f - (var_v0 * 210) / 10.0f) + ((190.0f > (var_v0 * 210) / 10.0f) ? 0.5f : -0.5f));
-    D_88523030.unk_06 = (s16)((-43.0f - (var_v0 * -67) / 10.0f) + ((-43.0f > (var_v0 * -67) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_04 = STEP_ROUND(190.0f, var_v0, 210);
+    D_88523030.unk_06 = STEP_ROUND(-43.0f, var_v0, -67);
     D_88523030.unk_10 = 1.9f - (var_v0 * 0.39999998f) / 10.0f;
-    D_88523030.unk_0C = (s16)((167.0f - (var_v0 * -3) / 10.0f) + ((167.0f > (var_v0 * -3) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_0C = STEP_ROUND(167.0f, var_v0, -3);
     if (D_88523030.unk_18 <= 0) {
         if (D_88523030.unk_00 == 4) {
             func_8850A0EC(5);
@@ -789,7 +792,7 @@ void func_8850A5CC(void) {
 extern void func_8850A0EC(s32);
 void func_8850A614(void) {
     D_88523030.unk_18--;
-    D_88523030.unk_04 = (s16)((-420.0f - (D_88523030.unk_18 * -610) / 10.0f) + ((-420.0f > (D_88523030.unk_18 * -610) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_04 = STEP_ROUND(-420.0f, D_88523030.unk_18, -610);
     if (D_88523030.unk_18 <= 0) {
         func_8850A0EC(7);
     }
@@ -809,10 +812,10 @@ void func_8850A6C8(void) {
 // at 0 it moves to sequence state 5 (from state 8) or 10.
 void func_8850A710(void) {
     D_88523030.unk_18--;
-    D_88523030.unk_04 = (s16)((-20.0f - (D_88523030.unk_18 * 400) / 10.0f) + ((-20.0f > (D_88523030.unk_18 * 400) / 10.0f) ? 0.5f : -0.5f));
-    D_88523030.unk_06 = (s16)((24.0f - (D_88523030.unk_18 * 67) / 10.0f) + ((24.0f > (D_88523030.unk_18 * 67) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_04 = STEP_ROUND(-20.0f, D_88523030.unk_18, 400);
+    D_88523030.unk_06 = STEP_ROUND(24.0f, D_88523030.unk_18, 67);
     D_88523030.unk_10 = 1.5f - (D_88523030.unk_18 * -0.39999998f) / 10.0f;
-    D_88523030.unk_0C = (s16)((170.0f - (D_88523030.unk_18 * 3) / 10.0f) + ((170.0f > (D_88523030.unk_18 * 3) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_0C = STEP_ROUND(170.0f, D_88523030.unk_18, 3);
     if (D_88523030.unk_18 <= 0) {
         if (D_88523030.unk_00 == 8) {
             func_8850A0EC(5);
@@ -853,8 +856,8 @@ void func_8850A988(void) {
     if (v < 0) {
         v = 0;
     }
-    D_88523030.unk_04 = (s16)((450.0f - (v * 470) / 10.0f) + ((450.0f > (v * 470) / 10.0f) ? 0.5f : -0.5f));
-    D_88523030.unk_06 = (s16)((24.0f - (v * 0) / 10.0f) + ((24.0f > (v * 0) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_04 = STEP_ROUND(450.0f, v, 470);
+    D_88523030.unk_06 = STEP_ROUND(24.0f, v, 0);
     if (D_88523030.unk_18 < -5) {
         func_8850A0EC(0xD);
         func_88509F68(0);
@@ -867,8 +870,8 @@ void func_8850AAA8(void) {
     if (v < 0) {
         v = 0;
     }
-    D_88523030.unk_04 = (s16)((-500.0f - (v * -950) / 10.0f) + ((-500.0f > (v * -950) / 10.0f) ? 0.5f : -0.5f));
-    D_88523030.unk_06 = (s16)((24.0f - (v * 0) / 10.0f) + ((24.0f > (v * 0) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_04 = STEP_ROUND(-500.0f, v, -950);
+    D_88523030.unk_06 = STEP_ROUND(24.0f, v, 0);
     if (D_88523030.unk_18 < -5) {
         func_8850A0EC(0xF);
         func_88509F68(1);
@@ -877,8 +880,8 @@ void func_8850AAA8(void) {
 
 void func_8850ABCC(void) {
     D_88523030.unk_18--;
-    D_88523030.unk_04 = (s16)((-20.0f - (D_88523030.unk_18 * 480) / 10.0f) + ((-20.0f > (D_88523030.unk_18 * 480) / 10.0f) ? 0.5f : -0.5f));
-    D_88523030.unk_06 = (s16)((24.0f - (D_88523030.unk_18 * 0) / 10.0f) + ((24.0f > (D_88523030.unk_18 * 0) / 10.0f) ? 0.5f : -0.5f));
+    D_88523030.unk_04 = STEP_ROUND(-20.0f, D_88523030.unk_18, 480);
+    D_88523030.unk_06 = STEP_ROUND(24.0f, D_88523030.unk_18, 0);
     if (D_88523030.unk_18 <= 0) {
         func_8850A0EC(0x11);
         func_885084EC(0, 8);

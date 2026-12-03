@@ -19,7 +19,7 @@ s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
 
     old_mask = osSetIntMask(OS_IM_NONE);
-    if (!(IO_READ(PI_STATUS_REG) & 3) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
+    if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) && (IO_READ(PI_DOM1_ADDR2 + 0xD10) & 0xFFFF) != 1024) {
         value = -64;
     }
     osSetIntMask(old_mask);
@@ -694,7 +694,7 @@ void func_827020F4(void *arg0)
 void func_8270216C(void *arg0) {
     void *sp34;
     void *sp20;
-    volatile s32 reserve[2];
+    s32 reserve[2];
     void *temp_v0;
 
     sp20 = (u8 *)arg0 + 0x34;
@@ -829,7 +829,7 @@ void func_82702528(void *arg0) {
     void *sp24;
     void *temp_a2;
     void *temp_v0;
-    volatile s32 reserve[2];
+    s32 reserve[2];
 
     temp_a2 = (u8 *)arg0 + 0x34;
     sp24 = temp_a2;
@@ -978,7 +978,7 @@ void func_82702A2C(void *arg0, s32 arg1) {
         s16 unk_02;
         void *data;
     } *panel;
-    volatile s32 reserve[4];
+    s32 reserve[4];
     extern struct IDs5 { s16 a, b, c, d, e; } D_827032D8;
     struct IDs5 sp38;
     u8 *sp34;
@@ -1018,7 +1018,7 @@ void func_82702BC8(arg0, arg1)
 void *arg0;
 s32 arg1;
 {
-    volatile s32 reserve[2];
+    s32 reserve[2];
     s32 sp2C;
     s32 sp28;
     u8 *sp24;
@@ -1045,7 +1045,7 @@ s32 arg1;
 
 extern struct IDs { s16 a, b, c; } D_827032E8;
 void func_82702CD8(arg0, arg1) void *arg0; s32 arg1; {
-    volatile s32 reserve[2];
+    s32 reserve[2];
     struct IDs sp30;
     s32 sp2C;
     u8 *sp28;

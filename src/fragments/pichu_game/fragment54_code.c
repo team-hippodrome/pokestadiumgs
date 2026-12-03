@@ -212,7 +212,6 @@ void func_86600678(void) {
     s32 pad[4]; // FAKE
     s32 flagB;
     s32 flagA;
-    s32 pad2; // FAKE
     s32 r;
     s32 a0;
     s32 base;
@@ -520,7 +519,7 @@ extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 void func_86601188(s32 arg0, s32 arg1) {
     // Stack filler: retail keeps the named locals at 0x30-0x4C and spills arg0
     // at 0x58; dropping these two slots moves every local and breaks the frame.
-    volatile s32 pad[2];
+    s32 pad[2];
     s32 type;
     s32 color;
     s32 zscale;
@@ -648,7 +647,7 @@ extern s32 D_86606B40[][2];
 extern u8 D_866072E8[];
 extern void func_87F03884(void *, s32, void *, f32, f32, f32, s32, f32, s32);
 void func_866016D0(s32 arg0) {
-    volatile s32 pad[3];
+    s32 pad[3];
     u32 rand1;
     u32 rand0;
     u32 rand2;
@@ -1599,7 +1598,6 @@ void func_86603604(void) {
     scale2 = scale = (f32)((f64)alpha * 0.02 + 0.7);
     h = 1024.0f;
     off = (0.7 - (f64)scale) / 2; // FAKE
-    off = (0.7 - (f64)scale) / 2; // FAKE
     for (i = 0; i < 4; i++) {
         if (*(u8 *)((u8 *)D_86607224.panel + 0x2180) != 4) {
             g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
@@ -1625,7 +1623,6 @@ void func_86603604(void) {
             if (alpha == 0) {} // FAKE
             func_87F0D600(&D_86607224.unk14, i, D_86606E4C[i][0] + D_86606E94[i][0] * alpha + ox,
                           D_86606E4C[i][1] + D_86606E94[i][1] * alpha + oy, scale, scale);
-                          if (i == 0) {} // FAKE
             if (D_8660680C == 0) {} else {
                 g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
                 tex = (u8 *)func_8004C990(0x19A, 0);
@@ -1640,7 +1637,6 @@ void func_86603604(void) {
                         D_86606808--;
             if (ox == 0) {} // FAKE
                     }
-                    v = *p86606824; v = v; // FAKE
                 } else {
                     zero = 0;
                     jitter = zero;
@@ -1671,6 +1667,7 @@ void func_86603604(void) {
                         GfxRect_DrawTextured((s16)(D_86606E6C[i][0] + 5), (s16)(D_86606E6C[i][1] + 3),
                                              (s16)(s32)(val + ((val > 0.0f) ? 0.5f : -0.5f)), *(s16 *)(tex + 2),
                                              0, 0, (s32)(inv0 + ((inv0 > 0.0f) ? 0.5f : -0.5f)), 0x400, 0);
+                                             if (alpha == 0) {} // FAKE
                         tex = (u8 *)func_8004C990(0x199, 1);
                         func_8004D1FC(tex);
                         g2 = D_800D0510++; g2->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(0, 8, 8) | _SHIFTL(0, 0, 8)); g2->words.w1 = (_SHIFTL(0xFF, 24, 8) | _SHIFTL(0xFF, 16, 8) | _SHIFTL(0xFF, 8, 8) | _SHIFTL(((10 - F54REC(rec, 0x54)) < 0 ? -(10 - F54REC(rec, 0x54)) : (10 - F54REC(rec, 0x54))) * 20, 0, 8));
