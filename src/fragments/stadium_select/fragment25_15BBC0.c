@@ -18,9 +18,22 @@
  * asm-owned, starting at D_82104130) begins at 0x82104130. */
 const u16 D_82104110[4] = {0, 1, 2, 0};
 
-u8 *func_82101B80(u8 *arg0)
-{
-  return (arg0 + ((*((u32 *) (arg0 + 0x24))) * 8)) + ((0, 4));
+// 0x2C-byte record built by func_82101B94: an angle, four (x, y) points, the index of
+// the current point and a step scale.
+typedef struct Ring25 {
+    f32 angle;
+    struct {
+        f32 x;
+        f32 y;
+    } points[4];
+    u32 current;
+    f32 scale;
+} Ring25;
+
+u8 *func_82101B80(u8 *arg0) {
+    Ring25 *ring = (Ring25 *)arg0;
+
+    return (u8 *)&ring->points[ring->current];
 }
 
 /* mkdraft:func_82101B94 begin */
