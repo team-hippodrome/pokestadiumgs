@@ -53,7 +53,39 @@ s32 func_8150019C(GbEmuContext* emu) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815001E4.s")
+// Selects the MBC ROM bank through the Transfer Pak, switching to ROM banking mode and
+// writing the upper bank bits (bank / 32) when they change.
+s32 func_815001E4(GbEmuContext* emu, s32 rom_bank) {
+    s32 upper_bank;
+    s32 ret;
+
+    ret = 0;
+    emu->pakRamBank = 0xFF;
+    if (emu->pakMbcMode != 0) {
+        emu->pakRomBank = 0xFFFFU;
+        ret = func_81500078(emu, 0x6000, 0);
+        if (ret == 0) {
+            emu->pakMbcMode = 0U;
+        }
+    }
+    if (ret == 0) {
+        if (rom_bank != emu->pakRomBank) {
+            upper_bank = rom_bank / 32;
+            if (upper_bank != ((s32)emu->pakRomBank / 32)) {
+                emu->pakRomBank = 0xFFFEU;
+                ret = func_81500078(emu, 0x4000, upper_bank);
+            }
+            if (ret == 0) {
+                emu->pakRomBank = 0xFFFDU;
+                ret = func_81500078(emu, 0x2100, rom_bank);
+                if (ret == 0) {
+                    emu->pakRomBank = (u16)rom_bank;
+                }
+            }
+        }
+    }
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815002BC.s")
 
