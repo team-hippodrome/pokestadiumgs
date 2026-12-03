@@ -539,7 +539,7 @@ void func_8410C720(u8 *arg0, u8 *arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
     s16 angle0;
 
     D_841911E8 = func_8410B330(arg0);
-    BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x3C), -0xE38, *(s16 *)((u8 *)&arg5 + 2));
+    BattleAnim_StepToS16((s16 *)(D_841911E8 + 0x3C), -0xE38, (s16)arg5);
     func_841203B4(arg0 + 0xB8, arg3, ((unk_D_841911E0 *)D_841911E8)->unk_44 * arg4);
     ((unk_D_841911E0 *)D_841911E8)->unk_54 = ((S1_unk_D_86002F34_00C *)arg0)->unk_60.at.y;
     func_841203B4(D_841911E8 + 0x44, 0.15f, 0.03f);
