@@ -2017,7 +2017,6 @@ extern f32 D_834048F8;
 extern s32 D_834048FC[1];
 extern s32 D_83404900;
 extern u8 D_83500000[];
-extern s32 D_83503BA8;
 extern s32 D_83503BB4;
 extern f32 D_83503E40;
 extern f32 D_83503E44;
