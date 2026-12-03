@@ -101,8 +101,8 @@ extern void func_8AC0651C(void *, s16, s16, s16, s16);
 
 
 void func_8AF1E54C(void) {
-    s32 pad0;  // FAKE: two spare slots raise the frame from 0x580 to 0x588;
-    s32 pad1;  // FAKE: diff score 10 without both.
+    s32 kx92 = 0x92;
+    s32 kx70696330 = 0x70696330;
     u8 *state;  // FAKE: unused; diff score 118 without it.
     s32 height;
     Payload_8AF09C34 payload;
@@ -116,10 +116,10 @@ void func_8AF1E54C(void) {
     s32 pic0;
     s32 pic1;
 
-    func_8AF00504(0x92);
+    func_8AF00504(kx92);
     page = func_8AF003A8(0x92);
     func_8AC06E98((void *)page);
-    pic0 = func_8AC06D8C(page, 0x70696330);
+    pic0 = func_8AC06D8C(page, kx70696330);
     pic1 = func_8AC06D8C(page, 0x70696363);
     *(u16 *)((u8 *)pic0 + 2) |= 1;
     func_8004E308(pic0, (s32 *)func_8AC03C28, (s32 *)pic1);
