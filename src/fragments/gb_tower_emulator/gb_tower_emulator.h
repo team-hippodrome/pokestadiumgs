@@ -63,19 +63,22 @@ typedef struct GbEmuContext {
     /* 0x5D24 */ u8 unk_5D24[0x20];
     /* 0x5D44 */ u8 probeValid; // set once the probe block has been written and verified
     /* 0x5D45 */ u8 unk_5D45;
-    /* 0x5D46 */ u8 unk_5D46[0x2];
+    /* 0x5D46 */ u8 unk_5D46;
+    /* 0x5D47 */ u8 unk_5D47; // Transfer Pak thread request
     /* 0x5D48 */ volatile u8 unk_5D48; // nonzero while the Transfer Pak thread is busy
     /* 0x5D49 */ u8 unk_5D49;
     /* 0x5D4A */ u8 unk_5D4A; // Transfer Pak connected
     /* 0x5D4B */ u8 status;
     /* 0x5D4C */ u8 unk_5D4C; // controller port
-    /* 0x5D4D */ u8 unk_5D4D;
+    /* 0x5D4D */ s8 unk_5D4D; // Transfer Pak retry budget
     /* 0x5D4E */ u8 pakRamBank; // MBC RAM bank last written through the Transfer Pak
     /* 0x5D4F */ u8 pakMbcMode; // MBC banking mode last written through the Transfer Pak
     /* 0x5D50 */ u8 unk_5D50;
     /* 0x5D51 */ u8 unk_5D51; // nonzero: func_81500B4C writes the MBC3 clock instead of a RAM page
     /* 0x5D52 */ u8 unk_5D52;
-    /* 0x5D53 */ u8 unk_5D53[0x7];
+    /* 0x5D53 */ u8 unk_5D53;
+    /* 0x5D54 */ volatile u8 unk_5D54;
+    /* 0x5D55 */ u8 unk_5D55[0x5];
     /* 0x5D5A */ u8 rtcRegisters[5]; // cartridge MBC3 clock registers 0x08-0x0C, latched by func_815009E0
     /* 0x5D5F */ u8 unk_5D5F[0x5];
     /* 0x5D64 */ u8 unk_5D64[6]; // running clock: frames, then the five MBC3 clock registers

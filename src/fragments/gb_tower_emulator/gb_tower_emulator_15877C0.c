@@ -594,6 +594,10 @@ void func_81500E44(GbEmuContext* emu, s32 bank, u8* data) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500F7C.s")
 
+extern s32 D_81530F58; // fast-boot bank whose last four checksummed bytes are patched in place
+u8* func_8150D444(GbEmuContext* emu, s32 bank);
+s32 func_81500B4C(GbEmuContext* emu);
+
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815012FC.s")
 
 s32 func_81501C50(s32 dst, s32 src) {
