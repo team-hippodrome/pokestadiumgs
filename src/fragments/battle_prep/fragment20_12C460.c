@@ -5677,6 +5677,7 @@ void func_826129AC(void *arg0) {
     u32 mode;
 
     ready = 1;
+    mode = 2;
     first = func_82604C40(7, 0, (u8 *)arg0 + 0x114, 0x14);
     state = **(u8 ***)((u8 *)arg0 + 0x110);
     for (i = 0; i < *(s16 *)((u8 *)arg0 + 0x18); i++) {
@@ -5707,8 +5708,6 @@ void func_826129AC(void *arg0) {
                             if (*(u16 *)((u8 *)arg0 + 4) & 0x10) {
                                 *(s16 *)((u8 *)arg0 + 2) = 14;
                             } else {
-                                mode = 2;
-                                if (!arg0) {} // FAKE
                                 *(s16 *)((u8 *)arg0 + 2) = 19;
                                 *(s32 *)(*(u8 **)((u8 *)arg0 + 0x110) + 0x9C) = mode;
                             }
