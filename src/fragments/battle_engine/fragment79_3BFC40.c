@@ -1310,7 +1310,7 @@ void func_84153D94(void *arg0, u8 arg1) {
 
 
 void func_84153E28(void *arg0, u8 arg1) {
-    s32 unused; // FAKE: unused; without it the byte locals move to 0x2e/0x2f.
+    s32 effect;
     u8 selected_move;
     u8 roll;
 
@@ -1319,7 +1319,8 @@ void func_84153E28(void *arg0, u8 arg1) {
     if (selected_move == 0)
         return;
     if (func_84154B24() == arg1) {
-        switch (func_80062D20(selected_move)) {
+        effect = func_80062D20(selected_move);
+        switch (effect) {
         case 1:
         BattlePlan_ScoreSleep(arg0, arg1, 0xFF);
             break;
