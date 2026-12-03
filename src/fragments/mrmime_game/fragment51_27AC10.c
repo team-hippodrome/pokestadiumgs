@@ -227,10 +227,10 @@ s32 func_86305694(u8 *arg0) {
     s32 dot_negative;
     f32 *start;
     f32 *probe;
-    s32 kx20 = 0x20;
+    s32 pad0;  // FAKE: two unused words inflate the frame to 0x48; without
     s32 pad1;  // them every stack slot lands 8 bytes low (diff score 68).
 
-    probe = (f32 *)(arg0 + kx20);
+    probe = (f32 *)(arg0 + 0x20);
     start = probe;
     result = 1;
     if (func_8630557C(arg0, *(u8 **)(arg0 + 0xC), probe, -*(f32 *)(arg0 + 0x40), -*(f32 *)(arg0 + 0x44), &dot_negative) != 0) {
