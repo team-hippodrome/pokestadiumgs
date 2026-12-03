@@ -1649,7 +1649,7 @@
     subsegments:
     - [0x3365F0, textbin, fragments/credits/fragment66_header]
     - [0x336610, c,       fragments/credits/fragment66_code]
-    - [0x33B4A0, data,    fragments/credits/fragment66_data]
+    - [0x33B4A0, .data,   fragments/credits/fragment66_code]
     - [0x33BB90, .rodata, fragments/credits/fragment66_code]
     - [0x33BC40, rodata,  fragments/credits/fragment66_tail]
   

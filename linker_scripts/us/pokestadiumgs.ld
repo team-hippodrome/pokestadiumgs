@@ -4809,8 +4809,6 @@ SECTIONS
         build/asm/us/data/fragments/credits/fragment66_header.o(.data);
         fragments_66_fragment66_code = .;
         build/src/fragments/credits/fragment66_code.o(.data);
-        fragments_66_fragment66_data_data = .;
-        build/asm/us/data/fragments/credits/fragment66_data.data.o(.data);
         fragment66_DATA_END = .;
         fragment66_DATA_SIZE = ABSOLUTE(fragment66_DATA_END - fragment66_DATA_START);
         fragment66_RODATA_START = .;

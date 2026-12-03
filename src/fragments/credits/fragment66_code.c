@@ -16,6 +16,8 @@
 #include "40600.h"
 #include "4CC20.h"
 #include "controller.h"
+
+extern u8 D_1000000[];
 /* Two six-word bounds records used by the event callbacks and renderer. */
 static F66OutputBounds sFirstBounds;
 static F66OutputBounds sSecondBounds;
@@ -31,7 +33,6 @@ F66RecView;
 #define F66_RECS ((F66RecView *)0)
 #endif
 #define F66_TIMERS ((F66Timer *)&D_82E07130)
-extern F66TimerTable D_82E04F84;
 
 s32 func_82E00020(s32 arg0, u8 *arg1) {
     s32 numerator = 5;
@@ -452,6 +453,32 @@ s32 func_82E01A00(s32 kind, u8 *state)
 /* mkdraft:func_82E01A00 end */
 
 
+// Start of fragment 66's .data (0x82E04EB0); func_82E01CE8's statics follow D_82E05440.
+u32 D_82E04EB0[] = {
+    0x0C00FFFF, 0x05000000, 0x0B00001E, 0x00000000,
+    0x028001E0, 0x00000000, 0x00000000, 0x000003E8,
+    0x05000000, 0x0D000000, 0x05000000, 0x14000000,
+    0x002D0019, 0xFFFFFF28, 0x14000000, 0x002D0019,
+    0x80808028, 0x16646464, 0x0F000002, 0x05000000,
+    0x0A000000, (u32)&D_80126420, 0x06000000, 0x06000000,
+    0x06000000, 0x06000000, (u32)&D_1000000,
+};
+u32 D_82E04F1C[] = {
+    0x17000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x05000000, 0x22060000, 0x00000000,
+    0x08000000, (u32)func_82E04AE4, 0x00000000, 0x06000000,
+    (u32)&D_1000000,
+};
+u32 D_82E04F50[] = {
+    0x17000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000000, 0x05000000, 0x22060000, 0x00000000,
+    0x08000000, (u32)func_82E04E60, 0x00000000, 0x06000000,
+    (u32)&D_1000000,
+};
+F66TimerTable D_82E04F84 = { { { -1, NULL, 0 } } };
+s32 D_82E0543C = 0;
+s32 D_82E05440 = 0;
+
 s32 func_82E01CE8(s32 kind, u8 *event) {
     static s32 D_82E05444 = 1;
     static s32 D_82E05448 = 0;
@@ -584,6 +611,57 @@ s32 func_82E01CE8(s32 kind, u8 *event) {
     return 0;
 }
 
+Gfx D_82E05450[] = {
+    {{ 0xE7000000, 0x00000000 }},
+    {{ 0xE3000A01, 0x00000000 }},
+    {{ 0xE200001C, 0x0F0A4000 }},
+    {{ 0xE3000C00, 0x00000000 }},
+    {{ 0xFCFFFFFF, 0xFFFCF87C }},
+    {{ 0xDF000000, 0x00000000 }},
+    {{ 0xE7000000, 0x00000000 }},
+    {{ 0xE3000A01, 0x00000000 }},
+    {{ 0xE200001C, 0x0F0A4000 }},
+    {{ 0xE3000C00, 0x00000000 }},
+    {{ 0xFCFFFFFF, 0xFFFCF87C }},
+    {{ 0xDF000000, 0x00000000 }},
+    {{ 0xD7000000, 0x80008000 }},
+    {{ 0xE7000000, 0x00000000 }},
+    {{ 0xE3000A01, 0x00000000 }},
+    {{ 0xE3000C00, 0x00000000 }},
+    {{ 0xE3001201, 0x00000000 }},
+    {{ 0xE3001001, 0x00000000 }},
+    {{ 0xE2001E01, 0x00000000 }},
+    {{ 0xFC50FEA1, 0xFFFFFBFD }},
+    {{ 0xE200001C, 0x00504340 }},
+    {{ 0xDF000000, 0x00000000 }},
+};
+Gfx D_82E05500[] = {
+    {{ 0xD7000000, 0x80008000 }},
+    {{ 0xE7000000, 0x00000000 }},
+    {{ 0xE3000A01, 0x00000000 }},
+    {{ 0xE3000C00, 0x00000000 }},
+    {{ 0xE3001201, 0x00000000 }},
+    {{ 0xE3001001, 0x00000000 }},
+    {{ 0xE2001E01, 0x00000000 }},
+    {{ 0xFCFFFFFF, 0xFFFEFB7D }},
+    {{ 0xE200001C, 0x00504340 }},
+    {{ 0xDF000000, 0x00000000 }},
+};
+Gfx D_82E05550[] = {
+    {{ 0xD9FFF9FF, 0x00000000 }},
+    {{ 0xFC129BFF, 0xFFFFFE38 }},
+    {{ 0xFB000000, 0xFFFFFFFF }},
+    {{ 0xD7000002, 0xFFFFFFFF }},
+    {{ 0xDF000000, 0x00000000 }},
+};
+Gfx D_82E05578[] = {
+    {{ 0xD9FFF9FF, 0x00000000 }},
+    {{ 0xFC12EBFF, 0xFFFFFE38 }},
+    {{ 0xFB000000, 0xFFFFFFFF }},
+    {{ 0xD7000002, 0xFFFFFFFF }},
+    {{ 0xDF000000, 0x00000000 }},
+};
+
 s32 func_82E02378(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
@@ -642,7 +720,6 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
 extern void ModelRenderer_InitDisplayRoots(void);
 extern void func_8003F018(void*);
 extern void func_80021ED8(s32);
-extern u8 D_82E04EB0[], D_82E04F1C[], D_82E04F50[];
 extern u8 D_82E05660[], D_82E057C8[];
 extern s32 D_82E05650, D_82E05654, D_82E05658, D_82E0565C;
 void func_82E02508(void) {

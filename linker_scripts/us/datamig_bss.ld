@@ -562,12 +562,6 @@ SECTIONS
     {
         build/src/fragments/credits/fragment66_code.o(.bss)
     }
-    /* func_82E01CE8's three function statics in fragment 66's loaded data
-     * (D_82E05444..D_82E0544C); the retail data image supplies their values. */
-    .fragment66_intro_state_data 0x82E05444 (NOLOAD) : SUBALIGN(4)
-    {
-        build/src/fragments/credits/fragment66_code.o(.data)
-    }
     /* Real command queue: explicit all-zero C data, loader cleared. */
     .audio_queue_prefix_bss 0x800D1A90 (NOLOAD) : SUBALIGN(8)
     {
@@ -664,8 +658,6 @@ ASSERT(SIZEOF(.fragment57_dialog_context_bss) == 0x100,
 
 ASSERT(SIZEOF(.fragment66_output_bounds_bss) == 0x3150,
        "fragment66 runtime bss must end after func_82E01CE8's counters");
-ASSERT(SIZEOF(.fragment66_intro_state_data) == 16,
-       "fragment66 intro state must retain its 16-byte aligned footprint");
 
 ASSERT(SIZEOF(.fragment19_transition_5E68_bss) == 128,
        "fragment19 transition records must retain their native aligned input footprint");
