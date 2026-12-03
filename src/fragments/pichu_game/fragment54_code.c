@@ -1625,7 +1625,6 @@ void func_86603604(void) {
             if (alpha == 0) {} // FAKE
             func_87F0D600(&D_86607224.unk14, i, D_86606E4C[i][0] + D_86606E94[i][0] * alpha + ox,
                           D_86606E4C[i][1] + D_86606E94[i][1] * alpha + oy, scale, scale);
-                          if (i == 0) {} // FAKE
             if (D_8660680C == 0) {} else {
                 g = D_800D0510++; g->words.w0 = _SHIFTL(G_DL, 24, 8) | _SHIFTL(G_DL_PUSH, 16, 8) | _SHIFTL(0, 0, 16); g->words.w1 = (unsigned int)(D_80094E38);
                 tex = (u8 *)func_8004C990(0x19A, 0);

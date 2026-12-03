@@ -201,7 +201,6 @@ void func_8290367C(void) {
     if (value == 0) {}
     if (rec == 0) {}
     if (channel == 0) {}
-    if (row == 0) {}
     color = D_829120A4;
     // FAKE: the four statements below share one source line on purpose. as1 orders the
     // hoisted preheader instructions by .loc line, and ugen already emits them in the

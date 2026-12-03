@@ -185,7 +185,6 @@ extern s32 func_81600DA8(void *, void *);
 void func_813074E4(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
   arg2 += ((*((s32 *) (((u8 *) arg0) + 0x137E8))) != 0) ? (0x30) : (0x57);
- if (0) { }
   arg3 = (func_81306F20(arg0) + ((0, arg3))) - 0x20;
   if (func_81600DA8(arg1, (void *) 0x494E4449) != 0)
   {

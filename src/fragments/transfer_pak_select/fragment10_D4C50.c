@@ -33,7 +33,6 @@ void func_828000CC(u8 *arg0) {
 
     func_800088DC();
     func_81607408();
-    if (1) {} // karodo: diff score 55 without it.
     // Word at +4 of the s16 parameter block that func_82800020 stores at +0xB8.
     flags = *(s32 *)(*(u8 **)(arg0 + 0xB8) + 4);
     if (flags & 0x80000) {
