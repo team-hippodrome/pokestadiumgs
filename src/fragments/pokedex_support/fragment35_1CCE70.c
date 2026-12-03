@@ -11,7 +11,7 @@ void func_88600270(void) {
     D_886018AC = func_8004C990(2, 1);
     D_886018B0 = func_8004C990(2, 5);
     D_886018B4 = func_8004C990(2, 6);
-    D_886018B8 = ((((((((((s8)((u32)(((f32)func_80001FF0() * 4.0f) / 2))) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF) & 0xFF; // FAKE: redundant masks affect the later conversion's temporary-register order.
+    D_886018B8 = (s8)((u32)(((f32)func_80001FF0() * 4.0f) / 2) & 0xFF);
     D_886018B9 = (s8)((u32)(((f32)func_80001FF0() * 0.5f) / 2));
 }
 

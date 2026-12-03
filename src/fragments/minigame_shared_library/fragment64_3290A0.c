@@ -158,9 +158,6 @@ void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
     src_ptr += 0x6C0;
     out_ptr += 4;
     flag_ptr += 1;
-    if (i)
-    {
-    }
   }
 
 }

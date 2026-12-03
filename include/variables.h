@@ -11,38 +11,6 @@
 #define THREAD_ID_IDLE 1
 #define THREAD_ID_RESET 21
 
-typedef struct
-{
-  u8	pad;
-  u8	yearhi;
-  u8	yearlo;
-  u8	month;
-  u8	day;
-  u8	hour;
-  u8	minute;
-  u8	second;
-} LEODiskTime;
-
-typedef	struct
-{
-  u64		lineNumber;
-  LEODiskTime	time;
-} LEOSerialNum;
-
-typedef struct
-{
-  u8		gameName[4];
-  u8		gameVersion;
-  u8		diskNumber;
-  u8		ramUsage;
-  u8		diskUsage;
-  LEOSerialNum	serialNumber;
-  u8		company[2];
-  u8		freeArea[6];
-} LEODiskID;
-
-extern LEODiskID D_800AA9E0;
-
 // Display-list write cursor: commands are emitted as gSPDisplayList(D_800D0510++, ...).
 extern Gfx *D_800D0510;
 
@@ -193,7 +161,6 @@ extern u8 D_1001950[];
 extern u8 D_14D6660[];
 extern u8 D_15877A0[];
 extern u8 D_15B9B60[];
-extern s32 D_B0000800;
 
 /* Main RAM symbols (0x80000000 - 0x80FFFFFF) */
 extern u8 D_80000460[];
@@ -447,14 +414,6 @@ extern f64 D_800A5A08;
 extern u64 D_800A63D0[];
 extern u64 D_800A7A00[];
 extern u8 D_800A7E20[];
-extern u8 D_800AB3C4[];
-extern u8 D_800AB3C8[];
-extern OSMesgQueue D_800AB3CC;
-extern OSMesgQueue D_800AB3E4;
-extern u8 D_800AB400;
-extern u8 D_800AB46B;
-extern f32 D_800AB46C;
-extern s32 D_800AB49C;
 extern u64 D_800AB5A0[0x1];
 extern u64 D_800AB9A8[0x1];
 extern u64 D_800AC5B0[0x1];
@@ -492,9 +451,6 @@ extern s32 D_800D0548;
 extern s32 D_800D0554;
 extern Mtx D_800D0558;
 extern Gfx* D_800D05A0;
-extern u8 D_800D05B0[];
-extern OSMesgQueue D_800D0F60;
-extern void* D_800D0F78;
 extern u8* D_800D1210;
 extern s32 D_800D1214;
 extern u8 D_800D1218;
@@ -2873,9 +2829,6 @@ extern u8 D_8610A890[];
 extern u8 D_8610A8F8[];
 extern Gfx D_8610A970[];
 extern u8 D_8610A9D8[];
-extern f32 D_8610AC74;
-extern f32 D_8610AC78;
-extern f32 D_8610AC7C;
 extern u8 D_8610ACF0[];
 extern u8 D_8610AD08[];
 extern s32 D_8610AD20;
@@ -4188,7 +4141,6 @@ extern s32 D_882347C0;
 extern s32 D_882347D0;
 extern u8* D_882347E0;
 extern s32 D_882347E4;
-extern u32 D_882347F0;
 extern u8** D_88234800;
 extern u8* D_88234870;
 extern u32 D_882348B0;
@@ -6000,7 +5952,6 @@ extern s32 D_80097120;
 extern s32 D_800972B0[];
 extern s32 D_800972C0;
 extern s32 D_8009DF70;
-extern u8 *D_800AB3C0;
 extern u8 D_800CC630[];
 extern OSMesg D_800D0440;
 extern OSMesgQueue D_800D045C;

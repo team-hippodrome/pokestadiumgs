@@ -509,7 +509,7 @@ void func_82F01220(void *arg0, s32 arg1) {
 void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     f32 fade;
     f32 alpha_float;
-    u8 *volatile entry;
+    u8 *entry;
     s32 alpha;
     s32 i;
     s32 x, y;

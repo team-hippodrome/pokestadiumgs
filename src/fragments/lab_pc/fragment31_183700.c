@@ -326,35 +326,19 @@ s32 func_88210FAC(void) {
 
 
 s32 func_88211018(void) {
-    s32 result;
-    u8 *list;
+    s32 *list;
     s32 count;
-    u8 **entries;
+    s32 result = 1;
 
-    result = 1;
-    entries = 0; // FAKE: dead store; starting entries' live range here gives it $v0 and moves
-                 // list to $a0. Diff score 9 without it.
-    // The opponent's row is rows[1 - idx] of the 0x14-byte array at D_88A01C30, formed as
-    // (D_88A01C30 - idx * 0x14) + 0x14. The negated unsigned product is subtracted rather
-    // than added so IDO emits negu/addu with D_88A01C30 in $t6 and the index in $t7; a plain
-    // `+ (idx * 0x14) * 0xFFFFFFFFu` scores 6 with those two registers swapped.
-    list = (u8 *)D_88A01C30 - (0 - ((*(u8 *)((u8 *)D_88234720) * 0x14) * 0xFFFFFFFFu));
-    count = *(u8 *)(list + 0x39);
-    // FAKE: empty if; with the guard below it places the loop test after the count load,
-    // which keeps list in $a0, count in $a1 and entries in $v0. Diff score 9 without it.
-    if (count == 0) {
-    }
-    list += 0x14;
-    entries = *(u8 ***)(list + 0x20);
-    if (count != 0) {
-        do {
-            if (*(u8 *)(*entries + 0x15) != 0) {
-                result = 0;
-                break;
-            }
-            entries++;
-            count--;
-        } while (count != 0);
+    list = *(s32 **)(((u8 (*)[0x14])D_88A01C30)[1 - *(u8 *)D_88234720] + 0x20);
+    count = ((u8 (*)[0x14])D_88A01C30)[1 - *(u8 *)D_88234720][0x25];
+    while (count != 0) {
+        count--;
+        if (*(u8 *)(*list + 0x15) != 0) {
+            result = 0;
+            break;
+        }
+        list++;
     }
     return result;
 }

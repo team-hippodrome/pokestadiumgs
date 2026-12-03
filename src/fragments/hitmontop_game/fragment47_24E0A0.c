@@ -258,7 +258,7 @@ f64 func_860086A4(u8 *arg0, u8 *arg1, f64 arg2, f64 arg3, s32 arg4, s32 arg5, s3
 extern f64 func_87C00664(void *);
 
 s32 func_86008820(f64 *arg0, f64 *arg1, void *arg2, void *arg3, void *arg4) {
-    volatile u8 frame_pad[8];
+    u8 frame_pad[8];
     f64 sp38;
     f64 sp30;
     f64 sp28;

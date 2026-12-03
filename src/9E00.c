@@ -4,6 +4,8 @@
 #include "6670.h"
 #include "dp_intro.h"
 
+CrashScreen D_800D05B0;
+
 
 void crash_screen_sleep(s32 ms) {
     u64 cycles = OS_USEC_TO_CYCLES(ms * 1000LL); // why not just do OS_NSEC_TO_CYCLES and not multiply by 1000LL?
@@ -38,20 +40,19 @@ void crash_screen_wait_for_button_combo(void) {
     } while (result == 0);
 }
 
-#define CRASH_SCREEN (*(CrashScreenView *)D_800D05B0)
 void crash_screen_draw_rect(s32 x, s32 y, s32 width, s32 height) {
     u16* ptr;
     s32 i;
     s32 j;
 
-    if (CRASH_SCREEN.width == (0x140 * 2)) {
+    if (D_800D05B0.width == (0x140 * 2)) {
         x <<= 1;
         y <<= 1;
         width <<= 1;
         height <<= 1;
     }
 
-    ptr = CRASH_SCREEN.frameBuf + CRASH_SCREEN.width * y + x;
+    ptr = D_800D05B0.frameBuf + D_800D05B0.width * y + x;
 
     for (i = 0; i < height; i++) {
         for (j = 0; j < width; j++) {
@@ -59,7 +60,7 @@ void crash_screen_draw_rect(s32 x, s32 y, s32 width, s32 height) {
             ptr++;
         }
 
-        ptr += CRASH_SCREEN.width - width;
+        ptr += D_800D05B0.width - width;
     }
 }
 
@@ -69,8 +70,8 @@ void crash_screen_draw_glyph(s32 x, s32 y, s32 glyph) {
     s32 i;
     s32 j;
 
-    if (CRASH_SCREEN.width == 320) {
-        u16* ptr = CRASH_SCREEN.frameBuf + (CRASH_SCREEN.width) * y + x;
+    if (D_800D05B0.width == 320) {
+        u16* ptr = D_800D05B0.frameBuf + (D_800D05B0.width) * y + x;
 
         for (i = 0; i < 7; i++) {
             u32 bit = 0x80000000U >> shift;
@@ -81,10 +82,10 @@ void crash_screen_draw_glyph(s32 x, s32 y, s32 glyph) {
                 bit >>= 1;
             }
 
-            ptr += CRASH_SCREEN.width - 6;
+            ptr += D_800D05B0.width - 6;
         }
-    } else if (CRASH_SCREEN.width == (320 * 2)) {
-        u16* ptr = (y * 0x500) + ((CrashScreenView *)D_800D05B0)->frameBuf + (x * 2);
+    } else if (D_800D05B0.width == (320 * 2)) {
+        u16* ptr = (y * 0x500) + D_800D05B0.frameBuf + (x * 2);
 
         for (i = 0; i < 7; i++) {
             u32 bit = 0x80000000U >> shift;
@@ -186,7 +187,7 @@ void crash_screen_draw(OSThread* faultedThread) {
     osViBlack(0);
     osViSetYScale(func_80002090());
     osViRepeatLine(0);
-    osViSwapBuffer(CRASH_SCREEN.frameBuf);
+    osViSwapBuffer(D_800D05B0.frameBuf);
 
     crash_screen_draw_rect(25, 45, 270, 185);
 
@@ -252,10 +253,10 @@ OSThread* crash_screen_get_faulted_thread(void) {
 void crash_screen_thread_entry(void *arg0) {
     void *msg;
     OSThread *thread;
-    osSetEventMesg(0xA, &D_800D0F60, 1);
-    osSetEventMesg(0xC, &D_800D0F60, 2);
+    osSetEventMesg(0xA, &D_800D05B0.queue, 1);
+    osSetEventMesg(0xC, &D_800D05B0.queue, 2);
     for (;;) {
-        osRecvMesg(&D_800D0F60, &msg, 1);
+        osRecvMesg(&D_800D05B0.queue, &msg, 1);
         thread = crash_screen_get_faulted_thread();
         if (thread != NULL) {
             break;
@@ -268,24 +269,22 @@ forever:
     goto forever;
 }
 
-void func_80009EB4(s32 arg0, s32 arg1, s32 arg2) {
-    s32 *arg1p = &arg1;
-    s32 *arg2p = &arg2;
-    ((CrashScreenView *)D_800D05B0)->frameBuf = (u16 *)(arg0 | 0xA0000000);
-    ((CrashScreenView *)D_800D05B0)->width = *arg1p;
-    ((CrashScreenView *)D_800D05B0)->height = *arg2p;
+void func_80009EB4(u16 *frameBuf, u16 width, u16 height) {
+    D_800D05B0.frameBuf = (u16 *)((u32)frameBuf | 0xA0000000);
+    D_800D05B0.width = width;
+    D_800D05B0.height = height;
 }
 
 extern s32 func_8000339C(void);
 void crash_screen_init(void) {
-    s32 result;
-    result = (func_8000339C() | 0xA0000000) + 0xFFFDA800;
-    ((CrashScreenView *)D_800D05B0)->frameBuf = (u16 *)result;
-    ((CrashScreenView *)D_800D05B0)->width = 0x140;
-    ((CrashScreenView *)D_800D05B0)->height = 0x10;
-    osCreateMesgQueue(&D_800D0F60, &D_800D0F78, 1);
-    osCreateThread((OSThread *)D_800D05B0, 2, crash_screen_thread_entry, NULL, &D_800D0F60, 0x80);
-    osStartThread((OSThread *)D_800D05B0);
+    u32 frameBuf = (func_8000339C() | 0xA0000000) - (320 * 240 * 2);
+
+    D_800D05B0.frameBuf = (u16 *)frameBuf;
+    D_800D05B0.width = 320;
+    D_800D05B0.height = 16;
+    osCreateMesgQueue(&D_800D05B0.queue, &D_800D05B0.mesg, 1);
+    osCreateThread(&D_800D05B0.thread, 2, crash_screen_thread_entry, NULL, D_800D05B0.stack + sizeof(D_800D05B0.stack), 0x80);
+    osStartThread(&D_800D05B0.thread);
 }
 
 void crash_screen_printf_with_bg(s16 x, s16 y, const char* fmt, ...) {

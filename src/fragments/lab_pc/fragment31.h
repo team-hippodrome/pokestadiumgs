@@ -293,62 +293,63 @@ typedef struct {
 typedef struct { u16 unknown_00; u16 flags; u32 unknown_04[3]; } Quad8821CE40;
 
 typedef struct {
-    u8 unk_00[44];
+    u8 unk_00[0x10];
+    s16 unk_10;
+    s16 unk_12;
+    u8 unk_14[0x18];
     s32 unk_2C;
-} unk_func_8821E0BC_child;
+    s32 unk_30;
+    s32 unk_34;
+} LabPCStateChild;
 
 typedef struct {
-    void **unk_00;
-} unk_func_8821E0BC_list;
+    LabPCStateChild *unk_00;
+    u8 unk_04[0xC];
+} LabPCStateRecord;
 
 typedef struct {
-    u8 unk_00[8];
-    s16 unk_08;
-} unk_func_8821E0BC_selection;
+    /* 0x00 */ s16 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ s16 unk_08;
+    /* 0x0A */ s16 unk_0A;
+    /* 0x0C */ u16 unk_0C;
+    /* 0x0E */ u8 unk_0E;
+    /* 0x10 */ s16 unk_10;
+    /* 0x12 */ u8 unk_12[0x10];
+    /* 0x22 */ s16 unk_22;
+} LabPCStateSelection;
 
 typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    unk_func_8821E0BC_child *unk_08;
-    unk_func_8821E0BC_list *unk_0C;
-    unk_func_8821E0BC_selection *unk_10;
-} unk_func_8821E0BC;
+    /* 0x00 */ void **unk_00;
+    /* 0x04 */ s16 unk_04;
+} LabPCStateList;
 
+/* Lab PC screen state, pointed to by D_882347F0. */
 typedef struct {
-    s16 unk_00;
-    s32 unk_04;
-    s16 unk_08;
-    u8 unk_0A[0x18];
-    s16 unk_22;
-} unk_func_8821EE00_selection;
+    /* 0x00 */ s32 unk_00;
+    /* 0x04 */ s32 unk_04;
+    /* 0x08 */ LabPCStateChild *unk_08;
+    /* 0x0C */ LabPCStateList *unk_0C;
+    /* 0x10 */ LabPCStateSelection *unk_10;
+    /* 0x14 */ void *unk_14;
+    /* 0x18 */ u8 unk_18[0x3C];
+    /* 0x54 */ s32 unk_54;
+    /* 0x58 */ LabPCStateRecord unk_58;
+    /* 0x68 */ s32 unk_68;
+    /* 0x6C */ s16 x, y, left, top, width, row_height;
+    /* 0x78 */ u32 color1;
+    /* 0x7C */ s16 x2, unk_7E, width2, unk_82;
+    /* 0x84 */ u32 color2;
+    /* 0x88 */ s16 x3, unk_8A, width3, unk_8E;
+    /* 0x90 */ u32 color3;
+    /* 0x94 */ s16 text_x, text_y, text_x2, text_x3;
+    /* 0x9C */ u8 states[0x400];
+    /* 0x49C */ s32 unk_49C;
+    /* 0x4A0 */ u8 delay;
+    /* 0x4A4 */ u8 (*unk_4A4)(u8);
+} LabPCState;
 
-typedef struct {
-    void **unk_00;
-    s16 unk_04;
-} unk_func_8821EE00_list;
-
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
-    void *unk_08;
-    unk_func_8821EE00_list *unk_0C;
-    unk_func_8821EE00_selection *unk_10;
-    u8 unk_14[0x58];
-    s16 x, y, left, top, width, row_height;
-    u32 color1;
-    s16 x2, unk_7E, width2, unk_82;
-    u32 color2;
-    s16 x3, unk_8A, width3, unk_8E;
-    u32 color3;
-    s16 text_x, text_y, text_x2, text_x3;
-    u8 states[0x404];
-    u8 delay;
-} unk_func_8821EE00_state;
-
-typedef struct {
-    u8 unk_000[0x4A4];
-    u8 (*unk_4A4)(u8);
-} unk_D_882347F0;
+extern LabPCState *D_882347F0;
 
 typedef struct {
     s32 enabled;

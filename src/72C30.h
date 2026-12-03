@@ -24,18 +24,25 @@ typedef struct unk_func_800720A8_2 {
 typedef struct unk_func_800720A8 {
     /* 0x00 */ s32 unk_00;
     /* 0x04 */ u8 unk_04;
-    /* 0x05 */ u8 unk_05;
-    /* 0x06 */ u8 unk_06;
+    /* 0x05 */ s8 unk_05;
+    /* 0x06 */ s8 unk_06;
     /* 0x07 */ u8 unk_07;
     /* 0x08 */ unk_func_800720A8_2 unk_08[4];
     /* 0x68 */ s32 unk_68;
-    /* 0x6C */ u8 unk_6C[2];
+    /* 0x6C */ s16 unk_6C;
     /* 0x6E */ u8 unk_6E;
     /* 0x6F */ u8 pad_6F[1];
 } unk_func_800720A8;
 
 typedef struct unk_D_801291E0 {
-    /* 0x0000 */ u8 pad_0000[0x2180];
+    /* 0x0000 */ u8 pad_0000[0x14];
+    /* 0x0014 */ s16 unk_0014;
+    /* 0x0016 */ u8 pad_0016[0x6B8 - 0x16];
+    /* 0x06B8 */ struct {
+        u32 unk_00;
+        u8 pad_04[0x6BC];
+    } unk_06B8[3];
+    /* 0x1AF8 */ u8 pad_1AF8[0x2180 - 0x1AF8];
     /* 0x2180 */ u8 unk_2180;
     /* 0x2181 */ u8 unk_2181;
     /* 0x2182 */ u8 unk_2182;

@@ -368,9 +368,6 @@ s32 func_80047318(u8 *arg0)
       var_a1 += 1;
     }
     while (temp_v0 != 0);
-    if (!arg0)
-    {
-    }
   }
   return var_v1;
 }

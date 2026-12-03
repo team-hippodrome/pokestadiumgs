@@ -579,7 +579,7 @@ extern u32 func_8003570C(void);
 extern u8 D_868085C0[];
 extern u8 *func_87F03884(u8 *, s32, void *, f32, f32, f32, s16, f32, s32);
 void func_8680105C(s32 arg0) {
-    volatile s32 pad[8]; // FAKE: unused stack space; original live locals remain unrecovered.
+    s32 pad[8]; // FAKE: unused stack space; original live locals remain unrecovered.
     u32 rand1;
     u32 rand0;
     u8 *ptr;
@@ -2329,7 +2329,7 @@ extern s32 D_8682F310;
 extern u32 func_8003570C(void);
 extern u8 *func_87F03884(u8 *, s32, void *, f32, f32, f32, s16, f32, s32);
 void func_86806044(s32 arg0) {
-    volatile s32 pad[3]; // FAKE: unused stack space; original live locals remain unrecovered.
+    s32 pad[3]; // FAKE: unused stack space; original live locals remain unrecovered.
     u32 rand1;
     u32 rand0;
     u32 rand2;

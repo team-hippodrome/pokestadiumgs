@@ -490,7 +490,6 @@ void func_83501DC0(void) {
             {
                 done = 0;
                 if (BA8(0x18, s32) < D_83503E88.unk_00[30 + idx]) {
-                    if (idx == 0) {} // FAKE
                     continue;
                 }
                 D_83503E88.unk_00[36 + idx]++;
@@ -768,7 +767,7 @@ void func_83502EF0(void) {
     /* Case labels are listed out of numeric order: ido emits the compare chain in
        ascending order with case 3's body inline after the last compare, and the
        remaining bodies in source order. */
-    switch (D_83503BA8) {
+    switch (D_83503BA8[0]) {
         case 3:
             switch (*(s32 *)((u8 *)&D_83503BA8 + 8)) {
                 case 0:
@@ -988,7 +987,7 @@ void func_83503548(void) {
         D_83503BB0 = 1;
         D_83503E88 = D_83503B00;
         func_87F0DBFC(D_83503F58, 0, 150, -1);
-        D_83503BA8 = 1;
+        D_83503BA8[0] = 1;
     }
 }
 
