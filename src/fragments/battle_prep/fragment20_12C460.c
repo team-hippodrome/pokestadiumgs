@@ -5076,8 +5076,6 @@ void func_826114DC(u8 *arg0) {
     } else {
         if (elapsed == p + q) {
             s32 blocked;
-            // FAKE: the 1/0 value is written through a second local so that the
-            // join keeps the flag in memory as the target does.
             blocked = 0;
             // D_80087200 is the port-1 ControllerState; +8 is buttonsPressed, so
             // 0x8000 is the A button (include/controller.h). Holding it keeps the
