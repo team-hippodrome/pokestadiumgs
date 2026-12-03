@@ -52,7 +52,6 @@
 // 0x2D0 stride (func_8000C280 indexes it by reverb index).
 
 
-extern u8 D_8011BE90[];
 // Same code as Majora's Mask AudioSynth_AddReverbBufferEntry (src/audio/lib/synthesis.c).
 // D_8011BE90 + 0x18 is the SynthesisReverb array.
 void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
@@ -68,7 +67,7 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
     s32 count2;
     s32 next_reverb_sub_buf_pos;
 
-    reverb = &((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb_index];
+    reverb = &gAudioContext.synthesisReverbs[reverb_index];
     entry = &reverb->bufEntry[reverb->curFrame][update_index];
 
     num_samples_after_downsampling = num_samples / reverb->downsampleRate;
@@ -340,7 +339,6 @@ s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 /* mkdraft:func_8000C85C end */
 
-extern u8 D_8011BE90[];
 void func_8000CCF0(s32 arg0)
 {
     s32 i;
@@ -353,11 +351,11 @@ void func_8000CCF0(s32 arg0)
 
     i = 0;
     offset = 0;
-    product = ((unk_D_8011BE90 *)D_8011BE90)->unk_2C28 * arg0;
+    product = gAudioContext.numNotes * arg0;
     target_offset = product << 5;
-    while (i < ((unk_D_8011BE90 *)D_8011BE90)->unk_2C28) {
-        entry = (u8 *)(offset + (u32)((unk_D_8011BE90 *)D_8011BE90)->unk_3468) + (new_var = 0xD0);
-        target = (u8 *)(target_offset + (u32)((unk_D_8011BE90 *)D_8011BE90)->unk_14) + (new_var = 0);
+    while (i < gAudioContext.numNotes) {
+        entry = (u8 *)(offset + (u32)gAudioContext.notes) + (new_var = 0xD0);
+        target = (u8 *)(target_offset + (u32)gAudioContext.unk_0014) + (new_var = 0);
         if ((*(u32 *)entry >> 31) != 0) {
             func_8001FC60(target, entry);
             entry[0] &= 0xFFBF;
@@ -381,48 +379,48 @@ Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s
     s32 reverb_index;
     SynthesisReverb *reverb;
 
-    for (reverse_update_index = ((unk_D_8011BE90 *)D_8011BE90)->unk_2BE8; reverse_update_index > 0;
+    for (reverse_update_index = gAudioContext.updatesPerFrame; reverse_update_index > 0;
          reverse_update_index--) {
         Audio_UpdateSequencesAndNotes(reverse_update_index - 1);
-        func_8000CCF0(((unk_D_8011BE90 *)D_8011BE90)->unk_2BE8 - reverse_update_index);
+        func_8000CCF0(gAudioContext.updatesPerFrame - reverse_update_index);
     }
 
     cur_ai_buf_pos = ai_buf_start;
-    ((unk_D_8011BE90 *)D_8011BE90)->unk_10 = 0;
+    gAudioContext.unk_0010 = 0;
 
     // Build the command list in several updates per frame
-    for (reverse_update_index = ((unk_D_8011BE90 *)D_8011BE90)->unk_2BE8; reverse_update_index > 0;
+    for (reverse_update_index = gAudioContext.updatesPerFrame; reverse_update_index > 0;
          reverse_update_index--) {
         if (reverse_update_index == 1) {
             // Final update takes the remaining samples
             num_samples_per_update = num_samples_per_frame;
-        } else if ((num_samples_per_frame / reverse_update_index) >= ((unk_D_8011BE90 *)D_8011BE90)->unk_2BEC) {
-            num_samples_per_update = ((unk_D_8011BE90 *)D_8011BE90)->unk_2BEC;
-        } else if ((num_samples_per_frame / reverse_update_index) <= ((unk_D_8011BE90 *)D_8011BE90)->unk_2BEE) {
-            num_samples_per_update = ((unk_D_8011BE90 *)D_8011BE90)->unk_2BEE;
+        } else if ((num_samples_per_frame / reverse_update_index) >= gAudioContext.samplesPerUpdateMax) {
+            num_samples_per_update = gAudioContext.samplesPerUpdateMax;
+        } else if ((num_samples_per_frame / reverse_update_index) <= gAudioContext.samplesPerUpdateMin) {
+            num_samples_per_update = gAudioContext.samplesPerUpdateMin;
         } else {
-            num_samples_per_update = ((unk_D_8011BE90 *)D_8011BE90)->unk_2BEA;
+            num_samples_per_update = gAudioContext.samplesPerUpdate;
         }
 
-        for (reverb_index = 0; reverb_index < ((unk_D_8011BE90 *)D_8011BE90)->unk_01; reverb_index++) {
-            if (((unk_D_8011BE90 *)D_8011BE90)->unk_18[reverb_index].useReverb) {
-                func_8000C280(num_samples_per_update, ((unk_D_8011BE90 *)D_8011BE90)->unk_2BE8 - reverse_update_index,
+        for (reverb_index = 0; reverb_index < gAudioContext.numSynthesisReverbs; reverb_index++) {
+            if (gAudioContext.synthesisReverbs[reverb_index].useReverb) {
+                func_8000C280(num_samples_per_update, gAudioContext.updatesPerFrame - reverse_update_index,
                               reverb_index);
             }
         }
 
         cur_cmd = func_8000E1E4(cur_ai_buf_pos, num_samples_per_update, cur_cmd,
-                                ((unk_D_8011BE90 *)D_8011BE90)->unk_2BE8 - reverse_update_index);
+                                gAudioContext.updatesPerFrame - reverse_update_index);
         num_samples_per_frame -= num_samples_per_update;
         cur_ai_buf_pos += num_samples_per_update * sizeof(s16);
     }
 
     // Update reverb frame info
-    for (reverb_index = 0; reverb_index < ((unk_D_8011BE90 *)D_8011BE90)->unk_01; reverb_index++) {
-        if (((unk_D_8011BE90 *)D_8011BE90)->unk_18[reverb_index].framesToIgnore != 0) {
-            ((unk_D_8011BE90 *)D_8011BE90)->unk_18[reverb_index].framesToIgnore--;
+    for (reverb_index = 0; reverb_index < gAudioContext.numSynthesisReverbs; reverb_index++) {
+        if (gAudioContext.synthesisReverbs[reverb_index].framesToIgnore != 0) {
+            gAudioContext.synthesisReverbs[reverb_index].framesToIgnore--;
         }
-        ((unk_D_8011BE90 *)D_8011BE90)->unk_18[reverb_index].curFrame ^= 1;
+        gAudioContext.synthesisReverbs[reverb_index].curFrame ^= 1;
     }
 
     *num_abi_cmds = cur_cmd - abi_cmd_start;
@@ -440,8 +438,8 @@ void func_8000CFB4(s32 arg0, s32 arg1)
     u8 *ptr;
 
     i = arg0 + 1;
-    while (i < ((unk_D_8011BE90 *)D_8011BE90)->unk_2BE8) {
-        ptr = (((((u32)((unk_D_8011BE90 *)D_8011BE90)->unk_2C28) * i) + arg1) << 5) + ((unk_D_8011BE90 *)D_8011BE90)->unk_14;
+    while (i < gAudioContext.updatesPerFrame) {
+        ptr = (((((u32)gAudioContext.numNotes) * i) + arg1) << 5) + gAudioContext.unk_0014;
         if (((struct LocalEntry *)ptr)->unk1) {
             break;
         }
@@ -575,45 +573,45 @@ Gfx *func_8000D710(Gfx *arg0, s32 arg1, u8 *arg2)
     Gfx *cmd_gfx2;
     SynthesisReverb *reverb = (SynthesisReverb *)arg2;
 
-    if (reverb->unk_270 != 0) {
+    if (reverb->filterLeft != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = reverb->unk_270;
+        cmd_gfx->words.w1 = reverb->filterLeft;
         cmd_gfx2 = arg0++;
         // FAKE: the shift pair folds to << 0x10; the folded first shift
         // claims one IDO temp-walk slot, which the t-register rotation of
         // both slot blocks depends on.
         cmd_gfx2->words.w0 = ((reverb->resampleFlags << 8) << 8) | 0x07000000 | 0xC70;
-        cmd_gfx2->words.w1 = reverb->unk_280;
+        cmd_gfx2->words.w1 = reverb->filterLeftState;
     }
-    if (reverb->unk_274 != 0) {
+    if (reverb->filterRight != 0) {
         cmd_gfx = arg0++;
         cmd_gfx->words.w0 = (arg1 & 0xFFFF) | 0x07020000;
-        cmd_gfx->words.w1 = reverb->unk_274;
+        cmd_gfx->words.w1 = reverb->filterRight;
         cmd_gfx2 = arg0++;
         // FAKE: same << 0x10 fold, spelled differently from the first slot's
         // chain so uopt does not CSE the two folds into one walk-slot claim.
         cmd_gfx2->words.w0 = ((reverb->resampleFlags << 4) << 12) | 0x07000000 | 0xE10;
-        cmd_gfx2->words.w1 = reverb->unk_284;
+        cmd_gfx2->words.w1 = reverb->filterRightState;
     }
     return arg0;
 }
 
 // Same code as Majora's Mask AudioSynth_MixOtherReverbIndex (src/audio/lib/synthesis.c).
 // D_8011BE90 + 1 is the reverb count and D_8011BE90 + 0x18 the SynthesisReverb array;
-// unk_005 is the index of the reverb to mix in and unk_008 its mix gain.
+// mixReverbIndex is the index of the reverb to mix in and mixReverbStrength its mix gain.
 Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 update_index)
 {
     SynthesisReverb *mix_reverb;
 
-    if (reverb->unk_005 >= (s8)D_8011BE90[1]) {
+    if (reverb->mixReverbIndex >= gAudioContext.numSynthesisReverbs) {
         return cmd;
     }
 
-    mix_reverb = &((SynthesisReverb *)(D_8011BE90 + 0x18))[reverb->unk_005];
+    mix_reverb = &gAudioContext.synthesisReverbs[reverb->mixReverbIndex];
     if (mix_reverb->downsampleRate == 1) {
         cmd = (Acmd *)func_8000D024((s32)cmd, (u8 *)mix_reverb, update_index);
-        aMix_GS(cmd++, 832 >> 4, reverb->unk_008, 0xC70, 0x3D0);
+        aMix_GS(cmd++, 832 >> 4, reverb->mixReverbStrength, 0xC70, 0x3D0);
         cmd = (Acmd *)func_8000D0CC((s32)cmd, (u8 *)mix_reverb, update_index);
     }
 
@@ -920,30 +918,30 @@ typedef struct {
     s32 note_count = 0;
     s32 reverb_index;
     s32 use_reverb;
-    u32 sample_state_offset = ((unk_D_8011BE90 *)D_8011BE90)->unk_2C28 * update_index;
+    u32 sample_state_offset = gAudioContext.numNotes * update_index;
     s32 i;
     s32 size;
     NoteSampleState *sample_state;
 
-    if (((unk_D_8011BE90 *)D_8011BE90)->unk_01 == 0) {
+    if (gAudioContext.numSynthesisReverbs == 0) {
         // FAKE: `size` is the interleave byte count further down; here it is a
         // running note index so that the walk is post-incremented in the load.
-        // Walking with the MM form `[sample_state_offset + i]` scores 2300.
+        // Walking with the MM form `[(0, sample_state_offset) + i]` scores 2300.
         size = sample_state_offset;
-        for (i = 0; i < ((unk_D_8011BE90 *)D_8011BE90)->unk_2C28; i++) {
-            if (((NoteSampleState *)((unk_D_8011BE90 *)D_8011BE90)->unk_14)[size++].enabled) {
+        for (i = 0; i < gAudioContext.numNotes; i++) {
+            if (((NoteSampleState *)gAudioContext.unk_0014)[size++].enabled) {
                 note_indices[note_count++] = i;
             }
         }
     } else {
 
-        for (reverb_index = 0; reverb_index < ((unk_D_8011BE90 *)D_8011BE90)->unk_01; reverb_index++) {
-            for (i = 0; i < ((unk_D_8011BE90 *)D_8011BE90)->unk_2C28; i++) {
+        for (reverb_index = 0; reverb_index < gAudioContext.numSynthesisReverbs; reverb_index++) {
+            for (i = 0; i < gAudioContext.numNotes; i++) {
                 // FAKE: the comma keeps the offset in a temp of its own, so the loop
                 // preheader colours offset t2, scaled offset t3, sample-state base t4.
-                // The plain [sample_state_offset + i] subscript scores 35 (six
+                // The plain [(0, sample_state_offset) + i] subscript scores 35 (six
                 // register-only rows, same instructions).
-                sample_state = &((NoteSampleState *)((unk_D_8011BE90 *)D_8011BE90)->unk_14)[(0, sample_state_offset) + i];
+                sample_state = &((NoteSampleState *)gAudioContext.unk_0014)[(0, sample_state_offset) + i];
                 if ((sample_state->enabled) &&
                     (sample_state->reverbIndex == reverb_index)) {
                     note_indices[note_count++] = i;
@@ -951,11 +949,11 @@ typedef struct {
             }
         }
 
-        for (i = 0; i < ((unk_D_8011BE90 *)D_8011BE90)->unk_2C28; i++) {
+        for (i = 0; i < gAudioContext.numNotes; i++) {
             // FAKE: comma as in the loop above; the plain subscript scores 35.
-            sample_state = &((NoteSampleState *)((unk_D_8011BE90 *)D_8011BE90)->unk_14)[(0, sample_state_offset) + i];
+            sample_state = &((NoteSampleState *)gAudioContext.unk_0014)[(0, sample_state_offset) + i];
             if ((sample_state->enabled) &&
-                (sample_state->reverbIndex >= ((unk_D_8011BE90 *)D_8011BE90)->unk_01)) {
+                (sample_state->reverbIndex >= gAudioContext.numSynthesisReverbs)) {
                 note_indices[note_count++] = i;
             }
         }
@@ -966,18 +964,18 @@ typedef struct {
     AUDIO_CMD(cmd++, _SHIFTL(0x02, 24, 8) | _SHIFTL(0x930, 0, 24), 0x340);
 
     i = 0;
-    for (reverb_index = 0; reverb_index < ((unk_D_8011BE90 *)D_8011BE90)->unk_01; reverb_index++) {
+    for (reverb_index = 0; reverb_index < gAudioContext.numSynthesisReverbs; reverb_index++) {
         s32 sub_delay;
         SynthesisReverb *reverb;
 
-        reverb = &((unk_D_8011BE90 *)D_8011BE90)->unk_18[reverb_index];
+        reverb = &gAudioContext.synthesisReverbs[reverb_index];
         use_reverb = reverb->useReverb;
         if (use_reverb) {
             cmd = (Acmd *)func_8000DEE8((s32)cmd, num_samples_per_update, (u8 *)reverb, (s16)update_index);
 
             // Mix the wet channel into the dry left/right pair; the volume is
             // signed and stored at +0x00A.
-            aMix_GS(cmd++, 0x340 >> 4, (s16)reverb->unk_00A, 0xC70, 0x930);
+            aMix_GS(cmd++, 0x340 >> 4, (s16)reverb->volume, 0xC70, 0x930);
 
             sub_delay = reverb->subDelay;
             if (sub_delay != 0) {
@@ -985,42 +983,42 @@ typedef struct {
             }
 
             // Decay the wet channel; +0x8000 is -100%.
-            aMix_GS(cmd++, 0x340 >> 4, reverb->unk_00C + 0x8000, 0xC70, 0xC70);
+            aMix_GS(cmd++, 0x340 >> 4, reverb->decayRatio + 0x8000, 0xC70, 0xC70);
 
-            if (((reverb->leakRtl != 0) || (reverb->leakLtr != 0)) && (((unk_D_8011BE90 *)D_8011BE90)->unk_2C2E != 3)) {
+            if (((reverb->leakRtl != 0) || (reverb->leakLtr != 0)) && (gAudioContext.unk_2C2E != 3)) {
                 cmd = func_8000D174(cmd, reverb);
             }
 
             if (sub_delay != 0) {
-                if (reverb->unk_005 != -1) {
+                if (reverb->mixReverbIndex != -1) {
                     cmd = func_8000D7B8(cmd, reverb, update_index);
                 }
                 cmd = func_8000DF5C(cmd, reverb, (s16)update_index);
                 cmd = (Acmd *)func_8000DEA8((s32)cmd, num_samples_per_update, (u8 *)reverb, (s16)update_index);
-                aMix_GS(cmd++, 0x340 >> 4, reverb->unk_016, 0x3D0, 0xC70);
+                aMix_GS(cmd++, 0x340 >> 4, reverb->subVolume, 0x3D0, 0xC70);
             }
         }
 
         while (i < note_count) {
-            if (((NoteSampleState *)(((unk_D_8011BE90 *)D_8011BE90)->unk_14 + ((sample_state_offset + note_indices[i]) << 5)))->reverbIndex != reverb_index) {
+            if (((NoteSampleState *)(gAudioContext.unk_0014 + ((sample_state_offset + note_indices[i]) << 5)))->reverbIndex != reverb_index) {
                 break;
             }
-            cmd = func_8000E750((s32)note_indices[i], ((unk_D_8011BE90 *)D_8011BE90)->unk_14 + ((sample_state_offset + note_indices[i]) << 5),
-                                ((unk_D_8011BE90 *)D_8011BE90)->unk_3468 + (note_indices[i] << 8) + 0x10, ai_buf,
+            cmd = func_8000E750((s32)note_indices[i], gAudioContext.unk_0014 + ((sample_state_offset + note_indices[i]) << 5),
+                                gAudioContext.notes + (note_indices[i] << 8) + 0x10, ai_buf,
                                 num_samples_per_update, cmd, update_index);
             i++;
         }
 
         if (use_reverb) {
             // Filter buffers at +0x270/+0x274.
-            if ((reverb->unk_270 != 0) || (reverb->unk_274 != 0)) {
+            if ((reverb->filterLeft != 0) || (reverb->filterRight != 0)) {
                 cmd = (Acmd *)func_8000D710((Gfx *)cmd, num_samples_per_update * 2, (u8 *)reverb);
             }
 
             if (sub_delay != 0) {
                 cmd = (Acmd *)func_8000E13C((s32)cmd, (u8 *)reverb, (s16)update_index);
             } else {
-                if (reverb->unk_005 != -1) {
+                if (reverb->mixReverbIndex != -1) {
                     cmd = func_8000D7B8(cmd, reverb, update_index);
                 }
                 cmd = func_8000DF5C(cmd, reverb, (s16)update_index);
@@ -1031,8 +1029,8 @@ typedef struct {
 
     while (i < note_count) {
         cmd = func_8000E750((s32)note_indices[i],
-                            ((unk_D_8011BE90 *)D_8011BE90)->unk_14 + ((sample_state_offset + note_indices[i]) << 5),
-                            ((unk_D_8011BE90 *)D_8011BE90)->unk_3468 + (note_indices[i] << 8) + 0x10, ai_buf,
+                            gAudioContext.unk_0014 + ((sample_state_offset + note_indices[i]) << 5),
+                            gAudioContext.notes + (note_indices[i] << 8) + 0x10, ai_buf,
                             num_samples_per_update, cmd, update_index);
         i++;
     }

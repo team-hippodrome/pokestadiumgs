@@ -3,9 +3,9 @@
 #include "186C0.h"
 #include "1C2D0.h"
 #include "10BB0.h"
+#include "audio_context.h"
 
 
-extern u8 D_8011BE90[];
 extern void func_80019DE4(void);
 extern s32 func_8001A308(s32, s32);
 s32 func_8001C1C0(u8 **arg0, u8 arg1) {
@@ -107,7 +107,7 @@ void func_8001C404(s32 arg0) {
     SequenceChannel *channel = (SequenceChannel *) arg0;
     s32 i;
 
-    if (channel == (SequenceChannel *)(D_8011BE90 + 0x5F4C)) {
+    if (channel == (SequenceChannel *)(gAudioContext.unk_3B4C + 0x2400)) {
         return;
     }
 
@@ -356,7 +356,6 @@ extern s32 func_80014208(s32);
 extern void func_80014328(s32, s32);
 extern s32 func_80014190(s32);
 extern void func_800142F8(s32, s32);
-extern u8 D_8011BE90[];
 void AudioSequence_Disable(u8 *player) {
     typedef struct { u8 enabled:1; u8 finished:1; u8 low:6; } PlayerFlags;
     s32 was_finished;
@@ -371,10 +370,10 @@ void AudioSequence_Disable(u8 *player) {
             func_800142F8(player[5], 4);
             if (was_finished) { func_800102BC(player[5]); }
         }
-        if (((AudioContext *)D_8011BE90)->s.unk_2FC2 == ((SequencePlayer *)player)->defaultFont) {
-            ((AudioContext *)D_8011BE90)->s.unk_2FA4 = 1;
-        } else if (((AudioContext *)D_8011BE90)->s.unk_2FCE == ((SequencePlayer *)player)->defaultFont) {
-            ((AudioContext *)D_8011BE90)->s.unk_2FA4 = 0;
+        if (gAudioContext.unk_2ED0.unk_E8[0].unk_0A == ((SequencePlayer *)player)->defaultFont) {
+            gAudioContext.unk_2ED0.unk_D4 = 1;
+        } else if (gAudioContext.unk_2ED0.unk_E8[1].unk_0A == ((SequencePlayer *)player)->defaultFont) {
+            gAudioContext.unk_2ED0.unk_D4 = 0;
         }
     }
 }
@@ -407,14 +406,14 @@ s32 func_8001CB5C(void *arg0) {
 
 void AudioLayerPool_Init(void) {
     s32 i;
-    ((AudioContext *)D_8011BE90)->s.unk_6064 = D_80121EF4;
-    ((AudioContext *)D_8011BE90)->s.unk_6068 = D_80121EF4;
-    ((AudioContext *)D_8011BE90)->s.unk_606C = 0;
-    ((AudioContext *)D_8011BE90)->s.unk_6070 = NULL;
+    gAudioContext.unk_6064 = D_80121EF4;
+    gAudioContext.unk_6068 = D_80121EF4;
+    gAudioContext.unk_606C = 0;
+    gAudioContext.unk_6070 = NULL;
     i = 0;
     do {
-        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].listItem.value = D_8011F9DC + i * 144;
-        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].listItem.prev = NULL;
+        ((SequenceLayer *)gAudioContext.unk_3B4C)[i].listItem.value = D_8011F9DC + i * 144;
+        ((SequenceLayer *)gAudioContext.unk_3B4C)[i].listItem.prev = NULL;
         func_8001CB1C(D_80121EF4, D_8011FA5C + i * 144);
         i += 1;
     } while (i != 64);
@@ -698,10 +697,10 @@ s32 func_8001CF5C(void *arg0) {
 extern L340Drum *func_8001A3DC(s32, s32);
 extern L340Tuned *func_8001A4C0(u8, s32);
 extern L340Tuned *func_8001A2CC(void *, s32);
-#define CTX_REVERB_TS(i) ((L340Tuned *)(D_8011BE90 + 0x2A0 + (i) * 0x2D0))
-#define CTX_TEMPO_EXT (((L340Ctx *)D_8011BE90)->tempoExt)
-#define CTX_UPF (((L340Ctx *)D_8011BE90)->upf)
-#define CTX_2C04 (((L340Ctx *)D_8011BE90)->f2C04)
+#define CTX_REVERB_TS(i) ((L340Tuned *)&gAudioContext.synthesisReverbs[i].tunedSampleSample)
+#define CTX_TEMPO_EXT (gAudioContext.maxTempoMultiplicative)
+#define CTX_UPF (gAudioContext.updatesPerFrame)
+#define CTX_2C04 (gAudioContext.unk_2C04)
 s32 func_8001D340(L340Layer *layer, s32 cmd) {
     s32 sameTunedSample = 1;
     s32 instOrWave;
@@ -1746,17 +1745,17 @@ void func_8001ED64(SequencePlayer *seq_player) {
     seq_player->scriptCounter++;
 
     tempo_change = seq_player->tempo + seq_player->tempoChange;
-    if (tempo_change > ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative) {
-        tempo_change = ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative;
+    if (tempo_change > gAudioContext.maxTempoMultiplicative) {
+        tempo_change = gAudioContext.maxTempoMultiplicative;
     }
 
     seq_player->tempoAcc += tempo_change;
 
-    if (seq_player->tempoAcc < ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative) {
+    if (seq_player->tempoAcc < gAudioContext.maxTempoMultiplicative) {
         return;
     }
 
-    seq_player->tempoAcc -= (u16)((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative;
+    seq_player->tempoAcc -= (u16)gAudioContext.maxTempoMultiplicative;
     seq_player->unk_16++;
 
     if (seq_player->stopScript == TRUE) {
@@ -1809,8 +1808,8 @@ void func_8001ED64(SequencePlayer *seq_player) {
 
                     case 0xDD: // Set tempo in beats per minute.
                         seq_player->tempo = func_8001CC3C(&seq_script->pc) * 48;
-                        if (seq_player->tempo > ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative) {
-                            seq_player->tempo = ((AudioContext *)D_8011BE90)->s.maxTempoMultiplicative;
+                        if (seq_player->tempo > gAudioContext.maxTempoMultiplicative) {
+                            seq_player->tempo = gAudioContext.maxTempoMultiplicative;
                         }
 
                         if ((s16)seq_player->tempo <= 0) {
@@ -2060,9 +2059,9 @@ void func_8001ED64(SequencePlayer *seq_player) {
 void Audio_UpdateSequencesAndNotes(s32 update_index) {
     u32 i;
     u8 *sequence;
-    ((AudioContext *)D_8011BE90)->s.unk_6060 = (((AudioContext *)D_8011BE90)->s.updatesPerFrame - update_index - 1) * (u32)((AudioContext *)D_8011BE90)->s.numNotes;
-    for (i = 0; i < ((AudioContext *)D_8011BE90)->s.numSequencePlayers; i++) {
-        sequence = D_8011BE90 + i * 352 + 0x346C;
+    gAudioContext.unk_6060 = (gAudioContext.updatesPerFrame - update_index - 1) * (u32)gAudioContext.numNotes;
+    for (i = 0; i < gAudioContext.numSequencePlayers; i++) {
+        sequence = (u8 *)&gAudioContext.seqPlayerRecords[i];
         if ((*(u32 *)sequence >> 31) == 1) {
             func_8001ED64(sequence);
             AudioSequence_Update(sequence);
@@ -2121,7 +2120,6 @@ void func_8001F7F0(void *arg0) {
     } while (var_s0 != 0x40);
 }
 
-extern u8 D_8011BE90[];
 extern s32 func_80010510(u8 *, s32);
 void AudioSequence_AllocateChannels(s32 player_index) {
     typedef struct { u8 enabled:1; u8 low:7; } ChannelEnabledFlag;
@@ -2129,7 +2127,7 @@ void AudioSequence_AllocateChannels(s32 player_index) {
     AudioPreallocatedChannel *channel;
     s32 i;
     s32 j;
-    player = (AudioPreallocatePlayer *)(D_8011BE90 + (player_index * 352 + 0x346C));
+    player = (AudioPreallocatePlayer *)&gAudioContext.seqPlayerRecords[player_index];
     for (i = 0; i < 16; i++) {
         player->channels[i] = (AudioPreallocatedChannel *)func_80010510(D_8011EBF0, 256);
         if (player->channels[i] == NULL) {
@@ -2187,11 +2185,11 @@ void func_8001FA80(void) {
 
     AudioLayerPool_Init();
     for (i = 0; i < 64; i++) {
-        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].channel = NULL;
-        ((unk_D_8011BE90 *)D_8011BE90)->unk_3B4C[i].enabled = 0;
+        ((SequenceLayer *)gAudioContext.unk_3B4C)[i].channel = NULL;
+        ((SequenceLayer *)gAudioContext.unk_3B4C)[i].enabled = 0;
     }
     for (i = 0, player = (SequencePlayer *)D_8011F2FC; i < 5; i++) {
-        ((AudioContext *)D_8011BE90)->s.seqPlayers[i] = player;
+        gAudioContext.seqPlayers[i] = player;
         func_8001F9B0(player);
         player = (SequencePlayer *)((u8 *)player + 0x160);
     }
@@ -2199,7 +2197,7 @@ void func_8001FA80(void) {
     func_8001F9B0(player);
     channel = (SequenceChannel *)D_801220A4;
     channel->seqPlayer = player;
-    D_8011BE90[0x6214] &= 0xFF7F;
+    gAudioContext.unk_6214 &= 0xFF7F;
     for (j = 0; j < 6; j++) {
         channel->layers[j] = NULL;
     }
