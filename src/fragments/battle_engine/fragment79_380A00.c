@@ -2525,7 +2525,6 @@ extern void func_8411FEE8(s32);
 extern void func_841206D0(u8 *);
 extern void func_84123F60(u8 *, s32);
 void func_84117CEC(u8 *arg0) {
-    u8 pad[8];
     BattleAnim_UpdateMoveFramesAndCamera(arg0);
     func_841139D0(arg0);
     if (func_84117CAC(arg0)) {
@@ -2555,7 +2554,6 @@ extern s32 func_8411E164();
 extern void func_8411FEE8(s32);
 extern void func_841206D0(u8 *);
 void func_84117DC4(u8 *arg0) {
-    u8 pad[8];
     BattleAnim_UpdateMoveFramesAndCamera(arg0);
     if (ModelAnim_IsFinished((void *)arg0)) {
         func_84112158((s32)arg0, 0x106);

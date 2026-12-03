@@ -576,7 +576,6 @@ extern u8 D_84195248[];
 
 void func_8414C18C(void)
 {
-    unsigned char pad2;  // FAKE: unused
     unsigned char pad1;  // FAKE: unused
     int pad3;  // FAKE: unused
   // FAKE: unused stack slot; the target frame is 0x58 and sp48/sp44 land at 0x48/0x44.
