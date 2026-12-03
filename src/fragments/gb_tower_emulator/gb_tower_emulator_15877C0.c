@@ -92,7 +92,7 @@ void func_8150327C(s32 dst, s32 frame);
 void func_815039B4(u16* src, u16* overlay, s16* dst, s32 height, s32 scroll_x);
 extern u8 D_8152FC86;
 extern GbEmuContext* D_8152EA30;
-extern u8* D_8152EA48[2]; // access overlay images
+extern u8* D_8152EA48[3]; // access overlay images, then the status bar image
 extern u16 D_81510B64[]; // cartridge version colors
 extern u8 D_8152FC7B;
 extern u8 D_8152FC85;
@@ -107,7 +107,7 @@ typedef struct {
     /* 0x21E4 */ OSMesgQueue queue;
     /* 0x21FC */ u8* font1;
     /* 0x2200 */ u8* font2;
-    /* 0x2204 */ s32 partyIcons;
+    /* 0x2204 */ u16 (*partyIcons)[6][0x640];
     /* 0x2208 */ s16 buttonBindings;
     /* 0x220A */ u8 unk_220A;
     /* 0x220B */ u8 unk_220B;
@@ -125,7 +125,8 @@ extern u8 D_8152FC68;
 extern u8 D_8152FC7C;
 s32 func_8003514C(void);
 u8* func_80046980(void);
-void func_81503F90(s32 tvType, s32 port, s32 threadId, s32 threadPriority, OSMesgQueue* queue, s32 partyIcons);
+void func_81503F90(s32 tvType, s32 port, OSId thread_id, s32 thread_priority, OSMesgQueue* si_event_queue,
+                   u16 (*party_icons)[6][0x640]);
 void func_81502E1C(s32 overlay_index, s32 text_offset);
 void func_81502FBC(void);
 extern u32 D_81531078;
@@ -133,6 +134,38 @@ extern s32 D_8152FC98;
 extern s32 D_8152FC9C; // D_8152FC98 at the last clock tick
 extern u32 D_8152FCA4; // clock tick accumulator
 extern OSMesg D_8152EA74;
+extern u8* D_8152EA6C; // emulator heap start
+extern S1_UnkStruct80001380 D_8152E958[2]; // RSP render tasks
+extern s32 D_8152EA5C;
+extern OSViMode D_800A0080;
+extern volatile u8 D_8152FC58;
+extern OSMesgQueue* D_8152FC50;
+extern OSMesgQueue D_8152FC38; // Transfer Pak thread queue
+extern OSMesg D_8152FC28[4]; // its messages; the thread's stack ends here
+extern OSThread D_8152EA78; // Transfer Pak thread
+extern u8 D_8152EC28[0x1000]; // Transfer Pak thread stack
+extern s32 D_8152EA28; // framebuffer index
+extern u8* D_8152EA58;
+extern u8* D_815310A0[2];
+extern u8 D_8152FC78;
+extern u8 D_8152FC70;
+extern u8 D_8152FC79;
+extern u16 D_8152FC90;
+extern u8* D_8152EA38[2]; // border images
+extern u8* D_81530F5C;
+void func_815012FC(void* arg);
+void func_81509368(u8* dst);
+void func_815093B0(u8* dst);
+void func_815093F8(u8* dst);
+void func_8150DD20(void);
+void func_8150FB5C(u8* noise_table);
+void func_81510128(s32 enabled);
+void func_8150E04C(s32 double_speed);
+void func_8150FAB0(void);
+void func_8150F93C(u16 address, u8 value, u16 time);
+void func_8150FD60(void);
+void* func_800071A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 main_pool_alloc(s32 arg0, s32 arg1);
 s32 func_81506D9C(s32 arg0);
 
 

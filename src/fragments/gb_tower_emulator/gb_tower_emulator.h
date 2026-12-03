@@ -14,15 +14,22 @@ typedef struct GbEmuContext {
     /* 0x0388 */ u8 unk_0388[0x400];
     /* 0x0788 */ u8 unk_0788[0x8];
     /* 0x0790 */ u8 unk_0790[0x4000];
-    /* 0x4790 */ u8 unk_4790[0xC08];
+    /* 0x4790 */ u8 unk_4790[0xC00];
+    /* 0x5390 */ s32 unk_5390;
+    /* 0x5394 */ u8 unk_5394[0x4];
     /* 0x5398 */ s32 unk_5398; // frame counter value when the clock was last set
     /* 0x539C */ s32 unk_539C;
     /* 0x53A0 */ s32 unk_53A0;
     /* 0x53A4 */ s32 unk_53A4;
     /* 0x53A8 */ s32 unk_53A8;
-    /* 0x53AC */ u8 unk_53AC[0x14];
+    /* 0x53AC */ u8 unk_53AC[0x8];
+    /* 0x53B4 */ u8* unk_53B4;
+    /* 0x53B8 */ u8* unk_53B8;
+    /* 0x53BC */ u8* unk_53BC;
     /* 0x53C0 */ u8* unk_53C0;
-    /* 0x53C4 */ u8 unk_53C4[0x36];
+    /* 0x53C4 */ u8 unk_53C4[0x4];
+    /* 0x53C8 */ u8* unk_53C8; // compressed audio data
+    /* 0x53CC */ u8 unk_53CC[0x2E];
     /* 0x53FA */ u16 unk_53FA;
     /* 0x53FC */ u16 unk_53FC;
     /* 0x53FE */ u8 unk_53FE[0xA];
@@ -56,9 +63,13 @@ typedef struct GbEmuContext {
     /* 0x5D24 */ u8 unk_5D24[0x20];
     /* 0x5D44 */ u8 probeValid; // set once the probe block has been written and verified
     /* 0x5D45 */ u8 unk_5D45;
-    /* 0x5D46 */ u8 unk_5D46[0x5];
+    /* 0x5D46 */ u8 unk_5D46[0x2];
+    /* 0x5D48 */ volatile u8 unk_5D48; // nonzero while the Transfer Pak thread is busy
+    /* 0x5D49 */ u8 unk_5D49;
+    /* 0x5D4A */ u8 unk_5D4A; // Transfer Pak connected
     /* 0x5D4B */ u8 status;
-    /* 0x5D4C */ u8 unk_5D4C[0x2];
+    /* 0x5D4C */ u8 unk_5D4C; // controller port
+    /* 0x5D4D */ u8 unk_5D4D;
     /* 0x5D4E */ u8 pakRamBank; // MBC RAM bank last written through the Transfer Pak
     /* 0x5D4F */ u8 pakMbcMode; // MBC banking mode last written through the Transfer Pak
     /* 0x5D50 */ u8 unk_5D50;
