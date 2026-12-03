@@ -51,13 +51,8 @@ s32 BattleAnim_StepToS16(s16* arg0, s16 arg1, s16 arg2) {
 }
 
 void func_841203B4(f32 *arg0, f32 arg1, f32 arg2) {
-    f32 temp_fv0;
-    f64 temp_fv1;
-
-    temp_fv0 = *arg0;
-    *arg0 = ((arg1 - temp_fv0) * arg2) + temp_fv0;
-    temp_fv1 = (f64)*(volatile f32 *)arg0;
-    if ((temp_fv1 < D_84189C30) && (D_84189C38 < temp_fv1)) {
+    *arg0 = *arg0 + (arg1 - *arg0) * arg2;
+    if (*arg0 < D_84189C30 && *arg0 > D_84189C38) {
         *arg0 = 0.0f;
     }
 }
@@ -118,9 +113,13 @@ void func_841204BC(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4) {
     Vec3f_AddInPlace((f32 *)&((unk_func_841204BC *)arg0)->unk_024, (f32 *)&sp3C);
 }
 
-void func_8412060C(arg0)
-void *arg0;
-{ s32 i; s32 mask; u8 *ptr; i = 0; mask = -2; ptr = (u8 *)arg0; do { ptr[0x2D9] &= mask; i++; ptr += 0x170; } while (i != 2); }
+void func_8412060C(u8 *arg0) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        arg0[i * 0x170 + 0x2D9] &= ~1;
+    }
+}
 
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8411EFE4(s32);
@@ -138,7 +137,7 @@ void func_841206D0(void *arg0)
 {
   *((u8 *) (((u8 *) arg0) + 2)) = (u8) ((*((u8 *) (((u8 *) arg0) + 2))) & 0xFFFD);
   *(((u8 *) arg0) + 0x61F) = 0xFF;
-  func_8412060C();
+  func_8412060C(arg0);
 }
 
 extern s32 func_8411E1F8(s32);
@@ -343,10 +342,11 @@ void func_84120F5C(u8 *arg0, s16 step) {
     f32 distance;
     s16 rotationX;
     s16 rotationY;
-    UNUSED s32 pad;   // FAKE: unused 4-byte stack home; diff score 25 without it.
+    s16 target;
     Vec3f ratio = D_84183C98;
     Vec3s reduction = D_84183CA4;
 
+    target = step;
     for (i = 0; i < 2; i++) {
         func_8003F2C4(*(u8 **)(arg0 + 0x5C0), arg0 + 0x2D8 + i * 368,
                       *(s16 *)(arg0 + 0x40));
@@ -356,7 +356,7 @@ void func_84120F5C(u8 *arg0, s16 step) {
         func_800371B4(arg0 + 0x24, arg0 + 0x2FC + i * 368, distance * ((f32 *)&ratio)[i],
                       rotationX, rotationY);
         BattleAnim_StepToS16((s16 *)(arg0 + 0x2F8 + i * 368), ((unk_D_84191200 *)arg0)->unk_000.unk_01E.y,
-                             step - ((s16 *)&reduction)[i]);
+                             target - ((s16 *)&reduction)[i]);
     }
 }
 /* mkdraft:func_84120F5C end */
@@ -367,7 +367,17 @@ void func_841210CC(s32 arg0) {
     BattleAnim_InitSwayOffset((void *)arg0, D_84183C90, 0x4000);
 }
 
-void func_84121130(void *arg0) { f32 d = ((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650; if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) { ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f; return; } func_841204BC(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f); ; if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) { ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f; } }
+void func_84121130(void *arg0) {
+    f32 d = ((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650;
+    if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) {
+        ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f;
+        return;
+    }
+    func_841204BC(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f);
+    if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) {
+        ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f;
+    }
+}
 
 s32 func_841211CC(void *arg0, s16 arg1, s16 arg2) {
     if ((s32)arg0 != (s32)D_84191208) {
@@ -789,7 +799,9 @@ void BattleAnim_UpdateTerrainPose(u8 *arg0) {
 }
 
 void func_84122A78(void *arg0) {
-    (((unk_D_84191200 *)arg0)->unk_5FC) = 0x16C; (((unk_D_84191200 *)arg0)->unk_5FE) = 0; (((unk_D_84191200 *)arg0)->unk_600) = 0;
+    (((unk_D_84191200 *)arg0)->unk_5FC) = 0x16C;
+    (((unk_D_84191200 *)arg0)->unk_5FE) = 0;
+    (((unk_D_84191200 *)arg0)->unk_600) = 0;
     (((unk_D_84191200 *)arg0)->unk_60C) = D_84189CB8;
     (((unk_D_84191200 *)arg0)->unk_5F0.x) = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x;
     (((unk_D_84191200 *)arg0)->unk_5E4.x) = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x;
@@ -817,17 +829,12 @@ void func_84122AB8(u8 *arg0) {
         ((unk_D_84191200 *)arg0)->unk_000.unk_030.x = base - (((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4]);
         ((unk_D_84191200 *)arg0)->unk_000.unk_030.y = (((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4]) + base;
         ((unk_D_84191200 *)arg0)->unk_000.unk_030.z = base - (((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4]);
-        // FAKE: the repeated half-open test reproduces the target's two `slti v1,0x4000`
-        // guards; a single such test scores 320, `>= 0x4000 && < 0x8000` scores 500.
-        if ((((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000) && (((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000)) {
+        if (((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000) if (((unk_D_84191200 *)arg0)->unk_5FE >= 0x4000) {
             ((unk_D_84191200 *)arg0)->unk_600 = 0x1554;
             *(u8 *)(arg0 + 0x624) = 1;
         }
         return;
     case 1:
-        // FAKE: one read of D_84189CBC into a local makes IDO fold %lo into the load
-        // (`lui at,%hi` + `lwc1 %lo(at)`) and reuse the value in both comparisons;
-        // reading the global in both comparisons scores 1255.
         limit = D_84189CBC;
         ((unk_D_84191200 *)arg0)->unk_5FE += ((unk_D_84191200 *)arg0)->unk_600;
         distance = ((unk_D_84191200 *)arg0)->unk_60C * D_80087E50[(u16)(((unk_D_84191200 *)arg0)->unk_5FE) >> 4];
@@ -1160,12 +1167,14 @@ void func_84123B08(u8 *arg0) {
     f32 sp44[3];
     f32 temp_fv0;
     f32 temp_fv0_2;
-    s32 temp_t2;  // FAKE: unused; reserves the 4-byte home slot at 0x38.  Dropping it costs 6 diff lines.
+    f32 radius;
     f32 sp34;
-    s32 temp_v0;  // FAKE: unused; reserves the 4-byte home slot at 0x30.  Dropping it costs 5 diff lines.
+    s32 angle_step;
     s16 sp2E;
     s16 sp2C;
 
+    radius = 12.0f;
+    angle_step = 0x71C;
     ((unk_D_84191200 *)arg0)->unk_623 += 1;
     if (((unk_D_84191200 *)arg0)->unk_623 >= 0x13) {
         func_841203B4((f32 *)(arg0 + 0x38), 0.2f, 0.5f);
@@ -1173,12 +1182,12 @@ void func_84123B08(u8 *arg0) {
         if (((unk_D_84191200 *)arg0)->unk_606 == -0x4000) {
             func_80037120((*(u8 **)D_841911E0) + 0xB4, (*(u8 **)D_841911E0) + 0xA8, &sp34, &sp2E, &sp2C);
             func_8411F1AC(arg0, sp44);
-            ((unk_D_84191200 *)arg0)->unk_602 = ((unk_D_84191200 *)arg0)->unk_602 + 0x71C;
-            temp_fv0 = D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * 12.0f;
+            ((unk_D_84191200 *)arg0)->unk_602 = ((unk_D_84191200 *)arg0)->unk_602 + angle_step;
+            temp_fv0 = D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * radius;
             ((unk_D_84191200 *)arg0)->unk_000.unk_024.x = sp44[0] + D_80087E50[((u16)(sp2C + 0x4000)) >> 4] * temp_fv0;
             ((unk_D_84191200 *)arg0)->unk_000.unk_024.z = sp44[2] + D_80088E50[((u16)(sp2C + 0x4000)) >> 4] * temp_fv0;
             func_841204BC(arg0, 0x3F71EB85, 0x3CCCCCCD, 0x4000, D_84189D30);
-            sp2E = (s16)(s32)(D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * 12.0f * 262.0f);
+            sp2E = (s16)(s32)(D_80087E50[((u16)((unk_D_84191200 *)arg0)->unk_602) >> 4] * radius * 262.0f);
             temp_fv0_2 = ((unk_D_84191200 *)arg0)->unk_650 + 2.0f;
             if (((unk_D_84191200 *)arg0)->unk_000.unk_024.y < temp_fv0_2) {
                 ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = temp_fv0_2;
@@ -1226,7 +1235,15 @@ void BattleAnim_UpdateTimedOscillation(u8 *arg0) {
 
 }
 
-void func_84123E74(u8 *arg0) { f32 v = ((unk_D_84191200 *)arg0)->unk_000.unk_030.y; f32 s = D_84189D34; ((unk_D_84191200 *)arg0)->unk_5E4.y = v + v; ((unk_D_84191200 *)arg0)->unk_5E4.z = ((unk_D_84191200 *)arg0)->unk_000.unk_030.z * s;((unk_D_84191200 *)arg0)->unk_5E4.x = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x * s;*(u8 *)(arg0 + 0x623) = 0; ((unk_D_84191200 *)arg0)->unk_60C = 0.0f; }
+void func_84123E74(u8 *arg0) {
+    f32 v = ((unk_D_84191200 *)arg0)->unk_000.unk_030.y;
+    f32 s = D_84189D34;
+    ((unk_D_84191200 *)arg0)->unk_5E4.y = v + v;
+    ((unk_D_84191200 *)arg0)->unk_5E4.z = ((unk_D_84191200 *)arg0)->unk_000.unk_030.z * s;
+    ((unk_D_84191200 *)arg0)->unk_5E4.x = ((unk_D_84191200 *)arg0)->unk_000.unk_030.x * s;
+    *(u8 *)(arg0 + 0x623) = 0;
+    ((unk_D_84191200 *)arg0)->unk_60C = 0.0f;
+}
 
 void func_84123EB0(u8 *arg0) {
     ((unk_D_84191200 *)arg0)->unk_623 = ((unk_D_84191200 *)arg0)->unk_623 + 1;

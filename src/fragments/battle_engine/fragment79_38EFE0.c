@@ -14,10 +14,22 @@ s32 func_8411F750(s32 arg0) {
 s32 func_8411F770(s32 arg0) { if (arg0 == (s32)D_84191208) return 0; return 1; }
 
 extern void func_8411FEE8(u16);
-s32 func_8411F794(s32 arg0) { if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x2) != 0) { func_8411FEE8(0); return 1; } return 0; }
+s32 func_8411F794(s32 arg0) {
+    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x2) != 0) {
+        func_8411FEE8(0);
+        return 1;
+    }
+    return 0;
+}
 
 extern void func_8411FEE8(u16);
-s32 func_8411F7E0(s32 arg0) { if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x4) != 0) { func_8411FEE8(0); return 1; } return 0; }
+s32 func_8411F7E0(s32 arg0) {
+    if (((((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_02) & 0x4) != 0) {
+        func_8411FEE8(0);
+        return 1;
+    }
+    return 0;
+}
 
 s32 func_8411F82C(s32 arg0) {
     if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[arg0].unk_00 == 0x20) {
@@ -36,7 +48,13 @@ s32 func_8411F878(s32 arg0) {
 }
 
 extern void func_8411FEE8(u16);
-s32 func_8411F8C4(s32 arg0) { if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0xE)) == 0) { func_8411FEE8(0); return 1; } return 0; }
+s32 func_8411F8C4(s32 arg0) {
+    if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (arg0 << 4) + 0xE)) == 0) {
+        func_8411FEE8(0);
+        return 1;
+    }
+    return 0;
+}
 
 extern void func_841125F4(s32, s32);
 void func_8411F90C(s32 arg0, s32 arg1) {

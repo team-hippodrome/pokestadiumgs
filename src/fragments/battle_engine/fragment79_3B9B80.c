@@ -12,25 +12,21 @@ extern u8 *D_841951F8[];
 // Copies the 0x44-byte record arg1 (1-based) of D_15833A0 into this side's
 // block at +0x49C, after clearing it.  arg1 == 0xFF leaves the block alone,
 // arg1 == 0 only clears it.
-void func_8414A2F0(u8 arg0, volatile u8 arg1) {
+void func_8414A2F0(arg0, arg1)
+    u8 arg0;
+    u8 arg1;
+{
     u8 *buf;
     u8 *end;
+    u8 scratch[0x4C];
+    u32 idx = arg1;
 
-    {
-        u8 scratch[0x4C];
-        u8 idx = arg1;
-
-        // FAKE: the block changes uopt's regions, so idx is spilled to the
-        // same stack slot as buf (0x1C), as in the target.
-        if (1) {
-            buf = (u8 *)((u32)scratch & ~7U);
-            if (idx != 0xFF) {
-                _bzero(D_841951F8[arg0] + 0x49C, 0x44);
-                if (idx != 0) {
-                    func_80003F74(buf, (end = D_15833A0 + arg1 * 0x44) - 0x44, end, 0);
-                    _bcopy(buf, D_841951F8[arg0] + 0x49C, 0x44);
-                }
-            }
+    buf = (u8 *)((u32)scratch & ~7U);
+    if (arg1 != 0xFF) {
+        _bzero(D_841951F8[arg0] + 0x49C, 0x44);
+        if (arg1 != 0) {
+            func_80003F74(buf, (end = D_15833A0 + idx * 0x44) - 0x44, end, 0);
+            _bcopy(buf, D_841951F8[arg0] + 0x49C, 0x44);
         }
     }
 }
@@ -284,12 +280,14 @@ void func_8414B574(void)
   s32 var_s2;
   u8 *var_s0;
   u8 *temp_t0;
-  u8 **new_var;
+  u8 **slot;
   temp_v0 = func_84154B24();
   if (func_8414A3C0((u8) temp_v0, 4) == 0)
   {
     func_84149294(1 - temp_v0);
   }
+  // The side's record pointer is re-read on every pass; the calls below can replace it.
+  slot = &D_841951F8[temp_v0];
   // Comma init/incr keeps both walkers in one for-clause; this is what lets the
   // loop-invariant &D_841951F8 / &D_84195208 bases materialize before the
   // var_s0 / var_s2 initializations in the target's prologue.
@@ -297,9 +295,7 @@ void func_8414B574(void)
   {
     if ((*var_s0) & 1)
     {
-      // FAKE: pointer-to-pointer alias retained only for codegen; the plain
-      // `temp_t0 = D_841951F8[temp_v0]` scores 320.
-      temp_t0 = *(new_var = &D_841951F8[temp_v0]);
+      temp_t0 = *slot;
       if ((var_s2 / 4) == temp_t0[0xA])
       {
         if (((&D_84195208[temp_v0][var_s2 % 4])[9] & 0x3F) > 0)
@@ -449,7 +445,6 @@ void func_8414B9D0(void) {
                     val = ((0xFF - hp) / 128) * val * ((0xFF - b) / 64);
                     party = D_841951F8[side];
                 } else {
-                    if (e && e) {} // FAKE
                     val = func_8414B7BC(side);
                     val += func_8414B878(side);
                     val += func_8414B958(side);
@@ -534,25 +529,19 @@ s32 func_8414BF94(u8 side, u8 slot) {
 
 
 s32 func_8414C048(u8 arg0, u8 arg1, u8 arg2) {
-    // FAKE: u32 copy of arg1 that only steers codegen. The bound test below is
-    // signed (slt), and the two record-stride products keep separate types
-    // (mulu through slot, mul through arg1), so uopt emits retail's two shift
-    // chains and leaves masked arg0 in $a0. Without the copy uopt promotes
-    // arg1 into a fresh register, evicts arg0 to $a3 and the closest signed
-    // spelling scores 76 differences; the closest copy-free source, an unsigned
-    // bound test, scores 2 (sltu for slt).
-    u32 slot = arg1;
+    B0Side841524B4 *side;
 
     if (D_84195256[(u32)arg0 * 24] == 2) {
         return 0;
     }
-    if ((s32)slot >= ((u8 *)D_841951F8[arg0])[8]) {
+    side = ((B0Side841524B4 **)D_841951F8)[arg0];
+    if (arg1 >= side->count) {
         return 0;
     }
-    if (*(u16 *)(((u8 *)D_841951F8[arg0]) + slot * 88 + 62) == 0) {
+    if (side->ents[arg1].hp == 0) {
         return 0;
     }
-    if (((u8 *)D_841951F8[arg0])[arg1 * 88 + 26 + arg2] == 0) {
+    if (side->ents[arg1].unk_00[2 + arg2] == 0) {
         return 0;
     }
     if (D_84195256[(u32)arg0 * 24] != 5) {
@@ -577,44 +566,42 @@ extern u8 D_84195248[];
 
 void func_8414C18C(void)
 {
-    unsigned char pad2;  // FAKE: unused
-    unsigned char pad1;  // FAKE: unused
-    int pad3;  // FAKE: unused
-  // FAKE: unused stack slot; the target frame is 0x58 and sp48/sp44 land at 0x48/0x44.
-  // The pad word sizes the frame:
-  // IDO steps it 16-byte periodically, and pad[3] overshoots to
-  // 0x60; one word lands exactly on 0x58.
-  s32 pad0[1];
+  u8 target_state;
+  s32 num_moves;
+  s32 row_size;
   s32 sp48;
   s32 sp44;
   s32 i;
   s32 flag;
   s32 idx;
   u8 *p;
+  target_state = 5;
+  num_moves = 4;
+  row_size = 24;
   sp48 = func_84154B24();
   sp44 = 1 - sp48;
   flag = 1;
   for (i = 0; i < 0x18; i++) {
     p = D_8419D7C0 + i * 0xA8;
     *p = 0;
-    idx = i / 4;
+    idx = i / num_moves;
     if (idx == D_841951F8[sp48][0xA])
     {
-      if (func_8414BF94(sp48, i % 4) && func_8414BF10(sp48, i % 4))
+      if (func_8414BF94(sp48, i % num_moves) && func_8414BF10(sp48, i % num_moves))
       {
         flag = 0;
         *p |= 1;
       }
     }
     else
-      if (func_8414C048(sp48, idx, i % 4))
+      if (func_8414C048(sp48, idx, i % num_moves))
     {
       flag = 0;
       *p |= 3;
-      if (D_84195248[(sp48 * 24) + 0xE] == 5)
+      if (D_84195248[(sp48 * row_size) + 0xE] == target_state)
       {
         *p |= 4;
-        if (D_84195248[(sp44 * 24) + 0xE] == 5)
+        if (D_84195248[(sp44 * row_size) + 0xE] == target_state)
         {
           *p |= 8;
         }
@@ -622,16 +609,12 @@ void func_8414C18C(void)
     }
   }
 
-  // FAKE: dead load of D_84195248[0]. It is not in the target body, but it changes
-  // the register pressure the uopt allocator sees for the second loop: without it
-  // the constants 5 and 0x18 swap registers (s5 <-> s4).
-  if (*D_84195248 == 0) {}
   if (flag != 0)
   {
     for (i = 0; i != 0x18; i++)
     {
-      idx = i / 4;
-      if ((idx == D_841951F8[sp48][0xA]) && func_8414BF94(sp48, i % 4))
+      idx = i / num_moves;
+      if ((idx == D_841951F8[sp48][0xA]) && func_8414BF94(sp48, i % num_moves))
       {
         p = D_8419D7C0 + i * 0xA8;
         *p |= 1;
@@ -689,7 +672,11 @@ extern s32 func_84156800(s32, s32);
 
 
 void func_8414C4AC(void) {
-    s32 pad[5]; // FAKE: fixes the 0x50 frame, which makes side spill to 0x38(sp); score 30 without it.
+    s32 num_entries;
+    s32 entry_size;
+    s32 no_index;
+    s32 lowest_score;
+    s32 moves_per_slot;
     s32 side;
     s32 side_offset;
     s32 party_slot;
@@ -706,10 +693,15 @@ void func_8414C4AC(void) {
     u8 flag;
     u8 *command;
     s32 roll;
-    best_value = 0x80000000;
-    best_value_flag10 = 0x80000000;
-    best_index = -1;
-    best_index_flag10 = -1;
+    num_entries = 24;
+    entry_size = 0xA8;
+    no_index = -1;
+    lowest_score = 0x80000000;
+    moves_per_slot = 4;
+    best_value = lowest_score;
+    best_value_flag10 = lowest_score;
+    best_index = no_index;
+    best_index_flag10 = no_index;
     side = func_84154B24();
     entry = D_8419D7C0;
     i = 0;
@@ -723,7 +715,7 @@ void func_8414C4AC(void) {
                 if (best_value_flag10 != (*((s32 *) (((u8 *) entry) + 0x24)))) {
                     goto skip_entry_flag10;
                 }
-                if (best_index_flag10 == (-1)) {
+                if (best_index_flag10 == no_index) {
                     goto accept_entry_flag10;
                 }
                 if (!(func_8003570C() & 1)) {
@@ -742,7 +734,7 @@ void func_8414C4AC(void) {
                 if (best_value != (*((s32 *) (((u8 *) entry) + 0x24)))) {
                     goto skip_entry;
                 }
-                if (best_index == (-1)) {
+                if (best_index == no_index) {
                     goto accept_entry;
                 }
                 if (!(func_8003570C() & 1)) {
@@ -757,21 +749,21 @@ void func_8414C4AC(void) {
             }
         }
         i += 1;
-        entry += 0xA8;
-        if (i < 24) { continue; }
+        entry += entry_size;
+        if (i < num_entries) { continue; }
         break;
     }
-    if ((best_index == (-1)) && (best_index_flag10 != (-1))) {
+    if ((best_index == no_index) && (best_index_flag10 != no_index)) {
         best_index = best_index_flag10;
     }
     side_offset = side * 4;
     record_ptr = (u8 **) (((u8 *) D_841951F8) + side_offset);
     record = *record_ptr;
-    party_slot = best_index / 4;
+    party_slot = best_index / moves_per_slot;
     if (party_slot == (*((u8 *) (((u8 *) record) + 0xA)))) {
         if (func_8414A3C0(side, 0x400U) != 0) {
-            base_index = (*((u8 *) (((u8 *) (*record_ptr)) + 0xA))) * 4;
-            if (((*((u8 *) (((u8 *) D_8419D7C0) + (base_index * 0xA8)))) & 1) && (func_84156774(side, 1) == 0)) {
+            base_index = (*((u8 *) (((u8 *) (*record_ptr)) + 0xA))) * moves_per_slot;
+            if (((*((u8 *) (((u8 *) D_8419D7C0) + (base_index * entry_size)))) & 1) && (func_84156774(side, 1) == 0)) {
                 best_index = base_index;
                 func_84156730(side, 1);
             }
@@ -783,7 +775,7 @@ void func_8414C4AC(void) {
             }
             best_index = func_8414C3BC();
         }
-        move_slot = best_index % 4;
+        move_slot = best_index % moves_per_slot;
         func_84156800((s32) func_80062CE0(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) D_84195208) + side_offset))) + move_slot)) + 5))), 0);
         roll = func_8003570C();
         command = D_84195248 + (side * 0x18);
@@ -792,7 +784,7 @@ void func_8414C4AC(void) {
         return;
     }
     func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
-    func_84156800((s32) func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % 4) + 0x1A]))[0]), 0);
+    func_84156800((s32) func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
     roll = func_8003570C();
     command = D_84195248 + (side * 0x18);
     *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x50);

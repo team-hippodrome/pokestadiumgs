@@ -16,10 +16,15 @@ void BattleAnim_ModelDispatch_093(u8 *arg0, void *arg1) {
 }
 
 void BattleAnim_ModelDispatch_113(u8 *arg0, u8 *arg1) {
- D_841911E8=func_8410B330(arg0);
- if(D_841911E8==D_841911E0){func_8410AFD4();func_8411EF08(arg1);}else{func_8411EF20(arg1);}
- func_8410C934(arg0,arg1,((unk_D_841911E0 *)D_841911E8)->unk_98);
- ((unk_D_841911E0 *)D_841911E8)->unk_04[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
+    D_841911E8 = func_8410B330(arg0);
+    if (D_841911E8 == D_841911E0) {
+        func_8410AFD4();
+        func_8411EF08(arg1);
+    } else {
+        func_8411EF20(arg1);
+    }
+    func_8410C934(arg0, arg1, ((unk_D_841911E0 *)D_841911E8)->unk_98);
+    ((unk_D_841911E0 *)D_841911E8)->unk_04[D_841911EC].update = (void (*)(u8 *, s32))D_84184148;
 }
 
 void BattleAnim_ModelDispatch_141(u8 *arg0, s32 arg1) {

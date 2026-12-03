@@ -2,7 +2,6 @@
 #include "fragment79.h"
 #include "6E850.h"
 
-
 // Translation unit for the 26-record trail pool (Stadium 1 counterpart:
 // src/fragments/battle_engine/battle_engine_354CD0.c). Its .text starts at 0x84166130 and its
 // .rodata at the 16-byte-aligned 0x8418C8E0; the three zero words that end
@@ -13,8 +12,8 @@ extern s16 D_841A4DB4, D_841A4DB2;
 
 // Unlike Stadium 1's fifty-record pool, GS initializes twenty-six records.
 void TrailEffectPool_Init(void) {
-    TrailPoolRecord* var_v0 = &D_8419F070[0];
-    TrailPoolSample* var_a0;
+    TrailPoolRecord *var_v0 = &D_8419F070[0];
+    TrailPoolSample *var_a0;
     s32 i;
     s32 j;
 
@@ -42,11 +41,10 @@ void TrailEffectPool_Init(void) {
         }
     }
 }
-
-void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
-                   f32 argA, f32 argB, f32 argC, s16 argD) {
-    TrailPoolRecord* var_v1;
-    TrailPoolSample* var_s0;
+void TrailEffectPool_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8,
+                           u8 arg9, f32 argA, f32 argB, f32 argC, s16 argD) {
+    TrailPoolRecord *var_v1;
+    TrailPoolSample *var_s0;
     s32 i;
     s32 j;
     Vec3f sp7C;
@@ -114,19 +112,22 @@ void func_8416654C(f32 arg0, f32 *arg1, f32 arg2) {
     guRotateRPYF(sp30, 90.0f, angle, angle);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
-
 extern f32 __sinf(f32);
 extern f32 __cosf(f32);
 
 void func_841665D4(TrailPoolRecord *arg0) {
-    UNUSED f32 pad[5]; // FAKE: unreferenced local slots the frame reserves.
+    f64 grow = 2.0;
+    f32 floor_y = 0.0f;
+    f32 gain = 20.0f;
+    s32 next_age = 1;
     s32 i;
     f32 wave_scale = arg0->unk014;
     TrailPoolSample *var_s0 = &arg0->samples[0];
     f32 denom;
     f32 dy;
     Vec3f anchor;
-    UNUSED f32 pad2[3]; // FAKE: unreferenced local slots between the anchor and the frame bottom.
+    f64 step = 2.0;
+    s32 trigger = 21;
 
     for (i = 0; i < 10; i++, var_s0++) {
         if (i == 0) {
@@ -136,46 +137,46 @@ void func_841665D4(TrailPoolRecord *arg0) {
             var_s0->previous_velocity = var_s0->velocity;
 
             switch (arg0->age) {
-                case 0:
-                    var_s0->position.x += var_s0->acceleration.x;
-                    var_s0->position.y += var_s0->acceleration.y;
-                    var_s0->position.z += var_s0->acceleration.z;
-                    var_s0->angle += arg0->unk010;
-                    var_s0->acceleration.x += __sinf(var_s0->angle) * wave_scale;
-                    var_s0->acceleration.z += __cosf(var_s0->angle) * wave_scale;
-                    if (arg0->unk004 >= 21) {
-                        arg0->age = 1;
-                        arg0->unk004 = 0;
-                        func_841098FC(&anchor);
-                        denom = Math_AbsF32(anchor.x - var_s0->position.x);
-                        if (anchor.y < 0.0f) {
-                            anchor.y = 0.0f;
-                        }
-                        dy = anchor.y - var_s0->position.y;
-                        var_s0->velocity.y = (dy * 20.0f) / denom;
+            case 0:
+                var_s0->position.x += var_s0->acceleration.x;
+                var_s0->position.y += var_s0->acceleration.y;
+                var_s0->position.z += var_s0->acceleration.z;
+                var_s0->angle += arg0->unk010;
+                var_s0->acceleration.x += __sinf(var_s0->angle) * wave_scale;
+                var_s0->acceleration.z += __cosf(var_s0->angle) * wave_scale;
+                if (arg0->unk004 >= trigger) {
+                    arg0->age = next_age;
+                    arg0->unk004 = 0;
+                    func_841098FC(&anchor);
+                    denom = Math_AbsF32(anchor.x - var_s0->position.x);
+                    if (anchor.y < floor_y) {
+                        anchor.y = floor_y;
                     }
-                    break;
+                    dy = anchor.y - var_s0->position.y;
+                    var_s0->velocity.y = (dy * gain) / denom;
+                }
+                break;
 
-                case 1:
-                    var_s0->position.x += var_s0->velocity.x;
-                    var_s0->position.y += var_s0->velocity.y;
-                    var_s0->position.z += var_s0->velocity.z;
-                    var_s0->angle += arg0->unk010;
-                    if (arg0->unk008 > 0) {
-                        var_s0->velocity.x += 2.0;
-                        if (var_s0->velocity.x > 20.0f) {
-                            var_s0->velocity.x = 20.0f;
-                        }
-                    } else {
-                        var_s0->velocity.x -= 2.0;
-                        if (var_s0->velocity.x < -20.0f) {
-                            var_s0->velocity.x = -20.0f;
-                        }
+            case 1:
+                var_s0->position.x += var_s0->velocity.x;
+                var_s0->position.y += var_s0->velocity.y;
+                var_s0->position.z += var_s0->velocity.z;
+                var_s0->angle += arg0->unk010;
+                if (arg0->unk008 > 0) {
+                    var_s0->velocity.x += step;
+                    if (var_s0->velocity.x > 20.0f) {
+                        var_s0->velocity.x = 20.0f;
                     }
-                    break;
+                } else {
+                    var_s0->velocity.x -= step;
+                    if (var_s0->velocity.x < -20.0f) {
+                        var_s0->velocity.x = -20.0f;
+                    }
+                }
+                break;
             }
 
-            var_s0->scale += 2.0;
+            var_s0->scale += grow;
             if (arg0->unk018 < var_s0->scale) {
                 var_s0->scale = arg0->unk018;
             }

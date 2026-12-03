@@ -44,7 +44,6 @@ void func_8411F400(s32 arg0, u8 *arg1) {
     func_8003F114(node, animation, ((unk_D_84191200 *)arg1)->unk_658,
                   **(void ***)(*(u8 **)(*(u8 **)(arg1 + 0x5C0) + 0x38) + 8));
     index = func_8411E1F8(arg1);
-    // FAKE: the (u32) round trip on D_84193DD0; diff score 20 without it.
     func_8003F9AC(node, ((unk_D_84191200 *)arg1)->unk_000.modelId, ((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_04);
     func_8003F2C4(*(void **)(arg1 + 0x5C0), node, 0);
     ModelAnim_SetFrame(node, *(s16 *)(*(u8 **)(arg1 + 0x668) + 0x10));

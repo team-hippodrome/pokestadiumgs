@@ -29,54 +29,46 @@ void func_8413E410(u8 arg0) {
 }
 
 
-s32 func_8413E490(u8 arg0)
-{
-  s32 new_var2;
-  u8 *end;
-  s32 key;
-  u8 *cursor;
-  u32 new_var;
-  // FAKE: the unused `end`, the empty statement, new_var standing in for the
-  // constant offset 0x7A, and the one-line loop head are permuter output.
-  ;
- key = arg0; new_var = 0x7A; cursor = &D_8419C0C0; loop_1: if (key == cursor[0]) { new_var2 = (s32) (cursor + 1); return new_var2; }
-  if (key == cursor[new_var])
-  {
-    return (s32) (cursor + 0x7B);
-  }
-  if (key == cursor[0xF4])
-  {
-    return (s32) (cursor + 0xF5);
-  }
-  if (key == cursor[0x16E])
-  {
-    // FAKE: arithmetic nop on key.
-    key--;
-    key++;
-    return (s32) (cursor + 0x16F);
-  }
-  cursor += 0x1E8;
-  if (((u8 *) (&D_8419D7A0)) != cursor)
-  {
-    goto loop_1;
-  }
-  return (s32) (&D_8418B1C0);
+s32 func_8413E490(u8 arg0) {
+    s32 i;
+
+    for (i = 0; i < 48; i++) {
+        if (arg0 == ((unk_D_8419C0C0 *)&D_8419C0C0)[i].tag) {
+            return (s32)((unk_D_8419C0C0 *)&D_8419C0C0)[i].name;
+        }
+    }
+    return (s32)&D_8418B1C0;
 }
+
 
 extern void func_8413E410(u8);
 extern u8 * D_841951F8;
-void func_8413E514(void)
-{
-  typedef struct
-  {
-    u8 prefix[0x1A];
-    u8 values[4];
-    u8 suffix[0x3A];
-  } Record;
-  s32 j;
-  s32 i;
-  do { u8 **p; u8 value; p = &D_841951F8; do { for (i = 0; i < (*p)[8]; i++) { for (j = 0; j < 4; j++) { value = ((Record *) (*p))[i].values[j]; if (value == 0) { break; } func_8413E410(value); } } p++; } while (p != D_84195200); } while (0);
+void func_8413E514(void) {
+    typedef struct {
+        u8 prefix[0x1A];
+        u8 values[4];
+        u8 suffix[0x3A];
+    } Record;
+    s32 j;
+    s32 i;
+    u8 **p;
+    u8 value;
+
+    // Keep `do {` on this line: as1 orders the two base-address addiu by source line.
+    p = &D_841951F8; do {
+        for (i = 0; i < (*p)[8]; i++) {
+            for (j = 0; j < 4; j++) {
+                value = ((Record *)*p)[i].values[j];
+                if (value == 0) {
+                    break;
+                }
+                func_8413E410(value);
+            }
+        }
+        p++;
+    } while (p != D_84195200);
 }
+
 
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a) {
     gDPSetPrimColor(D_800D0510++, 0, 0, r, g, b, a);
@@ -147,17 +139,14 @@ void func_8413E8DC(void) {
 }
 
 extern s32 func_8413E890(f32);
-// FAKE: the 4th parameter is u16 in retail. Declaring it here as unsigned int keeps this
-// function's call site byte-identical (the u16 argument zero-extends into the register the
-// same way) without introducing a u16 prototype, which would change the later
-// func_800459AC callers in this TU from lw to lhu.
-extern s32 func_800459AC(s32, s32, s32, unsigned int, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
+                          s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 
 
 void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7,
                    s32 arg8, s32 arg9) {
     s32 y;
-    s32 last_row; // FAKE: unused; 16th declared local keeps the frame at 0xD8 and lands spilled locals in retail slots.
+    s32 tmem_size;
     s32 height;
     s32 texture_step;
     s32 remaining;
@@ -173,6 +162,8 @@ void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
     f32 row_ratio;
     s32 d0;
 
+    // Bytes of texture memory per load; 4-bit textures (step 0) fit twice the texels.
+    tmem_size = 0x1000;
     if (arg6 != NULL && arg2 != 0 && arg3 != 0) {
         width = arg2;
         w = func_8413E890((f32)arg4 / arg2);
@@ -196,9 +187,9 @@ void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
         }
         i = 0;
         if (texture_step != 0) {
-            step = 0x1000 / texture_step;
+            step = tmem_size / texture_step;
         } else {
-            step = 0x2000;
+            step = tmem_size * 2;
         }
         row_ratio = 0.0f;
         step_rows = (step / arg4) & ~1;
@@ -349,19 +340,16 @@ void func_8413F32C(s16 arg0, s16 arg1, u8 arg2) {
 
 void func_8413F390(s16 arg0, s16 arg1, s16 arg2, u16 arg3) {
     s32 i;
-    s32 pad[1]; // FAKE
-    {
-        u8 buf[8];
+    u8 buf[10];
 
-        i = 0;
-        do {
-            buf[i++] = arg3 % 10;
-            arg3 /= 10;
-            arg2--;
-        } while ((arg3 > 0) || (arg2 > 0));
-        for (i -= 1; i >= 0; i--, arg0 += 6) {
-            func_8413F32C(arg0, arg1, buf[i]);
-        }
+    i = 0;
+    do {
+        buf[i++] = arg3 % 10;
+        arg3 /= 10;
+        arg2--;
+    } while ((arg3 > 0) || (arg2 > 0));
+    for (i -= 1; i >= 0; i--, arg0 += 6) {
+        func_8413F32C(arg0, arg1, buf[i]);
     }
 }
 
@@ -545,21 +533,33 @@ u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
 }
 
 void func_8413FDB0(void *arg0) {
-    struct { s16 pad[5]; s16 x; s16 y; s16 dx; s16 dy; } *s = arg0;
+    struct {
+        s16 pad[5];
+        s16 x;
+        s16 y;
+        s16 dx;
+        s16 dy;
+    } *s = arg0;
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_8413E63C(0, 0, 0, 1);
     if (s->x > 0) {
-        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, 0, 0, s->x, s->y);
-        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, 0, s->y + s->dy, s->x, 0xF0);
+        if (s->y > 0)
+            gDPScisFillRectangle(D_800D0510++, 0, 0, s->x, s->y);
+        if (s->y + s->dy < 0xF0)
+            gDPScisFillRectangle(D_800D0510++, 0, s->y + s->dy, s->x, 0xF0);
         gDPScisFillRectangle(D_800D0510++, 0, s->y, s->x, s->y + s->dy);
     }
     if (s->x + s->dx < 0x140) {
-        if (s->y > 0) gDPScisFillRectangle(D_800D0510++, s->x + s->dx, 0, 0x140, s->y);
-        if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y + s->dy, 0x140, 0xF0);
+        if (s->y > 0)
+            gDPScisFillRectangle(D_800D0510++, s->x + s->dx, 0, 0x140, s->y);
+        if (s->y + s->dy < 0xF0)
+            gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y + s->dy, 0x140, 0xF0);
         gDPScisFillRectangle(D_800D0510++, s->x + s->dx, s->y, 0x140, s->y + s->dy);
     }
-    if (s->y > 0) gDPScisFillRectangle(D_800D0510++, s->x, 0, s->x + s->dx, s->y);
-    if (s->y + s->dy < 0xF0) gDPScisFillRectangle(D_800D0510++, s->x, s->y + s->dy, s->x + s->dx, 0xF0);
+    if (s->y > 0)
+        gDPScisFillRectangle(D_800D0510++, s->x, 0, s->x + s->dx, s->y);
+    if (s->y + s->dy < 0xF0)
+        gDPScisFillRectangle(D_800D0510++, s->x, s->y + s->dy, s->x + s->dx, 0xF0);
 }
 
 extern void func_8413EC88(s16, s16, u16, u16, void *);
@@ -633,13 +633,7 @@ void func_84140474(void *arg0) {
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
-    // FAKE: this TU has no prototype for func_800459AC, so the earlier call in
-    // func_841402FC leaves it implicitly declared as returning int and IDO keeps the
-    // unused result in $t2 to the end of the function. A discarded-test position drops
-    // that web; with a plain call the four hoisted rectangle constants move from
-    // $t2..$t5 to $t3,$t4,$t5,$ra (differ: 60 mismatched words).
-    if (func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0)) {
-    }
+    func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
     gSPTextureRectangleFlip(D_800D0510++, 0, ((unk_func_84140474 *)arg0)->y << 2,
                             (((unk_func_84140474 *)arg0)->width - 1) << 2,
                             (((unk_func_84140474 *)arg0)->y + 0x3F) << 2, 0, 0, 0, 0x400, 0);
@@ -827,13 +821,8 @@ void func_84140D68(u8 *arg0) {
         offset = 0;
         if ((count = party[8]) > 0) {
             do {
-                /* FAKE: the u32 add keeps the record address a runtime word sum, so the
-                 * addu that indexes the record is followed by the target's addiu; typed
-                 * pointer arithmetic folds record + 0x18 into the 0x3E HP and 0x24 status
-                 * displacements and drops the addiu. Pipeline score 285 (12 rows) without
-                 * it. */
                 u8 *record = party + offset;
-                record = (u8 *)((u32)record + 0x18);
+                record += 0x18;
                 if (*(u16 *)(record + 0x26) == 0) {
                     func_8413FB80((s16)x, ((unk_3ADCA0 *)arg0)->unk_0C);
                 } else if (record[0x24] == 0) {
@@ -1052,39 +1041,41 @@ extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
 void func_84141538(u8 *arg0) {
     u32 sprite;
-    UNUSED u8 pad0; // FAKE: byte stack home only; without pad0+pad1 the color byte spills to 0x23 instead of 0x21 (diff score 20)
-    UNUSED u8 pad1; // FAKE: see pad0
+    u8 alpha;
+    u8 min_count;
     u8 color;
     u8 slot;
     u8 *state;
 
+    alpha = 0xFF;
+    min_count = 4;
     slot = arg0[1];
     if (!(arg0[8] & 2)) {
         state = (&D_841951F8)[slot];
-        if ((state[2] == 1) && (state[8] >= 4)) {
+        if ((state[2] == 1) && (state[8] >= min_count)) {
             switch (*(u32 *)(arg0 + 4)) {
             case 0:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], alpha);
                 color = 1;
                 break;
             case 1:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 3;
                 break;
             case 2:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 5;
                 break;
             case 3:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F68[0], D_84186F68[1], D_84186F68[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F68[0], D_84186F68[1], D_84186F68[2], alpha);
                 color = 0;
                 break;
             case 4:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 2;
                 break;
             case 5:
-                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+                ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
                 color = 4;
                 break;
             }
@@ -1094,7 +1085,7 @@ void func_84141538(u8 *arg0) {
             } else {
                 sprite = *(u32 *)(arg0 + 4) - state[3];
             }
-            ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
+            ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], alpha);
             switch (sprite) {
             case 0:
                 color = 3;
@@ -1627,7 +1618,12 @@ extern s32 func_8413E840(f32);
 
 
 void func_8414327C(u8 *arg0) {
-u8 move; u8 pp; u16 x; u16 y; u16 power; u8 index;
+    u8 move;
+    u8 pp;
+    u16 x;
+    u16 y;
+    u16 power;
+    u8 index;
     index = ((Unk8414327C *)arg0)->index;
     move = D_84195208[index][((Unk8414327C *)arg0)->unk4 + 5];
     pp = D_84195208[index][((Unk8414327C *)arg0)->unk4 + 9];
@@ -2022,8 +2018,6 @@ void func_84144634(u8 *state) {
     u8 move;
     u8 name;
     s32 *image;
-    // FAKE: declared after `image` only to land its stack home at 0x54; the natural
-    // order (before `image`) compiles the same body but spills it at 0x58 (diff 24).
     Candidate84141D1CPokemon *pokemon;
 
     side = state[1];
@@ -2119,16 +2113,25 @@ void func_84144A90(void *arg0) {
 
 extern s16 D_84186E10, D_84186E14;
 void func_84144B98(void *arg0) {
-    struct S { s32 *resource; s32 pad; } local;
+    struct S {
+        s32 *resource;
+        s32 pad;
+    } local;
 
     local.resource = func_8413D260();
     func_8004989C(D_84186E18);
-    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_84186E10,
-                  ((unk_3ADCA0 *)arg0)->unk_0C + D_84186E14,
-                  local.resource);
+    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_84186E10, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186E14, local.resource);
 }
 
-void func_84144BF4(void *arg0) { s32 resource = func_8004C874(0x16, 0); ((unk_3ADCA0 *)arg0)->unk_0A = ((unk_3ADCA0 *)arg0)->unk_0A - 1; if (((unk_3ADCA0 *)arg0)->unk_0A < -(s32)D_8419D7A0) { ((unk_3ADCA0 *)arg0)->unk_0A = 0; } func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource); func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_8419D7A0, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource); }
+void func_84144BF4(void *arg0) {
+    s32 resource = func_8004C874(0x16, 0);
+    ((unk_3ADCA0 *)arg0)->unk_0A = ((unk_3ADCA0 *)arg0)->unk_0A - 1;
+    if (((unk_3ADCA0 *)arg0)->unk_0A < -(s32)D_8419D7A0) {
+        ((unk_3ADCA0 *)arg0)->unk_0A = 0;
+    }
+    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource);
+    func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_8419D7A0, ((unk_3ADCA0 *)arg0)->unk_0C, (s32 *)resource);
+}
 
 /* mkdraft:func_84144C88 begin */
 extern void func_84144118();
@@ -2309,11 +2312,18 @@ void func_841457C4(void *arg0) {
     }
 }
 
-void func_84145830(arg0) void *arg0; {
+void func_84145830(arg0) void *arg0;
+{
     Gfx *temp_v1;
     Gfx *temp_v2;
     Gfx *temp_v3;
-    struct { s16 pad0[5]; s16 x; s16 y; s16 w; s16 h; } *state;
+    struct {
+        s16 pad0[5];
+        s16 x;
+        s16 y;
+        s16 w;
+        s16 h;
+    } *state;
     state = arg0;
     temp_v1 = D_800D0510++;
     temp_v1->words.w0 = ((((state->x + state->w) & 0x3FF) << 14) | 0xF6000000) | ((state->y & 0x3FF) << 2);
@@ -2322,16 +2332,39 @@ void func_84145830(arg0) void *arg0; {
     temp_v2->words.w0 = ((((state->x) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h) & 0x3FF) << 2);
     temp_v2->words.w1 = (((state->x - 2) & 0x3FF) << 14) | (((state->y - 1) & 0x3FF) << 2);
     temp_v3 = D_800D0510++;
-    temp_v3->words.w0 = ((((state->x + state->w) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
+    temp_v3->words.w0 =
+        ((((state->x + state->w) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
     temp_v3->words.w1 = (((state->x - 2) & 0x3FF) << 14) | (((state->y + state->h + 2) & 0x3FF) << 2);
     temp_v1 = D_800D0510++;
-    temp_v1->words.w0 = ((((state->x + state->w + 4) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
+    temp_v1->words.w0 =
+        ((((state->x + state->w + 4) & 0x3FF) << 14) | 0xF6000000) | (((state->y + state->h + 4) & 0x3FF) << 2);
     temp_v1->words.w1 = (((state->x + state->w) & 0x3FF) << 14) | (((state->y - 1) & 0x3FF) << 2);
 }
 
-void func_841459E8(arg0) void *arg0; { struct { s16 pad[5]; s16 x; s16 y; } *state=arg0; gDPFillRectangle(D_800D0510++,state->x-1,state->y-1,state->x+0x40,state->y); gDPFillRectangle(D_800D0510++,state->x-1,state->y+0xE,state->x+0x40,state->y+0x10); }
+void func_841459E8(arg0) void *arg0;
+{
+    struct {
+        s16 pad[5];
+        s16 x;
+        s16 y;
+    } *state = arg0;
+    gDPFillRectangle(D_800D0510++, state->x - 1, state->y - 1, state->x + 0x40, state->y);
+    gDPFillRectangle(D_800D0510++, state->x - 1, state->y + 0xE, state->x + 0x40, state->y + 0x10);
+}
 
-void func_84145AB4(arg0) void *arg0; { Gfx *temp_v1; struct { s16 pad0[5]; s16 x; s16 y; } *state; state = arg0; temp_v1 = D_800D0510++; temp_v1->words.w0 = ((((state->x + 0xDC) & 0x3FF) << 14) | 0xF6000000) | (((state->y + 0x3C) & 0x3FF) << 2); temp_v1->words.w1 = (((state->x - 0x14) & 0x3FF) << 14) | (((state->y - 0xA) & 0x3FF) << 2); }
+void func_84145AB4(arg0) void *arg0;
+{
+    Gfx *temp_v1;
+    struct {
+        s16 pad0[5];
+        s16 x;
+        s16 y;
+    } *state;
+    state = arg0;
+    temp_v1 = D_800D0510++;
+    temp_v1->words.w0 = ((((state->x + 0xDC) & 0x3FF) << 14) | 0xF6000000) | (((state->y + 0x3C) & 0x3FF) << 2);
+    temp_v1->words.w1 = (((state->x - 0x14) & 0x3FF) << 14) | (((state->y - 0xA) & 0x3FF) << 2);
+}
 
 void func_84145B24(void) {
 }
@@ -2367,23 +2400,13 @@ void func_84145B2C(void *arg0) {
 }
 
 /* mkdraft:func_84145BA0 begin */
-extern u8 D_84186150[];
-extern u8 D_84186154[];
-extern u8 D_84186158[];
-extern u8 D_8418615C[];
-extern u8 D_84186160[];
-extern u8 D_84186164[];
-extern u8 D_84186168[];
-extern u8 D_8418616C[];
-extern u8 D_84186170[];
-extern u8 D_84186174[];
 
 extern void func_84141F20(u8 *arg0);
 extern void func_84142B78(void *);
 
 
 void func_84145BA0(u8 arg0) {
-    u8 *p;
+    s32 i;
 
     func_84140690(D_84186868);
     if (arg0) {
@@ -2399,117 +2422,74 @@ void func_84145BA0(u8 arg0) {
     func_84140CFC(D_841861D8);
     func_84140CFC(D_84186200);
     gSPDisplayList(D_800D0510++, D_84186A20);
-    // Each loop below walks the same 52 entries: the 0x28-byte records from
-    // D_84186188 up to D_841869A8 (0x820 bytes), passing one record at a time to
-    // the loop's list-writing function.
-    //
-    // FAKE: the limits are spelled through 15 different symbols that all fold to
-    // 0x841869A8, the address of D_841869A8, rather than naming D_841869A8 directly.
-    // Given one shared spelling, uopt hoists the limit into $s1 once for the whole
-    // function and compares against that register; the retail routine instead rebuilds
-    // it in a scratch register after every call inside every loop, which this compiler
-    // emits only when the 16 limits are 16 distinct adcons. Both spellings link to the
-    // same word. Diff score 136 without these spellings.
-    p = D_84186188;
-    do {
-        func_84140F1C(p);
-        p += 0x28;
-    } while (p < D_84186150 + 0x858); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84140F1C(D_84186188 + i * 0x28);
+    }
     gSPDisplayList(D_800D0510++, D_841869E0);
     func_8413F034();
-    p = D_84186188;
-    do {
-        func_84140F98(p);
-        p += 0x28;
-    } while (p < D_84186154 + 0x854); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84140F98(D_84186188 + i * 0x28);
+    }
     func_8413EDCC();
-    p = D_84186188;
-    do {
-        func_84141020(p);
-        p += 0x28;
-    } while (p < D_84186158 + 0x850); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84141020(D_84186188 + i * 0x28);
+    }
     func_8413F1F8();
-    p = D_84186188;
-    do {
-        func_841410A0(p);
-        p += 0x28;
-    } while (p < D_8418615C + 0x84C); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_841410A0(D_84186188 + i * 0x28);
+    }
     func_8413F27C();
-    p = D_84186188;
-    do {
-        func_84141BE0(p);
-        p += 0x28;
-    } while (p < D_84186160 + 0x848); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84141BE0(D_84186188 + i * 0x28);
+    }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
-    p = D_84186188;
-    do {
-        func_84141F20(p);
-        p += 0x28;
-    } while (p < D_84186164 + 0x844); // FAKE
-    p = D_84186188;
-    do {
-        func_84141768(p);
-        p += 0x28;
-    } while (p < D_84186168 + 0x840); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84141F20(D_84186188 + i * 0x28);
+    }
+    for (i = 0; i < 52; i++) {
+        func_84141768(D_84186188 + i * 0x28);
+    }
     func_8413F82C();
-    p = D_84186188;
-    do {
-        func_8414216C(p);
-        p += 0x28;
-    } while (p < D_8418616C + 0x83C); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_8414216C(D_84186188 + i * 0x28);
+    }
     func_8413FA34();
-    p = D_84186188;
-    do {
-        func_841420A4(p);
-        p += 0x28;
-    } while (p < D_84186170 + 0x838); // FAKE
-    p = D_84186188;
-    do {
-        func_841427DC(p);
-        p += 0x28;
-    } while (p < D_84186174 + 0x834); // FAKE
-    p = D_84186188;
-    do {
-        func_84142B78(p);
-        p += 0x28;
-    } while (p < D_841869E0 - 0x38); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_841420A4(D_84186188 + i * 0x28);
+    }
+    for (i = 0; i < 52; i++) {
+        func_841427DC(D_84186188 + i * 0x28);
+    }
+    for (i = 0; i < 52; i++) {
+        func_84142B78(D_84186188 + i * 0x28);
+    }
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     func_8413FAB8();
-    p = D_84186188;
-    do {
-        func_84142DCC(p);
-        p += 0x28;
-    } while (p < D_84186A20 - 0x78); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84142DCC(D_84186188 + i * 0x28);
+    }
     func_84142E44(D_841868B8);
     func_8413F300();
-    p = D_84186188;
-    do {
-        func_84143D8C(p);
-        p += 0x28;
-    } while (p < D_84186188 + 0x820); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84143D8C(D_84186188 + i * 0x28);
+    }
     func_8413E63C(0, 0, 0, 0);
-    p = D_84186188;
-    do {
-        func_84145B2C(p);
-        p += 0x28;
-    } while (p < D_841861D8 + 0x7D0); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84145B2C(D_84186188 + i * 0x28);
+    }
     gSPDisplayList(D_800D0510++, D_80094DE0);
-    p = D_84186188;
-    do {
-        func_84145744(p);
-        p += 0x28;
-    } while (p < D_84186200 + 0x7A8); // FAKE
+    for (i = 0; i < 52; i++) {
+        func_84145744(D_84186188 + i * 0x28);
+    }
     gSPDisplayList(D_800D0510++, D_84186A60);
     func_84140D68(D_84186278);
     func_84140D68(D_841862A0);
     func_841457C4(D_84186728);
     func_800498C4();
     func_800496A4(2, -1);
-    p = D_84186188;
-    do {
-        func_84144C88(p);
-        p += 0x28;
-    } while (p != D_841869A8);
+    for (i = 0; i < 52; i++) {
+        func_84144C88(D_84186188 + i * 0x28);
+    }
     func_800499EC();
 }
 /* mkdraft:func_84145BA0 end */
@@ -2526,24 +2506,17 @@ void func_8414605C(void) {
 
 u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     u8 *result = NULL;
-    // Count of 0x28-byte records within a slot.
-    u32 index;
 
     // Selects a table from the shared blob at D_84186188: area arg0, slot arg1,
-    // and for case 11 a record selected by arg2. Cases 0 and 1 stride by 0xC8
-    // and 0x78 bytes, the other blob cases by 0x28 bytes; cases 16-29 return
-    // fixed tables outside the blob. Unlisted areas return NULL.
+    // and for case 11 a record selected by arg2. Cases 0 and 1 stride by 5 and 3
+    // records (0xC8 and 0x78 bytes), the other blob cases by one 0x28-byte record;
+    // cases 16-29 return fixed tables outside the blob. Unlisted areas return NULL.
     switch (arg0) {
     case 0:
-        // FAKE: splitting the 0xC8-byte stride into 5 * 0x28 reproduces the
-        // retail two-step multiply chain; arg1 * 0xC8 alone scores 1640.
-        index = arg1 * 5;
-        result = &D_84186188[index * 0x28];
+        result = &D_84186188[arg1 * 5 * sizeof(unk_3ADCA0)];
         break;
     case 1:
-        // FAKE: as case 0; 0x78 = 3 * 0x28.
-        index = arg1 * 3;
-        result = &D_84186188[(index * 0x28) + 0x28];
+        result = &D_84186188[(arg1 * 3 * sizeof(unk_3ADCA0)) + 0x28];
         break;
     case 2: result = &D_84186188[(arg1 * 0x28) + 0x50]; break;
     case 3: result = &D_84186188[(arg1 * 0x28) + 0xF0]; break;
@@ -2555,9 +2528,7 @@ u8 *func_841460C0(u8 arg0, u8 arg1, u8 arg2) {
     case 9: result = &D_84186188[(arg1 * 0x28) + 0x2D0]; break;
     case 10: result = &D_84186188[(arg1 * 0x28) + 0x320]; break;
     case 11:
-        // FAKE: as case 0; arg2's 0x50-byte stride is 2 * 0x28.
-        index = arg2 * 2;
-        result = &D_84186188[(arg1 * 0x28) + (index * 0x28) + 0x370];
+        result = &D_84186188[(arg1 * 0x28) + (arg2 * 2 * sizeof(unk_3ADCA0)) + 0x370];
         break;
     case 12: result = &D_84186188[(arg1 * 0x28) + 0x410]; break;
     case 13: result = &D_84186188[(arg1 * 0x28) + 0x460]; break;
@@ -3431,14 +3402,7 @@ void func_84147E50(u8 *arg0) {
         break;
     case 20:
         arg0[8] &= ~1;
-        /* The (u16) casts are value-preserving here (D_84186F04 is u8, so the
-         * u8-narrowing andi for arg1 and the s16 negation for arg2 produce the
-         * same values without them), but they are load-bearing for codegen:
-         * typed u16, the shared subexpression forms one web that IDO colors
-         * into a3 and reads directly by both the negu for arg2 and the
-         * andi 0xff in the jal delay slot for arg1. Plain, (s16)-typed, or
-         * named-local spellings color the same load v0 instead. */
-        func_84147270(arg0, (u16)D_84186F04, -(u16)D_84186F04); // FAKE
+        func_84147270(arg0, D_84186F04, -D_84186F04);
         break;
     case 23:
         func_84147B20(arg0);
@@ -3473,7 +3437,15 @@ void func_84148054(void *arg0) {
     }
 }
 
-void func_841480C0(u8 *arg0) { u8 value = arg0[9]; if (arg0[0] == 1) { func_84146D38(arg0); if (value >= 2) { ((unk_3ADCA0 *)arg0)->unk_0A += value * (((value & 1) << 1) - 1); } } }
+void func_841480C0(u8 *arg0) {
+    u8 value = arg0[9];
+    if (arg0[0] == 1) {
+        func_84146D38(arg0);
+        if (value >= 2) {
+            ((unk_3ADCA0 *)arg0)->unk_0A += value * (((value & 1) << 1) - 1);
+        }
+    }
+}
 
 void func_84148128(u8 *arg0) {
     s32 temp_v1;
