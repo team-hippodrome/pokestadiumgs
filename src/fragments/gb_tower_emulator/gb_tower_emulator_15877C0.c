@@ -151,7 +151,37 @@ void func_815003EC(GbEmuContext* emu, s32 mode) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815004B8.s")
+// Writes the probe block to cartridge RAM and verifies the readback three times (zeros,
+// ones, counters) to confirm that the cartridge RAM is present and writable.
+s32 func_815004B8(GbEmuContext* emu) {
+    s32 ret;
+    s32 count;
+
+    count = 3;
+    do {
+        func_815003EC(emu, count);
+        ret = func_815002BC(emu, emu->probeAddress / 8192);
+        if (ret == 0) {
+            ret = osGbpakReadWrite(&emu->pfs, 1, ((emu->probeAddress & 0x1FFF) | 0xA000), emu->probePattern,
+                                   sizeof(D_81530D38));
+            if (ret == 0) {
+                ret = osGbpakReadWrite(&emu->pfs, 0, ((emu->probeAddress & 0x1FFF) | 0xA000), D_81530D38,
+                                       sizeof(D_81530D38));
+                if (ret == 0) {
+                    ret = bcmp(D_81530D38, emu->probePattern, sizeof(D_81530D38));
+                    if (ret == 0) {
+                        count -= 1;
+                        if (count == 0) {
+                            emu->probeValid = 1;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    } while (ret == 0);
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815005D8.s")
 
