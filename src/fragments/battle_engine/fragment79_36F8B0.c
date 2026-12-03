@@ -268,21 +268,17 @@ s32 Particle_CountActive(void) {
     return var_v1;
 }
 
-s16 func_841005E0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4)
-{
-  f32 temp_fa0;
-  f32 temp_fv0;
-  f32 new_var;
-  f32 new_var2;
-  f32 temp_fv1;
-  new_var = (f32) arg2;
-  temp_fv1 = (f32) arg0;
-  new_var2 = (f32) arg4;
-  temp_fa0 = new_var2;
- do { if (temp_fv1 == temp_fa0) { return arg2; } } while (0);
-  temp_fv0 = new_var;
-  return (s16) ((s32) ((((((f32) arg3) - new_var) / (((f32) arg1) - temp_fv1)) * (temp_fa0 - temp_fv1)) + temp_fv0));
+s16 func_841005E0(s16 x0, s16 x1, s16 y0, s16 y1, s16 x) {
+    f32 fy0 = y0;
+    f32 fx0 = x0;
+    f32 fx = x;
+
+    if (fx == fx0) {
+        return y0;
+    }
+    return (y1 - fy0) / (x1 - fx0) * (fx - fx0) + fy0;
 }
+
 
 s16 func_84100688(Func84100688Table *arg0, u32 arg1) {
     s32 i;
