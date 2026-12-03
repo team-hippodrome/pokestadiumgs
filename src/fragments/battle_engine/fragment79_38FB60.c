@@ -373,7 +373,6 @@ void func_84121130(void *arg0) {
         return;
     }
     func_841204BC(arg0, 0x3FB9999A, 0x3C75C28F, 0x4000, 18.0f);
-    ;
     if (((((unk_D_84191200 *)arg0)->unk_000.unk_024.y - ((unk_D_84191200 *)arg0)->unk_650)) >= 200.0f) {
         ((unk_D_84191200 *)arg0)->unk_000.unk_024.y = ((unk_D_84191200 *)arg0)->unk_650 + 200.0f;
     }

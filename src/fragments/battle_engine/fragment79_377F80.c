@@ -189,8 +189,6 @@ void func_84108AF8(u8 *arg0) {
                 func_84100030(entry, 0x10080);
                 if (func_84100054(entry, 0x8000) != 0) {
                     func_84100348(entry);
-                    if (1) {
-                    } // karodo
                     if (*(u8 **)(entry + 12) != NULL) {
                         *(u8 *)(*(u8 **)(entry + 12) + 1) &= ~1;
                     }
