@@ -671,7 +671,7 @@ s32 func_8AF04A14(s32 arg0, u8 *arg1) {
 // retail code loads each byte after the store that wrote it.
 
 s32 func_8AF04A54(s32 arg0, u8 *arg1) {
-    s32 k8 = 8;
+    s32 pad; // FAKE: never read or written; as the first auto it moves c from sp+0xC
              // to sp+0x10 and the frame from 0x10 to 0x18. Score 31 without it.
     Color_RGBA8 c;
     u8 *cur = &D_8AF2C590;
@@ -679,7 +679,7 @@ s32 func_8AF04A54(s32 arg0, u8 *arg1) {
 
     switch (arg0) {
     case 0:
-        D_8AF2C598 = *(s16 *)(arg1 + k8);
+        D_8AF2C598 = *(s16 *)(arg1 + 8);
         D_8AF2C59A = *(s16 *)(arg1 + 0xA);
         *(s32 *)&D_8AF2C590 = *(s32 *)&D_8AF2BFB4;
         *(s32 *)&D_8AF2C594 = *(s32 *)&D_8AF2BFB8;
