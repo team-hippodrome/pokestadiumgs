@@ -515,16 +515,16 @@ s16 func_8AF14BE8(void)
 }
 
 void func_8AF14D3C(void) {
-    s32 kx28 = 0x28;
+    s32 pad1; // FAKE: unused stack padding (with pad2); diff score 10 without both.
     u8 *state;
     u8 *sprite;
-    s32 kx34 = 0x34;
+    s32 pad2; // FAKE: see pad1.
     s32 x;
     s32 y;
 
     state = D_8AF27130;
-    sprite = state + kx28;
-    x = *(s16 *)(state + kx34) * *(s32 *)(state + 0x4C) + *(s32 *)(state + 0x5C) + *(s32 *)(state + 8) - 4;
+    sprite = state + 0x28;
+    x = *(s16 *)(state + 0x34) * *(s32 *)(state + 0x4C) + *(s32 *)(state + 0x5C) + *(s32 *)(state + 8) - 4;
     y = *(s16 *)(state + 0x36) * *(s32 *)(state + 0x50) + *(s32 *)(state + 0x60) + *(s32 *)(state + 0xC) - 2;
     func_8AC007B8(*(s32 *)(state + 8), *(s32 *)(state + 0xC) + 5, *(s16 *)(state + 0x28), *(s16 *)(state + 0x2A) - 50);
     func_8AF02F18(state);
