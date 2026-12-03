@@ -121,7 +121,7 @@ void func_82800BC8(s32 arg0, f32 arg1) {
     // Text cursor sits 19 px inside the panel's left edge; the panel fill below
     // receives that edge (cursor - 19), while later text calls use the cursor.
     cursor = (s32)((f32)((0x231 - total_width) / 2 - 0x280) * arg1 + 640.0f) + 0x13;
-    Fragment11_DrawBorderedPanelFill(cursor - 0x13, 0x14E, total_width + 0x4F, 0x40, 1, &D_82802834);
+    Fragment11_DrawBorderedPanelFill(cursor - 0x13, 0x14E, total_width + 0x4F, 0x40, 1, D_82802834);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_8004D19C(cursor, 0x160, texture, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
@@ -198,7 +198,7 @@ void func_82801144(void) {
 
     result1 = func_8004C874(0x19, 0xE);
     result2 = func_8004C874(0x19, 0x12);
-    Fragment11_DrawBorderedPanelFill(0x63, 0xDC, 0x1BC, 0x92, 1, &D_82802838);
+    Fragment11_DrawBorderedPanelFill(0x63, 0xDC, 0x1BC, 0x92, 1, D_82802838);
     func_800498C4();
     func_800496A4(0x10, 1);
     func_8004989C(0x20);
@@ -542,6 +542,12 @@ s32 func_828019B4(u8 *arg0) {
 }
 
 extern f32 __sinf(f32);
+// Fragment 10's .data, in order. The two pulse statics of func_82801A08 sit
+// between these first three objects and the rest.
+f32 D_82802830 = 23.0f;
+u8 D_82802834[] = { 0xAA, 0xBE, 0xFF, 0x00 };
+u8 D_82802838[] = { 0xAA, 0xBE, 0xFF, 0x00 };
+
 void func_82801A08(u8 *arg0) {
     // Pulse period and phase: function-scope statics in fragment 10's loaded data
     // (0x8280283C/0x82802840), so IDO re-luis them at each use.
@@ -577,6 +583,34 @@ void func_82801A08(u8 *arg0) {
         }
     }
 }
+
+u8 D_82802844[][3] = { { 0xC8, 0x46, 0x64 }, { 0xAA, 0xBE, 0xFF } };
+u8 D_8280284C[][3] = { { 0xC8, 0x46, 0x64 }, { 0xAA, 0xBE, 0xFF } };
+f32 D_82802854 = 60.0f;
+f32 D_82802858 = 0.0f;
+u8 D_8280285C[] = { 0xAA, 0xBE, 0xFF, 0x00 };
+u8 D_82802860[16] = { 0xA0, 0xA0, 0xA0, 0x00 };
+// Colours read by fragment10_D4C50.c.
+u8 D_82802870[] = { 0xDC, 0xE6, 0x96, 0x00 };
+u8 D_82802874[] = { 0x6E, 0x8C, 0xD2, 0x00 };
+// Unreferenced debug format string.
+char D_82802878[24] = "flag %08x\n";
+s16 D_82802890[][4][2] = {
+    { { 161, 210 }, { 289, 210 }, { 421, 210 }, { 554, 210 } },
+    { { 170, 210 }, { 298, 210 }, { 430, 210 }, { 563, 210 } },
+};
+s16 D_828028B0[][2] = { { 209, 302 }, { 251, 249 }, { 329, 249 }, { 362, 302 } };
+Vec2s D_828028C0[] = { { -78, -24 }, { -40, -73 }, { 42, -77 }, { 71, -20 }, { 71, -20 } };
+PointGrid D_828028D4 = { {
+    { { { 64, 150 }, { 195, 150 }, { 326, 150 }, { 457, 150 } } },
+    { { { -122, 150 }, { -244, 150 }, { -366, 150 }, { -488, 150 } } },
+} };
+s16 D_828028F4[][4][2] = {
+    { { 64, 212 }, { 195, 212 }, { 326, 212 }, { 457, 212 } },
+    { { 640, 212 }, { 762, 212 }, { 884, 212 }, { 1006, 212 } },
+};
+u8 D_82802914[4] = { 0 };
+u8 D_82802918[] = "%s %05d";
 
 void func_82801BE8(u8 *arg0, void *arg1) {
     f32 step;

@@ -1300,8 +1300,6 @@ SECTIONS
         build/src/fragments/transfer_pak_select/fragment10_D4C50.o(.data);
         fragments_transfer_pak_select_fragment10_D5250 = .;
         build/src/fragments/transfer_pak_select/fragment10_D5250.o(.data);
-        fragments_transfer_pak_select_fragment10_data_data = .;
-        build/asm/us/data/fragments/transfer_pak_select/fragment10_data.data.o(.data);
         fragment10_DATA_END = .;
         fragment10_DATA_SIZE = ABSOLUTE(fragment10_DATA_END - fragment10_DATA_START);
         fragment10_RODATA_START = .;
