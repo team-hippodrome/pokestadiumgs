@@ -26,6 +26,17 @@ typedef struct GbEmuContext {
     /* 0x5D4C */ u8 unk_5D4C[0x2];
     /* 0x5D4E */ u8 pakRamBank; // MBC RAM bank last written through the Transfer Pak
     /* 0x5D4F */ u8 pakMbcMode; // MBC banking mode last written through the Transfer Pak
+    /* 0x5D50 */ u8 unk_5D50[0xA];
+    /* 0x5D5A */ u8 rtcRegisters[5]; // cartridge MBC3 clock registers 0x08-0x0C, latched by func_815009E0
 } GbEmuContext;
+
+// Bump allocator for the audio output buffers. Same shape and semantics as libultra's
+// ALHeap (base, cur, len, count) and alHeapInit/alHeapDBAlloc, with integer addresses.
+typedef struct GbAudioHeap {
+    /* 0x00 */ s32 base; // 16-byte aligned start of the arena
+    /* 0x04 */ s32 cur; // next free address
+    /* 0x08 */ s32 len; // usable size in bytes
+    /* 0x0C */ s32 count; // number of successful allocations
+} GbAudioHeap; // size = 0x10
 
 #endif
