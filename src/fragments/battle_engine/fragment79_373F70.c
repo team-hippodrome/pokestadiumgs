@@ -97,7 +97,13 @@ void func_841049B4(u8* arg0) {
     ModelAnim_SetFrame(arg0, (s16)(*(u16*)(*(u8**)(arg0 + 0x44) + 0xA) - 1));
 }
 
-s32 BattleAnim_IsModelAnimComplete(u8 *arg0) { s32 result = 0; if (*(s32 *)(arg0 + 0x48) == 0) { result = 1; } return result; }
+s32 BattleAnim_IsModelAnimComplete(u8 *arg0) {
+    s32 result = 0;
+    if (*(s32 *)(arg0 + 0x48) == 0) {
+        result = 1;
+    }
+    return result;
+}
 
 extern s32 func_8003C9B8();
 extern void func_8411DCCC(u8 *arg0, f32 *arg1);
@@ -162,7 +168,7 @@ void func_84104A00(u8 *arg0) {
         // enables the block below, which rebuilds the vector from the floats at
         // +0x24, +0x28 and +0x2C of the object at arg0+8.
         index = func_8411E1F8(*(u8 **)(arg0 + 8));
-        if ((*(u16 *)((u8 *)(u32)D_84193DD0 + (index << 4) + 0x12) & 4) != 0) {
+        if ((((unk_D_84193DD0 *)D_84193DD0)->unk_10[index].unk_02 & 4) != 0) {
             if (!ParticleMath_HasBits((s32 *)(obj + 8), 8)) {
                 if (!ParticleMath_HasBits((s32 *)(obj + 4), 0x40000)) {
                     *(f32 *)(arg0 + 0x38) = *(f32 *)(*(u8 **)(arg0 + 8) + 0x24);

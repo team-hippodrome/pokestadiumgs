@@ -2,7 +2,6 @@
 #include "fragment79.h"
 #include "BF50.h"
 
-
 void OwnerLinkedFourStream_Init(void) {
     OwnerTrailStream *stream;
     TrailSample *sample;
@@ -31,13 +30,12 @@ void OwnerLinkedFourStream_Init(void) {
         }
     }
 }
-
-void OwnerLinkedFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
-                   f32 arg10, f32 arg11, f32 arg12, s16 arg13) {
+void OwnerLinkedFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6, u8 arg7, u8 arg8,
+                                 u8 arg9, f32 arg10, f32 arg11, f32 arg12, s16 arg13) {
     s32 i;
     s32 j;
-    OwnerTrailStream* var_v1;
-    TrailSample* var_s0;
+    OwnerTrailStream *var_v1;
+    TrailSample *var_s0;
     Vec3f sp64;
     Vec3f sp58;
 
@@ -85,13 +83,13 @@ void OwnerLinkedFourStream_Start(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg
 void OwnerLinkedFourStream_Update(f32 arg0, f32 *arg1, f32 arg2) {
     UNUSED f32 pad[16]; // FAKE: inherited unused matrix-sized storage.
     f32 sp30[4][4];
-    UNUSED s32 pad2[2]; // FAKE: inherited unused local; helper cleanup is unresolved.
-    guRotateF(sp30, (arg0 * 360.0) / 6.2831854820251465, 1.0f, 0.0f, 0.0f);
+    f64 two_pi;
+    two_pi = 6.2831854820251465;
+    guRotateF(sp30, (arg0 * 360.0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxXFMF(sp30, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
-
 void OwnerLinkedFourStream_UpdateNodeChain(OwnerTrailStream *arg0) {
-    TrailSample* var_s0 = &arg0->samples[0];
+    TrailSample *var_s0 = &arg0->samples[0];
     s32 i;
     f32 var_ft4;
 
@@ -130,7 +128,8 @@ void OwnerLinkedFourStream_UpdateNodeChain(OwnerTrailStream *arg0) {
                 var_ft4 = (arg0->anchor.y - var_s0->position.y) * 0.07;
             }
             var_s0->position.y += var_ft4;
-            arg0->marker_rotation_z = (MathUtil_Atan2s(var_s0->velocity.x, var_s0->velocity.y + var_ft4) * 360.0) / 65535.0;
+            arg0->marker_rotation_z =
+                (MathUtil_Atan2s(var_s0->velocity.x, var_s0->velocity.y + var_ft4) * 360.0) / 65535.0;
 
             func_84109BA4(arg0->particle, var_s0->position);
 
@@ -194,7 +193,7 @@ Gfx *func_841650A8(Gfx *arg0) {
     Vtx *var_s0;
     Mtx spD0;
     Mtx sp90;
-    UNUSED s32 pad2; // FAKE
+    f32 scale = 0.09f;
 
     var_s5 = (OwnerTrailStream *)D_84187B70;
     for (i = 0; i < 4; i++, var_s5++) {
@@ -206,7 +205,7 @@ Gfx *func_841650A8(Gfx *arg0) {
                 func_8007D454(&spD0, (temp_s0->angle * -360.0f * var_s5->direction) / 6.2831854820251465, 0.0f,
                               var_s5->marker_rotation_z);
                 guMtxCatL(&spD0, temp_v0, temp_v0);
-                guScale(&sp90, 0.09f, 0.09f, 0.09f);
+                guScale(&sp90, scale, scale, scale);
                 guMtxCatL(&sp90, temp_v0, temp_v0);
 
                 gSPMatrix(arg0++, temp_v0, G_MTX_PUSH | G_MTX_MUL | G_MTX_MODELVIEW);

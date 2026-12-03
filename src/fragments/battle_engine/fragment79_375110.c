@@ -28,30 +28,30 @@ void BattleAnim_GetPointAlongCameraRay(u8 *arg0, f32 arg1) {
 
 extern u8 *D_84190090;
 void func_84105988(u8 *arg0, u8 *arg1) {
-    f32 x = *(f32 *)(D_84190090 + 0xA8) - *(f32 *)(D_84190090 + 0xB4);
-    f32 y = *(f32 *)(D_84190090 + 0xAC) - *(f32 *)(D_84190090 + 0xB8);
-    f32 z = *(f32 *)(D_84190090 + 0xB0) - *(f32 *)(D_84190090 + 0xBC);
+    f32 x = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.x - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.x;
+    f32 y = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.y - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.y;
+    f32 z = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.z - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.z;
     *(s16 *)arg0 = MathUtil_Atan2s(sqrtf(x * x + z * z), y);
     *(s16 *)arg1 = MathUtil_Atan2s(z, x);
 }
 
 void func_84105A0C(u8 *arg0) {
-    f32 x = *(f32 *)(D_84190090 + 0xA8) - *(f32 *)(D_84190090 + 0xB4);
-    f32 z = *(f32 *)(D_84190090 + 0xB0) - *(f32 *)(D_84190090 + 0xBC);
+    f32 x = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.x - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.x;
+    f32 z = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.z - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.z;
     *(s16 *)arg0 = MathUtil_Atan2s(z, x);
 }
 
 void func_84105A54(u8 *arg0, u8 *arg1) {
-    f32 x = *(f32 *)(D_84190090 + 0xB4) - *(f32 *)(D_84190090 + 0xA8);
-    f32 y = *(f32 *)(D_84190090 + 0xB8) - *(f32 *)(D_84190090 + 0xAC);
-    f32 z = *(f32 *)(D_84190090 + 0xBC) - *(f32 *)(D_84190090 + 0xB0);
+    f32 x = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.x - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.x;
+    f32 y = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.y - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.y;
+    f32 z = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.z - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.z;
     *(s16 *)arg0 = MathUtil_Atan2s(sqrtf(x * x + z * z), y);
     *(s16 *)arg1 = MathUtil_Atan2s(z, x);
 }
 
 void func_84105AD8(u8 *arg0) {
-    f32 x = *(f32 *)(D_84190090 + 0xB4) - *(f32 *)(D_84190090 + 0xA8);
-    f32 z = *(f32 *)(D_84190090 + 0xBC) - *(f32 *)(D_84190090 + 0xB0);
+    f32 x = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.x - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.x;
+    f32 z = ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.at.z - ((S1_unk_D_86002F34_00C *)D_84190090)->unk_60.eye.z;
     *(s16 *)arg0 = MathUtil_Atan2s(z, x);
 }
 

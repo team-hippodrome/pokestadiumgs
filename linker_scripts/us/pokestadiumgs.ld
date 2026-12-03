@@ -915,7 +915,7 @@ SECTIONS
         build/asm/us/data/AC8C0.rodata.o(.rodata);
         build/src/fragments/gym_leader_castle_clear/fragment1_code.o(.rodata);
         build/src/fragments/gym_leader_castle_clear/fragment1_tail.o(.rodata);
-        build/asm/us/data/AC8F0.rodata.o(.rodata);
+        build/asm/us/data/AC900.rodata.o(.rodata);
         fragment1_RODATA_END = .;
         fragment1_RODATA_SIZE = ABSOLUTE(fragment1_RODATA_END - fragment1_RODATA_START);
     }

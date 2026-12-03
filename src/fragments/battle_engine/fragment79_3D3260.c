@@ -90,9 +90,10 @@ void FourStreamTrail_Update(f32 arg0, f32 *arg1, f32 arg2, f32 arg3) {
     f32 spB0[4][4];
     f32 sp70[4][4];
     f32 sp30[4][4];
-    UNUSED s32 pad2[2]; // FAKE: inherited unused local; removal changes this helper's original stack offsets.
+    f64 two_pi;
+    two_pi = 6.2831854820251465;
     guScaleF(sp30, arg3, arg3, arg3);
-    guRotateF(sp70, (arg0 * 360.0) / 6.2831854820251465, 1.0f, 0.0f, 0.0f);
+    guRotateF(sp70, (arg0 * 360.0) / two_pi, 1.0f, 0.0f, 0.0f);
     guMtxCatF(sp30, sp70, spB0);
     guMtxXFMF(spB0, 0.0f, 0.0f, arg2, &arg1[0], &arg1[1], &arg1[2]);
 }
