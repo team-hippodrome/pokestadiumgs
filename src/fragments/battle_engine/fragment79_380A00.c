@@ -775,45 +775,41 @@ extern void func_8411300C(u8 *, s32);
 
 void func_84113014(u8 *arg0) {
     u8 *p1;
-    u8 *e1;
+    s32 size1;
     u8 *p2;
-    u8 *e2;
+    s32 size2;
     u8 *p3;
-    u8 *e3;
+    s32 size3;
     u8 *p4;
-    // FAKE: e1..e4 are never read. IDO still reserves four bytes of frame for each
-    // declared-but-dead pointer local, which widens the frame from 0x38 to the ROM's
-    // 0x48; drop them and the frame and every spill slot shrink.
-    u8 *e4;
+    s32 size4;
 
-    // p1..p4 are D_49B780 plus a 24-bit table offset: the ROM adds the data-section
-    // base (D_22E0, D_5730, _gp, D_8970) to the row offset, then keeps the low 24
-    // bits. Spelled as a subtraction of the negated offset because IDO preserves a
-    // subtraction's source order when it folds the negation away, which puts the
-    // base in the first addu source operand as the ROM does; `base + masked` emits
-    // the operands swapped.
-    p1 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((((unk_D_84191200 *)arg0)->unk_658 * 0x30 - 0x30) + &D_22E0)) & 0xFFFFFF)));
-    p2 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((((unk_D_84191200 *)arg0)->unk_658 * 0x20 - 0x20) + &D_5730)) & 0xFFFFFF)));
-    p3 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((((unk_D_84191200 *)arg0)->unk_658 * 0x20 - 0x20) + &_gp)) & 0xFFFFFF)));
-    p4 = (u8 *)((s32)&D_49B780 - (0 - (((s32)((((unk_D_84191200 *)arg0)->unk_658 * 0x50 - 0x50) + &D_8970)) & 0xFFFFFF)));
+    // p1..p4 are D_49B780 plus the low 24 bits of a table row's address.
+    size1 = 0x30;
+    p1 = (u8 *)((s32)&D_49B780 + (((s32)((((unk_D_84191200 *)arg0)->unk_658 * size1 - size1) + &D_22E0)) & 0xFFFFFF));
+    size2 = 0x20;
+    p2 = (u8 *)((s32)&D_49B780 + (((s32)((((unk_D_84191200 *)arg0)->unk_658 * size2 - size2) + &D_5730)) & 0xFFFFFF));
+    size3 = 0x20;
+    p3 = (u8 *)((s32)&D_49B780 + (((s32)((((unk_D_84191200 *)arg0)->unk_658 * size3 - size3) + &_gp)) & 0xFFFFFF));
+    size4 = 0x50;
+    p4 = (u8 *)((s32)&D_49B780 + (((s32)((((unk_D_84191200 *)arg0)->unk_658 * size4 - size4) + &D_8970)) & 0xFFFFFF));
     if ((s32)arg0 == (s32)D_84191208) {
-        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + 0x50, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + 0x20, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + 0x30, 0);
+        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
+        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
+        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (((unk_D_84191200 *)arg0)->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + 0x20, 0);
+            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
         }
     } else {
-        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + 0x50, 0);
-        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + 0x20, 0);
-        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + 0x30, 0);
+        func_80003F74(D_84193ED8 + func_8411E1F8((s32)arg0) * 0x50, p4, p4 + size4, 0);
+        func_80003F74(D_84193DF8 + func_8411E1F8((s32)arg0) * 0x20, p3, p3 + size3, 0);
+        func_80003F74(D_84193E38 + func_8411E1F8((s32)arg0) * 0x30, p1, p1 + size1, 0);
         if (((unk_D_84191200 *)arg0)->unk_658 != 0xFC) {
-            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + 0x20, 0);
+            func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
             *(f32 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 8) *= -1.0f;
             *(s16 *)(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20 + 2) *= -1;
             if (*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) != 0x200) {
                 p2 = (u8 *)((((s32)((*(s16 *)(D_84193EAA + func_8411E1F8((s32)arg0) * 0x20) * 0x20 - 0x40) + &D_5730)) & 0xFFFFFF) + (s32)&D_49B780);
-                func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + 0x20, 0);
+                func_80003F74(D_84193E98 + func_8411E1F8((s32)arg0) * 0x20, p2, p2 + size2, 0);
             }
         }
     }
