@@ -952,8 +952,6 @@ void func_8006F9B0(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices) {
             if ((Model_GetVertexClass(classes, i) != 0) && (i == *remap)) {
                 if (Math_FAbs(blend->offset.x) < cutoff) {
                     blend->offset.x = 0.0f;
-                    // FAKE: swaps the f22/f24 allocation of cutoff and 0.0f; diff score 40 without it.
-                    if (1) {} if (1) {}
                 }
                 if (Math_FAbs(blend->offset.y) < cutoff) {
                     blend->offset.y = 0.0f;
