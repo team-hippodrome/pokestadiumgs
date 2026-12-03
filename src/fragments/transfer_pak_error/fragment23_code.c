@@ -207,13 +207,17 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
     s32 index;
     u8 *entry;
     index = *(s32 *)((u8 *)arg1 + 0x20);
-    if ((arg0 != 0) && (arg0 == 1)) {
+    switch (arg0) {
+    case 0:
+        break;
+    case 1:
         if (D_82A01A0A[index * 4] != 0) {
             entry = D_82A019C8 + index * 0x10;
             *(s16 *)((u8 *)arg1 + 8) = *(s16 *)(entry + 8) + *(s16 *)(entry + 4);
         } else {
             *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
         }
+        break;
     }
     return 0;
 }
