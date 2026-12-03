@@ -183,7 +183,39 @@ s32 func_815004B8(GbEmuContext* emu) {
     return ret;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815005D8.s")
+// Before each transfer: checks the connector, resets the mapper, re-reads the cartridge
+// header and compares it with cartridgeId (detects a swapped cartridge), then re-verifies
+// the RAM probe block if one was written.
+s32 func_815005D8(GbEmuContext* emu) {
+    s32 ret;
+
+    ret = 0;
+    bzero(&emu->gbpakId, sizeof(emu->gbpakId));
+    if (!(emu->status & 1)) {
+        ret = func_81500020(emu);
+        if (ret == 0) {
+            ret = func_815000DC(emu);
+            if (ret == 0) {
+                ret = osGbpakReadId(&emu->pfs, &emu->gbpakId, &emu->status);
+                if (ret == 0) {
+                    ret = bcmp(&emu->cartridgeId, &emu->gbpakId, sizeof(emu->cartridgeId));
+                    if ((ret == 0) && (emu->probeValid != 0)) {
+                        emu->probeValid = 0U;
+                        ret = func_81500358(emu);
+                        if (ret == 0) {
+                            ret = func_815004B8(emu);
+                        }
+                        emu->probeValid = 1U;
+                    }
+                }
+            }
+        }
+    }
+    if (ret != 0) {
+        emu->status = (u8)(emu->status & 0xFFFE);
+    }
+    return ret;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815006BC.s")
 

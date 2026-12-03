@@ -7,7 +7,9 @@
 // libultra osGbpak* calls, and the handwritten core (gb_tower_emulator_core) keeps a
 // pointer to it in $gp. Stadium 1's equivalent is unk_D_8122B2C0 (different layout).
 typedef struct GbEmuContext {
-    /* 0x0000 */ u8 unk_0000[0x5C84];
+    /* 0x0000 */ u8 unk_0000[0x5BE4];
+    /* 0x5BE4 */ OSGbpakId cartridgeId; // cartridge header read at startup; later reads must match it
+    /* 0x5C34 */ OSGbpakId gbpakId; // cartridge header read before each transfer
     /* 0x5C84 */ OSPfs pfs;
     /* 0x5CEC */ u8 unk_5CEC[0x14];
     /* 0x5D00 */ u32 probePattern[8]; // 32-byte block written to cartridge RAM and read back
