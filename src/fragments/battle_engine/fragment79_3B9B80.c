@@ -449,7 +449,6 @@ void func_8414B9D0(void) {
                     val = ((0xFF - hp) / 128) * val * ((0xFF - b) / 64);
                     party = D_841951F8[side];
                 } else {
-                    if (e && e) {} // FAKE
                     val = func_8414B7BC(side);
                     val += func_8414B878(side);
                     val += func_8414B958(side);
@@ -622,10 +621,6 @@ void func_8414C18C(void)
     }
   }
 
-  // FAKE: dead load of D_84195248[0]. It is not in the target body, but it changes
-  // the register pressure the uopt allocator sees for the second loop: without it
-  // the constants 5 and 0x18 swap registers (s5 <-> s4).
-  if (*D_84195248 == 0) {}
   if (flag != 0)
   {
     for (i = 0; i != 0x18; i++)
