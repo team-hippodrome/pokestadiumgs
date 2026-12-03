@@ -1279,7 +1279,6 @@ void func_8410ED98(u8 *arg0, s32 arg1, s32 arg2) {
             vec[1] = 10.0f;
         }
         Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0xB4), vec[0], vec[1], vec[2]);
-        // FAKE: the multiplied height offset is written first; diff score 10 with the sum first.
         vec[1] = *(f32 *)(obj + 0x638) * 0.1f + (*(f32 *)(obj + 0x638) + *(f32 *)(obj + 0x28));
         vec[1] = vec[1] - *(f32 *)(obj + 0x650);
     } else if (dist >= high) {
@@ -1290,7 +1289,6 @@ void func_8410ED98(u8 *arg0, s32 arg1, s32 arg2) {
             vec[1] = vec[1] + *(f32 *)(obj + 0x638) * 0.7f;
         }
     } else {
-        // FAKE: obj's height offset is added before its height; diff score 15 the other way around.
         vec[1] = *(f32 *)(obj + 0x638) + *(f32 *)(obj + 0x28);
         vec[1] = vec[1] - *(f32 *)(obj + 0x650);
         Vec3f_SetComponentsDuplicate((f32 *)(arg0 + 0xB4), vec[0], vec[1], vec[2]);
