@@ -566,43 +566,42 @@ extern u8 D_84195248[];
 
 void func_8414C18C(void)
 {
-    unsigned char pad1;  // FAKE: unused
-    int pad3;  // FAKE: unused
-  // FAKE: unused stack slot; the target frame is 0x58 and sp48/sp44 land at 0x48/0x44.
-  // The pad word sizes the frame:
-  // IDO steps it 16-byte periodically, and pad[3] overshoots to
-  // 0x60; one word lands exactly on 0x58.
-  s32 pad0[1];
+  u8 target_state;
+  s32 num_moves;
+  s32 row_size;
   s32 sp48;
   s32 sp44;
   s32 i;
   s32 flag;
   s32 idx;
   u8 *p;
+  target_state = 5;
+  num_moves = 4;
+  row_size = 24;
   sp48 = func_84154B24();
   sp44 = 1 - sp48;
   flag = 1;
   for (i = 0; i < 0x18; i++) {
     p = D_8419D7C0 + i * 0xA8;
     *p = 0;
-    idx = i / 4;
+    idx = i / num_moves;
     if (idx == D_841951F8[sp48][0xA])
     {
-      if (func_8414BF94(sp48, i % 4) && func_8414BF10(sp48, i % 4))
+      if (func_8414BF94(sp48, i % num_moves) && func_8414BF10(sp48, i % num_moves))
       {
         flag = 0;
         *p |= 1;
       }
     }
     else
-      if (func_8414C048(sp48, idx, i % 4))
+      if (func_8414C048(sp48, idx, i % num_moves))
     {
       flag = 0;
       *p |= 3;
-      if (D_84195248[(sp48 * 24) + 0xE] == 5)
+      if (D_84195248[(sp48 * row_size) + 0xE] == target_state)
       {
         *p |= 4;
-        if (D_84195248[(sp44 * 24) + 0xE] == 5)
+        if (D_84195248[(sp44 * row_size) + 0xE] == target_state)
         {
           *p |= 8;
         }
@@ -614,8 +613,8 @@ void func_8414C18C(void)
   {
     for (i = 0; i != 0x18; i++)
     {
-      idx = i / 4;
-      if ((idx == D_841951F8[sp48][0xA]) && func_8414BF94(sp48, i % 4))
+      idx = i / num_moves;
+      if ((idx == D_841951F8[sp48][0xA]) && func_8414BF94(sp48, i % num_moves))
       {
         p = D_8419D7C0 + i * 0xA8;
         *p |= 1;
