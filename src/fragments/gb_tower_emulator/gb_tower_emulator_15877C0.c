@@ -77,6 +77,25 @@ void func_81502698(s32 dst, u16* src, s32 color, s32 width, s32 height);
 extern u8 D_8152FC7E[2];
 extern u16 D_8152FCAA;
 extern u16 D_8152FCAC;
+extern s32 D_81531090;
+extern s32 D_81531094;
+extern u32 D_815310A8;
+extern u32 D_815310AC;
+extern u32 D_815310B0;
+extern u32 D_815310B4;
+extern u8 D_815310B8;
+void func_8150327C(s32 dst, s32 frame);
+void func_815039B4(u16* src, u16* overlay, s16* dst, s32 height, s32 scroll_x);
+typedef struct {
+    /* 0x0000 */ u8 unk_0000[0x21E4];
+    /* 0x21E4 */ OSMesgQueue queue;
+    /* 0x21FC */ u8 unk_21FC[0xC];
+    /* 0x2208 */ u16 buttonBindings;
+} GbEmuClient;
+extern u32 D_81531078;
+extern s32 D_8152FC98;
+extern OSMesg D_8152EA74;
+s32 func_81506D9C(s32 arg0);
 
 
 // Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
@@ -560,9 +579,59 @@ void func_81502BBC(s32 dst, s32 color, s32 width) {
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815034AC.s")
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815039B4.s")
+void func_815039B4(u16* src, u16* overlay, s16* dst, s32 height, s32 scroll_x) {
+    s32 i;
+    s32 j;
+    s32 channel;
+    s32 blended;
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81503AD8.s")
+    for (j = 0; j < height; j++) {
+        for (i = 0; i < 320; i++) {
+            channel = (src[(j * 320) + ((scroll_x + i) % 320)] & 0xF800) + (overlay[(j * 320) + i] & 0xF800);
+            if (channel > 0xF800) {
+                channel = 0xF800;
+            }
+            blended = channel;
+            channel = (src[(j * 320) + ((scroll_x + i) % 320)] & 0x7C0) + (overlay[(j * 320) + i] & 0x7C0);
+            if (channel > 0x7C0) {
+                channel = 0x7C0;
+            }
+            blended |= channel;
+            channel = (src[(j * 320) + ((scroll_x + i) % 320)] & 0x3E) + (overlay[(j * 320) + i] & 0x3E);
+            if (channel > 0x3E) {
+                channel = 0x3E;
+            }
+            dst[(j * 320) + i] = blended | channel;
+        }
+    }
+}
+
+s32 func_81503AD8(s32 screen_base, s32 framebuffer) {
+    s32 redraw;
+
+    redraw = 0;
+    if (D_815310B0 < (osGetCount() - D_815310B4)) {
+        redraw = 1;
+        D_815310B4 = osGetCount();
+        D_815310B8 = (D_815310B8 + 1) & 7;
+        if (D_815310B0 >= 0x80001U) {
+            D_815310B0 -= D_815310B0 >> 8;
+        }
+    }
+    if ((osGetCount() - D_815310A8) >= 0x200001U) {
+        redraw = 1;
+        D_815310A8 = osGetCount();
+        D_815310AC++;
+        if (D_815310AC >= 0x140U) {
+            D_815310AC = 0;
+        }
+    }
+    if (redraw != 0) {
+        func_8150327C(screen_base + 0x87BA, D_815310B8);
+        func_815039B4((u16*)D_81531094, (u16*)D_81531090, (s16*)(framebuffer + 0x20A80), 0xF, D_815310AC);
+    }
+    return redraw;
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81503C28.s")
 
