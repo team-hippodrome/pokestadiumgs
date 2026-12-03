@@ -215,7 +215,9 @@ typedef struct AudioContext {
     /* 0x212C */ OSPiHandle *unk_212C;
     /* 0x2130 */ u8 unk_2130[0x21C8 - 0x2130];
     /* 0x21C8 */ OSMesgQueue preloadSampleQueue;
-    /* 0x21E0 */ u8 unk_21E0[0x29AC - 0x21E0];
+    /* 0x21E0 */ u8 unk_21E0[0x2260 - 0x21E0];
+    /* 0x2260 */ OSMesgQueue unk_2260;
+    /* 0x2278 */ u8 unk_2278[0x29AC - 0x2278];
     /* 0x29AC */ SampleDma *sampleDmas;
     /* 0x29B0 */ u32 sampleDmaCount;
     /* 0x29B4 */ u32 sampleDmaListSize1;
@@ -240,7 +242,9 @@ typedef struct AudioContext {
     /* 0x2BE6 */ s16 unk_2BE6;
     /* 0x2BE8 */ u8 pad_2BE8[0x8];
     /* 0x2BF0 */ s16 numSequencePlayers;
-    /* 0x2BF2 */ u8 unk_2BF2[0x2C08 - 0x2BF2];
+    /* 0x2BF2 */ u8 unk_2BF2[0x2BF8 - 0x2BF2];
+    /* 0x2BF8 */ f32 ticksPerUpdateInv;
+    /* 0x2BFC */ u8 unk_2BFC[0x2C08 - 0x2BFC];
     /* 0x2C08 */ s32 sampleDmaBufSize1;
     /* 0x2C0C */ s32 sampleDmaBufSize2;
     /* 0x2C10 */ u8 unk_2C10[0x2C20 - 0x2C10];
@@ -280,7 +284,8 @@ typedef struct AudioContext {
     /* 0x3460 */ void *unk_3460;
     /* 0x3464 */ s32 unk_3464;
     /* 0x3468 */ u8 *notes; // Note array, 0x100 bytes per note
-    /* 0x346C */ u8 unk_346C[0x604C - 0x346C];
+    /* 0x346C */ SequencePlayer seqPlayerRecords[5];
+    /* 0x3B4C */ u8 unk_3B4C[0x604C - 0x3B4C];
     /* 0x604C */ SequencePlayer *seqPlayers[5];
     /* 0x6060 */ u8 unk_6060[0x60EC - 0x6060];
     /* 0x60EC */ void *unk_60EC;
