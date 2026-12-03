@@ -160,7 +160,7 @@ void func_841054D4(void) {
     u32 flags;
     s32 timer;
 
-    for (i = 0; i < 300; i++, actor += 0x9C) {
+    for (i = 0; i < PARTICLE_COUNT; i++, actor += sizeof(Particle)) {
         if (*(s8 *)(actor + 0x98) == 0) {
             continue;
         }

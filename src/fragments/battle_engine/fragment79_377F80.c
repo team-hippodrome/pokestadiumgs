@@ -135,7 +135,7 @@ void func_84108A10(s32 arg0) {
     u8 *obj;
 
     record = D_8418C950;
-    for (i = 0; i < 300; i++) {
+    for (i = 0; i < PARTICLE_COUNT; i++) {
         if ((*(s8 *)(record + 0x98) != 0) && (func_84100054(record, 0x10000) != 0) && (arg0 == *(s32 *)(record + 8))) {
             func_84100030(record, 0x10080U);
             if (func_84100054(record, 0x8000) != 0) {
@@ -146,7 +146,7 @@ void func_84108A10(s32 arg0) {
                 }
             }
         }
-        record += 0x9C;
+        record += sizeof(Particle);
     }
 }
 /* mkdraft:func_84108A10 end */
@@ -162,7 +162,7 @@ void func_84108AF8(u8 *arg0) {
     u8 result;
 
     entry = D_8418C950;
-    for (index = 0; index < 300; index++, entry += 156) {
+    for (index = 0; index < PARTICLE_COUNT; index++, entry += sizeof(Particle)) {
         if ((*(s8 *)(entry + 152) != 0) && (func_84100054(entry, 0x10000) != 0) && (*(u8 **)(entry + 8) == arg0)) {
             result = 0;
             // Both locals read entry+0x10. IDO folds the second read into a copy of
@@ -216,7 +216,7 @@ void func_84108CE8(s32 arg0) {
     void *temp_v0_2;
 
     var_s0 = D_8418C950;
-    for (var_s1 = 0; var_s1 != 0x12C; var_s0 += 0x9C) {
+    for (var_s1 = 0; var_s1 != PARTICLE_COUNT; var_s0 += sizeof(Particle)) {
         if ((*(s8 *)((u8 *)var_s0 + 0x98) != 0) && (func_84100054(var_s0, 0x10000) != 0) &&
             (arg0 == *(s32 *)((u8 *)var_s0 + 8)) &&
             ((temp_v0 = *(void **)((u8 *)var_s0 + 0x10), (temp_v0 == NULL)) ||
@@ -308,8 +308,8 @@ void func_84108E00(s32 arg0, s32 arg1) {
             }
         }
         var_s1 += 1;
-        var_s0 += 0x9C;
-    } while (var_s1 != 0x12C);
+        var_s0 += sizeof(Particle);
+    } while (var_s1 != PARTICLE_COUNT);
 }
 void func_84108F88(s32 arg0, s32 arg1) {
     u8 *record;
@@ -366,8 +366,8 @@ void func_84108F88(s32 arg0, s32 arg1) {
         if (found) {
             return;
         }
-        record += 156;
-    } while (i != 300);
+        record += sizeof(Particle);
+    } while (i != PARTICLE_COUNT);
 }
 
 void func_84109118(s32 arg0) {
@@ -382,13 +382,13 @@ void func_84109118(s32 arg0) {
         return;
     }
     flag = 0x40080;
-    for (i = 0; i != 300; i++) {
+    for (i = 0; i != PARTICLE_COUNT; i++) {
         if (*(s8 *)(record + 0x98) != 0) {
             if (func_84100054(record, 0x40000) != 0) {
                 func_84100030(record, flag);
             }
         }
-        record += 156;
+        record += sizeof(Particle);
     }
 }
 

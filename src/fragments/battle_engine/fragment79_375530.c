@@ -266,13 +266,13 @@ void func_8410668C(u8 *arg0) {
             }
         }
         i++;
-        record += 156;
-    } while (i != 300);
+        record += sizeof(Particle);
+    } while (i != PARTICLE_COUNT);
 
     if (found != NULL) {
-        ((unk_36F8B0 *)arg0)->unk_2C += *(f32 *)(found + 0x20);
-        ((unk_36F8B0 *)arg0)->unk_30 += *(f32 *)(found + 0x24);
-        ((unk_36F8B0 *)arg0)->unk_34 += *(f32 *)(found + 0x28);
+        ((Particle *)arg0)->unk_2C += *(f32 *)(found + 0x20);
+        ((Particle *)arg0)->unk_30 += *(f32 *)(found + 0x24);
+        ((Particle *)arg0)->unk_34 += *(f32 *)(found + 0x28);
     }
 }
 s32 ParticleMath_LacksBits();
@@ -388,9 +388,9 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
         if (lifetime != NULL) {
             if (*(s16 *)(lifetime + 8) != 0) {
                 tmp = *(s16 *)(lifetime + 8);
-                ((unk_36F8B0 *)arg0)->unk_62 = *(s16 *)(lifetime + 10) + ParticleMath_RandomSigned(tmp);
+                ((Particle *)arg0)->unk_62 = *(s16 *)(lifetime + 10) + ParticleMath_RandomSigned(tmp);
             } else {
-                ((unk_36F8B0 *)arg0)->unk_62 = 1000;
+                ((Particle *)arg0)->unk_62 = 1000;
             }
         }
     }
@@ -404,24 +404,24 @@ void func_84106AC4(u8 *arg0, u8 *arg1, s32 arg2, f32 arg3) {
                 size_range = *(u8 **)(scale + 8);
                 if (*(s16 *)(size_range + 8) != 0) {
                     tmp = *(s16 *)(size_range + 8);
-                    ((unk_36F8B0 *)arg0)->unk_64 = *(s16 *)(size_range + 10) + ParticleMath_RandomSigned(tmp);
+                    ((Particle *)arg0)->unk_64 = *(s16 *)(size_range + 10) + ParticleMath_RandomSigned(tmp);
                 } else {
-                    ((unk_36F8B0 *)arg0)->unk_64 = 100;
+                    ((Particle *)arg0)->unk_64 = 100;
                 }
             } else {
                 if (*(u8 **)(scale + 4) != NULL) {
                     scale = *(u8 **)(scale + 4);
                     tmp = *(s16 *)scale;
                     if (tmp == 1) {
-                        ((unk_36F8B0 *)arg0)->unk_5C = *(s16 *)(scale + 4) * 0.01f;
+                        ((Particle *)arg0)->unk_5C = *(s16 *)(scale + 4) * 0.01f;
                         if (*(s16 *)(scale + 10) != 0) {
                             tmp = *(s16 *)(scale + 10);
-                            ((unk_36F8B0 *)arg0)->unk_5C += 0.01f * (f32)(u32)ParticleMath_RandomRange(tmp);
+                            ((Particle *)arg0)->unk_5C += 0.01f * (f32)(u32)ParticleMath_RandomRange(tmp);
                         }
                     } else if (tmp == 2) {
-                        ((unk_36F8B0 *)arg0)->unk_5C = *(s16 *)(scale + 4) * 0.01f;
+                        ((Particle *)arg0)->unk_5C = *(s16 *)(scale + 4) * 0.01f;
                         if (*(s16 *)(scale + 10) != 0) {
-                            ((unk_36F8B0 *)arg0)->unk_5C += (0.01f * *(s16 *)(scale + 10)) * arg2;
+                            ((Particle *)arg0)->unk_5C += (0.01f * *(s16 *)(scale + 10)) * arg2;
                         }
                     }
                 }
@@ -583,7 +583,7 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
             if (updateFlag) {
                 func_84100020(node, 2);
             }
-            ((unk_36F8B0 *)node)->unk_6A.y = D_84190194->unk_20;
+            ((Particle *)node)->unk_6A.y = D_84190194->unk_20;
             if (*(u32 *)(child + 4) & 0x80) {
                 scale = 1.0f;
             } else if (*(u32 *)(child + 4) & 8) {
@@ -602,13 +602,13 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                     offset.z = (f32)(s8)func_8411ED40(D_84190194, *(u16 *)(root + 0xA));
                 }
                 ParticleMath_RotateVec3fY(&rotated, offset, *(Vec3s *)((u8 *)D_84190194 + 0x1E));
-                ((unk_36F8B0 *)node)->unk_2C += rotated.x;
-                ((unk_36F8B0 *)node)->unk_30 += rotated.y;
-                ((unk_36F8B0 *)node)->unk_34 += rotated.z;
+                ((Particle *)node)->unk_2C += rotated.x;
+                ((Particle *)node)->unk_30 += rotated.y;
+                ((Particle *)node)->unk_34 += rotated.z;
             }
             func_8410679C(node, root, index, scale);
             func_84106AC4(node, child, index, scale);
-            ((unk_36F8B0 *)node)->unk_18 = ((unk_36F8B0 *)node)->unk_1C * scale;
+            ((Particle *)node)->unk_18 = ((Particle *)node)->unk_1C * scale;
             func_84106F34(node, child);
             if (*(u32 *)(child + 0x14) != 0) {
                 if (*(u8 *)(root + 9) == 0) {
@@ -619,9 +619,9 @@ void func_841072BC(u8 *root, s32 mode, s32 updateFlag) {
                             func_84100350(node);
                         }
                         if (func_84100054(node, 0x800)) {
-                            *(u8 *)(((unk_36F8B0 *)node)->unk_0C + 1) &= ~1;
+                            *(u8 *)(((Particle *)node)->unk_0C + 1) &= ~1;
                             if (*(s16 *)(*(u32 *)(child + 0x14) + 2) != 0) {
-                                *(u8 *)(((unk_36F8B0 *)node)->unk_0C + 2) &= ~0x20;
+                                *(u8 *)(((Particle *)node)->unk_0C + 2) &= ~0x20;
                             }
                         }
                     }
@@ -655,11 +655,11 @@ void func_841076B8(u8 *root) {
             func_84100020(node, 0x3000);
             func_8410679C(node, root, index, 1.0f);
             func_84106AC4(node, child, index, 1.0f);
-            ((unk_36F8B0 *)node)->unk_44 = 160.0f;
-            ((unk_36F8B0 *)node)->unk_18 = ((unk_36F8B0 *)node)->unk_1C;
-            ((unk_36F8B0 *)node)->unk_48 = 120.0f;
-            ((unk_36F8B0 *)node)->unk_20.x += ((unk_36F8B0 *)node)->unk_2C + 160.0f;
-            ((unk_36F8B0 *)node)->unk_20.y += ((unk_36F8B0 *)node)->unk_30 + 120.0f;
+            ((Particle *)node)->unk_44 = 160.0f;
+            ((Particle *)node)->unk_18 = ((Particle *)node)->unk_1C;
+            ((Particle *)node)->unk_48 = 120.0f;
+            ((Particle *)node)->unk_20.x += ((Particle *)node)->unk_2C + 160.0f;
+            ((Particle *)node)->unk_20.y += ((Particle *)node)->unk_30 + 120.0f;
             func_84106F34(node, child);
         }
     }

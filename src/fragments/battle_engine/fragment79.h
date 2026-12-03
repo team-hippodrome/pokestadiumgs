@@ -5,12 +5,6 @@
 #include "geo.h"
 #include "color_adjustment.h"
 
-typedef struct Func8410056CParticleS8 {
-    u8 pad[0x98];
-    s8 active;
-    u8 tail[3];
-} Func8410056CParticleS8;
-
 typedef struct {
     u8 pad_00[1];
     u8 mode;
@@ -2741,15 +2735,22 @@ typedef struct unk_3ADCA0 {
 } unk_3ADCA0; // size = 0x28
 
 /* Battle effect/particle node used across fragment79_36F8B0.c and fragment79_375530.c (size = 0xA0). */
-typedef struct unk_36F8B0 {
-    /* 0x00 */ u8 *unk_00;
-    /* 0x04 */ u8 *unk_04;
+/*
+ * Particle record. func_84100134 allocates PARTICLE_COUNT of them in one pool
+ * (D_8418C950, still declared as a byte pointer); func_84100260 claims a free one
+ * (inUse == 0) round-robin from D_8418C954 and resets it with func_84100174, and
+ * func_84100350 unlinks and frees it. func_841029DC updates every record in use
+ * according to unk_7C.
+ *///@src/fragments/battle_engine/fragment79_36F8B0.c
+typedef struct Particle {
+    /* 0x00 */ u8 *prev; // func_84100350 links prev->next = next and next->prev = prev
+    /* 0x04 */ u8 *next;
     /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ u8 *unk_0C;
+    /* 0x0C */ u8 *unk_0C; // freed with func_84104818 by func_841003AC
     /* 0x10 */ u8 *unk_10;
-    /* 0x14 */ u32 unk_14;
-    /* 0x18 */ f32 unk_18;
-    /* 0x1C */ f32 unk_1C;
+    /* 0x14 */ u32 unk_14; // flags; func_84100054/func_84100030/func_84100074 test and set bits
+    /* 0x18 */ f32 unk_18; // func_84100174 sets 1.0f
+    /* 0x1C */ f32 unk_1C; // func_84100174 sets 1.0f
     /* 0x20 */ Vec3f unk_20;
     /* 0x2C */ f32 unk_2C;
     /* 0x30 */ f32 unk_30;
@@ -2773,10 +2774,29 @@ typedef struct unk_36F8B0 {
     /* 0x70 */ s16 unk_70;
     /* 0x72 */ s16 unk_72;
     /* 0x74 */ s16 unk_74;
-    /* 0x76 */ u8 unk_76[0x22];
-    /* 0x98 */ s8 unk_98;
-    /* 0x99 */ u8 unk_99[0x7];
-} unk_36F8B0; // size = 0xA0
+    /* 0x76 */ u8 unk_76[6];
+    /* 0x7C */ u8 unk_7C; // update mode switched on by func_841029DC; 2 routes frames to Audio_SetChannelGroupCounts
+    /* 0x7D */ u8 unk_7D;
+    /* 0x7E */ u8 unk_7E;
+    /* 0x7F */ u8 unk_7F; // animation frame index used by func_84100688; 0xFF tested by func_8410009C
+    /* 0x80 */ u8 unk_80;
+    /* 0x81 */ u8 unk_81;
+    /* 0x82 */ u8 unk_82;
+    /* 0x83 */ u8 unk_83[6]; // func_84100174 sets 0xFF
+    /* 0x89 */ u8 unk_89;
+    /* 0x8A */ u8 unk_8A;
+    /* 0x8B */ u8 unk_8B[5]; // func_84100174 sets 0xFF; animation frames write 0x8B-0x8E
+    /* 0x90 */ u8 unk_90;
+    /* 0x91 */ u8 unk_91;
+    /* 0x92 */ u8 unk_92; // func_84100174 sets, func_84100094 clears, func_8410009C tests
+    /* 0x93 */ u8 unk_93[2];
+    /* 0x95 */ u8 unk_95;
+    /* 0x96 */ u8 unk_96[2];
+    /* 0x98 */ s8 inUse; // set by func_84100260 when claimed, cleared by func_84100350
+    /* 0x99 */ u8 unk_99[3];
+} Particle; // size = 0x9C
+
+#define PARTICLE_COUNT 300
 
 /*
  * Move animation words. func_841052AC reads one 16-bit word per animation and
