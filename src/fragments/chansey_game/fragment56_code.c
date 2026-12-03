@@ -790,11 +790,11 @@ void func_86802740(void) {
     s32 r;
     u8 *pool;
     s32 count;
-    s32 kx2180 = 0x2180;
-    s32 k4 = 4;
+    s32 pad0; // FAKE: retail frame slot
+    s32 pad1; // FAKE: retail frame slot
 
     best = -1;
-    if (SAVE[kx2180] == k4) {
+    if (SAVE[0x2180] == 4) {
         func_87F0C650(D_86808630);
         func_87F0C694(D_86808630, 0x14);
     }
