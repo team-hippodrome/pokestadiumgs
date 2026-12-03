@@ -478,9 +478,9 @@ void func_8AF176C4(void) {
     u8 alpha;
     s16 pad2; // FAKE
     s16 skip;
-    s32 pad3; // FAKE
+    s32 kxE = 0xE;
 
-    skip = *(s16 *)(((u8 *)D_8AF342E8) + 0xE) / 16;
+    skip = *(s16 *)(((u8 *)D_8AF342E8) + kxE) / 16;
     rows = (D_8AF34C32 + 3) / 4 - 1;
     x = *(s16 *)(((u8 *)D_8AF342E8) + 0x8);
     y = *(s16 *)(((u8 *)D_8AF342E8) + 0xA);
