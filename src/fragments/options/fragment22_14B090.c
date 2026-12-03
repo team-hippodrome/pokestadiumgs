@@ -235,28 +235,25 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
 }
 /* mkdraft:func_82701300 end */
 
-// The menu record lives in fragment 22's loaded data. It is defined here, with its
-// .bss pinned onto that address in datamig_bss.ld, so as1 folds the shared
-// `lui $at` of back-to-back field stores as retail does. The FAKE zero index z
-// keeps uopt from holding the record's address in a register.
-static Fragment22Menu D_827034E0;
 extern Quad800548C4 *D_82703500;
 
 s32 func_827013F0(Quad800548C4 *arg0, void *arg1) {
     s32 i;
     void *entry;
-    s32 z = 0; // FAKE: zero index, see the comment above
+    /* The menu record lives in fragment 22's loaded data, pinned onto that address
+     * in datamig_bss.ld. */
+    static Fragment22Menu D_827034E0;
 
     _bzero(&D_827034E0, 0x2B4);
     if (func_8004C8C0(0xF7) != 0) {
-        (&D_827034E0)[z].state = 0;
-        (&D_827034E0)[z].unk_0a = -2;
-        (&D_827034E0)[z].flags |= 1;
-        (&D_827034E0)[z].unk_16 = 2;
-        (&D_827034E0)[z].unk_18 = &(&D_827034E0)[z].unk_04;
-        (&D_827034E0)[z].unk_1c = (&arg1)[z]; // FAKE: keeps arg1 in its stack home
-        (&D_827034E0)[z].settings = arg0;
-        (&D_827034E0)[z].settings_backup = *arg0;
+        D_827034E0.state = 0;
+        D_827034E0.unk_0a = -2;
+        D_827034E0.flags |= 1;
+        D_827034E0.unk_16 = 2;
+        D_827034E0.unk_18 = &D_827034E0.unk_04;
+        D_827034E0.unk_1c = (&arg1)[0]; // FAKE: keeps arg1 in its stack home
+        D_827034E0.settings = arg0;
+        D_827034E0.settings_backup = *arg0;
         entry = func_82700E38(D_82703514, 0x10);
         if (entry != 0) {
             func_8270103C(entry, 1, 0);
