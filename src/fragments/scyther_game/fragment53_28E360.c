@@ -122,7 +122,7 @@ void func_8650515C(s32 arg0, void *arg1) {
     static f32 D_8650D1DC = 0.0f;
     static s32 D_8650D9D0;
     s32 i;
-    s32 pad; // FAKE: unused; a second home above tbl puts it at sp+0x58.
+    s32 kxB2 = 0xB2;
     s32 tbl[10] = { -99, -95, -90, -86, -83, -83, -86, -90, -99, 0 };
 
     switch (arg0) {
@@ -145,7 +145,7 @@ void func_8650515C(s32 arg0, void *arg1) {
                     XH(F53_PAIR(D_865105B0, i), 0x18A) = 0;
                     XH(F53_PAIR(D_865105B0, i), 0x186) = 0;
                     XF(F53_PAIR(D_865105B0, i), 0x194) = 40.0f;
-                    XI(&D_86511698[i], 0x44) = 0xB2 - (s32)((u32)XI(&D_86511698[i], 0x38) * 0x92) / D_8650C4CC;
+                    XI(&D_86511698[i], 0x44) = kxB2 - (s32)((u32)XI(&D_86511698[i], 0x38) * 0x92) / D_8650C4CC;
                     if (XI(&D_86511698[i], 8) == 0 && XI(&D_86511698[i], 0x80) == 0) {
                         XI(&D_86511698[i], 0x44) = 0xB4;
                     }
