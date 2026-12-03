@@ -1,6 +1,8 @@
 #include "global.h"
 #include "gb_tower_emulator.h"
 
+extern u8 D_81530D18[32];
+
 
 // Returns 99 when osGbpakCheckConnector succeeds but the status lacks bits 0 and 3.
 s32 func_81500020(GbEmuContext* emu) {
@@ -13,7 +15,16 @@ s32 func_81500020(GbEmuContext* emu) {
     return result;
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81500078.s")
+// Fills a 32-byte block with one value and writes it to a cartridge address; MBC register
+// writes go through the Transfer Pak this way.
+s32 func_81500078(GbEmuContext* emu, u16 address, s32 value) {
+    s32 i;
+
+    for (i = 31; i >= 0; i--) {
+        D_81530D18[i] = value;
+    }
+    return osGbpakReadWrite(&emu->pfs, 1, address, D_81530D18, 32);
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_815000DC.s")
 
