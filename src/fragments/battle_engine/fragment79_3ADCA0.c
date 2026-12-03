@@ -54,8 +54,7 @@ void func_8413E514(void) {
     u8 **p;
     u8 value;
 
-    // FAKE: `do {` shares the line with the assignment because as1 orders the two
-    // base-address addiu instructions by source line.
+    // Keep `do {` on this line: as1 orders the two base-address addiu by source line.
     p = &D_841951F8; do {
         for (i = 0; i < (*p)[8]; i++) {
             for (j = 0; j < 4; j++) {

@@ -808,8 +808,6 @@ void func_84149FB8(u8 *arg0) {
         temp_v0_2 = func_80063690(*(*(u8 **)(arg0 + 8) + 1));
         temp_v1_2 = arg0[2];
         if ((s32)temp_v1_2 >= temp_v0_2) {
-            // FAKE: the mask folds to nothing but consumes the temp-register slot
-            // that colors subu as t7; without it the differ scores 10 (t6).
             arg0[2] = (temp_v1_2 - temp_v0_2) & 0xFF;
         } else {
             arg0[2] = 0;
