@@ -3552,7 +3552,7 @@ void func_8260E03C(u8 *arg0, s32 arg1) {
     case 6: var_v0 = 0x1E; var_v1 = 9; break;
     case 7: var_v0 = 0x1E; var_v1 = 9; break;
     }
-    // FAKE: the struct member read leaves `y + var_v1` as the left operand of the
+    // The struct member read leaves `y + var_v1` as the left operand of the
     // outer `+`, producing retail's `addu a1,t2,t4`; the plain
     // `*(s16 *)(arg0 + 0x32)` spelling orders the x25 multiply first (diff score 65).
     Ui_DrawAnimatedTextureMarker((s16)(x + var_v0),
