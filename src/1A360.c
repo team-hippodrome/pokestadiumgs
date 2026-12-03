@@ -1,6 +1,7 @@
 #include "global.h"
 #include "1A360.h"
 #include "1C2D0.h"
+#include "audio_context.h"
 
 
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
@@ -226,7 +227,6 @@ void func_80019D80(u8 *arg0) {
 // The note count is the u32 at D_8011BE90 + 0x2C28. The playback state is at note + 0x30
 // (priority 0x0, status 0x4, parentLayer 0x14, wantedParentLayer 0x18, attributes 0x1C,
 // ADSR state 0x30).
-extern u8 D_8011BE90[];
 extern void func_8001C794(u8 *);
 extern void func_8001CB1C(void *, void *);
 void func_80019DE4(void) {
@@ -241,9 +241,9 @@ void func_80019DE4(void) {
     f32 adsrVolumeScale;
     u32 i;
 
-    for (i = 0; i < ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2C28; i++) {
+    for (i = 0; i < gAudioContext.numNotes; i++) {
         // FAKE: integer add of the array pointer; diff score 10 with (u8 *)notes + i * 0x100.
-        note = (unk_func_80019DE4_note *)(i * 0x100 + (u32)((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_3468);
+        note = (unk_func_80019DE4_note *)(i * 0x100 + (u32)((unk_func_80019DE4_note *)gAudioContext.notes));
         playbackState = (unk_func_80019DE4_pb *)&note->unk_30;
         if (playbackState->unk_14 != (unk_func_80019DE4_layer *)-1) {
             if ((u32)playbackState->unk_14 < 0x7FFFFFFF) {
@@ -252,7 +252,7 @@ void func_80019DE4(void) {
 
             if ((note != playbackState->unk_14->unk_3C) && (playbackState->unk_04 == 0)) {
                 playbackState->unk_30.bits.release = TRUE;
-                playbackState->unk_3C = ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2BF8;
+                playbackState->unk_3C = gAudioContext.ticksPerUpdateInv;
                 playbackState->unk_00 = 1;
                 playbackState->unk_04 = 2;
                 goto out;
@@ -377,7 +377,7 @@ void func_80019DE4(void) {
             }
 
             subAttrs.frequency *= playbackState->unk_0C * playbackState->unk_08;
-            subAttrs.frequency *= ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2BF4;
+            subAttrs.frequency *= gAudioContext.resampleRate;
             subAttrs.velocity *= adsrVolumeScale;
             AudioNote_UpdateSynthesisParameters((u8 *)note, &subAttrs);
             noteSampleState->bookOffset = bookOffset;
@@ -401,24 +401,23 @@ void *func_8001A2CC(void *arg0, s32 arg1) {
     return result;
 }
 
-extern u8 D_8011BE90[];
 extern s32 func_80014190();
 s32 func_8001A308(s32 arg0, s32 arg1) {
     s32 result;
     unk_func_8001A308_font *entry;
     if (arg0 == 0xFF) return 0;
     if (func_80014190() == 0) {
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = arg0 + 0x10000000;
+        gAudioContext.unk_2D10 = arg0 + 0x10000000;
         return 0;
     }
-    entry = &((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2BD8[arg0];
+    entry = &((unk_func_8001A308_font *)gAudioContext.soundFonts)[arg0];
     if (arg1 >= entry->unk_00) {
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = (arg0 << 8) + arg1 + 0x03000000;
+        gAudioContext.unk_2D10 = (arg0 << 8) + arg1 + 0x03000000;
         return 0;
     }
     result = entry->unk_08[arg1];
     if (result == 0) {
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = (arg0 << 8) + arg1 + 0x01000000;
+        gAudioContext.unk_2D10 = (arg0 << 8) + arg1 + 0x01000000;
         return result;
     }
     return result;
@@ -430,19 +429,19 @@ s32 func_8001A3DC(s32 arg0, s32 arg1) {
     s32 *table;
     if (arg0 == 0xFF) return 0;
     if (func_80014190() == 0) {
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = arg0 + 0x10000000;
+        gAudioContext.unk_2D10 = arg0 + 0x10000000;
         return 0;
     }
-    entry = &((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2BD8[arg0];
+    entry = &((unk_func_8001A308_font *)gAudioContext.soundFonts)[arg0];
     if (arg1 >= entry->unk_01) {
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = (arg0 << 8) + arg1 + 0x04000000;
+        gAudioContext.unk_2D10 = (arg0 << 8) + arg1 + 0x04000000;
         return 0;
     }
     table = entry->unk_0C;
     if ((u32)table < 0x80000000U) return 0;
     result = table[arg1];
     if (result == 0)
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = (arg0 << 8) + arg1 + 0x05000000;
+        gAudioContext.unk_2D10 = (arg0 << 8) + arg1 + 0x05000000;
     return result;
 }
 
@@ -452,19 +451,19 @@ s32 *func_8001A4C0(s32 arg0, s32 arg1) {
     void *base;
     if (arg0 == 0xFF) return NULL;
     if (func_80014190() == 0) {
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = arg0 + 0x10000000;
+        gAudioContext.unk_2D10 = arg0 + 0x10000000;
         return NULL;
     }
-    entry = &((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2BD8[arg0];
+    entry = &((unk_func_8001A308_font *)gAudioContext.soundFonts)[arg0];
     if (arg1 >= entry->unk_04) {
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = (arg0 << 8) + arg1 + 0x04000000;
+        gAudioContext.unk_2D10 = (arg0 << 8) + arg1 + 0x04000000;
         return NULL;
     }
     base = entry->unk_10;
     result = (s32 *)((u8 *)base + (arg1 << 3));
     if ((u32)base < 0x80000000U) return NULL;
     if (result == NULL)
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2D10 = (arg0 << 8) + arg1 + 0x05000000;
+        gAudioContext.unk_2D10 = (arg0 << 8) + arg1 + 0x05000000;
     if (*result == 0) return NULL;
     return result;
 }
@@ -608,12 +607,12 @@ void ResourcePool_InitLists(void) {
     unk_func_80019DE4_note *records;
     u32 node_address;
     func_8001A9E4(D_80121F04);
-    for (index = 0; index < ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2C28; index++) {
-        records = ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_3468;
+    for (index = 0; index < gAudioContext.numNotes; index++) {
+        records = ((unk_func_80019DE4_note *)gAudioContext.notes);
         records[index].unk_00.unk_08.unk_00 = &records[index];
-        ((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_3468[index].unk_00.unk_00 = NULL;
+        ((unk_func_80019DE4_note *)gAudioContext.notes)[index].unk_00.unk_00 = NULL;
         node_address = (index * 0x100);
-        node_address += (u32)((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_3468;
+        node_address += (u32)((unk_func_80019DE4_note *)gAudioContext.notes);
         func_8001CB1C(D_80121F04, (void *)node_address);
     }
 }
@@ -933,9 +932,9 @@ void AudioVoicePool_Init(void) {
     s32 index;
     unk_func_80019DE4_note *voice;
     u32 voice_address;
-    for (index = 0; index < (s32)((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_2C28; index++) {
+    for (index = 0; index < (s32)gAudioContext.numNotes; index++) {
         voice_address = index * 0x100;
-        voice_address += (u32)((unk_D_8011BE90_1A360 *)D_8011BE90)->unk_3468;
+        voice_address += (u32)((unk_func_80019DE4_note *)gAudioContext.notes);
         voice = (unk_func_80019DE4_note *)voice_address;
         voice->unk_D0.raw = D_8008F1C4;
         voice->unk_30 = 0;
