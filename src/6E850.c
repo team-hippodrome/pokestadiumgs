@@ -865,24 +865,6 @@ void func_8006F83C(u8 *arg0, u8 *arg1, f32 arg2, void *arg3)
   VertexPosBlend *target;
   int new_var;
   classes = (s16 *) Memmap_GetSegmentVaddr(((S1_ModelSegment *)arg0)->tableSegment);
-  if (1)
-  {
-  }
-  if (1)
-  {
-    if (1)
-    {
-    }
-  }
-  if (1)
-  {
-  }
-  if (1)
-  {
-  }
-  if (1)
-  {
-  }
   new_var2 = 0.25f;
   new_var = 0x14;
   indices = (s16 *) Memmap_GetSegmentVaddr(*((u32 *) (arg0 + new_var)));
@@ -952,8 +934,6 @@ void func_8006F9B0(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices) {
             if ((Model_GetVertexClass(classes, i) != 0) && (i == *remap)) {
                 if (Math_FAbs(blend->offset.x) < cutoff) {
                     blend->offset.x = 0.0f;
-                    // FAKE: swaps the f22/f24 allocation of cutoff and 0.0f; diff score 40 without it.
-                    if (1) {} if (1) {}
                 }
                 if (Math_FAbs(blend->offset.y) < cutoff) {
                     blend->offset.y = 0.0f;

@@ -156,7 +156,6 @@ s32 func_87E0AE28(void *arg0)
     do
     {
       ;
- if (1) { } if (1) { } if (1) { } if (1) { }
       ;
       new_var = *((void **) (((u8 *) (*((void **) (((u8 *) node) + 0x38)))) + 0xC));
       if ((*((s32 *) (((u8 *) new_var) + 0x84))) != 0)

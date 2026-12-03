@@ -1435,7 +1435,6 @@ void func_826067D4(arg0)
             arg0[4] = t + 1;
         } else {
             done = 1;
-            do { } while (0); // FAKE
         }
     }
     if (done) {

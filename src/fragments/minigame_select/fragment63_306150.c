@@ -488,7 +488,6 @@ void func_87E03A08(void *arg0) {
  start = 18.0;
 
  spacing = 40.0;
- if (base == base) {}
  scale = 0.62f;
  for (i = 0; i < 4; i++) {
   entry = func_87F025B8(base, func_87E02B60);

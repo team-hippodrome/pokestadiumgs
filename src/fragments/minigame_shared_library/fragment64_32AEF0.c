@@ -62,7 +62,6 @@ s32 func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s
             n = 32;
         } else {
             n = nverts - i * 30;
-    if (gdl) {} // FAKE
         }
         last = n / 2 - 1;
         gSPVertex(gdl++, arg4 + i * 30, n, 0);
@@ -71,7 +70,6 @@ s32 func_87F08280(F64Rec *arg0, s32 arg1, F64Image *arg2, u8 *arg3, Vtx *arg4, s
 
             s32 rows;
     if (j * 2) {} // FAKE
-    if (i) {} // FAKE
             row = arg0->step * (i * 15 + j);
             rows = arg0->step + 2;
     if (j) {} // FAKE

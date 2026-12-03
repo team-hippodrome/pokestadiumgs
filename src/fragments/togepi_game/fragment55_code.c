@@ -2183,7 +2183,6 @@ void func_867043AC(s32 arg0, u8 *arg1) {
                 PI(st, 0x2C) = 0;
                 break;
             case 12:
-    if (gStage55MainState.unk64) { } // FAKE
                 PH(row, 0x20) = 0;
                 PI(st, 0x30) = 1;
                 PF(row, 0x28) = 80.0f;
