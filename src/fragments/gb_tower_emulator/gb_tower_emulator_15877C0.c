@@ -86,6 +86,13 @@ extern u32 D_815310B4;
 extern u8 D_815310B8;
 void func_8150327C(s32 dst, s32 frame);
 void func_815039B4(u16* src, u16* overlay, s16* dst, s32 height, s32 scroll_x);
+extern u8 D_8152FC86;
+extern GbEmuContext* D_8152EA30;
+extern u8* D_8152EA48[2]; // access overlay images
+extern u16 D_81510B64[]; // cartridge version colors
+extern u8 D_8152FC7B;
+void func_815090B8(u16* fb, s32 index);
+s32 func_815091B0(s32 index);
 typedef struct {
     /* 0x0000 */ u8 unk_0000[0x21E4];
     /* 0x21E4 */ OSMesgQueue queue;
@@ -569,7 +576,33 @@ void func_81502BBC(s32 dst, s32 color, s32 width) {
     func_81502698(dst + (width - 8) * 2, (u16*)(D_8153108C + 0x85E8), color, 8, 0x10);
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502CC0.s")
+void func_81502CC0(u16* dst, s32 direction, s32 frame) {
+    u16* src;
+    s32 off;
+    s32 row;
+    s32 col;
+    u16 val;
+
+    dst += D_8152FC86;
+    off = frame * 132;
+    if (direction != 0) {
+        src = (u16*)(off * 2 + D_8153108C + 0x86E8);
+        direction = 1;
+    } else {
+        src = (u16*)(off * 2 + D_8153108C + 0x87EE);
+        direction = -1;
+    }
+
+    for (row = 0; row < 11; row++) {
+        for (col = 0; col < 12; col++) {
+            val = *src;
+            if (val & 1) {
+                dst[row * 320 + col + 640] = val;
+            }
+            src += direction;
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81502E1C.s")
 
