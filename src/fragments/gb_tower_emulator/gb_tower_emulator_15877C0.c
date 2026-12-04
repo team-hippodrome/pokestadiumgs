@@ -1015,7 +1015,186 @@ void func_81501CDC(u16* dst, u16* src, s32 mode, s32 width, s32 height) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_81501DCC.s")
+s32 func_81501DCC(u16* fb, s32 x, s32 y, s32 lineHeight, s32 fontSize, s32 palette, u8* str) {
+    s32 glyph;
+    s32 blended;
+    u16* row;
+    u8* glyphs;
+    s32 channel;
+    u16* icon;
+    u8* widths;
+    u16* dst;
+    s32 c;
+    u16* pal;
+    s32 col;
+    u8* src;
+    s32 maxX;
+    s32 curX;
+    s32 rows;
+    u16* altPal;
+    u16* p;
+    s32 alpha;
+
+    maxX = x;
+    curX = x;
+    row = (u16*)((u8*)fb + y * 640);
+
+    switch (D_8152FC88) {
+        case 1: altPal = D_81510A04; break;
+        case 2: altPal = D_81510A24; break;
+        case 3: altPal = D_81510A44; break;
+        case 4: altPal = D_81510A64; break;
+        case 5: altPal = D_81510A84; break;
+        case 6: altPal = D_81510AA4; break;
+        case 7: altPal = D_81510AC4; break;
+        case 8: altPal = D_81510AE4; break;
+        case 9: altPal = D_81510B04; break;
+        case 10: altPal = D_81510B24; break;
+        case 11: altPal = D_81510B44; break;
+        case 0:
+        default: altPal = D_815109E4; break;
+    }
+
+    if (fontSize == 10) {
+        widths = D_8153107C;
+    } else {
+        widths = D_81531080;
+    }
+    if (fontSize == 10) {
+        glyphs = D_81531084;
+    } else {
+        glyphs = D_81531088;
+    }
+
+    switch (palette) {
+        case 1: pal = D_81510A04; break;
+        case 2: pal = D_81510A24; break;
+        case 3: pal = D_81510A44; break;
+        case 4: pal = D_81510A64; break;
+        case 5: pal = D_81510A84; break;
+        case 6: pal = D_81510AA4; break;
+        case 7: pal = D_81510AC4; break;
+        case 8: pal = D_81510AE4; break;
+        case 9: pal = D_81510B04; break;
+        case 10: pal = D_81510B24; break;
+        case 11: pal = D_81510B44; break;
+        case 0:
+        default: pal = D_815109E4; break;
+    }
+
+loop:
+    c = *str;
+    switch (*str) {
+        case 0:
+            goto end;
+        case '\n':
+        newline:
+            row += lineHeight * 320;
+            if (maxX < curX) {
+                maxX = curX;
+            }
+            curX = x;
+            str++;
+            break;
+        case '\\':
+            switch (str[1]) {
+                case 'n':
+                    str++;
+                    goto newline;
+                case 'C':
+                    switch (str[2]) {
+                        case 'U':
+                            icon = (u16*)(D_8153108C + 0x9BD0);
+                            break;
+                        case 'R':
+                            icon = (u16*)(D_8153108C + 0x9F30);
+                            break;
+                        default:
+                            goto skip;
+                    }
+                draw_icon:
+                    if (D_8152FC87 != 1) {
+                        func_81501CDC(row + curX, icon, 0, 12, 12);
+                    }
+                    curX += 14;
+                    str += 3;
+                    break;
+                case 'B':
+                    icon = (u16*)(D_8153108C + 0x9AB0);
+                    str--;
+                    goto draw_icon;
+                case 'R':
+                    icon = pal;
+                    pal = altPal;
+                    altPal = icon;
+                    str += 2;
+                    break;
+                default:
+                    goto skip;
+            }
+            break;
+        default:
+            dst = row + curX;
+            if ((*D_8152EA70 == 1) || (c < 0x80)) {
+                glyph = func_800470B8(*str);
+            } else {
+                glyph = func_800470B8(((c << 8) | str[1]) & 0xFFFF);
+                str++;
+            }
+            src = glyphs + glyph * fontSize * 16;
+            p = dst;
+            if (D_8152FC87 == 0) {
+                for (rows = fontSize; rows != 0; rows--) {
+                    for (col = widths[glyph]; col != 0; col--) {
+                        if (pal[*src & 0xFU] != 0) {
+                            *p = pal[*src & 0xFU];
+                        }
+                        p++;
+                        src++;
+                    }
+                    p = p - widths[glyph] + 320;
+                    src = src - widths[glyph] + 16;
+                }
+            } else if (D_8152FC87 == 2) {
+                for (rows = fontSize; rows != 0; rows--) {
+                    for (col = widths[glyph]; col != 0; col--) {
+                        alpha = *src & 0xF;
+                        blended = (((pal[*src & 0xF] & 0xF800) * alpha) / 15 & 0xF800) + (*p & 0xF800);
+                        if (blended > 0xF800) {
+                            blended = 0xF800;
+                        }
+                        channel = (((pal[*src & 0xF] & 0x7C0) * alpha) / 15 & 0x7C0) + (*p & 0x7C0);
+                        if (channel > 0x7C0) {
+                            channel = 0x7C0;
+                        }
+                        blended |= channel;
+                        channel = (((pal[*src & 0xF] & 0x3E) * alpha) / 15 & 0x3E) + (*p & 0x3E);
+                        if (channel > 0x3E) {
+                            channel = 0x3E;
+                        }
+                        *p = blended | channel;
+                        p++;
+                        src++;
+                    }
+                    p = p - widths[glyph] + 320;
+                    src = src - widths[glyph] + 16;
+                }
+            }
+            curX += widths[glyph];
+        skip:
+            str++;
+            break;
+    }
+    goto loop;
+
+end:
+    if (maxX < curX) {
+        maxX = curX;
+    }
+    D_8152FC87 = 0;
+    return maxX - x;
+}
+
 
 void func_815024B0(void) {
 }
