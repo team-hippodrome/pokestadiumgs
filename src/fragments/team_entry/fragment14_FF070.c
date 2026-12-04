@@ -80,7 +80,7 @@ void func_8130707C(void *arg0, s32 arg1) {
 }
 
 extern f32 func_8160762C(u8, s32, s32 *, s32 *);
-extern void func_81607440(s32, s32, s32, s32, f32, s32, s32);
+extern void Fragment11_DrawScrollBar(s32, s32, s32, s32, f32, s32, s32);
 void func_81307128(unk_func_81307128 *arg0, s32 arg1, s32 arg2) {
     s32 pad; // FAKE
     s32 sp38;
@@ -88,7 +88,7 @@ void func_81307128(unk_func_81307128 *arg0, s32 arg1, s32 arg2) {
     s32 n = (arg0->entries[arg0->unk_137F4].unk_08 + 3) / 4 - 2;
 
     arg0->unk_137B8 = (func_8160762C(arg0->unk_137F9, n, &sp38, &sp34) - arg0->unk_137B8) * 0.35f + arg0->unk_137B8;
-    func_81607440(arg1 + 7, arg2 + 7, 0x13, 0x8E, arg0->unk_137B8, sp38, sp34);
+    Fragment11_DrawScrollBar(arg1 + 7, arg2 + 7, 0x13, 0x8E, arg0->unk_137B8, sp38, sp34);
 }
 
 void func_813071FC(void) {
