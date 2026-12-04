@@ -46,3 +46,7 @@ D_8600DE00 = 0x8600DE00;
    (fragment45_2251A0.c) reads and writes them as their own u16 globals. */
 D_8AB14652 = 0x8AB14652;
 D_8AB14656 = 0x8AB14656;
+/* gb_tower_emulator: the Transfer Pak service thread's 0x1000-byte stack, between
+   D_8152EA78 (its OSThread) and D_8152FC28 (its message buffer). func_81503F90
+   passes D_8152EC28 + sizeof(stack) as the stack top, like Stadium 1. */
+D_8152EC28 = 0x8152EC28;

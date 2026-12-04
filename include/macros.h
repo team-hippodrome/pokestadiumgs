@@ -11,4 +11,7 @@
 #define UNUSED
 #endif
 
+// Rounds up to a multiple of 16.
+#define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
+
 #endif
