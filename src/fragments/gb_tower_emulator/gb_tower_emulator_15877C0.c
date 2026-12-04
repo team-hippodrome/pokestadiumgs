@@ -1936,7 +1936,49 @@ void func_815064D8(GbEmuContext* emu) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15877C0/func_8150665C.s")
+// Advances the emulated cartridge clock (MBC3 registers in unk_5D64) from the frame counter D_8152FC98;
+// clock ticks accumulate in D_8152FCA4. Skipped while the clock halt flag (0x40 of the day-high register) is set.
+void func_8150665C(GbEmuContext* emu) {
+    u32* tickAccum;
+    s32* lastTick;
+
+    tickAccum = &D_8152FCA4;
+    lastTick = &D_8152FC9C;
+    if (!(emu->unk_5D64[5] & 0x40)) {
+        if (*lastTick + 1 == D_8152FC98) {
+            *tickAccum += 0x53;
+        } else if (*lastTick + 2 == D_8152FC98) {
+            *tickAccum += 0xA6;
+        }
+        if (((D_8152FC89 != 0) && (*tickAccum >= 0x1366)) || ((D_8152FC89 == 0) && (*tickAccum >= 0x1030))) {
+            *tickAccum -= (D_8152FC89 != 0) ? 0x1366 : 0x1030;
+            emu->unk_5D64[1]++;
+            emu->unk_5D64[1] &= 0x3F;
+            if (emu->unk_5D64[1] == 60) {
+                emu->unk_5D64[1] = 0;
+                emu->unk_5D64[2]++;
+                emu->unk_5D64[2] &= 0x3F;
+                if (emu->unk_5D64[2] == 60) {
+                    emu->unk_5D64[2] = 0;
+                    emu->unk_5D64[3]++;
+                    emu->unk_5D64[3] &= 0x1F;
+                    if (emu->unk_5D64[3] == 24) {
+                        emu->unk_5D64[3] = 0;
+                        emu->unk_5D64[4]++;
+                        if (emu->unk_5D64[4] == 0) {
+                            emu->unk_5D64[5]++;
+                            if (emu->unk_5D64[5] & 2) {
+                                emu->unk_5D64[5] = 0x80;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    *lastTick = D_8152FC98;
+}
+
 
 void func_815067C4(void) {
 }
