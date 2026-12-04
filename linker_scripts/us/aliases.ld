@@ -1604,3 +1604,6 @@ D_86606BC4 = D_86606BC0 + 4;
 
 /* Fragment 17 fade counter. Separate name preserves IDO's retail load/store sequence. */
 D_8220D84C_Read = D_8220D84C;
+
+/* GB Tower APU: u16 view of NR43/NR44 inside D_815125E0 (gb_tower_emulator_15957C0.c). */
+D_815125E6 = D_815125E0 + 0x6;
