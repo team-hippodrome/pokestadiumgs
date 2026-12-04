@@ -147,7 +147,7 @@ extern void func_81607408(void);
 extern void func_8160732C(void *, void *);
 extern void func_8160724C(s16 *, s16 *);
 extern void func_81607360(s32);
-extern void func_81607440(s16, s16, s16, s16, f32, s32, s32);
+extern void Fragment11_DrawScrollBar(s16, s16, s16, s16, f32, s32, s32);
 extern s32 func_81601980(s32 *, s32);
 extern s32 func_81601FA0(u8);
 extern u8 *func_81602108(u8);
@@ -198,7 +198,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
     rect1.height = 0x7E;
     func_8160724C((s16 *)&rect1, (s16 *)&workrect);
     func_816073A0(arg1);
-    func_81607440(rect1.x, rect1.y, rect1.width, rect1.height,
+    Fragment11_DrawScrollBar(rect1.x, rect1.y, rect1.width, rect1.height,
                  *(f32 *)((u8 *)arg0 + 0x74), stepX, stepY);
 
     rect2.x = *(s16 *)((u8 *)arg1 + 0) + 0x26;

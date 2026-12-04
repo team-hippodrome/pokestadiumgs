@@ -988,11 +988,11 @@ void func_8130C334(u8 *arg0, void *arg1) {
 /* mkdraft:func_8130C570 begin */
 extern f32 __sinf(f32);
 extern void func_816048E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
-extern void func_816054D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void Fragment11_DrawScrollBarTrack(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_816054FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_816073A0(void *arg0);
 extern void func_81607408(void);
-extern void func_81607440(s32, s32, s32, s32, f32, s32, s32);
+extern void Fragment11_DrawScrollBar(s32, s32, s32, s32, f32, s32, s32);
 extern const u8 D_81312640[8];
 
 
@@ -1034,9 +1034,9 @@ void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg
     }
     func_816048E0(*(s16 *) ((u8 *) arg0 + 0), *(s16 *) ((u8 *) arg0 + 2), *(s16 *) ((u8 *) arg0 + 4), *(s16 *) ((u8 *) arg0 + 6), 0.0f);
     if (arg1 > 0.99f) {
-        func_81607440(*(s16 *) ((u8 *) arg0 + 0) + 7, (s32) ((f32) (*(s16 *) ((u8 *) arg0 + 2) + 7) + var_fs0), (s32) (19.0f * arg1), (s32) (((f32) *(s16 *) ((u8 *) arg0 + 6) - var_fs0) - 17.0f), arg3, 1, 1);
+        Fragment11_DrawScrollBar(*(s16 *) ((u8 *) arg0 + 0) + 7, (s32) ((f32) (*(s16 *) ((u8 *) arg0 + 2) + 7) + var_fs0), (s32) (19.0f * arg1), (s32) (((f32) *(s16 *) ((u8 *) arg0 + 6) - var_fs0) - 17.0f), arg3, 1, 1);
     } else {
-        func_816054D8(*(s16 *) ((u8 *) arg0 + 0) + 7, (s32) ((f32) (*(s16 *) ((u8 *) arg0 + 2) + 7) + var_fs0), (s32) (19.0f * arg1), (s32) (((f32) *(s16 *) ((u8 *) arg0 + 6) - var_fs0) - 17.0f));
+        Fragment11_DrawScrollBarTrack(*(s16 *) ((u8 *) arg0 + 0) + 7, (s32) ((f32) (*(s16 *) ((u8 *) arg0 + 2) + 7) + var_fs0), (s32) (19.0f * arg1), (s32) (((f32) *(s16 *) ((u8 *) arg0 + 6) - var_fs0) - 17.0f));
     }
     func_816073A0(arg0);
     func_816054FC(*(s16 *) ((u8 *) arg0 + 0) + 7, *(s16 *) ((u8 *) arg0 + 2) + 7, *(s16 *) ((u8 *) arg0 + 4) - 0x11, (s32) var_fs0);
