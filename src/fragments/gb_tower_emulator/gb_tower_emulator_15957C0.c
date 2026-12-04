@@ -7244,7 +7244,215 @@ s32 D_8152C1DC[9] = {
 };
 
 
-#pragma GLOBAL_ASM("asm/us/nonmatchings/fragments/gb_tower_emulator/gb_tower_emulator_15957C0/func_8150ED68.s")
+void func_8150ED68(u16 reg, u8 value) {
+    s32 pad;
+    s32 i;
+    s32 pad2;
+
+    if ((reg == 0x26) && !(value & 0x80)) {
+        for (i = 0x23; i != 0xF; i--) {
+            func_8150ED68(i, 0);
+        }
+    }
+
+    if ((reg < 0x24) && !GB_APU_REGS.power) {
+        return;
+    }
+
+    D_815125D0[reg - 0x10] = value;
+
+    switch (reg) {
+        case 0x10:
+            D_815310D0.sweepPeriod = (D_815310C4 / 4 * 2) * ((GbApuRegs*)D_815125D0)->sweepTime;
+            D_815310D0.sweepDirection = GB_APU_REGS.sweepDir;
+            D_815310D0.sweepShift = GB_APU_REGS.sweepShift;
+            if (D_815310D0.sweepEnabled == 0) {
+                D_815310D0.sweepCounter = 0;
+            }
+            if (D_815310D0.sweepPeriod == 0) {
+                D_815310D0.sweepEnabled = 0;
+            } else {
+                D_815310D0.sweepEnabled = 1;
+            }
+            break;
+        case 0x11:
+            D_815310D0.duty = GB_APU_REGS.duty1;
+            D_815310D0.length = 0x40 - GB_APU_REGS.length1;
+            break;
+        case 0x12:
+            D_815310D0.initialVolume = GB_APU_REGS.volume1;
+            if ((GB_APU_REGS.volume1 == 0) && (GB_APU_REGS.envDir1 == 0)) {
+                D_815310D0.enabled = 0;
+            }
+            break;
+        case 0x13:
+            D_815310D0.period = GB_APU_REGS.freqLo1 | (GB_APU_REGS.freqHi1 << 8);
+            D_815310D0.step = func_8150E2BC(D_815310D0.period);
+            break;
+        case 0x14:
+            D_815310D0.lengthEnabled = GB_APU_REGS.counter1;
+            D_815310D0.period = GB_APU_REGS.freqLo1 | (GB_APU_REGS.freqHi1 << 8);
+            D_815310D0.step = func_8150E2BC(D_815310D0.period);
+            if ((s32)GB_APU_REGS.trigger1 == 1) {
+                D_815310D0.lengthTimer = D_815310D0.length * (D_815310C4 / 4);
+                D_815310D0.amplitude = D_81512678[D_815310D0.initialVolume];
+                D_815310D0.envelopeCounter = 0;
+                D_815310D0.sweepCounter = 0;
+                D_815310D0.envelopeDirection = GB_APU_REGS.envDir1;
+                D_815310D0.envelopePeriod = GB_APU_REGS.envSweep1 * D_815310C4;
+                D_815310D0.envelopeVolume = D_815310D0.initialVolume;
+                if (GB_APU_REGS.power) {
+                    D_815310D0.enabled = 1;
+                }
+            }
+            if (D_815310D0.sweepPeriod == 0) {
+                D_815310D0.sweepEnabled = 0;
+            } else {
+                D_815310D0.sweepEnabled = 1;
+            }
+            break;
+        case 0x16:
+            D_81531120.duty = GB_APU_REGS.duty2;
+            D_81531120.length = 0x40 - GB_APU_REGS.length2;
+            break;
+        case 0x17:
+            D_81531120.initialVolume = GB_APU_REGS.volume2;
+            if ((GB_APU_REGS.volume2 == 0) && (GB_APU_REGS.envDir2 == 0)) {
+                D_81531120.enabled = 0;
+            }
+            break;
+        case 0x18:
+            D_81531120.period = GB_APU_REGS.freqLo2 | (GB_APU_REGS.freqHi2 << 8);
+            D_81531120.step = func_8150E2BC(D_81531120.period);
+            break;
+        case 0x19:
+            D_81531120.lengthEnabled = GB_APU_REGS.counter2;
+            D_81531120.period = GB_APU_REGS.freqLo2 | (GB_APU_REGS.freqHi2 << 8);
+            D_81531120.step = func_8150E2BC(D_81531120.period);
+            if ((s32)GB_APU_REGS.trigger2 == 1) {
+                D_81531120.lengthTimer = D_81531120.length * (D_815310C4 / 4);
+                D_81531120.phase.fixed = 0;
+                D_81531120.amplitude = D_81512678[D_81531120.initialVolume];
+                D_81531120.envelopeCounter = 0;
+                D_81531120.envelopeDirection = GB_APU_REGS.envDir2;
+                D_81531120.envelopePeriod = GB_APU_REGS.envSweep2 * D_815310C4;
+                D_81531120.envelopeVolume = D_81531120.initialVolume;
+                if (GB_APU_REGS.power) {
+                    D_81531120.enabled = 1;
+                }
+            }
+            break;
+        case 0x1A:
+            if (GB_APU_REGS.waveOn == 0) {
+                D_81531170.enabled = GB_APU_REGS.waveOn;
+            }
+            break;
+        case 0x1B:
+            D_81531170.length = 0x100 - GB_APU_REGS.length3;
+            break;
+        case 0x1C:
+            D_81531170.initialVolume = GB_APU_REGS.level3;
+            D_81531170.amplitude = D_81512688[D_81531170.initialVolume];
+            break;
+        case 0x1D:
+            D_81531170.period = GB_APU_REGS.freqLo3 | (GB_APU_REGS.freqHi3 << 8);
+            D_81531170.step = func_8150E0B4(D_81531170.period);
+            break;
+        case 0x1E:
+            D_81531170.period = GB_APU_REGS.freqLo3 | (GB_APU_REGS.freqHi3 << 8);
+            D_81531170.step = func_8150E0B4(D_81531170.period);
+            D_81531170.lengthEnabled = GB_APU_REGS.counter3;
+            if ((s32)GB_APU_REGS.trigger3 == 1) {
+                D_81531170.lengthTimer = D_81531170.length * (D_815310C4 / 4);
+                D_81531170.retriggerTimer = 0x140;
+                if (GB_APU_REGS.power && ((s32)GB_APU_REGS.waveOn == 1)) {
+                    D_81531170.enabled = 1;
+                }
+            }
+            break;
+        case 0x30:
+        case 0x31:
+        case 0x32:
+        case 0x33:
+        case 0x34:
+        case 0x35:
+        case 0x36:
+        case 0x37:
+        case 0x38:
+        case 0x39:
+        case 0x3A:
+        case 0x3B:
+        case 0x3C:
+        case 0x3D:
+        case 0x3E:
+        case 0x3F:
+            D_81533790[(reg - 0x30) * 2 + 0] = (D_815125D0[reg - 0x10] >> 4) & 0xF;
+            D_81533790[(reg - 0x30) * 2 + 1] = D_815125D0[reg - 0x10] & 0xF;
+            break;
+        case 0x20:
+            D_815311C0.length = 0x40 - GB_APU_REGS.length4;
+            break;
+        case 0x21:
+            D_815311C0.initialVolume = GB_APU_REGS.volume4;
+            if ((GB_APU_REGS.volume4 == 0) && (GB_APU_REGS.envDir4 == 0)) {
+                D_815311C0.enabled = 0;
+            }
+            break;
+        case 0x22:
+            D_815311C0.period = GB_APU_REGS.shift4;
+            D_815311C0.step = func_8150E190(GB_APU_REGS.shift4, GB_APU_REGS.width4, GB_APU_REGS.ratio4);
+            if (D_815311C0.enabled == 0) {
+                D_815311C0.activeStep = D_815311C0.step;
+            }
+            if (D_815311C0.activeStep < D_815311C0.step) {
+                D_815311C0.stepSlewRate = D_815311C0.step - D_815311C0.activeStep;
+            } else {
+                D_815311C0.stepSlewRate = D_815311C0.activeStep - D_815311C0.step;
+            }
+            D_815311C0.stepSlewRate >>= 7;
+            if (D_815311C0.stepSlewRate == 0) {
+                D_815311C0.stepSlewRate = 1;
+            }
+            break;
+        case 0x23:
+            D_815311C0.lengthEnabled = GB_APU_REGS.counter4;
+            if ((s32)GB_APU_REGS.trigger4 == 1) {
+                D_815311C0.lengthTimer = D_815311C0.length * (D_815310C4 / 4);
+                if (D_815311C0.enabled == 0) {
+                    D_815311C0.phase.fixed = 0;
+                }
+                D_815311C0.envelopeVolume = D_815311C0.initialVolume;
+                switch ((s32)GB_APU_REGS.width4) {
+                    case 0:
+                        D_815311C0.amplitude = D_8151268C[D_815311C0.envelopeVolume];
+                        break;
+                    case 1:
+                        D_815311C0.amplitude = D_8151269C[D_815311C0.envelopeVolume];
+                        break;
+                }
+                if ((D_815311C0.enabled == 0) || (D_815311C0.outputAmplitude < D_815311C0.amplitude)) {
+                    D_815311C0.outputAmplitude = D_815311C0.amplitude;
+                }
+                D_815311C0.envelopeCounter = 0;
+                D_815311C0.envelopeDirection = GB_APU_REGS.envDir4;
+                D_815311C0.envelopePeriod = GB_APU_REGS.envSweep4 * D_815310C4;
+                if (GB_APU_REGS.power) {
+                    D_815311C0.enabled = 1;
+                }
+            }
+            break;
+        case 0x26:
+            if (!(value & 0x80)) {
+                D_815310D0.enabled = 0;
+                D_81531120.enabled = 0;
+                D_81531170.enabled = 0;
+                D_815311C0.enabled = 0;
+            }
+            break;
+    }
+}
+
+
 
 void func_8150F55C(s32 sample_count, s16* out) {
     s32 i;
