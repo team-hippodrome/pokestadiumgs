@@ -11,8 +11,8 @@ US bucket totals are retained from this table; open function sizes are counted f
 | Original instructions | C upstream | Open | Total | Complete |
 | --- | ---: | ---: | ---: | ---: |
 | 0–99 | 8,400 | 0 | 8,400 | 100.0% |
-| 100–199 | 1,308 | 1 | 1,309 | 99.9% |
-| 200–299 | 418 | 2 | 420 | 99.5% |
+| 100–199 | 1,309 | 0 | 1,309 | 100.0% |
+| 200–299 | 420 | 0 | 420 | 100.0% |
 | 300–399 | 178 | 0 | 178 | 100.0% |
 | 400–499 | 79 | 0 | 79 | 100.0% |
 | 500–699 | 83 | 0 | 83 | 100.0% |
@@ -23,8 +23,8 @@ US bucket totals are retained from this table; open function sizes are counted f
 | Unknown | 0 | 0 | 0 | — |
 
 <!-- AUTO_COVERAGE:START -->
-- US functions with C implementations: **10,529 / 10,532 (99.9%)**
-- Remaining `GLOBAL_ASM` owners: **3**
+- US functions with C implementations: **10,532 / 10,532 (100.0%)**
+- Remaining `GLOBAL_ASM` owners: **0**
 - Baseline: **10,532** US `GLOBAL_ASM` owners in the original pragma snapshot
 <!-- AUTO_COVERAGE:END -->
 
@@ -32,6 +32,4 @@ US bucket totals are retained from this table; open function sizes are counted f
 
 | File | Remaining | Baseline total | Percent complete |
 | --- | ---: | ---: | ---: |
-| `src/254A0.c` | 1 | 1 | 0.0% |
-| `src/fragments/golbat_game/fragment49_code.c` | 1 | 1 | 0.0% |
-| `src/fragments/gym_leader_castle_clear/fragment1_tail.c` | 1 | 1 | 0.0% |
+_No source files with remaining `GLOBAL_ASM` owners._
