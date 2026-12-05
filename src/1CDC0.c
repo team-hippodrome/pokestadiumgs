@@ -8,6 +8,7 @@
 
 extern void func_80019DE4(void);
 extern s32 func_8001A308(s32, s32);
+// Same code as Majora's Mask AudioScript_GetScriptControlFlowArgument.
 s32 func_8001C1C0(u8 **arg0, u8 arg1) {
     u8 value;
     u8 bits;
@@ -177,6 +178,7 @@ typedef struct {
     u8 unknown64[24]; u8 script_depth;
 } AudioLayerAllocateRecord;
 struct AudioLayerAllocateChannel { u8 unknown00[4]; u8 policy; u8 unknown05[79]; AudioLayerAllocateRecord *layers[6]; u8 unknown6C[28]; AudioLayerAllocateAdsr adsr; };
+// Same code as Majora's Mask AudioScript_SeqChannelSetLayer.
 s32 AudioChannel_AllocateLayer(AudioLayerAllocateChannel *channel, s32 index) {
     AudioLayerAllocateRecord *layer;
     if (channel->layers[index] == NULL) {
@@ -230,6 +232,7 @@ s32 AudioChannel_AllocateLayer(AudioLayerAllocateChannel *channel, s32 index) {
 extern AudioChannelPrefix D_80121DDC;
 extern void func_8001A994(void *);
 extern void func_8001A9B4(void *);
+// Same code as Majora's Mask AudioScript_SeqLayerDisable.
 void AudioLayer_Disable(AudioLayerDisablePrefix *layer) {
     if (layer != NULL) {
         if (layer->channel != &D_80121DDC && (((*(u32 *)layer->channel->player << 1) >> 31) == 1)) {
@@ -242,6 +245,7 @@ void AudioLayer_Disable(AudioLayerDisablePrefix *layer) {
     }
 }
 
+// Same code as Majora's Mask AudioScript_SeqLayerFree.
 void func_8001C744(void *arg0, s32 arg1) {
     SequenceLayer *temp_a2;
     temp_a2 = ((SequenceChannel *)arg0)->layers[arg1];
@@ -254,6 +258,7 @@ void func_8001C744(void *arg0, s32 arg1) {
 
 void func_8001C744();
 void func_8001AAD8();
+// Same code as Majora's Mask AudioScript_SequenceChannelDisable.
 void func_8001C794(s32 arg0)
 {
   SequenceChannel *channel;
@@ -271,6 +276,7 @@ void func_8001C794(s32 arg0)
   channel->enabled = 0;
 }
 
+// Same code as Majora's Mask AudioScript_SequencePlayerSetupChannels (no check for the empty channel).
 void func_8001C804(void *arg0, u16 arg1) {
     s32 i;
     SequenceChannel *dst;
@@ -310,6 +316,7 @@ void func_8001C804(void *arg0, u16 arg1) {
 }
 
 extern AudioChannelPrefix D_80121DDC;
+// Same code as Majora's Mask AudioScript_SequencePlayerDisableChannels (the channel mask is ignored).
 void func_8001C8FC(void *arg0, s32 arg1)
 {
   s32 i;
@@ -332,6 +339,7 @@ void func_8001C8FC(void *arg0, s32 arg1)
   while (i != 0x40);
 }
 
+// Same code as Majora's Mask AudioScript_SequenceChannelEnable (no check for the empty channel).
 void AudioChannel_StartScript(u8 *player, u8 index, u8 *script) {
     SequenceChannel *channel;
     s32 i;
@@ -346,6 +354,7 @@ void AudioChannel_StartScript(u8 *player, u8 index, u8 *script) {
     }
 }
 
+// Same code as Majora's Mask AudioScript_SequencePlayerDisableAsFinished.
 void func_8001CA14(u8 *arg0) {
     *arg0 = ((*arg0) & 0xFF) | 0x40;
     AudioSequence_Disable(arg0);
@@ -356,6 +365,7 @@ extern s32 func_80014208(s32);
 extern void func_80014328(s32, s32);
 extern s32 func_80014190(s32);
 extern void func_800142F8(s32, s32);
+// Same code as Majora's Mask AudioScript_SequencePlayerDisable, without its external-pool reset.
 void AudioSequence_Disable(u8 *player) {
     typedef struct { u8 enabled:1; u8 finished:1; u8 low:6; } PlayerFlags;
     s32 was_finished;
@@ -378,6 +388,7 @@ void AudioSequence_Disable(u8 *player) {
     }
 }
 
+// Same code as Majora's Mask AudioList_PushBack.
 void func_8001CB1C(void *arg0, void *arg1)
 {
   AudioListItem *list = arg0;
@@ -393,6 +404,7 @@ void func_8001CB1C(void *arg0, void *arg1)
   }
 }
 
+// Same code as Majora's Mask AudioList_PopBack: the item's value (a Note or SequenceLayer), or NULL.
 s32 func_8001CB5C(void *arg0) {
     AudioListItem *list = arg0;
     AudioListItem *node = list->prev;
@@ -404,6 +416,7 @@ s32 func_8001CB5C(void *arg0) {
     return (s32)node->value;
 }
 
+// Same code as Majora's Mask AudioScript_InitLayerFreelist.
 void AudioLayerPool_Init(void) {
     s32 i;
     gAudioContext.unk_6064 = D_80121EF4;
@@ -444,6 +457,7 @@ extern void func_8001A994(void *);
 typedef struct AudioLayerPreparePrefix AudioLayerPreparePrefix;
 extern void AudioLayer_PrepareNote(AudioLayerPreparePrefix *);
 struct SequenceLayer;
+// Same code as Majora's Mask AudioScript_SeqLayerProcessScript.
 void AudioLayer_UpdateScript(AudioLayerUpdatePrefix *layer) {
     typedef struct { u8 high:2; u8 stop:1; u8 low:5; } LayerStopFlags;
     s32 command;
@@ -473,6 +487,7 @@ void AudioLayer_UpdateScript(AudioLayerUpdatePrefix *layer) {
 extern void func_8001A994(void *);
 typedef struct { u8 unknown[72]; AudioLayerPreparePrefix *previous_layer; } AudioNotePreviousPrefix;
 struct AudioLayerPreparePrefix { AudioLayerUpdateWordFlags flags; u8 unknown04[44]; u8 portamento; u8 unknown31[11]; AudioNotePreviousPrefix *note; };
+// Same code as Majora's Mask AudioScript_SeqLayerProcessScriptStep1.
 void AudioLayer_PrepareNote(AudioLayerPreparePrefix *layer) {
     typedef struct { u8 high:7; u8 bit0:1; } LayerLowFlags;
     s32 mode;
@@ -701,6 +716,7 @@ extern L340Tuned *func_8001A2CC(void *, s32);
 #define CTX_TEMPO_EXT (gAudioContext.maxTempoMultiplicative)
 #define CTX_UPF (gAudioContext.updatesPerFrame)
 #define CTX_2C04 (gAudioContext.unk_2C04)
+// Same code as Majora's Mask AudioScript_SeqLayerProcessScriptStep4 (note setup for a sequence layer).
 s32 func_8001D340(L340Layer *layer, s32 cmd) {
     s32 sameTunedSample = 1;
     s32 instOrWave;
@@ -1024,6 +1040,8 @@ s32 func_8001DA54(SequenceLayer *layer, s32 cmd) {
     return cmd;
 }
 
+// Close to Majora's Mask AudioScript_SetChannelPriorities, with Stadium 2's clamps: a note priority below 2 becomes
+// 2, and a zero second priority makes the note priority 1.
 void func_8001DE58(u8 *arg0, u8 arg1) {
     s32 value;
     s32 low;
@@ -1045,6 +1063,7 @@ void func_8001DE58(u8 *arg0, u8 arg1) {
     }
 }
 
+// Same code as Majora's Mask AudioScript_GetInstrument.
 u8 AudioChannel_ResolveInstrument(u8 *channel, u8 program, u8 **out_instrument, u8 *adsr) {
     u8 *instrument;
     instrument = (u8 *)func_8001A308(((SequenceChannel *)channel)->fontId, program);
@@ -1074,6 +1093,7 @@ done:
     return;
 }
 
+// Same code as Majora's Mask AudioScript_SequenceChannelSetVolume.
 void func_8001DFD0(void *arg0, u8 arg1) {
     s32 value = arg1;
     ((SequenceChannel *)arg0)->volume = (f32)value / 127.0f;
@@ -2056,6 +2076,8 @@ void func_8001ED64(SequencePlayer *seq_player) {
     }
 }
 
+// Same code as Majora's Mask AudioScript_ProcessSequences, with the sound effect player (sfxSeqPlayer) stepped after
+// the five sequence players.
 void Audio_UpdateSequencesAndNotes(s32 update_index) {
     u32 i;
     u8 *sequence;
@@ -2073,6 +2095,7 @@ void Audio_UpdateSequencesAndNotes(s32 update_index) {
 }
 
 extern void func_8001B8D0(void *);
+// Same code as Majora's Mask AudioScript_SkipForwardSequence.
 void func_8001F7A0(void *arg0) {
     s32 temp_t8;
 
@@ -2085,6 +2108,7 @@ void func_8001F7A0(void *arg0) {
     }
 }
 
+// Same code as Majora's Mask AudioScript_ResetSequencePlayer, without the external-pool and pan fields.
 void func_8001F7F0(void *arg0) {
     SequencePlayer *player;
     s32 var_s0;
@@ -2147,6 +2171,7 @@ void AudioSequence_AllocateChannels(s32 player_index) {
 
 extern void func_8001A9E4(void *);
 extern AudioChannelPrefix D_80121DDC;
+// Same code as Majora's Mask AudioScript_InitSequencePlayer.
 void func_8001F9B0(void *arg0) {
     SequencePlayer *player = (SequencePlayer *)arg0;
     s32 i;

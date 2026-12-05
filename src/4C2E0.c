@@ -150,6 +150,8 @@ u8 *func_8004BA70(s32 arg0) {
     return result;
 }
 
+// The icon pose table (func_8004BA70) is ROM data: 12-byte big-endian rows of
+// s16 scale (percent), s16 unk_02, u32 packed 10-bit rotation, u8 frame.
 f32 func_8004BAE8(s32 arg0, s32 arg1) {
     f32 result = 1.0f;
     s32 value = func_8004B754(arg1);

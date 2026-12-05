@@ -118,6 +118,7 @@ void func_800102BC(s32 arg0) {
 }
 
 extern void func_8001CA3C(s32);
+// Same code as Majora's Mask AudioHeap_DiscardSequence.
 void func_80010334(s32 arg0)
 {
   s32 index;
@@ -144,6 +145,7 @@ s32 func_800103C8(s32 arg0) { func_80019580(arg0); arg0 += 0x20000000; return ar
 #endif
 
 s32 func_80010510();
+// Same code as Majora's Mask AudioHeap_AllocZeroedAttemptExternal.
 s32 func_800103F0(void *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -157,6 +159,7 @@ s32 func_800103F0(void *arg0, s32 arg1) {
     return var_v1;
 }
 s32 GbApu_Alloc();
+// Same code as Majora's Mask AudioHeap_AllocAttemptExternal.
 s32 func_80010448(void *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -171,6 +174,7 @@ s32 func_80010448(void *arg0, s32 arg1) {
 }
 s32 GbApu_Alloc();
 s32 func_80010510();
+// Same code as Majora's Mask AudioHeap_AllocDmaMemory.
 s32 func_800104A0(void *arg0, s32 arg1) {
 #ifndef CC_CHECK
     s32 func_800103C8();
@@ -182,6 +186,7 @@ s32 func_800104A0(void *arg0, s32 arg1) {
     return result;
 }
 
+// Same code as Majora's Mask AudioHeap_AllocDmaMemoryZeroed.
 s32 func_800104D8(void *arg0, s32 arg1) {
 #ifndef CC_CHECK
     s32 func_800103C8();
@@ -193,6 +198,7 @@ s32 func_800104D8(void *arg0, s32 arg1) {
     return result;
 }
 
+// Same code as Majora's Mask AudioHeap_AllocZeroed.
 s32 func_80010510(u8 *arg0, s32 arg1) {
     s32 temp_v0;
     u8 *var_v1;
@@ -209,6 +215,7 @@ s32 func_80010510(u8 *arg0, s32 arg1) {
     return temp_v0;
 }
 
+// Same code as Majora's Mask AudioHeap_TestAlloc: allocates, then gives the space back.
 s32 func_8001056C(T_1056C_A *arg0, s32 arg1) {
     s32 saved;
     s32 result;
@@ -229,6 +236,7 @@ struct S1_unk_func_81206FA0 {
     s32 unk_08;
     s32 unk_0C;
 };
+// Same code as Majora's Mask AudioHeap_Alloc (16-byte aligned bump allocation).
 s32 GbApu_Alloc(S1_unk_func_81206FA0* arg0, s32 arg1) {
   s32 temp_a2;
   u32 temp_v0;
@@ -244,6 +252,7 @@ s32 GbApu_Alloc(S1_unk_func_81206FA0* arg0, s32 arg1) {
   return temp_a2;
 }
 
+// Same code as Majora's Mask AudioHeap_InitPool.
 void GbApu_InitAllocator(u8 *arg0, s32 arg1, s32 arg2) {
     s32 aligned = (arg1 + 0xF) & ~0xF;
     ((AudioAllocPoolT *)arg0)->startAddr = (u8 *)aligned;
@@ -252,8 +261,10 @@ void GbApu_InitAllocator(u8 *arg0, s32 arg1, s32 arg2) {
     ((AudioAllocPoolT *)arg0)->numEntries = 0;
 }
 
+// Same code as Majora's Mask AudioHeap_InitPersistentCache.
 void func_80010638(u8 *arg0) { ((AudioPersistentCacheT *)arg0)->pool.numEntries = 0; ((AudioPersistentCacheT *)arg0)->numEntries = 0; ((AudioPersistentCacheT *)arg0)->pool.curAddr = ((AudioPersistentCacheT *)arg0)->pool.startAddr; }
 
+// Same code as Majora's Mask AudioHeap_InitTemporaryCache.
 void func_8001064C(void *arg0)
 {
   AudioTemporaryCacheT *p = (AudioTemporaryCacheT *)arg0;
@@ -268,9 +279,11 @@ void func_8001064C(void *arg0)
   p->entries[0].addr = value;
 }
 
+// Same code as Majora's Mask AudioHeap_ResetPool.
 void func_8001067C(u8 *arg0) { ((AudioAllocPoolT *)arg0)->numEntries = 0; ((AudioAllocPoolT *)arg0)->curAddr = ((AudioAllocPoolT *)arg0)->startAddr; }
 
 extern void func_80012EAC(s32 arg0);
+// Same code as Majora's Mask AudioHeap_PopPersistentCache.
 void func_8001068C(s32 arg0)
 {
     AudioPersistentCacheT *state;
@@ -312,6 +325,7 @@ void func_8001068C(s32 arg0)
 
 extern u8 D_8011EBE0;
 
+// Same code as Majora's Mask AudioHeap_InitMainPool.
 void func_800107CC(s32 arg0) {
     GbApu_InitAllocator(&D_8011EBE0, D_8011F2F0, arg0);
     GbApu_InitAllocator(&D_8011EBC0, (s32)gAudioContext.unk_3460 + arg0, gAudioContext.unk_3464 - arg0);
@@ -321,18 +335,21 @@ void func_800107CC(s32 arg0) {
 extern S1_unk_func_81206FA0 D_8011EC20;
 u8 *func_80012630();
 u8 *func_80012BC4(u32);
+// Same code as Majora's Mask AudioHeap_InitSessionPool.
 void func_8001082C(void *arg0) {
     gAudioContext.unk_2D34 = gAudioContext.unk_2D30;
     GbApu_InitAllocator(&D_8011EBF0, GbApu_Alloc(&D_8011EBC0, ((AudioSessionPoolSplit *)arg0)->wantSeq), ((AudioSessionPoolSplit *)arg0)->wantSeq);
     GbApu_InitAllocator((u8 *)&D_8011EC20, GbApu_Alloc(&D_8011EBC0, ((AudioSessionPoolSplit *)arg0)->wantCustom), ((AudioSessionPoolSplit *)arg0)->wantCustom);
 }
 
+// Same code as Majora's Mask AudioHeap_InitCachePool.
 void func_800108B0(void *arg0) {
     gAudioContext.unk_2D94 = gAudioContext.unk_2D90;
     GbApu_InitAllocator(&D_8011EC30, GbApu_Alloc(&D_8011EC20, ((AudioCachePoolSplit *)arg0)->persistentCommonPoolSize), ((AudioCachePoolSplit *)arg0)->persistentCommonPoolSize);
     GbApu_InitAllocator(&D_8011EC40, GbApu_Alloc(&D_8011EC20, ((AudioCachePoolSplit *)arg0)->temporaryCommonPoolSize), ((AudioCachePoolSplit *)arg0)->temporaryCommonPoolSize);
 }
 
+// Same code as Majora's Mask AudioHeap_InitPersistentPoolsAndCaches.
 void func_80010934(void *arg0) {
     gAudioContext.unk_2DA4 = gAudioContext.unk_2DA0;
     GbApu_InitAllocator(&D_8011EC54, GbApu_Alloc(&D_8011EC30, ((AudioCommonPoolSplit *)arg0)->seqCacheSize), ((AudioCommonPoolSplit *)arg0)->seqCacheSize);
@@ -343,6 +360,7 @@ void func_80010934(void *arg0) {
     func_80010638(&D_8011EE70);
 }
 
+// Same code as Majora's Mask AudioHeap_InitTemporaryPoolsAndCaches.
 void func_800109F8(void *arg0) {
     gAudioContext.unk_2DB4 = gAudioContext.unk_2DB0;
     GbApu_InitAllocator(&D_8011ED28, GbApu_Alloc(&D_8011EC40, ((AudioCommonPoolSplit *)arg0)->seqCacheSize), ((AudioCommonPoolSplit *)arg0)->seqCacheSize);
@@ -642,6 +660,7 @@ void *func_80010ABC(s32 tableType, s32 size, s32 cache, s32 id) {
 s32 func_800112A8();
 s32 func_8001244C();
 void func_8001291C();
+// Same code as Majora's Mask AudioHeap_SearchCaches (cache 3: the permanent cache only).
 s32 func_80011250(s32 arg0, s32 arg1, s32 arg2) {
     s32 result = func_8001244C(arg0, arg2);
     if (result != 0) {
@@ -653,6 +672,7 @@ s32 func_80011250(s32 arg0, s32 arg1, s32 arg2) {
     return func_800112A8(arg0, arg1, arg2);
 }
 
+// Same code as Majora's Mask AudioHeap_SearchRegularCaches.
 s32 func_800112A8(s32 arg0, s32 arg1, s32 arg2)
 {
     AudioTemporaryCacheT *temp;
@@ -711,10 +731,12 @@ void func_800113B4(f32 p, f32 q, u16 *out) {
     }
 }
 
+// Same code as Majora's Mask AudioHeap_ClearFilter.
 void func_80011788(void *arg0) { s32 var_v0 = 0; unk_func_80011788 *var_v1 = (unk_func_80011788 *)arg0; do { var_v0 += 4; var_v1->unk_02 = 0; var_v1->unk_04 = 0; var_v1->unk_06 = 0; var_v1++; (var_v1 - 1)->unk_00 = 0; } while (var_v0 != 8); }
 
 void func_800117B8(s16 *arg0, s32 arg1) { s32 i; for (i = 0; i < 8; i += 4) { arg0[i] = ((s16 *)D_8008D660)[arg1 * 8 + i]; arg0[i + 1] = ((s16 *)D_8008D660)[arg1 * 8 + i + 1]; arg0[i + 2] = ((s16 *)D_8008D660)[arg1 * 8 + i + 2]; arg0[i + 3] = ((s16 *)D_8008D660)[arg1 * 8 + i + 3]; } }
 
+// Same code as Majora's Mask AudioHeap_LoadHighPassFilter (D_8008D760, big-endian like D_8008D660).
 void func_8001180C(s16 *arg0, s32 arg1) { s32 i; s32 offset; offset = (arg1 - 1) * 8; i = 0; if (8 > 0) { do { arg0[i] = ((s16 *)D_8008D760)[offset + i]; arg0[i + 1] = ((s16 *)D_8008D760)[offset + i + 1]; arg0[i + 2] = ((s16 *)D_8008D760)[offset + i + 2]; arg0[i + 3] = ((s16 *)D_8008D760)[offset + i + 3]; i += 4; } while (i < 8); } }
 
 // Same code as Majora's Mask AudioHeap_LoadFilter (src/audio/lib/heap.c).
@@ -767,8 +789,10 @@ void func_80011864(s16 *filter, s32 lowPassCutoff, s32 highPassCutoff) {
     }
 }
 
+// Same code as Majora's Mask AudioHeap_UpdateReverb (empty).
 void func_80011A40(u8 *arg0) {}
 
+// Same code as Majora's Mask AudioHeap_UpdateReverbs.
 void func_80011A48(void) {
     s32 mode;
     s32 i;
@@ -785,6 +809,7 @@ void func_80011A48(void) {
     }
 }
 
+// Same code as Majora's Mask AudioHeap_ClearAiBuffers (0x540 samples per buffer).
 void func_80011B0C(void)
 {
     s32 index;
@@ -1036,6 +1061,7 @@ void func_80011E7C(void) {
 }
 
 
+// Same code as Majora's Mask AudioHeap_SearchPermanentCache.
 s32 func_8001244C(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < D_8011EF8C; i++) {
@@ -1047,6 +1073,7 @@ s32 func_8001244C(s32 arg0, s32 arg1) {
 }
 
 extern S1_unk_func_81206FA0 D_8011EF80;
+// Same code as Majora's Mask AudioHeap_AllocPermanent.
 s32 func_800124A4(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 locals[2];
@@ -1064,6 +1091,7 @@ s32 func_800124A4(s32 arg0, s32 arg1, s32 arg2)
   gAudioContext.unk_3100[locals[0]].size = arg2;
 }
 
+// Same code as Majora's Mask AudioHeap_AllocSampleCache.
 s32 func_80012528(s32 arg0, s32 arg1, s32 arg2, s8 arg3, s32 arg4) {
     SampleCacheEntry *result;
     if (arg4 == 0) {
@@ -1286,6 +1314,7 @@ void func_80012A90(u8 *entry) {
     }
 }
 
+// Same code as Majora's Mask AudioHeap_UnapplySampleCache.
 void func_80012B80(u8 *arg0, u8 *arg1) {
     if (arg1 != 0) {
         if ((s32)((unk_func_80012B80 *)arg1)->unk_04 == (s32)((SampleCacheEntry *)arg0)->allocatedAddr) {
@@ -1295,6 +1324,7 @@ void func_80012B80(u8 *arg0, u8 *arg1) {
     }
 }
 
+// Same code as Majora's Mask AudioHeap_AllocPersistentSampleCacheEntry (one entry).
 u8 *func_80012BC4(u32 size) {
     u8 *addr;
     SampleCacheEntry *entry;
@@ -1316,6 +1346,7 @@ u8 *func_80012BC4(u32 size) {
     return (u8 *)entry;
 }
 
+// Same code as Majora's Mask AudioHeap_DiscardSampleCacheForFont.
 void func_80012C64(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 value = arg0[2];
     if ((arg1 == value) || (arg2 == value) || (value == 0)) {
@@ -1379,6 +1410,7 @@ void func_80012DF0(AudioStorageChange *change, AudioSampleHeader *sample) {
 
 void func_80012F08(s32 apply, s32 sampleBankId);void func_80012EAC(s32 arg0){D_800D12F0=0;func_80012F08(0,arg0);}
 
+// Same code as Majora's Mask AudioHeap_ApplySampleBankCache.
 void func_80012ED8(s32 arg0){D_800D12F0=1;func_80012F08(1,arg0);}
 
 // Audio table: 0x10-byte header, then 0x10-byte entries (ROM address, size, medium).

@@ -14,6 +14,7 @@ extern void func_8001068C(s32 arg0);
 extern void func_80013210(); // no prototype here: the prototyped call compiles differently
 extern s32 func_8001480C(); // K&R definition in 14640.c
 extern u32 osSetIntMask(u32);
+// Majora's Mask counterpart: AudioThread_Update.
 s32 func_80017AC0(void) {
     u32 sp1C;
     s32 temp_v0;
@@ -33,6 +34,9 @@ extern void *D_8008FA80;
 extern u64 D_800871D0[];
 extern s32 func_80011B78(void);
 extern s32 func_8000CDB8(s32, s32 *, s16 *, s32);
+// Close to Majora's Mask AudioThread_UpdateImpl; Stadium 2 counts frame DMAs as unsigned, runs the GB channel slots
+// (func_8000C6D8) after the script loads and gives the task a DRAM stack (D_8008FC90). Returns the RSP task to run
+// this frame, or NULL; the task waiting for the last update of a multi-update frame is kept in D_8008FA80.
 s32 func_80017B00(void) {
     u32 samplesRemainingInAi;
     s32 abiCmdCnt;
@@ -197,6 +201,7 @@ s32 func_80017B00(void) {
 extern void func_8001F7A0(u8 *);
 extern void func_8001CA14(u8 *);
 extern s32 ResourceCatalog_SetEntry(s32, s32, s32, s32);
+// Majora's Mask counterpart: AudioThread_ProcessGlobalCmd.
 void func_80018078(AudioCmd *cmd) {
     s32 i;
     u8 *note;
@@ -350,11 +355,14 @@ void func_80018078(AudioCmd *cmd) {
     }
 }
 
+// Majora's Mask counterpart: AudioThread_SetFadeOutTimer.
 void func_800185A8(s32 arg0, s32 arg1) { SequencePlayerHead *ptr = (SequencePlayerHead *)D_80121EDC[arg0]; if (arg1 == 0) arg1 = 1; ptr->unk_01 = 2; ptr->unk_12 = arg1; ptr->unk_20 = -(ptr->unk_1C / (f32)arg1); }
 
+// Majora's Mask counterpart: AudioThread_SetFadeInTimer.
 void func_800185E8(s32 arg0, s32 arg1) { if (arg1 != 0) { SequencePlayerHead *ptr = (SequencePlayerHead *)D_80121EDC[arg0]; ptr->unk_01 = 1; ptr->unk_14 = arg1; ptr->unk_12 = arg1; ptr->unk_1C = 0.0f; ptr->unk_20 = 0.0f; } }
 
 
+// Majora's Mask counterpart: AudioThread_InitMesgQueuesInternal.
 void func_80018620(void) {
     gAudioContext.cmdWrPos = 0;
     gAudioContext.cmdRdPos = 0;
@@ -387,10 +395,12 @@ void func_80018704(s32 arg0, f32 arg1) {
     func_800186B8(arg0, &arg1);
 }
 
+// Majora's Mask counterpart: AudioThread_QueueCmdS32.
 void func_80018728(s32 arg0, s32 arg1) {
     func_800186B8(arg0, &arg1);
 }
 
+// Majora's Mask counterpart: AudioThread_QueueCmdS8.
 void func_8001874C(s32 arg0, s8 arg1) {
     s32 value;
 
@@ -398,6 +408,7 @@ void func_8001874C(s32 arg0, s8 arg1) {
     func_800186B8(arg0, &value);
 }
 
+// Majora's Mask counterpart: AudioThread_QueueCmdU16.
 void func_8001877C(s32 arg0, s16 arg1) {
     s32 value;
 
@@ -423,6 +434,7 @@ s32 func_800187AC(void) {
     return ret;
 }
 
+// Majora's Mask counterpart: AudioThread_ResetCmdQueue.
 void func_80018810(void) {
     gAudioContext.cmdRdPos = gAudioContext.cmdWrPos;
     gAudioContext.cmdQueueFinished = 0;
@@ -502,6 +514,7 @@ void func_8001895C(u32 msg) {
     }
 }
 
+// Majora's Mask counterpart: AudioThread_GetExternalLoadQueueMsg.
 u32 func_80018A10(s32 *arg0) {
     void *sp1C;
 
@@ -517,11 +530,14 @@ void func_80018A74(void) {
     func_8001480C();
 }
 
+// Majora's Mask counterpart: AudioThread_GetSampleBankIdsOfFont.
 void func_80018A94(s32 arg0, s32 *arg1, s32 *arg2) { *arg1 = gAudioContext.soundFonts[arg0].sampleBankId1; *arg2 = gAudioContext.soundFonts[arg0].sampleBankId2; }
 
+// Majora's Mask counterpart: func_80193C5C: 1 once the audio heap reset for the current spec finished, -1 for another spec, 0 while pending
 s32 func_80018ACC(void) { struct { s32 msg; s32 spare; } local; if (osRecvMesg(D_801221B4, (OSMesg *)&local.msg, 0) == -1) return 0; if (local.msg != D_8011F2E5) return -1; return 1; }
 
 
+// Majora's Mask counterpart: AudioThread_WaitForAudioResetQueueP.
 void func_80018B24() {
     s32 status;
     OSMesg msg;
@@ -567,6 +583,7 @@ void func_80018C14(void) {
     }
 }
 
+// Majora's Mask counterpart: AudioThread_GetChannelIO.
 s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
 {
   SequencePlayerHead *temp_v1;
@@ -584,6 +601,7 @@ extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) { return ((Sequenc
 
 extern s32 D_8011EBD0;
 extern void GbApu_InitAllocator(s32 *, s32, s32);
+// Majora's Mask counterpart: AudioThread_InitExternalPool.
 void func_80018CC0(s32 arg0, s32 arg1) {
     GbApu_InitAllocator(&D_8011EBD0, arg0, arg1);
 }
@@ -807,20 +825,24 @@ void func_80018ED4(u8 *channel, AudioCmd *cmd) {
     }
 }
 
+// Majora's Mask counterpart: AudioThread_Noop1Cmd (Stadium 2 uses op 0xFA to feed the sound effect channel's inputs)
 void func_8001911C(s32 arg0, s32 arg1, s32 arg2) {
     func_80018728(((arg0 & 0xFF) << 0x10) | 0xFA000000 | ((arg1 & 0xFF) << 8) | (arg2 & 0xFF), 1);
 }
 
+// Majora's Mask counterpart: AudioThread_Noop1CmdZeroed.
 void func_80019164(void) {
     func_80018728(0xFA000000, 0);
 }
 
+// Majora's Mask counterpart: AudioThread_Noop2Cmd (Stadium 2: op 0xFD, the sound effect channel's pitch)
 void func_80019188(s32 arg0, s32 arg1) {
     func_80018728((arg1 & 0xFF) | 0xFD000000, arg0);
 }
 
 extern OSMesgQueue *D_801221B8; void func_800191BC(void) { osRecvMesg(D_801221B8, NULL, 0); osRecvMesg(D_801221B8, NULL, 1); }
 
+// Majora's Mask counterpart: AudioThread_GetSamplePosFromStart.
 s32 func_800191FC(s32 arg0, s32 arg1, s32 arg2) {
     s32 locals[4];
     if (func_8001926C(arg0, arg1, arg2, &locals[2], &locals[1]) == 0) {
@@ -829,6 +851,7 @@ s32 func_800191FC(s32 arg0, s32 arg1, s32 arg2) {
     return locals[1];
 }
 
+// Majora's Mask counterpart: AudioThread_GetSamplePosUntilEnd.
 s32 func_80019230(s32 arg0, s32 arg1, s32 arg2) {
     s32 locals[4];
     if (func_8001926C(arg0, arg1, arg2, &locals[2], &locals[1]) == 0) {
@@ -967,6 +990,7 @@ u32 func_800194A0(void) {
 }
 
 
+// Majora's Mask counterpart: AudioThread_InitMesgQueues.
 void func_8001951C(void) {
     func_80018620();
 }

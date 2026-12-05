@@ -4,6 +4,8 @@
 #include "audio_context.h"
 
 
+// Same code as Majora's Mask AudioPlayback_InitSampleState, but Stadium 2 takes the note and its attributes (there
+// is no separate sample state list here), has no comb filter and always takes the given gain.
 void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
     typedef struct {
         u8 high:2;
@@ -158,6 +160,7 @@ void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
     sub->output_index = info->output_index;
 }
 
+// Same code as Majora's Mask AudioPlayback_SetFreqScale.
 void AudioNote_SetResamplingRate(u8 *note, f32 rate) {
     typedef struct { u8 header; u8 high:6; u8 two_parts:1; u8 low:1; } RateSubFlags;
     f32 result;
@@ -175,6 +178,7 @@ void AudioNote_SetResamplingRate(u8 *note, f32 rate) {
     ((unk_func_80019DE4_note *)note)->unk_D0.s.unk_0C = (s32)(result * 32768.0f);
 }
 extern Copy32_1A360 D_8008F1E4;
+// Same code as Majora's Mask AudioPlayback_NoteInit.
 void func_80019CC0(void *arg0) {
     unk_func_80019DE4_layer *obj = ((unk_func_80019DE4_note *)arg0)->unk_44;
     if (obj->unk_28 == 0) {
@@ -192,6 +196,7 @@ void func_80019CC0(void *arg0) {
     ((unk_func_80019DE4_note *)arg0)->unk_D0.raw = D_8008F1E4;
 }
 
+// Same code as Majora's Mask AudioPlayback_NoteDisable.
 void func_80019D80(u8 *arg0) {
     if (((u32)(((unk_func_80019DE4_note *)arg0)->unk_D0.word0 << 1) >> 31) == 1) {
         ((unk_func_80019DE4_note *)arg0)->unk_D0.s.unk_00 &= 0xFFBF;
@@ -229,6 +234,8 @@ void func_80019D80(u8 *arg0) {
 // ADSR state 0x30).
 extern void func_8001C794(u8 *);
 extern void func_8001CB1C(void *, void *);
+// Close to Majora's Mask AudioPlayback_ProcessNotes. Stadium 2 has no separate sample state list
+// (AudioNote_UpdateSynthesisParameters takes the note), no comb filter, and always takes the channel's gain.
 void func_80019DE4(void) {
     s32 pad;
     s32 playbackStatus;
@@ -386,6 +393,7 @@ void func_80019DE4(void) {
 }
 
 
+// Same code as Majora's Mask AudioPlayback_GetInstrumentTunedSample.
 void *func_8001A2CC(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     void *result;
@@ -401,6 +409,7 @@ void *func_8001A2CC(void *arg0, s32 arg1) {
 }
 
 extern s32 func_80014190();
+// Same code as Majora's Mask AudioPlayback_GetInstrumentInner.
 s32 func_8001A308(s32 arg0, s32 arg1) {
     s32 result;
     unk_func_8001A308_font *entry;
@@ -422,6 +431,7 @@ s32 func_8001A308(s32 arg0, s32 arg1) {
     return result;
 }
 
+// Same code as Majora's Mask AudioPlayback_GetDrum.
 s32 func_8001A3DC(s32 arg0, s32 arg1) {
     s32 result;
     unk_func_8001A308_font *entry;
@@ -444,6 +454,7 @@ s32 func_8001A3DC(s32 arg0, s32 arg1) {
     return result;
 }
 
+// Same code as Majora's Mask AudioPlayback_GetSoundEffect.
 s32 *func_8001A4C0(s32 arg0, s32 arg1) {
     s32 *result;
     unk_func_8001A308_font *entry;
@@ -468,6 +479,7 @@ s32 *func_8001A4C0(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_80014190(s32);
+// Same code as Majora's Mask AudioPlayback_SetFontInstrument (thread commands 0xE0-0xE2).
 s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value) {
     typedef struct {
         u32 word0, word1;
@@ -502,6 +514,8 @@ s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value) {
     return 0;
 }
 
+// Same code as Majora's Mask AudioPlayback_SeqLayerDecayRelease without the comb filter. target: 6 = decay
+// (ADSR_STATUS_DECAY), 7 = release.
 void AudioLayer_DecayRelease(void *request, s32 reason) {
     unk_func_80019DE4_note *voice;
     unk_func_80019DE4_attrs *state;
@@ -796,6 +810,8 @@ void func_8001AFAC(void *arg0, s32 arg1) {
     ((unk_func_80019DE4_note *)arg0)->unk_48 = (unk_func_80019DE4_layer *)arg1;
 }
 
+// AudioPlayback_NoteReleaseAndTakeOwnership's second half (MM inlines it as AudioPlayback_NoteReleaseAndTakeOwnership
+// for a note already decaying)
 void AudioVoice_SetPendingRequest(void *voice, void *request) {
     ((unk_func_80019DE4_note *)voice)->unk_48 = (unk_func_80019DE4_layer *)request;
     ((unk_func_80019DE4_note *)voice)->unk_30 = ((unk_func_80019DE4_layer *)request)->unk_60->unk_05;
@@ -858,6 +874,7 @@ void *func_8001B0B0(void *arg0, void *arg1) {
 }
 /* mkdraft:func_8001B0B0 end */
 
+// Stadium 2: takes a note from the active list only
 void *func_8001B1A8(void *arg0, void *arg1) {
     unk_func_80019DE4_note *result = func_8001ADE0((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_30,
         ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05);
@@ -870,6 +887,7 @@ void *func_8001B1A8(void *arg0, void *arg1) {
     return result;
 }
 
+// Same code as Majora's Mask AudioPlayback_AllocNote (note allocation policies 1, 2, 4, 8).
 void *AudioVoice_AcquireForRequest(u8 *request) {
     unk_func_80019DE4_note *voice;
     if ((((unk_func_80019DE4_layer *)request)->unk_60->unk_02 & 1) && (voice = ((unk_func_80019DE4_layer *)request)->unk_3C) != NULL &&

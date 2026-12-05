@@ -179,6 +179,7 @@ void func_8000C280(s32 num_samples, s32 update_index, s32 reverb_index)
 
 // GB APU channel slots, initialized by func_8000C614 and serviced by func_8000C6D8.
 extern GbApuChannelSlot D_800D1220[7];
+// Allocates the stream channels (the audio spec's low three bits of unk_07 give their count, at most 7).
 void func_8000C614(s32 arg0)
 {
     s32 i;
@@ -206,6 +207,7 @@ void func_8000C614(s32 arg0)
 
 extern void func_8001FD50(u8 *);
 
+// Refills the active stream channels' decoded rings, once per audio frame.
 void func_8000C6D8(void) {
     GbApuChannelSlot *slot;
     unk_func_8000C6D8 *apu;
@@ -245,6 +247,7 @@ void func_8000C800(s32 arg0, s32 arg1, s32 arg2, OSMesgQueue *arg3)
 /* mkdraft:func_8000C85C begin */
 
 
+// Returns the next count samples of the stream playing for note noteIndex (flags 1 starts it), or NULL.
 s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 len;
     s32 progress;
@@ -339,6 +342,7 @@ s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 /* mkdraft:func_8000C85C end */
 
+// Majora's Mask counterpart: AudioSynth_SyncSampleStates: copies each note's sample state into this update's list.
 void func_8000CCF0(s32 arg0)
 {
     s32 i;
@@ -427,6 +431,7 @@ Acmd *func_8000CDB8(Acmd *abi_cmd_start, s32 *num_abi_cmds, s16 *ai_buf_start, s
     return cur_cmd;
 }
 
+// Majora's Mask counterpart: AudioSynth_DisableSampleStates: a finished note stops in the later updates of this frame too.
 void func_8000CFB4(s32 arg0, s32 arg1)
 {
     struct LocalEntry {
@@ -448,6 +453,7 @@ void func_8000CFB4(s32 arg0, s32 arg1)
     }
 }
 
+// Majora's Mask counterpart: AudioSynth_LoadMixedReverbSamples.
 s32 func_8000D024(s32 arg0, u8 *arg1, s16 arg2)
 {
     ReverbBufferEntry *entry;
@@ -460,6 +466,7 @@ s32 func_8000D024(s32 arg0, u8 *arg1, s16 arg2)
     return arg0;
 }
 
+// Majora's Mask counterpart: AudioSynth_SaveMixedReverbSamples.
 s32 func_8000D0CC(s32 arg0, u8 *arg1, s16 arg2)
 {
     ReverbBufferEntry *entry;
@@ -619,6 +626,7 @@ Acmd *func_8000D7B8(Acmd *cmd, SynthesisReverb *reverb, s32 update_index)
 }
 void func_8000D7B8_padding(void) {}
 
+// Majora's Mask counterpart: AudioSynth_ClearBuffer.
 void func_8000D880(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = ((u32)arg1 & 0x00FFFFFF) | 0x02000000; ((Acmd *)arg0)->words.w1 = arg2; }
 
 void func_8000D8A0(void) {}
@@ -629,6 +637,7 @@ void func_8000D8A0_padding4(void) {}
 void func_8000D8A0_padding5(void) {}
 void func_8000D8A0_padding6(void) {}
 
+// Majora's Mask counterpart: AudioSynth_SetBuffer.
 void func_8000D8D8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x08000000) | (arg2 & 0xFFFF));
@@ -639,6 +648,7 @@ void func_8000D8D8(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 void func_8000D90C(void) {}
 void func_8000D90C_padding(void) {}
 
+// Majora's Mask counterpart: AudioSynth_DMemMove.
 void func_8000D91C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   ((Acmd *)arg0)->words.w0 = (s32) ((arg1 & 0xFFFFFF) | 0x0A000000);
@@ -650,12 +660,14 @@ void func_8000D948_padding(void) {}
 void func_8000D948_padding2(void) {}
 void func_8000D948_padding3(void) {}
 
+// Majora's Mask counterpart: AudioSynth_InterL.
 void func_8000D968(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   ((Acmd *)arg0)->words.w0 = (arg3 & 0xFFFF) | 0x11000000;
   ((Acmd *)arg0)->words.w1 = (s32) (((arg1 << 8) << 8) | (arg2 & 0xFFFF));
 }
 
+// Majora's Mask counterpart: AudioSynth_EnvSetup1.
 void func_8000D98C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   ((Acmd *)arg0)->words.w0 = (s32) ((((arg1 & 0xFF) << 0x10) | 0x12000000) | (arg2 & 0xFFFF));
@@ -673,6 +685,7 @@ void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void func_8000D9F0(void) {
 }
 
+// Majora's Mask counterpart: AudioSynth_EnvSetup2.
 void func_8000D9F8(void *arg0, s32 arg1, s32 arg2)
 {
   Acmd *new_var;
@@ -685,13 +698,16 @@ void func_8000DA14(void) {}
 void func_8000DA14_padding(void) {}
 void func_8000DA14_padding2(void) {}
 
+// Majora's Mask counterpart: AudioSynth_S8Dec.
 void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x17000000 | (((u32)arg1 & 0xFF) << 16); ((Acmd *)arg0)->words.w1 = arg2; }
 
+// Majora's Mask counterpart: AudioSynth_HiLoGain.
 void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0[0] = ((arg1 & 0xFF) << 16) | 0x0E000000 | (arg4 & 0xFFFF);
     arg0[1] = ((arg2 & 0xFFFF) << 16) | (arg3 & 0xFFFF);
 }
 
+// Majora's Mask counterpart: AudioSynth_UnkCmd19; Stadium 2's version writes no opcode, so the microcode treats it as a no-op
 void func_8000DA7C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   Acmd *p = arg0;
@@ -708,10 +724,13 @@ void func_8000DAA8_padding5(void) {}
 void func_8000DAA8_padding6(void) {}
 void func_8000DAA8_padding7(void) {}
 
+// Majora's Mask counterpart: AudioSynth_LoadFilterBuffer.
 void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) { ((Acmd *)arg0)->words.w0 = 0x07000000 | (((u32)arg1 & 0xFF) << 16) | ((u32)arg2 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg3; }
 
+// Majora's Mask counterpart: AudioSynth_LoadFilterSize.
 void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2) { ((Acmd *)arg0)->words.w0 = 0x07020000 | ((u32)arg1 & 0xFFFF); ((Acmd *)arg0)->words.w1 = arg2; }
 
+// Majora's Mask counterpart: AudioSynth_LoadReverbSamples (without downsampling)
 s32 func_8000DB24(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     ReverbBufferEntry *entry;
@@ -724,6 +743,7 @@ s32 func_8000DB24(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
     return arg0;
 }
 
+// Majora's Mask counterpart: AudioSynth_LoadSubReverbSamples.
 s32 func_8000DBD0(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     ReverbBufferEntry *entry;
@@ -788,6 +808,7 @@ Acmd *func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisRever
 void func_8000DEA0(void) {
 }
 
+// Majora's Mask counterpart: AudioSynth_LoadSubReverbSamplesWithoutDownsample.
 s32 func_8000DEA8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     if (arg2[4] == 1) {
@@ -796,6 +817,7 @@ s32 func_8000DEA8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
     return arg0;
 }
 
+// Majora's Mask counterpart: AudioSynth_LoadReverbSamples.
 s32 func_8000DEE8(s32 arg0, s32 arg1, u8 *arg2, s16 arg3)
 {
     if (arg2[4] == 1) {
@@ -858,6 +880,7 @@ Acmd *func_8000DF5C(Acmd *cmd, SynthesisReverb *reverb, s16 update_index)
     return cmd;
 }
 
+// Majora's Mask counterpart: AudioSynth_SaveSubReverbSamples.
 s32 func_8000E13C(s32 arg0, u8 *arg1, s16 arg2)
 {
     ReverbBufferEntry *entry;

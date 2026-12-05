@@ -78,6 +78,8 @@ extern s32 func_80064728();
 extern s32 func_8004BA34(s32);
 extern void func_8004B7E0(s32, void *);
 extern f32 func_8004B888(s32);
+// Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
+// the record) and marks it for rendering.
 s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 pad_frame[2];
     s32 sp24;
@@ -371,6 +373,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
 }
 
 typedef struct B4410Value B4410Value; typedef struct B4410Entry B4410Entry; typedef struct B4410State B4410State; struct B4410Value { u8 pad[8]; s32 value; }; struct B4410Entry { u8 pad[0x18]; B4410Value *value; u8 tail[8]; }; struct B4410State { u8 pad0[2]; s16 count; u8 pad4[8]; B4410Entry *entries; };
+// The pixels of icon arg1's image.
 s32 func_8004410C(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
 
 
@@ -391,6 +394,7 @@ extern s32 func_8004BB58(s32, s32);
 extern s32 func_8004BC6C(s32, s32);
 extern f32 func_8004BAE8(s32, s32);
 extern void func_8004BBA8(s32, s32, void *);
+// Poses icon arg1 from row arg3 of the pose table arg2 (func_8004BA70).
 s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
     u8 sp28[0xC];
