@@ -72,6 +72,7 @@ u8 *func_8AF0017C(s16 arg0) {
 
 /* mkdraft:func_8AF00240 begin */
 
+// The page slot with load serial arg0.
 u8 *func_8AF00240(s16 arg0) {
     s32 i;
     u8 *entry;
@@ -96,6 +97,7 @@ u8 *func_8AF00240(s16 arg0) {
 }
 /* mkdraft:func_8AF00240 end */
 
+// Pages 0x89 and 0x92 hide their 'pic0' node.
 void func_8AF00304(s16 arg0, s32 arg1)
 {
   void *temp_v0;
@@ -137,6 +139,7 @@ s32 func_8AF00360(s32 arg0)
   return packed | 0x234C0000;
 }
 
+// The page tree of layout id arg0, or NULL.
 s32 func_8AF003A8(s16 arg0) {
     struct { Lookup_8AF003A8 *entry; s32 unused; } local;
     s32 index;

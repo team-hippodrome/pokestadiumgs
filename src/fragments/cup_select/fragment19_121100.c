@@ -70,6 +70,7 @@ static f32 sTransitionTail_5EE0;
 
 static F19State5EE4 sState5EE4;
 
+// Starts the background wipe; arg0 != 0 runs it in reverse (cells fade out).
 void func_82300020(s32 arg0) {
     s16 *base;
     f32 value;
@@ -868,6 +869,8 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+// A cleared-level badge (see unk_func_82301B2C): shown when its bit is set, fading in with its cup's row; its
+// twinkle runs once the row has stopped.
 s32 func_82301B2C(s32 arg0, u8 *arg1) {
     s32 one;
     unk_func_82301B2C *sub;

@@ -113,6 +113,7 @@ void func_816003C8(u8 *arg0) {
     func_816003B0(arg0, 0, 0, 0, 0);
 }
 
+// Unlinks a node and clears it.
 void func_81600408(u8 *arg0) {
     void *temp_v0;
     void *temp_v0_2;
@@ -248,6 +249,7 @@ s32 func_8160072C(s16 *arg0) {
     return (u32)arg0[3] * (u32)arg0[2];
 }
 
+// The node of widget `id` in the current frame's list.
 void *func_81600744(void *arg0, s32 arg1) {
     void *result = NULL;
     void *node;
@@ -262,6 +264,7 @@ void *func_81600744(void *arg0, s32 arg1) {
     return result;
 }
 
+// The node of widget `id` in the previous frame's list.
 void *func_81600780(void *arg0, s32 arg1) {
     void *result = NULL;
     void *node;
@@ -276,12 +279,14 @@ void *func_81600780(void *arg0, s32 arg1) {
     return result;
 }
 
+// The first node added this frame (after the list's cursor).
 s32 func_816007BC(void *arg0) { u8 *base = *(u8 **)((u8 *)arg0 + 0x28); u8 *next = *(u8 **)(base + 8); s32 result; if (next != NULL) result = *(s32 *)(next + 0x14); else result = *(s32 *)base; return result; }
 
 void func_816007E0(void) {}
 void func_816007E0_padding(void) {}
 void func_816007E0_padding2(void) {}
 
+// The node of widget `id` among those added this frame.
 s32 func_816007F8(void *arg0, s32 arg1) {
     s32 result;
     s32 node;
@@ -300,6 +305,7 @@ s32 func_816007F8(void *arg0, s32 arg1) {
 }
 
 typedef struct B1648Node B1648Node; typedef struct B1648Holder B1648Holder; typedef struct B1648Root B1648Root; struct B1648Node { u8 pad0[8]; s32 key; u8 pad0C[4]; B1648Node *next; }; struct B1648Holder { u8 pad0[8]; B1648Node *head; }; struct B1648Root { u8 pad0[0x28]; B1648Holder *holder; };
+// The node of widget `id` among those kept from before this frame (from the cursor back).
 void *func_81600848(B1648Root *arg0, s32 arg1) { B1648Node *node = arg0->holder->head; while (node != NULL) { if (arg1 == node->key) return node; node = node->next; } return NULL; }
 
 
@@ -389,6 +395,7 @@ void func_816009C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 
+// Adds widget `id` with its rect to this frame's list.
 void func_81600A34(u8 *arg0, void *id, s32 arg2, s32 x, s32 y, s32 width, s32 height) {
     u8 *node;
 
@@ -422,6 +429,7 @@ void func_81600AF0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 /* mkdraft:func_81600B30 begin */
+// Ends a frame: works out which of this frame's widgets are visible, and drops the nodes kept from before.
 void func_81600B30(B1648Root *arg0) {
     B1648Node *node;
     B1648Node *cand;
@@ -513,6 +521,7 @@ void func_81600B30(B1648Root *arg0) {
 }
 /* mkdraft:func_81600B30 end */
 
+// Whether widget `id` was visible this frame (1 when it is not in the tree).
 s32 func_81600DA8(void *arg0, void *arg1) {
     void *temp_v0;
 

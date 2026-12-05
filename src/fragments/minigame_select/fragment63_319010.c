@@ -561,6 +561,7 @@ s32 func_87E17484(void *arg0) {
 }
 /* mkdraft:func_87E17484 end */
 
+// The die camera, from the scalars at die +0x1158 (unk_func_87F0C358).
 s32 func_87E176A0(s32 arg0, s32 arg1) {
     func_80038E14(arg1, (*(s32 *)((u8 *)D_87E1EC88 + 0x1158)), (*(s32 *)((u8 *)D_87E1EC88 + 0x115C)), (*(s32 *)((u8 *)D_87E1EC88 + 0x1160)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1164)), (*(f32 *)((u8 *)D_87E1EC88 + 0x1168)), (*(f32 *)((u8 *)D_87E1EC88 + 0x116C)), 0);
     return 1;
@@ -587,6 +588,7 @@ void func_87E176FC_padding(void) {}
 
 extern void func_87C037C0(void *, void *);
 extern void func_8002781C(u16, u8, void *);
+// The die model's update: sounds by phase, then the physics matrix.
 void func_87E177E0(void) {
     s8 screen[8];
 

@@ -326,6 +326,7 @@ void func_82000CE0(void) {
     }
 }
 
+// The title logo ('titl'): modulate by the primitive color, opaque render mode.
 s32 func_82000D10(s32 arg0, u8 *arg1) {
     if (arg0 == 0) {
         arg1[0x28] = 0x21;

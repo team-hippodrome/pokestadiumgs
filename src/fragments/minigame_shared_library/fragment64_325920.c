@@ -150,6 +150,7 @@ void func_87F03204(void *arg0, void *arg1)
 extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(u8 *, s16, s16, void *);
+// Starts a twinkle of mode arg1 at (x, y, z) living arg6 frames.
 void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6) {
     u8 *object;
     u8 *model;

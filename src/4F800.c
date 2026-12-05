@@ -51,6 +51,7 @@ s32 func_8004EC7C(s16 x, s16 y) {
 
 extern void func_8004EC5C(void);
 extern RenderNode_8004ECD4 D_80097200[];
+// Draws the children of arg0 at (arg1, arg2) plus each child's offset.
 void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
     Node_8004ECD4 *head;
     Node_8004ECD4 *node;
@@ -537,6 +538,7 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
     D_800971FC = NULL;
 }
 
+// Draws the tree arg0 if it is active.
 void func_800503A4(u8 *arg0) {
     if (arg0 != NULL && (((Node_8004ECD4 *)arg0)->flags & 1)) {
         D_80128120 = 0;

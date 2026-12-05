@@ -844,6 +844,7 @@ void func_8AC0202C(void *arg0) {
 
 extern s32 func_8AC02564(s32, void *);
 
+// The motion of a widget node: runs before every draw (event 1) with the widget as the node's user data.
 s32 func_8AC02564(s32 arg0, void *arg1) {
     u8 *s0 = *(u8 **)((u8 *)arg1 + 0x20);
     u8 *v1 = *(u8 **)s0;
@@ -920,6 +921,7 @@ void func_8AC02770(s32 arg0, s32 arg1, void *arg2, s16 arg3) {
 extern void _bzero(void *, s32);
 extern s32 func_8AC06D8C(s32, s32);
 extern void func_8004E308(s32, s32 *, s32 *);
+// Also tints the image node: render mode 1, prim color arg3 (0xRRGGBBAA).
 void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 v0;
 
@@ -931,6 +933,7 @@ void func_8AC027D0(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     (*(u8 *)((u8 *)(v0) + (0x28))) = 1;
 }
 
+// Also tints the image node: render mode 2, prim color arg3 and env color arg4 (0xRRGGBBAA).
 void func_8AC02830(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     s32 v0;
 
@@ -944,6 +947,7 @@ void func_8AC02830(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
 }
 
 extern s32 func_80049668(s32);
+// Draws the string in a text node's user data with the node's font and colors.
 s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
     s16 sp3E; s16 sp3C; s16 sp3A; s16 sp38; s32 sp34; u8 padding[8]; struct Fragment43PackedWord sp28; struct Fragment43PackedWord sp24;
     sp34 = arg1->callback;
@@ -1337,6 +1341,7 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
     return 0;
 }
 
+// The image node takes its prim/env colors from the text node in its user data (color, color2).
 s32 func_8AC03C28(s32 arg0, void *arg1) {
     struct Word {
         s32 value;
@@ -1731,9 +1736,12 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
 extern s32 func_8AC049A8(s32, void *);
 extern void func_8004E308(s32, s32 *, s32 *);
 extern s32 func_8AC06D8C(s32, s32);
+// Binds a sliced-image sprite to the image node `id` of `page`: state starts as a copy of the node
+// (archive/entry are read back by func_8AC049A8), and the node's callback draws it from state.
 void func_8AC05E40(s32 arg0, s32 arg1, s32 arg2) { typedef struct { s32 w[14]; } CopyBlock; CopyBlock *src; CopyBlock *dst; s32 *result; _bzero((void *)arg2, 0x78); result = func_8AC06D8C(arg0, arg1); src = (void *)result; dst = (void *)arg2; *dst = *src; *(s16 *)((u8 *)arg2 + 0x70) = 0; func_8004E308((s32)result, (s32 *)&func_8AC049A8, (s32 *)arg2); }
 
 extern void func_8AC05E40(s32, s32, s32);
+// Same, but the callback records its drawing into state->dl for func_8AC05F00 to replay.
 void func_8AC05ED4(s32 arg0, s32 arg1, s32 arg2) {
     func_8AC05E40(arg0, arg1, arg2);
     *(s16 *)((u8 *)arg2 + 0x70) = 1;
@@ -2190,6 +2198,7 @@ s32 func_8AC06D8C(s32 arg0, s32 arg1) {
     return result;
 }
 
+// Debug: walks the node tree recording each node's id (D_8AC08798: 8-byte records, D_8AC08790 deep).
 void func_8AC06DC8(void *arg0, void *arg1) {
   u8 *slot;
   s32 i;

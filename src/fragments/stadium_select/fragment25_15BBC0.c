@@ -30,6 +30,7 @@ typedef struct Ring25 {
     f32 scale;
 } Ring25;
 
+// The newest trail point.
 u8 *func_82101B80(u8 *arg0) {
     Ring25 *ring = (Ring25 *)arg0;
 
@@ -83,6 +84,7 @@ void func_82101CB4(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) 
  * [0x82104110, 0x82104120) slice without asm-processor .late_rodata dummies. */
 
 
+// Places the sparkles around (arg1, arg2) at radius arg3, evenly spread.
 void func_82101D88(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     u8 *var_s1;
     u8 *var_s2;
@@ -195,6 +197,7 @@ extern f32 func_82102C78(f32 *);
 extern f32 func_82102D10(f32 *);
 
 
+// Steers the sparkles towards (arg1, arg2) at radius arg3. Returns whether they have arrived.
 s32 func_82102190(u8 *arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 junk1;
     f32 target[2];

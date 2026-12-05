@@ -3,6 +3,7 @@
 
 
 extern void func_8001CA3C(void *);
+// Same code as Majora's Mask AudioScript_SequenceChannelProcessSound (six layers in Stadium 2).
 void AudioChannel_Update(unk_func_8001B6D0 *chan, s32 updateVolume, s32 updateFrequency) {
     typedef struct { u8 frequency:1; u8 volume:1; u8 pan:1; u8 other:5; } ChannelUpdateFlags;
     typedef struct { u32 reserved:9; u32 volumeChanged:1; u32 panChanged:1; u32 rest:21; } ChannelWordFlags;
@@ -54,6 +55,7 @@ void AudioChannel_Update(unk_func_8001B6D0 *chan, s32 updateVolume, s32 updateFr
     chan->unk_01 = 0;
 }
 
+// Same code as Majora's Mask AudioScript_SequencePlayerProcessSound.
 void AudioSequence_Update(u8 *sequence) {
     typedef struct { u8 reserved:5; u8 recalculateVolume:1; u8 reserved1:1; u8 applyBend:1; } SequenceUpdates;
     unk_func_8001B8D0 *seq = (unk_func_8001B8D0 *)sequence;
@@ -103,6 +105,7 @@ f32 func_8001BA28(void *arg0) {
     return result;
 }
 
+// Same code as Majora's Mask AudioEffects_GetVibratoPitchChange.
 s32 func_8001BA84(u8 *arg0) {
     unk_func_8001BA84 *state = (unk_func_8001BA84 *)arg0;
     u32 index;
@@ -111,6 +114,7 @@ s32 func_8001BA84(u8 *arg0) {
     return state->unk_08[index];
 }
 
+// Same code as Majora's Mask AudioEffects_GetVibratoFreqScale.
 f32 AudioVibrato_Update(void *arg0) {
     typedef struct { u16 rateStart; u16 extentStart; u16 rateTarget; u16 extentTarget; u16 rateDelay; u16 extentDelay; u16 delay; } VibratoParams;
     typedef struct { VibratoParams *params; u32 phase; s16 *curve; f32 extent; f32 rate; s8 active; u8 pad15; u16 rateTimer; u16 extentTimer; u16 delay; } VibratoState;
@@ -158,6 +162,7 @@ void func_8001BCA4(u8 *arg0) {
     }
 }
 
+// Same code as Majora's Mask AudioEffects_InitVibrato.
 void AudioVibrato_Init(void *arg0) {
     typedef struct { u16 rateStart; u16 extentStart; u16 rateTarget; u16 extentTarget; u16 rateDelay; u16 extentDelay; u16 delay; } NoteVibratoParams;
     typedef struct { NoteVibratoParams *params; u32 phase; s16 *curve; f32 extent; f32 rate; s8 active; u8 pad15; u16 rateTimer; u16 extentTimer; u16 delay; } NoteVibratoState;
@@ -197,6 +202,7 @@ void func_8001BDF0(u8 *arg0) {
     note->unk_80 = note->unk_44->unk_30;
 }
 
+// Same code as Majora's Mask AudioEffects_InitAdsr, which also clears the velocity and fade-out rate.
 void func_8001BE1C(void *arg0, s32 arg1, s32 arg2) {
     unk_func_8001BE1C *adsr = arg0;
 
@@ -209,6 +215,8 @@ void func_8001BE1C(void *arg0, s32 arg1, s32 arg2) {
     adsr->unk_0C = 0.0f;
 }
 
+// Same code as Majora's Mask AudioEffects_UpdateAdsr, with Stadium 2's -4 envelope command (a starting level: the
+// "hang" flag is set and the point's value becomes startLevel).
 f32 AudioAdsr_Update(void *arg0) {
     typedef struct { s16 delay; s16 value; } AudioAdsrEnvelopePoint;
     typedef struct { u8 flags; u8 index; s16 delay; f32 sustain; f32 velocity; f32 fadeOutVelocity; f32 current; f32 target; f32 fadeIn; AudioAdsrEnvelopePoint *envelope; } AudioAdsrState;

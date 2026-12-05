@@ -16,6 +16,7 @@ s32 func_82500020(s32 arg0, void *arg1) {
 
 s32 func_82500064(s32 arg0, s32 arg1) { switch (arg0) { case 0: D_82508F80 = arg1; break; case 1: break; default: break; } return 0; }
 
+// 'yaji': pulses the image's prim and env alpha.
 s32 func_8250008C(s32 arg0, u8 *arg1) {
     u16 *state;
     u16 value;
@@ -45,6 +46,7 @@ s32 func_8250008C(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+// 'mdol': pulses the text's two alphas.
 s32 func_82500120(s32 arg0, u8 *arg1) {
     u16 *state;
     u16 value;

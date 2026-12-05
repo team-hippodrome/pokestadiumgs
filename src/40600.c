@@ -2,6 +2,7 @@
 #include "40600.h"
 
 
+// 0x00: branch and link, saving the node index and return index
 void geo_layout_cmd_branch_and_link(void)
 {
   s32 p = D_80126520;
@@ -17,6 +18,7 @@ void geo_layout_cmd_branch_and_link(void)
   D_80126520 = (s32) func_80003240(((unk_geo_layout_cmd_branch *) p)->unk_04);
 }
 
+// 0x2A: branch and link through a pointer variable
 void geo_layout_cmd_2A(void) {
     s32 new_var;
     s32 p = D_80126520;
@@ -33,6 +35,7 @@ void geo_layout_cmd_2A(void) {
     D_80126520 = (s32)func_80003240(*((s32 *) (*((s32 **) (new_var + 4)))));
 }
 
+// 0x01: end of a layout: return from the last branch and link
 void func_8003FB2C(void) {
     s16 temp_v0;
     D_8012651A = D_8012651E;
@@ -45,11 +48,13 @@ void func_8003FB2C(void) {
     D_80126520 = D_80126458[temp_v0];
 }
 
+// 0x02: jump
 void geo_layout_cmd_jump(void) {
     unk_geo_layout_cmd_branch *p = (unk_geo_layout_cmd_branch *)(u32)D_80126520;
     D_80126520 = (s32)func_80003240(p->unk_04);
 }
 
+// 0x03: branch
 void func_8003FBE0(void) {
     s32 (*command)[2] = (s32 (*)[2])D_80126520;
     D_80126458[D_8012651A] = D_80126520 + 8;
@@ -57,6 +62,7 @@ void func_8003FBE0(void) {
     D_80126520 = (s32)func_80003240((*command)[1]);
 }
 
+// 0x27: branch through a pointer variable
 void geo_layout_cmd_27(void)
 {
     s32 new_var;
@@ -71,6 +77,7 @@ void geo_layout_cmd_27(void)
     D_80126520 = (s32)func_80003240(*((s32 *) (*((s32 **) (new_var + 4)))));
 }
 
+// 0x04: return
 void geo_layout_cmd_return(void) { s16 temp_v0; temp_v0 = D_8012651A - 1; D_8012651A = temp_v0; D_80126520 = D_80126458[temp_v0]; }
 
 void geo_layout_cmd_open_node(void) {
@@ -251,6 +258,7 @@ void geo_layout_cmd_create_ambient_light(void) {
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd16);
 }
 
+// 0x17: shadow context: three counts and the tables they size.
 void geo_layout_cmd_17(void) {
     s32 var_v1;
 

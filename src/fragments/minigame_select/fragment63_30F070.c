@@ -205,6 +205,7 @@ void func_87E0BE48(void *arg0) {
     }
 }
 
+// Returns 1 once no card is moving.
 s32 func_87E0BE78(void *arg0)
 {
   s32 var_v1;

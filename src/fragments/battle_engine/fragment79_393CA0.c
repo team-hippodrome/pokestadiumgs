@@ -5930,6 +5930,7 @@ s32 func_84134018(u8 arg0) {
 }
 
 extern void * D_841951F8[];
+// The engine asks for a side's action; for side 0 the turn's presentation is over and the command menu comes up.
 u8 func_84134098(u8 arg0) {
     u8 result;
     u16 index;

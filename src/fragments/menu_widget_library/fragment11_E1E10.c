@@ -265,6 +265,7 @@ s32 func_8160A9CC(void) {
 /* mkdraft:func_8160A9F0 begin */
 
 
+// The lowest level total of any three of the panel's Pokemon (600 at most).
 s32 func_8160A9F0(u8 *arg0) {
     typedef struct { u8 bytes[0xCE8]; } Record;
     s32 limit = func_8160A8DC(arg0);
@@ -454,6 +455,7 @@ void func_8160B54C(s32 arg0, s32 arg1, s32 arg2) {
     func_81607408();
 }
 
+// The cursor's rect within the panel, between the previous and the current entry while it moves.
 void func_8160B5BC(u8 *arg0, u8 *arg1) {
     f32 ratio;
     f32 inv_ratio;

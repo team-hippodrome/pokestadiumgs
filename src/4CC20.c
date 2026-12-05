@@ -108,6 +108,7 @@ s32 func_8004C09C(u16 flags) {
 
 extern s32 D_80097120; void func_8004C398(void) { D_80097120 = 0; }
 
+// the pool function of a cached file: forgets it in the file table when the pool frees it
 void func_8004C3A4(s32 unused, u8 *arg1) { *(s32 *)arg1 = 0; }
 
 s32 func_8004C3B0(s32 arg0, s32 arg1) {
@@ -213,6 +214,7 @@ void func_8004C5E0(s8* output, s32 capacity, s8* input) {
     *output = 0;
 }
 
+// A text file: a big-endian count, then that many big-endian offsets of the strings from the file start
 void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId) {
     void* result = NULL;
     unk_func_8004C7A0* table;
@@ -256,6 +258,7 @@ void *func_8004C8A0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2);
 #ifdef CC_CHECK
+// Loads texture file arg0 and masks its entry offsets to 20 bits (the top bits hold flags)
 s32 func_8004C8C0(u16 arg0) {
 #else
 s32 func_8004C8C0(arg0)
@@ -300,6 +303,7 @@ s32 func_8004C948(s32 arg0) {
 }
 
 extern s32 func_8004C3B0(s32, s32);
+// Texture arg1 of texture file arg0: the entry offsets count from 8 bytes before their own word
 s32 func_8004C990(s32 arg0, s32 arg1) {
     s32 var_v1;
     unk_func_8004C7A0 *temp_v0;
@@ -730,6 +734,7 @@ void func_8004D998(s32 arg0, s32 arg1, u8 *arg2, s32 arg3, s32 arg4) {
 }
 
 s32 func_8004C8C0(u16);
+// Checks that the four border images of a panel command (0x11) are loaded.
 s32 func_8004DA18(void *arg0) {
     s32 var_s0;
 
@@ -750,6 +755,7 @@ s32 func_8004DA18(void *arg0) {
 }
 
 extern s32 func_8004C8C0(u16); extern s32 func_8004DD1C(s32);
+// Checks the image of an image command (0x12).
 s32 func_8004DA8C(u8 *arg0) {
     s32 result = 1;
     if (((unk_func_8004DA8C *)arg0)->unk_15 == 0) {

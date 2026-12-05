@@ -3,6 +3,7 @@
 #include "3A00.h"
 
 
+// Appends child to parent's circular child list.
 void func_8004E250(void *arg0, void *arg1) {
     unk_func_8004E250 *parent = (unk_func_8004E250 *)arg0;
     unk_func_8004E250 *node = (unk_func_8004E250 *)arg1;
@@ -25,6 +26,7 @@ void func_8004E250(void *arg0, void *arg1) {
     }
 }
 
+// Initializes the common node header. The node starts active and visible, alone in its sibling list.
 void func_8004E298(s32 arg0, u8 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6) {
     typedef struct {
         /* 0x00 */ u8 type;
@@ -68,6 +70,7 @@ struct TargetGraphNode {
     TargetGraphCallback unk_1C;
     void* unk_20;
 };
+// Attaches a callback to node and calls it with event 0.
 void func_8004E308(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) {
     if (arg1 != NULL) {
         arg1 = func_80003240(arg1);
@@ -83,6 +86,7 @@ void func_8004E308(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) 
 }
 
 void func_8004E298(s32, u8, s32, s16, s16, s16, s16);
+// The node makers allocate from pool when it is given, else initialize the node passed in.
 s32 func_8004E368(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
         arg1 = MainPool_AllocAligned(arg0, 0x24, 4);
@@ -265,6 +269,7 @@ u16 arg13;
     return arg1;
 }
 
+// Links a new node after the last one at the current depth (or under the parent opened by command 1).
 void func_8004E748(s32 arg0) {
     s32 index;
     s32 *entry;
@@ -284,6 +289,7 @@ void func_8004E748(s32 arg0) {
 
 extern s32 D_80128098; void func_8004E7AC(void) { D_80128098 = 0; }
 
+// Command 1: the nodes that follow are children of the last node made.
 void func_8004E7B8(void) {
     s32 i = D_8012809C;
     s32 *table = D_801280A0;
@@ -293,6 +299,7 @@ void func_8004E7B8(void) {
 }
 
 extern s32 D_80128098;
+// Command 2: back to the parent's level.
 void func_8004E7FC(void) {
     D_8012809C -= 1;
     D_80128098 += 4;
@@ -300,12 +307,14 @@ void func_8004E7FC(void) {
 
 s32 func_8004E368(s32, s32);
 
+// Command 0xF (0x10 bytes): the root node.
 void func_8004E828(void) {
     func_8004E748(func_8004E368(D_80128090, 0));
     D_80128098 += 0x10;
 }
 
 s32 func_8004E3C8();
+// Command 0x10 (0x10 bytes): a group node.
 void func_8004E868(void) {
     struct Command {
         u8 pad_00[4];
@@ -321,6 +330,8 @@ void func_8004E868(void) {
 }
 
 s32 func_8004E438();
+// Command 0x11 (0x34 bytes): a panel. 0x10 fill rectangle (4 halfwords), 0x18 four corner images (archive and
+// entry halfwords), 0x28 fill color, 0x2C second fill color, 0x30 border color (RGBA).
 void func_8004E8D0(void) {
     struct Command {
         u8 pad_00[4]; s32 value; s16 arg3; s16 arg4; u16 arg5; u16 arg6;
@@ -342,6 +353,7 @@ void func_8004E8D0(void) {
 }
 
 s32 func_8004E52C();
+// Command 0x12 (0x18 bytes): an image. 0x10 archive, 0x12 entry, 0x14 flags, 0x15 tiled, 0x16/0x17 tile grid.
 void func_8004E9C8(void) {
     struct Command {
         u8 pad_00[4];
@@ -364,6 +376,8 @@ void func_8004E9C8(void) {
 
 s32 func_8004E610();
 s32 func_8004EB1C(s32);
+// Command 0x13 (0x24 bytes): a text. 0x10 font size code, 0x14 color, 0x18 second color, 0x1C/0x1D alignment,
+// 0x20 archive, 0x22 entry.
 void func_8004EA60(void) {
     struct Command {
         u8 pad_00[4]; s32 value; s16 arg3; s16 arg4; u16 arg5; u16 arg6;
@@ -384,6 +398,7 @@ s32 func_8004EB1C(s32 value) { s32 result = value; if (value > 0) result = 1 << 
 
 u16 func_8004EB38(u16 *arg0) { return *arg0; }
 
+// The size of the command at arg0.
 s32 func_8004EB40(u16 *arg0) { u16 index = *arg0; return ((unk_D_80097154 *)D_80097154)[index].unk_00; }
 
 s32 func_8004EB58(s32 arg0, s32 arg1) {

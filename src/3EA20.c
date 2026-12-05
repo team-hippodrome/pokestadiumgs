@@ -100,6 +100,7 @@ f32 ModelAnim_InterpolateKeyframe(S1_Vec3s* arg0, s16 arg1, s16 arg2) {
     return var_fv1;
 }
 
+// arg0: keyframes of 4 s16 each {frame, value, in tangent, out tangent}.
 f32 ModelAnim_InterpolateKeyframeTangent(S1_unk_func_80016B30_arg0* arg0, s16 arg1, s16 arg2) {
     f32 y;
     s32 i;

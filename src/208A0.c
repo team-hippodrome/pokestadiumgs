@@ -123,6 +123,7 @@ void func_8001FD50(S1_unk_D_800FCED8* channel) {
     }
 }
 
+// AudioStream_ConsumeSamples: takes up to count decoded samples, returns how many
 u32 func_8001FFB0(u8 *arg0, u32 arg1) {
     u32 temp_v0;
     u32 var_a2;

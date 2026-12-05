@@ -189,6 +189,9 @@ ColorAdjustment *func_8003F5AC(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *ar
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
+// The same icon tint as func_8003F5AC, with the species given separately: Transform (func_8412B1D4) recolours the
+// user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
+// func_8003F5AC (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
 SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
 {
     char speciesName[16];

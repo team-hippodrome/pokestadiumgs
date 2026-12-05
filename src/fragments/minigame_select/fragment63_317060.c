@@ -65,6 +65,7 @@ void func_87E13848(s32 arg0, s32 arg1) {
     }
 }
 
+// Fades a slot's model with the podium's state (alpha at model 0x1D, fog colour at model 0xA0).
 void func_87E13924(void *arg0, s32 arg1) {
     f32 v;
 
@@ -162,6 +163,7 @@ extern void *func_87F025B8(void *, void *);
 extern void func_8003F1DC(void *);
 extern void func_8003F114(void *, s32, s32, s32);
 
+// Throws 32 streamers in random colours (D_87E1ADA8) from above the screen.
 void func_87E13F84(s32 arg0, s32 arg1) {
     s32 i;
     u8 *item;
@@ -196,6 +198,7 @@ void func_87E13F84(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_87E1425C begin */
 
+// Circles the effects around the podium.
 void func_87E1425C(s32 arg0) {
     u8 *record;
     f32 amp;
@@ -278,6 +281,8 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
     model[0x1D] = 0;
 }
 
+// Steps to the next present party record whose species has a pose in D_87E1ADC0; returns whether it changed and
+// gives the pose's two animations (the "grew" pair when the record grew this round).
 s32 func_87E14578(u8 *arg0, s32 *arg1, s32 *arg2) {
     u8 *base;
     u8 *entry;
@@ -669,6 +674,7 @@ void func_87E1532C(u8 *arg0) {}
 
 extern void ModelAnim_SetAnimation(void *, s32);
 extern void * func_87F025B8(void *, void *);
+// The ball's shadow and the ball.
 void func_87E15334(u8 *arg0)
 {
     F15334StackChild *child;
@@ -745,6 +751,7 @@ void func_87E155DC(u8 *arg0) {
 }
 
 extern void func_87F0ACDC(void *, s32, void *, s32);
+// Records party member arg2 of player arg1 (mon, a session record) and whether it grew and is present.
 void func_87E155E8(F155E8I7Owner *arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4, s32 arg5) {
     arg0->records[arg2].color = *(u32 *)&arg3;
     func_87F0ACDC(&arg0->records[arg2].data, arg2, arg0->head, arg1);

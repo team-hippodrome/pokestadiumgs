@@ -22,6 +22,7 @@ const u8 D_813122A0[16] = { 0 };
 extern unk_D_81327800 D_81327800;
 
 
+// Registers the background (widget D_81331970), its lower half (+2) and the title strip (+1).
 void func_81302390(void *arg0) {
     func_81600A34(arg0, D_81331970, 0, 0, 0, 0x280, 0x1E0);
     func_81600A34(arg0, (u8 *)D_81331970 + 2, 0, 0, 0xF0, 0x280, 0xF0);

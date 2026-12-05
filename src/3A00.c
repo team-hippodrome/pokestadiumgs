@@ -108,6 +108,7 @@ void mem_pool_free(S1_MemoryPool* pool, void* addr) {
 }
 
 u8 *MainPool_InitState(u8 *, s32);
+// Bump states: freeSpace is the room, used the bytes handed out, base the data start and bump the next free byte
 u8 *MainPool_AllocState(s32 arg0, s32 arg1) {
     s32 block;
     u8 *result = NULL;

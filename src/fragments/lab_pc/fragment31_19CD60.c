@@ -78,6 +78,7 @@ extern s32 func_8821B924(u8);
  */
 
 
+// func_8821B924(i) is 1 when choice i equals the value held in D_88234758 (that choice is greyed out).
 void func_88229CB0(void) {
     u32 i;
     s32 index;

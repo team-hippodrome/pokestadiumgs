@@ -492,6 +492,8 @@ void func_841125A4(s32 arg0) {
     }
 }
 
+// Sets an actor's seven presentation callbacks to set arg1 of D_84183D54. Set 2 is "<user> used <move>!" on the user's
+// actor (the move's animation follows: set 4 attacks, BattleAnim_BeginMoveAnimation; set 9 stat changes, ...).
 void func_841125F4(void *arg0, s32 arg1) {
     void *temp_v0;
 
