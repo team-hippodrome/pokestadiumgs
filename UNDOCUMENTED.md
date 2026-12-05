@@ -3,14 +3,14 @@
 # Undocumented code
 
 <!-- AUTO_UNDOCUMENTED:START -->
-- Functions defined in `src/` with a `/* ... */` comment: **90 / 10,546 (0.9%)**
-- Functions with a real name: **1,937 / 10,904 (17.8%)** (8,967 still `func_XXXXXXXX`)
-- Variables with a real name: **247 / 9,148 (2.7%)** (8,901 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
-- Functions still using m2c `temp_*` / `var_*` locals: **1,171**
-- Functions with generic `arg0`, `arg1`, ... parameters: **6,292 / 10,546 (59.7%)**
-- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,737 / 2,612**
-- Struct fields with a real name: **6,437 / 13,597 (47.3%)**
-- Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **14,261**
+- Functions defined in `src/` with a `/* ... */` comment: **85 / 10,643 (0.8%)**
+- Functions with a real name: **1,940 / 10,904 (17.8%)** (8,964 still `func_XXXXXXXX`)
+- Variables with a real name: **247 / 9,351 (2.6%)** (9,104 still `D_XXXXXXXX` / `jtbl_XXXXXXXX`)
+- Functions still using m2c `temp_*` / `var_*` locals: **1,174**
+- Functions with generic `arg0`, `arg1`, ... parameters: **6,295 / 10,643 (59.1%)**
+- Structs with generic fields (`unk_XX`, `pad`, `field_XX`): **1,741 / 2,623**
+- Struct fields with a real name: **6,558 / 13,810 (47.5%)**
+- Raw `*(T *)(base + 0xNN)` offset accesses that bypass a struct field: **14,265**
 <!-- AUTO_UNDOCUMENTED:END -->
 
 A function counts as commented when a `/* ... */` block ends on the line directly above its definition.
@@ -59,8 +59,8 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/minigame_select/fragment63_312AE0.c` | 58 | 58 | 90 | 45 | 9 | 44 | 129 |
 | `src/517E0.c` | 113 | 113 | 123 | 6 | 30 | 98 | 0 |
 | `src/fragments/minigame_select/fragment63_308D70.c` | 38 | 37 | 82 | 21 | 13 | 32 | 180 |
-| `src/fragments/menu_widget_library/fragment11_D9DE0.c` | 82 | 79 | 123 | 93 | 2 | 65 | 2 |
-| `src/fragments/minigame_select/fragment63_30B540.c` | 51 | 49 | 158 | 6 | 9 | 45 | 81 |
+| `src/fragments/menu_widget_library/fragment11_D9DE0.c` | 82 | 79 | 120 | 93 | 2 | 65 | 2 |
+| `src/fragments/minigame_select/fragment63_30B540.c` | 51 | 50 | 158 | 6 | 9 | 45 | 81 |
 | `src/fragments/earls_pokemon_academy/fragment44_1FD260.c` | 39 | 36 | 104 | 159 | 1 | 6 | 41 |
 | `src/fragments/demo_scenes/fragment67_33FAE0.c` | 44 | 43 | 96 | 58 | 7 | 29 | 110 |
 | `src/fragments/gym_leader_castle/fragment21_140B40.c` | 38 | 38 | 95 | 52 | 3 | 22 | 128 |
@@ -73,13 +73,14 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/earls_pokemon_academy/fragment44_20F140.c` | 25 | 25 | 83 | 119 | 4 | 8 | 62 |
 | `src/fragments/earls_pokemon_academy/fragment44_1EE290.c` | 39 | 39 | 181 | 51 | 8 | 20 | 1 |
 | `src/fragments/battle_rules_viewer/fragment83_code.c` | 64 | 63 | 90 | 46 | 9 | 35 | 53 |
+| `src/fragments/gb_tower_emulator/gb_tower_emulator_15877C0.c` | 64 | 64 | 92 | 131 | 2 | 3 | 4 |
 | `src/fragments/scyther_game/fragment53_code.c` | 27 | 27 | 35 | 110 | 1 | 15 | 106 |
 | `src/fragments/custom_rules_editor/fragment82_4238F0.c` | 58 | 58 | 90 | 40 | 5 | 38 | 58 |
 | `src/fragments/mrmime_game/fragment51_275E40.c` | 39 | 39 | 111 | 34 | 3 | 14 | 80 |
 | `src/fragments/team_entry/fragment14_F81B0.c` | 55 | 55 | 110 | 5 | 7 | 54 | 50 |
 | `src/fragments/team_entry/fragment14_FAD40.c` | 46 | 46 | 91 | 22 | 9 | 46 | 67 |
 | `src/fragments/cup_select/fragment19_121100.c` | 54 | 54 | 107 | 57 | 3 | 23 | 34 |
-| `src/14640.c` | 77 | 76 | 95 | 46 | 4 | 51 | 0 |
+| `src/14640.c` | 77 | 77 | 95 | 46 | 4 | 51 | 0 |
 | `src/fragments/minigame_select/fragment63_317060.c` | 32 | 32 | 61 | 15 | 4 | 26 | 133 |
 | `src/fragments/menu_ui_support/fragment4_AFAA0.c` | 74 | 74 | 82 | 28 | 2 | 61 | 23 |
 | `src/fragments/pokedex/fragment32_1B1330.c` | 22 | 22 | 133 | 90 | 1 | 9 | 15 |
@@ -87,14 +88,14 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/minigame_select/fragment63_310270.c` | 43 | 43 | 72 | 12 | 7 | 33 | 100 |
 | `src/fragments/minigame_select/fragment63_319010.c` | 44 | 44 | 76 | 19 | 4 | 39 | 80 |
 | `src/340C0.c` | 83 | 83 | 80 | 32 | 4 | 59 | 0 |
-| `src/fragments/team_entry/fragment14_1025F0.c` | 50 | 49 | 104 | 18 | 5 | 50 | 32 |
+| `src/fragments/team_entry/fragment14_1025F0.c` | 50 | 49 | 102 | 18 | 5 | 50 | 32 |
 | `src/fragments/battle_engine/fragment79_3C60B0.c` | 114 | 114 | 80 | 54 | 2 | 5 | 0 |
 | `src/fragments/free_battle_rules/fragment6_code.c` | 39 | 39 | 83 | 36 | 11 | 33 | 53 |
 | `src/21C0.c` | 1 | 1 | 252 | 0 | 0 | 0 | 0 |
 | `src/fragments/lab_ui_support/fragment37_code.c` | 16 | 16 | 89 | 25 | 1 | 2 | 118 |
 | `src/fragments/pokemon_quiz/fragment45_22FAD0.c` | 26 | 26 | 81 | 109 | 5 | 20 | 10 |
-| `src/fragments/team_entry/fragment14_FF070.c` | 40 | 40 | 100 | 16 | 6 | 38 | 50 |
 | `src/fragments/team_entry/fragment14_104FC0.c` | 26 | 26 | 73 | 21 | 2 | 26 | 101 |
+| `src/fragments/team_entry/fragment14_FF070.c` | 40 | 40 | 99 | 16 | 6 | 38 | 50 |
 | `src/fragments/lab_pc/fragment31_189760.c` | 16 | 16 | 105 | 66 | 1 | 7 | 52 |
 | `src/fragments/battle_engine/fragment79_3B7EA0.c` | 50 | 50 | 88 | 25 | 1 | 30 | 48 |
 | `src/fragments/earls_pokemon_academy/fragment44_1F9DB0.c` | 20 | 20 | 67 | 88 | 2 | 10 | 54 |
@@ -112,8 +113,8 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/debug_pokemon_editor/fragment77_code.c` | 30 | 30 | 81 | 81 | 0 | 4 | 25 |
 | `src/fragments/pokemon_quiz/fragment45_22AB80.c` | 24 | 24 | 70 | 95 | 3 | 20 | 8 |
 | `src/fragments/hitmontop_game/fragment47_251C30.c` | 3 | 3 | 7 | 106 | 0 | 1 | 100 |
-| `src/fragments/team_entry/fragment14_FD770.c` | 31 | 31 | 54 | 6 | 4 | 30 | 92 |
 | `src/fragments/trade_machine/fragment34_1C5AA0.c` | 52 | 52 | 64 | 34 | 9 | 25 | 33 |
+| `src/fragments/team_entry/fragment14_FD770.c` | 31 | 31 | 53 | 6 | 4 | 30 | 92 |
 | `src/fragments/minigame_select/fragment63_303990.c` | 40 | 40 | 121 | 14 | 5 | 17 | 17 |
 | `src/fragments/mystery_gift/fragment40_1DC1F0.c` | 20 | 19 | 85 | 33 | 4 | 13 | 60 |
 | `src/fragments/move_relearner_select/fragment8_code.c` | 32 | 32 | 89 | 11 | 1 | 31 | 49 |
@@ -157,18 +158,18 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/debug_ogawanoyu/fragment75_code.c` | 20 | 20 | 72 | 46 | 2 | 7 | 10 |
 | `src/fragments/earls_pokemon_academy/fragment44_204950.c` | 14 | 14 | 53 | 47 | 1 | 6 | 36 |
 | `src/fragments/menu_widget_library/fragment11_E1E10.c` | 29 | 29 | 68 | 15 | 4 | 28 | 13 |
+| `src/fragments/menu_widget_library/fragment11_D7BC0.c` | 41 | 40 | 39 | 7 | 10 | 38 | 20 |
 | `src/fragments/pokemon_lab/fragment30_170D70.c` | 10 | 10 | 53 | 25 | 1 | 2 | 63 |
-| `src/fragments/menu_widget_library/fragment11_D7BC0.c` | 41 | 39 | 39 | 7 | 10 | 38 | 20 |
 | `src/fragments/lab_widget_tree/fragment38_1D5610.c` | 21 | 21 | 72 | 20 | 0 | 1 | 38 |
 | `src/fragments/battle_prep/fragment20_128B10.c` | 35 | 35 | 64 | 12 | 3 | 14 | 23 |
 | `src/fragments/battle_setup_ui_support/fragment18_code.c` | 17 | 16 | 28 | 7 | 5 | 14 | 81 |
 | `src/fragments/earls_pokemon_academy/fragment44_205C30.c` | 14 | 14 | 41 | 72 | 1 | 3 | 20 |
 | `src/fragments/mrmime_game/fragment51_27AC10.c` | 13 | 13 | 20 | 2 | 1 | 9 | 104 |
+| `src/186C0.c` | 37 | 37 | 66 | 25 | 2 | 18 | 0 |
 | `src/641E0.c` | 41 | 41 | 43 | 27 | 3 | 34 | 0 |
 | `src/fragments/minigame_select/fragment63_305090.c` | 21 | 21 | 58 | 14 | 3 | 19 | 33 |
 | `src/fragments/minigame_select/fragment63_30F070.c` | 25 | 25 | 41 | 14 | 9 | 23 | 36 |
 | `src/fragments/transfer_pak_error/fragment23_code.c` | 19 | 19 | 52 | 25 | 7 | 14 | 31 |
-| `src/186C0.c` | 37 | 37 | 65 | 25 | 2 | 18 | 0 |
 | `src/fragments/minigame_select/fragment63_307D60.c` | 17 | 17 | 59 | 12 | 3 | 15 | 41 |
 | `src/fragments/earls_pokemon_academy/fragment44_1F85B0.c` | 16 | 15 | 53 | 61 | 4 | 7 | 5 |
 | `src/39C70.c` | 55 | 55 | 33 | 20 | 7 | 25 | 0 |
@@ -179,6 +180,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/battle_engine/fragment79_3B9B80.c` | 27 | 27 | 48 | 7 | 5 | 12 | 32 |
 | `src/fragments/pokemon_lab_support/fragment29_167940.c` | 9 | 9 | 10 | 3 | 4 | 8 | 96 |
 | `src/fragments/battle_order_select_support/fragment80_41AC50.c` | 34 | 34 | 34 | 36 | 0 | 18 | 7 |
+| `src/fragments/gb_tower_emulator/gb_tower_emulator_15957C0.c` | 28 | 28 | 29 | 67 | 1 | 0 | 0 |
 | `src/fragments/minigame_select/fragment63_315A90.c` | 21 | 21 | 37 | 8 | 9 | 20 | 28 |
 | `src/41B60.c` | 40 | 40 | 33 | 9 | 3 | 28 | 9 |
 | `src/fragments/earls_pokemon_academy/fragment44_20A610.c` | 13 | 13 | 28 | 50 | 0 | 3 | 28 |
@@ -248,12 +250,12 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/lab_pc/fragment31_1A03C0.c` | 17 | 17 | 40 | 18 | 0 | 2 | 6 |
 | `src/fragments/pokedex/fragment32_1B6E40.c` | 12 | 12 | 32 | 18 | 6 | 4 | 11 |
 | `src/fragments/team_entry/fragment14_FCD40.c` | 14 | 14 | 31 | 5 | 0 | 14 | 19 |
+| `src/3FBE0.c` | 25 | 25 | 32 | 6 | 1 | 18 | 0 |
+| `src/44300.c` | 16 | 16 | 37 | 5 | 8 | 16 | 0 |
 | `src/fragments/earls_pokemon_academy/fragment44_20BDB0.c` | 6 | 6 | 36 | 19 | 0 | 1 | 20 |
 | `src/fragments/minigame_shared_library/fragment64_322C90.c` | 10 | 10 | 26 | 18 | 3 | 3 | 22 |
 | `src/fragments/model_callback_library/fragment26_15EA30.c` | 29 | 29 | 28 | 9 | 2 | 14 | 0 |
 | `src/fragments/stadium_select/fragment25_15BBC0.c` | 10 | 9 | 22 | 16 | 6 | 9 | 20 |
-| `src/3FBE0.c` | 25 | 25 | 31 | 6 | 1 | 18 | 0 |
-| `src/44300.c` | 16 | 16 | 36 | 5 | 8 | 16 | 0 |
 | `src/67F00.c` | 10 | 10 | 44 | 16 | 2 | 9 | 0 |
 | `src/fragments/gym_leader_castle/fragment21_143DD0.c` | 10 | 10 | 48 | 15 | 0 | 3 | 5 |
 | `src/fragments/hitmontop_game/fragment47_2507E0.c` | 14 | 14 | 29 | 19 | 1 | 9 | 9 |
@@ -326,8 +328,8 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/demo_scenes/fragment67_33CB20.c` | 11 | 11 | 24 | 6 | 3 | 8 | 0 |
 | `src/fragments/earls_pokemon_academy/fragment44_1F5BD0.c` | 6 | 5 | 17 | 17 | 1 | 3 | 9 |
 | `src/fragments/gym_leader_castle_clear/fragment1_tail.c` | 5 | 5 | 32 | 11 | 1 | 3 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_32FE10.c` | 9 | 9 | 24 | 6 | 2 | 9 | 2 |
 | `src/fragments/battle_engine/fragment79_380210.c` | 10 | 10 | 16 | 13 | 0 | 10 | 2 |
-| `src/fragments/minigame_shared_library/fragment64_32FE10.c` | 9 | 8 | 24 | 6 | 2 | 9 | 2 |
 | `src/44E70.c` | 22 | 22 | 9 | 2 | 2 | 15 | 0 |
 | `src/6670.c` | 16 | 15 | 16 | 12 | 3 | 4 | 0 |
 | `src/fragments/battle_engine/fragment79_379450.c` | 12 | 12 | 13 | 14 | 0 | 11 | 0 |
@@ -358,11 +360,11 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/lab_pc/fragment31_19DCA0.c` | 5 | 5 | 19 | 10 | 0 | 2 | 4 |
 | `src/fragments/model_callback_library/fragment26_162710.c` | 10 | 10 | 8 | 18 | 1 | 3 | 0 |
 | `src/26CC0.c` | 6 | 6 | 15 | 16 | 0 | 2 | 0 |
+| `src/fragments/minigame_shared_library/fragment64_32D7D0.c` | 8 | 8 | 19 | 1 | 1 | 8 | 2 |
 | `src/fragments/minigame_shared_library/fragment64_32F5F0.c` | 8 | 8 | 13 | 8 | 0 | 2 | 8 |
 | `src/fragments/my_room/fragment13_EE0A0.c` | 6 | 6 | 12 | 6 | 1 | 6 | 8 |
 | `src/65E20.c` | 6 | 6 | 11 | 16 | 2 | 3 | 0 |
 | `src/fragments/donphan_game/fragment52_2853B0.c` | 3 | 3 | 13 | 4 | 0 | 0 | 18 |
-| `src/fragments/minigame_shared_library/fragment64_32D7D0.c` | 8 | 7 | 19 | 1 | 1 | 8 | 2 |
 | `src/254A0.c` | 9 | 9 | 12 | 10 | 1 | 5 | 0 |
 | `src/fragments/battle_engine_support/fragment27_code.c` | 13 | 13 | 5 | 3 | 3 | 13 | 0 |
 | `src/fragments/gameboy_debug/fragment62_code.c` | 6 | 6 | 21 | 6 | 2 | 2 | 0 |
@@ -418,6 +420,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/minigame_select/fragment63_31CB20.c` | 3 | 3 | 10 | 9 | 0 | 2 | 0 |
 | `src/fragments/pokedex/fragment32_1B9390.c` | 3 | 3 | 15 | 4 | 0 | 2 | 0 |
 | `src/fragments/battle_engine/fragment79_3D4DA0.c` | 6 | 6 | 5 | 5 | 4 | 3 | 0 |
+| `src/fragments/gb_tower_emulator/gb_tower_emulator_15953C0.c` | 4 | 4 | 4 | 15 | 0 | 0 | 0 |
 | `src/24610.c` | 4 | 4 | 7 | 7 | 0 | 4 | 0 |
 | `src/fragments/battle_engine/fragment79_3D9410.c` | 9 | 9 | 4 | 3 | 3 | 3 | 0 |
 | `src/fragments/lab_common_support/fragment39_1DA300.c` | 3 | 3 | 9 | 4 | 0 | 2 | 4 |
@@ -499,6 +502,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `src/fragments/menu_widget_library/fragment11_E3850.c` | 1 | 1 | 1 | 0 | 0 | 1 | 0 |
 | `src/C290.c` | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | `src/fragments/battle_engine/fragment79_3D99F0.c` | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| `src/fragments/gb_tower_emulator/gb_tower_emulator_1595740.c` | 1 | 1 | 1 | 0 | 0 | 0 | 0 |
 | `src/main.c` | 2 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `src/20860.c` | 0 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `src/674C0.c` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -510,6 +514,7 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | --- | --- | ---: | ---: |
 | `unk_D_8620E198` | `src/fragments/furret_game/fragment50.h` | 95 | 95 |
 | `unk_D_882346F8` | `src/fragments/lab_pc/fragment31.h` | 80 | 80 |
+| `GbEmuContext` | `src/fragments/gb_tower_emulator/gb_tower_emulator.h` | 94 | 79 |
 | `unk_D_84191200` | `src/fragments/battle_engine/fragment79.h` | 79 | 79 |
 | `AudioContext` | `src/audio_context.h` | 151 | 73 |
 | `unk_D_88234740` | `src/fragments/lab_pc/fragment31.h` | 58 | 58 |
@@ -547,4 +552,3 @@ Generic fields are named unk/pad/field/filler with an optional hex suffix; neste
 | `unk_D_8691A448` | `src/fragments/cleffa_game/fragment59.h` | 22 | 21 |
 | `unk_func_80019DE4_pb` | `src/1A360.h` | 23 | 21 |
 | `S1_unk_D_843C3508` | `src/fragments/battle_engine/fragment79_3D7DD0.c` | 20 | 20 |
-| `Unk881024F8` | `src/fragments/pokemon_lab/fragment30.h` | 20 | 20 |
