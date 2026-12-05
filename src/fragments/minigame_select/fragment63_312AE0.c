@@ -1139,6 +1139,7 @@ void func_87E11C38(s32 arg0) {
     func_8004C54C(0x54, func_8004C874(0x32, *((s32 *)(entry + 4))));
 }
 
+// The effect's update: counts its frames and runs its own update (record 0x94).
 void func_87E11CC0(void) {
     s32 (*temp_v1)();
     void *temp_v0;
@@ -1186,6 +1187,7 @@ void func_87E11E18(s32 arg0, s32 arg1) {
 //@src/3A00.c
 extern s32 func_87F08E3C(void *, s32);
 
+// Sets up a pool of count effect models (D_87E1AAE0) sharing one quad list; each slot gets a record.
 void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {
     unk_func_87E11E48_item *items;
     unk_func_87E11E48_record *records;
@@ -1210,6 +1212,7 @@ void func_87E11E48(s32 *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void *func_87F025B8(void *, void *);
+// Takes an effect from the pool: its model, its update and its player.
 void *func_87E12070(void *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
     void *temp_a0;

@@ -344,6 +344,7 @@ void func_81403400(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 /* mkdraft:func_81403400 end */
 
+// A bit per controller that drives one of the side's selections.
 s32 func_81403710(void *arg0) {
     s8 *entry;
     u8 result = 0;
@@ -428,6 +429,7 @@ void func_81403918(s32 arg0, s32 arg1, s32 arg2) {
     func_81403244((Fragment12Rows *)(arg0 + 8), arg1, arg2);
 }
 
+// Clear the side's picks: the moving rows go back to the slots and both selections' orders are emptied.
 s32 func_81403938(s32 arg0)
 {
     f64 alignmentPad;
@@ -1048,8 +1050,10 @@ s32 func_81404CA4(void *arg0)
   return 0;
 }
 
+// The number of entries picked so far.
 s32 func_81404D00(void *arg0) { s32 i=0; s32 count=*(s8 *)((u8 *)arg0+0x12); u8 *p=arg0; if(count<=0) goto done; loop: if(*(s8 *)((u8 *)p+0xA)<0) return i; ++i; p=(u8 *)p+1; if(i<count) goto loop; done: return count; }
 
+// The sum of the picked entries' levels.
 s32 func_81404D44(void *arg0)
 {
     s32 count;
@@ -1085,6 +1089,7 @@ loop:
     return sum;
 }
 
+// Whether entry arg1 is already picked.
 s32 func_81404DA0(void *arg0, s32 arg1)
 {
   s8 limit;
@@ -1966,6 +1971,7 @@ s32 func_81407258(void *arg0) {
 
 #define MGR (*(u8 **)(arg0 + 0x14F30))
 
+// Write the picks back into the battle (setup->unk_840): per side, the picked Pokemon first, then the rest.
 void func_81407310(u8 *arg0) {
     s32 i;
     u8 *r;

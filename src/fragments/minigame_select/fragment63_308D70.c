@@ -112,6 +112,7 @@ void func_87E05874(s32 arg0, s32 arg1) {
     }
 }
 
+// The banner's twelve game icons: the selected one fades in, the others out.
 void func_87E05944(void) {
     s32 temp_t0;
     s32 var_a0;
@@ -293,6 +294,7 @@ void func_87E06068(s32 arg0) {
 extern void *func_87F025B8(void *, void *);
 extern void func_87F0AFD0(void *, void *, void *, void *);
 
+// The cursor (kind 0, its texture showing which controller chooses) and its shadow (kind 1), which follows it.
 void func_87E06100(void *arg0) {
     f32 temp_fs0;
     s32 temp_v0_2;
@@ -474,6 +476,7 @@ u32 func_87E067F0(s32 arg0, s32 arg1) {
     return D_87E19B4C[arg0];
 }
 
+// Draws each card's picture into its render target.
 void func_87E06808(s32 arg0) {
     u8 *var_s1;
     s32 var_s2;
@@ -512,6 +515,7 @@ extern s32 func_80040E80(s32, void *);
 extern s32 func_87F08E7C(u16, u16, u8, u8, s32);
 extern void func_87F0BD30(u8 *, u16, u16, s32);
 
+// The banner: its model, display list and panel, and the twelve icons' textures (hidden at first).
 void func_87E069A4(u8 *arg0) {
     s32 state;
     s32 sp28;
@@ -772,6 +776,7 @@ s32 func_87E07278(u8 *arg0) {
     return count;
 }
 
+// Marks games as played (session 0x21F4); once all twelve are, the set starts over.
 void func_87E072FC(void *a, u16 b) {
     u8 *p;
     p = *(u8 **)((u8 *)a + 368);
@@ -842,6 +847,7 @@ void func_87E0736C(void *arg0) {
 
 /* mkdraft:func_87E074BC begin */
 
+// The computer's input when no player chooses: steps toward the target game (D_87E19B7C's neighbours), then A.
 u16 func_87E074BC(u8 *arg0) {
     u8 *record;
     u16 result;
@@ -901,6 +907,7 @@ extern s32 func_87E05400(u32);
 extern void func_87E072FC(void *, u16);
 
 
+// A player (or the computer) chooses (mode 1): the D-pad moves between neighbouring cards, A confirms, B backs out.
 void func_87E076E0(void *arg0) {
     u8 *table;
     u16 buttons;
@@ -1014,6 +1021,7 @@ void func_87E079FC(s32 arg0) {
 
 /* mkdraft:func_87E07A2C begin */
 
+// A random game not played yet, the target the computer steps toward.
 s32 func_87E07A2C(u8 *state) {
     s32 selection;
     s32 used_bit;

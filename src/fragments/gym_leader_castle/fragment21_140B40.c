@@ -73,12 +73,15 @@ s32 func_82500BC0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+// 'r_cl': colour holder of the window frame.
 s32 func_82500CF0(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); if (arg0 != 0) { if (arg0 != 1) { } } else { D_82508FA4[index] = arg1; } return 0; }
 
+// 'r_rg': the frame image, faded with the window.
 s32 func_82500D24(s32 arg0, void *arg1) { s32 index = *(s32 *)((u8 *)arg1 + 0x20); switch (arg0) { case 0: D_82508FAC[index] = arg1; break; case 1: *(u8 *)((u8 *)arg1 + 0x2F) = D_82508F94; break; } return 0; }
 
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D1FC(u8 *);
+// 'clmp': stretches its image left and right of the 'r_rg' frame.
 s32 func_82500D68(s32 arg0, u8 *arg1) {
     s32 pad0; // FAKE
     s32 index;
@@ -135,6 +138,7 @@ void func_82500EF4(s32 x, s32 y, s32 tex, u8 *env, u8 *prim) {
 extern s32 func_8004C990(s32, s32);
 void func_82500EF4(s32, s32, s32, u8 *, u8 *);
 
+// 'r_li': drawn in the 'r_cl' colours.
 s32 func_82501034(s32 arg0, u8 *arg1) {
     s32 index;
     u8 *entry;
@@ -162,6 +166,7 @@ s32 func_82501034(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+// 'wind': the window panel; follows the fade's size while it opens.
 s32 func_825010F8(s32 arg0, u8 *arg1) {
     s32 index;
     s32 dx;
@@ -200,6 +205,7 @@ s32 func_825010F8(s32 arg0, u8 *arg1) {
     return 0;
 }
 
+// 'slif': shown once the window has its full size.
 s32 func_82501244(s32 arg0, void *arg1) { s32 index; u8 *entry; index = *(s32 *)((u8 *)arg1 + 0x20); if ((arg0 != 0) && (arg0 == 1)) { entry = (u8 *)&D_82508F88 + index * 2; if ((*(s16 *)(entry + 0x34) == D_82508F96) && (*(s16 *)(entry + 0x38) == D_82508F98)) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 
 extern s32 func_8004DC6C(s32);
@@ -1007,6 +1013,7 @@ void func_82502960(void) {
     func_82507D90();
 }
 
+// Index of the entry with this trainer id (0 if none).
 s32 func_82502DDC(void *arg0, s32 arg1, u16 arg2)
 {
   void *new_var;
@@ -1035,6 +1042,7 @@ s32 func_82502DDC(void *arg0, s32 arg1, u16 arg2)
   return result;
 }
 
+// Index + 1 of the entry with this trainer id (0 if none).
 s32 func_82502E20(void *arg0, s32 arg1, s32 arg2)
 {
   s32 result = 0;

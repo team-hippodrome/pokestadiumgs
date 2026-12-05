@@ -236,6 +236,7 @@ extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
 
+// Slide in: offset goes from the start offset to 0.
 void func_82504E38(void *arg0, void *arg1) {
     f32 ratio;
     s32 max = D_82508800;
@@ -261,6 +262,7 @@ void func_82504E38(void *arg0, void *arg1) {
 extern f32 (*D_8160BD18)(f32);
 
 
+// Width change: start_width to target_width.
 void func_82504FB4(void *arg0, void *arg1) {
     f32 ratio;
     s32 max = D_82508804;
@@ -291,6 +293,7 @@ extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
 
+// Move: start position to target position.
 void func_825050EC(void *arg0, void *arg1) {
     f32 ratio;
     s32 max = D_82508808;
@@ -317,6 +320,7 @@ extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
 
+// Slide out: offset goes from 0 to the transition offset.
 void func_825052A0(void *arg0, void *arg1) {
     f32 temp_fs0;
     s16 temp_v0;
@@ -347,6 +351,7 @@ extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 
 
+// Colour, text and image change: color goes from start_color to target_color, then the pending values apply.
 void func_82505420(void *arg0)
 {
   u8 *node = (u8 *) arg0;
@@ -889,6 +894,7 @@ void func_82507000(s16 *arg0) {
     }
 }
 
+// State 3 (func_82507B6C): resize the primary window, then move the records to their rows.
 void Fragment21_UpdateLayoutTransition(void *context) {
     s16 target_value;
     s16 step;
@@ -949,6 +955,7 @@ void Fragment21_UpdateLayoutTransition(void *context) {
     }
 }
 
+// State 5 (func_82507BD0): collapse the rows back into the primary window.
 void func_82507250(void *arg0) {
     s16 temp_a2;
     s32 temp_a1;
@@ -1006,6 +1013,7 @@ void func_82507250(void *arg0) {
     }
 }
 
+// State 6: slide every record out, the rows first.
 void Fragment21_UpdateCloseTransition(void *context) {
     s16 primary_count;
     s16 secondary_count;

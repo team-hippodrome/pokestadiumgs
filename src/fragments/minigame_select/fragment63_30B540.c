@@ -123,6 +123,7 @@ s32 func_87E07E08(void *arg0) {
     return count;
 }
 
+// The first selected player whose score (plus the round's points, unless already tested) reaches the target.
 s32 func_87E07E38(s32 arg0) {
     s32 ret = -1;
     s32 found = 0;
@@ -150,6 +151,7 @@ s32 func_87E07E38(s32 arg0) {
     return ret;
 }
 
+// The first player whose score reaches the target, or -1.
 s32 func_87E07ED8(s32 arg0) {
     s32 i;
     s32 ret;
@@ -177,6 +179,7 @@ void func_87E07F18(s32 arg0) {
 }
 
 /* mkdraft:func_87E07F4C begin */
+// The best score.
 s32 func_87E07F4C(void *arg0) {
     s32 next;
     s32 value;
@@ -207,6 +210,7 @@ s32 func_87E07F4C(void *arg0) {
 }
 /* mkdraft:func_87E07F4C end */
 
+// Marks the leaders (players with the best, nonzero score) as tested.
 void func_87E07F98(void *arg0) {
     typedef struct {
         s32 id;
@@ -231,6 +235,7 @@ void func_87E07F98(void *arg0) {
     }
 }
 
+// Returns 1 when a leader is also selected.
 s32 func_87E0808C(void *arg0) {
     typedef struct {
         s32 pad[5];
@@ -254,6 +259,7 @@ s32 func_87E0808C(void *arg0) {
     return result;
 }
 
+// Clears the four player records (arg0 is the session's block at 0x2188; the records start 8 bytes in).
 void func_87E080F8(s32 arg0) {
     u8 *entry = (u8 *)arg0 + 8;
     s32 i;
@@ -288,6 +294,7 @@ void func_87E08168(void *arg0) {
 /* mkdraft:func_87E081A0 begin */
 
 
+// Sets flag 0x20 on each player whose score after this round reaches the target.
 void func_87E081A0(void *arg0) {
     u8 *ptr;
     s32 value;
@@ -424,6 +431,7 @@ s32 func_87E08564(s32 arg0) {
     return result;
 }
 
+// Player arg1 won: picks the prize outcome and starts the podium.
 void func_87E085CC(F63_088E0_Owner *arg0, s32 arg1) {
     s32 var_v1;
     arg0->state = 4;
@@ -514,6 +522,7 @@ extern void func_87E12830(void *);
 extern void func_87E12900(void *);
 extern void func_87E129D0(void *);
 extern void func_87E0168C(s32, s32, s32);
+// Back from a game: shows the round's results.
 void func_87E088E0(F63_088E0_Owner *p) {
     s32 i;
 
@@ -642,6 +651,7 @@ void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
 
 extern s32 func_87E0B0EC(s32);
 extern void func_80021ED8(s32);
+// State 0: the target-score picker.
 void func_87E08CD8(s32 arg0) {
     s32 sp24;
     s32 temp_v0;
@@ -722,6 +732,7 @@ extern s32 func_87E0F144(u8 *, s32);
 extern void func_87E12AA0(u8 *, s32, s32);
 
 
+// State 1: the round's intro, the die, then the rules.
 void func_87E08EF0(void *arg0) {
     s32 mode;
     s32 selected;
@@ -877,6 +888,7 @@ void func_87E08EF0(void *arg0) {
 /* mkdraft:func_87E08EF0 end */
 
 extern s32 func_87E078DC(void *);
+// State 2: the twelve-game picker.
 void func_87E094C0(void *arg0) {
     s32 result;
 
@@ -900,6 +912,7 @@ extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 
 
+// After the results: a winner goes to the podium, otherwise wait for A and play on.
 void func_87E09514(F63_088E0_Owner *arg0) {
     s32 temp_v0;
     s32 sp18;
@@ -944,6 +957,7 @@ extern void func_87E10EA8(s32);
 extern void func_87E10F2C(s32);
 
 
+// State 3: the results of a round.
 void func_87E09654(F63_088E0_Owner *arg0) {
     s32 sp44;
     s32 var_a2;
@@ -1097,6 +1111,7 @@ extern void func_800279C4(s32);
 extern s32 func_87E0E88C(void *);
 extern void func_87E15478(s32);
 
+// State 4: the podium comes in.
 void func_87E09C20(s32 arg0) {
     s32 sp2C;
     s32 var_v1;
@@ -1169,6 +1184,7 @@ extern void func_87E15504(void *, s32);
 
 extern void func_87E155DC(void *);
 
+// State 5: the prize message.
 void func_87E09F20(u8 *arg0) {
     s32 update;
     s32 variation;
@@ -1231,6 +1247,7 @@ extern s32 func_87E15698(s32);
 extern s32 func_87F0F2B8(s32, s32);
 extern void func_87F0F390(s32);
 
+// State 6: the prize goes to the Game Boy cartridge.
 void func_87E0A1B8(s32 arg0) {
     s32 sp2C;
     s32 sp28 = 1;
@@ -1386,6 +1403,7 @@ void func_87E0A7C8(s32 arg0) {
 
 extern void WidgetTree_OpenMessagePanel_fragment63(s32);
 
+// States 4 to 8 draw the panels and the podium.
 void func_87E0A800(s32 arg0) {
     func_87E0F124(arg0 + 0x8C);
     func_87E00590();

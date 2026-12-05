@@ -534,6 +534,7 @@ void func_8130EA8C(u8 *arg0, u8 *arg1) {
 }
 // The 0x20-byte record func_8130EB04 copies to +0x3C (func_81601A38 initializes it otherwise).
 extern void func_8130F5AC(u8 *arg0);
+// The 0x20-byte record func_8130EB04 copies to +0x3C (func_81601A38 initializes it otherwise).
 void func_8130EB04(u8 *arg0, s16 arg1, u8 *arg2, s16 arg3, unk_D_8130EB04 *arg4, unk_func_8130D45C *arg5,
                    unk_func_8130D45C *arg6, s32 arg7) {
     *(s32 *)(arg0 + 4) = arg7;

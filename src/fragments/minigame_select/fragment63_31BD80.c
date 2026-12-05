@@ -13,6 +13,7 @@ extern void func_80007444(Gfx **, s32, s32, s32, s32, u16);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
 
+// Draws a row's panel: its label picture (texture 426) on a cleared 100x26 image.
 void func_87E18410(u8 *arg0) {
     s32 handle;
     s32 *var_t7 = *(s32 **)(arg0 + 12);
@@ -35,6 +36,7 @@ extern void func_87F0B154(void *);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
 
 
+// A row's update: the selected row moves forward and brightens, the others dim.
 void func_87E18504(void) {
     u8 *node;
     Vec3f pos;
@@ -300,6 +302,7 @@ void func_87E18D20(void *arg0) {
 }
 /* mkdraft:func_87E18D20 end */
 
+// Returns 1 once no row is moving.
 s32 func_87E18ECC(void *arg0)
 {
   u8 *new_var;
@@ -330,6 +333,7 @@ extern void func_87E0168C(s32, s32, s32);
 extern void func_87F0277C(s32);
 
 
+// Runs the menu; returns 0 while open, then 1..3 for the picked row or 4 for back.
 s32 func_87E18F08(u8 *arg0) {
     s32 result;
     u16 buttons;

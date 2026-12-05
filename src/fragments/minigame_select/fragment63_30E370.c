@@ -142,6 +142,7 @@ void func_87E0ADA8(u8 *arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4) {
     func_87E11C38(*(*(s32 **)((u8 *)(arg0) + (8))));
 }
 
+// Returns 1 once no panel of the picker is moving.
 s32 func_87E0AE28(void *arg0)
 {
   void *new_var;

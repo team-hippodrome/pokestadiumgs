@@ -544,6 +544,7 @@ void func_823053A8(void) {
 /* mkdraft:func_823055DC begin */
 
 
+// Starts the banners' slide-in one after another (every D_82305C60 frames); state 2 once all are shown.
 void func_823055DC(u8 *arg0) {
     s32 var_s1;
     s32 var_s2;
@@ -635,6 +636,7 @@ void func_8230570C(arg0, var_a1)
     }
 }
 
+// Moves every shown banner to its place (state 4); the sound plays for banner 0.
 void func_8230583C(u8 *arg0)
 {
   s32 var_s2;

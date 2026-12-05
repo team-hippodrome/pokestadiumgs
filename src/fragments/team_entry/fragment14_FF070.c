@@ -81,6 +81,7 @@ void func_8130707C(void *arg0, s32 arg1) {
 
 extern f32 func_8160762C(u8, s32, s32 *, s32 *);
 extern void Fragment11_DrawScrollBar(s32, s32, s32, s32, f32, s32, s32);
+// The scroll bar beside the list.
 void func_81307128(unk_func_81307128 *arg0, s32 arg1, s32 arg2) {
     s32 pad; // FAKE
     s32 sp38;
@@ -214,6 +215,7 @@ const char D_8131254C[] = "Loaded.\n";
 /* mkdraft:func_81307600 begin */
 
 
+// Fills row arg1 with the rentable Pokemon of deck arg1 (or of the rental table for the last row) and sorts it.
 s32 func_81307600(void *arg0p, s32 arg1)
 {
   typedef struct unk_81307600_record
@@ -310,6 +312,7 @@ extern void func_8004D878(u8 *, s32, u8 *);
 #define ST ((F8130785C_Tail *)((u8 *)arg0 + 0x10000))
 #define ENTRY(n) (((u8 (*)[0xCE8])arg1)[n])
 
+// Loads page arg2 of the current deck into arg1's four entries.
 s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
     s32 k;
     s32 idx;
@@ -389,6 +392,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
 #undef ST
 #undef ENTRY
 
+// Loads the three visible pages starting at the scroll position.
 void func_81307C94(void *arg0) {
     s32 var_s0;
     void *var_s1;
@@ -402,6 +406,7 @@ void func_81307C94(void *arg0) {
     } while (var_s0 != 3);
 }
 
+// Points the rows' five sort orders into storage: 30 bytes each per deck, 254 for the rental table row.
 void func_81307D08(void *arg0) {
     s32 offset = 0;
     s32 i;
@@ -527,6 +532,7 @@ extern void func_8160852C(void);
 #define SCALE (*(f32 *)(arg0 + 0x137D0))
 #define OWNER (*(u8 **)(arg0 + 0x137AC) + 0x15370)
 #define sx (x0 + i * 0x80)
+// Draws one page (four Pokemon) of the list at (x0, y), clipped to the list frame at (x1, y1).
 void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
     u8 col[4];
     s32 i;
@@ -614,6 +620,8 @@ extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_816048E0(s32, s32, s32, s32, f32);
 extern f32 (*D_8160BD00)(f32);
 extern void func_81607408(void);
+// Draws the list: three pages, sliding sideways while changing decks (state 7) or vertically while
+// scrolling (state 8), then the cursor.
 void func_8130881C(u8 *arg0, void *arg1) {
     f32 fx;
     f32 fy;
@@ -728,6 +736,7 @@ void func_8130881C(u8 *arg0, void *arg1) {
 
 extern s32 func_8130F578(void *, s32 *);
 extern s32 func_81304444(void *, void *, s32);
+// State 11: the detail window is open on the selected Pokemon; 1 rents it, 2 backs out.
 void func_81308E3C(void *arg0)
 {
   struct W
@@ -772,6 +781,7 @@ extern s32 func_8130456C(void *, void *);
 extern s32 func_8160A920(u8 *);
 
 
+// A: open the detail window on the Pokemon under the cursor, if it can be rented.
 void func_81308F54(void *arg0) {
     u8 *table;
     s32 mode;
@@ -807,6 +817,7 @@ void func_81308F54(void *arg0) {
 /* mkdraft:func_81308F54 end */
 
 extern s32 func_8130437C(s32 arg0);
+// B: take back the last pick, or leave the list when the party is empty.
 void func_8130911C(void *arg0) {
     struct S { u8 pad0[0x137AC]; s32 value; u8 gap0[0x20]; f32 fvalue; u8 gap1[0x10]; s32 flag; u8 gap2[0x8]; s32 flag2; u8 gap3[1]; u8 state; };
     struct S *s = arg0;
@@ -832,6 +843,7 @@ end:
 }
 
 extern s32 func_813042E4(s32, void *);
+// Start: confirm the party.
 void func_813091E0(void *arg0) {
     struct S { u8 pad0[0x137AC]; s32 value; u8 gap[0x34]; s32 flag; u8 gap1[0xD]; u8 state; };
     struct S *s = arg0;
@@ -845,6 +857,7 @@ void func_813091E0(void *arg0) {
 /* mkdraft:func_8130924C begin */
 
 
+// R: the next deck that has rentable Pokemon. Each row remembers its scroll position in unk_01.
 void func_8130924C(void *arg0) {
     struct S {
         u8 pad0[0x137A8];
@@ -942,6 +955,7 @@ void func_81309394(void *arg0) {
 /* mkdraft:func_81309394 end */
 
 extern f32 func_816092FC(void);
+// Left.
 void func_813094E0(void *arg0) {
     struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
@@ -957,6 +971,7 @@ void func_813094E0(void *arg0) {
     }
 }
 
+// Right.
 void func_81309550(void *arg0) {
     struct S { u8 pad0[0x137B4]; s16 count; u8 gap0[0x1E]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
@@ -1010,6 +1025,7 @@ void func_813095C4(void *arg0, u16 arg1, s32 arg2) {
     }
 }
 
+// Up: the cursor, or the pages once it is at the top.
 void func_813096B4(void *arg0) {
     struct S { u8 pad0[0x137B6]; s16 count; u8 gap0[0x1C]; s16 x; s16 y; u8 gap1[0x1D]; u8 state; };
     struct S *s = arg0;
@@ -1030,6 +1046,7 @@ void func_813096B4(void *arg0) {
 /* mkdraft:func_81309740 begin */
 
 
+// Scrolls the pages down one.
 void func_81309740(void *arg0, s32 arg1, s32 arg2) {
     typedef struct {
         u8 pad[0x137A8];
@@ -1054,6 +1071,7 @@ void func_81309740(void *arg0, s32 arg1, s32 arg2) {
 }
 /* mkdraft:func_81309740 end */
 
+// Down: the cursor, or the pages once it is at the bottom.
 void func_81309820(void *arg0) {
     struct unk_func_81309820 {
         u8 unk_00000[79798];
@@ -1078,6 +1096,7 @@ void func_81309820(void *arg0) {
     }
 }
 
+// C-right: cycles the sort order and goes back to the top.
 void func_813098B0(void *arg0) {
     struct S { u8 pad0[0x137B4]; s16 count; s16 count2; u8 gap[0x41]; u8 value; };
     struct S *s = arg0;
@@ -1094,6 +1113,7 @@ void func_813098B0(void *arg0) {
 }
 
 
+// State 3: input.
 void func_81309928(struct State *arg0) {
     struct State { u8 pad[0x137D0]; f32 value; u8 gap[0x10]; s32 dirty; u8 gap2[0xF]; u8 idx; };
     u8 *record;
@@ -1124,6 +1144,7 @@ void func_81309ACC(u8 *arg0) {
 
 extern f32 func_816092FC(void);
 
+// States 7-10: run the slide; when it ends, keep going if the button is still held.
 void func_81309AE0(void *arg0) {
     struct State {
         u8 pad0[0x137D4];
@@ -1197,6 +1218,7 @@ void func_81309D00(u32 arg0)
 }
 
 extern f32 func_816092FC(void);
+// State 5: open.
 void func_81309D34(void *arg0) {
     struct S { u8 pad[0x137D0]; f32 value; };
     struct T { u8 pad[0x137F5]; u8 state; };
@@ -1209,6 +1231,7 @@ void func_81309D34(void *arg0) {
 }
 
 extern f32 func_816092FC(void);
+// State 6: close.
 void func_81309DD8(void *arg0) {
     struct S { u8 pad0[0x137D0]; f32 value; u8 gap0[0x10]; s32 status; u8 gap1[0xD]; u8 state; };
     struct S *s = arg0;
@@ -1236,6 +1259,7 @@ f32 func_81309E80(f32 arg0) {
 }
 
 extern f32 func_816092FC(void);
+// Eases the deck arrows out (x: left, y: right) after a deck change and back in.
 void func_81309EB0(void *arg0) {
     struct S { u8 pad[0x137C0]; f32 x; u8 pad4[4]; f32 y; u8 pad10[0x10]; s32 fy; s32 fx; };
     struct S *s = arg0;

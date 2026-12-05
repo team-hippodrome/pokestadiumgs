@@ -33,6 +33,7 @@ s32 func_87C0177C(s16 *arg0) {
     return count - 1;
 }
 
+// the transform track `index` of the node's model: its big-endian header (flags at 0, frame count at 0xA)
 u8 *func_87C017D0(void **arg0, s32 arg1) {
     u8 *state = func_87C01730(arg0);
 

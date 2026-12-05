@@ -100,6 +100,7 @@ void func_87F0D5B8(u8 *arg0) {
     func_87F0277C(arg0 + 0xC);
 }
 /* mkdraft:func_87F0D600 begin */
+// Draws the highlight picture (texture 0x174) centred on (arg2, arg3) for a player whose record has flag 0x20.
 void func_87F0D600(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     s32 sp6C;
     u8 *sp68;

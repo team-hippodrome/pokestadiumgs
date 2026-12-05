@@ -147,6 +147,7 @@ void func_87E0CDAC(void *arg0) {
     }
 }
 
+// Marks arg1's marks from its score on, arg2 of them, as new (pulsing).
 void func_87E0CDDC(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *entry;
     u8 *temp_v1;
@@ -170,6 +171,7 @@ void func_87E0CDDC(u8 *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+// Marks arg1's last arg2 marks as lost (dimmed).
 void func_87E0CE60(u8 *arg0, s32 arg1, s32 arg2) {
     u8 *temp_a3;
     u8 *temp_v0;
@@ -379,6 +381,7 @@ void func_87E0D75C(u8 *arg0) {
     }
 }
 
+// Marks the best scores; returns 1 on a tie (the roulette then cycles among them).
 s32 func_87E0D7D8(u8 *arg0) {
     s32 i;
     s32 selected;
@@ -422,6 +425,7 @@ s32 func_87E0D7D8(u8 *arg0) {
 }
 
 extern void func_87E13558(u8 *, f32, f32, f32, s32);
+// Marks the worst scores; a single one is pointed at.
 void func_87E0D8EC(u8 *arg0) {
     s32 selected;
     s32 i;
@@ -550,6 +554,7 @@ extern void func_87F026E8(void *, void *);
 
 extern void Audio_PlayDefaultSound(u16);
 extern void func_87F0B4AC(void *, f32 *, f32 *, s16 *);
+// A mark flying from one panel to another: pulses on arrival, then counts for the selected player.
 void ListSlots_UpdateTransferAnimation(void) {
     unk_func_87F0277C *state;
     u8 *context;
@@ -590,6 +595,7 @@ void ListSlots_UpdateTransferAnimation(void) {
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 
+// Sends a mark from the chosen panel (selected) to the selected player's panel.
 void func_87E0DE34(void *arg0)
 {
   typedef struct 
@@ -682,6 +688,7 @@ s32 func_87E0E110(void *arg0) {
     return sp24;
 }
 
+// An effect that arrived: the player (record->player) gains a mark.
 void func_87E0E2C8(void *arg0) {
     s32 *var_v1 = *(s32 **)((u8 *)arg0 + 56);
     u8 *var_a2 = *(u8 **)((u8 *)arg0 + 32);
@@ -724,6 +731,7 @@ void func_87E0E32C(void) {
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
 
+// Sends one mark to every selected player whose score is below the target.
 void func_87E0E3EC(u8 *arg0) {
     SlotRecord *record = (SlotRecord *)(*(u8 **)(arg0 + 4) + 0x2190);
     u8 *entry;
@@ -806,6 +814,7 @@ s32 func_87E0E714(u8 *arg0) {
     }
     return sp24;
 }
+// Returns 1 once no panel is moving.
 s32 func_87E0E850(void *arg0)
 {
   s32 var_v1;
@@ -971,6 +980,7 @@ void func_87E0F124(s32 arg0) {
     func_87F0AF4C(arg0 + 16);
 }
 
+// The panel slot of player arg1.
 s32 func_87E0F144(void *arg0, s32 arg1) {
     s32 new_var;
     new_var = *((s32 *) (((u8 *) arg0) + 0x18));

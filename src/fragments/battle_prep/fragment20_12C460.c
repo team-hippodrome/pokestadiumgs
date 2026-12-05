@@ -382,6 +382,7 @@ done_default:
     return result;
 }
 
+// Returns the first free panel (type 0) of the arg1 panels at arg0.
 s16 *func_82604C08(s16 *arg0, s32 arg1)
 {
     s16 *new_var;
@@ -408,6 +409,7 @@ s16 *func_82604C08(s16 *arg0, s32 arg1)
     return result;
 }
 
+// Returns the panel of type arg0 and index arg1 among the arg3 panels at arg2.
 void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 var_v0;
     u8 *var_a0;
@@ -2389,6 +2391,7 @@ void func_82609730(void *arg0, s32 arg1) {
     }
 }
 
+// arg2 is the panel's image (payload offset 0 of types 4 and 6).
 void func_82609868(void *arg0, s32 arg1, s32 arg2) {
     static s16 D_826156C0[] = { 8, 416 };
     static s16 D_826156C4[] = { 9, 61 };
@@ -2949,6 +2952,7 @@ void func_8260BE24(u8 *arg0, s32 arg1) {
 /* mkdraft:func_8260BEF4 begin */
 s32 func_80064590(s32, s32);                        /* extern */
 
+// Draws a type 6 panel's HP bars.
 void func_8260BEF4(u8 *arg0, s32 arg1) {
     static s16 D_826156E8[] = { 151, 16 };
     static s16 D_826156EC[] = { 150, 18 };
@@ -4128,6 +4132,8 @@ void func_8260F108(unk_func_8260F108 *state) {
     }
 }
 extern s32 func_8004E0F0(s32, s32, s32);
+// Loads row arg1's trainer image; in this mode the context's 0x58 pairs hold
+// (image id, index) per row.
 s32 func_8260F49C(s32 arg0, s32 arg1) {
     s32 value;
     s32 result;
@@ -4142,6 +4148,7 @@ s32 func_8260F49C(s32 arg0, s32 arg1) {
     return result;
 }
 
+// Icon-slot callback (func_80043BD4): draws the backdrop texture over the slot's image.
 void func_8260F4E4(void *arg0) {
     s32 width;
     s32 height;
@@ -4789,6 +4796,7 @@ s32 func_82610D14(void) {
 
 /* Retail takes one argument; func_82610EE8 passes a second one that is ignored. */
 #ifdef CC_CHECK
+// Nonzero once every type 1 card row has faded its cards in.
 s32 func_82610D6C(s16 *arg0, s32 arg1) {
 #else
 s32 func_82610D6C(arg0)
@@ -4821,6 +4829,7 @@ s16 *arg0;
 }
 
 void *func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
+// Nonzero once both type 6 team panels have faded their icons in.
 s32 func_82610E34(s32 arg0) {
     s32 found;
     s32 i;
@@ -4913,6 +4922,8 @@ void func_82610FF8(s16 *arg0) {
 }
 
 extern void func_82607734(void *, s32);
+// Waits for the active panels to settle, then slides in the first card row that
+// has a pick (d1.sel != -1) and the speech line beside it.
 void func_82611184(u8 *arg0)
 {
   s32 pad[2];
@@ -4978,6 +4989,7 @@ extern void func_826078B4(void *);
 extern void func_800226C0(s32);
 extern void * func_82604C40(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 extern void func_82606784(u8*a0,s32 a1,s32 a2,s32 a3);
+// Points the speech line's arrow at the picked card, then waits for A or a timeout.
 void func_826112CC(u8 *arg0) {
     s32 pad;
     u8 *sp28;
@@ -5216,6 +5228,7 @@ s32 func_826119A4(s32 arg0, s32 arg1, s16 *arg2) {
 extern s32 D_826153D4;
 extern s32 D_826153D8;
 extern s32 D_826153DC;
+// Drains or refills each team's HP bars toward their targets, a few icons at a time.
 void func_826119DC(void *arg0_) {
 #define arg0 ((u8 *)arg0_)
     s32 flag;
@@ -6599,6 +6612,7 @@ void func_82614190(void *arg0) {
     } while (var_s2 != 0x33E0);
 }
 
+// Two passes over the type 1 card rows: func_8260CC24 draws the cards' lower then upper part.
 void func_82614250(void *arg0) {
     unsigned short state1;
     s16 state2;

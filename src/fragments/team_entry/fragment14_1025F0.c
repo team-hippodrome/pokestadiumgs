@@ -8,6 +8,7 @@
 #include "audio_cue_dispatch.h"
 #include "controller.h"
 
+// Opens the rental list from the rectangle arg3.
 s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     struct Copy { u8 bytes[8]; };
     struct State {
@@ -47,6 +48,7 @@ s32 func_8130A460(void *arg0, s32 arg1, s32 arg2, void *arg3) {
     return 1;
 }
 
+// Closes the rental list (from state 4).
 s32 func_8130A570(void *arg0, s32 arg1) {
     struct S { u8 pad0[0x137F0]; s32 value; u8 gap0; u8 state; u8 gap1[4]; u8 mode; };
     struct S *s = arg0;
@@ -79,6 +81,7 @@ void *arg0;
     }
 }
 
+// Back to input after a pick (from state 4).
 s32 func_8130A708(u8 *arg0) {
   u8 *new_var;
   int new_var2;
@@ -102,6 +105,7 @@ s32 func_8130A760(const u8 *arg0) {
 /* mkdraft:func_8130A778 begin */
 
 
+// Sorts sort order arg1 of a row by callback(species): a bubble sort that permutes items[arg1].
 void func_8130A778(u8 *arg0, s32 arg1, u8 (*callback)(u8)) {
     u8 buffer[0x100];
     s32 i;
@@ -254,6 +258,7 @@ s32 func_8130AA18(u8 *arg0) {
 }
 
 
+// Whether box arg1 is not the selected one, or the view is busy.
 s32 func_8130AA54(u8 *arg0, s32 arg1) {
     u8 *base = arg0 + 0x8000;
     return (arg1 != base[0x6914] + base[0x6915])
@@ -297,6 +302,7 @@ extern void func_8160B3E0(s32, s32, s32, s32, s32, s32, f32, s32, s16 *, s32, s3
 
 extern f32 (*D_8160BD08)(f32);
 
+// Draws one box's panel at row arg2.
 void func_8130AC40(unk_func_8130B06C *arg0, s32 arg1, s32 arg2, f32 arg3) {
     unk_D_8131209C color = D_8131209C;
     s16 rect[4];
@@ -397,6 +403,7 @@ void func_8130B0E0(unk_func_8130B06C *arg0) {
     }
 }
 
+// Brings the ring to the scroll position: steps one panel at a time, or reloads all three after a jump.
 void func_8130B12C(void *arg0) {
     u8 *base=(u8 *)arg0+0x8000;
     s32 value=(s32)*(f32 *)(base+0x68F8);
@@ -412,6 +419,7 @@ void func_8130B12C(void *arg0) {
 }
 
 extern s32 func_8160A33C(s32 arg0, s32 arg1);
+// The panel of the selected box.
 s32 func_8130B1F4(u8 *arg0) {
     u8 *base = arg0 + 0x8000;
     return func_8160A33C(*(s32 *)(base + 0x68E8), base[0x6914]);
@@ -530,6 +538,7 @@ f32 func_8130B4E8(unk_func_8130B06C *arg0, s16 *rect) {
 
 extern void func_8160B5BC(void *, s16 *);
 extern void func_8130EB04(void *, s32, void *, s32, s32, s16 *, s16 *, s32);
+// Opens the detail window on the Pokemon under the box cursor (unless it is already shown, when arg1 is set).
 s32 func_8130B620(void *arg0, s32 arg1)
 {
     struct AddressRecord8130B620 {
@@ -649,6 +658,7 @@ void func_8130B9F4(void *arg0) {
     func_8130B95C(arg0);
 }
 
+// A on a box.
 void func_8130BA48(void *arg0) {
     u8 *record = (u8 *)func_8130B1F4((u8 *)arg0);
     u8 *saved = (u8 *)arg0;
@@ -673,6 +683,7 @@ void func_8130BA48(void *arg0) {
 }
 
 
+// State 2: input.
 s32 func_8130BADC(void *arg0) {
     struct S { u8 pad[0xE8F0]; f32 f0; f32 f1; f32 f2; f32 f3; u8 pad1[0xC]; s32 word; u8 pad2[2]; u8 state; };
     u8 *p = (u8 *)arg0;
@@ -706,6 +717,7 @@ s32 func_8130BADC(void *arg0) {
 
 extern s32 func_8160B6E4(s32 arg0);
 extern void func_8160B828(s32 arg0);
+// State 7: the panel's own cursor; B closes the detail window.
 s32 func_8130BC44(void *arg0) {
     struct St {
         u8 pad0[0xE8EC];
@@ -756,6 +768,7 @@ s32 func_8130BD2C(void *arg0) {
 extern f32 func_816092FC(void);
 extern void func_8160A780(s32, s32);
 extern void func_8160B9A0(u8 *, s32, s32);
+// State 10: release the box's Pokemon one by one, then delete the box.
 s32 func_8130BDB8(unk_func_8130B06C *arg0) {
     u8 *record = (u8 *)func_8130B1F4((u8 *)arg0);
     s32 done;
@@ -849,6 +862,7 @@ s32 func_8130C0BC(void *arg0) {
 
 extern s32 func_8160A8DC(s32);
 extern s32 func_81311C70();
+// State 4: the box's command menu.
 s32 func_8130C14C(void *arg0) {
     s32 id;
     void *entry;
@@ -885,6 +899,7 @@ s32 func_8130C14C(void *arg0) {
 }
 
 extern f32 func_816092FC(void);
+// State 5: the rows slide to the scroll position.
 s32 func_8130C270(void *arg0) {
     struct S { u8 pad0[0xE8F8]; f32 value; u8 gap0[0x16]; u8 state; u8 gap1[2]; u8 count; };
     struct S *s = arg0;
@@ -996,6 +1011,7 @@ extern void Fragment11_DrawScrollBar(s32, s32, s32, s32, f32, s32, s32);
 extern const u8 D_81312640[8];
 
 
+// Draws the box view's frame, title and scroll bar. arg0 is the frame rectangle (x, y, width, height).
 void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg5) {
     u8 buf[0x80];
     u16 unk56;
@@ -1099,6 +1115,7 @@ void func_8130CB5C(u8 *arg0, s32 arg1) {
     }
 }
 
+// The box view's result once closed: -1 cancelled, otherwise the chosen box + 1.
 s32 func_8130CDD4(void *arg0) {
     u8 *base = (u8 *)arg0 + 0x8000;
     s32 result;

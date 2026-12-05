@@ -118,6 +118,7 @@ s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2) {
 extern void func_8005487C(void *);
 extern void func_80055EF0(void *, s32);
 extern void func_80054210(void *);
+// Loads the options from the save data.
 void func_82100658(void *arg0) {
     s32 flag;
     func_8005487C((u8 *)arg0 + 0x20);
@@ -128,6 +129,7 @@ void func_82100658(void *arg0) {
 }
 
 extern void *func_8005049C(void *, s32);
+// Shows (arg1 != 0) or hides the nodes listed in D_821040A4 (ending with '_END').
 void func_821006AC(s32 arg0, s32 arg1) {
     s32 *p = D_821040A4;
     if (*p != 0x5F454E44) {
@@ -201,6 +203,7 @@ s32 func_821008BC(unk_func_821008BC *state) {
     if (state->unk_71 < second) state->unk_71 = second;
 }
 
+// Writes the options back to the save data when they changed.
 void func_82100A40(void *arg0) {
     typedef struct {
         s32 data[12];
@@ -266,6 +269,7 @@ extern f32 func_82101AB4();
 extern f32 func_82101AFC();
 extern f32 func_82101B44();
 extern void func_82102190(void *, f32, f32, f32);
+// Moves the cursor (arg1 != 0) and steers the sparkles towards the current button.
 void func_82100C50(void *arg0, s32 arg1) {
     s32 padding;
     f32 sp28;
@@ -453,6 +457,9 @@ extern f32 func_82101B44();
 extern void func_82101D88(void *, f32, f32, f32);
 
 
+// Builds the map's screen: loads the archives, runs the layout (archive 6 entry 0x12, or 0x98 once unk_34 is set),
+// picks the button list from D_82103D70 and hooks the callbacks to the named nodes. arg1 is the result whose button
+// starts selected; arg2 places the sparkles on it.
 void func_82101094(void *arg0, s32 arg1, s32 arg2) {
     void *state;
     s32 *entry;
@@ -656,6 +663,7 @@ s32 fragment25_main(s32 arg0, s32 arg1) {
     return D_82104174;
 }
 
+// Counts the records of a button list.
 s32 func_821016F0(void *arg0) {
     u8 *p = arg0;
     while (*(s32 *)p != 0) {
@@ -778,6 +786,7 @@ void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4) {
 }
 
 extern void func_800226C0(s32);
+// Moves the cursor to the neighbor of the first of D_82104104's buttons pressed.
 void *func_821019AC(void *arg0, void *arg1) {
     void *result;
     u8 *entry;
@@ -801,6 +810,7 @@ void *func_821019AC(void *arg0, void *arg1) {
     return result;
 }
 
+// Shows each button's image with its map image (the record's), every frame.
 void func_82101A30(void *arg0)
 {
   s32 new_var;
@@ -835,6 +845,7 @@ void func_82101A30(void *arg0)
     while (var_a1 < ((*((s32 *) (((u8 *) arg0) + 8))) << 5));
   }
 }
+// The point on the button's image that the sparkles circle, and their radius.
 f32 func_82101AB4(u8 *arg0) {
     return ((f32)*(s16 *)(*(u8 **)(arg0 + 0) + 0x0C) *
             (*(f32 *)(*(u8 **)(arg0 + 8) + 0x2C) + 1.0f) * 0.5f) +

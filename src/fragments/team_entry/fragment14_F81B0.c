@@ -31,6 +31,7 @@ s32 func_81300064(s32 arg0) {
     return 0;
 }
 
+// Requests phase arg1; Fragment14_EnterSelectionState runs at the start of the next update.
 void func_813000BC(void *arg0, s32 arg1) {
     typedef struct {
         u8 pad_0[0x1A141];
@@ -45,6 +46,7 @@ void func_813000BC(void *arg0, s32 arg1) {
 
 void func_813000DC(u8 *arg0) {}
 
+// Whether fewer than two slots are human players.
 s32 func_813000E4(void *arg0) {
     s32 var_v1;
     s8 temp_a0;
@@ -105,6 +107,7 @@ extern void Fragment14_ResetGrid(u8 *, s32, s32, s32, void *);
 extern void func_81601A38(s32 *, s32);
 extern void func_81601A78(s32 *, s32);
 extern void func_81601B00(s32 *, s32, s32);
+// The grid's controller mask: bit 0, plus the slot's controller.
 void func_81300244(s32 arg0, s32 arg1, s32 arg2) {
     func_81601A38(&D_81312A40, 0);
     func_81601A78(&D_81312A40, 1);
@@ -117,6 +120,7 @@ void func_81300244(s32 arg0, s32 arg1, s32 arg2) {
 /* mkdraft:func_813002D0 begin */
 
 
+// The current slot's controller, or 0 for a computer slot.
 s32 func_813002D0(void *arg0) {
     Fragment14SetupState *state;
     s8 value;
@@ -133,6 +137,7 @@ s32 func_813002D0(void *arg0) {
 }
 /* mkdraft:func_813002D0 end */
 
+// The next slot from arg1 in direction arg2 that takes part (unk_900 >= -1), or one past either end.
 s32 func_81300314(void *arg0, s32 arg1, s32 arg2) { u8 *base = (u8 *)arg0 + 0x18000; do { arg1 += arg2; if (arg1 < 0 || arg1 >= 4) break; if (*(s8 *)(*(u8 **)(base + 0x2148) + arg1 + 0x900) >= -1) break; } while (1); return arg1; }
 
 extern void func_80057944(s32);
@@ -155,6 +160,8 @@ extern s32 func_8130A460(void *, s32, s32, void *);
 extern s32 func_81304178(u8 *, s32, s32, s32);
 extern s32 func_8160A844(void *, void *, s32, s32);
 extern void Fragment14_AdvanceSelectionSlot(void *, s32);
+// Sets up the rental list and the party panel for the current slot. arg1: the controller; arg2: the Game Pak slot
+// whose trainer name to show; arg3: start from an empty party (else the slot's saved one).
 void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     char name[16];
     s32 id;
@@ -242,6 +249,7 @@ void func_81300570(Fragment14SetupState *arg0) {
 /* mkdraft:func_81300570 end */
 
 extern void func_813000BC(void *arg0, s32 arg1);
+// Moves to the next taking-part slot in direction arg1 and picks its first phase.
 void Fragment14_AdvanceSelectionSlot(void *arg0, s32 arg1) {
     s32 next;
 
@@ -395,6 +403,7 @@ extern void func_81304208(s32);
 extern void func_81311C18(s32);
 void func_81300BA0(s32 arg0) { func_8130A570(arg0 + 0xDA8, 0); func_81304208(arg0 + 0x15370); func_81311C18(arg0 + 0x74); }
 
+// Saves the party panel's six Pokemon (and its trainer name and id) into slot arg2 of the setup record.
 void func_81300BE8(void *arg0, void *arg1, s32 arg2) {
     typedef struct {
         u8 species;
@@ -494,6 +503,7 @@ void func_81300E34(void *arg0) {
 
 extern void Fragment14_UpdateTitleText(void *, s32);
 extern void Fragment14_ConfigureControllerSelection(void *, s32, s32, s32, s32, s32, s32);
+// Phase 1: the rental list.
 void Fragment14_InitSelectionAdvance(void *arg0) {
     s32 selected;
     s32 exhausted;
@@ -511,6 +521,7 @@ void Fragment14_InitSelectionAdvance(void *arg0) {
 extern void func_81304C3C(u8 *, s32, s32);
 extern void func_8130B220(void *, void *, s32, s32);
 extern void func_8130B320(void *, void *, s32, s32);
+// Phase 2: the confirm panel.
 void Fragment14_InitSelectionPreview(void *arg0) {
     Fragment14_UpdateTitleText(arg0, 1);
     func_81300350();
@@ -522,6 +533,7 @@ void Fragment14_InitSelectionPreview(void *arg0) {
 
 extern void func_8130FC80(void *, s32, s32, void *, s32);
 extern void func_8130FD10(void *, s32, s32, s32, s32, s32, void *, void *, s32, s32);
+// Phase 3: the controller dialog.
 void func_813010B0(Fragment14SetupState *arg0) {
     s32 count;
     s32 idle;
@@ -542,6 +554,7 @@ void func_813010B0(Fragment14SetupState *arg0) {
     arg0->mode = 1;
 }
 
+// Phase 4: the rental list for the controller picked in phase 3.
 void Fragment14_InitSelectedController(void *arg0) {
     Fragment14SetupState *state = arg0;
     s32 selected = state->selected;
@@ -556,6 +569,7 @@ void Fragment14_InitSelectedController(void *arg0) {
     state->mode = 1;
 }
 
+// The remembered box, when one player picks for everyone.
 s8 func_8130125C(void *arg0, s32 arg1) {
     s32 sp1C;
     s8 temp_v1;
@@ -569,6 +583,7 @@ s8 func_8130125C(void *arg0, s32 arg1) {
     return -1;
 }
 
+// Phase 5: the box view (pick a team).
 void Fragment14_InitSelectionPanelMode0(void *arg0) {
     s32 selected = 0;
 
@@ -589,6 +604,7 @@ void Fragment14_InitSelectionPanelMode0(void *arg0) {
     ((Fragment14SetupState *)arg0)->mode = 0;
 }
 
+// Phase 6: the box view (store a team).
 void Fragment14_InitSelectionPanelMode2(void *arg0) {
     func_81300350();
     ((Fragment14SetupState *)arg0)->status = 0;
@@ -598,6 +614,7 @@ void Fragment14_InitSelectionPanelMode2(void *arg0) {
     ((Fragment14SetupState *)arg0)->mode = 0;
 }
 
+// Phase 7: the box view (delete a team).
 void Fragment14_InitSelectionPanelMode1(void *arg0) {
     Fragment14_UpdateTitleText(arg0, 1);
     func_81300350();
@@ -769,6 +786,7 @@ void Fragment14_UpdateControllerDialog(void *arg0, s32 arg1) {
 
 extern void func_8130B3B8(void *, void *);
 extern void func_8130C334(void *);
+// Phase 5: a team was picked from a box (or the view was cancelled).
 void Fragment14_UpdateSelectionCommit(void *arg0, s32 arg1) {
     s32 result;
     u8 *panel;
@@ -810,6 +828,7 @@ void func_81311AAC(void *, s32);
 void func_8130F2C4(void *, s32);
 void func_8130B3B8(void *, void *);
 void func_813000BC(void *, s32);
+// Phases 6 and 7.
 void func_81301BDC(s32 arg0, s32 arg1) {
     s32 sub = arg0 + 0xD18;
     func_8130C334((void *)sub);
@@ -997,6 +1016,7 @@ void Fragment14_DrawSelectionState(void *arg0, s32 arg1) {
 
 extern s32 func_80055A74(s32);
 extern s32 Deck_FindFirstFreeTeamSlot(void);
+// The number of teams in the selected box (0 when none is selected).
 s32 func_81302290(void *arg0) {
     s8 value = *(s8 *)((u8 *)(*(void **)((u8 *)arg0 + 0x1A148)) + 0x944);
     if (value < 0) {
@@ -1014,6 +1034,7 @@ s32 func_813022D8(void *arg0) {
 extern void func_8160A270(void *);
 extern void func_8160A384(void *, s32, s32, s32);
 extern void func_80055028(void);
+// Stores the party panel arg1 as a new team in the selected box, if it has room.
 s32 func_813022F4(void *arg0, void *arg1) {
     typedef struct {
         u8 pad_0[0x1A13C];

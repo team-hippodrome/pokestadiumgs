@@ -49,6 +49,7 @@ void func_86407BF0(s32 kind, s32 unused) {
     }
 }
 
+// The shadow beneath a player's slot (func_86407D58): follows the slot (the model's callback data) on the floor.
 void func_86407CE0(s32 kind, F52Node* node) {
     F52Item* item;
     F52RelatedState* relation;

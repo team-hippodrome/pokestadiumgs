@@ -183,6 +183,7 @@ void func_87E126B4(s32 arg0) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
+// Moves the icons of the given kind to their position in positions (eight rows).
 void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *var_s0;
     u8 *var_s2 = *(u8 **)(arg0 + 12);
@@ -265,6 +266,7 @@ void func_87E129D0(s32 arg0) {
 }
 
 extern void func_87F0B1A4(u8 *, f32 *, f32, f32, f32, s32, s32);
+// Brings player arg1's icon (kind arg1 + 4) down onto its score panel arg2.
 void func_87E12AA0(void *arg0, s32 arg1, void *arg2) {
     s32 sp2C;
     void *sp28;
@@ -329,6 +331,7 @@ void func_87E12D28(s32 arg0) {
     func_87F02684((arg0 + 4));
 }
 
+// Returns 1 once no icon is moving.
 s32 func_87E12D48(u8 *arg0) {
     s32 result = 1;
     u8 *node = *(u8 **)(arg0 + 0x10);
