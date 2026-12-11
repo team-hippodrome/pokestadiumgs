@@ -142,7 +142,7 @@ void func_82903444(void) {
     s32 temp_v0;
 
     main_pool_push_state(0x53544144);
-    sp18 = (s32)func_80004B4C(D_82919D14, D_82919D24);
+    sp18 = (s32)func_80004B4C(sBinArchive, D_82919D24);
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp1C = temp_v0;
     func_829061CC(D_82919D24, (void *)temp_v0, (s32 (*)(s32, s32))sp18);
@@ -1019,7 +1019,7 @@ s32 func_829056A4(void *arg0, void *arg1) {
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     func_80047588(0x13, 0);
-    D_82919D14 = BinArchive_Open(func_800356CC(0x10), 0, 1, 1);
+    sBinArchive = BinArchive_Open(func_800356CC(0x10), 0, 1, 1);
     D_82919C14 = (void *)arg1;
     func_8004C09C(0x23);
     func_8004C8C0(0x43);

@@ -96,8 +96,8 @@ void func_8AE00380(void) {
 
 extern void func_8004D878(void *, s16, s32);
 void func_8AE003F8(void) {
-    D_8AE0A164 = main_pool_alloc(0xC80, 0);
-    func_8004D878((void *)D_8AE0A164, D_8AE0A15E, 0);
+    sMonTextures = main_pool_alloc(0xC80, 0);
+    func_8004D878((void *)sMonTextures, D_8AE0A15E, 0);
 }
 
 void func_8AE0043C(void) {
@@ -124,7 +124,7 @@ void func_8AE004C0(Fragment46LookupEntry *arg0, Mtx *arg1, Mtx *arg2, u8 arg3) {
   scale = D_80087E50[(u16)angle >> 4] * 0.5f + 3.0f;
   selected_scale = D_80088E50[(u16)angle >> 4] + 5.0f;
  }
- texture_start = (u8 *)D_8AE0A164;
+ texture_start = (u8 *)sMonTextures;
  if (arg0->key == D_8AE084E0) {
  guScale(&scale_mtx, selected_scale, selected_scale, selected_scale);
  position = (s16 (*)[3])arg0->pad8;
@@ -1100,35 +1100,35 @@ void func_8AE029D0(void) {
     func_8AE00CC8(temp_v0_2);
     MainPool_FinalizeAllocation(sp1C);
     func_8AE00230(1);
-    D_8AE09948 = func_8AE00C1C(0x19);
-    D_8AE09B10 = func_8AC06D8C(D_8AE09948, 0x7469746C);
-    D_8AE09B14 = func_8AC06D8C(D_8AE09948, 0x636D6170);
-    D_8AE09B18 = func_8AC06D8C(D_8AE09948, 0x6D656361);
-    D_8AE09B1C = func_8AC06D8C(D_8AE09948, 0x6A5F6B5F);
-    D_8AE09B20 = func_8AC06D8C(D_8AE09948, 0x6C5F5F5F);
-    D_8AE09B24 = func_8AC06D8C(D_8AE09948, 0x725F5F5F);
-    D_8AE09B28 = func_8AC06D8C(D_8AE09948, 0x6173615F);
-    D_8AE09B2C = func_8AC06D8C(D_8AE09948, 0x68697275);
-    D_8AE09B30 = func_8AC06D8C(D_8AE09948, 0x62616E5F);
-    D_8AE09B34 = func_8AC06D8C(D_8AE09948, 0x6469616C);
+    sUiRoot = func_8AE00C1C(0x19);
+    D_8AE09B10 = func_8AC06D8C(sUiRoot, 0x7469746C);
+    D_8AE09B14 = func_8AC06D8C(sUiRoot, 0x636D6170);
+    D_8AE09B18 = func_8AC06D8C(sUiRoot, 0x6D656361);
+    D_8AE09B1C = func_8AC06D8C(sUiRoot, 0x6A5F6B5F);
+    D_8AE09B20 = func_8AC06D8C(sUiRoot, 0x6C5F5F5F);
+    D_8AE09B24 = func_8AC06D8C(sUiRoot, 0x725F5F5F);
+    D_8AE09B28 = func_8AC06D8C(sUiRoot, 0x6173615F);
+    D_8AE09B2C = func_8AC06D8C(sUiRoot, 0x68697275);
+    D_8AE09B30 = func_8AC06D8C(sUiRoot, 0x62616E5F);
+    D_8AE09B34 = func_8AC06D8C(sUiRoot, 0x6469616C);
     func_8004E308(D_8AE09B10, func_8AE02398, 0);
     func_8004E308(D_8AE09B14, func_8AE026C8, 0);
     func_8004E308(D_8AE09B18, func_8AE02470, 0);
     func_8004E308(D_8AE09B1C, func_8AE02568, 0);
     func_8004E308(D_8AE09B20, func_8AE02868, 0);
     func_8004E308(D_8AE09B24, func_8AE028B0, 0);
-    func_8AC027D0(D_8AE09948, 0x745F6C5F, &D_8AE09E78, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x745F725F, &D_8AE09EA8, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x6A6B5F6C, &D_8AE09ED8, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x6A6B5F72, &D_8AE09F08, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x6D5F6C5F, &D_8AE09F38, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x6D5F725F, &D_8AE09F68, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x62617365, &D_8AE09F98, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x635F725F, &D_8AE09FC8, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x77696E31, &D_8AE09FF8, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x77696E32, &D_8AE0A028, 0xC8C8FAC8);
-    func_8AC027D0(D_8AE09948, 0x73616E6B, &D_8AE0A058, 0xFFFF00FF);
-    func_8AC027D0(D_8AE09948, 0x6D617275, &D_8AE0A088, 0xFFFF00FF);
+    func_8AC027D0(sUiRoot, 0x745F6C5F, &D_8AE09E78, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x745F725F, &D_8AE09EA8, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x6A6B5F6C, &D_8AE09ED8, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x6A6B5F72, &D_8AE09F08, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x6D5F6C5F, &D_8AE09F38, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x6D5F725F, &D_8AE09F68, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x62617365, &D_8AE09F98, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x635F725F, &D_8AE09FC8, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x77696E31, &D_8AE09FF8, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x77696E32, &D_8AE0A028, 0xC8C8FAC8);
+    func_8AC027D0(sUiRoot, 0x73616E6B, &D_8AE0A058, 0xFFFF00FF);
+    func_8AC027D0(sUiRoot, 0x6D617275, &D_8AE0A088, 0xFFFF00FF);
     func_8004E308(D_8AE09B34, (s32 (*)(s32, void *))func_8AE028F8, D_8AE09B34);
     func_8005053C((void *)D_8AE09B34, &D_8AE09AD8);
     func_80050578((void *)D_8AE09B34, (s32)&D_8AE07ACC);
@@ -1141,7 +1141,7 @@ void func_8AE029D0(void) {
     D_8AE084E2 = 0;
     Fragment46_InitializeSelection();
     Fragment46_UpdateSelectionVisibility();
-    D_8AE084E8 = func_8AE00F24();
+    sSelectedRecord = func_8AE00F24();
     D_8AE084FC = 0x14;
     D_8AE084FE = 0x60;
     D_8AE08500 = 0x10E;
@@ -1496,9 +1496,9 @@ void func_8AE03D94(void) {
             } else {
                 sp2E = 1;
             }
-            if ((D_8AE084E8 != 0) && (func_8AE01564(D_8AE084E0, 1) != NULL)) {
+            if ((sSelectedRecord != 0) && (func_8AE01564(D_8AE084E0, 1) != NULL)) {
                 if (D_8AE09E64 >= 4) {
-                    func_800495BC(D_8AE084FC + 8, D_8AE084FE + 8, (const char *) func_8004C874(0x2B, *(s32 *) ((u8 *) D_8AE084E8 + 0x24)));
+                    func_800495BC(D_8AE084FC + 8, D_8AE084FE + 8, (const char *) func_8004C874(0x2B, *(s32 *) ((u8 *) sSelectedRecord + 0x24)));
                 }
                 var_s0_2 += 0xC;
             }
@@ -1800,7 +1800,7 @@ void Fragment46_DrawSelectionFrame(void) {
         }
     }
     func_8AE04478();
-    func_800503A4((u8 *)D_8AE09948);
+    func_800503A4((u8 *)sUiRoot);
     if ((D_8AE08504 <= 0) && (D_8AE09E6A == 1)) {
         func_8AE04618((s16) (0x91 - ((s16) D_8AE09B0C / 2)), 0x5D, (s16) (D_8AE09B0C + 0x14), 0x14);
     }
@@ -1811,7 +1811,7 @@ void Fragment46_DrawSelectionFrame(void) {
         D_8AE084F8 = 1;
         if (D_8AE084FA == 0) {
             func_8AE04618(D_8AE084FC, D_8AE084FE, D_8AE08500, D_8AE08502);
-            if (D_8AE084E8 != 0) {
+            if (sSelectedRecord != 0) {
                 if (D_8AE09B56 >= 0) {
                     func_8AE04BFC((D_8AE084FC + ((s16) D_8AE08500 / 8)) - 8, D_8AE084FE - 8, 8);
                 }
@@ -1996,7 +1996,7 @@ Fragment46LookupEntry *func_8AE05B24(void) {
         locals.result = entry;
         D_8AE084E2 = func_8AE017A4(D_8AE084E0);
         Fragment46_RefreshSavedSelection();
-        D_8AE084E8 = func_8AE00F24();
+        sSelectedRecord = func_8AE00F24();
         entry = locals.result;
     }
     return entry;
@@ -2027,7 +2027,7 @@ Fragment46Entry *func_8AE05BF0(void) {
         locals.result = temp_v0;
         D_8AE084E2 = func_8AE017A4(D_8AE084E0);
         Fragment46_RefreshSavedSelection();
-        D_8AE084E8 = func_8AE00F24();
+        sSelectedRecord = func_8AE00F24();
         temp_v0 = locals.result;
     }
     return temp_v0;
@@ -2115,19 +2115,19 @@ void Fragment46_HandleSelectionInput(void) {
                 func_8AE00230(1);
             }
         }
-        if ((D_8AE084EC == 1) && (D_8AE084E8 != 0)) {
+        if ((D_8AE084EC == 1) && (sSelectedRecord != 0)) {
             var_v0_2 = D_80087200->buttonsPressed;
             if ((var_v0_2 & 4) && (D_8AE09B58 >= 0)) {
                 D_8AE084E2 = D_8AE09B58;
                 Fragment46_RefreshSavedSelection();
-                D_8AE084E8 = func_8AE00F24();
+                sSelectedRecord = func_8AE00F24();
                 Fragment46_PlaySound(0x46);
                 var_v0_2 = D_80087200->buttonsPressed;
             }
             if ((var_v0_2 & 8) && (D_8AE09B56 >= 0)) {
                 D_8AE084E2 = D_8AE09B56;
                 Fragment46_RefreshSavedSelection();
-                D_8AE084E8 = func_8AE00F24();
+                sSelectedRecord = func_8AE00F24();
                 Fragment46_PlaySound(0x46);
             }
         }

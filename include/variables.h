@@ -1565,7 +1565,8 @@ extern f32 D_82919CE4;
 extern f32 D_82919CE8;
 extern f32 D_82919CF0[];
 extern u8 D_82919D10;
-extern s32 D_82919D14;
+// Archive opened by BinArchive_Open(func_800356CC(0x10), 0, 1, 1); read through func_80004B4C.
+extern s32 sBinArchive;
 extern void* D_82919D18;
 extern s32 D_82919D1C;
 extern s32 D_82919D24;
@@ -1606,9 +1607,11 @@ extern u8 D_8291B848;
 extern s32 D_8291B858;
 extern s16 D_8291B862;
 extern s32 D_8291B864;
-extern s32 D_8291B868;
-extern s32 D_8291B86C;
-extern s32 D_8291B870;
+/* Hall of Fame scene (fragment 67; scene observed at runtime in the Diaulos PC port): geo root rendered by Geo_RenderRootNode, model blob of
+ * archive-8 file 166, and the texture func_8004C990(0xC1, 0) returns for func_8004D19C. */
+extern s32 sHofRoot;
+extern s32 sHofModelBlob;
+extern s32 sHofTexture;
 extern s16 D_8291B874;
 extern s16 D_8291B876;
 extern s16 D_8291B878;
@@ -4686,7 +4689,8 @@ extern Mtx* D_8AE084DC;
 extern s16 D_8AE084E0;
 extern s16 D_8AE084E2;
 extern void* D_8AE084E4;
-extern s32 D_8AE084E8;
+// 0x28-byte area map record whose keys match D_8AE084E0/D_8AE084E2; func_8AE00F24 looks it up, NULL if none.
+extern s32 sSelectedRecord;
 extern s16 D_8AE084EC;
 extern s16 D_8AE084EE;
 extern f32 D_8AE084F0;
@@ -4746,7 +4750,8 @@ extern s32 D_8AE09938;
 extern u8* D_8AE0993C;
 extern s32 D_8AE09940;
 extern s32 D_8AE09944;
-extern s32 D_8AE09948;
+// UI tree from func_8AE00C1C(0x19); its child nodes are looked up by four-character tags ("titl", "cmap", ...).
+extern s32 sUiRoot;
 extern u16 D_8AE0994C;
 extern char D_8AE09950[];
 extern u8 D_8AE099B4[];
@@ -4808,7 +4813,8 @@ extern u8 D_8AE0A0B8;
 extern s32 D_8AE0A158;
 extern s16 D_8AE0A15C;
 extern s16 D_8AE0A15E;
-extern s32 D_8AE0A164;
+// 0xC80-byte buffer func_8004D878 fills with the Pokemon image for id D_8AE0A15E.
+extern s32 sMonTextures;
 extern u8 D_8AF00000[];
 extern s16 D_8AF263C4[];
 extern s32 D_8AF263EC;
