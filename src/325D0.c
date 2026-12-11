@@ -4,13 +4,13 @@
 
 void GbAudio_QueueRegisterWrite(u16 address, u8 value, u16 delay) {
     u8 index = address;
-    D_800D27C0[D_800D2AE4].ptr = (u8 *)&D_800D2760 + index * 2 - 0x20;
-    D_800D27C0[D_800D2AE4].value = value;
-    D_800D27C0[D_800D2AE4].limit = delay + 1;
+    sGbRegQueue[D_800D2AE4].ptr = (u8 *)&D_800D2760 + index * 2 - 0x20;
+    sGbRegQueue[D_800D2AE4].value = value;
+    sGbRegQueue[D_800D2AE4].limit = delay + 1;
     D_800D2AD8[index] = value;
     D_800D2AE4++;
     D_800D2AE4 %= 100;
-    D_800D27C0[D_800D2AE4].limit = 0;
+    sGbRegQueue[D_800D2AE4].limit = 0;
 }
 
 u8 GbAudio_GetRegisterValue(u16 arg0)
@@ -171,9 +171,9 @@ s32 func_80031C84(s16 *arg0, s32 arg1) {
 /* mkdraft:func_80031C84 end */
 
 void func_80031E6C(u16 arg0) {
-    while (D_800D27C0[D_800D2AE0].limit >= arg0) {
-        D_800D27C0[D_800D2AE0].ptr[0] = D_800D27C0[D_800D2AE0].value;
-        D_800D27C0[D_800D2AE0].ptr[1] = 1;
+    while (sGbRegQueue[D_800D2AE0].limit >= arg0) {
+        sGbRegQueue[D_800D2AE0].ptr[0] = sGbRegQueue[D_800D2AE0].value;
+        sGbRegQueue[D_800D2AE0].ptr[1] = 1;
         D_800D2AE0++;
         if ((u32)D_800D2AE0 >= 100U) D_800D2AE0 -= 100;
     }
