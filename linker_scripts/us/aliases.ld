@@ -1607,3 +1607,15 @@ D_8220D84C_Read = D_8220D84C;
 
 /* GB Tower APU: u16 view of NR43/NR44 inside D_815125E0 (gb_tower_emulator_15957C0.c). */
 D_815125E6 = D_815125E0 + 0x6;
+
+/* Names taken from the Diaulos port (team-hippodrome/diaulos) for bss the
+ * decomp still splits by address. */
+sSfxChannelRecords = D_80090BB8;
+sGbRegQueue = D_800D27C0;
+sBinArchive = D_82919D14;
+sHofRoot = D_8291B868;
+sHofModelBlob = D_8291B86C;
+sHofTexture = D_8291B870;
+sSelectedRecord = D_8AE084E8;
+sUiRoot = D_8AE09948;
+sMonTextures = D_8AE0A164;

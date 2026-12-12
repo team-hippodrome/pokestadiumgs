@@ -137,7 +137,7 @@ void func_829086F8(void) {
     s32 *slot;
 
     slot = &D_8291A380;
-    *slot = *(s32 *)(D_8291B868 + 0xC);
+    *slot = *(s32 *)(sHofRoot + 0xC);
     Vec3f_SetComponentsDuplicate((f32 *)(*slot + 0xB4), 0.0f, 15.0f, 0.0f);
     D_8291B85C = 0;
     D_8291B85E = 0;
@@ -159,7 +159,7 @@ void func_82908800(void) {
     BgStage_DrawFrame();
     GfxImage_FillCurrent(&D_800D0510, 1);
     GeoRender_AdvanceFrameCounter();
-    Geo_RenderRootNode(D_8291B868);
+    Geo_RenderRootNode(sHofRoot);
     func_829087E0();
     func_80008648();
 }
@@ -205,8 +205,8 @@ void func_8290894C(void) {
     u8 *pool;
 
     pool = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8291B868 = func_80040E80(pool, &D_82912E80);
-    D_8291B86C = WidgetTree_RunMessagePanelSilent((s32)pool, 166);
+    sHofRoot = func_80040E80(pool, &D_82912E80);
+    sHofModelBlob = WidgetTree_RunMessagePanelSilent((s32)pool, 166);
     MainPool_FinalizeAllocation((s32)pool);
     ModelRenderer_InitDisplayRoots();
     func_82908594();
@@ -795,7 +795,7 @@ void func_8290ACA8(void) {
     model = (u8 *)D_8291A388; position = D_8291A3AC; scale = D_8291A3B8; origin = (u8 *)D_829139C0; do {
         func_8003F1DC(model);
         func_8003F018((s32)model);
-        func_8003F114(model, 0, -1, D_8291B86C);
+        func_8003F114(model, 0, -1, sHofModelBlob);
         func_8003F210(model, 0);
         model[1] &= ~1;
         Vec3f_SetComponentsDuplicate((f32 *)scale, 0.5f, 0.5f, 0.5f);
@@ -1678,9 +1678,9 @@ void func_8290DF6C(void) {
     do {
         if (((D_8291A7C0.unk_1068 == 0x24) || (D_8291A7C0.unk_1068 == 0x25)) || (D_8291A7C0.unk_1068 == 0x26)) {
             if (D_8291B87A != 0) {
-                D_8291B870 = func_8004C990(0xC1, 0);
+                sHofTexture = func_8004C990(0xC1, 0);
                 gSPDisplayList(D_800D0510++, D_80094E38);
-                func_8004D19C(D_8291B874, D_8291B876, D_8291B870, 0, 0);
+                func_8004D19C(D_8291B874, D_8291B876, sHofTexture, 0, 0);
             }
         }
     } while (0);

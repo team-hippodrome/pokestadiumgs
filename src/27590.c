@@ -138,28 +138,28 @@ u8 Audio_SetupEventVoice(AudioChannelEvent *arg0, u8 request) {
 
 void Audio_UpdateEventVoiceParameters(void *arg0, u8 channel, u8 reset) {
     if (reset) {
-        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_00 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_01;
-        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_01 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_08;
+        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_00 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_01;
+        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_01 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_08;
     }
-    ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_04 * ((AudioVoiceParameters *)arg0)->pitch;
-    if (((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 > 4.0) {
-        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 = 4.0f;
-    } else if (((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 < 0.01) {
-        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 = 0.01f;
+    ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 = ((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_04 * ((AudioVoiceParameters *)arg0)->pitch;
+    if (((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 > 4.0) {
+        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 = 4.0f;
+    } else if (((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 < 0.01) {
+        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 = 0.01f;
     }
     if (((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D & 0xF0) {
-        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_04 *= func_80026990(((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D >> 4);
+        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 *= func_80026990(((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D >> 4);
     }
     if (((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D & 1) {
         if (*((AudioVoiceParameters *)arg0)->pan >= 64) {
-            ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = 127;
+            ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_02 = 127;
         } else if (*((AudioVoiceParameters *)arg0)->pan < -64) {
-            ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = 0;
+            ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_02 = 0;
         } else {
-            ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = *((AudioVoiceParameters *)arg0)->pan + 64;
+            ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_02 = *((AudioVoiceParameters *)arg0)->pan + 64;
         }
     } else {
-        ((unk_D_80090BB8 *)&D_80090BB8[channel])->unk_02 = ((AudioVoiceParameters *)arg0)->balance;
+        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_02 = ((AudioVoiceParameters *)arg0)->balance;
     }
 }
 
@@ -168,17 +168,17 @@ s32 Audio_SelectEventChannel(void *arg0, u8 request) {
     u8 scanned;
     u32 next;
     for (i = 0; i < 16; i++) {
-        ((u8 *)&D_80090BB8[(u32)i])[8] = func_80018C60(2, i, 2);
+        ((u8 *)&sSfxChannelRecords[(u32)i])[8] = func_80018C60(2, i, 2);
     }
     next = Audio_FindEnabledChannel((AudioChannelMask *)arg0, request, 0);
     request = next;
     scanned = 0;
-    while (((u8 *)&D_80090BB8[(u32)next])[8] == 1 && scanned < ((AudioChannelGroup *)arg0)->count) {
+    while (((u8 *)&sSfxChannelRecords[(u32)next])[8] == 1 && scanned < ((AudioChannelGroup *)arg0)->count) {
         next = Audio_FindEnabledChannel((AudioChannelMask *)arg0, request, 1);
         request = next;
         scanned++;
     }
-    if (((u8 *)&D_80090BB8[(u32)next])[8] == 1) {
+    if (((u8 *)&sSfxChannelRecords[(u32)next])[8] == 1) {
         request = Audio_FindLowestPriorityChannel((AudioChannelGroup *)arg0, request);
     }
     return request;
@@ -211,10 +211,10 @@ u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *state, u8 channel) {
     u8 best = channel;
     u8 i;
     for (i = 1; i < state->count; i++) {
-        Candidate27F7CRecord *bestRecord = &D_80090BB8[best];
+        Candidate27F7CRecord *bestRecord = &sSfxChannelRecords[best];
         s32 next = Audio_FindEnabledChannel(&state->channels, channel, 1);
         channel = next;
-        if (((u8 *)&D_80090BB8[next])[9] < ((u8 *)bestRecord)[9]) {
+        if (((u8 *)&sSfxChannelRecords[next])[9] < ((u8 *)bestRecord)[9]) {
             best = next;
         }
     }
@@ -229,7 +229,7 @@ void func_80027490(void) {
     if ((u8)D_80090BB0 != 0) {
         func_80027634();
         for (i = 0; i < 16; i++) {
-            ((u8 *)&D_80090BB8[i])[8] = func_80018C60(2, i, 2);
+            ((u8 *)&sSfxChannelRecords[i])[8] = func_80018C60(2, i, 2);
         }
         for (i = 0; i < 15; i++) {
             p = (u8 *)&D_80090C84[i];
@@ -481,7 +481,7 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
 // func_80027E30 -- MATCHED (byte-identical, full ROM check passes)
 //
 // Start the fade, then dispatch command 0x1002xx00 with i in bits 8-15 and a
-// pointer to record i of D_80090BB8 for i = 0..15; finish with command
+// pointer to record i of sSfxChannelRecords for i = 0..15; finish with command
 // 0xE4000000 carrying the func_800275E8 callback.
 //
 // The loop index is s32 and is masked in the increment (`i = (i + 1) & 0xFF`):
@@ -495,7 +495,7 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
 // expand the x12 struct scale in place in a single pseudo (t9):
 //     sll t9,s0,2 ; subu t9,t9,s0 ; sll t9,t9,2
 // and software-pipeline its first shift into the preheader / branch delay slot.
-// Without the cast, `&D_80090BB8[i]` as the *second* argument takes the
+// Without the cast, `&sSfxChannelRecords[i]` as the *second* argument takes the
 // `li s3,12; multu s0,s3; mflo` path (and the loop is not rotated), and the
 // hand-written `(i * 4 - i) * 4` form gives the right chain but in three
 // rotating temps (t9 -> t0 -> t1, a 3-word residual). Only the cast yields a
@@ -516,7 +516,7 @@ void func_80027E30(void) {
     func_80018728(0x82020900, 0);
     func_80018704(0x41020000, 0.648f);
     for (i = 0; i < 16; i = (i + 1) & 0xFF) {
-        func_80018728(((u8)i << 8) | 0x10020000, (u32)&D_80090BB8[i]);
+        func_80018728(((u8)i << 8) | 0x10020000, (u32)&sSfxChannelRecords[i]);
     }
     func_80018728(0xE4000000, func_800275E8);
 }
@@ -545,7 +545,7 @@ void func_80027F4C(void) {
     D_80090BB0 = 0;
 }
 
-void func_80027F7C(void) { u8 i; u8 j; for (i = 0; i < 15; i++) { D_80090C84[i] = D_80090CFC; } for (j = 0; j < 16; j++) { D_80090BB8[j] = D_80090C78; } }
+void func_80027F7C(void) { u8 i; u8 j; for (i = 0; i < 15; i++) { D_80090C84[i] = D_80090CFC; } for (j = 0; j < 16; j++) { sSfxChannelRecords[j] = D_80090C78; } }
 
 void func_80028014(void) {
     func_80027EE0(0xFFD);

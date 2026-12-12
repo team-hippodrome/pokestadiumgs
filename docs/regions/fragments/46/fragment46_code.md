@@ -538,7 +538,7 @@ no generated compiler artifacts are committed.
 The remaining fourth-box source families also rejected without installation:
 
 - Marker matrix arrays/records, signed/unsigned DMA-address locals, the
-  producer-verified `u8 *D_8AE0A164` paired retype, Gfx-typed state lists,
+  producer-verified `u8 *sMonTextures` paired retype, Gfx-typed state lists,
   and signed/unsigned phase widths do not improve the retained 1,588-byte,
   0x170-frame, raw-0.9118 basin. The paired retype was restored on rejection;
   earlier accepted code/declarations stay intact. Evidence:
