@@ -265,7 +265,7 @@
     - [0xAA1E0]
 
     - {vram: 0x800A95E0, type:  .bss, name: main}
-    - {vram: 0x800AC160, type:  bss, name: unk_bss}
+    - {vram: 0x800AC140, type:  bss, name: unk_bss}
     - {vram: 0x800ACB20, type:  bss, name: unk_bss2}
 
     # ultralib
