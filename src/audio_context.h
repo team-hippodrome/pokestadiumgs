@@ -225,24 +225,24 @@ typedef struct {
     u8 *curAddr;
     s32 size;
     s32 numEntries;
-} AudioAllocPoolT;
+} AudioAllocPool;
 
 typedef struct {
     u32 numEntries;
-    AudioAllocPoolT pool;
+    AudioAllocPool pool;
     AudioCacheEntry entries[16];
-} AudioPersistentCacheT;
+} AudioPersistentCache;
 
 typedef struct {
     u32 nextSide;
-    AudioAllocPoolT pool;
+    AudioAllocPool pool;
     AudioCacheEntry entries[2];
-} AudioTemporaryCacheT;
+} AudioTemporaryCache;
 
 typedef struct {
-    AudioPersistentCacheT persistent;
-    AudioTemporaryCacheT temporary;
-} AudioCacheT;
+    AudioPersistentCache persistent;
+    AudioTemporaryCache temporary;
+} AudioCache;
 
 typedef struct {
     /* 0x00 */ s8 inUse;
@@ -255,7 +255,7 @@ typedef struct {
 } SampleCacheEntry; // size = 0x14
 
 typedef struct {
-    /* 0x00 */ AudioAllocPoolT pool;
+    /* 0x00 */ AudioAllocPool pool;
     /* 0x10 */ SampleCacheEntry entries[1];
     /* 0x24 */ s32 numEntries;
 } AudioSampleCache; // size = 0x28
@@ -267,7 +267,7 @@ typedef struct AudioContext {
     /* 0x0004 */ u16 unk_0004;
     /* 0x0006 */ u8 unk_0006[0x10 - 6];
     /* 0x0010 */ s32 unk_0010;
-    /* 0x0014 */ u8 *unk_0014;
+    /* 0x0014 */ u8 *sampleStateList;
     /* 0x0018 */ SynthesisReverb synthesisReverbs[3];
     /* 0x0888 */ u8 unk_0888[0x8B8 - 0x888];
     /* 0x08B8 */ Sample *usedSamples[128];
@@ -333,15 +333,15 @@ typedef struct AudioContext {
     /* 0x2C30 */ s32 totalTaskCount;
     /* 0x2C34 */ s32 curAudioFrameDmaCount;
     /* 0x2C38 */ s32 unk_2C38;
-    /* 0x2C3C */ s32 unk_2C3C;
+    /* 0x2C3C */ s32 curAiBufferIndex;
     /* 0x2C40 */ s32 abiCmdBufs[2];
     /* 0x2C48 */ s32 unk_2C48;
     /* 0x2C4C */ void *unk_2C4C;
     /* 0x2C50 */ unk_func_80015AB8 unk_2C50[2];
     /* 0x2CF0 */ f32 unk_2CF0;
     /* 0x2CF4 */ s32 refreshRate;
-    /* 0x2CF8 */ s16 *unk_2CF8[3];
-    /* 0x2D04 */ s16 unk_2D04[3];
+    /* 0x2CF8 */ s16 *aiBuffers[3];
+    /* 0x2D04 */ s16 numSamplesPerFrame[3];
     /* 0x2D0A */ u8 pad_2D0A[0x2];
     /* 0x2D0C */ s32 audioRandom;
     /* 0x2D10 */ s32 unk_2D10;
@@ -349,29 +349,29 @@ typedef struct AudioContext {
     /* 0x2D18 */ void *unk_2D18[4];
     /* 0x2D28 */ u8 unk_2D28;
     /* 0x2D29 */ u8 pad_2D29[3];
-    /* 0x2D2C */ s32 unk_2D2C;
-    /* 0x2D30 */ s32 unk_2D30;
-    /* 0x2D34 */ s32 unk_2D34;
+    /* 0x2D2C */ s32 numAbiCmdsMax;
+    /* 0x2D30 */ s32 sessionPoolStartAddr;
+    /* 0x2D34 */ s32 sessionPoolCurAddr;
     /* 0x2D38 */ s32 audioSessionPoolSize;
     /* 0x2D3C */ s32 unk_2D3C;
     /* 0x2D40 */ s32 externalPoolStartAddr;
     /* 0x2D44 */ s32 externalPoolCurAddr;
     /* 0x2D48 */ u8 pad_2D48[0x2D90 - 0x2D48];
-    /* 0x2D90 */ s32 unk_2D90;
-    /* 0x2D94 */ s32 unk_2D94;
+    /* 0x2D90 */ s32 cachePoolStartAddr;
+    /* 0x2D94 */ s32 cachePoolCurAddr;
     /* 0x2D98 */ u8 pad_2D98[0x08];
-    /* 0x2DA0 */ s32 unk_2DA0;
-    /* 0x2DA4 */ s32 unk_2DA4;
+    /* 0x2DA0 */ s32 persistentCommonPoolStartAddr;
+    /* 0x2DA4 */ s32 persistentCommonPoolCurAddr;
     /* 0x2DA8 */ u8 pad_2DA8[0x08];
-    /* 0x2DB0 */ s32 unk_2DB0;
-    /* 0x2DB4 */ s32 unk_2DB4;
+    /* 0x2DB0 */ s32 temporaryCommonPoolStartAddr;
+    /* 0x2DB4 */ s32 temporaryCommonPoolCurAddr;
     /* 0x2DB8 */ u8 pad_2DB8[0x2ED0 - 0x2DB8];
     /* 0x2ED0 */ unk_func_80014900 unk_2ED0;
     /* 0x2FD0 */ u8 pad_2FD0[0x2FE0 - 0x2FD0];
-    /* 0x2FE0 */ AudioCacheT cache;
+    /* 0x2FE0 */ AudioCache sampleBankCache;
     /* 0x30E0 */ u8 pad_30E0[0x30FC - 0x30E0];
-    /* 0x30FC */ s32 unk_30FC;
-    /* 0x3100 */ AudioCacheEntry unk_3100[32];
+    /* 0x30FC */ s32 numPermanentEntries;
+    /* 0x3100 */ AudioCacheEntry permanentEntries[32];
     /* 0x3280 */ AudioSampleCache persistentSampleCache;
     /* 0x32A8 */ AudioSampleCache temporarySampleCache;
     /* 0x32D0 */ AudioSessionPoolSplit sessionPoolSplit;
@@ -381,13 +381,13 @@ typedef struct AudioContext {
     /* 0x3300 */ u8 sampleBankLoadStatus[100];
     /* 0x3364 */ u8 fontLoadStatus[100];
     /* 0x33C8 */ u8 seqLoadStatus[140];
-    /* 0x3454 */ vu8 unk_3454;
+    /* 0x3454 */ vu8 resetStatus;
     /* 0x3455 */ u8 specId;
     /* 0x3456 */ u8 pad_3456[0x02];
-    /* 0x3458 */ s32 unk_3458;
+    /* 0x3458 */ s32 audioResetFadeOutFramesLeft;
     /* 0x345C */ s32 adsrDecayTable;
-    /* 0x3460 */ void *unk_3460;
-    /* 0x3464 */ s32 unk_3464;
+    /* 0x3460 */ void *audioHeap;
+    /* 0x3464 */ s32 audioHeapSize;
     /* 0x3468 */ u8 *notes; // Note array, 0x100 bytes per note
     /* 0x346C */ SequencePlayerHead seqPlayerRecords[5];
     /* 0x3B4C */ u8 unk_3B4C[0x604C - 0x3B4C];

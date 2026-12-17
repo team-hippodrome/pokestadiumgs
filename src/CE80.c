@@ -194,8 +194,8 @@ void func_8000C614(s32 arg0)
         entry->active = 0;
         entry->mode = 0;
         if (i < D_8008FA40) {
-            entry->apu = (u8 *)GbApu_Alloc(D_8011EBF0, 0x25D8);
-            entry->unk_0C = (u8 *)GbApu_Alloc(D_8011EBF0, 0x280);
+            entry->apu = (u8 *)AudioHeap_Alloc(D_8011EBF0, 0x25D8);
+            entry->unk_0C = (u8 *)AudioHeap_Alloc(D_8011EBF0, 0x280);
             if (entry->apu != NULL) {
                 entry->unk_14 = entry->apu + 0x198;
             }
@@ -359,7 +359,7 @@ void func_8000CCF0(s32 arg0)
     target_offset = product << 5;
     while (i < gAudioContext.numNotes) {
         entry = (u8 *)(offset + (u32)gAudioContext.notes) + (new_var = 0xD0);
-        target = (u8 *)(target_offset + (u32)gAudioContext.unk_0014) + (new_var = 0);
+        target = (u8 *)(target_offset + (u32)gAudioContext.sampleStateList) + (new_var = 0);
         if ((*(u32 *)entry >> 31) != 0) {
             func_8001FC60(target, entry);
             entry[0] &= 0xFFBF;
@@ -444,7 +444,7 @@ void func_8000CFB4(s32 arg0, s32 arg1)
 
     i = arg0 + 1;
     while (i < gAudioContext.updatesPerFrame) {
-        ptr = (((((u32)gAudioContext.numNotes) * i) + arg1) << 5) + gAudioContext.unk_0014;
+        ptr = (((((u32)gAudioContext.numNotes) * i) + arg1) << 5) + gAudioContext.sampleStateList;
         if (((struct LocalEntry *)ptr)->unk1) {
             break;
         }
@@ -952,7 +952,7 @@ typedef struct {
         // Walking with the MM form `[(0, sample_state_offset) + i]` scores 2300.
         size = sample_state_offset;
         for (i = 0; i < gAudioContext.numNotes; i++) {
-            if (((NoteSampleState *)gAudioContext.unk_0014)[size++].enabled) {
+            if (((NoteSampleState *)gAudioContext.sampleStateList)[size++].enabled) {
                 note_indices[note_count++] = i;
             }
         }
@@ -964,7 +964,7 @@ typedef struct {
                 // preheader colours offset t2, scaled offset t3, sample-state base t4.
                 // The plain [(0, sample_state_offset) + i] subscript scores 35 (six
                 // register-only rows, same instructions).
-                sample_state = &((NoteSampleState *)gAudioContext.unk_0014)[(0, sample_state_offset) + i];
+                sample_state = &((NoteSampleState *)gAudioContext.sampleStateList)[(0, sample_state_offset) + i];
                 if ((sample_state->enabled) &&
                     (sample_state->reverbIndex == reverb_index)) {
                     note_indices[note_count++] = i;
@@ -974,7 +974,7 @@ typedef struct {
 
         for (i = 0; i < gAudioContext.numNotes; i++) {
             // FAKE: comma as in the loop above; the plain subscript scores 35.
-            sample_state = &((NoteSampleState *)gAudioContext.unk_0014)[(0, sample_state_offset) + i];
+            sample_state = &((NoteSampleState *)gAudioContext.sampleStateList)[(0, sample_state_offset) + i];
             if ((sample_state->enabled) &&
                 (sample_state->reverbIndex >= gAudioContext.numSynthesisReverbs)) {
                 note_indices[note_count++] = i;
@@ -1023,10 +1023,10 @@ typedef struct {
         }
 
         while (i < note_count) {
-            if (((NoteSampleState *)(gAudioContext.unk_0014 + ((sample_state_offset + note_indices[i]) << 5)))->reverbIndex != reverb_index) {
+            if (((NoteSampleState *)(gAudioContext.sampleStateList + ((sample_state_offset + note_indices[i]) << 5)))->reverbIndex != reverb_index) {
                 break;
             }
-            cmd = func_8000E750((s32)note_indices[i], gAudioContext.unk_0014 + ((sample_state_offset + note_indices[i]) << 5),
+            cmd = func_8000E750((s32)note_indices[i], gAudioContext.sampleStateList + ((sample_state_offset + note_indices[i]) << 5),
                                 gAudioContext.notes + (note_indices[i] << 8) + 0x10, ai_buf,
                                 num_samples_per_update, cmd, update_index);
             i++;
@@ -1052,7 +1052,7 @@ typedef struct {
 
     while (i < note_count) {
         cmd = func_8000E750((s32)note_indices[i],
-                            gAudioContext.unk_0014 + ((sample_state_offset + note_indices[i]) << 5),
+                            gAudioContext.sampleStateList + ((sample_state_offset + note_indices[i]) << 5),
                             gAudioContext.notes + (note_indices[i] << 8) + 0x10, ai_buf,
                             num_samples_per_update, cmd, update_index);
         i++;

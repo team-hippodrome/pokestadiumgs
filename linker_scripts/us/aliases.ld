@@ -1619,3 +1619,13 @@ sHofTexture = D_8291B870;
 sSelectedRecord = D_8AE084E8;
 sUiRoot = D_8AE09948;
 sMonTextures = D_8AE0A164;
+
+/* Audio heap filter tables, AudioSpec presets, tempo ticks per beat, and sample-bank
+ * cache direction flag (src/10BB0.c); kept as aliases while the data stays split by address. */
+sLowPassFilterData = D_8008D660;
+sHighPassFilterData = D_8008D760;
+sBandStopFilterData = D_8008D850;
+sBandPassFilterData = D_8008DEE0;
+gAudioSpecs = D_80094658;
+sAudioTicksPerBeat = D_800A42A2;
+sSampleBankCacheApply = D_800D12F0;

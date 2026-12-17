@@ -378,7 +378,7 @@ void AudioSequence_Disable(u8 *player) {
         if (func_80014208(player[4])) { func_80014328(player[4], 3); }
         if (func_80014190(player[5])) {
             func_800142F8(player[5], 4);
-            if (was_finished) { func_800102BC(player[5]); }
+            if (was_finished) { AudioHeap_ReleaseNotesForFont(player[5]); }
         }
         if (gAudioContext.unk_2ED0.unk_E8[0].unk_0A == ((SequencePlayer *)player)->defaultFont) {
             gAudioContext.unk_2ED0.unk_D4 = 1;
@@ -1211,7 +1211,7 @@ void func_8001DFF4(SequenceChannel *channel) {
                         cmd = D_8011EA60[cmd_arg_u16 + low_bits - cmd];
                     }
 
-                    if (func_80011250(1, 2, cmd)) {
+                    if (AudioHeap_SearchCaches(1, 2, cmd)) {
                         channel->fontId = cmd;
                     }
 
@@ -1340,7 +1340,7 @@ void func_8001DFF4(SequenceChannel *channel) {
                         cmd = D_8011EA60[cmd_arg_u16 + low_bits - cmd];
                     }
 
-                    if (func_80011250(1, 2, cmd)) {
+                    if (AudioHeap_SearchCaches(1, 2, cmd)) {
                         channel->fontId = cmd;
                     }
                     break;
@@ -1510,7 +1510,7 @@ void func_8001DFF4(SequenceChannel *channel) {
                     if (channel->filter != NULL) {
                         low_bits = (cmd >> 4) & 0xF; // Low-pass cutoff
                         cmd &= 0xF;                  // High-pass cutoff
-                        func_80011864(channel->filter, low_bits, cmd);
+                        AudioHeap_LoadFilter(channel->filter, low_bits, cmd);
                     }
                     break;
 
@@ -2144,7 +2144,7 @@ void func_8001F7F0(void *arg0) {
     } while (var_s0 != 0x40);
 }
 
-extern s32 func_80010510(u8 *, s32);
+extern s32 AudioHeap_AllocZeroed(u8 *, s32);
 void AudioSequence_AllocateChannels(s32 player_index) {
     typedef struct { u8 enabled:1; u8 low:7; } ChannelEnabledFlag;
     AudioPreallocatePlayer *player;
@@ -2153,7 +2153,7 @@ void AudioSequence_AllocateChannels(s32 player_index) {
     s32 j;
     player = (AudioPreallocatePlayer *)&gAudioContext.seqPlayerRecords[player_index];
     for (i = 0; i < 16; i++) {
-        player->channels[i] = (AudioPreallocatedChannel *)func_80010510(D_8011EBF0, 256);
+        player->channels[i] = (AudioPreallocatedChannel *)AudioHeap_AllocZeroed(D_8011EBF0, 256);
         if (player->channels[i] == NULL) {
             player->channels[i] = (AudioPreallocatedChannel *)&D_80121DDC;
         } else {
