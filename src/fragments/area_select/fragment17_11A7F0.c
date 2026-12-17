@@ -24,7 +24,7 @@ void AreaSelect_InitConfirmBurstParticles(s16 *arg0) {
 /* Advances all 16 burst particles under gravity 0.2/frame^2, holds alpha at 255 for 10 frames, then fades to 0 over 30 frames (sConfirmBurstFadeFrames) before deactivating. */
 void AreaSelect_UpdateConfirmBurst(s16 *arg0)
 {
-  Unk18 *e;
+  AreaSelectBurstParticle *e;
   s16 *o;
   s32 i;
   s32 v;
@@ -32,7 +32,7 @@ void AreaSelect_UpdateConfirmBurst(s16 *arg0)
   f32 t;
 
   arg0[1] += 1;
-  e = (Unk18 *) ((u8 *) arg0 + 0x18);
+  e = (AreaSelectBurstParticle *) ((u8 *) arg0 + 0x18);
   o = arg0 + 2;
   v = arg0[1] - 10;
   if (v < 0)
@@ -44,22 +44,22 @@ void AreaSelect_UpdateConfirmBurst(s16 *arg0)
   {
     for (i = 0; i < 16; i += 4)
     {
-      vx = e[0].unk10;
-      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[0].unk14;
-      e[0].unk00 = (vx * ((f32) arg0[1])) + ((f32) o[0]);
-      e[0].unk04 = (t * ((f32) arg0[1])) + ((f32) o[1]);
-      vx = e[1].unk10;
-      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[1].unk14;
-      e[1].unk00 = (vx * ((f32) arg0[1])) + ((f32) o[0]);
-      e[1].unk04 = (t * ((f32) arg0[1])) + ((f32) o[1]);
-      vx = e[2].unk10;
-      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[2].unk14;
-      e[2].unk00 = (vx * ((f32) arg0[1])) + ((f32) o[0]);
-      e[2].unk04 = (t * ((f32) arg0[1])) + ((f32) o[1]);
-      vx = e[3].unk10;
-      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[3].unk14;
-      e[3].unk00 = (vx * ((f32) arg0[1])) + ((f32) o[0]);
-      e[3].unk04 = (t * ((f32) arg0[1])) + ((f32) o[1]);
+      vx = e[0].vel_x;
+      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[0].vel_y;
+      e[0].center_x = (vx * ((f32) arg0[1])) + ((f32) o[0]);
+      e[0].center_y = (t * ((f32) arg0[1])) + ((f32) o[1]);
+      vx = e[1].vel_x;
+      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[1].vel_y;
+      e[1].center_x = (vx * ((f32) arg0[1])) + ((f32) o[0]);
+      e[1].center_y = (t * ((f32) arg0[1])) + ((f32) o[1]);
+      vx = e[2].vel_x;
+      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[2].vel_y;
+      e[2].center_x = (vx * ((f32) arg0[1])) + ((f32) o[0]);
+      e[2].center_y = (t * ((f32) arg0[1])) + ((f32) o[1]);
+      vx = e[3].vel_x;
+      t = (sConfirmBurstGravity * ((f32) arg0[1])) + e[3].vel_y;
+      e[3].center_x = (vx * ((f32) arg0[1])) + ((f32) o[0]);
+      e[3].center_y = (t * ((f32) arg0[1])) + ((f32) o[1]);
       e += 4;
     }
   }
@@ -71,7 +71,7 @@ void AreaSelect_UpdateConfirmBurst(s16 *arg0)
 /* mkdraft:AreaSelect_UpdateConfirmBurst end */
 
 /* mkdraft:AreaSelect_DrawConfirmBurst begin */
-extern Fragment17SpriteSlot sConfirmBurstParticles[16];
+extern AreaSelectBurstParticle sConfirmBurstParticles[16];
 
 /* Steps and draws the 16-star confirm burst using setup DL sConfirmBurstSetupDL, texture archive 0x93 entry 0, prim color (with fading alpha), and env color. */
 void AreaSelect_DrawConfirmBurst(void) {
@@ -83,7 +83,7 @@ void AreaSelect_DrawConfirmBurst(void) {
     s32 draw_width;
     s32 i;
     u16 *texture;
-    Fragment17SpriteSlot *slot;
+    AreaSelectBurstParticle *slot;
 
     state = &sConfirmBurstState;
     if (*state != 0) {
@@ -138,7 +138,7 @@ s32 AreaSelect_StartConfirmBurst(s32 x, s32 y, u8 *color, u8 *color2) {
     s32 result = 0;
     /* The overlay header at 0x822109C0 (sConfirmBurstState above); linker_scripts/us/datamig_bss.ld
      * pins this object's .data there. */
-    static F17OverlayHeader sConfirmBurstHeader = { 0 };
+    static AreaSelectConfirmBurstHeader sConfirmBurstHeader = { 0 };
 
     if (sConfirmBurstHeader.state == 0) {
         sConfirmBurstHeader.state = 1;

@@ -27,7 +27,7 @@
 // scales and the 0x1E screen position when its zoom finishes.
 typedef struct F17TransitionRecord {
     s16 unk_00;
-    F17TransitionState transition;
+    AreaSelectTransitionState transition;
     u16 unk_06;
     s16 unk_08;
     u8 unk_0A[0xA];
@@ -70,7 +70,7 @@ extern void AreaSelect_StartConfirmBurst(s16, s16, u8 *, u8 *);
 s32 AreaSelect_InitCursorModel(void *arg0) {
     F17TransitionRecord *rec = &sCursorState;
     s32 idx = *(s32 *)((u8 *)arg0 + 0x14);
-    Fragment17ChoiceEntry *e;
+    AreaSelectChoiceEntry *e;
 
     if (idx == 0) {
         rec->transition.unk_02 = 0;
@@ -111,34 +111,34 @@ s32 AreaSelect_InitCursorModel(void *arg0) {
 /* Moves selection in direction 0..3 (U/D/L/R) using sAreaCursorEntries neighbors, starts the 5-frame lerp (state 4), and plays SFX 0x34 or 1. Contains an original bug: case 3 (Right) checks the left neighbor's enabled flag instead of the right neighbor's. */
 void AreaSelect_MoveCursorSelection(s32 arg0) {
     s16 prev = sCursorSelectedArea;
-    Fragment17ChoiceEntry *cur = &sAreaCursorEntries[sCursorSelectedArea];
-    Fragment17ChoiceEntry *nw;
+    AreaSelectChoiceEntry *cur = &sAreaCursorEntries[sCursorSelectedArea];
+    AreaSelectChoiceEntry *nw;
     s16 n;
     F17TransitionRecord *rec = &sCursorState;
 
     switch (arg0) {
     case 0:
-        n = *(s16 *)((u8 *)cur + 0x14);
+        n = cur->upNeighbor;
         if (n >= 0 && sAreaCursorEntries[n].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
     case 1:
-        n = *(s16 *)((u8 *)cur + 0x16);
+        n = cur->downNeighbor;
         if (n >= 0 && sAreaCursorEntries[n].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
     case 2:
-        n = *(s16 *)((u8 *)cur + 0x18);
+        n = cur->leftNeighbor;
         if (n >= 0 && sAreaCursorEntries[n].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
     case 3:
-        n = *(s16 *)((u8 *)cur + 0x1A);
-        // //!bug: checks the left neighbor (+0x18) instead of the right neighbor `n` (+0x1A).
-        if (n >= 0 && sAreaCursorEntries[*(s16 *)((u8 *)cur + 0x18)].enabled != 0) {
+        n = cur->rightNeighbor;
+        //!bug: checks leftNeighbor instead of rightNeighbor `n`.
+        if (n >= 0 && sAreaCursorEntries[cur->leftNeighbor].enabled != 0) {
             rec->unk_08 = n;
         }
         break;
@@ -147,13 +147,13 @@ void AreaSelect_MoveCursorSelection(s32 arg0) {
         nw = &sAreaCursorEntries[rec->unk_08];
         rec->transition.state = 4;
         rec->transition.unk_02 = 0;
-        if (*(s32 *)((u8 *)nw + 8) == 0) {
+        if (nw->flipCursor == 0) {
             rec->unk_06 &= ~1;
         } else {
             rec->unk_06 |= 1;
         }
         *(unk_func_8220AC64_pair *)&sCursorLerpStart = *(unk_func_8220AC64_pair *)&sCursorPosX;
-        if (*(s32 *)((u8 *)cur + 4) != 0 || *(s32 *)((u8 *)nw + 4) != 0) {
+        if (cur->isGate != 0 || nw->isGate != 0) {
             func_800226C0(0x34);
         } else {
             func_800226C0(1);
@@ -170,7 +170,7 @@ extern void AreaSelect_SpawnLandingEffect(s32, s32);
 /* Cursor state 1: drops the Ditto cursor from y = -32 under gravity (frame^2 * 3.0f) down to the floor, squashing it on impact, spawning the landing ring, and playing SFX 0x36. */
 void AreaSelect_UpdateCursorDropIn(void) {
     s32 pad[5]; // FAKE: places the `done` spill at 0x18 in the 0x38 frame
-    F17TransitionState *transition;
+    AreaSelectTransitionState *transition;
     F17TransitionRecord *record;
     s32 done;
     s16 *state;
@@ -216,7 +216,7 @@ void AreaSelect_UpdateCursorDropIn(void) {
 extern s16 sCursorTimer, sCursorBobAngle;
 /* Cursor state 2: holds the squashed landing pose for 2 frames, then springs scaleY back from 0.30 to 0.75 over 5 frames before entering idle (state 3). */
 void AreaSelect_UpdateCursorBounceRecover(void) {
-    F17TransitionState *transition;
+    AreaSelectTransitionState *transition;
     f32 *scales;
     s32 done;
     s16 *state;
@@ -262,7 +262,7 @@ void AreaSelect_UpdateCursorBounceRecover(void) {
 void AreaSelect_UpdateCursorIdle(void) {
     s16 *state;
     f32 r;
-    Fragment17ChoiceEntry *entry;
+    AreaSelectChoiceEntry *entry;
     s16 a;
     u16 btn;
     s32 pad; // FAKE
@@ -372,7 +372,7 @@ void AreaSelect_UpdateCursorMove(void) {
 void AreaSelect_UpdateCursorConfirmWindUp(void) {
     s16 *state = (s16 *)sCursorStateAlias;
     F17TransitionRecord *rec = &sCursorState;
-    Fragment17ChoiceEntry *entry;
+    AreaSelectChoiceEntry *entry;
     s16 tx;
     f32 progress;
     f32 x;
@@ -381,23 +381,23 @@ void AreaSelect_UpdateCursorConfirmWindUp(void) {
     entry = &sAreaCursorEntries[state[4]];
     state[2]++;
     if (((u16 *)state)[3] & 1) {
-        tx = *(s16 *)&entry->unk_04[8] - 16;
+        tx = entry->cursorPos.x - 16;
     } else {
-        tx = *(s16 *)&entry->unk_04[8] + 16;
+        tx = entry->cursorPos.x + 16;
     }
     if (sCursorTimer < 5) {
         progress = sCursorTimer / 5.0f;
         x = state[18] + (tx - state[18]) * progress;
         state[14] = (x > 0.0f ? 0.5f : -0.5f) + x;
-        y = state[19] + (*(s16 *)&entry->unk_04[10] + 16 - state[19]) * progress;
+        y = state[19] + (entry->cursorPos.y + 16 - state[19]) * progress;
         state[15] = (y > 0.0f ? 0.5f : -0.5f) + y;
         sCursorSwayX = (s32)((x > 0.0f ? 0.5f : -0.5f) + x) - state[18];
-        sCursorSwayY = (s32)((y > 0.0f ? 0.5f : -0.5f) + y) - *(s16 *)&entry->unk_04[10];
+        sCursorSwayY = (s32)((y > 0.0f ? 0.5f : -0.5f) + y) - entry->cursorPos.y;
     } else {
         rec->transition.state = 6;
         rec->transition.unk_02 = 0;
         rec->unk_1C = tx;
-        rec->unk_1E = *(s16 *)&entry->unk_04[10] + 16;
+        rec->unk_1E = entry->cursorPos.y + 16;
         *(unk_func_8220AC64_pair *)&sCursorLerpStart = *(unk_func_8220AC64_pair *)&sCursorPosX;
     }
 }
@@ -560,8 +560,8 @@ void AreaSelect_DrawCursorShadowSprite(s32 texture) {
 
     strip_count = 1;
     vertices = (Vtx *)Gfx_AllocDisplayList(strip_count * 4 * sizeof(Vtx));
-    width = ((Fragment17TextureHeader *)texture)->width;
-    remaining_height = ((Fragment17TextureHeader *)texture)->height;
+    width = ((AreaSelectTextureHeader *)texture)->width;
+    remaining_height = ((AreaSelectTextureHeader *)texture)->height;
     y = remaining_height / 2;
     image = func_8004CA60((u8 *)texture);
     if (vertices != NULL) {
@@ -595,8 +595,8 @@ void AreaSelect_DrawCursorShadowSprite(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + pixel_offset), ((Fragment17TextureHeader *)texture)->format,
-                          ((Fragment17TextureHeader *)texture)->size, width, strip_height,
+            func_800459AC((s32)(image + pixel_offset), ((AreaSelectTextureHeader *)texture)->format,
+                          ((AreaSelectTextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -635,8 +635,8 @@ void AreaSelect_DrawCursorSprite(s32 texture) {
     s16 texture_t;
 
     vertices = (Vtx *)Gfx_AllocDisplayList(3 * 4 * sizeof(Vtx));
-    width = ((Fragment17TextureHeader *)texture)->width;
-    remaining_height = ((Fragment17TextureHeader *)texture)->height;
+    width = ((AreaSelectTextureHeader *)texture)->width;
+    remaining_height = ((AreaSelectTextureHeader *)texture)->height;
     y = remaining_height / 2;
     image = func_8004CA60((u8 *)texture);
     if (vertices != NULL) {
@@ -669,8 +669,8 @@ void AreaSelect_DrawCursorSprite(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + index * (width * 48)), ((Fragment17TextureHeader *)texture)->format,
-                          ((Fragment17TextureHeader *)texture)->size, width, strip_height,
+            func_800459AC((s32)(image + index * (width * 48)), ((AreaSelectTextureHeader *)texture)->format,
+                          ((AreaSelectTextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -690,14 +690,14 @@ s32 AreaSelect_CursorSpriteDrawCb(s32 arg0, s32 arg1) {
     return 0;
 }
 
-extern Fragment17TransitionModelRecord sCursorModels[];
+extern AreaSelectCursorModelRecord sCursorModels[];
 /* Enables choices 0..4, sets choice 5 (Mobile Stadium) enabled = arg1, clamps initial selection, and builds both cursor geo models. */
 void AreaSelect_InitCursor(s32 arg0, s32 arg1) {
     s32 index;
     struct S1_MemoryBlock *pool;
-    Fragment17TransitionModelRecord *record;
-    Fragment17TransitionModelRecord *entry;
-    Fragment17ChoiceEntry *choice;
+    AreaSelectCursorModelRecord *record;
+    AreaSelectCursorModelRecord *entry;
+    AreaSelectChoiceEntry *choice;
     s16 *selection;
 
     selection = (s16 *)sCursorStateAlias;
@@ -737,7 +737,7 @@ void AreaSelect_InitCursor(s32 arg0, s32 arg1) {
 
 /* Starts the cursor drop-in (state 0 -> 1, timer = 0) and returns 1 when transitioning from the waiting state. */
 s32 AreaSelect_StartCursorDropIn(void) {
-    F17TransitionState *state = &sCursorState.transition;
+    AreaSelectTransitionState *state = &sCursorState.transition;
     s32 ret = 0;
     if (*(s16 *)(sDifficultyColor2Cache + 0x1A) == 0) {
         state->state = 1;
@@ -750,7 +750,7 @@ s32 AreaSelect_StartCursorDropIn(void) {
 
 /* Starts the confirm wind-up/dive (state 3 -> 5) from idle, saves start pos, resets scales to 0.75, clears result to -1, and plays SFX 57. */
 s32 AreaSelect_StartCursorConfirm(void) {
-    F17TransitionState *state = &sCursorState.transition;
+    AreaSelectTransitionState *state = &sCursorState.transition;
     s32 result = 0;
 
     if (*(s16 *)(sDifficultyColor2Cache + 0x1A) == 3) {
@@ -789,34 +789,37 @@ void AreaSelect_GetCursorPosition(s16 *arg0) {
 
 /* Overrides sAreaCursorEntries[area].cursorPos (x, y) for area < 6. */
 void AreaSelect_SetAreaCursorPosition(s32 arg0, void *arg1) {
-    void *temp_v0;
+    AreaSelectChoiceEntry *entry;
+    Vec2s *pos = (Vec2s *)arg1;
 
     if (arg0 < 6) {
-        temp_v0 = &sAreaCursorEntries[arg0];
-        (*(s16 *)((u8 *)(temp_v0) + (0xC))) = (s16) (*(s16 *)((u8 *)(arg1) + (0)));
-        (*(s16 *)((u8 *)(temp_v0) + (0xE))) = (s16) (*(s16 *)((u8 *)(arg1) + (2)));
+        entry = &sAreaCursorEntries[arg0];
+        entry->cursorPos.x = pos->x;
+        entry->cursorPos.y = pos->y;
     }
 }
 
 /* Reads sAreaCursorEntries[area].cursorPos (x, y) for area < 6. */
 void AreaSelect_GetAreaCursorPosition(s32 arg0, void *arg1) {
-    void *temp_v0;
+    AreaSelectChoiceEntry *entry;
+    Vec2s *pos = (Vec2s *)arg1;
 
     if (arg0 < 6) {
-        temp_v0 = &sAreaCursorEntries[arg0];
-        (*(s16 *)((u8 *)(arg1) + (0))) = (s16) (*(s16 *)((u8 *)(temp_v0) + (0xC)));
-        (*(s16 *)((u8 *)(arg1) + (2))) = (s16) (*(s16 *)((u8 *)(temp_v0) + (0xE)));
+        entry = &sAreaCursorEntries[arg0];
+        pos->x = entry->cursorPos.x;
+        pos->y = entry->cursorPos.y;
     }
 }
 
 /* Overrides sAreaCursorEntries[area].exitOffset (dx, dy) for area < 6. */
 void AreaSelect_SetAreaCursorOffset(s32 arg0, void *arg1) {
-    void *temp_v0;
+    AreaSelectChoiceEntry *entry;
+    Vec2s *offset = (Vec2s *)arg1;
 
     if (arg0 < 6) {
-        temp_v0 = &sAreaCursorEntries[arg0];
-        (*(s16 *)((u8 *)(temp_v0) + (0x10))) = (s16) (*(s16 *)((u8 *)(arg1) + (0)));
-        (*(s16 *)((u8 *)(temp_v0) + (0x12))) = (s16) (*(s16 *)((u8 *)(arg1) + (2)));
+        entry = &sAreaCursorEntries[arg0];
+        entry->exitOffset.x = offset->x;
+        entry->exitOffset.y = offset->y;
     }
 }
 

@@ -12,14 +12,14 @@ extern void _bzero(s32 *, s32);
 // Three adjacent halfwords used by the panel-state helpers.
 // The fragment loader clears their runtime storage.
 //@src/2CA0.c
-static F17State10C32 sSuspendPromptState;
+static AreaSelectSuspendPromptHeader sSuspendPromptState;
 
 
-extern Fragment17SlotFrame sLandingEffectFrames[];
+extern AreaSelectLandingEffectFrame sLandingEffectFrames[];
 
 /* Advances one cursor-landing puff/ring slot over 20 frames, loading its bank-0x9F frame ID and scale from sLandingEffectFrames and fading alpha from 155 down to 0. */
-void AreaSelect_StepLandingEffectSlot(Fragment17Slot *slot) {
-    Fragment17SlotFrame *entry;
+void AreaSelect_StepLandingEffectSlot(AreaSelectLandingEffectSlot *slot) {
+    AreaSelectLandingEffectFrame *entry;
 
     slot->counter++;
     if (slot->counter < 21) {
@@ -47,7 +47,7 @@ void AreaSelect_UpdateLandingEffects(void) {
 
     do {
         if (*(s16 *)(cursor + 4) != 0) {
-            AreaSelect_StepLandingEffectSlot((Fragment17Slot *)(cursor + 4));
+            AreaSelect_StepLandingEffectSlot((AreaSelectLandingEffectSlot *)(cursor + 4));
         }
         cursor += 24;
     } while (cursor != end);
@@ -64,12 +64,12 @@ void AreaSelect_DrawLandingEffects(void) {
     f32 scale_y;
     s32 draw_width;
     u16 *texture;
-    Fragment17Slot *slot;
+    AreaSelectLandingEffectSlot *slot;
     u8 *cursor;
 
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (cursor = &sLandingEffectPool; ; ) {
-        slot = (Fragment17Slot *)(cursor + 4);
+        slot = (AreaSelectLandingEffectSlot *)(cursor + 4);
         if (*(s16 *)(cursor + 4) != 0) {
             texture = (u16 *)slot->resource;
             if (texture != 0 && slot->unk_04 > 0 &&
@@ -99,7 +99,7 @@ void AreaSelect_DrawLandingEffects(void) {
 
 /* Returns the index (0..7) of the first inactive slot in sLandingEffectPool, or -1 if full. */
 s32 AreaSelect_AllocLandingEffectSlot(void) {
-    Fragment17SlotPool *pool = (Fragment17SlotPool *)&sLandingEffectPool;
+    AreaSelectLandingEffectPool *pool = (AreaSelectLandingEffectPool *)&sLandingEffectPool;
     s32 result = -1;
     s32 index;
 
@@ -137,30 +137,30 @@ s32 AreaSelect_SpawnLandingEffect(s32 arg0, s32 arg1) {
 
 /* Initializes one suspend-prompt sliding panel: mode 0 (main) is 407x321 at (116, 75) starting off-top (0, -480); mode 1 (delete confirm) is 407x134 at (116, 173) starting off-right (640, 0). */
 void AreaSelect_InitSuspendPanel(void *arg0, s32 mode) {
-    Fragment17Panel *panel = (Fragment17Panel *)arg0;
+    AreaSelectSuspendPanel *panel = (AreaSelectSuspendPanel *)arg0;
 
     panel->mode = mode;
     panel->state = 0;
     panel->counter = 0;
     switch (mode) {
     case 0:
-        panel->pair_06.x = 407;
-        panel->pair_06.y = 321;
-        panel->pair_0A.x = 0;
-        panel->pair_0A.y = -480;
-        panel->pair_12.x = 116;
-        panel->pair_12.y = 75;
+        panel->size.x = 407;
+        panel->size.y = 321;
+        panel->offset.x = 0;
+        panel->offset.y = -480;
+        panel->pos.x = 116;
+        panel->pos.y = 75;
         break;
     case 1:
-        panel->pair_06.x = 407;
-        panel->pair_06.y = 134;
-        panel->pair_0A.x = 640;
-        panel->pair_0A.y = 0;
-        panel->pair_12.x = 116;
-        panel->pair_12.y = 173;
+        panel->size.x = 407;
+        panel->size.y = 134;
+        panel->offset.x = 640;
+        panel->offset.y = 0;
+        panel->pos.x = 116;
+        panel->pos.y = 173;
         break;
     }
-    panel->pair_0E = panel->pair_0A;
+    panel->startOffset = panel->offset;
 }
 
 /* Starts a suspend panel's slide-in animation (state = 1, counter = 0) and marks it as the active selected_panel. */
@@ -173,7 +173,7 @@ void AreaSelect_OpenSuspendPanel(s16 *arg0) {
 
 /* Linearly slides a suspend panel from its off-screen start offset to (0, 0) over 10 frames (sSuspendPanelSlideInFrames), then sets state = 2 (open). */
 void AreaSelect_UpdateSuspendPanelSlideIn(void *arg0) {
-    Fragment17Panel *panel = (Fragment17Panel *)arg0;
+    AreaSelectSuspendPanel *panel = (AreaSelectSuspendPanel *)arg0;
     s32 counter;
     s32 divisor;
 
@@ -181,14 +181,14 @@ void AreaSelect_UpdateSuspendPanelSlideIn(void *arg0) {
     // as in AreaSelect_UpdateSuspendPanelSlideOut; diff score 60 without it.
     panel->counter = panel->counter + (counter = panel->counter, divisor = sSuspendPanelSlideInFrames, 1);
     if (panel->counter < divisor) {
-        panel->pair_0A.x = panel->pair_0E.x - (panel->pair_0E.x * panel->counter) / divisor;
-        panel->pair_0A.y = panel->pair_0E.y - (panel->pair_0E.y * panel->counter) / divisor;
+        panel->offset.x = panel->startOffset.x - (panel->startOffset.x * panel->counter) / divisor;
+        panel->offset.y = panel->startOffset.y - (panel->startOffset.y * panel->counter) / divisor;
         return;
     }
     panel->state = 2;
     panel->counter = 0;
-    panel->pair_0A.x = 0;
-    panel->pair_0A.y = 0;
+    panel->offset.x = 0;
+    panel->offset.y = 0;
 }
 
 /* Starts a suspend panel's slide-out animation (state = 3, counter = 0). */
@@ -201,20 +201,20 @@ void AreaSelect_CloseSuspendPanel(s16 *arg0) {
 
 /* Linearly slides a suspend panel from (0, 0) back to its off-screen offset over 10 frames (sSuspendPanelSlideOutFrames), then sets state = 0 (closed). */
 void AreaSelect_UpdateSuspendPanelSlideOut(void *arg0) {
-    Fragment17Panel *panel = (Fragment17Panel *)arg0;
+    AreaSelectSuspendPanel *panel = (AreaSelectSuspendPanel *)arg0;
     s32 counter;
     s32 divisor;
 
     panel->counter = panel->counter + (counter = panel->counter, divisor = sSuspendPanelSlideOutFrames, 1);
     if (panel->counter < divisor) {
-        panel->pair_0A.x = (panel->pair_0E.x * panel->counter) / divisor;
-        panel->pair_0A.y = (panel->pair_0E.y * panel->counter) / divisor;
+        panel->offset.x = (panel->startOffset.x * panel->counter) / divisor;
+        panel->offset.y = (panel->startOffset.y * panel->counter) / divisor;
         return;
     }
     panel->state = 0;
     panel->counter = 0;
-    panel->pair_0A.x = panel->pair_0E.x;
-    panel->pair_0A.y = panel->pair_0E.y;
+    panel->offset.x = panel->startOffset.x;
+    panel->offset.y = panel->startOffset.y;
 }
 /* mkdraft:AreaSelect_UpdateSuspendPanelSlideOut end */
 
@@ -225,7 +225,7 @@ s32 func_80054E10(void);
 /* Checks if valid suspend data exists via func_80054E10 (relying on $a0 quirk), resets prompt state/result, initializes both panels, and preloads texture banks 82, 81, 285, 121 and message bank 18. */
 void AreaSelect_InitSuspendPrompt(s32 arg0) {
     u8 *panel;
-    F17State10C32 *state = &sSuspendPromptState;
+    AreaSelectSuspendPromptHeader *state = &sSuspendPromptState;
     s32 index;
 
     if (func_80054E10() != 0) {
@@ -272,7 +272,7 @@ void AreaSelect_UpdateSuspendPromptOpen(void *arg0) {
 
 /* Suspend prompt state 2: handles U/D across 3 choices ('Yes' resume -> result 1 SFX 147, 'No' -> result 0 SFX 163, 'Delete suspended battle.' -> state 3 SFX 16). */
 void AreaSelect_UpdateSuspendPromptMenu(void *arg0) {
-    Fragment17MenuPrefix *menu = (Fragment17MenuPrefix *)arg0;
+    AreaSelectSuspendPromptPrefix *menu = (AreaSelectSuspendPromptPrefix *)arg0;
     s32 previous_selection = menu->selection;
 
     if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x800) != 0) {
@@ -316,7 +316,7 @@ extern void Save_ResetAndCommitTypedRecord(s32, s32);
 
 /* Suspend prompt state 3: opens rose panel 1 (SFX 166) and handles U/D across 'Yes' (deletes save slot 21, result 0, SFX 67) and 'No' / B (closes panel 1, returns to state 2). */
 void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0) {
-    Fragment17MenuPrefix *menu = (Fragment17MenuPrefix *)arg0;
+    AreaSelectSuspendPromptPrefix *menu = (AreaSelectSuspendPromptPrefix *)arg0;
     s32 previous_selection = menu->secondary_selection;
     s32 return_to_menu = 0;
 
@@ -419,7 +419,7 @@ void AreaSelect_GetSuspendPanelColors(u8 *arg0, u8 *arg1, s16 *arg2) {
 // AreaSelect_GetSuspendPanelColors.
 //@src/fragments/20/fragment20_12C460.c
 /* Draws the stretched metallic panel interior texture (archive 82, entry 1) inset 5 px on each side, tinted by AreaSelect_GetSuspendPanelColors. */
-void AreaSelect_DrawSuspendPanelBackground(Fragment17Panel *panel) {
+void AreaSelect_DrawSuspendPanelBackground(AreaSelectSuspendPanel *panel) {
     u8 *texture;
     s32 unused[2];
     f32 step;
@@ -441,8 +441,8 @@ void AreaSelect_DrawSuspendPanelBackground(Fragment17Panel *panel) {
         return;
     }
 
-    width = panel->pair_06.x - 10;
-    height = panel->pair_06.y - 10;
+    width = panel->size.x - 10;
+    height = panel->size.y - 10;
     scale = (f32)width / (f32)(u32)*(u16 *)texture;
     if (scale > 0.0f && width > 0 && height > 0) {
         gSPDisplayList(D_800D0510++, D_80094E78);
@@ -454,22 +454,22 @@ void AreaSelect_DrawSuspendPanelBackground(Fragment17Panel *panel) {
         step = 1024.0f / scale;
         gDPSetPrimColor(D_800D0510++, 0, 0, primitive.r, primitive.g, primitive.b, 255);
 
-        x = panel->pair_0A.x + panel->pair_12.x;
-        y = panel->pair_0A.y + panel->pair_12.y;
+        x = panel->offset.x + panel->pos.x;
+        y = panel->offset.y + panel->pos.y;
         bias = (step > 0.0f) ? 0.5f : -0.5f;
-        func_80044270(x + 5, y + 5, panel->pair_06.x - 10, panel->pair_06.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
+        func_80044270(x + 5, y + 5, panel->size.x - 10, panel->size.y - 10, 0, 0, (s32)(bias + step), 1024, 0);
     }
 }
 
-// The panel parameter must be typed Fragment17Panel * (declared earlier in
-// fragment17_11B210.c): the struct-member forms panel->pair_06.x/.y and
-// panel->pair_0A/.pair_12 make IDO emit `addu origin, loaded-field` (the retail
+// The panel parameter must be typed AreaSelectSuspendPanel * (declared earlier in
+// fragment17_11B210.c): the struct-member forms panel->size.x/.y and
+// panel->offset/.pos make IDO emit `addu origin, loaded-field` (the retail
 // operand order), while a `s16 *` parameter with *(s16 *)((u8 *)arg0 + n) forms
 // makes it emit `addu loaded-field, origin` (6 wrong words, diff 60).
 
 
 /* Draws the beveled 8-slice outer frame of a suspend panel using texture archive 81, entry 1. */
-s32 AreaSelect_DrawSuspendPanelBorder(Fragment17Panel *panel) {
+s32 AreaSelect_DrawSuspendPanelBorder(AreaSelectSuspendPanel *panel) {
     s16 originX, originY;
     s32 stripWidth;
     s32 textureHeight;
@@ -489,8 +489,8 @@ s32 AreaSelect_DrawSuspendPanelBorder(Fragment17Panel *panel) {
         gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
         func_8004D1FC((u8 *)texture);
 
-        originX = panel->pair_0A.x + panel->pair_12.x;
-        originY = panel->pair_0A.y + panel->pair_12.y;
+        originX = panel->offset.x + panel->pos.x;
+        originY = panel->offset.y + panel->pos.y;
 
         AreaSelect_GetSuspendPanelColors(environment, primitive, (s16 *)panel);
 
@@ -503,25 +503,25 @@ s32 AreaSelect_DrawSuspendPanelBorder(Fragment17Panel *panel) {
                      _SHIFTL(primitive[0], 24, 8) | _SHIFTL(255, 0, 8)));
 
         GfxRect_DrawTextured(originX, originY, (s16)stripWidth, (s16)textureHeight, 0, 0, 1024, 1024, 0);
-        GfxRect_DrawTextured((s16)(originX + stripWidth), originY, (s16)(panel->pair_06.x - stripWidth * 2),
+        GfxRect_DrawTextured((s16)(originX + stripWidth), originY, (s16)(panel->size.x - stripWidth * 2),
                              (s16)textureHeight, (s16)(stripWidth << 5), 0, 0, 1024, 0);
-        GfxRect_DrawTextured((s16)(originX + panel->pair_06.x - stripWidth), originY, (s16)stripWidth,
+        GfxRect_DrawTextured((s16)(originX + panel->size.x - stripWidth), originY, (s16)stripWidth,
                              (s16)textureHeight, (s16)(stripWidth << 5), 0, 1024, 1024, 0);
         GfxRect_DrawTextured(originX, (s16)(originY + textureHeight),
-                             (s16)stripWidth, (s16)(panel->pair_06.y - textureHeight * 2),
+                             (s16)stripWidth, (s16)(panel->size.y - textureHeight * 2),
                              (s16)((stripWidth * 2) << 5), 0, 1024, 0, 0);
-        GfxRect_DrawTextured(originX, (s16)(originY + panel->pair_06.y - textureHeight),
+        GfxRect_DrawTextured(originX, (s16)(originY + panel->size.y - textureHeight),
                              (s16)stripWidth, (s16)textureHeight, (s16)((stripWidth * 2) << 5), 0, 1024, 1024, 0);
         GfxRect_DrawTextured((s16)(originX + stripWidth),
-                             (s16)(originY + panel->pair_06.y - textureHeight),
-                             (s16)(panel->pair_06.x - stripWidth * 2),
+                             (s16)(originY + panel->size.y - textureHeight),
+                             (s16)(panel->size.x - stripWidth * 2),
                              (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 0, 1024, 0);
-        GfxRect_DrawTextured((s16)(originX + panel->pair_06.x - stripWidth),
-                             (s16)(originY + panel->pair_06.y - textureHeight), (s16)stripWidth,
+        GfxRect_DrawTextured((s16)(originX + panel->size.x - stripWidth),
+                             (s16)(originY + panel->size.y - textureHeight), (s16)stripWidth,
                              (s16)textureHeight, (s16)((stripWidth * 3) << 5), 0, 1024, 1024, 0);
-        GfxRect_DrawTextured((s16)(originX + panel->pair_06.x - stripWidth),
+        GfxRect_DrawTextured((s16)(originX + panel->size.x - stripWidth),
                              (s16)(originY + textureHeight), (s16)stripWidth,
-                             (s16)(panel->pair_06.y - textureHeight * 2),
+                             (s16)(panel->size.y - textureHeight * 2),
                              (s16)((stripWidth * 3) << 5), 0, 1024, 0, 0);
     }
 }
@@ -556,7 +556,7 @@ void AreaSelect_DrawSuspendInnerFrame(s32 x, s32 y, s32 width, s32 height) {
 }
 
 /* Draws the two recessed black-box inner frames on panel 0: upper info box (300x97) and lower menu box (300x82). */
-void AreaSelect_DrawSuspendPanelInnerFrames(Fragment17Panel *panel) {
+void AreaSelect_DrawSuspendPanelInnerFrames(AreaSelectSuspendPanel *panel) {
     s32 resource;
     Vec2s position;
     struct {
@@ -567,8 +567,8 @@ void AreaSelect_DrawSuspendPanelInnerFrames(Fragment17Panel *panel) {
 
     resource = func_8004C990(81, 0);
     if (resource != 0) {
-        position.x = panel->pair_0A.x + panel->pair_12.x;
-        position.y = panel->pair_0A.y + panel->pair_12.y;
+        position.x = panel->offset.x + panel->pos.x;
+        position.y = panel->offset.y + panel->pos.y;
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
         func_8004D1FC((u8 *)resource);
@@ -590,7 +590,7 @@ extern void func_800498C4(void);
 extern s32 func_800499EC(void);
 
 /* Draws panel 0 contents: two #000000 boxes, inner frames, header/footer text ('Suspended battle data exists.', 'CONTINUE?'), 3 options (selected #FFFF00FF, else #FFFFFFFF), hand cursor, and crimson (#D20000FF) suspended-battle details. */
-s32 AreaSelect_DrawSuspendPromptContents(Fragment17Panel *panel, s32 arg1) {
+s32 AreaSelect_DrawSuspendPromptContents(AreaSelectSuspendPanel *panel, s32 arg1) {
     s8 *text;
     Vec2s position;
     s32 i;
@@ -599,8 +599,8 @@ s32 AreaSelect_DrawSuspendPromptContents(Fragment17Panel *panel, s32 arg1) {
     s8 buf[0x80];
 
     if (panel) { } // FAKE
-    position.x = panel->pair_0A.x + panel->pair_12.x;
-    position.y = panel->pair_0A.y + panel->pair_12.y;
+    position.x = panel->offset.x + panel->pos.x;
+    position.y = panel->offset.y + panel->pos.y;
     gSPDisplayList(D_800D0510++, D_80094D90);
     Gfx_FillRectRgb(position.x + 0x3A, position.y + 0x28, 0x124, 0x59, 0, 0, 0);
     Gfx_FillRectRgb(position.x + 0x3A, position.y + 0xB0, 0x124, 0x4A, 0, 0, 0);
@@ -618,7 +618,7 @@ s32 AreaSelect_DrawSuspendPromptContents(Fragment17Panel *panel, s32 arg1) {
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     func_800495F8(position.x + 0x36, position.y + 0xA, 0, func_8004C874(0x17, 0x22));
     func_800495F8(position.x + 0x36, position.y + 0x92, 0, func_8004C874(0x17, 0x23));
-    func_800495F8(position.x + panel->pair_06.x / 2, position.y + 0x105, 1, func_8004C874(0x17, 0x27));
+    func_800495F8(position.x + panel->size.x / 2, position.y + 0x105, 1, func_8004C874(0x17, 0x27));
     for (i = 0; i != 3; i++) {
         if (i == sSuspendPromptSelection) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
@@ -627,7 +627,7 @@ s32 AreaSelect_DrawSuspendPromptContents(Fragment17Panel *panel, s32 arg1) {
         }
         func_800495F8(position.x + 0x66, position.y + 0xB4 + i * 0x16, 0, func_8004C874(0x17, sSuspendPromptOptionMsgIds[i]));
     }
-    func_8004972C(0xD2, 0, 0, 0xFF);
+    func_8004972C(0xD2, 0, 0 /* #D20000 */, 0xFF);
     func_800495F8(position.x + 0x5C, position.y + 0x2A, 0, func_8004C874(0x12, func_8006CEE8(*(u16 *)data)));
     func_800495F8(position.x + 0x5C, position.y + 0x40, 0, func_8004C874(0x12, func_8006CF70(*(s16 *)(data + 2))));
     text = buf;
@@ -652,15 +652,15 @@ extern s32 func_800499EC(void);
 
 
 /* Draws panel 1 contents: hand cursor marker (when active), 'Suspended battle data will be deleted. Is this OK?' (archive 0x17:0x1E), and 'Yes'/'No' options. */
-s32 AreaSelect_DrawSuspendDeleteConfirmContents(Fragment17Panel *panel, s32 arg1) {
+s32 AreaSelect_DrawSuspendDeleteConfirmContents(AreaSelectSuspendPanel *panel, s32 arg1) {
     s16 *D_82210C3C_ptr = &sSuspendDeleteSelection;
     Vec2s position;
     s16 *var_s1;
     s32 var_s0;
     s32 var_s2;
 
-    position.x = panel->pair_0A.x + panel->pair_12.x;
-    position.y = panel->pair_0A.y + panel->pair_12.y;
+    position.x = panel->offset.x + panel->pos.x;
+    position.y = panel->offset.y + panel->pos.y;
     if (arg1 != 0) {
         Ui_DrawAnimatedTextureMarker(position.x + 0xC0, position.y + sSuspendDeleteSelection * 0x1B + 0x4E);
     }
@@ -668,7 +668,7 @@ s32 AreaSelect_DrawSuspendDeleteConfirmContents(Fragment17Panel *panel, s32 arg1
     func_800496A4(8, 0);
     func_8004989C(0x18);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(position.x + panel->pair_06.x / 2, position.y + 0x11, 1,
+    func_800495F8(position.x + panel->size.x / 2, position.y + 0x11, 1,
                   func_8004C874(0x17, 0x1E));
     for (var_s1 = &sSuspendDeleteOptionMsgIds, var_s0 = 0, var_s2 = position.y + 0x4A;
          var_s0 != 2;
@@ -696,7 +696,7 @@ void AreaSelect_DrawSuspendPrompt(void) {
         for (i = 0; i < 2; i++) {
             if (*(s16 *)((u8 *)state + i * 0x16 + 0x16) != 0) {
                 selected = (i == *mode);
-                AreaSelect_DrawSuspendPanelBackground((Fragment17Panel *)((u8 *)state + i * 0x16 + 0x14));
+                AreaSelect_DrawSuspendPanelBackground((AreaSelectSuspendPanel *)((u8 *)state + i * 0x16 + 0x14));
                 AreaSelect_DrawSuspendPanelBorder((u8 *)state + i * 0x16 + 0x14);
                 switch (i) {
                     case 0:
@@ -716,7 +716,7 @@ void AreaSelect_DrawSuspendPrompt(void) {
 
 /* Activates the suspend-battle prompt (state 0 -> 1, result = -1) when suspend data exists and the prompt is currently closed. */
 s32 AreaSelect_OpenSuspendPrompt(void) {
-    F17State10C32 *state = &sSuspendPromptState;
+    AreaSelectSuspendPromptHeader *state = &sSuspendPromptState;
     if ((sSuspendPrompt != 0) && (sSuspendPromptFsmState == 0)) {
         state->state = 1;
         state->unk_02 = 0;

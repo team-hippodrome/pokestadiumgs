@@ -17,7 +17,7 @@
 #include "controller.h"
 
 // Legacy sBackdropFadeStateAlias..D_8220EC4A views address this same loader-cleared state.
-static F17FadeRenderState sBackdropFadeState;
+static AreaSelectFadeRenderState sBackdropFadeState;
 // The constructor enumerates 100 rectangle names for each clipping buffer.
 
 // AreaSelect_InitCursor initializes enabled in six consecutive 28-byte records.
@@ -26,7 +26,7 @@ static F17FadeRenderState sBackdropFadeState;
 // scales and the 0x1E screen position when its zoom finishes.
 typedef struct F17TransitionRecord {
     s16 unk_00;
-    F17TransitionState transition;
+    AreaSelectTransitionState transition;
     u8 unk_06[0xE];
     f32 unk_14;
     f32 unk_18;
@@ -206,10 +206,10 @@ extern void func_8003CD84(void);
 s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
 {
   s32 index = ((s32)node->unk_14);
-  Fragment17TextureRecord *record = &sSlowkingPartRecords[index];
+  AreaSelectTextureRecord *record = &sSlowkingPartRecords[index];
   s32 offset = index * 4;
   s16 asset = ((s16 *) (((s32) sSlowkingPartTextureIds) + offset))[0];
-  Fragment17TextureHeader *texture;
+  AreaSelectTextureHeader *texture;
   s16 y;
   switch (mode)
   {
@@ -217,14 +217,14 @@ s32 AreaSelect_SlowkingPartDrawCb(s32 mode, S1_GraphNode *node)
       if (asset < 0)
     {
       record = &sSlowkingPartRecords[index];
-      record->texture = (Fragment17TextureHeader *) func_8004C990(0, 0);
+      record->texture = (AreaSelectTextureHeader *) func_8004C990(0, 0);
       record->tile_height = 5;
       record->tile_count = 1;
     }
     else
     {
       record = &sSlowkingPartRecords[index];
-      record->texture = (Fragment17TextureHeader *) func_8004C990(1, asset);
+      record->texture = (AreaSelectTextureHeader *) func_8004C990(1, asset);
       record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
       record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
     }
@@ -305,14 +305,14 @@ s32 AreaSelect_MarillPartDrawCb(s32 mode, S1_GraphNode *node) {
     s32 index = ((s32)node->unk_14);
     s32 offset = index * 4;
     s32 asset = *(s16 *)((u8 *)sMarillPartTextureIds + offset);
-    Fragment17TextureRecord *record;
-    Fragment17TextureHeader *texture;
+    AreaSelectTextureRecord *record;
+    AreaSelectTextureHeader *texture;
     u8 *pixels;
 
     switch (mode) {
     case 0:
         record = &sMarillPartRecords[index];
-        record->texture = (Fragment17TextureHeader *)func_8004C990(1, asset);
+        record->texture = (AreaSelectTextureHeader *)func_8004C990(1, asset);
         record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
         record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
         break;
@@ -371,14 +371,14 @@ s32 AreaSelect_SentretPartDrawCb(s32 mode, S1_GraphNode *node) {
     s32 index = ((s32)node->unk_14);
     s32 offset = index * 4;
     s32 asset = *(s16 *)((u8 *)sSentretPartTextureIds + offset);
-    Fragment17TextureRecord *record;
-    Fragment17TextureHeader *texture;
+    AreaSelectTextureRecord *record;
+    AreaSelectTextureHeader *texture;
     u8 *pixels;
 
     switch (mode) {
     case 0:
         record = &sSentretPartRecords[index];
-        record->texture = (Fragment17TextureHeader *)func_8004C990(1, asset);
+        record->texture = (AreaSelectTextureHeader *)func_8004C990(1, asset);
         record->tile_height = AreaSelect_CalcTextureStripHeight(record->texture->width);
         record->tile_count = AreaSelect_DivCeil(record->texture->height, record->tile_height);
         break;
@@ -401,8 +401,8 @@ struct S1_MemoryBlock;
 /* Processes the root geo layout and all 13 mascot part layouts (5 Slowking + 4 Marill + 4 Sentret) and attaches their transform callbacks. */
 void AreaSelect_InitMascotSpriteGroups(s32 arg0) {
     struct S1_MemoryBlock *pool;
-    Fragment17TextureRecord *record;
-    Fragment17TextureRecord *entry;
+    AreaSelectTextureRecord *record;
+    AreaSelectTextureRecord *entry;
     s32 index;
 
     pool = (struct S1_MemoryBlock *)MainPool_AllocState(main_pool_get_available(), 0);

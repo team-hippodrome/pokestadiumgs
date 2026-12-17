@@ -8,8 +8,8 @@
 
 // The fragment loader clears these two-halfword transition-control records.
 //@src/2CA0.c
-static F17TransitionState sMobileFlashState;
-static F17TransitionState sAreaSelectUnk_822105EC;
+static AreaSelectTransitionState sMobileFlashState;
+static AreaSelectTransitionState sAreaSelectUnk_822105EC;
 /* Transition fade state at sMessageWindowAnimAlias: mode, step, current x/y/z/w and the
  * x/y/z/w targets. Local storage (not extern) is what lets as1 share one
  * `lui $at` across the field stores, as the retail object does. */
@@ -176,7 +176,7 @@ void AreaSelect_UpdateMobileFlash(arg0, arg1)
 
 /* Starts the Mobile Stadium unlock flash (state = 1, timer = 0) and plays SFX 62 when idle and pending flash flag (0x8220EB94) is set. */
 void AreaSelect_StartMobileFlash(void) {
-    F17TransitionState *state = &sMobileFlashState;
+    AreaSelectTransitionState *state = &sMobileFlashState;
 
     if (*(s16 *)(sSubMenuIconCursor5 + 12) == 0) {
         state->state = 1;

@@ -15,13 +15,13 @@
 // slide state AreaSelect_MaikoSlideNodeCb keeps between geo callbacks.
 
 s16 sMaikoBlinkKeys0[8] = { 0x3C, -1, 2, 1, 2, 2, 2, 1 };
-Fragment17AnimKeys sMaikoBlinkAnim0 = { 1, 4, sMaikoBlinkKeys0 };
+AreaSelectAnimKeys sMaikoBlinkAnim0 = { 1, 4, sMaikoBlinkKeys0 };
 s16 sMaikoBlinkKeys1[12] = { 0x28, -1, 1, 1, 1, 2, 2, 1, 2, 2, 2, 1 };
-Fragment17AnimKeys sMaikoBlinkAnim1 = { 1, 6, sMaikoBlinkKeys1 };
+AreaSelectAnimKeys sMaikoBlinkAnim1 = { 1, 6, sMaikoBlinkKeys1 };
 s16 sMaikoBlinkKeys2[8] = { 0x50, -1, 2, 1, 2, 2, 2, 1 };
-Fragment17AnimKeys sMaikoBlinkAnim2 = { 1, 4, sMaikoBlinkKeys2 };
+AreaSelectAnimKeys sMaikoBlinkAnim2 = { 1, 4, sMaikoBlinkKeys2 };
 s16 sMaikoBlinkKeys3[8] = { 0x78, -1, 1, 1, 1, 2, 1, 1 };
-Fragment17AnimKeys sMaikoBlinkAnim3 = { 1, 4, sMaikoBlinkKeys3 };
+AreaSelectAnimKeys sMaikoBlinkAnim3 = { 1, 4, sMaikoBlinkKeys3 };
 s32 sMaikoBlinkAnimTable[4] = { (s32)&sMaikoBlinkAnim0, (s32)&sMaikoBlinkAnim1, (s32)&sMaikoBlinkAnim2, (s32)&sMaikoBlinkAnim3 };
 static s16 sMaikoSlideOffsetX = 0;
 static s16 sMaikoBaseX = 0;
@@ -137,45 +137,45 @@ void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
     void *pool_state;
     void *node;
 
-    _bzero(((Fragment17SlideState *)arg0), 0x28);
-    ((Fragment17SlideState *)arg0)->unk_00 = -1;
-    ((Fragment17SlideState *)arg0)->unk_04 = func_8004D690(6);
-    ((Fragment17SlideState *)arg0)->unk_08 = (u8 *)func_8004DC6C(0xD);
-    ((Fragment17SlideState *)arg0)->unk_0C = (u8 *)func_8004DC6C(0x14);
-    ((Fragment17SlideState *)arg0)->unk_10 = (u8 *)func_8004DC6C(0x1A);
-    ((Fragment17SlideState *)arg0)->unk_14 = (u8 *)func_8004DC6C(0xAA);
-    ((Fragment17SlideState *)arg0)->unk_18 = (u8 *)func_8004DC6C(0xBD);
-    if (((Fragment17SlideState *)arg0)->unk_08 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_08, &scan_flags_0);
+    _bzero(((AreaSelectContext *)arg0), 0x28);
+    ((AreaSelectContext *)arg0)->selectedArea = -1;
+    ((AreaSelectContext *)arg0)->backdrop = func_8004D690(6);
+    ((AreaSelectContext *)arg0)->maikoLayout = (u8 *)func_8004DC6C(0xD);
+    ((AreaSelectContext *)arg0)->gbCheckLayout = (u8 *)func_8004DC6C(0x14);
+    ((AreaSelectContext *)arg0)->mainUiLayout = (u8 *)func_8004DC6C(0x1A);
+    ((AreaSelectContext *)arg0)->messageUiLayout = (u8 *)func_8004DC6C(0xAA);
+    ((AreaSelectContext *)arg0)->subMenuUiLayout = (u8 *)func_8004DC6C(0xBD);
+    if (((AreaSelectContext *)arg0)->maikoLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
     }
-    if (((Fragment17SlideState *)arg0)->unk_0C != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_0C, &scan_flags_1);
+    if (((AreaSelectContext *)arg0)->gbCheckLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
     }
-    if (((Fragment17SlideState *)arg0)->unk_10 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_10, &scan_flags_2);
+    if (((AreaSelectContext *)arg0)->mainUiLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
     }
-    if (((Fragment17SlideState *)arg0)->unk_14 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_14, &scan_flags_3);
+    if (((AreaSelectContext *)arg0)->messageUiLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
     }
-    if (((Fragment17SlideState *)arg0)->unk_18 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_18, &scan_flags_4);
+    if (((AreaSelectContext *)arg0)->subMenuUiLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
     }
     func_8004C8C0(0xE);
     func_80047588(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
     pool_state = MainPool_AllocState(main_pool_get_available(), 0);
-    ((Fragment17SlideState *)arg0)->unk_1C =
-        (void *)func_8004EB58((s32)pool_state, (s32)((Fragment17SlideState *)arg0)->unk_08);
+    ((AreaSelectContext *)arg0)->maikoUiTree =
+        (void *)func_8004EB58((s32)pool_state, (s32)((AreaSelectContext *)arg0)->maikoLayout);
     MainPool_FinalizeAllocation(pool_state);
-    func_8004E308(func_8005049C(((Fragment17SlideState *)arg0)->unk_1C, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
-    node = func_8005049C(((Fragment17SlideState *)arg0)->unk_1C, 0x45594553);
+    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
+    node = func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x45594553);
     func_8004E308(node, AreaSelect_MaikoFaceAnimNodeCb, NULL);
     func_8005053C(node, &sMaikoEyeAnimCursor);
     func_80050578(node, sMaikoBlinkAnimTable[0]);
-    func_8004E308(func_8005049C(((Fragment17SlideState *)arg0)->unk_1C, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
+    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
                   (void *)1);
-    ((Fragment17SlideState *)arg0)->unk_20 = (void *)arg1;
+    ((AreaSelectContext *)arg0)->outputCtx = (void *)arg1;
     _bzero((void *)arg1, 0x28);
-    ((Fragment17SlideState *)arg0)->unk_24 = 0;
+    ((AreaSelectContext *)arg0)->resumeSuspendFlag = 0;
 }
 /* mkdraft:AreaSelect_InitContext end */
 

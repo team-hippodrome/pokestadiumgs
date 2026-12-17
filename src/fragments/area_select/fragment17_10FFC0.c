@@ -47,7 +47,7 @@ s32 AreaSelect_FindFreeGbParticleSlot(void *arg0) {
 /* mkdraft:AreaSelect_FindFreeGbParticleSlot end */
 
 /* Initializes one Gen 1 sparkle particle at a random polar offset within radius 32 of the cartridge center using SINS/COSS tables, with random scale in [0.2, 0.5] and age 0. */
-void AreaSelect_InitGbParticle(F822006CC_Particle *arg0, s32 arg1, s32 arg2) {
+void AreaSelect_InitGbParticle(AreaSelectGbParticle *arg0, s32 arg1, s32 arg2) {
     u16 angle;
     f32 radius;
     s32 index;
@@ -67,10 +67,10 @@ extern s32 func_8004D1FC(u8 *);
 /* Increments the age of every active Gen 1 sparkle particle in a port's 30-slot pool and deactivates particles once age reaches 10 frames. */
 void AreaSelect_UpdateGbParticles(u8 *arg0) {
     s32 i;
-    F822006CC_Particle *particle;
+    AreaSelectGbParticle *particle;
 
     for (i = 0; i < 30; i++) {
-        particle = (F822006CC_Particle *)(arg0 + 36) + i;
+        particle = (AreaSelectGbParticle *)(arg0 + 36) + i;
         if (particle->unk0 != 0) {
             particle->unk2++;
             if (particle->unk2 >= 10) {
@@ -92,14 +92,14 @@ void AreaSelect_DrawGbParticles(void *arg0, u16 arg1) {
     s32 alpha;
     s32 i;
     u16 *texture;
-    F822006CC_Particle *particle;
+    AreaSelectGbParticle *particle;
     texture = (u16 *)func_8004C990(147, 0);
     AreaSelect_GetGen1GlowColor(color, arg1);
     gSPDisplayList(D_800D0510++, sGbParticleSetupDL);
     func_8004D1FC((u8 *)texture);
     cursor = arg0;
     for (i = 0; i < 30; i++) {
-        particle = (F822006CC_Particle *)((u8 *)arg0 + 36) + i;
+        particle = (AreaSelectGbParticle *)((u8 *)arg0 + 36) + i;
         if (particle->unk0 != 0) {
             alpha = 255 - particle->unk2 * 255 / 10;
             scale = particle->unk4 * 2.0f;
@@ -185,9 +185,9 @@ void AreaSelect_StartGbBurstGlow(u8 *arg0, u8 arg1) { s32 result = AreaSelect_Is
 
 #define ROUND_F(x) ((s32)((x) + ((0.0f < (x)) ? 0.5f : -0.5f)))
 
-struct Func82201460Record;
+struct AreaSelectGbGlowRecord;
 /* Advances a port's Gen 1 glow effect and returns its 0..255 white-flash blend factor. State 1 sine-pulses alpha 128..255 over 24 frames; state 2 ramps scale to 2.0 and blend to 255 over 4 frames while spawning 2 sparkles/frame. */
-s32 AreaSelect_UpdateGbGlow(struct Func82201460Record *arg0, s32 x, s32 y, u8 kind, s32 arg4) {
+s32 AreaSelect_UpdateGbGlow(struct AreaSelectGbGlowRecord *arg0, s32 x, s32 y, u8 kind, s32 arg4) {
     s32 value;
     u32 frame;
     s32 i;
@@ -235,7 +235,7 @@ s32 AreaSelect_UpdateGbGlow(struct Func82201460Record *arg0, s32 x, s32 y, u8 ki
                 for (i = 0; i < 2; i++) {
                     slot = AreaSelect_FindFreeGbParticleSlot((u8 *)arg0);
                     if (slot != -1) {
-                        AreaSelect_InitGbParticle((F822006CC_Particle *)((u8 *)arg0 + 0x24 + slot * 12), *(s16 *)((u8 *)arg0 + 0x1C), *(s16 *)((u8 *)arg0 + 0x1E));
+                        AreaSelect_InitGbParticle((AreaSelectGbParticle *)((u8 *)arg0 + 0x24 + slot * 12), *(s16 *)((u8 *)arg0 + 0x1C), *(s16 *)((u8 *)arg0 + 0x1E));
                     }
                 }
             }
@@ -259,14 +259,14 @@ extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32
 
 /* Draws the soft radial glow halo texture (archive 0x95 entry 1) centered behind a Gen 1 cartridge using the Gen 1 RGB tint and current alpha. */
 void AreaSelect_DrawGbGlowHalo(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4) {
-    Func822011ACSprite *sprite;
+    AreaSelectTextureHeaderShort *sprite;
     s32 width;
     s32 height;
     s32 dsdx;
     s32 dtdy;
     u8 color[3];
 
-    sprite = (Func822011ACSprite *)func_8004C990(0x95, 1);
+    sprite = (AreaSelectTextureHeaderShort *)func_8004C990(0x95, 1);
     dsdx = (s32)((1024.0f / arg2 > 0.0f ? 0.5f : -0.5f) + 1024.0f / arg2);
     dtdy = dsdx;
     if (AreaSelect_GetGen1GlowColor(color, (u16)arg4) != 0) {
@@ -285,7 +285,7 @@ void AreaSelect_DrawGbGlowHalo(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4)
 
 extern void AreaSelect_DrawGbParticles(void *, u16);
 /* Draws both the radial halo and active sparkle particles for an active Gen 1 glow record at (x + dx, y + dy). */
-void AreaSelect_DrawGbGlowEffect(Func82201460Record *arg0) {
+void AreaSelect_DrawGbGlowEffect(AreaSelectGbGlowRecord *arg0) {
     s16 x;
     s16 y;
     if (arg0->active != 0) {
@@ -348,21 +348,21 @@ s32 AreaSelect_ScanGbPorts(void) {
         u16 id;
         s8 name[14];
     } buffer;
-    F822015B4_Entry *entry;
+    AreaSelectGbPortEntry *entry;
     u8 controller_bits;
 
     count = 0;
     controller_bits = func_800060E8();
 
     for (i = 0; i < 4; i++) {
-        entry = (F822015B4_Entry *)(sGbPortEntries + i * 0x14);
+        entry = (AreaSelectGbPortEntry *)(sGbPortEntries + i * 0x14);
         func_8005D9E0(i, &buffer);
-        entry->unk_00 = func_8005D8CC(i);
-        entry->unk_01 = func_8005D92C(i);
-        entry->unk_02 = func_8005D948(i);
-        entry->unk_03 = func_8005DDD4(i);
+        entry->saveState = func_8005D8CC(i);
+        entry->gameId = func_8005D92C(i);
+        entry->partyCount = func_8005D948(i);
+        entry->savedAtPokemonCenter = func_8005DDD4(i);
         entry->connected = (controller_bits & (1 << i)) != 0;
-        entry->unk_06 = buffer.id;
+        entry->trainerId = buffer.id;
         HAL_Strcpy(entry->name, buffer.name);
         entry->status = AreaSelect_GetGbPortStatus((u8 *)entry);
         if (AreaSelect_IsGbPortVisible(entry)) {
@@ -887,7 +887,7 @@ s32 AreaSelect_GetCartSpriteIdx(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_8004D150(s32, s32, s32, s32, s32, s32);
-extern s32 AreaSelect_UpdateGbGlow(Func82201460Record *, s32, s32, u8, s32);
+extern s32 AreaSelect_UpdateGbGlow(AreaSelectGbGlowRecord *, s32, s32, u8, s32);
 
 /* UI callback for 'GBU1..4' (front, i) and 'GBD1..4' (back, i+0x80) cartridge layers. Selects active layer via showFront, updates/draws Gen 1 glow, and draws the cart with white-flash DL sGbCartFlashSetupDL. */
 s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
@@ -904,7 +904,7 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
   u8 *entry;
   s32 var_a2;
   s32 var_t0;
-  Func82201460Record *rec;
+  AreaSelectGbGlowRecord *rec;
   s32 result;
   s32 ret;
 
@@ -984,7 +984,7 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
         }
         if ((*((u16 *) (arg1 + 2))) & 2)
         {
-          rec = (Func82201460Record *) (((u8 *) (&sGbGlowEffects)) + (index * 0x18C));
+          rec = (AreaSelectGbGlowRecord *) (((u8 *) (&sGbGlowEffects)) + (index * 0x18C));
           ret = AreaSelect_UpdateGbGlow(rec, *((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)), entry[1], result);
           AreaSelect_DrawGbGlowEffect(rec);
           if (ret >= 0)
@@ -993,7 +993,7 @@ s32 AreaSelect_GbCartridgeNodeCb(s32 arg0, u8 *arg1)
             gSPDisplayList(D_800D0510++, sGbCartFlashSetupDL);
             gDPSetPrimColor(D_800D0510++, 0, ret, 0, 0, 0, 0xFF);
             var_t0 = 0;
-            if (rec >= (Func82201460Record *) sGbGlowEffectPort2)
+            if (rec >= (AreaSelectGbGlowRecord *) sGbGlowEffectPort2)
             {
               var_t0 = 1;
             }

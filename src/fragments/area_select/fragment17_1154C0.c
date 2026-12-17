@@ -430,9 +430,9 @@ void AreaSelect_InitSceneState(s32 arg0, s32 arg1, s32 arg2) {
     /* The 0x18-byte scene record at 0x8220EB80 that this function clears; the other
      * functions reach its fields through sSceneFlags, sPromptTextNode and sMobileStadiumVisible.
      * linker_scripts/us/datamig_bss.ld pins this object's .data there. */
-    static F17SceneHeader sSceneHeader = { 0 };
+    static AreaSelectSceneHeader sSceneHeader = { 0 };
     static s32 sSceneUnk0C = 0;
-    static F17ScenePair sMobileUnlockFlags = { 0 };
+    static AreaSelectMobileUnlockFlags sMobileUnlockFlags = { 0 };
 
     _bzero(&sSceneHeader, 0x18);
     sSceneHeader.flags = 0;

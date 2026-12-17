@@ -4,34 +4,34 @@
 #include "global.h"
 #include "geo.h"
 
-typedef struct Fragment17AnimKeys {
+typedef struct AreaSelectAnimKeys {
     /* 0x0 */ s16 unk_0;
     /* 0x2 */ s16 count;
     /* 0x4 */ s16 *keys;
-} Fragment17AnimKeys; // size = 0x8
+} AreaSelectAnimKeys; // size = 0x8
 
-typedef struct Fragment17SlideState {
-    /* 0x00 */ s32 unk_00;
-    /* 0x04 */ s32 unk_04;
-    /* 0x08 */ u8 *unk_08;
-    /* 0x0C */ u8 *unk_0C;
-    /* 0x10 */ u8 *unk_10;
-    /* 0x14 */ u8 *unk_14;
-    /* 0x18 */ u8 *unk_18;
-    /* 0x1C */ void *unk_1C;
-    /* 0x20 */ void *unk_20;
-    /* 0x24 */ s16 unk_24;
-} Fragment17SlideState;
+typedef struct AreaSelectContext {
+    /* 0x00 */ s32 selectedArea;
+    /* 0x04 */ s32 backdrop;
+    /* 0x08 */ u8 *maikoLayout;
+    /* 0x0C */ u8 *gbCheckLayout;
+    /* 0x10 */ u8 *mainUiLayout;
+    /* 0x14 */ u8 *messageUiLayout;
+    /* 0x18 */ u8 *subMenuUiLayout;
+    /* 0x1C */ void *maikoUiTree;
+    /* 0x20 */ void *outputCtx;
+    /* 0x24 */ s16 resumeSuspendFlag;
+} AreaSelectContext;
 
-typedef struct F822006CC_Particle {
+typedef struct AreaSelectGbParticle {
     s16 unk0;
     s16 unk2;
     f32 unk4;
     s16 unk8;
     s16 unkA;
-} F822006CC_Particle;
+} AreaSelectGbParticle;
 
-typedef struct Func82201460Record {
+typedef struct AreaSelectGbGlowRecord {
     s16 active;
     s16 unk02;
     u16 flags;
@@ -45,25 +45,25 @@ typedef struct Func82201460Record {
     s16 y;
     s16 dx;
     s16 dy;
-} Func82201460Record;
+} AreaSelectGbGlowRecord;
 
-typedef struct Func822011ACSprite {
+typedef struct AreaSelectTextureHeaderShort {
     u16 width;
     u16 height;
     u8 format;
     u8 size;
-} Func822011ACSprite;
+} AreaSelectTextureHeaderShort;
 
-typedef struct F822015B4_Entry {
-    /* 0x00 */ u8 unk_00; // func_8005D8CC(port)
-    /* 0x01 */ u8 unk_01; // func_8005D92C(port)
-    /* 0x02 */ u8 unk_02; // func_8005D948(port)
-    /* 0x03 */ u8 unk_03; // func_8005DDD4(port)
+typedef struct AreaSelectGbPortEntry {
+    /* 0x00 */ u8 saveState; // func_8005D8CC(port)
+    /* 0x01 */ u8 gameId; // func_8005D92C(port): 1..4=Gen 1, 5..6=Gold/Silver, 7=Crystal
+    /* 0x02 */ u8 partyCount; // func_8005D948(port)
+    /* 0x03 */ u8 savedAtPokemonCenter; // func_8005DDD4(port)
     /* 0x04 */ u8 connected; // bit `port` of func_800060E8's controller bits
     /* 0x05 */ u8 status; // AreaSelect_GetGbPortStatus(entry)
-    /* 0x06 */ u16 unk_06; // first halfword of func_8005D9E0's buffer
-    /* 0x08 */ s8 name[12]; // string after it
-} F822015B4_Entry;
+    /* 0x06 */ u16 trainerId; // first halfword of func_8005D9E0's buffer
+    /* 0x08 */ s8 name[12]; // trainer name string after ID
+} AreaSelectGbPortEntry;
 
 typedef struct { u8 pad[4]; } F82201960_Blob;
 
@@ -85,10 +85,10 @@ typedef struct { s16 f0; s16 f2; } E368;
 
 typedef struct { u8 pad[0x36]; s16 f36; s16 f38; s16 f3A; } E378;
 
-typedef struct F17TransitionState {
+typedef struct AreaSelectTransitionState {
     s16 state;
     s16 unk_02;
-} F17TransitionState;
+} AreaSelectTransitionState;
 
 typedef struct { s16 a; s16 b; } Pair16_b2;
 
@@ -104,102 +104,100 @@ typedef union unk_func_822061A8_color {
     } rgba;
 } unk_func_822061A8_color;
 
-typedef struct F17SceneHeader {
+typedef struct AreaSelectSceneHeader {
     /* 0x00 */ s16 unk_00;
     /* 0x02 */ u16 flags; // bit 0 is tested by AreaSelect_GateNodeCb and AreaSelect_DrawScene
     /* 0x04 */ s16 unk_04;
     /* 0x08 */ void *unk_08;
-} F17SceneHeader; // size = 0xC
+} AreaSelectSceneHeader; // size = 0xC
 
-typedef struct F17ScenePair {
+typedef struct AreaSelectMobileUnlockFlags {
     /* 0x00 */ s32 unk_00; // sMobileStadiumVisible, tested by AreaSelect_MobileIconNodeCb
     /* 0x04 */ s32 unk_04;
-} F17ScenePair; // size = 0x8
+} AreaSelectMobileUnlockFlags; // size = 0x8
 
-typedef struct F17FadeClipRectangle {
+typedef struct AreaSelectClipRect {
     s16 x;
     s16 y;
     s16 width;
     s16 height;
-} F17FadeClipRectangle;
+} AreaSelectClipRect;
 
-typedef struct F17FadeClipBuffer {
+typedef struct AreaSelectClipBuffer {
     s16 count;
-    F17FadeClipRectangle rectangles[100];
-} F17FadeClipBuffer;
+    AreaSelectClipRect rectangles[100];
+} AreaSelectClipBuffer;
 
-typedef struct F17FadeRenderState {
+typedef struct AreaSelectFadeRenderState {
     s32 resource;
     s16 alpha;
     s16 timer;
     s16 countdown;
     s16 active_buffer;
-    F17FadeClipBuffer buffers[2];
-} F17FadeRenderState;
+    AreaSelectClipBuffer buffers[2];
+} AreaSelectFadeRenderState;
 
-typedef struct Fragment17ChoiceEntry {
-    s32 enabled;
-    u8 unk_04[24];
-} Fragment17ChoiceEntry;
+typedef struct AreaSelectChoiceEntry {
+    /* 0x00 */ s32 enabled;
+    /* 0x04 */ s32 isGate;
+    /* 0x08 */ s32 flipCursor;
+    /* 0x0C */ Vec2s cursorPos;
+    /* 0x10 */ Vec2s exitOffset;
+    /* 0x14 */ s16 upNeighbor;
+    /* 0x16 */ s16 downNeighbor;
+    /* 0x18 */ s16 leftNeighbor;
+    /* 0x1A */ s16 rightNeighbor;
+} AreaSelectChoiceEntry; // size = 0x1C
 
-typedef struct Fragment17TextureHeader {
+typedef struct AreaSelectTextureHeader {
     u16 width;
     u16 height;
     u8 format;
     u8 size;
     u8 unk_06[2];
-} Fragment17TextureHeader;
+} AreaSelectTextureHeader;
 
-typedef struct Fragment17TextureRecord {
+typedef struct AreaSelectTextureRecord {
     u8 model[360];
     void *layout;
-    Fragment17TextureHeader *texture;
+    AreaSelectTextureHeader *texture;
     s16 tile_count;
     s16 tile_height;
-} Fragment17TextureRecord;
+} AreaSelectTextureRecord;
 
 typedef s32 (*Fragment17NodeCallback)(s32, void *);
 
 typedef struct unk_func_8220AC64_pair { s16 unk_00; s16 unk_02; } unk_func_8220AC64_pair;
 
-typedef struct Fragment17TransitionModelRecord {
+typedef struct AreaSelectCursorModelRecord {
     u8 model[360];
     void *layout;
     u8 unk_16C[4];
-} Fragment17TransitionModelRecord;
+} AreaSelectCursorModelRecord;
 
-typedef struct {
-    f32 unk00;
-    f32 unk04;
-    f32 unk08;
-    f32 unk0C;
-    f32 unk10;
-    f32 unk14;
-} Unk18;
+typedef struct AreaSelectBurstParticle {
+    /* 0x00 */ f32 center_x;
+    /* 0x04 */ f32 center_y;
+    /* 0x08 */ f32 scale_x;
+    /* 0x0C */ f32 scale_y;
+    /* 0x10 */ f32 vel_x;
+    /* 0x14 */ f32 vel_y;
+} AreaSelectBurstParticle; // size = 0x18
 
-typedef struct Fragment17SpriteSlot {
-    f32 center_x;
-    f32 center_y;
-    f32 scale_x;
-    f32 scale_y;
-    u32 unk_10;
-    u32 unk_14;
-} Fragment17SpriteSlot;
-
-typedef struct F17OverlayHeader {
+typedef struct AreaSelectConfirmBurstHeader {
     /* 0x00 */ s16 state;
     /* 0x02 */ s16 unk_02;
     /* 0x04 */ s16 x;
     /* 0x06 */ s16 y;
-} F17OverlayHeader; // size = 0x8
+} AreaSelectConfirmBurstHeader; // size = 0x8
 
-typedef struct F17State10C32 {
+typedef struct AreaSelectSuspendPromptHeader {
     s16 state;
     s16 unk_02;
     s16 unk_04;
-} F17State10C32;
+} AreaSelectSuspendPromptHeader;
 
-typedef struct Fragment17Slot {
+typedef struct AreaSelectLandingEffectSlot {
     s16 state;
     s16 counter;
     s16 unk_04;
@@ -209,31 +207,31 @@ typedef struct Fragment17Slot {
     s16 unk_0E;
     f32 unk_10;
     f32 unk_14;
-} Fragment17Slot;
+} AreaSelectLandingEffectSlot;
 
-typedef struct Fragment17SlotPool {
+typedef struct AreaSelectLandingEffectPool {
     u32 unk_00;
-    Fragment17Slot slots[8];
-} Fragment17SlotPool;
+    AreaSelectLandingEffectSlot slots[8];
+} AreaSelectLandingEffectPool;
 
-typedef struct Fragment17SlotFrame {
+typedef struct AreaSelectLandingEffectFrame {
     s16 resource_id;
     s16 unk_02;
     f32 unk_04;
     f32 unk_08;
-} Fragment17SlotFrame;
+} AreaSelectLandingEffectFrame;
 
-typedef struct Fragment17Panel {
+typedef struct AreaSelectSuspendPanel {
     s16 mode;
     s16 state;
     s16 counter;
-    Vec2s pair_06;
-    Vec2s pair_0A;
-    Vec2s pair_0E;
-    Vec2s pair_12;
-} Fragment17Panel;
+    Vec2s size;
+    Vec2s offset;
+    Vec2s startOffset;
+    Vec2s pos;
+} AreaSelectSuspendPanel;
 
-typedef struct Fragment17MenuPrefix {
+typedef struct AreaSelectSuspendPromptPrefix {
     s16 enabled;
     s16 state;
     s16 counter;
@@ -241,7 +239,7 @@ typedef struct Fragment17MenuPrefix {
     s16 result;
     s16 selection;
     s16 secondary_selection;
-} Fragment17MenuPrefix;
+} AreaSelectSuspendPromptPrefix;
 
 /* Function prototypes */
 s32 AreaSelect_MaikoSlideNodeCb(s32 arg0, void *arg1);
@@ -250,7 +248,7 @@ s32 AreaSelect_GetExitCode(void);
 void AreaSelect_Main(u32 arg0, s32 arg1);
 s32 AreaSelect_GetGen1GlowColor(u8 *arg0, u16 arg1);
 s32 AreaSelect_FindFreeGbParticleSlot(void *arg0);
-void AreaSelect_InitGbParticle(F822006CC_Particle *arg0, s32 arg1, s32 arg2);
+void AreaSelect_InitGbParticle(AreaSelectGbParticle *arg0, s32 arg1, s32 arg2);
 void AreaSelect_UpdateGbParticles(u8 *arg0);
 void AreaSelect_ClearGbParticles(u8* arg0);
 s32 AreaSelect_AreGbParticlesFinished(void);
@@ -258,7 +256,7 @@ void AreaSelect_InitGbGlowSystem(void);
 s32 AreaSelect_IsGen1GameId(s32 a0);
 void AreaSelect_StartGbBurstGlow(u8 *arg0, u8 arg1);
 void AreaSelect_DrawGbGlowHalo(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4);
-void AreaSelect_DrawGbGlowEffect(Func82201460Record *arg0);
+void AreaSelect_DrawGbGlowEffect(AreaSelectGbGlowRecord *arg0);
 void AreaSelect_SetBgClipRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 AreaSelect_GetGbPortStatus(u8 *arg0);
 s32 AreaSelect_IsGbPortVisible(void *arg0);
@@ -334,7 +332,7 @@ void AreaSelect_GetCursorPosition(s16 *arg0);
 s32 AreaSelect_IsCursorIdle(void);
 void AreaSelect_InitConfirmBurstParticles(s16 *arg0);
 void AreaSelect_InitConfirmBurst(void);
-void AreaSelect_StepLandingEffectSlot(Fragment17Slot *slot);
+void AreaSelect_StepLandingEffectSlot(AreaSelectLandingEffectSlot *slot);
 void AreaSelect_InitLandingEffectPool(void);
 void AreaSelect_UpdateLandingEffects(void);
 s32 AreaSelect_AllocLandingEffectSlot(void);
@@ -348,9 +346,9 @@ void AreaSelect_UpdateSuspendPromptMenu(void *arg0);
 void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0);
 void AreaSelect_UpdateSuspendPrompt(void);
 void AreaSelect_GetSuspendPanelColors(u8 *arg0, u8 *arg1, s16 *arg2);
-void AreaSelect_DrawSuspendPanelBackground(Fragment17Panel *panel);
+void AreaSelect_DrawSuspendPanelBackground(AreaSelectSuspendPanel *panel);
 void AreaSelect_DrawSuspendInnerFrame(s32 x, s32 y, s32 width, s32 height);
-void AreaSelect_DrawSuspendPanelInnerFrames(Fragment17Panel *panel);
+void AreaSelect_DrawSuspendPanelInnerFrames(AreaSelectSuspendPanel *panel);
 s32 AreaSelect_OpenSuspendPrompt(void);
 s32 AreaSelect_GetSuspendPromptResult(void);
 s32 AreaSelect_IsSuspendPromptActive(void);
@@ -360,7 +358,7 @@ s32 AreaSelect_IsSuspendPromptInteractive(void);
 void AreaSelect_InitContext(s32 *arg0, s32 arg1);
 void AreaSelect_DrawGbParticles(void *arg0, u16 arg1);
 void AreaSelect_StartGbIdleGlow(void *arg0, s32 arg1);
-s32 AreaSelect_UpdateGbGlow(struct Func82201460Record *arg0, s32 x, s32 y, u8 kind, s32 arg4);
+s32 AreaSelect_UpdateGbGlow(struct AreaSelectGbGlowRecord *arg0, s32 x, s32 y, u8 kind, s32 arg4);
 void AreaSelect_ResetBgClipRect(void);
 void AreaSelect_ResetPortAnims(s32 inactive);
 void AreaSelect_UpdateAllPortAnims(void);
@@ -406,19 +404,19 @@ void AreaSelect_UpdateConfirmBurst(s16 *arg0);
 void AreaSelect_DrawConfirmBurst(void);
 void AreaSelect_DrawLandingEffects(void);
 void AreaSelect_InitSuspendPrompt(s32 arg0);
-s32 AreaSelect_DrawSuspendPanelBorder(Fragment17Panel *panel);
-s32 AreaSelect_DrawSuspendPromptContents(Fragment17Panel *panel, s32 arg1);
-s32 AreaSelect_DrawSuspendDeleteConfirmContents(Fragment17Panel *panel, s32 arg1);
+s32 AreaSelect_DrawSuspendPanelBorder(AreaSelectSuspendPanel *panel);
+s32 AreaSelect_DrawSuspendPromptContents(AreaSelectSuspendPanel *panel, s32 arg1);
+s32 AreaSelect_DrawSuspendDeleteConfirmContents(AreaSelectSuspendPanel *panel, s32 arg1);
 void AreaSelect_DrawSuspendPrompt(void);
 
 
 extern s32 sGbBurstTriggered;
 extern s32 sInitialRound2Toggle;
-extern Fragment17ChoiceEntry sAreaCursorEntries[];
+extern AreaSelectChoiceEntry sAreaCursorEntries[];
 extern u8 sOptionsSaveData[];
-extern Fragment17TextureRecord sSlowkingPartRecords[];
-extern Fragment17TextureRecord sMarillPartRecords[];
-extern Fragment17TextureRecord sSentretPartRecords[];
+extern AreaSelectTextureRecord sSlowkingPartRecords[];
+extern AreaSelectTextureRecord sMarillPartRecords[];
+extern AreaSelectTextureRecord sSentretPartRecords[];
 extern s16 sCursorLerpStart;
 
 /* Accessed through sSceneContext in fragment area_select; fields are the offsets those accesses use. */
