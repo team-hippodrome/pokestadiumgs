@@ -943,7 +943,7 @@ void *AudioVoice_AcquireForRequest(u8 *request) {
 }
 
 extern Copy32_1A360 D_8008F1C4;
-extern s32 func_800104A0(void *, s32);
+extern s32 AudioHeap_AllocDmaMemory(void *, s32);
 // Initializes each 0x100-byte voice record and allocates its 480-byte buffer.
 void AudioVoicePool_Init(void) {
     s32 index;
@@ -968,6 +968,6 @@ void AudioVoicePool_Init(void) {
         voice->unk_84 = 0;
         voice->unk_35 = 0;
         voice->unk_B0 = 0;
-        voice->unk_20 = func_800104A0(D_8011EBF0, 480);
+        voice->unk_20 = AudioHeap_AllocDmaMemory(D_8011EBF0, 480);
     }
 }

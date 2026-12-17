@@ -10,8 +10,8 @@
 extern u8 *D_80121EDC[];
 extern void *D_80122A28;
 extern void *D_80122A2C;
-extern void func_8001068C(s32 arg0);
-extern void func_80013210(); // no prototype here: the prototyped call compiles differently
+extern void AudioHeap_PopPersistentCache(s32 arg0);
+extern void AudioHeap_SetReverbData(); // no prototype here: the prototyped call compiles differently
 extern s32 func_8001480C(); // K&R definition in 14640.c
 extern u32 osSetIntMask(u32);
 // Majora's Mask counterpart: AudioThread_Update.
@@ -32,7 +32,7 @@ s32 func_80017AC0(void) {
 // task waiting for the last update of a multi-update frame is kept in D_8008FA80.
 extern void *D_8008FA80;
 extern u64 D_800871D0[];
-extern s32 func_80011B78(void);
+extern s32 AudioHeap_ResetStep(void);
 extern s32 func_8000CDB8(s32, s32 *, s16 *, s32);
 // Close to Majora's Mask AudioThread_UpdateImpl; Stadium 2 counts frame DMAs as unsigned, runs the GB channel slots
 // (func_8000C6D8) after the script loads and gives the task a DRAM stack (D_8008FC90). Returns the RSP task to run
@@ -66,16 +66,16 @@ s32 func_80017B00(void) {
 
     osSendMesg(gAudioContext.unk_6328, (OSMesg)gAudioContext.totalTaskCount, OS_MESG_NOBLOCK);
     gAudioContext.unk_2C38 ^= 1;
-    gAudioContext.unk_2C3C++;
-    gAudioContext.unk_2C3C %= 3;
-    index = (gAudioContext.unk_2C3C - 2 + 3) % 3;
+    gAudioContext.curAiBufferIndex++;
+    gAudioContext.curAiBufferIndex %= 3;
+    index = (gAudioContext.curAiBufferIndex - 2 + 3) % 3;
     samplesRemainingInAi = osAiGetLength() / 4;
 
     if (((volatile AudioContext *)&gAudioContext)->resetTimer < 16) {
-        if (gAudioContext.unk_2D04[index] != 0) {
-            func_800195C0(gAudioContext.unk_2CF8[index], gAudioContext.unk_2D04[index] * 4);
-            if (gAudioContext.unk_2CF8[index]) {}
-            if (gAudioContext.unk_2D04[index]) {}
+        if (gAudioContext.numSamplesPerFrame[index] != 0) {
+            func_800195C0(gAudioContext.aiBuffers[index], gAudioContext.numSamplesPerFrame[index] * 4);
+            if (gAudioContext.aiBuffers[index]) {}
+            if (gAudioContext.numSamplesPerFrame[index]) {}
         }
     }
 
@@ -105,13 +105,13 @@ s32 func_80017B00(void) {
 
     gAudioContext.curAudioFrameDmaCount = 0;
     func_80013B54();
-    func_80015A10(gAudioContext.unk_3454);
+    func_80015A10(gAudioContext.resetStatus);
     func_80017A38();
     func_8000C6D8();
 
-    if (gAudioContext.unk_3454 != 0) {
-        if (func_80011B78() == 0) {
-            if (gAudioContext.unk_3454 == 0) {
+    if (gAudioContext.resetStatus != 0) {
+        if (AudioHeap_ResetStep() == 0) {
+            if (gAudioContext.resetStatus == 0) {
                 osSendMesg(gAudioContext.unk_6324, (OSMesg)(u32)gAudioContext.specId, OS_MESG_NOBLOCK);
             }
 
@@ -130,21 +130,21 @@ s32 func_80017B00(void) {
     gAudioContext.unk_2C4C = &gAudioContext.unk_2C50[gAudioContext.unk_2C38];
     gAudioContext.unk_2C48 = gAudioContext.abiCmdBufs[gAudioContext.unk_2C38];
 
-    index = gAudioContext.unk_2C3C;
-    curAiBuffer = gAudioContext.unk_2CF8[index];
+    index = gAudioContext.curAiBufferIndex;
+    curAiBuffer = gAudioContext.aiBuffers[index];
 
-    gAudioContext.unk_2D04[index] =
+    gAudioContext.numSamplesPerFrame[index] =
         (s16)((((gAudioContext.samplesPerFrameTarget - samplesRemainingInAi) + 0x80) & ~0xF) + 0x10);
-    if (gAudioContext.unk_2D04[index] < gAudioContext.minAiBufferLength) {
-        gAudioContext.unk_2D04[index] = gAudioContext.minAiBufferLength;
+    if (gAudioContext.numSamplesPerFrame[index] < gAudioContext.minAiBufferLength) {
+        gAudioContext.numSamplesPerFrame[index] = gAudioContext.minAiBufferLength;
     }
 
-    if (gAudioContext.unk_2D04[index] > gAudioContext.maxAiBufferLength) {
-        gAudioContext.unk_2D04[index] = gAudioContext.maxAiBufferLength;
+    if (gAudioContext.numSamplesPerFrame[index] > gAudioContext.maxAiBufferLength) {
+        gAudioContext.numSamplesPerFrame[index] = gAudioContext.maxAiBufferLength;
     }
 
     j = 0;
-    if (gAudioContext.unk_3454 == 0) {
+    if (gAudioContext.resetStatus == 0) {
         // The message packs the command ring's read and end positions.
         while (osRecvMesg(gAudioContext.cmdProcQueueP, (OSMesg *)&sp4C, OS_MESG_NOBLOCK) != -1) {
             if (1) {}
@@ -157,11 +157,11 @@ s32 func_80017B00(void) {
     }
 
     gAudioContext.unk_2C48 =
-        func_8000CDB8(gAudioContext.unk_2C48, &abiCmdCnt, curAiBuffer, gAudioContext.unk_2D04[index]);
+        func_8000CDB8(gAudioContext.unk_2C48, &abiCmdCnt, curAiBuffer, gAudioContext.numSamplesPerFrame[index]);
 
     gAudioContext.audioRandom = (gAudioContext.audioRandom + gAudioContext.totalTaskCount) * osGetCount();
     gAudioContext.audioRandom =
-        gAudioContext.audioRandom + gAudioContext.unk_2CF8[index][gAudioContext.totalTaskCount & 0xFF];
+        gAudioContext.audioRandom + gAudioContext.aiBuffers[index][gAudioContext.totalTaskCount & 0xFF];
 
     index = gAudioContext.unk_2C38;
     ((unk_func_80017B00 *)gAudioContext.unk_2C4C)->unk_40 = NULL;
@@ -186,8 +186,8 @@ s32 func_80017B00(void) {
     task->yield_data_ptr = NULL;
     task->yield_data_size = 0;
 
-    if (gAudioContext.unk_2D2C < abiCmdCnt) {
-        gAudioContext.unk_2D2C = abiCmdCnt;
+    if (gAudioContext.numAbiCmdsMax < abiCmdCnt) {
+        gAudioContext.numAbiCmdsMax = abiCmdCnt;
     }
 
     if (gAudioContext.specUnk4 == 1) {
@@ -292,7 +292,7 @@ void func_80018078(AudioCmd *cmd) {
             gAudioContext.activeChannelMasks[cmd->arg0] = cmd->data.asUShort;
             break;
         case 0xF9:
-            gAudioContext.unk_3454 = 5;
+            gAudioContext.resetStatus = 5;
             gAudioContext.specId = cmd->data.asInt;
             break;
         case 0xFA:
@@ -344,13 +344,13 @@ void func_80018078(AudioCmd *cmd) {
             break;
 
         case 0xE3:
-            func_8001068C(cmd->data.asInt);
+            AudioHeap_PopPersistentCache(cmd->data.asInt);
             break;
         case 0xE5:
             func_800149A8(cmd->arg0, cmd->arg1, cmd->arg2, cmd->data.asInt);
             break;
         case 0xE6:
-            func_80013210(cmd->arg1, cmd->arg0, cmd->data.asInt, 0);
+            AudioHeap_SetReverbData(cmd->arg1, cmd->arg0, cmd->data.asInt, 0);
             break;
     }
 }
@@ -552,7 +552,7 @@ s32 func_80018B78(s32 arg0) {
     Func80018B78Locals local;
 
     func_80018B24(arg0);
-    status = gAudioContext.unk_3454;
+    status = gAudioContext.resetStatus;
     if (status == 0) {
     } else {
         func_80018810();
@@ -578,7 +578,7 @@ void func_80018C14(void) {
     word_ptr[0] = 1;
     if (D_8008FA78 != 0) {
         func_80018B78(0);
-        byte_ptr = &gAudioContext.unk_3454;
+        byte_ptr = &gAudioContext.resetStatus;
         byte_ptr[0] = 0;
     }
 }
@@ -600,10 +600,10 @@ s8 func_80018C60(s32 arg0, s32 arg1, s32 arg2)
 extern u8 *D_80121EDC[]; s8 func_80018CA4(s32 arg0, s32 arg1) { return ((SequencePlayerHead *)D_80121EDC[arg0])->unk_158[arg1]; }
 
 extern s32 D_8011EBD0;
-extern void GbApu_InitAllocator(s32 *, s32, s32);
+extern void AudioHeap_InitPool(s32 *, s32, s32);
 // Majora's Mask counterpart: AudioThread_InitExternalPool.
 void func_80018CC0(s32 arg0, s32 arg1) {
-    GbApu_InitAllocator(&D_8011EBD0, arg0, arg1);
+    AudioHeap_InitPool(&D_8011EBD0, arg0, arg1);
 }
 
 extern s32 D_8011EBD0; void func_80018CF0(void) { D_8011EBD0 = 0; }
@@ -693,7 +693,7 @@ void func_80018CFC(u8 *arg0, u8 *arg1) {
     }
 }
 
-extern void func_80011864(s16 *filter, s32 lowPassCutoff, s32 highPassCutoff);
+extern void AudioHeap_LoadFilter(s16 *filter, s32 lowPassCutoff, s32 highPassCutoff);
 // Flag bytes at offsets 0 and 1 of a sequence channel; func_80018ED4 writes muted (0x10 in
 // byte 0) and the change flags in byte 1. Names follow the Majora's Mask SequenceChannel
 // bitfields.
@@ -808,7 +808,7 @@ void func_80018ED4(u8 *channel, AudioCmd *cmd) {
                 ((unk_func_80018ED4 *)channel)->unk_DC = cmd->data.asPtr;
             }
             if (((unk_func_80018ED4 *)channel)->unk_DC != NULL) {
-                func_80011864(((unk_func_80018ED4 *)channel)->unk_DC, filterCutoff >> 4, filterCutoff & 0xF);
+                AudioHeap_LoadFilter(((unk_func_80018ED4 *)channel)->unk_DC, filterCutoff >> 4, filterCutoff & 0xF);
             }
             break;
 
