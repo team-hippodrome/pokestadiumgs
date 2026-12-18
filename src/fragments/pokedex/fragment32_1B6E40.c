@@ -284,7 +284,7 @@ void func_883064C8(s32 arg0)
     void ** var_s0;
     s32 count;
     if (*(s32 *)(D_88601890 + 0x244) != 0) {
-        if (D_88601896 >= 2) {
+        if (sPokedexResultCount >= 2) {
             switch (arg0) {
             case 4:
                 func_88306430();
@@ -313,17 +313,17 @@ void func_883064C8(s32 arg0)
     } else {
         switch (arg0) {
         case 0:
-            D_88601896 = D_88601890[0x389];
+            sPokedexResultCount = D_88601890[0x389];
             var_v1 = 1;
-            var_v0_2 = D_88601896;
+            var_v0_2 = sPokedexResultCount;
             break;
         case 1:
-            D_88601896 = D_88601890[0x38A];
-            var_v0_2 = D_88601896;
+            sPokedexResultCount = D_88601890[0x38A];
+            var_v0_2 = sPokedexResultCount;
             var_v1 = 1;
             break;
         case 2:
-            D_88601896 = D_88601890[0x38B];
+            sPokedexResultCount = D_88601890[0x38B];
             var_v0_2 = 0xFD;
             break;
         }
@@ -352,18 +352,18 @@ void func_883064C8(s32 arg0)
                 var_s1 += 1;
             } while (count != var_s1);
         }
-        func_88001C24(D_8860189C, D_88601896, 7);
+        func_88001C24(D_8860189C, sPokedexResultCount, 7);
     }
     var_s1 = 0;
-    if (D_88601896 != 0) {
+    if (sPokedexResultCount != 0) {
         var_s0 = D_88601898;
-        for (; var_s1 < D_88601896; var_s1++) {
+        for (; var_s1 < sPokedexResultCount; var_s1++) {
             if ((&D_88308DF8)[0] == *(u16 *)var_s0[0]) {
                 break;
             }
             var_s0++;
         }
-        if (var_s1 >= D_88601896) {
+        if (var_s1 >= sPokedexResultCount) {
             func_8800225C(D_8860189C, 0, 0);
         } else {
             *(s16 *)(D_8860189C + 0xA) = var_s1 - (*(s16 *)(D_8860189C + 8) - *(s16 *)(D_8860189C + 0xA));
@@ -382,7 +382,7 @@ void func_883064C8(s32);
 
 void func_88306430(void);
 
-// Rebuilds the pointer array D_88601898 and stores its length in D_88601896;
+// Rebuilds the pointer array D_88601898 and stores its length in sPokedexResultCount;
 // func_88001C6C draws that list with the count. Mode 4 fills the array in
 // func_88306430, which also supplies the length from byte 0x38E, so the scan
 // below runs only for the other modes. The scan stages a pointer to each u16
@@ -407,13 +407,13 @@ void func_883067C4(s32 arg0) {
     }
     if (arg0 == 0) {
         D_8860189C = D_88006880;
-        D_88601896 = 0xFB;
+        sPokedexResultCount = 0xFB;
     } else {
         if (*(s32 *)D_88601890 == 4) {
             func_88306430();
-            D_88601896 = *(u8 *)(D_88601890 + 0x38E);
+            sPokedexResultCount = *(u8 *)(D_88601890 + 0x38E);
         } else {
-            D_88601896 = 0;
+            sPokedexResultCount = 0;
             bytes[0] = func_88307AD0(0, 0);
             bytes[1] = func_88307AD0(1, 0);
             ptr = D_88601890 + 0x18;
@@ -430,21 +430,21 @@ void func_883067C4(s32 arg0) {
                     }
                     if (match) {
                         *out++ = ptr;
-                        D_88601896++;
+                        sPokedexResultCount++;
                     }
                 }
                 ptr += 2;
             }
         }
-        if (D_88601896 != 0) {
+        if (sPokedexResultCount != 0) {
             D_8860189C = D_88601890 + 0x248;
-            func_88001C6C(D_8860189C, D_88601896, 7, 0x40, 30, 15,
+            func_88001C6C(D_8860189C, sPokedexResultCount, 7, 0x40, 30, 15,
                           (s32)(720.0f / func_80001FF0() +
                                 ((720.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
                           42, 42, 0xF00, 70);
         }
     }
-    if (D_88601896 != 0) {
+    if (sPokedexResultCount != 0) {
         if (*(s32 *)D_88601890 < 3) {
             func_883064C8(*(s32 *)D_88601890);
         }
@@ -463,7 +463,7 @@ void func_88306B24(void) {
     u16 *p;
 
     D_8860189C = D_88006880;
-    func_88001C6C(D_8860189C, D_88601896, 7, 0x40, 30, 15,
+    func_88001C6C(D_8860189C, sPokedexResultCount, 7, 0x40, 30, 15,
                   (s32)(720.0f / func_80001FF0() + ((720.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
                   42, 42, 0xF00, 70);
     D_88601898 = Util_Malloc(0x3EC);

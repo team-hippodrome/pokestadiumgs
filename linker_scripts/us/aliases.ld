@@ -1619,3 +1619,4 @@ sHofTexture = D_8291B870;
 sSelectedRecord = D_8AE084E8;
 sUiRoot = D_8AE09948;
 sMonTextures = D_8AE0A164;
+sPokedexResultCount = D_88601896;

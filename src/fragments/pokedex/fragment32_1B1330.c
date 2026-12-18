@@ -578,7 +578,7 @@ void func_88300B48(void) {
                 goto end;
             }
             func_883067C4(1);
-            if (D_88601896 > 0) {
+            if (sPokedexResultCount > 0) {
                 func_800226C0(0x50);
                 func_8830032C(0);
                 func_883004E4(0, 1, 1, 0);
@@ -865,8 +865,8 @@ void func_88301C00(s32 arg0) {
         }
         s6 = 0;
         GW(0xE7000000, 0); GW(0xFB000000, 0x5AB4FFFF); GfxRect_DrawTextured(0x137, s3, 0x108, *(s16 *)(2 + posX), -0x10, -0x10, 0x400, 0x400, 0);
-        if (!((u32)count < D_88601896)) {
-            count = D_88601896;
+        if (!((u32)count < sPokedexResultCount)) {
+            count = sPokedexResultCount;
         }
         func_88002BA0(0xFF, 0xFF, 0xFF);
         if (*(s32 *)((u8 *)0 + (u32)D_88601890) >= 4) {
@@ -981,7 +981,7 @@ void func_88301C00(s32 arg0) {
                 } else {
                     func_800495F8(0x8E, 0x176, 0, D_883088E4, func_8004C874(0xD, 1), func_88307BCC(0, 0), func_8004C874(0xD, 0x16), func_88307BCC(1, 0));
                 }
-                func_8004C594(1, D_88601896); func_80048E30(D_8800687C, 0x8E, 0x190, func_8004C8A0(buf1D8, 0x40, 0x28, 0x19), 1);
+                func_8004C594(1, sPokedexResultCount); func_80048E30(D_8800687C, 0x8E, 0x190, func_8004C8A0(buf1D8, 0x40, 0x28, 0x19), 1);
             } else {
                 func_8004989C(0x1A); func_80048E30(D_8800687C, 0xAE, 0x161, func_8004C874(0x28, 0x17), 1);
             }
