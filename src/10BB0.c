@@ -84,7 +84,7 @@ void AudioHeap_ResetLoadStatus(void) {
 }
 
 extern void func_80019D80(u8* note);
-extern void func_8001ADB4(u8* listItem);
+extern void func_8001ADB4(u8* list_item);
 // Same code as Majora's Mask AudioHeap_DiscardFont (src/audio/lib/heap.c).
 /* Stops and frees every active note owned by font_id, marking its sequence layer disabled and finished.
  * Matches Majora's Mask AudioHeap_DiscardFont. */
@@ -115,13 +115,13 @@ void AudioHeap_ReleaseNotesForFont(s32 font_id) {
 
     for (i = 0; i < gAudioContext.numNotes; i++) {
         u8* note = gAudioContext.notes + i * 0x100;
-        u8* playbackState = note + 0x30;
+        u8* playback_state = note + 0x30;
 
-        if (playbackState[3] == font_id) {
-            if (playbackState[0] != 0) {
-                playbackState[0] = 1;
-                ((AudioNotePlaybackState*)playbackState)->adsrFadeOutVel = gAudioContext.updatesPerFrameInv;
-                ((AdsrActionBits*)(playbackState + 0x30))->release = 1;
+        if (playback_state[3] == font_id) {
+            if (playback_state[0] != 0) {
+                playback_state[0] = 1;
+                ((AudioNotePlaybackState*)playback_state)->adsrFadeOutVel = gAudioContext.updatesPerFrameInv;
+                ((AdsrActionBits*)(playback_state + 0x30))->release = 1;
             }
         }
     }
@@ -322,7 +322,7 @@ void AudioHeap_ResetPool(u8* pool) {
     ((AudioAllocPool*)pool)->curAddr = ((AudioAllocPool*)pool)->startAddr;
 }
 
-extern void AudioHeap_UnapplySampleBankCache(s32 arg0);
+extern void AudioHeap_UnapplySampleBankCache(s32 sample_bank_id);
 // Same code as Majora's Mask AudioHeap_PopPersistentCache.
 /* Removes the most recently appended entry from the persistent cache (0 = seq, 1 = font, 2 = bank),
  * discarding its font notes or sample-bank cache mapping and clearing its load status. */
@@ -443,10 +443,10 @@ void AudioHeap_InitTemporaryPoolsAndCaches(void* split) {
 // note's sample state (note + 0xD0).
 
 extern u8* D_8011F2F8;
-extern void func_800142F8(s32 fontId, s32 status);
+extern void func_800142F8(s32 font_id, s32 status);
 
 // Same code as Majora's Mask AudioHeap_AllocCached (src/audio/lib/heap.c).
-// tableType: 0 = sequence, 1 = font, 2 = sample bank. cache: 0 = temporary,
+// table_type: 0 = sequence, 1 = font, 2 = sample bank. cache: 0 = temporary,
 // 1 = persistent, 2 = either. Load status values: 0 = not loaded, 1 = in progress,
 // 2 = complete, 3 = discardable, 4 = maybe discardable.
 // D_8011EAB8 is the note count (D_8011BE90 + 0x2C28), D_8011F2F8 the note array
@@ -454,139 +454,139 @@ extern void func_800142F8(s32 fontId, s32 status);
 /* Allocates space for a sequence (0), sound font (1), or sample bank (2) in temporary (0),
  * persistent (1), or either (2) cache, evicting inactive or opposite-side temporary entries as needed.
  * Matches Majora's Mask AudioHeap_AllocCached. */
-void* AudioHeap_AllocCached(s32 tableType, s32 size, s32 cache, s32 id) {
-    AudioCache* loadedCache;
-    AudioTemporaryCache* temporaryCache;
-    AudioAllocPool* temporaryPool;
-    void* persistentAddr;
-    void* temporaryAddr;
-    u8 loadStatusEntry0;
-    u8 loadStatusEntry1;
+void* AudioHeap_AllocCached(s32 table_type, s32 size, s32 cache, s32 id) {
+    AudioCache* loaded_cache;
+    AudioTemporaryCache* temporary_cache;
+    AudioAllocPool* temporary_pool;
+    void* persistent_addr;
+    void* temporary_addr;
+    u8 load_status_entry0;
+    u8 load_status_entry1;
     s32 i;
-    u8* loadStatus;
+    u8* load_status;
     s32 side;
 
-    switch (tableType) {
+    switch (table_type) {
         case 0:
-            loadedCache = (AudioCache*)&D_8011EC50;
-            loadStatus = &D_8011F258;
+            loaded_cache = (AudioCache*)&D_8011EC50;
+            load_status = &D_8011F258;
             break;
 
         case 1:
-            loadedCache = (AudioCache*)&D_8011ED60;
-            loadStatus = &D_8011F1F4;
+            loaded_cache = (AudioCache*)&D_8011ED60;
+            load_status = &D_8011F1F4;
             break;
 
         case 2:
-            loadedCache = (AudioCache*)&D_8011EE70;
-            loadStatus = &D_8011F190;
+            loaded_cache = (AudioCache*)&D_8011EE70;
+            load_status = &D_8011F190;
             break;
     }
 
     if (cache == 0) {
-        temporaryCache = &loadedCache->temporary;
-        temporaryPool = &temporaryCache->pool;
+        temporary_cache = &loaded_cache->temporary;
+        temporary_pool = &temporary_cache->pool;
 
-        if ((s32)temporaryPool->size < (s32)size) {
+        if ((s32)temporary_pool->size < (s32)size) {
             return NULL;
         }
 
-        loadStatusEntry0 = (temporaryCache->entries[0].id == -1) ? 0 : loadStatus[temporaryCache->entries[0].id];
-        loadStatusEntry1 = (temporaryCache->entries[1].id == -1) ? 0 : loadStatus[temporaryCache->entries[1].id];
+        load_status_entry0 = (temporary_cache->entries[0].id == -1) ? 0 : load_status[temporary_cache->entries[0].id];
+        load_status_entry1 = (temporary_cache->entries[1].id == -1) ? 0 : load_status[temporary_cache->entries[1].id];
 
-        if (tableType == 1) {
-            if (loadStatusEntry0 == 4) {
+        if (table_type == 1) {
+            if (load_status_entry0 == 4) {
                 for (i = 0; i < D_8011EAB8; i++) {
-                    if ((D_8011F2F8[i * 0x100 + 0x33] == temporaryCache->entries[0].id) &&
+                    if ((D_8011F2F8[i * 0x100 + 0x33] == temporary_cache->entries[0].id) &&
                         ((AudioEnabledBit*)(D_8011F2F8 + i * 0x100 + 0xD0))->enabled) {
                         break;
                     }
                 }
 
                 if (i == D_8011EAB8) {
-                    func_800142F8(temporaryCache->entries[0].id, 3);
-                    loadStatusEntry0 = 3;
+                    func_800142F8(temporary_cache->entries[0].id, 3);
+                    load_status_entry0 = 3;
                 }
             }
 
-            if (loadStatusEntry1 == 4) {
+            if (load_status_entry1 == 4) {
                 for (i = 0; i < D_8011EAB8; i++) {
-                    if ((D_8011F2F8[i * 0x100 + 0x33] == temporaryCache->entries[1].id) &&
+                    if ((D_8011F2F8[i * 0x100 + 0x33] == temporary_cache->entries[1].id) &&
                         ((AudioEnabledBit*)(D_8011F2F8 + i * 0x100 + 0xD0))->enabled) {
                         break;
                     }
                 }
 
                 if (i == D_8011EAB8) {
-                    func_800142F8(temporaryCache->entries[1].id, 3);
-                    loadStatusEntry1 = 3;
+                    func_800142F8(temporary_cache->entries[1].id, 3);
+                    load_status_entry1 = 3;
                 }
             }
         }
 
-        if (loadStatusEntry0 == 0) {
-            temporaryCache->nextSide = 0;
-        } else if (loadStatusEntry1 == 0) {
-            temporaryCache->nextSide = 1;
-        } else if ((loadStatusEntry0 == 3) && (loadStatusEntry1 == 3)) {
+        if (load_status_entry0 == 0) {
+            temporary_cache->nextSide = 0;
+        } else if (load_status_entry1 == 0) {
+            temporary_cache->nextSide = 1;
+        } else if ((load_status_entry0 == 3) && (load_status_entry1 == 3)) {
             // Use the opposite side from last time.
-        } else if (loadStatusEntry0 == 3) {
-            temporaryCache->nextSide = 0;
-        } else if (loadStatusEntry1 == 3) {
-            temporaryCache->nextSide = 1;
+        } else if (load_status_entry0 == 3) {
+            temporary_cache->nextSide = 0;
+        } else if (load_status_entry1 == 3) {
+            temporary_cache->nextSide = 1;
         } else {
             // Check if there is a side which isn't in active use, if so, evict that one.
-            if (tableType == 0) {
-                if (loadStatusEntry0 == 2) {
+            if (table_type == 0) {
+                if (load_status_entry0 == 2) {
                     for (i = 0; i < D_8011EA80; i++) {
                         if (((AudioEnabledBit*)&gAudioContext.seqPlayerRecords[i])->enabled &&
-                            gAudioContext.seqPlayerRecords[i].unk_04 == temporaryCache->entries[0].id) {
+                            gAudioContext.seqPlayerRecords[i].unk_04 == temporary_cache->entries[0].id) {
                             break;
                         }
                     }
 
                     if (i == D_8011EA80) {
-                        temporaryCache->nextSide = 0;
+                        temporary_cache->nextSide = 0;
                         goto done;
                     }
                 }
 
-                if (loadStatusEntry1 == 2) {
+                if (load_status_entry1 == 2) {
                     for (i = 0; i < D_8011EA80; i++) {
                         if (((AudioEnabledBit*)&gAudioContext.seqPlayerRecords[i])->enabled &&
-                            gAudioContext.seqPlayerRecords[i].unk_04 == temporaryCache->entries[1].id) {
+                            gAudioContext.seqPlayerRecords[i].unk_04 == temporary_cache->entries[1].id) {
                             break;
                         }
                     }
 
                     if (i == D_8011EA80) {
-                        temporaryCache->nextSide = 1;
+                        temporary_cache->nextSide = 1;
                         goto done;
                     }
                 }
-            } else if (tableType == 1) {
-                if (loadStatusEntry0 == 2) {
+            } else if (table_type == 1) {
+                if (load_status_entry0 == 2) {
                     for (i = 0; i < D_8011EAB8; i++) {
-                        if ((D_8011F2F8[i * 0x100 + 0x33] == temporaryCache->entries[0].id) &&
+                        if ((D_8011F2F8[i * 0x100 + 0x33] == temporary_cache->entries[0].id) &&
                             ((AudioEnabledBit*)(D_8011F2F8 + i * 0x100 + 0xD0))->enabled) {
                             break;
                         }
                     }
                     if (i == D_8011EAB8) {
-                        temporaryCache->nextSide = 0;
+                        temporary_cache->nextSide = 0;
                         goto done;
                     }
                 }
 
-                if (loadStatusEntry1 == 2) {
+                if (load_status_entry1 == 2) {
                     for (i = 0; i < D_8011EAB8; i++) {
-                        if ((D_8011F2F8[i * 0x100 + 0x33] == temporaryCache->entries[1].id) &&
+                        if ((D_8011F2F8[i * 0x100 + 0x33] == temporary_cache->entries[1].id) &&
                             ((AudioEnabledBit*)(D_8011F2F8 + i * 0x100 + 0xD0))->enabled) {
                             break;
                         }
                     }
                     if (i == D_8011EAB8) {
-                        temporaryCache->nextSide = 1;
+                        temporary_cache->nextSide = 1;
                         goto done;
                     }
                 }
@@ -594,19 +594,19 @@ void* AudioHeap_AllocCached(s32 tableType, s32 size, s32 cache, s32 id) {
 
             // No such luck. Evict the side that wasn't chosen last time, except
             // if it is being loaded into.
-            if (temporaryCache->nextSide == 0) {
-                if (loadStatusEntry0 == 1) {
-                    if (loadStatusEntry1 == 1) {
+            if (temporary_cache->nextSide == 0) {
+                if (load_status_entry0 == 1) {
+                    if (load_status_entry1 == 1) {
                         goto fail;
                     }
-                    temporaryCache->nextSide = 1;
+                    temporary_cache->nextSide = 1;
                 }
             } else {
-                if (loadStatusEntry1 == 1) {
-                    if (loadStatusEntry0 == 1) {
+                if (load_status_entry1 == 1) {
+                    if (load_status_entry0 == 1) {
                         goto fail;
                     }
-                    temporaryCache->nextSide = 0;
+                    temporary_cache->nextSide = 0;
                 }
             }
 
@@ -618,97 +618,97 @@ void* AudioHeap_AllocCached(s32 tableType, s32 size, s32 cache, s32 id) {
         }
     done:
 
-        side = temporaryCache->nextSide;
+        side = temporary_cache->nextSide;
 
-        if (temporaryCache->entries[side].id != -1) {
-            if (tableType == 2) {
-                AudioHeap_UnapplySampleBankCache(temporaryCache->entries[side].id);
+        if (temporary_cache->entries[side].id != -1) {
+            if (table_type == 2) {
+                AudioHeap_UnapplySampleBankCache(temporary_cache->entries[side].id);
             }
 
-            loadStatus[temporaryCache->entries[side].id] = 0;
+            load_status[temporary_cache->entries[side].id] = 0;
 
-            if (tableType == 1) {
-                AudioHeap_DiscardFont(temporaryCache->entries[side].id);
+            if (table_type == 1) {
+                AudioHeap_DiscardFont(temporary_cache->entries[side].id);
             }
         }
 
         switch (side) {
             case 0:
-                temporaryCache->entries[0].addr = temporaryPool->startAddr;
-                temporaryCache->entries[0].id = id;
-                temporaryCache->entries[0].size = size;
-                temporaryPool->curAddr = temporaryPool->startAddr + size;
+                temporary_cache->entries[0].addr = temporary_pool->startAddr;
+                temporary_cache->entries[0].id = id;
+                temporary_cache->entries[0].size = size;
+                temporary_pool->curAddr = temporary_pool->startAddr + size;
 
-                if ((temporaryCache->entries[1].id != -1) &&
-                    (temporaryCache->entries[1].addr < temporaryPool->curAddr)) {
-                    if (tableType == 2) {
-                        AudioHeap_UnapplySampleBankCache(temporaryCache->entries[1].id);
+                if ((temporary_cache->entries[1].id != -1) &&
+                    (temporary_cache->entries[1].addr < temporary_pool->curAddr)) {
+                    if (table_type == 2) {
+                        AudioHeap_UnapplySampleBankCache(temporary_cache->entries[1].id);
                     }
 
-                    loadStatus[temporaryCache->entries[1].id] = 0;
+                    load_status[temporary_cache->entries[1].id] = 0;
 
-                    switch (tableType) {
+                    switch (table_type) {
                         case 0:
-                            AudioHeap_DiscardSequence((s32)temporaryCache->entries[1].id);
+                            AudioHeap_DiscardSequence((s32)temporary_cache->entries[1].id);
                             break;
 
                         case 1:
-                            AudioHeap_DiscardFont((s32)temporaryCache->entries[1].id);
+                            AudioHeap_DiscardFont((s32)temporary_cache->entries[1].id);
                             break;
                     }
 
-                    temporaryCache->entries[1].id = -1;
-                    temporaryCache->entries[1].addr = temporaryPool->startAddr + temporaryPool->size;
+                    temporary_cache->entries[1].id = -1;
+                    temporary_cache->entries[1].addr = temporary_pool->startAddr + temporary_pool->size;
                 }
 
-                temporaryAddr = temporaryCache->entries[0].addr;
+                temporary_addr = temporary_cache->entries[0].addr;
                 break;
 
             case 1:
-                temporaryCache->entries[1].addr =
-                    (u8*)((u32)(temporaryPool->startAddr + temporaryPool->size - size) & ~0xF);
-                temporaryCache->entries[1].id = id;
-                temporaryCache->entries[1].size = size;
-                if ((temporaryCache->entries[0].id != -1) &&
-                    (temporaryCache->entries[1].addr < temporaryPool->curAddr)) {
-                    if (tableType == 2) {
-                        AudioHeap_UnapplySampleBankCache(temporaryCache->entries[0].id);
+                temporary_cache->entries[1].addr =
+                    (u8*)((u32)(temporary_pool->startAddr + temporary_pool->size - size) & ~0xF);
+                temporary_cache->entries[1].id = id;
+                temporary_cache->entries[1].size = size;
+                if ((temporary_cache->entries[0].id != -1) &&
+                    (temporary_cache->entries[1].addr < temporary_pool->curAddr)) {
+                    if (table_type == 2) {
+                        AudioHeap_UnapplySampleBankCache(temporary_cache->entries[0].id);
                     }
 
-                    loadStatus[temporaryCache->entries[0].id] = 0;
+                    load_status[temporary_cache->entries[0].id] = 0;
 
-                    switch (tableType) {
+                    switch (table_type) {
                         case 0:
-                            AudioHeap_DiscardSequence(temporaryCache->entries[0].id);
+                            AudioHeap_DiscardSequence(temporary_cache->entries[0].id);
                             break;
 
                         case 1:
-                            AudioHeap_DiscardFont(temporaryCache->entries[0].id);
+                            AudioHeap_DiscardFont(temporary_cache->entries[0].id);
                             break;
                     }
 
-                    temporaryCache->entries[0].id = -1;
-                    temporaryPool->curAddr = temporaryPool->startAddr;
+                    temporary_cache->entries[0].id = -1;
+                    temporary_pool->curAddr = temporary_pool->startAddr;
                 }
 
-                temporaryAddr = temporaryCache->entries[1].addr;
+                temporary_addr = temporary_cache->entries[1].addr;
                 break;
 
             default:
                 return NULL;
         }
 
-        temporaryCache->nextSide ^= 1;
-        return temporaryAddr;
+        temporary_cache->nextSide ^= 1;
+        return temporary_addr;
     }
 
-    persistentAddr = (void*)AudioHeap_Alloc(&loadedCache->persistent.pool, size);
-    loadedCache->persistent.entries[loadedCache->persistent.numEntries].addr = persistentAddr;
+    persistent_addr = (void*)AudioHeap_Alloc(&loaded_cache->persistent.pool, size);
+    loaded_cache->persistent.entries[loaded_cache->persistent.numEntries].addr = persistent_addr;
 
-    if (persistentAddr == NULL) {
+    if (persistent_addr == NULL) {
         switch (cache) {
             case 2:
-                return AudioHeap_AllocCached(tableType, size, 0, id);
+                return AudioHeap_AllocCached(table_type, size, 0, id);
 
             case 0:
             case 1:
@@ -716,10 +716,10 @@ void* AudioHeap_AllocCached(s32 tableType, s32 size, s32 cache, s32 id) {
         }
     }
 
-    loadedCache->persistent.entries[loadedCache->persistent.numEntries].id = id;
-    loadedCache->persistent.entries[loadedCache->persistent.numEntries].size = size;
+    loaded_cache->persistent.entries[loaded_cache->persistent.numEntries].id = id;
+    loaded_cache->persistent.entries[loaded_cache->persistent.numEntries].size = size;
 
-    return loadedCache->persistent.entries[loadedCache->persistent.numEntries++].addr;
+    return loaded_cache->persistent.entries[loaded_cache->persistent.numEntries++].addr;
 }
 
 s32 AudioHeap_SearchRegularCaches();
@@ -848,46 +848,46 @@ void AudioHeap_LoadHighPassFilter(s16* filter, s32 cutoff) {
 // sBandStopFilterData holds band-stop and sBandPassFilterData band-pass filter coefficients.
 /* Loads an 8-tap FIR filter kernel (identity, low-pass, high-pass, band-stop, or band-pass).
  * Leaves filter untouched when both cutoffs are equal and nonzero. Matches MM AudioHeap_LoadFilter. */
-void AudioHeap_LoadFilter(s16* filter, s32 lowPassCutoff, s32 highPassCutoff) {
+void AudioHeap_LoadFilter(s16* filter, s32 low_pass_cutoff, s32 high_pass_cutoff) {
     s32 i;
     s32 j;
     s32 k;
-    s32 cutOff;
+    s32 cut_off;
 
     // The filter is left unset when both cutoffs are equal and nonzero.
-    if ((lowPassCutoff == 0) && (highPassCutoff == 0)) {
+    if ((low_pass_cutoff == 0) && (high_pass_cutoff == 0)) {
         // Identity filter.
         AudioHeap_LoadLowPassFilter(filter, 0);
-    } else if (highPassCutoff == 0) {
-        AudioHeap_LoadLowPassFilter(filter, lowPassCutoff);
-    } else if (lowPassCutoff == 0) {
-        AudioHeap_LoadHighPassFilter(filter, highPassCutoff);
+    } else if (high_pass_cutoff == 0) {
+        AudioHeap_LoadLowPassFilter(filter, low_pass_cutoff);
+    } else if (low_pass_cutoff == 0) {
+        AudioHeap_LoadHighPassFilter(filter, high_pass_cutoff);
     } else {
         k = 0;
         j = 14;
 
-        cutOff = lowPassCutoff;
-        if (lowPassCutoff < highPassCutoff) {
+        cut_off = low_pass_cutoff;
+        if (low_pass_cutoff < high_pass_cutoff) {
 
-            for (i = 1; i < cutOff; i++) {
+            for (i = 1; i < cut_off; i++) {
                 k += j;
                 j--;
             }
 
-            k += highPassCutoff - lowPassCutoff - 1;
+            k += high_pass_cutoff - low_pass_cutoff - 1;
             for (i = 0; i < 8; i++) {
                 //!bug: reads sBandStopFilterData[k + i] instead of sBandStopFilterData[8 * k + i].
                 filter[i] = sBandStopFilterData[k + i];
             }
-        } else if (highPassCutoff < lowPassCutoff) {
+        } else if (high_pass_cutoff < low_pass_cutoff) {
 
-            cutOff = highPassCutoff;
-            for (i = 1; i < cutOff; i++) {
+            cut_off = high_pass_cutoff;
+            for (i = 1; i < cut_off; i++) {
                 k += j;
                 j--;
             }
 
-            k += lowPassCutoff - highPassCutoff - 1;
+            k += low_pass_cutoff - high_pass_cutoff - 1;
             for (i = 0; i < 8; i++) {
                 //!bug: reads sBandPassFilterData[k + i] instead of sBandPassFilterData[8 * k + i].
                 filter[i] = sBandPassFilterData[k + i];
@@ -1035,9 +1035,9 @@ void AudioVoicePool_Init(void);
 void ResourcePool_InitLists(void);
 void func_8001FA80(void);
 void AudioSequence_AllocateChannels(s32 player_index);
-void func_8001F7F0(void* seqPlayer);
+void func_8001F7F0(void* seq_player);
 void func_8000C614(u32 arg0);
-void func_80013EF8(s32 numNotes);
+void func_80013EF8(s32 num_notes);
 void func_80015E58(void);
 void func_80017A90(void);
 void GbApu_ResetSlotFlags(void);
@@ -1051,11 +1051,11 @@ void AudioHeap_ResetLoad(void) {
     s32 i;
     s32 j;
     AudioSpec* spec;
-    s32 persistentSize;
-    s32 temporarySize;
-    s32 totalSize;
-    s32 sessionPoolSize;
-    OSIntMask intMask;
+    s32 persistent_size;
+    s32 temporary_size;
+    s32 total_size;
+    s32 session_pool_size;
+    OSIntMask int_mask;
 
     spec = &gAudioSpecs[gAudioContext.specId];
     gAudioContext.sampleDmaCount = 0;
@@ -1110,23 +1110,23 @@ void AudioHeap_ResetLoad(void) {
     gAudioContext.maxAudioCmds =
         gAudioContext.numNotes * 20 * gAudioContext.updatesPerFrame + spec->numReverbs * 30 + 0x190;
 
-    persistentSize =
+    persistent_size =
         spec->persistentSeqCacheSize + spec->persistentFontCacheSize + spec->persistentSampleBankCacheSize + 0x10;
-    temporarySize =
+    temporary_size =
         spec->temporarySeqCacheSize + spec->temporaryFontCacheSize + spec->temporarySampleBankCacheSize + 0x10;
-    totalSize = persistentSize + temporarySize;
-    sessionPoolSize = gAudioContext.audioSessionPoolSize - totalSize - 0x100;
+    total_size = persistent_size + temporary_size;
+    session_pool_size = gAudioContext.audioSessionPoolSize - total_size - 0x100;
 
     if (gAudioContext.externalPoolStartAddr != 0) {
         gAudioContext.externalPoolCurAddr = gAudioContext.externalPoolStartAddr;
     }
 
-    gAudioContext.sessionPoolSplit.wantSeq = sessionPoolSize;
-    gAudioContext.sessionPoolSplit.wantCustom = totalSize;
+    gAudioContext.sessionPoolSplit.wantSeq = session_pool_size;
+    gAudioContext.sessionPoolSplit.wantCustom = total_size;
     AudioHeap_InitSessionPool(&gAudioContext.sessionPoolSplit);
 
-    gAudioContext.cachePoolSplit.persistentCommonPoolSize = persistentSize;
-    gAudioContext.cachePoolSplit.temporaryCommonPoolSize = temporarySize;
+    gAudioContext.cachePoolSplit.persistentCommonPoolSize = persistent_size;
+    gAudioContext.cachePoolSplit.temporaryCommonPoolSize = temporary_size;
     AudioHeap_InitCachePool(&gAudioContext.cachePoolSplit);
 
     gAudioContext.persistentCommonPoolSplit.seqCacheSize = spec->persistentSeqCacheSize;
@@ -1180,9 +1180,9 @@ void AudioHeap_ResetLoad(void) {
     gAudioContext.unk_0004 = 0x1000;
     func_80017874();
 
-    intMask = osSetIntMask(OS_IM_NONE);
+    int_mask = osSetIntMask(OS_IM_NONE);
     osWritebackDCacheAll();
-    osSetIntMask(intMask);
+    osSetIntMask(int_mask);
 }
 
 // Same code as Majora's Mask AudioHeap_SearchPermanentCache.
@@ -1242,21 +1242,21 @@ s32 AudioHeap_AllocSampleCache(s32 size, s32 sample_bank_id, s32 sample_addr, s8
 // Temporary sample cache: pool D_8011F138 (size at +0x32B0), entry count at +0x32CC.
 /* Allocates and initializes the persistent and temporary sample caches from miscPool.
  * All 9 retail AudioSpec presets pass 0 for both sizes. Matches MM AudioHeap_InitSampleCaches. */
-void AudioHeap_InitSampleCaches(s32 persistentSize, s32 temporarySize) {
+void AudioHeap_InitSampleCaches(s32 persistent_size, s32 temporary_size) {
     s32 addr;
 
-    addr = AudioHeap_AllocAttemptExternal(&D_8011EBF0, persistentSize);
+    addr = AudioHeap_AllocAttemptExternal(&D_8011EBF0, persistent_size);
     if (addr == 0) {
         gAudioContext.persistentSampleCache.pool.size = 0;
     } else {
-        AudioHeap_InitPool(&D_8011F110, addr, persistentSize);
+        AudioHeap_InitPool(&D_8011F110, addr, persistent_size);
     }
 
-    addr = AudioHeap_AllocAttemptExternal(&D_8011EBF0, temporarySize);
+    addr = AudioHeap_AllocAttemptExternal(&D_8011EBF0, temporary_size);
     if (addr == 0) {
         gAudioContext.temporarySampleCache.pool.size = 0;
     } else {
-        AudioHeap_InitPool(&D_8011F138, addr, temporarySize);
+        AudioHeap_InitPool(&D_8011F138, addr, temporary_size);
     }
 
     gAudioContext.persistentSampleCache.numEntries = 0;
@@ -1380,24 +1380,24 @@ u8* AudioHeap_AllocTemporarySampleCacheEntry(u32 size) {
     return (u8*)entry;
 }
 
-extern u8* func_8001A308(s32 fontId, s32 instId);
-extern u8* func_8001A3DC(s32 fontId, s32 drumId);
-extern u8* func_8001A4C0(s32 fontId, s32 sfxId);
+extern u8* func_8001A308(s32 font_id, s32 inst_id);
+extern u8* func_8001A3DC(s32 font_id, s32 drum_id);
+extern u8* func_8001A4C0(s32 font_id, s32 sfx_id);
 // Same code as Majora's Mask AudioHeap_UnapplySampleCacheForFont (src/audio/lib/heap.c).
 // Instruments: range low/high at +1/+2, sample pointers at +8 (low), +0x10 (normal),
 // +0x18 (high). Drums keep their sample at +4, sound effects at +0.
 /* Reverts every instrument, drum, and sound effect sample in font_id that points at entry.
  * Matches Majora's Mask AudioHeap_UnapplySampleCacheForFont. */
-void AudioHeap_UnapplySampleCacheForFont(u8* entry, s32 fontId) {
+void AudioHeap_UnapplySampleCacheForFont(u8* entry, s32 font_id) {
     u8* drum;
     u8* inst;
-    u8* soundEffect;
-    s32 instId;
-    s32 drumId;
-    s32 sfxId;
+    u8* sound_effect;
+    s32 inst_id;
+    s32 drum_id;
+    s32 sfx_id;
 
-    for (instId = 0; instId < gAudioContext.soundFonts[fontId].numInstruments; instId++) {
-        inst = func_8001A308(fontId, instId);
+    for (inst_id = 0; inst_id < gAudioContext.soundFonts[font_id].numInstruments; inst_id++) {
+        inst = func_8001A308(font_id, inst_id);
         if (inst != NULL) {
             if (inst[1] != 0) {
                 AudioHeap_UnapplySampleCache(entry, ((InstrumentSampleView*)inst)->lowPitchSample);
@@ -1409,43 +1409,43 @@ void AudioHeap_UnapplySampleCacheForFont(u8* entry, s32 fontId) {
         }
     }
 
-    for (drumId = 0; drumId < gAudioContext.soundFonts[fontId].numDrums; drumId++) {
-        drum = func_8001A3DC(fontId, drumId);
+    for (drum_id = 0; drum_id < gAudioContext.soundFonts[font_id].numDrums; drum_id++) {
+        drum = func_8001A3DC(font_id, drum_id);
         if (drum != NULL) {
             AudioHeap_UnapplySampleCache(entry, ((DrumSampleView*)drum)->sample);
         }
     }
 
-    for (sfxId = 0; sfxId < gAudioContext.soundFonts[fontId].numSfx; sfxId++) {
-        soundEffect = func_8001A4C0(fontId, sfxId);
-        if (soundEffect != NULL) {
-            AudioHeap_UnapplySampleCache(entry, ((SfxSampleView*)soundEffect)->sample);
+    for (sfx_id = 0; sfx_id < gAudioContext.soundFonts[font_id].numSfx; sfx_id++) {
+        sound_effect = func_8001A4C0(font_id, sfx_id);
+        if (sound_effect != NULL) {
+            AudioHeap_UnapplySampleCache(entry, ((SfxSampleView*)sound_effect)->sample);
         }
     }
 }
 
-extern s32 func_80014190(s32 fontId);
+extern s32 func_80014190(s32 font_id);
 // Same code as Majora's Mask AudioHeap_DiscardSampleCacheEntry (src/audio/lib/heap.c).
 // entry + 2 holds the sample bank id; the font table pointer is at D_8011BE90 + 0x2BC4.
 /* Scans all loaded fonts matching entry's sample bank ID and reverts cached sample pointers.
  * Matches Majora's Mask AudioHeap_DiscardSampleCacheEntry. */
 void AudioHeap_DiscardSampleCacheEntry(u8* entry) {
-    s32 numFonts;
-    s32 sampleBankId1;
-    s32 sampleBankId2;
-    s32 fontId;
+    s32 num_fonts;
+    s32 sample_bank_id1;
+    s32 sample_bank_id2;
+    s32 font_id;
 
-    numFonts = gAudioContext.soundFontTable->numEntries;
-    for (fontId = 0; fontId < numFonts; fontId++) {
-        sampleBankId1 = gAudioContext.soundFonts[fontId].sampleBankId1;
-        sampleBankId2 = gAudioContext.soundFonts[fontId].sampleBankId2;
-        if (((sampleBankId1 != 0xFF) && (entry[2] == sampleBankId1)) ||
-            ((sampleBankId2 != 0xFF) && (entry[2] == sampleBankId2)) || (entry[2] == 0) || (entry[2] == 0xFE)) {
-            if (AudioHeap_SearchCaches(1, 2, fontId) == 0) {
+    num_fonts = gAudioContext.soundFontTable->numEntries;
+    for (font_id = 0; font_id < num_fonts; font_id++) {
+        sample_bank_id1 = gAudioContext.soundFonts[font_id].sampleBankId1;
+        sample_bank_id2 = gAudioContext.soundFonts[font_id].sampleBankId2;
+        if (((sample_bank_id1 != 0xFF) && (entry[2] == sample_bank_id1)) ||
+            ((sample_bank_id2 != 0xFF) && (entry[2] == sample_bank_id2)) || (entry[2] == 0) || (entry[2] == 0xFE)) {
+            if (AudioHeap_SearchCaches(1, 2, font_id) == 0) {
                 continue;
             }
-            if (func_80014190(fontId) != 0) {
-                AudioHeap_UnapplySampleCacheForFont(entry, fontId);
+            if (func_80014190(font_id) != 0) {
+                AudioHeap_UnapplySampleCacheForFont(entry, font_id);
             }
         }
     }
@@ -1504,30 +1504,30 @@ void AudioHeap_DiscardSampleCacheForFont(u8* entry, s32 sample_bank_id1, s32 sam
 /* Reverts all persistent and temporary sample-cache entries across every permanently loaded font.
  * Called during AudioHeap_ResetStep stage 2. Matches Majora's Mask AudioHeap_DiscardSampleCaches. */
 void AudioHeap_DiscardSampleCaches(void) {
-    s32 numFonts;
-    s32 sampleBankId1;
-    s32 sampleBankId2;
-    s32 fontId;
+    s32 num_fonts;
+    s32 sample_bank_id1;
+    s32 sample_bank_id2;
+    s32 font_id;
     s32 j;
 
-    numFonts = gAudioContext.soundFontTable->numEntries;
-    for (fontId = 0; fontId < numFonts; fontId++) {
-        sampleBankId1 = gAudioContext.soundFonts[fontId].sampleBankId1;
-        sampleBankId2 = gAudioContext.soundFonts[fontId].sampleBankId2;
-        if ((sampleBankId1 == 0xFF) && (sampleBankId2 == 0xFF)) {
+    num_fonts = gAudioContext.soundFontTable->numEntries;
+    for (font_id = 0; font_id < num_fonts; font_id++) {
+        sample_bank_id1 = gAudioContext.soundFonts[font_id].sampleBankId1;
+        sample_bank_id2 = gAudioContext.soundFonts[font_id].sampleBankId2;
+        if ((sample_bank_id1 == 0xFF) && (sample_bank_id2 == 0xFF)) {
             continue;
         }
-        if ((AudioHeap_SearchCaches(1, 3, fontId) == 0) || !func_80014190(fontId)) {
+        if ((AudioHeap_SearchCaches(1, 3, font_id) == 0) || !func_80014190(font_id)) {
             continue;
         }
 
         for (j = 0; j < gAudioContext.persistentSampleCache.numEntries; j++) {
-            AudioHeap_DiscardSampleCacheForFont((u8*)&gAudioContext.persistentSampleCache.entries[j], sampleBankId1,
-                                                sampleBankId2, fontId);
+            AudioHeap_DiscardSampleCacheForFont((u8*)&gAudioContext.persistentSampleCache.entries[j], sample_bank_id1,
+                                                sample_bank_id2, font_id);
         }
         for (j = 0; j < gAudioContext.temporarySampleCache.numEntries; j++) {
-            AudioHeap_DiscardSampleCacheForFont((u8*)&gAudioContext.temporarySampleCache.entries[j], sampleBankId1,
-                                                sampleBankId2, fontId);
+            AudioHeap_DiscardSampleCacheForFont((u8*)&gAudioContext.temporarySampleCache.entries[j], sample_bank_id1,
+                                                sample_bank_id2, font_id);
         }
     }
 }
@@ -1545,11 +1545,11 @@ extern s32 sSampleBankCacheApply;
 void AudioHeap_ChangeStorage(AudioStorageChange* change, AudioSampleHeader* sample) {
     if ((sample != NULL) && ((sample->medium == change->newMedium) || (sSampleBankCacheApply != 1)) &&
         ((sample->medium == 0) || (sSampleBankCacheApply != 0))) {
-        u32 startAddr = change->oldAddr;
-        u32 endAddr = change->oldAddr + change->size;
+        u32 start_addr = change->oldAddr;
+        u32 end_addr = change->oldAddr + change->size;
 
-        if (((u32)sample->sampleAddr >= startAddr) && ((u32)sample->sampleAddr < endAddr)) {
-            sample->sampleAddr += -startAddr + change->newAddr;
+        if (((u32)sample->sampleAddr >= start_addr) && ((u32)sample->sampleAddr < end_addr)) {
+            sample->sampleAddr += -start_addr + change->newAddr;
             if (sSampleBankCacheApply == 0) {
                 sample->medium = change->newMedium;
             } else {
@@ -1561,7 +1561,7 @@ void AudioHeap_ChangeStorage(AudioStorageChange* change, AudioSampleHeader* samp
 
 /* Reverts all loaded fonts referencing sample_bank_id from cached RAM back to original medium.
  * Matches Majora's Mask AudioHeap_DiscardSampleBank. */
-void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sampleBankId);
+void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sample_bank_id);
 void AudioHeap_UnapplySampleBankCache(s32 sample_bank_id) {
     sSampleBankCacheApply = 0;
     AudioHeap_ApplySampleBankCacheInternal(0, sample_bank_id);
@@ -1583,61 +1583,61 @@ void AudioHeap_ApplySampleBankCache(s32 sample_bank_id) {
 // cached copy (direction chosen by apply).
 /* Walks every loaded font using sample_bank_id and shifts its sample pointers between ROM and cache.
  * Matches Majora's Mask AudioHeap_ApplySampleBankCacheInternal. */
-void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sampleBankId) {
-    AudioTable* sampleBankTable;
+void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sample_bank_id) {
+    AudioTable* sample_bank_table;
     AudioTableEntry* entry;
-    s32 numFonts;
-    s32 instId;
-    s32 drumId;
-    s32 sfxId;
+    s32 num_fonts;
+    s32 inst_id;
+    s32 drum_id;
+    s32 sfx_id;
     AudioStorageChange change;
-    s32 sampleBankId1;
-    s32 sampleBankId2;
-    s32 fontId;
+    s32 sample_bank_id1;
+    s32 sample_bank_id2;
+    s32 font_id;
     u8* drum;
     u8* inst;
-    u8* soundEffect;
-    u32* newAddr;
+    u8* sound_effect;
+    u32* new_addr;
     s32 pad[4]; // FAKE: unused stack slots preserve IDO frame layout.
 
-    sampleBankTable = gAudioContext.sampleBankTable;
-    numFonts = gAudioContext.soundFontTable->numEntries;
-    change.oldAddr = AudioHeap_SearchCaches(2, 2, sampleBankId);
+    sample_bank_table = gAudioContext.sampleBankTable;
+    num_fonts = gAudioContext.soundFontTable->numEntries;
+    change.oldAddr = AudioHeap_SearchCaches(2, 2, sample_bank_id);
     if (change.oldAddr == 0) {
         return;
     }
 
-    entry = &sampleBankTable->entries[sampleBankId];
+    entry = &sample_bank_table->entries[sample_bank_id];
     change.size = entry->size;
     change.newMedium = entry->medium;
     change.newAddr = entry->romAddr;
 
-    newAddr = &change.oldAddr;
+    new_addr = &change.oldAddr;
     if (apply && (apply == 1)) {
-        u32 oldAddr;
+        u32 old_addr;
 
-        oldAddr = change.newAddr;
+        old_addr = change.newAddr;
 
-        change.newAddr = *newAddr;
-        change.oldAddr = oldAddr;
+        change.newAddr = *new_addr;
+        change.oldAddr = old_addr;
     }
 
-    for (fontId = 0; fontId < numFonts; fontId++) {
-        sampleBankId1 = gAudioContext.soundFonts[fontId].sampleBankId1;
-        sampleBankId2 = gAudioContext.soundFonts[fontId].sampleBankId2;
-        if ((sampleBankId1 != 0xFF) || (sampleBankId2 != 0xFF)) {
-            if (!func_80014190(fontId) || AudioHeap_SearchCaches(1, 2, fontId) == 0) {
+    for (font_id = 0; font_id < num_fonts; font_id++) {
+        sample_bank_id1 = gAudioContext.soundFonts[font_id].sampleBankId1;
+        sample_bank_id2 = gAudioContext.soundFonts[font_id].sampleBankId2;
+        if ((sample_bank_id1 != 0xFF) || (sample_bank_id2 != 0xFF)) {
+            if (!func_80014190(font_id) || AudioHeap_SearchCaches(1, 2, font_id) == 0) {
                 continue;
             }
 
-            if (sampleBankId1 == sampleBankId) { // FAKE: empty branches preserve IDO register coloring.
-            } else if (sampleBankId2 == sampleBankId) {
+            if (sample_bank_id1 == sample_bank_id) { // FAKE: empty branches preserve IDO register coloring.
+            } else if (sample_bank_id2 == sample_bank_id) {
             } else {
                 continue;
             }
 
-            for (instId = 0; instId < gAudioContext.soundFonts[fontId].numInstruments; instId++) {
-                inst = func_8001A308(fontId, instId);
+            for (inst_id = 0; inst_id < gAudioContext.soundFonts[font_id].numInstruments; inst_id++) {
+                inst = func_8001A308(font_id, inst_id);
                 if (inst != NULL) {
                     if (inst[1] != 0) {
                         AudioHeap_ChangeStorage(&change, ((InstrumentSampleView*)inst)->lowPitchSample);
@@ -1649,17 +1649,17 @@ void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sampleBankId) {
                 }
             }
 
-            for (drumId = 0; drumId < gAudioContext.soundFonts[fontId].numDrums; drumId++) {
-                drum = func_8001A3DC(fontId, drumId);
+            for (drum_id = 0; drum_id < gAudioContext.soundFonts[font_id].numDrums; drum_id++) {
+                drum = func_8001A3DC(font_id, drum_id);
                 if (drum != NULL) {
                     AudioHeap_ChangeStorage(&change, ((DrumSampleView*)drum)->sample);
                 }
             }
 
-            for (sfxId = 0; sfxId < gAudioContext.soundFonts[fontId].numSfx; sfxId++) {
-                soundEffect = func_8001A4C0(fontId, sfxId);
-                if (soundEffect != NULL) {
-                    AudioHeap_ChangeStorage(&change, ((SfxSampleView*)soundEffect)->sample);
+            for (sfx_id = 0; sfx_id < gAudioContext.soundFonts[font_id].numSfx; sfx_id++) {
+                sound_effect = func_8001A4C0(font_id, sfx_id);
+                if (sound_effect != NULL) {
+                    AudioHeap_ChangeStorage(&change, ((SfxSampleView*)sound_effect)->sample);
                 }
             }
         }
