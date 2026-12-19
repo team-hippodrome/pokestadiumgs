@@ -56,7 +56,7 @@ typedef struct {
     /* 0x07 */ u8 unk_07;
     /* 0x08 */ u8 unk_08;
     /* 0x09 */ u8 numReverbs;
-    /* 0x0C */ ReverbSettings *reverbSettings;
+    /* 0x0C */ ReverbSettings* reverbSettings;
     /* 0x10 */ u16 sampleDmaBufSize1;
     /* 0x12 */ u16 sampleDmaBufSize2;
     /* 0x14 */ u16 unk_14;
@@ -81,7 +81,7 @@ typedef struct {
     u32 unk_0 : 4;
     u32 medium : 2;
     u32 unk_6 : 26;
-    u8 *sampleAddr;
+    u8* sampleAddr;
 } AudioSampleHeader;
 
 /* Byte-range relocation descriptor passed to AudioHeap_ChangeStorage. */
@@ -95,7 +95,7 @@ typedef struct {
 /* Partial view of a 0x100-byte synthesis note in gAudioContext.notes. */
 typedef struct {
     /* 0x00 */ u8 pad_00[0x44];
-    /* 0x44 */ SeqLayerFlags *layer;
+    /* 0x44 */ SeqLayerFlags* layer;
     /* 0x48 */ u8 pad_48[0x18];
     /* 0x60 */ AdsrActionStatus adsrAction;
     /* 0x61 */ u8 pad_61[0x0B];
@@ -122,22 +122,22 @@ typedef struct {
 /* Sample-pointer view of an Instrument record (low, normal, and high pitch ranges). */
 typedef struct {
     /* 0x00 */ u8 pad_00[0x08];
-    /* 0x08 */ void *lowPitchSample;
+    /* 0x08 */ void* lowPitchSample;
     /* 0x0C */ u8 pad_0C[0x04];
-    /* 0x10 */ void *normalPitchSample;
+    /* 0x10 */ void* normalPitchSample;
     /* 0x14 */ u8 pad_14[0x04];
-    /* 0x18 */ void *highPitchSample;
+    /* 0x18 */ void* highPitchSample;
 } InstrumentSampleView;
 
 /* Sample-pointer view of a Drum record. */
 typedef struct {
     /* 0x00 */ u8 pad_00[0x04];
-    /* 0x04 */ void *sample;
+    /* 0x04 */ void* sample;
 } DrumSampleView;
 
 /* Sample-pointer view of a SoundEffect record. */
 typedef struct {
-    /* 0x00 */ void *sample;
+    /* 0x00 */ void* sample;
 } SfxSampleView;
 
 /* Leading flag byte and sample pointer of a Sample header; matches the byte mask
@@ -145,7 +145,7 @@ typedef struct {
 typedef struct {
     /* 0x00 */ u8 flags;
     /* 0x01 */ u8 pad_01[3];
-    /* 0x04 */ u8 *sampleAddr;
+    /* 0x04 */ u8* sampleAddr;
 } SampleFlagsView;
 
 /* Function prototypes */
@@ -154,28 +154,28 @@ void AudioHeap_ResetLoadStatus(void);
 void AudioHeap_DiscardFont(s32 font_id);
 void AudioHeap_ReleaseNotesForFont(s32 font_id);
 void AudioHeap_DiscardSequence(s32 seq_id);
-s32 AudioHeap_AllocZeroedAttemptExternal(void *pool, s32 size);
-s32 AudioHeap_AllocAttemptExternal(void *pool, s32 size);
-s32 AudioHeap_AllocDmaMemory(void *pool, s32 size);
-s32 AudioHeap_AllocDmaMemoryZeroed(void *pool, s32 size);
-s32 AudioHeap_TestAlloc(AudioAllocPool *pool, s32 size);
-void AudioHeap_InitPool(u8 *pool, s32 start_addr, s32 size);
-void AudioHeap_InitPersistentCache(u8 *persistent);
-void AudioHeap_ResetPool(u8 *pool);
+s32 AudioHeap_AllocZeroedAttemptExternal(void* pool, s32 size);
+s32 AudioHeap_AllocAttemptExternal(void* pool, s32 size);
+s32 AudioHeap_AllocDmaMemory(void* pool, s32 size);
+s32 AudioHeap_AllocDmaMemoryZeroed(void* pool, s32 size);
+s32 AudioHeap_TestAlloc(AudioAllocPool* pool, s32 size);
+void AudioHeap_InitPool(u8* pool, s32 start_addr, s32 size);
+void AudioHeap_InitPersistentCache(u8* persistent);
+void AudioHeap_ResetPool(u8* pool);
 void AudioHeap_PopPersistentCache(s32 table_type);
 void AudioHeap_InitMainPool(s32 init_pool_size);
-void AudioHeap_InitSessionPool(void *split);
-void AudioHeap_InitCachePool(void *split);
-void AudioHeap_InitPersistentPoolsAndCaches(void *split);
-void AudioHeap_InitTemporaryPoolsAndCaches(void *split);
-void *AudioHeap_AllocCached(s32 table_type, s32 size, s32 cache, s32 id);
+void AudioHeap_InitSessionPool(void* split);
+void AudioHeap_InitCachePool(void* split);
+void AudioHeap_InitPersistentPoolsAndCaches(void* split);
+void AudioHeap_InitTemporaryPoolsAndCaches(void* split);
+void* AudioHeap_AllocCached(s32 table_type, s32 size, s32 cache, s32 id);
 s32 AudioHeap_SearchCaches(s32 table_type, s32 cache, s32 id);
-void AudioHeap_CalcTwoPoleFilter(f32 p, f32 q, u16 *out);
-void AudioHeap_ClearFilter(void *filter);
-void AudioHeap_LoadLowPassFilter(s16 *filter, s32 cutoff);
-void AudioHeap_LoadHighPassFilter(s16 *filter, s32 cutoff);
-void AudioHeap_LoadFilter(s16 *filter, s32 low_pass_cutoff, s32 high_pass_cutoff);
-void AudioHeap_UpdateReverb(u8 *reverb);
+void AudioHeap_CalcTwoPoleFilter(f32 p, f32 q, u16* out);
+void AudioHeap_ClearFilter(void* filter);
+void AudioHeap_LoadLowPassFilter(s16* filter, s32 cutoff);
+void AudioHeap_LoadHighPassFilter(s16* filter, s32 cutoff);
+void AudioHeap_LoadFilter(s16* filter, s32 low_pass_cutoff, s32 high_pass_cutoff);
+void AudioHeap_UpdateReverb(u8* reverb);
 void AudioHeap_UpdateReverbs(void);
 s32 AudioHeap_ResetStep(void);
 void AudioHeap_ResetLoad(void);
@@ -183,15 +183,15 @@ s32 AudioHeap_SearchPermanentCache(s32 table_type, s32 id);
 s32 AudioHeap_AllocPermanent(s32 table_type, s32 id, s32 size);
 s32 AudioHeap_AllocSampleCache(s32 size, s32 sample_bank_id, s32 sample_addr, s8 medium, s32 cache);
 void AudioHeap_InitSampleCaches(s32 persistent_size, s32 temporary_size);
-void AudioHeap_DiscardSampleCacheEntry(u8 *entry);
-void AudioHeap_UnapplySampleCache(u8 *entry, u8 *sample);
-void AudioHeap_DiscardSampleCacheForFont(u8 *entry, s32 sample_bank_id1, s32 sample_bank_id2, s32 font_id);
+void AudioHeap_DiscardSampleCacheEntry(u8* entry);
+void AudioHeap_UnapplySampleCache(u8* entry, u8* sample);
+void AudioHeap_DiscardSampleCacheForFont(u8* entry, s32 sample_bank_id1, s32 sample_bank_id2, s32 font_id);
 void AudioHeap_DiscardSampleCaches(void);
-void AudioHeap_ChangeStorage(AudioStorageChange *change, AudioSampleHeader *sample);
+void AudioHeap_ChangeStorage(AudioStorageChange* change, AudioSampleHeader* sample);
 void AudioHeap_ApplySampleBankCache(s32 sample_bank_id);
 void AudioHeap_ApplySampleBankCacheInternal(s32 apply, s32 sample_bank_id);
 void AudioHeap_DiscardSampleBanks(void);
 void AudioHeap_SetReverbData(s32 reverb_index, u32 data_type, s32 data, s32 is_first_init);
-void AudioHeap_InitReverb(s32 reverb_index, ReverbSettings *settings, s32 is_first_init);
+void AudioHeap_InitReverb(s32 reverb_index, ReverbSettings* settings, s32 is_first_init);
 
 #endif // _10BB0_H_
