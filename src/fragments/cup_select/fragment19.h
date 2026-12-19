@@ -4,134 +4,137 @@
 #include "global.h"
 #include "geo.h"
 
-typedef struct F19WipeSetup {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02; // sCursorCup
-    /* 0x04 */ s16 unk_04; // sConfirmedCup
-    /* 0x06 */ s16 unk_06; // sCursorDivision
-    /* 0x08 */ u8 unk_08[0x2C]; // sConfirmedDivision..sCupBgImage, written through their own symbols
-    /* 0x34 */ s32 unk_34; // sUiLayoutScript
-    /* 0x38 */ s32 unk_38; // sUiTreeRoot
-    /* 0x3C */ s32 unk_3C;
-    /* 0x40 */ s32 unk_40;
-    /* 0x44 */ s32 unk_44;
-} F19WipeSetup; // size = 0x48
+/* Runtime setup and selection state block at 0x82305E68 (size = 0x48). */
+typedef struct CupSelectSetup {
+    /* 0x00 */ s16 delayFrames;
+    /* 0x02 */ s16 cursorCup;           // 0 = Little, 1 = Poke, 2 = Prime, 3 = Challenge
+    /* 0x04 */ s16 confirmedCup;        // 0..3 = confirmed, -1 = B cancel, -2 = R rules
+    /* 0x06 */ s16 cursorDivision;      // 0 = Poke, 1 = Great, 2 = Ultra, 3 = Master Ball
+    /* 0x08 */ u8 rawFields_08[0x2C];   // sConfirmedDivision..sCupBgImage, accessed via own symbols
+    /* 0x34 */ s32 uiLayoutScript;      // Loaded UI script 0x72
+    /* 0x38 */ s32 uiTreeRoot;          // Instantiated UI node tree
+    /* 0x3C */ s32 infoWindowColorNode; // Cached 'wi_c' node pointer
+    /* 0x40 */ s32 selectedRulesData;   // Battle rules record passed to fragment 83
+    /* 0x44 */ s32 geoRootNode;         // 3D scene root for division banners
+} CupSelectSetup; // size = 0x48
 
-typedef struct unk_D_82305EB0 {
-    /* 0x00 */ u32 unk_00;
-} unk_D_82305EB0; // size = 0x4
+/* Packed RGBA8888 word used for struct-copied UI text colors. */
+typedef struct CupSelectColorWord {
+    /* 0x00 */ u32 rgba;
+} CupSelectColorWord; // size = 0x4
 
-typedef struct F19TransitionHeader {
-    unk_D_82305EB0 color;
-    s16 state;
-    s16 unk_06;
-} F19TransitionHeader;
+/* Header at 0x82305EB0 controlling cup-row slide-in/out and yellow highlight color. */
+typedef struct CupSelectRowSlideHeader {
+    /* 0x00 */ CupSelectColorWord highlightColor; // #FFFF00FF when selected
+    /* 0x04 */ s16 state;                         // 0 = hidden, 1 = slide-in, 2 = shown, 3 = slide-out
+    /* 0x06 */ s16 rowsStarted;                   // -1..4 staggered launch threshold
+} CupSelectRowSlideHeader; // size = 0x8
 
-typedef struct F19TransitionRows {
-    s16 unk_00;
-    s16 x_offsets[4];
-    s16 unk_0A[4];
-    s16 unk_12[4];
-    s16 unk_1A[4];
-} F19TransitionRows;
+/* Per-row animation tracks at 0x82305EB8 for the four cup ribbons. */
+typedef struct CupSelectRowSlideTracks {
+    /* 0x00 */ s16 frameCounter;
+    /* 0x02 */ s16 xOffsets[4];
+    /* 0x0A */ s16 slideTimers[4];
+    /* 0x12 */ s16 alphas[4];
+    /* 0x1A */ s16 fadeTimers[4];
+} CupSelectRowSlideTracks; // size = 0x22
 
-typedef struct unk_D_82305A74 {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ s16 unk_04;
-    /* 0x06 */ s16 unk_06;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 unk_0C;
-    /* 0x0E */ s16 unk_0E;
-    /* 0x10 */ s16 unk_10[4];
-    /* 0x18 */ s16 unk_18;
-    /* 0x1A */ s16 unk_1A;
-    /* 0x1C */ s16 unk_1C[4];
-} unk_D_82305A74; // size = 0x24
+/* Static metadata table entry for each of the four Stadium cups (size = 0x24). */
+typedef struct CupSelectCupEntry {
+    /* 0x00 */ s16 cupId;             // 0 = Little, 1 = Poke, 3 = Prime, 2 = Challenge
+    /* 0x02 */ s16 maxDivisions;      // 1 (Little/Prime) or 4 (Poke/Challenge)
+    /* 0x04 */ s16 descTextEntry;     // Text archive 0x2E entry (8..11)
+    /* 0x06 */ s16 previewImageEntry; // Image archive 0x4A entry (0..3)
+    /* 0x08 */ s16 bgWallpaperId;     // Cup embossed wallpaper file ID (8..11)
+    /* 0x0A */ s16 useFadeExit;       // 0 = 15x20 tile wipe, 1 = black fade (Challenge Cup)
+    /* 0x0C */ s16 slideOrder;        // 0..3 staggered slide-in order
+    /* 0x0E */ s16 slideStartX;       // +640 (right) or -640 (left)
+    /* 0x10 */ s16 neighbors[4];      // Up, Down, Left, Right neighbor cup index (-1 = none)
+    /* 0x18 */ s16 glintOffsetX;      // Trophy sparkle X offset from badge origin
+    /* 0x1A */ s16 glintOffsetY;      // Trophy sparkle Y offset from badge origin
+    /* 0x1C */ s16 glintPhases[4];    // Starting 16-bit cosine phase per badge bit
+} CupSelectCupEntry; // size = 0x24
 
-typedef struct F19State5EE4 {
-    s16 state;
-    s16 unk_02;
-} F19State5EE4;
+/* Adjacent-halfword wipe header pinned at 0x82305EE4. */
+typedef struct CupSelectBgWipeHeader {
+    /* 0x00 */ s16 state;
+    /* 0x02 */ s16 counter;
+} CupSelectBgWipeHeader; // size = 0x4
 
-typedef struct unk_D_82305E68_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ f32 unk_04;
-} unk_D_82305E68_entry; // size = 0x8
+/* One cell of the 15x20 screen-wipe mosaic grid (32x32 px per cell). */
+typedef struct CupSelectBgWipeCell {
+    /* 0x00 */ s16 timer;
+    /* 0x02 */ s16 pad;
+    /* 0x04 */ f32 alpha;
+} CupSelectBgWipeCell; // size = 0x8
 
-typedef struct {
-    s16 timer;
-    s16 pad;
-    f32 alpha;
-} WipeCell_8230010C;
+/* Full 15x20 alternating-row tile background wipe state at 0x82305EE4. */
+typedef struct CupSelectBgWipe {
+    /* 0x00 */ s16 state;   // 0 = idle, 1 = active, 2 = covered
+    /* 0x02 */ s16 counter;
+    /* 0x04 */ s16 reverse; // 0 = forward to cup wallpaper, 1 = reverse to Stadium map
+    /* 0x06 */ s16 pad;
+    /* 0x08 */ CupSelectBgWipeCell cells[15 * 20];
+} CupSelectBgWipe; // size = 0x968
 
-typedef struct {
-    s16 state;
-    s16 counter;
-    s16 reverse;
-    s16 pad;
-    WipeCell_8230010C cells[15 * 20];
-} Wipe_8230010C;
-
-typedef struct unk_D_82305D88_entry {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ u16 state;
+/* One twinkling yellow star particle in the 16-slot cleared-trophy glint pool at 0x82305D88. */
+typedef struct CupSelectBadgeGlint {
+    /* 0x00 */ s16 visible;
+    /* 0x02 */ u16 state; // 0 = free, 1 = pulsing, 2 = waiting
     /* 0x04 */ s16 x;
     /* 0x06 */ s16 y;
     /* 0x08 */ s16 size;
     /* 0x0A */ s16 phase;
     /* 0x0C */ s16 timer;
-} unk_D_82305D88_entry;
+} CupSelectBadgeGlint; // size = 0xE
 
-typedef struct unk_func_82301B2C {
-    /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02;
-    /* 0x04 */ u16 *unk_04;
-    /* 0x08 */ s16 unk_08;
-    /* 0x0A */ s16 unk_0A;
-    /* 0x0C */ s16 *unk_0C;
-} unk_func_82301B2C;
+/* Per-badge UI callback context for cleared cup trophies ('b_cp', 'ni_0'..'ch_3'). */
+typedef struct CupSelectBadgeContext {
+    /* 0x00 */ s16 cupSlot;
+    /* 0x02 */ s16 badgeBit;
+    /* 0x04 */ u16 *clearMask;
+    /* 0x08 */ s16 baseX;
+    /* 0x0A */ s16 baseY;
+    /* 0x0C */ s16 *glintVisible;
+} CupSelectBadgeContext; // size = 0x10
 
-typedef struct {
-    u8 pad[0x28];
-    Color_RGBA8 env;
-    Color_RGBA8 prim;
-} Node19;
+/* Color-channel slice of the UI node 'wi_c' read by CupSelect_DescWindowFrameNodeCallback. */
+typedef struct CupSelectColorNode {
+    /* 0x00 */ u8 pad[0x28];
+    /* 0x28 */ Color_RGBA8 env;
+    /* 0x2C */ Color_RGBA8 prim;
+} CupSelectColorNode; // size = 0x30
 
-typedef struct F19Node {
-    s16 kind;
-    s16 index;
-    u8 *data;
-    u8 unk_08[8];
-} F19Node; // size = 0x10
+/* Header of the 3D ball-class division banner controller at 0x82306AF8. */
+typedef struct CupSelectBannerHeader {
+    /* 0x00 */ s16 unlockedCount;
+    /* 0x02 */ s16 state; // 0 = hidden, 1 = slide-in, 2 = shown, 3 = cancel out, 4 = confirm split
+    /* 0x04 */ s16 style; // 1 = Poke Cup, 2 = Challenge Cup
+    /* 0x06 */ s16 timer;
+} CupSelectBannerHeader; // size = 0x8
 
-typedef struct Rec_823053A8 {
-    u8 obj[0x168];
-    u8 obj2[0x168];
-    void *unk_2D0;
-    s16 unk_2D4;
-    s16 unk_2D6;
-    s16 unk_2D8;
-    s16 unk_2DA;
-    s16 unk_2DC;
-    s16 unk_2DE;
-    s16 unk_2E0;
-    s16 unk_2E2;
-    s16 unk_2E4;
-    s16 unk_2E6;
-    s16 unk_2E8;
-    s16 unk_2EA;
-    s16 unk_2EC;
-    s16 unk_2EE;
-} Rec_823053A8;
+/* One 3D ball-class medallion banner (Poke/Great/Ultra/Master Ball) in sDivisionBanners[4]. */
+typedef struct CupSelectBanner {
+    /* 0x000 */ u8 plateObj[0x168];
+    /* 0x168 */ u8 labelObj[0x168];
+    /* 0x2D0 */ void *labelTexture;
+    /* 0x2D4 */ s16 state;   // 0 = hidden, 1 = slide-in, 2 = idle, 3 = cancel out, 4 = confirm split
+    /* 0x2D6 */ s16 timer;
+    /* 0x2D8 */ s16 unk_2D8; // Cleared in CupSelect_InitBanners; never read
+    /* 0x2DA */ s16 rotZ;
+    /* 0x2DC */ s16 index;   // 0..3 (banner 0 skips landing SFX 0xB0, triggers split-exit SFX 0xB2)
+    /* 0x2DE */ Vec2s offset;
+    /* 0x2E2 */ Vec2s basePos;
+    /* 0x2E6 */ Vec2s slideFrom;
+    /* 0x2EA */ Vec2s slideTo;
+    /* 0x2EE */ s16 pad_2EE;
+} CupSelectBanner; // size = 0x2F0
 
 /* Function prototypes */
 void CupSelect_InitBgWipeState(void);
 s32 CupSelect_IsBgWipeIdle(void);
 s32 CupSelect_IsBgWipeComplete(void);
-void CupSelect_StepBgWipeGrid(Wipe_8230010C *w);
+void CupSelect_StepBgWipeGrid(CupSelectBgWipe *w);
 void CupSelect_UpdateBgWipe(void);
 void CupSelect_DrawBgWipeGrid(s16 *arg0);
 void CupSelect_StartRowSlideIn(void);
@@ -165,7 +168,7 @@ s32 CupSelect_UpdateConfirmBgWipe(void);
 s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1);
 s32 CupSelect_PackSelectionResult(void);
 void CupSelect_Main(s32 arg0, s8 *arg1);
-void CupSelect_UpdateBannerSlide(u8 *arg0);
+void CupSelect_UpdateBannerSlide(CupSelectBanner *banner);
 s32 CupSelect_BannerPlateNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 CupSelect_BannerLabelNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 s32 CupSelect_DrawBannerPlateCallback(s32 arg0, s32 arg1);

@@ -34,26 +34,26 @@ s32 CupSelect_ComputeHighlightPulse(u32 arg0) {
 extern f32 (*D_8160BD18)(f32);
 extern f32 (*D_8160BD1C)(f32);
 /* Advances one division banner's cosine-eased slide animation (state 1: slide-in, 3: cancel slide-out, 4: confirm split-exit). */
-void CupSelect_UpdateBannerSlide(u8 *arg0) {
+void CupSelect_UpdateBannerSlide(CupSelectBanner *banner) {
     s32 pad; // FAKE
     f32 ratio;
     f32 cos_ratio;
 
-    switch (*(u16 *)(arg0 + 0x2D4)) {
+    switch (*(u16 *)&banner->state) {
     case 1: {
         s32 max = sBannerSlideInFrames;
-        *(s16 *)(arg0 + 0x2D6) += 1;
-        if (*(s16 *)(arg0 + 0x2D6) < max) {
-            ratio = (f32)*(s16 *)(arg0 + 0x2D6) / (f32)max;
+        banner->timer += 1;
+        if (banner->timer < max) {
+            ratio = (f32)banner->timer / (f32)max;
             cos_ratio = D_8160BD18(ratio);
-            *(s16 *)(arg0 + 0x2DE) = (s16)(s32)(((f32)*(s16 *)(arg0 + 0x2E6) - (f32)*(s16 *)(arg0 + 0x2E6) * cos_ratio) + (D_8160BD18(ratio) * (f32)*(s16 *)(arg0 + 0x2E6) < (f32)*(s16 *)(arg0 + 0x2E6) ? 0.5f : -0.5f));
+            banner->offset.x = (s16)(s32)(((f32)banner->slideFrom.x - (f32)banner->slideFrom.x * cos_ratio) + (D_8160BD18(ratio) * (f32)banner->slideFrom.x < (f32)banner->slideFrom.x ? 0.5f : -0.5f));
             cos_ratio = D_8160BD1C(ratio);
-            *(s16 *)(arg0 + 0x2E0) = (s16)(s32)(((f32)*(s16 *)(arg0 + 0x2E8) - (f32)*(s16 *)(arg0 + 0x2E8) * cos_ratio) + (D_8160BD1C(ratio) * (f32)*(s16 *)(arg0 + 0x2E8) < (f32)*(s16 *)(arg0 + 0x2E8) ? 0.5f : -0.5f));
+            banner->offset.y = (s16)(s32)(((f32)banner->slideFrom.y - (f32)banner->slideFrom.y * cos_ratio) + (D_8160BD1C(ratio) * (f32)banner->slideFrom.y < (f32)banner->slideFrom.y ? 0.5f : -0.5f));
         } else {
-            *(s16 *)(arg0 + 0x2D4) = 2;
-            *(s16 *)(arg0 + 0x2DE) = 0;
-            *(s16 *)(arg0 + 0x2E0) = 0;
-            if (*(s16 *)(arg0 + 0x2DC) != 0) {
+            banner->state = 2;
+            banner->offset.x = 0;
+            banner->offset.y = 0;
+            if (banner->index != 0) {
                 func_800226C0(0xB0);
             }
         }
@@ -61,33 +61,33 @@ void CupSelect_UpdateBannerSlide(u8 *arg0) {
     }
     case 3: {
         s32 max = sBannerSlideOutFrames;
-        *(s16 *)(arg0 + 0x2D6) += 1;
-        if (*(s16 *)(arg0 + 0x2D6) < max) {
-            ratio = (f32)*(s16 *)(arg0 + 0x2D6) / (f32)max;
+        banner->timer += 1;
+        if (banner->timer < max) {
+            ratio = (f32)banner->timer / (f32)max;
             cos_ratio = D_8160BD18(ratio);
-            *(s16 *)(arg0 + 0x2DE) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2E6) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2E6) * D_8160BD18(ratio) ? 0.5f : -0.5f));
+            banner->offset.x = (s16)(s32)((f32)banner->slideFrom.x * cos_ratio + (0.0f < (f32)banner->slideFrom.x * D_8160BD18(ratio) ? 0.5f : -0.5f));
             cos_ratio = D_8160BD1C(ratio);
-            *(s16 *)(arg0 + 0x2E0) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2E8) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2E8) * D_8160BD1C(ratio) ? 0.5f : -0.5f));
+            banner->offset.y = (s16)(s32)((f32)banner->slideFrom.y * cos_ratio + (0.0f < (f32)banner->slideFrom.y * D_8160BD1C(ratio) ? 0.5f : -0.5f));
         } else {
-            *(s16 *)(arg0 + 0x2D4) = 0;
-            *(s16 *)(arg0 + 0x2DE) = 0;
-            *(s16 *)(arg0 + 0x2E0) = 0;
+            banner->state = 0;
+            banner->offset.x = 0;
+            banner->offset.y = 0;
         }
         break;
     }
     case 4: {
         s32 max = sBannerConfirmExitFrames;
-        *(s16 *)(arg0 + 0x2D6) += 1;
-        if (*(s16 *)(arg0 + 0x2D6) < max) {
-            ratio = (f32)*(s16 *)(arg0 + 0x2D6) / (f32)max;
+        banner->timer += 1;
+        if (banner->timer < max) {
+            ratio = (f32)banner->timer / (f32)max;
             cos_ratio = D_8160BD18(ratio);
-            *(s16 *)(arg0 + 0x2DE) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2EA) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2EA) * D_8160BD18(ratio) ? 0.5f : -0.5f));
+            banner->offset.x = (s16)(s32)((f32)banner->slideTo.x * cos_ratio + (0.0f < (f32)banner->slideTo.x * D_8160BD18(ratio) ? 0.5f : -0.5f));
             cos_ratio = D_8160BD1C(ratio);
-            *(s16 *)(arg0 + 0x2E0) = (s16)(s32)((f32)*(s16 *)(arg0 + 0x2EC) * cos_ratio + (0.0f < (f32)*(s16 *)(arg0 + 0x2EC) * D_8160BD1C(ratio) ? 0.5f : -0.5f));
+            banner->offset.y = (s16)(s32)((f32)banner->slideTo.y * cos_ratio + (0.0f < (f32)banner->slideTo.y * D_8160BD1C(ratio) ? 0.5f : -0.5f));
         } else {
-            *(s16 *)(arg0 + 0x2D4) = 0;
-            *(s16 *)(arg0 + 0x2DE) = *(s16 *)(arg0 + 0x2EA);
-            *(s16 *)(arg0 + 0x2E0) = *(s16 *)(arg0 + 0x2EC);
+            banner->state = 0;
+            banner->offset.x = banner->slideTo.x;
+            banner->offset.y = banner->slideTo.y;
         }
         break;
     }
@@ -105,7 +105,7 @@ extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 s32 CupSelect_BannerPlateNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     u8 padding[0xC]; /* FAKE: only claims stack so the frame is 0x50; without it the frame is 0x48 and the score is 27 */
     s32 index;
-    u8 *record;
+    CupSelectBanner *record;
     Vec2s result;
     f32 scale;
     Vec2s *result_dst = &sSelectedBannerPos;
@@ -113,28 +113,24 @@ s32 CupSelect_BannerPlateNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1)
     index = ((s32)arg1->unk_000.unk_14);
     switch (arg0) {
     case 0:
-        /* Per-instance flag array: one s16 flag per 0x2F0-byte slot. */
-        *(s16 *)((u8 *)sDivisionBanner0RotZ + index * 0x2F0) = 0;
+        *(s16 *)((u8 *)sDivisionBanner0RotZ + index * sizeof(CupSelectBanner)) = 0;
         break;
     case 2:
-        /* Records start 8 bytes past sBannerState's header fields. */
-        record = sBannerState + index * 0x2F0 + 8;
+        record = (CupSelectBanner *)(sBannerState + index * sizeof(CupSelectBanner) + sizeof(CupSelectBannerHeader));
         CupSelect_UpdateBannerSlide(record);
-        if (*(s16 *)(record + 0x2D4) != 0) {
-            /* Index-dependent alpha written to arg1->materialAlpha (+0x1D). */
-            if (index < *(s16 *)sBannerState) {
+        if (record->state != 0) {
+            if (index < ((CupSelectBannerHeader *)sBannerState)->unlockedCount) {
                 arg1->materialAlpha = 0xFF;
             } else {
                 arg1->materialAlpha = 0x80;
             }
-            /* CupSelect_AddVec2s sums two Vec2s near the end of the record. */
-            CupSelect_AddVec2s(&result, (Vec2s *)(record + 0x2DE), (Vec2s *)(record + 0x2E2));
-            /* Screen position: 320/240 is the screen centre, -579 the fixed depth. */
+            CupSelect_AddVec2s(&result, &record->offset, &record->basePos);
+            /* Screen position: (320, 240) is screen center; z = -579 maps 1 unit to 1 px at 45 deg FOV. */
             Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024,
                                          (f32)result.x - 320.0f,
                                          240.0f - (f32)result.y,
                                          -579.0f);
-            arg1->unk_01E.z = *(s16 *)(record + 0x2DA);
+            arg1->unk_01E.z = record->rotZ;
             if (CupSelect_GetDivisionCursor() != index) {
                 scale = 1.0f;
             } else {
@@ -156,31 +152,29 @@ extern void *Vec3f_SetComponentsDuplicate(void *, f32, f32, f32);
 
 /* Geo node callback for each division banner's text label model; increments pulse timer on index 0 and mirrors plate transform/alpha. */
 s32 CupSelect_BannerLabelNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
-    // 0x2F0-byte records addressed from sBannerState.
-    typedef struct { u8 bytes[0x2F0]; } Record;
     s32 result; // FAKE: never referenced; its slot moves position to 0x34 and makes the frame 0x48. Without it the differ scores 39 (frame 0x40).
     s32 selected_index = ((s32)arg1->unk_000.unk_14);
     s32 current_index;
-    Record *entry;
+    CupSelectBanner *entry;
     Vec2s position;
     f32 scale;
     u8 *base = sBannerState;
     u16 *counter = &sBannerPulseFrame;
 
-    entry = (Record *)(base + 8 + selected_index * sizeof(Record));
+    entry = (CupSelectBanner *)(base + sizeof(CupSelectBannerHeader) + selected_index * sizeof(CupSelectBanner));
     if ((arg0 != 0) && (arg0 == 2)) {
         if (selected_index == 0) {
             (*counter) += 1;
         }
-        if (*(s16 *)((u8 *)entry + 0x2D4) != 0) {
-            if (selected_index < *(s16 *)base) {
+        if (entry->state != 0) {
+            if (selected_index < ((CupSelectBannerHeader *)base)->unlockedCount) {
                 arg1->materialAlpha = 0xFF;
             } else {
                 arg1->materialAlpha = 0x80;
             }
-            CupSelect_AddVec2s(&position, (Vec2s *)((u8 *)entry + 0x2DE), (Vec2s *)((u8 *)entry + 0x2E2));
+            CupSelect_AddVec2s(&position, &entry->offset, &entry->basePos);
             Vec3f_SetComponentsDuplicate( (void *)&arg1->unk_024, (f32)position.x - 320.0f, 240.0f - (f32)position.y, -579.0f);
-            arg1->unk_01E.z = *(s16 *)((u8 *)entry + 0x2DA);
+            arg1->unk_01E.z = entry->rotZ;
             current_index = CupSelect_GetDivisionCursor();
             if (current_index != selected_index) {
                 scale = 1.0f;
@@ -482,24 +476,24 @@ extern u8 *sBannerCursorTexture;
 extern s32 CupSelect_BannerLabelNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
 extern s32 CupSelect_BannerCursorNodeCallback();
 
-extern Rec_823053A8 sDivisionBanners[4];
+extern CupSelectBanner sDivisionBanners[4];
 /* Initializes the four 3D ball-class division banners and shared cursor glow model on Cup Select entry. */
 void CupSelect_InitBanners(void) {
-    static struct { s16 unk_0; s16 unk_2; s16 unk_4; s16 unk_6; } sBannerStateHeader;
+    static CupSelectBannerHeader sBannerStateHeader;
     s32 pad; // FAKE: reserves stack slot
     u8 *pool;
     void *sp4C;
     void *sp48;
     void *sp44;
     s32 i;
-    Rec_823053A8 *rec;
+    CupSelectBanner *rec;
     s16 *bb;
     void *f1;
     void *f2;
 
     _bzero(&sBannerStateHeader, 0xBC8);
-    sBannerStateHeader.unk_2 = 0;
-    sBannerStateHeader.unk_4 = 0;
+    sBannerStateHeader.state = 0;
+    sBannerStateHeader.style = 0;
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     sp4C = func_80040E80(pool, sBannerPlateGeoLayout);
     sp48 = func_80040E80(pool, sBannerLabelGeoLayout);
@@ -510,28 +504,28 @@ void CupSelect_InitBanners(void) {
         f1 = CupSelect_BannerPlateNodeCallback;
         f2 = CupSelect_BannerLabelNodeCallback;
         rec = &sDivisionBanners[i];
-        func_8003F018(rec->obj);
-        func_80037E3C(rec->obj, f1, i);
-        func_8003F114(rec->obj, 0, -1, sp4C);
-        func_8003F018(rec->obj2);
-        func_80037E3C(rec->obj2, f2, i);
-        func_8003F114(rec->obj2, 0, -1, sp48);
-        rec->unk_2D0 = func_8004C990(bb[0], bb[1]);
-        rec->unk_2D4 = 0;
+        func_8003F018(rec->plateObj);
+        func_80037E3C(rec->plateObj, f1, i);
+        func_8003F114(rec->plateObj, 0, -1, sp4C);
+        func_8003F018(rec->labelObj);
+        func_80037E3C(rec->labelObj, f2, i);
+        func_8003F114(rec->labelObj, 0, -1, sp48);
+        rec->labelTexture = func_8004C990(bb[0], bb[1]);
+        rec->state = 0;
         rec->unk_2D8 = 0;
-        rec->unk_2DC = i;
-        rec->unk_2DE = 0x280;
-        rec->unk_2E0 = -0x1E0;
-        rec->unk_2E2 = sBannerBasePositions[i][0];
-        rec->unk_2E4 = sBannerBasePositions[i][1];
-        rec->unk_2E6 = 0x280;
-        rec->unk_2E8 = -0x1E0;
-        rec->unk_2EA = -0x280;
+        rec->index = i;
+        rec->offset.x = 0x280;
+        rec->offset.y = -0x1E0;
+        rec->basePos.x = sBannerBasePositions[i][0];
+        rec->basePos.y = sBannerBasePositions[i][1];
+        rec->slideFrom.x = 0x280;
+        rec->slideFrom.y = -0x1E0;
+        rec->slideTo.x = -0x280;
         if ((i & 1) == 0) {
-            rec->unk_2EC = -0x1E0;
+            rec->slideTo.y = -0x1E0;
         } else {
-            rec->unk_2EA = 0x280;
-            rec->unk_2EC = 0x1E0;
+            rec->slideTo.x = 0x280;
+            rec->slideTo.y = 0x1E0;
         }
     }
     sBannerPulseFrame = 0;
@@ -714,25 +708,25 @@ void CupSelect_ConfigureBanners(u16 arg0, s32 arg1) {
         *flag = 0;
         break;
     }
-    *(u16 *)sBannerState = arg1;
+    ((CupSelectBannerHeader *)sBannerState)->unlockedCount = arg1;
 }
 
 /* Starts the staggered slide-in of all four ball-class division banners. */
 void CupSelect_StartBannersSlideIn(void) {
-    *(s16 *)(sBannerState + 2) = 1;
-    *(s16 *)(sBannerState + 6) = -1;
+    ((CupSelectBannerHeader *)sBannerState)->state = 1;
+    ((CupSelectBannerHeader *)sBannerState)->timer = -1;
 }
 
 /* Starts the reverse-order cancel slide-out of all four ball-class division banners. */
 void CupSelect_StartBannersSlideOut(void) {
-    *(s16 *)(sBannerState + 2) = 3;
-    *(s16 *)(sBannerState + 6) = -1;
+    ((CupSelectBannerHeader *)sBannerState)->state = 3;
+    ((CupSelectBannerHeader *)sBannerState)->timer = -1;
 }
 
 /* Starts the simultaneous diagonal split-exit of all four ball-class division banners upon confirmation. */
 void CupSelect_StartBannersConfirmExit(void) {
-    *(s16 *)(sBannerState + 2) = 4;
-    *(s16 *)(sBannerState + 6) = -1;
+    ((CupSelectBannerHeader *)sBannerState)->state = 4;
+    ((CupSelectBannerHeader *)sBannerState)->timer = -1;
 }
 
 /* Returns 1 if all four division banners are fully shown on screen (state 2). */
