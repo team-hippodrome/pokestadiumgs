@@ -5,25 +5,26 @@
 #include "4CC20.h"
 extern void _bzero(void *, s32);
 
-/* mkdraft:Fragment17_OptionColorCallback begin */
+/* mkdraft:AreaSelect_OptionTextColorCb begin */
 
-s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
+/* UI callback for top-row button labels 'fu_m' (Mystery Gift), 'op_m' (Options), and 'co_m' (Mobile Stadium). Highlights the selected label in yellow (#FFFF00) and hides 'co_m' unless sMobileStadiumVisible != 0. */
+s32 AreaSelect_OptionTextColorCb(s32 mode, void *node) {
     s32 visible;
     typedef struct { u32 rgba; } Fragment17OptionColorWord;
 
     s32 index = *(s32 *)((u8 *)node + 0x20);
-    s32 selection = func_8220AD10();
+    s32 selection = AreaSelect_GetSelectedArea();
 
     switch (mode) {
     case 0:
-        ((Fragment17OptionColorWord *)D_82210610)[index] = *(Fragment17OptionColorWord *)((u8 *)node + 0x28);
-        ((Fragment17OptionColorWord *)D_82210628)[index] = *(Fragment17OptionColorWord *)((u8 *)node + 0x2C);
+        ((Fragment17OptionColorWord *)sOptionTextColorCache)[index] = *(Fragment17OptionColorWord *)((u8 *)node + 0x28);
+        ((Fragment17OptionColorWord *)sOptionTextColor2Cache)[index] = *(Fragment17OptionColorWord *)((u8 *)node + 0x2C);
         break;
     case 1:
         visible = 1;
         switch (index) {
         case 5:
-            if (D_8220EB90 != 0) {
+            if (sMobileStadiumVisible != 0) {
                 *(u16 *)((u8 *)node + 2) |= 2;
             } else {
                 *(u16 *)((u8 *)node + 2) &= ~2;
@@ -33,8 +34,8 @@ s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
         }
         if (visible != 0) {
             if (selection != index) {
-                *(Fragment17OptionColorWord *)((u8 *)node + 0x28) = ((Fragment17OptionColorWord *)D_82210610)[index];
-                *(Fragment17OptionColorWord *)((u8 *)node + 0x2C) = ((Fragment17OptionColorWord *)D_82210628)[index];
+                *(Fragment17OptionColorWord *)((u8 *)node + 0x28) = ((Fragment17OptionColorWord *)sOptionTextColorCache)[index];
+                *(Fragment17OptionColorWord *)((u8 *)node + 0x2C) = ((Fragment17OptionColorWord *)sOptionTextColor2Cache)[index];
             } else {
                 *(u8 *)((u8 *)node + 0x28) = 0xFF;
                 *(u8 *)((u8 *)node + 0x29) = 0xFF;
@@ -46,50 +47,53 @@ s32 Fragment17_OptionColorCallback(s32 mode, void *node) {
     }
     return 0;
 }
-/* mkdraft:Fragment17_OptionColorCallback end */
+/* mkdraft:AreaSelect_OptionTextColorCb end */
 
 
 // Slide-in offset for an option node: case 0 records the node's base position
 // and resets the offset; case 1 slides it down 0x30 per frame (when
-// func_8220D67C allows) up to 0x1E0 and applies it to the node.
-s32 func_82205C14(s32 arg0, s16 *arg1) {
-    static s16 sX;
-    static s16 sY;
+// AreaSelect_IsSuspendPromptActive allows) up to 0x1E0 and applies it to the node.
+/* Root callback for sMessageWindowUiTree. Slides the bottom message bar downward by 48 px/frame up to 480 px while the suspended-battle prompt is active. */
+s32 AreaSelect_MessageWindowSlideCb(s32 arg0, s16 *arg1) {
+    static s16 sMsgWinSlideX;
+    static s16 sMsgWinSlideY;
     static struct { s16 x; s16 y; } sBase;
     s16 t;
 
     switch (arg0) {
     case 0:
-        sX = 0;
+        sMsgWinSlideX = 0;
         sBase.x = arg1[4];
         sBase.y = arg1[5];
-        sY = 0;
+        sMsgWinSlideY = 0;
         break;
     case 1:
-        if (func_8220D67C() != 0 && sY < 0x1E0) {
-            sY += 0x30;
-            if (sY >= 0x1E0) {
-                sY = 0x1E0;
+        if (AreaSelect_IsSuspendPromptActive() != 0 && sMsgWinSlideY < 0x1E0) {
+            sMsgWinSlideY += 0x30;
+            if (sMsgWinSlideY >= 0x1E0) {
+                sMsgWinSlideY = 0x1E0;
             }
         }
-        arg1[4] = sX + sBase.x;
-        arg1[5] = sY + sBase.y;
+        arg1[4] = sMsgWinSlideX + sBase.x;
+        arg1[5] = sMsgWinSlideY + sBase.y;
         break;
     }
     return 0;
 }
 
-s32 func_82205CE8(s32 arg0, void *arg1) { if (arg0 != 0 && arg0 == 1) { *(s16 *)((u8 *)arg1 + 8) = D_822105F4; *(s16 *)((u8 *)arg1 + 10) = D_822105F6; *(s16 *)((u8 *)arg1 + 12) = D_822105F8; *(s16 *)((u8 *)arg1 + 14) = D_822105FA; *(s16 *)((u8 *)arg1 + 40) = D_822105FC; *(s16 *)((u8 *)arg1 + 42) = D_822105FE; if (D_822105F0 != 2) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
+/* UI callback for 'MWIN'. Copies the animated rect and fill size from sMessageWindowAnim into the panel node, hiding it once mode == 2 (fully expanded) so the submenu panel replaces it. */
+s32 AreaSelect_MessageWindowPanelCb(s32 arg0, void *arg1) { if (arg0 != 0 && arg0 == 1) { *(s16 *)((u8 *)arg1 + 8) = sMessageWindowCurX; *(s16 *)((u8 *)arg1 + 10) = sMessageWindowCurY; *(s16 *)((u8 *)arg1 + 12) = sMessageWindowCurW; *(s16 *)((u8 *)arg1 + 14) = sMessageWindowCurH; *(s16 *)((u8 *)arg1 + 40) = sMessageWindowCurFillW; *(s16 *)((u8 *)arg1 + 42) = sMessageWindowCurFillH; if (sMessageWindowAnimAlias != 2) { *(u16 *)((u8 *)arg1 + 2) |= 2; } else { *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; } } return 0; }
 
-s32 func_82205D78(s32 arg0, void *arg1) {
+/* UI callback for 'MSG1'. Shown only when sMessageWindowAnim.mode == 1; updates the description text ID from sAreaConfigs[selectedArea].msgId. */
+s32 AreaSelect_MessageTextCb(s32 arg0, void *arg1) {
     s32 temp_v0;
 
-    temp_v0 = func_8220AD10();
+    temp_v0 = AreaSelect_GetSelectedArea();
     if ((arg0 != 0) && (arg0 == 1)) {
-        if (D_822105F0 == 1) {
+        if (sMessageWindowAnimAlias == 1) {
             *(u16 *)((u8 *)arg1 + 2) |= 2;
             *(s16 *)((u8 *)arg1 + 0x32) =
-                *(s16 *)(D_8220D8D2 + temp_v0 * 0x34);
+                *(s16 *)(sAreaConfigMsgIds + temp_v0 * 0x34);
         } else {
             *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
         }
@@ -97,21 +101,22 @@ s32 func_82205D78(s32 arg0, void *arg1) {
     return 0;
 }
 
-/* mkdraft:func_82205E04 begin */
+/* mkdraft:AreaSelect_OptionPanelColorCb begin */
 
 
-s32 func_82205E04(s32 mode, void *state) {
+/* UI callback for top-row button plates 'fusi' (Mystery Gift), 'optn' (Options), and 'comi' (Mobile Stadium). Highlights selected plate with sky-blue-to-indigo gradient (#009CD8 -> #342B87) and gates 'comi' on sMobileStadiumVisible. */
+s32 AreaSelect_OptionPanelColorCb(s32 mode, void *state) {
     s32 value;
     s32 index;
     s32 show;
 
     index = *(s32 *)((u8 *)state + 0x20);
-    value = func_8220AD10();
+    value = AreaSelect_GetSelectedArea();
     switch (mode) {
     case 0:
-        ((unk_func_82205E04_word *)D_82210648)[index] =
+        ((unk_func_82205E04_word *)sOptionPanelColorCache)[index] =
             *(unk_func_82205E04_word *)((u8 *)state + 0x3C);
-        ((unk_func_82205E04_word *)D_82210660)[index] =
+        ((unk_func_82205E04_word *)sOptionPanelColor2Cache)[index] =
             *(unk_func_82205E04_word *)((u8 *)state + 0x40);
         break;
     case 1:
@@ -120,7 +125,7 @@ s32 func_82205E04(s32 mode, void *state) {
         // diff score 94 with `if (index == 5)` instead.
         switch (index) {
         case 5:
-            if (D_8220EB90 != 0) {
+            if (sMobileStadiumVisible != 0) {
                 *(u16 *)((u8 *)state + 2) |= 2;
             } else {
                 *(u16 *)((u8 *)state + 2) &= ~2;
@@ -131,9 +136,9 @@ s32 func_82205E04(s32 mode, void *state) {
         if (show != 0) {
             if (value != index) {
                 *(unk_func_82205E04_word *)((u8 *)state + 0x3C) =
-                    ((unk_func_82205E04_word *)D_82210648)[index];
+                    ((unk_func_82205E04_word *)sOptionPanelColorCache)[index];
                 *(unk_func_82205E04_word *)((u8 *)state + 0x40) =
-                    ((unk_func_82205E04_word *)D_82210660)[index];
+                    ((unk_func_82205E04_word *)sOptionPanelColor2Cache)[index];
             } else {
                 *(u8 *)((u8 *)state + 0x3C) = 0;
                 *(u8 *)((u8 *)state + 0x3D) = 0x9C;
@@ -147,15 +152,16 @@ s32 func_82205E04(s32 mode, void *state) {
     }
     return 0;
 }
-/* mkdraft:func_82205E04 end */
+/* mkdraft:AreaSelect_OptionPanelColorCb end */
 
-/* mkdraft:func_82205F2C begin */
+/* mkdraft:AreaSelect_GateNodeCb begin */
 
-extern void func_8220510C(void *, s32, s16, s16);
-extern void func_822056C0(void *, s32, s16, s16, s32);
+extern void AreaSelect_DrawGatePortal(void *, s32, s16, s16);
+extern void AreaSelect_DrawGateShutter(void *, s32, s16, s16, s32);
 
 
-s32 func_82205F2C(s32 arg0, u8 *arg1) {
+/* UI callback for 'GTE0'..'GTE2' (Battle Now!, White City, Event Battle). Steps each gate's shutter counter in [0, 10] (0=open when selected, 10=closed) and draws its swirling portal and sliding shutter. */
+s32 AreaSelect_GateNodeCb(s32 arg0, u8 *arg1) {
     s32 idx;
     u8 *record;
     s32 pad1[3]; // FAKE: unused; growing the frame from 0x48 to 0x58 bytes also moves counter, flag and
@@ -165,20 +171,20 @@ s32 func_82205F2C(s32 arg0, u8 *arg1) {
     s32 flag;
 
     idx = *(s32 *)(arg1 + 0x20);
-    counter = (s16 *)((u8 *)&D_8220EB98 + idx * 24);
+    counter = (s16 *)((u8 *)&sGatePanelStates + idx * 24);
     switch (arg0) {
     case 0:
         *counter = 10;
         *(u8 *)(arg1 + 0x28) = 0x21;
-        record = (u8 *)(idx * 52 + 0x30 + (s32)D_8220D8D0);
+        record = (u8 *)(idx * 52 + 0x30 + (s32)sAreaConfigs);
         *(u8 *)(arg1 + 0x2C) = record[0];
         *(u8 *)(arg1 + 0x2D) = record[1];
         *(u8 *)(arg1 + 0x2E) = record[2];
         *(u16 *)(arg1 + 2) &= 0xFFFD;
         break;
     case 1:
-        if (D_8220EB82 & 1) {
-            if (func_8220AD10() != idx) {
+        if (sSceneFlags & 1) {
+            if (AreaSelect_GetSelectedArea() != idx) {
                 if (*counter < 10) {
                     *counter = *counter + 1;
                 }
@@ -191,30 +197,32 @@ s32 func_82205F2C(s32 arg0, u8 *arg1) {
         func_800504BC(coords);
         coords[0] += *(s16 *)(arg1 + 8);
         coords[1] += *(s16 *)(arg1 + 0xA);
-        if (func_8220D6AC() == 0 && *counter < 10) {
-            func_8220510C(arg1, idx, coords[0], coords[1]);
+        if (AreaSelect_IsSuspendPromptInteractive() == 0 && *counter < 10) {
+            AreaSelect_DrawGatePortal(arg1, idx, coords[0], coords[1]);
         }
         if (*counter <= 0) {
             break;
         }
-        flag = *(s16 *)((u8 *)D_8220DA08->unk_20) != 0;
-        if (func_8220D6AC() != 0 && idx == 1) {
+        flag = *(s16 *)((u8 *)sSceneContext->unk_20) != 0;
+        if (AreaSelect_IsSuspendPromptInteractive() != 0 && idx == 1) {
             break;
         }
-        func_822056C0(arg1, idx, coords[0], coords[1], flag);
+        AreaSelect_DrawGateShutter(arg1, idx, coords[0], coords[1], flag);
         break;
     }
     return 0;
 }
-/* mkdraft:func_82205F2C end */
+/* mkdraft:AreaSelect_GateNodeCb end */
 
-s32 func_82206124(s32 arg0, void *arg1) { s32 value; s32 result; value = *(s32 *)((u8 *)arg1 + 0x20); result = 0; if (arg0 == 0) goto done; if (arg0 != 1) goto done; switch (D_8220EC38) { case 1: if (value == 0) result = 1; break; case 2: if (value == 1) result = 1; break; default: break; } if (result != 0) *(u16 *)((u8 *)arg1 + 2) |= 2; else *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; done: return 0; }
+/* UI callback for Battle Now! submenu pages 'slf0' (1P/2P, shown when sBattleNowMenuState == 1) and 'slf1' (COM difficulty, shown when == 2). */
+s32 AreaSelect_SubmenuPageNodeCb(s32 arg0, void *arg1) { s32 value; s32 result; value = *(s32 *)((u8 *)arg1 + 0x20); result = 0; if (arg0 == 0) goto done; if (arg0 != 1) goto done; switch (sBattleNowMenuState) { case 1: if (value == 0) result = 1; break; case 2: if (value == 1) result = 1; break; default: break; } if (result != 0) *(u16 *)((u8 *)arg1 + 2) |= 2; else *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD; done: return 0; }
 
-/* mkdraft:func_822061A8 begin */
+/* mkdraft:AreaSelect_PlayerModeTextNodeCb begin */
 u32 func_800060E8(void);
 
 
-s32 func_822061A8(s32 arg0, void *arg1) {
+/* UI callback for '1p1p' ('1P Battle') and '2p2p' ('2P Battle'). Colors selected text #FFFF00FF when its controller port is connected, or grays it out to #808080FF when unplugged. */
+s32 AreaSelect_PlayerModeTextNodeCb(s32 arg0, void *arg1) {
     u32 flags;
     // Entry index: indexes both color caches and selects a bit of `flags`.
     s32 index;
@@ -226,23 +234,23 @@ s32 func_822061A8(s32 arg0, void *arg1) {
     flags = func_800060E8();
     switch (arg0) {
     case 0:
-        ((unk_func_822061A8_color *)D_82210678)[index] = *(unk_func_822061A8_color *)((u8 *)arg1 + 0x28);
-        ((unk_func_822061A8_color *)D_82210680)[index] = *(unk_func_822061A8_color *)((u8 *)arg1 + 0x2C);
+        ((unk_func_822061A8_color *)sPlayerModeColorCache)[index] = *(unk_func_822061A8_color *)((u8 *)arg1 + 0x28);
+        ((unk_func_822061A8_color *)sPlayerModeColor2Cache)[index] = *(unk_func_822061A8_color *)((u8 *)arg1 + 0x2C);
         break;
     case 1:
-        if (D_8220EC38 == 1) {
+        if (sBattleNowMenuState == 1) {
             bit = ((flags & 0xFF & (1 << index)) != 0);
             if (bit != 0) {
-                // The selected entry (index at +2 of D_8220DA08->[0x20]) is yellow.
-                if (index == *(s16 *)((u8 *)D_8220DA08->unk_20 + 2)) {
+                // The selected entry (index at +2 of sSceneContext->[0x20]) is yellow.
+                if (index == *(s16 *)((u8 *)sSceneContext->unk_20 + 2)) {
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.r = 0xFF;
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.g = 0xFF;
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.b = 0;
                     ((unk_func_822061A8_color *)((u8 *)arg1 + 0x28))->rgba.a = 0xFF;
                     *(unk_func_822061A8_color *)((u8 *)arg1 + 0x2C) = *(unk_func_822061A8_color *)((u8 *)arg1 + 0x28);
                 } else {
-                    *(unk_func_822061A8_color *)((u8 *)arg1 + 0x28) = ((unk_func_822061A8_color *)D_82210678)[index];
-                    *(unk_func_822061A8_color *)((u8 *)arg1 + 0x2C) = ((unk_func_822061A8_color *)D_82210680)[index];
+                    *(unk_func_822061A8_color *)((u8 *)arg1 + 0x28) = ((unk_func_822061A8_color *)sPlayerModeColorCache)[index];
+                    *(unk_func_822061A8_color *)((u8 *)arg1 + 0x2C) = ((unk_func_822061A8_color *)sPlayerModeColor2Cache)[index];
                 }
             } else {
                 // Entries without a mask bit are gray.
@@ -264,9 +272,10 @@ s32 func_822061A8(s32 arg0, void *arg1) {
     }
     return 0;
 }
-/* mkdraft:func_822061A8 end */
+/* mkdraft:AreaSelect_PlayerModeTextNodeCb end */
 
-s32 func_82206304(s32 arg0, u8 *arg1) {
+/* UI callback for 'yowa' (Easy), 'futu' (Normal), and 'tuyo' (Hard) labels. Highlights the active COM difficulty in #FFFF00FF. */
+s32 AreaSelect_DifficultyTextNodeCb(s32 arg0, u8 *arg1) {
     s32 var_v0;
     s32 var_v1;
 
@@ -274,21 +283,21 @@ s32 func_82206304(s32 arg0, u8 *arg1) {
     var_v1 = 0;
     switch (arg0) {
     case 0:
-        ((unk_func_822061A8_color *)D_82210688)[var_v0] = *(unk_func_822061A8_color *)(arg1 + 40);
-        ((unk_func_822061A8_color *)D_82210698)[var_v0] = *(unk_func_822061A8_color *)(arg1 + 44);
+        ((unk_func_822061A8_color *)sDifficultyColorCache)[var_v0] = *(unk_func_822061A8_color *)(arg1 + 40);
+        ((unk_func_822061A8_color *)sDifficultyColor2Cache)[var_v0] = *(unk_func_822061A8_color *)(arg1 + 44);
         break;
     case 1:
-        if (D_8220EC38 == 2) {
+        if (sBattleNowMenuState == 2) {
             var_v1 = 1;
-            if (var_v0 == *(s16 *)((u8 *)D_8220DA08->unk_20 + 4)) {
+            if (var_v0 == *(s16 *)((u8 *)sSceneContext->unk_20 + 4)) {
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.r = 0xFF;
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.g = 0xFF;
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.b = 0;
                 ((unk_func_822061A8_color *)(arg1 + 40))->rgba.a = 0xFF;
                 *(unk_func_822061A8_color *)(arg1 + 44) = *(unk_func_822061A8_color *)(arg1 + 40);
             } else {
-                *(unk_func_822061A8_color *)(arg1 + 40) = ((unk_func_822061A8_color *)D_82210688)[var_v0];
-                *(unk_func_822061A8_color *)(arg1 + 44) = ((unk_func_822061A8_color *)D_82210698)[var_v0];
+                *(unk_func_822061A8_color *)(arg1 + 40) = ((unk_func_822061A8_color *)sDifficultyColorCache)[var_v0];
+                *(unk_func_822061A8_color *)(arg1 + 44) = ((unk_func_822061A8_color *)sDifficultyColor2Cache)[var_v0];
             }
         }
         if (var_v1 != 0) {
@@ -301,18 +310,19 @@ s32 func_82206304(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-/* mkdraft:func_82206400 begin */
+/* mkdraft:AreaSelect_PlayerModeIconNodeCb begin */
 u32 func_800060E8(void);
 
-s32 func_82206400(s32 arg0, void *arg1) {
+/* UI callback for the tiny animated Marill icon(s) beside 1P/2P ('1p_m', '2p0m', '2p1m'). Shown only for the active selection; pauses animation when that port's controller is disconnected. */
+s32 AreaSelect_PlayerModeIconNodeCb(s32 arg0, void *arg1) {
     u32 mask;
     s32 index = *(s32 *)((u8 *)arg1 + 0x20);
     s32 show = 0;
 
     mask = func_800060E8();
     if ((arg0 != 0) && (arg0 == 1)) {
-        if ((D_8220EC38 == 1) &&
-            (index == *(s16 *)((u8 *)((u8 *)D_8220DA08->unk_20) + 2))) {
+        if ((sBattleNowMenuState == 1) &&
+            (index == *(s16 *)((u8 *)((u8 *)sSceneContext->unk_20) + 2))) {
             show = 1;
             {
                 s32 bit = ((mask & 0xFF & (1 << index)) != 0);
@@ -333,12 +343,13 @@ s32 func_82206400(s32 arg0, void *arg1) {
     }
     return 0;
 }
-/* mkdraft:func_82206400 end */
+/* mkdraft:AreaSelect_PlayerModeIconNodeCb end */
 
 extern s32 func_80050640(u8 *);
 
 
-s32 func_822064DC(s32 arg0, void *arg1) {
+/* UI callback for 'ma_0'..'ma_2' (tiny animated Marill icons for Easy/Normal/Hard). Draws the selected icon centered and scaled by sDifficultyIconScales (0.7x, 0.8x, 1.0x). */
+s32 AreaSelect_DifficultyIconNodeCb(s32 arg0, void *arg1) {
     s32 show;
     s32 index;
     u16 *texture;
@@ -358,14 +369,14 @@ s32 func_822064DC(s32 arg0, void *arg1) {
         *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
         break;
     case 1:
-        if ((D_8220EC38 == 2) &&
-            (index == *(s16 *)((u8 *)((u8 *)D_8220DA08->unk_20) + 4))) {
+        if ((sBattleNowMenuState == 2) &&
+            (index == *(s16 *)((u8 *)((u8 *)sSceneContext->unk_20) + 4))) {
             show = 1;
         }
         if (show != 0) {
             texture = (u16 *)func_8004C990(*(u16 *)((u8 *)arg1 + 0x24),
                                            func_80050640(*(u8 **)((u8 *)arg1 + 0x34)));
-            scale = D_8220DBB8[index];
+            scale = sDifficultyIconScales[index];
             if ((texture != NULL) && (scale > 0.0f)) {
                 width = (f32)(u32)texture[0] * scale;
                 draw_width = (s32)(width + ((width > 0.0f) ? 0.5f : -0.5f));
@@ -388,9 +399,10 @@ s32 func_822064DC(s32 arg0, void *arg1) {
 }
 
 
-void func_822067C4(s32 arg0, void *arg1) {
+/* UI callback for the 'cart' Game Boy Color icon inside the Mobile Stadium button. Visible only when sMobileStadiumVisible (D_8220EB90) != 0. */
+void AreaSelect_MobileIconNodeCb(s32 arg0, void *arg1) {
     if ((arg0 != 0) && (arg0 == 1)) {
-        if (D_8220EB90 != 0) {
+        if (sMobileStadiumVisible != 0) {
             (*(u16 *)((u8 *)(arg1) + (2))) = (u16) ((*(u16 *)((u8 *)(arg1) + (2))) | 2);
             return;
         }
@@ -398,38 +410,40 @@ void func_822067C4(s32 arg0, void *arg1) {
     }
 }
 
-extern void func_82204494(s16 *);
-void func_82206804(s32 arg0) {
+extern void AreaSelect_UpdateMobileFlash(s16 *);
+/* UI callback for 'mo_l' Mobile Stadium unlock flash overlay. Dispatches mode 0 to ResetMobileFlashState and mode 1 to UpdateMobileFlash (forwarding node via $a1). */
+void AreaSelect_MobileFlashNodeCb(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0:
-        func_82204488(&D_822105E8);
+        AreaSelect_ResetMobileFlashState(&sMobileFlashStateAlias);
         return;
     case 1:
-        func_82204494(&D_822105E8);
+        AreaSelect_UpdateMobileFlash(&sMobileFlashStateAlias);
         return;
     }
 }
 
 // Clears the scene record, then stores arg0 and arg1/arg2. +0x10 stays zero when
 // both arg1 and arg2 are set.
-void func_82206854(s32 arg0, s32 arg1, s32 arg2) {
+/* Clears the 0x18-byte scene header, stores initial area index, Mobile Stadium visibility/flash flags (both 0 in US), and loads the suspended-battle save header via func_80054CC4. */
+void AreaSelect_InitSceneState(s32 arg0, s32 arg1, s32 arg2) {
     /* The 0x18-byte scene record at 0x8220EB80 that this function clears; the other
-     * functions reach its fields through D_8220EB82, D_8220EB88 and D_8220EB90.
+     * functions reach its fields through sSceneFlags, sPromptTextNode and sMobileStadiumVisible.
      * linker_scripts/us/datamig_bss.ld pins this object's .data there. */
-    static F17SceneHeader sSceneHeader = { 0 };
-    static s32 sSceneValue = 0;
-    static F17ScenePair sScenePair = { 0 };
+    static AreaSelectSceneHeader sSceneHeader = { 0 };
+    static s32 sSceneUnk0C = 0;
+    static AreaSelectMobileUnlockFlags sMobileUnlockFlags = { 0 };
 
     _bzero(&sSceneHeader, 0x18);
     sSceneHeader.flags = 0;
     sSceneHeader.unk_00 = arg0;
-    sSceneValue = arg1;
-    sScenePair.unk_00 = arg1;
-    sScenePair.unk_04 = arg2;
+    sSceneUnk0C = arg1;
+    sMobileUnlockFlags.unk_00 = arg1;
+    sMobileUnlockFlags.unk_04 = arg2;
     if ((arg1 != 0) && (arg2 != 0)) {
-        sScenePair.unk_00 = 0;
+        sMobileUnlockFlags.unk_00 = 0;
     }
-    func_80054CC4((u8 *)D_8220DA08->unk_20 + 8, NULL);
+    func_80054CC4((u8 *)sSceneContext->unk_20 + 8, NULL);
 }
 
 

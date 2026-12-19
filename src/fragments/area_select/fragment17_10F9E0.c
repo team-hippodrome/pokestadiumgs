@@ -11,26 +11,27 @@
 #include "8470.h"
 
 // This object's .data (0x8220D6F0-0x8220D770): four animation key lists, the
-// records that point at them, the record table used by func_822000F0, and the
-// slide state func_82200020 keeps between geo callbacks.
+// records that point at them, the record table used by AreaSelect_MaikoFaceAnimNodeCb, and the
+// slide state AreaSelect_MaikoSlideNodeCb keeps between geo callbacks.
 
-s16 D_8220D6F0[8] = { 0x3C, -1, 2, 1, 2, 2, 2, 1 };
-Fragment17AnimKeys D_8220D700 = { 1, 4, D_8220D6F0 };
-s16 D_8220D708[12] = { 0x28, -1, 1, 1, 1, 2, 2, 1, 2, 2, 2, 1 };
-Fragment17AnimKeys D_8220D720 = { 1, 6, D_8220D708 };
-s16 D_8220D728[8] = { 0x50, -1, 2, 1, 2, 2, 2, 1 };
-Fragment17AnimKeys D_8220D738 = { 1, 4, D_8220D728 };
-s16 D_8220D740[8] = { 0x78, -1, 1, 1, 1, 2, 1, 1 };
-Fragment17AnimKeys D_8220D750 = { 1, 4, D_8220D740 };
-s32 D_8220D758[4] = { (s32)&D_8220D700, (s32)&D_8220D720, (s32)&D_8220D738, (s32)&D_8220D750 };
-static s16 D_8220D768 = 0;
-static s16 D_8220D76C = 0;
-
-
-/* mkdraft:func_82200020 begin */
+s16 sMaikoBlinkKeys0[8] = { 0x3C, -1, 2, 1, 2, 2, 2, 1 };
+AreaSelectAnimKeys sMaikoBlinkAnim0 = { 1, 4, sMaikoBlinkKeys0 };
+s16 sMaikoBlinkKeys1[12] = { 0x28, -1, 1, 1, 1, 2, 2, 1, 2, 2, 2, 1 };
+AreaSelectAnimKeys sMaikoBlinkAnim1 = { 1, 6, sMaikoBlinkKeys1 };
+s16 sMaikoBlinkKeys2[8] = { 0x50, -1, 2, 1, 2, 2, 2, 1 };
+AreaSelectAnimKeys sMaikoBlinkAnim2 = { 1, 4, sMaikoBlinkKeys2 };
+s16 sMaikoBlinkKeys3[8] = { 0x78, -1, 1, 1, 1, 2, 1, 1 };
+AreaSelectAnimKeys sMaikoBlinkAnim3 = { 1, 4, sMaikoBlinkKeys3 };
+s32 sMaikoBlinkAnimTable[4] = { (s32)&sMaikoBlinkAnim0, (s32)&sMaikoBlinkAnim1, (s32)&sMaikoBlinkAnim2, (s32)&sMaikoBlinkAnim3 };
+static s16 sMaikoSlideOffsetX = 0;
+static s16 sMaikoBaseX = 0;
 
 
-s32 func_82200020(s32 arg0, void *arg1) {
+/* mkdraft:AreaSelect_MaikoSlideNodeCb begin */
+
+
+/* UI callback for the Kimono Girl hostess node ('maik'). Mode 0 saves base X; mode 1 slides her right by 64 px/frame up to 640 px and hides her once off-screen when sAreaSelectMaikoSlideOut != 0. */
+s32 AreaSelect_MaikoSlideNodeCb(s32 arg0, void *arg1) {
     s16 pos;
     s16 lim;
 
@@ -39,12 +40,12 @@ s32 func_82200020(s32 arg0, void *arg1) {
         break;
     case 0:
         *(s8 *)((u8 *)arg1 + 0x28) = 0x21;
-        // FAKE: &D_8220D758 + 0x14 and &D_8220D750 + 0x18 resolve to this TU's statics
-        // D_8220D76C (0x8220D76C) and D_8220D768 (0x8220D768); they are spelled as an
+        // FAKE: &sMaikoBlinkAnimTable + 0x14 and &sMaikoBlinkAnim3 + 0x18 resolve to this TU's statics
+        // sMaikoBaseX (0x8220D76C) and sMaikoSlideOffsetX (0x8220D768); they are spelled as an
         // offset from a preceding extern object on purpose. Naming the statics directly
         // keeps one address base live in a register across case 1 and rematerializes the
         // seven global accesses differently: plain diff 1310.
-        *(s16 *)((u8 *)&D_8220D758 + 0x14) = *(s16 *)((u8 *)arg1 + 8);
+        *(s16 *)((u8 *)&sMaikoBlinkAnimTable + 0x14) = *(s16 *)((u8 *)arg1 + 8);
         // FAKE: as1 fills the case-0 branch delay slot with the statement whose .loc line
         // is later. The target ends case 0 with or v0,zero,zero / jr ra / sh zero, so this
         // store's line has to sort after the shared return's. In source order it sits
@@ -52,15 +53,15 @@ s32 func_82200020(s32 arg0, void *arg1) {
         // resumes the file's numbering at the break, still below 100. Without both
         // directives: plain diff 265.
 #line 100
-        *(s16 *)((u8 *)&D_8220D750 + 0x18) = 0;
+        *(s16 *)((u8 *)&sMaikoBlinkAnim3 + 0x18) = 0;
 #line 38
         break;
     case 1:
-        if (D_8220E2F6 != 0) {
-            pos = *(s16 *)((u8 *)&D_8220D708 + 0x60);
+        if (sMaikoSlideOutFlag != 0) {
+            pos = *(s16 *)((u8 *)&sMaikoBlinkKeys1 + 0x60);
             if (pos < 0x280) {
                 pos += 0x40;
-                *(s16 *)((u8 *)&D_8220D720 + 0x48) = pos;
+                *(s16 *)((u8 *)&sMaikoBlinkAnim1 + 0x48) = pos;
                 // FAKE: reading the clamp bound from a local keeps uopt from propagating
                 // 0x280 into the store below, so the constant gets its own register
                 // (addiu v0,zero,0x280, the register pos already holds) instead of v1.
@@ -70,27 +71,28 @@ s32 func_82200020(s32 arg0, void *arg1) {
                 if (pos > lim) {
                     pos = lim;
                     lim = 0;
-                    *(s16 *)((u8 *)&D_8220D728 + 0x40) = pos;
+                    *(s16 *)((u8 *)&sMaikoBlinkKeys2 + 0x40) = pos;
                 }
             }
         }
-        pos = *(s16 *)((u8 *)&D_8220D738 + 0x30);
+        pos = *(s16 *)((u8 *)&sMaikoBlinkAnim2 + 0x30);
         if (pos >= 0x280) {
             *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
         } else {
             *(u16 *)((u8 *)arg1 + 2) |= 2;
         }
-        *(s16 *)((u8 *)arg1 + 8) = pos + D_8220D76C;
-        *(s16 *)((u8 *)&D_8220D700 + 0x68) = pos;
+        *(s16 *)((u8 *)arg1 + 8) = pos + sMaikoBaseX;
+        *(s16 *)((u8 *)&sMaikoBlinkAnim0 + 0x68) = pos;
         break;
     }
     return 0;
 }
-/* mkdraft:func_82200020 end */
+/* mkdraft:AreaSelect_MaikoSlideNodeCb end */
 
-/* mkdraft:func_822000F0 begin */
+/* mkdraft:AreaSelect_MaikoFaceAnimNodeCb begin */
 
-s32 func_822000F0(s32 arg0, void *arg1) {
+/* UI callback for Maiko's blinking eyes ('EYES', userData 0) and eyebrows ('MAYU', userData 1, hidden on init). When the current keyframe list ends, picks one of 4 random blink timings via guRandom() & 3. */
+s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
     s32 index = *(s32 *)((u8 *)arg1 + 0x20);
 
     switch (arg0) {
@@ -103,29 +105,30 @@ s32 func_822000F0(s32 arg0, void *arg1) {
     case 1:
         if (func_800506A4(arg1) != 0) {
             s32 idx = guRandom() & 3;
-            func_80050578(arg1, D_8220D758[idx]);
+            func_80050578(arg1, sMaikoBlinkAnimTable[idx]);
         }
         break;
     }
     return 0;
 }
-/* mkdraft:func_822000F0 end */
+/* mkdraft:AreaSelect_MaikoFaceAnimNodeCb end */
 
-/* mkdraft:func_82200184 begin */
+/* mkdraft:AreaSelect_InitContext begin */
 extern void _bzero(void *, s32);
 extern s32 func_8004DC6C(s32 arg0);
 extern void func_8004DCFC(u8 *cursor, s32 *flags);
 extern void func_8004E308(void *arg0, void *arg1, void *arg2);
 
-// Slide state kept between this fragment's geo callbacks; func_822003EC passes
-// the address of D_8220E2D0 to func_82200184. Fields 0x8-0x18 hold the cursors
+// Slide state kept between this fragment's geo callbacks; AreaSelect_Main passes
+// the address of sAreaSelectContext to AreaSelect_InitContext. Fields 0x8-0x18 hold the cursors
 // that func_8004DCFC scans for the condition flags combined at 0x8220025C.
 
-// arg0 is typed s32 * by the file's prototype, which func_822003EC calls with
-// &D_8220E2D0; the casts below reach the state fields through that prototype.
+// arg0 is typed s32 * by the file's prototype, which AreaSelect_Main calls with
+// &sAreaSelectContext; the casts below reach the state fields through that prototype.
 
 
-void func_82200184(s32 *arg0, s32 arg1) {
+/* Clears the 0x28-byte fragment context (sAreaSelectContext), loads backdrop 6 and 5 UI layout files (0xD, 0x14, 0x1A, 0xAA, 0xBD), scans their condition flags, builds the persistent Maiko UI tree, and attaches 'maik'/'EYES'/'MAYU' callbacks. */
+void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
     s32 scan_flags_0;
     s32 scan_flags_1;
     s32 scan_flags_2;
@@ -134,63 +137,64 @@ void func_82200184(s32 *arg0, s32 arg1) {
     void *pool_state;
     void *node;
 
-    _bzero(((Fragment17SlideState *)arg0), 0x28);
-    ((Fragment17SlideState *)arg0)->unk_00 = -1;
-    ((Fragment17SlideState *)arg0)->unk_04 = func_8004D690(6);
-    ((Fragment17SlideState *)arg0)->unk_08 = (u8 *)func_8004DC6C(0xD);
-    ((Fragment17SlideState *)arg0)->unk_0C = (u8 *)func_8004DC6C(0x14);
-    ((Fragment17SlideState *)arg0)->unk_10 = (u8 *)func_8004DC6C(0x1A);
-    ((Fragment17SlideState *)arg0)->unk_14 = (u8 *)func_8004DC6C(0xAA);
-    ((Fragment17SlideState *)arg0)->unk_18 = (u8 *)func_8004DC6C(0xBD);
-    if (((Fragment17SlideState *)arg0)->unk_08 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_08, &scan_flags_0);
+    _bzero(((AreaSelectContext *)arg0), 0x28);
+    ((AreaSelectContext *)arg0)->selectedArea = -1;
+    ((AreaSelectContext *)arg0)->backdrop = func_8004D690(6);
+    ((AreaSelectContext *)arg0)->maikoLayout = (u8 *)func_8004DC6C(0xD);
+    ((AreaSelectContext *)arg0)->gbCheckLayout = (u8 *)func_8004DC6C(0x14);
+    ((AreaSelectContext *)arg0)->mainUiLayout = (u8 *)func_8004DC6C(0x1A);
+    ((AreaSelectContext *)arg0)->messageUiLayout = (u8 *)func_8004DC6C(0xAA);
+    ((AreaSelectContext *)arg0)->subMenuUiLayout = (u8 *)func_8004DC6C(0xBD);
+    if (((AreaSelectContext *)arg0)->maikoLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->maikoLayout, &scan_flags_0);
     }
-    if (((Fragment17SlideState *)arg0)->unk_0C != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_0C, &scan_flags_1);
+    if (((AreaSelectContext *)arg0)->gbCheckLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->gbCheckLayout, &scan_flags_1);
     }
-    if (((Fragment17SlideState *)arg0)->unk_10 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_10, &scan_flags_2);
+    if (((AreaSelectContext *)arg0)->mainUiLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->mainUiLayout, &scan_flags_2);
     }
-    if (((Fragment17SlideState *)arg0)->unk_14 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_14, &scan_flags_3);
+    if (((AreaSelectContext *)arg0)->messageUiLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->messageUiLayout, &scan_flags_3);
     }
-    if (((Fragment17SlideState *)arg0)->unk_18 != NULL) {
-        func_8004DCFC(((Fragment17SlideState *)arg0)->unk_18, &scan_flags_4);
+    if (((AreaSelectContext *)arg0)->subMenuUiLayout != NULL) {
+        func_8004DCFC(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
     }
     func_8004C8C0(0xE);
     func_80047588(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
     pool_state = MainPool_AllocState(main_pool_get_available(), 0);
-    ((Fragment17SlideState *)arg0)->unk_1C =
-        (void *)func_8004EB58((s32)pool_state, (s32)((Fragment17SlideState *)arg0)->unk_08);
+    ((AreaSelectContext *)arg0)->maikoUiTree =
+        (void *)func_8004EB58((s32)pool_state, (s32)((AreaSelectContext *)arg0)->maikoLayout);
     MainPool_FinalizeAllocation(pool_state);
-    func_8004E308(func_8005049C(((Fragment17SlideState *)arg0)->unk_1C, 0x6D61696B), &func_82200020, NULL);
-    node = func_8005049C(((Fragment17SlideState *)arg0)->unk_1C, 0x45594553);
-    func_8004E308(node, func_822000F0, NULL);
-    func_8005053C(node, &D_8220E2F8);
-    func_80050578(node, D_8220D758[0]);
-    func_8004E308(func_8005049C(((Fragment17SlideState *)arg0)->unk_1C, 0x4D415955), func_822000F0,
+    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
+    node = func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x45594553);
+    func_8004E308(node, AreaSelect_MaikoFaceAnimNodeCb, NULL);
+    func_8005053C(node, &sMaikoEyeAnimCursor);
+    func_80050578(node, sMaikoBlinkAnimTable[0]);
+    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
                   (void *)1);
-    ((Fragment17SlideState *)arg0)->unk_20 = (void *)arg1;
+    ((AreaSelectContext *)arg0)->outputCtx = (void *)arg1;
     _bzero((void *)arg1, 0x28);
-    ((Fragment17SlideState *)arg0)->unk_24 = 0;
+    ((AreaSelectContext *)arg0)->resumeSuspendFlag = 0;
 }
-/* mkdraft:func_82200184 end */
+/* mkdraft:AreaSelect_InitContext end */
 
-/* mkdraft:func_82200374 begin */
+/* mkdraft:AreaSelect_GetExitCode begin */
 
 // Selects one of eight codes from the slide state's selector word (offset 0x0)
 // and, for selector 1, the flag at offset 0x24.
 
 
-s32 func_82200374(void) {
+/* Maps sAreaSelectContext.selectedArea (0..5) and resumeSuspendFlag (+0x24) to the return code read by Game_State02_Run: 0->1 (Battle Now), 1->2 (White City) or 7 (resume suspend), 2->3 (Event Battle), 3->4 (Mystery Gift), 4->5 (Options), 5->6 (Mobile Stadium), else 0 (Title). */
+s32 AreaSelect_GetExitCode(void) {
     s32 result = 0;
 
-    switch (D_8220E2D0) {
+    switch (sAreaSelectContext) {
     case 0:
         result = 1;
         break;
     case 1:
-        if (*(s16 *)((u8 *)&D_8220E2D0 + 0x24) != 0) {
+        if (*(s16 *)((u8 *)&sAreaSelectContext + 0x24) != 0) {
             result = 7;
         } else {
             result = 2;
@@ -211,7 +215,7 @@ s32 func_82200374(void) {
     }
     return result;
 }
-/* mkdraft:func_82200374 end */
+/* mkdraft:AreaSelect_GetExitCode end */
 
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_80055948(s32);
@@ -219,10 +223,11 @@ extern void func_80054E48(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void func_80047610(void);
 extern void func_8004C398(void);
-extern void func_822033BC(s32 *);
-extern void func_8220792C(s32 *, s32);
+extern void AreaSelect_InitGbCheckScreen(s32 *);
+extern void AreaSelect_InitScene(s32 *, s32);
 
-void func_822003EC(u32 arg0, s32 arg1) {
+/* Fragment 17 entry point ('GBCH' pool). Runs phase 0 (Game Pak Check) when entered with arg0 == 0 from the title screen, then phase 1 (Mode Select) with the mapped initial cursor index, before freeing resources and returning AreaSelect_GetExitCode(). */
+void AreaSelect_Main(u32 arg0, s32 arg1) {
     s32 phase;
     s32 mode;
     s32 configuration;
@@ -270,25 +275,25 @@ void func_822003EC(u32 arg0, s32 arg1) {
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
     func_8004C09C(263);
     func_80055948(3);
-    func_82200184(&D_8220E2D0, arg1);
+    AreaSelect_InitContext(&sAreaSelectContext, arg1);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_80008514(configuration);
     while (phase >= 0) {
         main_pool_push_state(0x6D707263); // "mprc"
         switch (phase) {
             case 0:
-                func_822033BC(&D_8220E2D0);
-                func_8220402C();
-                if (D_8220E2D0 >= 0) {
+                AreaSelect_InitGbCheckScreen(&sAreaSelectContext);
+                AreaSelect_RunGbCheckLoop();
+                if (sAreaSelectContext >= 0) {
                     phase = 1;
                 } else {
                     phase = -1;
                 }
                 break;
             case 1:
-                func_8220792C(&D_8220E2D0, mode);
+                AreaSelect_InitScene(&sAreaSelectContext, mode);
                 phase = -1;
-                func_82208DCC();
+                AreaSelect_RunMainLoop();
                 break;
         }
         main_pool_pop_state(0x6D707263); // "mprc"
@@ -299,5 +304,5 @@ void func_822003EC(u32 arg0, s32 arg1) {
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x47424348); // "GBCH"
-    func_82200374();
+    AreaSelect_GetExitCode();
 }
