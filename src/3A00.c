@@ -1,28 +1,33 @@
 #include "global.h"
 #include "3A00.h"
 
+extern s32 main_pool_alloc(s32 size, s32 side);
+extern void* main_pool_realloc(void* addr, s32 size);
 
-s32 main_pool_alloc(s32, s32);
-s32 mem_pool_init(s32, s32);
-s32 mem_pool_try_init(s32 arg0, s32 arg1) {
+/* Allocates a 4-byte-aligned block of size bytes from main_pool on the given side
+ * (0 = left, 1 = right) and initializes it as a free-list MemoryPool via mem_pool_init.
+ * //!bug: returns uninitialized result if main_pool_alloc returns 0. */
+s32 mem_pool_try_init(s32 size, s32 side) {
     s32 block;
     s32 result;
 
-    arg0 = (arg0 + 3) & ~3;
-    block = main_pool_alloc(arg0, arg1);
+    size = (size + 3) & ~3;
+    block = main_pool_alloc(size, side);
     if (block != 0) {
-        result = mem_pool_init(block, arg0);
+        result = mem_pool_init(block, size);
     }
     return result;
 }
 
-s32 mem_pool_init(s32 arg0, s32 arg1) {
-    MemPoolInit3A00 *pool;
+/* Initializes raw buffer pool_addr of total_size bytes as a mutex-protected MemoryPool
+ * with one initial free block spanning (total_size & ~3) - 0x28 bytes starting at +0x28. */
+s32 mem_pool_init(s32 pool_addr, s32 total_size) {
+    MemoryPoolInit* pool;
     s32 size;
-    OSMesgQueue *queue;
+    OSMesgQueue* queue;
 
-    pool = (MemPoolInit3A00 *)arg0;
-    size = (arg1 & ~3) - 0x28;
+    pool = (MemoryPoolInit*)pool_addr;
+    size = (total_size & ~3) - 0x28;
     pool->available = size;
     pool->firstBlock = &pool->initialBlock;
     pool->freeList = &pool->initialBlock;
@@ -30,98 +35,107 @@ s32 mem_pool_init(s32 arg0, s32 arg1) {
     pool->initialBlock.size = size;
     queue = &pool->queue;
     osCreateMesgQueue(queue, pool->msgs, 1);
-    osSendMesg(queue, NULL, 0);
+    osSendMesg(queue, NULL, OS_MESG_NOBLOCK);
     return (s32)pool;
 }
 
-void *mem_pool_alloc(MemPool3A00 *node, s32 size) {
-    MemPoolBlock3A00 *freeBlock;
-    void *addr;
+/* Allocates size bytes (4-byte aligned, plus an 8-byte MemoryBlock header) from pool
+ * using first-fit search over pool->freeList, splitting the block when more than one
+ * header's worth of slack remains. Returns NULL if no free block fits. */
+void* mem_pool_alloc(MemoryPool* pool, s32 size) {
+    MemoryBlock* free_block;
+    void* addr;
 
-    osRecvMesg(&node->queue, 0, 1);
+    osRecvMesg(&pool->queue, NULL, OS_MESG_BLOCK);
 
     addr = NULL;
-    size = ((size + 3) & ~3) + sizeof(MemPoolBlock3A00);
-    freeBlock = &node->freeList;
+    size = ((size + 3) & ~3) + sizeof(MemoryBlock);
+    free_block = &pool->freeList;
 
-    while (freeBlock->next != NULL) {
-        if (freeBlock->next->size >= size) {
-            addr = (u8 *)freeBlock->next + sizeof(MemPoolBlock3A00);
-            if (freeBlock->next->size - size <= sizeof(MemPoolBlock3A00)) {
-                freeBlock->next = freeBlock->next->next;
+    while (free_block->next != NULL) {
+        if (free_block->next->size >= size) {
+            addr = (u8*)free_block->next + sizeof(MemoryBlock);
+            if (free_block->next->size - size <= sizeof(MemoryBlock)) {
+                free_block->next = free_block->next->next;
             } else {
-                MemPoolBlock3A00 *newBlock = (MemPoolBlock3A00 *)((u8 *)freeBlock->next + size);
-                newBlock->size = freeBlock->next->size - size;
-                newBlock->next = freeBlock->next->next;
-                freeBlock->next->size = size;
-                freeBlock->next = newBlock;
+                MemoryBlock* new_block = (MemoryBlock*)((u8*)free_block->next + size);
+
+                new_block->size = free_block->next->size - size;
+                new_block->next = free_block->next->next;
+                free_block->next->size = size;
+                free_block->next = new_block;
             }
             break;
         }
-        freeBlock = freeBlock->next;
+        free_block = free_block->next;
     }
-    osSendMesg(&node->queue, 0, 0);
+    osSendMesg(&pool->queue, NULL, OS_MESG_NOBLOCK);
     return addr;
 }
 
-void mem_pool_free(S1_MemoryPool* pool, void* addr) {
-    struct S1_MemoryBlock* block;
-    struct S1_MemoryBlock* freeList;
+/* Returns a block previously obtained from mem_pool_alloc back into pool's address-sorted
+ * free list, coalescing with adjacent predecessor and successor free blocks. */
+void mem_pool_free(MemoryPool* pool, void* addr) {
+    MemoryBlock* block;
+    MemoryBlock* free_list;
 
     if (addr != NULL) {
-        osRecvMesg(&pool->queue, NULL, 1);
-        block = (struct S1_MemoryBlock*)((u8*)addr - sizeof(struct S1_MemoryBlock));
-        freeList = pool->freeList.next;
+        osRecvMesg(&pool->queue, NULL, OS_MESG_BLOCK);
+        block = (MemoryBlock*)((u8*)addr - sizeof(MemoryBlock));
+        free_list = pool->freeList.next;
         if (pool->freeList.next == NULL) {
             pool->freeList.next = block;
             block->next = NULL;
         } else if (block < pool->freeList.next) {
             if ((u32)pool->freeList.next == ((u32)block + (u32)block->size)) {
-                block->size += ((u32)freeList->size);
-                block->next = freeList->next;
+                block->size += (u32)free_list->size;
+                block->next = free_list->next;
                 pool->freeList.next = block;
             } else {
                 block->next = pool->freeList.next;
                 pool->freeList.next = block;
             }
         } else {
-            while (freeList->next != NULL) {
-                if (freeList < block && block < freeList->next) {
+            while (free_list->next != NULL) {
+                if (free_list < block && block < free_list->next) {
                     break;
                 }
-                freeList = freeList->next;
+                free_list = free_list->next;
             }
-            if (((u32)freeList + (u32)freeList->size) == (u32)block) {
-                freeList->size += block->size;
-                block = freeList;
+            if (((u32)free_list + (u32)free_list->size) == (u32)block) {
+                free_list->size += block->size;
+                block = free_list;
             } else {
-                block->next = freeList->next;
-                freeList->next = block;
+                block->next = free_list->next;
+                free_list->next = block;
             }
             if (block->next != NULL && (u32)block->next == ((u32)block + (u32)block->size)) {
                 block->size = (u32)block->size + (u32)block->next->size;
                 block->next = block->next->next;
             }
         }
-        osSendMesg(&pool->queue, NULL, 0);
+        osSendMesg(&pool->queue, NULL, OS_MESG_NOBLOCK);
     }
 }
 
-u8 *MainPool_InitState(u8 *, s32);
-// Bump states: freeSpace is the room, used the bytes handed out, base the data start and bump the next free byte
-u8 *MainPool_AllocState(s32 arg0, s32 arg1) {
+/* Allocates a 4-byte-aligned buffer of size bytes from main_pool on the given side
+ * and initializes its leading 0x10 bytes as a bump-allocator MainPoolState.
+ * In MainPoolState: freeSpace = capacity, listHeadL = used bytes, listHeadR = data base,
+ * prev = current bump pointer. Returns NULL if main_pool_alloc fails. */
+u8* MainPool_AllocState(s32 size, s32 side) {
     s32 block;
-    u8 *result = NULL;
+    u8* result = NULL;
 
-    arg0 = (arg0 + 3) & ~3;
-    block = main_pool_alloc(arg0, arg1);
+    size = (size + 3) & ~3;
+    block = main_pool_alloc(size, side);
     if (block != 0) {
-        result = MainPool_InitState((u8 *)block, arg0);
+        result = MainPool_InitState((u8*)block, size);
     }
     return result;
 }
 
-#define ALIGN16(val) (((val) + 0xFu) & ~0xFu)
+/* Shrinks a bump-allocator block in main_pool down to its 16-byte-aligned used size
+ * (header 0x10 + used bytes) via main_pool_realloc and updates its capacity field. */
 void MainPool_FinalizeAllocation(struct S1_MemoryBlock* block) {
     s32 size = ALIGN16(block->size + 0x10);
 
@@ -129,48 +143,61 @@ void MainPool_FinalizeAllocation(struct S1_MemoryBlock* block) {
     block->next = (void*)(size - 0x10);
 }
 
-u8 *MainPool_InitState(u8 *arg0, s32 arg1) {
-    MainPoolState *state = (MainPoolState *)arg0;
-    s32 value = (arg1 & ~3) - 0x10;
-    u8 *ptr = arg0 + 0x10;
+/* Initializes the leading 0x10 bytes of buf (total_size bytes) as an empty MainPoolState
+ * bump allocator whose usable region starts at buf + 0x10. */
+u8* MainPool_InitState(u8* buf, s32 total_size) {
+    MainPoolState* state = (MainPoolState*)buf;
+    s32 capacity = (total_size & ~3) - 0x10;
+    u8* data_start = buf + 0x10;
+
     state->listHeadL = 0;
-    state->freeSpace = value;
-    state->listHeadR = (s32)ptr;
-    state->prev = (s32)ptr;
-    return arg0;
+    state->freeSpace = capacity;
+    state->listHeadR = (s32)data_start;
+    state->prev = (s32)data_start;
+    return buf;
 }
 
-s32 MainPool_AllocAligned(MainPoolState *state, s32 arg1, s32 arg2) {
-    s32 temp_a2;
-    s32 temp_a3;
-    s32 var_v0;
+/* Carves size bytes aligned up to a power-of-two alignment (when alignment > 0) from
+ * bump allocator state. Returns the aligned address, or 0 if size <= 0 or capacity is exceeded. */
+s32 MainPool_AllocAligned(MainPoolState* state, s32 size, s32 alignment) {
+    s32 total_size;
+    s32 new_used;
+    s32 aligned_addr;
     s32 ret = 0;
-    if (arg2 > 0) var_v0 = ((state->prev + arg2) - 1) & ~(arg2 - 1);
-    else var_v0 = state->prev;
-    temp_a2 = (var_v0 - state->prev) + arg1;
-    if (temp_a2 > 0) {
-        temp_a3 = state->listHeadL + temp_a2;
-        if (state->freeSpace >= temp_a3) {
-            ret = var_v0;
-            state->prev += temp_a2;
-            state->listHeadL = temp_a3;
+
+    if (alignment > 0) {
+        aligned_addr = ((state->prev + alignment) - 1) & ~(alignment - 1);
+    } else {
+        aligned_addr = state->prev;
+    }
+    total_size = (aligned_addr - state->prev) + size;
+    if (total_size > 0) {
+        new_used = state->listHeadL + total_size;
+        if (state->freeSpace >= new_used) {
+            ret = aligned_addr;
+            state->prev += total_size;
+            state->listHeadL = new_used;
         }
     }
     return ret;
 }
 
-void MainPool_ResetStateToOffset(u8 *arg0, s32 arg1) {
-    MainPoolState *state = (MainPoolState *)arg0;
-    if (state->freeSpace >= arg1) {
-        state->listHeadL = arg1;
-        state->prev = state->listHeadR + arg1;
+/* Rewinds bump allocator buf to byte offset from its data base when offset <= capacity. */
+void MainPool_ResetStateToOffset(u8* buf, s32 offset) {
+    MainPoolState* state = (MainPoolState*)buf;
+
+    if (state->freeSpace >= offset) {
+        state->listHeadL = offset;
+        state->prev = state->listHeadR + offset;
     }
 }
 
-void MainPool_ResetState(u8 *arg0) {
-    MainPoolState *state = (MainPoolState *)arg0;
-    u8 *ptr = arg0 + 0x10;
+/* Resets bump allocator buf back to empty, placing its data base and cursor at buf + 0x10. */
+void MainPool_ResetState(u8* buf) {
+    MainPoolState* state = (MainPoolState*)buf;
+    u8* data_start = buf + 0x10;
+
     state->listHeadL = 0;
-    state->listHeadR = (s32)ptr;
-    state->prev = (s32)ptr;
+    state->listHeadR = (s32)data_start;
+    state->prev = (s32)data_start;
 }
