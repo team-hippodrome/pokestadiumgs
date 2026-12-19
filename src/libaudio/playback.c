@@ -1,12 +1,12 @@
 #include "global.h"
-#include "1A360.h"
-#include "1C2D0.h"
-#include "audio_context.h"
+#include "libaudio/playback.h"
+#include "libaudio/effects.h"
+#include "libaudio/audio_context.h"
 
 
 // Same code as Majora's Mask AudioPlayback_InitSampleState, but Stadium 2 takes the note and its attributes (there
 // is no separate sample state list here), has no comb filter and always takes the given gain.
-void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
+void AudioPlayback_InitSampleState(u8 *note, void *arg1) {
     typedef struct {
         u8 high:2;
         u8 effect_mode:2;
@@ -70,7 +70,7 @@ void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
     s32 headset;
     headset = note[0x35];
 
-    AudioNote_SetResamplingRate(note, info->frequency);
+    AudioPlayback_NoteSetResamplingRate(note, info->frequency);
     velocity = info->velocity;
     pan = info->pan;
     reverb = info->reverb;
@@ -161,7 +161,7 @@ void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1) {
 }
 
 // Same code as Majora's Mask AudioPlayback_SetFreqScale.
-void AudioNote_SetResamplingRate(u8 *note, f32 rate) {
+void AudioPlayback_NoteSetResamplingRate(u8 *note, f32 rate) {
     typedef struct { u8 header; u8 high:6; u8 two_parts:1; u8 low:1; } RateSubFlags;
     f32 result;
     RateSubFlags *sub;
@@ -179,14 +179,14 @@ void AudioNote_SetResamplingRate(u8 *note, f32 rate) {
 }
 extern Copy32_1A360 D_8008F1E4;
 // Same code as Majora's Mask AudioPlayback_NoteInit.
-void func_80019CC0(void *arg0) {
+void AudioPlayback_NoteInit(void *arg0) {
     unk_func_80019DE4_layer *obj = ((unk_func_80019DE4_note *)arg0)->unk_44;
     if (obj->unk_28 == 0) {
-        func_8001BE1C(&((unk_func_80019DE4_note *)arg0)->unk_60,
+        AudioEffects_InitAdsr(&((unk_func_80019DE4_note *)arg0)->unk_60,
             obj->unk_60->unk_8C,
             (s32)&((unk_func_80019DE4_note *)arg0)->unk_36);
     } else {
-        func_8001BE1C(&((unk_func_80019DE4_note *)arg0)->unk_60,
+        AudioEffects_InitAdsr(&((unk_func_80019DE4_note *)arg0)->unk_60,
             obj->unk_2C,
             (s32)&((unk_func_80019DE4_note *)arg0)->unk_36);
     }
@@ -197,7 +197,7 @@ void func_80019CC0(void *arg0) {
 }
 
 // Same code as Majora's Mask AudioPlayback_NoteDisable.
-void func_80019D80(u8 *arg0) {
+void AudioPlayback_NoteDisable(u8 *arg0) {
     if (((u32)(((unk_func_80019DE4_note *)arg0)->unk_D0.word0 << 1) >> 31) == 1) {
         ((unk_func_80019DE4_note *)arg0)->unk_D0.s.unk_00 &= 0xFFBF;
     }
@@ -221,22 +221,22 @@ void func_80019D80(u8 *arg0) {
 
 // Stereo flags byte copied as a unit from a layer, channel or note attributes.
 
-// Parameters AudioNote_UpdateSynthesisParameters reads; Majora's Mask NoteSubAttributes
+// Parameters AudioPlayback_InitSampleState reads; Majora's Mask NoteSubAttributes
 // without the comb filter fields.
 
 // Pointer to the 0x100-byte note array, stored at D_8011BE90 + 0x3468.
 
 // Close to Majora's Mask AudioPlayback_ProcessNotes (src/audio/lib/playback.c). GS has no
-// separate sample state list: AudioNote_UpdateSynthesisParameters takes the note and the
+// separate sample state list: AudioPlayback_InitSampleState takes the note and the
 // attributes. GS also drops the comb filter attributes and always takes the channel's gain.
 // The note count is the u32 at D_8011BE90 + 0x2C28. The playback state is at note + 0x30
 // (priority 0x0, status 0x4, parentLayer 0x14, wantedParentLayer 0x18, attributes 0x1C,
 // ADSR state 0x30).
-extern void func_8001C794(u8 *);
-extern void func_8001CB1C(void *, void *);
+extern void AudioScript_SequenceChannelDisable(u8 *);
+extern void AudioList_PushBack(void *, void *);
 // Close to Majora's Mask AudioPlayback_ProcessNotes. Stadium 2 has no separate sample state list
-// (AudioNote_UpdateSynthesisParameters takes the note), no comb filter, and always takes the channel's gain.
-void func_80019DE4(void) {
+// (AudioPlayback_InitSampleState takes the note), no comb filter, and always takes the channel's gain.
+void AudioPlayback_ProcessNotes(void) {
     s32 pad;
     s32 playbackStatus;
     unk_func_80019DE4_attrs *attrs;
@@ -267,7 +267,7 @@ void func_80019DE4(void) {
                 // do nothing
             } else if (1) { // FAKE: diff score 98 without this wrapper.
                 if (playbackState->unk_14->unk_60->unk_50 == NULL) {
-                    func_8001C794((u8 *)playbackState->unk_14->unk_60);
+                    AudioScript_SequenceChannelDisable((u8 *)playbackState->unk_14->unk_60);
                     playbackState->unk_00 = 1;
                     playbackState->unk_04 = 1;
                     continue;
@@ -279,9 +279,9 @@ void func_80019DE4(void) {
                 }
             }
 
-            func_8001A9B4(playbackState->unk_14);
-            func_8001ADB4(note);
-            func_8001AD74((s32 *)&note->unk_00.unk_0C->unk_10, (s32 *)note);
+            AudioPlayback_SeqLayerNoteRelease(playbackState->unk_14);
+            AudioList_Remove(note);
+            AudioList_PushFront((s32 *)&note->unk_00.unk_0C->unk_10, (s32 *)note);
             playbackState->unk_00 = 1;
             playbackState->unk_04 = 2;
         } else if ((playbackState->unk_04 == 0) && (playbackState->unk_00 >= 1)) {
@@ -295,18 +295,18 @@ void func_80019DE4(void) {
             if ((playbackState->unk_04 >= 1) || noteSampleState->finished) {
                 if (((playbackState->unk_30.asByte & 0xF) == 0) || noteSampleState->finished) {
                     if (playbackState->unk_18 != (unk_func_80019DE4_layer *)-1) {
-                        func_80019D80((u8 *)note);
+                        AudioPlayback_NoteDisable((u8 *)note);
                         if (playbackState->unk_18->unk_60 != NULL) {
-                            func_8001AE60((u8 *)note, (u8 *)playbackState->unk_18);
-                            AudioVibrato_Init(note);
-                            func_8001BDF0((u8 *)note);
-                            func_8001ADB4(note);
-                            func_8001CB1C(&note->unk_00.unk_0C->unk_30, note);
+                            AudioPlayback_NoteInitForLayer((u8 *)note, (u8 *)playbackState->unk_18);
+                            AudioEffects_InitVibrato(note);
+                            AudioEffects_InitPortamento((u8 *)note);
+                            AudioList_Remove(note);
+                            AudioList_PushBack(&note->unk_00.unk_0C->unk_30, note);
                             playbackState->unk_18 = (unk_func_80019DE4_layer *)-1;
                         } else {
-                            func_80019D80((u8 *)note);
-                            func_8001ADB4(note);
-                            func_8001CB1C(note->unk_00.unk_0C, note);
+                            AudioPlayback_NoteDisable((u8 *)note);
+                            AudioList_Remove(note);
+                            AudioList_PushBack(note->unk_00.unk_0C, note);
                             playbackState->unk_18 = (unk_func_80019DE4_layer *)-1;
                             goto skip;
                         }
@@ -314,9 +314,9 @@ void func_80019DE4(void) {
                         if (playbackState->unk_14 != (unk_func_80019DE4_layer *)-1) {
                             playbackState->unk_14->unk_00.bits.bit1 = TRUE;
                         }
-                        func_80019D80((u8 *)note);
-                        func_8001ADB4(note);
-                        func_8001CB1C(note->unk_00.unk_0C, note);
+                        AudioPlayback_NoteDisable((u8 *)note);
+                        AudioList_Remove(note);
+                        AudioList_PushBack(note->unk_00.unk_0C, note);
                         continue;
                     }
                 }
@@ -324,14 +324,14 @@ void func_80019DE4(void) {
                 if (playbackState->unk_14 != (unk_func_80019DE4_layer *)-1) {
                     playbackState->unk_14->unk_00.bits.bit1 = TRUE;
                 }
-                func_80019D80((u8 *)note);
-                func_8001ADB4(note);
-                func_8001CB1C(note->unk_00.unk_0C, note);
+                AudioPlayback_NoteDisable((u8 *)note);
+                AudioList_Remove(note);
+                AudioList_PushBack(note->unk_00.unk_0C, note);
                 continue;
             }
 
-            adsrVolumeScale = AudioAdsr_Update(&playbackState->unk_30);
-            func_8001BCA4((u8 *)note);
+            adsrVolumeScale = AudioEffects_UpdateAdsr(&playbackState->unk_30);
+            AudioEffects_UpdatePortamentoAndVibrato((u8 *)note);
             playbackStatus = playbackState->unk_04;
             attrs = &playbackState->unk_1C;
             if ((playbackStatus == 1) || (playbackStatus == 2)) {
@@ -385,7 +385,7 @@ void func_80019DE4(void) {
             subAttrs.frequency *= playbackState->unk_0C * playbackState->unk_08;
             subAttrs.frequency *= gAudioContext.resampleRate;
             subAttrs.velocity *= adsrVolumeScale;
-            AudioNote_UpdateSynthesisParameters((u8 *)note, &subAttrs);
+            AudioPlayback_InitSampleState((u8 *)note, &subAttrs);
             noteSampleState->bookOffset = bookOffset;
         skip:;
         }
@@ -394,7 +394,7 @@ void func_80019DE4(void) {
 
 
 // Same code as Majora's Mask AudioPlayback_GetInstrumentTunedSample.
-void *func_8001A2CC(void *arg0, s32 arg1) {
+void *AudioPlayback_GetInstrumentTunedSample(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     void *result;
 
@@ -408,13 +408,13 @@ void *func_8001A2CC(void *arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_80014190();
+extern s32 AudioLoad_IsFontLoadComplete();
 // Same code as Majora's Mask AudioPlayback_GetInstrumentInner.
-s32 func_8001A308(s32 arg0, s32 arg1) {
+s32 AudioPlayback_GetInstrumentInner(s32 arg0, s32 arg1) {
     s32 result;
     unk_func_8001A308_font *entry;
     if (arg0 == 0xFF) return 0;
-    if (func_80014190() == 0) {
+    if (AudioLoad_IsFontLoadComplete() == 0) {
         gAudioContext.unk_2D10 = arg0 + 0x10000000;
         return 0;
     }
@@ -432,12 +432,12 @@ s32 func_8001A308(s32 arg0, s32 arg1) {
 }
 
 // Same code as Majora's Mask AudioPlayback_GetDrum.
-s32 func_8001A3DC(s32 arg0, s32 arg1) {
+s32 AudioPlayback_GetDrum(s32 arg0, s32 arg1) {
     s32 result;
     unk_func_8001A308_font *entry;
     s32 *table;
     if (arg0 == 0xFF) return 0;
-    if (func_80014190() == 0) {
+    if (AudioLoad_IsFontLoadComplete() == 0) {
         gAudioContext.unk_2D10 = arg0 + 0x10000000;
         return 0;
     }
@@ -455,12 +455,12 @@ s32 func_8001A3DC(s32 arg0, s32 arg1) {
 }
 
 // Same code as Majora's Mask AudioPlayback_GetSoundEffect.
-s32 *func_8001A4C0(s32 arg0, s32 arg1) {
+s32 *AudioPlayback_GetSoundEffect(s32 arg0, s32 arg1) {
     s32 *result;
     unk_func_8001A308_font *entry;
     void *base;
     if (arg0 == 0xFF) return NULL;
-    if (func_80014190() == 0) {
+    if (AudioLoad_IsFontLoadComplete() == 0) {
         gAudioContext.unk_2D10 = arg0 + 0x10000000;
         return NULL;
     }
@@ -478,9 +478,9 @@ s32 *func_8001A4C0(s32 arg0, s32 arg1) {
     return result;
 }
 
-extern s32 func_80014190(s32);
+extern s32 AudioLoad_IsFontLoadComplete(s32);
 // Same code as Majora's Mask AudioPlayback_SetFontInstrument (thread commands 0xE0-0xE2).
-s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value) {
+s32 AudioPlayback_SetFontInstrument(s32 kind, s32 catalog_id, s32 index, void *value) {
     typedef struct {
         u32 word0, word1;
     } ResourcePair;
@@ -493,7 +493,7 @@ s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value) {
     } ResourceCatalog;
     ResourceCatalog *catalog;
     if (catalog_id == 0xFF) { return -1; }
-    if (func_80014190(catalog_id) == 0) { return -2; }
+    if (AudioLoad_IsFontLoadComplete(catalog_id) == 0) { return -2; }
     switch (kind) {
     case 0:
         catalog = &((ResourceCatalog *)D_8011EA68)[catalog_id];
@@ -516,7 +516,7 @@ s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value) {
 
 // Same code as Majora's Mask AudioPlayback_SeqLayerDecayRelease without the comb filter. target: 6 = decay
 // (ADSR_STATUS_DECAY), 7 = release.
-void AudioLayer_DecayRelease(void *request, s32 reason) {
+void AudioPlayback_SeqLayerDecayRelease(void *request, s32 reason) {
     unk_func_80019DE4_note *voice;
     unk_func_80019DE4_attrs *state;
     unk_func_80019DE4_chan *metadata;
@@ -583,55 +583,55 @@ void AudioLayer_DecayRelease(void *request, s32 reason) {
             }
         }
         if (reason == 6) {
-            func_8001ADB4(voice);
-            func_8001AD74((s32 *)&voice->unk_00.unk_0C->unk_10, (s32 *)voice);
+            AudioList_Remove(voice);
+            AudioList_PushFront((s32 *)&voice->unk_00.unk_0C->unk_10, (s32 *)voice);
         }
     }
 }
 
-void func_8001A994(void *arg0) {
-    AudioLayer_DecayRelease(arg0, 6);
+void AudioPlayback_SeqLayerNoteDecay(void *arg0) {
+    AudioPlayback_SeqLayerDecayRelease(arg0, 6);
 }
 
-void func_8001A9B4(void *arg0) {
-    AudioLayer_DecayRelease(arg0, 7);
+void AudioPlayback_SeqLayerNoteRelease(void *arg0) {
+    AudioPlayback_SeqLayerDecayRelease(arg0, 7);
 }
 
-void func_8001A9D4(u32 *arg0) {
+void AudioList_InitNoteList(u32 *arg0) {
     arg0[0] = (u32)arg0;
     arg0[1] = (u32)arg0;
     arg0[2] = 0;
 }
 
-void func_8001A9E4(void *arg0) {
-    func_8001A9D4((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_00);
-    func_8001A9D4((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_10);
-    func_8001A9D4((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_20);
-    func_8001A9D4((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_30);
+void AudioList_InitNoteLists(void *arg0) {
+    AudioList_InitNoteList((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_00);
+    AudioList_InitNoteList((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_10);
+    AudioList_InitNoteList((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_20);
+    AudioList_InitNoteList((u32 *)&((unk_func_8001A9E4 *)arg0)->unk_30);
     ((unk_func_8001A9E4 *)arg0)->unk_00.unk_0C = (unk_func_8001A9E4 *)arg0;
     ((unk_func_8001A9E4 *)arg0)->unk_10.unk_0C = (unk_func_8001A9E4 *)arg0;
     ((unk_func_8001A9E4 *)arg0)->unk_20.unk_0C = (unk_func_8001A9E4 *)arg0;
     ((unk_func_8001A9E4 *)arg0)->unk_30.unk_0C = (unk_func_8001A9E4 *)arg0;
 }
 
-extern void func_8001CB1C(void *, void *);
-void ResourcePool_InitLists(void) {
+extern void AudioList_PushBack(void *, void *);
+void AudioList_InitNoteFreeList(void) {
     u32 index;
     unk_func_80019DE4_note *records;
     u32 node_address;
-    func_8001A9E4(D_80121F04);
+    AudioList_InitNoteLists(D_80121F04);
     for (index = 0; index < gAudioContext.numNotes; index++) {
         records = ((unk_func_80019DE4_note *)gAudioContext.notes);
         records[index].unk_00.unk_08.unk_00 = &records[index];
         ((unk_func_80019DE4_note *)gAudioContext.notes)[index].unk_00.unk_00 = NULL;
         node_address = (index * 0x100);
         node_address += (u32)((unk_func_80019DE4_note *)gAudioContext.notes);
-        func_8001CB1C(D_80121F04, (void *)node_address);
+        AudioList_PushBack(D_80121F04, (void *)node_address);
     }
 }
 
 // Returns all four note lists to their corresponding shared free lists.
-void AudioNotePool_Clear(void *arg0) {
+void AudioList_ClearNotePool(void *arg0) {
     typedef struct PoolNode { struct PoolNode *prev; struct PoolNode *next; union { void *value; s32 count; } u; void *pool; } PoolNode;
     typedef struct PoolHeads { PoolNode disabled; PoolNode decaying; PoolNode releasing; PoolNode active; } PoolHeads;
     s32 group;
@@ -663,21 +663,21 @@ void AudioNotePool_Clear(void *arg0) {
             entry = source->next;
             if (entry == source) { break; }
             if (entry == NULL) { break; }
-            func_8001ADB4(entry);
-            func_8001CB1C(destination, entry);
+            AudioList_Remove(entry);
+            AudioList_PushBack(destination, entry);
         }
     }
 }
 
-extern s32 func_8001CB5C(void *);
+extern s32 AudioList_PopBack(void *);
 // Returns existing entries before acquiring up to count entries from four shared lists.
-void ResourcePool_AcquireEntries(u8 *pool, u32 count) {
+void AudioList_FillNotePool(u8 *pool, u32 count) {
     u32 total;
     s32 group;
     s32 entry;
     u8 *source;
     u8 *destination;
-    AudioNotePool_Clear(pool);
+    AudioList_ClearNotePool(pool);
     group = 0;
     total = 0;
     while (total < count) {
@@ -701,16 +701,16 @@ void ResourcePool_AcquireEntries(u8 *pool, u32 count) {
             break;
         }
         while (total < count) {
-            entry = func_8001CB5C(source);
+            entry = AudioList_PopBack(source);
             if (entry == 0) { break; }
-            func_8001CB1C(destination, (void *)entry);
+            AudioList_PushBack(destination, (void *)entry);
             total++;
         }
         group++;
     }
 }
 
-void func_8001AD74(s32 *arg0, s32 *arg1) {
+void AudioList_PushFront(s32 *arg0, s32 *arg1) {
     if (((unk_func_8001A9D4 *)arg1)->unk_00 == NULL) {
         ((unk_func_8001A9D4 *)arg1)->unk_00 = (unk_func_8001A9D4 *)arg0;
         ((unk_func_8001A9D4 *)arg1)->unk_04 = ((unk_func_8001A9D4 *)arg0)->unk_04;
@@ -721,7 +721,7 @@ void func_8001AD74(s32 *arg0, s32 *arg1) {
     }
 }
 
-void func_8001ADB4(void *arg0) {
+void AudioList_Remove(void *arg0) {
     unk_func_8001A9D4 *temp_v0;
 
     temp_v0 = ((unk_func_8001A9D4 *)arg0)->unk_00;
@@ -732,7 +732,7 @@ void func_8001ADB4(void *arg0) {
     }
 }
 
-void *func_8001ADE0(ListNode1A360 *arg0, s32 arg1) {
+void *AudioList_FindNodeWithPrioLessThan(ListNode1A360 *arg0, s32 arg1) {
     ListNode1A360 *cur;
     ListNode1A360 *best;
     u8 *result;
@@ -760,7 +760,7 @@ void *func_8001ADE0(ListNode1A360 *arg0, s32 arg1) {
 // Same code as Majora's Mask AudioPlayback_NoteInitForLayer (src/audio/lib/playback.c)
 // with the note's playback state at 0x30 and sample state at 0xD0; GS sets the
 // synthetic-wave flag for instruments 0x80-0xBF but does not build a synthetic wave.
-void func_8001AE60(u8 *note, u8 *layer) {
+void AudioPlayback_NoteInitForLayer(u8 *note, u8 *layer) {
     typedef struct { u8 reverb_index:3; u8 book_offset:2; u8 is_synthetic_wave:1; u8 has_two_parts:1; u8 use_haas_effect:1; } SampleStateFlags;
     typedef struct { u32 unk_bits:5; u32 stereo_headset_effects:1; u32 unk_rest:26; } ChannelFlags;
     s32 pad[3];
@@ -778,7 +778,7 @@ void func_8001AE60(u8 *note, u8 *layer) {
     channel->unk_44 = (unk_func_80019DE4_note *)note;
     channel->unk_48 = (unk_func_80019DE4_layer *)layer;
     ((unk_func_80019DE4_layer *)layer)->unk_50 = 0.0f;
-    func_80019CC0(note);
+    AudioPlayback_NoteInit(note);
     inst_id = ((unk_func_80019DE4_layer *)layer)->unk_00.bytes.unk_02;
 
     if (inst_id == 0xFF) {
@@ -806,52 +806,52 @@ void func_8001AE60(u8 *note, u8 *layer) {
     ((SampleStateFlags *)&sample_state->s.unk_01)->reverb_index = channel->unk_08 & 3;
 }
 void func_8001AFAC(void *arg0, s32 arg1) {
-    func_8001A9B4(((unk_func_80019DE4_note *)arg0)->unk_44);
+    AudioPlayback_SeqLayerNoteRelease(((unk_func_80019DE4_note *)arg0)->unk_44);
     ((unk_func_80019DE4_note *)arg0)->unk_48 = (unk_func_80019DE4_layer *)arg1;
 }
 
 // AudioPlayback_NoteReleaseAndTakeOwnership's second half (MM inlines it as AudioPlayback_NoteReleaseAndTakeOwnership
 // for a note already decaying)
-void AudioVoice_SetPendingRequest(void *voice, void *request) {
+void AudioPlayback_NoteReleaseAndTakeOwnership(void *voice, void *request) {
     ((unk_func_80019DE4_note *)voice)->unk_48 = (unk_func_80019DE4_layer *)request;
     ((unk_func_80019DE4_note *)voice)->unk_30 = ((unk_func_80019DE4_layer *)request)->unk_60->unk_05;
     ((unk_func_80019DE4_note *)voice)->unk_6C = D_8011EA88;
     ((unk_func_80019DE4_note *)voice)->unk_60.pendingBits.pending = 1;
 }
 
-s32 func_8001B00C(s32 *arg0, s32 arg1) {
-    s32 v = func_8001CB5C(arg0);
+s32 AudioPlayback_AllocNoteFromDisabled(s32 *arg0, s32 arg1) {
+    s32 v = AudioList_PopBack(arg0);
     if (v) {
-        func_8001AE60((u8 *)v, (u8 *)arg1);
-        func_8001AD74((s32 *)&((unk_func_8001A9E4 *)arg0)->unk_30, (s32 *)v);
+        AudioPlayback_NoteInitForLayer((u8 *)v, (u8 *)arg1);
+        AudioList_PushFront((s32 *)&((unk_func_8001A9E4 *)arg0)->unk_30, (s32 *)v);
     }
     return v;
 }
 
-void *func_8001B058(void *arg0, void *arg1) {
-    void *result = func_8001ADE0((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_10,
+void *AudioPlayback_AllocNoteFromDecaying(void *arg0, void *arg1) {
+    void *result = AudioList_FindNodeWithPrioLessThan((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_10,
         ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05);
     if (result != NULL) {
-        AudioVoice_SetPendingRequest(result, arg1);
-        func_8001CB1C(&((unk_func_8001A9E4 *)arg0)->unk_20, result);
+        AudioPlayback_NoteReleaseAndTakeOwnership(result, arg1);
+        AudioList_PushBack(&((unk_func_8001A9E4 *)arg0)->unk_20, result);
     }
     return result;
 }
 
-/* mkdraft:func_8001B0B0 begin */
-void *func_8001B0B0(void *arg0, void *arg1) {
+/* mkdraft:AudioPlayback_AllocNoteFromActive begin */
+void *AudioPlayback_AllocNoteFromActive(void *arg0, void *arg1) {
     unk_func_80019DE4_note *result1;
     unk_func_80019DE4_note *result2;
     s32 size1;
     s32 size2;
 
     size2 = 0x10, size1 = 0x10;
-    result1 = func_8001ADE0((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_20,
+    result1 = AudioList_FindNodeWithPrioLessThan((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_20,
         ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05);
     if (result1 != NULL) {
         size1 = result1->unk_30;
     }
-    result2 = func_8001ADE0((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_30,
+    result2 = AudioList_FindNodeWithPrioLessThan((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_30,
         ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05);
     if (result2 != NULL) {
         size2 = result2->unk_30;
@@ -860,9 +860,9 @@ void *func_8001B0B0(void *arg0, void *arg1) {
         return NULL;
     }
     if (size2 < size1) {
-        func_8001ADB4(result2);
+        AudioList_Remove(result2);
         func_8001AFAC(result2, (s32)arg1);
-        func_8001CB1C(&((unk_func_8001A9E4 *)arg0)->unk_20, result2);
+        AudioList_PushBack(&((unk_func_8001A9E4 *)arg0)->unk_20, result2);
         result2->unk_30 =
             ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05;
         return result2;
@@ -872,15 +872,15 @@ void *func_8001B0B0(void *arg0, void *arg1) {
         ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05;
     return result1;
 }
-/* mkdraft:func_8001B0B0 end */
+/* mkdraft:AudioPlayback_AllocNoteFromActive end */
 
 // Stadium 2: takes a note from the active list only
 void *func_8001B1A8(void *arg0, void *arg1) {
-    unk_func_80019DE4_note *result = func_8001ADE0((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_30,
+    unk_func_80019DE4_note *result = AudioList_FindNodeWithPrioLessThan((ListNode1A360 *)&((unk_func_8001A9E4 *)arg0)->unk_30,
         ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05);
     if (result != NULL) {
         func_8001AFAC(result, (s32)arg1);
-        func_8001CB1C(&((unk_func_8001A9E4 *)arg0)->unk_20, result);
+        AudioList_PushBack(&((unk_func_8001A9E4 *)arg0)->unk_20, result);
         result->unk_30 =
             ((unk_func_80019DE4_layer *)arg1)->unk_60->unk_05;
     }
@@ -888,50 +888,50 @@ void *func_8001B1A8(void *arg0, void *arg1) {
 }
 
 // Same code as Majora's Mask AudioPlayback_AllocNote (note allocation policies 1, 2, 4, 8).
-void *AudioVoice_AcquireForRequest(u8 *request) {
+void *AudioPlayback_AllocNote(u8 *request) {
     unk_func_80019DE4_note *voice;
     if ((((unk_func_80019DE4_layer *)request)->unk_60->unk_02 & 1) && (voice = ((unk_func_80019DE4_layer *)request)->unk_3C) != NULL &&
         voice->unk_40 == (unk_func_80019DE4_layer *)request && (s32)voice->unk_48 == -1) {
-        AudioVoice_SetPendingRequest(voice, request);
-        func_8001ADB4(voice);
-        func_8001CB1C(&voice->unk_00.unk_0C->unk_20, voice);
+        AudioPlayback_NoteReleaseAndTakeOwnership(voice, request);
+        AudioList_Remove(voice);
+        AudioList_PushBack(&voice->unk_00.unk_0C->unk_20, voice);
         return voice;
     }
     if ((((unk_func_80019DE4_layer *)request)->unk_60->unk_02 & 2)) {
-        if ((voice = (unk_func_80019DE4_note *)func_8001B00C((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, (s32)request)) != NULL ||
-            (voice = func_8001B058(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
-            (voice = func_8001B0B0(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
+        if ((voice = (unk_func_80019DE4_note *)AudioPlayback_AllocNoteFromDisabled((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, (s32)request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromDecaying(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromActive(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
             (voice = func_8001B1A8(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL) {
             return voice;
         }
     } else if ((((unk_func_80019DE4_layer *)request)->unk_60->unk_02 & 4)) {
-        if ((voice = (unk_func_80019DE4_note *)func_8001B00C((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, (s32)request)) != NULL ||
-            (voice = (unk_func_80019DE4_note *)func_8001B00C((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, (s32)request)) != NULL ||
-            (voice = func_8001B058(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
-            (voice = func_8001B058(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
-            (voice = func_8001B0B0(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
-            (voice = func_8001B0B0(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
+        if ((voice = (unk_func_80019DE4_note *)AudioPlayback_AllocNoteFromDisabled((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, (s32)request)) != NULL ||
+            (voice = (unk_func_80019DE4_note *)AudioPlayback_AllocNoteFromDisabled((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, (s32)request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromDecaying(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromDecaying(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromActive(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromActive(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
             (voice = func_8001B1A8(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
             (voice = func_8001B1A8(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL) {
             return voice;
         }
     } else if ((((unk_func_80019DE4_layer *)request)->unk_60->unk_02 & 8)) {
-        if ((voice = (unk_func_80019DE4_note *)func_8001B00C((s32 *)D_80121F04, (s32)request)) != NULL ||
-            (voice = func_8001B058(D_80121F04, request)) != NULL ||
-            (voice = func_8001B0B0(D_80121F04, request)) != NULL ||
+        if ((voice = (unk_func_80019DE4_note *)AudioPlayback_AllocNoteFromDisabled((s32 *)D_80121F04, (s32)request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromDecaying(D_80121F04, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromActive(D_80121F04, request)) != NULL ||
             (voice = func_8001B1A8(D_80121F04, request)) != NULL) {
             return voice;
         }
     } else {
-        if ((voice = (unk_func_80019DE4_note *)func_8001B00C((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, (s32)request)) != NULL ||
-            (voice = (unk_func_80019DE4_note *)func_8001B00C((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, (s32)request)) != NULL ||
-            (voice = (unk_func_80019DE4_note *)func_8001B00C((s32 *)D_80121F04, (s32)request)) != NULL ||
-            (voice = func_8001B058(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
-            (voice = func_8001B058(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
-            (voice = func_8001B058(D_80121F04, request)) != NULL ||
-            (voice = func_8001B0B0(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
-            (voice = func_8001B0B0(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
-            (voice = func_8001B0B0(D_80121F04, request)) != NULL ||
+        if ((voice = (unk_func_80019DE4_note *)AudioPlayback_AllocNoteFromDisabled((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, (s32)request)) != NULL ||
+            (voice = (unk_func_80019DE4_note *)AudioPlayback_AllocNoteFromDisabled((s32 *)&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, (s32)request)) != NULL ||
+            (voice = (unk_func_80019DE4_note *)AudioPlayback_AllocNoteFromDisabled((s32 *)D_80121F04, (s32)request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromDecaying(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromDecaying(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromDecaying(D_80121F04, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromActive(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromActive(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
+            (voice = AudioPlayback_AllocNoteFromActive(D_80121F04, request)) != NULL ||
             (voice = func_8001B1A8(&((unk_func_80019DE4_layer *)request)->unk_60->unk_90, request)) != NULL ||
             (voice = func_8001B1A8(&((unk_func_80019DE4_layer *)request)->unk_60->unk_50->unk_9C, request)) != NULL ||
             (voice = func_8001B1A8(D_80121F04, request)) != NULL) {
@@ -945,7 +945,7 @@ void *AudioVoice_AcquireForRequest(u8 *request) {
 extern Copy32_1A360 D_8008F1C4;
 extern s32 AudioHeap_AllocDmaMemory(void *, s32);
 // Initializes each 0x100-byte voice record and allocates its 480-byte buffer.
-void AudioVoicePool_Init(void) {
+void AudioPlayback_NoteInitAll(void) {
     s32 index;
     unk_func_80019DE4_note *voice;
     u32 voice_address;

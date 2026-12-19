@@ -1,8 +1,8 @@
-#ifndef _10BB0_H_
-#define _10BB0_H_
+#ifndef _LIBAUDIO_HEAP_H_
+#define _LIBAUDIO_HEAP_H_
 
 #include "global.h"
-#include "audio_context.h"
+#include "libaudio/audio_context.h"
 
 /* Reverb configuration record passed to AudioHeap_InitReverb; layout matches
  * Majora's Mask ReverbSettings. */
@@ -194,4 +194,4 @@ void AudioHeap_DiscardSampleBanks(void);
 void AudioHeap_SetReverbData(s32 reverb_index, u32 data_type, s32 data, s32 is_first_init);
 void AudioHeap_InitReverb(s32 reverb_index, ReverbSettings* settings, s32 is_first_init);
 
-#endif // _10BB0_H_
+#endif // _LIBAUDIO_HEAP_H_

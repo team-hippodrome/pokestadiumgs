@@ -2,10 +2,10 @@
 #define AUDIO_CONTEXT_H
 
 #include "global.h"
-#include "CE80.h"
+#include "libaudio/synthesis.h"
 
-// Sound font header, 0x14 bytes per font; func_80015A58 fills the counts and bank IDs from the
-// font table at D_8011BE90 + 0x2BC4, and func_800151E0 stores the relocated list pointers.
+// Sound font header, 0x14 bytes per font; AudioLoad_InitSoundFont fills the counts and bank IDs from the
+// font table at D_8011BE90 + 0x2BC4, and AudioLoad_RelocateFont stores the relocated list pointers.
 // Field names follow the Majora's Mask SoundFont struct.
 typedef struct SoundFont {
     /* 0x00 */ u8 numInstruments;
@@ -19,7 +19,7 @@ typedef struct SoundFont {
     /* 0x10 */ void *soundEffects;
 } SoundFont; // size = 0x14
 
-// Sample header; func_8001454C loads samples by it and func_80016B38 relocates its pointers.
+// Sample header; AudioLoad_SyncLoadSample loads samples by it and AudioLoad_RelocateSample relocates its pointers.
 // Bit positions are read from those functions' masks; names follow the Majora's Mask Sample struct.
 typedef struct Sample {
     /* 0x00 */ u32 unk_0 : 1;
@@ -33,7 +33,7 @@ typedef struct Sample {
     /* 0x0C */ void *book;
 } Sample; // size = 0x10
 
-// Audio table entry, 0x10 bytes each, following a 0x10-byte table header. func_80015A58
+// Audio table entry, 0x10 bytes each, following a 0x10-byte table header. AudioLoad_InitSoundFont
 // reads the font table's entries; field names follow the Majora's Mask AudioTableEntry struct.
 typedef struct AudioTableEntry {
     /* 0x00 */ u32 romAddr;
@@ -45,7 +45,7 @@ typedef struct AudioTableEntry {
     /* 0x0E */ s16 shortData3;
 } AudioTableEntry; // size = 0x10
 
-// Audio table: a 0x10-byte header followed by AudioTableEntry records. func_8001454C reads
+// Audio table: a 0x10-byte header followed by AudioTableEntry records. AudioLoad_SyncLoadSample reads
 // unkMediumParam from the sample bank table at D_8011EA58; names follow Majora's Mask AudioTable.
 typedef struct AudioTable {
     /* 0x00 */ s16 numEntries;
@@ -55,8 +55,8 @@ typedef struct AudioTable {
     /* 0x10 */ AudioTableEntry entries[1];
 } AudioTable;
 
-// Sample bank IDs, base addresses and media for one font; func_80014D64 and func_80016754
-// fill it and pass it to func_80016C78, which relocates the font's samples against it.
+// Sample bank IDs, base addresses and media for one font; AudioLoad_SyncLoadFont and AudioLoad_FinishAsyncLoad
+// fill it and pass it to AudioLoad_RelocateFontAndPreloadSamples, which relocates the font's samples against it.
 // Field names follow the Majora's Mask SampleBankRelocInfo struct.
 typedef struct SampleBankRelocInfo {
     /* 0x00 */ s32 sampleBankId1;
@@ -88,7 +88,7 @@ typedef struct SampleDma {
     /* 0x0E */ u8 ttl;
 } SampleDma; // size = 0x10
 
-// Leading part of a sequence player (the full layout is in src/1CDC0.c).
+// Leading part of a sequence player (the full layout is in src/libaudio/seqplayer.c).
 typedef struct SequencePlayerHead {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;
@@ -169,8 +169,8 @@ typedef struct AudioCacheEntry {
     /* 0x0A */ s16 id;
 } AudioCacheEntry; // size = 0x0C
 
-// Audio thread command queued by func_800186B8: opcode, three argument bytes and a data word.
-// func_80018ED4 reads channel commands through it.
+// Audio thread command queued by AudioThread_QueueCmd: opcode, three argument bytes and a data word.
+// AudioThread_ProcessChannelCmd reads channel commands through it.
 typedef struct AudioCmd {
     /* 0x0 */ u8 op;
     /* 0x1 */ u8 arg0;
@@ -189,7 +189,7 @@ typedef struct AudioCmd {
 // The audio context (Ocarina of Time / Majora's Mask gAudioContext), shared by every audio
 // source file. Names follow Majora's Mask where the layout matches; unknown ranges are unk_/pad_.
 // linker_scripts/us/aliases.ld defines gAudioContext at 0x8011BE90.
-// Initialized by func_80016500; queue and I/O request begin at 0x24 and 0x40.
+// Initialized by AudioLoad_StartAsyncLoad; queue and I/O request begin at 0x24 and 0x40.
 typedef struct BackgroundCopyRequest {
     s8 active, delay, copy_type; u8 unknown_03;
     s32 destination_base, source, destination;

@@ -1,5 +1,5 @@
-#ifndef _1C2D0_H_
-#define _1C2D0_H_
+#ifndef _LIBAUDIO_EFFECTS_H_
+#define _LIBAUDIO_EFFECTS_H_
 
 #include "global.h"
 
@@ -101,17 +101,17 @@ typedef struct unk_func_8001BE1C {
 } unk_func_8001BE1C;
 
 /* Function prototypes */
-void AudioChannel_Update(unk_func_8001B6D0 *arg0, s32 updateVolume, s32 updateFrequency);
-void AudioSequence_Update(u8 *sequence);
-s32 func_8001BA84(u8 *arg0);
-f32 AudioVibrato_Update(void *arg0);
-void func_8001BCA4(u8 *arg0);
-void AudioVibrato_Init(void *arg0);
-void func_8001BDF0(u8 *arg0);
-void func_8001BE1C(void *arg0, s32 arg1, s32 arg2);
-f32 AudioAdsr_Update(void *arg0);
+void AudioScript_SequenceChannelProcessSound(unk_func_8001B6D0 *arg0, s32 updateVolume, s32 updateFrequency);
+void AudioScript_SequencePlayerProcessSound(u8 *sequence);
+s32 AudioEffects_GetVibratoPitchChange(u8 *arg0);
+f32 AudioEffects_UpdateVibrato(void *arg0);
+void AudioEffects_UpdatePortamentoAndVibrato(u8 *arg0);
+void AudioEffects_InitVibrato(void *arg0);
+void AudioEffects_InitPortamento(u8 *arg0);
+void AudioEffects_InitAdsr(void *arg0, s32 arg1, s32 arg2);
+f32 AudioEffects_UpdateAdsr(void *arg0);
 
 
-f32 func_8001BA28(void *arg0);
+f32 AudioEffects_UpdatePortamento(void *arg0);
 
-#endif // _1C2D0_H_
+#endif // _LIBAUDIO_EFFECTS_H_

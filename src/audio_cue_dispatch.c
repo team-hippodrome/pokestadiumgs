@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "audio_cue_dispatch.h"
-#include "186C0.h"
+#include "libaudio/thread.h"
 #include "25B20.h"
 
 
@@ -111,7 +111,7 @@ case 310: cue = 89; break;
 case 311: cue = 90; break;
 case 335: cue = 91; break;
 case 200:
-switch (func_800194A0() % 3) {
+switch (AudioThread_NextRandom() % 3) {
 case 0: cue = 65537; break;
 case 1: cue = 65538; break;
 case 2: cue = 65539; break;
@@ -119,7 +119,7 @@ default: cue = 65539; break;
 }
 break;
 case 201:
-switch (func_800194A0() % 3) {
+switch (AudioThread_NextRandom() % 3) {
 case 0: cue = 65540; break;
 case 1: cue = 65541; break;
 case 2: cue = 65542; break;
@@ -127,7 +127,7 @@ default: cue = 65542; break;
 }
 break;
 case 202:
-switch (func_800194A0() % 3) {
+switch (AudioThread_NextRandom() % 3) {
 case 0: cue = 65543; break;
 case 1: cue = 65544; break;
 case 2: cue = 65545; break;
@@ -135,7 +135,7 @@ default: cue = 65545; break;
 }
 break;
 case 203:
-switch (func_800194A0() % 3) {
+switch (AudioThread_NextRandom() % 3) {
 case 0: cue = 65546; break;
 case 1: cue = 65547; break;
 case 2: cue = 65548; break;
@@ -230,12 +230,12 @@ return;
 legacy:
 scratch.bank = &D_800901B4;
 if (D_80090B80 != 1) {
-func_80018728(0x82010000, 0);
-func_80018704(0x41010000, 0.63f);
-func_800187AC();
-func_80018728(0xF8000000, 0);
-func_80018728(0xF8000000, 0);
-func_80018728(0xF8000000, 0);
+AudioThread_QueueCmdS32(0x82010000, 0);
+AudioThread_QueueCmdF32(0x41010000, 0.63f);
+AudioThread_ScheduleProcessCmds();
+AudioThread_QueueCmdS32(0xF8000000, 0);
+AudioThread_QueueCmdS32(0xF8000000, 0);
+AudioThread_QueueCmdS32(0xF8000000, 0);
 D_80090B80 = 1;
 }
 if (arg0 == D_800901B8) {
@@ -245,22 +245,22 @@ if (arg0 == D_800901B8) {
 if (arg0 == 1) D_80090BAC = 2;
 switch (arg0) {
 case 1: case 2: case 3: case 8: case 9: case 10: case 11: case 14: case 15: case 16: case 18: case 19: case 20: case 21:
-func_8001874C(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), (s8)arg0);
+AudioThread_QueueCmdS8(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), (s8)arg0);
 break;
 case 5: case 17:
 func_80025848(92);
-func_8001874C(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), (s8)arg0);
+AudioThread_QueueCmdS8(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), (s8)arg0);
 break;
 case 51:
 func_80025294(1, 0, 0);
-func_8001874C(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), 11);
+AudioThread_QueueCmdS8(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), 11);
 break;
 case 55: case 56: case 57:
 func_80025294(4, 0, 0);
-func_8001874C(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), 12);
+AudioThread_QueueCmdS8(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), 12);
 break;
 case 61:
-func_8001874C(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), 13);
+AudioThread_QueueCmdS8(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), 13);
 func_80025294(6, 0, 0);
 break;
 default: return;

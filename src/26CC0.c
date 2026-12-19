@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "26CC0.h"
-#include "186C0.h"
+#include "libaudio/thread.h"
 
 
 void func_800260C0(s32 kind, s32 category, s32 request) {
@@ -13,7 +13,7 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
     func_8002AAFC(0);
     D_80090220 = 0;
     D_80090A54 = 0;
-    func_80018728(0x83040000, 0);
+    AudioThread_QueueCmdS32(0x83040000, 0);
     if (kind == 11) {
         kind = 2;
         force = 1;
@@ -79,12 +79,12 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
         D_80090B64 = 1;
         D_80090B68 = 1;
         D_80090B9C = 0;
-        func_80018B78(group);
+        AudioThread_ResetAudioHeap(group);
     }
 }
 
 s32 func_80026298(void) {
-    func_80018810();
+    AudioThread_ResetCmdQueue();
     if (D_80090B64 != 0) {
         if (func_80018ACC() == 0) {
             return 0;
@@ -100,8 +100,8 @@ void Audio_ResetCategoryState(void) {
     D_80090B64 = 0;
     D_80090B6C = -1;
     D_80090B70 = -1;
-    func_80018728(0x82010000U, 0);
-    func_80018704(0x41010000, 0.63f);
+    AudioThread_QueueCmdS32(0x82010000U, 0);
+    AudioThread_QueueCmdF32(0x41010000, 0.63f);
     D_80090B80 = 1;
     switch (D_80090B60) {
     case 2:
@@ -110,57 +110,57 @@ void Audio_ResetCategoryState(void) {
     case 7:
     case 9:
     case 10:
-        func_80018728(0x82040500U, 0);
-        func_80018704(0x41040000, 0.63f);
+        AudioThread_QueueCmdS32(0x82040500U, 0);
+        AudioThread_QueueCmdF32(0x41040000, 0.63f);
     case 1:
     case 4:
         if (D_80090B9C == 0) {
-            func_80018728(0x82020400U, 0);
-            func_80018704(0x41020000, 0.63f);
+            AudioThread_QueueCmdS32(0x82020400U, 0);
+            AudioThread_QueueCmdF32(0x41020000, 0.63f);
             D_80090B9C = 1;
         }
         break;
     case 12:
-        func_80018728(0x82030800U, 0);
-        func_80018704(0x41030000, 0.72f);
+        AudioThread_QueueCmdS32(0x82030800U, 0);
+        AudioThread_QueueCmdF32(0x41030000, 0.72f);
         break;
     case 0:
-        func_80018728(0x82020600U, 0);
-        func_80018704(0x41020000, 0.648f);
+        AudioThread_QueueCmdS32(0x82020600U, 0);
+        AudioThread_QueueCmdF32(0x41020000, 0.648f);
         break;
     }
     if (D_80090B60 == 3 || D_80090B60 == 4 || D_80090B60 == 6) {
-        func_80018728(0x82030300U, 0);
-        func_80018704(0x41030000, 0.765f);
-        func_800187AC();
+        AudioThread_QueueCmdS32(0x82030300U, 0);
+        AudioThread_QueueCmdF32(0x41030000, 0.765f);
+        AudioThread_ScheduleProcessCmds();
         func_80025E7C();
     }
     if (D_80090B68 != 0) {
         D_80090B68 = 0;
         switch (D_80090B60) {
         case 0:
-            func_80018728(0x82020600U, 0);
+            AudioThread_QueueCmdS32(0x82020600U, 0);
             break;
         case 12:
-            func_80018728(0x82040200U, 0);
-            func_80018704(0x41020000, 1.0f);
+            AudioThread_QueueCmdS32(0x82040200U, 0);
+            AudioThread_QueueCmdF32(0x41020000, 1.0f);
             break;
         case 8:
-            func_80018728(0x82040200U, 0);
-            func_80018704(0x41020000, 1.0f);
-            func_80018728(0x82020100U, 0);
-            func_80018704(0x41020000, 0.63f);
-            func_80018728(0x82010A00U, 0);
-            func_80018728(0x82010000U, 0);
-            func_80018704(0x41010000, 0.63f);
+            AudioThread_QueueCmdS32(0x82040200U, 0);
+            AudioThread_QueueCmdF32(0x41020000, 1.0f);
+            AudioThread_QueueCmdS32(0x82020100U, 0);
+            AudioThread_QueueCmdF32(0x41020000, 0.63f);
+            AudioThread_QueueCmdS32(0x82010A00U, 0);
+            AudioThread_QueueCmdS32(0x82010000U, 0);
+            AudioThread_QueueCmdF32(0x41010000, 0.63f);
             D_80090B80 = 1;
             func_80024D44();
-            func_80018728(0x82032300U, 0);
+            AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;
         case 30:
             func_80024D44();
-            func_80018728(0x82032300U, 0);
+            AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;
         case 1:

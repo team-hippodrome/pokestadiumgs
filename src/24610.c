@@ -230,7 +230,7 @@ void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
         case 106: kind = 0; idx = 0x44; break;
         default: break;
     }
-    func_8001874C(((kind & 0xFF) << 8) | 0x06020000, idx);
+    AudioThread_QueueCmdS8(((kind & 0xFF) << 8) | 0x06020000, idx);
 }
 
 void func_80024180(u32 arg0, s32 arg1) {
@@ -246,11 +246,11 @@ void func_80024180(u32 arg0, s32 arg1) {
     case 104:
     case 105:
     case 106:
-        func_8001874C(0x06020005, 1);
+        AudioThread_QueueCmdS8(0x06020005, 1);
         return;
     case 30:
     case 35:
-        func_8001874C(0x06020105, 1);
+        AudioThread_QueueCmdS8(0x06020105, 1);
         return;
     }
 }
@@ -297,9 +297,9 @@ void func_8002421C(s32 arg0, f32 arg1, s32 arg2) {
     if (arg0 == 2 && D_80090BA0 == 9 && D_800D1B70 != NULL) {
         // 1U keeps IDO from reusing the s32 1 stored above for this u8 compare.
         if (D_800D1B70->unk_9C4 != 1U && D_800D1B70->unk_9C4 != 3) {
-            func_8001874C(0x03020000, left);
-            func_8001874C(0x12020000, right);
-            func_80018704(0x01020000, ratio);
+            AudioThread_QueueCmdS8(0x03020000, left);
+            AudioThread_QueueCmdS8(0x12020000, right);
+            AudioThread_QueueCmdF32(0x01020000, ratio);
         }
     }
 }

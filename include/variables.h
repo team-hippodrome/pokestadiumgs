@@ -189,10 +189,10 @@ extern u16 D_80087E00[];
 extern f32 D_80088014;
 extern f32 D_80089014;
 extern s16 D_8008CE50[0x401];
-extern u8 sLowPassFilterData[]; // 16 x 8-tap FIR low-pass kernels (entry 0 is identity); //@src/10BB0.c
-extern u8 sHighPassFilterData[]; // 15 x 8-tap FIR high-pass kernels; //@src/10BB0.c
-extern s16 sBandStopFilterData[]; // 105 x 8-tap FIR band-stop kernels; //@src/10BB0.c
-extern s16 sBandPassFilterData[]; // 105 x 8-tap FIR band-pass kernels; //@src/10BB0.c
+extern u8 sLowPassFilterData[]; // 16 x 8-tap FIR low-pass kernels (entry 0 is identity); //@src/libaudio/heap.c
+extern u8 sHighPassFilterData[]; // 15 x 8-tap FIR high-pass kernels; //@src/libaudio/heap.c
+extern s16 sBandStopFilterData[]; // 105 x 8-tap FIR band-stop kernels; //@src/libaudio/heap.c
+extern s16 sBandPassFilterData[]; // 105 x 8-tap FIR band-pass kernels; //@src/libaudio/heap.c
 extern s16* D_8008E778;
 extern f32 D_8008E794[];
 extern f32 D_8008E994[];
@@ -215,12 +215,12 @@ extern u32 D_8008FA50;
 extern u32 D_8008FA54;
 extern u32 D_8008FA58;
 extern u8 D_8008FAA0;
-extern s16 D_8008FAA4[];
-extern u8 D_8008FAB8;
-extern u8 D_8008FB28;
+extern s16 sAudioDiskZoneBlockSizes[]; /* D_8008FAA4: 64DD bytes/LBA per density zone (LEOBYTE_TBL2) */
+extern u8 sAudioDiskZoneSizeIndexTable; /* D_8008FAB8: 64DD s8[7][16] vzone -> density index */
+extern u8 sAudioDiskZoneLbaTable; /* D_8008FB28: 64DD s16[7][17] user-area vzone LBA boundaries */
 extern u8 D_8008FB90[];
-extern void* D_8008FC18;
-extern void* D_8008FC1C;
+extern void* sAudioDiskZoneLbaStarts; /* D_8008FC18: active disk type row in sAudioDiskZoneLbaTable */
+extern void* sAudioDiskZoneSizeIndices; /* D_8008FC1C: active disk type row in sAudioDiskZoneSizeIndexTable */
 extern u8 D_8008FC20[];
 extern u8 D_8008FC90[];
 extern s32 D_80090090;
@@ -394,7 +394,7 @@ extern f32 D_800A1CF8;
 extern f32 D_800A1CFC;
 extern f32 D_800A2660;
 extern f32 D_800A2664;
-extern s16 sAudioTicksPerBeat; // 48 ticks per quarter note; //@src/10BB0.c
+extern s16 sAudioTicksPerBeat; // 48 ticks per quarter note; //@src/libaudio/heap.c
 extern char D_800A4520[];
 extern s8 D_800A49B0[];
 extern s8 D_800A49BC[];
@@ -474,11 +474,11 @@ extern u8 D_800D2D1F;
 extern u8 D_800D2D80[];
 extern s16* D_8011BEA0;
 extern u8 D_8011C990[];
-/* Audio note pool (PoolNode in //@src/1A360.c), passed decayed to func_8001Bxxx and by
-   address to func_8001CB1C in //@src/10BB0.c. */
+/* Audio note pool (PoolNode in //@src/libaudio/playback.c), passed decayed to func_8001Bxxx and by
+   address to AudioList_PushBack in //@src/libaudio/heap.c. */
 extern u8 D_80121F04[];
-/* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/14640.c and cast
-   to ResourceCatalog * in //@src/1A360.c. */
+/* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/libaudio/load.c and cast
+   to ResourceCatalog * in //@src/libaudio/playback.c. */
 extern struct SoundFont *D_8011EA68;
 extern OSMesgQueue D_8011DE50;
 extern OSMesgQueue D_8011DFC0;

@@ -25,11 +25,11 @@ extern unsigned char D_80090137[0x100];
 extern unsigned char D_800917F8[0x100];
 f32 func_80021DE0(s32 arg0) ;
 
-extern s32 func_800187AC(void);
+extern s32 AudioThread_ScheduleProcessCmds(void);
 extern s8 D_8009019C;
 extern s8 D_800901A0;
 extern s8 D_800901A4;
-extern void func_80018728(u32, ...);
+extern void AudioThread_QueueCmdS32(u32, ...);
 
 void func_800225C4(s32 arg0) ;
 
@@ -44,7 +44,7 @@ void func_800238C4(void) ;
 
 void func_8002390C(s32 arg0) ;
 
-extern void func_8001874C(s32, s8);
+extern void AudioThread_QueueCmdS8(s32, s8);
 void func_80023954(void) ;
 
 extern u8 D_80090200[];
@@ -104,7 +104,7 @@ extern void func_80024480(s32, s32);
 
 void func_80024E8C(s32 arg0) ;
 
-extern void func_80018704(s32, f32);
+extern void AudioThread_QueueCmdF32(s32, f32);
 void func_800251F8(s32 arg0) ;
 
 void func_80025848(s32 arg0) ;
@@ -119,7 +119,7 @@ void Audio_SetPreset(s32 preset) ;
 extern s8 D_80090B90;
 void func_80025C50(u32 arg0) ;
 
-extern s32 func_80018C14(void);
+extern s32 AudioThread_PreNMIInternal(void);
 s32 func_80025C9C(void) ;
 
 void Audio_DisableCommandQueue(void);
@@ -129,7 +129,7 @@ extern void func_80028140(void);
 
 void func_80025CBC(s32 arg0) ;
 
-extern s32 func_80019378(void);
+extern s32 AudioThread_GetEnabledNotesCount(void);
 
 s32 func_80025D44(void) ;
 
@@ -151,7 +151,7 @@ s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) ;
 extern void func_80034DD0(void);
 void Audio_InitializeBufferMemory(void *buffer) ;
 
-extern void func_80018728(u32, ...); extern u8 D_80090B8C; void func_8002602C(void) ;
+extern void AudioThread_QueueCmdS32(u32, ...); extern u8 D_80090B8C; void func_8002602C(void) ;
 
 extern void func_80034E5C(s32, s32);
 
@@ -236,7 +236,7 @@ typedef struct AudioVoiceParameters {
 } AudioVoiceParameters;
 void Audio_UpdateEventVoiceParameters(void *arg0, u8 channel, u8 reset) ;
 
-extern s8 func_80018C60(s32, s32, s32);
+extern s8 AudioThread_GetChannelIO(s32, s32, s32);
 extern u8 Audio_FindEnabledChannel(AudioChannelMask *, u8, u8);
 extern u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *, u8);
 s32 Audio_SelectEventChannel(void *arg0, u8 request) ;
@@ -443,7 +443,7 @@ extern u8 D_80091A34;
 extern u8 D_80091A44;
 typedef struct { u8 unk00[38]; u16 unk26; u16 unk28; } unk_D_800D1B88;
 extern unk_D_800D1B88 *D_800D1B88[2];
-extern s32 func_80019230(s32, s32, s32);
+extern s32 AudioThread_GetSamplePosUntilEnd(s32, s32, s32);
 // Service queued sound/wait commands and the enabled timed command sequence.
 void Audio_UpdateCommandQueue(void) ;
 

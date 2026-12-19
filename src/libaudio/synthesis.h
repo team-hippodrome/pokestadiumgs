@@ -1,5 +1,5 @@
-#ifndef _CE80_H_
-#define _CE80_H_
+#ifndef _LIBAUDIO_SYNTHESIS_H_
+#define _LIBAUDIO_SYNTHESIS_H_
 
 #include "global.h"
 
@@ -261,7 +261,7 @@ typedef struct {
 void func_8000C6D8(void);
 s32 func_8000C85C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8000D7B8_padding(void);
-void func_8000D880(u8 *arg0, s32 arg1, s32 arg2);
+void AudioSynth_ClearBuffer(u8 *arg0, s32 arg1, s32 arg2);
 void func_8000D8A0(void);
 void func_8000D8A0_padding(void);
 void func_8000D8A0_padding2(void);
@@ -276,14 +276,14 @@ void func_8000D948_padding(void);
 void func_8000D948_padding2(void);
 void func_8000D948_padding3(void);
 void func_8000D9C0(void);
-void func_8000D9C8(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void AudioSynth_LoadBuffer(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8000D9F0(void);
 void func_8000DA14(void);
 void func_8000DA14_padding(void);
 void func_8000DA14_padding2(void);
-void func_8000DA2C(u8 *arg0, s32 arg1, s32 arg2);
-void func_8000DA48(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-void ParticleGfx_NoopStub2(void);
+void AudioSynth_S8Dec(u8 *arg0, s32 arg1, s32 arg2);
+void AudioSynth_HiLoGain(u32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+void AudioSynth_Noop18(void);
 void func_8000DAA8_padding(void);
 void func_8000DAA8_padding2(void);
 void func_8000DAA8_padding3(void);
@@ -291,15 +291,15 @@ void func_8000DAA8_padding4(void);
 void func_8000DAA8_padding5(void);
 void func_8000DAA8_padding6(void);
 void func_8000DAA8_padding7(void);
-void func_8000DAE8(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8000DB0C(u8 *arg0, s32 arg1, s32 arg2);
+void AudioSynth_LoadFilterBuffer(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
+void AudioSynth_LoadFilterSize(u8 *arg0, s32 arg1, s32 arg2);
 void func_8000DEA0(void);
 
 
-Acmd * func_8000DC7C(Acmd *cmd, u16 dmem, u16 size, u32 start_addr);
-Acmd * func_8000DDC8(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
-Acmd * func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
-Acmd * func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
-Acmd * func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesisStateGS *synthState, s16 *aiBuf, s32 numSamplesPerUpdate, Acmd *cmd, s32 updateIndex);
+Acmd * AudioSynth_SaveResampledReverbSamplesImpl(Acmd *cmd, u16 dmem, u16 size, u32 start_addr);
+Acmd * AudioSynth_LoadReverbSamplesImpl(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
+Acmd * AudioSynth_SaveReverbSamplesImpl(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReverb *reverb);
+Acmd * AudioSynth_ProcessSamples(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
+Acmd * AudioSynth_ProcessSample(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesisStateGS *synthState, s16 *aiBuf, s32 numSamplesPerUpdate, Acmd *cmd, s32 updateIndex);
 
-#endif // _CE80_H_
+#endif // _LIBAUDIO_SYNTHESIS_H_

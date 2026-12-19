@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "25B20.h"
-#include "186C0.h"
+#include "libaudio/thread.h"
 #include "audio_cue_dispatch.h"
 
 
@@ -33,9 +33,9 @@ void func_80024F20(u32 arg0, s32 arg1, s32 arg2) {
         *enabled = 0;
         break;
     case 102:
-        func_8001874C(0x06040405, 1);
-        func_8001874C(0x06040505, 1);
-        func_8001874C(0x06040605, 1);
+        AudioThread_QueueCmdS8(0x06040405, 1);
+        AudioThread_QueueCmdS8(0x06040505, 1);
+        AudioThread_QueueCmdS8(0x06040605, 1);
         *enabled = 0;
         return;
     }
@@ -47,8 +47,8 @@ void func_80024F20(u32 arg0, s32 arg1, s32 arg2) {
             command = arg1 & 0xFF;
             command <<= 8;
             command |= 0x06040000;
-            func_8001874C(command, channel = arg0);
-            func_8001874C(command | 1, preset);
+            AudioThread_QueueCmdS8(command, channel = arg0);
+            AudioThread_QueueCmdS8(command | 1, preset);
         }
         break;
     case 0x10000:
@@ -68,7 +68,7 @@ void func_80024F20(u32 arg0, s32 arg1, s32 arg2) {
             D_80090A90 ^= 1;
             break;
         }
-        func_8001874C(0x06040000 | ((channel & 0xFF) << 8), arg0);
+        AudioThread_QueueCmdS8(0x06040000 | ((channel & 0xFF) << 8), arg0);
         break;
     }
 }
@@ -76,16 +76,16 @@ void func_80024F20(u32 arg0, s32 arg1, s32 arg2) {
 void func_800251F8(s32 arg0) {
     switch (arg0) {
     case 0:
-        func_80018728(0x82040700U, 0);
-        func_80018704(0x41040000, 0.63f);
+        AudioThread_QueueCmdS32(0x82040700U, 0);
+        AudioThread_QueueCmdF32(0x41040000, 0.63f);
         return;
     case 1:
-        func_80018728(0x83040000U, 0);
+        AudioThread_QueueCmdS32(0x83040000U, 0);
         return;
     case 2:
-        func_80018728(0x83040000U, 0);
-        func_80018728(0x82040700U, 0);
-        func_80018704(0x41040000, 0.63f);
+        AudioThread_QueueCmdS32(0x83040000U, 0);
+        AudioThread_QueueCmdS32(0x82040700U, 0);
+        AudioThread_QueueCmdF32(0x41040000, 0.63f);
         return;
     default:
         return;
@@ -103,7 +103,7 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     unk_D_80090AA0 *audio_state = (unk_D_80090AA0 *)&D_80090AA0;
     switch (arg0) { case 40: if (arg0 == audio_state->unk_08) {
 
-        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U | 5, 1);
+        AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U | 5, 1);
     }
     break; }
     if (arg0 == 107) D_80090BA8 = 1;
@@ -180,18 +180,18 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 123:
     case 124:
         audio_state->unk_00 ^= 1;
-        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
 
-        func_80018704(((audio_state->unk_00 & 0xFF) << 8) | 0x04020000U, 1.0f);
+        AudioThread_QueueCmdF32(((audio_state->unk_00 & 0xFF) << 8) | 0x04020000U, 1.0f);
         break;
     case 95:
         audio_state->unk_00 ^= 1;
-        if ((func_800194A0() % 3) == 0) arg0 = 94;
-        pitch = (f32)(func_800194A0() % 10) / 100.0f + 0.95f;
+        if ((AudioThread_NextRandom() % 3) == 0) arg0 = 94;
+        pitch = (f32)(AudioThread_NextRandom() % 10) / 100.0f + 0.95f;
 
-        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
 
-        func_80018704(((audio_state->unk_00 & 0xFF) << 8) | 0x04020000U, pitch);
+        AudioThread_QueueCmdF32(((audio_state->unk_00 & 0xFF) << 8) | 0x04020000U, pitch);
         break;
     case 66:
     case 67:
@@ -199,12 +199,12 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 69:
         func_800226C0(163);
         audio_state->unk_00 ^= 1;
-        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 88:
         func_800226C0(3);
         audio_state->unk_00 ^= 1;
-        func_8001874C(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 45:
     case 50:
@@ -229,13 +229,13 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 111:
     case 112:
         audio_state->unk_04 = (u8)(audio_state->unk_04 + 1) % 3;
-        func_8001874C((((audio_state->unk_04 + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        AudioThread_QueueCmdS8((((audio_state->unk_04 + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         audio_state->unk_10 = audio_state->unk_04 + 3;
         break;
     case 10:
     case 70:
         audio_state->unk_04 = (u8)(audio_state->unk_04 + 1) % 2;
-        func_8001874C((((audio_state->unk_04 + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
+        AudioThread_QueueCmdS8((((audio_state->unk_04 + 3) & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 65537:
     case 65538:
@@ -259,13 +259,13 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 65556:
     case 65557:
         arg0 &= ~0x10000;
-        func_8001874C(0x06020600U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020600U, (s8)arg0);
         break;
     case 42:
-        func_8001874C(0x06020000U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020000U, (s8)arg0);
         break;
     case 43:
-        func_8001874C(0x06020100U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020100U, (s8)arg0);
         break;
     case 18:
     case 113:
@@ -277,45 +277,45 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 125:
     case 126:
     case 127:
-        func_8001874C(0x06020200U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020200U, (s8)arg0);
         break;
     case 60:
-        func_8001874C(0x06020200U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020200U, (s8)arg0);
         audio_state->unk_0C = 0;
         break;
     case 62:
         if (audio_state->unk_0C == 0) {
-            func_8001874C(0x06020300U, (s8)arg0);
+            AudioThread_QueueCmdS8(0x06020300U, (s8)arg0);
             audio_state->unk_0C = 1;
         } else {
-            func_80018704(0x04020300U, 1.2f);
+            AudioThread_QueueCmdF32(0x04020300U, 1.2f);
         }
         break;
     case 61:
         func_80025848(62);
-        func_8001874C(0x06020200U, (s8)arg0);
-        func_80018704(0x04020300U, 1.0f);
+        AudioThread_QueueCmdS8(0x06020200U, (s8)arg0);
+        AudioThread_QueueCmdF32(0x04020300U, 1.0f);
         audio_state->unk_0C = 0;
         break;
     case 63:
     case 64:
     case 65:
     case 91:
-        func_8001874C(0x06020400U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020400U, (s8)arg0);
         break;
     case 78:
     case 79:
     case 92:
         func_80025848(78);
-        func_8001874C(0x06020500U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020500U, (s8)arg0);
         break;
     case 83:
     case 85:
-        func_8001874C(0x06020400U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020400U, (s8)arg0);
         break;
     case 84:
     case 86:
-        func_8001874C(0x06020500U, (s8)arg0);
+        AudioThread_QueueCmdS8(0x06020500U, (s8)arg0);
         break;
     default:
         return;
@@ -336,29 +336,29 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
         volume = 127;
         break;
     }
-    if (pan != -1) func_8001874C(0x03020000U | ((audio_state->unk_10 & 0xFF) << 8), (s8)pan);
-    if (volume != -1) func_80018704(0x02020000U | ((audio_state->unk_10 & 0xFF) << 8), volume / 127.0f);
+    if (pan != -1) AudioThread_QueueCmdS8(0x03020000U | ((audio_state->unk_10 & 0xFF) << 8), (s8)pan);
+    if (volume != -1) AudioThread_QueueCmdF32(0x02020000U | ((audio_state->unk_10 & 0xFF) << 8), volume / 127.0f);
 }
 void func_80025848(s32 arg0) {
     switch (arg0) {
     case 42:
-        func_8001874C(0x06020005, 1);
+        AudioThread_QueueCmdS8(0x06020005, 1);
         return;
     case 18:
     case 113:
     case 114:
     case 115:
-        func_8001874C(0x06020205, 1);
+        AudioThread_QueueCmdS8(0x06020205, 1);
         return;
     case 62:
-        func_8001874C(0x06020305, 1);
+        AudioThread_QueueCmdS8(0x06020305, 1);
         return;
     case 65:
-        func_8001874C(0x06020405, 1);
+        AudioThread_QueueCmdS8(0x06020405, 1);
         return;
     case 78:
     case 92:
-        func_8001874C(0x06020505, 1);
+        AudioThread_QueueCmdS8(0x06020505, 1);
         return;
     }
 }
@@ -378,7 +378,7 @@ void func_800258F4(s32 arg0) {
     switch (arg0) {
     case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
     case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18:
-        func_8001874C(((D_80090AAC[8] & 0xFF) << 8) | 0x06040000, arg0);
+        AudioThread_QueueCmdS8(((D_80090AAC[8] & 0xFF) << 8) | 0x06040000, arg0);
         break;
     }
 }
@@ -397,7 +397,7 @@ void Audio_ApplyCommandPreset(s32 preset) {
         first = 1;
         second = 4;
         fourth = 3;
-        func_8001874C(0x06020400, 21);
+        AudioThread_QueueCmdS8(0x06020400, 21);
         break;
     case 2:
         first = 1;
@@ -439,16 +439,16 @@ void Audio_ApplyCommandPreset(s32 preset) {
     default:
         return;
     }
-    func_8001874C(0x06020000, (s8)first);
-    func_8001874C(0x06020100, (s8)second);
-    func_8001874C(0x06020200, (s8)third);
-    func_8001874C(0x06020300, (s8)fourth);
+    AudioThread_QueueCmdS8(0x06020000, (s8)first);
+    AudioThread_QueueCmdS8(0x06020100, (s8)second);
+    AudioThread_QueueCmdS8(0x06020200, (s8)third);
+    AudioThread_QueueCmdS8(0x06020300, (s8)fourth);
 }
 
 void func_80025ACC(s32 arg0) {
     switch (arg0) {
     case 7:
-        func_8001874C(0x06020405, 1);
+        AudioThread_QueueCmdS8(0x06020405, 1);
     case 1:
     case 2:
     case 3:
@@ -456,10 +456,10 @@ void func_80025ACC(s32 arg0) {
     case 5:
     case 6:
     case 8:
-        func_8001874C(0x06020000, 2);
-        func_8001874C(0x06020105, 1);
-        func_8001874C(0x06020205, 1);
-        func_8001874C(0x06020305, 1);
+        AudioThread_QueueCmdS8(0x06020000, 2);
+        AudioThread_QueueCmdS8(0x06020105, 1);
+        AudioThread_QueueCmdS8(0x06020205, 1);
+        AudioThread_QueueCmdS8(0x06020305, 1);
         return;
     }
 }
@@ -520,6 +520,6 @@ void Audio_SetPreset(s32 preset) {
     default:
         return;
     }
-    func_8001874C(0x06030000 | ((u8)bank << 8), (s8)sound);
+    AudioThread_QueueCmdS8(0x06030000 | ((u8)bank << 8), (s8)sound);
 }
 
