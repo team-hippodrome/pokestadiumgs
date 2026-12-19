@@ -42,7 +42,7 @@ s32 func_8413E490(u8 arg0) {
 
 
 extern void func_8413E410(u8);
-extern u8 * D_841951F8;
+extern u8 * sBattleTeams;
 void func_8413E514(void) {
     typedef struct {
         u8 prefix[0x1A];
@@ -55,7 +55,7 @@ void func_8413E514(void) {
     u8 value;
 
     // Keep `do {` on this line: as1 orders the two base-address addiu by source line.
-    p = &D_841951F8; do {
+    p = &sBattleTeams; do {
         for (i = 0; i < (*p)[8]; i++) {
             for (j = 0; j < 4; j++) {
                 value = ((Record *)*p)[i].values[j];
@@ -66,7 +66,7 @@ void func_8413E514(void) {
             }
         }
         p++;
-    } while (p != D_84195200);
+    } while (p != sBattleActivePartyMons);
 }
 
 
@@ -104,7 +104,7 @@ void func_8413E728(u8 arg0) {
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C504(s32);
 extern void func_8413E514(void);
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 void func_8413E7A8(u8 arg0) {
     func_8004C4B0(7);
     func_8413E514();
@@ -114,7 +114,7 @@ void func_8413E7A8(u8 arg0) {
     func_8004C4B0(6);
     func_8004C4B0(8);
     func_8004C4B0(0xC);
-    func_8004C4B0(D_841951F8[0x49B] + 0x4C);
+    func_8004C4B0(sBattleTeams[0x49B] + 0x4C);
     func_8004C4B0(((u8 *)D_841951FC[0])[0x49B] + 0x4C);
     if (arg0 != 0) {
         func_8004C4B0(0x16);
@@ -242,7 +242,7 @@ void func_8413ED28(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     u8 unk82;
     u8 unk83;
 
-    res = func_8413D260();
+    res = BattleSnapshot_GetActiveDialogue();
     unk82 = res[0x82];
     unk83 = res[0x83];
     if (unk82 != D_84186180 || unk83 != D_84186184) {
@@ -510,7 +510,7 @@ u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2) {
     u8 result;
 
     slot = arg2;
-    entry = (&D_841951F8)[arg0];
+    entry = (&sBattleTeams)[arg0];
     if (slot >= entry[8]) {
         return 0xFF;
     }
@@ -789,7 +789,7 @@ void func_84140CFC(void *arg0) {
 }
 
 /* mkdraft:func_84140D68 begin */
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
 
@@ -806,12 +806,12 @@ void func_84140D68(u8 *arg0) {
     idx = arg0[1];
     if (((arg0[8] & 1) == 0) && (arg0[0] == 3)) {
         if (idx != 0) {
-            slot = &(&D_841951F8)[idx];
+            slot = &(&sBattleTeams)[idx];
             party = *slot;
             count = party[8];
             dx = (6 - count) * D_84186BFC;
         } else {
-            slot = &(&D_841951F8)[idx];
+            slot = &(&sBattleTeams)[idx];
             party = *slot;
             count = party[8];
             dx = 0;
@@ -999,35 +999,35 @@ void func_84141278(void *arg0) {
     if (((u8 *)arg0)[8] & 2) {
         return;
     }
-    if ((&D_841951F8)[index][8] < 1) {
+    if ((&sBattleTeams)[index][8] < 1) {
         return;
     }
     ParticleGfx_SetPrimColor_fragment79(D_84186F6C[0], D_84186F6C[1], D_84186F6C[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 1);
-    if ((&D_841951F8)[index][8] < 2) {
+    if ((&sBattleTeams)[index][8] < 2) {
         return;
     }
     offset += 0x43;
     ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 3);
-    if ((&D_841951F8)[index][8] < 3) {
+    if ((&sBattleTeams)[index][8] < 3) {
         return;
     }
     offset += 0x43;
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4), 5);
-    if ((&D_841951F8)[index][8] < 4) {
+    if ((&sBattleTeams)[index][8] < 4) {
         return;
     }
     offset = 0;
     ParticleGfx_SetPrimColor_fragment79(D_84186F68[0], D_84186F68[1], D_84186F68[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + 0x2E), 0);
-    if ((&D_841951F8)[index][8] < 5) {
+    if ((&sBattleTeams)[index][8] < 5) {
         return;
     }
     offset += 0x43;
     ParticleGfx_SetPrimColor_fragment79(D_84186F70[0], D_84186F70[1], D_84186F70[2], 0xFF);
     func_8413F6C0((s16)(((unk_3ADCA0 *)arg0)->unk_12 + D_84186D00 + offset), (s16)(((unk_3ADCA0 *)arg0)->unk_14 + D_84186CF4 + 0x2E), 2);
-    if ((&D_841951F8)[index][8] < 6) {
+    if ((&sBattleTeams)[index][8] < 6) {
         return;
     }
     offset += 0x43;
@@ -1035,7 +1035,7 @@ void func_84141278(void *arg0) {
 }
 
 /* mkdraft:func_84141538 begin */
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 
 
@@ -1051,7 +1051,7 @@ void func_84141538(u8 *arg0) {
     min_count = 4;
     slot = arg0[1];
     if (!(arg0[8] & 2)) {
-        state = (&D_841951F8)[slot];
+        state = (&sBattleTeams)[slot];
         if ((state[2] == 1) && (state[8] >= min_count)) {
             switch (*(u32 *)(arg0 + 4)) {
             case 0:
@@ -1190,7 +1190,7 @@ void func_84141BE0(u8 *arg0)
     {
       for (i = 0; i < 4; i++)
       {
-        move = D_84195208[index][i + 5];
+        move = sBattleActiveMons[index][i + 5];
         if ((move != 0) && (color != 0x12))
         {
           color = Type_IdToChartIndex((u8) func_80062D98((u8) move));
@@ -1208,7 +1208,7 @@ void func_84141BE0(u8 *arg0)
 }
 
 /* mkdraft:func_84141D1C begin */
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern s16 D_84186D84;
 extern void func_8413F640(s16, s16, s32);
 extern s32 func_80062D98(u8);
@@ -1229,11 +1229,11 @@ void func_84141D1C(u8 *state)
 
     row_offset = 0;
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&D_841951F8)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
-    if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&D_841951F8)[side])->active_slot)
+    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->active_slot)
     {
-        type[0] = D_84195208[side][1];
-        type[1] = D_84195208[side][2];
+        type[0] = sBattleActiveMons[side][1];
+        type[1] = sBattleActiveMons[side][2];
     }
     else
     {
@@ -1247,9 +1247,9 @@ void func_84141D1C(u8 *state)
     }
     for (i = 0; i != 4; i++)
     {
-        if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&D_841951F8)[side])->active_slot)
+        if (((unk_3ADCA0 *)state)->unk_04 == ((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->active_slot)
         {
-            move = D_84195208[side][i + 5];
+            move = sBattleActiveMons[side][i + 5];
         }
         else
         {
@@ -1281,11 +1281,11 @@ void func_84141F20(u8 *arg0)
             case 9:
                 for (i = 0; i < 4; i++)
                 {
-                    if (D_84195208[index][i + 5] == 0)
+                    if (sBattleActiveMons[index][i + 5] == 0)
                     {
                         break;
                     }
-                    move = D_84195208[index][i + 5];
+                    move = sBattleActiveMons[index][i + 5];
                     func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C44[i],
                                   ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C4C[i],
                                   func_80062D98(move));
@@ -1293,7 +1293,7 @@ void func_84141F20(u8 *arg0)
                 break;
 
             case 10:
-                move = (((unk_3ADCA0 *)arg0)->unk_04 + D_84195208[index])[5];
+                move = (((unk_3ADCA0 *)arg0)->unk_04 + sBattleActiveMons[index])[5];
                 func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C9C,
                               ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CA0,
                               func_80062D98(move));
@@ -1343,13 +1343,13 @@ void func_8414216C(u8 *arg0) {
     side = arg0[1];
     switch (arg0[0]) {
     case 1:
-        if (*(u16 *)((D_84195218 + side * 0x18) + 8) > 0) {
-            a0 = (*(f32 *)((D_84195218 + side * 0x18) + 4) > 1.0) ? (s32)(u16)*(f32 *)((D_84195218 + side * 0x18) + 4) : (*(f32 *)((D_84195218 + side * 0x18) + 4) > 0.0) ? 1 : 0;
-            s0 = (u16)((*(f32 *)((D_84195218 + side * 0x18) + 4) * D_84186BF0) / *(u16 *)((D_84195218 + side * 0x18) + 8));
-            if (s0 == 0 && *(f32 *)((D_84195218 + side * 0x18) + 4) != 0.0) {
+        if (*(u16 *)((sSideDisplayStates + side * 0x18) + 8) > 0) {
+            a0 = (*(f32 *)((sSideDisplayStates + side * 0x18) + 4) > 1.0) ? (s32)(u16)*(f32 *)((sSideDisplayStates + side * 0x18) + 4) : (*(f32 *)((sSideDisplayStates + side * 0x18) + 4) > 0.0) ? 1 : 0;
+            s0 = (u16)((*(f32 *)((sSideDisplayStates + side * 0x18) + 4) * D_84186BF0) / *(u16 *)((sSideDisplayStates + side * 0x18) + 8));
+            if (s0 == 0 && *(f32 *)((sSideDisplayStates + side * 0x18) + 4) != 0.0) {
                 s0++;
             }
-            func_8413F988(a0, *(u16 *)((D_84195218 + side * 0x18) + 8));
+            func_8413F988(a0, *(u16 *)((sSideDisplayStates + side * 0x18) + 8));
             func_8413F858(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BD4, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BD0, D_84186BF0, s0);
         }
         break;
@@ -1361,7 +1361,7 @@ void func_8414216C(u8 *arg0) {
             if (a0 == 0xFF) {
                 return;
             }
-            m = (Sub58 *)(((u8 **)&D_841951F8)[side] + (u32)a0 * yoff + 0x18);
+            m = (Sub58 *)(((u8 **)&sBattleTeams)[side] + (u32)a0 * yoff + 0x18);
             if (m->hp > 0) {
                 s0 = (m->cur * D_84186BF0) / m->hp;
                 if (s0 == 0 && m->cur != 0) {
@@ -1374,8 +1374,8 @@ void func_8414216C(u8 *arg0) {
         }
         break;
     case 0xC:
-        for (i = 0; i < ((u8 **)&D_841951F8)[side][8]; i++) {
-            m = (Sub58 *)((u8 *)(((Mon58 **)&D_841951F8)[side] + i) + 0x18);
+        for (i = 0; i < ((u8 **)&sBattleTeams)[side][8]; i++) {
+            m = (Sub58 *)((u8 *)(((Mon58 **)&sBattleTeams)[side] + i) + 0x18);
             if (m->hp > 0) {
                 s0 = (m->cur * D_84186BF0) / m->hp;
                 if (s0 == 0 && m->cur != 0) {
@@ -1394,7 +1394,7 @@ void func_8414216C(u8 *arg0) {
     case 0xD:
         yoff = 0x58;
 
-        m = (Sub58 *)(((unk_3ADCA0 *)arg0)->unk_04 * yoff + ((u8 **)&D_841951F8)[side] + 0x18);
+        m = (Sub58 *)(((unk_3ADCA0 *)arg0)->unk_04 * yoff + ((u8 **)&sBattleTeams)[side] + 0x18);
         if (m->hp > 0) {
             s0 = (m->cur * D_84186BF0) / m->hp;
             if (s0 == 0 && m->cur != 0) {
@@ -1411,7 +1411,7 @@ void func_8414216C(u8 *arg0) {
 /* mkdraft:func_841427DC begin */
 // The two-entry party pointer table. The fragment-wide declaration above types
 // the symbol as one pointer, so the table entries are read through a cast.
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern s16 D_84186CFC;
 extern s16 D_84186D64;
 extern s32 func_80064650(u16, u8);
@@ -1456,15 +1456,15 @@ void func_841427DC(u8 *state) {
         case 1:
             func_8413F5F4(((unk_3ADCA0 *)state)->unk_0A + D_84186BD8,
                           ((unk_3ADCA0 *)state)->unk_0C + D_84186BDC,
-                          func_80064650((u16)((BattleSnapshotDisplay *)D_84195218)[side].value,
-                                        ((BattleSnapshotDisplay *)D_84195218)[side].status));
+                          func_80064650((u16)((BattleSnapshotDisplay *)sSideDisplayStates)[side].value,
+                                        ((BattleSnapshotDisplay *)sSideDisplayStates)[side].status));
             break;
         case 11:
             // At most three slots are listed; 0xFF ends the list early.
             for (i = 0; i != 3; i++) {
                 value = func_8413FD04(side, state[2], i);
                 if (value == 0xFF) break;
-                pokemon = &((Party *)((u8 **)&D_841951F8)[side])->mons[(s32)value];
+                pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[(s32)value];
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC,
                               func_80064650(pokemon->hp, pokemon->status));
@@ -1473,8 +1473,8 @@ void func_841427DC(u8 *state) {
             break;
         case 12:
             // Three slots per row; the fourth member wraps to the next row.
-            for (i = 0; i < ((Party *)((u8 **)&D_841951F8)[side])->count; i++) {
-                pokemon = &((Party *)((u8 **)&D_841951F8)[side])->mons[i];
+            for (i = 0; i < ((Party *)((u8 **)&sBattleTeams)[side])->count; i++) {
+                pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[i];
                 func_8413F5F4(((unk_3ADCA0 *)state)->unk_12 + D_84186CF8 + column_offset,
                               ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC + row_offset,
                               func_80064650(pokemon->hp, pokemon->status));
@@ -1486,7 +1486,7 @@ void func_841427DC(u8 *state) {
             }
             break;
         case 13:
-            pokemon = &((Party *)((u8 **)&D_841951F8)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+            pokemon = &((Party *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
             func_8413F5F4(((unk_3ADCA0 *)state)->unk_0A + D_84186D60,
                           ((unk_3ADCA0 *)state)->unk_0C + D_84186D64,
                           func_80064650(pokemon->hp, pokemon->status));
@@ -1556,13 +1556,13 @@ void func_84142EB0(void *arg0) {
     }
 }
 
-extern u8 *func_8413D29C(u8);
+extern u8 *BattleHud_GetSideDisplayState(u8);
 extern void func_8413F390(s16, s16, s16, u16);
 void func_84142F0C(u8 *arg0) {
     s32 var_s0;
     u8 *sp20;
 
-    sp20 = func_8413D29C(((unk_3ADCA0 *)arg0)->unk_01);
+    sp20 = BattleHud_GetSideDisplayState(((unk_3ADCA0 *)arg0)->unk_01);
     var_s0 = ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BDC;
     func_8413F32C(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BCC, var_s0, 11);
     func_8413F390(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BCC + 6, var_s0, 0, *(u8 *)(sp20 + 0xE));
@@ -1588,7 +1588,7 @@ void func_841430D0(u8 *arg0) {
     s16 *x2;
     s16 *x3;
     index = arg0[1];
-    table = &D_84195208[index];
+    table = &sBattleActiveMons[index];
     i = 0; do {
         color = (*table)[i + 5];
         if (color == 0) break;
@@ -1625,8 +1625,8 @@ void func_8414327C(u8 *arg0) {
     u16 power;
     u8 index;
     index = ((Unk8414327C *)arg0)->index;
-    move = D_84195208[index][((Unk8414327C *)arg0)->unk4 + 5];
-    pp = D_84195208[index][((Unk8414327C *)arg0)->unk4 + 9];
+    move = sBattleActiveMons[index][((Unk8414327C *)arg0)->unk4 + 5];
+    pp = sBattleActiveMons[index][((Unk8414327C *)arg0)->unk4 + 9];
 
     y = ((Unk8414327C *)arg0)->unkC + D_84186CA0;
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0], D_84186F94[1], D_84186F94[2], 0xFF);
@@ -1647,7 +1647,7 @@ void func_8414327C(u8 *arg0) {
 }
 /* mkdraft:func_8414327C end */
 
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern u8 func_8413FD04(u8,u8,u8);
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1665,7 +1665,7 @@ void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
     for (column = 0; column != 3; column++) {
         slot = func_8413FD04(side, state[2], column);
         if (slot == 255) break;
-        pokemon = (Candidate84141D1CPokemon *)(((u8 **)&D_841951F8)[side] + slot * 88 + 24);
+        pokemon = (Candidate84141D1CPokemon *)(((u8 **)&sBattleTeams)[side] + slot * 88 + 24);
         y = ((unk_3ADCA0 *)state)->unk_14 + D_84186CFC;
         func_8413F32C(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset, y, 11);
         func_8413F390(((unk_3ADCA0 *)state)->unk_12 + D_84186D04 + column_offset + 6, y, 0, pokemon->level);
@@ -1677,7 +1677,7 @@ void BattlePanel_DrawPartyLevelHpColumns(u8 *state) {
     }
 }
 
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern s16 D_84186CFC,D_84186D04,D_84186D08,D_84186D0C,D_84186D10,D_84186D14;
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1692,10 +1692,10 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
   side = state[1];
   x = 0;
   row = 0;
-  for (party_slot = 0; party_slot < ((Candidate84141D1CParty **) (&D_841951F8))[side]->count; party_slot++)
+  for (party_slot = 0; party_slot < ((Candidate84141D1CParty **) (&sBattleTeams))[side]->count; party_slot++)
   {
     u16 y;
-    pokemon = &((Candidate84141D1CParty **) (&D_841951F8))[side]->mons[party_slot];
+    pokemon = &((Candidate84141D1CParty **) (&sBattleTeams))[side]->mons[party_slot];
     y = ((*((s16 *) (state + 20))) + D_84186CFC) + row;
     func_8413F32C(((*((s16 *) (state + 18))) + D_84186D04) + x, y, 11);
     func_8413F390((((*((s16 *) (state + 18))) + D_84186D04) + x) + 6, y, 0, pokemon->level);
@@ -1713,7 +1713,7 @@ void BattlePanel_DrawPartyLevelHpGrid(u8 *state)
 
 }
 
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern s16 D_84186D54,D_84186D64,D_84186D68,D_84186D6C,D_84186D70,D_84186D74,D_84186D84,D_84186D88,D_84186D8C,D_84186D90;
 extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1729,7 +1729,7 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     u8 move_pp;
     Candidate84141D1CPokemon *pokemon;
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&D_841951F8)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
     y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D64;
     row_offset = 0;
     func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D54, y, 11);
@@ -1740,9 +1740,9 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D70, y, 0, pokemon->max_hp);
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0],D_84186F94[1],D_84186F94[2],255);
     for (move_slot = 0; move_slot != 4; move_slot++) {
-        if (((unk_3ADCA0 *)state)->unk_04 == (((u8 **)&D_841951F8)[side])[10]) {
-            move_id = D_84195208[side][move_slot + 5];
-            move_pp = D_84195208[side][move_slot + 9];
+        if (((unk_3ADCA0 *)state)->unk_04 == (((u8 **)&sBattleTeams)[side])[10]) {
+            move_id = sBattleActiveMons[side][move_slot + 5];
+            move_pp = sBattleActiveMons[side][move_slot + 9];
         } else {
             move_id = pokemon->moves[move_slot];
             move_pp = pokemon->pps[move_slot];
@@ -1858,7 +1858,7 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
     }
 }
 
-extern u8 *func_8413D29C(u8);
+extern u8 *BattleHud_GetSideDisplayState(u8);
 void func_84143FF4(void *arg0) {
     u8 sp1F[4];
     u8 temp_a0;
@@ -1866,7 +1866,7 @@ void func_84143FF4(void *arg0) {
 
     temp_a0 = ((unk_3ADCA0 *)arg0)->unk_01;
     sp1F[3] = temp_a0;
-    temp_v0 = func_8413D29C(temp_a0);
+    temp_v0 = BattleHud_GetSideDisplayState(temp_a0);
     if (temp_v0[0x10] != 0) {
         func_8004972C(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
     } else {
@@ -1876,7 +1876,7 @@ void func_84143FF4(void *arg0) {
         ((unk_3ADCA0 *)arg0)->unk_0A + D_84186BBC,
         ((unk_3ADCA0 *)arg0)->unk_0C + D_84186BC0,
         1,
-        ((u8 **)&D_841951F8)[sp1F[3]] + 0x48C);
+        ((u8 **)&sBattleTeams)[sp1F[3]] + 0x48C);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
@@ -1884,13 +1884,13 @@ extern void func_84143E64(u16, u16, s32, u16, s32);
 void func_841440B4(void *arg0) {
     u8 *temp_v0;
 
-    temp_v0 = func_8413D29C((*(u8 *)((u8 *)(arg0) + (1))));
+    temp_v0 = BattleHud_GetSideDisplayState((*(u8 *)((u8 *)(arg0) + (1))));
     func_84143E64(((*(s16 *)((u8 *)(arg0) + (0xA))) + D_84186BBC) & 0xFFFF, ((*(s16 *)((u8 *)(arg0) + (0xC))) + D_84186BC0) & 0xFFFF, (*(u8 *)((u8 *)(temp_v0) + (0xF))), (*(u16 *)((u8 *)(temp_v0) + (0xC))), (*(s32 *)((u8 *)(temp_v0) + (0))));
 }
 
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern s32 func_80062CE0(u8);
-extern u8 *func_8413D29C(u8);
+extern u8 *BattleHud_GetSideDisplayState(u8);
 
 
 void func_84144118(u8 *arg0) {
@@ -1902,14 +1902,14 @@ void func_84144118(u8 *arg0) {
     u8 *slot;
 
     index = ((unk_3ADCA0 *)arg0)->unk_01;
-    slot = func_8413D29C(index);
+    slot = BattleHud_GetSideDisplayState(index);
     for (i = 0; i != 4; i++) {
-        move_id = D_84195208[index][i + 5];
+        move_id = sBattleActiveMons[index][i + 5];
         if (move_id == 0) {
             break;
         }
-        bit_byte = (u8)((s32)(*(u8 *)(((u8 **)&D_841951F8)[index] + 0xA)) / 2);
-        bit_offset = (u8)(((s32)(*(u8 *)(((u8 **)&D_841951F8)[index] + 0xA)) % 2) * 4);
+        bit_byte = (u8)((s32)(*(u8 *)(((u8 **)&sBattleTeams)[index] + 0xA)) / 2);
+        bit_offset = (u8)(((s32)(*(u8 *)(((u8 **)&sBattleTeams)[index] + 0xA)) % 2) * 4);
         if ((*(u8 *)((slot + 0x11) + bit_byte)) & (1 << (bit_offset + i))) {
             func_8004972C(D_84186F90[0], D_84186F90[1], D_84186F90[2], 0xFF);
         } else {
@@ -1930,7 +1930,7 @@ void func_841442BC(void *arg0)
     u8 index;
 
     index = ((u8 *)arg0)[1];
-    id = (((unk_3ADCA0 *)arg0)->unk_04 + D_84195208[index])[5];
+    id = (((unk_3ADCA0 *)arg0)->unk_04 + sBattleActiveMons[index])[5];
     func_80048E30(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CB8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CBC, func_80062CE0(id), 1);
     func_800496A4(1, 0);
     text = func_8413E490(id);
@@ -1944,7 +1944,7 @@ void func_841442BC(void *arg0)
 
 extern u8 func_8413FD04(u8 arg0, u8 arg1, u8 arg2);
 extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
-extern u8 * D_841951F8;
+extern u8 * sBattleTeams;
 void BattleUi_DrawNameRow(void *row) {
     s32 i;
     u16 x;
@@ -1956,14 +1956,14 @@ void BattleUi_DrawNameRow(void *row) {
     for (i = 0; i < 3; i++) {
         slot = func_8413FD04(kind, ((u8 *)row)[2], i);
         if (slot == 0xFF) break;
-        entry = ((u8 **)&D_841951F8)[kind] + slot * 88;
+        entry = ((u8 **)&sBattleTeams)[kind] + slot * 88;
         func_84143E64(*(s16 *)((u8 *)row + 18) + D_84186D18 + x, *(s16 *)((u8 *)row + 20) + D_84186D1C, entry[24], *(u16 *)(entry + 46), (s32)(entry + 76));
         x += 67;
     }
 }
 
 /* mkdraft:func_84144514 begin */
-extern u8 * D_841951F8;
+extern u8 * sBattleTeams;
 extern void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4);
 
 #ifndef M2C_FIELD
@@ -1986,7 +1986,7 @@ void func_84144514(void *arg0) {
     // rotation). 135 -> 0, no code emitted (condition CSEs into the real load).
     if (M2C_FIELD(arg0, u8 *, 1) == 0) {
     }
-    var_t0 = &(&D_841951F8)[M2C_FIELD(arg0, u8 *, 1)];
+    var_t0 = &(&sBattleTeams)[M2C_FIELD(arg0, u8 *, 1)];
     var_v1 = *var_t0;
     for (var_s2 = 0; var_s2 < (s32) var_v1[8]; var_s2++) {
         func_84143E64((M2C_FIELD(arg0, s16 *, 0x12) + D_84186D18 + var_s3) & 0xFFFF, (M2C_FIELD(arg0, s16 *, 0x14) + D_84186D1C + var_s4) & 0xFFFF, (s32) M2C_FIELD(var_v1, u8 *, var_s2 * 0x58 + 0x18), M2C_FIELD(var_v1, u16 *, var_s2 * 0x58 + 0x2E), (s32) (var_v1 + var_s2 * 0x58 + 0x4C));
@@ -2001,13 +2001,13 @@ void func_84144514(void *arg0) {
 /* mkdraft:func_84144514 end */
 
 /* mkdraft:func_84144634 begin */
-extern u8 *D_841951F8;
+extern u8 *sBattleTeams;
 extern void func_80048E30(void *, s32, s32, s32, s32);
 extern s32 func_80062CE0(u8);
 
 // Draws the selected party Pokemon panel: the text blob at pokemon+0x34, one
 // row per move slot, then the name label and image at +1,+1 in dark gray and
-// again at the origin in white. Move ids come from D_84195208 when the selected
+// again at the origin in white. Move ids come from sBattleActiveMons when the selected
 // slot is the active battler, and from the party record otherwise.
 
 
@@ -2021,12 +2021,12 @@ void func_84144634(u8 *state) {
     Candidate84141D1CPokemon *pokemon;
 
     side = state[1];
-    pokemon = &((Candidate84141D1CParty *)((u8 **)&D_841951F8)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
+    pokemon = &((Candidate84141D1CParty *)((u8 **)&sBattleTeams)[side])->mons[((unk_3ADCA0 *)state)->unk_04];
     row = 0;
     func_800495F8(((unk_3ADCA0 *)state)->unk_0A + D_84186D98, ((unk_3ADCA0 *)state)->unk_0C + D_84186D9C, 1, (void *)((char *)pokemon + 0x34));
     for (i = 0; i != 4; i++) {
-        if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&D_841951F8)[side][0xA]) {
-            move = D_84195208[side][i + 5];
+        if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&sBattleTeams)[side][0xA]) {
+            move = sBattleActiveMons[side][i + 5];
         } else {
             move = pokemon->moves[i];
         }
@@ -2034,8 +2034,8 @@ void func_84144634(u8 *state) {
         row = row + 23;
     }
     func_800496A4(1, 0);
-    if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&D_841951F8)[side][0xA]) {
-        name = D_84195208[side][0];
+    if (((unk_3ADCA0 *)state)->unk_04 == ((u8 **)&sBattleTeams)[side][0xA]) {
+        name = sBattleActiveMons[side][0];
     } else {
         name = pokemon->unk_00[0];
     }
@@ -2070,7 +2070,7 @@ void func_84144A00(void *arg0) {
     u8 sp20[0x28];
 
     index = ((unk_3ADCA0 *)arg0)->unk_01;
-    func_8004C54C(0x1A, D_84195200[index] + 0x34);
+    func_8004C54C(0x1A, sBattleActivePartyMons[index] + 0x34);
     func_8004C8A0(
         sp20 + 4,
         0x28,
@@ -2097,7 +2097,7 @@ void func_84144A90(void *arg0) {
     i = 0;
     acc = 0;
     cnt = 0;
-    pool = func_8413D254();
+    pool = BattleSnapshot_GetActiveTextBlock();
     func_8004989C(D_84186E18);
     for (; i < *(u8 *)(pool + 0x182); acc += ret, i++) {
         ret = func_800472E0(((u8 (*)[0x80])pool)[i]);
@@ -2118,7 +2118,7 @@ void func_84144B98(void *arg0) {
         s32 pad;
     } local;
 
-    local.resource = func_8413D260();
+    local.resource = BattleSnapshot_GetActiveDialogue();
     func_8004989C(D_84186E18);
     func_800495BC(((unk_3ADCA0 *)arg0)->unk_0A + D_84186E10, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186E14, local.resource);
 }
@@ -2610,12 +2610,12 @@ void func_841465CC(u8 *arg0) {
     ((unk_3ADCA0 *)arg0)->unk_10 = D_84186C98;
 }
 
-extern u8 * D_841951F8;
+extern u8 * sBattleTeams;
 void func_84146610(u8 *arg0) {
     u8 index = arg0[1];
     u8 subindex = arg0[2];
     *(u16 *)(arg0 + 0xA) = D_84186CD4[index];
-    if (index == 1 && subindex == 0 && ((u8 **)&D_841951F8)[index][2] == 1) {
+    if (index == 1 && subindex == 0 && ((u8 **)&sBattleTeams)[index][2] == 1) {
         *(u16 *)(arg0 + 0xC) = D_84186CDE;
     } else {
         *(u16 *)(arg0 + 0xC) = D_84186CD8[index * 2 + subindex];
@@ -2686,7 +2686,7 @@ void func_84146884(u8 *arg0) {
     s32 temp_a1_2;
 
     temp_v0 = arg0[1];
-    temp_v1 = &((u8 **)&D_841951F8)[temp_v0];
+    temp_v1 = &((u8 **)&sBattleTeams)[temp_v0];
     temp_a1 = temp_v0 * 2;
     if ((*temp_v1)[2] == 1) {
         temp_a1_2 = temp_v0 * 2;
@@ -2833,11 +2833,11 @@ void func_84146D98(u8 *arg0, u8 *arg1) {
     arg0[0x25] = 0xFF;
 }
 
-extern u8 func_8413D26C(u8, u8);
+extern u8 BattleHud_GetSideControllerPort(u8, u8);
 void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
     switch (element[0]) {
     case 0:
-        func_84146D98(element, D_84186F44 + func_8413D26C(element[1], element[2]) * 3);
+        func_84146D98(element, D_84186F44 + BattleHud_GetSideControllerPort(element[1], element[2]) * 3);
         break;
     case 1:
     case 2:
@@ -2849,7 +2849,7 @@ void BattleUi_UpdateElementColor(u8 *element, s32 palette_index) {
     case 14:
     case 15:
     case 28:
-        func_84146D98(element, D_84186F50 + func_8413D26C(element[1], element[2]) * 3);
+        func_84146D98(element, D_84186F50 + BattleHud_GetSideControllerPort(element[1], element[2]) * 3);
         break;
     case 16:
     case 17:
@@ -3450,7 +3450,7 @@ void func_841480C0(u8 *arg0) {
 void func_84148128(u8 *arg0) {
     s32 temp_v1;
 
-    temp_v1 = func_8413D26C((*(u8 *)((u8 *)(arg0) + (1))), (*(u8 *)((u8 *)(arg0) + (2)))) & 0xFF;
+    temp_v1 = BattleHud_GetSideControllerPort((*(u8 *)((u8 *)(arg0) + (1))), (*(u8 *)((u8 *)(arg0) + (2)))) & 0xFF;
     if ((*(u8 *)((u8 *)(arg0) + (0))) == 1) {
         if (((s32) (*(u8 *)((u8 *)(arg0) + (9))) / 4) & 1) {
             func_84146D98(arg0, D_84186F3C);
@@ -3460,7 +3460,7 @@ void func_84148128(u8 *arg0) {
     }
 }
 
-extern void func_8413D2C0(u8, s32);
+extern void BattleSelection_SetSideUiReady(u8, s32);
 void func_841481BC(void *arg0) {
     u8 *state = arg0;
 
@@ -3488,7 +3488,7 @@ void func_841481BC(void *arg0) {
             break;
     }
     if (state[8] & 4) {
-        func_8413D2C0(state[1], 0);
+        BattleSelection_SetSideUiReady(state[1], 0);
     }
     if (--state[9] == 0) {
         state[3] = 0;
@@ -3499,13 +3499,13 @@ void func_841481BC(void *arg0) {
     }
 }
 
-extern void func_8413D2C0(u8 arg0, s32 arg1);
+extern void BattleSelection_SetSideUiReady(u8 arg0, s32 arg1);
 void func_841482BC(void) {
     u8 *p;
     u8 *end;
     u8 *next;
-    func_8413D2C0(0, 1);
-    func_8413D2C0(1, 1);
+    BattleSelection_SetSideUiReady(0, 1);
+    BattleSelection_SetSideUiReady(1, 1);
     p = D_84186188; end = D_841869A8;
     do { func_841481BC(p); next = p + 0x28; p = next; } while (p != end);
 }

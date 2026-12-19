@@ -35,15 +35,15 @@ void func_84154820(u8 arg0, u8 arg1) {
 }
 /* mkdraft:func_84154820 end */
 
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 void func_841548CC(u8 arg0) {
-    D_8419E780[arg0 * 0xCC] = D_841951F8[arg0][8];
-    D_8419E780[arg0 * 0xCC + 1] = D_841951F8[arg0][0xA];
-    D_8419E780[arg0 * 0xCC + 2] = D_841951F8[arg0][9];
-    D_8419E780[arg0 * 0xCC + 3] = D_841951F8[arg0][0xB];
-    D_8419E780[arg0 * 0xCC + 4] = D_841951F8[arg0][0xC];
-    D_8419E780[arg0 * 0xCC + 5] = D_841951F8[arg0][0xD];
-    D_8419E780[arg0 * 0xCC + 6] = D_841951F8[arg0][0xE];
+    D_8419E780[arg0 * 0xCC] = sBattleTeams[arg0][8];
+    D_8419E780[arg0 * 0xCC + 1] = sBattleTeams[arg0][0xA];
+    D_8419E780[arg0 * 0xCC + 2] = sBattleTeams[arg0][9];
+    D_8419E780[arg0 * 0xCC + 3] = sBattleTeams[arg0][0xB];
+    D_8419E780[arg0 * 0xCC + 4] = sBattleTeams[arg0][0xC];
+    D_8419E780[arg0 * 0xCC + 5] = sBattleTeams[arg0][0xD];
+    D_8419E780[arg0 * 0xCC + 6] = sBattleTeams[arg0][0xE];
 }
 
 extern void func_84156550(void);
@@ -78,10 +78,10 @@ void func_84154948(u8 arg0) {
     }
     func_84154C10(a + 8, arg0);
     if (!o) { } // FAKE
-    func_841551D4(b + 8, o, D_841951F8[other][0xA]);
-    // volatile view: retail reloads D_841951F0 after the first flag store.
-    sFlags.a = (*(u8 *volatile *)&D_841951F0)[0x9C4];
-    sFlags.b = (*(u8 *volatile *)&D_841951F0)[0x9C5];
+    func_841551D4(b + 8, o, sBattleTeams[other][0xA]);
+    // volatile view: retail reloads sBattleContext after the first flag store.
+    sFlags.a = (*(u8 *volatile *)&sBattleContext)[0x9C4];
+    sFlags.b = (*(u8 *volatile *)&sBattleContext)[0x9C5];
 }
 
 void func_84154AD4(void) {
@@ -111,7 +111,7 @@ u8 *func_84154B64(u8 arg0) {
 
 s32 func_84154B9C(u8 arg0, u16 arg1) {
     s32 i = 0;
-    u8 *record = D_841951F8[arg0];
+    u8 *record = sBattleTeams[arg0];
 
     for (; i < record[8]; i++) {
         if ((*(u16 *)(record + i * 0x58 + 0x3E) != 0) && (*(u8 *)(record + i * 0x58 + 0x3C) & arg1)) {
@@ -123,8 +123,8 @@ s32 func_84154B9C(u8 arg0, u16 arg1) {
 
 
 void func_84154C10(u8 *arg0, u8 arg1) {
-    u8 *value = D_84195208[arg1];
-    u8 *aux = D_84195200[arg1];
+    u8 *value = sBattleActiveMons[arg1];
+    u8 *aux = sBattleActivePartyMons[arg1];
     arg0[0] = value[0];
     arg0[1] = aux[1];
     ((unk_D_84195200 *)arg0)->unk_26 = aux[0x24];
@@ -187,7 +187,7 @@ void func_84154C10(u8 *arg0, u8 arg1) {
 
 void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
     u8 *p;
-    p = D_841951F8[arg1] + arg2 * 88 + 0x18;
+    p = sBattleTeams[arg1] + arg2 * 88 + 0x18;
     arg0[0] = p[0];
     arg0[1] = p[1];
     ((unk_D_84195200 *)arg0)->unk_26 = p[0x24];
@@ -246,14 +246,14 @@ void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
     *(s32 *)(arg0 + 0x48) = 0;
 }
 
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 
 
 s32 func_84154FC4(u8 *arg0, u8 arg1, u8 arg2) {
     u8 *side;
     u8 *state;
 
-    state = D_841951F8[arg1] + arg2 * 0x58;
+    state = sBattleTeams[arg1] + arg2 * 0x58;
     side = D_8419E780 + (u32)arg1 * 0xCC + (u32)arg2 * 0x14;
 
     arg0[0] = state[0x18];
@@ -329,8 +329,8 @@ void func_841551D4(u8 *arg0, u8 arg1, u8 arg2) {
 
     sp1C = func_841565E0(arg1);
     temp_v0 = func_84156590(arg1, arg2);
-    temp_v1 = D_84195208[arg1];
-    temp_a1 = D_841951F8[arg1] + arg2 * 0x58 + 0x18;
+    temp_v1 = sBattleActiveMons[arg1];
+    temp_a1 = sBattleTeams[arg1] + arg2 * 0x58 + 0x18;
     arg0[0] = temp_v1[0];
     arg0[1] = temp_v0[0xB];
     *(s16 *)(arg0 + 0x26) = temp_a1[0x24];
@@ -392,7 +392,7 @@ void func_841551D4(u8 *arg0, u8 arg1, u8 arg2) {
 
 void func_8415541C(u8 *arg0, u8 arg1, u8 arg2) {
     u8 *value;
-    value = D_841951F8[arg1] + arg2 * 0x58;
+    value = sBattleTeams[arg1] + arg2 * 0x58;
     arg0[0] = value[0x1A];
     value += 0x18;
     arg0[1] = value[3];

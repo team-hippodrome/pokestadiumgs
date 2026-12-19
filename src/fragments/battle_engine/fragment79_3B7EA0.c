@@ -164,7 +164,7 @@ void func_84148AC8(u8 *arg0) {
     s32 i;
 
     for (i = 0; i != 4; i++) {
-        arg0[1] = D_84195208[arg0[0]][i + 5];
+        arg0[1] = sBattleActiveMons[arg0[0]][i + 5];
         func_841487A8(arg0);
     }
 }
@@ -182,7 +182,7 @@ void func_84148B40(u8 *arg0) {
     }
 }
 
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 u8 func_84148BB4(u8 arg0) {
     u8 index;
     s32 result;
@@ -202,7 +202,7 @@ u8 func_84148BB4(u8 arg0) {
         return 0;
     }
     if ((result & 0x12) || (ptr[0x15] & 0x20)) {
-        return D_841951F8[index][1];
+        return sBattleTeams[index][1];
     }
     return 0xFF;
 }
@@ -246,7 +246,7 @@ s32 func_84148C74(u8 arg0) {
 }
 /* mkdraft:func_84148C74 end */
 
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 extern u8 func_80062CE0(u8);
 extern s32 func_84156800(u8 *, s32);
 void func_84148D54(u8 arg0) {
@@ -295,10 +295,10 @@ void func_84148D54(u8 arg0) {
     func_84149D0C(&sp70);
     hp = sp70.dmg;
     func_841485A4(&r1, sp70.dmg, *(u16 *)(sp70.unk_14 + 0x2A));
-    func_84156800(D_84195200[arg0] + 0x34, 0);
+    func_84156800(sBattleActivePartyMons[arg0] + 0x34, 0);
     if (arg0 * 4) {} // FAKE: orders the arg0 * 4 spill slot
-    for (i = 0; i < D_841951F8[arg0][8]; i++) {
-        ent = D_841951F8[arg0] + i * 0x58 + 0x18;
+    for (i = 0; i < sBattleTeams[arg0][8]; i++) {
+        ent = sBattleTeams[arg0] + i * 0x58 + 0x18;
         if (((unk_D_84195200 *)ent)->unk_26 != 0) {
             score = 0;
             if (i != own[1]) {
@@ -336,7 +336,7 @@ void func_84148D54(u8 arg0) {
                 if (r2 < 0x80 && r0 >= 0xB3) {
                     score += func_8003570C() % 41 + 10;
                 }
-                if (((unk_D_84195200 *)D_84195200[other])->unk_26 < hp) {
+                if (((unk_D_84195200 *)sBattleActivePartyMons[other])->unk_26 < hp) {
                     score -= 0x50;
                 }
                 if (best_score < score || (score == best_score && (best_idx == -1 || (func_8003570C() & 1)))) {
@@ -362,7 +362,7 @@ void func_84148D54(u8 arg0) {
 
 
 /* mkdraft:func_84149294 begin */
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 // The definition takes a u8 battler index (//@src/fragments/79/fragment79_3B9B80.c),
 // but this prototype is s32 so that IDO passes the index through instead of
 // masking it with andi at each call site.
@@ -378,17 +378,17 @@ void func_84149294(u8 arg0) {
     s32 add;
     u8 **ptr;
 
-    // (1 - arg0) selects the other battler's entry; D_841951F8 is a
+    // (1 - arg0) selects the other battler's entry; sBattleTeams is a
     // two-element table (func_8414A3E8 walks both entries).
     idx = (1 - arg0) & 0xFF;
     add = 0;
     D_8419D7B0[0] = 0;
     D_8419D7B0[1] = 0;
     if (func_8414A3C0(idx, 4) == 0) {
-        ptr = &D_841951F8[arg0];
-        if (!(D_84195208[idx][17] & 0x80) && ((*ptr)[9] >= 2)) {
+        ptr = &sBattleTeams[arg0];
+        if (!(sBattleActiveMons[idx][17] & 0x80) && ((*ptr)[9] >= 2)) {
             func_84148D54(arg0);
-            if ((D_84195208[arg0][13] & 0x10) && (D_84195208[arg0][23] == 1)) {
+            if ((sBattleActiveMons[arg0][13] & 0x10) && (sBattleActiveMons[arg0][23] == 1)) {
                 add = 80;
             }
             D_8419D7B0[1] = (D_8419D7B0[1] + add >= 0x100) ? 0xFF : D_8419D7B0[1] + add;
@@ -541,7 +541,7 @@ void func_841497E8(void *arg0) {
 
 // Same code as fragment80's MoveDamage_ApplyEffect_fragment80; GS reads the level at
 // 0xC and HP at 0x28 of the Pokemon records, and effect 41 deals the move's power only
-// while bit 27 of the word at (D_841951F0 + 0x9D4)->0x40 is set (0 damage otherwise).
+// while bit 27 of the word at (sBattleContext + 0x9D4)->0x40 is set (0 damage otherwise).
 //@src/fragments/80/fragment80_41A5F0.c
 void func_84149928(void *arg0) {
     Fragment79DamageContext *ctx = arg0;
@@ -558,7 +558,7 @@ void func_84149928(void *arg0) {
         }
         return;
     case 41:
-        if ((((unk_D_841951F0_9D4 *)D_841951F0->unk_9D4))->unk_40_27) {
+        if ((((unk_D_841951F0_9D4 *)sBattleContext->unk_9D4))->unk_40_27) {
             ctx->damage = ctx->power;
         } else {
             ctx->damage = 0;

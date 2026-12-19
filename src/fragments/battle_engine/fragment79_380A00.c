@@ -176,7 +176,7 @@ s32 func_84111868(s32 arg0, u8 *arg1, u8 *arg2) {
     return 0;
 }
 
-extern s32 D_841951F8[];
+extern s32 sBattleTeams[];
 extern void _bzero(void *, s32);
 void BattleAnim_AllocateSideObjects(void) {
     D_84191200[0] = main_pool_alloc(2040, 0);
@@ -185,12 +185,12 @@ void BattleAnim_AllocateSideObjects(void) {
     _bzero(D_84191200[1], 2040);
     D_84191208 = (u8 *)D_84191200[0];
     D_8419120C = (u8 *)D_84191200[1];
-    D_84191208->unk_66C = (s32)D_84195208[0];
-    D_8419120C->unk_66C = (s32)D_84195208[1];
-    D_84191208->unk_670 = D_841951F8[0];
-    D_84191208->unk_674 = (s32)D_84195200[0];
-    D_8419120C->unk_670 = D_841951F8[1];
-    D_8419120C->unk_674 = (s32)D_84195200[1];
+    D_84191208->unk_66C = (s32)sBattleActiveMons[0];
+    D_8419120C->unk_66C = (s32)sBattleActiveMons[1];
+    D_84191208->unk_670 = sBattleTeams[0];
+    D_84191208->unk_674 = (s32)sBattleActivePartyMons[0];
+    D_8419120C->unk_670 = sBattleTeams[1];
+    D_8419120C->unk_674 = (s32)sBattleActivePartyMons[1];
     D_84193FA0 = main_pool_alloc(148, 0);
 }
 
@@ -2351,10 +2351,10 @@ void BattleAnim_InitializeCategoryAction(u8 *arg0) {
 }
 
 void func_841175D4(s32 arg0) {
-    extern f32 func_8413D358(s32);
+    extern f32 BattleHud_GetDisplayedHp(s32);
     s32 temp_v0;
 
-    if ((func_8413D358(func_8411E1F8(arg0) & 0xFF) == 0.0f) &&
+    if ((BattleHud_GetDisplayedHp(func_8411E1F8(arg0) & 0xFF) == 0.0f) &&
         (D_841911F8 == 0)) {
         temp_v0 = *(s16 *)((u8 *)(u32)arg0 + 0x7E8) + 0x32;
         if (temp_v0 < (s32)*(u8 *)((u8 *)(u32)arg0 + 0x61A)) {

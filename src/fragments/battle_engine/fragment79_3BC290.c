@@ -36,14 +36,14 @@ void BattleEffects_PlanCalculatedRecovery(void *state, u8 side, u8 move) {
         }
     }
 }
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 
 void func_8414CB10(void *arg0, u8 arg1, u8 arg2) {
     unk_func_8414CB10 info; //! bug: never filled in before info.mon is read
     u8 *mon;
     u8 *selected;
 
-    if (D_841951F8[arg1][9] == 1) {
+    if (sBattleTeams[arg1][9] == 1) {
         *(u16 *)((u8 *)(u32)arg0 + arg1 * 2 + 0xE) = 0;
     }
     mon = info.mon;
@@ -185,7 +185,7 @@ void func_8414CF74(s32 arg0, u8 arg1, u8 arg2) {
     ((unk_D_84195200 *)value)->unk_1A = *(s32 *)(rec + 0xC) >> 2;
 }
 extern void func_84154FC4(void *, u8, u8);
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 
 void func_8414D008(void *state, u8 side, u8 move) {
     s32 hp;
@@ -209,7 +209,7 @@ void func_8414D008(void *state, u8 side, u8 move) {
     }
     hp = *(s32 *)(calc + 0x24);
     for (i = (*(u8 **)(calc + 0x18))[0]; i >= 0; i--) {
-        if (i != (*(u8 **)(calc + 0x18))[1] && *(u8 *)((u8 *)D_841951F8[side] + i * 0x58 + 0x3C) == 0) {
+        if (i != (*(u8 **)(calc + 0x18))[1] && *(u8 *)((u8 *)sBattleTeams[side] + i * 0x58 + 0x3C) == 0) {
             func_84154FC4(inner, side, i);
             *(u8 **)(calc + 0x10) = inner;
             func_84149D0C(calc);

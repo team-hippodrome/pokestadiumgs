@@ -4,27 +4,27 @@
 #include "615D0.h"
 
 
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 void BattleMoveState_RefreshSelectedStats(u8 side) {
     u8 *stat_base;
     u8 selected_record;
 
-    selected_record = D_841951F8[side][10];
+    selected_record = sBattleTeams[side][10];
     stat_base = (u8 *)((MoveStatSide *)D_8419EE00 + side) + selected_record * sizeof(MoveStatRecord);
-    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->attack, *(u16 *)(stat_base + 32), D_84195208[side][30]);
-    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->defense, *(u16 *)(stat_base + 34), D_84195208[side][31]);
-    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->speed, *(u16 *)(stat_base + 36), D_84195208[side][32]);
-    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->special_attack, *(u16 *)(stat_base + 38), D_84195208[side][33]);
-    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->special_defense, *(u16 *)(stat_base + 40), D_84195208[side][34]);
+    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->attack, *(u16 *)(stat_base + 32), sBattleActiveMons[side][30]);
+    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->defense, *(u16 *)(stat_base + 34), sBattleActiveMons[side][31]);
+    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->speed, *(u16 *)(stat_base + 36), sBattleActiveMons[side][32]);
+    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->special_attack, *(u16 *)(stat_base + 38), sBattleActiveMons[side][33]);
+    func_84125508((u8 *)&((MoveStatSide *)D_8419EE00 + side)->special_defense, *(u16 *)(stat_base + 40), sBattleActiveMons[side][34]);
     stat_base = (u8 *)((MoveStatSide *)D_8419EE00 + side);
-    if (D_84195200[side][36] & 0x40) {
+    if (sBattleActivePartyMons[side][36] & 0x40) {
         *(u16 *)(stat_base + 12) >>= 2;
     }
-    if (D_84195200[side][36] & 0x10) {
+    if (sBattleActivePartyMons[side][36] & 0x10) {
         *(u16 *)(stat_base + 8) >>= 1;
     }
-    ((MoveStatSide *)D_8419EE00)[side].records[D_841951F8[side][10]].unk_0B = D_84195200[side][1];
-    ((MoveStatSide *)D_8419EE00)[1 - side].records[D_841951F8[1 - side][10]].unk_0B = D_84195200[1 - side][1];
+    ((MoveStatSide *)D_8419EE00)[side].records[sBattleTeams[side][10]].unk_0B = sBattleActivePartyMons[side][1];
+    ((MoveStatSide *)D_8419EE00)[1 - side].records[sBattleTeams[1 - side][10]].unk_0B = sBattleActivePartyMons[1 - side][1];
 }
 
 void func_84155A1C(void) {
@@ -41,7 +41,7 @@ void BattleMoveState_CopySelectedMoves(u8 side) {
     base = D_8419EE00 + side * 0x132;
     current = base + 2;
     selected = base;
-    selected += D_841951F8[side][0xA] * 0x18;
+    selected += sBattleTeams[side][0xA] * 0x18;
     selected += 0x12;
     for (i = 0; i < 4; i++) {
         current[i + 1] = selected[i + 1];
@@ -77,8 +77,8 @@ void BattleMoveState_ApplySelectedMoveEffects(u8 side, u8 move) {
 
     effect = func_80062D20(move);
     other = 1 - side;
-    selected = D_841951F8[side][0xA];
-    opposing = D_841951F8[other][0xA];
+    selected = sBattleTeams[side][0xA];
+    opposing = sBattleTeams[other][0xA];
     switch (effect) {
         case 0x59:
             func_84156674(side, selected, 0x4);
@@ -97,9 +97,9 @@ void BattleMoveState_UpdateMoveSlot(u8 side, u8 slot) {
     u8 selected;
     u8 move;
 
-    selected = D_841951F8[side][10];
+    selected = sBattleTeams[side][10];
     if (slot < 4) {
-        move = D_84195208[side][(u32)slot + 5];
+        move = sBattleActiveMons[side][(u32)slot + 5];
         ((MoveStatSide *)D_8419EE00)[side].records[selected].moves[(u32)slot] = move;
         ((MoveStatSide *)D_8419EE00)[side].moves[(u32)slot] = move;
         BattleMoveState_ApplySelectedMoveEffects(side, move);
@@ -123,7 +123,7 @@ u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
     best_power = 1;
     for (slot = 0; slot < 4; slot++) {
         if (active_side == side) {
-            move = D_84195208[active_side][slot + 5];
+            move = sBattleActiveMons[active_side][slot + 5];
         } else {
             move = ((MoveStatSide *)D_8419EE00)[side].moves[slot];
         }
@@ -157,7 +157,7 @@ void func_84155F28(u8 arg0, u8 arg1) {
     s32 i;
     u8 *party;
     context = func_8414A3A0(1 - arg0);
-    party = D_841951F8[arg0] + arg1 * 88 + 24;
+    party = sBattleTeams[arg0] + arg1 * 88 + 24;
     if (party[0] == 202) {
         record = &((MoveStatSide *)D_8419EE00)[arg0].records[arg1];
         for (i = 0; i < 4; i++) {
@@ -198,7 +198,7 @@ void BattleMoveState_RefreshSelectedMoves(u8 side) {
     base = D_8419EE00 + side * 0x132;
     current = base + 2;
     selected = base;
-    selected += D_841951F8[side][0xA] * 0x18;
+    selected += sBattleTeams[side][0xA] * 0x18;
     selected += 0x12;
     for (i = 0; i < 4; i++) {
         current[i + 1] = selected[i + 1];
@@ -208,7 +208,7 @@ void BattleMoveState_RefreshSelectedMoves(u8 side) {
 void BattleMoveState_CopyPartyStatToRecord(u8 side, u8 slot, u8 stat) {
     u8 *party;
 
-    party = D_841951F8[side] + slot * 88 + 24;
+    party = sBattleTeams[side] + slot * 88 + 24;
     switch (stat) {
         case 0:
             ((MoveStatSide *)D_8419EE00)[side].records[slot].attack = *(u16 *)(party + 42);
@@ -232,7 +232,7 @@ void func_84156464(u8 arg0) {
     s32 i;
     D_8419EE01[arg0 * 0x132] = 1;
     i = 0;
-    while (i < D_841951F8[arg0][7]) {
+    while (i < sBattleTeams[arg0][7]) {
         func_84155F28(arg0, i);
         i++;
     }

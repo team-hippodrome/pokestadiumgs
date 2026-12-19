@@ -148,7 +148,7 @@ void BattlePlan_ScoreParalysis(void *plan, u8 side, u8 move, u8 chance) {
     ((u32 *)(u32)base)[(u32)side + 13] += table[16] * amount * chance / 255;
 }
 
-extern void *D_841951F8[];
+extern void *sBattleTeams[];
 void BattlePlan_ScoreStatIncrease(u8 *plan, u8 side, u8 move, u8 chance, u8 stage, u8 gain) {
     u8 factor;
     u8 *own;
@@ -190,7 +190,7 @@ void BattlePlan_ScoreStatIncrease(u8 *plan, u8 side, u8 move, u8 chance, u8 stag
         if (BattleMoveState_FindStrongestMove(1 - side, 1) != 0) ((u32 *)(u32)base)[(u32)side + 13] += amount >> 1;
         break;
     }
-    if (BattleRecord_HasMove(own, 226) != 0 && ((u8 *)D_841951F8[side])[9] >= 2) {
+    if (BattleRecord_HasMove(own, 226) != 0 && ((u8 *)sBattleTeams[side])[9] >= 2) {
         ((u32 *)(u32)base)[(u32)side + 13] += amount;
     }
     *(u8 *)(u32)base |= 2;
@@ -729,11 +729,11 @@ void func_84152308(void *arg0, u8 arg1) {
     
 }
 
-extern void *D_841951F8[];
+extern void *sBattleTeams[];
 void func_841523BC(void *arg0, u8 arg1) {
     s32 base;
     base = (s32)(u32)arg0 + 4;
-    if (((u8 *)D_841951F8[arg1])[9] >= 2) {
+    if (((u8 *)sBattleTeams[arg1])[9] >= 2) {
         *(u8 *)((u8 *)(u32)base + arg1 + 8) = 0xFF;
         *(u8 *)((u8 *)(u32)base) |= 2;
     }
@@ -765,8 +765,8 @@ u8 func_841524B4(u8 arg0) {
     s32 i;
     B0Ent841524B4 *e;
 
-    for (i = 0; i < ((B0Side841524B4 **)D_841951F8)[arg0]->count; i++) {
-        e = &((B0Side841524B4 **)D_841951F8)[arg0]->ents[i];
+    for (i = 0; i < ((B0Side841524B4 **)sBattleTeams)[arg0]->count; i++) {
+        e = &((B0Side841524B4 **)sBattleTeams)[arg0]->ents[i];
         if (e->hp > 0 && e->active) {
             count++;
         }
@@ -1012,7 +1012,7 @@ void BattlePlan_AddPerishSongBonus(u8 *plan, u8 side) {
     own = func_84154B64(side);
     index = side;
     base = (s32)(u32)plan + 4;
-    if ((func_84154B64((1 - index) & 0xFF)[21] & 0x10) == 0 && ((u8 *)D_841951F8[side])[9] >= 2) {
+    if ((func_84154B64((1 - index) & 0xFF)[21] & 0x10) == 0 && ((u8 *)sBattleTeams[side])[9] >= 2) {
         *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
         table = func_8414A3A0(side);
         amount = table[58] * func_8414A2AC();
@@ -1127,7 +1127,7 @@ void func_84153454(void *arg0, u8 arg1) {
     }
 }
 
-extern void * D_841951F8[];
+extern void * sBattleTeams[];
 void BattlePlan_AddBatonPassBonus(u8 *plan, u8 side) {
     u8 *record;
     u8 *sub;
@@ -1142,7 +1142,7 @@ void BattlePlan_AddBatonPassBonus(u8 *plan, u8 side) {
     table = func_8414A3A0(side);
     if (record[2] < 2) return;
     amount = table[46] * func_8414A2AC();
-    if (record[1] != ((u8 *)D_841951F8[side])[10]) {
+    if (record[1] != ((u8 *)sBattleTeams[side])[10]) {
         goto mark_plan;
     }
     i = 0;

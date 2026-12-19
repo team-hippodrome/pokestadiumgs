@@ -29,7 +29,7 @@ void func_8414F268(void *arg0) {
 }
 
 /* mkdraft:func_8414F2F4 begin */
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 
 // Stores the magnitude at +0x14 of arg0, negated, at +0x18: scaled by (level + 10) / 255
 // when the level is below 0x80, stored unscaled otherwise. The level is the largest of the
@@ -51,7 +51,7 @@ void func_8414F2F4(void *arg0) {
     // andi (diff score 110).
     side = func_84154B24() & 0xFF;
     amount = *(s32 *)((u8 *)arg0 + 0x14);
-    entry = &D_841951F8[side];
+    entry = &sBattleTeams[side];
     side_offset = side * 2;
     max = 0;
     for (i = 0; i != 4; i++) {
@@ -113,7 +113,7 @@ void func_8414F4A0(s32 arg0, s32 arg1) {
     temp_s1 = func_84154B64(temp_a0);
     var_s2 = 0;
     for (var_s0 = 0; var_s0 != 4;) {
-        temp_v1 = *(u16 *)(func_8414C960(((*(u8 *)((u8 *)D_841951F8[temp_s4] + 0xA) * moves_per_slot) + var_s0) & 0xFF) + 6);
+        temp_v1 = *(u16 *)(func_8414C960(((*(u8 *)((u8 *)sBattleTeams[temp_s4] + 0xA) * moves_per_slot) + var_s0) & 0xFF) + 6);
         var_s0 += 1;
         if ((s32)temp_v1 < (s32)*(u16 *)((u8 *)temp_s1 + 0x28)) {
             var_v0 = temp_v1;
@@ -174,10 +174,10 @@ void func_8414F6D0(void *arg0) {
 }
 
 /* mkdraft:func_8414F748 begin */
-extern u8 *D_841951F8[];
+extern u8 *sBattleTeams[];
 
 // Averages the s32 fields at +0x1C and +0x20 of each qualifying move's D_8419D7C0
-// record (func_8414C960) over the party record at D_84195208[side], then adds that
+// record (func_8414C960) over the party record at sBattleActiveMons[side], then adds that
 // average to the s32 accumulator at +0x18 of arg0. Move slots run from +5 to +8;
 // a zero slot ends the scan, and slot +0x25 holds a move that is skipped.
 
@@ -192,13 +192,13 @@ void func_8414F748(void *arg0) {
 
     side = func_84154B24();
     total = 0;
-    record_base = D_841951F8[side][0xA] * 4;
+    record_base = sBattleTeams[side][0xA] * 4;
     for (i = 0; i != 4; i++) {
-        move = D_84195208[side][i + 5];
+        move = sBattleActiveMons[side][i + 5];
         if (move == 0) {
             break;
         }
-        if (func_84126440(move) == 0 && move != SLEEP_TALK && move != D_84195208[side][0x25]) {
+        if (func_84126440(move) == 0 && move != SLEEP_TALK && move != sBattleActiveMons[side][0x25]) {
             record = func_8414C960(record_base + i);
             total += *(s32 *)(record + 0x1C);
             total += *(s32 *)(record + 0x20);
