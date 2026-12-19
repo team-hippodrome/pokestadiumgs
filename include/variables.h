@@ -4247,7 +4247,9 @@ extern u8 D_88601510[];
 extern s32 D_886017AC;
 extern Gfx D_886017B0[];
 extern s8 D_88601895;
-extern u8 D_88601896;
+// Entry count of the Pokedex list D_8860189C that func_88001C6C draws: 0xFB for the full list (D_88006880),
+// otherwise the length of the filtered pointer array D_88601898 (func_883067C4).
+extern u8 sPokedexResultCount;
 extern u8* D_8860189C;
 extern s32 D_886018A8;
 extern s32 D_886018AC;

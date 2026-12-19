@@ -1629,3 +1629,5 @@ sBandPassFilterData = D_8008DEE0;
 gAudioSpecs = D_80094658;
 sAudioTicksPerBeat = D_800A42A2;
 sSampleBankCacheApply = D_800D12F0;
+
+sPokedexResultCount = D_88601896;

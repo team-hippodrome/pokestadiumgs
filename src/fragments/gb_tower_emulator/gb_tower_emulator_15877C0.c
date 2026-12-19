@@ -768,7 +768,7 @@ void func_815012FC(void* arg) {
             osDestroyThread(NULL);
         }
         emu->unk_5D48 = 1;
-        if ((emu->unk_5D4A == 0) && (emu->unk_5D4C < 4)) {
+        if ((emu->unk_5D4A == 0) && (emu->pakPort < 4)) {
             emu->unk_5D47 = 0;
             emu->unk_5D48 = 0;
             continue;
@@ -790,7 +790,7 @@ void func_815012FC(void* arg) {
                     /* fallthrough */
                 case 1:
                     emu->unk_5D4D -= 9;
-                    if (osGbpakInit(D_8152FC50, &emu->pfs, emu->unk_5D4C) != 0) {
+                    if (osGbpakInit(D_8152FC50, &emu->pfs, emu->pakPort) != 0) {
                         goto retry;
                     }
                     if (osGbpakReadId(&emu->pfs, &emu->cartridgeId, &emu->status) != 0) {
@@ -996,7 +996,7 @@ void func_815012FC(void* arg) {
                     }
                     break;
                 case 9:
-                    if (osGbpakInit(D_8152FC50, &emu->pfs, emu->unk_5D4C) != 0) {
+                    if (osGbpakInit(D_8152FC50, &emu->pfs, emu->pakPort) != 0) {
                         retries = 5;
                     } else if (func_8150019C(emu) == 0) {
                         if (--retries == 0) {
@@ -1826,7 +1826,7 @@ void func_81503F90(s32 tvType, s32 port, OSId thread_id, s32 thread_priority, OS
                 if (port < 4) {
                     emu->unk_5D4A = 1;
                 }
-                emu->unk_5D4C = port;
+                emu->pakPort = port;
                 osSendMesg(&D_8152FC38, emu, OS_MESG_BLOCK);
             }
         }
