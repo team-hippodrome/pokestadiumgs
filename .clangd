@@ -1,0 +1,12 @@
+# Editor analysis only; see docs/clangd.md. A compilation database enumerates
+# every game translation unit so unopened files can be background-indexed.
+CompileFlags:
+  CompilationDatabase: build/clangd
+  Compiler: cc
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+
+Index:
+  Background: Build
