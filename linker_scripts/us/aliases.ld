@@ -574,6 +574,9 @@ func_80056C98 = GbPak_InitializePorts;
 func_8005655C = GbPak_ReadWriteRam;
 func_8005777C = GbPak_PollConnection;
 func_80002178 = Memmap_SetSegments;
+/* Segment (16 * 8 bytes) and fragment (240 * 8 bytes) memory maps in src/2CA0.c. */
+gSegments = D_800CC5B0;
+gFragments = D_800CC630;
 func_84165510 = OwnerAnchoredFourStream_Init;
 func_84165670 = OwnerAnchoredFourStream_Start;
 func_841659A0 = OwnerAnchoredFourStream_UpdateNodeChain;
