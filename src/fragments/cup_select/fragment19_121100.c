@@ -22,62 +22,63 @@
 extern u8 D_1000000;
 
 
-// Start of this file's .data (0x82305A70); func_8230010C's and func_82300AF8's
-// statics follow, then D_82305B94..D_82305BA4.
-s8 *D_82305A70 = NULL;
-unk_D_82305A74 D_82305A74[4] = {
+// Start of this file's .data (0x82305A70); CupSelect_StepBgWipeGrid's and CupSelect_UpdateRowSlide's
+// statics follow, then sInfoWindowOpenFrames..sHeaderBarColorSecondary.
+s8 *sCupSelectParams = NULL;
+unk_D_82305A74 sCupEntries[4] = {
     { 0, 1, 8, 0, 8, 0, 0, 640, { -1, 1, 3, -1 }, 24, 28, { -32768, 16384, -16384, 0 } },
     { 1, 4, 9, 2, 9, 0, 2, 640, { 0, 2, 3, -1 }, 16, 8, { 28672, 12288, -20480, -4096 } },
     { 3, 1, 11, 3, 10, 0, 3, 640, { 1, -1, 3, -1 }, 36, 12, { -24576, 24576, -8192, 8192 } },
     { 2, 4, 10, 1, 11, 1, 1, -640, { -1, -1, -1, 1 }, 20, 8, { -28672, 20480, -12288, 4096 } },
 };
-u8 D_82305B04[] = {
-    0x00, 0x01, 0x8C, 0x00, 0xDC, 0x00,
-    0x00, 0x01, 0xAA, 0x1E, 0xFA, 0x00,
-    0x00, 0x01, 0x78, 0x00, 0xF0, 0x00,
-    0x00, 0x01, 0x96, 0x1E, 0xFF, 0x00,
-    0x00, 0x01, 0x64, 0x00, 0xFF, 0x00,
-    0x00, 0x01, 0x82, 0x1E, 0xFF, 0x00,
-    0x00, 0x00, 0xA0, 0x00, 0xD2, 0x00,
-    0x00, 0x00, 0xBE, 0x1E, 0xF0, 0x00,
+u8 sCupRowBars[] = {
+    0x00, 0x01, 0x8C, 0x00, 0xDC, 0x00, // Little Cup bar 1, flip=1, #8C00DC
+    0x00, 0x01, 0xAA, 0x1E, 0xFA, 0x00, // Little Cup bar 2, flip=1, #AA1EFA
+    0x00, 0x01, 0x78, 0x00, 0xF0, 0x00, // Poke Cup bar 1, flip=1, #7800F0
+    0x00, 0x01, 0x96, 0x1E, 0xFF, 0x00, // Poke Cup bar 2, flip=1, #961EFF
+    0x00, 0x01, 0x64, 0x00, 0xFF, 0x00, // Prime Cup bar 1, flip=1, #6400FF
+    0x00, 0x01, 0x82, 0x1E, 0xFF, 0x00, // Prime Cup bar 2, flip=1, #821EFF
+    0x00, 0x00, 0xA0, 0x00, 0xD2, 0x00, // Challenge Cup bar 1, flip=0, #A000D2
+    0x00, 0x00, 0xBE, 0x1E, 0xF0, 0x00, // Unused Challenge Cup bar 2, flip=0, #BE1EF0
 };
-u32 D_82305B34[] = {
+u32 sCupSelectGeoLayout[] = {
     0x0C000000, 0x05000000, 0x0B00002D, 0x00000000, 0x028001E0, 0x00000000, 0xFDBD0000, 0x00000243,
     0x05000000, 0x0D000000, 0x05000000, 0x0F000000, 0x05000000, 0x0A000000, (u32)D_80126420, 0x06000000,
     0x06000000, 0x06000000, 0x06000000, (u32)&D_1000000,
 };
 
-// Wipe setup words at 0x82305E68, written by func_82302320. It is the first object of this
+// Wipe setup words at 0x82305E68, written by CupSelect_InitScreen. It is the first object of this
 // file's .bss (pinned in datamig_bss.ld) so the transition header lands at 0x82305EB0. The
 // function reaches it through a pointer local: as1 then shares the `lui $at` of the
 // unk_04/unk_06 stores and IDO reloads unk_38 for every call, as retail does. The other
-// functions still use the D_82305E6A/D_82305E6E/D_82305E9C symbols for the same words.
-static F19WipeSetup sWipeSetup;
+// functions still use the sCursorCup/sCursorDivision/sUiLayoutScript symbols for the same words.
+static F19WipeSetup sCupSelectSetup;
 // The fallback color word precedes the transition state and its next halfword.
-// func_823016B4 and func_82301814 copy this color into their node channels.
-static F19TransitionHeader sTransitionHeader;
-static F19TransitionRows sTransitionRows;
-// Loader-cleared halfwords and float between the transition rows and sState5EE4.
+// CupSelect_CupNameTextNodeCallback and CupSelect_CupLevelTextNodeCallback copy this color into their node channels.
+static F19TransitionHeader sRowSlideHeader;
+static F19TransitionRows sRowSlideTracks;
+// Loader-cleared halfwords and float between the transition rows and sBgWipeHeader.
 // They are defined here only so that IDO lays this object's .bss out in address order
-// (see datamig_bss.ld). Other code still names them D_82305EDC and D_82305EE0.
-static s16 sTransitionTail_5EDA;
-static s16 sTransitionTail_5EDC;
-static s16 sTransitionTail_5EDE;
-static f32 sTransitionTail_5EE0;
+// (see datamig_bss.ld). Other code still names them sInfoWindowState and sInfoWindowScale.
+static s16 sInfoWindowPad;
+static s16 sInfoWindowStateSlot;
+static s16 sInfoWindowTimerSlot;
+static f32 sInfoWindowScaleSlot;
 
 // The fragment loader clears these adjacent-halfword state records.
 //@src/2CA0.c
 
-static F19State5EE4 sState5EE4;
+static F19State5EE4 sBgWipeHeader;
 
 // Starts the background wipe; arg0 != 0 runs it in reverse (cells fade out).
-void func_82300020(s32 arg0) {
+/* Initializes the 15x20 tile background wipe; arg0 != 0 runs it in reverse (fading out cup wallpaper). */
+void CupSelect_StartBgWipe(s32 arg0) {
     s16 *base;
     f32 value;
     s32 i;
     unk_D_82305E68_entry *entries;
 
-    base = D_82305E68;
+    base = sCupSelectStateWords;
     base[0x80 / 2] = arg0;
     base[0x7C / 2] = 1;
     base[0x7E / 2] = -1;
@@ -93,33 +94,37 @@ void func_82300020(s32 arg0) {
     }
 }
 
-void func_8230009C(void) {
-    F19State5EE4 *state = &sState5EE4;
-    if (D_82305A70[2] == 0) {
+/* Clears background wipe state on fresh entry, or starts a reverse tile wipe when returning from Pokemon Entry. */
+void CupSelect_InitBgWipeState(void) {
+    F19State5EE4 *state = &sBgWipeHeader;
+    if (sCupSelectParams[2] == 0) {
         state->state = 0;
         state->unk_02 = 0;
-        D_82305EE8 = 0;
+        sBgWipeReverse = 0;
     } else {
-        func_82300020(1);
+        CupSelect_StartBgWipe(1);
     }
 }
 
-s32 func_823000E8(void) {
-    return D_82305EE4 == 0;
+/* Returns 1 if the 15x20 background tile wipe is idle (state 0). */
+s32 CupSelect_IsBgWipeIdle(void) {
+    return sBgWipeStateVal == 0;
 }
 
-s32 func_823000F8(void) {
-    return D_82305EE4 == 2;
+/* Returns 1 if the forward 15x20 background tile wipe has finished covering the screen (state 2). */
+s32 CupSelect_IsBgWipeComplete(void) {
+    return sBgWipeStateVal == 2;
 }
 
-// One cell of the 15x20 screen-wipe grid at D_82305EE4 (rows of 20, stored flat).
+// One cell of the 15x20 screen-wipe grid at sBgWipeStateVal (rows of 20, stored flat).
 
 // Steps the grid wipe: opens alternating rows from opposite sides, fades each opened
-// cell over sDuration frames, and sets the state to 2 (or 0 when reversed) once every
-// cell is done. sDuration is a function static (at 0x82305B84):
+// cell over sBgWipeCellFadeFrames frames, and sets the state to 2 (or 0 when reversed) once every
+// cell is done. sBgWipeCellFadeFrames is a function static (at 0x82305B84):
 // as an extern IDO reloads it after every cell store instead of keeping it in a temp.
-void func_8230010C(Wipe_8230010C *w) {
-    static s32 sDuration = 10;
+/* Steps the 15x20 tile wipe grid one frame, sweeping alternating rows from opposite screen edges. */
+void CupSelect_StepBgWipeGrid(Wipe_8230010C *w) {
+    static s32 sBgWipeCellFadeFrames = 10;
     s32 done = 1;
     s32 lim;
     s32 i;
@@ -146,9 +151,9 @@ void func_8230010C(Wipe_8230010C *w) {
                 }
             }
             if (cell->timer >= 0) {
-                if (cell->timer < sDuration) {
+                if (cell->timer < sBgWipeCellFadeFrames) {
                     cell->timer++;
-                    cell->alpha = (f32)cell->timer / (f32)sDuration;
+                    cell->alpha = (f32)cell->timer / (f32)sBgWipeCellFadeFrames;
                 } else {
                     cell->alpha = 1.0f;
                 }
@@ -186,12 +191,13 @@ void func_8230010C(Wipe_8230010C *w) {
     }
 }
 
-// Runs func_8230010C on D_82305EE4 only while that state halfword is 1; states 0 and 2
-// (tested by func_823000E8 and func_823000F8) do nothing here.
-void func_82300368(void) {
-    s16 *state; // FAKE: switching on D_82305EE4 directly does not match; diff score 275 without it.
+// Runs CupSelect_StepBgWipeGrid on sBgWipeStateVal only while that state halfword is 1; states 0 and 2
+// (tested by CupSelect_IsBgWipeIdle and CupSelect_IsBgWipeComplete) do nothing here.
+/* Per-frame background wipe updater; advances the 15x20 tile grid while state is active (1). */
+void CupSelect_UpdateBgWipe(void) {
+    s16 *state; // FAKE: switching on sBgWipeStateVal directly does not match; diff score 275 without it.
 
-    state = &D_82305EE4;
+    state = &sBgWipeStateVal;
     // karodo; diff score 275 without it.
     if (1) {}
     switch (*state) {
@@ -199,7 +205,7 @@ void func_82300368(void) {
             break;
 
         case 1:
-            func_8230010C((Wipe_8230010C *)&D_82305EE4);
+            CupSelect_StepBgWipeGrid((Wipe_8230010C *)&sBgWipeStateVal);
             break;
 
         case 2:
@@ -207,7 +213,8 @@ void func_82300368(void) {
     }
 }
 
-void func_823003B4(s16 *arg0) {
+/* Draws the 15x20 mosaic grid of 32x32 screen tiles (16x16 RGBA16 blocks scaled 2x) from sCupBgImage. */
+void CupSelect_DrawBgWipeGrid(s16 *arg0) {
     s32 pad[1]; // FAKE: reserves original stack slots.
     s32 x;
     s32 y;
@@ -215,7 +222,7 @@ void func_823003B4(s16 *arg0) {
     s32 height;
     s32 index;
     s32 step;
-    s32 *texture_base = &D_82305E98;
+    s32 *texture_base = &sCupBgImage;
     u8 alpha;
     f32 alpha_value;
     unk_D_82305E68_entry *entry;
@@ -255,35 +262,36 @@ void func_823003B4(s16 *arg0) {
         }
     }
 }
-s32 func_823008CC(s32 arg0) {
+/* Draws the background pass (arg0 == 0 behind UI, arg0 == 1 over UI); returns 1 when UI drawing should be skipped. */
+s32 CupSelect_DrawBgLayer(s32 arg0) {
     s32 pad0; // FAKE
     s32 pad1; // FAKE
     s32 result;
 
     result = 0;
-    // FAKE: D_82305EE4 and D_82305EE8 read through D_82305E68 so IDO does not share their
-    // addresses with the &D_82305EE4 argument below or hoist the second D_82305EE8 read.
-    switch (D_82305E68[0x7C / 2]) {
+    // FAKE: sBgWipeStateVal and sBgWipeReverse read through sCupSelectStateWords so IDO does not share their
+    // addresses with the &sBgWipeStateVal argument below or hoist the second sBgWipeReverse read.
+    switch (sCupSelectStateWords[0x7C / 2]) {
         case 0:
             if (arg0 == 0) {
-                func_800468A0(D_82305E94);
+                func_800468A0(sBaseBgImage);
             }
             break;
         case 1:
             if (arg0 == 0) {
-                if (D_82305EE8 != 0) {
-                    func_800468A0(D_82305E94);
+                if (sBgWipeReverse != 0) {
+                    func_800468A0(sBaseBgImage);
                 }
             } else {
-                func_823003B4(&D_82305EE4);
+                CupSelect_DrawBgWipeGrid(&sBgWipeStateVal);
             }
-            if (D_82305E68[0x80 / 2] == 0) {
+            if (sCupSelectStateWords[0x80 / 2] == 0) {
                 result = 1;
             }
             break;
         case 2:
             if (arg0 != 0) {
-                func_800468A0(D_82305E98);
+                func_800468A0(sCupBgImage);
             }
             result = 1;
             break;
@@ -291,51 +299,54 @@ s32 func_823008CC(s32 arg0) {
     return result;
 }
 
-/* mkdraft:func_8230099C begin */
 
-void func_8230099C(void) {
+/* Starts the staggered horizontal slide-in of all four cup rows when the row transition state is hidden (0). */
+void CupSelect_StartRowSlideIn(void) {
     s32 i;
     const s32 enabled = 1;
-    if (sTransitionHeader.state != 0) return;
-    sTransitionHeader.state = enabled;
-    sTransitionHeader.unk_06 = -enabled;
-    sTransitionRows.unk_00 = 0;
+    if (sRowSlideHeader.state != 0) return;
+    sRowSlideHeader.state = enabled;
+    sRowSlideHeader.unk_06 = -enabled;
+    sRowSlideTracks.unk_00 = 0;
     for (i = 0; i < 4; i++) {
-        sTransitionRows.x_offsets[i] = D_82305A74[i].unk_0E;
-        sTransitionRows.unk_0A[i] = -1;
-        sTransitionRows.unk_12[i] = 0;
-        sTransitionRows.unk_1A[i] = 0;
+        sRowSlideTracks.x_offsets[i] = sCupEntries[i].unk_0E;
+        sRowSlideTracks.unk_0A[i] = -1;
+        sRowSlideTracks.unk_12[i] = 0;
+        sRowSlideTracks.unk_1A[i] = 0;
     }
 }
-/* mkdraft:func_8230099C end */
 
-void func_82300A78(void) {
-    s16 *state = &D_82305EB4;
-    s16 *fields = sTransitionRows.unk_0A;
+/* Starts the simultaneous horizontal slide-out of all four cup rows when they are fully shown (state 2). */
+void CupSelect_StartRowSlideOut(void) {
+    s16 *state = &sRowSlideState;
+    s16 *fields = sRowSlideTracks.unk_0A;
     if (*state != 2) return;
     *state = 3;
     fields[1] = 0;
     fields[2] = 0;
     fields[0] = 0;
-    D_82305EC8 = 0;
+    sRowSlideTimer3 = 0;
 }
 
-s32 func_82300AB4(void) {
+/* Returns 1 if all four cup rows have finished sliding off-screen (state 0). */
+s32 CupSelect_AreRowsHidden(void) {
     s32 result = 0;
-    if (D_82305EB4 == 0) result = 1;
+    if (sRowSlideState == 0) result = 1;
     return result;
 }
 
-s32 func_82300AD4(void) {
+/* Returns 1 if all four cup rows have finished sliding and fading in (state 2). */
+s32 CupSelect_AreRowsShown(void) {
     s32 result = 0;
-    if (D_82305EB4 == 2) result = 1;
+    if (sRowSlideState == 2) result = 1;
     return result;
 }
 
 // Slides each row in (case 1), then fades it in; case 3 slides all rows back out.
 // The frame counts are function statics in this file's .data (0x82305B88..0x82305B93),
 // so uopt keeps them in registers across the loops.
-void func_82300AF8(void) {
+/* Steps the cup-row slide-in/fade-in (state 1) and slide-out (state 3) animations each frame. */
+void CupSelect_UpdateRowSlide(void) {
     static s32 sSlideInFrames = 5;
     static s32 sSlideOutFrames = 5;
     static s32 sFadeFrames = 10;
@@ -346,124 +357,128 @@ void func_82300AF8(void) {
     unk_D_82305A74 *ent2;
     // Writing the counter through a pointer stops uopt from keeping unk_06 in a register
     // across the store, so the second unk_06 read stays in the same temp, as in retail.
-    s16 *p = &D_82305EB8;
+    s16 *p = &sRowSlideFrameCounter;
 
-    switch (sTransitionHeader.state) {
+    switch (sRowSlideHeader.state) {
         case 0:
         case 2:
             break;
         case 1:
-            if (sTransitionHeader.unk_06 < 4) {
+            if (sRowSlideHeader.unk_06 < 4) {
                 v = *p + 1;
                 *p = v;
                 if (v % 3 == 0) {
-                    sTransitionHeader.unk_06 = sTransitionHeader.unk_06 + 1;
+                    sRowSlideHeader.unk_06 = sRowSlideHeader.unk_06 + 1;
                 }
             }
-            for (i = 0, ent = D_82305A74; i < 4; i++, ent++) {
-                if (ent->unk_0C < D_82305EB6) {
-                    if (D_82305E68[0x5A / 2 + i] < sSlideInFrames) {
-                        D_82305E68[0x5A / 2 + i]++;
+            for (i = 0, ent = sCupEntries; i < 4; i++, ent++) {
+                if (ent->unk_0C < sRowSlideStartedCount) {
+                    if (sCupSelectStateWords[0x5A / 2 + i] < sSlideInFrames) {
+                        sCupSelectStateWords[0x5A / 2 + i]++;
                     }
-                    if (D_82305E68[0x5A / 2 + i] == 0) {
-                        if ((&D_82305EBA)[i] < 0) {
+                    if (sCupSelectStateWords[0x5A / 2 + i] == 0) {
+                        if ((&sRowSlideXOffsets)[i] < 0) {
                             func_800226C0(0xA5);
                         } else {
                             func_800226C0(0xA6);
                         }
                     }
-                    if (D_82305E68[0x5A / 2 + i] < sSlideInFrames) {
-                        D_82305E68[0x52 / 2 + i] = ent->unk_0E - D_82305E68[0x5A / 2 + i] * ent->unk_0E / sSlideInFrames;
+                    if (sCupSelectStateWords[0x5A / 2 + i] < sSlideInFrames) {
+                        sCupSelectStateWords[0x52 / 2 + i] = ent->unk_0E - sCupSelectStateWords[0x5A / 2 + i] * ent->unk_0E / sSlideInFrames;
                     } else {
-                        D_82305E68[0x52 / 2 + i] = 0;
-                        if (D_82305E68[0x6A / 2 + i] < sFadeFrames) {
-                            D_82305E68[0x6A / 2 + i]++;
+                        sCupSelectStateWords[0x52 / 2 + i] = 0;
+                        if (sCupSelectStateWords[0x6A / 2 + i] < sFadeFrames) {
+                            sCupSelectStateWords[0x6A / 2 + i]++;
                         }
-                        if (D_82305E68[0x6A / 2 + i] < sFadeFrames) {
-                            D_82305E68[0x62 / 2 + i] = D_82305E68[0x6A / 2 + i] * 255 / sFadeFrames;
+                        if (sCupSelectStateWords[0x6A / 2 + i] < sFadeFrames) {
+                            sCupSelectStateWords[0x62 / 2 + i] = sCupSelectStateWords[0x6A / 2 + i] * 255 / sFadeFrames;
                         } else {
-                            D_82305E68[0x62 / 2 + i] = 255;
+                            sCupSelectStateWords[0x62 / 2 + i] = 255;
                         }
                     }
                 }
             }
             done = 1;
             for (i = 0; i < 4; i++) {
-                if (D_82305E68[0x62 / 2 + i] < 255) {
+                if (sCupSelectStateWords[0x62 / 2 + i] < 255) {
                     done = 0;
                 }
             }
             if (done) {
-                sTransitionHeader.state = 2;
+                sRowSlideHeader.state = 2;
             }
             break;
         case 3:
             done = 1;
-            for (i = 0, ent = D_82305A74, ent2 = &D_82305A74[1]; i < 4; i += 2, ent += 2, ent2 += 2) {
-                if (D_82305E68[0x5A / 2 + i] < sSlideOutFrames) {
-                    D_82305E68[0x5A / 2 + i]++;
+            for (i = 0, ent = sCupEntries, ent2 = &sCupEntries[1]; i < 4; i += 2, ent += 2, ent2 += 2) {
+                if (sCupSelectStateWords[0x5A / 2 + i] < sSlideOutFrames) {
+                    sCupSelectStateWords[0x5A / 2 + i]++;
                 }
-                if (D_82305E68[0x5A / 2 + i] < sSlideOutFrames) {
+                if (sCupSelectStateWords[0x5A / 2 + i] < sSlideOutFrames) {
                     done = 0;
-                    D_82305E68[0x52 / 2 + i] = D_82305E68[0x5A / 2 + i] * ent->unk_0E / sSlideOutFrames;
+                    sCupSelectStateWords[0x52 / 2 + i] = sCupSelectStateWords[0x5A / 2 + i] * ent->unk_0E / sSlideOutFrames;
                 } else {
-                    D_82305E68[0x52 / 2 + i] = ent->unk_0E;
+                    sCupSelectStateWords[0x52 / 2 + i] = ent->unk_0E;
                 }
-                if (D_82305E68[0x5A / 2 + i + 1] < sSlideOutFrames) {
-                    D_82305E68[0x5A / 2 + i + 1]++;
+                if (sCupSelectStateWords[0x5A / 2 + i + 1] < sSlideOutFrames) {
+                    sCupSelectStateWords[0x5A / 2 + i + 1]++;
                 }
-                if (D_82305E68[0x5A / 2 + i + 1] < sSlideOutFrames) {
+                if (sCupSelectStateWords[0x5A / 2 + i + 1] < sSlideOutFrames) {
                     done = 0;
-                    D_82305E68[0x52 / 2 + i + 1] = D_82305E68[0x5A / 2 + i + 1] * ent2->unk_0E / sSlideOutFrames;
+                    sCupSelectStateWords[0x52 / 2 + i + 1] = sCupSelectStateWords[0x5A / 2 + i + 1] * ent2->unk_0E / sSlideOutFrames;
                 } else {
-                    D_82305E68[0x52 / 2 + i + 1] = ent2->unk_0E;
+                    sCupSelectStateWords[0x52 / 2 + i + 1] = ent2->unk_0E;
                 }
             }
             if (done) {
-                sTransitionHeader.state = 0;
+                sRowSlideHeader.state = 0;
             }
             break;
     }
 }
 
-s32 D_82305B94 = 5;
-s32 D_82305B98 = 5;
-s16 D_82305B9C = 0;
-Color_RGB8 D_82305BA0 = { 0x00, 0x00, 0xFF };
-Color_RGB8 D_82305BA4 = { 0x64, 0xFF, 0xFF };
+s32 sInfoWindowOpenFrames = 5;
+s32 sInfoWindowCloseFrames = 5;
+s16 sCursorBobPhase = 0;
+Color_RGB8 sHeaderBarColorPrimary = { 0x00, 0x00, 0xFF }; // #0000FF
+Color_RGB8 sHeaderBarColorSecondary = { 0x64, 0xFF, 0xFF }; // #64FFFF
 
-void func_82300F00(void) { D_82305E68[0x74 / 2] = 0; D_82305E68[0x76 / 2] = 0; (*(f32 *)((u8 *)D_82305E68 + 0x78)) = 0.0f; }
+/* Resets the bottom description and preview window animation to closed (state 0, timer 0, scale 0.0f). */
+void CupSelect_ResetInfoWindow(void) { sCupSelectStateWords[0x74 / 2] = 0; sCupSelectStateWords[0x76 / 2] = 0; (*(f32 *)((u8 *)sCupSelectStateWords + 0x78)) = 0.0f; }
 
-void func_82300F1C(void) {
-    D_82305E68[0x74 / 2] = 1;
-    D_82305E68[0x76 / 2] = 0;
+/* Starts the 5-frame vertical unfold animation for the cup description and arena preview windows. */
+void CupSelect_OpenInfoWindow(void) {
+    sCupSelectStateWords[0x74 / 2] = 1;
+    sCupSelectStateWords[0x76 / 2] = 0;
 }
 
-void func_82300F34(void) {
-    D_82305E68[0x74 / 2] = 3;
-    D_82305E68[0x76 / 2] = 0;
+/* Starts the 5-frame vertical collapse animation for the cup description and arena preview windows. */
+void CupSelect_CloseInfoWindow(void) {
+    sCupSelectStateWords[0x74 / 2] = 3;
+    sCupSelectStateWords[0x76 / 2] = 0;
 }
 
-s32 func_82300F4C(void) {
+/* Returns 1 if the description and arena preview windows are fully closed (state 0). */
+s32 CupSelect_IsInfoWindowClosed(void) {
     s32 result = 0;
-    if (D_82305EDC == 0) result = 1;
+    if (sInfoWindowState == 0) result = 1;
     return result;
 }
 
-/* mkdraft:func_82300F6C begin */
 
-void func_82300F6C(void) {
+/* Steps the description and preview window scale factor between 0.0f and 1.0f. */
+void CupSelect_UpdateInfoWindow(void) {
     s16 *counter;
     s16 *state;
     f32 *progress;
     s32 limit;
 
-    state = &D_82305EDC;
-    counter = &D_82305EDE;
-    progress = &D_82305EE0;
+    state = &sInfoWindowState;
+    counter = &sInfoWindowTimer;
+    progress = &sInfoWindowScale;
     switch (*state) {
     case 1:
-        limit = D_82305B94;
+        limit = sInfoWindowOpenFrames;
         *counter += 1;
         if (*counter < limit) {
             *progress = (f32)*counter / (f32)limit;
@@ -476,7 +491,7 @@ void func_82300F6C(void) {
     case 2:
         break;
     case 3:
-        limit = D_82305B98;
+        limit = sInfoWindowCloseFrames;
         *counter += 1;
         if (*counter < limit) {
             *progress = 1.0f - ((f32)*counter / (f32)limit);
@@ -488,32 +503,34 @@ void func_82300F6C(void) {
         break;
     }
 }
-/* mkdraft:func_82300F6C end */
 
 extern void _bzero(void *, s32);
-void func_82301088(void) {
-    _bzero(&D_82305D88, 224);
+/* Zero-initializes all 16 cleared-badge glint slots (224 bytes) in sBadgeGlints. */
+void CupSelect_ClearBadgeGlints(void) {
+    _bzero(&sBadgeGlints, 224);
 }
 
-void *func_823010B0(void) {
+/* Returns the first inactive (state == 0) slot in the 16-entry sBadgeGlints pool, or NULL if full. */
+void *CupSelect_AllocBadgeGlint(void) {
     s32 i;
     void *result = NULL;
 
     for (i = 0; i < 16; i++) {
-        if (*(u16 *)((u8 *)&D_82305D88 + i * 14 + 2) == 0) {
-            result = (u8 *)&D_82305D88 + i * 14;
+        if (*(u16 *)((u8 *)&sBadgeGlints + i * 14 + 2) == 0) {
+            result = (u8 *)&sBadgeGlints + i * 14;
             break;
         }
     }
     return result;
 }
 
-void *func_823010B0();
+void *CupSelect_AllocBadgeGlint();
 
-void *func_823010EC(s32 arg0, s32 arg1, s16 arg2) {
+/* Allocates a cleared-badge glint slot and initializes its screen coordinates (arg0, arg1) and starting cosine phase (arg2). */
+void *CupSelect_SpawnBadgeGlint(s32 arg0, s32 arg1, s16 arg2) {
     void *temp_v0;
 
-    temp_v0 = func_823010B0();
+    temp_v0 = CupSelect_AllocBadgeGlint();
     if (temp_v0 != NULL) {
         (*(s16 *)((u8 *)(temp_v0) + (2))) = 1;
         (*(s16 *)((u8 *)(temp_v0) + (4))) = (s16) arg0;
@@ -523,7 +540,6 @@ void *func_823010EC(s32 arg0, s32 arg1, s16 arg2) {
     return temp_v0;
 }
 
-/* mkdraft:func_82301140 begin */
 // Filled textured rectangle from corner (arg0*4-offset, arg1*4-offset) to
 // (corner + 4*arg2, corner + 4*arg2), offset = arg2*2, with texel steps
 // 0x8000/arg2. The right-edge sums are named s32 locals whose addend is written
@@ -534,7 +550,8 @@ void *func_823010EC(s32 arg0, s32 arg1, s16 arg2) {
 // corners and both texel steps are truncated to 16 bits here by the (s16) casts.
 //@{lib/ultralib/include/PR/gbi.h} gSPTextureRectangle
 
-void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
+/* Emits a centered gSPTextureRectangle of size arg2 x arg2 pixels around (arg0, arg1) for a 32x32 glint texture. */
+void CupSelect_DrawGlintSprite(s32 arg0, s32 arg1, s16 arg2) {
     s16 x;
     s16 y;
     s32 offset;
@@ -551,34 +568,34 @@ void func_82301140(s32 arg0, s32 arg1, s16 arg2) {
     gSPTextureRectangle(D_800D0510++, (s16)x, (s16)y, (s16)xh, (s16)yh, G_TX_RENDERTILE, 0, 0,
                         (s16)(0x8000 / arg2), (s16)(0x8000 / arg2));
 }
-/* mkdraft:func_82301140 end */
 
-// Walks the 16 entries of 0x0E bytes that span &D_82305D88 up to &D_82305E68.
+// Walks the 16 entries of 0x0E bytes that span &sBadgeGlints up to &sCupSelectStateWords.
 // The termination test stays at the bottom in `if (++entry == ...) break;` form
 // instead of a do-while condition: written as the for-init, the entry address joins
 // uopt's loop-invariant hoist group, so the preheader at 0x823012E8 emits `lui %hi`
-// for D_82305D88, D_80088E50 and D_82305E68 in that order and the three matching
+// for sBadgeGlints, D_80088E50 and sCupSelectStateWords in that order and the three matching
 // `addiu %lo` in reverse. A do-while that assigns `entry` in a plain preheader
-// statement puts the D_82305D88 `addiu` first and leaves three words wrong.
+// statement puts the sBadgeGlints `addiu` first and leaves three words wrong.
 
-void func_8230125C(void) {
+/* Updates and draws all active yellow star glints over cleared cup trophies. */
+void CupSelect_UpdateAndDrawBadgeGlints(void) {
     unk_D_82305D88_entry *entry;
     u16 *fl;
 
     gSPDisplayList(D_800D0510++, D_80094E78);
-    gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0, 0xFF);
+    gDPSetPrimColor(D_800D0510++, 0, 0, 0xFF, 0xFF, 0, 0xFF); // #FFFF00
     func_8004D1FC((u8 *)func_8004C990(147, 0));
     // Address of the per-frame "disable" flag word. Reached through this pointer so
     // uopt rematerializes it as `lui %hi` plus a folded `lhu %lo` at each of the three
-    // reads; reading D_82305E72 directly hoists the address into a ninth saved
+    // reads; reading sUiFlags directly hoists the address into a ninth saved
     // register and the frame grows from 0x40 to 0x48.
-    fl = &D_82305E72;
-    for (entry = (unk_D_82305D88_entry *)&D_82305D88;;) {
+    fl = &sUiFlags;
+    for (entry = (unk_D_82305D88_entry *)&sBadgeGlints;;) {
         if (entry->unk_00 != 0) {
             switch (entry->state) {
                 case 1:
                     entry->size = (s32)(D_80088E50[(u16)entry->phase >> 4] * 16.0f) + 0x10;
-                    func_82301140(entry->x, entry->y, entry->size);
+                    CupSelect_DrawGlintSprite(entry->x, entry->y, entry->size);
                     if (!(*fl & 4)) {
                         entry->phase += 0x1000;
                     }
@@ -598,23 +615,25 @@ void func_8230125C(void) {
                     break;
             }
         }
-        if (++entry == (unk_D_82305D88_entry *)D_82305E68) {
+        if (++entry == (unk_D_82305D88_entry *)sCupSelectStateWords) {
             break;
         }
     }
 }
 
-s32 func_82301428(void) {
-    return D_82305E6E;
+/* Returns the currently highlighted ball-class division index (0..3: Poke, Great, Ultra, Master Ball). */
+s32 CupSelect_GetDivisionCursor(void) {
+    return sCursorDivision;
 }
 
-s32 func_82301434(s32 arg0, u8 *arg1) {
+/* UI node callback for stadium building logo overlays ('BABY', 'NINT', 'CHLG'); visibility gated by sUiFlags bit 1. */
+s32 CupSelect_CupLogoNodeCallback(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
         arg1[0x28] = 0x11;
         break;
     case 1:
-        if (D_82305E72 & 2) {
+        if (sUiFlags & 2) {
             *(u16 *)(arg1 + 2) |= 2;
         } else {
             *(u16 *)(arg1 + 2) &= 0xFFFD;
@@ -626,7 +645,8 @@ s32 func_82301434(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_82301494(s32 value) {
+/* Maps a pair-indexed cup UI node ID (0..7) to its cup slot index (0..3). */
+s32 CupSelect_NodeIndexToCupSlot(s32 value) {
     s32 result = 0;
     switch (value) {
     case 0:
@@ -659,32 +679,34 @@ s32 func_82301494(s32 value) {
     return result;
 }
 
-s32 func_823014EC(s32 arg0, u8 *arg1) {
+/* UI node callback for cup row background ribbons ('b_p1'..'c_p1'); draws tinted strips offset by row slideX. */
+s32 CupSelect_RowBarNodeCallback(s32 arg0, u8 *arg1) {
     s32 slot;
     s32 index;
     u8 *entry;
 
     index = *(s32 *)(arg1 + 0x20);
-    entry = D_82305B04 + index * 6;
-    slot = func_82301494(index);
+    entry = sCupRowBars + index * 6;
+    slot = CupSelect_NodeIndexToCupSlot(index);
     if ((arg0 != 0) && (arg0 == 1)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_82302B8C(*(s16 *)(arg1 + 8) + *(s16 *)((u8 *)&D_82305E68[slot] + 0x52), *(s16 *)(arg1 + 0xA),
+        CupSelect_DrawRowBarStrip(*(s16 *)(arg1 + 8) + *(s16 *)((u8 *)&sCupSelectStateWords[slot] + 0x52), *(s16 *)(arg1 + 0xA),
                       *(s16 *)(arg1 + 0xC), *(s16 *)(arg1 + 0xE), (Color_RGB8 *)(entry + 2), *(s16 *)entry);
     }
     return 0;
 }
 
-s32 func_823015B0(s32 arg0, u8 *arg1) {
+/* UI node callback for the 'RULES [R]' prompt ('RTRG' and 'RULE'); shown only when the info window is open and sUiFlags bit 0 is set. */
+s32 CupSelect_RulesButtonNodeCallback(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
         break;
     case 1:
-        if (D_82305EE0 < 1.0f) {
+        if (sInfoWindowScale < 1.0f) {
             *(u16 *)(arg1 + 2) &= 0xFFFD;
         } else {
             *(u16 *)(arg1 + 2) |= 2;
-            if (D_82305E72 & 1) {
+            if (sUiFlags & 1) {
                 *(u16 *)(arg1 + 2) |= 2;
             } else {
                 *(u16 *)(arg1 + 2) &= 0xFFFD;
@@ -697,24 +719,25 @@ s32 func_823015B0(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_82301638(s32 arg0, u8 *arg1)
+/* UI node callback for the cup description text ('slif'); selects text archive 0x2E entry 8..11 for the highlighted cup. */
+s32 CupSelect_CupDescTextNodeCallback(s32 arg0, u8 *arg1)
 {
   s16 index;
-  index = D_82305E6A;
+  index = sCursorCup;
   switch (arg0)
   {
     case 0:
       break;
 
     case 1:
-      if (D_82305EE0 < 1.0f)
+      if (sInfoWindowScale < 1.0f)
     {
       *((u16 *) (arg1 + 2)) &= (((0xFFFD ^ 0) & 0xFFFF) & 0xFFFF) & 0xFFFF;
       break;
     }
       *((u16 *) (arg1 + 2)) |= 2;
       *((u16 *) (arg1 + 0x30)) = 0x2E;
-      *((s16 *) (arg1 + 0x32)) = D_82305A74[index].unk_04;
+      *((s16 *) (arg1 + 0x32)) = sCupEntries[index].unk_04;
       break;
 
     default:
@@ -725,36 +748,37 @@ s32 func_82301638(s32 arg0, u8 *arg1)
   return 0;
 }
 
-extern unk_D_82305EB0 D_823068F0[];
-extern unk_D_82305EB0 D_82306900[];
-s32 func_823016B4(s32 arg0, u8 *arg1) {
+extern unk_D_82305EB0 sCupNameSavedColor1[];
+extern unk_D_82305EB0 sCupNameSavedColor2[];
+/* UI node callback for cup name labels ('nam0'..'nam3'); slides, fades, caches text IDs for the division header, and highlights active cup yellow. */
+s32 CupSelect_CupNameTextNodeCallback(s32 arg0, u8 *arg1) {
     s32 slot;
     u8 *rec;
     s32 index;
     s32 pad; // FAKE
 
     index = *(s32 *)(arg1 + 0x20);
-    slot = func_82301494(index);
+    slot = CupSelect_NodeIndexToCupSlot(index);
     switch (arg0) {
         case 0:
-            rec = (u8 *)&D_82305E68[slot];
-            D_82306910[index][0] = *(s16 *)(arg1 + 8);
-            D_82306910[index][1] = *(s16 *)(arg1 + 0xA);
+            rec = (u8 *)&sCupSelectStateWords[slot];
+            sCupNameBasePos[index][0] = *(s16 *)(arg1 + 8);
+            sCupNameBasePos[index][1] = *(s16 *)(arg1 + 0xA);
             *(u16 *)(rec + 0xC) = *(u16 *)(arg1 + 0x30);
             *(u16 *)(rec + 0x14) = *(u16 *)(arg1 + 0x32);
-            D_823068F0[slot] = *(unk_D_82305EB0 *)(arg1 + 0x28);
-            D_82306900[slot] = *(unk_D_82305EB0 *)(arg1 + 0x2C);
+            sCupNameSavedColor1[slot] = *(unk_D_82305EB0 *)(arg1 + 0x28);
+            sCupNameSavedColor2[slot] = *(unk_D_82305EB0 *)(arg1 + 0x2C);
             arg1[0x2B] = arg1[0x2F] = rec[0x63];
             if (0) {} // FAKE
             break;
         case 1:
-            rec = (u8 *)&D_82305E68[slot];
-            *(s16 *)(arg1 + 8) = D_82306910[index][0] + *(s16 *)(rec + 0x52);
-            if (slot != D_82305E6A) {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = D_823068F0[slot];
-                *(unk_D_82305EB0 *)(arg1 + 0x2C) = D_82306900[slot];
+            rec = (u8 *)&sCupSelectStateWords[slot];
+            *(s16 *)(arg1 + 8) = sCupNameBasePos[index][0] + *(s16 *)(rec + 0x52);
+            if (slot != sCursorCup) {
+                *(unk_D_82305EB0 *)(arg1 + 0x28) = sCupNameSavedColor1[slot];
+                *(unk_D_82305EB0 *)(arg1 + 0x2C) = sCupNameSavedColor2[slot];
             } else {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = *(unk_D_82305EB0 *)(arg1 + 0x2C) = sTransitionHeader.color;
+                *(unk_D_82305EB0 *)(arg1 + 0x28) = *(unk_D_82305EB0 *)(arg1 + 0x2C) = sRowSlideHeader.color;
             }
             arg1[0x2B] = arg1[0x2F] = rec[0x63];
             break;
@@ -764,32 +788,33 @@ s32 func_823016B4(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-extern unk_D_82305EB0 D_82306930[];
-extern unk_D_82305EB0 D_82306940[];
-s32 func_82301814(s32 arg0, u8 *arg1) {
+extern unk_D_82305EB0 sCupLevelSavedColor1[];
+extern unk_D_82305EB0 sCupLevelSavedColor2[];
+/* UI node callback for cup level-range subtitles ('lv_0'..'lv_2'); mirrors cup-name sliding, fading, and yellow highlight. */
+s32 CupSelect_CupLevelTextNodeCallback(s32 arg0, u8 *arg1) {
     s32 slot;
     u8 *rec;
     s32 index;
     s32 pad; // FAKE
 
     index = *(s32 *)(arg1 + 0x20);
-    slot = func_82301494(index);
+    slot = CupSelect_NodeIndexToCupSlot(index);
     switch (arg0) {
         case 0:
-            D_82306950[index][0] = *(s16 *)(arg1 + 8);
-            D_82306950[index][1] = *(s16 *)(arg1 + 0xA);
-            D_82306930[slot] = *(unk_D_82305EB0 *)(arg1 + 0x28);
-            D_82306940[slot] = *(unk_D_82305EB0 *)(arg1 + 0x2C);
-            arg1[0x2B] = arg1[0x2F] = ((u8 *)D_82305E68)[slot * 2 + 0x63];
+            sCupLevelBasePos[index][0] = *(s16 *)(arg1 + 8);
+            sCupLevelBasePos[index][1] = *(s16 *)(arg1 + 0xA);
+            sCupLevelSavedColor1[slot] = *(unk_D_82305EB0 *)(arg1 + 0x28);
+            sCupLevelSavedColor2[slot] = *(unk_D_82305EB0 *)(arg1 + 0x2C);
+            arg1[0x2B] = arg1[0x2F] = ((u8 *)sCupSelectStateWords)[slot * 2 + 0x63];
             break;
         case 1:
-            rec = (u8 *)&D_82305E68[slot];
-            *(s16 *)(arg1 + 8) = D_82306950[index][0] + *(s16 *)(rec + 0x52);
-            if (slot != D_82305E6A) {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = D_82306930[slot];
-                *(unk_D_82305EB0 *)(arg1 + 0x2C) = D_82306940[slot];
+            rec = (u8 *)&sCupSelectStateWords[slot];
+            *(s16 *)(arg1 + 8) = sCupLevelBasePos[index][0] + *(s16 *)(rec + 0x52);
+            if (slot != sCursorCup) {
+                *(unk_D_82305EB0 *)(arg1 + 0x28) = sCupLevelSavedColor1[slot];
+                *(unk_D_82305EB0 *)(arg1 + 0x2C) = sCupLevelSavedColor2[slot];
             } else {
-                *(unk_D_82305EB0 *)(arg1 + 0x28) = *(unk_D_82305EB0 *)(arg1 + 0x2C) = sTransitionHeader.color;
+                *(unk_D_82305EB0 *)(arg1 + 0x28) = *(unk_D_82305EB0 *)(arg1 + 0x2C) = sRowSlideHeader.color;
             }
             arg1[0x2B] = arg1[0x2F] = rec[0x63];
             break;
@@ -799,20 +824,21 @@ s32 func_82301814(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_82301964(s32 arg0, u8 *arg1) {
+/* UI node callback for the bottom-left arena preview thumbnail ('imge'); displays the highlighted cup's stadium image. */
+s32 CupSelect_CupPreviewImageNodeCallback(s32 arg0, u8 *arg1) {
     s16 index;
-    index = D_82305E6A;
+    index = sCursorCup;
     switch (arg0) {
     case 0:
         arg1[0x28] = 0x11;
         break;
     case 1:
-        if (D_82305EE0 < 1.0f) {
+        if (sInfoWindowScale < 1.0f) {
             *(u16 *)(arg1 + 2) &= 0xFFFD;
             break;
         }
         *(u16 *)(arg1 + 2) |= 2;
-        *(s16 *)(arg1 + 0x26) = D_82305A74[index].unk_06;
+        *(s16 *)(arg1 + 0x26) = sCupEntries[index].unk_06;
         break;
     default:
         break;
@@ -820,7 +846,8 @@ s32 func_82301964(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-s32 func_823019F4(s32 arg0, u8 *arg1) {
+/* UI node callback for the four pointing hand cursors ('te_0'..'te_3'); shows active hand and bobs horizontally. */
+s32 CupSelect_CursorHandNodeCallback(s32 arg0, u8 *arg1) {
     s16 *pos;
     s32 offset;
     s16 *src;
@@ -830,18 +857,18 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
     switch (arg0) {
         case 0:
             arg1[0x28] = 0x21;
-            pos = D_82306970[index];
+            pos = sCursorHandBasePos[index];
             src = (s16 *)(arg1 + 8);
             pos[0] = src[0];
             pos[1] = src[1];
             break;
         case 1:
             *(u16 *)(arg1 + 2) &= 0xFFFD;
-            if (func_82300AD4() == 0) {
+            if (CupSelect_AreRowsShown() == 0) {
                 break;
             }
-            if (index == D_82305E6A) {
-                arg0 = D_82305B9C;
+            if (index == sCursorCup) {
+                arg0 = sCursorBobPhase;
                 *(u16 *)(arg1 + 2) |= 2;
                 if (arg0 < 6) {
                     offset = arg0;
@@ -851,16 +878,16 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
                 if (arg1[1] & 1) {
                     offset = -offset;
                 }
-                pos = D_82306970[index];
+                pos = sCursorHandBasePos[index];
                 *(s16 *)(arg1 + 8) = pos[0] + offset;
                 *(s16 *)(arg1 + 0xA) = pos[1];
             }
-            // FAKE: D_82305B9C re-read through its record table, so IDO does not reuse the
+            // FAKE: sCursorBobPhase re-read through its record table, so IDO does not reuse the
             // address it already formed for the read above.
-            arg0 = *(s16 *)((u8 *)D_82305A74 + 4 + 0x124);
-            if (!(D_82305E72 & 4) && index == 0) {
+            arg0 = *(s16 *)((u8 *)sCupEntries + 4 + 0x124);
+            if (!(sUiFlags & 4) && index == 0) {
                 arg0 = (s16)((arg0 + 1) % 12);
-                D_82305B9C = arg0;
+                sCursorBobPhase = arg0;
             }
             break;
         default:
@@ -871,7 +898,8 @@ s32 func_823019F4(s32 arg0, u8 *arg1) {
 
 // A cleared-level badge (see unk_func_82301B2C): shown when its bit is set, fading in with its cup's row; its
 // twinkle runs once the row has stopped.
-s32 func_82301B2C(s32 arg0, u8 *arg1) {
+/* UI node callback for cleared-cup trophy badges ('b_cp', 'ni_0'..'ni_3', 'u_cp', 'ch_0'..'ch_3'). */
+s32 CupSelect_ClearedBadgeNodeCallback(s32 arg0, u8 *arg1) {
     s32 one;
     unk_func_82301B2C *sub;
     s16 index;
@@ -891,8 +919,8 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
             sub->unk_08 = *(s16 *)(arg1 + 8);
             sub->unk_0A = *(s16 *)(arg1 + 0xA);
             if (*flags & (1 << bit)) {
-                entry = &D_82305A74[index];
-                sub->unk_0C = func_823010EC(sub->unk_08 + entry->unk_18, sub->unk_0A + entry->unk_1A, entry->unk_1C[bit]);
+                entry = &sCupEntries[index];
+                sub->unk_0C = CupSelect_SpawnBadgeGlint(sub->unk_08 + entry->unk_18, sub->unk_0A + entry->unk_1A, entry->unk_1C[bit]);
             } else {
                 sub->unk_0C = NULL;
             }
@@ -900,9 +928,11 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
         case 1:
             if (*flags & (1 << bit)) {
                 *(u16 *)(arg1 + 2) |= 2;
-                slot = &D_82305EB4 + index;
+                slot = &sRowSlideState + index;
                 arg1[0x2F] = arg1[0x33] = slot[11];
                 *(s16 *)(arg1 + 8) = slot[3] + sub->unk_08;
+                // !bug: sub->unk_0C is dereferenced without a NULL check; safe in retail because
+                // at most 10 trophy badges exist for 16 glint slots and clear flags stay fixed.
                 if (slot[11] == 0xFF && slot[3] == 0) {
                     *sub->unk_0C = one;
                 } else {
@@ -918,33 +948,33 @@ s32 func_82301B2C(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-/* mkdraft:func_82301C80 begin */
 
-s32 func_82301C80(s32 arg0, u8 *arg1) {
+/* UI node callback for the arena preview thumbnail border ('i_wi'); draws a vertically scaled 9-slice frame. */
+s32 CupSelect_ImageWindowFrameNodeCallback(s32 arg0, u8 *arg1) {
     s32 height;
     s32 trim;
     float scaled;
     if ((arg0 != 0) && (arg0 == 1)) {
         // FAKE: re-evaluates the product the sum below uses. The duplicate expression makes
         // the comparison read $f0 and the sum read $f2; one product shared by both scores 35.
-        scaled = (f32) *((s16 *) (arg1 + 0xE)) * D_82305EE0;
-        height = (s32)(((f32) *((s16 *) (arg1 + 0xE)) * D_82305EE0) + ((scaled > 0.0f) ? 0.5f : -0.5f));
+        scaled = (f32) *((s16 *) (arg1 + 0xE)) * sInfoWindowScale;
+        height = (s32)(((f32) *((s16 *) (arg1 + 0xE)) * sInfoWindowScale) + ((scaled > 0.0f) ? 0.5f : -0.5f));
         // Assigned before the display-list writes so IDO gives the quotient $t2 and puts
         // `addu at,t2,zero` in the bgez delay slot; the division written inside the call
         // scores 2227.
         trim = (*((s16 *) (arg1 + 0xE)) - height) / 2;
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_82302D2C(*((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)) + trim, *((s16 *) (arg1 + 0xC)), height);
+        CupSelect_DrawNineSliceBorder(*((s16 *) (arg1 + 8)), *((s16 *) (arg1 + 0xA)) + trim, *((s16 *) (arg1 + 0xC)), height);
     }
     return 0;
 }
-/* mkdraft:func_82301C80 end */
 
-s32 func_82301D78(s32 arg0, s32 arg1) {
+/* UI node callback for the color-carrier node ('wi_c'); caches its pointer for CupSelect_DescWindowFrameNodeCallback. */
+s32 CupSelect_WindowColorNodeCallback(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 0:
-            D_82305EA4 = arg1;
+            sInfoWindowColorNode = arg1;
             break;
         case 1:
             break;
@@ -954,7 +984,8 @@ s32 func_82301D78(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
+/* Draws the horizontally stretched interior fill texture (archive 44, entry 0) inside a framed window. */
+void CupSelect_DrawWindowInteriorFill(s32 x, s32 y, s32 width, s32 height) {
     u8 *tex;
     f32 step;
     f32 pad; // FAKE
@@ -978,9 +1009,9 @@ void func_82301DA0(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
-/* mkdraft:func_82301EF0 begin */
 
-s32 func_82301EF0(s32 arg0, s16 *arg1) {
+/* UI node callback for the bottom description window ('s_wi'); renders both its tinted fill and 9-slice border. */
+s32 CupSelect_DescWindowFrameNodeCallback(s32 arg0, s16 *arg1) {
     s32 pad0; // FAKE: with pad1, enlarges the stack frame to 0x30; score 10 without them.
     s32 pad1;
     s32 height;
@@ -991,27 +1022,27 @@ s32 func_82301EF0(s32 arg0, s16 *arg1) {
 
     if ((arg0 != 0) && (arg0 == 1)) {
         // FAKE: separate product for the rounding test; without it IDO swaps $f0/$f2 (score 35).
-        scaled = (f32)arg1[7] * D_82305EE0;
-        height = (s32)(((f32)arg1[7] * D_82305EE0) + ((scaled > 0.0f) ? 0.5f : -0.5f));
+        scaled = (f32)arg1[7] * sInfoWindowScale;
+        height = (s32)(((f32)arg1[7] * sInfoWindowScale) + ((scaled > 0.0f) ? 0.5f : -0.5f));
         trim = (arg1[7] - height) / 2;
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetCombine(D_800D0510++, 0xFC50FEA1, 0x33FDFAFD);
-        state = &D_82305EA4;
+        state = &sInfoWindowColorNode;
         if (*state != 0) {
             color = (Node19 *)*state;
             gDPSetEnvColor(D_800D0510++, color->env.r, color->env.g, color->env.b, color->env.a);
             gDPSetPrimColor(D_800D0510++, 0, 0, color->prim.r, color->prim.g, color->prim.b, 0xFF);
         }
-        func_82301DA0(arg1[4], arg1[5] + trim, arg1[6], height);
+        CupSelect_DrawWindowInteriorFill(arg1[4], arg1[5] + trim, arg1[6], height);
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_82302D2C(arg1[4], arg1[5] + trim, arg1[6], height);
+        CupSelect_DrawNineSliceBorder(arg1[4], arg1[5] + trim, arg1[6], height);
     }
     return 0;
 }
-/* mkdraft:func_82301EF0 end */
 
-void func_823020EC(u8 *arg0) {
+/* Computes the number of unlocked divisions (1..max) per cup from sStadiumSaveRecord clear bitmasks. */
+void CupSelect_CalcUnlockedDivisions(u8 *arg0) {
     s32 i;
     s32 j;
     u8 flags;
@@ -1020,31 +1051,32 @@ void func_823020EC(u8 *arg0) {
         flags = 0;
         switch (i) {
             case 0:
-                flags = D_82305D70[6];
+                flags = sStadiumSaveRecord[6];
                 break;
             case 1:
-                flags = D_82305D70[7];
+                flags = sStadiumSaveRecord[7];
                 break;
             case 2:
-                flags = D_82305D70[9];
+                flags = sStadiumSaveRecord[9];
                 break;
             case 3:
-                flags = D_82305D70[8];
+                flags = sStadiumSaveRecord[8];
                 break;
         }
         ((u16 *)(arg0 + 0x1C))[i] = 1;
         for (j = 0; j < 4; j++) {
             if (flags & (1 << j)) {
                 ((u16 *)(arg0 + 0x1C))[i] = j + 2;
-                if (D_82305A74[i].unk_02 < ((u16 *)(arg0 + 0x1C))[i]) {
-                    ((u16 *)(arg0 + 0x1C))[i] = D_82305A74[i].unk_02;
+                if (sCupEntries[i].unk_02 < ((u16 *)(arg0 + 0x1C))[i]) {
+                    ((u16 *)(arg0 + 0x1C))[i] = sCupEntries[i].unk_02;
                 }
             }
         }
     }
 }
 
-void func_82302258(u8 *arg0) {
+/* Copies each cup's cleared-division bitmask from sStadiumSaveRecord into sClearedCupMasks. */
+void CupSelect_LoadClearedCupMasks(u8 *arg0) {
     s32 i;
     u8 value;
 
@@ -1052,16 +1084,16 @@ void func_82302258(u8 *arg0) {
         value = 0;
         switch (i) {
             case 0:
-                value = D_82305D70[6];
+                value = sStadiumSaveRecord[6];
                 break;
             case 1:
-                value = D_82305D70[7];
+                value = sStadiumSaveRecord[7];
                 break;
             case 2:
-                value = D_82305D70[9];
+                value = sStadiumSaveRecord[9];
                 break;
             case 3:
-                value = D_82305D70[8];
+                value = sStadiumSaveRecord[8];
                 break;
         }
         ((u16 *)(arg0 + 0x24))[i] = value;
@@ -1073,23 +1105,24 @@ extern void func_8004DCFC(u8 *, s32 *);
 extern void func_8004E308(void *, void *, void *);
 extern s32 func_8004C4B0(s32);
 extern void *func_80040E80(void *, void *);
-extern s32 D_82305EA8, D_82305EAC;
-extern Color_RGB8 D_82305BA0;
-extern Color_RGB8 D_82305BA4;
-extern F19Node D_82306860[];
-extern F19Node D_823068A0;
-extern F19Node D_823068B0[];
+extern s32 sSelectedRulesData, sGeoRootNode;
+extern Color_RGB8 sHeaderBarColorPrimary;
+extern Color_RGB8 sHeaderBarColorSecondary;
+extern F19Node sPokeCupBadges[];
+extern F19Node sPrimeCupBadge;
+extern F19Node sChallengeCupBadges[];
 
-void func_82302320(s32 arg0, s32 arg1) {
-    F19WipeSetup *setup = &sWipeSetup;
+/* Initializes Cup Select state, loads UI script 0x72 and texture/text archives, attaches all callbacks, and sets up header bars. */
+void CupSelect_InitScreen(s32 arg0, s32 arg1) {
+    F19WipeSetup *setup = &sCupSelectSetup;
     s32 i;
     void *node;
     s32 fl;
-    Color_RGB8 px = D_82305BA0;
-    Color_RGB8 py = D_82305BA4;
+    Color_RGB8 px = sHeaderBarColorPrimary;
+    Color_RGB8 py = sHeaderBarColorSecondary;
     s32 one;
-    F19TransitionHeader *hdr = &sTransitionHeader;
-    F19TransitionRows *rows = &sTransitionRows;
+    F19TransitionHeader *hdr = &sRowSlideHeader;
+    F19TransitionRows *rows = &sRowSlideTracks;
 
     // Constants written through `one` so uopt does not colour 1/-1 across the stores.
     one = 1;
@@ -1112,10 +1145,10 @@ void func_82302320(s32 arg0, s32 arg1) {
     }
     setup->unk_04 = -one;
     setup->unk_06 = 0;
-    D_82305E70 = -one;
-    D_82305EA8 = 0;
-    hdr->color.unk_00 = 0xFFFF00FF;
-    D_82305E98 = 0;
+    sConfirmedDivision = -one;
+    sSelectedRulesData = 0;
+    hdr->color.unk_00 = 0xFFFF00FF; // #FFFF00, alpha 0xFF (selected cup highlight)
+    sCupBgImage = 0;
     hdr->state = 0;
     hdr->unk_06 = -one;
     // FAKE: the never-taken loop below is fully unrolled, and uopt does not refold its leftover
@@ -1128,15 +1161,15 @@ void func_82302320(s32 arg0, s32 arg1) {
         }
     }
     fl |= 3;
-    D_82305E72 = fl;
+    sUiFlags = fl;
     for (i = 0; i < 4; i++) {
-        if (D_82305A74[i].unk_18) {} // FAKE
-        (&D_82305EB4)[i + 3] = D_82305A74[i].unk_0E;
-        (&D_82305EB4)[i + 7] = -one;
-        (&D_82305EB4)[i + 11] = 0;
-        (&D_82305EB4)[i + 15] = 0;
+        if (sCupEntries[i].unk_18) {} // FAKE
+        (&sRowSlideState)[i + 3] = sCupEntries[i].unk_0E;
+        (&sRowSlideState)[i + 7] = -one;
+        (&sRowSlideState)[i + 11] = 0;
+        (&sRowSlideState)[i + 15] = 0;
     }
-    func_82301088();
+    CupSelect_ClearBadgeGlints();
     setup->unk_34 = func_8004DC6C(0x72);
     if (setup->unk_34 != 0) {
         func_8004DCFC((u8 *)setup->unk_34, 0);
@@ -1149,79 +1182,81 @@ void func_82302320(s32 arg0, s32 arg1) {
     func_8004C4B0(0x2E);
     node = MainPool_AllocState((s32)main_pool_get_available(), 0);
     setup->unk_38 = func_8004EB58((s32)node, setup->unk_34);
-    D_82305EAC = (s32)func_80040E80(node, (u8 *)D_82305B34);
+    sGeoRootNode = (s32)func_80040E80(node, (u8 *)sCupSelectGeoLayout);
     MainPool_FinalizeAllocation(node);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x42414259), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x43484C47), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52545247), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52554C45), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7031), func_823014EC, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7032), func_823014EC, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7031), func_823014EC, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7032), func_823014EC, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7031), func_823014EC, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7032), func_823014EC, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x635F7031), func_823014EC, (void *)6);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x696D6765), func_82301964, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x695F7769), func_82301C80, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x77695F63), func_82301D78, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x735F7769), func_82301EF0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x736C6966), func_82301638, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D30), func_823016B4, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F30), func_82301814, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D31), func_823016B4, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F31), func_82301814, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D32), func_823016B4, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F32), func_82301814, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D33), func_823016B4, (void *)6);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x42414259), CupSelect_CupLogoNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x4E494E54), CupSelect_CupLogoNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x43484C47), CupSelect_CupLogoNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52545247), CupSelect_RulesButtonNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52554C45), CupSelect_RulesButtonNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7031), CupSelect_RowBarNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7032), CupSelect_RowBarNodeCallback, (void *)1);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7031), CupSelect_RowBarNodeCallback, (void *)2);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7032), CupSelect_RowBarNodeCallback, (void *)3);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7031), CupSelect_RowBarNodeCallback, (void *)4);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7032), CupSelect_RowBarNodeCallback, (void *)5);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x635F7031), CupSelect_RowBarNodeCallback, (void *)6);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x696D6765), CupSelect_CupPreviewImageNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x695F7769), CupSelect_ImageWindowFrameNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x77695F63), CupSelect_WindowColorNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x735F7769), CupSelect_DescWindowFrameNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x736C6966), CupSelect_CupDescTextNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D30), CupSelect_CupNameTextNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F30), CupSelect_CupLevelTextNodeCallback, (void *)1);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D31), CupSelect_CupNameTextNodeCallback, (void *)2);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F31), CupSelect_CupLevelTextNodeCallback, (void *)3);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D32), CupSelect_CupNameTextNodeCallback, (void *)4);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F32), CupSelect_CupLevelTextNodeCallback, (void *)5);
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D33), CupSelect_CupNameTextNodeCallback, (void *)6);
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x74655F30 + i), func_823019F4, (void *)i);
+        func_8004E308(func_8005049C((void *)setup->unk_38, 0x74655F30 + i), CupSelect_CursorHandNodeCallback, (void *)i);
     }
-    func_823020EC(D_82305E68);
-    func_82302258(D_82305E68);
-    D_82306850[0] = 0;
-    D_82306850[1] = 0;
-    D_82306854 = D_82305E8C;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F6370), func_82301B2C, D_82306850);
+    CupSelect_CalcUnlockedDivisions(sCupSelectStateWords);
+    CupSelect_LoadClearedCupMasks(sCupSelectStateWords);
+    sLittleCupBadge[0] = 0;
+    sLittleCupBadge[1] = 0;
+    sLittleCupBadgeFlagsPtr = sClearedCupMasks;
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F6370), CupSelect_ClearedBadgeNodeCallback, sLittleCupBadge);
     for (i = 0; i < 4; i++) {
-        D_82306860[i].kind = 1;
-        D_82306860[i].index = i;
-        D_82306860[i].data = D_82305E8C + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E695F30 + i), func_82301B2C, &D_82306860[i]);
+        sPokeCupBadges[i].kind = 1;
+        sPokeCupBadges[i].index = i;
+        sPokeCupBadges[i].data = sClearedCupMasks + 2;
+        func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E695F30 + i), CupSelect_ClearedBadgeNodeCallback, &sPokeCupBadges[i]);
     }
-    D_823068A0.kind = 2;
-    D_823068A0.index = 0;
-    D_823068A4 = D_82305E90;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F6370), func_82301B2C, &D_823068A0);
+    sPrimeCupBadge.kind = 2;
+    sPrimeCupBadge.index = 0;
+    sPrimeCupBadgeFlagsPtr = sClearedPrimeAndChallengeMasks;
+    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F6370), CupSelect_ClearedBadgeNodeCallback, &sPrimeCupBadge);
     for (i = 0; i != 4; i++) {
-        D_823068B0[i].kind = 3;
-        D_823068B0[i].index = i;
-        D_823068B0[i].data = D_82305E90 + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x63685F30 + i), func_82301B2C, &D_823068B0[i]);
+        sChallengeCupBadges[i].kind = 3;
+        sChallengeCupBadges[i].index = i;
+        sChallengeCupBadges[i].data = sClearedPrimeAndChallengeMasks + 2;
+        func_8004E308(func_8005049C((void *)setup->unk_38, 0x63685F30 + i), CupSelect_ClearedBadgeNodeCallback, &sChallengeCupBadges[i]);
     }
     ModelRenderer_InitDisplayRoots();
-    func_823053A8();
-    func_8230009C();
+    CupSelect_InitBanners();
+    CupSelect_InitBgWipeState();
     func_817000A4();
     node = func_8005049C((void *)setup->unk_38, 0x62617230);
-    func_81700974(0, 0, ((s16 *)node)[5], 0x10, func_8004C874(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
+    func_81700974(0, 0, ((s16 *)node)[5], 0x10, func_8004C874(0x2E, 0xD), &px, &py, *(s16 *)sCupSelectParams);
     node = func_8005049C((void *)setup->unk_38, 0x62617231);
     func_81700974(2, 0, ((s16 *)node)[5], 8, 0, &px, &py, 0);
     if (arg1 == 0) {
         func_81700C70(0);
     }
-    func_82300F00();
+    CupSelect_ResetInfoWindow();
 }
 
-void func_82302B44(void) {
+/* Resets font state to style (8, 0) with white color (#FFFFFF) and flushes queued text. */
+void CupSelect_FlushQueuedText(void) {
     func_800498C4();
     func_800496A4(8, 0);
     func_8004972C(0, 0xFF, 0xFF, 0xFF);
     func_800499EC();
 }
 
-void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
+/* Draws a tinted horizontal gradient strip from texture (77, 0), optionally mirrored horizontally when flip != 0. */
+void CupSelect_DrawRowBarStrip(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
     u8 *tex;
     f32 scale;
     s32 s;
@@ -1248,7 +1283,8 @@ void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 f
 // Close to func_8260B8CC (fragment20); draws resource 75 instead of 81, returns early when
 // func_8004C990 finds no resource or height is not positive, and passes the resource to
 // func_8004D1FC before drawing. Same body as func_82100214 (fragment25).
-void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
+/* Draws an 8-quad 9-slice window border from the 4-tile horizontal strip in texture (75, 0). */
+void CupSelect_DrawNineSliceBorder(s32 x, s32 y, s32 width, s32 height) {
     s32 resource;
     s32 tile_width;
     s32 tile_height;
@@ -1278,39 +1314,42 @@ void func_82302D2C(s32 x, s32 y, s32 width, s32 height) {
     }
 }
 
-s32 func_823008CC(s32);
-extern s32 D_82305EAC;
+s32 CupSelect_DrawBgLayer(s32);
+extern s32 sGeoRootNode;
 
-void func_82303038(void) {
+/* Renders one complete Cup Select frame: background pass 0, UI/header/text/glints/3D banners, wipe pass 1, and frame submit. */
+void CupSelect_DrawFrame(void) {
     BgStage_DrawFrame();
-    if (func_823008CC(0) == 0) {
-        func_800503A4(D_82305EA0);
+    if (CupSelect_DrawBgLayer(0) == 0) {
+        func_800503A4(sUiTreeRoot);
         func_81700908();
-        func_82302B44();
-        func_8230125C();
-        Geo_RenderRootNode(D_82305EAC);
+        CupSelect_FlushQueuedText();
+        CupSelect_UpdateAndDrawBadgeGlints();
+        Geo_RenderRootNode(sGeoRootNode);
     }
-    func_823008CC(1);
+    CupSelect_DrawBgLayer(1);
     func_80008648();
 }
 
-s32 func_823030A4(void) {
-    return func_823000E8();
+/* Returns 1 once the reverse entry background wipe has finished (wrapper for CupSelect_IsBgWipeIdle). */
+s32 CupSelect_IsEntryWipeFinished(void) {
+    return CupSelect_IsBgWipeIdle();
 }
 
 extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
 
 
-// Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
+// Movement-table walk for one entry of sCupEntries (0x24 bytes per entry). The four
 // direction bits of the button word at D_80087200+8 select one neighbour index each
 // (0x10/0x12/0x14/0x16, negative = not a legal move); the walked index is compared
 // against the function-entry value to decide whether the menu position moved.
 // The index and the button-word base are read through pointer locals so they stay in
 // registers across the four checks instead of being reloaded at each use.
 
-s32 func_823030C4(void) {
+/* Processes cup-list controller input (4-way neighbor graph, A confirm, B cancel, R Rules Viewer). */
+s32 CupSelect_HandleCupInput(void) {
     s32 result;
-    s16 *index_ptr = &D_82305E6A;
+    s16 *index_ptr = &sCursorCup;
     void **pool_ptr = &D_80087200;
     s32 start_index;
     s16 next_a;
@@ -1324,15 +1363,15 @@ s32 func_823030C4(void) {
 
     result = 0;
     start_index = *index_ptr;
-    if (func_82300AD4() == 0) {
+    if (CupSelect_AreRowsShown() == 0) {
         return 0;
     }
-    if (func_82305A4C() == 0) {
+    if (CupSelect_AreBannersHidden() == 0) {
         return 0;
     }
     buttons = *(u16 *)((u8 *)(*pool_ptr) + 8);
     if (buttons & 0x800) {
-        entry = (u8 *)&D_82305A74[*index_ptr];
+        entry = (u8 *)&sCupEntries[*index_ptr];
         next_a = *(s16 *)(entry + 0x10);
         if (next_a >= 0) {
             (*index_ptr) = next_a;
@@ -1340,7 +1379,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x400) {
-        entry = (u8 *)&D_82305A74[*index_ptr];
+        entry = (u8 *)&sCupEntries[*index_ptr];
         next_b = *(s16 *)(entry + 0x12);
         if (next_b >= 0) {
             (*index_ptr) = next_b;
@@ -1348,7 +1387,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x200) {
-        entry = (u8 *)&D_82305A74[*index_ptr];
+        entry = (u8 *)&sCupEntries[*index_ptr];
         next_c = *(s16 *)(entry + 0x14);
         if (next_c >= 0) {
             (*index_ptr) = next_c;
@@ -1356,7 +1395,7 @@ s32 func_823030C4(void) {
         }
     }
     if (buttons & 0x100) {
-        entry = (u8 *)&D_82305A74[*index_ptr];
+        entry = (u8 *)&sCupEntries[*index_ptr];
         next_d = *(s16 *)(entry + 0x16);
         if (next_d >= 0) {
             (*index_ptr) = next_d;
@@ -1366,39 +1405,39 @@ s32 func_823030C4(void) {
         func_800226C0(1);
     }
     {
-        entry = (u8 *)&D_82305A74[*index_ptr];
+        entry = (u8 *)&sCupEntries[*index_ptr];
         buttons_final = *(u16 *)((u8 *)(*pool_ptr) + 8);
         if (buttons_final & 0x8000) {
             result = 1;
-            D_82305E6C = (*index_ptr);
+            sConfirmedCup = (*index_ptr);
             func_800226C0(0x8C);
         } else if (buttons_final & 0x4000) {
             result = 1;
-            D_82305E6C = -1;
+            sConfirmedCup = -1;
             func_800226C0(3);
         } else if (buttons_final & 0x10) {
-            call_result = func_8006A600(*(u16 *)entry, 1, (s32) * (s16 *)D_82305A70);
+            call_result = func_8006A600(*(u16 *)entry, 1, (s32) * (s16 *)sCupSelectParams);
             result = 1;
-            D_82305E6C = -2;
-            D_82305EA8 = func_800718B8(call_result);
+            sConfirmedCup = -2;
+            sSelectedRulesData = func_800718B8(call_result);
             func_800226C0(0xD2);
         }
     }
     return result;
 }
 
-/* mkdraft:func_82303308 begin */
 
-s32 func_82305A28();
+s32 CupSelect_AreBannersShown();
 
-// Controller-driven counter: D_82305E6E is stepped down/up by the 0x200/0x100
+// Controller-driven counter: sCursorDivision is stepped down/up by the 0x200/0x100
 // flags at D_80087200+0x8 and clamped to [0, ceiling]. The ceiling is the u16
-// at +0x1C of the record D_82305E68[D_82305E68[2]] (s16 index at D_82305E68+4,
+// at +0x1C of the record sCupSelectStateWords[sCupSelectStateWords[2]] (s16 index at sCupSelectStateWords+4,
 // scaled by two). When the counter differs from the value saved at entry,
-// func_800226C0(1) is called. The 0x8000/0x4000 flags latch D_82305E70 from the
+// func_800226C0(1) is called. The 0x8000/0x4000 flags latch sConfirmedDivision from the
 // counter (or -1) and return 1; otherwise the function returns 0.
 
-s32 func_82303308(void)
+/* Processes ball-class division input (Left/Right clamped to unlocked count, A confirm, B cancel). */
+s32 CupSelect_HandleDivisionInput(void)
 {
     s32 result;
     s32 pad[2]; // Stack spacer: ceiling at 0x20(sp), result at 0x2C(sp).
@@ -1409,18 +1448,18 @@ s32 func_82303308(void)
     s16 counterUp;
     s32 current;
     s32 buttons;
-    // Pointer form: each access reloads D_82305E6E through %hi/%lo, matching
+    // Pointer form: each access reloads sCursorDivision through %hi/%lo, matching
     // the two lui/addiu pairs in the target.
-    s16 *counterPtr = &D_82305E6E;
+    s16 *counterPtr = &sCursorDivision;
 
     result = 0;
-    ceiling = (s32) (*((u16 *) (((u8 *) (&D_82305E68[*((s16 *) (((u8 *) D_82305E68) + 4))])) + 0x1C)));
-    previous = (s32) (*((s16 *) (((u8 *) D_82305E68) + 6)));
-    if (func_82300F4C() == 0)
+    ceiling = (s32) (*((u16 *) (((u8 *) (&sCupSelectStateWords[*((s16 *) (((u8 *) sCupSelectStateWords) + 4))])) + 0x1C)));
+    previous = (s32) (*((s16 *) (((u8 *) sCupSelectStateWords) + 6)));
+    if (CupSelect_IsInfoWindowClosed() == 0)
     {
         return 0;
     }
-    if (func_82305A28() == 0)
+    if (CupSelect_AreBannersShown() == 0)
     {
         return 0;
     }
@@ -1443,7 +1482,7 @@ s32 func_82303308(void)
             // FAKE: dead re-read of the ceiling; diff score 285 without it. The
             // extra load extends the ceiling web so the counter reload colors a0
             // and the clamp keeps its sll/sra truncation.
-            ceiling = (*((u16 *) (((u8 *) (&D_82305E68[*((s16 *) (((u8 *) D_82305E68) + 4))])) + 0x1C)));
+            ceiling = (*((u16 *) (((u8 *) (&sCupSelectStateWords[*((s16 *) (((u8 *) sCupSelectStateWords) + 4))])) + 0x1C)));
             *counterPtr = counterUp;
         }
     }
@@ -1457,48 +1496,49 @@ s32 func_82303308(void)
     {
         result = 1;
         selected = *counterPtr;
-        D_82305E70 = selected;
+        sConfirmedDivision = selected;
         func_800226C0(0x8D);
     }
     else if (buttons & 0x4000)
     {
         result = 1;
-        D_82305E70 = -1;
+        sConfirmedDivision = -1;
         func_800226C0(3);
     }
     return result;
 }
-/* mkdraft:func_82303308 end */
 
-s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
+/* Returns 1 once cup rows and info windows are both hidden and 2 settle frames have elapsed. */
+s32 CupSelect_WaitRulesExitReady(void) { s32 result = 0; s16 *counter = sCupSelectStateWords; if (CupSelect_AreRowsHidden()) result = 1; if (CupSelect_IsInfoWindowClosed()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
 extern void func_80008624(void);
 extern void func_800225C4(s32);
 
-s32 func_82303508(void) {
+/* Loads the confirmed cup's wallpaper, runs the forward 15x20 tile wipe, and fades BGM once complete. */
+s32 CupSelect_UpdateConfirmBgWipe(void) {
     s32 result;
     s32 ready;
     u8 *entry;
     s16 *counter;
 
     result = 0;
-    entry = (u8 *)&D_82305A74[D_82305E6C];
-    counter = D_82305E68;
-    ready = func_82305A4C();
+    entry = (u8 *)&sCupEntries[sConfirmedCup];
+    counter = sCupSelectStateWords;
+    ready = CupSelect_AreBannersHidden();
     if (ready == 0) {
         return 0;
     }
-    if (D_82305E98 == 0) {
+    if (sCupBgImage == 0) {
         if (++counter[0] >= 2) {
             StageLoader_WaitForRetrace();
             main_pool_pop_state(0x63776C70);
-            D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
+            sCupBgImage = func_8004D690(*(s16 *)(entry + 8));
             main_pool_push_state(0x63776C70);
             func_80008624();
-            func_82300020(0);
+            CupSelect_StartBgWipe(0);
             counter[0] = 0;
         }
-    } else if (func_823000F8() != 0) {
+    } else if (CupSelect_IsBgWipeComplete() != 0) {
         if (++counter[0] >= 2) {
             result = 1;
             func_800225C4(func_80001FF0());
@@ -1507,11 +1547,12 @@ s32 func_82303508(void) {
     return result;
 }
 
-s32 func_8230362C(s32 arg0, s32 arg1) {
+/* Advances the 8-state Cup Select screen FSM (0: fade-in, 1: reverse wipe, 2: cup select, 3: division select, 4: rules exit, 5: bg wipe exit, 6: Challenge delay, 7: fade-out, 8: done). */
+s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1) {
     s32 result;
-    s32 *reset = &D_82305E98;
+    s32 *reset = &sCupBgImage;
     unk_D_82305A74 *entry;
-    s16 *timer = D_82305E68;
+    s16 *timer = sCupSelectStateWords;
     result = arg0;
     switch (arg0) {
     case 0:
@@ -1520,37 +1561,37 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
             if (arg1 != 0) {
                 func_81700C0C(0);
             }
-            func_8230099C();
-            func_82300F1C();
+            CupSelect_StartRowSlideIn();
+            CupSelect_OpenInfoWindow();
         }
         break;
     case 1:
-        if (func_823030A4() != 0) {
+        if (CupSelect_IsEntryWipeFinished() != 0) {
             result = 2;
             if (arg1 != 0) {
                 func_81700C0C(0);
             }
-            func_8230099C();
-            func_82300F1C();
-            D_82305A70[2] = 0;
+            CupSelect_StartRowSlideIn();
+            CupSelect_OpenInfoWindow();
+            sCupSelectParams[2] = 0;
         }
         break;
     case 2:
-        if (func_823030C4() != 0) {
+        if (CupSelect_HandleCupInput() != 0) {
             timer[3] = 0;
             timer[4] = -1;
             if ((timer[2]) >= 0) {
-                entry = &D_82305A74[(timer[2])];
+                entry = &sCupEntries[(timer[2])];
                 if (entry->unk_02 >= 2) {
-                    timer[3] = (u16)D_82305E68[(timer[2]) + 14] - 1;
-                    func_81700B8C(2, (const char *)func_8004C874((u16)D_82305E68[(timer[2]) + 6], (u16)D_82305E68[(timer[2]) + 10]));
+                    timer[3] = (u16)sCupSelectStateWords[(timer[2]) + 14] - 1;
+                    func_81700B8C(2, (const char *)func_8004C874((u16)sCupSelectStateWords[(timer[2]) + 6], (u16)sCupSelectStateWords[(timer[2]) + 10]));
                     func_81700C0C(2);
                     result = 3;
-                    func_82305988((u16)entry->unk_00, D_82305E84[timer[2]]);
-                    func_823059D4();
-                    func_82300A78();
+                    CupSelect_ConfigureBanners((u16)entry->unk_00, sUnlockedDivisions[timer[2]]);
+                    CupSelect_StartBannersSlideIn();
+                    CupSelect_StartRowSlideOut();
                     *(u16 *)((u8 *)reset - 38) &= 0xFFFE;
-                    func_82300F34();
+                    CupSelect_CloseInfoWindow();
                 } else if (entry->unk_0A == 0) {
                     result = 5;
                     *reset = 0;
@@ -1564,8 +1605,8 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
             } else if ((timer[2]) == -2) {
                 result = 4;
                 *timer = 0;
-                func_82300A78();
-                func_82300F34();
+                CupSelect_StartRowSlideOut();
+                CupSelect_CloseInfoWindow();
             } else {
                 result = 7;
                 StageContext_SetClearColor(1);
@@ -1575,15 +1616,15 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
         }
         break;
     case 4:
-        if (func_82303488() != 0) {
+        if (CupSelect_WaitRulesExitReady() != 0) {
             result = 8;
         }
         break;
     case 3:
-        if (func_82303308() != 0) {
+        if (CupSelect_HandleDivisionInput() != 0) {
             if (timer[4] >= 0) {
                 unk_D_82305A74 *entry;
-                entry = &D_82305A74[timer[2]];
+                entry = &sCupEntries[timer[2]];
                 if (entry->unk_0A == 0) {
                     result = 5;
                     *reset = 0;
@@ -1594,19 +1635,19 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
                     *timer = 0;
                     func_80035424(15);
                 }
-                func_82305A0C();
+                CupSelect_StartBannersConfirmExit();
             } else {
                 result = 2;
                 func_81700D44(2);
-                func_823059F0();
-                func_8230099C();
+                CupSelect_StartBannersSlideOut();
+                CupSelect_StartRowSlideIn();
                 *(u16 *)((u8 *)reset - 38) |= 1;
-                func_82300F1C();
+                CupSelect_OpenInfoWindow();
             }
         }
         break;
     case 5:
-        if (func_82303508() != 0) {
+        if (CupSelect_UpdateConfirmBgWipe() != 0) {
             result = 8;
         }
         break;
@@ -1625,22 +1666,23 @@ s32 func_8230362C(s32 arg0, s32 arg1) {
     }
     return result;
 }
-s32 func_82303A04(s32 arg0, s32 arg1) {
+/* Loads the Stadium background, initializes Cup Select, and runs the per-frame update/draw loop until state 8. */
+s32 CupSelect_RunScreenLoop(s32 arg0, s32 arg1) {
     s32 result;
     s32 state;
     u8 *entry;
 
     result = 0;
     state = 0;
-    if (D_82305A70[2] != 0) {
+    if (sCupSelectParams[2] != 0) {
         state = 1;
     }
     func_8004C09C(263);
-    D_82305E94 = func_8004D690(12);
-    func_82302320(arg0, arg1);
+    sBaseBgImage = func_8004D690(12);
+    CupSelect_InitScreen(arg0, arg1);
     main_pool_push_state(0x63776C70);
-    entry = (u8 *)&D_82305A74[D_82305E6A];
-    D_82305E98 = func_8004D690(*(s16 *)(entry + 8));
+    entry = (u8 *)&sCupEntries[sCursorCup];
+    sCupBgImage = func_8004D690(*(s16 *)(entry + 8));
     func_80008624();
     if (StageContext_GetFadeMode() != 0) {
         func_800086A4(2);
@@ -1648,15 +1690,15 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     }
     do {
         func_80064D28();
-        func_82300368();
+        CupSelect_UpdateBgWipe();
         func_8170024C();
-        func_82300AF8();
-        func_82300F6C();
-        func_82305914();
-        func_82303038();
-        state = func_8230362C(state, arg1);
+        CupSelect_UpdateRowSlide();
+        CupSelect_UpdateInfoWindow();
+        CupSelect_UpdateBanners();
+        CupSelect_DrawFrame();
+        state = CupSelect_StepStateMachine(state, arg1);
     } while (state != 8);
-    if (D_82305E6C == -2) {
+    if (sConfirmedCup == -2) {
         result = 2;
     }
     StageLoader_WaitForRetrace();
@@ -1664,16 +1706,16 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_82303B5C(void) {
-    s16 *p = &D_82305E6C;
+/* Packs the confirmed cup and division indices as 1-based halfwords ((div + 1) << 16) | (cup + 1), or 0 on cancel. */
+s32 CupSelect_PackSelectionResult(void) {
+    s16 *p = &sConfirmedCup;
     s32 var_v1 = 0;
     s32 var_a0 = 0;
     if (*p >= 0) var_v1 = *p + 1;
-    if (D_82305E70 >= 0) var_a0 = D_82305E70 + 1;
+    if (sConfirmedDivision >= 0) var_a0 = sConfirmedDivision + 1;
     return (var_a0 << 16) | var_v1;
 }
 
-/* mkdraft:func_82303B94 begin */
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -1685,9 +1727,10 @@ extern u8 D_447D00;
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 
-void func_82303B94(s32 arg0, s8 *arg1) {
-    // FAKE: alias so uopt loads D_82305EA8 as lui/lw (direct global read hoists its address into an s-register); 1085 without
-    s32 *D_82305EA8_ptr = &D_82305EA8;
+/* Fragment 19 entry point; loads Stadium save data and alternates between Cup Select and Rules Viewer (fragment 83). */
+void CupSelect_Main(s32 arg0, s8 *arg1) {
+    // FAKE: alias so uopt loads sSelectedRulesData as lui/lw (direct global read hoists its address into an s-register); 1085 without
+    s32 *selectedRulesPtr = &sSelectedRulesData;
     s32 var_a1;
     u32 var_s0;
     s32 var_s2;
@@ -1696,35 +1739,35 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     var_s2 = arg0;
     var_s0 = 1;
     var_s3 = 1;
-    D_82305A70 = arg1;
+    sCupSelectParams = arg1;
     main_pool_push_state(0x4350534C);
     func_80047588(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_80055948(3);
     var_a1 = 0;
     // FAKE: the redundant else arm keeps the two-arm block uopt folds into beqz/b/li (plain ``if (x) var_a1 = 1;'' gives no branch); 300 without
-    if (*(s16 *) D_82305A70 != 0) {
+    if (*(s16 *) sCupSelectParams != 0) {
         var_a1 = 1;
     } else {
         var_a1 = 0;
     }
-    func_80055EF0(D_82305D70, var_a1);
+    func_80055EF0(sStadiumSaveRecord, var_a1);
     func_80008624();
     do {
         main_pool_push_state(0x6C6F6F70);
         // FAKE: the (s32) dispatch keeps the case constants from being CSE'd with ``var_s0 = 1'' below (uncast switch gives move s0,s4); 200 without
         switch ((s32) var_s0) {
             case 1:
-                var_s0 = func_82303A04(var_s2, var_s3);
+                var_s0 = CupSelect_RunScreenLoop(var_s2, var_s3);
                 var_s3 = 0;
                 func_8004C398();
                 break;
             case 2:
                 var_s0 = 1;
-                if ((*D_82305EA8_ptr) != 0) {
-                    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0, *D_82305EA8_ptr);
+                if ((*selectedRulesPtr) != 0) {
+                    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0, *selectedRulesPtr);
                 }
-                var_s2 = (D_82305E6A + 1) & 0xFFFF;
+                var_s2 = (sCursorCup + 1) & 0xFFFF;
                 break;
         }
         main_pool_pop_state(0x6C6F6F70);
@@ -1732,6 +1775,8 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     StageLoader_WaitForRetrace();
     func_80047610();
     main_pool_pop_state(0x4350534C);
-    func_82303B5C();
+    // !bug: CupSelect_Main is declared void and discards this return value; callers in
+    // src/674D0.c only receive the packed cup/division because $v0 holds it at jr $ra.
+    //@src/674D0.c
+    CupSelect_PackSelectionResult();
 }
-/* mkdraft:func_82303B94 end */

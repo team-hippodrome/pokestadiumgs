@@ -6,12 +6,12 @@
 
 typedef struct F19WipeSetup {
     /* 0x00 */ s16 unk_00;
-    /* 0x02 */ s16 unk_02; // D_82305E6A
-    /* 0x04 */ s16 unk_04; // D_82305E6C
-    /* 0x06 */ s16 unk_06; // D_82305E6E
-    /* 0x08 */ u8 unk_08[0x2C]; // D_82305E70..D_82305E98, written through their own symbols
-    /* 0x34 */ s32 unk_34; // D_82305E9C
-    /* 0x38 */ s32 unk_38; // D_82305EA0
+    /* 0x02 */ s16 unk_02; // sCursorCup
+    /* 0x04 */ s16 unk_04; // sConfirmedCup
+    /* 0x06 */ s16 unk_06; // sCursorDivision
+    /* 0x08 */ u8 unk_08[0x2C]; // sConfirmedDivision..sCupBgImage, written through their own symbols
+    /* 0x34 */ s32 unk_34; // sUiLayoutScript
+    /* 0x38 */ s32 unk_38; // sUiTreeRoot
     /* 0x3C */ s32 unk_3C;
     /* 0x40 */ s32 unk_40;
     /* 0x44 */ s32 unk_44;
@@ -128,83 +128,83 @@ typedef struct Rec_823053A8 {
 } Rec_823053A8;
 
 /* Function prototypes */
-void func_8230009C(void);
-s32 func_823000E8(void);
-s32 func_823000F8(void);
-void func_8230010C(Wipe_8230010C *w);
-void func_82300368(void);
-void func_823003B4(s16 *arg0);
-void func_8230099C(void);
-void func_82300A78(void);
-s32 func_82300AB4(void);
-s32 func_82300AD4(void);
-void func_82300AF8(void);
-void func_82300F00(void);
-void func_82300F1C(void);
-void func_82300F34(void);
-s32 func_82300F4C(void);
-void func_82300F6C(void);
-void func_82301088(void);
-void * func_823010EC(s32 arg0, s32 arg1, s16 arg2);
-void func_82301140(s32 arg0, s32 arg1, s16 arg2);
-s32 func_82301428(void);
-s32 func_82301494(s32 value);
-s32 func_82301D78(s32 arg0, s32 arg1);
-void func_82301DA0(s32 x, s32 y, s32 width, s32 height);
-void func_823020EC(u8 *arg0);
-void func_82302258(u8 *arg0);
-void func_82302320(s32 arg0, s32 arg1);
-void func_82302B44(void);
-void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip);
-void func_82302D2C(s32 x, s32 y, s32 width, s32 height);
-void func_82303038(void);
-s32 func_823030A4(void);
-s32 func_823030C4(void);
-s32 func_82303488(void);
-s32 func_82303508(void);
-s32 func_8230362C(s32 arg0, s32 arg1);
-s32 func_82303B5C(void);
-void func_82303B94(s32 arg0, s8 *arg1);
-void func_82303E14(u8 *arg0);
-s32 func_82304260(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-s32 func_823043D8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-s32 func_823049A8(s32 arg0, s32 arg1);
-s32 func_82304C88(s32 arg0, s32 arg1);
-s32 func_823052FC(s32 arg0, s32 arg1);
-void func_823053A8(void);
-void func_823055DC(u8 *arg0);
-void func_82305914(void);
-void func_82305988(u16 arg0, s32 arg1);
-void func_823059D4(void);
-void func_823059F0(void);
-void func_82305A0C(void);
-s32 func_82305A4C(void);
+void CupSelect_InitBgWipeState(void);
+s32 CupSelect_IsBgWipeIdle(void);
+s32 CupSelect_IsBgWipeComplete(void);
+void CupSelect_StepBgWipeGrid(Wipe_8230010C *w);
+void CupSelect_UpdateBgWipe(void);
+void CupSelect_DrawBgWipeGrid(s16 *arg0);
+void CupSelect_StartRowSlideIn(void);
+void CupSelect_StartRowSlideOut(void);
+s32 CupSelect_AreRowsHidden(void);
+s32 CupSelect_AreRowsShown(void);
+void CupSelect_UpdateRowSlide(void);
+void CupSelect_ResetInfoWindow(void);
+void CupSelect_OpenInfoWindow(void);
+void CupSelect_CloseInfoWindow(void);
+s32 CupSelect_IsInfoWindowClosed(void);
+void CupSelect_UpdateInfoWindow(void);
+void CupSelect_ClearBadgeGlints(void);
+void * CupSelect_SpawnBadgeGlint(s32 arg0, s32 arg1, s16 arg2);
+void CupSelect_DrawGlintSprite(s32 arg0, s32 arg1, s16 arg2);
+s32 CupSelect_GetDivisionCursor(void);
+s32 CupSelect_NodeIndexToCupSlot(s32 value);
+s32 CupSelect_WindowColorNodeCallback(s32 arg0, s32 arg1);
+void CupSelect_DrawWindowInteriorFill(s32 x, s32 y, s32 width, s32 height);
+void CupSelect_CalcUnlockedDivisions(u8 *arg0);
+void CupSelect_LoadClearedCupMasks(u8 *arg0);
+void CupSelect_InitScreen(s32 arg0, s32 arg1);
+void CupSelect_FlushQueuedText(void);
+void CupSelect_DrawRowBarStrip(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip);
+void CupSelect_DrawNineSliceBorder(s32 x, s32 y, s32 width, s32 height);
+void CupSelect_DrawFrame(void);
+s32 CupSelect_IsEntryWipeFinished(void);
+s32 CupSelect_HandleCupInput(void);
+s32 CupSelect_WaitRulesExitReady(void);
+s32 CupSelect_UpdateConfirmBgWipe(void);
+s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1);
+s32 CupSelect_PackSelectionResult(void);
+void CupSelect_Main(s32 arg0, s8 *arg1);
+void CupSelect_UpdateBannerSlide(u8 *arg0);
+s32 CupSelect_BannerPlateNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 CupSelect_BannerLabelNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+s32 CupSelect_DrawBannerPlateCallback(s32 arg0, s32 arg1);
+s32 CupSelect_DrawBannerLabelCallback(s32 arg0, s32 arg1);
+s32 CupSelect_DrawBannerCursorCallback(s32 arg0, s32 arg1);
+void CupSelect_InitBanners(void);
+void CupSelect_StepBannersSlideIn(u8 *arg0);
+void CupSelect_UpdateBanners(void);
+void CupSelect_ConfigureBanners(u16 arg0, s32 arg1);
+void CupSelect_StartBannersSlideIn(void);
+void CupSelect_StartBannersSlideOut(void);
+void CupSelect_StartBannersConfirmExit(void);
+s32 CupSelect_AreBannersHidden(void);
 
 
-void func_82300020(s32 arg0);
-void func_8230125C(void);
-s32 func_82301434(s32 arg0, u8 *arg1);
-s32 func_823014EC(s32 arg0, u8 *arg1);
-s32 func_823015B0(s32 arg0, u8 *arg1);
-s32 func_82301638(s32 arg0, u8 *arg1);
-s32 func_823016B4(s32 arg0, u8 *arg1);
-s32 func_82301814(s32 arg0, u8 *arg1);
-s32 func_82301964(s32 arg0, u8 *arg1);
-s32 func_823019F4(s32 arg0, u8 *arg1);
-s32 func_82301B2C(s32 arg0, u8 *arg1);
-s32 func_82301C80(s32 arg0, u8 *arg1);
-s32 func_82301EF0(s32 arg0, s16 *arg1);
-s32 func_82303A04(s32 arg0, s32 arg1);
-void func_82303D60(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
-s32 func_82303D84(u32 arg0);
-s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
-void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s32 alpha);
-void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBottom, s32 alpha);
-void func_8230583C(u8 *arg0);
+void CupSelect_StartBgWipe(s32 arg0);
+void CupSelect_UpdateAndDrawBadgeGlints(void);
+s32 CupSelect_CupLogoNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_RowBarNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_RulesButtonNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_CupDescTextNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_CupNameTextNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_CupLevelTextNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_CupPreviewImageNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_CursorHandNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_ClearedBadgeNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_ImageWindowFrameNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_DescWindowFrameNodeCallback(s32 arg0, s16 *arg1);
+s32 CupSelect_RunScreenLoop(s32 arg0, s32 arg1);
+void CupSelect_AddVec2s(Vec2s *arg0, Vec2s *arg1, Vec2s *arg2);
+s32 CupSelect_ComputeHighlightPulse(u32 arg0);
+s32 CupSelect_BannerCursorNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1);
+void CupSelect_DrawBannerSprite(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s32 alpha);
+void CupSelect_DrawCursorGlowSprite(s32 x, s32 y, void *texture, void *colorTop, void *colorBottom, s32 alpha);
+void CupSelect_StepBannersConfirmExit(u8 *arg0);
 
 
-extern s16 D_82305E68[];
-extern s32 D_82305EA8;
-extern Vec2s D_82306AF4;
+extern s16 sCupSelectStateWords[];
+extern s32 sSelectedRulesData;
+extern Vec2s sSelectedBannerPos;
 
 #endif // _FRAGMENT19_H_
