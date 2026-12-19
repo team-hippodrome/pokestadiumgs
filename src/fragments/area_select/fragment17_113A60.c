@@ -8,18 +8,19 @@
 
 // The fragment loader clears these two-halfword transition-control records.
 //@src/2CA0.c
-static F17TransitionState sTransition105E8;
-static F17TransitionState sTransition105EC;
-/* Transition fade state at D_822105F0: mode, step, current x/y/z/w and the
+static AreaSelectTransitionState sMobileFlashState;
+static AreaSelectTransitionState sAreaSelectUnk_822105EC;
+/* Transition fade state at sMessageWindowAnimAlias: mode, step, current x/y/z/w and the
  * x/y/z/w targets. Local storage (not extern) is what lets as1 share one
  * `lui $at` across the field stores, as the retail object does. */
-static s16 sFade105F0[14];
+static s16 sMessageWindowAnim[14];
 
-extern s16 D_822106B4;
-extern s16 D_822106CC, D_822106CE;
+extern s16 sCursorTimer;
+extern s16 sCursorPosX, sCursorPosY;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-void func_822040A0(s16 *arg0) {
-    s16 *v0 = &D_822105F0;
+/* Captures 'MWIN' base rect (59, 363, 500, 85) and border margins (22, 22) into sMessageWindowAnim, setting mode 1 (collapsed message bar) and step 0. */
+void AreaSelect_InitMessageWindowAnim(s16 *arg0) {
+    s16 *v0 = &sMessageWindowAnimAlias;
     v0[0] = 1;
     v0[1] = 0;
     v0[8] = arg0[4];
@@ -28,18 +29,19 @@ void func_822040A0(s16 *arg0) {
     v0[11] = arg0[7];
     v0[12] = arg0[6] - arg0[0x14];
     v0[13] = arg0[7] - arg0[0x15];
-    *(Pair16_b2 *)&D_822105F4 = *(Pair16_b2 *)&v0[8];
+    *(Pair16_b2 *)&sMessageWindowCurX = *(Pair16_b2 *)&v0[8];
     v0[4] = v0[10];
     v0[5] = v0[11];
     v0[6] = v0[4] - v0[12];
     v0[7] = v0[5] - v0[13];
 }
 
-void func_82204148(void) {
+/* Steps the 4-frame linear resize of 'MWIN': mode 3 expands (59,363,500,85) -> (59,336,500,112) (mode 2); mode 4 collapses back to base (mode 1). */
+void AreaSelect_UpdateMessageWindowAnim(void) {
     s16 step;
     s16 y;
     s32 z;
-    s16 *st = sFade105F0;
+    s16 *st = sMessageWindowAnim;
 
     switch (st[0]) {
         case 1:
@@ -92,35 +94,39 @@ void func_82204148(void) {
 }
 
 
-void func_82204430(s32 arg0) {
-    D_822105F0 = arg0;
-    ((s16 *)&D_822105F0)[1] = 0;
+/* Sets sMessageWindowAnim.mode (3 = expand for Battle Now! submenu, 4 = collapse) and resets step = 0. */
+void AreaSelect_SetMessageWindowAnimMode(s32 arg0) {
+    sMessageWindowAnimAlias = arg0;
+    ((s16 *)&sMessageWindowAnimAlias)[1] = 0;
 }
 
-void func_82204444(void) {
-    func_800503A4(D_8220DA18);
-    if (D_822105F0 == 2) {
-        func_800503A4(D_8220DA1C);
+/* Draws the bottom message-window UI tree (sMessageWindowUiTree), and when sMessageWindowAnim.mode == 2 (fully expanded), also draws the Battle Now! submenu tree (sSubMenuUiTree). */
+void AreaSelect_DrawMessageAndSubmenu(void) {
+    func_800503A4(sMessageWindowUiTree);
+    if (sMessageWindowAnimAlias == 2) {
+        func_800503A4(sSubMenuUiTree);
     }
 }
 
-void func_82204488(s16 *arg0) {
+/* Zeroes the 2-halfword state and timer of the Mobile Stadium unlock flash (sMobileFlashState). */
+void AreaSelect_ResetMobileFlashState(s16 *arg0) {
     arg0[0] = 0;
     arg0[1] = 0;
 }
 
 
-extern Color_RGB8 D_8220DB94;
-extern Color_RGB8 D_8220DB98;
+extern Color_RGB8 sMobileFlashStartColor;
+extern Color_RGB8 sMobileFlashEndColor;
 
 #define ROUND_82204494(x) (s32)((x) + ((x) > 0.0f ? 0.5f : -0.5f))
 
 // Steps a fade timer: arg0[0] enables it, arg0[1] counts frames. The colour
-// blends from D_8220DB94 to D_8220DB98 during the fade-in (D_8220DB9C frames),
-// holds (D_8220DBA0 frames, setting D_8220EB90), then the alpha fades out over
-// D_8220DBA4 frames. Writes RGBA to arg1[0x2C..0x2F] and toggles bit 1 of the
+// blends from sMobileFlashStartColor to sMobileFlashEndColor during the fade-in (sMobileFlashFadeInFrames frames),
+// holds (sMobileFlashHoldFrames frames, setting sMobileStadiumVisible), then the alpha fades out over
+// sMobileFlashFadeOutFrames frames. Writes RGBA to arg1[0x2C..0x2F] and toggles bit 1 of the
 // flags at arg1 + 2. Callers pass only arg0, hence the K&R definition.
-void func_82204494(arg0, arg1)
+/* Steps the 'mo_l' Mobile Stadium unlock flash: fades #73FF6E -> #FFFFFF over 10 frames, holds 5 frames while setting sMobileStadiumVisible = 1, fades alpha out over 30 frames, then hides. Unused in US without RAM edit (Mobile Stadium was JP-only). */
+void AreaSelect_UpdateMobileFlash(arg0, arg1)
     s16 *arg0;
     u8 *arg1;
 {
@@ -130,25 +136,25 @@ void func_82204494(arg0, arg1)
     f32 alpha = 0.0f;
     f32 blend = 0.0f;
     u8 *dst = arg1; // keeps arg1 in a1
-    Color_RGB8 from = D_8220DB94;
-    Color_RGB8 to = D_8220DB98;
+    Color_RGB8 from = sMobileFlashStartColor;
+    Color_RGB8 to = sMobileFlashEndColor;
 
     if ((*pp)[0] != 0) {
-        s32 a = D_8220DB9C; // read before the counter store, as in retail
+        s32 a = sMobileFlashFadeInFrames; // read before the counter store, as in retail
         (*pp)[1]++;
         active = 1;
         if ((*pp)[1] < a) {
             alpha = (f32)(*pp)[1] / (f32)a;
             blend = alpha;
-        } else if ((*pp)[1] < a + D_8220DBA0) {
+        } else if ((*pp)[1] < a + sMobileFlashHoldFrames) {
             alpha = 1.0f;
             blend = alpha;
             // On one line with the next condition: IDO's as1 orders the
             // instructions it hoists from both branches by source line.
-            D_8220EB90 = 1; } else if ((*pp)[1] < a + D_8220DBA0 + D_8220DBA4) {
+            sMobileStadiumVisible = 1; } else if ((*pp)[1] < a + sMobileFlashHoldFrames + sMobileFlashFadeOutFrames) {
             blend = 1.0f;
-            d = (*pp)[1] - a - D_8220DBA0;
-            alpha = blend - (f32)d / (f32)D_8220DBA4;
+            d = (*pp)[1] - a - sMobileFlashHoldFrames;
+            alpha = blend - (f32)d / (f32)sMobileFlashFadeOutFrames;
         } else {
             blend = 1.0f;
             active = 0;
@@ -166,24 +172,27 @@ void func_82204494(arg0, arg1)
     }
 }
 
-/* mkdraft:func_82204744 begin */
+/* mkdraft:AreaSelect_StartMobileFlash begin */
 
-void func_82204744(void) {
-    F17TransitionState *state = &sTransition105E8;
+/* Starts the Mobile Stadium unlock flash (state = 1, timer = 0) and plays SFX 62 when idle and pending flash flag (0x8220EB94) is set. */
+void AreaSelect_StartMobileFlash(void) {
+    AreaSelectTransitionState *state = &sMobileFlashState;
 
-    if (*(s16 *)(D_822105DC + 12) == 0) {
+    if (*(s16 *)(sSubMenuIconCursor5 + 12) == 0) {
         state->state = 1;
         state->unk_02 = 0;
         func_800226C0(62);
     }
 }
-/* mkdraft:func_82204744 end */
+/* mkdraft:AreaSelect_StartMobileFlash end */
 
-s32 func_82204780(s32 arg0, s32 arg1) {
+/* Returns (tmemBudget / width) & ~1: the largest even number of texel rows that fit in TMEM for a given strip width. */
+s32 AreaSelect_CalcStripHeight(s32 arg0, s32 arg1) {
     return (arg1 / arg0) & ~1;
 }
 
-s32 func_822047BC(s32 arg0, s32 arg1) {
+/* Integer ceiling division ceil(numerator / denominator) used to compute how many horizontal texture strips cover a gate or sprite. */
+s32 AreaSelect_DivCeil(s32 arg0, s32 arg1) {
     s32 temp_lo;
     s32 var_v1;
 
@@ -206,7 +215,8 @@ extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32
 #define gDPSetEnvColor2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
 
-void func_82204804(s32 arg0) {
+/* Renders a gate's animated 32x32 scrolling swirling portal texture into its offscreen GfxImage, swapping to alternate Round 2 prim/env palettes for Battle Now! (#E66414/#C80000) and White City (#FFFF00/#FF5A00) when Round 2 is active. */
+void AreaSelect_RenderGateTexture(s32 arg0) {
     u8 *base;
     u8 *state;
     void *tex0;
@@ -221,26 +231,26 @@ void func_82204804(s32 arg0) {
     // Row address in the 52-byte table. IDO places its frame adjustment between
     // the first two multiply steps only when the symbol is the first operand of
     // this sum; the retail prologue has it there.
-    base = (u8 *)(D_8220D8D0 + arg0 * 52);
+    base = (u8 *)(sAreaConfigs + arg0 * 52);
     tex0 = (void *)func_8004C990(2, *(u16 *)(base + 0xC));
     tex1 = (void *)func_8004C990(2, *(u16 *)(base + 0xE));
     prim = base + 0x2A;
     env = base + 0x2D;
-    if (*(s16 *)(((u8 *)D_8220DA08->unk_20)) != 0) {
+    if (*(s16 *)(((u8 *)sSceneContext->unk_20)) != 0) {
         switch (arg0) {
         case 0:
-            prim = D_8220DBB0;
-            env = D_8220DBB4;
+            prim = sBattleNowAltPrimColor;
+            env = sBattleNowAltEnvColor;
             break;
         case 1:
-            prim = D_8220DBA8;
-            env = D_8220DBAC;
+            prim = sWhiteCityAltPrimColor;
+            env = sWhiteCityAltEnvColor;
             break;
         }
     }
-    state = (u8 *)(arg0 * 24 + (s32)&D_8220EB98);
+    state = (u8 *)(arg0 * 24 + (s32)&sGatePanelStates);
     func_80007328(&D_800D0510, *(s32 *)(state + 4), arg0, prim);
-    gSPDisplayList(D_800D0510++, D_8220D860);
+    gSPDisplayList(D_800D0510++, sGateTextureRenderGfx);
     gDPSetPrimColor2(D_800D0510++, 0, *(s16 *)(base + 0x10), prim[0], prim[1], prim[2], 0xFF);
     gDPSetEnvColor2(D_800D0510++, env[0], env[1], env[2], 0xFF);
     func_80045DB4(func_8004CA60((u8 *)tex0), 0, 0, *(u8 *)((u8 *)tex0 + 4),
@@ -293,7 +303,8 @@ void func_82204804(s32 arg0) {
 }
 
 extern void func_800088DC(void);
-void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Updates a gate's 32x32 offscreen portal texture, restores the main framebuffer, and draws the swirling oval portal in horizontal strips masked by an archive-3 intensity texture. */
+void AreaSelect_DrawGatePortal(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;
     u16 *hdr;
     s32 step;
@@ -308,17 +319,17 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 t;
     f32 s;
 
-    base = D_8220D8D0 + arg1 * 52;
+    base = sAreaConfigs + arg1 * 52;
     hdr = (u16 *)func_8004C990(3, *(u16 *)(base + 8));
-    step = func_82204780(hdr[0], 0x800);
+    step = AreaSelect_CalcStripHeight(hdr[0], 0x800);
     remaining = hdr[1];
-    count = func_822047BC(remaining, step);
+    count = AreaSelect_DivCeil(remaining, step);
     pix = func_8004CA60((u8 *)hdr);
-    func_82204804(arg1);
+    AreaSelect_RenderGateTexture(arg1);
     func_800088DC();
     gSPDisplayList(D_800D0510++, D_80094EC0);
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, *(s16 *)(base + 0x12));
-    state = (u8 *)(arg1 * 24 + (s32)&D_8220EB98);
+    state = (u8 *)(arg1 * 24 + (s32)&sGatePanelStates);
     for (i = 0; i < count; i++) {
         h = (remaining < step) ? remaining : step;
         gDPSetTextureImage(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, *(u32 *)(*(u8 **)(state + 4) + 8));
@@ -337,7 +348,8 @@ void func_8220510C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
+/* Draws a gate's vertically sliding shutter door clipped to cut = counter * h / 10 in 4-bit horizontal strips, picking the alternate 'R-2' shutter texture from archive 9 when Round 2 is toggled on. */
+void AreaSelect_DrawGateShutter(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
     s32 pad1;
     u16 *tex2;
     s16 x;
@@ -356,12 +368,12 @@ void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
     s32 pad2;
     u16 *tex;
 
-    base = D_8220D8D0 + arg1 * 52;
+    base = sAreaConfigs + arg1 * 52;
     tex = (u16 *)func_8004C990(8, *(u16 *)(base + 0xA));
-    w = func_82204780(tex[0], 0x1000);
-    cut = *(s16 *)((u8 *)&D_8220EB98 + arg1 * 24) * tex[1] / 10;
+    w = AreaSelect_CalcStripHeight(tex[0], 0x1000);
+    cut = *(s16 *)((u8 *)&sGatePanelStates + arg1 * 24) * tex[1] / 10;
     rem = tex[1] - cut;
-    n = func_822047BC(cut, w);
+    n = AreaSelect_DivCeil(cut, w);
     img = func_8004CA60((u8 *)tex);
     tex2 = NULL;
     if (arg4 && *(s16 *)(base + 6) != -1) {
@@ -393,10 +405,11 @@ void func_822056C0(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-s32 func_82205A14(s32 arg0, void *arg1) {
+/* Init callback for the 'eran' ('Please Select') prompt text node. Saves the node pointer to sSceneHeader.unk_08 and hides it during normal tree traversal so AreaSelect_DrawPromptTextNode draws it on top. */
+s32 AreaSelect_TitleTextNodeCb(s32 arg0, void *arg1) {
     switch (arg0) {
     case 0:
-        D_8220EB88 = arg1;
+        sPromptTextNode = arg1;
         *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
         break;
     case 1:
@@ -407,9 +420,10 @@ s32 func_82205A14(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 func_82205A48(s32 arg0, void *arg1) {
+/* UI callback for the 'c_r_' yellow C-Right button icon. Visible only when sRound2Unlocked (D_8220DA10) != 0. */
+s32 AreaSelect_RoundToggleIconNodeCb(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
-        if (D_8220DA10 != 0) {
+        if (sRound2Unlocked != 0) {
             *(u16 *)((u8 *)arg1 + 2) |= 2;
         } else {
             *(u16 *)((u8 *)arg1 + 2) &= 0xFFFD;
@@ -418,11 +432,12 @@ s32 func_82205A48(s32 arg0, void *arg1) {
     return 0;
 }
 
-s32 func_82205A8C(s32 arg0, void *arg1) {
+/* UI callback for the 'st_m' mode label beside 'c_r_'. Visible when sRound2Unlocked != 0; switches text entry between 0x44 (Round 1) and 0x45 ('STADIUM ROUND 2'). */
+s32 AreaSelect_RoundToggleTextNodeCb(s32 arg0, void *arg1) {
     if (arg0 != 0 && arg0 == 1) {
-        if (D_8220DA10 != 0) {
+        if (sRound2Unlocked != 0) {
             *(u16 *)((u8 *)arg1 + 2) |= 2;
-            if (*(s16 *)((u8 *)D_8220DA08->unk_20) == 0) {
+            if (*(s16 *)((u8 *)sSceneContext->unk_20) == 0) {
                 *(u16 *)((u8 *)arg1 + 0x32) = 0x44;
             } else {
                 *(u16 *)((u8 *)arg1 + 0x32) = 0x45;
