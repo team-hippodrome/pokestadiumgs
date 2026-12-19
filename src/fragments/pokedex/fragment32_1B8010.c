@@ -43,7 +43,7 @@ void func_88306E18(s32 arg0) {
         sp1C = &func_88306DAC;
         break;
     }
-    func_88004B60(D_88601898, D_88601896, sp1C);
+    func_88004B60(D_88601898, sPokedexResultCount, sp1C);
 }
 
 void func_88306E90(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, s8 arg5) {

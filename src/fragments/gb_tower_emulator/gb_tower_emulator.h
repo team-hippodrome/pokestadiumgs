@@ -82,7 +82,7 @@ typedef struct GbEmuContext {
     /* 0x5D49 */ volatile u8 unk_5D49;
     /* 0x5D4A */ volatile u8 unk_5D4A; // Transfer Pak connected
     /* 0x5D4B */ u8 status;
-    /* 0x5D4C */ u8 unk_5D4C; // controller port
+    /* 0x5D4C */ u8 pakPort; // controller port of the Transfer Pak: osGbpakInit's channel; 4 or more means no pak
     /* 0x5D4D */ s8 unk_5D4D; // Transfer Pak retry budget
     /* 0x5D4E */ u8 pakRamBank; // MBC RAM bank last written through the Transfer Pak
     /* 0x5D4F */ u8 pakMbcMode; // MBC banking mode last written through the Transfer Pak

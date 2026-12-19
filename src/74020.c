@@ -3,10 +3,19 @@
 extern void _bzero(void *dst, s32 size);
 
 
+// Name orders: D_8009F87F holds the Pokemon in name order ([rank] = species, rank 1 first; 253 ranks: the 251
+// Pokemon, "???" (252) last and the Egg (253) where its name falls), D_8009F97F each species' rank. Moves
+// (D_8009FA7F / D_8009FB7B) and items (D_8009FC77 / D_8009FD73) follow; D_8009FE6F / D_8009FF6B is another order of
+// 250 ids that no code reads. Each language's build has its own tables.
+
+// The species at name rank arg0
 u8 func_80073420(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
 
+// The name rank of species arg0
 u8 func_80073450(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
 
+// The species at name rank arg0 in the order without the Egg (the rules panel's and rule editor's species grids);
+// 0x32 is the Egg's rank in the US tables.
 extern u8 D_8009F87F[]; extern u8 D_8009F880[];
 u8 func_80073480(u8 arg0) {
     s32 index = arg0;
@@ -17,6 +26,7 @@ u8 func_80073480(u8 arg0) {
     return 0;
 }
 
+// The name rank of species arg0 in the order without the Egg (ranks after the Egg's US rank 0x32 move up one).
 extern u8 D_8009F87F[];
 extern u8 D_8009F880[];
 u8 func_800734CC(u8 arg0) {
