@@ -626,8 +626,8 @@ s32 CupSelect_GetDivisionCursor(void) {
     return sCursorDivision;
 }
 
-/* UI node callback for stadium building logo overlays ('BABY', 'NINT', 'CHLG'); visibility gated by sUiFlags bit 1. */
-s32 CupSelect_CupLogoNodeCallback(s32 arg0, u8 *arg1) {
+/* UI node callback for 1:1 full-res stadium detail patches ('BABY' = Little/Baby Cup, 'NINT' = Poke/Nintendo Cup, 'CHLG' = Challenge Cup) stamped over the 2x-upscaled 320x240 Stadium map; gated by sUiFlags bit 1. */
+s32 CupSelect_StadiumDetailNodeCallback(s32 arg0, u8 *arg1) {
     switch (arg0) {
     case 0:
         arg1[0x28] = 0x11;
@@ -1184,9 +1184,9 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     setup->uiTreeRoot = func_8004EB58((s32)node, setup->uiLayoutScript);
     sGeoRootNode = (s32)func_80040E80(node, (u8 *)sCupSelectGeoLayout);
     MainPool_FinalizeAllocation(node);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x42414259), CupSelect_CupLogoNodeCallback, 0);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x4E494E54), CupSelect_CupLogoNodeCallback, 0);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x43484C47), CupSelect_CupLogoNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x42414259), CupSelect_StadiumDetailNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x4E494E54), CupSelect_StadiumDetailNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x43484C47), CupSelect_StadiumDetailNodeCallback, 0);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x52545247), CupSelect_RulesButtonNodeCallback, 0);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x52554C45), CupSelect_RulesButtonNodeCallback, 0);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x625F7031), CupSelect_CupLabelBarNodeCallback, 0);

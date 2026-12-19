@@ -186,7 +186,7 @@ s32 CupSelect_AreBannersHidden(void);
 
 void CupSelect_StartBgWipe(s32 arg0);
 void CupSelect_UpdateAndDrawTrophyGlints(void);
-s32 CupSelect_CupLogoNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_StadiumDetailNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_CupLabelBarNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_RulesButtonNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_CupDescTextNodeCallback(s32 arg0, u8 *arg1);
