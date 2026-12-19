@@ -37,7 +37,7 @@ void BattleThread_MainLoop(void *arg0) {
     u8 v;
     func_8413425C();
     BattleSnapshot_FlushAndWait();
-    sBattleContext->unk_9C7 = (u8)0;
+    sBattleContext->isIntroTurn = (u8)0;
     do {
         ((u8 *)sBattleActiveMons[0])[0x28] = (u8)0;
         ((u8 *)sBattleActiveMons[1])[0x28] = (u8)0;
@@ -138,11 +138,11 @@ void BattleSnapshot_InitializeHeader(u8 *data, u8 arg1, u8 command) {
             snapshot->sides[side].flags |= 0x1;
         if (((u8 *)*display)[42])
             snapshot->sides[side].flags |= 0x8;
-        if (sBattleContext->unk_9C4 == 1)
+        if (sBattleContext->weather == 1)
             snapshot->sides[side].flags |= 0x10;
-        else if (sBattleContext->unk_9C4 == 2)
+        else if (sBattleContext->weather == 2)
             snapshot->sides[side].flags |= 0x20;
-        else if (sBattleContext->unk_9C4 == 3)
+        else if (sBattleContext->weather == 3)
             snapshot->sides[side].flags |= 0x40;
         change_base += 24;
         party++;
@@ -494,7 +494,7 @@ void BattleSnapshot_DequeueNext(void) {
             Battle_StartExitFadeOut(20);
         }
     } else {
-        *(unk_D_84195280 *)sActiveSnapshot = ((unk_D_84195280 *)sBattleSnapshotQueue)[sBattleSnapshotQueue[0x4D80]];
+        *(BattleSnapshotCopy *)sActiveSnapshot = ((BattleSnapshotCopy *)sBattleSnapshotQueue)[sBattleSnapshotQueue[0x4D80]];
         BattleSnapshot_CheckSwitchInReset(sActiveSnapshot);
         sBattleSnapshotQueue[0x4D80]++;
         if (sBattleSnapshotQueue[0x4D80] >= 30) {
@@ -642,20 +642,13 @@ s32 BattleDialogue_MatchSubParam(u8 arg0, u8 arg1, u8 arg2) {
 
 /* Selects and consumes the highest-priority armed trainer dialogue entry for (side, eventCode, subParam). */
 u8 *BattleDialogue_SelectEntry(u8 arg0, u8 arg1, u8 arg2) {
-    typedef struct {
-        u32 unk00;
-        u32 flags;
-        u8 count;
-        u8 entries[13][4];
-        u8 padding[3];
-    } Record;
     s32 i = 0;
     u8 *best = 0;
     u8 *entry;
 
-    if (((Record *)sBattleTrainerDialogue)[arg0].flags & (1 << arg1)) {
-        for (; i < 13 && i < ((Record *)sBattleTrainerDialogue)[arg0].count; i++) {
-            entry = ((Record *)sBattleTrainerDialogue)[arg0].entries[i];
+    if (((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].armedMask & (1 << arg1)) {
+        for (; i < 13 && i < ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].count; i++) {
+            entry = ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].entries[i];
             if (entry[0] == arg1 && entry[1] != 0 && BattleDialogue_MatchSubParam(arg1, entry[2], arg2)) {
                 if (best == 0) {
                     best = entry;
@@ -664,7 +657,7 @@ u8 *BattleDialogue_SelectEntry(u8 arg0, u8 arg1, u8 arg2) {
                 }
             }
         }
-        ((Record *)sBattleTrainerDialogue)[arg0].flags &= ~(1 << arg1);
+        ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[arg0].armedMask &= ~(1 << arg1);
     }
     return best;
 }
@@ -802,13 +795,13 @@ void BattleText_CollectEntriesForSide(u8 side) {
         code = 0;
         func_80049D9C(&code, &parameter0, &parameter1, func_8004C874(((u8 *)sBattleTeams[side])[1179] + 76, text_id));
         if (code > 0) {
-            ((BattleTextRecord *)sBattleTrainerDialogue)[side].mask |= 1 << code;
-            entry = ((BattleTextRecord *)sBattleTrainerDialogue)[side].entries[((BattleTextRecord *)sBattleTrainerDialogue)[side].count];
+            ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].availableMask |= 1 << code;
+            entry = ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].entries[((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].count];
             entry[0] = code;
             entry[1] = parameter0;
             entry[2] = parameter1;
             entry[3] = text_id;
-            ((BattleTextRecord *)sBattleTrainerDialogue)[side].count++;
+            ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[side].count++;
         }
     }
 }
@@ -819,7 +812,7 @@ void BattleDialogue_InitAllSides(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         if (((u8 *)sBattleTeams[i])[0x49A] != 0) {
-            *(u32 *)((u8 *)sBattleTrainerDialogue + i * 0x40) = 0;
+            ((BattleTrainerDialogueState *)sBattleTrainerDialogue)[i].availableMask = 0;
             BattleDialogue_RegisterDefaultEntries((u8)i);
             BattleText_CollectEntriesForSide((u8)i);
         }
@@ -870,13 +863,13 @@ void BattleSnapshot_SetBookmarkedTextMeta(u8 arg0, u8 arg1, s16 arg2) {
 extern f32 func_8000B770(f32);
 /* Stages an HP drain/heal, HUD shake, switch-in swap, recall hide, or attacker highlight change on a snapshot. */
 void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 arg4) {
-    struct Change *change;
-    ((struct Snapshot *)arg0)->changes[arg1].kindValue = arg2;
-    ((struct Snapshot *)arg0)->changes[arg1].kind = (u8)arg4;
-    change = &((struct Snapshot *)arg0)->changes[arg1];
+    struct BattleSnapshotChangeArg *change;
+    ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].kindValue = arg2;
+    ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].kind = (u8)arg4;
+    change = &((struct BattleSnapshotChangeView *)arg0)->changes[arg1];
     switch (arg4) {
     case 0:
-        ((struct Snapshot *)arg0)->changes[arg1].timer = 0;
+        ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].timer = 0;
         break;
 
     case 1:
@@ -912,7 +905,7 @@ void BattleSnapshot_SetSideChange(void *arg0, u8 arg1, s16 arg2, s16 arg3, u8 ar
     case 5:
 
     case 6:
-        ((struct Snapshot *)arg0)->changes[arg1].timer = 1;
+        ((struct BattleSnapshotChangeView *)arg0)->changes[arg1].timer = 1;
         break;
     }
 }
@@ -1010,7 +1003,7 @@ void BattleSnapshot_ClearBookmarks(void) {
         index++;
     } while (index < 4);
 }
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void *sBattleTeams[];
@@ -1018,7 +1011,7 @@ extern void *sBattleTeams[];
 void BattleSnapshot_AdvanceSideChanges(void) {
 
     struct BattleSnapshotState *snapshot = (struct BattleSnapshotState *)sActiveSnapshot;
-    struct unk_D_84195248 *effects;
+    BattleSideSelectionState *effects;
     u8 i;
     u16 duration = sActiveSnapshotDuration;
     u8 *party;
@@ -1029,7 +1022,7 @@ void BattleSnapshot_AdvanceSideChanges(void) {
         if ((snapshot->flags & 4) && snapshot->statuses[i].start == -1)
             snapshot->statuses[i].start = 0;
         if (BattleSnapshot_StepDelayTimer(duration, &snapshot->statuses[i].start, &snapshot->statuses[i].timer))
-            ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].status = snapshot->statuses[i].value;
+            ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].status = snapshot->statuses[i].value;
         if ((snapshot->flags & 1) && snapshot->changes[i].start == -1)
             snapshot->changes[i].start = 0;
         switch (snapshot->changes[i].kind) {
@@ -1045,48 +1038,48 @@ void BattleSnapshot_AdvanceSideChanges(void) {
                 divisor = remaining ? remaining : 1;
                 step = snapshot->changes[i].delta / divisor;
                 snapshot->changes[i].delta -= step;
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].value += step;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].displayedHp += step;
                 if (snapshot->changes[i].delta == 0.0)
-                    ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].value =
-                        (f32)Battle_RoundFloatHalfUp(((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].value);
+                    ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].displayedHp =
+                        (f32)Battle_RoundFloatHalfUp(((BattleSnapshotDisplayState *)sSideDisplayStates)[i].displayedHp);
             }
             break;
         case 4:
             if (BattleSnapshot_StepDelayTimer(duration, &snapshot->changes[i].start, &snapshot->changes[i].timer)) {
                 party = (u8 *)sBattleTeams[i];
                 sBattleActivePartyMons[i] = (u8 *)&((struct BattleSnapshotParty *)party)->members[(u16)snapshot->changes[i].delta];
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].name = snapshot->changes[i].name;
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].value = (f32)snapshot->changes[i].value;
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].maximum = snapshot->changes[i].maximum;
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].status = snapshot->changes[i].status;
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].dvs = snapshot->changes[i].dvs;
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].species = snapshot->changes[i].species;
-                ((struct BattleSnapshotDisplayState *)sSideDisplayStates)[i].level = snapshot->changes[i].level;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].name = snapshot->changes[i].name;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].displayedHp = (f32)snapshot->changes[i].value;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].maxHp = snapshot->changes[i].maximum;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].status = snapshot->changes[i].status;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].dvs = snapshot->changes[i].dvs;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].species = snapshot->changes[i].species;
+                ((BattleSnapshotDisplayState *)sSideDisplayStates)[i].level = snapshot->changes[i].level;
                 if (party[2] == 2) {
                     if ((u16)snapshot->changes[i].delta < party[3])
-                        sSideSelectionStates[i].selected = 0;
+                        sSideSelectionStates[i].activeTrainer = 0;
                     else
-                        sSideSelectionStates[i].selected = 1;
+                        sSideSelectionStates[i].activeTrainer = 1;
                 }
                 effects = &sSideSelectionStates[i];
                 func_84147228(1, i, 0, 5, 16);
                 func_84147228(2, i, 0, 5, 16);
-                func_84147228(1, i, 0, 8, effects->selected);
+                func_84147228(1, i, 0, 8, effects->activeTrainer);
                 func_84147228(1, i, 0, 3, 0);
                 func_84147228(1, i, 0, 2, 0);
                 func_84147228(1, i, 0, 15, 0);
                 func_84147228(1, i, 0, 10, 0);
-                func_84147228(0, i, 0, 8, effects->selected);
+                func_84147228(0, i, 0, 8, effects->activeTrainer);
                 func_84147228(0, i, 0, 3, 0);
-                func_84147228(2, i, 0, 8, effects->selected);
+                func_84147228(2, i, 0, 8, effects->activeTrainer);
                 func_84147228(2, i, 0, 3, 0);
-                func_84147228(10, i, 0, 8, effects->selected);
+                func_84147228(10, i, 0, 8, effects->activeTrainer);
                 func_84147228(10, i, 0, 3, 0);
-                func_84147228(14, i, 0, 8, effects->selected);
+                func_84147228(14, i, 0, 8, effects->activeTrainer);
                 func_84147228(14, i, 0, 3, 0);
-                func_84147228(15, i, 0, 8, effects->selected);
+                func_84147228(15, i, 0, 8, effects->activeTrainer);
                 func_84147228(15, i, 0, 3, 0);
-                func_84147228(28, i, 0, 8, effects->selected);
+                func_84147228(28, i, 0, 8, effects->activeTrainer);
                 func_84147228(28, i, 0, 3, 0);
             }
             break;
@@ -1293,7 +1286,7 @@ void BattleSnapshot_FlushAllImmediate(void) {
         if (sBattleSnapshotQueue[0x4D80] >= 0x1E) {
             sBattleSnapshotQueue[0x4D80] = 0;
         }
-        *(Copy84137BD4 *)destination = *(Copy84137BD4 *)&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D80] * 0x280];
+        *(BattleSnapshotCopy *)destination = *(BattleSnapshotCopy *)&sBattleSnapshotQueue[sBattleSnapshotQueue[0x4D80] * 0x280];
     }
     BattleSnapshot_ApplySideChanges(destination);
 }
@@ -1334,7 +1327,7 @@ void BattleHud_RestoreBattleHpBox(u8 arg0) {
     }
 }
 void func_80023A3C(s32, s32, s32);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
 #define M2C_UNK s32
 #define M2C_UNK8 s8
@@ -1357,7 +1350,7 @@ void BattleSnapshot_FlushAndWait(void) {
         if (sBattlePhase == 3) {
             BattleHud_RestoreBattleHpBox(0U);
             BattleHud_RestoreBattleHpBox(1U);
-            if ((M2C_FIELD((u8 *)sSideSelectionStates, u8 *, 0xE) == 5) || (M2C_FIELD((u8 *)sSideSelectionStates, u8 *, 0x26) == 5)) {
+            if ((sSideSelectionStates[0].rootMenuKind == 5) || (sSideSelectionStates[1].rootMenuKind == 5)) {
                 func_84147228(0x17, 0U, 0, 7, 1);
                 func_84147228(0x17, 0U, 0, 0xB, 4);
             } else {
@@ -1373,7 +1366,7 @@ void BattleSnapshot_FlushAndWait(void) {
 }
 
 extern void func_84147228(u8, u8, u8, u8, s32);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Slides in all command-selection HUD panels and action buttons (widgets 0..8) for side arg0. */
 void BattleHud_ShowSelectionMenu(u8 arg0) {
     func_84147228(0, arg0, 0, 1, 0);
@@ -1437,17 +1430,17 @@ extern void func_8002B47C(u16, u16);
 extern void func_8002AAFC(s32);
 extern void func_80023A3C(s32, s32, s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Transitions to command selection (phase 4), starts wipe/audio, and blocks the battle thread until choices are confirmed. */
 void BattleThread_RequestTurnChoices(u8 arg0, u8 arg1, u8 arg2) {
     s32 i;
-    ((u8 *)sSideSelectionStates)[0xD] = arg0;
-    ((u8 *)sSideSelectionStates)[0xE] = arg0;
-    ((u8 *)sSideSelectionStates)[0x25] = arg1;
-    ((u8 *)sSideSelectionStates)[0x26] = arg1;
+    sSideSelectionStates[0].menuPhase = arg0;
+    sSideSelectionStates[0].rootMenuKind = arg0;
+    sSideSelectionStates[1].menuPhase = arg1;
+    sSideSelectionStates[1].rootMenuKind = arg1;
     sBattleMidTurnSwitchFlag = arg2;
     sBattlePhase = 4;
-    func_8002B47C(*(u16 *)((u8 *)&sBattleTimerState + 0xE), *(u16 *)((u8 *)&sBattleTimerState + 0x10));
+    func_8002B47C((u16)sBattleTimerState[0].elapsedSeconds, (u16)sBattleTimerState[0].totalTimeLimitSeconds);
     if (sBattleSceneRenderEnabled != 0)
         func_8002AAFC(1);
     i = 0;
@@ -1456,7 +1449,7 @@ void BattleThread_RequestTurnChoices(u8 arg0, u8 arg1, u8 arg2) {
         i++;
     } while (i != 2);
     if ((sBattleDemoMode[0] == 0 || sBattleCompletedTurns != 0) && arg2 == 0) {
-        if (((u8 *)sSideSelectionStates)[0xE] == 5 || ((u8 *)sSideSelectionStates)[0x26] == 5)
+        if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5)
             func_84147228(0x17, 0, 0, 7, 2);
         else
             func_84147228(0x17, 0, 0, 7, 0);
@@ -1490,14 +1483,10 @@ void BattleHud_InitSideDisplayState(u8 arg0, u8 *arg1) {
 
 /* Packs side arg0's chosen action (0..15) into the current turn's nibble in the battle replay buffer. */
 void BattleReplay_RecordChoice(u8 arg0, u8 arg1) {
-    struct State {
-        u8 pad[0x9D8];
-        u8 *items;
-    };
     if (sBattleTurnNumber < 0x67) {
-        u8 field = (((struct State *)sBattleContext)->items + sBattleTurnNumber)[4];
+        u8 field = ((u8 *)sBattleContext->replayBuffer + sBattleTurnNumber)[4];
         u8 high = arg1 << 4;
-        (((struct State *)sBattleContext)->items + sBattleTurnNumber)[4] =
+        ((u8 *)sBattleContext->replayBuffer + sBattleTurnNumber)[4] =
             arg0 ? ((field & 0xF0) | (arg1 & 0xF)) : ((field & 0xF) | high);
     }
 }
@@ -1509,7 +1498,7 @@ s32 BattleReplay_ReadChoice(u8 arg0) {
     result = sBattleTurnNumber;
     //!bug Falls off the end without returning when turn index >= 0x67.
     if (result < 0x67) {
-        packed = ((u8 *)sBattleContext->unk_9D8)[result + 4];
+        packed = ((u8 *)sBattleContext->replayBuffer)[result + 4];
         if (arg0) {
             selected = (unsigned int)(packed & 0xF);
         } else {
@@ -1633,10 +1622,10 @@ s32 Battle_HasUsableMove(u8 arg0) {
 extern void BattleSelection_ShowChoiceError(u8, u8);
 extern void func_800226C0(s32);
 extern void *sBattleTeams[];
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Closes active submenu widgets, displays choice error code arg1 in widget 15 with buzzer SFX, and enters phase 9. */
 void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
-    switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 13]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
     case 5:
         func_84147228(7, arg0, 0, 11, 0);
@@ -1681,7 +1670,7 @@ void BattleSelection_ShowChoiceError(u8 arg0, u8 arg1) {
     func_84147228(15, arg0, 0, 10, 0);
     func_84147228(15, arg0, 0, 4, 4);
     func_800226C0(5);
-    ((u8 *)sSideSelectionStates)[arg0 * 24 + 13] = 9;
+    sSideSelectionStates[arg0].menuPhase = 9;
 }
 
 extern s32 func_84148494(u8, u8, u8);
@@ -1710,7 +1699,7 @@ void BattleSelection_DismissChoiceError(u8 arg0) {
 
 /* Hides active selection submenus, stores chosen action (0..3 move, 4..9 switch), and locks side into phase 11. */
 void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
-    switch (sSideSelectionStates[side].phase) {
+    switch (sSideSelectionStates[side].menuPhase) {
     case 2:
     case 5:
         func_84147228(7, side, 0, 11, 0);
@@ -1759,8 +1748,8 @@ void BattleSelection_ConfirmChoice(u8 side, u8 selection) {
         func_800226C0(2);
     }
     ((u8 *)sBattleTeams[side])[0] = selection;
-    sSideSelectionStates[side].phase = 11;
-    sSideSelectionStates[side].active = 0;
+    sSideSelectionStates[side].menuPhase = 11;
+    sSideSelectionStates[side].uiReady = 0;
 }
 
 extern void BattleSelection_ConfirmChoice(u8, u8);
@@ -1796,7 +1785,7 @@ extern void func_800226C0(s32);
 
 /* Cancels a locked-in choice (phase 11) on L press before the opponent locks in, restoring rootMenuKind. */
 void BattleSelection_CancelConfirmedChoice(u8 arg0) {
-    switch (((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 14]) {
+    switch (sSideSelectionStates[arg0].rootMenuKind) {
     case 1:
         func_84147228(4, arg0, 0, 13, 0);
         func_84147228(5, arg0, 0, 13, 0);
@@ -1817,7 +1806,7 @@ void BattleSelection_CancelConfirmedChoice(u8 arg0) {
         func_84147228(22, arg0, 0, 10, 0);
         func_84147228(22, arg0, 0, 4, 4);
     }
-    ((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 13] = ((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 14];
+    sSideSelectionStates[arg0].menuPhase = sSideSelectionStates[arg0].rootMenuKind;
     func_800226C0(3);
 }
 
@@ -1910,7 +1899,7 @@ void BattleSelection_EnterSubMenu(u8 arg0, u8 arg1) {
 }
 /* Closes the active Fight/Pokémon submenu (phases 2..7) and slides the main A/B/Start buttons back in. */
 void BattleSelection_ReturnToMainMenu(u8 arg0, u8 arg1) {
-    switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 13]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
     case 5:
         func_84147228(7, arg0, 0, 11, 0);
@@ -1951,7 +1940,7 @@ void BattleSelection_ReturnToMainMenu(u8 arg0, u8 arg1) {
     func_84147228(5, arg0, 0, 4, 4);
     func_84147228(6, arg0, 0, 4, 4);
     func_800226C0(3);
-    ((u8 *)sSideSelectionStates)[arg0 * 24 + 13] = arg1;
+    sSideSelectionStates[arg0].menuPhase = arg1;
 }
 
 extern void func_800226C0(s32);
@@ -1990,7 +1979,7 @@ void BattleSelection_CloseQuitDialog(u8 arg0) {
 }
 extern void BattleSelection_OpenQuitDialog(u8);
 extern void BattleSelection_EnterSubMenu(u8, u8);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Handles top-level command menu input (phase 1): A -> Fight, B -> Pokémon, Start -> Quit. */
 void BattleSelection_HandleMainMenuInput(s32 arg0) {
     u8 *record;
@@ -2008,10 +1997,10 @@ void BattleSelection_HandleMainMenuInput(s32 arg0) {
 }
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Opens the 4-move overview panel (widget 9) and control hint box (widget 19) while R is held (phase 3). */
 void BattleSelection_ShowMoveOverlay(u8 arg0) {
-    switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
         func_84147228(7, arg0, 0, 11, 0);
         func_84147228(8, arg0, 0, 11, 0);
@@ -2032,14 +2021,14 @@ void BattleSelection_ShowMoveOverlay(u8 arg0) {
         func_84147228(19, arg0, 0, 5, 3);
         break;
     }
-    ((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD] = 3;
+    sSideSelectionStates[arg0].menuPhase = 3;
 }
 /* Opens the single-move detail popup (widget 10, phase 4) for move slot arg1 while D-pad is held. */
 void BattleSelection_ShowMoveDetail(u8 arg0, u8 arg1) {
     if (((u8 *)sBattleActiveMons[(u32)arg0])[(u32)arg1 + 5] == 0) {
         return;
     }
-    switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 13]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 2:
         func_84147228(7, arg0, 0, 11, 0);
         func_84147228(8, arg0, 0, 11, 0);
@@ -2060,13 +2049,13 @@ void BattleSelection_ShowMoveDetail(u8 arg0, u8 arg1) {
         func_800226C0(8);
         break;
     }
-    ((u8 *)sSideSelectionStates)[arg0 * 24 + 13] = 4;
+    sSideSelectionStates[arg0].menuPhase = 4;
     func_84147228(10, arg0, 0, 7, arg1);
 }
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Closes the 4-move overview (phase 3) or move detail popup (phase 4) and returns to bare Fight prompt (phase 2). */
 void BattleSelection_CloseMoveInspect(u8 arg0) {
-    switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 3:
         func_84147228(7, arg0, 0, 10, 0);
         func_84147228(8, arg0, 0, 10, 0);
@@ -2087,13 +2076,13 @@ void BattleSelection_CloseMoveInspect(u8 arg0) {
         func_84147228(10, arg0, 0, 4, 4);
         break;
     }
-    ((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD] = 2;
+    sSideSelectionStates[arg0].menuPhase = 2;
 }
 extern void BattleSelection_ShowMoveDetail(u8, u8);
 extern void BattleSelection_ShowMoveOverlay(u8);
 extern void BattleSelection_HandleMoveChoice(u8 arg0, u8 arg1);
 extern void BattleSelection_ReturnToMainMenu(u8, u8);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Handles Fight menu input (phases 2, 3, 4): D-pad inspects move detail, R shows all moves, L cancels, C-buttons pick moves. */
 void BattleSelection_HandleMoveInput(u8 arg0) {
     u8 *data = ((u8 **)((u8 *)sSideSelectionStates + arg0 * 24))[((u8 *)sSideSelectionStates + arg0 * 24)[9]];
@@ -2124,7 +2113,7 @@ void BattleSelection_HandleMoveInput(u8 arg0) {
 
 /* Opens the single-controller party roster panel (widget 11 for <=3 mons or 12 for 4-6 mons) + hint box 20 (phase 6). */
 void BattleSelection_EnterRosterSelection(u8 side, u8 partition, u8 element) {
-    switch (sSideSelectionStates[side].phase) {
+    switch (sSideSelectionStates[side].menuPhase) {
     case 5:
         func_84147228(7, side, 0, 11, 0);
         func_84147228(8, side, 0, 11, 0);
@@ -2145,11 +2134,11 @@ void BattleSelection_EnterRosterSelection(u8 side, u8 partition, u8 element) {
         func_84147228(20, side, 0, 3, 0);
         break;
     }
-    sSideSelectionStates[side].phase = 6;
+    sSideSelectionStates[side].menuPhase = 6;
 }
 /* Opens both co-op trainer party roster rows (widget 11 sub 0 & 1) and hint box 20 while R is held (phase 6). */
 void BattleSelection_EnterDualRoster(u8 arg0) {
-    switch (((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 13]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 5:
         func_84147228(7, arg0, 0, 11, 0);
         func_84147228(8, arg0, 0, 11, 0);
@@ -2175,12 +2164,12 @@ void BattleSelection_EnterDualRoster(u8 arg0) {
         func_84147228(20, arg0, 0, 3, 0);
         break;
     }
-    ((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 13] = 6;
+    sSideSelectionStates[arg0].menuPhase = 6;
 }
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void *sBattleTeams[];
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 // Close to BattleSelection_ShowCoopMonDetail; gated on arg2 being below byte 8 of sBattleTeams[arg0] instead of a
 // per-slot flag, has no case 7, and case 6 starts with two calls whose first argument is arg3.
 /* Opens the single party Pokémon detail card (widget 13, phase 7) for a single-controller side when slot < battleCount. */
@@ -2191,7 +2180,7 @@ void BattleSelection_ShowPartyMonDetail(arg0, arg1, arg2, arg3)
     u8 arg3;
 {
     if ((u8)arg2 < ((u8 *)sBattleTeams[arg0])[8]) {
-        switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD]) {
+        switch (sSideSelectionStates[arg0].menuPhase) {
         case 5:
             func_84147228(7, arg0, 0, 11, 0);
             func_84147228(8, arg0, 0, 11, 0);
@@ -2215,19 +2204,19 @@ void BattleSelection_ShowPartyMonDetail(arg0, arg1, arg2, arg3)
             func_800226C0(8);
             break;
         }
-        ((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD] = 7;
+        sSideSelectionStates[arg0].menuPhase = 7;
         func_84147228(13, arg0, 0, 7, *(u8 *)&arg2);
     }
 }
 extern void func_800226C0(s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern void *sBattleTeams[];
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Opens or updates the party Pokémon detail card (widget 13, phase 7) for a 2-player co-op partition. */
 void BattleSelection_ShowCoopMonDetail(u8 arg0, u8 arg1, u8 arg2) {
     /* Party records use an unsigned byte index and an 88-byte stride. */
     if (((u8 *)sBattleTeams[arg0])[(u32)arg2 * 88 + 24] != 0) {
-        switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD]) {
+        switch (sSideSelectionStates[arg0].menuPhase) {
         case 5:
             func_84147228(7, arg0, 0, 11, 0);
             func_84147228(8, arg0, 0, 11, 0);
@@ -2257,7 +2246,7 @@ void BattleSelection_ShowCoopMonDetail(u8 arg0, u8 arg1, u8 arg2) {
             func_84147228(13, arg0, 0, 3, 0);
             break;
         }
-        ((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD] = 7;
+        sSideSelectionStates[arg0].menuPhase = 7;
         func_84147228(13, arg0, 0, 7, arg2);
     }
 }
@@ -2266,7 +2255,7 @@ void BattleSelection_CloseRosterInspect(arg0, arg1)
     u8 arg0;
     u8 arg1;
 {
-    switch (((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 13]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 6:
         func_84147228(7, arg0, 0, 10, 0);
         func_84147228(8, arg0, 0, 10, 0);
@@ -2285,14 +2274,14 @@ void BattleSelection_CloseRosterInspect(arg0, arg1)
         func_84147228(13, arg0, 0, 11, 0);
         break;
     }
-    ((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 13] = 5;
+    sSideSelectionStates[arg0].menuPhase = 5;
 }
 
 extern void func_84147228(u8, u8, u8, u8, s32);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Closes both co-op roster partitions (widget 11 sub 0 & 1) or detail card (widget 13) and returns to phase 5. */
 void BattleSelection_CloseDualRosterInspect(u8 arg0) {
-    switch (((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 0xD]) {
+    switch (sSideSelectionStates[arg0].menuPhase) {
     case 6:
         func_84147228(7, arg0, 0, 0xA, 0);
         func_84147228(8, arg0, 0, 0xA, 0);
@@ -2314,7 +2303,7 @@ void BattleSelection_CloseDualRosterInspect(u8 arg0) {
         func_84147228(0xD, arg0, 0, 0xB, 0);
         break;
     }
-    ((u8 *)sSideSelectionStates)[(u32)arg0 * 24 + 0xD] = 5;
+    sSideSelectionStates[arg0].menuPhase = 5;
 }
 
 extern void BattleSelection_EnterRosterSelection(u8, u8, u8);
@@ -2333,7 +2322,7 @@ void BattleSelection_HandleSmallRosterInput(u8 side) {
     else
         BattleSelection_CloseRosterInspect(side, 11);
     if (*(u16 *)(record + 8) & 0x20) {
-        if (sSideSelectionStates[side].kind < 2)
+        if (sSideSelectionStates[side].rootMenuKind < 2)
             BattleSelection_ReturnToMainMenu(side, 1);
     } else if (*(u16 *)(record + 8) & 2)
         BattleSelection_HandlePartyChoice(side, 0);
@@ -2347,20 +2336,20 @@ void BattleSelection_HandleSmallRosterInput(u8 side) {
 void BattleSelection_HandleLargeRosterInput(u8 side) {
     u8 *record = sSideSelectionStates[side].inputs[0];
     if (*(u16 *)(record + 6) & 0x800) {
-        sSideSelectionStates[side].unk08 = 1;
+        sSideSelectionStates[side].rosterRowLatch = 1;
     } else if (*(u16 *)(record + 6) & 0x400) {
-        sSideSelectionStates[side].unk08 = 2;
+        sSideSelectionStates[side].rosterRowLatch = 2;
     } else if (!(*(u16 *)(record + 6) & 0x300)) {
-        sSideSelectionStates[side].unk08 = 0;
+        sSideSelectionStates[side].rosterRowLatch = 0;
     }
-    if (sSideSelectionStates[side].unk08 == 1) {
+    if (sSideSelectionStates[side].rosterRowLatch == 1) {
         if (*(u16 *)(record + 6) & 0x200)
             BattleSelection_ShowPartyMonDetail(side, 0, 0, 12);
         else if (*(u16 *)(record + 6) & 0x100)
             BattleSelection_ShowPartyMonDetail(side, 0, 2, 12);
         else if (*(u16 *)(record + 6) & 0x800)
             BattleSelection_ShowPartyMonDetail(side, 0, 1, 12);
-    } else if (sSideSelectionStates[side].unk08 == 2) {
+    } else if (sSideSelectionStates[side].rosterRowLatch == 2) {
         if (*(u16 *)(record + 6) & 0x200)
             BattleSelection_ShowPartyMonDetail(side, 0, 3, 12);
         else if (*(u16 *)(record + 6) & 0x100)
@@ -2372,7 +2361,7 @@ void BattleSelection_HandleLargeRosterInput(u8 side) {
     else
         BattleSelection_CloseRosterInspect(side, 12);
     if (*(u16 *)(record + 8) & 0x20) {
-        if (sSideSelectionStates[side].kind < 2)
+        if (sSideSelectionStates[side].rootMenuKind < 2)
             BattleSelection_ReturnToMainMenu(side, 1);
     } else if (*(u16 *)(record + 8) & 0x4000)
         BattleSelection_HandlePartyChoice(side, 0);
@@ -2472,9 +2461,9 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
     if (*(u16 *)(controller + 8) & 0x8000) {
         if (current != 0) {
             func_800226C0(9);
-            sBattleContext->unk_9C6 = arg0 + 3;
-            if (sBattleContext->unk_9C2 == 1 && sBattleTurnNumber < 104) {
-                (*(u8 **)((u8 *)sBattleContext + 2520))[107] = sBattleTurnNumber;
+            sBattleContext->winnerSide = arg0 + 3;
+            if (sBattleContext->replayMode == 1 && sBattleTurnNumber < 104) {
+                ((u8 *)sBattleContext->replayBuffer)[107] = sBattleTurnNumber;
             }
             Battle_StartExitFadeOut(20);
         } else {
@@ -2486,7 +2475,7 @@ void Battle_HandleConfirmChoiceInput(u8 arg0) {
         func_84147228(14, arg0, 0, 7, current);
     }
 }
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 extern void *sBattleTeams[];
 extern void BattleSelection_CancelConfirmedChoice(u8);
 /* Allows a side in confirmed-waiting state (phase 11) to press L to undo its locked choice. */
@@ -2498,7 +2487,7 @@ void BattleSelection_HandleConfirmedInput(u8 arg0) {
     }
 }
 extern void BattleSelection_DismissChoiceError(u8 arg0);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Dismisses an active choice error dialog (phase 9) when any button is pressed on the side's controller(s). */
 void BattleSelection_HandleErrorInput(u8 arg0) {
     u8 **entry = (u8 **)((u8 *)sSideSelectionStates + arg0 * 24);
@@ -2545,28 +2534,28 @@ void BattleSelection_UpdateHumanInput(s32 arg0) {
 extern void BattleSelection_EnterSubMenu(u8, u8);
 extern void BattleSelection_HandleMoveChoice(u8, u8);
 extern void BattleSelection_HandlePartyChoice(u8, u8);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Drives a COM trainer's menu selections using the packed step-1/step-2 commands written by the COM planner. */
 void BattleSelection_UpdateComDriver(s32 arg0) {
-    u8 *ptr = (u8 *)sSideSelectionStates + arg0 * 24;
-    switch (ptr[0xD]) {
+    BattleSideSelectionState *state = &sSideSelectionStates[arg0];
+    switch (state->menuPhase) {
     case 1:
-        if (ptr[0xF] == 0)
-            ptr[0xF] = (ptr[0x12] & 0xF) * 3 + 3;
-        else if (--ptr[0xF] == 0)
-            BattleSelection_EnterSubMenu(arg0, (ptr[0x12] & 0xF0) >> 4);
+        if (state->comDelayTimer == 0)
+            state->comDelayTimer = (state->comStep1Cmd & 0xF) * 3 + 3;
+        else if (--state->comDelayTimer == 0)
+            BattleSelection_EnterSubMenu(arg0, (state->comStep1Cmd & 0xF0) >> 4);
         break;
     case 2:
-        if (ptr[0xF] == 0)
-            ptr[0xF] = (ptr[0x13] & 0xF) * 3 + 3;
-        else if (--ptr[0xF] == 0)
-            BattleSelection_HandleMoveChoice(arg0, (ptr[0x13] & 0xF0) >> 4);
+        if (state->comDelayTimer == 0)
+            state->comDelayTimer = (state->comStep2Cmd & 0xF) * 3 + 3;
+        else if (--state->comDelayTimer == 0)
+            BattleSelection_HandleMoveChoice(arg0, (state->comStep2Cmd & 0xF0) >> 4);
         break;
     case 5:
-        if (ptr[0xF] == 0)
-            ptr[0xF] = (ptr[0x13] & 0xF) * 4 + 4;
-        else if (--ptr[0xF] == 0)
-            BattleSelection_HandlePartyChoice(arg0, (ptr[0x13] & 0xF0) >> 4);
+        if (state->comDelayTimer == 0)
+            state->comDelayTimer = (state->comStep2Cmd & 0xF) * 4 + 4;
+        else if (--state->comDelayTimer == 0)
+            BattleSelection_HandlePartyChoice(arg0, (state->comStep2Cmd & 0xF0) >> 4);
         break;
     }
 }
@@ -2580,7 +2569,7 @@ extern void BattleSelection_CloseQuitDialog(u8);
 extern void BattleSelection_DismissChoiceError(u8);
 /* Automatically resolves a side's menu state when the per-turn countdown timer expires. */
 void BattleSelection_AutoResolveTimeout(u8 arg0) {
-    switch (((u8 *)sSideSelectionStates)[arg0 * 24 + 0xD] - 1) {
+    switch (sSideSelectionStates[arg0].menuPhase - 1) {
     case 0:
         BattleSelection_EnterSubMenu(arg0, 2);
         break;
@@ -2595,7 +2584,7 @@ void BattleSelection_AutoResolveTimeout(u8 arg0) {
     case 4:
     case 5:
     case 6:
-        if (((u8 *)sSideSelectionStates)[arg0 * 24 + 0xE] < 5)
+        if (sSideSelectionStates[arg0].rootMenuKind < 5)
             BattleSelection_ReturnToMainMenu(arg0, 1);
         else
             BattleSelection_ConfirmFirstHealthyMon(arg0);
@@ -2609,15 +2598,15 @@ void BattleSelection_AutoResolveTimeout(u8 arg0) {
     }
 }
 extern s32 BattleReplay_ReadChoice(u8);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Drives menu transitions during battle replay playback (replayMode == 2) using recorded choice nibbles. */
 void BattleSelection_UpdateReplayDriver(u8 arg0) {
-    u8 *ptr = (u8 *)sSideSelectionStates + arg0 * 24;
-    switch (ptr[0xD]) {
+    BattleSideSelectionState *state = &sSideSelectionStates[arg0];
+    switch (state->menuPhase) {
     case 1:
-        if (ptr[0xF] == 0)
-            ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3;
-        else if (--ptr[0xF] == 0) {
+        if (state->comDelayTimer == 0)
+            state->comDelayTimer = (func_8003570C() & 0xF) * 3 + 3;
+        else if (--state->comDelayTimer == 0) {
             if (BattleReplay_ReadChoice(arg0) < 4)
                 BattleSelection_EnterSubMenu(arg0, 2);
             else if (BattleReplay_ReadChoice(arg0) < 10)
@@ -2626,9 +2615,9 @@ void BattleSelection_UpdateReplayDriver(u8 arg0) {
         break;
     case 2:
     case 5:
-        if (ptr[0xF] == 0)
-            ptr[0xF] = (func_8003570C() & 0xF) * 3 + 3;
-        else if (--ptr[0xF] == 0)
+        if (state->comDelayTimer == 0)
+            state->comDelayTimer = (func_8003570C() & 0xF) * 3 + 3;
+        else if (--state->comDelayTimer == 0)
             BattleSelection_ConfirmChoice(arg0, (u8)BattleReplay_ReadChoice(arg0));
         break;
     }
@@ -2663,16 +2652,16 @@ void BattleSelection_UpdateDemoDriver(u8 arg0) {
 extern s32 sBattleTurnTimerExpired;
 extern void BattleSelection_UpdateDemoDriver(u8);
 extern void *sBattleTeams[];
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Master per-frame command-selection dispatcher choosing Replay, Demo, Timeout, COM, or Human driver for each side. */
 void BattleSelection_UpdateAllSides(void) {
     s32 mode;
     s32 i;
     s32 active;
-    mode = sBattleContext->unk_9C2 == 2;
+    mode = sBattleContext->replayMode == 2;
     if (sBattlePhase == 1) {
         for (i = 0; i < 2; i++) {
-            if (((u8 *)sSideSelectionStates)[i * 24 + 0xC] != 0) {
+            if (sSideSelectionStates[i].uiReady != 0) {
                 active = sBattleComControlEnabled[i] != 0;
                 if (active)
                     active = ((u8 **)sBattleTeams)[i][0x49A] != 0;
@@ -2714,15 +2703,15 @@ void Battle_JudgeTimeUpWinner(void) {
         }
     }
     if (cnt[1] < cnt[0]) {
-        sBattleContext->unk_9C6 = 0;
+        sBattleContext->winnerSide = 0;
     } else if (cnt[0] < cnt[1]) {
-        sBattleContext->unk_9C6 = 1;
+        sBattleContext->winnerSide = 1;
     } else if (sum[1] < sum[0]) {
-        sBattleContext->unk_9C6 = 0;
+        sBattleContext->winnerSide = 0;
     } else if (sum[0] < sum[1]) {
-        sBattleContext->unk_9C6 = 1;
+        sBattleContext->winnerSide = 1;
     } else {
-        sBattleContext->unk_9C6 = 2;
+        sBattleContext->winnerSide = 2;
     }
 }
 /* Starts battle-end presentation (phase 6): frees HUD textures, queues end snapshot, and launches the END BATTLE banner. */
@@ -2743,8 +2732,8 @@ void Battle_StartEndSequence(u8 arg0, u16 arg1) {
     func_84147228(1, 0, 0, 4, 1);
     func_84147228(1, 1, 0, 4, 1);
     sBattlePhase = 6;
-    if ((sBattleContext->unk_9C2 == 1) && (sBattleTurnNumber < 104)) {
-        (*(u8 **)((u8 *)sBattleContext + 0x9D8))[0x6B] = sBattleTurnNumber;
+    if ((sBattleContext->replayMode == 1) && (sBattleTurnNumber < 104)) {
+        ((u8 *)sBattleContext->replayBuffer)[0x6B] = sBattleTurnNumber;
     }
     func_84147228(24, 0, 0, 10, 0);
 }
@@ -2764,15 +2753,15 @@ void Battle_RenderBlankFallback(void) {
 extern s32 sBattleLoopRunning, sBattleTurnTimerExpired, sBattleTimeLimitReached;
 extern void func_84148650(u8);
 extern s32 func_80001FF0(void);
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 /* Core battle phase state machine driving transitions across phases 1, 3, 4, 5, 7, and 8. */
 void Battle_UpdatePhase(void) {
     s32 i;
 
     switch (sBattlePhase) {
     case 1:
-        if (sSideSelectionStates[0].phase >= 11 && sSideSelectionStates[1].phase >= 11) {
-            if (sSideSelectionStates[0].active == 0 || sSideSelectionStates[1].active == 0)
+        if (sSideSelectionStates[0].menuPhase >= 11 && sSideSelectionStates[1].menuPhase >= 11) {
+            if (sSideSelectionStates[0].uiReady == 0 || sSideSelectionStates[1].uiReady == 0)
                 break;
             BattleHud_SlideOutSidePanels(0);
             BattleHud_SlideOutSidePanels(1);
@@ -2780,19 +2769,19 @@ void Battle_UpdatePhase(void) {
                 func_84147228(21, 0, 0, 11, 0);
                 func_84147228(21, 0, 0, 4, 4);
             }
-            if (sBattleContext->unk_9C2 == 1) {
-                if (sSideSelectionStates[0].kind != 12)
+            if (sBattleContext->replayMode == 1) {
+                if (sSideSelectionStates[0].rootMenuKind != 12)
                     BattleReplay_RecordChoice(0, ((u8 *)sBattleTeams[0])[0]);
-                if (sSideSelectionStates[1].kind != 12)
+                if (sSideSelectionStates[1].rootMenuKind != 12)
                     BattleReplay_RecordChoice(1, ((u8 *)sBattleTeams[1])[0]);
             }
             if (sBattleTurnNumber + 1 >= 256)
                 sBattleTurnNumber = 254;
             sBattleTurnNumber++;
-            if (sBattleContext->unk_9C2 == 2 && sBattleTurnNumber >= (*(u8 **)((u8 *)sBattleContext + 2520))[107]) {
+            if (sBattleContext->replayMode == 2 && sBattleTurnNumber >= ((u8 *)sBattleContext->replayBuffer)[107]) {
                 sBattleTimeLimitReached = 1;
             }
-            if (sSideSelectionStates[0].kind == 5 || sSideSelectionStates[1].kind == 5) {
+            if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5) {
                 func_84147228(23, 0, 0, 7, 2);
             } else {
                 func_84147228(23, 0, 0, 7, 0);
@@ -2810,13 +2799,13 @@ void Battle_UpdatePhase(void) {
         }
         break;
     case 4:
-        if (sSideSelectionStates[0].active == 0 || sSideSelectionStates[1].active == 0)
+        if (sSideSelectionStates[0].uiReady == 0 || sSideSelectionStates[1].uiReady == 0)
             break;
         BattleHud_ShowSelectionMenu(0);
         BattleHud_ShowSelectionMenu(1);
         sIdleCameraUseEntryShot = 1;
         if (func_841484CC(23, 0, 0, 1) == 0) {
-            if (sSideSelectionStates[0].kind == 5 || sSideSelectionStates[1].kind == 5) {
+            if (sSideSelectionStates[0].rootMenuKind == 5 || sSideSelectionStates[1].rootMenuKind == 5) {
                 func_84147228(23, 0, 0, 7, 1);
                 func_84147228(23, 0, 0, 11, 4);
             } else {
@@ -2829,9 +2818,9 @@ void Battle_UpdatePhase(void) {
             func_8002AAFC(0);
             Battle_JudgeTimeUpWinner();
             func_80023A3C(52, 0, 0);
-            Battle_StartEndSequence(sBattleContext->unk_9C6, 104);
+            Battle_StartEndSequence(sBattleContext->winnerSide, 104);
         } else {
-            if (sSideSelectionStates[0].phase == 12 && sSideSelectionStates[1].phase == 12) {
+            if (sSideSelectionStates[0].menuPhase == 12 && sSideSelectionStates[1].menuPhase == 12) {
                 func_84147228(29, 0, 0, 10, 120);
                 func_84147228(29, 0, 0, 4, 4);
             }
@@ -2839,7 +2828,7 @@ void Battle_UpdatePhase(void) {
         }
         break;
     case 3:
-        if (sSideSelectionStates[0].active == 0 || sSideSelectionStates[1].active == 0)
+        if (sSideSelectionStates[0].uiReady == 0 || sSideSelectionStates[1].uiReady == 0)
             break;
         sBattleCompletedTurns++;
         func_8002AAFC(0);
@@ -2850,15 +2839,15 @@ void Battle_UpdatePhase(void) {
         BattleThread_SendSyncMessage((OSMesg)0x4B495054);
         break;
     case 5:
-        if (sSideSelectionStates[0].phase < 11 && ((u8 *)sBattleTeams[0])[1178] != 0 && sBattleComControlEnabled[0] != 0)
+        if (sSideSelectionStates[0].menuPhase < 11 && ((u8 *)sBattleTeams[0])[1178] != 0 && sBattleComControlEnabled[0] != 0)
             func_84148650(0);
-        if (sSideSelectionStates[1].phase < 11 && ((u8 *)sBattleTeams[1])[1178] != 0 && sBattleComControlEnabled[1] != 0)
+        if (sSideSelectionStates[1].menuPhase < 11 && ((u8 *)sBattleTeams[1])[1178] != 0 && sBattleComControlEnabled[1] != 0)
             func_84148650(1);
         if (sBattleTimerState[0].flags & 2) {
             sBattleTurnTimerExpired = 0;
-            sBattleTimerState[0].fraction = sBattleTimerState[0].elapsed % func_80001FF0();
+            sBattleTimerState[0].turnElapsed = sBattleTimerState[0].elapsed % func_80001FF0();
             for (i = 0; i != 2; i++) {
-                if (sSideSelectionStates[i].phase < 11) {
+                if (sSideSelectionStates[i].menuPhase < 11) {
                     func_84147228(22, (u8)i, 0, 10, 0);
                     func_84147228(22, (u8)i, 0, 4, 4);
                 }
@@ -2872,7 +2861,7 @@ void Battle_UpdatePhase(void) {
         sBattlePhase = 1;
         break;
     case 7:
-        if (sSideSelectionStates[0].active != 0 && sSideSelectionStates[1].active != 0)
+        if (sSideSelectionStates[0].uiReady != 0 && sSideSelectionStates[1].uiReady != 0)
             sBattleLoopRunning = 0;
         break;
     case 8:
@@ -2892,10 +2881,10 @@ s32 Battle_UpdateTimers(void) {
     s32 sp20;
 
     if ((sBattleTimerFlags & 3) && !(sBattleTimerFlags & 4)) {
-        *(s32 *)((u8 *)&sBattleTimerState + 8) = func_80002014() + *(s32 *)((u8 *)&sBattleTimerState + 8);
-        *(s16 *)((u8 *)&sBattleTimerState + 0xC) = func_80002014() + *(s16 *)((u8 *)&sBattleTimerState + 0xC);
-        sp2C = *(s32 *)((u8 *)&sBattleTimerState + 0) - *(s32 *)((u8 *)&sBattleTimerState + 8);
-        sp28 = *(s32 *)((u8 *)&sBattleTimerState + 4) - *(s16 *)((u8 *)&sBattleTimerState + 0xC);
+        sBattleTimerState[0].elapsed = func_80002014() + sBattleTimerState[0].elapsed;
+        sBattleTimerState[0].turnElapsed = func_80002014() + sBattleTimerState[0].turnElapsed;
+        sp2C = sBattleTimerState[0].totalTimeLimit - (s32)sBattleTimerState[0].elapsed;
+        sp28 = sBattleTimerState[0].turnTimeLimit - sBattleTimerState[0].turnElapsed;
         if (sp2C < 0) {
             sp2C = 0;
             sBattleTimeLimitReached = 1;
@@ -2952,7 +2941,7 @@ void BattleSelection_SetSideUiReady(u8 arg0, s32 arg1) { sSide0UiReady[arg0 * 24
 extern void Battle_StartEndSequence(u8, u16);
 /* Called by the battle logic thread on KO victory or double-KO draw to start end presentation and block. */
 void Battle_SignalBattleEnd(u8 arg0) {
-    *(u8 *)((u8 *)sBattleContext + 0x9C6) = arg0;
+    sBattleContext->winnerSide = arg0;
     if (((unk_D_84195200 *)sBattleActivePartyMons[0])->unk_26 != 0 || ((unk_D_84195200 *)sBattleActivePartyMons[1])->unk_26 != 0) {
         Battle_StartEndSequence(arg0, 0x67);
     } else {
@@ -2998,7 +2987,7 @@ void Battle_MainLoop(void) {
     s32 var_s7;
 
     var_s7 = 0;
-    if (M2C_FIELD(sBattleContext, u8 *, 0x9C2) == 2) {
+    if (sBattleContext->replayMode == 2) {
         func_84147228(0x19, 0U, 0, 5, 3);
     }
     if (*sBattleDemoMode != 0) {
@@ -3066,7 +3055,7 @@ void Battle_MainLoop(void) {
             (M2C_FIELD(D_80087200, u16 *, 8) & 0xD000)) {
             Battle_StartExitFadeOut(0x14U);
         }
-        if ((M2C_FIELD(sBattleContext, u8 *, 0x9C2) == 2) && (sBattleInputLockoutFrames == 0) && (sBattlePhase != 7) &&
+        if ((sBattleContext->replayMode == 2) && (sBattleInputLockoutFrames == 0) && (sBattlePhase != 7) &&
             (M2C_FIELD(D_80087200, u16 *, 8) & 0x1000)) {
             Battle_StartExitFadeOut(0x14U);
             sBattleReplayAborted = 1;
@@ -3235,7 +3224,7 @@ void BattleSnapshot_InitializeBuffer(void) {
         *(ColorAdjustment *)(colors) = *(ColorAdjustment *)((u8 *)*(u32 *)left + 0x50);
     }
 }
-extern struct unk_D_84195248 sSideSelectionStates[2];
+extern BattleSideSelectionState sSideSelectionStates[2];
 extern s32 func_8005D8C0(void);
 extern void Battle_LoadPlayerDeck(u8);
 extern void BattleParty_InitializeFallbackTeam(u8);
@@ -3267,9 +3256,9 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
     sBattleReplayAborted = 0;
     sBattleContext = (void *)arg1;
     if (sBattleContext != NULL) {
-        sBattleDemoMode[0] = sBattleContext->unk_9C3;
+        sBattleDemoMode[0] = sBattleContext->demoMode;
         sBattleCompletedTurns = 0;
-        if (sBattleContext->unk_02 == 0) {
+        if (sBattleContext->hasPrebuiltTeams == 0) {
             if (sBattleDemoMode[0] != 0) {
                 Teams_GenerateLevel100_fragment86(sBattleContext, arg0);
                 sBattleDemoTeamsGenerated = 1;
@@ -3293,10 +3282,10 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             }
             *(struct BattleName *)((u8 *)sBattleTeams[0] + 1164) = *(struct BattleName *)sDefaultSide0TrainerName;
             *(struct BattleName *)((u8 *)sBattleTeams[1] + 1164) = *(struct BattleName *)sDefaultSide1TrainerName;
-            ((u8 *)sSideSelectionStates)[10] = 0;
-            ((u8 *)sSideSelectionStates)[34] = 1;
-            ((u8 *)sSideSelectionStates)[11] = 2;
-            ((u8 *)sSideSelectionStates)[35] = 3;
+            sSideSelectionStates[0].controllerPort0 = 0;
+            sSideSelectionStates[1].controllerPort0 = 1;
+            sSideSelectionStates[0].controllerPort1 = 2;
+            sSideSelectionStates[1].controllerPort1 = 3;
         } else {
             sBattleTeams[0] = sBattleContext;
             sBattleTeams[1] = &((struct Team *)sBattleContext)[1];
@@ -3304,10 +3293,10 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             sBattleActivePartyMons[1] = ((struct Team *)sBattleTeams[1])->rows[((u8 *)sBattleTeams[1])[10]].bytes;
             sBattleActiveMons[0] = (u8 *)sBattleTeams[0] + 1080;
             sBattleActiveMons[1] = (u8 *)sBattleTeams[1] + 1080;
-            ((u8 *)sSideSelectionStates)[10] = ((u8 *)sBattleTeams[0])[4];
-            ((u8 *)sSideSelectionStates)[11] = ((u8 *)sBattleTeams[0])[5];
-            ((u8 *)sSideSelectionStates)[34] = ((u8 *)sBattleTeams[1])[4];
-            ((u8 *)sSideSelectionStates)[35] = ((u8 *)sBattleTeams[1])[5];
+            sSideSelectionStates[0].controllerPort0 = ((u8 *)sBattleTeams[0])[4];
+            sSideSelectionStates[0].controllerPort1 = ((u8 *)sBattleTeams[0])[5];
+            sSideSelectionStates[1].controllerPort0 = ((u8 *)sBattleTeams[1])[4];
+            sSideSelectionStates[1].controllerPort1 = ((u8 *)sBattleTeams[1])[5];
         }
         for (i = 0; i < 2; i++) {
             for (j = 0; j < ((u8 *)sBattleTeams[i])[7]; j++) {
@@ -3327,26 +3316,26 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         sIdleCameraActive = 0;
         func_84148680();
         if (sBattleDemoMode[0] != 0) {
-            sBattleContext->unk_9C0 = 7;
-            sBattleContext->unk_9C1 = 7;
+            sBattleContext->battleTimerMinutes = 7;
+            sBattleContext->turnTimerSeconds = 7;
         }
-        if (sBattleContext->unk_9C0 != 0) {
-            ((u8 *)&sBattleTimerState)[18] |= 1;
+        if (sBattleContext->battleTimerMinutes != 0) {
+            sBattleTimerState[0].flags |= 1;
         }
-        if (sBattleContext->unk_9C1 != 0) {
-            ((u8 *)&sBattleTimerState)[18] |= 2;
+        if (sBattleContext->turnTimerSeconds != 0) {
+            sBattleTimerState[0].flags |= 2;
         }
-        ((u8 *)&sBattleTimerState)[18] |= 4;
-        *(s32 *)((u8 *)&sBattleTimerState + 0) = sBattleContext->unk_9C0 * func_80001FF0() * 60;
-        *(s32 *)((u8 *)&sBattleTimerState + 4) = sBattleContext->unk_9C1 * func_80001FF0();
-        *(s32 *)((u8 *)&sBattleTimerState + 8) = 0;
-        *(s16 *)((u8 *)&sBattleTimerState + 12) = 0;
-        *(s16 *)((u8 *)&sBattleTimerState + 16) = sBattleContext->unk_9C0 * 60;
-        if (sBattleContext->unk_9C2 != 2) {
-            **(u32 **)((u8 *)sBattleContext + 2520) = osGetCount();
+        sBattleTimerState[0].flags |= 4;
+        sBattleTimerState[0].totalTimeLimit = sBattleContext->battleTimerMinutes * func_80001FF0() * 60;
+        sBattleTimerState[0].turnTimeLimit = sBattleContext->turnTimerSeconds * func_80001FF0();
+        sBattleTimerState[0].elapsed = 0;
+        sBattleTimerState[0].turnElapsed = 0;
+        sBattleTimerState[0].totalTimeLimitSeconds = sBattleContext->battleTimerMinutes * 60;
+        if (sBattleContext->replayMode != 2) {
+            *(u32 *)sBattleContext->replayBuffer = osGetCount();
         }
-        if (sBattleContext->unk_9C2 == 1) {
-            HAL_Memset(*(u8 **)((u8 *)sBattleContext + 2520) + 4, 0xFF, 103);
+        if (sBattleContext->replayMode == 1) {
+            HAL_Memset((u8 *)sBattleContext->replayBuffer + 4, 0xFF, 103);
         }
         BattleThread_Create();
     }

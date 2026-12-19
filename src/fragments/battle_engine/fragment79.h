@@ -160,69 +160,167 @@ struct BattleHeaderView {
     struct BattleHeaderSide sides[2];
 };
 
-typedef struct {
-    u32 data[160];
-} unk_D_84195280;
+typedef struct BattleSnapshotCopy {
+    /* 0x000 */ u32 words[0xA0];
+} BattleSnapshotCopy; // size = 0x280
 
-typedef struct { u32 mask; u32 other; u8 count; u8 entries[13][4]; } BattleTextRecord;
+typedef struct BattleTrainerDialogueState {
+    /* 0x00 */ u32 availableMask;
+    /* 0x04 */ u32 armedMask;
+    /* 0x08 */ u8 count;
+    /* 0x09 */ u8 entries[13][4];
+    /* 0x3D */ u8 pad_3D[3];
+} BattleTrainerDialogueState; // size = 0x40
 
-struct Change { s16 kindValue; u16 value, maximum, status, dvs, timer; f32 delta; u8 *name; u8 species, level, kind, pad; };
+struct BattleSnapshotChangeArg {
+    /* 0x00 */ s16 kindValue;
+    /* 0x02 */ u16 value;
+    /* 0x04 */ u16 maximum;
+    /* 0x06 */ u16 status;
+    /* 0x08 */ u16 dvs;
+    /* 0x0A */ u16 timer;
+    /* 0x0C */ f32 delta;
+    /* 0x10 */ u8 *name;
+    /* 0x14 */ u8 species;
+    /* 0x15 */ u8 level;
+    /* 0x16 */ u8 kind;
+    /* 0x17 */ u8 pad;
+}; // size = 0x18
 
-    struct Snapshot { u8 prefix[44]; struct Change changes[2]; };
+struct BattleSnapshotChangeView {
+    /* 0x00 */ u8 prefix[44];
+    /* 0x2C */ struct BattleSnapshotChangeArg changes[2];
+}; // size = 0x5C
 
-struct BattleSnapshotDisplayState {
-    u32 name;
-    f32 value;
-    u16 maximum, status, dvs;
-    u8 level, species;
-    u8 tail[8];
-};
+typedef struct BattleSnapshotDisplayState {
+    /* 0x00 */ u32 name;
+    /* 0x04 */ f32 displayedHp;
+    /* 0x08 */ u16 maxHp;
+    /* 0x0A */ u16 status;
+    /* 0x0C */ u16 dvs;
+    /* 0x0E */ u8 level;
+    /* 0x0F */ u8 species;
+    /* 0x10 */ u8 hasIllegalMove;
+    /* 0x11 */ u8 illegalMoveMasks[6];
+    /* 0x17 */ u8 pad_17;
+} BattleSnapshotDisplayState; // size = 0x18
 
 struct BattleSnapshotSideChange {
-    s16 start;
-    u16 value, maximum, status, dvs, timer;
-    f32 delta;
-    u32 name;
-    u8 species, level, kind, pad;
-};
+    /* 0x00 */ s16 start;
+    /* 0x02 */ u16 value;
+    /* 0x04 */ u16 maximum;
+    /* 0x06 */ u16 status;
+    /* 0x08 */ u16 dvs;
+    /* 0x0A */ u16 timer;
+    /* 0x0C */ f32 delta;
+    /* 0x10 */ u32 name;
+    /* 0x14 */ u8 species;
+    /* 0x15 */ u8 level;
+    /* 0x16 */ u8 kind;
+    /* 0x17 */ u8 pad;
+}; // size = 0x18
 
 struct BattleSnapshotStatusChange {
-    s16 start;
-    u16 timer, value;
-};
+    /* 0x00 */ s16 start;
+    /* 0x02 */ u16 timer;
+    /* 0x04 */ u16 value;
+}; // size = 0x06
+
+typedef struct BattleSnapshotText {
+    /* 0x000 */ char lines[3][0x80];
+    /* 0x180 */ u8 side;
+    /* 0x181 */ u8 colorSlot;
+    /* 0x182 */ u8 entryCount;
+    /* 0x183 */ u8 lineCount;
+    /* 0x184 */ u16 textIds[3];
+    /* 0x18A */ s16 startDelay;
+    /* 0x18C */ u16 duration;
+} BattleSnapshotText; // size = 0x18E
+
+typedef struct BattleSnapshotDialogue {
+    /* 0x00 */ char text[0x80];
+    /* 0x80 */ u8 side;
+    /* 0x81 */ u8 portraitSide;
+    /* 0x82 */ u8 faceId;
+    /* 0x83 */ u8 expression;
+    /* 0x84 */ s16 startDelay;
+    /* 0x86 */ u16 duration;
+    /* 0x88 */ u8 pad_88[2];
+} BattleSnapshotDialogue; // size = 0x8A
+
+typedef struct BattleSnapshot {
+    /* 0x000 */ u8 kind;
+    /* 0x001 */ u8 flags;
+    /* 0x002 */ u8 enabled;
+    /* 0x003 */ u8 unk_03;
+    /* 0x004 */ u16 command;
+    /* 0x006 */ u16 duration;
+    /* 0x008 */ u8 animVariant;
+    /* 0x009 */ u8 animFlags;
+    /* 0x00A */ u8 animParam0;
+    /* 0x00B */ u8 animParam1;
+    /* 0x00C */ struct BattleHeaderSide sides[2];
+    /* 0x02C */ struct BattleSnapshotSideChange changes[2];
+    /* 0x05C */ struct BattleSnapshotStatusChange statuses[2];
+    /* 0x068 */ BattleSnapshotText text;
+    /* 0x1F6 */ BattleSnapshotDialogue dialogue;
+} BattleSnapshot; // size = 0x280
+
+typedef struct BattleSnapshotQueue {
+    /* 0x0000 */ BattleSnapshot records[30];
+    /* 0x4B00 */ BattleSnapshot active;
+    /* 0x4D80 */ u8 readIndex;
+    /* 0x4D81 */ u8 writeIndex;
+    /* 0x4D82 */ u8 pad_4D82[2];
+} BattleSnapshotQueue; // size = 0x4D84
 
 struct BattleSnapshotState {
-    u8 kind, flags;
-    u16 enabled, command, duration;
-    u8 prefix[36];
-    struct BattleSnapshotSideChange changes[2];
-    struct BattleSnapshotStatusChange statuses[2];
-    u8 remainder[536];
-};
+    /* 0x000 */ u8 kind;
+    /* 0x001 */ u8 flags;
+    /* 0x002 */ u16 enabled;
+    /* 0x004 */ u16 command;
+    /* 0x006 */ u16 duration;
+    /* 0x008 */ u8 prefix[36];
+    /* 0x02C */ struct BattleSnapshotSideChange changes[2];
+    /* 0x05C */ struct BattleSnapshotStatusChange statuses[2];
+    /* 0x068 */ u8 remainder[536];
+}; // size = 0x280
 
-struct unk_D_84195248 {
-    u8 *inputs[2];
-    u8 unk08, selected, input0, input1, active, phase, kind, unk0F;
-    u8 unk10[8];
-};
+typedef struct BattleSideSelectionState {
+    /* 0x00 */ u8 *inputs[2];
+    /* 0x08 */ u8 rosterRowLatch;
+    /* 0x09 */ u8 activeTrainer;
+    /* 0x0A */ u8 controllerPort0;
+    /* 0x0B */ u8 controllerPort1;
+    /* 0x0C */ u8 uiReady;
+    /* 0x0D */ u8 menuPhase;
+    /* 0x0E */ u8 rootMenuKind;
+    /* 0x0F */ u8 comDelayTimer;
+    /* 0x10 */ u8 pad_10[2];
+    /* 0x12 */ u8 comStep1Cmd;
+    /* 0x13 */ u8 comStep2Cmd;
+    /* 0x14 */ u8 pad_14[4];
+} BattleSideSelectionState; // size = 0x18
 
 struct BattleSnapshotPartyMember {
-    u8 bytes[88];
-};
+    /* 0x00 */ u8 bytes[88];
+}; // size = 0x58
 
 struct BattleSnapshotParty {
-    u8 prefix[24];
-    struct BattleSnapshotPartyMember members[6];
+    /* 0x00 */ u8 prefix[24];
+    /* 0x18 */ struct BattleSnapshotPartyMember members[6];
 };
 
-typedef struct { u32 words[0xA0]; } Copy84137BD4;
-
-struct unk_D_8419A008 {
-    s32 unk00, unk04;
-    u32 elapsed;
-    s16 fraction, unk0E, unk10;
-    u8 flags;
-};
+typedef struct BattleTimerState {
+    /* 0x00 */ s32 totalTimeLimit;
+    /* 0x04 */ s32 turnTimeLimit;
+    /* 0x08 */ u32 elapsed;
+    /* 0x0C */ s16 turnElapsed;
+    /* 0x0E */ s16 elapsedSeconds;
+    /* 0x10 */ s16 totalTimeLimitSeconds;
+    /* 0x12 */ u8 flags;
+    /* 0x13 */ u8 pad_13;
+} BattleTimerState; // size = 0x14
 
 typedef struct unk_D_8419C0C0 {
     /* 0x00 */ u8 tag;
@@ -2426,7 +2524,7 @@ extern u8 sSideDisplayStates[];
 extern u8 sBattleSnapshotQueue[];
 extern u8 sActiveSnapshotFlags;
 extern u8 sIdleCameraStep;
-extern struct unk_D_8419A008 sBattleTimerState[];
+extern BattleTimerState sBattleTimerState[];
 
 /* Accessed through D_84190194 in fragment battle_engine; fields are the offsets those accesses use. */
 typedef struct unk_D_84190194 {
@@ -2468,23 +2566,23 @@ extern unk_D_84190218 D_84190218;
    ((f32 (*)[3])D_8418C958)[idx] in fragment79_373F70.c. */
 extern u8 D_8418C958[];
 /* Accessed through sBattleContext in fragment battle_engine; fields are the offsets those accesses use. */
-typedef struct unk_D_841951F0 {
-    /* 0x00 */ char unk_00[0x2];
-    /* 0x02 */ u8 unk_02;
-    /* 0x03 */ char unk_03[0x9BD];
-    /* 0x9C0 */ u8 unk_9C0;
-    /* 0x9C1 */ u8 unk_9C1;
-    /* 0x9C2 */ u8 unk_9C2;
-    /* 0x9C3 */ u8 unk_9C3;
-    /* 0x9C4 */ u8 unk_9C4;
-    /* 0x9C5 */ u8 unk_9C5;
-    /* 0x9C6 */ u8 unk_9C6;
-    /* 0x9C7 */ u8 unk_9C7;
-    /* 0x9C8 */ u8 unk_9C8[12];
-    /* 0x9D4 */ void *unk_9D4;
-    /* 0x9D8 */ void *unk_9D8;
-} unk_D_841951F0;
-extern unk_D_841951F0 *sBattleContext;
+typedef struct BattleSetupContext {
+    /* 0x000 */ char unk_00[0x2];
+    /* 0x002 */ u8 hasPrebuiltTeams;
+    /* 0x003 */ char unk_03[0x9BD];
+    /* 0x9C0 */ u8 battleTimerMinutes;
+    /* 0x9C1 */ u8 turnTimerSeconds;
+    /* 0x9C2 */ u8 replayMode;
+    /* 0x9C3 */ u8 demoMode;
+    /* 0x9C4 */ u8 weather;
+    /* 0x9C5 */ u8 weatherTurns;
+    /* 0x9C6 */ u8 winnerSide;
+    /* 0x9C7 */ u8 isIntroTurn;
+    /* 0x9C8 */ u8 faintOrder[12];
+    /* 0x9D4 */ void *rules;
+    /* 0x9D8 */ void *replayBuffer;
+} BattleSetupContext; // size = 0x9DC
+extern BattleSetupContext *sBattleContext;
 
 typedef struct unk_D_841911E0 {
     /* 0x00 */ S1_unk_D_86002F34_00C *unk_00;

@@ -558,7 +558,7 @@ void func_84149928(void *arg0) {
         }
         return;
     case 41:
-        if ((((unk_D_841951F0_9D4 *)sBattleContext->unk_9D4))->unk_40_27) {
+        if ((((unk_D_841951F0_9D4 *)sBattleContext->rules))->unk_40_27) {
             ctx->damage = ctx->power;
         } else {
             ctx->damage = 0;

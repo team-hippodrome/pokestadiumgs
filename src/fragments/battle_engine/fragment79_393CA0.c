@@ -1153,10 +1153,10 @@ void func_84126FA0(u8 arg0) {
 void func_841270D8(u8 arg0, u8 arg1) {
     s32 slot = 0;
 
-    while (sBattleContext->unk_9C8[slot] != 0xFF && slot != 11) {
+    while (sBattleContext->faintOrder[slot] != 0xFF && slot != 11) {
         slot++;
     }
-    sBattleContext->unk_9C8[slot] = ((arg0 & 1) << 4) | (arg1 & 0xF);
+    sBattleContext->faintOrder[slot] = ((arg0 & 1) << 4) | (arg1 & 0xF);
 }
 
 
@@ -1503,8 +1503,8 @@ void BattleDamage_ApplyTypeAndWeather(void) {
             sBattleCurrentDamage += sBattleCurrentDamage >> 1;
             D_841951D5 |= 0x80;
         }
-        func_84124360(&sBattleCurrentDamage, sBattleContext->unk_9C4, D_841951C1);
-        if (D_841951C3 == 151 && sBattleContext->unk_9C4 == 1) {
+        func_84124360(&sBattleCurrentDamage, sBattleContext->weather, D_841951C1);
+        if (D_841951C3 == 151 && sBattleContext->weather == 1) {
             sBattleCurrentDamage >>= 1;
         }
         result = func_800632CC(&sBattleCurrentDamage, D_841951C1, sBattleActiveMons[D_841951BD][1], sBattleActiveMons[D_841951BD][2], (sBattleActiveMons[D_841951BD][13] & 8) != 0);
@@ -1571,7 +1571,7 @@ s32 func_84128354(void) {
 
 
 s32 func_841283FC(void) {
-    if ((D_841951BF == 0x57) && ((sBattleContext->unk_9C4) == 1)) {
+    if ((D_841951BF == 0x57) && ((sBattleContext->weather) == 1)) {
         return 1;
     }
     return 0;
@@ -1997,7 +1997,7 @@ void BattleCommand_019(void) {
     if ((D_841951D5 & 0x7F) == 0) {
         return;
     }
-    if (sBattleContext->unk_9C4 == 2) {
+    if (sBattleContext->weather == 2) {
         return;
     }
     if ((u8)D_841951C1 != 0 && func_84126390(D_841951BD, (u8)D_841951C1) != 0) {
@@ -3716,11 +3716,11 @@ void BattleCommand_079(void) {
 }
 
 void BattleCommand_080(void) {
-    if (sBattleContext->unk_9C4 == 3) {
+    if (sBattleContext->weather == 3) {
         func_84126BFC(D_841951BC);
     } else {
-        sBattleContext->unk_9C4 = 3;
-        sBattleContext->unk_9C5 = 5;
+        sBattleContext->weather = 3;
+        sBattleContext->weatherTurns = 5;
         BattleDialogue_ArmEvent(D_841951BC, 6);
         BattleDialogue_ArmEvent(D_841951BD, 5);
         BattleSnapshot_SetPrevTextMeta(D_841951BC, -1);
@@ -4076,7 +4076,7 @@ void BattleEffect_HealByWeather(void) {
         BattleSnapshot_AppendPrevText(118);
         return;
     }
-    switch (sBattleContext->unk_9C4) {
+    switch (sBattleContext->weather) {
     case 0:
         shift = 1;
         break;
@@ -4506,7 +4506,7 @@ void BattleAnim_Table_84186004_061(void) {
 
 
 void BattleAnim_Table_84186004_062(void) {
-    if ((sBattleContext->unk_9C4) == 2) {
+    if ((sBattleContext->weather) == 2) {
         func_84125424(0x31);
     }
 }
@@ -5265,11 +5265,11 @@ extern void BattleSnapshot_SetCurrentSideChange(u8 arg0, s16 arg1, s16 arg2, u8 
 extern void func_84136CA8(void);
 void func_841324EC(void) {
     s32 i;
-    if (sBattleContext->unk_9C4) {
-        sBattleContext->unk_9C5 = (u8)(sBattleContext->unk_9C5 - 1);
-        if (sBattleContext->unk_9C5 > 0) {
+    if (sBattleContext->weather) {
+        sBattleContext->weatherTurns = (u8)(sBattleContext->weatherTurns - 1);
+        if (sBattleContext->weatherTurns > 0) {
             BattleSnapshot_SetCurrentTextMeta(0, -1);
-            switch (sBattleContext->unk_9C4) {
+            switch (sBattleContext->weather) {
                 case 1:
                     BattleSnapshot_AppendCurrentText(0x22);
                     BattleSnapshot_InitCurrentHeader(0, 0x32);
@@ -5284,7 +5284,7 @@ void func_841324EC(void) {
                     break;
             }
             func_84136CA8();
-            if (sBattleContext->unk_9C4 == 3) {
+            if (sBattleContext->weather == 3) {
                 for (i = 0; i < 2; ++i) {
                     if (!(sBattleActiveMons[i][0xF] & 0x20) && func_84126390((u8)i, 5) == 0 && func_84126390((u8)i, 4) == 0 &&
                         func_84126390((u8)i, 9) == 0) {
@@ -5299,7 +5299,7 @@ void func_841324EC(void) {
             }
         } else {
             BattleSnapshot_SetCurrentTextMeta(0, -1);
-            switch (sBattleContext->unk_9C4) {
+            switch (sBattleContext->weather) {
                 case 1:
                     BattleSnapshot_AppendCurrentText(0x21);
                     BattleSnapshot_InitCurrentHeader(0, 0x35);
@@ -5314,7 +5314,7 @@ void func_841324EC(void) {
                     break;
             }
             func_84136CA8();
-            sBattleContext->unk_9C4 = 0;
+            sBattleContext->weather = 0;
         }
     }
 }
@@ -5719,7 +5719,7 @@ void Battle_QueueSwitchInHpMessage(u8 arg0, s32 arg1, s32 arg2) {
     BattleSnapshot_SetCurrentTextMeta(arg0, -1);
     func_8004C54C(25, func_8004B7A4(sBattleActiveMons[arg0][0]));
     func_8004C54C(26, (s32)(sBattleActivePartyMons[arg0] + 52));
-    if (sBattleContext->unk_9C7) {
+    if (sBattleContext->isIntroTurn) {
         animation = 3;
         message = 22;
         BattleSnapshot_InitCurrentHeader(arg0, 34);
@@ -5983,10 +5983,10 @@ void func_8413425C(void) {
 
     Battle_SeedRandomByteBuffer(**(void ***)((u8 *)sBattleContext + 0x9D8));
     func_841341D8();
-    sBattleContext->unk_9C7 = 1;
-    sBattleContext->unk_9C4 = 0;
-    sBattleContext->unk_9C5 = 0;
-    sBattleContext->unk_9C6 = 0;
+    sBattleContext->isIntroTurn = 1;
+    sBattleContext->weather = 0;
+    sBattleContext->weatherTurns = 0;
+    sBattleContext->winnerSide = 0;
     // Mark every slot of the 12-byte table filled by func_841270D8 as empty (0xFF).
     HAL_Memset((u8 *)sBattleContext + 0x9C8, 0xFF, 12);
     for (i = 0; i < 2; i++) {
@@ -6004,7 +6004,7 @@ void func_8413425C(void) {
         ((unk_D_84195208 *)sBattleActiveMons[i])->unk_48 = ((unk_D_84195200 *)sBattleActivePartyMons[i])->unk_26;
         func_8412693C(i);
     }
-    if (sBattleContext->unk_9C3 == 0) {
+    if (sBattleContext->demoMode == 0) {
         BattleSnapshot_SetCurrentSideChange(0, -1, ((u8 *)sBattleTeams[0])[0xA], 4);
         Battle_QueueSwitchInHpMessage(0, 0, 0);
         BattleSnapshot_SetCurrentSideChange(1, -1, ((u8 *)sBattleTeams[1])[0xA], 4);
