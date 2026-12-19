@@ -22,7 +22,7 @@
 extern u8 D_1000000;
 
 
-// Start of this file's .data (0x82305A70); CupSelect_StepBgWipeGrid's and CupSelect_UpdateRowSlide's
+// Start of this file's .data (0x82305A70); CupSelect_StepBgWipeGrid's and CupSelect_UpdateCupLabelSlide's
 // statics follow, then sInfoWindowOpenFrames..sHeaderBarColorSecondary.
 s8 *sCupSelectParams = NULL;
 CupSelectCupEntry sCupEntries[4] = {
@@ -31,7 +31,7 @@ CupSelectCupEntry sCupEntries[4] = {
     { 3, 1, 11, 3, 10, 0, 3, 640, { 1, -1, 3, -1 }, 36, 12, { -24576, 24576, -8192, 8192 } },
     { 2, 4, 10, 1, 11, 1, 1, -640, { -1, -1, -1, 1 }, 20, 8, { -28672, 20480, -12288, 4096 } },
 };
-u8 sCupRowBars[] = {
+u8 sCupLabelBars[] = {
     0x00, 0x01, 0x8C, 0x00, 0xDC, 0x00, // Little Cup bar 1, flip=1, #8C00DC
     0x00, 0x01, 0xAA, 0x1E, 0xFA, 0x00, // Little Cup bar 2, flip=1, #AA1EFA
     0x00, 0x01, 0x78, 0x00, 0xF0, 0x00, // Poke Cup bar 1, flip=1, #7800F0
@@ -55,8 +55,8 @@ u32 sCupSelectGeoLayout[] = {
 static CupSelectSetup sCupSelectSetup;
 // The fallback color word precedes the transition state and its next halfword.
 // CupSelect_CupNameTextNodeCallback and CupSelect_CupLevelTextNodeCallback copy this color into their node channels.
-static CupSelectRowSlideHeader sRowSlideHeader;
-static CupSelectRowSlideTracks sRowSlideTracks;
+static CupSelectCupLabelSlideHeader sCupLabelSlideHeader;
+static CupSelectCupLabelSlideTracks sCupLabelSlideTracks;
 // Loader-cleared halfwords and float between the transition rows and sBgWipeHeader.
 // They are defined here only so that IDO lays this object's .bss out in address order
 // (see datamig_bss.ld). Other code still names them sInfoWindowState and sInfoWindowScale.
@@ -300,53 +300,53 @@ s32 CupSelect_DrawBgLayer(s32 arg0) {
 }
 
 
-/* Starts the staggered horizontal slide-in of all four cup rows when the row transition state is hidden (0). */
-void CupSelect_StartRowSlideIn(void) {
+/* Starts the staggered horizontal slide-in of all four cup labels when the row transition state is hidden (0). */
+void CupSelect_StartCupLabelSlideIn(void) {
     s32 i;
     const s32 enabled = 1;
-    if (sRowSlideHeader.state != 0) return;
-    sRowSlideHeader.state = enabled;
-    sRowSlideHeader.rowsStarted = -enabled;
-    sRowSlideTracks.frameCounter = 0;
+    if (sCupLabelSlideHeader.state != 0) return;
+    sCupLabelSlideHeader.state = enabled;
+    sCupLabelSlideHeader.labelsStarted = -enabled;
+    sCupLabelSlideTracks.frameCounter = 0;
     for (i = 0; i < 4; i++) {
-        sRowSlideTracks.xOffsets[i] = sCupEntries[i].slideStartX;
-        sRowSlideTracks.slideTimers[i] = -1;
-        sRowSlideTracks.alphas[i] = 0;
-        sRowSlideTracks.fadeTimers[i] = 0;
+        sCupLabelSlideTracks.xOffsets[i] = sCupEntries[i].slideStartX;
+        sCupLabelSlideTracks.slideTimers[i] = -1;
+        sCupLabelSlideTracks.alphas[i] = 0;
+        sCupLabelSlideTracks.fadeTimers[i] = 0;
     }
 }
 
-/* Starts the simultaneous horizontal slide-out of all four cup rows when they are fully shown (state 2). */
-void CupSelect_StartRowSlideOut(void) {
-    s16 *state = &sRowSlideState;
-    s16 *fields = sRowSlideTracks.slideTimers;
+/* Starts the simultaneous horizontal slide-out of all four cup labels when they are fully shown (state 2). */
+void CupSelect_StartCupLabelSlideOut(void) {
+    s16 *state = &sCupLabelSlideState;
+    s16 *fields = sCupLabelSlideTracks.slideTimers;
     if (*state != 2) return;
     *state = 3;
     fields[1] = 0;
     fields[2] = 0;
     fields[0] = 0;
-    sRowSlideTimer3 = 0;
+    sCupLabelSlideTimer3 = 0;
 }
 
-/* Returns 1 if all four cup rows have finished sliding off-screen (state 0). */
-s32 CupSelect_AreRowsHidden(void) {
+/* Returns 1 if all four cup labels have finished sliding off-screen (state 0). */
+s32 CupSelect_AreCupLabelsHidden(void) {
     s32 result = 0;
-    if (sRowSlideState == 0) result = 1;
+    if (sCupLabelSlideState == 0) result = 1;
     return result;
 }
 
-/* Returns 1 if all four cup rows have finished sliding and fading in (state 2). */
-s32 CupSelect_AreRowsShown(void) {
+/* Returns 1 if all four cup labels have finished sliding and fading in (state 2). */
+s32 CupSelect_AreCupLabelsShown(void) {
     s32 result = 0;
-    if (sRowSlideState == 2) result = 1;
+    if (sCupLabelSlideState == 2) result = 1;
     return result;
 }
 
-// Slides each row in (case 1), then fades it in; case 3 slides all rows back out.
+// Slides each cup label in (case 1), then fades it in; case 3 slides all cup labels back out.
 // The frame counts are function statics in this file's .data (0x82305B88..0x82305B93),
 // so uopt keeps them in registers across the loops.
-/* Steps the cup-row slide-in/fade-in (state 1) and slide-out (state 3) animations each frame. */
-void CupSelect_UpdateRowSlide(void) {
+/* Steps the cup-label slide-in/fade-in (state 1) and slide-out (state 3) animations each frame. */
+void CupSelect_UpdateCupLabelSlide(void) {
     static s32 sSlideInFrames = 5;
     static s32 sSlideOutFrames = 5;
     static s32 sFadeFrames = 10;
@@ -357,27 +357,27 @@ void CupSelect_UpdateRowSlide(void) {
     CupSelectCupEntry *ent2;
     // Writing the counter through a pointer stops uopt from keeping unk_06 in a register
     // across the store, so the second unk_06 read stays in the same temp, as in retail.
-    s16 *p = &sRowSlideFrameCounter;
+    s16 *p = &sCupLabelSlideFrameCounter;
 
-    switch (sRowSlideHeader.state) {
+    switch (sCupLabelSlideHeader.state) {
         case 0:
         case 2:
             break;
         case 1:
-            if (sRowSlideHeader.rowsStarted < 4) {
+            if (sCupLabelSlideHeader.labelsStarted < 4) {
                 v = *p + 1;
                 *p = v;
                 if (v % 3 == 0) {
-                    sRowSlideHeader.rowsStarted = sRowSlideHeader.rowsStarted + 1;
+                    sCupLabelSlideHeader.labelsStarted = sCupLabelSlideHeader.labelsStarted + 1;
                 }
             }
             for (i = 0, ent = sCupEntries; i < 4; i++, ent++) {
-                if (ent->slideOrder < sRowSlideStartedCount) {
+                if (ent->slideOrder < sCupLabelSlideStartedCount) {
                     if (sCupSelectStateWords[0x5A / 2 + i] < sSlideInFrames) {
                         sCupSelectStateWords[0x5A / 2 + i]++;
                     }
                     if (sCupSelectStateWords[0x5A / 2 + i] == 0) {
-                        if ((&sRowSlideXOffsets)[i] < 0) {
+                        if ((&sCupLabelSlideXOffsets)[i] < 0) {
                             func_800226C0(0xA5);
                         } else {
                             func_800226C0(0xA6);
@@ -405,7 +405,7 @@ void CupSelect_UpdateRowSlide(void) {
                 }
             }
             if (done) {
-                sRowSlideHeader.state = 2;
+                sCupLabelSlideHeader.state = 2;
             }
             break;
         case 3:
@@ -431,7 +431,7 @@ void CupSelect_UpdateRowSlide(void) {
                 }
             }
             if (done) {
-                sRowSlideHeader.state = 0;
+                sCupLabelSlideHeader.state = 0;
             }
             break;
     }
@@ -679,18 +679,18 @@ s32 CupSelect_NodeIndexToCupSlot(s32 value) {
     return result;
 }
 
-/* UI node callback for cup row background ribbons ('b_p1'..'c_p1'); draws tinted strips offset by row slideX. */
-s32 CupSelect_RowBarNodeCallback(s32 arg0, u8 *arg1) {
+/* UI node callback for cup label background ribbons ('b_p1'..'c_p1'); draws tinted strips offset by cup label slideX. */
+s32 CupSelect_CupLabelBarNodeCallback(s32 arg0, u8 *arg1) {
     s32 slot;
     s32 index;
     u8 *entry;
 
     index = *(s32 *)(arg1 + 0x20);
-    entry = sCupRowBars + index * 6;
+    entry = sCupLabelBars + index * 6;
     slot = CupSelect_NodeIndexToCupSlot(index);
     if ((arg0 != 0) && (arg0 == 1)) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        CupSelect_DrawRowBarStrip(*(s16 *)(arg1 + 8) + *(s16 *)((u8 *)&sCupSelectStateWords[slot] + 0x52), *(s16 *)(arg1 + 0xA),
+        CupSelect_DrawCupLabelBarStrip(*(s16 *)(arg1 + 8) + *(s16 *)((u8 *)&sCupSelectStateWords[slot] + 0x52), *(s16 *)(arg1 + 0xA),
                       *(s16 *)(arg1 + 0xC), *(s16 *)(arg1 + 0xE), (Color_RGB8 *)(entry + 2), *(s16 *)entry);
     }
     return 0;
@@ -778,7 +778,7 @@ s32 CupSelect_CupNameTextNodeCallback(s32 arg0, u8 *arg1) {
                 *(CupSelectColorWord *)(arg1 + 0x28) = sCupNameSavedColor1[slot];
                 *(CupSelectColorWord *)(arg1 + 0x2C) = sCupNameSavedColor2[slot];
             } else {
-                *(CupSelectColorWord *)(arg1 + 0x28) = *(CupSelectColorWord *)(arg1 + 0x2C) = sRowSlideHeader.highlightColor;
+                *(CupSelectColorWord *)(arg1 + 0x28) = *(CupSelectColorWord *)(arg1 + 0x2C) = sCupLabelSlideHeader.highlightColor;
             }
             arg1[0x2B] = arg1[0x2F] = rec[0x63];
             break;
@@ -814,7 +814,7 @@ s32 CupSelect_CupLevelTextNodeCallback(s32 arg0, u8 *arg1) {
                 *(CupSelectColorWord *)(arg1 + 0x28) = sCupLevelSavedColor1[slot];
                 *(CupSelectColorWord *)(arg1 + 0x2C) = sCupLevelSavedColor2[slot];
             } else {
-                *(CupSelectColorWord *)(arg1 + 0x28) = *(CupSelectColorWord *)(arg1 + 0x2C) = sRowSlideHeader.highlightColor;
+                *(CupSelectColorWord *)(arg1 + 0x28) = *(CupSelectColorWord *)(arg1 + 0x2C) = sCupLabelSlideHeader.highlightColor;
             }
             arg1[0x2B] = arg1[0x2F] = rec[0x63];
             break;
@@ -864,7 +864,7 @@ s32 CupSelect_CursorHandNodeCallback(s32 arg0, u8 *arg1) {
             break;
         case 1:
             *(u16 *)(arg1 + 2) &= 0xFFFD;
-            if (CupSelect_AreRowsShown() == 0) {
+            if (CupSelect_AreCupLabelsShown() == 0) {
                 break;
             }
             if (index == sCursorCup) {
@@ -896,8 +896,8 @@ s32 CupSelect_CursorHandNodeCallback(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-// A cleared-cup trophy (see CupSelectTrophyContext): shown when its bit is set, fading in with its cup's row; its
-// twinkle runs once the row has stopped.
+// A cleared-cup trophy (see CupSelectTrophyContext): shown when its bit is set, fading in with its cup's label; its
+// twinkle runs once the label has stopped.
 /* UI node callback for cleared-cup trophies ('b_cp', 'ni_0'..'ni_3', 'u_cp', 'ch_0'..'ch_3'). */
 s32 CupSelect_ClearedTrophyNodeCallback(s32 arg0, u8 *arg1) {
     s32 one;
@@ -928,7 +928,7 @@ s32 CupSelect_ClearedTrophyNodeCallback(s32 arg0, u8 *arg1) {
         case 1:
             if (*flags & (1 << bit)) {
                 *(u16 *)(arg1 + 2) |= 2;
-                slot = &sRowSlideState + index;
+                slot = &sCupLabelSlideState + index;
                 arg1[0x2F] = arg1[0x33] = slot[11];
                 *(s16 *)(arg1 + 8) = slot[3] + sub->baseX;
                 // !bug: sub->glintVisible is dereferenced without a NULL check; safe in retail because
@@ -1121,8 +1121,8 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     Color_RGB8 px = sHeaderBarColorPrimary;
     Color_RGB8 py = sHeaderBarColorSecondary;
     s32 one;
-    CupSelectRowSlideHeader *hdr = &sRowSlideHeader;
-    CupSelectRowSlideTracks *rows = &sRowSlideTracks;
+    CupSelectCupLabelSlideHeader *hdr = &sCupLabelSlideHeader;
+    CupSelectCupLabelSlideTracks *tracks = &sCupLabelSlideTracks;
 
     // Constants written through `one` so uopt does not colour 1/-1 across the stores.
     one = 1;
@@ -1150,11 +1150,11 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     hdr->highlightColor.rgba = 0xFFFF00FF; // #FFFF00, alpha 0xFF (selected cup highlight)
     sCupBgImage = 0;
     hdr->state = 0;
-    hdr->rowsStarted = -one;
+    hdr->labelsStarted = -one;
     // FAKE: the never-taken loop below is fully unrolled, and uopt does not refold its leftover
     // `fl | 0`, so `fl |= 3` stays retail's `or a0,zero,zero; ori a0,a0,3` instead of `li 3`.
     fl = 0;
-    rows->frameCounter = 0;
+    tracks->frameCounter = 0;
     for (arg0 = 0; arg0 < 4; arg0++) {
         if (arg0 == 4) {
             fl = fl | arg0;
@@ -1164,10 +1164,10 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     sUiFlags = fl;
     for (i = 0; i < 4; i++) {
         if (sCupEntries[i].glintOffsetX) {} // FAKE
-        (&sRowSlideState)[i + 3] = sCupEntries[i].slideStartX;
-        (&sRowSlideState)[i + 7] = -one;
-        (&sRowSlideState)[i + 11] = 0;
-        (&sRowSlideState)[i + 15] = 0;
+        (&sCupLabelSlideState)[i + 3] = sCupEntries[i].slideStartX;
+        (&sCupLabelSlideState)[i + 7] = -one;
+        (&sCupLabelSlideState)[i + 11] = 0;
+        (&sCupLabelSlideState)[i + 15] = 0;
     }
     CupSelect_ClearTrophyGlints();
     setup->uiLayoutScript = func_8004DC6C(0x72);
@@ -1189,13 +1189,13 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x43484C47), CupSelect_CupLogoNodeCallback, 0);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x52545247), CupSelect_RulesButtonNodeCallback, 0);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x52554C45), CupSelect_RulesButtonNodeCallback, 0);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x625F7031), CupSelect_RowBarNodeCallback, 0);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x625F7032), CupSelect_RowBarNodeCallback, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x6E5F7031), CupSelect_RowBarNodeCallback, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x6E5F7032), CupSelect_RowBarNodeCallback, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x755F7031), CupSelect_RowBarNodeCallback, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x755F7032), CupSelect_RowBarNodeCallback, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x635F7031), CupSelect_RowBarNodeCallback, (void *)6);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x625F7031), CupSelect_CupLabelBarNodeCallback, 0);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x625F7032), CupSelect_CupLabelBarNodeCallback, (void *)1);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x6E5F7031), CupSelect_CupLabelBarNodeCallback, (void *)2);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x6E5F7032), CupSelect_CupLabelBarNodeCallback, (void *)3);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x755F7031), CupSelect_CupLabelBarNodeCallback, (void *)4);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x755F7032), CupSelect_CupLabelBarNodeCallback, (void *)5);
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x635F7031), CupSelect_CupLabelBarNodeCallback, (void *)6);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x696D6765), CupSelect_CupPreviewImageNodeCallback, 0);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x695F7769), CupSelect_ImageWindowFrameNodeCallback, 0);
     func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x77695F63), CupSelect_WindowColorNodeCallback, 0);
@@ -1256,7 +1256,7 @@ void CupSelect_FlushQueuedText(void) {
 }
 
 /* Draws a tinted horizontal gradient strip from texture (77, 0), optionally mirrored horizontally when flip != 0. */
-void CupSelect_DrawRowBarStrip(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
+void CupSelect_DrawCupLabelBarStrip(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
     u8 *tex;
     f32 scale;
     s32 s;
@@ -1363,7 +1363,7 @@ s32 CupSelect_HandleCupInput(void) {
 
     result = 0;
     start_index = *index_ptr;
-    if (CupSelect_AreRowsShown() == 0) {
+    if (CupSelect_AreCupLabelsShown() == 0) {
         return 0;
     }
     if (CupSelect_AreBannersHidden() == 0) {
@@ -1508,8 +1508,8 @@ s32 CupSelect_HandleDivisionInput(void)
     return result;
 }
 
-/* Returns 1 once cup rows and info windows are both hidden and 2 settle frames have elapsed. */
-s32 CupSelect_WaitRulesExitReady(void) { s32 result = 0; s16 *counter = sCupSelectStateWords; if (CupSelect_AreRowsHidden()) result = 1; if (CupSelect_IsInfoWindowClosed()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
+/* Returns 1 once cup labels and info windows are both hidden and 2 settle frames have elapsed. */
+s32 CupSelect_WaitRulesExitReady(void) { s32 result = 0; s16 *counter = sCupSelectStateWords; if (CupSelect_AreCupLabelsHidden()) result = 1; if (CupSelect_IsInfoWindowClosed()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
 extern void func_80008624(void);
 extern void func_800225C4(s32);
@@ -1561,7 +1561,7 @@ s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1) {
             if (arg1 != 0) {
                 func_81700C0C(0);
             }
-            CupSelect_StartRowSlideIn();
+            CupSelect_StartCupLabelSlideIn();
             CupSelect_OpenInfoWindow();
         }
         break;
@@ -1571,7 +1571,7 @@ s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1) {
             if (arg1 != 0) {
                 func_81700C0C(0);
             }
-            CupSelect_StartRowSlideIn();
+            CupSelect_StartCupLabelSlideIn();
             CupSelect_OpenInfoWindow();
             sCupSelectParams[2] = 0;
         }
@@ -1589,7 +1589,7 @@ s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1) {
                     result = 3;
                     CupSelect_ConfigureBanners((u16)entry->cupId, sUnlockedDivisions[timer[2]]);
                     CupSelect_StartBannersSlideIn();
-                    CupSelect_StartRowSlideOut();
+                    CupSelect_StartCupLabelSlideOut();
                     *(u16 *)((u8 *)reset - 38) &= 0xFFFE;
                     CupSelect_CloseInfoWindow();
                 } else if (entry->useFadeExit == 0) {
@@ -1605,7 +1605,7 @@ s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1) {
             } else if ((timer[2]) == -2) {
                 result = 4;
                 *timer = 0;
-                CupSelect_StartRowSlideOut();
+                CupSelect_StartCupLabelSlideOut();
                 CupSelect_CloseInfoWindow();
             } else {
                 result = 7;
@@ -1640,7 +1640,7 @@ s32 CupSelect_StepStateMachine(s32 arg0, s32 arg1) {
                 result = 2;
                 func_81700D44(2);
                 CupSelect_StartBannersSlideOut();
-                CupSelect_StartRowSlideIn();
+                CupSelect_StartCupLabelSlideIn();
                 *(u16 *)((u8 *)reset - 38) |= 1;
                 CupSelect_OpenInfoWindow();
             }
@@ -1692,7 +1692,7 @@ s32 CupSelect_RunScreenLoop(s32 arg0, s32 arg1) {
         func_80064D28();
         CupSelect_UpdateBgWipe();
         func_8170024C();
-        CupSelect_UpdateRowSlide();
+        CupSelect_UpdateCupLabelSlide();
         CupSelect_UpdateInfoWindow();
         CupSelect_UpdateBanners();
         CupSelect_DrawFrame();

@@ -23,21 +23,21 @@ typedef struct CupSelectColorWord {
     /* 0x00 */ u32 rgba;
 } CupSelectColorWord; // size = 0x4
 
-/* Header at 0x82305EB0 controlling cup-row slide-in/out and yellow highlight color. */
-typedef struct CupSelectRowSlideHeader {
+/* Header at 0x82305EB0 controlling cup-label slide-in/out and yellow highlight color. */
+typedef struct CupSelectCupLabelSlideHeader {
     /* 0x00 */ CupSelectColorWord highlightColor; // #FFFF00FF when selected
     /* 0x04 */ s16 state;                         // 0 = hidden, 1 = slide-in, 2 = shown, 3 = slide-out
-    /* 0x06 */ s16 rowsStarted;                   // -1..4 staggered launch threshold
-} CupSelectRowSlideHeader; // size = 0x8
+    /* 0x06 */ s16 labelsStarted;                   // -1..4 staggered launch threshold
+} CupSelectCupLabelSlideHeader; // size = 0x8
 
-/* Per-row animation tracks at 0x82305EB8 for the four cup ribbons. */
-typedef struct CupSelectRowSlideTracks {
+/* Per-label animation tracks at 0x82305EB8 for the four cup ribbons. */
+typedef struct CupSelectCupLabelSlideTracks {
     /* 0x00 */ s16 frameCounter;
     /* 0x02 */ s16 xOffsets[4];
     /* 0x0A */ s16 slideTimers[4];
     /* 0x12 */ s16 alphas[4];
     /* 0x1A */ s16 fadeTimers[4];
-} CupSelectRowSlideTracks; // size = 0x22
+} CupSelectCupLabelSlideTracks; // size = 0x22
 
 /* Static metadata table entry for each of the four Stadium cups (size = 0x24). */
 typedef struct CupSelectCupEntry {
@@ -137,11 +137,11 @@ s32 CupSelect_IsBgWipeComplete(void);
 void CupSelect_StepBgWipeGrid(CupSelectBgWipe *w);
 void CupSelect_UpdateBgWipe(void);
 void CupSelect_DrawBgWipeGrid(s16 *arg0);
-void CupSelect_StartRowSlideIn(void);
-void CupSelect_StartRowSlideOut(void);
-s32 CupSelect_AreRowsHidden(void);
-s32 CupSelect_AreRowsShown(void);
-void CupSelect_UpdateRowSlide(void);
+void CupSelect_StartCupLabelSlideIn(void);
+void CupSelect_StartCupLabelSlideOut(void);
+s32 CupSelect_AreCupLabelsHidden(void);
+s32 CupSelect_AreCupLabelsShown(void);
+void CupSelect_UpdateCupLabelSlide(void);
 void CupSelect_ResetInfoWindow(void);
 void CupSelect_OpenInfoWindow(void);
 void CupSelect_CloseInfoWindow(void);
@@ -158,7 +158,7 @@ void CupSelect_CalcUnlockedDivisions(u8 *arg0);
 void CupSelect_LoadClearedCupMasks(u8 *arg0);
 void CupSelect_InitScreen(s32 arg0, s32 arg1);
 void CupSelect_FlushQueuedText(void);
-void CupSelect_DrawRowBarStrip(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip);
+void CupSelect_DrawCupLabelBarStrip(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip);
 void CupSelect_DrawNineSliceBorder(s32 x, s32 y, s32 width, s32 height);
 void CupSelect_DrawFrame(void);
 s32 CupSelect_IsEntryWipeFinished(void);
@@ -187,7 +187,7 @@ s32 CupSelect_AreBannersHidden(void);
 void CupSelect_StartBgWipe(s32 arg0);
 void CupSelect_UpdateAndDrawTrophyGlints(void);
 s32 CupSelect_CupLogoNodeCallback(s32 arg0, u8 *arg1);
-s32 CupSelect_RowBarNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_CupLabelBarNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_RulesButtonNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_CupDescTextNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_CupNameTextNodeCallback(s32 arg0, u8 *arg1);
