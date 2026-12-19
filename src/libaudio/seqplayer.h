@@ -266,41 +266,41 @@ typedef struct {
 } unk_func_8001DEB0;
 
 /* Function prototypes */
-s32 func_8001C1C0(u8 **arg0, u8 arg1);
-s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg);
-void func_8001C804(void *arg0, u16 arg1);
-void AudioChannel_StartScript(u8 *player, u8 index, u8 *script);
-void func_8001CA14(u8 *arg0);
-void AudioSequence_Disable(u8 *player);
-s32 func_8001CB5C(void *arg0);
-void AudioLayerPool_Init(void);
-u8 func_8001CC3C(u8 **arg0);
-s16 func_8001CC50(u8 **arg0);
-u32 func_8001CC88(u8 **arg0);
-void AudioLayer_UpdateScript(AudioLayerUpdatePrefix *layer);
-s32 func_8001CF5C(void *arg0);
-void func_8001DE58(u8 *arg0, u8 arg1);
-u8 AudioChannel_ResolveInstrument(u8 *channel, u8 program, u8 **out_instrument, u8 *adsr);
-void AudioChannel_SetProgram(u8 *channel, u8 program);
-void func_8001DFD0(void *arg0, u8 arg1);
-void func_8001DFF4(SequenceChannel *channel);
-void Audio_UpdateSequencesAndNotes(s32 update_index);
-void func_8001F7A0(void *arg0);
-void func_8001F7F0(void *arg0);
-void AudioSequence_AllocateChannels(s32 player_index);
-void func_8001F9B0(void *arg0);
-void func_8001FA80(void);
+s32 AudioScript_GetScriptControlFlowArgument(u8 **arg0, u8 arg1);
+s32 AudioScript_HandleScriptFlowControl(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg);
+void AudioScript_SequencePlayerSetupChannels(void *arg0, u16 arg1);
+void AudioScript_SequenceChannelEnable(u8 *player, u8 index, u8 *script);
+void AudioScript_SequencePlayerDisableAsFinished(u8 *arg0);
+void AudioScript_SequencePlayerDisable(u8 *player);
+s32 AudioList_PopBack(void *arg0);
+void AudioScript_InitLayerFreelist(void);
+u8 AudioScript_ScriptReadU8(u8 **arg0);
+s16 AudioScript_ScriptReadS16(u8 **arg0);
+u32 AudioScript_ScriptReadCompressedU16(u8 **arg0);
+void AudioScript_SeqLayerProcessScript(AudioLayerUpdatePrefix *layer);
+s32 AudioScript_SeqLayerProcessScriptStep2(void *arg0);
+void AudioScript_SetChannelPriorities(u8 *arg0, u8 arg1);
+u8 AudioScript_GetInstrument(u8 *channel, u8 program, u8 **out_instrument, u8 *adsr);
+void AudioScript_SetInstrument(u8 *channel, u8 program);
+void AudioScript_SequenceChannelSetVolume(void *arg0, u8 arg1);
+void AudioScript_SequenceChannelProcessScript(SequenceChannel *channel);
+void AudioScript_ProcessSequences(s32 update_index);
+void AudioScript_SkipForwardSequence(void *arg0);
+void AudioScript_ResetSequencePlayer(void *arg0);
+void AudioScript_InitSequencePlayerChannels(s32 player_index);
+void AudioScript_InitSequencePlayer(void *arg0);
+void AudioScript_InitSequencePlayers(void);
 
 
-void func_8001C404(s32 arg0);
-void AudioLayer_Disable(AudioLayerDisablePrefix *layer);
-void func_8001C744(void *arg0, s32 arg1);
-void func_8001C794(s32 arg0);
-void func_8001C8FC(void *arg0, s32 arg1);
-void func_8001CB1C(void *arg0, void *arg1);
-s32 func_8001CE70(SequenceLayer *layer, s32 sameSound);
-s32 func_8001D340(L340Layer *layer, s32 cmd);
-s32 func_8001DA54(SequenceLayer *layer, s32 cmd);
-void func_8001ED64(SequencePlayer *seq_player);
+void AudioScript_InitSequenceChannel(s32 arg0);
+void AudioScript_SeqLayerDisable(AudioLayerDisablePrefix *layer);
+void AudioScript_SeqLayerFree(void *arg0, s32 arg1);
+void AudioScript_SequenceChannelDisable(s32 arg0);
+void AudioScript_SequencePlayerDisableChannels(void *arg0, s32 arg1);
+void AudioList_PushBack(void *arg0, void *arg1);
+s32 AudioScript_SeqLayerProcessScriptStep5(SequenceLayer *layer, s32 sameSound);
+s32 AudioScript_SeqLayerProcessScriptStep4(L340Layer *layer, s32 cmd);
+s32 AudioScript_SeqLayerProcessScriptStep3(SequenceLayer *layer, s32 cmd);
+void AudioScript_SequencePlayerProcessSequence(SequencePlayer *seq_player);
 
 #endif // _LIBAUDIO_SEQPLAYER_H_

@@ -317,37 +317,37 @@ typedef struct unk_func_8001A308_font {
 
 
 /* Function prototypes */
-void AudioNote_UpdateSynthesisParameters(u8 *note, void *arg1);
-void func_80019CC0(void *arg0);
-void func_80019D80(u8 *arg0);
-void func_80019DE4(void);
-void * func_8001A2CC(void *arg0, s32 arg1);
-s32 func_8001A308(s32 arg0, s32 arg1);
-s32 func_8001A3DC(s32 arg0, s32 arg1);
-s32 * func_8001A4C0(s32 arg0, s32 arg1);
-s32 ResourceCatalog_SetEntry(s32 kind, s32 catalog_id, s32 index, void *value);
-void AudioLayer_DecayRelease(void *request, s32 reason);
-void func_8001A994(void *arg0);
-void func_8001A9B4(void *arg0);
-void func_8001A9D4(u32 *arg0);
-void func_8001A9E4(void *arg0);
-void ResourcePool_InitLists(void);
-void AudioNotePool_Clear(void *arg0);
-void ResourcePool_AcquireEntries(u8 *pool, u32 count);
-void func_8001AD74(s32 *arg0, s32 *arg1);
-void func_8001ADB4(void *arg0);
-void * func_8001ADE0(ListNode1A360 *arg0, s32 arg1);
-void func_8001AE60(u8 *note, u8 *layer);
+void AudioPlayback_InitSampleState(u8 *note, void *arg1);
+void AudioPlayback_NoteInit(void *arg0);
+void AudioPlayback_NoteDisable(u8 *arg0);
+void AudioPlayback_ProcessNotes(void);
+void * AudioPlayback_GetInstrumentTunedSample(void *arg0, s32 arg1);
+s32 AudioPlayback_GetInstrumentInner(s32 arg0, s32 arg1);
+s32 AudioPlayback_GetDrum(s32 arg0, s32 arg1);
+s32 * AudioPlayback_GetSoundEffect(s32 arg0, s32 arg1);
+s32 AudioPlayback_SetFontInstrument(s32 kind, s32 catalog_id, s32 index, void *value);
+void AudioPlayback_SeqLayerDecayRelease(void *request, s32 reason);
+void AudioPlayback_SeqLayerNoteDecay(void *arg0);
+void AudioPlayback_SeqLayerNoteRelease(void *arg0);
+void AudioList_InitNoteList(u32 *arg0);
+void AudioList_InitNoteLists(void *arg0);
+void AudioList_InitNoteFreeList(void);
+void AudioList_ClearNotePool(void *arg0);
+void AudioList_FillNotePool(u8 *pool, u32 count);
+void AudioList_PushFront(s32 *arg0, s32 *arg1);
+void AudioList_Remove(void *arg0);
+void * AudioList_FindNodeWithPrioLessThan(ListNode1A360 *arg0, s32 arg1);
+void AudioPlayback_NoteInitForLayer(u8 *note, u8 *layer);
 void func_8001AFAC(void *arg0, s32 arg1);
-void AudioVoice_SetPendingRequest(void *voice, void *request);
-s32 func_8001B00C(s32 *arg0, s32 arg1);
-void * func_8001B058(void *arg0, void *arg1);
-void * func_8001B0B0(void *arg0, void *arg1);
+void AudioPlayback_NoteReleaseAndTakeOwnership(void *voice, void *request);
+s32 AudioPlayback_AllocNoteFromDisabled(s32 *arg0, s32 arg1);
+void * AudioPlayback_AllocNoteFromDecaying(void *arg0, void *arg1);
+void * AudioPlayback_AllocNoteFromActive(void *arg0, void *arg1);
 void * func_8001B1A8(void *arg0, void *arg1);
-void * AudioVoice_AcquireForRequest(u8 *request);
-void AudioVoicePool_Init(void);
+void * AudioPlayback_AllocNote(u8 *request);
+void AudioPlayback_NoteInitAll(void);
 
 
-void AudioNote_SetResamplingRate(u8 *note, f32 rate);
+void AudioPlayback_NoteSetResamplingRate(u8 *note, f32 rate);
 
 #endif // _LIBAUDIO_PLAYBACK_H_

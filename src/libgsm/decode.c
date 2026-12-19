@@ -1,154 +1,180 @@
 #include "global.h"
 #include "libgsm/decode.h"
-extern void _bzero(void *, s32);
 
+extern void _bzero(void*, s32);
 
-extern void func_80021834(void *, s32, s32);
-void Anim_UpdateDoubleBufferedTransform(AnimState *arg0, AnimBlock *arg1, s32 arg2, s32 arg3) {
-    AnimBlock *dst = &arg0->blocks[arg0->index];
-    dst->unk0 = (s16)(((((arg1->unk0 - 0x20) << 10) * 0x3333 + 0x4000) >> 15) * 2);
-    dst->unk2 = (s16)(((((arg1->unk2 - 0x20) << 10) * 0x3333 + 0x4000) >> 15) * 2);
-    dst->unk4 = (s16)(((((arg1->unk4 - 0x10) << 10) * 0x3333 - 0x0332F000) >> 15) * 2);
-    dst->unk6 = (s16)(((((arg1->unk6 - 0x10) << 10) * 0x3333 + 0x04003C00) >> 15) * 2);
-    dst->unk8 = (s16)(((((arg1->unk8 - 8) << 10) * 0x4B17 - 0x0036E4E4) >> 15) * 2);
-    dst->unkA = (s16)(((((arg1->unkA - 8) << 10) * 0x4444 + 0x03BBF800) >> 15) * 2);
-    dst->unkC = (s16)(((((arg1->unkC - 4) << 10) * 0x7ADE + 0x0147936C) >> 15) * 2);
-    dst->unkE = (s16)(((((arg1->unkE - 4) << 10) * 0x740C + 0x040D6B40) >> 15) * 2);
-    func_80021834(arg0, arg2, arg3);
-    arg0->index ^= 1;
+/* Decodes eight quantized Log-Area-Ratio (LARc) values into the active LARpp slot,
+ * runs the GSM 06.10 short-term synthesis filter, and toggles frame parity.
+ * Matches pokestadium Decoding_of_the_coded_Log_Area_Ratios (src/gsm_decoder.c). */
+void Decoding_of_the_coded_Log_Area_Ratios(GsmState* state, GsmLarBlock* lar_c, s32 drp, s32 signal) {
+    GsmLarBlock* dst = &state->lar_pp[state->frame_index];
+
+    dst->lar0 = (s16)(((((lar_c->lar0 - 0x20) << 10) * 0x3333 + 0x4000) >> 15) * 2);
+    dst->lar1 = (s16)(((((lar_c->lar1 - 0x20) << 10) * 0x3333 + 0x4000) >> 15) * 2);
+    dst->lar2 = (s16)(((((lar_c->lar2 - 0x10) << 10) * 0x3333 - 0x0332F000) >> 15) * 2);
+    dst->lar3 = (s16)(((((lar_c->lar3 - 0x10) << 10) * 0x3333 + 0x04003C00) >> 15) * 2);
+    dst->lar4 = (s16)(((((lar_c->lar4 - 8) << 10) * 0x4B17 - 0x0036E4E4) >> 15) * 2);
+    dst->lar5 = (s16)(((((lar_c->lar5 - 8) << 10) * 0x4444 + 0x03BBF800) >> 15) * 2);
+    dst->lar6 = (s16)(((((lar_c->lar6 - 4) << 10) * 0x7ADE + 0x0147936C) >> 15) * 2);
+    dst->lar7 = (s16)(((((lar_c->lar7 - 4) << 10) * 0x740C + 0x040D6B40) >> 15) * 2);
+    Gsm_Short_Term_Synthesis_Filter(state, drp, signal);
+    state->frame_index ^= 1;
 }
 
-void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, AnimBlock* arg1, s16* arg2, s16* arg3, s16* arg4, s16* arg5, S1_AnimBlock19* arg6, s32 arg7) {
+/* Synthesizes one 160-sample GSM 06.10 frame by running RPE decoding and long-term
+ * synthesis across four 40-sample subframes, followed by short-term LAR synthesis.
+ * Matches pokestadium Gsm_Decoder (src/gsm_decoder.c). */
+void Gsm_Decoder(GsmState* state, GsmLarBlock* lar_c, s16* n_cr, s16* b_cr, s16* m_cr, s16* x_max_cr, GsmXmc* x_mc_r,
+                 s32 signal) {
     s32 i;
-    s16 sp44[40];
+    s16 erp[40];
 
     for (i = 0; i < 4; i++) {
-        func_800214C0(*arg5, *arg4, arg6, sp44);
-        func_800215B4(arg0, *arg2, *arg3, sp44);
-        arg5++;
-        arg3++;
-        arg2++;
-        arg4++;
-        arg6++;
+        Gsm_RPE_Decoding(*x_max_cr, *m_cr, x_mc_r, erp);
+        Gsm_Long_term_synthesis_filtering(state, *n_cr, *b_cr, erp);
+        x_max_cr++;
+        b_cr++;
+        n_cr++;
+        m_cr++;
+        x_mc_r++;
     }
 
-
 #ifdef CC_CHECK
-    Anim_UpdateDoubleBufferedTransform((AnimState *)arg0, (AnimBlock *)arg1, (s32)arg0, arg7);
+    Decoding_of_the_coded_Log_Area_Ratios((GsmState*)state, (GsmLarBlock*)lar_c, (s32)state, signal);
 #else
-    Anim_UpdateDoubleBufferedTransform(arg0, arg1, arg0, arg7);
+    Decoding_of_the_coded_Log_Area_Ratios(state, lar_c, state, signal);
 #endif
 }
 
-s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, s32 arg2) {
-    AnimBlock header;
-    s16 spC8[4];
-    s16 spC0[4];
-    s16 spB8[4];
-    s16 spB0[4];
-    S1_AnimBlock19 sp48[4];
+/* Unpacks a standard 33-byte GSM 06.10 frame into LAR and subframe parameters and
+ * decodes 160 PCM samples. Unused in retail; matches pokestadium Gsm_Decode (src/gsm_decoder.c). */
+s32 Gsm_Decode(GsmState* state, GsmFrameChunk* src, s32 signal) {
+    GsmLarBlock lar_c;
+    s16 n_cr[4];
+    s16 m_cr[4];
+    s16 b_cr[4];
+    s16 x_max_cr[4];
+    GsmXmc x_mc_r[4];
     s32 i;
 
-    header.unk0 = ((arg1[0].unk0 & 0xF) << 2) | ((arg1[0].unk1 >> 6) & 3);
-    header.unk2 = arg1[0].unk1 & 0x3F;
-    header.unk4 = (arg1[0].unk2 >> 3) & 0x1F;
-    header.unk6 = ((arg1[0].unk2 & 7) << 2) | ((arg1[0].unk3 >> 6) & 3);
-    header.unk8 = (arg1[0].unk3 >> 2) & 0xF;
-    header.unkA = ((arg1[0].unk3 & 3) << 2) | ((arg1[0].unk4 >> 6) & 3);
-    header.unkC = (arg1[0].unk4 >> 3) & 7;
-    header.unkE = arg1[0].unk4 & 7;
+    lar_c.lar0 = ((src[0].b0 & 0xF) << 2) | ((src[0].b1 >> 6) & 3);
+    lar_c.lar1 = src[0].b1 & 0x3F;
+    lar_c.lar2 = (src[0].b2 >> 3) & 0x1F;
+    lar_c.lar3 = ((src[0].b2 & 7) << 2) | ((src[0].b3 >> 6) & 3);
+    lar_c.lar4 = (src[0].b3 >> 2) & 0xF;
+    lar_c.lar5 = ((src[0].b3 & 3) << 2) | ((src[0].b4 >> 6) & 3);
+    lar_c.lar6 = (src[0].b4 >> 3) & 7;
+    lar_c.lar7 = src[0].b4 & 7;
     for (i = 0; i < 4; i++) {
-        spC8[i] = (arg1[i].unk5 >> 1) & 0x7F;
-        spB8[i] = ((arg1[i].unk5 & 1) << 1) | ((arg1[i].unk6 >> 7) & 1);
-        spC0[i] = (arg1[i].unk6 >> 5) & 3;
-        spB0[i] = ((arg1[i].unk6 & 0x1F) << 1) | ((arg1[i + 1].unk0 >> 7) & 1);
-        sp48[i].xRotA = (arg1[i + 1].unk0 >> 4) & 7;
-        sp48[i].xRotB = (arg1[i + 1].unk0 >> 1) & 7;
-        sp48[i].flag0 = ((arg1[i + 1].unk0 & 1) << 2) | ((arg1[i + 1].unk1 >> 6) & 3);
-        sp48[i].yRotA = (arg1[i + 1].unk1 >> 3) & 7;
-        sp48[i].yRotB = arg1[i + 1].unk1 & 7;
-        sp48[i].flag1 = (arg1[i + 1].unk2 >> 5) & 7;
-        sp48[i].zRotA = (arg1[i + 1].unk2 >> 2) & 7;
-        sp48[i].zRotB = ((arg1[i + 1].unk2 & 3) << 1) | ((arg1[i + 1].unk3 >> 7) & 1);
-        sp48[i].flag2 = (arg1[i + 1].unk3 >> 4) & 7;
-        sp48[i].unkA = (arg1[i + 1].unk3 >> 1) & 7;
-        sp48[i].unkB = ((arg1[i + 1].unk3 & 1) << 2) | ((arg1[i + 1].unk4 >> 6) & 3);
-        sp48[i].unkC = (arg1[i + 1].unk4 >> 3) & 7;
-        sp48[i].unkD = arg1[i + 1].unk4 & 7;
+        n_cr[i] = (src[i].b5 >> 1) & 0x7F;
+        b_cr[i] = ((src[i].b5 & 1) << 1) | ((src[i].b6 >> 7) & 1);
+        m_cr[i] = (src[i].b6 >> 5) & 3;
+        x_max_cr[i] = ((src[i].b6 & 0x1F) << 1) | ((src[i + 1].b0 >> 7) & 1);
+        x_mc_r[i].xmc0 = (src[i + 1].b0 >> 4) & 7;
+        x_mc_r[i].xmc1 = (src[i + 1].b0 >> 1) & 7;
+        x_mc_r[i].xmc2 = ((src[i + 1].b0 & 1) << 2) | ((src[i + 1].b1 >> 6) & 3);
+        x_mc_r[i].xmc3 = (src[i + 1].b1 >> 3) & 7;
+        x_mc_r[i].xmc4 = src[i + 1].b1 & 7;
+        x_mc_r[i].xmc5 = (src[i + 1].b2 >> 5) & 7;
+        x_mc_r[i].xmc6 = (src[i + 1].b2 >> 2) & 7;
+        x_mc_r[i].xmc7 = ((src[i + 1].b2 & 3) << 1) | ((src[i + 1].b3 >> 7) & 1);
+        x_mc_r[i].xmc8 = (src[i + 1].b3 >> 4) & 7;
+        x_mc_r[i].xmc9 = (src[i + 1].b3 >> 1) & 7;
+        x_mc_r[i].xmc10 = ((src[i + 1].b3 & 1) << 2) | ((src[i + 1].b4 >> 6) & 3);
+        x_mc_r[i].xmc11 = (src[i + 1].b4 >> 3) & 7;
+        x_mc_r[i].xmc12 = src[i + 1].b4 & 7;
     }
-    Anim_BuildTransformCurves(arg0, &header, spC8, spB8, spC0, spB0, sp48, arg2);
+    Gsm_Decoder(state, &lar_c, n_cr, b_cr, m_cr, x_max_cr, x_mc_r, signal);
     return 0;
 }
 
-#define GSM_STREAM_WORD(state, pos) (((u32 *)(state)->unk_1598)[((pos) >> 5) & 0x3FF])
-#define READ_BITS(dst, n) if (bitsLeft > (n)) { (dst) = window & ((1 << (n)) - 1); window >>= (n); bitsLeft -= (n); } else { (dst) = window & ((1 << bitsLeft) - 1); pos += 32; window = GSM_STREAM_WORD(state, pos); if (bitsLeft != (n)) { (dst) |= (window & ((1 << ((n) - bitsLeft)) - 1)) << bitsLeft; } window >>= (n) - bitsLeft; bitsLeft += 32 - (n); }
-s32 func_800205C0(GS_DecodeState* state, void* arg1) {
-    s16 LARc[8];
-    s16 Nc[4];
-    s16 Mc[4];
-    s16 bc[4];
-    s16 xmaxc[4];
-    S1_AnimBlock19 xM[4];
-    s32 unused; // required for the stack layout to match
-    s32 bitsLeft;
+#define GSM_STREAM_WORD(state, pos) (((u32*)(state)->bitstream_ring)[((pos) >> 5) & 0x3FF])
+#define READ_BITS(dst, n)                                                    \
+    if (bits_left > (n)) {                                                   \
+        (dst) = window & ((1 << (n)) - 1);                                   \
+        window >>= (n);                                                      \
+        bits_left -= (n);                                                    \
+    } else {                                                                 \
+        (dst) = window & ((1 << bits_left) - 1);                             \
+        pos += 32;                                                           \
+        window = GSM_STREAM_WORD(state, pos);                                \
+        if (bits_left != (n)) {                                              \
+            (dst) |= (window & ((1 << ((n) - bits_left)) - 1)) << bits_left; \
+        }                                                                    \
+        window >>= (n) - bits_left;                                          \
+        bits_left += 32 - (n);                                               \
+    }
+
+/* Decodes one 160-sample frame (either a silence run or a packed GSM 06.10 speech frame)
+ * from the streaming channel's circular bitstream buffer. Called by AudioStream_RefillAndDecode.
+ * Matches pokestadium Gsm_Decode_Stream (src/gsm_decoder.c). //@src/208A0.c */
+s32 Gsm_Decode_Stream(GsmStreamState* state, void* signal) {
+    s16 lar_c[8];
+    s16 n_cr[4];
+    s16 m_cr[4];
+    s16 b_cr[4];
+    s16 x_max_cr[4];
+    GsmXmc x_mc_r[4];
+    s32 unused; // FAKE: required for the stack layout to match.
+    s32 bits_left;
     s32 i;
     s32 pos;
     u32 window;
-    s32 bitOffset;
+    s32 bit_offset;
 
-    pos = state->unk_25BC;
-    bitOffset = pos & 0x1F;
-    window = GSM_STREAM_WORD(state, pos) >> bitOffset;
-    bitsLeft = 32 - bitOffset;
+    pos = state->bit_pos;
+    bit_offset = pos & 0x1F;
+    window = GSM_STREAM_WORD(state, pos) >> bit_offset;
+    bits_left = 32 - bit_offset;
 
-    if ((state->unk_0000.unk_18A == 0) && (state->unk_0000.unk_18C == 0)) {
+    if ((state->inner.speech_frames_remaining == 0) && (state->inner.silence_frames_remaining == 0)) {
         READ_BITS(i, 1);
         if (i != 0) {
-            READ_BITS(state->unk_0000.unk_18C, 4);
-            state->unk_0000.unk_18C++;
+            READ_BITS(state->inner.silence_frames_remaining, 4);
+            state->inner.silence_frames_remaining++;
         } else {
-            READ_BITS(state->unk_0000.unk_18A, 7);
-            state->unk_0000.unk_18A++;
+            READ_BITS(state->inner.speech_frames_remaining, 7);
+            state->inner.speech_frames_remaining++;
         }
     }
 
-    if (state->unk_0000.unk_18C != 0) {
-        _bzero(arg1, 160 * sizeof(s16));
-        state->unk_0000.unk_18C--;
+    if (state->inner.silence_frames_remaining != 0) {
+        _bzero(signal, 160 * sizeof(s16));
+        state->inner.silence_frames_remaining--;
     } else {
-        READ_BITS(LARc[0], 6);
-        READ_BITS(LARc[1], 6);
-        READ_BITS(LARc[2], 5);
-        READ_BITS(LARc[3], 5);
-        READ_BITS(LARc[4], 4);
-        READ_BITS(LARc[5], 4);
-        READ_BITS(LARc[6], 3);
-        READ_BITS(LARc[7], 3);
+        READ_BITS(lar_c[0], 6);
+        READ_BITS(lar_c[1], 6);
+        READ_BITS(lar_c[2], 5);
+        READ_BITS(lar_c[3], 5);
+        READ_BITS(lar_c[4], 4);
+        READ_BITS(lar_c[5], 4);
+        READ_BITS(lar_c[6], 3);
+        READ_BITS(lar_c[7], 3);
 
         for (i = 0; i < 4; i++) {
-            READ_BITS(Nc[i], 7);
-            READ_BITS(bc[i], 2);
-            READ_BITS(Mc[i], 2);
-            READ_BITS(xmaxc[i], 6);
-            READ_BITS(xM[i].xRotA, 3);
-            READ_BITS(xM[i].xRotB, 3);
-            READ_BITS(xM[i].flag0, 3);
-            READ_BITS(xM[i].yRotA, 3);
-            READ_BITS(xM[i].yRotB, 3);
-            READ_BITS(xM[i].flag1, 3);
-            READ_BITS(xM[i].zRotA, 3);
-            READ_BITS(xM[i].zRotB, 3);
-            READ_BITS(xM[i].flag2, 3);
-            READ_BITS(xM[i].unkA, 3);
-            READ_BITS(xM[i].unkB, 3);
-            READ_BITS(xM[i].unkC, 3);
-            READ_BITS(xM[i].unkD, 3);
+            READ_BITS(n_cr[i], 7);
+            READ_BITS(b_cr[i], 2);
+            READ_BITS(m_cr[i], 2);
+            READ_BITS(x_max_cr[i], 6);
+            READ_BITS(x_mc_r[i].xmc0, 3);
+            READ_BITS(x_mc_r[i].xmc1, 3);
+            READ_BITS(x_mc_r[i].xmc2, 3);
+            READ_BITS(x_mc_r[i].xmc3, 3);
+            READ_BITS(x_mc_r[i].xmc4, 3);
+            READ_BITS(x_mc_r[i].xmc5, 3);
+            READ_BITS(x_mc_r[i].xmc6, 3);
+            READ_BITS(x_mc_r[i].xmc7, 3);
+            READ_BITS(x_mc_r[i].xmc8, 3);
+            READ_BITS(x_mc_r[i].xmc9, 3);
+            READ_BITS(x_mc_r[i].xmc10, 3);
+            READ_BITS(x_mc_r[i].xmc11, 3);
+            READ_BITS(x_mc_r[i].xmc12, 3);
         }
 
-        state->unk_0000.unk_18A--;
-        Anim_BuildTransformCurves(state, LARc, Nc, bc, Mc, xmaxc, xM, (s32)arg1);
+        state->inner.speech_frames_remaining--;
+        Gsm_Decoder(state, lar_c, n_cr, b_cr, m_cr, x_max_cr, x_mc_r, (s32)signal);
     }
 
-    state->unk_25BC = (pos & ~0x1F) - bitsLeft + 32;
+    state->bit_pos = (pos & ~0x1F) - bits_left + 32;
     return 0;
 }

@@ -46,8 +46,14 @@ func_818057D0 = WidgetResources_DrawRecords;
 func_81803C9C = WidgetSelection_ResetToDefault;
 func_81805428 = WidgetSelection_ResetFlaggedVariant;
 func_8180567C = WidgetResources_DrawSelection;
-/* func_800195C0 reads and writes this same byte in the original assembly. */
+/* Audio_AiSetNextBuffer reads and writes this byte (src/libaudio/os.c). */
 Audio_AiHdwrBugFlag = D_8008FAA0;
+/* Unused 64DD disk zone tables in src/libaudio/os.c (matches libleo leo_tbl.c and MM aisetnextbuf.c). */
+sAudioDiskZoneBlockSizes = D_8008FAA4;
+sAudioDiskZoneSizeIndexTable = D_8008FAB8;
+sAudioDiskZoneLbaTable = D_8008FB28;
+sAudioDiskZoneLbaStarts = D_8008FC18;
+sAudioDiskZoneSizeIndices = D_8008FC1C;
 /* Preserve address-keyed rectangle calls alongside the verified narrow API. */
 func_80044270 = GfxRect_DrawTextured;
 /* JPEG byte-stuffing state occupies the second byte of the existing flag slot. */
@@ -741,8 +747,8 @@ func_84153B10 = BattlePlan_HasUnfavorableStages;
    references against origin's still-asm definitions. */
 func_800052C4 = Sched_HandleRspEvent;
 func_8000A080 = profiler_log_worker_time;
-func_800162D0 = GbApu_InitSlowCopySlot;
-func_8001644C = GbApu_ResetSlotFlags;
+func_800162D0 = AudioLoad_DmaSlowCopy;
+func_8001644C = AudioLoad_InitAsyncLoads;
 func_8004A858 = Ui_DrawGradientQuad;
 func_800630F0 = Type_IdToChartIndex;
 func_800631B4 = Type_ChartIndexToId;
@@ -947,62 +953,62 @@ func_81005524 = Particle31_DisplayListCallback;
 
 func_81004818 = Particle31_DrawAndUpdateSpeciesEffect;
 
-func_80016890 = BackgroundCopy_ServiceRequest;
+func_80016890 = AudioLoad_ProcessAsyncLoad;
 
-func_8001A5B4 = ResourceCatalog_SetEntry;
+func_8001A5B4 = AudioPlayback_SetFontInstrument;
 
-func_8001AFE0 = AudioVoice_SetPendingRequest;
+func_8001AFE0 = AudioPlayback_NoteReleaseAndTakeOwnership;
 
-func_8001AA34 = ResourcePool_InitLists;
+func_8001AA34 = AudioList_InitNoteFreeList;
 
-func_8001AC38 = ResourcePool_AcquireEntries;
+func_8001AC38 = AudioList_FillNotePool;
 
-func_8001B59C = AudioVoicePool_Init;
+func_8001B59C = AudioPlayback_NoteInitAll;
 
-func_8001B218 = AudioVoice_AcquireForRequest;
+func_8001B218 = AudioPlayback_AllocNote;
 
-func_8001AAD8 = AudioNotePool_Clear;
+func_8001AAD8 = AudioList_ClearNotePool;
 
-func_80019C08 = AudioNote_SetResamplingRate;
+func_80019C08 = AudioPlayback_NoteSetResamplingRate;
 
-func_8001B8D0 = AudioSequence_Update;
+func_8001B8D0 = AudioScript_SequencePlayerProcessSound;
 
-func_8001BD00 = AudioVibrato_Init;
+func_8001BD00 = AudioEffects_InitVibrato;
 
-func_8001B6D0 = AudioChannel_Update;
+func_8001B6D0 = AudioScript_SequenceChannelProcessSound;
 
-func_8001BABC = AudioVibrato_Update;
+func_8001BABC = AudioEffects_UpdateVibrato;
 
-func_8001BE44 = AudioAdsr_Update;
+func_8001BE44 = AudioEffects_UpdateAdsr;
 
-func_8001A6F8 = AudioLayer_DecayRelease;
+func_8001A6F8 = AudioPlayback_SeqLayerDecayRelease;
 
-func_80019760 = AudioNote_UpdateSynthesisParameters;
+func_80019760 = AudioPlayback_InitSampleState;
 
-func_8001C97C = AudioChannel_StartScript;
+func_8001C97C = AudioScript_SequenceChannelEnable;
 
-func_8001DEB0 = AudioChannel_ResolveInstrument;
+func_8001DEB0 = AudioScript_GetInstrument;
 
-func_8001DF24 = AudioChannel_SetProgram;
+func_8001DF24 = AudioScript_SetInstrument;
 
-func_8001F6D4 = Audio_UpdateSequencesAndNotes;
+func_8001F6D4 = AudioScript_ProcessSequences;
 
 D_827032B0 = fragments_22_fragment22_14B090;
 D_827032B4 = fragments_22_fragment22_14B090 + 4;
 
-func_8001C6C8 = AudioLayer_Disable;
+func_8001C6C8 = AudioScript_SeqLayerDisable;
 
-func_8001CB9C = AudioLayerPool_Init;
+func_8001CB9C = AudioScript_InitLayerFreelist;
 
-func_8001CA3C = AudioSequence_Disable;
+func_8001CA3C = AudioScript_SequencePlayerDisable;
 
-func_8001CCC8 = AudioLayer_UpdateScript;
+func_8001CCC8 = AudioScript_SeqLayerProcessScript;
 
-func_8001CDE4 = AudioLayer_PrepareNote;
+func_8001CDE4 = AudioScript_SeqLayerProcessScriptStep1;
 
-func_8001C570 = AudioChannel_AllocateLayer;
+func_8001C570 = AudioScript_SeqChannelSetLayer;
 
-func_8001F8C0 = AudioSequence_AllocateChannels;
+func_8001F8C0 = AudioScript_InitSequencePlayerChannels;
 
 func_86300FE4 = Fragment51_CloneScaledActor;
 

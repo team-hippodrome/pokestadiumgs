@@ -175,7 +175,7 @@ void func_80024480(s32 channel, s32 kind) {
 }
 
 s32 func_80024864(void) {
-    if (func_80019230(4, 0, 0) != 0) {
+    if (AudioThread_GetSamplePosUntilEnd(4, 0, 0) != 0) {
         return 1;
     }
     return 0;
