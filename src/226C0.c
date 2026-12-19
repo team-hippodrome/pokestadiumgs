@@ -9,36 +9,36 @@
 #include "23DA0.h"
 
 
-extern void func_80015AB8(void);
-extern void func_80018704(s32, f32);
+extern void AudioLoad_Init(void);
+extern void AudioThread_QueueCmdF32(s32, f32);
 void func_80021AC0(s32 arg0, s32 arg1) {
     if (arg0 || arg1) {
         /* intentionally empty */
     }
-    func_80015AB8();
-    func_80018704(0x41010000, 0.63f);
-    func_80018704(0x41000000, 0.81f);
+    AudioLoad_Init();
+    AudioThread_QueueCmdF32(0x41010000, 0.63f);
+    AudioThread_QueueCmdF32(0x41000000, 0.81f);
 }
 
 extern void func_80021AC0(s32, s32);
-extern void func_80018728(s32, s32);
+extern void AudioThread_QueueCmdS32(s32, s32);
 
 void Audio_InitializeTaskState(void) {
     func_80021AC0(0, 0);
     func_80028140();
     func_80035020(2);
     func_800248A0();
-    func_80018728(0xE40000FF, Audio_RenderNextBuffer);
+    AudioThread_QueueCmdS32(0xE40000FF, Audio_RenderNextBuffer);
 }
 
 void func_80021B50(void) {
-    func_80018728(0x82010000, 0);
+    AudioThread_QueueCmdS32(0x82010000, 0);
 }
 
 s32 Audio_BuildSchedulerTask(void) {
     s32 *address;
     address = &D_80090090;
-    *address = func_80017AC0();
+    *address = AudioThread_Update();
     func_80034FE0();
     if (*address == 0) {
         return 0;
@@ -46,7 +46,7 @@ s32 Audio_BuildSchedulerTask(void) {
     return *address;
 }
 
-extern s32 func_800187AC(void);
+extern s32 AudioThread_ScheduleProcessCmds(void);
 extern void Audio_UpdateCommandQueue(void);
 extern u8 D_80090220;
 extern u8 D_80090A54;
@@ -57,10 +57,10 @@ void func_80021BBC(void) {
     s32 first;
     s32 second_value;
     if (D_80090094 != 0) {
-        func_80018728(0x82010000, 0);
+        AudioThread_QueueCmdS32(0x82010000, 0);
         D_80090B80 = 1;
-        func_80018728(0x82020600, 0);
-        func_80018704(0x41020000, 0.648f);
+        AudioThread_QueueCmdS32(0x82020600, 0);
+        AudioThread_QueueCmdF32(0x41020000, 0.648f);
         D_80090094 = 0;
     }
     switch ((u32)D_80094570) {
@@ -84,12 +84,12 @@ value_selected:
     if (desired != D_80090098) {
         first = D_80090220;
         if (first >= 3 || first == 0) {
-            func_80018728(0x47010000, desired);
+            AudioThread_QueueCmdS32(0x47010000, desired);
         } else {
             D_8009009C = 1;
         }
         if (D_80090A54 >= 3 || D_80090A54 == 0) {
-            func_80018728(0x47030000, desired);
+            AudioThread_QueueCmdS32(0x47030000, desired);
         } else {
             D_800900A0 = 1;
         }
@@ -99,14 +99,14 @@ value_selected:
     if (D_8009009C != 0) {
         first = D_80090220;
         if (first >= 3 || first == 0) {
-            func_80018728(0x47010000, D_80090098);
+            AudioThread_QueueCmdS32(0x47010000, D_80090098);
             D_8009009C = 0;
         }
     }
     second_value = D_80090A54;
     if (D_800900A0 != 0) {
         if (second_value >= 3 || D_80090A54 == 0) {
-            func_80018728(0x47030000, D_80090098);
+            AudioThread_QueueCmdS32(0x47030000, D_80090098);
             second_value = D_80090A54;
             D_800900A0 = 0;
         }
@@ -122,5 +122,5 @@ value_selected:
     Audio_UpdateDeferredSounds();
     Audio_UpdateCommandQueue();
     func_800239C8();
-    func_800187AC();
+    AudioThread_ScheduleProcessCmds();
 }

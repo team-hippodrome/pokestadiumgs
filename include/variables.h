@@ -215,12 +215,12 @@ extern u32 D_8008FA50;
 extern u32 D_8008FA54;
 extern u32 D_8008FA58;
 extern u8 D_8008FAA0;
-extern s16 D_8008FAA4[];
-extern u8 D_8008FAB8;
-extern u8 D_8008FB28;
+extern s16 sAudioDiskZoneBlockSizes[]; /* D_8008FAA4: 64DD bytes/LBA per density zone (LEOBYTE_TBL2) */
+extern u8 sAudioDiskZoneSizeIndexTable; /* D_8008FAB8: 64DD s8[7][16] vzone -> density index */
+extern u8 sAudioDiskZoneLbaTable; /* D_8008FB28: 64DD s16[7][17] user-area vzone LBA boundaries */
 extern u8 D_8008FB90[];
-extern void* D_8008FC18;
-extern void* D_8008FC1C;
+extern void* sAudioDiskZoneLbaStarts; /* D_8008FC18: active disk type row in sAudioDiskZoneLbaTable */
+extern void* sAudioDiskZoneSizeIndices; /* D_8008FC1C: active disk type row in sAudioDiskZoneSizeIndexTable */
 extern u8 D_8008FC20[];
 extern u8 D_8008FC90[];
 extern s32 D_80090090;
@@ -475,7 +475,7 @@ extern u8 D_800D2D80[];
 extern s16* D_8011BEA0;
 extern u8 D_8011C990[];
 /* Audio note pool (PoolNode in //@src/libaudio/playback.c), passed decayed to func_8001Bxxx and by
-   address to func_8001CB1C in //@src/libaudio/heap.c. */
+   address to AudioList_PushBack in //@src/libaudio/heap.c. */
 extern u8 D_80121F04[];
 /* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/libaudio/load.c and cast
    to ResourceCatalog * in //@src/libaudio/playback.c. */

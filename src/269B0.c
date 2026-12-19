@@ -44,7 +44,7 @@ void func_80025DB0(void)
 
 void func_80025E7C(void) {
     func_80025DB0();
-    func_80018728(0xE2000700U, &D_800D1910);
+    AudioThread_QueueCmdS32(0xE2000700U, &D_800D1910);
 }
 
 s32 Audio_RenderNextBuffer(s32 arg0, s32 samples, s32 initialize, s32 arg3) {
@@ -71,17 +71,17 @@ void Audio_InitializeBufferMemory(void *buffer) {
     D_800D1990[1] = (s16 *)((u8 *)D_800D1990[0] + 0x2000);
     D_800D1990[2] = (s16 *)((u8 *)D_800D1990[1] + 0x2000);
     func_80031A6C(32000, D_800D198C);
-    func_80018728(0x82030300, 0);
-    func_800187AC();
+    AudioThread_QueueCmdS32(0x82030300, 0);
+    AudioThread_ScheduleProcessCmds();
     func_80025E7C();
-    func_8001874C(0x06030000, 0);
+    AudioThread_QueueCmdS8(0x06030000, 0);
     func_80034DD0();
     mask = osSetIntMask(1);
     D_80090B8C = 1;
     osSetIntMask(mask);
 }
 
- void func_8002602C(void) { s32 mask; func_80018728(0x83030000, 0); mask = osSetIntMask(1); D_80090B8C = 0; osSetIntMask(mask); }
+ void func_8002602C(void) { s32 mask; AudioThread_QueueCmdS32(0x83030000, 0); mask = osSetIntMask(1); D_80090B8C = 0; osSetIntMask(mask); }
 
 void func_80026068(u32 arg0) {
     s32 temp_a1;

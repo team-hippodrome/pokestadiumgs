@@ -1,33 +1,45 @@
 #include "global.h"
 #include "libaudio/os.h"
 
+/* Invalidates CPU data cache lines for [buf, buf + size) with interrupts disabled.
+ * Matches Majora's Mask Audio_InvalDCache (src/audio/lib/dcache.c) and Ocarina of Time
+ * Audio_InvalDCache (src/audio/internal/os.c). */
+void Audio_InvalDCache(void* buf, s32 size) {
+    u32 prev_mask;
 
-void func_80019540(void *arg0, s32 arg1) {
-    u32 sp1C;
-
-    sp1C = osSetIntMask(1U);
-    osInvalDCache(arg0, arg1);
-    osSetIntMask(sp1C);
+    prev_mask = osSetIntMask(1U);
+    osInvalDCache(buf, size);
+    osSetIntMask(prev_mask);
 }
 
-void func_80019580(void *arg0, s32 arg1) {
-    u32 sp1C;
+/* Flushes CPU data cache lines for [buf, buf + size) to RDRAM with interrupts disabled.
+ * Matches Majora's Mask Audio_WritebackDCache (src/audio/lib/dcache.c) and Ocarina of Time
+ * Audio_WritebackDCache (src/audio/internal/os.c). */
+void Audio_WritebackDCache(void* buf, s32 size) {
+    u32 prev_mask;
 
-    sp1C = osSetIntMask(1U);
-    osWritebackDCache(arg0, arg1);
-    osSetIntMask(sp1C);
+    prev_mask = osSetIntMask(1U);
+    osWritebackDCache(buf, size);
+    osSetIntMask(prev_mask);
 }
 
-
-s32 func_800195C0(void *bufPtr, s32 size) {
-    char *bptr = bufPtr;
+/* Submits the next stereo PCM DMA buffer (KSEG0 address, byte length) to the N64 Audio
+ * Interface, applying the 8 KiB (0x2000) hardware-boundary address workaround.
+ * Matches Majora's Mask / Ocarina of Time's custom osAiSetNextBuffer (aisetnextbuf.c / os.c),
+ * which replaces osVirtualToPhysical with OS_K0_TO_PHYSICAL and inlines the AI FIFO check.
+ * //!bug: updates Audio_AiHdwrBugFlag before checking AI_STATUS_FIFO_FULL, so a rejected
+ * transfer (-1) still mutates the workaround flag for the next call. */
+s32 Audio_AiSetNextBuffer(void* buf_ptr, s32 size) {
+    char* bptr = buf_ptr;
     register s32 status;
 
+    // FAKE: D_8008FAA0 is an alias of Audio_AiHdwrBugFlag; separate symbol names prevent
+    // IDO from caching the address in a register across the read and store.
     if (D_8008FAA0 != 0) {
-        bptr = (char *)bufPtr - 0x2000;
+        bptr = (char*)buf_ptr - 0x2000;
     }
 
-    if ((((u32)bufPtr + size) & 0x1FFF) == 0) {
+    if ((((u32)buf_ptr + size) & 0x1FFF) == 0) {
         Audio_AiHdwrBugFlag = 1;
     } else {
         Audio_AiHdwrBugFlag = 0;
@@ -43,48 +55,60 @@ s32 func_800195C0(void *bufPtr, s32 size) {
     return 0;
 }
 
-
-void func_80019634(s32 arg0) {
-    D_8008FC18 = (arg0 * 0x22) + &D_8008FB28;
-    D_8008FC1C = (arg0 * 0x10) + &D_8008FAB8;
+/* Selects the active 64DD disk type (0..6) for LBA byte-size lookups by pointing
+ * sAudioDiskZoneLbaStarts into sAudioDiskZoneLbaTable (stride 17 s16 = 0x22 bytes) and
+ * sAudioDiskZoneSizeIndices into sAudioDiskZoneSizeIndexTable (stride 16 s8 = 0x10 bytes).
+ * Unused in retail; identical to Majora's Mask func_80194804 (src/audio/lib/aisetnextbuf.c). */
+void AudioDisk_SelectDiskType(s32 disk_type) {
+    sAudioDiskZoneLbaStarts = (disk_type * 0x22) + &sAudioDiskZoneLbaTable;
+    sAudioDiskZoneSizeIndices = (disk_type * 0x10) + &sAudioDiskZoneSizeIndexTable;
 }
 
+/* Returns the byte size (19720 down to 9520 bytes) of 64DD user-area logical block lba
+ * for the currently selected disk type, or 0 if out of range. Table values match libleo
+ * LEOBYTE_TBL2 / LEOVZONE_PZONEHD_TBL / (LEOVZONE_TBL - 0x18). Unused in retail; identical
+ * to Majora's Mask func_80194840 (src/audio/lib/aisetnextbuf.c).
+ * //!bug: loop bound i < 16 stops before boundary entry 16 (LBA 4292), so virtual zone 15
+ * falls through and returns 0. */
+s32 AudioDisk_GetLbaByteSize(s32 lba) {
+    s32 zone_index = 0;
+    s32 i;
 
-s32 func_80019670(s32 arg0) {
-    s32 var_v1 = 0;
-    s32 var_a1;
-
-    for (var_a1 = 1; var_a1 < 16; var_a1++) {
-        if (arg0 < ((s16*)D_8008FC18)[var_a1]) {
+    for (i = 1; i < 16; i++) {
+        if (lba < ((s16*)sAudioDiskZoneLbaStarts)[i]) {
             break;
         }
-        var_v1++;
+        zone_index++;
     }
-    if (var_a1 == 16) {
+    if (i == 16) {
         return 0;
     }
-    var_v1 = ((s8*)D_8008FC1C)[var_v1];
-    return D_8008FAA4[var_v1];
+    zone_index = ((s8*)sAudioDiskZoneSizeIndices)[zone_index];
+    return sAudioDiskZoneBlockSizes[zone_index];
 }
 
-s32 func_800196E0(s32 *arg0, s32 *arg1) {
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_s1;
+/* Normalizes a 64DD (*lba, *byte_offset) position by repeatedly subtracting the current
+ * logical block's byte size and advancing *lba until *byte_offset fits within one block.
+ * Returns 0 on success or -1 if lba reaches an out-of-range block (size 0). Unused in retail;
+ * identical to Majora's Mask func_801948B0 (src/audio/lib/aisetnextbuf.c). */
+s32 AudioDisk_AdvanceLbaByBytes(s32* lba, s32* byte_offset) {
+    s32 block_size;
+    s32 cur_lba;
+    s32 cur_offset;
 
-    var_s0 = *arg0;
-    var_s1 = *arg1;
+    cur_lba = *lba;
+    cur_offset = *byte_offset;
 loop_1:
-    temp_v0 = func_80019670(var_s0);
-    if (temp_v0 == 0) {
+    block_size = AudioDisk_GetLbaByteSize(cur_lba);
+    if (block_size == 0) {
         return -1;
     }
-    if (var_s1 >= temp_v0) {
-        var_s1 -= temp_v0;
-        var_s0 += 1;
+    if (cur_offset >= block_size) {
+        cur_offset -= block_size;
+        cur_lba += 1;
         goto loop_1;
     }
-    *arg0 = var_s0;
-    *arg1 = var_s1;
+    *lba = cur_lba;
+    *byte_offset = cur_offset;
     return 0;
 }

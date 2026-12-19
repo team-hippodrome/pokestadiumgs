@@ -352,7 +352,7 @@ s32 func_80028ADC(const void *arg0) {
  for (i = 0; i < count; i++) {
   D_800D1B40[i] = i + 1;
  }
- for (i = 0; i < count * 3; i++) Audio_SwapSoundCandidates(D_800D1B40, (func_800194A0() % count) + D_800D1B40);
+ for (i = 0; i < count * 3; i++) Audio_SwapSoundCandidates(D_800D1B40, (AudioThread_NextRandom() % count) + D_800D1B40);
  for (i = 0; i < count; i++) {
   sound = Audio_FilterRecentSoundId(((const u16 *)arg0)[D_800D1B40[i]]);
   if (sound != 0) { func_800289B0(sound); return (u16)sound; }
@@ -421,7 +421,7 @@ loop:
         }
     }
     found = node;
-    func_80028CA8((const void *)((struct Node *)func_80028CE8(arg0, func_800194A0() % count))->b);
+    func_80028CA8((const void *)((struct Node *)func_80028CE8(arg0, AudioThread_NextRandom() % count))->b);
     node = found;
     ((struct Root *)arg0)->a++;
     if (node->next != 0 && ((struct Root *)arg0)->a >= node->a) {
@@ -662,7 +662,7 @@ void func_80028ECC(void) {
                 default:
                     if (D_800D1B80[0][1] != D_800D1B80[1][1] && D_800D1B80[0][1] != D_800D1B80[1][2]
                         && D_800D1B80[0][2] != D_800D1B80[1][1] && D_800D1B80[0][2] != D_800D1B80[1][2]) {
-                        if ((func_800194A0() & 3) != 0) {
+                        if ((AudioThread_NextRandom() & 3) != 0) {
                             func_80028CA8(D_80091CF8);
                         } else {
                             func_800314D4(0x2153);
@@ -675,7 +675,7 @@ void func_80028ECC(void) {
                         }
                     } else {
                         if ((f32)D_800D1B88[sp1E]->unk00[29] * 1.2f < (f32)D_800D1B88[sp1F]->unk00[29]) {
-                            if ((func_800194A0() & 1) != 0) {
+                            if ((AudioThread_NextRandom() & 1) != 0) {
                                 func_80028CA8(D_80091D00);
                             } else {
                                 func_800314D4(0x2151);
@@ -698,7 +698,7 @@ void func_80028ECC(void) {
         } else {
             if (D_800D1B80[0][1] != D_800D1B80[1][1] && D_800D1B80[0][1] != D_800D1B80[1][2]
                 && D_800D1B80[0][2] != D_800D1B80[1][1] && D_800D1B80[0][2] != D_800D1B80[1][2]) {
-                if ((func_800194A0() & 3) != 0) {
+                if ((AudioThread_NextRandom() & 3) != 0) {
                     func_80028CA8(D_80091CF8);
                 } else {
                     func_800314D4(0x2153);
@@ -711,7 +711,7 @@ void func_80028ECC(void) {
                 }
             } else {
                 if ((f32)D_800D1B88[sp1E]->unk00[29] * 1.2f < (f32)D_800D1B88[sp1F]->unk00[29]) {
-                    if ((func_800194A0() & 1) != 0) {
+                    if ((AudioThread_NextRandom() & 1) != 0) {
                         func_80028CA8(D_80091D00);
                     } else {
                         func_800314D4(0x2151);
@@ -877,7 +877,7 @@ end:
         D_80091AC0 = 1;
     }
     if (D_800D2652 != 0) {
-        if (func_800194A0() % 15 == 1 && D_800D2638 >= 3) {
+        if (AudioThread_NextRandom() % 15 == 1 && D_800D2638 >= 3) {
             func_80031530(200);
             func_80028CA8(D_80091BDC);
             func_80031530(10);
@@ -1206,9 +1206,9 @@ void func_8002AAFC(s32 arg0) {
   D_80091AF4 = 0;
   func_80024180(0,0);
   Audio_ClearCommandQueue();
-  if (D_80091A14 && !func_80019230(4,1,0)) {
+  if (D_80091A14 && !AudioThread_GetSamplePosUntilEnd(4,1,0)) {
    if (D_800D1B88[0]->unk26 && D_800D1B88[1]->unk26) {
-    if (func_800194A0()%3 == 1) {
+    if (AudioThread_NextRandom()%3 == 1) {
      func_80031530(5);
      func_80028CA8(D_80091BA0);
     }
@@ -1355,7 +1355,7 @@ void Audio_RequestSlot(u8 slot) {
 }
 
 
-u32 func_800194A0(void);
+u32 AudioThread_NextRandom(void);
 
 void func_8002B5B0(u8 arg0, u32 arg1) {
     u8 first_visit;
@@ -1454,7 +1454,7 @@ void func_8002B5B0(u8 arg0, u32 arg1) {
                                 }
                             } else {
                                 if (D_80091AEC != 0) {
-                                    if (!(func_800194A0() & 1)) {
+                                    if (!(AudioThread_NextRandom() & 1)) {
                                         func_800314D4(8388);
                                     }
                                 } else {
@@ -1665,7 +1665,7 @@ void func_8002C2E0(u8 arg0) {
             D_80091AF8 = 1;
             break;
         case 34:
-            if ((D_80091A90 == 0) && (D_80091A94 == 0) && !(func_800194A0() & 1)) {
+            if ((D_80091A90 == 0) && (D_80091A94 == 0) && !(AudioThread_NextRandom() & 1)) {
                 func_80028CA8(D_80091F88);
             }
             D_80091A94 = 1;
@@ -1772,7 +1772,7 @@ void func_8002C2E0(u8 arg0) {
             D_80091AF8 = 3;
             break;
         case 59:
-            if ((D_80091A90 == 0) && (D_80091A98 == 0) && !(func_800194A0() & 1)) {
+            if ((D_80091A90 == 0) && (D_80091A98 == 0) && !(AudioThread_NextRandom() & 1)) {
                 func_80028CA8(D_800920A0);
             }
             D_80091A98 = 1;
@@ -2518,7 +2518,7 @@ void func_8002C2E0(u8 arg0) {
             D_80091AF8 = 2;
             break;
         case 177:
-            if ((D_80091A90 == 0) && (D_80091A9C == 0) && !(func_800194A0() & 1)) {
+            if ((D_80091A90 == 0) && (D_80091A9C == 0) && !(AudioThread_NextRandom() & 1)) {
                 func_80028CA8(D_800920A8);
             }
             D_80091A9C = 1;
@@ -3309,7 +3309,7 @@ void Audio_UpdateCommandQueue(void) {
     if ((u8)D_80091A0C && (u8)D_80091A10 && D_80091A28 < D_80091A24) {
         if (D_80091A30 != 0) {
             D_80091A30--;
-        } else if (func_80019230(4, 1, 0) == 0) {
+        } else if (AudioThread_GetSamplePosUntilEnd(4, 1, 0) == 0) {
             command = D_800D1A90[D_80091A28 % 10];
             if (command >= 0x10000) {
                 switch (command & 0xFFFF0000) {
@@ -3363,7 +3363,7 @@ void func_80031880(s32 arg0, s32 arg1) {
 }
 
 s32 func_800318C8(void) {
-    if (func_80019230(4, 1, 0) != 0) {
+    if (AudioThread_GetSamplePosUntilEnd(4, 1, 0) != 0) {
         return 1;
     }
     return 0;

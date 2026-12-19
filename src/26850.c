@@ -9,12 +9,12 @@ void func_80025C50(u32 arg0) {
         } else {
             D_80090B90 = 0;
         }
-        func_80018728(0xF0000000U, arg0);
+        AudioThread_QueueCmdS32(0xF0000000U, arg0);
     }
 }
 
 s32 func_80025C9C(void) {
-    return func_80018C14();
+    return AudioThread_PreNMIInternal();
 }
 
 void func_80025CBC(s32 arg0) {
@@ -24,23 +24,23 @@ void func_80025CBC(s32 arg0) {
     Audio_DisableCommandQueue();
     func_80028140();
     temp_s0 = arg0 * 3;
-    func_80018728(0x83000000U, temp_s0);
-    func_80018728(0x83010000U, temp_s0);
-    func_80018728(0x83020000U, temp_s0);
-    func_80018728(0x83030000U, temp_s0);
-    func_80018728(0x83040000U, temp_s0);
+    AudioThread_QueueCmdS32(0x83000000U, temp_s0);
+    AudioThread_QueueCmdS32(0x83010000U, temp_s0);
+    AudioThread_QueueCmdS32(0x83020000U, temp_s0);
+    AudioThread_QueueCmdS32(0x83030000U, temp_s0);
+    AudioThread_QueueCmdS32(0x83040000U, temp_s0);
     D_80090B9C = 0;
 }
 
 s32 func_80025D44(void) {
-    return func_80019378();
+    return AudioThread_GetEnabledNotesCount();
 }
 
 void func_80025D64(u8 arg0) {
     if (arg0 != 0) {
-        func_80018728(0xF1FF0000U, 0);
+        AudioThread_QueueCmdS32(0xF1FF0000U, 0);
     } else {
-        func_80018728(0xF2FF0000U, 0);
+        AudioThread_QueueCmdS32(0xF2FF0000U, 0);
     }
 }
 

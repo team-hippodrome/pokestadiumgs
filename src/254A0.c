@@ -58,7 +58,7 @@ void func_80024974(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
     }
     D_80090A54 = 0;
     if (arg2 != 0 || side == D_80090A78) {
-        func_80018728(0x83030000, 0);
+        AudioThread_QueueCmdS32(0x83030000, 0);
     }
     if (arg3 == 1 || arg3 == 2) {
         for (i = 0; i < 27; i++) {
@@ -105,25 +105,25 @@ play:
     } else {
         bank = arg1 / 50;
     }
-    func_80018728(0x83030000, 0);
+    AudioThread_QueueCmdS32(0x83030000, 0);
     bank += 0x23;
     if (bank != D_80090A50) {
-        func_80018728(0xE3000000, 0);
+        AudioThread_QueueCmdS32(0xE3000000, 0);
     }
-    func_80018728(((bank & 0xFF) << 8) | 0x82030000, 0);
-    func_80018704(0x41030000, 0.63f);
+    AudioThread_QueueCmdS32(((bank & 0xFF) << 8) | 0x82030000, 0);
+    AudioThread_QueueCmdF32(0x41030000, 0.63f);
     D_80090A50 = bank;
-    func_8001874C(0x06030000, pitch);
+    AudioThread_QueueCmdS8(0x06030000, pitch);
     fine *= 6;
-    func_8001874C(0x06030002, ((fine & 0x7F00) >> 8) | 0x80);
-    func_8001874C(0x06030003, fine & 0xFF);
+    AudioThread_QueueCmdS8(0x06030002, ((fine & 0x7F00) >> 8) | 0x80);
+    AudioThread_QueueCmdS8(0x06030003, fine & 0xFF);
     D_80090A78 = side;
     D_80090A54 = 1;
 }
 
 void func_80024D10(s32 arg0) {
     D_80090A54 = 0;
-    func_80018728(0x83030000U, arg0 * 3, arg0);
+    AudioThread_QueueCmdS32(0x83030000U, arg0 * 3, arg0);
 }
 
 void func_80024D44(void) {

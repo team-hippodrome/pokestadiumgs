@@ -6,10 +6,10 @@
 #include "libaudio/audio_context.h"
 
 
-extern void func_80019DE4(void);
-extern s32 func_8001A308(s32, s32);
+extern void AudioPlayback_ProcessNotes(void);
+extern s32 AudioPlayback_GetInstrumentInner(s32, s32);
 // Same code as Majora's Mask AudioScript_GetScriptControlFlowArgument.
-s32 func_8001C1C0(u8 **arg0, u8 arg1) {
+s32 AudioScript_GetScriptControlFlowArgument(u8 **arg0, u8 arg1) {
     u8 value;
     u8 bits;
     s32 result;
@@ -19,9 +19,9 @@ s32 func_8001C1C0(u8 **arg0, u8 arg1) {
     bits = value & 3;
     if (bits == 1) {
         if (!(value & 0x80)) {
-            result = func_8001CC3C(arg0) & 0xFFFF;
+            result = AudioScript_ScriptReadU8(arg0) & 0xFFFF;
         } else {
-            result = func_8001CC50(arg0) & 0xFFFF;
+            result = AudioScript_ScriptReadS16(arg0) & 0xFFFF;
         }
     }
     return result;
@@ -30,7 +30,7 @@ s32 func_8001C1C0(u8 **arg0, u8 arg1) {
 // Same code as Majora's Mask AudioScript_HandleScriptFlowControl (src/audio/lib/seqplayer.c),
 // except that the delay opcodes are swapped: here 0xFD reads a delay and 0xFE delays one frame
 // (jtbl_800A1FD0 entries 11 and 12).
-s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
+s32 AudioScript_HandleScriptFlowControl(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
     u32 depth;
 
     switch (cmd) {
@@ -42,7 +42,7 @@ s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
             break;
 
         case 0xFD: // Delay by a compressed u16 frame count.
-            return func_8001CC88(&state->pc);
+            return AudioScript_ScriptReadCompressedU16(&state->pc);
 
         case 0xFE: // Delay one frame.
             return 1;
@@ -102,9 +102,9 @@ s32 func_8001C228(u8 *player, AudioScriptState *state, s32 cmd, s32 cmd_arg) {
     return 0;
 }
 
-extern void func_8001A9E4(void *);
+extern void AudioList_InitNoteLists(void *);
 // Same code as Majora's Mask AudioScript_InitSequenceChannel (src/audio/lib/seqplayer.c).
-void func_8001C404(s32 arg0) {
+void AudioScript_InitSequenceChannel(s32 arg0) {
     SequenceChannel *channel = (SequenceChannel *) arg0;
     s32 i;
 
@@ -158,13 +158,13 @@ void func_8001C404(s32 arg0) {
     }
 
     channel->unused = 0;
-    func_8001A9E4(&channel->notePool);
+    AudioList_InitNoteLists(&channel->notePool);
     channel->startSamplePos = 0;
     channel->unk_E0 = 0;
     channel->sfxState = NULL;
 }
 
-extern void func_8001A994(void *);
+extern void AudioPlayback_SeqLayerNoteDecay(void *);
 typedef struct AudioLayerAllocateChannel AudioLayerAllocateChannel;
 typedef struct {
     AudioLayerAllocateFlags flags; u8 status; u8 instrument_id; u8 duration;
@@ -179,15 +179,15 @@ typedef struct {
 } AudioLayerAllocateRecord;
 struct AudioLayerAllocateChannel { u8 unknown00[4]; u8 policy; u8 unknown05[79]; AudioLayerAllocateRecord *layers[6]; u8 unknown6C[28]; AudioLayerAllocateAdsr adsr; };
 // Same code as Majora's Mask AudioScript_SeqChannelSetLayer.
-s32 AudioChannel_AllocateLayer(AudioLayerAllocateChannel *channel, s32 index) {
+s32 AudioScript_SeqChannelSetLayer(AudioLayerAllocateChannel *channel, s32 index) {
     AudioLayerAllocateRecord *layer;
     if (channel->layers[index] == NULL) {
         AudioLayerAllocateRecord *layer;
-        layer = (AudioLayerAllocateRecord *)func_8001CB5C(D_80121EF4);
+        layer = (AudioLayerAllocateRecord *)AudioList_PopBack(D_80121EF4);
         channel->layers[index] = layer;
         if (layer == NULL) { channel->layers[index] = NULL; return -1; }
     } else {
-        func_8001A994(channel->layers[index]);
+        AudioPlayback_SeqLayerNoteDecay(channel->layers[index]);
     }
     layer = channel->layers[index];
     layer->channel = channel;
@@ -230,15 +230,15 @@ s32 AudioChannel_AllocateLayer(AudioLayerAllocateChannel *channel, s32 index) {
 }
 
 extern AudioChannelPrefix D_80121DDC;
-extern void func_8001A994(void *);
-extern void func_8001A9B4(void *);
+extern void AudioPlayback_SeqLayerNoteDecay(void *);
+extern void AudioPlayback_SeqLayerNoteRelease(void *);
 // Same code as Majora's Mask AudioScript_SeqLayerDisable.
-void AudioLayer_Disable(AudioLayerDisablePrefix *layer) {
+void AudioScript_SeqLayerDisable(AudioLayerDisablePrefix *layer) {
     if (layer != NULL) {
         if (layer->channel != &D_80121DDC && (((*(u32 *)layer->channel->player << 1) >> 31) == 1)) {
-            func_8001A9B4(layer);
+            AudioPlayback_SeqLayerNoteRelease(layer);
         } else {
-            func_8001A994(layer);
+            AudioPlayback_SeqLayerNoteDecay(layer);
         }
         layer->flags.enabled = 0;
         layer->flags.finished = 1;
@@ -246,20 +246,20 @@ void AudioLayer_Disable(AudioLayerDisablePrefix *layer) {
 }
 
 // Same code as Majora's Mask AudioScript_SeqLayerFree.
-void func_8001C744(void *arg0, s32 arg1) {
+void AudioScript_SeqLayerFree(void *arg0, s32 arg1) {
     SequenceLayer *temp_a2;
     temp_a2 = ((SequenceChannel *)arg0)->layers[arg1];
     if (temp_a2 != NULL) {
-        func_8001CB1C(D_80121EF4, &temp_a2->listItem);
-        AudioLayer_Disable((AudioLayerDisablePrefix *)temp_a2);
+        AudioList_PushBack(D_80121EF4, &temp_a2->listItem);
+        AudioScript_SeqLayerDisable((AudioLayerDisablePrefix *)temp_a2);
         ((SequenceChannel *)arg0)->layers[arg1] = NULL;
     }
 }
 
-void func_8001C744();
+void AudioScript_SeqLayerFree();
 void func_8001AAD8();
 // Same code as Majora's Mask AudioScript_SequenceChannelDisable.
-void func_8001C794(s32 arg0)
+void AudioScript_SequenceChannelDisable(s32 arg0)
 {
   SequenceChannel *channel;
   s32 i;
@@ -268,7 +268,7 @@ void func_8001C794(s32 arg0)
   channel->finished = 1;
   do
   {
-    func_8001C744(channel, i);
+    AudioScript_SeqLayerFree(channel, i);
     i++;
   }
   while (i != 6);
@@ -277,7 +277,7 @@ void func_8001C794(s32 arg0)
 }
 
 // Same code as Majora's Mask AudioScript_SequencePlayerSetupChannels (no check for the empty channel).
-void func_8001C804(void *arg0, u16 arg1) {
+void AudioScript_SequencePlayerSetupChannels(void *arg0, u16 arg1) {
     s32 i;
     SequenceChannel *dst;
 
@@ -317,7 +317,7 @@ void func_8001C804(void *arg0, u16 arg1) {
 
 extern AudioChannelPrefix D_80121DDC;
 // Same code as Majora's Mask AudioScript_SequencePlayerDisableChannels (the channel mask is ignored).
-void func_8001C8FC(void *arg0, s32 arg1)
+void AudioScript_SequencePlayerDisableChannels(void *arg0, s32 arg1)
 {
   s32 i;
   SequencePlayer *entry;
@@ -331,7 +331,7 @@ void func_8001C8FC(void *arg0, s32 arg1)
     different = value != ((s32) ((u32) (&D_80121DDC)));
     if (different == 1)
     {
-      func_8001C794(value);
+      AudioScript_SequenceChannelDisable(value);
     }
     i += 4;
     entry = (SequencePlayer *)((u8 *)entry + 4);
@@ -340,7 +340,7 @@ void func_8001C8FC(void *arg0, s32 arg1)
 }
 
 // Same code as Majora's Mask AudioScript_SequenceChannelEnable (no check for the empty channel).
-void AudioChannel_StartScript(u8 *player, u8 index, u8 *script) {
+void AudioScript_SequenceChannelEnable(u8 *player, u8 index, u8 *script) {
     SequenceChannel *channel;
     s32 i;
     channel = ((SequencePlayer *)player)->channels[index];
@@ -350,34 +350,34 @@ void AudioChannel_StartScript(u8 *player, u8 index, u8 *script) {
     channel->finished = 0;
     channel->delay = 0;
     for (i = 0; i != 6; i++) {
-        if (channel->layers[i] != NULL) { func_8001C744(channel, i); }
+        if (channel->layers[i] != NULL) { AudioScript_SeqLayerFree(channel, i); }
     }
 }
 
 // Same code as Majora's Mask AudioScript_SequencePlayerDisableAsFinished.
-void func_8001CA14(u8 *arg0) {
+void AudioScript_SequencePlayerDisableAsFinished(u8 *arg0) {
     *arg0 = ((*arg0) & 0xFF) | 0x40;
-    AudioSequence_Disable(arg0);
+    AudioScript_SequencePlayerDisable(arg0);
 }
 
-extern void AudioNotePool_Clear(void *);
-extern s32 func_80014208(s32);
-extern void func_80014328(s32, s32);
-extern s32 func_80014190(s32);
-extern void func_800142F8(s32, s32);
+extern void AudioList_ClearNotePool(void *);
+extern s32 AudioLoad_IsSeqLoadComplete(s32);
+extern void AudioLoad_SetSeqLoadStatus(s32, s32);
+extern s32 AudioLoad_IsFontLoadComplete(s32);
+extern void AudioLoad_SetFontLoadStatus(s32, s32);
 // Same code as Majora's Mask AudioScript_SequencePlayerDisable, without its external-pool reset.
-void AudioSequence_Disable(u8 *player) {
+void AudioScript_SequencePlayerDisable(u8 *player) {
     typedef struct { u8 enabled:1; u8 finished:1; u8 low:6; } PlayerFlags;
     s32 was_finished;
     was_finished = ((*(u32 *)player << 1) >> 31);
-    func_8001C8FC(player, 0xFFFF);
-    AudioNotePool_Clear(&((SequencePlayer *)player)->notePool);
+    AudioScript_SequencePlayerDisableChannels(player, 0xFFFF);
+    AudioList_ClearNotePool(&((SequencePlayer *)player)->notePool);
     if ((*(u32 *)player >> 31) != 0) {
         ((PlayerFlags *)player)->enabled = 0;
         ((PlayerFlags *)player)->finished = 1;
-        if (func_80014208(player[4])) { func_80014328(player[4], 3); }
-        if (func_80014190(player[5])) {
-            func_800142F8(player[5], 4);
+        if (AudioLoad_IsSeqLoadComplete(player[4])) { AudioLoad_SetSeqLoadStatus(player[4], 3); }
+        if (AudioLoad_IsFontLoadComplete(player[5])) {
+            AudioLoad_SetFontLoadStatus(player[5], 4);
             if (was_finished) { AudioHeap_ReleaseNotesForFont(player[5]); }
         }
         if (gAudioContext.unk_2ED0.unk_E8[0].unk_0A == ((SequencePlayer *)player)->defaultFont) {
@@ -389,7 +389,7 @@ void AudioSequence_Disable(u8 *player) {
 }
 
 // Same code as Majora's Mask AudioList_PushBack.
-void func_8001CB1C(void *arg0, void *arg1)
+void AudioList_PushBack(void *arg0, void *arg1)
 {
   AudioListItem *list = arg0;
   AudioListItem *item = arg1;
@@ -405,7 +405,7 @@ void func_8001CB1C(void *arg0, void *arg1)
 }
 
 // Same code as Majora's Mask AudioList_PopBack: the item's value (a Note or SequenceLayer), or NULL.
-s32 func_8001CB5C(void *arg0) {
+s32 AudioList_PopBack(void *arg0) {
     AudioListItem *list = arg0;
     AudioListItem *node = list->prev;
     if (node == list) return 0;
@@ -417,7 +417,7 @@ s32 func_8001CB5C(void *arg0) {
 }
 
 // Same code as Majora's Mask AudioScript_InitLayerFreelist.
-void AudioLayerPool_Init(void) {
+void AudioScript_InitLayerFreelist(void) {
     s32 i;
     gAudioContext.unk_6064 = D_80121EF4;
     gAudioContext.unk_6068 = D_80121EF4;
@@ -427,14 +427,14 @@ void AudioLayerPool_Init(void) {
     do {
         ((SequenceLayer *)gAudioContext.unk_3B4C)[i].listItem.value = D_8011F9DC + i * 144;
         ((SequenceLayer *)gAudioContext.unk_3B4C)[i].listItem.prev = NULL;
-        func_8001CB1C(D_80121EF4, D_8011FA5C + i * 144);
+        AudioList_PushBack(D_80121EF4, D_8011FA5C + i * 144);
         i += 1;
     } while (i != 64);
 }
 
-u8 func_8001CC3C(u8 **arg0) { u8 result = **arg0; (*arg0)++; return result; }
+u8 AudioScript_ScriptReadU8(u8 **arg0) { u8 result = **arg0; (*arg0)++; return result; }
 
-s16 func_8001CC50(u8 **arg0) {
+s16 AudioScript_ScriptReadS16(u8 **arg0) {
     s16 value;
     value = (*(*arg0)) << 8;
     (*arg0)++;
@@ -442,7 +442,7 @@ s16 func_8001CC50(u8 **arg0) {
     return value;
 }
 
-u32 func_8001CC88(u8 **arg0) {
+u32 AudioScript_ScriptReadCompressedU16(u8 **arg0) {
     struct { u16 value; } result;
     result.value = *(*arg0)++;
     if (result.value & 0x80) {
@@ -453,48 +453,48 @@ u32 func_8001CC88(u8 **arg0) {
     return result.value;
 }
 
-extern void func_8001A994(void *);
+extern void AudioPlayback_SeqLayerNoteDecay(void *);
 typedef struct AudioLayerPreparePrefix AudioLayerPreparePrefix;
-extern void AudioLayer_PrepareNote(AudioLayerPreparePrefix *);
+extern void AudioScript_SeqLayerProcessScriptStep1(AudioLayerPreparePrefix *);
 struct SequenceLayer;
 // Same code as Majora's Mask AudioScript_SeqLayerProcessScript.
-void AudioLayer_UpdateScript(AudioLayerUpdatePrefix *layer) {
+void AudioScript_SeqLayerProcessScript(AudioLayerUpdatePrefix *layer) {
     typedef struct { u8 high:2; u8 stop:1; u8 low:5; } LayerStopFlags;
     s32 command;
     if (layer->flags.enabled != 0) {
         if (layer->delay >= 2) {
             layer->delay--;
             if (layer->flags.stop == 0 && layer->delay <= layer->gate) {
-                func_8001A994(layer);
+                AudioPlayback_SeqLayerNoteDecay(layer);
                 ((LayerStopFlags *)layer)->stop = 1;
             }
         } else {
-            AudioLayer_PrepareNote((AudioLayerPreparePrefix *)layer);
+            AudioScript_SeqLayerProcessScriptStep1((AudioLayerPreparePrefix *)layer);
             do {
-                command = func_8001CF5C(layer);
+                command = AudioScript_SeqLayerProcessScriptStep2(layer);
                 if (command == -1) { return; }
-                command = func_8001DA54(layer, command);
+                command = AudioScript_SeqLayerProcessScriptStep3(layer, command);
             } while (command == -1 && layer->delay == 0);
-            if (command != -1) { command = func_8001D340(layer, command); }
-            if (command != -1) { func_8001CE70((struct SequenceLayer *)layer, command); }
+            if (command != -1) { command = AudioScript_SeqLayerProcessScriptStep4(layer, command); }
+            if (command != -1) { AudioScript_SeqLayerProcessScriptStep5((struct SequenceLayer *)layer, command); }
             if (layer->flags.stop == 1 && (layer->note != NULL || layer->flags.continuous_notes != 0)) {
-                func_8001A994(layer);
+                AudioPlayback_SeqLayerNoteDecay(layer);
             }
         }
     }
 }
 
-extern void func_8001A994(void *);
+extern void AudioPlayback_SeqLayerNoteDecay(void *);
 typedef struct { u8 unknown[72]; AudioLayerPreparePrefix *previous_layer; } AudioNotePreviousPrefix;
 struct AudioLayerPreparePrefix { AudioLayerUpdateWordFlags flags; u8 unknown04[44]; u8 portamento; u8 unknown31[11]; AudioNotePreviousPrefix *note; };
 // Same code as Majora's Mask AudioScript_SeqLayerProcessScriptStep1.
-void AudioLayer_PrepareNote(AudioLayerPreparePrefix *layer) {
+void AudioScript_SeqLayerProcessScriptStep1(AudioLayerPreparePrefix *layer) {
     typedef struct { u8 high:7; u8 bit0:1; } LayerLowFlags;
     s32 mode;
     if (layer->flags.continuous_notes == 0) {
-        func_8001A994(layer);
+        AudioPlayback_SeqLayerNoteDecay(layer);
     } else {
-        if (layer->note != NULL && layer->note->previous_layer == layer) { func_8001A994(layer); }
+        if (layer->note != NULL && layer->note->previous_layer == layer) { AudioPlayback_SeqLayerNoteDecay(layer); }
     }
     mode = layer->portamento & ~0x80;
     if (mode == 1 || mode == 2) { layer->portamento = 0; }
@@ -504,18 +504,18 @@ void AudioLayer_PrepareNote(AudioLayerPreparePrefix *layer) {
 // Sequence player, channel and layer records, laid out like Majora's Mask
 // SequencePlayer, SequenceChannel and SequenceLayer (include/audio/seqplayer.h),
 // except that GS's channel has two more bytes at 0x12 and six layers
-// (func_8001C404 and func_8001C794 use the shifted offsets and the layer count).
+// (AudioScript_InitSequenceChannel and AudioScript_SequenceChannelDisable use the shifted offsets and the layer count).
 // The players are the 0x160-byte records at D_8011BE90 + 0x346C that
-// Audio_UpdateSequencesAndNotes steps. Only the members that the script
+// AudioScript_ProcessSequences steps. Only the members that the script
 // interpreters below use are typed; pointers to notes, instruments and samples
 // are left as u8 *.
 
 
-extern void *AudioVoice_AcquireForRequest(u8 *request);
+extern void *AudioPlayback_AllocNote(u8 *request);
 
 // Same code as Ocarina of Time AudioSeq_SeqLayerProcessScriptStep5 (src/code/audio_seqplayer.c),
 // without the synthetic-wave reinit. A note's parent layer is at note + 0x44.
-s32 func_8001CE70(SequenceLayer *layer, s32 sameSound) {
+s32 AudioScript_SeqLayerProcessScriptStep5(SequenceLayer *layer, s32 sameSound) {
     u8 *note;
 
     if ((layer->continuousNotes == 1) && (layer->bit1 == 1)) {
@@ -527,23 +527,23 @@ s32 func_8001CE70(SequenceLayer *layer, s32 sameSound) {
         // OoT reinitializes a synthetic wave here; GS has no such call.
     } else {
         if (sameSound == 0) {
-            func_8001A994(layer);
+            AudioPlayback_SeqLayerNoteDecay(layer);
         }
-        layer->note = AudioVoice_AcquireForRequest((u8 *)layer);
+        layer->note = AudioPlayback_AllocNote((u8 *)layer);
         if ((layer->note != NULL) && (((unk_func_8001CE70 *)layer->note)->unk_44 == layer)) {
-            AudioVibrato_Init(layer->note);
+            AudioEffects_InitVibrato(layer->note);
         }
     }
 
     if ((layer->note != NULL) && (((unk_func_8001CE70 *)layer->note)->unk_44 == layer)) {
         note = layer->note;
-        func_8001BDF0(note);
+        AudioEffects_InitPortamento(note);
     }
     return 0;
 }
 
 // Same code as Majora's Mask AudioScript_SeqLayerProcessScriptStep2 (src/audio/lib/seqplayer.c).
-s32 func_8001CF5C(void *arg0) {
+s32 AudioScript_SeqLayerProcessScriptStep2(void *arg0) {
     typedef struct {
         u8 enabled:1; u8 finished:1; u8 stop:1; u8 continuous_notes:1;
         u8 bit3:1; u8 ignore_drum_pan:1; u8 bit1:1; u8 bit0:1;
@@ -558,20 +558,20 @@ s32 func_8001CF5C(void *arg0) {
     u16 velocity;
 
     while (TRUE) {
-        cmd = func_8001CC3C(state);
+        cmd = AudioScript_ScriptReadU8(state);
 
-        // Note commands, handled by func_8001DA54 and later steps.
+        // Note commands, handled by AudioScript_SeqLayerProcessScriptStep3 and later steps.
         if (cmd <= 0xC0) {
             return cmd;
         }
 
         // Control-flow commands.
         if (cmd >= 0xF2) {
-            // func_8001C1C0 already masks its result to 16 bits.
-            if (func_8001C228((u8 *)player, (AudioScriptState *) state, cmd, func_8001C1C0(state, cmd)) == 0) {
+            // AudioScript_GetScriptControlFlowArgument already masks its result to 16 bits.
+            if (AudioScript_HandleScriptFlowControl((u8 *)player, (AudioScriptState *) state, cmd, AudioScript_GetScriptControlFlowArgument(state, cmd)) == 0) {
                 continue;
             }
-            AudioLayer_Disable((AudioLayerDisablePrefix *) layer);
+            AudioScript_SeqLayerDisable((AudioLayerDisablePrefix *) layer);
             return -1;
         }
 
@@ -604,16 +604,16 @@ s32 func_8001CF5C(void *arg0) {
                     ((LayerFlags *) layer)->continuous_notes = FALSE;
                 }
                 ((LayerFlags *) layer)->bit1 = FALSE;
-                func_8001A994(layer);
+                AudioPlayback_SeqLayerNoteDecay(layer);
                 break;
 
             case 0xC3: // Set short-note default delay.
-                cmd_arg16 = func_8001CC88(state);
+                cmd_arg16 = AudioScript_ScriptReadCompressedU16(state);
                 ((SequenceLayer *)layer)->shortNoteDefaultDelay = cmd_arg16;
                 break;
 
             case 0xC6: // Set instrument.
-                cmd = func_8001CC3C(state);
+                cmd = AudioScript_ScriptReadU8(state);
                 if (cmd >= 0x7E) {
                     if (cmd == 0x7E) {
                         ((SequenceLayer *)layer)->instOrWave = 1;
@@ -628,7 +628,7 @@ s32 func_8001CF5C(void *arg0) {
                         ((SequenceLayer *)layer)->adsr.decayIndex = 0;
                     }
                 } else {
-                    if ((((SequenceLayer *)layer)->instOrWave = AudioChannel_ResolveInstrument((u8 *)channel, cmd, &((SequenceLayer *)layer)->instrument,
+                    if ((((SequenceLayer *)layer)->instOrWave = AudioScript_GetInstrument((u8 *)channel, cmd, &((SequenceLayer *)layer)->instrument,
                                                                      (u8 *)&((SequenceLayer *)layer)->adsr)) == 0) {
                         ((SequenceLayer *)layer)->instOrWave = 0xFF;
                     }
@@ -636,9 +636,9 @@ s32 func_8001CF5C(void *arg0) {
                 break;
 
             case 0xC7: // Enable portamento.
-                ((SequenceLayer *)layer)->portamento.mode = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->portamento.mode = AudioScript_ScriptReadU8(state);
 
-                cmd = func_8001CC3C(state);
+                cmd = AudioScript_ScriptReadU8(state);
                 cmd += channel->transposition;
                 cmd += ((SequenceLayer *)layer)->transposition;
                 cmd += player->transposition;
@@ -655,7 +655,7 @@ s32 func_8001CF5C(void *arg0) {
                     break;
                 }
 
-                cmd_arg16 = func_8001CC88(state);
+                cmd_arg16 = AudioScript_ScriptReadCompressedU16(state);
                 ((SequenceLayer *)layer)->portamentoTime = cmd_arg16;
                 break;
 
@@ -664,10 +664,10 @@ s32 func_8001CF5C(void *arg0) {
                 break;
 
             case 0xCB: // Set envelope, then fall through to set the release rate.
-                cmd_arg16 = func_8001CC50(state);
+                cmd_arg16 = AudioScript_ScriptReadS16(state);
                 ((SequenceLayer *)layer)->adsr.envelope = player->seqData + cmd_arg16;
             case 0xCF: // Set release rate.
-                ((SequenceLayer *)layer)->adsr.decayIndex = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->adsr.decayIndex = AudioScript_ScriptReadU8(state);
                 break;
 
             case 0xCC: // Ignore drum pan.
@@ -675,21 +675,21 @@ s32 func_8001CF5C(void *arg0) {
                 break;
 
             case 0xCD: // Set stereo effects.
-                ((SequenceLayer *)layer)->stereoData.asByte = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->stereoData.asByte = AudioScript_ScriptReadU8(state);
                 break;
 
             case 0xCE: // Bend pitch.
-                cmd_arg8 = func_8001CC3C(state);
+                cmd_arg8 = AudioScript_ScriptReadU8(state);
                 ((SequenceLayer *)layer)->bend = D_8008EB94[(u8) (cmd_arg8 + 0x80)];
                 break;
 
             case 0xF0:
-                cmd_arg16 = func_8001CC50(state);
+                cmd_arg16 = AudioScript_ScriptReadS16(state);
                 ((SequenceLayer *)layer)->unk_0A &= (cmd_arg16 ^ 0xFFFF);
                 break;
 
             case 0xF1:
-                ((SequenceLayer *)layer)->surroundEffectIndex = func_8001CC3C(state);
+                ((SequenceLayer *)layer)->surroundEffectIndex = AudioScript_ScriptReadU8(state);
                 break;
 
             default:
@@ -709,15 +709,15 @@ s32 func_8001CF5C(void *arg0) {
 }
 
 // Note setup for a sequence layer (OoT/MM SeqLayerProcessScriptStep4 equivalent).
-extern L340Drum *func_8001A3DC(s32, s32);
-extern L340Tuned *func_8001A4C0(u8, s32);
-extern L340Tuned *func_8001A2CC(void *, s32);
+extern L340Drum *AudioPlayback_GetDrum(s32, s32);
+extern L340Tuned *AudioPlayback_GetSoundEffect(u8, s32);
+extern L340Tuned *AudioPlayback_GetInstrumentTunedSample(void *, s32);
 #define CTX_REVERB_TS(i) ((L340Tuned *)&gAudioContext.synthesisReverbs[i].tunedSampleSample)
 #define CTX_TEMPO_EXT (gAudioContext.maxTempoMultiplicative)
 #define CTX_UPF (gAudioContext.updatesPerFrame)
 #define CTX_2C04 (gAudioContext.unk_2C04)
 // Same code as Majora's Mask AudioScript_SeqLayerProcessScriptStep4 (note setup for a sequence layer).
-s32 func_8001D340(L340Layer *layer, s32 cmd) {
+s32 AudioScript_SeqLayerProcessScriptStep4(L340Layer *layer, s32 cmd) {
     s32 sameTunedSample = 1;
     s32 instOrWave;
     s32 speed;
@@ -758,7 +758,7 @@ s32 func_8001D340(L340Layer *layer, s32 cmd) {
                 semitone += channel->transposition;
             }
             layer->semitone = semitone;
-            drum = func_8001A3DC(channel->fontId, semitone);
+            drum = AudioPlayback_GetDrum(channel->fontId, semitone);
             if (drum == NULL) {
                 layer->stop = 1;
                 layer->delay2 = layer->delay;
@@ -777,7 +777,7 @@ s32 func_8001D340(L340Layer *layer, s32 cmd) {
         case 1:
             layer->semitone = semitone;
             sfxId = (layer->transposition << 6) + semitone;
-            sfx = func_8001A4C0(channel->fontId, sfxId);
+            sfx = AudioPlayback_GetSoundEffect(channel->fontId, sfxId);
             if (sfx == NULL) {
                 layer->stop = 1;
                 layer->delay2 = layer->delay + 1;
@@ -813,7 +813,7 @@ s32 func_8001D340(L340Layer *layer, s32 cmd) {
                 vel = (semitone > layer->portamentoTargetNote) ? semitone : layer->portamentoTargetNote;
 
                 if (instrument != NULL) {
-                    tunedSample = func_8001A2CC(instrument, vel);
+                    tunedSample = AudioPlayback_GetInstrumentTunedSample(instrument, vel);
                     sameTunedSample = (layer->tunedSample == tunedSample);
                     layer->tunedSample = tunedSample;
                     tuning = tunedSample->tuning;
@@ -873,7 +873,7 @@ s32 func_8001D340(L340Layer *layer, s32 cmd) {
             }
 
             if (instrument != NULL) {
-                tunedSample = func_8001A2CC(instrument, semitone2);
+                tunedSample = AudioPlayback_GetInstrumentTunedSample(instrument, semitone2);
                 sameTunedSample = (tunedSample == layer->tunedSample);
                 layer->tunedSample = tunedSample;
                 layer->freqScale = D_8008EF94[semitone2] * tunedSample->tuning;
@@ -927,7 +927,7 @@ s32 func_8001D340(L340Layer *layer, s32 cmd) {
 // Close to Majora's Mask AudioScript_SeqLayerProcessScriptStep3 (src/audio/lib/seqplayer.c);
 // GS does not check the channel's muted flag before the skip-ticks check.
 // D_8011EB9C is the audio random value (D_8011BE90 + 0x2D0C).
-s32 func_8001DA54(SequenceLayer *layer, s32 cmd) {
+s32 AudioScript_SeqLayerProcessScriptStep3(SequenceLayer *layer, s32 cmd) {
     AudioScriptState *state = &layer->scriptState;
     u16 delay;
     s32 velocity;
@@ -937,7 +937,7 @@ s32 func_8001DA54(SequenceLayer *layer, s32 cmd) {
     f32 float_delta;
 
     if (cmd == 0xC0) { // Layer delay.
-        layer->delay = func_8001CC88(&state->pc);
+        layer->delay = AudioScript_ScriptReadCompressedU16(&state->pc);
         layer->muted = TRUE;
         layer->bit1 = FALSE;
         return -1;
@@ -948,14 +948,14 @@ s32 func_8001DA54(SequenceLayer *layer, s32 cmd) {
     if (channel->largeNotes == TRUE) {
         switch (cmd & 0xC0) {
             case 0x00: // Large note with delay, velocity and gate time.
-                delay = func_8001CC88(&state->pc);
+                delay = AudioScript_ScriptReadCompressedU16(&state->pc);
                 velocity = *(state->pc++);
                 layer->gateTime = *(state->pc++);
                 layer->lastDelay = delay;
                 break;
 
             case 0x40: // Large note with delay and velocity.
-                delay = func_8001CC88(&state->pc);
+                delay = AudioScript_ScriptReadCompressedU16(&state->pc);
                 velocity = *(state->pc++);
                 layer->gateTime = 0;
                 layer->lastDelay = delay;
@@ -976,7 +976,7 @@ s32 func_8001DA54(SequenceLayer *layer, s32 cmd) {
     } else {
         switch (cmd & 0xC0) {
             case 0x00: // Small note with a delay.
-                delay = func_8001CC88(&state->pc);
+                delay = AudioScript_ScriptReadCompressedU16(&state->pc);
                 layer->lastDelay = delay;
                 break;
 
@@ -1042,7 +1042,7 @@ s32 func_8001DA54(SequenceLayer *layer, s32 cmd) {
 
 // Close to Majora's Mask AudioScript_SetChannelPriorities, with Stadium 2's clamps: a note priority below 2 becomes
 // 2, and a zero second priority makes the note priority 1.
-void func_8001DE58(u8 *arg0, u8 arg1) {
+void AudioScript_SetChannelPriorities(u8 *arg0, u8 arg1) {
     s32 value;
     s32 low;
     s32 high;
@@ -1064,9 +1064,9 @@ void func_8001DE58(u8 *arg0, u8 arg1) {
 }
 
 // Same code as Majora's Mask AudioScript_GetInstrument.
-u8 AudioChannel_ResolveInstrument(u8 *channel, u8 program, u8 **out_instrument, u8 *adsr) {
+u8 AudioScript_GetInstrument(u8 *channel, u8 program, u8 **out_instrument, u8 *adsr) {
     u8 *instrument;
-    instrument = (u8 *)func_8001A308(((SequenceChannel *)channel)->fontId, program);
+    instrument = (u8 *)AudioPlayback_GetInstrumentInner(((SequenceChannel *)channel)->fontId, program);
     if (instrument == NULL) { *out_instrument = NULL; return 0; }
     ((AdsrSettings *)adsr)->envelope = ((unk_func_8001DEB0 *)instrument)->unk_04;
     ((AdsrSettings *)adsr)->decayIndex = ((unk_func_8001DEB0 *)instrument)->unk_03;
@@ -1075,7 +1075,7 @@ u8 AudioChannel_ResolveInstrument(u8 *channel, u8 program, u8 **out_instrument, 
     return program;
 }
 
-void AudioChannel_SetProgram(u8 *channel, u8 program) {
+void AudioScript_SetInstrument(u8 *channel, u8 program) {
     if (program >= 0x80) {
         ((SequenceChannel *)channel)->instOrWave = program;
         ((SequenceChannel *)channel)->instrument = NULL;
@@ -1086,7 +1086,7 @@ void AudioChannel_SetProgram(u8 *channel, u8 program) {
         ((SequenceChannel *)channel)->instOrWave = 1;
         ((SequenceChannel *)channel)->instrument = (u8 *)2;
     } else {
-        if ((((SequenceChannel *)channel)->instOrWave = AudioChannel_ResolveInstrument(channel, program, &((SequenceChannel *)channel)->instrument, (u8 *)&((SequenceChannel *)channel)->adsr)) == 0) { ((SequenceChannel *)channel)->hasInstrument = 0; goto done; }
+        if ((((SequenceChannel *)channel)->instOrWave = AudioScript_GetInstrument(channel, program, &((SequenceChannel *)channel)->instrument, (u8 *)&((SequenceChannel *)channel)->adsr)) == 0) { ((SequenceChannel *)channel)->hasInstrument = 0; goto done; }
     }
     ((SequenceChannel *)channel)->hasInstrument = 1;
 done:
@@ -1094,24 +1094,24 @@ done:
 }
 
 // Same code as Majora's Mask AudioScript_SequenceChannelSetVolume.
-void func_8001DFD0(void *arg0, u8 arg1) {
+void AudioScript_SequenceChannelSetVolume(void *arg0, u8 arg1) {
     s32 value = arg1;
     ((SequenceChannel *)arg0)->volume = (f32)value / 127.0f;
 }
 
-extern void ResourcePool_AcquireEntries(void *pool, s32 count);
-extern s32 func_80015E6C(s32 font_id, s32 sample_id, s8 *status);
+extern void AudioList_FillNotePool(void *pool, s32 count);
+extern s32 AudioLoad_SlowLoadSample(s32 font_id, s32 sample_id, s8 *status);
 extern u8 (*D_8011EBA8[])(s8 value, SequenceChannel *channel);
 extern u8 (*D_80122A24)(s8 value, SequenceChannel *channel);
 // Close to Majora's Mask AudioScript_SequenceChannelProcessScript (src/audio/lib/seqplayer.c);
 // GS has no commands 0xA7 (shift value) and 0xA8 (random pointer), draws the random values of
-// commands 0xB7 and 0xB8 from func_800194A0 (the generator Majora's Mask calls
+// commands 0xB7 and 0xB8 from AudioThread_NextRandom (the generator Majora's Mask calls
 // AudioThread_NextRandom) instead of the stored audio random value, and its
 // layer commands accept layer indices 0-5. D_8011EA60 is the sequence font
 // table, D_8008E794 and D_8008EB94 are the one-octave and two-semitone bend
 // tables, and D_8011EBA8 holds five custom sequence functions, the one being
 // called is stored in D_80122A24.
-void func_8001DFF4(SequenceChannel *channel) {
+void AudioScript_SequenceChannelProcessScript(SequenceChannel *channel) {
     s32 i;
     u8 *data;
     SequencePlayer *seq_player;
@@ -1135,7 +1135,7 @@ void func_8001DFF4(SequenceChannel *channel) {
         s16 temp1;
         u16 cmd_arg_u16;
         s8 cmd_arg_s8;
-        u8 cmd = func_8001CC3C(&script_state->pc);
+        u8 cmd = AudioScript_ScriptReadU8(&script_state->pc);
         u8 low_bits;
         u8 high_bits;
         s32 delay;
@@ -1153,19 +1153,19 @@ void func_8001DFF4(SequenceChannel *channel) {
             // Read the command's arguments.
             for (i = 0; i < low_bits; i++, high_bits <<= 1) {
                 if (!(high_bits & 0x80)) {
-                    cmd_args[i] = func_8001CC3C(&script_state->pc);
+                    cmd_args[i] = AudioScript_ScriptReadU8(&script_state->pc);
                 } else {
-                    cmd_args[i] = func_8001CC50(&script_state->pc);
+                    cmd_args[i] = AudioScript_ScriptReadS16(&script_state->pc);
                 }
             }
 
             // Control-flow commands
             if (cmd >= 0xF2) {
-                delay = func_8001C228((u8 *)seq_player, script_state, cmd, cmd_args[0]);
+                delay = AudioScript_HandleScriptFlowControl((u8 *)seq_player, script_state, cmd, cmd_args[0]);
 
                 if (delay != 0) {
                     if (delay == -1) {
-                        func_8001C794((s32)channel);
+                        AudioScript_SequenceChannelDisable((s32)channel);
                     } else {
                         channel->delay = delay;
                     }
@@ -1180,13 +1180,13 @@ void func_8001DFF4(SequenceChannel *channel) {
                     goto exit_loop;
 
                 case 0xF1: // Reserve notes.
-                    AudioNotePool_Clear(&channel->notePool);
+                    AudioList_ClearNotePool(&channel->notePool);
                     cmd = (u8)cmd_args[0];
-                    ResourcePool_AcquireEntries(&channel->notePool, cmd);
+                    AudioList_FillNotePool(&channel->notePool, cmd);
                     break;
 
                 case 0xF0: // Release reserved notes.
-                    AudioNotePool_Clear(&channel->notePool);
+                    AudioList_ClearNotePool(&channel->notePool);
                     break;
 
                 case 0xC2: // Set the dynamic table.
@@ -1219,7 +1219,7 @@ void func_8001DFF4(SequenceChannel *channel) {
                     // fallthrough
                 case 0xC1: // Set instrument.
                     cmd = (u8)cmd_args[0];
-                    AudioChannel_SetProgram((u8 *)channel, cmd);
+                    AudioScript_SetInstrument((u8 *)channel, cmd);
                     break;
 
                 case 0xC3: // Large notes off.
@@ -1232,7 +1232,7 @@ void func_8001DFF4(SequenceChannel *channel) {
 
                 case 0xDF: // Set volume.
                     cmd = (u8)cmd_args[0];
-                    func_8001DFD0(channel, cmd);
+                    AudioScript_SequenceChannelSetVolume(channel, cmd);
                     channel->changes.s.volume = TRUE;
                     break;
 
@@ -1368,7 +1368,7 @@ void func_8001DFF4(SequenceChannel *channel) {
 
                 case 0xCD: // Disable a channel.
                     cmd = (u8)cmd_args[0];
-                    func_8001C794((s32)seq_player->channels[cmd]);
+                    AudioScript_SequenceChannelDisable((s32)seq_player->channels[cmd]);
                     break;
 
                 case 0xCA: // Set mute behavior.
@@ -1441,7 +1441,7 @@ void func_8001DFF4(SequenceChannel *channel) {
                     data = &seq_player->seqData[cmd_arg_u16];
                     channel->muteFlags = *data++;
                     channel->noteAllocPolicy = *data++;
-                    func_8001DE58((u8 *)channel, *data++);
+                    AudioScript_SetChannelPriorities((u8 *)channel, *data++);
                     channel->transposition = (s8)*data++;
                     channel->newPan = *data++;
                     channel->panChannelWeight = *data++;
@@ -1455,12 +1455,12 @@ void func_8001DFF4(SequenceChannel *channel) {
                     channel->muteFlags = cmd_args[0];
                     channel->noteAllocPolicy = cmd_args[1];
                     cmd = (u8)cmd_args[2];
-                    func_8001DE58((u8 *)channel, cmd);
-                    channel->transposition = (s8)func_8001CC3C(&script_state->pc);
-                    channel->newPan = func_8001CC3C(&script_state->pc);
-                    channel->panChannelWeight = func_8001CC3C(&script_state->pc);
-                    channel->targetReverbVol = func_8001CC3C(&script_state->pc);
-                    channel->reverbIndex = func_8001CC3C(&script_state->pc);
+                    AudioScript_SetChannelPriorities((u8 *)channel, cmd);
+                    channel->transposition = (s8)AudioScript_ScriptReadU8(&script_state->pc);
+                    channel->newPan = AudioScript_ScriptReadU8(&script_state->pc);
+                    channel->panChannelWeight = AudioScript_ScriptReadU8(&script_state->pc);
+                    channel->targetReverbVol = AudioScript_ScriptReadU8(&script_state->pc);
+                    channel->reverbIndex = AudioScript_ScriptReadU8(&script_state->pc);
                     //!bug the reverb change is not flagged
                     channel->changes.s.pan = TRUE;
                     break;
@@ -1486,7 +1486,7 @@ void func_8001DFF4(SequenceChannel *channel) {
                     break;
 
                 case 0xE9: // Set note priority.
-                    func_8001DE58((u8 *)channel, (u8)cmd_args[0]);
+                    AudioScript_SetChannelPriorities((u8 *)channel, (u8)cmd_args[0]);
                     break;
 
                 case 0xED: // Set gain.
@@ -1532,11 +1532,11 @@ void func_8001DFF4(SequenceChannel *channel) {
                     break;
 
                 case 0xB7: // Random pointer register.
-                    channel->unk_22 = (cmd_args[0] == 0) ? (func_800194A0() & 0xFFFF) : (func_800194A0() % cmd_args[0]);
+                    channel->unk_22 = (cmd_args[0] == 0) ? (AudioThread_NextRandom() & 0xFFFF) : (AudioThread_NextRandom() % cmd_args[0]);
                     break;
 
                 case 0xB8: // Random value.
-                    script_state->value = (cmd_args[0] == 0) ? (func_800194A0() & 0xFFFF) : (func_800194A0() % cmd_args[0]);
+                    script_state->value = (cmd_args[0] == 0) ? (AudioThread_NextRandom() & 0xFFFF) : (AudioThread_NextRandom() % cmd_args[0]);
                     break;
 
                 case 0xB9: // Set velocity random variance.
@@ -1625,19 +1625,19 @@ void func_8001DFF4(SequenceChannel *channel) {
                     break;
 
                 case 0x88: // Start a layer.
-                    cmd_arg_u16 = func_8001CC50(&script_state->pc);
-                    if (!AudioChannel_AllocateLayer((AudioLayerAllocateChannel *)channel, low_bits)) {
+                    cmd_arg_u16 = AudioScript_ScriptReadS16(&script_state->pc);
+                    if (!AudioScript_SeqChannelSetLayer((AudioLayerAllocateChannel *)channel, low_bits)) {
                         channel->layers[low_bits]->scriptState.pc = &seq_player->seqData[cmd_arg_u16];
                     }
                     break;
 
                 case 0x90: // Free a layer.
-                    func_8001C744(channel, low_bits);
+                    AudioScript_SeqLayerFree(channel, low_bits);
                     break;
 
                 case 0x98: // Start a layer through the dynamic table.
                     if ((script_state->value != -1) &&
-                        (AudioChannel_AllocateLayer((AudioLayerAllocateChannel *)channel, low_bits) != -1)) {
+                        (AudioScript_SeqChannelSetLayer((AudioLayerAllocateChannel *)channel, low_bits) != -1)) {
                         data = (*channel->dynTable)[script_state->value];
                         cmd_arg_u16 = (data[0] << 8) + data[1];
                         channel->layers[low_bits]->scriptState.pc = &seq_player->seqData[cmd_arg_u16];
@@ -1649,8 +1649,8 @@ void func_8001DFF4(SequenceChannel *channel) {
                     break;
 
                 case 0x78: // Start a layer at a relative offset.
-                    temp1 = func_8001CC50(&script_state->pc);
-                    if (!AudioChannel_AllocateLayer((AudioLayerAllocateChannel *)channel, low_bits)) {
+                    temp1 = AudioScript_ScriptReadS16(&script_state->pc);
+                    if (!AudioScript_SeqChannelSetLayer((AudioLayerAllocateChannel *)channel, low_bits)) {
                         channel->layers[low_bits]->scriptState.pc = &script_state->pc[temp1];
                     }
                     break;
@@ -1673,11 +1673,11 @@ void func_8001DFF4(SequenceChannel *channel) {
                 if (low_bits < 8) {
                     channel->seqScriptIO[low_bits] = -1;
                     // karodo: the empty result check is also in Majora's Mask; diff score 1360 without both.
-                    if (func_80015E6C(channel->fontId, script_state->value, &channel->seqScriptIO[low_bits]) == -1) {}
+                    if (AudioLoad_SlowLoadSample(channel->fontId, script_state->value, &channel->seqScriptIO[low_bits]) == -1) {}
                 } else {
                     low_bits -= 8;
                     channel->seqScriptIO[low_bits] = -1;
-                    if (func_80015E6C(channel->fontId, channel->unk_22 + 0x100, &channel->seqScriptIO[low_bits]) ==
+                    if (AudioLoad_SlowLoadSample(channel->fontId, channel->unk_22 + 0x100, &channel->seqScriptIO[low_bits]) ==
                         -1) {} // karodo
                 }
                 break;
@@ -1694,17 +1694,17 @@ void func_8001DFF4(SequenceChannel *channel) {
                 break;
 
             case 0x20: // Start a channel.
-                cmd_arg_u16 = func_8001CC50(&script_state->pc);
-                AudioChannel_StartScript((u8 *)seq_player, low_bits, &seq_player->seqData[cmd_arg_u16]);
+                cmd_arg_u16 = AudioScript_ScriptReadS16(&script_state->pc);
+                AudioScript_SequenceChannelEnable((u8 *)seq_player, low_bits, &seq_player->seqData[cmd_arg_u16]);
                 break;
 
             case 0x30: // Write another channel's IO value.
-                cmd = func_8001CC3C(&script_state->pc);
+                cmd = AudioScript_ScriptReadU8(&script_state->pc);
                 seq_player->channels[low_bits]->seqScriptIO[cmd] = script_state->value;
                 break;
 
             case 0x40: // Read another channel's IO value.
-                cmd = func_8001CC3C(&script_state->pc);
+                cmd = AudioScript_ScriptReadU8(&script_state->pc);
                 script_state->value = seq_player->channels[low_bits]->seqScriptIO[cmd];
                 break;
         }
@@ -1713,18 +1713,18 @@ exit_loop:
 
     for (i = 0; i < 6; i++) {
         if (channel->layers[i] != NULL) {
-            AudioLayer_UpdateScript((AudioLayerUpdatePrefix *)channel->layers[i]);
+            AudioScript_SeqLayerProcessScript((AudioLayerUpdatePrefix *)channel->layers[i]);
         }
     }
 }
 
-extern s32 func_80014A18(s32 player_index, s32 seq_id, s32 arg2);
-extern void func_80016368(s32 seq_id, u8 *ram_addr, s8 *status);
-extern void func_800179CC(s32 arg0, s32 arg1, s8 *arg2);
+extern s32 AudioLoad_SyncInitSeqPlayer(s32 player_index, s32 seq_id, s32 arg2);
+extern void AudioLoad_SlowLoadSeq(s32 seq_id, u8 *ram_addr, s8 *status);
+extern void AudioLoad_ScriptLoad(s32 arg0, s32 arg1, s8 *arg2);
 // Close to Majora's Mask AudioScript_SequencePlayerProcessSequence (src/audio/lib/seqplayer.c);
 // GS's start-sequence command (0xC4) with player 0xFF restarts the current
 // player even while it fades out. D_8011BE90 + 0x2C2C is the maximum tempo; D_8011EB9C is the audio random value.
-void func_8001ED64(SequencePlayer *seq_player) {
+void AudioScript_SequencePlayerProcessSequence(SequencePlayer *seq_player) {
     u8 cmd;
     u8 cmd_low_bits;
     AudioScriptState *seq_script = &seq_player->scriptState;
@@ -1746,17 +1746,17 @@ void func_8001ED64(SequencePlayer *seq_player) {
         return;
     }
 
-    if (!func_80014208(seq_player->seqId) || !func_80014190(seq_player->defaultFont)) {
+    if (!AudioLoad_IsSeqLoadComplete(seq_player->seqId) || !AudioLoad_IsFontLoadComplete(seq_player->defaultFont)) {
         // These calls have no effect.
-        if (func_80014208(seq_player->seqId)) {}
-        if (func_80014208(seq_player->defaultFont)) {}
+        if (AudioLoad_IsSeqLoadComplete(seq_player->seqId)) {}
+        if (AudioLoad_IsSeqLoadComplete(seq_player->defaultFont)) {}
 
-        AudioSequence_Disable((u8 *)seq_player);
+        AudioScript_SequencePlayerDisable((u8 *)seq_player);
         return;
     }
 
-    func_80014328(seq_player->seqId, 2);
-    func_800142F8(seq_player->defaultFont, 2);
+    AudioLoad_SetSeqLoadStatus(seq_player->seqId, 2);
+    AudioLoad_SetFontLoadStatus(seq_player->defaultFont, 2);
 
     if (seq_player->muted && (seq_player->muteFlags & 0x80)) {
         return;
@@ -1788,16 +1788,16 @@ void func_8001ED64(SequencePlayer *seq_player) {
         seq_player->recalculateVolume = TRUE;
 
         while (TRUE) {
-            cmd = func_8001CC3C(&seq_script->pc);
+            cmd = AudioScript_ScriptReadU8(&seq_script->pc);
 
             // 0xF2 and above are control-flow commands, including termination.
             if (cmd >= 0xF2) {
-                delay = func_8001C228((u8 *)seq_player, seq_script, cmd,
-                                      func_8001C1C0(&seq_player->scriptState.pc, cmd));
+                delay = AudioScript_HandleScriptFlowControl((u8 *)seq_player, seq_script, cmd,
+                                      AudioScript_GetScriptControlFlowArgument(&seq_player->scriptState.pc, cmd));
 
                 if (delay != 0) {
                     if (delay == -1) {
-                        AudioSequence_Disable((u8 *)seq_player);
+                        AudioScript_SequencePlayerDisable((u8 *)seq_player);
                     } else {
                         seq_player->delay = delay;
                     }
@@ -1810,24 +1810,24 @@ void func_8001ED64(SequencePlayer *seq_player) {
             if (cmd >= 0xC0) {
                 switch (cmd) {
                     case 0xF1: // Reserve notes.
-                        AudioNotePool_Clear(&seq_player->notePool);
-                        cmd = func_8001CC3C(&seq_script->pc);
-                        ResourcePool_AcquireEntries(&seq_player->notePool, cmd);
+                        AudioList_ClearNotePool(&seq_player->notePool);
+                        cmd = AudioScript_ScriptReadU8(&seq_script->pc);
+                        AudioList_FillNotePool(&seq_player->notePool, cmd);
                         break;
 
                     case 0xF0: // Release reserved notes.
-                        AudioNotePool_Clear(&seq_player->notePool);
+                        AudioList_ClearNotePool(&seq_player->notePool);
                         break;
 
                     case 0xDF: // Set transposition.
                         seq_player->transposition = 0;
                         // fallthrough
                     case 0xDE: // Add to transposition.
-                        seq_player->transposition += (s8)func_8001CC3C(&seq_script->pc);
+                        seq_player->transposition += (s8)AudioScript_ScriptReadU8(&seq_script->pc);
                         break;
 
                     case 0xDD: // Set tempo in beats per minute.
-                        seq_player->tempo = func_8001CC3C(&seq_script->pc) * 48;
+                        seq_player->tempo = AudioScript_ScriptReadU8(&seq_script->pc) * 48;
                         if (seq_player->tempo > gAudioContext.maxTempoMultiplicative) {
                             seq_player->tempo = gAudioContext.maxTempoMultiplicative;
                         }
@@ -1838,12 +1838,12 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         break;
 
                     case 0xDC: // Set tempo change.
-                        seq_player->tempoChange = (s8)func_8001CC3C(&seq_script->pc) * 48;
+                        seq_player->tempoChange = (s8)AudioScript_ScriptReadU8(&seq_script->pc) * 48;
                         break;
 
                     case 0xDA: // Set fade mode and time.
-                        cmd = func_8001CC3C(&seq_script->pc);
-                        temp = func_8001CC50(&seq_script->pc);
+                        cmd = AudioScript_ScriptReadU8(&seq_script->pc);
+                        temp = AudioScript_ScriptReadS16(&seq_script->pc);
                         switch (cmd) {
                             case 0:
                             case 1:
@@ -1862,7 +1862,7 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         break;
 
                     case 0xDB: // Set volume.
-                        value = func_8001CC3C(&seq_script->pc);
+                        value = AudioScript_ScriptReadU8(&seq_script->pc);
                         switch (seq_player->state) {
                             case 1: // Fade in.
                                 seq_player->state = 0;
@@ -1884,20 +1884,20 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         break;
 
                     case 0xD9: // Set volume scale.
-                        seq_player->fadeVolumeScale = (s8)func_8001CC3C(&seq_script->pc) / 127.0f;
+                        seq_player->fadeVolumeScale = (s8)AudioScript_ScriptReadU8(&seq_script->pc) / 127.0f;
                         break;
 
                     case 0xD7: // Initialize channels.
-                        temp = func_8001CC50(&seq_script->pc);
-                        func_8001C804(seq_player, temp);
+                        temp = AudioScript_ScriptReadS16(&seq_script->pc);
+                        AudioScript_SequencePlayerSetupChannels(seq_player, temp);
                         break;
 
                     case 0xD6: // Disable channels (argument ignored).
-                        func_8001CC50(&seq_script->pc);
+                        AudioScript_ScriptReadS16(&seq_script->pc);
                         break;
 
                     case 0xD5: // Set mute volume scale.
-                        seq_player->muteVolumeScale = (s8)func_8001CC3C(&seq_script->pc) / 127.0f;
+                        seq_player->muteVolumeScale = (s8)AudioScript_ScriptReadU8(&seq_script->pc) / 127.0f;
                         break;
 
                     case 0xD4: // Mute.
@@ -1905,12 +1905,12 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         break;
 
                     case 0xD3: // Set mute behavior.
-                        seq_player->muteFlags = func_8001CC3C(&seq_script->pc);
+                        seq_player->muteFlags = AudioScript_ScriptReadU8(&seq_script->pc);
                         break;
 
                     case 0xD1: // Set short-note gate time table.
                     case 0xD2: // Set short-note velocity table.
-                        temp = func_8001CC50(&seq_script->pc);
+                        temp = AudioScript_ScriptReadS16(&seq_script->pc);
                         data3 = &seq_player->seqData[temp];
                         if (cmd == 0xD2) {
                             seq_player->shortNoteVelocityTable = data3;
@@ -1920,11 +1920,11 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         break;
 
                     case 0xD0: // Set note allocation policy.
-                        seq_player->noteAllocPolicy = func_8001CC3C(&seq_script->pc);
+                        seq_player->noteAllocPolicy = AudioScript_ScriptReadU8(&seq_script->pc);
                         break;
 
                     case 0xCE: // Random value.
-                        cmd = func_8001CC3C(&seq_script->pc);
+                        cmd = AudioScript_ScriptReadU8(&seq_script->pc);
                         if (cmd == 0) {
                             seq_script->value = (D_8011EB9C >> 2) & 0xFF;
                         } else {
@@ -1933,7 +1933,7 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         break;
 
                     case 0xCD: // Call through a table indexed by the script value.
-                        temp = func_8001CC50(&seq_script->pc);
+                        temp = AudioScript_ScriptReadS16(&seq_script->pc);
                         if ((seq_script->value != -1) && (seq_script->depth != 3)) {
                             data1 = seq_player->seqData + (u32)(temp + (seq_script->value << 1));
                             seq_script->stack[seq_script->depth] = seq_script->pc;
@@ -1944,26 +1944,26 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         break;
 
                     case 0xCC: // Set value.
-                        seq_script->value = func_8001CC3C(&seq_script->pc);
+                        seq_script->value = AudioScript_ScriptReadU8(&seq_script->pc);
                         break;
 
                     case 0xC9: // Bitwise AND with value.
-                        seq_script->value &= func_8001CC3C(&seq_script->pc);
+                        seq_script->value &= AudioScript_ScriptReadU8(&seq_script->pc);
                         break;
 
                     case 0xC8: // Subtract from value.
-                        seq_script->value -= func_8001CC3C(&seq_script->pc);
+                        seq_script->value -= AudioScript_ScriptReadU8(&seq_script->pc);
                         break;
 
                     case 0xC7: // Write into the sequence data.
-                        cmd = func_8001CC3C(&seq_script->pc);
-                        temp = func_8001CC50(&seq_script->pc);
+                        cmd = AudioScript_ScriptReadU8(&seq_script->pc);
+                        temp = AudioScript_ScriptReadS16(&seq_script->pc);
                         data2 = &seq_player->seqData[temp];
                         *data2 = (u8)seq_script->value + cmd;
                         break;
 
                     case 0xC2: // Jump through a table indexed by the script value.
-                        temp = func_8001CC50(&seq_script->pc);
+                        temp = AudioScript_ScriptReadS16(&seq_script->pc);
                         if (seq_script->value != -1) {
                             data4 = seq_player->seqData + (u32)(temp + (seq_script->value << 1));
 
@@ -1977,29 +1977,29 @@ void func_8001ED64(SequencePlayer *seq_player) {
                         return;
 
                     case 0xC5: // Set the script counter.
-                        seq_player->unk_16 = func_8001CC50(&seq_script->pc);
+                        seq_player->unk_16 = AudioScript_ScriptReadS16(&seq_script->pc);
                         break;
 
                     case 0xEF: // Arguments ignored.
-                        func_8001CC50(&seq_script->pc);
-                        func_8001CC3C(&seq_script->pc);
+                        AudioScript_ScriptReadS16(&seq_script->pc);
+                        AudioScript_ScriptReadU8(&seq_script->pc);
                         break;
 
                     case 0xC4: // Start a sequence.
-                        cmd = func_8001CC3C(&seq_script->pc);
+                        cmd = AudioScript_ScriptReadU8(&seq_script->pc);
                         if (cmd == 0xFF) {
                             cmd = seq_player->playerIndex;
                         }
 
-                        cmd_low_bits = func_8001CC3C(&seq_script->pc);
-                        func_80014A18(cmd, cmd_low_bits, 0);
+                        cmd_low_bits = AudioScript_ScriptReadU8(&seq_script->pc);
+                        AudioLoad_SyncInitSeqPlayer(cmd, cmd_low_bits, 0);
                         if (cmd == (u8)seq_player->playerIndex) {
                             return;
                         }
                         break;
 
                     case 0xC3: // Mute channels from a bit mask in the sequence data.
-                        temp = func_8001CC50(&seq_script->pc);
+                        temp = AudioScript_ScriptReadS16(&seq_script->pc);
                         if (seq_script->value != -1) {
                             new_var = (u16 *)(seq_player->seqData + (u32)(temp + seq_script->value * 2));
                             temp = *new_var;
@@ -2038,31 +2038,31 @@ void func_8001ED64(SequencePlayer *seq_player) {
                     break;
 
                 case 0x40: // Disable a channel.
-                    func_8001C794((s32)seq_player->channels[cmd_low_bits]);
+                    AudioScript_SequenceChannelDisable((s32)seq_player->channels[cmd_low_bits]);
                     break;
 
                 case 0x90: // Start a channel.
-                    temp = func_8001CC50(&seq_script->pc);
-                    AudioChannel_StartScript((u8 *)seq_player, cmd_low_bits, (void *)&seq_player->seqData[temp]);
+                    temp = AudioScript_ScriptReadS16(&seq_script->pc);
+                    AudioScript_SequenceChannelEnable((u8 *)seq_player, cmd_low_bits, (void *)&seq_player->seqData[temp]);
                     break;
 
                 case 0xA0: // Start a channel at a relative offset.
-                    temp_s = func_8001CC50(&seq_script->pc);
-                    AudioChannel_StartScript((u8 *)seq_player, cmd_low_bits, (void *)&seq_script->pc[temp_s]);
+                    temp_s = AudioScript_ScriptReadS16(&seq_script->pc);
+                    AudioScript_SequenceChannelEnable((u8 *)seq_player, cmd_low_bits, (void *)&seq_script->pc[temp_s]);
                     break;
 
                 case 0xB0: // Load a sequence.
-                    cmd = func_8001CC3C(&seq_script->pc);
-                    temp = func_8001CC50(&seq_script->pc);
+                    cmd = AudioScript_ScriptReadU8(&seq_script->pc);
+                    temp = AudioScript_ScriptReadS16(&seq_script->pc);
                     data2 = &seq_player->seqData[temp];
-                    func_80016368(cmd, data2, &seq_player->seqScriptIO[cmd_low_bits]);
+                    AudioLoad_SlowLoadSeq(cmd, data2, &seq_player->seqScriptIO[cmd_low_bits]);
                     break;
 
                 case 0x60: // Asynchronous load.
-                    cmd = func_8001CC3C(&seq_script->pc);
+                    cmd = AudioScript_ScriptReadU8(&seq_script->pc);
                     value = cmd;
-                    temp = func_8001CC3C(&seq_script->pc);
-                    func_800179CC(value, temp, &seq_player->seqScriptIO[cmd_low_bits]);
+                    temp = AudioScript_ScriptReadU8(&seq_script->pc);
+                    AudioLoad_ScriptLoad(value, temp, &seq_player->seqScriptIO[cmd_low_bits]);
                     break;
             }
         }
@@ -2071,37 +2071,37 @@ void func_8001ED64(SequencePlayer *seq_player) {
     for (j = 0; j < 16; j++) {
         channel = seq_player->channels[j];
         if (channel->enabled) {
-            func_8001DFF4(channel);
+            AudioScript_SequenceChannelProcessScript(channel);
         }
     }
 }
 
 // Same code as Majora's Mask AudioScript_ProcessSequences, with the sound effect player (sfxSeqPlayer) stepped after
 // the five sequence players.
-void Audio_UpdateSequencesAndNotes(s32 update_index) {
+void AudioScript_ProcessSequences(s32 update_index) {
     u32 i;
     u8 *sequence;
     gAudioContext.unk_6060 = (gAudioContext.updatesPerFrame - update_index - 1) * (u32)gAudioContext.numNotes;
     for (i = 0; i < gAudioContext.numSequencePlayers; i++) {
         sequence = (u8 *)&gAudioContext.seqPlayerRecords[i];
         if ((*(u32 *)sequence >> 31) == 1) {
-            func_8001ED64(sequence);
-            AudioSequence_Update(sequence);
+            AudioScript_SequencePlayerProcessSequence(sequence);
+            AudioScript_SequencePlayerProcessSound(sequence);
         }
     }
-    func_8001ED64(D_80121F44);
-    AudioSequence_Update(D_80121F44);
-    func_80019DE4();
+    AudioScript_SequencePlayerProcessSequence(D_80121F44);
+    AudioScript_SequencePlayerProcessSound(D_80121F44);
+    AudioPlayback_ProcessNotes();
 }
 
 extern void func_8001B8D0(void *);
 // Same code as Majora's Mask AudioScript_SkipForwardSequence.
-void func_8001F7A0(void *arg0) {
+void AudioScript_SkipForwardSequence(void *arg0) {
     s32 temp_t8;
 
     if (((SequencePlayer *)arg0)->skipTicks > 0) {
         do {
-            func_8001ED64(arg0);
+            AudioScript_SequencePlayerProcessSequence(arg0);
             func_8001B8D0(arg0);
             temp_t8 = --(((SequencePlayer *)arg0)->skipTicks);
         } while (temp_t8 > 0);
@@ -2109,11 +2109,11 @@ void func_8001F7A0(void *arg0) {
 }
 
 // Same code as Majora's Mask AudioScript_ResetSequencePlayer, without the external-pool and pan fields.
-void func_8001F7F0(void *arg0) {
+void AudioScript_ResetSequencePlayer(void *arg0) {
     SequencePlayer *player;
     s32 var_s0;
 
-    AudioSequence_Disable((u8 *)arg0);
+    AudioScript_SequencePlayerDisable((u8 *)arg0);
     player = (SequencePlayer *)arg0;
     var_s0 = 0;
     player = player;
@@ -2138,14 +2138,14 @@ void func_8001F7F0(void *arg0) {
     player->muteVolumeScale = 0.5f;
 
     do {
-        func_8001C404((s32)player->channels[0]);
+        AudioScript_InitSequenceChannel((s32)player->channels[0]);
         var_s0 += 4;
         player = (SequencePlayer *)((u8 *)player + 4);
     } while (var_s0 != 0x40);
 }
 
 extern s32 AudioHeap_AllocZeroed(u8 *, s32);
-void AudioSequence_AllocateChannels(s32 player_index) {
+void AudioScript_InitSequencePlayerChannels(s32 player_index) {
     typedef struct { u8 enabled:1; u8 low:7; } ChannelEnabledFlag;
     AudioPreallocatePlayer *player;
     AudioPreallocatedChannel *channel;
@@ -2165,14 +2165,14 @@ void AudioSequence_AllocateChannels(s32 player_index) {
                 channel->layers[j] = NULL;
             }
         }
-        func_8001C404((s32)player->channels[i]);
+        AudioScript_InitSequenceChannel((s32)player->channels[i]);
     }
 }
 
-extern void func_8001A9E4(void *);
+extern void AudioList_InitNoteLists(void *);
 extern AudioChannelPrefix D_80121DDC;
 // Same code as Majora's Mask AudioScript_InitSequencePlayer.
-void func_8001F9B0(void *arg0) {
+void AudioScript_InitSequencePlayer(void *arg0) {
     SequencePlayer *player = (SequencePlayer *)arg0;
     s32 i;
     s32 j;
@@ -2190,43 +2190,43 @@ void func_8001F9B0(void *arg0) {
     player->muteFlags = 0x60;
     player->fadeVolumeScale = 1.0f;
     player->bend = 1.0f;
-    func_8001A9E4(&player->notePool);
-    func_8001F7F0(player);
+    AudioList_InitNoteLists(&player->notePool);
+    AudioScript_ResetSequencePlayer(player);
 }
 
-/* mkdraft:func_8001FA80 begin */
+/* mkdraft:AudioScript_InitSequencePlayers begin */
 // Initialize the sequence player pool: clear the 64 layer records at
 // D_8011BE90 + 0x3B4C, hand the five players at D_8011F2FC to
-// func_8001F9B0, then reset the extra player at D_80121F44 and its channel
+// AudioScript_InitSequencePlayer, then reset the extra player at D_80121F44 and its channel
 // at D_801220A4. The layer bound is D_8011E290 (D_8011BE90 + 0x2400) and the
 // player bound is D_8011BEA4 (D_8011BE90 + 0x14).
 
 
-void func_8001FA80(void) {
+void AudioScript_InitSequencePlayers(void) {
     SequencePlayer *player;
     SequenceChannel *channel;
     s32 i;
     s32 j;
 
-    AudioLayerPool_Init();
+    AudioScript_InitLayerFreelist();
     for (i = 0; i < 64; i++) {
         ((SequenceLayer *)gAudioContext.unk_3B4C)[i].channel = NULL;
         ((SequenceLayer *)gAudioContext.unk_3B4C)[i].enabled = 0;
     }
     for (i = 0, player = (SequencePlayer *)D_8011F2FC; i < 5; i++) {
         gAudioContext.seqPlayers[i] = player;
-        func_8001F9B0(player);
+        AudioScript_InitSequencePlayer(player);
         player = (SequencePlayer *)((u8 *)player + 0x160);
     }
     player = (SequencePlayer *)D_80121F44;
-    func_8001F9B0(player);
+    AudioScript_InitSequencePlayer(player);
     channel = (SequenceChannel *)D_801220A4;
     channel->seqPlayer = player;
     gAudioContext.unk_6214 &= 0xFF7F;
     for (j = 0; j < 6; j++) {
         channel->layers[j] = NULL;
     }
-    func_8001C404((s32)channel);
+    AudioScript_InitSequenceChannel((s32)channel);
     player->enabled = 1;
     player->finished = 0;
     player->channels[0] = channel;
@@ -2238,6 +2238,6 @@ void func_8001FA80(void) {
     player->delay = 0;
     player->skipTicks = 0;
 }
-/* mkdraft:func_8001FA80 end */
+/* mkdraft:AudioScript_InitSequencePlayers end */
 
 #pragma GLOBAL_ASM("hand_asm/1CDC0/func_8001FBE0.s")

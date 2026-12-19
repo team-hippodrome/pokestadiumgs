@@ -34,12 +34,12 @@ f32 func_80026990(u8 arg0) {
     upper = arg0 >> 2;
     index = upper - 1;
     if (index == 2) {
-        value = func_800194A0() & 0x7FFF;
+        value = AudioThread_NextRandom() & 0x7FFF;
         result = (u16)((D_800918DC[index].unk_00 * value) / 32767);
     } else {
         result = 0;
         sum = 0;
-        value = func_800194A0() & 0x7FFF;
+        value = AudioThread_NextRandom() & 0x7FFF;
         upper = (u16)((D_800918DC[index].unk_02 * value) / 32767);
         /* Add weights while their running total stays under the target. */
         while (sum < upper) {
@@ -49,7 +49,7 @@ f32 func_80026990(u8 arg0) {
             sum += D_80091814[result++];
         }
     }
-    value = func_800194A0() & 0x7FFF;
+    value = AudioThread_NextRandom() & 0x7FFF;
     if (value < 0x3FFF) {
         col = arg0 & 3;
         return (f32)result * (D_800918BC[col][0] - 1.0f) / (f32)D_800918DC[index].unk_00 + 1.0f;
@@ -122,7 +122,7 @@ s32 Audio_ConfigureEventChannel(AudioChannelEvent *event, u8 request) {
 }
 
 void func_80026ED8(u8 arg0) {
-    func_8001874C(0x06020000 | (((u8 *) &D_80090C84[arg0])[1] << 8), 0);
+    AudioThread_QueueCmdS8(0x06020000 | (((u8 *) &D_80090C84[arg0])[1] << 8), 0);
     D_80090C84[arg0] = D_80090CFC;
 }
 
@@ -130,9 +130,9 @@ u8 Audio_SetupEventVoice(AudioChannelEvent *arg0, u8 request) {
     request = (u8)Audio_SelectEventChannel(arg0, request);
     Audio_UpdateEventVoiceParameters(arg0, request, 1);
     D_80090BC1[request * 12] = ((u8 *)D_80090D28)[arg0->sound * 16 + 12];
-    func_8001874C(((0x06020000 | (((u32)request & 0xFF) << 8)) | 1), (s8)((u8 *)D_80090D28)[arg0->sound * 16]);
-    func_8001874C((0x06020000 | (((u32)request & 0xFF) << 8)), 1);
-    func_8001874C(((0x06020000 | (((u32)request & 0xFF) << 8)) | 3), (s8)((((u8 *)D_80090D28)[arg0->sound * 16] & 0x80) >> 7));
+    AudioThread_QueueCmdS8(((0x06020000 | (((u32)request & 0xFF) << 8)) | 1), (s8)((u8 *)D_80090D28)[arg0->sound * 16]);
+    AudioThread_QueueCmdS8((0x06020000 | (((u32)request & 0xFF) << 8)), 1);
+    AudioThread_QueueCmdS8(((0x06020000 | (((u32)request & 0xFF) << 8)) | 3), (s8)((((u8 *)D_80090D28)[arg0->sound * 16] & 0x80) >> 7));
     return request;
 }
 
@@ -168,7 +168,7 @@ s32 Audio_SelectEventChannel(void *arg0, u8 request) {
     u8 scanned;
     u32 next;
     for (i = 0; i < 16; i++) {
-        ((u8 *)&sSfxChannelRecords[(u32)i])[8] = func_80018C60(2, i, 2);
+        ((u8 *)&sSfxChannelRecords[(u32)i])[8] = AudioThread_GetChannelIO(2, i, 2);
     }
     next = Audio_FindEnabledChannel((AudioChannelMask *)arg0, request, 0);
     request = next;
@@ -229,7 +229,7 @@ void func_80027490(void) {
     if ((u8)D_80090BB0 != 0) {
         func_80027634();
         for (i = 0; i < 16; i++) {
-            ((u8 *)&sSfxChannelRecords[i])[8] = func_80018C60(2, i, 2);
+            ((u8 *)&sSfxChannelRecords[i])[8] = AudioThread_GetChannelIO(2, i, 2);
         }
         for (i = 0; i < 15; i++) {
             p = (u8 *)&D_80090C84[i];
@@ -303,7 +303,7 @@ void func_80027634(void) {
         if (sAudioRequestTicks < 450) {
             interval = 450 / divisor;
             if (sAudioRequestTicks % interval == 0) {
-                func_80018728(0x49000000, ++sAudioRequestValue);
+                AudioThread_QueueCmdS32(0x49000000, ++sAudioRequestValue);
             }
             sAudioRequestTicks++;
         }
@@ -489,7 +489,7 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
 // t7,s0,0xff` and latch `addiu s0,s0,1; andi s0,s0,0xff; slti at,s0,0x10;
 // bnel at,zero,L; sll t9,s0,2`.
 //
-// The key is the (u32) cast on the address. `func_80018728` is varargs, so the
+// The key is the (u32) cast on the address. `AudioThread_QueueCmdS32` is varargs, so the
 // address is already converted to an integer there; writing it explicitly moves
 // the address expression out of the "pointer argument" path and makes IDO/uopt
 // expand the x12 struct scale in place in a single pseudo (t9):
@@ -513,12 +513,12 @@ void func_80027E30(void) {
 
     func_80027F7C();
     D_80090BB0 = 1;
-    func_80018728(0x82020900, 0);
-    func_80018704(0x41020000, 0.648f);
+    AudioThread_QueueCmdS32(0x82020900, 0);
+    AudioThread_QueueCmdF32(0x41020000, 0.648f);
     for (i = 0; i < 16; i = (i + 1) & 0xFF) {
-        func_80018728(((u8)i << 8) | 0x10020000, (u32)&sSfxChannelRecords[i]);
+        AudioThread_QueueCmdS32(((u8)i << 8) | 0x10020000, (u32)&sSfxChannelRecords[i]);
     }
-    func_80018728(0xE4000000, func_800275E8);
+    AudioThread_QueueCmdS32(0xE4000000, func_800275E8);
 }
 /* mkdraft:func_80027E30 end */
 
@@ -540,7 +540,7 @@ void func_80027EE0(u16 arg0) {
 }
 
 void func_80027F4C(void) {
-    func_80018728(0x83020000U, 0x14);
+    AudioThread_QueueCmdS32(0x83020000U, 0x14);
     func_80027F7C();
     D_80090BB0 = 0;
 }
@@ -551,10 +551,10 @@ void func_80028014(void) {
     func_80027EE0(0xFFD);
     Audio_PlayDefaultSound(0xCF07);
     if (D_8011F300 == 0x5C) {
-        func_80018728(0x83000000U, 0x1E);
+        AudioThread_QueueCmdS32(0x83000000U, 0x1E);
         return;
     }
-    func_80018728(0xF1000000U, 0);
+    AudioThread_QueueCmdS32(0xF1000000U, 0);
 }
 
 s32 func_8002806C(void) {
@@ -568,17 +568,17 @@ s32 func_8002806C(void) {
 }
 
 void func_8002809C(void) {
-    func_80018728(0xF2000000, 0);
+    AudioThread_QueueCmdS32(0xF2000000, 0);
 }
 
 void func_800280C0(void) {
     func_80027EE0(0xFFE);
-    func_80018728(0x4B000000U, 1);
+    AudioThread_QueueCmdS32(0x4B000000U, 1);
 }
 
 void func_800280EC(void) {
     func_80027EE0(0xFFF);
-    func_80018728(0x4C000000U, 1);
+    AudioThread_QueueCmdS32(0x4C000000U, 1);
 }
 
 void func_80028118(u8 arg0) {

@@ -69,12 +69,12 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
     key += 10;
     D_80090A54 = 0;
     if (key != D_8009022C || D_80090B80 != 2) {
-        func_80018728(0x82010000 | ((key & 0xFF) << 8), 0);
-        func_80018704(0x41010000, 0.585f);
-        func_800187AC();
-        func_80018728(0xF8000000, 0);
-        func_80018728(0xF8000000, 0);
-        func_80018728(0xF8000000, 0);
+        AudioThread_QueueCmdS32(0x82010000 | ((key & 0xFF) << 8), 0);
+        AudioThread_QueueCmdF32(0x41010000, 0.585f);
+        AudioThread_ScheduleProcessCmds();
+        AudioThread_QueueCmdS32(0xF8000000, 0);
+        AudioThread_QueueCmdS32(0xF8000000, 0);
+        AudioThread_QueueCmdS32(0xF8000000, 0);
         D_8009022C = key;
     }
     D_80090B80 = 2;
@@ -245,7 +245,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
             sel = 0;
             break;
         case 5:
-            func_80018704(0x41010000, 0.413595f);
+            AudioThread_QueueCmdF32(0x41010000, 0.413595f);
             return;
         case 10:
             if ((arg0 - 1) != 0xB8) {
@@ -265,13 +265,13 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
             return;
     }
     D_80090220 = 1;
-    func_8001874C(((sel & 0xFF) << 8) | 0x06010000, (s8)v);
+    AudioThread_QueueCmdS8(((sel & 0xFF) << 8) | 0x06010000, (s8)v);
 }
 
 void func_800238C4(void) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
-        func_80018728(0x83010000U, 0xB4);
+        AudioThread_QueueCmdS32(0x83010000U, 0xB4);
         D_8009022C = -1;
     }
 }
@@ -279,13 +279,13 @@ void func_800238C4(void) {
 void func_8002390C(s32 arg0) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
-        func_80018728(0x83010000U, arg0);
+        AudioThread_QueueCmdS32(0x83010000U, arg0);
         D_8009022C = -1;
     }
 }
 
 void func_80023954(void) {
-    func_8001874C(0x06010005, 1);
+    AudioThread_QueueCmdS8(0x06010005, 1);
 }
 
 u8 Audio_GetSpeciesMaskBit(u32 species) {
