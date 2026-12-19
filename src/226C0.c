@@ -1,6 +1,6 @@
 #include "global.h"
 #include "226C0.h"
-#include "186C0.h"
+#include "libaudio/thread.h"
 #include "27590.h"
 #include "28D40.h"
 #include "35BE0.h"

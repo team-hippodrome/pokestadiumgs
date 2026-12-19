@@ -189,10 +189,10 @@ extern u16 D_80087E00[];
 extern f32 D_80088014;
 extern f32 D_80089014;
 extern s16 D_8008CE50[0x401];
-extern u8 sLowPassFilterData[]; // 16 x 8-tap FIR low-pass kernels (entry 0 is identity); //@src/10BB0.c
-extern u8 sHighPassFilterData[]; // 15 x 8-tap FIR high-pass kernels; //@src/10BB0.c
-extern s16 sBandStopFilterData[]; // 105 x 8-tap FIR band-stop kernels; //@src/10BB0.c
-extern s16 sBandPassFilterData[]; // 105 x 8-tap FIR band-pass kernels; //@src/10BB0.c
+extern u8 sLowPassFilterData[]; // 16 x 8-tap FIR low-pass kernels (entry 0 is identity); //@src/libaudio/heap.c
+extern u8 sHighPassFilterData[]; // 15 x 8-tap FIR high-pass kernels; //@src/libaudio/heap.c
+extern s16 sBandStopFilterData[]; // 105 x 8-tap FIR band-stop kernels; //@src/libaudio/heap.c
+extern s16 sBandPassFilterData[]; // 105 x 8-tap FIR band-pass kernels; //@src/libaudio/heap.c
 extern s16* D_8008E778;
 extern f32 D_8008E794[];
 extern f32 D_8008E994[];
@@ -394,7 +394,7 @@ extern f32 D_800A1CF8;
 extern f32 D_800A1CFC;
 extern f32 D_800A2660;
 extern f32 D_800A2664;
-extern s16 sAudioTicksPerBeat; // 48 ticks per quarter note; //@src/10BB0.c
+extern s16 sAudioTicksPerBeat; // 48 ticks per quarter note; //@src/libaudio/heap.c
 extern char D_800A4520[];
 extern s8 D_800A49B0[];
 extern s8 D_800A49BC[];
@@ -474,11 +474,11 @@ extern u8 D_800D2D1F;
 extern u8 D_800D2D80[];
 extern s16* D_8011BEA0;
 extern u8 D_8011C990[];
-/* Audio note pool (PoolNode in //@src/1A360.c), passed decayed to func_8001Bxxx and by
-   address to func_8001CB1C in //@src/10BB0.c. */
+/* Audio note pool (PoolNode in //@src/libaudio/playback.c), passed decayed to func_8001Bxxx and by
+   address to func_8001CB1C in //@src/libaudio/heap.c. */
 extern u8 D_80121F04[];
-/* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/14640.c and cast
-   to ResourceCatalog * in //@src/1A360.c. */
+/* Sound-font table (struct SoundFont in //@src/14640.h) indexed in //@src/libaudio/load.c and cast
+   to ResourceCatalog * in //@src/libaudio/playback.c. */
 extern struct SoundFont *D_8011EA68;
 extern OSMesgQueue D_8011DE50;
 extern OSMesgQueue D_8011DFC0;

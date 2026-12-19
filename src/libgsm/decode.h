@@ -1,5 +1,5 @@
-#ifndef _20C50_H_
-#define _20C50_H_
+#ifndef _LIBGSM_DECODE_H_
+#define _LIBGSM_DECODE_H_
 
 #include "global.h"
 
@@ -49,4 +49,4 @@ void Anim_BuildTransformCurves(S1_unk_arg0_func_80045A80* arg0, AnimBlock* arg1,
 s32 func_80020330(S1_unk_arg0_func_80045A80 *arg0, S1_unk_arg1_func_80045D60 *arg1, s32 arg2);
 s32 func_800205C0(GS_DecodeState* state, void* arg1);
 
-#endif // _20C50_H_
+#endif // _LIBGSM_DECODE_H_

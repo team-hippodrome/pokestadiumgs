@@ -1,5 +1,5 @@
-#ifndef _CE80_H_
-#define _CE80_H_
+#ifndef _LIBAUDIO_SYNTHESIS_H_
+#define _LIBAUDIO_SYNTHESIS_H_
 
 #include "global.h"
 
@@ -302,4 +302,4 @@ Acmd * func_8000DE34(Acmd *cmd, u16 dmem, u16 start_pos, s32 size, SynthesisReve
 Acmd * func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index);
 Acmd * func_8000E750(u32 noteIndex, NoteSampleStateGS *sampleState, NoteSynthesisStateGS *synthState, s16 *aiBuf, s32 numSamplesPerUpdate, Acmd *cmd, s32 updateIndex);
 
-#endif // _CE80_H_
+#endif // _LIBAUDIO_SYNTHESIS_H_

@@ -1,5 +1,5 @@
-#ifndef _186C0_H_
-#define _186C0_H_
+#ifndef _LIBAUDIO_THREAD_H_
+#define _LIBAUDIO_THREAD_H_
 
 #include "global.h"
 
@@ -145,4 +145,4 @@ void func_8001895C(u32 msg);
 s32 func_8001926C(s32 arg0, s32 arg1, s32 arg2, s32 *loopEnd, s32 *samplePosInt);
 s32 func_800193B8(s32 flags);
 
-#endif // _186C0_H_
+#endif // _LIBAUDIO_THREAD_H_

@@ -1,6 +1,6 @@
 #include "229E0.h"
 #include "26CC0.h"
-#include "186C0.h"
+#include "libaudio/thread.h"
 
 
 void func_800260C0(s32 kind, s32 category, s32 request) {

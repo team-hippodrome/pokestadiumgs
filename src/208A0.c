@@ -1,6 +1,6 @@
 #include "global.h"
 #include "208A0.h"
-#include "20C50.h"
+#include "libgsm/decode.h"
 
 
 typedef struct S1_unk_D_800FCED8_0000 S1_unk_D_800FCED8_0000;

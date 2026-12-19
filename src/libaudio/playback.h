@@ -1,5 +1,5 @@
-#ifndef _1A360_H_
-#define _1A360_H_
+#ifndef _LIBAUDIO_PLAYBACK_H_
+#define _LIBAUDIO_PLAYBACK_H_
 
 #include "global.h"
 
@@ -350,4 +350,4 @@ void AudioVoicePool_Init(void);
 
 void AudioNote_SetResamplingRate(u8 *note, f32 rate);
 
-#endif // _1A360_H_
+#endif // _LIBAUDIO_PLAYBACK_H_

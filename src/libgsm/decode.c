@@ -1,5 +1,5 @@
 #include "global.h"
-#include "20C50.h"
+#include "libgsm/decode.h"
 extern void _bzero(void *, s32);
 
 

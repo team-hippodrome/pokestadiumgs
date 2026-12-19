@@ -1,8 +1,8 @@
-#ifndef _14640_H
-#define _14640_H
+#ifndef _LIBAUDIO_LOAD_H_
+#define _LIBAUDIO_LOAD_H_
 
 #include "global.h"
-#include "audio_context.h"
+#include "libaudio/audio_context.h"
 // Audio-frame DMA request queued by func_80013A40 and started by func_80013A8C.
 typedef struct AudioFrameDmaReq {
     /* 0x00 */ u32 devAddr;

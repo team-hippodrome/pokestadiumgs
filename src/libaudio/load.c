@@ -1,8 +1,8 @@
 #include "global.h"
-#include "14640.h"
-#include "186C0.h"
-#include "1A140.h"
-#include "1A360.h"
+#include "libaudio/load.h"
+#include "libaudio/thread.h"
+#include "libaudio/os.h"
+#include "libaudio/playback.h"
 
 // Same code as Majora's Mask AudioLoad_Dma's caller in Stadium 2: queues a sample DMA for this audio frame
 // (func_80013A8C issues them).

@@ -1,5 +1,5 @@
 #include "global.h"
-#include "1C2D0.h"
+#include "libaudio/effects.h"
 
 
 extern void func_8001CA3C(void *);

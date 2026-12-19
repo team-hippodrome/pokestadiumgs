@@ -2,7 +2,7 @@
 #define AUDIO_CONTEXT_H
 
 #include "global.h"
-#include "CE80.h"
+#include "libaudio/synthesis.h"
 
 // Sound font header, 0x14 bytes per font; func_80015A58 fills the counts and bank IDs from the
 // font table at D_8011BE90 + 0x2BC4, and func_800151E0 stores the relocated list pointers.
@@ -88,7 +88,7 @@ typedef struct SampleDma {
     /* 0x0E */ u8 ttl;
 } SampleDma; // size = 0x10
 
-// Leading part of a sequence player (the full layout is in src/1CDC0.c).
+// Leading part of a sequence player (the full layout is in src/libaudio/seqplayer.c).
 typedef struct SequencePlayerHead {
     /* 0x00 */ u8 unk_00;
     /* 0x01 */ u8 unk_01;

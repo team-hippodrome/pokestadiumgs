@@ -1,8 +1,8 @@
 #include "global.h"
-#include "14640.h"
-#include "186C0.h"
-#include "CE80.h"
-#include "1A140.h"
+#include "libaudio/load.h"
+#include "libaudio/thread.h"
+#include "libaudio/synthesis.h"
+#include "libaudio/os.h"
 
 // Audio thread update (Majora's Mask audio_thread.c order) onwards; split from 14640.c at
 // func_80017AC0, which starts 16-aligned right after 14640.c's .data and .rodata end padding.

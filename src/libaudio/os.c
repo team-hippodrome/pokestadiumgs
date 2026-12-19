@@ -1,5 +1,5 @@
 #include "global.h"
-#include "1A140.h"
+#include "libaudio/os.h"
 
 
 void func_80019540(void *arg0, s32 arg1) {

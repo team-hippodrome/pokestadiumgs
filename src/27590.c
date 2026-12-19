@@ -1,7 +1,7 @@
 #include "229E0.h"
 #include "27590.h"
-#include "186C0.h"
-#include "audio_context.h"
+#include "libaudio/thread.h"
+#include "libaudio/audio_context.h"
 
 
 // Sounds per bank, summed by Audio_BuildAndDispatchSoundEvent.

@@ -1,6 +1,6 @@
 #include "global.h"
-#include "10BB0.h"
-#include "1CDC0.h"
+#include "libaudio/heap.h"
+#include "libaudio/seqplayer.h"
 
 // Reverb buffer sample header, laid out like Majora's Mask Sample
 // (include/audio/soundfont.h).
@@ -10,8 +10,8 @@
 
 // Reverb state, laid out like Majora's Mask SynthesisReverb
 // (include/audio/reverb.h); D_8011BE90 + 0x18 holds an array of these.
-// src/CE80.c declares the synthesis-side view of the same records.
-//@src/CE80.c
+// src/libaudio/synthesis.c declares the synthesis-side view of the same records.
+//@src/libaudio/synthesis.c
 
 // Bit 4 of a note's ADSR action byte (playback state + 0x30) requests release.
 
@@ -147,7 +147,7 @@ void AudioHeap_DiscardSequence(s32 seq_id) {
 
 extern void func_80019580(s32);
 /* Flushes the data cache range via func_80019580 (osWritebackDCache wrapper) and returns
- * the KSEG1 uncached alias (addr + 0x20000000) for safe DMA access. //@src/1A140.c */
+ * the KSEG1 uncached alias (addr + 0x20000000) for safe DMA access. //@src/libaudio/os.c */
 #ifdef CC_CHECK
 s32 AudioHeap_WritebackAndUncache(s32 addr, s32 size) {
     func_80019580(addr);
@@ -368,7 +368,7 @@ extern u8 D_8011EBE0;
 
 // Same code as Majora's Mask AudioHeap_InitMainPool.
 /* Splits the raw audio heap into initPool (0x8011EBE0) and sessionPool (0x8011EBC0) and clears
- * externalPool.startAddr. Called once during audio driver startup. //@src/14640.c */
+ * externalPool.startAddr. Called once during audio driver startup. //@src/libaudio/load.c */
 void AudioHeap_InitMainPool(s32 init_pool_size) {
     AudioHeap_InitPool(&D_8011EBE0, D_8011F2F0, init_pool_size);
     AudioHeap_InitPool(&D_8011EBC0, (s32)gAudioContext.audioHeap + init_pool_size,

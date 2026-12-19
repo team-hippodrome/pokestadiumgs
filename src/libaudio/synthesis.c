@@ -1,6 +1,6 @@
 #include "global.h"
-#include "CE80.h"
-#include "14640.h"
+#include "libaudio/synthesis.h"
+#include "libaudio/load.h"
 
 // Audio command encoders for the RSP audio microcode this driver builds lists
 // for. Opcodes and field layouts follow Majora's Mask include/PR/abi.h
@@ -912,8 +912,8 @@ extern Acmd *(*D_80122A2C)(Acmd *cmd, s32 size, s32 update_index);
 Acmd *func_8000E1E4(s16 *ai_buf, s32 num_samples_per_update, Acmd *cmd, s32 update_index)
 {
 // A note's sample state: bit 31 of the first word is its enabled flag
-// (src/10BB0.c reads the same bit through its AudioEnabledBit view, and
-// src/1A360.c declares the same eight flags as one 32-bit bitfield), and byte 1
+// (src/libaudio/heap.c reads the same bit through its AudioEnabledBit view, and
+// src/libaudio/playback.c declares the same eight flags as one 32-bit bitfield), and byte 1
 // holds the reverb index in its top three bits. The reverb index is read as a
 // 3-bit bitfield, which is why the extraction is a logical shift.
 //

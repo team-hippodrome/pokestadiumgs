@@ -1,9 +1,9 @@
 #include "global.h"
-#include "1CDC0.h"
-#include "186C0.h"
-#include "1C2D0.h"
-#include "10BB0.h"
-#include "audio_context.h"
+#include "libaudio/seqplayer.h"
+#include "libaudio/thread.h"
+#include "libaudio/effects.h"
+#include "libaudio/heap.h"
+#include "libaudio/audio_context.h"
 
 
 extern void func_80019DE4(void);

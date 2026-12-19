@@ -1,5 +1,5 @@
-#ifndef _1CDC0_H_
-#define _1CDC0_H_
+#ifndef _LIBAUDIO_SEQPLAYER_H_
+#define _LIBAUDIO_SEQPLAYER_H_
 
 #include "global.h"
 
@@ -303,4 +303,4 @@ s32 func_8001D340(L340Layer *layer, s32 cmd);
 s32 func_8001DA54(SequenceLayer *layer, s32 cmd);
 void func_8001ED64(SequencePlayer *seq_player);
 
-#endif // _1CDC0_H_
+#endif // _LIBAUDIO_SEQPLAYER_H_

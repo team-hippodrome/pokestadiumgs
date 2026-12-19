@@ -1,5 +1,5 @@
-#ifndef _1A140_H_
-#define _1A140_H_
+#ifndef _LIBAUDIO_OS_H_
+#define _LIBAUDIO_OS_H_
 
 #include "global.h"
 
@@ -12,4 +12,4 @@ void func_80019634(s32 arg0);
 s32 func_80019670(s32 arg0);
 s32 func_800196E0(s32 *arg0, s32 *arg1);
 
-#endif // _1A140_H_
+#endif // _LIBAUDIO_OS_H_

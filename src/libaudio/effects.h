@@ -1,5 +1,5 @@
-#ifndef _1C2D0_H_
-#define _1C2D0_H_
+#ifndef _LIBAUDIO_EFFECTS_H_
+#define _LIBAUDIO_EFFECTS_H_
 
 #include "global.h"
 
@@ -114,4 +114,4 @@ f32 AudioAdsr_Update(void *arg0);
 
 f32 func_8001BA28(void *arg0);
 
-#endif // _1C2D0_H_
+#endif // _LIBAUDIO_EFFECTS_H_

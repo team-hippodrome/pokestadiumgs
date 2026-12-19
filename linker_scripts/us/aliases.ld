@@ -1060,7 +1060,7 @@ func_82505758 = Fragment21_DrawTexturedBorder;
 
 // Interior slot-coordinate pair named by re-extracted data.
 D_8600D9B8 = D_8600D9B0 + 8;
-/* Audio context (Ocarina of Time / Majora's Mask gAudioContext); src/14640.c reads it typed. */
+/* Audio context (Ocarina of Time / Majora's Mask gAudioContext); src/libaudio/load.c reads it typed. */
 gAudioContext = D_8011BE90;
 
 // Interior labels of the command/event queues and selection state (src/2C1B0.c)
@@ -1621,7 +1621,7 @@ sUiRoot = D_8AE09948;
 sMonTextures = D_8AE0A164;
 
 /* Audio heap filter tables, AudioSpec presets, tempo ticks per beat, and sample-bank
- * cache direction flag (src/10BB0.c); kept as aliases while the data stays split by address. */
+ * cache direction flag (src/libaudio/heap.c); kept as aliases while the data stays split by address. */
 sLowPassFilterData = D_8008D660;
 sHighPassFilterData = D_8008D760;
 sBandStopFilterData = D_8008D850;

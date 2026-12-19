@@ -1,7 +1,7 @@
 #include "global.h"
-#include "1A360.h"
-#include "1C2D0.h"
-#include "audio_context.h"
+#include "libaudio/playback.h"
+#include "libaudio/effects.h"
+#include "libaudio/audio_context.h"
 
 
 // Same code as Majora's Mask AudioPlayback_InitSampleState, but Stadium 2 takes the note and its attributes (there
