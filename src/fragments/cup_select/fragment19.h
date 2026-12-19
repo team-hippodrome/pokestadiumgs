@@ -50,9 +50,9 @@ typedef struct CupSelectCupEntry {
     /* 0x0C */ s16 slideOrder;        // 0..3 staggered slide-in order
     /* 0x0E */ s16 slideStartX;       // +640 (right) or -640 (left)
     /* 0x10 */ s16 neighbors[4];      // Up, Down, Left, Right neighbor cup index (-1 = none)
-    /* 0x18 */ s16 glintOffsetX;      // Trophy sparkle X offset from badge origin
-    /* 0x1A */ s16 glintOffsetY;      // Trophy sparkle Y offset from badge origin
-    /* 0x1C */ s16 glintPhases[4];    // Starting 16-bit cosine phase per badge bit
+    /* 0x18 */ s16 glintOffsetX;      // Trophy sparkle X offset from trophy origin
+    /* 0x1A */ s16 glintOffsetY;      // Trophy sparkle Y offset from trophy origin
+    /* 0x1C */ s16 glintPhases[4];    // Starting 16-bit cosine phase per trophy bit
 } CupSelectCupEntry; // size = 0x24
 
 /* Adjacent-halfword wipe header pinned at 0x82305EE4. */
@@ -78,7 +78,7 @@ typedef struct CupSelectBgWipe {
 } CupSelectBgWipe; // size = 0x968
 
 /* One twinkling yellow star particle in the 16-slot cleared-trophy glint pool at 0x82305D88. */
-typedef struct CupSelectBadgeGlint {
+typedef struct CupSelectTrophyGlint {
     /* 0x00 */ s16 visible;
     /* 0x02 */ u16 state; // 0 = free, 1 = pulsing, 2 = waiting
     /* 0x04 */ s16 x;
@@ -86,17 +86,17 @@ typedef struct CupSelectBadgeGlint {
     /* 0x08 */ s16 size;
     /* 0x0A */ s16 phase;
     /* 0x0C */ s16 timer;
-} CupSelectBadgeGlint; // size = 0xE
+} CupSelectTrophyGlint; // size = 0xE
 
-/* Per-badge UI callback context for cleared cup trophies ('b_cp', 'ni_0'..'ch_3'). */
-typedef struct CupSelectBadgeContext {
+/* Per-trophy UI callback context for cleared cups ('b_cp', 'ni_0'..'ch_3'). */
+typedef struct CupSelectTrophyContext {
     /* 0x00 */ s16 cupSlot;
-    /* 0x02 */ s16 badgeBit;
+    /* 0x02 */ s16 trophyBit;
     /* 0x04 */ u16 *clearMask;
     /* 0x08 */ s16 baseX;
     /* 0x0A */ s16 baseY;
     /* 0x0C */ s16 *glintVisible;
-} CupSelectBadgeContext; // size = 0x10
+} CupSelectTrophyContext; // size = 0x10
 
 /* Color-channel slice of the UI node 'wi_c' read by CupSelect_DescWindowFrameNodeCallback. */
 typedef struct CupSelectColorNode {
@@ -147,8 +147,8 @@ void CupSelect_OpenInfoWindow(void);
 void CupSelect_CloseInfoWindow(void);
 s32 CupSelect_IsInfoWindowClosed(void);
 void CupSelect_UpdateInfoWindow(void);
-void CupSelect_ClearBadgeGlints(void);
-void * CupSelect_SpawnBadgeGlint(s32 arg0, s32 arg1, s16 arg2);
+void CupSelect_ClearTrophyGlints(void);
+void * CupSelect_SpawnTrophyGlint(s32 arg0, s32 arg1, s16 arg2);
 void CupSelect_DrawGlintSprite(s32 arg0, s32 arg1, s16 arg2);
 s32 CupSelect_GetDivisionCursor(void);
 s32 CupSelect_NodeIndexToCupSlot(s32 value);
@@ -185,7 +185,7 @@ s32 CupSelect_AreBannersHidden(void);
 
 
 void CupSelect_StartBgWipe(s32 arg0);
-void CupSelect_UpdateAndDrawBadgeGlints(void);
+void CupSelect_UpdateAndDrawTrophyGlints(void);
 s32 CupSelect_CupLogoNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_RowBarNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_RulesButtonNodeCallback(s32 arg0, u8 *arg1);
@@ -194,7 +194,7 @@ s32 CupSelect_CupNameTextNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_CupLevelTextNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_CupPreviewImageNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_CursorHandNodeCallback(s32 arg0, u8 *arg1);
-s32 CupSelect_ClearedBadgeNodeCallback(s32 arg0, u8 *arg1);
+s32 CupSelect_ClearedTrophyNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_ImageWindowFrameNodeCallback(s32 arg0, u8 *arg1);
 s32 CupSelect_DescWindowFrameNodeCallback(s32 arg0, s16 *arg1);
 s32 CupSelect_RunScreenLoop(s32 arg0, s32 arg1);

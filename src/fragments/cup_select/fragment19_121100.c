@@ -505,32 +505,32 @@ void CupSelect_UpdateInfoWindow(void) {
 }
 
 extern void _bzero(void *, s32);
-/* Zero-initializes all 16 cleared-badge glint slots (224 bytes) in sBadgeGlints. */
-void CupSelect_ClearBadgeGlints(void) {
-    _bzero(&sBadgeGlints, 224);
+/* Zero-initializes all 16 cleared-trophy glint slots (224 bytes) in sTrophyGlints. */
+void CupSelect_ClearTrophyGlints(void) {
+    _bzero(&sTrophyGlints, 224);
 }
 
-/* Returns the first inactive (state == 0) slot in the 16-entry sBadgeGlints pool, or NULL if full. */
-void *CupSelect_AllocBadgeGlint(void) {
+/* Returns the first inactive (state == 0) slot in the 16-entry sTrophyGlints pool, or NULL if full. */
+void *CupSelect_AllocTrophyGlint(void) {
     s32 i;
     void *result = NULL;
 
     for (i = 0; i < 16; i++) {
-        if (*(u16 *)((u8 *)&sBadgeGlints + i * 14 + 2) == 0) {
-            result = (u8 *)&sBadgeGlints + i * 14;
+        if (*(u16 *)((u8 *)&sTrophyGlints + i * 14 + 2) == 0) {
+            result = (u8 *)&sTrophyGlints + i * 14;
             break;
         }
     }
     return result;
 }
 
-void *CupSelect_AllocBadgeGlint();
+void *CupSelect_AllocTrophyGlint();
 
-/* Allocates a cleared-badge glint slot and initializes its screen coordinates (arg0, arg1) and starting cosine phase (arg2). */
-void *CupSelect_SpawnBadgeGlint(s32 arg0, s32 arg1, s16 arg2) {
-    CupSelectBadgeGlint *glint;
+/* Allocates a cleared-trophy glint slot and initializes its screen coordinates (arg0, arg1) and starting cosine phase (arg2). */
+void *CupSelect_SpawnTrophyGlint(s32 arg0, s32 arg1, s16 arg2) {
+    CupSelectTrophyGlint *glint;
 
-    glint = CupSelect_AllocBadgeGlint();
+    glint = CupSelect_AllocTrophyGlint();
     if (glint != NULL) {
         glint->state = 1;
         glint->x = (s16) arg0;
@@ -569,17 +569,17 @@ void CupSelect_DrawGlintSprite(s32 arg0, s32 arg1, s16 arg2) {
                         (s16)(0x8000 / arg2), (s16)(0x8000 / arg2));
 }
 
-// Walks the 16 entries of 0x0E bytes that span &sBadgeGlints up to &sCupSelectStateWords.
+// Walks the 16 entries of 0x0E bytes that span &sTrophyGlints up to &sCupSelectStateWords.
 // The termination test stays at the bottom in `if (++entry == ...) break;` form
 // instead of a do-while condition: written as the for-init, the entry address joins
 // uopt's loop-invariant hoist group, so the preheader at 0x823012E8 emits `lui %hi`
-// for sBadgeGlints, D_80088E50 and sCupSelectStateWords in that order and the three matching
+// for sTrophyGlints, D_80088E50 and sCupSelectStateWords in that order and the three matching
 // `addiu %lo` in reverse. A do-while that assigns `entry` in a plain preheader
-// statement puts the sBadgeGlints `addiu` first and leaves three words wrong.
+// statement puts the sTrophyGlints `addiu` first and leaves three words wrong.
 
 /* Updates and draws all active yellow star glints over cleared cup trophies. */
-void CupSelect_UpdateAndDrawBadgeGlints(void) {
-    CupSelectBadgeGlint *entry;
+void CupSelect_UpdateAndDrawTrophyGlints(void) {
+    CupSelectTrophyGlint *entry;
     u16 *fl;
 
     gSPDisplayList(D_800D0510++, D_80094E78);
@@ -590,7 +590,7 @@ void CupSelect_UpdateAndDrawBadgeGlints(void) {
     // reads; reading sUiFlags directly hoists the address into a ninth saved
     // register and the frame grows from 0x40 to 0x48.
     fl = &sUiFlags;
-    for (entry = (CupSelectBadgeGlint *)&sBadgeGlints;;) {
+    for (entry = (CupSelectTrophyGlint *)&sTrophyGlints;;) {
         if (entry->visible != 0) {
             switch (entry->state) {
                 case 1:
@@ -615,7 +615,7 @@ void CupSelect_UpdateAndDrawBadgeGlints(void) {
                     break;
             }
         }
-        if (++entry == (CupSelectBadgeGlint *)sCupSelectStateWords) {
+        if (++entry == (CupSelectTrophyGlint *)sCupSelectStateWords) {
             break;
         }
     }
@@ -896,22 +896,22 @@ s32 CupSelect_CursorHandNodeCallback(s32 arg0, u8 *arg1) {
     return 0;
 }
 
-// A cleared-level badge (see CupSelectBadgeContext): shown when its bit is set, fading in with its cup's row; its
+// A cleared-cup trophy (see CupSelectTrophyContext): shown when its bit is set, fading in with its cup's row; its
 // twinkle runs once the row has stopped.
-/* UI node callback for cleared-cup trophy badges ('b_cp', 'ni_0'..'ni_3', 'u_cp', 'ch_0'..'ch_3'). */
-s32 CupSelect_ClearedBadgeNodeCallback(s32 arg0, u8 *arg1) {
+/* UI node callback for cleared-cup trophies ('b_cp', 'ni_0'..'ni_3', 'u_cp', 'ch_0'..'ch_3'). */
+s32 CupSelect_ClearedTrophyNodeCallback(s32 arg0, u8 *arg1) {
     s32 one;
-    CupSelectBadgeContext *sub;
+    CupSelectTrophyContext *sub;
     s16 index;
     s16 bit;
     u16 *flags;
     CupSelectCupEntry *entry;
     s16 *slot;
 
-    sub = *(CupSelectBadgeContext **)(arg1 + 0x20);
+    sub = *(CupSelectTrophyContext **)(arg1 + 0x20);
     one = 1;
     index = sub->cupSlot;
-    bit = sub->badgeBit;
+    bit = sub->trophyBit;
     flags = sub->clearMask;
     switch (arg0) {
         case 0:
@@ -920,7 +920,7 @@ s32 CupSelect_ClearedBadgeNodeCallback(s32 arg0, u8 *arg1) {
             sub->baseY = *(s16 *)(arg1 + 0xA);
             if (*flags & (1 << bit)) {
                 entry = &sCupEntries[index];
-                sub->glintVisible = CupSelect_SpawnBadgeGlint(sub->baseX + entry->glintOffsetX, sub->baseY + entry->glintOffsetY, entry->glintPhases[bit]);
+                sub->glintVisible = CupSelect_SpawnTrophyGlint(sub->baseX + entry->glintOffsetX, sub->baseY + entry->glintOffsetY, entry->glintPhases[bit]);
             } else {
                 sub->glintVisible = NULL;
             }
@@ -932,7 +932,7 @@ s32 CupSelect_ClearedBadgeNodeCallback(s32 arg0, u8 *arg1) {
                 arg1[0x2F] = arg1[0x33] = slot[11];
                 *(s16 *)(arg1 + 8) = slot[3] + sub->baseX;
                 // !bug: sub->glintVisible is dereferenced without a NULL check; safe in retail because
-                // at most 10 trophy badges exist for 16 glint slots and clear flags stay fixed.
+                // at most 10 trophies exist for 16 glint slots and clear flags stay fixed.
                 if (slot[11] == 0xFF && slot[3] == 0) {
                     *sub->glintVisible = one;
                 } else {
@@ -1108,9 +1108,9 @@ extern void *func_80040E80(void *, void *);
 extern s32 sSelectedRulesData, sGeoRootNode;
 extern Color_RGB8 sHeaderBarColorPrimary;
 extern Color_RGB8 sHeaderBarColorSecondary;
-extern CupSelectBadgeContext sPokeCupBadges[];
-extern CupSelectBadgeContext sPrimeCupBadge;
-extern CupSelectBadgeContext sChallengeCupBadges[];
+extern CupSelectTrophyContext sPokeCupTrophies[];
+extern CupSelectTrophyContext sPrimeCupTrophy;
+extern CupSelectTrophyContext sChallengeCupTrophies[];
 
 /* Initializes Cup Select state, loads UI script 0x72 and texture/text archives, attaches all callbacks, and sets up header bars. */
 void CupSelect_InitScreen(s32 arg0, s32 arg1) {
@@ -1169,7 +1169,7 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
         (&sRowSlideState)[i + 11] = 0;
         (&sRowSlideState)[i + 15] = 0;
     }
-    CupSelect_ClearBadgeGlints();
+    CupSelect_ClearTrophyGlints();
     setup->uiLayoutScript = func_8004DC6C(0x72);
     if (setup->uiLayoutScript != 0) {
         func_8004DCFC((u8 *)setup->uiLayoutScript, 0);
@@ -1213,25 +1213,25 @@ void CupSelect_InitScreen(s32 arg0, s32 arg1) {
     }
     CupSelect_CalcUnlockedDivisions(sCupSelectStateWords);
     CupSelect_LoadClearedCupMasks(sCupSelectStateWords);
-    sLittleCupBadge[0] = 0;
-    sLittleCupBadge[1] = 0;
-    sLittleCupBadgeFlagsPtr = sClearedCupMasks;
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x625F6370), CupSelect_ClearedBadgeNodeCallback, sLittleCupBadge);
+    sLittleCupTrophy[0] = 0;
+    sLittleCupTrophy[1] = 0;
+    sLittleCupTrophyFlagsPtr = sClearedCupMasks;
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x625F6370), CupSelect_ClearedTrophyNodeCallback, sLittleCupTrophy);
     for (i = 0; i < 4; i++) {
-        sPokeCupBadges[i].cupSlot = 1;
-        sPokeCupBadges[i].badgeBit = i;
-        sPokeCupBadges[i].clearMask = (u16 *)(sClearedCupMasks + 2);
-        func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x6E695F30 + i), CupSelect_ClearedBadgeNodeCallback, &sPokeCupBadges[i]);
+        sPokeCupTrophies[i].cupSlot = 1;
+        sPokeCupTrophies[i].trophyBit = i;
+        sPokeCupTrophies[i].clearMask = (u16 *)(sClearedCupMasks + 2);
+        func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x6E695F30 + i), CupSelect_ClearedTrophyNodeCallback, &sPokeCupTrophies[i]);
     }
-    sPrimeCupBadge.cupSlot = 2;
-    sPrimeCupBadge.badgeBit = 0;
-    sPrimeCupBadgeFlagsPtr = sClearedPrimeAndChallengeMasks;
-    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x755F6370), CupSelect_ClearedBadgeNodeCallback, &sPrimeCupBadge);
+    sPrimeCupTrophy.cupSlot = 2;
+    sPrimeCupTrophy.trophyBit = 0;
+    sPrimeCupTrophyFlagsPtr = sClearedPrimeAndChallengeMasks;
+    func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x755F6370), CupSelect_ClearedTrophyNodeCallback, &sPrimeCupTrophy);
     for (i = 0; i != 4; i++) {
-        sChallengeCupBadges[i].cupSlot = 3;
-        sChallengeCupBadges[i].badgeBit = i;
-        sChallengeCupBadges[i].clearMask = (u16 *)(sClearedPrimeAndChallengeMasks + 2);
-        func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x63685F30 + i), CupSelect_ClearedBadgeNodeCallback, &sChallengeCupBadges[i]);
+        sChallengeCupTrophies[i].cupSlot = 3;
+        sChallengeCupTrophies[i].trophyBit = i;
+        sChallengeCupTrophies[i].clearMask = (u16 *)(sClearedPrimeAndChallengeMasks + 2);
+        func_8004E308(func_8005049C((void *)setup->uiTreeRoot, 0x63685F30 + i), CupSelect_ClearedTrophyNodeCallback, &sChallengeCupTrophies[i]);
     }
     ModelRenderer_InitDisplayRoots();
     CupSelect_InitBanners();
@@ -1324,7 +1324,7 @@ void CupSelect_DrawFrame(void) {
         func_800503A4(sUiTreeRoot);
         func_81700908();
         CupSelect_FlushQueuedText();
-        CupSelect_UpdateAndDrawBadgeGlints();
+        CupSelect_UpdateAndDrawTrophyGlints();
         Geo_RenderRootNode(sGeoRootNode);
     }
     CupSelect_DrawBgLayer(1);
