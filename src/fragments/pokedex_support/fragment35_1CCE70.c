@@ -180,8 +180,8 @@ void func_88600CC8(u16 species) {
     }
 }
 
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88600D64(s32 translucent) {
     s32 combine_mode;
     s32 i;
@@ -220,13 +220,13 @@ void func_88600D64(s32 translucent) {
             }
         }
     }
-    func_800459AC((s32)Texture_GetData((u8 *)D_88601930.first),
+    Gfx_LoadTextureBlock((s32)Texture_GetData((u8 *)D_88601930.first),
                   ((TextureRenderHeader *)D_88601930.first)->format,
                   ((TextureRenderHeader *)D_88601930.first)->size,
                   ((TextureRenderHeader *)D_88601930.first)->width,
                   ((TextureRenderHeader *)D_88601930.first)->height,
                   1, 0, 0, 0, 5, 5, D_88601920, D_88601921);
-    func_80045DB4((s32)Texture_GetData((u8 *)D_88601934), 256, 1,
+    Gfx_LoadMultiBlock((s32)Texture_GetData((u8 *)D_88601934), 256, 1,
                   ((TextureRenderHeader *)D_88601934)->format,
                   ((TextureRenderHeader *)D_88601934)->size,
                   ((TextureRenderHeader *)D_88601934)->width,

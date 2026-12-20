@@ -437,7 +437,7 @@ void func_86B014E8(void) {
     s32 mode;
 
     func_800088DC();
-    func_800468A0(D_86B0E0A4);
+    Gfx_DrawScreenBackground(D_86B0E0A4);
     func_8000766C(&D_800D0510, 0, 0, 320, 240);
     if (func_87F00930() == 0) {
         GeoRender_AdvanceFrameCounter();

@@ -60,7 +60,7 @@ extern void func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void BgStage_AdvanceFrame();
 extern void func_800225C4(s32);
 extern void func_8003CD84(void);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
 extern void Save_GetOptions(u8 *);
 extern void func_81600F0C(void *, s32, s32, s32, s32);
@@ -595,7 +595,7 @@ void AreaSelect_DrawCursorShadowSprite(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + pixel_offset), ((AreaSelectTextureHeader *)texture)->format,
+            Gfx_LoadTextureBlock((s32)(image + pixel_offset), ((AreaSelectTextureHeader *)texture)->format,
                           ((AreaSelectTextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
@@ -669,7 +669,7 @@ void AreaSelect_DrawCursorSprite(s32 texture) {
             Gfx_SetVertexAttributes(vertices + 1, (s16)left_x, bottom_y, 0, 0, strip_height << 5, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 2, (s16)right_x, bottom_y, 0, (s16)(width << 5), texture_t, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0, 255, 255, 255, 255);
-            func_800459AC((s32)(image + index * (width * 48)), ((AreaSelectTextureHeader *)texture)->format,
+            Gfx_LoadTextureBlock((s32)(image + index * (width * 48)), ((AreaSelectTextureHeader *)texture)->format,
                           ((AreaSelectTextureHeader *)texture)->size, width, strip_height,
                           1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);

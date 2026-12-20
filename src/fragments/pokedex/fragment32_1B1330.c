@@ -255,12 +255,12 @@ void func_8830088C(void) {
 }
 
 extern u8 *Texture_GetData(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern void Texture_Draw(s32, s32, s32, s32, s32);
 extern void func_8830610C(s16, s16, u16, u16);
 void func_8830099C(void) {
-    func_800459AC(
+    Gfx_LoadTextureBlock(
         Texture_GetData(D_88308938),
         D_88308938[4],
         D_88308938[5],
@@ -765,7 +765,7 @@ void func_88301C00(s32 arg0) {
     }
     func_800088DC();
     if (D_88308E0A != 0) {
-        func_800468A0(D_880068AC);
+        Gfx_DrawScreenBackground(D_880068AC);
     } else if (2 == D_88308930 || 3 == D_88308930 || D_88308E0F != 0 || 0 != D_88308E10) {
         GW(0xDE000000, (u32)D_80094DE0); GW(0xF7000000, 0x10001);
         if (D_88308930 == 2 || 3 == D_88308930) {
@@ -1249,7 +1249,7 @@ L_tail:
             GW(0xFB000000, 0x6E6E6EFF); break;
         }
         if (*(s32 *)((u8 *)0 + (u32)D_88601890) >= 4) {
-            func_800459AC((u8 *)&D_88308968, 0, 2, 0x18, 0x18, 1, 0, 2, 2, 0, 0, 0, 0); GfxRect_DrawTextured(0x59, 0xF7, 0x18, 0x18, 0, 0, 0x400, 0x400, 0);
+            Gfx_LoadTextureBlock((u8 *)&D_88308968, 0, 2, 0x18, 0x18, 1, 0, 2, 2, 0, 0, 0, 0); GfxRect_DrawTextured(0x59, 0xF7, 0x18, 0x18, 0, 0, 0x400, 0x400, 0);
         } else {
             Texture_Draw(0x59, 0xF7, D_8800ECCC, 0, 0);
         }

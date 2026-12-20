@@ -388,7 +388,7 @@ s32 func_82100D9C(void *arg0) {
 /* mkdraft:func_82100D9C end */
 
 /* mkdraft:func_82100F68 begin */
-extern s32 func_800468A0(s32);
+extern s32 Gfx_DrawScreenBackground(s32);
 extern s32 UiTree_Draw(s32);
 extern void func_800088DC(void);
 extern void func_81801420(void);
@@ -402,7 +402,7 @@ void func_82100F68(void *arg0) {
     u8 temp_v0;
 
     func_800088DC();
-    func_800468A0(*(s32 *)((u8 *)arg0 + 0xC));
+    Gfx_DrawScreenBackground(*(s32 *)((u8 *)arg0 + 0xC));
     func_82101A30(*(void **)((u8 *)arg0 + 0x1C));
     UiTree_Draw(*(s32 *)((u8 *)arg0 + 0x14));
     func_81801420();

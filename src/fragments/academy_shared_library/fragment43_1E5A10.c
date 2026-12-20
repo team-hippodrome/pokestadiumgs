@@ -469,12 +469,12 @@ void func_8AC01064(s32 arg0) {
     if (result) {}
 }
 
-extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8AC010D4(u8 *arg0, u16 arg1, u16 arg2) {
     if (arg0 == NULL) {
         return 0;
     }
-    func_800459AC(Texture_GetData(arg0), (*(u8 *)((u8 *)(arg0) + (4))), (*(u8 *)((u8 *)(arg0) + (5))), (*(u16 *)((u8 *)(arg0) + (0))), (s32) (*(u16 *)((u8 *)(arg0) + (2))), 1, 0, 0, 0, (s32) arg1, (s32) arg2, 0, 0);
+    Gfx_LoadTextureBlock(Texture_GetData(arg0), (*(u8 *)((u8 *)(arg0) + (4))), (*(u8 *)((u8 *)(arg0) + (5))), (*(u16 *)((u8 *)(arg0) + (0))), (s32) (*(u16 *)((u8 *)(arg0) + (2))), 1, 0, 0, 0, (s32) arg1, (s32) arg2, 0, 0);
     return 1;
 }
 
@@ -1021,7 +1021,7 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
                 right = state->x;
                 bottom = state->y + state->height;
                 gSPDisplayList(D_800D0510++, D_8AC07C50);
-                func_80046204((s32)state->second, state->format, state->size,
+                Gfx_LoadTextureTile((s32)state->second, state->format, state->size,
                     state->second_width, state->height, 4, 0, 4, (state->height - 1) << 2,
                     0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
                 gDPPipeSync(D_800D0510++);
@@ -1102,7 +1102,7 @@ s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
                 right = state->x + state->second_width;
                 bottom = state->y;
                 gSPDisplayList(D_800D0510++, D_8AC07C50);
-                func_80046204((s32)state->image, state->format, state->size,
+                Gfx_LoadTextureTile((s32)state->image, state->format, state->size,
                     state->width, state->height, 0, 0, state->width - 1, state->height - 1,
                     0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
                 gSPTextureRectangle(D_800D0510++, left << 2, top << 2,
@@ -1174,7 +1174,7 @@ s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
                 right = state->x;
                 bottom = state->y + state->height - 1;
                 gSPDisplayList(D_800D0510++, D_8AC07C50);
-                func_80046204((s32)state->image, state->format, state->size,
+                Gfx_LoadTextureTile((s32)state->image, state->format, state->size,
                     state->width, state->height, 0, 0, state->width - 1, state->height,
                     0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0);
                 gSPTextureRectangle(D_800D0510++, left << 2, top << 2,
@@ -1200,7 +1200,7 @@ void func_8AC03334(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 
 extern s32 Texture_GetWidth(u16 *);
 extern s32 Texture_GetHeight(u16 *);
-extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8AC033B8(s32 arg0, void *arg1) {
     s16 pos[2];
     s16 x, y, w, h;
@@ -1268,14 +1268,14 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
         tile->left += tile->dleft;
         tile->top += tile->dtop;
         if (tile->mode != 2) {
-            func_80045DB4((s32)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
+            Gfx_LoadMultiBlock((s32)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms0, tile->cmt0, 5, 5, tile->shiftS0, tile->shiftT0);
-            func_80045DB4((s32)data, 0x100, 1, (u32)format, (u32)size, width, height, 1, 0,
+            Gfx_LoadMultiBlock((s32)data, 0x100, 1, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms1, tile->cmt1, 5, 5, tile->shiftS1, tile->shiftT1);
         } else {
-            func_80045DB4((s32)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
+            Gfx_LoadMultiBlock((s32)data, 0, 0, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms0, tile->cmt0, 6, 6, tile->shiftS0, tile->shiftT0);
-            func_80045DB4((s32)data, 0, 1, (u32)format, (u32)size, width, height, 1, 0,
+            Gfx_LoadMultiBlock((s32)data, 0, 1, (u32)format, (u32)size, width, height, 1, 0,
                           tile->cms1, tile->cmt1, 6, 6, tile->shiftS1, tile->shiftT1);
         }
         gDPSetTileSize(D_800D0510++, 0, tile->x, tile->y, tile->x + width - 1, tile->y + height - 1);
@@ -1691,7 +1691,7 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, st->colR, st->colG, st->colB, st->colA);
         for (i = 0; i < n; i++) {
-            func_800459AC(st->tex + i * stride, st->format, st->size, st->width, st->sliceH, 1, 0, 2, 2, 0, 0, 0, 0);
+            Gfx_LoadTextureBlock(st->tex + i * stride, st->format, st->size, st->width, st->sliceH, 1, 0, 2, 2, 0, 0, 0, 0);
             if (0) { if ((s16)x4) {} if ((s16)x4 == (s16)(x4 + w4)) {} } // FAKE: orders the x4 spill temps before yoff
             if (st->flipX) {
                 yoff = y4; yoff += i * sh4;
@@ -1708,7 +1708,7 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
             }
         }
         if (st->rem > 0) {
-            func_800459AC(st->tex + stride * n, st->format, st->size, st->width, st->rem, 1, 0, 2, 2, 0, 0, 0, 0);
+            Gfx_LoadTextureBlock(st->tex + stride * n, st->format, st->size, st->width, st->rem, 1, 0, 2, 2, 0, 0, 0, 0);
             if (st->flipX) {
                 yoff = n * sh4;
                 gSPScisTextureRectangle(D_800D0510++, (s16)x4, (s16)(y4 + yoff), (s16)(x4 + w4), (s16)(y4 + yoff + st->rem * 4.0f * sy), G_TX_RENDERTILE,

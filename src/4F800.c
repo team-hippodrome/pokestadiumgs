@@ -109,7 +109,7 @@ void func_8004EE94(void) {
 // Same layout as TextureRenderHeader in 4CC20.c: texture data begins after this eight-byte header.
 //@src/4CC20.c
 
-extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
+extern void Gfx_LoadTextureBlock(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
                           s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 
 // Draws the border of the width x height box at (x, y) from four corner textures. Each corner is drawn
@@ -126,14 +126,14 @@ void Ui_DrawCornerTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRend
 
     if ((topLeft != NULL) && (topRight != NULL) && (bottomLeft != NULL) && (bottomRight != NULL)) {
         image = Texture_GetData(topLeft);
-        func_800459AC((s32)image, topLeft->format, topLeft->size, topLeft->width, topLeft->height, 1, 0, 2,
+        Gfx_LoadTextureBlock((s32)image, topLeft->format, topLeft->size, topLeft->width, topLeft->height, 1, 0, 2,
                       2, 0, 0, 0, 0);
         first_corner_width = topLeft->width;
         first_corner_height = topLeft->height;
         GfxRect_DrawTextured(x, y, first_corner_width, first_corner_height, 0, 0, 0x400, 0x400, 0);
 
         // Top edge, then the top-right corner.
-        func_800459AC((s32)Texture_GetData(topRight), topRight->format, topRight->size, topRight->width, topRight->height, 1,
+        Gfx_LoadTextureBlock((s32)Texture_GetData(topRight), topRight->format, topRight->size, topRight->width, topRight->height, 1,
                       0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(topLeft->width + x, y, width - topLeft->width - topRight->width, topRight->height, 0, 0,
                              0, 0x400, 0);
@@ -141,7 +141,7 @@ void Ui_DrawCornerTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRend
         GfxRect_DrawTextured(right - topRight->width, y, topRight->width, topRight->height, 0, 0, 0x400, 0x400, 0);
 
         // Left edge, then the bottom-left corner.
-        func_800459AC((s32)Texture_GetData(bottomLeft), bottomLeft->format, bottomLeft->size, bottomLeft->width,
+        Gfx_LoadTextureBlock((s32)Texture_GetData(bottomLeft), bottomLeft->format, bottomLeft->size, bottomLeft->width,
                       bottomLeft->height, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(x, topLeft->height + y, bottomLeft->width, height - topLeft->height - bottomLeft->height,
                              0, 0, 0x400, 0, 0);
@@ -150,7 +150,7 @@ void Ui_DrawCornerTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRend
                              0);
 
         // Bottom edge, right edge, then the bottom-right corner.
-        func_800459AC((s32)Texture_GetData(bottomRight), bottomRight->format, bottomRight->size, bottomRight->width,
+        Gfx_LoadTextureBlock((s32)Texture_GetData(bottomRight), bottomRight->format, bottomRight->size, bottomRight->width,
                       bottomRight->height, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(bottomLeft->width + x, bottom - bottomLeft->height,
                              width - bottomLeft->width - bottomRight->width, bottomRight->height, 0, 0, 0, 0x400, 0);
@@ -172,7 +172,7 @@ void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRe
     s32 vertical;
 
     if (texture != NULL) {
-        func_800459AC((s32)Texture_GetData(texture), texture->format, texture->size,
+        Gfx_LoadTextureBlock((s32)Texture_GetData(texture), texture->format, texture->size,
                       texture->width, texture->height, 1, 0, 2, 2, 0, 0, 0, 0);
         vertical = (texture->height - 1) << 5;
         GfxRect_DrawTextured(x, y, texture->width, texture->height,

@@ -212,9 +212,9 @@ void func_88204400(void) {
 
 
 void func_88205114(s32 arg0, s32 arg1) {
-    func_80044424((s16)(arg0 - 7), 0, 8, (s16)(arg1 - 7), 0x100, 0xA0, 0x400, 0, 0, 1);
-    func_80044424((s16)(arg0 - 7), (s16)(arg1 - 7), 8, 8, 0x300, 0, 0x400, 0x400, 0, 1);
-    func_80044424(0, (s16)(arg1 - 7), (s16)(arg0 - 7), 8, 0x2E0, 0, 0, 0x400, 0, 1);
+    GfxRect_DrawTexturedTile((s16)(arg0 - 7), 0, 8, (s16)(arg1 - 7), 0x100, 0xA0, 0x400, 0, 0, 1);
+    GfxRect_DrawTexturedTile((s16)(arg0 - 7), (s16)(arg1 - 7), 8, 8, 0x300, 0, 0x400, 0x400, 0, 1);
+    GfxRect_DrawTexturedTile(0, (s16)(arg1 - 7), (s16)(arg0 - 7), 8, 0x2E0, 0, 0, 0x400, 0, 1);
 }
 
 /* mkdraft:func_88205200 begin */
@@ -226,9 +226,9 @@ void func_88205114(s32 arg0, s32 arg1) {
 
 
 void func_88205200(s32 arg0, s32 arg1) {
-    func_80044424((s16)arg0, 0, 5, (s16)(arg1 - 7), 0, 160, 1024, 0, 0, 1);
-    func_80044424((s16)arg0, (s16)(arg1 - 7), 5, 8, 512, 0, 1024, 1024, 0, 1);
-    func_80044424((s16)(arg0 + 5), (s16)(arg1 - 7), (s16)(0x27B - arg0), 8, 736, 0, 0, 1024, 0, 1);
+    GfxRect_DrawTexturedTile((s16)arg0, 0, 5, (s16)(arg1 - 7), 0, 160, 1024, 0, 0, 1);
+    GfxRect_DrawTexturedTile((s16)arg0, (s16)(arg1 - 7), 5, 8, 512, 0, 1024, 1024, 0, 1);
+    GfxRect_DrawTexturedTile((s16)(arg0 + 5), (s16)(arg1 - 7), (s16)(0x27B - arg0), 8, 736, 0, 0, 1024, 0, 1);
 }
 /* mkdraft:func_88205200 end */
 

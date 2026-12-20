@@ -247,7 +247,7 @@ s32 AreaSelect_UpdateGbGlow(struct AreaSelectGbGlowRecord *arg0, s32 x, s32 y, u
 
 extern s32 ResourceManager_GetTexture();
 extern u8 *Texture_GetData(u8 *);
-extern void func_800459AC(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* 0x10 and 0x14 are typed f32 because those two words hold float bit
    patterns: AreaSelect_StartGbIdleGlow stores 1.5f at 0x10 through a cast, and AreaSelect_StartGbBurstGlow
@@ -276,7 +276,7 @@ void AreaSelect_DrawGbGlowHalo(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4)
         gDPSetColor(D_800D0510++, G_SETENVCOLOR,
                     (_SHIFTL(color[1], 16, 8) | _SHIFTL(color[2], 8, 8) | _SHIFTL(color[0], 24, 8) |
                      _SHIFTL(arg3, 0, 8)));
-        func_800459AC(Texture_GetData((u8 *)sprite), sprite->format, sprite->size, sprite->width,
+        Gfx_LoadTextureBlock(Texture_GetData((u8 *)sprite), sprite->format, sprite->size, sprite->width,
                       sprite->height, 1, 0, 1, 1, 5, 5, 0, 0);
         GfxRect_DrawTextured((s16)(arg0 - width / 2), (s16)(arg1 - height / 2), (s16)width,
                              (s16)height, 0, 0, dsdx, dtdy, 0);

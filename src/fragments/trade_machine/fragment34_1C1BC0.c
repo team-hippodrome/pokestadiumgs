@@ -214,13 +214,13 @@ void func_88504A54(void) {
 // layout as TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
 
-extern void func_800459AC(u16 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u16 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Phase of the horizontal wobble; bits 4-15 index the D_80087E50 sine table.
 
 // Draws texture 324 twice: once at x shifted right by the wobble offset, and once mirrored
 // (s from the last column, dsdx -1024) at x + 12 shifted left by the same offset, 36 pixels
 // lower. The wobble is 2 * sine(D_8850D2BC) rounded to an integer. The texture is loaded and
-// drawn in two half-height bands; func_800459AC loads each band from data.
+// drawn in two half-height bands; Gfx_LoadTextureBlock loads each band from data.
 //@src/44E70.c
 void func_88504AF0(s16 x, s16 y) {
     TextureRenderHeader *tex;
@@ -236,9 +236,9 @@ void func_88504AF0(s16 x, s16 y) {
     // FAKE: dead store; diff score 70 without it (x + offset and x - offset + 12 swap s4/s5).
     wobble = 0.0f;
     // FAKE: the unsigned bound keeps IDO from reusing the loop-limit register for the two 2
-    // arguments of func_800459AC; diff score 593 without it.
+    // arguments of Gfx_LoadTextureBlock; diff score 593 without it.
     for (i = 0; i != 2U; i++) {
-        func_800459AC(data, tex->format, tex->size, tex->width, tex->height / 2, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(data, tex->format, tex->size, tex->width, tex->height / 2, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(x + offset, y + (i * tex->height) / 2, tex->width, tex->height / 2, -16, -16,
                              1024, 1024, 0);
         GfxRect_DrawTextured(x - offset + 12, y + (i * tex->height) / 2 + 36, tex->width, tex->height / 2,

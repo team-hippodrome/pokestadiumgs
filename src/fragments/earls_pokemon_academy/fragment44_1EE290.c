@@ -820,7 +820,7 @@ void func_8AF01910(void) {
     if (func_8AC00840() != 0) {
         if (D_8AF2BACC != 0) {
             Font_EndTexturedTextRendering_fragment44();
-            func_80046634(D_8AF2BACC);
+            Gfx_DrawTiledBackground(D_8AF2BACC);
         }
     } else {
         func_8AC00F04(D_8AF2BACC);

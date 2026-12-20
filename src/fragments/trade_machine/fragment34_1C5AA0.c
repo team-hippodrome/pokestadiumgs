@@ -291,7 +291,7 @@ void func_88508E34(void) {
     }
 }
 
-extern void func_800459AC(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88508F78(s16 x, s16 y, f32 scale, s16 idx) {
     u8 *entry = &D_8850D2EC[idx];
     u16 *img = (u16 *)ResourceManager_GetTexture(0x145, *entry);
@@ -316,7 +316,7 @@ void func_88508F78(s16 x, s16 y, f32 scale, s16 idx) {
         t = 1024.0f / scale + ((0.0f < 1024.0f / scale) ? 0.5f : -0.5f);
         step = ((u32)img[1] * scale) / 2 + ((0.0f < ((u32)img[1] * scale) / 2) ? 0.5f : -0.5f);
         for (i = 0, row = y; i != 2U; i++) {
-            func_800459AC(tex, ((u8 *)img)[4], ((u8 *)img)[5], img[0], img[1] / 2, 1, 0, 2, 2, 0, 0, 0, 0);
+            Gfx_LoadTextureBlock(tex, ((u8 *)img)[4], ((u8 *)img)[5], img[0], img[1] / 2, 1, 0, 2, 2, 0, 0, 0, 0);
             GfxRect_DrawTextured(x, row, ((s16 *)img)[0], img[1] / 2, offs, -16, s, t, 0);
             row += step;
             tex += (img[0] * img[1] / 2) * 2;
@@ -1012,7 +1012,7 @@ void func_8850AFDC(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, s16 arg4, s16 arg5, s
 /* mkdraft:func_8850AFDC end */
 
 extern s32 func_88001234(s32, u16, s32);
-extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8850B2DC(u8 *tex0, u8 *tex1, s16 x, s16 y, f32 scale, s16 arg5, s16 arg6, s16 arg7, u16 arg8, s16 arg9) {
     u8 *img[2];
     u32 i;
@@ -1103,10 +1103,10 @@ void func_8850B2DC(u8 *tex0, u8 *tex1, s16 x, s16 y, f32 scale, s16 arg5, s16 ar
         chunkF = scale * ((u32)chunk >> 0); // FAKE
       }
       chunkStep = negBias + chunkF;
-      func_800459AC(img[0], tex0[4], tex0[5], *((u16 *) tex0), chunk, 1, 0, 2, 2, 0, 0, 0, 0);
+      Gfx_LoadTextureBlock(img[0], tex0[4], tex0[5], *((u16 *) tex0), chunk, 1, 0, 2, 2, 0, 0, 0, 0);
       if (tex1 != 0)
       {
-        func_80045DB4(img[1], 0x100, 1, tex1[4], tex1[5], *((u16 *) tex1), chunk, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadMultiBlock(img[1], 0x100, 1, tex1[4], tex1[5], *((u16 *) tex1), chunk, 1, 0, 2, 2, 0, 0, 0, 0);
       }
       GfxRect_DrawTextured(x + offA, y + offC, width, chunkStep, arg9, arg9, step, step, 0);
       GfxRect_DrawTextured(x + offB, y + offC, width, chunkStep, ((arg8 - 1) << 5) + arg9, arg9, nstep, step, 0);
@@ -1173,7 +1173,7 @@ void func_8850BACC(s16 arg0, s16 arg1, f32 arg2, s16 arg3, s16 arg4, s16 arg5) {
 
 extern void func_80007328(Gfx **, s32);
 extern void func_800088DC(void);
-extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8850BDE8(void) {
     static f32 D_8850D370 = 0.0f;
@@ -1187,11 +1187,11 @@ void func_8850BDE8(void) {
     second_texture = (u8 *)ResourceManager_GetTexture(329, 1);
     func_80007328(&D_800D0510, D_8852304C);
     gSPDisplayList(D_800D0510++, D_8850D330);
-    func_80045DB4(Texture_GetData(second_texture), 256, 1, second_texture[4], second_texture[5],
+    Gfx_LoadMultiBlock(Texture_GetData(second_texture), 256, 1, second_texture[4], second_texture[5],
                   *(u16 *)second_texture, *(u16 *)(second_texture + 2), 1, 0, 0, 0, 5, 5, 0, 1);
     gDPSetTileSize(D_800D0510++, 1, (u32)(D_8850D378 * 4.0f), (u32)(D_8850D37C * 4.0f),
                   (u32)((D_8850D378 + 31.0f) * 4.0f), (u32)((D_8850D37C + 31.0f) * 4.0f));
-    func_800459AC(Texture_GetData(texture), texture[4], texture[5], *(u16 *)texture,
+    Gfx_LoadTextureBlock(Texture_GetData(texture), texture[4], texture[5], *(u16 *)texture,
                   *(u16 *)(texture + 2), 1, 0, 0, 0, 5, 5, 0, 2);
     gDPSetTileSize(D_800D0510++, 0, (u32)(D_8850D370 * 4.0f), (u32)(D_8850D374 * 4.0f),
                   (u32)((D_8850D370 + 31.0f) * 4.0f), (u32)((D_8850D374 + 31.0f) * 4.0f));

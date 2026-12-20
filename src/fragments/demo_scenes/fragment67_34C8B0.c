@@ -328,7 +328,7 @@ void func_82911418(void) {
 }
 
 void func_829115E0(void) {
-    func_800468A0(D_8291BE74);
+    Gfx_DrawScreenBackground(D_8291BE74);
     gSPDisplayList(D_800D0510++, D_80094E38);
     Texture_Draw(0x191, 0x111, ResourceManager_GetTexture(0x12F, 0), 0, 0);
     if (D_8291BE7A != 0) {

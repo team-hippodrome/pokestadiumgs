@@ -74,7 +74,7 @@ s32 AreaSelect_StepBackdropFade(void) {
 }
 
 /* While cross-fade alpha > 0, draws the darker previous backdrop (image 6) over the scene with env color #FFFFFF and alpha. */
-void AreaSelect_DrawBackdropFadeOverlay(void) { s16 *count_ptr = &sBackdropFadeAlpha; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, sFadeOverlayGfx); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); func_80046634(((s32 *)sSceneContext)[1]); } }
+void AreaSelect_DrawBackdropFadeOverlay(void) { s16 *count_ptr = &sBackdropFadeAlpha; if (*count_ptr > 0) { gSPDisplayList(D_800D0510++, sFadeOverlayGfx); gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *count_ptr); Gfx_DrawTiledBackground(((s32 *)sSceneContext)[1]); } }
 
 /* mkdraft:AreaSelect_DrawBackdrop begin */
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
@@ -92,7 +92,7 @@ void AreaSelect_DrawBackdrop(void) {
     // A count and 100 four-halfword rectangles give each buffer a 0x322-byte stride.
     var_s4 = ((u8 (*)[802])base)[(((s16 *)base)[5])] + 0xC;
     if (((s16 *)base)[4] != 0) {
-        func_800468A0(*(s32 *)base);
+        Gfx_DrawScreenBackground(*(s32 *)base);
     } else {
         var_s2 = 0;
         var_s0 = var_s4;
@@ -120,7 +120,7 @@ s32 AreaSelect_CalcTextureStripHeight(s32 arg0) {
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 /* Allocates strip_count * 4 white vertices, binds sStrippedQuadGfx, and renders a textured quad in horizontal TMEM strips using gSPVertex and gSP2Triangles. */
 void AreaSelect_DrawStrippedTextureQuad(s32 x, s32 y, s32 width, s32 remaining_height, u8 *image,
                    s32 format, s32 size, s32 rows_per_strip, s32 strip_count, s32 swapped) {
@@ -160,7 +160,7 @@ void AreaSelect_DrawStrippedTextureQuad(s32 x, s32 y, s32 width, s32 remaining_h
                                     (s16)offset, 255, 255, 255, 255);
             Gfx_SetVertexAttributes(vertices + 3, (s16)right_x, (s16)y, 0, (s16)(width << 5), 0,
                                     255, 255, 255, 255);
-            func_800459AC((s32)strip_image, format, size, width, strip_height, swapped,
+            Gfx_LoadTextureBlock((s32)strip_image, format, size, width, strip_height, swapped,
                           0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);

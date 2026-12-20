@@ -412,7 +412,7 @@ s32 func_81802BF0(s32 arg0) {
 }
 
 extern u8 *Texture_GetData(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_81802BF0(s32);
 s32 func_81802C14(u8 *arg0) {
     s32 result;
@@ -424,7 +424,7 @@ s32 func_81802C14(u8 *arg0) {
         result = 1;
         value = Texture_GetData(arg0);
         first = func_81802BF0((s32)*(u16 *)(arg0 + 0));
-        func_800459AC(value, *(u8 *)(arg0 + 4), *(u8 *)(arg0 + 5), *(u16 *)(arg0 + 0), (s32)*(u16 *)(arg0 + 2), 1, 0, 0, 0, first, func_81802BF0((s32)*(u16 *)(arg0 + 2)), 0, 0);
+        Gfx_LoadTextureBlock(value, *(u8 *)(arg0 + 4), *(u8 *)(arg0 + 5), *(u16 *)(arg0 + 0), (s32)*(u16 *)(arg0 + 2), 1, 0, 0, 0, first, func_81802BF0((s32)*(u16 *)(arg0 + 2)), 0, 0);
     }
     return result;
 }

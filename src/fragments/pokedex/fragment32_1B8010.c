@@ -180,14 +180,14 @@ void func_883074E4(s32 arg0, s16 arg1, s16 arg2, u16 arg3) {
     s16 sp44;
     sp44 = arg1;
     if (arg0 != 0) { sp40 = 1; } else { sp40 = 0; }
-    func_80044424(arg1, arg2, ((u16 *) D_88308EA8)[0], ((s16 *) D_88308EA8)[1], -0x10, -0x10, 0x400, 0x400, 0, sp40);
+    GfxRect_DrawTexturedTile(arg1, arg2, ((u16 *) D_88308EA8)[0], ((s16 *) D_88308EA8)[1], -0x10, -0x10, 0x400, 0x400, 0, sp40);
     arg1 = (s16) ((arg1 + arg3) - ((u16 *) D_88308EA8)[0]);
-    func_80044424(arg1, arg2, (s16) ((u16 *) D_88308EA8)[0], ((s16 *) D_88308EA8)[1], (s16) ((((u16 *) D_88308EA8)[0] << 5) - 0x10), -0x10, -0x400, 0x400, 0, sp40);
+    GfxRect_DrawTexturedTile(arg1, arg2, (s16) ((u16 *) D_88308EA8)[0], ((s16 *) D_88308EA8)[1], (s16) ((((u16 *) D_88308EA8)[0] << 5) - 0x10), -0x10, -0x400, 0x400, 0, sp40);
     // Split assignment: with both addends in named variables IDO emits
     // addu s0,t8,v1 (sp44 in rs); the single-expression form reverses the operands.
     arg1 = ((u16 *) D_88308EA8)[0];
     arg1 = sp44 + arg1;
-    func_80044424(arg1, arg2, (s16) (arg3 - (((u16 *) D_88308EA8)[0] * 2)), ((s16 *) D_88308EA8)[1], (s16) ((((u16 *) D_88308EA8)[0] << 5) - 0x10), -0x10, 0, 0x400, 0, sp40);
+    GfxRect_DrawTexturedTile(arg1, arg2, (s16) (arg3 - (((u16 *) D_88308EA8)[0] * 2)), ((s16 *) D_88308EA8)[1], (s16) ((((u16 *) D_88308EA8)[0] << 5) - 0x10), -0x10, 0, 0x400, 0, sp40);
 }
 /* mkdraft:func_883074E4 end */
 
@@ -199,16 +199,16 @@ void func_8830765C(u16 *arg0, u16 *arg1, s16 arg2, s16 arg3, u16 arg4) {
     GfxRect_DrawTextured((s16)(arg2 + ((F32TextureSize *)arg0)->width), arg3, ((F32TextureSize *)arg0)->width,
                          (s16)(arg4 - ((F32TextureSize *)arg1)->height),
                          (s16)((((F32TextureSize *)arg0)->width << 5) - 0x10), -0x10, -0x400, 0x400, 0);
-    func_80044424(arg2, (s16)(arg3 + arg4 - ((F32TextureSize *)arg1)->height), (s16)((F32TextureSize *)arg1)->width,
+    GfxRect_DrawTexturedTile(arg2, (s16)(arg3 + arg4 - ((F32TextureSize *)arg1)->height), (s16)((F32TextureSize *)arg1)->width,
                   (s16)((F32TextureSize *)arg1)->height, -0x10, -0x10, 0x400, 0x400, 0, 1);
-    func_80044424((s16)(arg2 + ((F32TextureSize *)arg1)->width), (s16)(arg3 + arg4 - ((F32TextureSize *)arg1)->height),
+    GfxRect_DrawTexturedTile((s16)(arg2 + ((F32TextureSize *)arg1)->width), (s16)(arg3 + arg4 - ((F32TextureSize *)arg1)->height),
                   ((F32TextureSize *)arg1)->width, (s16)((F32TextureSize *)arg1)->height,
                   (s16)((((F32TextureSize *)arg1)->width << 5) - 0x10), -0x10, -0x400, 0x400, 0, 1);
 }
 /* mkdraft:func_8830765C end */
 
 /* mkdraft:func_8830780C begin */
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
     unk_func_8830780C_pos var_v1;
@@ -221,7 +221,7 @@ void func_8830780C(unk_func_8830780C *arg0, s8 arg1) {
         var_v1.unk0 = 150;
         var_a1.unk0 = 150;
     }
-    func_800459AC(Texture_GetData((u8 *)arg0), arg0->unk4, arg0->unk5, arg0->unk0, arg0->unk2,
+    Gfx_LoadTextureBlock(Texture_GetData((u8 *)arg0), arg0->unk4, arg0->unk5, arg0->unk0, arg0->unk2,
                   1, 0, 1, 2, 4, 0, 0, 0);
     GfxRect_DrawTextured(0x172, (s16)var_v1.unk0, (s16)arg0->unk0, (s16)arg0->unk2,
                          -0x10, -0x10, 0x400, 0x400, 0);

@@ -132,7 +132,7 @@ void func_820001F0(s16 *arg0) {
     s32 alpha;
     s32 step;
 
-    func_8004657C();
+    Gfx_ResetScreenScissor();
     width = 640;
     height = 480;
     step = 32;
@@ -174,7 +174,7 @@ void func_820001F0(s16 *arg0) {
 void func_820006B8(void) {
     s16 *base = &D_82001D58;
     s32 *table = (s32 *)((u8 *)base + 8);
-    func_800468A0(table[*(s16 *)((u8 *)base + 4)]);
+    Gfx_DrawScreenBackground(table[*(s16 *)((u8 *)base + 4)]);
     if (*base == 1) {
         func_820001F0(base);
     }

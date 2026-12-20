@@ -81,7 +81,7 @@ extern s32 Texture_GetHeight(u16 *);
 extern s32 Texture_GetFormat(u8 *);
 extern s32 Texture_GetSize(u8 *);
 extern u8 *Texture_GetData(u8 *);
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern int func_80044270(s32, s32, int, int, int, int, int, int, int);
 void func_82D02DA8(void *arg0) {
     u8 *asset;
@@ -99,12 +99,12 @@ void func_82D02DA8(void *arg0) {
     texture = Texture_GetData(asset);
     gSPDisplayList(D_800D0510++, D_82D07210);
     ParticleGfx_SetPrimColor_fragment82(row->primary.r, row->primary.g, row->primary.b, row->primary.a);
-    func_800459AC((s32)texture, format, size, image_width, 64, 1, 0, 0, 0, 7, 7, 0, 0);
+    Gfx_LoadTextureBlock((s32)texture, format, size, image_width, 64, 1, 0, 0, 0, 7, 7, 0, 0);
     for (y = 0; y < 512; y += 128) {
         func_80044270(0, (s16)y, 640, 64, 0, 0, 0x400, 0x400, 0);
     }
     texture += 0x1000;
-    func_800459AC((s32)texture, format, size, image_width, 64, 1, 0, 0, 0, 7, 7, 0, 0);
+    Gfx_LoadTextureBlock((s32)texture, format, size, image_width, 64, 1, 0, 0, 0, 7, 7, 0, 0);
     for (y = 64; y != 576; y += 128) {
         func_80044270(0, (s16)y, 640, 64, 0, 0, 0x400, 0x400, 0);
     }
@@ -160,12 +160,12 @@ void func_82D03380(s16 x, s16 y, u16 width) {
         format = Texture_GetFormat(asset);
         size = Texture_GetSize(asset);
         texture = Texture_GetData(asset);
-        func_800459AC((s32)texture, format, size, value, 80, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock((s32)texture, format, size, value, 80, 1, 0, 2, 2, 0, 0, 0, 0);
         if (row_width >= 49) {
             func_80044270(x, y, (s16)(row_width - 48), 80, 0, 0, 0, 0x400, 0);
         }
         func_80044270((s16)(x + row_width - 48), y, 48, 80, 0, 0, 0x400, 0x400, 0);
-        func_800459AC((s32)(texture + 0xF00), format, size, value, 14, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock((s32)(texture + 0xF00), format, size, value, 14, 1, 0, 2, 2, 0, 0, 0, 0);
         if (row_width >= 49) {
             func_80044270(x, (s16)(y + 80), (s16)(row_width - 48), 14, 0, 0, 0, 0x400, 0);
         }

@@ -762,7 +762,7 @@ void func_83502EF0(void) {
         GfxImage_FillCurrent(&D_800D0510, 1);
     } else {
         func_8000766C(&D_800D0510, 0, 0, 0x280, 0x1E0);
-        func_800468A0(D_83503F50);
+        Gfx_DrawScreenBackground(D_83503F50);
     }
     /* Case labels are listed out of numeric order: ido emits the compare chain in
        ascending order with case 3's body inline after the last compare, and the

@@ -644,13 +644,13 @@ void func_88B01824(s32 x, s32 y, s32 width, s32 height) {
     func_8004D27C(ResourceManager_GetTexture(336, 3), 256, 2);
     func_8004D27C(ResourceManager_GetTexture(336, 2), 384, 3);
     GfxRect_DrawTextured((s16)x, (s16)y, 24, 24, 0, 0, 0x400, 0x400, 0);
-    func_80044424(x, (s16)(y + 24), 24, (s16)(height - 24), 0,
+    GfxRect_DrawTexturedTile(x, (s16)(y + 24), 24, (s16)(height - 24), 0,
                   (-height << 5) + 1536, 0x400, 0x400, 0, 1);
-    func_80044424((s16)(x + 24), (s16)y, (s16)(width - 24), 24,
+    GfxRect_DrawTexturedTile((s16)(x + 24), (s16)y, (s16)(width - 24), 24,
                   (s16)((-width << 5) + 1536), 0, 0x400, 0x400, 0, 2);
-    func_80044424((s16)(x + width - 24), (s16)(y + 24), 24,
+    GfxRect_DrawTexturedTile((s16)(x + width - 24), (s16)(y + 24), 24,
                   (s16)(height - 48), 0, 0, 0x400, 0, 0, 3);
-    func_80044424((s16)(x + 24), (s16)(y + height - 24),
+    GfxRect_DrawTexturedTile((s16)(x + 24), (s16)(y + height - 24),
                   (s16)(width - 24), 24,
                   (s16)((-width << 5) + 1536), 0, 0x400, 0x400, 0, 3);
 }

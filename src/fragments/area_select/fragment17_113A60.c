@@ -205,7 +205,7 @@ s32 AreaSelect_DivCeil(s32 arg0, s32 arg1) {
 }
 
 extern void func_80007328(Gfx **, s32, s32, u8 *);
-extern void func_80045DB4(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(u8 *, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // The retail words pack the colour bytes as g, b, r with alpha in the low byte;
 // PR/gbi.h's gDPSetPrimColor and gDPSetEnvColor write r, g, b, a, which makes IDO
@@ -253,7 +253,7 @@ void AreaSelect_RenderGateTexture(s32 arg0) {
     gSPDisplayList(D_800D0510++, sGateTextureRenderGfx);
     gDPSetPrimColor2(D_800D0510++, 0, *(s16 *)(base + 0x10), prim[0], prim[1], prim[2], 0xFF);
     gDPSetEnvColor2(D_800D0510++, env[0], env[1], env[2], 0xFF);
-    func_80045DB4(Texture_GetData((u8 *)tex0), 0, 0, *(u8 *)((u8 *)tex0 + 4),
+    Gfx_LoadMultiBlock(Texture_GetData((u8 *)tex0), 0, 0, *(u8 *)((u8 *)tex0 + 4),
                   (s32)*(u8 *)((u8 *)tex0 + 5), (s32)*(u16 *)((u8 *)tex0 + 0),
                   (s32)*(u16 *)((u8 *)tex0 + 2), 1, 0, 0, 0, 5, 5,
                   (s32)*(s16 *)(base + 0x1C), (s32)*(s16 *)(base + 0x1E));
@@ -262,7 +262,7 @@ void AreaSelect_RenderGateTexture(s32 arg0) {
     lrs = (u32)((*(f32 *)(state + 8) + 31.0f) * 4.0f);
     lrt = (u32)((*(f32 *)(state + 0xC) + 31.0f) * 4.0f);
     gDPSetTileSize(D_800D0510++, 0, uls, ult, lrs, lrt);
-    func_80045DB4(Texture_GetData((u8 *)tex1), 0x100, 1, *(u8 *)((u8 *)tex1 + 4),
+    Gfx_LoadMultiBlock(Texture_GetData((u8 *)tex1), 0x100, 1, *(u8 *)((u8 *)tex1 + 4),
                   (s32)*(u8 *)((u8 *)tex1 + 5), (s32)*(u16 *)((u8 *)tex1 + 0),
                   (s32)*(u16 *)((u8 *)tex1 + 2), 1, 0, 0, 0, 5, 5,
                   (s32)*(s16 *)(base + 0x20), (s32)*(s16 *)(base + 0x22));
@@ -342,7 +342,7 @@ void AreaSelect_DrawGatePortal(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         gDPSetTile(D_800D0510++, G_IM_FMT_RGBA, G_IM_SIZ_16b, 8, 0x0000, G_TX_RENDERTILE, 0, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, 5, G_TX_NOLOD);
         gDPSetTileSize(D_800D0510++, G_TX_RENDERTILE, 0, 0, (32 - 1) << G_TEXTURE_IMAGE_FRAC, (32 - 1) << G_TEXTURE_IMAGE_FRAC);
         gDPSetTileSize(D_800D0510++, 0, (u32)(s * 4.0f), (u32)(t * 4.0f), (u32)((s + 31.0f) * 4.0f), (u32)((t + 31.0f) * 4.0f));
-        func_80045DB4(pix + hdr[0] * step * i, 0x100, 1, 4, *(u8 *)((u8 *)hdr + 5), hdr[0], step, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadMultiBlock(pix + hdr[0] * step * i, 0x100, 1, 4, *(u8 *)((u8 *)hdr + 5), hdr[0], step, 1, 0, 2, 2, 0, 0, 0, 0);
         GfxRect_DrawTextured(arg2, arg3 + i * step, hdr[0], h, 0, 0, 0x400, 0x400, 0x100000);
         remaining -= h;
     }
@@ -394,9 +394,9 @@ void AreaSelect_DrawGateShutter(u8 *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4
         do {
             rows = (w > cut) ? cut : w;
             tw = tex2[0];
-            func_80045DB4((u8 *)(tw * rem / 2 + (s32)img2 + tw * w * i / 2), 0, 0, ((u8 *)tex2)[4], ((u8 *)tex2)[5],
+            Gfx_LoadMultiBlock((u8 *)(tw * rem / 2 + (s32)img2 + tw * w * i / 2), 0, 0, ((u8 *)tex2)[4], ((u8 *)tex2)[5],
                           tw, w, 1, 0, 2, 2, 0, 0, 0, 0);
-            func_80045DB4((u8 *)((s32)img + tex[0] * w * i / 2), 0x100, 1, ((u8 *)tex)[4], ((u8 *)tex)[5], tex[0], w, 1, 0, 2, 2,
+            Gfx_LoadMultiBlock((u8 *)((s32)img + tex[0] * w * i / 2), 0x100, 1, ((u8 *)tex)[4], ((u8 *)tex)[5], tex[0], w, 1, 0, 2, 2,
                           0, 0, 0, 0);
             GfxRect_DrawTextured(x, y, *(s16 *)tex, rows, 0, 0, 0x400, 0x400, 0x100000);
             y += w;

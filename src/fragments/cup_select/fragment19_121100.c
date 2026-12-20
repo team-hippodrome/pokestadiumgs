@@ -219,7 +219,7 @@ void func_823003B4(s16 *arg0) {
     u8 alpha;
     f32 alpha_value;
     unk_D_82305E68_entry *entry;
-    func_8004657C();
+    Gfx_ResetScreenScissor();
     width = 640;
     height = 480;
     step = 32;
@@ -266,13 +266,13 @@ s32 func_823008CC(s32 arg0) {
     switch (D_82305E68[0x7C / 2]) {
         case 0:
             if (arg0 == 0) {
-                func_800468A0(D_82305E94);
+                Gfx_DrawScreenBackground(D_82305E94);
             }
             break;
         case 1:
             if (arg0 == 0) {
                 if (D_82305EE8 != 0) {
-                    func_800468A0(D_82305E94);
+                    Gfx_DrawScreenBackground(D_82305E94);
                 }
             } else {
                 func_823003B4(&D_82305EE4);
@@ -283,7 +283,7 @@ s32 func_823008CC(s32 arg0) {
             break;
         case 2:
             if (arg0 != 0) {
-                func_800468A0(D_82305E98);
+                Gfx_DrawScreenBackground(D_82305E98);
             }
             result = 1;
             break;

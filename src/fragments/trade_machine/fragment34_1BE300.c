@@ -633,10 +633,10 @@ void func_88501AE8(void) {
                     break;
                 }
                 if ((e[0x1E] & 1) == 0) {
-                    func_80044424(x - 9, y, STP(0x20)[0], STP(0x20)[1], 0, 0, 1024, 1024, 0, 1);
+                    GfxRect_DrawTexturedTile(x - 9, y, STP(0x20)[0], STP(0x20)[1], 0, 0, 1024, 1024, 0, 1);
                     if (e[0] == 0xFC) {
                         for (v = 0; v < 2; v++) {
-                            func_80044424(x + v * 9, y, STP(0x24)[0], STP(0x24)[1], 0, 0, 1024, 1024, 0, 2);
+                            GfxRect_DrawTexturedTile(x + v * 9, y, STP(0x24)[0], STP(0x24)[1], 0, 0, 1024, 1024, 0, 2);
                         }
                     } else {
                         TextureFont_Printf(x, y, 0, "%d", e[0x1D]);

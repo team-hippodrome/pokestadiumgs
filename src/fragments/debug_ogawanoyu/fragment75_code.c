@@ -23,7 +23,7 @@ extern S1_unk_D_86002F58_004_000 D_8FA01D40[];
 
 extern s32 Texture_GetWidth(u8 *);
 extern s32 Texture_GetHeight(u8 *);
-extern void func_80045DB4(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     static s16 D_8FA0208A;
@@ -51,8 +51,8 @@ void func_8FA00020(s16 x, s16 y, s16 w, s16 h) {
     D_8FA0208E -= 3;
     D_8FA02090 += 1;
     // The (s16)(u16) casts make IDO load each value once for both calls, as retail does.
-    func_80045DB4(img, 0, 0, fmt, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xE, 0);
-    func_80045DB4(img, 0x100, 1, 4, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xF, 0);
+    Gfx_LoadMultiBlock(img, 0, 0, fmt, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xE, 0);
+    Gfx_LoadMultiBlock(img, 0x100, 1, 4, (s16)(u16)size, (s16)(u16)width, (s16)(u16)height, 1, 0, 0, 0, 5, 5, 0xF, 0);
     gDPSetTileSize(D_800D0510++, 0, D_8FA0208A, D_8FA0208C, D_8FA0208A + width - 1, D_8FA0208C + height - 1);
     gDPSetTileSize(D_800D0510++, 1, D_8FA0208E, D_8FA02090, D_8FA0208E + width - 1, D_8FA02090 + height - 1);
     gSPTextureRectangle(D_800D0510++, x << 2, y << 2, (x + w) << 2, (y + h) << 2, 0, 0, 0, 0x200, 0x400);

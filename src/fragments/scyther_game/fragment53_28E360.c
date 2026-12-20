@@ -940,7 +940,7 @@ extern void func_87F0C88C(void *);
 void Fragment53_DrawSceneFrame(void) {
     func_800088DC();
     func_8000766C(&D_800D0510, 0, 0, 320, 240);
-    func_800468A0(D_8650DB1C);
+    Gfx_DrawScreenBackground(D_8650DB1C);
     if (D_8650C494 == 0) {
         GeoRender_AdvanceFrameCounter();
     }

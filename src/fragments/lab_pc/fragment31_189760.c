@@ -985,13 +985,13 @@ void func_8821811C(void) {
             func_8004D27C(D_8800ECF4, 0x40, 1);
             func_8004D27C(D_8800ECF8, 0x80, 2);
             gDPSetEnvColor(D_800D0510++, s3, s3, 0, 0xFF); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1) && Pokemon_IsShinyDvs(*(u16 *)(*pp + 0x1E)) != 0) {
-                    func_80044424(0x220, y + 4, *(s16 *)D_8800ECF4, *(s16 *)(D_8800ECF4 + 2), 0, 0, 0x400, 0x400, 0, 1);
+                    GfxRect_DrawTexturedTile(0x220, y + 4, *(s16 *)D_8800ECF4, *(s16 *)(D_8800ECF4 + 2), 0, 0, 0x400, 0x400, 0, 1);
                 } } if (D_8800ECF4) { } /* FAKE */ gDPPipeSync(D_800D0510++); GW(0xFC309661, 0x552EFF7F); gDPSetPrimColor(D_800D0510++, 0, 0, 255, 120, 0, 255); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1)) { s32 k = func_8006461C((*pp)[0x28]);
 
                     switch (k) { case 1: case 2: gDPPipeSync(D_800D0510++); if (k == 1) { gDPSetEnvColor(D_800D0510++, colAC.r, colAC.g, colAC.b, 0xFF);
                         } else {
                             gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255);
-                        } func_80044424(0x234, y + 3, *(s16 *)D_8800ECF8, *(s16 *)(D_8800ECF8 + 2), 0, 0, 0x400, 0x400, 0, 2); }
+                        } GfxRect_DrawTexturedTile(0x234, y + 3, *(s16 *)D_8800ECF8, *(s16 *)(D_8800ECF8 + 2), 0, 0, 0x400, 0x400, 0, 2); }
                 } }
             gDPPipeSync(D_800D0510++); GW(0xFC129A25, 0xFF37FFFF);
         }
@@ -1006,7 +1006,7 @@ void func_8821811C(void) {
             } if (D_88234746 == 3) {
                 if ((*pp)[0x26] & 1) {
                     for (s2 = 0, s3 = 0xAC; s2 != 5; s2++, s3 += 9) {
-                        func_80044424(s3, ty, SB->pA8[0], SB->pA8[1], 0, 0, 0x400, 0x400, 0, 1);
+                        GfxRect_DrawTexturedTile(s3, ty, SB->pA8[0], SB->pA8[1], 0, 0, 0x400, 0x400, 0, 1);
                     }
                 } else { TextureFont_Printf(0xAC, y + 3, 0, "%05d", *(u16 *)(*pp + 0xE));
                 }

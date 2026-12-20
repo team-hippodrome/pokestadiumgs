@@ -467,7 +467,7 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     }
 }
 
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 
 // Same code as fragment24's func_82B07C88 with resource 115 and display list
@@ -485,7 +485,7 @@ void func_82A01098(void) {
     row = 0;
     row_y = 0;
     do {
-        func_800459AC((*(u16 *)texture << 5) * row + Texture_GetData(texture), texture[4], texture[5],
+        Gfx_LoadTextureBlock((*(u16 *)texture << 5) * row + Texture_GetData(texture), texture[4], texture[5],
                       *(u16 *)texture, 32, 1, 0, 0, 2, 7, 0, 0, 0);
         offset = 0;
         y = row_y;

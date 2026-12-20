@@ -2330,7 +2330,7 @@ void func_8260933C(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:func_8260933C end */
 
-extern void func_800459AC();
+extern void Gfx_LoadTextureBlock();
 extern void GfxRect_DrawTextured(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 extern u8 *Texture_GetData(u8 *);
 void func_82609584(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -2354,7 +2354,7 @@ void func_82609584(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, color->r, color->g, color->b, 255);
         for (i = 0; i < 2; i++) {
-            func_800459AC(texture + i * 0x1000, *(u8 *)(arg2 + 4), *(u8 *)(arg2 + 5), *(u16 *)arg2, 32, 1, 0, 2, 2, 0, 0, 0, 0);
+            Gfx_LoadTextureBlock(texture + i * 0x1000, *(u8 *)(arg2 + 4), *(u8 *)(arg2 + 5), *(u16 *)arg2, 32, 1, 0, 2, 2, 0, 0, 0, 0);
             GfxRect_DrawTextured(arg0, arg1 + i * 64, *(u16 *)arg2 * 2, 64, 0, 0, 512, 512, 0);
         }
     }
@@ -2411,7 +2411,7 @@ void func_82609868(void *arg0, s32 arg1, s32 arg2) {
 }
 
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_80046204(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureTile(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_v0;
     s32 var_s0;
@@ -2423,7 +2423,7 @@ void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
             temp_v0 = arg4 - var_s1;
             if (temp_v0 < arg5) var_s0 = temp_v0;
             else var_s0 = arg5;
-            func_80046204((arg3 * var_s1 * 2) + arg2, 0, 2, arg3, var_s0, 0, 0, arg3, var_s0 - 1, 0, 2, 2, 0, 0, 0, 0);
+            Gfx_LoadTextureTile((arg3 * var_s1 * 2) + arg2, 0, 2, arg3, var_s0, 0, 0, arg3, var_s0 - 1, 0, 2, 2, 0, 0, 0, 0);
             func_80044270((s16)arg0, (s16)(arg1 + var_s1), (s16)arg3, (s16)var_s0, 0, 0, 0x400, 0x400, 0);
             var_s1 += arg5;
         } while (var_s1 < arg4);
@@ -2991,7 +2991,7 @@ void func_8260BEF4(u8 *arg0, s32 arg1) {
     if (arg1 != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_800459AC(Texture_GetData((u8 *) temp_fp), *(u8 *)(temp_fp + 4), *(u8 *)(temp_fp + 5), *(u16 *)(temp_fp + 0), (s32) *(u16 *)(temp_fp + 2), 1, 0, 0, 0, 3, 3, 0, 0);
+        Gfx_LoadTextureBlock(Texture_GetData((u8 *) temp_fp), *(u8 *)(temp_fp + 4), *(u8 *)(temp_fp + 5), *(u16 *)(temp_fp + 0), (s32) *(u16 *)(temp_fp + 2), 1, 0, 0, 0, 3, 3, 0, 0);
     }
     var_s3 = 0;
     if (*(s16 *)(temp_s0 + 6) > 0) {
@@ -3155,7 +3155,7 @@ void func_8260C988(void *arg0, s32 arg1) {
 /* mkdraft:func_8260C988 end */
 
 extern u8 *Texture_GetData(u8 *);
-extern void func_800459AC();
+extern void Gfx_LoadTextureBlock();
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_82607BF4(s32, u8 *, u8 *, s32, s32);
@@ -3180,7 +3180,7 @@ void func_8260CC24(u8 *arg0, s32 arg1, s32 arg2) {
     }
     if (arg2 != 0) {
         u8 *pixels = Texture_GetData(tex);
-        func_800459AC(pixels + ((*(u16 *)tex * 0x3E * arg1) / 2), tex[4], tex[5], *(u16 *)tex, 62U, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(pixels + ((*(u16 *)tex * 0x3E * arg1) / 2), tex[4], tex[5], *(u16 *)tex, 62U, 1, 0, 2, 2, 0, 0, 0, 0);
     }
     if (arg1 == 0) {
         func_82607BF4(*(s16 *)arg0, (u8 *)&prim, (u8 *)&env, *(s16 *)(arg0 + 0xC), (*(u16 *)(arg0 + 4) & 8) != 0);

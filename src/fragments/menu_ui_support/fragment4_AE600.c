@@ -145,7 +145,7 @@ s32 func_81800DE4(f32 arg0) {
 void func_81800E30(void) {
 }
 
-extern void func_800459AC(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
+extern void Gfx_LoadTextureBlock(u8 *image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette, s32 cms,
                           s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 
 void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 fmt, s32 size, s32 swapped) {
@@ -214,7 +214,7 @@ void func_81800E38(s16 x, s16 y, u16 w, u16 h, u16 imgw, u16 imgh, u8 *img, s32 
                 acc -= 1.0;
             }
             if (cy + whole > 0 && cy < 0x1E0) {
-                func_800459AC(src, fmt, size, imgw, cnt, swapped, 0, 2, 2, 0, 0, 0, 0);
+                Gfx_LoadTextureBlock(src, fmt, size, imgw, cnt, swapped, 0, 2, 2, 0, 0, 0, 0);
                 GfxRect_DrawTextured(left, cy, width, whole, -0x10, -0x10, xs, ys, 0);
             }
             cy += whole;

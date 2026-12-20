@@ -1298,7 +1298,7 @@ void func_82503750(void) {
     gSPDisplayList(D_800D0510++, D_82508760);
     gDPSetPrimColor(D_800D0510++, 0, 0xFF, prim.r, prim.g, prim.b, 0xFF);
     gDPSetEnvColor(D_800D0510++, env.r, env.g, env.b, 0xFF);
-    func_80046634(D_82508D00);
+    Gfx_DrawTiledBackground(D_82508D00);
 }
 
 s32 func_8250865C();

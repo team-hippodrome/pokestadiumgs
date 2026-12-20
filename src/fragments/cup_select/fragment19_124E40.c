@@ -215,7 +215,7 @@ s32 func_82304520(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #define gDPPrim2(pkt, m, l, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); _g->words.w1 = (_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 #define gDPEnv2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
@@ -256,7 +256,7 @@ void func_82304608(s32 x, s32 y, void *texture, u8 *colorTop, u8 *colorBottom, s
                                     (s16) (chunk_height << 5), 0xFF, 0xFF, 0xFF, 0xFF);
             Gfx_SetVertexAttributes(vertices + 3, (s16) right_edge, (s16) y, 0, (s16) (width << 5), 0, 0xFF, 0xFF,
                                     0xFF, 0xFF);
-            func_800459AC(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
+            Gfx_LoadTextureBlock(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
                           width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -381,7 +381,7 @@ s32 func_82304C88(s32 arg0, s32 arg1) {
 
 /* mkdraft:func_82304F5C begin */
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Texture data begins after this eight-byte header; same layout as TextureRenderHeader
 // in src/4CC20.c.
 //@src/4CC20.c
@@ -395,7 +395,7 @@ extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, 
 // Draws a width x height texture at (x, y) as horizontal strips. func_80046540 returns
 // how many even rows of this width fit in one 0x1000-texel TMEM tile, and func_800464F8
 // rounds the height up to that strip size, so a tall texture is drawn as one four-vertex
-// quad per strip with that strip's pixels uploaded by func_800459AC.
+// quad per strip with that strip's pixels uploaded by Gfx_LoadTextureBlock.
 //
 // The parameters are void * to agree with this file's forward declaration of
 // func_82304F5C; the texture header is reached through casts rather than through a
@@ -439,7 +439,7 @@ void func_82304F5C(s32 x, s32 y, void *texture, void *colorTop, void *colorBotto
                                     (s16) (chunk_height << 5), 0xFF, 0xFF, 0xFF, 0xFF);
             Gfx_SetVertexAttributes(vertices + 3, (s16) right_edge, (s16) y, 0, (s16) (width << 5), 0, 0xFF, 0xFF,
                                     0xFF, 0xFF);
-            func_800459AC(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
+            Gfx_LoadTextureBlock(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
                           width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);

@@ -1413,7 +1413,7 @@ extern void BgStage_AdvanceFrame(void);
 void func_86803ED8(void) {
     func_800088DC();
     func_8000766C(&D_800D0510, 0, 0, 0x140, 0xF0);
-    func_800468A0(D_868086C0[0]);
+    Gfx_DrawScreenBackground(D_868086C0[0]);
     if (D_8682F2B4 == 0) {
         GeoRender_AdvanceFrameCounter();
     }

@@ -208,7 +208,7 @@ void func_87E00648(s32 arg0) {
             gDPFillRectangle(D_800D0510++, 0, 0, 319, 239);
             break;
         case 0:
-            func_800468A0(((u32 *)D_87E1BA20)[arg0 + 1]);
+            Gfx_DrawScreenBackground(((u32 *)D_87E1BA20)[arg0 + 1]);
             break;
         case 1:
             gSPDisplayList(D_800D0510++, D_80094E38);
@@ -248,7 +248,7 @@ void func_87E0072C(void) {
                         gSPTextureRectangle(D_800D0510++, 0, 0, 320 << 2, 240 << 2, 0, 0, 0, 1024, 1024);
                         break;
                     case 0:
-                        func_80046634(((s32 *)D_87E1BA20)[D_87E1BA20->unk_10 + 1]);
+                        Gfx_DrawTiledBackground(((s32 *)D_87E1BA20)[D_87E1BA20->unk_10 + 1]);
                         break;
                     case 1:
                         func_87E005C0();

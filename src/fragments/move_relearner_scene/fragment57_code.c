@@ -1165,13 +1165,13 @@ s32 D_833091FC = 15;
 s32 D_83309200 = 0;
 extern u8 *ResourceManager_GetTexture(s32, s32);
 extern u8 *Texture_GetData(u8 *);
-extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Emits the translucent full-screen pass for the "whited out" fade: two sprite
 // images (0x137, tiles 1 and 0), a fixed pstate, then two gDPSetTileSize commands
 // whose width/height follow D_833091F8. The second image's height argument re-reads
 // D_833091FC through a second spelling so the load is not CSE'd across the two
-// func_80045DB4 calls (retail reloads it for call 1's last two variadic slots).
+// Gfx_LoadMultiBlock calls (retail reloads it for call 1's last two variadic slots).
 // D_800D0510 holds the display-list cursor as `void *` in this fragment, so every
 // gSP/gDP command advances it through the (Gfx **) cast.
 //
@@ -1199,8 +1199,8 @@ void func_83303220(void) {
 
     D_833091F8++;
 
-    func_80045DB4(sp6C, 0, 0, 4, 0, 0x40, 0x40, 1, 0, 0, 0, 6, 6, D_833091FC, *(u32 *) &D_833091FC);
-    func_80045DB4(sp68, 0x100, 1, 4, 0, 0x40, 0x40, 1, 0, 0, 0, 6, 6, D_83309200, D_83309200);
+    Gfx_LoadMultiBlock(sp6C, 0, 0, 4, 0, 0x40, 0x40, 1, 0, 0, 0, 6, 6, D_833091FC, *(u32 *) &D_833091FC);
+    Gfx_LoadMultiBlock(sp68, 0x100, 1, 4, 0, 0x40, 0x40, 1, 0, 0, 0, 6, 6, D_83309200, D_83309200);
 
     {
         s32 pos = D_833091F8;

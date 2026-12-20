@@ -139,7 +139,7 @@ void func_8413E8DC(void) {
 }
 
 extern s32 func_8413E890(f32);
-extern void func_800459AC(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
+extern void Gfx_LoadTextureBlock(s32 image, s32 format, s32 size, u32 width, u32 height, s32 swapped, s32 palette,
                           s32 cms, s32 cmt, s32 masks, s32 maskt, s32 shifts, s32 shiftt);
 
 
@@ -209,7 +209,7 @@ void func_8413E8E4(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
             }
             d0 = arg0;
             if (y + height > 0 && y < 0x140) {
-                func_800459AC(start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
+                Gfx_LoadTextureBlock(start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
                 GfxRect_DrawTextured(d0, y, width, height, -16, -16, w, h, 0);
             }
             y = y + height;
@@ -599,7 +599,7 @@ void func_841402FC(void *arg0) {
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
-    func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
+    Gfx_LoadTextureBlock(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
     GfxRect_DrawTextured(((unk_3ADCA0 *)arg0)->unk_0A, ((unk_3ADCA0 *)arg0)->unk_0C, 64,
                          (s16)((unk_3ADCA0 *)arg0)->unk_10, 0, 0, 0x400, 0, 0);
     GfxRect_DrawTextured((s16)(((unk_3ADCA0 *)arg0)->unk_0A + (s16)((unk_3ADCA0 *)arg0)->unk_0E - 64),
@@ -633,7 +633,7 @@ void func_84140474(void *arg0) {
     gSPDisplayList(D_800D0510++, D_841869E0);
     ParticleGfx_SetPrimColor_fragment79(((unk_3ADCA0 *)arg0)->unk_22, ((unk_3ADCA0 *)arg0)->unk_23,
                                         ((unk_3ADCA0 *)arg0)->unk_24, ((unk_3ADCA0 *)arg0)->unk_25);
-    func_800459AC(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
+    Gfx_LoadTextureBlock(texture, format, size, width, height, 1, 0, 1, 1, 6, 6, 0, 0);
     gSPTextureRectangleFlip(D_800D0510++, 0, ((unk_func_84140474 *)arg0)->y << 2,
                             (((unk_func_84140474 *)arg0)->width - 1) << 2,
                             (((unk_func_84140474 *)arg0)->y + 0x3F) << 2, 0, 0, 0, 0x400, 0);

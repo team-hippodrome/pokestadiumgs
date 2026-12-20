@@ -142,7 +142,7 @@ void func_8F500414(void) {
     }
     D_8F5009BC = func_80043678(D_8F5009B8);
     BgStage_DrawFrame();
-    func_800468A0(D_8F5009A0);
+    Gfx_DrawScreenBackground(D_8F5009A0);
     func_8F5002F4();
     func_8F500130();
     gSPDisplayList(D_800D0510++, D_80094E38);

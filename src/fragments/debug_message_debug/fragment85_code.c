@@ -39,7 +39,7 @@ void func_8FD00124(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     Texture_Draw((s32)arg0, (s32)arg1, value, 0, 0);
 }
 
-extern void func_800459AC(s32, s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 
 void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9) {
@@ -105,7 +105,7 @@ void func_8FD00170(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
             }
             d0 = arg0; // FAKE: coalesced copy that costs no code but moves arg0 later in IDO's callee-saved order; without it arg0 keeps $s3.
             if (y + height > 0 && y < 0x140) {
-                func_800459AC(start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
+                Gfx_LoadTextureBlock(start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
                 GfxRect_DrawTextured(d0, y, width, height, -16, -16, w, h, 0);
             }
             y = y + height;

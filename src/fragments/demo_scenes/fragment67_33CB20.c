@@ -90,7 +90,7 @@ void func_82900798(void) {
 }
 
 
-extern s32 func_800459AC(u8 *, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 Gfx_LoadTextureBlock(u8 *, s32, s32, u32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 
 void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 *arg6, s32 arg7, s32 arg8, s32 arg9) {
@@ -148,7 +148,7 @@ void func_829007A0(s32 arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u16 arg5, u
             height = count * ratio;
             d0 = arg0;
             if (y + height > 0 && y < 0x140) {
-                func_800459AC(start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
+                Gfx_LoadTextureBlock(start, arg7, arg8, arg4, count, arg9, 0, 2, 2, 0, 0, 0, 0);
                 GfxRect_DrawTextured(d0, y, width, height, -16, -16, w, h, 0);
             }
             y = y + height;

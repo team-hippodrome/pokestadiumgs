@@ -229,10 +229,10 @@ void func_8822EDA8(void) {
                 break;
             }
             if (!(G8(*ent, 0x26) & 1)) {
-                func_80044424(x - 9, y, GH(GP(GRID, 0x14), 0), GH(GP(GRID, 0x14), 2), 0, 0, 0x400, 0x400, 0, 1);
+                GfxRect_DrawTexturedTile(x - 9, y, GH(GP(GRID, 0x14), 0), GH(GP(GRID, 0x14), 2), 0, 0, 0x400, 0x400, 0, 1);
                 if (G8(*ent, 8) == 0xFC) {
                     for (l = 0; l < 2; l++) {
-                        func_80044424(x + l * 9, y, GH(GP(GRID, 0x18), 0), GH(GP(GRID, 0x18), 2), 0, 0, 0x400, 0x400, 0, 2);
+                        GfxRect_DrawTexturedTile(x + l * 9, y, GH(GP(GRID, 0x18), 0), GH(GP(GRID, 0x18), 2), 0, 0, 0x400, 0x400, 0, 2);
                     }
                 } else {
                     TextureFont_Printf(x, y, 0, "%d", G8(*ent, 0x25));

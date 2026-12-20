@@ -130,7 +130,7 @@ void func_884001CC(u8 *arg0) {
 }
 
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_88400284(s32 arg0) {
     s16 var_s0;
     s16 var_s1;
@@ -145,7 +145,7 @@ void func_88400284(s32 arg0) {
     func_8800528C(arg0);
     var_s3 = 0;
     do {
-        func_800459AC(var_s2, temp_v0[4], temp_v0[5], 0xA0, 0x18, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(var_s2, temp_v0[4], temp_v0[5], 0xA0, 0x18, 1, 0, 2, 2, 0, 0, 0, 0);
         func_80044270(0, var_s0, 0xA0, 0x18, -0x10, -0x10, 0x400, 0x400, 0);
         func_80044270(0xA0, var_s0, 0xA0, 0x18, 0x13F0, -0x10, -0x400, 0x400, 0);
         func_80044270(0, var_s1, 0xA0, 0x18, -0x10, 0x2F0, 0x400, -0x400, 0);

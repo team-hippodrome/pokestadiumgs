@@ -159,7 +159,7 @@ void func_827000B8(void)
 /* mkdraft:func_827000B8 end */
 
 /* mkdraft:func_8270030C begin */
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 u32 Gfx_AllocDisplayList(s32);                  /* extern */
 void Gfx_SetVertexAttributes(Gfx *, s32, s16, s32, s32, s32, s32, s32, s32, s32); /* extern */
 
@@ -210,7 +210,7 @@ void func_8270030C(s32 arg0)
         Gfx_SetVertexAttributes((Gfx *) (var_s1 + 0x10), -0x40, temp_s5, 0, 0, temp_s6, 0xFF, 0xFF, 0xFF, 0xFF);
         Gfx_SetVertexAttributes((Gfx *) (var_s1 + 0x20), 0x40, temp_s5, 0, 0x1000, temp_s6, 0xFF, 0xFF, 0xFF, 0xFF);
         Gfx_SetVertexAttributes((Gfx *) (var_s1 + 0x30), 0x40, temp_s3, 0, 0x1000, 0, 0xFF, 0xFF, 0xFF, 0xFF);
-        func_800459AC(sp6C, 0, 2, 0x80, var_s0, 0, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(sp6C, 0, 2, 0x80, var_s0, 0, 0, 2, 2, 0, 0, 0, 0);
         gSPVertex(D_800D0510++, var_s1, 4, 0);
         gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
         sp6C += 0x1000;
@@ -276,7 +276,7 @@ void func_82700604(void) {
     func_82700020(model);
 }
 
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 void func_82700788(void) {
     TextureRenderHeader *texture;
@@ -290,7 +290,7 @@ void func_82700788(void) {
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
     gDPSetEnvColor(D_800D0510++, 255, 255, 230, 255);
     for (slice = 0, row = 0; slice < 2U; slice++, row += 64) {
-        func_800459AC((s32)(Texture_GetData((u8 *)texture) + (texture->width * 64 * slice) / 2),
+        Gfx_LoadTextureBlock((s32)(Texture_GetData((u8 *)texture) + (texture->width * 64 * slice) / 2),
                       texture->format, texture->size, texture->width,
                       64, 1, 0, 0, 2, 7, 0, 0, 0);
         for (offset = 0, y = row; offset != 512; offset += 128, y += 128) {

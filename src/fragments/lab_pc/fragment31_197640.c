@@ -828,7 +828,7 @@ void func_88226100(void) {
     }
 }
 
-// func_80044424 truncates dsdx/dtdy to s16 internally, but this call site passes
+// GfxRect_DrawTexturedTile truncates dsdx/dtdy to s16 internally, but this call site passes
 // the full 32-bit rounded ratios: the target stores the mfc1 results straight
 // into the 0x18/0x1C stack arguments with no sll/sra pair.
 //@src/44E70.c
@@ -851,7 +851,7 @@ void func_882261CC(s16 arg0, s16 arg1, u16 arg2, u16 arg3, u8 arg4, s8 arg5) {
     // Base-to-grown extent ratio in Q10, passed as the texture-coordinate gradients.
     ratio_x = (f32) base_x * 1024.0f / (f32) arg2;
     ratio_y = (f32) base_y * 1024.0f / (f32) arg3;
-    func_80044424((s16) (arg0 - arg5), (s16) (arg1 - arg5), (s16) arg2, (s16) arg3,
+    GfxRect_DrawTexturedTile((s16) (arg0 - arg5), (s16) (arg1 - arg5), (s16) arg2, (s16) arg3,
         0, 0, (s32) ROUND_MAX(ratio_x), (s32) ROUND_MAX(ratio_y), 0, arg4);
 }
 

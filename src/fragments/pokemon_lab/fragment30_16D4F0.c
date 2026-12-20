@@ -379,7 +379,7 @@ void func_8810106C(u8 *arg0, u8 *arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 
 
 /* mkdraft:func_88101184 begin */
 extern u8 *Texture_GetData(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 // Same definition as include/229E0.h, which this translation unit does not include.
 //@{include/229E0.h}
@@ -392,7 +392,7 @@ extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, 
 //@src/4CC20.c
 
 // Draws the texture in two half-height bands, centered on (center_x, center_y) and scaled
-// by scale. Each band is loaded by func_800459AC and covered by one textured rectangle of
+// by scale. Each band is loaded by Gfx_LoadTextureBlock and covered by one textured rectangle of
 // the scaled width and half height; the rectangle's texture coordinates are 0..1024/scale
 // so the band is stretched across it, and y advances by the band height between bands.
 
@@ -422,7 +422,7 @@ void func_88101184(s32 center_x, s32 center_y, s32 texture, f32 scale) {
     right = (x + scaled_width) * 4.0f;
     left = x * 4.0f;
     for (i = 0; i < 2; i++) {
-        func_800459AC(image, header->format, header->size, header->width, header->height / 2, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(image, header->format, header->size, header->width, header->height / 2, 1, 0, 2, 2, 0, 0, 0, 0);
         gSPTextureRectangle(D_800D0510++, (s32)ROUND_MAX(left), (s32)ROUND_MAX(y * 4.0f), (s32)ROUND_MAX(right),
                             (s32)ROUND_MAX((y + half_height) * 4.0f), G_TX_RENDERTILE, -16, -16, step, step);
         y += half_height;

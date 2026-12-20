@@ -272,7 +272,7 @@ void func_8AB007E0(void) {
 
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern u8 *Texture_GetData(u8 *);
-extern void func_800459AC(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_8AB00858(s32 arg0, s32 arg1) {
     s32 var_s0;
@@ -288,7 +288,7 @@ void func_8AB00858(s32 arg0, s32 arg1) {
     var_s4 = 0;
     var_s5 = 0;
     do {
-        func_800459AC(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 +
+        Gfx_LoadTextureBlock(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 +
                           Texture_GetData((u8 *)temp_v0),
                       *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5),
                       *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0);
@@ -324,7 +324,7 @@ void func_8AB009E0(s32 arg0, s32 arg1) {
     var_s5 = 0;
     var_s2 = 0x200;
     do {
-        func_800459AC(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 +
+        Gfx_LoadTextureBlock(((*(u16 *)((u8 *)temp_v0 + 0)) << 5) * var_s4 +
                           Texture_GetData((u8 *)temp_v0),
                       *(u8 *)((u8 *)temp_v0 + 4), *(u8 *)((u8 *)temp_v0 + 5),
                       *(u16 *)((u8 *)temp_v0 + 0), 0x20, 1, 0, 0, 2, 7, 0, 0, 0);
@@ -1884,7 +1884,7 @@ void func_8AB04EE8(s32 arg0) {
     if (D_8AB1418C == 1) {
         obj = D_8AB11D08;
         if (obj != 0) {
-            func_800468A0(obj);
+            Gfx_DrawScreenBackground(obj);
         } else {
             func_8AB00858(0x114, 0);
         }

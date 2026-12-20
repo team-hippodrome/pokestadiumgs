@@ -369,7 +369,7 @@ u8 *func_8004CB28(u8 *arg0) {
     return result;
 }
 
-extern void func_800459AC(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8*, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80044270(s16, s16, s16, s16, s16, s16, s16, s16, s32);
 // Texture data begins after this eight-byte header; CI palettes follow the pixels.
 
@@ -458,7 +458,7 @@ s32 Texture_DrawChunked(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHea
                 t_start = (chunk_height - 1) << 5;
                 draw_y = remaining_rows - chunk_height + arg1 - 1;
             }
-            func_800459AC(chunk, arg4->format, arg4->size, arg4->width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
+            Gfx_LoadTextureBlock(chunk, arg4->format, arg4->size, arg4->width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             func_80044270((s16)x_origin, (s16)draw_y, (s16)remaining_width, (s16)chunk_height,
                          (s16)s_start, (s16)t_start, (s16)dsdx, (s16)dtdy, arg7);
             if ((u16)arg6 & 0x100) {
@@ -496,18 +496,18 @@ s32 Texture_LoadBlock(u8 *arg0) {
     sp4C = 0;
     if (arg0 != NULL) {
         sp4C = 1;
-        func_800459AC(Texture_GetData(arg0), ((TextureRenderHeader *)arg0)->format, ((TextureRenderHeader *)arg0)->size, ((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height, 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(Texture_GetData(arg0), ((TextureRenderHeader *)arg0)->format, ((TextureRenderHeader *)arg0)->size, ((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height, 1, 0, 2, 2, 0, 0, 0, 0);
     }
     return sp4C;
 }
 
-extern void func_80045DB4(u8 *, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(u8 *, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004D27C(u8 *arg0, s32 arg1, s32 arg2) {
     s32 sp54;
     sp54 = 0;
     if (arg0 != NULL) {
         sp54 = 1;
-        func_80045DB4(Texture_GetData(arg0), arg1, arg2,
+        Gfx_LoadMultiBlock(Texture_GetData(arg0), arg1, arg2,
                       ((TextureRenderHeader *)arg0)->format, (s32)((TextureRenderHeader *)arg0)->size,
                       (s32)((TextureRenderHeader *)arg0)->width, (s32)((TextureRenderHeader *)arg0)->height,
                       1, 0, 2, 2, 0, 0, 0, 0);
@@ -527,7 +527,7 @@ s32 TextureFont_Begin(s32 archive, s32 entry) {
         D_80128080.index = func_8004D314(archive, entry);
         if (D_80128080.index >= 0) {
             result = 1;
-            func_800459AC(Texture_GetData(D_80128080.texture),
+            Gfx_LoadTextureBlock(Texture_GetData(D_80128080.texture),
                            ((TextureRenderHeader *)D_80128080.texture)->format, ((TextureRenderHeader *)D_80128080.texture)->size, ((TextureRenderHeader *)D_80128080.texture)->width,
                            (s32)((TextureRenderHeader *)D_80128080.texture)->height, 1, 0, 2, 2, 0, 0, 0, 0);
         }

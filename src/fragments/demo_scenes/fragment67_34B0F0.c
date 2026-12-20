@@ -312,7 +312,7 @@ void func_8290F36C(void) {
 #endif
 
 M2C_UNK GfxRect_DrawTextured(s16, s16, s16, s16, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_800459AC(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+M2C_UNK Gfx_LoadTextureBlock(s32, u8, u8, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 Texture_GetData(u8 *);                          /* extern */
 
 void func_8290F374(arg0, arg1, arg2, arg3, arg4)
@@ -323,12 +323,12 @@ void func_8290F374(arg0, arg1, arg2, arg3, arg4)
     u8 *arg4;
 {
     if (arg4 != NULL) {
-        func_800459AC(Texture_GetData(arg4), M2C_FIELD(arg4, u8 *, 4), M2C_FIELD(arg4, u8 *, 5), M2C_FIELD(arg4, u16 *, 0), (s32) M2C_FIELD(arg4, u16 *, 2), 1, 0, 2, 2, 0, 0, 0, 0);
+        Gfx_LoadTextureBlock(Texture_GetData(arg4), M2C_FIELD(arg4, u8 *, 4), M2C_FIELD(arg4, u8 *, 5), M2C_FIELD(arg4, u16 *, 0), (s32) M2C_FIELD(arg4, u16 *, 2), 1, 0, 2, 2, 0, 0, 0, 0);
     }
     GfxRect_DrawTextured(arg0, arg1, arg2, arg3, 0, 0, 0x400, 0x400, 0);
 }
 
-extern void func_800468A0(s32);
+extern void Gfx_DrawScreenBackground(s32);
 extern void *ResourceManager_GetTexture(s32, s32);
 extern void Texture_Draw(s32, s32, void *, s32, s32);
 
@@ -337,7 +337,7 @@ void func_8290F42C(void) {
     Gfx *gfx;
 
     if (D_8291BC44 != 0) {
-        func_800468A0(D_8291BC48);
+        Gfx_DrawScreenBackground(D_8291BC48);
     } else {
         func_8290EAC0(D_8291BC48, 0x12C, 0x32, 0x154, 0x1AE);
         func_8290EAC0(D_8291BC48, 0, 0xF0, 0x118, 0xD0);
