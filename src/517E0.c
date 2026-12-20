@@ -97,7 +97,9 @@ s32 func_80050DE4(s32 arg0) {
 }
 
 extern s32 func_80050D20(s32, s32);
-s32 func_80050E88(s32 arg0, s32 arg1, s32 arg2) {
+/* Returns registered team `arg2` of team group `arg1` (record type 0x10: 10 teams of 0x180 bytes
+ * per 0xF00-byte group) in the working copy of its save bank (`arg0` 0) or the clean copy (otherwise). */
+s32 Save_GetTeamRecord(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v1;
     temp_v0 = func_80050D20(0x10, arg1);
@@ -136,7 +138,9 @@ s32 arg1;
 }
 
 extern s32 func_80050D20(s32, s32);
-void *func_80051028(s32 arg0, s32 arg1) {
+/* Returns entry `arg1` (0x20C-byte stride, at +0x200) of save record type 0x12 in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType12(s32 arg0, s32 arg1) {
     s32 idx = func_80050D20(0x12, -1);
     void *result;
     if (arg0 == 0) {
@@ -149,7 +153,9 @@ void *func_80051028(s32 arg0, s32 arg1) {
 
 extern s32 func_80050D20(s32, s32);
 
-void *func_800510CC(s32 arg0) {
+/* Returns save record type 0x13, the Pokemon Academy progress (per-class medals at +0x3F, see
+ * Save_GetAcademyClassMedal), in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetAcademyRecord(s32 arg0) {
     s32 idx = func_80050D20(0x13, -1);
     void *result;
     if (arg0 == 0) {
@@ -161,7 +167,10 @@ void *func_800510CC(s32 arg0) {
 }
 
 
-void *func_80051138(s32 arg0) {
+/* Returns save record type 0x14 (bank 3 + 0x1A0): options at +0x4, Free Battle stage unlock bits at
+ * +0xC and the two rounds' cup and Gym Leader Castle progress at +0x1C/+0x34. `arg0` 0 selects the
+ * working copy, otherwise the clean copy. */
+void *Save_GetProgressRecord(s32 arg0) {
     s32 idx = func_80050D20(0x14, -1);
     void *result;
     if (arg0 == 0) {
@@ -172,7 +181,8 @@ void *func_80051138(s32 arg0) {
     return result;
 }
 
-s32 func_800511A4(s32 arg0) {
+/* Returns save record type 0x15 in the working copy (`arg0` 0) or the clean copy of its save bank. */
+s32 Save_GetRecordType15(s32 arg0) {
     s32 idx = func_80050D20(0x15, -1);
     s32 result;
     if (arg0 == 0) {
@@ -184,7 +194,9 @@ s32 func_800511A4(s32 arg0) {
 }
 
 
-void *func_80051208(s32 arg0) {
+/* Returns save record type 0x16 (a count byte, then 0x2F-byte entries from +2 written with
+ * func_80053DDC) in the working copy (`arg0` 0) or the clean copy of its save bank. */
+void *Save_GetRecordType16(s32 arg0) {
     s32 idx = func_80050D20(0x16, -1);
     void *result;
     if (arg0 == 0) {
@@ -196,7 +208,9 @@ void *func_80051208(s32 arg0) {
 }
 
 
-void *func_80051274(s32 arg0) {
+/* Returns save record type 0x17 (30 fixed 0x2F-byte entries from +2) in the working copy (`arg0` 0) or
+ * the clean copy of its save bank. */
+void *Save_GetRecordType17(s32 arg0) {
     s32 idx = func_80050D20(0x17, -1);
     void *result;
     if (arg0 == 0) {
@@ -208,7 +222,9 @@ void *func_80051274(s32 arg0) {
 }
 
 
-void *func_800512E0(s32 arg0) {
+/* Returns save record type 0x18 (a count byte, then 0x48-byte entries from +4) in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType18(s32 arg0) {
     s32 idx = func_80050D20(0x18, -1);
     void *result;
     if (arg0 == 0) {
@@ -220,7 +236,9 @@ void *func_800512E0(s32 arg0) {
 }
 
 
-void *func_8005134C(s32 arg0) {
+/* Returns save record type 0x19 (a count byte, then 0x480-byte entries from +8) in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType19(s32 arg0) {
     s32 idx = func_80050D20(0x19, -1);
     void *result;
     if (arg0 == 0) {
@@ -232,7 +250,9 @@ void *func_8005134C(s32 arg0) {
 }
 
 
-void *func_800513B8(s32 arg0) {
+/* Returns save record type 0x1A (a count byte, then 0x480-byte entries from +8) in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType1A(s32 arg0) {
     s32 idx = func_80050D20(0x1a, -1);
     void *result;
     if (arg0 == 0) {
@@ -244,7 +264,8 @@ void *func_800513B8(s32 arg0) {
 }
 
 
-void *func_80051424(s32 arg0) {
+/* Returns save record type 0x1B in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType1B(s32 arg0) {
     s32 idx = func_80050D20(0x1b, -1);
     void *result;
     if (arg0 == 0) {
@@ -256,7 +277,8 @@ void *func_80051424(s32 arg0) {
 }
 
 
-void *func_80051490(s32 arg0) {
+/* Returns save record type 0x1C in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType1C(s32 arg0) {
     s32 idx = func_80050D20(0x1c, -1);
     void *result;
     if (arg0 == 0) {
@@ -268,7 +290,8 @@ void *func_80051490(s32 arg0) {
 }
 
 
-void *func_800514FC(s32 arg0) {
+/* Returns save record type 0x1D in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType1D(s32 arg0) {
     s32 idx = func_80050D20(0x1d, -1);
     void *result;
     if (arg0 == 0) {
@@ -280,7 +303,8 @@ void *func_800514FC(s32 arg0) {
 }
 
 
-void *func_80051568(s32 arg0) {
+/* Returns save record type 0x1E in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+void *Save_GetRecordType1E(s32 arg0) {
     s32 idx = func_80050D20(0x1e, -1);
     void *result;
     if (arg0 == 0) {
@@ -424,47 +448,49 @@ s32 Save_IsTypedRecordFlagSet(u32 arg0, s32 arg1, s16 arg2) {
     u8 *entry = NULL;
 
     switch (arg0) {
-        case 16: entry = (u8 *)func_80050E88(0, D_800972C0, arg1); break;
+        case 16: entry = (u8 *)Save_GetTeamRecord(0, D_800972C0, arg1); break;
         case 17: entry = (u8 *)func_80050F60(0, arg1); break;
-        case 18: entry = (u8 *)func_80051028(0, arg1); break;
-        case 19: entry = (u8 *)func_800510CC(0); break;
-        case 20: entry = (u8 *)func_80051138(0); break;
-        case 21: entry = (u8 *)func_800511A4(0); break;
-        case 22: entry = (u8 *)func_80051208(0); break;
-        case 23: entry = (u8 *)func_80051274(0); break;
-        case 24: entry = (u8 *)func_800512E0(0); break;
-        case 25: entry = (u8 *)func_8005134C(0); break;
-        case 26: entry = (u8 *)func_800513B8(0); break;
-        case 27: entry = (u8 *)func_80051424(0); break;
-        case 28: entry = (u8 *)func_80051490(0); break;
-        case 29: entry = (u8 *)func_800514FC(0); break;
-        case 30: entry = (u8 *)func_80051568(0); break;
+        case 18: entry = (u8 *)Save_GetRecordType12(0, arg1); break;
+        case 19: entry = (u8 *)Save_GetAcademyRecord(0); break;
+        case 20: entry = (u8 *)Save_GetProgressRecord(0); break;
+        case 21: entry = (u8 *)Save_GetRecordType15(0); break;
+        case 22: entry = (u8 *)Save_GetRecordType16(0); break;
+        case 23: entry = (u8 *)Save_GetRecordType17(0); break;
+        case 24: entry = (u8 *)Save_GetRecordType18(0); break;
+        case 25: entry = (u8 *)Save_GetRecordType19(0); break;
+        case 26: entry = (u8 *)Save_GetRecordType1A(0); break;
+        case 27: entry = (u8 *)Save_GetRecordType1B(0); break;
+        case 28: entry = (u8 *)Save_GetRecordType1C(0); break;
+        case 29: entry = (u8 *)Save_GetRecordType1D(0); break;
+        case 30: entry = (u8 *)Save_GetRecordType1E(0); break;
     }
     return (entry != NULL) ? ((*entry & arg2) != 0) : 0;
 }
 
 // Same code as Save_IsTypedRecordFlagSet, but GS sets the arg2 bits in the entry's first byte
 // instead of testing them, and returns whether an entry was found.
-s32 func_80051BF0(u32 arg0, void *arg1, s16 arg2) {
+/* ORs `arg2` into the flag byte (byte 0: present and dirty bits) of entry `arg1` of save record type
+ * `arg0` (0x10-0x1E) in the working copy. Returns 0 for an unknown type. */
+s32 Save_SetTypedRecordFlags(u32 arg0, void *arg1, s16 arg2) {
     u8 *entry = NULL;
     s32 result;
 
     switch (arg0) {
-        case 16: entry = (u8 *)func_80050E88(0, D_800972C0, (s32)arg1); break;
+        case 16: entry = (u8 *)Save_GetTeamRecord(0, D_800972C0, (s32)arg1); break;
         case 17: entry = (u8 *)func_80050F60(0, arg1); break;
-        case 18: entry = (u8 *)func_80051028(0, (s32)arg1); break;
-        case 19: entry = (u8 *)func_800510CC(0); break;
-        case 20: entry = (u8 *)func_80051138(0); break;
-        case 21: entry = (u8 *)func_800511A4(0); break;
-        case 22: entry = (u8 *)func_80051208(0); break;
-        case 23: entry = (u8 *)func_80051274(0); break;
-        case 24: entry = (u8 *)func_800512E0(0); break;
-        case 25: entry = (u8 *)func_8005134C(0); break;
-        case 26: entry = (u8 *)func_800513B8(0); break;
-        case 27: entry = (u8 *)func_80051424(0); break;
-        case 28: entry = (u8 *)func_80051490(0); break;
-        case 29: entry = (u8 *)func_800514FC(0); break;
-        case 30: entry = (u8 *)func_80051568(0); break;
+        case 18: entry = (u8 *)Save_GetRecordType12(0, (s32)arg1); break;
+        case 19: entry = (u8 *)Save_GetAcademyRecord(0); break;
+        case 20: entry = (u8 *)Save_GetProgressRecord(0); break;
+        case 21: entry = (u8 *)Save_GetRecordType15(0); break;
+        case 22: entry = (u8 *)Save_GetRecordType16(0); break;
+        case 23: entry = (u8 *)Save_GetRecordType17(0); break;
+        case 24: entry = (u8 *)Save_GetRecordType18(0); break;
+        case 25: entry = (u8 *)Save_GetRecordType19(0); break;
+        case 26: entry = (u8 *)Save_GetRecordType1A(0); break;
+        case 27: entry = (u8 *)Save_GetRecordType1B(0); break;
+        case 28: entry = (u8 *)Save_GetRecordType1C(0); break;
+        case 29: entry = (u8 *)Save_GetRecordType1D(0); break;
+        case 30: entry = (u8 *)Save_GetRecordType1E(0); break;
     }
     if (entry != NULL) {
         *entry |= arg2;
@@ -475,163 +501,167 @@ s32 func_80051BF0(u32 arg0, void *arg1, s16 arg2) {
     return result;
 }
 
-// Empty function at 0x80051D5C, inside the asm file of func_80051BF0.
+// Empty function at 0x80051D5C, inside the asm file of Save_SetTypedRecordFlags.
 void func_80051D5C(void) {
 }
 /* Writes a valid footer into entry arg1 of save record type arg0 so the next bank flush saves it. */
 void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
-            Save_CommitRecord((u8 *)func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
+            Save_CommitRecord((u8 *)Save_GetTeamRecord(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
             break;
         case 17:
             Save_CommitRecord((u8 *)func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
             break;
         case 18:
-            Save_CommitRecord(func_80051028(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType12(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 19:
-            Save_CommitRecord(func_800510CC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetAcademyRecord(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 20:
-            Save_CommitRecord(func_80051138(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetProgressRecord(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 21:
-            Save_CommitRecord((u8 *)func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord((u8 *)Save_GetRecordType15(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 22:
-            Save_CommitRecord(func_80051208(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType16(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 23:
-            Save_CommitRecord(func_80051274(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType17(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 24:
-            Save_CommitRecord(func_800512E0(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType18(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 25:
-            Save_CommitRecord(func_8005134C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType19(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 26:
-            Save_CommitRecord(func_800513B8(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType1A(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 27:
-            Save_CommitRecord(func_80051424(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType1B(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 28:
-            Save_CommitRecord(func_80051490(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType1C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 29:
-            Save_CommitRecord(func_800514FC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType1D(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 30:
-            Save_CommitRecord(func_80051568(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_CommitRecord(Save_GetRecordType1E(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
     }
 }
 
-void func_80052150(s32 arg0, s32 arg1) {
+/* Invalidates entry `arg1` of save record type `arg0` (0x10-0x1E) with Save_InvalidateRecord, passing
+ * the record's size and save bank. */
+void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
-            Save_InvalidateRecord((u8 *)func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
+            Save_InvalidateRecord((u8 *)Save_GetTeamRecord(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
             break;
         case 17:
             Save_InvalidateRecord((u8 *)func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
             break;
         case 18:
-            Save_InvalidateRecord(func_80051028(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType12(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 19:
-            Save_InvalidateRecord(func_800510CC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetAcademyRecord(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 20:
-            Save_InvalidateRecord(func_80051138(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetProgressRecord(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 21:
-            Save_InvalidateRecord((u8 *)func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord((u8 *)Save_GetRecordType15(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 22:
-            Save_InvalidateRecord(func_80051208(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType16(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 23:
-            Save_InvalidateRecord(func_80051274(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType17(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 24:
-            Save_InvalidateRecord(func_800512E0(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType18(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 25:
-            Save_InvalidateRecord(func_8005134C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType19(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 26:
-            Save_InvalidateRecord(func_800513B8(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType1A(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 27:
-            Save_InvalidateRecord(func_80051424(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType1B(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 28:
-            Save_InvalidateRecord(func_80051490(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType1C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 29:
-            Save_InvalidateRecord(func_800514FC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType1D(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 30:
-            Save_InvalidateRecord(func_80051568(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_InvalidateRecord(Save_GetRecordType1E(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
     }
 }
 
-void func_8005253C(s32 arg0, s32 arg1) {
+/* Restores entry `arg1` of save record type `arg0` (0x10-0x1E) with Save_RestoreRecord, passing the
+ * record's size and save bank. */
+void Save_RestoreTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
-            Save_RestoreRecord(func_80050E88(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
+            Save_RestoreRecord(Save_GetTeamRecord(0, D_800972C0, arg1), func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
             break;
         case 17:
             Save_RestoreRecord(func_80050F60(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, arg1));
             break;
         case 18:
-            Save_RestoreRecord((s32)func_80051028(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType12(0, arg1), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 19:
-            Save_RestoreRecord((s32)func_800510CC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetAcademyRecord(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 20:
-            Save_RestoreRecord((s32)func_80051138(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetProgressRecord(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 21:
-            Save_RestoreRecord(func_800511A4(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord(Save_GetRecordType15(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 22:
-            Save_RestoreRecord((s32)func_80051208(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType16(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 23:
-            Save_RestoreRecord((s32)func_80051274(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType17(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 24:
-            Save_RestoreRecord((s32)func_800512E0(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType18(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 25:
-            Save_RestoreRecord((s32)func_8005134C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType19(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 26:
-            Save_RestoreRecord((s32)func_800513B8(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType1A(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 27:
-            Save_RestoreRecord((s32)func_80051424(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType1B(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 28:
-            Save_RestoreRecord((s32)func_80051490(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType1C(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 29:
-            Save_RestoreRecord((s32)func_800514FC(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType1D(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
         case 30:
-            Save_RestoreRecord((s32)func_80051568(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetRecordType1E(0), func_80050DE4(arg0), func_80050D20(arg0, -1));
             break;
     }
 }
 
 /* mkdraft:Save_ResetTypedRecord begin */
 extern void func_80060D70(u8 *arg0, u8 *arg1);
-extern void *func_80051138(s32 arg0);
+extern void *Save_GetProgressRecord(s32 arg0);
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 
 
@@ -662,7 +692,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
 
     switch (arg0) {
     case 16:
-        p16 = (u8 *)func_80050E88(0, D_800972C0, arg1);
+        p16 = (u8 *)Save_GetTeamRecord(0, D_800972C0, arg1);
         Save_ClearRecord(p16, func_80050DE4(arg0), func_80050D20(arg0, D_800972C0));
         p16[4] = 0x50;
         return;
@@ -674,12 +704,12 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p17[0] |= 1;
         return;
     case 18:
-        p18 = (u8 *)func_80051028(0, arg1);
+        p18 = (u8 *)Save_GetRecordType12(0, arg1);
         Save_ClearRecord(p18, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p18[4] = 0x50;
         return;
     case 19:
-        p19 = (u8 *)func_800510CC(0);
+        p19 = (u8 *)Save_GetAcademyRecord(0);
         Save_ClearRecord(p19, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p19[0] |= 1;
         p19[0x48] = 0x19;
@@ -687,7 +717,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p19[0x4A] = 5;
         return;
     case 20:
-        p20 = (u8 *)func_80051138(0);
+        p20 = (u8 *)Save_GetProgressRecord(0);
         Save_ClearRecord(p20, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p20[5] |= 1;
         func_80054AF4(0x1C);
@@ -699,38 +729,38 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p20[0] |= 1;
         return;
     case 21:
-        p21 = (u8 *)func_800511A4(0);
+        p21 = (u8 *)Save_GetRecordType15(0);
         Save_ClearRecord(p21, func_80050DE4(arg0), func_80050D20(arg0, -1));
         ((unk_func_800535D4 *)p21)->unk_02 = 0xFFFF;
         p21[0] |= 1;
         return;
     case 22:
-        p22 = (u8 *)func_80051208(0);
+        p22 = (u8 *)Save_GetRecordType16(0);
         Save_ClearRecord(p22, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p22[0] |= 1;
         return;
     case 23:
-        p23 = (u8 *)func_80051274(0);
+        p23 = (u8 *)Save_GetRecordType17(0);
         Save_ClearRecord(p23, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p23[0] |= 1;
         return;
     case 24:
-        p24 = (u8 *)func_800512E0(0);
+        p24 = (u8 *)Save_GetRecordType18(0);
         Save_ClearRecord(p24, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p24[0] |= 1;
         return;
     case 25:
-        p25 = (u8 *)func_8005134C(0);
+        p25 = (u8 *)Save_GetRecordType19(0);
         Save_ClearRecord(p25, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p25[0] |= 1;
         /* fallthrough */
     case 26:
-        p26 = (u8 *)func_800513B8(0);
+        p26 = (u8 *)Save_GetRecordType1A(0);
         Save_ClearRecord(p26, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p26[0] |= 1;
         return;
     case 27:
-        p27 = (u8 *)func_80051424(0);
+        p27 = (u8 *)Save_GetRecordType1B(0);
         Save_ClearRecord(p27, func_80050DE4(arg0), func_80050D20(arg0, -1));
         i = 0;
         walk27 = p27;
@@ -745,7 +775,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p27[0] |= 1;
         return;
     case 28:
-        p28 = (u8 *)func_80051490(0);
+        p28 = (u8 *)Save_GetRecordType1C(0);
         Save_ClearRecord(p28, func_80050DE4(arg0), func_80050D20(arg0, -1));
         j = 2;
         p28[0xA] = 0x50;
@@ -763,7 +793,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p28[0] |= 1;
         return;
     case 29:
-        p29 = (u8 *)func_800514FC(0);
+        p29 = (u8 *)Save_GetRecordType1D(0);
         Save_ClearRecord(p29, func_80050DE4(arg0), func_80050D20(arg0, -1));
         k = 0;
         walk29 = p29;
@@ -780,7 +810,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p29[0] |= 1;
         return;
     case 30:
-        p30 = (u8 *)func_80051568(0);
+        p30 = (u8 *)Save_GetRecordType1E(0);
         Save_ClearRecord(p30, func_80050DE4(arg0), func_80050D20(arg0, -1));
         p30[0] |= 1;
         return;
@@ -791,7 +821,10 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
 /* mkdraft:Save_ResetTypedRecord end */
 
 extern void Save_CommitTypedRecord(s32,s32);
-void func_80052ECC(s32 arg0) {
+/* If save bank `arg0` is loaded, rewrites the footer of every record it holds (Save_CommitTypedRecord):
+ * bank 0 team groups 0-3; bank 1 groups 4-5, box 0, types 0x16/0x17; bank 2 boxes 1-13; bank 3
+ * types 0x12-0x15 and 0x18-0x1E. */
+void Save_CommitAllBankRecords(s32 arg0) {
     s32 i;
     s32 saved;
     if ((((Func80051780Entry *)&D_801281C0)[arg0].unk0 & 1) != 0) {
@@ -831,14 +864,14 @@ void func_80052ECC(s32 arg0) {
     }
 }
 
-extern void func_80052ECC(s32);
+extern void Save_CommitAllBankRecords(s32);
 
 void func_800530DC(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_80052ECC(var_s0);
+        Save_CommitAllBankRecords(var_s0);
         var_s0 += 1;
     } while (var_s0 != 4);
 }
@@ -847,7 +880,9 @@ extern void Save_ResetTypedRecord(s32,s32); extern void Save_CommitTypedRecord(s
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
-void func_8005314C(void) {
+/* Resets every record of each loaded save bank to its blank-save default and commits it, then selects
+ * team group 0 (D_800972C0). Called from the Options fragment. */
+void Save_ResetLoadedBanks(void) {
     u8 *record = (u8 *)&D_801281C0;
     s32 i = 0;
     do {
@@ -909,18 +944,20 @@ s32 func_800532F0(s32 arg0) {
 
 s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return Save_IsTypedRecordFlagSet(arg0, arg1, 1); }
 
-s32 func_800533A4(s32 arg0, s32 arg1) {
+/* Returns the trainer ID (u16 at +2) of entry `arg1` of save record type 0x10 (team), 0x11 (PC box) or
+ * 0x12, or -1 if the entry is not present. */
+s32 Save_GetEntryTrainerId(s32 arg0, s32 arg1) {
     s32 result = -1;
     if (Deck_IsSaveEntryPresent((void *)arg0, (void *)arg1)) {
         switch (arg0) {
         case 0x10:
-            result = ((u16 *)func_80050E88(0, D_800972C0, arg1))[1];
+            result = ((u16 *)Save_GetTeamRecord(0, D_800972C0, arg1))[1];
             break;
         case 0x11:
             result = ((u16 *)func_80050F60(0, arg1))[1];
             break;
         case 0x12:
-            result = ((u16 *)func_80051028(0, arg1))[1];
+            result = ((u16 *)Save_GetRecordType12(0, arg1))[1];
             break;
         default:
             break;
@@ -930,16 +967,18 @@ s32 func_800533A4(s32 arg0, s32 arg1) {
 }
 
 extern s8 *func_80060C08(s8 *, u8 *);
-s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
+/* Copies the trainer name (at +4) of entry `arg1` of save record type 0x10, 0x11 or 0x12 into `arg2`
+ * with func_80060C08; `arg2` is left empty if the entry is not present. */
+s32 Save_GetEntryTrainerName(s32 arg0, s32 arg1, u8 *arg2) {
     u32 result = 0;
     u8 *next;
     *arg2 = 0;
     if (Deck_IsSaveEntryPresent((void *)arg0, (void *)arg1)) {
         next = 0;
         switch (arg0) {
-        case 0x10: next = (u8 *)func_80050E88(0, D_800972C0, arg1) + 4; break;
+        case 0x10: next = (u8 *)Save_GetTeamRecord(0, D_800972C0, arg1) + 4; break;
         case 0x11: next = (u8 *)func_80050F60(0, arg1) + 4; break;
-        case 0x12: next = (u8 *)func_80051028(0, arg1) + 4; break;
+        case 0x12: next = (u8 *)Save_GetRecordType12(0, arg1) + 4; break;
         }
         if (next != 0) result = (s32)func_80060C08((s8 *)arg2, next);
     }
@@ -948,7 +987,9 @@ s32 func_80053440(s32 arg0, s32 arg1, u8 *arg2) {
 
 extern u8 D_801281F0[]; u8 *func_800534FC(s32 arg0){u8 *result=NULL;if(arg0>=0&&arg0<0xE)result=D_801281F0+arg0*0x20;return result;}
 
-s32 func_80053524(s32 arg0, u8 *arg1) {
+/* Copies the name of PC box `arg0` (save record type 0x11, at +0x10) into `arg1`; `arg1` is left empty
+ * if the box record is not present. */
+s32 Save_GetBoxName(s32 arg0, u8 *arg1) {
     s32 result = 0;
     s32 next;
     *arg1 = 0;
@@ -963,7 +1004,7 @@ s32 func_80053524(s32 arg0, u8 *arg1) {
 }
 
 extern void func_80060D70(u8 *, u8 *);
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 void func_80053584(void *arg0, s32 arg1) {
     u8 *v0;
@@ -972,31 +1013,33 @@ void func_80053584(void *arg0, s32 arg1) {
     }
     v0 = (u8 *)func_80050F60(0, arg0, arg1);
     func_80060D70(v0 + 0x10, arg1);
-    func_80051BF0(0x11, arg0, 2);
+    Save_SetTypedRecordFlags(0x11, arg0, 2);
 }
 
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 extern void func_80060D70(u8 *, u8 *);
-s32 func_800535D4(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
+/* Sets the trainer ID (`arg4`) and name (`arg3`, when not NULL) of entry `arg1` of save record type
+ * 0x10, 0x11 or 0x12 and marks it present and dirty. */
+s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
     unk_func_800535D4 *p;
     switch (arg0) {
     case 16:
-        p = (unk_func_800535D4 *)func_80050E88(0, D_800972C0, arg1);
+        p = (unk_func_800535D4 *)Save_GetTeamRecord(0, D_800972C0, arg1);
         if (arg4 >= 0) p->unk_02 = arg4;
         if (arg3 != 0) func_80060D70(p->unk_04, arg3);
-        func_80051BF0(arg0, (void *)arg1, 3);
+        Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
         break;
     case 17:
         p = (unk_func_800535D4 *)func_80050F60(0, arg1);
         if (arg4 >= 0) p->unk_02 = arg4;
         if (arg3 != 0) func_80060D70(p->unk_04, arg3);
-        func_80051BF0(arg0, (void *)arg1, 3);
+        Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
         break;
     case 18:
-        p = (unk_func_800535D4 *)func_80051028(0, arg1);
+        p = (unk_func_800535D4 *)Save_GetRecordType12(0, arg1);
         if (arg4 >= 0) p->unk_02 = arg4;
         if (arg3 != 0) func_80060D70(p->unk_04, arg3);
-        func_80051BF0(arg0, (void *)arg1, 3);
+        Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
         break;
     }
     return 0;
@@ -1018,40 +1061,42 @@ s32 func_800535D4(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-u8 func_8005370C(s32 arg0, s32 arg1) {
+/* Returns the number of entries in entry `arg1` of save record type `arg0`: the count byte at +1 for
+ * list records, or a fixed capacity (0x13: 45, 0x17: 30, 0x1C: 50, 0x1D: 100, ...). */
+u8 Save_GetRecordEntryCount(s32 arg0, s32 arg1) {
     u8 var_v1;
 
     var_v1 = 0;
     switch (arg0) {
     case 16:
-        var_v1 = M2C_FIELD(func_80050E88(0, D_800972C0, arg1), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetTeamRecord(0, D_800972C0, arg1), u8 *, 1);
         break;
     case 17:
         var_v1 = M2C_FIELD(func_80050F60(0, arg1), u8 *, 1);
         break;
     case 18:
-        var_v1 = M2C_FIELD(func_80051028(0, arg1), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetRecordType12(0, arg1), u8 *, 1);
         break;
     case 19:
         var_v1 = 0x2D;
         break;
     case 22:
-        var_v1 = M2C_FIELD(func_80051208(0), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetRecordType16(0), u8 *, 1);
         break;
     case 23:
         var_v1 = 0x1E;
         break;
     case 24:
-        var_v1 = M2C_FIELD(func_800512E0(0), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetRecordType18(0), u8 *, 1);
         break;
     case 25:
-        var_v1 = M2C_FIELD(func_8005134C(0), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetRecordType19(0), u8 *, 1);
         break;
     case 26:
-        var_v1 = M2C_FIELD(func_800513B8(0), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetRecordType1A(0), u8 *, 1);
         break;
     case 27:
-        var_v1 = M2C_FIELD(func_80051424(0), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetRecordType1B(0), u8 *, 1);
         break;
     case 28:
         var_v1 = 0x32;
@@ -1069,31 +1114,31 @@ void func_80053808(s32 arg0, s32 arg1, s32 arg2) {
     if (arg2 < func_80053230(arg0)) {
         switch (arg0) {
             case 16:
-                ((s8 *)func_80050E88(0, D_800972C0, arg1))[1] = arg2;
+                ((s8 *)Save_GetTeamRecord(0, D_800972C0, arg1))[1] = arg2;
                 break;
             case 17:
                 ((s8 *)func_80050F60(0, arg1))[1] = arg2;
                 break;
             case 18:
-                ((s8 *)func_80051028(0, arg1))[1] = arg2;
+                ((s8 *)Save_GetRecordType12(0, arg1))[1] = arg2;
                 break;
             case 22:
-                ((s8 *)func_80051208(0))[1] = arg2;
+                ((s8 *)Save_GetRecordType16(0))[1] = arg2;
                 break;
             case 24:
-                ((s8 *)func_800512E0(0))[1] = arg2;
+                ((s8 *)Save_GetRecordType18(0))[1] = arg2;
                 break;
             case 25:
-                ((s8 *)func_8005134C(0))[1] = arg2;
+                ((s8 *)Save_GetRecordType19(0))[1] = arg2;
                 break;
             case 26:
-                ((s8 *)func_800513B8(0))[1] = arg2;
+                ((s8 *)Save_GetRecordType1A(0))[1] = arg2;
                 break;
             case 27:
-                ((s8 *)func_80051424(0))[1] = arg2;
+                ((s8 *)Save_GetRecordType1B(0))[1] = arg2;
                 break;
         }
-        func_80051BF0(arg0, (u8 *)arg1, 2);
+        Save_SetTypedRecordFlags(arg0, (u8 *)arg1, 2);
     }
 }
 
@@ -1117,35 +1162,35 @@ void func_80053808(s32 arg0, s32 arg1, s32 arg2) {
 void func_80053908(s32 arg0, s32 arg1) {
     s32 temp_s0;
 
-    temp_s0 = func_8005370C(arg0, arg1);
+    temp_s0 = Save_GetRecordEntryCount(arg0, arg1);
     if (temp_s0 < func_80053230(arg0)) {
         switch (arg0) {
         case 16:
-            M2C_FIELD(func_80050E88(0, D_800972C0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetTeamRecord(0, D_800972C0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 17:
             M2C_FIELD(func_80050F60(0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 18:
-            M2C_FIELD(func_80051028(0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetRecordType12(0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 22:
-            M2C_FIELD(func_80051208(0), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetRecordType16(0), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 24:
-            M2C_FIELD(func_800512E0(0), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetRecordType18(0), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 25:
-            M2C_FIELD(func_8005134C(0), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetRecordType19(0), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 26:
-            M2C_FIELD(func_800513B8(0), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetRecordType1A(0), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 27:
-            M2C_FIELD(func_80051424(0), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetRecordType1B(0), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         }
-        func_80051BF0(arg0, (u8 *) arg1, 2);
+        Save_SetTypedRecordFlags(arg0, (u8 *) arg1, 2);
     }
 }
 extern void func_80062614(void);
@@ -1177,9 +1222,9 @@ void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];func_80060C08((s8 *)
 
 extern void _bcopy(void *, void *, s32);
 
-// One slot of the 0x20C-byte save record (func_80050DE4(0x12)) that func_80051028
+// One slot of the 0x20C-byte save record (func_80050DE4(0x12)) that Save_GetRecordType12
 // returns: the slot array starts at record+0x10 and case 18 copies slot arg2 (stride 2)
-// into arg3. func_80053F04 writes a slot back with two separate `sb`, so the slot is a
+// into arg3. Save_WriteRecordEntry writes a slot back with two separate `sb`, so the slot is a
 // byte pair rather than a u16.
 
 
@@ -1195,12 +1240,12 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
   void func_80053A30();
 #endif
   s32 result = 0;
-  if (arg2 < func_8005370C(arg0, arg1))
+  if (arg2 < Save_GetRecordEntryCount(arg0, arg1))
   {
     switch ((u32) arg0)
     {
       case 16:
-        func_80051830(arg3, (((u8 *) func_80050E88(0, D_800972C0, arg1)) + (arg2 * 0x3C)) + 0x10);
+        func_80051830(arg3, (((u8 *) Save_GetTeamRecord(0, D_800972C0, arg1)) + (arg2 * 0x3C)) + 0x10);
         break;
 
       case 17:
@@ -1208,55 +1253,55 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
         break;
 
       case 18:
-        *(unk_func_80051028_Entry *) arg3 = *(unk_func_80051028_Entry *) (((u8 *) func_80051028(0, arg1)) + (arg2 * 2) + 0x10);
+        *(unk_func_80051028_Entry *) arg3 = *(unk_func_80051028_Entry *) (((u8 *) Save_GetRecordType12(0, arg1)) + (arg2 * 2) + 0x10);
         break;
 
       case 19:
-        *((u8 *) arg3) = *((((u8 *) func_800510CC(0)) + arg2) + 2);
+        *((u8 *) arg3) = *((((u8 *) Save_GetAcademyRecord(0)) + arg2) + 2);
         break;
 
       case 22:
 #ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2);
+        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetRecordType16(0)) + (arg2 * 0x2F)) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) func_80051208(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(arg3, (((u8 *) Save_GetRecordType16(0)) + (arg2 * 0x2F)) + 2);
 #endif
         break;
 
       case 23:
 #ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2);
+        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetRecordType17(0)) + (arg2 * 0x2F)) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) func_80051274(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(arg3, (((u8 *) Save_GetRecordType17(0)) + (arg2 * 0x2F)) + 2);
 #endif
         break;
 
       case 24:
-        func_80051890(arg3, (((u8 *) func_800512E0(0)) + (arg2 * 0x48)) + 4);
+        func_80051890(arg3, (((u8 *) Save_GetRecordType18(0)) + (arg2 * 0x48)) + 4);
         break;
 
       case 25:
-        _bcopy((((u8 *) func_8005134C(0)) + (arg2 * 0x480)) + 8, arg3, 0x480);
+        _bcopy((((u8 *) Save_GetRecordType19(0)) + (arg2 * 0x480)) + 8, arg3, 0x480);
         break;
 
       case 26:
-        _bcopy((((u8 *) func_800513B8(0)) + (arg2 * 0x480)) + 8, arg3, 0x480);
+        _bcopy((((u8 *) Save_GetRecordType1A(0)) + (arg2 * 0x480)) + 8, arg3, 0x480);
         break;
 
       case 27:
-        func_80053A50(arg3, (((u8 *) func_80051424(0)) + (arg2 * 0x178)) + 4);
+        func_80053A50(arg3, (((u8 *) Save_GetRecordType1B(0)) + (arg2 * 0x178)) + 4);
         break;
 
       case 28:
-        func_80053AC8(arg3, (u16 *) ((((u8 *) func_80051490(0)) + (arg2 * 0x14)) + 2));
+        func_80053AC8(arg3, (u16 *) ((((u8 *) Save_GetRecordType1C(0)) + (arg2 * 0x14)) + 2));
         break;
 
       case 29:
-        func_80053B04(arg3, (u16 *) ((((u8 *) func_800514FC(0)) + (arg2 * 0x10)) + 2));
+        func_80053B04(arg3, (u16 *) ((((u8 *) Save_GetRecordType1D(0)) + (arg2 * 0x10)) + 2));
         break;
 
       case 30:
-        *((u8 *) arg3) = *((((u8 *) func_80051568(0)) + arg2) + 4);
+        *((u8 *) arg3) = *((((u8 *) Save_GetRecordType1E(0)) + arg2) + 4);
         break;
 
     }
@@ -1298,95 +1343,100 @@ void func_80053ECC(u8 *arg0, u8 *arg1) {
     func_80060D70(((unk_func_80053ECC *)arg1)->unk_04, ((unk_func_80053ECC *)arg0)->unk_04);
 }
 
-/* mkdraft:func_80053F04 begin */
+/* mkdraft:Save_WriteRecordEntry begin */
 
 // Copy arg3 into entry arg2 of the table selected by arg0 for owner arg1, when arg2 is
 // below that table's count, or equal to it and below its capacity. Only tables 0x10-0x13
 // and 0x16-0x1E have a case; 0x14 and 0x15 copy nothing.
-s32 func_80053F04(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
+/* Writes list entry `arg2` of save record `arg0`/`arg1` from `arg3` (a Pokemon for teams and boxes, an
+ * item pair for 0x12, a byte for 0x13, ...). Writes only existing entries or the next free one within
+ * the record's capacity. */
+s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s32 result = 0;
     s32 capacity = func_80053230(arg0);
-    s32 count = func_8005370C(arg0, arg1);
+    s32 count = Save_GetRecordEntryCount(arg0, arg1);
     u8 *entry;
 
     if ((arg2 < count) || ((arg2 == count) && (arg2 < capacity))) {
         switch (arg0) {
         case 0x10:
-            func_80051864((s32)arg3, (s32)((u8 *)func_80050E88(0, D_800972C0, arg1) + arg2 * 0x3C + 0x10));
+            func_80051864((s32)arg3, (s32)((u8 *)Save_GetTeamRecord(0, D_800972C0, arg1) + arg2 * 0x3C + 0x10));
             break;
         case 0x11:
             func_80051864((s32)arg3, (s32)((u8 *)func_80050F60(0, arg1) + arg2 * 0x3C + 0x20));
             break;
         case 0x12:
-            entry = (u8 *)func_80051028(0, arg1);
+            entry = (u8 *)Save_GetRecordType12(0, arg1);
             // A two-byte struct copy; the single struct assignment makes one source
             // load per byte (lbu t4 / lbu t3), matching the retail register pair.
             *(struct pair *)&entry[arg2 * 2 + 0x10] = *(struct pair *)arg3;
             break;
         case 0x13:
-            entry = (u8 *)func_800510CC(0);
+            entry = (u8 *)Save_GetAcademyRecord(0);
             entry[arg2 + 2] = arg3[0];
             break;
         case 0x16:
-            func_80053DDC((s32)arg3, (s32)((u8 *)func_80051208(0) + arg2 * 0x2F + 2));
+            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetRecordType16(0) + arg2 * 0x2F + 2));
             break;
         case 0x17:
-            func_80053DDC((s32)arg3, (s32)((u8 *)func_80051274(0) + arg2 * 0x2F + 2));
+            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetRecordType17(0) + arg2 * 0x2F + 2));
             break;
         case 0x18:
-            func_800519AC(arg3, (u8 *)func_800512E0(0) + arg2 * 0x48 + 4);
+            func_800519AC(arg3, (u8 *)Save_GetRecordType18(0) + arg2 * 0x48 + 4);
             break;
         case 0x19:
-            _bcopy(arg3, (u8 *)func_8005134C(0) + arg2 * 0x480 + 8, 0x480);
+            _bcopy(arg3, (u8 *)Save_GetRecordType19(0) + arg2 * 0x480 + 8, 0x480);
             break;
         case 0x1A:
-            _bcopy(arg3, (u8 *)func_800513B8(0) + arg2 * 0x480 + 8, 0x480);
+            _bcopy(arg3, (u8 *)Save_GetRecordType1A(0) + arg2 * 0x480 + 8, 0x480);
             break;
         case 0x1B:
-            func_80053E08(arg3, (u8 *)func_80051424(0) + arg2 * 0x178 + 4);
+            func_80053E08(arg3, (u8 *)Save_GetRecordType1B(0) + arg2 * 0x178 + 4);
             break;
         case 0x1C:
-            func_80053E8C(arg3, (u8 *)func_80051490(0) + arg2 * 0x14 + 2);
+            func_80053E8C(arg3, (u8 *)Save_GetRecordType1C(0) + arg2 * 0x14 + 2);
             break;
         case 0x1D:
-            func_80053ECC(arg3, (u8 *)func_800514FC(0) + arg2 * 0x10 + 2);
+            func_80053ECC(arg3, (u8 *)Save_GetRecordType1D(0) + arg2 * 0x10 + 2);
             break;
         case 0x1E:
-            entry = (u8 *)func_80051568(0);
+            entry = (u8 *)Save_GetRecordType1E(0);
             entry[arg2 + 4] = arg3[0];
             break;
         }
         if (arg2 == count) {
             func_80053908(arg0, arg1);
         } else {
-            func_80051BF0(arg0, (u8 *)arg1, 2);
+            Save_SetTypedRecordFlags(arg0, (u8 *)arg1, 2);
         }
         result = 1;
     }
     return result;
 }
-/* mkdraft:func_80053F04 end */
+/* mkdraft:Save_WriteRecordEntry end */
 
-extern void *func_80051138(s32);
+extern void *Save_GetProgressRecord(s32);
 
 void func_80054210(Pair80054210 *arg0) {
-    Pair80054210 *v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x14);
+    Pair80054210 *v0 = (Pair80054210 *)((u8 *)Save_GetProgressRecord(0) + 0x14);
     *arg0 = *v0;
 }
 
 extern s32 _bcmp(const void *, const void *, s32);
 void func_80054248(Pair80054210 *arg0) {
     Pair80054210 *temp_v0;
-    if (_bcmp(arg0, (u8 *)func_80051138(0) + 0x14, sizeof(Pair80054210)) != 0) {
-        temp_v0 = (Pair80054210 *)((u8 *)func_80051138(0) + 0x14);
+    if (_bcmp(arg0, (u8 *)Save_GetProgressRecord(0) + 0x14, sizeof(Pair80054210)) != 0) {
+        temp_v0 = (Pair80054210 *)((u8 *)Save_GetProgressRecord(0) + 0x14);
         *temp_v0 = *arg0;
-        func_80051BF0(0x14, 0, 2);
+        Save_SetTypedRecordFlags(0x14, 0, 2);
     }
 }
 
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
-u8 func_800542B0(s32 arg0) {
+/* Returns byte entry `arg0` of the Pokemon Academy record (save record type 0x13, read through
+ * func_80053B38). Used when the Academy grants a completion reward. */
+u8 Save_GetAcademyEntry(s32 arg0) {
     u8 sp1F;
 
     sp1F = 0;
@@ -1394,33 +1444,33 @@ u8 func_800542B0(s32 arg0) {
     return sp1F;
 }
 
-extern s32 func_80053F04(s32, s32, s32, u8 *);
+extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
 
 void func_800542E4(s32 arg0, u8 arg1) {
     u8 sp1F;
 
     sp1F = arg1;
-    func_80053F04(0x13, 0, arg0, &sp1F);
+    Save_WriteRecordEntry(0x13, 0, arg0, &sp1F);
 }
 
 /* Returns byte 1 of save record 0x13, or 0 if the record's bank is not loaded. */
 u8 Save_GetOptionsField01(void) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0) {
-        result = ((unk_func_800510CC *)func_800510CC(0))->unk_01;
+        result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_01;
     }
     return result;
 }
 
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 /* Sets byte 1 of save record 0x13 to arg0 and marks the record dirty. Returns 1 if it changed. */
 s32 Save_SetOptionsField01(u8 arg0) {
     s32 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0) {
-        if (arg0 != ((unk_func_800510CC *)func_800510CC(0))->unk_01) {
-            ((unk_func_800510CC *)func_800510CC(0))->unk_01 = arg0;
-            func_80051BF0(0x13, 0, 2);
+        if (arg0 != ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_01) {
+            ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_01 = arg0;
+            Save_SetTypedRecordFlags(0x13, 0, 2);
             result = 1;
         }
     }
@@ -1430,44 +1480,48 @@ s32 Save_SetOptionsField01(u8 arg0) {
 u8 func_80054410(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0 && arg0 < 0x10) {
-        result = ((unk_func_800510CC *)func_800510CC(0))->unk_2F[arg0];
+        result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_2F[arg0];
     }
     return result;
 }
 
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 s32 func_80054488(s32 arg0, u8 arg1) {
     s32 result = 0;
     Func80051780Entry *record;
     record = &((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)];
     if (arg0 < 0x10 && (record->unk0 & 1) != 0 &&
-        arg1 != ((unk_func_800510CC *)func_800510CC(0))->unk_2F[arg0]) {
-        ((unk_func_800510CC *)func_800510CC(0))->unk_2F[arg0] = arg1;
-        func_80051BF0(0x13, 0, 2);
+        arg1 != ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_2F[arg0]) {
+        ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_2F[arg0] = arg1;
+        Save_SetTypedRecordFlags(0x13, 0, 2);
         result = 1;
     }
     return result;
 }
 
-u8 func_8005453C(s32 arg0) {
+/* Returns the medal saved for Pokemon Academy class `arg0` (0-8; record type 0x13 + 0x3F), or 0 if the
+ * record's bank is not loaded. */
+u8 Save_GetAcademyClassMedal(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0 && arg0 < 9) {
-        result = ((unk_func_800510CC *)func_800510CC(0))->unk_3F[arg0];
+        result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_3F[arg0];
     }
     return result;
 }
 
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
-s32 func_800545B4(s32 arg0, u8 arg1) {
+/* Sets the medal of Pokemon Academy class `arg0` to `arg1` and marks the record dirty if it changed.
+ * Returns 1 if it changed. */
+s32 Save_SetAcademyClassMedal(s32 arg0, u8 arg1) {
     s32 result = 0;
     Func80051780Entry *record;
     record = &((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)];
     if (arg0 < 9 && (record->unk0 & 1) != 0 &&
-        arg1 != ((unk_func_800510CC *)func_800510CC(0))->unk_3F[arg0]) {
-        ((unk_func_800510CC *)func_800510CC(0))->unk_3F[arg0] = arg1;
-        func_80051BF0(0x13, 0, 2);
+        arg1 != ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_3F[arg0]) {
+        ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_3F[arg0] = arg1;
+        Save_SetTypedRecordFlags(0x13, 0, 2);
         result = 1;
     }
     return result;
@@ -1476,21 +1530,21 @@ s32 func_800545B4(s32 arg0, u8 arg1) {
 u8 func_80054668(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0 && arg0 < 3) {
-        result = ((unk_func_800510CC *)func_800510CC(0))->unk_48[arg0];
+        result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_48[arg0];
     }
     return result;
 }
 
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 s32 func_800546E0(s32 arg0, u8 arg1) {
     s32 result = 0;
     Func80051780Entry *record;
     record = &((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)];
     if (arg0 < 3 && (record->unk0 & 1) != 0 &&
-        arg1 != ((unk_func_800510CC *)func_800510CC(0))->unk_48[arg0]) {
-        ((unk_func_800510CC *)func_800510CC(0))->unk_48[arg0] = arg1;
-        func_80051BF0(0x13, 0, 2);
+        arg1 != ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_48[arg0]) {
+        ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_48[arg0] = arg1;
+        Save_SetTypedRecordFlags(0x13, 0, 2);
         result = 1;
     }
     return result;
@@ -1499,18 +1553,18 @@ s32 func_800546E0(s32 arg0, u8 arg1) {
 u8 func_80054794(void) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0) {
-        result = ((unk_func_800510CC *)func_800510CC(0))->unk_4B;
+        result = ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_4B;
     }
     return result;
 }
 
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 u8 func_800547F4(u8 arg0) {
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x13, -1)].unk0 & 1) != 0 &&
-        arg0 != ((unk_func_800510CC *)func_800510CC(0))->unk_4B) {
-        ((unk_func_800510CC *)func_800510CC(0))->unk_4B = arg0;
-        func_80051BF0(0x13, 0, 2);
+        arg0 != ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_4B) {
+        ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_4B = arg0;
+        Save_SetTypedRecordFlags(0x13, 0, 2);
     }
     return arg0;
 }
@@ -1518,37 +1572,37 @@ u8 func_800547F4(u8 arg0) {
 
 /* Copies the 16-byte options block (save record 0x14 + 4) into arg0. */
 void Save_GetOptions(Quad800548C4 *arg0) {
-    Quad800548C4 *v0 = (Quad800548C4 *)((u8 *)func_80051138(0) + 0x4);
+    Quad800548C4 *v0 = (Quad800548C4 *)((u8 *)Save_GetProgressRecord(0) + 0x4);
     *arg0 = *v0;
 }
 
 extern s32 _bcmp(const void *, const void *, s32);
-extern void * func_80051138(s32 arg0);
-extern s32 func_80051BF0(u32, void *, s16);
+extern void * Save_GetProgressRecord(s32 arg0);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 
 /* Writes the 16-byte options block from arg0 into save record 0x14 and marks it dirty if it changed. */
 void Save_SetOptions(Quad800548C4 *arg0) {
     Quad800548C4 *dst;
-    if (_bcmp(arg0, (u8 *)func_80051138(0) + 4, 0x10) != 0) {
-        dst = (Quad800548C4 *)((u8 *)func_80051138(0) + 4);
+    if (_bcmp(arg0, (u8 *)Save_GetProgressRecord(0) + 4, 0x10) != 0) {
+        dst = (Quad800548C4 *)((u8 *)Save_GetProgressRecord(0) + 4);
         *dst = *arg0;
-        func_80051BF0(0x14, 0, 2);
+        Save_SetTypedRecordFlags(0x14, 0, 2);
     }
 }
 
 
 void func_8005493C(Pair80054210 *arg0) {
-    *arg0 = ((unk_func_80051138 *)func_80051138(0))->unk_4C;
+    *arg0 = ((unk_func_80051138 *)Save_GetProgressRecord(0))->unk_4C;
 }
 
 extern s32 _bcmp(const void *, const void *, s32);
 void func_80054974(Pair80054210 *arg0) {
     unk_func_80051138 *temp_v0;
-    if (_bcmp(arg0, &((unk_func_80051138 *)func_80051138(0))->unk_4C, sizeof(Pair80054210)) != 0) {
-        temp_v0 = (unk_func_80051138 *)func_80051138(0);
+    if (_bcmp(arg0, &((unk_func_80051138 *)Save_GetProgressRecord(0))->unk_4C, sizeof(Pair80054210)) != 0) {
+        temp_v0 = (unk_func_80051138 *)Save_GetProgressRecord(0);
         temp_v0->unk_4C = *arg0;
-        func_80051BF0(0x14, 0, 2);
+        Save_SetTypedRecordFlags(0x14, 0, 2);
     }
 }
 
@@ -1557,7 +1611,7 @@ u8 func_800549DC(s32 arg0) {
     u8 result = 0;
     unk_func_80051138 *v0;
     if (arg0 >= 0 && arg0 < 2) {
-        v0 = (unk_func_80051138 *)func_80051138(0);
+        v0 = (unk_func_80051138 *)Save_GetProgressRecord(0);
         result = v0->unk_54[arg0];
     }
     return result;
@@ -1567,12 +1621,12 @@ void func_80054A24(s32 arg0, u8 arg1) {
     unk_func_80051138 *temp_v0;
     u8 current;
     if ((arg0 >= 0) && (arg0 < 2)) {
-        temp_v0 = (unk_func_80051138 *)func_80051138(0);
+        temp_v0 = (unk_func_80051138 *)Save_GetProgressRecord(0);
         current = temp_v0->unk_54[arg0];
         if (current != arg1) {
-            temp_v0 = (unk_func_80051138 *)func_80051138(0);
+            temp_v0 = (unk_func_80051138 *)Save_GetProgressRecord(0);
             temp_v0->unk_54[arg0] = arg1;
-            func_80051BF0(0x14, 0, 2);
+            Save_SetTypedRecordFlags(0x14, 0, 2);
         }
     }
 }
@@ -1582,7 +1636,7 @@ s32 func_80054AA0(s32 arg0) {
     unk_func_80051138 *temp_v0;
     u32 flags;
 
-    temp_v0 = (unk_func_80051138 *)func_80051138(0);
+    temp_v0 = (unk_func_80051138 *)Save_GetProgressRecord(0);
     flags = temp_v0->unk_0C;
     if ((arg0 >= 0) && (arg0 < 0x20)) {
         result = (flags & (1 << arg0)) != 0;
@@ -1590,19 +1644,19 @@ s32 func_80054AA0(s32 arg0) {
     return result;
 }
 
-extern void * func_80051138(s32 arg0);
-extern s32 func_80051BF0(u32, void *, s16);
+extern void * Save_GetProgressRecord(s32 arg0);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 void func_80054AF4(s32 arg0) {
     unk_func_80051138 *temp_v0;
     s32 flags;
-    temp_v0 = (unk_func_80051138 *)func_80051138(0);
+    temp_v0 = (unk_func_80051138 *)Save_GetProgressRecord(0);
     flags = (s32)temp_v0->unk_0C;
     if ((arg0 >= 0) && (arg0 < 0x20)) {
         flags |= 1 << arg0;
-        if (flags != (s32)((unk_func_80051138 *)func_80051138(0))->unk_0C) {
-            temp_v0 = (unk_func_80051138 *)func_80051138(0);
+        if (flags != (s32)((unk_func_80051138 *)Save_GetProgressRecord(0))->unk_0C) {
+            temp_v0 = (unk_func_80051138 *)Save_GetProgressRecord(0);
             temp_v0->unk_0C = (u32)flags;
-            func_80051BF0(0x14, 0, 2);
+            Save_SetTypedRecordFlags(0x14, 0, 2);
         }
     }
 }
@@ -1615,7 +1669,7 @@ void func_80054B7C(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *var_s2;
     s32 var_s1;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x15, -1)].unk0 & 1) != 0) {
-        temp_v0 = (unk_func_800511A4 *)func_800511A4(0);
+        temp_v0 = (unk_func_800511A4 *)Save_GetRecordType15(0);
         temp_v0->unk_00 |= 2;
         temp_v0->unk_02 = *(Header54B7C *)arg0;
         temp_v0->unk_22 = arg2;
@@ -1636,7 +1690,7 @@ s32 Save_LoadSuspendRecord(u8 *arg0, u8 *arg1) {
     s32 var_s1;
     s16 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[func_80050D20(0x15, -1)].unk0 & 1) != 0) {
-        temp_v0 = (unk_func_800511A4 *)func_800511A4(0);
+        temp_v0 = (unk_func_800511A4 *)Save_GetRecordType15(0);
         *(Header54B7C *)arg0 = temp_v0->unk_02;
         result = (s16)temp_v0->unk_22;
         if (arg1 != NULL) {
@@ -1760,7 +1814,9 @@ s32 Save_AllocateBank(s32 arg0) {
     return result;
 }
 
-s32 func_800551EC(u8 *arg0, s32 arg1) {
+/* Returns 1 if the record of `arg1` bytes at `arg0` ends with the footer 'P3' 'v0' and the checksum
+ * from Save_Checksum. */
+s32 Save_IsRecordFooterValid(u8 *arg0, s32 arg1) {
     struct Footer {
         u16 magic;
         u16 version;
@@ -1781,7 +1837,7 @@ s32 func_800551EC(u8 *arg0, s32 arg1) {
 }
 
 // Reconciles the two copies of save record type arg0 (arg1 selects the entry for
-// types 16-18): func_800551EC checks each copy's footer, a copy with a valid
+// types 16-18): Save_IsRecordFooterValid checks each copy's footer, a copy with a valid
 // footer is copied over one without, and the record is reset when neither is valid.
 void Save_LoadWithRepair(s32 arg0, s32 arg1) {
     s32 slot;
@@ -1796,8 +1852,8 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
         case 16:
             size = 384;
             slot = D_800972C0;
-            primary = (u8 *)func_80050E88(0, D_800972C0, arg1);
-            backup = (u8 *)func_80050E88(1, D_800972C0, arg1);
+            primary = (u8 *)Save_GetTeamRecord(0, D_800972C0, arg1);
+            backup = (u8 *)Save_GetTeamRecord(1, D_800972C0, arg1);
             break;
         case 17:
             slot = arg1;
@@ -1807,77 +1863,77 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
             break;
         case 18:
             size = 524;
-            primary = func_80051028(0, arg1);
-            backup = func_80051028(1, arg1);
+            primary = Save_GetRecordType12(0, arg1);
+            backup = Save_GetRecordType12(1, arg1);
             break;
         case 19:
             size = 84;
-            primary = func_800510CC(0);
-            backup = func_800510CC(1);
+            primary = Save_GetAcademyRecord(0);
+            backup = Save_GetAcademyRecord(1);
             break;
         case 22:
             size = 2358;
-            primary = func_80051208(0);
-            backup = func_80051208(1);
+            primary = Save_GetRecordType16(0);
+            backup = Save_GetRecordType16(1);
             break;
         case 23:
             size = 1418;
-            primary = func_80051274(0);
-            backup = func_80051274(1);
+            primary = Save_GetRecordType17(0);
+            backup = Save_GetRecordType17(1);
             break;
         case 20:
             size = 96;
-            primary = func_80051138(0);
-            backup = func_80051138(1);
+            primary = Save_GetProgressRecord(0);
+            backup = Save_GetProgressRecord(1);
             break;
         case 21:
             size = 416;
-            primary = func_800511A4(0);
-            backup = func_800511A4(1);
+            primary = Save_GetRecordType15(0);
+            backup = Save_GetRecordType15(1);
             break;
         case 24:
             size = 592;
-            primary = func_800512E0(0);
-            backup = func_800512E0(1);
+            primary = Save_GetRecordType18(0);
+            backup = Save_GetRecordType18(1);
             break;
         case 25:
             size = 6928;
-            primary = func_8005134C(0);
-            backup = func_8005134C(1);
+            primary = Save_GetRecordType19(0);
+            backup = Save_GetRecordType19(1);
             break;
         case 26:
             size = 1168;
-            primary = func_800513B8(0);
-            backup = func_800513B8(1);
+            primary = Save_GetRecordType1A(0);
+            backup = Save_GetRecordType1A(1);
             break;
         case 27:
             size = 3024;
-            primary = func_80051424(0);
-            backup = func_80051424(1);
+            primary = Save_GetRecordType1B(0);
+            backup = Save_GetRecordType1B(1);
             break;
         case 28:
             size = 1008;
-            primary = func_80051490(0);
-            backup = func_80051490(1);
+            primary = Save_GetRecordType1C(0);
+            backup = Save_GetRecordType1C(1);
             break;
         case 29:
             size = 1608;
-            primary = func_800514FC(0);
-            backup = func_800514FC(1);
+            primary = Save_GetRecordType1D(0);
+            backup = Save_GetRecordType1D(1);
             break;
         case 30:
             size = 80;
-            primary = func_80051568(0);
-            backup = func_80051568(1);
+            primary = Save_GetRecordType1E(0);
+            backup = Save_GetRecordType1E(1);
             break;
     }
 
     if ((primary != NULL) && (backup != NULL)) {
-        s32 primary_valid = func_800551EC(primary, size);
+        s32 primary_valid = Save_IsRecordFooterValid(primary, size);
         s32 valid;
 
         valid = primary_valid;
-        valid = (func_800551EC(backup, size) * 2) | valid;
+        valid = (Save_IsRecordFooterValid(backup, size) * 2) | valid;
         switch (valid) {
             case 0:
                 Save_ResetAndCommitTypedRecord(arg0, arg1);
@@ -2030,7 +2086,8 @@ s32 Save_EnsureBankLoaded(s32 arg0) {
 
 extern s32 Save_EnsureBankLoaded(s32);
 
-void func_80055A34(void) {
+/* Loads and validates the four save banks (Save_EnsureBankLoaded 0-3). */
+void Save_LoadAllBanks(void) {
     s32 var_s0;
 
     var_s0 = 0;
@@ -2046,21 +2103,21 @@ s32 func_80055A9C(void *arg0, s32 arg1) {
     typedef struct { s32 words[96]; } Copy80055A9C;
     s32 result = 0;
     if ((arg1 >= 0) && (arg1 < 10)) {
-        *(Copy80055A9C *)arg0 = *(Copy80055A9C *)func_80050E88(0, D_800972C0, arg1);
+        *(Copy80055A9C *)arg0 = *(Copy80055A9C *)Save_GetTeamRecord(0, D_800972C0, arg1);
         result = 1;
     }
     return result;
 }
 
-extern s32 func_80051BF0(u32, void *, s16);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 s32 func_80055B14(void *arg0, s32 arg1) {
     struct Payload80055B14 { s32 words[96]; };
     struct Payload80055B14 *temp_v0;
     s32 result = 0;
     if ((arg1 >= 0) && (arg1 < 10)) {
-        temp_v0 = (struct Payload80055B14 *)func_80050E88(0, D_800972C0, arg1);
+        temp_v0 = (struct Payload80055B14 *)Save_GetTeamRecord(0, D_800972C0, arg1);
         *temp_v0 = *(struct Payload80055B14 *)arg0;
-        func_80051BF0(0x10, (void *)arg1, 2);
+        Save_SetTypedRecordFlags(0x10, (void *)arg1, 2);
         result = 1;
     }
     return result;
@@ -2080,7 +2137,9 @@ extern s32 func_80055A9C(void *, s32);
 extern s32 func_80055B14(void *, s32);
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
 extern void Save_CommitTypedRecord(s32,s32);
-void func_80055BF8(void) {
+/* Closes gaps in the current team group: shifts each registered team after an empty slot down by one
+ * and clears the last slot. Same role as Stadium's Deck_CompactRegisteredTeams. */
+void Deck_CompactRegisteredTeams(void) {
 s32 i; s32 j; s32 scan; u8 buf[0x180];
 for (scan = 9; scan >= 0; scan--) { if (Deck_IsSaveEntryPresent((void *)0x10, (void *)scan)) break; }
 for (j = scan - 1; j >= 0; j--) {
@@ -2126,7 +2185,7 @@ u8 func_80055D44(s32 arg0)
 }
 
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
-extern s32 func_80053F04(s32, s32, s32, u8 *);
+extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
 
 
 void func_80055DC4(s32 arg0, u8 arg1) {
@@ -2135,14 +2194,14 @@ void func_80055DC4(s32 arg0, u8 arg1) {
         arg0 >= 0 && arg0 < 0x22) {
         Deck_ReadSaveEntry(0x1E, 0, arg0, &temp.value);
         if (temp.value != arg1) {
-            func_80053F04(0x1E, 0, arg0, &arg1);
+            Save_WriteRecordEntry(0x1E, 0, arg0, &arg1);
         }
     }
 }
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
-extern s32 func_80053F04(s32, s32, s32, u8 *);
+extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
 void func_80055E54(s32 arg0, u8 arg1)
 {
     s32 check;
@@ -2153,37 +2212,40 @@ void func_80055E54(s32 arg0, u8 arg1)
     if (((((Func80051780Entry *)&D_801281C0)[idx].unk0 & 1) != 0) && ((arg0 + 0x22) >= 0x22) && ((arg0 + 0x22) < 0x46)) {
         Deck_ReadSaveEntry(0x1E, 0, check, &value);
         if (value != arg1) {
-            func_80053F04(0x1E, 0, check, &arg1);
+            Save_WriteRecordEntry(0x1E, 0, check, &arg1);
         }
     }
 }
 
-extern void * func_80051138(s32 arg0);
-void func_80055EF0(void *arg0, s32 arg1) {
+extern void * Save_GetProgressRecord(s32 arg0);
+/* Copies round `arg1`'s 0x18-byte cup and Gym Leader Castle progress block (record type 0x14 + 0x1C +
+ * round * 0x18) to `arg0`. */
+void Save_GetRoundProgress(void *arg0, s32 arg1) {
     unk_func_80055EF0 *temp_v0;
     if (arg1 >= 0 && arg1 < 2) {
-        temp_v0 = &((unk_func_80051138 *)func_80051138(0))->unk_1C[arg1];
+        temp_v0 = &((unk_func_80051138 *)Save_GetProgressRecord(0))->unk_1C[arg1];
         *(unk_func_80055EF0 *)arg0 = *temp_v0;
     }
 }
 
 extern s32 _bcmp(const void *, const void *, s32);
-extern void * func_80051138(s32 arg0);
-extern s32 func_80051BF0(u32, void *, s16);
-void func_80055F6C(void *arg0, s32 arg1) {
+extern void * Save_GetProgressRecord(s32 arg0);
+extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
+/* Stores `arg0` as round `arg1`'s progress block and marks record type 0x14 dirty if it changed. */
+void Save_SetRoundProgress(void *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= 2) {
         return;
     }
-    if (_bcmp(arg0, &((unk_func_80051138 *)func_80051138(0))->unk_1C[arg1], 0x18) == 0) {
+    if (_bcmp(arg0, &((unk_func_80051138 *)Save_GetProgressRecord(0))->unk_1C[arg1], 0x18) == 0) {
         return;
     }
-    ((unk_func_80051138 *)func_80051138(0))->unk_1C[arg1] = *(unk_func_80055EF0 *)arg0;
-    func_80051BF0(0x14, 0, 2);
+    ((unk_func_80051138 *)Save_GetProgressRecord(0))->unk_1C[arg1] = *(unk_func_80055EF0 *)arg0;
+    Save_SetTypedRecordFlags(0x14, 0, 2);
 }
 
 s32 func_80056024(s32 arg0) { s32 result = 0; switch (arg0) { case 5: result = 1; break; case 6: result = 2; break; case 7: result = 4; break; case 8: result = 8; break; case 9: result = 0x10; break; case 10: result = 0x20; break; case 11: result = 0x40; break; case 12: result = 0x80; break; case 13: result = 0x100; break; case 14: result = 1; break; case 15: result = 2; break; case 16: result = 1; break; case 17: result = 2; break; case 18: result = 4; break; case 19: result = 8; break; case 20: result = 0x10; break; case 21: result = 0x20; break; case 22: result = 0x40; break; case 23: result = 0x80; break; case 24: result = 0x100; break; } return result; }
 
-extern void func_80055EF0(void *, s32);
+extern void Save_GetRoundProgress(void *, s32);
 s32 func_800560F0(s32 arg0) {
     s32 result = 1;
     u8 local[0x18];
@@ -2193,7 +2255,7 @@ s32 func_800560F0(s32 arg0) {
     } else {
         mode = 0;
     }
-    func_80055EF0((u8 *)local - 4, mode);
+    Save_GetRoundProgress((u8 *)local - 4, mode);
     if ((((u8 *)local - 4)[6] & 1) != 1) result = 0;
     if ((((u8 *)local - 4)[7] & 0xF) != 0xF) result = 0;
     if ((((u8 *)local - 4)[8] & 0xF) != 0xF) result = 0;
@@ -2222,7 +2284,7 @@ s32 func_80056184(void *arg0) {
 }
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
-extern void func_80055EF0(void *arg0, s32 arg1);
+extern void Save_GetRoundProgress(void *arg0, s32 arg1);
 s32 func_800561E4(void) {
     s32 result = 0;
     s32 index;
@@ -2233,7 +2295,7 @@ s32 func_800561E4(void) {
     index = 0;
     if ((((Func80051780Entry *)&D_801281C0)[slot].unk0 & 1) != 0) {
         do {
-            func_80055EF0(record, index);
+            Save_GetRoundProgress(record, index);
             score = 0;
             if (func_80056184(record) != 0) score = 1;
             if ((((unk_func_80055EF0 *)record)->unk_02 & 0x100) != 0) score++;
@@ -2248,8 +2310,10 @@ s32 func_800561E4(void) {
 }
 
 extern s32 func_80050D20(s32 arg0, s32 arg1);
-extern void func_80055EF0(void *arg0, s32 arg1);
-s32 func_800562B8(s32 arg0)
+extern void Save_GetRoundProgress(void *arg0, s32 arg1);
+/* Returns 1 if the saved progress of round `arg0` (0 = round 1) records the Rival as beaten (byte 0x0A
+ * of the round's block); beating the round 1 Rival opens round 2. */
+s32 Save_IsRivalBeaten(s32 arg0)
 {
     s32 padding;
     s32 idx;
@@ -2259,7 +2323,7 @@ s32 func_800562B8(s32 arg0)
     idx = func_80050D20(0x14, -1);
     result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[idx].unk0 & 1) != 0) {
-        func_80055EF0(data, arg0 ? 1 : 0);
+        Save_GetRoundProgress(data, arg0 ? 1 : 0);
         if (((unk_func_80055EF0 *)data)->unk_0A != 0) {
             result = 1;
         }
@@ -2267,5 +2331,7 @@ s32 func_800562B8(s32 arg0)
     return result;
 }
 
-extern s32 func_800562B8(s32);
-s32 func_8005633C(void) { s32 var_v1 = 0; if (func_800562B8(0) != 0) { var_v1 = 1; } if (func_800562B8(1) != 0) { var_v1 = 2; } return var_v1; }
+extern s32 Save_IsRivalBeaten(s32);
+/* Returns 2 if the round 2 Rival is beaten, 1 if only the round 1 Rival is, else 0. Called by the title
+ * screen. */
+s32 Save_GetRivalRoundsBeaten(void) { s32 var_v1 = 0; if (Save_IsRivalBeaten(0) != 0) { var_v1 = 1; } if (Save_IsRivalBeaten(1) != 0) { var_v1 = 2; } return var_v1; }

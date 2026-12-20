@@ -93,7 +93,7 @@ s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
         case 18:
         case 22:
         case 23:
-            result = func_8005370C(arg0, arg2);
+            result = Save_GetRecordEntryCount(arg0, arg2);
             break;
     }
 
@@ -337,7 +337,7 @@ s32 func_88200BC4(void) {
             if (group == 0) {
                 func_8005EE88(D_88006868, i, buffer);
             } else if (group == 1) {
-                func_80053524(i, (u8 *)buffer);
+                Save_GetBoxName(i, (u8 *)buffer);
             }
             entry = *items;
             if (HAL_Strcmp(D_88234670[(*(u8 **)entry)[8] - 1][entry[4]], buffer) != 0) {
@@ -477,7 +477,7 @@ extern void Save_FlushBank(s32);
 // clear its own field. When any field's low bit is set (0x55) it also services the
 // GB Tower port D_88006868 through GbSave_CommitAll, GbSave_RequirePakPresent and
 // func_8005ADD8, then walks the three mask bytes at D_88233754 and passes slot+1
-// to func_80052ECC and Save_FlushBank for each byte with a bit in common with the
+// to Save_CommitAllBankRecords and Save_FlushBank for each byte with a bit in common with the
 // state byte. Returns 1 when D_882345E0 is zero or the port query succeeded; on
 // success the state byte and D_88233750 are cleared, otherwise D_88233750 is set.
 
@@ -529,7 +529,7 @@ s32 func_88201048(void) {
             do {
                 var_s0 = i + 1;
                 if ((*var_s2) & D_882345E0) {
-                    func_80052ECC(var_s0);
+                    Save_CommitAllBankRecords(var_s0);
                     Save_FlushBank(var_s0);
                 }
                 i++;

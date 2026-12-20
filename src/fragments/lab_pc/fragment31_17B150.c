@@ -1192,7 +1192,7 @@ void func_8820B6C8(void) {
                 switch(((u8 *)D_88234700 + i)[10]) {
                 case 0:label=Text_GetString(32,0);break;
                 case 1:func_8005EE88(D_88006868,((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
-                case 2:func_80053524(((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
+                case 2:Save_GetBoxName(((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
                 }
                 func_80049064(x,83,1,label);
             }

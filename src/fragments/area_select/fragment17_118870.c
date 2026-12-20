@@ -49,7 +49,7 @@ extern s32 StageContext_GetFadeMode(void);
 extern s32 StageContext_GetFadeMode(void); extern void StageLoader_RunFrames(s32); extern void StageFade_StartFromOpaque(s32); extern void Game_ReadInputs(void); extern void AreaSelect_UpdateLandingEffects(void); extern void AreaSelect_UpdateSuspendPrompt(void); extern void AreaSelect_UpdateMessageWindowAnim(void); extern s32 AreaSelect_StepStateMachine(s32); extern void Save_SetOptions(void *); extern void Save_CommitTypedRecord(s32, s32); extern s32 sInitialRound2Toggle; extern u8 sOptionsSaveData[];
 extern s32 StageFade_StartFromTransparent(s32);
 extern s32 Save_SuspendHeaderIsValid(s32);
-extern s32 func_800562B8(s32);
+extern s32 Save_IsRivalBeaten(s32);
 extern s32 AreaSelect_OptionTextColorCb(s32, void *);
 extern s32 AreaSelect_MessageWindowSlideCb(s32, void *);
 extern u32 func_800060E8(void);

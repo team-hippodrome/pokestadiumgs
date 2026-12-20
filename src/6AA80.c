@@ -154,7 +154,9 @@ extern void *func_80069F20(); void func_8006A160(void) { func_80069F20(); }
 #endif
 
 extern void _bzero(void *, s32);
-void func_8006A180(void) {
+/* Clears the battle session's 0x958-byte team-entry block (D_8009DF70->unk_24) and sets its four
+ * slot entries at +0x93C to -1. Run before the team entry screen. */
+void BattleSetup_ResetTeamEntry(void) {
     unk_D_8009DF70_24 *ptr;
     if (D_8009DF70 != 0) {
         ptr = ((unk_D_8009DF70 *)D_8009DF70)->unk_24;
@@ -216,13 +218,19 @@ s32 func_8006A3E0(void) { s32 result = 0xFFFF; if (D_8009DF70 != 0) result = ((u
 
 s32 func_8006A400(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_02 = value; result = 1; } return result; }
 
-s32 func_8006A424(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_02; return result; }
+/* Returns the battle session's room (D_8009DF70->unk_02: the Gym Leader Castle stop, Academy class + 25,
+ * ...), or 0 if no session exists. */
+s32 BattleSetup_GetRoom(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_02; return result; }
 
 s32 func_8006A444(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_06 = value; _bzero(&((unk_D_8009DF70 *)D_8009DF70)->unk_3C, 0x44); result = 1; } return result; }
 
-s32 func_8006A48C(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_06; return result; }
+/* Returns the battle session's rule set (D_8009DF70->unk_06; 0xE = custom rules at +0x3C), or -1 if no
+ * session exists. The cups and the Rival pick their battle music from it (func_8006A51C). */
+s32 BattleSetup_GetRules(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_06; return result; }
 
-s32 func_8006A4AC(void *arg0) {
+/* Copies a custom rule set into the battle session (+0x3C) and selects it (rules 0xE). Returns 0 if no
+ * session exists or `arg0` is NULL. */
+s32 BattleSetup_SetCustomRules(void *arg0) {
     s32 result = 0;
     if ((D_8009DF70 != 0) && (arg0 != NULL)) {
         ((unk_D_8009DF70 *)D_8009DF70)->unk_06 = 0xE;
@@ -292,7 +300,10 @@ s32 func_8006A5AC(s32 arg0) {
 }
 
 extern s32 func_8006A5AC(s32);
-s32 func_8006A600(u16 code, s32 arg1, s32 arg2) {
+/* Returns the rule set for mode code `code` (family in the high byte, cup in the low byte), room `arg1`
+ * and round (`arg2` nonzero = round 2), or -1 for an unknown combination. The mode drivers pass the
+ * result to func_8006A444. */
+s32 BattleSetup_GetRulesForRoom(u16 code, s32 arg1, s32 arg2) {
     s32 result = -1;
     s32 index;
 
@@ -357,7 +368,7 @@ s32 func_8006A600(u16 code, s32 arg1, s32 arg2) {
 s32 func_8006A73C(u16 arg0, s32 arg1, s32 arg2) {
  u16 high; s32 value; s32 low; s32 result; u16 *home=&arg0;
  /* arg0's address is taken only to reproduce the 0(sp) store IDO emits in the prologue;
-    no statement reads through home. Same declaration shape as func_8006CEE8. */
+    no statement reads through home. Same declaration shape as BattleSetup_GetModeNameTextId. */
  high=arg0;
  value=high;
  result=-1;
@@ -459,14 +470,20 @@ s32 func_8006AC28(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_80
 
 s32 func_8006AC4C(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_12 = value; result = 1; } return result; }
 
-s32 func_8006AC70(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_12; return result; }
+/* Returns the battle session's battle index within the current cup or castle run
+ * (D_8009DF70->unk_12), or -1 if no session exists. Selects the stage and battle music. */
+s32 BattleSetup_GetBattleIndex(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_12; return result; }
 
 extern s32 func_8006CBA0(s32, s32);
-s32 func_8006AC90(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = func_8006CBA0(ptr->unk_12, ptr->unk_16); return result; }
+/* Returns 1 if the session's battle count (unk_16) is the current battle index + 1, i.e. this is the
+ * last battle of the run. */
+s32 BattleSetup_IsFinalBattle(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = func_8006CBA0(ptr->unk_12, ptr->unk_16); return result; }
 
 s32 func_8006ACCC(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_16 = value; result = 1; } return result; }
 
-s32 func_8006ACF0(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_16; return result; }
+/* Returns the number of battles in the current run (D_8009DF70->unk_16; the Academy sets 1), or 0 if no
+ * session exists. */
+s32 BattleSetup_GetBattleCount(void) { s32 result = 0; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_16; return result; }
 
 /* mkdraft:func_8006AD10 begin */
 
@@ -584,7 +601,9 @@ s32 func_8006AD10(u16 code, s32 kind, s32 level) {
 
 s32 func_8006AE90(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_14 = value; result = 1; } return result; }
 
-s32 func_8006AEB4(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_14; return result; }
+/* Returns the battle session's stage (D_8009DF70->unk_14, set from func_8006AD10), or -1 if no session
+ * exists. The battle fragment receives it as its argument. */
+s32 BattleSetup_GetStage(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_14; return result; }
 
 /* Copies the first four bytes of a trainer row (including its COM AI profile)
  * into side `arg0` of the battle record. Returns 1 on success. */
@@ -601,6 +620,8 @@ s32 BattleSetup_SetSideAiProfile(s32 arg0, void *arg1) {
     return result;
 }
 
+/* Copies a block from `arg1` into side `arg0` of the battle argument (D_8009DF70->unk_1C, entry +0x498)
+ * and sets that side's +0x11 flag. Called by battle prep (fragment 20). */
 s32 func_8006AF28(s32 arg0, void *arg1) {
     unk_D_8009DF70_1C *base;
     s32 result = 0;
@@ -622,7 +643,8 @@ s32 func_8006AF84(void) {
     return (s32)((unk_D_8009DF70 *)D_8009DF70)->unk_1C;
 }
 
-s32 func_8006AF94(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_10; return result; }
+/* Returns the battle-prep table number of the session (D_8009DF70->unk_10), or -1 if no session exists. */
+s32 BattleSetup_GetPrepTable(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_10; return result; }
 
 s32 func_8006AFB4(s32 arg0) {
     s32 result;
@@ -697,7 +719,10 @@ extern void _bcopy(void *, void *, s32);
 // 0x58-byte entries) from unk_2C into the unk_24 slot that unk_08[i] names; -1 selects the slot
 // func_8006B07C reports as free, and other negative values skip the group. Returns 1 when
 // D_8009DF70 is set, else 0.
-s32 func_8006B0B8(void) {
+/* Copies the teams battle prep built (trainer data and six Pokemon per side) into the team-entry block,
+ * putting unassigned sides in the first free slot. Used where the player picks no team (Academy,
+ * Challenge Cup). */
+s32 BattleSetup_ApplyPrepTeams(void) {
     s32 result = 0;
     s32 free_slot;
     s32 i;
@@ -729,7 +754,7 @@ s32 func_8006B0B8(void) {
 }
 
 
-/* mkdraft:func_8006B428 begin */
+/* mkdraft:BattleSetup_LoadTeamEntrySides begin */
 extern void _bcopy(void *, void *, s32);
 
 
@@ -737,7 +762,9 @@ extern void _bcopy(void *, void *, s32);
 // beq/bne pair the target uses, while the file's s32 declaration adds a copy for it.
 
 
-s32 func_8006B428(u8 *arg0, s32 arg1) {
+/* Copies two 0x220-byte side records from `arg0` (trainer data, the flag at +2 and, when `arg1` is
+ * nonzero, the six Pokemon) into the team-entry block's slots. */
+s32 BattleSetup_LoadTeamEntrySides(u8 *arg0, s32 arg1) {
     s32 result = 0;
     s32 free_slot;
     s32 i;
@@ -773,7 +800,7 @@ s32 func_8006B428(u8 *arg0, s32 arg1) {
     }
     return result;
 }
-/* mkdraft:func_8006B428 end */
+/* mkdraft:BattleSetup_LoadTeamEntrySides end */
 
 s32 func_8006B790(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_1A = value; result = 1; } return result; }
 
@@ -860,10 +887,12 @@ s32 func_8006B854(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* mkdraft:func_8006B928 begin */
+/* mkdraft:BattleSetup_BuildTeamEntryArgs begin */
 
 
-u8 * func_8006B928(void) {
+/* Fills the team-entry block's header (slot map, rules, rule text, mode code, room) and returns it as
+ * the team entry screen's argument, or NULL if there is no session or block. */
+u8 * BattleSetup_BuildTeamEntryArgs(void) {
     unk_D_8009DF70 *state;
     unk_D_8009DF70_24 *record = NULL;
     state = (unk_D_8009DF70 *)D_8009DF70;
@@ -894,7 +923,7 @@ u8 * func_8006B928(void) {
     }
     return (u8 *)record;
 }
-/* mkdraft:func_8006B928 end */
+/* mkdraft:BattleSetup_BuildTeamEntryArgs end */
 
 void func_8006BA74(u8 *arg0) {
     s32 i;
@@ -912,7 +941,9 @@ void func_8006BA74(u8 *arg0) {
     }
 }
 
-void *func_8006BAC4(void) {
+/* Fills the order-select block (D_8009DF70->unk_28) with the six Pokemon of each side, rules, slot map
+ * and trainer data, and returns it as the order select screen's argument. */
+void *BattleSetup_BuildOrderSelectArgs(void) {
     s32 i;
     u16 mode;
     s32 copy_index;
@@ -978,7 +1009,9 @@ void *func_8006BAC4(void) {
     }
     return result;
 }
-void *func_8006BF78(s32 arg0) {
+/* Fills the battle-prep block (D_8009DF70->unk_2C) with the slot map, battle index, mode code and room;
+ * `arg0` 0 is before the battle (clears the battle argument), 1 after it. Returns the block. */
+void *BattleSetup_BuildPrepArgs(s32 arg0) {
     s32 k;
     s32 pad[3];
     s32 freeSlot;
@@ -1095,10 +1128,12 @@ void *func_8006BF78(s32 arg0) {
     return out;
 }
 
-extern void *func_8006BF78(s32); void *func_8006C58C(void) { return func_8006BF78(0); }
+extern void *BattleSetup_BuildPrepArgs(s32); void *func_8006C58C(void) { return BattleSetup_BuildPrepArgs(0); }
 
 extern void _bcopy(void *, void *, s32);
-void func_8006C5AC(s32 arg0, void *arg1, s32 arg2, s32 arg3)
+/* Copies 0x16 bytes from `arg1` into battle-prep slot `arg0` (0-3) and stores `arg2` and `arg3` in that
+ * slot's bytes at +0x74 and +0x78. */
+void BattleSetup_SetPrepSlotInfo(s32 arg0, void *arg1, s32 arg2, s32 arg3)
 {
   unk_D_8009DF70_2C *base;
   u8 *temp;
@@ -1119,9 +1154,11 @@ void func_8006C5AC(s32 arg0, void *arg1, s32 arg2, s32 arg3)
   }
 }
 
-extern void *func_8006BF78(s32); void *func_8006C644(void) { return func_8006BF78(1); }
+extern void *BattleSetup_BuildPrepArgs(s32); void *func_8006C644(void) { return BattleSetup_BuildPrepArgs(1); }
 
-void *func_8006C664(void) {
+/* Completes the battle argument (D_8009DF70->unk_1C: battle type, rule text, linked data) and returns
+ * it; the battle fragment (79) is called with it. */
+void *BattleSetup_BuildBattleArgs(void) {
     unk_D_8009DF70_1C *result = NULL; volatile s32 *globalp = &D_8009DF70;
     u8 *linked; unk_D_8009DF70 *state; s16 kind;
     state = (unk_D_8009DF70 *)*globalp;
@@ -1181,7 +1218,8 @@ extern void main_pool_try_free(void);
  * context's pointer to it. */
 void BattleSetup_FreeDemoSceneArgs(void) { main_pool_try_free(); if (D_8009DF70 != 0) ((unk_D_8009DF70 *)D_8009DF70)->unk_38 = NULL; }
 
-void *func_8006C9F4(void) { void *result = main_pool_alloc(0x440, 0); if (result != NULL) _bzero(result, 0x440); return result; }
+/* Allocates a 0x440-byte block from the main pool and clears it. Returns NULL if allocation fails. */
+void *BattleSetup_AllocZeroedBlock(void) { void *result = main_pool_alloc(0x440, 0); if (result != NULL) _bzero(result, 0x440); return result; }
 
 extern void main_pool_try_free(void); void func_8006CA34(void) { main_pool_try_free(); }
 
@@ -1223,7 +1261,9 @@ extern void main_pool_try_free(void); void func_8006CB80(void) { main_pool_try_f
 
 s32 func_8006CBA0(s32 a,s32 b){s32 result=0; s32 next=a+1; if(b==next)result=1; return result;}
 
-s32 func_8006CBB8(s32 arg0) {
+/* Returns the Gym Leader Castle region of room `arg0`: 0 for the Johto gyms (5-13), 1 for the Elite Four
+ * and Champion (14-15), 2 for the Kanto gyms and Red (16-24), else -1. */
+s32 BattleSetup_GetCastleRegion(s32 arg0) {
     s32 var_v1;
 
     var_v1 = -1;
@@ -1333,7 +1373,9 @@ s32 func_8006CDA0(u8 *arg0, u8 *arg1) {
     return result;
 }
 
-s32 func_8006CEE8(u16 arg0) {
+/* Returns the text ID naming mode code `arg0` (Little, Poke, Challenge or Prime Cup, or 0x5E for the Gym
+ * Leader Castle), or -1. Used by the suspend prompt. */
+s32 BattleSetup_GetModeNameTextId(u16 arg0) {
  u16 high; s32 value; s32 low; s32 result; u16 *home=&arg0;
  high=arg0;
  value=high;
@@ -1349,7 +1391,8 @@ s32 func_8006CEE8(u16 arg0) {
  return result;
 }
 
-s32 func_8006CF70(s16 arg0) {
+/* Returns the text ID naming Gym Leader Castle room `arg0` (1-24), or -1. Used by the suspend prompt. */
+s32 BattleSetup_GetRoomNameTextId(s16 arg0) {
     s32 id = -1;
 
     switch (arg0) {
@@ -1381,11 +1424,13 @@ s32 func_8006CF70(s16 arg0) {
     return id;
 }
 
-/* mkdraft:func_8006D068 begin */
+/* mkdraft:BattleSetup_FormatSuspendLabel begin */
 extern s32 func_8004C594(s32, s32);
 
 
-void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
+/* Writes the suspend prompt's description of the suspended battle (mode, room, battle number) into
+ * `arg0`. */
+void BattleSetup_FormatSuspendLabel(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 temp_a1;
     s32 temp_a1_2;
     s32 temp_a2;
@@ -1447,4 +1492,4 @@ void func_8006D068(s8 *arg0, s32 arg1, u16 arg2, s32 arg3, s32 arg4, s32 arg5) {
         Text_FormatString(arg0, arg1, 0x12, var_s0);
     }
 }
-/* mkdraft:func_8006D068 end */
+/* mkdraft:BattleSetup_FormatSuspendLabel end */

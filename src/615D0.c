@@ -611,7 +611,7 @@ void Deck_InitializeSaveBackend(S1_DeckHandle *arg0) {
     }
     s0->count = func_800532F0(s0->deckType);
     s0->capacity = func_80053230(s0->deckType);
-    s0->recordSize = func_8005370C(s0->deckType, s0->slot);
+    s0->recordSize = Save_GetRecordEntryCount(s0->deckType, s0->slot);
     if (s0->mode == 2) {
         s0->cursor = s0->recordSize;
     } else {
@@ -681,13 +681,13 @@ S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char*
 
     sp24 = Deck_Open(arg0, arg1, arg2, 1);
     if ((sp24 != NULL) && (arg0 & 0xF0)) {
-        func_800535D4(arg0, arg2, arg3, arg4, arg5);
+        Save_SetEntryTrainerInfo(arg0, arg2, arg3, arg4, arg5);
     }
     return sp24;
 }
 
-extern void func_80052150(s32, s32); extern void Util_Free(void *);
-s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { func_80052150(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
+extern void Save_InvalidateTypedRecord(s32, s32); extern void Util_Free(void *);
+s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_InvalidateTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 extern s32 Save_CommitTypedRecord(s32, s32);
 extern void Util_Free(void *);
@@ -722,7 +722,7 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     return transferred;
 }
 
-extern s32 func_80053F04(s32, s32, s32, u8 *);
+extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
 extern s32 func_8005D778(s32, s32, s32, s32, u8 *);
 extern s32 GbSave_GetRecordCount(s32, s32, s32);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
@@ -733,8 +733,8 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
         success = 0;
         switch (handle->deckType & 0xF0) {
         case 0x10:
-            success = func_80053F04(handle->deckType, handle->slot, cursor, buffer);
-            handle->recordSize = func_8005370C(handle->deckType, handle->slot);
+            success = Save_WriteRecordEntry(handle->deckType, handle->slot, cursor, buffer);
+            handle->recordSize = Save_GetRecordEntryCount(handle->deckType, handle->slot);
             break;
         case 0x20:
             success = func_8005D778(handle->deckType, handle->port, handle->slot, cursor, buffer);

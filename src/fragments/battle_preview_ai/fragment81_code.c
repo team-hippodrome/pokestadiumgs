@@ -880,7 +880,7 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
     if (D_84302C80 != NULL) {
         _bzero(&D_84302C88, 24);
         Math_SeedLcg(osGetCount());
-        D_84302C88.selector = func_8006A424() - 1;
+        D_84302C88.selector = BattleSetup_GetRoom() - 1;
         D_84302C88.unk_0C = 0;
         D_84302C88.stat_limit = 0;
         D_84302C88.count = 0;
