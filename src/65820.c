@@ -56,9 +56,10 @@ s32 GbSave_GetActivePort(void) {
 s32 GbSave_SetActivePort(s32 value) { s32 result = 0; if (value >= 0 && value < 4) { D_80128BE0 = value; result = 1; } return result; }
 
 
-/* Stores `arg0` in D_80128BE8. Game_State02_Run sets it from the area select result (+0x02);
- * func_80068B78 sets 0. While it is 0, BattleSetup_BuildPrepArgs (cup kinds 0x200/0x500)
- * copies D_80128BEA into its output at +0xC; otherwise it writes -1. */
+/* Stores `arg0` in D_80128BE8 (read back by func_80064CC4). Game_State02_Run sets it from the area select result (+0x02) before entering state 14;
+ * func_80068B78 sets 0. While it is 0, BattleSetup_BuildPrepArgs (mode kinds 0x200/0x500, and 0x700 with +0x1B == 3) copies D_80128BEA into its output
+ * at +0xC, otherwise it writes -1; Game_State14_Run turns it into -1 (0) or 1. Its meaning is not established.
+ * pj64: not called on the Poke Cup path into battle, so it is not a hook for every route into state 14. */
 void func_80064CB8(s32 arg0) {
     D_80128BE8 = arg0;
 }
@@ -73,8 +74,10 @@ s16 func_80064CC4(void) {
 }
 
 
-/* Stores `arg0` in D_80128BEA (read by func_80064CDC). Game_State02_Run sets it from the area
- * select result (+0x04), func_80068B78 from a 2-bit setup field (bf_05). */
+/* Stores `arg0` in D_80128BEA (read back by func_80064CDC). Game_State02_Run sets it from the area select result (+0x04) before entering state 14;
+ * func_80068B78 sets it from a 2-bit setup field (bf_05). BattleSetup_BuildPrepArgs copies it to its output at +0xC while D_80128BE8 is 0.
+ * Its meaning is not established.
+ * pj64: not called on the Poke Cup path into battle. */
 void func_80064CD0(s32 arg0) {
     D_80128BEA = arg0;
 }
@@ -132,7 +135,7 @@ s32 Game_GetState(void) {
 }
 
 
-/* Returns D_80128BE4, the game state that Game_SetState saved before its last change. */
+/* Returns D_80128BE4, the game state that Game_SetState replaced at its last change. Game_State02_Run checks it for state 1. */
 s32 Game_GetPreviousState(void) {
     return D_80128BE4;
 }

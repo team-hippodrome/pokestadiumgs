@@ -131,8 +131,8 @@ s16 Model_GetVertexMatrixIndex(s16 *arg0, s32 arg1)
 void func_8006DE94(void) {
 }
 
-/* Returns table D_8009EFE0 at vertex class index `arg0`[`arg1`] (the class 6 table of
- * Model_GetVertexClass). Model_OffsetVertexHeightsByClass adds the full offset for 1, a quarter for 2. */
+/* Returns table D_8009EFE0 at vertex class index `arg0`[`arg1`]. Model_OffsetVertexHeightsByClass and Model_RaiseTopVerticesFixed add the full
+ * Y offset to vertices whose value is 1, a quarter of it for 2, and nothing otherwise. */
 s16 Model_GetVertexHeightMode(s16 *arg0, s32 arg1)
 {
   s16 new_var;
@@ -144,9 +144,9 @@ s16 Model_GetVertexHeightMode(s16 *arg0, s32 arg1)
 extern void guMtxXFMF(f32 (*arg0)[4], f32, f32, f32, f32 *, f32 *, f32 *);
 
 
-/* Builds the runtime vertices of soft-body model `arg0`: copies each Vtx (position transformed by
- * `arg2` if given, normal, texcoords, alpha), sets initial positions from transforms `arg1`, and
- * builds the vertex links and child-index offsets. Stadium 1 twin of the same name. */
+/* Builds the runtime vertex records (0x50 bytes from +0x40) of soft-body model `arg0`: copies each Vtx position (transformed by `arg2` if given), normal,
+ * texture coordinates and alpha, sets the initial positions from transforms `arg1` (Model_InitializeVertexPositions), orders vertices by joint
+ * (Model_GetVertexJoint) and fills the child-index offsets. Stadium 1 twin of the same name. */
 void Model_BuildVertexRuntimeData(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     s16 *temp_s2_2;
     ModelAnimVertex *temp_s6;
@@ -274,8 +274,8 @@ void Model_Initialize(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4
     Model_BuildTransformCommands(arg0);
 }
 
-/* Rebuilds model `arg0`'s runtime vertices (Model_BuildVertexRuntimeData) and transform commands
- * without the segment resolution done by Model_Initialize. */
+/* Rebuilds model `arg0`'s runtime vertices (Model_BuildVertexRuntimeData with transforms `arg1` and matrix `arg2`) and its transform commands
+ * (Model_BuildTransformCommands), without the segment address resolution done by Model_Initialize. No caller found statically. */
 void Model_RebuildVertexData(void *arg0, void *arg1, void *arg2) {
     Model_BuildVertexRuntimeData(arg0, arg1, arg2);
     Model_BuildTransformCommands(arg0);
@@ -287,8 +287,8 @@ extern VertexNormalCounter *D_80128C70;
 // through remap) into the per-vertex counters behind D_80128C70, then averages
 // each accumulated normal into the vertex color fields, scaled so a unit
 // normal maps to 120.
-/* Accumulates triangle face normals (indices via the remap table) into the counters at
- * D_80128C70 and stores each vertex's averaged normal in its color fields. */
+/* Accumulates the face normals of the segment's triangles (indices through the remap table) into the per-vertex counters at D_80128C70, then stores
+ * each vertex's averaged normal, scaled so a unit normal is 120, in its normal/color fields (the Vtx n fields copied by Model_BuildVertexRuntimeData). */
 void Model_ComputeVertexNormals(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices)
 {
   s32 i;
@@ -615,8 +615,8 @@ void Model_UpdateAnchoredVertexPositionsWeighted(ModelSegmentAnimDesc *segment, 
     }
 }
 
-/* Returns the distance between the base positions (floats 3-5) of two vertex records, treating
- * components under 0.0001 as 0. Rest-length input for the link spring updates. */
+/* Returns the distance between the base positions (floats 3-5) of two vertex records, treating component differences under 0.0001 as 0.
+ * The transform commands use it as the rest length and the current length of a vertex link. */
 f32 Model_GetVertexBaseDistance(f32 *arg0, f32 *arg1) {
     f32 x = arg0[3] - arg1[3];
     f32 y = arg0[4] - arg1[4];
@@ -658,9 +658,9 @@ void Model_ApplyLinkSpring(f32 *src, f32 *dst, f32 rest_length, f32 distance, f3
     dst[5] += dz * rate;
 }
 
-/* Spring correction like Model_ApplyLinkSpring: moves `dst`'s base (floats 3-5) by (dst - src) *
- * `rate` * (rest `rest_length` - distance `distance`) / distance, halved when stretched, and
- * also applies it to the offset (floats 6-8). Used by Model_ApplyVertexLinksWithOffset. */
+/* Link correction like Model_ExtrapolateVertexPosition: moves `dst`'s base position (floats 3-5) by (dst - src) * `stiffness` * (rest length `totalTime`
+ * - current length `elapsed`) / `elapsed`, halved when the link is shorter than its rest length, and applies the same step to the offset (floats 6-8).
+ * Components of `dst` under 0.0001 are zeroed first. Called by Model_ApplyTransformCommandsWithOffset. */
 void Model_ApplyLinkSpringWithOffset(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness) {
     f32 dx;
     f32 dy;
@@ -1391,8 +1391,7 @@ void MtxF_TransposeRotation(f32 *arg0, f32 *arg1) {
     arg0[15] = 1.0f;
 }
 
-/* Stores the lengths of the first three rows of 4x4 float matrix `arg0` (its X, Y, Z scale) in
- * `arg1`[0..2]. Used by Model_StripMatrixRotation. */
+/* Stores the lengths of the first three rows of 4x4 float matrix `arg0` (its X, Y and Z scale) in `arg1`[0..2]. Used by Model_StripMatrixRotation. */
 void MtxF_GetScale(f32 *arg0, f32 *arg1) {
     f32 x0 = arg0[0];
     f32 y0 = arg0[1];
@@ -1454,8 +1453,7 @@ void Gfx_SetCombineMode(Gfx* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 void func_800711A8(void) {
 }
 
-/* Stub that returns 0. DoubleTextureTrail_DrawAll scrolls the trail textures only while it
- * returns 0. */
+/* Stub that returns 0. DoubleTextureTrail_DrawAll scrolls the trail textures only while it returns 0, so they always scroll. */
 s32 func_800711B0(void) { return 0; }
 
 /**

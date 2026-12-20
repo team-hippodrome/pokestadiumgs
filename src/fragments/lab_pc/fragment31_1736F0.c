@@ -149,7 +149,7 @@ s32 func_882005F8(void) {
                         }
                         entry++;
                     }
-                    Deck_CloseAndDiscard(handle);
+                    Deck_CloseAndInvalidate(handle);
                 }
                 if ((*box)->changed != 0) {
                     func_88200470(1, i);
@@ -284,7 +284,7 @@ s32 func_882009D4(void) {
                 if (handle != NULL) {
                     n = Deck_ReadEntries(buf, list->capacity, handle);
                     func_88203670(i, buf, n);
-                    Deck_CloseAndDiscard(handle);
+                    Deck_CloseAndInvalidate(handle);
                     if (n != list->count) {
                         *(u32 *)&list->changed = 1;
                         result = 1;
@@ -389,7 +389,7 @@ extern s8 D_88006868;
 // Writes each of the four D_88234630 lists whose changed flag is set back to its
 // deck: Deck_Open opens deck type D_88233760[i] (lists 0 and 1 on port
 // D_88006868, lists 2 and 3 on port 0), Deck_WriteEntries stores `count` entries
-// and Deck_CloseAndDiscard commits the deck if it was modified and frees the handle.
+// and Deck_CloseAndInvalidate commits the deck if it was modified and frees the handle.
 //@src/615D0.c
 void func_88200DCC(void) {
     s32 pad[2]; // FAKE: unused 8 bytes of stack; diff score 10 without it.
@@ -416,7 +416,7 @@ void func_88200DCC(void) {
             deck = Deck_Open(D_88233760[i], port, 0, 1);
             if (deck != NULL) {
                 Deck_WriteEntries(list->entries, list->count, deck);
-                Deck_CloseAndDiscard(deck);
+                Deck_CloseAndInvalidate(deck);
             }
         }
     }

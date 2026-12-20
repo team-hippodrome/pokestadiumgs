@@ -358,9 +358,10 @@ extern void func_80027BD4(u16, u8, ResourceContext_80027774 *); /* linker alias 
 #endif
 
 
-/* Plays sound `arg0` with resource `arg2` and channel offset `arg1` (player index, clamped to 3),
- * which Audio_BuildAndDispatchSoundEvent uses to shift the sound's channel mask. Engine ids
- * 0xFFF/0xFFE/0xFFD start/stop/restart the engine like Audio_HandleEngineCommand. */
+/* Plays sound `arg0` with sound resource `arg2` and channel offset `arg1` (a player index 0-3; 4 or more is clamped to 3).
+ * Audio_BuildAndDispatchSoundEvent shifts the sound's channel mask and slot by `arg1` times the sound's channel count, so each player's copy of a sound gets its own channels.
+ * Ids 0xFFF/0xFFE/0xFFD start/stop/restart the sound effect engine like Audio_HandleEngineCommand.
+ * Minigames pass their per-player index and per-player resource block (e.g. //@src/fragments/delibird_game/fragment60_code.c). */
 void Audio_PlaySoundForPlayer(u16 arg0, u8 arg1, void *arg2) {
     AudioChannelEvent event;
 
@@ -571,9 +572,10 @@ void Audio_HandleEngineCommand(u16 arg0) {
     }
 }
 
-/* Stops the sound effect engine: fades sequence player 2 out over 20 frames (command 0x83),
- * resets the slots with Audio_ResetSoundSlots and clears the engine-running flag D_80090BB0.
- * Counterpart of Audio_StartSoundEngine (id 0xFFE in Audio_HandleEngineCommand). */
+/* Stops the sound effect engine: queues command 0x83 for sequence player 2 with 20 frames (AudioThread_ProcessGlobalCmd starts its fade-out timer),
+ * resets the event slots and channel records with Audio_ResetSoundSlots and clears the engine-running flag D_80090BB0.
+ * Counterpart of Audio_StartSoundEngine (id 0xFFE in Audio_HandleEngineCommand).
+ * //@src/libaudio/thread.c */
 void Audio_StopSoundEngine(void) {
     AudioThread_QueueCmdS32(0x83020000U, 0x14);
     Audio_ResetSoundSlots();
@@ -593,8 +595,10 @@ void func_80028014(void) {
     AudioThread_QueueCmdS32(0xF1000000U, 0);
 }
 
-/* Returns the sequence id field (unk_04) of sequence player 0 minus 0x27, or 0 when the player
- * is not enabled. The Pokemon Quiz fragment compares the result with 0x48. */
+/* Returns the sequence id of sequence player 0 (the music player) minus 0x27, i.e. the BGM number the game passes when starting music,
+ * or 0 when the player is not enabled.
+ * The minigame select screen and Pokemon Quiz compare it with 0x48 to avoid restarting music that is already playing
+ * (//@src/fragments/minigame_select/fragment63_303990.c, //@src/fragments/pokemon_quiz/fragment45_22FAD0.c). */
 s32 Audio_GetCurrentBgmId(void) {
     s32 result;
 
@@ -605,29 +609,33 @@ s32 Audio_GetCurrentBgmId(void) {
     return result;
 }
 
-/* Queues audio command 0xF2 for sequence player 0, clearing its muted flag (the counterpart of
- * the 0xF1 mute that func_80028014 queues). */
+/* Queues audio command 0xF2 for sequence player 0 (music); AudioThread_ProcessGlobalCmd clears that player's muted flag.
+ * Counterpart of the 0xF1 mute queued by func_80028014.
+ * //@src/libaudio/thread.c */
 void Audio_UnmuteMusic(void) {
     AudioThread_QueueCmdS32(0xF2000000, 0);
 }
 
-/* Stops the sound effect engine (id 0xFFE) and queues command 0x4B to fade sequence player 0
- * to 0% volume in one frame; the previous volume is kept for Audio_ResumeSfxAndMusic. */
+/* Stops the sound effect engine (id 0xFFE) and queues command 0x4B for sequence player 0, which saves its current volume and fades it to 0% over one frame.
+ * Audio_ResumeSfxAndMusic restores both. The Eevee minigame pairs the two (//@src/fragments/eevee_game/fragment61_code.c).
+ * //@src/libaudio/thread.c */
 void Audio_SuspendSfxAndMusic(void) {
     Audio_HandleEngineCommand(0xFFE);
     AudioThread_QueueCmdS32(0x4B000000U, 1);
 }
 
-/* Restarts the sound effect engine (id 0xFFF) and queues command 0x4C to restore sequence player
- * 0's volume saved by Audio_SuspendSfxAndMusic (0x4B). */
+/* Restarts the sound effect engine (id 0xFFF) and queues command 0x4C for sequence player 0, which fades its volume back over one frame to the value
+ * saved by the 0x4B command of Audio_SuspendSfxAndMusic.
+ * //@src/libaudio/thread.c */
 void Audio_ResumeSfxAndMusic(void) {
     Audio_HandleEngineCommand(0xFFF);
     AudioThread_QueueCmdS32(0x4C000000U, 1);
 }
 
-/* Sets the pending request D_80090BB4 to `arg0` + 1. Audio_UpdateRampRequest consumes it each
- * frame and steps command 0x49 (sequence tempo) upward; minigame countdowns call this
- * (StageCountdown_UpdateAndCheckExit). */
+/* Sets the pending request D_80090BB4 to `arg0` + 1 for this frame. Audio_UpdateRampRequest consumes it and, while requests keep arriving,
+ * raises the music's tempo change (command 0x49 on sequence player 0) by one step every 450 / divisor ticks; the request value picks the divisor
+ * (4: 15, 6: 18, 11: 30, others 80). It must be called every frame; a frame without a request resets the ramp.
+ * Minigames call it during the last seconds of their timer (e.g. StageCountdown_UpdateAndCheckExit, //@src/fragments/delibird_game/fragment60_code.c). */
 void Audio_RequestTempoRamp(u8 arg0) {
     D_80090BB4 = arg0 + 1;
 }

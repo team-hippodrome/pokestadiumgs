@@ -115,15 +115,20 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58
 
 s32 ModelAnim_SetEventTrack(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) { struct CallbackData { char pad[0x2C]; void *(*callback)(s32, s32); } *data; void *result; data = arg0->unk_000.unk_0C; result = data->callback(0, 0); if (arg1 == -1) { ModelAnim_ClearEventTrack(arg0); } else if (arg1 < *(u8 *)((u8 *)result + 5)) { ModelAnim_BindEventTrack(arg0, (s16)arg1, ((s32 *)*(void **)((u8 *)result + 0x10))[arg1]); return 1; } return 0; }
 
-/* Sets display object `arg0`'s material color (unk_0A0) to RGBA `arg1`..`arg4` via Color_SetRGBA.
- * Stadium 1 twin: Model_SetMaterialColor in model_renderer.c. */
-void Model_SetMaterialColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+/* Sets display object `arg0`'s fog blend color (unk_0A0) to RGBA `arg1`..`arg4` with Color_SetRGBA.
+ * GeoRender_SetMaterialParams copies it into the material state; when the alpha is nonzero GeoRender_SubmitMaterial emits it as the RDP fog color
+ * (GeoRender_SetFogColor) with a blend render mode, so the model is tinted toward the color by the alpha amount; alpha 0 turns the tint off.
+ * The battle animation timeline sets it per frame from its color track and resets it to (255, 255, 255, 0) (//@src/fragments/battle_engine/fragment79_36F8B0.c).
+ * //@src/3D630.c
+ * pj64: battle start and move animations call it with (255, 255, 255, alpha); writing FF0000C0 to obj+0xA0 turned the target Pokemon red. */
+void Model_SetFogBlendColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
-/* Byte-for-byte duplicate of Model_SetMaterialColor (sets unk_0A0 to RGBA `arg1`..`arg4`).
- * Only caller is the model callback library (fragment26_15EA30.c). */
-void Model_SetMaterialColor2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
+/* Same operation as Model_SetFogBlendColor: sets display object `arg0`'s fog blend color (unk_0A0) to RGBA `arg1`..`arg4`.
+ * A separate copy in the ROM; its only caller is the model callback func_81003768, which applies color D_80128C5C on event 2
+ * (//@src/fragments/model_callback_library/fragment26_15EA30.c). */
+void Model_SetFogBlendColorAlt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
@@ -136,13 +141,15 @@ void Model_SetMaterialColor2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
  * env color) in //@src/fragments/battle_engine/fragment79_36F8B0.c. */
 void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
 
-/* Sets display object `arg0`'s textureMode (0x1C) to `value`. Stadium 1 twin of the same name
- * notes mode 1 = gold (Harden); the battle animation timeline sets 1 and 2. */
-void Model_SetMaterialTextureMode(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
+/* Sets display object `arg0`'s environment-map mode (textureMode, 0x1C). GeoRender_SelectEnvMapVariant copies it to the material's textureVariant and
+ * GeoRender_EnableTextureGeneration then draws the model with G_TEXTURE_GEN using the 32x32 texture D_1000000 (mode 1) or D_10019D0 (mode 2); 0 is off.
+ * The battle engine sets 1 for Harden (move 106) and 2 for Mirror Coat, Metal Claw, Iron Tail and Steel Wing (moves 243, 232, 231, 211)
+ * (//@src/fragments/battle_engine/fragment79_380A00.c). Stadium 1 used mode 1 as Harden's gold shine.
+ * //@src/3D630.c */
+void Model_SetEnvMapMode(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
 
-/* Returns the animation bank record `arg1` of display object `arg0` (D_8009491C when `arg0` is
- * NULL) by calling its asset's getAnimationBank (+0x2C) with (`arg1`, 0). Stadium 1 twin:
- * ModelAnim_GetAnimationRecord. */
+/* Returns the animation bank record `arg1` of display object `arg0` (D_8009491C when `arg0` is NULL) by calling its asset's getAnimationBank (+0x2C)
+ * with (`arg1`, 0); returns 0 when there is no object. Same as Stadium 1's ModelAnim_GetAnimationRecord. No caller found statically in the US build. */
 s32 ModelAnim_GetAnimationRecord(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) {
     s32 result = 0;
     SceneAnimationAsset *entry;
@@ -154,9 +161,10 @@ s32 ModelAnim_GetAnimationRecord(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) {
     return result;
 }
 
-/* Returns the segment-resolved (Util_ConvertAddrToVirtAddr) address of the animation bank's unknown18 block
- * for display object `arg0`, or NULL. ModelRenderer_AdvanceFrame/UpdateModel/Draw and
- * Particle31_DisplayListCallback use it as their per-model state. */
+/* Returns the per-model vertex animation state of display object `arg0`: the unknown18 block of its asset's animation bank (getAnimationBank(0, 0)),
+ * resolved with Util_ConvertAddrToVirtAddr, or NULL when the object or block is missing.
+ * ModelRenderer_ResetModelState, ModelRenderer_AdvanceFrame, ModelRenderer_UpdateModel and ModelRenderer_Draw use it as the state holding the
+ * model's three soft-body vertex entries (//@src/6E850.c). */
 void *ModelAnim_GetAnimatedModelState(S1_unk_D_86002F58_004_000 *arg0) {
     void *result = NULL;
     SceneAnimationAsset *entry;
@@ -223,9 +231,10 @@ extern char *func_80060F68(char *arg0, char *arg1);
 // The same icon tint as Model_ComputeNicknameColorVariant, with the species given separately: Transform (func_8412B1D4) recolours the
 // user's form with the target's species and the user's own nickname and trainer. Returns the struct by value like
 // Model_ComputeNicknameColorVariant (IDO passed the result through a hidden pointer in a0; was typed SizeResult).
-/* Nickname hue shift as Model_ComputeNicknameColorVariant (Stadium 1 Model_ComputeNicknameColorVariant), but takes
- * the species hue range from `arg2` instead of the Pokemon: Transform recolors the user's form with
- * the target species. Returns 0 for Smeargle (0xEB) or an unchanged nickname. */
+/* Computes a Pokemon's nickname hue shift like Model_ComputeNicknameColorVariant (sum of OT id, nickname and OT name bytes scaled into the
+ * species' nickname hue range), but takes that range from species `arg2` instead of the Pokemon's own species.
+ * Returns 0 when the Pokemon (`arg1`) is a Smeargle (0xEB) or its nickname equals its species name. Only the hue (unk_00) is set.
+ * The battle engine calls it when Transform copies the target species (//@src/fragments/battle_engine/fragment79_393CA0.c). */
 SizeResult Model_ComputeNicknameColorForSpecies(u8 *arg1, s32 arg2)
 {
     char speciesName[16];
@@ -298,14 +307,16 @@ void SceneLoader_PollResourceListRequest(SceneBackgroundRequest *arg0) {
 }
 
 /*
- * Returns value % 9. Used as a model variant index for entity kind 0xEB by SceneObject_GetModelVariant (same file).
- * Called by SceneObject_GetModelVariant (same file) and ResourceManager_LoadTextureFile (//@src/4CC20.c, through an extern declaration).
+ * Returns value % 9. Used as a model variant index for entity kind 0xEB by Pokemon_GetSmeargleVariant (same file).
+ * Called by Pokemon_GetSmeargleVariant (same file) and ResourceManager_LoadTextureFile (//@src/4CC20.c, through an extern declaration).
  */
 s32 func_8003F954(u16 value) { return value % 9; }
 
-/* Returns the model variant for species `arg0`: `arg1` % 9 (func_8003F954) for Smeargle (0xEB),
- * otherwise 0. `arg1` is the u16 at +0x16 of the Pokemon record; SceneObject_SetModelVariant stores it. */
-s32 SceneObject_GetModelVariant(s32 arg0, u16 arg1) {
+/* Returns the model/icon variant of a Pokemon: `arg1` % 9 (func_8003F954) for Smeargle (species 0xEB), 0 for every other species.
+ * `arg1` is the Pokemon's DVs word (+0x16, the value Pokemon_IsShinyDvs tests), so a Smeargle's variant 0-8 follows its DVs.
+ * SceneObject_SetModelVariant stores it in a display object; Icon_LoadForPokemon picks the matching icon variant (//@src/4CC20.c);
+ * battle_prep compares it to tell identical-looking Pokemon apart (//@src/fragments/battle_prep/fragment20_12C460.c). */
+s32 Pokemon_GetSmeargleVariant(s32 arg0, u16 arg1) {
     s32 result = 0;
     if (arg0 == 0xEB) {
         result = func_8003F954(arg1);
@@ -316,7 +327,7 @@ s32 SceneObject_GetModelVariant(s32 arg0, u16 arg1) {
 s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value) {
     s32 result = 0;
     if (object != NULL) {
-        object->poolIndex = SceneObject_GetModelVariant(kind, value);
+        object->poolIndex = Pokemon_GetSmeargleVariant(kind, value);
         result = 1;
     }
     return result;

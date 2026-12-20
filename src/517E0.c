@@ -109,8 +109,10 @@ s32 Save_GetRecordSize(s32 arg0) {
 }
 
 extern s32 Save_GetRecordBank(s32, s32);
-/* Returns registered team `arg2` of team group `arg1` (record type 0x10: 10 teams of 0x180 bytes
- * per 0xF00-byte group) in the working copy of its save bank (`arg0` 0) or the clean copy (otherwise). */
+/* Returns registered team arg2 (0-9) of team group arg1 (save record type 0x10: 0x180-byte teams, ten per 0xF00-byte group, groups 0-3 in bank 0 and 4-5 in bank 1)
+ * in the working copy (arg0 0) or the clean backup copy (otherwise) of its save bank.
+ * A team holds a trainer ID (+2), a Game Boy-charset trainer name (+4), a Pokemon count (+1) and up to six 0x3C-byte Pokemon from +0x10
+ * (Deck_ReadSaveEntry case 16); pj64-pokestadium-debug's Stadium 2 save editor writes this layout and the team appears in the Cup's registered teams. */
 s32 Save_GetTeamRecord(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v1;
@@ -150,9 +152,12 @@ s32 arg1;
 }
 
 extern s32 Save_GetRecordBank(s32, s32);
-/* Returns entry `arg1` (0x20C-byte stride, at +0x200) of save record type 0x12 in the working copy
- * (`arg0` 0) or the clean copy of save bank 3. */
-void *Save_GetRecordType12(s32 arg0, s32 arg1) {
+/* Returns item list arg1 (0 or 1) of save record type 0x12 (bank 3 + 0x200, 0x20C bytes per list) in the working copy (arg0 0) or the clean backup copy (otherwise).
+ * Each list has an owner trainer ID (+2) and name (+4) (Save_GetEntryTrainerId/Name case 0x12), a count byte (+1) and up to 250 two-byte entries from +0x10.
+ * The Pokemon Lab support fragment (//@src/fragments/lab_common_support/fragment39_1DA9F0.c, func_88A00D0C and func_88A01990) reads and writes lists 0 and 1
+ * beside the Game Boy PC item list (GB type 0x22) and copies the same (item ID, quantity) pairs between them, so the lists are taken to be Stadium-side item storage.
+ * pj64: besides the boot save check (Save_LoadWithRepair), it is read through Save_GetRecordEntryCount on the Lab PC item screen, where the type 0x12 handles show capacity 0xFA (250). */
+void *Save_GetItemStorageRecord(s32 arg0, s32 arg1) {
     s32 idx = Save_GetRecordBank(0x12, -1);
     void *result;
     if (arg0 == 0) {
@@ -165,8 +170,10 @@ void *Save_GetRecordType12(s32 arg0, s32 arg1) {
 
 extern s32 Save_GetRecordBank(s32, s32);
 
-/* Returns save record type 0x13, the Pokemon Academy progress (per-class medals at +0x3F, see
- * Save_GetAcademySectionClearFlag), in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+/* Returns save record type 0x13 (bank 3 + 0x618, 0x54 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise). Its fields are read and written by Earl's Pokemon Academy:
+ * 45 entry bytes from +2 whose bits 0-2 mark an item cleared in each of three courses (Save_GetAcademyEntry, Fragment43_TryGrantCompletionReward //@src/fragments/academy_shared_library/fragment43_1E5A10.c),
+ * nine per-section clear flags at +0x3F (index 6 + course is set when every item of that course is cleared; func_8AC004E0 tests indices n, n+3, n+6),
+ * a 16-byte array at +0x2F and byte +0x4B (fragment44 earls_pokemon_academy), byte +1 and a 3-byte array at +0x48 (Pokemon Quiz, mini-game select). */
 void *Save_GetAcademyRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x13, -1);
     void *result;
@@ -179,9 +186,10 @@ void *Save_GetAcademyRecord(s32 arg0) {
 }
 
 
-/* Returns save record type 0x14 (bank 3 + 0x1A0): options at +0x4, Free Battle stage unlock bits at
- * +0xC and the two rounds' cup and Gym Leader Castle progress at +0x1C/+0x34. `arg0` 0 selects the
- * working copy, otherwise the clean copy. */
+/* Returns save record type 0x14 (bank 3 + 0x1A0, 0x60 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise).
+ * Fields: options at +0x4 (Save_GetOptions), Free Battle stage unlock bits at +0xC (Save_IsStageUnlocked), GB Tower settings at +0x14 (Save_GetGbTowerSettings),
+ * each round's cup and Gym Leader Castle progress at +0x1C/+0x34 (Save_GetRoundProgress), an 8-byte block at +0x4C (mini-games) and two bytes at +0x54 (Pokemon Lab, Prize Pokemon).
+ * The round layout was checked in the US game by pj64-pokestadium-debug's Stadium 2 save editor (trophies and opened Castle gyms follow edited bits). */
 void *Save_GetProgressRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x14, -1);
     void *result;
@@ -193,8 +201,10 @@ void *Save_GetProgressRecord(s32 arg0) {
     return result;
 }
 
-/* Returns save record type 0x15 in the working copy (`arg0` 0) or the clean copy of its save bank. */
-s32 Save_GetRecordType15(s32 arg0) {
+/* Returns save record type 0x15 (bank 3, offset 0, 0x1A0 bytes), the suspend data of a cup or Gym Leader Castle run, in the working copy (arg0 0) or the clean backup copy (otherwise).
+ * Layout: flag byte, a 0x20-byte header at +2 (mode code, room, round flag, battle index, ...), Pokemon count at +0x22 and up to six 0x3C-byte Pokemon from +0x24.
+ * Written by Save_WriteSuspendData from func_8006CC18 (//@src/6AA80.c) and read back by Save_LoadSuspendRecord, whose header BattleSetup_RestoreSuspendData restores. */
+s32 Save_GetSuspendRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x15, -1);
     s32 result;
     if (arg0 == 0) {
@@ -206,9 +216,10 @@ s32 Save_GetRecordType15(s32 arg0) {
 }
 
 
-/* Returns save record type 0x16 (a count byte, then 0x2F-byte entries from +2 written with
- * func_80053DDC) in the working copy (`arg0` 0) or the clean copy of its save bank. */
-void *Save_GetRecordType16(s32 arg0) {
+/* Returns save record type 0x16 (bank 1 + 0x22D8, 0x936 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): a counted list (count byte at +1) of up to 50 Game Boy mails,
+ * stored from +2 as 0x2F-byte Gen 2 mail structs (message, author name, nationality, author ID, species, mail type) by GbMail_ExportRecord through func_80053DDC.
+ * The Lab PC opens it as its fourth list (D_88233760 = 0x25 party mail, 0x24 mailbox, 0x17, 0x16; //@src/fragments/lab_pc/fragment31_1736F0.c). */
+void *Save_GetMailListRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x16, -1);
     void *result;
     if (arg0 == 0) {
@@ -220,9 +231,10 @@ void *Save_GetRecordType16(s32 arg0) {
 }
 
 
-/* Returns save record type 0x17 (30 fixed 0x2F-byte entries from +2) in the working copy (`arg0` 0) or
- * the clean copy of its save bank. */
-void *Save_GetRecordType17(s32 arg0) {
+/* Returns save record type 0x17 (bank 1 + 0x2C0E, 0x58A bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): 30 fixed slots of 0x2F-byte Gen 2 mail structs from +2
+ * (written by GbMail_ExportRecord through func_80053DDC). Unlike record 0x16 it has no count byte: Save_GetRecordEntryCount always reports 30.
+ * The Lab PC opens it as its third list (D_88233760; //@src/fragments/lab_pc/fragment31_1736F0.c); which mails the game keeps here rather than in 0x16 is not established. */
+void *Save_GetMailSlotsRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x17, -1);
     void *result;
     if (arg0 == 0) {
@@ -234,9 +246,11 @@ void *Save_GetRecordType17(s32 arg0) {
 }
 
 
-/* Returns save record type 0x18 (a count byte, then 0x48-byte entries from +4) in the working copy
- * (`arg0` 0) or the clean copy of save bank 3. */
-void *Save_GetRecordType18(s32 arg0) {
+/* Returns save record type 0x18 (bank 3 + 0x66C, 0x250 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): a counted list (count byte at +1) of up to eight custom rule sets,
+ * stored from +4 as 0x48-byte entries that func_80051890 unpacks into the 0x44-byte rule block (with a 0x14-byte name) that BattleSetup_SetCustomRules selects as rule set 0xE.
+ * Runtime trace (pj64-pokestadium-debug, US): the Options Rule Edit screen counts this record's entries and marks it dirty on exit; the Free Battle rule list
+ * (//@src/fragments/free_battle_rules/fragment6_code.c func_83100584) loads up to eight entries from it. */
+void *Save_GetCustomRulesRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x18, -1);
     void *result;
     if (arg0 == 0) {
@@ -248,8 +262,10 @@ void *Save_GetRecordType18(s32 arg0) {
 }
 
 
-/* Returns save record type 0x19 (a count byte, then 0x480-byte entries from +8) in the working copy
- * (`arg0` 0) or the clean copy of save bank 3. */
+/* Returns save record type 0x19 (bank 3 + 0x8BC, 0x1B10 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): a counted list (count byte at +1) of up to six 0x480-byte entries from +8.
+ * The in-memory entry is 0x490 bytes, the size of the battle session's block at D_8009DF70->unk_20 (two 0x1DC-byte sides with names at +0x00 and +0x0D, see func_8006BA74).
+ * Written by the debug_making_vs fragment (//@src/fragments/debug_making_vs/fragment84_code.c) and read and written by fragment 7 (//@src/fragments/mobile_stadium/fragment7_C4C10.c); what the entries are to the player is not established.
+ * pj64: read only by the save loader check (Save_LoadWithRepair) at boot and on screen changes. */
 void *Save_GetRecordType19(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x19, -1);
     void *result;
@@ -262,8 +278,10 @@ void *Save_GetRecordType19(s32 arg0) {
 }
 
 
-/* Returns save record type 0x1A (a count byte, then 0x480-byte entries from +8) in the working copy
- * (`arg0` 0) or the clean copy of save bank 3. */
+/* Returns save record type 0x1A (bank 3 + 0x23CC, 0x490 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): one 0x480-byte entry from +8 (count byte at +1, capacity 1).
+ * func_80068464 in the Event Battle state (//@src/68F90.c) stores the mode code and room in the battle session's 0x490-byte block (D_8009DF70->unk_20) and writes that block here
+ * when the block's flag at +0x423 is set. No reader outside the generic Deck_* code was found; what the saved block is used for is not established.
+ * pj64: read only by the save loader check (Save_LoadWithRepair) at boot and on screen changes; the Event Battle use is untested. */
 void *Save_GetRecordType1A(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1a, -1);
     void *result;
@@ -276,7 +294,10 @@ void *Save_GetRecordType1A(s32 arg0) {
 }
 
 
-/* Returns save record type 0x1B in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+/* Returns save record type 0x1B (bank 3 + 0x285C, 0xBD0 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): a counted list (count byte at +1) of up to eight 0x178-byte entries from +4.
+ * Each entry is a Game Boy-charset name, a byte at +0xC and six stored Pokemon from +0x10 (unpacked by func_80053A50, packed by func_80053E08).
+ * Only fragment 7 (//@src/fragments/mobile_stadium/fragment7_C4C10.c) opens it; its role for the player is not established.
+ * pj64: read only by the save loader check (Save_LoadWithRepair) at boot and on screen changes. */
 void *Save_GetRecordType1B(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1b, -1);
     void *result;
@@ -289,7 +310,11 @@ void *Save_GetRecordType1B(s32 arg0) {
 }
 
 
-/* Returns save record type 0x1C in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+/* Returns save record type 0x1C (bank 3 + 0x342C, 0x3F0 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): 50 fixed 0x14-byte entries from +2
+ * (gift ID, use count, trainer ID, Game Boy-charset trainer name; func_80053AC8 / func_80053E8C).
+ * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c func_88B052B0) keeps one entry per Game Boy trainer it gave to: it reuses the entry with the same ID and name,
+ * else takes a free one or the least-used one, stores the gift ID and increments the count.
+ * The gift role is read from code only (Mystery Gift was not reached in pj64), so the name keeps the record type. */
 void *Save_GetRecordType1C(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1c, -1);
     void *result;
@@ -302,7 +327,10 @@ void *Save_GetRecordType1C(s32 arg0) {
 }
 
 
-/* Returns save record type 0x1D in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+/* Returns save record type 0x1D (bank 3 + 0x381C, 0x648 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): 100 fixed 0x10-byte entries from +2
+ * (gift ID, trainer ID, Game Boy-charset name; func_80053B04 / func_80053ECC).
+ * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c func_88B04FB0) appends one entry per gift and shifts the list down once all 100 are used.
+ * The gift role is read from code only (Mystery Gift was not reached in pj64), so the name keeps the record type. */
 void *Save_GetRecordType1D(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1d, -1);
     void *result;
@@ -315,7 +343,10 @@ void *Save_GetRecordType1D(s32 arg0) {
 }
 
 
-/* Returns save record type 0x1E in the working copy (`arg0` 0) or the clean copy of save bank 3. */
+/* Returns save record type 0x1E (bank 3 + 0x3E64, 0x50 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): 70 one-byte entries from +4.
+ * Entries 0-33 belong to item gifts and 34-69 to decoration gifts (func_80055CCC/func_80055D44 read them, func_80055DC4/func_80055E54 write them);
+ * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c func_88B05494) sets an entry to 1 the first time that gift is handed out.
+ * The gift role is read from code only (Mystery Gift was not reached in pj64), so the name keeps the record type. */
 void *Save_GetRecordType1E(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1e, -1);
     void *result;
@@ -469,13 +500,13 @@ s32 Save_IsTypedRecordFlagSet(u32 arg0, s32 arg1, s16 arg2) {
     switch (arg0) {
         case 16: entry = (u8 *)Save_GetTeamRecord(0, D_800972C0, arg1); break;
         case 17: entry = (u8 *)func_80050F60(0, arg1); break;
-        case 18: entry = (u8 *)Save_GetRecordType12(0, arg1); break;
+        case 18: entry = (u8 *)Save_GetItemStorageRecord(0, arg1); break;
         case 19: entry = (u8 *)Save_GetAcademyRecord(0); break;
         case 20: entry = (u8 *)Save_GetProgressRecord(0); break;
-        case 21: entry = (u8 *)Save_GetRecordType15(0); break;
-        case 22: entry = (u8 *)Save_GetRecordType16(0); break;
-        case 23: entry = (u8 *)Save_GetRecordType17(0); break;
-        case 24: entry = (u8 *)Save_GetRecordType18(0); break;
+        case 21: entry = (u8 *)Save_GetSuspendRecord(0); break;
+        case 22: entry = (u8 *)Save_GetMailListRecord(0); break;
+        case 23: entry = (u8 *)Save_GetMailSlotsRecord(0); break;
+        case 24: entry = (u8 *)Save_GetCustomRulesRecord(0); break;
         case 25: entry = (u8 *)Save_GetRecordType19(0); break;
         case 26: entry = (u8 *)Save_GetRecordType1A(0); break;
         case 27: entry = (u8 *)Save_GetRecordType1B(0); break;
@@ -488,8 +519,8 @@ s32 Save_IsTypedRecordFlagSet(u32 arg0, s32 arg1, s16 arg2) {
 
 // Same code as Save_IsTypedRecordFlagSet, but GS sets the arg2 bits in the entry's first byte
 // instead of testing them, and returns whether an entry was found.
-/* ORs `arg2` into the flag byte (byte 0: present and dirty bits) of entry `arg1` of save record type
- * `arg0` (0x10-0x1E) in the working copy. Returns 0 for an unknown type. */
+/* ORs arg2 into the flag byte (byte 0: bit 0 present, bit 1 dirty) of entry arg1 of save record type arg0 (0x10-0x1E) in the working copy.
+ * Returns 1, or 0 for an unknown type. Callers pass 2 after changing a record (e.g. the Options Rule Edit screen for type 0x18) and 3 when creating an entry. */
 s32 Save_SetTypedRecordFlags(u32 arg0, void *arg1, s16 arg2) {
     u8 *entry = NULL;
     s32 result;
@@ -497,13 +528,13 @@ s32 Save_SetTypedRecordFlags(u32 arg0, void *arg1, s16 arg2) {
     switch (arg0) {
         case 16: entry = (u8 *)Save_GetTeamRecord(0, D_800972C0, (s32)arg1); break;
         case 17: entry = (u8 *)func_80050F60(0, arg1); break;
-        case 18: entry = (u8 *)Save_GetRecordType12(0, (s32)arg1); break;
+        case 18: entry = (u8 *)Save_GetItemStorageRecord(0, (s32)arg1); break;
         case 19: entry = (u8 *)Save_GetAcademyRecord(0); break;
         case 20: entry = (u8 *)Save_GetProgressRecord(0); break;
-        case 21: entry = (u8 *)Save_GetRecordType15(0); break;
-        case 22: entry = (u8 *)Save_GetRecordType16(0); break;
-        case 23: entry = (u8 *)Save_GetRecordType17(0); break;
-        case 24: entry = (u8 *)Save_GetRecordType18(0); break;
+        case 21: entry = (u8 *)Save_GetSuspendRecord(0); break;
+        case 22: entry = (u8 *)Save_GetMailListRecord(0); break;
+        case 23: entry = (u8 *)Save_GetMailSlotsRecord(0); break;
+        case 24: entry = (u8 *)Save_GetCustomRulesRecord(0); break;
         case 25: entry = (u8 *)Save_GetRecordType19(0); break;
         case 26: entry = (u8 *)Save_GetRecordType1A(0); break;
         case 27: entry = (u8 *)Save_GetRecordType1B(0); break;
@@ -533,7 +564,7 @@ void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
             Save_CommitRecord((u8 *)func_80050F60(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, arg1));
             break;
         case 18:
-            Save_CommitRecord(Save_GetRecordType12(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord(Save_GetItemStorageRecord(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 19:
             Save_CommitRecord(Save_GetAcademyRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
@@ -542,16 +573,16 @@ void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
             Save_CommitRecord(Save_GetProgressRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 21:
-            Save_CommitRecord((u8 *)Save_GetRecordType15(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord((u8 *)Save_GetSuspendRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 22:
-            Save_CommitRecord(Save_GetRecordType16(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord(Save_GetMailListRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 23:
-            Save_CommitRecord(Save_GetRecordType17(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord(Save_GetMailSlotsRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 24:
-            Save_CommitRecord(Save_GetRecordType18(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord(Save_GetCustomRulesRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 25:
             Save_CommitRecord(Save_GetRecordType19(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
@@ -574,8 +605,8 @@ void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
     }
 }
 
-/* Invalidates entry `arg1` of save record type `arg0` (0x10-0x1E) with Save_InvalidateRecord, passing
- * the record's size and save bank. */
+/* Marks entry arg1 of save record type arg0 (0x10-0x1E) invalid: Save_InvalidateRecord, given the record's size and bank, writes the 'XXXX' footer with an inverted checksum
+ * if the entry's dirty bit is set and flags its bank for writing. Called from //@src/615D0.c. */
 void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
@@ -585,7 +616,7 @@ void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
             Save_InvalidateRecord((u8 *)func_80050F60(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, arg1));
             break;
         case 18:
-            Save_InvalidateRecord(Save_GetRecordType12(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord(Save_GetItemStorageRecord(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 19:
             Save_InvalidateRecord(Save_GetAcademyRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
@@ -594,16 +625,16 @@ void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
             Save_InvalidateRecord(Save_GetProgressRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 21:
-            Save_InvalidateRecord((u8 *)Save_GetRecordType15(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord((u8 *)Save_GetSuspendRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 22:
-            Save_InvalidateRecord(Save_GetRecordType16(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord(Save_GetMailListRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 23:
-            Save_InvalidateRecord(Save_GetRecordType17(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord(Save_GetMailSlotsRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 24:
-            Save_InvalidateRecord(Save_GetRecordType18(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord(Save_GetCustomRulesRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 25:
             Save_InvalidateRecord(Save_GetRecordType19(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
@@ -626,8 +657,8 @@ void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
     }
 }
 
-/* Restores entry `arg1` of save record type `arg0` (0x10-0x1E) with Save_RestoreRecord, passing the
- * record's size and save bank. */
+/* Restores entry arg1 of save record type arg0 (0x10-0x1E) in the working copy from the bank's clean backup copy (Save_RestoreRecord copies the record's size from the same offset
+ * of the backup buffer), discarding unsaved changes. No caller outside this file was found. */
 void Save_RestoreTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
@@ -637,7 +668,7 @@ void Save_RestoreTypedRecord(s32 arg0, s32 arg1) {
             Save_RestoreRecord(func_80050F60(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, arg1));
             break;
         case 18:
-            Save_RestoreRecord((s32)Save_GetRecordType12(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetItemStorageRecord(0, arg1), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 19:
             Save_RestoreRecord((s32)Save_GetAcademyRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
@@ -646,16 +677,16 @@ void Save_RestoreTypedRecord(s32 arg0, s32 arg1) {
             Save_RestoreRecord((s32)Save_GetProgressRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 21:
-            Save_RestoreRecord(Save_GetRecordType15(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord(Save_GetSuspendRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 22:
-            Save_RestoreRecord((s32)Save_GetRecordType16(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetMailListRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 23:
-            Save_RestoreRecord((s32)Save_GetRecordType17(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetMailSlotsRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 24:
-            Save_RestoreRecord((s32)Save_GetRecordType18(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetCustomRulesRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 25:
             Save_RestoreRecord((s32)Save_GetRecordType19(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
@@ -723,7 +754,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p17[0] |= 1;
         return;
     case 18:
-        p18 = (u8 *)Save_GetRecordType12(0, arg1);
+        p18 = (u8 *)Save_GetItemStorageRecord(0, arg1);
         Save_ClearRecord(p18, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         p18[4] = 0x50;
         return;
@@ -748,23 +779,23 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p20[0] |= 1;
         return;
     case 21:
-        p21 = (u8 *)Save_GetRecordType15(0);
+        p21 = (u8 *)Save_GetSuspendRecord(0);
         Save_ClearRecord(p21, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         ((unk_func_800535D4 *)p21)->unk_02 = 0xFFFF;
         p21[0] |= 1;
         return;
     case 22:
-        p22 = (u8 *)Save_GetRecordType16(0);
+        p22 = (u8 *)Save_GetMailListRecord(0);
         Save_ClearRecord(p22, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         p22[0] |= 1;
         return;
     case 23:
-        p23 = (u8 *)Save_GetRecordType17(0);
+        p23 = (u8 *)Save_GetMailSlotsRecord(0);
         Save_ClearRecord(p23, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         p23[0] |= 1;
         return;
     case 24:
-        p24 = (u8 *)Save_GetRecordType18(0);
+        p24 = (u8 *)Save_GetCustomRulesRecord(0);
         Save_ClearRecord(p24, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         p24[0] |= 1;
         return;
@@ -901,8 +932,8 @@ extern void Save_ResetTypedRecord(s32,s32); extern void Save_CommitTypedRecord(s
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
-/* Resets every record of each loaded save bank to its blank-save default and commits it, then selects
- * team group 0 (D_800972C0). Called from the Options fragment. */
+/* Resets every record of each loaded save bank (0-3) to its blank-save default and commits it (the bank helpers called with 1 use Save_ResetAndCommitTypedRecord),
+ * then selects team group 0 (D_800972C0). Called from the Options fragment (//@src/fragments/options/fragment22_14B090.c). */
 void Save_ResetLoadedBanks(void) {
     u8 *record = (u8 *)&D_801281C0;
     s32 i = 0;
@@ -972,8 +1003,8 @@ s32 Save_GetRecordEntrySize(s32 arg0) {
 
 s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return Save_IsTypedRecordFlagSet(arg0, arg1, 1); }
 
-/* Returns the trainer ID (u16 at +2) of entry `arg1` of save record type 0x10 (team), 0x11 (PC box) or
- * 0x12, or -1 if the entry is not present. */
+/* Returns the owner trainer ID (u16 at +2) of entry arg1 of save record type 0x10 (team), 0x11 (PC box) or 0x12 (item list), or -1 if the entry is not present.
+ * Called by the menu widget and debug registered Pokemon editor fragments. */
 s32 Save_GetEntryTrainerId(s32 arg0, s32 arg1) {
     s32 result = -1;
     if (Deck_IsSaveEntryPresent((void *)arg0, (void *)arg1)) {
@@ -985,7 +1016,7 @@ s32 Save_GetEntryTrainerId(s32 arg0, s32 arg1) {
             result = ((u16 *)func_80050F60(0, arg1))[1];
             break;
         case 0x12:
-            result = ((u16 *)Save_GetRecordType12(0, arg1))[1];
+            result = ((u16 *)Save_GetItemStorageRecord(0, arg1))[1];
             break;
         default:
             break;
@@ -995,8 +1026,8 @@ s32 Save_GetEntryTrainerId(s32 arg0, s32 arg1) {
 }
 
 extern s8 *GbText_DecodeString(s8 *, u8 *);
-/* Copies the trainer name (at +4) of entry `arg1` of save record type 0x10, 0x11 or 0x12 into `arg2`
- * with GbText_DecodeString; `arg2` is left empty if the entry is not present. */
+/* Decodes the owner trainer name (Game Boy charset at +4) of entry arg1 of save record type 0x10, 0x11 or 0x12 into arg2 with GbText_DecodeString (save to buffer);
+ * arg2 is left empty if the entry is not present. */
 s32 Save_GetEntryTrainerName(s32 arg0, s32 arg1, u8 *arg2) {
     u32 result = 0;
     u8 *next;
@@ -1006,7 +1037,7 @@ s32 Save_GetEntryTrainerName(s32 arg0, s32 arg1, u8 *arg2) {
         switch (arg0) {
         case 0x10: next = (u8 *)Save_GetTeamRecord(0, D_800972C0, arg1) + 4; break;
         case 0x11: next = (u8 *)func_80050F60(0, arg1) + 4; break;
-        case 0x12: next = (u8 *)Save_GetRecordType12(0, arg1) + 4; break;
+        case 0x12: next = (u8 *)Save_GetItemStorageRecord(0, arg1) + 4; break;
         }
         if (next != 0) result = (s32)GbText_DecodeString((s8 *)arg2, next);
     }
@@ -1015,8 +1046,8 @@ s32 Save_GetEntryTrainerName(s32 arg0, s32 arg1, u8 *arg2) {
 
 extern u8 D_801281F0[]; u8 *func_800534FC(s32 arg0){u8 *result=NULL;if(arg0>=0&&arg0<0xE)result=D_801281F0+arg0*0x20;return result;}
 
-/* Copies the name of PC box `arg0` (save record type 0x11, at +0x10) into `arg1`; `arg1` is left empty
- * if the box record is not present. */
+/* Decodes the name of Stadium PC box arg0 (save record type 0x11, Game Boy charset at +0x10) into arg1 (save to buffer); arg1 is left empty if the box record is not present.
+ * Inverse of Save_SetBoxName. Called by the Lab PC and Pokemon Lab fragments. */
 s32 Save_GetBoxName(s32 arg0, u8 *arg1) {
     s32 result = 0;
     s32 next;
@@ -1049,8 +1080,8 @@ void Save_SetBoxName(void *arg0, s32 arg1) {
 
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 extern void GbText_EncodeString(u8 *, u8 *);
-/* Sets the trainer ID (`arg4`) and name (`arg3`, when not NULL) of entry `arg1` of save record type
- * 0x10, 0x11 or 0x12 and marks it present and dirty. */
+/* Writes the owner trainer ID (arg4, at +2) and, when arg3 is not NULL, the name arg3 (encoded to the Game Boy charset at +4) into entry arg1 of save record type 0x10, 0x11 or 0x12,
+ * and marks the entry present and dirty (flags 3). Returns 0. */
 s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
     unk_func_800535D4 *p;
     switch (arg0) {
@@ -1067,7 +1098,7 @@ s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4)
         Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
         break;
     case 18:
-        p = (unk_func_800535D4 *)Save_GetRecordType12(0, arg1);
+        p = (unk_func_800535D4 *)Save_GetItemStorageRecord(0, arg1);
         if (arg4 >= 0) p->unk_02 = arg4;
         if (arg3 != 0) GbText_EncodeString(p->unk_04, arg3);
         Save_SetTypedRecordFlags(arg0, (void *)arg1, 3);
@@ -1092,8 +1123,8 @@ s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4)
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-/* Returns the number of entries in entry `arg1` of save record type `arg0`: the count byte at +1 for
- * list records, or a fixed capacity (0x13: 45, 0x17: 30, 0x1C: 50, 0x1D: 100, ...). */
+/* Returns how many entries entry arg1 of save record type arg0 holds: the count byte at +1 for list records (teams, boxes, 0x12, 0x16, 0x18-0x1B),
+ * or a fixed count for fixed-slot records (0x13: 45, 0x17: 30, 0x1C: 50, 0x1D: 100, 0x1E: 70); 0 for 0x14 and 0x15. */
 u8 Save_GetRecordEntryCount(s32 arg0, s32 arg1) {
     u8 var_v1;
 
@@ -1106,19 +1137,19 @@ u8 Save_GetRecordEntryCount(s32 arg0, s32 arg1) {
         var_v1 = M2C_FIELD(func_80050F60(0, arg1), u8 *, 1);
         break;
     case 18:
-        var_v1 = M2C_FIELD(Save_GetRecordType12(0, arg1), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetItemStorageRecord(0, arg1), u8 *, 1);
         break;
     case 19:
         var_v1 = 0x2D;
         break;
     case 22:
-        var_v1 = M2C_FIELD(Save_GetRecordType16(0), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetMailListRecord(0), u8 *, 1);
         break;
     case 23:
         var_v1 = 0x1E;
         break;
     case 24:
-        var_v1 = M2C_FIELD(Save_GetRecordType18(0), u8 *, 1);
+        var_v1 = M2C_FIELD(Save_GetCustomRulesRecord(0), u8 *, 1);
         break;
     case 25:
         var_v1 = M2C_FIELD(Save_GetRecordType19(0), u8 *, 1);
@@ -1153,13 +1184,13 @@ void Save_SetRecordEntryCount(s32 arg0, s32 arg1, s32 arg2) {
                 ((s8 *)func_80050F60(0, arg1))[1] = arg2;
                 break;
             case 18:
-                ((s8 *)Save_GetRecordType12(0, arg1))[1] = arg2;
+                ((s8 *)Save_GetItemStorageRecord(0, arg1))[1] = arg2;
                 break;
             case 22:
-                ((s8 *)Save_GetRecordType16(0))[1] = arg2;
+                ((s8 *)Save_GetMailListRecord(0))[1] = arg2;
                 break;
             case 24:
-                ((s8 *)Save_GetRecordType18(0))[1] = arg2;
+                ((s8 *)Save_GetCustomRulesRecord(0))[1] = arg2;
                 break;
             case 25:
                 ((s8 *)Save_GetRecordType19(0))[1] = arg2;
@@ -1207,13 +1238,13 @@ void Save_IncrementRecordEntryCount(s32 arg0, s32 arg1) {
             M2C_FIELD(func_80050F60(0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 18:
-            M2C_FIELD(Save_GetRecordType12(0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetItemStorageRecord(0, arg1), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 22:
-            M2C_FIELD(Save_GetRecordType16(0), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetMailListRecord(0), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 24:
-            M2C_FIELD(Save_GetRecordType18(0), s8 *, 1) = (s8) (temp_s0 + 1);
+            M2C_FIELD(Save_GetCustomRulesRecord(0), s8 *, 1) = (s8) (temp_s0 + 1);
             break;
         case 25:
             M2C_FIELD(Save_GetRecordType19(0), s8 *, 1) = (s8) (temp_s0 + 1);
@@ -1262,7 +1293,7 @@ void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];GbText_DecodeString(
 
 extern void _bcopy(void *, void *, s32);
 
-// One slot of the 0x20C-byte save record (Save_GetRecordSize(0x12)) that Save_GetRecordType12
+// One slot of the 0x20C-byte save record (Save_GetRecordSize(0x12)) that Save_GetItemStorageRecord
 // returns: the slot array starts at record+0x10 and case 18 copies slot arg2 (stride 2)
 // into arg3. Save_WriteRecordEntry writes a slot back with two separate `sb`, so the slot is a
 // byte pair rather than a u16.
@@ -1293,7 +1324,7 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
         break;
 
       case 18:
-        *(unk_func_80051028_Entry *) arg3 = *(unk_func_80051028_Entry *) (((u8 *) Save_GetRecordType12(0, arg1)) + (arg2 * 2) + 0x10);
+        *(unk_func_80051028_Entry *) arg3 = *(unk_func_80051028_Entry *) (((u8 *) Save_GetItemStorageRecord(0, arg1)) + (arg2 * 2) + 0x10);
         break;
 
       case 19:
@@ -1302,22 +1333,22 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 
       case 22:
 #ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetRecordType16(0)) + (arg2 * 0x2F)) + 2);
+        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetMailListRecord(0)) + (arg2 * 0x2F)) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) Save_GetRecordType16(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(arg3, (((u8 *) Save_GetMailListRecord(0)) + (arg2 * 0x2F)) + 2);
 #endif
         break;
 
       case 23:
 #ifdef CC_CHECK
-        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetRecordType17(0)) + (arg2 * 0x2F)) + 2);
+        ((void (*)()) func_80053A30)(arg3, (((u8 *) Save_GetMailSlotsRecord(0)) + (arg2 * 0x2F)) + 2);
 #else
-        func_80053A30(arg3, (((u8 *) Save_GetRecordType17(0)) + (arg2 * 0x2F)) + 2);
+        func_80053A30(arg3, (((u8 *) Save_GetMailSlotsRecord(0)) + (arg2 * 0x2F)) + 2);
 #endif
         break;
 
       case 24:
-        func_80051890(arg3, (((u8 *) Save_GetRecordType18(0)) + (arg2 * 0x48)) + 4);
+        func_80051890(arg3, (((u8 *) Save_GetCustomRulesRecord(0)) + (arg2 * 0x48)) + 4);
         break;
 
       case 25:
@@ -1392,9 +1423,9 @@ void func_80053ECC(u8 *arg0, u8 *arg1) {
 // Copy arg3 into entry arg2 of the table selected by arg0 for owner arg1, when arg2 is
 // below that table's count, or equal to it and below its capacity. Only tables 0x10-0x13
 // and 0x16-0x1E have a case; 0x14 and 0x15 copy nothing.
-/* Writes list entry `arg2` of save record `arg0`/`arg1` from `arg3` (a Pokemon for teams and boxes, an
- * item pair for 0x12, a byte for 0x13, ...). Writes only existing entries or the next free one within
- * the record's capacity. */
+/* Writes list entry arg2 of save record arg0 (entry arg1 for teams, boxes and item lists) from arg3, converting to the stored layout (Pokemon packed to 0x3C bytes, mail with
+ * GbMail_ExportRecord, rule sets, Game Boy-charset names). Writes only an existing entry or the next free one within Save_GetRecordCapacity;
+ * appending increments the count, overwriting marks the entry dirty. Types 0x14 and 0x15 have no case. Returns 1 when written. */
 s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s32 result = 0;
     s32 capacity = Save_GetRecordCapacity(arg0);
@@ -1410,7 +1441,7 @@ s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
             func_80051864((s32)arg3, (s32)((u8 *)func_80050F60(0, arg1) + arg2 * 0x3C + 0x20));
             break;
         case 0x12:
-            entry = (u8 *)Save_GetRecordType12(0, arg1);
+            entry = (u8 *)Save_GetItemStorageRecord(0, arg1);
             // A two-byte struct copy; the single struct assignment makes one source
             // load per byte (lbu t4 / lbu t3), matching the retail register pair.
             *(struct pair *)&entry[arg2 * 2 + 0x10] = *(struct pair *)arg3;
@@ -1420,13 +1451,13 @@ s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
             entry[arg2 + 2] = arg3[0];
             break;
         case 0x16:
-            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetRecordType16(0) + arg2 * 0x2F + 2));
+            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetMailListRecord(0) + arg2 * 0x2F + 2));
             break;
         case 0x17:
-            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetRecordType17(0) + arg2 * 0x2F + 2));
+            func_80053DDC((s32)arg3, (s32)((u8 *)Save_GetMailSlotsRecord(0) + arg2 * 0x2F + 2));
             break;
         case 0x18:
-            func_800519AC(arg3, (u8 *)Save_GetRecordType18(0) + arg2 * 0x48 + 4);
+            func_800519AC(arg3, (u8 *)Save_GetCustomRulesRecord(0) + arg2 * 0x48 + 4);
             break;
         case 0x19:
             _bcopy(arg3, (u8 *)Save_GetRecordType19(0) + arg2 * 0x480 + 8, 0x480);
@@ -1487,8 +1518,9 @@ void Save_SetGbTowerSettings(Pair80054210 *arg0) {
 
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
-/* Returns byte entry `arg0` of the Pokemon Academy record (save record type 0x13, read through
- * Deck_ReadSaveEntry). Used when the Academy grants a completion reward. */
+/* Returns entry byte arg0 (0-44) of save record type 0x13 (the Academy record, +2 + arg0), read through Deck_ReadSaveEntry; 0 if unread.
+ * Bit n of the byte marks that entry cleared in Academy course n (0-2): func_8AC00334 tests it, func_8AC002D8 sets it (from the Pokemon Quiz), and
+ * Fragment43_TryGrantCompletionReward (//@src/fragments/academy_shared_library/fragment43_1E5A10.c) sets section flag 6 + n once entries 0-19 (course 0) or 0-10 (courses 1, 2) all have it. */
 u8 Save_GetAcademyEntry(s32 arg0) {
     u8 sp1F;
 
@@ -1757,7 +1789,7 @@ void Save_WriteSuspendData(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 *var_s2;
     s32 var_s1;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x15, -1)].unk0 & 1) != 0) {
-        temp_v0 = (unk_func_800511A4 *)Save_GetRecordType15(0);
+        temp_v0 = (unk_func_800511A4 *)Save_GetSuspendRecord(0);
         temp_v0->unk_00 |= 2;
         temp_v0->unk_02 = *(Header54B7C *)arg0;
         temp_v0->unk_22 = arg2;
@@ -1778,7 +1810,7 @@ s32 Save_LoadSuspendRecord(u8 *arg0, u8 *arg1) {
     s32 var_s1;
     s16 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x15, -1)].unk0 & 1) != 0) {
-        temp_v0 = (unk_func_800511A4 *)Save_GetRecordType15(0);
+        temp_v0 = (unk_func_800511A4 *)Save_GetSuspendRecord(0);
         *(Header54B7C *)arg0 = temp_v0->unk_02;
         result = (s16)temp_v0->unk_22;
         if (arg1 != NULL) {
@@ -1902,8 +1934,7 @@ s32 Save_AllocateBank(s32 arg0) {
     return result;
 }
 
-/* Returns 1 if the record of `arg1` bytes at `arg0` ends with the footer 'P3' 'v0' and the checksum
- * from Save_Checksum. */
+/* Returns 1 if the arg1-byte record at arg0 ends with the footer written by Save_WriteFooter: 'P3', 'v0' and the Save_Checksum sum of the bytes before it. Used by Save_LoadWithRepair to pick a valid copy. */
 s32 Save_IsRecordFooterValid(u8 *arg0, s32 arg1) {
     struct Footer {
         u16 magic;
@@ -1951,8 +1982,8 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
             break;
         case 18:
             size = 524;
-            primary = Save_GetRecordType12(0, arg1);
-            backup = Save_GetRecordType12(1, arg1);
+            primary = Save_GetItemStorageRecord(0, arg1);
+            backup = Save_GetItemStorageRecord(1, arg1);
             break;
         case 19:
             size = 84;
@@ -1961,13 +1992,13 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
             break;
         case 22:
             size = 2358;
-            primary = Save_GetRecordType16(0);
-            backup = Save_GetRecordType16(1);
+            primary = Save_GetMailListRecord(0);
+            backup = Save_GetMailListRecord(1);
             break;
         case 23:
             size = 1418;
-            primary = Save_GetRecordType17(0);
-            backup = Save_GetRecordType17(1);
+            primary = Save_GetMailSlotsRecord(0);
+            backup = Save_GetMailSlotsRecord(1);
             break;
         case 20:
             size = 96;
@@ -1976,13 +2007,13 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
             break;
         case 21:
             size = 416;
-            primary = Save_GetRecordType15(0);
-            backup = Save_GetRecordType15(1);
+            primary = Save_GetSuspendRecord(0);
+            backup = Save_GetSuspendRecord(1);
             break;
         case 24:
             size = 592;
-            primary = Save_GetRecordType18(0);
-            backup = Save_GetRecordType18(1);
+            primary = Save_GetCustomRulesRecord(0);
+            backup = Save_GetCustomRulesRecord(1);
             break;
         case 25:
             size = 6928;
@@ -2180,7 +2211,7 @@ s32 Save_EnsureBankLoaded(s32 arg0) {
 
 extern s32 Save_EnsureBankLoaded(s32);
 
-/* Loads and validates the four save banks (Save_EnsureBankLoaded 0-3). */
+/* Loads and validates all four save banks (Save_EnsureBankLoaded 0-3). Called by the Options and debug backup editor fragments. */
 void Save_LoadAllBanks(void) {
     s32 var_s0;
 
@@ -2238,8 +2269,8 @@ extern s32 Save_ReadTeam(void *, s32);
 extern s32 Save_WriteTeam(void *, s32);
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
 extern void Save_CommitTypedRecord(s32,s32);
-/* Closes gaps in the current team group: shifts each registered team after an empty slot down by one
- * and clears the last slot. Same role as Stadium's Deck_CompactRegisteredTeams. */
+/* Closes gaps in the selected registered-team group (Save_SelectTeamGroup): for each empty slot below the last present team it moves every later team down one slot
+ * (Save_ReadTeam, Save_WriteTeam, Save_CommitTypedRecord) and resets and commits slot 9. Called by the Team Entry and debug registered Pokemon editor fragments. */
 void Deck_CompactRegisteredTeams(void) {
 s32 i; s32 j; s32 scan; u8 buf[0x180];
 for (scan = 9; scan >= 0; scan--) { if (Deck_IsSaveEntryPresent((void *)0x10, (void *)scan)) break; }
@@ -2324,8 +2355,8 @@ void func_80055E54(s32 arg0, u8 arg1)
 }
 
 extern void * Save_GetProgressRecord(s32 arg0);
-/* Copies round `arg1`'s 0x18-byte cup and Gym Leader Castle progress block (record type 0x14 + 0x1C +
- * round * 0x18) to `arg0`. */
+/* Copies round arg1's (0 or 1) 0x18-byte cup and Gym Leader Castle progress block (save record type 0x14 + 0x1C + round * 0x18) into arg0: Johto, Elite Four and Kanto room-clear words,
+ * cup and division bits and the Rival-beaten byte at +0x0A (layout checked in the US game with pj64-pokestadium-debug's Stadium 2 save editor). */
 void Save_GetRoundProgress(void *arg0, s32 arg1) {
     unk_func_80055EF0 *temp_v0;
     if (arg1 >= 0 && arg1 < 2) {
@@ -2337,7 +2368,7 @@ void Save_GetRoundProgress(void *arg0, s32 arg1) {
 extern s32 _bcmp(const void *, const void *, s32);
 extern void * Save_GetProgressRecord(s32 arg0);
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
-/* Stores `arg0` as round `arg1`'s progress block and marks record type 0x14 dirty if it changed. */
+/* Stores arg0 as round arg1's (0 or 1) progress block in save record type 0x14 and marks the record dirty if it changed. Inverse of Save_GetRoundProgress. */
 void Save_SetRoundProgress(void *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= 2) {
         return;
@@ -2431,8 +2462,8 @@ s32 Save_GetGbTowerUnlockTier(void) {
 
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 extern void Save_GetRoundProgress(void *arg0, s32 arg1);
-/* Returns 1 if the saved progress of round `arg0` (0 = round 1) records the Rival as beaten (byte 0x0A
- * of the round's block); beating the round 1 Rival opens round 2. */
+/* Returns 1 if round arg0's (0 = round 1) progress block has the Rival-beaten byte (+0x0A) set; 0 otherwise or when the progress record's bank is not loaded.
+ * Beating the round 1 Rival opens round 2 (checked in the US game with pj64-pokestadium-debug's save editor). */
 s32 Save_IsRivalBeaten(s32 arg0)
 {
     s32 padding;
@@ -2452,6 +2483,5 @@ s32 Save_IsRivalBeaten(s32 arg0)
 }
 
 extern s32 Save_IsRivalBeaten(s32);
-/* Returns 2 if the round 2 Rival is beaten, 1 if only the round 1 Rival is, else 0. Called by the title
- * screen. */
+/* Returns 2 if the round 2 Rival is beaten, 1 if only the round 1 Rival is, else 0. Called by the title screen (//@src/fragments/title_screen/fragment16_code.c). */
 s32 Save_GetRivalRoundsBeaten(void) { s32 var_v1 = 0; if (Save_IsRivalBeaten(0) != 0) { var_v1 = 1; } if (Save_IsRivalBeaten(1) != 0) { var_v1 = 2; } return var_v1; }

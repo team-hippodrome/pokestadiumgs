@@ -132,7 +132,7 @@ void func_88B04724(void) {
     // D_88B05F80[0] counts the leading used 20-byte entries at D_88B05F82.
     handle = Deck_Open(28, 0, 0, 0);
     Deck_ReadEntries(D_88B05F82, 50, handle);
-    Deck_CloseAndDiscard(handle);
+    Deck_CloseAndInvalidate(handle);
     cursor = D_88B05F82;
     index = 0; // FAKE: clearing index before the count reorders the stores; diff score 60 without it.
     D_88B05F80[0] = 0;
@@ -146,7 +146,7 @@ void func_88B04724(void) {
     // D_88B05F80[0x3EA] counts the leading used 16-byte entries at D_88B0636C.
     handle = Deck_Open(29, 0, 0, 0);
     Deck_ReadEntries(D_88B0636C, 100, handle);
-    Deck_CloseAndDiscard(handle);
+    Deck_CloseAndInvalidate(handle);
     // FAKE: one source line for both statements keeps retail's schedule; diff score 60 on two lines.
     D_88B05F80[0x3EA] = 0; cursor = D_88B0636C;
     for (index = 0; index < 100; index++, cursor += 16) {
@@ -386,7 +386,7 @@ void func_88B04FB0(u16 arg0) {
     func_88B04F70((s8 *)entry, arg0);
     handle = Deck_Open(0x1D, 0, 0, 1);
     Deck_WriteEntries(D_88B0636C, D_88B05F80[0x3EA], handle);
-    Deck_CloseAndDiscard(handle);
+    Deck_CloseAndInvalidate(handle);
 }
 
 // Old-style definition: func_88B052B0 passes its u16 argument through without converting
@@ -448,7 +448,7 @@ void func_88B052B0(u16 arg0) {
     func_88B05250((s8 *)ptr, arg0);
     handle = Deck_Open(0x1C, 0, 0, 1);
     Deck_WriteEntries(D_88B05F82, D_88B05F80[0], handle);
-    Deck_CloseAndDiscard(handle);
+    Deck_CloseAndInvalidate(handle);
 }
 
 void func_88B05494(u16 arg0) {

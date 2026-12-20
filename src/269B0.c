@@ -12,8 +12,9 @@ extern u8 D_800D1910;
 
 
 /* Fills the instrument D_800D1910 that func_80025E7C installs as instrument 0 of sound font 7 (command 0xE2000700):
- * normal-pitch sample D_800D1930 (codec 4, 0x200 bytes, loop D_800D1940 to 0x10000) at tuning 0.5, envelope D_800D1980
- * (32000 after 1 tick, then hold). Audio_InitializeBufferMemory sets it up with the 32000 Hz Game Boy synth buffers. */
+ * sample D_800D1930 (codec 4, 0x200 bytes, loop D_800D1940 to 0x10000) at tuning 0.5 with envelope D_800D1980 (32000
+ * after 1 tick, then hold). Sound font 7 is used only by sequence 3, which Audio_InitializeBufferMemory starts on sequence
+ * player 3 to play the emulated Game Boy sound (GbAudio_RenderBuffer, 32000 Hz). Seen in the Pokemon Lab (hits.tsv). */
 void Audio_BuildGbStreamInstrument(void)
 {
     /* The four bitfield stores fold into one read-modify-write chain over

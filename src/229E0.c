@@ -3,8 +3,9 @@
 #include "26CC0.h"
 
 
-/* Returns the volume (0.0-1.0) of BGM track arg0: byte D_80090137[arg0] / 127, where a byte >= 0x80
- * redirects to D_800917F8[byte & 0x7F]. Audio_PlayMusic and Audio_PlayMusicImmediate scale player 0 (sequence arg0 + 0x27) by it. */
+/* Returns the volume (0.0-1.0) of music id arg0: byte D_80090137[arg0] / 127, where a byte >= 0x80 redirects to
+ * D_800917F8[byte & 0x7F]. Audio_PlayMusic and Audio_PlayMusicImmediate start music id arg0 as sequence arg0 + 0x27 on
+ * sequence player 0 (command 0x82000000) and set that player's volume (command 0x41000000) from this value. */
 f32 Audio_GetBgmVolume(s32 arg0) {
     u8 value = D_80090137[arg0];
     if (value >= 0x80) {
@@ -214,8 +215,9 @@ void Audio_FadeOutMusic(s32 arg0) {
     D_800901A4 = 0;
 }
 
-/* Starts sequence 1 on sequence player 0, the BGM player (command 0x82000100, no fade-in).
- * Both arguments are ignored. */
+/* Starts sequence 1 on sequence player 0, the music player, with no fade-in (command 0x82000100). Both arguments are
+ * ignored. Operation fully determined by the body. Sequence 1 is the only sequence using sound font 2 (sequence font table
+ * at 0x80086CC0); Audio_ResetCategoryState starts it on sequence player 2 for battles (0x82020100). No static caller. */
 void Audio_PlaySeq1OnBgmPlayer(s32 arg0, s32 arg1) {
     AudioThread_QueueCmdS32(0x82000100, 0);
   }

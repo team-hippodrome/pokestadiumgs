@@ -94,8 +94,9 @@ void GbAudio_ResetState(void) {
     osSetIntMask(saved_mask);
 }
 
-/* Runs GbAudio_ResetState but keeps the u16 D_800D2B5C, the music id to fade in to. Port of pokecrystal's
- * MusicFadeRestart, which saves wMusicFadeID around _InitSound. */
+/* Runs GbAudio_ResetState (pokecrystal's _InitSound) but keeps the u16 D_800D2B5C, the music id to fade in to
+ * (pokecrystal wMusicFadeID). Port of pokecrystal's MusicFadeRestart (audio/engine.asm). The variable layout follows
+ * pokecrystal's audio wram: GbAudio_ResetState sets D_800D2B49 (wVolume) to 0x77 like _InitSound. No static caller. */
 void GbAudio_MusicFadeRestart(void) {
     u16 sp1E;
 

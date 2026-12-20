@@ -8,8 +8,8 @@ extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
 
-/* Returns bit arg1 of the byte array at arg0, MSB-first within each byte (nonzero when set). func_80071D14 is the
- * writing counterpart; the rules' species bitmap at +0x14 is read with it. */
+/* Returns bit arg1 of the byte array at arg0, MSB-first within each byte (nonzero when set). Operation fully
+ * determined by the body. func_80071D14 writes the same bits; the rules' allowed-species bitmap at +0x14 is read with it. */
 s32 BitArray_Test(s32 arg0, s32 arg1) {
     return *((u8 *)arg0 + (arg1 / 8)) & (1 << (7 - (arg1 % 8)));
 }

@@ -5,8 +5,9 @@
 extern void _bzero(s32, s32);
 
 
-/* Allocates (from pool arg0 when arg1 is NULL) and zeroes a 0xAA8-byte model load table: 227 12-byte entries
- * filled by func_80071984 plus the total bytes loaded at 0xAA4. Returns the table. */
+/* Allocates (from pool arg0 when arg1 is NULL) and zeroes a 0xAA8-byte model library load table: 227 12-byte entries
+ * that func_80071984 fills per model library file it loads, plus the total bytes loaded at 0xAA4. Returns the table.
+ * Operation fully determined by the body. */
 s32 ModelLibrary_InitLoadTable(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
         arg1 = MainPool_AllocAligned(arg0, 0xAA8, 4);

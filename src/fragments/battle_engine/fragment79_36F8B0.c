@@ -222,8 +222,8 @@ void func_841003AC(s32 arg0) {
         handle1 = func_8411E188(0);
         handle2 = func_8411E188(1);
         Audio_SetChannelGroupCounts(0xFF, 0xFF, 0xFF, 0);
-        Model_SetMaterialColor(handle1, 0xFF, 0xFF, 0xFF, 0);
-        Model_SetMaterialColor(handle2, 0xFF, 0xFF, 0xFF, 0);
+        Model_SetFogBlendColor(handle1, 0xFF, 0xFF, 0xFF, 0);
+        Model_SetFogBlendColor(handle2, 0xFF, 0xFF, 0xFF, 0);
         SceneObject_SetMaterialAlpha((u8 *)handle1, 0xFF);
         SceneObject_SetMaterialAlpha((u8 *)handle2, 0xFF);
     }
@@ -441,7 +441,7 @@ void func_84100C68(u8 *arg0) {
             } else if (table->pad_00[0] == 1) {
                 prim = func_84100874(primBuf, anim, index);
             }
-            Model_SetMaterialColor(D_84190194, prim[0], prim[1], prim[2], prim[3]);
+            Model_SetFogBlendColor(D_84190194, prim[0], prim[1], prim[2], prim[3]);
         }
         envTrack = (u8 *)anim[2];
         if (envTrack != NULL) {

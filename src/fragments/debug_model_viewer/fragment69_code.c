@@ -1323,13 +1323,13 @@ s32 func_8F102D98(void) {
 
 
 extern s32 func_8F100220(s32);
-extern void SpeciesModel_CopyTableFromRom(void);
+extern void SpeciesModel_WriteTableToRom(void);
 s32 func_8F102F58(void) {
     s32 var_v1;
 
     var_v1 = func_8F100220(1);
     if (var_v1 == 1) {
-        SpeciesModel_CopyTableFromRom();
+        SpeciesModel_WriteTableToRom();
     }
     return var_v1;
 }

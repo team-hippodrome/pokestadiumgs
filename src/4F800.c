@@ -18,8 +18,8 @@ extern Gfx D_80097218[];
 extern void _bzero(void *, s32);
 
 
-/* Pushes draw origin (`arg0`, `arg1`) on the UI origin stack D_80128128 (index D_80128120, up to
- * 32 entries; the top is duplicated before it is overwritten). func_8004EC5C pops it. */
+/* Pushes draw origin (`arg0`, `arg1`) on the UI origin stack D_80128128 (index D_80128120, up to 32 entries; the previous top is copied up
+ * before the new top is written). func_8004EC5C pops it. Used by the UI node drawing in this file around child draws. */
 void UiNode_PushDrawOrigin(s32 arg0, s32 arg1) {
     s32 index;
     Pair4EC00G *entry;
@@ -99,7 +99,7 @@ void Color_CopyRGB(u8 *arg0, const u8 *arg1) {
     arg0[2] = arg1[2];
 }
 
-/* Packs the RGB bytes at `arg1` into an opaque RGBA5551 value at `arg0` (alpha bit set).
+/* Packs the RGB bytes at `arg1` into an opaque RGBA5551 value at `arg0` (5 bits per channel, alpha bit set).
  * UiPanelNode_Draw uses it for the panel fill color. */
 void Color_PackRGBA5551(u16 *arg0, u8 *arg1)
 {
@@ -687,8 +687,8 @@ s32 UiAnimationCursor_Step(u8 *cursor) {
     return result;
 }
 
-/* Returns 1 when image node `arg0`'s animation cursor is on the last entry of its animation and on
- * that entry's final frame. Area select (Maiko's face) and the Transfer Pak error screen check it. */
+/* Returns 1 when image node `arg0`'s animation cursor is on the last entry of its animation and on that entry's final frame, otherwise 0.
+ * Area select (Maiko's face, AreaSelect_MaikoFaceAnimNodeCb) and the Transfer Pak error screen check it. */
 s32 UiImageNode_IsAnimationOnLastFrame(u8 *arg0) {
     s32 result = 0;
     unk_func_80050528 *value;

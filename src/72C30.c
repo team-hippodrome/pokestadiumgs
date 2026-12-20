@@ -16,9 +16,11 @@ void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
 }
 
 
-/* Resets the round record arg0 (D_801291E0 + 0x2188): mode 7, counters cleared, and for each of the four
- * players the score cleared and bit 7 of its flags cleared. Called by Minigame_InitSessionState and after each minigame by func_800723FC. */
-void Minigame_ResetRoundInfo(unk_func_800720A8 *arg0) {
+/* Resets the minigame record arg0 (D_801291E0 + 0x2188): byte 0 = 7, counters +0x05/+0x06/+0x68/+0x6E cleared, +0x07 = 1,
+ * and for each of the four players the halfword at +0x00 cleared, bit 7 of its flags cleared and the two bytes after them
+ * cleared. Called by Minigame_InitSessionState and by func_800723FC after a minigame.
+ * pj64: hit once on entering Mini-Games with a0 = 0x8012B368 (ra Minigame_InitSessionState+0x38); during an all-COM minigame the record held only 7 and 1, so what a "round" is was not observed and the name says only reset. */
+void Minigame_ResetRecord(unk_func_800720A8 *arg0) {
     s32 var_v0;
 
     arg0->unk_00 = 7;
@@ -46,8 +48,9 @@ void Minigame_ResetPlayerSubstate(s32 *arg0) {
     arg0[3] = 1;
 }
 
-/* Initializes the minigame session state arg0 (D_801291E0): +0x2183 = 5, +0x2180 = 0, +0x2181 = 1, controller
- * mask +0x2182 = player 1, +0x2184 = 0, then resets the round record and the player substate. Called by Game_State10_MiniGames. */
+/* Initializes the minigame session state arg0 (D_801291E0): +0x2183 = 5, +0x2180 = 0, +0x2181 = 1, controller mask
+ * +0x2182 = player 1, +0x2184 = 0, then resets the record at +0x2188 (Minigame_ResetRecord) and the player substate at
+ * +0x21F8. Game_State10_MiniGames calls it once on entry (jal at 0x800728BC). */
 void Minigame_InitSessionState(u8 *arg0) {
     unk_D_801291E0 *s = (unk_D_801291E0 *)arg0;
 
@@ -58,7 +61,7 @@ void Minigame_InitSessionState(u8 *arg0) {
     // diff score 130 without it.
     *(s8 *)&s->unk_2182 = 1;
     s->unk_2184 = 0;
-    Minigame_ResetRoundInfo(&s->unk_2188);
+    Minigame_ResetRecord(&s->unk_2188);
     Minigame_ResetPlayerSubstate(s->unk_21F8);
 }
 
@@ -246,7 +249,7 @@ void func_800723FC(s32 arg0, s32 *arg1)
   // before the bnel and the tail shifts.  diff score 27 without it.
   if ((*p364) == ((((unk_D_801291E0 *)(&D_801291E0))->unk_2188.unk_08[1].unk_16.unk_02) * 0))
   {
-    Minigame_ResetRoundInfo(&D_8012B368);
+    Minigame_ResetRecord(&D_8012B368);
   }
   *arg1 = -1;
 }
@@ -256,9 +259,9 @@ void func_800723FC(s32 arg0, s32 *arg1)
 extern unk_D_8012B3E8 D_8012B3E8;
 
 
-/* Fills D_8012B3E8 before the Pokemon Quiz (fragment 45) runs: mode 4 with level byte from +0x21F8[3] when
- * session mode +0x2184 is 4, else mode 6 with +0x21F8[2]; values 0/1/2-3 become 1/2/3. Copies the controller mask
- * except in modes 3 and 5. */
+/* Fills D_8012B3E8 before the Pokemon Quiz (fragment 45) runs: mode 4 with the level byte from +0x21F8[3] when the
+ * session mode +0x2184 is 4, else mode 6 with +0x21F8[2]; level values 0/1/2-3 become 1/2/3. Copies the controller mask
+ * except in session modes 3 and 5. Game_State10_MiniGames calls it just before it loads and runs fragment 45. */
 void Minigame_SetupQuizConfig(u8 *arg0) {
     s32 var_v0;
     u32 temp_v0;

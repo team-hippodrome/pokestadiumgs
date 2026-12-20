@@ -67,7 +67,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                     count++;
                     rec += 0x60;
                 } while (1);
-                Deck_CloseAndDiscard(handle);
+                Deck_CloseAndInvalidate(handle);
             }
         }
     }
@@ -181,7 +181,7 @@ void func_88A0057C(void) {
                         }
                         subtable++;
                     }
-                    Deck_CloseAndDiscard(handle);
+                    Deck_CloseAndInvalidate(handle);
                 }
                 *(s32 *)((u8 *)table[0] + 0xC) = 0;
             }

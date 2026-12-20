@@ -106,7 +106,7 @@ extern s32 func_8004BC6C(s32, s32);
 extern void SpeciesModel_SetPosition(s32, void *);
 extern void func_8004BD28(s32, f32);
 extern void func_8004BD78(s32, s16);
-extern void SpeciesModel_CopyTableFromRom();
+extern void SpeciesModel_WriteTableToRom();
 extern void func_8004BE84(s32, s32, f32);
 extern void func_8004BEEC(s32, s32, s16);
 extern void IconPose_SetPosition(s32, s32, void *);
@@ -361,8 +361,8 @@ void func_8F4001CC(void)
       }
       /* Retail keeps the tested value in a0 across the beqz and reuses it as the
          outgoing argument here, so the call carries D_8F4020E4 even though
-         SpeciesModel_CopyTableFromRom (src/4C2E0.c) ignores arguments. */
-      SpeciesModel_CopyTableFromRom(D_8F4020E4);
+         SpeciesModel_WriteTableToRom (src/4C2E0.c) ignores arguments. */
+      SpeciesModel_WriteTableToRom(D_8F4020E4);
     }
       break;
 

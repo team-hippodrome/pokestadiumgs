@@ -3,16 +3,17 @@
 #include "728D0.h"
 
 
-/* Returns bit 30 of rules arg0's flag word (+0x40), set when the same species may appear twice, or 0 for NULL.
- * func_800714E8 and TeamRules_ValidateSelection skip the duplicate-species check when it is set. */
+/* Returns bit 30 of rules arg0's flag word (+0x40), or 0 for NULL. When it is 0 the team checks (event battle team
+ * validation, team entry) reject a team that holds the same species twice. */
 s32 Rules_AllowsDuplicateSpecies(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 1) >> 31) : 0; }
 
-/* Returns bit 29 of rules arg0's flag word (+0x40), set when two Pokemon may hold the same item, or 0 for NULL.
- * func_800714E8 and TeamRules_ValidateSelection skip the duplicate-item check when it is set. */
+/* Returns bit 29 of rules arg0's flag word (+0x40), or 0 for NULL. When it is 0 the team checks (event battle team
+ * validation, team entry) reject two Pokemon holding the same item. */
 s32 Rules_AllowsDuplicateItems(u8 *arg0) { return arg0 ? ((((unk_func_80071210 *)arg0)->unk_40 << 2) >> 31) : 0; }
 
-/* Returns 1 when rules arg0's id (+0x34) is 1-4. In D_8009F828 those four rule sets share cup image 11 and
- * have no level limits (the Challenge Cup's four classes); Fragment7_HandleTeamPartActions takes the rental part for them. */
+/* Returns 1 when rules arg0's id (+0x34) is 1-4: the four rule sets of the Stadium cup with four classes and no level
+ * limits (BattleSetup_GetRulesForRoom gives them to cup 2's rooms 1-4), the Challenge Cup with its rental Pokemon. The
+ * mobile stadium team swap copies the rental part for them. */
 s32 Rules_IsChallengeCup(u8 *arg0) {
     s16 value = ((unk_func_80071210 *)arg0)->unk_34;
 
@@ -130,8 +131,8 @@ s32 func_800714E8(void *rules, R *roster) {
     return 1;
 }
 
-/* Returns 1 when arg1 is within rules arg0's level-sum limit (+0x38), when the limit is 0 or arg0 is NULL.
- * TeamRules_ValidateSelection passes the sum of the three lowest levels. */
+/* Returns 1 when arg1 is within rules arg0's level-sum limit (+0x38; 155 for the Poke Cup classes), when the limit is
+ * 0 or when arg0 is NULL. The event battle team check passes the sum of the three lowest levels of the team. */
 s32 Rules_IsLevelSumWithinLimit(void *arg0, s32 arg1) {
     u16 temp_v1;
 

@@ -13,8 +13,8 @@
 #include "36300.h"
 
 
-/* Geo layout callback for the model preview scene: on call 0 stores node `arg1` in D_80126F40,
- * which ModelPreview_BuildScene takes as the preview model. Stadium 1 twin: PokeIcon_CapturePreviewGeoNode. */
+/* Geo layout callback in the model preview layout D_80094C64: on call 0 (`arg0` == 0) stores node `arg1` in D_80126F40, which ModelPreview_BuildScene
+ * takes as the preview's model node right after process_geo_layout. Returns 0. Stadium 1 twin: PokeIcon_CapturePreviewGeoNode. */
 s32 ModelPreview_CaptureGeoNode(s32 arg0, s32 arg1) {
     if (!arg0) {
         D_80126F40 = arg1;
@@ -31,9 +31,9 @@ void ModelPreview_ClearSelection(u8 *arg0) {
 }
 
 extern s32 func_80064728();
-/* Stores selection `arg2` in record `arg0` and marks it pending (flag 2). With `arg1` set, `arg2`
- * is a Pokemon record: species from func_80064728, nickname color from Model_ComputeNicknameColorVariant, flag 1 set.
- * Otherwise `arg2` is a species with no color adjustment. Outputs species and adjustment via `arg3`/`arg4`. */
+/* Stores selection `arg2` in record `arg0` and marks it pending (flag 2). With `arg1` set, `arg2` is a Pokemon record: the species comes from
+ * func_80064728, flag 1 is set and Model_ComputeNicknameColorVariant writes its nickname hue to `arg4`. Otherwise `arg2` is a species id and `arg4` is 0.
+ * The species is written to `arg3`. Called by ModelPreview_SetSelection. */
 void ModelPreview_StoreSelection(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *arg4) {
     PreviewSelectionRecord *rec = (PreviewSelectionRecord *)arg0;
 
@@ -50,8 +50,7 @@ void ModelPreview_StoreSelection(u8 *arg0, s32 arg1, s32 arg2, s32 *arg3, s32 *a
     rec->value = arg2;
 }
 
-/* Clears the pending flag (2) of selection record `arg0` after ModelPreview_RefreshSelection
- * has applied it. */
+/* Clears the pending flag (2) of selection record `arg0` once ModelPreview_RefreshSelection has applied the selection to the preview model. */
 void ModelPreview_ClearSelectionPending(u16 *arg0) {
     *arg0 &= (u16)~2;
 }
@@ -96,12 +95,12 @@ ModelPreviewState *ModelPreview_Create(void *resource, s32 width, s32 height) {
     return state;
 }
 
-/* Sets preview `arg0`'s clearColor (fill color used by ModelPreview_ClearImage when no background
- * callback is set). Returns 0 if `arg0` is NULL. */
+/* Sets preview `arg0`'s clearColor, the RGBA16 fill that ModelPreview_ClearImage writes with GfxImage_FillCurrent when no background callback is set.
+ * Returns 0 if `arg0` is NULL, otherwise 1. */
 s32 ModelPreview_SetClearColor(u8 *arg0, u16 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->clearColor = arg1; result = 1; } return result; }
 
-/* Sets preview `arg0`'s background callback, which ModelPreview_ClearImage calls instead of
- * filling with clearColor. Returns 0 if `arg0` is NULL. */
+/* Sets preview `arg0`'s background callback, which ModelPreview_ClearImage calls (then clearing only the depth buffer) instead of filling the image
+ * with clearColor. Returns 0 if `arg0` is NULL, otherwise 1. */
 s32 ModelPreview_SetBackgroundCallback(u8 *arg0, s32 arg1) { s32 result = 0; if (arg0 != NULL) { ((ModelPreviewState *)arg0)->callback = (void *)arg1; result = 1; } return result; }
 
 extern s32 func_80064728(u8 *);
@@ -181,8 +180,8 @@ s32 ModelPreview_SetSpecies(void *state, s32 species) {
     return ModelPreview_SetSelection(state, 0, species, 1);
 }
 
-/* Selects species `arg1` for preview `arg0` without requesting a model load
- * (ModelPreview_SetSelection with load 0). */
+/* Selects species `arg1` for preview `arg0` without requesting a model load (ModelPreview_SetSelection with from_record 0 and load 0);
+ * the Pokedex uses it when the species' model is already loaded in the preview's resource. */
 void ModelPreview_SelectSpeciesNoLoad(void* arg0, void* arg1) {
     ModelPreview_SetSelection(arg0, 0, arg1, 0);
 }
@@ -200,8 +199,9 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
 }
 
 extern s32 SceneLoader_PollModelLoad();
-/* Polls the preview's frame load; once loaded refreshes the selection and returns the first
- * word of the loaded model, otherwise 0. The Pokedex and debug icon screens poll it each frame. */
+/* Polls the preview's pending 3D model load (PokeIcon_PollFrameLoad on its load context). Once the load has finished it applies the selection with
+ * ModelPreview_RefreshSelection and returns the first word of the loaded model; otherwise returns 0.
+ * The Pokedex and the debug model/icon screens poll it each frame. */
 s32 ModelPreview_PollModelLoad(u8 *arg0) {
     s32 result = 0;
     if (SceneLoader_PollModelLoad(((ModelPreviewState *)arg0)->resource, arg0) != 0) {

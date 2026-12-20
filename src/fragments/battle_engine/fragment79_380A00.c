@@ -1339,7 +1339,7 @@ void func_84114A04(u8 *a) {
 }
 
 extern void Announcer_HandleMoveEvent(s32, u8, s16, s32);
-extern void Model_SetMaterialTextureMode();
+extern void Model_SetEnvMapMode();
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
 extern void func_84108E00(u8 *, s32);
@@ -1375,7 +1375,7 @@ void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
         func_8410B578(0.0f);
         if (arg0[1560] == 89 || arg0[1560] == 90) func_8410B578(45.0f);
         if (arg0[1560] == 222 || arg0[1560] == 175 || arg0[1560] == 218 || arg0[1560] == 216) func_8410B578(55.0f);
-        if (arg0[1560] == 106) Model_SetMaterialTextureMode(arg0, 1);
+        if (arg0[1560] == 106) Model_SetEnvMapMode(arg0, 1);
         if (func_8411DC80(arg0[1560], D_841839E0, 10) != 0) arg0[2] |= 2;
         if (arg0[1560] == 110) {
             if (func_8411DC80(*(u16 *)(arg0 + 26), D_841839EC, 6) == 0) func_84114600(arg0);
@@ -1390,8 +1390,8 @@ void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
             if ((D_84193DD0[9] & 128) != 0) func_84114600(arg0);
         } else func_84114600(arg0);
     }
-    if (*(s8 *)((u8 *)arg0 + 0x619) + 15 == *(s16 *)((u8 *)arg0 + 0x7e8) && arg0[1560] == 243) Model_SetMaterialTextureMode(arg0, 2);
-    if (*(s8 *)((u8 *)arg0 + 0x619) + 1 == *(s16 *)((u8 *)arg0 + 0x7e8) && (arg0[1560] == 232 || arg0[1560] == 231 || arg0[1560] == 211)) Model_SetMaterialTextureMode(arg0, 2);
+    if (*(s8 *)((u8 *)arg0 + 0x619) + 15 == *(s16 *)((u8 *)arg0 + 0x7e8) && arg0[1560] == 243) Model_SetEnvMapMode(arg0, 2);
+    if (*(s8 *)((u8 *)arg0 + 0x619) + 1 == *(s16 *)((u8 *)arg0 + 0x7e8) && (arg0[1560] == 232 || arg0[1560] == 231 || arg0[1560] == 211)) Model_SetEnvMapMode(arg0, 2);
     if (func_8411DC80(arg0[1560], D_84183A18, 14) == 0) {
         if ((s32)arg0[1562] - 30 >= *(s8 *)((u8 *)arg0 + 0x619)) {
             if (*(s8 *)((u8 *)arg0 + 0x619) == *(s16 *)((u8 *)arg0 + 0x7e8)) func_84112564((s32)arg0);
@@ -1887,7 +1887,7 @@ void BattleAnim_Dispatch_058(u8 *arg0) {
 }
 
 extern void func_841088CC();
-extern void Model_SetMaterialTextureMode();
+extern void Model_SetEnvMapMode();
 extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_8410B578(f32 arg0);
 extern void func_84112158(s32 arg0, s32 arg1);
@@ -1908,7 +1908,7 @@ void func_84116248(s32 arg0) {
             func_8410B578(45.0f);
         }
         if (D_84193DD0[8] == 0x6A) {
-            Model_SetMaterialTextureMode(a, 1);
+            Model_SetEnvMapMode(a, 1);
         }
         Audio_PlayMoveSound(a[0x618], *(s16 *)(a + 0x658), 4);
     }

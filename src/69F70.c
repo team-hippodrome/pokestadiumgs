@@ -107,8 +107,9 @@ void Game_State14_Run(void) {
     Game_SetState(2);
 }
 
-/* Returns state arg0 unchanged unless the PI is idle and the low halfword of ROM word 0x504 (boot code) is not
- * 0xA460, in which case it returns -32. The Rival driver passes its after-battle state through it. */
+/* Returns state arg0 unchanged unless the PI is idle and the low halfword of cartridge ROM word 0x504 (inside the IPL3
+ * boot code; 0xA460 in the retail ROM, from 0x3C01A460) differs, in which case it returns -32. Game_State15_Run passes its
+ * after-battle state through it; -32 matches none of its cases, so a ROM with altered boot code hangs there. */
 s32 Game_CheckBootCodeForState(s32 arg0) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 

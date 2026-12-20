@@ -175,9 +175,9 @@ s32 GbAudio_RenderBuffer(s16 *arg0, s32 arg1) {
 }
 /* mkdraft:GbAudio_RenderBuffer end */
 
-/* Applies the queued Game Boy register writes from sGbRegQueue head D_800D2AE0 while an entry's limit is >= arg0:
- * stores the value through the entry's register pointer and sets the register's dirty byte. Called once per output sample
- * by GbAudio_RenderBuffer. Same as Stadium 1's GbAudio_ApplyQueuedWrites. */
+/* Applies the queued Game Boy sound register writes from the ring sGbRegQueue (head D_800D2AE0, 100 entries) while an
+ * entry's limit is >= arg0: stores the value through the entry's register pointer and sets that register's dirty byte.
+ * GbAudio_RenderBuffer calls it once per output sample with the sample counter. Operation fully determined by the body. */
 void GbAudio_ApplyQueuedWrites(u16 arg0) {
     while (sGbRegQueue[D_800D2AE0].limit >= arg0) {
         sGbRegQueue[D_800D2AE0].ptr[0] = sGbRegQueue[D_800D2AE0].value;
@@ -192,9 +192,10 @@ void GbAudio_ApplyQueuedWrites(u16 arg0) {
 #define GB_REG(n) (((u8 *)&D_800D2760)[(n) * 2])
 #define GB_DIRTY(n) (((u8 *)&D_800D2760)[(n) * 2 + 1])
 
-/* Renders one sample of Game Boy sound channel 1 (pulse): recomputes the period from NR13/NR14 and the duty
- * tick split from NR11 bits 6-7 when the registers are dirty, then steps D_800D26B0. Sibling of GbAudio_RenderPulse2;
- * GbAudio_RenderBuffer mixes it. */
+/* Renders one sample of Game Boy sound channel 1 (pulse with sweep): when its registers NR10-NR14 are dirty it
+ * recomputes the period from NR13/NR14, the duty split from NR11 bits 6-7, the envelope from NR12 and the sweep from NR10,
+ * and restarts on the NR14 trigger bit; then steps D_800D26B0 (length, sweep, envelope, duty). GbAudio_RenderBuffer mixes
+ * it with channels 2 and 4. Operation fully determined by the body. */
 s16 GbAudio_RenderPulse1(void) {
     u32 i;
     s32 changed;

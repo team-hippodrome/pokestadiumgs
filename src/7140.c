@@ -42,8 +42,9 @@ s32 Storage_ReadSram(void *arg0) {
     return 0;
 }
 
-/* Writes a request's buffer to SRAM through the SRAM PI handle (Storage_GetSramHandle) and waits for the DMA.
- * Storage request 0xF3 of Storage_ThreadEntry. Same as Stadium 1's Storage_WriteSram. */
+/* Writes a request's buffer (vaddr, size) to SRAM address unk1C through the SRAM PI handle (Storage_GetSramHandle,
+ * osEPiStartDma with OS_WRITE) and waits for the DMA. Storage request 0xF3 of Storage_ThreadEntry. Direction fixed by
+ * OS_WRITE. */
 s32 Storage_WriteSram(void *arg0) {
     struct Func80006664State { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
     OSIoMesg msg;
@@ -61,8 +62,9 @@ s32 Storage_WriteSram(void *arg0) {
     return 0;
 }
 
-/* Reads a request's ROM range into its buffer through the cartridge ROM PI handle and waits for the DMA.
- * Storage request 0xF0 of Storage_ThreadEntry. Same as Stadium 1's Storage_ReadRom. */
+/* Reads a request's cartridge ROM range (unk1C, size) into its buffer through the ROM PI handle (osCartRomInit,
+ * osEPiStartDma with OS_READ) and waits for the DMA. Storage request 0xF0 of Storage_ThreadEntry. Direction fixed by
+ * OS_READ. */
 s32 Storage_ReadRom(void *arg0, s32 arg1) {
     struct Func800066ECState { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
     OSIoMesg msg;
@@ -80,8 +82,9 @@ s32 Storage_ReadRom(void *arg0, s32 arg1) {
     return 0;
 }
 
-/* Writes a request's buffer to the cartridge ROM domain through the ROM PI handle and waits for the DMA.
- * Storage request 0xF4 of Storage_ThreadEntry. Same as Stadium 1's Storage_WriteRom. */
+/* Writes a request's buffer to cartridge domain address unk1C through the ROM PI handle (osCartRomInit,
+ * osEPiStartDma with OS_WRITE) and waits for the DMA. Storage request 0xF4 of Storage_ThreadEntry. Direction fixed by
+ * OS_WRITE. */
 s32 Storage_WriteRom(void *arg0) {
     struct Func80006778State { u8 pad[0x1C]; s32 unk1C; void *vaddr; s32 size; s32 unk28; };
     OSIoMesg msg;

@@ -82,7 +82,7 @@ extern s8 D_80090A78;
 
 void Audio_ResetVoiceCues(void) ;
 
-extern s32 Audio_FindCachedResourceSlot(u32);
+extern s32 Audio_FindCachedVoiceCueSlot(u32);
 extern u8 D_80090A7C;
 typedef struct {
     u8 ids[2];
@@ -97,7 +97,7 @@ s32 Audio_GetOrCacheResourceId(u32 id) ;
 /* Original unreachable jr/nop tail at 0x80024E28. */
 void func_80024D6C_padding(void) ;
 
-s32 Audio_FindCachedResourceSlot(u32 arg0) ;
+s32 Audio_FindCachedVoiceCueSlot(u32 arg0) ;
 
 extern s32 D_80090A80;
 extern void Audio_PlayCry(s32, s32);
@@ -403,7 +403,7 @@ extern u8 *D_800D1B80[];
 void Announcer_DebugPrintParties(void) ;
 
 extern s8 D_80091A18;
-void Announcer_SetSplitTeamMode(u8 arg0) ;
+void func_8002AAD0(u8 arg0) ;
 
 extern void Announcer_Reset();
 extern void Audio_StopBattleSfx();
@@ -703,9 +703,9 @@ void func_800342F4(char arg0, s32 arg1)
 
 void GbAudio_CmdToggleSfx(u8 arg0, s32 arg1) ;
 
-void GbAudio_CmdToggleNoise(u8 arg0, s32 arg1) ;
+void GbAudio_CmdConsumeDrumSet(u8 arg0, s32 arg1) ;
 
-void GbAudio_CmdSfxToggleNoise(u8 arg0, s32 arg1) ;
+void GbAudio_CmdSfxConsumeDrumSet(u8 arg0, s32 arg1) ;
 
 extern void GbAudio_CmdVolumeEnvelope(u8, s32);
 extern u8 D_800D2BAE[];
@@ -1387,7 +1387,7 @@ extern SceneMaterialState D_801261C8[];
 void GeoRender_SelectMaterialSlot(s16 slot) ;
 
 extern SceneMaterialParameters D_801261B0;
-void GeoRender_SetTextureMode(s16 arg0) ;
+void GeoRender_SelectEnvMapVariant(s16 arg0) ;
 
 s16 GeoRender_ResolveRenderLayer(s16 arg0) ;
 
@@ -1526,13 +1526,13 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58
 
 s32 ModelAnim_SetEventTrack(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) ;
 
-void Model_SetMaterialColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
+void Model_SetFogBlendColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
 
-void Model_SetMaterialColor2(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
+void Model_SetFogBlendColorAlt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) ;
 
 void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
 
-void Model_SetMaterialTextureMode(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
+void Model_SetEnvMapMode(S1_unk_D_86002F58_004_000 *arg0, u8 value) ;
 
 s32 ModelAnim_GetAnimationRecord(S1_unk_D_86002F58_004_000 *arg0, s32 arg1) ;
 
@@ -1551,7 +1551,7 @@ void SceneLoader_PollResourceListRequest(SceneBackgroundRequest *arg0) ;
 
 s32 func_8003F954(u16 value) ;
 
-s32 SceneObject_GetModelVariant(s32 arg0, u16 arg1) ;
+s32 Pokemon_GetSmeargleVariant(s32 arg0, u16 arg1) ;
 
 s32 SceneObject_SetModelVariant(S1_unk_D_86002F58_004_000 *object, s32 kind, u16 value) ;
 

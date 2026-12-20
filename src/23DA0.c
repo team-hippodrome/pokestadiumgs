@@ -291,8 +291,9 @@ void Audio_FadeOutPlayer1(s32 arg0) {
     }
 }
 
-/* Writes 1 to IO port 5 of channel 0 on sequence player 1 (command 0x06010005). Audio_PlayMoveSound sends it
- * for the user-side move sounds (arg2 1) of moves without their own case before starting the sound. */
+/* Writes 1 to IO port 5 of channel 0 on sequence player 1 (command 0x06010005). Its only caller, Audio_PlayMoveSound,
+ * sends it for the user-side sounds (arg2 1) of moves without their own case, after it has started that move's sound
+ * sequence (10 + (move - 1) / 10, sound font 1) on player 1. Seen at runtime during a Free Battle turn (hits.tsv). */
 void Audio_SetMoveSfxChannel0Port5(void) {
     AudioThread_QueueCmdS8(0x06010005, 1);
 }
@@ -308,15 +309,17 @@ u8 Audio_GetSpeciesMaskBit(u32 species) {
     return value;
 }
 
-/* Arms the move-sound fade timer: after arg0 audio updates Audio_UpdateMoveSfxFadeOutTimer fades sequence player 1 out over
- * arg1 frames (D_80090224 = delay, D_80090228 = fade). Audio_PlayMoveSound uses delays 0x14-0x5A with fade 0xB4. */
+/* Arms the move-sound fade timer: after arg0 audio updates, Audio_UpdateMoveSfxFadeOutTimer fades sequence player 1
+ * (where Audio_PlayMoveSound starts the move sound sequences) out over arg1 frames. D_80090224 = delay, D_80090228 = fade.
+ * Only Audio_PlayMoveSound calls it, with delays 0x14-0x5A and fade 0xB4 for moves whose user-side sound lingers. */
 void Audio_ScheduleMoveSfxFadeOut(s32 arg0, s32 arg1) {
     D_80090224 = arg0;
     D_80090228 = arg1;
 }
 
-/* Per-update countdown of the timer set by Audio_ScheduleMoveSfxFadeOut: when D_80090224 drops below 0,
- * fades sequence player 1 out over D_80090228 frames (Audio_FadeOutPlayer1) and clears D_80090228. Called from Audio_Update. */
+/* Per-update countdown of the timer armed by Audio_ScheduleMoveSfxFadeOut: when D_80090224 drops below 0 it fades
+ * sequence player 1 out over D_80090228 frames (Audio_FadeOutPlayer1, command 0x83010000) and clears D_80090228. Called on
+ * every audio update by func_80021BBC (src/226C0.c), which Audio_UpdateFrame runs each frame. */
 void Audio_UpdateMoveSfxFadeOutTimer(void) {
     if (D_80090224 >= 0) {
         D_80090224--;

@@ -5,8 +5,9 @@
 #include "65820.h"
 
 
-/* Stores arg0 in D_8009DEC0, the value Game_State03_StadiumSelect passes to the Stadium select menu (fragment 25) and then
- * replaces with its result. The battle drivers set 1 or 4 before returning to state 3. */
+/* Stores arg0 in D_8009DEC0, the value Game_State03_StadiumSelect passes to the Stadium select menu (fragment 25) and
+ * then replaces with the menu's result. Game_State08_Stadium (result 1) and Game_State09_GymLeaderCastle (result 4) store
+ * their own result before returning to state 3, and Game_State02_Run stores 1 when it enters state 3. */
 void StadiumSelect_SetLastDestination(s32 arg0) {
     D_8009DEC0 = arg0;
 }

@@ -33,8 +33,8 @@ void GbAudio_UpdateSquare1Registers(u8 channel) {
     }
 }
 
-/* Case 1 of GbAudio_WriteChannelRegisters's per-channel register update: GbAudio_UpdateSquare2Registers for music
- * channel 2 (channel 6, the SFX channel, calls it directly). */
+/* Forwards to GbAudio_UpdateSquare2Registers (NR21-NR24, 0xFF16-0xFF19) for music channel index 1, Game Boy sound channel 2.
+ * Case 1 of GbAudio_WriteChannelRegisters's per-channel switch (//@src/33A40.c); case 5 (record 5, the SFX channel on the same hardware) calls GbAudio_UpdateSquare2Registers directly. */
 void GbAudio_UpdateChannel2(s32 arg0) { s32 *p = &arg0; GbAudio_UpdateSquare2Registers(arg0 & 0xFF); }
 
 void GbAudio_UpdateSquare2Registers(u8 channel)
@@ -104,8 +104,8 @@ void func_800337FC(void) {
  */
 void func_80033864(s32 arg0) {}
 
-/* Case 3 of GbAudio_WriteChannelRegisters's per-channel register update: GbAudio_UpdateNoiseRegisters for music
- * channel 4 (channel 8 calls it directly). */
+/* Forwards to GbAudio_UpdateNoiseRegisters (NR41-NR44, 0xFF20-0xFF23) for music channel index 3, Game Boy sound channel 4 (noise).
+ * Case 3 of GbAudio_WriteChannelRegisters's per-channel switch (//@src/33A40.c); case 7 (record 7, the SFX noise channel) calls GbAudio_UpdateNoiseRegisters directly. */
 void GbAudio_UpdateChannel4(s32 arg0) { s32 *p = &arg0; GbAudio_UpdateNoiseRegisters(arg0 & 0xFF); }
 
 void GbAudio_UpdateNoiseRegisters(u8 channel) {
@@ -125,8 +125,8 @@ void GbAudio_UpdateNoiseRegisters(u8 channel) {
 }
 
 extern u8 D_800D2C6B;
-/* Returns 1 if any of the SFX/cry channels 4-7 has its on flag (bit 0 of record byte 3) set, else 0.
- * Game Boy engine counterpart: CheckSFX. */
+/* Returns 1 if any of channel records 4-7 (the SFX/cry channels) has its on flag (flags_03 bit 0) set, else 0.
+ * Same test as pokecrystal's _CheckSFX (audio/engine.asm). No caller found statically. */
 s32 GbAudio_IsSfxChannelOn(void) {
     if (D_800D2C6B & 1) {
         return 1;
@@ -172,9 +172,8 @@ void func_800339E4(void) {
  */
 void GbAudio_UpdateChannelEffects(u8 arg0) { if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 4) { GbAudio_RotateDutyPattern(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 0x10) { GbAudio_ApplyPitchOffset(arg0); } if ((s32)(&D_800D2B78 + arg0 * 0x3C)[4] & 1) { GbAudio_ApplyVibrato(arg0); } }
 
-/* Duty cycle loop for channel `arg0`: rotates the duty pattern byte (+0x25) left by 2 and sets the
- * current duty D_800D2B42 to its top two bits and note flag 1 (+0x14). Called from GbAudio_UpdateChannelEffects when
- * record byte 4 bit 2 is set (command 0xDE). */
+/* Duty cycle loop for channel `arg0`: rotates the duty pattern byte (record +0x25) left by 2, sets the current duty D_800D2B42 to its top two bits and sets note flag bit 0 (flags_14), which makes GbAudio_UpdateSquare1Registers/UpdateSquare2Registers rewrite NRx1.
+ * Called from GbAudio_UpdateChannelEffects when flags_04 bit 0x04 is set (stream command 0xDE, GbAudio_CmdDutyCyclePattern). Same as the duty-loop step of pokecrystal's HandleTrackVibrato. */
 void GbAudio_RotateDutyPattern(u8 arg0) {
     s32 value;
     s32 offset;
@@ -191,8 +190,8 @@ void GbAudio_RotateDutyPattern(u8 arg0) {
     (&D_800D2B78)[offset + 0x14] |= 1;
 }
 
-/* Adds channel `arg0`'s pitch offset (+0x30; command 0xE6 or a cry's pitch) to the current frequency
- * D_800D2B44. Called from GbAudio_UpdateChannelEffects when record byte 4 bit 0x10 is set. */
+/* Adds channel `arg0`'s pitch offset (record +0x30) to the current frequency D_800D2B44.
+ * The offset is the cry pitch stored by GbAudio_StartSequence (from the D_80092620 cry table) or the value of stream command 0xE6. Called from GbAudio_UpdateChannelEffects when flags_04 bit 0x10 is set; same as the pitch-offset step of pokecrystal's HandleTrackVibrato. */
 void GbAudio_ApplyPitchOffset(u8 arg0) {
     D_800D2B44 += (s16)((GbAudioStreamRecord *)&D_800D2B78)[arg0].unk_30;
 }
@@ -203,9 +202,9 @@ extern u8 D_800D2B78;
 extern u16 D_800D2B44;
 
 
-/* Vibrato for channel `arg0` (command 0xE1 data): waits out the delay count (+0x26), then every rate
- * period (+0x29) alternates the frequency low byte down by extent & 0xF or up to (extent >> 4), toggling
- * bit 0 of +5 and setting note flag 0x40. Game Boy engine counterpart: HandleTrackVibrato. */
+/* Vibrato for channel `arg0` (stream command 0xE1 data): counts down the delay (+0x26), then every rate period (+0x29) toggles direction bit 0 of +5 and sets note flag 0x40.
+ * Unlike pokecrystal's HandleTrackVibrato, which only changes the frequency low byte, this stores a byte into the whole 16-bit D_800D2B44: the down step writes (low byte - (extent & 0xF)) clamped at 0, and the up step writes (extent >> 4) without adding the current frequency.
+ * Called from GbAudio_UpdateChannelEffects when flags_04 bit 0x01 is set. */
 void GbAudio_ApplyVibrato(u8 arg0) {
     u8 period;
     s32 step;
@@ -355,8 +354,8 @@ void GbAudio_ReadChannelParameters(u8 channel, u8 value) {
 void func_80033ED0(void) {
 }
 
-/* Calls handler D_800921E4[`b`](`a`, `b`) for command byte `b` (0xD0-0xFF, and 0xFF on a channel in a
- * subroutine) of channel `a`. Called by GbAudio_ProcessChannelStream. */
+/* Calls handler D_800921E4[`b`](`a`, `b`) for stream command byte `b` of channel `a`.
+ * GbAudio_ProcessChannelStream calls it for bytes 0xD0-0xFF (and for 0xFF while a channel is in a subroutine). The handlers used, slots 0xD0-0xFF at 0x80092524, follow the order of pokecrystal's music command table (0xD0-0xD7 octave ... 0xFF return). */
 void GbAudio_DispatchCommand(u8 a, u8 b) {
     D_800921E4[b](a, b);
 }
@@ -561,9 +560,10 @@ void GbAudio_CmdToggleSfx(u8 arg0, s32 arg1) {
     ptr[3] = value | 8;
 }
 
-/* Command 0xE3 (toggle_noise) for channel `arg0`: clears record byte 3 bit 0x10; if it was clear, reads
- * the music drum set into D_800D2B56. Both paths clear the bit. */
-void GbAudio_CmdToggleNoise(u8 arg0, s32 arg1) {
+/* Stream command 0xE3 (toggle_noise in the Game Boy engine) for channel `arg0`: clears noise mode (flags_03 bit 0x10) and, when it was already clear, reads the drum set parameter byte into D_800D2B56.
+ * Both paths clear the bit, so noise mode is never turned on here, and no code reads D_800D2B56 (GbAudio_ResetState only clears it); the command's effect is to consume its parameter byte.
+ * Dispatched as slot 0xE3 of the stream-command table at 0x80092524 by GbAudio_DispatchCommand. */
+void GbAudio_CmdConsumeDrumSet(u8 arg0, s32 arg1) {
     u8 *entry;
 
     entry = &D_800D2B78 + (arg0 * 0x3C);
@@ -575,9 +575,10 @@ void GbAudio_CmdToggleNoise(u8 arg0, s32 arg1) {
     }
 }
 
-/* Command 0xF0 (sfx_toggle_noise) for channel `arg0`: clears record byte 3 bit 0x10; if it was clear,
- * reads the SFX drum set into D_800D2B57. Both paths clear the bit. */
-void GbAudio_CmdSfxToggleNoise(u8 arg0, s32 arg1) {
+/* Stream command 0xF0 (sfx_toggle_noise in the Game Boy engine) for channel `arg0`: clears noise mode (flags_03 bit 0x10) and, when it was already clear, reads the SFX drum set parameter byte into D_800D2B57.
+ * Both paths clear the bit, so noise mode is never turned on here, and no code reads D_800D2B57 (GbAudio_ResetState only clears it); the command's effect is to consume its parameter byte.
+ * Dispatched as slot 0xF0 of the stream-command table at 0x80092524 by GbAudio_DispatchCommand. */
+void GbAudio_CmdSfxConsumeDrumSet(u8 arg0, s32 arg1) {
     u8 *entry;
 
     entry = &D_800D2B78 + (arg0 * 0x3C);
@@ -603,8 +604,8 @@ void GbAudio_CmdNoteType(u8 arg0, u8 arg1) {
     }
 }
 
-/* Command 0xDD (pitch_sweep) for channel `arg0`: reads the NR10 sweep byte into D_800D2B4B and sets note
- * flag 8 (+0x14) so GbAudio_UpdateSquare1Registers writes it. */
+/* Stream command 0xDD (pitch_sweep) for channel `arg0`: reads the sweep byte into D_800D2B4B and sets note flag bit 3 (flags_14), so GbAudio_UpdateSquare1Registers writes it to NR10 (0xFF10).
+ * Dispatched as slot 0xDD of the stream-command table at 0x80092524 by GbAudio_DispatchCommand; same as pokecrystal's Music_PitchSweep. */
 void GbAudio_CmdPitchSweep(u8 arg0, s32 arg1) {
     GbAudioStreamRecord *temp_v1;
 
@@ -698,8 +699,8 @@ void GbAudio_CmdForceStereoPanning(u8 arg0, u8 arg1) {
     (&D_800D2B78 + arg0 * 0x3C)[0x24] &= GbAudio_ReadStreamByte(arg0);
 }
 
-/* Command 0xE5 (volume) for channel `arg0`: reads the NR50 master volume byte and stores it in D_800D2B49
- * unless a fade (D_800D2B59) is active. */
+/* Stream command 0xE5 (volume) for channel `arg0`: reads the master volume byte and stores it in D_800D2B49 (written to NR50, 0xFF24, every tick by GbAudio_UpdateChannels) unless a fade (D_800D2B59) is active.
+ * Dispatched as slot 0xE5 of the stream-command table at 0x80092524; same as pokecrystal's Music_Volume. */
 void GbAudio_CmdVolume(u8 arg0, s32 arg1) {
     s8 result = GbAudio_ReadStreamByte(arg0);
     if (D_800D2B59 == 0) D_800D2B49 = result;
@@ -825,8 +826,8 @@ void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) {
     }
 }
 
-/* Sets channel `arg0`'s left/right output mask (GbAudio_SetLRTracks) and turns the channel on (record byte 3
- * bit 0). Game Boy engine counterpart: StartChannel. Called per channel by GbAudio_StartSequence. */
+/* Sets channel `arg0`'s left/right output mask (GbAudio_ResetChannelPanning) and turns the channel on (flags_03 bit 0, the bit GbAudio_GetActiveChannelMask reports).
+ * Called per channel by GbAudio_StartSequence; same as pokecrystal's StartChannel. */
 void GbAudio_StartChannel(u8 arg0) {
     GbAudioStreamRecord *temp_v0;
 
@@ -850,8 +851,8 @@ void GbAudio_SetLRTracks(u8 arg0) {
     D_800D2B9C[arg0 * 0x3C] = *(offset + table);
 }
 
-/* Stops the GB sound update (func_800331C8) and stores music id `arg0` in D_800D2B4C, which
- * GbAudio_StartSequenceChannel copies into each loaded channel. Loads no channels. */
+/* Stops the GB sound tick (func_800331C8 clears D_800D2B41, which GbAudio_UpdateChannels checks) and stores music id `arg0` in D_800D2B4C, which GbAudio_StartSequenceChannel copies into each channel it loads. Loads no channels and does not restart the tick.
+ * Only caller: GbAudio_PlayMusic, which has no caller found statically. */
 void GbAudio_SetMusicIdAndPause(u16 arg0) {
     func_800331C8();
     D_800D2B4C = arg0;
@@ -969,9 +970,8 @@ void GbAudio_SetMusicIdOrReset(u16 arg0) {
     }
 }
 
-/* Plays the Game Boy cry of table entry `arg0` (species - 1): D_80092620 rows are {u8 base cry, u16
- * pitch, u16 length}, matching pokecrystal's PokemonCries, passed to GbAudio_StartSequence. Called by
- * func_80026068 for species 1-251. */
+/* Plays the Game Boy cry of species `arg0` + 1: row `arg0` of D_80092620 ({u8 base cry, u16 pitch, u16 length}, the same values as pokecrystal's PokemonCries, e.g. Bulbasaur = cry 0x0F, pitch 0x80, length 0x81) is passed to GbAudio_StartSequence, which stores the pitch as each channel's pitch offset and the length as its tempo.
+ * Called by func_80026068 (//@src/269B0.c) for species 1-251 from the Pokedex, Lab and Academy fragments. */
 void GbAudio_PlayPokemonCry(s32 arg0, s32 arg1)
 {
     s32 *input;

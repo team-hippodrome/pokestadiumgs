@@ -225,8 +225,8 @@ StageContextRecord *StageContext_Allocate(s8 resolution, s8 mode, s8 imageCount,
 }
 
 
-/* Returns the current stage context D_800D0554 (set by StageContext_Activate), 0 when none is active.
- * UiPanelNode_Draw and Audio_FadeOutAllForStage read its fields. */
+/* Returns the current stage context D_800D0554 (set by StageContext_Activate), 0 when none is active. Operation fully
+ * determined by the body. UiPanelNode_Draw and Audio_FadeOutAllForStage read its fields. */
 s32 StageContext_GetCurrent(void) {
     return D_800D0554;
 }

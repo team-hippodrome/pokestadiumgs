@@ -75,8 +75,8 @@ s32 SpeciesModel_GetPosition(s32 arg0, Vec3f *arg1) {
     return result;
 }
 
-/* Returns the model scale of display species `arg0` from the species model table D_801270B0 (s16 percent
- * at +0, divided by 100), or 1.0 for an invalid id. Used for model previews, prize/relearner scenes. */
+/* Returns the model scale of display species `arg0` from the species model table D_801270B0 (s16 percent at +0, divided by 100), or 1.0 for an invalid id.
+ * PokeIcon_SetSlotSubject (//@src/44300.c) stores it in the icon slot and PokeIcon_RenderSlot applies it to all three axes of the model scale; also used by model previews, the prize and move relearner scenes and the debug viewers. */
 f32 SpeciesModel_GetScale(s32 arg0) {
     f32 result = 1.0f;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -203,9 +203,8 @@ s16 func_8004BB58(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Unpacks the 10/12/10-bit position word (+4) of display species `arg1`'s row in icon pose table `arg0`
- * (PokeIcon_LoadPoseTable) into `arg2`; returns 1, or 0 with `arg2` = D_800948D0 when `arg0` is NULL or the id
- * is invalid. PokeIcon_SetSlotPose copies it into the icon slot's position. */
+/* Unpacks the 10/12/10-bit word at +4 of display species `arg1`'s row in icon pose table `arg0` (PokeIcon_LoadPoseTable) into `arg2`; returns 1, or 0 with `arg2` = D_800948D0 when `arg0` is NULL or the id is invalid.
+ * PokeIcon_SetSlotPose stores it with PokeIcon_SetSlotPosition, and PokeIcon_RenderSlot copies that slot field to the model's position (+0x24). */
 s32 IconPose_GetPosition(s32 arg0, s32 arg1, Vec3f *arg2) {
     s32 result = 0;
     s32 value;
@@ -235,9 +234,8 @@ s32 func_8004BC6C(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Packs Vec3f `arg1` into the 10/12/10-bit position word (+0xC) of display species `arg0` in
- * D_801270B0, the value SpeciesModel_GetPosition unpacks into a model's position (+0x24). Used by the debug icon
- * creator (fragment72). */
+/* Packs Vec3f `arg1` into the 10/12/10-bit position word (+0xC) of display species `arg0`'s row in the species model table D_801270B0. SpeciesModel_GetPosition unpacks the same word into the model position used by PokeIcon_SetSlotSubject.
+ * Used by the debug icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c). */
 void SpeciesModel_SetPosition(s32 arg0, s32 arg1) {
     s32 value = SpeciesTable_GetIndex(arg0);
     struct { Vec3s vec; s16 pad[3]; } storage;
@@ -292,10 +290,9 @@ void SpeciesTable_SetShinyColorAdjustment(s32 a, s32 b) {
 
 s32 RomTable_GetArchiveAddress(s32);
 
-/* Copies 0xFD0 bytes from the start of ROM asset 10 into the species model table D_801270B0 with
- * Dma_CopyChunks (SpeciesModel_LoadTable loads it through Asset_LoadCompressed instead). Called by the debug
- * model viewer and icon creator. */
-void SpeciesModel_CopyTableFromRom(void) {
+/* Writes the in-RAM species model table D_801270B0 (0xFD0 bytes) back to the start of ROM archive 10 with Dma_CopyChunks, whose Storage_QueueRomWrite requests are served by Storage_WriteRom as cartridge-domain PI writes (osEPiStartDma direction OS_WRITE). This only has an effect on writable development hardware.
+ * Called by the debug model viewer (func_8F102F58) and the debug icon creator, which saves an edited icon pose table to archive 9 the same way (func_8F400198); SpeciesModel_LoadTable is the reader. */
+void SpeciesModel_WriteTableToRom(void) {
     s32 temp_v0;
 
     temp_v0 = RomTable_GetArchiveAddress(0xA);
@@ -321,8 +318,8 @@ void func_8004BEEC(s32 arg0, s32 arg1, s16 arg2) {
     }
 }
 
-/* Packs Vec3f `arg2` into the 10/12/10-bit position word (+4) of display species `arg1`'s row in icon
- * pose table `arg0`. Counterpart of IconPose_GetPosition, used by the debug icon creator (fragment72). */
+/* Packs Vec3f `arg2` into the 10/12/10-bit position word (+4) of display species `arg1`'s row in icon pose table `arg0`; counterpart of IconPose_GetPosition.
+ * Used by the debug icon creator (//@src/fragments/debug_creating_icon/fragment72_code.c). */
 void IconPose_SetPosition(s32 arg0, s32 arg1, s32 arg2) {
     s32 value = SpeciesTable_GetIndex(arg1);
     struct { Vec3s vec; s16 pad[3]; } storage;

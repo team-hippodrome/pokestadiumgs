@@ -262,8 +262,9 @@ extern void Gfx_LoadTextureBlock(u8 *image, u8 format, u8 size, u16 width, s32 h
 // together with dsdx or dtdy 0, which repeats the corner's first column or row across the edge. The nine-slice
 // center is not drawn. tex_s and tex_t are the texture coordinates of the last texel.
 
-/* Draws a frame of size arg2 x arg3 at (arg0, arg1) from the corner texture arg4: the texture is drawn mirrored
- * for the four corners and stretched for the four edges; the center is left empty. */
+/* Draws a frame of size arg2 x arg3 at (arg0, arg1) from the corner texture arg4: the texture drawn mirrored for the
+ * four corners and its edge row or column stretched for the four edges; the center is left empty. Does nothing when arg4
+ * is NULL. Operation fully determined by the body. */
 void Ui_DrawMirroredTextureFrame(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4) {
     TextureRenderHeader *hdr;
     s16 x;

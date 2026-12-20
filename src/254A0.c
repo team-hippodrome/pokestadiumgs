@@ -80,7 +80,7 @@ void Audio_PlayVoiceCue(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
         arg2 = 0;
     }
 load:
-    found = Audio_FindCachedResourceSlot(arg1 + 1);
+    found = Audio_FindCachedVoiceCueSlot(arg1 + 1);
     if (found < 0) {
         found = Audio_GetOrCacheResourceId(arg1 + 1);
         func_80035068(D_800D1900 + 4 + arg1 * 8, (u8 *)(u32)&D_800D1908, 8); // FAKE: the (u32) step keeps uopt from giving the address an a1 param hint, so it can take v1 like retail
@@ -154,7 +154,7 @@ s32 Audio_GetOrCacheResourceId(u32 id) {
     u8 replacement;
     AudioResourceCacheView *cache;
     if ((id == 0 || id >= 0xFC) && id != 0x12C) { return -1; }
-    found = Audio_FindCachedResourceSlot(id);
+    found = Audio_FindCachedVoiceCueSlot(id);
     if (found == 0 || found == 1) { return found; }
     cache = (AudioResourceCacheView *)D_80090A74;
     for (slot = 0; slot < 2; slot++) {
@@ -174,9 +174,11 @@ s32 Audio_GetOrCacheResourceId(u32 id) {
  */
 void func_80024D6C_padding(void) {}
 
-/* Returns the slot (0 or 1) of the two-entry id cache D_80090A74 that holds id arg0, -2 if neither does,
- * or -1 for an invalid id (0 or >= 0xFC, except 0x12C). Audio_GetOrCacheResourceId fills the cache on a miss. */
-s32 Audio_FindCachedResourceSlot(u32 arg0) {
+/* Returns the slot (0 or 1) of the two-entry voice cue cache D_80090A74 that holds the cue table of species id arg0
+ * (1-251, or 0x12C), -2 when neither slot holds it, or -1 for an invalid id. Audio_PlayVoiceCue calls it, and on a miss
+ * Audio_GetOrCacheResourceId picks a slot and Audio_PlayVoiceCue loads the species' cue table from ROM into D_800D17C0[slot];
+ * those cues play on sequence player 3 (cue bank sequences 0x23-0x27). */
+s32 Audio_FindCachedVoiceCueSlot(u32 arg0) {
     s32 var_v1;
     u8 *var_v0;
 

@@ -75,8 +75,9 @@ void func_80067454(struct Func800675A0Source *arg0, void *arg1) {
 }
 
 
-/* Fills the move relearner scene's argument block arg0 from the selection block arg1 that fragment 8 filled:
- * bytes 0x246 and 0x245 and the 0x60-byte record of the chosen Pokemon (index 0x244). Called by GymLeaderCastle_RunMoveRelearner. */
+/* Fills the argument block arg0 of the move relearner scene (fragment 57) from the selection block arg1 that fragment 8
+ * filled: bytes 0x246 and 0x245 and the 0x60-byte record of the chosen Pokemon (index 0x244). Called by
+ * GymLeaderCastle_RunMoveRelearner between the two fragments. */
 void MoveRelearner_BuildSceneArgs(Func800675A0Dest *arg0, Func800675A0Source *arg1) {
     arg0->value0 = arg1->value246;
     arg0->value2 = arg1->value245;

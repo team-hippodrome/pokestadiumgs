@@ -365,9 +365,11 @@ extern s32 SceneLoader_RequestModelLoad(s32, u16, Func80041FA0State, s32);
 extern Func80041FA0State Model_ComputeNicknameColorVariant(u8 *);
 
 
-/* Per-frame step of icon list arg0: starts a frame load for the first slot with a pending load (species from the
- * slot's Pokemon, shiny variant from its DVs), then waits (arg1 nonzero) or polls for it, and D_80094D80 frames later
- * clears the slot's pending bit, recolors its pixels and returns the slot index. Returns -1 otherwise. */
+/* Per-frame step of Pokemon icon list arg0, whose slots are rendered from 3D models into small images. If no load is
+ * running, requests the model of the first slot with a pending load (func_80041FD0: species from the slot's Pokemon or
+ * species id, shiny variant from its DVs). While a load runs, waits for it (arg1 nonzero) or polls it, then renders the
+ * slot (PokeIcon_RenderSlot); D_80094D80 frames later it clears the slot's pending bit, recolors its pixels when the list
+ * asks for it and returns the slot index. Returns -1 otherwise. Battle prep runs it (hits.tsv). */
 s32 PokeIcon_UpdateListLoads(u8 *arg0, s32 arg1) {
     s32 result = -1;
 
@@ -464,8 +466,8 @@ typedef struct B4410Value B4410Value; typedef struct B4410Entry B4410Entry; type
 s32 PokeIcon_GetImage(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
 
 
-/* Returns 1 when no slot of icon list arg0 has its pending-load bit (bit 0) set, else 0.
- * Counterpart of Stadium 1's PokeIcon_AreSlotsIdle. */
+/* Returns 1 when no slot of icon list arg0 has its pending-load bit (bit 0, cleared by PokeIcon_UpdateListLoads) set,
+ * else 0. Operation fully determined by the body. Battle prep polls it (hits.tsv). */
 s32 PokeIcon_IsListIdle(unk_func_80044144_arg0* arg0) {
     s32 var_v1 = 1;
     s32 var_v0;

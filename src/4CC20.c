@@ -137,9 +137,8 @@ s32 BinArchive_GetLoadedFile(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Returns file `arg1` of archive `arg0`: the cached copy when one exists and `arg2` is nonzero, else a
- * new BinArchive_GetFile load whose pool free callback (func_8004C3A4) clears the cache slot at
- * `arg0` + 0x18 + `arg1` * 0x10. */
+/* Returns file `arg1` of archive `arg0`: the cached copy when one exists and `arg2` is nonzero, else a new BinArchive_GetFile load whose pool free callback (func_8004C3A4) clears the cache slot at `arg0` + 0x18 + `arg1` * 0x10.
+ * Used by the resource manager's per-archive loaders (texture, image, UI script and model library archives). */
 s32 ResourceManager_LoadFile(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
     result = BinArchive_GetLoadedFile(arg0, arg1);
@@ -153,8 +152,7 @@ s32 ResourceManager_LoadFile(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 extern s32 BinArchive_GetLoadedFile(s32, s32);
-/* Frees the cached copy of file `arg1` of archive `arg0` with main_pool_try_free. Returns 1 if one was
- * cached, else 0. */
+/* Frees the cached copy of file `arg1` of archive `arg0` with main_pool_try_free. Returns 1 if one was cached, else 0. */
 s32 ResourceManager_FreeFile(s32 arg0, s32 arg1) {
     s32 result;
     s32 value;
@@ -177,9 +175,8 @@ extern s32 D_80097120; s32 func_8004C54C(s32 index,s32 value){s32 result=0; unk_
 
 extern s32 D_80097120; s32 func_8004C594(s32 index,s32 value){s32 result=0; unk_D_80097120 *ptr=(unk_D_80097120 *)D_80097120; if(ptr!=NULL&&ptr->unk_08!=0&&index>0&&index<10&&value>=0){ptr->unk_2C[index]=value; result=1;} return result;}
 
-/* Copies string `input` into `output` (at most `capacity` - 1 chars) expanding "#NN" codes: 1-9 print
- * resource manager variable +0x2C[NN] with "%d" (set by func_8004C594), 10-127 insert the string it
- * points to (func_8004C54C). */
+/* Copies string `input` into `output` (at most `capacity` - 1 chars, always terminated), expanding "#NN" codes: 1-9 print resource manager variable +0x2C[NN] with "%d" (set by func_8004C594), 10-127 insert the string it points to (set by func_8004C54C).
+ * Called by Text_LookupString when it is given a destination buffer. */
 void Text_ExpandVariables(s8* output, s32 capacity, s8* input) {
     s8* number;
     s8* start;
@@ -236,9 +233,8 @@ void Text_ExpandVariables(s8* output, s32 capacity, s8* input) {
 }
 
 // A text file: a big-endian count, then that many big-endian offsets of the strings from the file start
-/* Returns entry `entryId` of text file `archiveId` (0x41 and 0 from the boot cache, others from the
- * resource manager's text archive). With `destination` set, expands it there with Text_ExpandVariables
- * and returns `destination`. Backs Text_GetString and Text_FormatString. */
+/* Returns entry `entryId` of text file `archiveId` (files 0x41 and 0 from the boot cache, others from the resource manager's text archive). With `destination` set, expands it there with Text_ExpandVariables and returns `destination`. Returns NULL for a missing file or entry.
+ * Backs Text_GetString and Text_FormatString. */
 void* Text_LookupString(void* destination, s32 capacity, s32 archiveId, s32 entryId) {
     void* result = NULL;
     unk_func_8004C7A0* table;
@@ -530,8 +526,7 @@ s32 Texture_LoadBlock(u8 *arg0) {
 }
 
 extern void Gfx_LoadMultiBlock(u8 *, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-/* Loads TextureRenderHeader texture `arg0` into TMEM address `arg1` for render tile `arg2` with
- * Gfx_LoadMultiBlock (clamped, no mask). Returns 0 for NULL, else 1. */
+/* Loads TextureRenderHeader texture `arg0` into TMEM address `arg1` for render tile `arg2` with Gfx_LoadMultiBlock (clamped, no mask). Returns 0 for NULL, else 1. */
 s32 Texture_LoadMultiBlock(u8 *arg0, s32 arg1, s32 arg2) {
     s32 sp54;
     sp54 = 0;
@@ -600,9 +595,8 @@ s32 func_8004D43C(s32 arg0, s32 arg1)
 }
 
 extern s16 D_8009712C[];
-/* Draws `text` at (`x`, `y`) with the image font selected by TextureFont_Begin: each glyph found by
- * func_8004D43C is a fixed-width cell (D_8009712C[font]) plus the font spacing. Used by
- * TextureFont_Printf. */
+/* Draws `text` at (`x`, `y`) with the image font selected by TextureFont_Begin: each character found by func_8004D43C is a fixed-width cell (D_8009712C[font]) of the font texture, followed by the font spacing.
+ * Called by TextureFont_Printf. */
 void TextureFont_DrawString(s32 x, s32 y, u8* text) {
     s32 width = D_8009712C[D_80128080.index];
     u32 character = *text;
@@ -677,14 +671,12 @@ extern s32 ResourceManager_LoadFile(s32, s32, s32);
 s32 ResourceManager_LoadImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = ResourceManager_LoadFile(ptr->unk_0C, value, 1); return result; }
 
 extern s32 ResourceManager_FreeFile(s32, s32);
-/* Frees cached file `value` of the image archive (resource manager +0x0C, ROM archive 8); counterpart
- * of ResourceManager_LoadImage. Returns 1 if it was cached. */
+/* Frees cached file `value` of the image archive (resource manager +0x0C, ROM archive 8) through ResourceManager_FreeFile; counterpart of ResourceManager_LoadImage. Returns 1 if it was cached. No caller found statically. */
 s32 ResourceManager_FreeImage(s32 value) { s32 result = 0; unk_D_80097120 *ptr = (unk_D_80097120 *)D_80097120; if (ptr != NULL && ptr->unk_0C != 0) result = ResourceManager_FreeFile(ptr->unk_0C, value); return result; }
 
 extern void Dma_ReadRomChunks(u8*, u8*, u8*, s32);
-/* DMAs the 40x40 RGBA16 menu icon of id `id` (1-0x117) into `destination` from ROM archive 4, or archive
- * 0x11 when `alternate` is set (shiny); id 0xEB takes entry `variant` of archive 0x12. Returns
- * `destination`, or NULL. Called by Icon_LoadForPokemon. */
+/* Reads the 40x40 RGBA16 menu icon of display species `id` (1-0x117) from ROM archive 4 into `destination`, or from archive 0x11 when `alternate` is set (shiny icons); Smeargle (0xEB) takes entry `variant` of archive 0x12. Returns `destination`, or NULL for an invalid id or missing archive.
+ * The copy is a ROM-to-RAM DMA (Dma_WriteChunks queues Dma_QueueRomRead requests). Called by Icon_LoadForPokemon, whose icons Icon_Draw draws at 40x40. */
 u8* Icon_LoadImage(u8* destination, s32 id, s32 alternate, s32 variant) {
     u8* result = NULL;
     unk_func_8004C3B0* normalArchive = (unk_func_8004C3B0*)((unk_D_80097120 *)D_80097120)->unk_10;
@@ -967,7 +959,7 @@ s32 func_8004DD64(s32 arg0) {
 s32 BinArchive_GetLoadedFile(s32, s32);
 
 /* Returns cached file `arg0` of ROM archive 0xD (resource manager +0x20) without loading it, or 0.
- * UiImageNode_DrawTiled draws it; func_8004DD1C loads these files for tiled image commands. */
+ * UiImageNode_DrawTiled (//@src/4F800.c) draws it as a grid of 16x16 RGBA16 tiles; func_8004DD1C loads these files for tiled image commands of UI layout scripts. */
 s32 ResourceManager_GetCachedTiledImage(s32 arg0) {
     s32 temp_a0;
     s32 var_v1;
@@ -1035,8 +1027,8 @@ s32 func_8004DE84(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-/* Returns layout 0 of model library file `arg0` through func_8004DE84 (declared void here; the value
- * stays in v0 and func_80071984 stores it). */
+/* Returns entry 0 of the layout table of model library file `arg0` (func_8004DE84 calls the loaded file to get its descriptor). Before the model is built this entry is the geo layout that ModelLibrary_BuildModel passes to process_geo_layout; ModelLibrary_BuildModel then stores the built node in the same slot when the index is below the descriptor's count byte.
+ * Declared void here; the value stays in v0. Called by func_80071984 (//@src/72540.c) and the Scyther mini-game. */
 void ModelLibrary_GetFirstLayout(s32 arg0) {
     func_8004DE84(arg0, 0);
 }
@@ -1073,8 +1065,8 @@ u8* ModelLibrary_BuildModel(s32 pool, s32 id, s32 index) {
 
 typedef ColorAdjustment Func8004DFECArg;
 extern void *ModelLibrary_BuildTintedModel(s32 arg0, s32 arg1, s32 arg2, Func8004DFECArg arg3);
-/* Builds layout 0 of model library file `arg1` in pool `arg0` with color adjustment `arg2` through
- * ModelLibrary_BuildTintedModel. Used by the mini-game scene setups for per-player tinted models. */
+/* Builds layout 0 of model library file `arg1` in pool `arg0` with color adjustment `arg2` through ModelLibrary_BuildTintedModel.
+ * Used by the mini-game scene setups for per-player tinted models. */
 void *ModelLibrary_BuildFirstTintedModel(s32 arg0, s32 arg1, Func8004DFECArg arg2) {
     return ModelLibrary_BuildTintedModel(arg0, arg1, 0, arg2);
 }

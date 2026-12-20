@@ -311,9 +311,10 @@ s32 Audio_GetEventConfigIndex(s32 category, u32 request) {
     return -1;
 }
 
-/* Looks up stage arg0 (values >= 0x1E use 0xE) in D_80090B3C and stores that D_80090AD0 entry's audio heap group
- * in D_80090B70 and its second byte in D_80090B6C. Audio_StartModeChange (mode 8, battle) uses them instead of the
- * rules-based entry. The battle drivers call it with BattleSetup_GetStage() before Audio_SetModeBlocking(8, ...). */
+/* Looks up stage arg0 (values >= 0x1E use 0xE) in D_80090B3C and stores that D_80090AD0 entry's audio heap group in
+ * D_80090B70 and its second byte in D_80090B6C. Audio_StartModeChange (mode 8, battle) uses them instead of the rules-based
+ * entry: the group for AudioThread_ResetAudioHeap and the byte as D_80090BA0, which Audio_PlayJingle uses to pick sound
+ * variants. The battle drivers and Title_RunDemoBattle call it with the battle stage before Audio_SetModeBlocking(8, ...). */
 void Audio_SelectStageAudioConfig(u16 arg0) {
     s32 index;
     Color_80026938 *entry;

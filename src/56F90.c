@@ -377,8 +377,9 @@ s32 GbPak_WriteCommand(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-/* Reads arg3 bytes at Transfer Pak address arg2 of port arg0 into arg1 through osGbpakReadWrite when the port's
- * usable bit in D_80128555 is set; returns 1 otherwise. Same as Stadium 1's GbPak_RawRead. */
+/* Reads arg3 bytes at Game Boy cartridge address arg2 of the Transfer Pak in port arg0 into arg1 (osGbpakReadWrite
+ * with OS_READ) when the port's usable bit in D_80128555 is set; returns 1 otherwise. Direction fixed by the OS_READ
+ * flag. */
 s32 GbPak_RawRead(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
@@ -388,8 +389,9 @@ s32 GbPak_RawRead(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-/* Writes arg3 bytes from arg1 to Transfer Pak address arg2 of port arg0 through osGbpakReadWrite when the port's
- * usable bit in D_80128555 is set; returns 1 otherwise. Same as Stadium 1's GbPak_RawWrite. */
+/* Writes arg3 bytes from arg1 to Game Boy cartridge address arg2 of the Transfer Pak in port arg0 (osGbpakReadWrite
+ * with OS_WRITE) when the port's usable bit in D_80128555 is set; returns 1 otherwise. The clock helpers use it for the
+ * cartridge's control registers (0x0000 RAM enable, 0x4000 register select). */
 s32 GbPak_RawWrite(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
@@ -399,8 +401,8 @@ s32 GbPak_RawWrite(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-/* Reads the cartridge header of the Game Boy cartridge in port arg0 into arg1 (osGbpakReadId), with the status
- * byte in arg2. GbSave_IdentifyFormat uses it. */
+/* Reads the cartridge header of the Game Boy cartridge in Transfer Pak port arg0 into arg1 with osGbpakReadId, and its
+ * status byte into arg2. Operation fully determined by the body. Called at boot with a cartridge inserted (hits.tsv). */
 void GbPak_ReadId(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
     osGbpakReadId((arg0 * 0x68) + &D_801283B0, arg1, arg2);
 }

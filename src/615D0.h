@@ -116,7 +116,7 @@ void Deck_InitializeSaveBackend(S1_DeckHandle *arg0);
 void Deck_InitializeBoxBackend(S1_DeckHandle *arg0);
 u8 * Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char* arg4, u16 arg5);
-s32 Deck_CloseAndDiscard(u8 *arg0);
+s32 Deck_CloseAndInvalidate(u8 *arg0);
 s32 Deck_Close(u8 *arg0);
 s32 Deck_SetCursor(S1_DeckHandle *arg0, s32 arg1);
 s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle);

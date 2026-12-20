@@ -86,8 +86,8 @@ void Jpeg_InitializeDspTask(S1_UnkStruct80001380 *arg0, void *arg1) {
 
     osCreateMesgQueue(&arg0->queue, &arg0->mesg, 1);
 }
-/* Fills the JPEG DSP input `arg0` from parsed markers `arg2` (scan data, subsampling mode, restart
- * flag) and Huffman tables `arg1` (DC/AC luma 0/2, chroma 1/3). Stadium 1 twin: Jpeg_BuildDspInput. */
+/* Fills the JPEG decoder input `arg0` from parsed markers `arg2` (scan data start, chroma subsampling mode, restart-marker flag) and the four Huffman
+ * tables `arg1` (DC/AC luma at 0/2, DC/AC chroma at 1/3). Called by Jpeg_DecodeImage. Stadium 1 twin: Jpeg_BuildDspInput. */
 void Jpeg_BuildDspInput(u8 *arg0, u8 *arg1, u8 *arg2) {
     S1_unk_func_80003680_sp27 *dst = (S1_unk_func_80003680_sp27 *)arg0;
     S1_JpegHuffmanTable *tables = (S1_JpegHuffmanTable *)arg1;
@@ -241,9 +241,9 @@ void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern void Storage_QueueFlashTransfer(s32, s32, s16, OSMesgQueue *, s32);
-/* Transfers `arg2` 0x80-byte flash pages between RAM `arg0` and page `arg1` with
- * Storage_QueueFlashTransfer; `arg3` 1 writes and programs each page (-1 on failure), 0 reads.
- * Stadium 1 twin: Flash_ProgramPages. */
+/* Transfers `arg2` 0x80-byte flash pages between RAM `arg0` and flash page `arg1`, one Storage_QueueFlashTransfer request per page.
+ * `arg3` 0 reads (osFlashReadArray); 1 fills the flash buffer and programs each page with osFlashWriteArray, returning -1 when programming fails.
+ * Returns 0 on success. Used by the save bank load and flush in //@src/517E0.c. Stadium 1 twin: Flash_ProgramPages. */
 s32 Flash_TransferPages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     OSMesg message;
     while (arg2 > 0) {
@@ -587,15 +587,16 @@ S1_BinArchive* BinArchive_Open(u8* romStart, u8* romEnd, s32 arg2, s32 arg3) {
     return ret;
 }
 
-/* Frees BinArchive `arg0` with main_pool_try_free. Stadium 1 twin: BinArchive_Free. */
+/* Frees BinArchive `arg0` from the main pool with main_pool_try_free (the argument register is passed through unchanged; the C prototype omits it).
+ * ResourceManager_LoadBootText frees the text archive with it after caching two files. Stadium 1 twin: BinArchive_Free. */
 void BinArchive_Free(void) {
     main_pool_try_free();
 }
 
 struct S1_BinArchive;
 struct S1_BinArchiveFile4420;
-/* Loads and decompresses archive file `arg2` from archive `arg1`'s ROM range, into the main pool
- * (`arg0` NULL) or sub-pool `arg0`. Stadium 1 twin: BinArchive_LoadFileFromRom. */
+/* Loads and decompresses file `arg2` of archive `arg1` from ROM (archive romStart + file offset, file size) into the main pool (`arg0` NULL,
+ * Asset_LoadCompressed) or sub-pool `arg0` (Asset_LoadCompressedToPool). Returns the loaded data. Stadium 1 twin: BinArchive_LoadFileFromRom. */
 u8 *BinArchive_LoadFileFromRom(S1_MainPoolState *arg0, struct S1_BinArchive *arg1, struct S1_BinArchiveFile4420 *arg2) {
     UNUSED s32 pad;
     u8 *start;

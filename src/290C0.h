@@ -45,7 +45,7 @@ typedef struct { u8 unk00[38]; u16 hp; u8 unk28[48]; } PartyCountMember;
 
 /* Function prototypes */
 void Announcer_RecordRecentLine(u16 arg0);
-void Announcer_QueueLineFromTieredPool(void *arg0);
+void Audio_QueueSoundFromTieredPool(void *arg0);
 void Announcer_CommentOnSituation(void);
 void Announcer_AttachBattleState(AudioBattleState *arg0);
 void Announcer_PlayBattleOpening(void);

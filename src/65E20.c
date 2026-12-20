@@ -151,8 +151,9 @@ extern void func_800354B4(s32, s32, s32);
 extern void func_800355E4(s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern u8 fragment17_ROM_START;
-/* Sets audio mode 1, then loads and runs the title screen (fragment 16) and returns its command word: low byte
- * 1 runs demo battles, 2 runs scene (byte 1, byte 2), anything else starts the main menu (Game_State01_TitleLoop). */
+/* Sets audio mode 1, then loads and runs the title screen (fragment 16, src/fragments/title_screen) and returns its
+ * command word: low byte 1 runs the attract demos, 2 runs scene (byte 1, byte 2), anything else starts the main menu
+ * (Game_State01_TitleLoop). */
 s32 Game_RunTitleScreen(void) {
     func_800354B4(1, 0, 0);
     func_800355E4(0x24);

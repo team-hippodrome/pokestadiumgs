@@ -234,7 +234,7 @@ void * BattleSetup_BuildPrepArgs(s32 arg0);
 void * BattleSetup_BuildBattleArgs(void);
 void * BattleSetup_CreateDemoSceneArgs(void);
 void BattleSetup_FreeDemoSceneArgs(void);
-void * BattleSetup_AllocZeroedBlock(void);
+void * BattleSetup_AllocEventBattleSides(void);
 SmallCA54 * BattleSetup_CreateCupSelectArgs(s32 arg0);
 InitCAE0 * BattleSetup_CreateGymLeaderCastleArgs(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5);
 s32 BattleSetup_GetCastleRegion(s32 arg0);

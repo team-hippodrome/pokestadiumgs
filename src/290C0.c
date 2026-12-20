@@ -327,8 +327,9 @@ u16 Audio_FilterRecentSoundId(u16 arg0) {
 }
 
 /* mkdraft:Announcer_RecordRecentLine begin */
-/* Shifts the 24-entry recent-line history gAudioRecentSoundHistory down by one and stores line `arg0` in
- * the last slot. Called by Announcer_SelectLineAvoidingRecent for the line it picks. */
+/* Shifts the 24-entry recent-line history gAudioRecentSoundHistory down by one and stores announcer line `arg0` in the last slot.
+ * Called by Announcer_SelectLineAvoidingRecent for the line it picks; Audio_FilterRecentSoundId rejects lines still in the history.
+ * Runtime: in a Free Battle turn it received 0x2000 ("Here's the first move!", diaulos translation/port.csv), a sound font 6 announcer line. */
 void Announcer_RecordRecentLine(u16 arg0) {
     s32 i;
 
@@ -373,8 +374,8 @@ s32 Announcer_SelectLineAvoidingRecent(const void *arg0) {
  }
  return 0;
 }
-/* Picks a line from candidate list `arg0` (count, then line ids) with Announcer_SelectLineAvoidingRecent
- * and passes it to Audio_QueueCommand unless the pick is 0. Stadium 1 twin: Audio_QueueSoundAvoidingRecent. */
+/* Picks a line from candidate list `sound_candidates` (u16 count, then line ids) with Announcer_SelectLineAvoidingRecent and passes it to Audio_QueueCommand unless the pick is 0.
+ * The lists passed by the commentary code in this file hold announcer line ids (0x2xxx: sound font 6, 0x3xxx: sound font 5; see the PC port's subtitles.c). Example: D_80091D10 = {0x2000 "Here's the first move!", 0x2001}, queued during a Free Battle turn. */
 void Announcer_QueueLineAvoidingRecent(const void *sound_candidates) {
     s32 v0;
     s32 masked;
@@ -399,8 +400,8 @@ void func_80028CA8_padding(void) {}
 void func_80028CA8_padding2(void) {}
 
 /**
- * Returns the node at position arg1 of a singly linked list (root->next, node fields: a, b = sound candidate list, next), stopping early at the last node. Used by Announcer_QueueLineFromTieredPool to pick a random entry.
- * Called by Announcer_QueueLineFromTieredPool (//@src/290C0.c).
+ * Returns the node at position arg1 of a singly linked list (root->next, node fields: a, b = sound candidate list, next), stopping early at the last node. Used by Audio_QueueSoundFromTieredPool to pick a random entry.
+ * Called by Audio_QueueSoundFromTieredPool (//@src/290C0.c).
  */
 s32 Audio_GetListNode(void *arg0, s32 arg1) {
     struct Node { u32 a; u32 b; struct Node *next; };
@@ -415,13 +416,13 @@ s32 Audio_GetListNode(void *arg0, s32 arg1) {
     return (s32)node;
 }
 
-/* mkdraft:Announcer_QueueLineFromTieredPool begin */
+/* mkdraft:Audio_QueueSoundFromTieredPool begin */
 
 
-/* `arg0` is {use count, current node}; nodes are {threshold, candidate list, next}. Queues a line from a
- * random node among the current one and the zero-threshold nodes after it, counts the use, and moves on
- * to the next node once the count reaches that node's threshold. func_80028EA8 uses it with D_80091B90. */
-void Announcer_QueueLineFromTieredPool(void *arg0) {
+/* `arg0` is {use count, current node}; nodes are {threshold, candidate list, next}. Queues a sound from a random node among the current one and the zero-threshold nodes after it (Audio_GetListNode, Announcer_QueueLineAvoidingRecent), counts the use, and moves to the next node once the count reaches that node's threshold.
+ * Only caller: func_80028EA8 with pool D_80091B90, which has no static caller; that pool's candidate lists (0x80091B14-0x80091B40) hold sound ids 1-0x19 rather than announcer line ids.
+ * pj64: never hit in title, menus, a Poke Cup battle turn, minigames or the Lab PC. */
+void Audio_QueueSoundFromTieredPool(void *arg0) {
     struct Node { u32 a; u32 b; struct Node *next; };
     struct Root { u32 a; struct Node *next; };
     u32 pad0;                        // FAKE: unused; holds frame word 0x2c above count; diff score 24 without it.
@@ -451,7 +452,7 @@ loop:
         ((struct Root *)arg0)->next = node->next;
     }
 }
-/* mkdraft:Announcer_QueueLineFromTieredPool end */
+/* mkdraft:Audio_QueueSoundFromTieredPool end */
 
 /**
  * Tests and sets bit (arg0 - 1) of the 256-bit bitmap D_800D2660: returns 1 if the bit was already set, otherwise sets it and returns 0. The battle audio handler passes the move id (arg1) and plays a different sound (case 14 vs 4 or 5) depending on whether the move was used before; Audio_ResetQueueAndBitmap clears the bitmap.
@@ -480,10 +481,10 @@ s32 Audio_TestAndSetMoveUsed(u32 arg0)
 }
 
 /**
- * Runs Announcer_QueueLineFromTieredPool on the phrase list D_80091B90: plays a random sound candidate list from the leading nodes and advances the list. Which battle event owns that list is not identified.
+ * Runs Audio_QueueSoundFromTieredPool on the phrase list D_80091B90: plays a random sound candidate list from the leading nodes and advances the list. Which battle event owns that list is not identified.
  * No caller in code or data found statically.
  */
-void func_80028EA8(void) { extern u8 D_80091B90[]; Announcer_QueueLineFromTieredPool(D_80091B90); }
+void func_80028EA8(void) { extern u8 D_80091B90[]; Audio_QueueSoundFromTieredPool(D_80091B90); }
 
 extern u8 D_80091C14[], D_80091CB8[], D_80091CE0[], D_80091CA8[], D_80091CD8[], D_80091CA0[], D_80091C90[], D_80091C1C[];
 extern u8 D_80091BBC[], D_80091BCC[], D_80091CF8[], D_80091D08[], D_80091D00[], D_80091CB0[], D_80091CE8[], D_80091CF0[];
@@ -1095,9 +1096,9 @@ void Announcer_Reset(void) {
     }
 }
 
-/* Stores the battle category `arg0` and request `arg1` passed to Audio_SetModeBlocking(8, ...) (via
- * Audio_StartModeChange) in D_800D2650[0]/[1], with mode-table value D_80090BA0 in [3] and [2] = (D_80090BA0 == 1);
- * clears [4] and the word at +8. */
+/* Stores the battle audio category `arg0` and request `arg1` that Audio_StartModeChange receives for audio mode 8 (battle) in D_800D2650[0]/[1]; [3] = mode-table value D_80090BA0 and [2] = (D_80090BA0 == 1); clears [4] and the word at +8.
+ * The category comes from func_8006A51C (rule set to category, //@src/6AA80.c) and the request is the battle index. Commentary code reads [2] (D_800D2652) to choose between candidate lists and [1] (D_800D2651).
+ * Called only by Audio_StartModeChange (//@src/26CC0.c). */
 void Announcer_SetBattleCategory(s32 arg0, s32 arg1) { D_800D2650[0] = arg0; D_800D2650[1] = arg1; D_800D2650[3] = D_80090BA0; if (D_80090BA0 == 1) D_800D2650[2] = 1; else D_800D2650[2] = 0; D_800D2650[4] = 0; ((unk_D_800D2650 *)D_800D2650)->unk_08 = 0; }
 
 /* Turns the announcer's queued lines on or off; set from the saved options at boot. */
@@ -1137,9 +1138,9 @@ void Announcer_AttachBattleState(AudioBattleState *arg0) {
     D_800D2608[0] = (u8 *)D_800D1C48;
     D_800D2608[1] = (u8 *)D_800D2128;
     if (D_800D1B78[0][18] != 0 || D_800D1B78[1][18] != 0) {
-        Announcer_SetSplitTeamMode(1);
+        func_8002AAD0(1);
     } else {
-        Announcer_SetSplitTeamMode(0);
+        func_8002AAD0(0);
     }
 }
 /**
@@ -1170,9 +1171,11 @@ void Announcer_DebugPrintParties(void) {
     }
 }
 
-/* Sets D_80091A18 to 1 when `arg0` is nonzero, else 0. Set from roster byte 0x12 of either side; while it
- * is on the announcer counts each side's living Pokemon with Party_CountLivingGroupMembers. */
-void Announcer_SetSplitTeamMode(u8 arg0) {
+/* Sets D_80091A18 to 1 when `arg0` is nonzero, else 0. Announcer_AttachBattleState and Announcer_UpdateBattleState pass whether roster byte 0x12 of either side is set.
+ * While it is on, Announcer_UpdateBattleState counts each side's living Pokemon with Party_CountLivingGroupMembers, which counts only the group (roster entries below or from byte 3) that holds the active member, and the remaining-Pokemon lines (0x2130/0x2131/0x2138/0x2139) are skipped.
+ * Which battle setup sets roster byte 0x12 (a side split between two players) is inferred, not observed.
+ * pj64: in a 1P vs COM Poke Cup battle a0 was 0 from both callers and roster byte 0x12 was clear on both sides; a nonzero a0 was never observed, so the purpose of D_80091A18 is not named. */
+void func_8002AAD0(u8 arg0) {
     if (arg0) {
         D_80091A18 = 1;
         return;
@@ -1209,8 +1212,8 @@ void Announcer_UpdateBattleState(s32 arg0) {
   if (*counter == 0) {
    D_800D2618[0] = D_800D1B88[0]->unk28;
    D_800D2618[1] = D_800D1B88[1]->unk28;
-   if (D_800D1B78[0][18] || D_800D1B7C[18]) Announcer_SetSplitTeamMode(1);
-   else Announcer_SetSplitTeamMode(0);
+   if (D_800D1B78[0][18] || D_800D1B7C[18]) func_8002AAD0(1);
+   else func_8002AAD0(0);
   }
   D_800D26AC[0] = D_800D1B78[0][9];
   D_800D26AC[1] = D_800D1B7C[9];
@@ -1300,9 +1303,8 @@ void func_8002B1A0(void) { Announcer_Reset(); Audio_StopBattleSfx(0, 0); }
 /* mkdraft:Announcer_PlayBattleOpening begin */
 
 
-/* Queues the announcer's opening lines for the battle category D_80090B94 and request D_80090B98 (rules
- * lines 0x310C/0x3116, category 16/17 openers 0x3115/0x3114, else D_80091900[func_800265B0(...)]) and sets
- * D_80091A14. Called once when the battle engine's first turn starts. */
+/* Queues the announcer's opening line(s) for battle category D_80090B94 and request D_80090B98 and sets D_80091A14: request 0x28 gives only 0x3117 ("Are you ready? This battle is for eager people..."); for categories outside 10-15, request 10/11 first queue 0x310C ("This free battle is about to get underway!") / 0x3116 ("The competition has just started here at the event battle site.") and categories 16/17 end with 0x3115 / 0x3114 ("...rules that have been created by the competitors."); otherwise the line is D_80091900[func_800265B0(category, request)].
+ * Line texts: SUBTITLE_ANNOUNCER_<id> in the PC port's translation/port.csv. Called when the battle engine's first turn starts. */
 void Announcer_PlayBattleOpening(void) {
     s32 index;
     s32 sel;
@@ -1382,9 +1384,8 @@ void Announcer_CommentOnBattleEnd(void) {
     }
     Audio_QueueCommand(8358);
 }
-/* Clears D_80091A18, resets the battle state and queues line 0x2226. Battle animation command 104 calls it
- * where command 105 calls Announcer_CommentOnBattleEnd; 0x2223-0x2225 are the timer-progress lines
- * chosen from Announcer_SetBattleTimerProgress's ratio. */
+/* Clears D_80091A18, refreshes the announcer battle state (Announcer_UpdateBattleState(0)), plays jingle 3 and queues line 0x2226 ("Time's up! The battle is over!").
+ * Battle animation command 104 calls it (//@src/fragments/battle_engine/fragment79_380A00.c) where command 105 calls Announcer_CommentOnBattleEnd. */
 void Announcer_CommentOnTimeUp(void) {
     D_80091A18 = 0;
     Announcer_UpdateBattleState(0);
@@ -1392,9 +1393,8 @@ void Announcer_CommentOnTimeUp(void) {
     Audio_QueueCommand(0x2226);
 }
 
-/* Stores `arg0` and `arg1` (battle timer words +0xE and +0x10 of D_8419A008) in D_80091B08/D_80091B0C.
- * Announcer_CommentOnSituation queues lines 0x2223/0x2224/0x2225 when their ratio passes 10-30%, 50-55%
- * and 85-98%. */
+/* Stores the battle timer's elapsed value `arg0` and limit `arg1` (words +0xE and +0x10 of D_8419A008, passed by func_841383B4 in //@src/fragments/battle_engine/fragment79_3A4030.c) in D_80091B08/D_80091B0C.
+ * Announcer_CommentOnSituation queues 0x2223 ("There's still plenty of time."), 0x2224 ("We've still got half the time left.") and 0x2225 ("We're almost out of time!") once each when elapsed / limit is in 0.1-0.3, 0.5-0.55 and 0.85-0.98. */
 void Announcer_SetBattleTimerProgress(s32 arg0, s32 arg1) {
     D_80091B08 = arg0;
     D_80091B0C = arg1;
@@ -1666,9 +1666,8 @@ void Announcer_CommentOnFaint(u8 arg0) {
     D_80091AD0++;
 }
 
-/* Appends battle event id `arg0` to gAudioQueuedState.event_queue (10 slots; when full the last slot is
- * overwritten). Announcer_CommentOnTurnResult consumes the queue; func_84137404 sends the events it has
- * no dedicated comment for. */
+/* Appends battle event id `arg0` to gAudioQueuedState.event_queue (10 slots; when full the last slot is overwritten).
+ * Announcer_CommentOnTurnResult switches on the queued ids to pick commentary. func_84137404 (//@src/fragments/battle_engine/fragment79_3A4030.c) sends the events that have no dedicated announcer call (send-out, removal). */
 void Announcer_QueueTurnEvent(unsigned short arg0)
 {
   gAudioQueuedState.event_queue[D_80091A2C] = arg0;
@@ -3446,8 +3445,8 @@ void Audio_UpdateCommandQueue(void) {
     }
 }
 
-/* Stores move `arg1` (0 when not positive) as side `arg0`'s selected move in D_800D1B90 (sides 0 and 1
- * only). Called by BattleMove_ResolveSelectedMoves; the announcer compares it with 214 (Sleep Talk). */
+/* Stores move `arg1` (0 when not positive) as side `arg0`'s selected move in D_800D1B90 (sides 0 and 1 only).
+ * BattleMove_ResolveSelectedMoves (//@src/fragments/battle_engine/fragment79_393CA0.c) passes the move each side resolved this turn; Announcer_CommentOnTurnResult compares it with 214 (Sleep Talk) when it handles battle event 168. */
 void Announcer_SetSelectedMove(s32 arg0, s32 arg1) { s32 *p0 = &arg0; *p0 = arg0; arg0 &= 0xFF; if (arg0 < 2) { if (arg1 <= 0) D_800D1B90[arg0] = 0; else D_800D1B90[arg0] = arg1; } }
 
 /* Queues announcer line arg0 in the battle audio command queue, ORing in the voice bank chosen by arg1
@@ -3468,8 +3467,8 @@ void Announcer_QueueLineWithBank(s32 arg0, s32 arg1) {
     Audio_QueueCommand(arg0);
 }
 
-/* Returns 1 while sequence player 4, channel 1 (the announcer voice) still has sample data to play
- * (AudioThread_GetSamplePosUntilEnd(4, 1, 0)), else 0. Audio_UpdateCommandQueue waits on the same check. */
+/* Returns 1 while sequence player 4, channel 1, layer 0 still has samples left to play (AudioThread_GetSamplePosUntilEnd(4, 1, 0)), else 0.
+ * Announcer lines play on that channel (the PC port's subtitles.c observes them there) and Audio_UpdateCommandQueue waits on the same check before the next line. No caller found statically. */
 s32 Announcer_IsSpeaking(void) {
     if (AudioThread_GetSamplePosUntilEnd(4, 1, 0) != 0) {
         return 1;

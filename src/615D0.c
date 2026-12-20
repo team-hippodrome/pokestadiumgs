@@ -10,8 +10,9 @@
 #include "4C2E0.h"
 
 
-/* Points the default Game Boy character table D_80097680 at the table for language mode
- * Game_GetLanguageMode: 1 English D_80097380, 2-3 D_80097480, 4-5 D_80097580. */
+/* Points the default Game Boy character table D_80097680 at the table for language mode Game_GetLanguageMode: 1 English (D_80097380),
+ * 2-3 French/German (D_80097480), 4-5 Italian/Spanish (D_80097580); other modes leave it unchanged.
+ * GbText_DecodeChar, GbText_EncodeChar and the string helpers use D_80097680. No caller found statically in the US build. */
 void GbText_SelectDefaultCharTable(void) {
     s32 mode;
     mode = Game_GetLanguageMode();
@@ -37,7 +38,7 @@ u16 GbData_ReadU16BE(const u8* arg0) {
 
 u32 GbData_ReadU24BE(const u8 *arg0) { return ((u32)arg0[0] << 16) | ((u32)arg0[1] << 8) | arg0[2]; }
 
-/* Writes `arg1` to `arg0` as a big-endian 16-bit value (Game Boy save byte order). */
+/* Writes `arg1` to `arg0` as a big-endian 16-bit value, the byte order of Game Boy Pokemon data. Used by the GbMon_Pack* functions. */
 void GbData_WriteU16BE(u8* arg0, s32 arg1) { arg0[0] = (arg1 >> 8) & 0xFF; arg0[1] = arg1 & 0xFF; }
 
 void GbData_WriteU24BE(u8 *arg0, s32 arg1) {
@@ -74,8 +75,9 @@ u8 GbText_DecodeCharForMode(u8 value, s32 mode) {
     return table[value];
 }
 
-/* Returns the Game Boy character code whose entry in D_80097680 equals `arg0`, or 0.
- * //!bug the u8 index never reaches 0x100, so a character missing from the table loops forever. */
+/* Returns the Game Boy character code whose entry in the current character table D_80097680 equals N64 character `arg0`.
+ * //!bug the u8 index never reaches 0x100, so a character missing from the table loops forever (observed in diaulos with the English table and an
+ * accented European trainer name). */
 s32 GbText_EncodeChar(u8 arg0) {
     //!bug: the u8 index never reaches 0x100, so a character missing from the table loops forever.
     u8 i;
@@ -159,8 +161,9 @@ s8 *GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2) {
     return result;
 }
 
-/* Decodes Game Boy name `arg1` like GbText_DecodeString, except that the player-name control character
- * 0x5D becomes the default name (text 0x41 entry 2). Inverse of GbText_EncodeTrainerName. */
+/* Decodes 0x50-terminated Game Boy name `arg1` into `arg0` like GbText_DecodeString, except that a name starting with control character 0x5D
+ * (<TRAINER> in the pret charmaps, which the Game Boy games print as "TRAINER") becomes text table 0x41 entry 2 ("TRAINER" in the US build).
+ * Inverse of GbText_EncodeTrainerName. Returns `arg0`. */
 s8 *GbText_DecodeTrainerName(s8 *arg0, u8 *arg1) {
     if (arg1[0] == 0x5D) {
         HAL_Strcpy(arg0, (s8 *)Text_GetString(0x41, 2));
@@ -170,8 +173,7 @@ s8 *GbText_DecodeTrainerName(s8 *arg0, u8 *arg1) {
     }
 }
 
-/* Encodes zero-terminated string `arg1` into Game Boy text at `arg0` with GbText_EncodeChar and
- * terminates it with 0x50. Returns `arg0`. */
+/* Encodes zero-terminated N64 string `arg1` into Game Boy text at `arg0` (GbText_EncodeChar per character) and terminates it with 0x50. Returns `arg0`. */
 u8 *GbText_EncodeString(u8 *arg0, s8 *arg1) {
     u8 *result;
     result = arg0;
@@ -239,8 +241,8 @@ void GbText_DecodeName8(void *arg0, void *arg1) {
 }
 
 extern char * func_80060F68(char *arg0, char *arg1);
-/* Copies name `arg1` into a 19-byte buffer and encodes it into Game Boy text at `arg0`
- * (GbText_EncodeString). Called by GbSave_WriteGen2BoxName. */
+/* Copies N64 string `arg1` into a 19-byte buffer and encodes it into Game Boy text at `arg0` with GbText_EncodeString.
+ * GbSave_WriteGen2BoxName uses it to write a PC box name into a Gold/Silver/Crystal save buffer (9-byte box name entries, //@src/585D0.c). */
 void GbText_EncodeBoxName(void *arg0, void *arg1) {
     char sp1C[19];
     GbText_EncodeString(arg0, func_80060F68(sp1C, arg1));
@@ -782,9 +784,11 @@ S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char*
 }
 
 extern void Save_InvalidateTypedRecord(s32, s32); extern void Util_Free(void *);
-/* Frees deck handle `arg0`; for a typed save record with pending changes (flags 0x10 / bit 1)
- * invalidates the record with Save_InvalidateTypedRecord instead of committing it like Deck_Close. */
-s32 Deck_CloseAndDiscard(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_InvalidateTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
+/* Frees deck handle `arg0`. When the handle is a typed Stadium save record (flag 0x10) that was written through it (dirty bit 1), first calls
+ * Save_InvalidateTypedRecord, which (if the record itself is dirty) writes the invalid footer "XXXX" with an inverted checksum and marks its save bank dirty.
+ * The written data stay in RAM. Deck_Close is the same with Save_CommitTypedRecord. Returns 1 when it invalidated.
+ * The Lab fragments close their record handles with it (//@src/fragments/lab_common_support/fragment39_1DA9F0.c). */
+s32 Deck_CloseAndInvalidate(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_InvalidateTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 extern s32 Save_CommitTypedRecord(s32, s32);
 extern void Util_Free(void *);
@@ -857,8 +861,8 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     return transferred;
 }
 
-/* Copies the name of species `arg1` (Species_GetName) into `arg0` and returns `arg0`.
- * Stadium 1 twin: Text_CopySpeciesName. */
+/* Copies the name of species `arg1` (text table 0, via SpeciesModel_GetName) into `arg0` and returns `arg0`.
+ * The nickname hue functions compare it with the nickname; the battle engine and minigames use it for default names. Stadium 1 twin: Text_CopySpeciesName. */
 s32 Text_CopySpeciesName(s32 arg0, s32 arg1) {
     extern char *func_80060F68(char *, char *);
     func_80060F68(arg0, Species_GetName(arg1));

@@ -116,7 +116,7 @@ void GbSave_ComputeChecksumRange(u8 *arg0, u8 *arg1, u8 *arg2);
 s32 GbSave_ReadGen1MainSave(s32 index);
 s32 GbSave_ReadGoldSilverMainSave(s32 port);
 s32 GbSave_ReadCrystalMainSave(s32 port);
-s32 GbSave_GetGiftEventFlag(u8 arg0);
+s32 GbSave_GetDecorationEventFlag(u8 arg0);
 s32 GbSave_WriteGen1SaveBlock(s32 index);
 s32 GbSave_WriteGoldSilverMainSave(s32 port);
 s32 GbSave_WriteCrystalMainSave(s32 index);

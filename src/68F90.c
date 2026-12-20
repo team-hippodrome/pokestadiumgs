@@ -108,7 +108,7 @@ extern s32 BattleSetup_SetBattleCount(s16);
 extern s32 BattleSetup_GetBattleIndex(void);
 extern s32 BattleSetup_GetStageForRoom(s32, s32, s32);
 extern s32 BattleSetup_SetStage(s32);
-extern void *BattleSetup_AllocZeroedBlock(void);
+extern void *BattleSetup_AllocEventBattleSides(void);
 extern s32 func_8006C58C(void);
 extern void *BattleSetup_BuildOrderSelectArgs(void);
 extern s32 func_8006C644(void);
@@ -156,7 +156,7 @@ void Game_State13_EventBattle(void) {
             if (context->unk_34 != NULL) {
                 fragment_a = (((u32)D_81700000 & 0x0FF00000) >> 20) - 16;
                 fragment_b = (((u32)D_81600000 & 0x0FF00000) >> 20) - 16;
-                ((SceneSub68F90 *)context->unk_34)->unk_00 = (s32)BattleSetup_AllocZeroedBlock();
+                ((SceneSub68F90 *)context->unk_34)->unk_00 = (s32)BattleSetup_AllocEventBattleSides();
                 Fragment_Load(fragment_a, fragment18_ROM_START, fragment19_ROM_START);
                 Fragment_Load(fragment_b, fragment11_ROM_START, fragment12_ROM_START);
                 mode = Fragment_LoadAndCall((((u32)D_82B00000 & 0x0FF00000) >> 20) - 16,

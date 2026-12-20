@@ -246,9 +246,9 @@ void Font_StateSetLineHeight(u8 *arg0, s32 arg1) {
     arg0[0x79] = (u8)arg1;
 }
 
-/* Maps a two-byte JIS/EUC-JP code (high bits masked) to a glyph index: ASCII and JIS symbols via
- * D_80126F5C/D_80126F60, digits, Latin letters, hiragana/katakana via D_80126F64; 0x2574 -> 0xFF.
- * Used by Font_GetGlyphIndex for font mode 0 (Japanese fonts). Stadium 1 twin: Font_GetGlyphIndex. */
+/* Maps a two-byte EUC-JP character code to a glyph index (the 0x7F7F mask turns it into JIS X 0208): ASCII and JIS symbols through D_80126F5C/D_80126F60,
+ * full-width digits and Latin letters by offset, hiragana/katakana through D_80126F64; 0x2574 gives 0xFF.
+ * Font_GetGlyphIndex uses it when the font table mode byte is 0 (Japanese fonts). Stadium 1 twin: Font_GetGlyphIndex. */
 s32 Font_GetJisGlyphIndex(u16 arg0) {
     s32 result;
     s32 index;
@@ -266,8 +266,8 @@ s32 Font_GetJisGlyphIndex(u16 arg0) {
     return result;
 }
 
-/* Maps a single-byte code to a glyph index for font mode 1 (US fonts): 0x20-0x7F via
- * D_80126F5C, 0x90-0xFF via D_80126F60, otherwise 0. */
+/* Maps a single-byte character code to a glyph index for font mode 1 (the single-byte fonts of the US and European builds): 0x20-0x7F through D_80126F5C,
+ * 0x90-0xFF through D_80126F60, anything else 0. Called by Font_GetGlyphIndex. */
 s32 Font_GetAnkGlyphIndex(u16 arg0) {
     s32 result;
     s32 code;
@@ -885,8 +885,9 @@ void Font_TagEnvColor(u8 *arg0, u8 *arg1) {
     }
 }
 
-/* Handles a <COL2 ...> markup tag: LOAD/PUSH r g b a pushes a prim color with Font_StateSetPrimColor
- * and toggles two-cycle texturing when it differs from the base color; POP pops it. */
+/* Handles a <COL2 ...> markup tag: LOAD or PUSH r g b a sets the font primitive color with Font_PushPrimColor (LOAD replaces the top, PUSH pushes),
+ * enabling two-cycle texturing when the color differs from the state's base color and disabling it when it matches again; POP pops the color.
+ * Dispatched as tag 2 by Text_ProcessMarkupTag in the draw pass. */
 void Text_ApplyCol2Tag(u8 *arg0, u8 *arg1) {
     u8 buffer[0x20];
     s32 type;
@@ -934,8 +935,9 @@ void Text_ApplyCol2Tag(u8 *arg0, u8 *arg1) {
 extern void _bzero(void *, s32);
 extern s32 Texture_GetWidth(u16 *);
 extern s32 Texture_GetHeight(u16 *);
-/* Handles a <TEX n> markup tag: looks up item group n of the font state; with `append` set queues
- * its texture at (*x, `y` - height/2), and advances *x by the texture width plus letter spacing. */
+/* Handles a <TEX n> markup tag: looks up item group n of font state `state`; when the group has a texture it advances *`x` by the texture width plus
+ * the letter spacing and, with `append` set (draw pass), queues the texture at (*`x`, `y` - height / 2) on the group's list for drawing.
+ * Dispatched as tag 3 by Text_ProcessMarkupTag in both passes. */
 void Text_ApplyTexTag(u8 *state, u8 *input, s32 *x, s32 y, s32 append) {
     u8 buffer[32];
     s32 index;
@@ -996,8 +998,9 @@ s32 Font_StateSetLetterSpacing(u8 *arg0, s32 value) { if (Game_GetLanguageMode()
  */
 s32 Font_TagLetterSpacing(u8 *arg0, u8 *arg1) { u8 temp[0x20]; Font_NextTagToken(temp, arg1); return Font_StateSetLetterSpacing(arg0, Font_ParseTagInt(temp)); }
 
-/* Parses the two numeric arguments of a <FACE a b> tag into D_80094FA0 and D_80094FA4 (-1 when
- * absent), which Text_GetFaceTagArgs returns. */
+/* Parses the two numeric arguments of a <FACE a b> markup tag into D_80094FA0 and D_80094FA4 (-1 when absent); Text_GetFaceTagArgs returns them.
+ * Trainer dialogue strings begin with such a tag (e.g. "<FACE,23,0>" in text table 0x65, Will's lines).
+ * Dispatched as tag 5 by Text_ProcessMarkupTag in the scan pass. */
 void Text_ParseFaceTagArgs(u8 *text) {
     u8 buffer[0x20];
 
@@ -1049,9 +1052,10 @@ void Text_ParseStatusTriggerTagArg(u8 *arg0) {
     }
 }
 
-/* Reads one markup tag body (up to '>') and dispatches it by Text_LookupMarkupTag. With `draw`
- * set applies FONT/COL1/COL2/TEX/LINE/DIST; otherwise only collects FACE, WAZA/KOKA and status
- * icon arguments. Returns the input pointer past the tag. */
+/* Reads one markup tag body (up to '>') from `input` and dispatches it by Text_LookupMarkupTag. With `draw` set it applies FONT, COL1, COL2, TEX, LINE
+ * and DIST to font state `state`. Without it (measure and scan passes) it applies FONT, TEX and DIST, which change widths, and records the arguments of
+ * FACE and of the battle-trigger tags: WAZA (D_80094FA8 = 8) and KOKA (12) through Text_ParseIconTagArgs, the status/weather tags NEMURI..SUNA
+ * (D_80094FA8 = 6, D_80094FB0 = 1-16) through Font_TagStatusIcon. Returns the input pointer past the tag. */
 u8 *Text_ProcessMarkupTag(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     u8 token[32];
     u8 buffer[128];
@@ -1557,8 +1561,7 @@ void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...) {
 }
 
 
-/* Draws character `arg2` at (`arg0`, `arg1`) with the current font state D_80126F50
- * (Font_DrawGlyph with draw set). */
+/* Draws character `arg2` at (`arg0`, `arg1`) with the current font state D_80126F50 (Font_DrawGlyph with draw set). */
 void Font_DrawChar(s32 arg0, s32 arg1, s32 arg2) {
     Font_DrawGlyph(D_80126F50, arg0, arg1, arg2, 1);
 }

@@ -321,8 +321,9 @@ s32 ModelAnim_IsAnimationDone(S1_unk_D_86002F58_004_000 *arg0) { return ModelAni
 
 s32 ModelAnim_IsFinished(S1_unk_D_86002F58_004_000 *arg0) { return arg0->unk_040.unk_08 >= ((arg0->unk_040.unk_04->unk_0A - 1) << 16); }
 
-/* Returns the integer frame (position + speed) >> 16 of arg0's transform animation, the inverse of ModelAnim_SetFrame.
- * SceneModel_UpdateAnimationState and the minigames read it. */
+/* Returns the integer animation frame (position + speed) >> 16 of model arg0's transform animation, the frame the
+ * next step reaches; the inverse of ModelAnim_SetFrame. Operation fully determined by the body. SceneModel_UpdateAnimationState
+ * and the minigames (Furret, Delibird) compare it with frame numbers. */
 s32 ModelAnim_GetFrame(S1_unk_D_86002F58_004_000 *arg0) { s32 value = arg0->unk_040.unk_08 + arg0->unk_040.unk_0C; return (s16)(value >> 16); }
 
 s32 ModelAnim_ResolveEventIndex(s32 arg0, EventIndex* arg1, s32 arg2) { EventIndex* temp_v0 = &arg1[arg2]; s32 ret; if (arg0 < temp_v0->keyCount) { ret = arg0 + temp_v0->baseIndex; } else { ret = (temp_v0->baseIndex + temp_v0->keyCount) - 1; } return ret; }

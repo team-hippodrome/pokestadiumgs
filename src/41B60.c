@@ -121,8 +121,9 @@ void Fragment_RelocateAndCommitResource(S1_MainPoolState* arg0, u32 arg1, S1_Fra
     MainPool_ResetStateToOffset(arg0, ((u32)arg2 + arg2->sizeInRam) - (u32)arg0->listHeadR);
 }
 
-/* Loads archive entry `arg3` of archive header `arg2` with Fragment_LoadResourceFromRomRange:
- * ROM range starts at entry offset + archive ROM base (arg2[1]) and spans the entry size (arg3[1]). */
+/* Loads archive entry `arg3` of archive header `arg2` into sub-pool `arg0`/`arg1` with Fragment_LoadResourceFromRomRange: the ROM range starts at
+ * the entry offset (arg3[0]) plus the archive ROM base (arg2[1]) and spans the entry size (arg3[1]).
+ * Called by BinArchive_LoadFileToPool when the entry is not resident or cached. */
 s32 BinArchive_LoadEntryFromRom(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 arg4, s32 arg5) {
     s32 sum1 = arg3[0] + arg2[1];
     s32 sum2 = sum1 + arg3[1];

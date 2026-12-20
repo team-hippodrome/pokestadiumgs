@@ -183,9 +183,10 @@ void *GeoNode_CreateLight(S1_MainPoolState *pool, void *storage, s16 pitch, s16 
     return light;
 }
 
-/* Turns directional light node arg0 into a point light: sets its position to arg1, the bytes Geo_NodeLight
- * emits as the point light's attenuation factors to arg2, arg3 and arg4, and sets overrideDirection.
- * GeoLight_SetDirection switches it back. */
+/* Turns directional light node arg0 into a point light: sets its position to arg1, the constant, linear and quadratic
+ * attenuation bytes that Geo_NodeLight writes into the point light (Light_t kc, kl, kq) to arg2, arg3 and arg4, and sets
+ * overrideDirection, which makes Geo_NodeLight emit a point light. GeoLight_SetDirection switches it back. My Room sets
+ * its lights of kinds 19-21 with it. */
 void GeoLight_SetPointLight(SceneDirectionalLight *arg0, S1_Vec3s *arg1, u8 arg2, u8 arg3, u8 arg4) {
     if (arg0 != NULL) {
         arg0->direction = *arg1;
@@ -565,8 +566,9 @@ void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8
     }
 }
 
-/* Appends arg1 to the end of arg0's circular child list (unk_0C first child, unk_04 prev and unk_08 next sibling).
- * Same as Stadium 1's GraphNode_AppendChild. */
+/* Appends node arg1 to the end of node arg0's circular child list (unk_0C first child, unk_04 previous and unk_08 next
+ * sibling); does nothing when either is NULL. Operation fully determined by the body. register_graph_node uses it to
+ * attach every node a geo layout creates. */
 void GraphNode_AppendChild(S1_GraphNode *arg0, S1_GraphNode *arg1) {
     S1_GraphNode *temp_v0;
     S1_GraphNode *temp_v1;

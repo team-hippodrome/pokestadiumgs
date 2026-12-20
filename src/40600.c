@@ -36,8 +36,9 @@ void geo_layout_cmd_2A(void) {
 }
 
 // 0x01: end of a layout: return from the last branch and link
-/* Geo layout command 0x01: ends a layout by unwinding to the frame of the last branch and link, restoring the
- * saved node index (D_80126518), frame base (D_8012651E) and return address. Same role as Stadium 1's geo_layout_cmd_end. */
+/* Geo layout command 0x01 (entry 1 of the command table D_80094BB4): ends a layout by unwinding to the frame of the
+ * last branch and link, restoring the saved node index (D_80126518), frame base (D_8012651E) and return address. At the end
+ * of the top-level layout the restored address is 0, which stops process_geo_layout. */
 void geo_layout_cmd_end(void) {
     s16 temp_v0;
     D_8012651A = D_8012651E;
@@ -57,8 +58,9 @@ void geo_layout_cmd_jump(void) {
 }
 
 // 0x03: branch
-/* Geo layout command 0x03: pushes the address of the next command (current + 8) and jumps to the segmented
- * address in the command's second word; geo_layout_cmd_return pops it. Same as Stadium 1's geo_layout_cmd_branch. */
+/* Geo layout command 0x03 (entry 3 of the command table D_80094BB4): pushes the address of the next command
+ * (current + 8) and jumps to the segmented address in the command's second word; geo_layout_cmd_return (0x04) pops it.
+ * Operation fully determined by the body. */
 void geo_layout_cmd_branch(void) {
     s32 (*command)[2] = (s32 (*)[2])D_80126520;
     D_80126458[D_8012651A] = D_80126520 + 8;
@@ -128,8 +130,9 @@ void geo_layout_cmd_attach_node(void) {
     D_80126520 += 8;
 }
 
-/* Geo layout command: sets the callback and callback data of the current node (D_80126498[D_80126518]) with
- * GeoNode_SetCallback, then advances 12 bytes. Same as Stadium 1's geo_layout_cmd_set_callback. */
+/* Geo layout command 0x08 (entry 8 of the command table D_80094BB4): sets the callback and callback data of the
+ * current node (D_80126498[D_80126518]) with GeoNode_SetCallback, then advances 12 bytes. Operation fully determined by
+ * the body. */
 void geo_layout_cmd_set_callback(void) {
     S1_unk_D_800ABE00_cmd8 *cmd = (S1_unk_D_800ABE00_cmd8 *)(u32)D_80126520;
     S1_GraphNode *node = (S1_GraphNode *)D_80126498[D_80126518];

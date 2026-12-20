@@ -314,7 +314,7 @@ struct S1_unk_D_86002F58_004_000 {
     /* 0x000 */ S1_GraphNode unk_000;
     /* 0x018 */ s16 animType; // Model_InitDisplayObject's arg1
     /* 0x01A */ s16 modelId; // Model_InitDisplayObject's arg2; a species id in most battle-scene consumers
-    /* 0x01C */ u8 textureMode; // Model_SetMaterialTextureMode
+    /* 0x01C */ u8 textureMode; // Model_SetEnvMapMode
     /* 0x01D */ u8 materialAlpha; // Model_SetMaterialAlpha
     /* 0x01E */ S1_Vec3s unk_01E;			//	total Rotation
     /* 0x024 */ S1_Vec3f unk_024;			//	global Position

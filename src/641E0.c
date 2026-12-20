@@ -26,8 +26,8 @@ s32 *Item_GetName(u8 arg0) {
     return var_v1;
 }
 
-/* Returns the name of Red/Blue/Yellow item `arg0` from text file 0xA (MASTER BALL, ULTRA BALL, GREAT
- * BALL, POKe BALL, TOWN MAP, ...), or the empty string D_800A5154. Gen 1 counterpart of Item_GetName. */
+/* Returns the name of Red/Blue/Yellow item `arg0` from text file 0xA (MASTER BALL, ULTRA BALL, GREAT BALL, POKe BALL, TOWN MAP, ...), or the empty string D_800A5154. Gen 1 counterpart of Item_GetName (text file 8).
+ * Called by the Lab support code (//@src/fragments/lab_common_support/fragment39_1DA9F0.c). */
 s32 *Item_GetGen1Name(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
@@ -190,8 +190,8 @@ u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
  */
 u8 Pokemon_GetPreEvolution(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index * 12]; return 0; }
 
-/* Returns species `arg0`'s evolution list pointer (word +4 of its 12-byte D_8009D278 row; 3-byte
- * {method, parameter, target} records), or 0 for an invalid species. */
+/* Returns species `arg0`'s evolution list pointer (word +4 of its 12-byte D_8009D278 row; 3-byte {method, parameter, target} records ending with method 0, method 1 = level), or 0 for an invalid species. Bulbasaur's list is {1, 16, Ivysaur}.
+ * Read by Pokemon_FindEvolutionMethod, the Lab evolution check (which ignores it for a held Everstone) and the Academy. */
 s32 Pokemon_GetEvolutions(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D27C + index * 12); return 0; }
 
 /**
@@ -217,8 +217,8 @@ s32 Pokemon_CanLearnGen2MachineMove(u8 arg0, u8 arg1) {
     return Pokemon_CanLearnGen2Machine(a, func_80062F98(arg1));
 }
 
-/* Returns bit `arg1` - 1 of species `arg0`'s Red/Blue TM/HM bitfield (D_800998AC, 9 bytes per species,
- * species 1-151, machines 1-55). Pokemon_CanLearnGen1Machine adds the per-species exceptions. */
+/* Returns bit `arg1` - 1 of species `arg0`'s Red/Blue TM/HM bitfield (D_800998AC, 9 bytes per species, species 1-151, machines 1-55); Bulbasaur's row matches its Red/Blue TM/HM list.
+ * Pokemon_CanLearnGen1Machine adds the per-species exceptions; also called by the Academy. */
 s32 Pokemon_CheckGen1MachineTable(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0x98) && (arg1 > 0) && (arg1 < 0x38)) { bit_index = arg1 - 1; return (D_800998AC[index * 9 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
 
 s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine)
@@ -297,17 +297,16 @@ void func_80063EE4(u8 arg0, u8 arg1) {
     Pokemon_CheckGen1MachineTable(a, func_80063044(arg1));
 }
 
-/* Returns Pokemon_CanLearnGen1Machine(`arg0`, func_80063044(`arg1`)): whether species `arg0` can learn
- * move `arg1` from a Red/Blue/Yellow TM or HM. */
+/* Returns Pokemon_CanLearnGen1Machine(`arg0`, func_80063044(`arg1`)): whether species `arg0` can learn move `arg1` from a Red/Blue/Yellow TM or HM.
+ * Used by the move legality check func_80064248 and the Lab PC. */
 s32 Pokemon_CanLearnMoveByGen1Machine(u8 arg0, u8 arg1) {
     u8 a = arg0;
     return Pokemon_CanLearnGen1Machine(a, func_80063044(arg1));
 }
 
 
-/* Returns the level at which `species` learns `move` by level-up up to `level`, from its {level, move,
- * version mask} learnset; an entry counts when its mask & `mask` has a bit in 0x7F, or 0x80 with
- * `level` >= its level. Mask bits from Pokemon_GetMoveLearnLevelForVersion: 1 RBY, 2 Yellow, 4 GS, 8 C. */
+/* Returns the level at which `species` learns `move` by level-up up to `level` (100 when `flag` is set, `level` >= 5 and the row is the species' own), from its {level, move, version mask} learnset; an entry counts when its mask & `mask` has a bit in 0x7F, or 0x80 with `level` >= its level. Returns 0 if none.
+ * Mask bits from Pokemon_GetMoveLearnLevelForVersion: 1 Red/Blue, 2 Yellow, 4 Gold/Silver, 8 Crystal (Bulbasaur's Growl is level 1 with mask 3 and level 4 with mask 0xC). */
 s32 Pokemon_FindLevelUpMoveLevel(u8 species, u8 move, u8 level, u8 mask, u8 flag) {
     u8 limit = level;
     LearnEntry *p;
@@ -461,9 +460,8 @@ loop_3:
   return 0;
 }
 
-/* Returns func_80064248(`arg0`, `arg1`, `arg2`, 0xFF): whether species `arg0` at level `arg2` can know
- * move `arg1` from any version's learnset, TM/HM, Sketch or a pre-evolution. Used for the battle
- * engine's illegal-move (pink name) check and random/demo team move picks. */
+/* Returns func_80064248(`arg0`, `arg1`, `arg2`, 0xFF): whether species `arg0` at level `arg2` can know move `arg1` from any version's learnset, a Gen 2 or Gen 1 TM/HM, Sketch, or a pre-evolution.
+ * The battle engine (func_84138658) flags each brought Pokemon move that fails it (the illegal moveset check); also used by battle order selection, the Academy and the debug Pokemon editors. */
 s32 Pokemon_IsMoveLegal(s32 arg0, s32 arg1, s32 arg2) {
     return func_80064248(arg0 & 0xFF, arg1 & 0xFF, arg2 & 0xFF, 0xFF);
 }
@@ -515,8 +513,8 @@ s32 Pokemon_IsShinyDvs(s32 arg0) { s32 *value = &arg0; if (((*value) & 0x2FFF) =
  */
 s32 HpBar_GetColorClass(u16 arg0, u16 arg1) { s32 value; if (arg0 == 0) return 3; value = ((s32)(arg0 * 0x30) / (s32)arg1) & 0xFFFF; if (value >= 0x18) return 0; if (value >= 0xA) return 1; return 2; }
 
-/* Pokerus state from Pokemon byte +0x20 `arg0`: 1 when the low nibble (days left) is nonzero (shown as
- * POKeRUS, text 38 entry 20), 2 when only the strain nibble is set (cured), 0 for never infected. */
+/* Pokerus state from Pokemon byte +0x20 `arg0`: 1 when the low nibble (days left) is nonzero, 2 when only the strain nibble is set (cured), 0 for never infected.
+ * The Lab summary (//@src/fragments/lab_ui_support/fragment37_code.c) shows "POKeRUS" (text file 38 entry 20) for state 1. */
 s32 Pokemon_GetPokerusState(s32 arg0) { s32 temp_v0 = arg0 & 0xFF; s32 *value = &arg0; if (temp_v0 & 0xF) return 1; if (temp_v0 & 0xF0) return 2; return 0; }
 
 s32 func_80064650(arg0, arg1) u16 arg0; u8 arg1; { s32 value = arg1; if (arg0 == 0) return 1; if (value == 0) return 0; if (value & 7) return 2; if (value & 8) return 3; if (value & 0x10) return 4; if (value & 0x20) return 5; return 6; }
@@ -532,8 +530,8 @@ s32 func_80064650();
  */
 void Pokemon_GetStatusText(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; Text_GetString(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
 
-/* Display species of Unown letter `arg0`: 201 for A (1), else `arg0` + 252 (B = 254 ... Z = 278).
- * Called by Pokemon_GetDisplaySpecies. */
+/* Display species of Unown letter `arg0` (1 = A ... 26 = Z): 201 for A, else `arg0` + 252 (B = 254 ... Z = 278), the Unown form ids that SpeciesTable_GetIndex maps to Unown's row.
+ * Called by Pokemon_GetDisplaySpecies and the Pokedex. */
 s32 Unown_GetDisplaySpecies(s32 arg0) {
     s32 *ptr = &arg0;
     s32 value = *ptr & 0xFF;
@@ -575,8 +573,8 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
     return result;
 }
 
-/* Returns the name of species `arg0` (Species_GetName, text file 0), or the empty string D_800A5160.
- * Callers compare it with a nickname to detect an unnamed Pokemon. */
+/* Returns the name of species `arg0` (SpeciesModel_GetName: text file 0, entry `arg0` - 1), or the empty string D_800A5160.
+ * Callers compare it with a nickname to detect an unnamed Pokemon or print it in battle and editor screens. */
 s32 Pokemon_GetSpeciesName(u8 arg0) {
     void *v;
     v = Species_GetName(arg0);
@@ -586,8 +584,8 @@ s32 Pokemon_GetSpeciesName(u8 arg0) {
     return (s32)&D_800A5160;
 }
 
-/* Returns species `arg0`'s level-up learnset pointer (word +8 of its 12-byte D_8009D278 row), or 0 for an
- * invalid species. Called by Pokemon_ValidateMovesForGbPort. */
+/* Returns species `arg0`'s level-up learnset pointer (word +8 of its 12-byte D_8009D278 row; 3-byte {level, move, version mask} entries ending with level 0), or 0 for an invalid species.
+ * Called by Pokemon_ValidateMovesForGbPort, the move relearner, the Lab and the Academy. */
 s32 Pokemon_GetLearnset(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D280 + index * 12); return 0; }
 
 /**

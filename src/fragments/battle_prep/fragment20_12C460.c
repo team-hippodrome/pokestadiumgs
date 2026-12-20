@@ -4176,7 +4176,7 @@ void func_8260F4E4(void *arg0) {
 
 extern s32 Pokemon_IsShinyDvs(s32);
 extern s32 func_80064728(void *);
-extern s32 SceneObject_GetModelVariant(s32, u16);
+extern s32 Pokemon_GetSmeargleVariant(s32, u16);
 s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     struct ResultSlot {
         s32 value;
@@ -4195,7 +4195,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     result.value = -1;
     temp_s5 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)arg0 + 0x16));
     temp_s6 = func_80064728(arg0);
-    temp_s7 = SceneObject_GetModelVariant(*(u8 *)arg0, *(u16 *)((u8 *)arg0 + 0x16));
+    temp_s7 = Pokemon_GetSmeargleVariant(*(u8 *)arg0, *(u16 *)((u8 *)arg0 + 0x16));
     i = 0;
     if (arg2 > 0) {
         ptr = arg1;
@@ -4203,7 +4203,7 @@ loop_2:
         entry = *ptr;
         temp_s2 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)entry + 0x16));
         temp_s3 = func_80064728(entry);
-        temp_v0 = SceneObject_GetModelVariant(*(u8 *)entry, *(u16 *)((u8 *)entry + 0x16));
+        temp_v0 = Pokemon_GetSmeargleVariant(*(u8 *)entry, *(u16 *)((u8 *)entry + 0x16));
         if ((temp_s6 == temp_s3) && (temp_s5 == temp_s2) && (temp_s7 == temp_v0)) {
             result.value = i;
         } else {

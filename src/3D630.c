@@ -12,8 +12,9 @@ void GeoRender_SetCombineMode(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1
                       GCCc1w1(arg1->unk_09, arg1->unk_0C, arg1->unk_0E, arg1->unk_0B, arg1->unk_0D, arg1->unk_0F));
 }
 
-/* Emits the color combiner for material combine mode arg1 from table D_80094AAC. When the primitive level
- * arg2 is 0xFF the second cycle's alpha inputs become (0 - 0) * 0 + COMBINED. Called by GeoRender_ApplyMaterialState. */
+/* Emits the color combiner for material combine mode arg1 from the table D_80094AAC through GeoRender_SetCombineMode.
+ * When the primitive level arg2 is 0xFF the second cycle's alpha inputs become (0 - 0) * 0 + COMBINED. Called by
+ * GeoRender_ApplyMaterialState. Operation fully determined by the body. */
 void GeoRender_SetCombineModeFromTable(Gfx *arg0, u8 arg1, u8 arg2) {
     S1_arg1_func_81407874_014_000_010 local;
     local = D_80094AAC[arg1];
@@ -197,9 +198,11 @@ void GeoRender_SelectMaterialSlot(s16 slot) {
     }
 }
 
-/* Sets the material state's textureVariant to its flags byte (unknown02) for texture formats 1-3, 7 and 0x84,
- * otherwise to 0. Called by GeoRender_SubmitMaterial. Stadium 1's GeoRender_SetTextureMode tests format 6 instead of 7. */
-void GeoRender_SetTextureMode(s16 arg0) {
+/* Selects the environment map of the material being submitted: sets D_801261B0.textureVariant to the material's byte
+ * unknown02 for texture formats 1-3, 7 and 0x84, otherwise to 0. GeoRender_SubmitMaterial then draws a material with a
+ * nonzero variant through GeoRender_EnableTextureGeneration, which loads the 32x32 reflection texture D_1000000 (variant 1)
+ * or D_10019D0 (variant 2) and turns on G_TEXTURE_GEN. Stadium 1's GeoRender_SelectEnvMapVariant tests format 6 instead of 7. */
+void GeoRender_SelectEnvMapVariant(s16 arg0) {
     if (((arg0 > 0) && (arg0 < 4)) || (arg0 == 0x84) || (arg0 == 7)) {
         D_801261B0.textureVariant = D_801261B0.unknown02;
         return;
@@ -225,7 +228,7 @@ s16 GeoRender_ResolveRenderLayer(s16 arg0) {
 
 void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
     if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) {
-        GeoRender_SetTextureMode(format);
+        GeoRender_SelectEnvMapVariant(format);
         GeoRender_SelectMaterialSlot(GeoRender_ResolveRenderLayer(format));
         D_801261A8 = 0;
         if (D_801263A8->unknown00 == 0) {
