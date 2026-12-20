@@ -66,8 +66,8 @@ typedef struct unk_D_800CD020 {
 /* Function prototypes */
 void func_80001684(void *arg0, void *arg1, s32 arg2);
 void Vi_SelectMode(s8 arg0, s8 arg1);
-void func_8000177C(unk_func_80001FA8 *req);
-s32 func_800017F8(void);
+void DisplayWorker_SetBufferConfig(unk_func_80001FA8 *req);
+s32 DisplayWorker_ProcessFrame(void);
 void DisplayWorker_DrainEvents(void);
 void func_80001CA8(void);
 void func_80001CD4(void);
@@ -79,16 +79,16 @@ void Display_WaitForCompletion(void);
 void Display_QueueFramebufferRequest(s32 arg0);
 void Display_WaitForFrames(s32 arg0);
 s32 func_80001FE4(void);
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
 u8 func_80002014(void);
 void Display_ApplyPendingVideoMode(void);
-s32 func_8000204C(void);
+s32 Display_IsFrameReady(void);
 void Display_EnableBlackout(void);
 void func_80002084(void);
 f32 func_80002090(void);
 
 
-void func_80001B20(UNUSED void *arg0);
+void DisplayWorker_ThreadMain(UNUSED void *arg0);
 s32 func_80001CDC(s32 arg0);
 void func_80001FA8(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6, s32 arg7);
 

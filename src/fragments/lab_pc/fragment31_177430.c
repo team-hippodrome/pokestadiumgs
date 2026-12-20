@@ -54,8 +54,8 @@ void func_882041F0(void) {
     ((F31Menu *)&D_88234680)->unk8 = 0;
     ((F31Menu *)&D_88234680)->x = 0x44;
     ((F31Menu *)&D_88234680)->w = 0x138;
-    ((F31Menu *)&D_88234680)->y = (600.0f / func_80001FF0()) + ((600.0f / func_80001FF0()) > 0.0f ? 0.5f : -0.5f);
-    ((F31Menu *)&D_88234680)->h = (3000.0f / func_80001FF0()) + ((3000.0f / func_80001FF0()) > 0.0f ? 0.5f : -0.5f);
+    ((F31Menu *)&D_88234680)->y = (600.0f / Display_GetRefreshRate()) + ((600.0f / Display_GetRefreshRate()) > 0.0f ? 0.5f : -0.5f);
+    ((F31Menu *)&D_88234680)->h = (3000.0f / Display_GetRefreshRate()) + ((3000.0f / Display_GetRefreshRate()) > 0.0f ? 0.5f : -0.5f);
     if (func_8800005C() != 0) {
         D_88234694.g = 0;
         D_88234694.b = 0;
@@ -84,7 +84,7 @@ extern void Input_SetRepeatController(s32);
 
 
 // k frames at 60 fps, scaled to the current frame rate and rounded half away from zero.
-#define FPS_ROUND(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
+#define FPS_ROUND(k) ((f32)(k) * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
 #define P ((u8 *)&D_88234680)
 #define S16(o) (*(s16 *)(P + (o)))
 #define S32(o) (*(s32 *)(P + (o)))
@@ -154,7 +154,7 @@ void func_88204400(void) {
                 S32(0x1C) = (s32)D_88000E4C;
                 S32(0x28) = 7;
                 func_88200134(0, 0);
-                S16(6) = (s32)(2880.0f / func_80001FF0() + ((2880.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f));
+                S16(6) = (s32)(2880.0f / Display_GetRefreshRate() + ((2880.0f / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f));
             } else {
                 func_88002720(&D_88234688, 5, &D_8823468C);
             }

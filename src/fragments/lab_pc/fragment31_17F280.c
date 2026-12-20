@@ -61,7 +61,7 @@ void func_8820C114(u8 slot, s32 list) {
     /* Keep the count query and two-call rounding expression inline. */
     func_88001C6C(&((F31SelectionState*)D_88234710)->records[slot],
                  func_88A007BC(((F31SelectionState*)D_88234710)->list[slot]), 8, 125, 27, 14,
-                 (s32)(600.0f / func_80001FF0() + (0.0f < (600.0f / func_80001FF0()) ? 0.5f : -0.5f)),
+                 (s32)(600.0f / Display_GetRefreshRate() + (0.0f < (600.0f / Display_GetRefreshRate()) ? 0.5f : -0.5f)),
                  43, 43, flags, 70);
 }
 

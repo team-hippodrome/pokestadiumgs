@@ -200,7 +200,7 @@ extern u8 *D_86A46490[10];
 extern u8 *D_86A464B8;
 extern Color_RGBA8_u32 D_86A464C0[6];
 extern s32 main_pool_get_available(void);
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern void Save_EnsureBankLoaded(s32);
 extern void func_8005493C(u16 *);
 extern void func_87F0C650(u8 *);
@@ -249,7 +249,7 @@ void func_86A004B4(void) {
     Fragment60Unk46578Entry *entry0;
     Fragment60Unk46578Obj *obj46578;
 
-    if (func_80001FF0() == 60) {
+    if (Display_GetRefreshRate() == 60) {
         D_86A0F8E0 = 1;
         D_86A0F8E4 = 30;
         D_86A45AC8 = 19.349998f;

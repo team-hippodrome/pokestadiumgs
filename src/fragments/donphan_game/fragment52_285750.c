@@ -85,8 +85,8 @@ extern void func_87F04314(s32, s32, s32, void *, s32, s32, s32, s32, s32, void *
 
 void func_86407610(void) {
     ((u8 *)D_86416C00)[0xC] &= 0xFF7F;
-    *(f32 *)((u8 *)D_86416C00 + 0) = D_86409C38 / (f32)func_80001FF0();
-    *(f32 *)((u8 *)D_86416C00 + 4) = 51.0f / (f32)func_80001FF0();
+    *(f32 *)((u8 *)D_86416C00 + 0) = D_86409C38 / (f32)Display_GetRefreshRate();
+    *(f32 *)((u8 *)D_86416C00 + 4) = 51.0f / (f32)Display_GetRefreshRate();
     *(s32 *)((u8 *)D_86416C00 + 8) = 9;
     func_87F0455C();
     func_87F04314(0, 0, 0, D_86409BD0, 12, 0, 10, 5, 3, (u8 *)D_86416C00 + 0x14, D_864097F0, D_864097F4);

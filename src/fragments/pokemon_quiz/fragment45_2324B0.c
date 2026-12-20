@@ -70,7 +70,7 @@ void TextMode8_InitCpuAnswerSettings(void) {
     row = (TextMode8AnswerRow *)D_8AB12CB0;
     for (i = 0; i < 4; i++) {
         delay_draw = func_8AB023EC(upper_delay - lower_delay + 1);
-        row->delay_frames = (func_80001FF0() / 2) * (lower_delay + delay_draw);
+        row->delay_frames = (Display_GetRefreshRate() / 2) * (lower_delay + delay_draw);
         row->correct_chance = func_8AB023EC(upper_chance - lower_chance + 1) + lower_chance;
         row++;
     }
@@ -791,7 +791,7 @@ s32 func_8AB0F0A8(s32 arg0) {
     case 1:
         func_8AB01728();
         TextMode8_HandleAnswerInput();
-        if (D_8AB17240 % (func_80001FF0() / 4) == 0) {
+        if (D_8AB17240 % (Display_GetRefreshRate() / 4) == 0) {
             D_8AB1269C--;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -801,7 +801,7 @@ s32 func_8AB0F0A8(s32 arg0) {
                 D_8AB17230 = 1;
             }
         }
-        if (D_8AB17240 % ((func_80001FF0() / 4) * 2) == 0) {
+        if (D_8AB17240 % ((Display_GetRefreshRate() / 4) * 2) == 0) {
             n = D_8AB1269C / 2 + 1;
             if (D_8AB17230 == 0) {
                 func_8AB00BA4(0x65, n, 0);
@@ -867,7 +867,7 @@ s32 TextMode8_HandleRowCleanupState(s32 phase) {
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
-        if (*counter == func_80001FF0() / 4) {
+        if (*counter == Display_GetRefreshRate() / 4) {
             func_8AB00BA4(102, 0, 0);
         }
         if (*counter >= 31) {

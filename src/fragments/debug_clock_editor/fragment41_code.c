@@ -241,16 +241,16 @@ void func_88C00AB0(s32 arg0) {
     }
     clk->unk08 = now;
 
-    // func_80001FF0 returns the frame rate, so unk0C accumulates the frames since
+    // Display_GetRefreshRate returns the frame rate, so unk0C accumulates the frames since
     // the last whole second and a full period of them advances the seconds counter.
-    period = func_80001FF0();
+    period = Display_GetRefreshRate();
     if (clk->unk0C < period) {
         return;
     }
     if (arg0 == 1) {
         func_800226C0(0x155);
     }
-    clk->unk0C = (u16)(clk->unk0C - func_80001FF0());
+    clk->unk0C = (u16)(clk->unk0C - Display_GetRefreshRate());
 
     if (++clk->unk04 >= 0x3C) {
         clk->unk04 -= 0x3C;
@@ -380,7 +380,7 @@ void func_88C0107C(s32 arg0) {
 void func_88C01398(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88C01A50 / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88C01A50 / 2);
     StageFade_StartFromOpaque(count);
     if (count != 0) {
         i = 0;
@@ -407,7 +407,7 @@ extern void func_800225C4(s32);
 void func_88C014D8(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88C01A54 / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88C01A54 / 2);
     func_800225C4(count * 2);
     StageFade_StartFromTransparent(count);
     if (count != 0) {

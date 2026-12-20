@@ -122,8 +122,8 @@ extern s32 func_87F026E8(s32, void *);
  * selects D_86409990 (35/33, 1.0606060f) over D_86409994 (1.05f);
  * velocity decays, x/z (0x10/0x18) *= D_86409998 (0.8f) and y (0x14) *=
  * D_8640999C (0.95f); s16 0x46 += 0xFF (255); once the walker's counter
- * at 0x1C reaches the rounded 10Hz frame count ((f32)func_80001FF0() /
- * 60.0f * 6.0f; func_80001FF0 returns 50 or 60 from osTvType), hands the
+ * at 0x1C reaches the rounded 10Hz frame count ((f32)Display_GetRefreshRate() /
+ * 60.0f * 6.0f; Display_GetRefreshRate returns 50 or 60 from osTvType), hands the
  * node to func_87F026E8(D_87F119D8, D_87F119DC) - the same dequeue call
  * as func_8630421C in fragment 51. */
 void func_864002CC(void) {
@@ -143,10 +143,10 @@ void func_864002CC(void) {
     D_87F119DC->unk_10.y = D_87F119DC->unk_10.y * 0.95f;
     D_87F119DC->unk_10.z = D_87F119DC->unk_10.z * var_fv1;
     D_87F119DC->unk_42.z = D_87F119DC->unk_42.z + 0xFF;
-    if ((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f) {
-        var_a0 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f);
+    if ((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) >= 0.0f) {
+        var_a0 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) + 0.5f);
     } else {
-        var_a0 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f);
+        var_a0 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) - 0.5f);
     }
     if (D_87F119DC->unk_1C >= var_a0) {
         func_87F026E8(D_87F119D8, D_87F119DC);
@@ -176,7 +176,7 @@ void func_864004B4(s32 arg0, s32 arg1) {
     link = D_8009491C;
     obj = link->unk_000.unk_14;
     idx = D_86409718[(*((s32 *)(obj + 0x1C)) % 16) / 2];
-    alpha = 255.0f; alpha -= (255.0f * (f32)*((s32 *)(obj + 0x1C))) / (f32)((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f ? (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f) : (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f));
+    alpha = 255.0f; alpha -= (255.0f * (f32)*((s32 *)(obj + 0x1C))) / (f32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) >= 0.0f ? (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) + 0.5f) : (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) - 0.5f));
     if (*((s32 *)(obj + 0xC)) & 0x01000000) {
         r = 0x8C;
         g = 0x8C;
@@ -229,10 +229,10 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
         func_8003F114(object + 0x24, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B8));
         *(u8 *)(object + 0x26) |= 0x10;
         sp2C = Math_NextLcg();
-        if ((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f) {
-            var_v1 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) >= 0.0f) {
+            var_v1 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) + 0.5f);
         } else {
-            var_v1 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f);
+            var_v1 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) - 0.5f);
         }
         *(u32 *)(object + 0x1C) = sp2C % (u32)((var_v1 >> 2) + 1);
         *(f32 *)(object + 0x48) = arg0;
@@ -268,7 +268,7 @@ extern s32 func_87F026E8(s32, void *);
 //   bit30 set: 10 frames, then decrement the s32 at 0x4BC8 of record
 //     (*(u8 *) (node + 0x20) + 4) in the D_86416C00 + 0x8000 array of 0x5C-byte
 //     records, and hand the node to func_87F026E8(D_87F119D8, D_87F119DC).
-// The frame count is ((f32)func_80001FF0() / 60.0f) * N and func_80001FF0
+// The frame count is ((f32)Display_GetRefreshRate() / 60.0f) * N and Display_GetRefreshRate
 // returns 50 or 60 from osTvType, so N is a 60 Hz frame count scaled to the
 // console's refresh rate; func_864002CC converts the same way.
 
@@ -288,10 +288,10 @@ void func_864009D4(void) {
     D_87F119DC->unk_10.z *= 0.95f;
     state = D_87F119DC->unk_0C;
     if (state & 0x10000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 5.0f) >= 0.0f) {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 5.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 5.0f) >= 0.0f) {
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 5.0f) + 0.5f);
         } else {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 5.0f) - 0.5f);
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 5.0f) - 0.5f);
         }
         if (D_87F119DC->unk_1C >= threshold) {
             D_87F119DC->unk_0C &= 0xEFFFFFFF;
@@ -299,10 +299,10 @@ void func_864009D4(void) {
             D_87F119DC->unk_1C = 0;
         }
     } else if (state & 0x40000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
         } else {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
         }
         if (D_87F119DC->unk_1C >= threshold) {
             entry = ((u8 (*)[0x5C]) ((u8 *)D_86416C00 + 0x8000))[*(u8 *)((u8 *)counter + 4)];
@@ -310,10 +310,10 @@ void func_864009D4(void) {
             func_87F026E8(D_87F119D8, D_87F119DC);
         }
     } else {
-        if ((((f32)func_80001FF0() / 60.0f) * 175.0f) >= 0.0f) {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 175.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 175.0f) >= 0.0f) {
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 175.0f) + 0.5f);
         } else {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 175.0f) - 0.5f);
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 175.0f) - 0.5f);
         }
         if (D_87F119DC->unk_1C >= threshold) {
             D_87F119DC->unk_0C &= 0xDFFFFFFF;
@@ -350,7 +350,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     env_colors = colors + 4;
     if ((*((s32 *) (model + 0xC))) & 0x10000000)
     {
-      level = (u8) ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) func_80001FF0()) / 60.0f) * 5.0f) >= 0.0f) ? (s32) (((((f32) func_80001FF0()) / 60.0f) * 5.0f) + 0.5f) : (s32) (((((f32) func_80001FF0()) / 60.0f) * 5.0f) - 0.5f)))));
+      level = (u8) ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) Display_GetRefreshRate()) / 60.0f) * 5.0f) >= 0.0f) ? (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 5.0f) + 0.5f) : (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 5.0f) - 0.5f)))));
       // FAKE: empty loop, nothing reaches the ROM. Deleting it makes the differ
       // score 295 instead of 0 (it only shifts IDO's statement numbering).
       do
@@ -361,7 +361,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     else
       if ((*((s32 *) (model + 0xC))) & 0x40000000)
     {
-      level = (u8) (200.0f - ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) func_80001FF0()) / 60.0f) * 10.0f) >= 0.0f) ? (s32) (((((f32) func_80001FF0()) / 60.0f) * 10.0f) + 0.5f) : (s32) (((((f32) func_80001FF0()) / 60.0f) * 10.0f) - 0.5f))))));
+      level = (u8) (200.0f - ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) Display_GetRefreshRate()) / 60.0f) * 10.0f) >= 0.0f) ? (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 10.0f) + 0.5f) : (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 10.0f) - 0.5f))))));
     }
     else
     {
@@ -443,7 +443,7 @@ void func_864012A0_padding(void) {
 
 
 // Frame update for the node in arg0. arg0+0x1C takes the TV refresh rate
-// (func_80001FF0 returns 50 or 60) as ((f32)refresh / 60.0f) * 2.0f, rounded to
+// (Display_GetRefreshRate returns 50 or 60) as ((f32)refresh / 60.0f) * 2.0f, rounded to
 // s32, times 1 - arg1's 0x18 float / the f32 at D_86416C00; 0x10000000 is then
 // ORed into arg0+0xC. When arg2 is non-NULL, bit 18 of the 0x0C word (the sign
 // of the word shifted left 13) selects the -0.1 decay of arg0+0x10 and
@@ -453,10 +453,10 @@ void func_864012A0_padding(void) {
 void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
     f32 rate = 2.0f;
     s32 value;
-    if ((((f32)func_80001FF0() / 60.0f) * rate) >= 0.0f) {
-        value = (s32)((((f32)func_80001FF0() / 60.0f) * rate) + 0.5f);
+    if ((((f32)Display_GetRefreshRate() / 60.0f) * rate) >= 0.0f) {
+        value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * rate) + 0.5f);
     } else {
-        value = (s32)((((f32)func_80001FF0() / 60.0f) * rate) - 0.5f); } *(s32 *)(arg0 + 0x1C) = (s32)((f32)value * (1.0f - arg1->unk_18 / ((unk_D_86416C00 *)D_86416C00)->unk_00)); // FAKE: this store shares a line with the else assignment and its closing brace; IDO's local scheduler breaks the load-order tie by source line, and splitting them schedules the arg1 spill reload ahead of the D_86416C00 pointer load. diff score 60 without it.
+        value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * rate) - 0.5f); } *(s32 *)(arg0 + 0x1C) = (s32)((f32)value * (1.0f - arg1->unk_18 / ((unk_D_86416C00 *)D_86416C00)->unk_00)); // FAKE: this store shares a line with the else assignment and its closing brace; IDO's local scheduler breaks the load-order tie by source line, and splitting them schedules the arg1 spill reload ahead of the D_86416C00 pointer load. diff score 60 without it.
     *(s32 *)(arg0 + 0xC) |= 0x10000000;
     if (arg2 != NULL) {
         if ((*(s32 *)(arg0 + 0xC) << 13) < 0) {
@@ -795,27 +795,27 @@ void func_86402304(u8 *arg0) {
                         var_v1 = *(s32 *)(temp_s1 + 0x14);
                         switch (var_v1) {
                         case 0:
-                            if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                                var_t3 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                            if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                                var_t3 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                                 *(s32 *)(temp_s1 + 0x38) = var_t3;
                             } else {
-                                *(s32 *)(temp_s1 + 0x38) = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                                *(s32 *)(temp_s1 + 0x38) = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                             }
                             break;
                         case 1:
-                            if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                                var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                            if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                                var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                             } else {
-                                var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                                var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                             }
                             *(s32 *)(temp_s1 + 0x38) = (s32) ((f32) var_v1 * 0.7f);
                             break;
                         case 2:
                         case 3:
-                            if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                                var_v1_2 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                            if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                                var_v1_2 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                             } else {
-                                var_v1_2 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                                var_v1_2 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                             }
                             *(s32 *)(temp_s1 + 0x38) = (s32) ((f32) var_v1_2 * 0.4f);
                             break;
@@ -841,20 +841,20 @@ void func_86402688(u8 *arg0, u16 arg1) {
 
     state = *(u8 **)(arg0 + 0x20);
     if (*(s32 *)(arg0 + 0x0C) & 0x02000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-            random_value = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+            random_value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
         } else {
-            random_value = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+            random_value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
         }
         if (random_value < *(s32 *)(arg0 + 0x1C)) {
             *(s32 *)(arg0 + 0x0C) &= 0xFDFFFFFF;
         } else if (arg1 & 0x8000) {
-            if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-                next_random = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+            if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+                next_random = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
             } else {
-                next_random = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+                next_random = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
             }
-            *(f32 *)(state + 0x18) += (556.80005f / (f32)func_80001FF0()) * 0.8f *
+            *(f32 *)(state + 0x18) += (556.80005f / (f32)Display_GetRefreshRate()) * 0.8f *
                                       (1.0f - ((f32)*(s32 *)(arg0 + 0x1C) / (f32)next_random));
             *(s32 *)(arg0 + 0x0C) &= 0xFDFFFFFF;
             *(s32 *)(state + 0x20) = 0x1E;
@@ -960,10 +960,10 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
     *(f32 *)(state + 0x28) = *(f32 *)(arg0 + 0x50);
     func_86402688(arg0, arg1);
     if (*(s32 *)(arg0 + 0xC) & 0x10000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 2) >= 0.0f) {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 2) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 2) >= 0.0f) {
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 2) + 0.5f);
         } else {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 2) - 0.5f);
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 2) - 0.5f);
         }
         if (value < *(s32 *)(arg0 + 0x1C)) {
             *(s32 *)(arg0 + 0xC) &= ~0x10000000;
@@ -978,9 +978,9 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
         func_86402304(arg0);
     } else {
         func_86402158(arg0, arg1);
-        step = *(f32 *)((u8 *)D_86416C00 + 4) * 0.22f * 60.0f / (f32)func_80001FF0();
+        step = *(f32 *)((u8 *)D_86416C00 + 4) * 0.22f * 60.0f / (f32)Display_GetRefreshRate();
         if (*(s32 *)(state + 0xC) < *(s32 *)((u8 *)D_86416C00 + 8) - 1) {
-            step += 0.0f / (f32)func_80001FF0() * (f32)*(s32 *)(state + 0x14);
+            step += 0.0f / (f32)Display_GetRefreshRate() * (f32)*(s32 *)(state + 0x14);
         }
         if (*(f32 *)(arg0 + 0x4C) <= 0.0f) {
             value = *(s32 *)(state + 0x14);
@@ -1080,10 +1080,10 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
     }
     if (*(s32 *)(arg0 + 0xC) & 0x01000000) {
         *(f32 *)(state + 0x18) = *(f32 *)(state + 0x18);
-        if ((((f32)func_80001FF0() / 60.0f) * 8.0f) >= 0.0f) {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 8.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 8.0f) >= 0.0f) {
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 8.0f) + 0.5f);
         } else {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 8.0f) - 0.5f);
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 8.0f) - 0.5f);
         }
         if (value < *(s32 *)(arg0 + 0x1C)) {
             *(s32 *)(arg0 + 0xC) &= ~0x01000000;
@@ -1126,7 +1126,7 @@ void func_864033AC(void) {
 /* mkdraft:func_864033AC end */
 
 // Stores at arg0 + 0x50 the frame count of 175 frames at 60 Hz, converted to the rate
-// func_80001FF0 reports, times a random factor whose range depends on the byte at +0x2181:
+// Display_GetRefreshRate reports, times a random factor whose range depends on the byte at +0x2181:
 // [1, 2), [0.3, 0.5), [0.2, 0.5) or 0.
 void func_86403550(u8 *arg0) {
     f32 scale;
@@ -1148,8 +1148,8 @@ void func_86403550(u8 *arg0) {
             break;
     }
 
-    value = (func_80001FF0() / 60.0f * 175.0f >= 0.0f) ? func_80001FF0() / 60.0f * 175.0f + 0.5f
-                                                       : func_80001FF0() / 60.0f * 175.0f - 0.5f;
+    value = (Display_GetRefreshRate() / 60.0f * 175.0f >= 0.0f) ? Display_GetRefreshRate() / 60.0f * 175.0f + 0.5f
+                                                       : Display_GetRefreshRate() / 60.0f * 175.0f - 0.5f;
     *(s32 *)(arg0 + 0x50) = value * scale;
 }
 
@@ -1519,19 +1519,19 @@ u16 func_86403F5C(u8 *arg0) {
             break;
         case 1:
             sp48 = Math_NextLcg();
-            if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+            if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
             } else {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
             }
             sp50 = (sp48 % (u32)(count + 1)) == 0;
             break;
         case 2:
             sp48 = Math_NextLcg();
-            if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+            if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
             } else {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
             }
             sp50 = (sp48 % (u32)((count >> 2) + 1)) == 0;
             break;

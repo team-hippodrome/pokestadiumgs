@@ -326,7 +326,7 @@ s32 func_8AB0B54C(s32 arg0) {
 }
 
 s32 func_8AB0B5E0(s32 arg0) {
-    if ((D_8AB16F6C >= 0) && (((u32) D_8AB1268C % (u32) (func_80001FF0() / 2)) == 0)) {
+    if ((D_8AB16F6C >= 0) && (((u32) D_8AB1268C % (u32) (Display_GetRefreshRate() / 2)) == 0)) {
         D_8AB16F6C -= 1;
         if (D_8AB16F6C < 0) {
             D_8AB16F6C = 0;
@@ -811,7 +811,7 @@ s32 func_8AB0C5CC(s32 arg0) {
     case 1:
         func_8AB01728();
         func_8AB0BF80();
-        if (D_8AB16F8C % (func_80001FF0() / 4) == 0) {
+        if (D_8AB16F8C % (Display_GetRefreshRate() / 4) == 0) {
             D_8AB1269C--;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -821,7 +821,7 @@ s32 func_8AB0C5CC(s32 arg0) {
                 D_8AB16F86 = 1;
             }
         }
-        if (D_8AB16F8C % ((func_80001FF0() / 4) * 2) == 0) {
+        if (D_8AB16F8C % ((Display_GetRefreshRate() / 4) * 2) == 0) {
             n = D_8AB1269C / 2 + 1;
             if (D_8AB16F86 == 0) {
                 func_8AB00BA4(0x65, n, 0);
@@ -897,7 +897,7 @@ s32 func_8AB0C7FC(s32 arg0) {
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
-        if (*counter == func_80001FF0() / 4) {
+        if (*counter == Display_GetRefreshRate() / 4) {
             func_8AB00BA4(0x66, 0, 0);
         }
         if (*counter >= 0x1F) {

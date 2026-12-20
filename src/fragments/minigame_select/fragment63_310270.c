@@ -645,13 +645,13 @@ void func_87E0DE34(void *arg0)
     *((f32 *) (obj + 0x58)) = *((f32 *) (obj + 0x58));
     *((f32 *) (obj + 0x5C)) = *((f32 *) (obj + 0x5C));
     func_87F0AFD0((*((u8 **) (obj + 0x38))) + 4, (f32 *) dst, (f32 *) (&dst[1]), (s16 *) (obj + 0x42));
-    if (((((f32) func_80001FF0()) / 60.0f) * 20.0f) >= 0.0f)
+    if (((((f32) Display_GetRefreshRate()) / 60.0f) * 20.0f) >= 0.0f)
     {
-      slot = (s32) (((((f32) func_80001FF0()) / 60.0f) * 20.0f) + 0.5f);
+      slot = (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 20.0f) + 0.5f);
     }
     else
     {
-      slot = (s32) (((((f32) func_80001FF0()) / 60.0f) * 20.0f) - 0.5f);
+      slot = (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 20.0f) - 0.5f);
     }
     func_87F0B1A4((*((u8 **) (obj + 0x38))) + 4, (f32 *) dst, ((((-160.0f) + ((f32) (((*((s32 *) entry)) * 0x1B) + 0x2B))) + 12.0f) * (*((f32 *) (s2 + 0x54)))) + (*((f32 *) (s2 + 0x48))), *((f32 *) (s2 + 0x4C)), *((f32 *) (s2 + 0x50)), slot, 0);
   }
@@ -666,10 +666,10 @@ s32 func_87E0E110(void *arg0) {
     if ((*(s8 *)(*(u8 **)((u8 *)arg0 + 4) + 0x218D) == *(s32 *)((u8 *)arg0 + 0x3F8)) && (*(s32 *)((u8 *)arg0 + 0x3DC) == 0)) {
         sp24 = 1;
     } else {
-        if ((((f32)func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-            temp = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+            temp = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
         } else {
-            temp = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+            temp = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
         }
 
         if (temp + 1 < *(s32 *)((u8 *)arg0 + 0x3FC)) {
@@ -754,15 +754,15 @@ void func_87E0E3EC(u8 *arg0) {
                     *(f32 *)(node + 0x58) = *(f32 *)(node + 0x58);
                     *(f32 *)(node + 0x5C) = *(f32 *)(node + 0x5C);
                     func_87F0AFD0(*(u8 **)(node + 0x38) + 4, (f32 *)(node + 0x48), (f32 *)(node + 0x54), (s16 *)(node + 0x42));
-                    if ((((f32)func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                        frame = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                    if ((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                        frame = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                     } else {
-                        frame = (s32)((((f32)func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                        frame = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                     }
-                    if ((((f32)func_80001FF0() / 60.0f) * (f32)(i * 2)) >= 0.0f) {
-                        offset = (s32)((((f32)func_80001FF0() / 60.0f) * (f32)(i * 2)) + 0.5f);
+                    if ((((f32)Display_GetRefreshRate() / 60.0f) * (f32)(i * 2)) >= 0.0f) {
+                        offset = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * (f32)(i * 2)) + 0.5f);
                     } else {
-                        offset = (s32)((((f32)func_80001FF0() / 60.0f) * (f32)(i * 2)) - 0.5f);
+                        offset = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * (f32)(i * 2)) - 0.5f);
                     }
                     func_87F0B1A4(*(u8 **)(node + 0x38) + 4, (f32 *)(node + 0x48),
                         (((-160.0f + (f32)(record->count * 0x1B + 0x2B)) + 12.0f) * *(f32 *)(entry + 0x54)) + *(f32 *)(entry + 0x48),
@@ -798,10 +798,10 @@ s32 func_87E0E714(u8 *arg0) {
     if ((M2C_FIELD(arg0, s32 *, 0x3F8) == 0) && (M2C_FIELD(arg0, s32 *, 0x3DC) == 0)) {
         sp24 = 1;
     } else {
-        if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-            var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+        if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+            var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
         } else {
-            var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+            var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
         }
         if ((var_v1 + 1) < M2C_FIELD(arg0, s32 *, 0x3FC)) {
             temp_v0 = M2C_FIELD(arg0, s32 *, 0x3F8);

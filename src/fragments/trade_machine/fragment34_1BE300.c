@@ -100,7 +100,7 @@ void func_88500EF4(void) {
 extern void func_880002F4(u8 *, s16);
 void func_88500F08(void) {
     *(s32 *)(*(u8 **)((u8 *)D_8850D6D0 + 4) + 0x30) = 1;
-    func_880002F4(D_8850D6D0 + 0x74, (s32)(13.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 13.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(10.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(5.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+    func_880002F4(D_8850D6D0 + 0x74, (s32)(13.0f * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * 13.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(10.0f * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)(5.0f * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
 }
 
 extern void func_8000612C(void);
@@ -442,9 +442,9 @@ extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 #define LERP(a, b) ((f32)((a) * env + (b) * (255 - env)) / 255.0f)
 /* Rounds to the nearest integer, halves away from zero. */
 #define RND8(x) ((s32)((x) + (((x) > 0.0f) ? 0.5f : -0.5f)))
-/* Converts a duration in 60 Hz frames to func_80001FF0's frame rate, rounding to nearest. */
+/* Converts a duration in 60 Hz frames to Display_GetRefreshRate's frame rate, rounding to nearest. */
 #define FRAMES_AT_60HZ(n) \
-    ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
+    ((s32)((f32)(n) * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
 /* Sets the fill color for the following rectangles. */
 #define FILL(c) do { gDPPipeSync(D_800D0510++); gDPSetFillColor(D_800D0510++, c); } while (0)
 
@@ -697,7 +697,7 @@ void func_88501AE8(void) {
     if (STW(0x64) == 0) {
         func_880002F4(ST + 0x68, (s16)(FRAMES_AT_60HZ(5) +
                                       // FAKE: the comma only changes the stack slot of the rounding term
-                                      (s32)((f32)8 * func_80001FF0() / 60.0f + (((0, (f32)8) * func_80001FF0() / 60.0f > 0.0f) ? 0.5f : -0.5f)) +
+                                      (s32)((f32)8 * Display_GetRefreshRate() / 60.0f + (((0, (f32)8) * Display_GetRefreshRate() / 60.0f > 0.0f) ? 0.5f : -0.5f)) +
                                       FRAMES_AT_60HZ(30)));
     }
     func_88000308(&color, (s16)Envelope_Advance(ST + 0x68));
@@ -928,7 +928,7 @@ void func_88503830(u8 arg0, s8 arg1) {
     }
     D_8850D6D0[0x30] = 0;
     func_880024FC(D_8850D6D0 + 0x40, D_8850D6D0 + 0x30, (u8)(D_8850D6D0[0x2F] + 1), 527,
-                  (s32)(1980.0f / func_80001FF0() + ((1980.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)), 0, 48,
+                  (s32)(1980.0f / Display_GetRefreshRate() + ((1980.0f / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)), 0, 48,
                   0, 10);
     D_8850D6D0[0x10] = 0;
     D_8850D6D0[0x11] = 0;

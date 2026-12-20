@@ -4852,7 +4852,7 @@ s32 func_82610E34(s32 arg0) {
     }
     return found;
 }
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 #ifdef CC_CHECK
 extern s32 func_82610D6C(s16 *, s32);
 #else
@@ -4863,9 +4863,9 @@ extern s32 func_82610D6C();
 void func_82610EE8(s16 *arg0) {
     s32 frames;
 
-    // Rounds func_80001FF0() * 0.75 to the nearest integer; the sign test
-    // calls func_80001FF0 a second time.
-    frames = (func_80001FF0() * 0.5f * 1.5f) + ((func_80001FF0() * 0.5f * 1.5f > 0.0f) ? 0.5f : -0.5f);
+    // Rounds Display_GetRefreshRate() * 0.75 to the nearest integer; the sign test
+    // calls Display_GetRefreshRate a second time.
+    frames = (Display_GetRefreshRate() * 0.5f * 1.5f) + ((Display_GetRefreshRate() * 0.5f * 1.5f > 0.0f) ? 0.5f : -0.5f);
     switch (arg0[0]) {
         case 0:
             arg0[3]++;
@@ -5959,9 +5959,9 @@ void func_826132D8(void *arg0) {
     second = func_82604C40(3, 0, (u8 *)arg0 + 0x114, 0x14);
     state = **(u8 ***)((u8 *)arg0 + 0x110);
     if ((*(u16 *)(state + 8) & 0xFF00) == 0x600) {
-        limit = func_80001FF0() * 130 / 60;
+        limit = Display_GetRefreshRate() * 130 / 60;
     } else {
-        limit = func_80001FF0() * 90 / 60;
+        limit = Display_GetRefreshRate() * 90 / 60;
     }
     if (func_82610D14() != 0) {
         switch (*(s16 *)(first + 6)) {

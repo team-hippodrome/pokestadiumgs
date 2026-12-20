@@ -572,7 +572,7 @@ s32 func_8AB06D78(s32 arg0) {
         }
         TextHighlight_AnimateScales();
         func_8AB04038();
-        if (((s32) D_8AB16A24 % (s32) (func_80001FF0() / 4)) == 0) {
+        if (((s32) D_8AB16A24 % (s32) (Display_GetRefreshRate() / 4)) == 0) {
             D_8AB1269C -= 1;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -593,7 +593,7 @@ s32 func_8AB06D78(s32 arg0) {
                 }
             }
         }
-        if (((s32) D_8AB16A24 % (s32) ((func_80001FF0() / 4) * 2)) == 0) {
+        if (((s32) D_8AB16A24 % (s32) ((Display_GetRefreshRate() / 4) * 2)) == 0) {
             level = D_8AB1269C / 2 + 1;
             if (sp1E_arr[1] == 0) {
                 func_8AB00BA4(0x65, level, 0);

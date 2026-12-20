@@ -50,7 +50,7 @@ void func_88800020(void) {
     *(void **)(D_88804050 + 8) = ModelPreview_Create(D_80128C64, 0x8A, 0x6E);
     **(u16 **)(D_88804050 + 8) &= 0xFFFD;
     func_80042D74(*(void **)(D_88804050 + 8), func_88005714);
-    D_88804050[0x51] = (s32)(16.0f * func_80001FF0() / 60.0f + ((func_80001FF0() * 16.0f / 60.0f > 0.0f) ? 0.5f : -0.5f));
+    D_88804050[0x51] = (s32)(16.0f * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * 16.0f / 60.0f > 0.0f) ? 0.5f : -0.5f));
     if (D_88804050[0x51] & 1) {
         D_88804050[0x51]++;
     }
@@ -302,11 +302,11 @@ void func_88800B24(void) {
     ((s8 *)D_88804050)[0x26] = ((s8 *)D_88804050)[0x27];
     D_88804050[0x11] = 3;
     if (D_88804050[0x2A] != 0) {
-        // Rounds frame-rate-scaled durations (func_80001FF0 returns 50 or 60).
+        // Rounds frame-rate-scaled durations (Display_GetRefreshRate returns 50 or 60).
         func_880002F4(D_88804050 + 0x2C,
-                      (s32)((5.0f * func_80001FF0() / 60.0f) + (((func_80001FF0() * 5.0f / 60.0f) > 0.0f) ? 0.5f : -0.5f)) +
-                      (s32)((8.0f * func_80001FF0() / 60.0f) + (((func_80001FF0() * 8.0f / 60.0f) > 0.0f) ? 0.5f : -0.5f)) +
-                      (s32)((30.0f * func_80001FF0() / 60.0f) + (((func_80001FF0() * 30.0f / 60.0f) > 0.0f) ? 0.5f : -0.5f)));
+                      (s32)((5.0f * Display_GetRefreshRate() / 60.0f) + (((Display_GetRefreshRate() * 5.0f / 60.0f) > 0.0f) ? 0.5f : -0.5f)) +
+                      (s32)((8.0f * Display_GetRefreshRate() / 60.0f) + (((Display_GetRefreshRate() * 8.0f / 60.0f) > 0.0f) ? 0.5f : -0.5f)) +
+                      (s32)((30.0f * Display_GetRefreshRate() / 60.0f) + (((Display_GetRefreshRate() * 30.0f / 60.0f) > 0.0f) ? 0.5f : -0.5f)));
     }
 }
 
@@ -935,10 +935,10 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
     if (pokemon[0] <= 0 || pokemon[0] >= 152 || (pokemon[0x1E] & 1)) D_88804050[0x2A] |= 1;
     if (D_88804050[0x2A]) {
         *(s32 *)(D_88804050 + 0x18) = 1;
-        func_88000288(D_88804050 + 0x2C, (s16)((s32)((5.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)((8.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 8.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)((30.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 30.0f / 60.0f > 0.0f) ? 0.5f : -0.5f))), 255, 0, (s32)((5.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((8.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 8.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((30.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 30.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((8.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 8.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+        func_88000288(D_88804050 + 0x2C, (s16)((s32)((5.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)((8.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 8.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)) + (s32)((30.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 30.0f / 60.0f > 0.0f) ? 0.5f : -0.5f))), 255, 0, (s32)((5.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 5.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((8.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 8.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((30.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 30.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((8.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 8.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     }
-    func_88000288(D_88804050 + 0x38, 0, 255, 100, 0, (s32)((10.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), 0, (s32)((10.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
-    func_88000288(D_88804050 + 0x44, 0, 255, 0, 0, (s32)((10.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), 0, (s32)((10.0f * func_80001FF0() / 60.0f) + ((func_80001FF0() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+    func_88000288(D_88804050 + 0x38, 0, 255, 100, 0, (s32)((10.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), 0, (s32)((10.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+    func_88000288(D_88804050 + 0x44, 0, 255, 0, 0, (s32)((10.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)), 0, (s32)((10.0f * Display_GetRefreshRate() / 60.0f) + ((Display_GetRefreshRate() * 10.0f / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     func_88005048();
     D_88804050[0x50] = 0;
     ((s8 *)D_88804050)[0x27] = -1;

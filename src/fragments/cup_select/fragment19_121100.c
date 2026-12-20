@@ -1501,7 +1501,7 @@ s32 func_82303508(void) {
     } else if (func_823000F8() != 0) {
         if (++counter[0] >= 2) {
             result = 1;
-            func_800225C4(func_80001FF0());
+            func_800225C4(Display_GetRefreshRate());
         }
     }
     return result;

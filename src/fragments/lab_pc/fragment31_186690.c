@@ -96,7 +96,7 @@ void func_88213530(void)
   for (column = 0; column < 2; column++)
   {
     *((s32 *) ((D_88234730 + column * 4) + 0x68)) = 0;
-    func_88001C6C((u8 *) &(((StorageListScrollRecord *) (D_88234730 + 12))[column]), ((LabPCStorageList *) D_88234630)[column * 2 + 1].count, 6, 0x7D, 0x1B, 0xE, (s32) ((600.0f / ((f32) func_80001FF0())) + ((600.0f / ((f32) func_80001FF0())) > 0.0f ? 0.5f : -0.5f)), 0x20, 0x20, 0xC, 0x46);
+    func_88001C6C((u8 *) &(((StorageListScrollRecord *) (D_88234730 + 12))[column]), ((LabPCStorageList *) D_88234630)[column * 2 + 1].count, 6, 0x7D, 0x1B, 0xE, (s32) ((600.0f / ((f32) Display_GetRefreshRate())) + ((600.0f / ((f32) Display_GetRefreshRate())) > 0.0f ? 0.5f : -0.5f)), 0x20, 0x20, 0xC, 0x46);
   }
   Input_SetRepeatController(D_80087200);
   D_882346F0 = 0;

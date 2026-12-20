@@ -34,7 +34,7 @@ void func_82700020(void *arg0) {
     state->unk_04 = 0;
     state->unk_06 = 0;
     state->data = arg0;
-    state->unk_08 = (func_80001FF0() * 30) / 2;
+    state->unk_08 = (Display_GetRefreshRate() * 30) / 2;
     state->unk_0A = 0;
     state->unk_0E = 320;
     state->unk_10 = 240;

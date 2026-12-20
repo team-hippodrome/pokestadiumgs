@@ -228,39 +228,39 @@ void func_87E127FC(s32 arg0) {
     func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
 }
 
-s32 func_80001FF0(void);
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
+s32 Display_GetRefreshRate(void);
 void func_87E12830(s32 arg0) {
     s32 var_a3;
 
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
+    if (((f32) Display_GetRefreshRate() * 0.33333334f) >= 0.0f) {
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) + 0.5f);
     } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) - 0.5f);
     }
     func_87E126D4(arg0, &D_87E1ABC4, 2, var_a3, 0x5000);
 }
 
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
 void func_87E12900(s32 arg0) {
     s32 var_a3;
 
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
+    if (((f32) Display_GetRefreshRate() * 0.33333334f) >= 0.0f) {
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) + 0.5f);
     } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) - 0.5f);
     }
     func_87E126D4(arg0, &D_87E1ABC4, 1, var_a3, 0x5000);
 }
 
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
 void func_87E129D0(s32 arg0) {
     s32 var_a3;
 
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
+    if (((f32) Display_GetRefreshRate() * 0.33333334f) >= 0.0f) {
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) + 0.5f);
     } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) - 0.5f);
     }
     func_87E126D4(arg0, &D_87E1ABC4, 3, var_a3, 0x5000);
 }

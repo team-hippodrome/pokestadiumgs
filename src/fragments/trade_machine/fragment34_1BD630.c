@@ -85,7 +85,7 @@ void func_885002A0(s32 mode) {
         func_88507FA8(1);
         break;
     case 7:
-        StageFade_StartFromTransparent((u16)((f32)func_80001FF0() * 0.3f / 2));
+        StageFade_StartFromTransparent((u16)((f32)Display_GetRefreshRate() * 0.3f / 2));
         break;
     }
 }
@@ -261,7 +261,7 @@ extern s32 func_8850AEA8(void);
 extern s32 D_8850D674;
 
 // Fragment 34's main loop. Starts an opaque fade whose duration is the VI
-// count from func_80001FF0 times 0.3f, halved and truncated to 16 bits
+// count from Display_GetRefreshRate times 0.3f, halved and truncated to 16 bits
 // (the same formula func_885002A0's mode 7 uses for
 // StageFade_StartFromTransparent), then per frame runs func_80064D28
 // (skipped while D_88523018 is 3), func_8850AEA8, func_880040D4 and
@@ -270,7 +270,7 @@ extern s32 D_8850D674;
 s32 func_8850089C(void) {
     s32 temp_v0;
 
-    StageFade_StartFromOpaque((u32) (((f32) func_80001FF0() * 0.3f) / 2) & 0xFFFF);
+    StageFade_StartFromOpaque((u32) (((f32) Display_GetRefreshRate() * 0.3f) / 2) & 0xFFFF);
     do {
         if (D_88523018.state != 3) {
             func_80064D28();

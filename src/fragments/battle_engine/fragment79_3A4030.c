@@ -2617,7 +2617,7 @@ void func_8413C7C0(void) {
 }
 extern s32 D_84186150, D_84186154, D_84186158;
 extern void func_84148650(u8);
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern struct unk_D_84195248 D_84195248[2];
 void Battle_UpdatePhase(void) {
     s32 i;
@@ -2709,7 +2709,7 @@ void Battle_UpdatePhase(void) {
             func_84148650(1);
         if (D_8419A008[0].flags & 2) {
             D_84186154 = 0;
-            D_8419A008[0].fraction = D_8419A008[0].elapsed % func_80001FF0();
+            D_8419A008[0].fraction = D_8419A008[0].elapsed % Display_GetRefreshRate();
             for (i = 0; i != 2; i++) {
                 if (D_84195248[i].phase < 11) {
                     func_84147228(22, (u8)i, 0, 10, 0);
@@ -2733,7 +2733,7 @@ void Battle_UpdatePhase(void) {
         break;
     }
 }
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern u8 func_80002014(void);
 extern s32 D_84186158;
 
@@ -2752,10 +2752,10 @@ s32 func_8413CE84(void) {
             sp2C = 0;
             D_84186158 = 1;
         }
-        if ((func_80001FF0() * 0xA) < sp28) {
+        if ((Display_GetRefreshRate() * 0xA) < sp28) {
             func_84147228(0x16, 0U, 0, 3, 0);
             func_84147228(0x16, 1U, 0, 3, 0);
-        } else if ((func_80001FF0() * 3) < sp28) {
+        } else if ((Display_GetRefreshRate() * 3) < sp28) {
             func_84147228(0x16, 0U, 0, 3, 1);
             func_84147228(0x16, 1U, 0, 3, 1);
         } else {
@@ -2769,8 +2769,8 @@ s32 func_8413CE84(void) {
         if ((u32)D_8419A00C < (u32)sp28) {
             sp28 = D_8419A00C;
         }
-        sp24 = ((s32)(sp2C * 0x64) / func_80001FF0()) + 0x63;
-        sp20 = ((s32)(sp28 * 0x64) / func_80001FF0()) + 0x63;
+        sp24 = ((s32)(sp2C * 0x64) / Display_GetRefreshRate()) + 0x63;
+        sp20 = ((s32)(sp28 * 0x64) / Display_GetRefreshRate()) + 0x63;
         if (*D_8419A0A0 == 0) {
             if ((func_841484CC(0x15, 0, 0, 1) == 0) && ((sp24 / 100) != (func_84148494(0x15, 0, 0) / 100U))) {
                 func_80023A3C(0x32, 0, 0);
@@ -2782,7 +2782,7 @@ s32 func_8413CE84(void) {
                 }
             }
         }
-        D_8419A016 = (s16)((u32)D_8419A010 / func_80001FF0());
+        D_8419A016 = (s16)((u32)D_8419A010 / Display_GetRefreshRate());
         func_84147228(0x15, 0U, 0, 7, sp24);
         func_84147228(0x16, 0U, 0, 7, sp20);
         func_84147228(0x16, 1U, 0, 7, sp20);
@@ -3080,7 +3080,7 @@ extern void Battle_LoadPlayerDeck(u8);
 extern void BattleParty_InitializeFallbackTeam(u8);
 extern void func_84138530(u8, u8 *);
 extern void Announcer_AttachBattleState(void *);
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern void *D_841951F8[];
 void Battle_InitState(s32 arg0, u8 *arg1) {
     u8 i;
@@ -3175,8 +3175,8 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             ((u8 *)&D_8419A008)[18] |= 2;
         }
         ((u8 *)&D_8419A008)[18] |= 4;
-        *(s32 *)((u8 *)&D_8419A008 + 0) = D_841951F0->unk_9C0 * func_80001FF0() * 60;
-        *(s32 *)((u8 *)&D_8419A008 + 4) = D_841951F0->unk_9C1 * func_80001FF0();
+        *(s32 *)((u8 *)&D_8419A008 + 0) = D_841951F0->unk_9C0 * Display_GetRefreshRate() * 60;
+        *(s32 *)((u8 *)&D_8419A008 + 4) = D_841951F0->unk_9C1 * Display_GetRefreshRate();
         *(s32 *)((u8 *)&D_8419A008 + 8) = 0;
         *(s16 *)((u8 *)&D_8419A008 + 12) = 0;
         *(s16 *)((u8 *)&D_8419A008 + 16) = D_841951F0->unk_9C0 * 60;

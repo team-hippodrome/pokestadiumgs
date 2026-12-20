@@ -74,7 +74,7 @@ void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
     p = arg1;
     for (i = 0; i < 2; i++) {
         func_88001C6C(p + 2, 1, 7, 0xD2, 23, 12,
-                      (s32)(540.0f / func_80001FF0() + ((540.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                      (s32)(540.0f / Display_GetRefreshRate() + ((540.0f / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                       32, 32, 0xF0C, 70);
         p = arg2;
     }
@@ -97,7 +97,7 @@ void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {
             *(void **)entries[i] = mem_pool_alloc(pool, D_882345F0 * 4);
         }
         func_88001C6C(entries[i] + 8, 1, 7, 0xC7, 23, 12,
-                      (s32)(540.0f / func_80001FF0() + ((540.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                      (s32)(540.0f / Display_GetRefreshRate() + ((540.0f / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                       32, 32, 0xF0C, 70);
     }
 }

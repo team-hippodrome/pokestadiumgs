@@ -26,14 +26,14 @@ void func_81800020(f32 x, f32 y, f32 width, f32 height, s16 s, s16 t, f32 hscale
                             (s16)((vscale * 1024.0f) + ((vscale * 1024.0f > 0.0f) ? 0.5f : -0.5f)));
 }
 
-s32 func_80001FF0();
+s32 Display_GetRefreshRate();
 s32 func_80008970();
 
 f32 func_818006B4(void) {
     s32 sp1C;
 
     sp1C = func_80008970();
-    return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
+    return ((f32) sp1C * 60.0f) / (f32) Display_GetRefreshRate();
 }
 
 

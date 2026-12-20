@@ -364,9 +364,9 @@ void func_882241B8(void) {
     for (index = 0; index < 2; index = (index + 1) & 0xFF) {
         ((s8 *)D_88234850)[index + 0x36] = D_88234758[index + 7];
     }
-    first_refresh_rate = func_80001FF0();
+    first_refresh_rate = Display_GetRefreshRate();
     func_88001C6C((u8 *)D_88234850 + 4, 17, 9, 209, 23, 12,
-                 (s32)(540.0f / (f32)first_refresh_rate + (0.0f < (540.0f / func_80001FF0()) ? 0.5f : -0.5f)),
+                 (s32)(540.0f / (f32)first_refresh_rate + (0.0f < (540.0f / Display_GetRefreshRate()) ? 0.5f : -0.5f)),
                  41, 41, 12, 70);
 }
 /* Retail carries three zero words after the epilogue (882243B4-882243BC);

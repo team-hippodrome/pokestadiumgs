@@ -723,7 +723,7 @@ extern u8 D_82E05660[], D_82E057C8[];
 extern s32 D_82E05650, D_82E05654, D_82E05658, D_82E0565C;
 void func_82E02508(void) {
     void* pool;
-    if (func_80001FF0() == 60) {
+    if (Display_GetRefreshRate() == 60) {
         D_82E05650 = 1;
     } else {
         D_82E05650 = 0;

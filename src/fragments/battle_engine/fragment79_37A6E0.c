@@ -1186,7 +1186,7 @@ f32 func_8410EB50(FUNC_8410EB50_PARAMS) {
         ((unk_D_841844D0 *)D_841844D0)[((unk_D_841911E0 *)D_841911E8)->unk_98].unkA;
     ((unk_D_841911E0 *)D_841911E8)->unk_40 =
         ((unk_D_841844D0 *)D_841844D0)[((unk_D_841911E0 *)D_841911E8)->unk_98].unkC * 50.0f;
-    if (func_80001FF0() == 0x32) {
+    if (Display_GetRefreshRate() == 0x32) {
         ((unk_D_841911E0 *)D_841911E8)->unk_4C =
             ((unk_D_841844D0 *)D_841844D0)[((unk_D_841911E0 *)D_841911E8)->unk_98].unk14 * 1.1f;
         ((unk_D_841911E0 *)D_841911E8)->unk_48 =
@@ -1401,7 +1401,7 @@ void func_8410F3E8(u8 *arg0, void *arg1) {
         Vec3f_CalculateDistanceAngles(sp40, D_841911E8 + 0x50, &sp3C, &sp38, &sp3A);
         func_800371B4((u8 *)sp40, sp28, *(f32 *)&sp3C * *(f32 *)(D_841911E8 + 0x44), sp38, (s32)sp3A);
         func_8410B884(arg0, arg1, D_841911E8, sp36);
-        if (func_80001FF0() == 0x32) {
+        if (Display_GetRefreshRate() == 0x32) {
             ((unk_D_841911E0 *)D_841911E8)->unk_48 *= 1.3f;
         }
         if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8(arg1)].unk_02 & 2) {

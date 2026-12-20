@@ -260,9 +260,9 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     u16 buttons;
 
     done = 0;
-    buttons = func_87F0E610(state->input, (u8 *)func_80001FF0());
+    buttons = func_87F0E610(state->input, (u8 *)Display_GetRefreshRate());
     if (state->flags & 1) {
-        state->velocity += 58.80000305f / (f32)func_80001FF0();
+        state->velocity += 58.80000305f / (f32)Display_GetRefreshRate();
         state->y += state->velocity;
         if (state->y > 0.0f) {
             state->y = 0.0f;

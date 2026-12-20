@@ -2866,7 +2866,7 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 s32 func_8680729C(s32 arg0, void *arg1) {
     s32 sp24;
-    if (func_80001FF0() == 0x3C) { D_86807CC4 = 0x1E; D_86807CC8 = 1.0f; }
+    if (Display_GetRefreshRate() == 0x3C) { D_86807CC4 = 0x1E; D_86807CC8 = 1.0f; }
     else { D_86807CC4 = 0x19; D_86807CC8 = 1.4f; }
     D_86808590 = arg1;
     if (D_86808590->unk_2180 == 4) Audio_HandleEngineCommand(0xFFF);

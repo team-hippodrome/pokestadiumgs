@@ -1931,7 +1931,7 @@ extern void func_87F0F480(void *);
 s32 Fragment53_RunScene(s32 arg0, void *context) {
     s32 handle;
 
-    if (func_80001FF0() == 60) {
+    if (Display_GetRefreshRate() == 60) {
         D_8650C508 = 1.0f;
     } else {
         D_8650C508 = 1.2f;

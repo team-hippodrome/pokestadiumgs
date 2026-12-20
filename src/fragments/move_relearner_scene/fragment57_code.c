@@ -3964,7 +3964,7 @@ s32 Asset_LoadToSegment(u32, s32 *, s32 *, s32); /* extern */
 s32 Gfx_FreeDisplayListBuffers();               /* extern */
 s32 Gfx_InitDisplayListBuffers(s32, s32); /* extern */
 s32 fragment3_main(s32 *);                  /* extern */
-s32 func_80001FF0();                                /* extern */
+s32 Display_GetRefreshRate();                                /* extern */
 s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
 s32 StageContext_Activate(s32);                         /* extern */
 s32 StageContext_Deactivate();                            /* extern */
@@ -3988,7 +3988,7 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     s32 sp24;
     u8 value;
 
-    if (func_80001FF0() == 0x3C) {
+    if (Display_GetRefreshRate() == 0x3C) {
         D_83308E2C = 0x1E;
         D_83308E30 = 1.0f;
     } else {

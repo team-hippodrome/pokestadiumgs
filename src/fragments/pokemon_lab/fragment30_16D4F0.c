@@ -137,21 +137,21 @@ void func_88100264(void) {
         switch (*(u8 *)(D_88104E80 + 0x14)) {
         case 0:
             *(u8 *)(D_88104E80 + 0x14) = 1;
-            // func_80001FF0() is called twice per term: once for the value and once for
+            // Display_GetRefreshRate() is called twice per term: once for the value and once for
             // the rounding sign, as in the ROUND_MAX form ((x) + (sign(x) * 0.5f)).
             *(u8 *)(D_88104E80 + 0x15) =
-                Credits_RandomRange((s32)((f32)8 * func_80001FF0() / 60.0f +
-                                          ((func_80001FF0() * (f32)8 / 60.0f > 0.0f) ? 0.5f : -0.5f)) - 1) + 2;
+                Credits_RandomRange((s32)((f32)8 * Display_GetRefreshRate() / 60.0f +
+                                          ((Display_GetRefreshRate() * (f32)8 / 60.0f > 0.0f) ? 0.5f : -0.5f)) - 1) + 2;
             break;
         case 1:
             *(u8 *)(D_88104E80 + 0x14) = 0;
             *(u8 *)(D_88104E80 + 0x15) =
-                (s32)((f32)30 * func_80001FF0() / 60.0f +
-                      ((func_80001FF0() * (f32)30 / 60.0f > 0.0f) ? 0.5f : -0.5f)) +
-                Credits_RandomRange((s32)((f32)150 * func_80001FF0() / 60.0f +
-                                          ((func_80001FF0() * (f32)150 / 60.0f > 0.0f) ? 0.5f : -0.5f)) -
-                                    (s32)((f32)30 * func_80001FF0() / 60.0f +
-                                          ((func_80001FF0() * (f32)30 / 60.0f > 0.0f) ? 0.5f : -0.5f)) +
+                (s32)((f32)30 * Display_GetRefreshRate() / 60.0f +
+                      ((Display_GetRefreshRate() * (f32)30 / 60.0f > 0.0f) ? 0.5f : -0.5f)) +
+                Credits_RandomRange((s32)((f32)150 * Display_GetRefreshRate() / 60.0f +
+                                          ((Display_GetRefreshRate() * (f32)150 / 60.0f > 0.0f) ? 0.5f : -0.5f)) -
+                                    (s32)((f32)30 * Display_GetRefreshRate() / 60.0f +
+                                          ((Display_GetRefreshRate() * (f32)30 / 60.0f > 0.0f) ? 0.5f : -0.5f)) +
                                     1);
             break;
         }
@@ -630,7 +630,7 @@ void func_88102234(void) {
     s32 count;
     s32 i;
 
-    count = (u32) (((f32)func_80001FF0() * D_88104E68) / 2) & 0xFFFF;
+    count = (u32) (((f32)Display_GetRefreshRate() * D_88104E68) / 2) & 0xFFFF;
     StageContext_SetClearColor(1);
     StageFade_StartFromOpaque(count);
     i = 0;
@@ -668,7 +668,7 @@ void func_881023CC(void) {
     s32 count;
     s32 i;
 
-    count = (u32) (((f32)func_80001FF0() * D_88104E6C) / 2) & 0xFFFF;
+    count = (u32) (((f32)Display_GetRefreshRate() * D_88104E6C) / 2) & 0xFFFF;
     if (D_88006860 == 8) {
         func_80035424(count);
         StageContext_SetClearColor(0xFFFF);
@@ -701,7 +701,7 @@ extern void Save_EnsureBankLoaded(s32);
 extern void Save_GetOptions(void *);
 extern void func_88A00D0C(u32);
 extern s32 func_88A00248(u32, u8 *, u8 *, u8 *, s32, s32);
-#define F31_ROUND(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
+#define F31_ROUND(n) ((s32)((f32)(n) * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
 
 #define ctx ((Unk881024F8 *)D_88104E80)
 s32 func_881024F8(s32 arg0) {

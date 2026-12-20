@@ -263,7 +263,7 @@ void func_88400F48(void) {
     s32 count;
     s32 i;
 
-    count = (u32) (((f32)func_80001FF0() * D_884017D0) / 2) & 0xFFFF;
+    count = (u32) (((f32)Display_GetRefreshRate() * D_884017D0) / 2) & 0xFFFF;
     StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(count);
     i = 0;
@@ -329,7 +329,7 @@ void func_88401200(void) {
     u16 count;
     s32 i;
 
-    count = (u16)(((f32)func_80001FF0() * D_884017D4) / 2);
+    count = (u16)(((f32)Display_GetRefreshRate() * D_884017D4) / 2);
     *(u16 *)((u8 *)D_884017E0 + 0) = *(u16 *)((u8 *)D_884017E0 + 0) & 0xFFFB;
     *(u16 *)((u8 *)D_884017E0 + 0) = *(u16 *)((u8 *)D_884017E0 + 0) & 0xFFFD;
     *(s32 *)((u8 *)*(u32 *)((u8 *)D_884017E0 + 0x1C) + 0x4C) = 0;
@@ -393,7 +393,7 @@ void func_88401364(s32 arg0) {
     D_884017E0->unk_42 = D_884017E0->unk_3E + 2;
     D_884017E0->unk_44 = D_884017E0->unk_40 - 4;
     D_884017E0->unk_46 = D_884017E0->unk_3E + 9;
-    D_884017E0->unk_48 = (u32)((func_80001FF0() * 12.0f) / 2);
+    D_884017E0->unk_48 = (u32)((Display_GetRefreshRate() * 12.0f) / 2);
     state = D_884017E0;
     state->flags = 0x106;
     state->clearColor = 1;

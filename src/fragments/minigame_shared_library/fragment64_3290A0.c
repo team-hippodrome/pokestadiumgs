@@ -641,7 +641,7 @@ s32 func_87F08208(u8 *arg0) {
     s32 result = 0;
     u32 flags;
 
-    flags = func_87F0E610(arg0 + 0x2C, func_80001FF0() * 2);
+    flags = func_87F0E610(arg0 + 0x2C, Display_GetRefreshRate() * 2);
     if (flags & 0x1000) {
         result = 1;
     } else if (((*(u8 **)(arg0 + 0x30))[0x2180] == 0) &&

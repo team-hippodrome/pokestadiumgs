@@ -167,7 +167,7 @@ s32 Jpeg_DecodeImage(u32 addr, s32 arg1, u8 *arg2)
   func_80003A78(&sp74, &spB0, &sp300);
   Jpeg_BuildDspOutput(&sp90, &sp200, &sp300);
   Jpeg_InitializeDspTask(&sp318, &sp90);
-  while (func_8000204C() == 0)
+  while (Display_IsFrameReady() == 0)
   {
   }
 

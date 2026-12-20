@@ -34,7 +34,7 @@ void func_87F0C694(void *arg0, s32 arg1) {
     };
     struct State *state = arg0;
     state->first = 0;
-    state->second = (func_80001FF0() * arg1) / 2;
+    state->second = (Display_GetRefreshRate() * arg1) / 2;
     state->active = 1;
     state->pending = 0;
 }

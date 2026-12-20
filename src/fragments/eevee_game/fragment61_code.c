@@ -242,7 +242,7 @@ void func_86B00A3C(void) {
     Unk86B_18 *ep;
     Unk86B_18C *fp;
 
-    if (func_80001FF0() == 0x3C) {
+    if (Display_GetRefreshRate() == 0x3C) {
         D_86B0E0A0 = 1;
     } else {
         D_86B0E0A0 = 0;

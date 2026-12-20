@@ -156,7 +156,7 @@ void func_88B003B0(s32 arg0) {
         if (D_88B05F60->unk_454 != 0 && ret == 0 &&
             D_88B05F60->unk_45C == -1) {
             D_88B05F60->unk_45C =
-                (s16)(u32)(((f32)func_80001FF0() * 2.0f) / 3.0f);
+                (s16)(u32)(((f32)Display_GetRefreshRate() * 2.0f) / 3.0f);
         } else if (D_88B05F60->unk_45C > 0) {
             if (--D_88B05F60->unk_45C == 0) {
                 func_80021ED8(0x44);
@@ -165,15 +165,15 @@ void func_88B003B0(s32 arg0) {
         }
     }
 
-    if (state->unkC >= func_80001FF0()) {
+    if (state->unkC >= Display_GetRefreshRate()) {
         // func_800226C0(0x155) fires once per whole second when 0x458 is not the
-        // running-countdown value and arg0 is 1. func_80001FF0 returns the frame
+        // running-countdown value and arg0 is 1. Display_GetRefreshRate returns the frame
         // rate, so a whole period of unkC is one second.
         if ((D_88B05F60->unk_458 != 0x32 || ret == 0) && arg0 == 1) {
             func_800226C0(0x155);
         }
-        while (state->unkC >= func_80001FF0()) {
-            state->unkC = state->unkC - func_80001FF0();
+        while (state->unkC >= Display_GetRefreshRate()) {
+            state->unkC = state->unkC - Display_GetRefreshRate();
             state->unk5++;
         }
         if (state->unk5 >= 0x3C) {
@@ -368,8 +368,8 @@ void func_88B007A0(void) {
             ST(u8, 2) = 2;
             ST(s32, 4) = 1;
             ST(u8, 0xB) = *(s32 *)((u8 *)ST(void *, 0x450) + 0xC);
-            sp28 = func_80001FF0();
-            r = func_80001FF0();
+            sp28 = Display_GetRefreshRate();
+            r = Display_GetRefreshRate();
             ST(u8, 3) = Credits_RandomRange((s32)((0.0f < ((f32)r * 4.0f) / 60.0f ? 0.5f : -0.5f) + (4.0f * (f32)sp28) / 60.0f)) + 1;
         } else {
             if (*(s16 *)ST(void *, 0x450) == 6 && (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000)) {
@@ -683,8 +683,8 @@ void func_88B01C54(u8 *tex0, u8 *tex1, s32 left, s32 top, s32 width, s32 height)
     gSPDisplayList(D_800D0510++, D_88B05B60);
     gfx = D_800D0510++;
     gDPSetPrimColor(gfx, 0,
-                    (s32)(255.0f * (u32)D_88B05F60->unk_28 / func_80001FF0() +
-                          ((255.0f * (u32)D_88B05F60->unk_28 / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                    (s32)(255.0f * (u32)D_88B05F60->unk_28 / Display_GetRefreshRate() +
+                          ((255.0f * (u32)D_88B05F60->unk_28 / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                     255, 255, 255, 255);
     for (y = 0; y != 480; y += 32) {
         for (x = 0; x != 640; x += 32, tex0 += 0x200, tex1 += 0x200) {
@@ -719,7 +719,7 @@ extern void func_88005740(void);
 extern s32 BgStage_AdvanceFrame(void);
 extern s32 func_8004C594(s32, s32);
 
-#define FRAMES(n) ((s32)((f32)(n) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
+#define FRAMES(n) ((s32)((f32)(n) * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)(n) / 60.0f > 0.0f) ? 0.5f : -0.5f)))
 #define ROUND(x) ((s32)((x) + (((x) > 0.0f) ? 0.5f : -0.5f)))
 #define LERP(a, b, t) ((b) * (t) + (a) * (1.0f - (t)))
 // Writes one G_SETPRIMCOLOR/G_SETENVCOLOR-style command through the Gfx pointer variable gp.
@@ -856,10 +856,10 @@ after_timers:
 
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (clock[3] == 17 && clock[4] == 59 && clock[5] == 59) {
-        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)func_80001FF0();
+        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)Display_GetRefreshRate();
         SET_COLOR_CMD(g, 0xFB000000, ROUND(LERP(255, 240, r)), ROUND(LERP(255, 240, r)), ROUND(LERP(255, 255, r)), 255);
     } else if (clock[3] == 3 && clock[4] == 59 && clock[5] == 59) {
-        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)func_80001FF0();
+        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)Display_GetRefreshRate();
         SET_COLOR_CMD(g, 0xFB000000, ROUND(LERP(240, 255, r)), ROUND(LERP(240, 255, r)), ROUND(LERP(255, 255, r)), 255);
     } else if (clock[3] >= 4 && clock[3] < 18) {
         SET_COLOR_CMD(g, 0xFB000000, 255, 255, 255, 255);
@@ -872,11 +872,11 @@ after_timers:
     gDPSetCombine(D_800D0510++, 0x30FE61, 0x55FEF379);
 
     if (clock[3] == 17 && clock[4] == 59 && clock[5] == 59) {
-        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)func_80001FF0();
+        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)Display_GetRefreshRate();
         SET_COLOR_CMD(g, 0xFA000000, ROUND(LERP(255, 220, r)), ROUND(LERP(255, 240, r)), ROUND(LERP(255, 255, r)), 255);
         SET_COLOR_CMD(g2, 0xFB000000, ROUND(LERP(0, 0, r)), ROUND(LERP(0, 0, r)), ROUND(LERP(0, 20, r)), 255);
     } else if (clock[3] == 3 && clock[4] == 59 && clock[5] == 59) {
-        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)func_80001FF0();
+        r = (f32)(u32) * (u16 *)(clock + 0xC) / (f32)Display_GetRefreshRate();
         SET_COLOR_CMD(g, 0xFA000000, ROUND(LERP(220, 255, r)), ROUND(LERP(240, 255, r)), ROUND(LERP(255, 255, r)), 255);
         SET_COLOR_CMD(g2, 0xFB000000, ROUND(LERP(0, 0, r)), ROUND(LERP(0, 0, r)), ROUND(LERP(20, 0, r)), 255);
     } else if (clock[3] >= 4 && clock[3] < 18) {
@@ -970,7 +970,7 @@ extern void func_88B01FE0(s32);
 void func_88B038E8(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * 0.3f / 3);
+    count = (u16)((f32)Display_GetRefreshRate() * 0.3f / 3);
     if (count == 0) {} // FAKE: no code; with the 0.3f literal (was extern rodata) keeps count in s1 like retail
     StageFade_StartFromOpaque(count);
     if (count != 0) {
@@ -1001,7 +1001,7 @@ extern void func_88B01FE0(s32);
 void func_88B03A70(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * 0.3f / 3);
+    count = (u16)((f32)Display_GetRefreshRate() * 0.3f / 3);
     if (count == 0) {} // FAKE: no code; with the 0.3f literal (was extern rodata) keeps count in s1 like retail
     func_800225C4(count * 3);
     StageFade_StartFromTransparent(count);
@@ -1092,7 +1092,7 @@ void func_88B03B78(s32 arg0)
   D_88B05F60->unk_248 = 0;
   D_88B05F60->unk_00 = 3;
   *((s8 *) (((u8 *) D_88B05F60) + 2)) = 0;
-  if (((((f32) func_80001FF0()) * 12.0f) / 60.0f) > 0.0f)
+  if (((((f32) Display_GetRefreshRate()) * 12.0f) / 60.0f) > 0.0f)
   {
     sp2C = 0.5f;
   }
@@ -1100,8 +1100,8 @@ void func_88B03B78(s32 arg0)
   {
     sp2C = -0.5f;
   }
-  sp30 = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 80.0f) / 60.0f) > 0.0f)
+  sp30 = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 80.0f) / 60.0f) > 0.0f)
   {
     sp34 = 0.5f;
   }
@@ -1109,9 +1109,9 @@ void func_88B03B78(s32 arg0)
   {
     sp34 = -0.5f;
   }
-  sp38 = func_80001FF0();
-  sp3C = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 12.0f) / 60.0f) > 0.0f)
+  sp38 = Display_GetRefreshRate();
+  sp3C = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 12.0f) / 60.0f) > 0.0f)
   {
     var_fv0 = 0.5f;
   }

@@ -118,10 +118,10 @@ void func_8830032C(s32 arg0) {
         D_88308E05 = 0;
     }
     if ((arg0 == 1) || (D_88308930 == 1)) {
-        if (func_8000204C() == 0) {
+        if (Display_IsFrameReady() == 0) {
             do {
 
-            } while (func_8000204C() == 0);
+            } while (Display_IsFrameReady() == 0);
         }
         main_pool_pop_state(0x70617274);
         main_pool_push_state(0x70617274);
@@ -559,7 +559,7 @@ void func_88300B48(void) {
             if ((BTN & 0xCF00) == 0) {
                 goto end;
             }
-            D_88308E02 = -(u16)((f32)func_80001FF0() * 0.5f / 2);
+            D_88308E02 = -(u16)((f32)Display_GetRefreshRate() * 0.5f / 2);
             func_800226C0(0x50);
             D_88308E0C = 2;
             goto end;
@@ -586,7 +586,7 @@ void func_88300B48(void) {
             }
             func_800226C0(0x4F);
             D_88308E0C = 2;
-            D_88308E02 = (u16)((f32)func_80001FF0() * 0.8f / 2);
+            D_88308E02 = (u16)((f32)Display_GetRefreshRate() * 0.8f / 2);
             goto end;
         }
         if (n_c3a < 0) {
@@ -609,7 +609,7 @@ void func_88300B48(void) {
                     case 2:
                         func_800226C0(0x4C);
                         D_88308E0C = 2;
-                        D_88308E00 = (u16)((f32)func_80001FF0() * 1.1f / 2);
+                        D_88308E00 = (u16)((f32)Display_GetRefreshRate() * 1.1f / 2);
                         btn = BTN;
                         break;
                     case 3:
@@ -1289,7 +1289,7 @@ extern void func_88301C00(s32);
 void func_88304E60(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88308920 / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88308920 / 2);
     StageFade_StartFromOpaque(count);
     if (count != 0) {
         i = 0;
@@ -1349,7 +1349,7 @@ void func_88305020(void) {
     s32 delay_frames;
     s32 i;
 
-    delay_frames = (u16)((f32)func_80001FF0() * D_88308924 / 2);
+    delay_frames = (u16)((f32)Display_GetRefreshRate() * D_88308924 / 2);
     D_886017AC = 0;
     D_88308DF0->unk_00 &= ~4;
     *(u16 *)((u8 *)D_88308DE8 + 0) &= ~4;
@@ -1547,7 +1547,7 @@ void func_883051E4(s32 arg0, s32 arg1) {
     D_88308E11 = 0;
     D_88308E12 = 0;
     D_88308E13 = 0;
-    func_88000288(&D_88308E18, 0, 0xFF, 0, (s32) ((f32) 15 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32) 15 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32) ((f32) 15 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32) 15 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32) ((f32) 5 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32) 5 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32) ((f32) 5 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32) 5 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+    func_88000288(&D_88308E18, 0, 0xFF, 0, (s32) ((f32) 15 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32) 15 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32) ((f32) 15 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32) 15 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32) ((f32) 5 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32) 5 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32) ((f32) 5 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32) 5 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     func_88307C2C();
     func_88305B84();
     main_pool_push_state(0x70617274);

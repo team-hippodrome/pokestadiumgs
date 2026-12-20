@@ -116,7 +116,7 @@ void func_88D00178(void) {
 void func_88D0038C(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88D00A74 / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88D00A74 / 2);
     StageFade_StartFromOpaque(count);
     if (count != 0) {
         i = 0;
@@ -144,7 +144,7 @@ extern void func_800225C4(s32);
 void func_88D004C8(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88D00A78 / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88D00A78 / 2);
     func_800225C4(count * 2);
     StageFade_StartFromTransparent(count);
     if (count != 0) {

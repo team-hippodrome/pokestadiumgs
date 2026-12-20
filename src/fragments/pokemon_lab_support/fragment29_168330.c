@@ -633,7 +633,7 @@ void func_88004014(void) {
         node[0] = i;
         *(s32 *)(node + 0x20) = 0;
     }
-    if (func_80001FF0() == 60) D_8800EF18 = 8; else D_8800EF18 = 6;
+    if (Display_GetRefreshRate() == 60) D_8800EF18 = 8; else D_8800EF18 = 6;
     D_8800EF40 = -1;
     D_8800EF41 = 0;
     D_8800EF42 = 320;

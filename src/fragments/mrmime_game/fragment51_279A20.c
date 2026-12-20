@@ -12,7 +12,7 @@ void func_86303C00(Fragment51Vec3 *arg0) {
     ((Fragment51SettingsState *)D_863075D8)->goalScore = 5;
     ((Fragment51SettingsState *)D_863075D8)->unk_8F3C = *arg0;
     ((Fragment51SettingsState *)D_863075D8)->unk_8F50 = 2;
-    ((Fragment51SettingsState *)D_863075D8)->time = (func_80001FF0() >> 1) * 60;
+    ((Fragment51SettingsState *)D_863075D8)->time = (Display_GetRefreshRate() >> 1) * 60;
     func_87F0455C();
     func_87F04314(0, 0, 0, D_86307510, 12, 0, 6, 5, 0, &((Fragment51SettingsState *)D_863075D8)->time, D_86306F28, D_86306F2C);
     func_87F04314(0, 0, 1, D_8630751C, 12, 1, 6, 2, 0, &((Fragment51SettingsState *)D_863075D8)->goalScore, D_86306F28, D_86306F2C);

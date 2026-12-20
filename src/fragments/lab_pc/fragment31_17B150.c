@@ -77,7 +77,7 @@ void func_88208010(u8 arg0, u8 arg1, u8 arg2) {
     ((u8 *)D_88234700)[arg0 * 2 + 0xA] = arg1;
     ((u8 *)D_88234700)[arg0 * 2 + 0xB] = arg2;
     func_88001C6C(D_88234700->records[arg0].unk_00 + 8, func_88201ED0(((u8 *)D_88234700)[arg0 * 2 + 0xA], ((u8 *)D_88234700)[arg0 * 2 + 0xB])[0x15], 6, 0x7D, 27, 14,
-                  (s32)(600.0f / func_80001FF0() + ((600.0f / func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)(600.0f / Display_GetRefreshRate() + ((600.0f / Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                   32, 32, color, 70);
 }
 
@@ -94,7 +94,7 @@ extern void func_88000288(void *, s16, s16, s16, u8, u8, u8, u8);
 extern void func_88005B60(s32, void (*)(void), void (*)(void), void (*)(void));
 extern void func_88205EB0(s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, s16, u8, u8, void (*)(void));
 
-#define RAND_OFFSET(k) ((f32)(k) * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
+#define RAND_OFFSET(k) ((f32)(k) * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)(k) / 60.0f > 0.0f) ? 0.5f : -0.5f))
 
 
 void func_88208174(void) {
@@ -1183,7 +1183,7 @@ void func_8820B6C8(void) {
             func_880006BC(&D_88005FA0);
             *(s32 *)((u8 *)D_88234700+132)=0;
             if(func_880032C4()!=0 || D_8800EF58!=0) {
-                func_880002F4((u8 *)D_88234700+118,(s32)(5.0f*func_80001FF0()/60.0f+(5.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f))+(s32)(8.0f*func_80001FF0()/60.0f+(8.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f))+(s32)(30.0f*func_80001FF0()/60.0f+(30.0f*func_80001FF0()/60.0f>0.0f?0.5f:-0.5f)));
+                func_880002F4((u8 *)D_88234700+118,(s32)(5.0f*Display_GetRefreshRate()/60.0f+(5.0f*Display_GetRefreshRate()/60.0f>0.0f?0.5f:-0.5f))+(s32)(8.0f*Display_GetRefreshRate()/60.0f+(8.0f*Display_GetRefreshRate()/60.0f>0.0f?0.5f:-0.5f))+(s32)(30.0f*Display_GetRefreshRate()/60.0f+(30.0f*Display_GetRefreshRate()/60.0f>0.0f?0.5f:-0.5f)));
             }
             func_88000308(&color,Envelope_Advance((u8 *)D_88234700+118));
             gDPSetPrimColor(D_800D0510++,0,0,color.r,color.g,color.b,255);

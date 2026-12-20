@@ -88,22 +88,22 @@ void func_8830700C(void) {
      * On arrival: snap to target, copy the preset index D_88308EB2 ->
      * D_88308EB1, reset mode D_88308EA0, re-arm via func_880002F4
      * (&D_88308E18, 0), and clear D_88308E04. */
-    quotient = 138240.0f / (f32)func_80001FF0();
+    quotient = 138240.0f / (f32)Display_GetRefreshRate();
     if (quotient > 0.0f) {
         var = 0.5f;
     } else {
         var = -0.5f;
     }
-    D_88308EC0 += (s32)((138240.0f / (f32)func_80001FF0()) + var);
+    D_88308EC0 += (s32)((138240.0f / (f32)Display_GetRefreshRate()) + var);
     switch (D_88308EA0) {
     case 1:
-        quotient = 780.0f / (f32)func_80001FF0();
+        quotient = 780.0f / (f32)Display_GetRefreshRate();
         if (quotient > 0.0f) {
             var = 0.5f;
         } else {
             var = -0.5f;
         }
-        D_88308EB4 -= (s32)((780.0f / (f32)func_80001FF0()) + var);
+        D_88308EB4 -= (s32)((780.0f / (f32)Display_GetRefreshRate()) + var);
         if (D_88308EB6 >= D_88308EB4) {
             D_88308EB4 = D_88308EB6;
             D_88308EB1 = D_88308EB2;
@@ -113,13 +113,13 @@ void func_8830700C(void) {
         }
         return;
     case 2:
-        quotient = 780.0f / (f32)func_80001FF0();
+        quotient = 780.0f / (f32)Display_GetRefreshRate();
         if (quotient > 0.0f) {
             var = 0.5f;
         } else {
             var = -0.5f;
         }
-        D_88308EB4 += (s32)((780.0f / (f32)func_80001FF0()) + var);
+        D_88308EB4 += (s32)((780.0f / (f32)Display_GetRefreshRate()) + var);
         if (D_88308EB4 >= D_88308EB6) {
             D_88308EB4 = D_88308EB6;
             D_88308EB1 = D_88308EB2;

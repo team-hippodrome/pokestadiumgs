@@ -522,7 +522,7 @@ void func_882254B8(void)
         }
         while (var_s1 < ((s32) (D_88234860->unk_3A)));
       }
-      if (((((f32) func_80001FF0()) * 8.0f) / 60.0f) > 0.0f)
+      if (((((f32) Display_GetRefreshRate()) * 8.0f) / 60.0f) > 0.0f)
       {
         sp64 = 0.5f;
       }
@@ -530,8 +530,8 @@ void func_882254B8(void)
       {
         sp64 = -0.5f;
       }
-      sp68 = func_80001FF0();
-      if (((((f32) func_80001FF0()) * 5.0f) / 60.0f) > 0.0f)
+      sp68 = Display_GetRefreshRate();
+      if (((((f32) Display_GetRefreshRate()) * 5.0f) / 60.0f) > 0.0f)
       {
         sp6C = 0.5f;
       }
@@ -539,9 +539,9 @@ void func_882254B8(void)
       {
         sp6C = -0.5f;
       }
-      sp70 = func_80001FF0();
-      sp74 = func_80001FF0();
-      if (((((f32) func_80001FF0()) * 30.0f) / 60.0f) > 0.0f)
+      sp70 = Display_GetRefreshRate();
+      sp74 = Display_GetRefreshRate();
+      if (((((f32) Display_GetRefreshRate()) * 30.0f) / 60.0f) > 0.0f)
       {
         h[0][0] = 0.5f;
       }
@@ -549,8 +549,8 @@ void func_882254B8(void)
       {
         h[0][0] = -0.5f;
       }
-      temp_s3 = func_80001FF0();
-      if (((((f32) func_80001FF0()) * 5.0f) / 60.0f) > 0.0f)
+      temp_s3 = Display_GetRefreshRate();
+      if (((((f32) Display_GetRefreshRate()) * 5.0f) / 60.0f) > 0.0f)
       {
         h[1][0] = 0.5f;
       }
@@ -558,8 +558,8 @@ void func_882254B8(void)
       {
         h[1][0] = -0.5f;
       }
-      temp_s2 = func_80001FF0();
-      if (((((f32) func_80001FF0()) * 8.0f) / 60.0f) > 0.0f)
+      temp_s2 = Display_GetRefreshRate();
+      if (((((f32) Display_GetRefreshRate()) * 8.0f) / 60.0f) > 0.0f)
       {
         h[2][0] = 0.5f;
       }
@@ -567,8 +567,8 @@ void func_882254B8(void)
       {
         h[2][0] = -0.5f;
       }
-      temp_s1 = func_80001FF0();
-      if (((((f32) func_80001FF0()) * 30.0f) / 60.0f) > 0.0f)
+      temp_s1 = Display_GetRefreshRate();
+      if (((((f32) Display_GetRefreshRate()) * 30.0f) / 60.0f) > 0.0f)
       {
         var_fv1 = 0.5f;
       }
@@ -576,8 +576,8 @@ void func_882254B8(void)
       {
         var_fv1 = -0.5f;
       }
-      temp_s0 = func_80001FF0();
-      var_fv0 = (((((f32) func_80001FF0()) * 8.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+      temp_s0 = Display_GetRefreshRate();
+      var_fv0 = (((((f32) Display_GetRefreshRate()) * 8.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
       // FAKE: the (0, 30.0f) and (0, 8.0f) comma expressions are load-bearing.
       // Hoisting the two ratios into plain f32 locals makes both operands of the
       // following add.s plain loads, so the sign-first operand order of the two
@@ -585,8 +585,8 @@ void func_882254B8(void)
       rat6 = (((0, 30.0f)) * ((f32) temp_s1)) / 60.0f;
       rat8 = (((0, 8.0f)) * ((f32) temp_s0)) / 60.0f;
       func_88000288(((u8 *)D_88234860) + 0x136, (s16) ((((s32) (h[0][0] + ((30.0f * ((f32) sp74)) / 60.0f))) + ((s32) (((5.0f * ((f32) sp70)) / 60.0f) + sp6C))) + ((s32) (((8.0f * ((f32) sp68)) / 60.0f) + sp64))), 0xFF, 0, (u8) ((s32) (h[1][0] + ((5.0f * ((f32) temp_s3)) / 60.0f))), (u8) ((s32) (h[2][0] + ((8.0f * ((f32) temp_s2)) / 60.0f))), (u8) ((s32) (var_fv1 + rat6)), (u8) ((s32) (var_fv0 + rat8)));
-      temp_s0_2 = func_80001FF0();
-      if ((540.0f / ((f32) func_80001FF0())) > 0.0f)
+      temp_s0_2 = Display_GetRefreshRate();
+      if ((540.0f / ((f32) Display_GetRefreshRate())) > 0.0f)
       {
         var_fv0_2 = 0.5f;
       }

@@ -1455,7 +1455,7 @@ f32 func_816092FC(void) {
     s32 sp1C;
 
     sp1C = func_80008970();
-    return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
+    return ((f32) sp1C * 60.0f) / (f32) Display_GetRefreshRate();
 }
 
 void func_81609344(s32 arg0,s32 arg1,s32 arg2,s32 arg3,s32 arg4){s32 width=arg4?0x280:0x140; s32 height=arg4?0x1E0:0xF0; if(arg0<0){arg2+=arg0;arg0=0;} if(arg1<0){arg3+=arg1;arg1=0;} if(arg0+arg2>=width)arg2=width-arg0; if(arg1+arg3>=height)arg3=height-arg1; if(arg2<=0||arg3<=0||arg0>=width||arg1>=height||arg0+arg2<=0||arg1+arg3<=0)Fragment11_SetClippedScissor(&D_800D0510,0,0,0,0); Fragment11_SetClippedScissor(&D_800D0510,(s16)arg0,(s16)arg1,(s16)arg2,arg3);}

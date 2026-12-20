@@ -84,7 +84,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
 
         case 1:
             D_82508F78.unk2++;
-            if (D_82508F78.unk2 >= func_80001FF0() / 2 + 10) {
+            if (D_82508F78.unk2 >= Display_GetRefreshRate() / 2 + 10) {
                 D_82508F78.unk2 = 0;
                 D_82508F78.unk4 = 0;
                 state = 2;
@@ -132,7 +132,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                             state = 7;
                             func_82507BFC();
                             func_800226C0(0x8D);
-                            func_800225C4(func_80001FF0());
+                            func_800225C4(Display_GetRefreshRate());
                             goto end;
                         }
                         state = 5;
@@ -157,7 +157,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         state = 7;
                         func_82507BFC();
                         func_800226C0(0x8D);
-                        func_800225C4(func_80001FF0());
+                        func_800225C4(Display_GetRefreshRate());
                         goto end;
                     }
                 } else {

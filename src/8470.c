@@ -280,13 +280,13 @@ void StageContext_Deactivate(void) {
     }
 }
 
-s32 func_8000204C();
+s32 Display_IsFrameReady();
 
 void StageLoader_WaitForRetrace(void) {
-    if (func_8000204C() == 0) {
+    if (Display_IsFrameReady() == 0) {
         do {
 
-        } while (func_8000204C() == 0);
+        } while (Display_IsFrameReady() == 0);
     }
 }
 

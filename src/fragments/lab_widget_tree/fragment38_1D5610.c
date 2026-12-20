@@ -35,12 +35,12 @@ void LabPC_InitEvolutionView(void) {
     func_8004C4B0(69);
     ResourceManager_LoadTextureFile(53);
     func_88004FF0(58);
-    D_88904190->unk_150 = (s16)(u32)(((f32)func_80001FF0() * 20.0f) / 2);
-    D_88904190->unk_152 = (s16)(u32)(((f32)func_80001FF0() * 2.0f) / 2);
-    D_88904190->unk_154 = (s16)(u32)(((f32)func_80001FF0() * 10.0f) / 2);
-    D_88904190->unk_156 = (s16)(u32)(((f32)func_80001FF0() * 2.0f) / 2);
-    D_88904190->unk_158 = (s16)(u32)(((f32)func_80001FF0() * 2.0f) / 2);
-    D_88904190->unk_15A = (s32)((245760.0f / (f32)func_80001FF0()) + (0.0f < 245760.0f / (f32)func_80001FF0() ? 0.5f : -0.5f));
+    D_88904190->unk_150 = (s16)(u32)(((f32)Display_GetRefreshRate() * 20.0f) / 2);
+    D_88904190->unk_152 = (s16)(u32)(((f32)Display_GetRefreshRate() * 2.0f) / 2);
+    D_88904190->unk_154 = (s16)(u32)(((f32)Display_GetRefreshRate() * 10.0f) / 2);
+    D_88904190->unk_156 = (s16)(u32)(((f32)Display_GetRefreshRate() * 2.0f) / 2);
+    D_88904190->unk_158 = (s16)(u32)(((f32)Display_GetRefreshRate() * 2.0f) / 2);
+    D_88904190->unk_15A = (s32)((245760.0f / (f32)Display_GetRefreshRate()) + (0.0f < 245760.0f / (f32)Display_GetRefreshRate() ? 0.5f : -0.5f));
     D_88904190->unk_60 = ModelPreview_Create(D_80128C64, 208, 141);
     *(u16 *)D_88904190->unk_60 &= 0xFFFD;
     func_80042D74(((u8 *)D_88904190->unk_60), (s32)func_88005714);
@@ -91,7 +91,7 @@ s32 func_88900528(s32 arg0) {
 void func_8890055C(void) {
     D_88904190->unk_120 = 0;
     D_88904190->unk_124 = 1;
-    D_88904190->unk_13E = (s16)(u32)((f32)func_80001FF0() / 2);
+    D_88904190->unk_13E = (s16)(u32)((f32)Display_GetRefreshRate() / 2);
 }
 
 void func_88900638(void) {
@@ -103,7 +103,7 @@ void func_88900638(void) {
         D_88904190->unk_124 = 7;
     }
     D_88904190->unk_13E =
-        (s16)(u32)((f32)func_80001FF0() / 2);
+        (s16)(u32)((f32)Display_GetRefreshRate() / 2);
 }
 
 void func_88900754(void) {
@@ -350,7 +350,7 @@ void func_88900F54(void) {
                 func_80021ED8(50);
                 break;
             case 5:
-                *(s16 *)(((u8 *)D_88904190) + 318) = (u32)(((f32)func_80001FF0() * 0.4f) / 2);
+                *(s16 *)(((u8 *)D_88904190) + 318) = (u32)(((f32)Display_GetRefreshRate() * 0.4f) / 2);
                 func_800226C0(148);
                 break;
             }
@@ -387,7 +387,7 @@ void func_88900F54(void) {
                     break;
                 }
             }
-            while (func_8000204C() == 0) {}
+            while (Display_IsFrameReady() == 0) {}
             ModelPreview_SetPokemon(*(u8 * *)(((u8 *)D_88904190) + 96), *(u8 * *)(((u8 *)D_88904190) + 104));
 
             func_8003F2C4(*(void **)((*(u8 **)(((u8 *)D_88904190) + 96)) + 20), *(void **)((*(u8 **)(((u8 *)D_88904190) + 96)) + 28), *(s8 *)(((u8 *)D_88904190) + 309));
@@ -804,7 +804,7 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
     } else if (kind == 0 && D_88904190->unk_134 == 0) {
         D_88904190->unk_120 = 0;
         D_88904190->unk_124 = 5;
-        D_88904190->unk_13E = (s16)(u32)((f32)func_80001FF0() / 2);
+        D_88904190->unk_13E = (s16)(u32)((f32)Display_GetRefreshRate() / 2);
     } else {
         func_8890055C();
     }

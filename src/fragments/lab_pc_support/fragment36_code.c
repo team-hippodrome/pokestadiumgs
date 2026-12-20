@@ -184,21 +184,21 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
     func_8000612C();
     /* Scale 60 Hz pulse durations to the TV rate, rounding to nearest. */
     func_88700288(&D_88701E00->pulse, 0, 255, 0,
-        (s32)(((13.0f * (f32)func_80001FF0()) / 60.0f) + ((((13.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
-        (s32)(((10.0f * (f32)func_80001FF0()) / 60.0f) + ((((10.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
-        (s32)(((5.0f * (f32)func_80001FF0()) / 60.0f) + ((((5.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
-        (s32)(((7.0f * (f32)func_80001FF0()) / 60.0f) + ((((7.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)));
+        (s32)(((13.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((13.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
+        (s32)(((10.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((10.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
+        (s32)(((5.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((5.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
+        (s32)(((7.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((7.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)));
     D_88701E00->error_flash = 0;
 }
 
 void Util_Free(s32 arg0);
-s32 func_8000204C(void);
+s32 Display_IsFrameReady(void);
 void func_887009A0(void) {
     Util_Free((s32) D_88701E00);
-    if (func_8000204C() == 0) {
+    if (Display_IsFrameReady() == 0) {
         do {
 
-        } while (func_8000204C() == 0);
+        } while (Display_IsFrameReady() == 0);
     }
     main_pool_pop_state(0x4E414D45);
 }

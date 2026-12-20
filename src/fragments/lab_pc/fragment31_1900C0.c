@@ -193,7 +193,7 @@ extern void StageFade_StartFromOpaque(s32);
 void func_8821D550(void) {
     u32 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * 0.3f / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * 0.3f / 2);
     StageFade_StartFromOpaque(count);
     if (count != 0) {
         i = 0;
@@ -242,7 +242,7 @@ extern void StageFade_StartFromTransparent(s32);
 void func_8821D74C(void) {
     u32 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * 0.3f / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * 0.3f / 2);
     StageFade_StartFromTransparent(count);
     if (count != 0) {
         i = 0;

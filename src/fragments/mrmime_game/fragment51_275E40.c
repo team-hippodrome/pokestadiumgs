@@ -1087,9 +1087,9 @@ void func_8630271C(void) {
         func_87F0D600((u8 *)D_863075D8 + 0x10, 3, 0x108, 0xCB, scale, scale);
 
         /* Number of columns of the tile grid that fit: (total + half a period - 1)
-           over half a period, where both periods come from func_80001FF0. */
-        first = func_80001FF0();
-        second = func_80001FF0();
+           over half a period, where both periods come from Display_GetRefreshRate. */
+        first = Display_GetRefreshRate();
+        second = Display_GetRefreshRate();
         amount = (D_863075D8->unk_8F30 + (first >> 1) - 1) / (second >> 1);
         func_87F061F0();
 
@@ -1194,7 +1194,7 @@ extern void func_86306D3C(void);
 void Fragment51_UpdateSpawnCount(void) {
     if (((Fragment51SpawnContext *)D_863075D8)->remaining_frames > 0) {
         ((Fragment51SpawnContext *)D_863075D8)->elapsed_frames += 1;
-        if ((func_80001FF0() >> 1) * 3 < ((Fragment51SpawnContext *)D_863075D8)->elapsed_frames) {
+        if ((Display_GetRefreshRate() >> 1) * 3 < ((Fragment51SpawnContext *)D_863075D8)->elapsed_frames) {
             ((Fragment51SpawnContext *)D_863075D8)->desired_count += 1;
             if (((Fragment51SpawnContext *)D_863075D8)->desired_count >= 4) {
                 ((Fragment51SpawnContext *)D_863075D8)->desired_count = 3;
@@ -1238,8 +1238,8 @@ void Fragment51_UpdateRoundProgress(void) {
                 ((Fragment51ProgressContext *)D_863075D8)->state = 5;
             }
         }
-        if (((Fragment51ProgressContext *)D_863075D8)->remaining_frames % (func_80001FF0() >> 1) + 1 == (func_80001FF0() >> 1)) {
-            count = (((Fragment51ProgressContext *)D_863075D8)->remaining_frames + (func_80001FF0() >> 1) - 1) / (func_80001FF0() >> 1);
+        if (((Fragment51ProgressContext *)D_863075D8)->remaining_frames % (Display_GetRefreshRate() >> 1) + 1 == (Display_GetRefreshRate() >> 1)) {
+            count = (((Fragment51ProgressContext *)D_863075D8)->remaining_frames + (Display_GetRefreshRate() >> 1) - 1) / (Display_GetRefreshRate() >> 1);
             if (count == 0) func_800279C4(0xCF06);
             else if (count < 4) func_800279C4(0xCF00);
         }
@@ -1250,10 +1250,10 @@ void Fragment51_UpdateRoundProgress(void) {
 extern void func_86302404();
 extern void Fragment51_UpdateSpawnCount();
 extern void Fragment51_UpdateRoundProgress();
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
 void func_80028118(u8 arg0);
 void func_8630352C(void) {
-    if ((D_863075D8->unk_8F30) < ((func_80001FF0() >> 1) * 0x1E)) {
+    if ((D_863075D8->unk_8F30) < ((Display_GetRefreshRate() >> 1) * 0x1E)) {
         func_80028118(6U);
     }
     Fragment51_UpdateSpawnCount();

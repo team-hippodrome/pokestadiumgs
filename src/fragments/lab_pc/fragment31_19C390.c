@@ -211,17 +211,17 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   }
 
   func_88002AA8(((u8 *) D_882348B0) + 0x20, 0, ((u8 *) D_882348B0) + 0x194, 3, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
-  a.raw = func_80001FF0();
-  a.spread = (((((f32) func_80001FF0()) * 19.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
-  b.raw = func_80001FF0();
-  b.spread = (((((f32) func_80001FF0()) * 7.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  a.raw = Display_GetRefreshRate();
+  a.spread = (((((f32) Display_GetRefreshRate()) * 19.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  b.raw = Display_GetRefreshRate();
+  b.spread = (((((f32) Display_GetRefreshRate()) * 7.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
   new_var = (f32) a.raw;
   e.x = (19.0f * new_var) / 60.0f;
-  c.raw = func_80001FF0();
-  c.spread = (((((f32) func_80001FF0()) * 3.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
-  d.raw = func_80001FF0();
+  c.raw = Display_GetRefreshRate();
+  c.spread = (((((f32) Display_GetRefreshRate()) * 3.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  d.raw = Display_GetRefreshRate();
 
-  d.spread = (((((f32) func_80001FF0()) * 6.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  d.spread = (((((f32) Display_GetRefreshRate()) * 6.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
 
   new_var = (f32) b.raw;
 
@@ -239,8 +239,8 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   D_880068B4 = 0;
   *((s32 *) (((u8 *) D_882348B0) + 0x1B4)) = arg2;
 
-  d.raw = func_80001FF0();
-  d.spread = (((((f32) func_80001FF0()) * 30.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  d.raw = Display_GetRefreshRate();
+  d.spread = (((((f32) Display_GetRefreshRate()) * 30.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
 
   *((s8 *) (((u8 *) D_882348B0) + 0x1AD)) = Credits_RandomRange((u32) ((s32) ((d.spread * 1.0f) + ((30.0f * ((f32) d.raw)) / 60.0f))));
 

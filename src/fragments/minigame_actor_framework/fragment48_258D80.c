@@ -207,7 +207,7 @@ void func_87C03574(u8 *arg0, s32 arg1)
   s32 j;
   s32 k;
   s32 offset;
-  step = ((((f64) ((s32) func_80008970())) * 60.0) / ((f64) ((s32) func_80001FF0()))) / 10.0;
+  step = ((((f64) ((s32) func_80008970())) * 60.0) / ((f64) ((s32) Display_GetRefreshRate()))) / 10.0;
   switch (arg1)
   {
     case 1:

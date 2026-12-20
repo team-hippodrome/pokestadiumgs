@@ -137,7 +137,7 @@ s32 func_87F02104(void) {
     s32 i;
 
     result = 0;
-    input_flags = func_87F0E610(((u8 *)D_87F11980) + 0x14, (u8 *)(func_80001FF0() * 2));
+    input_flags = func_87F0E610(((u8 *)D_87F11980) + 0x14, (u8 *)(Display_GetRefreshRate() * 2));
     buttons = input_flags;
 
     if (*(u32 *)(((u8 *)D_87F11980) + 0x10) & 0x10000000) {

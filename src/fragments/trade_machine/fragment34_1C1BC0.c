@@ -971,7 +971,7 @@ void func_88506618(void) {
     *(s16 *)((u8 *)D_885229A0->unk_00 + 0x10) = 0x201;
     *(s16 *)((u8 *)D_885229A0->unk_00 + 0x12) = 0x8E;
     func_88504EE8();
-    func_88000288((u8 *)D_885229A0 + 0x10, 0, 0xAA, 0x46, (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)1 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+    func_88000288((u8 *)D_885229A0 + 0x10, 0, 0xAA, 0x46, (s32)((f32)1 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)1 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)1 / 60.0f > 0.0f) ? 0.5f : -0.5f)), (s32)((f32)20 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)20 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     D_880068B4 = 0;
     D_885229A0->unk_1C = 1;
 }

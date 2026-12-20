@@ -609,7 +609,7 @@ void func_82501D18(Fragment21Fade *fade) {
             fade->alpha = 0;
             func_82508620();
             if (fade->flags & 8) {
-                func_800225C4(func_80001FF0() * 2);
+                func_800225C4(Display_GetRefreshRate() * 2);
             }
         }
         break;
@@ -1455,7 +1455,7 @@ s32 func_82503988(void) {
             func_800226C0(0x10E);
             if (!flag) {
                 func_800226C0(0x12);
-                func_800225C4(func_80001FF0());
+                func_800225C4(Display_GetRefreshRate());
             }
         } else if (*(s16 *)(menu + 0xC) != 0 && (b & 0x10)) {
             func_82507C48();

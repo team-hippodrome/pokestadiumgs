@@ -1002,32 +1002,32 @@ void func_86202AC4(void) {
     *(s32 *)((u8 *)D_8620E198 + 0x48) = 1;
     *(s32 *)((u8 *)D_8620E198 + 0x73BB0) = 0;
     func_8620169C();
-    ((unk_func_86202AC4 *)D_8620E198)->unk73BAC = (func_80001FF0() >> 1) * 60;
+    ((unk_func_86202AC4 *)D_8620E198)->unk73BAC = (Display_GetRefreshRate() >> 1) * 60;
     func_862028F0();
     func_87F0C094((u8 *)D_8620E198 + 0x70, 56.0f, 47.0f, 56.0f, 2708.0f, -0x23E1, 0x2000);
 }
 
 // Initializes the scene parameters at the start of D_8620E198: clears bit 0x80 of the byte at
-// 0xE4, then stores constants. Values divided by func_80001FF0 (refresh rate, 50 PAL / 60
+// 0xE4, then stores constants. Values divided by Display_GetRefreshRate (refresh rate, 50 PAL / 60
 // NTSC; //@src/dp_intro.c) are per-second amounts converted to per-frame. The float at 0x30
 // is 0.97 at 60 Hz and 0.963 otherwise.
 // FAKE: the float fields set to zero are assigned integer 0; with 0.0f IDO keeps the zero in
 // a saved float register and adds a stack frame; diff score 1562 without it.
 void func_86202C14(void) {
     *(u8 *)((u8 *)D_8620E198 + 0xE4) &= ~0x80;
-    *(f32 *)((u8 *)D_8620E198 + 0x0) = -120.0f / func_80001FF0();
-    *(f32 *)((u8 *)D_8620E198 + 0x8) = 0.0f / func_80001FF0();
-    *(f32 *)((u8 *)D_8620E198 + 0x4) = -6000.0f / func_80001FF0();
+    *(f32 *)((u8 *)D_8620E198 + 0x0) = -120.0f / Display_GetRefreshRate();
+    *(f32 *)((u8 *)D_8620E198 + 0x8) = 0.0f / Display_GetRefreshRate();
+    *(f32 *)((u8 *)D_8620E198 + 0x4) = -6000.0f / Display_GetRefreshRate();
     *(f32 *)((u8 *)D_8620E198 + 0xC) = 0.6f;
     *(f32 *)((u8 *)D_8620E198 + 0x14) = 1.0f;
     *(f32 *)((u8 *)D_8620E198 + 0x10) = 0;
-    *(f32 *)((u8 *)D_8620E198 + 0x18) = 660.0f / func_80001FF0();
+    *(f32 *)((u8 *)D_8620E198 + 0x18) = 660.0f / Display_GetRefreshRate();
     *(f32 *)((u8 *)D_8620E198 + 0x20) = 9999.99f;
     *(f32 *)((u8 *)D_8620E198 + 0x1C) = 0;
     *(s32 *)((u8 *)D_8620E198 + 0x48) = 1;
     *(s32 *)((u8 *)D_8620E198 + 0x50) = 128;
     *(s32 *)((u8 *)D_8620E198 + 0x4C) = 0;
-    if (func_80001FF0() == 60) {
+    if (Display_GetRefreshRate() == 60) {
         *(f32 *)((u8 *)D_8620E198 + 0x30) = 0.97f;
     } else {
         *(f32 *)((u8 *)D_8620E198 + 0x30) = 0.963f;
@@ -1037,7 +1037,7 @@ void func_86202C14(void) {
     *(s32 *)((u8 *)D_8620E198 + 0x3C) = 3;
     *(s32 *)((u8 *)D_8620E198 + 0x44) = 10;
     *(s32 *)((u8 *)D_8620E198 + 0x40) = 1;
-    *(f32 *)((u8 *)D_8620E198 + 0x24) = 2700.0f / func_80001FF0();
+    *(f32 *)((u8 *)D_8620E198 + 0x24) = 2700.0f / Display_GetRefreshRate();
     *(f32 *)((u8 *)D_8620E198 + 0x2C) = 1000.0f;
     *(f32 *)((u8 *)D_8620E198 + 0x28) = 0;
     *(s32 *)((u8 *)D_8620E198 + 0x54) = 2;
@@ -1408,8 +1408,8 @@ void func_862040AC(void) {
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73BD8), 0x61, 0x10, 0x0, 0x64, 0x0, 0xC8, 0xFF, 0x9B);
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73BF0), 0xA6, 0x10, 0x78, 0x0, 0x0, 0xFF, 0xA0, 0xBE);
     func_86203F50(*(s32 *)((u8 *)D_8620E198 + 0x73C08), 0xEB, 0x10, 0xD2, 0x5A, 0x0, 0xFF, 0xFF, 0x8C);
-    first = func_80001FF0();
-    second = func_80001FF0();
+    first = Display_GetRefreshRate();
+    second = Display_GetRefreshRate();
     amount = (*(s32 *)((u8 *)D_8620E198 + 0x73BAC) + (first >> 1) - 1) / (second >> 1);
     gDPSetPrimColor(D_800D0510++, 0, 0, 0xC8, 0xFF, 0x73, 0xFF);
     gDPSetEnvColor(D_800D0510++, 0, 0x46, 0, 0xFF);
@@ -1513,8 +1513,8 @@ void func_86204A9C(void) {
         }
     }
     if (*(s32 *)((u8 *)D_8620E198 + 0x54) != 3) {
-        first = func_80001FF0();
-        if ((s32)(*(u32 *)((u8 *)D_8620E198 + 0x48) * ((func_80001FF0() >> 1) * 60 / 3)) < (first >> 1) * 60 - ((unk_func_86204A9C *)D_8620E198)->unk73BAC) {
+        first = Display_GetRefreshRate();
+        if ((s32)(*(u32 *)((u8 *)D_8620E198 + 0x48) * ((Display_GetRefreshRate() >> 1) * 60 / 3)) < (first >> 1) * 60 - ((unk_func_86204A9C *)D_8620E198)->unk73BAC) {
             *(u32 *)((u8 *)D_8620E198 + 0x48) = *(u32 *)((u8 *)D_8620E198 + 0x48) + 1;
         }
     }
@@ -1542,12 +1542,12 @@ void func_86204A9C(void) {
             }
         }
     }
-    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC < (func_80001FF0() >> 1) * 30) {
+    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC < (Display_GetRefreshRate() >> 1) * 30) {
         func_80028118(11);
     }
-    first = func_80001FF0();
-    amount = (((unk_func_86204A9C *)D_8620E198)->unk73BAC + (first >> 1) - 1) / (func_80001FF0() >> 1);
-    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC % (func_80001FF0() >> 1) == 0 && amount < 4) {
+    first = Display_GetRefreshRate();
+    amount = (((unk_func_86204A9C *)D_8620E198)->unk73BAC + (first >> 1) - 1) / (Display_GetRefreshRate() >> 1);
+    if (((unk_func_86204A9C *)D_8620E198)->unk73BAC % (Display_GetRefreshRate() >> 1) == 0 && amount < 4) {
         if (amount == 0) {
             func_800279C4(0xCF06);
         } else {

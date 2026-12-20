@@ -116,8 +116,8 @@ void func_882105B0(void)
   *((s8 *) (((u8 *) D_88234720) + 0x64)) = 0;
   do
   {
-    temp_s2 = func_80001FF0();
-    if ((600.0f / ((f32) func_80001FF0())) > 0.0f)
+    temp_s2 = Display_GetRefreshRate();
+    if ((600.0f / ((f32) Display_GetRefreshRate())) > 0.0f)
     {
       var_fv0 = 0.5f;
     }
@@ -136,7 +136,7 @@ void func_882105B0(void)
   D_880068B4 = (D_880068B8 = 1);
   D_88234724 = 0;
   D_882346F4 = 0;
-  if (((((f32) func_80001FF0()) * 8.0f) / 60.0f) > 0.0f)
+  if (((((f32) Display_GetRefreshRate()) * 8.0f) / 60.0f) > 0.0f)
   {
     sp178 = 0.5f;
   }
@@ -144,8 +144,8 @@ void func_882105B0(void)
   {
     sp178 = -0.5f;
   }
-  sp17C = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 5.0f) / 60.0f) > 0.0f)
+  sp17C = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 5.0f) / 60.0f) > 0.0f)
   {
     sp180 = 0.5f;
   }
@@ -153,9 +153,9 @@ void func_882105B0(void)
   {
     sp180 = -0.5f;
   }
-  sp184 = func_80001FF0();
-  sp188 = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 30.0f) / 60.0f) > 0.0f)
+  sp184 = Display_GetRefreshRate();
+  sp188 = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 30.0f) / 60.0f) > 0.0f)
   {
     sp18C = 0.5f;
   }
@@ -163,8 +163,8 @@ void func_882105B0(void)
   {
     sp18C = -0.5f;
   }
-  sp190 = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 5.0f) / 60.0f) > 0.0f)
+  sp190 = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 5.0f) / 60.0f) > 0.0f)
   {
     sp194 = 0.5f;
   }
@@ -172,8 +172,8 @@ void func_882105B0(void)
   {
     sp194 = -0.5f;
   }
-  temp_s1 = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 8.0f) / 60.0f) > 0.0f)
+  temp_s1 = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 8.0f) / 60.0f) > 0.0f)
   {
     sp19C = 0.5f;
   }
@@ -181,8 +181,8 @@ void func_882105B0(void)
   {
     sp19C = -0.5f;
   }
-  temp_s0 = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 30.0f) / 60.0f) > 0.0f)
+  temp_s0 = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 30.0f) / 60.0f) > 0.0f)
   {
     sp1A4 = 0.5f;
   }
@@ -190,8 +190,8 @@ void func_882105B0(void)
   {
     sp1A4 = -0.5f;
   }
-  temp_s2 = func_80001FF0();
-  if (((((f32) func_80001FF0()) * 8.0f) / 60.0f) > 0.0f)
+  temp_s2 = Display_GetRefreshRate();
+  if (((((f32) Display_GetRefreshRate()) * 8.0f) / 60.0f) > 0.0f)
   {
     var_fv0_2 = 0.5f;
   }
@@ -1011,7 +1011,7 @@ void func_88212EA0(void)
     *((s32 *) (((u8 *) ((u32) D_88234720)) + 0x74)) = 0;
     if ((func_880032C4() != 0) || (D_8800EF58 != 0))
     {
-      func_880002F4(((u8 *) ((u32) D_88234720)) + 0x68, (((s32) (((5.0f * func_80001FF0()) / 60.0f) + ((((func_80001FF0() * 5.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f)))) + ((s32) (((8.0f * func_80001FF0()) / 60.0f) + ((((func_80001FF0() * 8.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f))))) + ((s32) (((30.0f * func_80001FF0()) / 60.0f) + ((((func_80001FF0() * 30.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f)))));
+      func_880002F4(((u8 *) ((u32) D_88234720)) + 0x68, (((s32) (((5.0f * Display_GetRefreshRate()) / 60.0f) + ((((Display_GetRefreshRate() * 5.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f)))) + ((s32) (((8.0f * Display_GetRefreshRate()) / 60.0f) + ((((Display_GetRefreshRate() * 8.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f))))) + ((s32) (((30.0f * Display_GetRefreshRate()) / 60.0f) + ((((Display_GetRefreshRate() * 30.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f)))));
     }
     func_88000308(sp68, Envelope_Advance(((u8 *) ((u32) D_88234720)) + 0x68));
     { Gfx *primg = D_800D0510++; primg->words.w0 = 0xFA000000; primg->words.w1 = _SHIFTL(sp68[1], 16, 8) | _SHIFTL(sp68[2], 8, 8) | _SHIFTL(sp68[0], 24, 8) | _SHIFTL(0xFF, 0, 8); }

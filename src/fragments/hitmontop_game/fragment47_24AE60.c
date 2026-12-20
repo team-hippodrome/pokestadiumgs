@@ -1105,7 +1105,7 @@ void func_86006D64(s32 state) {
     s32 offset;
 
     value = func_80008970();
-    refresh_rate = func_80001FF0();
+    refresh_rate = Display_GetRefreshRate();
     *(f64 *)((u8 *)state + 0x6890) = ((f64)value / (f64)refresh_rate) * D_8600DE38;
     (*(s32 *)((u8 *)state + 0x75BC))++;
     if (func_860062E0(*(u8 *)(*(u8 **)((u8 *)state + 0x7580) + 0x2182), 0x20)) {

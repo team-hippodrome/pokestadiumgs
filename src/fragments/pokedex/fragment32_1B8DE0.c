@@ -65,8 +65,8 @@ void func_88307C2C(void)
   f32 var_fv0_2;
   f32 new_var2;
   int new_var3;
-  sp30 = func_80001FF0();
-  if ((1800.0f / ((f32) func_80001FF0())) > 0.0f)
+  sp30 = Display_GetRefreshRate();
+  if ((1800.0f / ((f32) Display_GetRefreshRate())) > 0.0f)
   {
     var_fv0 = 0.5f;
   }
@@ -76,8 +76,8 @@ void func_88307C2C(void)
   }
   new_var4 = 1800.0f / ((f32) sp30);
   func_880024FC(&D_88308ED0, &D_88601894, 0x11, 0x8C, (s32) (var_fv0 + new_var4), 0xA, 0x300, 0xE, 0x4B);
-  sp30 = func_80001FF0();
-  if (new_var3 = (1800.0f / (new_var2 = (f32) func_80001FF0())) > 0.0f)
+  sp30 = Display_GetRefreshRate();
+  if (new_var3 = (1800.0f / (new_var2 = (f32) Display_GetRefreshRate())) > 0.0f)
   {
     var_fv0_2 = 0.5f;
   }

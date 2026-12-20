@@ -11,8 +11,8 @@ void func_88600270(void) {
     D_886018AC = ResourceManager_GetTexture(2, 1);
     D_886018B0 = ResourceManager_GetTexture(2, 5);
     D_886018B4 = ResourceManager_GetTexture(2, 6);
-    D_886018B8 = (s8)((u32)(((f32)func_80001FF0() * 4.0f) / 2) & 0xFF);
-    D_886018B9 = (s8)((u32)(((f32)func_80001FF0() * 0.5f) / 2));
+    D_886018B8 = (s8)((u32)(((f32)Display_GetRefreshRate() * 4.0f) / 2) & 0xFF);
+    D_886018B9 = (s8)((u32)(((f32)Display_GetRefreshRate() * 0.5f) / 2));
 }
 
 s32 func_8860043C(s32 arg0) { u8 *table = D_88601510; s32 i = 0; do { if (table[i] == arg0) return i; i++; i &= 0xFF; } while (i < 0x12); }

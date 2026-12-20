@@ -141,16 +141,16 @@ void func_88216544(void) {
     D_88234740->unk_96 = Font_MeasureString(4, 1, "999");
     *(s8 *)(((u8 *)D_88234740) + 0x12C) = 0;
     func_88001C6C(D_88006880, D_88234744, 0xE, 0x93, 0x14, 0xA,
-                  (s32)(480.0f / (f32)func_80001FF0() + ((480.0f / (f32)func_80001FF0() > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)(480.0f / (f32)Display_GetRefreshRate() + ((480.0f / (f32)Display_GetRefreshRate() > 0.0f) ? 0.5f : -0.5f)),
                   0x38, 0x38, 0xF0C, 0x46);
     func_88000288((u8 *)D_88234740 + 0xAC, 0, 0xFF, 0x64, 0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
                   0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     func_88000288((u8 *)D_88234740 + 0xB8, 0, 0xFF, 0, 0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)),
                   0,
-                  (s32)((f32)10 * func_80001FF0() / 60.0f + ((func_80001FF0() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
+                  (s32)((f32)10 * Display_GetRefreshRate() / 60.0f + ((Display_GetRefreshRate() * (f32)10 / 60.0f > 0.0f) ? 0.5f : -0.5f)));
     D_8800EF42 = 0x17C;
     D_8800EF44 = 0x11F;
     func_88005B60(0, D_88000E4C, D_88000E4C, D_88000E4C);

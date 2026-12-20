@@ -464,7 +464,7 @@ void func_87E16FC4(void *arg0) {
 
     switch (((s8 *)D_87E1EC88)[1]) {
     case 1:
-        for (i = 0; i < ((((60.0f / func_80001FF0() * 8.0f)) >= 0.0f) ? (s32)((60.0f / func_80001FF0() * 8.0f) + 0.5f) : (s32)((60.0f / func_80001FF0() * 8.0f) - 0.5f)); i++) {
+        for (i = 0; i < ((((60.0f / Display_GetRefreshRate() * 8.0f)) >= 0.0f) ? (s32)((60.0f / Display_GetRefreshRate() * 8.0f) + 0.5f) : (s32)((60.0f / Display_GetRefreshRate() * 8.0f) - 0.5f)); i++) {
             func_87E16B50(arg0);
         }
         break;
@@ -473,7 +473,7 @@ void func_87E16FC4(void *arg0) {
         func_87E16DC0(arg0);
         break;
     case 3:
-        for (i = 0; i < ((((60.0f / func_80001FF0() * 20.0f)) >= 0.0f) ? (s32)((60.0f / func_80001FF0() * 20.0f) + 0.5f) : (s32)((60.0f / func_80001FF0() * 20.0f) - 0.5f)); i++) {
+        for (i = 0; i < ((((60.0f / Display_GetRefreshRate() * 20.0f)) >= 0.0f) ? (s32)((60.0f / Display_GetRefreshRate() * 20.0f) + 0.5f) : (s32)((60.0f / Display_GetRefreshRate() * 20.0f) - 0.5f)); i++) {
             func_87E16738(arg0);
             func_87E16894(arg0);
             func_87E16488(arg0);
@@ -713,7 +713,7 @@ s32 func_87E17B34(void *arg0) {
         }
         break;
     case 4:
-        if (*(s32 *)((u8 *)D_87E1EC88 + 4) >= func_80001FF0() / 3) {
+        if (*(s32 *)((u8 *)D_87E1EC88 + 4) >= Display_GetRefreshRate() / 3) {
             ((s8 *)D_87E1EC88)[1] = 5;
         }
         break;

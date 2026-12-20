@@ -627,7 +627,7 @@ f32 func_82403F10(void) {
     s32 sp1C;
 
     sp1C = func_80008970();
-    return ((f32) sp1C * 60.0f) / (f32) func_80001FF0();
+    return ((f32) sp1C * 60.0f) / (f32) Display_GetRefreshRate();
 }
 
 void func_82403F58(void) {

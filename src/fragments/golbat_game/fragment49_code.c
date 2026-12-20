@@ -2003,8 +2003,8 @@ void func_86105CD8(void) {
         if (GOLBAT_CTX_U32->f9774 != 0.0f) {
             period = (s32)((10.0f - D_87F119DC->unk_48.x) /
                            (GOLBAT_CTX_U32->f9774 * 0.5f)) * 2;
-            if (func_80001FF0() == period || period == func_80001FF0() * 2 ||
-                period == func_80001FF0() * 3) {
+            if (Display_GetRefreshRate() == period || period == Display_GetRefreshRate() * 2 ||
+                period == Display_GetRefreshRate() * 3) {
                 func_800279C4(0xCF00);
             }
             // FAKE: the dead D_8610AD20 * 0 operand steers IDO's colouring of the

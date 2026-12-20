@@ -315,7 +315,7 @@ s32 func_86900698(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
 #include "color_adjustment.h"
 #include "3FBE0.h"
 #include "44E70.h"
-extern s32 func_80001FF0(void);
+extern s32 Display_GetRefreshRate(void);
 extern void func_87F0C650(u8 *);
 extern void func_87F0C694(u8 *, s32);
 extern s32 main_pool_get_available(void);
@@ -411,7 +411,7 @@ void func_8690073C(void) {
     f32 y;
     f32 z;
 
-    if (func_80001FF0() == 0x3C) {
+    if (Display_GetRefreshRate() == 0x3C) {
         D_8690F998 = 1;
     } else {
         D_8690F998 = 0;

@@ -63,7 +63,7 @@ void func_87F0CB68(void) {
     s32 y;
     s32 seconds;
     if ((*( s32 *)(D_87F15B90 + 20))) {
-        s32 rate=func_80001FF0();
+        s32 rate=Display_GetRefreshRate();
         f64 maximum=D_87F11730;
         time=((f64)(*( u32 *)(D_87F15B90 + 4)) + (f64)(*( u32 *)(D_87F15B90 + 0))*100.0)/(rate*0.5);
         if (time>maximum) time=maximum;

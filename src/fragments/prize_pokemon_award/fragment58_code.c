@@ -1401,7 +1401,7 @@ void func_834034CC(void) {
 u8 *Asset_LoadToSegment(s32, u8 *, u8 *, s32); /* extern */
 void Gfx_FreeDisplayListBuffers(void);          /* extern */
 void Gfx_InitDisplayListBuffers(s32, s32);      /* extern */
-s32 func_80001FF0(void);                        /* extern */
+s32 Display_GetRefreshRate(void);                        /* extern */
 s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
 void StageContext_Activate(s32);                        /* extern */
 void StageContext_Deactivate(void);                       /* extern */
@@ -1433,7 +1433,7 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     u8 sp20[0x10];  /* 0x10-byte quad copied from func_80051138(0) + 4 by Save_GetOptions and written
                        back by Save_SetOptions. */
 
-    if (func_80001FF0() == 0x3C) {
+    if (Display_GetRefreshRate() == 0x3C) {
         D_83403C7C = 0x1E;
         D_83403C78 = 1.0f;
     } else {

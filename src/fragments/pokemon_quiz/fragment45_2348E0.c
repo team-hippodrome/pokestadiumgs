@@ -512,11 +512,11 @@ s32 func_8AB1075C(s32 arg0) {
         }
         TextHighlight_AnimateScales();
         func_8AB04038();
-        // D_8AB17448 counts frames and func_80001FF0 returns the refresh rate (60 or
+        // D_8AB17448 counts frames and Display_GetRefreshRate returns the refresh rate (60 or
         // 50), so this ticks the countdown four times a second. func_8AB09BD8 runs the
         // same countdown.
         //@src/fragments/45/fragment45_22AB80.c
-        if ((D_8AB17448 % (func_80001FF0() / 4)) == 0) {
+        if ((D_8AB17448 % (Display_GetRefreshRate() / 4)) == 0) {
             D_8AB1269C -= 1;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -535,7 +535,7 @@ s32 func_8AB1075C(s32 arg0) {
                 handled = 1;
             }
         }
-        if ((D_8AB17448 % ((func_80001FF0() / 4) * 2)) == 0) {
+        if ((D_8AB17448 % ((Display_GetRefreshRate() / 4) * 2)) == 0) {
             parameter = D_8AB1269C / 2 + 1;
             if (handled == 0) {
                 func_8AB00BA4(0x65, parameter, 0);
@@ -619,7 +619,7 @@ s32 func_8AB10AD0(s32 arg0) {
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
-        if (*counter == func_80001FF0() / 4) {
+        if (*counter == Display_GetRefreshRate() / 4) {
             func_8AB00BA4(0x66, 0, 0);
         }
         if (*counter >= 0x1F) {
