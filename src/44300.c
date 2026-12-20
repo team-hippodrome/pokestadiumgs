@@ -366,7 +366,7 @@ extern Func80041FA0State Model_ComputeNicknameColorVariant(u8 *);
 
 
 /* Per-frame step of Pokemon icon list arg0, whose slots are rendered from 3D models into small images. If no load is
- * running, requests the model of the first slot with a pending load (func_80041FD0: species from the slot's Pokemon or
+ * running, requests the model of the first slot with a pending load (SceneLoader_RequestModelLoad: species from the slot's Pokemon or
  * species id, shiny variant from its DVs). While a load runs, waits for it (arg1 nonzero) or polls it, then renders the
  * slot (PokeIcon_RenderSlot); D_80094D80 frames later it clears the slot's pending bit, recolors its pixels when the list
  * asks for it and returns the slot index. Returns -1 otherwise. Battle prep runs it (hits.tsv). */

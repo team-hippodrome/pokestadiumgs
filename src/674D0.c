@@ -44,7 +44,7 @@ s32 func_80066924(s32 arg0) { s32 result = 0; if (arg0 > 0 && arg0 < 5) { result
 /*
  * Searches the four entries of D_8009DEF0 and returns the first entry whose func_800668D0 index equals arg0; returns 0 if none matches.
  * Called by Game_State08_Stadium (same file).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "dismiss suspend to wc", called from Game_State08_Stadium+0x10C. */
 s32 func_8006694C(u16 arg0, UNUSED s32 arg1) {
     s32 i;
     s32 result = 0;

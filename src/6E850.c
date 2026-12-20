@@ -25,6 +25,7 @@ const char D_800A595C[] = "\n";
  * + 0x40. No caller or runtime hit was found, so how the offset is used is not observed.
  */
 // FAKE: derives the value from a stack-address difference instead of plain arithmetic; Stadium 1 has the same shape in //@src/33FE0.c (0x94/0x170 constants).
+// No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
 s32 Model_GetAnimVertexOffset(s32 arg0) {
     s32 sp4;
     return ((((u8 *)&sp4) + (arg0 * 0x50)) - ((u8 *)&sp4)) + 0x40;
@@ -35,6 +36,7 @@ s32 Model_GetAnimVertexOffset(s32 arg0) {
  * No caller in code or data found statically.
  */
 // FAKE: derived from a stack-address difference. Stadium 1 has the same helper.
+// No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
 s32 func_8006DC78(s32 arg0) { u8 local[1]; return (local + (arg0 << 4)) - local; }
 
 f32 Math_FAbs(f32 arg0) { if (arg0 < 0.0f) { arg0 = -arg0; } return arg0; }
@@ -73,8 +75,8 @@ s16 Model_GetVertexClass(s16 *arg0, s32 arg1) {
 extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=arg0[arg1]; s16 r=*(s16*)(D_8009E1C4+(v<<1)); if(r>0)return r; return 0;}
 
 /**
- * Per-vertex lookup: vertex class table entry -> D_8009DFC0[index]. The result is a joint index that Model_BuildVertexRuntimeData compares against, and for vertex class 5 in Model_UpdateAnchoredVertexPositionsWeighted it selects the blend weight D_8009F1E4[...]. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
- * Called by Model_BuildVertexRuntimeData (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c), Model_BuildTransformCommands (//@src/6E850.c). Address taken by Model_ApplyLinkSpringWithOffset (//@src/6E850.c:610).
+ * Per-vertex lookup: vertex class table entry -> D_8009DFC0[index]. The result is a joint index that Model_BuildVertexRuntimeData compares against, and for vertex class 5 in Model_UpdateAnchoredVertexPositionsWeighted it selects the blend weight D_8009F1E4[...]. Stadium 1 twin: Model_GetVertexJoint (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_BuildVertexRuntimeData (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c), Model_BuildTransformCommands (//@src/6E850.c).
  */
 s16 func_8006DDE8(s16 *arg0, s32 arg1) {
     s16 *table = D_8009DFC0;
@@ -84,13 +86,13 @@ s16 func_8006DDE8(s16 *arg0, s32 arg1) {
 }
 
 /**
- * Per-vertex lookup: D_8009E3C8[index] - 1, the weight index D_8009F1E4[...] used by vertex class 1 (blend toward the transformed position) in Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Per-vertex lookup: D_8009E3C8[index] - 1, the weight index D_8009F1E4[...] used by vertex class 1 (blend toward the transformed position) in Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted. Stadium 1 twin: Model_GetVertexMergeClass (//@src/33FE0.c in the Stadium 1 decomp).
  * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexBlendWeightIndex(s16 *arg0, s32 arg1) { s16 index = arg0[arg1]; u16 *table = D_8009E3C8 + index; s16 result = (s16)(*table - 1); return result; }
 
 /**
- * Per-vertex lookup: D_8009E7D0[index], the slot in the D_80128C78 position buffer that vertex class 2 copies its transformed position into (Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Per-vertex lookup: D_8009E7D0[index], the slot in the D_80128C78 position buffer that vertex class 2 copies its transformed position into (Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted). Stadium 1 twin: Model_GetVertexTargetClass (//@src/33FE0.c in the Stadium 1 decomp).
  * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 func_8006DE34(s16 *arg0, s32 arg1) {
@@ -101,7 +103,7 @@ s16 func_8006DE34(s16 *arg0, s32 arg1) {
 }
 
 /**
- * Per-vertex lookup: D_8009E9D4[index], the slot in the D_80128C78 position buffer that vertex class 3 copies its transformed position into (Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Per-vertex lookup: D_8009E9D4[index], the slot in the D_80128C78 position buffer that vertex class 3 copies its transformed position into (Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted). Stadium 1 twin: Model_GetVertexSourceClass (//@src/33FE0.c in the Stadium 1 decomp).
  * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 func_8006DE54(s16 *arg0, s32 arg1)
@@ -113,7 +115,7 @@ s16 func_8006DE54(s16 *arg0, s32 arg1)
 }
 
 /**
- * Per-vertex lookup: D_8009EBD8[index], the matrix index (in 4-row units) that vertex class 4 uses to pick its transform in Model_InitializeVertexPositions/Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Per-vertex lookup: D_8009EBD8[index], the matrix index (in 4-row units) that vertex class 4 uses to pick its transform in Model_InitializeVertexPositions/Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted. Stadium 1 twin: Model_GetVertexMatrixClass (//@src/33FE0.c in the Stadium 1 decomp).
  * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexMatrixIndex(s16 *arg0, s32 arg1)
@@ -131,7 +133,7 @@ s16 Model_GetVertexMatrixIndex(s16 *arg0, s32 arg1)
 void func_8006DE94(void) {
 }
 
-/* Returns table D_8009EFE0 at vertex class index `arg0`[`arg1`]. Model_OffsetVertexHeightsByClass and Model_RaiseTopVerticesFixed add the full
+/* Returns table D_8009EFE0 at vertex class index `arg0`[`arg1`]. Model_OffsetVertexHeightsByClass and Model_OffsetVertexHeightsByClassXYZ add the full
  * Y offset to vertices whose value is 1, a quarter of it for 2, and nothing otherwise. */
 s16 Model_GetVertexHeightMode(s16 *arg0, s32 arg1)
 {
@@ -146,7 +148,7 @@ extern void guMtxXFMF(f32 (*arg0)[4], f32, f32, f32, f32 *, f32 *, f32 *);
 
 /* Builds the runtime vertex records (0x50 bytes from +0x40) of soft-body model `arg0`: copies each Vtx position (transformed by `arg2` if given), normal,
  * texture coordinates and alpha, sets the initial positions from transforms `arg1` (Model_InitializeVertexPositions), orders vertices by joint
- * (Model_GetVertexJoint) and fills the child-index offsets. Stadium 1 twin of the same name. */
+ * (func_8006DDE8) and fills the child-index offsets. Stadium 1 twin of the same name. */
 void Model_BuildVertexRuntimeData(u8 *arg0, u8 *arg1, f32 (*arg2)[4]) {
     s16 *temp_s2_2;
     ModelAnimVertex *temp_s6;
@@ -461,6 +463,8 @@ void Model_BlendVertexPosition(f32 (*mtx)[4], void *arg1, f32 weight) {
  * Also declared in //@src/6E850.c as func_8006E944_weight.
  * Address taken by Model_BlendVertexPosition (//@src/6E850.c:387).
  * The name restates the code: only the offset changes, by (transformed source - base) * weight.
+ *
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
  */
 void Model_AccumulateVertexOffset(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2) {
     f32 x; f32 y; f32 z;
@@ -482,8 +486,8 @@ void Model_AccumulateVertexOffset(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2
 }
 /* mkdraft:Model_AccumulateVertexOffset end */
 
-/* Places every vertex of a model segment by its vertex class: rigid (class 0), blended between
- * two transforms (class 1) or copied from a shared position buffer (classes 2 and 3). */
+/* Sets the initial position of every vertex of a model segment from transforms `transforms`: vertex class 4 uses the
+ * matrix that Model_GetVertexMatrixIndex selects, every other class the first matrix. Clears each vertex's offset. */
 void Model_InitializeVertexPositions(u8 *model, u8 *transforms, u8 *out) {
     u8 *vertices;
     s32 count;
@@ -658,9 +662,9 @@ void Model_ApplyLinkSpring(f32 *src, f32 *dst, f32 rest_length, f32 distance, f3
     dst[5] += dz * rate;
 }
 
-/* Link correction like Model_ExtrapolateVertexPosition: moves `dst`'s base position (floats 3-5) by (dst - src) * `stiffness` * (rest length `totalTime`
+/* Link correction like Model_ApplyLinkSpring: moves `dst`'s base position (floats 3-5) by (dst - src) * `stiffness` * (rest length `totalTime`
  * - current length `elapsed`) / `elapsed`, halved when the link is shorter than its rest length, and applies the same step to the offset (floats 6-8).
- * Components of `dst` under 0.0001 are zeroed first. Called by Model_ApplyTransformCommandsWithOffset. */
+ * Components of `dst` under 0.0001 are zeroed first. Called by Model_ApplyVertexLinksWithOffset. */
 void Model_ApplyLinkSpringWithOffset(f32 *src, f32 *dst, f32 totalTime, f32 elapsed, f32 stiffness) {
     f32 dx;
     f32 dy;
@@ -703,7 +707,7 @@ void Model_ApplyLinkSpringWithOffset(f32 *src, f32 *dst, f32 totalTime, f32 elap
 
 // Per-vertex record of a model, 0x50 bytes each from 0x40 of the model.
 
-// Same code as Pokemon Stadium's Model_BuildTransformCommands (src/33FE0.c), with the
+// Same code as Pokemon Stadium's func_800357F4 (src/33FE0.c), with the
 // segment descriptor at 0x4 of the model and the vertex records at 0x40. GS measures
 // the blend distance between the records' positions (0x14) with Model_GetVertexBaseDistance
 // instead of reading a vertex segment, and orders joints with func_8006DDE8.
@@ -968,7 +972,7 @@ void Model_OffsetVertexHeightsByClassXYZ(ModelSegmentAnimDesc *segment, ModelAni
 }
 
 
-// Close to Pokemon Stadium's Model_IntegrateVertexOffsets; GS vertices are 0x50
+// Close to Pokemon Stadium's func_80035FA8 (src/33FE0.c); GS vertices are 0x50
 // bytes with the blend block at 0x14, and the vertex count is read once before the loop.
 // D_800A59B0 is the near-zero cutoff (1e-4f) and D_800A59B4 the per-frame offset decay
 // (0.3f); they are copied to locals in the loop guard because this file's rodata is
@@ -1461,6 +1465,7 @@ s32 func_800711B0(void) { return 0; }
  * No caller in code or data found statically.
  */
 // karodo
+// No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
 void func_800711B8(s32 arg0)
 {
   s32 var_v0;
@@ -1473,6 +1478,7 @@ void func_800711B8(s32 arg0)
  * No caller in code or data found statically.
  */
 // karodo
+// No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
 void func_800711EC(s32 arg0) {
     s32 var_v0;
 

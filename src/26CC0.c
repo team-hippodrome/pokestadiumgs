@@ -212,7 +212,7 @@ void Audio_ResetCategoryState(void) {
  * and arg1 40 returns -3.
  * Called by Audio_PlayMusic (//@src/229E0.c) and Announcer_PlayBattleOpening (//@src/290C0.c). A negative result
  * means no sound; both callers clamp it to 0.
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "academy vs battle fight", called from Audio_PlayMusic+0x240. */
 s32 func_800265B0(u32 arg0, s32 arg1) {
     s32 result;
 
@@ -313,7 +313,7 @@ s32 Audio_GetEventConfigIndex(s32 category, u32 request) {
 
 /* Looks up stage arg0 (values >= 0x1E use 0xE) in D_80090B3C and stores that D_80090AD0 entry's audio heap group in
  * D_80090B70 and its second byte in D_80090B6C. Audio_StartModeChange (mode 8, battle) uses them instead of the rules-based
- * entry: the group for AudioThread_ResetAudioHeap and the byte as D_80090BA0, which Audio_PlayJingle uses to pick sound
+ * entry: the group for AudioThread_ResetAudioHeap and the byte as D_80090BA0, which Audio_PlayBattleSfx uses to pick sound
  * variants. The battle drivers and Title_RunDemoBattle call it with the battle stage before Audio_SetModeBlocking(8, ...). */
 void Audio_SelectStageAudioConfig(u16 arg0) {
     s32 index;

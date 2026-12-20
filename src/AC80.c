@@ -289,7 +289,8 @@ void func_8000B28C(void) {
 s16 D_80087E30 = 0;
 s16 D_80087E34 = 0;
 /* Mode 1 stores the current time; mode 2 returns the microseconds since then.
- * Same as Stadium 1's set_get_time_diff. */
+ * Same as Stadium 1's set_get_time_diff.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 u32 set_get_time_diff(s32 arg0) {
     u32 ret = 0;
     static OSTime sBackupTime = 0ULL;

@@ -199,7 +199,7 @@ s32 ModelPreview_TryCopySelection(PreviewSelectionView *dest, PreviewSelectionVi
 }
 
 extern s32 SceneLoader_PollModelLoad();
-/* Polls the preview's pending 3D model load (PokeIcon_PollFrameLoad on its load context). Once the load has finished it applies the selection with
+/* Polls the preview's pending 3D model load (SceneLoader_PollModelLoad on its load context). Once the load has finished it applies the selection with
  * ModelPreview_RefreshSelection and returns the first word of the loaded model; otherwise returns 0.
  * The Pokedex and the debug model/icon screens poll it each frame. */
 s32 ModelPreview_PollModelLoad(u8 *arg0) {
@@ -279,7 +279,7 @@ void ModelPreview_ApplyEditControls(ModelPreviewState *state) {
  * selects buttons 0x800 (+x), 0x400 (-x), 0x200 (+y) and 0x100 (-y); any other arg0 selects 8, 4, 2
  * and 1 for the same four directions. Returns 1 if any of the four buttons was held, otherwise 0.
  * Called by ModelPreview_Update (same file).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "pokedex entry", called from ModelPreview_Update+0x44. */
 s32 func_8004335C(s32 arg0, u8 *arg1) {
     s32 var_a0;
     s32 var_a1;
@@ -320,7 +320,7 @@ s32 func_8004335C(s32 arg0, u8 *arg1) {
 
 /*
  * Stub that ignores arg0 and returns 0. Called by ModelPreview_Update (same file).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "pokedex entry", called from ModelPreview_Update+0x58. */
 s32 func_80043444(u8 *arg0) { return 0; }
 
 // Advance rotationY while damping rotationX back to zero.

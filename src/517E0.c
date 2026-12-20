@@ -203,7 +203,7 @@ void *Save_GetProgressRecord(s32 arg0) {
 
 /* Returns save record type 0x15 (bank 3, offset 0, 0x1A0 bytes), the suspend data of a cup or Gym Leader Castle run, in the working copy (arg0 0) or the clean backup copy (otherwise).
  * Layout: flag byte, a 0x20-byte header at +2 (mode code, room, round flag, battle index, ...), Pokemon count at +0x22 and up to six 0x3C-byte Pokemon from +0x24.
- * Written by Save_WriteSuspendData from func_8006CC18 (//@src/6AA80.c) and read back by Save_LoadSuspendRecord, whose header BattleSetup_RestoreSuspendData restores. */
+ * Written by Save_WriteSuspendData from BattleSetup_SaveSuspendData (//@src/6AA80.c) and read back by Save_LoadSuspendRecord, whose header BattleSetup_RestoreSuspendData restores. */
 s32 Save_GetSuspendRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x15, -1);
     s32 result;
@@ -309,13 +309,12 @@ void *Save_GetRecordType1B(s32 arg0) {
     return result;
 }
 
-
 /* Returns save record type 0x1C (bank 3 + 0x342C, 0x3F0 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): 50 fixed 0x14-byte entries from +2
  * (gift ID, use count, trainer ID, Game Boy-charset trainer name; func_80053AC8 / func_80053E8C).
  * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c func_88B052B0) keeps one entry per Game Boy trainer it gave to: it reuses the entry with the same ID and name,
  * else takes a free one or the least-used one, stores the gift ID and increments the count.
- * The gift role is read from code only (Mystery Gift was not reached in pj64), so the name keeps the record type. */
-void *Save_GetRecordType1C(s32 arg0) {
+ * pj64 (Dec 20 hunt on a382167): func_80053E8C, which packs an entry of this record for Save_WriteRecordEntry, was hit during a Mystery Gift exchange. */
+void *Save_GetGiftRecipientRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1c, -1);
     void *result;
     if (arg0 == 0) {
@@ -326,12 +325,11 @@ void *Save_GetRecordType1C(s32 arg0) {
     return result;
 }
 
-
 /* Returns save record type 0x1D (bank 3 + 0x381C, 0x648 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): 100 fixed 0x10-byte entries from +2
  * (gift ID, trainer ID, Game Boy-charset name; func_80053B04 / func_80053ECC).
  * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c func_88B04FB0) appends one entry per gift and shifts the list down once all 100 are used.
- * The gift role is read from code only (Mystery Gift was not reached in pj64), so the name keeps the record type. */
-void *Save_GetRecordType1D(s32 arg0) {
+ * pj64 (Dec 20 hunt on a382167): func_80053ECC, which packs an entry of this record for Save_WriteRecordEntry, was hit during a Mystery Gift exchange. */
+void *Save_GetGiftHistoryRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1d, -1);
     void *result;
     if (arg0 == 0) {
@@ -342,12 +340,11 @@ void *Save_GetRecordType1D(s32 arg0) {
     return result;
 }
 
-
 /* Returns save record type 0x1E (bank 3 + 0x3E64, 0x50 bytes) in the working copy (arg0 0) or the clean backup copy (otherwise): 70 one-byte entries from +4.
  * Entries 0-33 belong to item gifts and 34-69 to decoration gifts (func_80055CCC/func_80055D44 read them, func_80055DC4/func_80055E54 write them);
  * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c func_88B05494) sets an entry to 1 the first time that gift is handed out.
- * The gift role is read from code only (Mystery Gift was not reached in pj64), so the name keeps the record type. */
-void *Save_GetRecordType1E(s32 arg0) {
+ * pj64 (Dec 20 hunt on a382167): func_80055CCC, func_80055D44 and func_80055DC4 were hit from fragment 40 (func_88B04724, func_88B05494) during a Mystery Gift exchange. */
+void *Save_GetGiftGivenFlagsRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1e, -1);
     void *result;
     if (arg0 == 0) {
@@ -449,7 +446,8 @@ extern void Pokemon_PackSaveRecord(s32,s32); void func_80051864(s32 a0,s32 a1){P
 extern void _bcopy(void *, void *, s32);
 extern void _bzero(void *, s32);
 /* Unpacks a stored 0x48-byte record 0x18 entry (arg1) into the 0x44-byte in-memory layout (arg0): three bytes,
- * six flag bits packed into a bitfield at 0x40, a 0x20-byte block and a 0x14-byte block. Called by Deck_ReadSaveEntry. */
+ * six flag bits packed into a bitfield at 0x40, a 0x20-byte block and a 0x14-byte block. Called by Deck_ReadSaveEntry.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc list", called from Deck_ReadSaveEntry+0x180. */
 void func_80051890(u8 *arg0, u8 *arg1) {
     unk_func_80051890_arg0 *temp_a3 = (unk_func_80051890_arg0 *)arg0;
     unk_func_80051890_arg1 *src = (unk_func_80051890_arg1 *)arg1;
@@ -473,7 +471,8 @@ void func_80051890(u8 *arg0, u8 *arg1) {
 }
 
 /* Packs a 0x44-byte in-memory record 0x18 entry (arg0) into its 0x48-byte stored layout (arg1); inverse of
- * func_80051890. Called by Save_WriteRecordEntry. */
+ * func_80051890. Called by Save_WriteRecordEntry.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "custom rules commit", called from Save_WriteRecordEntry+0x1B0. */
 void func_800519AC(u8 *arg0, u8 *arg1) {
     unk_func_80051890_arg1 *temp_a3 = (unk_func_80051890_arg1 *)arg1;
     unk_func_80051890_arg0 *src = (unk_func_80051890_arg0 *)arg0;
@@ -510,9 +509,9 @@ s32 Save_IsTypedRecordFlagSet(u32 arg0, s32 arg1, s16 arg2) {
         case 25: entry = (u8 *)Save_GetRecordType19(0); break;
         case 26: entry = (u8 *)Save_GetRecordType1A(0); break;
         case 27: entry = (u8 *)Save_GetRecordType1B(0); break;
-        case 28: entry = (u8 *)Save_GetRecordType1C(0); break;
-        case 29: entry = (u8 *)Save_GetRecordType1D(0); break;
-        case 30: entry = (u8 *)Save_GetRecordType1E(0); break;
+        case 28: entry = (u8 *)Save_GetGiftRecipientRecord(0); break;
+        case 29: entry = (u8 *)Save_GetGiftHistoryRecord(0); break;
+        case 30: entry = (u8 *)Save_GetGiftGivenFlagsRecord(0); break;
     }
     return (entry != NULL) ? ((*entry & arg2) != 0) : 0;
 }
@@ -538,9 +537,9 @@ s32 Save_SetTypedRecordFlags(u32 arg0, void *arg1, s16 arg2) {
         case 25: entry = (u8 *)Save_GetRecordType19(0); break;
         case 26: entry = (u8 *)Save_GetRecordType1A(0); break;
         case 27: entry = (u8 *)Save_GetRecordType1B(0); break;
-        case 28: entry = (u8 *)Save_GetRecordType1C(0); break;
-        case 29: entry = (u8 *)Save_GetRecordType1D(0); break;
-        case 30: entry = (u8 *)Save_GetRecordType1E(0); break;
+        case 28: entry = (u8 *)Save_GetGiftRecipientRecord(0); break;
+        case 29: entry = (u8 *)Save_GetGiftHistoryRecord(0); break;
+        case 30: entry = (u8 *)Save_GetGiftGivenFlagsRecord(0); break;
     }
     if (entry != NULL) {
         *entry |= arg2;
@@ -552,6 +551,7 @@ s32 Save_SetTypedRecordFlags(u32 arg0, void *arg1, s16 arg2) {
 }
 
 // Empty function at 0x80051D5C, inside the asm file of Save_SetTypedRecordFlags.
+// No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
 void func_80051D5C(void) {
 }
 /* Writes a valid footer into entry arg1 of save record type arg0 so the next bank flush saves it. */
@@ -594,13 +594,13 @@ void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
             Save_CommitRecord(Save_GetRecordType1B(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 28:
-            Save_CommitRecord(Save_GetRecordType1C(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord(Save_GetGiftRecipientRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 29:
-            Save_CommitRecord(Save_GetRecordType1D(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord(Save_GetGiftHistoryRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 30:
-            Save_CommitRecord(Save_GetRecordType1E(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_CommitRecord(Save_GetGiftGivenFlagsRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
     }
 }
@@ -646,13 +646,13 @@ void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
             Save_InvalidateRecord(Save_GetRecordType1B(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 28:
-            Save_InvalidateRecord(Save_GetRecordType1C(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord(Save_GetGiftRecipientRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 29:
-            Save_InvalidateRecord(Save_GetRecordType1D(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord(Save_GetGiftHistoryRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 30:
-            Save_InvalidateRecord(Save_GetRecordType1E(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_InvalidateRecord(Save_GetGiftGivenFlagsRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
     }
 }
@@ -698,13 +698,13 @@ void Save_RestoreTypedRecord(s32 arg0, s32 arg1) {
             Save_RestoreRecord((s32)Save_GetRecordType1B(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 28:
-            Save_RestoreRecord((s32)Save_GetRecordType1C(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetGiftRecipientRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 29:
-            Save_RestoreRecord((s32)Save_GetRecordType1D(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetGiftHistoryRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
         case 30:
-            Save_RestoreRecord((s32)Save_GetRecordType1E(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
+            Save_RestoreRecord((s32)Save_GetGiftGivenFlagsRecord(0), Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
             break;
     }
 }
@@ -825,7 +825,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p27[0] |= 1;
         return;
     case 28:
-        p28 = (u8 *)Save_GetRecordType1C(0);
+        p28 = (u8 *)Save_GetGiftRecipientRecord(0);
         Save_ClearRecord(p28, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         j = 2;
         p28[0xA] = 0x50;
@@ -843,7 +843,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p28[0] |= 1;
         return;
     case 29:
-        p29 = (u8 *)Save_GetRecordType1D(0);
+        p29 = (u8 *)Save_GetGiftHistoryRecord(0);
         Save_ClearRecord(p29, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         k = 0;
         walk29 = p29;
@@ -860,7 +860,7 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
         p29[0] |= 1;
         return;
     case 30:
-        p30 = (u8 *)Save_GetRecordType1E(0);
+        p30 = (u8 *)Save_GetGiftGivenFlagsRecord(0);
         Save_ClearRecord(p30, Save_GetRecordSize(arg0), Save_GetRecordBank(arg0, -1));
         p30[0] |= 1;
         return;
@@ -1260,7 +1260,8 @@ void Save_IncrementRecordEntryCount(s32 arg0, s32 arg1) {
     }
 }
 extern void func_80062614(void);
-/* Calls func_80062614; Deck_ReadSaveEntry calls it with two arguments it ignores for mail record entries (0x16, 0x17). */
+/* Calls func_80062614; Deck_ReadSaveEntry calls it with two arguments it ignores for mail record entries (0x16, 0x17).
+ * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc list", called from Deck_ReadSaveEntry+0x154. */
 void func_80053A30(void) {
     func_80062614();
 }
@@ -1285,10 +1286,12 @@ void func_80053A50(u8 *arg0, u8 *arg1) {
     } while (offset != 0x168);
 }
 
-/* Unpacks a record 0x1C entry: three halfwords and a Game Boy-charset name. Called by Deck_ReadSaveEntry. */
+/* Unpacks a record 0x1C entry: three halfwords and a Game Boy-charset name. Called by Deck_ReadSaveEntry.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from Deck_ReadSaveEntry+0x240. */
 void func_80053AC8(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];a0[2]=a1[2];GbText_DecodeString((s8 *)(a0+4),(u8 *)(a1+4));}
 
-/* Unpacks a record 0x1D entry: two halfwords and a Game Boy-charset name. Called by Deck_ReadSaveEntry. */
+/* Unpacks a record 0x1D entry: two halfwords and a Game Boy-charset name. Called by Deck_ReadSaveEntry.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from Deck_ReadSaveEntry+0x264. */
 void func_80053B04(u16 *a0,u16 *a1){a0[0]=a1[0];a0[1]=a1[1];GbText_DecodeString((s8 *)(a0+2),(u8 *)(a1+2));}
 
 extern void _bcopy(void *, void *, s32);
@@ -1364,15 +1367,15 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
         break;
 
       case 28:
-        func_80053AC8(arg3, (u16 *) ((((u8 *) Save_GetRecordType1C(0)) + (arg2 * 0x14)) + 2));
+        func_80053AC8(arg3, (u16 *) ((((u8 *) Save_GetGiftRecipientRecord(0)) + (arg2 * 0x14)) + 2));
         break;
 
       case 29:
-        func_80053B04(arg3, (u16 *) ((((u8 *) Save_GetRecordType1D(0)) + (arg2 * 0x10)) + 2));
+        func_80053B04(arg3, (u16 *) ((((u8 *) Save_GetGiftHistoryRecord(0)) + (arg2 * 0x10)) + 2));
         break;
 
       case 30:
-        *((u8 *) arg3) = *((((u8 *) Save_GetRecordType1E(0)) + arg2) + 4);
+        *((u8 *) arg3) = *((((u8 *) Save_GetGiftGivenFlagsRecord(0)) + arg2) + 4);
         break;
 
     }
@@ -1403,7 +1406,8 @@ void func_80053E08(u8 *arg0, u8 *arg1) {
     } while (var_s1 != 0x168);
 }
 
-/* Packs a record 0x1C entry; inverse of func_80053AC8. Called by Save_WriteRecordEntry. */
+/* Packs a record 0x1C entry; inverse of func_80053AC8. Called by Save_WriteRecordEntry.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from Save_WriteRecordEntry+0x270. */
 void func_80053E8C(u8 *arg0, u8 *arg1) {
     ((unk_func_80053E8C *)arg1)->unk_00 = ((unk_func_80053E8C *)arg0)->unk_00;
     ((unk_func_80053E8C *)arg1)->unk_02 = ((unk_func_80053E8C *)arg0)->unk_02;
@@ -1411,7 +1415,8 @@ void func_80053E8C(u8 *arg0, u8 *arg1) {
     GbText_EncodeString(((unk_func_80053E8C *)arg1)->unk_08, ((unk_func_80053E8C *)arg0)->unk_08);
 }
 
-/* Packs a record 0x1D entry; inverse of func_80053B04. Called by Save_WriteRecordEntry. */
+/* Packs a record 0x1D entry; inverse of func_80053B04. Called by Save_WriteRecordEntry.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from Save_WriteRecordEntry+0x294. */
 void func_80053ECC(u8 *arg0, u8 *arg1) {
     ((unk_func_80053ECC *)arg1)->unk_00 = ((unk_func_80053ECC *)arg0)->unk_00;
     ((unk_func_80053ECC *)arg1)->unk_02 = ((unk_func_80053ECC *)arg0)->unk_02;
@@ -1469,13 +1474,13 @@ s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
             func_80053E08(arg3, (u8 *)Save_GetRecordType1B(0) + arg2 * 0x178 + 4);
             break;
         case 0x1C:
-            func_80053E8C(arg3, (u8 *)Save_GetRecordType1C(0) + arg2 * 0x14 + 2);
+            func_80053E8C(arg3, (u8 *)Save_GetGiftRecipientRecord(0) + arg2 * 0x14 + 2);
             break;
         case 0x1D:
-            func_80053ECC(arg3, (u8 *)Save_GetRecordType1D(0) + arg2 * 0x10 + 2);
+            func_80053ECC(arg3, (u8 *)Save_GetGiftHistoryRecord(0) + arg2 * 0x10 + 2);
             break;
         case 0x1E:
-            entry = (u8 *)Save_GetRecordType1E(0);
+            entry = (u8 *)Save_GetGiftGivenFlagsRecord(0);
             entry[arg2 + 4] = arg3[0];
             break;
         }
@@ -1532,7 +1537,8 @@ u8 Save_GetAcademyEntry(s32 arg0) {
 extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
 
 /* Writes byte arg1 as entry arg0 of save record 0x13 through Save_WriteRecordEntry. Called by func_8AC002D8
- * (//@src/fragments/academy_shared_library/fragment43_1E5A10.c) and the debug_ogawanoyu fragment. */
+ * (//@src/fragments/academy_shared_library/fragment43_1E5A10.c) and the debug_ogawanoyu fragment.
+ * pj64 (Dec 20 hunt on a382167, debug menu patch): hit in scene "ogawanoyu", called from func_8FA010B0+0x48. */
 void func_800542E4(s32 arg0, u8 arg1) {
     u8 sp1F;
 
@@ -1568,7 +1574,8 @@ s32 Save_SetAcademyItemFlags(u8 arg0) {
 }
 
 /* Returns byte arg0 (0-15) of the array at 0x2F in save record 0x13, or 0 when its bank is not loaded. Called by
- * Earl's Pokemon Academy (//@src/fragments/earls_pokemon_academy/fragment44_20F140.c) and the debug_ogawanoyu fragment. */
+ * Earl's Pokemon Academy (//@src/fragments/earls_pokemon_academy/fragment44_20F140.c) and the debug_ogawanoyu fragment.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "academy vs battle", called from func_8AF21D14+0x130. */
 u8 func_80054410(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0 && arg0 < 0x10) {
@@ -1580,7 +1587,8 @@ u8 func_80054410(s32 arg0) {
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 /* Sets byte arg0 (0-15) of the array at 0x2F in save record 0x13 to arg1 and marks the record dirty; returns 1 when it
- * changed. Called by Earl's Pokemon Academy and the debug_ogawanoyu fragment. */
+ * changed. Called by Earl's Pokemon Academy and the debug_ogawanoyu fragment.
+ * pj64 (Dec 20 hunt on a382167, debug menu patch): hit in scene "ogawanoyu", called from func_8FA0125C+0x120. */
 s32 func_80054488(s32 arg0, u8 arg1) {
     s32 result = 0;
     Func80051780Entry *record;
@@ -1623,7 +1631,8 @@ s32 Save_SetAcademySectionClearFlag(s32 arg0, u8 arg1) {
 }
 
 /* Returns byte arg0 (0-2) of the array at 0x48 in save record 0x13. Called by the mini-game select and the
- * Pokemon Quiz (//@src/fragments/pokemon_quiz/fragment45_22FAD0.c). */
+ * Pokemon Quiz (//@src/fragments/pokemon_quiz/fragment45_22FAD0.c).
+ * pj64 (Dec 20 hunt on a382167): hit in scene "minigame 1p quiz", called from func_87E11BA4+0x70. */
 u8 func_80054668(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0 && arg0 < 3) {
@@ -1661,7 +1670,8 @@ u8 func_80054794(void) {
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 /* Stores arg0 as byte 0x4B of save record 0x13, marking the record dirty when it changed; returns arg0.
- * Called by Earl's Pokemon Academy and the debug_ogawanoyu fragment. */
+ * Called by Earl's Pokemon Academy and the debug_ogawanoyu fragment.
+ * pj64 (Dec 20 hunt on a382167, debug menu patch): hit in scene "ogawanoyu", called from func_8FA00380+0x134. */
 u8 func_800547F4(u8 arg0) {
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0 &&
         arg0 != ((unk_func_800510CC *)Save_GetAcademyRecord(0))->unk_4B) {
@@ -1702,7 +1712,8 @@ void func_8005493C(Pair80054210 *arg0) {
 
 extern s32 _bcmp(const void *, const void *, s32);
 /* Stores the 8-byte block arg0 at 0x4C of the progress record and marks it dirty when it changed. Called by the
- * mini-game select (//@src/fragments/minigame_select/fragment63_30B540.c) and debug backup editor fragments. */
+ * mini-game select (//@src/fragments/minigame_select/fragment63_30B540.c) and debug backup editor fragments.
+ * pj64 (Dec 20 hunt on a382167, debug menu patch): hit in scene "backup editor", called from func_8F3007B0+0x2D4. */
 void func_80054974(Pair80054210 *arg0) {
     unk_func_80051138 *temp_v0;
     if (_bcmp(arg0, &((unk_func_80051138 *)Save_GetProgressRecord(0))->unk_4C, sizeof(Pair80054210)) != 0) {
@@ -1714,7 +1725,8 @@ void func_80054974(Pair80054210 *arg0) {
 
 
 /* Returns byte arg0 (0-1) of the pair at 0x54 of the progress record. Called by func_881024F8 in the Pokemon Lab
- * (//@src/fragments/pokemon_lab/fragment30_16D4F0.c). */
+ * (//@src/fragments/pokemon_lab/fragment30_16D4F0.c).
+ * pj64 (Dec 20 hunt on a382167): hit in scene "gen1 red lab inside", called from func_881024F8+0x260. */
 u8 func_800549DC(s32 arg0) {
     u8 result = 0;
     unk_func_80051138 *v0;
@@ -2032,18 +2044,18 @@ void Save_LoadWithRepair(s32 arg0, s32 arg1) {
             break;
         case 28:
             size = 1008;
-            primary = Save_GetRecordType1C(0);
-            backup = Save_GetRecordType1C(1);
+            primary = Save_GetGiftRecipientRecord(0);
+            backup = Save_GetGiftRecipientRecord(1);
             break;
         case 29:
             size = 1608;
-            primary = Save_GetRecordType1D(0);
-            backup = Save_GetRecordType1D(1);
+            primary = Save_GetGiftHistoryRecord(0);
+            backup = Save_GetGiftHistoryRecord(1);
             break;
         case 30:
             size = 80;
-            primary = Save_GetRecordType1E(0);
-            backup = Save_GetRecordType1E(1);
+            primary = Save_GetGiftGivenFlagsRecord(0);
+            backup = Save_GetGiftGivenFlagsRecord(1);
             break;
     }
 
@@ -2128,7 +2140,8 @@ void func_8005565C(s32 arg0) {
 }
 
 extern void Save_LoadWithRepair(s32, s32);
-/* Same as func_800555B4 for bank 2: PC boxes 1-13. Called by Save_ResetLoadedBanks and Save_EnsureBankLoaded. */
+/* Same as func_800555B4 for bank 2: PC boxes 1-13. Called by Save_ResetLoadedBanks and Save_EnsureBankLoaded.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc enter", called from Save_EnsureBankLoaded+0xA8. */
 void func_8005577C(s32 arg0) {
     s32 var_s0;
 
@@ -2289,7 +2302,8 @@ Save_ResetAndCommitTypedRecord(0x10, 9);
 
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 /* Returns entry arg0 (0-33) of save record 0x1E, or 0 when its bank is not loaded. Called by func_88B04724 in
- * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c). */
+ * Mystery Gift (//@src/fragments/mystery_gift/fragment40_1E0550.c).
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from func_88B04724+0x134. */
 u8 func_80055CCC(s32 arg0) {
     u8 result;
     u8 padding[8];
@@ -2304,7 +2318,8 @@ u8 func_80055CCC(s32 arg0) {
 
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
-/* Returns entry 0x22 + arg0 (arg0 0-35) of save record 0x1E. Called by func_88B04724 in Mystery Gift. */
+/* Returns entry 0x22 + arg0 (arg0 0-35) of save record 0x1E. Called by func_88B04724 in Mystery Gift.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from func_88B04724+0x168. */
 u8 func_80055D44(s32 arg0)
 {
     u8 result;
@@ -2323,7 +2338,8 @@ s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 extern s32 Save_WriteRecordEntry(s32, s32, s32, u8 *);
 
 
-/* Writes arg1 as entry arg0 (0-33) of save record 0x1E when it differs. Called by func_88B05494 in Mystery Gift. */
+/* Writes arg1 as entry arg0 (0-33) of save record 0x1E when it differs. Called by func_88B05494 in Mystery Gift.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from func_88B05494+0x80. */
 void func_80055DC4(s32 arg0, u8 arg1) {
     Temp80055DC4 temp;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x1E, -1)].unk0 & 1) != 0 &&

@@ -297,7 +297,7 @@ void func_88300AC4(u16 arg0) {
 }
 
 extern s32 func_80026098();
-extern void func_80026068();
+extern void Audio_PlayGbCry();
 extern s32 func_8830609C();
 extern s32 func_88004EC0();
 extern s32 func_88004EB0();
@@ -381,7 +381,7 @@ void func_88300B48(void) {
             goto end;
         }
         Species_GetName(D_88308DF8[0]);
-        func_80026068(D_88308DF8[0] >= 0xFE ? 0xC9 : D_88308DF8[0]);
+        Audio_PlayGbCry(D_88308DF8[0] >= 0xFE ? 0xC9 : D_88308DF8[0]);
         Species_GetName(D_88308DF8[0]);
         goto end;
     }
@@ -481,7 +481,7 @@ void func_88300B48(void) {
                 D_88006860 = 2;
                 break;
             case 2:
-                func_80026068(D_88308DF8[0] >= 0xFE ? 0xC9 : D_88308DF8[0]);
+                Audio_PlayGbCry(D_88308DF8[0] >= 0xFE ? 0xC9 : D_88308DF8[0]);
                 break;
             }
         } else {

@@ -153,7 +153,8 @@ void Ui_DrawGradientPanel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 
 /* Draws a panel with border style B (style C in low resolution) and fills its
  * inset with `arg4` when it is at least 15x15. Same as Stadium 1's
- * Ui_DrawBorderedPanelStyleB. */
+ * Ui_DrawBorderedPanelStyleB.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void Ui_DrawBorderedPanelStyleB(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u16 arg4) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     if (StageContext_IsHighResolution() != 0) {

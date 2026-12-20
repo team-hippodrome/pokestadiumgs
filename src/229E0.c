@@ -225,7 +225,7 @@ void Audio_PlaySeq1OnBgmPlayer(s32 arg0, s32 arg1) {
 /*
  * Returns the constant 0x61 with no side effects. Called by func_8F500020
  * (//@src/fragments/debug_music_room/fragment73_code.c), which stores the value in D_8F5009A0.unk_0E.
- */
+ * pj64 (Dec 20 hunt on a382167, debug menu patch): hit in scene "music room", called from func_8F500020+0x38. */
 s32 func_8002263C(void) {
     return 0x61;
 }

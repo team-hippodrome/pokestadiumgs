@@ -123,7 +123,8 @@ void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
 }
 
 /* Empty. Called before a shutdown by Game_ShutdownAndLoadFragment and the pre-NMI handler. In Stadium 1
- * the same call site reset the 64DD drive. */
+ * the same call site reset the 64DD drive.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "soft reset prenmi", called from Sched_HandlePreNMI+0x44. */
 void func_80064DF4(void) {
 }
 

@@ -19,7 +19,7 @@ void Minigame_UpdateControllerState(u8 *arg0, u8 arg1) {
 /* Resets the minigame record arg0 (D_801291E0 + 0x2188): byte 0 = 7, counters +0x05/+0x06/+0x68/+0x6E cleared, +0x07 = 1,
  * and for each of the four players the halfword at +0x00 cleared, bit 7 of its flags cleared and the two bytes after them
  * cleared. Called by Minigame_InitSessionState and by func_800723FC after a minigame.
- * pj64: hit once on entering Mini-Games with a0 = 0x8012B368 (ra Minigame_InitSessionState+0x38); during an all-COM minigame the record held only 7 and 1, so what a "round" is was not observed and the name says only reset. */
+ * pj64: hit once on entering Mini-Games with a0 = 0x8012B368 (ra Minigame_InitSessionState+0x38) (Dec 20, a382167). */
 void Minigame_ResetRecord(unk_func_800720A8 *arg0) {
     s32 var_v0;
 
@@ -151,6 +151,7 @@ extern void Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 
 
+// pj64 (Dec 20 hunt on a382167): hit in scene "mg pichu power plant", called from Game_State10_MiniGames+0x430.
 void func_800723FC(s32 arg0, s32 *arg1)
 {
   s32 *p364 = &D_8012B364;

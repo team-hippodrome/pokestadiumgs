@@ -46,7 +46,7 @@ void Thread4_CreateThread(void) {
     osStartThread(&D_80122B20);
 }
 
-/* Runs one frame of audio updates by calling func_80021BBC (src/226C0.c): pending player changes, sound events,
+/* Runs one frame of audio updates by calling Audio_Update (src/226C0.c): pending player changes, sound events,
  * deferred cries and announcer sounds, the announcer command queue and the move-sound fade timer, then
  * AudioThread_ScheduleProcessCmds. Called by Audio_SetModeBlocking and on every frame advance in src/8470.c. */
 void Audio_UpdateFrame(void) {

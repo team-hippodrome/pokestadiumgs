@@ -862,7 +862,7 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     return transferred;
 }
 
-/* Copies the name of species `arg1` (text table 0, via SpeciesModel_GetName) into `arg0` and returns `arg0`.
+/* Copies the name of species `arg1` (text table 0, via Species_GetName) into `arg0` and returns `arg0`.
  * The nickname hue functions compare it with the nickname; the battle engine and minigames use it for default names. Stadium 1 twin: Text_CopySpeciesName. */
 s32 Text_CopySpeciesName(s32 arg0, s32 arg1) {
     extern char *func_80060F68(char *, char *);

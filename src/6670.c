@@ -195,7 +195,8 @@ s32 func_800061EC(void) {
 extern u8 D_800CE119; s32 func_80006230(void) { return D_800CE119 != 0; }
 
 /* Reads `size` bytes of EEPROM at `inaddr`, trying up to 4 times. Returns 0 on
- * success. Same as Stadium 1's Cont_AttemptReadEeprom. */
+ * success. Same as Stadium 1's Cont_AttemptReadEeprom.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 Cont_AttemptReadEeprom(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {
@@ -213,7 +214,8 @@ s32 Cont_AttemptReadEeprom(u8 *buffer, u32 size, s32 inaddr) {
 }
 
 /* Writes `size` bytes of EEPROM at `inaddr`, trying up to 4 times. Returns 0 on
- * success. Same as Stadium 1's Cont_AttemptWriteEeprom. */
+ * success. Same as Stadium 1's Cont_AttemptWriteEeprom.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 Cont_AttemptWriteEeprom(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {

@@ -335,7 +335,7 @@ void Audio_PlaySoundWithDuration(u16 arg0, u8 arg1) {
  * Forwards resource_id and mode to Audio_PlaySoundForPlayer with a garbage third argument; the sound-event
  * dispatch behind it is not annotated here.
  * Called by func_861000B8 and func_86105204 (//@src/fragments/golbat_game/fragment49_code.c).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mg gutsy golbat", called from func_86105204+0x290. */
 void func_800277C4(u16 resource_id, u8 mode) {
     Audio_PlaySoundForPlayer(resource_id, mode);
 }
@@ -394,7 +394,7 @@ void Audio_PlaySoundForPlayer(u16 arg0, u8 arg1, void *arg2) {
  * Audio_BuildAndDispatchSoundEvent).
  * Called by func_860032DC (//@src/fragments/hitmontop_game/fragment47_2471D0.c) and func_86006364
  * (//@src/fragments/hitmontop_game/fragment47_24AE60.c).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mg topsy turvy", called from func_86006364+0xA4. */
 void func_800278C0(u16 channel, u8 type, void *resource, f32 pitch) {
     ResourceContext_80027774 context;
 

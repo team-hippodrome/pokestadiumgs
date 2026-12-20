@@ -14,7 +14,8 @@ extern u8 D_800D1910;
 /* Fills the instrument D_800D1910 that func_80025E7C installs as instrument 0 of sound font 7 (command 0xE2000700):
  * sample D_800D1930 (codec 4, 0x200 bytes, loop D_800D1940 to 0x10000) at tuning 0.5 with envelope D_800D1980 (32000
  * after 1 tick, then hold). Sound font 7 is used only by sequence 3, which Audio_InitializeBufferMemory starts on sequence
- * player 3 to play the emulated Game Boy sound (GbAudio_RenderBuffer, 32000 Hz). Seen in the Pokemon Lab (hits.tsv). */
+ * player 3 to play the output of the Game Boy-style cry synthesizer (//@src/340C0.c, GbAudio_RenderBuffer, 32000 Hz),
+ * which the Pokedex, quiz and Academy use for Pokemon cries (Audio_PlayGbCry). Seen in the Pokemon Lab (hits.tsv). */
 void Audio_BuildGbStreamInstrument(void)
 {
     /* The four bitfield stores fold into one read-modify-write chain over
@@ -87,17 +88,16 @@ void Audio_InitializeBufferMemory(void *buffer) {
 
  void func_8002602C(void) { s32 mask; AudioThread_QueueCmdS32(0x83030000, 0); mask = osSetIntMask(1); D_80090B8C = 0; osSetIntMask(mask); }
 
-/*
- * If arg0 is nonzero and below 0xFC, calls GbAudio_PlayPokemonCry with arg0 - 1 as both arguments. Otherwise
- * does nothing.
+/* If arg0 is nonzero and below 0xFC, plays the cry of species arg0 with the Game Boy-style cry synthesizer in //@src/340C0.c
+ * (GbAudio_PlayPokemonCry with arg0 - 1 as both arguments). Otherwise does nothing. Audio_PlayCry plays the sampled battle cries instead.
  * Called by Pokedex and minigame fragments: func_88300B48 (//@src/fragments/pokedex/fragment32_1B1330.c),
  * func_88305CA8 (//@src/fragments/pokedex/fragment32_1B6E40.c), func_8840104C
  * (//@src/fragments/pokedex_model_viewer/fragment33_code.c), func_88900F54
  * (//@src/fragments/lab_widget_tree/fragment38_1D5610.c), func_8AB016E4
  * (//@src/fragments/pokemon_quiz/fragment45_2251A0.c) and func_8AF03878
  * (//@src/fragments/earls_pokemon_academy/fragment44_1F1850.c).
- */
-void func_80026068(u32 arg0) {
+ * pj64 (Dec 20 hunt on a382167): hit when a Pokedex entry played its cry, called from func_88305CA8+0x194. */
+void Audio_PlayGbCry(u32 arg0) {
     s32 temp_a1;
 
     if (arg0 != 0) {

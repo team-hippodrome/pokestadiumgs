@@ -43,6 +43,7 @@ u8 NameOrder_SpeciesAtRankWithoutEgg(u8 arg0) {
 // The name rank of species arg0 in the order without the Egg (ranks after the Egg's US rank 0x32 move up one).
 extern u8 D_8009F87F[];
 extern u8 D_8009F880[];
+// No caller in the US build: no C, asm or ROM-table reference (static scan of a382167).
 u8 func_800734CC(u8 arg0) {
     s32 index = arg0;
     u8 result = 0;

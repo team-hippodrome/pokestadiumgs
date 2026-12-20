@@ -155,7 +155,7 @@ extern void AudioThread_QueueCmdS32(u32, ...); extern u8 D_80090B8C; void func_8
 
 extern void GbAudio_PlayPokemonCry(s32, s32);
 
-void func_80026068(u32 arg0) ;
+void Audio_PlayGbCry(u32 arg0) ;
 
 extern u8 GbAudio_GetActiveChannelMask(void); void func_80026098(void) ;
 

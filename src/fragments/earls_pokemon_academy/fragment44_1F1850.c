@@ -166,7 +166,7 @@ entry = (struct UnkEntry8 *)((u8 *)entry + off + 2);
                 if (D_8AF2C568 == *(s32 *)((u8 *)arg1 + 4) && D_8AF2C564 != 0 && D_8AF2C2FC[idx] < 0x1A) {
                     D_8AF2C564 = 0;
                     D_8AF2C324 = 1;
-                    func_80026068(*(u8 *)((u8 *)&D_8AF2C560 + 2));
+                    Audio_PlayGbCry(*(u8 *)((u8 *)&D_8AF2C560 + 2));
                 }
                 D_8AF2C2FC[idx] = D_8AF2C2FC[idx] - 1;
                 if (D_8AF2C2FC[idx] == 0) {

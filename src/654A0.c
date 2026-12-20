@@ -34,7 +34,7 @@ s32 func_800648B8(u8 arg0) {
 /*
  * Returns 4 for arg0 81, 87, 91, 92, 94 and 95, and 12 otherwise.
  * Called by RoomDecor_AssignSpriteTileOffsets (same file).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "my room bedroom save", called from RoomDecor_AssignSpriteTileOffsets+0x3C. */
 s32 func_80064940(u8 arg0) {
     switch (arg0) {
         case 81:
@@ -51,7 +51,7 @@ s32 func_80064940(u8 arg0) {
 /*
  * Switch lookup on arg0 returning a class value: 0 for arg0 0; 2 for 51, 71 and 80; 3 for 81, 87, 91, 92, 94 and 95; 1 for any other value.
  * Called by RoomDecor_AddSprite (same file), which stores the result in the table at D_80128B5A.
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "my room bedroom save", called from RoomDecor_AddSprite+0x34. */
 s32 func_80064980(u8 arg0) {
     s32 result;
 

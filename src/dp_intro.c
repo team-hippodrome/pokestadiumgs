@@ -338,7 +338,7 @@ void Display_SetBufferConfig(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, s32 a
 /*
  * Returns D_800AA9E0.unk_AB0.unk_0C as s32.
  * Called by SoftReset_ThreadMain (//@src/62E0.c).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "soft reset prenmi", called from SoftReset_ThreadMain+0x78. */
 s32 func_80001FE4(void) {
     return (s32)D_800AA9E0.unk_AB0.unk_0C;
 }

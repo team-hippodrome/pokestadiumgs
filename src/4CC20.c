@@ -541,7 +541,8 @@ s32 Texture_LoadMultiBlock(u8 *arg0, s32 arg1, s32 arg2) {
 }
 
 /* Returns the strip-font index of texture file arg0 entry arg1: 0 for archive file 0xEF entry 0, -1 for anything else.
- * Called by TextureFont_Begin. */
+ * Called by TextureFont_Begin.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc list", called from TextureFont_Begin+0x40. */
 s32 func_8004D314(s32 arg0, s32 arg1) { s32 result = -1; if (arg0 == 0xEF && arg1 == 0) result = 0; return result; }
 
 /* Selects texture arg1 of texture file arg0 as the image font for TextureFont_Printf and loads it
@@ -573,7 +574,8 @@ extern void *memcpy(void *, const void *, s32); void *func_8004D418(void *dest, 
 
 extern s8 *D_80097140[];
 /* Returns the glyph index of character arg1 in strip font arg0 (its position in the font's character string
- * D_80097140[arg0]), or -1. Called by TextureFont_DrawString. */
+ * D_80097140[arg0]), or -1. Called by TextureFont_DrawString.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc list", called from TextureFont_DrawString+0x50. */
 s32 func_8004D43C(s32 arg0, s32 arg1)
 {
   s8 *base = D_80097140[arg0];
@@ -623,7 +625,8 @@ void TextureFont_DrawString(s32 x, s32 y, u8* text) {
 }
 
 /* Returns the width in pixels of string arg2 drawn in strip font arg0 with arg1 pixels between glyphs.
- * Called by the formatted text draw after TextureFont_DrawString to center (alignment 1) or right-align (2) the text. */
+ * Called by the formatted text draw after TextureFont_DrawString to center (alignment 1) or right-align (2) the text.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc list sort", called from TextureFont_Printf+0xA8. */
 s32 func_8004D570(s32 arg0, s32 arg1, u8 *arg2) {
     s32 result = 0;
     s32 width = D_8009712C[arg0];
@@ -919,14 +922,15 @@ s32 func_8004DCB4(s32 arg0) {
 }
 
 /* Walks UI layout script `cursor` and loads every texture, tiled image and text bank its commands use
- * (func_8004DB5C). When `fontSizes` is not NULL, ORs the font sizes the script needs into it; callers pass
+ * (func_8004DB5C). When `font_sizes` is not NULL, ORs the font sizes the script needs into it; callers pass
  * that mask to Font_Init. CupSelect_InitScreen and the Gym Leader Castle pass NULL to only load. */
-void UiScript_LoadResources(u8* cursor, s32* errors) {
-    func_8004DB5C(cursor, errors);
+void UiScript_LoadResources(u8* cursor, s32* font_sizes) {
+    func_8004DB5C(cursor, font_sizes);
 }
 
 /* Loads (or returns the cached) file arg0 of the archive at D_80097120 offset 0x20. Called by func_8004DA8C for image
- * commands that use that archive. */
+ * commands that use that archive.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "academy lib controls", called from func_8004DA8C+0x3C. */
 s32 func_8004DD1C(s32 arg0) {
     s32 temp_a0;
     s32 var_v1;

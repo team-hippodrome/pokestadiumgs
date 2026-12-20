@@ -311,7 +311,7 @@ void func_8840104C(void) {
             exitRequested = 1;
         } else if (channels == 0 && (D_80087200->buttonsPressed & 0x8000)) {
             s32 species = D_884017E0->species;
-            func_80026068(species > 253 ? 201 : species);
+            Audio_PlayGbCry(species > 253 ? 201 : species);
         } else if (D_80087200->buttonsPressed & 0x1000) {
             if (channels == 0) {
                 Audio_PlayCue(0x137);

@@ -201,7 +201,7 @@ void GeoRender_SelectMaterialSlot(s16 slot) {
 /* Selects the environment map of the material being submitted: sets D_801261B0.textureVariant to the material's byte
  * unknown02 for texture formats 1-3, 7 and 0x84, otherwise to 0. GeoRender_SubmitMaterial then draws a material with a
  * nonzero variant through GeoRender_EnableTextureGeneration, which loads the 32x32 reflection texture D_1000000 (variant 1)
- * or D_10019D0 (variant 2) and turns on G_TEXTURE_GEN. Stadium 1's GeoRender_SelectEnvMapVariant tests format 6 instead of 7. */
+ * or D_10019D0 (variant 2) and turns on G_TEXTURE_GEN. Stadium 1's GeoRender_SetTextureMode tests format 6 instead of 7. */
 void GeoRender_SelectEnvMapVariant(s16 arg0) {
     if (((arg0 > 0) && (arg0 < 4)) || (arg0 == 0x84) || (arg0 == 7)) {
         D_801261B0.textureVariant = D_801261B0.unknown02;

@@ -20,7 +20,8 @@ extern u8 fragment30_ROM_START;
 extern u8 fragment40_ROM_START;
 extern u8 fragment41_ROM_START;
 /* Loads the Pokemon Lab support library (fragment 29), runs the Mystery Gift
- * fragment (fragment 40) in its own pool state, then sets game state 2. */
+ * fragment (fragment 40) in its own pool state, then sets game state 2.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void MysteryGift_Run(void) {
     main_pool_push_state(0x70727374);
     func_800355E4(0x44);
@@ -660,7 +661,7 @@ s32 BattleSetup_SetSideComHeader(s32 arg0, void *arg1) {
     return result;
 }
 
-/* Copies the 4-byte trainer header at arg1 into side arg0 of the battle argument (D_8009DF70->unk_1C entry +0x498, the field BattleSetup_SetSideAiProfile also writes) and sets
+/* Copies the 4-byte trainer header at arg1 into side arg0 of the battle argument (D_8009DF70->unk_1C entry +0x498, the field BattleSetup_SetSideComHeader also writes) and sets
  * that side's byte +0x11 to 1. Only caller: func_82601824 in battle prep (//@src/fragments/battle_prep/fragment20_128B10.c), for side 1. What +0x11 changes is not established.
  * pj64: not called by Poke Cup battle prep. */
 s32 func_8006AF28(s32 arg0, void *arg1) {
@@ -686,7 +687,8 @@ s32 func_8006AF84(void) {
 }
 
 /* Returns the trainer set of the session (D_8009DF70->unk_10, written by BattleSetup_SetTrainerSet), or
- * -1 if no session exists. */
+ * -1 if no session exists.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 BattleSetup_GetTrainerSet(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_10; return result; }
 
 /* Returns 1 for trainer sets 69-71, the sets BattleSetup_GetTrainerSetForRoom returns for mode 0x400 rooms 25-27 (the Academy
@@ -852,7 +854,8 @@ s32 BattleSetup_LoadTeamEntrySides(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:BattleSetup_LoadTeamEntrySides end */
 
-/* Stores arg0 at offset 0x1A of the battle setup. Called by Game_State13_EventBattle (//@src/68F90.c). */
+/* Stores arg0 at offset 0x1A of the battle setup. Called by Game_State13_EventBattle (//@src/68F90.c).
+ * pj64 (Dec 20 hunt on a382167): hit in scene "mystery gift", called from Game_State13_EventBattle+0x70. */
 s32 func_8006B790(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_1A = value; result = 1; } return result; }
 
 /* Stores arg0 at offset 0x1B of the battle setup. No caller found in code or data. */

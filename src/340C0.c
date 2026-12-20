@@ -254,7 +254,7 @@ void GbAudio_ApplyVibrato(u8 arg0) {
 /**
  * If flags_04 bit 0x02 is set, calls func_80033C40 (empty hook; no stream command sets that bit).
  * Called per channel by GbAudio_UpdateChannels (//@src/33A40.c), the per-tick GB sound driver update.
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "pokedex entry", called from GbAudio_UpdateChannels+0xC4. */
 void func_80033BF4(u8 index) {
     if ((&D_800D2B78 + index * 0x3C)[4] & 2) {
         func_80033C40(index);
@@ -269,7 +269,7 @@ void func_80033C40(s32 arg0) {}
 /**
  * Empty hook run for each active channel after its effects update.
  * Called per channel by GbAudio_UpdateChannels (//@src/33A40.c), the per-tick GB sound driver update.
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "pokedex entry", called from GbAudio_UpdateChannels+0xEC. */
 void func_80033C48(s32 arg0) {}
 
 /**
@@ -277,6 +277,7 @@ void func_80033C48(s32 arg0) {}
  */
 void func_80033C50(s32 arg0) {}
 
+// pj64 (Dec 20 hunt on a382167): hit in scene "pokedex entry", called from GbAudio_ProcessChannelStream+0x80.
 void func_80033C58(u8 arg0) {
     if (arg0 != 4) return;
     ((GbAudioStreamRecord *)&D_800D2B78)[5].unk_30 = 0;
@@ -826,7 +827,7 @@ void GbAudio_SetGroupTempo(u8 arg0, u16 arg1) {
     }
 }
 
-/* Sets channel `arg0`'s left/right output mask (GbAudio_ResetChannelPanning) and turns the channel on (flags_03 bit 0, the bit GbAudio_GetActiveChannelMask reports).
+/* Sets channel `arg0`'s left/right output mask (GbAudio_SetLRTracks) and turns the channel on (flags_03 bit 0, the bit GbAudio_GetActiveChannelMask reports).
  * Called per channel by GbAudio_StartSequence; same as pokecrystal's StartChannel. */
 void GbAudio_StartChannel(u8 arg0) {
     GbAudioStreamRecord *temp_v0;
@@ -852,7 +853,7 @@ void GbAudio_SetLRTracks(u8 arg0) {
 }
 
 /* Stops the GB sound tick (func_800331C8 clears D_800D2B41, which GbAudio_UpdateChannels checks) and stores music id `arg0` in D_800D2B4C, which GbAudio_StartSequenceChannel copies into each channel it loads. Loads no channels and does not restart the tick.
- * Only caller: GbAudio_PlayMusic, which has no caller found statically. */
+ * Only caller: GbAudio_SetMusicIdOrReset, which has no caller found statically. */
 void GbAudio_SetMusicIdAndPause(u16 arg0) {
     func_800331C8();
     D_800D2B4C = arg0;
@@ -971,7 +972,7 @@ void GbAudio_SetMusicIdOrReset(u16 arg0) {
 }
 
 /* Plays the Game Boy cry of species `arg0` + 1: row `arg0` of D_80092620 ({u8 base cry, u16 pitch, u16 length}, the same values as pokecrystal's PokemonCries, e.g. Bulbasaur = cry 0x0F, pitch 0x80, length 0x81) is passed to GbAudio_StartSequence, which stores the pitch as each channel's pitch offset and the length as its tempo.
- * Called by func_80026068 (//@src/269B0.c) for species 1-251 from the Pokedex, Lab and Academy fragments. */
+ * Called by Audio_PlayGbCry (//@src/269B0.c) for species 1-251 from the Pokedex, Lab and Academy fragments. */
 void GbAudio_PlayPokemonCry(s32 arg0, s32 arg1)
 {
     s32 *input;

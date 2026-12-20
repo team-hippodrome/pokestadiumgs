@@ -536,7 +536,7 @@ extern void *Text_GetString(s32, s32);
 void func_8AB016E4(u8 arg0) {
     D_8AB1678A = arg0;
     Text_GetString(0, arg0);
-    func_80026068(D_8AB1678A + 1);
+    Audio_PlayGbCry(D_8AB1678A + 1);
     D_8AB16788 = 0;
 }
 

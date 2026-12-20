@@ -436,7 +436,8 @@ void PokeIcon_InitResourceArchives(void) {
 }
 
 /* Opens ROM archive 8 as the loader's image archive (used by request kind 8) and allocates its
- * 0xF000-byte file buffer. */
+ * 0xF000-byte file buffer.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void SceneLoader_OpenImageArchive(void) {
     D_80126F28 = BinArchive_Open(RomTable_GetArchiveAddress(8), 0, 1, 1);
     D_80126F2C = main_pool_alloc(0xF000, 1);
@@ -584,7 +585,8 @@ s32 SceneLoader_RequestAnimationLoad(SceneLoadContext *arg0, s32 arg1, u16 arg2,
 }
 
 /* Queues a kind 8 request to load image arg1 from the image archive into the context's free 0x25C00-byte
- * image buffer. Returns 1 if the request was sent. */
+ * image buffer. Returns 1 if the request was sent.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 SceneLoader_RequestImageLoad(SceneLoadContext *arg0, s32 arg1) {
     s32 result = 0;
     u8 *msg;
@@ -725,7 +727,8 @@ s32 SceneLoader_PollResourceListLoad(SceneLoadContext *arg0) {
 }
 
 /* Non-blocking check of the context's animation queue (queues[2]); applies the result with
- * PokeIcon_ApplyResourceLoadResult and returns it, or 0 when nothing has arrived. */
+ * PokeIcon_ApplyResourceLoadResult and returns it, or 0 when nothing has arrived.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 SceneLoader_PollAnimationLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
@@ -737,7 +740,8 @@ s32 SceneLoader_PollAnimationLoad(SceneLoadContext *arg0) {
 }
 
 /* Non-blocking check of the context's image queue (queues[3]); applies the result with
- * PokeIcon_ApplyResourceLoadResult and returns it, or 0 when nothing has arrived. */
+ * PokeIcon_ApplyResourceLoadResult and returns it, or 0 when nothing has arrived.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 SceneLoader_PollImageLoad(SceneLoadContext *arg0) {
     void *sp1C;
     s32 sp18 = 0;
@@ -772,7 +776,8 @@ void SceneLoader_WaitAnimationLoad(SceneLoadContext *arg0) {
 }
 
 /* Blocks on the context's image queue (queues[3]) and applies the result with
- * PokeIcon_ApplyResourceLoadResult. */
+ * PokeIcon_ApplyResourceLoadResult.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void SceneLoader_WaitImageLoad(SceneLoadContext *arg0) {
     void *sp1C;
 

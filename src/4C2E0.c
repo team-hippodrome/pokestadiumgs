@@ -87,7 +87,8 @@ f32 SpeciesModel_GetScale(s32 arg0) {
 }
 
 /* Returns byte 0x02 of species arg0's species-table row. Called by func_8F100D58 in the debug model viewer
- * (//@src/fragments/debug_model_viewer/fragment69_code.c). */
+ * (//@src/fragments/debug_model_viewer/fragment69_code.c).
+ * pj64 (Dec 20 hunt on a382167, debug menu patch): hit in scene "model viewer", called from func_8F100D58+0x38. */
 s32 func_8004B8E4(s32 arg0) {
     s32 result = 0;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -164,7 +165,7 @@ s32 func_8004BA34(s32 arg0) {
 
 extern u8 D_447D00[];
 /* Loads icon pose table `arg0` (0 or 1) from ROM: 12-byte rows of scale,
- * packed rotation and frame per species. */
+ * packed 10/12/10-bit position and frame per species. */
 u8 *PokeIcon_LoadPoseTable(s32 arg0) {
     u8 *result;
 
@@ -181,7 +182,7 @@ u8 *PokeIcon_LoadPoseTable(s32 arg0) {
 }
 
 // The icon pose table (PokeIcon_LoadPoseTable) is ROM data: 12-byte big-endian rows of
-// s16 scale (percent), s16 unk_02, u32 packed 10-bit rotation, u8 frame.
+// s16 scale (percent), s16 unk_02, u32 packed 10/12/10-bit position (IconPose_GetPosition), u8 frame.
 /* Returns the scale (percent / 100) of species arg1's row in icon pose table arg0, or 1.0 when arg0 is NULL.
  * Called by PokeIcon_SetSlotPose (//@src/44300.c) and the debug icon creator. */
 f32 func_8004BAE8(s32 arg0, s32 arg1) {

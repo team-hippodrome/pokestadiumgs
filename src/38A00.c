@@ -602,7 +602,8 @@ void GraphNode_RemoveChild(S1_GraphNode *root, S1_GraphNode *node) {
 }
 
 /* Returns the child `index` steps after a node's first child. Same as
- * Stadium 1's GraphNode_GetChildAtIndex. */
+ * Stadium 1's GraphNode_GetChildAtIndex.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 S1_GraphNode *GraphNode_GetChildAtIndex(S1_GraphNode *arg0, s32 arg1) {
     S1_GraphNode *var_v1 = arg0->unk_0C;
     s32 var_v0;

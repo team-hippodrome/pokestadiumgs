@@ -68,7 +68,7 @@ s32 Item_IsMail(s32 arg0) { s32 *value = &arg0; arg0 &= 0xFF; if (arg0 == 0x9E |
 /**
  * Returns byte 2 of a 3-byte per-species record in D_80097FED (species 0 gives 1). Callers use it as the argument of func_88A00FD4 to choose a table row in //@src/fragments/lab_common_support/fragment39_1DA9F0.c. What the byte encodes is not identified.
  * Called by 12 functions: func_88202104, func_8820C800, func_8820C8A0 (+8 more) in //@src/fragments/lab_pc/; func_88A00938 in //@src/fragments/lab_common_support/. Address taken by func_8820ED44 (//@src/fragments/lab_pc/fragment31_17F280.c:1024).
- */
+ * pj64 (Dec 20 hunt on a382167): hit in scene "lab pc item", called from func_8820ED44+0x5AC. */
 u8 func_8006378C(u8 arg0) { return arg0 == 0 ? 1 : D_80097FEF[arg0 * 3]; }
 
 /**
@@ -573,7 +573,7 @@ u16 Pokemon_GetDisplaySpecies(u8 *mon) {
     return result;
 }
 
-/* Returns the name of species `arg0` (SpeciesModel_GetName: text file 0, entry `arg0` - 1), or the empty string D_800A5160.
+/* Returns the name of species `arg0` (Species_GetName: text file 0, entry `arg0` - 1), or the empty string D_800A5160.
  * Callers compare it with a nickname to detect an unnamed Pokemon or print it in battle and editor screens. */
 s32 Pokemon_GetSpeciesName(u8 arg0) {
     void *v;

@@ -170,7 +170,8 @@ void JpegUtils_SetHuffmanTableOld(u8* data, JpegHuffmanTableOld* ht, u8* codesLe
 /* mkdraft:JpegUtils_ProcessHuffmanTableImplOld begin */
 
 /* Parses one DHT table into the symbol-indexed JpegHuffmanTableOld format.
- * Returns 1 on a malformed table, 0 on success. */
+ * Returns 1 on a malformed table, 0 on success.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 u32 JpegUtils_ProcessHuffmanTableImplOld(u8* dht, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes) {
     u8 isAc = *dht++ >> 4;
     s16 count2;

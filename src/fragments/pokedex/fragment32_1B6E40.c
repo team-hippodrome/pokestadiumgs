@@ -116,7 +116,7 @@ void func_88305CA8(void) {
                     break;
                 case 1:
                     func_8830058C(2);
-                    func_80026068((D_88308DF8 >= 254) ? 201 : D_88308DF8);
+                    Audio_PlayGbCry((D_88308DF8 >= 254) ? 201 : D_88308DF8);
                     break;
                 }
             }

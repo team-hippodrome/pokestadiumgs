@@ -30,7 +30,8 @@ void GbSave_WriteU16LittleEndian(u8 *arg0, u16 arg1)
   arg0[1] = (new_var = arg1 >> 8);
 }
 
-/* Empty function; nothing calls or references it. */
+/* Empty function; nothing calls or references it.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void func_800579FC(void) {}
 /* Empty filler function after func_800579FC; nothing calls or references it. */
 void func_800579FC_padding(void) {}
@@ -529,7 +530,7 @@ void func_80058D98_padding(void) {}
 void func_80058D98_padding2(void) {}
 
 /* Recomputes the Red/Blue/Yellow main-data checksum, inverts it (^ 0xFF) and writes the 0x20-byte row holding it to SRAM 0x3520, so pokered sMainDataCheckSum (0x3523)
- * no longer matches and the Game Boy game rejects the save. Called by GbSave_RewriteChecksum (//@src/585D0.c) before a trade's multi-bank writes. */
+ * no longer matches and the Game Boy game rejects the save. Called by GbSave_InvalidateMainSaveChecksum (//@src/585D0.c) before a trade's multi-bank writes. */
 s32 GbSave_InvalidateGen1Checksum(s32 arg0)
 {
     Arg1_80057F58 data;
@@ -543,7 +544,7 @@ s32 GbSave_InvalidateGen1Checksum(s32 arg0)
 
 /* Recomputes the Gold/Silver main checksum (0x2009-0x2D68, pokegold sChecksum at SRAM 0x2D69), inverts it and writes the 0x20-byte row holding it to SRAM 0x2D00,
  * so the Game Boy game rejects the main save. The same row is also written to 0x7F00, which in pokegold's layout lies after sBackupCheckValue2 (0x7E6F);
- * the backup checksum sBackupChecksum (0x7E6D) is not touched. Called by GbSave_RewriteChecksum. */
+ * the backup checksum sBackupChecksum (0x7E6D) is not touched. Called by GbSave_InvalidateMainSaveChecksum. */
 s32 GbSave_InvalidateGoldSilverChecksum(s32 arg0) {
     Arg1_80057F58 data;
     s32 result;
@@ -559,7 +560,7 @@ s32 GbSave_InvalidateGoldSilverChecksum(s32 arg0) {
 
 /* Recomputes the Crystal main checksum (0x2009-0x2B82, pokecrystal sChecksum at SRAM 0x2D0D), inverts it and writes the 0x20-byte row holding it to SRAM 0x2D00,
  * so the Game Boy game rejects the main save. The same row is also written to 0x7F00, after pokecrystal's sBox14End (0x7E2E); the backup checksum
- * sBackupChecksum (0x1F0D) is not touched. Called by GbSave_RewriteChecksum. */
+ * sBackupChecksum (0x1F0D) is not touched. Called by GbSave_InvalidateMainSaveChecksum. */
 s32 GbSave_InvalidateCrystalChecksum(s32 arg0) {
     Arg1_80057F58 data;
     s32 result;
@@ -772,7 +773,7 @@ void GbSave_ClearBoxBuffers(s32 arg0) {
     }
 }
 
-/* Memory-pool free callback for the Transfer Pak buffers (registered by GbSave_LoadMainSave, GbSave_LoadBoxData and GbSave_LoadGiftData). The pool tag names the buffer
+/* Memory-pool free callback for the Transfer Pak buffers (registered by GbSave_LoadMainSave, GbSave_LoadBoxData and GbSave_LoadMailAndGiftData). The pool tag names the buffer
  * and port ('DAT0'-'DAT3' main save, 'BOX0'-'BOX3' boxes, 'DT20'-'DT23' SRAM bank 0 mail/Mystery Gift block, 'PTP0'-'PTP3', 'DLD0'-'DLD3'); clears that buffer's pointer and loaded flag. */
 void GbSave_OnBufferFreed(s32 arg0, u32 arg1) {
     GbSavePortView *record;
@@ -1320,7 +1321,8 @@ void GbSave_CollectGsFeatureFlags(s32 port) {
     }
 }
 
-/* Empty function; nothing calls or references it. */
+/* Empty function; nothing calls or references it.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void func_8005A8E4(void) {
 }
 
@@ -3082,7 +3084,8 @@ extern u8 *GbText_EncodeName(void *, void *);
 #endif
 /* Writes Stadium string `arg1` into the player name of the cached save of port `arg0`
  * (GbText_EncodeName into save offset 0x18 for Red/Blue/Yellow, 0xB for Gold/Silver/Crystal).
- * Setter counterpart of GbSave_GetPlayerName. Returns 0 when the port has no save loaded. */
+ * Setter counterpart of GbSave_GetPlayerName. Returns 0 when the port has no save loaded.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 GbSave_SetPlayerName(s32 arg0, void *arg1) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;

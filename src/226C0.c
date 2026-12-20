@@ -34,7 +34,8 @@ void Audio_InitializeTaskState(void) {
 }
 
 /* Starts sequence 0 (common sound effects) on sequence player 1 with no fade-in (command 0x82010000), as
- * Audio_Update does when D_80090094 is set. Player 1 also plays the move sound sequences. */
+ * Audio_Update does when D_80090094 is set. Player 1 also plays the move sound sequences.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void Audio_PlaySeq0OnPlayer1(void) {
     AudioThread_QueueCmdS32(0x82010000, 0);
 }

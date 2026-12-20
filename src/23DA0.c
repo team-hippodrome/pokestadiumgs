@@ -319,7 +319,7 @@ void Audio_ScheduleMoveSfxFadeOut(s32 arg0, s32 arg1) {
 
 /* Per-update countdown of the timer armed by Audio_ScheduleMoveSfxFadeOut: when D_80090224 drops below 0 it fades
  * sequence player 1 out over D_80090228 frames (Audio_FadeOutPlayer1, command 0x83010000) and clears D_80090228. Called on
- * every audio update by func_80021BBC (src/226C0.c), which Audio_UpdateFrame runs each frame. */
+ * every audio update by Audio_Update (src/226C0.c), which Audio_UpdateFrame runs each frame. */
 void Audio_UpdateMoveSfxFadeOutTimer(void) {
     if (D_80090224 >= 0) {
         D_80090224--;

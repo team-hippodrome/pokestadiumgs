@@ -180,7 +180,8 @@ void Audio_PlayCry(s32 channel, s32 kind) {
 /* Returns 1 while layer 0 of channel 0 on sequence player 4 still has samples left to play
  * (AudioThread_GetSamplePosUntilEnd(4, 0, 0)), else 0. Audio_PlayCry queues Pokemon cries through Audio_QueueDeferredSound,
  * which plays sound ids below 266 on that channel; ids from 266 (the announcer's lines) go to channel 1, which
- * Announcer_IsSpeaking checks the same way (diaulos subtitles.c relies on that check). No static caller. */
+ * Announcer_IsSpeaking checks the same way (diaulos subtitles.c relies on that check). No static caller.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 s32 Audio_IsCryPlaying(void) {
     if (AudioThread_GetSamplePosUntilEnd(4, 0, 0) != 0) {
         return 1;

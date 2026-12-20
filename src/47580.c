@@ -248,7 +248,7 @@ void Font_StateSetLineHeight(u8 *arg0, s32 arg1) {
 
 /* Maps a two-byte EUC-JP character code to a glyph index (the 0x7F7F mask turns it into JIS X 0208): ASCII and JIS symbols through D_80126F5C/D_80126F60,
  * full-width digits and Latin letters by offset, hiragana/katakana through D_80126F64; 0x2574 gives 0xFF.
- * Font_GetGlyphIndex uses it when the font table mode byte is 0 (Japanese fonts). Stadium 1 twin: Font_GetGlyphIndex. */
+ * Font_GetGlyphIndex uses it when the font table mode byte is 0 (Japanese fonts). Stadium 1 twin: Font_MapGlyphCode (pokestadium src/graphics_textures.c). */
 s32 Font_GetJisGlyphIndex(u16 arg0) {
     s32 result;
     s32 index;
@@ -471,7 +471,7 @@ s32 func_80047318(u8 *arg0)
  * Pool free callback registered with main_pool_alloc_with_func by Font_Init; clears the active font state pointer
  * D_80126F50.
  * Address taken by Font_Init (//@src/47580.c:441).
- * Evidence: earlier runtime trace hit it from func_800027F0, the main pool's free-callback path, when the 'PRNT'
+ * pj64 (Dec 20, US): hit from main_pool_free, the main pool's free-callback path, when the 'PRNT'
  * (0x50524E54) block was freed.
  */
 void Font_OnStateFreed(s32 arg0, s32 arg1) {
@@ -885,7 +885,7 @@ void Font_TagEnvColor(u8 *arg0, u8 *arg1) {
     }
 }
 
-/* Handles a <COL2 ...> markup tag: LOAD or PUSH r g b a sets the font primitive color with Font_PushPrimColor (LOAD replaces the top, PUSH pushes),
+/* Handles a <COL2 ...> markup tag: LOAD or PUSH r g b a sets the font primitive color with Font_StateSetPrimColor (LOAD replaces the top, PUSH pushes),
  * enabling two-cycle texturing when the color differs from the state's base color and disabling it when it matches again; POP pops the color.
  * Dispatched as tag 2 by Text_ProcessMarkupTag in the draw pass. */
 void Text_ApplyCol2Tag(u8 *arg0, u8 *arg1) {
@@ -1054,8 +1054,8 @@ void Text_ParseStatusTriggerTagArg(u8 *arg0) {
 
 /* Reads one markup tag body (up to '>') from `input` and dispatches it by Text_LookupMarkupTag. With `draw` set it applies FONT, COL1, COL2, TEX, LINE
  * and DIST to font state `state`. Without it (measure and scan passes) it applies FONT, TEX and DIST, which change widths, and records the arguments of
- * FACE and of the battle-trigger tags: WAZA (D_80094FA8 = 8) and KOKA (12) through Text_ParseIconTagArgs, the status/weather tags NEMURI..SUNA
- * (D_80094FA8 = 6, D_80094FB0 = 1-16) through Font_TagStatusIcon. Returns the input pointer past the tag. */
+ * FACE and of the battle-trigger tags: WAZA (D_80094FA8 = 8) and KOKA (12) through Text_ParseBattleTriggerTagArgs, the status/weather tags NEMURI..SUNA
+ * (D_80094FA8 = 6, D_80094FB0 = 1-16) through Text_ParseStatusTriggerTagArg. Returns the input pointer past the tag. */
 u8 *Text_ProcessMarkupTag(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     u8 token[32];
     u8 buffer[128];
@@ -1690,7 +1690,8 @@ void Font_EnableTwoCycleTexturing(void) {
 
 extern u8 D_80095040[]; void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
 
-/* Resets the text prim color stack to white and emits D_80095068. */
+/* Resets the text prim color stack to white and emits D_80095068.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
 void Font_ResetPrimColorStack(void) {
     s32 color;
 
