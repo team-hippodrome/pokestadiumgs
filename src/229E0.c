@@ -212,6 +212,10 @@ void func_8002260C(s32 arg0, s32 arg1) {
     AudioThread_QueueCmdS32(0x82000100, 0);
   }
 
+/*
+ * Returns the constant 0x61 with no side effects. Called by func_8F500020
+ * (//@src/fragments/debug_music_room/fragment73_code.c), which stores the value in D_8F5009A0.unk_0E.
+ */
 s32 func_8002263C(void) {
     return 0x61;
 }
