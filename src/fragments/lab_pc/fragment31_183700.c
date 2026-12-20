@@ -857,7 +857,7 @@ extern void Font_DrawString(s32, s16, s16, s32, s32);
 
 void func_882129DC(s16 arg0, s16 arg1, s32 arg2) {
     Font_SetActive(8, 2);
-    func_80047634(1);
+    Font_SetFlags(1);
     Font_DrawString(D_8800687C, arg0, arg1, arg2, 1);
     func_80047650(1);
 }
@@ -939,7 +939,7 @@ extern void Font_DrawString(s32, s16, s16, s32, s32);
 void func_88212E00(void) {
     if (D_8800EF58 == 0 && D_882346F0 == 0) {
         Font_SetActive(4, 2);
-        func_80049064(0x247, 0x1A4, 2, Text_GetString(0x22, 0x17));
+        Font_DrawAlignedText(0x247, 0x1A4, 2, Text_GetString(0x22, 0x17));
     }
     Font_SetActive(0x10, 2);
     Font_DrawString(D_8800687C, 0x39, 0x19C, Text_GetString(0x22, *(s16 *)((u8 *)D_88234720 + 8)), 1);
@@ -1018,7 +1018,7 @@ void func_88212EA0(void)
     Font_SetActive(4, 1);
     for (i = 0; i != 2; i++)
     {
-      func_80049064(0xA9 + i * 0x12C, 0x53, 1, Text_GetString(0x22, i + 0x15));
+      Font_DrawAlignedText(0xA9 + i * 0x12C, 0x53, 1, Text_GetString(0x22, i + 0x15));
     }
 
     func_80006F70(&D_800D0510, 0x34, 0x7D, 0xDF, 0xF2);

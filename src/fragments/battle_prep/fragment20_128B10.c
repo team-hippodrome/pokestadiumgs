@@ -883,16 +883,16 @@ void func_82602888(void) {
 }
 
 
-extern s32 func_8006AD10(u16, s16, s16);
-extern s32 func_80054AA0(s32);
-extern void func_80054AF4(s32);
+extern s32 BattleSetup_GetStageForRoom(u16, s16, s16);
+extern s32 Save_IsStageUnlocked(s32);
+extern void Save_UnlockStage(s32);
 
 void func_826028E0(Func826028E0StateX *arg0) {
     s32 value;
-    value = func_8006AD10(arg0->unk_08, arg0->unk_0A, arg0->unk_88);
+    value = BattleSetup_GetStageForRoom(arg0->unk_08, arg0->unk_0A, arg0->unk_88);
     if (value != -1) {
-        if (func_80054AA0(value) == 0) {
-            func_80054AF4(value);
+        if (Save_IsStageUnlocked(value) == 0) {
+            Save_UnlockStage(value);
         }
     }
 }
@@ -1299,8 +1299,8 @@ void func_82603684(void) {
 }
 
 extern s32 BattleSetup_GetCastleRegion(s32);
-extern s32 func_8006CBA0(s32, s32);
-extern u16 func_80056024(s32);
+extern s32 BattleSetup_IsLastBattle(s32, s32);
+extern u16 Save_GetCastleRoomClearBit(s32);
 void func_826036DC(void *arg0) {
     s32 temp_a0;
     s32 sp24;
@@ -1310,8 +1310,8 @@ void func_826036DC(void *arg0) {
     temp_a0 = *(s16 *)((u8 *)arg0 + 0xA);
     sp24 = temp_a0;
     BattleSetup_GetCastleRegion(temp_a0);
-    if (func_8006CBA0(*(s16 *)((u8 *)arg0 + 0x88), *(s16 *)((u8 *)arg0 + 0x8A)) != 0) {
-        sp1E = func_80056024(sp24);
+    if (BattleSetup_IsLastBattle(*(s16 *)((u8 *)arg0 + 0x88), *(s16 *)((u8 *)arg0 + 0x8A)) != 0) {
+        sp1E = Save_GetCastleRoomClearBit(sp24);
         temp_v0 = BattleSetup_GetCastleRegion(sp24);
         switch (temp_v0) {
         case 0:
@@ -1332,7 +1332,7 @@ void func_826036DC(void *arg0) {
 
 void func_826037BC(void *arg0) {
     BattleSetup_GetCastleRegion(*(s16 *)((u8 *)(arg0) + (0xA)));
-    if (func_8006CBA0(*(s16 *)((u8 *)(arg0) + (0x88)), *(s16 *)((u8 *)(arg0) + (0x8A))) != 0) {
+    if (BattleSetup_IsLastBattle(*(s16 *)((u8 *)(arg0) + (0x88)), *(s16 *)((u8 *)(arg0) + (0x8A))) != 0) {
         (*(s8 *)((u8 *)(&D_826163C0) + (0xA))) = 1;
         Save_SetRoundProgress(&D_826163C0, D_82615374);
     }

@@ -76,7 +76,7 @@ void func_8822C4A0(void) {
         var_a1 = sp1C;
         break;
     }
-    func_80049064(0x140, 0x183, 1, Text_GetString(0x21, var_a1));
+    Font_DrawAlignedText(0x140, 0x183, 1, Text_GetString(0x21, var_a1));
 }
 extern void Input_SetRepeatController(void *);
 

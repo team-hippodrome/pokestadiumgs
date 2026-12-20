@@ -143,17 +143,17 @@ void func_88005740(void) {
     Font_SetLineHeight(0x1A);
     switch (D_8800EF40) {
         case 0:
-            func_80049064(D_8800EF42, ys[0], 1, strs[0]);
+            Font_DrawAlignedText(D_8800EF42, ys[0], 1, strs[0]);
             break;
         case 2:
-            func_80049064(D_8800EF42, ys[1], 1, strs[1]);
+            Font_DrawAlignedText(D_8800EF42, ys[1], 1, strs[1]);
             break;
         case 3:
-            func_80049064(D_8800EF42, ys[2], 1, strs[2]);
+            Font_DrawAlignedText(D_8800EF42, ys[2], 1, strs[2]);
             break;
     }
     if (D_8800EF40 != 0) {
-        func_80049064(D_8800EF42, ys[3], 1, strs[3]);
+        Font_DrawAlignedText(D_8800EF42, ys[3], 1, strs[3]);
     }
     Font_DrawQueuedItems();
 }

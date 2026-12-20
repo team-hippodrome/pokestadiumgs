@@ -31,7 +31,7 @@ M2C_UNK MainPool_FinalizeAllocation(s32);           /* extern */
 u8 **Util_Malloc(M2C_UNK);                          /* extern */
 M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK);                     /* extern */
 s32 ResourceManager_GetTexture(M2C_UNK, M2C_UNK);                /* extern */
-s8 func_800532C4(M2C_UNK);                          /* extern */
+s8 Save_GetRecordListCount(M2C_UNK);                          /* extern */
 s32 func_8005CAA4(M2C_UNK);                         /* extern */
 s32 main_pool_get_available();                      /* extern */
 M2C_UNK main_pool_push_state(M2C_UNK);              /* extern */
@@ -44,10 +44,10 @@ void func_8822E950(void) {
     main_pool_push_state(0x50495550);
     D_88234970 = Util_Malloc(0x30);
     sp20 = func_8005CAA4(0x21);
-    if (func_800532C4(0x11) < sp20) {
+    if (Save_GetRecordListCount(0x11) < sp20) {
         M2C_FIELD(D_88234970, s8 *, 0x1C) = func_8005CAA4(0x21);
     } else {
-        M2C_FIELD(D_88234970, s8 *, 0x1C) = func_800532C4(0x11);
+        M2C_FIELD(D_88234970, s8 *, 0x1C) = Save_GetRecordListCount(0x11);
     }
     temp_v0 = MainPool_AllocState(main_pool_get_available(), 0);
     sp24 = temp_v0;
@@ -309,7 +309,7 @@ void func_8822EDA8(void) {
         }
     }
     Font_SetActive(0x10, 1);
-    func_80049064(0x13F, 0x53, 1, D_8823466C[G8(GP(GP(GRID, 8), 0), 8)][G8(GP(GRID, 8), 4)]);
+    Font_DrawAlignedText(0x13F, 0x53, 1, D_8823466C[G8(GP(GP(GRID, 8), 0), 8)][G8(GP(GRID, 8), 4)]);
     Font_DrawQueuedItems();
     func_880009A8(GW(GP(GRID, 0), 0x2C), GH(GRID, 4) * 87 + 0x3B, GH(GRID, 6) * 66 + 0x73, 0x56, 0x41, 0, 0);
 }

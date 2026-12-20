@@ -269,7 +269,7 @@ s32 func_81307600(void *arg0p, s32 arg1)
     {
       handle = 0;
     }
-    if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0) && (func_8005CB38(((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, 0x21) >= arg1))
+    if ((((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 < 4) && (((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8 >= 0) && (GbSave_GetRecordListCount(((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, 0x21) >= arg1))
     {
       deck = Deck_Open(mode, ((unk_81307600_state *) (((u8 *) arg0p) + 0x10000))->unk_137F8, handle, 0);
       if (deck != 0)
@@ -332,7 +332,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
     }
     if (ST->unk_137F4 < ST->unk_137FB) {
         record = &((F8130785C_State *)arg0)->records[ST->unk_137F4];
-        if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0 && func_8005CB38(ST->unk_137F8, 0x21) >= ST->unk_137F4) {
+        if (ST->unk_137F8 < 4 && ST->unk_137F8 >= 0 && GbSave_GetRecordListCount(ST->unk_137F8, 0x21) >= ST->unk_137F4) {
             if (ST->unk_137F4 == 0) {
                 deck = Deck_Open(0x20, ST->unk_137F8, 0, 0);
             } else {
@@ -344,7 +344,7 @@ s32 func_8130785C(void *arg0, void *arg1, s32 arg2) {
                     if (i < record->count) {
                         idx = func_81306EE0(arg0, ST->unk_137F4);
                         buf[count] = record->items[idx][i];
-                        if (func_8006236C(deck, buf[count]) != 0) {
+                        if (Deck_SetCursor(deck, buf[count]) != 0) {
                             count += Deck_ReadEntries(ENTRY(k), 1, deck);
                             if (ST->unk_137F4 == 0) {
                                 Pokemon_RecalcStats(ENTRY(k));

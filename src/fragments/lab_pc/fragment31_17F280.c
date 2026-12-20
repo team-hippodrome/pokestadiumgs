@@ -1233,7 +1233,7 @@ void func_8820FC78(u8 slot) {
         limit = func_8005CAA4(0x22);
         break;
     default:
-        limit = func_80053230(0x12);
+        limit = Save_GetRecordCapacity(0x12);
         break;
     }
     TextureFont_Printf(x, 341, 2, "%d/%d",
@@ -1245,9 +1245,9 @@ void func_8820FD58(void) { func_8820FC78(0); func_8820FC78(1); }
 
 void func_8820FD80(void) {
     Font_SetActive(4, 2);
-    func_80049064(0x140, 0x1A4, 1, Text_GetString(0x21, 0x1F));
+    Font_DrawAlignedText(0x140, 0x1A4, 1, Text_GetString(0x21, 0x1F));
     Font_SetActive(0x10, 2);
-    func_80049064(0x140, 0x183, 1, Text_GetString(0x21, (D_88234710->unk_08)));
+    Font_DrawAlignedText(0x140, 0x183, 1, Text_GetString(0x21, (D_88234710->unk_08)));
 }
 
 
@@ -1347,10 +1347,10 @@ void func_8820FDF8(void) {
         }
         switch (i) {
             case 0:
-                func_80049064(0xA9, 0x53, 1, (s32)str);
+                Font_DrawAlignedText(0xA9, 0x53, 1, (s32)str);
                 break;
             case 1:
-                func_80049064(0x1D5, 0x53, 1, (s32)str);
+                Font_DrawAlignedText(0x1D5, 0x53, 1, (s32)str);
                 break;
         }
         j++;

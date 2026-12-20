@@ -66,7 +66,7 @@ void func_831000FC(void *arg0) {
 
     count = 0;
     for (i = 0; i != 0x1E; i++) {
-        if ((i < 3) || (func_80054AA0(D_831038E0[i]) != 0)) {
+        if ((i < 3) || (Save_IsStageUnlocked(D_831038E0[i]) != 0)) {
             ((u8 *)arg0 + count)[0xAC] = i;
             count++;
         }

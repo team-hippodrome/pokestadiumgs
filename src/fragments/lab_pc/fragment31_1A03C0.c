@@ -116,7 +116,7 @@ void LabPC_ApplyBytePairSortOrder(u8 mode) {
             if (mode == 0) {
                 *(u8 (**)(u8))((u8 *)D_88234940 + 0xE4) = alternate ? LabPC_FindAlternateByteOrderIndex : LabPC_FindPrimaryByteOrderIndex;
             } else {
-                *(u8 (**)(u8))((u8 *)D_88234940 + 0xE4) = alternate ? func_80073600 : func_800735A0;
+                *(u8 (**)(u8))((u8 *)D_88234940 + 0xE4) = alternate ? Item_GetAlternateRank : Item_GetNameRank;
             }
             for (j = 0, cursor = work; j < count; j++, cursor++) {
                 *cursor = (LabPCBytePair *)first;
@@ -429,16 +429,16 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
     for (mode = 1; mode < 3; mode++) {
         if (mode == 1) {
             list = &((LabPCListChoiceState *)D_88234950)->list1;
-            list->count = func_8005CB38(D_88006868, 33);
+            list->count = GbSave_GetRecordListCount(D_88006868, 33);
             ((LabPCListChoiceState *)D_88234950)->unk_60 = Util_Malloc(list->count * 4);
             for (i = 0; i < list->count; i++) {
                 ((LabPCListChoiceState *)D_88234950)->unk_60[i] = Util_Malloc(9);
-                func_8005EE88(D_88006868, i, ((LabPCListChoiceState *)D_88234950)->unk_60[i]);
+                GbSave_GetBoxName(D_88006868, i, ((LabPCListChoiceState *)D_88234950)->unk_60[i]);
             }
             list->items = ((LabPCListChoiceState *)D_88234950)->unk_60;
         } else if (mode == 2) {
             list = &((LabPCListChoiceState *)D_88234950)->list2;
-            list->count = func_800532C4(17);
+            list->count = Save_GetRecordListCount(17);
             ((LabPCListChoiceState *)D_88234950)->unk_64 = Util_Malloc(list->count * 4);
             for (i = 0; i < list->count; i++) {
                 ((LabPCListChoiceState *)D_88234950)->unk_64[i] = Util_Malloc(18);

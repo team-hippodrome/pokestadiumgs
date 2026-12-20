@@ -44,7 +44,7 @@ void func_80065F50(void) {
         Audio_ResetRequestId();
         main_pool_push_state(0x656D626B);
         Save_EnsureBankLoaded(3);
-        func_80054210(&sp38);
+        Save_GetGbTowerSettings(&sp38);
 
         sp40.unk2 = sp38.unk0;
         sp40.unk3 = sp38.unk1;
@@ -83,12 +83,12 @@ void func_80065F50(void) {
         }
 
         Save_EnsureBankLoaded(3);
-        func_80054210(&sp38);
+        Save_GetGbTowerSettings(&sp38);
 
         sp38.unk0 = sp40.unk2;
         sp38.unk1 = sp40.unk3;
         sp38.unk4 = sp40.unk0;
-        func_80054248(&sp38);
+        Save_SetGbTowerSettings(&sp38);
 
         Save_CommitTypedRecord(0x14, 0);
         Save_FlushBank(3);

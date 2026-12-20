@@ -200,7 +200,7 @@ void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count,
             if (mask->enabled && mask->flags[row]) {
                 func_8004972C(255, 255, 255, 100);
             }
-            func_80049064(x, y, style, *cursor);
+            Font_DrawAlignedText(x, y, style, *cursor);
             y += step;
             if (mask->enabled && mask->flags[row]) {
                 func_8004972C(255, 255, 255, 255);

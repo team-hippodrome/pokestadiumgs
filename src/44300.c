@@ -31,7 +31,7 @@ void PokeIcon_InitRenderScene(void *arg0, s32 arg1, s32 arg2) {
     GeoCamera_SetPerspective(camera, 30.0f, 100.0f, 12800.0f);
 }
 
-// Render slot of a PokeIcon_CreateRenderList list, 0x24 bytes; func_80043BD4 sets unk_20.
+// Render slot of a PokeIcon_CreateRenderList list, 0x24 bytes; PokeIcon_SetSlotBackdropCallback sets unk_20.
 
 // Render list made by PokeIcon_CreateRenderList; PokeIcon_InitRenderScene sets the geo layout at 0x14 and
 // D_80094CF0 at 0x18.
@@ -83,7 +83,7 @@ extern void SpeciesModel_GetRotation(s32, void *);
 extern f32 func_8004B888(s32);
 // Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
 // the record) and marks it for rendering.
-s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 PokeIcon_SetSlotSubject(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 pad_frame[2];
     s32 sp24;
     PokeIconSlot44300 *slots;
@@ -117,15 +117,15 @@ s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var_v1;
 }
 
-void func_80043A0C(void* arg0, void* arg1, s32 arg2) {
-    func_80043950(arg0, arg1, 0, arg2);
+void PokeIcon_SetSlotSpecies(void* arg0, void* arg1, s32 arg2) {
+    PokeIcon_SetSlotSubject(arg0, arg1, 0, arg2);
 }
 
-void func_80043A30(void* arg0, void* arg1, s32 arg2) {
-    func_80043950(arg0, arg1, 1, arg2);
+void PokeIcon_SetSlotPokemon(void* arg0, void* arg1, s32 arg2) {
+    PokeIcon_SetSlotSubject(arg0, arg1, 1, arg2);
 }
 
-s32 func_80043A54(void *arg0, s32 arg1, s16 arg2) {
+s32 PokeIcon_SetSlotRotationY(void *arg0, s32 arg1, s16 arg2) {
     PokeIconSlot44300 *slot;
     s32 var_v1 = 0;
 
@@ -139,7 +139,7 @@ s32 func_80043A54(void *arg0, s32 arg1, s16 arg2) {
     return var_v1;
 }
 
-s32 func_80043AA0(void *arg0, s32 arg1, s16 arg2) {
+s32 PokeIcon_SetSlotAnimFrame(void *arg0, s32 arg1, s16 arg2) {
     PokeIconSlot44300 *slot;
     s32 var_v1 = 0;
 
@@ -154,7 +154,7 @@ s32 func_80043AA0(void *arg0, s32 arg1, s16 arg2) {
 }
 
 
-s32 func_80043AEC(CopyState_80043AEC *arg0, s32 arg1, void *arg2) {
+s32 PokeIcon_SetSlotPosition(CopyState_80043AEC *arg0, s32 arg1, void *arg2) {
     s32 result = 0;
 
     if (arg0 != NULL && arg1 < arg0->count) {
@@ -167,7 +167,7 @@ s32 func_80043AEC(CopyState_80043AEC *arg0, s32 arg1, void *arg2) {
     return result;
 }
 
-s32 func_80043B48(void *arg0, s32 arg1, f32 arg2) {
+s32 PokeIcon_SetSlotScale(void *arg0, s32 arg1, f32 arg2) {
     PokeIconSlot44300 *slot;
     s32 var_v1 = 0;
 
@@ -181,7 +181,7 @@ s32 func_80043B48(void *arg0, s32 arg1, f32 arg2) {
     return var_v1;
 }
 
-s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2) {
+s32 PokeIcon_SetSlotFillColor(void *arg0, s32 arg1, u16 arg2) {
     PokeIconSlot44300 *slot;
     s32 var_v1 = 0;
 
@@ -195,7 +195,7 @@ s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2) {
     return var_v1;
 }
 
-s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
+s32 PokeIcon_SetSlotBackdropCallback(Func80043BD4State *arg0, s32 arg1, s32 arg2) {
     s32 var_v1 = 0;
     if ((arg0 != NULL) && (arg1 < arg0->count)) {
         if (arg0->base != NULL) {
@@ -380,7 +380,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
 
 typedef struct B4410Value B4410Value; typedef struct B4410Entry B4410Entry; typedef struct B4410State B4410State; struct B4410Value { u8 pad[8]; s32 value; }; struct B4410Entry { u8 pad[0x18]; B4410Value *value; u8 tail[8]; }; struct B4410State { u8 pad0[2]; s16 count; u8 pad4[8]; B4410Entry *entries; };
 // The pixels of icon arg1's image.
-s32 func_8004410C(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
+s32 PokeIcon_GetImage(B4410State *arg0, s32 arg1) { s32 result = 0; if (arg1 < arg0->count) { result = arg0->entries[arg1].value->value; } return result; }
 
 
 s32 func_80044144(unk_func_80044144_arg0* arg0) {
@@ -401,16 +401,16 @@ extern s32 func_8004BC6C(s32, s32);
 extern f32 func_8004BAE8(s32, s32);
 extern void func_8004BBA8(s32, s32, void *);
 // Poses icon arg1 from row arg3 of the pose table arg2 (PokeIcon_LoadPoseTable).
-s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 PokeIcon_SetSlotPose(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
     u8 sp28[0xC];
     var_v1 = 0;
     if ((arg0 != 0) && (arg2 != 0)) {
-        func_80043A54(arg0, arg1, (s16)func_8004BB58(arg2, arg3));
-        func_80043AA0(arg0, arg1, (s16)func_8004BC6C(arg2, arg3));
-        func_80043B48(arg0, arg1, func_8004BAE8(arg2, arg3));
+        PokeIcon_SetSlotRotationY(arg0, arg1, (s16)func_8004BB58(arg2, arg3));
+        PokeIcon_SetSlotAnimFrame(arg0, arg1, (s16)func_8004BC6C(arg2, arg3));
+        PokeIcon_SetSlotScale(arg0, arg1, func_8004BAE8(arg2, arg3));
         func_8004BBA8(arg2, arg3, sp28);
-        func_80043AEC(arg0, arg1, sp28);
+        PokeIcon_SetSlotPosition(arg0, arg1, sp28);
         var_v1 = 1;
     }
     return var_v1;

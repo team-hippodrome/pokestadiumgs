@@ -339,20 +339,20 @@ void func_87E082E4(F63_088E0_Owner *arg0, s32 arg1) {
 }
 
 extern s32 func_8005DED8(s32);
-extern s32 func_80060368(s32);
-extern void func_80060538(s32, s32);
+extern s32 GbSave_GetCoins(s32);
+extern void GbSave_SetCoins(s32, s32);
 s32 func_87E0835C(F63_088E0_Owner *arg0, s32 arg1) {
     s32 sp1C = 0;
     s32 var_a1;
     if (func_8005DED8(arg1) != 0) {
         sp1C = 1;
-        var_a1 = func_80060368(arg1);
+        var_a1 = GbSave_GetCoins(arg1);
         var_a1 += arg0->data->unk_2188.unk_00;
         var_a1 &= 0xFFFF;
         if (var_a1 >= 0x2710) {
             var_a1 = 0x270F;
         }
-        func_80060538(arg1, var_a1);
+        GbSave_SetCoins(arg1, var_a1);
     }
     return sp1C;
 }

@@ -56,7 +56,7 @@ void func_88506AA8(void) {
 /* mkdraft:func_88506B2C begin */
 extern u8 D_8850D6D8;
 
-extern s32 func_80058FD0(s32);
+extern s32 GbSave_RewriteChecksum(s32);
 extern s32 GbSave_CommitBoxes(s32);
 extern s32 GbSave_CommitMailAndGiftBlock(s32);
 extern s32 GbSave_CommitMainSave(s32);
@@ -174,7 +174,7 @@ s32 func_88506B2C(void) {
             if (i < *(s16 *)((u8 *)D_88523010 + 0x24)) {
                 continue;
             }
-            if (func_80058FD0(((s8 *)&D_8850D6D8)[i * 0xA960]) != 0) {
+            if (GbSave_RewriteChecksum(((s8 *)&D_8850D6D8)[i * 0xA960]) != 0) {
                 *(s16 *)((u8 *)D_88523010 + 0x24) += 1;
             } else {
                 break;

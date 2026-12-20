@@ -254,7 +254,7 @@ s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return 0;
 }
 
-s32 func_80003F54(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
+s32 Flash_EraseSector(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
 extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);
 /* Copies the ROM range [arg1, arg2) to RAM at arg0 in 0x1000-byte DMA requests on device arg3,

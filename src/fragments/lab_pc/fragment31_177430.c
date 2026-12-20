@@ -327,7 +327,7 @@ void func_882052F8(void) {
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {
         Font_SetActive(8,2);
         func_8004972C(255,255,255,Envelope_Advance(&D_882346B0));
-        func_80049064(382,207,2,Text_GetString(31,0));
+        Font_DrawAlignedText(382,207,2,Text_GetString(31,0));
     }
     Font_DrawQueuedItems();
     if(D_88234680[0].state==3 && *(s32 *)((s32)D_88234564+28)==2) {

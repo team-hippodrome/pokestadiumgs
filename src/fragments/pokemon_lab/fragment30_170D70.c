@@ -350,7 +350,7 @@ void func_88104214(void)
     if (*(u8 *)((u8 *)D_88104EA0 + 0x16C) != 0) {
         Font_ResetDrawState();
         Font_SetActive(8, 1);
-        func_80049064(0xA9, 0xC1, 1, Text_GetString(0x1E, 0x1B));
+        Font_DrawAlignedText(0xA9, 0xC1, 1, Text_GetString(0x1E, 0x1B));
         Font_DrawQueuedItems();
         return;
     }
@@ -401,7 +401,7 @@ void func_88104214(void)
         Font_SetLineHeight(0x1A);
         func_8004C54C(0x19, SpeciesModel_GetName(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
         func_8004C54C(0x4B, ((s32 *)((u8 *)D_88104EA0 + 0x54))[*(s16 *)((u8 *)D_88104EA0 + 0x44)]);
-        func_80049064(0xA9, 0xCB - (var >> 1), 1, Text_FormatString(sp48, 0x100, 0x1E, 0x19));
+        Font_DrawAlignedText(0xA9, 0xCB - (var >> 1), 1, Text_FormatString(sp48, 0x100, 0x1E, 0x19));
     } else {
         Font_SetLineHeight(0x1A);
         Font_DrawString(D_8800687C, 0x4A, 0x81, (u8 *)D_88104EA0 + 0x62, 1);
@@ -426,8 +426,8 @@ void func_88104214(void)
 /* mkdraft:func_88104214 end */
 
 
-extern s32 func_8005CB38(s32, s32);
-extern s32 func_8005EE88(s32, s32, void *);
+extern s32 GbSave_GetRecordListCount(s32, s32);
+extern s32 GbSave_GetBoxName(s32, s32, void *);
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 
 
@@ -456,13 +456,13 @@ s32 func_88104730(u8 arg0) {
         j = 0;
         if (i == 0) {
             list = (u8 *)D_88104EA0 + 0xC;
-            *(u16 *)(list + 4) = func_8005CB38(D_88006868, 0x21);
+            *(u16 *)(list + 4) = GbSave_GetRecordListCount(D_88006868, 0x21);
             *(void **)((u8 *)D_88104EA0 + 0x38) = Util_Malloc(*(u16 *)(list + 4) * 4);
             if (*(u16 *)(list + 4) != 0) {
                 off = 0;
                 do {
                     *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off) = Util_Malloc(9);
-                    func_8005EE88(D_88006868, j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off));
+                    GbSave_GetBoxName(D_88006868, j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off));
                     j++;
                     off += 4;
                 } while (j < *(u16 *)(list + 4));
@@ -471,7 +471,7 @@ s32 func_88104730(u8 arg0) {
             *(void **)list = *(void **)((u8 *)D_88104EA0 + 0x38);
         } else {
             list = (u8 *)D_88104EA0 + 0x1C;
-            *(u16 *)(list + 4) = func_800532C4(0x11);
+            *(u16 *)(list + 4) = Save_GetRecordListCount(0x11);
             *(void **)((u8 *)D_88104EA0 + 0x3C) = Util_Malloc(*(u16 *)(list + 4) * 4);
             if (*(u16 *)(list + 4) != 0) {
                 off = 0;

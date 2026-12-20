@@ -371,7 +371,7 @@ void func_8F4001CC(void)
 }
 
 extern void *PokeIcon_CreateRenderList(void *, s32, s32, s32);
-extern s32 func_80043B8C(void *, s32, u16);
+extern s32 PokeIcon_SetSlotFillColor(void *, s32, u16);
 
 // Sets up the pair values from the mode at 0x3C, then creates the render list and
 // its image and marks the list when that mode is 1.
@@ -392,7 +392,7 @@ void func_8F4009A4(void) {
     sState.pairs[j].unk_02 = 0;
     sState.playback[i].iconList = PokeIcon_CreateRenderList(sState.unk_08[i], 1, 0xA0, 0xA0);
     sState.playback[i].image = func_800071A4(0, 2, 0x28, 0x28, 0);
-    func_80043B8C(sState.playback[i].iconList, 0, 0x7BDE);
+    PokeIcon_SetSlotFillColor(sState.playback[i].iconList, 0, 0x7BDE);
     if (sState.unk_3C[i] == 1) {
         *sState.playback[i].iconList |= 0x100;
     }
@@ -449,8 +449,8 @@ void func_8F400C08(s32 arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8F400C58 begin */
-extern void func_80043A0C(void* arg0, void* arg1, s32 arg2);
-extern s32 func_8004410C();
+extern void PokeIcon_SetSlotSpecies(void* arg0, void* arg1, s32 arg2);
+extern s32 PokeIcon_GetImage();
 extern s32 func_80044144();
 extern void func_80044250(s8 value);
 
@@ -473,7 +473,7 @@ void func_8F400C58(void) {
     state = *state_ptr;
     switch (state) {
     case 0:
-        func_80043A0C(*base_ptr, 0, *index_ptr);
+        PokeIcon_SetSlotSpecies(*base_ptr, 0, *index_ptr);
         if (*mode_ptr == 2) {
             func_80044250((*counter_ptr) + 1);
         }
@@ -491,7 +491,7 @@ void func_8F400C58(void) {
         break;
     case 2:
         *counter_ptr += 1;
-        func_8F400B88(((u16*)D_8F4020D4->unk_08), func_8004410C(*base_ptr, 0));
+        func_8F400B88(((u16*)D_8F4020D4->unk_08), PokeIcon_GetImage(*base_ptr, 0));
         func_8F400C08(*counter_ptr, ((u16*)D_8F4020D4->unk_08));
         if (*counter_ptr < (D_8F402104 - 1)) {
             *state_ptr = 0;

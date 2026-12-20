@@ -648,13 +648,13 @@ u8 func_843016CC(u8 *arg0) {
     return item;
 }
 
-extern s32 func_8006443C(u8, u8, u8);
-extern s32 func_80064404(u8, u8, u8);
+extern s32 Pokemon_IsMoveLegalAnyVersion(u8, u8, u8);
+extern s32 Pokemon_IsMoveLegalGoldSilver(u8, u8, u8);
 s32 func_84301838(u8 arg0, u8 arg1, u8 arg2) {
     if (D_84302C8C != 0) {
-        return func_8006443C(arg0, arg1, arg2);
+        return Pokemon_IsMoveLegalAnyVersion(arg0, arg1, arg2);
     } else {
-        return func_80064404(arg0, arg1, arg2);
+        return Pokemon_IsMoveLegalGoldSilver(arg0, arg1, arg2);
     }
 }
 
@@ -862,10 +862,10 @@ void func_84301DEC(void *arg0) {
 s32 func_843020F0(void) {
     s32 mode;
 
-    if (func_8006A388() != 0) {
+    if (BattleSetup_IsRound2() != 0) {
         return 1;
     }
-    mode = func_8006A3E0() & 0xFF00;
+    mode = BattleSetup_GetModeCode() & 0xFF00;
     if ((mode == 0x100) || (mode == 0x200)) {
         return 1;
     }

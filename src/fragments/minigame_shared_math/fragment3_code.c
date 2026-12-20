@@ -104,7 +104,7 @@ extern s32 func_8004C594(s32, s32);
 
 // Draws the fragment's message box: a filled rectangle (func_80007444) framed by func_81A005FC,
 // sized by whether field 0x8 is -1, then the strings of text group 39 centered at x = 320 (high
-// resolution) or 160 through func_80049064 mode 1. Field 0x8 = -1 draws string 9 only; 0, 2 and 3
+// resolution) or 160 through Font_DrawAlignedText mode 1. Field 0x8 = -1 draws string 9 only; 0, 2 and 3
 // draw string 9, the Text_FormatString result or string 11 on the first line, and every value other
 // than -1 and 0 adds string 12 on the second line. Field 0x14 = 0 draws nothing, and field 0x18
 // (set by func_81A005F0) hides the box while field 0x8 is -1.
@@ -178,21 +178,21 @@ void func_81A0022C(void *arg0) {
         lineY[3] = y + 26;
     }
     if (*(s32 *)((u8 *)arg0 + 8) == -1) {
-        func_80049064(textX, lineY[0], 1, lines[0]);
+        Font_DrawAlignedText(textX, lineY[0], 1, lines[0]);
     } else {
         switch (*(s32 *)((u8 *)arg0 + 8)) {
             case 0:
-                func_80049064(textX, lineY[0], 1, lines[0]);
+                Font_DrawAlignedText(textX, lineY[0], 1, lines[0]);
                 break;
             case 2:
-                func_80049064(textX, lineY[1], 1, lines[1]);
+                Font_DrawAlignedText(textX, lineY[1], 1, lines[1]);
                 break;
             case 3:
-                func_80049064(textX, lineY[2], 1, lines[2]);
+                Font_DrawAlignedText(textX, lineY[2], 1, lines[2]);
                 break;
         }
         if (*(s32 *)((u8 *)arg0 + 8) != 0) {
-            func_80049064(textX, lineY[3], 1, lines[3]);
+            Font_DrawAlignedText(textX, lineY[3], 1, lines[3]);
         }
     }
     Font_DrawQueuedItems();

@@ -179,7 +179,7 @@ void func_82D00590(u8 arg0) {
         case 1:
             i = 1;
             do {
-                sDeckMenuState[0x10 + i] = func_80063804(i);
+                sDeckMenuState[0x10 + i] = Pokemon_GetSpeciesByJohtoDexNumber(i);
                 i++;
             } while (i < 0xFC);
             break;

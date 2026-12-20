@@ -44,7 +44,7 @@ u16 func_88A00020(void *arg0, void *arg1, void *arg2, u8 arg3)
                     }
                     k = 0;
                     if (rec[0x27]) {
-                        if (i != 2 || rec[0x27] <= 0 || func_80053230(0x17) < rec[0x27] || D_88A01C40[rec[0x27] - 1] != 0) {
+                        if (i != 2 || rec[0x27] <= 0 || Save_GetRecordCapacity(0x17) < rec[0x27] || D_88A01C40[rec[0x27] - 1] != 0) {
                             rec[0x27] = 0;
                         } else {
                             D_88A01C40[rec[0x27] - 1] = 1;
@@ -92,10 +92,10 @@ void func_88A00248(void *pool, Unk88A00248Rec **arg1, Unk88A00248Slot **arg2, Un
 
     for (i = 0; i < n; i++) {
         if (i == 2) {
-            counts[i] = func_800532C4(D_88A01B70[i]);
-            caps[i] = func_80053230(D_88A01B70[i]);
+            counts[i] = Save_GetRecordListCount(D_88A01B70[i]);
+            caps[i] = Save_GetRecordCapacity(D_88A01B70[i]);
         } else {
-            counts[i] = func_8005CB38(arg5, D_88A01B70[i]);
+            counts[i] = GbSave_GetRecordListCount(arg5, D_88A01B70[i]);
             caps[i] = GbSave_GetRecordCapacity(D_88A01B70[i]);
         }
     }

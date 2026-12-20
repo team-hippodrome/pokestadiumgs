@@ -5,10 +5,10 @@ extern s32 D_826153D4, D_826153D8, D_826153DC;
 
 extern s32 D_826153C8, D_826153CC;
 extern s32 D_826155F4, D_826155F8, D_826155FC;
-extern s32 func_8006CBA0(s32, s32);
-extern void func_80043A30(void *, void *, s32);
-extern s32 func_8004418C(void *, s32, s32, s32);
-extern s32 func_80043BD4(void *, s32, s32);
+extern s32 BattleSetup_IsLastBattle(s32, s32);
+extern void PokeIcon_SetSlotPokemon(void *, void *, s32);
+extern s32 PokeIcon_SetSlotPose(void *, s32, s32, s32);
+extern s32 PokeIcon_SetSlotBackdropCallback(void *, s32, s32);
 
 extern u32 osSetIntMask(u32 arg0);
 
@@ -2430,7 +2430,7 @@ void func_82609938(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
 }
 
-extern s32 func_8004410C();
+extern s32 PokeIcon_GetImage();
 
 void func_82609A88(void *arg0, s32 arg1)
 {
@@ -2511,14 +2511,14 @@ void func_82609A88(void *arg0, s32 arg1)
         {
             idx = D_8261A4C8[(*((s16 *) (base + 8))) + index];
             ybase = coordinates[1] + spacing;
-            ret = func_8004410C(entries, idx);
+            ret = PokeIcon_GetImage(entries, idx);
             func_82609938((coordinates[0] + ptr[*((s16 *) (self + 2))]) + (width * s1), ybase + ((height * s2) & 0xFFFFFFFF), ret, offset_x, offset_y, selected_row);
         }
     }
 }
 
 /* mkdraft:func_82609D84 begin */
-extern s32 func_8004410C();
+extern s32 PokeIcon_GetImage();
 
 void func_82609D84(void *arg0, s32 arg1) {
     static s16 D_826156D0[] = { 151, 16 };
@@ -2561,12 +2561,12 @@ void func_82609D84(void *arg0, s32 arg1) {
             if (*(s16 *)(base + 4) != 0) {
                 func_82609938(tbl[*(s16 *)((u8 *)arg0 + 2)] + offset_x + tilew * (index % cols),
                               offset_y + mode + rowoff * (index / rows),
-                              func_8004410C(image, ((s16 *)((u8 *)&D_8261A490 + 0x38))[*(s16 *)(base + 8) + index]),
+                              PokeIcon_GetImage(image, ((s16 *)((u8 *)&D_8261A490 + 0x38))[*(s16 *)(base + 8) + index]),
                               0x76, 0x4E, 0x10);
             } else {
                 func_82609938(tbl[*(s16 *)((u8 *)arg0 + 2)] + offset_x + tilew * (index % cols),
                               offset_y + mode + rowoff * (index / rows),
-                              func_8004410C(image, ((s16 *)((u8 *)&D_8261A490 + 0x38))[*(s16 *)(base + 8) + index]),
+                              PokeIcon_GetImage(image, ((s16 *)((u8 *)&D_8261A490 + 0x38))[*(s16 *)(base + 8) + index]),
                               0x76, 0x90, 0x10);
             }
         }
@@ -2950,7 +2950,7 @@ void func_8260BE24(u8 *arg0, s32 arg1) {
 }
 
 /* mkdraft:func_8260BEF4 begin */
-s32 func_80064590(s32, s32);                        /* extern */
+s32 HpBar_GetColorClass(s32, s32);                        /* extern */
 
 // Draws a type 6 panel's HP bars.
 void func_8260BEF4(u8 *arg0, s32 arg1) {
@@ -3009,7 +3009,7 @@ void func_8260BEF4(u8 *arg0, s32 arg1) {
                 if ((*(s16 *)(var_s1 + 0x244) == *(s16 *)(var_s1 + 0x250)) || (*(s16 *)(var_s1 + 0x244) == *(s16 *)(var_s1 + 0x238))) {
                     var_s2 = (var_s2 / 4) * 4;
                 }
-                temp_v0_3 = func_80064590(*(s16 *)(var_s1 + 0x244) & 0xFFFF, *(s16 *)(var_s1 + 0x250) & 0xFFFF) & 0xFFFFFFFF;
+                temp_v0_3 = HpBar_GetColorClass(*(s16 *)(var_s1 + 0x244) & 0xFFFF, *(s16 *)(var_s1 + 0x250) & 0xFFFF) & 0xFFFFFFFF;
                 switch (temp_v0_3) {                /* irregular */
                 case 0:
                     var_s0 = &D_826156F0;
@@ -4148,7 +4148,7 @@ s32 func_8260F49C(s32 arg0, s32 arg1) {
     return result;
 }
 
-// Icon-slot callback (func_80043BD4): draws the backdrop texture over the slot's image.
+// Icon-slot callback (PokeIcon_SetSlotBackdropCallback): draws the backdrop texture over the slot's image.
 void func_8260F4E4(void *arg0) {
     s32 width;
     s32 height;
@@ -4324,9 +4324,9 @@ s32 func_8260F7FC(s32 arg0) {
             if (v != -1) {
                 sState8261A490.unk_38[i] = v;
             } else {
-                func_80043A30(*(void **)(D_8261A5A0 + 4), (void *)i, (s32)p);
-                func_8004418C(*(void **)(D_8261A5A0 + 4), i, *(s32 *)((u8 *)arg0 + 8), *p);
-                func_80043BD4(*(void **)(D_8261A5A0 + 4), i, (s32)func_8260F4E4);
+                PokeIcon_SetSlotPokemon(*(void **)(D_8261A5A0 + 4), (void *)i, (s32)p);
+                PokeIcon_SetSlotPose(*(void **)(D_8261A5A0 + 4), i, *(s32 *)((u8 *)arg0 + 8), *p);
+                PokeIcon_SetSlotBackdropCallback(*(void **)(D_8261A5A0 + 4), i, (s32)func_8260F4E4);
             }
         }
     }
@@ -4590,9 +4590,9 @@ s32 func_826101B4(s32 arg0) {
             if (v != -1) {
                 sState8261A490.unk_38[i] = v;
             } else {
-                func_80043A30(*(void **)(D_8261A5A0 + 4), (void *)i, (s32)p);
-                func_8004418C(*(void **)(D_8261A5A0 + 4), i, *(s32 *)(arg0 + 8), *p);
-                func_80043BD4(*(void **)(D_8261A5A0 + 4), i, cb);
+                PokeIcon_SetSlotPokemon(*(void **)(D_8261A5A0 + 4), (void *)i, (s32)p);
+                PokeIcon_SetSlotPose(*(void **)(D_8261A5A0 + 4), i, *(s32 *)(arg0 + 8), *p);
+                PokeIcon_SetSlotBackdropCallback(*(void **)(D_8261A5A0 + 4), i, cb);
             }
         }
     }
@@ -4615,7 +4615,7 @@ s32 func_826101B4(s32 arg0) {
             *fp &= 0xFFDF;
             *fp |= 0x40;
             *fp &= ~0x100;
-            if (func_826058CC(B[7]) == 0 && func_8006CBA0(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
+            if (func_826058CC(B[7]) == 0 && BattleSetup_IsLastBattle(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
                 *fp &= 0xFFEF;
             } else {
                 *fp |= 0x10;
@@ -4648,7 +4648,7 @@ s32 func_826101B4(s32 arg0) {
             *fp |= 0x40;
             if (func_826058CC(B[7]) == 0) {
                 *fp |= 0x100;
-                if (func_8006CBA0(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
+                if (BattleSetup_IsLastBattle(*(s16 *)(B + 0x88), *(s16 *)(B + 0x8A)) != 0) {
                     *fp |= 0x200;
                 }
             }

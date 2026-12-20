@@ -48,7 +48,7 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
         return;
     }
     port = 0;
-    if (func_8005CB38(arg1, 0x21) >= 0) {
+    if (GbSave_GetRecordListCount(arg1, 0x21) >= 0) {
         do {
             deck = (port == 0) ? 0x20 : 0x21;
             slot = (port > 0) ? port - 1 : 0;
@@ -66,7 +66,7 @@ void func_81601B00(s32 arg0, s32 arg1, s32 arg2) {
                 }
             }
             port++;
-        } while (func_8005CB38(arg1, 0x21) >= port);
+        } while (GbSave_GetRecordListCount(arg1, 0x21) >= port);
     }
     if (arg1 >= 0 && arg1 < 4) {
         handle2 = Deck_Open(0x23, arg1, 0, 0);

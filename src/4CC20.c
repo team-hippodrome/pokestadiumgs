@@ -117,7 +117,7 @@ extern s32 D_80097120; void func_8004C398(void) { D_80097120 = 0; }
 // the pool function of a cached file: forgets it in the file table when the pool frees it
 void func_8004C3A4(s32 unused, u8 *arg1) { *(s32 *)arg1 = 0; }
 
-s32 func_8004C3B0(s32 arg0, s32 arg1) {
+s32 BinArchive_GetLoadedFile(s32 arg0, s32 arg1) {
     s32 result;
     unk_func_8004C3B0_entry *entry;
     result = 0;
@@ -132,7 +132,7 @@ s32 func_8004C3B0(s32 arg0, s32 arg1) {
 
 s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
     s32 result;
-    result = func_8004C3B0(arg0, arg1);
+    result = BinArchive_GetLoadedFile(arg0, arg1);
     if (result == 0 || arg2 == 0) {
         result = (s32)BinArchive_GetFile(arg0, arg1);
         if (result != 0) {
@@ -142,12 +142,12 @@ s32 func_8004C3EC(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-extern s32 func_8004C3B0(s32, s32);
+extern s32 BinArchive_GetLoadedFile(s32, s32);
 s32 func_8004C468(s32 arg0, s32 arg1) {
     s32 result;
     s32 value;
     result = 0;
-    value = func_8004C3B0(arg0, arg1);
+    value = BinArchive_GetLoadedFile(arg0, arg1);
     if (value != 0) {
         main_pool_try_free(value);
         result = 1;
@@ -236,7 +236,7 @@ void* func_8004C7A0(void* destination, s32 capacity, s32 archiveId, s32 entryId)
             break;
         default:
             if (D_80097120 != 0) {
-                table = (unk_func_8004C7A0*)func_8004C3B0(((unk_D_80097120 *)D_80097120)->unk_08, archiveId);
+                table = (unk_func_8004C7A0*)BinArchive_GetLoadedFile(((unk_D_80097120 *)D_80097120)->unk_08, archiveId);
             }
             break;
         }
@@ -311,14 +311,14 @@ s32 func_8004C948(s32 arg0) {
     return var_v1;
 }
 
-extern s32 func_8004C3B0(s32, s32);
+extern s32 BinArchive_GetLoadedFile(s32, s32);
 // Texture arg1 of texture file arg0: the entry offsets count from 8 bytes before their own word
 s32 ResourceManager_GetTexture(s32 arg0, s32 arg1) {
     s32 var_v1;
     unk_func_8004C7A0 *temp_v0;
     var_v1 = 0;
     if (D_80097120 != 0) {
-        temp_v0 = (unk_func_8004C7A0 *)func_8004C3B0(((unk_D_80097120 *)D_80097120)->unk_04, arg0);
+        temp_v0 = (unk_func_8004C7A0 *)BinArchive_GetLoadedFile(((unk_D_80097120 *)D_80097120)->unk_04, arg0);
         if (temp_v0 != NULL && arg1 >= 0 && (u32)arg1 < temp_v0->unk_00) {
             var_v1 = (s32)temp_v0->unk_04[arg1] + (s32)temp_v0 - 8;
         }
@@ -341,7 +341,7 @@ s32 Texture_GetSize(u8 *arg0) { s32 value = -1; if (arg0 != NULL) { value = arg0
 /* Returns the texel data after a texture's 8-byte TextureRenderHeader, or NULL. */
 u8 *Texture_GetData(u8 *arg0) { u8 *value = NULL; if (arg0 != NULL) { value = arg0 + 8; } return value; }
 
-s32 func_8004CA74(u8 *arg0) {
+s32 Texture_GetPixelDataSize(u8 *arg0) {
     s32 result = 0;
     if (arg0 != NULL) {
         switch (((TextureRenderHeader *)arg0)->size) {
@@ -355,15 +355,15 @@ s32 func_8004CA74(u8 *arg0) {
     return result;
   }
 
-extern s32 func_8004CA74(u8 *);
-u8 *func_8004CB28(u8 *arg0) {
+extern s32 Texture_GetPixelDataSize(u8 *);
+u8 *Texture_GetPalette(u8 *arg0) {
     u8 *result;
     u8 *base;
     s32 offset;
     result = NULL;
     if (arg0 != NULL && arg0[4] == 2) {
         base = Texture_GetData(arg0);
-        offset = func_8004CA74(arg0);
+        offset = Texture_GetPixelDataSize(arg0);
         result = base + offset + 8;
     }
     return result;
@@ -398,7 +398,7 @@ s32 Texture_DrawChunked(s32 arg0, s32 arg1, s32 arg2, s32 arg3, TextureRenderHea
     result = 0;
     if (arg4 != NULL) {
         data = Texture_GetData((u8 *)arg4);
-        palette = func_8004CB28((u8 *)arg4);
+        palette = Texture_GetPalette((u8 *)arg4);
         s_start = 0;
         dsdx = dtdy = 1024;
         remaining_width = arg4->width - arg2;
@@ -722,13 +722,13 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
                 work.variant = func_8003F954(((unk_func_8004D878 *)mon)->unk_16);
             }
             if (Pokemon_IsShinyDvs(((unk_func_8004D878 *)mon)->unk_16) != 0) {
-                work.mode = func_8004B98C(id);
+                work.mode = SpeciesTable_GetShinyModelVariant(id);
                 switch (work.mode) {
                 case 1:
                     work.color.tint.raw = 0;
                     break;
                 case 2:
-                    work.color.result = func_8004B9E0(id);
+                    work.color.result = SpeciesTable_GetShinyHueShift(id);
                     break;
                 }
             }
@@ -910,7 +910,7 @@ s32 func_8004DD64(s32 arg0) {
     return var_v1;
 }
 
-s32 func_8004C3B0(s32, s32);
+s32 BinArchive_GetLoadedFile(s32, s32);
 
 s32 func_8004DDAC(s32 arg0) {
     s32 temp_a0;
@@ -920,7 +920,7 @@ s32 func_8004DDAC(s32 arg0) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_20;
         if (temp_a0 != 0) {
-            var_v1 = func_8004C3B0(temp_a0, arg0);
+            var_v1 = BinArchive_GetLoadedFile(temp_a0, arg0);
         }
     }
     return var_v1;
@@ -956,7 +956,7 @@ s32 func_8004DE3C(s32 arg0, s32 arg1) {
     return var_v1;
 }
 
-extern s32 func_8004C3B0(s32, s32);
+extern s32 BinArchive_GetLoadedFile(s32, s32);
 typedef struct HandlerResult_DE84D { u8 pad[8]; s32 *table; } HandlerResult_DE84D;
 s32 func_8004DE84(s32 arg0, s32 arg1) {
     s32 var_v1;
@@ -966,7 +966,7 @@ s32 func_8004DE84(s32 arg0, s32 arg1) {
     if (D_80097120 != 0) {
         temp_a0 = ((unk_D_80097120 *)D_80097120)->unk_24;
         if (temp_a0 != 0) {
-            temp_v0 = func_8004C3B0(temp_a0, arg0);
+            temp_v0 = BinArchive_GetLoadedFile(temp_a0, arg0);
             if (temp_v0 != 0) {
                 var_v1 = ((HandlerResult_DE84D *(*)(s32, s32))(u32)temp_v0)(0, 0)->table[arg1];
             }
@@ -998,7 +998,7 @@ u8* ModelLibrary_BuildModel(s32 pool, s32 id, s32 index) {
         archive = ((unk_D_80097120 *)D_80097120)->unk_24;
         result = process_geo_layout(pool, (void*)(u32)entry);
         if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
+            callback = BinArchive_GetLoadedFile(archive, id);
             descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
             ((unk_func_8004DF38 *)result)->unk_2C = callback;
             if (index < ((u8*)descriptor)[3]) {
@@ -1029,7 +1029,7 @@ void* ModelLibrary_BuildTintedModel(s32 pool, s32 id, s32 index, Func8004DFECArg
         archive = ((unk_D_80097120 *)D_80097120)->unk_24;
         result = process_geo_layout(pool, (void*)(u32)entry);
         if (result != NULL) {
-            callback = func_8004C3B0(archive, id);
+            callback = BinArchive_GetLoadedFile(archive, id);
             descriptor = ((HandlerResult_DE84D* (*)(s32,s32))(u32)callback)(0, 0);
             ((unk_func_8004DF38 *)result)->unk_2C = callback;
             if (tint.raw != 0) {

@@ -183,7 +183,7 @@ void func_881033FC(void) {
     Font_ResetDrawState();
     Font_SetActive(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
-        func_80049064(0x13F, 0xCB, 1, (s32)Text_GetString(0x1E, 0x1B));
+        Font_DrawAlignedText(0x13F, 0xCB, 1, (s32)Text_GetString(0x1E, 0x1B));
         Font_DrawQueuedItems();
         return;
     }
@@ -192,7 +192,7 @@ void func_881033FC(void) {
         Font_SetLineHeight(0x1A);
         func_8004C54C(0x2A, (s32)Item_GetName(D_88104E90->unk_C7));
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[D_88104E90->unk_2C]);
-        func_80049064(0x13F, 0xD5 - (sp34 >> 1), 1,
+        Font_DrawAlignedText(0x13F, 0xD5 - (sp34 >> 1), 1,
                        (s32)Text_FormatString(sp38.data, 0x100, 0x1E, 0x14));
         Font_DrawQueuedItems();
         return;

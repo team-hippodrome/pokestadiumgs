@@ -199,7 +199,7 @@ void func_88A00D0C(s32 arg0) {
     u8 *temp_v0_4;
 
     temp_s1 = GbSave_GetRecordCapacity(0x22) & 0xFFFF;
-    sp3C[0] = func_80053230(0x12);
+    sp3C[0] = Save_GetRecordCapacity(0x12);
     D_88A01C60 = mem_pool_alloc(arg0, 0xB0);
     D_88A01C64 = mem_pool_alloc(arg0, 0x114);
     *(u8 **)((u8 *)D_88A01C60 + 0x9C) = mem_pool_alloc(arg0, (sp38_arr[1] = temp_s1) * 2);
@@ -332,14 +332,14 @@ s32 func_88A01074(u8 arg0, u8 arg1, s32 arg2) {
             }
             break;
         case 2:
-            limit = func_80053230(0x12) & 0xFFFF;
+            limit = Save_GetRecordCapacity(0x12) & 0xFFFF;
             if (D_88A01C64[0xF4] >= limit) {
                 remaining = 0;
                 table = *(u8 **)(D_88A01C64 + 0xF8);
             }
             break;
         case 3:
-            limit = func_80053230(0x12) & 0xFFFF;
+            limit = Save_GetRecordCapacity(0x12) & 0xFFFF;
             if (D_88A01C64[0xFC] >= limit) {
                 remaining = 0;
                 table = *(u8 **)(D_88A01C64 + 0x100);

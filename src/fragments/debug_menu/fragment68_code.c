@@ -65,7 +65,7 @@ void func_8F000098(void) {
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        func_80049064(((index / 10) * 320) + 160, ((index % 10) * 26) + 70, 1, text);
+        Font_DrawAlignedText(((index / 10) * 320) + 160, ((index % 10) * 26) + 70, 1, text);
     }
     Font_DrawQueuedItems();
 }

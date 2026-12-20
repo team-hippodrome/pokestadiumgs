@@ -14,8 +14,8 @@ s32 func_8AF1E2F0(u8 arg0, u8 arg1) {
 }
 
 extern s32 func_80064474(u8, u16);
-// Writes to arg0, terminated by -1, each species from func_80063804(1) through
-// func_80063804(251) whose nibble-packed group byte (func_8AF01654) has arg1
+// Writes to arg0, terminated by -1, each species from Pokemon_GetSpeciesByJohtoDexNumber(1) through
+// Pokemon_GetSpeciesByJohtoDexNumber(251) whose nibble-packed group byte (func_8AF01654) has arg1
 // in either nibble (func_8AF1E2F0). Other than for groups 13 and 15, the
 // species must also pass func_80064474(species, 128), which returns 0 only for
 // genderless species. Group 16, also used when arg1 is 0, selects species whose
@@ -31,7 +31,7 @@ void func_8AF1E32C(s16 *arg0, u8 arg1) {
         arg1 = 16;
     }
     for (i = 0; i < 251; i++) {
-        species = func_80063804(i + 1);
+        species = Pokemon_GetSpeciesByJohtoDexNumber(i + 1);
         groups = func_8AF01654(species);
         switch (arg1) {
             case 13:

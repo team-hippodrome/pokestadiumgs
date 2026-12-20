@@ -341,7 +341,7 @@ void Display_EnableBlackout(void) {
     D_800871D0 = 1;
 }
 
-void func_80002084(void) {
+void Display_DisableBlackout(void) {
     D_800871D0 = 0;
 }
 

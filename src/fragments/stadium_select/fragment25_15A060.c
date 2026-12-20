@@ -117,7 +117,7 @@ s32 func_82100514(s32 arg0, s16 *arg1, u8 *arg2) {
 
 extern void Save_GetOptions(void *);
 extern void Save_GetRoundProgress(void *, s32);
-extern void func_80054210(void *);
+extern void Save_GetGbTowerSettings(void *);
 // Loads the options from the save data.
 void func_82100658(void *arg0) {
     s32 flag;
@@ -125,7 +125,7 @@ void func_82100658(void *arg0) {
     if ((*(u16 *)((u8 *)arg0 + 0x22) & 1) != 0) flag = 1;
     else flag = 0;
     Save_GetRoundProgress((u8 *)arg0 + 8, flag);
-    func_80054210(arg0);
+    Save_GetGbTowerSettings(arg0);
 }
 
 extern void *UiTree_FindNode(void *, s32);
@@ -184,13 +184,13 @@ s32 func_821008BC(unk_func_821008BC *state) {
     if ((s32)((state->unk_92 & 1) != 0) != 0) state->unk_28 = 1;
     else state->unk_28 = 0;
     state->unk_2C = state->unk_83 != 0;
-    if (!state->unk_2C && func_800560F0(state->unk_28)) {
+    if (!state->unk_2C && Save_IsRivalUnlocked(state->unk_28)) {
         state->unk_38 = 1;
         state->unk_83 = 1;
     }
     state->unk_30 = state->unk_82 != 0;
     state->unk_34 = state->unk_28 || (state->unk_2C && !state->unk_30) || state->unk_38;
-    value = func_800561E4();
+    value = Save_GetClearMarkLevel();
     first = value >= 3 ? 2 : value;
     second = value < 3 ? 0 : value - 2;
     if (state->unk_70 < first) {
@@ -217,7 +217,7 @@ void func_82100A40(void *arg0) {
         s32 flag = ((State *)arg0)->unk_28 ? 1 : 0;
 
         Save_SetRoundProgress((u8 *)arg0 + 0x78, flag);
-        func_80054248((u8 *)arg0 + 0x70);
+        Save_SetGbTowerSettings((u8 *)arg0 + 0x70);
         Save_CommitTypedRecord(20, 0);
         Save_FlushDirtyBanks();
         *(Block30 *)((u8 *)arg0 + 0x40) = *(Block30 *)((u8 *)arg0 + 0x70);

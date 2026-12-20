@@ -174,7 +174,7 @@ extern s32 func_886000F0(s32);
 void Font_ResetDrawState(void);
 void Font_DrawQueuedItems(void);
 void Font_SetActive(s32, s32);
-void func_80049064(s32, s32, s32, const char *);
+void Font_DrawAlignedText(s32, s32, s32, const char *);
 void func_88600170(s32, s32, s8);
 void func_88400610(void) {
     s16 x;
@@ -242,7 +242,7 @@ void func_88400610(void) {
     Font_SetActive(1, 0);
     species = D_884017E0->species;
     if (species >= 254) name_id = 201; else name_id = species;
-    func_80049064(65, 29, 1, SpeciesModel_GetName(name_id));
+    Font_DrawAlignedText(65, 29, 1, SpeciesModel_GetName(name_id));
     Font_DrawString(D_8800687C, D_884017E0->unk_3C, 201, D_884017E0->unk_38, 1);
     Font_DrawQueuedItems();
     gDPPipeSync(D_800D0510++);

@@ -36,7 +36,7 @@ void func_88308080(void) {
         D_88601890[628 + i] = GbSave_GetSpeciesProgressLevel(D_88006868, i + 1);
     }
     for (i = 1; i < 252; i++) {
-        if (func_886000F0(func_80063804(i)) != 0) {
+        if (func_886000F0(Pokemon_GetSpeciesByJohtoDexNumber(i)) != 0) {
             D_88601890[905] = i;
         }
         if (func_886000F0(i) != 0) {
@@ -67,7 +67,7 @@ void func_88308080(void) {
         pool = (void *)mem_pool_try_init(0x8000, 0);
         first_capacity = GbSave_GetRecordCapacity(32);
         box_capacity = GbSave_GetRecordCapacity(33);
-        boxes = func_8005CB38(D_88006868, 33);
+        boxes = GbSave_GetRecordListCount(D_88006868, 33);
         total = 0;
         records = mem_pool_alloc(pool, (boxes * box_capacity + first_capacity) * 88);
         for (i = 0, record = records; i < boxes + 1; i++) {

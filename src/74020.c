@@ -9,10 +9,10 @@ extern void _bzero(void *dst, s32 size);
 // 250 ids that no code reads. Each language's build has its own tables.
 
 // The species at name rank arg0
-u8 func_80073420(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
+u8 Species_GetByNameRank(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
 
 // The name rank of species arg0
-u8 func_80073450(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
+u8 Species_GetNameRank(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
 
 // The species at name rank arg0 in the order without the Egg (the rules panel's and rule editor's species grids);
 // 0x32 is the Egg's rank in the US tables.
@@ -39,17 +39,17 @@ u8 func_800734CC(u8 arg0) {
     return result;
 }
 
-u8 func_80073510(u8 arg0) { extern u8 D_8009FA7F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FA7F[arg0]; return 0; }
+u8 Move_GetByNameRank(u8 arg0) { extern u8 D_8009FA7F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FA7F[arg0]; return 0; }
 
-u8 func_80073540(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FB7B[arg0]; return 0; }
+u8 Move_GetNameRank(u8 arg0) { extern u8 D_8009FB7B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009FB7B[arg0]; return 0; }
 
-u8 func_80073570(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
+u8 Item_GetByNameRank(u8 arg0) { extern u8 D_8009FC77[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FC77[arg0]; return 0; }
 
-u8 func_800735A0(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
+u8 Item_GetNameRank(u8 arg0) { extern u8 D_8009FD73[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FD73[arg0]; return 0; }
 
-u8 func_800735D0(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FE6F[arg0]; return 0; }
+u8 Item_GetByAlternateRank(u8 arg0) { extern u8 D_8009FE6F[]; if (arg0 > 0 && arg0 < 0xFB) return D_8009FE6F[arg0]; return 0; }
 
-u8 func_80073600(u8 arg0) {
+u8 Item_GetAlternateRank(u8 arg0) {
     if (arg0 > 0 && arg0 < 0xFB) return D_8009FF6B[arg0];
     return 0;
 }
@@ -140,7 +140,7 @@ s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2)
 
 s32 func_80073638(u8 *arg0, SortKeyChar *arg1, s32 arg2);
 
-s32 func_80073828(s8 *str1, s8 *str2) {
+s32 Text_CompareNamesForSort(s8 *str1, s8 *str2) {
     s32 i;
     SortKeyChar buf1[0x80];
     SortKeyChar buf2[0x80];

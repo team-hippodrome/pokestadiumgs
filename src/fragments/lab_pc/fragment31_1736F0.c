@@ -318,7 +318,7 @@ s32 func_882009D4(void) {
 }
 
 extern s8 D_88006868;
-extern void *func_8005EE88(s32 arg0, s32 arg1, void *arg2);
+extern void *GbSave_GetBoxName(s32 arg0, s32 arg1, void *arg2);
 
 
 s32 func_88200BC4(void) {
@@ -335,7 +335,7 @@ s32 func_88200BC4(void) {
         items = *(u8 ***)((u8 *)D_88A01C30 + group * 0x14 + 0x20);
         for (i = 0; i != count; i++, items++) {
             if (group == 0) {
-                func_8005EE88(D_88006868, i, buffer);
+                GbSave_GetBoxName(D_88006868, i, buffer);
             } else if (group == 1) {
                 Save_GetBoxName(i, (u8 *)buffer);
             }
@@ -430,7 +430,7 @@ extern s32 GbSave_WriteGen2BoxName(s32 port, s32 box, void *text);
 // Copies the name tables that func_88204080 filled in D_88234670 back into the Game
 // Boy save. Pass 0, gated by bit 0x40 of D_882345E0, writes Gen 2 box names through
 // GbSave_WriteGen2BoxName on port D_88006868; pass 1, gated by bit 0x80, calls
-// func_80053584, which stores the 18-byte names of D_88234670[1]. Both passes read the
+// Save_SetBoxName, which stores the 18-byte names of D_88234670[1]. Both passes read the
 // same list: the entry pointers sit at D_88A01C30 + i * 20 + 0x20 and the entry count
 // in the byte at +0x25, for i = 0 and i = 1. An entry's unk_00[8] byte selects one of
 // the two D_88234670 tables (one-based) and its unk_04 byte selects the name in it.
@@ -456,7 +456,7 @@ void func_88200EDC(void) {
             if (i == 0) {
                 GbSave_WriteGen2BoxName(D_88006868, j, ((u8 **)D_88234670[(*entries)->unk_00[8] - 1])[(*entries)->unk_04]);
             } else if (i == 1) {
-                func_80053584(j, ((u8 **)D_88234670[(*entries)->unk_00[8] - 1])[(*entries)->unk_04]);
+                Save_SetBoxName(j, ((u8 **)D_88234670[(*entries)->unk_00[8] - 1])[(*entries)->unk_04]);
             }
             entries++;
         }

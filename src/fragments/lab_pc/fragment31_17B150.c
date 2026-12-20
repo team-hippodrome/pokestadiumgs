@@ -395,7 +395,7 @@ void func_88209278(void) {
                     switch (cur.a) {
                         case 0:
                             cur.a = 2;
-                            cur.b = func_800532C4(0x11) - 1;
+                            cur.b = Save_GetRecordListCount(0x11) - 1;
                             break;
                         case 1:
                             if (cur.b == 0) {
@@ -407,7 +407,7 @@ void func_88209278(void) {
                         case 2:
                             if (cur.b == 0) {
                                 cur.a = 1;
-                                cur.b = func_8005CB38(D_88006868, 0x21) - 1;
+                                cur.b = GbSave_GetRecordListCount(D_88006868, 0x21) - 1;
                             } else {
                                 cur.b--;
                             }
@@ -420,7 +420,7 @@ void func_88209278(void) {
                             cur.b = 0;
                             break;
                         case 1:
-                            if (func_8005CB38(D_88006868, 0x21) == cur.b + 1) {
+                            if (GbSave_GetRecordListCount(D_88006868, 0x21) == cur.b + 1) {
                                 cur.a = 2;
                                 cur.b = 0;
                             } else {
@@ -428,7 +428,7 @@ void func_88209278(void) {
                             }
                             break;
                         case 2:
-                            if (func_800532C4(0x11) == cur.b + 1) {
+                            if (Save_GetRecordListCount(0x11) == cur.b + 1) {
                                 cur.b = 0;
                                 cur.a = 0;
                             } else {
@@ -860,7 +860,7 @@ void func_8820AAD0(s16 arg0, s16 arg1, u8 *arg2) {
     Font_SetActive(4, 1);
 
     if (arg2[0] == 0xFC) {
-        func_80049064(arg0 + 0xB9, arg1 + 4, 2, Text_GetString(0x20, 0x19));
+        Font_DrawAlignedText(arg0 + 0xB9, arg1 + 4, 2, Text_GetString(0x20, 0x19));
     } else {
         s32 x;
         s32 y;
@@ -964,9 +964,9 @@ s32 Text_GetString(s32, s32);
 
 void func_8820B020(void) {
     Font_SetActive(4, 2);
-    func_80049064(0x140, 0x198, 1, Text_GetString(0x20, 7));
+    Font_DrawAlignedText(0x140, 0x198, 1, Text_GetString(0x20, 7));
     Font_SetActive(0x10, 2);
-    func_80049064(0x140, 0x15F, 1, Text_GetString(0x20, (*(s16 *)((u8 *)(D_88234700) + (8))) + 1));
+    Font_DrawAlignedText(0x140, 0x15F, 1, Text_GetString(0x20, (*(s16 *)((u8 *)(D_88234700) + (8))) + 1));
 }
 
 extern u8 *func_88201ED0(u8, u8);
@@ -1014,7 +1014,7 @@ void func_8820B124(void) {
     } else {
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
     }
-    func_80049064(0x6E, 0x14F, 1, (s32)(record + 0x34));
+    Font_DrawAlignedText(0x6E, 0x14F, 1, (s32)(record + 0x34));
     i = 0;
     y = 0x14F;
     if (!(record[0x1E] & 1)) {
@@ -1036,7 +1036,7 @@ void func_8820B124(void) {
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
         func_880006E0(&D_88005FA0);
         if (record[0] == 0xFC) {
-            func_80049064(0xE6, 0x14F, 2, Text_GetString(0x20, 0x18));
+            Font_DrawAlignedText(0xE6, 0x14F, 2, Text_GetString(0x20, 0x18));
         } else {
             Font_PrintfAligned(0xE6, 0x14F, 2, "%d", *(u16 *)(record + 0x28));
         }
@@ -1101,7 +1101,7 @@ void func_8820B124(void) {
             }
             Font_DrawString((u8 *)D_8800687C, 0x1CE, y, (const char *)tmp, 1);
             if (record[0] == 0xFC) {
-                func_80049064(0x241, y, 2, Text_GetString(0x20, 0x18));
+                Font_DrawAlignedText(0x241, y, 2, Text_GetString(0x20, 0x18));
             } else {
                 func_88000EC0(digits, value, 0);
                 for (j = 2; j >= 0; j--) {
@@ -1191,10 +1191,10 @@ void func_8820B6C8(void) {
             for(x=174,i=0;i!=4;i+=2,x+=290) {
                 switch(((u8 *)D_88234700 + i)[10]) {
                 case 0:label=Text_GetString(32,0);break;
-                case 1:func_8005EE88(D_88006868,((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
+                case 1:GbSave_GetBoxName(D_88006868,((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
                 case 2:Save_GetBoxName(((u8 *)D_88234700 + i)[11],text);label=(s32)text;break;
                 }
-                func_80049064(x,83,1,label);
+                Font_DrawAlignedText(x,83,1,label);
             }
             func_80006F70(&D_800D0510,71,125,197,161);
             func_8820ACD0(0,(u8)modes[0]);

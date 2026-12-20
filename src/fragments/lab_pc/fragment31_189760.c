@@ -836,13 +836,13 @@ void func_8821811C(void) {
         func_880006BC(&D_88005FA0);
         if (D_8823474C != 0) {
             Font_SetActive(8, 1);
-            Font_DrawString(D_8800687C, 0x66, 0x51, Text_GetString(0x25, 1), 1); func_80049064(0x176, 0x51, 1, Text_GetString(0x25, 2));
+            Font_DrawString(D_8800687C, 0x66, 0x51, Text_GetString(0x25, 1), 1); Font_DrawAlignedText(0x176, 0x51, 1, Text_GetString(0x25, 2));
         }
         Font_SetActive(4, 1); if (D_889041B4 != 4) {
-            func_80049064(0x7A, 0x7F, 1, Text_GetString(0x25, 3));
+            Font_DrawAlignedText(0x7A, 0x7F, 1, Text_GetString(0x25, 3));
             s3 = 0xA8; if (D_889041B4 == 3) { func_80006F70(&D_800D0510, 0x30, 0x7D, 0xCD, 0x12E);
             } s4 = SB->widths[D_88234746];
-            for (s2 = 0; s2 < D_882338A0[D_88234746]; s2++, s4++) { func_80049064((*s4 >> 1) + s3, 0x7F, 1, SB->vals[D_88234746][s2]);
+            for (s2 = 0; s2 < D_882338A0[D_88234746]; s2++, s4++) { Font_DrawAlignedText((*s4 >> 1) + s3, 0x7F, 1, SB->vals[D_88234746][s2]);
                 s3 += *s4;
             }
         }
@@ -891,7 +891,7 @@ void func_8821811C(void) {
                         break; case 1: if (!(q[0x1E] & 1) && q[0] != 0xFC) {
                             s1 = func_80064474(q[0], *(u16 *)(q + 0x16));
                             if (s1 != 0) {
-                                func_80049064((*s4 >> 1) + s3, s6, 1, Text_GetString(0xD, s1 + 0x1C));
+                                Font_DrawAlignedText((*s4 >> 1) + s3, s6, 1, Text_GetString(0xD, s1 + 0x1C));
                             }
                         } break;
                     case 2: { stE4.x = s3; stE4.y = y;

@@ -678,7 +678,7 @@ void func_8AF0D398(s16 arg0) {
                 D_8AF2E8A0++;
             }
         }
-        if (func_80063BF4(id, i) != 0) {
+        if (Pokemon_CanLearnGen2Machine(id, i) != 0) {
             move = func_80062F68(i);
             type = Move_GetType(move);
             learnset = func_8AF0D29C(move);

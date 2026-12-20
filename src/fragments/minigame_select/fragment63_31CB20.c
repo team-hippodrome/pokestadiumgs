@@ -62,7 +62,7 @@ void func_87E1921C(F87E1921C_State *state) {
                     break;
             }
             if (func_8005DED8(i) && state->players[i].active) {
-                Font_Printf(60 + i * 50, 20, D_87E1B9A4, func_80060368(i));
+                Font_Printf(60 + i * 50, 20, D_87E1B9A4, GbSave_GetCoins(i));
             } else {
                 Font_Printf(60 + i * 50, 20, D_87E1B9AC);
             }

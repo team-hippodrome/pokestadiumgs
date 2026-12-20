@@ -398,7 +398,7 @@ s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     case 7:
         *(u16 *)(arg0 + 0xC) = 10;
         *(u16 *)(arg0 + 0xE) = 0xFD;
-        *(s16 *)(arg0 + 8) = func_80073450(**(u8 **)(arg1 + 0x48));
+        *(s16 *)(arg0 + 8) = Species_GetNameRank(**(u8 **)(arg1 + 0x48));
         *(s16 *)(arg0 + 0xA) = *(s16 *)(arg0 + 8) - *(u16 *)(arg0 + 0xC) / 2;
         if (*(s16 *)(arg0 + 0xA) < 0) {
             *(s16 *)(arg0 + 0xA) = 0;
@@ -410,7 +410,7 @@ s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     case 8:
         *(u16 *)(arg0 + 0xC) = 10;
         *(u16 *)(arg0 + 0xE) = 0xFF;
-        *(s16 *)(arg0 + 8) = func_800735A0((*(u8 **)(arg1 + 0x48))[1]);
+        *(s16 *)(arg0 + 8) = Item_GetNameRank((*(u8 **)(arg1 + 0x48))[1]);
         *(s16 *)(arg0 + 0xA) = *(s16 *)(arg0 + 8) - *(u16 *)(arg0 + 0xC) / 2;
         if (*(s16 *)(arg0 + 0xA) < 0) {
             *(s16 *)(arg0 + 0xA) = 0;
@@ -422,7 +422,7 @@ s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     case 9: case 10: case 11: case 12:
         *(u16 *)(arg0 + 0xC) = 10;
         *(u16 *)(arg0 + 0xE) = 0xFB;
-        *(s16 *)(arg0 + 8) = func_80073540((*(EditMon8FB **)(arg1 + 0x48))->moves[**(u16 **)(arg1 + 0x44) - 9]);
+        *(s16 *)(arg0 + 8) = Move_GetNameRank((*(EditMon8FB **)(arg1 + 0x48))->moves[**(u16 **)(arg1 + 0x44) - 9]);
         *(s16 *)(arg0 + 0xA) = *(s16 *)(arg0 + 8) - *(u16 *)(arg0 + 0xC) / 2;
         if (*(s16 *)(arg0 + 0xA) < 0) {
             *(s16 *)(arg0 + 0xA) = 0;
@@ -445,18 +445,18 @@ s32 func_8FB00E40(u8* arg0, u8* arg1) {
         *(s32*)(arg1 + 52) = *(s16*)(arg0 + 8);
         break;
     case 7:
-        **(u8**)(arg1 + 72) = func_80073420(arg0[9]);
+        **(u8**)(arg1 + 72) = Species_GetByNameRank(arg0[9]);
         *(s32*)(*(u8**)(arg1 + 72) + 8) = Pokemon_ExpForLevel(**(u8**)(arg1 + 72), (*(u8**)(arg1 + 72))[29]);
         Pokemon_RecalcStats(*(u8**)(arg1 + 72));
         *(u16*)(*(u8**)(arg1 + 72) + 38) = *(u16*)(*(u8**)(arg1 + 72) + 40);
         HAL_Strcpy((s8*)*(u8**)(arg1 + 72) + 52, (s8*)func_800647C8(**(u8**)(arg1 + 72)));
         break;
     case 8:
-        (*(u8**)(arg1 + 72))[1] = func_80073570(arg0[9]);
+        (*(u8**)(arg1 + 72))[1] = Item_GetByNameRank(arg0[9]);
         break;
     case 9: case 10: case 11: case 12:
-        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) - 7] = func_80073510(arg0[9]);
-        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) + 15] = Move_GetBasePp(func_80073510(arg0[9]));
+        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) - 7] = Move_GetByNameRank(arg0[9]);
+        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) + 15] = Move_GetBasePp(Move_GetByNameRank(arg0[9]));
         break;
     default:
         return 0;
@@ -591,7 +591,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0),*(u16 *)((u8 *)arg0 + 2) + i * 20,((u8 **)arg1 + *(s16 *)((u8 *)arg0 + 10))[i],1);
                 break;
             case 7:
-                value = func_80073420(*(s16 *)((u8 *)arg0 + 10) + i);
+                value = Species_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
                 func_8004972C(255,255,255,255);
                 y = i * 20;
                 Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A54,value);
@@ -601,7 +601,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
             case 10:
             case 11:
             case 12:
-                pick = func_80073510(*(s16 *)((u8 *)arg0 + 10) + i);
+                pick = Move_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
                 if (func_800643CC(mon[0],pick,mon[29])) {
                     func_8004972C(255,255,255,255);
                     key = pick;
@@ -616,8 +616,8 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 break;
             case 8:
                 y = i * 20;
-                Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A64,func_80073570(*(s16 *)((u8 *)arg0 + 10) + i));
-                value = func_80073570(*(s16 *)((u8 *)arg0 + 10) + i);
+                Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A64,Item_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i));
+                value = Item_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
                 Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,Item_GetName(value),1);
                 break;
             }
@@ -933,8 +933,8 @@ void func_8FB02108(unk_func_8FB02108 *state) {
 
     for (i = 0; i < 10; i++) {
         _bzero(&buffer, sizeof(buffer));
-        func_80055A74(state->index);
-        func_80055A9C(&buffer, i);
+        Save_SelectTeamGroup(state->index);
+        Save_ReadTeam(&buffer, i);
         state->rows[i].unk_0C = Save_GetEntryTrainerId(16, i);
         Save_GetEntryTrainerName(16, i, state->rows[i].info);
         for (j = 0; j < 6; j++) {
@@ -973,7 +973,7 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
     u8 padBot[0x4];
 
     slot = 0;
-    func_80055A74(state->index);
+    Save_SelectTeamGroup(state->index);
     offset = 0;
     base = (u8 *)state;
     name = (u8 *)state + 0x4C;
@@ -1001,7 +1001,7 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
                     continue;
                 }
             }
-            func_80055B14(&buffer, slot);
+            Save_WriteTeam(&buffer, slot);
             Save_SetEntryTrainerInfo(0x10, slot, msg, msg, *(u16 *)(base + 0x58));
             Save_CommitTypedRecord(0x10, slot);
             slot++;
@@ -1009,17 +1009,17 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
     }
     for (; slot < 10; slot++) {
         _bzero(&blank, 0x180);
-        func_80055B14(&blank, slot);
+        Save_WriteTeam(&blank, slot);
         Save_CommitTypedRecord(0x10, slot);
     }
     Save_FlushDirtyBanks();
 }
 
-extern s32 func_8006B7FC(s32);
+extern s32 BattleSetup_GetModeForTeamGroup(s32);
 struct MsgState *func_8FB02418(s32 arg0)
 {
   s32 temp_v0;
-  temp_v0 = func_8006B7FC(arg0);
+  temp_v0 = BattleSetup_GetModeForTeamGroup(arg0);
   return func_800718B8(BattleSetup_GetRulesForRoom(temp_v0 & 0xFFFF, (temp_v0 & 0xFF) & 0xFFu, 0));
 }
 
@@ -1087,7 +1087,7 @@ void func_8FB02560(unk_D_8FB03DF8 *state) {
     state->mode = 0;
     Save_EnsureBankLoaded(0);
     Save_EnsureBankLoaded(1);
-    func_80055A74(state->index);
+    Save_SelectTeamGroup(state->index);
     Deck_CompactRegisteredTeams();
     Fragment9_UpdateSelectionPointers(state);
     func_8FB02108((unk_func_8FB02108 *)state);

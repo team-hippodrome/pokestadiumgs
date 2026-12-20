@@ -227,7 +227,7 @@ s32 func_82E00868(s32 kind, void *data) {
 
 extern s32 D_82E07C60[], D_82E07DF0[], D_82E07F80[], D_82E08110[], D_82E082A0[], D_82E08430[], D_82E088E0[], D_82E08750[];
 /* Declared int-returning (the real one is void) so v0 stays pinned across the call, as in retail. */
-extern s32 func_80049828(s32, s32, s32, s32, s32);
+extern s32 Font_SetPrimColorMode(s32, s32, s32, s32, s32);
 
 s32 func_82E00E5C(s32 kind, u8 *event) {
     s32 i;
@@ -269,8 +269,8 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
             step = D_82E06168[0xFBC / 4];
             break;
         }
-        func_80049770(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
-        func_80049828(0, 0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
+        Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
             Font_PrintfAligned(D_82E06168[0xFA4 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 2, "%s", D_82E06168[i]);
@@ -309,8 +309,8 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
             step = D_82E06168[0xFBC / 4];
             break;
         }
-        func_80049770(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
-        func_80049828(0, 0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
+        Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
             Font_PrintfAligned(D_82E06168[0xFA8 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 1, "%s", D_82E06168[i]);

@@ -17,10 +17,10 @@ s32 func_87F0AB60(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
-extern s16 func_8004B920(s32 arg0, s32 arg1);
+extern s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1);
 extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *arg0);
-extern s32 func_8004B98C(s32 arg0);
-extern ColorAdjustment func_8004B9E0(s32 arg0);
+extern s32 SpeciesTable_GetShinyModelVariant(s32 arg0);
+extern ColorAdjustment SpeciesTable_GetShinyHueShift(s32 arg0);
 
 
 ColorAdjustment func_87F0ABA4(u8 *arg0, s32 mode) {
@@ -46,15 +46,15 @@ ColorAdjustment func_87F0ABA4(u8 *arg0, s32 mode) {
             step = 3;
             break;
         }
-        // The original calls func_8004B920(entry[0], 0) separately for each of its
+        // The original calls SpeciesTable_GetNicknameHueLimit(entry[0], 0) separately for each of its
         // two uses below instead of reusing the first result.
-        result.unk_00 = (((func_8004B920(*(u8 *)entry, 1) - func_8004B920(*(u8 *)entry, 0)) / 3 * step) +
-                         func_8004B920(*(u8 *)entry, 0)) << 6;
+        result.unk_00 = (((SpeciesTable_GetNicknameHueLimit(*(u8 *)entry, 1) - SpeciesTable_GetNicknameHueLimit(*(u8 *)entry, 0)) / 3 * step) +
+                         SpeciesTable_GetNicknameHueLimit(*(u8 *)entry, 0)) << 6;
     } else {
         result = Model_ComputeNicknameColorVariant(entry);
         if (Pokemon_IsShinyDvs(*(u16 *)(entry + 0x16)) != 0) {
-            if (func_8004B98C(*(u8 *)entry) == 2) {
-                result = func_8004B9E0(*(u8 *)entry);
+            if (SpeciesTable_GetShinyModelVariant(*(u8 *)entry) == 2) {
+                result = SpeciesTable_GetShinyHueShift(*(u8 *)entry);
             }
         }
     }

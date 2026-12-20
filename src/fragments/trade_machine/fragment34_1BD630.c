@@ -115,7 +115,7 @@ void func_88500460(s32 arg0) {
 
 M2C_UNK BgStage_AdvanceFrame();                            /* extern */
 M2C_UNK func_800088DC();                            /* extern */
-M2C_UNK func_80049064(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK Font_DrawAlignedText(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK Font_ResetDrawState();                            /* extern */
 M2C_UNK Font_DrawQueuedItems();                            /* extern */
@@ -130,7 +130,7 @@ void func_88500494(void) {
         if (D_8850D670 == 1) {
             Font_ResetDrawState();
             Font_SetActive(0x10, 2);
-            func_80049064(0x140, 0x168, 1, Text_GetString(0x34, 0));
+            Font_DrawAlignedText(0x140, 0x168, 1, Text_GetString(0x34, 0));
             Font_DrawQueuedItems();
         }
     }

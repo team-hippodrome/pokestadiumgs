@@ -44,7 +44,7 @@ void func_82600020(u8 *arg0) {
     *(void **)arg0 = D_82615324;
     *(s16 *)(arg0 + 0x16) = *(s16 *)((u8 *)D_82615324 + 0x88);
     if (*(void **)(arg0 + 0xC) != 0) {
-        if (func_8006AFB4(*(s16 *)((u8 *)D_82615324 + 4)) == 1) {
+        if (BattleSetup_IsAcademyTrainerSet(*(s16 *)((u8 *)D_82615324 + 4)) == 1) {
             *(s16 *)(arg0 + 0x14) = (*(u8 **)(arg0 + 0xC))[0] / 2;
             for (i = 0; i < *(s16 *)(arg0 + 0x14); i++) {
                 *(s16 *)(arg0 + 0x18 + i * 2) = i * 2 + 1;

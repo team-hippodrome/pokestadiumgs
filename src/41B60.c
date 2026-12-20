@@ -458,7 +458,7 @@ void func_80041FA0(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2) {
 
 
 /* Queues a kind 1 request to load model arg1 into the context's free model buffer. With arg3 set
- * the model's color variant (func_8004B98C) is applied. Returns 1 if the request was sent. */
+ * the model's color variant (SpeciesTable_GetShinyModelVariant) is applied. Returns 1 if the request was sent. */
 s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
     s32 result = 0;
     SceneLoadResult *msg;
@@ -478,7 +478,7 @@ s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func8
             msg->id = ((s32)arg1);
             msg->buffer = slot;
             if (arg3 != 0) {
-                msg->variant = func_8004B98C(((s32)arg1));
+                msg->variant = SpeciesTable_GetShinyModelVariant(((s32)arg1));
             } else {
                 msg->variant = 0;
             }
@@ -492,7 +492,7 @@ s32 PokeIcon_RequestFrameLoadWithVariant(SceneLoadContext *arg0, u16 arg1, Func8
                 msg->adjustment.raw = 0;
                 break;
             case 2:
-                *(Result_8004B9E0 *)&msg->adjustment = func_8004B9E0(((s32)arg1));
+                *(Result_8004B9E0 *)&msg->adjustment = SpeciesTable_GetShinyHueShift(((s32)arg1));
                 break;
             default:
                 *(Func80041FA0State *)&msg->adjustment = arg2;

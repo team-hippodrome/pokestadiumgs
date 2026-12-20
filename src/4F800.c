@@ -778,8 +778,8 @@ void GbTower_Start(void *arg0) {
     D_801281B4 = main_pool_alloc(0x21E0, 0);
     Fragment_Load((((u32)D_81500000 & 0x0FF00000) >> 20) - 0x10, D_15877A0, D_15B9B60);
     archive = Font_OpenArchive();
-    ((unk_D_801281B0 *)D_801281B0)->unk_21FC = func_80047558(archive, 1);
-    ((unk_D_801281B0 *)D_801281B0)->unk_2200 = func_80047558(archive, 2);
+    ((unk_D_801281B0 *)D_801281B0)->unk_21FC = Font_GetFontAsset(archive, 1);
+    ((unk_D_801281B0 *)D_801281B0)->unk_2200 = Font_GetFontAsset(archive, 2);
     ((unk_D_801281B0 *)D_801281B0)->unk_2204 = GbTower_LoadPartyIcons();
     ((unk_D_801281B0 *)D_801281B0)->unk_2208 = *(Copy8_80050994 *)arg0;
     osCreateMesgQueue(&((unk_D_801281B0 *)D_801281B0)->unk_21E4, ((unk_D_801281B0 *)D_801281B0)->unk_21E0, 1);

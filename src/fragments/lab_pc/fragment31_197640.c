@@ -393,7 +393,7 @@ void func_8822497C(void) {
         if (*((u8 *)D_88234860 + i + 0x36) == 0) {
             func_880006E0(&D_88005FA0);
             SET_COMBINE_DEFAULT();
-            func_80049064(0x104, y, 1, Text_GetString(0x25, 0x38));
+            Font_DrawAlignedText(0x104, y, 1, Text_GetString(0x25, 0x38));
         } else {
             entry = *((u8 *)D_88234860 + i + 0x36);
             func_880006E0(func_88000510(color, Move_GetType(entry)));
@@ -402,14 +402,14 @@ void func_8822497C(void) {
             } else {
                 SET_COMBINE_DEFAULT();
             }
-            func_80049064(0x104, y, 1, Move_GetName(entry));
+            Font_DrawAlignedText(0x104, y, 1, Move_GetName(entry));
         }
     }
     gDPPipeSync(D_800D0510++);
     func_880006E0(&D_88005FA0);
     SET_COMBINE_DEFAULT();
     for (i = 0, y = 0x146; i < 2; i++, y += 0x24) {
-        func_80049064(0x103, y, 1, Text_GetString(0x25, i + 0x32));
+        Font_DrawAlignedText(0x103, y, 1, Text_GetString(0x25, i + 0x32));
         if (func_8821B79C() == 0) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
         }
@@ -501,7 +501,7 @@ void func_882254B8(void)
           // FAKE: both gotos retry the current iteration, matching the target's
           // 0x12c8 back edge. Removing the label and the jumps scores 408 rows.
           loop_7:
-          *((u8 *) (((u8 *) (((u8 *)D_88234860) + var_s1)) + 0x3B)) = func_80073510(var_s0 + 1);
+          *((u8 *) (((u8 *) (((u8 *)D_88234860) + var_s1)) + 0x3B)) = Move_GetByNameRank(var_s0 + 1);
 
           if ((D_88234860->unk_3A) == 0xA4)
           {
@@ -1130,7 +1130,7 @@ void func_88226918(s32 arg0) {
         u8 *p = ST + 0x40;
         Font_SetLineHeight(0x1A);
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_80049064(*(s16 *)p, *(s16 *)(p + 2), *(s32 *)(p + 4), **(s32 **)(p + 8));
+        Font_DrawAlignedText(*(s16 *)p, *(s16 *)(p + 2), *(s32 *)(p + 4), **(s32 **)(p + 8));
     }
     Font_DrawQueuedItems();
     if (F(0x80, s32) != 0) {
@@ -1161,10 +1161,10 @@ const char D_882343CC[] = "";
 extern void *Text_GetString(s32, void *);
 extern void ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
-extern u16 func_800532C4(s32);
+extern u16 Save_GetRecordListCount(s32);
 extern void Save_GetBoxName(s32, void *);
-extern u16 func_8005CB38(s8, s32);
-extern void func_8005EE88(s8, u32, void *);
+extern u16 GbSave_GetRecordListCount(s8, s32);
+extern void GbSave_GetBoxName(s8, u32, void *);
 extern void func_88002AA8(u8 *, s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_880032C4(void *);
 
@@ -1190,15 +1190,15 @@ void func_88227224(void) {
         M2C_FIELD(D_88234870, u8 *, 0) = 2;
     }
     M2C_FIELD(D_88234870, s32 *, 0x10) = 1;
-    M2C_FIELD(D_88234870, u16 *, 0x18) = func_8005CB38(D_88006868, 0x21);
-    M2C_FIELD(D_88234870, u16 *, 0x28) = func_800532C4(0x11);
+    M2C_FIELD(D_88234870, u16 *, 0x18) = GbSave_GetRecordListCount(D_88006868, 0x21);
+    M2C_FIELD(D_88234870, u16 *, 0x28) = Save_GetRecordListCount(0x11);
     M2C_FIELD(D_88234870, u8 **, 0x78) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x18) * 4);
     var_s1 = 0;
     M2C_FIELD(D_88234870, u8 **, 0x7C) = Util_Malloc(M2C_FIELD(D_88234870, u16 *, 0x28) * 4);
     var_s0 = 0;
     for (var_s1 = 0; var_s1 < (u16) M2C_FIELD(D_88234870, u16 *, 0x18); var_s1++) {
         *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4) = Util_Malloc(9U);
-        func_8005EE88(D_88006868, var_s1, *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4));
+        GbSave_GetBoxName(D_88006868, var_s1, *(void **)(*(u8 **)(D_88234870 + 0x78) + var_s1 * 4));
     }
     for (var_s1 = 0; var_s1 < (u16) M2C_FIELD(D_88234870, u16 *, 0x28); var_s1++) {
         *(void **)(*(u8 **)(D_88234870 + 0x7C) + var_s1 * 4) = Util_Malloc(0x12U);
@@ -1515,16 +1515,16 @@ void func_88228390(void) {
     for (i = 0; i < 2; i++) {
         if (i == 0) {
             list = (List197640 *)((u8 *)D_88234880 + 0xC);
-            list->count = func_8005CB38(D_88006868, 0x21);
+            list->count = GbSave_GetRecordListCount(D_88006868, 0x21);
             *(void **)((u8 *)D_88234880 + 0x38) = Util_Malloc(list->count * 4);
             for (j = 0; j < list->count; j++) {
                 (*(void ***)((u8 *)D_88234880 + 0x38))[j] = Util_Malloc(9);
-                func_8005EE88(D_88006868, (s32)j, (*(void ***)((u8 *)D_88234880 + 0x38))[j]);
+                GbSave_GetBoxName(D_88006868, (s32)j, (*(void ***)((u8 *)D_88234880 + 0x38))[j]);
             }
             list->entries = *(void **)((u8 *)D_88234880 + 0x38);
         } else {
             list = (List197640 *)((u8 *)D_88234880 + 0x1C);
-            list->count = func_800532C4(0x11);
+            list->count = Save_GetRecordListCount(0x11);
             *(void **)((u8 *)D_88234880 + 0x3C) = Util_Malloc(list->count * 4);
             for (j = 0; j < list->count; j++) {
                 (*(void ***)((u8 *)D_88234880 + 0x3C))[j] = Util_Malloc(0x12);

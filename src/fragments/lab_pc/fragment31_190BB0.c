@@ -68,7 +68,7 @@ void func_8821DAC0(void *pool, u8 **arg1, u8 **arg2) {
     u8 **p;
     s32 i;
 
-    count = GbSave_GetRecordCapacity(0x22) + func_80053230(0x12) * 2 + 0x72;
+    count = GbSave_GetRecordCapacity(0x22) + Save_GetRecordCapacity(0x12) * 2 + 0x72;
     *arg1 = mem_pool_alloc(pool, count * 4);
     *arg2 = mem_pool_alloc(pool, count * 4);
     p = arg1;
@@ -86,7 +86,7 @@ void func_8821DC48(void *pool, u8 *arg1, u8 *arg2, u8 *arg3) {
     u8 *entries[3];
     s32 i;
 
-    count = GbSave_GetRecordCapacity(0x22) + func_80053230(0x12) * 2 + 0x72;
+    count = GbSave_GetRecordCapacity(0x22) + Save_GetRecordCapacity(0x12) * 2 + 0x72;
     entries[0] = arg1;
     entries[1] = arg2;
     entries[2] = arg3;
@@ -673,7 +673,7 @@ void func_8821F01C(void) {
     case 4:title=Text_GetString(35,31);break;
     case 5:title=Text_GetString(35,29);break;
     }
-    func_80049064(x,y,1,title);
+    Font_DrawAlignedText(x,y,1,title);
     x=D_882347F0->x+26;
     y=D_882347F0->y+267;
     switch(D_882347F0->unk_00) {
@@ -681,7 +681,7 @@ void func_8821F01C(void) {
         if((*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4)))func_882027F0((*(u8 ***)((u8 *)D_882347F0->unk_0C))[(*(s16 *)(((u8 *)D_882347F0->unk_10) + 8))],y,D_882347F0->y+287,x,D_882347F0->x+146,D_882347F0->x+221,D_882347F0->x+161);
         break;
     case 5:
-        if((*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4))) {func_80047634(1);title=func_8820137C((*(u8 ***)((u8 *)D_882347F0->unk_0C))[(*(s16 *)(((u8 *)D_882347F0->unk_10) + 8))]);func_80049064(D_882347F0->x+171,y,1,title);func_80047650(1);}break;
+        if((*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4))) {Font_SetFlags(1);title=func_8820137C((*(u8 ***)((u8 *)D_882347F0->unk_0C))[(*(s16 *)(((u8 *)D_882347F0->unk_10) + 8))]);Font_DrawAlignedText(D_882347F0->x+171,y,1,title);func_80047650(1);}break;
     case 4:
         func_8004C594(4,func_88203FB4());
         title=Text_FormatString(buffer,256,35,35);
@@ -819,9 +819,9 @@ next:
     } while (pass != 4);
     sp42 = ok;
     if ((func_8800005C() != 0) && ((arg0 == 0) || (arg0 == 1))) {
-        D_882347F0->unk_4A4 = (u8 (*)(u8))func_80073600;
+        D_882347F0->unk_4A4 = (u8 (*)(u8))Item_GetAlternateRank;
     } else {
-        D_882347F0->unk_4A4 = (u8 (*)(u8))func_800735A0;
+        D_882347F0->unk_4A4 = (u8 (*)(u8))Item_GetNameRank;
     }
     temp_a1 = *(s16 *)(arg1 + 4);
     if (temp_a1 >= 2) {

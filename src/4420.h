@@ -83,7 +83,7 @@ void func_80003A78(u8 *arg0, u8 *arg1, u8 *arg2);
 void Dma_InitializeCompletionQueue(void);
 void Dma_ReadChunks(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_80003F54(s32 arg0);
+s32 Flash_EraseSector(s32 arg0);
 void Dma_CopyChunks(u8 *arg0, u8 *arg1, u8 *arg2);
 s32 func_800040C4(u8 *arg0);
 s32 Jpeg_LoadDecodedImage(void *pool, void *src, PresJpegHeader *file, s32 side);

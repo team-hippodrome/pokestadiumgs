@@ -57,7 +57,7 @@ void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16
     node->unk_054.unk_00 = -1;
     node->unk_054.unk_04 = NULL;
     node->unk_000.unk_02 &= ~8;
-    if (model >= 0) func_8007074C(node);
+    if (model >= 0) ModelRenderer_ResetModelState(node);
     func_8006D430((s32)node);
 }
 
@@ -123,7 +123,7 @@ void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
-void func_8003F4DC(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
+void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
 
 void func_8003F4E8(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
 
@@ -170,8 +170,8 @@ ColorAdjustment *Model_ComputeNicknameColorVariant(ColorAdjustment *arg0, unk_fu
     UNUSED s32 pad; // FAKE: 4-byte hole between var_a0 and var_v1 keeps the frame at 0x60; without it: 120.
     s8 *var_v1;
 
-    sp3A = func_8004B920(arg1->species, 0);
-    sp38 = func_8004B920(arg1->species, 1);
+    sp3A = SpeciesTable_GetNicknameHueLimit(arg1->species, 0);
+    sp38 = SpeciesTable_GetNicknameHueLimit(arg1->species, 1);
     sp3C.raw = 0;
     func_800625E0((s32)sp50, arg1->species);
     func_80060F68(sp40, (char *)arg1->unk_34);
@@ -214,8 +214,8 @@ SizeResult func_8003F6E0(u8 *arg1, s32 arg2)
     s8 *storedName;
     s8 *p;
     u8 sum;
-    low = func_8004B920(arg2, 0);
-    high = func_8004B920(arg2, 1);
+    low = SpeciesTable_GetNicknameHueLimit(arg2, 0);
+    high = SpeciesTable_GetNicknameHueLimit(arg2, 1);
     result.raw = 0;
     func_800625E0((s32)speciesName, ((unk_func_8003F5AC_arg1 *)arg1)->species);
     storedName = ((unk_func_8003F5AC_arg1 *)arg1)->unk_34;

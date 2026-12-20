@@ -66,28 +66,28 @@ extern void func_800355E4(s32);
 extern void *BattleSetup_CreateCupSelectArgs(s32);
 extern void Fragment_Load(s32, void *, void *);
 extern u32 Fragment_LoadAndCall(s32, void *, void *, u32, void *);
-extern void func_8006A3B8(u16);
-extern void func_8006A400(s32);
-extern u16 func_8006A3E0(void);
+extern void BattleSetup_SetModeCode(u16);
+extern void BattleSetup_SetRoom(s32);
+extern u16 BattleSetup_GetModeCode(void);
 extern s32 BattleSetup_GetRoom(void);
-extern u8 func_8006A388(void);
+extern u8 BattleSetup_IsRound2(void);
 extern s32 BattleSetup_GetRulesForRoom(u16, s32, s32);
-extern void func_8006A444(s32);
-extern void func_8006AB8C(u16, s32, s32);
-extern void func_8006AC4C(s32);
+extern void BattleSetup_SetRules(s32);
+extern void BattleSetup_SetTrainerSet(u16, s32, s32);
+extern void BattleSetup_SetTrainerIndex(s32);
 extern void func_8006B7D8(s32);
 extern void func_8006CAC0(void *);
 extern void *BattleSetup_BuildTeamEntryArgs(void);
 extern SceneContext674D0 *func_8006A160(s32, void *, void *);
 extern void func_8006AC28(s32);
 extern void func_8006ABD8(void *);
-extern s32 func_8006A35C(s32);
-extern void func_8006CDA0(void *, void *);
+extern s32 BattleSetup_TestFlags(s32);
+extern void BattleSetup_RestoreSuspendData(void *, void *);
 extern s32 func_8006C58C(void);
-extern void func_8006ACCC(s32);
+extern void BattleSetup_SetBattleCount(s32);
 extern s32 BattleSetup_GetBattleIndex(void);
-extern s32 func_8006AD10(u16, s32, s32);
-extern void func_8006AE90(s32);
+extern s32 BattleSetup_GetStageForRoom(u16, s32, s32);
+extern void BattleSetup_SetStage(s32);
 extern void BattleSetup_ApplyPrepTeams(void);
 extern void *BattleSetup_BuildOrderSelectArgs(void);
 extern s32 BattleSetup_GetStage(void);
@@ -130,20 +130,20 @@ s32 func_800669C4(s32 arg0, u32 *arg1) {
             temp_v0 = Fragment_LoadAndCall((((u32)D_82300000 & 0x0FF00000) >> 20) - 0x10, fragment19_ROM_START, fragment20_ROM_START, *arg1, temp_s3);
             *arg1 = temp_v0 & 0xFFFF;
             if (temp_v0 != 0) {
-                func_8006A3B8(func_800668D0(temp_v0 & 0xF));
-                func_8006A400(func_80066924(temp_v0 >> 16));
-                temp_s1 = func_8006A3E0() & 0xFFFF;
+                BattleSetup_SetModeCode(func_800668D0(temp_v0 & 0xF));
+                BattleSetup_SetRoom(func_80066924(temp_v0 >> 16));
+                temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
                 temp_s0 = BattleSetup_GetRoom();
-                func_8006A444(BattleSetup_GetRulesForRoom(temp_s1, temp_s0, func_8006A388()));
-                temp_s1 = func_8006A3E0() & 0xFFFF;
+                BattleSetup_SetRules(BattleSetup_GetRulesForRoom(temp_s1, temp_s0, BattleSetup_IsRound2()));
+                temp_s1 = BattleSetup_GetModeCode() & 0xFFFF;
                 temp_s0 = BattleSetup_GetRoom();
-                func_8006AB8C(temp_s1, temp_s0, func_8006A388());
-                if (func_8006A3E0() != 2) {
+                BattleSetup_SetTrainerSet(temp_s1, temp_s0, BattleSetup_IsRound2());
+                if (BattleSetup_GetModeCode() != 2) {
                     arg0 = 3;
                 } else {
                     arg0 = 4;
                 }
-                func_8006AC4C(0);
+                BattleSetup_SetTrainerIndex(0);
                 func_8006B7D8(0);
             } else {
                 arg0 = 0;
@@ -196,12 +196,12 @@ void func_80066D24(void) {
     context = func_8006A160(1, sp270, sp60);
     func_8006AC28(0);
     func_8006ABD8(&config);
-    if (func_8006A35C(4) != 0) {
-        func_8006CDA0(sp270, sp60);
-        func_8006A444(BattleSetup_GetRulesForRoom(func_8006A3E0(), BattleSetup_GetRoom(), func_8006A388()));
-        func_8006AB8C(func_8006A3E0(), BattleSetup_GetRoom(), func_8006A388());
+    if (BattleSetup_TestFlags(4) != 0) {
+        BattleSetup_RestoreSuspendData(sp270, sp60);
+        BattleSetup_SetRules(BattleSetup_GetRulesForRoom(BattleSetup_GetModeCode(), BattleSetup_GetRoom(), BattleSetup_IsRound2()));
+        BattleSetup_SetTrainerSet(BattleSetup_GetModeCode(), BattleSetup_GetRoom(), BattleSetup_IsRound2());
         state = 4;
-        sp29C = func_8006694C(func_8006A3E0(), BattleSetup_GetRoom());
+        sp29C = func_8006694C(BattleSetup_GetModeCode(), BattleSetup_GetRoom());
     }
     do {
         main_pool_push_state(0x62746C70);
@@ -216,10 +216,10 @@ void func_80066D24(void) {
             Audio_SetModeBlocking(9, 0, 0);
             if (func_8006C58C() != 0) {
                 Fragment_LoadAndCall((((u32)D_82600000 & 0x0FF00000) >> 20) - 0x10, fragment20_ROM_START, fragment21_ROM_START, 1, context->unk_2C);
-                func_8006AC4C(context->unk_2C->unk_88);
-                func_8006ACCC(context->unk_2C->unk_8A);
-                func_8006AE90(func_8006AD10(func_8006A3E0(), BattleSetup_GetRoom(), BattleSetup_GetBattleIndex()));
-                if ((func_8006A3E0() & 0xFF) == 2U) {
+                BattleSetup_SetTrainerIndex(context->unk_2C->unk_88);
+                BattleSetup_SetBattleCount(context->unk_2C->unk_8A);
+                BattleSetup_SetStage(BattleSetup_GetStageForRoom(BattleSetup_GetModeCode(), BattleSetup_GetRoom(), BattleSetup_GetBattleIndex()));
+                if ((BattleSetup_GetModeCode() & 0xFF) == 2U) {
                     BattleSetup_ApplyPrepTeams();
                 }
             }
@@ -262,15 +262,15 @@ void func_80066D24(void) {
                             state = 9;
                         } else {
                             state = 4;
-                            func_8006AC4C(BattleSetup_GetBattleIndex() + 1);
+                            BattleSetup_SetTrainerIndex(BattleSetup_GetBattleIndex() + 1);
                         }
                         break;
                     case 3:
                     case 4:
                         state = 3;
-                        func_8006AC4C(0);
+                        BattleSetup_SetTrainerIndex(0);
                         func_8006B7D8(0);
-                        if (func_8006A35C(4) != 0) {
+                        if (BattleSetup_TestFlags(4) != 0) {
                             func_8006A328(4);
                             BattleSetup_ResetTeamEntry();
                         }
@@ -294,7 +294,7 @@ void func_80066D24(void) {
                 Fragment_LoadAndCall((((u32)D_82900000 & 0x0FF00000) >> 20) - 0x10, fragment67_ROM_START, fragment68_ROM_START, 1, (void *)temp_s0);
                 state = 1;
                 BattleSetup_FreeDemoSceneArgs((void *)temp_s0);
-                func_8006AC4C(0);
+                BattleSetup_SetTrainerIndex(0);
             }
             break;
         }

@@ -285,7 +285,7 @@ void Gfx_LoadTextureTile(s32 image, s32 format, s32 size, u32 width, u32 height,
     gDPSetTileSize(D_800D0510++, renderTile, uls << 2, ult << 2, lrs << 2, lrt << 2);
 }
 
-s32 func_800464F8(s32 arg0, s32 arg1) {
+s32 Math_CeilDivide(s32 arg0, s32 arg1) {
     s32 temp_lo;
     s32 var_v1;
 
