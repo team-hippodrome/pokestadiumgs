@@ -579,8 +579,8 @@ typedef struct {
 /*
  * Model, animation and image buffers loaded for a display object by the scene worker
  * (//@src/41B60.c PokeIcon_AllocLoadContext). Each queue receives the worker's reply for one
- * request kind: queues[0] models (func_80041FD0), [1] backgrounds (func_800421E0),
- * [2] animations (func_800422B4), [3] images (func_8004239C).
+ * request kind: queues[0] models (PokeIcon_RequestFrameLoadWithVariant), [1] backgrounds (PokeIcon_RequestBackgroundLoad),
+ * [2] animations (PokeIcon_RequestAnimationLoad), [3] images (PokeIcon_RequestImageLoad).
  */
 typedef struct {
     OSMesgQueue queue;
@@ -605,7 +605,7 @@ typedef struct {
     void *loadedCurve;
     u32 unknown44;
     S1_arg1_func_80010CA8 colorAdjust;
-    s16 unk_4C; // written from SceneLoadResult.variant (PokeIcon_ApplyResourceLoadResult), compared with it in func_80041FD0
+    s16 unk_4C; // written from SceneLoadResult.variant (PokeIcon_ApplyResourceLoadResult), compared with it in PokeIcon_RequestFrameLoadWithVariant
     u16 unknown4E;
     SceneLoadQueue queues[4];
 } SceneLoadContext;

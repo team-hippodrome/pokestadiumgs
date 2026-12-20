@@ -749,9 +749,9 @@ void func_84112EDC(u8 *arg0) {
     *(s16 *)(arg0 + 0x7F4) = 0;
 }
 
-extern s32 func_80041FD0(u8 *, u16, Func80041FA0State, s32);
+extern s32 PokeIcon_RequestFrameLoadWithVariant(u8 *, u16, Func80041FA0State, s32);
 void func_84112FD0(u8 *arg0, u16 arg1, Func80041FA0State arg2, s32 arg3) {
-    func_80041FD0(arg0, arg1, arg2, arg3);
+    PokeIcon_RequestFrameLoadWithVariant(arg0, arg1, arg2, arg3);
 }
 
 void func_84112FFC(u8 *arg0, s32 arg1) {
@@ -1980,11 +1980,11 @@ void func_84116460(u8 *arg0) {
 }
 
 extern void BattleAnim_SelectCameraPreset(u8 *, u16);
-extern s32 func_800427B8(s32);
+extern s32 PokeIcon_PollFrameLoad(s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 void BattleAnim_Dispatch_156(u8 *arg0) {
     func_841139D0(func_8411E164((s32)arg0));
-    if (func_800427B8(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
+    if (PokeIcon_PollFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
         func_841126C8((s32)arg0);
         func_84111C44();
         func_84112EAC(arg0);
@@ -3727,10 +3727,10 @@ void BattleAnim_ResetPackedModelState(u8 *arg0) {
 
 extern void func_84111348(s32 arg0, s32 arg1);
 void BattleAnim_Dispatch_023(u8 *arg0) {
-    extern s32 func_800427B8(s32);
+    extern s32 PokeIcon_PollFrameLoad(s32);
     extern void func_84112EDC(u8 *);
 
-    if (func_800427B8(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
+    if (PokeIcon_PollFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
         func_84112EDC(arg0);
         ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
         *(u8 *)(arg0 + 0x7F6) = 1;
@@ -3770,16 +3770,16 @@ void func_8411A964(u8 *arg0) {
     *(s32 *)((u8 *)arg0 + (D_841911F4 * 4) + 0x5C8) = D_84183D50;
 }
 
-extern s32 func_800427B8(s32);
+extern s32 PokeIcon_PollFrameLoad(s32);
 extern void func_8410890C(s32, s32);
 void BattleAnim_Dispatch_163(u8 *arg0) {
-    extern s32 func_800427B8(s32);
+    extern s32 PokeIcon_PollFrameLoad(s32);
     extern void func_84112EDC(u8 *);
     extern void func_8410890C(s32, s32);
     s32 index;
 
     func_841139D0(func_8411E164(arg0));
-    if (func_800427B8(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
+    if (PokeIcon_PollFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0) != 0) {
         func_84112EDC(arg0);
         ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
         *(u8 *)(arg0 + 0x7F6) = 1;
@@ -3900,13 +3900,13 @@ void BattleAnim_Dispatch_099(u8 *arg0) {
 }
 
 extern void func_800231A0(int, s16, s32, ...);
-extern s32 func_800427B8(s32);
+extern s32 PokeIcon_PollFrameLoad(s32);
 extern void func_84108728(u8, void *, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern s32 func_8411E164();
 void func_8411AEA8(u8 *arg0) {
     u8 *entry;
-    if (func_800427B8(*(s32 *)((u8 *)arg0 + 0x5c0))) {
+    if (PokeIcon_PollFrameLoad(*(s32 *)((u8 *)arg0 + 0x5c0))) {
         func_800231A0(arg0[0x618], *(s16 *)((u8 *)arg0 + 0x658), 0);
         func_84108728(arg0[0x618], arg0, func_8411E164((s32)arg0));
         func_841126C8((s32)arg0);
@@ -4176,9 +4176,9 @@ void func_8411B75C(u8 *arg0) {
     *(s32 *)(arg0 + D_841911F4 * 4 + 0x5C8) = D_84183D50;
 }
 
-s32 func_800427B8(s32);
+s32 PokeIcon_PollFrameLoad(s32);
 void BattleAnim_Dispatch_177(u8 *arg0) {
-    if (func_800427B8((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
+    if (PokeIcon_PollFrameLoad((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
         func_841126C8((s32) arg0);
         func_841136E8(arg0);
         func_84112EDC(arg0);
@@ -4324,12 +4324,12 @@ void BattleAnim_InitializePackedModelState(u8 *arg0) {
     *(s32 *)(arg0 + D_841911F4 * 4 + 1480) = D_84183D50;
 }
 
-s32 func_800427B8(s32);
+s32 PokeIcon_PollFrameLoad(s32);
 extern void func_84113560(s32);
 void func_8411EE74(u8 *arg0);
 void BattleAnim_Dispatch_086(u8 *arg0) {
     func_8411EE74(arg0);
-    if (func_800427B8((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
+    if (PokeIcon_PollFrameLoad((*(s32 *)((u8 *)(arg0) + (0x5C0)))) != 0) {
         func_841126C8((s32) arg0);
         func_841136E8(arg0);
         func_84112EDC(arg0);
@@ -5049,7 +5049,7 @@ void func_8411D65C(void) {
     }
 }
 
-extern void func_800428F8(s32);
+extern void PokeIcon_WaitFrameLoad(s32);
 extern void func_8003F818(s32 *, s32);
 extern void func_841125A4(s32 arg0);
 extern void func_8411EFE4(s32);
@@ -5063,7 +5063,7 @@ void BattleAnim_InitializeActorFromSide(u8 *arg0) {
     side = func_8411E1F8((s32)arg0);
     variant = func_8006456C(((u16 (*)[8])(D_84193DD0 + 16))[func_8411E1F8((s32)arg0)][2]);
     func_84112FD0(*(u8 **)(arg0 + 1472), *requested_species, *(Func80041FA0State *)(((u8 (*)[16])(D_84193DD0 + 16))[side] + 8), variant);
-    func_800428F8(((unk_D_84191200 *)arg0)->unk_5C0);
+    PokeIcon_WaitFrameLoad(((unk_D_84191200 *)arg0)->unk_5C0);
     func_8411281C(arg0);
     func_84113014(arg0);
     func_8411293C(arg0, arg0, 0);

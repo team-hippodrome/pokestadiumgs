@@ -94,8 +94,8 @@ s32 ModelAnim_SetResourceAnimation(SceneLoadContext *resource, S1_unk_D_86002F58
             s32 format;
             format = func_80042ADC((u8 *)bank);
             if (format >= 0) {
-                func_800422B4(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
-                func_80042968(resource);
+                PokeIcon_RequestAnimationLoad(resource, format, *(u16 *)bank, ((SceneAnimationTransfer *)bank->transformTracks)[animation].second);
+                PokeIcon_WaitAnimationLoad(resource);
             }
         }
         ModelAnim_BindTransformCurve(object, (s16)animation, resource->loadedCurve, 0x10000);
@@ -233,7 +233,7 @@ void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flag
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     if (!(request->flags & 0x40) && (request->flags & 0x80)) {
-        func_800421E0(request->context, request->source, request->background);
+        PokeIcon_RequestBackgroundLoad(request->context, request->source, request->background);
         request->flags |= 0x40;
         request->flags &= ~0x10;
         if (request->flags & 0x20) {
@@ -245,7 +245,7 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
 }
 
 void func_8003F904(SceneBackgroundRequest *arg0) {
-    if (func_80042808(arg0->context)) {
+    if (PokeIcon_PollBackgroundLoad(arg0->context)) {
         arg0->background = (s32)arg0->context->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;
     }
 }

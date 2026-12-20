@@ -284,9 +284,9 @@ void func_80043C14(PokeIconList44300 *arg0, s32 arg1) {
 
 
 extern u16 func_80037B08(u16, Func80041FA0State);
-extern s32 func_800427B8(s32);
-extern s32 func_800428F8(s32);
-extern s32 func_80041FD0(s32, u16, Func80041FA0State, s32);
+extern s32 PokeIcon_PollFrameLoad(s32);
+extern s32 PokeIcon_WaitFrameLoad(s32);
+extern s32 PokeIcon_RequestFrameLoadWithVariant(s32, u16, Func80041FA0State, s32);
 extern Func80041FA0State func_8003F5AC(u8 *);
 
 
@@ -324,8 +324,8 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
             }
         }
     } else if (((PokeIconList44300 *)arg0)->unk_00 & 1) {
-        if ((arg1 != 0) ? func_800428F8((s32)((PokeIconList44300 *)arg0)->unk_08)
-                        : func_800427B8((s32)((PokeIconList44300 *)arg0)->unk_08)) {
+        if ((arg1 != 0) ? PokeIcon_WaitFrameLoad((s32)((PokeIconList44300 *)arg0)->unk_08)
+                        : PokeIcon_PollFrameLoad((s32)((PokeIconList44300 *)arg0)->unk_08)) {
             ((PokeIconList44300 *)arg0)->unk_00 &= ~1;
             func_80043C14((PokeIconList44300 *)arg0, ((PokeIconList44300 *)arg0)->unk_04);
             ((PokeIconList44300 *)arg0)->unk_06 = D_80094D80;
@@ -363,7 +363,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
                 if (((PokeIconList44300 *)arg0)->unk_00 & 0x100) {
                     variant = 1;
                 }
-                func_80041FD0((s32)((PokeIconList44300 *)arg0)->unk_08, (u16)species, adjustment2, variant);
+                PokeIcon_RequestFrameLoadWithVariant((s32)((PokeIconList44300 *)arg0)->unk_08, (u16)species, adjustment2, variant);
                 ((PokeIconList44300 *)arg0)->unk_04 = i;
                 break;
             }
