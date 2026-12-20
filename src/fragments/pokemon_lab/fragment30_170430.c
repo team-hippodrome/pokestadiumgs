@@ -16,8 +16,8 @@ extern void _bzero(void *, s32);
 
 extern void func_88A017B4(u8, s16);
 extern void func_88A01990(void);
-extern void func_8005DFD4(s32, s32);
-extern s32 func_8005B120(s32);
+extern void GbSave_SetMysteryGiftItem(s32, s32);
+extern s32 GbSave_CommitAll(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void GbTower_StartPortSession(s8);
 extern void func_80054E48(s32);
@@ -28,9 +28,9 @@ s32 func_88102F60(void) {
     if (D_88104E90->unk_CC != 0) {
         func_88A017B4(D_88104E90->unk_C7, D_88104E90->unk_2C);
         func_88A01990();
-        func_8005DFD4(D_88006868, 0);
+        GbSave_SetMysteryGiftItem(D_88006868, 0);
     }
-    result = func_8005B120(D_88006868);
+    result = GbSave_CommitAll(D_88006868);
     if (D_88104E90->unk_CC == 0) {
         GbSave_RequirePakPresent(D_88006868);
     }

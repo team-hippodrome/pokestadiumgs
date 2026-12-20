@@ -322,7 +322,7 @@ void func_87F0EEFC(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 func_8005A0B4(s32);
+extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 extern s32 func_8005DED8(s32);
 extern void func_87F0E9D8(void *, void *, s32);
 extern void func_87F0EEFC(void *, s32);
@@ -343,7 +343,7 @@ void func_87F0EFA0(unk_func_87F0EFA0 *arg0, u8 arg1, s32 arg2) {
         if (arg2 == 0) {
             // FAKE: empty then-branch. Without it IDO colors arg2/arg0/arg1
             // as s7/s5/s6 and puts the 0x6B8 loads in t5/t7 instead of t8.
-        } else if (((arg1 & (1 << i)) != 0) && func_8005A0B4(i)) {
+        } else if (((arg1 & (1 << i)) != 0) && GbSave_LoadMainSaveAndBoxSpecies(i)) {
             ((unk_func_87F0EFA0 *)port)->unk_6B8_7 = 1;
             ((unk_func_87F0EFA0 *)port)->unk_6B8_6 = 1;
             func_8005DED8(i);
@@ -384,12 +384,12 @@ void func_87F0F158(void *arg0, s32 arg1) {
     }
 }
 
-extern s32 func_8005A0B4(s32);
+extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 extern void func_87F0EEFC(void *, s32);
 void func_87F0F1C0(void *arg0, s32 arg1) {
     func_87F0F3E4(arg0);
     if (((*(u32 *)((u8 *)arg0 + arg1 * 0x6C0 + 0x6B8) >> 31) != 0) &&
-        (func_8005A0B4(arg1) == 0)) {
+        (GbSave_LoadMainSaveAndBoxSpecies(arg1) == 0)) {
         func_87F0EEFC(arg0, arg1);
     }
     func_87F0F390(arg0);

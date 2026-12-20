@@ -16,12 +16,12 @@ extern void func_8130F7B8(s32, s32);
 extern void _bzero(void *, s32);
 
 extern void func_80057908(u8);
-extern s32 func_8005A0B4(s32);
+extern s32 GbSave_LoadMainSaveAndBoxSpecies(s32);
 void func_81300020(s32 arg0) {
     main_pool_pop_state(0x50504354);
     main_pool_push_state(0x50504354);
     func_80057908((u8)arg0);
-    func_8005A0B4(arg0);
+    GbSave_LoadMainSaveAndBoxSpecies(arg0);
 }
 
 s32 func_81300064(s32 arg0) {

@@ -429,13 +429,13 @@ void func_8F8013FC(u8 arg0) {
     if (arg0 == 0) {
         sp1C = func_8006218C(0x20, D_8F809F98, 0, 1);
         func_8006249C(&D_8F803BF4, (s32)D_8F803BF0, sp1C);
-        func_8005B058(D_8F809F98);
+        GbSave_CommitMainSave(D_8F809F98);
     } else {
         sp1C = func_8006218C(0x21, D_8F809F98, arg0 - 1, 1);
         func_8006249C((u8 *)&D_8F803E08 + (s32)arg0 * 0x6F8 - 0x6F4,
                       *(u8 *)((u8 *)&D_8F803E08 + (s32)arg0 * 0x6F8 - 0x6F8),
                       sp1C);
-        func_80059468(D_8F809F98);
+        GbSave_CommitBoxes(D_8F809F98);
     }
     func_80062304(sp1C);
 }
@@ -1236,7 +1236,7 @@ void func_8F8031F8(s32 id) {
     for (index = 0; index < 14; index++) {
         func_8005EE88(D_8F809F98, index, D_8F8044EC + index * 0x6F8);
     }
-    D_8F809FF0 = func_8005DA1C(D_8F809F98);
+    D_8F809FF0 = GbSave_GetTrainerId(D_8F809F98);
 }
 
 extern void func_8004C4B0(s32);

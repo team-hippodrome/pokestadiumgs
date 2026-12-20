@@ -2210,7 +2210,7 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
     }
 }
 
-extern s32 func_8005DA1C(s32);
+extern s32 GbSave_GetTrainerId(s32);
 extern s32 func_8005DC48(s32, s32);
 extern void func_80051864(s32, s32);
 void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7ExportSource *source, void *unused_rule) {
@@ -2220,7 +2220,7 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     s32 controller;
     controller = source->controller;
     if (controller >= 0 && controller < 4) {
-        destination->trainer_id = func_8005DA1C(controller);
+        destination->trainer_id = GbSave_GetTrainerId(controller);
         func_80060D70(destination->name, (s8 *)func_8005DC48(source->controller, (s32)name));
     } else {
         destination->trainer_id = 0;
@@ -2428,7 +2428,7 @@ void func_83008290(void *arg0v, void *arg1v) {
         deck->rows[i] = state->rows[i];
     }
     if ((selection >= 0) && (selection < 4)) {
-        *(s16 *)((u8 *)arg0v + 0xC) = func_8005DA1C(selection);
+        *(s16 *)((u8 *)arg0v + 0xC) = GbSave_GetTrainerId(selection);
         func_8005DC48(selection, (s32)arg0v);
     } else {
         *(s16 *)((u8 *)arg0v + 0xC) = 0;
@@ -2829,9 +2829,9 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
     Fragment7_LoadControllerDeck((s32)state);
 }
 
-extern s32 func_80057A1C(s32 arg0);
+extern s32 GbSave_IsGoldSilver(s32 arg0);
 extern s32 func_80057A80(s32);
-extern s32 func_80057A1C(s32);
+extern s32 GbSave_IsGoldSilver(s32);
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_8300F6C8[], D_8300F738[];
 
@@ -2841,7 +2841,7 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
     state = memory;
     panel = panel_memory;
     _bzero(state, sizeof(*state));
-    if (!(controller >= 0 && controller < 4 && func_80057A80(controller) == 0 && func_80057A1C(controller) == 0)) {
+    if (!(controller >= 0 && controller < 4 && func_80057A80(controller) == 0 && GbSave_IsGoldSilver(controller) == 0)) {
         state->invalid_controller = 1;
         state->controller_mask = 7;
         state->controller_flags = 1;

@@ -54,7 +54,7 @@ void func_88500020(void) {
 /* mkdraft:func_88500020 end */
 
 extern s32 func_88504E94(s32);
-extern void func_8005A0F4(s32);
+extern void GbSave_LoadAllAndBoxSpecies(s32);
 extern void func_88503830(s32, s32);
 extern void StageFade_StartFromTransparent(s32);
 void func_885002A0(s32 mode) {
@@ -74,7 +74,7 @@ void func_885002A0(s32 mode) {
             }
             main_pool_push_state(0x65786368);
             D_8850D6C9 = func_88504E94(D_8850D6C8);
-            func_8005A0F4(D_8850D6C9);
+            GbSave_LoadAllAndBoxSpecies(D_8850D6C9);
         }
         func_88503830(D_8850D6C8, (s8)func_88504E94(D_8850D6C8));
         break;

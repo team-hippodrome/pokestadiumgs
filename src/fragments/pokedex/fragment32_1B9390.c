@@ -31,9 +31,9 @@ void func_88308080(void) {
     s32 capacity;
     s32 count;
 
-    func_8005E6B8(D_88006868);
+    GbSave_BuildSpeciesBitmap(D_88006868);
     for (i = 0; i < 251; i++) {
-        D_88601890[628 + i] = func_8005E728(D_88006868, i + 1);
+        D_88601890[628 + i] = GbSave_GetSpeciesProgressLevel(D_88006868, i + 1);
     }
     for (i = 1; i < 252; i++) {
         if (func_886000F0(func_80063804(i)) != 0) {
@@ -48,9 +48,9 @@ void func_88308080(void) {
     } else {
         sPokedexResultCount = D_88601890[905];
     }
-    D_88601890[907] = func_8005ECA4(D_88006868);
-    D_88601890[908] = func_8005ED78(D_88006868);
-    D_88601890[909] = func_8005EE4C(D_88006868);
+    D_88601890[907] = GbSave_CountSeenSpecies(D_88006868);
+    D_88601890[908] = GbSave_CountOwnedSpecies(D_88006868);
+    D_88601890[909] = GbSave_CountSpeciesInPartyAndBoxes(D_88006868);
     _bzero(D_88601890 + 879, 26);
     D_88601890[911] = 0;
     D_88601890[910] = D_88601890[911];

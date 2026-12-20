@@ -24,13 +24,13 @@ void fragment3_main(void *arg0) {
 
 /* mkdraft:func_81A00074 begin */
 extern s32 func_8005A228(s32);
-extern s32 func_8005B120(s32);
+extern s32 GbSave_CommitAll(s32);
 
 // Per-frame update of the Transfer Pak save handshake behind the fragment's message box, the same
 // state machine as func_88103DC8: field 0 is the state, 4 its countdown, 8 the result index,
 // 0xC the port copy of arg1 and 0x14 the message box visibility that func_81A0022C reads.
 // Field 0x10 gates the whole body until its counter reaches 3, and 0x14 stays set only while no
-// transfer completed this frame. State 0 starts a save flush with func_8005B120: a set result
+// transfer completed this frame. State 0 starts a save flush with GbSave_CommitAll: a set result
 // means the flush finished without a pak (sound 0x11, result -1), otherwise state 1 waits on
 // func_8005A228 to pick the result index. State 2 counts field 4 down, sounding 0x14A at 1 and
 // returning to state 0 at or below 0. GbTower_CheckPakRemoved runs once the state is 0 again, and
@@ -71,7 +71,7 @@ s32 func_81A00074(void *arg0, s32 arg1) {
         }
     }
     if (*(s32 *)((u8 *)arg0 + 0) == 0) {
-        result = func_8005B120(arg1);
+        result = GbSave_CommitAll(arg1);
         if (result != 0) {
             func_800226C0(0x11);
             *(s32 *)((u8 *)arg0 + 8) = -1;

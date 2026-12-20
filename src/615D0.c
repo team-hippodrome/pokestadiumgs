@@ -603,7 +603,7 @@ void func_800620E8(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
     s0 = arg0;
     if (s0->mode == 1) {
-        func_8005D2BC(s0->deckType, s0->port, s0->slot, 0);
+        GbSave_TruncateRecordCount(s0->deckType, s0->port, s0->slot, 0);
     }
     if (s0->mode != 0) {
         s0->dirty = s0->dirty | 1;

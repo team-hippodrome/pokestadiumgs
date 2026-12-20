@@ -9,10 +9,10 @@
 void func_86C00020(void) {
     fragment3_main(D_86C00350);
     func_81A005F0(D_86C00350);
-    func_8005A0B4(0);
-    func_8005A0B4(1);
-    func_8005A0B4(2);
-    func_8005A0B4(3);
+    GbSave_LoadMainSaveAndBoxSpecies(0);
+    GbSave_LoadMainSaveAndBoxSpecies(1);
+    GbSave_LoadMainSaveAndBoxSpecies(2);
+    GbSave_LoadMainSaveAndBoxSpecies(3);
 }
 
 extern void BgStage_DrawFrame(void);
