@@ -51,7 +51,7 @@ void func_8250498C(void) {
     sp1C = D_825087F0;
     BgStage_DrawFrame();
     func_800468A0((*(s32 *)((u8 *)(sp1C) + (0))));
-    func_800503A4((*(s32 *)((u8 *)(sp1C) + (4))));
+    UiTree_Draw((*(s32 *)((u8 *)(sp1C) + (4))));
     func_8250483C();
     func_80008648();
 }

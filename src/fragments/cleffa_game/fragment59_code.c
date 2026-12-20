@@ -2898,7 +2898,7 @@ extern void func_8690C7F0(s32);
 
 extern s32 Texture_Draw(s32, s32, s32, s32, s32);
 
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
 
@@ -3414,11 +3414,11 @@ case 0:
 case 1:
 case 2:
 case 3:
-    func_800503A4(((s32 *)&D_8690FAC0)[index]);
+    UiTree_Draw(((s32 *)&D_8690FAC0)[index]);
     func_8690C7F0(index);
     break;
 case 4:
-    func_800503A4(((s32 *)&D_8690FAC0)[index]);
+    UiTree_Draw(((s32 *)&D_8690FAC0)[index]);
     break;
 }
 if (timer < 84 && timer >= 12) {
@@ -3672,7 +3672,7 @@ void func_8690941C(void) {
 }
 
 extern void func_87F0A6C8(s32, s32, s32 *, s32 *);
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 void func_86909EAC(void) {
     s32 var_v0;
     s32 color1;
@@ -3688,13 +3688,13 @@ void func_86909EAC(void) {
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
     } else if (var_v0 < 90) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
         func_8690CA50();
     } else {
         *(s32 *)(D_8691A2A0 + 0x70) = 0;
@@ -3934,17 +3934,17 @@ void func_8690AA64(void) {
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FAB8, 0x50503543, &color1, &color2);
-        func_800503A4(D_8690FAB8);
+        UiTree_Draw(D_8690FAB8);
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
     } else if (state < 210) {
         *(s32 *)(D_8691A2A0 + 0x70) = 1;
         color1 = 0xFFB400FF;
         color2 = 0x000096FF;
         func_87F0A6C8(D_8690FAB8, 0x50503543, &color1, &color2);
-        func_800503A4(D_8690FAB8);
+        UiTree_Draw(D_8690FAB8);
         func_87F0A6C8(D_8690FABC, 0x50503643, &color1, &color2);
-        func_800503A4(D_8690FABC);
+        UiTree_Draw(D_8690FABC);
         func_8690CA50();
     } else if (state < 290) {
         *(s32 *)(D_8691A2A0 + 0x70) = 0;
@@ -4658,7 +4658,7 @@ extern s32 func_87F0A688(s32, s32, s32);
 // is under 10, a tens/ones pair of fields (PA1M/PA2M) on D_8690FAB0 + 4
 // otherwise. Both layouts color their fields through func_87F0A6C8 with
 // color words 0xFFB400FF and 0x96FF, store the digits with func_87F0A688,
-// and finish with func_800503A4. PB7M receives 3 when the displayed digit is
+// and finish with UiTree_Draw. PB7M receives 3 when the displayed digit is
 // 0, 1, 6 or 8, 0 for 3, and 1 otherwise. The (u8 *)&D_8690FAB0 casts keep
 // one cached base register for both word loads.
 void func_8690CA50(void) {
@@ -4688,7 +4688,7 @@ void func_8690CA50(void) {
             func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (0))), 0x5042374D, 1);
             break;
         }
-        func_800503A4((*(s32 *)((u8 *)(&D_8690FAB0) + (0))));
+        UiTree_Draw((*(s32 *)((u8 *)(&D_8690FAB0) + (0))));
         return;
     }
     func_87F0A6C8((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x50503743, &color1, &color2);
@@ -4712,7 +4712,7 @@ void func_8690CA50(void) {
         func_87F0A688((*(s32 *)((u8 *)(&D_8690FAB0) + (4))), 0x5042374D, 1);
         break;
     }
-    func_800503A4((*(s32 *)((u8 *)(&D_8690FAB0) + (4))));
+    UiTree_Draw((*(s32 *)((u8 *)(&D_8690FAB0) + (4))));
 }
 
 // Copies a camera pose from the D_86919D00 table into the object

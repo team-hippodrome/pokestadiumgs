@@ -57,9 +57,9 @@ void func_80065F50(void) {
         Display_ClearFramebufferLine(1);
         Display_WaitForFrames(3);
         Audio_SetProcessingEnabled(1);
-        func_80050994(&sp40);
+        GbTower_Start(&sp40);
         s0 = GbTower_RecvExitMesg();
-        func_80050B40(&sp40);
+        GbTower_Stop(&sp40);
         Display_ClearFramebufferLine(1);
         Display_WaitForFrames(3);
         Audio_SetProcessingEnabled(0);

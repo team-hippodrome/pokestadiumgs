@@ -570,7 +570,7 @@ void TextNumber_DrawCallback(s32 phase, void *record) {
         *(u16 *)(node + 2) &= 0xFFFD;
         break;
     case 1:
-        func_800504BC(coordinates);
+        UiTree_GetDrawOrigin(coordinates);
         x = *(s16 *)(node + 8) + coordinates[0];
         y = *(s16 *)(node + 10) + coordinates[1];
         color = *(TextCallbackColorBytes *)(node + 40);
@@ -597,7 +597,7 @@ s32 TextLabel_DrawCallback(s32 phase, void *record) {
         break;
     case 1:
         if (((u32)node == (u32)D_8AB11D00) && (text == NULL)) { text = (char *)D_8AB11400; }
-        func_800504BC(coordinates);
+        UiTree_GetDrawOrigin(coordinates);
         x = *(s16 *)(node + 8) + coordinates[0];
         y = *(s16 *)(node + 10) + coordinates[1];
         foreground = *(TextCallbackColorBytes *)(node + 40);
@@ -671,7 +671,7 @@ s32 func_8AB01C04(s32 mode, void *record) {
         *(u16 *)((u8 *)preserved + 2) = *(u16 *)((u8 *)preserved + 2) & 0xFFFD;
         break;
     case 1:
-        func_800504BC(values);
+        UiTree_GetDrawOrigin(values);
         first = *(s16 *)((u8 *)preserved + 8) + values[0];
         second = *(s16 *)((u8 *)preserved + 0xA) + values[1];
         func_8AB019B8(first, second, preserved);
@@ -710,7 +710,7 @@ s32 func_8AB01C88(s32 arg0, u8 *arg1) {
             // Diff score 3408 with the statements unwrapped, 3208 in a bare block, 0 with
             // this wrapper.
             if (1) {
-                func_800504BC(coordinates);
+                UiTree_GetDrawOrigin(coordinates);
                 xy[1] = *(s16 *)(arg1 + 8) + coordinates[0];
                 xy[0] = *(s16 *)(arg1 + 0xA) + coordinates[1];
                 gSPDisplayList(D_800D0510++, D_80094E00);

@@ -35,7 +35,7 @@ typedef struct F17TransitionRecord {
 } F17TransitionRecord;
 extern s16 sCursorPosX, sCursorPosY;
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 /* mkdraft:AreaSelect_InitFadeState begin */
 extern s32 StageContext_GetFadeMode(void);
 
@@ -443,10 +443,10 @@ void AreaSelect_InitMascotSpriteGroups(s32 arg0) {
 extern void Save_GetOptions(u8 *);
 extern s32 func_800562B8(s32);
 extern void AreaSelect_InitFadeState(void);
-extern s32 func_8005049C(s32, s32);
+extern s32 UiTree_FindNode(s32, s32);
 extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
-extern void func_8005053C(s32, u8 *);
-extern void func_80050578(s32, void *);
+extern void UiImageNode_SetAnimationCursor(s32, u8 *);
+extern void UiImageNode_PlayAnimation(s32, void *);
 extern s32 AreaSelect_OptionTextColorCb(s32, void *);
 extern s32 AreaSelect_MessageWindowSlideCb(s32, void *);
 
@@ -505,60 +505,60 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
     sSubMenuUiTree = func_8004EB58(temp_v0, (sSceneContext->unk_18));
     MainPool_FinalizeAllocation((struct S1_MemoryBlock *) temp_v0);
     for (var_s1 = 0; var_s1 < 3; var_s1++) {
-        func_8004E308(func_8005049C(sAreaSelectMainUiTree, var_s1 + 0x47544530), AreaSelect_GateNodeCb, var_s1);
+        func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, var_s1 + 0x47544530), AreaSelect_GateNodeCb, var_s1);
     }
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6572616E), AreaSelect_TitleTextNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x635F725F), AreaSelect_RoundToggleIconNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x73745F6D), AreaSelect_RoundToggleTextNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x66757369), AreaSelect_OptionPanelColorCb, 3);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6F70746E), AreaSelect_OptionPanelColorCb, 4);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x636F6D69), AreaSelect_OptionPanelColorCb, 5);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x66755F6D), AreaSelect_OptionTextColorCb, 3);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6F705F6D), AreaSelect_OptionTextColorCb, 4);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x636F5F6D), AreaSelect_OptionTextColorCb, 5);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x63617274), (s32 (*)(s32, void *)) AreaSelect_MobileIconNodeCb, 0);
-    func_8004E308(func_8005049C(sAreaSelectMainUiTree, 0x6D6F5F6C), (s32 (*)(s32, void *)) AreaSelect_MobileFlashNodeCb, 0);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x6572616E), AreaSelect_TitleTextNodeCb, 0);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x635F725F), AreaSelect_RoundToggleIconNodeCb, 0);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x73745F6D), AreaSelect_RoundToggleTextNodeCb, 0);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x66757369), AreaSelect_OptionPanelColorCb, 3);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x6F70746E), AreaSelect_OptionPanelColorCb, 4);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x636F6D69), AreaSelect_OptionPanelColorCb, 5);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x66755F6D), AreaSelect_OptionTextColorCb, 3);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x6F705F6D), AreaSelect_OptionTextColorCb, 4);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x636F5F6D), AreaSelect_OptionTextColorCb, 5);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x63617274), (s32 (*)(s32, void *)) AreaSelect_MobileIconNodeCb, 0);
+    func_8004E308(UiTree_FindNode(sAreaSelectMainUiTree, 0x6D6F5F6C), (s32 (*)(s32, void *)) AreaSelect_MobileFlashNodeCb, 0);
     func_8004E308(sMessageWindowUiTree, AreaSelect_MessageWindowSlideCb, 0);
-    func_8004E308(func_8005049C(sMessageWindowUiTree, 0x4D57494E), AreaSelect_MessageWindowPanelCb, 0);
-    func_8004E308(func_8005049C(sMessageWindowUiTree, 0x4D534731), AreaSelect_MessageTextCb, 0);
+    func_8004E308(UiTree_FindNode(sMessageWindowUiTree, 0x4D57494E), AreaSelect_MessageWindowPanelCb, 0);
+    func_8004E308(UiTree_FindNode(sMessageWindowUiTree, 0x4D534731), AreaSelect_MessageTextCb, 0);
     for (var_s1 = 0; var_s1 != 2; var_s1++) {
-        func_8004E308(func_8005049C(sSubMenuUiTree, var_s1 + 0x736C6630), AreaSelect_SubmenuPageNodeCb, var_s1);
+        func_8004E308(UiTree_FindNode(sSubMenuUiTree, var_s1 + 0x736C6630), AreaSelect_SubmenuPageNodeCb, var_s1);
     }
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x31703170), AreaSelect_PlayerModeTextNodeCb, 0);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x32703270), AreaSelect_PlayerModeTextNodeCb, 1);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x796F7761), AreaSelect_DifficultyTextNodeCb, 0);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x66757475), AreaSelect_DifficultyTextNodeCb, 1);
-    func_8004E308(func_8005049C(sSubMenuUiTree, 0x7475796F), AreaSelect_DifficultyTextNodeCb, 2);
-    node = func_8005049C(sSubMenuUiTree, 0x31705F6D);
+    func_8004E308(UiTree_FindNode(sSubMenuUiTree, 0x31703170), AreaSelect_PlayerModeTextNodeCb, 0);
+    func_8004E308(UiTree_FindNode(sSubMenuUiTree, 0x32703270), AreaSelect_PlayerModeTextNodeCb, 1);
+    func_8004E308(UiTree_FindNode(sSubMenuUiTree, 0x796F7761), AreaSelect_DifficultyTextNodeCb, 0);
+    func_8004E308(UiTree_FindNode(sSubMenuUiTree, 0x66757475), AreaSelect_DifficultyTextNodeCb, 1);
+    func_8004E308(UiTree_FindNode(sSubMenuUiTree, 0x7475796F), AreaSelect_DifficultyTextNodeCb, 2);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x31705F6D);
     func_8004E308(node, AreaSelect_PlayerModeIconNodeCb, 0);
-    func_8005053C(node, &sSubMenuIconCursor0);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x3270306D);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor0);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x3270306D);
     func_8004E308(node, AreaSelect_PlayerModeIconNodeCb, 1);
-    func_8005053C(node, &sSubMenuIconCursor1);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x3270316D);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor1);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x3270316D);
     func_8004E308(node, AreaSelect_PlayerModeIconNodeCb, 1);
-    func_8005053C(node, &sSubMenuIconCursor2);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x6D615F30);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor2);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x6D615F30);
     func_8004E308(node, AreaSelect_DifficultyIconNodeCb, 0);
-    func_8005053C(node, &sSubMenuIconCursor3);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x6D615F31);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor3);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x6D615F31);
     func_8004E308(node, AreaSelect_DifficultyIconNodeCb, 1);
-    func_8005053C(node, &sSubMenuIconCursor4);
-    func_80050578(node, &sSubMenuIconAnimDesc);
-    node = func_8005049C(sSubMenuUiTree, 0x6D615F32);
+    UiImageNode_SetAnimationCursor(node, &sSubMenuIconCursor4);
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc);
+    node = UiTree_FindNode(sSubMenuUiTree, 0x6D615F32);
     func_8004E308(node, AreaSelect_DifficultyIconNodeCb, 2);
-    func_8005053C(node, sSubMenuIconCursor5);
+    UiImageNode_SetAnimationCursor(node, sSubMenuIconCursor5);
     // Layout is load-bearing for IDO 7.1 here: the head statements below stay on
     // one source line, and the `do { ... } while (0)` keeps the row-pointer setup
     // as one statement; splitting either changes the register allocation.
     // The byte offset is added with `+=` on a pointer copy because
     // `temp_v1 + off` emits `addu idx,base`, while the increment emits
     // `addu base,idx`.
-    func_80050578(node, &sSubMenuIconAnimDesc); var_s2_2 = sOptionsSaveData + 0x18; do { (*(s16 *)((u8 *)(var_s2_2) + 0xC)) = 0; var_s1 = 0; loop_11: if (var_s2_2 == (u8 *)&sBackdropFadeStateAlias) {
+    UiImageNode_PlayAnimation(node, &sSubMenuIconAnimDesc); var_s2_2 = sOptionsSaveData + 0x18; do { (*(s16 *)((u8 *)(var_s2_2) + 0xC)) = 0; var_s1 = 0; loop_11: if (var_s2_2 == (u8 *)&sBackdropFadeStateAlias) {
             tag = 0x57503030;
         } else {
             tag = 0x43483030;
@@ -566,7 +566,7 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
         sprintf(sp5C, "%02d", var_s1);
         digits = (sp5C[0] << 8) | sp5C[1];
         tag = (tag & 0xFFFF0000) | (digits & 0xFFFF);
-        node = func_8005049C(sAreaSelectMainUiTree, tag);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, tag);
         var_s1 += 1;
         if (node != 0) {
             do { temp_v1 = var_s2_2 + 0xC; } while (0);
@@ -596,71 +596,71 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
     ModelRenderer_InitDisplayRoots();
     AreaSelect_InitMascotSpriteGroups(arg1);
     AreaSelect_InitCursor(arg1, 0);
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F74);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F74);
     if (node != 0) {
         AreaSelect_GetAreaCursorPosition(0, sp80);
         sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
         AreaSelect_SetAreaCursorOffset(0, sp80);
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F77);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F77);
     if (node != 0) {
         AreaSelect_GetAreaCursorPosition(1, sp80);
         sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
         AreaSelect_SetAreaCursorOffset(1, sp80);
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F65);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F65);
     if (node != 0) {
         AreaSelect_GetAreaCursorPosition(2, sp80);
         sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
         AreaSelect_SetAreaCursorOffset(2, sp80);
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6D745F66);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6D745F66);
     if (node != 0) {
         sp80[0] = (*(s16 *)((u8 *)(node) + 8));
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
         AreaSelect_SetAreaCursorPosition(3, sp80);
-        node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F66);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F66);
         if (node != 0) {
             sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
             sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
             AreaSelect_SetAreaCursorOffset(3, sp80);
         }
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6D745F6F);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6D745F6F);
     if (node != 0) {
         sp80[0] = (*(s16 *)((u8 *)(node) + 8));
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
         AreaSelect_SetAreaCursorPosition(4, sp80);
-        node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F6F);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F6F);
         if (node != 0) {
             sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
             sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
             AreaSelect_SetAreaCursorOffset(4, sp80);
         }
     }
-    node = func_8005049C(sAreaSelectMainUiTree, 0x6D745F63);
+    node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6D745F63);
     if (node != 0) {
         sp80[0] = (*(s16 *)((u8 *)(node) + 8));
         sp80[1] = (*(s16 *)((u8 *)(node) + 0xA));
         AreaSelect_SetAreaCursorPosition(5, sp80);
-        node = func_8005049C(sAreaSelectMainUiTree, 0x6B6E5F63);
+        node = UiTree_FindNode(sAreaSelectMainUiTree, 0x6B6E5F63);
         if (node != 0) {
             sp80[0] = (*(s16 *)((u8 *)(node) + 8)) - sp80[0];
             sp80[1] = (*(s16 *)((u8 *)(node) + 0xA)) - sp80[1];
             AreaSelect_SetAreaCursorOffset(5, sp80);
         }
     }
-    AreaSelect_InitMessageWindowAnim(func_8005049C(sMessageWindowUiTree, 0x4D57494E));
+    AreaSelect_InitMessageWindowAnim(UiTree_FindNode(sMessageWindowUiTree, 0x4D57494E));
     AreaSelect_InitConfirmBurst();
     AreaSelect_InitLandingEffectPool();
     AreaSelect_InitSuspendPrompt((((s32)sSceneContext->unk_20)) + 8);
 }
 
 /* mkdraft:AreaSelect_DrawPromptTextNode begin */
-extern u8 func_80050518(u8);
+extern u8 UiText_GetAlignment(u8);
 
 /* Manually draws the saved 'eran' ('Please Select') text node above the rest of the scene, supporting two-cycle gradient colors when primary != secondary. */
 void AreaSelect_DrawPromptTextNode(void) {
@@ -689,7 +689,7 @@ void AreaSelect_DrawPromptTextNode(void) {
     }
 
     if (result) {
-        switch (func_80050518(obj[0x27])) {
+        switch (UiText_GetAlignment(obj[0x27])) {
             case 2:
                 Font_Printf(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), result);
                 break;
@@ -716,14 +716,14 @@ extern void BgStage_DrawFrame();
 void AreaSelect_DrawScene(void) {
     BgStage_DrawFrame();
     AreaSelect_DrawBackdrop();
-    func_800503A4(sAreaSelectMainUiTree);
+    UiTree_Draw(sAreaSelectMainUiTree);
     Geo_RenderRootNode(sSceneRootGeoNode);
     AreaSelect_DrawBackdropFadeOverlay();
     AreaSelect_DrawMessageAndSubmenu();
     AreaSelect_DrawLandingEffects();
     AreaSelect_DrawConfirmBurst();
     AreaSelect_DrawPromptTextNode();
-    func_800503A4((*(s32 *)((u8 *)sSceneContext + 0x1C)));
+    UiTree_Draw((*(s32 *)((u8 *)sSceneContext + 0x1C)));
     AreaSelect_DrawSuspendPrompt();
     if (sSceneFlags & 1) {
         sSlowkingAnimAngle += 0x200;

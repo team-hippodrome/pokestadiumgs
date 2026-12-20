@@ -14,7 +14,7 @@ s32 func_8AF1B960(s32 arg0, u8 *arg1) {
         case 0:
             break;
         case 1:
-            func_800504BC(position);
+            UiTree_GetDrawOrigin(position);
             D_8AF37560 = *(s16 *)(arg1 + 8) + position[0];
             D_8AF37562 = *(s16 *)(arg1 + 0xA) + position[1];
             break;

@@ -339,7 +339,7 @@ s32 TextMode8_UpdateState(s32 state) {
 }
 
 void TextMode8_DrawState(s32 state) {
-    func_800503A4(D_8AB16FA0);
+    UiTree_Draw(D_8AB16FA0);
     switch (state) {
     case 34:
         func_8AB0E21C(2);

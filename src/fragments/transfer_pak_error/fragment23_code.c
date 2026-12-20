@@ -73,7 +73,7 @@ void func_82A00020(void)
 
 s32 func_82A00178(s32 arg0, u8 *arg1) {
     if ((arg0 != 0) && (arg0 == 1) && (func_800506A4(arg1) != 0)) {
-        func_80050578(arg1, D_82A01898[guRandom() & 3]);
+        UiImageNode_PlayAnimation(arg1, D_82A01898[guRandom() & 3]);
     }
     return 0;
 }
@@ -192,7 +192,7 @@ s32 func_82A007A0(s32 arg0, u8 *arg1) {
         p = D_82A01990;
         if (D_82A01A0A[idx * 4] != 0) {
             entry = p + idx * 4;
-            func_800504BC((s16 *)((u8 *)entry + 0xC));
+            UiTree_GetDrawOrigin((s16 *)((u8 *)entry + 0xC));
             *(s16 *)((u8 *)entry + 0xC) += *(s16 *)(arg1 + 8) + 9;
             *(s16 *)((u8 *)entry + 0xE) += *(s16 *)(arg1 + 0xA) + 14;
         } else {
@@ -442,28 +442,28 @@ void func_82A00C84(s32 arg0, s32 arg1) {
     sState.sceneB = func_8004EB58(pool, sState.modelB);
     sState.sceneC = func_8004EB58(pool, sState.modelC);
     MainPool_FinalizeAllocation(pool);
-    func_8004E308(func_8005049C(sState.sceneA, 0x4D534730), func_82A0089C, 0); // 'MSG0'
-    node = func_8005049C(sState.sceneB, 0x45594553); // 'EYES'
+    func_8004E308(UiTree_FindNode(sState.sceneA, 0x4D534730), func_82A0089C, 0); // 'MSG0'
+    node = UiTree_FindNode(sState.sceneB, 0x45594553); // 'EYES'
     func_8004E308(node, func_82A00178, 0);
-    func_8005053C(node, D_82A01A18);
-    func_80050578((u8 *)node, D_82A01898[0]);
+    UiImageNode_SetAnimationCursor(node, D_82A01A18);
+    UiImageNode_PlayAnimation((u8 *)node, D_82A01898[0]);
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C(sState.sceneC, 0x504C4731 + i), func_82A007A0, i); // 'PLG1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x434E5431 + i), func_82A005D8, i); // 'CNT1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x53445731 + i), func_82A0083C, i); // 'SDW1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x47425531 + i), func_82A00ABC, i); // 'GBU1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x504C4731 + i), func_82A007A0, i); // 'PLG1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x434E5431 + i), func_82A005D8, i); // 'CNT1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x53445731 + i), func_82A0083C, i); // 'SDW1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x47425531 + i), func_82A00ABC, i); // 'GBU1'
     }
-    func_8004E308(func_8005049C(sState.sceneC, 0x57494E30), func_82A00784, 0); // 'WIN0'
-    func_8004E308(func_8005049C(sState.sceneC, 0x4D534730), func_82A00784, 0); // 'MSG0'
-    func_8004E308(func_8005049C(sState.sceneC, 0x57494E31), func_82A00784, 0); // 'WIN1'
-    func_8004E308(func_8005049C(sState.sceneC, 0x4D534731), func_82A00784, 0); // 'MSG1'
-    func_8004E308(func_8005049C(sState.sceneC, 0x4142544E), func_82A00784, 0); // 'ABTN'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x57494E30), func_82A00784, 0); // 'WIN0'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x4D534730), func_82A00784, 0); // 'MSG0'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x57494E31), func_82A00784, 0); // 'WIN1'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x4D534731), func_82A00784, 0); // 'MSG1'
+    func_8004E308(UiTree_FindNode(sState.sceneC, 0x4142544E), func_82A00784, 0); // 'ABTN'
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C(sState.sceneC, 0x47424431 + i), func_82A00784, 0); // 'GBD1'
-        func_8004E308(func_8005049C(sState.sceneC, 0x4E414D30 + i), func_82A00784, 0); // 'NAM0'
-        func_8004E308(func_8005049C(sState.sceneC, 0x49443030 + i), func_82A00784, 0); // 'ID00'
-        func_8004E308(func_8005049C(sState.sceneC, 0x45525230 + i), func_82A00784, 0); // 'ERR0'
-        func_8004E308(func_8005049C(sState.sceneC, 0x57415030 + i), func_82A00784, 0); // 'WAP0'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x47424431 + i), func_82A00784, 0); // 'GBD1'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x4E414D30 + i), func_82A00784, 0); // 'NAM0'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x49443030 + i), func_82A00784, 0); // 'ID00'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x45525230 + i), func_82A00784, 0); // 'ERR0'
+        func_8004E308(UiTree_FindNode(sState.sceneC, 0x57415030 + i), func_82A00784, 0); // 'WAP0'
     }
 }
 
@@ -559,9 +559,9 @@ extern void func_82A011E4(s16, s16, s32, Gfx **);
 void func_82A015C0(void) {
     BgStage_DrawFrame();
     func_82A01098();
-    func_800503A4(D_82A019C0);
-    func_800503A4(D_82A019B8);
-    func_800503A4(D_82A019BC);
+    UiTree_Draw(D_82A019C0);
+    UiTree_Draw(D_82A019B8);
+    UiTree_Draw(D_82A019BC);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_82A011E4(D_82A01998, D_82A0199A, 1, &D_800D0510);
     func_80008648();

@@ -225,7 +225,7 @@ s32 func_8AB0896C(s32 arg0) {
     return arg0;
 }
 
-extern void func_800503A4(u8 *arg0);
+extern void UiTree_Draw(u8 *arg0);
 extern s32 func_8AB09A28(s32 arg0);
 // Unprototyped on purpose: the file's own matched definition is
 // `s32 func_8AB09FBC(void)` (it returns 0x1C and ignores $a0), but the retail
@@ -262,7 +262,7 @@ void func_8AB08B14(s32 arg0) {
     extern s32 func_8AB0A720(s32);
     extern s32 func_8AB0A8D4(s32);
 
-    func_800503A4((s32)D_8AB16A40);
+    UiTree_Draw((s32)D_8AB16A40);
     switch (arg0) {
         case 19:
             func_8AB08C6C(2);

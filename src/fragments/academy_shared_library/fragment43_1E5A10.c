@@ -109,9 +109,9 @@ s32 func_8AC00270(s32 arg0, u8 *arg1)
   switch (arg0)
   {
     case 0:
-      func_8005053C(arg1, &D_8AC081F8);
+      UiImageNode_SetAnimationCursor(arg1, &D_8AC081F8);
       new_var = &D_8AC07C00;
-      func_80050578(arg1, (s32) new_var);
+      UiImageNode_PlayAnimation(arg1, (s32) new_var);
       break;
     case 1:
       break;
@@ -376,7 +376,7 @@ void func_8AC00DF4(s32 arg0) {
             // FAKE: masking the u16 is a no-op that keeps the masked copy in its own register;
             // diff score 80 without it.
             tag = (tag & 0xFFFF0000) | (digits & 0xFFFF);
-            node = func_8005049C(arg0, tag);
+            node = UiTree_FindNode(arg0, tag);
             if (node != 0) {
                 (&D_8AC08528)[D_8AC08524] = (void *)node;
                 *(u16 *)(node + 2) |= 2;
@@ -848,7 +848,7 @@ extern s32 func_8AC02564(s32, void *);
 s32 func_8AC02564(s32 arg0, void *arg1) {
     u8 *s0 = *(u8 **)((u8 *)arg1 + 0x20);
     u8 *v1 = *(u8 **)s0;
-    func_800504BC((s16 *)&D_8AC099BC);
+    UiTree_GetDrawOrigin((s16 *)&D_8AC099BC);
     *(s16 *)(s0 + 0xE) = *(s16 *)(v1 + 8) + *(s16 *)&D_8AC099BC;
     *(s16 *)(s0 + 0x10) = *(s16 *)(v1 + 0xA) + ((s16 *)&D_8AC099BC)[1];
 
@@ -956,7 +956,7 @@ s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
         arg1->flags &= 0xFFFD;
         break;
     case 1:
-        func_800504BC(&sp38);
+        UiTree_GetDrawOrigin(&sp38);
         sp3E = sp38 + arg1->x;
         sp3C = sp3A + arg1->y;
         sp28 = *(struct Fragment43PackedWord *)((u8 *)arg1 + 0x28);
@@ -983,7 +983,7 @@ s32 func_8AC02998(s32 arg0, void *arg1) {
             (*(s32 *)((u8 *)(temp_v1) + (0x10))) = ResourceManager_GetTexture((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
             break;
         case 1:
-            func_800504BC((s16 *)(&D_8AC099BC));
+            UiTree_GetDrawOrigin((s16 *)(&D_8AC099BC));
             (*(s16 *)((u8 *)(temp_v1) + (8))) = (*(s16 *)((u8 *)(arg1) + (8))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (0)));
             (*(s16 *)((u8 *)(temp_v1) + (0xA))) = (*(s16 *)((u8 *)(arg1) + (0xA))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (2)));
             break;
@@ -1012,7 +1012,7 @@ s32 Fragment43_SecondaryTextureCallback(s32 arg0, void *arg1) {
         break;
     case 1:
         if (node->flags & 2) {
-            func_800504BC((s16 *)&D_8AC099BC);
+            UiTree_GetDrawOrigin((s16 *)&D_8AC099BC);
             state->x = *(s16 *)&D_8AC099BC + node->x;
             state->y = ((s16 *)&D_8AC099BC)[1] + node->y;
             if (state->y > 0) {
@@ -1064,7 +1064,7 @@ s32 func_8AC02D04(s32 arg0, void *arg1) {
             (*(s32 *)((u8 *)(temp_v1) + (0x10))) = ResourceManager_GetTexture((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
             break;
         case 1:
-            func_800504BC((s16 *)(&D_8AC099BC));
+            UiTree_GetDrawOrigin((s16 *)(&D_8AC099BC));
             (*(s16 *)((u8 *)(temp_v1) + (8))) = (*(s16 *)((u8 *)(arg1) + (8))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (0)));
             (*(s16 *)((u8 *)(temp_v1) + (0xA))) = (*(s16 *)((u8 *)(arg1) + (0xA))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (2)));
             break;
@@ -1093,7 +1093,7 @@ s32 Fragment43_DualTextureCallback(s32 arg0, void *arg1) {
         break;
     case 1:
         if (node->flags & 2) {
-            func_800504BC((s16 *)&D_8AC099BC);
+            UiTree_GetDrawOrigin((s16 *)&D_8AC099BC);
             state->x = *(s16 *)&D_8AC099BC + node->x;
             state->y = ((s16 *)&D_8AC099BC)[1] + node->y;
             if (state->y > 0) {
@@ -1135,7 +1135,7 @@ s32 func_8AC03050(s32 arg0, void *arg1) {
             (*(s32 *)((u8 *)(temp_v1) + (0x10))) = ResourceManager_GetTexture((*(u16 *)((u8 *)(arg1) + (0x24))), (*(u16 *)((u8 *)(arg1) + (0x26))));
             break;
         case 1:
-            func_800504BC((s16 *)(&D_8AC099BC));
+            UiTree_GetDrawOrigin((s16 *)(&D_8AC099BC));
             (*(s16 *)((u8 *)(temp_v1) + (8))) = (*(s16 *)((u8 *)(arg1) + (8))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (0)));
             (*(s16 *)((u8 *)(temp_v1) + (0xA))) = (*(s16 *)((u8 *)(arg1) + (0xA))) + (*(s16 *)((u8 *)(&D_8AC099BC) + (2)));
             break;
@@ -1165,7 +1165,7 @@ s32 Fragment43_ClippedTextureCallback(s32 arg0, void *arg1) {
         break;
     case 1:
         if (node->flags & 2) {
-            func_800504BC((s16 *)&D_8AC099BC);
+            UiTree_GetDrawOrigin((s16 *)&D_8AC099BC);
             state->x = *(s16 *)&D_8AC099BC + node->x;
             state->y = ((s16 *)&D_8AC099BC)[1] + node->y;
             if ((state->top < 480) && (state->y + state->height > 0)) {
@@ -1228,7 +1228,7 @@ s32 func_8AC033B8(s32 arg0, void *arg1) {
     case 0:
         break;
     case 1:
-        func_800504BC(pos);
+        UiTree_GetDrawOrigin(pos);
         quad = arg1;
         x = quad->x + pos[0];
         y = quad->y + pos[1];
@@ -1299,7 +1299,7 @@ s32 Fragment43_FillRectangleCallback(s32 arg0, void *arg1) {
     case 0:
         break;
     case 1:
-        func_800504BC(pos);
+        UiTree_GetDrawOrigin(pos);
         x = *(s16 *)((u8 *)arg1 + 8) + pos[0];
         y = *(s16 *)((u8 *)arg1 + 10) + pos[1];
         w = *(s16 *)((u8 *)arg1 + 12);
@@ -1320,7 +1320,7 @@ s32 func_8AC03AFC(s32 arg0, void *arg1) {
     s32 pad; // FAKE
     s32 unused; // FAKE
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(pos);
+        UiTree_GetDrawOrigin(pos);
         {
             s16 x;
             Color_RGBA8 color;
@@ -1409,7 +1409,7 @@ s32 func_8AC03D24(s32 arg0, void *arg1)
         s->flags &= ~2;
         break;
     case 1:
-        func_800504BC(pos);
+        UiTree_GetDrawOrigin(pos);
         x = pos[0] + s->x;
         y = pos[1] + s->y;
         w = s->w;
@@ -1467,7 +1467,7 @@ extern void func_8AC03F64(s32, s32, s32, Color_RGBA8);
 s32 func_8AC0444C(s32 arg0, void *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
         {
             s16 x;
             Color_RGBA8 color;
@@ -1486,7 +1486,7 @@ s32 func_8AC0444C(s32 arg0, void *arg1) {
 s32 func_8AC044DC(s32 arg0, void *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
         {
             s16 x;
             Color_RGBA8 color;
@@ -1506,7 +1506,7 @@ extern void func_8AC04154(s32, s32, s32, s32, Color_RGBA8);
 s32 func_8AC0456C(s32 arg0, void *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
         {
             s16 x;
             s16 y;
@@ -1635,7 +1635,7 @@ s32 func_8AC049A8(s32 arg0, void *arg1) {
 
     st = *(F43_49A8State **)((u8 *)arg1 + 0x20);
     D_8AC07DDC = *(s32 *)((u8 *)arg1 + 4);
-    func_800504BC(pos);
+    UiTree_GetDrawOrigin(pos);
     switch (arg0) {
     case 0:
         res = (u8 *)ResourceManager_GetTexture(*(u16 *)((u8 *)st + 0x24), *(u16 *)((u8 *)st + 0x26));
@@ -2190,7 +2190,7 @@ s32 func_8AC06D8C(s32 arg0, s32 arg1) {
     s32 result;
     F43LookupFailure *state = &sLookupFailure;
 
-    result = func_8005049C(arg0, arg1);
+    result = UiTree_FindNode(arg0, arg1);
     if (result == 0) {
         state->unk_04 = 0;
         state->id = arg1;

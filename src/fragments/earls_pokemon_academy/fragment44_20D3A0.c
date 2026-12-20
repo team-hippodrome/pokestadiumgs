@@ -24,7 +24,7 @@ s32 func_8AF1F130(s32 arg0, Func8AF1F130Arg *arg1) {
             var_v1 = 1;
         }
         if (var_v1 != 0) {
-            func_800504BC(scratch.angles);
+            UiTree_GetDrawOrigin(scratch.angles);
             {
                 s16 x;
                 s16 y;
@@ -53,7 +53,7 @@ s32 func_8AF1F1F0(s32 arg0, u8 *arg1) {
     s16 w;
     ptr = *(s32 **)(arg1 + 0x20);
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
         x = *(s16 *)(arg1 + 8) + scratch.angles[0];
         y = *(s16 *)(arg1 + 10) + scratch.angles[1];
         z = *(s16 *)(arg1 + 12);
@@ -87,7 +87,7 @@ s32 func_8AF1F294(s32 arg0, Func8AF1F130Arg *arg1) {
         return 0;
     }
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(angles);
+        UiTree_GetDrawOrigin(angles);
         {
             s16 x;
             s16 y;

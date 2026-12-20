@@ -200,7 +200,7 @@ void func_87E0F740(u8 *arg0, s32 arg1) {
     *(s32 *)arg0 = 0;
 }
 
-extern void func_800504BC(s16 *);
+extern void UiTree_GetDrawOrigin(s16 *);
 
 
 void func_87E0F74C(s32 arg0, void *arg1)
@@ -299,7 +299,7 @@ void func_87E0F74C(s32 arg0, void *arg1)
 
       }
 
-      func_800504BC(coords);
+      UiTree_GetDrawOrigin(coords);
       gSPDisplayList(D_800D0510++, D_80094E38);
       temp_v0 = ResourceManager_GetTexture(*((u16 *) (((u8 *) arg1) + 0x24)), sp58);
       sp5C = temp_v0;
@@ -412,7 +412,7 @@ void func_87E0FDB4(s32 arg0, u32 *arg1, u8 *arg2, s32 arg3, u32 arg4) {
     }
 }
 
-extern void func_800504BC(s16 *);
+extern void UiTree_GetDrawOrigin(s16 *);
 extern void func_80044270(s16, s16, s16, s16, s32, s32, s32, s32, s32);
 void func_87E0FFA0(void *arg0, s32 arg1) {
     s32 temp_v0;
@@ -420,7 +420,7 @@ void func_87E0FFA0(void *arg0, s32 arg1) {
     s16 coords[2];
 
     if (arg1 != -1) {
-        func_800504BC(coords);
+        UiTree_GetDrawOrigin(coords);
         gSPDisplayList(D_800D0510++, D_80094E38);
         temp_v0 = ResourceManager_GetTexture(*(u16 *)((u8 *)arg0 + 0x24), arg1);
         sp40 = temp_v0;
@@ -522,7 +522,7 @@ s32 func_87E102D4(s32 arg0, u8 *arg1) {
     case 1:
         if (((1 << *(s32 *)(arg1 + 0x20)) & *(u8 *)((u8 *)D_87E1EBB8->unk_2C4 + 0x2182)) != 0) {
             sp50 = *(s32 *)(arg1 + 0x20) + ((((1 << *(s32 *)(arg1 + 0x20)) & *(u8 *)((u8 *)D_87E1EBB8->unk_2C4 + 0x2182)) != 0) ? 6 : 2);
-            func_800504BC(sp58);
+            UiTree_GetDrawOrigin(sp58);
             gSPDisplayList(D_800D0510++, D_80094E38);
             obj = (u16 *)ResourceManager_GetTexture(*(u16 *)(arg1 + 0x24), sp50);
             Texture_LoadBlock((u8 *)obj);
@@ -1009,7 +1009,7 @@ void func_87E1162C(s32 *arg0, s32 *arg1, s32 *arg2) {
 }
 /* mkdraft:func_87E1162C end */
 
-extern void *func_8005049C(void *, s32);
+extern void *UiTree_FindNode(void *, s32);
 void func_87E11850(s32 arg0) {
     volatile u32 *base;
     u8 *entry;
@@ -1027,7 +1027,7 @@ void func_87E11850(s32 arg0) {
     count = 0x32;
     for (i = 0; i != 0x32; i++) {
         if ((i == arg0) && (entry[4] == flag)) {
-            value = func_8005049C(*(void **)entry, marker);
+            value = UiTree_FindNode(*(void **)entry, marker);
             if (value != NULL) {
                 func_87E0F188(Text_GetString(*(u16 *)((u8 *)value + 0x30), *(u16 *)((u8 *)value + 0x32)));
             }
@@ -1068,12 +1068,12 @@ void func_87E119DC(void) {
     func_87F0277C(((u8 *)D_87E1EBB8) + 0x2C8);
 }
 
-extern void func_800503A4(void *);
+extern void UiTree_Draw(void *);
 void func_87E11A5C(s32 arg0, s32 arg1) {
     s32 i = 0;
     while (i < arg0) {
         if (*(u8 *)(arg1 + 4) > 0) {
-            func_800503A4(*(void **)arg1);
+            UiTree_Draw(*(void **)arg1);
         }
         i++;
         arg1 += 8;

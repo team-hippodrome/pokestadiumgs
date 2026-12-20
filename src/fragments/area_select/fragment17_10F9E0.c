@@ -105,7 +105,7 @@ s32 AreaSelect_MaikoFaceAnimNodeCb(s32 arg0, void *arg1) {
     case 1:
         if (func_800506A4(arg1) != 0) {
             s32 idx = guRandom() & 3;
-            func_80050578(arg1, sMaikoBlinkAnimTable[idx]);
+            UiImageNode_PlayAnimation(arg1, sMaikoBlinkAnimTable[idx]);
         }
         break;
     }
@@ -166,12 +166,12 @@ void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
     ((AreaSelectContext *)arg0)->maikoUiTree =
         (void *)func_8004EB58((s32)pool_state, (s32)((AreaSelectContext *)arg0)->maikoLayout);
     MainPool_FinalizeAllocation(pool_state);
-    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
-    node = func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x45594553);
+    func_8004E308(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x6D61696B), &AreaSelect_MaikoSlideNodeCb, NULL);
+    node = UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x45594553);
     func_8004E308(node, AreaSelect_MaikoFaceAnimNodeCb, NULL);
-    func_8005053C(node, &sMaikoEyeAnimCursor);
-    func_80050578(node, sMaikoBlinkAnimTable[0]);
-    func_8004E308(func_8005049C(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
+    UiImageNode_SetAnimationCursor(node, &sMaikoEyeAnimCursor);
+    UiImageNode_PlayAnimation(node, sMaikoBlinkAnimTable[0]);
+    func_8004E308(UiTree_FindNode(((AreaSelectContext *)arg0)->maikoUiTree, 0x4D415955), AreaSelect_MaikoFaceAnimNodeCb,
                   (void *)1);
     ((AreaSelectContext *)arg0)->outputCtx = (void *)arg1;
     _bzero((void *)arg1, 0x28);

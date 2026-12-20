@@ -138,7 +138,7 @@ s32 func_8AF0A6E4(s32 phase, void *object) {
 
     if (phase != 0) {
         if (phase == 1) {
-            func_800504BC(origin);
+            UiTree_GetDrawOrigin(origin);
             screen_x = *(s16 *)(node + 8) + origin[0];
             screen_y = *(s16 *)(node + 10) + origin[1];
             func_8AF0A4AC(screen_x, screen_y, 150, parameters.value, parameters.scale, parameters.row);
@@ -159,7 +159,7 @@ s32 func_8AF0A800(void *arg0) {
 s32 func_8AF0A850(s32 arg0, void *arg1) {
     struct { s32 pad[2]; s16 angles[2]; } scratch;
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
     }
     return 0;
 }

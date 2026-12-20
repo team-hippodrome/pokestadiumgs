@@ -102,9 +102,9 @@ void AreaSelect_SetMessageWindowAnimMode(s32 arg0) {
 
 /* Draws the bottom message-window UI tree (sMessageWindowUiTree), and when sMessageWindowAnim.mode == 2 (fully expanded), also draws the Battle Now! submenu tree (sSubMenuUiTree). */
 void AreaSelect_DrawMessageAndSubmenu(void) {
-    func_800503A4(sMessageWindowUiTree);
+    UiTree_Draw(sMessageWindowUiTree);
     if (sMessageWindowAnimAlias == 2) {
-        func_800503A4(sSubMenuUiTree);
+        UiTree_Draw(sSubMenuUiTree);
     }
 }
 

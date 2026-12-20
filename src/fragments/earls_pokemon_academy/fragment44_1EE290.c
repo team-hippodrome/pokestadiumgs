@@ -248,7 +248,7 @@ void func_8AF00620(void) {
     do {
         if (((*(s16 *)((u8 *)(var_s0) + (2))) != 0) && ((*(s16 *)((u8 *)(var_s0) + (4))) == 0)) {
             func_8AC00738();
-            func_800503A4((*(s32 *)((u8 *)(var_s0) + (8))));
+            UiTree_Draw((*(s32 *)((u8 *)(var_s0) + (8))));
         }
         var_s1 += 1;
         var_s0 += 0xC;
@@ -660,7 +660,7 @@ s32 func_8AF013D8(s32 mode, void *record) {
         *(u16 *)((u8 *)preserved + 2) = *(u16 *)((u8 *)preserved + 2) & 0xFFFD;
         break;
     case 1:
-        func_800504BC(values);
+        UiTree_GetDrawOrigin(values);
         first = *(s16 *)((u8 *)preserved + 8) + values[0];
         second = *(s16 *)((u8 *)preserved + 0xA) + values[1];
         func_8AF0118C(first, second, preserved);

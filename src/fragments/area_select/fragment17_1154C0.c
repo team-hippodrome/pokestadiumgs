@@ -194,7 +194,7 @@ s32 AreaSelect_GateNodeCb(s32 arg0, u8 *arg1) {
                 }
             }
         }
-        func_800504BC(coords);
+        UiTree_GetDrawOrigin(coords);
         coords[0] += *(s16 *)(arg1 + 8);
         coords[1] += *(s16 *)(arg1 + 0xA);
         if (AreaSelect_IsSuspendPromptInteractive() == 0 && *counter < 10) {

@@ -300,8 +300,8 @@ s32 Fragment64_UpdateBounceAndConfirm(Fragment64PanelState *state) {
     return done;
 }
 
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 void func_87F0A5BC(void *arg0) {
-    func_800503A4(*(s32 *)((u8 *)arg0 + 0x24));
+    UiTree_Draw(*(s32 *)((u8 *)arg0 + 0x24));
     Fragment64_DrawExpandingPanel((Fragment64MotionState *)((u8 *)arg0 + 0x3C));
 }

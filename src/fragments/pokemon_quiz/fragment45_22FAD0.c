@@ -253,7 +253,7 @@ extern s32 func_8AB0C9B0();
 
 
 void func_8AB0B3F4(s32 arg0) {
-    func_800503A4((s32) D_8AB16CF0);
+    UiTree_Draw((s32) D_8AB16CF0);
     switch (arg0) {
     case 46:
         func_8AB0B67C(2);

@@ -44,7 +44,7 @@ s32 func_8AF20ED0(s32 arg0, u8 *arg1) {
 
     ptr = *(s32 **)(arg1 + 0x20);
     if ((arg0 != 0) && (arg0 == 1)) {
-        func_800504BC(scratch.angles);
+        UiTree_GetDrawOrigin(scratch.angles);
         x = *(s16 *)(arg1 + 8) + scratch.angles[0];
         y = *(s16 *)(arg1 + 0xA) + scratch.angles[1];
         z = *(s16 *)(arg1 + 0xC);
@@ -365,7 +365,7 @@ s32 func_8AF219B4(s32 arg0, u8 *arg1) {
         *(Fragment44ImageReference *)(*(u8 **)(record + 0x30) + 0x2C) = *(Fragment44ImageReference *)(D_8AF3A124 + 0x3C);
         break;
     case 1:
-        func_800504BC(&pos.x);
+        UiTree_GetDrawOrigin(&pos.x);
         x = pos.x;
         x += *(s16 *)(arg1 + 8);
         y = pos.y;

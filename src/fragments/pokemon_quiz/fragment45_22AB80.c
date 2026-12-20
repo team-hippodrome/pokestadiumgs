@@ -52,7 +52,7 @@ s32 func_8AB05A6C(s32 arg0, u8 *arg1) {
         break;
     case 1:
         if (D_8AB16958 == 8) {
-            func_800504BC(offset);
+            UiTree_GetDrawOrigin(offset);
             x = *(s16 *)(arg1 + 8) + offset[0];
             y = *(s16 *)(arg1 + 0xA) + offset[1];
             func_8AB00BC4(x, y, D_8AB1269C / 2 + 1, color[0], color[1], color[2]);
@@ -239,7 +239,7 @@ case 18: arg0 = func_8AB07F80(1); break;
 void func_8AB064C4(s32 arg0) {
     D_8AB16958 = arg0;
     func_8AC00F04(D_8AB11D08);
-    func_800503A4(D_8AB167A0);
+    UiTree_Draw(D_8AB167A0);
     switch (arg0) {
     case 2:
         func_8AB06650(2);

@@ -63,10 +63,10 @@ void func_82000DE8(void) {
         sp1C = temp_v0_2;
         D_82001CD0 = func_8004EB58(temp_v0_2, sp20);
         MainPool_FinalizeAllocation(sp1C);
-        func_8004E308(func_8005049C(D_82001CD0, 0x7469746C), func_82000D10, 0);
-        func_8004E308(func_8005049C(D_82001CD0, 0x6B75726F), (s32 (*)(s32, u8 *)) func_82000D24, 0);
-        func_8004E308(func_8005049C(D_82001CD0, 0x6D6F6A69), (s32 (*)(s32, u8 *)) func_82000D64, 0);
-        func_8004E308(func_8005049C(D_82001CD0, 0x45585041), (s32 (*)(s32, u8 *)) func_82000D80, 0);
+        func_8004E308(UiTree_FindNode(D_82001CD0, 0x7469746C), func_82000D10, 0);
+        func_8004E308(UiTree_FindNode(D_82001CD0, 0x6B75726F), (s32 (*)(s32, u8 *)) func_82000D24, 0);
+        func_8004E308(UiTree_FindNode(D_82001CD0, 0x6D6F6A69), (s32 (*)(s32, u8 *)) func_82000D64, 0);
+        func_8004E308(UiTree_FindNode(D_82001CD0, 0x45585041), (s32 (*)(s32, u8 *)) func_82000D80, 0);
     }
     func_8200070C();
     D_82001EB4 = (*(s32 *)((u8 *)(BinArchive_Open(func_800356CC(0x10), 0, 1, 1)) + (0xC)));
@@ -207,7 +207,7 @@ void func_820014C4(void) {
             (s16)((*(s16 *)((u8 *)&D_82001D58 + 4) + 1) % 3);
     }
     func_820006B8();
-    func_800503A4(D_82001CD0);
+    UiTree_Draw(D_82001CD0);
     Fragment16_DrawFadingOverlay();
     func_82001344();
     if (D_82001EC4 != 0) {

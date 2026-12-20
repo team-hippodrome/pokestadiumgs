@@ -1151,62 +1151,62 @@ void func_82302320(s32 arg0, s32 arg1) {
     setup->unk_38 = func_8004EB58((s32)node, setup->unk_34);
     D_82305EAC = (s32)func_80040E80(node, (u8 *)D_82305B34);
     MainPool_FinalizeAllocation(node);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x42414259), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x43484C47), func_82301434, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52545247), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x52554C45), func_823015B0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7031), func_823014EC, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F7032), func_823014EC, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7031), func_823014EC, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E5F7032), func_823014EC, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7031), func_823014EC, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F7032), func_823014EC, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x635F7031), func_823014EC, (void *)6);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x696D6765), func_82301964, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x695F7769), func_82301C80, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x77695F63), func_82301D78, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x735F7769), func_82301EF0, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x736C6966), func_82301638, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D30), func_823016B4, 0);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F30), func_82301814, (void *)1);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D31), func_823016B4, (void *)2);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F31), func_82301814, (void *)3);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D32), func_823016B4, (void *)4);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6C765F32), func_82301814, (void *)5);
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E616D33), func_823016B4, (void *)6);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x42414259), func_82301434, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x4E494E54), func_82301434, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x43484C47), func_82301434, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x52545247), func_823015B0, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x52554C45), func_823015B0, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x625F7031), func_823014EC, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x625F7032), func_823014EC, (void *)1);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E5F7031), func_823014EC, (void *)2);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E5F7032), func_823014EC, (void *)3);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x755F7031), func_823014EC, (void *)4);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x755F7032), func_823014EC, (void *)5);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x635F7031), func_823014EC, (void *)6);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x696D6765), func_82301964, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x695F7769), func_82301C80, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x77695F63), func_82301D78, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x735F7769), func_82301EF0, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x736C6966), func_82301638, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D30), func_823016B4, 0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6C765F30), func_82301814, (void *)1);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D31), func_823016B4, (void *)2);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6C765F31), func_82301814, (void *)3);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D32), func_823016B4, (void *)4);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6C765F32), func_82301814, (void *)5);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E616D33), func_823016B4, (void *)6);
     for (i = 0; i < 4; i++) {
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x74655F30 + i), func_823019F4, (void *)i);
+        func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x74655F30 + i), func_823019F4, (void *)i);
     }
     func_823020EC(D_82305E68);
     func_82302258(D_82305E68);
     D_82306850[0] = 0;
     D_82306850[1] = 0;
     D_82306854 = D_82305E8C;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x625F6370), func_82301B2C, D_82306850);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x625F6370), func_82301B2C, D_82306850);
     for (i = 0; i < 4; i++) {
         D_82306860[i].kind = 1;
         D_82306860[i].index = i;
         D_82306860[i].data = D_82305E8C + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x6E695F30 + i), func_82301B2C, &D_82306860[i]);
+        func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x6E695F30 + i), func_82301B2C, &D_82306860[i]);
     }
     D_823068A0.kind = 2;
     D_823068A0.index = 0;
     D_823068A4 = D_82305E90;
-    func_8004E308(func_8005049C((void *)setup->unk_38, 0x755F6370), func_82301B2C, &D_823068A0);
+    func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x755F6370), func_82301B2C, &D_823068A0);
     for (i = 0; i != 4; i++) {
         D_823068B0[i].kind = 3;
         D_823068B0[i].index = i;
         D_823068B0[i].data = D_82305E90 + 2;
-        func_8004E308(func_8005049C((void *)setup->unk_38, 0x63685F30 + i), func_82301B2C, &D_823068B0[i]);
+        func_8004E308(UiTree_FindNode((void *)setup->unk_38, 0x63685F30 + i), func_82301B2C, &D_823068B0[i]);
     }
     ModelRenderer_InitDisplayRoots();
     func_823053A8();
     func_8230009C();
     func_817000A4();
-    node = func_8005049C((void *)setup->unk_38, 0x62617230);
+    node = UiTree_FindNode((void *)setup->unk_38, 0x62617230);
     func_81700974(0, 0, ((s16 *)node)[5], 0x10, Text_GetString(0x2E, 0xD), &px, &py, *(s16 *)D_82305A70);
-    node = func_8005049C((void *)setup->unk_38, 0x62617231);
+    node = UiTree_FindNode((void *)setup->unk_38, 0x62617231);
     func_81700974(2, 0, ((s16 *)node)[5], 8, 0, &px, &py, 0);
     if (arg1 == 0) {
         func_81700C70(0);
@@ -1284,7 +1284,7 @@ extern s32 D_82305EAC;
 void func_82303038(void) {
     BgStage_DrawFrame();
     if (func_823008CC(0) == 0) {
-        func_800503A4(D_82305EA0);
+        UiTree_Draw(D_82305EA0);
         func_81700908();
         func_82302B44();
         func_8230125C();

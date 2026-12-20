@@ -144,7 +144,7 @@ void func_8F200424(void) {
     GfxImage_FillCurrent(&D_800D0510, 0x5295);
     value = (u8 *)D_8F20090C;
     if (value != NULL) {
-        func_800503A4(value);
+        UiTree_Draw(value);
     }
     func_8F200250();
     if (D_8F200874 != 0) {

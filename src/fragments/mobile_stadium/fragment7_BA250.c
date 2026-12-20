@@ -2329,7 +2329,7 @@ void Fragment7_DrawSlidingRecordPanel(s32 definition, void *memory, void *origin
     WidgetResources_DrawRecords(definition, (s32)state, (s32)origin);
     state->panel[5] = (s16)(s32)(114.0f - 311.0f * position);
     if (func_81804A20(state) != 0) {
-        func_800503A4(state->panel);
+        UiTree_Draw(state->panel);
     }
     func_818017A8();
     target = state->target;

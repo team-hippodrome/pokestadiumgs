@@ -191,6 +191,6 @@ s32 func_87F02104(void) {
 }
 /* mkdraft:func_87F02104 end */
 
-extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(((u8 *)D_87F11980)[0x28]); func_800503A4(*(void **)((u8 *)D_87F11980 + 4)); }
+extern void func_87F08FA0(u8); extern void UiTree_Draw(void *); void func_87F022F0(void) { func_87F08FA0(((u8 *)D_87F11980)[0x28]); UiTree_Draw(*(void **)((u8 *)D_87F11980 + 4)); }
 
 void func_87F02328(void) { ((u8 *)D_87F11980)[0x28] = 0; }

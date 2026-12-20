@@ -166,7 +166,7 @@ void func_87F06734(s32 a0, u8 *out_base, u8 *src_base)
 // FAKE: this aggregate preserves the packed color's stack home in
 // func_87F06D24; a plain u32 keeps that caller's color in a register.
 
-extern void func_800504BC(s16 *);
+extern void UiTree_GetDrawOrigin(s16 *);
 
 void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     s32 x;
@@ -174,7 +174,7 @@ void func_87F06804(u8 *node, struct unk_func_87F06804 color) {
     s32 y;
     s32 texture;
 
-    func_800504BC(origin);
+    UiTree_GetDrawOrigin(origin);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetCombine(D_800D0510++, 0x50D2A1, 0xFFA7FFFF);
     gDPSetColor(D_800D0510++, G_SETENVCOLOR,
@@ -608,14 +608,14 @@ void func_87F0785C(u8 *arg0) {
 
 /* mkdraft:func_87F07FE8 begin */
 extern void func_8000766C(void **, s32, s32, s32, s32);
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 extern void func_8003C6B8(s32);
 
 void func_87F07FE8(u8 *arg0) {
     D_87F15B88 = arg0;
     *(s32 *)(D_87F15B88 + 0x28) = *(s32 *)(D_87F15B88 + 0x28) + 1;
     func_8000766C((void **)&D_800D0510, 0, 0, 0x140, 0xF0);
-    func_800503A4(*(s32 *)(arg0 + 4));
+    UiTree_Draw(*(s32 *)(arg0 + 4));
     gSPDisplayList(D_800D0510++, D_80094DE0);
     gDPPipeSync(D_800D0510++);
     gDPSetFillColor(D_800D0510++, 0x00010001);

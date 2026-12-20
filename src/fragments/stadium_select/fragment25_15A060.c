@@ -128,13 +128,13 @@ void func_82100658(void *arg0) {
     func_80054210(arg0);
 }
 
-extern void *func_8005049C(void *, s32);
+extern void *UiTree_FindNode(void *, s32);
 // Shows (arg1 != 0) or hides the nodes listed in D_821040A4 (ending with '_END').
 void func_821006AC(s32 arg0, s32 arg1) {
     s32 *p = D_821040A4;
     if (*p != 0x5F454E44) {
         do {
-            void *value = func_8005049C(*(void **)((u8 *)D_82104170 + 0x14), *p);
+            void *value = UiTree_FindNode(*(void **)((u8 *)D_82104170 + 0x14), *p);
             if (value != NULL) {
                 if (arg1 != 0) *(u16 *)((u8 *)value + 2) |= 1;
                 else *(u16 *)((u8 *)value + 2) &= ~1;
@@ -389,7 +389,7 @@ s32 func_82100D9C(void *arg0) {
 
 /* mkdraft:func_82100F68 begin */
 extern s32 func_800468A0(s32);
-extern s32 func_800503A4(s32);
+extern s32 UiTree_Draw(s32);
 extern void func_800088DC(void);
 extern void func_81801420(void);
 extern s32 func_82100764(f32);
@@ -404,7 +404,7 @@ void func_82100F68(void *arg0) {
     func_800088DC();
     func_800468A0(*(s32 *)((u8 *)arg0 + 0xC));
     func_82101A30(*(void **)((u8 *)arg0 + 0x1C));
-    func_800503A4(*(s32 *)((u8 *)arg0 + 0x14));
+    UiTree_Draw(*(s32 *)((u8 *)arg0 + 0x14));
     func_81801420();
     if (*(s32 *)((u8 *)arg0 + 0x38) != 0) {
         temp_v0 = *(u8 *)((u8 *)arg0 + 0x3D);
@@ -446,7 +446,7 @@ extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
 extern void MainPool_FinalizeAllocation(void *);
-extern void *func_8005049C(void *, s32);
+extern void *UiTree_FindNode(void *, s32);
 extern s32 func_82100AEC(s32, void *);
 extern s32 func_82100B2C(s32, void *);
 extern s32 func_82100B6C(s32, void *);
@@ -523,35 +523,35 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
     *(s32 *)((u8 *)arg0 + 0x14) = func_8004EB58((s32)state, *(s32 *)((u8 *)arg0 + 0x10));
     *(s32 *)((u8 *)arg0 + 0x1C) =
         func_82101728(state, arg1, entry, *(s32 *)((u8 *)arg0 + 0x14), 0);
-    obj = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x736C6966);
+    obj = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x736C6966);
     if (obj != 0) {
         *(void **)((u8 *)obj + 0x1C) = func_82100AEC;
     }
-    *(void **)((u8 *)arg0 + 0x18) = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x77695F63);
-    name = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x6E616D65);
+    *(void **)((u8 *)arg0 + 0x18) = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x77695F63);
+    name = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x6E616D65);
     if (name != 0) {
         *(void **)((u8 *)name + 0x1C) = func_82100B2C;
         *(s32 *)((u8 *)name + 0x20) = 0;
-        n_wi = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x6E5F7769);
+        n_wi = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x6E5F7769);
         if (n_wi != 0) {
             *(s32 *)((u8 *)n_wi + 0x20) =
                 *(s16 *)((u8 *)n_wi + 8) - *(s16 *)((u8 *)name + 8);
         }
     }
-    n_wi = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x6E5F7769);
+    n_wi = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x6E5F7769);
     if (n_wi != 0) {
         *(void **)((u8 *)n_wi + 0x1C) = func_82100B6C;
     }
-    n_wi = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x735F7769);
+    n_wi = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x735F7769);
     if (n_wi != 0) {
         *(void **)((u8 *)n_wi + 0x1C) = func_82100C14;
     }
-    func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x5249564C);
+    UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x5249564C);
     if (*(s32 *)((u8 *)arg0 + 0x34) == 0) {
         switch (*(u8 *)((u8 *)arg0 + 0x70)) {
             case 1:
             case 2:
-                obj = func_8005049C(*(void **)((u8 *)arg0 + 0x14), 0x47425F42);
+                obj = UiTree_FindNode(*(void **)((u8 *)arg0 + 0x14), 0x47425F42);
                 if (obj != 0) {
                     *(s16 *)((u8 *)obj + 8) = 0x13D;
                     *(s16 *)((u8 *)obj + 0xA) = 0xEF;
@@ -674,7 +674,7 @@ s32 func_821016F0(void *arg0) {
 
 #include "global.h"
 
-extern void *func_8005049C(void *, s32);
+extern void *UiTree_FindNode(void *, s32);
 extern void *MainPool_AllocAligned(void *, s32, s32);
 
 
@@ -708,7 +708,7 @@ void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4) {
             if (arg4 == *(s32 *)node) {
                 found = NULL;
             } else {
-                found = func_8005049C(arg3, *(s32 *)node);
+                found = UiTree_FindNode(arg3, *(s32 *)node);
             }
             if (found != NULL && *(u8 *)found == 3) {
                 *(void **)p = found;
@@ -718,7 +718,7 @@ void *func_82101728(void *arg0, s32 arg1, u8 *arg2, void *arg3, s32 arg4) {
             } else {
                 *(void **)p = NULL;
             }
-            found = func_8005049C(arg3, *(s32 *)(node + 4));
+            found = UiTree_FindNode(arg3, *(s32 *)(node + 4));
             offset += 0x34;
             if (found != NULL && *(u8 *)found == 4) {
                 *(void **)(p + 4) = found;

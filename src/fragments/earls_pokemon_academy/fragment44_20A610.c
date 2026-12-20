@@ -18,7 +18,7 @@ s32 func_8AF1C3A0(s32 mode, void *record) {
         *(u16 *)((u8 *)preserved + 2) &= 0xFFFD;
         break;
     case 1:
-        func_800504BC(values);
+        UiTree_GetDrawOrigin(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
         func_8AC015B0(x, y, (s32)(D_8AF274A0), D_8AF27920, D_8AF37798);
@@ -43,7 +43,7 @@ s32 func_8AF1C43C(s32 mode, void *record) {
         *(u16 *)((u8 *)preserved + 2) &= 0xFFFD;
         break;
     case 1:
-        func_800504BC(values);
+        UiTree_GetDrawOrigin(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
         func_8AC015B0(x, y, (s32)(D_8AF275E0), D_8AF27928, D_8AF3779C);
@@ -68,7 +68,7 @@ s32 func_8AF1C4D8(s32 mode, void *record) {
         *(u16 *)((u8 *)preserved + 2) &= 0xFFFD;
         break;
     case 1:
-        func_800504BC(values);
+        UiTree_GetDrawOrigin(values);
         x = *(s16 *)((u8 *)preserved + 8) + values[0];
         y = *(s16 *)((u8 *)preserved + 0xA) + values[1];
         func_8AC015B0(x, y, (s32)(D_8AF277E0), D_8AF27924, D_8AF3779A);

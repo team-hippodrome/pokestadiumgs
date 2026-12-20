@@ -25,7 +25,7 @@ u32 func_87F00930(void) {
 
 // Declared with a return value so $v0 counts as live after the call, which
 // gives retail's temp registers.
-extern s32 func_800504BC(s16 *);
+extern s32 UiTree_GetDrawOrigin(s16 *);
 
 // One channel of the prim/env pulse: from[i] * (1 - w) + to[i] * w.
 #define PULSE_CHANNEL(from, to, i) ((u32)((f32)(from)[i] * iw + (f32)(to)[i] * w) & 0xFF)
@@ -42,7 +42,7 @@ void func_87F00944(u8 *arg0, unk_func_87F01110_color arg1, unk_func_87F01110_col
     f32 w;
     f32 iw;
 
-    func_800504BC(pos);
+    UiTree_GetDrawOrigin(pos);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetCombine(D_800D0510++, 0x30FE61, 0x55FEF379);
     if (arg3 != 0) {
@@ -484,10 +484,10 @@ end:
 }
 /* mkdraft:func_87F01A40 end */
 
-extern void func_800503A4(s32);
+extern void UiTree_Draw(s32);
 void func_87F01D44(void) {
     if ((u32)D_87F0F610[0x3D] >> 7) {
         func_87F08FA0(D_87F0F610[0x3C]);
-        func_800503A4(((s32 *)(D_87F0F610 + 0x20))[*(s32 *)(D_87F0F610 + 0x10)]);
+        UiTree_Draw(((s32 *)(D_87F0F610 + 0x20))[*(s32 *)(D_87F0F610 + 0x10)]);
     }
 }

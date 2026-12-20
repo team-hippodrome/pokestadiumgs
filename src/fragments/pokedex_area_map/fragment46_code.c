@@ -835,7 +835,7 @@ s32 func_8AE02398(s32 arg0, void *arg1) {
     s16 t1v;
     s16 va;
 
-    func_800504BC(&D_8AE09B38);
+    UiTree_GetDrawOrigin(&D_8AE09B38);
     switch (arg0) {
     case 0:
         t0 = *(s16 *)((u8 *)arg1 + 0xA);
@@ -875,7 +875,7 @@ s32 func_8AE02470(s32 arg0, void *arg1) {
     s16 t1v;
     s16 va;
 
-    func_800504BC(&D_8AE09B38);
+    UiTree_GetDrawOrigin(&D_8AE09B38);
     switch (arg0) {
     case 0:
         t0 = *(s16 *)((u8 *)arg1 + 8);
@@ -912,7 +912,7 @@ s32 func_8AE02568(s32 arg0, void *arg1) {
     s16 target;
     s16 v;
 
-    func_800504BC(&D_8AE09B38);
+    UiTree_GetDrawOrigin(&D_8AE09B38);
     switch (arg0) {
     case 0:
         v = *(s16 *)((u8 *)arg1 + 0xA);
@@ -962,7 +962,7 @@ s32 func_8AE026C8(s32 arg0, void *arg1) {
     short t0;
     short t1v;
     short va;
-    func_800504BC(&D_8AE09B38);
+    UiTree_GetDrawOrigin(&D_8AE09B38);
     switch (arg0) {
     case 0:
         t0 = *(s16 *)((u8 *)arg1 + 8);
@@ -1130,8 +1130,8 @@ void func_8AE029D0(void) {
     func_8AC027D0(sUiRoot, 0x73616E6B, &D_8AE0A058, 0xFFFF00FF);
     func_8AC027D0(sUiRoot, 0x6D617275, &D_8AE0A088, 0xFFFF00FF);
     func_8004E308(D_8AE09B34, (s32 (*)(s32, void *))func_8AE028F8, D_8AE09B34);
-    func_8005053C((void *)D_8AE09B34, &D_8AE09AD8);
-    func_80050578((void *)D_8AE09B34, (s32)&D_8AE07ACC);
+    UiImageNode_SetAnimationCursor((void *)D_8AE09B34, &D_8AE09AD8);
+    UiImageNode_PlayAnimation((void *)D_8AE09B34, (s32)&D_8AE07ACC);
     func_8AE00380();
     D_8AE0A158 = 0x38;
     D_8AE084EC = 0;
@@ -1800,7 +1800,7 @@ void Fragment46_DrawSelectionFrame(void) {
         }
     }
     func_8AE04478();
-    func_800503A4((u8 *)sUiRoot);
+    UiTree_Draw((u8 *)sUiRoot);
     if ((D_8AE08504 <= 0) && (D_8AE09E6A == 1)) {
         func_8AE04618((s16) (0x91 - ((s16) D_8AE09B0C / 2)), 0x5D, (s16) (D_8AE09B0C + 0x14), 0x14);
     }
