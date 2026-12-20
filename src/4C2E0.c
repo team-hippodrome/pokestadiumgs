@@ -42,8 +42,8 @@ s32 SpeciesTable_GetIndex(s32 a) {
     return r;
 }
 
-/* Returns the species name (text bank 0) for model id `arg0`; Unown forms and
- * the extra Pikachu model map to their species' row. NULL for invalid ids. */
+/* Returns the species name (text bank 0) for model id `arg0`; Unown forms and the extra Pikachu model map
+ * to their species' row. NULL for invalid ids. */
 void *Species_GetName(s32 arg0) {
     void *result = NULL;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -53,8 +53,10 @@ void *Species_GetName(s32 arg0) {
     return result;
 }
 
-/* Writes the default model rotation of model id `arg0`, unpacked from the
- * table's 10-bit angles, to `arg1`. Returns 1 when the id is valid. */
+/* Writes the default model position of model id `arg0` to `arg1`, unpacked from the packed 10/12/10-bit
+ * word at D_801270B0[index].unk_0C. Returns 1 when the id is valid. SpeciesModel_SetPosition packs the
+ * same word; ModelPreview_RefreshSelection stores the result as the model's position (+0x24) and resets the
+ * rotation separately. */
 s32 SpeciesModel_GetPosition(s32 arg0, Vec3f *arg1) {
     s32 result = 0;
     s32 value;
@@ -115,11 +117,9 @@ s16 SpeciesTable_GetNicknameHueLimit(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Returns 2 when species arg0's shiny is drawn by a color adjustment of the normal texture (species table s32 0x04 is
- * not -1) and 1 when it has a separate shiny image set (0x04 == -1); 0 for an invalid id. Icon_LoadForPokemon
- * (//@src/4CC20.c) uses mode 1 to load the alternate image set and mode 2 to apply the 0x04 color adjustment.
- * Table read in pj64 at 0x801270B0: only Clefairy, Clefable, Jigglypuff, Wigglytuff, Gyarados, Noctowl, Cleffa and
- * Igglybuff have 0x04 == -1. Also called by SceneLoader_RequestModelLoad and ResourceManager_LoadTextureFile. */
+/* Returns 2 when species arg0 has a shiny hue shift (species table 0x04 != -1) and 1 when its shiny uses separate
+ * textures. SceneLoader_RequestModelLoad (//@src/41B60.c) puts it in the model load request of a shiny Pokemon.
+ * Also called by ResourceManager_LoadTextureFile and the mini-game shared library. */
 s32 SpeciesTable_GetShinyModelVariant(s32 arg0) {
     s32 result = 0;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -134,8 +134,9 @@ s32 SpeciesTable_GetShinyModelVariant(s32 arg0) {
     return result;
 }
 
-/* Returns species arg0's shiny colour adjustment word (species table 0x04), which SceneLoader_RequestModelLoad applies to the model
- * of a shiny Pokemon. Also called by ResourceManager_LoadTextureFile, the mini-game shared library and the debug model viewer. */
+/* Returns species arg0's shiny color adjustment word (species table +0x04: hue, saturation, value), which
+ * SceneLoader_RequestModelLoad applies to a shiny Pokemon's model. Also called by
+ * ResourceManager_LoadTextureFile, the mini-game shared library and the debug model viewer. */
 Result_8004B9E0 SpeciesTable_GetShinyColorAdjustment(s32 arg0) {
     struct {
         s32 unused;
@@ -281,7 +282,8 @@ void SpeciesTable_SetNicknameHueLimit(s32 arg0, s32 arg1, s16 arg2) {
     }
 }
 
-/* Sets species arg0's shiny colour adjustment word to arg1. Called by func_8F102488 in the debug model viewer. */
+/* Sets species arg0's shiny color adjustment word to arg1. Called by func_8F102488 in the debug model
+ * viewer. */
 void SpeciesTable_SetShinyColorAdjustment(s32 a, s32 b) {
     s32 i = SpeciesTable_GetIndex(a);
     if (i >= 0)

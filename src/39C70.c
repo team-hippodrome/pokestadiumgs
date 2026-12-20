@@ -281,7 +281,10 @@ void Geo_ProcessNodeChildren(void *root) {
     }
 }
 
-void Geo_PrepareShadowChildren(s32 root) {
+/* Prepare pass over the children of `root` (run when the active model context has flag 1): calls each
+ * enabled child's callback with 6, then Geo_PrepareScale for scale nodes (0x13), Geo_PrepareAnimatedPart
+ * for animated parts (0x14) and recurses for every other node type. */
+void Geo_PrepareChildren(s32 root) {
     S1_GraphNode *first = (S1_GraphNode *)((S1_GraphNode *)root)->unk_0C;
     S1_GraphNode *node = first;
     if (first != NULL) {
@@ -293,7 +296,7 @@ void Geo_PrepareShadowChildren(s32 root) {
                 }
                 switch (node->unk_00) {
                 default:
-                    Geo_PrepareShadowChildren((s32)node);
+                    Geo_PrepareChildren((s32)node);
                     break;
                 case 0x13:
                     Geo_PrepareScale((s32)node);
@@ -544,10 +547,10 @@ extern void func_8003D888(s16, Mtx *);
 extern void func_8003A370(s32);
 
 
-
-/* Shadow context node: draws the drop shadow under the current model when its
- * flag 2 is set, makes this node the active shadow context, clears the material
- * table and prepares or processes the children. Stadium 1 has the same node. */
+/* Model context node (type 0xE). When the current model has flag 2 it first draws the drop shadow
+ * display list D_1000D90 at the model's ground position. Then it makes this node the active context
+ * (D_80094920), whose texture and material tables Geo_NodeShadowTexture reads, clears the 128-entry
+ * material cache D_80124D68 and prepares (flag 1) or processes the children. */
 void Geo_NodeModelContext(unk_func_800384C0 *arg0) {
     s32 pad[2];
     MtxF *matrix;
@@ -618,9 +621,10 @@ void Geo_NodeTranslateRotate(S1_unk_D_86002F34_alt5 *arg0) {
     D_80124F68.top -= 1;
 }
 
-/* Pushes a translation matrix and processes the children. While a shadow
- * context with flag 1 is active it reuses the fixed matrix cached by
- * Geo_PrepareScale instead of building a new one. Stadium 1 has the same node. */
+/* Scale node (type 0x13): pushes GeoRender_PushScaledMatrix(&arg0->unk_18), which multiplies matrix rows
+ * 0-2 by the scale vector and leaves the translation row as it is, then processes the children. While a
+ * model context with flag 1 is active (D_80094920) it reuses the matrix Geo_PrepareScale cached.
+ * Its geo layout command reads three 16.16 fixed-point factors (geo_layout_cmd_create_scale). */
 void Geo_NodeScale(S1_unk_D_86002F34_alt22 *arg0) {
     s32 status = 0;
     if (D_80094920 != NULL && (D_80094920->unk_28 & 1) != 0) {
@@ -635,11 +639,11 @@ void Geo_NodeScale(S1_unk_D_86002F34_alt22 *arg0) {
     D_80124F68.top--;
 }
 
-/* Shadow-prepare pass of Geo_NodeScale: pushes the translation matrix,
- * caches its fixed-point copy for the draw pass and prepares the children. */
+/* Prepare pass of Geo_NodeScale (node type 0x13): pushes the scaled matrix, caches it in D_8009499C for
+ * the draw pass and prepares the children. */
 void Geo_PrepareScale(s32 arg0) {
     D_8009499C = (s32)GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), NULL);
-    Geo_PrepareShadowChildren(arg0);
+    Geo_PrepareChildren(arg0);
     D_80124F68.top = D_80124F68.top - 1;
 }
 
@@ -737,7 +741,7 @@ void Geo_PrepareAnimatedPart(s32 root) {
         pushed = 1;
     }
     D_80124D68[node->unk_30] = D_80124F68.stack[D_80124F68.top];
-    Geo_PrepareShadowChildren(root);
+    Geo_PrepareChildren(root);
     D_80124F68.top--;
     if (pushed != 0) {
         D_80126010.top--;
@@ -801,9 +805,9 @@ void Geo_NodeModelPart(void *root) {
  * Geo_NodeDisplayListMatrix. */
 void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D_80124F68.top; GeoRender_PushMultipliedMatrix(&arg0->unk_1C, 0); if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) { GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]); if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00); GeoRender_SubmitDisplayList((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
 
-/* Pushes a camera-facing, scaled matrix built from the view matrix, draws the
- * node's display list and processes the children. Same as Stadium 1's
- * Geo_NodeBillboard. */
+/* Billboard node (type 0x18): MtxF_ApplyScaleTransform builds a matrix whose 3x3 part comes from the
+ * camera view matrix (D_80094908->unk_60), so the model always faces the camera, scaled by arg0->unk_28.
+ * Draws the node's display list and processes the children. Built by GeoNode_CreateBillboard. */
 void Geo_NodeBillboard(S1_unk_D_86002F34_alt9 *arg0) {
     MtxF sp30;
     MtxF_ApplyScaleTransform(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&arg0->unk_1C, arg0->unk_28);

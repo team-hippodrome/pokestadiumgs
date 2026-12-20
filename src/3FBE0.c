@@ -256,8 +256,8 @@ SizeResult Model_ComputeNicknameColorForSpecies(u8 *arg1, s32 arg2)
 }
 /* mkdraft:Model_ComputeNicknameColorForSpecies end */
 
-/* Zeroes background request `arg0` (0x10 bytes) and sets its load context to `arg1`.
- * Used with PokeIcon_RequestBackgroundForObject / SceneLoader_PollResourceListRequest. */
+/* Zeroes resource list request `arg0` (0x10 bytes) and sets its load context to `arg1`. The battle engine
+ * uses these requests to load move effect resources. */
 void SceneLoader_InitResourceListRequest(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
     _bzero(arg0, 0x10);
     arg0->context = arg1;
@@ -289,8 +289,8 @@ void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
     }
 }
 
-/* When SceneLoader_PollResourceListLoad reports the load finished, stores the context's
- * loadedBackground in request `arg0`, clears flags 0xE0 and sets 0x10. Stadium 1 twin of the same name. */
+/* When SceneLoader_PollResourceListLoad reports the load finished, stores the loaded list in request
+ * `arg0`, clears its flags 0xE0 and sets 0x10. */
 void SceneLoader_PollResourceListRequest(SceneBackgroundRequest *arg0) {
     if (SceneLoader_PollResourceListLoad(arg0->context)) {
         arg0->background = (s32)arg0->context->loadedBackground, arg0->flags = (arg0->flags & ~0xE0), arg0->flags |= 0x10;

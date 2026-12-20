@@ -1143,7 +1143,7 @@ void Geo_ProcessNodeChildren(void *root) ;
 
 extern void Geo_PrepareScale(s32);
 extern void Geo_PrepareAnimatedPart(s32);
-void Geo_PrepareShadowChildren(s32 root) ;
+void Geo_PrepareChildren(s32 root) ;
 
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeReference(S1_unk_D_86002F34_alt2 *arg0) ;
@@ -1215,7 +1215,7 @@ extern s32 D_8009499C;
 extern Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
 void Geo_NodeScale(S1_unk_D_86002F34_alt22 *arg0) ;
 
-extern void Geo_PrepareShadowChildren(s32);
+extern void Geo_PrepareChildren(s32);
 
 void Geo_PrepareScale(s32 arg0) ;
 

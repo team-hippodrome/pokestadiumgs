@@ -416,8 +416,10 @@ s32 GbPak_EnableCartRam(u8 arg0) {
     return result;
 }
 
-/* Latches the cartridge clock so its registers can be read: reads the latch
- * state at 0x2000, writes 0 when it is already 1, then writes 1. */
+/* Meant to latch the MBC3 clock so its registers can be read: reads the latch state, writes 0 when it is
+ * already 1, then writes 1.
+ * //!bug It uses GB address 0x2000 (the ROM bank register) instead of the MBC3 latch register 0x6000,
+ * so the reads and writes select ROM bank 1 and the clock is never latched. */
 s32 GbPak_LatchClock(u8 arg0) {
     u8 data[0x20];
     s32 result;

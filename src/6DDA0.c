@@ -3,8 +3,10 @@
 
 
 extern u8 D_80128BF0[];
-/* Returns the address of flag group arg0 >> 8 (0x100-0x700) in the 7-halfword block D_80128BF0, else NULL.
- * func_8006D268 tests the low byte of an id against it; func_8006D240 clears the block at boot. */
+
+/* Returns the address of the halfword for flag group arg0 >> 8 (0x100-0x700) in the 7-halfword block
+ * D_80128BF0, else NULL. func_8006D268 tests the low byte of an id against it; func_8006D240 clears the
+ * block at boot. */
 u8 *FlagGroup_GetHalfwordPtr(u16 arg0) {
     u8 *result = NULL;
     switch (arg0) {

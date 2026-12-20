@@ -265,8 +265,9 @@ s32 Flash_TransferPages(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 Flash_EraseSector(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
 extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);
-/* Copies the ROM range [arg1, arg2) to RAM at arg0 in 0x1000-byte DMA requests on device arg3,
- * waiting for each request to complete. */
+
+/* Copies the ROM range [arg1, arg2) to RAM at arg0 in 0x1000-byte Dma_QueueRomRead requests on device
+ * arg3, waiting for each one to complete. */
 void Dma_ReadRomChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     s32 remaining = arg2 - arg1;
     s32 chunk;

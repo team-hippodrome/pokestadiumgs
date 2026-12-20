@@ -926,7 +926,9 @@ s32 func_8004DCB4(s32 arg0) {
     return var_v1;
 }
 
-/* Checks that every image and texture a UI layout script refers to is loaded, counting failures in errors. */
+/* Walks UI layout script `cursor` and loads every texture, tiled image and text bank its commands use
+ * (func_8004DB5C). When `fontSizes` is not NULL, ORs the font sizes the script needs into it; callers pass
+ * that mask to Font_Init. CupSelect_InitScreen and the Gym Leader Castle pass NULL to only load. */
 void UiScript_LoadResources(u8* cursor, s32* errors) {
     func_8004DB5C(cursor, errors);
 }

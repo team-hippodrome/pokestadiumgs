@@ -209,10 +209,9 @@ void GbText_DecodeName(void *arg0, void *arg1) {
     GbText_DecodeString(arg0, sp1C);
 }
 
-/**
- * Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with GbText_DecodeTrainerName, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text from Text_GetString(0x41, 2).
- * Called by GbSave_ImportName (//@src/585D0.c), Pokemon_UnpackSaveRecord (//@src/615D0.c).
- */
+/* Copies a 10-byte Game Boy name field, appends the 0x50 terminator and decodes it with
+ * GbText_DecodeTrainerName, which replaces a lone 0x5D byte (the GB <TRAINER> control code) with the text
+ * from Text_GetString(0x41, 2). */
 void GbText_DecodeTrainerName10(void *arg0, void *arg1) {
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
@@ -907,9 +906,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
 }
 
 /**
- * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code
- * at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of
- * GbMail_ImportRecord.
+ * Writes a mail record (0x2F bytes in the Game Boy save: message 0x21, author name 8 at 0x21, 2-byte nationality code at 0x29, author id at 0x2B, species at 0x2D, mail type at 0x2E) from the in-memory form; inverse of GbMail_ImportRecord.
  * Called by GbSave_WriteMailboxMail (//@src/585D0.c), GbSave_WritePartyMail (//@src/585D0.c).
  * Same layout as pret pokecrystal mailmsg (macros/ram.asm).
  */
@@ -1053,8 +1050,8 @@ void Pokemon_SanitizeImported(void *arg0, s32 arg1, s32 arg2) {
  */
 s32 func_80062C18(s32 arg0) { return 1; }
 
-/* Always returns 1. GbMail_ImportRecord decodes the mail message only when this passes, else uses
- * the default text 0x41 entry 5. */
+/* Always returns 1. Validity check on Game Boy text before decoding: GbSave_ImportName (nicknames, OT
+ * names), GbSave_ReadMailboxMail and GbSave_ReadPartyMail (sender names) and GbMail_ImportRecord call it. */
 s32 GbText_IsValid(s32 arg0) { return 1; }
 
 /**

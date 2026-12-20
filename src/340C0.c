@@ -85,8 +85,8 @@ void GbAudio_UpdateSquare2Registers(u8 channel)
  */
 void func_800337D8(s32 arg0) { s32 *p = &arg0; func_80033864(arg0 & 0xFF); }
 
-/* Unused wave-channel load modeled on the Game Boy engine's ReloadWaveform: queues 0 for register
- * low bytes 0x20-0x2F (NR41-NR52 range, not wave RAM 0xFF30) and NR32 = (D_800D2B43 & 0xF0) << 1. */
+/* Queues 0 for register indexes 0x20-0x2F, then NR32 (0xFF1C) = (D_800D2B43 & 0xF0) << 1. No caller
+ * found; the indexes are not the wave RAM addresses (0xFF30-0xFF3F), so its purpose is unclear. */
 void func_800337FC(void) {
     s32 var_s0;
 
@@ -155,8 +155,7 @@ void func_800339CC(void) {
 void func_800339D4(void) {
 }
 
-/* Empty. GbAudio_ProcessChannelStream calls it after setting a note's pitch and frequency, where the Game
- * Boy engine runs LoadNote (pitch slide setup). */
+/* Empty. GbAudio_ProcessChannelStream calls it after setting a note's pitch and frequency. */
 void func_800339DC(u8 arg0) {}
 
 /**
@@ -351,8 +350,8 @@ void GbAudio_ReadChannelParameters(u8 channel, u8 value) {
     }
 }
 
-/* Empty. GbAudio_ProcessChannelStream calls it for note bytes on a channel in noise mode (record byte 3
- * bit 0x10), where the Game Boy engine runs GetNoiseSample. */
+/* Empty. GbAudio_ProcessChannelStream calls it for note bytes of a channel in noise mode
+ * (record byte 3 bit 0x10). */
 void func_80033ED0(void) {
 }
 
@@ -961,7 +960,7 @@ u8 GbAudio_LoadStreamByte(const u8 *arg0) { return arg0[0]; }
 u8 func_80034E10(const u8 *arg0, s32 unused) { return arg0[0]; }
 
 /* Calls GbAudio_SetMusicIdAndPause(`arg0`) when its low byte is nonzero, else GbAudio_ResetState.
- * Game Boy engine counterpart: PlayMusic (music 0 = stop and reinitialize). */
+ * No caller found. */
 void GbAudio_SetMusicIdOrReset(u16 arg0) {
     if (arg0 & 0xFF) {
         GbAudio_SetMusicIdAndPause(arg0);

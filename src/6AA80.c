@@ -386,10 +386,9 @@ s32 BattleSetup_GetRulesForRoom(u16 code, s32 arg1, s32 arg2) {
 
 /* mkdraft:BattleSetup_GetTrainerSetForRoom begin */
 
-
-/* Returns the trainer set (battle-prep table file in ROM archive 0xB) for mode code arg0, room arg1 and round arg2:
- * 5/6 Free Battle, 7-12 cups, 13-32 Gym Leader Castle rooms, 33 Rival, 34-60 their round 2 sets, 61-68 Challenge Cup,
- * 69-71 Academy classes. Called by BattleSetup_SetTrainerSet and func_8006AB68. */
+/* Returns the trainer set (battle-prep table file in ROM archive 0xB) for mode code arg0, room arg1 and
+ * round arg2: 5/6 Free Battle, 7-12 cups, 13-32 Gym Leader Castle rooms, 33 Rival, 34-60 their round 2
+ * sets, 61-68 Challenge Cup, 69-71 Academy classes. Called by BattleSetup_SetTrainerSet and func_8006AB68. */
 s32 BattleSetup_GetTrainerSetForRoom(u16 arg0, s32 arg1, s32 arg2) {
  u16 high; s32 value; s32 low; s32 result; u16 *home=&arg0;
  /* arg0's address is taken only to reproduce the 0(sp) store IDO emits in the prologue;
@@ -468,9 +467,7 @@ extern s32 BattleSetup_GetTrainerSetForRoom(u16, s32, s32);
  * (//@src/fragments/gym_leader_castle/fragment21_140B40.c). */
 void func_8006AB68(s32 arg0, s32 arg1, s32 arg2) { s32 *p = &arg0; BattleSetup_GetTrainerSetForRoom(arg0 & 0xFFFF, arg1, arg2); }
 
-/* Stores BattleSetup_GetTrainerSetForRoom(arg0, arg1, arg2) (mode code, room, round 2) at offset 0x10 of the battle setup.
- * pj64: Battle Now passes (0x500, 0, 0) and the stored set is 5; Falkner's Castle room (0x300, 5, 0) gives set 13,
- * the battle prep then reads it (BattleSetup_IsAcademyTrainerSet(13)). Called by the mode drivers. */
+/* Stores BattleSetup_GetTrainerSetForRoom(arg0, arg1, arg2) at offset 0x10 of the battle setup. Called by the mode drivers. */
 s32 BattleSetup_SetTrainerSet(u16 arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
     s32 value;
@@ -501,8 +498,8 @@ s32 func_8006ABD8(void *arg0) {
 /* Stores arg0 at offset 0x0C of the battle setup. Called by the mode drivers (the Battle Debug port sets 0). */
 s32 func_8006AC28(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_0C = value; result = 1; } return result; }
 
-/* Stores which trainer (row) of the trainer set is fought next at offset 0x12 of the battle setup.
- * Called by the mode drivers and BattleSetup_RestoreSuspendData. */
+/* Sets the index of the next battle of the session (offset 0x12 of the battle setup), read by
+ * BattleSetup_GetBattleIndex. Called by the mode drivers and BattleSetup_RestoreSuspendData. */
 s32 BattleSetup_SetBattleIndex(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_12 = value; result = 1; } return result; }
 
 /* Returns the battle session's battle index within the current cup or castle run
@@ -651,8 +648,9 @@ s32 BattleSetup_SetStage(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((u
  * exists. The battle fragment receives it as its argument. */
 s32 BattleSetup_GetStage(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_14; return result; }
 
-/* Copies the first four bytes of a trainer row (including its COM AI profile)
- * into side `arg0` of the battle record. Returns 1 on success. */
+/* Copies the 4-byte header of a COM trainer row into side `arg0` of the battle record (+0x498): +0x49A is
+ * the BattleAi table index and +0x49B the text bank of the trainer's lines (read by
+ * BattleText_CollectEntriesForSide). Returns 1 on success. */
 s32 BattleSetup_SetSideComHeader(s32 arg0, void *arg1) {
     unk_D_8009DF70_1C *base;
     s32 result = 0;
@@ -690,7 +688,8 @@ s32 func_8006AF84(void) {
     return (s32)((unk_D_8009DF70 *)D_8009DF70)->unk_1C;
 }
 
-/* Returns the battle-prep table number of the session (D_8009DF70->unk_10), or -1 if no session exists. */
+/* Returns the trainer set of the session (D_8009DF70->unk_10, written by BattleSetup_SetTrainerSet), or
+ * -1 if no session exists. */
 s32 BattleSetup_GetTrainerSet(void) { s32 result = -1; unk_D_8009DF70 *ptr = (unk_D_8009DF70 *)D_8009DF70; if (ptr != NULL) result = ptr->unk_10; return result; }
 
 /* Returns 1 for trainer sets 69-71, the sets BattleSetup_GetTrainerSetForRoom returns for mode 0x400 rooms 25-27 (the Academy
@@ -1378,8 +1377,10 @@ extern s16 D_8009DF74; void func_8006CC0C(void) { D_8009DF74 = 0; }
 
 extern void _bcopy(void *, void *, s32);
 extern void Save_CommitTypedRecord(s32, s32);
-/* Saves the current battle progress (mode, round, the player's entered Pokemon)
- * as save record 0x15. `arg0` counts the round as won. */
+
+/* Writes the suspend data (save record 0x15, Save_WriteSuspendData): mode, round and the player's entered
+ * Pokemon. `arg0` counts the current battle as won. Called from the battle-prep Suspend prompt; read back
+ * by BattleSetup_RestoreSuspendData. */
 s32 BattleSetup_SaveSuspendData(s32 arg0, s32 arg1) {
     s32 result;
     u8 pad[8];
@@ -1419,9 +1420,9 @@ s32 BattleSetup_SaveSuspendData(s32 arg0, s32 arg1) {
     return result;
 }
 
-/* Restores a suspended cup or Castle run from the suspend data (save record 0x15, written by Save_WriteSuspendData):
- * mode code, room, the round-2 flag, battle index, offset 0x18, the player's battle values and six Pokemon from arg1.
- * Inverse of BattleSetup_SaveSuspendData. Called by the cup and Castle drivers (//@src/674D0.c, //@src/67F00.c). */
+/* Restores a suspended cup or castle run into the battle setup: mode code, room, round flag, trainer index, offset 0x18,
+ * the player's battle values and six Pokemon from arg1. Inverse of BattleSetup_SaveSuspendData. Called by the cup and castle drivers
+ * (//@src/674D0.c, //@src/67F00.c). */
 s32 BattleSetup_RestoreSuspendData(u8 *arg0, u8 *arg1) {
     s32 result = 0;
     s32 i;

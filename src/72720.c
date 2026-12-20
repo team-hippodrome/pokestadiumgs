@@ -35,8 +35,10 @@ s32 func_80071B58(s32 arg0, s32 arg1, s32 arg2) {
 
 
 void Pokemon_FromPresetRecord(void *, void *);
-/* Converts up to six compact Pokemon records from `arg1` into party records
- * with Pokemon_FromPresetRecord and clears the remaining slots. */
+
+/* Converts up to six compact Pokemon records of a preset (COM trainer) roster `arg1` into the party
+ * `arg0` with Pokemon_FromPresetRecord and clears the remaining slots. Its callers pass the same row to
+ * BattleSetup_SetSideComHeader. */
 void Party_FromPresetRoster(CopyFillDstRecord *arg0, CopyFillInput *arg1) {
     s32 i;
     if (arg1 != NULL) {

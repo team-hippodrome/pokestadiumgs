@@ -44,15 +44,15 @@ s32 Game_CheckRomSignature(s32 arg0) {
     return arg0;
 }
 
-
-/* Returns the controller port that GB Tower runs for (0..3), or -1 when none
- * is set. */
+/* Returns the active Transfer Pak port D_80128BE0 (0-3), or -1 when none is set. Shared by every mode
+ * that reads a Game Boy cartridge (Pokemon Lab, Trade Machine, Mystery Gift, GB Tower). Stadium 1 has the
+ * same pair as GbSave_GetActivePort/SetActivePort. */
 s32 GbSave_GetActivePort(void) {
     return D_80128BE0;
 }
 
-/* Sets the GB Tower controller port D_80128BE0 to `value` (0-3); returns 0 for an out-of-range
- * port. Counterpart of GbSave_GetActivePort. */
+/* Sets the active Transfer Pak port D_80128BE0 to `value` (0-3); returns 0 for an out-of-range port.
+ * Counterpart of GbSave_GetActivePort. */
 s32 GbSave_SetActivePort(s32 value) { s32 result = 0; if (value >= 0 && value < 4) { D_80128BE0 = value; result = 1; } return result; }
 
 
@@ -119,8 +119,8 @@ void Game_ShutdownAndLoadFragment(s32 arg0, s32 arg1) {
         fragment23_ROM_START, fragment24_ROM_START, (u32) arg0, (u32) arg1);
 }
 
-/* Empty hook called before a shutdown (Game_ShutdownAndLoadFragment and the
- * pre-NMI handler). */
+/* Empty. Called before a shutdown by Game_ShutdownAndLoadFragment and the pre-NMI handler. In Stadium 1
+ * the same call site reset the 64DD drive. */
 void func_80064DF4(void) {
 }
 

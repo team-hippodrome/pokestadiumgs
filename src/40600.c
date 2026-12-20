@@ -272,7 +272,7 @@ void geo_layout_cmd_create_ambient_light(void) {
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd16);
 }
 
-// 0x17: shadow context: three counts and the tables they size.
+// 0x17: model context: three counts and the tables they size.
 void geo_layout_cmd_17(void) {
     s32 var_v1;
 
@@ -325,9 +325,9 @@ void geo_layout_cmd_create_scale(void) {
     S1_Vec3f sp24;
     S1_unk_D_800ABE00_cmd1C* cmd = (S1_unk_D_800ABE00_cmd1C*)D_80126520;
 
-    sp24.x = cmd->translateX / 65536.0f;
-    sp24.y = cmd->translateY / 65536.0f;
-    sp24.z = cmd->translateZ / 65536.0f;
+    sp24.x = cmd->scaleX / 65536.0f;
+    sp24.y = cmd->scaleY / 65536.0f;
+    sp24.z = cmd->scaleZ / 65536.0f;
     register_graph_node(GeoNode_CreateScale(D_80126450, NULL, &sp24));
 
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd1C);

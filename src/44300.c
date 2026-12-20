@@ -84,10 +84,7 @@ extern f32 SpeciesModel_GetScale(s32);
 // Points slot arg1 at a species (arg2 == 0) or a party record (arg2 != 0, arg3 is
 // the record) and marks it for rendering.
 /**
- * Points icon slot arg1 of a PokeIconList44300 (made by PokeIcon_CreateRenderList; slots are 0x24 bytes, rendered by
- * PokeIcon_RenderSlot) at a species (arg2 == 0, arg3 is the species id) or at a Pokemon record (arg2 != 0, arg3 is the
- * record pointer; the species comes from func_80064728) and flags it for rendering (slot flag 1, plus 2 for a record).
- * Also reads the model's default offset and scale for the species via SpeciesModel_GetPosition/SpeciesModel_GetScale.
+ * Points icon slot arg1 of a PokeIconList44300 (made by PokeIcon_CreateRenderList; slots are 0x24 bytes, rendered by PokeIcon_RenderSlot) at a species (arg2 == 0, arg3 is the species id) or at a Pokemon record (arg2 != 0, arg3 is the record pointer; the species comes from func_80064728) and flags it for rendering (slot flag 1, plus 2 for a record). Also reads the model's default offset and scale for the species via SpeciesModel_GetPosition/SpeciesModel_GetScale.
  * Called by PokeIcon_SetSlotSpecies (//@src/44300.c), PokeIcon_SetSlotPokemon (//@src/44300.c).
  * Runtime (pj64-pokestadium-debug US, Battle Now team select, where each Pokemon box shows its rendered portrait):
  * PokeIcon_SetSlotPokemon calls it for slots 0-11 with each team member's record. Its pending bit (slot flag 1) is

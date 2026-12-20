@@ -321,7 +321,7 @@ void Audio_UpdateRampRequest(void) {
     D_80090BB4 = 0;
 }
 
-/* Plays sound `arg0` with the default resource and event kind `arg1`. */
+/* Plays sound `arg0` with the default resource, held for `arg1` frames (mini-games pass 36, 40, 68, 140). */
 void Audio_PlaySoundWithDuration(u16 arg0, u8 arg1) {
     ResourceContext_80027774 context;
 
@@ -340,8 +340,8 @@ void func_800277C4(u16 resource_id, u8 mode) {
     Audio_PlaySoundForPlayer(resource_id, mode);
 }
 
-/* Plays sound `resource_id` through Audio_PlaySoundForPlayer with channel offset 0 and sound
- * resource `context` (minigames pass a per-player block, e.g. Furret's metadata + 0x38). */
+/* Plays sound `resource_id` through Audio_PlaySoundForPlayer with channel offset 0, panned by the s8
+ * value `context` points to (mini-games pass a per-player position). */
 void Audio_PlaySoundWithPan(u16 resource_id, void *context) {
     Audio_PlaySoundForPlayer(resource_id, 0, context);
 }

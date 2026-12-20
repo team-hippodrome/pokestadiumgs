@@ -73,10 +73,8 @@ s16 Model_GetVertexClass(s16 *arg0, s32 arg1) {
 extern u8 D_8009E1C4[]; s32 Model_GetVertexThreshold(s16 *arg0,s32 arg1){s16 v=arg0[arg1]; s16 r=*(s16*)(D_8009E1C4+(v<<1)); if(r>0)return r; return 0;}
 
 /**
- * Returns D_8009DFC0[arg0[arg1]] for the vertex's table entry. Model_BuildVertexRuntimeData groups vertices by this
- * value, Model_BuildTransformCommands orders link pairs by it, and class-5 vertices in
- * Model_UpdateAnchoredVertexPositionsWeighted use it to index the weight table D_8009F1E4. Stadium 1 calls its twin
- * Model_GetVertexJoint, but nothing in Stadium 2 shows that the value is a joint.
+ * Per-vertex lookup: vertex class table entry -> D_8009DFC0[index]. The result is a joint index that Model_BuildVertexRuntimeData compares against, and for vertex class 5 in Model_UpdateAnchoredVertexPositionsWeighted it selects the blend weight D_8009F1E4[...]. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_BuildVertexRuntimeData (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c), Model_BuildTransformCommands (//@src/6E850.c). Address taken by Model_ApplyLinkSpringWithOffset (//@src/6E850.c:610).
  */
 s16 func_8006DDE8(s16 *arg0, s32 arg1) {
     s16 *table = D_8009DFC0;
@@ -86,15 +84,14 @@ s16 func_8006DDE8(s16 *arg0, s32 arg1) {
 }
 
 /**
- * Returns D_8009E3C8[arg0[arg1]] - 1, the index into the weight table D_8009F1E4 that class-1 vertices pass to
- * Model_BlendVertexPosition (Model_UpdateAnchoredVertexPositions and Model_UpdateAnchoredVertexPositionsWeighted).
+ * Per-vertex lookup: D_8009E3C8[index] - 1, the weight index D_8009F1E4[...] used by vertex class 1 (blend toward the transformed position) in Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexBlendWeightIndex(s16 *arg0, s32 arg1) { s16 index = arg0[arg1]; u16 *table = D_8009E3C8 + index; s16 result = (s16)(*table - 1); return result; }
 
 /**
- * Returns D_8009E7D0[arg0[arg1]], the slot of the D_80128C78 position buffer that class-2 vertices copy their
- * transformed position into (Model_UpdateAnchoredVertexPositions and Model_UpdateAnchoredVertexPositionsWeighted). Stadium
- * 1 calls its twin Model_GetVertexTargetClass; what the buffer slots are used for is not identified.
+ * Per-vertex lookup: D_8009E7D0[index], the slot in the D_80128C78 position buffer that vertex class 2 copies its transformed position into (Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 func_8006DE34(s16 *arg0, s32 arg1) {
     s16 *table = D_8009E7D0;
@@ -104,9 +101,8 @@ s16 func_8006DE34(s16 *arg0, s32 arg1) {
 }
 
 /**
- * Returns D_8009E9D4[arg0[arg1]], the slot of the D_80128C78 position buffer that class-3 vertices copy their
- * transformed position into (Model_UpdateAnchoredVertexPositions and Model_UpdateAnchoredVertexPositionsWeighted). Stadium
- * 1 calls its twin Model_GetVertexSourceClass; what the buffer slots are used for is not identified.
+ * Per-vertex lookup: D_8009E9D4[index], the slot in the D_80128C78 position buffer that vertex class 3 copies its transformed position into (Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted). Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 func_8006DE54(s16 *arg0, s32 arg1)
 {
@@ -117,8 +113,8 @@ s16 func_8006DE54(s16 *arg0, s32 arg1)
 }
 
 /**
- * Returns D_8009EBD8[arg0[arg1]], the index of the 4x4 matrix (transforms + index * 4 rows) that class-4 vertices are
- * transformed by in the Model_InitializeVertexPositions variants.
+ * Per-vertex lookup: D_8009EBD8[index], the matrix index (in 4-row units) that vertex class 4 uses to pick its transform in Model_InitializeVertexPositions/Model_UpdateAnchoredVertexPositions/Model_UpdateAnchoredVertexPositionsWeighted. Same table position as the Stadium 1 function of that name (//@src/33FE0.c in the Stadium 1 decomp).
+ * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 s16 Model_GetVertexMatrixIndex(s16 *arg0, s32 arg1)
 {
@@ -409,11 +405,8 @@ void Model_ComputeVertexNormals(ModelSegmentAnimDesc *segment, ModelAnimVertex *
 /* mkdraft:Model_ComputeVertexNormals end */
 
 /**
- * Transforms a vertex position blend's source position (unk_00) by the matrix and stores the result in its base
- * position.
- * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositions (//@src/6E850.c),
- * Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
- * The name restates the code: guMtxXFMF of the source position, written to the base position.
+ * Transforms a vertex position blend's source position (unk_00) by the matrix and stores the result in its base position. 
+ * Called by Model_InitializeVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 void Model_TransformVertexPosition(f32 (*arg0)[4], void *arg1) {
     f32 sp3C;
@@ -430,11 +423,8 @@ void Model_TransformVertexPosition(f32 (*arg0)[4], void *arg1) {
 }
 
 /**
- * Vertex class 1 blend: transforms the source position by the matrix, moves the base position toward it by weight, and
- * adds half of that movement to the offset.
- * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted
- * (//@src/6E850.c).
- * The name restates the code: the base position moves toward the transformed source by the weight from D_8009F1E4.
+ * Vertex class 1 blend: transforms the source position by the matrix, moves the base position toward it by weight, and adds half of that movement to the offset.
+ * Called by Model_UpdateAnchoredVertexPositions (//@src/6E850.c), Model_UpdateAnchoredVertexPositionsWeighted (//@src/6E850.c).
  */
 void Model_BlendVertexPosition(f32 (*mtx)[4], void *arg1, f32 weight) {
     f32 x;
@@ -536,8 +526,10 @@ void Model_CopyPositionBuffer(void *arg0, void *arg1) {
 void func_8006EB14_padding(void) {}
 
 extern Copy60 D_80128C78[];
-/* Model_InitializeVertexPositions for the remapped vertices of a segment (only the first copy of
- * each shared vertex), adding per-joint rigid vertices (class 4). */
+
+/* Per-frame vertex update used by most cases of Model_UpdateVertexPositions: transforms the remapped
+ * vertices of a segment (only the first copy of each shared vertex) by their joint, adding per-joint
+ * rigid vertices (class 4), and keeps the soft-body offsets Model_InitializeVertexPositions set up. */
 void Model_UpdateAnchoredVertexPositions(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s16 *classes;
     s16 *remap;
@@ -579,7 +571,8 @@ void Model_UpdateAnchoredVertexPositions(ModelSegmentAnimDesc *segment, f32 (*tr
 
 extern void func_8006E944_weight(f32 (*)[4], void *, f32);
 
-/* Model_UpdateAnchoredVertexPositions plus weighted joint vertices (class 5, weights in D_8009F1E4). */
+/* Model_UpdateAnchoredVertexPositions plus weighted joint vertices (class 5, weights in D_8009F1E4).
+ * Called every frame from case 14 of Model_UpdateVertexPositions. */
 void Model_UpdateAnchoredVertexPositionsWeighted(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s32 i;
     s32 count;
@@ -933,7 +926,9 @@ void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVe
     }
 }
 
-/* Raises the top soft vertices of a segment by a fixed offset arg2, scaled per vertex. */
+/* Same as Model_OffsetVertexHeightsByClass but written per axis: adds arg2 to the height of class mode 1
+ * vertices and arg2 / 4 to mode 2 vertices (x and z get + 0). Called from case 11 of
+ * Model_UpdateVertexPositions with 160.0f. */
 void Model_OffsetVertexHeightsByClassXYZ(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 arg2, void *arg3) {
     s16 *indexTable;
     s16 *remap;

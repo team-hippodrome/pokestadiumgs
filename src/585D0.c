@@ -572,9 +572,10 @@ s32 GbSave_InvalidateCrystalChecksum(s32 arg0) {
     return result;
 }
 
-/* Recomputes the main-save checksum of the cached save in port arg0 and writes only the checksum block back to the
- * cartridge (Gen 1: 0x3520; Gen 2: 0x2D00 and its 0x7F00 copy). Returns 1 on success.
- * Called by func_88506B2C in the Trade Machine (//@src/fragments/trade_machine/fragment34_1C3FA0.c) after a trade. */
+/* Invalidates the main-save checksum of the Game Boy save in port arg0 by calling the generation's
+ * invalidate function (GbSave_InvalidateGen1Checksum, ...GoldSilver..., ...Crystal..., which XOR it).
+ * The Trade Machine calls it before it writes boxes and mail, and restores a valid checksum when it
+ * commits, so a power cut mid-trade leaves an invalid save. Stadium 1: GbSave_InvalidateMainDataChecksum. */
 s32 GbSave_InvalidateMainSaveChecksum(s32 arg0) {
     s32 result = 0;
     switch (func_8005D92C(arg0)) {
@@ -617,13 +618,15 @@ s32 GbSave_ReadGen1BoxBanks(s32 arg0) {
 
 extern s32 GbSave_ReadRtcTime(u8, u16 *, u8 *, u8 *, u8 *, u8);
 extern s32 GbPak_ReadCommand();
-/* Reads the 0x3E40-byte Gold/Silver/Crystal PC box area at SRAM 0x4000 into the port's box buffer. */
+
+/* Reads the 0x3E40-byte Gold/Silver/Crystal PC box area at SRAM 0x4000 (banks 2 and 3) into the port's
+ * box buffer. Returns 1 on success. */
 s32 GbSave_ReadGen2BoxBanks(s32 arg0) {
     return GbPak_ReadCommand(arg0, ((unk_D_801285D0 *)D_801285D4)[arg0].unk_00, 0x4000, 0x3E40) == 0;
 }
 
-/* Reads the PC box banks of the cartridge in port arg0 with the Gen 1 (GbSave_ReadGen1BoxBanks, versions 1-4) or
- * Gen 2 (GbSave_ReadGen2BoxBanks, versions 5-7) layout. Called by GbSave_LoadBoxData. */
+/* Reads the PC box banks of the cartridge in port arg0, picking the Gen 1 (GbSave_ReadGen1BoxBanks) or Gen 2
+ * (GbSave_ReadGen2BoxBanks) layout from the detected version. Called by GbSave_LoadBoxData. */
 s32 GbSave_ReadBoxBanks(s32 arg0) {
     s32 result;
     result = 0x0;
@@ -2265,8 +2268,9 @@ void GbSave_ReadMailboxMail(u8 *dest, s32 port, s32 entry) {
 }
 
 extern void GbMail_ExportRecord(s32, s32);
-/* Writes mail message `arg0` into mailbox backup slot `arg2` of port `arg1`
- * (0x2F-byte mail entries from SRAM 0x0A0C). */
+
+/* Writes mail message `arg0` into mailbox slot `arg2` of port `arg1` (0x2F-byte mail entries from SRAM
+ * 0x0A0C), the slot GbSave_ReadMailboxMail reads. */
 void GbSave_WriteMailboxMail(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
@@ -2289,8 +2293,8 @@ void GbSave_ReadPartyMail(u8 *dest, s32 port, s32 entry) {
     GbMail_ImportRecord(dest, (((u8 (*)[47])mail)[entry]) + 282);
 }
 
-/* Writes mail message `arg0` into party-mail backup slot `arg2` of port `arg1`
- * (0x2F-byte mail entries from SRAM 0x071A). */
+/* Writes mail message `arg0` into party mail slot `arg2` of port `arg1` (0x2F-byte mail entries from
+ * SRAM 0x071A), the slot GbSave_ReadPartyMail reads. */
 void GbSave_WritePartyMail(s32 arg0, s32 arg1, s32 arg2) {
     s32 offset = arg2 * 47;
     s32 v0 = (s32)((unk_D_801285D0 *)D_801285D8)[arg1].unk_00;
@@ -3076,8 +3080,9 @@ extern u8 *GbText_EncodeName(void *, void *);
 #else
 #define RETURN_NO_VALUE return
 #endif
-/* Copies the player name of the loaded save (SRAM 0x2598 in Red/Blue/Yellow, 0x200B + 9 in
- * Gold/Silver/Crystal) to `arg1` with GbText_EncodeName. */
+/* Writes Stadium string `arg1` into the player name of the cached save of port `arg0`
+ * (GbText_EncodeName into save offset 0x18 for Red/Blue/Yellow, 0xB for Gold/Silver/Crystal).
+ * Setter counterpart of GbSave_GetPlayerName. Returns 0 when the port has no save loaded. */
 s32 GbSave_SetPlayerName(s32 arg0, void *arg1) {
     if ((((GbSavePortView *)D_80128570)[arg0].flags & 1) == 0) {
         return 0;

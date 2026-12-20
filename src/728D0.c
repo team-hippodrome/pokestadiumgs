@@ -85,10 +85,9 @@ void func_80071DD8(s32 arg0) {
 }
 /* mkdraft:func_80071DD8 end */
 
-
-/* Converts one compact Pokemon record (species, level, moves, item, stat
- * experience, DVs, nickname) into a party record, deriving its experience from
- * its level. */
+/* Converts one compact ROM Pokemon record (species, level, moves, item, stat experience, DVs, nickname)
+ * into a 0x58-byte Pokemon, deriving its experience from its level. Used for COM trainers, Battle Now
+ * teams and rentals; the caller sets the rental flag itself. */
 void Pokemon_FromPresetRecord(u8 *dst, u8 *src) {
     char *name;
     s32 shift;

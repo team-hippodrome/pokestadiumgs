@@ -113,8 +113,7 @@ s32 Font_SelectLoadedFont(u8 *state, s32 mode, s32 font) {
 }
 
 /**
- * Environment-color stack: mode 0 overwrites the top RGBA word (unk_54, depth at state+0x7C), mode 1 pushes (max depth
- * 3). Does not emit a display list command.
+ * Environment-color stack: mode 0 overwrites the top RGBA word (unk_54, depth at state+0x7C), mode 1 pushes (max depth 3). Does not emit a display list command.
  * Used by Font_StateSetEnvColor (which also emits gDPSetEnvColor) and Font_ResetDrawState (text state reset).
  * Called by Font_StateSetEnvColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c).
  * Evidence: Font_StateSetEnvColor emits gDPSetEnvColor with the value this stores; runtime hit from Font_ResetDrawState on
@@ -153,8 +152,8 @@ void Font_PopEnvColor(u8 *arg0) {
     }
 }
 
-/* Puts env color (r, g, b, a) on the text color stack (mode 0 replaces the top, mode 1 pushes)
- * and emits gDPSetEnvColor if it differs from the current top. Returns 1 if applied. */
+/* Sets env color (r, g, b, a) on the text color stack of font state `state` (mode 0 replaces the top,
+ * mode 1 pushes) and emits gDPSetEnvColor if it differs from the current top. Returns 1 if applied. */
 s32 Font_StateSetEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
@@ -176,13 +175,9 @@ s32 Font_StateSetEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
 }
 
 /**
- * Primitive-color stack: mode 0 overwrites the top RGBA word (unk_64, depth at state+0x7D), mode 1 pushes (max depth
- * 3). Does not emit a display list command.
+ * Primitive-color stack: mode 0 overwrites the top RGBA word (unk_64, depth at state+0x7D), mode 1 pushes (max depth 3). Does not emit a display list command.
  * Used by Font_StateSetPrimColor (which also emits gDPSetPrimColor), Font_ResetDrawState and Font_ResetPrimColorStack.
- * Called by Font_StateSetPrimColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c), Font_ResetPrimColorStack
- * (//@src/47580.c).
- * Evidence: Font_StateSetPrimColor emits gDPSetPrimColor with the value this stores; runtime hit from Font_ResetDrawState
- * on the hub.
+ * Called by Font_StateSetPrimColor (//@src/47580.c), Font_ResetDrawState (//@src/47580.c), Font_ResetPrimColorStack (//@src/47580.c).
  */
 s32 Font_StackSetPrimColor(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 result;
@@ -217,8 +212,8 @@ void Font_PopPrimColor(u8 *arg0) {
     }
 }
 
-/* Puts prim color (r, g, b, a) on the text color stack (mode 0 replaces the top, mode 1 pushes)
- * and emits gDPSetPrimColor if it differs from the current top. Returns 1 if applied. */
+/* Sets prim color (r, g, b, a) on the text color stack of font state `state` (mode 0 replaces the top,
+ * mode 1 pushes) and emits gDPSetPrimColor if it differs from the current top. Returns 1 if applied. */
 s32 Font_StateSetPrimColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
@@ -582,15 +577,15 @@ void Font_SetFlags(u16 arg0) { D_80094FB4 |= arg0; }
 
 extern u16 D_80094FB4; void func_80047650(u16 arg0) { D_80094FB4 &= ~arg0; }
 
-
-/**
- * Sets bit 0x04 of state+0x7A, which makes Font_DrawGlyph draw glyphs with GfxRect_DrawTextured instead of gSPTextureRectangle (Font_DisableGlyphClipping clears it). Also run by Font_Init and Font_ResetDrawState.
- * Called by Font_Init (//@src/47580.c), Font_ResetDrawState (//@src/47580.c).
- */
+/* Sets bit 0x04 of the font state's flags (+0x7A). With it set, Font_DrawGlyph draws glyphs with
+ * GfxRect_DrawTextured, which clips them to the scissor box, instead of gSPTextureRectangle. Font_Init
+ * sets it by default. Line breaks are not affected: Font_DrawString handles '\n' without this bit. */
 void Font_EnableGlyphClipping(void) {
     D_80126F50[0x7A] |= 4;
 }
 
+/* Clears bit 0x04 of the font state's flags, so Font_DrawGlyph draws glyphs with gSPTextureRectangle
+ * without scissor clipping. Counterpart of Font_EnableGlyphClipping. */
 void Font_DisableGlyphClipping(void) { D_80126F50[0x7A] = (u8)(D_80126F50[0x7A] & ~4); }
 
 extern void _bzero(void *, s32);
@@ -852,8 +847,7 @@ void Font_TagFont(u8 *arg0, u8 *arg1) {
 
 
 /**
- * COL1 text tag handler: <COL1 LOAD|PUSH r g b a> sets the environment color (Font_StateSetEnvColor path), <COL1 POP>
- * restores the previous one (Font_PopEnvColor).
+ * COL1 text tag handler: <COL1 LOAD|PUSH r g b a> sets the environment color (Font_StateSetEnvColor path), <COL1 POP> restores the previous one (Font_PopEnvColor).
  * Dispatched as tag 1 by Text_ProcessMarkupTag.
  * Called by Text_ProcessMarkupTag (//@src/47580.c).
  * Evidence: Text_LookupMarkupTag returns tag id 1 for "COL1", dispatched here; Font_StateSetEnvColor emits gDPSetEnvColor.
@@ -1020,8 +1014,9 @@ void Text_ParseFaceTagArgs(u8 *text) {
     }
 }
 
-/* Parses the two numeric arguments of a WAZA/KOKA icon tag into D_80094FB0 and D_80094FAC (0 when
- * absent), which Text_GetBattleTriggerTagArgs returns. */
+/* Parses the two numeric arguments of a WAZA (move) or KOKA (move effect) tag into D_80094FB0 (id) and
+ * D_80094FAC (how often the line may trigger, 1-4); 0 when absent. These tags are battle-text trigger
+ * rules in COM trainer lines, read only by Text_GetBattleTriggerTagArgs (e.g. "<WAZA,213,4>" = Attract). */
 void Text_ParseBattleTriggerTagArgs(u8 *text) {
     u8 buffer[0x40];
 
@@ -1039,11 +1034,9 @@ void Text_ParseBattleTriggerTagArgs(u8 *text) {
     }
 }
 
-/**
- * Text tag handler for the status-condition tags (DOKU, DOKUDOKU, YAKEDO, KOHRI, MAHI, HIRUMI, SHIBARI, KONRAN, MEROMERO, NOROI, AKUMU, YADORIGI, HARE, AME, SUNA: poison, toxic, burn, freeze, paralysis, flinch, bind, confusion, infatuation, curse, nightmare, leech seed, sun, rain, sandstorm).
- * Stores its one argument in D_80094FAC; Text_ProcessMarkupTag sets D_80094FA8 = 6 and D_80094FB0 to the tag's 1-16 index first (measure pass only; read back by Text_GetBattleTriggerTagArgs).
- * Called by Text_ProcessMarkupTag (//@src/47580.c).
- */
+/* Parses the one argument of a status or weather trigger tag (DOKU, YAKEDO, ... HARE, AME, SUNA) into
+ * D_80094FAC (how often the line may trigger, 1-4). Text_ProcessMarkupTag sets D_80094FA8 = 6 and the
+ * tag's index in D_80094FB0 first. Only runs in the measuring pass, never while drawing. */
 void Text_ParseStatusTriggerTagArg(u8 *arg0) {
     u8 buffer[0x40];
 
@@ -1588,12 +1581,11 @@ void Font_SelectFont(s32 arg0, s32 arg1) {
 
 extern u8 *D_80126F50; void func_80049708(void) { Font_StackPopFont(D_80126F50); }
 
-/**
- * Public wrapper: sets the environment color on the active font state via Font_StateSetEnvColor (mode, r, g, b, a). Font_SetEnvColor passes mode 0.
- * Called by func_81802690 (//@src/fragments/menu_ui_support/fragment4_AFAA0.c), func_81802754 (//@src/fragments/menu_ui_support/fragment4_AFAA0.c), func_82E00E5C (//@src/fragments/credits/fragment66_code.c).
- */
+/* Sets the environment color (r, g, b, a) of the active font state, replacing the top of its color
+ * stack (Font_SetEnvColorMode with mode 0). */
 extern void Font_SetEnvColorMode(s32,s32,s32,s32,s32); void Font_SetEnvColor(s32 a0,s32 a1,s32 a2,s32 a3){Font_SetEnvColorMode(0,a0,a1,a2,a3);}
 
+/* Sets the environment color of the active font state with Font_StateSetEnvColor(mode arg0, r, g, b, a). */
 void Font_SetEnvColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Font_StateSetEnvColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
 }
@@ -1607,11 +1599,8 @@ void Font_SetPrimColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 /**
- * Public wrapper: sets the primitive color on the active font state via Font_StateSetPrimColor (mode, r, g, b, a).
- * Font_SetPrimColor passes mode 0.
- * Called by 4 functions: Font_SetPrimColor in //@src/47580.c; func_81802690, func_81802754 in
- * //@src/fragments/menu_ui_support/; func_82E00E5C in //@src/fragments/credits/.
- * Font_SetPrimColor is the 4-argument (mode 0) form; Font_StateSetPrimColor emits gDPSetPrimColor.
+ * Public wrapper: sets the primitive color on the active font state via Font_StateSetPrimColor (mode, r, g, b, a). Font_SetPrimColor passes mode 0.
+ * Called by 4 functions: Font_SetPrimColor in //@src/47580.c; func_81802690, func_81802754 in //@src/fragments/menu_ui_support/; func_82E00E5C in //@src/fragments/credits/.
  */
 void Font_SetPrimColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     Font_StateSetPrimColor(D_80126F50, arg0, arg1, arg2, arg3, arg4);
@@ -1654,8 +1643,9 @@ void Font_ResetDrawState(void) {
     gSPDisplayList(D_800D0510++, D_80094FB8);
 }
 
-/* Draws and frees the items queued in each registered text item group, running the group's
- * callback and drawing its asset for items with flag 2. */
+/* Ends a text draw: if item groups are registered, draws and frees their queued items (running each
+ * group's callback and drawing its asset for items with flag 2), then always emits the closing display
+ * list D_80095000. Callers pair it with Font_ResetDrawState. */
 void Font_EndDraw(void) {
     s32 i;
     struct FontItemGroup *group;
@@ -1745,8 +1735,10 @@ void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text) {
     }
 }
 
-/* Scans text for markup tags and returns the icon size, kind and status values set by its last
- * WAZA, KOKA or status icon tag. */
+/* Scans `text` for markup tags and returns the trigger rule of its last WAZA, KOKA or status tag:
+ * `first` = rule kind (D_80094FA8: 6 status/weather, 8 move, 12 move effect), `second` = frequency
+ * (1-4), `third` = move, effect or status id. BattleText_CollectEntriesForSide in the battle engine calls
+ * it on each COM trainer line to decide when that line is spoken. */
 void Text_GetBattleTriggerTagArgs(u8 *first, u8 *second, u8 *third, u8 *text) {
     u8 *cursor;
     s32 character;

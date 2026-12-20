@@ -207,9 +207,8 @@ void GeoRender_SetTextureMode(s16 arg0) {
     D_801261B0.textureVariant = 0;
 }
 
-/* Maps the material's render format to another variant (1 -> 5, 2 -> 7,
- * 3 -> 8, 4 -> 6) while the material level is below 0xFF (translucent). Same as Stadium 1's
- * GeoRender_ResolveRenderLayer. */
+/* Maps an opaque render layer to its translucent counterpart (1 -> 5, 2 -> 7, 3 -> 8, 4 -> 6) while the
+ * material alpha level is below 0xFF; otherwise returns arg0. */
 s16 GeoRender_ResolveRenderLayer(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;

@@ -442,9 +442,9 @@ typedef struct S1_unk_D_800ABE00_cmd1C S1_unk_D_800ABE00_cmd1C;
 struct S1_unk_D_800ABE00_cmd1C {
     /* 0x00 */ u8 cmd;
     /* 0x01 */ char pad[0x3];
-    /* 0x04 */ u32 translateX; // Q16 fixed point, /65536.0f
-    /* 0x08 */ u32 translateY;
-    /* 0x0C */ u32 translateZ;
+    /* 0x04 */ u32 scaleX; // Q16 fixed point, /65536.0f
+    /* 0x08 */ u32 scaleY;
+    /* 0x0C */ u32 scaleZ;
 };
 typedef struct S1_unk_D_800ABE00_cmd1D S1_unk_D_800ABE00_cmd1D;
 struct S1_unk_D_800ABE00_cmd1D {

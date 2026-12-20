@@ -454,9 +454,7 @@ loop:
 /* mkdraft:Announcer_QueueLineFromTieredPool end */
 
 /**
- * Tests and sets bit (arg0 - 1) of the 256-bit bitmap D_800D2660: returns 1 if the bit was already set, otherwise sets
- * it and returns 0. The battle audio handler passes the move id (arg1) and plays a different sound (case 14 vs 4 or 5)
- * depending on whether the move was used before; Audio_ResetQueueAndBitmap clears the bitmap.
+ * Tests and sets bit (arg0 - 1) of the 256-bit bitmap D_800D2660: returns 1 if the bit was already set, otherwise sets it and returns 0. The battle audio handler passes the move id (arg1) and plays a different sound (case 14 vs 4 or 5) depending on whether the move was used before; Audio_ResetQueueAndBitmap clears the bitmap.
  * Called by Announcer_ClassifyMove (//@src/290C0.c).
  * The id is the move: the caller's caller switches on it with 0xAE, 0x2E and 0x12, which are CURSE, ROAR and WHIRLWIND
  * in pret pokecrystal constants/move_constants.asm.
@@ -1589,7 +1587,9 @@ extern u8 D_80091AD0, D_80091AD4, D_80091AD8, D_80091ADC, D_80091AE0, D_80091AE8
 extern u8 D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D269A[];
 extern s32 D_800D2618[];
 extern u8 D_80091EA8[], D_80091EB8[], D_80091EC4[], D_80091ECC[], D_80091ED4[], D_80091EDC[], D_80091EE4[];
-/* Battle message 111: marks side arg0's Pokemon as gone and plays the matching line. */
+
+/* Battle message 111 (a Pokemon fainted): marks side arg0's Pokemon as fainted and queues the matching
+ * announcer line (double KO, Destiny Bond, one-hit KO, last Pokemon down, ...). */
 void Announcer_CommentOnFaint(u8 arg0) {
     D_800D1B3B = 1;
     D_800D1B6C[arg0] = 0;
@@ -2944,9 +2944,9 @@ extern u8 D_80091DB4[], D_80091EA0[], D_80091E90[], D_80091DFC[];
 extern u8 D_80091E98[], D_80091DD0[], D_80091E04[], D_80092010[], D_80091F90[];
 u8 Move_GetEffect(u8 arg0);
 
-
-/* Plays the move sound for move arg1 by species arg2 on side arg0 with sound kind arg3, and updates
- * the commentary on its damage. */
+/* Announcer handler for a move event of side arg0 (move arg1, species arg2). Kind arg3: 0/2 = move
+ * started (Announcer_ClassifyMove), 1/11 = after impact (damage, KO and Endure commentary), 3/4 = the
+ * charge turn of Fly or Dig. Stadium 1's equivalent is HandleMoveEvent. */
 void Announcer_HandleMoveEvent(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
     u32 lim = 0x12C;
     unk_D_800D1B88 **slot;
@@ -3106,7 +3106,10 @@ extern u8 D_800D269E[], D_800D26AC[], D_800D26AE[];
 void Audio_PlayMoveSound(s32, u32, s32, u8);
 u32 Announcer_EstimateMoveDamage(u8, u32);
 
-/* Records side arg0's HP before and after move arg1 and comments on the damage percentage. */
+/* Called when side arg0 starts move arg1: resets the per-move announcer state, records the opponent's
+ * HP lost so far (D_800D1AD4) and sorts the move into a commentary category 1-16 (D_800D1AD2) from
+ * Announcer_EstimateMoveDamage. It queues no line itself; Announcer_CommentOnMove speaks from the
+ * category later. Plays the move sound only for move 185. */
 void Announcer_ClassifyMove(u8 arg0, u32 arg1, u32 arg2) {
     u32 amount;
     u32 percent;
@@ -3444,10 +3447,8 @@ void Audio_UpdateCommandQueue(void) {
  * only). Called by BattleMove_ResolveSelectedMoves; the announcer compares it with 214 (Sleep Talk). */
 void Announcer_SetSelectedMove(s32 arg0, s32 arg1) { s32 *p0 = &arg0; *p0 = arg0; arg0 &= 0xFF; if (arg0 < 2) { if (arg1 <= 0) D_800D1B90[arg0] = 0; else D_800D1B90[arg0] = arg1; } }
 
-/**
- * Queues a sound id in the battle audio command queue with a variant selected by arg1: 1 ORs in 0x3000, 2 ORs in 0x2000, 0 leaves it unchanged, anything else queues nothing.
- * No caller in code or data found statically.
- */
+/* Queues announcer line arg0 in the battle audio command queue, ORing in the voice bank chosen by arg1
+ * (1: 0x3000, 2: 0x2000, 0: none); any other arg1 queues nothing. No caller found. */
 void Announcer_QueueLineWithBank(s32 arg0, s32 arg1) {
     switch (arg1) {
         case 1:
