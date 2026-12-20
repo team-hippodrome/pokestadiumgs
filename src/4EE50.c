@@ -73,7 +73,7 @@ struct TargetGraphNode {
 // Attaches a callback to node and calls it with event 0.
 void UiNode_SetCallback(TargetGraphNode* arg0, TargetGraphCallback arg1, void* arg2) {
     if (arg1 != NULL) {
-        arg1 = func_80003240(arg1);
+        arg1 = Util_ConvertAddrToVirtAddr(arg1);
     }
 
     if (arg0 != NULL) {
@@ -413,7 +413,7 @@ s32 UiScript_Build(s32 arg0, s32 arg1) {
 
     D_80128090 = arg0;
     D_80128094 = 0;
-    D_80128098 = func_80003240(arg1);
+    D_80128098 = Util_ConvertAddrToVirtAddr(arg1);
     D_8012809C = 0;
     D_801280A0[0] = 0;
     current = D_80128098;

@@ -913,9 +913,9 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
         D_80124F68.top++;
         GeoRender_CommitMatrix(NULL);
         if (node->unk_18 == 0) {
-            gSPBranchList(&commands[1], func_80003240(D_1000C80));
+            gSPBranchList(&commands[1], Util_ConvertAddrToVirtAddr(D_1000C80));
         } else {
-            gSPBranchList(&commands[1], func_80003240(D_1000D08));
+            gSPBranchList(&commands[1], Util_ConvertAddrToVirtAddr(D_1000D08));
         }
         gDPSetEnvColor(&commands[0], 0, 0, 0, (s32)(120.0f * height_scale));
         if (D_8009491C->unk_000.unk_02 & 2) {

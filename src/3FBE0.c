@@ -147,7 +147,7 @@ void *func_8003F54C(S1_unk_D_86002F58_004_000 *arg0) {
     if (entry != NULL) {
         value = entry->getAnimationBank(0, 0);
         if (value->unknown18 != NULL) {
-            result = func_80003240(value->unknown18);
+            result = Util_ConvertAddrToVirtAddr(value->unknown18);
         }
     }
     return result;

@@ -3,7 +3,9 @@
 #include "libaudio/thread.h"
 
 
-void func_800260C0(s32 kind, s32 category, s32 request) {
+/* Switches the audio mode to `kind`: resets the announcer and sequence players
+ * and requests the mode's sequences and banks. */
+void Audio_StartModeChange(s32 kind, s32 category, s32 request) {
     s32 group;
     s32 index;
     u8 force;
@@ -83,7 +85,8 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
     }
 }
 
-s32 func_80026298(void) {
+/* Returns 1 once the pending audio mode change has finished loading. */
+s32 Audio_IsModeChangeDone(void) {
     AudioThread_ResetCmdQueue();
     if (D_80090B64 != 0) {
         if (func_80018ACC() == 0) {

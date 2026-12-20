@@ -1082,10 +1082,10 @@ Gfx *Model_Draw(Gfx *arg0, void *arg1, s32 arg2) {
     return arg0;
 }
 
-extern s16 *func_80003240(s32);
+extern s16 *Util_ConvertAddrToVirtAddr(s32);
 s16 ModelRenderer_GetObjectType(void) {
     s16 result;
-    result = *func_80003240((s32)&D_8009491C->modelId);
+    result = *Util_ConvertAddrToVirtAddr((s32)&D_8009491C->modelId);
     return result;
 }
 
@@ -1108,7 +1108,7 @@ void func_8007074C(void *arg0)
 
       state->unk_02 = 0;
       D_80129078 = 0;
-      result = func_80003240((s32) func_81003ECC);
+      result = Util_ConvertAddrToVirtAddr((s32) func_81003ECC);
       if (result != 0)
       {
         ((void (*)(void *)) result)(arg0);
@@ -1133,7 +1133,7 @@ void ModelRenderer_AdvanceFrame(void *arg0) {
             state[3] = 1;
         }
         state[2] = (&D_80094904)[0];
-        ((void (*)(void))func_80003240((s32)func_81003F44))();
+        ((void (*)(void))Util_ConvertAddrToVirtAddr((s32)func_81003F44))();
     }
 }
 

@@ -15,7 +15,7 @@ void geo_layout_cmd_branch_and_link(void)
   D_80126458[D_8012651A] = (D_80126518 << 16) + D_8012651E;
   D_8012651A = D_8012651A + 1;
   D_8012651E = D_8012651A;
-  D_80126520 = (s32) func_80003240(((unk_geo_layout_cmd_branch *) p)->unk_04);
+  D_80126520 = (s32) Util_ConvertAddrToVirtAddr(((unk_geo_layout_cmd_branch *) p)->unk_04);
 }
 
 // 0x2A: branch and link through a pointer variable
@@ -32,7 +32,7 @@ void geo_layout_cmd_2A(void) {
     D_80126458[D_8012651A] = (D_80126518 << 16) + D_8012651E;
     D_8012651A = D_8012651A + 1;
     D_8012651E = D_8012651A;
-    D_80126520 = (s32)func_80003240(*((s32 *) (*((s32 **) (new_var + 4)))));
+    D_80126520 = (s32)Util_ConvertAddrToVirtAddr(*((s32 *) (*((s32 **) (new_var + 4)))));
 }
 
 // 0x01: end of a layout: return from the last branch and link
@@ -51,7 +51,7 @@ void func_8003FB2C(void) {
 // 0x02: jump
 void geo_layout_cmd_jump(void) {
     unk_geo_layout_cmd_branch *p = (unk_geo_layout_cmd_branch *)(u32)D_80126520;
-    D_80126520 = (s32)func_80003240(p->unk_04);
+    D_80126520 = (s32)Util_ConvertAddrToVirtAddr(p->unk_04);
 }
 
 // 0x03: branch
@@ -59,7 +59,7 @@ void func_8003FBE0(void) {
     s32 (*command)[2] = (s32 (*)[2])D_80126520;
     D_80126458[D_8012651A] = D_80126520 + 8;
     D_8012651A++;
-    D_80126520 = (s32)func_80003240((*command)[1]);
+    D_80126520 = (s32)Util_ConvertAddrToVirtAddr((*command)[1]);
 }
 
 // 0x27: branch through a pointer variable
@@ -74,7 +74,7 @@ void geo_layout_cmd_27(void)
     {
     }
     D_8012651A = i + 1;
-    D_80126520 = (s32)func_80003240(*((s32 *) (*((s32 **) (new_var + 4)))));
+    D_80126520 = (s32)Util_ConvertAddrToVirtAddr(*((s32 *) (*((s32 **) (new_var + 4)))));
 }
 
 // 0x04: return
@@ -447,7 +447,7 @@ void *process_geo_layout(S1_MemoryBlock *pool, void *script) {
     D_80126518 = 0;
     D_8012651A = 2;
     D_8012651E = 2;
-    D_80126520 = (s32)func_80003240(script);
+    D_80126520 = (s32)Util_ConvertAddrToVirtAddr(script);
     D_80126450 = (S1_MainPoolState *)pool;
     D_80094BB0 = 0;
     D_80126498[0] = 0;

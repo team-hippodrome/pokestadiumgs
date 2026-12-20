@@ -141,7 +141,7 @@ void StageLoader_SetupFrame(void) {
     if (D_80087230 != 0) { print_profiler_metrics(); }
     TextRenderer_FlushQueuedStrings(&D_800D0510, StageContext_IsHighResolution());
     if (D_80087230 != 0) { draw_profiler(D_80087230 - 1); }
-    if (D_80087230 != 0) { if (D_80087234 != 0) { func_800034E4(&D_800D0510); } }
+    if (D_80087230 != 0) { if (D_80087234 != 0) { MainPool_DrawUsageBar(&D_800D0510); } }
     gDPFullSync(D_800D0510++);
     gSPEndDisplayList(D_800D0510++);
     Gfx_AllocDisplayList(0);

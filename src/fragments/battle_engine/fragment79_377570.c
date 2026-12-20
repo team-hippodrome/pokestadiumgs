@@ -86,7 +86,7 @@ void func_84107E70(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -106,7 +106,7 @@ void func_84107F18(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -126,7 +126,7 @@ void func_84107FC4(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -145,7 +145,7 @@ void func_84108060(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -164,7 +164,7 @@ void func_841080F8(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -183,7 +183,7 @@ void func_84108190(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -202,7 +202,7 @@ void func_84108228(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
@@ -221,7 +221,7 @@ void func_841082C0(void) {
     u32 source;
 
     ptr = D_84190170;
-    source = func_80003240(*(u32 *)(ptr + 4));
+    source = Util_ConvertAddrToVirtAddr(*(u32 *)(ptr + 4));
     D_84190174 = func_84105DD0();
     if (D_84190174 == 0) {
         D_84190170 = NULL;
