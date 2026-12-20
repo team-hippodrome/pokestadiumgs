@@ -80,6 +80,10 @@ void func_8004ECD4(void *arg0, s32 arg1, s32 arg2) {
     }
 }
 
+/*
+ * Adds the x and y fields of the Node_8004ECD4 at arg0 to arg1 and arg2, then calls func_8004ECD4 with the sums.
+ * Called by func_800503A4 (same file).
+ */
 void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2) {
     arg1 += ((Node_8004ECD4 *)arg0)->x;
     arg2 += ((Node_8004ECD4 *)arg0)->y;
@@ -103,6 +107,9 @@ void func_8004EE4C(u16 *arg0, u8 *arg1)
   *arg0 = (((r << 11) | (g << 6)) | (b << 1)) | 1;
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_8004EE94(void) {
 }
 
@@ -595,6 +602,10 @@ u8 func_80050518(u8 arg0) {
     return arg0 & 0xF;
 }
 
+/*
+ * Initializes the struct at arg0: unk_00 = 0, unk_04 = 1, unk_08 = NULL.
+ * Called by func_8005053C (same file).
+ */
 void func_80050528(u8 *arg0) {
     ((unk_func_80050528 *)arg0)->unk_00 = 0;
     ((unk_func_80050528 *)arg0)->unk_04 = 1;
