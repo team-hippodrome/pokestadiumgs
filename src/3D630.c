@@ -2,6 +2,8 @@
 #include "3D630.h"
 
 
+/* Packs a descriptor's sixteen color and alpha mux selectors into one
+ * gDPSetCombine command. Same as Stadium 1's GeoRender_SetCombineMode. */
 void GeoRender_SetCombineMode(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) {
     gDPSetCombine(arg0++,
                   GCCc0w0(arg1->unk_00, arg1->unk_02, arg1->unk_04, arg1->unk_06) | GCCc1w0(arg1->unk_08, arg1->unk_0A),
@@ -19,6 +21,9 @@ void func_8003CB3C(Gfx *arg0, u8 arg1, u8 arg2) {
     GeoRender_SetCombineMode(arg0, &local);
 }
 
+/* Emits one gDPPipeSync per material change: only the first call after the
+ * sync flag D_801261A8 was cleared writes it. Same as Stadium 1's
+ * GeoRender_SyncMaterialState. */
 void GeoRender_SyncMaterialState(void) {
     Gfx *command;
     if (D_801261A8 == 0) {
@@ -45,6 +50,8 @@ void GeoRender_SetRenderMode(void) {
     }
 }
 
+/* Returns 1 for the material modes drawn without a texture (0, 5 and 10).
+ * GeoRender_SubmitMaterial skips GeoRender_BindTexture for them. */
 s32 GeoRender_IsUntexturedMode(s32 arg0) { s32 var_v1; if ((arg0 != 0) && (arg0 != 5) && (arg0 != 0xA)) { var_v1 = 0; } else { var_v1 = 1; } return var_v1; }
 
 void GeoRender_ApplyMaterialState(void) {
@@ -98,6 +105,9 @@ void GeoRender_SetPrimitiveColor(ScenePrimitiveColor *node) {
     }
 }
 
+/* Emits the combine mode from table D_80094AAC selected by the material, when it
+ * differs from the current one. Same role as Stadium 1's
+ * GeoRender_SetCombineTableEntry. */
 void GeoRender_SetCombineTableEntry(u8 *arg0) {
     if (D_801263A8->combineMode != arg0[0]) {
         GeoRender_SyncMaterialState();
@@ -106,6 +116,9 @@ void GeoRender_SetCombineTableEntry(u8 *arg0) {
     }
 }
 
+/* Turns texturing off (gSPTexture with G_OFF) when the previous combine mode
+ * was textured, and forgets the bound textures. Stadium 1 has the same
+ * GeoRender_DisableTexture. */
 void GeoRender_DisableTexture(s32 arg0) { if (GeoRender_IsUntexturedMode(D_801263A8->combineMode) == 0) { Gfx *command = D_800D0510++; command->words.w0 = 0xD7000000; command->words.w1 = 0xFFFFFFFF; } D_801263A8->unknown18 = NULL; D_801263A8->unknown1C = NULL; D_801263A8->unknown20 = NULL; }
 
 void GeoRender_BindTexture(SceneMaterialParameters *node) {
@@ -190,6 +203,9 @@ void func_8003D7B8(s16 arg0) {
     D_801261B0.textureVariant = 0;
 }
 
+/* Maps the material's render format to another variant (1 -> 5, 2 -> 7,
+ * 3 -> 8, 4 -> 6) while the material level is below 0xFF (translucent). Same as Stadium 1's
+ * GeoRender_NormalizeTextureFormat. */
 s16 GeoRender_NormalizeTextureFormat(s16 arg0) {
     s16 value = arg0 & 0xF;
     s16 result = value;
@@ -240,6 +256,9 @@ void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) {
     }
 }
 
+/* Calls display list `arg0` (translating fragment addresses) when geometry is
+ * being drawn, then reapplies the material state when `arg1` is set. Same as
+ * Stadium 1's GeoRender_SubmitDisplayList. */
 void GeoRender_SubmitDisplayList(s32 arg0, s32 arg1) {
     if (D_800949A0 != 0 && !(D_801261A4 & 2) && D_801261B0.level > 0) {
         if (arg0 != 0) {

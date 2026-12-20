@@ -13,7 +13,9 @@
 extern void _bcopy(const void *, void *, s32);
 extern u32 D_437670;
 
-/* Byte-array view of the variable-sized ROM image, including its header. */
+/* Loads the character mapping tables (ROM D_437670-D_437750, a header plus a variable-sized byte
+ * array) into the resident buffers at D_80126F58, inside a main pool state pushed with tag 'ANKP'.
+ * Returns the table header. */
 u8 *Font_LoadAnkTables(void) {
     u8 *blob;
     s32 count;
@@ -129,6 +131,7 @@ s32 Font_StackSetEnvColor(u8 *arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
+/* Pops the text env color stack (depth at state+0x7C) and emits gDPSetEnvColor for the new top. */
 void Font_PopEnvColor(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7C] > 0) {
@@ -139,6 +142,8 @@ void Font_PopEnvColor(u8 *arg0) {
     }
 }
 
+/* Puts env color (r, g, b, a) on the text color stack (mode 0 replaces the top, mode 1 pushes)
+ * and emits gDPSetEnvColor if it differs from the current top. Returns 1 if applied. */
 s32 Font_PushEnvColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
@@ -186,6 +191,7 @@ s32 Font_StackSetPrimColor(u8 *arg0, s32 arg1, u8 *arg2) {
     return result;
 }
 
+/* Pops the text prim color stack (depth at state+0x7D) and emits gDPSetPrimColor for the new top. */
 void Font_PopPrimColor(u8 *arg0) {
     struct { u8 r, g, b, a; } color;
     if (arg0[0x7D] > 0) {
@@ -196,6 +202,8 @@ void Font_PopPrimColor(u8 *arg0) {
     }
 }
 
+/* Puts prim color (r, g, b, a) on the text color stack (mode 0 replaces the top, mode 1 pushes)
+ * and emits gDPSetPrimColor if it differs from the current top. Returns 1 if applied. */
 s32 Font_PushPrimColor(u8 *state, s32 mode, s32 r, s32 g, s32 b, s32 a) {
     s32 result;
     struct { u8 r, g, b, a; } color;
@@ -372,10 +380,12 @@ s32 Font_GetFontHeight(u8 *state, s32 font) {
     return result;
 }
 
+/* Returns the cell height of font arg0 (0 = the current font), or 0 if it is not loaded. */
 s32 Font_GetHeight(s32 arg0) {
     return Font_GetFontHeight(D_80126F50, arg0);
 }
 
+/* Returns the number of lines in a zero-terminated string: one plus its '\n' count. */
 s32 Text_CountLines(u8 *arg0) {
     s32 count;
     s32 value;
@@ -438,6 +448,8 @@ void Font_FreeSetAsset(s32 arg0, s32 arg1) {
     }
 }
 
+/* Loads the glyph file of font mask arg0 from the font archive with arg1 x arg2 cells,
+ * unless it is already loaded, and makes it the default font. */
 void Font_LoadSet(s32 font, s32 width, s32 height) {
     s32 index;
     struct FontHeightRecord *record;
@@ -456,6 +468,8 @@ void Font_LoadSet(s32 font, s32 width, s32 height) {
     }
 }
 
+/* Loads every font set whose bit is in mask arg0: 0x20 16x16, 0x10 24x24, 8 24x20, 4 16x16,
+ * 2 16x12, 1 16x10. */
 void Font_LoadSizes(s32 arg0) {
     if (D_80126F50 != NULL) {
         if (arg0 & 0x20) {
@@ -481,6 +495,7 @@ void Font_LoadSizes(s32 arg0) {
 
 extern u32 D_446E30;
 extern void *BinArchive_Open(void *, void *, s32, s32);
+/* Opens the font glyph archive (ROM D_437750-D_446E30). */
 void *Font_OpenArchive(void) {
     return BinArchive_Open(&D_437750, &D_446E30, 1, 1);
 }
@@ -496,6 +511,8 @@ u8 *Font_GetFontAsset(s32 arg0, s32 arg1) {
 }
 
 extern void _bzero(void *, s32);
+/* Allocates the 0x80-byte text state (main pool tag 'PRNT') on side arg1, opens the font archive
+ * and loads the font sizes in mask arg0. Returns the state, or NULL. */
 u8 *Font_Init(s32 flags, s32 side) {
     D_80126F50 = (u8 *)main_pool_alloc_with_func(0x80, side, 0x50524E54, (s32)Font_OnStateFreed);
     if (D_80126F50 != NULL) {
@@ -530,6 +547,7 @@ void Font_DisableLineBreak(void) {
 void Font_EnableLineBreak(void) { D_80126F50[0x7A] = (u8)(D_80126F50[0x7A] & ~4); }
 
 extern void _bzero(void *, s32);
+/* Zeroes arg1 16-byte text item groups at arg0. */
 void Font_ClearItemGroups(u8 *arg0, s32 arg1) {
     s32 index;
 
@@ -538,6 +556,7 @@ void Font_ClearItemGroups(u8 *arg0, s32 arg1) {
     }
 }
 
+/* Registers arg1 (1-255) text item groups at arg0 with the text state. Returns 1 on success. */
 s32 Font_SetItemGroups(s32 arg0, s32 arg1) {
     s32 result = 0;
     if (arg1 > 0 && arg1 < 0x100 && D_80126F50 != NULL) {
@@ -548,6 +567,8 @@ s32 Font_SetItemGroups(s32 arg0, s32 arg1) {
     return result;
 }
 
+/* Sets the asset arg1, draw callback arg2 and parameter arg3 of registered text item group arg0.
+ * Returns 1 on success. */
 s32 Font_SetItemGroupAsset(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     struct FontItemGroup *groups;
     s32 var_v1;
@@ -614,6 +635,9 @@ u8 *Font_NextTagToken(u8 *dest, u8 *input) {
     return cursor;
 }
 
+/* Maps a text markup tag name to its id: FONT 0, COL1 1, COL2 2, TEX 3, LINE 4, FACE 5, DIST 6,
+ * WAZA (move) 7, KOKA (effect) 8, status icons NEMURI-MEROMERO 9-18, NOROI 19, AKUMU 20, YADORIGI 21,
+ * weather HARE 22, AME 23, SUNA 24. Unknown tags return 25. */
 s32 Text_LookupMarkupTag(const s8 * arg0) {
     s32 result = 25;
     if (HAL_Strcmp(arg0, "FONT") == 0) {
@@ -696,6 +720,7 @@ s32 Text_LookupMarkupTag(const s8 * arg0) {
 
 
 
+/* Maps a markup operation name to its id: LOAD 0, PUSH 1, POP 10, otherwise -1. */
 s32 Text_LookupMarkupOperation(const s8 *arg0) {
     s32 result = -1;
     if (HAL_Strcmp(arg0, "LOAD") == 0) {
@@ -1110,6 +1135,8 @@ u8 *func_80048390(u8 *state, u8 *input, s32 *x, s32 y, s32 draw) {
     return input;
 }
 
+/* Draws character arg3 of the current font at (arg1, arg2) when arg4 is set and the position is
+ * on screen. Returns the glyph's advance width. */
 s32 Font_DrawGlyph(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     s32 index;
     struct FontHeightRecord *record;
@@ -1189,6 +1216,8 @@ s32 Font_DrawGlyph(u8 *state, s32 x, s32 y, s32 character, s32 draw) {
     return x;
 }
 
+/* Draws a string at (x, y) with the text state arg0, handling newlines and markup tags.
+ * With draw = 0 it only measures. Returns the widest line's width. */
 s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw) {
     s32 maximum;
     s32 character;
@@ -1270,6 +1299,8 @@ void Font_DrawAlignedText(s32 x, s32 y, s32 mode, const char *text) {
 
 extern s32 _Printf(void *(*)(void *, const void *, s32), void *, const char *, va_list);
 extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+/* Formats the printf-style text and returns its width in font arg0 with letter spacing arg1,
+ * measured on a copy of the text state. */
 s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...) {
     const s32 renderFlag = 0;
     struct {
@@ -1315,6 +1346,7 @@ s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...) {
 }
 
 extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+/* Returns the width of an unformatted string in font arg0 (0 = current) with letter spacing arg1. */
 s32 Font_MeasureString(s32 font, s32 flags, const char *text) {
     u8 *state;
     s32 result;
@@ -1421,6 +1453,7 @@ void Font_DrawFormattedV(s32 x, s32 y, s32 mode, const char *format, va_list arg
     }
 }
 
+/* Draws printf-style text left-aligned at (arg0, arg1). */
 void Font_Printf(s32 arg0, s32 arg1, const char *arg2, ...) {
     void *args;
     if (arg2 != 0) {
@@ -1429,6 +1462,8 @@ void Font_Printf(s32 arg0, s32 arg1, const char *arg2, ...) {
     }
 }
 
+/* Draws printf-style text at (x, y) with alignment mode: 1/3 centered, 2/4 right-aligned;
+ * 3 and 4 also split it into lines. */
 void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...) {
     va_list args;
     if (format != 0) {
@@ -1443,9 +1478,11 @@ void func_80049628(s32 arg0, s32 arg1, s32 arg2) {
     Font_DrawGlyph(D_80126F50, arg0, arg1, arg2, 1);
 }
 
+/* Sets the letter spacing of the text state (forced to 0 when func_8003514C returns nonzero). */
 s32 Font_SetLetterSpacing(s32 value) { s32 result=0; if (D_80126F50 != NULL) result=Font_StateSetLetterSpacing(D_80126F50,value); return result; }
 
 extern s32 Font_SetLetterSpacing(s32);
+/* Replaces the current font with font mask a0 and sets letter spacing a1. */
 void Font_SetActive(s32 a0, s32 a1) { Font_SelectFont(0, a0); Font_SetLetterSpacing(a1); }
 
 
@@ -1472,6 +1509,7 @@ void Font_SetEnvColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 extern u8 *D_80126F50; void func_800497C0(void) { Font_PopEnvColor(D_80126F50); }
 
 extern void Font_SetPrimColorMode(s32, s32, s32, s32, s32);
+/* Replaces the top of the text prim color stack with (arg0, arg1, arg2, arg3). */
 void Font_SetPrimColor(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Font_SetPrimColorMode(0, arg0, arg1, arg2, arg3);
 }
@@ -1486,10 +1524,13 @@ void Font_SetPrimColorMode(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
 extern u8 *D_80126F50; void func_80049878(void) { Font_PopPrimColor(D_80126F50); }
 
+/* Sets the line advance used after a newline. */
 void Font_SetLineHeight(s32 arg0) {
     Font_StateSetLineHeight(D_80126F50, arg0);
 }
 
+/* Resets the text state for a new frame: line height 0x28, default font, white env and prim colors,
+ * empty item group queues. Emits the text setup display list. */
 void Font_ResetDrawState(void) {
     s32 color;
     s32 i;
@@ -1518,6 +1559,8 @@ void Font_ResetDrawState(void) {
     gSPDisplayList(D_800D0510++, D_80094FB8);
 }
 
+/* Draws and frees the items queued in each registered text item group, running the group's
+ * callback and drawing its asset for items with flag 2. */
 void Font_DrawQueuedItems(void) {
     s32 i;
     struct FontItemGroup *group;
@@ -1558,6 +1601,7 @@ void Font_EnableTwoCycleTexturing(void) {
 
 extern u8 D_80095040[]; void Font_DisableTwoCycleTexturing(void) { D_80126F50[0x7A] &= 0xFFFC; gSPDisplayList(D_800D0510++, D_80095040); }
 
+/* Resets the text prim color stack to white and emits D_80095068. */
 void Font_ResetPrimColorStack(void) {
     s32 color;
 
@@ -1569,6 +1613,7 @@ void Font_ResetPrimColorStack(void) {
 
 void Font_EndTexturedTextRendering(void) { Gfx *temp_v1 = D_800D0510++; temp_v1->words.w0 = 0xDE000000; temp_v1->words.w1 = (u32)D_80095098; }
 
+/* Scans text for markup tags and returns the two arguments of its last FACE tag in first and second. */
 void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text) {
     u8 *cursor;
     s32 character;
@@ -1605,6 +1650,8 @@ void Text_GetFaceTagArgs(s32 *first, s32 *second, u8 *text) {
     }
 }
 
+/* Scans text for markup tags and returns the icon size, kind and status values set by its last
+ * WAZA, KOKA or status icon tag. */
 void Text_GetIconTagArgs(u8 *first, u8 *second, u8 *third, u8 *text) {
     u8 *cursor;
     s32 character;

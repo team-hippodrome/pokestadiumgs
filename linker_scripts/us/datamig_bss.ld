@@ -9,7 +9,7 @@
 
 SECTIONS
 {
-    /* Request ticks and signed command value used by func_80027634. The
+    /* Request ticks and signed command value used by Audio_UpdateRampRequest. The
      * retail data image supplies their zero initial values. Only the fields
      * at offsets 0 and 4 belong to these objects; the tail has no load image. */
     .audio_request_state_data 0x800918EC (NOLOAD) : SUBALIGN(4)
@@ -608,13 +608,13 @@ ASSERT(SIZEOF(.fragment82_deck_menu_state_data) == 272,
        "fragment82 deck menu state header must retain its compiler section footprint");
 
 /* Case targets for the two mode dispatch tables. */
-.L8002B394 = func_8002B2FC + 0x98;
-.L8002B3A4 = func_8002B2FC + 0xA8;
-.L8002B3B4 = func_8002B2FC + 0xB8;
-.L8002B3C4 = func_8002B2FC + 0xC8;
-.L8002B3F0 = func_8002B2FC + 0xF4;
-.L8002B400 = func_8002B2FC + 0x104;
-.L8002B424 = func_8002B2FC + 0x128;
+.L8002B394 = Announcer_CommentOnBattleEnd + 0x98;
+.L8002B3A4 = Announcer_CommentOnBattleEnd + 0xA8;
+.L8002B3B4 = Announcer_CommentOnBattleEnd + 0xB8;
+.L8002B3C4 = Announcer_CommentOnBattleEnd + 0xC8;
+.L8002B3F0 = Announcer_CommentOnBattleEnd + 0xF4;
+.L8002B400 = Announcer_CommentOnBattleEnd + 0x104;
+.L8002B424 = Announcer_CommentOnBattleEnd + 0x128;
 
 /* Case targets for fragment 45's command dispatch table. */
 .L8AB06518 = func_8AB064C4 + 0x54;

@@ -70,6 +70,8 @@ u8 Audio_LookupScaledRatio(u16 numerator, u16 denominator) {
     return D_8009210C[index * 2 + 1];
 }
 
+/* Estimates the damage move arg1 used by side arg0 would deal to the other side's active Pokemon
+ * (power, STAB, type effectiveness, attack/defense or special stats), for choosing commentary. */
 u32 Announcer_EstimateMoveDamage(u8 arg0, u32 arg1) {
 
     u8 effect;
@@ -343,6 +345,8 @@ void Audio_RemoveRecentSoundAt(u16 arg0) {
 
 extern u8 D_800D1B40[];
 
+/* Shuffles the announcer line list arg0 (count, then line ids) and plays the first line not heard
+ * recently. Returns its id, or 0 if every line was recent. */
 s32 Announcer_SelectLineAvoidingRecent(const void *arg0) {
  u32 i;
  u32 j;
@@ -484,6 +488,8 @@ extern u8 D_80091A70, D_80091A74, D_80091A78;
 extern u8 D_80091AB8, D_80091ABC, D_80091AC0;
 
 
+/* Compares the two sides' HP percentages and remaining Pokemon and queues an announcer comment
+ * on who is ahead. */
 void Announcer_CommentOnSituation(void) {
     u16 pad; // FAKE: frame slot above the flag bytes
     u8 w1;
@@ -978,6 +984,7 @@ extern u8 D_80091A84;
 extern u8 D_80091A88;
 extern u8 D_80091AB0;
 
+/* Clears the announcer's queued lines, recent line history and per-battle state. */
 void Announcer_Reset(void) {
     s32 i;
     s32 j;
@@ -1081,6 +1088,7 @@ void Announcer_Reset(void) {
 
 void func_8002A7A8(s32 arg0, s32 arg1) { D_800D2650[0] = arg0; D_800D2650[1] = arg1; D_800D2650[3] = D_80090BA0; if (D_80090BA0 == 1) D_800D2650[2] = 1; else D_800D2650[2] = 0; D_800D2650[4] = 0; ((unk_D_800D2650 *)D_800D2650)->unk_08 = 0; }
 
+/* Turns the announcer's queued lines on or off; set from the saved options at boot. */
 void Announcer_SetEnabled(s32 arg0) {
     if (arg0 != 0) {
         D_80091A0C = 1;
@@ -1089,6 +1097,8 @@ void Announcer_SetEnabled(s32 arg0) {
     D_80091A0C = 0;
 }
 
+/* Turns the announcer on or off for the current scene; Audio_QueueCommand only queues lines while
+ * both this and Announcer_SetEnabled are on. */
 void Announcer_SetActive(s32 arg0) {
     if (arg0 != 0) {
         D_80091A10 = 1;
@@ -1097,6 +1107,7 @@ void Announcer_SetActive(s32 arg0) {
     D_80091A10 = 0;
 }
 
+/* Points the announcer at the battle state arg0: both sides' rosters and their per-side metadata. */
 void Announcer_AttachBattleState(AudioBattleState *arg0) {
     extern BattleMetadata84 D_800D1BEC[];
 
@@ -1135,6 +1146,7 @@ void func_8002A9CC(s32 arg0) {
     D_800D2634 = arg0;
 }
 
+/* Prints each side's selected move, Pokemon and moves with osSyncPrintf. Has no callers. */
 void Announcer_DebugPrintParties(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
@@ -1156,6 +1168,8 @@ void func_8002AAD0(u8 arg0) {
 
 extern BattleMetadata84 D_800D1BEC[];
 extern const u8 D_80091BA0[], D_80091BB0[];
+/* Refreshes the announcer's view of the active Pokemon and HP of both sides; with arg0 set it starts
+ * a new battle, otherwise it also comments on the situation. */
 void Announcer_UpdateBattleState(s32 arg0) {
  s32 i;
  u32 *counter;
@@ -1389,6 +1403,8 @@ void Audio_RequestSlot(u8 slot) {
 
 u32 AudioThread_NextRandom(void);
 
+/* Comments on side arg0 sending out species arg1 (Unown forms and Pikachu variants map to their
+ * base species), noting whether it is the Pokemon's first appearance. */
 void Announcer_CommentOnSendOut(u8 arg0, u32 arg1) {
     u8 first_visit;
     u8 roster_kind;
@@ -1548,6 +1564,7 @@ extern u8 D_80091AD0, D_80091AD4, D_80091AD8, D_80091ADC, D_80091AE0, D_80091AE8
 extern u8 D_800D1ACC[], D_800D1B6A[], D_800D1B6C[], D_800D269A[];
 extern s32 D_800D2618[];
 extern u8 D_80091EA8[], D_80091EB8[], D_80091EC4[], D_80091ECC[], D_80091ED4[], D_80091EDC[], D_80091EE4[];
+/* Battle message 111: marks side arg0's Pokemon as gone and plays the matching line. */
 void Announcer_CommentOnRemoval(u8 arg0) {
     D_800D1B3B = 1;
     D_800D1B6C[arg0] = 0;
@@ -1652,6 +1669,8 @@ extern u8 D_800920B8[], D_800920C0[], D_800920C8[], D_800920D0[], D_800920D8[], 
 extern u8 D_800920E8[], D_800920F0[], D_800920F8[], D_80092100[];
 void func_80031564(void);
 
+/* After a battle message batch for side arg0: comments on stat changes, status conditions and other
+ * move effects of the turn. */
 void Announcer_CommentOnTurnResult(u8 arg0) {
     u32 i;
     u32 j;
@@ -2898,6 +2917,8 @@ extern u8 D_80091E98[], D_80091DD0[], D_80091E04[], D_80092010[], D_80091F90[];
 u8 Move_GetEffect(u8 arg0);
 
 
+/* Plays the move sound for move arg1 by species arg2 on side arg0 with sound kind arg3, and updates
+ * the commentary on its damage. */
 void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
     u32 lim = 0x12C;
     unk_D_800D1B88 **slot;
@@ -3057,6 +3078,7 @@ extern u8 D_800D269E[], D_800D26AC[], D_800D26AE[];
 void Audio_PlayMoveSound(s32, u32, s32, u8);
 u32 Announcer_EstimateMoveDamage(u8, u32);
 
+/* Records side arg0's HP before and after move arg1 and comments on the damage percentage. */
 void Announcer_CommentOnHpChange(u8 arg0, u32 arg1, u32 arg2) {
     u32 amount;
     u32 percent;
@@ -3219,6 +3241,8 @@ void Announcer_CommentOnHpChange(u8 arg0, u32 arg1, u32 arg2) {
 
 extern u8 D_80091D10[], D_80091D18[], D_80091D20[], D_80091D30[], D_80091D40[], D_80091D4C[], D_80091D54[], D_80091D60[], D_80091F10[];
 
+/* Comments on move arg1 of species arg2 by side arg0, picking a line list from the move's category
+ * (D_800D1AD2) and special-casing a few moves. */
 void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2) {
     u32 sound[2];
     if (arg2 >= 254 && arg2 < 279) { arg2 = 201; }
@@ -3292,6 +3316,7 @@ void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2) {
     }
     D_80091A38 = 1;
 }
+/* Adds announcer line arg0 to the 10-entry command queue while the announcer is enabled and active. */
 void Audio_QueueCommand(s32 arg0) {
     if ((u8)D_80091A0C != 0) {
         if ((u8)D_80091A10 != 0) {

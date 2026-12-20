@@ -93,6 +93,9 @@ void geo_layout_cmd_close_node(void) {
     D_80126520 += 4;
 }
 
+/* Adds a node created by a geo layout command to the current parent (or makes
+ * it the root) and records it in the node list. Same as Stadium 1's
+ * register_graph_node. */
 void register_graph_node(void *arg0) {
     s32 *entry;
     s16 index;
@@ -130,6 +133,8 @@ void func_8003FDD0(void) {
     D_80126520 += sizeof(S1_unk_D_800ABE00_cmd8);
 }
 
+/* Geo layout command: creates a container node. Same as Stadium 1's
+ * geo_layout_cmd_create_container. */
 void geo_layout_cmd_create_container(void) {
     register_graph_node(GeoNode_CreateContainer(D_80126450, NULL));
     D_80126520 += 4;
@@ -146,6 +151,9 @@ void geo_layout_cmd_create_reference(void) {
     D_80126520 += 8;
 }
 
+/* Geo layout command: creates a camera node from the command's viewport, field
+ * of view, look-at point, distance and angles. Same as Stadium 1's
+ * geo_layout_cmd_create_camera. */
 void geo_layout_cmd_create_camera(void) {
     S1_unk_D_800ABE00_cmdB *cmd = (S1_unk_D_800ABE00_cmdB *)(u32)D_80126520;
     S1_unk_D_86002F34_00C *node = GeoNode_CreateCamera(D_80126450, NULL, (s16)cmd->viewportX, (s16)cmd->viewportY, cmd->viewportWidth, cmd->viewportHeight);

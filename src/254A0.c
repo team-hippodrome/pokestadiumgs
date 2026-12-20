@@ -2,6 +2,8 @@
 #include "254A0.h"
 
 
+/* Reads the address of the voice cue bank table from its ROM header (8 bytes at
+ * D_154F190 + 4) and makes it absolute. */
 void Audio_LoadVoiceCueTable(void) {
     func_80035068((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
     D_800D1900 += (u32)D_154F190;
@@ -30,6 +32,9 @@ extern u8 D_800D17C0[][0xA0];
 extern u8 D_80091B04;
 typedef struct { u32 rom; u32 size; } AudioLoadInfo;
 extern AudioLoadInfo D_800D1908;
+/* Plays the Pokemon voice cue `arg1` of species `arg0` on sequence player 3,
+ * loading the species' cue bank when needed, so the voice follows its model
+ * animation. */
 void Audio_PlayVoiceCue(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
     s32 special;
     s32 bank;
@@ -132,6 +137,7 @@ void func_80024D10(s32 arg0) {
     AudioThread_QueueCmdS32(0x83030000U, arg0 * 3, arg0);
 }
 
+/* Clears the voice cue state: no cue playing and no bank loaded. */
 void Audio_ResetVoiceCues(void) {
     D_80090A50 = 0;
     (*(s8 *)((u8 *)(&D_80090A74) + (0))) = 0;

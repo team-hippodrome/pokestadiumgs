@@ -230,6 +230,8 @@ s32 ModelAnim_AdvanceCurveFrame(S1_unk_D_86002F58_004_000_040_raw* arg0, u16 arg
 
  void ModelAnim_ResetCurveContext(void) { D_801263E0 = -1; }
 
+/* Pushes an animation curve context for a model part, advancing its frame when
+ * `arg2` is set. Same as Stadium 1's ModelAnim_BeginCurveContext. */
 void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) {
     extern S1_unk_D_800ABCC0 D_801263B0[2];
     S1_unk_D_800ABCC0 *ctx;
@@ -262,6 +264,8 @@ void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 ar
 
  void ModelAnim_EndCurveContext(void) { if (D_801263E0 >= 0) { D_801263E0--; } }
 
+/* Evaluates the scale, rotation and translation of joint `arg3` from the
+ * current curve context. Same as Stadium 1's ModelAnim_EvaluateJointTransform. */
 void ModelAnim_EvaluateJointTransform(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
     if (D_801263E0 >= 0 && D_801263E0 < 2) {
         S1_unk_D_800ABCC0 *ctx = &D_801263B0[D_801263E0];
@@ -371,6 +375,9 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
 
  void ModelAnim_EndEventContext(void) { if (D_80126410 >= 0) { D_80126410--; } }
 
+/* Writes the address of the current event track entry for track `arg2`: entry
+ * index * 12 added to table `arg1`. Same as Stadium 1's
+ * ModelAnim_GetEventAtFrame. */
 void ModelAnim_GetEventAtFrame(s32 *arg0, s32 arg1, s32 arg2) {
     SceneEventContext *record;
     if (D_80126410 < 0) { return; }
@@ -406,6 +413,8 @@ void ModelAnim_SetEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) { arg0-
  */
 void func_8003EF60(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 |= 1; }
 
+/* Clears event track flag 1 (set by func_8003EF60), so
+ * ModelAnim_BeginEventContext advances the track again. */
 void ModelAnim_ResumeEventTrack(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 &= (u16)~1; }
 
 s32 ModelAnim_IsEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) { return value == arg0->unk_054.unk_08 + 1; }

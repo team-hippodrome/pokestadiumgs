@@ -61,6 +61,9 @@ void Vi_SelectMode(s8 arg0, s8 arg1) {
 }
 
 
+/* Copies a frame request (display list, framebuffer, resolution, anti-alias,
+ * retraces per frame) into the display thread's pending frame; NULL clears the
+ * request. Same as Stadium 1's DisplayWorker_SetBufferConfig. */
 void DisplayWorker_SetBufferConfig(unk_func_80001FA8 *req) {
     if (req == NULL) {
         D_800AA9E0.unk_A90.unk_04 = 0;
@@ -87,6 +90,9 @@ extern s32 Sched_WaitClientQueue(void *);
 extern s32 Sched_TryReceiveClientQueue(void *);
 
 
+/* Runs one display frame: submits the pending display list, swaps the
+ * framebuffer and returns the number of retraces it took. Same as Stadium 1's
+ * DisplayWorker_ProcessFrame. */
 s32 DisplayWorker_ProcessFrame(void) {
     s32 index;
     s32 retraceCount;
@@ -188,6 +194,9 @@ void DisplayWorker_DrainEvents(void) {
 extern void Sched_InitClientQueue(void *, s32, s32);
 extern void Sched_AddClient(void *);
 
+/* Display thread entry: sets up the frame configs and scheduler queue, then
+ * processes frames and requests forever. Same as Stadium 1's
+ * DisplayWorker_ThreadMain. */
 void DisplayWorker_ThreadMain(UNUSED void *arg0) {
     OSMesg msg;
 
@@ -327,6 +336,7 @@ s32 func_80001FE4(void) {
     return (s32)D_800AA9E0.unk_AB0.unk_0C;
 }
 
+/* Returns the TV refresh rate: 50 for PAL (osTvType 0), else 60. */
 s32 Display_GetRefreshRate(void) { extern s32 osTvType; return osTvType == 0 ? 0x32 : 0x3C; }
 
 /*
@@ -341,6 +351,9 @@ u8 func_80002014(void) {
 
 void Display_ApplyPendingVideoMode(void) { Vi_SelectMode((s8)D_800AA9E0.unk_AB0.unk_01, (s8)D_800AA9E0.unk_AB0.unk_02); }
 
+/* Returns 1 when the display thread can take a new frame (always, while no
+ * display list is pending). StageLoader_WaitForRetrace spins on it. Same as
+ * Stadium 1's Display_IsFrameReady. */
 s32 Display_IsFrameReady(void) { s32 ready = 1; if (D_800AA9E0.unk_AA0.unk_04 != 0) ready = D_800AA9E0.unk_A20.queue.validCount > 0; return ready; }
 
 extern s32 D_800871D0;

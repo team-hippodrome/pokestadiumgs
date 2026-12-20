@@ -11,6 +11,8 @@ s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
 }
 
+/* Starts song or jingle `arg0` on sequence player 2, choosing the variant
+ * through the player's IO port (for example the battle intro). */
 void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
     u8 kind;
     u8 idx;
@@ -237,6 +239,8 @@ void Audio_PlayJingle(s32 arg0, s32 arg1, s32 arg2) {
     AudioThread_QueueCmdS8(((kind & 0xFF) << 8) | 0x06020000, idx);
 }
 
+/* Signals the jingle `arg0` playing on sequence player 2 to end by setting its
+ * channel IO port 5 to 1. */
 void Audio_EndJingle(u32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
@@ -266,6 +270,9 @@ extern struct {
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 
+/* Sets the stereo pan and volume of positional sound slot `arg0` from angle
+ * `arg1` and distance `arg2` (silent at 30000); a negative distance resets it to
+ * centered. */
 void Audio_SetSoundPosition(s32 arg0, f32 arg1, s32 arg2) {
     s32 left;
     s32 right;

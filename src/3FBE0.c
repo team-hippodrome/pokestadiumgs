@@ -10,10 +10,14 @@ void ModelRenderer_InitDisplayRoots(void) {
     GeoNode_CreateContainer(0, D_80126438);
 }
 
+/* Attaches a display object to the main display root D_80126420. Same as
+ * Stadium 1's ModelRenderer_AttachDisplayObject. */
 void ModelRenderer_AttachDisplayObject(s32 arg0) {
     ModelRenderer_AttachDisplayObjectTo(arg0, D_80126420);
 }
 
+/* Sets up `arg0` as a model part node with the default position, rotation and
+ * scale, appends it to `arg1` and marks it inactive. */
 void ModelRenderer_AttachDisplayObjectTo(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     S1_unk_D_86002F58_004_000 *obj = (S1_unk_D_86002F58_004_000 *)(u32)arg0;
 
@@ -30,6 +34,9 @@ void ModelRenderer_AttachSecondaryDisplayObject(void *arg0) {
     obj->unk_000.unk_01 &= ~1;
 }
 
+/* Attaches `data` to a display object, resets its matrix and sets its animation
+ * type, model id and default material. Same as Stadium 1's
+ * Model_InitDisplayObject. */
 void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16 model, void *data) {
     func_80038F8C(node, data);
     MtxF_Identity( (f32 *)&node->unk_060);
@@ -54,6 +61,8 @@ void Model_InitDisplayObject(S1_unk_D_86002F58_004_000 *node, s16 animation, s16
     func_8006D430((s32)node);
 }
 
+/* Detaches a display object's graph and marks it inactive. Same as Stadium 1's
+ * ModelRenderer_ClearDisplayObject. */
 void ModelRenderer_ClearDisplayObject(S1_unk_D_86002F58_004_000 *arg0) {
     func_8006D438();
     arg0->unk_000.unk_0C = NULL;
@@ -152,6 +161,9 @@ void *func_8003F54C(S1_unk_D_86002F58_004_000 *arg0) {
 extern char *func_80060F68(char *arg0, char *arg1);
 
 
+/* Derives a Pokemon's model color variant from its nickname, OT id and OT name
+ * (nothing for a default nickname). Same as Stadium 1's
+ * Model_ComputeNicknameColorVariant. */
 ColorAdjustment *Model_ComputeNicknameColorVariant(ColorAdjustment *arg0, unk_func_8003F5AC_arg1 *arg1) {
     char sp50[0x10];
     char sp40[0x10];

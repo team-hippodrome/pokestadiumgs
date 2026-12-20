@@ -16,6 +16,7 @@
 #undef func_8003386C
 
 
+/* Clears every field of Game Boy music channel record `arg0`. */
 void GbAudio_ClearChannel(u8 arg0) {
     GbAudioStreamRecord *p = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
     p->unk_00 = 0; p->unk_02 = 0; p->flags_03 = 0; p->flags_04 = 0; p->unk_05 = 0;
@@ -112,6 +113,10 @@ void func_80033188(void) {
 #define REC(i) (((GbAudioStreamRecord *)&D_800D2B78)[i])
 
 
+/* Per-tick update of the eight Game Boy music channels (four music, four sound
+ * effect): advances each active channel's stream, applies its effects, writes
+ * its sound registers when no sound effect overrides it, then writes NR50 and
+ * NR51 (0xFF24, 0xFF25). */
 void GbAudio_UpdateChannels(void) {
     u32 i;
     u8 channel;
@@ -172,6 +177,8 @@ extern void func_8003386C(u8 arg0);
 // what the top of this file does. No other function in this file calls them.
 
 
+/* Writes the sound registers of channel `arg0` through the handler for its
+ * hardware channel (`arg0` & 7). */
 void GbAudio_WriteChannelRegisters(u8 arg0) {
     u8 v;
     v = arg0 & 7;

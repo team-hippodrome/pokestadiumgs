@@ -473,6 +473,8 @@ void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y) {
     }
 }
 
+/* Draws an image node, unscaled or tiled, when it is visible, then its children.
+ * The node is held in D_800971F8 while it draws. */
 void UiImageNode_Draw(u8 *arg0, s32 arg1, s32 arg2) {
     if (((unk_func_8004FC50 *)arg0)->unk_00.flags & 2) {
         if (((unk_func_8004FC50 *)arg0)->unk_29 == 0) {
@@ -584,10 +586,14 @@ s32 arg1;
     return result;
 }
 
+/* Returns the node in the tree whose four-character id (such as 'MSG0') equals
+ * `id`, or NULL. */
 void *UiTree_FindNode(TreeNode_80050428 *arg0, s32 arg1) {
     return func_80050428(arg0, arg1);
 }
 
+/* Writes the screen origin of the node being drawn, or (0, 0) when no tree is
+ * being drawn. Node callbacks use it to draw at the node's position. */
 void UiTree_GetDrawOrigin(s16 *arg0) {
     if (D_800971F0 != 0) {
         arg0[0] = ((unk_func_8004EC00 *)D_80128128)[D_80128120].unk_00;
@@ -598,6 +604,7 @@ void UiTree_GetDrawOrigin(s16 *arg0) {
     arg0[1] = 0;
 }
 
+/* Returns the alignment from the low four bits of a text node's alignment byte. */
 u8 UiText_GetAlignment(u8 arg0) {
     return arg0 & 0xF;
 }
@@ -612,6 +619,7 @@ void func_80050528(u8 *arg0) {
     ((unk_func_80050528 *)arg0)->unk_08 = NULL;
 }
 
+/* Resets an animation cursor and attaches it to an image node. */
 void UiImageNode_SetAnimationCursor(void *arg0, u8 *arg1) {
     if (arg0 != NULL) {
         func_80050528(arg1);
@@ -619,6 +627,7 @@ void UiImageNode_SetAnimationCursor(void *arg0, u8 *arg1) {
     }
 }
 
+/* Starts the image node's animation cursor on `animation` from its first entry. */
 void UiImageNode_PlayAnimation(u8 *arg0, s32 arg1) {
     if (arg0 != NULL) {
         unk_func_80050528 *value = ((unk_func_8004FC50 *)arg0)->unk_34;
@@ -800,6 +809,8 @@ void *GbTower_RecvExitMesg(void) {
 }
 
 extern void func_800055B0();
+/* Stops the GB Tower emulator: restores the caller's state and poll mask,
+ * blanks the screen, destroys both threads and frees their memory. */
 void GbTower_Stop(void *arg0) {
     *(Copy8_80050994 *)arg0 = ((unk_D_801281B0 *)D_801281B0)->unk_2208;
     GbTower_SetPollMask(D_801281B8);

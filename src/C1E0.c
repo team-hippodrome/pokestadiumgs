@@ -966,7 +966,7 @@ void func_8000DDC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80031450.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800314D4.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/Audio_QueueCommand.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80031524.s")
 
@@ -1262,7 +1262,7 @@ void func_80033DC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800359D8.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80035A10.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/Vec3f_Normalize.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80035A48.s")
 
@@ -1430,7 +1430,7 @@ void func_80033DC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800392F0.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8003936C.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/GeoRender_GetRelativeMatrix.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80039600.s")
 
@@ -2288,7 +2288,7 @@ void func_80049D20(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004C860.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004C874.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/Text_GetString.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8004C888.s")
 
@@ -3770,7 +3770,7 @@ void func_80065854(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006C6F0.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006C714.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/BattleSetup_CreateDemoSceneArgs.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8006C734.s")
 

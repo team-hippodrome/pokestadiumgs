@@ -4,6 +4,8 @@
 
 /* mkdraft:JpegUtils_ProcessQuantizationTable begin */
 
+/* Copies num_tables 64-entry quantization tables from a JPEG DQT segment into qt,
+ * skipping the one-byte table id before each table. */
 void JpegUtils_ProcessQuantizationTable(u8* dqt, JpegQuantizationTable* qt, u8 num_tables) {
     u8 i;
 
@@ -19,6 +21,8 @@ void JpegUtils_ProcessQuantizationTable(u8* dqt, JpegQuantizationTable* qt, u8 n
 /* mkdraft:JpegUtils_ProcessQuantizationTable end */
 
 /* mkdraft:JpegUtils_ParseHuffmanCodesLengths begin */
+/* Expands the 16 code-length counts of a JPEG DHT segment into one length entry per code
+ * in codesLengths (zero-terminated). Returns the number of codes. */
 s32 JpegUtils_ParseHuffmanCodesLengths(u8* ptr, u8* codesLengths) {
     u8 off = 1;
     s16 count = 0;
@@ -39,6 +43,8 @@ s32 JpegUtils_ParseHuffmanCodesLengths(u8* ptr, u8* codesLengths) {
 /* mkdraft:JpegUtils_ParseHuffmanCodesLengths end */
 
 /* mkdraft:JpegUtils_GetHuffmanCodes begin */
+/* Generates canonical Huffman codes for the lengths in codesLengths, incrementing the code
+ * and shifting it left whenever the length grows. Returns the number of codes written. */
 s16 JpegUtils_GetHuffmanCodes(u8* codesLengths, u16* codes) {
     s16 idx = 0;
     u16 code = 0;
@@ -70,6 +76,8 @@ s16 JpegUtils_GetHuffmanCodes(u8* codesLengths, u16* codes) {
 
 /* mkdraft:JpegUtils_SetHuffmanTable begin */
 
+/* Fills ht's per-length first code, last code and code offset tables from the DHT length counts;
+ * lengths with no codes get a last code of 0xFFFF. Returns the total code count. */
 u16 JpegUtils_SetHuffmanTable(u8* data, JpegHuffmanTable* ht, u16* codes) {
     u8 idx;
     u16 codeOff = 0;
@@ -92,6 +100,8 @@ u16 JpegUtils_SetHuffmanTable(u8* data, JpegHuffmanTable* ht, u16* codes) {
 
 /* mkdraft:JpegUtils_ProcessHuffmanTableImpl begin */
 
+/* Parses one DHT table into ht, rejecting it (returns 0) if it has no codes or more than
+ * 256 AC or 16 DC codes. Returns the code count on success. */
 u32 JpegUtils_ProcessHuffmanTableImpl(u8* data, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 isAc) {
     s16 ret;
     s32 count = JpegUtils_ParseHuffmanCodesLengths(data, codesLengths);
@@ -114,6 +124,8 @@ u32 JpegUtils_ProcessHuffmanTableImpl(u8* data, JpegHuffmanTable* ht, u8* codesL
 
 /* mkdraft:JpegUtils_ProcessHuffmanTable begin */
 
+/* Parses count consecutive DHT tables into ht[], pointing each table's symbols at its value list.
+ * Returns 1 on a malformed table, 0 on success. */
 s32 JpegUtils_ProcessHuffmanTable(u8* dht, JpegHuffmanTable* ht, u8* codesLengths, u16* codes, u8 count) {
     u8 idx;
     u32 codeCount;
@@ -136,6 +148,8 @@ s32 JpegUtils_ProcessHuffmanTable(u8* dht, JpegHuffmanTable* ht, u8* codesLength
 
 /* mkdraft:JpegUtils_SetHuffmanTableOld begin */
 
+/* Stores each code and its length in the symbol-indexed lookup arrays of a JpegHuffmanTableOld,
+ * using the AC or DC code array depending on isAc. */
 void JpegUtils_SetHuffmanTableOld(u8* data, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes, s16 count, u8 isAc) {
     s16 idx;
     u8 a;
@@ -155,6 +169,8 @@ void JpegUtils_SetHuffmanTableOld(u8* data, JpegHuffmanTableOld* ht, u8* codesLe
 
 /* mkdraft:JpegUtils_ProcessHuffmanTableImplOld begin */
 
+/* Parses one DHT table into the symbol-indexed JpegHuffmanTableOld format.
+ * Returns 1 on a malformed table, 0 on success. */
 u32 JpegUtils_ProcessHuffmanTableImplOld(u8* dht, JpegHuffmanTableOld* ht, u8* codesLengths, u16* codes) {
     u8 isAc = *dht++ >> 4;
     s16 count2;

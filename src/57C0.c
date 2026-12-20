@@ -20,6 +20,9 @@ s32 func_80004BEC(u8 *arg0) {
     return osRecvMesg(&((S1_UnkStruct80001380 *)arg0)->queue, &msg, 1);
 }
 
+/* Starts an RSP task: resumes a yielded task, or loads and starts a new one
+ * according to its type. Returns 1 when a task was started. Same as Stadium 1's
+ * Sched_StartTask. */
 s32 Sched_StartTask(S1_UnkStruct80001380 *arg0) {
     s32 var_v1 = 0;
 
@@ -205,6 +208,8 @@ void Sched_InitClientQueue(S1_UnkStruct80083CA0_2* arg0, s32 arg1, s32 arg2) {
     osCreateMesgQueue(&arg0->unk_1C0, &arg0->unk_1B0, arg2);
 }
 
+/* Blocks until a scheduler client receives a message and returns it. Same as
+ * Stadium 1's Sched_WaitClientQueue. */
 OSMesg Sched_WaitClientQueue(u8 *arg0) {
     OSMesg msg;
     osRecvMesg(&((S1_UnkStruct80083CA0_2 *)arg0)->unk_1C0, &msg, 1);
@@ -321,6 +326,9 @@ void Sched_HandlePreNMI(void) {
 // The SP_STATUS_REG store assembles to the same lui/ori pair as the target, whose relocation
 // names the linker symbol SP_STATUS_REG (linker_scripts/us/hardware_regs.ld) instead.
 extern s32 osAfterPreNMI(void);
+/* Vertical retrace handler: counts the frame, finishes the pre-NMI shutdown
+ * after 26 retraces, starts or yields pending tasks and notifies the clients
+ * with 'VTRE'. Same as Stadium 1's Sched_HandleRetrace. */
 void Sched_HandleRetrace(void) {
     ((SchedState57C0 *)D_800CD020)->unk_A08 = osGetTime();
     ((SchedState57C0 *)D_800CD020)->unk_A34++;
@@ -391,6 +399,8 @@ void Sched_HandleRdpEvent(void) {
     }
 }
 
+/* Scheduler thread: sets up the retrace, SP, DP and pre-NMI events and
+ * dispatches them forever. Same as Stadium 1's Sched_ThreadEntry. */
 void Sched_ThreadEntry(void *arg0) {
     s32 sp24;
 
@@ -441,6 +451,8 @@ void Thread3_CreateThread(void) {
     osStartThread((OSThread *)D_800CD020);
 }
 
+/* Appends a client to the scheduler's client list. Same as Stadium 1's
+ * Sched_AddClient. */
 void Sched_AddClient(S1_unk_D_800AA660 *arg0) {
     S1_unk_D_800AA660 *var_v1;
     S1_unk_D_800AA660 *var_a1;

@@ -11,11 +11,8 @@ const u8 D_800A3990[] = { 8, 15, 18, 12, 8, 11, 13, 6, 26, 12, 12, 7, 25 };
 
 extern AudioTuneRecord_80026990 D_800918DC[];
 
-/* Selects a weighted result for one of the audio columns in arg0's low two bits.
-   The fourth random draw picks which of the two scale tables is used, then the
-   result is mapped into [1.0, base] by dividing by the record's unk_00. */
-
-
+/* Returns a random scale for a sound voice in [1.0, base], weighted by the
+ * record that the upper bits of `arg0` select. */
 f32 Audio_GetRandomScale(u8 arg0) {
     u16 value;
     u16 result;
@@ -121,6 +118,7 @@ s32 Audio_ConfigureEventChannel(AudioChannelEvent *event, u8 request) {
     return Audio_NextChannelIndex(channel);
 }
 
+/* Stops the channel used by sound event slot `arg0` and clears the slot. */
 void Audio_ReleaseEventSlot(u8 arg0) {
     AudioThread_QueueCmdS8(0x06020000 | (((u8 *) &D_80090C84[arg0])[1] << 8), 0);
     D_80090C84[arg0] = D_80090CFC;
@@ -198,6 +196,7 @@ u8 Audio_FindEnabledChannel(AudioChannelMask *state, u8 channel, u8 advance) {
     return channel;
 }
 
+/* Returns the channel after `channel`, wrapping from 15 back to 0. */
 s32 Audio_NextChannelIndex(u8 channel) {
     if (channel < 0xF) {
         channel++;
@@ -222,6 +221,9 @@ u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *state, u8 channel) {
 }
 
 
+/* Per-frame update of the sound effect engine: runs the ramp request, reads
+ * each channel's state port, then advances every event slot, releasing slots
+ * whose sound finished or whose hold time ran out. */
 void Audio_UpdateSoundEvents(void) {
     u8 i;
     u8 *p;
@@ -319,6 +321,7 @@ void Audio_UpdateRampRequest(void) {
     D_80090BB4 = 0;
 }
 
+/* Plays sound `arg0` with the default resource and event kind `arg1`. */
 void Audio_PlaySoundWithKind(u16 arg0, u8 arg1) {
     ResourceContext_80027774 context;
 
@@ -420,6 +423,8 @@ void Audio_PlayDefaultSound(u16 id) {
 
 extern u16 D_80090D08[], D_80090D10[], D_80090D20[], D_80090D18[];
 
+/* Plays sound `arg0` for object `arg1`, using the object's slot in the table for
+ * the sound's bank and a per-sound pitch for some objects. */
 void Audio_PlayObjectSound(u16 arg0, u8 arg1) {
  ResourceContext_80027774 context;
  context.kind = 0;
@@ -526,6 +531,8 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
 //       -> build/pokestadiumgs-us.z64: OK
 
 
+/* Starts the sound effect engine: clears the slots, points each sequence
+ * channel at its record and installs the channel callback. */
 void Audio_StartSoundEngine(void) {
     s32 i;
 
@@ -540,6 +547,8 @@ void Audio_StartSoundEngine(void) {
 }
 /* mkdraft:Audio_StartSoundEngine end */
 
+/* Handles the sound engine's special sound ids: 0xFFF starts the engine, 0xFFE
+ * stops it and 0xFFD restarts it. */
 void Audio_HandleEngineCommand(u16 arg0) {
     switch (arg0) {
         case 0xFFF:
@@ -563,6 +572,7 @@ void func_80027F4C(void) {
     D_80090BB0 = 0;
 }
 
+/* Resets all 15 event slots and 16 channel records to their defaults. */
 void Audio_ResetSoundSlots(void) { u8 i; u8 j; for (i = 0; i < 15; i++) { D_80090C84[i] = D_80090CFC; } for (j = 0; j < 16; j++) { sSfxChannelRecords[j] = D_80090C78; } }
 
 void func_80028014(void) {

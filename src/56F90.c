@@ -227,6 +227,8 @@ void GbTower_PowerOffAllPaks(void) {
     }
 }
 
+/* Returns 1 if the Game Boy cartridge header title is one of the seven Pokemon
+ * games (Red, Green, Blue, Yellow, Gold, Silver, Crystal). */
 s32 GbPak_IsPokemonCartridge(u8 *arg0) {
     s8 *name;
     arg0[0x3D] = 0;
@@ -397,6 +399,8 @@ void func_80057294(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
     osGbpakReadId((arg0 * 0x68) + &D_801283B0, arg1, arg2);
 }
 
+/* Writes 0x0A to cartridge address 0x0000, enabling the cartridge RAM and
+ * clock registers. */
 s32 GbPak_EnableCartRam(u8 arg0) {
     u8 data[32];
     s32 result;
@@ -406,6 +410,8 @@ s32 GbPak_EnableCartRam(u8 arg0) {
     return result;
 }
 
+/* Latches the cartridge clock so its registers can be read: reads the latch
+ * state at 0x2000, writes 0 when it is already 1, then writes 1. */
 s32 GbPak_LatchClock(u8 arg0) {
     u8 data[0x20];
     s32 result;
@@ -428,6 +434,8 @@ s32 GbPak_LatchClock(u8 arg0) {
     //!bug: The successful path reaches the end without a C return.
 }
 
+/* Selects clock register `arg2` (8 seconds .. 12 day high) at 0x4000 and reads
+ * its value from 0xA000 into `arg1`. */
 s32 GbPak_ReadClockRegister(u8 arg0, u8 *arg1, u8 arg2) {
     u8 data[0x20];
     s32 result;
@@ -444,6 +452,8 @@ s32 GbPak_ReadClockRegister(u8 arg0, u8 *arg1, u8 arg2) {
     return result;
 }
 
+/* Selects clock register `arg2` (8 seconds .. 12 day high) at 0x4000 and writes
+ * `arg1` to it at 0xA000. */
 s32 GbPak_WriteClockRegister(u8 arg0, u8 arg1, u8 arg2) {
     u8 data[0x20];
     s32 result;
@@ -568,14 +578,18 @@ void GbPak_PollConnection(void) {
     s_poll_port = (s_poll_port + 1) & 3;
 }
 
+/* Marks Transfer Pak port `arg0` so that pulling its cartridge shuts the game
+ * down (Game_ShutdownAndLoadFragment), if a cartridge is ready there. */
 void GbPak_EnablePullShutdown(u8 arg0) {
     if (D_80128555 & (1 << arg0)) {
         D_80128558 |= 1 << arg0;
     }
 }
 
+/* Clears the pull-shutdown mark of Transfer Pak port `arg0`. */
 void GbPak_DisablePullShutdown(u8 arg0) { D_80128558 &= ~(1 << arg0); }
 
+/* Clears port `arg0`'s cartridge-ready, polling and pull-shutdown bits. */
 void GbPak_ClearPortState(u8 arg0) {
     s32 mask;
     mask = ~(1 << arg0);

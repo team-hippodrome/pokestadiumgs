@@ -11,6 +11,8 @@
 const u32 D_800A5150[] = { 0 };
 const u32 D_800A5154[] = { 0, 0, 0 };
 const u32 D_800A5160[] = { 0 };
+/* Returns the name of item `arg0` from text bank 8, or a placeholder string when
+ * it has none. */
 s32 *Item_GetName(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
@@ -37,10 +39,16 @@ s32 *func_80063620(u8 arg0) {
     return var_v1;
 }
 
+/* Returns the held-item effect id of item `arg0` (0 for no item). Quick Claw's
+ * effect is 74. */
 u8 Item_GetEffect(u8 arg0) { return arg0 == 0 ? 0 : D_80097FED[arg0 * 3]; }
 
+/* Returns the effect parameter of item `arg0` (0 for no item), such as the
+ * amount a berry restores. */
 u8 Item_GetEffectParam(u8 arg0) { return arg0 == 0 ? 0 : D_80097FEE[arg0 * 3]; }
 
+/* Returns 1 if item `arg0` has a type-boosting effect for type `arg1`, from
+ * the 0xFF-terminated (effect, type) table D_800982F0. */
 s32 Item_BoostsType(u8 arg0, u8 arg1) {
     u8 *p = D_800982F0;
     while (*p != 0xFF) {
@@ -52,6 +60,7 @@ s32 Item_BoostsType(u8 arg0, u8 arg1) {
     return 0;
 }
 
+/* Returns 1 for the mail items: FLOWER MAIL (0x9E) and 0xB5..0xBD. */
 s32 Item_IsMail(s32 arg0) { s32 *value = &arg0; arg0 &= 0xFF; if (arg0 == 0x9E || (arg0 >= 0xB5 && arg0 < 0xBE)) return 1; return 0; }
 
 /**
@@ -100,8 +109,12 @@ u8 Pokemon_GetBaseStat(u8 species, u8 stat) {
     return 0;
 }
 
+/* Returns the first type of species `arg0` from the base stats table, or 0 for
+ * an invalid species. */
 u8 Pokemon_GetType1(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098311[index * 22]; return 0; }
 
+/* Returns the second type of species `arg0` from the base stats table, or 0 for
+ * an invalid species. */
 u8 Pokemon_GetType2(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098312[index * 22]; return 0; }
 
 /**
@@ -428,12 +441,16 @@ s32 Pokemon_IsMoveLegalAnyVersion(u8 arg0, u8 arg1, u8 arg2) {
 
 s32 func_80064474(arg0, arg1) u8 arg0; u16 arg1; { s32 index = arg0; u8 value; s32 threshold; if ((arg0 > 0) && (arg0 < 0xFC)) { value = D_80098313[index * 22]; if (value == 0xFF) return 0; if (value == 0) return 1; if (value == 0xFE) return 2; threshold = (((arg1 & 0xF000) >> 8) | ((arg1 & 0xF0) >> 4)) & 0xFF; if (value < threshold) return 1; return 2; } return 0; }
 
+/* Returns Unown's letter (1 = A .. 26 = Z) from its packed DVs, using the
+ * middle two bits of each DV as in the Game Boy games. */
 u8 Unown_GetLetter(u16 arg0) {
     u8 value = ((arg0 & 0x6000) >> 7) | ((arg0 & 0x600) >> 5) |
                ((arg0 & 0x60) >> 3) | ((arg0 & 6) >> 1);
     return value / 10 + 1;
 }
 
+/* Returns 1 for shiny DVs: Defense, Speed and Special 10 and Attack 2, 3, 6, 7,
+ * 10, 11, 14 or 15, the Game Boy rule. */
 s32 Pokemon_IsShinyDvs(s32 arg0) { s32 *value = &arg0; if (((*value) & 0x2FFF) == 0x2AAA) return 1; return 0; }
 
 /**

@@ -691,6 +691,7 @@ void func_800347D0(s32 arg0, s32 arg1) { }
  */
 void func_800347DC(s32 arg0, s32 arg1) { }
 
+/* Returns the next byte of channel `arg0`'s music stream and advances it. */
 u8 GbAudio_ReadStreamByte(u8 arg0) {
     GbAudioStreamRecord *entry = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
     u8 result = GbAudio_LoadStreamByte(entry->unk_08);
@@ -701,6 +702,8 @@ u8 GbAudio_ReadStreamByte(u8 arg0) {
 /* mkdraft:GbAudio_GetNoteFrequency begin */
 
 
+/* Looks up note `arg1` (plus the channel's transposition) in the pitch table
+ * D_800925EC and shifts it down by octave, like pokecrystal's GetFrequency. */
 s32 GbAudio_GetNoteFrequency(u8 arg0, u8 arg1, u8 arg2)
 {
   u8 shift;
@@ -723,6 +726,8 @@ s32 GbAudio_GetNoteFrequency(u8 arg0, u8 arg1, u8 arg2)
 }
 /* mkdraft:GbAudio_GetNoteFrequency end */
 
+/* Sets channel `arg0`'s note duration to (`arg1` + 1) * note length * tempo,
+ * carrying the fraction in the low byte, like pokecrystal's SetNoteDuration. */
 void GbAudio_SetNoteDuration(u8 arg0, u8 arg1)
 {
   u8 product;
@@ -860,6 +865,7 @@ u8 GbAudio_StartSequenceChannel(const u8 *command) {
     return channel;
 }
 
+/* Returns the byte at `arg0`. */
 u8 GbAudio_ReadByte(const u8 *arg0) { return arg0[0]; }
 
 void GbAudio_QueueChannelReset(u16 address) {

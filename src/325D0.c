@@ -25,6 +25,9 @@ extern GbPulse1State D_800D26B0;
 extern GbNoiseState D_800D2730;
 
 
+/* Sets up the Game Boy sound synthesizer for output rate `arg0`: loads its
+ * tables from ROM into the work buffer `arg1` and resets the APU register
+ * shadow to its power-on values. */
 void GbAudio_InitSynth(s32 arg0, void *arg1)
 {
   u32 i;
@@ -102,6 +105,8 @@ s16 GbAudio_RenderNoise();                                /* extern */
 void func_80031E6C(u16);                            /* extern */
 
 
+/* Renders `arg1` stereo samples of the emulated Game Boy APU (two square, wave
+ * and noise channels) into `arg0`. */
 s32 GbAudio_RenderBuffer(s16 *arg0, s32 arg1) {
     s32 pad[3];
     s16 sp4C[4];

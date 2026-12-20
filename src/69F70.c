@@ -19,6 +19,9 @@ extern s32 func_8006A2EC(void);
 
 extern u8 fragment27_ROM_START[];
 
+/* Game state 14 (entered from the main menu areas, result 1): battle setup in
+ * mode 0x500, then battle prep, battle order select and the battle engine in a
+ * loop until the setup reports the end. */
 void Game_State14_Run(void) {
     u32 state;
     s32 temp;
@@ -122,6 +125,8 @@ extern u8 D_82E00000;
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 
+/* Runs the ending: the demo scenes fragment in mode 2, then the credits
+ * (fragment 66). Returns 1 when the credits finished with a nonzero result. */
 s32 Game_RunEnding(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
     s32 seg1;
@@ -148,6 +153,8 @@ extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_83400000;
 
+/* Runs the prize Pokemon award fragment (fragment 58) with the minigame shared
+ * library loaded. */
 void Game_RunPrizeAward(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
     s16 var_v0[1];
@@ -170,6 +177,9 @@ extern u8 fragment68_ROM_START[];
 extern u8 fragment15_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
+/* Game state 15 (Stadium select result 6): battle setup in mode 0x600, opening
+ * demo scene, team entry, battle prep, battle order select and the battle
+ * engine for each round, then the ending or prize award when it is won. */
 void Game_State15_Run(void) {
     s32 state;
     s32 temp;

@@ -3,6 +3,8 @@
 #include "4CC20.h"
 
 
+/* Returns the name of move `arg0` from text bank 6, or a placeholder string when
+ * it has none. */
 s32 *Move_GetName(u8 arg0) {
     s32 *temp_v0;
     s32 *var_v1;
@@ -16,14 +18,21 @@ s32 *Move_GetName(u8 arg0) {
     return var_v1;
 }
 
+/* Returns the effect id of move `arg0` from the six-byte move table, or 0 for an
+ * invalid move. */
 u8 Move_GetEffect(u8 arg0) { extern u8 D_8009782A[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782A[arg0 * 6]; return 0; }
 
+/* Returns the base power of move `arg0`, or 0 for an invalid move. */
 u8 Move_GetPower(u8 arg0) { extern u8 D_8009782B[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782B[arg0 * 6]; return 0; }
 
+/* Returns the type of move `arg0`, or 0xFF for an invalid move. */
 u8 Move_GetType(u8 arg0) { extern u8 D_8009782C[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782C[arg0 * 6]; return 0xFF; }
 
+/* Returns the accuracy of move `arg0` on the 0..255 scale (screens show it as
+ * value * 100 / 255), or 0 for an invalid move. */
 u8 Move_GetAccuracy(u8 arg0) { extern u8 D_8009782D[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782D[arg0 * 6]; return 0; }
 
+/* Returns the base PP of move `arg0`, or 0 for an invalid move. */
 u8 Move_GetBasePp(u8 arg0) { extern u8 D_8009782E[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782E[arg0 * 6]; return 0; }
 
 /*
@@ -50,6 +59,8 @@ u8 func_80062E4C(u8 arg0) {
     return 0;
 }
 
+/* Returns the maximum PP of move `arg0` for the PP Up count in bits 6..7 of
+ * `arg1`: base PP plus one fifth of it per PP Up, with those two bits kept. */
 u8 Move_GetMaxPp(u8 arg0, u8 arg1) {
     u8 base;
     u32 step;

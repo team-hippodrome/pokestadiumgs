@@ -9,6 +9,8 @@
 extern void _bcopy(u8 *, u8 *, s32);
 s32 func_800356CC(s32 arg0);
 s32 func_8004C4A4(void);
+/* Decompresses the species model table (0xFD rows of 16 bytes) into
+ * D_801270B0. Called once at boot. */
 s32 SpeciesModel_LoadTable(void) {
     s32 pad_frame[2];
     s32 sp1C;
@@ -39,6 +41,8 @@ s32 SpeciesTable_GetIndex(s32 a) {
     return r;
 }
 
+/* Returns the species name (text bank 0) for model id `arg0`; Unown forms and
+ * the extra Pikachu model map to their species' row. NULL for invalid ids. */
 void *SpeciesModel_GetName(s32 arg0) {
     void *result = NULL;
     s32 value = SpeciesTable_GetIndex(arg0);
@@ -48,6 +52,8 @@ void *SpeciesModel_GetName(s32 arg0) {
     return result;
 }
 
+/* Writes the default model rotation of model id `arg0`, unpacked from the
+ * table's 10-bit angles, to `arg1`. Returns 1 when the id is valid. */
 s32 SpeciesModel_GetRotation(s32 arg0, Vec3f *arg1) {
     s32 result = 0;
     s32 value;
@@ -150,6 +156,8 @@ s32 func_8004BA34(s32 arg0) {
 }
 
 extern u8 D_447D00[];
+/* Loads icon pose table `arg0` (0 or 1) from ROM: 12-byte rows of scale,
+ * packed rotation and frame per species. */
 u8 *PokeIcon_LoadPoseTable(s32 arg0) {
     u8 *result;
 

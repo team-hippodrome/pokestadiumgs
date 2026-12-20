@@ -243,6 +243,9 @@ loop_16:
 
 extern VertexNormalCounter *D_80128C70;
 void func_8006DEBC(u8 *arg0, u8 *arg1, f32 (*arg2)[4]);
+/* Resolves the segment addresses of model arg0, its vertex normal counters arg1, transforms arg2,
+ * segment descriptor arg3 and optional scale arg4, then sets the initial vertex positions and
+ * builds the vertex links. */
 void Model_Initialize(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     f32 scale;
 
@@ -465,6 +468,8 @@ void Model_AccumulateVertexOffset(f32 (*arg0)[4], void *arg1, BlendWeight1F arg2
 }
 /* mkdraft:Model_AccumulateVertexOffset end */
 
+/* Places every vertex of a model segment by its vertex class: rigid (class 0), blended between
+ * two transforms (class 1) or copied from a shared position buffer (classes 2 and 3). */
 void Model_InitializeVertexPositions(u8 *model, u8 *transforms, u8 *out) {
     u8 *vertices;
     s32 count;
@@ -507,6 +512,8 @@ void Model_CopyPositionBuffer(void *arg0, void *arg1) {
 void func_8006EB14_padding(void) {}
 
 extern Copy60 D_80128C78[];
+/* Model_InitializeVertexPositions for the remapped vertices of a segment (only the first copy of
+ * each shared vertex), adding per-joint rigid vertices (class 4). */
 void Model_InitializeVertexPositionsAlt(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s16 *classes;
     s16 *remap;
@@ -548,6 +555,7 @@ void Model_InitializeVertexPositionsAlt(ModelSegmentAnimDesc *segment, f32 (*tra
 
 extern void func_8006E944_weight(f32 (*)[4], void *, f32);
 
+/* Model_InitializeVertexPositionsAlt plus weighted joint vertices (class 5, weights in D_8009F1E4). */
 void Model_InitializeVertexPositionsWeighted(ModelSegmentAnimDesc *segment, f32 (*transforms)[4], ModelAnimVertex *out) {
     s32 i;
     s32 count;
@@ -839,6 +847,7 @@ void Model_ApplyTransformCommandsWithOffset(ModelSegmentAnimDesc *segment, Model
     }
 }
 
+/* Adds arg2 to the height of every remapped vertex whose class is not rigid (0) or blended (1). */
 void Model_OffsetVertexHeights(u8 *arg0, u8 *arg1, f32 arg2) {
     s16 *classes;
     s16 *indices;
@@ -894,6 +903,7 @@ void Model_OffsetVertexHeightsByClass(ModelSegmentAnimDesc *segment, ModelAnimVe
     }
 }
 
+/* Raises the top soft vertices of a segment by a fixed offset arg2, scaled per vertex. */
 void Model_RaiseTopVerticesFixed(ModelSegmentAnimDesc *segment, ModelAnimVertex *vertices, f32 arg2, void *arg3) {
     s16 *indexTable;
     s16 *remap;
@@ -994,6 +1004,8 @@ void Model_ApplyVertexOffsets(ModelSegmentAnimDesc *segment, ModelAnimVertex *ve
     }
 }
 
+/* Per-frame soft body update for the model's segment type: positions the vertices from the
+ * transforms arg1, then runs the type's offset, link and normal passes. */
 void Model_UpdateVertexPositions(void *arg0, f32 (*arg1)[4]) {
     ModelSegmentAnimDesc *segment;
     s32 pad; // FAKE: preserves the original stack layout.
@@ -1188,6 +1200,8 @@ void ModelRenderer_ResetModelState(void *arg0)
 }
 
 extern void func_81003F44(void);
+/* Geo node callback: starts a new animation frame for the animated model texture (counts frames,
+ * notes whether the global frame counter moved) and runs the fragment's step function func_81003F44. */
 void ModelRenderer_AdvanceFrame(void *arg0) {
     u16 *state = func_8003F54C(arg0);
 
@@ -1208,6 +1222,8 @@ void ModelRenderer_AdvanceFrame(void *arg0) {
 extern s16 D_80129078; void func_80070860(s32 arg0) { D_80129078++; }
 
 void Model_ApplyCameraBillboard(f32 arg0[4][4]);
+/* Updates the soft body of the current animated texture model: initializes it on its first frame
+ * or when the state asks for it, otherwise updates its vertex positions from the current matrices. */
 void ModelRenderer_UpdateModel(void) {
     unk_func_8007074C_state *state;
     Model_8006FF80 *entry;
@@ -1230,6 +1246,8 @@ void ModelRenderer_UpdateModel(void) {
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
+/* Draws the current animated texture model with its material colors into display list arg0.
+ * Returns the advanced display list pointer. */
 Gfx *ModelRenderer_Draw(Gfx *arg0) {
     s16 *state;
     void *entry;
@@ -1251,6 +1269,8 @@ Gfx *ModelRenderer_Draw(Gfx *arg0) {
     return gfx;
 }
 
+/* Emits the model's material setup: prim alpha from the model and a per-species prim/env color,
+ * with the default env color flickering on the global frame counter. */
 Gfx *ModelRenderer_SetupSlotColors(Gfx *gfx) {
     u8 material_alpha;
 
@@ -1282,6 +1302,7 @@ void Vec3f_CrossProductComponents(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5
     *o2 = (a0 * a4) - (a1 * a3);
 }
 
+/* Normalizes the vector (*arg0, *arg1, *arg2) in place; a zero vector is left unchanged. */
 void Math_NormalizeXYZ(f32 *arg0, f32 *arg1, f32 *arg2) { f32 x = *arg0; f32 y = *arg1; f32 z = *arg2; f32 length = sqrtf(x * x + y * y + z * z); if (length > 0.0f) { x /= length; y /= length; z /= length; } *arg0 = x; *arg1 = y; *arg2 = z; }
 
 extern void guTranslate(Mtx *, f32, f32, f32);
@@ -1313,6 +1334,8 @@ void Mtx_BuildTranslatedDirectionRotation(Mtx *mtx, f32 arg1, f32 arg2, f32 arg3
     *mtx = spB8;
 }
 
+/* Writes the transpose of arg1's 3x3 rotation part into arg0, scaling output row i by the length of
+ * input row i, with no translation. */
 void MtxF_TransposeRotation(f32 *arg0, f32 *arg1) {
     f32 r0;
     f32 r1;

@@ -14,10 +14,7 @@ extern void _bzero(void *dst, s32 size);
  */
 u8 Species_GetByNameRank(u8 arg0) { extern u8 D_8009F87F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F87F[arg0]; return 0; }
 
-/**
- * Returns the name rank of species arg0 (1..0xFD), or 0 when out of range. Table D_8009F97F; inverse of Species_GetByNameRank.
- * Called by 4 functions: func_8821CA24 in //@src/fragments/lab_pc/; func_88306DAC in //@src/fragments/pokedex/; func_8F8015A8 in //@src/fragments/debug_pokemon_editor/; func_8FB00C1C in //@src/fragments/debug_registered_pokemon_editor/. Address taken by func_8130A88C (//@src/fragments/team_entry/fragment14_1025F0.c:141).
- */
+// The name rank of species arg0
 u8 Species_GetNameRank(u8 arg0) { extern u8 D_8009F97F[]; if (arg0 > 0 && arg0 < 0xFE) return D_8009F97F[arg0]; return 0; }
 
 // The species at name rank arg0 in the order without the Egg (the rules panel's and rule editor's species grids);

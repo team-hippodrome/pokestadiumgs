@@ -11,6 +11,9 @@ extern void func_8004C594();
 extern void Save_GetOptions();
 extern void Announcer_SetEnabled();
 extern s32 Save_EnsureBankLoaded(s32 arg0);
+/* Boot-time save setup inside main pool state 'BKUP': formats the 14 default names (text 0x41
+ * entry 1 with numbers 1-14) into D_801281F0, loads save bank 3 and applies the saved sound
+ * output mode and the option bit 0 setting. */
 void Save_InitAtBoot(void) {
     s32 i;
     struct { u8 a; u8 b; u16 pad[7]; } local;
@@ -101,6 +104,8 @@ s32 Save_GetRecordSize(s32 arg0) {
 }
 
 extern s32 Save_GetRecordBank(s32, s32);
+/* Returns registered team `arg2` of team group `arg1` (record type 0x10: 10 teams of 0x180 bytes
+ * per 0xF00-byte group) in the working copy of its save bank (`arg0` 0) or the clean copy (otherwise). */
 s32 Save_GetTeamRecord(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_v1;
@@ -140,6 +145,8 @@ s32 arg1;
 }
 
 extern s32 Save_GetRecordBank(s32, s32);
+/* Returns entry `arg1` (0x20C-byte stride, at +0x200) of save record type 0x12 in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType12(s32 arg0, s32 arg1) {
     s32 idx = Save_GetRecordBank(0x12, -1);
     void *result;
@@ -153,6 +160,8 @@ void *Save_GetRecordType12(s32 arg0, s32 arg1) {
 
 extern s32 Save_GetRecordBank(s32, s32);
 
+/* Returns save record type 0x13, the Pokemon Academy progress (per-class medals at +0x3F, see
+ * Save_GetAcademyClassMedal), in the working copy (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetAcademyRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x13, -1);
     void *result;
@@ -165,6 +174,9 @@ void *Save_GetAcademyRecord(s32 arg0) {
 }
 
 
+/* Returns save record type 0x14 (bank 3 + 0x1A0): options at +0x4, Free Battle stage unlock bits at
+ * +0xC and the two rounds' cup and Gym Leader Castle progress at +0x1C/+0x34. `arg0` 0 selects the
+ * working copy, otherwise the clean copy. */
 void *Save_GetProgressRecord(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x14, -1);
     void *result;
@@ -176,6 +188,7 @@ void *Save_GetProgressRecord(s32 arg0) {
     return result;
 }
 
+/* Returns save record type 0x15 in the working copy (`arg0` 0) or the clean copy of its save bank. */
 s32 Save_GetRecordType15(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x15, -1);
     s32 result;
@@ -188,6 +201,8 @@ s32 Save_GetRecordType15(s32 arg0) {
 }
 
 
+/* Returns save record type 0x16 (a count byte, then 0x2F-byte entries from +2 written with
+ * func_80053DDC) in the working copy (`arg0` 0) or the clean copy of its save bank. */
 void *Save_GetRecordType16(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x16, -1);
     void *result;
@@ -200,6 +215,8 @@ void *Save_GetRecordType16(s32 arg0) {
 }
 
 
+/* Returns save record type 0x17 (30 fixed 0x2F-byte entries from +2) in the working copy (`arg0` 0) or
+ * the clean copy of its save bank. */
 void *Save_GetRecordType17(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x17, -1);
     void *result;
@@ -212,6 +229,8 @@ void *Save_GetRecordType17(s32 arg0) {
 }
 
 
+/* Returns save record type 0x18 (a count byte, then 0x48-byte entries from +4) in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType18(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x18, -1);
     void *result;
@@ -224,6 +243,8 @@ void *Save_GetRecordType18(s32 arg0) {
 }
 
 
+/* Returns save record type 0x19 (a count byte, then 0x480-byte entries from +8) in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType19(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x19, -1);
     void *result;
@@ -236,6 +257,8 @@ void *Save_GetRecordType19(s32 arg0) {
 }
 
 
+/* Returns save record type 0x1A (a count byte, then 0x480-byte entries from +8) in the working copy
+ * (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType1A(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1a, -1);
     void *result;
@@ -248,6 +271,7 @@ void *Save_GetRecordType1A(s32 arg0) {
 }
 
 
+/* Returns save record type 0x1B in the working copy (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType1B(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1b, -1);
     void *result;
@@ -260,6 +284,7 @@ void *Save_GetRecordType1B(s32 arg0) {
 }
 
 
+/* Returns save record type 0x1C in the working copy (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType1C(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1c, -1);
     void *result;
@@ -272,6 +297,7 @@ void *Save_GetRecordType1C(s32 arg0) {
 }
 
 
+/* Returns save record type 0x1D in the working copy (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType1D(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1d, -1);
     void *result;
@@ -284,6 +310,7 @@ void *Save_GetRecordType1D(s32 arg0) {
 }
 
 
+/* Returns save record type 0x1E in the working copy (`arg0` 0) or the clean copy of save bank 3. */
 void *Save_GetRecordType1E(s32 arg0) {
     s32 idx = Save_GetRecordBank(0x1e, -1);
     void *result;
@@ -304,6 +331,8 @@ u16 Save_Checksum(u8* arg0, s32 arg1) {
     return var_v1;
 }
 
+/* Writes the footer in the last 6 bytes of an arg1-byte record: "P3" "v0" and the checksum when
+ * arg2 is set, otherwise "XXXX" and the inverted checksum, which marks the record invalid. */
 void Save_WriteFooter(void *arg0, s32 arg1, s32 arg2) {
     u16 *entry;
 
@@ -427,6 +456,8 @@ void func_800519AC(u8 *arg0, u8 *arg1) {
     _bcopy(src->unk_00, temp_a3->unk_34, 0x14);
 }
 
+/* Returns whether the bits arg2 are set in the first byte of entry arg1 of save record type arg0
+ * (0x10-0x1B). */
 s32 Save_IsTypedRecordFlagSet(u32 arg0, s32 arg1, s16 arg2) {
     u8 *entry = NULL;
 
@@ -452,6 +483,8 @@ s32 Save_IsTypedRecordFlagSet(u32 arg0, s32 arg1, s16 arg2) {
 
 // Same code as Save_IsTypedRecordFlagSet, but GS sets the arg2 bits in the entry's first byte
 // instead of testing them, and returns whether an entry was found.
+/* ORs `arg2` into the flag byte (byte 0: present and dirty bits) of entry `arg1` of save record type
+ * `arg0` (0x10-0x1E) in the working copy. Returns 0 for an unknown type. */
 s32 Save_SetTypedRecordFlags(u32 arg0, void *arg1, s16 arg2) {
     u8 *entry = NULL;
     s32 result;
@@ -485,6 +518,7 @@ s32 Save_SetTypedRecordFlags(u32 arg0, void *arg1, s16 arg2) {
 // Empty function at 0x80051D5C, inside the asm file of Save_SetTypedRecordFlags.
 void func_80051D5C(void) {
 }
+/* Writes a valid footer into entry arg1 of save record type arg0 so the next bank flush saves it. */
 void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
@@ -535,6 +569,8 @@ void Save_CommitTypedRecord(s32 arg0, s32 arg1) {
     }
 }
 
+/* Invalidates entry `arg1` of save record type `arg0` (0x10-0x1E) with Save_InvalidateRecord, passing
+ * the record's size and save bank. */
 void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
@@ -585,6 +621,8 @@ void Save_InvalidateTypedRecord(s32 arg0, s32 arg1) {
     }
 }
 
+/* Restores entry `arg1` of save record type `arg0` (0x10-0x1E) with Save_RestoreRecord, passing the
+ * record's size and save bank. */
 void Save_RestoreTypedRecord(s32 arg0, s32 arg1) {
     switch (arg0) {
         case 16:
@@ -641,6 +679,8 @@ extern void *Save_GetProgressRecord(s32 arg0);
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 
 
+/* Writes the default contents of save record type arg0 (entry arg1) in the save bank, as on a
+ * blank save; type 20 starts with the six default stages. */
 void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
     u8 *p16;
     u8 *p17;
@@ -795,6 +835,9 @@ void Save_ResetTypedRecord(s32 arg0, s32 arg1) {
 /* mkdraft:Save_ResetTypedRecord end */
 
 extern void Save_CommitTypedRecord(s32,s32);
+/* If save bank `arg0` is loaded, rewrites the footer of every record it holds (Save_CommitTypedRecord):
+ * bank 0 team groups 0-3; bank 1 groups 4-5, box 0, types 0x16/0x17; bank 2 boxes 1-13; bank 3
+ * types 0x12-0x15 and 0x18-0x1E. */
 void Save_CommitAllBankRecords(s32 arg0) {
     s32 i;
     s32 saved;
@@ -852,6 +895,8 @@ extern void Save_ResetTypedRecord(s32,s32); extern void Save_CommitTypedRecord(s
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
+/* Resets every record of each loaded save bank to its blank-save default and commits it, then selects
+ * team group 0 (D_800972C0). Called from the Options fragment. */
 void Save_ResetLoadedBanks(void) {
     u8 *record = (u8 *)&D_801281C0;
     s32 i = 0;
@@ -919,6 +964,8 @@ s32 Save_GetRecordEntrySize(s32 arg0) {
 
 s32 Deck_IsSaveEntryPresent(void *arg0, void *arg1) { return Save_IsTypedRecordFlagSet(arg0, arg1, 1); }
 
+/* Returns the trainer ID (u16 at +2) of entry `arg1` of save record type 0x10 (team), 0x11 (PC box) or
+ * 0x12, or -1 if the entry is not present. */
 s32 Save_GetEntryTrainerId(s32 arg0, s32 arg1) {
     s32 result = -1;
     if (Deck_IsSaveEntryPresent((void *)arg0, (void *)arg1)) {
@@ -940,6 +987,8 @@ s32 Save_GetEntryTrainerId(s32 arg0, s32 arg1) {
 }
 
 extern s8 *GbText_DecodeString(s8 *, u8 *);
+/* Copies the trainer name (at +4) of entry `arg1` of save record type 0x10, 0x11 or 0x12 into `arg2`
+ * with GbText_DecodeString; `arg2` is left empty if the entry is not present. */
 s32 Save_GetEntryTrainerName(s32 arg0, s32 arg1, u8 *arg2) {
     u32 result = 0;
     u8 *next;
@@ -958,6 +1007,8 @@ s32 Save_GetEntryTrainerName(s32 arg0, s32 arg1, u8 *arg2) {
 
 extern u8 D_801281F0[]; u8 *func_800534FC(s32 arg0){u8 *result=NULL;if(arg0>=0&&arg0<0xE)result=D_801281F0+arg0*0x20;return result;}
 
+/* Copies the name of PC box `arg0` (save record type 0x11, at +0x10) into `arg1`; `arg1` is left empty
+ * if the box record is not present. */
 s32 Save_GetBoxName(s32 arg0, u8 *arg1) {
     s32 result = 0;
     s32 next;
@@ -990,6 +1041,8 @@ void Save_SetBoxName(void *arg0, s32 arg1) {
 
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 extern void func_80060D70(u8 *, u8 *);
+/* Sets the trainer ID (`arg4`) and name (`arg3`, when not NULL) of entry `arg1` of save record type
+ * 0x10, 0x11 or 0x12 and marks it present and dirty. */
 s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4) {
     unk_func_800535D4 *p;
     switch (arg0) {
@@ -1031,6 +1084,8 @@ s32 Save_SetEntryTrainerInfo(s32 arg0, s32 arg1, void *arg2, u8 *arg3, u16 arg4)
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
+/* Returns the number of entries in entry `arg1` of save record type `arg0`: the count byte at +1 for
+ * list records, or a fixed capacity (0x13: 45, 0x17: 30, 0x1C: 50, 0x1D: 100, ...). */
 u8 Save_GetRecordEntryCount(s32 arg0, s32 arg1) {
     u8 var_v1;
 
@@ -1205,6 +1260,8 @@ extern void _bcopy(void *, void *, s32);
 // byte pair rather than a u16.
 
 
+/* Copies Pokemon arg2 of entry arg1 of save deck type arg0 into arg3, converting the 0x3C-byte
+ * saved record to the 0x58-byte Pokemon record. Returns 1 if the slot exists. */
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3)
 {
 #ifndef CC_CHECK
@@ -1327,6 +1384,9 @@ void func_80053ECC(u8 *arg0, u8 *arg1) {
 // Copy arg3 into entry arg2 of the table selected by arg0 for owner arg1, when arg2 is
 // below that table's count, or equal to it and below its capacity. Only tables 0x10-0x13
 // and 0x16-0x1E have a case; 0x14 and 0x15 copy nothing.
+/* Writes list entry `arg2` of save record `arg0`/`arg1` from `arg3` (a Pokemon for teams and boxes, an
+ * item pair for 0x12, a byte for 0x13, ...). Writes only existing entries or the next free one within
+ * the record's capacity. */
 s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
     s32 result = 0;
     s32 capacity = Save_GetRecordCapacity(arg0);
@@ -1415,6 +1475,8 @@ void Save_SetGbTowerSettings(Pair80054210 *arg0) {
 
 s32 Deck_ReadSaveEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3);
 
+/* Returns byte entry `arg0` of the Pokemon Academy record (save record type 0x13, read through
+ * func_80053B38). Used when the Academy grants a completion reward. */
 u8 Save_GetAcademyEntry(s32 arg0) {
     u8 sp1F;
 
@@ -1434,6 +1496,7 @@ void func_800542E4(s32 arg0, u8 arg1) {
     Save_WriteRecordEntry(0x13, 0, arg0, &sp1F);
 }
 
+/* Returns byte 1 of save record 0x13, or 0 if the record's bank is not loaded. */
 u8 Save_GetOptionsField01(void) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0) {
@@ -1444,6 +1507,7 @@ u8 Save_GetOptionsField01(void) {
 
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
+/* Sets byte 1 of save record 0x13 to arg0 and marks the record dirty. Returns 1 if it changed. */
 s32 Save_SetOptionsField01(u8 arg0) {
     s32 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0) {
@@ -1483,6 +1547,8 @@ s32 func_80054488(s32 arg0, u8 arg1) {
     return result;
 }
 
+/* Returns the medal saved for Pokemon Academy class `arg0` (0-8; record type 0x13 + 0x3F), or 0 if the
+ * record's bank is not loaded. */
 u8 Save_GetAcademyClassMedal(s32 arg0) {
     u8 result = 0;
     if ((((Func80051780Entry *)&D_801281C0)[Save_GetRecordBank(0x13, -1)].unk0 & 1) != 0 && arg0 < 9) {
@@ -1493,6 +1559,8 @@ u8 Save_GetAcademyClassMedal(s32 arg0) {
 
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
+/* Sets the medal of Pokemon Academy class `arg0` to `arg1` and marks the record dirty if it changed.
+ * Returns 1 if it changed. */
 s32 Save_SetAcademyClassMedal(s32 arg0, u8 arg1) {
     s32 result = 0;
     Func80051780Entry *record;
@@ -1556,6 +1624,7 @@ u8 func_800547F4(u8 arg0) {
 }
 
 
+/* Copies the 16-byte options block (save record 0x14 + 4) into arg0. */
 void Save_GetOptions(Quad800548C4 *arg0) {
     Quad800548C4 *v0 = (Quad800548C4 *)((u8 *)Save_GetProgressRecord(0) + 0x4);
     *arg0 = *v0;
@@ -1566,6 +1635,7 @@ extern void * Save_GetProgressRecord(s32 arg0);
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
 
 
+/* Writes the 16-byte options block from arg0 into save record 0x14 and marks it dirty if it changed. */
 void Save_SetOptions(Quad800548C4 *arg0) {
     Quad800548C4 *dst;
     if (_bcmp(arg0, (u8 *)Save_GetProgressRecord(0) + 4, 0x10) != 0) {
@@ -1683,6 +1753,8 @@ void Save_WriteSuspendData(u8 *arg0, u8 *arg1, s32 arg2) {
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 
 
+/* Copies the suspend data header (save record 0x15) into arg0 and its Pokemon, converted to 0x58-byte
+ * records, into arg1 when not NULL. Returns the number of Pokemon, or 0 if the bank is not loaded. */
 s32 Save_LoadSuspendRecord(u8 *arg0, u8 *arg1) {
     unk_func_800511A4 *temp_v0;
     s32 var_s1;
@@ -1701,6 +1773,7 @@ s32 Save_LoadSuspendRecord(u8 *arg0, u8 *arg1) {
 }
 /* mkdraft:Save_LoadSuspendRecord end */
 
+/* Returns 1 if suspend data header arg0 is in use (first halfword not 0xFFFF). */
 s32 Save_SuspendHeaderIsValid(u16 *arg0)
 {
   int new_var;
@@ -1713,6 +1786,9 @@ s32 Save_SuspendHeaderIsValid(u16 *arg0)
 extern void _bcopy(void *, void *, s32);
 
 
+/* If save bank arg0 is loaded and dirty, copies it over its clean copy and writes it to flash twice:
+ * the primary pages and the backup 0x200 pages later, erasing each sector first (4 tries per step).
+ * Returns 1 if written, 0 if not dirty, -1 on a flash error. */
 s32 Save_FlushBank(s32 arg0) {
     Func80051780Entry *entry;
     s32 result;
@@ -1763,6 +1839,7 @@ s32 Save_FlushBank(s32 arg0) {
 
 extern s32 Save_FlushBank(s32);
 
+/* Flushes the four save banks. Returns a bitmask of the banks that were written. */
 s32 Save_FlushDirtyBanks(void) {
     s32 result = 0;
     s32 i;
@@ -1786,6 +1863,8 @@ void Save_ResetBank(s32 arg0, u32 arg1) {
 }
 
 extern void _bzero(void *, s32);
+/* Allocates save bank arg0 with its clean copy (main pool tag 'BNK0' + bank) and reads both flash
+ * copies into them. Returns 1 if allocated. */
 s32 Save_AllocateBank(s32 arg0) {
     s32 result = 0;
     s32 size;
@@ -1805,6 +1884,8 @@ s32 Save_AllocateBank(s32 arg0) {
     return result;
 }
 
+/* Returns 1 if the record of `arg1` bytes at `arg0` ends with the footer 'P3' 'v0' and the checksum
+ * from Save_Checksum. */
 s32 Save_IsRecordFooterValid(u8 *arg0, s32 arg1) {
     struct Footer {
         u16 magic;
@@ -2053,6 +2134,8 @@ void func_800557E4(s32 arg0) {
 
 extern void func_800555B4(s32);
 extern void func_8005565C(s32);
+/* Allocates and reads save bank arg0 (0-3) if it is not loaded yet, then validates its records.
+ * Returns 1 if the bank was loaded by this call. */
 s32 Save_EnsureBankLoaded(s32 arg0) {
     s32 var_v1 = 0;
     s32 *temp_v0;
@@ -2079,6 +2162,7 @@ s32 Save_EnsureBankLoaded(s32 arg0) {
 
 extern s32 Save_EnsureBankLoaded(s32);
 
+/* Loads and validates the four save banks (Save_EnsureBankLoaded 0-3). */
 void Save_LoadAllBanks(void) {
     s32 var_s0;
 
@@ -2135,6 +2219,8 @@ extern s32 Save_ReadTeam(void *, s32);
 extern s32 Save_WriteTeam(void *, s32);
 extern void Save_ResetAndCommitTypedRecord(s32 a0,s32 a1);
 extern void Save_CommitTypedRecord(s32,s32);
+/* Closes gaps in the current team group: shifts each registered team after an empty slot down by one
+ * and clears the last slot. Same role as Stadium's Deck_CompactRegisteredTeams. */
 void Deck_CompactRegisteredTeams(void) {
 s32 i; s32 j; s32 scan; u8 buf[0x180];
 for (scan = 9; scan >= 0; scan--) { if (Deck_IsSaveEntryPresent((void *)0x10, (void *)scan)) break; }
@@ -2219,6 +2305,8 @@ void func_80055E54(s32 arg0, u8 arg1)
 }
 
 extern void * Save_GetProgressRecord(s32 arg0);
+/* Copies round `arg1`'s 0x18-byte cup and Gym Leader Castle progress block (record type 0x14 + 0x1C +
+ * round * 0x18) to `arg0`. */
 void Save_GetRoundProgress(void *arg0, s32 arg1) {
     unk_func_80055EF0 *temp_v0;
     if (arg1 >= 0 && arg1 < 2) {
@@ -2230,6 +2318,7 @@ void Save_GetRoundProgress(void *arg0, s32 arg1) {
 extern s32 _bcmp(const void *, const void *, s32);
 extern void * Save_GetProgressRecord(s32 arg0);
 extern s32 Save_SetTypedRecordFlags(u32, void *, s16);
+/* Stores `arg0` as round `arg1`'s progress block and marks record type 0x14 dirty if it changed. */
 void Save_SetRoundProgress(void *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= 2) {
         return;
@@ -2319,6 +2408,8 @@ s32 Save_GetClearMarkLevel(void) {
 
 extern s32 Save_GetRecordBank(s32 arg0, s32 arg1);
 extern void Save_GetRoundProgress(void *arg0, s32 arg1);
+/* Returns 1 if the saved progress of round `arg0` (0 = round 1) records the Rival as beaten (byte 0x0A
+ * of the round's block); beating the round 1 Rival opens round 2. */
 s32 Save_IsRivalBeaten(s32 arg0)
 {
     s32 padding;
@@ -2338,4 +2429,6 @@ s32 Save_IsRivalBeaten(s32 arg0)
 }
 
 extern s32 Save_IsRivalBeaten(s32);
+/* Returns 2 if the round 2 Rival is beaten, 1 if only the round 1 Rival is, else 0. Called by the title
+ * screen. */
 s32 Save_GetRivalRoundsBeaten(void) { s32 var_v1 = 0; if (Save_IsRivalBeaten(0) != 0) { var_v1 = 1; } if (Save_IsRivalBeaten(1) != 0) { var_v1 = 2; } return var_v1; }

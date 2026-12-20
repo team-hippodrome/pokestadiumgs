@@ -2,6 +2,8 @@
 #include "26850.h"
 
 
+/* Sends sound output mode `arg0` (0..4, from the saved options at boot) with
+ * audio command 0xF0; mode 4 also sets D_80090B90. */
 void Audio_SetSoundMode(u32 arg0) {
     if (arg0 < 5U) {
         if (arg0 == 4) {
@@ -13,10 +15,13 @@ void Audio_SetSoundMode(u32 arg0) {
     }
 }
 
+/* Forwards to AudioThread_PreNMIInternal before a reset. */
 s32 Audio_PreNMI(void) {
     return AudioThread_PreNMIInternal();
 }
 
+/* Disables the audio command queue, then fades out all five sequence players
+ * over `arg0` * 3 frames (command 0x83). */
 void Audio_FadeOutAll(s32 arg0) {
     s32 temp_s0;
 
@@ -32,6 +37,8 @@ void Audio_FadeOutAll(s32 arg0) {
     D_80090B9C = 0;
 }
 
+/* Returns the number of notes playing. Callers wait for 0 before switching
+ * modes. */
 s32 Audio_GetPlayingNoteCount(void) {
     return AudioThread_GetEnabledNotesCount();
 }

@@ -74,6 +74,9 @@ extern s32 func_80077424(OSContPad *);
 // previous held state before func_80005CA4 handles repeat.
 
 
+/* Waits for the controller read, then updates each connected controller's
+ * stick, buttons, presses and D-pad repeat. Same as Stadium 1's
+ * Cont_ReadInputs. */
 void Cont_ReadInputs(void) {
     ControllerState *cont = D_800CE060;
     s32 i;
@@ -129,10 +132,14 @@ void func_800060F4(s16 arg0, s16 arg1) { extern s16 D_80087210; extern s16 D_800
 
 extern s16 D_80087210; extern s16 D_80087214; void func_8000612C(void) { D_80087210 = 10; D_80087214 = 2; }
 
+/* Sets flag 1 of controller `arg0`: Cont_ReadInputs then also reports a stick
+ * tilt of 32 or more as a D-pad press. */
 void Cont_EnableStickAsDpad(ControllerState *arg0) { arg0->flags |= 1; }
 
 
 /* mkdraft:Cont_ResetInputModes begin */
+/* Resets the D-pad repeat delays (10 frames, then every 2) and turns the
+ * stick-as-D-pad flag off for all four controllers. */
 void Cont_ResetInputModes(void) {
     s32 i;
 
@@ -177,6 +184,8 @@ s32 func_800061EC(void) {
 
 extern u8 D_800CE119; s32 func_80006230(void) { return D_800CE119 != 0; }
 
+/* Reads `size` bytes of EEPROM at `inaddr`, trying up to 4 times. Returns 0 on
+ * success. Same as Stadium 1's Cont_AttemptReadEeprom. */
 s32 Cont_AttemptReadEeprom(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {
@@ -193,6 +202,8 @@ s32 Cont_AttemptReadEeprom(u8 *buffer, u32 size, s32 inaddr) {
     return result;
 }
 
+/* Writes `size` bytes of EEPROM at `inaddr`, trying up to 4 times. Returns 0 on
+ * success. Same as Stadium 1's Cont_AttemptWriteEeprom. */
 s32 Cont_AttemptWriteEeprom(u8 *buffer, u32 size, s32 inaddr) {
     s32 result = 1;
     if (D_800CE119) {
@@ -220,6 +231,9 @@ extern void osSetEventMesg(OSEvent, OSMesgQueue *, OSMesg);
 extern s32 osContInit(OSMesgQueue *, u8 *, OSContStatus *);
 extern s32 osEepromProbe(OSMesgQueue *);
 
+/* Sets up the SI message queue, finds the connected standard controllers and
+ * the EEPROM, and returns the controller bit pattern. Same role as Stadium 1's
+ * Cont_SetupControllers. */
 u8 Cont_SetupControllers(void)
 {
   OSContStatus *new_var2;

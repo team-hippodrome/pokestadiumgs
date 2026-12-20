@@ -3,6 +3,9 @@
 #include "290C0.h"
 
 
+/* Plays the sound of move `arg0` (1..251) used by species `arg1` with sound
+ * kind `arg2`, after letting the announcer comment on the move. Unown forms
+ * map to Unown. */
 void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     u8 flag;
     u8 v;
@@ -268,6 +271,8 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     AudioThread_QueueCmdS8(((sel & 0xFF) << 8) | 0x06010000, (s8)v);
 }
 
+/* In audio mode 2, fades out sequence player 1 over 180 frames and forgets its
+ * sequence. */
 void Audio_FadeOutPlayer1Slow(void) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;
@@ -276,6 +281,8 @@ void Audio_FadeOutPlayer1Slow(void) {
     }
 }
 
+/* In audio mode 2, fades out sequence player 1 over `arg0` frames and forgets
+ * its sequence. */
 void Audio_FadeOutPlayer1(s32 arg0) {
     if (D_80090B80 == 2) {
         D_80090220 = 0;

@@ -14,6 +14,9 @@ extern s32 D_80094CF0; s32 func_80043700(s32 arg0, s32 arg1) { if (!arg0) { D_80
 
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
+/* Builds an icon render list's scene from geo layout D_80094CF8 in its own pool
+ * and sets the camera viewport for icons of `arg1` x `arg2` pixels. Same role
+ * as Stadium 1's PokeIcon_InitRenderScene. */
 void PokeIcon_InitRenderScene(void *arg0, s32 arg1, s32 arg2) {
     void *camera;
     s32 state;
@@ -259,6 +262,9 @@ extern void ModelAnim_SetFrame(S1_unk_D_86002F58_004_000 *, s16);
 // render paths per slot.
 
 
+/* Renders slot `arg1`'s Pokemon model (species or party record) into the slot's
+ * image over its clear color or background callback. Same as Stadium 1's
+ * PokeIcon_RenderSlot. */
 void PokeIcon_RenderSlot(PokeIconList44300 *arg0, s32 arg1) {
     void *camera;
     PokeIconSlot44300 *slot;

@@ -28,6 +28,7 @@ void func_800609D0(void) {
     }
 }
 
+/* Reads a big-endian u16 from Game Boy Pokemon data. */
 u16 GbData_ReadU16BE(const u8* arg0) {
     return (u16)((arg0[0] << 8) | arg0[1]);
 }
@@ -133,6 +134,8 @@ s8 *func_80060C50(s8 *arg0, u8 *arg1) {
     return result;
 }
 
+/* Decodes Game Boy text arg1 (terminated by 0x50) into a zero-terminated string at arg0
+ * with character mode arg2. Returns arg0. */
 s8 *GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2) {
     s8 *result;
     result = arg0;
@@ -162,6 +165,8 @@ u8 *func_80060D70(u8 *arg0, s8 *arg1) {
     return result;
 }
 
+/* Encodes name arg1 into Game Boy text at arg0. The default name (text 0x41 entry 2) becomes the
+ * single 0x5D control character, which the Game Boy games print as the player's name. */
 u8 *GbText_EncodeTrainerName(u8 *arg0, s8 *arg1) {
     u8 *result;
 
@@ -179,6 +184,7 @@ extern void _bcopy(const void *, void *, s32);
 extern void Pokemon_ValidateSpeciesForGbPort(void *, u8);
 extern void Pokemon_ValidateMovesForGbPort(void *, u8);
 extern void Pokemon_FixLevelAndStats(void *, s32);
+/* Decodes a 10-character Game Boy name (not necessarily terminated) from arg1 into arg0. */
 void GbText_DecodeName(void *arg0, void *arg1) {
     u8 sp1C[11];
     _bcopy(arg1, sp1C, 0xA);
@@ -198,6 +204,7 @@ void GbText_DecodeName10(void *arg0, void *arg1) {
 }
 
 extern char * func_80060F68(char *arg0, char *arg1);
+/* Encodes name arg1 into Game Boy text at arg0. Returns arg0. */
 u8 *GbText_EncodeName(void *arg0, void *arg1) {
     char sp1C[11];
     return func_80060D70(arg0, (s8 *)func_80060F68(sp1C, arg1));
@@ -254,6 +261,7 @@ u8 GbData_ConvertCatchRateToItem(u8 arg0) {
 }
 
 extern s32 Species_FromInternalIndex(s32);
+/* Unpacks a 0x21-byte Gen 1 box Pokemon (big-endian fields) into the working Pokemon record arg0. */
 void GbMon_UnpackGen1Box(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
@@ -289,6 +297,7 @@ void GbMon_UnpackGen1Box(unk_func_80060FF8 *arg0, u8 *arg1) {
 }
 
 extern s32 GbData_ValidateSpeciesId(s32);
+/* Unpacks a 0x20-byte Gen 2 box Pokemon (big-endian fields) into the working Pokemon record arg0. */
 void GbMon_UnpackGen2Box(unk_func_80060FF8 *arg0, u8 *arg1) {
     s32 i;
     u8 *src;
@@ -337,6 +346,8 @@ void Pokemon_UnpackSaveRecord(u8 *arg0, u8 *arg1) {
 }
 
 extern u32 Pokemon_CalculateStat(s32, s32, u16, u16, u16);
+/* Unpacks a 0x2C-byte Gen 1 party Pokemon: the box fields plus level, HP and stats; Special Defense
+ * is recalculated because Gen 1 has a single Special stat. */
 void GbMon_UnpackGen1Party(unk_func_80060FF8 *arg0, u8 *arg1) {
     GbMon_UnpackGen1Box(arg0, arg1);
     arg0->unk_1D = arg1[0x21];
@@ -349,6 +360,7 @@ void GbMon_UnpackGen1Party(unk_func_80060FF8 *arg0, u8 *arg1) {
     arg0->unk_32 = Pokemon_CalculateStat(5, arg0->unk_00, arg0->unk_14, arg0->unk_1D, arg0->unk_16);
 }
 
+/* Unpacks a 0x30-byte Gen 2 party Pokemon: the box fields plus status, HP and stats. */
 void GbMon_UnpackGen2Party(unk_func_80060FF8 *arg0, u8 *arg1) {
     GbMon_UnpackGen2Box(arg0, arg1);
     arg0->unk_24 = arg1[0x20];
@@ -362,6 +374,8 @@ void GbMon_UnpackGen2Party(unk_func_80060FF8 *arg0, u8 *arg1) {
 }
 
 extern s32 Species_ToInternalIndex(s32);
+/* Packs working Pokemon record arg1 into a 0x21-byte Gen 1 box Pokemon, converting the species to
+ * its Gen 1 internal index. */
 void GbMon_PackGen1Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     arg0[0] = Species_ToInternalIndex(arg1->unk_00);
     func_80060A84(arg0 + 1, arg1->unk_26);
@@ -382,6 +396,7 @@ void GbMon_PackGen1Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     memcpy(arg0 + 0x1D, arg1->unk_18, 4);
 }
 
+/* Packs working Pokemon record arg1 into a 0x20-byte Gen 2 box Pokemon. */
 void GbMon_PackGen2Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     arg0[0] = arg1->unk_00;
     arg0[1] = arg1->unk_01;
@@ -412,6 +427,8 @@ void Pokemon_PackSaveRecord(void *arg0, void *arg1) {
     GbText_EncodeName((u8 *)arg0 + 0x24, (u8 *)arg1 + 0x34);
 }
 
+/* Packs working Pokemon record arg1 into a 0x2C-byte Gen 1 party Pokemon; the Special stat
+ * written at +0x2A is recalculated. */
 void GbMon_PackGen1Party(u8 *arg0, unk_func_80060FF8 *arg1) {
     GbMon_PackGen1Box(arg0, arg1);
     arg0[0x21] = arg1->unk_1D;
@@ -509,6 +526,7 @@ u16 Pokemon_ClampCurrentStat(s32 stat, s32 species, u16 stat_exp, u16 level, u16
 }
 
 extern u16 Pokemon_LevelFromExp(s32, s32);
+/* Sets the level from the experience points, then recalculates HP and the five other stats. */
 void Pokemon_RecalcStats(unk_func_80060FF8 *arg0) {
     arg0->unk_1D = Pokemon_LevelFromExp(arg0->unk_00, (s32)arg0->unk_08);
     arg0->unk_28 = Pokemon_CalculateStat(0, (s32)arg0->unk_00, (s32)arg0->unk_0C, arg0->unk_1D, (s32)arg0->unk_16);
@@ -531,6 +549,8 @@ u16 Pokemon_StatExpForTarget(s32 stat, s32 species, u16 target, u16 level, u16 d
     return i;
 }
 
+/* Returns the experience needed for level arg1 with species arg0's growth rate (medium fast, the
+ * three cubic curves, fast, slow). */
 s32 Pokemon_ExpForLevel(s32 arg0, u16 arg1) {
     s32 sp1C;
     u8 temp_v0;
@@ -597,6 +617,7 @@ u16 Pokemon_LevelFromExp(s32 species, s32 experience) {
     return i;
 }
 
+/* Restores HP to the maximum, clears the status condition and refills each move's PP. */
 void Pokemon_HealFully(unk_func_80060FF8 *arg0) {
     s32 i;
     u8 *p;
@@ -632,6 +653,8 @@ s32 Species_FromInternalIndex(s32 index) { if (index <= 0 || index >= 0xBF) retu
  */
 s32 GbData_ValidateSpeciesId(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
 
+/* Opens a Stadium save deck (types 0x10-0x1F): clears it in mode 1, then reads its entry count,
+ * capacity and record size; mode 2 appends after the existing entries. */
 void Deck_InitializeSaveBackend(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
     s0 = arg0;
@@ -652,6 +675,8 @@ void Deck_InitializeSaveBackend(S1_DeckHandle *arg0) {
 extern s32 func_8005CBA0(s32);
 extern s32 func_8005CAA4(s32);
 extern s32 GbSave_GetRecordCount(s32, s32, s32);
+/* Opens a Game Boy save deck (types 0x20-0x2F) on the handle's port: clears it in mode 1 and marks
+ * it dirty unless read-only, then reads its counts; mode 2 appends after the existing entries. */
 void Deck_InitializeBoxBackend(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
     s0 = arg0;
@@ -672,6 +697,8 @@ void Deck_InitializeBoxBackend(S1_DeckHandle *arg0) {
 }
 
 extern void *Util_Malloc(s32);
+/* Allocates a 12-byte deck handle for deck type arg0 on port arg1, slot arg2 and mode arg3
+ * (0 read, 1 overwrite, 2 append) and initializes the backend for the type. Returns NULL on failure. */
 u8 *Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v1;
     u8 *temp_v0;
@@ -717,6 +744,7 @@ s32 func_8006229C(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] &
 
 extern s32 Save_CommitTypedRecord(s32, s32);
 extern void Util_Free(void *);
+/* Commits a dirty Stadium save deck and frees the handle. Returns 1 if it committed. */
 s32 Deck_Close(u8 *arg0) { s32 result = 0; if ((arg0[1] & 0x10) && (arg0[4] & 1)) { Save_CommitTypedRecord(arg0[1], arg0[3]); result = 1; } Util_Free(arg0); return result; }
 
 /**
@@ -910,6 +938,9 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     }
 }
 
+/* Recalculates the level from experience (snapping experience to the level when they disagree)
+ * and the stats. Mode 1 only lowers stats above their maximum; other modes recalculate them and,
+ * except in mode 2 or with flag 1 set, restore full HP. */
 void Pokemon_FixLevelAndStats(void *record, s32 mode) {
     unk_func_80060FF8 *mon = record;
     u8 level;
@@ -954,6 +985,8 @@ void Pokemon_FixLevelAndStats(void *record, s32 mode) {
 }
 
 extern void Pokemon_FixLevelAndStats(void *, s32);
+/* Validates the species and moves of a Pokemon read from port arg1 and fixes its level and stats
+ * with mode arg2. */
 void Pokemon_SanitizeImported(void *arg0, s32 arg1, s32 arg2) {
     Pokemon_ValidateSpeciesForGbPort(arg0, arg1);
     Pokemon_ValidateMovesForGbPort(arg0, arg1);

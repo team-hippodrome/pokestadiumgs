@@ -21,6 +21,8 @@ extern void func_800355E4(s32);
 extern u32 BattleSetup_CreateDemoSceneArgs(void);
 
 
+/* Runs the scene that a title screen command selects (case `arg0`, argument
+ * `arg1`), each in its own 'dbug' pool state. */
 void Title_RunSceneCommand(u32 arg0, s32 arg1) {
     /* FAKE: single-use pointer copy. It claims a 4-byte home in this frame; without it the
        frame shifts and the diff scores 60. */
@@ -158,6 +160,8 @@ s32 func_800657B0(void) {
 
 extern unk_D_8009DEA4 D_8009DEA4;
 
+/* Attract mode battle: builds a battle record with one of six demo team choices
+ * (picked by `arg0`) and runs the battle engine with it. */
 void Title_RunDemoBattle(u32 arg0) {
     u8 *record;
     u8 *buffer;
@@ -183,6 +187,8 @@ void Title_RunDemoBattle(u32 arg0) {
         fragment79_ROM_START, fragment80_ROM_START, selection, (u32)record);
 }
 
+/* Runs attract demo `arg0`: even numbers run a demo battle, odd numbers a
+ * mini-game demo; every third mini-game demo is followed by the boot sequence. */
 void Title_RunAttractDemo(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;
@@ -204,6 +210,8 @@ void Title_RunAttractDemo(u32 arg0) {
 }
 
 
+/* Game state 1: runs the title screen and acts on its command word (low byte
+ * 1: attract demo, 2: scene command, else main menu) until the state changes. */
 void Game_State01_TitleLoop(void) {
     u16 iteration = 0;
     u32 command;

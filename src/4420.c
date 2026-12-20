@@ -6,6 +6,8 @@ u16 Jpeg_ReadBigEndianU16(const u8 *arg0) {
     return (u16)((arg0[0] << 8) | arg0[1]);
 }
 
+/* Scans a JPEG stream for its DQT, DHT, SOF0 and SOS segments and stores pointers to them in arg0,
+ * noting restart markers (0xD0-0xD7). Then reads the image size and chroma subsampling mode from SOF0. */
 void Jpeg_ParseStreamMarkers(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
     s32 temp_v0_2;
     s32 var_s2;
@@ -62,6 +64,8 @@ void Jpeg_ParseStreamMarkers(S1_JpegMarkerState4420 *arg0, u8 *arg1) {
 }
 
 
+/* Fills the RSP task for the JPEG decoding microcode with arg1 as its 0x20-byte data block
+ * and creates the task's completion message queue. */
 void Jpeg_InitializeDspTask(S1_UnkStruct80001380 *arg0, void *arg1) {
     arg0->task.t.type = 4;
     arg0->task.t.flags = 0;
@@ -258,6 +262,8 @@ s32 func_80003E84(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 Flash_EraseSector(s32 arg0) { return osFlashSectorErase(arg0 << 7); }
 
 extern void Dma_QueueRomRead(s32, u8 *, u8 *, s32, OSMesgQueue *, s32);
+/* Copies the ROM range [arg1, arg2) to RAM at arg0 in 0x1000-byte DMA requests on device arg3,
+ * waiting for each request to complete. */
 void Dma_WriteChunks(u8 *arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     s32 remaining = arg2 - arg1;
     s32 chunk;
@@ -337,6 +343,8 @@ s32 Jpeg_LoadDecodedImage(void *pool, void *src, PresJpegHeader *file, s32 side)
     return buffer;
 }
 
+/* Decompresses the PERS-SZP (Yay0) file at arg2 into a new buffer from main_pool_alloc on side arg3,
+ * or from sub-pool arg0 when it is nonzero, then frees the compressed copy arg1. Returns the buffer. */
 u8 *Yay0_LoadDecompressedAsset(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     u8 *result;
     if (arg0 == 0) {
@@ -351,6 +359,8 @@ u8 *Yay0_LoadDecompressedAsset(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3) {
     return result;
 }
 
+/* Allocates arg4 bytes (main pool side arg5, or sub-pool arg0 when nonzero) and DMAs the ROM range
+ * [arg1, arg2) into it. Returns the buffer, or NULL if the allocation failed. */
 u8 *Asset_CopyUncompressed(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 *result;
     if (arg0 == 0) {
@@ -364,6 +374,8 @@ u8 *Asset_CopyUncompressed(s32 arg0, u8 *arg1, u8 *arg2, s32 arg3, s32 arg4, s32
     return result;
 }
 
+/* Loads the ROM range [arg0, arg1) into main pool memory. Reads its 0x18-byte header first, then
+ * decompresses a PERS-SZP file, decodes a PRESJPEG file, or copies anything else unchanged. */
 u8 *Asset_LoadCompressed(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     PresJpegHeader *header;
     u8 *data;
@@ -397,6 +409,8 @@ u8 *Asset_LoadCompressed(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
+/* Sub-pool version of Asset_LoadCompressed: loads the ROM range [arg1, arg2) into sub-pool arg0,
+ * decompressing PERS-SZP files and decoding PRESJPEG files. */
 u8 *Asset_LoadCompressedToPool(s32 arg0, u8 *arg1, u8 *arg2) {
     PresJpegHeader *header;
     u8 *data;
@@ -427,6 +441,8 @@ u8 *Asset_LoadCompressedToPool(s32 arg0, u8 *arg1, u8 *arg2) {
 
 extern u32 Memmap_GetSegmentBaseVaddr(u32);
 extern void Memmap_ClearSegmentMemmap(u32);
+/* Main pool free callback for blocks tagged 0x82000000 | segment id: clears that segment's
+ * memory map entry if it still points at the freed block. */
 void Memmap_ClearSegmentOnBlockFree(void *base_addr, u32 addr) {
     u32 sp1C;
     s32 temp_a0;
@@ -451,6 +467,8 @@ u8 *Asset_LoadToSegment(s32 id, u8 *rom_start, u8 *rom_end, s32 arg3) {
     return vaddr;
 }
 
+/* Main pool free callback for blocks tagged 0x81000000 | fragment id: clears that fragment's
+ * memory map entry if it still points at the freed block. */
 void Fragment_FreeCallback(u32 base_addr, u32 addr) {
     u32 sp1C;
     u32 temp_a0;
@@ -463,6 +481,8 @@ void Fragment_FreeCallback(u32 base_addr, u32 addr) {
     }
 }
 
+/* Tags the loaded fragment arg1 with fragment id arg0 (and Fragment_FreeCallback), grows or shrinks
+ * its main pool block to the fragment's sizeInRam, and relocates it. */
 void Fragment_Register(s32 arg0, u8 *arg1) {
     UNUSED s32 pad;
     s32 allocationSize;
@@ -479,6 +499,8 @@ void Fragment_Register(s32 arg0, u8 *arg1) {
     main_pool_realloc(arg1, ((S1_Fragment *)arg1)->sizeInRam);
 }
 
+/* Relocates fragment arg2 with id arg1 inside sub-pool arg0, then sets the pool's used size to
+ * end just past the fragment's sizeInRam. */
 void Fragment_RelocateAndCommit(S1_MainPoolState* arg0, u32 arg1, S1_Fragment* arg2) {
     Memmap_RelocateFragment(arg1, arg2);
     MainPool_ResetStateToOffset(arg0, ((u32)arg2 + arg2->sizeInRam) - (u32)arg0->listHeadR);
@@ -615,6 +637,8 @@ s32 file_number;
     return result;
 }
 
+/* Returns file arg1 of BinArchive arg0, loading it into the main pool if it is not cached
+ * (func_80004A40 with no sub-pool). */
 void *BinArchive_GetFile(s32 arg0, s32 arg1) {
     return func_80004A40(NULL, (S1_BinArchive *)arg0, arg1);
 }

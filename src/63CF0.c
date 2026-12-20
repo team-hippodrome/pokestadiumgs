@@ -87,6 +87,8 @@ s32 Type_ChartIndexToId(s32 arg0) {
     }
     return 0;
 }
+/* Returns the name of type `arg0` from text bank 12, or a placeholder for an
+ * invalid type. */
 s32 Type_GetName(u8 arg0) {
     s32 result;
     if (arg0 < 0x1C) {
@@ -99,6 +101,10 @@ s32 Type_GetName(u8 arg0) {
 }
 
 
+/* Multiplies the damage at `arg0` by the type chart entries for attacking type
+ * `arg1` against defending types `arg2` and `arg3` (in tenths), and returns the
+ * combined multiplier x10. Normal and Fighting do nothing to Ghost unless
+ * `arg4` (Foresight) is set. */
 u8 Type_ApplyEffectiveness(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     u16 result = 10;
     u8 *entry = D_80097E90;
@@ -138,6 +144,9 @@ u8 Type_ApplyEffectiveness(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return result;
 }
 
+/* Returns the type chart multiplier x10 of attacking type `arg0` against
+ * defending types `arg1` and `arg2`; 0 for Normal or Fighting against Ghost
+ * unless `arg3` (Foresight) is set. */
 u8 Type_GetEffectiveness(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
     u16 result = 10;
     u8 *entry = D_80097E90;

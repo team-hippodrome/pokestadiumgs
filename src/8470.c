@@ -110,6 +110,9 @@ void Gfx_SetDefaultGeometryState(void) {
 extern s32 func_8000339C(void);
 extern void Memmap_SetSegmentMap(s32, s32, s32);
 extern void func_80002178(void *);
+/* Resets the current image, segment 0 and the segment table, then emits the
+ * default render and geometry state. Same as Stadium 1's
+ * StageLoader_ResetGraphicsState. */
 void StageLoader_ResetGraphicsState(void) {
     GfxImage_ResetCurrent();
     Memmap_SetSegmentMap(0, 0x80000000, func_8000339C());
@@ -164,6 +167,8 @@ void StageLoader_BeginFrame(void) {
     }
 }
 
+/* Draws the background stage, then fills the stage's rectangle with its clear
+ * color. Same as Stadium 1's StageLoader_FillFrame. */
 void StageLoader_FillFrame(void) {
     BgStage_DrawFrame();
     gDPPipeSync(D_800D0510++);
@@ -247,6 +252,9 @@ void StageContext_SaveAndSwitch(void *arg0) {
 }
 
 extern void Display_ClearFramebufferLine(u16);
+/* Makes `arg0` the current stage context, waits for the display, clears the
+ * framebuffer to its clear color and starts a new display list. Same as
+ * Stadium 1's StageContext_Activate. */
 void StageContext_Activate(s32 arg0) {
     D_800D0554 = arg0;
     func_8003539C();
@@ -257,6 +265,8 @@ void StageContext_Activate(s32 arg0) {
     StageLoader_SwapDisplayListAndReset();
 }
 
+/* Draws one last cleared frame of the current stage context, waits two frames
+ * and clears the current context. Same as Stadium 1's StageContext_Deactivate. */
 void StageContext_Deactivate(void) {
     if (D_800D0554 != 0) {
         StageLoader_FillFrame();
@@ -280,8 +290,12 @@ void StageLoader_WaitForRetrace(void) {
     }
 }
 
+/* Emits the segment table into the current display list, like Stadium 1's
+ * StageLoader_UpdateSegments (that name is taken by a minigame fragment's copy). */
 void StageLoader_EmitSegments(void) { func_80002178(&D_800D0510); }
 
+/* Sends the frame's display list, waits for it and starts the next one.
+ * Returns the stage's display status. Same as Stadium 1's BgStage_AdvanceFrame. */
 s32 BgStage_AdvanceFrame(void) {
     StageLoader_BeginFrame();
     func_8003539C();
@@ -292,6 +306,8 @@ s32 BgStage_AdvanceFrame(void) {
     return ((StageContextRecord *)(u32)D_800D0554)->status;
 }
 
+/* Draws `frames` cleared frames of the current stage. Same as Stadium 1's
+ * StageLoader_RunFrames. */
 void StageLoader_RunFrames(s32 frames) {
     s32 *request;
     while (frames-- > 0) {
