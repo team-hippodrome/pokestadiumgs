@@ -2254,8 +2254,9 @@ void GbSave_WriteInventoryPacket(s32 arg0, s32 arg1) {
     }
 }
 
-/* Reads mailbox entry arg2 (record type 36) of port arg1 into arg0. A mail whose sender name is not
- * valid text gets the port's trainer name written back first. */
+/* Reads mailbox entry arg2 (record type 36) of port arg1 into arg0 from the 'DT20' buffer at +0x40C,
+ * which is SRAM 0xAA0C, pokecrystal's sMailboxBackup. A mail whose sender name (+0x21) is not valid
+ * text gets the port's trainer name written back first. */
 void GbSave_ReadMailboxMail(u8 *dest, s32 port, s32 entry) {
     GbSaveBoxName name;
     u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;
@@ -2280,8 +2281,9 @@ void GbSave_WriteMailboxMail(s32 arg0, s32 arg1, s32 arg2) {
     GbMail_ExportRecord(v0 + offset + 0x40C, arg0);
 }
 
-/* Reads party mail entry arg2 (record type 37) of port arg1 into arg0. A mail whose sender name is
- * not valid text gets the port's trainer name written back first. */
+/* Reads party mail entry arg2 (record type 37) of port arg1 into arg0 from the 'DT20' buffer at +0x11A,
+ * which is SRAM 0xA71A, pokecrystal's sPartyMailBackup. A mail whose sender name (+0x21) is not valid
+ * text gets the port's trainer name written back first. */
 void GbSave_ReadPartyMail(u8 *dest, s32 port, s32 entry) {
     GbSaveBoxName name;
     u8 *mail = ((GbSavePortView *)D_80128570)[port].unk_68;

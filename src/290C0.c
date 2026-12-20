@@ -1340,8 +1340,11 @@ void Announcer_PlayBattleOpening(void) {
     Audio_QueueCommand(D_80091900[index]);
 }
 /* mkdraft:Announcer_PlayBattleOpening end */
-
-// The two mode dispatch tables are shared with the original loaded rodata.
+/* Battle end: plays battle sounds 70 and 3 and song 38 (sound 70 and the song are skipped when
+ * D_80090B94 is 19), then queues announcer line 0x20A6, or one of 0x20A7-0x20AA for some
+ * D_80090B94/D_80090B98 combinations when D_800D1B78[0][9] is set. Battle animation command 105
+ * calls it (Announcer_CommentOnTimeUp is command 104). The two mode dispatch tables are shared with
+ * the original loaded rodata. */
 void Announcer_CommentOnBattleEnd(void) {
     D_80091A18 = 0;
     if (D_80090B94 != 19) {
