@@ -2,7 +2,10 @@
 #include "39C70.h"
 
 
-void func_80039070(s32 arg0) { D_80124F68.top = 0; D_80124F68.flags[0] = 0; MtxF_Identity((f32 *)&D_80124F68.matrices[0]); if (arg0 == 0) { D_80124F68.stack[0] = (Mtx *)Gfx_AllocDisplayList(0x40); } else { D_80124F68.stack[0] = (Mtx *)arg0; } MtxF_ToFixed(D_80124F68.stack[0], &D_80124F68.matrices[0]); }
+/* Resets the transform stack to one identity matrix and sets its fixed-point
+ * copy, allocating one from the display list when `fixed` is NULL. Stadium 1
+ * geo_render.c has the same function. */
+void GeoRender_InitMatrixStack(s32 arg0) { D_80124F68.top = 0; D_80124F68.flags[0] = 0; MtxF_Identity((f32 *)&D_80124F68.matrices[0]); if (arg0 == 0) { D_80124F68.stack[0] = (Mtx *)Gfx_AllocDisplayList(0x40); } else { D_80124F68.stack[0] = (Mtx *)arg0; } MtxF_ToFixed(D_80124F68.stack[0], &D_80124F68.matrices[0]); }
 
 void GeoRender_CommitMatrix(Mtx *fixed) {
     D_80124F68.flags[D_80124F68.top] = 0;
@@ -51,7 +54,9 @@ Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *scale, Mtx *fixed) {
     return D_80124F68.stack[D_80124F68.top];
 }
 
-void *func_8003936C(s32 arg0) {
+/* Returns the matrix `offset` entries below the top of the transform stack, or
+ * NULL for a positive offset. Stadium 1 geo_render.c has the same function. */
+void *GeoRender_GetRelativeMatrix(s32 arg0) {
     void *var_v1;
 
     var_v1 = NULL;
@@ -82,7 +87,9 @@ void GeoRender_ResetTransformStack(void) {
     *(struct Vec3Words *)&D_80126010.vectors[0] = *(struct Vec3Words *)D_800948E4;
 }
 
-void func_800393F0(S1_Vec3f *arg0) {
+/* Pushes the top of the scale stack multiplied by `scale` component-wise.
+ * Stadium 1 geo_render.c has the same function. */
+void GeoRender_PushScale(S1_Vec3f *arg0) {
     S1_Vec3f *vec = D_80126010.vectors;
     s32 *counter = &D_80126010.top;
     vec[*counter + 1].x = vec[*counter].x * arg0->x;
@@ -140,7 +147,10 @@ void GeoOverlay_DrawFadeQuad(S1_unk_D_86002F34_00C_0CC* arg0, S1_unk_D_86002F34_
 }
 
 
-void func_80039808(Vtx* arg0, S1_unk_D_86002F34_00C_0CC* arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) {
+/* Writes one overlay vertex: rotates (x, y) by the overlay's angle, offsets it by
+ * the center, and sets the texture coordinates and alpha. Stadium 1 has the same
+ * helper (func_80012870) for its camera overlay. */
+void GeoOverlay_SetRotatedVertex(Vtx* arg0, S1_unk_D_86002F34_00C_0CC* arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) {
     f32 temp_fa0;
     f32 temp_fv1;
     u16 idx = arg1->unk_18;
@@ -172,17 +182,21 @@ void func_80039808(Vtx* arg0, S1_unk_D_86002F34_00C_0CC* arg1, s16 arg2, s16 arg
     Gfx_SetVertexAttributes(arg0, x, y, -1, arg6 * 32, arg7 * 32, arg1->color.r, arg1->color.g, arg1->color.b, 0xFF);
 }
 
-Vtx *func_800398F8(S1_unk_D_86002F34_00C_0CC *arg0) {
+/* Allocates and fills the eight vertices of a rotating overlay: the textured
+ * quad, sized by interpolating between the start and end extents, then a large
+ * backing quad. Advances the overlay's angle by its speed. Same as Stadium 1's
+ * GeoOverlay_BuildRotatingQuad. */
+Vtx *GeoOverlay_BuildRotatingQuad(S1_unk_D_86002F34_00C_0CC *arg0) {
     Vtx *out = (Vtx *)Gfx_AllocDisplayList(0x80); Vtx *p; s16 x,y,z,nz;
     if (out) {
         x=arg0->unk_10+((arg0->unk_14-arg0->unk_10)*arg0->unk_0A)/arg0->unk_08; y=arg0->unk_12+((arg0->unk_16-arg0->unk_12)*arg0->unk_0A)/arg0->unk_08; z=arg0->unk_0C+((arg0->unk_0E-arg0->unk_0C)*arg0->unk_0A)/arg0->unk_08; nz=-z; p=out;
-        if(arg0->unk_00==2){func_80039808(p++,arg0,x,y,nz,nz,-31,63);func_80039808(p++,arg0,x,y,z,nz,31,63);func_80039808(p++,arg0,x,y,z,z,31,0);func_80039808(p++,arg0,x,y,nz,z,-31,0);}else{func_80039808(p++,arg0,x,y,nz,nz,0,63);func_80039808(p++,arg0,x,y,z,nz,63,63);func_80039808(p++,arg0,x,y,z,z,63,0);func_80039808(p++,arg0,x,y,nz,z,0,0);}
-        func_80039808(p++,arg0,x,y,-2000,-2000,0,0);func_80039808(p++,arg0,x,y,2000,-2000,0,0);func_80039808(p++,arg0,x,y,2000,2000,0,0);func_80039808(p,arg0,x,y,-2000,2000,0,0);
+        if(arg0->unk_00==2){GeoOverlay_SetRotatedVertex(p++,arg0,x,y,nz,nz,-31,63);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,z,nz,31,63);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,z,z,31,0);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,nz,z,-31,0);}else{GeoOverlay_SetRotatedVertex(p++,arg0,x,y,nz,nz,0,63);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,z,nz,63,63);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,z,z,63,0);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,nz,z,0,0);}
+        GeoOverlay_SetRotatedVertex(p++,arg0,x,y,-2000,-2000,0,0);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,2000,-2000,0,0);GeoOverlay_SetRotatedVertex(p++,arg0,x,y,2000,2000,0,0);GeoOverlay_SetRotatedVertex(p,arg0,x,y,-2000,2000,0,0);
     } arg0->unk_18+=arg0->unk_1A; return out;
 }
 
 void GeoOverlay_DrawRotatingQuad(S1_unk_D_86002F34_00C_0CC* arg0, UNUSED S1_unk_D_86002F34_00C_040* arg1) {
-    Vtx* temp_v0 = func_800398F8(arg0);
+    Vtx* temp_v0 = GeoOverlay_BuildRotatingQuad(arg0);
 
     if (temp_v0 != 0) {
         gDPSetCombineMode(D_800D0510++, G_CC_SHADE, G_CC_SHADE);
@@ -282,7 +296,7 @@ void Geo_PrepareShadowChildren(s32 root) {
                     Geo_PrepareShadowChildren((s32)node);
                     break;
                 case 0x13:
-                    func_8003B690((s32)node);
+                    Geo_PrepareTranslate((s32)node);
                     break;
                 case 0x14:
                     Geo_PrepareAnimatedPart((s32)node);
@@ -310,7 +324,10 @@ void Geo_NodeReference(S1_unk_D_86002F34_alt2 *arg0) {
     Geo_ProcessNodeChildren(arg0);
 }
 
-void func_8003A4CC(S1_GraphNode *arg0) {
+/* Camera node: sets the viewport and scissor, then builds the ortho,
+ * perspective and look-at matrices from the node's settings. Same as Stadium 1's
+ * Geo_NodeCamera. */
+void Geo_NodeCamera(S1_GraphNode *arg0) {
     UNUSED MtxF pad_mtx;
     S1_unk_D_86002F34_00C *arg = (S1_unk_D_86002F34_00C *)arg0;
     S1_unk_D_86002F34_00C_040 *temp_s2 = &arg->unk_40;
@@ -376,7 +393,7 @@ void Geo_NodeModelRoot(void *root) {
         gDPSetCycleType(D_800D0510++, G_CYC_2CYCLE);
         ModelAnim_ResetCurveContext();
         ModelAnim_ResetEventContext();
-        func_80039070(0);
+        GeoRender_InitMatrixStack(0);
         GeoRender_ResetTransformStack();
         gSPMatrix(D_800D0510++, (u32)D_80124F68.stack[D_80124F68.top] & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
         D_80094910 = node;
@@ -515,14 +532,17 @@ void Geo_NodeUpdateLights(S1_GraphNode *root) {
     }
 }
 
-/* mkdraft:func_8003B350 begin */
+/* mkdraft:Geo_NodeShadowContext begin */
 extern void func_800390D8(Mtx *);
 extern void func_8003D888(s16, Mtx *);
 extern void func_8003A370(s32);
 
 
 
-void func_8003B350(unk_func_800384C0 *arg0) {
+/* Shadow context node: draws the drop shadow under the current model when its
+ * flag 2 is set, makes this node the active shadow context, clears the material
+ * table and prepares or processes the children. Stadium 1 has the same node. */
+void Geo_NodeShadowContext(unk_func_800384C0 *arg0) {
     s32 pad[2];
     MtxF *matrix;
     Vec3f position;
@@ -541,7 +561,7 @@ void func_8003B350(unk_func_800384C0 *arg0) {
         D_80124F68.top--;
     }
     // FAKE: alias write of D_80094920 (the word after D_8009491C); the named form
-    // folds the address into $s0 and costs an instruction. See func_8003B350.report.md.
+    // folds the address into $s0 and costs an instruction. See Geo_NodeShadowContext.report.md.
     ((unk_func_800384C0 **)&D_8009491C)[1] = arg0;
     for (index = 0; index < 128; index++) D_80124D68[index] = 0;
     if (arg0->unk_28 & 1) {
@@ -550,7 +570,7 @@ void func_8003B350(unk_func_800384C0 *arg0) {
     func_8003A2C8(arg0);
     D_80094920 = NULL;
 }
-/* mkdraft:func_8003B350 end */
+/* mkdraft:Geo_NodeShadowContext end */
 
 void Geo_NodeCullDistance(S1_GraphNode *root) {
     S1_unk_D_86002F34_alt3 *range = (S1_unk_D_86002F34_alt3 *)root;
@@ -578,7 +598,9 @@ void Geo_NodeSwitchCase(S1_GraphNode *root) {
     }
 }
 
-void func_8003B5AC(S1_unk_D_86002F34_alt5 *arg0) {
+/* Pushes a rotation and translation matrix, processes the children, then pops
+ * it. Same as Stadium 1's Geo_NodeTranslateRotate. */
+void Geo_NodeTranslateRotate(S1_unk_D_86002F34_alt5 *arg0) {
     struct {
         u8 unused[8];
         f32 matrix[4][4];
@@ -590,7 +612,10 @@ void func_8003B5AC(S1_unk_D_86002F34_alt5 *arg0) {
     D_80124F68.top -= 1;
 }
 
-void func_8003B600(S1_unk_D_86002F34_alt22 *arg0) {
+/* Pushes a translation matrix and processes the children. While a shadow
+ * context with flag 1 is active it reuses the fixed matrix cached by
+ * Geo_PrepareTranslate instead of building a new one. Stadium 1 has the same node. */
+void Geo_NodeTranslate(S1_unk_D_86002F34_alt22 *arg0) {
     s32 status = 0;
     if (D_80094920 != NULL && (D_80094920->unk_28 & 1) != 0) {
         status = 1;
@@ -604,7 +629,9 @@ void func_8003B600(S1_unk_D_86002F34_alt22 *arg0) {
     D_80124F68.top--;
 }
 
-void func_8003B690(s32 arg0) {
+/* Shadow-prepare pass of Geo_NodeTranslate: pushes the translation matrix,
+ * caches its fixed-point copy for the draw pass and prepares the children. */
+void Geo_PrepareTranslate(s32 arg0) {
     D_8009499C = (s32)GeoRender_PushScaledMatrix((S1_Vec3f *)(arg0 + 0x18), NULL);
     Geo_PrepareShadowChildren(arg0);
     D_80124F68.top = D_80124F68.top - 1;
@@ -645,7 +672,7 @@ void Geo_NodeAnimatedPart(s32 root) {
     } else {
         MtxF_SetRotationAndScaledTranslation(&matrix, &position, &rotation, &D_80126010.vectors[D_80126010.top]);
         D_80124F68.top++;
-        func_800393F0(&scaling);
+        GeoRender_PushScale(&scaling);
         if (D_80124F68.flags[D_80124F68.top - 1] == 1) {
             MtxF_Multiply(&D_80124F68.matrices[D_80124F68.top + 32], &matrix, &D_80124F68.matrices[D_80124F68.top + 31]);
         } else {
@@ -692,7 +719,7 @@ void Geo_PrepareAnimatedPart(s32 root) {
     } else {
         MtxF_SetRotationAndScaledTranslation(&matrix, &position, &rotation, &D_80126010.vectors[D_80126010.top]);
         D_80124F68.top++;
-        func_800393F0(&scaling);
+        GeoRender_PushScale(&scaling);
         if (D_80124F68.flags[D_80124F68.top - 1] == 1) {
             MtxF_Multiply(&D_80124F68.matrices[D_80124F68.top + 32], &matrix, &D_80124F68.matrices[D_80124F68.top + 31]);
         } else {
@@ -711,7 +738,9 @@ void Geo_PrepareAnimatedPart(s32 root) {
     }
 }
 
-void func_8003BC48(S1_unk_D_86002F34_alt7 *arg0) {
+/* Draws the node's display list with the material of its parent model part,
+ * then processes the children. Same as Stadium 1's Geo_NodeDisplayListPart. */
+void Geo_NodeDisplayListPart(S1_unk_D_86002F34_alt7 *arg0) {
     if (arg0->unk_18 != 0) {
         GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124D68[arg0->unk_1C]);
         func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0);
@@ -761,9 +790,15 @@ void Geo_NodeModelPart(void *root) {
     }
 }
 
-void func_8003BEF0(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D_80124F68.top; GeoRender_PushMultipliedMatrix(&arg0->unk_1C, 0); if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) { GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]); if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00); func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
+/* Pushes the node's matrix, draws its display list (after the node callback with
+ * event 5), processes the children and pops the matrix. Same as Stadium 1's
+ * Geo_NodeDisplayListMatrix. */
+void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D_80124F68.top; GeoRender_PushMultipliedMatrix(&arg0->unk_1C, 0); if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) { GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]); if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00); func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
 
-void func_8003BF9C(S1_unk_D_86002F34_alt9 *arg0) {
+/* Pushes a camera-facing, scaled matrix built from the view matrix, draws the
+ * node's display list and processes the children. Same as Stadium 1's
+ * Geo_NodeScale. */
+void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) {
     MtxF sp30;
     func_80036714(&sp30, (s32)&D_80094908->unk_60.mtxf, (s32)&D_80124F68.matrices[D_80124F68.top], (s32)&arg0->unk_1C, arg0->unk_28);
     D_80124F68.top++;
@@ -819,7 +854,10 @@ void Geo_NodeShadowTexture(void *root) {
     Geo_ProcessNodeChildren(root);
 }
 
-void func_8003C2D8(s32 id) {
+/* Records the translation of the current matrix as anchor `id` of the model
+ * being drawn, up to 12 anchors. Same as Stadium 1's
+ * GeoRender_RecordAnchorPosition. */
+void GeoRender_RecordAnchorPosition(s32 id) {
     MtxF *matrix;
     S1_unk_D_86002F58_004_000_0A8 *anchor;
     if (D_8009491C != NULL) {
@@ -836,7 +874,7 @@ void func_8003C2D8(s32 id) {
 }
 
 void Geo_NodeAnchor(S1_unk_D_86002F34_alt23 *arg0) {
-    func_8003C2D8(arg0->unk_18);
+    GeoRender_RecordAnchorPosition(arg0->unk_18);
     Geo_ProcessNodeChildren(arg0);
 }
 
@@ -854,7 +892,7 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
     current = &D_80124F68.matrices[D_80124F68.top];
     commands = Gfx_AllocDisplayList(2 * sizeof(Gfx));
     if (GeoRender_FindAnchorPosition(D_8009491C, 100, NULL) == NULL) {
-        func_8003C2D8(100);
+        GeoRender_RecordAnchorPosition(100);
     }
     Vec3f_SetComponentsDuplicate(&position, current->mf[3][0], current->mf[3][1] + node->unk_1E, current->mf[3][2]);
     position.y = 0.0f;

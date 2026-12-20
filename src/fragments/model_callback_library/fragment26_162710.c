@@ -59,9 +59,9 @@ void Particle31_SpawnSpeciesEffect(Func81003E60State *slot) {
     f32 speed;
 
     limit = 10;
-    matrix = func_8003936C(-1);
+    matrix = GeoRender_GetRelativeMatrix(-1);
     guMtxXFMF(matrix, 0, 0, 0, &origin.x, &origin.y, &origin.z);
-    matrix = func_8003936C(0);
+    matrix = GeoRender_GetRelativeMatrix(0);
     guMtxXFMF(matrix, 0, 0, 0, &position.x, &position.y, &position.z);
     model = D_8009491C;
     sx = model->unk_030.x;
@@ -281,7 +281,7 @@ Gfx *Particle31_DrawAndUpdateSpeciesEffect(Gfx *gfx, Func81005480Slot *raw_slot,
             model->unk_030.y * slot->scale.y * 0.1f,
             model->unk_030.z * slot->scale.z * 0.1f);
     if (D_8009491C->modelId == 92) {
-        MtxF_Copy((u32 *)&model_matrix, (u32 *)func_8003936C(0));
+        MtxF_Copy((u32 *)&model_matrix, (u32 *)GeoRender_GetRelativeMatrix(0));
         guMtxXFMF(model_matrix.mf, 0, 0, 0, &x, &y, &z);
         guTranslate(&model_translation, x, y, z);
         guMtxCatL(&scale_matrix, &model_translation, matrix_out);

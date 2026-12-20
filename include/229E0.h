@@ -19,7 +19,7 @@ extern u8 D_800D2B58;
 extern void GbAudio_UpdateSquare1Registers(u8);
 /* Stadium 1 transfer helper: allocates a typed block from the supplied pool. */
 extern void *MainPool_AllocAligned(void *, size_t, s32);
-extern Vtx *func_800398F8();
+extern Vtx *GeoOverlay_BuildRotatingQuad();
 
 extern unsigned char D_80090137[0x100];
 extern unsigned char D_800917F8[0x100];
@@ -1101,7 +1101,7 @@ void GeoCamera_SetBackground(S1_unk_D_86002F34_00C* arg0, s16 arg1, s16 arg2, u8
 
 extern Gfx *Gfx_AllocDisplayList(s32);
 extern void MtxF_ToFixed(void *, MtxF *);
-void func_80039070(s32 arg0) ;
+void GeoRender_InitMatrixStack(s32 arg0) ;
 
 void GeoRender_CommitMatrix(Mtx *fixed) ;
 
@@ -1111,14 +1111,14 @@ void GeoRender_PushMultipliedMatrix(MtxF *matrix, Mtx *fixed) ;
 
 Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *scale, Mtx *fixed) ;
 
-void *func_8003936C(s32 arg0) ;
+void *GeoRender_GetRelativeMatrix(s32 arg0) ;
 
 void *GeoRender_GetMatrix(s32 arg0) ;
 
 extern u8 D_800948E4[];
 void GeoRender_ResetTransformStack(void) ;
 
-void func_800393F0(S1_Vec3f *arg0) ;
+void GeoRender_PushScale(S1_Vec3f *arg0) ;
 
 extern void Gfx_SetVertexAttributes(Vtx *, s16, s16, s16, s16, s16, u8, u8, u8, u8);
 // Allocate the four projection-plane corners used by GeoOverlay_DrawFadeQuad.
@@ -1129,9 +1129,9 @@ void GeoOverlay_DrawFadeQuad(S1_unk_D_86002F34_00C_0CC* arg0, S1_unk_D_86002F34_
 extern s32 D_80039808_alpha_hint_0;
 #define COSS(x) D_80088E50[(u16)(x) >> 4]
 #define SINS(x) D_80087E50[(u16)(x) >> 4]
-void func_80039808(Vtx* arg0, S1_unk_D_86002F34_00C_0CC* arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) ;
+void GeoOverlay_SetRotatedVertex(Vtx* arg0, S1_unk_D_86002F34_00C_0CC* arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7) ;
 
-Vtx *func_800398F8(S1_unk_D_86002F34_00C_0CC *arg0) ;
+Vtx *GeoOverlay_BuildRotatingQuad(S1_unk_D_86002F34_00C_0CC *arg0) ;
 
 void GeoOverlay_DrawRotatingQuad(S1_unk_D_86002F34_00C_0CC* arg0, UNUSED S1_unk_D_86002F34_00C_040* arg1) ;
 
@@ -1141,20 +1141,20 @@ extern s32 D_80124D60;
 
 void Geo_ProcessNodeChildren(void *root) ;
 
-extern void func_8003B690(s32);
+extern void Geo_PrepareTranslate(s32);
 extern void Geo_PrepareAnimatedPart(s32);
 void Geo_PrepareShadowChildren(s32 root) ;
 
 extern void Geo_ProcessNodeChildren(void *);
 void Geo_NodeReference(S1_unk_D_86002F34_alt2 *arg0) ;
 
-/* mkdraft:func_8003A4CC begin */
+/* mkdraft:Geo_NodeCamera begin */
 extern void Gfx_ApplyScissorRect(void **);
 extern void func_80077DC0(Mtx *, u16 *, f32, f32, f32, f32, f32);
 extern void func_8003A2C8(void *);
 
-void func_8003A4CC(S1_GraphNode *arg0) ;
-/* mkdraft:func_8003A4CC end */
+void Geo_NodeCamera(S1_GraphNode *arg0) ;
+/* mkdraft:Geo_NodeCamera end */
 
 void Geo_NodeType3Pass(s32 arg0) ;
 
@@ -1209,20 +1209,20 @@ void Geo_NodeCullDistance(S1_GraphNode *root) ;
 void Geo_NodeSwitchCase(S1_GraphNode *root) ;
 
 extern void GeoRender_PushMultipliedMatrix(MtxF *, Mtx *);
-void func_8003B5AC(S1_unk_D_86002F34_alt5 *arg0) ;
+void Geo_NodeTranslateRotate(S1_unk_D_86002F34_alt5 *arg0) ;
 
 extern s32 D_8009499C;
 extern Mtx *GeoRender_PushScaledMatrix(S1_Vec3f *, Mtx *);
-void func_8003B600(S1_unk_D_86002F34_alt22 *arg0) ;
+void Geo_NodeTranslate(S1_unk_D_86002F34_alt22 *arg0) ;
 
 extern void Geo_PrepareShadowChildren(s32);
 
-void func_8003B690(s32 arg0) ;
+void Geo_PrepareTranslate(s32 arg0) ;
 
 extern void func_8003E8C8(S1_Vec3f *, S1_Vec3s *, S1_Vec3f *, s32);
 extern void MtxF_SetRotationScaleTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
 extern void MtxF_SetRotationAndScaledTranslation(MtxF *, S1_Vec3f *, S1_Vec3s *, S1_Vec3f *);
-extern void func_800393F0(S1_Vec3f *);
+extern void GeoRender_PushScale(S1_Vec3f *);
 extern s32 D_80124D68[];
 
 void Geo_NodeAnimatedPart(s32 root) ;
@@ -1231,7 +1231,7 @@ void Geo_PrepareAnimatedPart(s32 root) ;
 
 extern void GeoRender_SubmitMaterial(s16, Mtx *);
 extern void func_8003DA20(s32, s32);
-void func_8003BC48(S1_unk_D_86002F34_alt7 *arg0) ;
+void Geo_NodeDisplayListPart(S1_unk_D_86002F34_alt7 *arg0) ;
 
 extern void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *, u16, s32);
 extern void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *, u16, s32);
@@ -1242,11 +1242,11 @@ extern void ModelRenderer_AdvanceFrame(void *);
 extern void func_80070860(s32);
 void Geo_NodeModelPart(void *root) ;
 
-void func_8003BEF0(S1_unk_D_86002F34_alt8 *arg0) ;
+void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) ;
 
 extern Mtx *GeoRender_SetMatrix(MtxF *, Mtx *);
 
-void func_8003BF9C(S1_unk_D_86002F34_alt9 *arg0) ;
+void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) ;
 
 void Geo_NodeDisplayList(S1_unk_func_80011B94 *arg0) ;
 
@@ -1254,9 +1254,9 @@ extern void func_8003EE20(s32 *, s32, s32);
 extern void GeoRender_SetMaterialTexture(s32, S1_Color_RGBA8_u32, void *, void *, s32);
 void Geo_NodeShadowTexture(void *root) ;
 
-void func_8003C2D8(s32 id) ;
+void GeoRender_RecordAnchorPosition(s32 id) ;
 
-extern void func_8003C2D8(s32);
+extern void GeoRender_RecordAnchorPosition(s32);
 void Geo_NodeAnchor(S1_unk_D_86002F34_alt23 *arg0) ;
 
 extern void Geo_ProcessNodeChildren(void *); void Geo_NodeGroup(void *arg0) ;

@@ -1150,7 +1150,7 @@ void ModelRenderer_UpdateModel(void) {
     state = (unk_func_8007074C_state *)func_8003F54C((void *)D_8009491C);
     if (state != NULL) {
         entry = state->unk_0C[state->unk_00];
-        MtxF_Copy(D_80129120[0], func_8003936C(0));
+        MtxF_Copy(D_80129120[0], GeoRender_GetRelativeMatrix(0));
         func_80070FDC(D_80129120);
         func_80071068(D_80129120);
         if ((entry->unk_02 == 0) || (state->unk_06 == 0)) {

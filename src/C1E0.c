@@ -1415,7 +1415,7 @@ void func_80033DC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800392F0.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_8003936C.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/GeoRender_GetRelativeMatrix.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80039600.s")
 

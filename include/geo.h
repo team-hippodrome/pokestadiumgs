@@ -327,7 +327,7 @@ struct S1_unk_D_86002F58_004_000 {
     /* 0x0A4 */ char unk0A4[2];
     /* 0x0A6 */ u8 poolIndex; // stable index into the shared displayObjectPool; GeoRender_RecordAnchorPosition/etc.
     /* 0x0A7 */ u8 anchorCount; // GeoRender_RecordAnchorPosition/FindAnchorPosition; caps at 0xC (12)
-    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[12]; // filled by func_8003C2D8, count in anchorCount
+    /* 0x0A8 */ S1_unk_D_86002F58_004_000_0A8 anchors[12]; // filled by GeoRender_RecordAnchorPosition, count in anchorCount
 };
 struct S1_unk_D_86002F58_004_000_054_004 {
     /* 0x00 */ s16 unk_00;
@@ -552,7 +552,7 @@ typedef struct {
     u8 overrideDirection;
 } SceneDirectionalLight;
 
-/* Node type 0x0E (func_800384C0, drawn by func_8003B350); D_80094920 while its children draw. */
+/* Node type 0x0E (func_800384C0, drawn by Geo_NodeShadowContext); D_80094920 while its children draw. */
 typedef struct unk_func_800384C0 {
     /* 0x00 */ S1_GraphNode unk_00;
     /* 0x18 */ s32 unk_18;
@@ -627,7 +627,7 @@ typedef struct {
     s32 top;
 } SceneTransformPool;
 
-/* Scale vectors accumulated by the graph walk (func_800393F0 pushes the product with the top). */
+/* Scale vectors accumulated by the graph walk (GeoRender_PushScale pushes the product with the top). */
 typedef struct {
     S1_Vec3f vectors[32];
     s32 top;
@@ -639,13 +639,13 @@ typedef struct {
  */
 extern s32 D_80094900;
 extern u16 D_80094904; // frame counter, advanced by GeoRender_AdvanceFrameCounter
-extern S1_unk_D_86002F34_00C *D_80094908; // camera node: func_8003A4CC
+extern S1_unk_D_86002F34_00C *D_80094908; // camera node: Geo_NodeCamera
 extern s32 D_8009490C; // Geo_NodeType3Pass
 extern S1_unk_D_86002F34_alt1 *D_80094910; // Geo_NodeModelRoot
 extern S1_GraphNode *D_80094914; // Geo_NodeModelPartRoot
 extern void *D_80094918;
 extern S1_unk_D_86002F58_004_000 *D_8009491C; // display object: Geo_NodeModelPart
-extern unk_func_800384C0 *D_80094920; // node of type 0x0E: func_8003B350
+extern unk_func_800384C0 *D_80094920; // node of type 0x0E: Geo_NodeShadowContext
 extern void *D_80094924[]; // handler per node type 0x00-0x1D
 extern SceneTransformPool D_80124F68; // its top is also labeled D_80126008
 extern SceneScaleStack D_80126010; // its top is also labeled D_80126190
