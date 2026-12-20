@@ -242,10 +242,10 @@ void func_8FC00B68(void) {
             i++;
         }
         if (code != 10) {
-            func_80049628(state->x + count * 18, state->y, code);
+            Font_DrawChar(state->x + count * 18, state->y, code);
         } else {
             func_8004972C(255, 128, 100, 255);
-            func_80049628(state->x + count * 20 - 5, state->y, -24105);
+            Font_DrawChar(state->x + count * 20 - 5, state->y, -24105);
             func_8004972C(255, 255, 255, 255);
         }
         count++;
@@ -253,7 +253,7 @@ void func_8FC00B68(void) {
     Font_SetActive(4, 0);
     for (table = D_8FC025C0[0], table_end = &D_8FC025C0[14][0], row = 0; table != table_end; table += 15, row++) {
         for (column = 0; column < 15; column++) {
-            func_80049628(state->x + column * 20 + (column / 5) * 5 - 15, state->y + row * 20 + 30, table[column]);
+            Font_DrawChar(state->x + column * 20 + (column / 5) * 5 - 15, state->y + row * 20 + 30, table[column]);
         }
     }
     Font_DrawQueuedItems();

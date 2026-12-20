@@ -187,7 +187,7 @@ void func_8AF0A900(s16 arg0) {
     byte_offset = arg0 * 2;
     entry = (u16 *)((u8 *)entry + byte_offset - 2);
     flags = *entry;
-    if (func_8003514C() != 0) {
+    if (Game_GetLanguageMode() != 0) {
         shifted_flags = (flags & 0x4000) >> 1;
         flags &= 0xDFFF;
         flags |= shifted_flags;
@@ -200,7 +200,7 @@ void func_8AF0A900(s16 arg0) {
             D_8AF2D390[i][1] |= 2;
         }
     }
-    if (func_8003514C() != 0) {
+    if (Game_GetLanguageMode() != 0) {
         D_8AF2D394[1] &= ~2;
     }
     if (byte_offset == 502 && (Save_GetOptionsField01() & 0x10)) {
@@ -427,7 +427,7 @@ void func_8AF0ACDC(void) {
     D_8AF2BA88 = func_80041C98(1);
     D_8AF2BA84 = ModelPreview_Create(D_8AF2BA88, 0x60, 0x70);
     UiNode_SetCallback((s32)D_8AF2D3CC, func_8AF0A850, 0);
-    func_80042D74(D_8AF2BA84, func_8AF0A800);
+    ModelPreview_SetBackgroundCallback(D_8AF2BA84, func_8AF0A800);
     ModelPreview_SetSpecies(D_8AF2BA84, id);
     *D_8AF2BA84 |= 0x100;
     *D_8AF2BA84 &= ~2;
@@ -617,10 +617,10 @@ void func_8AF0B850(void) {
     }
 }
 
-extern void func_80043E70(s32, s32);
+extern void PokeIcon_UpdateListLoads(s32, s32);
 
 void func_8AF0BB04(void) {
     if (D_8AF2694C != 0) {
-        func_80043E70(D_8AF2694C, 0);
+        PokeIcon_UpdateListLoads(D_8AF2694C, 0);
     }
 }

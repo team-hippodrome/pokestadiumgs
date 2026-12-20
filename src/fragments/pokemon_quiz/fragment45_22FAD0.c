@@ -380,7 +380,7 @@ s32 func_8AB0B74C(s32 arg0) {
     switch (arg0) {                                 /* irregular */
     case 0:
         StageFade_StartFromTransparent(5);
-        if (func_8002806C() != 0x48) {
+        if (Audio_GetCurrentBgmId() != 0x48) {
             Audio_FadeOutMusic(5);
         }
         break;

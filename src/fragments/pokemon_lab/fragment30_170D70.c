@@ -88,7 +88,7 @@ void func_881038A0(void) {
     mon[0x22] = 0x7F;
     HAL_Strcpy((s8 *)(mon + 0x34), SpeciesModel_GetName(mon[0]));
     HAL_Strcpy((s8 *)(mon + 0x40), Text_GetString(0x1E, 0x1A));
-    func_80060D70(mon + 0x4C, mon + 0x40);
+    GbText_EncodeString(mon + 0x4C, mon + 0x40);
     Pokemon_RecalcStats(mon);
     Pokemon_HealFully(mon);
 }

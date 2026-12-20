@@ -15,7 +15,7 @@ typedef struct unk_func_80035424 {
 
 
 s32 func_80035160(s32 index);
-void func_8003539C(void);
+void Audio_UpdateFrame(void);
 s32 Audio_StopProcessing(void);
 s32 Audio_WaitForPendingTasks(void);
 void Audio_FadeOutAllForStage(s32 arg0);

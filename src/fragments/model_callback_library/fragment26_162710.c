@@ -20,7 +20,7 @@ void func_81003E60(Func81003E60State *arg0) {
 
 void func_81003ECC(void *context) {
     s32 i;
-    D_8100678C = func_8003F54C(context);
+    D_8100678C = ModelAnim_GetAnimatedModelState(context);
     if (D_8100678C != NULL) {
         D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
         if (D_81006780 != NULL) {
@@ -451,7 +451,7 @@ void Particle31_DisplayListCallback(s32 phase, ParticleDisplayListState26 *state
     addresses = state->addresses;
     if (phase == 2) {
         context = D_8009491C;
-        D_8100678C = func_8003F54C(context);
+        D_8100678C = ModelAnim_GetAnimatedModelState(context);
         if (D_8100678C != NULL) {
             D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
             if (D_81006780 != NULL) {
@@ -491,7 +491,7 @@ void func_81005628(u8 *arg0) {
     u8 flags;
     u8 type;
 
-    D_8100678C = func_8003F54C(D_8009491C);
+    D_8100678C = ModelAnim_GetAnimatedModelState(D_8009491C);
     if (D_8100678C != NULL) {
         D_81006780 = (Func81003E60StateRetry *)D_8100678C->pool;
         if (D_81006780 != NULL) {
@@ -558,7 +558,7 @@ void func_81005758(S1_unk_D_86002F58_004_000 *model, u8 *data) {
     u8 flag;
     s32 i;
 
-    D_8100678C = func_8003F54C(D_8009491C);
+    D_8100678C = ModelAnim_GetAnimatedModelState(D_8009491C);
     if (D_8100678C != NULL) {
         D_81006780 = (Func81003E60StateRetry *) D_8100678C->pool;
         if (D_81006780 != NULL) {

@@ -106,7 +106,7 @@ s32 func_8FB00170(void* arg0, void* arg1) {
     return func_8FB000D0(arg0, arg1);
 }
 
-extern s32 func_800647C8(u8);
+extern s32 Pokemon_GetSpeciesName(u8);
 s32 func_8FB001C0(u8 *arg0, u8 *arg1) {
     switch (*(u16 *)*(void **)(arg1 + 68)) {
         case 34:
@@ -114,7 +114,7 @@ s32 func_8FB001C0(u8 *arg0, u8 *arg1) {
                 _bcopy(arg0 + 14, *(u8 **)(arg1 + 72) + 52, 12);
             } else {
                 HAL_Strcpy((s8 *)*(u8 **)(arg1 + 72) + 52,
-                           (s8 *)func_800647C8(**(u8 **)(arg1 + 72)));
+                           (s8 *)Pokemon_GetSpeciesName(**(u8 **)(arg1 + 72)));
             }
             return 1;
         case 6:
@@ -352,7 +352,7 @@ void func_8FB009C0(void *arg0) {
         y = 0;
         do {
             for (i = 0; i != 15; i++) {
-                func_80049628(state->x + i * 20 + i / 5 * 5 - 60,
+                Font_DrawChar(state->x + i * 20 + i / 5 * 5 - 60,
                               state->y + y * 20 + 30, row[i]);
             }
             row += 15;
@@ -449,7 +449,7 @@ s32 func_8FB00E40(u8* arg0, u8* arg1) {
         *(s32*)(*(u8**)(arg1 + 72) + 8) = Pokemon_ExpForLevel(**(u8**)(arg1 + 72), (*(u8**)(arg1 + 72))[29]);
         Pokemon_RecalcStats(*(u8**)(arg1 + 72));
         *(u16*)(*(u8**)(arg1 + 72) + 38) = *(u16*)(*(u8**)(arg1 + 72) + 40);
-        HAL_Strcpy((s8*)*(u8**)(arg1 + 72) + 52, (s8*)func_800647C8(**(u8**)(arg1 + 72)));
+        HAL_Strcpy((s8*)*(u8**)(arg1 + 72) + 52, (s8*)Pokemon_GetSpeciesName(**(u8**)(arg1 + 72)));
         break;
     case 8:
         (*(u8**)(arg1 + 72))[1] = func_80073570(arg0[9]);
@@ -564,7 +564,7 @@ s32 func_8FB00FE8(void *arg0)
 
 extern u8 *Item_GetName(u8);
 
-extern s32 func_800643CC(s32,u8,s32);
+extern s32 Pokemon_IsMoveLegal(s32,u8,s32);
 
 
 
@@ -602,12 +602,12 @@ void func_8FB011DC(void *arg0, void *arg1) {
             case 11:
             case 12:
                 pick = func_80073510(*(s16 *)((u8 *)arg0 + 10) + i);
-                if (func_800643CC(mon[0],pick,mon[29])) {
+                if (Pokemon_IsMoveLegal(mon[0],pick,mon[29])) {
                     func_8004972C(255,255,255,255);
                     key = pick;
                 } else {
                     key = pick;
-                    if (func_800643CC(mon[0],key,100)) func_8004972C(255,255,100,255);
+                    if (Pokemon_IsMoveLegal(mon[0],key,100)) func_8004972C(255,255,100,255);
                     else func_8004972C(255,100,100,255);
                 }
                 y = i * 20;
@@ -883,7 +883,7 @@ void func_8FB01EC4(void *arg0) {
     var_s1 = (u8 *)arg0 + var_s0;
     if (var_s0 >= 0) {
         do {
-            func_80049628(state->x + ((state->count - var_s0) * 0x14), state->y, *(s8 *)(var_s1 + 0xC) + 0x30);
+            Font_DrawChar(state->x + ((state->count - var_s0) * 0x14), state->y, *(s8 *)(var_s1 + 0xC) + 0x30);
             var_s0 -= 1;
             var_s1 -= 1;
         } while (var_s0 >= 0);
@@ -908,9 +908,9 @@ void func_8FB01FCC(void *arg0) {
             temp_v0 = *(s8 *)(var_s2 + 0xC);
             temp_v1 = state->count;
             if (temp_v0 < 0xA) {
-                func_80049628(state->x + ((temp_v1 - var_s0) * 0x14), state->y, temp_v0 + 0x30);
+                Font_DrawChar(state->x + ((temp_v1 - var_s0) * 0x14), state->y, temp_v0 + 0x30);
             } else {
-                func_80049628(state->x + ((temp_v1 - var_s0) * 0x14), state->y, temp_v0 + 0x37);
+                Font_DrawChar(state->x + ((temp_v1 - var_s0) * 0x14), state->y, temp_v0 + 0x37);
             }
             var_s0 -= 1;
             var_s2 -= 1;
@@ -1260,7 +1260,7 @@ void func_8FB029B4(void *arg0) {
     Fragment9_UpdateSelectionPointers(arg0);
 }
 
-extern s32 func_8006461C(u8);
+extern s32 Pokemon_GetPokerusState(u8);
 void func_8FB02A10(void *arg0, s32 arg1) {
     s32 pad[3]; // FAKE
     u8 *team;
@@ -1294,8 +1294,8 @@ void func_8FB02A10(void *arg0, s32 arg1) {
                 v = mon[0];
                 name = SpeciesModel_GetName(v);
                 Font_Printf(*(u16 *)(ent + 4), *(u16 *)(ent + 6), D_8FB03A74, name,
-                              (func_8006461C(mon[0x20]) == 1) ? D_8FB03A7C
-                              : (func_8006461C(mon[0x20]) == 2) ? D_8FB03A80 : (const char *)D_8FB03A84);
+                              (Pokemon_GetPokerusState(mon[0x20]) == 1) ? D_8FB03A7C
+                              : (Pokemon_GetPokerusState(mon[0x20]) == 2) ? D_8FB03A80 : (const char *)D_8FB03A84);
             }
             break;
         case 8:
@@ -1311,9 +1311,9 @@ void func_8FB02A10(void *arg0, s32 arg1) {
             Font_PrintfAligned(*(u16 *)(ent + 4), *(u16 *)(ent + 6), 2, D_8FB03A8C, ent + 0x12);
             if (((Mon8FB *)mon)->moves[*(u16 *)ent - 9] != 0) {
                 key = ((Mon8FB *)mon)->moves[*(u16 *)ent - 9];
-                if (func_800643CC(mon[0], key, mon[0x1D])) {
+                if (Pokemon_IsMoveLegal(mon[0], key, mon[0x1D])) {
                     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-                } else if (func_800643CC(mon[0], key, 100)) {
+                } else if (Pokemon_IsMoveLegal(mon[0], key, 100)) {
                     func_8004972C(0xFF, 0xFF, 100, 0xFF);
                 } else {
                     func_8004972C(0xFF, 100, 100, 0xFF);
@@ -1459,7 +1459,7 @@ void func_8FB032C4(s32 arg0, s32 arg1) {
 extern void func_8004C4B0(s32);
 void func_8FB03328(s32 arg0, s32 arg1) {
     s32 sp24;
-    func_800060F4(0xF, 2);
+    Cont_SetRepeatDelays(0xF, 2);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     ResourceManager_Init(0x107);

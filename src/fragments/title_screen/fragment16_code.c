@@ -191,7 +191,7 @@ s32 func_8200070C(void) {
     fade->counter = 0;
     fade->alpha = 0;
     D_82001EA8 = 0x140;
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         D_82001EAA = 0x178;
     } else {
         D_82001EAA = 0x141;

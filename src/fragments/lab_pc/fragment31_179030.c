@@ -197,14 +197,14 @@ void func_8820659C(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     Texture_DrawFlipped(arg0, arg1, arg2, 0, flag, 0);
 }
 
-extern s32 func_8004D27C(u8 *, s32, s32);
+extern s32 Texture_LoadMultiBlock(u8 *, s32, s32);
 extern void func_88002BA0(u8, u8, u8);
 
 void func_88206668(void) {
     func_882001E8();
     func_882052F8();
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D27C(D_8800ECC0, 128, 1);
+    Texture_LoadMultiBlock(D_8800ECC0, 128, 1);
     func_88002BA0(220, 220, 180);
     func_88200180(0);
     func_88200180(1);
@@ -234,7 +234,7 @@ void func_88206714(s32 **arg0, u8 arg1) {
     func_882001E8();
     gSPDisplayList(D_800D0510++, D_80094E38);
     Texture_LoadBlock(D_8800ECC4);
-    func_8004D27C(D_8800ECC0, 0x80, 1);
+    Texture_LoadMultiBlock(D_8800ECC0, 0x80, 1);
     func_88002C2C(220, 220, 180);
     // 16-bit field at D_8800ECC4 + 0, scaled by 1024 / width into a texture offset.
     offset = Texture_GetWidth((u16 *)D_8800ECC4);
@@ -330,8 +330,8 @@ void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *ar
     f32 scale;
     gSPDisplayList(D_800D0510++, D_80094E38);
     Texture_LoadBlock(D_8800ECC4);
-    func_8004D27C(D_8800ECC0, 128, 1);
-    func_8004D27C(D_8800ECC8, 256, 2);
+    Texture_LoadMultiBlock(D_8800ECC0, 128, 1);
+    Texture_LoadMultiBlock(D_8800ECC8, 256, 2);
     gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
     func_88206C2C(arg1 == 0);
     GfxRect_DrawTextured((s16)(*(s16 *)((u8 *)D_882346F8 + 0xa) + 5), (s16)(*(s16 *)((u8 *)D_882346F8 + 0xc) + 5), (s16)(*(s16 *)((u8 *)D_882346F8 + 0xe) - 13), (s16)(*(s16 *)((u8 *)D_882346F8 + 0x14) - *(s16 *)((u8 *)D_882346F8 + 0xc) - 5), 0, 0,
@@ -410,8 +410,8 @@ void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *ar
     Texture_Draw(*(s16 *)((u8 *)D_882346F8 + 0x62), *(s16 *)((u8 *)D_882346F8 + 0x64), D_8800ECCC, 0, 0);
     Texture_Draw(*(s16 *)((u8 *)D_882346F8 + 0x66), *(s16 *)((u8 *)D_882346F8 + 0x68), D_8800ECD0, 0, 0);
     Texture_LoadBlock(D_8800ECFC);
-    func_8004D27C(D_8800ED04, 32, 1);
-    func_8004D27C(D_8800ED00, 64, 2);
+    Texture_LoadMultiBlock(D_8800ED04, 32, 1);
+    Texture_LoadMultiBlock(D_8800ED00, 64, 2);
     {
     Gfx *cmd;
     if (*(s16 *)((u8 *)D_882346F8 + 0x6a) != -1) {
@@ -434,7 +434,7 @@ void func_88206CC0(s32 **arg0, u8 arg1, s32 arg2, s16 arg3, void *arg4, void *ar
         func_88000A5C(*(s16 *)((u8 *)D_882346F8 + 0x72), *(s16 *)((u8 *)D_882346F8 + 0x74), 4);
         func_88000A5C(*(s16 *)((u8 *)D_882346F8 + 0x76), *(s16 *)((u8 *)D_882346F8 + 0x78), 5);
     }
-    if (D_88234560 != 2 || func_8003514C() != 0) {
+    if (D_88234560 != 2 || Game_GetLanguageMode() != 0) {
         func_88000C2C(arg1 == 0 && ((*(s16 *)((u8 *)arg4 + 0xA) == 0 && *(s16 *)((u8 *)arg4 + 0x22) == 0) ? 0 : 1),
             *(s16 *)((u8 *)D_882346F8 + 0x7a), *(s16 *)((u8 *)D_882346F8 + 0x7c), *(s16 *)((u8 *)D_882346F8 + 0x7e), *(s16 *)((u8 *)D_882346F8 + 0x80),
             arg1 == 0 && ((*(u16 *)((u8 *)arg4 + 0xC) - *(u8 *)((u8 *)arg4 + 0xE) == *(s16 *)((u8 *)arg4 + 0xA)) ? 0 : 1),

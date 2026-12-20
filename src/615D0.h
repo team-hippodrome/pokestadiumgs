@@ -71,26 +71,26 @@ typedef struct unk_func_8006276C_arg1 {
 
 
 /* Function prototypes */
-void func_800609D0(void);
+void GbText_SelectDefaultCharTable(void);
 u16 GbData_ReadU16BE(const u8* arg0);
 u32 GbData_ReadU24BE(const u8 *arg0);
-void func_80060A84(u8* arg0, s32 arg1);
+void GbData_WriteU16BE(u8* arg0, s32 arg1);
 void GbData_WriteU24BE(u8 *arg0, s32 arg1);
 u8 func_80060AAC(u8 arg0);
 u8 GbText_DecodeCharForMode(u8 value, s32 mode);
-s32 func_80060B28(u8 arg0);
+s32 GbText_EncodeChar(u8 arg0);
 s32 GbText_EncodeCharForMode(u8 value, s32 mode);
 s8 * func_80060C08(s8 *arg0, u8 *arg1);
 s8 * func_80060C50(s8 *arg0, u8 *arg1);
 s8 * GbText_Decode(s8 *arg0, u8 *arg1, s32 arg2);
-s8 * func_80060D1C(s8 *arg0, u8 *arg1);
-u8 * func_80060D70(u8 *arg0, s8 *arg1);
+s8 * GbText_DecodeTrainerName(s8 *arg0, u8 *arg1);
+u8 * GbText_EncodeString(u8 *arg0, s8 *arg1);
 u8 * GbText_EncodeTrainerName(u8 *arg0, s8 *arg1);
 void GbText_DecodeName(void *arg0, void *arg1);
 void func_80060E88(void *arg0, void *arg1);
 u8 * GbText_EncodeName(void *arg0, void *arg1);
 void func_80060EF8(void *arg0, void *arg1);
-void func_80060F38(void *arg0, void *arg1);
+void GbText_EncodeBoxName(void *arg0, void *arg1);
 s32 func_80060F88(void);
 s32 func_80060F90(void);
 u8 func_80060F98(u8 arg0);
@@ -116,12 +116,12 @@ void Deck_InitializeSaveBackend(S1_DeckHandle *arg0);
 void Deck_InitializeBoxBackend(S1_DeckHandle *arg0);
 u8 * Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char* arg4, u16 arg5);
-s32 func_8006229C(u8 *arg0);
+s32 Deck_CloseAndDiscard(u8 *arg0);
 s32 Deck_Close(u8 *arg0);
 s32 func_8006236C(S1_DeckHandle *arg0, s32 arg1);
 s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle);
-s32 func_800625E0(s32 arg0, s32 arg1);
+s32 Text_CopySpeciesName(s32 arg0, s32 arg1);
 void GbMail_ImportRecord(u8 *dest, u8 *src);
 void func_8006276C(s32 arg0, s32 arg1);
 void func_800627F0(s32 arg0, s32 arg1);
@@ -139,6 +139,6 @@ s32 func_80062030(s32 value);
 void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port);
 void Pokemon_ValidateMovesForGbPort(void *record, u8 port);
 void Pokemon_FixLevelAndStats(void *record, s32 mode);
-s32 func_80062C24(s32 arg0);
+s32 GbMail_IsMessageValid(s32 arg0);
 
 #endif // _615D0_H_

@@ -334,7 +334,7 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
     Icon_LoadForPokemon((u8 *)arg0 + 0x98, 0x84, NULL);
     ((State *)arg0)->data = (u8 *)arg2;
     *(u8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x955) = 0;
-    func_800060F4(8, 2);
+    Cont_SetRepeatDelays(8, 2);
     if (*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944) >= 0) {
         Save_EnsureBankLoaded(0);
         Save_EnsureBankLoaded(1);

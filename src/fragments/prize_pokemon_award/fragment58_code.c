@@ -310,7 +310,7 @@ void func_83400B98(void) {
         _bzero(D_83404168, 0x7F8);
         D_83404164 = D_83404168;
         *(s16 *)(P164 + 0x658) = D_834047F0;
-        *(s32 *)(P164 + 0x2D0) = BinArchive_Open(func_800356CC(0), 0, 1, 1);
+        *(s32 *)(P164 + 0x2D0) = BinArchive_Open(RomTable_GetArchiveAddress(0), 0, 1, 1);
         *(void **)(P164 + 0x2D4) = BinArchive_GetFile(*(s32 *)(P164 + 0x2D0), *(s16 *)(P164 + 0x658) - 1);
     }
     ModelRenderer_AttachDisplayObjectTo(B688, (s32)new_var);
@@ -1068,7 +1068,7 @@ void func_83402B10(void) {
                   **(s32 **)((u8 *)*(void **)((u8 *)D_8340424C + 0x38) + 8));
     Model_InitDisplayObject(&D_83404688, 0, -1, (void *)D_83404800);
     *(u8 *)(&D_83404688 + 0x1D) = 0xFF;
-    model_scale = func_8004B888(D_83404164->unk_658);
+    model_scale = SpeciesModel_GetScale(D_83404164->unk_658);
     *(f32 *)(&D_83404688 + 0x2C) = 0.0f;
     *(f32 *)(&D_83404688 + 0x24) = *(f32 *)(&D_83404688 + 0x2C);
     *(f32 *)(&D_83404250 + 0x24) = *(f32 *)(&D_83404688 + 0x24);

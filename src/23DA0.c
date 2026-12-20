@@ -84,7 +84,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
     switch (arg2) {
         case 0:
             if (Audio_GetSpeciesMaskBit(arg0) == 0) {
-                func_80024D10(0x14);
+                Audio_FadeOutAnimationCry(0x14);
             }
             switch (arg0) {
                 case 0x2D:
@@ -135,22 +135,22 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
                 case 0xB5:
                 case 0xC4:
                 case 0xF3:
-                    func_800239B4(0x28, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x28, 0xB4);
                     goto common;
                 case 0xAD:
                 case 0xE5:
-                    func_800239B4(0x14, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x14, 0xB4);
                     goto common;
                 case 0xB4:
-                    func_800239B4(0x5A, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x5A, 0xB4);
                     goto common;
                 case 0xEF:
                 case 0xFA:
-                    func_800239B4(0x37, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x37, 0xB4);
                     goto common;
                 case 0x12:
                 case 0xC1:
-                    func_800239B4(0x3C, 0xB4);
+                    Audio_ScheduleMoveSfxFadeOut(0x3C, 0xB4);
                     goto common;
                 case 0x2B:
                 case 0x86:
@@ -163,7 +163,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
                     Audio_FadeOutPlayer1(0xB4);
                     return;
                 default:
-                    func_80023954();
+                    Audio_SetMoveSfxChannel0Port5();
                 case 0xB:
                 case 0xC:
                 case 0x2E:
@@ -195,7 +195,7 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
             break;
         case 2:
             if (Audio_GetSpeciesMaskBit(arg0) == 0) {
-                func_80024D10(0x14);
+                Audio_FadeOutAnimationCry(0x14);
             }
             switch (arg0) {
                 case 0x2D:
@@ -228,22 +228,22 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2) {
             }
             break;
         case 15:
-            func_80024D10(0x14);
+            Audio_FadeOutAnimationCry(0x14);
             v = vol + 6;
             sel = 0;
             break;
         case 16:
-            func_80024D10(0x14);
+            Audio_FadeOutAnimationCry(0x14);
             v = vol + 7;
             sel = 0;
             break;
         case 3:
-            func_80024D10(0x14);
+            Audio_FadeOutAnimationCry(0x14);
             v = vol + 2;
             sel = 0;
             break;
         case 4:
-            func_80024D10(0x14);
+            Audio_FadeOutAnimationCry(0x14);
             v = vol + 3;
             sel = 0;
             break;
@@ -291,7 +291,9 @@ void Audio_FadeOutPlayer1(s32 arg0) {
     }
 }
 
-void func_80023954(void) {
+/* Writes 1 to IO port 5 of channel 0 on sequence player 1 (command 0x06010005). func_800231A0 sends it
+ * for the user-side move sounds (arg2 1) of moves without their own case before starting the sound. */
+void Audio_SetMoveSfxChannel0Port5(void) {
     AudioThread_QueueCmdS8(0x06010005, 1);
 }
 
@@ -306,12 +308,16 @@ u8 Audio_GetSpeciesMaskBit(u32 species) {
     return value;
 }
 
-void func_800239B4(s32 arg0, s32 arg1) {
+/* Arms the move-sound fade timer: after arg0 audio updates Audio_UpdateMoveSfxFadeOutTimer fades sequence player 1 out over
+ * arg1 frames (D_80090224 = delay, D_80090228 = fade). func_800231A0 uses delays 0x14-0x5A with fade 0xB4. */
+void Audio_ScheduleMoveSfxFadeOut(s32 arg0, s32 arg1) {
     D_80090224 = arg0;
     D_80090228 = arg1;
 }
 
-void func_800239C8(void) {
+/* Per-update countdown of the timer set by Audio_ScheduleMoveSfxFadeOut: when D_80090224 drops below 0,
+ * fades sequence player 1 out over D_80090228 frames (func_8002390C) and clears D_80090228. Called from Audio_UpdateMusic. */
+void Audio_UpdateMoveSfxFadeOutTimer(void) {
     if (D_80090224 >= 0) {
         D_80090224--;
         if (D_80090224 < 0) {

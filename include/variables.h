@@ -1565,7 +1565,7 @@ extern f32 D_82919CE4;
 extern f32 D_82919CE8;
 extern f32 D_82919CF0[];
 extern u8 D_82919D10;
-// Archive opened by BinArchive_Open(func_800356CC(0x10), 0, 1, 1); read through BinArchive_GetFile.
+// Archive opened by BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1); read through BinArchive_GetFile.
 extern s32 sBinArchive;
 extern void* D_82919D18;
 extern s32 D_82919D1C;

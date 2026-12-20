@@ -874,7 +874,7 @@ extern void func_82614BD0(void);
 extern void BgStage_AdvanceFrame(void);
 
 void func_82602888(void) {
-    func_80043E70(D_82615340->unk_04, 0);
+    PokeIcon_UpdateListLoads(D_82615340->unk_04, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615340);
     func_826042A0();
@@ -900,7 +900,7 @@ void func_826028E0(Func826028E0StateX *arg0) {
 
 extern u8 StageContext_GetFadeMode(void);
 extern s32 func_800355E4(s32);
-extern s32 func_80044144(void *);
+extern s32 PokeIcon_IsListIdle(void *);
 extern s32 func_82614F0C(void);
 
 s32 func_82602930(s32 arg0) {
@@ -910,7 +910,7 @@ s32 func_82602930(s32 arg0) {
         if (StageContext_GetFadeMode() == 0) result = 1;
         break;
     case 1:
-        if (func_80044144(D_82615340->unk_04) != 0) {
+        if (PokeIcon_IsListIdle(D_82615340->unk_04) != 0) {
             result = 2;
             func_82614CE0();
             func_800355E4(0x28);
@@ -1290,7 +1290,7 @@ void RecordSelection_InitializeDisplayContext(u8 *context) {
 }
 
 void func_82603684(void) {
-    func_80043E70(D_82615370->unk_04, 0);
+    PokeIcon_UpdateListLoads(D_82615370->unk_04, 0);
     BgStage_DrawFrame();
     func_82602710(D_82615370);
     func_826042A0();
@@ -1371,7 +1371,7 @@ s32 func_82603870(s32 arg0) {
         if (StageContext_GetFadeMode() == 0) result = 1;
         break;
     case 1:
-        if (func_80044144(D_82615370->unk_04) != 0) {
+        if (PokeIcon_IsListIdle(D_82615370->unk_04) != 0) {
             result = 2;
             func_82614CE0();
             if (RecordOwners_AnyUnassigned() != 0 && func_826058CC(state[7]) != 0) {

@@ -217,7 +217,7 @@ void func_86004FDC(void *state, void *resource) {
     *(s32 *)((u8 *)state + 0x75BC) = 0;
     ResourceManager_LoadTextureFile(0xDF);
     ptr = (u8 *)state + 0x68A0;
-    func_80071940(0, (s32)ptr);
+    ModelLibrary_InitLoadTable(0, (s32)ptr);
     func_80071A40((s32)ptr, (s16 *)D_8600D760);
     {
         void *allocation;
@@ -959,7 +959,7 @@ void func_8600666C(s32 state) {
 
 extern void func_860076EC(s32);
 extern s32 func_860065E8(s32);
-extern void func_80028118(s32);
+extern void Audio_RequestTempoRamp(s32);
 void func_86006774(s32 arg0) {
     s32 count;
     s32 i;
@@ -972,7 +972,7 @@ void func_86006774(s32 arg0) {
         }
         func_86005434(arg0);
         if ((f64)*(s32 *)(D_8600DE30 + 0x20C) - *(f64 *)(arg0 + 0x6888) < 30.0) {
-            func_80028118(4);
+            Audio_RequestTempoRamp(4);
             *(u8 *)(arg0 + 0x75C0) = (*(u8 *)(arg0 + 0x75C0) & 0xFF) | 4;
         }
     }

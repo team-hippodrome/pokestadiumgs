@@ -415,7 +415,7 @@ extern s32 func_80006F70(Gfx **, s16, s16, s16, s16);
 extern void func_88001144(s16, s16, s16, s16, s32);
 extern s32 func_880007B0(u8 *);
 extern void func_88002BA0(u8, u8, u8);
-extern s32 func_8004D27C(s32, s32, s32);
+extern s32 Texture_LoadMultiBlock(s32, s32, s32);
 extern void func_88002EC0(s16, s16, u16, u16, u8);
 extern s32 Texture_Draw(s16, s32, s32, s32, s32);
 extern s32 TextureFont_Begin(s32, s32);
@@ -590,7 +590,7 @@ void func_88501AE8(void) {
     Texture_LoadBlock((s32)STP(0x28));
     GfxRect_DrawTextured(STH(0xA0), 87, STP(0x28)[0], STP(0x28)[1], -16, -16, 1024, 1024, 0);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D27C(D_8800ECC8, 0x180, 2);
+    Texture_LoadMultiBlock(D_8800ECC8, 0x180, 2);
     if (STB(8) != 0) {
         func_88002EC0(STH(0x8E), 82, STHU(0x90), 26, 3);
         func_88002EC0(92, 82, STHU(0x8C), 26, 3);
@@ -599,7 +599,7 @@ void func_88501AE8(void) {
     }
     TextureFont_Begin(239, 0);
     TextureFont_SetSpacing(1);
-    func_8004D27C(STW(0x20), 0x100, 1);
+    Texture_LoadMultiBlock(STW(0x20), 0x100, 1);
 
     x = STH(0x9E) + 4;
     for (i = 0; i < STB(0x2E); i++, x += 24) {
@@ -619,7 +619,7 @@ void func_88501AE8(void) {
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, 0xFF);
-    func_8004D27C((s32)STP(0x24), 0x180, 2);
+    Texture_LoadMultiBlock((s32)STP(0x24), 0x180, 2);
 
     for (col = 0, xoff = 0; col != nrows; col++, xoff += 527) {
         k = 0;
@@ -855,7 +855,7 @@ void func_88503830(u8 arg0, s8 arg1) {
     *(void **)(D_8850D6D0 + 0x24) = (void *)ResourceManager_GetTexture(243, 0);
     ResourceManager_LoadTextureFile(252);
     *(void **)(D_8850D6D0 + 0x28) = (void *)ResourceManager_GetTexture(252, 0);
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         D_8850D6D0[0x2D] = 9;
         STATE_S16(0x8C) = 269;
         STATE_S16(0x8E) = 442;

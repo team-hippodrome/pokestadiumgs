@@ -270,7 +270,7 @@ s32 GbPak_InitializePorts(void) {
     osPfsIsPlug(&D_800CE100, &D_80128556);
     for (port = 0; port != 4; port++) {
         if ((D_80128556 & (1 << port)) == 0 ||
-            (port == 3 && func_8000B690() != 0)) {
+            (port == 3 && Cont_CheckAccessoryEeprom() != 0)) {
             continue;
         }
         if (osGbpakInit(&D_800CE100, (OSPfs *)&D_801283B0 + port, port) != 0) {
@@ -377,7 +377,9 @@ s32 GbPak_WriteCommand(s32 arg0, u8 *arg1, s32 arg2, s32 arg3) {
     return result;
 }
 
-s32 func_8005718C(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
+/* Reads arg3 bytes at Transfer Pak address arg2 of port arg0 into arg1 through osGbpakReadWrite when the port's
+ * usable bit in D_80128555 is set; returns 1 otherwise. Same as Stadium 1's GbPak_RawRead. */
+s32 GbPak_RawRead(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
     if (D_80128555 & (1 << arg0)) {
@@ -386,7 +388,9 @@ s32 func_8005718C(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-s32 func_80057210(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
+/* Writes arg3 bytes from arg1 to Transfer Pak address arg2 of port arg0 through osGbpakReadWrite when the port's
+ * usable bit in D_80128555 is set; returns 1 otherwise. Same as Stadium 1's GbPak_RawWrite. */
+s32 GbPak_RawWrite(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     s32 result;
     result = 1;
     if (D_80128555 & (1 << arg0)) {
@@ -395,7 +399,9 @@ s32 func_80057210(s32 arg0, u8 *arg1, u16 arg2, u16 arg3) {
     return result;
 }
 
-void func_80057294(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
+/* Reads the cartridge header of the Game Boy cartridge in port arg0 into arg1 (osGbpakReadId), with the status
+ * byte in arg2. GbSave_IdentifyFormat uses it. */
+void GbPak_ReadId(u8 arg0, OSGbpakId *arg1, u8 *arg2) {
     osGbpakReadId((arg0 * 0x68) + &D_801283B0, arg1, arg2);
 }
 
@@ -406,7 +412,7 @@ s32 GbPak_EnableCartRam(u8 arg0) {
     s32 result;
 
     HAL_Memset((char *)data, 10, 32);
-    result = func_80057210(arg0, data, 0, 32);
+    result = GbPak_RawWrite(arg0, data, 0, 32);
     return result;
 }
 
@@ -415,19 +421,19 @@ s32 GbPak_EnableCartRam(u8 arg0) {
 s32 GbPak_LatchClock(u8 arg0) {
     u8 data[0x20];
     s32 result;
-    result = func_8005718C(arg0, data, 0x2000, 0x20);
+    result = GbPak_RawRead(arg0, data, 0x2000, 0x20);
     if (result != 0) {
         return result;
     }
     if (data[0] == 1) {
         _bzero(data, 0x20);
-        result = func_80057210(arg0, data, 0x2000, 0x20);
+        result = GbPak_RawWrite(arg0, data, 0x2000, 0x20);
         if (result != 0) {
             return result;
         }
     }
     HAL_Memset((char *)data, 1, 0x20);
-    result = func_80057210(arg0, data, 0x2000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0x2000, 0x20);
     if (result != 0) {
         return result;
     }
@@ -440,11 +446,11 @@ s32 GbPak_ReadClockRegister(u8 arg0, u8 *arg1, u8 arg2) {
     u8 data[0x20];
     s32 result;
     HAL_Memset((char *)data, arg2, 0x20);
-    result = func_80057210(arg0, data, 0x4000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0x4000, 0x20);
     if (result != 0) {
         return result;
     }
-    result = func_8005718C(arg0, data, 0xA000, 0x20);
+    result = GbPak_RawRead(arg0, data, 0xA000, 0x20);
     if (result != 0) {
         return result;
     }
@@ -458,12 +464,12 @@ s32 GbPak_WriteClockRegister(u8 arg0, u8 arg1, u8 arg2) {
     u8 data[0x20];
     s32 result;
     HAL_Memset((char *)data, arg2, 0x20);
-    result = func_80057210(arg0, data, 0x4000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0x4000, 0x20);
     if (result != 0) {
         return result;
     }
     HAL_Memset((char *)data, arg1, 0x20);
-    result = func_80057210(arg0, data, 0xA000, 0x20);
+    result = GbPak_RawWrite(arg0, data, 0xA000, 0x20);
     if (result != 0) {
         return result;
     }

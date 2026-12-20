@@ -100,7 +100,7 @@ typedef struct unk_D_8291A7C0_000_004 {
     /* 0x01C */ u8 unk_01C;
     /* 0x01D */ u8 alpha; // func_8003F4DC stores it; Model_InitDisplayObject resets it to 0xFF
     /* 0x01E */ char unk_01E[0x12];
-    /* 0x030 */ f32 scale[3]; // func_8290A6F4 sets all three to the func_8004B888 factor for the model
+    /* 0x030 */ f32 scale[3]; // func_8290A6F4 sets all three to the SpeciesModel_GetScale factor for the model
     /* 0x03C */ char unk_03C[4];
     /* 0x040 */ s16 animation; // index ModelAnim_SetResourceAnimation compares and rebinds
     /* 0x042 */ char unk_042[0x1E];

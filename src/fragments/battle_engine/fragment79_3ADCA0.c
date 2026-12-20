@@ -1837,7 +1837,7 @@ void func_84143E64(u16 arg0, u16 arg1, s32 arg2, u16 arg3, s32 arg4) {
         _bcopy((void *)arg4, buf, 12);
         Font_PrintfAligned(arg0, arg1, 1, buf);
         if (color != 0) {
-            func_80049628(arg0 + 21, arg1 + 10, (color == 1) ? 169 : (color == 2) ? 190 : 0);
+            Font_DrawChar(arg0 + 21, arg1 + 10, (color == 1) ? 169 : (color == 2) ? 190 : 0);
         }
     }
 }
@@ -1849,7 +1849,7 @@ void BattleUi_DrawNameLabel(u16 x, u16 y, u8 kind, u16 id, char *name) {
     color = func_80064474(kind, id);
     if (name != NULL) {
         if (kind == 29 || kind == 32) {
-            if (HAL_Strcmp((s8 *)name, (s8 *)func_800625E0((s32)buf, kind)) == 0) {
+            if (HAL_Strcmp((s8 *)name, (s8 *)Text_CopySpeciesName((s32)buf, kind)) == 0) {
                 Font_PrintfAligned(x, y, 1, name);
                 return;
             }
@@ -2043,12 +2043,12 @@ void func_84144634(u8 *state) {
     func_8004972C(20, 20, 20, 255);
     BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0 + 1) & 0xFFFF,
                            (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4 + 1) & 0xFFFF,
-                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)func_800647C8(name));
+                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
     Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186DB0 + 1, ((unk_3ADCA0 *)state)->unk_0C + D_84186DB4 + 1, 1, (void *)image);
     func_8004972C(255, 255, 255, 255);
     BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0) & 0xFFFF,
                            (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4) & 0xFFFF,
-                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)func_800647C8(name));
+                           pokemon->unk_00[0], *(u16 *)((u8 *)pokemon + 0x16), (char *)Pokemon_GetSpeciesName(name));
     Font_PrintfAligned(((unk_3ADCA0 *)state)->unk_0A + D_84186DB0, ((unk_3ADCA0 *)state)->unk_0C + D_84186DB4, 1, (void *)image);
     Font_SetActive(2, -1);
 }

@@ -170,7 +170,7 @@ void func_88307468(void) {
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0x309661, 0x552EFF7F);
     Texture_LoadBlock(D_88308EA8);
-    func_8004D27C(D_88308EAC, 0x100, 1);
+    Texture_LoadMultiBlock(D_88308EAC, 0x100, 1);
 }
 
 /* mkdraft:func_883074E4 begin */

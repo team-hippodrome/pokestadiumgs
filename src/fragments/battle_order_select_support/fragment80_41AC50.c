@@ -127,7 +127,7 @@ u16 func_8420199C(u8 *arg0, u8 *arg1) {
             func_842016BC((u8)i, &context.move);
             if (context.move.power != 0 &&
                 MoveEffect_UsesDamageSimulation_fragment80(context.move.effect) &&
-                func_800643CC(arg0[0], (u8)i & 0xFF, context.move.level)) {
+                Pokemon_IsMoveLegal(arg0[0], (u8)i & 0xFF, context.move.level)) {
                 func_8420168C(&context.move);
                 if (best < context.move.damage) {
                     best = context.move.damage;

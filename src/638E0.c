@@ -71,7 +71,9 @@ u8 Move_GetMaxPp(u8 arg0, u8 arg1) {
     return 0;
 }
 
-u8 func_80062F2C(u8 arg0) { extern u8 D_8009782F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782F[arg0 * 6]; return 0; }
+/* Returns byte 5 of move arg0's 6-byte move data entry (effect, power, type, accuracy, PP, effect chance), the
+ * secondary effect chance, or 0 for ids outside 1-251. The battle engine compares a random byte against it. */
+u8 Move_GetEffectChance(u8 arg0) { extern u8 D_8009782F[]; if (arg0 > 0 && arg0 < 0xFC) return D_8009782F[arg0 * 6]; return 0; }
 
 u8 func_80062F68(u8 arg0) { extern u8 D_80097E13[]; if (arg0 > 0 && arg0 < 0x3A) return D_80097E13[arg0]; return 0; }
 

@@ -34,7 +34,7 @@ typedef struct unk_D_86A443F0 {
     /* 0x0E18 */ s32 unk_0E18[4]; // func_86A095A0 draws it in decimal digits at the player's D_86A0F304 position
     /* 0x0E28 */ s32 unk_0E28[4]; // effect kind 1-4; func_86A095A0 picks the effect colors and texture by it
     /* 0x0E38 */ s32 unk_0E38[4]; // effect timer; func_86A095A0 draws the effect while nonzero and counts it down
-    /* 0x0E48 */ u8 unk_0E48[4][2]; // func_86A0B5CC passes the player's pair to func_8002781C
+    /* 0x0E48 */ u8 unk_0E48[4][2]; // func_86A0B5CC passes the player's pair to Audio_PlaySoundForPlayer
     /* 0x0E50 */ char unk_0E50[4];
     /* 0x0E54 */ Color_RGBA8_u32 unk_0E54; // func_86A07334 blends from this color to unk_0E58
     /* 0x0E58 */ Color_RGBA8_u32 unk_0E58; // both are refilled from D_86A464C0 every 10 frames

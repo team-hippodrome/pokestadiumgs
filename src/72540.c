@@ -5,7 +5,9 @@
 extern void _bzero(s32, s32);
 
 
-s32 func_80071940(s32 arg0, s32 arg1) {
+/* Allocates (from pool arg0 when arg1 is NULL) and zeroes a 0xAA8-byte model load table: 227 12-byte entries
+ * filled by func_80071984 plus the total bytes loaded at 0xAA4. Returns the table. */
+s32 ModelLibrary_InitLoadTable(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
         arg1 = MainPool_AllocAligned(arg0, 0xAA8, 4);
     }
@@ -14,7 +16,7 @@ s32 func_80071940(s32 arg0, s32 arg1) {
 }
 
 extern s32 ModelLibrary_Load(s32);
-extern s32 func_8004DEF8(s32);
+extern s32 ModelLibrary_GetFirstLayout(s32);
 extern s32 WidgetTree_RunMessagePanelSilent(s32, s32);
 void func_80071984(s32 arg0, s32 arg1) {
     s32 state;
@@ -26,7 +28,7 @@ void func_80071984(s32 arg0, s32 arg1) {
     before = main_pool_get_available();
     ModelLibrary_Load(arg1);
     entry = &((unk_func_80071984 *)arg0)->unk_000[arg1];
-    entry->unk_04 = func_8004DEF8(arg1);
+    entry->unk_04 = ModelLibrary_GetFirstLayout(arg1);
     state = MainPool_AllocState(main_pool_get_available(), 0);
     entry->unk_00 = WidgetTree_RunMessagePanelSilent(state, arg1);
     entry->unk_08 = before - sp24;

@@ -69,7 +69,7 @@ void func_88203744(void *pool) {
             if (handle != NULL) {
                 list->count = Deck_ReadEntries(list->entries, list->capacity, handle);
                 func_88203670(i, list->entries, list->count);
-                func_8006229C(handle);
+                Deck_CloseAndDiscard(handle);
             }
         }
     }

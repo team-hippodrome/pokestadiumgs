@@ -77,7 +77,7 @@ void func_8AF0F220(u8 code) {
     u8 *copy;
     s16 index;
 
-    entry = (u8 *)func_80063BB8(code);
+    entry = (u8 *)Pokemon_GetEvolutions(code);
     if (entry != NULL) {
         for (;;) {
             if (entry[0] == 0) {
@@ -403,7 +403,7 @@ void func_8AF0F2EC(void) {
 
 
 extern void func_8AC007FC(void);
-extern s32 func_80044144(s32);
+extern s32 PokeIcon_IsListIdle(s32);
 extern void func_8AF00130(s32);
 extern void func_8AC06D70(void *, u32, u32, s32);
 
@@ -414,7 +414,7 @@ s32 func_8AF1000C(void) {
     ("ogDrawPage_PM_SINKA() icon_size = %d  pic_man = 0x%08x\n");
     func_8AC007FC();
     result = 12;
-    if ((*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x4000) && func_80044144(D_8AF26A44)) {
+    if ((*(u16 *)((u8 *)D_8AF263C0 + 8) & 0x4000) && PokeIcon_IsListIdle(D_8AF26A44)) {
         func_8AF00130(3);
         result = 10;
         D_8AF26A44 = 0;
@@ -530,11 +530,11 @@ void func_8AF1043C(void) {
     }
 }
 
-extern void func_80043E70(s32, s32);
+extern void PokeIcon_UpdateListLoads(s32, s32);
 
 void func_8AF10540(void) {
     if (D_8AF26A44 != 0) {
-        func_80043E70(D_8AF26A44, 0);
+        PokeIcon_UpdateListLoads(D_8AF26A44, 0);
     }
 }
 

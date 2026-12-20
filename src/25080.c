@@ -177,7 +177,10 @@ void Audio_PlayCry(s32 channel, s32 kind) {
     Audio_QueueDeferredSound(--channel, delay, sv);
 }
 
-s32 func_80024864(void) {
+/* Returns 1 while layer 0 of channel 0 on sequence player 4 still has samples left to play
+ * (AudioThread_GetSamplePosUntilEnd). Audio_QueueDeferredSound plays sound ids below 266 on that channel; Audio_PlayCry
+ * queues Pokemon cries there (species - 1). Announcer_IsSpeaking is the same check for the announcer's channel 1. */
+s32 Audio_IsCryPlaying(void) {
     if (AudioThread_GetSamplePosUntilEnd(4, 0, 0) != 0) {
         return 1;
     }

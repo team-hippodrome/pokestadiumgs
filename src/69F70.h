@@ -20,6 +20,6 @@ void Game_RunPrizeAward(void);
 void Game_State15_Run(void);
 
 
-s32 func_80069750(s32 arg0);
+s32 Game_CheckBootCodeForState(s32 arg0);
 
 #endif // _69F70_H_

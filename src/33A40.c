@@ -5,15 +5,15 @@
 // targets mask with `andi a0,a1,0xFF` only under a u8 formal. Renaming the four
 // identifiers during the include keeps the header's s32 declarations out of
 // this TU; nothing else in this file calls them.
-#define func_8003364C func_8003364C_s32decl
+#define GbAudio_UpdateChannel2 func_8003364C_s32decl
 #define func_800337D8 func_800337D8_s32decl
 #define func_80033864 func_80033864_s32decl
-#define func_8003386C func_8003386C_s32decl
+#define GbAudio_UpdateChannel4 func_8003386C_s32decl
 #include "229E0.h"
-#undef func_8003364C
+#undef GbAudio_UpdateChannel2
 #undef func_800337D8
 #undef func_80033864
-#undef func_8003386C
+#undef GbAudio_UpdateChannel4
 
 
 /* Clears every field of Game Boy music channel record `arg0`. */
@@ -94,7 +94,9 @@ void GbAudio_ResetState(void) {
     osSetIntMask(saved_mask);
 }
 
-void func_80033188(void) {
+/* Runs GbAudio_ResetState but keeps the u16 D_800D2B5C, the music id to fade in to. Port of pokecrystal's
+ * MusicFadeRestart, which saves wMusicFadeID around _InitSound. */
+void GbAudio_MusicFadeRestart(void) {
     u16 sp1E;
 
     sp1E = D_800D2B5C;
@@ -162,16 +164,16 @@ extern void func_80033488(u8 arg0);
 extern void func_800334C0(u8 arg0);
 extern void func_80033670(u8 arg0);
 extern void func_80033890(u8 arg0);
-extern void func_8003364C(u8 arg0);
+extern void GbAudio_UpdateChannel2(u8 arg0);
 extern void func_800337D8(u8 arg0);
 extern void func_80033864(u8 arg0);
-extern void func_8003386C(u8 arg0);
+extern void GbAudio_UpdateChannel4(u8 arg0);
 // No FAKE construct in this body. The u8 formals above are the real types: every
 // callee masks its own argument (andi a0,a0,0xff in its jal delay slot), and a
 // u8-parameter definition of the wrappers reproduces retail 9/9 (t36.py), while
 // the s32 spelling declared in include/229E0.h needs an "s32 *p = &arg0;" hack
 // to get there. The header types are the artifact, not this code.
-// TU consequence: include/229E0.h declares func_8003364C/337D8/33864/3386C with
+// TU consequence: include/229E0.h declares GbAudio_UpdateChannel2/337D8/33864/3386C with
 // s32, so these u8 externs conflict with it (hard cfe error) unless the TU hides
 // those four names with a #define/#undef pair around the #include -- which is
 // what the top of this file does. No other function in this file calls them.
@@ -184,9 +186,9 @@ void GbAudio_WriteChannelRegisters(u8 arg0) {
     v = arg0 & 7;
     switch (v) {
     case 0: func_80033488(v); break;
-    case 1: func_8003364C(v); break;
+    case 1: GbAudio_UpdateChannel2(v); break;
     case 2: func_800337D8(v); break;
-    case 3: func_8003386C(v); break;
+    case 3: GbAudio_UpdateChannel4(v); break;
     case 4: func_800334C0(v); break;
     case 5: func_80033670(v); break;
     case 6: func_80033864(v); break;

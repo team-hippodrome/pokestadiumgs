@@ -7,7 +7,7 @@
 
 /* Function prototypes */
 void Sched_ResetTaskState(u8 *arg0);
-s32 func_80004BEC(u8 *arg0);
+s32 Sched_WaitForTaskMessage(u8 *arg0);
 s32 Sched_StartTask(S1_UnkStruct80001380 *arg0);
 s32 Sched_HandleRspCompletion(u8 *arg0);
 void Sched_HandleRdpCompletion(u8 *arg0);

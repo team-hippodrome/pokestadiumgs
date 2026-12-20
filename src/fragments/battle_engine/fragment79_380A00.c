@@ -827,9 +827,9 @@ s32 func_841133EC(s32 arg0) {
     return D_84193DDC & 0xD0;
 }
 
-extern s32 func_8003F904(u8 *);
+extern s32 PokeIcon_PollBackgroundForObject(u8 *);
 s32 func_84113400(s32 arg0) {
-    func_8003F904(D_84193DD8);
+    PokeIcon_PollBackgroundForObject(D_84193DD8);
     return D_84193DDC & 0xC0;
 }
 
@@ -1078,7 +1078,7 @@ void BattleAnim_Dispatch_218(u8 *arg0) {
 
 extern void func_84113658(u8 *);
 extern s32 func_8411F750(s32);
-extern void func_8002B43C(void);
+extern void Announcer_CommentOnTimeUp(void);
 extern void func_8410890C(s32, s32);
 extern void func_84111348(s32 arg0, s32 arg1);
 extern void func_841125F4(void *arg0, s32 arg1);
@@ -1095,7 +1095,7 @@ void BattleAnim_ConfigureGuardedCategoryCamera(u8 *arg0) {
     D_841911FA = 1;
     switch (((unk_D_84193DD0 *)D_84193DD0)->unk_04) {
     case 104:
-        func_8002B43C();
+        Announcer_CommentOnTimeUp();
         func_8411FEE8(150);
         func_84111348((s32)arg0, 4);
         func_841125F4((void *)D_8419120C, 0);
@@ -1339,7 +1339,7 @@ void func_84114A04(u8 *a) {
 }
 
 extern void Announcer_CallMove(s32, u8, s16, s32);
-extern void func_8003F4E8();
+extern void Model_SetMaterialTextureMode();
 extern void func_8410890C(s32, s32);
 extern void func_84108A10(u8 *);
 extern void func_84108E00(u8 *, s32);
@@ -1375,7 +1375,7 @@ void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
         func_8410B578(0.0f);
         if (arg0[1560] == 89 || arg0[1560] == 90) func_8410B578(45.0f);
         if (arg0[1560] == 222 || arg0[1560] == 175 || arg0[1560] == 218 || arg0[1560] == 216) func_8410B578(55.0f);
-        if (arg0[1560] == 106) func_8003F4E8(arg0, 1);
+        if (arg0[1560] == 106) Model_SetMaterialTextureMode(arg0, 1);
         if (func_8411DC80(arg0[1560], D_841839E0, 10) != 0) arg0[2] |= 2;
         if (arg0[1560] == 110) {
             if (func_8411DC80(*(u16 *)(arg0 + 26), D_841839EC, 6) == 0) func_84114600(arg0);
@@ -1390,8 +1390,8 @@ void BattleAnim_UpdateMoveTimeline(u8 *arg0) {
             if ((D_84193DD0[9] & 128) != 0) func_84114600(arg0);
         } else func_84114600(arg0);
     }
-    if (*(s8 *)((u8 *)arg0 + 0x619) + 15 == *(s16 *)((u8 *)arg0 + 0x7e8) && arg0[1560] == 243) func_8003F4E8(arg0, 2);
-    if (*(s8 *)((u8 *)arg0 + 0x619) + 1 == *(s16 *)((u8 *)arg0 + 0x7e8) && (arg0[1560] == 232 || arg0[1560] == 231 || arg0[1560] == 211)) func_8003F4E8(arg0, 2);
+    if (*(s8 *)((u8 *)arg0 + 0x619) + 15 == *(s16 *)((u8 *)arg0 + 0x7e8) && arg0[1560] == 243) Model_SetMaterialTextureMode(arg0, 2);
+    if (*(s8 *)((u8 *)arg0 + 0x619) + 1 == *(s16 *)((u8 *)arg0 + 0x7e8) && (arg0[1560] == 232 || arg0[1560] == 231 || arg0[1560] == 211)) Model_SetMaterialTextureMode(arg0, 2);
     if (func_8411DC80(arg0[1560], D_84183A18, 14) == 0) {
         if ((s32)arg0[1562] - 30 >= *(s8 *)((u8 *)arg0 + 0x619)) {
             if (*(s8 *)((u8 *)arg0 + 0x619) == *(s16 *)((u8 *)arg0 + 0x7e8)) func_84112564((s32)arg0);
@@ -1887,7 +1887,7 @@ void BattleAnim_Dispatch_058(u8 *arg0) {
 }
 
 extern void func_841088CC();
-extern void func_8003F4E8();
+extern void Model_SetMaterialTextureMode();
 extern void Audio_PlayMoveSound(int, s16, s32, ...);
 extern void func_8410B578(f32 arg0);
 extern void func_84112158(s32 arg0, s32 arg1);
@@ -1908,7 +1908,7 @@ void func_84116248(s32 arg0) {
             func_8410B578(45.0f);
         }
         if (D_84193DD0[8] == 0x6A) {
-            func_8003F4E8(a, 1);
+            Model_SetMaterialTextureMode(a, 1);
         }
         Audio_PlayMoveSound(a[0x618], *(s16 *)(a + 0x658), 4);
     }
@@ -5050,7 +5050,7 @@ void func_8411D65C(void) {
 }
 
 extern void PokeIcon_WaitFrameLoad(s32);
-extern void func_8003F818(s32 *, s32);
+extern void PokeIcon_InitBackgroundRequest(s32 *, s32);
 extern void func_841125A4(s32 arg0);
 extern void func_8411EFE4(s32);
 void BattleAnim_InitializeActorFromSide(u8 *arg0) {
@@ -5073,7 +5073,7 @@ void BattleAnim_InitializeActorFromSide(u8 *arg0) {
     func_841242C0();
     if (((unk_D_84191200 *)arg0)->unk_658 == 50 || ((unk_D_84191200 *)arg0)->unk_658 == 51) arg0[2] &= ~0x40;
     if ((s32)arg0 == (s32)D_84191208) func_841125A4(arg0);
-    func_8003F818((s32 *)D_84193DD8, D_8419051C);
+    PokeIcon_InitBackgroundRequest((s32 *)D_84193DD8, D_8419051C);
     func_8411EFE4((s32)arg0);
     func_841125A4(arg0);
     func_8411283C(arg0);

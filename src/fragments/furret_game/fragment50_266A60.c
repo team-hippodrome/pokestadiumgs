@@ -282,7 +282,7 @@ s32 SceneCollision_TestBoundedPlaneHit(u8 *node, f32 *plane, f32 limit, f32 *fir
     return result;
 }
 
-extern void func_800277F0(u32, void *);
+extern void Audio_PlaySoundWithResource(u32, void *);
 void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3f *arg2, Vec3f *arg3, f32 arg4) {
     f32 temp_fv0;
     f32 temp_fv1;
@@ -296,7 +296,7 @@ void func_86200AD4(Candidate86200AD4Obj *arg0, Candidate86200AD4Obj1 *arg1, Vec3
     arg2->y = arg2->y + arg3->y * temp_fv1;
     arg2->z = arg2->z + arg3->z * temp_fv1;
     if (D_8620E198->unk_64 * 0.75f * 100.0f * arg1->q34 * 0.04f < arg4 && arg1->q48 > 55.0f) {
-        func_800277F0(0xBF03U, (u8 *)arg1 + 0x38);
+        Audio_PlaySoundWithResource(0xBF03U, (u8 *)arg1 + 0x38);
     }
 }
 
@@ -1487,7 +1487,7 @@ extern void func_86201E70(s32);
 extern void func_862070B0(void);
 extern void func_87F0C930(void *);
 extern void Fragment64_StartPlayerPanel(void *, void *, s32, s32, s32, s32, s32);
-extern void func_80028118(s32);
+extern void Audio_RequestTempoRamp(s32);
 extern void func_800279C4(s32);
 
 void func_86204A9C(void) {
@@ -1543,7 +1543,7 @@ void func_86204A9C(void) {
         }
     }
     if (((unk_func_86204A9C *)D_8620E198)->unk73BAC < (Display_GetRefreshRate() >> 1) * 30) {
-        func_80028118(11);
+        Audio_RequestTempoRamp(11);
     }
     first = Display_GetRefreshRate();
     amount = (((unk_func_86204A9C *)D_8620E198)->unk73BAC + (first >> 1) - 1) / (Display_GetRefreshRate() >> 1);

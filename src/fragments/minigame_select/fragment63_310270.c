@@ -702,7 +702,7 @@ void func_87E0E2C8(void *arg0) {
 }
 
 /* mkdraft:func_87E0E32C begin */
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 extern s32 func_800279C4(s32);
 
 void func_87E0E32C(void) {
@@ -719,7 +719,7 @@ void func_87E0E32C(void) {
     func_87F0B4AC(model, (f32 *)&D_87F119DC->unk_48, (f32 *)&D_87F119DC->unk_54, (s16 *)&D_87F119DC->unk_42);
     if (*(s32 *)(model + 0x84) != 0) {
         func_87E015F4((s32)((u8 *)D_87F119DC + 0x48), (s32)buf);
-        func_8002781C(0xCE0E, node[3], buf);
+        Audio_PlaySoundForPlayer(0xCE0E, node[3], buf);
     }
     if (*(s32 *)(((u8 *)D_87F119DC->unk_38) + 0x88) == 0) {
         func_87E0E2C8(D_87F119DC);

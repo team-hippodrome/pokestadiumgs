@@ -127,11 +127,11 @@ s32 func_87F0E84C(void *arg0, void *arg1, u8 arg2) {
 }
 /* mkdraft:func_87F0E84C end */
 
-extern s32 func_800625E0(s32, s32);
+extern s32 Text_CopySpeciesName(s32, s32);
 void func_87F0E978(u8 *arg0, s32 arg1) {
     arg0[0] = 0;
     arg0[4] = D_87F113D0[arg1];
-    func_800625E0((s32)(arg0 + 0x38), arg0[4]);
+    Text_CopySpeciesName((s32)(arg0 + 0x38), arg0[4]);
     if (arg0[4] == 0x19) {
         arg0[0x22] |= 2;
     }

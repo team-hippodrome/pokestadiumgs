@@ -138,7 +138,7 @@ extern s32 D_86A0D4D4;
 extern u8 D_86A0F8E8[];
 extern void Audio_FadeOutMusic(s32);
 extern void func_800279C4(u16);
-extern s32 func_8003EC54(u8 *);
+extern s32 ModelAnim_GetFrame(u8 *);
 extern s32 func_8003F210(u8 *, s32);
 extern s32 func_87F08208(u8 *);
 void func_86A003A8(void) {
@@ -147,7 +147,7 @@ void func_86A003A8(void) {
     // FAKE: same-line statement and loop head order the address setup; diff score 215 without it.
     model = D_86A43E50; do {
         func_8003F210(model, 11);
-        if (func_8003EC54(model) > 0) {
+        if (ModelAnim_GetFrame(model) > 0) {
             ModelAnim_SetFrame(model, 0);
             ModelAnim_SetSpeed(model, 98304); // 1.5 times the 0x10000 speed passed elsewhere
         }
@@ -569,12 +569,12 @@ void func_86A01480(s32 arg0) {
     StageFade_StartFromTransparent(0xA);
 }
 
-extern void func_80028118(u8);
+extern void Audio_RequestTempoRamp(u8);
 
 // Advance the countdown and wait for the terminal player states before leaving the stage.
 void StageCountdown_UpdateAndCheckExit(void) {
     if (D_86A443F0.unk_0000 <= D_86A0F8E4 * 30) {
-        func_80028118(8);
+        Audio_RequestTempoRamp(8);
     }
     if (D_86A443F0.unk_0000 == D_86A0F8E4 * 3) {
         func_800279C4(0xCF00);
@@ -638,7 +638,7 @@ void func_86A0167C(void) {
         }
         for (i = 0; i < 4; i++) {
             func_8003F210(&D_86A43E50[i], 0xB);
-            if (func_8003EC54(&D_86A43E50[i]) > 0) {
+            if (ModelAnim_GetFrame(&D_86A43E50[i]) > 0) {
                 ModelAnim_SetFrame(&D_86A43E50[i], 0);
                 ModelAnim_SetSpeed(&D_86A43E50[i], 0x18000);
             }
@@ -837,7 +837,7 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
 extern u16 D_86A2DD30[];
 extern f32 D_86A0D7B8[];
 extern f32 D_86A0D890[];
-extern void func_8002781C(s32, s32, void *);
+extern void Audio_PlaySoundForPlayer(s32, s32, void *);
 extern u8 *D_86A46590;
 
 s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
@@ -867,45 +867,45 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                         case 1:
                             model = &D_86A42D70[player];
                             func_8003F210(model, 1);
-                            if (func_8003EC54(model) == 3 || func_8003EC54(model) == 7) {
+                            if (ModelAnim_GetFrame(model) == 3 || ModelAnim_GetFrame(model) == 7) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
-                                    func_8002781C(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
+                                    Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
                                 }
                             }
                             break;
                         case 2:
                             model = &D_86A42D70[player];
                             func_8003F210(model, 2);
-                            if (func_8003EC54(model) == 5 || func_8003EC54(model) == 10) {
+                            if (ModelAnim_GetFrame(model) == 5 || ModelAnim_GetFrame(model) == 10) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
-                                    func_8002781C(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
+                                    Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
                                 }
                             }
                             break;
                         case 3:
                             model = &D_86A42D70[player];
                             func_8003F210(model, 3);
-                            if (func_8003EC54(model) == 5 || func_8003EC54(model) == 14) {
+                            if (ModelAnim_GetFrame(model) == 5 || ModelAnim_GetFrame(model) == 14) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
-                                    func_8002781C(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
+                                    Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
                                 }
                             }
                             break;
                         case 4:
                             model = &D_86A42D70[player];
                             func_8003F210(model, 4);
-                            if (func_8003EC54(model) == 10 || func_8003EC54(model) == 23) {
+                            if (ModelAnim_GetFrame(model) == 10 || ModelAnim_GetFrame(model) == 23) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
-                                    func_8002781C(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
+                                    Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
                                 }
                             }
                             break;
                         case 5:
                             model = &D_86A42D70[player];
                             func_8003F210(model, 5);
-                            if (func_8003EC54(model) == 15 || func_8003EC54(model) == 35) {
+                            if (ModelAnim_GetFrame(model) == 15 || ModelAnim_GetFrame(model) == 35) {
                                 if (D_86A443F0.unk_00E8[player] < 4) {
-                                    func_8002781C(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
+                                    Audio_PlaySoundForPlayer(0x8F0C, (u8)player, D_86A443F0.unk_0E48[player]);
                                 }
                             }
                             break;
@@ -953,12 +953,12 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                         case 6:
                         {
                             u8 *a;
-                            a = D_86A46590 + player * 0x18, *(f32 *)(a + 4) = D_86A443F0.position[player][0], *(f32 *)(a + 8) = D_86A0D7B8[func_8003EC54(&D_86A42D70[player])] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
+                            a = D_86A46590 + player * 0x18, *(f32 *)(a + 4) = D_86A443F0.position[player][0], *(f32 *)(a + 8) = D_86A0D7B8[ModelAnim_GetFrame(&D_86A42D70[player])] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
                             *(f32 *)(a + 0xC) = D_86A443F0.position[player][1];
                             break;
                         }
                         case 10:
-                            model = D_86A46590 + player * 0x18, *(f32 *)(model + 4) = D_86A443F0.position[player][0], *(f32 *)(model + 8) = D_86A0D890[func_8003EC54(&D_86A42D70[player])] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
+                            model = D_86A46590 + player * 0x18, *(f32 *)(model + 4) = D_86A443F0.position[player][0], *(f32 *)(model + 8) = D_86A0D890[ModelAnim_GetFrame(&D_86A42D70[player])] * 0.0792380952380952464 * 100.0 - 16.1542269999999988;
                             *(f32 *)(model + 0xC) = D_86A443F0.position[player][1];
                             break;
                     }
@@ -975,7 +975,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                             }
                             model = &D_86A42D70[player];
                             func_8003F210(model, 11);
-                            if (frame < func_8003EC54(model)) {
+                            if (frame < ModelAnim_GetFrame(model)) {
                                 ModelAnim_SetFrame(model, frame - 1);
                             }
                             break;
@@ -992,16 +992,16 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                                 case 3: frame = 34; break;
                                 case 4:
                                     frame = 45;
-                                    func_8002781C(0x8F10, idx & 0xFF, D_86A443F0.unk_0E48[idx]);
+                                    Audio_PlaySoundForPlayer(0x8F10, idx & 0xFF, D_86A443F0.unk_0E48[idx]);
                                     break;
                                 case 5:
                                     frame = 56;
-                                    func_8002781C(0x8F11, idx & 0xFF, D_86A443F0.unk_0E48[idx]);
+                                    Audio_PlaySoundForPlayer(0x8F11, idx & 0xFF, D_86A443F0.unk_0E48[idx]);
                                     break;
                             }
                             model = &D_86A42D70[player];
                             func_8003F210(model, 11);
-                            if (frame < func_8003EC54(model)) {
+                            if (frame < ModelAnim_GetFrame(model)) {
                                 ModelAnim_SetFrame(model, frame - 1);
                             }
                             break;
@@ -1017,7 +1017,7 @@ s32 func_86A01EF0(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
                             model = &D_86A42D70[player];
                             func_8003F210(model, 11);
                             ModelAnim_SetSpeed(model, -0x19249);
-                            if (func_8003EC54(model) < frame - 11) {
+                            if (ModelAnim_GetFrame(model) < frame - 11) {
                                 ModelAnim_SetFrame(model, frame - 1);
                             }
                             break;
@@ -1051,7 +1051,7 @@ extern u8 D_86A0D560[];
 extern f32 D_86A0F278[];
 extern u8 D_86A45F20[];
 extern void func_87F026E8(s32, void *);
-extern void func_8002781C(s32, s32, void *);
+extern void Audio_PlaySoundForPlayer(s32, s32, void *);
 
 void func_86A02A9C(void) {
     Fragment60ItemUse *use;
@@ -1181,19 +1181,19 @@ void func_86A02A9C(void) {
         *(s32 *)(D_86A443F0.unk_0198 + 0x10) -= 1;
         switch (D_86A443F0.unk_00E8[player]) {
         case 1:
-            func_8002781C(0x8F05, player & 0xFF, D_86A443F0.unk_0E48[player]);
+            Audio_PlaySoundForPlayer(0x8F05, player & 0xFF, D_86A443F0.unk_0E48[player]);
             return;
         case 2:
-            func_8002781C(0x8F06, player & 0xFF, D_86A443F0.unk_0E48[player]);
+            Audio_PlaySoundForPlayer(0x8F06, player & 0xFF, D_86A443F0.unk_0E48[player]);
             return;
         case 3:
-            func_8002781C(0x8F07, player & 0xFF, D_86A443F0.unk_0E48[player]);
+            Audio_PlaySoundForPlayer(0x8F07, player & 0xFF, D_86A443F0.unk_0E48[player]);
             return;
         case 4:
-            func_8002781C(0x8F08, player & 0xFF, D_86A443F0.unk_0E48[player]);
+            Audio_PlaySoundForPlayer(0x8F08, player & 0xFF, D_86A443F0.unk_0E48[player]);
             return;
         case 5:
-            func_8002781C(0x8F09, player & 0xFF, D_86A443F0.unk_0E48[player]);
+            Audio_PlaySoundForPlayer(0x8F09, player & 0xFF, D_86A443F0.unk_0E48[player]);
             return;
         }
     } else {
@@ -1412,16 +1412,16 @@ void func_86A036F4(void) {
             }
             switch (D_86A443F0.unk_0E28[player]) {
             case 1:
-                func_8002781C(0x8F16, player & 0xFF, D_86A443F0.unk_0E48[player]);
+                Audio_PlaySoundForPlayer(0x8F16, player & 0xFF, D_86A443F0.unk_0E48[player]);
                 break;
             case 2:
-                func_8002781C(0x8F17, player & 0xFF, D_86A443F0.unk_0E48[player]);
+                Audio_PlaySoundForPlayer(0x8F17, player & 0xFF, D_86A443F0.unk_0E48[player]);
                 break;
             case 3:
-                func_8002781C(0x8F18, player & 0xFF, D_86A443F0.unk_0E48[player]);
+                Audio_PlaySoundForPlayer(0x8F18, player & 0xFF, D_86A443F0.unk_0E48[player]);
                 break;
             case 4:
-                func_8002781C(0x8F19, player & 0xFF, D_86A443F0.unk_0E48[player]);
+                Audio_PlaySoundForPlayer(0x8F19, player & 0xFF, D_86A443F0.unk_0E48[player]);
                 break;
             }
             D_86A443F0.unk_0E38[player] = 30;
@@ -1712,8 +1712,8 @@ void func_86A041D8(void) {
                 func_86A03DDC(D_86A443F0.position[i][0], D_86A443F0.position[i][1], D_86A443F0.unk_0044[i][0], D_86A443F0.unk_0044[i][1], item);
                 count++;
             }
-            if (count) func_8002781C(0x8F03, (u8)i, D_86A443F0.unk_0E48[i]);
-            else func_8002781C(0x8F02, (u8)i, D_86A443F0.unk_0E48[i]);
+            if (count) Audio_PlaySoundForPlayer(0x8F03, (u8)i, D_86A443F0.unk_0E48[i]);
+            else Audio_PlaySoundForPlayer(0x8F02, (u8)i, D_86A443F0.unk_0E48[i]);
             D_86A443F0.unk_0188[i] = 37;
             ((s32 *)D_86A443F0.unk_0198)[i] = 10;
         }
@@ -1721,7 +1721,7 @@ void func_86A041D8(void) {
     for (i = 0; i < 4; i++) {
         if (D_86A443F0.unk_0024[i] != 10 && D_86A443F0.unk_0024[i] != 8 && D_86A443F0.unk_0024[i] != 9 &&
             ItemBounds_ContainsRotatedOffset(i, x, z) && D_86A443F0.unk_0188[i] == 0) {
-            func_8002781C(0x8F01, (u8)i, D_86A443F0.unk_0E48[i]);
+            Audio_PlaySoundForPlayer(0x8F01, (u8)i, D_86A443F0.unk_0E48[i]);
             D_86A443F0.unk_0188[i] = (s32)D_87F119DC->unk_10.x;
             if (D_86A443F0.unk_0188[i] < 0) D_86A443F0.unk_0188[i] = -D_86A443F0.unk_0188[i];
             D_86A443F0.unk_0044[i][0] = 0.0f;
@@ -2793,7 +2793,7 @@ void func_86A06E14(void) {
         model = (u8 *)&D_86A43E50;
         for (i = 4; i < 8; i++) {
             func_8003F210(model, 0xB);
-            if (func_8003EC54(model) > 0) {
+            if (ModelAnim_GetFrame(model) > 0) {
                 ModelAnim_SetFrame(model, 0);
             }
             *(f32 *)(model + 0x24) = *(f32 *)(model + 0x24) + (2.5 + 0.3 * (1 - i));
@@ -3351,14 +3351,14 @@ void func_86A0B49C(void) {
 }
 /* mkdraft:func_86A0B49C end */
 
-extern void func_8002781C(s32, s32, void *);
+extern void Audio_PlaySoundForPlayer(s32, s32, void *);
 void func_86A0B5CC(s32 arg0) {
     if (D_86A443F0.unk_0188[arg0] == 8 || D_86A443F0.unk_0188[arg0] == 15 || D_86A443F0.unk_0188[arg0] == 22 || D_86A443F0.unk_0188[arg0] == 29 || D_86A443F0.unk_0188[arg0] == 36) {
         s32 result;
         result = func_86A0405C(arg0);
         if (result != -1) {
             func_86A03B10(arg0, result);
-            func_8002781C(0x8F0B, arg0 & 0xFF, D_86A443F0.unk_0E48[arg0]);
+            Audio_PlaySoundForPlayer(0x8F0B, arg0 & 0xFF, D_86A443F0.unk_0E48[arg0]);
         }
     }
 }

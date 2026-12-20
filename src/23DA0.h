@@ -9,6 +9,6 @@ void Audio_PlayMoveSound(u32 arg0, u32 arg1, u32 arg2);
 
 
 void Audio_FadeOutPlayer1Slow(void);
-void func_800239C8(void);
+void Audio_UpdateMoveSfxFadeOutTimer(void);
 
 #endif // _23DA0_H_

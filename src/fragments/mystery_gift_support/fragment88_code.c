@@ -108,7 +108,7 @@ s32 MysteryGift_TryPrepareSelections_fragment88(u8 slot, u8 allow_special) {
     Math_SeedLcg(osGetCount());
     save_index = slot;
     GbSave_GetTrainerIdAndName(save_index, metadata);
-    func_80060A84(id_bytes, *(u16 *)metadata);
+    GbData_WriteU16BE(id_bytes, *(u16 *)metadata);
     count = GbSave_GetMysteryGiftPartnerCount(save_index);
     if (count < 5) {
         GbSave_SetMysteryGiftPartnerId(save_index, count, *(u16 *)metadata);

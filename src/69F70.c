@@ -71,7 +71,7 @@ void Game_State14_Run(void) {
             }
             break;
         case 6:
-            func_80026938((u16)BattleSetup_GetStage());
+            Audio_SelectStageAudioConfig((u16)BattleSetup_GetStage());
             Audio_SetModeBlocking(8, 0, 0x28);
             state = 8;
             func_800355E4(0x5A);
@@ -107,7 +107,9 @@ void Game_State14_Run(void) {
     Game_SetState(2);
 }
 
-s32 func_80069750(s32 arg0) {
+/* Returns state arg0 unchanged unless the PI is idle and the low halfword of ROM word 0x504 (boot code) is not
+ * 0xA460, in which case it returns -32. The Rival driver passes its after-battle state through it. */
+s32 Game_CheckBootCodeForState(s32 arg0) {
     OSIntMask mask = osSetIntMask(OS_IM_NONE);
 
     if (!(IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY))) {
@@ -250,12 +252,12 @@ void Game_State15_Run(void) {
             }
             break;
         case 6:
-            func_80026938((u16)BattleSetup_GetStage());
+            Audio_SelectStageAudioConfig((u16)BattleSetup_GetStage());
             Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), BattleSetup_GetBattleIndex() + 1);
             func_800355E4(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 16, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16, fragment79_ROM_START, fragment80_ROM_START, (u32)BattleSetup_GetStage(), (u32)BattleSetup_BuildBattleArgs());
-            state = func_80069750(8);
+            state = Game_CheckBootCodeForState(8);
             break;
         case 8:
             Audio_SetModeBlocking(0xA, 0, 0);

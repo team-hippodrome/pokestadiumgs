@@ -292,7 +292,7 @@ void func_87E16738(void *arg0) {
 }
 
 extern void func_87C037C0(void *, void *);
-extern void func_8002781C(u16, u8, void *);
+extern void Audio_PlaySoundForPlayer(u16, u8, void *);
 
 // Bounces the 8 records at arg0+0x40 (6 floats each: position, then velocity) off y = 0, playing
 // sound 0x8F01 when the rebound exceeds 5, and clamps x to -500..2700 and z to -1600..500 while
@@ -315,7 +315,7 @@ void func_87E16894(void *arg0) {
             if (p[4] > 5.0f) {
                 func_87C037C0((u8 *)D_87E1EC88 + 0x10D8, *(void **)(((u8 *)D_87E1EC88->unk_0C) + 0xC));
                 func_87C03B60((u8 *)D_87E1EC88 + 0x10D8, p, &pos);
-                func_8002781C(0x8F01, ((u8 *)D_87E1EC88)[2], &pos);
+                Audio_PlaySoundForPlayer(0x8F01, ((u8 *)D_87E1EC88)[2], &pos);
             }
         }
         if (D_87E1EC88->unk_04 < 60) {
@@ -587,7 +587,7 @@ void func_87E176FC(s32 arg0, s32 arg1) {
 void func_87E176FC_padding(void) {}
 
 extern void func_87C037C0(void *, void *);
-extern void func_8002781C(u16, u8, void *);
+extern void Audio_PlaySoundForPlayer(u16, u8, void *);
 // The die model's update: sounds by phase, then the physics matrix.
 void func_87E177E0(void) {
     s8 screen[8];
@@ -600,11 +600,11 @@ void func_87E177E0(void) {
     case 4:
         break;
     case 1:
-        func_8002781C(0xC009, ((u8 *)D_87E1EC88)[2], screen);
+        Audio_PlaySoundForPlayer(0xC009, ((u8 *)D_87E1EC88)[2], screen);
         break;
     case 3:
         if ((D_87F119DC->unk_0C << 2) < 0) {
-            func_8002781C(0xCF0D, ((u8 *)D_87E1EC88)[2], screen);
+            Audio_PlaySoundForPlayer(0xCF0D, ((u8 *)D_87E1EC88)[2], screen);
             D_87F119DC->unk_0C &= ~0x20000000;
         }
         break;

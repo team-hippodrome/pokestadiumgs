@@ -419,7 +419,7 @@ void func_8AF0CA00(s16 arg0) {
     }
     D_8AF2ED00 = Pokemon_GetType1(arg0);
     D_8AF2ED02 = Pokemon_GetType2(arg0);
-    D_8AF2D594 = func_80064800(arg0);
+    D_8AF2D594 = Pokemon_GetLearnset(arg0);
     _bzero((s32 *)D_8AF2D5C8, 0x190);
     D_8AF2E89C = 0;
     while (1) {
@@ -526,7 +526,7 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
     _bzero(D_8AF2D758, 0x190);
     D_8AF2E89E = 0;
     Text_GetString(0, arg1 - 1);
-    D_8AF2D594 = func_80064800(arg1);
+    D_8AF2D594 = Pokemon_GetLearnset(arg1);
     while (1) {
         b0 = D_8AF2D594[0];
         b1 = D_8AF2D594[1];
@@ -569,7 +569,7 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
     }
     if (func_8AF00020() != 0) {
         Text_GetString(0, arg0 - 1);
-        D_8AF2D594 = func_80064800(arg0);
+        D_8AF2D594 = Pokemon_GetLearnset(arg0);
         while (1) {
             b0 = D_8AF2D594[0];
             b1 = D_8AF2D594[1];
@@ -648,7 +648,7 @@ void func_8AF0D398(s16 arg0) {
     _bzero((s32 *)D_8AF2D8E8, 0xFA0);
     D_8AF2E8A0 = 0;
     for (i = 1; i < 0x3A; i++) {
-        if (func_80063CC4(id, i) != 0) {
+        if (Pokemon_CheckGen1MachineTable(id, i) != 0) {
             move = func_80063014(i);
             type = Move_GetType(move);
             learnset = func_8AF0D29C(move);
