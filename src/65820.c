@@ -191,8 +191,8 @@ loop:
     case 11: func_800354B4(2, 0, 0); func_800355E4(0x2A); Game_State11_Options(); break;
     case 12: func_800354B4(0x1E, 0, 0); Game_State12_Nop(); break;
     case 13: func_800684F0(); break;
-    case 14: func_80069370(); break;
-    case 15: func_80069900(); break;
+    case 14: Game_State14_Run(); break;
+    case 15: Game_State15_Run(); break;
     case 16: func_80068E14(); break;
     case 18: Game_State18_Run(); break;
     case 19: func_800355E4(0x44); Game_State19_Run(); Game_SetState(2); break;

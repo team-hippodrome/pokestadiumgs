@@ -138,7 +138,7 @@ void StageLoader_SetupFrame(void) {
     }
     Gfx_SetScissorRect(&D_800D0510, 0, 0, ((StageContextRecord *)(u32)D_800D0554)->width, ((StageContextRecord *)(u32)D_800D0554)->height);
     StageFade_Update();
-    if (D_80087230 != 0) { func_8000B0F0(); }
+    if (D_80087230 != 0) { print_profiler_metrics(); }
     TextRenderer_FlushQueuedStrings(&D_800D0510, StageContext_IsHighResolution());
     if (D_80087230 != 0) { draw_profiler(D_80087230 - 1); }
     if (D_80087230 != 0) { if (D_80087234 != 0) { func_800034E4(&D_800D0510); } }

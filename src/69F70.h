@@ -14,10 +14,10 @@ typedef struct SceneContext69900 {
 
 
 /* Function prototypes */
-void func_80069370(void);
-s32 func_800697B8(void);
-void func_80069868(void);
-void func_80069900(void);
+void Game_State14_Run(void);
+s32 Game_RunEnding(void);
+void Game_RunPrizeAward(void);
+void Game_State15_Run(void);
 
 
 s32 func_80069750(s32 arg0);

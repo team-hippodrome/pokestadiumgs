@@ -19,7 +19,10 @@ extern s32 func_8006A2EC(void);
 
 extern u8 fragment27_ROM_START[];
 
-void func_80069370(void) {
+/* Game state 14 (entered from the main menu areas, result 1): battle setup in
+ * mode 0x500, then battle prep, battle order select and the battle engine in a
+ * loop until the setup reports the end. */
+void Game_State14_Run(void) {
     u32 state;
     s32 temp;
     SceneContext69900 *context;
@@ -116,13 +119,15 @@ s32 func_80069750(s32 arg0) {
     return arg0;
 }
 
-/* mkdraft:func_800697B8 begin */
+/* mkdraft:Game_RunEnding begin */
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_82E00000;
 extern u8 fragment67_ROM_START[];
 extern u8 fragment68_ROM_START[];
 
-s32 func_800697B8(void) {
+/* Runs the ending: the demo scenes fragment in mode 2, then the credits
+ * (fragment 66). Returns 1 when the credits finished with a nonzero result. */
+s32 Game_RunEnding(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
     s32 seg1;
     s32 seg2;
@@ -141,14 +146,16 @@ s32 func_800697B8(void) {
     }
     return var_v1;
 }
-/* mkdraft:func_800697B8 end */
+/* mkdraft:Game_RunEnding end */
 
 extern s32 func_800354B4(s32, s32, s32);
 extern void (*Fragment_Load(s32, u8 *, u8 *))(void);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_83400000;
 
-void func_80069868(void) {
+/* Runs the prize Pokemon award fragment (fragment 58) with the minigame shared
+ * library loaded. */
+void Game_RunPrizeAward(void) {
     // FAKE: a one-element array preserves the retail halfword packet stack slot.
     s16 var_v0[1];
 
@@ -170,7 +177,10 @@ extern u8 fragment68_ROM_START[];
 extern u8 fragment15_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
-void func_80069900(void) {
+/* Game state 15 (Stadium select result 6): battle setup in mode 0x600, opening
+ * demo scene, team entry, battle prep, battle order select and the battle
+ * engine for each round, then the ending or prize award when it is won. */
+void Game_State15_Run(void) {
     s32 state;
     s32 temp;
     s32 selected;
@@ -267,7 +277,7 @@ void func_80069900(void) {
             }
             break;
         case 15:
-            if (func_800697B8() != 0) {
+            if (Game_RunEnding() != 0) {
                 state = 0x10;
             } else {
                 state = 0;
@@ -277,7 +287,7 @@ void func_80069900(void) {
         case 16:
             state = 0;
             flag = 1;
-            func_80069868();
+            Game_RunPrizeAward();
             break;
         }
         main_pool_pop_state(0x62746C70);

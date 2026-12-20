@@ -723,7 +723,7 @@ void func_826053A4(void *arg0, void *arg1) {
     // Record views into the state block. The address needs the deref-then-
     // subscript form: uopt lowers a genuine array subscript as addu rd,base,index,
     // while "base + index * stride" puts the scaled index in rs.
-    //@matching_notes/spool/func_8000AA2C.meta
+    //@matching_notes/spool/draw_profiler_mode_0.meta
     data = (u8 *)&(*(u8 (*)[1][0x16])state)[*(s16 *)((u8 *)arg1 + 2)] + 0x1C;
     rec = *(s16 *)((u8 *)arg1 + 2) * 0x428 + *(u8 **)((u8 *)arg0 + 0x110) + 0xB0;
     other = *(s16 *)(state + 0x88);
