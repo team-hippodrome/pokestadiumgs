@@ -557,7 +557,7 @@ void Geo_NodeShadowContext(unk_func_800384C0 *arg0) {
         D_80124F68.top++;
         func_800390D8(NULL);
         func_8003D888(0, D_80124F68.stack[D_80124F68.top]);
-        func_8003DA20((s32)D_1000D90, 1);
+        GeoRender_SubmitDisplayList((s32)D_1000D90, 1);
         D_80124F68.top--;
     }
     // FAKE: alias write of D_80094920 (the word after D_8009491C); the named form
@@ -743,7 +743,7 @@ void Geo_PrepareAnimatedPart(s32 root) {
 void Geo_NodeDisplayListPart(S1_unk_D_86002F34_alt7 *arg0) {
     if (arg0->unk_18 != 0) {
         GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124D68[arg0->unk_1C]);
-        func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0);
+        GeoRender_SubmitDisplayList((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0);
     }
     Geo_ProcessNodeChildren(arg0);
 }
@@ -793,7 +793,7 @@ void Geo_NodeModelPart(void *root) {
 /* Pushes the node's matrix, draws its display list (after the node callback with
  * event 5), processes the children and pops the matrix. Same as Stadium 1's
  * Geo_NodeDisplayListMatrix. */
-void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D_80124F68.top; GeoRender_PushMultipliedMatrix(&arg0->unk_1C, 0); if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) { GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]); if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00); func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
+void Geo_NodeDisplayListMatrix(S1_unk_D_86002F34_alt8 *arg0) { s32 *counter = &D_80124F68.top; GeoRender_PushMultipliedMatrix(&arg0->unk_1C, 0); if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) { GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]); if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00); GeoRender_SubmitDisplayList((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0); } Geo_ProcessNodeChildren(arg0); *counter = *counter - 1; }
 
 /* Pushes a camera-facing, scaled matrix built from the view matrix, draws the
  * node's display list and processes the children. Same as Stadium 1's
@@ -806,7 +806,7 @@ void Geo_NodeScale(S1_unk_D_86002F34_alt9 *arg0) {
     if (arg0->unk_18 != 0 || arg0->unk_00.unk_10 != 0) {
         GeoRender_SubmitMaterial(arg0->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]);
         if (arg0->unk_00.unk_10 != 0) arg0->unk_00.unk_10(5, &arg0->unk_00);
-        func_8003DA20((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0);
+        GeoRender_SubmitDisplayList((s32)arg0->unk_18, (arg0->unk_00.unk_02 & 4) != 0);
     }
     Geo_ProcessNodeChildren(arg0);
     D_80124F68.top--;
@@ -819,7 +819,7 @@ void Geo_NodeDisplayList(S1_unk_func_80011B94 *arg0) {
         GeoRender_SubmitMaterial(root->unk_00.unk_03, D_80124F68.stack[D_80124F68.top]);
         callback = (s32)root->unk_00.unk_10;
         if (callback != 0) ((void (*)(s32, void *))callback)(5, root);
-        func_8003DA20((s32)root->displayList, (root->unk_00.unk_02 & 4) != 0);
+        GeoRender_SubmitDisplayList((s32)root->displayList, (root->unk_00.unk_02 & 4) != 0);
     }
     Geo_ProcessNodeChildren(root);
 }
@@ -925,7 +925,7 @@ void Geo_NodeShadow(S1_unk_D_86002F34_alt12 *node) {
         }
         gDPSetFogColor(D_800D0510++, 255, 255, 255, 0);
         gDPSetPrimColor(D_800D0510++, 0, D_8009491C->materialAlpha, 255, 255, 255, 255);
-        func_8003DA20((u32)commands & 0x1FFFFFFF, 1);
+        GeoRender_SubmitDisplayList((u32)commands & 0x1FFFFFFF, 1);
         Geo_ProcessNodeChildren(node);
         D_80124F68.top--;
     }

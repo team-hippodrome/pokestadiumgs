@@ -1230,7 +1230,7 @@ void Geo_NodeAnimatedPart(s32 root) ;
 void Geo_PrepareAnimatedPart(s32 root) ;
 
 extern void GeoRender_SubmitMaterial(s16, Mtx *);
-extern void func_8003DA20(s32, s32);
+extern void GeoRender_SubmitDisplayList(s32, s32);
 void Geo_NodeDisplayListPart(S1_unk_D_86002F34_alt7 *arg0) ;
 
 extern void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *, u16, s32);
@@ -1299,13 +1299,13 @@ struct S1_arg1_func_81407874_014_000_010 {
       u8 unk_0E;
       u8 unk_0F;
 };
-void func_8003CA30(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) ;
+void GeoRender_SetCombineMode(Gfx* arg0, S1_arg1_func_81407874_014_000_010* arg1) ;
 
 extern S1_arg1_func_81407874_014_000_010 D_80094AAC[];
 void func_8003CB3C(Gfx *arg0, u8 arg1, u8 arg2) ;
 
 extern s32 D_801261A8;
-void func_8003CBD4(void) ;
+void GeoRender_SyncMaterialState(void) ;
 
 typedef struct SceneMaterialState {
     s32 unknown00;
@@ -1328,7 +1328,7 @@ extern s32 D_801261A4;
 extern s32 D_800949A4[][11];
 void GeoRender_SetRenderMode(void) ;
 
-s32 func_8003CD58(s32 arg0) ;
+s32 GeoRender_IsUntexturedMode(s32 arg0) ;
 
 void GeoRender_ApplyMaterialState(void) ;
 
@@ -1359,9 +1359,9 @@ typedef struct {
 void GeoRender_SetPrimitiveColor(ScenePrimitiveColor *node) ;
 
 extern void func_8003D188_batch_decl_marker(void);
-void func_8003D188(u8 *arg0) ;
+void GeoRender_SetCombineTableEntry(u8 *arg0) ;
 
-void func_8003D1F8(s32 arg0) ;
+void GeoRender_DisableTexture(s32 arg0) ;
 
 typedef struct {
     u8 format;
@@ -1389,7 +1389,7 @@ void GeoRender_SelectMaterialSlot(s16 slot) ;
 extern SceneMaterialParameters D_801261B0;
 void func_8003D7B8(s16 arg0) ;
 
-s16 func_8003D808(s16 arg0) ;
+s16 GeoRender_NormalizeTextureFormat(s16 arg0) ;
 
 extern s32 D_800949A0;
 extern void GeoRender_SelectMaterialSlot(s16);
@@ -1398,7 +1398,7 @@ extern void GeoRender_BindTexture(SceneMaterialParameters *);
 void GeoRender_SubmitMaterial(s16 format, Mtx *matrix) ;
 
 extern u32 Memmap_GetFragmentVaddr(Gfx **);
-void func_8003DA20(s32 arg0, s32 arg1) ;
+void GeoRender_SubmitDisplayList(s32 arg0, s32 arg1) ;
 
 void GeoRender_SetMaterialParams(S1_Color_RGBA8_u32 color, u8 level, u32 flags) ;
 
