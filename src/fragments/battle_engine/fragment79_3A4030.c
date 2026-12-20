@@ -1018,9 +1018,9 @@ void BattleSnapshot_AdvanceSideChanges(void) {
         }
     }
 }
-extern void func_8002B5B0(u8, u32);
+extern void Announcer_CommentOnSendOut(u8, u32);
 extern void func_8002B490(u8);
-extern void func_8002BE44(u8);
+extern void Announcer_CommentOnRemoval(u8);
 extern void func_8002C2A0(u16);
 
 void func_84137404(u8 arg0, u16 arg1) {
@@ -1032,7 +1032,7 @@ void func_84137404(u8 arg0, u16 arg1) {
     case 22:
     case 39:
     case 69:
-        func_8002B5B0(arg0, D_84195208[arg0][0]);
+        Announcer_CommentOnSendOut(arg0, D_84195208[arg0][0]);
         break;
     case 17:
     case 19:
@@ -1041,7 +1041,7 @@ void func_84137404(u8 arg0, u16 arg1) {
         func_8002B490(arg0);
         break;
     case 111:
-        func_8002BE44(arg0);
+        Announcer_CommentOnRemoval(arg0);
         break;
     default:
         func_8002C2A0(arg1);
@@ -1049,14 +1049,14 @@ void func_84137404(u8 arg0, u16 arg1) {
     }
 }
 extern void func_84137404(u8, u16);
-extern void func_8002C2E0(u8);
+extern void Announcer_CommentOnTurnResult(u8);
 void func_841374D0(void *arg0) {
     s32 i;
 
     for (i = 0; i < *(u8 *)((u8 *)arg0 + 0x182); i++) {
         func_84137404(*(u8 *)((u8 *)arg0 + 0x180), *(u16 *)((u8 *)arg0 + 0x184 + i * 2));
     }
-    func_8002C2E0(*(u8 *)((u8 *)arg0 + 0x180));
+    Announcer_CommentOnTurnResult(*(u8 *)((u8 *)arg0 + 0x180));
 }
 void func_8413753C(void *arg0) {
     func_84147228(0x11, 0U, 0, 6, (s32)(*(u8 *)((u8 *)(arg0) + (0x80))));
@@ -1337,7 +1337,7 @@ void func_84138364(u8 arg0) {
 }
 extern s32 D_84186170;
 extern void func_8002B47C(u16, u16);
-extern void func_8002AAFC(s32);
+extern void Announcer_UpdateBattleState(s32);
 extern void func_80023A3C(s32, s32, s32);
 extern void func_84147228(u8, u8, u8, u8, s32);
 extern struct unk_D_84195248 D_84195248[2];
@@ -1351,7 +1351,7 @@ void func_841383B4(u8 arg0, u8 arg1, u8 arg2) {
     D_84195278 = 4;
     func_8002B47C(*(u16 *)((u8 *)&D_8419A008 + 0xE), *(u16 *)((u8 *)&D_8419A008 + 0x10));
     if (D_84186170 != 0)
-        func_8002AAFC(1);
+        Announcer_UpdateBattleState(1);
     i = 0;
     do {
         func_84138364((u8)i);
@@ -2679,7 +2679,7 @@ void Battle_UpdatePhase(void) {
             func_84147228(23, 0, 0, 4, 4);
         }
         if (D_84186158 != 0) {
-            func_8002AAFC(0);
+            Announcer_UpdateBattleState(0);
             func_8413C500();
             func_80023A3C(52, 0, 0);
             func_8413C6AC(D_841951F0->unk_9C6, 104);
@@ -2695,7 +2695,7 @@ void Battle_UpdatePhase(void) {
         if (D_84195248[0].active == 0 || D_84195248[1].active == 0)
             break;
         D_8419A0A1++;
-        func_8002AAFC(0);
+        Announcer_UpdateBattleState(0);
         *(u16 *)(D_84195280 + 19206) = 0;
         D_84195280[19202] = 0;
         if (D_8419A006 < 2)
@@ -3079,7 +3079,7 @@ extern s32 GbSave_GetPresentPortMask(void);
 extern void Battle_LoadPlayerDeck(u8);
 extern void BattleParty_InitializeFallbackTeam(u8);
 extern void func_84138530(u8, u8 *);
-extern void func_8002A830(void *);
+extern void Announcer_AttachBattleState(void *);
 extern s32 func_80001FF0(void);
 extern void *D_841951F8[];
 void Battle_InitState(s32 arg0, u8 *arg1) {
@@ -3159,7 +3159,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
         Battle_InitializeSideDisplayStates();
         BattleSnapshot_InitializeBuffer();
         func_84138658();
-        func_8002A830(D_841951F0);
+        Announcer_AttachBattleState(D_841951F0);
         D_84195210[0] = 1;
         D_84195210[1] = 1;
         D_8419A005 = 0;

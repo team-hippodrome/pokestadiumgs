@@ -27,7 +27,7 @@ void func_80021ED8(s32 arg0) {
     entered_3E = 0;
     entered_7 = 0;
     if (arg0 != 0x12C) {
-        func_8002A25C();
+        Announcer_Reset();
         if (D_80090BA8 != 0) {
             func_80025294(0x10014, 0, 0);
             D_80090BA8 = 0;

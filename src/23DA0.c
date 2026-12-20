@@ -25,7 +25,7 @@ void func_800231A0(u32 arg0, u32 arg1, u32 arg2) {
         return;
     }
     if ((arg2 == 0 || arg2 == 2) && D_80090B60 != 4 && flag == 0) {
-        func_8003121C(D_80091B00, arg0, arg1);
+        Announcer_CommentOnMove(D_80091B00, arg0, arg1);
     }
     if (D_80091B00 == 1) {
         if (arg2 == 0 || arg2 == 2) {

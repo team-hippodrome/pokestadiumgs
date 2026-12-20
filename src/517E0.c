@@ -9,7 +9,7 @@
 
 extern void func_8004C594();
 extern void Save_GetOptions();
-extern void func_8002A7E8();
+extern void Announcer_SetEnabled();
 extern s32 Save_EnsureBankLoaded(s32 arg0);
 /* Boot-time save setup inside main pool state 'BKUP': formats the 14 default names (text 0x41
  * entry 1 with numbers 1-14) into D_801281F0, loads save bank 3 and applies the saved sound
@@ -29,9 +29,9 @@ void Save_InitAtBoot(void) {
     Save_GetOptions(&local);
     func_80025C50(func_80035160(local.a));
     if (local.b & 1) {
-        func_8002A7E8(1);
+        Announcer_SetEnabled(1);
     } else {
-        func_8002A7E8(0);
+        Announcer_SetEnabled(0);
     }
     main_pool_pop_state(0x424B5550);
 }

@@ -335,10 +335,10 @@ u16 Audio_FilterRecentSoundId(u16 arg0) ;
 
 void Audio_RemoveRecentSoundAt(u16 arg0) ;
 
-extern void func_800314D4(s32);
+extern void Audio_QueueCommand(s32);
 // The first halfword's low byte counts the following 16-bit sound IDs.
-//@asm/us/nonmatchings/229E0/func_80028ADC.s
-extern s32 func_80028ADC(const void *sound_candidates);
+//@asm/us/nonmatchings/229E0/Announcer_SelectLineAvoidingRecent.s
+extern s32 Announcer_SelectLineAvoidingRecent(const void *sound_candidates);
 void func_80028CA8(const void *sound_candidates);
 void func_80028CA8_padding(void) ;
 void func_80028CA8_padding2(void) ;
@@ -356,8 +356,8 @@ void func_80028EA8(void) ;
 extern s32 gAudioCommandQueue[10];
 
 // Battle event queue and its response snapshots at 0x800D1AB8, directly after
-// gAudioCommandQueue; func_8002C2A0 appends to event_queue and func_8002C2E0 drains it.
-// The queue is its own symbol: func_8002C2E0 walks it with a pointer that starts at
+// gAudioCommandQueue; func_8002C2A0 appends to event_queue and Announcer_CommentOnTurnResult drains it.
+// The queue is its own symbol: Announcer_CommentOnTurnResult walks it with a pointer that starts at
 // 0x800D1AB8 (displacement 0), which a field at offset 40 of a larger struct does not
 // produce. Legacy address labels refer to the fields through linker_scripts/us/aliases.ld.
 //@src/290C0.c
@@ -384,11 +384,11 @@ void func_8002A7A8(s32 arg0, s32 arg1) ;
 
 extern s8 D_80091A0C;
 
-void func_8002A7E8(s32 arg0) ;
+void Announcer_SetEnabled(s32 arg0) ;
 
 extern s8 D_80091A10;
 
-void func_8002A80C(s32 arg0) ;
+void Announcer_SetActive(s32 arg0) ;
 
 extern s32 D_800D2630;
 
@@ -400,16 +400,16 @@ void func_8002A9CC(s32 arg0) ;
 
 extern u8 *D_800D1B78[];
 extern u8 *D_800D1B80[];
-void func_8002A9D8(void) ;
+void Announcer_DebugPrintParties(void) ;
 
 extern s8 D_80091A18;
 void func_8002AAD0(u8 arg0) ;
 
-extern void func_8002A25C();
+extern void Announcer_Reset();
 extern void func_80024180();
 
 extern void func_80023A3C(s32, s32, s32);
-extern void func_8002AAFC(s32);
+extern void Announcer_UpdateBattleState(s32);
 
 void func_8002B43C(void) ;
 
@@ -430,7 +430,7 @@ void func_8002C2A0(unsigned short arg0)
 ;
 
 extern s32 D_800D1A90[];
-void func_800314D4(s32 arg0) ;
+void Audio_QueueCommand(s32 arg0) ;
 
 void func_80031530(u16 a) ;
 

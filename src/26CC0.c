@@ -10,7 +10,7 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
     Color_80026938 *entry;
 
     force = 0;
-    func_8002AAFC(0);
+    Announcer_UpdateBattleState(0);
     D_80090220 = 0;
     D_80090A54 = 0;
     AudioThread_QueueCmdS32(0x83040000, 0);
@@ -60,7 +60,7 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
             } else {
                 D_80090BA0 = D_80090B6C;
             }
-            func_8002A80C(entry->third);
+            Announcer_SetActive(entry->third);
             func_8002A7A8(category, request);
             D_80090B94 = category;
             D_80090B98 = request;

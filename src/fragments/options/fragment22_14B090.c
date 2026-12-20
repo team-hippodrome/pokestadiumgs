@@ -13,7 +13,7 @@ extern void Save_CommitTypedRecord(s32, s32);
 extern void func_82701300(void *, u8 *, s32);
 
 extern Fragment22RowOptionCounts D_82703280;
-extern void func_8002A7E8(s32);
+extern void Announcer_SetEnabled(s32);
 
 s32 func_82700DD0(s32 value) {
     OSIntMask old_mask;
@@ -220,12 +220,12 @@ void func_82701300(void *arg0, u8 *arg1, s32 arg2) {
                 if (arg1[1] & 1) {
                     *(s16 *)((u8 *)entry + 0x20) = 0;
                     if (arg2 != 0) {
-                        func_8002A7E8(one);
+                        Announcer_SetEnabled(one);
                     }
                 } else {
                     *(s16 *)((u8 *)entry + 0x20) = 1;
                     if (arg2 != 0) {
-                        func_8002A7E8(0);
+                        Announcer_SetEnabled(0);
                     }
                 }
                 break;
@@ -460,7 +460,7 @@ void func_82701978(Fragment22Menu *menu) {
             } else {
                 enabled = 0;
             }
-            func_8002A7E8(enabled);
+            Announcer_SetEnabled(enabled);
             func_800226C0(18);
             break;
         case 3:

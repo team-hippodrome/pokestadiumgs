@@ -957,7 +957,7 @@ void func_8000DDC0(void) {
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80031450.s")
 
-#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_800314D4.s")
+#pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/Audio_QueueCommand.s")
 
 #pragma GLOBAL_ASM("asm/jp/nonmatchings/C1E0/func_80031524.s")
 
