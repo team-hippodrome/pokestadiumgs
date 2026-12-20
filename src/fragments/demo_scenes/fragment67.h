@@ -98,7 +98,7 @@ typedef struct unk_D_8291A7C0_000_004 {
     /* 0x003 */ char unk_003[0x17];
     /* 0x01A */ s16 modelId; // func_8003F114's model argument
     /* 0x01C */ u8 unk_01C;
-    /* 0x01D */ u8 alpha; // func_8003F4DC stores it; func_8003F114 resets it to 0xFF
+    /* 0x01D */ u8 alpha; // SceneObject_SetMaterialAlpha stores it; func_8003F114 resets it to 0xFF
     /* 0x01E */ char unk_01E[0x12];
     /* 0x030 */ f32 scale[3]; // func_8290A6F4 sets all three to the func_8004B888 factor for the model
     /* 0x03C */ char unk_03C[4];

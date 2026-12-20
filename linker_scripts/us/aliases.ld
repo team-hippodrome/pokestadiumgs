@@ -1842,3 +1842,4 @@ sSuspendPromptSelection = D_82210C3A;
 sSuspendDeleteSelection = D_82210C3C;
 sSuspendBattleData = D_82210C40;
 sSuspendPanels = D_82210C44;
+func_8003F4DC = SceneObject_SetMaterialAlpha;

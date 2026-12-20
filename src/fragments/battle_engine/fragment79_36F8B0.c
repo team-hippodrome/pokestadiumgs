@@ -224,8 +224,8 @@ void func_841003AC(s32 arg0) {
         Audio_SetChannelGroupCounts(0xFF, 0xFF, 0xFF, 0);
         func_8003F454(handle1, 0xFF, 0xFF, 0xFF, 0);
         func_8003F454(handle2, 0xFF, 0xFF, 0xFF, 0);
-        func_8003F4DC((u8 *)handle1, 0xFF);
-        func_8003F4DC((u8 *)handle2, 0xFF);
+        SceneObject_SetMaterialAlpha((u8 *)handle1, 0xFF);
+        SceneObject_SetMaterialAlpha((u8 *)handle2, 0xFF);
     }
 
     for (i = 0; i < PARTICLE_COUNT; i++, record += sizeof(Particle)) {
@@ -450,7 +450,7 @@ void func_84100C68(u8 *arg0) {
             } else if (anim[0]->pad_00[0] == 1) {
                 env = func_841009D8(envBuf, anim, index);
             }
-            func_8003F4DC(D_84190194, env[3]);
+            SceneObject_SetMaterialAlpha(D_84190194, env[3]);
         }
     }
 }

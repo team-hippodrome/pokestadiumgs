@@ -114,7 +114,11 @@ void func_8003F498(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Color_SetRGBA((Color_RGBA8 *)&((S1_unk_D_86002F58_004_000 *)(u32)arg0)->unk_0A0, arg1 & 0xFF, arg2 & 0xFF, arg3 & 0xFF, (u8) (s32) arg4);
 }
 
-void func_8003F4DC(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
+/*
+ * Sets materialAlpha of the scene object (S1_unk_D_86002F58_004_000) to value.
+ * Called by func_841003AC and func_84100C68 (//@src/fragments/battle_engine/fragment79_36F8B0.c).
+ */
+void SceneObject_SetMaterialAlpha(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->materialAlpha = value; }
 
 void func_8003F4E8(S1_unk_D_86002F58_004_000 *arg0, u8 value) { arg0->textureMode = value; }
 
@@ -227,8 +231,17 @@ void func_8003F818(SceneBackgroundRequest *arg0, SceneLoadContext *arg1) {
     arg0->context = arg1;
 }
 
+/*
+ * Queues a SceneBackgroundRequest: sets flag 0x80, stores value1 in source and value2 in background.
+ * PokeIcon_RequestBackgroundForObject (same file) acts on a request once flag 0x80 is set.
+ * Called by func_84103640, func_84103694 and func_841036E8 (//@src/fragments/battle_engine/fragment79_372DE0.c).
+ */
 void func_8003F84C(SceneBackgroundRequest *arg0, u32 value1, u32 value2) { arg0->flags |= 0x80; arg0->source = value1; arg0->background = value2; }
 
+/*
+ * Clears flag 0x10 of a SceneBackgroundRequest. PokeIcon_RequestBackgroundForObject (same file) also clears it.
+ * Called by func_8410373C (//@src/fragments/battle_engine/fragment79_372DE0.c).
+ */
 void func_8003F864(SceneBackgroundRequest *arg0) { arg0->flags = (u8)(arg0->flags & ~0x10); }
 
 void PokeIcon_RequestBackgroundForObject(SceneBackgroundRequest *request) {
@@ -250,6 +263,10 @@ void func_8003F904(SceneBackgroundRequest *arg0) {
     }
 }
 
+/*
+ * Returns value % 9. Used as a model variant index for entity kind 0xEB by func_8003F970 (same file).
+ * Called by func_8003F970 (same file) and func_8004C8C0 (//@src/4CC20.c, through an extern declaration).
+ */
 s32 func_8003F954(u16 value) { return value % 9; }
 
 s32 func_8003F970(s32 arg0, u16 arg1) {
