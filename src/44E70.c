@@ -287,7 +287,7 @@ void Gfx_LoadTextureTile(s32 image, s32 format, s32 size, u32 width, u32 height,
 
 /*
  * Returns arg0 divided by arg1, rounded up (integer quotient plus one when there is a remainder).
- * Called by func_82304608 and func_82304F5C (//@src/fragments/cup_select/fragment19_124E40.c).
+ * Called by CupSelect_DrawBannerSprite and CupSelect_DrawCursorGlowSprite (//@src/fragments/cup_select/fragment19_124E40.c).
  */
 s32 Math_CeilDivide(s32 arg0, s32 arg1) {
     s32 temp_lo;
@@ -303,7 +303,7 @@ s32 Math_CeilDivide(s32 arg0, s32 arg1) {
 
 /*
  * Returns arg1 / arg0 with the low bit cleared, i.e. the quotient rounded down to an even value.
- * Called by func_82304608 and func_82304F5C (//@src/fragments/cup_select/fragment19_124E40.c).
+ * Called by CupSelect_DrawBannerSprite and CupSelect_DrawCursorGlowSprite (//@src/fragments/cup_select/fragment19_124E40.c).
  */
 s32 func_80046540(s32 arg0, s32 arg1) {
     return (arg1 / arg0) & ~1;
