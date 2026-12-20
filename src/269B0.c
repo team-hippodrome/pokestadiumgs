@@ -83,6 +83,16 @@ void Audio_InitializeBufferMemory(void *buffer) {
 
  void func_8002602C(void) { s32 mask; AudioThread_QueueCmdS32(0x83030000, 0); mask = osSetIntMask(1); D_80090B8C = 0; osSetIntMask(mask); }
 
+/*
+ * If arg0 is nonzero and below 0xFC, calls func_80034E5C with arg0 - 1 as both arguments. Otherwise
+ * does nothing.
+ * Called by Pokedex and minigame fragments: func_88300B48 (//@src/fragments/pokedex/fragment32_1B1330.c),
+ * func_88305CA8 (//@src/fragments/pokedex/fragment32_1B6E40.c), func_8840104C
+ * (//@src/fragments/pokedex_model_viewer/fragment33_code.c), func_88900F54
+ * (//@src/fragments/lab_widget_tree/fragment38_1D5610.c), func_8AB016E4
+ * (//@src/fragments/pokemon_quiz/fragment45_2251A0.c) and func_8AF03878
+ * (//@src/fragments/earls_pokemon_academy/fragment44_1F1850.c).
+ */
 void func_80026068(u32 arg0) {
     s32 temp_a1;
 
