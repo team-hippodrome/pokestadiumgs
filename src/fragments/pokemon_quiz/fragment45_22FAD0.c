@@ -1167,7 +1167,7 @@ s32 func_8AB0D08C(s32 arg0) {
         Text_FormatString(D_8AB126A8, 0x100, 0x39, 4);
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
         func_80021ED8(0x37);
-        func_80027774(0xCA0F, 0x24);
+        Audio_PlaySoundWithKind(0xCA0F, 0x24);
         D_8AB126A0 = 0;
         break;
     case 1:
@@ -1213,7 +1213,7 @@ s32 func_8AB0D20C(s32 arg0) {
         *(u16 *)((u8 *)D_8AB11D00 + 2) = *(u16 *)((u8 *)D_8AB11D00 + 2) | 1;
         func_8AB007E0();
         func_80021ED8(0x39);
-        func_80027774(0xCA0F, 0x24);
+        Audio_PlaySoundWithKind(0xCA0F, 0x24);
         break;
     case 1:
         timer_value = (*timer) + 1;

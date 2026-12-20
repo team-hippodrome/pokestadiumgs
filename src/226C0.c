@@ -118,7 +118,7 @@ value_selected:
     if (second_value > 0 && second_value < 3) {
         D_80090A54 = D_80090A54 + 1;
     }
-    func_80027490();
+    Audio_UpdateSoundEvents();
     Audio_UpdateDeferredSounds();
     Audio_UpdateCommandQueue();
     func_800239C8();

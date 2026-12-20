@@ -181,7 +181,7 @@ extern Color_80026938 D_80090AD0[];
 void func_80026938(u16 arg0) ;
 
 extern u16 D_800D19A0[];
-extern f32 func_80026990(u8);
+extern f32 Audio_GetRandomScale(u8);
 void Audio_DebugSampleHistogram(u8 mode) ;
 
 #pragma pack(1)
@@ -202,9 +202,9 @@ typedef struct AudioChannelEvent {
     f32 scale;
     u8 unknown14[4];
 } AudioChannelEvent;
-extern void func_80026ED8(u8);
+extern void Audio_ReleaseEventSlot(u8);
 extern u8 Audio_SetupEventVoice(AudioChannelEvent *, u8);
-extern s32 func_8002738C(u8);
+extern s32 Audio_NextChannelIndex(u8);
 
 extern u8 D_800918E8;
 extern s32 Audio_ConfigureEventChannel(AudioChannelEvent *, u8);
@@ -213,7 +213,7 @@ void Audio_ProcessChannelEvent(AudioChannelEvent *event, s32 arg1) ;
 
 s32 Audio_ConfigureEventChannel(AudioChannelEvent *event, u8 request) ;
 
-void func_80026ED8(u8 arg0) ;
+void Audio_ReleaseEventSlot(u8 arg0) ;
 
 extern s32 Audio_SelectEventChannel(void *, u8);
 extern u8 D_80090BC1[];
@@ -222,7 +222,7 @@ u8 Audio_SetupEventVoice(AudioChannelEvent *arg0, u8 request) ;
 
 typedef struct { u8 unknown00[6]; u16 mask; } AudioChannelMask;
 typedef struct { s32 w0; s32 w4; s32 w8; } Candidate27F7CRecord;
-// 16 sound effect channel records (12 bytes each), indexed by channel; func_80027F7C resets each to D_80090C78.
+// 16 sound effect channel records (12 bytes each), indexed by channel; Audio_ResetSoundSlots resets each to D_80090C78.
 extern Candidate27F7CRecord sSfxChannelRecords[];
 extern Candidate27F7CRecord D_80090C78;
 typedef struct { AudioChannelMask channels; u8 count; } AudioChannelGroup;
@@ -243,7 +243,7 @@ s32 Audio_SelectEventChannel(void *arg0, u8 request) ;
 
 u8 Audio_FindEnabledChannel(AudioChannelMask *state, u8 channel, u8 advance) ;
 
-s32 func_8002738C(u8 channel) ;
+s32 Audio_NextChannelIndex(u8 channel) ;
 
 u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *state, u8 channel) ;
 
@@ -266,7 +266,7 @@ s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) ;
 typedef AudioChannelEvent ResourceContext_80027774;
 extern void Audio_BuildAndDispatchSoundEvent(u16, s32, ResourceContext_80027774 *);
 extern u8 D_80090D04[];
-void func_80027774(u16 arg0, u8 arg1) ;
+void Audio_PlaySoundWithKind(u16 arg0, u8 arg1) ;
 
 extern void func_8002781C(u16 resource_id, u8 mode, ...);
 void func_800277C4(u16 resource_id, u8 mode) ;
@@ -280,19 +280,19 @@ extern u8 D_80090D31[];
 // Decode the request, adjust its channel mask, and dispatch nonempty events.
 void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_80027774 *event) ;
 
-extern void func_80027E30(void);
+extern void Audio_StartSoundEngine(void);
 extern void func_80027F4C(void);
 
 // credit to https://decomp.me/scratch/eFWz0
-void func_80027EE0(u16 arg0) ;
+void Audio_HandleEngineCommand(u16 arg0) ;
 
-extern void func_80027F7C();
+extern void Audio_ResetSoundSlots();
 extern s8 D_80090BB0;
 
-void func_80027F7C(void) ;
+void Audio_ResetSoundSlots(void) ;
 
 extern u8 D_8011F300;
-extern void func_80027EE0(u16);
+extern void Audio_HandleEngineCommand(u16);
 extern void Audio_PlayDefaultSound(u16);
 
 void func_80028014(void) ;

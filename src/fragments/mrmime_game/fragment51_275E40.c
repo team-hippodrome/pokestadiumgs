@@ -656,7 +656,7 @@ void func_863013C8(void)
     {
       if (!((D_87F119DC->unk_0C) & 0x01000000))
       {
-        func_80027A28(0x6F01, actor[3]);
+        Audio_PlayObjectSound(0x6F01, actor[3]);
         // FAKE: unreachable self-test; needed to keep the retail store
         // address register assignment.
         if ((!D_863075D8) && (!D_863075D8))
@@ -691,7 +691,7 @@ void func_863013C8(void)
       D_87F119DC->unk_0C |= 0x40000000;
       func_8003F210(&D_87F119DC->unk_24, 1);
       func_8003F210((*((s32 *) (((u8 *) actor) + 0x40))) + 0x24, 0);
-      func_80027A28(0x6F00, actor[3]);
+      Audio_PlayObjectSound(0x6F00, actor[3]);
     }
       break;
 
@@ -1410,7 +1410,7 @@ void func_86303974(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern void func_80027EE0(u16);
+extern void Audio_HandleEngineCommand(u16);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_87F09EBC(void *, void *);
 extern void func_87F06EAC(s32, void *, void *);
@@ -1432,7 +1432,7 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     } else {
         D_863075D8->unk_8FE0 = *(s8 *)((u8 *)D_863075D8->unk_0C + 0x2181);
     }
-    if (*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180) == 4) func_80027EE0(0xFFF);
+    if (*(u8 *)((u8 *)D_863075D8->unk_0C + 0x2180) == 4) Audio_HandleEngineCommand(0xFFF);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     display = func_800082E0(0, 0, 2, 1, 2, 1);
     ResourceManager_Init(291);
@@ -1462,6 +1462,6 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D);
     func_87F0F480(D_863075D8->unk_0C);
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return D_863075D8->unk_8F58;
 }

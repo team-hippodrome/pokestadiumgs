@@ -895,7 +895,7 @@ void func_86503178(s32 arg0) {
         if (D_86511690 >= 92.0f) {
             ACTOR_S32(0x3C) = 1;
         }
-        func_80027A28(0x1F01, (u8)arg0);
+        Audio_PlayObjectSound(0x1F01, (u8)arg0);
         return;
     }
     ACTOR_S32(0x80) = 0;
@@ -926,9 +926,9 @@ void func_86503178(s32 arg0) {
     ACTOR_F32(0x14) = height;
     ACTOR_S32(0x2C) = D_8650C5E4 + 2;
     if (ACTOR_S32(0x54) == 3) {
-        func_80027A28(0x1F0C, (u8)arg0);
+        Audio_PlayObjectSound(0x1F0C, (u8)arg0);
     } else {
-        func_80027A28(0x1F00, (u8)arg0);
+        Audio_PlayObjectSound(0x1F00, (u8)arg0);
     }
     if (height > 0.0f) {
         ratio = 92.0f - height;
@@ -999,7 +999,7 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
         *(s32 *)((u8 *)&D_86511698[index] + 0) = 0;
         if (D_86511690 < 100.0f) {
             D_86511698[index].animation = 7;
-            func_80027A28(0x1F0A, (u8)index);
+            Audio_PlayObjectSound(0x1F0A, (u8)index);
         }
         break;
     case 3:
@@ -1028,7 +1028,7 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
             if (D_8650C624 == 2) {
                 D_86511698[index].animation = 2;
                 D_86511698[index].pending = 1;
-                func_80027A28(0x1F0A, (u8)index);
+                Audio_PlayObjectSound(0x1F0A, (u8)index);
             }
         }
         if (D_86511698[index].result == 1) {
@@ -1046,7 +1046,7 @@ void Fragment53_UpdatePrimaryAnimationState(s32 arg0) {
         if (D_86511690 < 100.0f) {
             D_86511698[index].pending = 1;
             D_86511698[index].animation = 7;
-            func_80027A28(0x1F0A, (u8)index);
+            Audio_PlayObjectSound(0x1F0A, (u8)index);
         }
         break;
     }
@@ -1106,13 +1106,13 @@ void func_86503B98(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
             }
         }
         if ((state->animation == 2) && (((s32)arg1->unk_040.unk_08 >> 16) == 0x21) && (state->kind == 0x37)) {
-            func_80027A28(0x1F04, (u8)index);
+            Audio_PlayObjectSound(0x1F04, (u8)index);
         }
         if ((state->animation == 5) && (((s32)arg1->unk_040.unk_08 >> 16) == 0x35 || ((s32)arg1->unk_040.unk_08 >> 16) == 0x3C) && (state->kind == 0x37)) {
-            func_80027A28(0x1F04, (u8)index);
+            Audio_PlayObjectSound(0x1F04, (u8)index);
         }
         if ((state->animation == 7) && (((s32)arg1->unk_040.unk_08 >> 16) == 0x10 || ((s32)arg1->unk_040.unk_08 >> 16) == 0x16) && (state->kind == 0x37)) {
-            func_80027A28(0x1F04, (u8)index);
+            Audio_PlayObjectSound(0x1F04, (u8)index);
         }
         if ((((D_800CE060[index].buttonsPressed & 0x8000) && (*(s32 *)((u8 *)state + 0) == -1) && (*(s32 *)((u8 *)state + 8) == 0) && (D_8650C45C[index] == 0)) || ((D_8650C5E4 == *(s32 *)((u8 *)state + 0x1C)) && (*(s32 *)((u8 *)state + 0x1C) != 0))) && (D_8650C5EC == 1) && (D_8650C5E8 != -2) && (D_8650C610 == 0)) {
             *(s32 *)((u8 *)state + 0) = 2;

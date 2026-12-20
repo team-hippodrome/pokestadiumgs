@@ -947,7 +947,7 @@ s32 func_8AB0F5F8(s32 arg0) {
         }
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16) (*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         func_80021ED8(0x37);
-        func_80027774(0xCA0F, 0x24);
+        Audio_PlaySoundWithKind(0xCA0F, 0x24);
         func_8AB007E0();
         D_8AB126A0 = 0;
         break;

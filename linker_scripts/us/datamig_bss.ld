@@ -9,7 +9,7 @@
 
 SECTIONS
 {
-    /* Request ticks and signed command value used by func_80027634. The
+    /* Request ticks and signed command value used by Audio_UpdateRampRequest. The
      * retail data image supplies their zero initial values. Only the fields
      * at offsets 0 and 4 belong to these objects; the tail has no load image. */
     .audio_request_state_data 0x800918EC (NOLOAD) : SUBALIGN(4)

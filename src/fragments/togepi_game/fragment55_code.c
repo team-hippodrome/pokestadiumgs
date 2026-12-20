@@ -1281,7 +1281,7 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
                         return 1;
                     }
                     if ((u32)D_86711760[arg0][i].unk14 >= 6 && (u32)D_86711760[arg0][i].unk14 < 13) {
-                        func_80027A28(0x9F00, arg0);
+                        Audio_PlayObjectSound(0x9F00, arg0);
                         D_86728408[arg0].unk68 = one;
                         break;
                     }
@@ -1296,7 +1296,7 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
                 case 3:
                 case 4:
                 case 5:
-                    func_80027A28(0x9F00, arg0);
+                    Audio_PlayObjectSound(0x9F00, arg0);
                     D_86728408[arg0].unk68 = one;
                     break;
                 case 0:
@@ -1334,7 +1334,7 @@ s32 func_867037B8(s32 arg0, f32 arg1, f32 arg2) {
                 return 1;
             }
             if ((u32)D_86711760[arg0][i].unk14 >= 6 && (u32)D_86711760[arg0][i].unk14 < 13) {
-                func_80027A28(0x9F00, arg0);
+                Audio_PlayObjectSound(0x9F00, arg0);
                 D_86728408[arg0].unk68 = one;
                 break;
             }
@@ -1451,11 +1451,11 @@ void Stage55_UpdateModelSounds(s32 arg0) {
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 0;
         }
         if ((model->frame >> 16) >= 14 && ((Stage55SoundState *)D_86728408)[arg0].sound14 == 0) {
-            func_80027A28(0x9F03, arg0);
+            Audio_PlayObjectSound(0x9F03, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound14 = 1;
         }
         if ((model->frame >> 16) >= 32 && ((Stage55SoundState *)D_86728408)[arg0].sound32 == 0) {
-            func_80027A28(0x9F03, arg0);
+            Audio_PlayObjectSound(0x9F03, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 1;
         }
     } else if (((Stage55SoundState *)D_86728408)[arg0].mode == 1) {
@@ -1464,11 +1464,11 @@ void Stage55_UpdateModelSounds(s32 arg0) {
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 0;
         }
         if ((model->frame >> 16) >= 14 && ((Stage55SoundState *)D_86728408)[arg0].sound14 == 0) {
-            func_80027A28(0x9F04, arg0);
+            Audio_PlayObjectSound(0x9F04, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound14 = 1;
         }
         if ((model->frame >> 16) >= 32 && ((Stage55SoundState *)D_86728408)[arg0].sound32 == 0) {
-            func_80027A28(0x9F04, arg0);
+            Audio_PlayObjectSound(0x9F04, arg0);
             ((Stage55SoundState *)D_86728408)[arg0].sound32 = 1;
         }
     }
@@ -1688,7 +1688,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
     }
     if (PI(st, 0x74) > 0) {
         if (PI(st, 0x74) == 3) {
-            func_80027A28(0x9F0B, idx);
+            Audio_PlayObjectSound(0x9F0B, idx);
         }
         PI(st, 0x74)++;
     }
@@ -1956,7 +1956,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
                             D_8670C874 = D_8670BB58;
                             PI(st, 0x44) = 1;
                             func_800279C4(0x5F08);
-                            func_80027774(0x1C07, 0x44);
+                            Audio_PlaySoundWithKind(0x1C07, 0x44);
                             arg0 = D_8670BB8C + 1;
                         } else {
                             func_800279C4(0x5F08);
@@ -2122,7 +2122,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
     a1i = 0;
     if ((PI(st, 0x2C) == 3 || PI(st, 0x2C) == 4) && PI(st, 0x48) == 0) {
         if (FRAME(arg1) == 2 || FRAME(arg1) == 3) {
-            func_80027A28(0x9F01, idx);
+            Audio_PlayObjectSound(0x9F01, idx);
         }
         if (FRAME(arg1) < 5) {
             a2i = -0x4B;
@@ -2133,7 +2133,7 @@ void func_867043AC(s32 arg0, u8 *arg1) {
     }
     if (PI(st, 0x2C) == 2 && PI(st, 0x48) == 0) {
         if (FRAME(arg1) == 2) {
-            func_80027A28(0x9F01, idx);
+            Audio_PlayObjectSound(0x9F01, idx);
         }
         if (FRAME(arg1) < 3) {
             a2i = -0xB4;
@@ -3036,12 +3036,12 @@ void func_86708B18(void)
       }
       if ((((*((s32 *) (((u32) ((u32) actor)) + 0x48))) >> 16) >= 14) && ((*((s32 *) (((u8 *) (&D_86728408[i])) + 0x88))) == 0))
       {
-        func_80027A28(0x9F03, i);
+        Audio_PlayObjectSound(0x9F03, i);
         *((s32 *) (((u8 *) (&D_86728408[i])) + 0x88)) = 1;
       }
       if ((((*((s32 *) (((u32) ((u32) actor)) + 0x48))) >> 16) >= 32) && ((*((s32 *) (((u8 *) (&D_86728408[i])) + 0x8C))) == 0))
       {
-        func_80027A28(0x9F03, i);
+        Audio_PlayObjectSound(0x9F03, i);
         *((s32 *) (((u8 *) (&D_86728408[i])) + 0x8C)) = 1;
       }
       *((s32 *) (((u8 *) (&D_8670BB48)) + 0x34)) = (*((s32 *) (((u8 *) (&D_8670BB48)) + 0x34))) + 1;
@@ -3058,7 +3058,7 @@ void func_86708B18(void)
     else
       if ((D_86728408[i].unk2C == 2) && (((*((s32 *) ((((u8 *) D_867111C0) + (i * 0x168)) + 0x48))) >> 16) == 2))
     {
-      func_80027A28(0x9F01, i);
+      Audio_PlayObjectSound(0x9F01, i);
     }
     if ((*((s32 *) (((u8 *) (&D_86728408[i])) + 0x98))) == 206)
     {
@@ -3876,7 +3876,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-M2C_UNK func_80027EE0(M2C_UNK);                     /* extern */
+M2C_UNK Audio_HandleEngineCommand(M2C_UNK);                     /* extern */
 M2C_UNK Font_Init(s32, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
@@ -3901,7 +3901,7 @@ s32 func_8670A96C(s32 arg0, u8 *arg1) {
 
     D_8670FEB0 = arg1;
     if (M2C_FIELD(D_8670FEB0, u8 *, 0x2180) == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     main_pool_push_state(0x4D523033);
     Gfx_InitDisplayListBuffers(0x20000, 0);
@@ -3933,6 +3933,6 @@ s32 func_8670A96C(s32 arg0, u8 *arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D523033);
     func_87F0F480(D_8670FEB0);
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return D_8670BB90;
 }

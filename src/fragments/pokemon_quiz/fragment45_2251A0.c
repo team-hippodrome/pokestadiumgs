@@ -2051,7 +2051,7 @@ extern s32 Save_EnsureBankLoaded(s32);
 extern s32 ResourceManager_Init(s32);
 extern s32 ResourceManager_LoadImage(s32);
 extern void func_8004C398(void);
-extern void func_80027EE0(u16);
+extern void Audio_HandleEngineCommand(u16);
 extern void func_87F00030(void);
 extern void fragment64_main(s32);
 extern s32 BinArchive_Open(u8 *, u8 *, s32, s32);
@@ -2069,7 +2069,7 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     D_8AB11D0C = configuration;
     D_8AB1269E = *(u16 *)D_8AB11D0C;
     if (D_8AB1269E == 8) {
-        func_80027EE0(4095);
+        Audio_HandleEngineCommand(4095);
     }
     D_8AB12CA8 = 0;
     if ((D_8AB11D0C[14] & 0xF) == 0) {
@@ -2150,7 +2150,7 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     func_8002602C();
     func_800251F8(1);
     if (D_8AB1269E == 8) {
-        func_80027EE0(4094);
+        Audio_HandleEngineCommand(4094);
     }
     Save_CommitTypedRecord(19, 0);
     Save_FlushBank(3);

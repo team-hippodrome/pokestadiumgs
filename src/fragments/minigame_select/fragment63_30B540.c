@@ -1106,7 +1106,7 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
     return func_87E08E8C(arg0, var_a1, arg1);
 }
 
-extern void func_80027774(u16, u8);
+extern void Audio_PlaySoundWithKind(u16, u8);
 extern void func_800279C4(s32);
 extern s32 func_87E0E88C(void *);
 extern void func_87E15478(s32);
@@ -1123,7 +1123,7 @@ void func_87E09C20(s32 arg0) {
     if ((sp2C == 0) && (var_v1 == 0)) {
         if (*(u32 *)((u8 *)arg0 + 0x7B8) == 1) {
             func_80021ED8(0x39);
-            func_80027774(0xCA0F, 0x24);
+            Audio_PlaySoundWithKind(0xCA0F, 0x24);
         }
         if (((f32) func_80001FF0() * 1.4333333f) >= 0.0f) {
             var_v1 = (s32) (((f32) func_80001FF0() * 1.4333333f) + 0.5f);

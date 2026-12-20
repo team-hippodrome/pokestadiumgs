@@ -2300,7 +2300,7 @@ void func_86405F28(void)
 }
 
 /* mkdraft:func_8640633C begin */
-extern void func_80027774(s32, s32);
+extern void Audio_PlaySoundWithKind(s32, s32);
 extern void func_800279C4(s32);
 extern void func_87F0CA58(void);
 
@@ -2342,7 +2342,7 @@ s32 func_8640633C(void) {
                 *(s32 *)(obj + 0xC) = flags | 0x40000;
                 *(f32 *)(entry + 0x10) = 10000.0f - (f32)*(s32 *)(entry + 0x14);
                 if (*(s32 *)(obj + 0xC) & 0x10000) {
-                    func_80027774(0x1C07, 0x44);
+                    Audio_PlaySoundWithKind(0x1C07, 0x44);
                     func_800279C4(0x5F08);
                 } else {
                     func_800279C4(0x5F08);
@@ -2640,7 +2640,7 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     D_86416C00 = D_86409CB8;
     *(s32 *)((u8 *)D_86416C00 + 0x70) = arg1;
     if (*(u8 *)((u8 *)*(s32 *)((u8 *)D_86416C00 + 0x70) + 0x2180) == 4) {
-        func_80027EE0(4095);
+        Audio_HandleEngineCommand(4095);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     var_v0 = func_800082E0(0, 0, 2, 1, 2, 1);
@@ -2673,6 +2673,6 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D); // 'MYRM'
     func_87F0F480(*(s32 *)((u8 *)D_86416C00 + 0x70));
-    func_80027EE0(4094);
+    Audio_HandleEngineCommand(4094);
     return *(s32 *)((u8 *)D_86416C00 + 0xCEB4);
 }

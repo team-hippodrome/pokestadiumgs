@@ -737,7 +737,7 @@ void func_869015F0(s32 arg0) {
     StageFade_StartFromTransparent(0xA);
 }
 
-extern void func_80027A28(s32, u8);
+extern void Audio_PlayObjectSound(s32, u8);
 extern s32 func_800279C4(s32);
 extern void func_87F0277C(u8 *);
 
@@ -780,7 +780,7 @@ void func_86901640(void) {
             ((s32 *)D_8691A2A0)[i] = 0;
             ((s32 *)(D_8691A2A0 + 0x10))[i]++;
             D_869195E0[i].unk_024.y -= 1.5;
-            func_80027A28(0x3F02, i);
+            Audio_PlayObjectSound(0x3F02, i);
         }
     }
     for (i = 0; i < 4; i++) {
@@ -1073,7 +1073,7 @@ extern u8 D_447D00[];
 
 extern s32 main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
-extern void func_80027EE0(s32);
+extern void Audio_HandleEngineCommand(s32);
 extern void Gfx_InitDisplayListBuffers(s32, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void ResourceManager_Init(s32);
@@ -1106,7 +1106,7 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     D_8691AD58 = D_8691AD60;
     *(void **)(D_8691AD58 + 0xC) = (void *)arg1;
     if (*(u8 *)(*(u8 **)(D_8691AD58 + 0xC) + 0x2180) == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     stage = func_800082E0(0, 0, 2, 1, 2, 1);
@@ -1177,7 +1177,7 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4B414D45);
     func_87F0F480(*(void **)(D_8691AD58 + 0xC));
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return *(s32 *)(D_8691AD58 + 0x10);
 }
 /* mkdraft:func_86902134 end */

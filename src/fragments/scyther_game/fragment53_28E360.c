@@ -870,7 +870,7 @@ void func_86507AFC(void) {
                 if (F53_ACTOR(i, 0x44) + 10 >= 200) {
                     F53_ACTOR(i, 0x40) = 1;
                     F53_ACTOR(i, 0x44) = 200;
-                    func_80027A28(0x1F0B, i);
+                    Audio_PlayObjectSound(0x1F0B, i);
                 } else {
                     if (D_8650C4B0 < 5 || F53_ACTOR(i, 0x8) == 0x14) {
                         if (*((u8 *)D_8650DB10 + 0x2180) != 4) {
@@ -1045,7 +1045,7 @@ void Fragment53_UpdateTimedSecondaryAnimation(s32 arg0) {
     case 2:
         model = (u8 *)&D_8650E6C0[index];
         if (ModelAnim_IsFinished(model) == 1) {
-            func_80027A28(0x1F04, (u8)index);
+            Audio_PlayObjectSound(0x1F04, (u8)index);
             ModelAnim_SetAnimation(model, 1);
             ModelAnim_SetSpeed(model, 0x20000);
             D_86511698[index].animation = 1;
@@ -1145,7 +1145,7 @@ void func_86508ABC(void) {
 }
 
 extern u32 func_87F006AC(void);
-extern void func_80027774(u16, u8);
+extern void Audio_PlaySoundWithKind(u16, u8);
 /* The caller discards this value; only the paused path specifies a result. */
 s32 Fragment53_UpdateStartState(void) {
     s32 i;
@@ -1160,7 +1160,7 @@ s32 Fragment53_UpdateStartState(void) {
         Audio_PlayDefaultSound(0x1F0E);
         *(s32 *)((u8 *)&D_8650C5E0 + 0xC) = 1;
         *(s32 *)((u8 *)&D_8650C5E0 + 8) = -2;
-        func_80027774(0x1B06, 140);
+        Audio_PlaySoundWithKind(0x1B06, 140);
         *(s32 *)((u8 *)&D_8650C5E0 + 0x38) = 1;
         for (i = 0; i < 4; i++) {
             func_8003F114(&D_8650DB80[i], 0, -1, D_8650DB40[i]);
@@ -1573,13 +1573,13 @@ void func_8650952C(void) {
             limit = D_8650C5E0.f50;
             switch (limit) {
             case 3:
-                func_80027774(0x1C07, 0x8C);
+                Audio_PlaySoundWithKind(0x1C07, 0x8C);
                 break;
             case 2:
-                func_80027774(0x1D08, 0x8C);
+                Audio_PlaySoundWithKind(0x1D08, 0x8C);
                 break;
             case 1:
-                func_80027774(0x1E09, 0x8C);
+                Audio_PlaySoundWithKind(0x1E09, 0x8C);
                 break;
             case 0:
                 break;
@@ -1679,7 +1679,7 @@ void func_8650952C(void) {
             D_8650C5E0.f08 = -3;
         } else {
             D_8650C5E0.f38 = 1;
-            func_80027774(0x1B06, 0x8C);
+            Audio_PlaySoundWithKind(0x1B06, 0x8C);
         }
     }
 }
@@ -1915,7 +1915,7 @@ void Fragment53_RunSceneTransition(void) {
 extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
-extern void func_80027EE0(s32);
+extern void Audio_HandleEngineCommand(s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void ResourceManager_Init(s32);
 extern void func_87F06EAC(s32, void *, void *);
@@ -1938,7 +1938,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     }
     D_8650DB10 = context;
     if (D_8650DB10->unk_2180 == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     main_pool_push_state(0x4D523031);
     Gfx_InitDisplayListBuffers(0x20000, 0);
@@ -1969,6 +1969,6 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D523031);
     func_87F0F480(D_8650DB10);
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return D_8650C638;
 }

@@ -88,7 +88,7 @@ void func_8600CF80(void) {
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_8004C398(void);
 extern void func_80047610(void);
-extern void func_80027EE0(s32);
+extern void Audio_HandleEngineCommand(s32);
 extern void func_87F0F480(void *);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 
@@ -101,7 +101,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     s32 sp20;
 
     if ((*(u8 *)((u8 *)arg1 + 0x2180)) == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     main_pool_push_state(0x4D474B50);
     Gfx_InitDisplayListBuffers(0x30000, 0);
@@ -119,7 +119,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D474B50);
     func_87F0F480(arg1);
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     // FAKE (karodo): empty if, emits no instructions. Its branch node rotates uopt's
     // register pool; without it the stage read and the 0x75C0 load swap registers
     // (diff score 35, 7 lines).

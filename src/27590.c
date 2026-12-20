@@ -16,7 +16,9 @@ extern AudioTuneRecord_80026990 D_800918DC[];
    result is mapped into [1.0, base] by dividing by the record's unk_00. */
 
 
-f32 func_80026990(u8 arg0) {
+/* Returns a random scale for a sound voice in [1.0, base], weighted by the
+ * record that the upper bits of `arg0` select. */
+f32 Audio_GetRandomScale(u8 arg0) {
     u16 value;
     u16 result;
     u16 sum;
@@ -62,7 +64,7 @@ void Audio_DebugSampleHistogram(u8 mode) {
     s32 i;
     for (i = 0; i < 100; i++) D_800D19A0[i] = 0;
     for (i = 0; i < 1000; i++) {
-        osSyncPrintf("%f\n", (f64)func_80026990(mode));
+        osSyncPrintf("%f\n", (f64)Audio_GetRandomScale(mode));
     }
     for (i = 0; i < 100; i++) {
         osSyncPrintf("%2d : %3d\n", i, D_800D19A0[i]);
@@ -72,14 +74,14 @@ void Audio_DebugSampleHistogram(u8 mode) {
 void Audio_ProcessChannelEvent(AudioChannelEvent *event, s32 arg1) {
     PackedRecord *entry;
     if (event->slot == 15) {
-        D_800918E8 = func_8002738C(Audio_SetupEventVoice(event, D_800918E8));
+        D_800918E8 = Audio_NextChannelIndex(Audio_SetupEventVoice(event, D_800918E8));
         return;
     }
     entry = &D_80090C84[event->slot];
     if (((u8 *)entry)[6] == 1) {
         switch (((u8 *)entry)[0]) {
         case 1:
-            func_80026ED8(event->slot);
+            Audio_ReleaseEventSlot(event->slot);
             break;
         case 3:
             ((u8 *)entry)[0] = 2;
@@ -107,7 +109,7 @@ void Audio_ProcessChannelEvent(AudioChannelEvent *event, s32 arg1) {
 
 s32 Audio_ConfigureEventChannel(AudioChannelEvent *event, u8 request) {
     u8 channel;
-    func_80026ED8(event->slot);
+    Audio_ReleaseEventSlot(event->slot);
     channel = Audio_SetupEventVoice(event, request);
     ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_01 = channel;
     ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_04 = event->sound;
@@ -118,10 +120,11 @@ s32 Audio_ConfigureEventChannel(AudioChannelEvent *event, u8 request) {
         ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_00 = 4;
     }
     ((unk_D_80090C84 *)&D_80090C84[event->slot])->unk_06 = 1;
-    return func_8002738C(channel);
+    return Audio_NextChannelIndex(channel);
 }
 
-void func_80026ED8(u8 arg0) {
+/* Stops the channel used by sound event slot `arg0` and clears the slot. */
+void Audio_ReleaseEventSlot(u8 arg0) {
     AudioThread_QueueCmdS8(0x06020000 | (((u8 *) &D_80090C84[arg0])[1] << 8), 0);
     D_80090C84[arg0] = D_80090CFC;
 }
@@ -148,7 +151,7 @@ void Audio_UpdateEventVoiceParameters(void *arg0, u8 channel, u8 reset) {
         ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 = 0.01f;
     }
     if (((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D & 0xF0) {
-        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 *= func_80026990(((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D >> 4);
+        ((unk_D_80090BB8 *)&sSfxChannelRecords[channel])->unk_04 *= Audio_GetRandomScale(((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D >> 4);
     }
     if (((unk_D_80090D28 *)D_80090D28)[((AudioVoiceParameters *)arg0)->sound].unk_0D & 1) {
         if (*((AudioVoiceParameters *)arg0)->pan >= 64) {
@@ -186,19 +189,20 @@ s32 Audio_SelectEventChannel(void *arg0, u8 request) {
 
 u8 Audio_FindEnabledChannel(AudioChannelMask *state, u8 channel, u8 advance) {
     if (advance) {
-        channel = func_8002738C(channel);
+        channel = Audio_NextChannelIndex(channel);
     }
     if (!((state->mask >> channel) & 1)) {
         s32 next;
         do {
-            next = func_8002738C(channel);
+            next = Audio_NextChannelIndex(channel);
             channel = next;
         } while (!((state->mask >> next) & 1));
     }
     return channel;
 }
 
-s32 func_8002738C(u8 channel) {
+/* Returns the channel after `channel`, wrapping from 15 back to 0. */
+s32 Audio_NextChannelIndex(u8 channel) {
     if (channel < 0xF) {
         channel++;
     } else {
@@ -222,12 +226,15 @@ u8 Audio_FindLowestPriorityChannel(AudioChannelGroup *state, u8 channel) {
 }
 
 
-void func_80027490(void) {
+/* Per-frame update of the sound effect engine: runs the ramp request, reads
+ * each channel's state port, then advances every event slot, releasing slots
+ * whose sound finished or whose hold time ran out. */
+void Audio_UpdateSoundEvents(void) {
     u8 i;
     u8 *p;
 
     if ((u8)D_80090BB0 != 0) {
-        func_80027634();
+        Audio_UpdateRampRequest();
         for (i = 0; i < 16; i++) {
             ((u8 *)&sSfxChannelRecords[i])[8] = AudioThread_GetChannelIO(2, i, 2);
         }
@@ -245,7 +252,7 @@ void func_80027490(void) {
                     }
                     /* fallthrough */
                 case 2:
-                    func_80026ED8(i);
+                    Audio_ReleaseEventSlot(i);
                     break;
                 case 0:
                 default:
@@ -269,7 +276,7 @@ s32 func_800275E8(u8 arg0, Candidate275E8Bits *arg1) {
 
 // Consumes the pending mode request and advances a timed sequence of command 0x49 values.
 // A call without a request resets the elapsed ticks and signed command value.
-void func_80027634(void) {
+void Audio_UpdateRampRequest(void) {
     static u16 sAudioRequestTicks = 0;
     static s8 sAudioRequestValue = 0;
     s32 divisor;
@@ -314,7 +321,8 @@ void func_80027634(void) {
     D_80090BB4 = 0;
 }
 
-void func_80027774(u16 arg0, u8 arg1) {
+/* Plays sound `arg0` with the default resource and event kind `arg1`. */
+void Audio_PlaySoundWithKind(u16 arg0, u8 arg1) {
     ResourceContext_80027774 context;
 
     context.resource = D_80090D04;
@@ -350,14 +358,14 @@ void func_8002781C(u16 arg0, u8 arg1, void *arg2) {
     event.scale = 1.0f;
     switch (arg0) {
         case 0xFFF:
-            func_80027E30();
+            Audio_StartSoundEngine();
             return;
         case 0xFFE:
             func_80027F4C();
             return;
         case 0xFFD:
             func_80027F4C();
-            func_80027E30();
+            Audio_StartSoundEngine();
             return;
         default:
             event.kind = 0;
@@ -402,7 +410,9 @@ void Audio_PlayDefaultSound(u16 id) {
 
 extern u16 D_80090D08[], D_80090D10[], D_80090D20[], D_80090D18[];
 
-void func_80027A28(u16 arg0, u8 arg1) {
+/* Plays sound `arg0` for object `arg1`, using the object's slot in the table for
+ * the sound's bank and a per-sound pitch for some objects. */
+void Audio_PlayObjectSound(u16 arg0, u8 arg1) {
  ResourceContext_80027774 context;
  context.kind = 0;
  context.scale = 1.0f;
@@ -477,8 +487,8 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
     if (event->count) Audio_ProcessChannelEvent(event, offset);
 }
 
-/* mkdraft:func_80027E30 begin */
-// func_80027E30 -- MATCHED (byte-identical, full ROM check passes)
+/* mkdraft:Audio_StartSoundEngine begin */
+// Audio_StartSoundEngine -- MATCHED (byte-identical, full ROM check passes)
 //
 // Start the fade, then dispatch command 0x1002xx00 with i in bits 8-15 and a
 // pointer to record i of sSfxChannelRecords for i = 0..15; finish with command
@@ -503,15 +513,17 @@ void Audio_BuildAndDispatchSoundEvent(u16 encoded, s32 offset, ResourceContext_8
 //
 // Verified with:
 //   .venv/bin/python3 matching_notes/try_candidate.py src/229E0.c \
-//       func_80027E30 <this file>   -> score 0
+//       Audio_StartSoundEngine <this file>   -> score 0
 //   PATH="$PWD/.venv/bin:$PATH" make -j4 rom PYTHON=.venv/bin/python3
 //       -> build/pokestadiumgs-us.z64: OK
 
 
-void func_80027E30(void) {
+/* Starts the sound effect engine: clears the slots, points each sequence
+ * channel at its record and installs the channel callback. */
+void Audio_StartSoundEngine(void) {
     s32 i;
 
-    func_80027F7C();
+    Audio_ResetSoundSlots();
     D_80090BB0 = 1;
     AudioThread_QueueCmdS32(0x82020900, 0);
     AudioThread_QueueCmdF32(0x41020000, 0.648f);
@@ -520,19 +532,21 @@ void func_80027E30(void) {
     }
     AudioThread_QueueCmdS32(0xE4000000, func_800275E8);
 }
-/* mkdraft:func_80027E30 end */
+/* mkdraft:Audio_StartSoundEngine end */
 
-void func_80027EE0(u16 arg0) {
+/* Handles the sound engine's special sound ids: 0xFFF starts the engine, 0xFFE
+ * stops it and 0xFFD restarts it. */
+void Audio_HandleEngineCommand(u16 arg0) {
     switch (arg0) {
         case 0xFFF:
-            func_80027E30();
+            Audio_StartSoundEngine();
             return;
         case 0xFFE:
             func_80027F4C();
             return;
         case 0xFFD:
             func_80027F4C();
-            func_80027E30();
+            Audio_StartSoundEngine();
             return;
         default:
             return;
@@ -541,14 +555,15 @@ void func_80027EE0(u16 arg0) {
 
 void func_80027F4C(void) {
     AudioThread_QueueCmdS32(0x83020000U, 0x14);
-    func_80027F7C();
+    Audio_ResetSoundSlots();
     D_80090BB0 = 0;
 }
 
-void func_80027F7C(void) { u8 i; u8 j; for (i = 0; i < 15; i++) { D_80090C84[i] = D_80090CFC; } for (j = 0; j < 16; j++) { sSfxChannelRecords[j] = D_80090C78; } }
+/* Resets all 15 event slots and 16 channel records to their defaults. */
+void Audio_ResetSoundSlots(void) { u8 i; u8 j; for (i = 0; i < 15; i++) { D_80090C84[i] = D_80090CFC; } for (j = 0; j < 16; j++) { sSfxChannelRecords[j] = D_80090C78; } }
 
 void func_80028014(void) {
-    func_80027EE0(0xFFD);
+    Audio_HandleEngineCommand(0xFFD);
     Audio_PlayDefaultSound(0xCF07);
     if (D_8011F300 == 0x5C) {
         AudioThread_QueueCmdS32(0x83000000U, 0x1E);
@@ -572,12 +587,12 @@ void func_8002809C(void) {
 }
 
 void func_800280C0(void) {
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     AudioThread_QueueCmdS32(0x4B000000U, 1);
 }
 
 void func_800280EC(void) {
-    func_80027EE0(0xFFF);
+    Audio_HandleEngineCommand(0xFFF);
     AudioThread_QueueCmdS32(0x4C000000U, 1);
 }
 

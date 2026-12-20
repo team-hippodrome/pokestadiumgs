@@ -176,7 +176,7 @@ void func_87F09EBC(u8 *arg0, s32 arg1) {
     *(f32 *)(arg0 + 0x2C) = 0.0f;
 }
 extern void func_87F0A688(TreeNode_80050428 *, s32, s32);
-extern void func_80027774(u16, u8);
+extern void Audio_PlaySoundWithKind(u16, u8);
 extern void func_80021ED8(s32);
 void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     s32 count;
@@ -242,10 +242,10 @@ void Fragment64_StartPlayerPanel(Fragment64PanelState *state, u8 *root, s32 arg2
         }
         if (state->model != state->default_model) {
             func_80021ED8(55);
-            func_80027774(0xCA0F, 36);
+            Audio_PlaySoundWithKind(0xCA0F, 36);
         } else {
             func_80021ED8(56);
-            func_80027774(0x1E09, 40);
+            Audio_PlaySoundWithKind(0x1E09, 40);
         }
         if ((root[0x2180] == 1) && (count != 1)) {
             state->flags |= 4;

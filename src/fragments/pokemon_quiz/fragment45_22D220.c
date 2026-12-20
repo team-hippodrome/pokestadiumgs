@@ -1110,7 +1110,7 @@ s32 func_8AB0A720(s32 arg0) {
         func_80021ED8(0x37);
         dummy3 = D_8AB16C20[1]; if (dummy3 == 0) {} // FAKE
         dummy2 = D_8AB16C20[1]; if (dummy2 == 0) {} // FAKE
-        func_80027774(0xCA0F, 0x24);
+        Audio_PlaySoundWithKind(0xCA0F, 0x24);
         func_8AB007E0();
         D_8AB126A0 = 0;
         *(u16 *)((u8 *)(*(u16 **)((u8 *)D_8AB16C20 + 0)) + 2) = (u16)(*(u16 *)((u8 *)(*(u16 **)((u8 *)D_8AB16C20 + 0)) + 2) & 0xFFFD);

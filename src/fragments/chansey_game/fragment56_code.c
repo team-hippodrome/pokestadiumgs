@@ -639,7 +639,7 @@ void Fragment56_UpdateBallisticModels(s32 group_index) {
                 if (height < (f32)(base_height - D_86807DF0)) {
                     func_8003F1DC(&D_86817308[group_index][entry_index]);
                     if (sound_played == 0) {
-                        func_80027A28(32517, (u8)group_index);
+                        Audio_PlayObjectSound(32517, (u8)group_index);
                         sound_played = 1;
                     }
                     slot = group_state->pool_cursor;
@@ -1592,11 +1592,11 @@ void func_868044D4(void) {
                         if (*(s32 *)(ENTRY + 4) == 1) {
                             if (*(s32 *)((u8 *)GROUP + 0x30) == 0) {
                                 if (*(s32 *)((u8 *)GROUP + 0x14) != 0 && played_hit == 0) {
-                                    func_80027A28(0x7F00, i);
+                                    Audio_PlayObjectSound(0x7F00, i);
                                     played_hit = 1;
                                 }
                                 if (played_land == 0) {
-                                    func_80027A28(0x7F02, i);
+                                    Audio_PlayObjectSound(0x7F02, i);
                                     played_land = 1;
                                 }
                                 func_8003F1DC(MODEL);
@@ -1613,7 +1613,7 @@ void func_868044D4(void) {
                             }
                         } else {
                             if (played_miss == 0) {
-                                func_80027A28(0x7F01, i);
+                                Audio_PlayObjectSound(0x7F01, i);
                                 played_miss = 1;
                             }
                             func_8003F1DC(MODEL);
@@ -1668,7 +1668,7 @@ void func_868048C8(void) {
                     func_8003F1DC(&FALL_MODELS[i][j]);
                     if (*(s32 *)(D_8682CD18 + i * 1600 + j * 40 + 0x1C) == 1) {
                         if (sound_played == 0) {
-                            func_80027A28(32517, 2);
+                            Audio_PlayObjectSound(32517, 2);
                             sound_played = 1;
                         }
                         k = D_8682EE18[i].pool_cursor;
@@ -2361,11 +2361,11 @@ void Fragment56_UpdateMovingModels(void) {
             companion_model = &D_86808C68[model_index];
             func_8003F1DC(&D_8681E388[model_index]);
             if (D_8682ED98[model_index].state == 1) {
-                func_80027A28(32514, (u8)model_index);
+                Audio_PlayObjectSound(32514, (u8)model_index);
                 ModelAnim_SetAnimation((S1_unk_D_86002F58_004_000 *)companion_model, 13);
                 D_8682EE18[model_index].mode = 13;
             } else {
-                func_80027A28(32513, (u8)model_index);
+                Audio_PlayObjectSound(32513, (u8)model_index);
                 if (D_8682ED98[model_index].variant == 1) {
                     ModelAnim_SetAnimation((S1_unk_D_86002F58_004_000 *)companion_model, 10);
                 }
@@ -2707,7 +2707,7 @@ void Fragment56_UpdateModelAnimations(void) {
         }
         if (state->state == 14) {
             if (D_8680806C == (*(s32 *)(node + 0x48) >> 16)) {
-                func_80027A28(0x7F00, (u8)model_index);
+                Audio_PlayObjectSound(0x7F00, (u8)model_index);
                 for (effect_index = 0; effect_index < 40; effect_index++) {
                     func_8003F1DC(((u8 *)D_8681EBF8) + model_index * 0x3840 + effect_index * 0x168);
                 }
@@ -2850,7 +2850,7 @@ void Fragment56_RunSceneLoop(void) {
     } while (func_86806E94(D_8682F2A8) != 13);
 }
 
-extern void func_80027EE0(u16);
+extern void Audio_HandleEngineCommand(u16);
 extern s32 StageContext_Allocate(s32,s32,s32,s32,s32,s32);
 extern s32 func_87F08E3C(s32,s32);
 extern void func_87F06EAC(s32,s32 *,void *);
@@ -2869,7 +2869,7 @@ s32 func_8680729C(s32 arg0, void *arg1) {
     if (func_80001FF0() == 0x3C) { D_86807CC4 = 0x1E; D_86807CC8 = 1.0f; }
     else { D_86807CC4 = 0x19; D_86807CC8 = 1.4f; }
     D_86808590 = arg1;
-    if (D_86808590->unk_2180 == 4) func_80027EE0(0xFFF);
+    if (D_86808590->unk_2180 == 4) Audio_HandleEngineCommand(0xFFF);
     main_pool_push_state(0x4D523034);
     Gfx_InitDisplayListBuffers(0x20000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
@@ -2883,6 +2883,6 @@ s32 func_8680729C(s32 arg0, void *arg1) {
     Asset_LoadToSegment((((u32)&D_1000000 & 0x0F000000) >> 24), &D_446E30, D_447D00, 0);
     func_87F00030(); func_87F01F34(D_86808590); func_86802740(); func_80008514(sp24); Fragment56_RunSceneLoop();
     func_80008574(); func_80047610(); func_8004C398(); Gfx_FreeDisplayListBuffers();
-    main_pool_pop_state(0x4D523034); func_87F0F480(D_86808590); func_80027EE0(0xFFE);
+    main_pool_pop_state(0x4D523034); func_87F0F480(D_86808590); Audio_HandleEngineCommand(0xFFE);
     return D_8682F2B0;
 }

@@ -50,13 +50,13 @@ typedef struct {
 
 
 /* Function prototypes */
-void func_80027490(void);
-void func_80027634(void);
+void Audio_UpdateSoundEvents(void);
+void Audio_UpdateRampRequest(void);
 void func_800278C0(u16 channel, u8 type, void *resource, f32 pitch);
-void func_80027A28(u16 arg0, u8 arg1);
+void Audio_PlayObjectSound(u16 arg0, u8 arg1);
 
 
-void func_80027774(u16 arg0, u8 arg1);
+void Audio_PlaySoundWithKind(u16 arg0, u8 arg1);
 void func_800277C4(u16 resource_id, u8 mode);
 void func_80028014(void);
 s32 func_8002806C(void);

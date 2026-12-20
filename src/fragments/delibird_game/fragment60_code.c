@@ -794,7 +794,7 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
     D_86A46548 = D_86A46550;
     *(s32 *)(D_86A46548 + 0xC) = arg1;
     if ((*(u8 **)(D_86A46548 + 0xC))[0x2180] == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     stage = func_800082E0(0, 0, 2, 1, 2, 1);
@@ -830,7 +830,7 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4B414D45);
     func_87F0F480(*(u8 **)(D_86A46548 + 0xC));
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return *(s32 *)(D_86A46548 + 0x18);
 }
 
@@ -1344,7 +1344,7 @@ void func_86A03234(void) {
     }
 }
 
-extern void func_80027A28(s32, s32);
+extern void Audio_PlayObjectSound(s32, s32);
 void func_86A036F4(void) {
     u8 *use;
     f32 tx;
@@ -1434,11 +1434,11 @@ void func_86A036F4(void) {
             D_86A443F0.unk_0E28[player] = 0;
             switch (kind) {
             case 0:
-                func_80027A28(0x8F00, player & 0xFF);
+                Audio_PlayObjectSound(0x8F00, player & 0xFF);
                 break;
             case 1:
             case 2:
-                func_80027A28(0x8F04, player & 0xFF);
+                Audio_PlayObjectSound(0x8F04, player & 0xFF);
                 break;
             case 3:
             case 4:
@@ -1446,7 +1446,7 @@ void func_86A036F4(void) {
             case 6:
             case 7:
             case 8:
-                func_80027A28(0x8F00, player & 0xFF);
+                Audio_PlayObjectSound(0x8F00, player & 0xFF);
                 break;
             }
         }

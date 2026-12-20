@@ -3262,7 +3262,7 @@ void func_86109864(void) {
     } while ((GOLBAT_CTX->mode) != 8);
 }
 
-extern void func_80027EE0(u16);
+extern void Audio_HandleEngineCommand(u16);
 
 extern void func_87F09EBC(void *, s32);
 extern void func_87F06EAC(s32, void *, s32);
@@ -3289,7 +3289,7 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
     }
 
     if (*(u8 *)(*(s32 *)D_8610AD20 + 0x2180) == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
 
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
@@ -3319,7 +3319,7 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D);
     func_87F0F480(*(s32 *)D_8610AD20);
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return GOLBAT_CTX->unk_97E8;
 }
 

@@ -1022,7 +1022,7 @@ void func_86003A98(u8 *arg0) {
     func_86001FCC(arg0);
 }
 
-extern void func_80027A28(u16, u8);
+extern void Audio_PlayObjectSound(u16, u8);
 extern f64 MathUtil_Atan2d_fragment48(f64,f64);
 extern void func_8002781C(s32, u8, void *);
 void func_86003B10(u8 *arg0) {
@@ -1046,7 +1046,7 @@ void func_86003B10(u8 *arg0) {
                 record[0x1990 + *(s32 *)(record + 0x1814)] = (u8)*(s32 *)(arg0 + 0x1810);
                 record = *(u8 **)(arg0 + 0x1870) + offset;
                 *(s32 *)(record + 0x1814) += 1;
-                func_80027A28(0xF04, (u8)index);
+                Audio_PlayObjectSound(0xF04, (u8)index);
             }
             index++;
             offset += 0x1998;

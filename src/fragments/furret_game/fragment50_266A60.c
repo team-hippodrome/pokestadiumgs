@@ -553,7 +553,7 @@ void func_862017F8(void *arg0) {
             for (i = 0; i != 4; i++) {
                 if (index == *(u8 *)((u8 *)D_8620E198 + i * 0x18 + 0x73BD2)) {
                     entry = (u8 *)D_8620E198 + i * 0x18 + 0x73BC0;
-                    func_80027A28(0xBF02, (u8)i);
+                    Audio_PlayObjectSound(0xBF02, (u8)i);
                 }
             }
             D_87F119DC->unk_0C |= 0x10000000;
@@ -1711,7 +1711,7 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     D_8620E198 = D_8620E1A0;
     *(s32 *)((u8 *)D_8620E198 + 0xF4) = arg1;
     if (*(u8 *)((u8 *)*(s32 *)((u8 *)D_8620E198 + 0xF4) + 0x2180) == 4) {
-        func_80027EE0(4095);
+        Audio_HandleEngineCommand(4095);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     var_v0 = func_800082E0(0, 0, 2, 1, 2, 1);
@@ -1740,6 +1740,6 @@ s32 func_86205308(s32 arg0, s32 arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D); // 'MYRM'
     func_87F0F480(*(s32 *)((u8 *)D_8620E198 + 0xF4));
-    func_80027EE0(4094);
+    Audio_HandleEngineCommand(4094);
     return *(s32 *)((u8 *)D_8620E198 + 0x73CC0);
 }

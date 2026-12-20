@@ -863,7 +863,7 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
     D_86B181C0 = D_86B181C8;
     D_86B181C0->unk_0C = arg1;
     if ((((u8 *)D_86B181C0->unk_0C))[0x2180] == 4) {
-        func_80027EE0(0xFFF);
+        Audio_HandleEngineCommand(0xFFF);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     stage = func_800082E0(0, 0, 2, 1, 2, 1);
@@ -895,7 +895,7 @@ s32 func_86B021E8(s32 arg0, void *arg1) {
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4B414D45);
     func_87F0F480(D_86B181C0->unk_0C);
-    func_80027EE0(0xFFE);
+    Audio_HandleEngineCommand(0xFFE);
     return D_86B181C0->unk_18;
 }
 
