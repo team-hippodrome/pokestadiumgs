@@ -2476,8 +2476,8 @@ void BattleAnim_DispatchActionFeedback(u8 *arg0) {
         Audio_PlayMoveSound(arg0[1560], ((unk_D_84191200 *)arg0)->unk_658, 1);
         if (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 != 32 &&
             (((unk_D_84193DD0 *)D_84193DD0)->unk_10[func_8411E1F8((s32)arg0)].unk_00 & 7) == 0) {
-            if ((D_84193DD0[9] & 7) == 3 || (D_84193DD0[9] & 7) == 4) func_80024480(((unk_D_84191200 *)arg0)->unk_000.modelId, 6);
-            else func_80024480(((unk_D_84191200 *)arg0)->unk_000.modelId, 5);
+            if ((D_84193DD0[9] & 7) == 3 || (D_84193DD0[9] & 7) == 4) Audio_PlayCry(((unk_D_84191200 *)arg0)->unk_000.modelId, 6);
+            else Audio_PlayCry(((unk_D_84191200 *)arg0)->unk_000.modelId, 5);
         }
     }
 }
@@ -3632,7 +3632,7 @@ void func_8411A544(u8 *arg0) {
     *(s16 *)(arg0 + 0x7F4) = 0;
     func_84112290(arg0);
     func_84108A10(arg0);
-    func_80024480(((unk_D_84191200 *)arg0)->unk_658, 1);
+    Audio_PlayCry(((unk_D_84191200 *)arg0)->unk_658, 1);
     func_8411A3D4(arg0);
     ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
     func_8411FEE8(0x258);
@@ -4413,7 +4413,7 @@ void BattleAnim_UpdateCategoryCameraSequence(u8 *arg0) {
     case 3:
         if (((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 33 || ((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 34 || ((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 41 || ((unk_D_84193DD0 *)D_84193DD0)->unk_04 == 56) {
             func_84112158((s32)arg0, 252);
-            func_80024480(((unk_D_84191200 *)arg0)->unk_658, 4);
+            Audio_PlayCry(((unk_D_84191200 *)arg0)->unk_658, 4);
         }
         ((unk_D_84191200 *)arg0)->unk_7E8 = 0;
         ((unk_D_84191200 *)arg0)->unk_7F6 = 4;
@@ -4516,7 +4516,7 @@ M2C_UNK func_8410C544(s32, s32, s16);               /* extern */
 
 void func_8411C310(s32 arg0) {
     func_84112158(D_84191208, 0xFC);
-    func_80024480(D_84191208->unk_000.modelId, 4);
+    Audio_PlayCry(D_84191208->unk_000.modelId, 4);
     func_84112158(D_8419120C, 0xFB);
     D_84191208->unk_7EA = 0;
     D_8419120C->unk_7EA = 0;
@@ -4599,7 +4599,7 @@ void BattleAnim_UpdateSideTrackViewportTransition(u8 *arg0) {
             ((unk_D_841911E0 *)D_841911E0)->unk_98 = 0;
             func_84111348(D_8419120C, 26);
             func_84112158(D_8419120C, 252);
-            func_80024480(D_8419120C->unk_658, 4);
+            Audio_PlayCry(D_8419120C->unk_658, 4);
             func_84112564(D_8419120C);
             func_8411FEE8(800);
             ((unk_D_84191200 *)arg0)->unk_7F6 = 5;
@@ -4736,7 +4736,7 @@ void BattleAnim_LoadCameraTrackResource(u8);                     /* extern */
 
 void func_8411CC2C(s32 arg0) {
     func_84112158(D_84191208, 0xFC);
-    func_80024480(D_84191208->unk_000.modelId, 4);
+    Audio_PlayCry(D_84191208->unk_000.modelId, 4);
     func_84112158(D_8419120C, 0xFB);
     D_84191208->unk_7EA = 0;
     D_8419120C->unk_7EA = 0;
@@ -4817,7 +4817,7 @@ void BattleAnim_UpdateSideViewportTransition(u8 *arg0) {
             D_8419120C->unk_000.materialAlpha = 0;
             func_841113F8(D_8419120C, 26);
             func_84112158(D_8419120C, 252);
-            func_80024480(D_8419120C->unk_658, 4);
+            Audio_PlayCry(D_8419120C->unk_658, 4);
             func_84112564(D_8419120C);
             func_8411FEE8(800);
             ((unk_D_84191200 *)arg0)->unk_7F6 = 5;
@@ -4951,7 +4951,7 @@ void BattleAnim_Dispatch_008(u8 *arg0) {
     (*(s16 *)((u8 *)(arg0) + (0x7E8))) = 0;
     if (func_841139D0(arg0) == 0) {
         func_84112158((s32) arg0, 0xFC);
-        func_80024480((*(s16 *)((u8 *)(arg0) + (0x658))), 2);
+        Audio_PlayCry((*(s16 *)((u8 *)(arg0) + (0x658))), 2);
     }
     func_8411FEE8(0x12C);
     (*(s32 *)((u8 *)((arg0 + (D_841911F4 * 4))) + (0x5C8))) = (s32) D_84183D50;

@@ -956,7 +956,7 @@ s32 func_8AB0F5F8(s32 arg0) {
         func_8AB03ED4();
         func_8AB00618();
         if (*counter >= 0x79) {
-            func_800226C0(3);
+            Audio_PlayCue(3);
             sp1C = func_8AB0E2EC(0);
         }
         break;

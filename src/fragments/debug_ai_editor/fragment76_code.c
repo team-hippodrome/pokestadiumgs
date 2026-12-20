@@ -158,7 +158,7 @@ void func_8F7006F0(void* opaque, s32 value) {
 void func_8F7007B8(u8 arg0) {
     s32 sp1C;
 
-    func_800226C0(1);
+    Audio_PlayCue(1);
     func_8F7005D8((D_8F7023B4 * 0x30) + ((u8*)D_8F701358), &sp1C);
     func_8F700624((D_8F7023B4 * 0x30) + ((u8*)D_8F701358), &sp1C, arg0);
     func_8F7006F0((D_8F7023B4 * 0x30) + ((u8*)D_8F701358), sp1C);
@@ -252,7 +252,7 @@ void func_8F700A54(void) {
     row = ((F76MenuEntry*)D_8F701358)[(u32)D_8F7023B4].row;
     bestCoordinate = 0;
     wrapCoordinate = row;
-    func_800226C0(1);
+    Audio_PlayCue(1);
     index = 0;
     if (((u8*)D_8F701358)[0] != 8) {
         do {
@@ -292,7 +292,7 @@ void func_8F700B78(void) {
     row = ((F76MenuEntry*)D_8F701358)[(u32)D_8F7023B4].row;
     bestCoordinate = D_8F702295;
     wrapCoordinate = row;
-    func_800226C0(1);
+    Audio_PlayCue(1);
     index = 0;
     if (((u8*)D_8F701358)[0] != 8) {
         do {
@@ -332,7 +332,7 @@ void func_8F700CA4(void) {
     row = ((F76MenuEntry*)D_8F701358)[(u32)D_8F7023B4].row;
     bestCoordinate = 0;
     wrapCoordinate = column;
-    func_800226C0(1);
+    Audio_PlayCue(1);
     index = 0;
     if (((u8*)D_8F701358)[0] != 8) {
         do {
@@ -372,7 +372,7 @@ void func_8F700DC8(void) {
     row = ((F76MenuEntry*)D_8F701358)[(u32)D_8F7023B4].row;
     bestCoordinate = D_8F702291;
     wrapCoordinate = column;
-    func_800226C0(1);
+    Audio_PlayCue(1);
     index = 0;
     if (((u8*)D_8F701358)[0] != 8) {
         do {
@@ -411,7 +411,7 @@ void func_8F700EF4(void) {
 }
 
 void func_8F700F48(void) {
-    func_800226C0(1);
+    Audio_PlayCue(1);
     D_8F7023B0 = D_8F7023B0 + 1;
     if (D_8F7023B0 >= 3) {
         D_8F7023B0 = 0;
@@ -420,7 +420,7 @@ void func_8F700F48(void) {
 }
 
 void func_8F700F90(void) {
-    func_800226C0(1);
+    Audio_PlayCue(1);
     D_8F7023B0 = D_8F7023B0 - 1;
     if (D_8F7023B0 < 0) {
         D_8F7023B0 = 2;
@@ -436,7 +436,7 @@ void func_8F700FD8(void) {
         D_8F7023B8 = 0;
         break;
     case 2:
-        func_800226C0(2);
+        Audio_PlayCue(2);
         func_8F70058C(D_8F702361);
         break;
     }
@@ -444,7 +444,7 @@ void func_8F700FD8(void) {
 
 
 void func_8F70104C(void) {
-    func_800226C0(3);
+    Audio_PlayCue(3);
     D_8F7023B0 = 0;
     D_8F7023B4 = 2;
 }

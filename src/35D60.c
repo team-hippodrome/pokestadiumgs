@@ -65,7 +65,9 @@ s32 Audio_WaitForPendingTasks(void) {
     return completed;
 }
 
-void func_80035424(s32 arg0) {
+/* Fades out all sequence players (Audio_FadeOutAll) over `arg0` scaled by
+ * field 0x10 of the current stage context, when one is active. */
+void Audio_FadeOutAllForStage(s32 arg0) {
     s32 value = arg0;
     void *entry = func_80008494();
     if (entry != 0) {

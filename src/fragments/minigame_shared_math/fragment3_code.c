@@ -64,7 +64,7 @@ s32 func_81A00074(void *arg0, s32 arg1) {
     }
     if (*(s32 *)((u8 *)arg0 + 0) == 2) {
         if (--(*(s32 *)((u8 *)arg0 + 4)) == 1) {
-            func_800226C0(0x14A);
+            Audio_PlayCue(0x14A);
         } else if (*(s32 *)((u8 *)arg0 + 4) <= 0) {
             *(s32 *)((u8 *)arg0 + 0) = 0;
             *(s32 *)((u8 *)arg0 + 4) = 0;
@@ -73,10 +73,10 @@ s32 func_81A00074(void *arg0, s32 arg1) {
     if (*(s32 *)((u8 *)arg0 + 0) == 0) {
         result = GbSave_CommitAll(arg1);
         if (result != 0) {
-            func_800226C0(0x11);
+            Audio_PlayCue(0x11);
             *(s32 *)((u8 *)arg0 + 8) = -1;
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
             *(s32 *)((u8 *)arg0 + 0) = 1;
             *(s32 *)((u8 *)arg0 + 8) = 2;
             status = func_8005A228(arg1);

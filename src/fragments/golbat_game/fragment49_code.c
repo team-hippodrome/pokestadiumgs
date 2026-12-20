@@ -191,7 +191,7 @@ void func_8610068C(void) {
         return;
     case 2:
         func_861094BC(0);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
 }

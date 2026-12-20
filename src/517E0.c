@@ -1453,7 +1453,7 @@ s32 Save_WriteRecordEntry(s32 arg0, s32 arg1, s32 arg2, u8 *arg3) {
 
 extern void *Save_GetProgressRecord(s32);
 
-/* Copies the 8-byte block at offset 0x14 of the progress record (type 0x14) into arg0. func_80065F50
+/* Copies the 8-byte block at offset 0x14 of the progress record (type 0x14) into arg0. Game_State04_GbTower
  * (//@src/66B50.c) passes its fields to the GB Tower emulator start (GbTower_Start). Also called by the Stadium
  * select, Transfer Pak select, demo scene and debug backup editor fragments. */
 void Save_GetGbTowerSettings(Pair80054210 *arg0) {

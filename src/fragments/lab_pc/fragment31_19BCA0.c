@@ -34,7 +34,7 @@ void func_88228AB4(void) {
     ptr = (u8 *)D_88234890 + 0x20;
     flags = D_80087200->buttonsPressed;
     if (flags & 0x4000) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         func_88004990(**(u8 **)D_88234890, 0);
         D_880068B8 = 1;
         *((u8 *)D_88234890 + 0x5C) = 0;
@@ -45,9 +45,9 @@ void func_88228AB4(void) {
         D_880068B8 = 1;
         *((u8 *)D_88234890 + 0x5C) = 1 - *(s16 *)(ptr + 0x28);
         if (*(s16 *)(ptr + 0x28) == 0) {
-            func_800226C0(302);
+            Audio_PlayCue(302);
         } else {
-            func_800226C0(72);
+            Audio_PlayCue(72);
         }
     } else {
         func_88002720(ptr + 0x28, *(u16 *)(ptr + 0xC), ptr + 0x2C);

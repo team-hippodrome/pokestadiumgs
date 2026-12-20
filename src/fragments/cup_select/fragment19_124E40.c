@@ -51,7 +51,7 @@ void func_82303E14(u8 *arg0) {
             *(s16 *)(arg0 + 0x2DE) = 0;
             *(s16 *)(arg0 + 0x2E0) = 0;
             if (*(s16 *)(arg0 + 0x2DC) != 0) {
-                func_800226C0(0xB0);
+                Audio_PlayCue(0xB0);
             }
         }
         break;
@@ -570,7 +570,7 @@ void func_823055DC(u8 *arg0) {
         if ((temp_s3 >= var_s0) && ((*((s16 *) (var_s0 + 0x2D4))) == 0)) {
             *((s16 *) (var_s0 + 0x2D4)) = 1;
             *((s16 *) (var_s0 + 0x2D6)) = 0;
-            func_800226C0(0xAF);
+            Audio_PlayCue(0xAF);
             // FAKE: dead store, read only by the empty comparison below; it
             // keeps var_v0's zero initialization from being deleted, which
             // supplies the target's `or v0,zero,zero`.  Score without: 100.
@@ -619,7 +619,7 @@ void func_8230570C(arg0, var_a1)
         if ((var_s0 >= temp_s2) && ((*((s16 *) (var_s0 + 0x2D4))) == 2)) {
             *((s16 *) (var_s0 + 0x2D4)) = 3;
             *((s16 *) (var_s0 + 0x2D6)) = 0;
-            func_800226C0(0xB1);
+            Audio_PlayCue(0xB1);
             var_a1 = var_s1; // FAKE
         }
         var_s1 += 0x2F0;
@@ -656,7 +656,7 @@ void func_8230583C(u8 *arg0)
       *((s16 *) (var_s0 + 0x2D6)) = 0;
       if ((*((s16 *) (var_s0 + 0x2DC))) == 0)
       {
-        func_800226C0(0xB2);
+        Audio_PlayCue(0xB2);
       }
  dummy_label_437240: ;
     }

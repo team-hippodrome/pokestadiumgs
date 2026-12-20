@@ -1490,9 +1490,9 @@ s32 AreaSelect_UpdateGbCheckIntro(void) {
     return result;
 }
 
-extern void func_800226C0(s32);
+extern void Audio_PlayCue(s32);
 /* Checks P1 newly pressed buttons: A (0x8000) plays confirm SFX 0x33 and returns 1; B (0x4000) plays cancel SFX 3 and returns -1; otherwise returns 0. */
-s32 AreaSelect_PollGbCheckInput(void) { s32 result = 0; if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) { func_800226C0(0x33); result = 1; } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) != 0) { func_800226C0(3); result = -1; } return result; }
+s32 AreaSelect_PollGbCheckInput(void) { s32 result = 0; if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) { Audio_PlayCue(0x33); result = 1; } else if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) != 0) { Audio_PlayCue(3); result = -1; } return result; }
 
 /* Resets sGbExitTimer = 0, starts the 'WIN0'/'WIN1' morphs, and sets sGbBurstTriggered = 1 so Gen 1 cartridges burst with sparkles on confirm. */
 void AreaSelect_StartGbCheckExit(void) {
@@ -1567,7 +1567,7 @@ s32 AreaSelect_UpdateGbCheckExit(void)
 
 extern void AreaSelect_ResetBgClipRect();
 /* Resets the backdrop clip rect to full screen, starts a 5-frame fade-out to opaque, and fades BGM over 15 frames when returning to the title screen. */
-void AreaSelect_StartGbCheckCancel(void) { AreaSelect_ResetBgClipRect(); StageFade_StartFromTransparent(5); func_80035424(15); }
+void AreaSelect_StartGbCheckCancel(void) { AreaSelect_ResetBgClipRect(); StageFade_StartFromTransparent(5); Audio_FadeOutAllForStage(15); }
 
 /* Runs the 6-state Game Pak Check FSM: 0 wait fade-in + 2f, 1 intro hop-in, 2 poll A/B (A->state 3, B->state 4), 3 exit slide-up -> 5, 4 wait cancel fade-out -> 5. */
 s32 AreaSelect_StepGbCheckState(s32 arg0) {

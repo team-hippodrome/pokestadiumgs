@@ -5,7 +5,8 @@
 s32 D_80124D00[19];
 
 extern u8 D_437670[];
-void func_80035620(void) {
+/* Decompresses the 19-word ROM offset table into D_80124D00 at boot. */
+void RomTable_Load(void) {
     s32 *src;
     s32 i;
 

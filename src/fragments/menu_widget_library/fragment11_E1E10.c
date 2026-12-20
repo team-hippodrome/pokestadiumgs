@@ -486,22 +486,22 @@ s32 func_8160B6E4(void *arg0) {
         entry = (u8 *)D_800CE060 + ((u8 *)arg0)[0xA] * 40;
         a2 = *(u16 *)(entry + 0xC);
         if ((a2 & 0x800) && (v1 >= 3)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             a3 = ((s8 *)arg0)[9];
             ((s8 *)arg0)[8] = ((s8 *)arg0)[8] - 3;
             v1 = ((s8 *)arg0)[8];
         } else if ((a2 & 0x400) && (v1 < 3)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             a3 = ((s8 *)arg0)[9];
             ((s8 *)arg0)[8] = ((s8 *)arg0)[8] + 3;
             v1 = ((s8 *)arg0)[8];
         } else if ((a2 & 0x100) && (v1 % 3 != 2)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             a3 = ((s8 *)arg0)[9];
             ((s8 *)arg0)[8] = ((s8 *)arg0)[8] + 1;
             v1 = ((s8 *)arg0)[8];
         } else if ((a2 & 0x200) && (v1 % 3 != 0)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             a3 = ((s8 *)arg0)[9];
             ((s8 *)arg0)[8] = ((s8 *)arg0)[8] - 1;
             v1 = ((s8 *)arg0)[8];
@@ -547,7 +547,7 @@ s32 func_8160B8E0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
         *(struct Record *)(entry + 0x20) = *(struct Record *)arg1;
         arg0[arg2 + 0xB] = 1;
         if (arg3 != 0) {
-            func_800226C0(0x98);
+            Audio_PlayCue(0x98);
         }
         return 1;
     }
@@ -561,7 +561,7 @@ s32 func_8160B9A0(u8 *arg0, s32 arg1, s32 arg2) {
         *(s32 *)(entry + 0x78) = 0;
         arg0[arg1 + 0xB] = 1;
         if (arg2 != 0) {
-            func_800226C0(0x98);
+            Audio_PlayCue(0x98);
         }
         return 1;
     }

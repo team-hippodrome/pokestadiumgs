@@ -100,7 +100,7 @@ void func_80024D6C_padding(void) ;
 s32 func_80024E30(u32 arg0) ;
 
 extern s32 D_80090A80;
-extern void func_80024480(s32, s32);
+extern void Audio_PlayCry(s32, s32);
 
 void func_80024E8C(s32 arg0) ;
 
@@ -872,7 +872,7 @@ s32 Audio_StopProcessing(void) ;
 s32 Audio_WaitForPendingTasks(void) ;
 
 extern void *func_80008494();
-void func_80035424(s32 arg0) ;
+void Audio_FadeOutAllForStage(s32 arg0) ;
 
 void Audio_SetProcessingEnabled(s32 enabled) ;
 

@@ -202,7 +202,7 @@ void func_83100584(void *arg0) {
 void func_831005F0(void *arg0, void *arg1) {
     *(Copy831005F0 *)((u8 *)arg0 + 0x68) = *(Copy831005F0 *)arg1;
     ((u8 *)arg0)[0x64] = 1;
-    func_800226C0(0xD2);
+    Audio_PlayCue(0xD2);
 }
 
 /* The two "(0, x)" comma expressions are operand-order controls: without
@@ -248,19 +248,19 @@ void func_8310065C(void *arg0, s32 arg1) {
     }
     switch (base[0x3E]) {
         case 1:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(5)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(5)));
             break;
         case 2:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0xC)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(0xC)));
             break;
         case 3:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(7)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(7)));
             break;
         case 4:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(0)));
             break;
         case 5:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(base[0x3D])));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(base[0x3D])));
             break;
         case 6:
             *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = ((Copy8310065C *)(base + 0x88))[base[0x3F]];
@@ -396,13 +396,13 @@ s32 Fragment6_HandleAvailableListScroll(void *definition, u8 *state) {
         selection = state[0x40];
         if (selection < 2 && (*(u16 *)(state + 0x16) & 0x800) && (scroll = state[0x43]) > 0) {
             state[0x43] = scroll - 1;
-            func_800226C0(1);
+            Audio_PlayCue(1);
             handled = 1;
         } else if (selection >= 10 && (*(u16 *)(state + 0x16) & 0x400)) {
             scroll = state[0x43];
             if (scroll + 10 <= state[0xCB]) {
                 state[0x43] = scroll + 1;
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 handled = 1;
             }
         }
@@ -440,10 +440,10 @@ s32 func_83100ED4(void *arg0, u8 *arg1) {
         temp_v0 = *(s16 *)(arg1 + 0x66);
         if ((temp_v0 >= 0xB) && ((temp_v0 & 1) == 0)) {
             func_83100E98(arg1, (MathUtil_Random16() % (s32)arg1[0xCB]) + 1);
-            func_800226C0(1);
+            Audio_PlayCue(1);
         } else if (temp_v0 <= 0) {
             func_8310065C(arg1, 0);
-            func_800226C0(0x8D);
+            Audio_PlayCue(0x8D);
         }
     }
     return 1;
@@ -460,7 +460,7 @@ s32 func_83100FA4(void *arg0, u8 *arg1) {
     if ((func_81804A20(arg1) != 0) && ((*(u16 *)(arg1 + 0x14) & 0x10) != 0) &&
         (temp_v0 = arg1[0x3E], temp_v0 < 6)) {
         result[0] = 1;
-        func_831005F0(arg1, func_800718B8(D_831038E0[0x1F + temp_v0]));
+        func_831005F0(arg1, BattleRules_GetPreset(D_831038E0[0x1F + temp_v0]));
     } else {
         result[0] = func_81805524(arg0, arg1);
     }
@@ -471,51 +471,51 @@ void func_8310103C(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 0;
         func_8310065C(arg0, 1);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 2;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }
 
 void func_83101090(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 == 1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 3;
-        func_800226C0(2);
+        Audio_PlayCue(2);
         return;
     }
     if (arg1 >= 2) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }
 
 void func_83101104(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         ((u8 *)arg0)[0x1E] = 2;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 == 6) {
         ((u8 *)arg0)[0x1E] = 6;
-        func_800226C0(0x8C);
+        Audio_PlayCue(0x8C);
         return;
     }
     if (arg1 == 5) {
         ((u8 *)arg0)[0x1E] = 5;
-        func_800226C0(0x8C);
+        Audio_PlayCue(0x8C);
         return;
     }
     if ((arg1 < 5) && (arg1 > 0)) {
         ((u8 *)arg0)[0x1E] = 7;
-        func_800226C0(0x8C);
+        Audio_PlayCue(0x8C);
     }
 }
 
@@ -524,7 +524,7 @@ void func_831011A0(void *arg0, s32 arg1) {
 
     if (arg1 == -1) {
         ((u8 *)arg0)[0x1E] = 4;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
@@ -533,12 +533,12 @@ void func_831011A0(void *arg0, s32 arg1) {
             ((u8 *)arg0)[0x1E] = 8;
             *(u16 *)((u8 *)arg0 + 0x66) = 0x1E;
             D_8009F864 = temp_v0 - 1;
-            func_800226C0(2);
+            Audio_PlayCue(2);
             return;
         }
         D_8009F864 = temp_v0 - 1;
         func_8310065C(arg0, 0);
-        func_800226C0(0x8D);
+        Audio_PlayCue(0x8D);
     }
 }
 
@@ -650,12 +650,12 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
 void func_83101714(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 2;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(0x90);
+        Audio_PlayCue(0x90);
     }
 }
 
@@ -671,7 +671,7 @@ s32 func_83101764(void *arg0, u8 *arg1) {
         if (arg1[0x2EC] >= temp_v0) {
             func_831005F0(arg1, (u8 *)arg1 + (temp_v0 * 0x44) + 0x88);
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
     } else {
         func_81805524(arg0, arg1);
@@ -728,28 +728,28 @@ void func_83101B04(void *arg0, u8 *arg1, void *arg2) {
 void func_83101B60(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         if (*(u8 *)((u8 *)arg0 + 0x2EC) >= arg1) {
             *(u8 *)((u8 *)arg0 + 0x1E) = 7;
-            func_800226C0(0x90);
+            Audio_PlayCue(0x90);
             return;
         }
-        func_800226C0(5);
+        Audio_PlayCue(5);
     }
 }
 
 void func_83101BD4(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 7;
-        func_800226C0(0x8D);
+        Audio_PlayCue(0x8D);
     }
 }
 

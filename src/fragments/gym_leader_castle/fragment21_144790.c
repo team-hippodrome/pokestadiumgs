@@ -122,7 +122,7 @@ s32 func_82504B04(s32 arg0) {
         if (Fragment21_UpdateSelectionInput() != 0) {
             var_s0 = 3;
             StageFade_StartFromTransparent(5);
-            func_80035424(0xF);
+            Audio_FadeOutAllForStage(0xF);
         }
         break;
     case 3:
@@ -186,11 +186,11 @@ void func_82504CC8(void *arg0, s32 arg1) {
         *(s16 *)((u8 *)arg0 + 0x4C) = *(s16 *)((u8 *)arg0 + 0x24);
         *(s16 *)((u8 *)arg0 + 0xC) = 0;
         if (*(s16 *)((u8 *)arg0 + 0x4C) < *(s16 *)((u8 *)arg0 + 0x4E)) {
-            func_800226C0(4);
+            Audio_PlayCue(4);
             return;
         }
         if (*(s16 *)((u8 *)arg0 + 0x4E) < *(s16 *)((u8 *)arg0 + 0x4C)) {
-            func_800226C0(6);
+            Audio_PlayCue(6);
         }
     }
 }
@@ -280,11 +280,11 @@ void func_82504FB4(void *arg0, void *arg1) {
     *(s16 *)((u8 *)arg1 + 0xC) = 0;
     *(s16 *)((u8 *)arg1 + 0x24) = *(s16 *)((u8 *)arg1 + 0x4E);
     if (*(s16 *)((u8 *)arg1 + 0x4C) < *(s16 *)((u8 *)arg1 + 0x4E)) {
-        func_800226C0(0x110);
+        Audio_PlayCue(0x110);
         return;
     }
     if (*(s16 *)((u8 *)arg1 + 0x4E) < *(s16 *)((u8 *)arg1 + 0x4C)) {
-        func_800226C0(0x113);
+        Audio_PlayCue(0x113);
     }
 }
 /* mkdraft:func_82504FB4 end */
@@ -948,7 +948,7 @@ void Fragment21_UpdateLayoutTransition(void *context) {
             (*(s16 *)((u8 *)context + 4)) = 0;
             (*(u16 *)((u8 *)context + 6)) = (u16) ((*(u16 *)((u8 *)context + 6)) & 0xFFF7);
             if ((*(s16 *)((u8 *)context + 12)) > 0) {
-                func_800226C0(273);
+                Audio_PlayCue(273);
             }
         }
         break;
@@ -999,7 +999,7 @@ void func_82507250(void *arg0) {
             }
             *(s16 *)((u8 *)arg0 + 2) = 2;
             if (*(s16 *)((u8 *)arg0 + 0xC) > 0) {
-                func_800226C0(0x112);
+                Audio_PlayCue(0x112);
             }
         }
         break;

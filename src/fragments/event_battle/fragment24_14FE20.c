@@ -202,7 +202,7 @@ s32 func_82B0052C(void) {
     }
     id = D_82B08530[index];
     if (id != 0x110) {
-        D_82B12448 = func_800718B8(BattleSetup_GetRulesForRoom(id, 1, 0));
+        D_82B12448 = BattleRules_GetPreset(BattleSetup_GetRulesForRoom(id, 1, 0));
     } else {
         D_82B12448 = (u8 *)(D_82B08528 * 0x44 + 0x9A68 + (s32)&D_82B087C0);
     }
@@ -235,9 +235,9 @@ s32 func_82B0069C(void) {
 }
 
 /* mkdraft:func_82B006D8 begin */
-// FAKE: func_80035424 returns void (include/229E0.h:961, src/340C0.c:811); the s32
+// FAKE: Audio_FadeOutAllForStage returns void (include/229E0.h:961, src/340C0.c:811); the s32
 // return only re-colors the case-3 tail. Score without it: 110.
-extern s32 func_80035424(s32 arg0);
+extern s32 Audio_FadeOutAllForStage(s32 arg0);
 // func_82B0069C is defined above this function in src/fragments/24/fragment24_14FE20.c.
 
 
@@ -338,7 +338,7 @@ s32 func_82B006D8(s32 arg0, s32 arg1) {
             // FAKE: duplicate of the store below (var_v1 is 0 here); it keeps the
             // D_82B12220 store inside the branch. Score without it: 260.
             D_82B12220 = var_v1;
-            func_80035424(10);
+            Audio_FadeOutAllForStage(10);
             var_v1 = -1;
         }
         D_82B12220 = var_v1;

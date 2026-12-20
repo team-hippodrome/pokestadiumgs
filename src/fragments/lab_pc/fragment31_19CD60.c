@@ -30,7 +30,7 @@ void func_88229B44(void) {
     buttons = D_80087200->buttonsPressed;
     menu = (u8 *)(((u8 *)D_882348C0) + 32);
     if (buttons & 0x4000) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         func_88004990(**(u8 **)D_882348C0, 0);
         D_880068B8 = 1;
     } else if (buttons & 0x8000) {
@@ -39,12 +39,12 @@ void func_88229B44(void) {
         case 0:
         case 1:
         case 2:
-            func_800226C0(92);
+            Audio_PlayCue(92);
             D_8823476C = *(s16 *)(menu + 40);
             func_8821B980(0x200, 1);
             break;
         case 3:
-            func_800226C0(311);
+            Audio_PlayCue(311);
             func_8821B980(0x200, 0);
             break;
         }

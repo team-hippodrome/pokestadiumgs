@@ -45,14 +45,14 @@ extern void func_88225BC0(s32);
 extern void func_8822B43C(u8);
 extern void func_8822BE00(s32);
 // Input handler for the menu at D_88234820; nothing runs while D_889041B8 is set. A calls
-// func_800226C0(92), then dispatches on the selected entry (the u16 at D_88234820 + 0x2C) with
+// Audio_PlayCue(92), then dispatches on the selected entry (the u16 at D_88234820 + 0x2C) with
 // the record at D_882345F4; entry 5 opens a LabPC message dialog when record byte 9 is
-// nonzero. B calls func_800226C0(72) and func_8822123C(1). Any other input goes to
+// nonzero. B calls Audio_PlayCue(72) and func_8822123C(1). Any other input goes to
 // func_88002720 with the selection, the u16 at +0x10 and the buffer at +0x30.
 void func_8822128C(void) {
     if (!D_889041B8) {
         if (D_80087200->buttonsPressed & A_BUTTON) {
-            func_800226C0(92);
+            Audio_PlayCue(92);
             switch (D_88234820->unk_2C) {
                 case 0:
                     func_8821C2F4();
@@ -110,7 +110,7 @@ void func_8822128C(void) {
                     break;
             }
         } else if (D_80087200->buttonsPressed & B_BUTTON) {
-            func_800226C0(72);
+            Audio_PlayCue(72);
             func_8822123C(1);
         } else {
             func_88002720((u8 *)D_88234820 + 0x2C, D_88234820->unk_10, (u8 *)D_88234820 + 0x30);

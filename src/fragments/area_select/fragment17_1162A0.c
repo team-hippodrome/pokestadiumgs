@@ -746,7 +746,7 @@ s32 AreaSelect_UpdateFadeIn(void) {
             AreaSelect_StartMobileFlash();
         }
         if ((*(s16 *)var_v1 == -1) || (AreaSelect_GetAreaGateFlag(*(s16 *)var_v1) != 0)) {
-            func_800226C0(52);
+            Audio_PlayCue(52);
         }
     }
     return var_v0;
@@ -759,7 +759,7 @@ extern u32 func_800060E8(void);
 // Selection update for the two modes of this fragment's menu, dispatched on sBattleNowMenuState.
 // Mode 1 clamps the s16 cursor at node + 0x2, mode 2 the one at node + 0x4, where "node" is
 // the object at sSceneContext + 0x20. Every test reads the input halfword at D_80087200 + 8
-// afresh; the pointer itself is re-materialized after each func_800226C0 call. flags[] holds
+// afresh; the pointer itself is re-materialized after each Audio_PlayCue call. flags[] holds
 // whether
 // bit 0 and bit 1 of func_800060E8's low byte are set, i.e. whether cursor entry 0 or 1 may
 // be confirmed. Confirming cursor 0 in mode 1 switches to mode 2 (sBattleNowMenuState = 2) with that
@@ -797,23 +797,23 @@ s32 AreaSelect_UpdateBattleNowSubMenu(void) {
             }
         }
         if (old_cursor != *(s16 *)(node + 2)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             if (flags[*(s16 *)(node + 2)] != 0) {
                 if (*(s16 *)(node + 2) == 0) {
                     sBattleNowMenuState = 2;
                     *(s16 *)(node + 4) = 1;
-                    func_800226C0(144);
+                    Audio_PlayCue(144);
                 } else {
                     result = 1;
                 }
             } else {
-                func_800226C0(5);
+                Audio_PlayCue(5);
             }
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             result = -1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         break;
     case 2:
@@ -831,13 +831,13 @@ s32 AreaSelect_UpdateBattleNowSubMenu(void) {
             }
         }
         if (old_cursor != *(s16 *)(node + 4)) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
             result = 1;
         } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
             sBattleNowMenuState = 1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         break;
     }
@@ -897,7 +897,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
         if (AreaSelect_IsCursorIdle() != 0 && sRound2Unlocked != 0 && (*(u16 *)((u8 *)D_80087200 + 8) & 1)) {
             s16 *p = ((s16 *)sSceneContext->unk_20);
             *p ^= 1;
-            func_800226C0(0x12);
+            Audio_PlayCue(0x12);
         }
         v = AreaSelect_GetCursorResult();
         switch (v) {
@@ -932,7 +932,7 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
             state = 8;
             StageContext_SetClearColor(1);
             StageFade_StartFromTransparent(5);
-            func_80035424(0xF);
+            Audio_FadeOutAllForStage(0xF);
             break;
         }
         switch (state) {
@@ -984,11 +984,11 @@ s32 AreaSelect_StepStateMachine(s32 arg0) {
             StageFade_StartFromTransparent(5);
             arg0 = (s32)(sAreaConfigs + *(s32 *)sSceneContext * 52);
             if (sSceneContext->unk_24 != 0) {
-                func_80035424(5);
+                Audio_FadeOutAllForStage(5);
             } else {
                 switch (*(s16 *)arg0) {
                 case 1:
-                    func_80035424(5);
+                    Audio_FadeOutAllForStage(5);
                     break;
                 case 2:
                     Audio_FadeOutMusic(10);

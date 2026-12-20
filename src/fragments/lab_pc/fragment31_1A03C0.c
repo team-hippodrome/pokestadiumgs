@@ -159,11 +159,11 @@ void LabPC_UpdateSortDialogInput(void) {
     pressed = D_80087200->buttonsPressed;
     view = (u8 *)D_88234940 + 0x20;
     if (pressed & B_BUTTON) {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         func_88004990((*(u8 **)D_88234940)[0], 0);
         D_880068B8 = 1;
     } else if (pressed & A_BUTTON) {
-        func_800226C0(68);
+        Audio_PlayCue(68);
         LabPC_ApplyBytePairSortOrder(view[0x29]);
         func_88004990((*(u8 **)D_88234940)[0], 0);
         D_880068B8 = 1;
@@ -270,10 +270,10 @@ void LabPC_UpdateListChoiceDialogInput(void) {
     }
     if (D_88234950->unk_0C) {
         if (D_80087200->buttonsPressed & B_BUTTON) {
-            func_800226C0(72);
+            Audio_PlayCue(72);
             func_8822DC34();
         } else if (D_80087200->buttonsPressed & A_BUTTON) {
-            func_800226C0(71);
+            Audio_PlayCue(71);
             if (D_88234950->unk_10 == 0) {
                 func_88208010(*(u8 *)D_88234950, 0, 0);
                 func_8822DC34();
@@ -285,10 +285,10 @@ void LabPC_UpdateListChoiceDialogInput(void) {
         }
     } else {
         if (D_80087200->buttonsPressed & B_BUTTON) {
-            func_800226C0(72);
+            Audio_PlayCue(72);
             D_88234950->unk_0C = 1;
         } else if (D_80087200->buttonsPressed & A_BUTTON) {
-            func_800226C0(71);
+            Audio_PlayCue(71);
             func_88208010(*(u8 *)D_88234950, *((u8 *)D_88234950 + 17), list[7]);
             func_8822DC34();
         } else if (mode == 1 || mode == 2) {

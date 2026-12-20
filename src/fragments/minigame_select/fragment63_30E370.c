@@ -263,7 +263,7 @@ s32 func_87E0B0EC(u8 *arg0) {
         } else if (flags & 0x4000) {
             func_87E0AF44(arg0);
             *(s32 *)arg0 = 3;
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_87E0168C(3, 0x8C, 0xE);
         }
         func_87E11C38(*(s32 *)((u8 *)*(void **)(arg0 + 8) + 0));

@@ -118,8 +118,8 @@ void func_82910258(void) {
         case 0:
             if (D_8291BE78.timer++ == 15) {
                 D_8291BE78.phase = 1;
-                func_800226C0(0xA9);
-                func_800226C0(0xA9);
+                Audio_PlayCue(0xA9);
+                Audio_PlayCue(0xA9);
                 Audio_PlayMusic(0x4F);
             }
             break;
@@ -132,7 +132,7 @@ void func_82910258(void) {
                 D_8291BE98.flags = 2;
                 func_8290FF14(&D_8291BE80);
                 func_8290FF14(&D_8291BE98);
-                func_800226C0(0x66);
+                Audio_PlayCue(0x66);
                 D_8291BE78.timer = 0;
             }
             break;
@@ -155,8 +155,8 @@ void func_82910258(void) {
                 D_8291BE78.timer++;
             } else if (D_80087200->buttonsPressed & 0x8000) {
                 D_8291BE78.phase = 4;
-                func_800226C0(0xA7);
-                func_800226C0(0xA8);
+                Audio_PlayCue(0xA7);
+                Audio_PlayCue(0xA8);
             }
             break;
         case 4:

@@ -14,7 +14,7 @@ extern s32 BattleSetup_SetRoom(s32);
  * Selects a 16-bit id and a level from the high halfword of arg0: 0x30000 -> 0x100, 0x20000 -> 0x101,
  * 0x40000 -> 0x102 (level 1-3 for low halfword 0-2; other low halfwords keep level 4), 0x10000 -> 0x103, 0x50000 -> 0x110. Default id 0xFFFF,
  * level 4. Passes the pair to BattleSetup_SetModeCode and BattleSetup_SetRoom.
- * Called by func_800684F0 (same file).
+ * Called by Game_State13_EventBattle (same file).
  */
 void func_80068390(s32 arg0) {
     u16 var_a1;
@@ -63,7 +63,7 @@ extern void func_8006249C(void *, s32, u8 *);
  * If the flag byte at unk_423 of the scene sub-context (SceneContext68F90 unk_20) is nonzero, stores BattleSetup_GetModeCode and
  * BattleSetup_GetRoom in unk_488 and unk_48A, loads asset 0x1A through Deck_Open, runs func_8006249C and Deck_Close, and
  * returns 1. Otherwise returns 0.
- * Called by func_800684F0 (same file).
+ * Called by Game_State13_EventBattle (same file).
  */
 s32 func_80068464(u8 *arg0) {
     unk_func_80068464_20 *temp_s0;
@@ -123,7 +123,9 @@ extern u8 fragment82_ROM_START[];
 extern u8 fragment82_ROM_START[];
 extern u8 fragment27_ROM_START[];
 
-void func_800684F0(void) {
+/* Game state 13: Event Battle. Runs the event battle menu (fragment 24), team
+ * entry, battle prep, battle order select and the battle engine in a loop. */
+void Game_State13_EventBattle(void) {
     s32 state;
     u32 mode;
     SceneContext68F90 *context;

@@ -200,7 +200,7 @@ void func_88103D30(unk_func_88103D30 *arg0) {
     unk_D_88104EA0 *state;
 
     entry = &arg0->entries[arg0->count];
-    func_800226C0(333);
+    Audio_PlayCue(333);
     ((unk_D_88104EA0 *)D_88104EA0)->unk_164 = 1;
     state = D_88104EA0;
     *entry = &state->entries[state->selected];
@@ -246,7 +246,7 @@ void func_88103DC8(void) {
             if (D_88104EA0->unk_16D == 2) {
                 D_88104EA0->unk_16E--;
                 if (D_88104EA0->unk_16E == 1) {
-                    func_800226C0(330);
+                    Audio_PlayCue(330);
                 } else if (D_88104EA0->unk_16E <= 0) {
                     D_88104EA0->unk_16D = 0;
                     D_88104EA0->unk_16E = 0;
@@ -254,12 +254,12 @@ void func_88103DC8(void) {
             }
             if (D_88104EA0->unk_16D == 0) {
                 if (func_88103A64() != 0) {
-                    func_800226C0(17);
+                    Audio_PlayCue(17);
                     func_88103CE0();
                     D_88104EA0->unk_16F = -1;
                 } else {
                     D_88104EA0->unk_16D = 1;
-                    func_800226C0(5);
+                    Audio_PlayCue(5);
                     D_88104EA0->unk_16F = 2;
                     switch (func_8005A228(D_88006868)) {
                         case 1:
@@ -277,7 +277,7 @@ void func_88103DC8(void) {
     } else {
         if (D_88104EA0->unk_164 != 0) {
             if (D_80087200->buttonsPressed & 0xCF00) {
-                func_800226C0(330);
+                Audio_PlayCue(330);
                 D_88104EA0->unk_164 = 0;
                 D_88104EA0->unk_16C = 1;
             }
@@ -296,14 +296,14 @@ void func_88103DC8(void) {
             if (D_88104EA0->unk_40 != 0) {
                 pressed = D_80087200->buttonsPressed;
                 if (pressed & B_BUTTON) {
-                    func_800226C0(3);
+                    Audio_PlayCue(3);
                     func_88103CE0();
                 } else if (pressed & A_BUTTON) {
                     // FAKE: rereads unk_44 instead of testing row; diff score 1265 with row.
                     if (D_88104EA0->unk_44 == 0) {
                         func_88103D30(D_88A01C34);
                     } else {
-                        func_800226C0(2);
+                        Audio_PlayCue(2);
                         D_88104EA0->unk_40 = 0;
                     }
                 } else {
@@ -312,7 +312,7 @@ void func_88103DC8(void) {
             } else {
                 pressed = D_80087200->buttonsPressed;
                 if (pressed & B_BUTTON) {
-                    func_800226C0(3);
+                    Audio_PlayCue(3);
                     D_88104EA0->unk_40 = 1;
                 } else if (pressed & A_BUTTON) {
                     func_88103D30(target);

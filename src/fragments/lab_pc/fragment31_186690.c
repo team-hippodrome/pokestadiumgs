@@ -206,9 +206,9 @@ void func_88213BE4(s32 mode, s32 sound) {
     }
     D_8800EF54 = msg;
     if (sound) {
-        func_800226C0(0x5D);
+        Audio_PlayCue(0x5D);
     }
-    func_800226C0(0x63);
+    Audio_PlayCue(0x63);
     func_88232E30(mode);
 }
 
@@ -232,7 +232,7 @@ void func_88213E9C(void) {
     u8 text[0x80];
     u8 *entry;
 
-    func_800226C0(0x5E);
+    Audio_PlayCue(0x5E);
     func_88001900();
     D_882346F0 = 0;
     D_882346F4 = 0;
@@ -324,10 +324,10 @@ void func_88214394(void) {
     temp_v0 = (*(s16 *)((u8 *)(D_88234730) + (8)));
     switch (temp_v0) {                              /* irregular */
     case 3:
-        func_800226C0(0x5C);
+        Audio_PlayCue(0x5C);
         return;
     case 5:
-        func_800226C0(0x5D);
+        Audio_PlayCue(0x5D);
         return;
     }
 }
@@ -381,7 +381,7 @@ void func_882143EC(void) {
         LIST1_IDLE(idle);
         if (idle && D_882346F0 == 0) {
             if ((s[0] == 0 && (BUTTONS & 0x10)) || (s[0] == 1 && (BUTTONS & 0x20))) {
-                func_800226C0(0x135);
+                Audio_PlayCue(0x135);
                 s = D_88234730;
                 s[0] ^= 1;
                 func_88001900();
@@ -392,7 +392,7 @@ void func_882143EC(void) {
     if (*(s32 *)(s + 4) != 0) {
         idle = BUTTONS;
         if (idle & 0x4000) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             D_88234730[0x64] = 2;
             if (func_88200D04(7) != 0) {
                 func_882295E4(0x140, 0xF0, func_88206430);
@@ -402,7 +402,7 @@ void func_882143EC(void) {
             goto done;
         }
         if (idle & 0x8000) {
-            func_800226C0(0x5C);
+            Audio_PlayCue(0x5C);
             s = D_88234730;
             idle = *(s16 *)(s + 8);
             switch (idle) {
@@ -431,7 +431,7 @@ void func_882143EC(void) {
         if (idle) {
             LIST1_IDLE(idle);
             if (idle && (BUTTONS & 0x4000)) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 s = D_88234730;
                 func_882064B4(1, (s32 *)(s + 4), s + 0xC, s + 0x38);
                 Input_SetRepeatController(D_80087200);
@@ -453,7 +453,7 @@ void func_882143EC(void) {
                         SHOW_MESSAGE(0xB);
                         goto done;
                     }
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     D_882346F0 = 1;
                     s = D_88234730;
                     s[0] ^= 1;
@@ -464,7 +464,7 @@ void func_882143EC(void) {
                         SHOW_MESSAGE(0xC);
                         goto done;
                     }
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     D_882346F0 = 2;
                     s = D_88234730;
                     *(s16 *)(s + 0x70) = ((Storage882143EC *)s)->rec[s[0]].position;
@@ -474,7 +474,7 @@ void func_882143EC(void) {
                         SHOW_MESSAGE(0xD);
                         goto done;
                     }
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     D_882346F0 = 3;
                     s = D_88234730;
                     s[0] ^= 1;
@@ -484,7 +484,7 @@ void func_882143EC(void) {
                         SHOW_MESSAGE(0xF);
                         goto done;
                     }
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     D_88234730[0x64] = 2;
                     D_882346F4 = 1;
                     e = StorageList_GetEntry(1, D_88234730[0]);
@@ -497,7 +497,7 @@ void func_882143EC(void) {
                         SHOW_MESSAGE(0xE);
                         goto done;
                     }
-                    func_800226C0(0x47);
+                    Audio_PlayCue(0x47);
                     D_88234730[0x64] = 2;
                     e = StorageList_GetEntry(1, *D_88234730);
                     func_882308A0(e[0x75]);
@@ -514,7 +514,7 @@ void func_882143EC(void) {
         if (idle) {
             LIST1_IDLE(idle);
             if (idle && (BUTTONS & 0x4000)) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 StorageList_UpdateScrollCount(*D_88234730, 0);
                 s = D_88234730;
                 s[0] ^= 1;
@@ -537,7 +537,7 @@ void func_882143EC(void) {
         if (idle) {
             LIST1_IDLE(idle);
             if (idle && (BUTTONS & 0x4000)) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 D_882346F0 = 0;
                 goto done;
             }
@@ -547,7 +547,7 @@ void func_882143EC(void) {
             LIST1_IDLE(idle);
             if (idle && (BUTTONS & 0x8000)) {
                 if (*(s16 *)(s + 0x70) == ((Storage882143EC *)s)->rec[s[0]].position) {
-                    func_800226C0(0x49);
+                    Audio_PlayCue(0x49);
                 } else {
                     func_88213BE4(0x10, 1);
                 }
@@ -561,7 +561,7 @@ void func_882143EC(void) {
         if (idle) {
             LIST1_IDLE(idle);
             if (idle && (BUTTONS & 0x4000)) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 s = D_88234730;
                 s[0] ^= 1;
                 D_882346F0 = 0;
@@ -584,7 +584,7 @@ void func_882143EC(void) {
             LIST1_IDLE(idle);
             if (idle) {
                 if ((s[0] == 0 && (BUTTONS & 0x10)) || (s[0] == 1 && (BUTTONS & 0x20))) {
-                    func_800226C0(0x135);
+                    Audio_PlayCue(0x135);
                     StorageList_UpdateScrollCount(D_88234730[0], 0);
                     s = D_88234730;
                     s[0] ^= 1;
@@ -598,7 +598,7 @@ void func_882143EC(void) {
         if (idle) {
             LIST1_IDLE(idle);
             if (idle && (BUTTONS & 0x4000)) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 StorageList_UpdateScrollCount(D_88234730[0], 0);
                 D_882346F0 = 0;
                 s = D_88234730;

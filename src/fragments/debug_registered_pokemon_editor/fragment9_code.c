@@ -204,7 +204,7 @@ void func_8FB002BC(NameEditBuffer *arg0, u16 arg1) {
 
 
 extern const u8 D_8FB038D8[];
-extern void func_800226C0();
+extern void Audio_PlayCue();
 // Text starts at byte 14; the capacity halfword follows it at byte 32.
 // func_8FB000D0 loads a name here and func_8FB001C0 copies it back.
 
@@ -217,7 +217,7 @@ s32 func_8FB005E4(u8 *arg0) {
     result = 0;
     repeat = *(u16 *)((u8 *)D_80087200 + 12);
     if (repeat != 0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         switch (repeat) {
             case 0x200:
                 (*(s16 *)(arg0 + 8))--;
@@ -247,7 +247,7 @@ s32 func_8FB005E4(u8 *arg0) {
     }
     if (*(u16 *)((u8 *)D_80087200 + 12) & 0x8000) {
         character = ((u16 (*)[15])D_8FB038D8)[*(s16 *)(arg0 + 10)][*(s16 *)(arg0 + 8)];
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (*(u16 *)((u8 *)D_80087200 + 6) & 0x20) {
             if (((character >= 42155) && (character < 42185)) ||
                 ((character >= 42191) && (character < 42204)) ||
@@ -490,7 +490,7 @@ s32 func_8FB00FE8(void *arg0)
   result = 0;
   if (mode != 0)
   {
-    func_800226C0(1, arg0);
+    Audio_PlayCue(1, arg0);
     switch (mode)
     {
       case 512:
@@ -823,7 +823,7 @@ s32 func_8FB01CF8(u8 *arg0, s32 arg1, s32 arg2) {
 
     input = *(u16 *)((u8 *)D_80087200 + 0xC);
     if (input != 0) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
         switch (input) {
             case 0x200:
                 state->offset += 1;
@@ -1020,7 +1020,7 @@ struct MsgState *func_8FB02418(s32 arg0)
 {
   s32 temp_v0;
   temp_v0 = BattleSetup_GetModeForTeamGroup(arg0);
-  return func_800718B8(BattleSetup_GetRulesForRoom(temp_v0 & 0xFFFF, (temp_v0 & 0xFF) & 0xFFu, 0));
+  return BattleRules_GetPreset(BattleSetup_GetRulesForRoom(temp_v0 & 0xFFFF, (temp_v0 & 0xFF) & 0xFFu, 0));
 }
 
 extern const u8 D_8FB03A6C[];
@@ -1130,7 +1130,7 @@ void func_8FB02698(void *arg0) {
 
     buttons = *(u16 *)((u8 *)D_80087200 + 0xC);
     if (buttons & 0x8000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (func_8FB02608(arg0) != 0) {
             *(s32 *)((u8 *)arg0 + 0x40) = 1;
         } else {
@@ -1148,31 +1148,31 @@ void func_8FB02698(void *arg0) {
             }
         }
     } else if (buttons & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         *(s32 *)((u8 *)arg0 + 0x30) = 2;
     } else {
         pressed = buttons;
         if (pressed == 0x800) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             *(s32 *)((u8 *)arg0 + 0x30) =
                 ((u8 *)&D_8FB034AE)[*(s32 *)((u8 *)arg0 + 0x30) * 0x24];
         } else if (pressed == 0x400) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             *(s32 *)((u8 *)arg0 + 0x30) =
                 ((u8 *)&D_8FB034AF)[*(s32 *)((u8 *)arg0 + 0x30) * 0x24];
         } else if (pressed == 0x200) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             *(s32 *)((u8 *)arg0 + 0x30) =
                 ((u8 *)&D_8FB034B0)[*(s32 *)((u8 *)arg0 + 0x30) * 0x24];
         } else if (pressed == 0x100) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             *(s32 *)((u8 *)arg0 + 0x30) =
                 ((u8 *)&D_8FB034B1)[*(s32 *)((u8 *)arg0 + 0x30) * 0x24];
         } else if (pressed & 8) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             *(s32 *)((u8 *)arg0 + 0x3C) -= 1;
         } else if (pressed & 4) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
             *(s32 *)((u8 *)arg0 + 0x3C) += 1;
         }
     }

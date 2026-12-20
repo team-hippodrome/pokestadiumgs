@@ -790,7 +790,7 @@ s32 func_87E04114(u8 *arg0) {
         if ((flags & 0x4000) && (func_87E13688() != 0)) {
             func_87E03E48(arg0);
             *((s32 *) arg0) = 3;
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_87E0168C(3, 0x8C, 0xE);
         }
         break;

@@ -937,7 +937,7 @@ void func_87E076E0(void *arg0) {
             if ((func_87E05400(1) != 0) && (*(u8 *)(*(u8 **)((u8 *)arg0 + 0x170) + 0x2180) == 0)) {
                 func_87E07194(arg0);
                 *(s32 *)((u8 *)arg0 + 4) = 3;
-                func_800226C0(3);
+                Audio_PlayCue(3);
             }
         }
         if ((func_87E05400(2) != 0) && ((buttons & 0x8000) == 0) && ((buttons & 0x4000) == 0)) {

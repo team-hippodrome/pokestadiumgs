@@ -15,7 +15,9 @@ extern u8 fragment26_ROM_START[];
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 
-void func_80065D9C(void) {
+/* Game state 3: runs the Stadium select screen (fragment 25) in its own 'psld'
+ * pool state and switches to the game state for the chosen entry. */
+void Game_State03_StadiumSelect(void) {
     s32 i;
     s32 ret;
 

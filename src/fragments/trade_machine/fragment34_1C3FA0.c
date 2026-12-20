@@ -27,7 +27,7 @@ extern void func_8850A0A0(s32, s32, s32, s32);
 void func_885069C0(void) {
     if ((*(s32 *)((u8 *)(D_88523010) + (0x18))) != 0) {
         func_8850A0A0(0, 0x11F, 0x280, 0x65);
-        func_800226C0(0x14D);
+        Audio_PlayCue(0x14D);
         return;
     }
     func_8850A0A0(0x28, 0x14, 0x230, 0x100);
@@ -243,9 +243,9 @@ void func_8850716C(void) {
             temp_v1 = *(s16 *)((u8 *)(D_88523010) + (0x2A));
             if (temp_v1 == 1) {
                 if (*(s8 *)((u8 *)(D_88523010) + (0x1C)) == 0) {
-                    func_800226C0(0x14A);
+                    Audio_PlayCue(0x14A);
                 } else {
-                    func_800226C0(0x14B);
+                    Audio_PlayCue(0x14B);
                 }
             } else if (temp_v1 <= 0) {
                 *(s16 *)((u8 *)(D_88523010) + (0x28)) = 0;
@@ -257,11 +257,11 @@ void func_8850716C(void) {
                 D_88523018.state = 0;
                 func_88506A20();
                 *(s16 *)((u8 *)(D_88523010) + (0x2C)) = -1;
-                func_800226C0(0x11);
+                Audio_PlayCue(0x11);
                 return;
             }
             *(s16 *)((u8 *)(D_88523010) + (0x28)) = 1;
-            func_800226C0(5);
+            Audio_PlayCue(5);
             *(s16 *)((u8 *)(D_88523010) + (0x2C)) = 2;
             temp_v0 = func_8005A228(*(s8 *)((u8 *)&D_8850D6D8 + (*(s16 *)((u8 *)(D_88523010) + (0x26)) * 0xA960)));
             if (temp_v0 == 1) {
@@ -334,7 +334,7 @@ void func_88507370(void) {
                 }
                 if (temp_t0 != var_v0) {
                     var_a3 = 0;
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                 }
             }
         }
@@ -342,16 +342,16 @@ void func_88507370(void) {
             if (D_88523010->mode != 0) {
                 temp_v0 = D_88523010->selection;
                 if (temp_v0 == 2) {
-                    func_800226C0(0x14);
+                    Audio_PlayCue(0x14);
                     D_88523018.unk_08 = 0;
                     D_88523018.state = 0;
                     func_88506A20();
                 } else {
                     if (temp_v0 == 0) {
-                        func_800226C0(0x14A);
+                        Audio_PlayCue(0x14A);
                         D_88523018.unk_08 = 0;
                     } else {
-                        func_800226C0(0x14B);
+                        Audio_PlayCue(0x14B);
                         D_88523018.unk_08 = 1;
                     }
                     D_88523018.state = 3;
@@ -366,10 +366,10 @@ void func_88507370(void) {
             } else {
                 D_88523018.state = 0;
                 if (D_88523010->selection == 0) {
-                    func_800226C0(0x14C);
+                    Audio_PlayCue(0x14C);
                     D_88523018.unk_04 = 1;
                 } else {
-                    func_800226C0(3);
+                    Audio_PlayCue(3);
                     D_88523018.unk_04 = 0;
                 }
                 func_88506A20();

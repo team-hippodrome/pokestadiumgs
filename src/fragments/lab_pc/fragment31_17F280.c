@@ -258,8 +258,8 @@ void func_8820CB74(void) {
         *(s32*)(D_88A01C64 + *(s32*)((u8*)D_88234710 + index * 4 + 12) * 4 + 0x104) = 1;
     }
     D_8800EF54 = transfer;
-    func_800226C0(0x5D);
-    func_800226C0(0x63);
+    Audio_PlayCue(0x5D);
+    Audio_PlayCue(0x63);
     func_88231AE8();
     if (D_88234718 == 2) {
         D_88234718 = 0;
@@ -297,7 +297,7 @@ void func_8820CCA8(void) {
         }
     }
     if (playSound) {
-        func_800226C0(0x47);
+        Audio_PlayCue(0x47);
     }
 }
 
@@ -309,7 +309,7 @@ void func_8820CE2C(void) {
     s16 position;
     F31Item pair;
 
-    func_800226C0(0x5E);
+    Audio_PlayCue(0x5E);
     if (D_882346F0 == 1) {
         other = func_8820C040(1, 1 - *(u8*)D_88234710);
         position = ((F31SelectionState*)D_88234710)->records[((F31SelectionState*)D_88234710)->slot].position;
@@ -374,7 +374,7 @@ void func_8820CF8C(void) {
     }
     if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && D_882346F0 == 0) {
         if ((SLOT == 0 && (BTN & 0x10)) || (SLOT == 1 && (BTN & 0x20))) {
-            func_800226C0(0x135);
+            Audio_PlayCue(0x135);
             SLOT ^= 1;
             func_88001900();
             goto end;
@@ -382,7 +382,7 @@ void func_8820CF8C(void) {
     }
     if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && D_882346F0 == 0 && (BTN & 3)) {
         a1 = ((F31SelectionState *)D_88234710)->list[SLOT];
-        func_800226C0(0x134);
+        Audio_PlayCue(0x134);
         do {
             if (BTN & 2) {
                 if (a1 == 0) {
@@ -402,7 +402,7 @@ void func_8820CF8C(void) {
     }
     if (ST_S32(4) != 0) {
         if (BTN & 0x4000) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             ST_U8(0xAC) = 2;
             if (func_88200D04(2) != 0) {
                 func_882295E4(0x140, 0xF0, func_88206430);
@@ -412,7 +412,7 @@ void func_8820CF8C(void) {
             goto end;
         }
         if (BTN & 0x8000) {
-            func_800226C0(0x5C);
+            Audio_PlayCue(0x5C);
             switch (ST_S16(8)) {
                 case 0:
                     func_8822C6D8(SLOT, (s32 *)(ST + 0xC), ST + 0x6C);
@@ -435,7 +435,7 @@ void func_8820CF8C(void) {
     switch (D_882346F0) {
     case 0:
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (BTN & 0x4000)) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             func_882064B4(1, ST + 4, ST + 0x14, ST + 0x40);
             Input_SetRepeatController(*(s32 *)&D_80087200);
             goto end;
@@ -546,7 +546,7 @@ void func_8820CF8C(void) {
             }
         done0:
             if (played) {
-                func_800226C0(0x47);
+                Audio_PlayCue(0x47);
             }
             goto end;
         }
@@ -554,7 +554,7 @@ void func_8820CF8C(void) {
         goto end;
     case 1:
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (BTN & 0x4000)) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             func_8820C65C(SLOT, 0);
             SLOT ^= 1;
             D_882346F0 = 0;
@@ -567,7 +567,7 @@ void func_8820CF8C(void) {
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (BTN & 0x8000)) {
             if (func_8800005C() == 0 && ((F31SelectionState *)D_88234710)->list[SLOT] == 0) {
                 if (((F31SelectionState *)D_88234710)->records[SLOT].position < ST_S16(0xC0) || ST_S16(0xC2) < ((F31SelectionState *)D_88234710)->records[SLOT].position) {
-                    func_800226C0(0x49);
+                    Audio_PlayCue(0x49);
                     goto end;
                 }
             }
@@ -578,7 +578,7 @@ void func_8820CF8C(void) {
         goto end;
     case 2:
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (BTN & 0x4000)) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             D_882346F0 = 0;
             goto end;
         }
@@ -590,7 +590,7 @@ void func_8820CF8C(void) {
             if (func_8800005C() == 0 && ((F31SelectionState *)D_88234710)->list[SLOT] == 0) {
                 if (func_8006378C(((u8 (*)[2])D_88A01C64)[ST_S16(0xB8)][9]) != func_8006378C(*func_8820C040(1, SLOT))) {
                 err49:
-                    func_800226C0(0x49);
+                    Audio_PlayCue(0x49);
                     goto end;
                 }
             }
@@ -607,8 +607,8 @@ void func_8820CF8C(void) {
             e2[9] = ((F31SelectionState *)D_88234710)->records[SLOT].position - sp4E;
             e2[10] = SLOT;
             D_8800EF54 = e2;
-            func_800226C0(0x5D);
-            func_800226C0(0x63);
+            Audio_PlayCue(0x5D);
+            Audio_PlayCue(0x63);
             func_88231698();
             *(s32 *)(D_88A01C64 + *(s32 *)(ST + SLOT * 4 + 0xC) * 4 + 0x104) = 1;
             goto end;
@@ -617,7 +617,7 @@ void func_8820CF8C(void) {
         goto end;
     case 3:
         if ((IDLE_A() ? 1 : 0) != 0 && (IDLE_B() ? 1 : 0) != 0 && (BTN & 0x4000)) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             SLOT ^= 1;
             D_882346F0 = 0;
             goto end;
@@ -629,7 +629,7 @@ void func_8820CF8C(void) {
             }
             if ((func_8800005C() == 0 && ST_S32(0xC) == 0) || (func_8800005C() == 0 && ST_S32(0x10) == 0)) {
                 if (func_8006378C(*func_8820C040(1, 0)) != func_8006378C(*func_8820C040(1, 1))) {
-                    func_800226C0(0x49);
+                    Audio_PlayCue(0x49);
                     goto end;
                 }
             }
@@ -644,8 +644,8 @@ void func_8820CF8C(void) {
                 *(s32 *)(D_88A01C64 + *(s32 *)(ST + i * 4 + 0xC) * 4 + 0x104) = 1;
             }
             D_8800EF54 = ent;
-            func_800226C0(0x5D);
-            func_800226C0(0x63);
+            Audio_PlayCue(0x5D);
+            Audio_PlayCue(0x63);
             func_882318B0();
             goto end;
         }

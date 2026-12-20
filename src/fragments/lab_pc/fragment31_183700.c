@@ -452,7 +452,7 @@ void func_88211168(s32 arg0, s8 *arg1) {
         }
     }
     D_8800EF54 = motion;
-    func_800226C0(0x63);
+    Audio_PlayCue(0x63);
     func_88232820(mode);
 }
 /* mkdraft:func_88211168 end */
@@ -461,7 +461,7 @@ void func_88001900(void);
 void func_882114EC(void) {
     s16 temp_v1;
 
-    func_800226C0(0x5E);
+    Audio_PlayCue(0x5E);
     func_88001900();
     D_882346F0 = 0;
     D_88234724 = 0;
@@ -509,14 +509,14 @@ void func_88211550(void) {
     if (*(s32 *)((u8 *)D_88234564 + 0xA4) == 2 && P8[0x64] == 0 && D_880068B4 == 1) {
         if (EMPTY0 != 0 && EMPTY1 != 0 && D_882346F0 == 0 &&
             ((P8[0] == 0 && (BTN & 0x10) != 0) || (P8[0] == 1 && (BTN & 0x20) != 0))) {
-            func_800226C0(0x135);
+            Audio_PlayCue(0x135);
             P8[0] ^= 1;
             func_88001900();
             goto end;
         }
         if (PW(4) != 0) {
             if ((BTN & 0x4000) != 0) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 P8[0x64] = 2;
                 if (func_88200D04(9) != 0) {
                     func_882295E4(0x140, 0xF0, func_88206430);
@@ -524,7 +524,7 @@ void func_88211550(void) {
                     func_88228BCC(0x140, 0xF0, func_88206430);
                 }
             } else if ((BTN & 0x8000) != 0) {
-                func_800226C0(0x5C);
+                Audio_PlayCue(0x5C);
                 func_882064B4(0, P8 + 4, P8 + 0xC, P8 + 0x38);
                 func_88001900();
             } else {
@@ -537,7 +537,7 @@ void func_88211550(void) {
         switch (D_882346F0) {
         case 0:
             if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x4000) != 0) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 func_882064B4(1, P8 + 4, P8 + 0xC, P8 + 0x38);
                 Input_SetRepeatController(D_80087200);
             } else if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x8000) != 0) {
@@ -546,7 +546,7 @@ void func_88211550(void) {
                     if (((u8 *)entry)[0x15] == 0) {
                         ERR(8);
                     } else {
-                        func_800226C0(0x47);
+                        Audio_PlayCue(0x47);
                         P8[0x64] = 2;
                         func_8822FA58(entry);
                     }
@@ -568,7 +568,7 @@ void func_88211550(void) {
                             func_88206508(Text_GetString(0x1F, 0x12), P8 + 0x64);
                             break;
                         case 0:
-                            func_800226C0(0x47);
+                            Audio_PlayCue(0x47);
                             D_882346F0 = 1;
                             P8[0] ^= 1;
                             break;
@@ -579,7 +579,7 @@ void func_88211550(void) {
                     if (((u8 *)entry)[0x15] == 0) {
                         ERR(6);
                     } else {
-                        func_800226C0(0x47);
+                        Audio_PlayCue(0x47);
                         D_882346F0 = 2;
                         PS(0x66) = *(s16 *)((u8 *)CURSLOT + 8);
                     }
@@ -601,7 +601,7 @@ void func_88211550(void) {
                             func_88206508(Text_GetString(0x1F, 0x12), P8 + 0x64);
                             break;
                         case 0:
-                            func_800226C0(0x47);
+                            Audio_PlayCue(0x47);
                             D_882346F0 = 3;
                             P8[0] ^= 1;
                             break;
@@ -612,7 +612,7 @@ void func_88211550(void) {
                     if (func_8800005C() != 0 && P8[0] == 0) {
                         ERR(0xF);
                     } else {
-                        func_800226C0(0x47);
+                        Audio_PlayCue(0x47);
                         P8[0x64] = 2;
                         func_88230384();
                     }
@@ -624,7 +624,7 @@ void func_88211550(void) {
             break;
         case 1:
             if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x4000) != 0) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 P8[0] ^= 1;
                 D_882346F0 = 0;
             } else if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x8000) != 0) {
@@ -632,11 +632,11 @@ void func_88211550(void) {
                     ERR(0xC);
                 } else {
                     if (func_8800005C() == 0 && func_882110FC(func_882104DC(1, (u8)(1 - P8[0]))) != 0) {
-                        func_800226C0(0x47);
+                        Audio_PlayCue(0x47);
                         P8[0x64] = 2;
                         func_8823010C(Text_GetString(0x22, 0x10));
                     } else {
-                        func_800226C0(0x5D);
+                        Audio_PlayCue(0x5D);
                         func_88211168(0, 0);
                     }
                 }
@@ -646,19 +646,19 @@ void func_88211550(void) {
             break;
         case 2:
             if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x4000) != 0) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 D_882346F0 = 0;
             } else if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x8000) != 0) {
                 if (PS(0x66) == *(s16 *)((u8 *)CURSLOT + 8)) {
-                    func_800226C0(0x49);
+                    Audio_PlayCue(0x49);
                 } else {
                     if ((func_8800005C() == 0 || P8[0] == 1) &&
                         (func_882110FC(func_882104DC(3, P8[0])) != 0 || func_882110FC(entry) != 0)) {
-                        func_800226C0(0x47);
+                        Audio_PlayCue(0x47);
                         P8[0x64] = 2;
                         func_8823010C(Text_GetString(0x22, 0x11));
                     } else {
-                        func_800226C0(0x5D);
+                        Audio_PlayCue(0x5D);
                         func_88211168(0, 0);
                     }
                 }
@@ -668,7 +668,7 @@ void func_88211550(void) {
             break;
         case 3:
             if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x4000) != 0) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 P8[0] ^= 1;
                 D_882346F0 = 0;
             } else if (EMPTY0 != 0 && EMPTY1 != 0 && (BTN & 0x8000) != 0) {
@@ -688,11 +688,11 @@ void func_88211550(void) {
                     case 0:
                         if (func_8800005C() == 0 &&
                             (func_882110FC(func_882104DC(1, (u8)(1 - P8[0]))) != 0 || func_882110FC(entry) != 0)) {
-                            func_800226C0(0x47);
+                            Audio_PlayCue(0x47);
                             P8[0x64] = 2;
                             func_8823010C(Text_GetString(0x22, 0x12));
                         } else {
-                            func_800226C0(0x5D);
+                            Audio_PlayCue(0x5D);
                             func_88211168(0, 0);
                         }
                         break;

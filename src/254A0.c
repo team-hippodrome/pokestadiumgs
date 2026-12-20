@@ -195,7 +195,7 @@ loop_5:
 /*
  * Stores arg0 in D_80090A80 and returns early for 0, 1, 11, 12 and any other value. For arg0 2-10
  * it maps to a sound ID in 0x100-0x109 (2->0x100, 3->0x107, 4->0x106, 5->0x102, 6->0x103,
- * 7->0x108, 8->0x105, 9->0x109, 10->0x104) and passes it with 0xA to func_80024480.
+ * 7->0x108, 8->0x105, 9->0x109, 10->0x104) and passes it with 0xA to Audio_PlayCry.
  * Called by Audio_PlayVoiceCue (//@src/254A0.c) when the special-sound path is taken.
  */
 void func_80024E8C(s32 arg0) {
@@ -235,6 +235,6 @@ void func_80024E8C(s32 arg0) {
         arg0 = 0x104;
         break;
     }
-    func_80024480(arg0, 0xA);
+    Audio_PlayCry(arg0, 0xA);
 }
 

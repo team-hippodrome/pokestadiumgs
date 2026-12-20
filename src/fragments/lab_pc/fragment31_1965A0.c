@@ -58,10 +58,10 @@ void func_88223418(void) {
     Input_SetRepeatController(D_80087200);
     func_882233BC(1);
     if (change.selected != ((F31SelectionTail *)((u8 *)D_88234850 + 0x34))->choices[((F31SelectionTail *)((u8 *)D_88234850 + 0x34))->current]) {
-        func_800226C0(71);
+        Audio_PlayCue(71);
         ((F31SelectionTail *)((u8 *)D_88234850 + 0x34))->choices[((F31SelectionTail *)((u8 *)D_88234850 + 0x34))->current] = change.selected;
     } else {
-        func_800226C0(72);
+        Audio_PlayCue(72);
         ((F31SelectionTail *)((u8 *)D_88234850 + 0x34))->choices[((F31SelectionTail *)((u8 *)D_88234850 + 0x34))->current] = -1;
         change.cleared = 1;
     }
@@ -118,14 +118,14 @@ void func_882235CC(void) {
 
     if (D_88234850->unk_30 != 0) {
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) != 0) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             func_88223384();
             return;
         }
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) {
             switch (D_88234850->unk_34) {
             case 2:
-                func_800226C0(0x5C);
+                Audio_PlayCue(0x5C);
                 func_8821C2F4();
                 func_8821B980(4, func_88223554());
                 func_8821C0B0();
@@ -133,7 +133,7 @@ void func_882235CC(void) {
                 func_88223384();
                 return;
             case 3:
-                func_800226C0(0x137);
+                Audio_PlayCue(0x137);
                 func_8821C2F4();
                 for (index = 0; index < 2; index = (index + 1) & 0xFF) {
                     D_88234758[index + 7] = -1;
@@ -144,7 +144,7 @@ void func_882235CC(void) {
                 func_88223384();
                 return;
             default:
-                func_800226C0(0x47);
+                Audio_PlayCue(0x47);
                 func_88001900();
                 func_882233BC(0);
                 return;
@@ -169,7 +169,7 @@ void func_882235CC(void) {
         }
         if (index != 0) {
             if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) != 0) {
-                func_800226C0(0x48);
+                Audio_PlayCue(0x48);
                 func_882233BC(1);
                 return;
             }

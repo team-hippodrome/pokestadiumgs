@@ -841,7 +841,7 @@ s32 BattleSetup_LoadTeamEntrySides(u8 *arg0, s32 arg1) {
 }
 /* mkdraft:BattleSetup_LoadTeamEntrySides end */
 
-/* Stores arg0 at offset 0x1A of the battle setup. Called by func_800684F0 (//@src/68F90.c). */
+/* Stores arg0 at offset 0x1A of the battle setup. Called by Game_State13_EventBattle (//@src/68F90.c). */
 s32 func_8006B790(s32 value) { s32 result = 0; if (D_8009DF70 != 0) { ((unk_D_8009DF70 *)D_8009DF70)->unk_1A = value; result = 1; } return result; }
 
 /* Stores arg0 at offset 0x1B of the battle setup. No caller found in code or data. */
@@ -958,7 +958,7 @@ u8 * BattleSetup_BuildTeamEntryArgs(void) {
                 }
             }
             if (((unk_D_8009DF70 *)D_8009DF70)->unk_06 != 0xE) {
-                record->unk_940 = func_800718B8(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
+                record->unk_940 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
             } else {
                 record->unk_940 = (s32)&((unk_D_8009DF70 *)D_8009DF70)->unk_3C;
             }
@@ -1011,7 +1011,7 @@ void *BattleSetup_BuildOrderSelectArgs(void) {
             }
             result->unk_840 = (s32)((unk_D_8009DF70 *)D_8009DF70)->unk_1C;
             if (((unk_D_8009DF70 *)D_8009DF70)->unk_06 != 14) {
-                result->unk_844 = func_800718B8(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
+                result->unk_844 = BattleRules_GetPreset(((unk_D_8009DF70 *)D_8009DF70)->unk_06);
             } else {
                 result->unk_844 = (s32)&((unk_D_8009DF70 *)D_8009DF70)->unk_3C;
             }
@@ -1218,7 +1218,7 @@ void *BattleSetup_BuildBattleArgs(void) {
         state = (unk_D_8009DF70 *)*globalp; linked = state->unk_20;
         if (linked != NULL) { result->unk_9D8 = (s32)(linked + 0x3B8); state = (unk_D_8009DF70 *)*globalp; }
         kind = state->unk_06;
-        if (kind != 0xE) result->unk_9D4 = func_800718B8(kind);
+        if (kind != 0xE) result->unk_9D4 = BattleRules_GetPreset(kind);
         else result->unk_9D4 = (s32)&state->unk_3C;
         if (result->unk_9C2 == 2) { func_80073208(result, (s32)((unk_D_8009DF70 *)*globalp)->unk_20); }
     }

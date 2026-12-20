@@ -29,8 +29,8 @@ void func_8822AA9C(s32 arg0) {
     func_88004990(*(*(u8 **)((u8 *)(u32)D_882348E0 + (0))), 0);
     if (arg0 != 0) {
         D_8800EF54 = arg0;
-        func_800226C0(0x5D);
-        func_800226C0(0x63);
+        Audio_PlayCue(0x5D);
+        Audio_PlayCue(0x63);
         func_88232B50();
         D_889041B4 = 0;
         D_880068B4 = 0;

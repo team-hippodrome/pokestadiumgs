@@ -23,6 +23,6 @@ typedef struct SceneContext661F0 {
 
 
 /* Function prototypes */
-void func_800661F0(void);
+void Game_State06_Academy(void);
 
 #endif // _66DF0_H_

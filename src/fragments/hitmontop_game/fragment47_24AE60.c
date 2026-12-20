@@ -871,7 +871,7 @@ void func_86006448(s32 arg0) {
                 break;
             case 2:
                 ((Flags *)(arg0 + 0x75C0))->enabled = 1;
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 break;
         }
     }

@@ -185,7 +185,7 @@ s32 func_8F500544(void) {
         }
     }
     if (prev != *cur) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     switch (*cur) {
     case 0:
@@ -202,7 +202,7 @@ s32 func_8F500544(void) {
             }
         }
         if (prevSel != *pick) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if ((D_80087200->buttonsPressed) & 0x8000) {
             // FAKE: a named s32 copy of the picked column. Passing D_8F5009AC straight
@@ -221,7 +221,7 @@ s32 func_8F500544(void) {
     case 1:
         if ((D_80087200->buttonsPressed) & 0x8000) {
             result = 1;
-            func_800226C0(2);
+            Audio_PlayCue(2);
         }
         break;
     }
@@ -242,7 +242,7 @@ s32 func_8F500774(s32 incoming) {
         if (func_8F500544() != 0) {
             state = 2;
             StageFade_StartFromTransparent(5);
-            func_80035424(10);
+            Audio_FadeOutAllForStage(10);
         }
         break;
     case 2:

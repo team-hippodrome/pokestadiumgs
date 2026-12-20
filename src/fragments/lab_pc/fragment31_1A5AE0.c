@@ -10,7 +10,7 @@ void func_8821C298(void);
 void func_88001900(void);
 
 void func_88232860(void) {
-    func_800226C0(0x5E);
+    Audio_PlayCue(0x5E);
     func_8821C298();
     if (D_88234660 != 0) {
         func_88220AD0(0x17C, 0x11F);
