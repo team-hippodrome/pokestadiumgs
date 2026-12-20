@@ -112,7 +112,7 @@ u16 Pokemon_StatExpForTarget(s32 stat, s32 species, u16 target, u16 level, u16 d
 s32 Pokemon_ExpForLevel(s32 arg0, u16 arg1);
 u32 Pokemon_LevelFromExpWithHint(s32 species, u32 experience, u8 level);
 void Pokemon_HealFully(unk_func_80060FF8 *arg0);
-void func_80062054(S1_DeckHandle *arg0);
+void Deck_InitializeSaveBackend(S1_DeckHandle *arg0);
 void Deck_InitializeBoxBackend(S1_DeckHandle *arg0);
 u8 * Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 S1_DeckHandle* Deck_OpenAndSetName(s32 arg0, s32 arg1, s32 arg2, s32 arg3, char* arg4, u16 arg5);

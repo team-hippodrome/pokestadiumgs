@@ -600,7 +600,9 @@ s32 func_80062008(s32 index) { if (index <= 0 || index >= 0xBF) return 0xFC; ret
 
 s32 func_80062030(s32 value) { if (value > 0 && value < 0xFC) return value; return 0xFC; }
 
-void func_80062054(S1_DeckHandle *arg0) {
+/* Opens a Stadium save deck (types 0x10-0x1F): clears it in mode 1, then reads its entry count,
+ * capacity and record size; mode 2 appends after the existing entries. */
+void Deck_InitializeSaveBackend(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
     s0 = arg0;
     if (s0->mode == 1) {
@@ -661,7 +663,7 @@ u8 *Deck_Open(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             temp_v0[4] = 0;
             switch (temp_v1) {
             case 16:
-                func_80062054(var_s0);
+                Deck_InitializeSaveBackend(var_s0);
                 break;
             case 32:
                 Deck_InitializeBoxBackend(var_s0);
