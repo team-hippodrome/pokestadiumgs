@@ -398,7 +398,7 @@ s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     case 7:
         *(u16 *)(arg0 + 0xC) = 10;
         *(u16 *)(arg0 + 0xE) = 0xFD;
-        *(s16 *)(arg0 + 8) = func_80073450(**(u8 **)(arg1 + 0x48));
+        *(s16 *)(arg0 + 8) = Species_GetNameRank(**(u8 **)(arg1 + 0x48));
         *(s16 *)(arg0 + 0xA) = *(s16 *)(arg0 + 8) - *(u16 *)(arg0 + 0xC) / 2;
         if (*(s16 *)(arg0 + 0xA) < 0) {
             *(s16 *)(arg0 + 0xA) = 0;
@@ -410,7 +410,7 @@ s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     case 8:
         *(u16 *)(arg0 + 0xC) = 10;
         *(u16 *)(arg0 + 0xE) = 0xFF;
-        *(s16 *)(arg0 + 8) = func_800735A0((*(u8 **)(arg1 + 0x48))[1]);
+        *(s16 *)(arg0 + 8) = Item_GetNameRank((*(u8 **)(arg1 + 0x48))[1]);
         *(s16 *)(arg0 + 0xA) = *(s16 *)(arg0 + 8) - *(u16 *)(arg0 + 0xC) / 2;
         if (*(s16 *)(arg0 + 0xA) < 0) {
             *(s16 *)(arg0 + 0xA) = 0;
@@ -422,7 +422,7 @@ s32 func_8FB00C1C(arg0, arg1) u8 *arg0; u8 *arg1; {
     case 9: case 10: case 11: case 12:
         *(u16 *)(arg0 + 0xC) = 10;
         *(u16 *)(arg0 + 0xE) = 0xFB;
-        *(s16 *)(arg0 + 8) = func_80073540((*(EditMon8FB **)(arg1 + 0x48))->moves[**(u16 **)(arg1 + 0x44) - 9]);
+        *(s16 *)(arg0 + 8) = Move_GetNameRank((*(EditMon8FB **)(arg1 + 0x48))->moves[**(u16 **)(arg1 + 0x44) - 9]);
         *(s16 *)(arg0 + 0xA) = *(s16 *)(arg0 + 8) - *(u16 *)(arg0 + 0xC) / 2;
         if (*(s16 *)(arg0 + 0xA) < 0) {
             *(s16 *)(arg0 + 0xA) = 0;
@@ -445,18 +445,18 @@ s32 func_8FB00E40(u8* arg0, u8* arg1) {
         *(s32*)(arg1 + 52) = *(s16*)(arg0 + 8);
         break;
     case 7:
-        **(u8**)(arg1 + 72) = func_80073420(arg0[9]);
+        **(u8**)(arg1 + 72) = Species_GetByNameRank(arg0[9]);
         *(s32*)(*(u8**)(arg1 + 72) + 8) = func_80061B88(**(u8**)(arg1 + 72), (*(u8**)(arg1 + 72))[29]);
         func_800619E8(*(u8**)(arg1 + 72));
         *(u16*)(*(u8**)(arg1 + 72) + 38) = *(u16*)(*(u8**)(arg1 + 72) + 40);
         HAL_Strcpy((s8*)*(u8**)(arg1 + 72) + 52, (s8*)func_800647C8(**(u8**)(arg1 + 72)));
         break;
     case 8:
-        (*(u8**)(arg1 + 72))[1] = func_80073570(arg0[9]);
+        (*(u8**)(arg1 + 72))[1] = Item_GetByNameRank(arg0[9]);
         break;
     case 9: case 10: case 11: case 12:
-        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) - 7] = func_80073510(arg0[9]);
-        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) + 15] = func_80062E10(func_80073510(arg0[9]));
+        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) - 7] = Move_GetByNameRank(arg0[9]);
+        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) + 15] = func_80062E10(Move_GetByNameRank(arg0[9]));
         break;
     default:
         return 0;
@@ -591,7 +591,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 func_80048E30(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0),*(u16 *)((u8 *)arg0 + 2) + i * 20,((u8 **)arg1 + *(s16 *)((u8 *)arg0 + 10))[i],1);
                 break;
             case 7:
-                value = func_80073420(*(s16 *)((u8 *)arg0 + 10) + i);
+                value = Species_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
                 func_8004972C(255,255,255,255);
                 y = i * 20;
                 func_800495F8(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A54,value);
@@ -601,7 +601,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
             case 10:
             case 11:
             case 12:
-                pick = func_80073510(*(s16 *)((u8 *)arg0 + 10) + i);
+                pick = Move_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
                 if (func_800643CC(mon[0],pick,mon[29])) {
                     func_8004972C(255,255,255,255);
                     key = pick;
@@ -616,8 +616,8 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 break;
             case 8:
                 y = i * 20;
-                func_800495F8(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A64,func_80073570(*(s16 *)((u8 *)arg0 + 10) + i));
-                value = func_80073570(*(s16 *)((u8 *)arg0 + 10) + i);
+                func_800495F8(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A64,Item_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i));
+                value = Item_GetByNameRank(*(s16 *)((u8 *)arg0 + 10) + i);
                 func_80048E30(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,func_800635E0(value),1);
                 break;
             }

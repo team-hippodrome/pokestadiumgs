@@ -24,8 +24,8 @@ s32 func_88306D6C(u16 *arg0, u16 *arg1) {
 s32 func_88306DAC(u16 *arg0, u16 *arg1) {
     struct { u8 pad[3]; u8 first; u32 unused; } result;
     s32 normalized = (*arg0 >= 0xFE) ? 0xC9 : *arg0;
-    result.first = func_80073450(normalized);
-    return result.first - func_80073450((*arg1 >= 0xFE) ? 0xC9 : *arg1);
+    result.first = Species_GetNameRank(normalized);
+    return result.first - Species_GetNameRank((*arg1 >= 0xFE) ? 0xC9 : *arg1);
 }
 
 extern void func_88004B60(s32, u8, s32 *);

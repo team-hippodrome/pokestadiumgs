@@ -819,9 +819,9 @@ next:
     } while (pass != 4);
     sp42 = ok;
     if ((func_8800005C() != 0) && ((arg0 == 0) || (arg0 == 1))) {
-        D_882347F0->unk_4A4 = (u8 (*)(u8))func_80073600;
+        D_882347F0->unk_4A4 = (u8 (*)(u8))Item_GetAlternateRank;
     } else {
-        D_882347F0->unk_4A4 = (u8 (*)(u8))func_800735A0;
+        D_882347F0->unk_4A4 = (u8 (*)(u8))Item_GetNameRank;
     }
     temp_a1 = *(s16 *)(arg1 + 4);
     if (temp_a1 >= 2) {

@@ -501,7 +501,7 @@ void func_882254B8(void)
           // FAKE: both gotos retry the current iteration, matching the target's
           // 0x12c8 back edge. Removing the label and the jumps scores 408 rows.
           loop_7:
-          *((u8 *) (((u8 *) (((u8 *)D_88234860) + var_s1)) + 0x3B)) = func_80073510(var_s0 + 1);
+          *((u8 *) (((u8 *) (((u8 *)D_88234860) + var_s1)) + 0x3B)) = Move_GetByNameRank(var_s0 + 1);
 
           if ((D_88234860->unk_3A) == 0xA4)
           {

@@ -208,8 +208,8 @@ s32 func_8821CA24(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
             values[i] = entries[i]->unk_08;
         }
     }
-    first = func_80073450(values[0]);
-    difference = first - func_80073450(values[1]);
+    first = Species_GetNameRank(values[0]);
+    difference = first - Species_GetNameRank(values[1]);
     if (difference != 0) {
         result = difference;
     } else {
@@ -223,7 +223,7 @@ void func_8821CADC(s32 arg0, s32 arg1) {
 }
 
 s32 func_8821CAFC(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
-    s32 value = func_80073828((s8 *)arg0 + 0x3C, (s8 *)arg1 + 0x3C);
+    s32 value = Text_CompareNamesForSort((s8 *)arg0 + 0x3C, (s8 *)arg1 + 0x3C);
     s32 result;
     if (value != 0) {
         result = value;
@@ -242,7 +242,7 @@ s32 func_8821CB48(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1)
   temp_v0 = arg0->unk18[0xE] & 1;
   if ((temp_v0 == 0) && (!(arg1->unk18[0xE] & 1)))
   {
-    var_v1 = func_80073828(((s8 *) arg0) + 0x48, ((s8 *) arg1) + 0x48);
+    var_v1 = Text_CompareNamesForSort(((s8 *) arg0) + 0x48, ((s8 *) arg1) + 0x48);
   }
   else
     if ((temp_v0 != 0) && (!(arg1->unk18[0xE] & 1)))
@@ -259,7 +259,7 @@ s32 func_8821CB48(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1)
     {
       var_v1 = 0;
     }
-    // FAKE: no-op read of arg0 after func_80073828. uopt counts it as two uses
+    // FAKE: no-op read of arg0 after Text_CompareNamesForSort. uopt counts it as two uses
     // of the arg0 parameter copy, which colors that copy $a2 and the arg1 copy
     // $a3; without the statement the copies are $a3/$a2 (score 46, 39 of 49
     // words equal).
@@ -292,7 +292,7 @@ s32 func_8821CC0C(S1_unk_func_88316128 *arg0, S1_unk_func_88316128 *arg1) {
         if (((u8 *)entries[i])[9] == 0 || (((u8 *)entries[i])[38] & 1)) {
             values[i] = 256;
         } else {
-            values[i] = func_800735A0(((u8 *)entries[i])[9]);
+            values[i] = Item_GetNameRank(((u8 *)entries[i])[9]);
         }
     }
     difference = values[0] - values[1];

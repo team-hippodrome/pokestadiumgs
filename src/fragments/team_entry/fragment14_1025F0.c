@@ -138,7 +138,7 @@ u8 func_8130A880(u8 arg0) {
 void func_8130A88C(u8 *arg0) {
     func_8130A778(arg0, 2, func_8130A880);
     func_8130A778(arg0, 3, Pokemon_GetJohtoDexNumber);
-    func_8130A778(arg0, 4, func_80073450);
+    func_8130A778(arg0, 4, Species_GetNameRank);
 }
 
 // What the state's 0xE8EC pointer leads to: the selected entry's byte at 0x944.
