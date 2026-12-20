@@ -441,7 +441,7 @@ void AreaSelect_InitMascotSpriteGroups(s32 arg0) {
 }
 
 extern void Save_GetOptions(u8 *);
-extern s32 func_800562B8(s32);
+extern s32 Save_IsRivalBeaten(s32);
 extern void AreaSelect_InitFadeState(void);
 extern s32 UiTree_FindNode(s32, s32);
 extern void func_8004E308(s32, s32 (*)(s32, void *), s32);
@@ -478,7 +478,7 @@ void AreaSelect_InitScene(void *arg0, s32 arg1) {
     Save_GetOptions(sOptionsSaveData);
     AreaSelect_InitSceneState(arg1, 0, 0);
     sBattleNowMenuState = 0;
-    sRound2Unlocked = func_800562B8(0);
+    sRound2Unlocked = Save_IsRivalBeaten(0);
     if ((*(u16 *)((u8 *)(sOptionsSaveData) + 2)) & 1) {
         (*(s16 *)((u8 *)(temp_s0) + 0)) = 1;
     } else {

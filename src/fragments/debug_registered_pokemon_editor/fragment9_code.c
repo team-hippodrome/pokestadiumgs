@@ -935,8 +935,8 @@ void func_8FB02108(unk_func_8FB02108 *state) {
         _bzero(&buffer, sizeof(buffer));
         func_80055A74(state->index);
         func_80055A9C(&buffer, i);
-        state->rows[i].unk_0C = func_800533A4(16, i);
-        func_80053440(16, i, state->rows[i].info);
+        state->rows[i].unk_0C = Save_GetEntryTrainerId(16, i);
+        Save_GetEntryTrainerName(16, i, state->rows[i].info);
         for (j = 0; j < 6; j++) {
             func_80051830(state->rows[i].entries[j], buffer.entries[j]);
         }
@@ -1002,7 +1002,7 @@ void func_8FB021F8(unk_func_8FB02108 *state) {
                 }
             }
             func_80055B14(&buffer, slot);
-            func_800535D4(0x10, slot, msg, msg, *(u16 *)(base + 0x58));
+            Save_SetEntryTrainerInfo(0x10, slot, msg, msg, *(u16 *)(base + 0x58));
             Save_CommitTypedRecord(0x10, slot);
             slot++;
         }
@@ -1020,7 +1020,7 @@ struct MsgState *func_8FB02418(s32 arg0)
 {
   s32 temp_v0;
   temp_v0 = func_8006B7FC(arg0);
-  return func_800718B8(func_8006A600(temp_v0 & 0xFFFF, (temp_v0 & 0xFF) & 0xFFu, 0));
+  return func_800718B8(BattleSetup_GetRulesForRoom(temp_v0 & 0xFFFF, (temp_v0 & 0xFF) & 0xFFu, 0));
 }
 
 extern const u8 D_8FB03A6C[];
@@ -1088,7 +1088,7 @@ void func_8FB02560(unk_D_8FB03DF8 *state) {
     Save_EnsureBankLoaded(0);
     Save_EnsureBankLoaded(1);
     func_80055A74(state->index);
-    func_80055BF8();
+    Deck_CompactRegisteredTeams();
     Fragment9_UpdateSelectionPointers(state);
     func_8FB02108((unk_func_8FB02108 *)state);
 }

@@ -5973,7 +5973,7 @@ void func_841341D8(void) {
     s32 i; s32 flag;
     for (i = 0; i < 2; i++) {
         flag = ((u8 *)D_841951F8[i])[2] == 2;
-        if (flag != 0) flag = func_8006A48C() != 5;
+        if (flag != 0) flag = BattleSetup_GetRules() != 5;
         ((u8 *)D_841951F8[i])[0x12] = flag;
     }
 }

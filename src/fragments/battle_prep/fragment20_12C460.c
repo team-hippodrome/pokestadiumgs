@@ -3939,14 +3939,14 @@ void func_8260EA60(void *arg0, s32 arg1) {
     }
 }
 /* mkdraft:func_8260ED40 begin */
-extern s32 func_8006CEE8(u16);
-extern s32 func_8006CF70(s16);
-void func_8006D068(void *, s32, u16, s16, s32, s32);
+extern s32 BattleSetup_GetModeNameTextId(u16);
+extern s32 BattleSetup_GetRoomNameTextId(s16);
+void BattleSetup_FormatSuspendLabel(void *, s32, u16, s16, s32, s32);
 
 // Draw the panel anchored at (arg0->0x14 + arg0->0x10, arg0->0x16 + arg0->0x12) from the
 // sub-block at D_8261A5A0 + 0x900: three fixed labels (string ids 0x33/0x34/0x37 of group
 // 0x12), a two-row list (0x35/0x36 via D_8261552C, highlighted row D_8261A4AE), the block's
-// two status strings, and the 0x80-byte text built by func_8006D068.
+// two status strings, and the 0x80-byte text built by BattleSetup_FormatSuspendLabel.
 
 void func_8260ED40(void *arg0, s32 arg1) {
     // FAKE: arg0's block holds s16 coordinate pairs. Reading the pair at 0x24 through this
@@ -3994,11 +3994,11 @@ void func_8260ED40(void *arg0, s32 arg1) {
     }
     func_8004972C(0xD2, 0, 0, 0xFF);
     Font_PrintfAligned(spD0 + 0x5C, spD2 + 0x2A, 0,
-                  Text_GetString(0x12, func_8006CEE8(*(u16 *)((u8 *)spD4 + 0))));
+                  Text_GetString(0x12, BattleSetup_GetModeNameTextId(*(u16 *)((u8 *)spD4 + 0))));
     Font_PrintfAligned(spD0 + 0x5C, spD2 + 0x40, 0,
-                  Text_GetString(0x12, func_8006CF70(*(s16 *)((u8 *)spD4 + 2))));
+                  Text_GetString(0x12, BattleSetup_GetRoomNameTextId(*(s16 *)((u8 *)spD4 + 2))));
     bufp = buf;
-    func_8006D068(bufp, 0x80, *(u16 *)((u8 *)spD4 + 0), *(s16 *)((u8 *)spD4 + 2),
+    BattleSetup_FormatSuspendLabel(bufp, 0x80, *(u16 *)((u8 *)spD4 + 0), *(s16 *)((u8 *)spD4 + 2),
                   *(u8 *)((u8 *)spD4 + 5), *(u8 *)((u8 *)spD4 + 7));
     Font_PrintfAligned(spD0 + 0x5C, spD2 + 0x56, 0, (s32)bufp);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);

@@ -39,7 +39,7 @@ s32 func_88102F60(void) {
     }
     if ((D_88104E90->unk_CC != 0) &&
         (D_88104E90->unk_2C == 2)) {
-        func_80052ECC(3);
+        Save_CommitAllBankRecords(3);
         Save_FlushBank(3);
     }
     if (result != 0) {

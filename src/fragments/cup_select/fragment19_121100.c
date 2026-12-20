@@ -1298,7 +1298,7 @@ s32 func_823030A4(void) {
     return func_823000E8();
 }
 
-extern s32 func_8006A600(s32 arg0, s32 arg1, s32 arg2);
+extern s32 BattleSetup_GetRulesForRoom(s32 arg0, s32 arg1, s32 arg2);
 
 
 // Movement-table walk for one entry of D_82305A74 (0x24 bytes per entry). The four
@@ -1377,7 +1377,7 @@ s32 func_823030C4(void) {
             D_82305E6C = -1;
             func_800226C0(3);
         } else if (buttons_final & 0x10) {
-            call_result = func_8006A600(*(u16 *)entry, 1, (s32) * (s16 *)D_82305A70);
+            call_result = BattleSetup_GetRulesForRoom(*(u16 *)entry, 1, (s32) * (s16 *)D_82305A70);
             result = 1;
             D_82305E6C = -2;
             D_82305EA8 = func_800718B8(call_result);
@@ -1708,7 +1708,7 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     } else {
         var_a1 = 0;
     }
-    func_80055EF0(D_82305D70, var_a1);
+    Save_GetRoundProgress(D_82305D70, var_a1);
     StageLoader_EmitSegments();
     do {
         main_pool_push_state(0x6C6F6F70);

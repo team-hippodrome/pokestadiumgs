@@ -520,7 +520,7 @@ void func_8AF21EE0(void) {
     }
 }
 
-extern u8 func_8005453C(s32);
+extern u8 Save_GetAcademyClassMedal(s32);
 void func_8AF21FBC(s16 arg0) {
     s32 i;
     s16 flags[6];
@@ -529,7 +529,7 @@ void func_8AF21FBC(s16 arg0) {
     i = 0;
     flag = flags;
     do {
-        *flag = func_8005453C(i);
+        *flag = Save_GetAcademyClassMedal(i);
         i++;
         flag++;
     } while (i != 6);
@@ -709,14 +709,14 @@ s32 func_8AF223C8(void) {
 /* mkdraft:func_8AF223C8 end */
 
 extern void Save_CommitTypedRecord(s32, s32);
-extern void func_800545B4(u8, s32);
+extern void Save_SetAcademyClassMedal(u8, s32);
 extern void Save_FlushBank(s32);
 s32 func_8AF223C8();
 
 void func_8AF22594(void) {
     if (func_8AF223C8() >= D_8AF3A19C) {
-        D_8AF3A144 = func_8005453C(*D_8AF2BDD8);
-        func_800545B4(*D_8AF2BDD8, 1);
+        D_8AF3A144 = Save_GetAcademyClassMedal(*D_8AF2BDD8);
+        Save_SetAcademyClassMedal(*D_8AF2BDD8, 1);
         Save_CommitTypedRecord(0x13, 0);
         Save_FlushBank(3);
     }
@@ -1240,8 +1240,8 @@ label_1:
       if ((*((u16 *) (((u8 *) D_8AF263C0) + 8))) & 0x8000)
       {
         func_8AF00130(0xC2);
-        func_8005453C(*D_8AF2BDD8);
-        if (((*(u8 *) (&D_8AF3A144)) == 0) && (func_8005453C(*D_8AF2BDD8) == 1) && (D_8AF3A174 == 1))
+        Save_GetAcademyClassMedal(*D_8AF2BDD8);
+        if (((*(u8 *) (&D_8AF3A144)) == 0) && (Save_GetAcademyClassMedal(*D_8AF2BDD8) == 1) && (D_8AF3A174 == 1))
         {
           func_8AF22608(8);
           func_8AC0080C(4);

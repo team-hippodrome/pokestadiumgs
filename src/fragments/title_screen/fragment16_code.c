@@ -48,7 +48,7 @@ void Fragment16_InitGridState(void) {
     state->controls[0] = 0;
     state->controls[1] = 0;
     state->controls[2] = D_82001ED6;
-    state->controls[3] = func_8005633C();
+    state->controls[3] = Save_GetRivalRoundsBeaten();
     state->resources[0] = ResourceManager_LoadImage(0);
     state->resources[1] = ResourceManager_LoadImage(1);
     state->resources[2] = ResourceManager_LoadImage(28);

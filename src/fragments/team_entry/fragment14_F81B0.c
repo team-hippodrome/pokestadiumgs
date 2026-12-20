@@ -286,7 +286,7 @@ extern s32 ModelPreview_Create(s32, s32, s32);
 extern s32 Icon_LoadForPokemon(u8 *, s32, u8 *);
 extern s32 Save_EnsureBankLoaded(s32);
 extern s32 func_80055A74(s32);
-extern void func_80055BF8(void);
+extern void Deck_CompactRegisteredTeams(void);
 extern u8 func_8005D8CC(s32);
 extern void *func_81609530(s32);
 extern void func_8130E99C(u8 *, s32, s32, u8 *);
@@ -339,7 +339,7 @@ void func_81300830(void *arg0, void *arg1, void *arg2, s32 arg3) {
         Save_EnsureBankLoaded(0);
         Save_EnsureBankLoaded(1);
         func_80055A74(*(s8 *)(*(u8 **)(((u8 *)arg0 + 0x18000) + 0x2148) + 0x944));
-        func_80055BF8();
+        Deck_CompactRegisteredTeams();
     }
     ((State *)arg0)->unk1A13C = 0;
     ((State *)arg0)->mode = 0;

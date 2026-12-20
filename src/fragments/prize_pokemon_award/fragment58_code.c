@@ -1416,8 +1416,8 @@ void Save_CommitTypedRecord(s32, s32);                   /* extern */
 void Save_GetOptions(void *);                     /* extern */
 void Save_SetOptions(void *);                     /* extern */
 s32 Save_FlushDirtyBanks(void);                        /* extern */
-void func_80055EF0(void *, s32);                /* extern */
-void func_80055F6C(void *, s32);                /* extern */
+void Save_GetRoundProgress(void *, s32);                /* extern */
+void Save_SetRoundProgress(void *, s32);                /* extern */
 s32 func_87F0DBE0(u8 *, s32);                   /* extern */
 s32 main_pool_pop_state(s32);                   /* extern */
 s32 main_pool_push_state(s32);                  /* extern */
@@ -1428,9 +1428,9 @@ extern u8 D_447D00;
 s32 func_83403560(s32 arg0, s16 *arg1) {
     s32 sp4C;
     s32 sp48;
-    u8 sp30[0x18];  /* 0x18-byte per-player record copied from func_80051138(0) + mode*0x18 + 0x1C by
-                       func_80055EF0 and written back by func_80055F6C. */
-    u8 sp20[0x10];  /* 0x10-byte quad copied from func_80051138(0) + 4 by Save_GetOptions and written
+    u8 sp30[0x18];  /* 0x18-byte per-player record copied from Save_GetProgressRecord(0) + mode*0x18 + 0x1C by
+                       Save_GetRoundProgress and written back by Save_SetRoundProgress. */
+    u8 sp20[0x10];  /* 0x10-byte quad copied from Save_GetProgressRecord(0) + 4 by Save_GetOptions and written
                        back by Save_SetOptions. */
 
     if (Display_GetRefreshRate() == 0x3C) {
@@ -1461,12 +1461,12 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     func_87F0DBE0(&D_83404170, sp4C);
     func_834034CC();
     StageContext_Deactivate();
-    /* *D_8340416C selects the record set: func_80055EF0/func_80055F6C accept 0 or 1 and index
-       func_80051138(0) + mode*0x18. */
+    /* *D_8340416C selects the record set: Save_GetRoundProgress/Save_SetRoundProgress accept 0 or 1 and index
+       Save_GetProgressRecord(0) + mode*0x18. */
     sp48 = (*D_8340416C != 0) ? 1 : 0;
-    func_80055EF0(sp30, sp48);
+    Save_GetRoundProgress(sp30, sp48);
     sp30[0xD] = 1;
-    func_80055F6C(sp30, sp48);
+    Save_SetRoundProgress(sp30, sp48);
     if (*D_8340416C == 0) {
         Save_GetOptions(sp20);
         *(u16 *)(sp20 + 2) |= 1;

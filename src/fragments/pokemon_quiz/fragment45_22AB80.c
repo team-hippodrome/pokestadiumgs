@@ -829,7 +829,7 @@ s32 func_8AB07538(s32 arg0) {
 /* mkdraft:func_8AB07A34 begin */
 extern int func_8AB023EC();
 extern void func_80021ED8(s32);
-extern void func_800545B4(s32, s32);
+extern void Save_SetAcademyClassMedal(s32, s32);
 
 s32 func_8AB07A34(s32 arg0) {
     static s16 D_8AB16A32;
@@ -847,13 +847,13 @@ s32 func_8AB07A34(s32 arg0) {
         func_80021ED8(0x4A);
         switch (*(u16 *)D_8AB11D0C) {
         case 1:
-            func_800545B4(3, 1);
+            Save_SetAcademyClassMedal(3, 1);
             break;
         case 2:
-            func_800545B4(4, 1);
+            Save_SetAcademyClassMedal(4, 1);
             break;
         case 3:
-            func_800545B4(5, 1);
+            Save_SetAcademyClassMedal(5, 1);
             break;
         }
         break;
@@ -885,7 +885,7 @@ s32 func_8AB07A34(s32 arg0) {
 
 /* mkdraft:func_8AB07C34 begin */
 s32 func_8AB066B4(s32 arg0);
-u8 func_8005453C(s32);
+u8 Save_GetAcademyClassMedal(s32);
 
 extern void func_8AB00B78(s32);
 extern void func_80021ED8(s32);
@@ -899,11 +899,11 @@ s32 func_8AB07C34(s32 arg0) {
     switch (arg0) {
     case 0:
         timer = 0;
-        if (func_8005453C(2) == 1 && func_8005453C(5) == 1) {
+        if (Save_GetAcademyClassMedal(2) == 1 && Save_GetAcademyClassMedal(5) == 1) {
             message = 0xE;
-        } else if (func_8005453C(5) == 1) {
+        } else if (Save_GetAcademyClassMedal(5) == 1) {
             message = 0xD;
-        } else if (func_8005453C(1) == 1 && func_8005453C(4) == 1) {
+        } else if (Save_GetAcademyClassMedal(1) == 1 && Save_GetAcademyClassMedal(4) == 1) {
             message = 0xC;
         } else {
             message = 0xB;

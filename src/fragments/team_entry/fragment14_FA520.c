@@ -77,10 +77,10 @@ void func_81302634(void) {
     BgStage_AdvanceFrame();
 }
 
-extern s32 func_8006CBB8(s32);
+extern s32 BattleSetup_GetCastleRegion(s32);
 void func_8130267C(u8 *arg0) {
     if (*(s16 *)(*(u8 **)(arg0 + 0x940) + 0x34) == 6) {
-        s32 result = func_8006CBB8(*(u16 *)(arg0 + 0x952));
+        s32 result = BattleSetup_GetCastleRegion(*(u16 *)(arg0 + 0x952));
         if (result == 0 || result == 1 || result == 2)
             StageContext_SetClearColor(1);
     }
@@ -187,7 +187,7 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
     message = *(u16 *)(metadata + 0x3A);
     switch (*(s16 *)(metadata + 0x34)) {
     case 6:
-        switch (func_8006CBB8(*(u16 *)(arg0 + 0x952))) {
+        switch (BattleSetup_GetCastleRegion(*(u16 *)(arg0 + 0x952))) {
         case 0:
             message = 0x1A;
             break;

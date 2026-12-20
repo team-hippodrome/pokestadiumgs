@@ -34,7 +34,7 @@ void func_80069370(void) {
     func_8006A3B8(0x500);
     func_8006A444(0xC);
     fragment_b = func_8006A3E0() & 0xFFFF;
-    func_8006AB8C((u16)fragment_b, func_8006A424(), func_8006A388());
+    func_8006AB8C((u16)fragment_b, BattleSetup_GetRoom(), func_8006A388());
     config.words[1] = (func_80064CC4() == 0) ? -1 : 1;
     func_8006ABD8(&config);
     func_8006AC28(0);
@@ -49,13 +49,13 @@ void func_80069370(void) {
                 func_8006AC4C(context->unk_2C->unk_88);
                 func_8006ACCC(context->unk_2C->unk_8A);
                 fragment_b = func_8006A3E0() & 0xFFFF;
-                func_8006AE90(func_8006AD10((u16)fragment_b, func_8006A424(), func_8006AC70()));
-                func_8006B0B8();
+                func_8006AE90(func_8006AD10((u16)fragment_b, BattleSetup_GetRoom(), BattleSetup_GetBattleIndex()));
+                BattleSetup_ApplyPrepTeams();
                 state = 5;
             }
             break;
         case 5:
-            temp = (s32)func_8006BAC4();
+            temp = (s32)BattleSetup_BuildOrderSelectArgs();
             if (temp != 0) {
                 Fragment_Load((((u32)D_84200000 & 0x0FF00000) >> 20) - 16, fragment80_ROM_START, fragment81_ROM_START);
                 Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 16, fragment11_ROM_START, fragment12_ROM_START);
@@ -68,13 +68,13 @@ void func_80069370(void) {
             }
             break;
         case 6:
-            func_80026938((u16)func_8006AEB4());
+            func_80026938((u16)BattleSetup_GetStage());
             Audio_SetModeBlocking(8, 0, 0x28);
             state = 8;
             func_800355E4(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 16, fragment27_ROM_START, fragment28_ROM_START);
             Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16,
-                                 fragment79_ROM_START, fragment80_ROM_START, (u32)func_8006AEB4(), (u32)func_8006C664());
+                                 fragment79_ROM_START, fragment80_ROM_START, (u32)BattleSetup_GetStage(), (u32)BattleSetup_BuildBattleArgs());
             break;
         case 8:
             Audio_SetModeBlocking(10, 0, 0);
@@ -189,7 +189,7 @@ void func_80069900(void) {
     func_8006A3B8(0x600);
     func_8006A444(0xB);
     fragment_b = func_8006A3E0() & 0xFFFF;
-    func_8006AB8C((u16)fragment_b, func_8006A424(), func_8006A388());
+    func_8006AB8C((u16)fragment_b, BattleSetup_GetRoom(), func_8006A388());
     func_8006ABD8(&config);
     func_8006AC28(0);
     func_8006AE90(0x1D);
@@ -204,7 +204,7 @@ void func_80069900(void) {
             break;
         case 3:
             Audio_SetModeBlocking(7, 0, 0);
-            temp = func_8006B928();
+            temp = BattleSetup_BuildTeamEntryArgs();
             if (temp != 0) {
                 Fragment_Load((((u32)D_81700000 & 0x0FF00000) >> 20) - 16, fragment18_ROM_START, fragment19_ROM_START);
                 Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 16, fragment11_ROM_START, fragment12_ROM_START);
@@ -227,7 +227,7 @@ void func_80069900(void) {
             }
             break;
         case 5:
-            selected = func_8006BAC4();
+            selected = BattleSetup_BuildOrderSelectArgs();
             if (selected != 0) {
                 Fragment_Load((((u32)D_84200000 & 0x0FF00000) >> 20) - 16, fragment80_ROM_START, fragment81_ROM_START);
                 Fragment_Load((((u32)D_81600000 & 0x0FF00000) >> 20) - 16, fragment11_ROM_START, fragment11_ROM_END);
@@ -240,11 +240,11 @@ void func_80069900(void) {
             }
             break;
         case 6:
-            func_80026938((u16)func_8006AEB4());
-            Audio_SetModeBlocking(8, func_8006A51C(func_8006A48C()), func_8006AC70() + 1);
+            func_80026938((u16)BattleSetup_GetStage());
+            Audio_SetModeBlocking(8, func_8006A51C(BattleSetup_GetRules()), BattleSetup_GetBattleIndex() + 1);
             func_800355E4(0x5A);
             Fragment_Load((((u32)D_81100000 & 0x0FF00000) >> 20) - 16, fragment27_ROM_START, fragment28_ROM_START);
-            Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16, fragment79_ROM_START, fragment80_ROM_START, (u32)func_8006AEB4(), (u32)func_8006C664());
+            Fragment_LoadAndCall((((u32)D_84100000 & 0x0FF00000) >> 20) - 16, fragment79_ROM_START, fragment80_ROM_START, (u32)BattleSetup_GetStage(), (u32)BattleSetup_BuildBattleArgs());
             state = func_80069750(8);
             break;
         case 8:

@@ -684,7 +684,7 @@ void func_827020F4(void *arg0)
   temp_v0 = *((s16 *) (((u8 *) arg0) + 0xE));
   if (temp_v0 == 2)
   {
-    func_8005314C();
+    Save_ResetLoadedBanks();
     Save_FlushDirtyBanks();
     Save_GetOptions(*((s32 *) (((u8 *) arg0) + 0x20)));
     func_82701300(arg0, *((s32 *) (((u8 *) arg0) + 0x20)), 1);

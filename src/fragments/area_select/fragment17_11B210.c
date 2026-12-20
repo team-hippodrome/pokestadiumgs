@@ -628,10 +628,10 @@ s32 AreaSelect_DrawSuspendPromptContents(AreaSelectSuspendPanel *panel, s32 arg1
         Font_PrintfAligned(position.x + 0x66, position.y + 0xB4 + i * 0x16, 0, Text_GetString(0x17, sSuspendPromptOptionMsgIds[i]));
     }
     func_8004972C(0xD2, 0, 0 /* #D20000 */, 0xFF);
-    Font_PrintfAligned(position.x + 0x5C, position.y + 0x2A, 0, Text_GetString(0x12, func_8006CEE8(*(u16 *)data)));
-    Font_PrintfAligned(position.x + 0x5C, position.y + 0x40, 0, Text_GetString(0x12, func_8006CF70(*(s16 *)(data + 2))));
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x2A, 0, Text_GetString(0x12, BattleSetup_GetModeNameTextId(*(u16 *)data)));
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x40, 0, Text_GetString(0x12, BattleSetup_GetRoomNameTextId(*(s16 *)(data + 2))));
     text = buf;
-    func_8006D068(text, 0x80, *(u16 *)data, *(s16 *)(data + 2), data[5], data[7]);
+    BattleSetup_FormatSuspendLabel(text, 0x80, *(u16 *)data, *(s16 *)(data + 2), data[5], data[7]);
     Font_PrintfAligned(position.x + 0x5C, position.y + 0x56, 0, (s32)text);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     if ((*(u16 *)data & 0xFF00) == 0) {

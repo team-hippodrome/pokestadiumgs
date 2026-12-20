@@ -426,7 +426,7 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
     temp_s0 = func_800082E0(1, 0, 2, 0, 2, 1);
     Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_80055A34();
+    Save_LoadAllBanks();
     Save_GetOptions(D_82703340);
     func_827005E4((u16 *) D_82703350, D_82703340);
     StageContext_Activate(temp_s0);
