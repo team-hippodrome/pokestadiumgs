@@ -47,7 +47,7 @@ s32 func_88307BCC(s32 arg0, u8 arg1) {
     if (value == -1) {
         result = (s32)Text_GetString(0x28, 0x24);
     } else {
-        result = func_80063270(narrowed);
+        result = Type_GetName(narrowed);
     }
     return result;
 }

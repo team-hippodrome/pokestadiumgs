@@ -288,7 +288,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
         Font_PrintfAligned(arg6, arg2, 0, "%s%d", sp30, (s32) (var_fv0 + var_fv1));
         func_880006E0(func_88000510(&sp40, sp45));
         Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) Move_GetName(sp47), 1);
-        Font_DrawString((u8 *) D_8800687C, arg4, arg1, (const char *) func_80063270(sp45), 1);
+        Font_DrawString((u8 *) D_8800687C, arg4, arg1, (const char *) Type_GetName(sp45), 1);
         func_880006E0(&D_88005FA0);
         return;
     }

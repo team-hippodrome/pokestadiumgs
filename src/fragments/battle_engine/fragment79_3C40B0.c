@@ -434,7 +434,7 @@ s32 func_84155544(u8 *arg0, u8 arg1) {
 }
 
 void func_84155574(u8 *arg0, u8 arg1) {
-    func_80063454(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
+    Type_GetEffectiveness(arg1, arg0[2], arg0[3], (arg0[0x15] & 8) != 0);
 }
 
 extern void _bcopy(void *source, u8 *destination, s32 size);

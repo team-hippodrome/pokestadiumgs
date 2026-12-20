@@ -28,7 +28,7 @@ u8 func_84200094(u8 *arg0, u8 arg1) {
 
     scratch.first = Pokemon_GetType1(arg0[0]);
     second = Pokemon_GetType2(arg0[0]);
-    if (func_80063454(arg1, scratch.first, second, 0) != 0) {
+    if (Type_GetEffectiveness(arg1, scratch.first, second, 0) != 0) {
         return 1;
     }
     return 0;

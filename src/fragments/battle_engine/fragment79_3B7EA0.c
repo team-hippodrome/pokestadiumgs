@@ -486,7 +486,7 @@ void func_841496C0(u8 *arg0) {
     if (ctx->effect == 0x97 && ctx->unk_06 == 1) {
         ctx->damage >>= 1;
     }
-    func_800632CC(&ctx->damage, ctx->type, ctx->defender[2], ctx->defender[3], (ctx->defender[0x15] & 8) != 0);
+    Type_ApplyEffectiveness(&ctx->damage, ctx->type, ctx->defender[2], ctx->defender[3], (ctx->defender[0x15] & 8) != 0);
 }
 
 void func_8414978C(u8 *arg0) {
@@ -495,7 +495,7 @@ void func_8414978C(u8 *arg0) {
         return;
     }
     ptr = arg0;
-    if (func_80063454(ptr[4], (*(u8 **)(ptr + 0x14))[2], (*(u8 **)(ptr + 0x14))[3],
+    if (Type_GetEffectiveness(ptr[4], (*(u8 **)(ptr + 0x14))[2], (*(u8 **)(ptr + 0x14))[3],
                        ((*(u8 **)(ptr + 0x14))[0x15] & 8) != 0) == 0) {
         *(s32 *)(ptr + 0xC) = 0;
     }

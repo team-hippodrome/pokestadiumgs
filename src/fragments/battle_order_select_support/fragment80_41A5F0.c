@@ -73,7 +73,7 @@ void MoveDamage_ApplyTypeFactors_fragment80(void *arg0) {
     }
     first = Pokemon_GetType1(((Fragment80DamageContext *)arg0)->defender[0]);
     second = Pokemon_GetType2(((Fragment80DamageContext *)arg0)->defender[0]);
-    func_800632CC(&((Fragment80DamageContext *)arg0)->damage, ((Fragment80DamageContext *)arg0)->type, first, second, 0);
+    Type_ApplyEffectiveness(&((Fragment80DamageContext *)arg0)->damage, ((Fragment80DamageContext *)arg0)->type, first, second, 0);
 }
 
 void MoveDamage_ApplyPowerEffect_fragment80(void *arg0) {

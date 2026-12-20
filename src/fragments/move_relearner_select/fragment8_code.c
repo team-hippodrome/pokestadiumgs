@@ -588,7 +588,7 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     Font_Printf(x + 0xB, y + 0xB, Move_GetName((u8)arg2));
     Font_SetActive(4, 0);
     w = Font_MeasureTextExtent(4, 0, "%s%s", Text_GetString(0xD, 1), Text_GetString(0xD, 0x16));
-    Font_Printf(x + w + 0x97, y + 0xF, func_80063270(Move_GetType((u8)arg2)));
+    Font_Printf(x + w + 0x97, y + 0xF, Type_GetName(Move_GetType((u8)arg2)));
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
     Font_Printf(x + 0x97, y + 0xF, "%s%s", Text_GetString(0xD, 1), Text_GetString(0xD, 0x16));
     if (level < 2) {

@@ -112,7 +112,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
         func_880006E0(func_88000510(&color, type));
     }
     Font_DrawString(D_8800687C, x + *(s8 *)(D_8800687C + 120) + Font_MeasureString(0, *(s8 *)(D_8800687C + 120), header), pane->y + 277,
-        (const char *)func_80063270(move == 252 ? 19 : type), 1);
+        (const char *)Type_GetName(move == 252 ? 19 : type), 1);
     func_88002BA0(255,255,255);
     TextureFont_Begin(239,0);
     TextureFont_SetSpacing(1);

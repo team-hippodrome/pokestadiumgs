@@ -13,7 +13,9 @@ s32 BattleSetup_GetCastleRegion(s32 arg0);
 void *main_pool_alloc(s32, s32);
 
 
-s32 func_80067300(u8 *arg0) {
+/* Runs the Gym Leader Castle clear scene (fragment 1). Returns -1 in castle
+ * region 2, 0 when the player's Transfer Pak port is unavailable, else 1. */
+s32 GymLeaderCastle_RunClearScene(u8 *arg0) {
     s32 pad1; // FAKE: unreferenced stack slot 0x34; diff score 64 without it (42 without both pads).
     s32 sp30;
     s32 pad2; // FAKE: unreferenced stack slot 0x2C; diff score 48 without it.
@@ -79,7 +81,9 @@ void main_pool_push_state(s32);
 void main_pool_pop_state(s32);
 void func_800354B4(s32, s32, s32);
 void func_80067454(Func800675A0Source *, void *);
-void func_800675F8(void *arg0) {
+/* Runs the move relearner select screen (fragment 8) on a copy of the castle's
+ * party, then stores the selected Pokemon's record. */
+void GymLeaderCastle_RunMoveRelearner(void *arg0) {
     Func800675A0Source *sp2C;
     Func800675A0Dest *sp28;
     s32 sp24;
@@ -320,7 +324,10 @@ void func_8006A2EC(void);
 void Game_SetState(s32);
 void func_80065D90(s32);
 
-void func_80067B8C(void) {
+/* Game state 9: the Gym Leader Castle. Runs the castle screens, team entry,
+ * battle prep, battle order select, the battles and the clear scene in a loop
+ * until the player leaves. */
+void Game_State09_GymLeaderCastle(void) {
     s32 state;
     s32 temp_v0;
     void *sp2DC;
@@ -505,7 +512,7 @@ void func_80067B8C(void) {
             }
             break;
         case 12:
-            switch (func_80067300(context->unk_24)) {
+            switch (GymLeaderCastle_RunClearScene(context->unk_24)) {
             case 0:
                 state = 0xD;
                 break;
@@ -519,7 +526,7 @@ void func_80067B8C(void) {
             }
             break;
         case 13:
-            func_800675F8(context);
+            GymLeaderCastle_RunMoveRelearner(context);
             state = 2;
             var_s5 = 3;
             break;

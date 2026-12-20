@@ -297,7 +297,7 @@ u32 Announcer_EstimateMoveDamage(u8 arg0, u32 arg1) {
         defense = ((AudioRosterMember *)defender)->unk_3A;
     }
     damage = (f32)(u32)(((own->unk00[29] * 2 / 5 + 2) * base_power * attack) / defense / 50);
-    effectiveness = (f32)(u32)func_80063454(type, defender[1], defender[2], 0) / 10.0f;
+    effectiveness = (f32)(u32)Type_GetEffectiveness(type, defender[1], defender[2], 0) / 10.0f;
     damage *= effectiveness;
     if (type == attacker[1] || type == attacker[2]) {
         damage *= 1.5;

@@ -905,12 +905,12 @@ void func_8821811C(void) {
                         if (q[0] == 0xFC) {
                             s1 = 0; } else {
                             s1 = Pokemon_GetType1(q[0]); }
-                        func_880006E0(func_88000510(&col, (s8)s1)); Font_DrawString(D_8800687C, s3 + 0x11, s6, (q[0] == 0xFC) ? Text_GetString(0xC, 9) : func_80063270(s1 & 0xFF), 1); break; case 4:
+                        func_880006E0(func_88000510(&col, (s8)s1)); Font_DrawString(D_8800687C, s3 + 0x11, s6, (q[0] == 0xFC) ? Text_GetString(0xC, 9) : Type_GetName(s1 & 0xFF), 1); break; case 4:
                         if (!(q[0x1E] & 1) && q[0] != 0xFC) {
                             s1 = Pokemon_GetType2(q[0]);
                             if (s1 != Pokemon_GetType1(q[0])) {
                                 func_880006E0(func_88000510(&col, (s8)s1));
-                                Font_DrawString(D_8800687C, s3 + 0x11, s6, func_80063270(s1 & 0xFF), 1);
+                                Font_DrawString(D_8800687C, s3 + 0x11, s6, Type_GetName(s1 & 0xFF), 1);
                             } }
                         break;
                     }

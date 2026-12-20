@@ -354,7 +354,7 @@ u8 BattlePlan_CountResistingMoveSlots(u8 side, u8 target_type) {
     for (i = 0; i < 4; i++) {
         if (func_84151420(record, i) != 0) {
             move_type = Move_GetType(*(u8 *)((u32)record + (u32)i + 4));
-            if (func_80063454(target_type, move_type, move_type, 0) < 10) {
+            if (Type_GetEffectiveness(target_type, move_type, move_type, 0) < 10) {
                 count++;
             }
         }
@@ -700,7 +700,7 @@ void func_8415220C(void *arg0, u8 arg1) {
             *(u8 *)((u8 *)(u32)base + index + 8) = 0xFF;
             ptr2 = func_8414A3A0(index);
             mult = *(u8 *)((u8 *)ptr2 + 0x31) * func_8414A2AC();
-            if (func_80063454(val2, *(u8 *)((u8 *)ptr1 + 2), *(u8 *)((u8 *)ptr1 + 3), 0) >= 0xB) {
+            if (Type_GetEffectiveness(val2, *(u8 *)((u8 *)ptr1 + 2), *(u8 *)((u8 *)ptr1 + 3), 0) >= 0xB) {
                 *(u32 *)((u8 *)(u32)base + (index << 2) + 0x34) += mult;
             }
             *(u8 *)(u32)base |= 2;

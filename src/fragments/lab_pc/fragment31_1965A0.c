@@ -302,7 +302,7 @@ void func_88223850(void) {
     for (i = 0; i < n; i++, y += 0x17) {
         c = SELECTED(i);
         func_880006E0(func_88000510(buf, c));
-        Font_DrawString(D_8800687C, 0x145, y, func_80063270(c), 1);
+        Font_DrawString(D_8800687C, 0x145, y, Type_GetName(c), 1);
     }
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
     Font_SetActive(4, 1);
@@ -317,7 +317,7 @@ void func_88223850(void) {
         } else {
             c = ((s8 *)(ST + 0x36))[i];
             func_880006E0(func_88000510(buf, c));
-            func_80049064(0xE7, y, 1, func_80063270(c));
+            func_80049064(0xE7, y, 1, Type_GetName(c));
         }
     }
     func_880006E0(&D_88005FA0);

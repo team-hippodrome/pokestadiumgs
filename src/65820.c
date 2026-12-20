@@ -186,7 +186,7 @@ loop:
     case 6: func_800661F0(); break;
     case 7: func_800354B4(5, 0, 0); func_800355E4(0x29); func_800666F0(); break;
     case 8: func_80066D24(); break;
-    case 9: func_80067B8C(); break;
+    case 9: Game_State09_GymLeaderCastle(); break;
     case 10: func_800354B4(6, 0, 0); func_800727D4(0); Game_SetState(3); Audio_ResetRequestId(); break;
     case 11: func_800354B4(2, 0, 0); func_800355E4(0x2A); Game_State11_Options(); break;
     case 12: func_800354B4(0x1E, 0, 0); Game_State12_Nop(); break;

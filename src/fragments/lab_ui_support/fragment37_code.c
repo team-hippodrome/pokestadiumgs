@@ -273,7 +273,7 @@ void func_88800714(void) {
         func_880006E0(func_88000510((struct Color88800DC0 *)&sp40, (s8)sp3F));
         // Message 0x1BB, plus the byte at 0x78 of D_8800687C twice: once through
         // Font_MeasureString and once directly.
-        Font_DrawString(D_8800687C, (s32)(*(s8 *)(D_8800687C + 0x78) + Font_MeasureString(0, *(s8 *)(D_8800687C + 0x78), sp44)) + 0x1BB, 0x103, func_80063270(sp3F), 1);
+        Font_DrawString(D_8800687C, (s32)(*(s8 *)(D_8800687C + 0x78) + Font_MeasureString(0, *(s8 *)(D_8800687C + 0x78), sp44)) + 0x1BB, 0x103, Type_GetName(sp3F), 1);
         Font_SetActive(8, 0);
         Font_DrawString(D_8800687C, 0x12F, 0xFF, Move_GetName(sp43), 1);
         Font_DrawQueuedItems();
@@ -675,10 +675,10 @@ void func_88801554(void) {
                 DU8(0x28) = Pokemon_GetType1(BU8(0));
                 DU8(0x29) = Pokemon_GetType2(BU8(0));
                 func_880006E0(func_88000510(&col2, (s8)DU8(0x28)));
-                Font_DrawString(D_8800687C, 311, 127, (const char *)func_80063270(DU8(0x28)), 1);
+                Font_DrawString(D_8800687C, 311, 127, (const char *)Type_GetName(DU8(0x28)), 1);
                 if ((s8)DU8(0x28) != (s8)DU8(0x29)) {
                     func_880006E0(func_88000510(&col2, (s8)DU8(0x29)));
-                    Font_DrawString(D_8800687C, 311, 151, (const char *)func_80063270(DU8(0x29)), 1);
+                    Font_DrawString(D_8800687C, 311, 151, (const char *)Type_GetName(DU8(0x29)), 1);
                 }
                 func_880006E0((struct Color88800DC0 *)&D_88005FA0);
                 Font_PrintfAligned(281, 181, 0, "%d%s%d", *(u16 *)(D_880068B0 + 38), Text_GetString(38, 7), *(u16 *)(D_880068B0 + 40));

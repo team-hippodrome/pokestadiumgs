@@ -238,7 +238,7 @@ extern u8 D_8AF2D302[];
  * Fills D_8AF2D3D8[typeSlot] for all 17 attacking-type slots with the matchup
  * multiplier of that type against the species whose byte sits at D_8AF2D302[1].
  * Pokemon_GetType1/Pokemon_GetType2 are the species -> type 1 / type 2 converters
- * (see src/641E0.c:100), and func_80063454 is the matchup multiplier lookup
+ * (see src/641E0.c:100), and Type_GetEffectiveness is the matchup multiplier lookup
  * (see src/63CF0.c:105). The consumer func_8AF0B7BC below scans the filled
  * table and draws one icon per slot whose matchup equals its argument.
  */
@@ -259,7 +259,7 @@ void func_8AF0AAF8(void)
     species_byte = &D_8AF2D302[species_offset];
     types[1] = Pokemon_GetType2(*species_byte);
     for (i = 0; i < 17; i++) {
-        matchups[i] = func_80063454((u8) Trade_GetSelectedBox(i), types[0], types[1], 0);
+        matchups[i] = Type_GetEffectiveness((u8) Trade_GetSelectedBox(i), types[0], types[1], 0);
     }
 }
 void func_8AF0AB84(u8 arg0) {

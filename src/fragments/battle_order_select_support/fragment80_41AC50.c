@@ -292,11 +292,11 @@ void TeamCandidate_ApplySharedWeakness_fragment80(F84202744State *state) {
         for (i = 0; i < 18; i++) {
             pairs = 0;
             primary = Pokemon_GetType1(first[0]);
-            weak[0] = func_80063454(i, primary, Pokemon_GetType2(first[0]), 0);
+            weak[0] = Type_GetEffectiveness(i, primary, Pokemon_GetType2(first[0]), 0);
             primary = Pokemon_GetType1(second[0]);
-            weak[1] = func_80063454(i, primary, Pokemon_GetType2(second[0]), 0);
+            weak[1] = Type_GetEffectiveness(i, primary, Pokemon_GetType2(second[0]), 0);
             primary = Pokemon_GetType1(third[0]);
-            weak[2] = func_80063454(i, primary, Pokemon_GetType2(third[0]), 0);
+            weak[2] = Type_GetEffectiveness(i, primary, Pokemon_GetType2(third[0]), 0);
             if (weak[0] < 10 && weak[1] < 10) pairs = 1;
             if (weak[0] < 10 && weak[2] < 10) pairs++;
             if (weak[1] < 10 && weak[2] < 10) pairs++;

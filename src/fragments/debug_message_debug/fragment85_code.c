@@ -725,7 +725,7 @@ void func_8FD01B90(void) {
     i = 0;
     while (i != 18) {
         value = Type_ChartIndexToId(i);
-        value = func_80063270(value);
+        value = Type_GetName(value);
         value = Font_MeasureTextExtent(2, -1, (const char *)value);
         i += 1;
         if (best < value) {
@@ -733,7 +733,7 @@ void func_8FD01B90(void) {
         }
     }
     value = Type_ChartIndexToId(i);
-    value = func_80063270(value);
+    value = Type_GetName(value);
     func_8004C54C(44, value);
 }
 

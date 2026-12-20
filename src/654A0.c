@@ -68,19 +68,24 @@ s32 func_80064980(u8 arg0) {
 }
 
 
-void func_800649E0(void) {
+/* Empties the list of placed decorations D_80128B58 (32 four-byte entries). */
+void RoomDecor_ClearPlacedList(void) {
     D_80128B50 = 0;
     _bzero(&D_80128B58, 0x80);
 }
 
-void func_80064A10(u8 arg0, u8 arg1) {
+/* Appends decoration `arg0` with value `arg1` to the placed list, with a flag
+ * for whether the value is nonzero. */
+void RoomDecor_AddPlaced(u8 arg0, u8 arg1) {
     (&D_80128B58)[(u8)D_80128B50 * 4] = arg0;
     (&D_80128B58)[(u8)D_80128B50 * 4 + 1] = arg1;
     (&D_80128B5A)[(u8)D_80128B50 * 4] = func_80064980(arg1);
     D_80128B50 = (u8)D_80128B50 + 1;
 }
 
-u8 func_80064A7C(u8 arg0)
+/* Returns byte 3 of the placed-list entry for decoration `arg0`, or 0 when it is
+ * not placed. */
+u8 RoomDecor_FindPlacedValue(u8 arg0)
 {
  do { register u8 *ptr = &D_80128B58; loop: if ((*ptr) != 0) { if (arg0 == (*ptr)) { return ptr[3]; } ptr += 4; if (ptr != (&D_80128BD8)) { goto loop; } } } while (0);
   return 0;

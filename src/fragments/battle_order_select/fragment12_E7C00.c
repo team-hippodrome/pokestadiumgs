@@ -1518,12 +1518,12 @@ void func_814057CC(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     }
     Font_Printf(arg0 + 0xA, arg1 + 0x68, Text_GetString(0xD, 0x12));
     func_81602DA4(Pokemon_GetType1(arg2[0]));
-    Font_Printf(arg0 + 0x14, arg1 + 0x7C, func_80063270(Pokemon_GetType1(arg2[0])));
+    Font_Printf(arg0 + 0x14, arg1 + 0x7C, Type_GetName(Pokemon_GetType1(arg2[0])));
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     if (Pokemon_GetType1(arg2[0]) != Pokemon_GetType2(arg2[0])) {
         Font_Printf(arg0 + 0xA, arg1 + 0x90, Text_GetString(0xD, 0x13));
         func_81602DA4(Pokemon_GetType2(arg2[0]));
-        Font_Printf(arg0 + 0x14, arg1 + 0xA4, func_80063270(Pokemon_GetType2(arg2[0])));
+        Font_Printf(arg0 + 0x14, arg1 + 0xA4, Type_GetName(Pokemon_GetType2(arg2[0])));
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     }
     if (arg2[1] > 0) {

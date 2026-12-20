@@ -1507,7 +1507,7 @@ void BattleDamage_ApplyTypeAndWeather(void) {
         if (D_841951C3 == 151 && D_841951F0->unk_9C4 == 1) {
             D_841951C8 >>= 1;
         }
-        result = func_800632CC(&D_841951C8, D_841951C1, D_84195208[D_841951BD][1], D_84195208[D_841951BD][2], (D_84195208[D_841951BD][13] & 8) != 0);
+        result = Type_ApplyEffectiveness(&D_841951C8, D_841951C1, D_84195208[D_841951BD][1], D_84195208[D_841951BD][2], (D_84195208[D_841951BD][13] & 8) != 0);
         if (result == 0) D_841951D2 = 1;
         D_841951D5 = (D_841951D5 & 0x80) | result;
     }
@@ -2146,7 +2146,7 @@ s32 func_84129D3C(void) {
     return 0;
 }
 
-s32 func_80063270(u8);
+s32 Type_GetName(u8);
 extern s32 func_8004C54C(s32, s32);
 extern s32 func_84129C8C(u8);
 extern void func_84135B40(u16);
@@ -2163,7 +2163,7 @@ void BattleAnim_Table_84185F10_000(void) {
         D_84195208[D_841951BC][1] = var;
         D_84195208[D_841951BC][2] = var;
         func_841366C4(D_841951BC, -1);
-        func_8004C54C(0x2F, func_80063270(var));
+        func_8004C54C(0x2F, Type_GetName(var));
         func_84135B40(0x3C);
     } else {
         func_841366C4(D_841951BC, -1);
@@ -3118,7 +3118,7 @@ void BattleAnim_Table_84185F10_031(void) {
     u8 field = D_84195208[D_841951BD][0x26];
     D_841951D2 = 1;
     if (field != 0 && field != 0x44) {
-        if (func_80063454(0, D_84195208[D_841951BD][1], D_84195208[D_841951BD][2],
+        if (Type_GetEffectiveness(0, D_84195208[D_841951BD][1], D_84195208[D_841951BD][2],
                           (D_84195208[D_841951BD][0xD] & 8) != 0) == 0) {
             D_841951D5 = 0;
             D_841951E5 = 0;
@@ -3217,7 +3217,7 @@ void BattleAnim_Table_84185F10_034(void) {
 s32 func_8412CFE4(u8 arg0, u8 arg1) {
     u8 value = arg1;
     if ((value < 10) || ((value >= 20) && (value < 28))) {
-        if (func_80063454(arg0, value, value, (D_84195208[D_841951BD][0xD] & 8) != 0) < 10) {
+        if (Type_GetEffectiveness(arg0, value, value, (D_84195208[D_841951BD][0xD] & 8) != 0) < 10) {
             return 1;
         }
     }
@@ -3248,7 +3248,7 @@ void BattleAnim_Table_84185F10_035(void) {
             D_84195208[D_841951BC][1] = candidate;
             D_84195208[D_841951BC][2] = candidate;
             func_841366C4(D_841951BC, -1);
-            func_8004C54C(0x2F, func_80063270(candidate));
+            func_8004C54C(0x2F, Type_GetName(candidate));
             func_84135B40(0x3C);
             return;
         }
@@ -3877,7 +3877,7 @@ void BattleEffect_ApplyPresent(void) {
     int effectiveness;
     table = (u8 (*)[2])D_84185454;
     if (D_841951D2 != 0) return;
-    effectiveness = func_80063454((u8)D_841951C1, D_84195208[D_841951BD][1], D_84195208[D_841951BD][2], (D_84195208[D_841951BD][13] & 8) != 0);
+    effectiveness = Type_GetEffectiveness((u8)D_841951C1, D_84195208[D_841951BD][1], D_84195208[D_841951BD][2], (D_84195208[D_841951BD][13] & 8) != 0);
     if (effectiveness != 0) {
         random = func_84125080();
         bucket = 0;
@@ -4440,7 +4440,7 @@ void BattleAnim_Table_84186004_058(void) {
     if (field == 0 || field == 0xF3) {
         return;
     }
-    if (func_80063454(0x18, rec[1], rec[2], (rec[0xD] & 8) != 0) == 0) {
+    if (Type_GetEffectiveness(0x18, rec[1], rec[2], (rec[0xD] & 8) != 0) == 0) {
         D_841951D5 = 0;
         D_841951E5 = 0;
         return;
@@ -4571,7 +4571,7 @@ void BattleAnim_Table_84186004_067(void) {
     u8 *temp_v0;
 
     temp_v0 = D_84195208[D_841951BD];
-    if (func_80063454(D_841951C1,
+    if (Type_GetEffectiveness(D_841951C1,
                       *(u8 *)((u8 *)temp_v0 + 1),
                       *(u8 *)((u8 *)temp_v0 + 2),
                       ((*(u8 *)((u8 *)temp_v0 + 0xD) & 8) != 0)) == 0) {

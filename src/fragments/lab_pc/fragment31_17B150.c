@@ -1062,7 +1062,7 @@ void func_8820B124(void) {
                 Font_DrawString((u8 *)D_8800687C,
                     *(s8 *)((u8 *)D_8800687C + 0x78) +
                         Font_MeasureString(0, *(s8 *)((u8 *)D_8800687C + 0x78), (const char *)tmp) + 0x8E, y,
-                    (const char *)func_80063270(genders[i]), 1);
+                    (const char *)Type_GetName(genders[i]), 1);
             }
             i = 0;
             y = 0x14F;
