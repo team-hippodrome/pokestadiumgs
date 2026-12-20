@@ -15,7 +15,7 @@ f32 func_80021DE0(s32 arg0) {
 /* mkdraft:Audio_PlayMusic begin */
 
 
-/* Starts song `arg0` on the music player (0x12C stops it), resetting the
+/* Starts song `arg0` on the music player (0x12C does nothing), resetting the
  * announcer and choosing the song's volume and crossfade. */
 void Audio_PlayMusic(s32 arg0) {
     s32 blend;
