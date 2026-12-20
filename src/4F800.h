@@ -130,36 +130,36 @@ typedef struct unk_D_801281B0 {
 } unk_D_801281B0;
 
 /* Function prototypes */
-s32 func_8004EC7C(s16 x, s16 y);
-void func_8004EE30(u8 *arg0, const u8 *arg1);
+s32 Ui_IsOnScreen(s16 x, s16 y);
+void Color_CopyRGB(u8 *arg0, const u8 *arg1);
 void func_8004EE94(void);
 void Ui_DrawMirroredTextureBorder(s32 x, s32 y, s32 width, s32 height, TextureRenderHeader *texture);
 void UiPanelNode_Draw(u8 *node, s32 x, s32 y);
 void UiImageNode_SetRenderState(u8 *node);
 void UiImageNode_DrawTiled(u8 *node, s32 x, s32 y);
-void func_800501A0(u8 *arg0, s32 arg1, s32 arg2);
+void UiImageNode_Draw(u8 *arg0, s32 arg1, s32 arg2);
 void UiTextNode_Draw(u8 *node, s32 x, s32 y);
-void func_800503A4(u8 *arg0);
-void * func_8005049C(TreeNode_80050428 *arg0, s32 arg1);
-void func_800504BC(s16 *arg0);
+void UiTree_Draw(u8 *arg0);
+void * UiTree_FindNode(TreeNode_80050428 *arg0, s32 arg1);
+void UiTree_GetDrawOrigin(s16 *arg0);
 void func_80050528(u8 *arg0);
-void func_8005053C(void *arg0, u8 *arg1);
-void func_80050578(u8 *arg0, s32 arg1);
+void UiImageNode_SetAnimationCursor(void *arg0, u8 *arg1);
+void UiImageNode_PlayAnimation(u8 *arg0, s32 arg1);
 s32 UiAnimationCursor_NextFrame(u8 *cursor);
 s32 UiAnimationCursor_Step(u8 *cursor);
-s32 func_800506A4(u8 *arg0);
+s32 UiImageNode_IsAnimationOnLastFrame(u8 *arg0);
 void GbTower_AudioThread(s32 arg0);
 void GbTower_EmuThread(s32 arg0);
 u8 * GbTower_LoadPartyIcons(void);
-void func_80050994(void *arg0);
+void GbTower_Start(void *arg0);
 void * GbTower_RecvExitMesg(void);
-void func_80050B40(void *arg0);
+void GbTower_Stop(void *arg0);
 
 
-void func_8004EC00(s32 arg0, s32 arg1);
-void func_8004ECD4(void *arg0, s32 arg1, s32 arg2);
+void UiNode_PushDrawOrigin(s32 arg0, s32 arg1);
+void UiNode_DrawChildren(void *arg0, s32 arg1, s32 arg2);
 void func_8004EE04(u8 *arg0, s32 arg1, s32 arg2);
 void UiImageNode_DrawUnscaled(u8 *node, s32 x, s32 y);
-u8 func_80050518(u8 arg0);
+u8 UiText_GetAlignment(u8 arg0);
 
 #endif // _4F800_H_

@@ -15,16 +15,16 @@ extern void _bzero(void *, s32);
 
 /* The 412-byte name-entry state allocated by func_88700364. */
 
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 /* Center one glyph within a 16-pixel keyboard cell. */
 void func_88700020(s32 x, s32 y, s32 character) {
     char text[2];
     s32 width;
     text[0] = character;
     text[1] = 0;
-    width = func_80049290(4, 0, text);
+    width = Font_MeasureString(4, 0, text);
     x += (16 - width) >> 1;
-    func_80049628(x, y, character);
+    Font_DrawChar(x, y, character);
 }
 
 
@@ -104,9 +104,9 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
     main_pool_push_state(0x4E414D45);
     D_88701E00 = Util_Malloc(sizeof(*D_88701E00));
     func_8004C4B0(36);
-    func_8004C8C0(27);
-    func_8004C8C0(29);
-    func_8004C8C0(47);
+    ResourceManager_LoadTextureFile(27);
+    ResourceManager_LoadTextureFile(29);
+    ResourceManager_LoadTextureFile(47);
     D_88701E00->mode = mode;
     D_88701E00->output = output;
     D_88701E00->unk_08 = callback;
@@ -144,7 +144,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
         D_88701E00->invalid_sound = 73;
         D_88701E00->confirm_sound = 98;
     }
-    switch (func_8003514C()) {
+    switch (Game_GetLanguageMode()) {
     case 1:
         D_88701E00->keyboard_y = 127;
         D_88701E00->keyboard_rows = 7;
@@ -177,28 +177,28 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
         }
     }
     D_88701E00->slide_offset = D_88701E00->keyboard_y + D_88701E00->keyboard_rows * 16 + D_88701E00->keyboard_rows * 6 + 11;
-    D_88701E00->indicator_x = 340 - func_80049290(4, 0, func_8004C874(36, 5));
+    D_88701E00->indicator_x = 340 - Font_MeasureString(4, 0, Text_GetString(36, 5));
     D_88701E00->label_x = D_88701E00->indicator_x - 18;
     D_88701E00->cursor = 0;
     _bzero(D_88701E00->characters, D_88701E00->capacity * 2);
     func_8000612C();
     /* Scale 60 Hz pulse durations to the TV rate, rounding to nearest. */
     func_88700288(&D_88701E00->pulse, 0, 255, 0,
-        (s32)(((13.0f * (f32)func_80001FF0()) / 60.0f) + ((((13.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
-        (s32)(((10.0f * (f32)func_80001FF0()) / 60.0f) + ((((10.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
-        (s32)(((5.0f * (f32)func_80001FF0()) / 60.0f) + ((((5.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
-        (s32)(((7.0f * (f32)func_80001FF0()) / 60.0f) + ((((7.0f * (f32)func_80001FF0()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)));
+        (s32)(((13.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((13.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
+        (s32)(((10.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((10.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
+        (s32)(((5.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((5.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)),
+        (s32)(((7.0f * (f32)Display_GetRefreshRate()) / 60.0f) + ((((7.0f * (f32)Display_GetRefreshRate()) / 60.0f) > 0.0f) ? 0.5f : -0.5f)));
     D_88701E00->error_flash = 0;
 }
 
 void Util_Free(s32 arg0);
-s32 func_8000204C(void);
+s32 Display_IsFrameReady(void);
 void func_887009A0(void) {
     Util_Free((s32) D_88701E00);
-    if (func_8000204C() == 0) {
+    if (Display_IsFrameReady() == 0) {
         do {
 
-        } while (func_8000204C() == 0);
+        } while (Display_IsFrameReady() == 0);
     }
     main_pool_pop_state(0x4E414D45);
 }
@@ -212,10 +212,10 @@ void func_887009F0(void) {
 void func_88700A10(u16 character) {
     s8 i;
     if (D_88701E00->characters[D_88701E00->capacity - 1] != 0 || D_88701E00->cursor == D_88701E00->capacity) {
-        func_800226C0(D_88701E00->invalid_sound);
+        Audio_PlayCue(D_88701E00->invalid_sound);
         D_88701E00->error_flash = 2;
     } else {
-        func_800226C0(D_88701E00->insert_sound);
+        Audio_PlayCue(D_88701E00->insert_sound);
         for (i = 0; i < D_88701E00->cursor; i++) {
             if (D_88701E00->characters[i] == 0) {
                 D_88701E00->characters[i] = 32;
@@ -236,9 +236,9 @@ void func_88700A10(u16 character) {
 void func_88700B58(void) {
     u8 i;
     if (D_88701E00->cursor == 0 || D_88701E00->characters[D_88701E00->cursor - 1] == 0) {
-        func_800226C0(D_88701E00->invalid_sound);
+        Audio_PlayCue(D_88701E00->invalid_sound);
     } else {
-        func_800226C0(D_88701E00->delete_sound);
+        Audio_PlayCue(D_88701E00->delete_sound);
         for (i = D_88701E00->cursor - 1; i < D_88701E00->capacity - 1; i++) {
             D_88701E00->characters[i] = D_88701E00->characters[i + 1];
         }
@@ -299,9 +299,9 @@ void func_88700CE4(void) {
         if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
             if (D_88701E00->keyboard_column < 5) {
                 if (D_88701E00->characters[0] == 0) {
-                    func_800226C0(D_88701E00->delete_sound);
+                    Audio_PlayCue(D_88701E00->delete_sound);
                 } else {
-                    func_800226C0(D_88701E00->confirm_sound);
+                    Audio_PlayCue(D_88701E00->confirm_sound);
                 }
                 func_88700C34();
                 callback = D_88701E00->unk_08;
@@ -316,7 +316,7 @@ void func_88700CE4(void) {
         }
     } else {
         if (pressed & 0x1000) {
-            func_800226C0(D_88701E00->insert_sound);
+            Audio_PlayCue(D_88701E00->insert_sound);
             func_887009F0();
             return;
         }
@@ -324,10 +324,10 @@ void func_88700CE4(void) {
             if (D_88701E00->characters[0] == 0) {
                 mode = D_88701E00->mode;
                 if ((mode == 0) || (mode == 1)) {
-                    func_800226C0(D_88701E00->invalid_sound);
+                    Audio_PlayCue(D_88701E00->invalid_sound);
                     return;
                 }
-                func_800226C0(D_88701E00->delete_sound);
+                Audio_PlayCue(D_88701E00->delete_sound);
                 func_88700C34();
                 callback = D_88701E00->unk_08;
                 if (callback != 0) {
@@ -342,19 +342,19 @@ void func_88700CE4(void) {
                 old_cursor = D_88701E00->cursor;
                 if (old_cursor != 0) {
                     D_88701E00->cursor = old_cursor - 1;
-                    func_800226C0(0x42);
+                    Audio_PlayCue(0x42);
                 }
             } else if (repeat & 1) {
                 if (D_88701E00->cursor != D_88701E00->capacity) {
                     D_88701E00->cursor = D_88701E00->cursor + 1;
-                    func_800226C0(0x42);
+                    Audio_PlayCue(0x42);
                 }
             } else if (repeat & 8) {
                 mode = D_88701E00->mode;
                 if ((mode == 0) || (mode == 1)) {
                     if ((D_88701E00->cursor != D_88701E00->capacity) && ((D_88701E00->cursor / 16) != 0)) {
                         D_88701E00->cursor = D_88701E00->cursor - 0x10;
-                        func_800226C0(0x42);
+                        Audio_PlayCue(0x42);
                     }
                 }
             } else if (repeat & 4) {
@@ -363,7 +363,7 @@ void func_88700CE4(void) {
                     next_cursor = D_88701E00->cursor + 0x10;
                     if (next_cursor < (s32) D_88701E00->capacity) {
                         D_88701E00->cursor = next_cursor;
-                        func_800226C0(0x42);
+                        Audio_PlayCue(0x42);
                     }
                 }
             } else {
@@ -418,7 +418,7 @@ void func_88700CE4(void) {
                 }
                 if ((previous_position[0] != *(s16 *) ((u8 *) D_88701E00 + 0x58)) ||
                    (previous_position[1] != *(s16 *) ((u8 *) D_88701E00 + 0x5A))) {
-                    func_800226C0(D_88701E00->unk_78);
+                    Audio_PlayCue(D_88701E00->unk_78);
                 }
             }
         }
@@ -447,7 +447,7 @@ void func_88701240(void) {
     u8 row;
     s32 mode;
 
-    texture = (u16 *) func_8004C990(0x1D, 0);
+    texture = (u16 *) ResourceManager_GetTexture(0x1D, 0);
     gSPDisplayList(D_800D0510++, D_80094DE0);
     if (D_88701E00->mode == 0) {
     }  // FAKE: empty branch. Its presence alone puts x in s3 and y in s1; without it
@@ -463,8 +463,8 @@ void func_88701240(void) {
         }
         gDPFillRectangle(D_800D0510++, x, y, x + 0x167, y);
     }
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     switch (D_88701E00->mode) {
     case 2:
         mode = 1;
@@ -476,18 +476,18 @@ void func_88701240(void) {
         mode = 0;
         break;
     }
-    func_80049064(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, func_8004C874(0x24, mode));
-    func_80049064(D_88701E00->panel_x + 0x4B, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 3));
-    func_80049064(D_88701E00->panel_x + 0xB9, D_88701E00->slide_offset + D_88701E00->panel_y, 1, func_8004C874(0x24, 4));
-    func_8004972C(0xFF, 0xFF, 0, 0xFF);
-    func_80049064(D_88701E00->panel_x + 0x166, D_88701E00->slide_offset + D_88701E00->panel_y, 2, func_8004C874(0x24, 5));
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_DrawAlignedText(D_88701E00->panel_x + 0xB, D_88701E00->panel_y + 0xB, 0, Text_GetString(0x24, mode));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0x4B, D_88701E00->slide_offset + D_88701E00->panel_y, 1, Text_GetString(0x24, 3));
+    Font_DrawAlignedText(D_88701E00->panel_x + 0xB9, D_88701E00->slide_offset + D_88701E00->panel_y, 1, Text_GetString(0x24, 4));
+    Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
+    Font_DrawAlignedText(D_88701E00->panel_x + 0x166, D_88701E00->slide_offset + D_88701E00->panel_y, 2, Text_GetString(0x24, 5));
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     for (row = 0; row < D_88701E00->keyboard_rows; row++) {
         for (i = 0; i < 15; i++) {
             func_88700020(func_8870118C(i), func_887011E8(row), D_88701E00->keyboard[row * 15 + i]);
         }
     }
-    func_800496A4(8, 2);
+    Font_SetActive(8, 2);
     y = D_88701E00->entry_y;
     character = D_88701E00->characters;
     x = D_88701E00->entry_x;
@@ -502,14 +502,14 @@ void func_88701240(void) {
             func_88700020(x, y, *character);
         }
     }
-    func_800499EC();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF);
-    func_8004D19C(D_88701E00->label_x + D_88701E00->panel_x, D_88701E00->slide_offset + D_88701E00->panel_y,
-                  func_8004C990(0x2F, 0), 0, 0);
+    Texture_Draw(D_88701E00->label_x + D_88701E00->panel_x, D_88701E00->slide_offset + D_88701E00->panel_y,
+                  ResourceManager_GetTexture(0x2F, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, func_88700080(&D_88701E00->pulse));
-    func_8004D1FC((u8 *) texture);
+    Texture_LoadBlock((u8 *) texture);
     GfxRect_DrawTextured(D_88701E00->indicator_x + D_88701E00->panel_x,
                          D_88701E00->slide_offset + D_88701E00->panel_y + 0xB,
                          texture[0], texture[1], 0, 0, 0x400, 0x400, 0);
@@ -550,16 +550,16 @@ void func_88701240(void) {
     }
     if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
         if (D_88701E00->keyboard_column < 5) {
-            width = func_80049290(4, 1, func_8004C874(0x24, 3));
-            func_8004B314(D_88701E00->panel_x - (width >> 1) + 0x43,
+            width = Font_MeasureString(4, 1, Text_GetString(0x24, 3));
+            Ui_DrawGoldCorners(D_88701E00->panel_x - (width >> 1) + 0x43,
                           D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
             return;
         }
-        width = func_80049290(4, 1, func_8004C874(0x24, 4));
-        func_8004B314(D_88701E00->panel_x - (width >> 1) + 0xB1,
+        width = Font_MeasureString(4, 1, Text_GetString(0x24, 4));
+        Ui_DrawGoldCorners(D_88701E00->panel_x - (width >> 1) + 0xB1,
                       D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
         return;
     }
-    func_8004B314(func_8870118C(D_88701E00->keyboard_column) - 8,
+    Ui_DrawGoldCorners(func_8870118C(D_88701E00->keyboard_column) - 8,
                   func_887011E8(D_88701E00->keyboard_row) - 8, 0x20, 0x20);
 }

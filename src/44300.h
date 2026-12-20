@@ -45,7 +45,7 @@ typedef struct PokeIconSlot44300 {
     /* 0x07 */ u8 pad_07;
     /* 0x08 */ IconVector44300 unk_08;
     /* 0x14 */ f32 unk_14;
-    /* 0x18 */ GfxImage *image; // color image from func_800071A4
+    /* 0x18 */ GfxImage *image; // color image from GfxImage_Allocate
     /* 0x1C */ s32 unk_1C;
     /* 0x20 */ s32 unk_20;
 } PokeIconSlot44300; // size = 0x24
@@ -92,21 +92,21 @@ typedef struct unk_func_80044144_arg0 {
 } unk_func_80044144_arg0;
 
 /* Function prototypes */
-void func_80043714(void *arg0, s32 arg1, s32 arg2);
-PokeIconList44300 * func_800437B4(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_80043950(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_80043A0C(void* arg0, void* arg1, s32 arg2);
-void func_80043A30(void* arg0, void* arg1, s32 arg2);
-s32 func_80043AA0(void *arg0, s32 arg1, s16 arg2);
-s32 func_80043B48(void *arg0, s32 arg1, f32 arg2);
-s32 func_80043B8C(void *arg0, s32 arg1, u16 arg2);
-s32 func_80043BD4(Func80043BD4State *arg0, s32 arg1, s32 arg2);
-void func_80043C14(PokeIconList44300 *arg0, s32 arg1);
-s32 func_80043E70(u8 *arg0, s32 arg1);
-s32 func_80044144(unk_func_80044144_arg0* arg0);
-s32 func_8004418C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void PokeIcon_InitRenderScene(void *arg0, s32 arg1, s32 arg2);
+PokeIconList44300 * PokeIcon_CreateRenderList(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 PokeIcon_SetSlotSubject(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void PokeIcon_SetSlotSpecies(void* arg0, void* arg1, s32 arg2);
+void PokeIcon_SetSlotPokemon(void* arg0, void* arg1, s32 arg2);
+s32 PokeIcon_SetSlotAnimFrame(void *arg0, s32 arg1, s16 arg2);
+s32 PokeIcon_SetSlotScale(void *arg0, s32 arg1, f32 arg2);
+s32 PokeIcon_SetSlotFillColor(void *arg0, s32 arg1, u16 arg2);
+s32 PokeIcon_SetSlotBackdropCallback(Func80043BD4State *arg0, s32 arg1, s32 arg2);
+void PokeIcon_RenderSlot(PokeIconList44300 *arg0, s32 arg1);
+s32 PokeIcon_UpdateListLoads(u8 *arg0, s32 arg1);
+s32 PokeIcon_IsListIdle(unk_func_80044144_arg0* arg0);
+s32 PokeIcon_SetSlotPose(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 
-s32 func_80043AEC(CopyState_80043AEC *arg0, s32 arg1, void *arg2);
+s32 PokeIcon_SetSlotPosition(CopyState_80043AEC *arg0, s32 arg1, void *arg2);
 
 #endif // _44300_H_

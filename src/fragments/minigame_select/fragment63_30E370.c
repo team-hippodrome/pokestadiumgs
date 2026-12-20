@@ -57,7 +57,7 @@ void func_87E0AAE4(s32 arg0, s32 arg1) {
 }
 
 void func_87E0AB9C(void) {
-    func_8004C8C0(425);
+    ResourceManager_LoadTextureFile(425);
 }
 
 void func_87E0ABBC(u8 *arg0) {
@@ -111,8 +111,8 @@ void func_87E0AC8C(u8 *arg0) {
     parent = *(u8 **)(arg0 + 0x34);
     obj = func_87F0AEC0(arg0 + 0x1C, func_87E0AA8C, 0x0F000000, 0xD0, 0x56, (s32)func_87E0B2CC, (s32)parent);
     if (obj != NULL) {
-        func_8003F1DC(obj + 0x24);
-        func_8003F114(obj + 0x24, 0, -1, *(s32 *)(arg0 + 0x18));
+        ModelRenderer_ClearDisplayObject(obj + 0x24);
+        Model_InitDisplayObject(obj + 0x24, 0, -1, *(s32 *)(arg0 + 0x18));
         *(f32 *)(obj + 0x48) = D_87E1A234[0];
         *(f32 *)(obj + 0x4C) = D_87E1A234[1];
         *(s16 *)(obj + 0x42) = -0x4000;
@@ -190,7 +190,7 @@ void func_87E0AE64(void *arg0) {
 // (the object at node + 0x38's offset 0xC) to func_87F0B1A4 with the node's
 // position floats at offsets 0x48..0x50 (the second offset shifted by
 // -360.0f), then randomizes the node's rotation through func_87F0B2F4:
-// three draws from the LCG at func_8003570C, each scaled from [0,1) over
+// three draws from the LCG at Math_NextLcg, each scaled from [0,1) over
 // 4294967296.0f to -45..45 degrees for the first two and -180..180 degrees
 // for the third. func_87E0AE64 above is the same loop with fixed angles.
 void func_87E0AF44(void *arg0) {
@@ -208,9 +208,9 @@ void func_87E0AF44(void *arg0) {
             temp_s1 = *(u8 **)(*(u8 **)(var_s0 + 0x38) + 0xC);
             func_87F0B1A4(temp_s1, var_s0 + 0x48, *(f32 *)(var_s0 + 0x48),
                 *(f32 *)(var_s0 + 0x4C) + -360.0f, *(f32 *)(var_s0 + 0x50), 0xF, 0x2000);
-            temp_s2 = func_8003570C();
-            temp_s3 = func_8003570C();
-            temp_v0 = func_8003570C();
+            temp_s2 = Math_NextLcg();
+            temp_s3 = Math_NextLcg();
+            temp_v0 = Math_NextLcg();
             var_ft5 = (f32)(u32)temp_s3;
             var_ft4 = (f32)(u32)temp_v0;
             func_87F0B2F4(temp_s1, var_s0 + 0x42, (((f32)temp_s2 / 4294967296.0f) * 90.0f) - 45.0f,
@@ -263,7 +263,7 @@ s32 func_87E0B0EC(u8 *arg0) {
         } else if (flags & 0x4000) {
             func_87E0AF44(arg0);
             *(s32 *)arg0 = 3;
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_87E0168C(3, 0x8C, 0xE);
         }
         func_87E11C38(*(s32 *)((u8 *)*(void **)(arg0 + 8) + 0));
@@ -316,7 +316,7 @@ void func_87E0B2CC(void *arg0) {
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, 0, 0x0F0A7008);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-    func_8004D19C(0, 0, func_8004C990(425, 0), 0, 0);
+    Texture_Draw(0, 0, ResourceManager_GetTexture(425, 0), 0, 0);
     var_v1 = *(*(s32 **)((u8 *)temp_s2 + 8));
     if (var_v1 < *(s32 *)((u8 *)temp_s2 + 0x10)) {
         if (temp_fs0 >= 0.0f) {
@@ -324,7 +324,7 @@ void func_87E0B2CC(void *arg0) {
         } else {
             var_s0 = (s32)(temp_fs0 - 0.5f);
         }
-        func_8004D19C(96, var_s0 + 6, func_8004C990(425, 2), 0, 0);
+        Texture_Draw(96, var_s0 + 6, ResourceManager_GetTexture(425, 2), 0, 0);
         var_v1 = *(*(s32 **)((u8 *)temp_s2 + 8));
     }
     if (*(s32 *)((u8 *)temp_s2 + 0xC) < var_v1) {
@@ -334,7 +334,7 @@ void func_87E0B2CC(void *arg0) {
         } else {
             var_s0_2 = (s32)(fv0 - 0.5f);
         }
-        func_8004D19C(96, var_s0_2 + 51, func_8004C990(425, 1), 0, 0);
+        Texture_Draw(96, var_s0_2 + 51, ResourceManager_GetTexture(425, 1), 0, 0);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
     fv0 = *(f32 *)((u8 *)temp_s2 + 0x14);

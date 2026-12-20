@@ -70,7 +70,7 @@ void TextMode8_InitCpuAnswerSettings(void) {
     row = (TextMode8AnswerRow *)D_8AB12CB0;
     for (i = 0; i < 4; i++) {
         delay_draw = func_8AB023EC(upper_delay - lower_delay + 1);
-        row->delay_frames = (func_80001FF0() / 2) * (lower_delay + delay_draw);
+        row->delay_frames = (Display_GetRefreshRate() / 2) * (lower_delay + delay_draw);
         row->correct_chance = func_8AB023EC(upper_chance - lower_chance + 1) + lower_chance;
         row++;
     }
@@ -129,13 +129,13 @@ s32 TextMode8_ChooseCpuAnswerMask(TextMode8AnswerRow *row) {
 
 
 
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(s32, s32);
+extern s32 UiScript_Load(s32);
+extern void UiScript_LoadResources(s32, s32);
 extern s32 func_80040E80(s32, void *);
 extern void *func_8AC06D8C();
 extern void func_8AB01378(s32, void *, s16);
 extern s32 func_8AB00548(void);
-extern void func_8004E308(void *, void *, void *);
+extern void UiNode_SetCallback(void *, void *, void *);
 extern void func_8AC02C80(void *, s32, s32, void *);
 extern void func_8AC05E40(void *, s32, s32);
 extern void func_8AC06400(void *, void *);
@@ -156,7 +156,7 @@ void *func_8AB0D5F4(void) {
     void *node2;
     s32 bits;
 
-    func_8004C8C0(0x99);
+    ResourceManager_LoadTextureFile(0x99);
     D_8AB12690 = 0;
     D_8AB1269C = 0x14;
     for (var_s1 = 0, slot = (u8 *)&D_8AB12690 + 0x620; var_s1 < 4; var_s1++) {
@@ -179,10 +179,10 @@ void *func_8AB0D5F4(void) {
 
         }
     }
-    temp_v0 = func_8004DC6C(0xE1);
-    func_8004DCFC(temp_v0, 0);
+    temp_v0 = UiScript_Load(0xE1);
+    UiScript_LoadResources(temp_v0, 0);
     temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
-    D_8AB16FA0 = func_8004EB58(temp_v0_2, temp_v0);
+    D_8AB16FA0 = UiScript_Build(temp_v0_2, temp_v0);
     D_8AB17234 = func_80040E80(temp_v0_2, &D_8AB112C8);
     MainPool_FinalizeAllocation(temp_v0_2);
     D_8AB16FA0->unk_02 |= 1;
@@ -226,15 +226,15 @@ void *func_8AB0D5F4(void) {
     *(u16 *)((u8 *)D_8AB171A0 + 2) &= 0xFFFE;
     D_8AB17228 = func_8AC06D8C(D_8AB16FA0, 0x65666374);
     func_8AB004E0();
-    func_8004E308(D_8AB17228, func_8AC033B8, &D_8AB16508);
+    UiNode_SetCallback(D_8AB17228, func_8AC033B8, &D_8AB16508);
     D_8AB16FC8 = func_8AC06D8C(D_8AB16FA0, 0x6D6F6E64);
-    func_8004E308(D_8AB16FC8, TextLabel_DrawCallback, D_8AB16FD0);
+    UiNode_SetCallback(D_8AB16FC8, TextLabel_DrawCallback, D_8AB16FD0);
     D_8AB11D00 = func_8AC06D8C(D_8AB16FA0, 0x6D657373);
     *(u16 *)((u8 *)D_8AB11D00 + 2) &= 0xFFFE;
-    func_8004E308(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
+    UiNode_SetCallback(D_8AB11D00, TextLabel_DrawCallback, D_8AB126A8);
     D_8AB12688 = func_8AC06D8C(D_8AB16FA0, 0x72756C65);
-    func_8004E308(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
-    func_8004C8A0(&D_8AB12BA8, 0x100, 0x39, 5);
+    UiNode_SetCallback(D_8AB12688, TextLabel_DrawCallback, &D_8AB12BA8);
+    Text_FormatString(&D_8AB12BA8, 0x100, 0x39, 5);
     D_8AB12688->unk_02 &= 0xFFFE;
     func_8AB00B98(D_8AB12688, -1);
     D_8AB17218 = func_8AC06D8C(D_8AB16FA0, 0x74696D77);
@@ -248,9 +248,9 @@ void *func_8AB0D5F4(void) {
     D_8AB170F0 = func_8AC06D8C(D_8AB16FA0, 0x66696E31);
     D_8AB170F4 = func_8AC06D8C(D_8AB16FA0, 0x66696E32);
     D_8AB170F8 = func_8AC06D8C(D_8AB16FA0, 0x66696E33);
-    func_8004E308(D_8AB170F0, func_8AB01C04, NULL);
-    func_8004E308(D_8AB170F4, func_8AB01C04, NULL);
-    func_8004E308(D_8AB170F8, func_8AB01C04, NULL);
+    UiNode_SetCallback(D_8AB170F0, func_8AB01C04, NULL);
+    UiNode_SetCallback(D_8AB170F4, func_8AB01C04, NULL);
+    UiNode_SetCallback(D_8AB170F8, func_8AB01C04, NULL);
     D_8AB170FC = func_8AC06D8C(D_8AB16FA0, 0x71697431);
     D_8AB17100 = func_8AC06D8C(D_8AB16FA0, 0x71697432);
     D_8AB17104 = func_8AC06D8C(D_8AB16FA0, 0x71697433);
@@ -259,10 +259,10 @@ void *func_8AB0D5F4(void) {
     D_8AB170E4 = func_8AC06D8C(D_8AB16FA0, 0x6E6F6B32);
     D_8AB170E8 = func_8AC06D8C(D_8AB16FA0, 0x6E6F6B33);
     D_8AB170E0[3] = func_8AC06D8C(D_8AB16FA0, 0x6E6F6B34);
-    func_8004E308(D_8AB170E0[0], TextNumber_DrawCallback, &D_8AB12CB2);
-    func_8004E308(D_8AB170E4, TextNumber_DrawCallback, &D_8AB12D46);
-    func_8004E308(D_8AB170E8, TextNumber_DrawCallback, &D_8AB12DDA);
-    func_8004E308(D_8AB170EC, TextNumber_DrawCallback, &D_8AB12E6E);
+    UiNode_SetCallback(D_8AB170E0[0], TextNumber_DrawCallback, &D_8AB12CB2);
+    UiNode_SetCallback(D_8AB170E4, TextNumber_DrawCallback, &D_8AB12D46);
+    UiNode_SetCallback(D_8AB170E8, TextNumber_DrawCallback, &D_8AB12DDA);
+    UiNode_SetCallback(D_8AB170EC, TextNumber_DrawCallback, &D_8AB12E6E);
     D_8AB17220 = func_8AC06D8C(D_8AB16FA0, 0x676F6F6F);
     D_8AB1710C = func_8AC06D8C(D_8AB16FA0, 0x61627531);
     *(u16 *)((u8 *)D_8AB1710C + 2) &= 0xFFFE;
@@ -339,7 +339,7 @@ s32 TextMode8_UpdateState(s32 state) {
 }
 
 void TextMode8_DrawState(s32 state) {
-    func_800503A4(D_8AB16FA0);
+    UiTree_Draw(D_8AB16FA0);
     switch (state) {
     case 34:
         func_8AB0E21C(2);
@@ -442,10 +442,10 @@ s32 TextMode8_HandlePromptState(s32 phase) {
     switch (phase) {
     case 0:
         *counter = 0;
-        func_8004C54C(15, func_8004C874(0x39, (s8)D_8AB11D0C[0x14] + 0x269));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x172);
+        func_8004C54C(15, Text_GetString(0x39, (s8)D_8AB11D0C[0x14] + 0x269));
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x172);
         ((u16 *)D_8AB11D00)[1] |= 1;
-        func_8004C8A0(D_8AB127A8, 0x100, 0x39, 5);
+        Text_FormatString(D_8AB127A8, 0x100, 0x39, 5);
         ((u16 *)((void **)D_8AB12668)[0])[1] |= 1;
         func_8AB00B98(((u8 **)D_8AB12668)[0], -1);
         D_8AB12CBC = 0;
@@ -467,9 +467,9 @@ s32 TextMode8_HandlePromptState(s32 phase) {
     return result;
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 extern void func_8003C6B8(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void func_87F005F0(f32, f32);
 extern void func_87F006BC(void);
 extern u32 func_87F006AC(void);
@@ -481,11 +481,11 @@ s32 func_8AB0E4BC(s32 arg0) {
     switch (arg0) {
     case 0:
         func_87F005F0((f32) (D_8AB17220->unk_08 - 0x140), (f32) (0xF0 - D_8AB17220->unk_0A));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x3A, 0x183);
+        Text_FormatString(D_8AB126A8, 0x100, 0x3A, 0x183);
         D_8AB17188 = 3;
-        func_800225C4(0x5A);
-        func_8004C54C(0xF, func_8004C874(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
-        func_8004C8A0(D_8AB126A8, 0x100, 0x39, 0x172);
+        Audio_FadeOutMusic(0x5A);
+        func_8004C54C(0xF, Text_GetString(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
+        Text_FormatString(D_8AB126A8, 0x100, 0x39, 0x172);
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16)(*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
         break;
     case 1:
@@ -496,7 +496,7 @@ s32 func_8AB0E4BC(s32 arg0) {
             D_8AB17188 -= 1;
             break;
         case 2:
-            func_80021ED8(0x4C);
+            Audio_PlayMusic(0x4C);
             func_8AB00BA4(0x64, D_8AB17188, 0);
             D_8AB17188 -= 1;
             break;
@@ -527,11 +527,11 @@ s32 TextMode8_HandlePrePromptState(s32 phase) {
             *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
             func_8004C594(2, D_8AB12694 + 1);
             if (D_8AB17224 != 0) {
-                func_8004C8A0(D_8AB126A8, 256, 58, 398);
+                Text_FormatString(D_8AB126A8, 256, 58, 398);
             } else if (D_8AB112C0 == 0) {
-                func_8004C8A0(D_8AB126A8, 256, 57, 753);
+                Text_FormatString(D_8AB126A8, 256, 57, 753);
             } else {
-                func_8004C8A0(D_8AB126A8, 256, 58, 397);
+                Text_FormatString(D_8AB126A8, 256, 58, 397);
             }
         } else {
             *(u16 *)((u8 *)D_8AB11D00 + 2) &= ~1;
@@ -575,7 +575,7 @@ s32 TextMode8_RevealPromptText(void) {
     s32 i;
 
     node = D_8AB11D00;
-    func_8004C8A0(D_8AB16FD0, 256, node->unk_30, node->unk_32);
+    Text_FormatString(D_8AB16FD0, 256, node->unk_30, node->unk_32);
     cursor = D_8AB16FD0;
     for (i = 0; i < D_8AB1722C; i++) {
         last = cursor;
@@ -764,7 +764,7 @@ s32 func_8AB0EF44(s32 arg0) {
         if (D_8AB17230 == 1) {
             result = TextMode8_HandleRowCleanupState(0);
             if (D_8AB1722E == 0) {
-                func_8004C8A0(D_8AB16FD0, 256,
+                Text_FormatString(D_8AB16FD0, 256,
                               *(u16 *)((u8 *)D_8AB11D00 + 48),
                               *(u16 *)((u8 *)D_8AB11D00 + 50));
             }
@@ -791,7 +791,7 @@ s32 func_8AB0F0A8(s32 arg0) {
     case 1:
         func_8AB01728();
         TextMode8_HandleAnswerInput();
-        if (D_8AB17240 % (func_80001FF0() / 4) == 0) {
+        if (D_8AB17240 % (Display_GetRefreshRate() / 4) == 0) {
             D_8AB1269C--;
             if (D_8AB1269C < 0) {
                 D_8AB1269C = 0;
@@ -801,7 +801,7 @@ s32 func_8AB0F0A8(s32 arg0) {
                 D_8AB17230 = 1;
             }
         }
-        if (D_8AB17240 % ((func_80001FF0() / 4) * 2) == 0) {
+        if (D_8AB17240 % ((Display_GetRefreshRate() / 4) * 2) == 0) {
             n = D_8AB1269C / 2 + 1;
             if (D_8AB17230 == 0) {
                 func_8AB00BA4(0x65, n, 0);
@@ -867,7 +867,7 @@ s32 TextMode8_HandleRowCleanupState(s32 phase) {
     case 1:
         *counter += 1;
         TextHighlight_AnimateScales();
-        if (*counter == func_80001FF0() / 4) {
+        if (*counter == Display_GetRefreshRate() / 4) {
             func_8AB00BA4(102, 0, 0);
         }
         if (*counter >= 31) {
@@ -910,10 +910,10 @@ s32 func_8AB0F518(s32 arg0) {
     case 0:
         *counter = 0;
         *(u16 *)((u8 *)D_8AB11D00 + 2) |= 1;
-        func_8004C8A0(D_8AB126A8, 256, 57, 389);
+        Text_FormatString(D_8AB126A8, 256, 57, 389);
         D_8AB16FC8->unk_02 &= ~1;
         func_8AB00BA4(102, 0, 0);
-        func_800225C4(40);
+        Audio_FadeOutMusic(40);
         Audio_PlayDefaultSound(52998);
         break;
     case 1:
@@ -939,15 +939,15 @@ s32 func_8AB0F5F8(s32 arg0) {
     case 0:
         *counter = 0;
         D_8AB16FC8->unk_02 = (u16) (D_8AB16FC8->unk_02 & 0xFFFE);
-        func_8004C54C(0xF, func_8004C874(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
+        func_8004C54C(0xF, Text_GetString(0x39, *(s8 *)(D_8AB11D0C + 0x14) + 0x269));
         if (*(s16 *)(D_8AB12CB0 + D_8AB1721C * 0x94) == 2) {
-            func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x228);
+            Text_FormatString(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x228);
         } else {
-            func_8004C8A0(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x224);
+            Text_FormatString(D_8AB126A8, 0x100, 0x39, D_8AB1721C + 0x224);
         }
         *(u16 *)((u8 *)D_8AB11D00 + 2) = (u16) (*(u16 *)((u8 *)D_8AB11D00 + 2) | 1);
-        func_80021ED8(0x37);
-        func_80027774(0xCA0F, 0x24);
+        Audio_PlayMusic(0x37);
+        Audio_PlaySoundWithDuration(0xCA0F, 0x24);
         func_8AB007E0();
         D_8AB126A0 = 0;
         break;
@@ -956,7 +956,7 @@ s32 func_8AB0F5F8(s32 arg0) {
         func_8AB03ED4();
         func_8AB00618();
         if (*counter >= 0x79) {
-            func_800226C0(3);
+            Audio_PlayCue(3);
             sp1C = func_8AB0E2EC(0);
         }
         break;

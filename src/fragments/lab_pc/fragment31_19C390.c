@@ -34,8 +34,8 @@ void func_88229138(void) {
 
 
 extern s32 func_8005A228(s8);
-extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_FormatString(void *, s32, s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern s32 Envelope_Advance(void *);
 
 
@@ -67,7 +67,7 @@ void func_882291A4(void) {
             if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 2) {
                 ((unk_D_882348B0 *)D_882348B0)->unk_1B0 = ((unk_D_882348B0 *)D_882348B0)->unk_1B0 - 1;
                 if (((unk_D_882348B0 *)D_882348B0)->unk_1B0 == 1) {
-                    func_800226C0(0x12C);
+                    Audio_PlayCue(0x12C);
                 } else if (((unk_D_882348B0 *)D_882348B0)->unk_1B0 <= 0) {
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 0;
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B0 = 0;
@@ -75,14 +75,14 @@ void func_882291A4(void) {
             }
             if (((unk_D_882348B0 *)D_882348B0)->unk_1AF == 0) {
                 if (func_88201048() != 0) {
-                    func_800226C0(0x12D);
+                    Audio_PlayCue(0x12D);
                     func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
                     D_880068B8 = 1;
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 1;
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = -1;
                 } else {
                     ((unk_D_882348B0 *)D_882348B0)->unk_1AF = 1;
-                    func_800226C0(0x61);
+                    Audio_PlayCue(0x61);
                     ((unk_D_882348B0 *)D_882348B0)->unk_1B1 = 2;
                     switch (func_8005A228(D_88006868)) {
                     case 1:
@@ -100,16 +100,16 @@ void func_882291A4(void) {
     } else {
         p = (u8 *)D_882348B0 + 0x20;
         sprintf((char *)((u8 *)D_882348B0 + 0x54), "<COL1,LOAD,240,120,30,%d>", Envelope_Advance((u8 *)D_882348B0 + 0x1A0));
-        ((unk_D_882348B0 *)D_882348B0)->unk_0C = func_8004C8A0((u8 *)D_882348B0 + 0x94, 0x100, 0x27, 1);
+        ((unk_D_882348B0 *)D_882348B0)->unk_0C = Text_FormatString((u8 *)D_882348B0 + 0x94, 0x100, 0x27, 1);
         pressed = D_80087200->buttonsPressed;
         if (pressed & 0x4000) {
-            func_800226C0(0x48);
+            Audio_PlayCue(0x48);
             func_88004990(*(u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00, 0);
             D_880068B8 = 1;
             ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 0;
         } else if (pressed & 0x8000) {
             if (*(s16 *)(p + 0x28) == 0) {
-                func_800226C0(0x12C);
+                Audio_PlayCue(0x12C);
                 ((unk_D_882348B0 *)D_882348B0)->unk_10 = 0x10;
                 ((unk_D_882348B0 *)D_882348B0)->unk_04 =
                     (*(u16 *)((u8 *)((unk_D_882348B0 *)D_882348B0)->unk_00 + 0x10) >> 1) +
@@ -117,9 +117,9 @@ void func_882291A4(void) {
                 ((unk_D_882348B0 *)D_882348B0)->unk_06 =
                     ((unk_D_882348B0 *)D_882348B0)->unk_06 +
                     ((((unk_D_882348B0 *)D_882348B0)->unk_1A - ((unk_D_882348B0 *)D_882348B0)->unk_06 - 6) >> 1) -
-                    (func_800472B8(((unk_D_882348B0 *)D_882348B0)->unk_10) >> 1);
+                    (Font_GetHeight(((unk_D_882348B0 *)D_882348B0)->unk_10) >> 1);
                 ((unk_D_882348B0 *)D_882348B0)->unk_08 = 1;
-                ((unk_D_882348B0 *)D_882348B0)->unk_0C = func_8004C874(0x27, 3);
+                ((unk_D_882348B0 *)D_882348B0)->unk_0C = Text_GetString(0x27, 3);
                 *(s32 *)(p + 0x24) = 2;
                 ((unk_D_882348B0 *)D_882348B0)->unk_1AE = 1;
             } else {
@@ -127,9 +127,9 @@ void func_882291A4(void) {
                 D_880068B8 = 1;
                 ((unk_D_882348B0 *)D_882348B0)->unk_1AC = 2 - *(s16 *)(p + 0x28);
                 if (*(s16 *)(p + 0x28) == 1) {
-                    func_800226C0(0x12E);
+                    Audio_PlayCue(0x12E);
                 } else {
-                    func_800226C0(0x48);
+                    Audio_PlayCue(0x48);
                 }
             }
         } else {
@@ -151,7 +151,7 @@ void func_882295BC(void) {
 
 
 extern s32 func_8004C54C(s32, s32);
-extern s32 func_8004C874(s32, s32);
+extern s32 Text_GetString(s32, s32);
 extern void func_88000288(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
@@ -161,7 +161,7 @@ extern int sprintf(char *, const char *, ...);
 
 // Spawns the "<COL1,LOAD,240,120,30,%d>" load/credits object: allocates 0x1B8 bytes at
 // D_882348B0 and fills a display-list head, four rounded random values, a formatted string at
-// +0x54, a palette/sprite block via func_8004C8A0 at +0x94, and a callback record whose
+// +0x54, a palette/sprite block via Text_FormatString at +0x94, and a callback record whose
 // func_88004804 result indexes the 0x4C-stride table D_8800ED50. Each rounded value is
 // (draw * K / 60) + bias, truncated to s32, where bias is +0.5 or -0.5 by the sign of a
 // second draw, giving round-to-nearest for K = 19, 7, 3, 6 and 30 (the last one at +0x1AD
@@ -207,21 +207,21 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   D_882348B0 = (u32) Util_Malloc(0x1B8);
   for (i = 0; i < 3; i++)
   {
-    ((s32 *) (((u8 *) D_882348B0) + 0x194))[i] = func_8004C874(0x27, i + 4);
+    ((s32 *) (((u8 *) D_882348B0) + 0x194))[i] = Text_GetString(0x27, i + 4);
   }
 
   func_88002AA8(((u8 *) D_882348B0) + 0x20, 0, ((u8 *) D_882348B0) + 0x194, 3, 8, 1, 6, 0, 0, 0, 0, 0, 0, D_88006020);
-  a.raw = func_80001FF0();
-  a.spread = (((((f32) func_80001FF0()) * 19.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
-  b.raw = func_80001FF0();
-  b.spread = (((((f32) func_80001FF0()) * 7.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  a.raw = Display_GetRefreshRate();
+  a.spread = (((((f32) Display_GetRefreshRate()) * 19.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  b.raw = Display_GetRefreshRate();
+  b.spread = (((((f32) Display_GetRefreshRate()) * 7.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
   new_var = (f32) a.raw;
   e.x = (19.0f * new_var) / 60.0f;
-  c.raw = func_80001FF0();
-  c.spread = (((((f32) func_80001FF0()) * 3.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
-  d.raw = func_80001FF0();
+  c.raw = Display_GetRefreshRate();
+  c.spread = (((((f32) Display_GetRefreshRate()) * 3.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  d.raw = Display_GetRefreshRate();
 
-  d.spread = (((((f32) func_80001FF0()) * 6.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  d.spread = (((((f32) Display_GetRefreshRate()) * 6.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
 
   new_var = (f32) b.raw;
 
@@ -229,7 +229,7 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
 
   sprintf((char *) (((u8 *) D_882348B0) + 0x54), "<COL1,LOAD,240,120,30,%d>", *((s16 *) (((u8 *) D_882348B0) + 0x1A2)));
   func_8004C54C(0x47, (s32) (((u8 *) D_882348B0) + 0x54));
-  *((void **) (((u8 *) D_882348B0) + 0xC)) = func_8004C8A0(((u8 *) D_882348B0) + 0x94, 0x100, 0x27, 1);
+  *((void **) (((u8 *) D_882348B0) + 0xC)) = Text_FormatString(((u8 *) D_882348B0) + 0x94, 0x100, 0x27, 1);
   *((s32 *) (((u8 *) D_882348B0) + 8)) = 0;
   *((s32 *) (((u8 *) D_882348B0) + 0x10)) = 4;
   *((s16 *) (((u8 *) D_882348B0) + 0x14)) = 1;
@@ -239,8 +239,8 @@ void func_882295E4(s16 arg0, s16 arg1, s32 arg2)
   D_880068B4 = 0;
   *((s32 *) (((u8 *) D_882348B0) + 0x1B4)) = arg2;
 
-  d.raw = func_80001FF0();
-  d.spread = (((((f32) func_80001FF0()) * 30.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
+  d.raw = Display_GetRefreshRate();
+  d.spread = (((((f32) Display_GetRefreshRate()) * 30.0f) / 60.0f) > 0.0f) ? (0.5f) : (-0.5f);
 
   *((s8 *) (((u8 *) D_882348B0) + 0x1AD)) = Credits_RandomRange((u32) ((s32) ((d.spread * 1.0f) + ((30.0f * ((f32) d.raw)) / 60.0f))));
 

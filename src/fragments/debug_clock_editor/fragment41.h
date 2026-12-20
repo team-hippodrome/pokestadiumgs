@@ -47,7 +47,7 @@ typedef struct {
     s32 unk08;      // D_800CDA34 plus 0x20
     s16 unk0C;
     s16 pad0E;
-    u16 unk10;      // days, as reported by func_8005F3B0
+    u16 unk10;      // days, as reported by GbSave_ReadClock
     u8 unk12;       // hours
     u8 unk13;       // minutes
     u8 unk14;       // seconds

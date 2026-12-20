@@ -52,14 +52,14 @@ u8 HeldItem_ForSpecies_fragment81(u8 species) {
     return item;
 }
 
-extern u8 D_843023A8[]; u8 func_8430009C(void) { return D_843023A8[(func_8003570C() & 3)]; }
+extern u8 D_843023A8[]; u8 func_8430009C(void) { return D_843023A8[(Math_NextLcg() & 3)]; }
 
 u8 HeldItem_ForMoveType_fragment81(u8 type) {
     u8 item = 0;
 
     switch (type) {
     case 0:
-        if (func_8003570C() & 1) {
+        if (Math_NextLcg() & 1) {
             item = 104;
         } else {
             item = 170;
@@ -105,7 +105,7 @@ u8 HeldItem_ForMoveType_fragment81(u8 type) {
         item = 107;
         break;
     case 26:
-        if (func_8003570C() & 1) {
+        if (Math_NextLcg() & 1) {
             item = 144;
         } else {
             item = 151;
@@ -121,7 +121,7 @@ u8 HeldItem_ForMoveType_fragment81(u8 type) {
     return item;
 }
 
-extern u8 D_843023AC[]; u8 func_843001CC(void) { u32 value = func_8003570C(); u32 remainder = value % 10; return D_843023AC[remainder]; }
+extern u8 D_843023AC[]; u8 func_843001CC(void) { u32 value = Math_NextLcg(); u32 remainder = value % 10; return D_843023AC[remainder]; }
 
 void func_84300200(u8 *arg0, u8 arg1) {
     if (arg0 != 0) {
@@ -135,7 +135,7 @@ u8 ByteList_ChooseRandom_fragment81(u8 *list) {
     u8 index;
     u32 offset;
 
-    fraction = (f32)((f64)func_8003570C() / 4294967296.0);
+    fraction = (f32)((f64)Math_NextLcg() / 4294967296.0);
     //!bug The count is read before the null-pointer guard.
     count = list[0];
     offset = (u32)((f32)count * fraction);
@@ -228,7 +228,7 @@ s32 MoveRules_MatchesEffect_fragment81(u8 move) {
         return 0;
     }
     while (*effects != 0xFF) {
-        if (*effects == func_80062D20(move)) {
+        if (*effects == Move_GetEffect(move)) {
             return 1;
         }
         effects++;
@@ -247,25 +247,25 @@ s32 func_84300648(u8 arg0) {
     return result;
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
+extern u8 Pokemon_GetType1(u8);
+extern u8 Pokemon_GetType2(u8);
 u8 HeldItem_IsRedundantForType_fragment81(u8 species, u8 held_item) {
     switch (held_item) {
     case PSNCUREBERRY: // reject for Poison or Steel typing.
-        if (func_8006397C(species) == POISON || func_800639C0(species) == POISON) {
+        if (Pokemon_GetType1(species) == POISON || Pokemon_GetType2(species) == POISON) {
             return 1;
         }
-        if (func_8006397C(species) == STEEL || func_800639C0(species) == STEEL) {
+        if (Pokemon_GetType1(species) == STEEL || Pokemon_GetType2(species) == STEEL) {
             return 1;
         }
         break;
     case ICE_BERRY: // reject for Fire typing.
-        if (func_8006397C(species) == FIRE || func_800639C0(species) == FIRE) {
+        if (Pokemon_GetType1(species) == FIRE || Pokemon_GetType2(species) == FIRE) {
             return 1;
         }
         break;
     case BURNT_BERRY: // reject for Ice typing.
-        if (func_8006397C(species) == ICE || func_800639C0(species) == ICE) {
+        if (Pokemon_GetType1(species) == ICE || Pokemon_GetType2(species) == ICE) {
             return 1;
         }
         break;
@@ -315,14 +315,14 @@ s32 func_84300858(u8 arg0) {
 }
 
 s32 Type_IdToChartIndex(s32);
-u8 func_8006397C(u8 arg0);
-u8 func_800639C0(u8 arg0);
+u8 Pokemon_GetType1(u8 arg0);
+u8 Pokemon_GetType2(u8 arg0);
 s32 func_843008B0(u8 arg0) {
     s32 var_v1;
 
-    var_v1 = ((1 << Type_IdToChartIndex(func_8006397C(arg0) & 0xFF)) & D_84302C98) != 0;
+    var_v1 = ((1 << Type_IdToChartIndex(Pokemon_GetType1(arg0) & 0xFF)) & D_84302C98) != 0;
     if (var_v1 == 0) {
-        var_v1 = ((1 << Type_IdToChartIndex(func_800639C0(arg0) & 0xFF)) & D_84302C98) != 0;
+        var_v1 = ((1 << Type_IdToChartIndex(Pokemon_GetType2(arg0) & 0xFF)) & D_84302C98) != 0;
     }
     return var_v1;
 }
@@ -402,8 +402,8 @@ void SpeciesCandidates_PopulateTypes_fragment81(u8 species) {
 // Count-prefixed move pools follow the selected species' base-stat total.
 extern Fragment81MovePoolsPrefix D_84302CA0;
 extern s32 Type_IdToChartIndex(s32);
-extern u8 func_8006397C(u8 arg0);
-extern u8 func_800639C0(u8 arg0);
+extern u8 Pokemon_GetType1(u8 arg0);
+extern u8 Pokemon_GetType2(u8 arg0);
 extern s32 func_84300648(u8);
 u8 func_84300BE8(void) {
     u8 result;
@@ -412,8 +412,8 @@ u8 func_84300BE8(void) {
     else if (func_84300348(D_84303108) > 0) result = ByteList_ChooseRandom_fragment81(D_84303108);
     if (result != 0) {
         D_84302CA0.base_stat_total = func_84300648(result);
-        D_84302C88.used_types |= 1 << Type_IdToChartIndex(func_8006397C(result) & 0xFF);
-        D_84302C88.used_types |= 1 << Type_IdToChartIndex(func_800639C0(result) & 0xFF);
+        D_84302C88.used_types |= 1 << Type_IdToChartIndex(Pokemon_GetType1(result) & 0xFF);
+        D_84302C88.used_types |= 1 << Type_IdToChartIndex(Pokemon_GetType2(result) & 0xFF);
     }
     return result;
 }
@@ -421,7 +421,7 @@ u8 func_84300BE8(void) {
 u8 MoveSelection_ChooseFirst_fragment81(void) {
     u8 move = 0;
 
-    if (func_84300348(D_84302D06) > 0 && (func_8003570C() & 1)) {
+    if (func_84300348(D_84302D06) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302D06);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
@@ -433,7 +433,7 @@ u8 MoveSelection_ChooseFirst_fragment81(void) {
         move = ByteList_ChooseRandom_fragment81(D_84302D06);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
-    } else if (func_84300348(D_84302E46) > 0 && (func_8003570C() & 1)) {
+    } else if (func_84300348(D_84302E46) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302E46);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
@@ -445,7 +445,7 @@ u8 MoveSelection_ChooseFirst_fragment81(void) {
         move = ByteList_ChooseRandom_fragment81(D_84302E46);
         ByteList_RemoveFirst_fragment81(D_84302D06, move);
         ByteList_RemoveFirst_fragment81(D_84302E46, move);
-    } else if (func_84300348(D_84302DA6) > 0 && (func_8003570C() & 1)) {
+    } else if (func_84300348(D_84302DA6) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302DA6);
         ByteList_RemoveFirst_fragment81(D_84302DA6, move);
         ByteList_RemoveFirst_fragment81(D_84302EFA, move);
@@ -457,7 +457,7 @@ u8 MoveSelection_ChooseFirst_fragment81(void) {
         move = ByteList_ChooseRandom_fragment81(D_84302DA6);
         ByteList_RemoveFirst_fragment81(D_84302DA6, move);
         ByteList_RemoveFirst_fragment81(D_84302EFA, move);
-    } else if (func_84300348(D_84302EFA) > 0 && (func_8003570C() & 1)) {
+    } else if (func_84300348(D_84302EFA) > 0 && (Math_NextLcg() & 1)) {
         move = ByteList_ChooseRandom_fragment81(D_84302EFA);
         ByteList_RemoveFirst_fragment81(D_84302DA6, move);
         ByteList_RemoveFirst_fragment81(D_84302EFA, move);
@@ -482,16 +482,16 @@ u8 MoveSelection_ChooseSecond_fragment81(u8 *mon) {
     u8 candidates[256];
 
     chosen = 0;
-    first_type = func_80062D98(mon[2]);
+    first_type = Move_GetType(mon[2]);
     species = mon[0];
-    if (func_8006397C(species) != func_800639C0(species)) {
-        if (func_80062D98(mon[2]) == func_800639C0(species)) {
+    if (Pokemon_GetType1(species) != Pokemon_GetType2(species)) {
+        if (Move_GetType(mon[2]) == Pokemon_GetType2(species)) {
             if (func_84300348(D_84302E46) > 0) {
                 chosen = ByteList_ChooseRandom_fragment81(D_84302E46);
                 ByteList_RemoveFirst_fragment81(D_84302D06, chosen);
                 ByteList_RemoveFirst_fragment81(D_84302E46, chosen);
             }
-        } else if (func_80062D98(mon[2]) == func_8006397C(species) && func_84300348(D_84302EA0) > 0) {
+        } else if (Move_GetType(mon[2]) == Pokemon_GetType1(species) && func_84300348(D_84302EA0) > 0) {
             chosen = ByteList_ChooseRandom_fragment81(D_84302EA0);
             ByteList_RemoveFirst_fragment81(D_84302D56, chosen);
             ByteList_RemoveFirst_fragment81(D_84302EA0, chosen);
@@ -500,18 +500,18 @@ u8 MoveSelection_ChooseSecond_fragment81(u8 *mon) {
     if (chosen == 0) {
         candidates[0] = 0;
         for (i = 1; i <= func_84300348(D_84302DA6); i++) {
-            if (first_type != func_80062D98(D_84302CA0.physical[i])) {
+            if (first_type != Move_GetType(D_84302CA0.physical[i])) {
                 func_84300200(candidates, D_84302CA0.physical[i]);
             }
         }
         for (i = 1; i <= func_84300348(D_84302DF6); i++) {
-            if (first_type != func_80062D98(D_84302CA0.special[i])) {
+            if (first_type != Move_GetType(D_84302CA0.special[i])) {
                 func_84300200(candidates, D_84302CA0.special[i]);
             }
         }
         if (func_84300348(candidates) > 0) {
             chosen = ByteList_ChooseRandom_fragment81(candidates);
-        } else if ((func_8003570C() & 1) && func_84300348(D_84302DA6) > 0) {
+        } else if ((Math_NextLcg() & 1) && func_84300348(D_84302DA6) > 0) {
             chosen = ByteList_ChooseRandom_fragment81(D_84302DA6);
             ByteList_RemoveFirst_fragment81(D_84302DA6, chosen);
             ByteList_RemoveFirst_fragment81(D_84302EFA, chosen);
@@ -570,15 +570,15 @@ u8 MoveSelection_ChooseFourth_fragment81(u8 *mon) {
 
     species = mon[0];
     chosen = 0;
-    first_type = func_80062D98(mon[2]);
-    second_type = func_80062D98(mon[3]);
+    first_type = Move_GetType(mon[2]);
+    second_type = Move_GetType(mon[3]);
     attack = Pokemon_GetBaseStat(species, 1);
     special_attack = Pokemon_GetBaseStat(species, 4);
     candidates[0] = 0;
     if (attack >= special_attack || func_84300348(D_84302F54) == 0) {
         for (i = 1; func_84300348(D_84302EFA) >= i; i++) {
             scanned_move = D_84302CA0.group2_physical[i];
-            current_type = func_80062D98(scanned_move);
+            current_type = Move_GetType(scanned_move);
             if (current_type != first_type && current_type != second_type) {
                 func_84300200(candidates, scanned_move);
             }
@@ -587,13 +587,13 @@ u8 MoveSelection_ChooseFourth_fragment81(u8 *mon) {
     if (special_attack >= attack || func_84300348(D_84302EFA) == 0) {
         for (i = 1; func_84300348(D_84302F54) >= i; i++) {
             scanned_move = D_84302CA0.group2_special[i];
-            current_type = func_80062D98(scanned_move);
+            current_type = Move_GetType(scanned_move);
             if (current_type != first_type && current_type != second_type) {
                 func_84300200(candidates, scanned_move);
             }
         }
     }
-    if (func_84300348(candidates) > 0 && (func_8003570C() & 1)) {
+    if (func_84300348(candidates) > 0 && (Math_NextLcg() & 1)) {
         chosen = ByteList_ChooseRandom_fragment81(candidates);
     }
     if (chosen == 0) {
@@ -617,7 +617,7 @@ u8 func_843016CC(u8 *arg0) {
     species = arg0[0];
     move_type = arg0[2];
     do {
-        roll = func_8003570C() & 0xFF;
+        roll = Math_NextLcg() & 0xFF;
         if (roll >= 243) {
             item = HeldItem_ForSpecies_fragment81(species);
             if (item == 0) {
@@ -626,7 +626,7 @@ u8 func_843016CC(u8 *arg0) {
         } else if (roll >= 205) {
             item = func_8430009C();
         } else if (roll >= 116) {
-            switch (func_80062D20(move_type)) {
+            switch (Move_GetEffect(move_type)) {
                 case 40:
                 case 41:
                 case 87:
@@ -637,7 +637,7 @@ u8 func_843016CC(u8 *arg0) {
                     item = func_843001CC();
                     break;
                 default:
-                    item = func_80062D98(move_type);
+                    item = Move_GetType(move_type);
                     item = HeldItem_ForMoveType_fragment81(item);
                     break;
             }
@@ -648,13 +648,13 @@ u8 func_843016CC(u8 *arg0) {
     return item;
 }
 
-extern s32 func_8006443C(u8, u8, u8);
-extern s32 func_80064404(u8, u8, u8);
+extern s32 Pokemon_IsMoveLegalAnyVersion(u8, u8, u8);
+extern s32 Pokemon_IsMoveLegalGoldSilver(u8, u8, u8);
 s32 func_84301838(u8 arg0, u8 arg1, u8 arg2) {
     if (D_84302C8C != 0) {
-        return func_8006443C(arg0, arg1, arg2);
+        return Pokemon_IsMoveLegalAnyVersion(arg0, arg1, arg2);
     } else {
-        return func_80064404(arg0, arg1, arg2);
+        return Pokemon_IsMoveLegalGoldSilver(arg0, arg1, arg2);
     }
 }
 
@@ -668,12 +668,12 @@ void MovePools_ClassifyLearnable_fragment81(u8 species) {
     s32 i;
 
     level = D_84302564[D_84302C88.selector].level;
-    primary = func_8006397C(species);
-    secondary = func_800639C0(species);
+    primary = Pokemon_GetType1(species);
+    secondary = Pokemon_GetType2(species);
     for (i = 1; i != 252; i++) {
         move = i;
         if (func_843003E0(D_84302380, move) == 0 && func_84301838(species, move, level) != 0) {
-            move_type = func_80062D98(move);
+            move_type = Move_GetType(move);
             if (MoveRules_MatchesEffect_fragment81(move)) {
                 func_84300200(D_84302CA2, move);
             } else if (func_843003E0(D_8430232C, move)) {
@@ -720,7 +720,7 @@ void Pokemon_ShuffleMoves_fragment81(u8 *mon) {
     }
     if (count >= 2) {
         for (i = 0; i < 3; i++) {
-            index = func_8003570C() % count;
+            index = Math_NextLcg() % count;
             temp = (mon + 2)[index];
             (mon + 2)[index] = mon[2];
             mon[2] = temp;
@@ -769,7 +769,7 @@ void func_84301C58(u8 *arg0) {
         if (value == 0) {
             return;
         }
-        result = func_80062E10(value);
+        result = Move_GetBasePp(value);
         i++;
         p++;
         p[0x17] = result;
@@ -784,7 +784,7 @@ void TeamRoster_Shuffle_fragment81(void) {
 
     i = 10;
     while (i-- > 0) {
-        value = func_8003570C();
+        value = Math_NextLcg();
         saved = ((Fragment81PokemonRecord *)D_84302C80)[0];
         index = value % 6;
         ((Fragment81PokemonRecord *)D_84302C80)[0] = ((Fragment81PokemonRecord *)D_84302C80)[index];
@@ -820,10 +820,10 @@ void func_84301DEC(void *arg0) {
         ((u8 *)arg0)[1] = func_843016CC(((u8 *)arg0));
         // FAKE: the & 0xFFFF costs no instruction but one temp slot; it keeps the following
         // call's t-registers in the target's numbering (diff score 315 without the mask).
-        *(u16 *)(((u8 *)arg0) + 6) = (u16)(func_8003570C() & 0xFFFF);
+        *(u16 *)(((u8 *)arg0) + 6) = (u16)(Math_NextLcg() & 0xFFFF);
         Pokemon_ShuffleMoves_fragment81(((u8 *)arg0));
         func_84301C58(((u8 *)arg0));
-        *(s32 *)(((u8 *)arg0) + 8) = func_80061B88(((u8 *)arg0)[0], ((u8 *)arg0)[0x1D]);
+        *(s32 *)(((u8 *)arg0) + 8) = Pokemon_ExpForLevel(((u8 *)arg0)[0], ((u8 *)arg0)[0x1D]);
         if (D_84302C88.use_rule_table == 0) {
             s32 cut = (s32)((0x2A8 - D_84302CA0.base_stat_total) * 0xFFFF) / 500;
 
@@ -834,10 +834,10 @@ void func_84301DEC(void *arg0) {
             *(u16 *)(((u8 *)arg0) + 0x14) = cut;
         }
         // FAKE: temp slot from the & 0xFFFF as above; diff score 285 without the mask.
-        *(u16 *)(((u8 *)arg0) + 0x16) = (u16)(func_8003570C() & 0xFFFF);
+        *(u16 *)(((u8 *)arg0) + 0x16) = (u16)(Math_NextLcg() & 0xFFFF);
         // FAKE: temp slot from the & 0xFF as above; diff score 285 without the mask.
-        ((u8 *)arg0)[0x1C] = (u8)(func_8003570C() & 0xFF);
-        if (((u8 *)arg0)[0] == 0x19 && !(func_8003570C() & 0xFF)) {
+        ((u8 *)arg0)[0x1C] = (u8)(Math_NextLcg() & 0xFF);
+        if (((u8 *)arg0)[0] == 0x19 && !(Math_NextLcg() & 0xFF)) {
             ((u8 *)arg0)[0x1E] |= 2;
         }
         *(u16 *)(((u8 *)arg0) + 0x26) = Pokemon_CalculateStat(0, ((u8 *)arg0)[0], *(u16 *)(((u8 *)arg0) + 0xC), ((u8 *)arg0)[0x1D], *(u16 *)(((u8 *)arg0) + 0x16));
@@ -848,8 +848,8 @@ void func_84301DEC(void *arg0) {
         *(u16 *)(((u8 *)arg0) + 0x32) = Pokemon_CalculateStat(5, ((u8 *)arg0)[0], *(u16 *)(((u8 *)arg0) + 0x14), ((u8 *)arg0)[0x1D], *(u16 *)(((u8 *)arg0) + 0x16));
         *(u16 *)(((u8 *)arg0) + 0x28) = *(u16 *)(((u8 *)arg0) + 0x26);
         *(Fragment81PokemonName *)(((u8 *)arg0) + 0x40) = *(Fragment81PokemonName *)D_84302B34;
-        func_80060EC8(((u8 *)arg0) + 0x4C, ((u8 *)arg0) + 0x40);
-        func_800625E0((s32)(((u8 *)arg0) + 0x34), ((u8 *)arg0)[0]);
+        GbText_EncodeName(((u8 *)arg0) + 0x4C, ((u8 *)arg0) + 0x40);
+        Text_CopySpeciesName((s32)(((u8 *)arg0) + 0x34), ((u8 *)arg0)[0]);
         arg0 = ((u8 *)arg0) + 0x58;
         D_84302C88.count = D_84302C88.count + 1;
         D_84302C88.unk_0C = D_84302C88.unk_0C + D_84302CA0.base_stat_total;
@@ -862,10 +862,10 @@ void func_84301DEC(void *arg0) {
 s32 func_843020F0(void) {
     s32 mode;
 
-    if (func_8006A388() != 0) {
+    if (BattleSetup_IsRound2() != 0) {
         return 1;
     }
-    mode = func_8006A3E0() & 0xFF00;
+    mode = BattleSetup_GetModeCode() & 0xFF00;
     if ((mode == 0x100) || (mode == 0x200)) {
         return 1;
     }
@@ -879,8 +879,8 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
     D_84302C80 = arg0;
     if (D_84302C80 != NULL) {
         _bzero(&D_84302C88, 24);
-        func_80035700(osGetCount());
-        D_84302C88.selector = func_8006A424() - 1;
+        Math_SeedLcg(osGetCount());
+        D_84302C88.selector = BattleSetup_GetRoom() - 1;
         D_84302C88.unk_0C = 0;
         D_84302C88.stat_limit = 0;
         D_84302C88.count = 0;
@@ -892,7 +892,7 @@ void func_84302148(u8 *arg0, u8 arg1, s32 arg2) {
         if (arg2 != 0) {
             D_84302C88.rules = &D_843028DC[(D_84302C88.selector & 3) * 8 + D_84302C88.unk_02];
         } else {
-            D_84302C88.rules = &D_84302A44[func_8003570C() % 6];
+            D_84302C88.rules = &D_84302A44[Math_NextLcg() % 6];
         }
         func_84301DEC(arg0);
     }

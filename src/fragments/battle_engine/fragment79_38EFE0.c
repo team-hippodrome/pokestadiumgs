@@ -59,7 +59,7 @@ s32 func_8411F8C4(s32 arg0) {
 extern void func_841125F4(s32, s32);
 void func_8411F90C(s32 arg0, s32 arg1) {
     func_8410B104();
-    func_800238C4();
+    Audio_FadeOutPlayer1Slow();
     func_841125F4(func_8411F750(arg0), 0x1F);
 }
 
@@ -71,7 +71,7 @@ void func_8411F94C(void *arg0, void *arg1) {
     func_8411FEE8(0x64);
     func_841125F4(D_84191208, 0);
     func_841125F4(D_8419120C, 0);
-    v0 = func_8003570C();
+    v0 = Math_NextLcg();
     (*(u16 *)((u8 *)(D_841911E0) + (0x98))) = D_84183C60[v0 % 5];
     func_84111348(func_8411F750((s32) arg0), 0xA);
 }

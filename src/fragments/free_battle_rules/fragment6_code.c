@@ -66,7 +66,7 @@ void func_831000FC(void *arg0) {
 
     count = 0;
     for (i = 0; i != 0x1E; i++) {
-        if ((i < 3) || (func_80054AA0(D_831038E0[i]) != 0)) {
+        if ((i < 3) || (Save_IsStageUnlocked(D_831038E0[i]) != 0)) {
             ((u8 *)arg0 + count)[0xAC] = i;
             count++;
         }
@@ -189,11 +189,11 @@ void func_83100584(void *arg0) {
     u8 *sp18;
     u8 *temp_v0;
 
-    temp_v0 = func_8006218C(0x18, 0, 0, 0);
+    temp_v0 = Deck_Open(0x18, 0, 0, 0);
     if (temp_v0 != NULL) {
         sp18 = temp_v0;
         ((u8 *)arg0)[0x2EC] = func_80062390((u8 *)arg0 + 0xCC, 8, temp_v0);
-        func_80062304(sp18);
+        Deck_Close(sp18);
         return;
     }
     ((u8 *)arg0)[0x2EC] = 0;
@@ -202,7 +202,7 @@ void func_83100584(void *arg0) {
 void func_831005F0(void *arg0, void *arg1) {
     *(Copy831005F0 *)((u8 *)arg0 + 0x68) = *(Copy831005F0 *)arg1;
     ((u8 *)arg0)[0x64] = 1;
-    func_800226C0(0xD2);
+    Audio_PlayCue(0xD2);
 }
 
 /* The two "(0, x)" comma expressions are operand-order controls: without
@@ -248,19 +248,19 @@ void func_8310065C(void *arg0, s32 arg1) {
     }
     switch (base[0x3E]) {
         case 1:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(5)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(5)));
             break;
         case 2:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0xC)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(0xC)));
             break;
         case 3:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(7)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(7)));
             break;
         case 4:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(0)));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(0)));
             break;
         case 5:
-            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)func_800718B8(base[0x3D])));
+            *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = *((Copy8310065C *)((u32)BattleRules_GetPreset(base[0x3D])));
             break;
         case 6:
             *((Copy8310065C *)((*((u8 **)(base + 0x38))) + 0x10)) = ((Copy8310065C *)(base + 0x88))[base[0x3F]];
@@ -396,13 +396,13 @@ s32 Fragment6_HandleAvailableListScroll(void *definition, u8 *state) {
         selection = state[0x40];
         if (selection < 2 && (*(u16 *)(state + 0x16) & 0x800) && (scroll = state[0x43]) > 0) {
             state[0x43] = scroll - 1;
-            func_800226C0(1);
+            Audio_PlayCue(1);
             handled = 1;
         } else if (selection >= 10 && (*(u16 *)(state + 0x16) & 0x400)) {
             scroll = state[0x43];
             if (scroll + 10 <= state[0xCB]) {
                 state[0x43] = scroll + 1;
-                func_800226C0(1);
+                Audio_PlayCue(1);
                 handled = 1;
             }
         }
@@ -440,10 +440,10 @@ s32 func_83100ED4(void *arg0, u8 *arg1) {
         temp_v0 = *(s16 *)(arg1 + 0x66);
         if ((temp_v0 >= 0xB) && ((temp_v0 & 1) == 0)) {
             func_83100E98(arg1, (MathUtil_Random16() % (s32)arg1[0xCB]) + 1);
-            func_800226C0(1);
+            Audio_PlayCue(1);
         } else if (temp_v0 <= 0) {
             func_8310065C(arg1, 0);
-            func_800226C0(0x8D);
+            Audio_PlayCue(0x8D);
         }
     }
     return 1;
@@ -460,7 +460,7 @@ s32 func_83100FA4(void *arg0, u8 *arg1) {
     if ((func_81804A20(arg1) != 0) && ((*(u16 *)(arg1 + 0x14) & 0x10) != 0) &&
         (temp_v0 = arg1[0x3E], temp_v0 < 6)) {
         result[0] = 1;
-        func_831005F0(arg1, func_800718B8(D_831038E0[0x1F + temp_v0]));
+        func_831005F0(arg1, BattleRules_GetPreset(D_831038E0[0x1F + temp_v0]));
     } else {
         result[0] = func_81805524(arg0, arg1);
     }
@@ -471,51 +471,51 @@ void func_8310103C(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 0;
         func_8310065C(arg0, 1);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 2;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }
 
 void func_83101090(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 1;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 == 1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 3;
-        func_800226C0(2);
+        Audio_PlayCue(2);
         return;
     }
     if (arg1 >= 2) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(2);
+        Audio_PlayCue(2);
     }
 }
 
 void func_83101104(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         ((u8 *)arg0)[0x1E] = 2;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 == 6) {
         ((u8 *)arg0)[0x1E] = 6;
-        func_800226C0(0x8C);
+        Audio_PlayCue(0x8C);
         return;
     }
     if (arg1 == 5) {
         ((u8 *)arg0)[0x1E] = 5;
-        func_800226C0(0x8C);
+        Audio_PlayCue(0x8C);
         return;
     }
     if ((arg1 < 5) && (arg1 > 0)) {
         ((u8 *)arg0)[0x1E] = 7;
-        func_800226C0(0x8C);
+        Audio_PlayCue(0x8C);
     }
 }
 
@@ -524,7 +524,7 @@ void func_831011A0(void *arg0, s32 arg1) {
 
     if (arg1 == -1) {
         ((u8 *)arg0)[0x1E] = 4;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
@@ -533,12 +533,12 @@ void func_831011A0(void *arg0, s32 arg1) {
             ((u8 *)arg0)[0x1E] = 8;
             *(u16 *)((u8 *)arg0 + 0x66) = 0x1E;
             D_8009F864 = temp_v0 - 1;
-            func_800226C0(2);
+            Audio_PlayCue(2);
             return;
         }
         D_8009F864 = temp_v0 - 1;
         func_8310065C(arg0, 0);
-        func_800226C0(0x8D);
+        Audio_PlayCue(0x8D);
     }
 }
 
@@ -608,9 +608,9 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     gSPDisplayList(D_800D0510++, D_80094DB8);
     Gfx_FillRectRgba((s16)(origin[0] + 54), (s16)(origin[1] + 54), 253, 286, 0, 0, 0, (u8)(100.0f * weight));
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < 10; i++) {
         scroll = state[67];
         label = 31;
@@ -627,15 +627,15 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
         }
         row_y = i * 26;
         if (i == selected) {
-            func_8004972C(255, 255, 0, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 0, (s32)(255.0f * weight));
         } else if (label == 62) {
-            func_8004972C(128, 128, 128, (s32)(255.0f * weight));
+            Font_SetEnvColor(128, 128, 128, (s32)(255.0f * weight));
         } else {
-            func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
         }
-        func_800495BC(origin[0] + 111, origin[1] + row_y + 70, func_8004C874(44, label));
+        Font_Printf(origin[0] + 111, origin[1] + row_y + 70, Text_GetString(44, label));
     }
-    func_800499EC();
+    Font_EndDraw();
     scroll = state[67];
     if (scroll > 0) {
         func_81803964(D_83103208, origin, weight, 0);
@@ -650,12 +650,12 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
 void func_83101714(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 2;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(0x90);
+        Audio_PlayCue(0x90);
     }
 }
 
@@ -671,7 +671,7 @@ s32 func_83101764(void *arg0, u8 *arg1) {
         if (arg1[0x2EC] >= temp_v0) {
             func_831005F0(arg1, (u8 *)arg1 + (temp_v0 * 0x44) + 0x88);
         } else {
-            func_800226C0(5);
+            Audio_PlayCue(5);
         }
     } else {
         func_81805524(arg0, arg1);
@@ -691,19 +691,19 @@ void Fragment6_DrawSavedEntryList(void *definition, u8 *state, s16 *origin) {
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     WidgetTexture_DrawRecord(D_831034C4, (u8 *)origin, weight, has_entries ? 0 : 2);
     WidgetText_DrawRecordWithSetup(D_83103504, origin, weight, has_entries ? 0 : 2);
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < list->count; i++) {
         if (i + 1 == list->selected) {
-            func_8004972C(255, 255, 0, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 0, (s32)(255.0f * weight));
         }
-        func_800495BC(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
+        Font_Printf(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
         if (i + 1 == list->selected) {
-            func_8004972C(255, 255, 255, (s32)(255.0f * weight));
+            Font_SetEnvColor(255, 255, 255, (s32)(255.0f * weight));
         }
     }
-    func_800499EC();
+    Font_EndDraw();
     gSPDisplayList(D_800D0510++, D_80094DB8);
     for (i = 1; i != 8; i++) {
         Gfx_FillRectRgba((s16)(origin[0] + 49), (s16)(origin[1] + i * 26 + 35), 172, 1, 70, 120, 70, (u8)(255.0f * weight));
@@ -728,28 +728,28 @@ void func_83101B04(void *arg0, u8 *arg1, void *arg2) {
 void func_83101B60(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         if (*(u8 *)((u8 *)arg0 + 0x2EC) >= arg1) {
             *(u8 *)((u8 *)arg0 + 0x1E) = 7;
-            func_800226C0(0x90);
+            Audio_PlayCue(0x90);
             return;
         }
-        func_800226C0(5);
+        Audio_PlayCue(5);
     }
 }
 
 void func_83101BD4(void *arg0, s32 arg1) {
     if (arg1 == -1) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 4;
-        func_800226C0(3);
+        Audio_PlayCue(3);
         return;
     }
     if (arg1 > 0) {
         *(u8 *)((u8 *)arg0 + 0x1E) = 7;
-        func_800226C0(0x8D);
+        Audio_PlayCue(0x8D);
     }
 }
 
@@ -795,18 +795,18 @@ void func_83101D74(void *arg0) {
     s32 temp_v1;
 
     main_pool_push_state(0x46425352);
-    func_8004C09C(7);
-    temp_v0 = func_8004D690(0x16);
+    ResourceManager_Init(7);
+    temp_v0 = ResourceManager_LoadImage(0x16);
     *(void **)((u8 *)arg0 + 0x5C) = temp_v0;
-    func_8004C8C0(0x32);
-    func_8004C8C0(0x76);
+    ResourceManager_LoadTextureFile(0x32);
+    ResourceManager_LoadTextureFile(0x76);
     WidgetTree_OpenMessagePanel_fragment4(arg0);
     func_8004C594(1, ((u8 *)arg0)[0x40] + ((u8 *)arg0)[0x43] - 1);
     func_8004C594(2, ((u8 *)arg0)[0xCB]);
     func_817000A4();
-    temp_v1 = (s32)func_8004C874(0x2C, 0x3F);
+    temp_v1 = (s32)Text_GetString(0x2C, 0x3F);
     func_81700974(0, 0, 0x30, 0x10, temp_v1, D_831038C7, D_831038D0, 0);
-    temp_v1 = (s32)func_8004C874(0x2C, 0x40);
+    temp_v1 = (s32)Text_GetString(0x2C, 0x40);
     func_81700974(1, 0x280, 0x30, 8, temp_v1, D_831038C7, D_831038D0, 0);
     if (((u8 *)arg0)[0x1F] != 0) {
         func_81700C70(0);
@@ -821,20 +821,20 @@ extern void func_818017A8(void);
 extern void func_81805308(void *);
 extern void func_8004C398();
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
 void func_83101EB0(void) {
     BgStage_DrawFrame();
     func_818017A8();
     func_81805308(D_831039B0);
-    func_80008648();
+    BgStage_AdvanceFrame();
     StageLoader_WaitForRetrace();
     func_8004C398();
     main_pool_pop_state(0x46425352);
     Fragment_LoadAndCall((((u32)&D_82C00000 & 0x0FF00000) >> 20) - 0x10, fragment83_ROM_START, fragment84_ROM_START, 0x200, D_83103A18);
     func_83101D74(D_831039B0);
-    func_80008624();
+    StageLoader_EmitSegments();
     D_83103A14 = 0;
 }
 
@@ -845,7 +845,7 @@ s32 func_83101F5C(s32 arg0) {
     s32 var_v1;
 
     var_s1 = 0;
-    func_80064D28();
+    Game_ReadInputs();
     if ((D_831039B0[0x1C] == D_831039B0[0x1D]) && (D_831039B0[0x1E] == D_831039B0[0x1D])) {
         var_s1 = *(s32 *)(D_831039B0 + 0x2F0);
     }
@@ -873,7 +873,7 @@ void func_83101FFC(s32 arg0) {
     func_8004C594(1, D_831039B0[0x40] + D_831039B0[0x43] - 1);
     func_8004C594(2, D_83103A7B);
     func_81805308(D_831039B0);
-    func_80008648();
+    BgStage_AdvanceFrame();
     if (D_83103A14 > 0) {
         func_83101EB0();
     }
@@ -892,7 +892,7 @@ void func_83102080(s32 arg0, s32 arg1) {
     } while (var_s0 != 1);
 }
 
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_81801794(void);
 extern void func_800355E4(s32);
 extern u8 D_1000000;
@@ -903,17 +903,17 @@ void func_831020D0(s32 arg0, s32 arg1) {
     u8 *sp20;
 
     Asset_LoadToSegment((s32)(((u32)(s32)&D_1000000 & 0x0F000000) >> 24), &D_446E30, D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     sp20 = MainPool_AllocState(main_pool_get_available(), 0);
     D_83103CA4 = func_81600E28(sp20, 1, 0xA);
     MainPool_FinalizeAllocation(sp20);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Fragment6_InitializeSelectionState(D_831039B0, D_83103CA4, arg1);
     func_83101D74(D_831039B0);
-    func_80008514(sp24);
-    func_800086A4(2);
+    StageContext_Activate(sp24);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     func_81801794();
     func_800355E4(0x40);
@@ -923,7 +923,7 @@ extern void func_80047610();
 extern void func_8004C398();
 
 void func_831021E8(s32 arg0, s32 arg1) {
-    func_80008574();
+    StageContext_Deactivate();
     func_8004C398();
     func_80047610();
     Gfx_FreeDisplayListBuffers();

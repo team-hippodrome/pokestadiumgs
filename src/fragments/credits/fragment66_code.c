@@ -227,7 +227,7 @@ s32 func_82E00868(s32 kind, void *data) {
 
 extern s32 D_82E07C60[], D_82E07DF0[], D_82E07F80[], D_82E08110[], D_82E082A0[], D_82E08430[], D_82E088E0[], D_82E08750[];
 /* Declared int-returning (the real one is void) so v0 stays pinned across the call, as in retail. */
-extern s32 func_80049828(s32, s32, s32, s32, s32);
+extern s32 Font_SetPrimColorMode(s32, s32, s32, s32, s32);
 
 s32 func_82E00E5C(s32 kind, u8 *event) {
     s32 i;
@@ -245,7 +245,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         D_82E088E0[*(s32 *)(event + 0x20)] = 1;
         i = D_82E082A0[*(s32 *)(event + 0x20)];
         while (i <= D_82E08430[*(s32 *)(event + 0x20)]) {
-            D_82E06168[i] = func_8004C874(0x35, i);
+            D_82E06168[i] = Text_GetString(0x35, i);
             i++;
         }
         if (*(s32 *)(event + 0x20) == 0) {
@@ -256,27 +256,27 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         *(u16 *)(event + 2) &= 0xFFFE;
         break;
     case 1:
-        func_800498C4();
+        Font_ResetDrawState();
         Font_EnableTwoCycleTexturing();
         if (D_82E08110[*(s32 *)(event + 0x20)] != 2) {
         switch (D_82E06168[0xFB0 / 4]) {
         case 0x14:
-            func_800496A4(8, 0);
+            Font_SetActive(8, 0);
             step = D_82E06168[0xFB8 / 4];
             break;
         case 0x18:
-            func_800496A4(0x10, 0);
+            Font_SetActive(0x10, 0);
             step = D_82E06168[0xFBC / 4];
             break;
         }
-        func_80049770(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
-        func_80049828(0, 0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColorMode(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
+        Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
-            func_800495F8(D_82E06168[0xFA4 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 2, "%s", D_82E06168[i]);
+            Font_PrintfAligned(D_82E06168[0xFA4 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 2, "%s", D_82E06168[i]);
             i++;
             if (i <= D_82E08430[*(s32 *)(event + 0x20)]) {
-                func_800495F8(D_82E06168[0xFAC / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 0, "%s", D_82E06168[i]);
+                Font_PrintfAligned(D_82E06168[0xFAC / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 0, "%s", D_82E06168[i]);
             }
             i++;
             count++;
@@ -301,19 +301,19 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         } else {
         switch (D_82E06168[0xFB4 / 4]) {
         case 0x14:
-            func_800496A4(8, 0);
+            Font_SetActive(8, 0);
             step = D_82E06168[0xFB8 / 4];
             break;
         case 0x18:
-            func_800496A4(0x10, 0);
+            Font_SetActive(0x10, 0);
             step = D_82E06168[0xFBC / 4];
             break;
         }
-        func_80049770(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
-        func_80049828(0, 0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColorMode(0, D_82E07C60[*(s32 *)(event + 0x20)], D_82E07DF0[*(s32 *)(event + 0x20)], D_82E07F80[*(s32 *)(event + 0x20)], 0xFF);
+        Font_SetPrimColorMode(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
-            func_800495F8(D_82E06168[0xFA8 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 1, "%s", D_82E06168[i]);
+            Font_PrintfAligned(D_82E06168[0xFA8 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 1, "%s", D_82E06168[i]);
             i++;
             count++;
         }
@@ -336,7 +336,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         }
         }
         Font_DisableTwoCycleTexturing();
-        func_800499EC();
+        Font_EndDraw();
         D_82E08750[*(s32 *)(event + 0x20)]++;
         break;
     }
@@ -717,13 +717,13 @@ s32 func_82E0248C(s32 arg0, u8 *arg1) {
 }
 
 extern void ModelRenderer_InitDisplayRoots(void);
-extern void func_8003F018(void*);
-extern void func_80021ED8(s32);
+extern void ModelRenderer_AttachDisplayObject(void*);
+extern void Audio_PlayMusic(s32);
 extern u8 D_82E05660[], D_82E057C8[];
 extern s32 D_82E05650, D_82E05654, D_82E05658, D_82E0565C;
 void func_82E02508(void) {
     void* pool;
-    if (func_80001FF0() == 60) {
+    if (Display_GetRefreshRate() == 60) {
         D_82E05650 = 1;
     } else {
         D_82E05650 = 0;
@@ -733,20 +733,20 @@ void func_82E02508(void) {
     D_82E05658 = process_geo_layout(pool, D_82E04F1C);
     D_82E0565C = process_geo_layout(pool, D_82E04F50);
     MainPool_FinalizeAllocation(pool);
-    D_82E07600 = func_800071A4(0, 2, 320, 240, 0);
-    D_82E07604 = func_800071A4(0, 2, 320, 240, 0);
-    D_82E07608 = func_800071A4(0, 2, 320, 240, 0);
+    D_82E07600 = GfxImage_Allocate(0, 2, 320, 240, 0);
+    D_82E07604 = GfxImage_Allocate(0, 2, 320, 240, 0);
+    D_82E07608 = GfxImage_Allocate(0, 2, 320, 240, 0);
     ModelRenderer_InitDisplayRoots();
-    func_8003F018(D_82E05660);
-    func_8003F018(D_82E057C8);
+    ModelRenderer_AttachDisplayObject(D_82E05660);
+    ModelRenderer_AttachDisplayObject(D_82E057C8);
     main_pool_push_state(0x64617461);
     func_82E04040(D_82E0543C++);
-    func_80021ED8(0x52);
+    Audio_PlayMusic(0x52);
 }
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillRectangle(Gfx **, s32, s32, s32, s32, s32);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 extern s32 D_82E05654;
 void func_82E02658(void) {
     BgStage_DrawFrame();
@@ -762,13 +762,13 @@ void func_82E02658(void) {
     if (D_82E0543C == 8) {
         if (D_82E07130 == 1) {
             main_pool_push_state(0x6A706567);
-            D_82E075F4 = func_8004D690(0x21);
+            D_82E075F4 = ResourceManager_LoadImage(0x21);
             GfxImage_SetRenderTarget(&D_800D0510, D_82E07604);
             func_82E02CA4(D_82E075F4);
             main_pool_pop_state(0x6A706567);
         } else if (D_82E07130 == 2) {
             main_pool_push_state(0x6A706567);
-            D_82E075F4 = func_8004D690(0x1F);
+            D_82E075F4 = ResourceManager_LoadImage(0x1F);
             GfxImage_SetRenderTarget(&D_800D0510, D_82E07608);
             func_82E02CA4(D_82E075F4);
             main_pool_pop_state(0x6A706567);
@@ -779,13 +779,13 @@ void func_82E02658(void) {
     }
     GeoRender_AdvanceFrameCounter();
     Geo_RenderRootNode(D_82E05654);
-    func_800503A4(D_82E0760C);
-    func_80008648();
+    UiTree_Draw(D_82E0760C);
+    BgStage_AdvanceFrame();
 }
 
 extern s32 StageContext_GetFadeMode(void);
 extern void StageFade_StartFromTransparent(s32);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 s32 func_82E02828(s32 arg0) {
     s32 state = arg0;
@@ -800,7 +800,7 @@ s32 func_82E02828(s32 arg0) {
         if (D_82E05440 != 0) {
             state = 2;
             StageFade_StartFromTransparent(5);
-            func_800225C4(0xA);
+            Audio_FadeOutMusic(0xA);
         }
         break;
     case 2:
@@ -813,29 +813,29 @@ s32 func_82E02828(s32 arg0) {
 }
 
 extern void StageFade_StartFromOpaque(s32);
-extern void func_800086A4(s32);
+extern void StageLoader_RunFrames(s32);
 s32 func_82E02828(s32);
 void func_82E028D0(void) {
     s32 var_s0;
 
     var_s0 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         var_s0 = func_82E02828(var_s0);
         func_82E02658();
     } while (var_s0 != 3);
 }
 
 /* mkdraft:func_82E0292C begin */
-extern s32 func_80055948(s32);
-extern void func_80055EF0(void *, s32);
+extern s32 Save_EnsureBankLoaded(s32);
+extern void Save_GetRoundProgress(void *, s32);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern s32 func_8004C4B0(s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
-extern void func_80008514(s32);
-extern void func_80008574(void);
+extern void StageContext_Activate(s32);
+extern void StageContext_Deactivate(void);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 
@@ -843,8 +843,8 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     s32 configuration;
     u8 data[0x20];
 
-    func_80055948(3);
-    func_80055EF0(data, *arg1 ? 1 : 0);
+    Save_EnsureBankLoaded(3);
+    Save_GetRoundProgress(data, *arg1 ? 1 : 0);
     if (data[0xD] == 0) {
         D_82E07610 = 1;
     } else {
@@ -853,14 +853,14 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     main_pool_push_state(0x454E4447);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = func_800082E0(1, 1, 2, 0, 2, 1);
-    func_8004C09C(0x107);
+    ResourceManager_Init(0x107);
     func_8004C4B0(0x35);
-    D_82E05930 = func_80047588(0x3F, 0);
+    D_82E05930 = Font_Init(0x3F, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82E02508();
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_82E028D0();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
@@ -928,8 +928,8 @@ void func_82E02F00(s32 x, s32 y, u8 opacity) {
 }
 
 #define PH82E05950 ((F66Phase *)&D_82E05950)
-extern void func_8003F114(u8*, s32, s32, s32);
-extern void func_8003F1DC(void*);
+extern void Model_InitDisplayObject(u8*, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(void*);
 
 extern f32 D_82E05684, D_82E05688, D_82E057EC, D_82E057F0;
 
@@ -997,11 +997,11 @@ void func_82E030B0(void) {
             now = D_82E07130;
             dur = D_82E06138.unused0C;
             if (D_82E07130 == D_82E06138.value + 3) {
-                func_8003F1DC(D_82E05660);
+                ModelRenderer_ClearDisplayObject(D_82E05660);
                 D_82E05684 = (f32)((x1 - x0) * (now - start) / dur + x0);
                 D_82E05688 = (f32)((y1 - y0) * (now - start) / dur + y0);
                 D_82E05660[0x1D] = 0;
-                func_8003F114(D_82E05660, 0, -1, D_82E05658);
+                Model_InitDisplayObject(D_82E05660, 0, -1, D_82E05658);
                 D_82E05660[0x1D] = 0;
             }
             D_82E05684 = (f32)((x1 - x0) * (now - start) / dur + x0);
@@ -1025,10 +1025,10 @@ void func_82E030B0(void) {
             D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
             D_82E057E5 = alpha;
             if (D_82E07130 >= fadeStart && D_82E07130 < fadeEnd && D_82E07130 == (fadeStart + 3 | (D_82E07130 ^ D_82E07130))) {
-                func_8003F1DC(D_82E057C8);
+                ModelRenderer_ClearDisplayObject(D_82E057C8);
                 D_82E057EC = (f32)((x1 - x0) * (now - start) / dur + x0);
                 D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
-                func_8003F114(D_82E057C8, 0, -1, D_82E0565C); D_82E057E5 = alpha; D_82E057EC = (f32)((x1 - x0) * (now - start) / dur + x0); D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
+                Model_InitDisplayObject(D_82E057C8, 0, -1, D_82E0565C); D_82E057E5 = alpha; D_82E057EC = (f32)((x1 - x0) * (now - start) / dur + x0); D_82E057F0 = (f32)((y1 - y0) * (now - start) / dur + y0);
             }
 
             if (elapsed < PH82E05950->rise) {
@@ -1188,65 +1188,65 @@ void func_82E0393C(void) {
     }
 }
 
-extern void func_8003F1DC(void*);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8*, s32*);
+extern void ModelRenderer_ClearDisplayObject(void*);
+extern s32 UiScript_Load(s32);
+extern void UiScript_LoadResources(u8*, s32*);
 void func_82E04040(s32 scene) {
     void* allocation;
     u8* resource;
     /* Valid scene indices are 0..10, as in the original switch. */
     main_pool_pop_state(0x64617461);
     main_pool_push_state(0x64617461);
-    func_8003F1DC(D_82E05660);
-    func_8003F1DC(D_82E057C8);
+    ModelRenderer_ClearDisplayObject(D_82E05660);
+    ModelRenderer_ClearDisplayObject(D_82E057C8);
     switch (scene) {
     case 0:
-        D_82E075F4 = func_8004D690(0x22);
-        resource = (u8*)(u32)func_8004DC6C(0xE4);
+        D_82E075F4 = ResourceManager_LoadImage(0x22);
+        resource = (u8*)(u32)UiScript_Load(0xE4);
         break;
     case 1:
-        D_82E075F4 = func_8004D690(0x23);
-        resource = (u8*)(u32)func_8004DC6C(0xE8);
+        D_82E075F4 = ResourceManager_LoadImage(0x23);
+        resource = (u8*)(u32)UiScript_Load(0xE8);
         break;
     case 2:
-        D_82E075F4 = func_8004D690(0x24);
-        resource = (u8*)(u32)func_8004DC6C(0xCD);
+        D_82E075F4 = ResourceManager_LoadImage(0x24);
+        resource = (u8*)(u32)UiScript_Load(0xCD);
         break;
     case 3:
-        D_82E075F4 = func_8004D690(0x25);
-        resource = (u8*)(u32)func_8004DC6C(0xD0);
+        D_82E075F4 = ResourceManager_LoadImage(0x25);
+        resource = (u8*)(u32)UiScript_Load(0xD0);
         break;
     case 4:
-        D_82E075F4 = func_8004D690(0x26);
-        resource = (u8*)(u32)func_8004DC6C(0xCF);
+        D_82E075F4 = ResourceManager_LoadImage(0x26);
+        resource = (u8*)(u32)UiScript_Load(0xCF);
         break;
     case 5:
-        D_82E075F4 = func_8004D690(0x27);
-        resource = (u8*)(u32)func_8004DC6C(0xE9);
+        D_82E075F4 = ResourceManager_LoadImage(0x27);
+        resource = (u8*)(u32)UiScript_Load(0xE9);
         break;
     case 6:
-        D_82E075F4 = func_8004D690(0x28);
-        resource = (u8*)(u32)func_8004DC6C(0x90);
+        D_82E075F4 = ResourceManager_LoadImage(0x28);
+        resource = (u8*)(u32)UiScript_Load(0x90);
         break;
     case 7:
-        D_82E075F4 = func_8004D690(0x29);
-        resource = (u8*)(u32)func_8004DC6C(0x97);
+        D_82E075F4 = ResourceManager_LoadImage(0x29);
+        resource = (u8*)(u32)UiScript_Load(0x97);
         break;
     case 8:
-        D_82E075F4 = func_8004D690(0x2A);
-        resource = (u8*)(u32)func_8004DC6C(0xCC);
+        D_82E075F4 = ResourceManager_LoadImage(0x2A);
+        resource = (u8*)(u32)UiScript_Load(0xCC);
         break;
     case 9:
-        D_82E075F4 = func_8004D690(0x2B);
-        resource = (u8*)(u32)func_8004DC6C(0x9E);
+        D_82E075F4 = ResourceManager_LoadImage(0x2B);
+        resource = (u8*)(u32)UiScript_Load(0x9E);
         break;
     case 10:
-        resource = (u8*)(u32)func_8004DC6C(0x8F);
+        resource = (u8*)(u32)UiScript_Load(0x8F);
         break;
     }
-    func_8004DCFC(resource, 0);
+    UiScript_LoadResources(resource, 0);
     allocation = MainPool_AllocState(main_pool_get_available(), 0);
-    D_82E0760C = (u8*)(u32)func_8004EB58((s32)(u32)allocation, (s32)(u32)resource);
+    D_82E0760C = (u8*)(u32)UiScript_Build((s32)(u32)allocation, (s32)(u32)resource);
     MainPool_FinalizeAllocation(allocation);
     func_82E0424C(scene);
     func_82E04734();
@@ -1269,42 +1269,42 @@ void func_82E0424C(s32 arg0) {
             j = 0;
             id2 = 0x635F3030 + (i & 0xFFFFFFFF);
             for (; j != 10; j++) {
-                func_8004E308(func_8005049C(D_82E0760C, id + j), func_82E00020, (s32)(index + j));
-                func_8004E308(func_8005049C(D_82E0760C, id2 + j), func_82E0048C, (s32)(index + j));
+                UiNode_SetCallback(UiTree_FindNode(D_82E0760C, id + j), func_82E00020, (s32)(index + j));
+                UiNode_SetCallback(UiTree_FindNode(D_82E0760C, id2 + j), func_82E0048C, (s32)(index + j));
             }
         }
-        func_8004E308(func_8005049C(D_82E0760C, 0x696D6773), func_82E00700, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x696D6765), func_82E00700, 1);
-        func_8004E308(func_8005049C(D_82E0760C, 0x6A5F696F), func_82E00868, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x655F696F), func_82E00868, 1);
-        func_8004E308(func_8005049C(D_82E0760C, 0x655F7370), func_82E0248C, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x656E6466), func_82E007F0, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x696D6773), func_82E00700, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x696D6765), func_82E00700, 1);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x6A5F696F), func_82E00868, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x655F696F), func_82E00868, 1);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x655F7370), func_82E0248C, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x656E6466), func_82E007F0, 0);
         break;
     case 7:
         for (i = 0, index = 0, max = 100; index != max; i += 0x100, index += 10) {
             j = 0;
             id = 0x675F3030 + (i & 0xFFFFFFFF);
             for (; j != 10; j++) {
-                func_8004E308(func_8005049C(D_82E0760C, id + j), func_82E00E5C, (s32)(index + j));
+                UiNode_SetCallback(UiTree_FindNode(D_82E0760C, id + j), func_82E00E5C, (s32)(index + j));
             }
         }
-        func_8004E308(func_8005049C(D_82E0760C, 0x706F5F31), func_82E017E0, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x706F5F32), func_82E017E0, 1);
-        func_8004E308(func_8005049C(D_82E0760C, 0x706F5F33), func_82E017E0, 2);
-        func_8004E308(func_8005049C(D_82E0760C, 0x3230666F), func_82E017E0, 3);
-        func_8004E308(func_8005049C(D_82E0760C, 0x3234666F), func_82E017E0, 4);
-        func_8004E308(func_8005049C(D_82E0760C, 0x696D6731), func_82E01898, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x655F696F), func_82E01A00, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x655F7370), func_82E0248C, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x656E6467), func_82E019B0, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x706F5F31), func_82E017E0, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x706F5F32), func_82E017E0, 1);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x706F5F33), func_82E017E0, 2);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x3230666F), func_82E017E0, 3);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x3234666F), func_82E017E0, 4);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x696D6731), func_82E01898, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x655F696F), func_82E01A00, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x655F7370), func_82E0248C, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x656E6467), func_82E019B0, 0);
         break;
     case 10:
-        func_8004E308(func_8005049C(D_82E0760C, 0x675F7469), func_82E01CE8, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x6A5F696F), func_82E00868, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x7469746C), func_82E02378, 0);
-        func_8004E308(func_8005049C(D_82E0760C, 0x615F6231), func_82E02378, 1);
-        func_8004E308(func_8005049C(D_82E0760C, 0x615F6232), func_82E02378, 2);
-        func_8004E308(func_8005049C(D_82E0760C, 0x615F6233), func_82E02378, 3);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x675F7469), func_82E01CE8, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x6A5F696F), func_82E00868, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x7469746C), func_82E02378, 0);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x615F6231), func_82E02378, 1);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x615F6232), func_82E02378, 2);
+        UiNode_SetCallback(UiTree_FindNode(D_82E0760C, 0x615F6233), func_82E02378, 3);
         break;
     }
 }

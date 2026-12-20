@@ -4,7 +4,9 @@
 #include "25B20.h"
 
 
-void func_800226C0(u32 arg0) {
+/* Plays sound cue `arg0`: maps it to a sound id (some pick one of three at
+ * random) or to a special action such as stopping a cue. */
+void Audio_PlayCue(u32 arg0) {
     s32 cue;
     union { u8 *bank; s32 stop_id; } scratch;
     for (;;) {
@@ -26,7 +28,7 @@ case 78: cue = 15; break;
 case 79: cue = 16; break;
 case 80: cue = 17; break;
 case 100: cue = 18; break;
-case 101: func_80025848(18); return;
+case 101: Audio_StopSfxChannelForCue(18); return;
 case 102: cue = 19; break;
 case 103: cue = 24; break;
 case 104: cue = 25; break;
@@ -56,7 +58,7 @@ case 194: cue = 38; break;
 case 195: cue = 39; break;
 case 196: cue = 40; break;
 case 120: cue = 43; break;
-case 121: cue = 44; func_80025848(42);
+case 121: cue = 44; Audio_StopSfxChannelForCue(42);
 reset_121:
 D_800901B0 = 0; break;
 case 123: cue = 31; break;
@@ -92,7 +94,7 @@ case 92: cue = 71; break;
 case 93: case 95: cue = 71; break;
 case 99: cue = 72; break;
 case 94: case 96: cue = 73; break;
-case 97: func_80025848(92); cue = 74; break;
+case 97: Audio_StopSfxChannelForCue(92); cue = 74; break;
 case 63: cue = 75; break;
 case 64: cue = 76; break;
 case 98: cue = 77; break;
@@ -174,7 +176,7 @@ case 280: cue = 117; break;
 case 281: cue = 118; break;
 case 282: cue = 119; break;
 case 284: cue = 122; break;
-case 290: func_80025848(113); return;
+case 290: Audio_StopSfxChannelForCue(113); return;
 case 295: cue = 121; break;
 case 62: cue = 96; break;
 case 235: cue = 97; break;
@@ -248,7 +250,7 @@ case 1: case 2: case 3: case 8: case 9: case 10: case 11: case 14: case 15: case
 AudioThread_QueueCmdS8(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), (s8)arg0);
 break;
 case 5: case 17:
-func_80025848(92);
+Audio_StopSfxChannelForCue(92);
 AudioThread_QueueCmdS8(0x06010000 | (((s32)(*scratch.bank) & 0xFF) << 8), (s8)arg0);
 break;
 case 51:

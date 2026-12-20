@@ -74,8 +74,8 @@ void func_8AF152A8(void) {
 
     _bzero(D_8AF33A30, sizeof(D_8AF33A30));
     for (i = 1; i < 252; i++) {
-        a = func_8AF01530(func_8006397C(i));
-        b = func_8AF01530(func_800639C0(i));
+        a = func_8AF01530(Pokemon_GetType1(i));
+        b = func_8AF01530(Pokemon_GetType2(i));
         D_8AF33A30[a][b]++;
         D_8AF33A30[b][a]++;
     }
@@ -89,18 +89,18 @@ void func_8AF15384(u8 arg0) {
         case 2:
             gDPSetPrimColor(D_800D0510++, 0, 0, 0, 200, 200, 255);
             gDPSetEnvColor(D_800D0510++, 0, 200, 200, 255);
-            func_8004D1FC((u8 *)D_8AF33DAC);
+            Texture_LoadBlock((u8 *)D_8AF33DAC);
             break;
         case 5:
             gDPSetPrimColor(D_800D0510++, 0, 0, 200, 200, 0, 255);
             gDPSetEnvColor(D_800D0510++, 200, 200, 0, 255);
-            func_8004D1FC((u8 *)D_8AF33DB4);
+            Texture_LoadBlock((u8 *)D_8AF33DB4);
             break;
         case 20:
         case 40:
             gDPSetPrimColor(D_800D0510++, 0, 0, 200, 0, 0, 255);
             gDPSetEnvColor(D_800D0510++, 200, 0, 0, 255);
-            func_8004D1FC((u8 *)D_8AF33DB0);
+            Texture_LoadBlock((u8 *)D_8AF33DB0);
             break;
     }
 }
@@ -310,10 +310,10 @@ void func_8AF15EF0(void) {
 void func_8AF15F28(void) {
     s32 temp_v0;
 
-    func_8004C8C0(179);
-    D_8AF33DAC = func_8004C990(179, 1);
-    D_8AF33DB0 = func_8004C990(179, 3);
-    D_8AF33DB4 = func_8004C990(179, 5);
+    ResourceManager_LoadTextureFile(179);
+    D_8AF33DAC = ResourceManager_GetTexture(179, 1);
+    D_8AF33DB0 = ResourceManager_GetTexture(179, 3);
+    D_8AF33DB4 = ResourceManager_GetTexture(179, 5);
     func_8AF0A340();
     func_8AF00504(113);
     temp_v0 = func_8AF003A8(113);
@@ -321,7 +321,7 @@ void func_8AF15F28(void) {
     // The hex arguments below are four-character ASCII tags: "po_w", "ya_l", "ya_r",
     // "onof", "r_l_" and "r_r_".
     D_8AF337E0 = func_8AC06D8C(temp_v0, 0x706F5F77);
-    func_8004E308(D_8AF337E0, (s32 *)func_8AF15E80, 0);
+    UiNode_SetCallback(D_8AF337E0, (s32 *)func_8AF15E80, 0);
     func_8AC05ED4(temp_v0, 0x79615F6C, &D_8AF33CB8);
     func_8AC05ED4(temp_v0, 0x79615F72, &D_8AF33D30);
     D_8AF337E4 = func_8AC06D8C(temp_v0, 0x6F6E6F66);
@@ -382,7 +382,7 @@ s16 func_8AF16064(void) {
     func_8AC06328(&D_8AF33D30, D_8AF2BDC6);
 
     // Holding A or B suppresses the C-button picks below. func_8AF00130 asks
-    // func_800226C0 for the sound effects: 1 = cursor move and 3 = cancel, the codes
+    // Audio_PlayCue for the sound effects: 1 = cursor move and 3 = cancel, the codes
     // func_8AF133C0 also uses, with 0xC2 and 0xC3 for the C-button picks.
     if (!(D_8AF263C0->held & (A_BUTTON | B_BUTTON))) {
         // C-up or C-right picks a cell: mode 0 always takes the first pair, mode 3 the

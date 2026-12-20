@@ -87,8 +87,8 @@ void func_87F01E8C(s32 arg0, u8 *arg1) {
 
 /* mkdraft:func_87F01F34 begin */
 extern void func_87F0E390(u8 *, s32);
-extern s32 func_8004DC6C(s32);
-extern void func_8004DCFC(u8 *, s32 *);
+extern s32 UiScript_Load(s32);
+extern void UiScript_LoadResources(u8 *, s32 *);
 extern void func_87F0AB08(s32, s32, void (*)(s32, u8 *), s32);
 extern void func_87F0AA80(s32, s32, void *);
 
@@ -105,14 +105,14 @@ void func_87F01F34(s32 arg0) {
     *(s32 *)((u8 *)D_87F11980 + 0x10) |= 0x10000000;
     ((u8 *)D_87F11980)[0x28] = 0;
     func_87F0E390((u8 *)D_87F11980 + 0x14, arg0);
-    temp_v0 = func_8004DC6C(0x75);
+    temp_v0 = UiScript_Load(0x75);
     *(s32 *)D_87F11980 = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = MainPool_AllocState(main_pool_get_available(), 0);
         state = temp_v0_2;
-        *(s32 *)((u8 *)D_87F11980 + 4) = func_8004EB58(temp_v0_2, *(s32 *)D_87F11980);
+        *(s32 *)((u8 *)D_87F11980 + 4) = UiScript_Build(temp_v0_2, *(s32 *)D_87F11980);
         MainPool_FinalizeAllocation(state);
-        func_8004DCFC(*(u8 **)D_87F11980, (s32 *)((u8 *)D_87F11980 + 8));
+        UiScript_LoadResources(*(u8 **)D_87F11980, (s32 *)((u8 *)D_87F11980 + 8));
         func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504E4331, func_87F01DA0, 0);
         func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504E4332, func_87F01DA0, 1);
         func_87F0AB08(*(s32 *)((u8 *)D_87F11980 + 4), 0x504E4333, func_87F01DA0, 2);
@@ -137,7 +137,7 @@ s32 func_87F02104(void) {
     s32 i;
 
     result = 0;
-    input_flags = func_87F0E610(((u8 *)D_87F11980) + 0x14, (u8 *)(func_80001FF0() * 2));
+    input_flags = func_87F0E610(((u8 *)D_87F11980) + 0x14, (u8 *)(Display_GetRefreshRate() * 2));
     buttons = input_flags;
 
     if (*(u32 *)(((u8 *)D_87F11980) + 0x10) & 0x10000000) {
@@ -145,7 +145,7 @@ s32 func_87F02104(void) {
         p = (u8 *)D_800CE060;
         for (i = 0; i != 8; i += 2) {
             *(u16 *)(((u8 *)D_87F11980) + i + 0x20) = ((ControllerState *)p)->flags;
-            func_80006148((ControllerState *)p);
+            Cont_EnableStickAsDpad((ControllerState *)p);
             p += sizeof(ControllerState);
         }
         if (*(u8 *)(*(u8 **)(((u8 *)D_87F11980) + 0x18) + 0x2182) != 0) {
@@ -191,6 +191,6 @@ s32 func_87F02104(void) {
 }
 /* mkdraft:func_87F02104 end */
 
-extern void func_87F08FA0(u8); extern void func_800503A4(void *); void func_87F022F0(void) { func_87F08FA0(((u8 *)D_87F11980)[0x28]); func_800503A4(*(void **)((u8 *)D_87F11980 + 4)); }
+extern void func_87F08FA0(u8); extern void UiTree_Draw(void *); void func_87F022F0(void) { func_87F08FA0(((u8 *)D_87F11980)[0x28]); UiTree_Draw(*(void **)((u8 *)D_87F11980 + 4)); }
 
 void func_87F02328(void) { ((u8 *)D_87F11980)[0x28] = 0; }

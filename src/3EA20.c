@@ -35,7 +35,7 @@ s16 ModelAnim_EvaluateRotationChannel(S1_unk_D_800ABCC0* arg0, s32 arg1) {
         } else {
             var_a1 = (temp_v0->rotationBaseIndex + temp_v0->rotationKeyCount) - 1;
         }
-        var_v1 = func_80037360(arg0->rotationValues, var_a1, 0xC) * 0x10;
+        var_v1 = PackedBits_ReadSigned(arg0->rotationValues, var_a1, 0xC) * 0x10;
     }
     return var_v1;
 }
@@ -61,9 +61,9 @@ f32 ModelAnim_EvaluateScaleChannel(S1_unk_D_800ABCC0* arg0, s32 arg1) {
         }
 
         if (arg0->flags & 4) {
-            var_fv1 = func_80037360(arg0->scaleValues, var_a1, 0x10);
+            var_fv1 = PackedBits_ReadSigned(arg0->scaleValues, var_a1, 0x10);
         } else {
-            var_fv1 = func_80037360(arg0->scaleValues, var_a1, 0xC);
+            var_fv1 = PackedBits_ReadSigned(arg0->scaleValues, var_a1, 0xC);
         }
     }
 
@@ -230,7 +230,9 @@ s32 ModelAnim_AdvanceCurveFrame(S1_unk_D_86002F58_004_000_040_raw* arg0, u16 arg
 
  void ModelAnim_ResetCurveContext(void) { D_801263E0 = -1; }
 
-void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) {
+/* Pushes an animation curve context for a model part, advancing its frame when
+ * `arg2` is set. Same as Stadium 1's ModelAnim_BeginCurveContext. */
+void ModelAnim_BeginCurveContext(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) {
     extern S1_unk_D_800ABCC0 D_801263B0[2];
     S1_unk_D_800ABCC0 *ctx;
     S1_unk_D_86002F58_004_000_040_004 *data;
@@ -247,10 +249,10 @@ void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) 
             ctx->flags = arg0->unk_04->unk_00;
             ctx->currentFrame = arg0->unk_08.raw >> 16;
             ctx->curveData = data;
-            ctx->channels = func_80003240(data->unk_0C);
-            ctx->translationValues = func_80003240(data->unk_10);
-            ctx->rotationValues = func_80003240(data->unk_14);
-            ctx->scaleValues = func_80003240(data->unk_18);
+            ctx->channels = Util_ConvertAddrToVirtAddr(data->unk_0C);
+            ctx->translationValues = Util_ConvertAddrToVirtAddr(data->unk_10);
+            ctx->rotationValues = Util_ConvertAddrToVirtAddr(data->unk_14);
+            ctx->scaleValues = Util_ConvertAddrToVirtAddr(data->unk_18);
             if (ctx->currentFrame < 0) {
                 ctx->currentFrame = 0;
             }
@@ -262,7 +264,9 @@ void func_8003E7B0(S1_unk_D_86002F58_004_000_040_raw *arg0, u16 arg1, s32 arg2) 
 
  void ModelAnim_EndCurveContext(void) { if (D_801263E0 >= 0) { D_801263E0--; } }
 
-void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
+/* Evaluates the scale, rotation and translation of joint `arg3` from the
+ * current curve context. Same as Stadium 1's ModelAnim_EvaluateJointTransform. */
+void ModelAnim_EvaluateJointTransform(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
     if (D_801263E0 >= 0 && D_801263E0 < 2) {
         S1_unk_D_800ABCC0 *ctx = &D_801263B0[D_801263E0];
         if (ctx->isActive == 1 && arg3 >= 0 && arg3 + 2 < ctx->curveData->unk_08) {
@@ -294,7 +298,7 @@ void func_8003E8C8(S1_Vec3f *arg0, S1_Vec3s *arg1, S1_Vec3f *arg2, s32 arg3) {
 void ModelAnim_ClearTransformChannel(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_040.unk_00 = -1; arg0->unk_040.unk_04 = NULL; }
 
 s32 ModelAnim_BindTransformCurve(S1_unk_D_86002F58_004_000* arg0, s16 arg1, void* arg2, s32 arg3) {
-    S1_unk_D_86002F58_004_000_040_004* temp_v0 = func_80003240(arg2);
+    S1_unk_D_86002F58_004_000_040_004* temp_v0 = Util_ConvertAddrToVirtAddr(arg2);
     S1_unk_D_86002F58_004_000_040* ptr = &arg0->unk_040;
 
     if ((temp_v0 != ptr->unk_04) || (arg1 != ptr->unk_00)) {
@@ -317,7 +321,10 @@ s32 ModelAnim_IsAnimationDone(S1_unk_D_86002F58_004_000 *arg0) { return ModelAni
 
 s32 ModelAnim_IsFinished(S1_unk_D_86002F58_004_000 *arg0) { return arg0->unk_040.unk_08 >= ((arg0->unk_040.unk_04->unk_0A - 1) << 16); }
 
-s32 func_8003EC54(S1_unk_D_86002F58_004_000 *arg0) { s32 value = arg0->unk_040.unk_08 + arg0->unk_040.unk_0C; return (s16)(value >> 16); }
+/* Returns the integer animation frame (position + speed) >> 16 of model arg0's transform animation, the frame the
+ * next step reaches; the inverse of ModelAnim_SetFrame. Operation fully determined by the body. SceneModel_UpdateAnimationState
+ * and the minigames (Furret, Delibird) compare it with frame numbers. */
+s32 ModelAnim_GetFrame(S1_unk_D_86002F58_004_000 *arg0) { s32 value = arg0->unk_040.unk_08 + arg0->unk_040.unk_0C; return (s16)(value >> 16); }
 
 s32 ModelAnim_ResolveEventIndex(s32 arg0, EventIndex* arg1, s32 arg2) { EventIndex* temp_v0 = &arg1[arg2]; s32 ret; if (arg0 < temp_v0->keyCount) { ret = arg0 + temp_v0->baseIndex; } else { ret = (temp_v0->baseIndex + temp_v0->keyCount) - 1; } return ret; }
 
@@ -358,8 +365,8 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
             context->active = 1;
             context->frame = state->unk_08;
             context->data = data;
-            context->indices = func_80003240(data->unk_0C);
-            context->values = func_80003240(data->unk_10);
+            context->indices = Util_ConvertAddrToVirtAddr(data->unk_0C);
+            context->values = Util_ConvertAddrToVirtAddr(data->unk_10);
             if (context->frame < 0) {
                 context->frame = 0;
             }
@@ -371,7 +378,10 @@ void ModelAnim_BeginEventContext(S1_unk_D_86002F58_004_000_054 *state, u16 rende
 
  void ModelAnim_EndEventContext(void) { if (D_80126410 >= 0) { D_80126410--; } }
 
-void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) {
+/* Writes the address of the current event track entry for track `arg2`: entry
+ * index * 12 added to table `arg1`. Same as Stadium 1's
+ * ModelAnim_GetEventAtFrame. */
+void ModelAnim_GetEventAtFrame(s32 *arg0, s32 arg1, s32 arg2) {
     SceneEventContext *record;
     if (D_80126410 < 0) { return; }
     if (D_80126410 >= 2) { return; }
@@ -385,7 +395,7 @@ void func_8003EE20(s32 *arg0, s32 arg1, s32 arg2) {
 void ModelAnim_ClearEventTrack(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_00 = -1; arg0->unk_054.unk_04 = NULL; }
 
 s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2) {
-    S1_unk_D_86002F58_004_000_054_004* temp_v0 = func_80003240(arg2);
+    S1_unk_D_86002F58_004_000_054_004* temp_v0 = Util_ConvertAddrToVirtAddr(arg2);
     S1_unk_D_86002F58_004_000_054* ptr = &arg0->unk_054;
 
     if ((temp_v0 != ptr->unk_04) || (arg1 != ptr->unk_00)) {
@@ -399,9 +409,16 @@ s16 ModelAnim_BindEventTrack(S1_unk_D_86002F58_004_000* arg0, s16 arg1, s32 arg2
 
 void ModelAnim_SetEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) { arg0->unk_054.unk_08 = value - 1; }
 
+/*
+ * Sets bit 0 of the byte at unk_054.unk_02 in a scene object (S1_unk_D_86002F58_004_000).
+ * Called by battle_engine fragment79_380A00.c (func_84111FEC) and by minigame fragments:
+ * pichu_game, togepi_game, cleffa_game (several), and eevee_game (func_86B03628).
+ */
 void func_8003EF60(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 |= 1; }
 
-void func_8003EF70(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 &= (u16)~1; }
+/* Clears event track flag 1 (set by func_8003EF60), so
+ * ModelAnim_BeginEventContext advances the track again. */
+void ModelAnim_ResumeEventTrack(S1_unk_D_86002F58_004_000 *arg0) { arg0->unk_054.unk_02 &= (u16)~1; }
 
 s32 ModelAnim_IsEventFrame(S1_unk_D_86002F58_004_000 *arg0, s16 value) { return value == arg0->unk_054.unk_08 + 1; }
 

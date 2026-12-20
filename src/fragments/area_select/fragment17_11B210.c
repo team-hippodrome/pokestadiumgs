@@ -25,7 +25,7 @@ void AreaSelect_StepLandingEffectSlot(AreaSelectLandingEffectSlot *slot) {
     if (slot->counter < 21) {
         entry = &sLandingEffectFrames[slot->counter];
         slot->unk_04 = 155 - (slot->counter * 155) / 20;
-        slot->resource = func_8004C990(159, entry->resource_id);
+        slot->resource = ResourceManager_GetTexture(159, entry->resource_id);
         slot->unk_10 = entry->unk_04;
         slot->unk_14 = entry->unk_08;
     } else {
@@ -36,7 +36,7 @@ void AreaSelect_StepLandingEffectSlot(AreaSelectLandingEffectSlot *slot) {
 
 /* Preloads texture archive 0x9F and clears the 8-slot landing-effect pool (0xC4 bytes at sLandingEffectPool). */
 void AreaSelect_InitLandingEffectPool(void) {
-    func_8004C8C0(0x9F);
+    ResourceManager_LoadTextureFile(0x9F);
     _bzero(&sLandingEffectPool, 0xC4);
 }
 
@@ -81,7 +81,7 @@ void AreaSelect_DrawLandingEffects(void) {
                 bias = width > 0.0f ? 0.5f : -0.5f;
                 draw_width = (s32)(bias + width);
                 bias = height > 0.0f ? 0.5f : -0.5f;
-                func_8004D1FC((u8 *)texture);
+                Texture_LoadBlock((u8 *)texture);
                 gDPPipeSync(D_800D0510++);
                 gDPSetEnvColor(D_800D0510++, 255, 255, 255, slot->unk_04);
                 func_80044270((s16)(s32)((f32)slot->unk_0C - width / 2),
@@ -219,16 +219,16 @@ void AreaSelect_UpdateSuspendPanelSlideOut(void *arg0) {
 /* mkdraft:AreaSelect_UpdateSuspendPanelSlideOut end */
 
 /* mkdraft:AreaSelect_InitSuspendPrompt begin */
-s32 func_80054E10(void);
+s32 Save_SuspendHeaderIsValid(void);
 
 
-/* Checks if valid suspend data exists via func_80054E10 (relying on $a0 quirk), resets prompt state/result, initializes both panels, and preloads texture banks 82, 81, 285, 121 and message bank 18. */
+/* Checks if valid suspend data exists via Save_SuspendHeaderIsValid (relying on $a0 quirk), resets prompt state/result, initializes both panels, and preloads texture banks 82, 81, 285, 121 and message bank 18. */
 void AreaSelect_InitSuspendPrompt(s32 arg0) {
     u8 *panel;
     AreaSelectSuspendPromptHeader *state = &sSuspendPromptState;
     s32 index;
 
-    if (func_80054E10() != 0) {
+    if (Save_SuspendHeaderIsValid() != 0) {
         sSuspendPrompt = 1;
     } else {
         sSuspendPrompt = 0;
@@ -243,10 +243,10 @@ void AreaSelect_InitSuspendPrompt(s32 arg0) {
         AreaSelect_InitSuspendPanel(panel, index);
         panel += 22;
     }
-    func_8004C8C0(82);
-    func_8004C8C0(81);
-    func_8004C8C0(285);
-    func_8004C8C0(121);
+    ResourceManager_LoadTextureFile(82);
+    ResourceManager_LoadTextureFile(81);
+    ResourceManager_LoadTextureFile(285);
+    ResourceManager_LoadTextureFile(121);
     func_8004C4B0(18);
 }
 /* mkdraft:AreaSelect_InitSuspendPrompt end */
@@ -258,7 +258,7 @@ void AreaSelect_UpdateSuspendPromptOpen(void *arg0) {
     switch (temp_v0) {
     case 0:
         AreaSelect_OpenSuspendPanel((s16 *)((u8 *)arg0 + 0x14));
-        func_800226C0(0xA9);
+        Audio_PlayCue(0xA9);
         break;
     case 2:
         *(s16 *)((u8 *)arg0 + 2) = 2;
@@ -288,25 +288,25 @@ void AreaSelect_UpdateSuspendPromptMenu(void *arg0) {
         }
     }
     if (previous_selection != menu->selection) {
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
     if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) {
         switch (menu->selection) {
         case 0:
             menu->state = 4;
             menu->result = 1;
-            func_800226C0(147);
+            Audio_PlayCue(147);
             break;
         case 1:
             menu->state = 4;
             menu->result = 0;
-            func_800226C0(163);
+            Audio_PlayCue(163);
             break;
         case 2:
             menu->state = 3;
             menu->counter = 0;
             menu->secondary_selection = 1;
-            func_800226C0(16);
+            Audio_PlayCue(16);
             break;
         }
     }
@@ -323,7 +323,7 @@ void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0) {
     switch (*(s16 *)((u8 *)arg0 + 44)) {
     case 0:
         AreaSelect_OpenSuspendPanel((s16 *)((u8 *)arg0 + 42));
-        func_800226C0(166);
+        Audio_PlayCue(166);
         break;
     case 2:
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x800) != 0) {
@@ -339,14 +339,14 @@ void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0) {
             }
         }
         if (previous_selection != menu->secondary_selection) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if ((*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) != 0) {
             if (menu->secondary_selection == 0) {
                 menu->state = 4;
                 menu->result = 0;
                 Save_ResetAndCommitTypedRecord(21, 0);
-                func_800226C0(67);
+                Audio_PlayCue(67);
             } else {
                 return_to_menu = 1;
             }
@@ -359,8 +359,8 @@ void AreaSelect_UpdateSuspendDeleteConfirm(void *arg0) {
         menu->state = 2;
         menu->counter = 0;
         AreaSelect_CloseSuspendPanel((s16 *)((u8 *)arg0 + 42));
-        func_800226C0(3);
-        func_800226C0(168);
+        Audio_PlayCue(3);
+        Audio_PlayCue(168);
         menu->selected_panel = 0;
     }
 }
@@ -436,7 +436,7 @@ void AreaSelect_DrawSuspendPanelBackground(AreaSelectSuspendPanel *panel) {
     s32 height;
     f32 scale;
 
-    texture = (u8 *)func_8004C990(82, 1);
+    texture = (u8 *)ResourceManager_GetTexture(82, 1);
     if (texture == NULL) {
         return;
     }
@@ -447,7 +447,7 @@ void AreaSelect_DrawSuspendPanelBackground(AreaSelectSuspendPanel *panel) {
     if (scale > 0.0f && width > 0 && height > 0) {
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_8004D1FC(texture);
+        Texture_LoadBlock(texture);
         AreaSelect_GetSuspendPanelColors((u8 *)&environment, (u8 *)&primitive, (s16 *)panel);
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, environment.r, environment.g, environment.b, 255);
@@ -477,7 +477,7 @@ s32 AreaSelect_DrawSuspendPanelBorder(AreaSelectSuspendPanel *panel) {
     u8 environment[4];
     u8 primitive[4];
 
-    texture = (u16 *)(u32)func_8004C990(0x51, 1);
+    texture = (u16 *)(u32)ResourceManager_GetTexture(0x51, 1);
     stripWidth = (s32)texture[0] / 4;
     textureHeight = texture[1];
     if (stripWidth == 0) {} // FAKE: empty test; without it the raw/truncated
@@ -487,7 +487,7 @@ s32 AreaSelect_DrawSuspendPanelBorder(AreaSelectSuspendPanel *panel) {
     if (texture != NULL) {
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
-        func_8004D1FC((u8 *)texture);
+        Texture_LoadBlock((u8 *)texture);
 
         originX = panel->offset.x + panel->pos.x;
         originY = panel->offset.y + panel->pos.y;
@@ -532,7 +532,7 @@ void AreaSelect_DrawSuspendInnerFrame(s32 x, s32 y, s32 width, s32 height) {
     s32 tile_width;
     s32 tile_height;
 
-    resource = func_8004C990(81, 0);
+    resource = ResourceManager_GetTexture(81, 0);
     tile_width = ((u16 *)resource)[0];
     tile_height = ((u16 *)resource)[1];
     tile_width /= 4;
@@ -565,13 +565,13 @@ void AreaSelect_DrawSuspendPanelInnerFrames(AreaSelectSuspendPanel *panel) {
         u8 b;
     } environment, primitive;
 
-    resource = func_8004C990(81, 0);
+    resource = ResourceManager_GetTexture(81, 0);
     if (resource != 0) {
         position.x = panel->offset.x + panel->pos.x;
         position.y = panel->offset.y + panel->pos.y;
         gSPDisplayList(D_800D0510++, D_80094E78);
         gDPSetRenderMode(D_800D0510++, 0x0F0A4000, 0);
-        func_8004D1FC((u8 *)resource);
+        Texture_LoadBlock((u8 *)resource);
         AreaSelect_GetSuspendPanelColors((u8 *)&environment, (u8 *)&primitive, (s16 *)panel);
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, environment.r, environment.g, environment.b, 255);
@@ -582,12 +582,12 @@ void AreaSelect_DrawSuspendPanelInnerFrames(AreaSelectSuspendPanel *panel) {
 }
 
 extern s32 func_8004C594(s32, s32);
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8004989C(s32);
-extern void func_800498C4(void);
-extern s32 func_800499EC(void);
+extern void Font_PrintfAligned(s32, s32, s32, s32);
+extern void Font_SetActive(s32, s32);
+extern void Font_SetEnvColor(s32, s32, s32, s32);
+extern void Font_SetLineHeight(s32);
+extern void Font_ResetDrawState(void);
+extern s32 Font_EndDraw(void);
 
 /* Draws panel 0 contents: two #000000 boxes, inner frames, header/footer text ('Suspended battle data exists.', 'CONTINUE?'), 3 options (selected #FFFF00FF, else #FFFFFFFF), hand cursor, and crimson (#D20000FF) suspended-battle details. */
 s32 AreaSelect_DrawSuspendPromptContents(AreaSelectSuspendPanel *panel, s32 arg1) {
@@ -607,48 +607,48 @@ s32 AreaSelect_DrawSuspendPromptContents(AreaSelectSuspendPanel *panel, s32 arg1
     AreaSelect_DrawSuspendPanelInnerFrames(panel);
     if (data[4] != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
-        func_8004D19C(position.x + 0x43, position.y + 0x28, func_8004C990(0x11D, 0), 0, 0);
+        Texture_Draw(position.x + 0x43, position.y + 0x28, ResourceManager_GetTexture(0x11D, 0), 0, 0);
     }
     if (arg1 != 0) {
         Ui_DrawAnimatedTextureMarker(position.x + 0x3C, position.y + sSuspendPromptSelection * 0x16 + 0xB5);
     }
-    func_800498C4();
-    func_800496A4(8, 0);
-    func_8004989C(0x18);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(position.x + 0x36, position.y + 0xA, 0, func_8004C874(0x17, 0x22));
-    func_800495F8(position.x + 0x36, position.y + 0x92, 0, func_8004C874(0x17, 0x23));
-    func_800495F8(position.x + panel->size.x / 2, position.y + 0x105, 1, func_8004C874(0x17, 0x27));
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
+    Font_SetLineHeight(0x18);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(position.x + 0x36, position.y + 0xA, 0, Text_GetString(0x17, 0x22));
+    Font_PrintfAligned(position.x + 0x36, position.y + 0x92, 0, Text_GetString(0x17, 0x23));
+    Font_PrintfAligned(position.x + panel->size.x / 2, position.y + 0x105, 1, Text_GetString(0x17, 0x27));
     for (i = 0; i != 3; i++) {
         if (i == sSuspendPromptSelection) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        func_800495F8(position.x + 0x66, position.y + 0xB4 + i * 0x16, 0, func_8004C874(0x17, sSuspendPromptOptionMsgIds[i]));
+        Font_PrintfAligned(position.x + 0x66, position.y + 0xB4 + i * 0x16, 0, Text_GetString(0x17, sSuspendPromptOptionMsgIds[i]));
     }
-    func_8004972C(0xD2, 0, 0 /* #D20000 */, 0xFF);
-    func_800495F8(position.x + 0x5C, position.y + 0x2A, 0, func_8004C874(0x12, func_8006CEE8(*(u16 *)data)));
-    func_800495F8(position.x + 0x5C, position.y + 0x40, 0, func_8004C874(0x12, func_8006CF70(*(s16 *)(data + 2))));
+    Font_SetEnvColor(0xD2, 0, 0 /* #D20000 */, 0xFF);
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x2A, 0, Text_GetString(0x12, BattleSetup_GetModeNameTextId(*(u16 *)data)));
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x40, 0, Text_GetString(0x12, BattleSetup_GetRoomNameTextId(*(s16 *)(data + 2))));
     text = buf;
-    func_8006D068(text, 0x80, *(u16 *)data, *(s16 *)(data + 2), data[5], data[7]);
-    func_800495F8(position.x + 0x5C, position.y + 0x56, 0, (s32)text);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+    BattleSetup_FormatSuspendLabel(text, 0x80, *(u16 *)data, *(s16 *)(data + 2), data[5], data[7]);
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x56, 0, (s32)text);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     if ((*(u16 *)data & 0xFF00) == 0) {
         func_8004C594(1, data[6]);
-        func_8004C8A0(text, 0x80, 0x17, 0x28);
-        func_800495F8(position.x + 0x139, position.y + 0x6C, 2, (s32)text);
+        Text_FormatString(text, 0x80, 0x17, 0x28);
+        Font_PrintfAligned(position.x + 0x139, position.y + 0x6C, 2, (s32)text);
     }
-    return func_800499EC();
+    return Font_EndDraw();
 }
 
 /* mkdraft:AreaSelect_DrawSuspendDeleteConfirmContents begin */
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8004989C(s32);
-extern void func_800498C4(void);
-extern s32 func_800499EC(void);
+extern void Font_PrintfAligned(s32, s32, s32, s32);
+extern void Font_SetActive(s32, s32);
+extern void Font_SetEnvColor(s32, s32, s32, s32);
+extern void Font_SetLineHeight(s32);
+extern void Font_ResetDrawState(void);
+extern s32 Font_EndDraw(void);
 
 
 /* Draws panel 1 contents: hand cursor marker (when active), 'Suspended battle data will be deleted. Is this OK?' (archive 0x17:0x1E), and 'Yes'/'No' options. */
@@ -664,23 +664,23 @@ s32 AreaSelect_DrawSuspendDeleteConfirmContents(AreaSelectSuspendPanel *panel, s
     if (arg1 != 0) {
         Ui_DrawAnimatedTextureMarker(position.x + 0xC0, position.y + sSuspendDeleteSelection * 0x1B + 0x4E);
     }
-    func_800498C4();
-    func_800496A4(8, 0);
-    func_8004989C(0x18);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(position.x + panel->size.x / 2, position.y + 0x11, 1,
-                  func_8004C874(0x17, 0x1E));
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
+    Font_SetLineHeight(0x18);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(position.x + panel->size.x / 2, position.y + 0x11, 1,
+                  Text_GetString(0x17, 0x1E));
     for (var_s1 = &sSuspendDeleteOptionMsgIds, var_s0 = 0, var_s2 = position.y + 0x4A;
          var_s0 != 2;
          var_s0++, var_s1++, var_s2 += 0x1B) {
         if (var_s0 == (*D_82210C3C_ptr)) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        func_800495F8(position.x + 0xEA, var_s2, 0, func_8004C874(0x17, *var_s1));
+        Font_PrintfAligned(position.x + 0xEA, var_s2, 0, Text_GetString(0x17, *var_s1));
     }
-    return func_800499EC();
+    return Font_EndDraw();
 }
 /* mkdraft:AreaSelect_DrawSuspendDeleteConfirmContents end */
 

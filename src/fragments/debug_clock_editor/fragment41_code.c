@@ -27,7 +27,7 @@ void func_88C00020(Frag41_Input *arg0) {
 }
 
 extern s32 GbSave_SetRelativeRtcTime(u8 port, u16 days, u8 hours, u8 minutes, u8 seconds);
-extern void func_8005F620(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
+extern void GbSave_WriteClock(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4);
 
 // View of the play clock at the top of Frag41_State: days/hours/minutes/seconds at
 // 0x0-0x4, the last tick at 0x8, the sub-second frame counter at 0xC, and the edit
@@ -40,10 +40,10 @@ s32 func_88C00084(void) {
 
     result = 0;
     if (D_80087200->buttonsPressed & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         result = 1;
     } else if (D_80087200->buttonsPressed & 0x8000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (D_88C01A60->unk28 != 1) {
             GbSave_SetRelativeRtcTime(0, D_88C01A60->unk20, D_88C01A60->unk22, D_88C01A60->unk23, D_88C01A60->unk24);
         }
@@ -54,12 +54,12 @@ s32 func_88C00084(void) {
         ((Frag41_Rtc *)D_88C01A60)->unk08 = *(u32 *)((u8 *)&D_800CDA34 + 0x20);
         ((Frag41_Rtc *)D_88C01A60)->unk0C = 0;
     } else if (D_80087200->buttonsPressed & 0x1000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         D_88C01A60->unk20 = D_88C01A60->unk2E;
     } else if (D_80087204->buttonsPressed & 0x1000) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         if (D_88C01A60->unk28 != 1) {
-            func_8005F620(0, 0x1FF, 23, 59, 59);
+            GbSave_WriteClock(0, 0x1FF, 23, 59, 59);
         }
         ((Frag41_Rtc *)D_88C01A60)->unk00 = D_88C01A60->unk20 = D_88C01A60->unk2E;
         D_88C01A60->unk22 = 23;
@@ -74,14 +74,14 @@ s32 func_88C00084(void) {
         input = Input_GetRepeatedDPad();
         switch (input) {
         case 0x800:
-            func_800226C0(1);
+            Audio_PlayCue(1);
             D_88C01A60->unk26 -= 1;
             if (D_88C01A60->unk26 < 0) {
                 D_88C01A60->unk26 = 3;
             }
             break;
         case 0x400:
-            func_800226C0(1);
+            Audio_PlayCue(1);
             D_88C01A60->unk26 += 1;
             if (D_88C01A60->unk26 >= 4) {
                 D_88C01A60->unk26 = 0;
@@ -91,25 +91,25 @@ s32 func_88C00084(void) {
             switch (D_88C01A60->unk26) {
             case 0:
                 if (D_88C01A60->unk20 != ((Frag41_Rtc *)D_88C01A60)->unk2C) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk20 -= 1;
                 }
                 break;
             case 1:
                 if (D_88C01A60->unk22 != 0) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk22 -= 1;
                 }
                 break;
             case 2:
                 if (D_88C01A60->unk23 != 0) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk23 -= 1;
                 }
                 break;
             case 3:
                 if (D_88C01A60->unk24 != 0) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk24 -= 1;
                 }
                 break;
@@ -119,25 +119,25 @@ s32 func_88C00084(void) {
             switch (D_88C01A60->unk26) {
             case 0:
                 if (D_88C01A60->unk20 != D_88C01A60->unk2E) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk20 += 1;
                 }
                 break;
             case 1:
                 if (D_88C01A60->unk22 != 23) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk22 += 1;
                 }
                 break;
             case 2:
                 if (D_88C01A60->unk23 != 59) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk23 += 1;
                 }
                 break;
             case 3:
                 if (D_88C01A60->unk24 != 59) {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                     D_88C01A60->unk24 += 1;
                 }
                 break;
@@ -164,54 +164,54 @@ s32 func_88C00084(void) {
 
 void func_88C006B8(void) {
     func_80007444(&D_800D0510, 50, 90, 293, 155, 0x7C67);
-    func_800498C4();
-    func_800496A4(16, 2);
-    func_8004972C(0x32, 0x80, 0xFF, 0xFF);
-    func_800495F8(60, 100, 0, D_88C01924);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(40, 260, 0, D_88C01934);
-    func_800495F8(40, 290, 0, D_88C01964, D_88C01A60->unk2E);
-    func_800495F8(40, 320, 0, D_88C01988);
-    func_8004972C(0xFF, 0x64, 0x64, 0xFF);
-    func_800495F8(50, 360, 0, D_88C019C4);
-    func_800495F8(50, 390, 0, D_88C019F4);
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(16, 2);
+    Font_SetEnvColor(0x32, 0x80, 0xFF, 0xFF);
+    Font_PrintfAligned(60, 100, 0, D_88C01924);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(40, 260, 0, D_88C01934);
+    Font_PrintfAligned(40, 290, 0, D_88C01964, D_88C01A60->unk2E);
+    Font_PrintfAligned(40, 320, 0, D_88C01988);
+    Font_SetEnvColor(0xFF, 0x64, 0x64, 0xFF);
+    Font_PrintfAligned(50, 360, 0, D_88C019C4);
+    Font_PrintfAligned(50, 390, 0, D_88C019F4);
+    Font_SetActive(8, 1);
     if (D_88C01A60->unk28 == 2) {
-        func_8004972C(0xFF, 0, 0, 0xFF);
-        func_800495F8(590, 200, 2, D_88C019F8);
-        func_800495F8(590, 220, 2, D_88C01A08);
+        Font_SetEnvColor(0xFF, 0, 0, 0xFF);
+        Font_PrintfAligned(590, 200, 2, D_88C019F8);
+        Font_PrintfAligned(590, 220, 2, D_88C01A08);
     }
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(60, 140, 0, D_88C01A1C);
-    func_800495F8(60, 165, 0, D_88C01A20);
-    func_800495F8(60, 190, 0, D_88C01A28);
-    func_800495F8(60, 215, 0, D_88C01A30);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(60, 140, 0, D_88C01A1C);
+    Font_PrintfAligned(60, 165, 0, D_88C01A20);
+    Font_PrintfAligned(60, 190, 0, D_88C01A28);
+    Font_PrintfAligned(60, 215, 0, D_88C01A30);
     if (D_88C01A60->unk26 == 0) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 140, 2, D_88C01A38, D_88C01A60->unk20);
-    func_800495F8(200, 140, 0, D_88C01830[D_88C01A60->unk20 % 7]);
+    Font_PrintfAligned(190, 140, 2, D_88C01A38, D_88C01A60->unk20);
+    Font_PrintfAligned(200, 140, 0, D_88C01830[D_88C01A60->unk20 % 7]);
     if (D_88C01A60->unk26 == 1) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 165, 2, D_88C01A3C, D_88C01A60->unk22);
+    Font_PrintfAligned(190, 165, 2, D_88C01A3C, D_88C01A60->unk22);
     if (D_88C01A60->unk26 == 2) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 190, 2, D_88C01A40, D_88C01A60->unk23);
+    Font_PrintfAligned(190, 190, 2, D_88C01A40, D_88C01A60->unk23);
     if (D_88C01A60->unk26 == 3) {
-        func_8004972C(0xFF, 0xFF, 0, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
     } else {
-        func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+        Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 215, 2, D_88C01A44, D_88C01A60->unk24);
-    func_800499EC();
+    Font_PrintfAligned(190, 215, 2, D_88C01A44, D_88C01A60->unk24);
+    Font_EndDraw();
 }
 
 /* mkdraft:func_88C00AB0 begin */
@@ -241,16 +241,16 @@ void func_88C00AB0(s32 arg0) {
     }
     clk->unk08 = now;
 
-    // func_80001FF0 returns the frame rate, so unk0C accumulates the frames since
+    // Display_GetRefreshRate returns the frame rate, so unk0C accumulates the frames since
     // the last whole second and a full period of them advances the seconds counter.
-    period = func_80001FF0();
+    period = Display_GetRefreshRate();
     if (clk->unk0C < period) {
         return;
     }
     if (arg0 == 1) {
-        func_800226C0(0x155);
+        Audio_PlayCue(0x155);
     }
-    clk->unk0C = (u16)(clk->unk0C - func_80001FF0());
+    clk->unk0C = (u16)(clk->unk0C - Display_GetRefreshRate());
 
     if (++clk->unk04 >= 0x3C) {
         clk->unk04 -= 0x3C;
@@ -304,7 +304,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
     s32 sp44;
     s16 *dims;
 
-    dims = (s16 *)func_8000731C();
+    dims = (s16 *)GfxImage_GetCurrent();
     sp50 = Gfx_AllocDisplayList(0x40);
     sp4C = Gfx_AllocDisplayList(0x40);
     sp48 = Gfx_AllocDisplayList(0x10);
@@ -338,7 +338,7 @@ void func_88C00CE4(f32 arg0, s32 arg1) {
         break;
     }
     gSPPerspNormalize(D_800D0510++, 0xFFFF);
-    func_8004D1FC(func_8004C990(0x1C1, sp44));
+    Texture_LoadBlock(ResourceManager_GetTexture(0x1C1, sp44));
     gSPMatrix(D_800D0510++, (u32)sp50 & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
     gSPMatrix(D_800D0510++, (u32)sp4C & 0x1FFFFFFF, G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_MODELVIEW);
     gSPVertex(D_800D0510++, (u32)D_88C01850 & 0x1FFFFFFF, 4, 0);
@@ -362,30 +362,30 @@ void func_88C0107C(s32 arg0) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 1);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(0x1C3, 0x2D, func_8004C990(0x1C3, 0), 0, 0);
+    Texture_Draw(0x1C3, 0x2D, ResourceManager_GetTexture(0x1C3, 0), 0, 0);
     func_88C00CE4(((f32) state->unk02 + (f32) state->unk03 / 60.0f) * -360.0f / 12.0f, 0);
     func_88C00CE4(((f32) state->unk03 + (f32) state->unk04 / 60.0f) * -360.0f / 60.0f, 1);
     func_88C00CE4((f32) state->unk04 * -360.0f / 60.0f, 2);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(0x203, 0x5C, func_8004C990(0x1C1, 0), 0, 0);
+    Texture_Draw(0x203, 0x5C, ResourceManager_GetTexture(0x1C1, 0), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetCombine(D_800D0510++, 0xFC30FE61, 0x55FEF379);
     gDPSetPrimColor(D_800D0510++, 0, 0, D_88C01890[index].r, D_88C01890[index].g, D_88C01890[index].b, 255);
     gDPSetEnvColor(D_800D0510++, D_88C018A8[index].r, D_88C018A8[index].g, D_88C018A8[index].b, 255);
-    func_8004D19C(0x1DE, 0x9B, func_8004C990(0x1C5, D_88C018C0[index]), 0, 0);
+    Texture_Draw(0x1DE, 0x9B, ResourceManager_GetTexture(0x1C5, D_88C018C0[index]), 0, 0);
     func_88C006B8();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_88C01398(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88C01A50 / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88C01A50 / 2);
     StageFade_StartFromOpaque(count);
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88C0107C(0);
             i++;
         } while (i != count);
@@ -397,23 +397,23 @@ void func_88C01494(void) {
     s32 done;
 
     do {
-        func_80064D28();
+        Game_ReadInputs();
         done = func_88C00084();
         func_88C0107C(1);
     } while (done == 0);
 }
 
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 void func_88C014D8(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88C01A54 / 2);
-    func_800225C4(count * 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88C01A54 / 2);
+    Audio_FadeOutMusic(count * 2);
     StageFade_StartFromTransparent(count);
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88C0107C(2);
             i++;
         } while (i != count);
@@ -421,18 +421,18 @@ void func_88C014D8(void) {
 }
 
 /* mkdraft:func_88C015DC begin */
-extern void func_8005A014(s32);
-extern void func_8005A034(s32);
+extern void GbSave_LoadMainSaveBuffer(s32);
+extern void GbSave_LoadMailAndGiftBlock(s32);
 extern s32 func_8005D92C(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
-extern s32 func_8005F3B0(s32, s32, s32, s32, s32);
+extern s32 GbSave_ReadClock(s32, s32, s32, s32, s32);
 
 // Fields func_88C015DC writes into the 0x30-byte block D_88C01A60 points at.
 // Frag41_State (above) names the 0x20-0x2E words for func_88C00020 and
 // func_88C006B8; this view adds the RTC fields at 0x00-0x04 and 0x10-0x14 and
 // the 0x08/0x0C timestamp.
 
-// FAKE: func_8005F3B0 is void in src/585D0.c. Declaring the s32 return type here
+// FAKE: GbSave_ReadClock is void in src/585D0.c. Declaring the s32 return type here
 // is what reproduces the target's argument staging; with void it scores 255.
 
 
@@ -442,13 +442,13 @@ void func_88C015DC(void) {
     s32 rtc_status;
     s32 status;
 
-    func_80057908(0);
-    func_8005A014(0);
-    func_8005A034(0);
+    GbPak_EnablePullShutdown(0);
+    GbSave_LoadMainSaveBuffer(0);
+    GbSave_LoadMailAndGiftBlock(0);
     D_88C01A60 = Util_Malloc(0x30);
-    func_8004C8C0(0x1C3);
-    func_8004C8C0(0x1C1);
-    func_8004C8C0(0x1C5);
+    ResourceManager_LoadTextureFile(0x1C3);
+    ResourceManager_LoadTextureFile(0x1C1);
+    ResourceManager_LoadTextureFile(0x1C5);
     D_88C01A60->unk28 = 0;
     // The block is cached here, but the stores at 0x10-0x14 and the two 0x28
     // reads below reload D_88C01A60 from the global.
@@ -465,7 +465,7 @@ void func_88C015DC(void) {
         D_88C01A60->unk2E = 0x1FF;
         status = D_88C01A60->unk28;
         if (D_88C01A60->unk28 != 2) {
-            func_8005F3B0(0, (s32) &((Frag41_SaveState *) D_88C01A60)->unk10, (s32) &((Frag41_SaveState *) D_88C01A60)->unk12,
+            GbSave_ReadClock(0, (s32) &((Frag41_SaveState *) D_88C01A60)->unk10, (s32) &((Frag41_SaveState *) D_88C01A60)->unk12,
                           (s32) &((Frag41_SaveState *) D_88C01A60)->unk13, (s32) &((Frag41_SaveState *) D_88C01A60)->unk14);
             day_delta = (state->unk00 - ((Frag41_SaveState *) D_88C01A60)->unk10) & 0xFF;
             ((Frag41_SaveState *) D_88C01A60)->unk2C = day_delta;
@@ -492,19 +492,19 @@ s32 fragment41_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x434C4544);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
-    func_80047588(0x18, 0);
+    ResourceManager_Init(3);
+    Font_Init(0x18, 0);
     func_88C015DC();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_88C01398();
     func_88C01494();
     func_88C014D8();
-    func_80008574();
+    StageContext_Deactivate();
     Util_Free((s32) D_88C01A60);
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
-    func_80057944(0U);
+    GbPak_DisablePullShutdown(0U);
     main_pool_pop_state(0x434C4544);
     return 0;
 }

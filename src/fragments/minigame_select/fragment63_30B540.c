@@ -16,33 +16,33 @@ extern void func_87E10F2C(s32);
 extern void func_87E0168C(s32, s32, s32);
 
 
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
-extern void func_80055948(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
+extern void Save_EnsureBankLoaded(s32);
 void func_87E07BD0(void) {
     u16 sp18[4];
 
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_8005493C(&sp18[0]);
     sp18[0] |= 4;
     func_80054974(&sp18[0]);
-    func_80051D64(0x14, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushBank(3);
 }
 
-extern void func_80055948(s32);
-extern void func_80051D64(s32, s32);
-extern void func_80054E48(s32);
+extern void Save_EnsureBankLoaded(s32);
+extern void Save_CommitTypedRecord(s32, s32);
+extern void Save_FlushBank(s32);
 void func_87E07C20(s32 arg0) {
     u16 sp18[4];
 
     main_pool_push_state(0x4D475346);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_8005493C(&sp18[0]);
     sp18[0] |= arg0;
     func_80054974(&sp18[0]);
-    func_80051D64(0x14, 0);
-    func_80054E48(3);
+    Save_CommitTypedRecord(0x14, 0);
+    Save_FlushBank(3);
     main_pool_pop_state(0x4D475346);
 }
 
@@ -66,7 +66,7 @@ void func_87E07CD0(void) {
     s32 *q;
     p = &D_87E1A1F8;
     q = &D_87E1A1FC;
-    if (func_8003514C() != 0) {
+    if (Game_GetLanguageMode() != 0) {
         value = *(u16 *)((u8 *)D_80087200 + 8);
         if (value != 0) {
             var_v1 = value;
@@ -339,20 +339,20 @@ void func_87E082E4(F63_088E0_Owner *arg0, s32 arg1) {
 }
 
 extern s32 func_8005DED8(s32);
-extern s32 func_80060368(s32);
-extern void func_80060538(s32, s32);
+extern s32 GbSave_GetCoins(s32);
+extern void GbSave_SetCoins(s32, s32);
 s32 func_87E0835C(F63_088E0_Owner *arg0, s32 arg1) {
     s32 sp1C = 0;
     s32 var_a1;
     if (func_8005DED8(arg1) != 0) {
         sp1C = 1;
-        var_a1 = func_80060368(arg1);
+        var_a1 = GbSave_GetCoins(arg1);
         var_a1 += arg0->data->unk_2188.unk_00;
         var_a1 &= 0xFFFF;
         if (var_a1 >= 0x2710) {
             var_a1 = 0x270F;
         }
-        func_80060538(arg1, var_a1);
+        GbSave_SetCoins(arg1, var_a1);
     }
     return sp1C;
 }
@@ -618,7 +618,7 @@ void func_87E08B90(s32 arg0) {
     main_pool_pop_state(0x434D4C42);
 }
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
     main_pool_push_state(0x4D47434D);
     arg0->unk_1C = 0;
@@ -637,10 +637,10 @@ void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
         func_87E015C0(1);
         if (func_87E07E08(arg0->data) != 0) {
             func_87E088E0((F63_088E0_Owner *)arg0);
-            func_80021ED8(77);
+            Audio_PlayMusic(77);
             break;
         }
-        func_80021ED8(77);
+        Audio_PlayMusic(77);
         func_87E08844(arg0, 0);
         // func_87E0D41C forwards this pointer to func_87E0D18C, which reads its 0x1C node list.
         //@src/fragments/63/fragment63_310270.c
@@ -650,7 +650,7 @@ void func_87E08BEC(F63_088E0_Owner *arg0, void *arg1) {
 }
 
 extern s32 func_87E0B0EC(s32);
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 // State 0: the target-score picker.
 void func_87E08CD8(s32 arg0) {
     s32 sp24;
@@ -665,7 +665,7 @@ void func_87E08CD8(s32 arg0) {
                 func_87E08B14(arg0);
                 func_87E08844(arg0, 1);
                 func_87E015C0(1);
-                func_80021ED8(0x4D);
+                Audio_PlayMusic(0x4D);
             }
         } else {
             func_87E082E4((void *)arg0, 2);
@@ -778,14 +778,14 @@ void func_87E08EF0(void *arg0) {
             func_87E10EA8(*(s32 *)((u8 *)arg0 + 0x88));
             func_87E10F2C(0);
             if (*(u32 *)((u8 *)arg0 + 0x7B8) >= 16) {
-                // Rounds func_80001FF0() to the nearest integer, halves away from
-                // zero. The test and both arms each call func_80001FF0() again, so
+                // Rounds Display_GetRefreshRate() to the nearest integer, halves away from
+                // zero. The test and both arms each call Display_GetRefreshRate() again, so
                 // one rounded value costs three calls.
                 // FAKE: multiplying by (f32)1 is an identity; IDO emits it as mul.s.
                 if (func_87E08E8C((u8 *)arg0, *(s8 *)((u8 *)arg0 + 0x494),
-                        (((f32)func_80001FF0() * (f32)1) >= 0.0f)
-                            ? (s32)(((f32)func_80001FF0() * (f32)1) + 0.5f)
-                            : (s32)(((f32)func_80001FF0() * (f32)1) - 0.5f)) != 0) {
+                        (((f32)Display_GetRefreshRate() * (f32)1) >= 0.0f)
+                            ? (s32)(((f32)Display_GetRefreshRate() * (f32)1) + 0.5f)
+                            : (s32)(((f32)Display_GetRefreshRate() * (f32)1) - 0.5f)) != 0) {
                     *(s32 *)((u8 *)arg0 + 8) = 3;
                     *(u32 *)((u8 *)arg0 + 0x7B8) = 0;
                     func_87E10F50(-1);
@@ -859,9 +859,9 @@ void func_87E08EF0(void *arg0) {
                 func_87E10F50(0);
                 // FAKE: (f32)1 is an identity multiplier; IDO emits it as mul.s.
                 if (func_87E08E8C((u8 *)arg0, *(s8 *)((u8 *)arg0 + 0x494),
-                        (((f32)func_80001FF0() * (f32)1) >= 0.0f)
-                            ? (s32)(((f32)func_80001FF0() * (f32)1) + 0.5f)
-                            : (s32)(((f32)func_80001FF0() * (f32)1) - 0.5f)) != 0) {
+                        (((f32)Display_GetRefreshRate() * (f32)1) >= 0.0f)
+                            ? (s32)(((f32)Display_GetRefreshRate() * (f32)1) + 0.5f)
+                            : (s32)(((f32)Display_GetRefreshRate() * (f32)1) - 0.5f)) != 0) {
                     func_87E0C608((u8 *)arg0 + 0x60, *(s32 *)((u8 *)arg0 + 0x1C));
                     func_87E0D73C((u8 *)arg0 + 0x8C);
                     func_87E12CB8((s32)((u8 *)arg0 + 0x628));
@@ -926,10 +926,10 @@ void func_87E09514(F63_088E0_Owner *arg0) {
         func_87E085CC((u8 *) p, temp_v0);
         return;
     }
-    if (((f32) func_80001FF0() * 0.5f) >= 0.0f) {
-        var_a2 = (s32) (((f32) func_80001FF0() / 2.0f) + 0.5f);
+    if (((f32) Display_GetRefreshRate() * 0.5f) >= 0.0f) {
+        var_a2 = (s32) (((f32) Display_GetRefreshRate() / 2.0f) + 0.5f);
     } else {
-        var_a2 = (s32) (((f32) func_80001FF0() / 2.0f) - 0.5f);
+        var_a2 = (s32) (((f32) Display_GetRefreshRate() / 2.0f) - 0.5f);
     }
     if (func_87E08E8C((u8 *) arg0, sp18, var_a2) != 0) {
         func_87E0C4B4(arg0->widget60);
@@ -975,21 +975,21 @@ void func_87E09654(F63_088E0_Owner *arg0) {
     if (sp44 == 0) {
         switch (arg0->mode) {
         case 4:
-            if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-                sp34 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
+            if (((f32) Display_GetRefreshRate() * 0.33333334f) >= 0.0f) {
+                sp34 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) + 0.5f);
             } else {
-                sp34 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+                sp34 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) - 0.5f);
             }
-            if (((f32) func_80001FF0() * 0.16666667f) >= 0.0f) {
-                var_a2 = (s32) (((f32) func_80001FF0() * 0.16666667f) + 0.5f);
+            if (((f32) Display_GetRefreshRate() * 0.16666667f) >= 0.0f) {
+                var_a2 = (s32) (((f32) Display_GetRefreshRate() * 0.16666667f) + 0.5f);
             } else {
-                var_a2 = (s32) (((f32) func_80001FF0() * 0.16666667f) - 0.5f);
+                var_a2 = (s32) (((f32) Display_GetRefreshRate() * 0.16666667f) - 0.5f);
             }
             if ((u32) (var_a2 + sp34) < arg0->unk_7B8) {
-                if (((f32) func_80001FF0() * 1.65f) >= 0.0f) {
-                    var_a2 = (s32) (((f32) func_80001FF0() * 1.65f) + 0.5f);
+                if (((f32) Display_GetRefreshRate() * 1.65f) >= 0.0f) {
+                    var_a2 = (s32) (((f32) Display_GetRefreshRate() * 1.65f) + 0.5f);
                 } else {
-                    var_a2 = (s32) (((f32) func_80001FF0() * 1.65f) - 0.5f);
+                    var_a2 = (s32) (((f32) Display_GetRefreshRate() * 1.65f) - 0.5f);
                 }
                 if (func_87E08E8C(arg0, sp3C, (u32) var_a2) != 0) {
                     goto block_18;
@@ -997,10 +997,10 @@ void func_87E09654(F63_088E0_Owner *arg0) {
             }
             // FAKE: multiplying by the int literal 1 is an arithmetic nop that makes IDO emit the
             // target's mul.s by 1.0f; diff score 995 without the three `* 1` factors.
-            if (((f32) func_80001FF0() * 1) >= 0.0f) {
-                var_v1 = (s32) (((f32) func_80001FF0() * 1) + 0.5f);
+            if (((f32) Display_GetRefreshRate() * 1) >= 0.0f) {
+                var_v1 = (s32) (((f32) Display_GetRefreshRate() * 1) + 0.5f);
             } else {
-                var_v1 = (s32) (((f32) func_80001FF0() * 1) - 0.5f);
+                var_v1 = (s32) (((f32) Display_GetRefreshRate() * 1) - 0.5f);
             }
             if ((u32) var_v1 < arg0->unk_7B8) {
 block_18:
@@ -1047,10 +1047,10 @@ block_18:
             }
             break;
         case 2:
-            if (((f32) func_80001FF0() * 0.5f) >= 0.0f) {
-                var_a2 = (s32) (((f32) func_80001FF0() * 0.5f) + 0.5f);
+            if (((f32) Display_GetRefreshRate() * 0.5f) >= 0.0f) {
+                var_a2 = (s32) (((f32) Display_GetRefreshRate() * 0.5f) + 0.5f);
             } else {
-                var_a2 = (s32) (((f32) func_80001FF0() * 0.5f) - 0.5f);
+                var_a2 = (s32) (((f32) Display_GetRefreshRate() * 0.5f) - 0.5f);
             }
             if (func_87E08E8C(arg0, sp3C, (u32) var_a2) != 0) {
                 func_87E0C4B4(arg0->widget60);
@@ -1106,7 +1106,7 @@ s32 func_87E09BDC(void *arg0, s32 arg1) {
     return func_87E08E8C(arg0, var_a1, arg1);
 }
 
-extern void func_80027774(u16, u8);
+extern void Audio_PlaySoundWithDuration(u16, u8);
 extern void func_800279C4(s32);
 extern s32 func_87E0E88C(void *);
 extern void func_87E15478(s32);
@@ -1122,22 +1122,22 @@ void func_87E09C20(s32 arg0) {
     var_v1 = func_87E0E88C((u8 *)arg0 + 0x8C);
     if ((sp2C == 0) && (var_v1 == 0)) {
         if (*(u32 *)((u8 *)arg0 + 0x7B8) == 1) {
-            func_80021ED8(0x39);
-            func_80027774(0xCA0F, 0x24);
+            Audio_PlayMusic(0x39);
+            Audio_PlaySoundWithDuration(0xCA0F, 0x24);
         }
-        if (((f32) func_80001FF0() * 1.4333333f) >= 0.0f) {
-            var_v1 = (s32) (((f32) func_80001FF0() * 1.4333333f) + 0.5f);
+        if (((f32) Display_GetRefreshRate() * 1.4333333f) >= 0.0f) {
+            var_v1 = (s32) (((f32) Display_GetRefreshRate() * 1.4333333f) + 0.5f);
         } else {
-            var_v1 = (s32) (((f32) func_80001FF0() * 1.4333333f) - 0.5f);
+            var_v1 = (s32) (((f32) Display_GetRefreshRate() * 1.4333333f) - 0.5f);
         }
         if (var_v1 == *(u32 *)((u8 *)arg0 + 0x7B8)) {
             func_87E15478(arg0 + 0x644);
             func_87E0168C(3, 0xFA, 0x1E);
         }
-        if (((f32) func_80001FF0() * 2.8f) >= 0.0f) {
-            var_v1_2 = (s32) (((f32) func_80001FF0() * 2.8f) + 0.5f);
+        if (((f32) Display_GetRefreshRate() * 2.8f) >= 0.0f) {
+            var_v1_2 = (s32) (((f32) Display_GetRefreshRate() * 2.8f) + 0.5f);
         } else {
-            var_v1_2 = (s32) (((f32) func_80001FF0() * 2.8f) - 0.5f);
+            var_v1_2 = (s32) (((f32) Display_GetRefreshRate() * 2.8f) - 0.5f);
         }
         if ((u32) var_v1_2 < *(u32 *)((u8 *)arg0 + 0x7B8)) {
             *(u32 *)((u8 *)arg0 + 0x7B8) = 0;
@@ -1174,7 +1174,7 @@ void func_87E09C20(s32 arg0) {
                 break;
             }
             func_800279C4(0xCF02);
-            func_80021ED8(0x4F);
+            Audio_PlayMusic(0x4F);
         }
     } else {
         *(u32 *)((u8 *)arg0 + 0x7B8) = 0;
@@ -1191,7 +1191,7 @@ void func_87E09F20(u8 *arg0) {
     s32 param;
     u8 *panel;
     s32 delay;
-    if (*(u32 *)(arg0 + 1976) == 120) func_80021ED8(80);
+    if (*(u32 *)(arg0 + 1976) == 120) Audio_PlayMusic(80);
     if (*(u32 *)(arg0 + 1976) == 20) {
         variation = *(s32 *)(arg0 + 20);
         switch (variation) {
@@ -1211,15 +1211,15 @@ void func_87E09F20(u8 *arg0) {
         param = ListSlots_UpdateState(arg0 + 140);
         if (update == 0 && param == 0 && *(u32 *)(arg0 + 1976) >= 121) {
             func_87E10F50(0);
-            if ((f32)func_80001FF0() * (f32)2 >= 0.0f) {
-                delay = (s32)((f32)func_80001FF0() * (f32)2 + 0.5f);
+            if ((f32)Display_GetRefreshRate() * (f32)2 >= 0.0f) {
+                delay = (s32)((f32)Display_GetRefreshRate() * (f32)2 + 0.5f);
             } else {
-                delay = (s32)((f32)func_80001FF0() * (f32)2 - 0.5f);
+                delay = (s32)((f32)Display_GetRefreshRate() * (f32)2 - 0.5f);
             }
-            if ((f32)func_80001FF0() * (f32)0.5 >= 0.0f) {
-                variation = (s32)((f32)func_80001FF0() * (f32)0.5 + 0.5f);
+            if ((f32)Display_GetRefreshRate() * (f32)0.5 >= 0.0f) {
+                variation = (s32)((f32)Display_GetRefreshRate() * (f32)0.5 + 0.5f);
             } else {
-                variation = (s32)((f32)func_80001FF0() * (f32)0.5 - 0.5f);
+                variation = (s32)((f32)Display_GetRefreshRate() * (f32)0.5 - 0.5f);
             }
             if (func_87E09BDC(arg0, variation * 2 + delay)) {
                 *(u32 *)(arg0 + 1976) = 0;
@@ -1291,28 +1291,28 @@ void func_87E0A2D4(void *arg0) {
     func_87E0C664((s32 *)((u8 *)arg0 + 96));
     ListSlots_UpdateState((u8 *)arg0 + 140);
     if (*(s32 *)((u8 *)arg0 + 20) == 5) {
-        if ((f32)func_80001FF0() * 2 >= 0.0f) {
-            threshold = (s32)((f32)func_80001FF0() * 2 + 0.5f);
+        if ((f32)Display_GetRefreshRate() * 2 >= 0.0f) {
+            threshold = (s32)((f32)Display_GetRefreshRate() * 2 + 0.5f);
         } else {
-            threshold = (s32)((f32)func_80001FF0() * 2 - 0.5f);
+            threshold = (s32)((f32)Display_GetRefreshRate() * 2 - 0.5f);
         }
         if (threshold == *(u32 *)((u8 *)arg0 + 1976)) {
-            func_80021ED8(80);
+            Audio_PlayMusic(80);
         }
     }
-    if ((f32)func_80001FF0() * 0.5f >= 0.0f) {
-        threshold = (s32)((f32)func_80001FF0() * 0.5f + 0.5f);
+    if ((f32)Display_GetRefreshRate() * 0.5f >= 0.0f) {
+        threshold = (s32)((f32)Display_GetRefreshRate() * 0.5f + 0.5f);
     } else {
-        threshold = (s32)((f32)func_80001FF0() * 0.5f - 0.5f);
+        threshold = (s32)((f32)Display_GetRefreshRate() * 0.5f - 0.5f);
     }
     if ((u32)threshold < *(u32 *)((u8 *)arg0 + 1976)) {
         //!bug: func_87E07ED8 can return -1; the shift count is not checked.
         if (*(u8 *)(*(u8 **)((u8 *)arg0 + 32) + 8578) &
             (1 << func_87E07ED8(*(s32 *)((u8 *)arg0 + 32)))) {
-            if ((f32)func_80001FF0() * 2.5f >= 0.0f) {
-                threshold = (s32)((f32)func_80001FF0() * 2.5f + 0.5f);
+            if ((f32)Display_GetRefreshRate() * 2.5f >= 0.0f) {
+                threshold = (s32)((f32)Display_GetRefreshRate() * 2.5f + 0.5f);
             } else {
-                threshold = (s32)((f32)func_80001FF0() * 2.5f - 0.5f);
+                threshold = (s32)((f32)Display_GetRefreshRate() * 2.5f - 0.5f);
             }
             result = func_87E09BDC(arg0, threshold);
         } else {
@@ -1321,7 +1321,7 @@ void func_87E0A2D4(void *arg0) {
         if (result != 0) {
             *(s32 *)((u8 *)arg0 + 4) = 8;
             func_800279C4(0xCF02);
-            func_80021ED8(72);
+            Audio_PlayMusic(72);
             func_87E10F50(-1);
             func_87E10EA8(-1);
             func_87E10F2C(-1);

@@ -2,7 +2,9 @@
 #include "26850.h"
 
 
-void func_80025C50(u32 arg0) {
+/* Sends sound output mode `arg0` (0..4, from the saved options at boot) with
+ * audio command 0xF0; mode 4 also sets D_80090B90. */
+void Audio_SetSoundMode(u32 arg0) {
     if (arg0 < 5U) {
         if (arg0 == 4) {
             D_80090B90 = 1;
@@ -13,11 +15,14 @@ void func_80025C50(u32 arg0) {
     }
 }
 
-s32 func_80025C9C(void) {
+/* Forwards to AudioThread_PreNMIInternal before a reset. */
+s32 Audio_PreNMI(void) {
     return AudioThread_PreNMIInternal();
 }
 
-void func_80025CBC(s32 arg0) {
+/* Disables the audio command queue, then fades out all five sequence players
+ * over `arg0` * 3 frames (command 0x83). */
+void Audio_FadeOutAll(s32 arg0) {
     s32 temp_s0;
 
     func_8002B1A0();
@@ -32,11 +37,16 @@ void func_80025CBC(s32 arg0) {
     D_80090B9C = 0;
 }
 
-s32 func_80025D44(void) {
+/* Returns the number of notes playing. Callers wait for 0 before switching
+ * modes. */
+s32 Audio_GetPlayingNoteCount(void) {
     return AudioThread_GetEnabledNotesCount();
 }
 
-void func_80025D64(u8 arg0) {
+/* Mutes every sequence player when arg0 is nonzero (command 0xF1FF0000), otherwise unmutes them all (0xF2FF0000 with
+ * data 0, which leaves individual notes alone). Operation fully determined by the body and AudioThread_ProcessGlobalCmd.
+ * No static caller. */
+void Audio_SetAllSeqPlayersMuted(u8 arg0) {
     if (arg0 != 0) {
         AudioThread_QueueCmdS32(0xF1FF0000U, 0);
     } else {

@@ -12,14 +12,14 @@
 extern void Input_SetRepeatController(s32);
 
 void func_88231170(void) {
-    func_800226C0(0x5E);
+    Audio_PlayCue(0x5E);
     Input_SetRepeatController(D_80087200);
     func_88800B24();
     (*(s32 *)((u8 *)(*(u8 **)D_882345F4) + (0xC))) = 1;
 }
 
-extern s32 func_8004D334(s32, s32);
-extern void func_8004D40C(s32);
+extern s32 TextureFont_Begin(s32, s32);
+extern void TextureFont_SetSpacing(s32);
 
 void func_882311B8(void) {
     u32 i;
@@ -41,13 +41,13 @@ void func_882311B8(void) {
     for (i = 0; i < 2; i++) {
         func_88800EC8(((s8 *)D_882349D0)[i]);
     }
-    func_8004D334(0xEF, 0);
-    func_8004D40C(1);
+    TextureFont_Begin(0xEF, 0);
+    TextureFont_SetSpacing(1);
     for (i = 0; i < 2; i++) {
         func_88800D34(((s8 *)D_882349D0)[i]);
     }
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_880006BC(&D_88005FA0);
     for (i = 0; i != 2; i++) {
         func_88800DC0(((s8 *)D_882349D0)[i], alpha);

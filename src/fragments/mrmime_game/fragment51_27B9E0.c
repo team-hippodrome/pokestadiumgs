@@ -28,7 +28,7 @@ void func_86305C48(void *arg0, void *arg1, f32 arg2) {
 
 // Bounces the 2D vector at +0x10/+0x14 off a surface facing along arg1:
 // v -= 2 * (v . dir) * dir. Each arg1 component is jittered before use by a
-// uniform value in [-0.0025, 0.0025) (func_8003570C returns the next LCG word,
+// uniform value in [-0.0025, 0.0025) (Math_NextLcg returns the next LCG word,
 // divided by 2^32, times 0.005, minus 0.0025). The caller then rescales the
 // resulting vector with func_86305D88.
 
@@ -40,8 +40,8 @@ void func_86305C78(u8* arg0, f32* arg1) {
     f32 dir_x;
     f32 dir_y;
 
-    dir_x = (arg1[0] + ((f32)func_8003570C() / 4294967296.0f) * D_86307580) - D_86307584;
-    dir_y = (arg1[1] + ((f32)func_8003570C() / 4294967296.0f) * D_86307588) - D_8630758C;
+    dir_x = (arg1[0] + ((f32)Math_NextLcg() / 4294967296.0f) * D_86307580) - D_86307584;
+    dir_y = (arg1[1] + ((f32)Math_NextLcg() / 4294967296.0f) * D_86307588) - D_8630758C;
     dot_scale = (*((f32*)(arg0 + 0x14)) * arg1[1] + arg1[0] * *((f32*)(arg0 + 0x10))) * -2.0f;
     *(f32*)(arg0 + 0x10) += dir_x * dot_scale;
     *(f32*)(arg0 + 0x14) += dir_y * dot_scale;
@@ -69,13 +69,13 @@ void func_86305D88(u8 *arg0) {
     }
 }
 
-extern void func_800277F0(u16, void *);
+extern void Audio_PlaySoundWithPan(u16, void *);
 void func_86305E20(u8 *arg0) {
     s8 position[2];
 
     if (*(s32 *)D_863075D8 == 4) {
         func_87C03B60(((u8 *)D_863075D8) + 0x8F5C, arg0 + 0x48, position);
-        func_800277F0(0x6F04, position);
+        Audio_PlaySoundWithPan(0x6F04, position);
     }
 }
 
@@ -203,7 +203,7 @@ extern f32 D_86307598;
 extern f32 D_8630759C;
 extern f32 D_863075A0;
 
-extern void func_800277F0(u16, void *);
+extern void Audio_PlaySoundWithPan(u16, void *);
 
 // Per-frame update of the overlay state at D_87F119DC, gated on the mode word
 // *D_863075D8; only mode 4 runs either body.
@@ -239,7 +239,7 @@ void func_863060FC(void **arg0) {
             (*(f32 *)((u8 *)(D_87F119DC) + (0x14))) *= ratio;
             (*(s32 *)((u8 *)(D_87F119DC) + (0xC))) &= ~0x10000000;
             func_87C03B60((u8 *)D_863075D8 + 0x8F5C, (u8 *)(D_87F119DC) + 0x48, position);
-            func_800277F0(0x6F06, position);
+            Audio_PlaySoundWithPan(0x6F06, position);
             return;
         }
         (*(f32 *)((u8 *)(D_87F119DC) + (0x18))) = 0.0f;
@@ -434,8 +434,8 @@ void func_86306710(void **arg0) {
         *(f32 *)((u8 *)arg0 + 0x10) = 0.0f;
         *(f32 *)((u8 *)arg0 + 0x14) = 0.0f;
         func_87C03B60(((u8 *)D_863075D8) + 0x8F5C, (u8 *)D_87F119DC + 0x48, position);
-        func_800277F0(0x6F05, position);
-        func_800277F0(0x6F0B, position);
+        Audio_PlaySoundWithPan(0x6F05, position);
+        Audio_PlaySoundWithPan(0x6F0B, position);
     }
     func_863063C0(arg0);
     if (*(s32 *)D_863075D8 == 5) {
@@ -528,8 +528,8 @@ void func_86306D3C(void) {
     if (obj != NULL) {
         data = *(u8 **)(obj + 0x20);
         node = obj + 0x24;
-        func_8003F1DC(node);
-        func_8003F114(node, 0, -1, D_863075D8->unk_100);
+        ModelRenderer_ClearDisplayObject(node);
+        Model_InitDisplayObject(node, 0, -1, D_863075D8->unk_100);
         *(u8 **)(obj + 0x38) = obj;
         *(s32 *)(obj + 0xC) |= 0x10000000;
         *(s16 *)(obj + 0x46) = -0x2000;
@@ -547,9 +547,9 @@ void func_86306D3C(void) {
         *(f32 *)(data + 0x10) = 0.0f;
         *(f32 *)(data + 0x14) = 0.0f;
         *(f32 *)(data + 0x18) = 0.0f;
-        *(s32 *)(obj + 0x1C) = (s32)((((f32)func_8003570C() / 4294967296.0f) + 2.0f) * -48.0f);
+        *(s32 *)(obj + 0x1C) = (s32)((((f32)Math_NextLcg() / 4294967296.0f) + 2.0f) * -48.0f);
         func_86304544(obj);
         func_87C03B60(((u8 *)D_863075D8) + 0x8F5C, obj + 0x48, position);
-        func_800277F0(0x6F02, position);
+        Audio_PlaySoundWithPan(0x6F02, position);
     }
 }

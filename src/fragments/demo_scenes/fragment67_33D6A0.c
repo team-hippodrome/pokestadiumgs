@@ -35,13 +35,13 @@ extern void PokeIcon_InitResourceArchives(void);
 extern s32 PokeIcon_AllocLoadContext(s32);
 void func_82900C04(s32 arg0) {
     PokeIcon_InitResourceArchives();
-    func_8003F018((s32)((u8 *)(u32)arg0 + 4));
+    ModelRenderer_AttachDisplayObject((s32)((u8 *)(u32)arg0 + 4));
     *(s32 *)(u32)arg0 = PokeIcon_AllocLoadContext(5);
 }
 
 
 extern void func_80041FA0(s32, u16, Func80041FA0State);
-extern void func_800428F8(s32 arg0);
+extern void SceneLoader_WaitModelLoad(s32 arg0);
 extern void Vec3f_SetComponentsDuplicate(f32 *, f32, f32, f32);
 extern void func_8003F2C4(s32, s32, s32);
 
@@ -51,11 +51,11 @@ void func_82900C40(s32 arg0) {
 
     frame.state.word = D_82911E34;
     frame.temp = (s32)((void *)arg0) + 4;
-    func_8003F1DC(frame.temp);
+    ModelRenderer_ClearDisplayObject(frame.temp);
     func_80041FA0(*(s32 *)((void *)arg0),
                  *(u16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)), frame.state);
-    func_800428F8(*(s32 *)((void *)arg0));
-    func_8003F114(frame.temp, 0,
+    SceneLoader_WaitModelLoad(*(s32 *)((void *)arg0));
+    Model_InitDisplayObject(frame.temp, 0,
                   *(s16 *)((u8 *)D_82911C60 + (D_82918858 * 0x14)),
                   *(s32 *)((u8 *)*(s32 **)((u8 *)*(s32 **)((u8 *)*(void **)(void *)arg0 + 0x38) + 8)));
     *(u8 *)((u8 *)((void *)arg0) + 6) &= 0xFFBF;
@@ -101,7 +101,7 @@ void func_82900E98(void) {
 
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s16);
 extern void GeoCamera_SetPerspective(void *, s32, f32, f32);
-extern void func_80038E14(void *, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(void *, s32, s32, s32, f32, f32, f32, s32);
 void func_82900EFC(void) {
     GeoCamera_SetViewport(
         D_829188A0,
@@ -114,7 +114,7 @@ void func_82900EFC(void) {
         D_829188A0->unk_2C,
         20.0f,
         6400.0f);
-    func_80038E14(
+    GeoCamera_SetEyeAtUp(
         D_829188A0,
         D_829188A0->unk_A8,
         D_829188A0->unk_AC,
@@ -268,14 +268,14 @@ void func_82901510(u8 *arg0) {
     func_82900C40(D_8291889C);
 }
 
-extern s32 func_8004C990(s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
 extern void func_829000F8(u8, u8, u8, u8);
 extern void func_82900AFC(s16, s16, u16, u16, s32);
 extern void func_82900254(s16, s16, u16, u16, s16, s16, s16, s16);
 void func_82901554(s16 arg0, s16 arg1, u16 arg2, u16 arg3) {
     s32 var_v0;
 
-    var_v0 = func_8004C990(344, 0);
+    var_v0 = ResourceManager_GetTexture(344, 0);
     func_829000A0();
     gDPSetCombineLERP(D_800D0510++, 0, 0, 0, PRIMITIVE, 0, 0, 0, TEXEL0,
                      0, 0, 0, PRIMITIVE, 0, 0, 0, TEXEL0);
@@ -342,12 +342,12 @@ void func_82901A6C(void) {
 }
 
 /* mkdraft:func_82901AE0 begin */
-extern void *func_8004C874(s32 arg0, s32 arg1);
-extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
-extern void func_800498C4(void);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_800499EC(void);
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
+extern void *Text_GetString(s32 arg0, s32 arg1);
+extern s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...);
+extern void Font_ResetDrawState(void);
+extern void Font_SetActive(s32 a0, s32 a1);
+extern void Font_EndDraw(void);
+extern void Font_Printf(s32 arg0, s32 arg1, const char *arg2, ...);
 
 
 void func_82901AE0(void) {
@@ -359,16 +359,16 @@ void func_82901AE0(void) {
     s32 width;
 
     if (func_800061EC() == 0) {
-        text = func_8004C874(22, 0);
-        width = func_80049148(16, 0, text);
+        text = Text_GetString(22, 0);
+        width = Font_MeasureTextExtent(16, 0, text);
         pos = *scroll;
         saved_width = width;
-        func_800498C4();
-        func_800496A4(16, 0);
-        func_800495BC(pos, 400, text);
+        Font_ResetDrawState();
+        Font_SetActive(16, 0);
+        Font_Printf(pos, 400, text);
         pos = pos + saved_width;
-        func_800495BC(pos + 120, 400, text);
-        func_800499EC();
+        Font_Printf(pos + 120, 400, text);
+        Font_EndDraw();
         next_pos = (*scroll -= 2);
         if (-saved_width >= next_pos) {
             *scroll = *scroll + saved_width + 120;
@@ -379,7 +379,7 @@ void func_82901AE0(void) {
 
 extern void BgStage_DrawFrame(void);
 extern void GfxImage_FillRectangle(void *, s32, s32, s32, s32, s32);
-extern void func_80008648(void);
+extern void BgStage_AdvanceFrame(void);
 void func_82901BA8(void) {
     BgStage_DrawFrame();
     if (D_82918868[0x31] == 3 || D_82918868[0x32] == 0 || D_82918868[0x32] == 6) {
@@ -394,7 +394,7 @@ void func_82901BA8(void) {
     func_82901A6C();
     func_829016B0();
     func_82901AE0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 #ifndef M2C_FIELD /* sweep: m2c --valid-syntax helpers (mirrors mkdraft.py) */
@@ -592,7 +592,7 @@ void func_829022E8(s32 arg0) {
     case 3: {
         func_829011D0();
         if (D_82918868[0x32] == ((u8 *)&((Record *)D_82911C60)[(u8)arg0])[0x11]) {
-            func_80025ACC(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
+            Audio_StopCommandPreset(*(s32 *)((u8 *)&((Record *)D_82911C60)[(u8)arg0] + 4));
             if (D_829188EC == 0) {
                 *(u16 *)(D_829177F0 + 0x106A) = 5;
             } else {
@@ -669,7 +669,7 @@ void func_8290263C(void) {
     StageFade_StartFromOpaque(0x10);
     var_s0 = 0;
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_82901BA8();
         var_s0 += 1;
     } while (var_s0 != 0x10);
@@ -679,7 +679,7 @@ extern void func_82901BA8(void);
 void func_82902694(void) {
     if (D_829188EC != 0) {
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_8290260C();
             func_82902634();
             if ((D_80087200->buttonsPressed & 0xD000) != 0) {
@@ -702,7 +702,7 @@ void func_82902714(void) {
         func_82901BA8();
         var_s0 += 1;
     } while (var_s0 != 0xA);
-    func_80025CBC(1);
+    Audio_FadeOutAll(1);
 }
 
 /* mkdraft:func_8290277C begin */
@@ -744,13 +744,13 @@ M2C_UNK Asset_LoadToSegment(u32, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
-M2C_UNK func_80047588(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
+M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
-M2C_UNK func_8004C8C0(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_LoadTextureFile(M2C_UNK);                     /* extern */
 M2C_UNK func_8290277C();                            /* extern */
 M2C_UNK func_82902920();                            /* extern */
 M2C_UNK main_pool_pop_state(M2C_UNK);               /* extern */
@@ -765,18 +765,18 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x4F50454E);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = func_800082E0(1, 0, 2, 1, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(0x16);
-    func_8004C8C0(0x158);
+    ResourceManager_LoadTextureFile(0x158);
     func_82902920();
-    func_80047588(0x10, 0);
+    Font_Init(0x10, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8290277C();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_8290263C();
     func_82902694();
     func_82902714();
-    func_80008574();
+    StageContext_Deactivate();
     Gfx_FreeDisplayListBuffers();
     func_8004C398();
     main_pool_pop_state(0x4F50454E);

@@ -5,9 +5,9 @@
 
 
 /* Function prototypes */
-void func_80021B50(void);
+void Audio_PlaySeq0OnPlayer1(void);
 
 
-void func_80021AC0(s32 arg0, s32 arg1);
+void Audio_InitPlayers(s32 arg0, s32 arg1);
 
 #endif // _226C0_H_

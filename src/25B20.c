@@ -197,12 +197,12 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 67:
     case 68:
     case 69:
-        func_800226C0(163);
+        Audio_PlayCue(163);
         audio_state->unk_00 ^= 1;
         AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
     case 88:
-        func_800226C0(3);
+        Audio_PlayCue(3);
         audio_state->unk_00 ^= 1;
         AudioThread_QueueCmdS8(((audio_state->unk_00 & 0xFF) << 8) | 0x06020000U, (s8)arg0);
         break;
@@ -292,7 +292,7 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
         }
         break;
     case 61:
-        func_80025848(62);
+        Audio_StopSfxChannelForCue(62);
         AudioThread_QueueCmdS8(0x06020200U, (s8)arg0);
         AudioThread_QueueCmdF32(0x04020300U, 1.0f);
         audio_state->unk_0C = 0;
@@ -306,7 +306,7 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     case 78:
     case 79:
     case 92:
-        func_80025848(78);
+        Audio_StopSfxChannelForCue(78);
         AudioThread_QueueCmdS8(0x06020500U, (s8)arg0);
         break;
     case 83:
@@ -339,7 +339,11 @@ void func_80025294(u32 arg0, s32 arg1, s32 arg2) {
     if (pan != -1) AudioThread_QueueCmdS8(0x03020000U | ((audio_state->unk_10 & 0xFF) << 8), (s8)pan);
     if (volume != -1) AudioThread_QueueCmdF32(0x02020000U | ((audio_state->unk_10 & 0xFF) << 8), volume / 127.0f);
 }
-void func_80025848(s32 arg0) {
+/* Writes 1 to IO port 5 of the sequence player 2 channel that sound cue arg0 plays on (42 -> channel 0, 18/113-115
+ * -> 2, 62 -> 3, 65 -> 4, 78/92 -> 5), which stops that cue. The cue dispatchers pair it with the start of the same cue:
+ * audio_cue_dispatch.c starts cue 18 for event 100 and stops it with this for event 101; func_80025294 stops the
+ * looping cue 62 for cue 61 and stops channel 5 before restarting it (cues 78, 79, 92). Seen in Battle Now (hits.tsv). */
+void Audio_StopSfxChannelForCue(s32 arg0) {
     switch (arg0) {
     case 42:
         AudioThread_QueueCmdS8(0x06020005, 1);
@@ -445,7 +449,10 @@ void Audio_ApplyCommandPreset(s32 preset) {
     AudioThread_QueueCmdS8(0x06020300, (s8)fourth);
 }
 
-void func_80025ACC(s32 arg0) {
+/* Stops the sounds that Audio_ApplyCommandPreset started for presets 1-8 on sequence player 2: writes 2 to channel 0
+ * port 0 and 1 to IO port 5 (the port that stops a channel's cue) of channels 1-3, and of channel 4 for preset 7. Other
+ * values do nothing. The demo scenes (fragment 67) call it with a scene record's preset; seen at boot (hits.tsv). */
+void Audio_StopCommandPreset(s32 arg0) {
     switch (arg0) {
     case 7:
         AudioThread_QueueCmdS8(0x06020405, 1);

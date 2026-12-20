@@ -49,7 +49,7 @@ void func_81400194(void) {
     s32 temp_v0;
 
     BgStage_DrawFrame();
-    temp_v0 = func_8000731C();
+    temp_v0 = GfxImage_GetCurrent();
     D_814077B4 = D_814077B8;
     if (temp_v0 != 0) {
         D_814077B8 = (*(s32 *)((u8 *)(temp_v0) + (8)));
@@ -58,7 +58,7 @@ void func_81400194(void) {
     }
     func_81400098(D_814077A0);
     func_81407118(&D_81407BB8, D_814077A0);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 extern s32 func_81407258(u8 *);
@@ -79,7 +79,7 @@ s32 func_81400218(s32 arg0) {
             StageFade_StartFromTransparent(5);
             temp_v1 = temp_v0;
             if (temp_v1 < 0) {
-                func_80025CBC(5);
+                Audio_FadeOutAll(5);
             }
             if (temp_v1 > 0) {
                 D_814077A8 = 1;
@@ -107,11 +107,11 @@ void func_814002E8(void) {
     s32 var_s1;
 
     var_s1 = 0;
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(3);
-    func_80021ED8(0x1C);
+    Audio_PlayMusic(0x1C);
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_816018CC(1);
         func_81600954((void *)D_814077A0);
         func_81400020(D_814077A0);
@@ -123,8 +123,8 @@ void func_814002E8(void) {
     } while (temp_v0 != 3);
 }
 
-extern s32 func_8006CBB8(s32);
-extern s32 func_8004D690(s32);
+extern s32 BattleSetup_GetCastleRegion(s32);
+extern s32 ResourceManager_LoadImage(s32);
 s32 func_81400398(void *arg0) {
     typedef struct { u8 pad_0034[0x34]; s16 kind; u8 pad_0036[4]; u16 value; } Header;
     typedef struct { u8 pad_0000[0x844]; Header *header; u8 pad_0848[0x54]; s16 value_89C; s16 value_89E; } State;
@@ -137,7 +137,7 @@ s32 func_81400398(void *arg0) {
     var_a1 = temp_v0->value;
     switch (temp_v1) {
     case 6: {
-        temp_v0_2 = func_8006CBB8(((State *)arg0)->value_89E);
+        temp_v0_2 = BattleSetup_GetCastleRegion(((State *)arg0)->value_89E);
         switch (temp_v0_2) {
         case 0: var_a1 = 0x1A; break;
         case 1: var_a1 = 0x1B; break;
@@ -154,12 +154,12 @@ s32 func_81400398(void *arg0) {
     case 0x400: var_a1 = 0xE; break;
     case 0x500: var_a1 = 0x2E; break;
     }
-    return func_8004D690(var_a1);
+    return ResourceManager_LoadImage(var_a1);
 }
 
-extern void func_8004C09C(s32);
-extern void func_80047588(s32, s32);
-extern void func_8004C8C0(s32);
+extern void ResourceManager_Init(s32);
+extern void Font_Init(s32, s32);
+extern void ResourceManager_LoadTextureFile(s32);
 extern void func_8004C398(void);
 extern u8 D_1000000[];
 extern u8 D_446E30[];
@@ -172,21 +172,21 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4F474E5A);
     Gfx_InitDisplayListBuffers(0x50000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0x4F);
+    ResourceManager_Init(0x4F);
     D_81407BB0 = (u8 *)(u32)func_81400398(D_814077AC);
-    func_80047588(0x1C, 0);
-    func_8004C8C0(0x79);
+    Font_Init(0x1C, 0);
+    ResourceManager_LoadTextureFile(0x79);
     func_8160317C();
     func_814005B0();
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
     func_81400124();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_814002E8();
-    func_800086A4(3);
+    StageLoader_RunFrames(3);
     if (D_814077A8 == 1) {
         func_81407310(&D_81407BB8);
     }
-    func_80008574();
+    StageContext_Deactivate();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4F474E5A);
@@ -209,65 +209,65 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_800476A0(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800476FC(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80047738(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK Font_ClearItemGroups(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK Font_SetItemGroups(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK Font_SetItemGroupAsset(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
-u8 *func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
+u8 *ResourceManager_GetTexture(M2C_UNK, M2C_UNK);                /* extern */
 extern M2C_UNK D_81420B20;
 
 void func_814005B0(void) {
-    func_8004C8C0(0x31);
+    ResourceManager_LoadTextureFile(0x31);
     func_8004C4B0(0x11);
     func_8004C4B0(8);
     func_8004C4B0(0xC);
     func_8004C4B0(0xD);
     func_8004C4B0(6);
-    func_8004C8C0(0x32);
-    func_8004C8C0(0x3D);
-    func_8004C8C0(0x3F);
-    func_8004C8C0(0x3E);
-    func_8004C8C0(0x40);
-    func_8004C8C0(0x33);
-    D_814077C0 = func_8004C990(0x3F, 0);
-    D_814077C4 = func_8004C990(0x40, 0);
-    D_814077C8 = func_8004C990(0x3E, 0);
-    D_814077CC = func_8004C990(0x3E, 1);
-    *D_814077D0 = func_8004C990(0x3D, 0);
-    D_814077D4 = func_8004C990(0x3D, 1);
-    D_814077D8 = func_8004C990(0x3D, 2);
-    D_814077DC = func_8004C990(0x3D, 3);
-    D_814077E8 = func_8004C990(0x3F, 4);
-    D_814077EC = func_8004C990(0x3F, 7);
-    D_814077F0 = func_8004C990(0x3F, 9);
-    D_814077F4 = func_8004C990(0x3F, 0xA);
-    D_814077F8 = func_8004C990(0x3F, 1);
-    D_814077FC = func_8004C990(0x3F, 2);
-    D_81407800 = func_8004C990(0x3F, 3);
-    D_81407804 = func_8004C990(0x3F, 5);
-    D_81407808 = func_8004C990(0x3F, 6);
-    D_8140780C = func_8004C990(0x3F, 8);
-    D_81407810 = func_8004C990(0x3F, 0xB);
-    D_81407814 = func_8004C990(0x33, 1);
-    D_81407818 = func_8004C990(0x33, 4);
-    D_8140781C = func_8004C990(0x33, 6);
-    D_81407820 = func_8004C990(0x33, 0);
-    D_81407824 = func_8004C990(0x33, 3);
-    D_81407828 = func_8004C990(0x33, 5);
-    D_814077E0 = func_8004C990(0x32, 0);
-    D_814077E4 = func_8004C990(0x32, 1);
-    func_800476A0(&D_81420B20, 1);
-    func_800476FC(&D_81420B20, 1);
-    func_80047738(0, func_8004C990(0x31, 0), 0, 0);
+    ResourceManager_LoadTextureFile(0x32);
+    ResourceManager_LoadTextureFile(0x3D);
+    ResourceManager_LoadTextureFile(0x3F);
+    ResourceManager_LoadTextureFile(0x3E);
+    ResourceManager_LoadTextureFile(0x40);
+    ResourceManager_LoadTextureFile(0x33);
+    D_814077C0 = ResourceManager_GetTexture(0x3F, 0);
+    D_814077C4 = ResourceManager_GetTexture(0x40, 0);
+    D_814077C8 = ResourceManager_GetTexture(0x3E, 0);
+    D_814077CC = ResourceManager_GetTexture(0x3E, 1);
+    *D_814077D0 = ResourceManager_GetTexture(0x3D, 0);
+    D_814077D4 = ResourceManager_GetTexture(0x3D, 1);
+    D_814077D8 = ResourceManager_GetTexture(0x3D, 2);
+    D_814077DC = ResourceManager_GetTexture(0x3D, 3);
+    D_814077E8 = ResourceManager_GetTexture(0x3F, 4);
+    D_814077EC = ResourceManager_GetTexture(0x3F, 7);
+    D_814077F0 = ResourceManager_GetTexture(0x3F, 9);
+    D_814077F4 = ResourceManager_GetTexture(0x3F, 0xA);
+    D_814077F8 = ResourceManager_GetTexture(0x3F, 1);
+    D_814077FC = ResourceManager_GetTexture(0x3F, 2);
+    D_81407800 = ResourceManager_GetTexture(0x3F, 3);
+    D_81407804 = ResourceManager_GetTexture(0x3F, 5);
+    D_81407808 = ResourceManager_GetTexture(0x3F, 6);
+    D_8140780C = ResourceManager_GetTexture(0x3F, 8);
+    D_81407810 = ResourceManager_GetTexture(0x3F, 0xB);
+    D_81407814 = ResourceManager_GetTexture(0x33, 1);
+    D_81407818 = ResourceManager_GetTexture(0x33, 4);
+    D_8140781C = ResourceManager_GetTexture(0x33, 6);
+    D_81407820 = ResourceManager_GetTexture(0x33, 0);
+    D_81407824 = ResourceManager_GetTexture(0x33, 3);
+    D_81407828 = ResourceManager_GetTexture(0x33, 5);
+    D_814077E0 = ResourceManager_GetTexture(0x32, 0);
+    D_814077E4 = ResourceManager_GetTexture(0x32, 1);
+    Font_ClearItemGroups(&D_81420B20, 1);
+    Font_SetItemGroups(&D_81420B20, 1);
+    Font_SetItemGroupAsset(0, ResourceManager_GetTexture(0x31, 0), 0, 0);
 }
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 void func_80006F70(Gfx **, s16, s16, s16, s16);
-void func_800498C4(void);
-void func_800499EC(void);
-void func_800496A4(s32, s32);
-void func_800495BC(s32, s32, const char *, ...);
-void func_800495F8(s32, s32, s32, const char *, ...);
-void *func_8004C874(s32, s32);
+void Font_ResetDrawState(void);
+void Font_EndDraw(void);
+void Font_SetActive(s32, s32);
+void Font_Printf(s32, s32, const char *, ...);
+void Font_PrintfAligned(s32, s32, s32, const char *, ...);
+void *Text_GetString(s32, s32);
 
 // Draw two choice rows and their heading with the large font.
 // The caller supplies panel bounds and a transition fraction; the cursor updates its phase.
@@ -290,15 +290,15 @@ void Fragment12_DrawChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 transit
     }
     if (!(transition > 0.1f)) {
         func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
-        func_800498C4();
-        func_800496A4(16, 1);
-        label_text = func_8004C874(17, 5);
+        Font_ResetDrawState();
+        Font_SetActive(16, 1);
+        label_text = Text_GetString(17, 5);
         // The clipping bounds are no longer needed; reuse X for the label column.
         inner_x = x + 81;
-        func_800495BC(inner_x, y + 48, label_text);
-        func_800495BC(inner_x, y + 78, func_8004C874(17, 6));
-        func_800495F8(x + 129, y + 16, 3, func_8004C874(17, 4));
-        func_800499EC();
+        Font_Printf(inner_x, y + 48, label_text);
+        Font_Printf(inner_x, y + 78, Text_GetString(17, 6));
+        Font_PrintfAligned(x + 129, y + 16, 3, Text_GetString(17, 4));
+        Font_EndDraw();
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 30;
         func_81608918(x + 31, y + inner_y + 48, cursor_phase);
@@ -327,15 +327,15 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
     }
     if (!(transition > 0.1f)) {
         func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
-        func_800498C4();
-        func_800496A4(8, 1);
-        label_text = func_8004C874(17, 5);
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        label_text = Text_GetString(17, 5);
         // The clipping bounds are no longer needed; reuse X for the label column.
         inner_x = x + 81;
-        func_800495BC(inner_x, y + 40, label_text);
-        func_800495BC(inner_x, y + 66, func_8004C874(17, 6));
-        func_800495F8(x + 14, y + 14, 0, func_8004C874(17, 4));
-        func_800499EC();
+        Font_Printf(inner_x, y + 40, label_text);
+        Font_Printf(inner_x, y + 66, Text_GetString(17, 6));
+        Font_PrintfAligned(x + 14, y + 14, 0, Text_GetString(17, 4));
+        Font_EndDraw();
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 26;
         func_81608918(x + 31, y + inner_y + 40, cursor_phase);
@@ -343,10 +343,10 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
     }
 }
 
-void func_8004989C(s32);
-s32 func_800472E0(u8 *);
+void Font_SetLineHeight(s32);
+s32 Text_CountLines(u8 *);
 s32 func_8004C594(s32, s32);
-void *func_8004C8A0(void *, s32, s32, s32);
+void *Text_FormatString(void *, s32, s32, s32);
 extern u8 D_81407870[];
 extern u8 D_81407874[];
 // Draw table 17 message 8; messages shorter than two lines start 15 pixels lower.
@@ -356,8 +356,8 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
     u8 *message;
     s32 line_offset;
 
-    message = func_8004C874(17, 8);
-    if (func_800472E0(message) >= 2) {
+    message = Text_GetString(17, 8);
+    if (Text_CountLines(message) >= 2) {
         line_offset = 0;
     } else {
         line_offset = 15;
@@ -372,11 +372,11 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
     }
     if (!(transition > 0.1f)) {
         func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
-        func_800498C4();
-        func_800496A4(16, 1);
-        func_8004989C(30);
-        func_800495F8(x + 85, y + line_offset + 16, 3, (const char *)message);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(16, 1);
+        Font_SetLineHeight(30);
+        Font_PrintfAligned(x + 85, y + line_offset + 16, 3, (const char *)message);
+        Font_EndDraw();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -397,13 +397,13 @@ void Fragment12_DrawValueMessagePanel(s32 x, s32 y, s32 width, s32 height, s32 v
     }
     if (!(transition > 0.1f)) {
         func_8004C594(3, value);
-        func_8004C8A0(formatted_text, 128, 17, 7);
+        Text_FormatString(formatted_text, 128, 17, 7);
         func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
-        func_800498C4();
-        func_800496A4(16, 1);
-        func_8004989C(30);
-        func_800495F8(x + 129, y + 16, 3, formatted_text);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(16, 1);
+        Font_SetLineHeight(30);
+        Font_PrintfAligned(x + 129, y + 16, 3, formatted_text);
+        Font_EndDraw();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -424,18 +424,18 @@ void Fragment12_DrawCompactValueMessagePanel(s32 x, s32 y, s32 width, s32 height
     }
     if (!(transition > 0.1f)) {
         func_8004C594(3, value);
-        func_8004C8A0(formatted_text, 128, 17, 7);
+        Text_FormatString(formatted_text, 128, 17, 7);
         func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
-        func_800498C4();
-        func_800496A4(8, 1);
-        func_8004989C(26);
-        func_800495F8((width / 2) + x, y + 14, 3, formatted_text);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(26);
+        Font_PrintfAligned((width / 2) + x, y + 14, 3, formatted_text);
+        Font_EndDraw();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
 
-extern s32 func_8004D1FC(u8 *);
+extern s32 Texture_LoadBlock(u8 *);
 void func_81401178(s32 arg0) {
     s32 var_v0;
     if (arg0 >= 0) {
@@ -443,7 +443,7 @@ void func_81401178(s32 arg0) {
     } else {
         var_v0 = 0;
     }
-    func_8004D1FC(D_814077D0[var_v0]);
+    Texture_LoadBlock(D_814077D0[var_v0]);
 }
 
 /* mkdraft:func_814011B4 begin */
@@ -472,12 +472,12 @@ void func_814011B4(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
 /* mkdraft:func_814011B4 end */
 
 void func_81401394(void) {
-    func_8004D1FC(D_814077C0);
+    Texture_LoadBlock(D_814077C0);
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetCombine(D_800D0510++, 0xFFB3FF, 0xFF65FEFF);
 }
 
-// Eight-byte header at the start of a texture returned by func_8004C990; same
+// Eight-byte header at the start of a texture returned by ResourceManager_GetTexture; same
 // layout as TextureRenderHeader in src/4CC20.c.
 //@src/4CC20.c
 
@@ -553,14 +553,14 @@ void Fragment12_DrawUpperAnimatedPanel(s32 x, s32 y, u8 type_index, u8 *edge_col
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF | AA_EN | CVG_X_ALPHA | ALPHA_CVG_SEL, G_RM_OPA_SURF2);
-    func_8004D1FC(D_814077C8);
+    Texture_LoadBlock(D_814077C8);
     gDPSetColor(D_800D0510++, G_SETENVCOLOR,
         _SHIFTL(edge_color[1], 16, 8) | _SHIFTL(edge_color[2], 8, 8) |
         _SHIFTL(edge_color[0], 24, 8) | 255);
     func_81602240((f32)x, (f32)(y - ((TextureRenderHeader *)D_814077C8)->height), (f32)((TextureRenderHeader *)D_814077C4)->width,
                  (f32)((TextureRenderHeader *)D_814077C8)->height, 0, 0, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_8004D1FC(D_814077C4);
+    Texture_LoadBlock(D_814077C4);
     func_814014C8(D_814077C4, x, 0, ((TextureRenderHeader *)D_814077C4)->width,
                  (s32)fill_height, 1, fill_color, edge_color);
     func_8140225C(x, y - ((TextureRenderHeader *)D_814077C8)->height - 156, 0, type_index);
@@ -606,14 +606,14 @@ void Fragment12_DrawLowerAnimatedPanel(s32 x, s32 y, u8 type_index, u8 *edge_col
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF | AA_EN | CVG_X_ALPHA | ALPHA_CVG_SEL, G_RM_OPA_SURF2);
-    func_8004D1FC(D_814077CC);
+    Texture_LoadBlock(D_814077CC);
     gDPSetColor(D_800D0510++, G_SETENVCOLOR,
         _SHIFTL(edge_color[1], 16, 8) | _SHIFTL(edge_color[2], 8, 8) |
         _SHIFTL(edge_color[0], 24, 8) | 255);
     func_81602240((f32)x, (f32)y, (f32)((TextureRenderHeader *)D_814077C4)->width,
                  (f32)((TextureRenderHeader *)D_814077C8)->height, 0, 0, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_8004D1FC(D_814077C4);
+    Texture_LoadBlock(D_814077C4);
     func_814014C8(D_814077C4, x, ((TextureRenderHeader *)D_814077C8)->height + y, ((TextureRenderHeader *)D_814077C4)->width,
                  (s32)fill_height, 0, edge_color, fill_color);
     func_8140225C(x, y + 143, 1, type_index);
@@ -651,7 +651,7 @@ void func_8140225C(s32 x, s32 y, s32 mode, u8 type) {
         case 12: image = D_8140780C; break;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D1FC(image);
+    Texture_LoadBlock(image);
     gDPSetEnvColor(D_800D0510++, 0, 0, 0, 255);
     if (mode != 0) {
         func_81602240(x, y,
@@ -672,19 +672,19 @@ void func_8140225C(s32 x, s32 y, s32 mode, u8 type) {
 
 
 // Draws texture `index` of the consecutive pointers D_81407814..D_81407828, which
-// func_814005B0 fills from func_8004C990(0x33, n), at (x, y) using the width and
-// height in the texture header's first two u16 fields. func_8004D1FC loads it:
+// func_814005B0 fills from ResourceManager_GetTexture(0x33, n), at (x, y) using the width and
+// height in the texture header's first two u16 fields. Texture_LoadBlock loads it:
 //@src/4CC20.c
 void func_814024B4(s32 x, s32 y, s32 index) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-    func_8004D1FC((&D_81407814)[index]);
+    Texture_LoadBlock((&D_81407814)[index]);
     func_81602240(x, y, *(u16 *)(&D_81407814)[index], *(u16 *)((&D_81407814)[index] + 2), 0, 0, 1.0f, 1.0f);
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-s32 func_80049148(s32, s32, const char *, ...);
-s32 func_8004D19C(s32, s32, s32, s32, s32);
+s32 Font_MeasureTextExtent(s32, s32, const char *, ...);
+s32 Texture_Draw(s32, s32, s32, s32, s32);
 // Original footer format payloads, including the unused measurement debug string.
 const char D_814078D0[4] = "";
 const char D_814078D4[20] = "%s%s\0\0\0\0<LENGTH>%d\n";
@@ -698,14 +698,14 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     s32 cycle_width;
     const char *main_text;
     const char *suffix;
-    main_text = func_8004C874(17, single_copy ? 1 : 0);
+    main_text = Text_GetString(17, single_copy ? 1 : 0);
     if (include_suffix) {
-        suffix = func_8004C874(17, 9);
+        suffix = Text_GetString(17, 9);
     } else {
         suffix = D_814078D0;
     }
     scroll_position += 2;
-    cycle_width = func_80049148(8, 1, D_814078D4, main_text, suffix);
+    cycle_width = Font_MeasureTextExtent(8, 1, D_814078D4, main_text, suffix);
     if (single_copy) {
         cycle_width += 286;
     }
@@ -718,20 +718,20 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     func_816059CC(38, 417, 219, 36, frame_color);
     func_816059CC(253, 417, 302, 36, frame_color);
     gSPDisplayList(D_800D0510++, D_80094E38);
-    func_8004D19C(54, 423, (s32)D_814077E0, 0, 0);
-    func_8004D19C(146, 423, (s32)D_814077E4, 0, 0);
+    Texture_Draw(54, 423, (s32)D_814077E0, 0, 0);
+    Texture_Draw(146, 423, (s32)D_814077E4, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_800495BC(80, 425, func_8004C874(17, 2));
-    func_800495BC(172, 425, func_8004C874(17, 3));
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_Printf(80, 425, Text_GetString(17, 2));
+    Font_Printf(172, 425, Text_GetString(17, 3));
     func_80006F70(&D_800D0510, 261, 425, 286, 20);
     if (single_copy) {
-        func_800495BC(547 - scroll_position, 425, D_814078E8, main_text, suffix);
+        Font_Printf(547 - scroll_position, 425, D_814078E8, main_text, suffix);
     } else {
-        func_800495BC(261 - scroll_position, 425, D_814078F0, main_text, suffix, main_text, suffix);
+        Font_Printf(261 - scroll_position, 425, D_814078F0, main_text, suffix, main_text, suffix);
     }
-    func_800499EC();
+    Font_EndDraw();
     func_80006F70(&D_800D0510, 0, 0, 640, 480);
 }
 

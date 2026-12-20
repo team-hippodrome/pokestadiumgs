@@ -29,7 +29,7 @@ s32 func_86004840(s32 arg0, void *arg1) {
     c = __cosf((f32)((D_8600D850 * D_8600DFE0) / D_8600D858));
     k = *(f64 *)(D_8600DE30 + 0x1C0);
     b = *(f64 *)(D_8600DE30 + 0x1B8);
-    func_80038E14(arg1, 0, (f32)(b + (f64)s * k),
+    GeoCamera_SetEyeAtUp(arg1, 0, (f32)(b + (f64)s * k),
                   (f32)((f64)c * k), 0.0f,
                   (f32)b, 0.0f, 0);
     GeoCamera_SetPerspective(arg1, (f32)D_8600DFD8, 64.0f, 32768.0f);
@@ -187,7 +187,7 @@ void func_86004F2C(void *arg0, void *arg1, Fragment47Vec3d *arg2)
 }
 
 extern s32 func_80040E80(s32, void *);
-extern s32 func_8004C8C0(u16 arg0);
+extern s32 ResourceManager_LoadTextureFile(u16 arg0);
 extern s32 func_8600062C();
 extern void func_87F00030(void);
 extern void func_87F01870(void *arg0);
@@ -215,9 +215,9 @@ void func_86004FDC(void *state, void *resource) {
         func_87F0C694(ptr, 0x14);
     }
     *(s32 *)((u8 *)state + 0x75BC) = 0;
-    func_8004C8C0(0xDF);
+    ResourceManager_LoadTextureFile(0xDF);
     ptr = (u8 *)state + 0x68A0;
-    func_80071940(0, (s32)ptr);
+    ModelLibrary_InitLoadTable(0, (s32)ptr);
     func_80071A40((s32)ptr, (s16 *)D_8600D760);
     {
         void *allocation;
@@ -272,8 +272,8 @@ extern void func_86007648(s32, s32);
 // the animation addiu in the branch delay slot.
 //
 // Loop 2 walks i < 2, j < 4, k < 4 and acts only on j < k. Each selected entry
-// is re-created by func_8003F018, the handle from func_80071ADC (0xC7 on side 0,
-// 0xC8 on side 1) is func_8003F114's fourth argument, and flag bit 0 is cleared.
+// is re-created by ModelRenderer_AttachDisplayObject, the handle from func_80071ADC (0xC7 on side 0,
+// 0xC8 on side 1) is Model_InitDisplayObject's fourth argument, and flag bit 0 is cleared.
 //
 // The entry address is spelled as a cast of arg0 at each use. With a node
 // pointer local the flag load shares the call argument's base (`lbu 1($s0)`);
@@ -313,8 +313,8 @@ void func_8600520C(s32 arg0) {
         for (j = 0; j < 4; j++) {
             for (k = 0; k < 4; k++) {
                 if (j < k) {
-                    func_8003F018((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k]);
-                    func_8003F114((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k], 0, -1,
+                    ModelRenderer_AttachDisplayObject((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k]);
+                    Model_InitDisplayObject((s32)&((Func8600520CContext *)arg0)->nodes[i][j][k], 0, -1,
                                   func_80071ADC((s32)resource_file, i > 0 ? 0xC8 : 0xC7));
                     ((Func8600520CContext *)arg0)->nodes[i][j][k].flags &= ~1;
                 }
@@ -871,7 +871,7 @@ void func_86006448(s32 arg0) {
                 break;
             case 2:
                 ((Flags *)(arg0 + 0x75C0))->enabled = 1;
-                func_800226C0(3);
+                Audio_PlayCue(3);
                 break;
         }
     }
@@ -959,7 +959,7 @@ void func_8600666C(s32 state) {
 
 extern void func_860076EC(s32);
 extern s32 func_860065E8(s32);
-extern void func_80028118(s32);
+extern void Audio_RequestTempoRamp(s32);
 void func_86006774(s32 arg0) {
     s32 count;
     s32 i;
@@ -972,7 +972,7 @@ void func_86006774(s32 arg0) {
         }
         func_86005434(arg0);
         if ((f64)*(s32 *)(D_8600DE30 + 0x20C) - *(f64 *)(arg0 + 0x6888) < 30.0) {
-            func_80028118(4);
+            Audio_RequestTempoRamp(4);
             *(u8 *)(arg0 + 0x75C0) = (*(u8 *)(arg0 + 0x75C0) & 0xFF) | 4;
         }
     }
@@ -1105,7 +1105,7 @@ void func_86006D64(s32 state) {
     s32 offset;
 
     value = func_80008970();
-    refresh_rate = func_80001FF0();
+    refresh_rate = Display_GetRefreshRate();
     *(f64 *)((u8 *)state + 0x6890) = ((f64)value / (f64)refresh_rate) * D_8600DE38;
     (*(s32 *)((u8 *)state + 0x75BC))++;
     if (func_860062E0(*(u8 *)(*(u8 **)((u8 *)state + 0x7580) + 0x2182), 0x20)) {
@@ -1149,8 +1149,8 @@ void func_86006D64(s32 state) {
     }
 }
 
-extern s32 func_8004C990(s32, s32);
-extern void func_8004D19C(s32, s32, s32, s32, s32);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern void Texture_Draw(s32, s32, s32, s32, s32);
 extern void func_8003C6B8(s32);
 extern void func_8600AB6C(s32, s32, void *);
 extern f32 func_87C039D4(void *, void *, f32 *);
@@ -1180,7 +1180,7 @@ void func_86006F20(u8 *arg0) {
     gSPDisplayList(g, D_80094E38);
     g = D_800D0510++;
     gDPSetRenderMode(g, 0, 0x0F0A7008);
-    func_8004D19C(0, 0, func_8004C990(0xDF, 0), 0, 0);
+    Texture_Draw(0, 0, ResourceManager_GetTexture(0xDF, 0), 0, 0);
     g = D_800D0510++;
     g->words.w1 = (u32)D_80094F50;
     g->words.w0 = 0xDE000000;
@@ -1293,7 +1293,7 @@ void func_8600734C(s32 arg0) {
         func_86001BFC(&((Func8600734CContext *)arg0)->records[i]);
     }
     selected->value2D0 = selected->value2B8 < selected->value198;
-    func_800225C4(40);
+    Audio_FadeOutMusic(40);
     Audio_PlayDefaultSound(0xCF0B);
 }
 
@@ -1344,9 +1344,9 @@ void func_86007428(s32 arg0) {
 }
 /* mkdraft:func_86007428 end */
 
-extern void func_80021ED8(s32);
+extern void Audio_PlayMusic(s32);
 void func_860075A8(void *arg0) {
-    func_80021ED8(0x21);
+    Audio_PlayMusic(0x21);
     func_86004968(arg0);
     (*(u8 *)((u8 *)(arg0) + (0x75C0))) = (u8) ((*(u8 *)((u8 *)(arg0) + (0x75C0))) & 0xFFFB);
 }

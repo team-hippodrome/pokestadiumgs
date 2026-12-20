@@ -5,7 +5,7 @@
 
 
 /* Function prototypes */
-void func_80065D90(s32 arg0);
-void func_80065D9C(void);
+void StadiumSelect_SetLastDestination(s32 arg0);
+void Game_State03_StadiumSelect(void);
 
 #endif // _66990_H_

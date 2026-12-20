@@ -44,27 +44,27 @@ typedef struct { u8 unk00[38]; u16 hp; u8 unk28[48]; } PartyCountMember;
 
 
 /* Function prototypes */
-void func_800289B0(u16 arg0);
-void func_80028D9C(void *arg0);
-void func_80028ECC(void);
-void func_8002A830(AudioBattleState *arg0);
-void func_8002B1CC(void);
-void func_8002B2FC(void);
-void func_8002B5B0(u8 arg0, u32 arg1);
-void func_8002BE44(u8 arg0);
-void func_8002C2E0(u8 arg0);
-void func_80030420(u8 arg0, s32 arg1, u32 arg2, u32 arg3);
-void func_80030AD4(u8 arg0, u32 arg1, u32 arg2);
-void func_8003121C(u8 arg0, u32 arg1, u32 arg2);
+void Announcer_RecordRecentLine(u16 arg0);
+void Audio_QueueSoundFromTieredPool(void *arg0);
+void Announcer_CommentOnSituation(void);
+void Announcer_AttachBattleState(AudioBattleState *arg0);
+void Announcer_PlayBattleOpening(void);
+void Announcer_CommentOnBattleEnd(void);
+void Announcer_CommentOnSendOut(u8 arg0, u32 arg1);
+void Announcer_CommentOnFaint(u8 arg0);
+void Announcer_CommentOnTurnResult(u8 arg0);
+void Announcer_HandleMoveEvent(u8 arg0, s32 arg1, u32 arg2, u32 arg3);
+void Announcer_ClassifyMove(u8 arg0, u32 arg1, u32 arg2);
+void Announcer_CommentOnMove(u8 arg0, u32 arg1, u32 arg2);
 s32 Party_CountLivingGroupMembers(u8 *party);
 
 
-void func_8002A7E8(s32 arg0);
-void func_8002AAFC(s32 arg0);
-void func_8002B43C(void);
-void func_8002B47C(s32 arg0, s32 arg1);
-void func_8002C2A0(unsigned short arg0);
+void Announcer_SetEnabled(s32 arg0);
+void Announcer_UpdateBattleState(s32 arg0);
+void Announcer_CommentOnTimeUp(void);
+void Announcer_SetBattleTimerProgress(s32 arg0, s32 arg1);
+void Announcer_QueueTurnEvent(unsigned short arg0);
 void Audio_UpdateCommandQueue(void);
-void func_80031844(s32 arg0, s32 arg1);
+void Announcer_SetSelectedMove(s32 arg0, s32 arg1);
 
 #endif // _290C0_H_

@@ -4,13 +4,13 @@
 #include "4CC20.h"
 
 
-s32 func_8004C990(s32, s32);
+s32 ResourceManager_GetTexture(s32, s32);
 void func_82902920(void) {
-    func_8004C8C0(2);
-    D_829188F8 = func_8004C990(2, 0);
-    D_829188FC = func_8004C990(2, 1);
-    D_82918900 = func_8004C990(2, 5);
-    D_82918904 = func_8004C990(2, 6);
+    ResourceManager_LoadTextureFile(2);
+    D_829188F8 = ResourceManager_GetTexture(2, 0);
+    D_829188FC = ResourceManager_GetTexture(2, 1);
+    D_82918900 = ResourceManager_GetTexture(2, 5);
+    D_82918904 = ResourceManager_GetTexture(2, 6);
 }
 
 void func_8290298C(void) {}
@@ -48,8 +48,8 @@ void func_8290299C(u8 arg0) {
     D_82918978 = record->unk_1C;
 }
 
-extern void func_800459AC(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80045DB4(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadMultiBlock(s32, s32, s32, s32, s32, u32, u32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 
 void func_82902AC0(u8 arg0) {
@@ -85,13 +85,13 @@ void func_82902AC0(u8 arg0) {
             *D_82911E40[i] = *D_82911E40[i] - 128;
         }
     }
-    func_800459AC((s32)func_8004CA60((u8 *)D_82918980.unk_00),
+    Gfx_LoadTextureBlock((s32)Texture_GetData((u8 *)D_82918980.unk_00),
                   ((TextureRenderHeader *)D_82918980.unk_00)->format,
                   ((TextureRenderHeader *)D_82918980.unk_00)->size,
                   ((TextureRenderHeader *)D_82918980.unk_00)->width,
                   ((TextureRenderHeader *)D_82918980.unk_00)->height, 1, 0, 0, 0, 5, 5,
                   D_82918970, D_82918971);
-    func_80045DB4((s32)func_8004CA60((u8 *)D_82918984), 256, 1,
+    Gfx_LoadMultiBlock((s32)Texture_GetData((u8 *)D_82918984), 256, 1,
                   ((TextureRenderHeader *)D_82918984)->format,
                   ((TextureRenderHeader *)D_82918984)->size,
                   ((TextureRenderHeader *)D_82918984)->width,

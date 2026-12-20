@@ -1,22 +1,23 @@
 #include "33A40.h"
 // include/229E0.h declares these four audio register wrappers with s32 formals
 // (a spelling that exists so the `s32 *p = &arg0;` masks in src/340C0.c compile).
-// The retail wrappers take u8: func_800333CC's switch passes a u8 local and the
+// The retail wrappers take u8: GbAudio_WriteChannelRegisters's switch passes a u8 local and the
 // targets mask with `andi a0,a1,0xFF` only under a u8 formal. Renaming the four
 // identifiers during the include keeps the header's s32 declarations out of
 // this TU; nothing else in this file calls them.
-#define func_8003364C func_8003364C_s32decl
+#define GbAudio_UpdateChannel2 func_8003364C_s32decl
 #define func_800337D8 func_800337D8_s32decl
 #define func_80033864 func_80033864_s32decl
-#define func_8003386C func_8003386C_s32decl
+#define GbAudio_UpdateChannel4 func_8003386C_s32decl
 #include "229E0.h"
-#undef func_8003364C
+#undef GbAudio_UpdateChannel2
 #undef func_800337D8
 #undef func_80033864
-#undef func_8003386C
+#undef GbAudio_UpdateChannel4
 
 
-void func_80032E40(u8 arg0) {
+/* Clears every field of Game Boy music channel record `arg0`. */
+void GbAudio_ClearChannel(u8 arg0) {
     GbAudioStreamRecord *p = (GbAudioStreamRecord *)&D_800D2B78 + arg0;
     p->unk_00 = 0; p->unk_02 = 0; p->flags_03 = 0; p->flags_04 = 0; p->unk_05 = 0;
     p->unk_08 = NULL; p->unk_0C = NULL; p->unk_10 = 0;
@@ -47,7 +48,7 @@ void GbAudio_ResetState(void) {
     GbAudio_QueueRegisterWrite(0xFF25, 0, 0);
     GbAudio_QueueRegisterWrite(0xFF26, 0x80, 0);
     for (index = 0; index != 8; index++) {
-        func_80032E40(index);
+        GbAudio_ClearChannel(index);
     }
     D_800D2B40 = 0;
     D_800D2B42 = 0;
@@ -93,7 +94,10 @@ void GbAudio_ResetState(void) {
     osSetIntMask(saved_mask);
 }
 
-void func_80033188(void) {
+/* Runs GbAudio_ResetState (pokecrystal's _InitSound) but keeps the u16 D_800D2B5C, the music id to fade in to
+ * (pokecrystal wMusicFadeID). Port of pokecrystal's MusicFadeRestart (audio/engine.asm). The variable layout follows
+ * pokecrystal's audio wram: GbAudio_ResetState sets D_800D2B49 (wVolume) to 0x77 like _InitSound. No static caller. */
+void GbAudio_MusicFadeRestart(void) {
     u16 sp1E;
 
     sp1E = D_800D2B5C;
@@ -105,14 +109,18 @@ void func_80033188(void) {
 
  void func_800331C8(void) { D_800D2B41 = 0; }
 
-/* mkdraft:func_800331D4 begin */
+/* mkdraft:GbAudio_UpdateChannels begin */
 
 // D_800D2B78 holds eight 0x3C-byte GbAudioStreamRecord entries; the record
 // checks below address them through this base.
 #define REC(i) (((GbAudioStreamRecord *)&D_800D2B78)[i])
 
 
-void func_800331D4(void) {
+/* Per-tick update of the eight Game Boy music channels (four music, four sound
+ * effect): advances each active channel's stream, applies its effects, writes
+ * its sound registers when no sound effect overrides it, then writes NR50 and
+ * NR51 (0xFF24, 0xFF25). */
+void GbAudio_UpdateChannels(void) {
     u32 i;
     u8 channel;
 
@@ -132,7 +140,7 @@ void func_800331D4(void) {
                 D_800D2B42 = REC(i).unk_16;
                 D_800D2B43 = REC(i).unk_17;
                 D_800D2B44 = REC(i).unk_18;
-                func_800339EC(channel);
+                GbAudio_UpdateChannelEffects(channel);
                 func_80033C48(channel & 0xFF);
                 if (D_800D2B6A != 0 && i < 4 &&
                         ((REC(4).flags_03 & 1) || (REC(5).flags_03 & 1) ||
@@ -140,7 +148,7 @@ void func_800331D4(void) {
                     REC(i).flags_14 |= 0x20;
                 }
                 if (i >= 4 || !(REC(4).flags_03 & 1)) {
-                    func_800333CC(channel);
+                    GbAudio_WriteChannelRegisters(channel);
                     D_800D2B4A |= REC(i).unk_24;
                 }
                 REC(i).flags_14 = 0;
@@ -150,43 +158,45 @@ void func_800331D4(void) {
         func_800319D0(0xFF25, D_800D2B4A, 0);
     }
 }
-/* mkdraft:func_800331D4 end */
+/* mkdraft:GbAudio_UpdateChannels end */
 
-/* mkdraft:func_800333CC begin */
+/* mkdraft:GbAudio_WriteChannelRegisters begin */
 extern void func_80033488(u8 arg0);
 extern void func_800334C0(u8 arg0);
 extern void func_80033670(u8 arg0);
 extern void func_80033890(u8 arg0);
-extern void func_8003364C(u8 arg0);
+extern void GbAudio_UpdateChannel2(u8 arg0);
 extern void func_800337D8(u8 arg0);
 extern void func_80033864(u8 arg0);
-extern void func_8003386C(u8 arg0);
+extern void GbAudio_UpdateChannel4(u8 arg0);
 // No FAKE construct in this body. The u8 formals above are the real types: every
 // callee masks its own argument (andi a0,a0,0xff in its jal delay slot), and a
 // u8-parameter definition of the wrappers reproduces retail 9/9 (t36.py), while
 // the s32 spelling declared in include/229E0.h needs an "s32 *p = &arg0;" hack
 // to get there. The header types are the artifact, not this code.
-// TU consequence: include/229E0.h declares func_8003364C/337D8/33864/3386C with
+// TU consequence: include/229E0.h declares GbAudio_UpdateChannel2/337D8/33864/3386C with
 // s32, so these u8 externs conflict with it (hard cfe error) unless the TU hides
 // those four names with a #define/#undef pair around the #include -- which is
 // what the top of this file does. No other function in this file calls them.
 
 
-void func_800333CC(u8 arg0) {
+/* Writes the sound registers of channel `arg0` through the handler for its
+ * hardware channel (`arg0` & 7). */
+void GbAudio_WriteChannelRegisters(u8 arg0) {
     u8 v;
     v = arg0 & 7;
     switch (v) {
     case 0: func_80033488(v); break;
-    case 1: func_8003364C(v); break;
+    case 1: GbAudio_UpdateChannel2(v); break;
     case 2: func_800337D8(v); break;
-    case 3: func_8003386C(v); break;
+    case 3: GbAudio_UpdateChannel4(v); break;
     case 4: func_800334C0(v); break;
     case 5: func_80033670(v); break;
     case 6: func_80033864(v); break;
     case 7: func_80033890(v); break;
     }
 }
-/* mkdraft:func_800333CC end */
+/* mkdraft:GbAudio_WriteChannelRegisters end */
 
 void GbAudio_UpdateChannelIfEnabled(u8 channel) {
     if (!(D_800D2B58 & 0x80)) {

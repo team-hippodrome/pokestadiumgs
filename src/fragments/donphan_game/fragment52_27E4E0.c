@@ -122,8 +122,8 @@ extern s32 func_87F026E8(s32, void *);
  * selects D_86409990 (35/33, 1.0606060f) over D_86409994 (1.05f);
  * velocity decays, x/z (0x10/0x18) *= D_86409998 (0.8f) and y (0x14) *=
  * D_8640999C (0.95f); s16 0x46 += 0xFF (255); once the walker's counter
- * at 0x1C reaches the rounded 10Hz frame count ((f32)func_80001FF0() /
- * 60.0f * 6.0f; func_80001FF0 returns 50 or 60 from osTvType), hands the
+ * at 0x1C reaches the rounded 10Hz frame count ((f32)Display_GetRefreshRate() /
+ * 60.0f * 6.0f; Display_GetRefreshRate returns 50 or 60 from osTvType), hands the
  * node to func_87F026E8(D_87F119D8, D_87F119DC) - the same dequeue call
  * as func_8630421C in fragment 51. */
 void func_864002CC(void) {
@@ -143,18 +143,18 @@ void func_864002CC(void) {
     D_87F119DC->unk_10.y = D_87F119DC->unk_10.y * 0.95f;
     D_87F119DC->unk_10.z = D_87F119DC->unk_10.z * var_fv1;
     D_87F119DC->unk_42.z = D_87F119DC->unk_42.z + 0xFF;
-    if ((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f) {
-        var_a0 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f);
+    if ((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) >= 0.0f) {
+        var_a0 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) + 0.5f);
     } else {
-        var_a0 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f);
+        var_a0 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) - 0.5f);
     }
     if (D_87F119DC->unk_1C >= var_a0) {
         func_87F026E8(D_87F119D8, D_87F119DC);
     }
 }
 
-void * func_8004C990();
-extern void *func_8004CA60(void *);
+void * ResourceManager_GetTexture();
+extern void *Texture_GetData(void *);
 extern void func_8003CD84(void);
 extern u8 D_86409718[];
 extern u8 D_864098C0[];
@@ -176,7 +176,7 @@ void func_864004B4(s32 arg0, s32 arg1) {
     link = D_8009491C;
     obj = link->unk_000.unk_14;
     idx = D_86409718[(*((s32 *)(obj + 0x1C)) % 16) / 2];
-    alpha = 255.0f; alpha -= (255.0f * (f32)*((s32 *)(obj + 0x1C))) / (f32)((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f ? (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f) : (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f));
+    alpha = 255.0f; alpha -= (255.0f * (f32)*((s32 *)(obj + 0x1C))) / (f32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) >= 0.0f ? (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) + 0.5f) : (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) - 0.5f));
     if (*((s32 *)(obj + 0xC)) & 0x01000000) {
         r = 0x8C;
         g = 0x8C;
@@ -200,7 +200,7 @@ void func_864004B4(s32 arg0, s32 arg1) {
     }
     gDPPipeSync(D_800D0510++);
     gDPSetEnvColor(D_800D0510++, r, g, b, alpha);
-    gSPSegment(D_800D0510++, 0xF, func_8004CA60((u8 *)func_8004C990(0x9F, idx)));
+    gSPSegment(D_800D0510++, 0xF, Texture_GetData((u8 *)ResourceManager_GetTexture(0x9F, idx)));
     gSPDisplayList(D_800D0510++, D_864098C0);
     func_8003CD84();
 }
@@ -212,7 +212,7 @@ void func_864007B8(s32 arg0, S1_unk_D_86002F58_004_000 *arg1) {
     }
 }
 
-extern void func_80037E3C(void *, void *, void *);
+extern void GeoNode_SetCallback(void *, void *, void *);
 extern u8 *func_87F025B8(void *, void *);
 void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, s32 arg7) {
     u8 *object;
@@ -224,15 +224,15 @@ void func_86400804(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
 
     object = func_87F025B8((u8 *)D_86416C00 + 0x3334, (void *)func_864002CC);
     if (object != NULL) {
-        func_80037E3C(object + 0x24, (void *)func_864007B8, object);
-        func_8003F1DC(object + 0x24);
-        func_8003F114(object + 0x24, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B8));
+        GeoNode_SetCallback(object + 0x24, (void *)func_864007B8, object);
+        ModelRenderer_ClearDisplayObject(object + 0x24);
+        Model_InitDisplayObject(object + 0x24, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B8));
         *(u8 *)(object + 0x26) |= 0x10;
-        sp2C = func_8003570C();
-        if ((((f32)func_80001FF0() / 60.0f) * 6.0f) >= 0.0f) {
-            var_v1 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) + 0.5f);
+        sp2C = Math_NextLcg();
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) >= 0.0f) {
+            var_v1 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) + 0.5f);
         } else {
-            var_v1 = (s32)((((f32)func_80001FF0() / 60.0f) * 6.0f) - 0.5f);
+            var_v1 = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 6.0f) - 0.5f);
         }
         *(u32 *)(object + 0x1C) = sp2C % (u32)((var_v1 >> 2) + 1);
         *(f32 *)(object + 0x48) = arg0;
@@ -268,7 +268,7 @@ extern s32 func_87F026E8(s32, void *);
 //   bit30 set: 10 frames, then decrement the s32 at 0x4BC8 of record
 //     (*(u8 *) (node + 0x20) + 4) in the D_86416C00 + 0x8000 array of 0x5C-byte
 //     records, and hand the node to func_87F026E8(D_87F119D8, D_87F119DC).
-// The frame count is ((f32)func_80001FF0() / 60.0f) * N and func_80001FF0
+// The frame count is ((f32)Display_GetRefreshRate() / 60.0f) * N and Display_GetRefreshRate
 // returns 50 or 60 from osTvType, so N is a 60 Hz frame count scaled to the
 // console's refresh rate; func_864002CC converts the same way.
 
@@ -288,10 +288,10 @@ void func_864009D4(void) {
     D_87F119DC->unk_10.z *= 0.95f;
     state = D_87F119DC->unk_0C;
     if (state & 0x10000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 5.0f) >= 0.0f) {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 5.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 5.0f) >= 0.0f) {
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 5.0f) + 0.5f);
         } else {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 5.0f) - 0.5f);
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 5.0f) - 0.5f);
         }
         if (D_87F119DC->unk_1C >= threshold) {
             D_87F119DC->unk_0C &= 0xEFFFFFFF;
@@ -299,10 +299,10 @@ void func_864009D4(void) {
             D_87F119DC->unk_1C = 0;
         }
     } else if (state & 0x40000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
         } else {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
         }
         if (D_87F119DC->unk_1C >= threshold) {
             entry = ((u8 (*)[0x5C]) ((u8 *)D_86416C00 + 0x8000))[*(u8 *)((u8 *)counter + 4)];
@@ -310,10 +310,10 @@ void func_864009D4(void) {
             func_87F026E8(D_87F119D8, D_87F119DC);
         }
     } else {
-        if ((((f32)func_80001FF0() / 60.0f) * 175.0f) >= 0.0f) {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 175.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 175.0f) >= 0.0f) {
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 175.0f) + 0.5f);
         } else {
-            threshold = (s32)((((f32)func_80001FF0() / 60.0f) * 175.0f) - 0.5f);
+            threshold = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 175.0f) - 0.5f);
         }
         if (D_87F119DC->unk_1C >= threshold) {
             D_87F119DC->unk_0C &= 0xDFFFFFFF;
@@ -350,7 +350,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     env_colors = colors + 4;
     if ((*((s32 *) (model + 0xC))) & 0x10000000)
     {
-      level = (u8) ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) func_80001FF0()) / 60.0f) * 5.0f) >= 0.0f) ? (s32) (((((f32) func_80001FF0()) / 60.0f) * 5.0f) + 0.5f) : (s32) (((((f32) func_80001FF0()) / 60.0f) * 5.0f) - 0.5f)))));
+      level = (u8) ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) Display_GetRefreshRate()) / 60.0f) * 5.0f) >= 0.0f) ? (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 5.0f) + 0.5f) : (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 5.0f) - 0.5f)))));
       // FAKE: empty loop, nothing reaches the ROM. Deleting it makes the differ
       // score 295 instead of 0 (it only shifts IDO's statement numbering).
       do
@@ -361,7 +361,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     else
       if ((*((s32 *) (model + 0xC))) & 0x40000000)
     {
-      level = (u8) (200.0f - ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) func_80001FF0()) / 60.0f) * 10.0f) >= 0.0f) ? (s32) (((((f32) func_80001FF0()) / 60.0f) * 10.0f) + 0.5f) : (s32) (((((f32) func_80001FF0()) / 60.0f) * 10.0f) - 0.5f))))));
+      level = (u8) (200.0f - ((200.0f * ((f32) (*((s32 *) (model + 0x1C))))) / ((f32) (((((((f32) Display_GetRefreshRate()) / 60.0f) * 10.0f) >= 0.0f) ? (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 10.0f) + 0.5f) : (s32) (((((f32) Display_GetRefreshRate()) / 60.0f) * 10.0f) - 0.5f))))));
     }
     else
     {
@@ -393,7 +393,7 @@ void func_86400DDC(s32 arg0, s32 arg1)
     {
       Gfx *segment = D_800D0510++;
       segment->words.w0 = 0xDB06003C;
-      segment->words.w1 = (u32) func_8004CA60(func_8004C990(0x96, alpha, &D_800D0510));
+      segment->words.w1 = (u32) Texture_GetData(ResourceManager_GetTexture(0x96, alpha, &D_800D0510));
     }
     {
       Gfx *_g = (Gfx *) (D_800D0510++);
@@ -416,8 +416,8 @@ void func_864012A0(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
         child = *(u8 **)(object + 0x20);
         *(u8 **)(object + 0x38) = object;
         base = object + 0x24;
-        func_8003F1DC(base);
-        func_8003F114(base, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B4));
+        ModelRenderer_ClearDisplayObject(base);
+        Model_InitDisplayObject(base, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7B4));
         *(s32 *)(object + 0x0C) |= 0x10000000;
         *(s32 *)(object + 0x1C) = 0;
         *(f32 *)(object + 0x48) = arg1;
@@ -443,7 +443,7 @@ void func_864012A0_padding(void) {
 
 
 // Frame update for the node in arg0. arg0+0x1C takes the TV refresh rate
-// (func_80001FF0 returns 50 or 60) as ((f32)refresh / 60.0f) * 2.0f, rounded to
+// (Display_GetRefreshRate returns 50 or 60) as ((f32)refresh / 60.0f) * 2.0f, rounded to
 // s32, times 1 - arg1's 0x18 float / the f32 at D_86416C00; 0x10000000 is then
 // ORed into arg0+0xC. When arg2 is non-NULL, bit 18 of the 0x0C word (the sign
 // of the word shifted left 13) selects the -0.1 decay of arg0+0x10 and
@@ -453,10 +453,10 @@ void func_864012A0_padding(void) {
 void func_864013A8(u8 *arg0, unk_func_864013A8 *arg1, u8 *arg2) {
     f32 rate = 2.0f;
     s32 value;
-    if ((((f32)func_80001FF0() / 60.0f) * rate) >= 0.0f) {
-        value = (s32)((((f32)func_80001FF0() / 60.0f) * rate) + 0.5f);
+    if ((((f32)Display_GetRefreshRate() / 60.0f) * rate) >= 0.0f) {
+        value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * rate) + 0.5f);
     } else {
-        value = (s32)((((f32)func_80001FF0() / 60.0f) * rate) - 0.5f); } *(s32 *)(arg0 + 0x1C) = (s32)((f32)value * (1.0f - arg1->unk_18 / ((unk_D_86416C00 *)D_86416C00)->unk_00)); // FAKE: this store shares a line with the else assignment and its closing brace; IDO's local scheduler breaks the load-order tie by source line, and splitting them schedules the arg1 spill reload ahead of the D_86416C00 pointer load. diff score 60 without it.
+        value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * rate) - 0.5f); } *(s32 *)(arg0 + 0x1C) = (s32)((f32)value * (1.0f - arg1->unk_18 / ((unk_D_86416C00 *)D_86416C00)->unk_00)); // FAKE: this store shares a line with the else assignment and its closing brace; IDO's local scheduler breaks the load-order tie by source line, and splitting them schedules the arg1 spill reload ahead of the D_86416C00 pointer load. diff score 60 without it.
     *(s32 *)(arg0 + 0xC) |= 0x10000000;
     if (arg2 != NULL) {
         if ((*(s32 *)(arg0 + 0xC) << 13) < 0) {
@@ -546,14 +546,14 @@ void func_86401550(void) {
     }
 }
 
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 void func_864018B0(u8 *arg0, u8 *arg1) {
     if (!(*(s32 *)(arg0 + 0xC) & 0x20000000)) {
         *(s32 *)(arg1 + 0x38) = 0x14;
         *(f32 *)(arg1 + 0x1C) = 0.0f;
         *(s32 *)(arg0 + 0xC) |= 0x20000000;
         *(f32 *)(arg0 + 0x14) = 46.4f;
-        func_8002781C(0x5F03, *(u8 *)(arg1 + 3), arg1 + 0x58);
+        Audio_PlaySoundForPlayer(0x5F03, *(u8 *)(arg1 + 3), arg1 + 0x58);
     }
 }
 
@@ -579,9 +579,9 @@ void func_86401920(void *arg0, void *arg1) {
             v.y = v.y / dist;
             v.z = v.z / dist;
         } else {
-            v.x = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-            v.y = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
-            v.z = 2.0f * ((f32)func_8003570C() / 4294967296.0f) - 1.0f;
+            v.x = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+            v.y = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
+            v.z = 2.0f * ((f32)Math_NextLcg() / 4294967296.0f) - 1.0f;
             func_87D005E8(&v.x, &v.y, &v.z);
         }
         *(f32 *)(pa + 0x2C) = *(f32 *)(pa + 0x2C) + (-v.x * diff * 0.5f);
@@ -629,7 +629,7 @@ void func_86401DBC(void *arg0, void *arg1, f32 arg2) {
     f32 random;
     s32 mask;
     if (*(f32 *)((u8 *)arg0 + 0x4C) <= 0.0f) {
-        if (*(f32 *)D_86416C00 * ((f32)func_8003570C() / 4294967296.0f) < arg2) {
+        if (*(f32 *)D_86416C00 * ((f32)Math_NextLcg() / 4294967296.0f) < arg2) {
             mask = 0x10000000;
             if (*(u32 *)((u8 *)arg0 + 0xC) & 0x01000000) {
                 flags = 0x01000000 << *(s32 *)((u8 *)arg1 + 0);
@@ -643,7 +643,7 @@ void func_86401DBC(void *arg0, void *arg1, f32 arg2) {
             } else {
                 scale = 0.75f;
             }
-            random = (f32)func_8003570C();
+            random = (f32)Math_NextLcg();
             scale *= (random / 4294967296.0f) + 0.5f;
             func_86400804(
                 *(f32 *)((u8 *)arg0 + 0x48),
@@ -764,7 +764,7 @@ void func_86402158(u8 *arg0, u16 arg1) {
 
 /* mkdraft:func_86402304 begin */
 extern float sqrtf(float value);
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 
 void func_86402304(u8 *arg0) {
     f32 temp_fa0;
@@ -795,33 +795,33 @@ void func_86402304(u8 *arg0) {
                         var_v1 = *(s32 *)(temp_s1 + 0x14);
                         switch (var_v1) {
                         case 0:
-                            if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                                var_t3 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                            if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                                var_t3 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                                 *(s32 *)(temp_s1 + 0x38) = var_t3;
                             } else {
-                                *(s32 *)(temp_s1 + 0x38) = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                                *(s32 *)(temp_s1 + 0x38) = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                             }
                             break;
                         case 1:
-                            if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                                var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                            if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                                var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                             } else {
-                                var_v1 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                                var_v1 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                             }
                             *(s32 *)(temp_s1 + 0x38) = (s32) ((f32) var_v1 * 0.7f);
                             break;
                         case 2:
                         case 3:
-                            if ((((f32) func_80001FF0() / 60.0f) * 20.0f) >= 0.0f) {
-                                var_v1_2 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) + 0.5f);
+                            if ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) >= 0.0f) {
+                                var_v1_2 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) + 0.5f);
                             } else {
-                                var_v1_2 = (s32) ((((f32) func_80001FF0() / 60.0f) * 20.0f) - 0.5f);
+                                var_v1_2 = (s32) ((((f32) Display_GetRefreshRate() / 60.0f) * 20.0f) - 0.5f);
                             }
                             *(s32 *)(temp_s1 + 0x38) = (s32) ((f32) var_v1_2 * 0.4f);
                             break;
                         }
                         *(s32 *)(arg0 + 0xC) |= 0x80000000;
-                        func_8002781C(0x5F03, *(u8 *)(temp_s1 + 3), temp_s1 + 0x58);
+                        Audio_PlaySoundForPlayer(0x5F03, *(u8 *)(temp_s1 + 3), temp_s1 + 0x58);
                     }
                     *(s32 *)(var_s0 + 0xC) |= 0x40000000;
                     *(s32 *)(var_s0 + 0xC) &= 0xDFFFFFFF;
@@ -841,20 +841,20 @@ void func_86402688(u8 *arg0, u16 arg1) {
 
     state = *(u8 **)(arg0 + 0x20);
     if (*(s32 *)(arg0 + 0x0C) & 0x02000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-            random_value = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+            random_value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
         } else {
-            random_value = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+            random_value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
         }
         if (random_value < *(s32 *)(arg0 + 0x1C)) {
             *(s32 *)(arg0 + 0x0C) &= 0xFDFFFFFF;
         } else if (arg1 & 0x8000) {
-            if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-                next_random = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+            if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+                next_random = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
             } else {
-                next_random = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+                next_random = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
             }
-            *(f32 *)(state + 0x18) += (556.80005f / (f32)func_80001FF0()) * 0.8f *
+            *(f32 *)(state + 0x18) += (556.80005f / (f32)Display_GetRefreshRate()) * 0.8f *
                                       (1.0f - ((f32)*(s32 *)(arg0 + 0x1C) / (f32)next_random));
             *(s32 *)(arg0 + 0x0C) &= 0xFDFFFFFF;
             *(s32 *)(state + 0x20) = 0x1E;
@@ -863,7 +863,7 @@ void func_86402688(u8 *arg0, u16 arg1) {
 }
 
 /* mkdraft:func_864028B8 begin */
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 
 s32 func_864028B8(u8 *arg0, u8 *arg1, u16 *arg2) {
     s32 flags;
@@ -881,7 +881,7 @@ s32 func_864028B8(u8 *arg0, u8 *arg1, u16 *arg2) {
                 *(u32 *)(arg0 + 0xC4) = 0xFF000000;
             }
             if (*(s32 *)(arg1 + 0x38) % 5 == 0) {
-                func_8002781C(0x5404, *(u8 *)(arg1 + 3), arg1 + 0x58);
+                Audio_PlaySoundForPlayer(0x5404, *(u8 *)(arg1 + 3), arg1 + 0x58);
             }
             *arg2 &= 0xF0FF;
             state = *(s32 *)(arg1 + 0x14);
@@ -960,10 +960,10 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
     *(f32 *)(state + 0x28) = *(f32 *)(arg0 + 0x50);
     func_86402688(arg0, arg1);
     if (*(s32 *)(arg0 + 0xC) & 0x10000000) {
-        if ((((f32)func_80001FF0() / 60.0f) * 2) >= 0.0f) {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 2) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 2) >= 0.0f) {
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 2) + 0.5f);
         } else {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 2) - 0.5f);
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 2) - 0.5f);
         }
         if (value < *(s32 *)(arg0 + 0x1C)) {
             *(s32 *)(arg0 + 0xC) &= ~0x10000000;
@@ -978,9 +978,9 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
         func_86402304(arg0);
     } else {
         func_86402158(arg0, arg1);
-        step = *(f32 *)((u8 *)D_86416C00 + 4) * 0.22f * 60.0f / (f32)func_80001FF0();
+        step = *(f32 *)((u8 *)D_86416C00 + 4) * 0.22f * 60.0f / (f32)Display_GetRefreshRate();
         if (*(s32 *)(state + 0xC) < *(s32 *)((u8 *)D_86416C00 + 8) - 1) {
-            step += 0.0f / (f32)func_80001FF0() * (f32)*(s32 *)(state + 0x14);
+            step += 0.0f / (f32)Display_GetRefreshRate() * (f32)*(s32 *)(state + 0x14);
         }
         if (*(f32 *)(arg0 + 0x4C) <= 0.0f) {
             value = *(s32 *)(state + 0x14);
@@ -1015,7 +1015,7 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
         if (*(s32 *)(arg0 + 0xC) & 0x80000000) {
             if (--*(s32 *)(state + 0x38) > 0) {
                 if (*(s32 *)(state + 0x38) % 5 == 0) {
-                    func_8002781C(0x5404, *(u8 *)(state + 3), pos);
+                    Audio_PlaySoundForPlayer(0x5404, *(u8 *)(state + 3), pos);
                 }
                 arg1 &= 0xF0FF;
                 *(s16 *)(arg0 + 0x44) += 0x1FFF;
@@ -1073,17 +1073,17 @@ void func_86402B1C(u8 *arg0, u16 arg1) {
             *(s32 *)(arg0 + 0xC) |= 0x01000000;
             *(s32 *)(state + 0x44) -= 1;
             func_864094BC((u8 *)D_86416C00 + 0xB554, arg0, *(s32 *)(state + 0x44));
-            func_8002781C(0x4F06, *(u8 *)(state + 3), pos);
+            Audio_PlaySoundForPlayer(0x4F06, *(u8 *)(state + 3), pos);
         }
     } else {
         *(s32 *)(arg0 + 0xC) &= ~0x08000000;
     }
     if (*(s32 *)(arg0 + 0xC) & 0x01000000) {
         *(f32 *)(state + 0x18) = *(f32 *)(state + 0x18);
-        if ((((f32)func_80001FF0() / 60.0f) * 8.0f) >= 0.0f) {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 8.0f) + 0.5f);
+        if ((((f32)Display_GetRefreshRate() / 60.0f) * 8.0f) >= 0.0f) {
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 8.0f) + 0.5f);
         } else {
-            value = (s32)((((f32)func_80001FF0() / 60.0f) * 8.0f) - 0.5f);
+            value = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 8.0f) - 0.5f);
         }
         if (value < *(s32 *)(arg0 + 0x1C)) {
             *(s32 *)(arg0 + 0xC) &= ~0x01000000;
@@ -1126,7 +1126,7 @@ void func_864033AC(void) {
 /* mkdraft:func_864033AC end */
 
 // Stores at arg0 + 0x50 the frame count of 175 frames at 60 Hz, converted to the rate
-// func_80001FF0 reports, times a random factor whose range depends on the byte at +0x2181:
+// Display_GetRefreshRate reports, times a random factor whose range depends on the byte at +0x2181:
 // [1, 2), [0.3, 0.5), [0.2, 0.5) or 0.
 void func_86403550(u8 *arg0) {
     f32 scale;
@@ -1135,21 +1135,21 @@ void func_86403550(u8 *arg0) {
     value = *(s8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70) + 0x2181);
     switch (value) {
         case 0:
-            scale = func_8003570C() / 4294967296.0f + 1.0f;
+            scale = Math_NextLcg() / 4294967296.0f + 1.0f;
             break;
         case 1:
-            scale = func_8003570C() / 4294967296.0f * 0.2f + 0.3f;
+            scale = Math_NextLcg() / 4294967296.0f * 0.2f + 0.3f;
             break;
         case 2:
-            scale = func_8003570C() / 4294967296.0f * 0.3f + 0.2f;
+            scale = Math_NextLcg() / 4294967296.0f * 0.3f + 0.2f;
             break;
         case 3:
             scale = 0.0f;
             break;
     }
 
-    value = (func_80001FF0() / 60.0f * 175.0f >= 0.0f) ? func_80001FF0() / 60.0f * 175.0f + 0.5f
-                                                       : func_80001FF0() / 60.0f * 175.0f - 0.5f;
+    value = (Display_GetRefreshRate() / 60.0f * 175.0f >= 0.0f) ? Display_GetRefreshRate() / 60.0f * 175.0f + 0.5f
+                                                       : Display_GetRefreshRate() / 60.0f * 175.0f - 0.5f;
     *(s32 *)(arg0 + 0x50) = value * scale;
 }
 
@@ -1319,21 +1319,21 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     switch (mode) {
     case 0:
         if (func_86403CB4(arg1) == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.2f) {
+            if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.2f) {
                 result = 0x8000;
             }
         }
         break;
     case 1:
         if (func_86403CB4(arg1) == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.7f) {
+            if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)] * 0.7f) {
                 result = 0x8000;
             }
         }
         break;
     case 2:
         if (func_86403CB4(arg1) == 0) {
-            if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
+            if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
                 result = 0x8000;
             }
         }
@@ -1341,7 +1341,7 @@ s32 func_86403CDC(void *arg0, void *arg1, f32 arg2) {
     case 3:
         if (*(s32 *)((u8 *)arg1 + 4) == 0 || *(s32 *)((u8 *)arg1 + 4) == 1 || *(s32 *)((u8 *)arg1 + 4) == 3 || *(s32 *)((u8 *)arg1 + 4) == 2) {
             if (func_86403CB4(arg1) == 0) {
-                if ((f32)func_8003570C() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
+                if ((f32)Math_NextLcg() / 4294967296.0f < D_86409648[*(s32 *)((u8 *)arg1 + 4)]) {
                     result = 0x8000;
                 }
             }
@@ -1518,20 +1518,20 @@ u16 func_86403F5C(u8 *arg0) {
             sp50 = 0;
             break;
         case 1:
-            sp48 = func_8003570C();
-            if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+            sp48 = Math_NextLcg();
+            if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
             } else {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
             }
             sp50 = (sp48 % (u32)(count + 1)) == 0;
             break;
         case 2:
-            sp48 = func_8003570C();
-            if ((((f32)func_80001FF0() / 60.0f) * 10.0f) >= 0.0f) {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) + 0.5f);
+            sp48 = Math_NextLcg();
+            if ((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) >= 0.0f) {
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) + 0.5f);
             } else {
-                count = (s32)((((f32)func_80001FF0() / 60.0f) * 10.0f) - 0.5f);
+                count = (s32)((((f32)Display_GetRefreshRate() / 60.0f) * 10.0f) - 0.5f);
             }
             sp50 = (sp48 % (u32)((count >> 2) + 1)) == 0;
             break;
@@ -1557,11 +1557,11 @@ f32 func_86404724(void) {
     kind = *(s8 *)((u8 *)(*(u8 **)((u8 *)D_86416C00 + 0x70)) + 0x2181);
     switch (kind) {
     case 0:
-        result = (f32)func_8003570C();
+        result = (f32)Math_NextLcg();
         result = (((result / 4294967296.0f) + (result / 4294967296.0f)) - 1.0f) * 23.2f * 6.0f;
         break;
     case 1:
-        result = (f32)func_8003570C();
+        result = (f32)Math_NextLcg();
         result = (((result / 4294967296.0f) + (result / 4294967296.0f)) - 1.0f) * 23.2f * 2.0f;
         break;
     default:
@@ -1622,26 +1622,26 @@ void func_86404A0C(u8 *arg0) {
     case 4:
         if (*(s32 *)(arg0 + 0xC) & 0x40000) {
             if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]) {
-                func_8003F1DC(arg0 + 0x24);
-                func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
+                ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+                Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
             }
             func_8003F210(arg0 + 0x24, 0);
         } else if (*(s32 *)(child + 0x20) > 0) {
             if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x798))[*(s32 *)child]) {
-                func_8003F1DC(arg0 + 0x24);
-                func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x798))[*(s32 *)child]);
+                ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+                Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x798))[*(s32 *)child]);
             }
             func_8003F210(arg0 + 0x24, 4);
-            func_8002781C(0x5001, *(u8 *)(child + 3), child + 0x58);
+            Audio_PlaySoundForPlayer(0x5001, *(u8 *)(child + 3), child + 0x58);
         } else {
             if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]) {
-                func_8003F1DC(arg0 + 0x24);
-                func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
-                ModelAnim_SetFrame(arg0 + 0x24, (s16)(func_8003570C() % 7));
+                ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+                Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
+                ModelAnim_SetFrame(arg0 + 0x24, (s16)(Math_NextLcg() % 7));
             }
             func_8003F210(arg0 + 0x24, 1);
             if (ModelAnim_HasCrossedFrame(arg0 + 0x24, 1) != 0) {
-                func_8002781C(0x5F00, *(u8 *)(child + 3), child + 0x58);
+                Audio_PlaySoundForPlayer(0x5F00, *(u8 *)(child + 3), child + 0x58);
             }
             if (*(s32 *)(arg0 + 0xC) & 0x20000000) {
                 ModelAnim_SetSpeed(arg0 + 0x24, 0x20000);
@@ -1652,15 +1652,15 @@ void func_86404A0C(u8 *arg0) {
         break;
     case 5:
         if (*(s32 *)(arg0 + 0x30) != ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]) {
-            func_8003F1DC(arg0 + 0x24);
-            func_8003F114(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
+            ModelRenderer_ClearDisplayObject(arg0 + 0x24);
+            Model_InitDisplayObject(arg0 + 0x24, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[*(s32 *)child]);
         }
         if (*(s32 *)(arg0 + 0xC) & 0x20000) {
             if (*(s32 *)(arg0 + 0xC) & 0x10000) {
                 func_8003F210(arg0 + 0x24, 2);
                 if (*(u8 *)(child + 0x5A) < 2) {
                     if (ModelAnim_HasCrossedFrame(arg0 + 0x24, 4) != 0) {
-                        func_8002781C(0x5F06, *(u8 *)(child + 3), child + 0x58);
+                        Audio_PlaySoundForPlayer(0x5F06, *(u8 *)(child + 3), child + 0x58);
                         *(u8 *)(child + 0x5A) += 1;
                     }
                 }
@@ -1670,7 +1670,7 @@ void func_86404A0C(u8 *arg0) {
                     *(s16 *)(*(s32 *)(arg0 + 0x68) + 6) = 0x32;
                 }
                 if (ModelAnim_HasCrossedFrame(arg0 + 0x24, 0xF) != 0) {
-                    func_8002781C(0x5F05, *(u8 *)(child + 3), child + 0x58);
+                    Audio_PlaySoundForPlayer(0x5F05, *(u8 *)(child + 3), child + 0x58);
                 }
             }
         } else {
@@ -1929,7 +1929,7 @@ void func_864055CC(void) {
             *(f32 *)(node + 0x18) = 0.0f;
             if (*(s16 *)(state + 0x64) == 1) {
                 func_8003F210(state + 0x24, 0);
-                ModelAnim_SetFrame(state + 0x24, (s16)(func_8003570C() & 0xF));
+                ModelAnim_SetFrame(state + 0x24, (s16)(Math_NextLcg() & 0xF));
             }
         }
     }
@@ -1985,9 +1985,9 @@ void func_864057E0(void) {
     for (i = 0; i < 4; i++) {
         indices[i] = i;
     }
-    for (i = 0; i < (func_8003570C() % 101) * 4; i++) {
-        j = func_8003570C() & 3;
-        k = func_8003570C() & 3;
+    for (i = 0; i < (Math_NextLcg() % 101) * 4; i++) {
+        j = Math_NextLcg() & 3;
+        k = Math_NextLcg() & 3;
         temp = indices[j];
         indices[j] = indices[k];
         indices[k] = temp;
@@ -1997,10 +1997,10 @@ void func_864057E0(void) {
         if (object != NULL) {
             unk = *(u8 **)(object + 0x20);
             child = object + 0x24;
-            func_8003F1DC(child);
-            func_8003F114(child, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[i]);
+            ModelRenderer_ClearDisplayObject(child);
+            Model_InitDisplayObject(child, 0, -1, ((s32 *)((u8 *)D_86416C00 + 0x788))[i]);
             func_8003F210(child, 1);
-            ModelAnim_SetFrame(child, (s16)(func_8003570C() % 7));
+            ModelAnim_SetFrame(child, (s16)(Math_NextLcg() % 7));
             *(s32 *)(unk + 0x00) = i;
             *(f32 *)(unk + 0x18) = 20.0f;
             *(f32 *)(unk + 0x1C) = 0.0f;
@@ -2064,7 +2064,7 @@ void func_864057E0(void) {
 
 // The three 0.37f stores are separate literals: the ROM holds three 0.37f words at
 // 0x86409B78-0x86409B80 even though the compiled code loads only one of them.
-void func_86405BEC(void) { u8 *obj; f32 value; obj = (u8 *)D_86416C00 + 0xC8BC; func_8003F03C(obj, D_86409C70); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7A8)); *(f32 *)(obj + 0x38) = 0.37f; *(f32 *)(obj + 0x34) = 0.37f; *(f32 *)(obj + 0x30) = 0.37f; obj = (u8 *)D_86416C00 + 0xCA24; func_8003F018(obj); func_8003F1DC(obj); func_8003F114(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7AC)); value = 0.37f; *(f32 *)(obj + 0x38) = value; *(f32 *)(obj + 0x34) = value; *(f32 *)(obj + 0x30) = value; }
+void func_86405BEC(void) { u8 *obj; f32 value; obj = (u8 *)D_86416C00 + 0xC8BC; ModelRenderer_AttachDisplayObjectTo(obj, D_86409C70); ModelRenderer_ClearDisplayObject(obj); Model_InitDisplayObject(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7A8)); *(f32 *)(obj + 0x38) = 0.37f; *(f32 *)(obj + 0x34) = 0.37f; *(f32 *)(obj + 0x30) = 0.37f; obj = (u8 *)D_86416C00 + 0xCA24; ModelRenderer_AttachDisplayObject(obj); ModelRenderer_ClearDisplayObject(obj); Model_InitDisplayObject(obj, 0, -1, *(s32 *)((u8 *)D_86416C00 + 0x7AC)); value = 0.37f; *(f32 *)(obj + 0x38) = value; *(f32 *)(obj + 0x34) = value; *(f32 *)(obj + 0x30) = value; }
 
 extern s32 func_87F026E8(s32, void *);
 extern void func_86409240(s32);
@@ -2087,7 +2087,7 @@ void func_86405CB4(void) {
     s32 i;
     u8 *entry;
 
-    func_80035700(osGetTime());
+    Math_SeedLcg(osGetTime());
     entry = (u8 *)D_86416C00 + 0x7D0;
     for (i = 0; i < 4; i++, entry += 0x18C) {
         func_87F026E8((s32)((u8 *)D_86416C00 + 0x7BC), entry);
@@ -2114,7 +2114,7 @@ void func_86405CB4(void) {
 
 extern void func_87F0277C(u8 *);
 extern s32 func_87F08208(u8 *);
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 extern void Audio_PlayDefaultSound(s32);
 extern void func_86406660(s32);
 void func_86405E08(void) {
@@ -2127,12 +2127,12 @@ void func_86405E08(void) {
         StageContext_SetClearColor(0xFFFF);
         StageFade_StartFromTransparent(0x14);
         *(s32 *)((u8 *)D_86416C00 + 0x10) = 2;
-        func_800225C4(0x28);
+        Audio_FadeOutMusic(0x28);
         Audio_PlayDefaultSound(0xCF0B);
         break;
     case 2:
         func_86406660(0);
-        func_800226C0(3);
+        Audio_PlayCue(3);
         break;
     }
 }
@@ -2159,12 +2159,12 @@ void func_86405EA4(void) {
 // The tag and members are the header's.
 extern void func_87F0C650(void *);
 extern void func_87F0C694(void *, s32);
-extern s32 func_8004DDF4(s32);
+extern s32 ModelLibrary_Load(s32);
 extern s32 func_80040E80(s32, void *);
-extern u8 *func_8004DF38(s32, s32, s32);
+extern u8 *ModelLibrary_BuildModel(s32, s32, s32);
 extern ColorAdjustment func_87F0AD50(s32, s32, s32);
-extern s32 func_8004E018(s32, s32, s32, ColorAdjustment);
-void * func_8004C990();
+extern s32 ModelLibrary_BuildTintedModel(s32, s32, s32, ColorAdjustment);
+void * ResourceManager_GetTexture();
 extern s32 func_87F08E3C(void *, s32);
 extern void func_87F024CC(void);
 extern s32 func_86407610(void);
@@ -2205,11 +2205,11 @@ void func_86405F28(void)
   {
     func_87F0C694((u8 *)D_86416C00 + 0x9C, 0x14);
   }
-  func_8004DDF4(0x71);
+  ModelLibrary_Load(0x71);
   pool = MainPool_AllocState(main_pool_get_available(), 0);
   *((s32 *) ((u8 *)D_86416C00 + 0x6C)) = func_80040E80((s32) pool, D_86409734);
-  *((u8 **) ((u8 *)D_86416C00 + 0x7A8)) = func_8004DF38((s32) pool, 0x71, 0);
-  *((u8 **) ((u8 *)D_86416C00 + 0x7AC)) = func_8004DF38((s32) pool, 0x71, 1);
+  *((u8 **) ((u8 *)D_86416C00 + 0x7A8)) = ModelLibrary_BuildModel((s32) pool, 0x71, 0);
+  *((u8 **) ((u8 *)D_86416C00 + 0x7AC)) = ModelLibrary_BuildModel((s32) pool, 0x71, 1);
   *((s32 *) ((u8 *)D_86416C00 + 0x7B4)) = func_80040E80((s32) pool, D_86409928);
   *((s32 *) ((u8 *)D_86416C00 + 0x7B8)) = func_80040E80((s32) pool, D_8640995C);
   MainPool_FinalizeAllocation(pool);
@@ -2221,11 +2221,11 @@ void func_86405F28(void)
   }
   for (i = 0; i < 4; i++)
   {
-    func_8004DDF4(0x6C);
+    ModelLibrary_Load(0x6C);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     tint = func_87F0AD50((s32) (*((u8 **) ((u8 *)D_86416C00 + 0x70))), 6, i);
-    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x788)) = func_8004E018((s32) pool, 0x6C, 0, tint);
-    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x798)) = func_8004E018((s32) pool, 0x6C, 1, tint);
+    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x788)) = ModelLibrary_BuildTintedModel((s32) pool, 0x6C, 0, tint);
+    *((s32 *) (((u8 *)D_86416C00 + (i * 4)) + 0x798)) = ModelLibrary_BuildTintedModel((s32) pool, 0x6C, 1, tint);
     MainPool_FinalizeAllocation(pool);
   }
 
@@ -2233,7 +2233,7 @@ void func_86405F28(void)
   // after the tint loop, which is what makes that loop end `slti at,s2,4; bnez` instead of
   // `li at,4; bne s2,at`. Removing it scores 440 (8 rows).
   i ^= 0;
-  *((s32 *) ((u8 *)D_86416C00 + 0xB550)) = func_87F08E3C((void *) func_8004C990(0x96, D_86409720), 0x0F000000);
+  *((s32 *) ((u8 *)D_86416C00 + 0xB550)) = func_87F08E3C((void *) ResourceManager_GetTexture(0x96, D_86409720), 0x0F000000);
   ModelRenderer_InitDisplayRoots();
   func_87F024CC();
   func_86407610();
@@ -2300,7 +2300,7 @@ void func_86405F28(void)
 }
 
 /* mkdraft:func_8640633C begin */
-extern void func_80027774(s32, s32);
+extern void Audio_PlaySoundWithDuration(s32, s32);
 extern void func_800279C4(s32);
 extern void func_87F0CA58(void);
 
@@ -2342,7 +2342,7 @@ s32 func_8640633C(void) {
                 *(s32 *)(obj + 0xC) = flags | 0x40000;
                 *(f32 *)(entry + 0x10) = 10000.0f - (f32)*(s32 *)(entry + 0x14);
                 if (*(s32 *)(obj + 0xC) & 0x10000) {
-                    func_80027774(0x1C07, 0x44);
+                    Audio_PlaySoundWithDuration(0x1C07, 0x44);
                     func_800279C4(0x5F08);
                 } else {
                     func_800279C4(0x5F08);
@@ -2361,7 +2361,7 @@ s32 func_8640633C(void) {
 /* mkdraft:func_8640633C end */
 
 extern void *func_87F0A3E8(void *);
-extern void func_8002781C(s32, u8, void *);
+extern void Audio_PlaySoundForPlayer(s32, u8, void *);
 extern void func_86406660(s32 arg0);
 void func_864064DC(void) {
     u8 *v0;
@@ -2412,7 +2412,7 @@ void func_86406544(void) {
         func_87F01D44();
     }
     func_87F0C88C((u8 *)D_86416C00 + 0x9C);
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 void func_86406660(s32 arg0) {
@@ -2607,13 +2607,13 @@ void func_86406C6C(void)
     s32 counter;
   };
 
-  func_800086A4(2);
+  StageLoader_RunFrames(2);
   StageFade_StartFromOpaque(0xA);
   do
   {
     ((struct Func86406C6CState *)D_86416C00)->counter =
         ((struct Func86406C6CState *)D_86416C00)->counter + 1;
-    func_80064D28();
+    Game_ReadInputs();
     func_864069DC();
     func_86406544();
   }
@@ -2629,7 +2629,7 @@ extern void func_86406C6C(void);
 // Same code as fragment50's func_86205308 on this fragment's state D_86409CB8 (stage
 // context at 0x70); GS loads different resources (291; 150, 159, 434, 385-387),
 // passes 100 to func_87F06EAC, passes the word at 0xB0 with bit 2 set to
-// func_80047588, and returns the word at 0xCEB4.
+// Font_Init, and returns the word at 0xCEB4.
 //@src/fragments/50/fragment50_266A60.c
 s32 func_86406CF8(s32 arg0, s32 arg1) {
     u8 *var_v0;
@@ -2640,39 +2640,39 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     D_86416C00 = D_86409CB8;
     *(s32 *)((u8 *)D_86416C00 + 0x70) = arg1;
     if (*(u8 *)((u8 *)*(s32 *)((u8 *)D_86416C00 + 0x70) + 0x2180) == 4) {
-        func_80027EE0(4095);
+        Audio_HandleEngineCommand(4095);
     }
     Gfx_InitDisplayListBuffers(0x20000, 0);
     var_v0 = func_800082E0(0, 0, 2, 1, 2, 1);
-    func_8004C09C(291);
+    ResourceManager_Init(291);
     func_87F09EBC((u8 *)D_86416C00 + 0x724, *(s32 *)((u8 *)D_86416C00 + 0x70));
     func_87F06EAC(100, (u8 *)D_86416C00 + 0xA8, *(s32 *)((u8 *)D_86416C00 + 0x70));
-    func_8004C8C0(150);
-    func_8004C8C0(159);
-    func_8004C8C0(434);
-    func_8004C8C0(385);
-    func_8004C8C0(386);
-    func_8004C8C0(387);
+    ResourceManager_LoadTextureFile(150);
+    ResourceManager_LoadTextureFile(159);
+    ResourceManager_LoadTextureFile(434);
+    ResourceManager_LoadTextureFile(385);
+    ResourceManager_LoadTextureFile(386);
+    ResourceManager_LoadTextureFile(387);
     func_87F061D0();
-    func_80047588(*(s32 *)((u8 *)D_86416C00 + 0xB0) | 2, 0);
+    Font_Init(*(s32 *)((u8 *)D_86416C00 + 0xB0) | 2, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     // FAKE: both assignments share one source line, as in func_86205308; diff score 30
     // without it.
     ptr = D_800CE060, end = (u8 *)&D_800CE100;
     do {
-        func_80006148(ptr);
+        Cont_EnableStickAsDpad(ptr);
         ptr += 40;
     } while (ptr != end);
     func_86405F28();
-    func_80008514(var_v0);
+    StageContext_Activate(var_v0);
     func_86406C6C();
-    func_80008574();
-    func_80006158();
+    StageContext_Deactivate();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4D59524D); // 'MYRM'
     func_87F0F480(*(s32 *)((u8 *)D_86416C00 + 0x70));
-    func_80027EE0(4094);
+    Audio_HandleEngineCommand(4094);
     return *(s32 *)((u8 *)D_86416C00 + 0xCEB4);
 }

@@ -43,7 +43,7 @@ void LabPC_DrawQuantityTransferEntries(void) {
             motion->item->count = motion->counts[motion->source_column];
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         if (motion->counts[i] != 0) {
             x = i * 311 + 58;
@@ -90,7 +90,7 @@ void LabPC_DrawListSwapEntries(void) {
             func_8820030C((u32 *)&motion->lists[0], (u32 *)&motion->lists[1]);
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         if (motion->rows[i] != -1) {
             x = motion->column * 297 + 77;

@@ -58,7 +58,7 @@ void func_87E121AC(s32 arg0, s32 arg1) {
             gDPSetEnvColor(D_800D0510++, var_v0->unk_03C.r, var_v0->unk_03C.g, var_v0->unk_03C.b, var_v0->unk_03C.a);
             break;
         }
-        gSPSegment(D_800D0510++, 15, func_8004CA60(*(void **)(var_a3 + 4)));
+        gSPSegment(D_800D0510++, 15, Texture_GetData(*(void **)(var_a3 + 4)));
         gSPDisplayList(D_800D0510++, *(Gfx **)(var_a3 + 8));
         func_8003CD84();
     }
@@ -85,16 +85,16 @@ void func_87E123B8(s32 arg0) {
             *(s32 *)(child + 0x0) = i;
             switch (i) {
             case 0:
-                *(s32 *)(child + 0x4) = func_8004C990(0x167, 0);
+                *(s32 *)(child + 0x4) = ResourceManager_GetTexture(0x167, 0);
                 break;
             case 1:
-                *(s32 *)(child + 0x4) = func_8004C990(0x1BB, 0);
+                *(s32 *)(child + 0x4) = ResourceManager_GetTexture(0x1BB, 0);
                 break;
             case 2:
-                *(s32 *)(child + 0x4) = func_8004C990(0x1BB, 1);
+                *(s32 *)(child + 0x4) = ResourceManager_GetTexture(0x1BB, 1);
                 break;
             case 3:
-                *(s32 *)(child + 0x4) = func_8004C990(0x1BB, 2);
+                *(s32 *)(child + 0x4) = ResourceManager_GetTexture(0x1BB, 2);
                 break;
             case 4:
             case 5:
@@ -103,13 +103,13 @@ void func_87E123B8(s32 arg0) {
                 *(f32 *)(node + 0x54) = 0.9f;
                 *(f32 *)(node + 0x58) = 0.9f;
                 *(f32 *)(node + 0x5C) = 0.9f;
-                *(s32 *)(child + 0x4) = func_8004C990(0x175, 0);
+                *(s32 *)(child + 0x4) = ResourceManager_GetTexture(0x175, 0);
                 break;
             }
             *(s32 *)(child + 0x8) = func_87F08E3C(*(s32 *)(child + 0x4), 0x0F000000);
             base = node + 0x24;
-            func_8003F1DC(base);
-            func_8003F114(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x18));
+            ModelRenderer_ClearDisplayObject(base);
+            Model_InitDisplayObject(base, 0, -1, *(s32 *)((u8 *)arg0 + 0x18));
             *(struct Vector *)(node + 0x48) = *(struct Vector *)(src);
             func_87F0AFD0(child + 0xC, node + 0x48, node + 0x54, node + 0x42);
         }
@@ -171,9 +171,9 @@ void func_87E12568(s32 arg0) {
 
 void func_87E12674(s32 arg0, s32 arg1) {
     *(s32 *)arg0 = arg1;
-    func_8004C8C0(0x167);
-    func_8004C8C0(0x1BB);
-    func_8004C8C0(0x175);
+    ResourceManager_LoadTextureFile(0x167);
+    ResourceManager_LoadTextureFile(0x1BB);
+    ResourceManager_LoadTextureFile(0x175);
     func_87E12568(arg0);
 }
 
@@ -195,7 +195,7 @@ void func_87E126D4(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4) {
             func_87F0B1A4(var_s0 + 12, (f32 *)(var_s2 + 72),
                 ((f32 *)arg1)[0], ((f32 *)arg1)[1], ((f32 *)arg1)[2], arg3, arg4);
             if (*(s32 *)var_s0 == 0) {
-                *(s32 *)(var_s0 + 4) = func_8004C990(359, *(s32 *)(*(u8 **)arg0 + 8584) - 5);
+                *(s32 *)(var_s0 + 4) = ResourceManager_GetTexture(359, *(s32 *)(*(u8 **)arg0 + 8584) - 5);
             }
         }
         var_s2 += 396;
@@ -228,39 +228,39 @@ void func_87E127FC(s32 arg0) {
     func_87E126D4(arg0, &D_87E1ABC4, 0, 30, 4096);
 }
 
-s32 func_80001FF0(void);
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
+s32 Display_GetRefreshRate(void);
 void func_87E12830(s32 arg0) {
     s32 var_a3;
 
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
+    if (((f32) Display_GetRefreshRate() * 0.33333334f) >= 0.0f) {
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) + 0.5f);
     } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) - 0.5f);
     }
     func_87E126D4(arg0, &D_87E1ABC4, 2, var_a3, 0x5000);
 }
 
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
 void func_87E12900(s32 arg0) {
     s32 var_a3;
 
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
+    if (((f32) Display_GetRefreshRate() * 0.33333334f) >= 0.0f) {
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) + 0.5f);
     } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) - 0.5f);
     }
     func_87E126D4(arg0, &D_87E1ABC4, 1, var_a3, 0x5000);
 }
 
-s32 func_80001FF0(void);
+s32 Display_GetRefreshRate(void);
 void func_87E129D0(s32 arg0) {
     s32 var_a3;
 
-    if (((f32) func_80001FF0() * 0.33333334f) >= 0.0f) {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) + 0.5f);
+    if (((f32) Display_GetRefreshRate() * 0.33333334f) >= 0.0f) {
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) + 0.5f);
     } else {
-        var_a3 = (s32) (((f32) func_80001FF0() * 0.33333334f) - 0.5f);
+        var_a3 = (s32) (((f32) Display_GetRefreshRate() * 0.33333334f) - 0.5f);
     }
     func_87E126D4(arg0, &D_87E1ABC4, 3, var_a3, 0x5000);
 }

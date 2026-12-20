@@ -16,17 +16,17 @@
 
 
 extern void func_88A01990(void);
-extern void func_80054E48(s32);
+extern void Save_FlushBank(s32);
 s32 func_88D00020(void) {
     s32 ret = 0;
     u8 *dst;
     s32 i;
 
     if (D_80087200->buttonsPressed & B_BUTTON) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         ret = 1;
     } else if (D_80087200->buttonsPressed & START_BUTTON) {
-        func_800226C0(2);
+        Audio_PlayCue(2);
         dst = *(u8 **)(D_88A01C64 + 0xF8);
         for (i = 0; i < 250; i++, dst += 2) {
             dst[0] = D_88D00740[i];
@@ -42,8 +42,8 @@ s32 func_88D00020(void) {
         *(s32 *)(D_88A01C64 + 0x110) = 1;
         *(s32 *)(D_88A01C64 + 0x10C) = *(s32 *)(D_88A01C64 + 0x110);
         func_88A01990();
-        func_80052ECC(3);
-        func_80054E48(3);
+        Save_CommitBankRecords(3);
+        Save_FlushBank(3);
     }
     return ret;
 }
@@ -66,13 +66,13 @@ s32 func_88D00020(void) {
 
 M2C_UNK GfxImage_FillCurrent(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK func_80007444(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008648();                            /* extern */
+M2C_UNK BgStage_AdvanceFrame();                            /* extern */
 M2C_UNK func_800088DC();                            /* extern */
-M2C_UNK func_800495F8(); /* extern */
-M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800498C4();                            /* extern */
-M2C_UNK func_800499EC();                            /* extern */
+M2C_UNK Font_PrintfAligned(); /* extern */
+M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK Font_SetEnvColor(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK Font_ResetDrawState();                            /* extern */
+M2C_UNK Font_EndDraw();                            /* extern */
 extern M2C_UNK D_88D00940;
 extern M2C_UNK D_88D0094C;
 extern M2C_UNK D_88D00984;
@@ -89,39 +89,39 @@ void func_88D00178(void) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 1);
     func_80007444(&D_800D0510, 0x32, 0x5A, 0x136, 0x67, 0x7C67);
-    func_800498C4();
-    func_800496A4(0x10, 2);
-    func_8004972C(0x32, 0x80, 0xFF, 0xFF);
-    func_800495F8(0x3C, 0x64, 0, &D_88D00940);
-    func_8004972C(0xFF, 0xC8, 0xC8, 0xFF);
-    func_800495F8(0x32, 0xD2, 0, &D_88D0094C);
-    func_800495F8(0x32, 0xF0, 0, &D_88D00984);
-    func_800495F8(0x32, 0x10E, 0, &D_88D00990);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(0x32, 0x136, 0, &D_88D009BC);
-    func_8004972C(0xFF, 0x64, 0x64, 0xFF);
-    func_800495F8(0x32, 0x168, 0, &D_88D009EC);
-    func_800495F8(0x32, 0x186, 0, &D_88D00A20);
-    func_800496A4(8, 1);
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(0x3C, 0x8C, 0, &D_88D00A44);
-    func_800495F8(0x3C, 0xA5, 0, &D_88D00A50);
-    func_800495F8(0x15E, 0x8C, 2, &D_88D00A5C, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xF4));
-    func_800495F8(0x15E, 0xA5, 2, &D_88D00A68, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xFC));
-    func_800499EC();
-    func_80008648();
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 2);
+    Font_SetEnvColor(0x32, 0x80, 0xFF, 0xFF);
+    Font_PrintfAligned(0x3C, 0x64, 0, &D_88D00940);
+    Font_SetEnvColor(0xFF, 0xC8, 0xC8, 0xFF);
+    Font_PrintfAligned(0x32, 0xD2, 0, &D_88D0094C);
+    Font_PrintfAligned(0x32, 0xF0, 0, &D_88D00984);
+    Font_PrintfAligned(0x32, 0x10E, 0, &D_88D00990);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(0x32, 0x136, 0, &D_88D009BC);
+    Font_SetEnvColor(0xFF, 0x64, 0x64, 0xFF);
+    Font_PrintfAligned(0x32, 0x168, 0, &D_88D009EC);
+    Font_PrintfAligned(0x32, 0x186, 0, &D_88D00A20);
+    Font_SetActive(8, 1);
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(0x3C, 0x8C, 0, &D_88D00A44);
+    Font_PrintfAligned(0x3C, 0xA5, 0, &D_88D00A50);
+    Font_PrintfAligned(0x15E, 0x8C, 2, &D_88D00A5C, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xF4));
+    Font_PrintfAligned(0x15E, 0xA5, 2, &D_88D00A68, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xFC));
+    Font_EndDraw();
+    BgStage_AdvanceFrame();
 }
 /* mkdraft:func_88D0038C begin */
 
 void func_88D0038C(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88D00A74 / 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88D00A74 / 2);
     StageFade_StartFromOpaque(count);
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88D00178();
             i++;
         } while (i != count);
@@ -132,25 +132,25 @@ void func_88D0038C(void) {
 void func_88D00488(void) {
     s32 result;
     do {
-        func_80064D28();
+        Game_ReadInputs();
         result = func_88D00020();
         func_88D00178();
     } while (result == 0);
 }
 
 /* mkdraft:func_88D004C8 begin */
-extern void func_800225C4(s32);
+extern void Audio_FadeOutMusic(s32);
 
 void func_88D004C8(void) {
     u16 count;
     s32 i;
-    count = (u16)((f32)func_80001FF0() * D_88D00A78 / 2);
-    func_800225C4(count * 2);
+    count = (u16)((f32)Display_GetRefreshRate() * D_88D00A78 / 2);
+    Audio_FadeOutMusic(count * 2);
     StageFade_StartFromTransparent(count);
     if (count != 0) {
         i = 0;
         do {
-            func_80064D28();
+            Game_ReadInputs();
             func_88D00178();
             i++;
         } while (i != count);
@@ -159,24 +159,24 @@ void func_88D004C8(void) {
 /* mkdraft:func_88D004C8 end */
 
 extern u8 func_8005D92C(s32);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern void func_88A00D0C(s32);
 
 
 void func_88D005CC(void) {
     s32 pool = mem_pool_try_init(0x14000, 0);
-    func_80057908(0);
+    GbPak_EnablePullShutdown(0);
     D_88006868 = 0;
-    *(s16 *)(&D_88006868 + 2) = func_8005DA1C(D_88006868);
+    *(s16 *)(&D_88006868 + 2) = GbSave_GetTrainerId(D_88006868);
     *(&D_88006868 + 4) = func_8005D92C(D_88006868);
-    func_8005DC48(D_88006868, D_8800686D);
-    func_8005A014(0);
-    func_8005A034(0);
-    func_80055948(3);
+    GbSave_GetPlayerName(D_88006868, D_8800686D);
+    GbSave_LoadMainSaveBuffer(0);
+    GbSave_LoadMailAndGiftBlock(0);
+    Save_EnsureBankLoaded(3);
     func_88A00D0C(pool);
 }
 
-extern s32 func_80047588(s32 arg0, s32 arg1);
+extern s32 Font_Init(s32 arg0, s32 arg1);
 
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -185,18 +185,18 @@ s32 fragment42_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4946554C);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     stage = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
-    D_8800687C = func_80047588(0x18, 0);
+    ResourceManager_Init(3);
+    D_8800687C = Font_Init(0x18, 0);
     func_88D005CC();
-    func_80008514(stage);
+    StageContext_Activate(stage);
     func_88D0038C();
     func_88D00488();
     func_88D004C8();
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
-    func_80057944(0);
+    GbPak_DisablePullShutdown(0);
     main_pool_pop_state(0x4946554C);
     return 0;
 }

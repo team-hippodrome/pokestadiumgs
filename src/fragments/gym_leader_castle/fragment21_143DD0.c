@@ -84,7 +84,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
 
         case 1:
             D_82508F78.unk2++;
-            if (D_82508F78.unk2 >= func_80001FF0() / 2 + 10) {
+            if (D_82508F78.unk2 >= Display_GetRefreshRate() / 2 + 10) {
                 D_82508F78.unk2 = 0;
                 D_82508F78.unk4 = 0;
                 state = 2;
@@ -110,7 +110,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         D_82508D0E = -1;
                         StageContext_SetClearColor(0xFFFF);
                         StageFade_StartFromTransparent(5);
-                        func_80035424(0xF);
+                        Audio_FadeOutAllForStage(0xF);
                         goto end;
                     case -2:
                         state = 3;
@@ -131,8 +131,8 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         if (*(s16 *)(a2 + 8) == 0 && **(u8 **)(D_82508D10 + arg1 * 0x3C - 0x30) == 1) {
                             state = 7;
                             func_82507BFC();
-                            func_800226C0(0x8D);
-                            func_800225C4(func_80001FF0());
+                            Audio_PlayCue(0x8D);
+                            Audio_FadeOutMusic(Display_GetRefreshRate());
                             goto end;
                         }
                         state = 5;
@@ -142,7 +142,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                         } else {
                             func_82507B6C(0x29, func_825028E8(*(u8 **)(a1 + 0xC)));
                         }
-                        func_800226C0(0x8C);
+                        Audio_PlayCue(0x8C);
                         D_82508F6E = 0;
                         break;
                 }
@@ -156,8 +156,8 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                     if (arg1 == 1) {
                         state = 7;
                         func_82507BFC();
-                        func_800226C0(0x8D);
-                        func_800225C4(func_80001FF0());
+                        Audio_PlayCue(0x8D);
+                        Audio_FadeOutMusic(Display_GetRefreshRate());
                         goto end;
                     }
                 } else {
@@ -175,7 +175,7 @@ s32 func_82503F28(s32 arg0, s32 arg1) {
                     D_82508D0E = -2;
                     StageContext_SetClearColor(0xFFFF);
                     StageFade_StartFromTransparent(5);
-                    func_80035424(5);
+                    Audio_FadeOutAllForStage(5);
                     goto end;
                 }
                 state = 2;
@@ -216,24 +216,24 @@ end:
 
 extern void func_8004C4B0();
 extern void func_8004C398();
-extern void func_80008624();
+extern void StageLoader_EmitSegments();
 extern void func_825075B0();
 s32 func_825043AC(s32 arg0, s32 arg1) {
     s32 state = 0;
     s32 result;
 
-    func_8004C09C(0x147);
+    ResourceManager_Init(0x147);
     func_8004C4B0(0x31);
     func_8004C4B0(0x29);
     func_8004C4B0(0x2A);
     func_82502EBC(arg0, arg1);
-    func_80008624();
+    StageLoader_EmitSegments();
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_825075B0();
         func_8170024C();
         func_8250202C();
@@ -253,17 +253,17 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
             break;
     }
     func_8004C398();
-    func_800226C0(0x122);
+    Audio_PlayCue(0x122);
     return result;
 }
 
 extern void Fragment_LoadAndCall(s32, s32 *, s32 *, s32, s32);
-s32 func_800718B8(s32);
+s32 BattleRules_GetPreset(s32);
 extern u8 fragment83_ROM_START;
 extern u8 fragment84_ROM_START;
 
 void func_825044D0(void) {
-    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x300, func_800718B8(6));
+    Fragment_LoadAndCall(((u32) ((s32) &D_82C00000 & 0x0FF00000) >> 0x14) - 0x10, &fragment83_ROM_START, &fragment84_ROM_START, 0x300, BattleRules_GetPreset(6));
 }
 
 void func_82504524(void) {
@@ -310,7 +310,7 @@ extern u8 D_1000000[];
 extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80055948(s32);
+extern void Save_EnsureBankLoaded(s32);
 extern void func_80047610(void);
 
 extern void func_800355E4(s32);
@@ -327,14 +327,14 @@ void func_82504628(s32 arg0, u8 *arg1) {
     main_pool_push_state(0x47594D4C); // 'GYML'
     Gfx_InitDisplayListBuffers(0x10000, 0);
     config = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_80047588(28, 0);
+    Font_Init(28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80055948(3);
+    Save_EnsureBankLoaded(3);
     func_82502854(state);
-    func_80008514(config);
+    StageContext_Activate(config);
     StageLoader_WaitForRetrace();
     if (func_8006D268(0x301) != 0) {
-        func_80064D28();
+        Game_ReadInputs();
         if (*(u16 *)((u8 *)D_80087200 + 6) & 0x2000) {
             state = 0;
         }
@@ -361,7 +361,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
         }
         main_pool_pop_state(0x6C6F6F70);
     } while (state != 5);
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x47594D4C);

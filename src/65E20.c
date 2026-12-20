@@ -9,7 +9,7 @@
 extern void _bzero(void *, s32);
 
 
-/* mkdraft:func_80065220 begin */
+/* mkdraft:Title_RunSceneCommand begin */
 extern u8 D_82E00000[];
 extern u8 D_83400000[];
 extern u8 fragment27_ROM_START[];
@@ -18,10 +18,12 @@ extern u8 fragment68_ROM_START;
 extern SceneFragmentEntry Fragment_Load(s32, u8 *, u8 *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern void func_800355E4(s32);
-extern u32 func_8006C714(void);
+extern u32 BattleSetup_CreateDemoSceneArgs(void);
 
 
-void func_80065220(u32 arg0, s32 arg1) {
+/* Runs the scene that a title screen command selects (case `arg0`, argument
+ * `arg1`), each in its own 'dbug' pool state. */
+void Title_RunSceneCommand(u32 arg0, s32 arg1) {
     /* FAKE: single-use pointer copy. It claims a 4-byte home in this frame; without it the
        frame shifts and the diff scores 60. */
     u8 *D_81100000_ptr = D_81100000;
@@ -38,7 +40,7 @@ void func_80065220(u32 arg0, s32 arg1) {
         Game_SetState(0xC);
         break;
     case 1:
-        func_80026938((u16) arg1);
+        Audio_SelectStageAudioConfig((u16) arg1);
         Audio_SetModeBlocking(8, 0, 1);
         func_800355E4(3);
         sp38 = main_pool_alloc(0x9DC, 0);
@@ -46,7 +48,7 @@ void func_80065220(u32 arg0, s32 arg1) {
         sp34 = main_pool_alloc(0x490, 0);
         _bzero((void *) sp34, 0x490);
         ((unk_func_80065220 *)sp38)->unk_9D8 = (void *)(sp34 + 0x3B8);
-        ((unk_func_80065220 *)sp38)->unk_9D4 = func_800718B8(0xC);
+        ((unk_func_80065220 *)sp38)->unk_9D4 = BattleRules_GetPreset(0xC);
         Fragment_Load(((u32) ((s32) D_81100000_ptr & 0x0FF00000) >> 20) - 0x10,
             fragment27_ROM_START, fragment28_ROM_START);
         Fragment_LoadAndCall(((u32) ((s32) D_84100000 & 0x0FF00000) >> 20) - 0x10,
@@ -95,7 +97,7 @@ void func_80065220(u32 arg0, s32 arg1) {
         break;
     case 12:
         Audio_SetModeBlocking(0xA, 0, 0);
-        temp_v0 = func_8006C714();
+        temp_v0 = BattleSetup_CreateDemoSceneArgs();
         if (temp_v0 != 0) {
             Fragment_LoadAndCall(((u32) ((s32) &D_82900000 & 0x0FF00000) >> 20) - 0x10,
                 &fragment67_ROM_START, &fragment68_ROM_START, 1U, temp_v0);
@@ -143,13 +145,16 @@ void func_80065220(u32 arg0, s32 arg1) {
     }
     main_pool_pop_state(0x64627567);
 }
-/* mkdraft:func_80065220 end */
+/* mkdraft:Title_RunSceneCommand end */
 
 extern void func_800354B4(s32, s32, s32);
 extern void func_800355E4(s32);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, u32, u32);
 extern u8 fragment17_ROM_START;
-s32 func_800657B0(void) {
+/* Sets audio mode 1, then loads and runs the title screen (fragment 16, src/fragments/title_screen) and returns its
+ * command word: low byte 1 runs the attract demos, 2 runs scene (byte 1, byte 2), anything else starts the main menu
+ * (Game_State01_TitleLoop). */
+s32 Game_RunTitleScreen(void) {
     func_800354B4(1, 0, 0);
     func_800355E4(0x24);
     return Fragment_LoadAndCall(((u32)((s32)&D_82000000 & 0x0FF00000) >> 20) - 0x10,
@@ -158,7 +163,9 @@ s32 func_800657B0(void) {
 
 extern unk_D_8009DEA4 D_8009DEA4;
 
-void func_80065814(u32 arg0) {
+/* Attract mode battle: builds a battle record with one of six demo team choices
+ * (picked by `arg0`) and runs the battle engine with it. */
+void Title_RunDemoBattle(u32 arg0) {
     u8 *record;
     u8 *buffer;
     s32 selection;
@@ -170,9 +177,9 @@ void func_80065814(u32 arg0) {
     _bzero(record, 2524);
     ((unk_func_80065220 *)record)->unk_9C3 = 1;
     ((unk_func_80065220 *)record)->unk_9D8 = buffer + 952;
-    ((unk_func_80065220 *)record)->unk_9D4 = func_800718B8(12);
+    ((unk_func_80065220 *)record)->unk_9D4 = BattleRules_GetPreset(12);
     selection = choices.values[arg0 % 6U];
-    func_80026938(selection);
+    Audio_SelectStageAudioConfig(selection);
     Audio_SetModeBlocking(8, 19, 0);
     func_800355E4(90);
     Fragment_Load(((u32)((s32)D_81100000 & 0x0FF00000) >> 20) - 16,
@@ -183,17 +190,19 @@ void func_80065814(u32 arg0) {
         fragment79_ROM_START, fragment80_ROM_START, selection, (u32)record);
 }
 
-void func_80065974(u32 arg0) {
+/* Runs attract demo `arg0`: even numbers run a demo battle, odd numbers a
+ * mini-game demo; every third mini-game demo is followed by the boot sequence. */
+void Title_RunAttractDemo(u32 arg0) {
     s32 temp_v0;
     temp_v0 = arg0 & 1;
     switch (temp_v0) {
     case 0:
-        func_80065814(arg0 >> 1);
+        Title_RunDemoBattle(arg0 >> 1);
         Audio_ResetRequestId();
         return;
     case 1:
         func_800354B4(6, 0, 0);
-        func_800727D4(1);
+        Game_State10_MiniGames(1);
         Audio_ResetRequestId();
         if (((arg0 >> 1) % 3U) == 2) {
             func_800354B4(0, 0, 0);
@@ -204,7 +213,9 @@ void func_80065974(u32 arg0) {
 }
 
 
-void func_80065A18(void) {
+/* Game state 1: runs the title screen and acts on its command word (low byte
+ * 1: attract demo, 2: scene command, else main menu) until the state changes. */
+void Game_State01_TitleLoop(void) {
     u16 iteration = 0;
     u32 command;
     u32 high_byte;
@@ -212,7 +223,7 @@ void func_80065A18(void) {
     u32 low_byte;
 
     while (Game_GetState() == 1) {
-        command = func_800657B0();
+        command = Game_RunTitleScreen();
         low_byte = command & 0xFF;
         middle_byte = (command >> 8) & 0xFF;
         high_byte = (command >> 16) & 0xFF;
@@ -220,11 +231,11 @@ void func_80065A18(void) {
         main_pool_push_state('loop');
         switch (low_byte) {
         case 2:
-            func_80065220(middle_byte, high_byte);
+            Title_RunSceneCommand(middle_byte, high_byte);
             Audio_ResetRequestId();
             break;
         case 1:
-            func_80065974(iteration);
+            Title_RunAttractDemo(iteration);
             iteration++;
             break;
         default:

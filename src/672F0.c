@@ -12,7 +12,8 @@ extern u8 fragment27_ROM_START[];
 extern void Fragment_Load(s32, void *, void *);
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
 
-void func_800666F0(void) {
+/* Game state 7: My Room, in its own 'myrm' pool state. */
+void Game_State07_MyRoom(void) {
     s32 ret;
     struct {
         s16 unk0;

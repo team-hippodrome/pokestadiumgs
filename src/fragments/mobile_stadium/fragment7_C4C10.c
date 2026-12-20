@@ -20,7 +20,7 @@ void func_8300A9E0(void *arg0) {
 }
 
 typedef struct { u32 words[17]; } Fragment7RuleRecord;
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 
 typedef struct { Fragment7BankHeader header; Fragment7RuleRecord records[8]; } Fragment7RuleBank;
 void Fragment7_InitializeRuleBank(void *bank, s32 expanded, s32 source) {
@@ -83,16 +83,16 @@ void Fragment7_SaveRuleBank(void *bank) {
 
     func_8300A9E0(bank);
     if (((Fragment7RuleBank *)bank)->header.expanded) {
-        handle = func_8006218C(24, 0, 0, 1);
+        handle = Deck_Open(24, 0, 0, 1);
     } else {
         if (((Fragment7RuleBank *)bank)->header.source < 4) {
-            handle = func_8006218C(38, ((Fragment7RuleBank *)bank)->header.source, 0, 1);
+            handle = Deck_Open(38, ((Fragment7RuleBank *)bank)->header.source, 0, 1);
         }
     }
     if (handle != NULL) {
         Deck_WriteEntries((u8 *)((Fragment7RuleBank *)bank)->records,
             ((Fragment7RuleBank *)bank)->header.count, handle);
-        func_80062304(handle);
+        Deck_Close(handle);
     }
 }
 
@@ -100,16 +100,16 @@ void Fragment7_LoadRuleBank(void *bank) {
     u8 *handle = NULL;
 
     if (((Fragment7RuleBank *)bank)->header.expanded) {
-        handle = func_8006218C(24, 0, 0, 0);
+        handle = Deck_Open(24, 0, 0, 0);
     } else {
         if (((Fragment7RuleBank *)bank)->header.source < 4) {
-            handle = func_8006218C(38, ((Fragment7RuleBank *)bank)->header.source, 0, 0);
+            handle = Deck_Open(38, ((Fragment7RuleBank *)bank)->header.source, 0, 0);
         }
     }
     if (handle != NULL) {
         ((Fragment7RuleBank *)bank)->header.count = Deck_ReadEntries((u8 *)((Fragment7RuleBank *)bank)->records,
             ((Fragment7RuleBank *)bank)->header.capacity, handle);
-        func_80062304(handle);
+        Deck_Close(handle);
     }
 }
 
@@ -171,16 +171,16 @@ void Fragment7_SaveTeamBank(void *bank) {
     u8 *handle = NULL;
 
     if (((Fragment7TeamBank *)bank)->header.expanded) {
-        handle = func_8006218C(25, 0, 0, 1);
+        handle = Deck_Open(25, 0, 0, 1);
     } else {
         if (((Fragment7TeamBank *)bank)->header.source < 4) {
-            handle = func_8006218C(39, ((Fragment7TeamBank *)bank)->header.source, 0, 1);
+            handle = Deck_Open(39, ((Fragment7TeamBank *)bank)->header.source, 0, 1);
         }
     }
     if (handle != NULL) {
         Deck_WriteEntries((u8 *)((Fragment7TeamBank *)bank)->records,
             ((Fragment7TeamBank *)bank)->header.count, handle);
-        func_80062304(handle);
+        Deck_Close(handle);
     }
 }
 
@@ -195,15 +195,15 @@ void Fragment7_LoadTeamBank(void *bank) {
     u8 *handle = NULL;
 
     if (((Fragment7TeamBank *)bank)->header.expanded) {
-        handle = func_8006218C(25, 0, 0, 0);
+        handle = Deck_Open(25, 0, 0, 0);
     } else {
         if (((Fragment7TeamBank *)bank)->header.source < 4) {
-            handle = func_8006218C(39, ((Fragment7TeamBank *)bank)->header.source, 0, 0);
+            handle = Deck_Open(39, ((Fragment7TeamBank *)bank)->header.source, 0, 0);
         }
     }
     if (handle != NULL) {
         ((Fragment7TeamBank *)bank)->header.count = Deck_ReadEntries((u8 *)((Fragment7TeamBank *)bank)->records, ((Fragment7TeamBank *)bank)->header.capacity, handle);
-        func_80062304(handle);
+        Deck_Close(handle);
     }
 }
 
@@ -288,7 +288,7 @@ void Fragment7_ValidateProfileEntries(void *profile) {
 
     for (index = 0; index < 6; index++) {
         if (((Fragment7ProfileRecord *)profile)->pokemon[index].species > 0) {
-            func_8003F5AC((u8 *)&((Fragment7ProfileRecord *)profile)->pokemon[index]);
+            Model_ComputeNicknameColorVariant((u8 *)&((Fragment7ProfileRecord *)profile)->pokemon[index]);
         }
     }
 }
@@ -308,16 +308,16 @@ void Fragment7_SaveProfileBank(void *bank) {
     u8 *handle = NULL;
 
     if (((Fragment7ProfileBank *)bank)->header.expanded) {
-        handle = func_8006218C(27, 0, 0, 1);
+        handle = Deck_Open(27, 0, 0, 1);
     } else {
         if (((Fragment7ProfileBank *)bank)->header.source < 4) {
-            handle = func_8006218C(40, ((Fragment7ProfileBank *)bank)->header.source, 0, 1);
+            handle = Deck_Open(40, ((Fragment7ProfileBank *)bank)->header.source, 0, 1);
         }
     }
     if (handle != NULL) {
         Deck_WriteEntries((u8 *)((Fragment7ProfileBank *)bank)->records,
             ((Fragment7ProfileBank *)bank)->header.count, handle);
-        func_80062304(handle);
+        Deck_Close(handle);
     }
 }
 
@@ -327,16 +327,16 @@ void Fragment7_LoadProfileBank(void *bank) {
 
     ((Fragment7ProfileBank *)bank)->header.count = 0;
     if (((Fragment7ProfileBank *)bank)->header.expanded) {
-        handle = func_8006218C(27, 0, 0, 0);
+        handle = Deck_Open(27, 0, 0, 0);
     } else {
         if (((Fragment7ProfileBank *)bank)->header.source < 4) {
-            handle = func_8006218C(40, ((Fragment7ProfileBank *)bank)->header.source, 0, 0);
+            handle = Deck_Open(40, ((Fragment7ProfileBank *)bank)->header.source, 0, 0);
         }
     }
     if (handle != NULL) {
         ((Fragment7ProfileBank *)bank)->header.count = Deck_ReadEntries((u8 *)((Fragment7ProfileBank *)bank)->records,
             ((Fragment7ProfileBank *)bank)->header.capacity, handle);
-        func_80062304(handle);
+        Deck_Close(handle);
     }
     for (index = 0; index < (s32)((Fragment7ProfileBank *)bank)->header.count; index++) {
         Fragment7_ValidateProfileEntries(&((Fragment7ProfileBank *)bank)->records[index]);

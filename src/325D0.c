@@ -18,14 +18,17 @@ u8 GbAudio_GetRegisterValue(u16 arg0)
   return D_800D2AD8[arg0 & 0xFF];
 }
 
-/* mkdraft:func_80031A6C begin */
+/* mkdraft:GbAudio_InitSynth begin */
 extern GbPulse1State D_800D26B0;
 
 
 extern GbNoiseState D_800D2730;
 
 
-void func_80031A6C(s32 arg0, void *arg1)
+/* Sets up the Game Boy sound synthesizer for output rate `arg0`: loads its
+ * tables from ROM into the work buffer `arg1` and resets the APU register
+ * shadow to its power-on values. */
+void GbAudio_InitSynth(s32 arg0, void *arg1)
 {
   u32 i;
   if (arg1 == 0)
@@ -93,16 +96,18 @@ void func_80031A6C(s32 arg0, void *arg1)
   D_800D2730.enabled = 0;
   D_800D2730.sampleId = 0xFF;
 }
-/* mkdraft:func_80031A6C end */
+/* mkdraft:GbAudio_InitSynth end */
 
-/* mkdraft:func_80031C84 begin */
+/* mkdraft:GbAudio_RenderBuffer begin */
 
-s16 func_80031F00();                                /* extern */
-s16 func_80032A28();                                /* extern */
-void func_80031E6C(u16);                            /* extern */
+s16 GbAudio_RenderPulse1();                                /* extern */
+s16 GbAudio_RenderNoise();                                /* extern */
+void GbAudio_ApplyQueuedWrites(u16);                            /* extern */
 
 
-s32 func_80031C84(s16 *arg0, s32 arg1) {
+/* Renders `arg1` stereo samples of the emulated Game Boy APU (two square, wave
+ * and noise channels) into `arg0`. */
+s32 GbAudio_RenderBuffer(s16 *arg0, s32 arg1) {
     s32 pad[3];
     s16 sp4C[4];
     f32 var_fs0;
@@ -126,7 +131,7 @@ s32 func_80031C84(s16 *arg0, s32 arg1) {
     if (arg1 != 0) {
         do {
             if (var_fs0 <= (f32) (u32) var_s1) {
-                func_80031E6C(var_s2);
+                GbAudio_ApplyQueuedWrites(var_s2);
             }
             if (D_800D2760.unk2C & 0x80) {
                 if (D_800D2760.unk29 != 0) {
@@ -134,9 +139,9 @@ s32 func_80031C84(s16 *arg0, s32 arg1) {
                     D_800D2B18 = D_800D2760.unk28 & 7;
                     D_800D2B19 = (s8) ((s32) (D_800D2760.unk28 & 0x70) >> 4);
                 }
-                sp4C[0] = func_80031F00();
+                sp4C[0] = GbAudio_RenderPulse1();
                 sp4C[1] = GbAudio_RenderPulse2();
-                temp_v0 = func_80032A28();
+                temp_v0 = GbAudio_RenderNoise();
                 sp4C[3] = temp_v0;
                 if (D_800D2760.unk2A & 2) {
                     var_a1 = -1;
@@ -168,9 +173,12 @@ s32 func_80031C84(s16 *arg0, s32 arg1) {
     }
     return arg1;
 }
-/* mkdraft:func_80031C84 end */
+/* mkdraft:GbAudio_RenderBuffer end */
 
-void func_80031E6C(u16 arg0) {
+/* Applies the queued Game Boy sound register writes from the ring sGbRegQueue (head D_800D2AE0, 100 entries) while an
+ * entry's limit is >= arg0: stores the value through the entry's register pointer and sets that register's dirty byte.
+ * GbAudio_RenderBuffer calls it once per output sample with the sample counter. Operation fully determined by the body. */
+void GbAudio_ApplyQueuedWrites(u16 arg0) {
     while (sGbRegQueue[D_800D2AE0].limit >= arg0) {
         sGbRegQueue[D_800D2AE0].ptr[0] = sGbRegQueue[D_800D2AE0].value;
         sGbRegQueue[D_800D2AE0].ptr[1] = 1;
@@ -184,7 +192,11 @@ void func_80031E6C(u16 arg0) {
 #define GB_REG(n) (((u8 *)&D_800D2760)[(n) * 2])
 #define GB_DIRTY(n) (((u8 *)&D_800D2760)[(n) * 2 + 1])
 
-s16 func_80031F00(void) {
+/* Renders one sample of Game Boy sound channel 1 (pulse with sweep): when its registers NR10-NR14 are dirty it
+ * recomputes the period from NR13/NR14, the duty split from NR11 bits 6-7, the envelope from NR12 and the sweep from NR10,
+ * and restarts on the NR14 trigger bit; then steps D_800D26B0 (length, sweep, envelope, duty). GbAudio_RenderBuffer mixes
+ * it with channels 2 and 4. Operation fully determined by the body. */
+s16 GbAudio_RenderPulse1(void) {
     u32 i;
     s32 changed;
     s32 freqChanged;
@@ -524,7 +536,7 @@ extern GbNoiseEntry D_80092120[8][16];
 
 // Noise channel (NR41-NR44). Stadium 1's func_8004A89C in gb_audio_render.c is
 // the same routine.
-s16 func_80032A28(void) {
+s16 GbAudio_RenderNoise(void) {
     s32 i;
     s32 changed;
     s32 nr43;

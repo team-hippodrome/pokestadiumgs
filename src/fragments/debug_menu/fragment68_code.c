@@ -51,30 +51,30 @@ void func_8F000098(void) {
     if (D_80087200->buttonsPressed & U_CBUTTONS) {
         (*D_8F000914_ptr) ^= 1;
     }
-    func_800498C4();
-    func_800496A4(16, 0);
+    Font_ResetDrawState();
+    Font_SetActive(16, 0);
     Font_EnableTwoCycleTexturing();
-    func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0, 0xFF, 0xFF);
-    func_800495F8(320, 40, 1, func_8004C874(0x42, 0));
+    Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetPrimColor(0, 0, 0xFF, 0xFF);
+    Font_PrintfAligned(320, 40, 1, Text_GetString(0x42, 0));
     Font_DisableTwoCycleTexturing();
     for (index = 0, entry_id = &D_8F0008F0; index != 16; index++, entry_id++) {
-        text = func_8004C874(0x42, *entry_id);
+        text = Text_GetString(0x42, *entry_id);
         if (index == D_8F000920) {
-            func_8004972C(0xFF, 0xFF, 0, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0, 0xFF);
         } else {
-            func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
+            Font_SetEnvColor(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        func_80049064(((index / 10) * 320) + 160, ((index % 10) * 26) + 70, 1, text);
+        Font_DrawAlignedText(((index / 10) * 320) + 160, ((index % 10) * 26) + 70, 1, text);
     }
-    func_800499EC();
+    Font_EndDraw();
 }
 /* mkdraft:func_8F000098 end */
 
 
 /*
  * Draws the scrolling background: the 128x128 RGBA16 image at D_8F000928 (set each frame from
- * func_80043678 in func_8F00068C) is loaded as eight 128x16 bands of 4 KiB each, and every band
+ * ModelPreview_Render in func_8F00068C) is loaded as eight 128x16 bands of 4 KiB each, and every band
  * is drawn in a 5x5 grid of rectangles spaced 128 pixels apart. D_8F000918 is the horizontal
  * texture offset in texels (+1 per frame, wraps at 128); D_8F00091C is the vertical screen
  * offset (-1 per frame, reset to 0 below -127).
@@ -121,7 +121,7 @@ void func_8F0004EC(void) {
     BgStage_DrawFrame();
     func_8F000284();
     func_8F000098();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -148,15 +148,15 @@ s32 func_8F000524(s32 incoming) {
             }
         }
         if (previous != D_8F000920) {
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
         if (D_80087200->buttonsPressed & 0x8000) {
             leaving = 1;
-            func_800226C0(2);
+            Audio_PlayCue(2);
         } else if (D_80087200->buttonsPressed & 0x4000) {
             D_8F000920 = -1;
             leaving = 1;
-            func_800226C0(3);
+            Audio_PlayCue(3);
         }
         if (leaving) {
             state = 2;
@@ -179,25 +179,25 @@ void func_8F00068C(void) {
     s32 remaining;
     F68SavedVector saved;
 
-    func_800086A4(2);
+    StageLoader_RunFrames(2);
     StageFade_StartFromOpaque(5);
     do {
         saved = *(F68SavedVector*)(*(u8**)((u8*)D_8F000924 + 0x1C) + 0x1E);
         remaining = D_8F00092C;
         if (remaining == 0) {
             D_8F00092C = 150;
-            func_80042FBC(D_8F000924, D_8F000910);
+            ModelPreview_SetSpecies(D_8F000924, D_8F000910);
             if (++D_8F000910 >= 252) {
                 D_8F000910 = 0;
             }
         } else {
             D_8F00092C = remaining - 1;
         }
-        func_80064D28();
-        if (func_80043064(D_8F000924)) {
+        Game_ReadInputs();
+        if (ModelPreview_PollModelLoad(D_8F000924)) {
             *(F68SavedVector*)(*(u8**)((u8*)D_8F000924 + 0x1C) + 0x1E) = saved;
         }
-        D_8F000928 = func_80043678(D_8F000924);
+        D_8F000928 = ModelPreview_Render(D_8F000924);
         func_8F0004EC();
         state = func_8F000524(state);
     } while (state != 3);
@@ -221,16 +221,16 @@ s32 fragment68_main(s32 selection, s32 unused) {
     main_pool_push_state(0x4442534C);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_8004C09C(3);
+    ResourceManager_Init(3);
     func_8004C4B0(0x42);
-    func_80047588(0x1B, 0);
+    Font_Init(0x1B, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
-    func_80006148(D_80087200);
+    Cont_EnableStickAsDpad(D_80087200);
     func_8F000020(selection);
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     func_8F00068C();
-    func_80008574();
-    func_80006158();
+    StageContext_Deactivate();
+    Cont_ResetInputModes();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();

@@ -2,11 +2,19 @@
 #include "254A0.h"
 
 
-void func_800248A0(void) {
+/* Reads the address of the voice cue bank table from its ROM header (8 bytes at
+ * D_154F190 + 4) and makes it absolute. */
+void Audio_LoadVoiceCueTable(void) {
     func_80035068((u32)D_154F190 + 4, (u8 *)&D_800D1900, 8);
     D_800D1900 += (u32)D_154F190;
 }
 
+/*
+ * Relocates a table whose first byte is an entry count and whose u32 offsets start at +4: each
+ * offset is increased by the table base address arg0. Sets byte +1 to 1 afterwards, which marks
+ * the table as relocated.
+ * Called by Audio_PlayVoiceCue (//@src/254A0.c).
+ */
 void func_800248EC(void *arg0) {
     u8 count = *(u8 *)arg0;
     u32 *ptr = (u32 *)((u8 *)arg0 + 4);
@@ -24,7 +32,10 @@ extern u8 D_800D17C0[][0xA0];
 extern u8 D_80091B04;
 typedef struct { u32 rom; u32 size; } AudioLoadInfo;
 extern AudioLoadInfo D_800D1908;
-void func_80024974(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
+/* Plays the Pokemon voice cue `arg1` of species `arg0` on sequence player 3,
+ * loading the species' cue bank when needed, so the voice follows its model
+ * animation. */
+void Audio_PlayVoiceCue(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
     s32 special;
     s32 bank;
     s32 found;
@@ -69,7 +80,7 @@ void func_80024974(u8 arg0, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
         arg2 = 0;
     }
 load:
-    found = func_80024E30(arg1 + 1);
+    found = Audio_FindCachedVoiceCueSlot(arg1 + 1);
     if (found < 0) {
         found = Audio_GetOrCacheResourceId(arg1 + 1);
         func_80035068(D_800D1900 + 4 + arg1 * 8, (u8 *)(u32)&D_800D1908, 8); // FAKE: the (u32) step keeps uopt from giving the address an a1 param hint, so it can take v1 like retail
@@ -121,12 +132,16 @@ play:
     D_80090A54 = 1;
 }
 
-void func_80024D10(s32 arg0) {
+/* Clears the D_80090A54 playing flag and fades sequence player 3 out over arg0 * 3 frames (command
+ * 0x83030000). Player 3 plays the voice cues that Audio_PlayVoiceCue starts; Audio_PlayMoveSound calls
+ * this with 0x14 before a move's sound. */
+void Audio_FadeOutVoiceCue(s32 arg0) {
     D_80090A54 = 0;
     AudioThread_QueueCmdS32(0x83030000U, arg0 * 3, arg0);
 }
 
-void func_80024D44(void) {
+/* Clears the voice cue state: no cue playing and no bank loaded. */
+void Audio_ResetVoiceCues(void) {
     D_80090A50 = 0;
     (*(s8 *)((u8 *)(&D_80090A74) + (0))) = 0;
     (*(s8 *)((u8 *)(&D_80090A74) + (1))) = 0;
@@ -139,7 +154,7 @@ s32 Audio_GetOrCacheResourceId(u32 id) {
     u8 replacement;
     AudioResourceCacheView *cache;
     if ((id == 0 || id >= 0xFC) && id != 0x12C) { return -1; }
-    found = func_80024E30(id);
+    found = Audio_FindCachedVoiceCueSlot(id);
     if (found == 0 || found == 1) { return found; }
     cache = (AudioResourceCacheView *)D_80090A74;
     for (slot = 0; slot < 2; slot++) {
@@ -154,9 +169,16 @@ s32 Audio_GetOrCacheResourceId(u32 id) {
     return replacement;
 }
 
+/*
+ * Empty function used as padding between functions in this file. No caller found.
+ */
 void func_80024D6C_padding(void) {}
 
-s32 func_80024E30(u32 arg0) {
+/* Returns the slot (0 or 1) of the two-entry voice cue cache D_80090A74 that holds the cue table of species id arg0
+ * (1-251, or 0x12C), -2 when neither slot holds it, or -1 for an invalid id. Audio_PlayVoiceCue calls it, and on a miss
+ * Audio_GetOrCacheResourceId picks a slot and Audio_PlayVoiceCue loads the species' cue table from ROM into D_800D17C0[slot];
+ * those cues play on sequence player 3 (cue bank sequences 0x23-0x27). */
+s32 Audio_FindCachedVoiceCueSlot(u32 arg0) {
     s32 var_v1;
     u8 *var_v0;
 
@@ -177,6 +199,12 @@ loop_5:
     goto loop_5;
 }
 
+/*
+ * Stores arg0 in D_80090A80 and returns early for 0, 1, 11, 12 and any other value. For arg0 2-10
+ * it maps to a sound ID in 0x100-0x109 (2->0x100, 3->0x107, 4->0x106, 5->0x102, 6->0x103,
+ * 7->0x108, 8->0x105, 9->0x109, 10->0x104) and passes it with 0xA to Audio_PlayCry.
+ * Called by Audio_PlayVoiceCue (//@src/254A0.c) when the special-sound path is taken.
+ */
 void func_80024E8C(s32 arg0) {
     D_80090A80 = arg0;
     switch (arg0) {
@@ -214,6 +242,6 @@ void func_80024E8C(s32 arg0) {
         arg0 = 0x104;
         break;
     }
-    func_80024480(arg0, 0xA);
+    Audio_PlayCry(arg0, 0xA);
 }
 

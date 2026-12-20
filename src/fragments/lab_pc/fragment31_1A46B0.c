@@ -8,7 +8,7 @@
 
 
 
-void func_88231430(void) { func_800226C0(94); func_88001900(); D_882346F0 = 0; }
+void func_88231430(void) { Audio_PlayCue(94); func_88001900(); D_882346F0 = 0; }
 
 void LabPC_DrawInColumnSwapHighlights(void) {
     s32 i;
@@ -44,7 +44,7 @@ void LabPC_DrawInColumnSwapEntries(void) {
             *motion->entries[1] = saved;
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         if (motion->rows[i] != -1) {
             x = motion->column * 311 + 58;
@@ -90,7 +90,7 @@ void LabPC_DrawCrossColumnSwapEntries(void) {
             *motion->entries[1] = saved;
         }
     }
-    func_8004972C(255, 255, 255, alpha);
+    Font_SetEnvColor(255, 255, 255, alpha);
     for (i = 0; i != 2; i++) {
         x = i * 311 + 58;
         y = motion->rows[i] * 27 + 128;

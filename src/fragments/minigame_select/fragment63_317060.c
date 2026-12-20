@@ -12,9 +12,9 @@
 #include "3280.h"
 #include "39C70.h"
 
-extern void func_80038E14(s32, s32, s32, s32, f32, f32, f32, s32);
+extern void GeoCamera_SetEyeAtUp(s32, s32, s32, s32, f32, f32, f32, s32);
 s32 func_87E136F0(s32 arg0, s32 arg1) {
-    func_80038E14(arg1, (*(s32 *)((u8 *)(&D_87E1EC10) + (0))), (*(s32 *)((u8 *)(&D_87E1EC10) + (4))), (*(s32 *)((u8 *)(&D_87E1EC10) + (8))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0xC))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x10))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x14))), 0);
+    GeoCamera_SetEyeAtUp(arg1, (*(s32 *)((u8 *)(&D_87E1EC10) + (0))), (*(s32 *)((u8 *)(&D_87E1EC10) + (4))), (*(s32 *)((u8 *)(&D_87E1EC10) + (8))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0xC))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x10))), (*(f32 *)((u8 *)(&D_87E1EC10) + (0x14))), 0);
     return 1;
 }
 
@@ -47,8 +47,8 @@ void func_87E1374C(void) {
     }
 }
 
-extern s32 func_8004C990(s32, s32);
-extern u8 *func_8004CA60(u8 *);
+extern s32 ResourceManager_GetTexture(s32, s32);
+extern u8 *Texture_GetData(u8 *);
 extern void GeoRender_ApplyMaterialState(void);
 void func_87E13848(s32 arg0, s32 arg1) {
     S1_unk_D_86002F58_004_000 *context;
@@ -59,7 +59,7 @@ void func_87E13848(s32 arg0, s32 arg1) {
         gDPPipeSync(D_800D0510++);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF238);
         gSPSegment(D_800D0510++, 0xF,
-                   func_8004CA60((u8 *)func_8004C990(0x166, 0)));
+                   Texture_GetData((u8 *)ResourceManager_GetTexture(0x166, 0)));
         gSPDisplayList(D_800D0510++, *(void **)((u8 *)temp_v0 + 4));
         GeoRender_ApplyMaterialState();
     }
@@ -102,8 +102,8 @@ void func_87E13924(void *arg0, s32 arg1) {
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 void *func_87E13C94(u8 *arg0) {
     u8 *obj;
     s32 *node;
@@ -111,8 +111,8 @@ void *func_87E13C94(u8 *arg0) {
     obj = func_87F025B8(arg0 + 4, func_87E1374C);
     if (obj != NULL) {
         node = (s32 *)(obj + 0x24);
-        func_8003F1DC(node);
-        func_8003F114(node, 0, -1, *(s32 *)(arg0 + 0x54));
+        ModelRenderer_ClearDisplayObject(node);
+        Model_InitDisplayObject(node, 0, -1, *(s32 *)(arg0 + 0x54));
         node = *(s32 **)(obj + 0x38);
         obj[0x25] &= 0xFFFE;
         node[0] = 0;
@@ -143,8 +143,8 @@ void func_87E13E04(void) {
     if (!(((u32)D_87F119DC->unk_0C) & 0x10000000)) {
         func_87E13924(D_87F119DC, ((s32)D_87F119DC->unk_20));
     }
-    D_87F119DC->unk_42.x += func_8003570C() & 0xFFF;
-    D_87F119DC->unk_42.y += func_8003570C() & 0xFFF;
+    D_87F119DC->unk_42.x += Math_NextLcg() & 0xFFF;
+    D_87F119DC->unk_42.y += Math_NextLcg() & 0xFFF;
     D_87F119DC->unk_48.x += D_87F119DC->unk_10.x + D_87F119DC->unk_10.z * D_80087E50[(u16)((((u32)D_87F119DC->unk_1C) % 360U) * 0x2FF) >> 4];
     D_87F119DC->unk_48.y += D_87F119DC->unk_10.y;
     if (D_87F119DC->unk_48.y < -200.0f) {
@@ -160,8 +160,8 @@ void func_87E13E04(void) {
 
 /* mkdraft:func_87E13F84 begin */
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 
 // Throws 32 streamers in random colours (D_87E1ADA8) from above the screen.
 void func_87E13F84(s32 arg0, s32 arg1) {
@@ -173,20 +173,20 @@ void func_87E13F84(s32 arg0, s32 arg1) {
     for (i = 0; i < 0x20; i++) {
         item = func_87F025B8((u8 *)arg0 + 4, func_87E13E04);
         if (item != NULL) {
-            func_8003F1DC(item + 0x24);
-            func_8003F114(item + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x58));
+            ModelRenderer_ClearDisplayObject(item + 0x24);
+            Model_InitDisplayObject(item + 0x24, 0, -1, *(s32 *)((u8 *)arg0 + 0x58));
             *(s32 *)(item + 0xC) |= arg1;
-            *(s32 *)(item + 0x1C) = func_8003570C() & 0xFFFF;
+            *(s32 *)(item + 0x1C) = Math_NextLcg() & 0xFFFF;
             *(s32 *)(item + 0x60) = D_87E1ADA8[i % 6];
-            *(f32 *)(item + 0x48) = (f32)func_8003570C() / 4294967296.0f * 320.0f - 160.0f;
-            *(f32 *)(item + 0x4C) = (f32)func_8003570C() / 4294967296.0f * 240.0f + 200.0f;
-            r = (f32)func_8003570C() / 4294967296.0f * 0.05f + 0.15f;
+            *(f32 *)(item + 0x48) = (f32)Math_NextLcg() / 4294967296.0f * 320.0f - 160.0f;
+            *(f32 *)(item + 0x4C) = (f32)Math_NextLcg() / 4294967296.0f * 240.0f + 200.0f;
+            r = (f32)Math_NextLcg() / 4294967296.0f * 0.05f + 0.15f;
             *(f32 *)(item + 0x5C) = r;
             *(f32 *)(item + 0x58) = r;
             *(f32 *)(item + 0x54) = r;
-            *(f32 *)(item + 0x10) = ((f32)func_8003570C() / 4294967296.0f - 0.5f) * 2.0f;
-            *(f32 *)(item + 0x18) = ((f32)func_8003570C() / 4294967296.0f - 0.5f) * 5.0f;
-            *(f32 *)(item + 0x14) = -1.0f - (f32)func_8003570C() / 4294967296.0f;
+            *(f32 *)(item + 0x10) = ((f32)Math_NextLcg() / 4294967296.0f - 0.5f) * 2.0f;
+            *(f32 *)(item + 0x18) = ((f32)Math_NextLcg() / 4294967296.0f - 0.5f) * 5.0f;
+            *(f32 *)(item + 0x14) = -1.0f - (f32)Math_NextLcg() / 4294967296.0f;
             *(s32 *)(item + 0x20) = arg0;
             node = *(s32 **)(item + 0x38);
             node[0] = 0;
@@ -254,13 +254,13 @@ void func_87E14458(void) {
     func_87E13924(D_87F119DC, (*(s32 *)((u8 *)(D_87F119DC) + (0x20))));
 }
 
-extern ColorAdjustment func_8003F5AC(u8 *);
+extern ColorAdjustment Model_ComputeNicknameColorVariant(u8 *);
 extern void func_80041FA0(u8 *, u16, ColorAdjustment);
-extern s32 func_80041FD0(u8 *, u16, ColorAdjustment, s32);
-extern void func_800428F8(u8 *);
+extern s32 SceneLoader_RequestModelLoad(u8 *, u16, ColorAdjustment, s32);
+extern void SceneLoader_WaitModelLoad(u8 *);
 extern void func_8003F2C4(u8 *, u8 *, s32);
 extern void func_8003F3BC(void *, s32);
-extern void func_8003F114(void *, s32, s32, s32);
+extern void Model_InitDisplayObject(void *, s32, s32, s32);
 void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s32 arg4) {
     u8 *mon = slot->mon + 4;
     u16 species;
@@ -272,10 +272,10 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
         func_80041FA0(resource, Pokemon_GetDisplaySpecies(mon), slot->adjustment);
     } else {
         species = Pokemon_GetDisplaySpecies(mon);
-        func_80041FD0(resource, species, func_8003F5AC(mon), func_8006456C(*(u16 *)(mon + 0x16)));
+        SceneLoader_RequestModelLoad(resource, species, Model_ComputeNicknameColorVariant(mon), Pokemon_IsShinyDvs(*(u16 *)(mon + 0x16)));
     }
-    func_800428F8(resource);
-    func_8003F114(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
+    SceneLoader_WaitModelLoad(resource);
+    Model_InitDisplayObject(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));
     func_8003F2C4(resource, model, arg3);
     func_8003F3BC(model, arg4);
     model[0x1D] = 0;
@@ -344,7 +344,7 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
     s32 out1;
 
     if (func_87E14578((void *)arg1, &out0, &out1) != 0 || arg2 != 0) {
-        func_8003F1DC((u8 *)arg0 + 0x24);
+        ModelRenderer_ClearDisplayObject((u8 *)arg0 + 0x24);
         func_87E14480(*(u8 **)arg1,
                       (Fragment63MonSlot *)((*(s32 *)(arg1 + 8) * 12 +
                                              *(s32 *)(arg1 + 4)) + 0x88),
@@ -358,9 +358,9 @@ s32 func_87E146DC(void *arg0, s32 arg1, s32 arg2) {
                       *(f32 *)((u8 *)&D_87E1EC10 + 0x10),
                       *(f32 *)((u8 *)&D_87E1EC10 + 0x14),
                       D_87E1B168[*(s32 *)(arg1 + 8)],
-                      (((f32)func_8003570C() / 4294967296.0f) * 20.0f) * -1.0f -
+                      (((f32)Math_NextLcg() / 4294967296.0f) * 20.0f) * -1.0f -
                           5.0f,
-                      (((f32)func_8003570C() / 4294967296.0f) * 60.0f) - 30.0f);
+                      (((f32)Math_NextLcg() / 4294967296.0f) * 60.0f) - 30.0f);
         result = 1;
     }
     return result;
@@ -408,7 +408,7 @@ void func_87E14984(void *arg0) {
     }
     if (ModelAnim_IsEventTrackDone(global + 0x24) != 0) {
         if (sp1C != 0) {
-            if ((func_8003570C() % 31U) < 2U) {
+            if ((Math_NextLcg() % 31U) < 2U) {
                 ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, -1);
                 ModelAnim_SetEventTrack((u8 *)D_87F119DC + 0x24, sp18);
             }
@@ -630,25 +630,25 @@ void func_87E14FF4(u8 *arg0, s32 arg1) {
         *(u8 *)(arg0 + i * 0xC + 0x90) &= 0xFF7F;
     }
     func_80041E2C();
-    func_8004DDF4(0xDC);
-    func_8004DDF4(0xDD);
+    ModelLibrary_Load(0xDC);
+    ModelLibrary_Load(0xDD);
     func_87E11E48(D_87E1EBE0, arg0 + 0x64, 9);
     *(s32 *)(arg0 + 0x80) = 0;
     *(f32 *)(arg0 + 0x84) = 0.0f;
-    func_8004C8C0(0x166);
+    ResourceManager_LoadTextureFile(0x166);
     pool = MainPool_AllocState(main_pool_get_available(), 0);
     a = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x330C, 4);
     b = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x18C, 4);
     c = (Unk87E14FF4Elem *)MainPool_AllocAligned(pool, 0x318, 4);
     *(s32 *)(arg0 + 0x54) = func_80040E80(pool, D_87E1ACE0);
     *(s32 *)(arg0 + 0x58) = func_80040E80(pool, D_87E1AD14);
-    *(s32 *)(arg0 + 0x5C) = WidgetTree_RunMessagePanelSilent(pool, 0xDC);
-    *(s32 *)(arg0 + 0x60) = WidgetTree_RunMessagePanelSilent(pool, 0xDD);
+    *(s32 *)(arg0 + 0x5C) = ModelLibrary_BuildFirstModel(pool, 0xDC);
+    *(s32 *)(arg0 + 0x60) = ModelLibrary_BuildFirstModel(pool, 0xDD);
     dd = (Unk87E14FF4D *)MainPool_AllocAligned(pool, 0x108, 4);
     e = (Unk87E14FF4E *)MainPool_AllocAligned(pool, 0x10, 4);
     f = (u8 **)MainPool_AllocAligned(pool, 4, 4);
     MainPool_FinalizeAllocation(pool);
-    *(s32 *)(arg0 + 0x44) = func_87F08E3C(func_8004C990(0x166, 0), 0x0F000000);
+    *(s32 *)(arg0 + 0x44) = func_87F08E3C(ResourceManager_GetTexture(0x166, 0), 0x0F000000);
     *(u8 **)(arg0 + 0x48) = D_87E1AD88;
     func_87F0252C(D_87E1EBF8, arg0 + 4, (u8 *)a, 0x21);
     func_87F0252C(D_87E1EBE0, arg0 + 0x18, (u8 *)b, 1);
@@ -680,7 +680,7 @@ void func_87E15334(u8 *arg0)
     F15334StackChild *child;
     u8 *pool[2];
     f32 scale;
-     do {         pool[0] = arg0 + 0x2C;         child = func_87F025B8(pool[0], func_87E14D24);         if (child != 0) {             func_8003F1DC(child->anim);             func_8003F114(child->anim, 0, -1, *(s32 *)(arg0 + 0x60));             scale = 0.15f;             child->scale[0] = scale;             child->scale[1] = scale;             child->scale[2] = scale;             child->opacity = 0xFF;             *(F15334StackChild **)(arg0 + 0x40) = child;         }         child = func_87F025B8(pool[0], func_87E14BA8);         if (child != 0) {             func_8003F1DC(child->anim);             func_8003F114(child->anim, 0, -1, *(s32 *)(arg0 + 0x5C));             ModelAnim_SetAnimation(child->anim, 0);             scale = 0.32f;             child->scale[2] = scale;             child->scale[1] = scale;             child->scale[0] = scale;             child->height = 5.0f;             child->alpha = 0xC8;         }     } while (0);
+     do {         pool[0] = arg0 + 0x2C;         child = func_87F025B8(pool[0], func_87E14D24);         if (child != 0) {             ModelRenderer_ClearDisplayObject(child->anim);             Model_InitDisplayObject(child->anim, 0, -1, *(s32 *)(arg0 + 0x60));             scale = 0.15f;             child->scale[0] = scale;             child->scale[1] = scale;             child->scale[2] = scale;             child->opacity = 0xFF;             *(F15334StackChild **)(arg0 + 0x40) = child;         }         child = func_87F025B8(pool[0], func_87E14BA8);         if (child != 0) {             ModelRenderer_ClearDisplayObject(child->anim);             Model_InitDisplayObject(child->anim, 0, -1, *(s32 *)(arg0 + 0x5C));             ModelAnim_SetAnimation(child->anim, 0);             scale = 0.32f;             child->scale[2] = scale;             child->scale[1] = scale;             child->scale[0] = scale;             child->height = 5.0f;             child->alpha = 0xC8;         }     } while (0);
 }
 
 extern void *func_87F025B8(void *, void *);

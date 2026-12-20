@@ -3,14 +3,16 @@
 #include "libaudio/thread.h"
 
 
-void func_800260C0(s32 kind, s32 category, s32 request) {
+/* Switches the audio mode to `kind`: resets the announcer and sequence players
+ * and requests the mode's sequences and banks. */
+void Audio_StartModeChange(s32 kind, s32 category, s32 request) {
     s32 group;
     s32 index;
     u8 force;
     Color_80026938 *entry;
 
     force = 0;
-    func_8002AAFC(0);
+    Announcer_UpdateBattleState(0);
     D_80090220 = 0;
     D_80090A54 = 0;
     AudioThread_QueueCmdS32(0x83040000, 0);
@@ -60,8 +62,8 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
             } else {
                 D_80090BA0 = D_80090B6C;
             }
-            func_8002A80C(entry->third);
-            func_8002A7A8(category, request);
+            Announcer_SetActive(entry->third);
+            Announcer_SetBattleCategory(category, request);
             D_80090B94 = category;
             D_80090B98 = request;
             break;
@@ -83,7 +85,8 @@ void func_800260C0(s32 kind, s32 category, s32 request) {
     }
 }
 
-s32 func_80026298(void) {
+/* Returns 1 once the pending audio mode change has finished loading. */
+s32 Audio_IsModeChangeDone(void) {
     AudioThread_ResetCmdQueue();
     if (D_80090B64 != 0) {
         if (func_80018ACC() == 0) {
@@ -154,12 +157,12 @@ void Audio_ResetCategoryState(void) {
             AudioThread_QueueCmdS32(0x82010000U, 0);
             AudioThread_QueueCmdF32(0x41010000, 0.63f);
             D_80090B80 = 1;
-            func_80024D44();
+            Audio_ResetVoiceCues();
             AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;
         case 30:
-            func_80024D44();
+            Audio_ResetVoiceCues();
             AudioThread_QueueCmdS32(0x82032300U, 0);
             D_80090A50 = 35;
             break;
@@ -201,6 +204,15 @@ void Audio_ResetCategoryState(void) {
 // point at 0x80026658, 0x80026660 and 0x80026650, so the case labels appear in that order.
 
 
+/*
+ * Maps category arg0 and level/blend arg1 to a sound-table index. The first switch on arg0 yields
+ * a base value (0, 9, 18, ... 113 for cases 0-11) or a fixed return for cases 12, 14, 15, 18 and the
+ * default; cases 16 and 17 yield -1 and -2. The second switch on arg1 adds arg1 to the result for
+ * arg1 10 (when arg0 is 10-15) and for the default; arg1 11 returns -2 when arg0 is outside 10-15,
+ * and arg1 40 returns -3.
+ * Called by Audio_PlayMusic (//@src/229E0.c) and Announcer_PlayBattleOpening (//@src/290C0.c). A negative result
+ * means no sound; both callers clamp it to 0.
+ * pj64 (Dec 20 hunt on a382167): hit in scene "academy vs battle fight", called from Audio_PlayMusic+0x240. */
 s32 func_800265B0(u32 arg0, s32 arg1) {
     s32 result;
 
@@ -299,7 +311,11 @@ s32 Audio_GetEventConfigIndex(s32 category, u32 request) {
     return -1;
 }
 
-void func_80026938(u16 arg0) {
+/* Looks up stage arg0 (values >= 0x1E use 0xE) in D_80090B3C and stores that D_80090AD0 entry's audio heap group in
+ * D_80090B70 and its second byte in D_80090B6C. Audio_StartModeChange (mode 8, battle) uses them instead of the rules-based
+ * entry: the group for AudioThread_ResetAudioHeap and the byte as D_80090BA0, which Audio_PlayBattleSfx uses to pick sound
+ * variants. The battle drivers and Title_RunDemoBattle call it with the battle stage before Audio_SetModeBlocking(8, ...). */
+void Audio_SelectStageAudioConfig(u16 arg0) {
     s32 index;
     Color_80026938 *entry;
 

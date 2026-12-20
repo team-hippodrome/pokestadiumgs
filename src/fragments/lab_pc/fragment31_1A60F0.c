@@ -13,7 +13,7 @@ extern void func_8822AF00(void *);
 
 
 void func_88232E70(void) {
-    func_800226C0(0x60);
+    Audio_PlayCue(0x60);
     if (func_8821C0B0() == 0) {
         func_8822AF00(D_882345F4 + 0x3C);
     } else {
@@ -49,7 +49,7 @@ void LabPC_DrawMoveFieldValue(void) {
 
     field = motion->field + 2;
     func_88230D80(&half, &alpha);
-    func_800496A4(4, 0);
+    Font_SetActive(4, 0);
     if (half >= D_8800EF58) {
         alpha = -alpha;
         if (half == D_8800EF58) {
@@ -66,7 +66,7 @@ void LabPC_StartMoveFieldAnimation(void) {
     u8 selected;
 
     selected = func_88902B70(D_882345F4 + 8);
-    func_800226C0(99);
+    Audio_PlayCue(99);
     func_88005B60(20, LabPC_DrawMoveFieldHighlight, LabPC_DrawMoveFieldValue, func_88232E70);
     motion = Util_Malloc(sizeof(*motion));
     motion->entry = D_882345F4;

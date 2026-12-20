@@ -54,7 +54,7 @@ void CupSelect_UpdateBannerSlide(CupSelectBanner *banner) {
             banner->offset.x = 0;
             banner->offset.y = 0;
             if (banner->index != 0) {
-                func_800226C0(0xB0);
+                Audio_PlayCue(0xB0);
             }
         }
         break;
@@ -211,7 +211,7 @@ s32 CupSelect_BannerCursorNodeCallback(s32 arg0, S1_unk_D_86002F58_004_000 *arg1
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 #define gDPPrim2(pkt, m, l, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(G_SETPRIMCOLOR, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); _g->words.w1 = (_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 #define gDPEnv2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
@@ -233,9 +233,9 @@ void CupSelect_DrawBannerSprite(s32 x, s32 y, void *texture, u8 *colorTop, u8 *c
     width = ((TextureRenderHeader *) texture)->width;
     remaining_height = ((TextureRenderHeader *) texture)->height;
     rows_per_chunk = func_80046540(width, 0x1000);
-    chunk_count = func_800464F8(remaining_height, rows_per_chunk);
+    chunk_count = Math_CeilDivide(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
-    base = func_8004CA60(texture);
+    base = Texture_GetData(texture);
     if (vertices != 0) {
         gSPDisplayList(D_800D0510++, sBannerSpriteSetupDlist);
         gDPPrim2(D_800D0510++, 0, 0, ((u8 *) colorTop)[0], ((u8 *) colorTop)[1], ((u8 *) colorTop)[2], 0xFF);
@@ -253,7 +253,7 @@ void CupSelect_DrawBannerSprite(s32 x, s32 y, void *texture, u8 *colorTop, u8 *c
                                     (s16) (chunk_height << 5), 0xFF, 0xFF, 0xFF, 0xFF);
             Gfx_SetVertexAttributes(vertices + 3, (s16) right_edge, (s16) y, 0, (s16) (width << 5), 0, 0xFF, 0xFF,
                                     0xFF, 0xFF);
-            func_800459AC(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
+            Gfx_LoadTextureBlock(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
                           width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -309,7 +309,7 @@ s32 CupSelect_DrawBannerPlateCallback(s32 arg0, s32 arg1) {
         shade[0] = (target_color[3] * blend) / 0xFF;
         shade[1] = (target_color[4] * blend) / 0xFF;
         shade[2] = (target_color[5] * blend) / 0xFF;
-        sprite = func_8004C990(0x49, 2);
+        sprite = ResourceManager_GetTexture(0x49, 2);
         CupSelect_DrawBannerSprite(-((s32)*(u16 *)((u8 *)sprite + 0) / 2),
                       (s32)*(u16 *)((u8 *)sprite + 2) / 2,
                       sprite, color, shade,
@@ -373,7 +373,7 @@ s32 CupSelect_DrawBannerLabelCallback(s32 arg0, s32 arg1) {
 }
 
 extern Gfx *Gfx_AllocDisplayList(s32);
-extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void Gfx_LoadTextureBlock(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 // Texture data begins after this eight-byte header; same layout as TextureRenderHeader
 // in src/4CC20.c.
 //@src/4CC20.c
@@ -385,9 +385,9 @@ extern void func_800459AC(u8 *, u8, u8, s32, s32, s32, s32, s32, s32, s32, s32, 
 #define gDPSetEnvColor2(pkt, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(G_SETENVCOLOR, 24, 8); _g->words.w1 = (unsigned int)(_SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(r, 24, 8) | _SHIFTL(a, 0, 8)); }
 
 // Draws a width x height texture at (x, y) as horizontal strips. func_80046540 returns
-// how many even rows of this width fit in one 0x1000-texel TMEM tile, and func_800464F8
+// how many even rows of this width fit in one 0x1000-texel TMEM tile, and Math_CeilDivide
 // rounds the height up to that strip size, so a tall texture is drawn as one four-vertex
-// quad per strip with that strip's pixels uploaded by func_800459AC.
+// quad per strip with that strip's pixels uploaded by Gfx_LoadTextureBlock.
 //
 // The parameters are void * to agree with this file's forward declaration of
 // CupSelect_DrawCursorGlowSprite; the texture header is reached through casts rather than through a
@@ -410,9 +410,9 @@ void CupSelect_DrawCursorGlowSprite(s32 x, s32 y, void *texture, void *colorTop,
     width = ((TextureRenderHeader *) texture)->width;
     remaining_height = ((TextureRenderHeader *) texture)->height;
     rows_per_chunk = func_80046540(width, 0x1000);
-    chunk_count = func_800464F8(remaining_height, rows_per_chunk);
+    chunk_count = Math_CeilDivide(remaining_height, rows_per_chunk);
     vertices = Gfx_AllocDisplayList((chunk_count * 4) * (sizeof(Vtx)));
-    base = func_8004CA60(texture);
+    base = Texture_GetData(texture);
     if (vertices != 0) {
         gSPDisplayList(D_800D0510++, sCursorGlowSetupDlist);
         gDPSetPrimColor2(D_800D0510++, 0, 0, ((u8 *) colorTop)[0], ((u8 *) colorTop)[1], ((u8 *) colorTop)[2], 0xFF);
@@ -432,7 +432,7 @@ void CupSelect_DrawCursorGlowSprite(s32 x, s32 y, void *texture, void *colorTop,
                                     (s16) (chunk_height << 5), 0xFF, 0xFF, 0xFF, 0xFF);
             Gfx_SetVertexAttributes(vertices + 3, (s16) right_edge, (s16) y, 0, (s16) (width << 5), 0, 0xFF, 0xFF,
                                     0xFF, 0xFF);
-            func_800459AC(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
+            Gfx_LoadTextureBlock(chunk, ((TextureRenderHeader *) texture)->format, ((TextureRenderHeader *) texture)->size,
                           width, chunk_height, 1, 0, 2, 2, 0, 0, 0, 0);
             gSPVertex(D_800D0510++, vertices, 4, 0);
             gSP2Triangles(D_800D0510++, 0, 1, 2, 0, 0, 2, 3, 0);
@@ -464,7 +464,7 @@ s32 CupSelect_DrawBannerCursorCallback(s32 arg0, s32 arg1) {
 }
 
 extern void *func_80040E80(void *, void *);
-extern void func_80037E3C(void *, void *, s32);
+extern void GeoNode_SetCallback(void *, void *, s32);
 extern u8 sBannerPlateGeoLayout[];
 extern u8 sBannerLabelGeoLayout[];
 extern u8 sBannerCursorGeoLayout[];
@@ -504,13 +504,13 @@ void CupSelect_InitBanners(void) {
         f1 = CupSelect_BannerPlateNodeCallback;
         f2 = CupSelect_BannerLabelNodeCallback;
         rec = &sDivisionBanners[i];
-        func_8003F018(rec->plateObj);
-        func_80037E3C(rec->plateObj, f1, i);
-        func_8003F114(rec->plateObj, 0, -1, sp4C);
-        func_8003F018(rec->labelObj);
-        func_80037E3C(rec->labelObj, f2, i);
-        func_8003F114(rec->labelObj, 0, -1, sp48);
-        rec->labelTexture = func_8004C990(bb[0], bb[1]);
+        ModelRenderer_AttachDisplayObject(rec->plateObj);
+        GeoNode_SetCallback(rec->plateObj, f1, i);
+        Model_InitDisplayObject(rec->plateObj, 0, -1, sp4C);
+        ModelRenderer_AttachDisplayObject(rec->labelObj);
+        GeoNode_SetCallback(rec->labelObj, f2, i);
+        Model_InitDisplayObject(rec->labelObj, 0, -1, sp48);
+        rec->labelTexture = ResourceManager_GetTexture(bb[0], bb[1]);
         rec->state = 0;
         rec->unk_2D8 = 0;
         rec->index = i;
@@ -529,10 +529,10 @@ void CupSelect_InitBanners(void) {
         }
     }
     sBannerPulseFrame = 0;
-    func_8003F018(sBannerCursorModel);
-    func_80037E3C(sBannerCursorModel, CupSelect_BannerCursorNodeCallback, 0);
-    func_8003F114(sBannerCursorModel, 0, -1, sp44);
-    sBannerCursorTexture = func_8004C990(0x49, 0);
+    ModelRenderer_AttachDisplayObject(sBannerCursorModel);
+    GeoNode_SetCallback(sBannerCursorModel, CupSelect_BannerCursorNodeCallback, 0);
+    Model_InitDisplayObject(sBannerCursorModel, 0, -1, sp44);
+    sBannerCursorTexture = ResourceManager_GetTexture(0x49, 0);
 }
 
 
@@ -564,7 +564,7 @@ void CupSelect_StepBannersSlideIn(u8 *arg0) {
         if ((temp_s3 >= var_s0) && ((*((s16 *) (var_s0 + 0x2D4))) == 0)) {
             *((s16 *) (var_s0 + 0x2D4)) = 1;
             *((s16 *) (var_s0 + 0x2D6)) = 0;
-            func_800226C0(0xAF);
+            Audio_PlayCue(0xAF);
             // FAKE: dead store, read only by the empty comparison below; it
             // keeps var_v0's zero initialization from being deleted, which
             // supplies the target's `or v0,zero,zero`.  Score without: 100.
@@ -613,7 +613,7 @@ void CupSelect_StepBannersSlideOut(arg0, var_a1)
         if ((var_s0 >= temp_s2) && ((*((s16 *) (var_s0 + 0x2D4))) == 2)) {
             *((s16 *) (var_s0 + 0x2D4)) = 3;
             *((s16 *) (var_s0 + 0x2D6)) = 0;
-            func_800226C0(0xB1);
+            Audio_PlayCue(0xB1);
             var_a1 = var_s1; // FAKE
         }
         var_s1 += 0x2F0;
@@ -651,7 +651,7 @@ void CupSelect_StepBannersConfirmExit(u8 *arg0)
       *((s16 *) (var_s0 + 0x2D6)) = 0;
       if ((*((s16 *) (var_s0 + 0x2DC))) == 0)
       {
-        func_800226C0(0xB2);
+        Audio_PlayCue(0xB2);
       }
  dummy_label_437240: ;
     }

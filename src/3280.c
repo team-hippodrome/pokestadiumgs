@@ -59,7 +59,10 @@ s32 main_pool_alloc_from_pool(s32 arg0, s32 arg1) {
     return result;
 }
 
-s32 func_800027F0(s32 arg0, s32 arg1) {
+/* Frees the main pool block at `arg0` and every block allocated after it on
+ * the same side, calling their free callbacks when `arg1` is set. Same as
+ * Stadium 1's main_pool_free. */
+s32 main_pool_free(s32 arg0, s32 arg1) {
     PoolBlock3280 *target;
     PoolBlock3280 *block;
     // Callbacks may change the live heads; retain the requested header endpoint.
@@ -116,7 +119,7 @@ s32 main_pool_alloc(s32 arg0, s32 arg1) {
 s32 main_pool_try_free(s32 arg0) {
     if (arg0 != 0) {
         osRecvMesg(&D_800CCDB4, NULL, 1);
-        func_800027F0(arg0, 1);
+        main_pool_free(arg0, 1);
         osSendMesg(&D_800CCDB4, NULL, 0);
     }
     return main_pool_get_available();
@@ -135,7 +138,7 @@ u8 *main_pool_realloc(u8 *arg0, u32 arg1)
     {
       s32 savedArg = prior->arg;
       PoolFunc3280 savedFunc = prior->func;
-      func_800027F0((s32) arg0, 0);
+      main_pool_free((s32) arg0, 0);
       newaddr = (u8 *) ((u32) main_pool_alloc_from_pool(arg1, 0));
       main_pool_set_func(newaddr, savedArg, (s32) savedFunc);
     }

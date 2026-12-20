@@ -36,7 +36,7 @@ extern u8 func_88903B00[];
 extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, u8 green, u8 blue, u8 delay,
                                     u8 kind, s32 *done, s32 *cancel, s32 *extra, void (*callback)(void));
 extern void func_8004C54C(s32, void *);
-extern s8 *func_8004C8A0(void *, s32, s32, s32);
+extern s8 *Text_FormatString(void *, s32, s32, s32);
 extern void func_88002720(void *, u16, void *);
 extern void func_8821B980(u16, s32);
 extern s32 func_8821C0B0(void);
@@ -45,14 +45,14 @@ extern void func_88225BC0(s32);
 extern void func_8822B43C(u8);
 extern void func_8822BE00(s32);
 // Input handler for the menu at D_88234820; nothing runs while D_889041B8 is set. A calls
-// func_800226C0(92), then dispatches on the selected entry (the u16 at D_88234820 + 0x2C) with
+// Audio_PlayCue(92), then dispatches on the selected entry (the u16 at D_88234820 + 0x2C) with
 // the record at D_882345F4; entry 5 opens a LabPC message dialog when record byte 9 is
-// nonzero. B calls func_800226C0(72) and func_8822123C(1). Any other input goes to
+// nonzero. B calls Audio_PlayCue(72) and func_8822123C(1). Any other input goes to
 // func_88002720 with the selection, the u16 at +0x10 and the buffer at +0x30.
 void func_8822128C(void) {
     if (!D_889041B8) {
         if (D_80087200->buttonsPressed & A_BUTTON) {
-            func_800226C0(92);
+            Audio_PlayCue(92);
             switch (D_88234820->unk_2C) {
                 case 0:
                     func_8821C2F4();
@@ -67,8 +67,8 @@ void func_8822128C(void) {
                     break;
                 case 1:
                     func_8821C2F4();
-                    D_8823475D = func_8006397C(D_882345F4[8]);
-                    D_8823475E = func_800639C0(D_882345F4[8]);
+                    D_8823475D = Pokemon_GetType1(D_882345F4[8]);
+                    D_8823475E = Pokemon_GetType2(D_882345F4[8]);
                     func_8821B980(8, D_88234820->unk_12C);
                     func_8821C0B0();
                     func_8822123C(1);
@@ -87,8 +87,8 @@ void func_8822128C(void) {
                     break;
                 case 5:
                     if (D_882345F4[9] != 0) {
-                        func_8004C54C(24, func_800635E0(D_882345F4[9]));
-                        LabPC_OpenMessageDialog(func_8004C8A0((u8 *)D_88234820 + 0xA5, 128, 37, 102), 380, 287,
+                        func_8004C54C(24, Item_GetName(D_882345F4[9]));
+                        LabPC_OpenMessageDialog(Text_FormatString((u8 *)D_88234820 + 0xA5, 128, 37, 102), 380, 287,
                                                 4, 255, 170, 140, 2, 1, (s32 *)(*(u8 **)D_88234820 + 0x2C), NULL,
                                                 (s32 *)func_88903B00, D_88000E4C);
                     } else {
@@ -110,7 +110,7 @@ void func_8822128C(void) {
                     break;
             }
         } else if (D_80087200->buttonsPressed & B_BUTTON) {
-            func_800226C0(72);
+            Audio_PlayCue(72);
             func_8822123C(1);
         } else {
             func_88002720((u8 *)D_88234820 + 0x2C, D_88234820->unk_10, (u8 *)D_88234820 + 0x30);
@@ -126,7 +126,7 @@ void func_8822157C(void) {
 /* mkdraft:func_882215A8 begin */
 extern void *Util_Malloc(s32 arg0);
 extern void _bzero(void *, s32);
-extern void *func_8004C874(s32 arg0, s32 arg1);
+extern void *Text_GetString(s32 arg0, s32 arg1);
 extern s32 func_88002AA8(void *, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s16, void *);
 extern s32 func_88004804(void *, s32, s16, s16, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 extern s32 func_8821B7E4(u8 arg0);
@@ -143,7 +143,7 @@ void func_882215A8(u8 arg0, s16 arg1) {
     if ((D_882345F4[0x26] & 1) != 0) {
         arg0 = 0xFD;
     }
-    func_8004C54C(0x19, func_8004B7A4(arg0));
+    func_8004C54C(0x19, Species_GetName(arg0));
     if (D_882345F4[8] == 0xFC) {
         a3 = 0x19;
     } else {
@@ -154,23 +154,23 @@ void func_882215A8(u8 arg0, s16 arg1) {
             a3 = 0x19;
         }
     }
-    D_88234820->unk_38 = func_8004C8A0(((u8 *)D_88234820) + 0x65, 0x40, 0x25, a3);
+    D_88234820->unk_38 = Text_FormatString(((u8 *)D_88234820) + 0x65, 0x40, 0x25, a3);
 
     if (((D_882345F4[0x26] & 1) != 0) || (D_882345F4[8] == 0xFC)) {
         a3 = 0x1B;
     } else {
-        col = func_8006397C(arg0);
-        D_88234820->unk_12C = 1 - func_8821B81C(col, func_800639C0(arg0));
+        col = Pokemon_GetType1(arg0);
+        D_88234820->unk_12C = 1 - func_8821B81C(col, Pokemon_GetType2(arg0));
         if (D_88234820->unk_12C == 0) {
             a3 = 0x1C;
         } else {
             a3 = 0x1B;
         }
     }
-    D_88234820->unk_3C = func_8004C874(0x25, a3);
+    D_88234820->unk_3C = Text_GetString(0x25, a3);
 
     for (i = 2; i < 9; i++) {
-        *((s32 *)((((u8 *)D_88234820) + 0x38) + (i * 4))) = func_8004C874(0x25, i + 0x1B);
+        *((s32 *)((((u8 *)D_88234820) + 0x38) + (i * 4))) = Text_GetString(0x25, i + 0x1B);
     }
 
     state.flags = ((u8 *)D_88234820) + 0x5C;
@@ -197,7 +197,7 @@ void func_882215A8(u8 arg0, s16 arg1) {
             state.flags[1] = state.flags[4] = state.flags[5];
         }
     }
-    if (func_80063754(D_882345F4[9]) == 0) {
+    if (Item_IsMail(D_882345F4[9]) == 0) {
         state.enabled = 1;
         state.flags[8] = 1;
     }

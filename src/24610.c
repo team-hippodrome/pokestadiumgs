@@ -3,11 +3,18 @@
 #include "23DA0.h"
 
 
+/*
+ * Returns the byte at D_8009061C[arg0][arg1] (two-dimensional u8 table lookup, no bounds check).
+ * No caller found in code or data statically (only the header prototype in include/229E0.h).
+ */
 s32 func_80023A10(u8 arg0, u8 arg1) {
     return D_8009061C[arg0][arg1];
 }
 
-void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
+/* Plays battle sound effect `arg0` on sequence player 2, which holds the battle sound sequence: crowd
+ * noise, Poke Ball throws and release, landing and faint thuds by species weight (D_8009022C), weather and
+ * status loops, menu sounds. Case 21 forwards to Audio_PlayMoveSound(0xC9, 1, 1). */
+void Audio_PlayBattleSfx(s32 arg0, s32 arg1, s32 arg2) {
     u8 kind;
     u8 idx;
 
@@ -167,7 +174,7 @@ void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
         case 19: kind = 1; idx = 0x22; break;
         case 20: kind = 1; idx = 0x23; break;
         case 21:
-            func_800231A0(0xC9, 1, 1);
+            Audio_PlayMoveSound(0xC9, 1, 1);
             return;
         case 22: kind = 1; idx = 0x25; break;
         case 23: kind = 1; idx = 0x26; break;
@@ -233,7 +240,9 @@ void func_80023A3C(s32 arg0, s32 arg1, s32 arg2) {
     AudioThread_QueueCmdS8(((kind & 0xFF) << 8) | 0x06020000, idx);
 }
 
-void func_80024180(u32 arg0, s32 arg1) {
+/* Stops a looping battle sound effect on sequence player 2 by setting a channel IO port 5 to 1
+ * (channel 0 for crowd/weather ids 0, 26-28, 100-106; channel 1 for 30 and 35). */
+void Audio_StopBattleSfx(u32 arg0, s32 arg1) {
     switch (arg0) {
     case 0:
     case 26:
@@ -262,7 +271,10 @@ extern struct {
 extern f32 __cosf(f32);
 extern f32 __sinf(f32);
 
-void func_8002421C(s32 arg0, f32 arg1, s32 arg2) {
+/* Sets the stereo pan and volume of positional sound slot `arg0` from angle
+ * `arg1` and distance `arg2` (silent at 30000); a negative distance resets it to
+ * centered. */
+void Audio_SetSoundPosition(s32 arg0, f32 arg1, s32 arg2) {
     s32 left;
     s32 right;
     f32 angle;

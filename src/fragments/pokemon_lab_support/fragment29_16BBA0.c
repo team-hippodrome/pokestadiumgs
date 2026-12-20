@@ -17,7 +17,7 @@ void func_88005B60(s32 mode, void (*update)(void), void (*tick)(void), void (*do
         D_8800EF50.count = 20;
         D_8800EF50.limit = D_8800EF50.count;
     } else {
-        D_8800EF50.count = (u32)((f32)func_80001FF0() / 2);
+        D_8800EF50.count = (u32)((f32)Display_GetRefreshRate() / 2);
         D_8800EF50.limit = D_8800EF50.count;
     }
 }

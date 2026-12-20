@@ -75,36 +75,36 @@ void func_881038A0(void) {
         // advances the function's temp-register counter by one, which is what the target's
         // tail needs (li t3,0x7d0 ... lbu t6,0x1d ... li t7,0x7f); without it every tail
         // temporary shifts down one register (diff score 90).
-        mon[i + 0x18] = func_80062E10(mon[i + 2]) & 0xFF;
+        mon[i + 0x18] = Move_GetBasePp(mon[i + 2]) & 0xFF;
     }
-    func_80035700(guRandom() + osGetCount());
-    *(u16 *)(mon + 0x16) = func_8003570C();
+    Math_SeedLcg(guRandom() + osGetCount());
+    *(u16 *)(mon + 0x16) = Math_NextLcg();
     mon[0] = (*(u8 **)(D_88104E80 + 0x20))[0xA3];
     *(u16 *)(mon + 6) = 0x7D0;
     mon[0x1D] = 5;
     mon[0x1C] = 0x46;
-    *(u32 *)(mon + 8) = func_80061B88(mon[0], mon[0x1D]);
+    *(u32 *)(mon + 8) = Pokemon_ExpForLevel(mon[0], mon[0x1D]);
     mon[0x21] = mon[0x1D];
     mon[0x22] = 0x7F;
-    HAL_Strcpy((s8 *)(mon + 0x34), func_8004B7A4(mon[0]));
-    HAL_Strcpy((s8 *)(mon + 0x40), func_8004C874(0x1E, 0x1A));
-    func_80060D70(mon + 0x4C, mon + 0x40);
-    func_800619E8(mon);
-    func_80061F44(mon);
+    HAL_Strcpy((s8 *)(mon + 0x34), Species_GetName(mon[0]));
+    HAL_Strcpy((s8 *)(mon + 0x40), Text_GetString(0x1E, 0x1A));
+    GbText_EncodeString(mon + 0x4C, mon + 0x40);
+    Pokemon_RecalcStats(mon);
+    Pokemon_HealFully(mon);
 }
 /* mkdraft:func_881038A0 end */
 
 /* mkdraft:func_88103A64 begin */
 // Transfer Pak check for the GB Tower screen. While the session flag unk_168 is set it reruns the
-// func_80052ECC/func_80054E48 setup for entry 3, or for entries 1 and 2 when unk_44 selects the
+// Save_CommitBankRecords/Save_FlushBank setup for entry 3, or for entries 1 and 2 when unk_44 selects the
 // second list; otherwise it reads the pak status of port D_88006868, requires the pak to stay
 // inserted and calls func_8005ADD8 when the status is nonzero. Returns the status (1 when the
 // unk_44 == 2 path runs); a zero result clears unk_168 so the screen returns to the pak prompt.
 
-extern s32 func_8005B120(s32);
+extern s32 GbSave_CommitAll(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
-extern s32 func_80054E48(s32);
+extern s32 Save_FlushBank(s32);
 
 
 s32 func_88103A64(void) {
@@ -116,18 +116,18 @@ s32 func_88103A64(void) {
         func_881038A0();
         func_88A0057C();
         func_80054A24(D_88104EA0->selected, 0);
-        func_80052ECC(3);
-        func_80054E48(3);
+        Save_CommitBankRecords(3);
+        Save_FlushBank(3);
     }
     if (D_88104EA0->unk_44 == 2) {
         if (D_88104EA0->unk_168 != 0) {
             for (i = 0; i < 2; i++) {
-                func_80052ECC(i + 1);
-                func_80054E48(i + 1);
+                Save_CommitBankRecords(i + 1);
+                Save_FlushBank(i + 1);
             }
         }
     } else {
-        result = func_8005B120(D_88006868);
+        result = GbSave_CommitAll(D_88006868);
         if (D_88104EA0->unk_168 == 0) {
             GbSave_RequirePakPresent(D_88006868);
         }
@@ -200,7 +200,7 @@ void func_88103D30(unk_func_88103D30 *arg0) {
     unk_D_88104EA0 *state;
 
     entry = &arg0->entries[arg0->count];
-    func_800226C0(333);
+    Audio_PlayCue(333);
     ((unk_D_88104EA0 *)D_88104EA0)->unk_164 = 1;
     state = D_88104EA0;
     *entry = &state->entries[state->selected];
@@ -246,7 +246,7 @@ void func_88103DC8(void) {
             if (D_88104EA0->unk_16D == 2) {
                 D_88104EA0->unk_16E--;
                 if (D_88104EA0->unk_16E == 1) {
-                    func_800226C0(330);
+                    Audio_PlayCue(330);
                 } else if (D_88104EA0->unk_16E <= 0) {
                     D_88104EA0->unk_16D = 0;
                     D_88104EA0->unk_16E = 0;
@@ -254,12 +254,12 @@ void func_88103DC8(void) {
             }
             if (D_88104EA0->unk_16D == 0) {
                 if (func_88103A64() != 0) {
-                    func_800226C0(17);
+                    Audio_PlayCue(17);
                     func_88103CE0();
                     D_88104EA0->unk_16F = -1;
                 } else {
                     D_88104EA0->unk_16D = 1;
-                    func_800226C0(5);
+                    Audio_PlayCue(5);
                     D_88104EA0->unk_16F = 2;
                     switch (func_8005A228(D_88006868)) {
                         case 1:
@@ -277,7 +277,7 @@ void func_88103DC8(void) {
     } else {
         if (D_88104EA0->unk_164 != 0) {
             if (D_80087200->buttonsPressed & 0xCF00) {
-                func_800226C0(330);
+                Audio_PlayCue(330);
                 D_88104EA0->unk_164 = 0;
                 D_88104EA0->unk_16C = 1;
             }
@@ -296,14 +296,14 @@ void func_88103DC8(void) {
             if (D_88104EA0->unk_40 != 0) {
                 pressed = D_80087200->buttonsPressed;
                 if (pressed & B_BUTTON) {
-                    func_800226C0(3);
+                    Audio_PlayCue(3);
                     func_88103CE0();
                 } else if (pressed & A_BUTTON) {
                     // FAKE: rereads unk_44 instead of testing row; diff score 1265 with row.
                     if (D_88104EA0->unk_44 == 0) {
                         func_88103D30(D_88A01C34);
                     } else {
-                        func_800226C0(2);
+                        Audio_PlayCue(2);
                         D_88104EA0->unk_40 = 0;
                     }
                 } else {
@@ -312,7 +312,7 @@ void func_88103DC8(void) {
             } else {
                 pressed = D_80087200->buttonsPressed;
                 if (pressed & B_BUTTON) {
-                    func_800226C0(3);
+                    Audio_PlayCue(3);
                     D_88104EA0->unk_40 = 1;
                 } else if (pressed & A_BUTTON) {
                     func_88103D30(target);
@@ -329,8 +329,8 @@ void func_88103DC8(void) {
 }
 
 /* mkdraft:func_88104214 begin */
-extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
-extern s32 func_80049290(s32 font, s32 flags, const char *text);
+extern s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw);
+extern s32 Font_MeasureString(s32 font, s32 flags, const char *text);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
 
 
@@ -348,10 +348,10 @@ void func_88104214(void)
     u8 sp48[0x100];
 
     if (*(u8 *)((u8 *)D_88104EA0 + 0x16C) != 0) {
-        func_800498C4();
-        func_800496A4(8, 1);
-        func_80049064(0xA9, 0xC1, 1, func_8004C874(0x1E, 0x1B));
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        Font_DrawAlignedText(0xA9, 0xC1, 1, Text_GetString(0x1E, 0x1B));
+        Font_EndDraw();
         return;
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
@@ -366,10 +366,10 @@ void func_88104214(void)
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_88002BA0(0xFF, 0xFF, 0xFF);
-    func_8004D334(0xEF, 0);
+    TextureFont_Begin(0xEF, 0);
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0 && func_8800005C() == 0) {
-        func_8004D40C(2);
-        func_8004D5B8(func_80049290(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
+        TextureFont_SetSpacing(2);
+        TextureFont_Printf(Font_MeasureString(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
             0xC9, 0, (const char *)D_88104E70, D_88A01C34->count, D_88A01C34->unk_14);
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
@@ -385,8 +385,8 @@ void func_88104214(void)
         break;
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
     case 1:
     case 2:
@@ -394,24 +394,24 @@ void func_88104214(void)
             *(s16 *)((u8 *)D_88104EA0 + 0x32), list + 8);
         break;
     }
-    func_800496A4(8, 1);
+    Font_SetActive(8, 1);
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) != 0) {
-        var = func_800472E0(func_8004C874(0x1E, 0x19));
+        var = Text_CountLines(Text_GetString(0x1E, 0x19));
         var = var * 0x1A - 6;
-        func_8004989C(0x1A);
-        func_8004C54C(0x19, func_8004B7A4(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
+        Font_SetLineHeight(0x1A);
+        func_8004C54C(0x19, Species_GetName(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
         func_8004C54C(0x4B, ((s32 *)((u8 *)D_88104EA0 + 0x54))[*(s16 *)((u8 *)D_88104EA0 + 0x44)]);
-        func_80049064(0xA9, 0xCB - (var >> 1), 1, func_8004C8A0(sp48, 0x100, 0x1E, 0x19));
+        Font_DrawAlignedText(0xA9, 0xCB - (var >> 1), 1, Text_FormatString(sp48, 0x100, 0x1E, 0x19));
     } else {
-        func_8004989C(0x1A);
-        func_80048E30(D_8800687C, 0x4A, 0x81, (u8 *)D_88104EA0 + 0x62, 1);
+        Font_SetLineHeight(0x1A);
+        Font_DrawString(D_8800687C, 0x4A, 0x81, (u8 *)D_88104EA0 + 0x62, 1);
         if (func_8800005C() != 0) {
-            func_80048E30(D_8800687C, 0x4A, 0xF7, *(u8 **)((u8 *)D_88104EA0 + 0x5C), 1);
+            Font_DrawString(D_8800687C, 0x4A, 0xF7, *(u8 **)((u8 *)D_88104EA0 + 0x5C), 1);
         } else {
             func_88002820(0x4A, 0xC3, 0, (u8 *)D_88104EA0 + 0x54, 3, 6, (u8 *)D_88104EA0 + 0x48);
         }
     }
-    func_800499EC();
+    Font_EndDraw();
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0) {
         func_880009A8(*(s32 *)((u8 *)D_88104EA0 + 0x40), 0x4A,
             *(s16 *)((u8 *)D_88104EA0 + 0x44) * 0x1A + 0xC3,
@@ -426,8 +426,8 @@ void func_88104214(void)
 /* mkdraft:func_88104214 end */
 
 
-extern s32 func_8005CB38(s32, s32);
-extern s32 func_8005EE88(s32, s32, void *);
+extern s32 GbSave_GetRecordListCount(s32, s32);
+extern s32 GbSave_GetBoxName(s32, s32, void *);
 extern s32 func_88004804(void *, s32, s32, s32, s32, s32, s32, s32, s32, void *, void *, void *, void *, s32, s32);
 
 
@@ -456,13 +456,13 @@ s32 func_88104730(u8 arg0) {
         j = 0;
         if (i == 0) {
             list = (u8 *)D_88104EA0 + 0xC;
-            *(u16 *)(list + 4) = func_8005CB38(D_88006868, 0x21);
+            *(u16 *)(list + 4) = GbSave_GetRecordListCount(D_88006868, 0x21);
             *(void **)((u8 *)D_88104EA0 + 0x38) = Util_Malloc(*(u16 *)(list + 4) * 4);
             if (*(u16 *)(list + 4) != 0) {
                 off = 0;
                 do {
                     *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off) = Util_Malloc(9);
-                    func_8005EE88(D_88006868, j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off));
+                    GbSave_GetBoxName(D_88006868, j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x38) + off));
                     j++;
                     off += 4;
                 } while (j < *(u16 *)(list + 4));
@@ -471,13 +471,13 @@ s32 func_88104730(u8 arg0) {
             *(void **)list = *(void **)((u8 *)D_88104EA0 + 0x38);
         } else {
             list = (u8 *)D_88104EA0 + 0x1C;
-            *(u16 *)(list + 4) = func_800532C4(0x11);
+            *(u16 *)(list + 4) = Save_GetRecordListCount(0x11);
             *(void **)((u8 *)D_88104EA0 + 0x3C) = Util_Malloc(*(u16 *)(list + 4) * 4);
             if (*(u16 *)(list + 4) != 0) {
                 off = 0;
                 do {
                     *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x3C) + off) = Util_Malloc(0x12);
-                    func_80053524(j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x3C) + off));
+                    Save_GetBoxName(j, *(void **)((u8 *)*(void **)((u8 *)D_88104EA0 + 0x3C) + off));
                     j++;
                     off += 4;
                 } while (j < *(u16 *)(list + 4));
@@ -538,24 +538,24 @@ s32 func_88104730(u8 arg0) {
     *(s16 *)((u8 *)*(void **)((u8 *)D_88104EA0) + 0x12) = 0xB6;
     *(void **)((u8 *)D_88104EA0 + 4) = &D_8800ED50[func_88004804((u8 *)D_88104EA0 + 8, 1, 0x11E, 0x70, 0, 3, 0xFF, 0xFF, 0xFF, D_88000E4C, D_88000E4C, D_88000E4C, D_88000E4C, 0, 0)];
     D_880068B4 = 0;
-    func_8004C54C(0x19, func_8004B7A4(arg0));
-    func_8004C8A0((u8 *)D_88104EA0 + 0x62, 0x40, 0x1E, 0x15);
+    func_8004C54C(0x19, Species_GetName(arg0));
+    Text_FormatString((u8 *)D_88104EA0 + 0x62, 0x40, 0x1E, 0x15);
     j = 0;
     for (; j < 3; j++) {
-        *(s32 *)((u8 *)D_88104EA0 + 0x54 + j * 4) = func_8004C874(0x1E, j + 0x16);
+        *(s32 *)((u8 *)D_88104EA0 + 0x54 + j * 4) = Text_GetString(0x1E, j + 0x16);
     }
     if (func_8800005C() != 0) {
-        *(u16 *)((u8 *)D_88104EA0 + 0x60) = func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x5C));
+        *(u16 *)((u8 *)D_88104EA0 + 0x60) = Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x5C));
     } else {
-        *(u16 *)((u8 *)D_88104EA0 + 0x60) = func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x54)) + 0x22;
+        *(u16 *)((u8 *)D_88104EA0 + 0x60) = Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x54)) + 0x22;
         j = 0;
         /* FAKE: keeps the max-loop counter web on s0/s1 (score without: 40). */
         off = j;
         do {
             *(u16 *)((u8 *)D_88104EA0 + 0x60) =
-                (func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off)) < *(u16 *)((u8 *)D_88104EA0 + 0x60))
+                (Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off)) < *(u16 *)((u8 *)D_88104EA0 + 0x60))
                     ? *(u16 *)((u8 *)D_88104EA0 + 0x60)
-                    : func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off));
+                    : Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off));
             off += 4;
         } while (off != 8);
     }

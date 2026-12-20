@@ -14,7 +14,7 @@
 
 
 extern s32 func_88002958(u8 **, u16, s32, s16);
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 
 extern u8 D_8800ED40; extern u8 D_8800ED41;
 void func_880022F0(void) { D_8800ED40 = 10; D_8800ED41 = 1; }
@@ -34,7 +34,7 @@ s16 func_8800230C(Fragment29Node *node) {
     }
     if (selected != 0) {
         func_880022F0();
-        func_800226C0(*(s32 *)((u8 *)node + 0x1C));
+        Audio_PlayCue(*(s32 *)((u8 *)node + 0x1C));
     } else if (node->alt != 0) {
         (*(s8 *)&D_8800ED40)--;
         if (*(s8 *)&D_8800ED40 <= 0) {
@@ -53,7 +53,7 @@ s16 func_8800230C(Fragment29Node *node) {
                 (*(s8 *)&D_8800ED41)--;
                 if (*(s8 *)&D_8800ED41 <= 0) {
                     D_8800ED41 = *(s8 *)((u8 *)node + 0x1A);
-                    func_800226C0(*(s32 *)((u8 *)node + 0x1C));
+                    Audio_PlayCue(*(s32 *)((u8 *)node + 0x1C));
                 }
             }
         }
@@ -178,9 +178,9 @@ void func_88002720(s16 *arg0, u16 arg1, s32 *arg2) {
             } while (1);
             if (prev != *arg0) {
                 if (D_80128C60 < 4) {
-                    func_800226C0(70);
+                    Audio_PlayCue(70);
                 } else {
-                    func_800226C0(1);
+                    Audio_PlayCue(1);
                 }
             }
         }
@@ -192,18 +192,18 @@ void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count,
                    s16 spacing, F29TextMask *mask) {
     s32 row;
     u8 **cursor;
-    s16 step = func_800472B8(0) + spacing;
+    s16 step = Font_GetHeight(0) + spacing;
     row = 0;
     if (count != 0) {
         cursor = text;
         do {
             if (mask->enabled && mask->flags[row]) {
-                func_8004972C(255, 255, 255, 100);
+                Font_SetEnvColor(255, 255, 255, 100);
             }
-            func_80049064(x, y, style, *cursor);
+            Font_DrawAlignedText(x, y, style, *cursor);
             y += step;
             if (mask->enabled && mask->flags[row]) {
-                func_8004972C(255, 255, 255, 255);
+                Font_SetEnvColor(255, 255, 255, 255);
             }
             row++;
             cursor++;
@@ -219,9 +219,9 @@ s32 func_88002958(u8 **strings, u16 count, s32 font, s16 style) {
     if (count != 0) {
         text = strings;
         do {
-            width = (func_80049290(font, style, (const char *)*text) < width
+            width = (Font_MeasureString(font, style, (const char *)*text) < width
                          ? width
-                         : func_80049290(font, style, (const char *)*text));
+                         : Font_MeasureString(font, style, (const char *)*text));
             i++;
             text++;
         } while (i != count);
@@ -243,14 +243,14 @@ s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3) {
     if (temp_s3 != 0) {
         var_s1 = arg0;
         do {
-            temp_s2 = func_800472E0(*var_s1);
+            temp_s2 = Text_CountLines(*var_s1);
             var_s0 += 1;
             var_s2 += temp_s2;
             var_s1 += 1;
             var_s2 &= 0xFFFF;
         } while (var_s0 != temp_s3);
     }
-    result = func_800472B8(arg2);
+    result = Font_GetHeight(arg2);
     return (result * var_s2 + (arg3 * (var_s2 - 1))) & 0xFFFF;
 }
 
@@ -261,7 +261,7 @@ u8 *func_88002AA8(u8 *node, s32 align, u8 **strings, u16 count,
     *(u8 ***)(node + 8) = strings;
     *(u16 *)(node + 12) = count;
     *(s32 *)(node + 16) = font;
-    if (func_8003514C() == 0) {
+    if (Game_GetLanguageMode() == 0) {
         *(s16 *)(node + 20) = spacingX;
     } else {
         *(s16 *)(node + 20) = 0;
@@ -304,32 +304,32 @@ void func_88002CB8(s16 x,s16 y,u16 width,u16 height) {
     if (width < 14 || height < 12) {
         return;
     }
-    func_80044424(x + 5, y, width - 13, 5, 224, 0, 0, 1024, 0, 1);
-    func_80044424(x, y, 5, height - 8, 0, 0, 1024, 1024, 0, 1);
-    func_80044424(x + width - 8, y, 8, height - 8, 256, 0, 1024, 1024, 0, 1);
-    func_80044424(x, y + height - 8, 5, 8, 512, 0, 1024, 1024, 0, 1);
-    func_80044424(x + width - 8, y + height - 8, 8, 8, 768, 0, 1024, 1024, 0, 1);
-    func_80044424(x + 5, y + height - 8, width - 13, 8, 736, 0, 0, 1024, 0, 1);
+    GfxRect_DrawTexturedTile(x + 5, y, width - 13, 5, 224, 0, 0, 1024, 0, 1);
+    GfxRect_DrawTexturedTile(x, y, 5, height - 8, 0, 0, 1024, 1024, 0, 1);
+    GfxRect_DrawTexturedTile(x + width - 8, y, 8, height - 8, 256, 0, 1024, 1024, 0, 1);
+    GfxRect_DrawTexturedTile(x, y + height - 8, 5, 8, 512, 0, 1024, 1024, 0, 1);
+    GfxRect_DrawTexturedTile(x + width - 8, y + height - 8, 8, 8, 768, 0, 1024, 1024, 0, 1);
+    GfxRect_DrawTexturedTile(x + 5, y + height - 8, width - 13, 8, 736, 0, 0, 1024, 0, 1);
 }
 
 void func_88002EC0(s16 x, s16 y, u16 width, u16 height, u8 mode) {
     switch (mode) {
         case 2: {
-            func_80044424(x, y, 2, height - 2, 384, 0, 1024, 0, 0, 2);
-            func_80044424(x + 2, y, width - 4, 2, 384, 0, 0, 1024, 0, 2);
-            func_80044424(x + width - 2, y, 2, 2, 448, 0, 1024, 1024, 0, 2);
-            func_80044424(x, y + height - 2, 2, 2, 384, 64, 1024, 1024, 0, 2);
-            func_80044424(x + width - 2, y + 2, 2, height - 2, 448, 64, 1024, 0, 0, 2);
-            func_80044424(x + 2, y + height - 2, width - 4, 2, 448, 64, 0, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x, y, 2, height - 2, 384, 0, 1024, 0, 0, 2);
+            GfxRect_DrawTexturedTile(x + 2, y, width - 4, 2, 384, 0, 0, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x + width - 2, y, 2, 2, 448, 0, 1024, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x, y + height - 2, 2, 2, 384, 64, 1024, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x + width - 2, y + 2, 2, height - 2, 448, 64, 1024, 0, 0, 2);
+            GfxRect_DrawTexturedTile(x + 2, y + height - 2, width - 4, 2, 448, 64, 0, 1024, 0, 2);
             break;
         }
         case 3: {
-            func_80044424(x, y, 3, height - 3, 0, 0, 1024, 0, 0, 2);
-            func_80044424(x + 3, y, width - 6, 3, 0, 0, 0, 1024, 0, 2);
-            func_80044424(x + width - 3, y, 3, 3, 96, 0, 1024, 1024, 0, 2);
-            func_80044424(x, y + height - 3, 3, 3, 192, 0, 1024, 1024, 0, 2);
-            func_80044424(x + width - 3, y + 3, 3, height - 3, 288, 0, 1024, 0, 0, 2);
-            func_80044424(x + 3, y + height - 3, width - 6, 3, 288, 0, 0, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x, y, 3, height - 3, 0, 0, 1024, 0, 0, 2);
+            GfxRect_DrawTexturedTile(x + 3, y, width - 6, 3, 0, 0, 0, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x + width - 3, y, 3, 3, 96, 0, 1024, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x, y + height - 3, 3, 3, 192, 0, 1024, 1024, 0, 2);
+            GfxRect_DrawTexturedTile(x + width - 3, y + 3, 3, height - 3, 288, 0, 1024, 0, 0, 2);
+            GfxRect_DrawTexturedTile(x + 3, y + height - 3, width - 6, 3, 288, 0, 0, 1024, 0, 2);
             break;
         }
     }
@@ -473,9 +473,9 @@ void func_88003858(F29Rect *rect, u8 *data) {
     headingHeight = func_88002A08((u8 **)(data + 8), 1, *(s32 *)(data + 12), *(s16 *)(data + 18));
     text = (F29TextLayout *)(data + 0x1C);
     text->width = func_88002958(text->strings, text->count, text->font, text->spacingX);
-    rect->width = (func_80049290(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8)) < text->width + 8
+    rect->width = (Font_MeasureString(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8)) < text->width + 8
                        ? text->width + 8
-                       : func_80049290(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8))) + 25;
+                       : Font_MeasureString(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8))) + 25;
     rect->height = func_88002A08(text->strings, text->count, text->font, text->spacingY) + headingHeight + 43;
     func_88003480(rect->anchor, rect->width, rect->height, &rect->x, &rect->y);
     *(s16 *)data = rect->x + 11;
@@ -510,7 +510,7 @@ void func_88003A00(u8 *arg0) {
     duration = *(s32 *)(arg0 + 20) == 3 ? 4 : D_8800EF18;
     switch (*(s32 *)(arg0 + 28)) {
     case 1:
-        if (D_80128C60 >= 5 && *(s8 *)(arg0 + 32) == 0) func_800226C0(4);
+        if (D_80128C60 >= 5 && *(s8 *)(arg0 + 32) == 0) Audio_PlayCue(4);
         (*(s8 *)(arg0 + 32))++;
         if (*(s8 *)(arg0 + 32) <= 0) return;
         break;
@@ -522,8 +522,8 @@ void func_88003A00(u8 *arg0) {
             (*(s8 *)(arg0 + 32))--;
             if (*(s8 *)(arg0 + 32) == duration) {
                 *(s32 *)(arg0 + 28) = 3;
-                if (D_80128C60 < 4) func_800226C0(91);
-                else func_800226C0(6);
+                if (D_80128C60 < 4) Audio_PlayCue(91);
+                else Audio_PlayCue(6);
                 (*(s8 *)(arg0 + 32))--;
             } else return;
         } else return;
@@ -544,10 +544,10 @@ void func_88003A00(u8 *arg0) {
             *(s16 *)(arg0 + 2) = *(s16 *)(arg0 + 10);
             *(s16 *)(arg0 + 4) = *(u16 *)(arg0 + 12);
             *(s16 *)(arg0 + 6) = *(u16 *)(arg0 + 14);
-            if (D_80128C60 < 4) func_800226C0(74);
+            if (D_80128C60 < 4) Audio_PlayCue(74);
             if (arg0[24] == 255 && arg0[25] == 170 && arg0[26] == 140) {
-                if (D_80128C60 < 4) func_800226C0(97);
-                else func_800226C0(5);
+                if (D_80128C60 < 4) Audio_PlayCue(97);
+                else Audio_PlayCue(5);
             }
             (*(void (**)(void))(arg0 + 60))();
             return;
@@ -577,12 +577,12 @@ void func_88003A00(u8 *arg0) {
             *(s16 *)(arg0 + 4) = *(u16 *)(arg0 + 12);
             *(s16 *)(arg0 + 6) = *(u16 *)(arg0 + 14);
             if (D_80128C60 < 4) {
-                func_800226C0(74);
-                if (arg0[24] == 219 && arg0[25] == 220 && arg0[26] == 180) func_800226C0(80);
+                Audio_PlayCue(74);
+                if (arg0[24] == 219 && arg0[25] == 220 && arg0[26] == 180) Audio_PlayCue(80);
             }
             if (arg0[24] == 255 && arg0[25] == 170 && arg0[26] == 140) {
-                if (D_80128C60 < 4) func_800226C0(97);
-                else func_800226C0(5);
+                if (D_80128C60 < 4) Audio_PlayCue(97);
+                else Audio_PlayCue(5);
             }
             (*(void (**)(void))(arg0 + 60))();
         } else {
@@ -633,7 +633,7 @@ void func_88004014(void) {
         node[0] = i;
         *(s32 *)(node + 0x20) = 0;
     }
-    if (func_80001FF0() == 60) D_8800EF18 = 8; else D_8800EF18 = 6;
+    if (Display_GetRefreshRate() == 60) D_8800EF18 = 8; else D_8800EF18 = 6;
     D_8800EF40 = -1;
     D_8800EF41 = 0;
     D_8800EF42 = 320;
@@ -678,7 +678,7 @@ void func_880040D4(void) {
 
 
 
-extern s32 func_8004CA10(u16 *);
+extern s32 Texture_GetWidth(u16 *);
 
 
 void func_88004180(void)
@@ -717,7 +717,7 @@ void func_88004180(void)
           }
           while (i != 6);
         }
- { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0)); _g->words.w1 = (unsigned int) D_80094E38; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xe2) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((32 - 0) - 2)) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (2 - 1)) & ((0x01 << 8) - 1)) << 0)); _g->words.w1 = (unsigned int) (0 << 0); } ; drawn = 0; drawn2 = 0; if (D_80128C60 == 7) { i = 0; node = (u8 *)D_8800ED50; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) != 0) && ((*((s32 *) (child + 0x30))) != 0)) && ((*((s32 *) (child + 0x14))) == 3)) { func_8004B35C(*((s16 *) child), *((s16 *) (child + 2)), *((u16 *) (child + 4)), *((u16 *) (child + 6)), func_8004C990(0x14E, 1)); } } i += 1; node += 0x4C; } while (i != 6); } node = (u8 *)D_8800ED50; i = 0; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) == 2) && ((*((s32 *) (child + 0x14))) == 1)) && ((*((s32 *) (child + 0x30))) != 0)) { if (drawn == 0) { func_8004D1FC(D_8800ECC4); drawn = 1; func_88002C2C(*((u8 *) (child + 0x18)), *((u8 *) (child + 0x19)), *((u8 *) (child + 0x1A))); } else { { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xe7) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = 0; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xfb) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) ((((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x19)))) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x1A)))) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x18)))) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 255) & ((0x01 << 8) - 1)) << 0))); } ; } value = func_8004CA10((u16 *) D_8800ECC4); GfxRect_DrawTextured((*((s16 *) child)) + 5, (*((s16 *) (child + 2))) + 5, (*((u16 *) (child + 4))) - 13, (*((u16 *) (child + 6))) - 13, 0, 0, (s32) (((1024.0f * ((f32) value)) / ((f32) ((*((u16 *) (child + 4))) - 13))) + (((((f32) func_8004CA10((u16 *) D_8800ECC4)) * 1024.0f) / ((f32) ((*((u16 *) (child + 4))) - 13))) > 0.0f ? 0.5f : -0.5f)), 0, 0); } } i += 1; node += 0x4C; } while (i < 6); node = (u8 *)D_8800ED50; i = 0;
+ { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xde) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 0x00) & ((0x01 << 8) - 1)) << 16))) | ((unsigned int) ((((unsigned int) 0) & ((0x01 << 16) - 1)) << 0)); _g->words.w1 = (unsigned int) D_80094E38; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (((unsigned int) ((((unsigned int) 0xe2) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) ((32 - 0) - 2)) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (2 - 1)) & ((0x01 << 8) - 1)) << 0)); _g->words.w1 = (unsigned int) (0 << 0); } ; drawn = 0; drawn2 = 0; if (D_80128C60 == 7) { i = 0; node = (u8 *)D_8800ED50; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) != 0) && ((*((s32 *) (child + 0x30))) != 0)) && ((*((s32 *) (child + 0x14))) == 3)) { Ui_DrawMirroredTextureFrame(*((s16 *) child), *((s16 *) (child + 2)), *((u16 *) (child + 4)), *((u16 *) (child + 6)), ResourceManager_GetTexture(0x14E, 1)); } } i += 1; node += 0x4C; } while (i != 6); } node = (u8 *)D_8800ED50; i = 0; do { if (n == node[1]) { child = node + 4; if ((((*((s32 *) (node + 0x20))) == 2) && ((*((s32 *) (child + 0x14))) == 1)) && ((*((s32 *) (child + 0x30))) != 0)) { if (drawn == 0) { Texture_LoadBlock(D_8800ECC4); drawn = 1; func_88002C2C(*((u8 *) (child + 0x18)), *((u8 *) (child + 0x19)), *((u8 *) (child + 0x1A))); } else { { Gfx *_g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xe7) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = 0; ; _g = (Gfx *) (D_800D0510++); _g->words.w0 = (unsigned int) ((((unsigned int) 0xfb) & ((0x01 << 8) - 1)) << 24); _g->words.w1 = (unsigned int) ((((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x19)))) & ((0x01 << 8) - 1)) << 16)) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x1A)))) & ((0x01 << 8) - 1)) << 8))) | ((unsigned int) ((((unsigned int) (*((u8 *) (child + 0x18)))) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) 255) & ((0x01 << 8) - 1)) << 0))); } ; } value = Texture_GetWidth((u16 *) D_8800ECC4); GfxRect_DrawTextured((*((s16 *) child)) + 5, (*((s16 *) (child + 2))) + 5, (*((u16 *) (child + 4))) - 13, (*((u16 *) (child + 6))) - 13, 0, 0, (s32) (((1024.0f * ((f32) value)) / ((f32) ((*((u16 *) (child + 4))) - 13))) + (((((f32) Texture_GetWidth((u16 *) D_8800ECC4)) * 1024.0f) / ((f32) ((*((u16 *) (child + 4))) - 13))) > 0.0f ? 0.5f : -0.5f)), 0, 0); } } i += 1; node += 0x4C; } while (i < 6); node = (u8 *)D_8800ED50; i = 0;
         do
         {
           if (n == node[1])
@@ -729,7 +729,7 @@ void func_88004180(void)
               {
                 if (drawn2 == 0)
                 {
-                  func_8004D27C(D_8800ECC0, 128, 1);
+                  Texture_LoadMultiBlock(D_8800ECC0, 128, 1);
                   drawn2 = 1;
                   func_88002BA0(*((u8 *) (child + 0x18)), *((u8 *) (child + 0x19)), *((u8 *) (child + 0x1A)));
                 }

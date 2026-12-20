@@ -157,8 +157,8 @@ void func_87E04790(u8 *arg0) {
         var = i * 5 + 5;
         sub = *(u8 **)(node + 0x20);
         work = node + 0x24;
-        func_8003F1DC(work);
-        func_8003F114(work, 0, -1, *(void **)(arg0 + 0x26C));
+        ModelRenderer_ClearDisplayObject(work);
+        Model_InitDisplayObject(work, 0, -1, *(void **)(arg0 + 0x26C));
         state = sub + 0xC;
         work = node + 0x48;
         rot = node + 0x42;
@@ -260,7 +260,7 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // three axes from the node's floats at +0x54. Otherwise the position floats
 // are used raw with the second shifted by -360 degrees (priority 15), and
 // func_87F0B2F4 sets the rotation from the halfword pair at +0x42 plus three
-// LCG draws at func_8003570C, each scaled from [0,1) over 4294967296.0f to
+// LCG draws at Math_NextLcg, each scaled from [0,1) over 4294967296.0f to
 // -45..45, -45..45 and -180..180 degrees.
 // The same call pair over the same list shape is in func_87E01F44 and
 // func_87E04D2C.
@@ -291,9 +291,9 @@ void func_87E04AFC(void *arg0) {
                 func_87F0B1A4(state, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                     *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF,
                     0x2000);
-                first_draw = func_8003570C();
-                second_draw = func_8003570C();
-                third_draw = func_8003570C();
+                first_draw = Math_NextLcg();
+                second_draw = Math_NextLcg();
+                third_draw = Math_NextLcg();
                 second_angle = (f32)(u32)second_draw;
                 third_angle = (f32)(u32)third_draw;
                 func_87F0B2F4(state, (s16 *)(node + 0x42),
@@ -315,7 +315,7 @@ extern void func_87F0B2F4(u8 *, u8 *, f32, f32, f32, s32, s32);
 // node + 0x20, plus 0xC) goes to func_87F0B1A4 with the node's position floats
 // at 0x48..0x50, the second shifted by -360 degrees, priority 15.
 // func_87F0B2F4 then receives the same state pointer with the node's halfword
-// pair at 0x42 and three angles built from func_8003570C draws, each scaled
+// pair at 0x42 and three angles built from Math_NextLcg draws, each scaled
 // from [0,1) over 4294967296.0f to -45..45 for the first two and -180..180 for
 // the third.
 // The same pair of calls runs over another node list in func_87E0AF44.
@@ -339,9 +339,9 @@ void func_87E04D2C(void *arg0) {
             state = object + 0xC;
             func_87F0B1A4(state, (f32 *)(node + 0x48), *(f32 *)(node + 0x48),
                 *(f32 *)(node + 0x4C) + -360.0f, *(f32 *)(node + 0x50), 0xF, 0x2000);
-            first_draw = func_8003570C();
-            second_draw = func_8003570C();
-            third_draw = func_8003570C();
+            first_draw = Math_NextLcg();
+            second_draw = Math_NextLcg();
+            third_draw = Math_NextLcg();
             second_angle = (f32)(u32)second_draw;
             third_angle = (f32)(u32)third_draw;
             func_87F0B2F4(state, (s16 *)(node + 0x42),
@@ -408,7 +408,7 @@ s32 func_87E04ED4(u8 *arg0) {
         if ((var_a0 != 0) && (func_87E13688() != 0)) {
             func_87E04D2C(arg0);
             *(s32 *)arg0 = 3;
-            func_800226C0(3);
+            Audio_PlayCue(3);
             func_87E0168C(3, 0x8CU, 0xE);
         }
         break;
@@ -447,7 +447,7 @@ s32 func_87E04ED4(u8 *arg0) {
 /* mkdraft:func_87E04ED4 end */
 
 void func_87E05128(void) {
-    func_8004C8C0(426);
+    ResourceManager_LoadTextureFile(426);
 }
 
 void func_87E05148(void *arg0) {
@@ -467,7 +467,7 @@ void func_87E05148(void *arg0) {
     for (i = 0; i != 4; i++, record += 0x94, *(s32 *)(record - 0x90) = temp) {
         *(s32 *)(record + 0) = i;
         *(s32 *)(record + 8) = unk;
-        temp = func_800071A4(0, 2, 100, 26, 0);
+        temp = GfxImage_Allocate(0, 2, 100, 26, 0);
     }
 }
 
@@ -485,7 +485,7 @@ extern void func_80007444(Gfx **, s32, s32, s32, s32, s32);
 
 // Draws one framed 100x26 panel per entry of the list at arg0 + 0x14, walking the
 // entries through their 0x04 link and taking the panel's resource from the entry
-// at +0x20. func_8004C990's second argument is selected from the four-element
+// at +0x20. ResourceManager_GetTexture's second argument is selected from the four-element
 // D_87E19A34 table (4, 5, 3, 6) by the resource index at entry + 0x00.
 void func_87E05258(u8 *arg0) {
     u8 *node;
@@ -501,8 +501,8 @@ void func_87E05258(u8 *arg0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetRenderMode(D_800D0510++, G_RM_TEX_EDGE, G_RM_TEX_EDGE2);
         gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-        handle = func_8004C990(426, D_87E19A34[*(s32 *)child]);
-        func_8004D19C(0, 0, handle, 0, 0);
+        handle = ResourceManager_GetTexture(426, D_87E19A34[*(s32 *)child]);
+        Texture_Draw(0, 0, handle, 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
         node = *(u8 **)(node + 4);
     }

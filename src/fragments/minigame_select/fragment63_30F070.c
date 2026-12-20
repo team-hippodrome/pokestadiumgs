@@ -38,11 +38,11 @@ void func_87E0B73C(s32 arg0, s32 arg1) {
 
 
 void func_87E0B7F4(void) {
-    func_8004C8C0(0x15E);
-    func_8004C8C0(0x15F);
-    func_8004C8C0(0x160);
-    func_8004C8C0(0x162);
-    func_8004C8C0(0x163);
+    ResourceManager_LoadTextureFile(0x15E);
+    ResourceManager_LoadTextureFile(0x15F);
+    ResourceManager_LoadTextureFile(0x160);
+    ResourceManager_LoadTextureFile(0x162);
+    ResourceManager_LoadTextureFile(0x163);
 }
 
 void func_87E0B834(void *arg0) {
@@ -68,8 +68,8 @@ void func_87E0B884(void *arg0) {
         node = func_87F0AEC0((u8 *)arg0 + 0xC, func_87E0B700, 0x0F000000, 124, 28,
                              func_87E0C6CC, base + i * 0x9C);
         if (node != NULL) {
-            func_8003F1DC(node + 0x24);
-            func_8003F114(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
+            ModelRenderer_ClearDisplayObject(node + 0x24);
+            Model_InitDisplayObject(node + 0x24, 0, -1, *(void **)((u8 *)arg0 + 8));
             /* D_87E1A3B4 holds six rows of three floats; the file-wide f32[]
                declaration is flat because func_87E0C390 walks it by stride 3. */
             *(f32 *)(node + 0x48) = ((f32 (*)[3])D_87E1A3B4)[i][0];
@@ -98,29 +98,29 @@ void func_87E0B9F0(void *arg0) {
     do {
         temp_s0 = *(void **)((u8 *)(*(s32 *)((u8 *)arg0 + 0x20) + var_s2) + 0xC);
         *(void **)temp_s0 = (void *)(*(s32 *)((u8 *)arg0 + 0x24) + var_s3);
-        *(s32 *)((u8 *)temp_s0 + 8) = func_8004C990(0x162, var_s1);
+        *(s32 *)((u8 *)temp_s0 + 8) = ResourceManager_GetTexture(0x162, var_s1);
         temp_v1 = *(s8 *)((u8 *)*(void **)temp_s0 + 1);
         switch (temp_v1) {
         case 0:
-            *(s32 *)((u8 *)temp_s0 + 4) = func_8004C990(0x15E, 1);
+            *(s32 *)((u8 *)temp_s0 + 4) = ResourceManager_GetTexture(0x15E, 1);
             *(s32 *)((u8 *)temp_s0 + 0xC) = 0;
             break;
         case 1:
-            *(s32 *)((u8 *)temp_s0 + 4) = func_8004C990(0x15E, 0);
-            *(s32 *)((u8 *)temp_s0 + 0xC) = func_8004C990(0x15F, 0);
+            *(s32 *)((u8 *)temp_s0 + 4) = ResourceManager_GetTexture(0x15E, 0);
+            *(s32 *)((u8 *)temp_s0 + 0xC) = ResourceManager_GetTexture(0x15F, 0);
             break;
         case 2:
-            *(s32 *)((u8 *)temp_s0 + 4) = func_8004C990(0x15E, 2);
-            *(s32 *)((u8 *)temp_s0 + 0xC) = func_8004C990(0x15F, 1);
+            *(s32 *)((u8 *)temp_s0 + 4) = ResourceManager_GetTexture(0x15E, 2);
+            *(s32 *)((u8 *)temp_s0 + 0xC) = ResourceManager_GetTexture(0x15F, 1);
             break;
         }
         temp_v1 = *(s8 *)((u8 *)*(void **)temp_s0 + 2);
         switch (temp_v1) {
         case 0:
-            *(s32 *)((u8 *)temp_s0 + 0x10) = func_8004C990(0x163, 0);
+            *(s32 *)((u8 *)temp_s0 + 0x10) = ResourceManager_GetTexture(0x163, 0);
             break;
         case 1:
-            *(s32 *)((u8 *)temp_s0 + 0x10) = func_8004C990(0x163, 1);
+            *(s32 *)((u8 *)temp_s0 + 0x10) = ResourceManager_GetTexture(0x163, 1);
             break;
         }
         var_s1 += 1;
@@ -464,21 +464,21 @@ void func_87E0C6CC(void *arg0) {
     gDPSetTextureFilter(D_800D0510++, G_TF_POINT);
     gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
     gDPSetCombine(D_800D0510++, 0xFFFFFF, 0xFFFCF279);
-    func_8004D19C(0, 0, *(s32 *)((u8 *)temp_s1 + 4), 0, 0);
+    Texture_Draw(0, 0, *(s32 *)((u8 *)temp_s1 + 4), 0, 0);
     gDPPipeSync(D_800D0510++);
     gDPSetRenderMode(D_800D0510++, 0x00504340, 0);
-    func_8004D19C(5, 4, *(s32 *)((u8 *)temp_s1 + 8), 0, 0);
-    func_8004D19C(0x61, 2, *(s32 *)((u8 *)temp_s1 + 0x10), 0, 0);
+    Texture_Draw(5, 4, *(s32 *)((u8 *)temp_s1 + 8), 0, 0);
+    Texture_Draw(0x61, 2, *(s32 *)((u8 *)temp_s1 + 0x10), 0, 0);
     if (*(s8 *)((u8 *)*(void **)temp_s1 + 1) == 0) {
         sp30 = 0x2E;
     } else {
         sp30 = 0x40;
-        func_8004D19C(0x1E, 3, *(s32 *)((u8 *)temp_s1 + 0xC), 0, 0);
+        Texture_Draw(0x1E, 3, *(s32 *)((u8 *)temp_s1 + 0xC), 0, 0);
     }
-    temp_s2 = func_8004C990(0x160, 0);
+    temp_s2 = ResourceManager_GetTexture(0x160, 0);
     temp_v1 = *(s8 *)((u8 *)*(void **)temp_s1) - 1;
     for (var_s0 = temp_v1; var_s0 >= 0; var_s0--) {
-        func_8004D19C(sp30 + var_s0 * 7, 4, temp_s2, 0, 0);
+        Texture_Draw(sp30 + var_s0 * 7, 4, temp_s2, 0, 0);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
 }

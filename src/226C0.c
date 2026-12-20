@@ -11,7 +11,9 @@
 
 extern void AudioLoad_Init(void);
 extern void AudioThread_QueueCmdF32(s32, f32);
-void func_80021AC0(s32 arg0, s32 arg1) {
+/* Initializes the audio loader and sets the default volumes of sequence
+ * players 0 and 1. */
+void Audio_InitPlayers(s32 arg0, s32 arg1) {
     if (arg0 || arg1) {
         /* intentionally empty */
     }
@@ -20,18 +22,21 @@ void func_80021AC0(s32 arg0, s32 arg1) {
     AudioThread_QueueCmdF32(0x41000000, 0.81f);
 }
 
-extern void func_80021AC0(s32, s32);
+extern void Audio_InitPlayers(s32, s32);
 extern void AudioThread_QueueCmdS32(s32, s32);
 
 void Audio_InitializeTaskState(void) {
-    func_80021AC0(0, 0);
+    Audio_InitPlayers(0, 0);
     func_80028140();
-    func_80035020(2);
-    func_800248A0();
+    Rom_InitDevice(2);
+    Audio_LoadVoiceCueTable();
     AudioThread_QueueCmdS32(0xE40000FF, Audio_RenderNextBuffer);
 }
 
-void func_80021B50(void) {
+/* Starts sequence 0 (common sound effects) on sequence player 1 with no fade-in (command 0x82010000), as
+ * Audio_Update does when D_80090094 is set. Player 1 also plays the move sound sequences.
+ * No caller in the US build: no C, asm or ROM-table reference (static scan of a382167). */
+void Audio_PlaySeq0OnPlayer1(void) {
     AudioThread_QueueCmdS32(0x82010000, 0);
 }
 
@@ -39,7 +44,7 @@ s32 Audio_BuildSchedulerTask(void) {
     s32 *address;
     address = &D_80090090;
     *address = AudioThread_Update();
-    func_80034FE0();
+    GbAudio_Tick();
     if (*address == 0) {
         return 0;
     }
@@ -52,7 +57,11 @@ extern u8 D_80090220;
 extern u8 D_80090A54;
 extern s8 D_80090B80;
 extern s32 D_80094570;
-void func_80021BBC(void) {
+
+/* Per-frame audio tick (wrapped by Audio_UpdateFrame): updates sequence players 1-3, the sound effect
+ * engine, deferred cries and announcer sounds, the announcer queue and the move sound fade-out, then
+ * schedules the audio command queue. */
+void Audio_Update(void) {
     s32 desired;
     s32 first;
     s32 second_value;
@@ -118,9 +127,9 @@ value_selected:
     if (second_value > 0 && second_value < 3) {
         D_80090A54 = D_80090A54 + 1;
     }
-    func_80027490();
+    Audio_UpdateSoundEvents();
     Audio_UpdateDeferredSounds();
     Audio_UpdateCommandQueue();
-    func_800239C8();
+    Audio_UpdateMoveSfxFadeOutTimer();
     AudioThread_ScheduleProcessCmds();
 }

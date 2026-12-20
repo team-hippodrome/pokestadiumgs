@@ -21,15 +21,15 @@ typedef struct unk_func_80071210 {
 
 
 /* Function prototypes */
-s32 func_80071210(u8 *arg0);
-s32 func_80071230(u8 *arg0);
-s32 func_80071250(u8 *arg0);
+s32 Rules_AllowsDuplicateSpecies(u8 *arg0);
+s32 Rules_AllowsDuplicateItems(u8 *arg0);
+s32 Rules_IsChallengeCup(u8 *arg0);
 s32 func_8007126C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_800712DC(s32 arg0, void *arg1);
 s32 func_8007131C(R *arg0);
 s32 func_800714E8(void *rules, R *roster);
-s32 func_80071890(void *arg0, s32 arg1);
-s32 func_800718B8(s32 arg0);
+s32 Rules_IsLevelSumWithinLimit(void *arg0, s32 arg1);
+s32 BattleRules_GetPreset(s32 arg0);
 s32 func_800718E4(u8 *arg0);
 s16 func_80071914(void *arg0);
 

@@ -44,7 +44,7 @@ extern u8 func_8005D8CC(s32);
 extern u8 func_8005D92C(s32);
 extern u8 func_8005D948(s32);
 extern s32 func_8005DDD4(s32);
-extern u8 *func_8004D878(u8 *, s32, u8 *);
+extern u8 *Icon_LoadForPokemon(u8 *, s32, u8 *);
 
 // Refreshes both controller-port records (0x4D30 bytes each) at D_82B087C0, then
 // loads each present Transfer Pak's deck list and copies the decks it selects.
@@ -64,14 +64,14 @@ void func_82B00098(void) {
 
     controller_bits = func_800060E8();
     for (i = 0; i < 2; i++) {
-        func_80057908(i);
+        GbPak_EnablePullShutdown(i);
     }
     for (i = 0; i < 2; i++) {
         // FAKE: `j` only moves the connectivity bit ahead of the entry pointer,
         // which fixes the loop prologue's register order; inline, this scores 90.
         j = (controller_bits & (1 << i)) != 0;
         entry = &D_82B087C0[i];
-        func_8005D9E0(i, &buffer);
+        GbSave_GetTrainerIdAndName(i, &buffer);
         entry->unk_00 = func_8005D8CC(i);
         entry->unk_01 = func_8005D92C(i);
         entry->unk_02 = func_8005D948(i);
@@ -85,14 +85,14 @@ void func_82B00098(void) {
     for (i = 0; i < 2; i++) {
         entry = &D_82B087C0[i];
         if (entry->status == 0) {
-            handle = func_8006218C(0x20, i, 0, 0);
+            handle = Deck_Open(0x20, i, 0, 0);
             Deck_ReadEntries(entry->unk_1C, entry->unk_02, handle);
             for (j = 0; j < entry->unk_02; j++) {
-                func_80061F44(entry->unk_1C + j * 0x58);
+                Pokemon_HealFully(entry->unk_1C + j * 0x58);
             }
-            func_80062304(handle);
+            Deck_Close(handle);
             for (k = 0; k < entry->unk_02; k++) {
-                func_8004D878(entry->unk_230 + k * 0xC80, 0,
+                Icon_LoadForPokemon(entry->unk_230 + k * 0xC80, 0,
                               entry->unk_1C + k * 0x58);
             }
         }
@@ -101,7 +101,7 @@ void func_82B00098(void) {
         case 5:
             break;
         default:
-            handle = (u8 *)func_8004C874(0x2A, i + 0x54);
+            handle = (u8 *)Text_GetString(0x2A, i + 0x54);
             HAL_Strcpy(entry->name, (s8 *)handle);
             break;
         }
@@ -135,25 +135,25 @@ void func_82B002B8(u32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     u8 *end;
     s16 *count = &D_82B12224;
-    func_8004C09C(11);
+    ResourceManager_Init(11);
     func_8004C4B0(27);
     func_8004C4B0(42);
-    func_8004C8C0(338);
+    ResourceManager_LoadTextureFile(338);
     _bzero(D_82B087C0, 40080);
     func_82B00098();
-    handle = func_8006218C(24, 0, 0, 0);
+    handle = Deck_Open(24, 0, 0, 0);
     deck = D_82B12228; end = (u8 *)&D_82B12448;
     do {
         if (Deck_ReadEntries(deck, 1, handle) <= 0) break;
         deck += 68;
         *count = *count + 1;
     } while (deck != end);
-    func_80062304(handle);
+    Deck_Close(handle);
     func_817000A4();
     text = NULL;
-    func_81700974(0, 0, 48, 16, func_8004C874(27, 58), D_82B0853C, D_82B08540, 0);
+    func_81700974(0, 0, 48, 16, Text_GetString(27, 58), D_82B0853C, D_82B08540, 0);
     if (arg1 == 0) text = func_82B01850(D_82B0852C, arg0);
-    if (text == NULL) text = func_8004C874(27, 59);
+    if (text == NULL) text = Text_GetString(27, 59);
     func_81700974(1, 640, 48, 16, text, D_82B0853C, D_82B08540, 0);
     if (arg1 == 0) {
         func_81700C70(0);
@@ -171,10 +171,10 @@ extern void func_82B080D0();
 void func_82B004FC(s32 arg0) {
     BgStage_DrawFrame();
     func_82B080D0();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
-s32 func_8006A600(u16, s32, s32);
+s32 BattleSetup_GetRulesForRoom(u16, s32, s32);
 s32 func_82B084D4(void);
 
 
@@ -202,7 +202,7 @@ s32 func_82B0052C(void) {
     }
     id = D_82B08530[index];
     if (id != 0x110) {
-        D_82B12448 = func_800718B8(func_8006A600(id, 1, 0));
+        D_82B12448 = BattleRules_GetPreset(BattleSetup_GetRulesForRoom(id, 1, 0));
     } else {
         D_82B12448 = (u8 *)(D_82B08528 * 0x44 + 0x9A68 + (s32)&D_82B087C0);
     }
@@ -235,9 +235,9 @@ s32 func_82B0069C(void) {
 }
 
 /* mkdraft:func_82B006D8 begin */
-// FAKE: func_80035424 returns void (include/229E0.h:961, src/340C0.c:811); the s32
+// FAKE: Audio_FadeOutAllForStage returns void (include/229E0.h:961, src/340C0.c:811); the s32
 // return only re-colors the case-3 tail. Score without it: 110.
-extern s32 func_80035424(s32 arg0);
+extern s32 Audio_FadeOutAllForStage(s32 arg0);
 // func_82B0069C is defined above this function in src/fragments/24/fragment24_14FE20.c.
 
 
@@ -338,7 +338,7 @@ s32 func_82B006D8(s32 arg0, s32 arg1) {
             // FAKE: duplicate of the store below (var_v1 is 0 here); it keeps the
             // D_82B12220 store inside the branch. Score without it: 260.
             D_82B12220 = var_v1;
-            func_80035424(10);
+            Audio_FadeOutAllForStage(10);
             var_v1 = -1;
         }
         D_82B12220 = var_v1;
@@ -418,11 +418,11 @@ s32 func_82B00914(s32 arg0)
 
     // A fade already running is restarted from opaque over five steps.
     if (StageContext_GetFadeMode() != 0) {
-        func_800086A4(2);
+        StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
     }
     do {
-        func_80064D28();
+        Game_ReadInputs();
         func_8170024C();
         func_82B07ABC();
         func_82B004FC(state);
@@ -491,10 +491,10 @@ u32 func_82B00B78(void) {
 
 /* mkdraft:func_82B00BE0 begin */
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern void func_8004C398(void);
 extern void func_80047610(void);
-extern s32 func_80055948(s32);
+extern s32 Save_EnsureBankLoaded(s32);
 extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, u32, u32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern u8 fragment83_ROM_START[], fragment84_ROM_START[];
@@ -511,7 +511,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     s32 *request = &D_82B12448;
     // 1 on the first pass only; func_82B002B8 skips its setup while this is nonzero.
     s32 first_frame;
-    // func_800082E0 result, handed to func_80008514.
+    // func_800082E0 result, handed to StageContext_Activate.
     s32 configuration;
     // Loop state: 0 draws a stage frame, 1 loads and runs the requested fragment, 2 exits.
     s32 state;
@@ -527,18 +527,18 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     D_82B08520 = arg1;
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
-    func_80055948(3);
-    func_8005A014(0);
-    func_8005A014(1);
+    Save_EnsureBankLoaded(3);
+    GbSave_LoadMainSaveBuffer(0);
+    GbSave_LoadMainSaveBuffer(1);
     D_82B0852C = -1;
-    func_80008514(configuration);
+    StageContext_Activate(configuration);
     do {
         main_pool_push_state(0x6C6F6F70);
         switch (state) {
         case 0:
-            func_80008624();
+            StageLoader_EmitSegments();
             func_82B002B8(arg0, first_frame, var_s3, var_s4);
             state = func_82B00914(first_frame);
             first_frame = 0;
@@ -558,7 +558,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
         }
         main_pool_pop_state(0x6C6F6F70);
     } while (state != 2);
-    func_80008574();
+    StageContext_Deactivate();
     func_80047610();
     Gfx_FreeDisplayListBuffers();
     main_pool_pop_state(0x4556534C);

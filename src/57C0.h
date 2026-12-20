@@ -7,8 +7,8 @@
 
 /* Function prototypes */
 void Sched_ResetTaskState(u8 *arg0);
-s32 func_80004BEC(u8 *arg0);
-s32 func_80004C14(S1_UnkStruct80001380 *arg0);
+s32 Sched_WaitForTaskMessage(u8 *arg0);
+s32 Sched_StartTask(S1_UnkStruct80001380 *arg0);
 s32 Sched_HandleRspCompletion(u8 *arg0);
 void Sched_HandleRdpCompletion(u8 *arg0);
 void Sched_PromotePendingTasks(void);
@@ -18,14 +18,14 @@ void * Sched_TryStartTask(void *arg0);
 void Sched_StartPendingTask(void);
 s32 Sched_TryYieldActiveTask(void);
 void Sched_HandlePreNMI(void);
-void func_800051B0(void);
+void Sched_HandleRetrace(void);
 void Sched_HandleRspEvent(void);
 void Sched_HandleRdpEvent(void);
-void func_800053D4(void *arg0);
+void Sched_ThreadEntry(void *arg0);
 void Thread3_CreateThread(void);
 
 
-OSMesg func_80004F34(u8 *arg0);
+OSMesg Sched_WaitClientQueue(u8 *arg0);
 void Sched_SubmitTask(void *arg0, s32 arg1);
 
 #endif // _57C0_H_

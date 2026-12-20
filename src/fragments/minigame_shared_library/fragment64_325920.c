@@ -24,7 +24,7 @@ void func_87F02CE0(void *arg0, u8 *arg1, s32 arg2) {
     *(u8 **)(arg1 + 24) = (u8 *)MainPool_AllocAligned(pool, arg2 * 52, 4);
     *(void **)(arg1 + 28) = func_80040E80(pool, D_87F0F808);
     MainPool_FinalizeAllocation(pool);
-    func_8004C8C0(147);
+    ResourceManager_LoadTextureFile(147);
     func_87F0252C(arg0, arg1, *(u8 **)(arg1 + 20), arg2);
     for (i = 0; i < arg2; i++) {
         *(u8 **)(*(u8 **)(arg1 + 24) + i * 52 + 8) = arg1;
@@ -148,8 +148,8 @@ void func_87F03204(void *arg0, void *arg1)
 }
 
 extern void *func_87F025B8(void *, void *);
-extern void func_8003F1DC(void *);
-extern void func_8003F114(u8 *, s16, s16, void *);
+extern void ModelRenderer_ClearDisplayObject(void *);
+extern void Model_InitDisplayObject(u8 *, s16, s16, void *);
 // Starts a twinkle of mode arg1 at (x, y, z) living arg6 frames.
 void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6) {
     u8 *object;
@@ -159,9 +159,9 @@ void *func_87F0328C(u8 *arg0, s32 arg1, f32 x, f32 y, f32 z, f32 scale, s32 arg6
     object = func_87F025B8(arg0, NULL);
     if (object != NULL) {
         model = object + 36;
-        func_80037E3C((S1_GraphNode *)model, func_87F02F00, object);
-        func_8003F1DC(model);
-        func_8003F114(model, 0, -1, *(void **)(arg0 + 28));
+        GeoNode_SetCallback((S1_GraphNode *)model, func_87F02F00, object);
+        ModelRenderer_ClearDisplayObject(model);
+        Model_InitDisplayObject(model, 0, -1, *(void **)(arg0 + 28));
         object[38] |= 0x10;
         state = *(unk_func_87F0328C **)(object + 32);
         *(f32 *)(object + 72) = x;
@@ -197,7 +197,7 @@ void func_87F0339C(s32 arg0, void *arg1) {
         context = D_8009491C;
         node = context->unk_000.unk_14;
         state = *(unk_func_87F0339C **)((u8 *)node + 32);
-        pixels = func_8004CA60((u8 *)func_8004C990(147, 0));
+        pixels = Texture_GetData((u8 *)ResourceManager_GetTexture(147, 0));
         gDPPipeSync(D_800D0510++);
         gDPSetEnvColor(D_800D0510++, state->environment.r, state->environment.g,
                       state->environment.b, state->environment.a);

@@ -42,7 +42,10 @@ void Audio_QueueDeferredSound(s32 sound, s32 delay, u8 parameter) {
     }
 }
 
-void func_80028300(void) {
+/* Writes 1 to IO port 3 of channels 0 (cries) and 1 (announcer) on sequence player 4, the port that
+ * Audio_QueueDeferredSound sets before starting each new sound there, and clears both pending deferred sounds
+ * (func_80028140). Operation fully determined by the body. No static caller. */
+void Audio_CancelDeferredSounds(void) {
     AudioThread_QueueCmdS8(0x06040003, 1);
     AudioThread_QueueCmdS8(0x06040103, 1);
     func_80028140();

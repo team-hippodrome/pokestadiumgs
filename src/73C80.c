@@ -4,6 +4,10 @@
 #include "615D0.h"
 
 
+/*
+ * Stores arg2, arg3 and arg4 into the unk_1D4 bytes of entry arg1 in the WholeCopyDestination476 array at arg0.
+ * Called by func_81407310 (//@src/fragments/battle_order_select/fragment12_E7C00.c).
+ */
 void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     WholeCopyDestination476 *temp_v0;
 
@@ -14,11 +18,15 @@ void func_80073080(u8 *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
 }
 
 extern void func_80051864(s32, s32);
+/*
+ * Copies the names of both sides, six slots each, and the config from arg1 into arg0.
+ * Called by func_81407310 (//@src/fragments/battle_order_select/fragment12_E7C00.c).
+ */
 void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
     s32 side;
     s32 slot;
     for (side = 0; side != 2; side++) {
-        func_80060EC8(&arg0->sides[side], arg1->names[side]);
+        GbText_EncodeName(&arg0->sides[side], arg1->names[side]);
         for (slot = 0; slot != 6; slot++) {
             func_80051864((s32)&arg1->entries[side][slot], (s32)&arg0->sides[side].entries[slot]);
         }
@@ -29,6 +37,10 @@ void func_800730BC(WholeCopyDestination1128 *arg0, WholeCopySource2200 *arg1) {
     arg0->config = *arg1->config;
 }
 
+/*
+ * Two-pass copy on the side records at arg0 and arg1: the selected pass uses an address, the fill pass a source slot index.
+ * Called by BattleSetup_BuildBattleArgs (//@src/6AA80.c).
+ */
 void func_80073208(u8 *arg0, u8 *arg1) {
     s32 side;
     s32 filled;
@@ -62,11 +74,15 @@ void func_80073208(u8 *arg0, u8 *arg1) {
             }
             filled++;
         }
-        func_80060E48(((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_48C, (WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)));
+        GbText_DecodeName(((unk_func_80073208 *)(arg0 + side * sizeof(unk_func_80073208)))->unk_48C, (WholeCopyDestination476 *)(arg1 + side * sizeof(WholeCopyDestination476)));
     }
 }
 
 
+/*
+ * Copies one WholeCopyDestination476 entry from arg1 (index arg3) into arg0 (index arg2).
+ * Called by BattleSetup_BuildOrderSelectArgs (//@src/6AA80.c).
+ */
 void func_80073394(u8 *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     WholeCopyDestination476 *src;
     unk_func_80073208 *dst;

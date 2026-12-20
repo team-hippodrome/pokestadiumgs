@@ -12,7 +12,7 @@ extern void func_88220AD0(s16, s16);
 
 
 void func_88230EE0(void) {
-    func_800226C0(0x5E);
+    Audio_PlayCue(0x5E);
     if (func_8821C0B0() == 0) {
         func_8822AF00(D_882345F4 + 0x3C);
     } else if (D_88234660 != 0) {
@@ -38,7 +38,7 @@ void func_88230FF4(void) {
     // Same func_88230D80 outputs as LabPC_DrawMoveFieldValue.
     //@src/fragments/31/fragment31_1A60F0.c
     func_88230D80(&half, &alpha);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     if (half < D_8800EF58) {
         func_88217DA8(D_882349C0->x, D_882349C0->y, D_882349C0->unk_00[0], D_882349C0->unk_00[1], alpha);
     } else {

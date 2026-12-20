@@ -65,13 +65,13 @@ void profiler_log_vblank_time(void);
 void draw_profiler_bar_cpu(u64 start, u64 endA, u64 endB, s16 y, u16 color);
 void draw_profiler_bar_cpu_keep_max(OSTime start, OSTime end, s16 posY, s16 *last_max, s16 *reset_ctr);
 void draw_reference_profiler_bars(void);
-void func_8000A730(void);
-void func_8000AA2C(void);
+void draw_profiler_mode_1(void);
+void draw_profiler_mode_0(void);
 void draw_profiler(s32 profiler_mode);
-void func_8000B0F0(void);
+void print_profiler_metrics(void);
 void clear_profiler_data(void);
 void func_8000B28C(void);
-u32 func_8000B2A4(s32 arg0);
+u32 set_get_time_diff(s32 arg0);
 
 
 void draw_profiler_rect(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

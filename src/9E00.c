@@ -22,7 +22,7 @@ void crash_screen_wait_for_button_combo(void) {
     s32 match;
     do {
         Cont_StartReadInputs();
-        func_80005F0C();
+        Cont_ReadInputs();
         input = D_80087200->buttonsPressed;
         if (input != 0) {
             expected = (match = D_80087E00[index]);
@@ -185,7 +185,7 @@ void crash_screen_draw(OSThread* faultedThread) {
     crash_screen_sleep(2000);
 
     osViBlack(0);
-    osViSetYScale(func_80002090());
+    osViSetYScale(Display_GetViYScale());
     osViRepeatLine(0);
     osViSwapBuffer(D_800D05B0.frameBuf);
 
@@ -269,7 +269,8 @@ forever:
     goto forever;
 }
 
-void func_80009EB4(u16 *frameBuf, u16 width, u16 height) {
+/* Sets the framebuffer (uncached) and size that the crash screen draws to. */
+void crash_screen_set_framebuffer(u16 *frameBuf, u16 width, u16 height) {
     D_800D05B0.frameBuf = (u16 *)((u32)frameBuf | 0xA0000000);
     D_800D05B0.width = width;
     D_800D05B0.height = height;

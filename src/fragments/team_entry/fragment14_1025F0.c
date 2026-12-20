@@ -137,8 +137,8 @@ u8 func_8130A880(u8 arg0) {
 
 void func_8130A88C(u8 *arg0) {
     func_8130A778(arg0, 2, func_8130A880);
-    func_8130A778(arg0, 3, func_800637C0);
-    func_8130A778(arg0, 4, func_80073450);
+    func_8130A778(arg0, 3, Pokemon_GetJohtoDexNumber);
+    func_8130A778(arg0, 4, Species_GetNameRank);
 }
 
 // What the state's 0xE8EC pointer leads to: the selected entry's byte at 0x944.
@@ -618,7 +618,7 @@ void func_8130B91C(void *arg0) {
     if ((s32)temp_v0 > 0) {
         ((struct S *)arg0)->value = temp_v0 - 1;
         ((struct S *)arg0)->state = 5;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -628,7 +628,7 @@ void func_8130B95C(void *arg0) {
     if ((s32)temp_v0 < 8) {
         ((struct S *)arg0)->value = temp_v0 + 1;
         ((struct S *)arg0)->state = 5;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -639,7 +639,7 @@ void func_8130B9A0(void *arg0) {
     if ((s32)temp_v0 > 0) {
         ((struct S *)arg0)->value = temp_v0 - 1;
         ((struct S *)arg0)->state = 3;
-        func_800226C0(1);
+        Audio_PlayCue(1);
         return;
     }
     func_8130B91C(arg0);
@@ -652,7 +652,7 @@ void func_8130B9F4(void *arg0) {
     if ((s32)temp_v0 <= 0) {
         ((struct S *)arg0)->value = temp_v0 + 1;
         ((struct S *)arg0)->state = 3;
-        func_800226C0(1);
+        Audio_PlayCue(1);
         return;
     }
     func_8130B95C(arg0);
@@ -665,10 +665,10 @@ void func_8130BA48(void *arg0) {
     u8 *base;
     u8 state;
     if (record[0x20] == 0) {
-        func_800226C0(5);
+        Audio_PlayCue(5);
         return;
     }
-    func_800226C0(0x90);
+    Audio_PlayCue(0x90);
     base = saved + 0x7FFF;
     state = base[0x6914];
     switch (state) {
@@ -707,7 +707,7 @@ s32 func_8130BADC(void *arg0) {
     } else if (flags & 4) {
         func_8130B95C(arg0);
     } else if (flags & 0x4000) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         ((struct S *)arg0)->word = 1;
         ((struct S *)arg0)->state = 12;
     }
@@ -741,7 +741,7 @@ s32 func_8130BC44(void *arg0) {
         && (*(u16 *)(record + 0xC) & 0x8000) == 0
         && (*(u16 *)(record + 0xC) & 0x4000) != 0
         && *(u8 *)((u8 *)((struct St *)arg0)->ptr + 0x34) < 5) {
-        func_800226C0(3);
+        Audio_PlayCue(3);
         ((struct St *)arg0)->flag = 8;
         return 1;
     }
@@ -789,7 +789,7 @@ s32 func_8130BDB8(unk_func_8130B06C *arg0) {
         if (done) {
             arg0->unk_E904 = 0.0f;
             arg0->unk_E912 = 9;
-            func_800226C0(0xA8);
+            Audio_PlayCue(0xA8);
             func_8160A780(arg0->unk_E8EC->unk_1A148->unk_944, arg0->unk_E911 + arg0->unk_E914);
         }
     } else {
@@ -812,7 +812,7 @@ s32 func_8130BF1C(unk_func_8130B06C *arg0) {
         func_8130AF94(arg0);
         if (func_81302290(arg0->unk_E8EC) > 0) {
             arg0->unk_E912 = 11;
-            func_800226C0(0x11);
+            Audio_PlayCue(0x11);
         } else {
             arg0->unk_E912 = 2;
         }
@@ -1057,13 +1057,13 @@ void func_8130C570(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, void *arg
     func_816073A0(arg0);
     func_816054FC(*(s16 *) ((u8 *) arg0 + 0) + 7, *(s16 *) ((u8 *) arg0 + 2) + 7, *(s16 *) ((u8 *) arg0 + 4) - 0x11, (s32) var_fs0);
     if (var_fs0 > 3.0f) {
-        func_8004C54C(0x14, func_8004C874(0xF, *(s16 *) ((u8 *) arg5 + 0x3E)));
-        func_800498C4();
-        func_800496A4(4, 1);
-        func_800495F8((*(s16 *) ((u8 *) arg0 + 4) + *(s16 *) ((u8 *) arg0 + 0)) - 0x18, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), 2, func_8004C8A0(buf, 0x80, 0xF, 0x4D));
-        func_8004972C(color[0], color[1], color[2], (s32) (255.0f * arg1));
-        func_800495BC(*(s16 *) ((u8 *) arg0 + 0) + 0x14, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), func_8004C874(0xF, unk56));
-        func_800499EC();
+        func_8004C54C(0x14, Text_GetString(0xF, *(s16 *) ((u8 *) arg5 + 0x3E)));
+        Font_ResetDrawState();
+        Font_SetActive(4, 1);
+        Font_PrintfAligned((*(s16 *) ((u8 *) arg0 + 4) + *(s16 *) ((u8 *) arg0 + 0)) - 0x18, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), 2, Text_FormatString(buf, 0x80, 0xF, 0x4D));
+        Font_SetEnvColor(color[0], color[1], color[2], (s32) (255.0f * arg1));
+        Font_Printf(*(s16 *) ((u8 *) arg0 + 0) + 0x14, (s32) (((f32) (*(s16 *) ((u8 *) arg0 + 2) + 0xE) - 30.0f) + var_fs0), Text_GetString(0xF, unk56));
+        Font_EndDraw();
     }
     func_81607408();
 }
@@ -1106,9 +1106,9 @@ void func_8130CB5C(u8 *arg0, s32 arg1) {
             func_8130B4E8(arg0, rect3);
             func_81607360(rect3);
             if (func_8130AA18(arg0) != 0) {
-                func_8004B314(0x5F, y, 0x1D6, 0x92);
+                Ui_DrawGoldCorners(0x5F, y, 0x1D6, 0x92);
             } else {
-                func_8004B2CC(0x5F, y, 0x1D6, 0x92, 0x96, 0x96, 0x5A, 0);
+                Ui_DrawSelectionCorners(0x5F, y, 0x1D6, 0x92, 0x96, 0x96, 0x5A, 0);
             }
             func_81607408();
         }

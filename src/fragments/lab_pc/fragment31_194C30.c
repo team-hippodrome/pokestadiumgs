@@ -79,7 +79,7 @@ extern void func_88221A34(s32 (*arg0)());
 
 void func_88221C54(void) {
     if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
-        func_800226C0(0x5C);
+        Audio_PlayCue(0x5C);
         if (D_88234830->unk_12D == 1) {
             switch (*(u16 *)(((u8 *)D_88234830) + 0x2C)) {
             case 0:
@@ -158,7 +158,7 @@ void func_88221C54(void) {
             }
         }
     } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
-        func_800226C0(0x48);
+        Audio_PlayCue(0x48);
         func_88004990(**(u8 **)D_88234830, 0);
         D_880068B8 = 1;
     } else {
@@ -232,53 +232,53 @@ void func_88221F54(s8 arg0, s8 arg1) {
     }
     if (arg1 == 1) {
         for (i = 0; i < count - 1; i++) {
-            M31->items[i] = func_8004C874(0x25, i + 0xC);
+            M31->items[i] = Text_GetString(0x25, i + 0xC);
         }
-        M31->items[count - 1] = func_8004C874(0x25, 0);
+        M31->items[count - 1] = Text_GetString(0x25, 0);
     } else {
         switch (M31->mode) {
         case 0:
             switch (M31->sub) {
             case 2:
-                M31->items[0] = func_8004C874(0x25, 0x17);
+                M31->items[0] = Text_GetString(0x25, 0x17);
                 break;
             case 3:
                 for (i = 0; i < count; i++) {
                     M31->enabled[i] = 1 - func_8821B884(i);
                     style = (M31->enabled[i] == 0) ? 0x1A : 0x19;
-                    func_8004C54C(0x19, (s32)func_8004C874(0x25, i + 0x3F));
-                    M31->items[i] = func_8004C8A0(M31->bufs[i], 0x40, 0x25, style);
+                    func_8004C54C(0x19, (s32)Text_GetString(0x25, i + 0x3F));
+                    M31->items[i] = Text_FormatString(M31->bufs[i], 0x40, 0x25, style);
                 }
                 break;
             case 4:
-                M31->items[0] = func_8004C874(0x25, 0x18);
+                M31->items[0] = Text_GetString(0x25, 0x18);
                 break;
             }
             break;
         case 1:
             for (i = 0; i < count; i++) {
-                M31->items[i] = func_8004C874(0x25, i + 0x14);
+                M31->items[i] = Text_GetString(0x25, i + 0x14);
             }
             break;
         case 3:
             switch (M31->sub) {
             case 2:
-                M31->items[0] = func_8004C874(0x25, 0x13);
+                M31->items[0] = Text_GetString(0x25, 0x13);
                 break;
             case 3:
-                M31->items[0] = func_8004C874(0x25, 0x17);
+                M31->items[0] = Text_GetString(0x25, 0x17);
                 break;
             case 4:
                 for (i = 0; i < count; i++) {
-                    M31->items[i] = func_8004C874(0x25, i + 0x14);
+                    M31->items[i] = Text_GetString(0x25, i + 0x14);
                 }
                 break;
             case 5:
-                M31->items[0] = func_8004C874(0x25, 0x17);
+                M31->items[0] = Text_GetString(0x25, 0x17);
                 M31->enabled[1] = 1 - func_8821B95C();
                 style = (M31->enabled[1] == 0) ? 0x1A : 0x19;
-                func_8004C54C(0x19, (s32)func_8004C874(0x25, 0x24));
-                M31->items[1] = func_8004C8A0(M31->bufs[1], 0x40, 0x25, style);
+                func_8004C54C(0x19, (s32)Text_GetString(0x25, 0x24));
+                M31->items[1] = Text_FormatString(M31->bufs[1], 0x40, 0x25, style);
                 break;
             case 6:
                 for (i = 0; i < count; i++) {
@@ -288,8 +288,8 @@ void func_88221F54(s8 arg0, s8 arg1) {
                         M31->enabled[i] = 1 - func_8821B8EC(i);
                     }
                     style = (M31->enabled[i] == 0) ? 0x1A : 0x19;
-                    func_8004C54C(0x19, (s32)func_8004C874(0x25, i + 0x25));
-                    M31->items[i] = func_8004C8A0(M31->bufs[i], 0x40, 0x25, style);
+                    func_8004C54C(0x19, (s32)Text_GetString(0x25, i + 0x25));
+                    M31->items[i] = Text_FormatString(M31->bufs[i], 0x40, 0x25, style);
                 }
                 break;
             }

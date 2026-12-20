@@ -87,10 +87,12 @@ s32 Type_ChartIndexToId(s32 arg0) {
     }
     return 0;
 }
-s32 func_80063270(u8 arg0) {
+/* Returns the name of type `arg0` from text bank 12, or a placeholder for an
+ * invalid type. */
+s32 Type_GetName(u8 arg0) {
     s32 result;
     if (arg0 < 0x1C) {
-        result = func_8004C874(0xC, D_80097FD8[Type_IdToChartIndex(arg0)]);
+        result = Text_GetString(0xC, D_80097FD8[Type_IdToChartIndex(arg0)]);
         if (result != 0) {
             return result;
         }
@@ -99,7 +101,11 @@ s32 func_80063270(u8 arg0) {
 }
 
 
-u8 func_800632CC(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
+/* Multiplies the damage at `arg0` by the type chart entries for attacking type
+ * `arg1` against defending types `arg2` and `arg3` (in tenths), and returns the
+ * combined multiplier x10. Normal and Fighting do nothing to Ghost unless
+ * `arg4` (Foresight) is set. */
+u8 Type_ApplyEffectiveness(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     u16 result = 10;
     u8 *entry = D_80097E90;
     s32 hasDamage = 1;
@@ -138,7 +144,10 @@ u8 func_800632CC(s32 *arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
     return result;
 }
 
-u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
+/* Returns the type chart multiplier x10 of attacking type `arg0` against
+ * defending types `arg1` and `arg2`; 0 for Normal or Fighting against Ghost
+ * unless `arg3` (Foresight) is set. */
+u8 Type_GetEffectiveness(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
     u16 result = 10;
     u8 *entry = D_80097E90;
     if (((arg3 == 0) && ((arg0 == 0) || (arg0 == 1))) && ((arg1 == 8) || (arg2 == 8))) {
@@ -157,6 +166,11 @@ u8 func_80063454(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
     return result;
 }
 
+/*
+ * Scans the 3-byte records at D_80097E90 (terminated by 0xFF) for a record whose first two bytes equal
+ * arg0 and arg1, and returns its third byte. Returns 0 for arg0 0 or 1 with arg1 8, and 0 when no record matches.
+ * Called by func_8AF15080 (//@src/fragments/earls_pokemon_academy/fragment44_2030B0.c).
+ * pj64 (Dec 20 hunt on a382167): hit in scene "academy lib type matchups", called from func_8AF15080+0x58. */
 u8 func_80063550(u8 arg0, u8 arg1) {
     u8 *entry;
     entry = D_80097E90;

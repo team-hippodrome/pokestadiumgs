@@ -4,6 +4,6 @@
 #include "global.h"
 
 
-s32 func_8003514C(void);
+s32 Game_GetLanguageMode(void);
 
 #endif // _35D40_H_

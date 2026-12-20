@@ -69,20 +69,20 @@ typedef struct unk_D_80097154 {
 } unk_D_80097154;
 
 /* Function prototypes */
-void func_8004E250(void *arg0, void *arg1);
-void func_8004E7B8(void);
-void func_8004E7FC(void);
-void func_8004E828(void);
-void func_8004E868(void);
-void func_8004E8D0(void);
-void func_8004E9C8(void);
-void func_8004EA60(void);
+void UiTree_AppendChild(void *arg0, void *arg1);
+void UiScript_CmdOpenChildren(void);
+void UiScript_CmdCloseChildren(void);
+void UiScript_CmdRoot(void);
+void UiScript_CmdGroup(void);
+void UiScript_CmdPanel(void);
+void UiScript_CmdImage(void);
+void UiScript_CmdText(void);
 u16 func_8004EB38(u16 *arg0);
 s32 func_8004EB40(u16 *arg0);
-s32 func_8004EB58(s32 arg0, s32 arg1);
+s32 UiScript_Build(s32 arg0, s32 arg1);
 
 
-void func_8004E748(s32 arg0);
+void UiScript_AttachNode(s32 arg0);
 s32 func_8004EB1C(s32 value);
 
 #endif // _4EE50_H_

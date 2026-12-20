@@ -14,12 +14,12 @@
 // Display-list write cursor: commands are emitted as gSPDisplayList(D_800D0510++, ...).
 extern Gfx *D_800D0510;
 
-// 4096-entry trigonometric tables indexed by (u16 angle) >> 4: func_80038E14 builds its up vector as
+// 4096-entry trigonometric tables indexed by (u16 angle) >> 4: GeoCamera_SetEyeAtUp builds its up vector as
 // (D_80087E50[a] * sz, D_80088E50[a], -D_80087E50[a] * sx).
 extern f32 D_80087E50[];
 extern f32 D_80088E50[];
 
-/* Core scene-graph object passed to GeoNode_CreateContainer (//@src/3FBE0.c) and func_8003F03C/func_86109F78/func_87F0252C; every use is address-only. */
+/* Core scene-graph object passed to GeoNode_CreateContainer (//@src/3FBE0.c) and ModelRenderer_AttachDisplayObjectTo/func_86109F78/func_87F0252C; every use is address-only. */
 extern u8 D_80126420[];
 
 // Shared display lists in the 906A0 data block, drawn with gSPDisplayList.
@@ -1565,7 +1565,7 @@ extern f32 D_82919CE4;
 extern f32 D_82919CE8;
 extern f32 D_82919CF0[];
 extern u8 D_82919D10;
-// Archive opened by BinArchive_Open(func_800356CC(0x10), 0, 1, 1); read through func_80004B4C.
+// Archive opened by BinArchive_Open(RomTable_GetArchiveAddress(0x10), 0, 1, 1); read through BinArchive_GetFile.
 extern s32 sBinArchive;
 extern void* D_82919D18;
 extern s32 D_82919D1C;
@@ -1608,7 +1608,7 @@ extern s32 D_8291B858;
 extern s16 D_8291B862;
 extern s32 D_8291B864;
 /* Hall of Fame scene (fragment 67; scene observed at runtime in the Diaulos PC port): geo root rendered by Geo_RenderRootNode, model blob of
- * archive-8 file 166, and the texture func_8004C990(0xC1, 0) returns for func_8004D19C. */
+ * archive-8 file 166, and the texture ResourceManager_GetTexture(0xC1, 0) returns for Texture_Draw. */
 extern s32 sHofRoot;
 extern s32 sHofModelBlob;
 extern s32 sHofTexture;
@@ -4815,7 +4815,7 @@ extern u8 D_8AE0A0B8;
 extern s32 D_8AE0A158;
 extern s16 D_8AE0A15C;
 extern s16 D_8AE0A15E;
-// 0xC80-byte buffer func_8004D878 fills with the Pokemon image for id D_8AE0A15E.
+// 0xC80-byte buffer Icon_LoadForPokemon fills with the Pokemon image for id D_8AE0A15E.
 extern s32 sMonTextures;
 extern u8 D_8AF00000[];
 extern s16 D_8AF263C4[];

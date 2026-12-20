@@ -55,7 +55,7 @@ void func_88203744(void *pool) {
                 break;
             case 2:
             case 3:
-                list->capacity = func_80053230(D_88233760[i]);
+                list->capacity = Save_GetRecordCapacity(D_88233760[i]);
                 bank = 0;
                 break;
         }
@@ -65,11 +65,11 @@ void func_88203744(void *pool) {
         if (func_8800005C() != 0 && (i == 0 || i == 1)) {
             list->count = 0;
         } else {
-            handle = func_8006218C(D_88233760[i], bank, 0, 0);
+            handle = Deck_Open(D_88233760[i], bank, 0, 0);
             if (handle != NULL) {
                 list->count = Deck_ReadEntries(list->entries, list->capacity, handle);
                 func_88203670(i, list->entries, list->count);
-                func_8006229C(handle);
+                Deck_CloseAndInvalidate(handle);
             }
         }
     }
@@ -246,8 +246,8 @@ void func_88204080(void *arg0) {
     s32 var_s0;
     s32 var_s1;
 
-    var_s4 = func_8005CB38(D_88006868, 33);
-    var_s6 = func_800532C4(17);
+    var_s4 = GbSave_GetRecordListCount(D_88006868, 33);
+    var_s6 = Save_GetRecordListCount(17);
     D_88234670[0] = mem_pool_alloc(arg0, var_s4 << 2);
     D_88234670[1] = mem_pool_alloc(arg0, var_s6 << 2);
     var_s1 = 0;
@@ -255,7 +255,7 @@ void func_88204080(void *arg0) {
         do {
             *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 9);
-            func_8005EE88(D_88006868, var_s1,
+            GbSave_GetBoxName(D_88006868, var_s1,
                          *(void **)((u8 *)D_88234670[0] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s4);
@@ -265,7 +265,7 @@ void func_88204080(void *arg0) {
         do {
             *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)) =
                 mem_pool_alloc(arg0, 18);
-            func_80053524(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
+            Save_GetBoxName(var_s1, *(void **)((u8 *)D_88234670[1] + (var_s1 * 4)));
             var_s1++;
         } while (var_s1 != var_s6);
     }

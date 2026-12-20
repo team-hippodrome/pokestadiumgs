@@ -98,14 +98,14 @@ void func_81305A10(void *arg0, void *arg1, f32 arg2) {
             arg2);
         if (!(0.1f < arg2)) {
             func_816073A0(arg1);
-            func_800498C4();
-            func_800496A4(4, 1);
-            color = func_8004C874(0xF, 0);
-            func_800495BC(
+            Font_ResetDrawState();
+            Font_SetActive(4, 1);
+            color = Text_GetString(0xF, 0);
+            Font_Printf(
                 *(s16 *)((u8 *)arg1 + 0) + 0xC,
                 *(s16 *)((u8 *)arg1 + 2) + 0xC,
                 color);
-            func_800499EC();
+            Font_EndDraw();
             func_81607408();
         }
     }
@@ -207,8 +207,8 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
     rect2.height = 0x70;
     func_8160724C((s16 *)&rect2, (s16 *)&workrect);
     func_81607360((s32)&rect2);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
 
     for (i = 0; i != 2; ++i) {
         for (j = -1; j != 5; ++j) {
@@ -220,31 +220,31 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
                 continue;
             }
             value = *(u8 *)((u8 *)arg0 + value + 0x10);
-            text = func_800635E0(value);
+            text = Item_GetName(value);
             flags = func_81601FA0(value);
             valid = func_81601980((s32 *)((u8 *)arg0 + 0x54), value);
             if (value == 0) {
                 if (i == 0) {
-                    text = func_8004C874(0xF, 9);
+                    text = Text_GetString(0xF, 9);
                 } else {
                     text = (s32)D_813124D0;
                 }
             }
             if (valid != 0) {
-                func_8004972C(0x80, 0x80, 0x80, 0xFF);
+                Font_SetEnvColor(0x80, 0x80, 0x80, 0xFF);
             } else {
                 color = func_81602108(flags);
-                func_8004972C(color[0], color[1], color[2], 0xFF);
+                Font_SetEnvColor(color[0], color[1], color[2], 0xFF);
             }
-            func_800495BC(*(s16 *)((u8 *)arg1 + 0) + i * 172 + 0x26,
+            Font_Printf(*(s16 *)((u8 *)arg1 + 0) + i * 172 + 0x26,
                           *(s16 *)((u8 *)arg1 + 2) + j * 28 + offsetY + 0x12,
                           text);
         }
     }
-    func_800499EC();
+    Font_EndDraw();
     func_816073A0(arg1);
     Fragment14_ComputeGridCursorPosition(arg0, cursor);
-    func_8004B314(cursor[0] + *(s16 *)((u8 *)arg1 + 0) - 5,
+    Ui_DrawGoldCorners(cursor[0] + *(s16 *)((u8 *)arg1 + 0) - 5,
                   cursor[1] + *(s16 *)((u8 *)arg1 + 2) - 5, 0x9D, 0x24);
     func_81607408();
 }
@@ -266,14 +266,14 @@ void func_81305FB4(void *arg0, void *arg1, f32 arg2) {
         if (!(0.1f < arg2) && (result > 0)) {
             gDPPipeSync(D_800D0510++);
             func_816073A0(arg1);
-            func_800498C4();
-            func_800496A4(4, 1);
-            func_8004989C(0x14);
-            func_800495BC(
+            Font_ResetDrawState();
+            Font_SetActive(4, 1);
+            Font_SetLineHeight(0x14);
+            Font_Printf(
                 *(s16 *)((u8 *)arg1 + 0) + 0xE,
                 *(s16 *)((u8 *)arg1 + 2) + 0xE,
                 func_816020BC((u8)result));
-            func_800499EC();
+            Font_EndDraw();
             func_81607408();
         }
     }
@@ -305,7 +305,7 @@ void Fragment14_ConfirmGridSelection(u8 *arg0) {
     s32 selected = func_81305634(arg0);
 
     if (selected < 0 || func_81601980((s32 *)(arg0 + 0x54), selected) != 0) {
-        func_800226C0(5);
+        Audio_PlayCue(5);
     } else {
         arg0[0x87] = 5;
         *(s16 *)(arg0 + 0x7E) = selected;
@@ -328,7 +328,7 @@ void func_81306208(u8 *arg0) {
         arg0[0x87] = 2;
         arg0[0x83] = 0;
         arg0[0x85] = 4;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -341,7 +341,7 @@ void func_81306264(u8 *arg0) {
     arg0[0x87] = 2;
     arg0[0x83] = 0;
     arg0[0x85] = 4;
-    func_800226C0(1);
+    Audio_PlayCue(1);
 }
 
 void func_813062C0(u8 *arg0) {
@@ -363,7 +363,7 @@ void func_813062C0(u8 *arg0) {
             distance = -delta;
         }
         arg0[0x86] = (u32)((f32)distance * D_81311F70);
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -388,7 +388,7 @@ void Fragment14_ScrollGridForward(u8 *arg0) {
             distance = -delta;
         }
         arg0[0x86] = (u32)((f32)distance * D_81311F70);
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -402,7 +402,7 @@ void func_813064E8(u8 *arg0) {
         arg0[0x87] = 2;
         arg0[0x83] = 0;
         arg0[0x85] = 1;
-        func_800226C0(1);
+        Audio_PlayCue(1);
         return;
     }
     if (*(s16 *)(arg0 + 0x7C) > 0) {
@@ -417,7 +417,7 @@ void func_813064E8(u8 *arg0) {
             distance = -delta;
         }
         arg0[0x86] = (u32)((f32)distance * D_81311F70);
-        func_800226C0(1);
+        Audio_PlayCue(1);
     }
 }
 
@@ -435,7 +435,7 @@ void func_8130662C(u8 *grid) {
         grid[0x87] = 2;
         grid[0x83] = 0;
         grid[0x85] = 1;
-        func_800226C0(1);
+        Audio_PlayCue(1);
     } else {
         scroll_row = *(s16 *)(grid + 0x7C);
         if (scroll_row < grid[0x84] - 4) {
@@ -450,7 +450,7 @@ void func_8130662C(u8 *grid) {
                 distance = -delta;
             }
             grid[0x86] = (u32)((f32)distance * D_81311F70);
-            func_800226C0(1);
+            Audio_PlayCue(1);
         }
     }
 }

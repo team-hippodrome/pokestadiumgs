@@ -5,8 +5,8 @@
 
 
 typedef struct Fragment72PlaybackResources {
-    u16 *iconList; // render list from func_800437B4
-    void *image;   // color image from func_800071A4
+    u16 *iconList; // render list from PokeIcon_CreateRenderList
+    void *image;   // color image from GfxImage_Allocate
 } Fragment72PlaybackResources;
 
 typedef struct Fragment72Pair {

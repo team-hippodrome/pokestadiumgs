@@ -3,6 +3,11 @@
 #include "35D60.h"
 
 
+/*
+ * Returns the s32 at index arg0 of the table D_80094870 (no bounds check).
+ * Called by Save_InitAtBoot (//@src/517E0.c) and by func_82701300 and func_82701978
+ * (//@src/fragments/options/fragment22_14B090.c).
+ */
 s32 func_80035160(s32 index) { return D_80094870[index]; }
 
 void Audio_ThreadMain(void *unused) {
@@ -10,7 +15,7 @@ void Audio_ThreadMain(void *unused) {
     s32 tick;
     __osSetFpcCsr(0x01000C01);
     Sched_InitClientQueue(&D_80122B20, 1, 1);
-    func_80005568(&D_80122B20);
+    Sched_AddClient(&D_80122B20);
     D_80122A40 = 1;
     D_80122B18 = 0;
     osCreateMesgQueue(&D_80122A4C, &D_80122A48[0].message, 1);
@@ -18,9 +23,9 @@ void Audio_ThreadMain(void *unused) {
     osSendMesg(&D_80122A4C, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
     osSendMesg(&D_80122AB4, (OSMesg)0x444F4E45, OS_MESG_NOBLOCK);
     Audio_InitializeTaskState();
-    func_80025C50(2);
+    Audio_SetSoundMode(2);
     while (1) {
-        func_80004F34((u8 *)&D_80122B20);
+        Sched_WaitClientQueue((u8 *)&D_80122B20);
         profiler_log_thread4_time();
         if (D_80122A40 != 0 && ((unk_D_800CD020_35D60 *)D_800CD020)->unk_A38 < 21) {
             task = (OSTask *)Audio_BuildSchedulerTask();
@@ -41,12 +46,15 @@ void Thread4_CreateThread(void) {
     osStartThread(&D_80122B20);
 }
 
-void func_8003539C(void) {
-    func_80021BBC();
+/* Runs one frame of audio updates by calling Audio_Update (src/226C0.c): pending player changes, sound events,
+ * deferred cries and announcer sounds, the announcer command queue and the move-sound fade timer, then
+ * AudioThread_ScheduleProcessCmds. Called by Audio_SetModeBlocking and on every frame advance in src/8470.c. */
+void Audio_UpdateFrame(void) {
+    Audio_Update();
 }
 
 s32 Audio_StopProcessing(void) {
-    func_80025C9C();
+    Audio_PreNMI();
     D_80122A40 = 0;
     return 0;
 }
@@ -54,20 +62,22 @@ s32 Audio_StopProcessing(void) {
 s32 Audio_WaitForPendingTasks(void) {
     s32 completed = 0;
 
-    while (func_80025D44() != 0) {
+    while (Audio_GetPlayingNoteCount() != 0) {
         completed++;
     }
     return completed;
 }
 
-void func_80035424(s32 arg0) {
+/* Fades out all sequence players (Audio_FadeOutAll) over `arg0` scaled by
+ * field 0x10 of the current stage context, when one is active. */
+void Audio_FadeOutAllForStage(s32 arg0) {
     s32 value = arg0;
-    void *entry = func_80008494();
+    void *entry = StageContext_GetCurrent();
     if (entry != 0) {
         value = arg0;
         value *= ((unk_func_80035424 *)entry)->unk_10;
     }
-    func_80025CBC(value);
+    Audio_FadeOutAll(value);
 }
 
 void Audio_SetProcessingEnabled(s32 enabled) { D_80122A40 = enabled ? 0 : 1; }
@@ -95,12 +105,12 @@ s32 Audio_SetModeBlocking(s32 mode, s32 arg1, s32 arg2) {
         changed = 1;
         do {
             tick = *(volatile s32 *)&D_8009486C;
-            func_8003539C();
+            Audio_UpdateFrame();
             while (tick == *(volatile s32 *)&D_8009486C) {
             }
-        } while (func_80025D44() != 0);
-        func_800260C0(mode, arg1, arg2);
-        while (func_80026298() == 0) {
+        } while (Audio_GetPlayingNoteCount() != 0);
+        Audio_StartModeChange(mode, arg1, arg2);
+        while (Audio_IsModeChangeDone() == 0) {
             readyTick = *(volatile s32 *)&D_8009486C;
             while (readyTick == *(volatile s32 *)&D_8009486C) {
             }
@@ -120,7 +130,7 @@ void Audio_ResetRequestId(void) {
 s32 Audio_RequestIfChanged(s32 requestId) {
     if (requestId != D_80094864) {
         D_80094864 = requestId;
-        func_80021ED8(requestId);
+        Audio_PlayMusic(requestId);
     }
     return 0;
 }

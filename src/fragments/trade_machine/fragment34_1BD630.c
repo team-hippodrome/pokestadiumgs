@@ -54,7 +54,7 @@ void func_88500020(void) {
 /* mkdraft:func_88500020 end */
 
 extern s32 func_88504E94(s32);
-extern void func_8005A0F4(s32);
+extern void GbSave_LoadAllAndBoxSpecies(s32);
 extern void func_88503830(s32, s32);
 extern void StageFade_StartFromTransparent(s32);
 void func_885002A0(s32 mode) {
@@ -74,7 +74,7 @@ void func_885002A0(s32 mode) {
             }
             main_pool_push_state(0x65786368);
             D_8850D6C9 = func_88504E94(D_8850D6C8);
-            func_8005A0F4(D_8850D6C9);
+            GbSave_LoadAllAndBoxSpecies(D_8850D6C9);
         }
         func_88503830(D_8850D6C8, (s8)func_88504E94(D_8850D6C8));
         break;
@@ -85,7 +85,7 @@ void func_885002A0(s32 mode) {
         func_88507FA8(1);
         break;
     case 7:
-        StageFade_StartFromTransparent((u16)((f32)func_80001FF0() * 0.3f / 2));
+        StageFade_StartFromTransparent((u16)((f32)Display_GetRefreshRate() * 0.3f / 2));
         break;
     }
 }
@@ -113,13 +113,13 @@ void func_88500460(s32 arg0) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_80008648();                            /* extern */
+M2C_UNK BgStage_AdvanceFrame();                            /* extern */
 M2C_UNK func_800088DC();                            /* extern */
-M2C_UNK func_80049064(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800498C4();                            /* extern */
-M2C_UNK func_800499EC();                            /* extern */
-s32 func_8004C874(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK Font_DrawAlignedText(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK Font_ResetDrawState();                            /* extern */
+M2C_UNK Font_EndDraw();                            /* extern */
+s32 Text_GetString(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
 
@@ -128,14 +128,14 @@ void func_88500494(void) {
     if (D_880068B8 != 0) {
         func_8850C998();
         if (D_8850D670 == 1) {
-            func_800498C4();
-            func_800496A4(0x10, 2);
-            func_80049064(0x140, 0x168, 1, func_8004C874(0x34, 0));
-            func_800499EC();
+            Font_ResetDrawState();
+            Font_SetActive(0x10, 2);
+            Font_DrawAlignedText(0x140, 0x168, 1, Text_GetString(0x34, 0));
+            Font_EndDraw();
         }
     }
     func_88004180();
-    func_80008648();
+    BgStage_AdvanceFrame();
 }
 
 
@@ -158,10 +158,10 @@ s32 func_8850052C(void) {
                 break;
             case 1:
                 if (*(u16 *)((u8 *)D_80087200 + 8) & 0x4000) {
-                    func_800226C0(3);
+                    Audio_PlayCue(3);
                     func_885002A0(7);
                 } else if (*(u16 *)((u8 *)D_80087200 + 8) & 0x8000) {
-                    func_800226C0(2);
+                    Audio_PlayCue(2);
                     func_885002A0(2);
                 }
                 break;
@@ -241,7 +241,7 @@ s32 func_8850052C(void) {
                 if (D_88523020 != 0) {
                     func_885002A0(2);
                 } else {
-                    func_80057944(func_88504E94(1));
+                    GbPak_DisablePullShutdown(func_88504E94(1));
                     func_885002A0(7);
                 }
                 break;
@@ -261,19 +261,19 @@ extern s32 func_8850AEA8(void);
 extern s32 D_8850D674;
 
 // Fragment 34's main loop. Starts an opaque fade whose duration is the VI
-// count from func_80001FF0 times 0.3f, halved and truncated to 16 bits
+// count from Display_GetRefreshRate times 0.3f, halved and truncated to 16 bits
 // (the same formula func_885002A0's mode 7 uses for
-// StageFade_StartFromTransparent), then per frame runs func_80064D28
+// StageFade_StartFromTransparent), then per frame runs Game_ReadInputs
 // (skipped while D_88523018 is 3), func_8850AEA8, func_880040D4 and
 // func_88500494, stepping the frame counter D_8850D674, until
 // func_8850052C signals completion. Returns that signal.
 s32 func_8850089C(void) {
     s32 temp_v0;
 
-    StageFade_StartFromOpaque((u32) (((f32) func_80001FF0() * 0.3f) / 2) & 0xFFFF);
+    StageFade_StartFromOpaque((u32) (((f32) Display_GetRefreshRate() * 0.3f) / 2) & 0xFFFF);
     do {
         if (D_88523018.state != 3) {
-            func_80064D28();
+            Game_ReadInputs();
         }
         func_8850AEA8();
         func_880040D4();
@@ -292,11 +292,11 @@ s32 func_8850089C(void) {
 extern s32 D_8850D674;
 
 s32 func_80041C98(s32);          /* extern */
-s32 func_800476A0(s32 *, s32);   /* extern */
-s32 func_800476FC(s32 *, s32);   /* extern */
+s32 Font_ClearItemGroups(s32 *, s32);   /* extern */
+s32 Font_SetItemGroups(s32 *, s32);   /* extern */
 s32 func_8004C4B0(s32);          /* extern */
-s32 func_8004C8C0(s32);          /* extern */
-s32 func_8004C990(s32, s32);     /* extern */
+s32 ResourceManager_LoadTextureFile(s32);          /* extern */
+s32 ResourceManager_GetTexture(s32, s32);     /* extern */
 s32 func_88004014(void);         /* extern */
 s32 func_88504A54(void);         /* extern */
 s32 func_8850C948(void);         /* extern */
@@ -309,37 +309,37 @@ s32 func_8850C948(void);         /* extern */
 
 
 s32 func_885009D0(void) {
-    func_8004C8C0(0xEF);
-    func_8004C8C0(0x1B);
-    func_8004C8C0(0x79);
-    func_8004C8C0(0x38);
-    func_8004C8C0(0x10);
-    D_8800ECC0 = func_8004C990(0x10, 1);
-    D_8800ECC8 = func_8004C990(0x10, 0);
-    func_8004C8C0(0x11);
-    D_8800ECC4 = func_8004C990(0x11, 0);
-    func_8004C8C0(0x32);
-    D_8800ECCC = func_8004C990(0x32, 0);
-    D_8800ECD0 = func_8004C990(0x32, 1);
-    func_8004C8C0(0x33);
-    D_8800ECE0 = func_8004C990(0x33, 6);
-    D_8800ECE4 = func_8004C990(0x33, 3);
-    D_8800ECE8 = func_8004C990(0x33, 4);
-    D_8800ECEC = func_8004C990(0x33, 5);
-    func_8004C8C0(0xBF);
-    D_8800ECF4 = func_8004C990(0xBF, 5);
-    D_8800ECF8 = (u8 *)func_8004C990(0xBF, 4);
-    func_800476A0((s32 *)&D_8800ED08, 1);
-    func_800476FC((s32 *)&D_8800ED08, 1);
-    func_8004C8C0(0x147);
-    func_8004C8C0(0x148);
-    func_8004C8C0(0x146);
-    func_8004C8C0(0x14A);
-    func_8004C8C0(0x149);
-    func_8004C8C0(0x145);
-    func_8004C8C0(0x144);
-    func_8004C8C0(0x39);
-    func_8004C8C0(0x104);
+    ResourceManager_LoadTextureFile(0xEF);
+    ResourceManager_LoadTextureFile(0x1B);
+    ResourceManager_LoadTextureFile(0x79);
+    ResourceManager_LoadTextureFile(0x38);
+    ResourceManager_LoadTextureFile(0x10);
+    D_8800ECC0 = ResourceManager_GetTexture(0x10, 1);
+    D_8800ECC8 = ResourceManager_GetTexture(0x10, 0);
+    ResourceManager_LoadTextureFile(0x11);
+    D_8800ECC4 = ResourceManager_GetTexture(0x11, 0);
+    ResourceManager_LoadTextureFile(0x32);
+    D_8800ECCC = ResourceManager_GetTexture(0x32, 0);
+    D_8800ECD0 = ResourceManager_GetTexture(0x32, 1);
+    ResourceManager_LoadTextureFile(0x33);
+    D_8800ECE0 = ResourceManager_GetTexture(0x33, 6);
+    D_8800ECE4 = ResourceManager_GetTexture(0x33, 3);
+    D_8800ECE8 = ResourceManager_GetTexture(0x33, 4);
+    D_8800ECEC = ResourceManager_GetTexture(0x33, 5);
+    ResourceManager_LoadTextureFile(0xBF);
+    D_8800ECF4 = ResourceManager_GetTexture(0xBF, 5);
+    D_8800ECF8 = (u8 *)ResourceManager_GetTexture(0xBF, 4);
+    Font_ClearItemGroups((s32 *)&D_8800ED08, 1);
+    Font_SetItemGroups((s32 *)&D_8800ED08, 1);
+    ResourceManager_LoadTextureFile(0x147);
+    ResourceManager_LoadTextureFile(0x148);
+    ResourceManager_LoadTextureFile(0x146);
+    ResourceManager_LoadTextureFile(0x14A);
+    ResourceManager_LoadTextureFile(0x149);
+    ResourceManager_LoadTextureFile(0x145);
+    ResourceManager_LoadTextureFile(0x144);
+    ResourceManager_LoadTextureFile(0x39);
+    ResourceManager_LoadTextureFile(0x104);
     func_8004C4B0(0x34);
     func_8004C4B0(0x27);
     func_8004C4B0(0xD);
@@ -376,16 +376,16 @@ s32 func_885009D0(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK Font_EnableLineBreak();                     /* extern */
+M2C_UNK Font_DisableGlyphClipping();                     /* extern */
 M2C_UNK Gfx_FreeDisplayListBuffers();               /* extern */
 M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_80008514(s32);                         /* extern */
-M2C_UNK func_80008574();                            /* extern */
-M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+M2C_UNK StageContext_Activate(s32);                         /* extern */
+M2C_UNK StageContext_Deactivate();                            /* extern */
+M2C_UNK StageLoader_RunFrames(M2C_UNK);                     /* extern */
+s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
-M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
+M2C_UNK ResourceManager_Init(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8850089C();                            /* extern */
 M2C_UNK func_885009D0();                            /* extern */
@@ -399,14 +399,14 @@ s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
     main_pool_push_state(0x504D4558);
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_8004C09C(0xB);
-    D_8800687C = func_80047588(0x1C, 0);
-    Font_EnableLineBreak();
+    ResourceManager_Init(0xB);
+    D_8800687C = Font_Init(0x1C, 0);
+    Font_DisableGlyphClipping();
     func_885009D0();
-    func_80008514(sp24);
+    StageContext_Activate(sp24);
     func_8850089C();
-    func_800086A4(2);
-    func_80008574();
+    StageLoader_RunFrames(2);
+    StageContext_Deactivate();
     func_80047610();
     func_8004C398();
     Gfx_FreeDisplayListBuffers();
