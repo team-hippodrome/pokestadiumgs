@@ -33,7 +33,7 @@ void func_8F800020(s32 arg0, s32 arg1, s32 arg2) {
 
 /* mkdraft:func_8F8000D0 begin */
 extern s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw);
-extern s32 *func_800635E0();
+extern s32 *Item_GetName();
 extern s32 func_800643CC(s32 arg0, u8 arg1, s32 arg2);
 extern s32 func_8006461C(s32 arg0);
 
@@ -72,7 +72,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
             {
                 slot = D_8F809FB0->unk_01;
                 if (slot != 0) {
-                    Font_DrawString((u8 *)D_8F809FEC, *(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)func_800635E0(), 1);
+                    Font_DrawString((u8 *)D_8F809FEC, *(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)Item_GetName(), 1);
                 }
             }
             break;
@@ -223,7 +223,7 @@ extern s16 D_8F809FC8, D_8F809FCA;
 extern s32 D_8F809F98, D_8F809FB4, D_8F809FEC;
 extern char D_8F803930[], D_8F803938[], D_8F80393C[], D_8F803944[], D_8F80394C[];
 extern s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw);
-extern s32 *func_800635E0();
+extern s32 *Item_GetName();
 extern s32 func_800643CC(s32, u8, s32);
 extern void func_8F800020(s32, s32, s32);
 
@@ -305,9 +305,9 @@ void func_8F800924(void) {
                     value = func_80073570(*(s16 *)((u8 *)state + 0xA) + index);
                     Font_PrintfAligned(state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row, 2,
                                   D_8F80394C, value);
-                    sel = func_80073570(*(s16 *)((u8 *)state + 0xA) + index);  /* FAKE: the original passes the call straight into func_800635E0; see below */
+                    sel = func_80073570(*(s16 *)((u8 *)state + 0xA) + index);  /* FAKE: the original passes the call straight into Item_GetName; see below */
                     Font_DrawString((u8 *)D_8F809FEC, state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row,
-                                  (const char *)func_800635E0((u8)sel), 1);  /* FAKE: u8 conversion of an s32 temp reproduces the retail argument mask (andi a0,v0,0xFF); func_800635E0's K&R declaration in this file suppresses it. Score without: 330 */
+                                  (const char *)Item_GetName((u8)sel), 1);  /* FAKE: u8 conversion of an s32 temp reproduces the retail argument mask (andi a0,v0,0xFF); Item_GetName's K&R declaration in this file suppresses it. Score without: 330 */
                     break;
                 }
                 }

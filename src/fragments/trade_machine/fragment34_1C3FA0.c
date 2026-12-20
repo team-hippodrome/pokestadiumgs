@@ -131,8 +131,8 @@ s32 func_88506B2C(void) {
         }
         if ((ctx[0] == 0 || ctx[1] == 0) &&
             (*(s8 *)((u8 *)&D_8850D6D8 + 0xC89) == 0 || !D_88518CC1) &&
-            (func_80063754(entries[0][1]) != 0 ||
-             func_80063754(entries[1][1]) != 0)) {
+            (Item_IsMail(entries[0][1]) != 0 ||
+             Item_IsMail(entries[1][1]) != 0)) {
             for (i = 0; i < 2; i++) {
                 _bzero(&empty[i], 0x76);
                 if (ctx[i] == 0) {

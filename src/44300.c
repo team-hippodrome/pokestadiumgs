@@ -355,7 +355,7 @@ s32 func_80043E70(u8 *arg0, s32 arg1) {
                         adjustment2 = func_8003F5AC((u8 *)mon);
                     }
                     monId = mon->unk_16;
-                    variant = func_8006456C(monId);
+                    variant = Pokemon_IsShinyDvs(monId);
                 } else {
                     species = slot->unk_1C;
                     adjustment2.word = 0;

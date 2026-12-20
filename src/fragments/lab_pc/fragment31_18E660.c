@@ -199,8 +199,8 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
         break;
     case 4:
         if (!(((u8 *)arg1)[30] & 1) && ((u8 *)arg1)[0] != 252) {
-            types[0] = func_8006397C(((u8 *)arg1)[0]);
-            types[1] = func_800639C0(((u8 *)arg1)[0]);
+            types[0] = Pokemon_GetType1(((u8 *)arg1)[0]);
+            types[1] = Pokemon_GetType2(((u8 *)arg1)[0]);
             state = (u8 *)&D_88234758;
             for (i = 0; i < 2; i++) if (((unk_D_88234758 *)state)->unk_07[i] == -1) break;
             count = i;
@@ -217,8 +217,8 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
             state = (u8 *)&D_88234758;
             selected_types[0] = ((s8 *)state)[5];
             selected_types[1] = ((s8 *)state)[6];
-            types[0] = func_8006397C(((u8 *)arg1)[0]);
-            types[1] = func_800639C0(((u8 *)arg1)[0]);
+            types[0] = Pokemon_GetType1(((u8 *)arg1)[0]);
+            types[1] = Pokemon_GetType2(((u8 *)arg1)[0]);
             result = (selected_types[0] == types[0] && selected_types[1] == types[1]) ||
                      (selected_types[0] == types[1] && selected_types[1] == types[0]);
         }
@@ -258,7 +258,7 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
         }
         break;
     case 128:
-        if (!(((u8 *)arg1)[30] & 1)) result = func_8006456C(*(u16 *)((u8 *)arg1 + 22));
+        if (!(((u8 *)arg1)[30] & 1)) result = Pokemon_IsShinyDvs(*(u16 *)((u8 *)arg1 + 22));
         break;
     case 256:
         if (!(((u8 *)arg1)[30] & 1)) {
@@ -283,7 +283,7 @@ s32 func_8821BA34(u16 arg0, void *arg1) {
         }
         break;
     case 1024:
-        if (!(((u8 *)arg1)[30] & 1)) result = func_80063754(((u8 *)arg1)[1]);
+        if (!(((u8 *)arg1)[30] & 1)) result = Item_IsMail(((u8 *)arg1)[1]);
         break;
     }
     return result;

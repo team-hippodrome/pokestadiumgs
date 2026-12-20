@@ -2920,8 +2920,8 @@ void func_8413D37C(void) {
 }
 extern void _bcopy(void *, void *, s32);
 extern s32 func_80064728(void *);
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
+extern u8 Pokemon_GetType1(u8);
+extern u8 Pokemon_GetType2(u8);
 extern ColorAdjustment func_8003F5AC(u8 *);
 extern void _bzero(void *, s32);
 void func_8413D6D4(u8 *arg0, u8 *arg1) {
@@ -2929,8 +2929,8 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) {
     _bzero(arg0, 0x54);
     arg0[0] = arg1[0];
     *(u16 *)(arg0 + 0x2C) = func_80064728(arg1);
-    arg0[1] = func_8006397C(arg0[0]);
-    arg0[2] = func_800639C0(arg0[0]);
+    arg0[1] = Pokemon_GetType1(arg0[0]);
+    arg0[2] = Pokemon_GetType2(arg0[0]);
     _bcopy(arg1 + 2, arg0 + 5, 4);
     _bcopy(arg1 + 0x18, arg0 + 9, 4);
     *(u16 *)(arg0 + 0x2E) = *(u16 *)(arg1 + 0x16);

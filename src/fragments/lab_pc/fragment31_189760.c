@@ -258,7 +258,7 @@ extern void func_88221F54(s8, s8);
 
 extern void func_8822AA9C(void *);
 
-extern s32 func_80063754(u8);
+extern s32 Item_IsMail(u8);
 
 extern s32 func_8800005C(void);
 
@@ -365,8 +365,8 @@ mode0_done:
             idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && (*(u16 *)((u8 *)D_80087200+8)&0x4000)) {func_800226C0(72);func_8822AA9C(NULL);goto mode1_done;}
             idle=(*(s16 *)D_88006880==0 && *(s32 *)(D_88006880+4)==0 && *(s16 *)(D_88006880+34)==0)?one:0; if(idle && (*(u16 *)((u8 *)D_80087200+8)&0x8000)) {
                 if(D_88234740->unk_98==*(s16 *)(D_88006880+8) || (entry[38]&1)) {func_800226C0(73);goto mode1_done;}
-                first=func_80063754(D_882345F4[9]);
-                second=func_80063754(entry[9]);
+                first=Item_IsMail(D_882345F4[9]);
+                second=Item_IsMail(entry[9]);
                 first_kind=(**(u8 ***)D_882345F4)[8];
                 second_kind=(**(u8 ***)entry)[8];
                 if(func_8800005C()==0 && ((first && second_kind==1) || (second && first_kind==1))) {
@@ -544,10 +544,10 @@ s32 func_8004D27C(void *, s32, s32);
 s32 TextureFont_Begin(s32, s32);
 void TextureFont_SetSpacing(s32);
 void TextureFont_Printf(s32, s32, s32, void *, ...);
-void * func_800635E0(u8);
-u8 func_8006397C(u8);
-u8 func_800639C0(u8);
-s32 func_8006456C(s32);
+void * Item_GetName(u8);
+u8 Pokemon_GetType1(u8);
+u8 Pokemon_GetType2(u8);
+s32 Pokemon_IsShinyDvs(s32);
 u8 func_8006461C(u8);
 void func_880006BC(void *);
 void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
@@ -904,11 +904,11 @@ void func_8821811C(void) {
                         }
                         if (q[0] == 0xFC) {
                             s1 = 0; } else {
-                            s1 = func_8006397C(q[0]); }
+                            s1 = Pokemon_GetType1(q[0]); }
                         func_880006E0(func_88000510(&col, (s8)s1)); Font_DrawString(D_8800687C, s3 + 0x11, s6, (q[0] == 0xFC) ? Text_GetString(0xC, 9) : func_80063270(s1 & 0xFF), 1); break; case 4:
                         if (!(q[0x1E] & 1) && q[0] != 0xFC) {
-                            s1 = func_800639C0(q[0]);
-                            if (s1 != func_8006397C(q[0])) {
+                            s1 = Pokemon_GetType2(q[0]);
+                            if (s1 != Pokemon_GetType1(q[0])) {
                                 func_880006E0(func_88000510(&col, (s8)s1));
                                 Font_DrawString(D_8800687C, s3 + 0x11, s6, func_80063270(s1 & 0xFF), 1);
                             } }
@@ -963,7 +963,7 @@ void func_8821811C(void) {
                         break;
                     case 3:
                         if (!(q[0x1E] & 1) && q[1] != 0 && func_88005CC0(0xE, s5) == 0) {
-                            func_880006E0(&D_88005FA0); Font_DrawString(D_8800687C, s3 + 5, s6, func_800635E0(q[1]), 1); }
+                            func_880006E0(&D_88005FA0); Font_DrawString(D_8800687C, s3 + 5, s6, Item_GetName(q[1]), 1); }
                         break;
                     } break;
                 }
@@ -984,7 +984,7 @@ void func_8821811C(void) {
             Color_SetRGB(&colAC, s0, (s32)(f + (0.0f < f ? 0.5f : -0.5f)) & 0xFF, 0);
             func_8004D27C(D_8800ECF4, 0x40, 1);
             func_8004D27C(D_8800ECF8, 0x80, 2);
-            gDPSetEnvColor(D_800D0510++, s3, s3, 0, 0xFF); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1) && func_8006456C(*(u16 *)(*pp + 0x1E)) != 0) {
+            gDPSetEnvColor(D_800D0510++, s3, s3, 0, 0xFF); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1) && Pokemon_IsShinyDvs(*(u16 *)(*pp + 0x1E)) != 0) {
                     func_80044424(0x220, y + 4, *(s16 *)D_8800ECF4, *(s16 *)(D_8800ECF4 + 2), 0, 0, 0x400, 0x400, 0, 1);
                 } } if (D_8800ECF4) { } /* FAKE */ gDPPipeSync(D_800D0510++); GW(0xFC309661, 0x552EFF7F); gDPSetPrimColor(D_800D0510++, 0, 0, 255, 120, 0, 255); y = 0x93 - (*(s16 *)(D_88006880 + 0x22)); for (i = 0, pp = (*(s16 *)(D_88006880 + 0xA)) + (u8 **)D_88234750; i != n; i++, y += 0x14, pp++) { if (!((*pp)[0x26] & 1)) { s32 k = func_8006461C((*pp)[0x28]);
 

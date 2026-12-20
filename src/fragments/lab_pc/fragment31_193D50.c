@@ -66,7 +66,7 @@ void func_88220BDC(void) {
         break;
     }
 
-    sprite = func_800635E0(*(u8 *)D_88234620);
+    sprite = Item_GetName(*(u8 *)D_88234620);
     func_88221034(width, height, (s32)((u8 *)D_882345F4 + 0x3C), sprite);
 
     HAL_Strcpy((s8 *)((u8 *)D_88234800 + 0x6A), D_8800686D);

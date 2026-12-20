@@ -247,25 +247,25 @@ s32 func_84300648(u8 arg0) {
     return result;
 }
 
-extern u8 func_8006397C(u8);
-extern u8 func_800639C0(u8);
+extern u8 Pokemon_GetType1(u8);
+extern u8 Pokemon_GetType2(u8);
 u8 HeldItem_IsRedundantForType_fragment81(u8 species, u8 held_item) {
     switch (held_item) {
     case PSNCUREBERRY: // reject for Poison or Steel typing.
-        if (func_8006397C(species) == POISON || func_800639C0(species) == POISON) {
+        if (Pokemon_GetType1(species) == POISON || Pokemon_GetType2(species) == POISON) {
             return 1;
         }
-        if (func_8006397C(species) == STEEL || func_800639C0(species) == STEEL) {
+        if (Pokemon_GetType1(species) == STEEL || Pokemon_GetType2(species) == STEEL) {
             return 1;
         }
         break;
     case ICE_BERRY: // reject for Fire typing.
-        if (func_8006397C(species) == FIRE || func_800639C0(species) == FIRE) {
+        if (Pokemon_GetType1(species) == FIRE || Pokemon_GetType2(species) == FIRE) {
             return 1;
         }
         break;
     case BURNT_BERRY: // reject for Ice typing.
-        if (func_8006397C(species) == ICE || func_800639C0(species) == ICE) {
+        if (Pokemon_GetType1(species) == ICE || Pokemon_GetType2(species) == ICE) {
             return 1;
         }
         break;
@@ -315,14 +315,14 @@ s32 func_84300858(u8 arg0) {
 }
 
 s32 Type_IdToChartIndex(s32);
-u8 func_8006397C(u8 arg0);
-u8 func_800639C0(u8 arg0);
+u8 Pokemon_GetType1(u8 arg0);
+u8 Pokemon_GetType2(u8 arg0);
 s32 func_843008B0(u8 arg0) {
     s32 var_v1;
 
-    var_v1 = ((1 << Type_IdToChartIndex(func_8006397C(arg0) & 0xFF)) & D_84302C98) != 0;
+    var_v1 = ((1 << Type_IdToChartIndex(Pokemon_GetType1(arg0) & 0xFF)) & D_84302C98) != 0;
     if (var_v1 == 0) {
-        var_v1 = ((1 << Type_IdToChartIndex(func_800639C0(arg0) & 0xFF)) & D_84302C98) != 0;
+        var_v1 = ((1 << Type_IdToChartIndex(Pokemon_GetType2(arg0) & 0xFF)) & D_84302C98) != 0;
     }
     return var_v1;
 }
@@ -402,8 +402,8 @@ void SpeciesCandidates_PopulateTypes_fragment81(u8 species) {
 // Count-prefixed move pools follow the selected species' base-stat total.
 extern Fragment81MovePoolsPrefix D_84302CA0;
 extern s32 Type_IdToChartIndex(s32);
-extern u8 func_8006397C(u8 arg0);
-extern u8 func_800639C0(u8 arg0);
+extern u8 Pokemon_GetType1(u8 arg0);
+extern u8 Pokemon_GetType2(u8 arg0);
 extern s32 func_84300648(u8);
 u8 func_84300BE8(void) {
     u8 result;
@@ -412,8 +412,8 @@ u8 func_84300BE8(void) {
     else if (func_84300348(D_84303108) > 0) result = ByteList_ChooseRandom_fragment81(D_84303108);
     if (result != 0) {
         D_84302CA0.base_stat_total = func_84300648(result);
-        D_84302C88.used_types |= 1 << Type_IdToChartIndex(func_8006397C(result) & 0xFF);
-        D_84302C88.used_types |= 1 << Type_IdToChartIndex(func_800639C0(result) & 0xFF);
+        D_84302C88.used_types |= 1 << Type_IdToChartIndex(Pokemon_GetType1(result) & 0xFF);
+        D_84302C88.used_types |= 1 << Type_IdToChartIndex(Pokemon_GetType2(result) & 0xFF);
     }
     return result;
 }
@@ -484,14 +484,14 @@ u8 MoveSelection_ChooseSecond_fragment81(u8 *mon) {
     chosen = 0;
     first_type = func_80062D98(mon[2]);
     species = mon[0];
-    if (func_8006397C(species) != func_800639C0(species)) {
-        if (func_80062D98(mon[2]) == func_800639C0(species)) {
+    if (Pokemon_GetType1(species) != Pokemon_GetType2(species)) {
+        if (func_80062D98(mon[2]) == Pokemon_GetType2(species)) {
             if (func_84300348(D_84302E46) > 0) {
                 chosen = ByteList_ChooseRandom_fragment81(D_84302E46);
                 ByteList_RemoveFirst_fragment81(D_84302D06, chosen);
                 ByteList_RemoveFirst_fragment81(D_84302E46, chosen);
             }
-        } else if (func_80062D98(mon[2]) == func_8006397C(species) && func_84300348(D_84302EA0) > 0) {
+        } else if (func_80062D98(mon[2]) == Pokemon_GetType1(species) && func_84300348(D_84302EA0) > 0) {
             chosen = ByteList_ChooseRandom_fragment81(D_84302EA0);
             ByteList_RemoveFirst_fragment81(D_84302D56, chosen);
             ByteList_RemoveFirst_fragment81(D_84302EA0, chosen);
@@ -668,8 +668,8 @@ void MovePools_ClassifyLearnable_fragment81(u8 species) {
     s32 i;
 
     level = D_84302564[D_84302C88.selector].level;
-    primary = func_8006397C(species);
-    secondary = func_800639C0(species);
+    primary = Pokemon_GetType1(species);
+    secondary = Pokemon_GetType2(species);
     for (i = 1; i != 252; i++) {
         move = i;
         if (func_843003E0(D_84302380, move) == 0 && func_84301838(species, move, level) != 0) {

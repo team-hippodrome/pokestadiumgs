@@ -87,7 +87,7 @@ void func_88308080(void) {
         }
         for (i = 0, record = records; i != total; i++, record += 88) {
             if (record[0] == 201) {
-                D_88601890[878 + func_80064520(*(u16 *)(record + 22))] = 3;
+                D_88601890[878 + Unown_GetLetter(*(u16 *)(record + 22))] = 3;
             }
         }
         for (i = 0; i != 26; i++) {

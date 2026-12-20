@@ -124,7 +124,7 @@ s32 func_81601EAC(u8 arg0, u8 arg1)
     return 0;
 }
 
-extern s32 func_80063660(u8);
+extern s32 Item_GetEffect(u8);
 s32 func_81601FA0(u8 arg0) {
     s32 type;
 
@@ -150,7 +150,7 @@ s32 func_81601FA0(u8 arg0) {
         case 106:
             return 0;
     }
-    type = func_80063660(arg0);
+    type = Item_GetEffect(arg0);
     if (type == 0) {
         return 0;
     }

@@ -1517,13 +1517,13 @@ void func_814057CC(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
         Font_PrintfAligned(arg0 + 0xF7, arg1 + 0x6A + i * 0x14, 2, D_81407A80, arg2[i + 0x18] & 0x3F);
     }
     Font_Printf(arg0 + 0xA, arg1 + 0x68, Text_GetString(0xD, 0x12));
-    func_81602DA4(func_8006397C(arg2[0]));
-    Font_Printf(arg0 + 0x14, arg1 + 0x7C, func_80063270(func_8006397C(arg2[0])));
+    func_81602DA4(Pokemon_GetType1(arg2[0]));
+    Font_Printf(arg0 + 0x14, arg1 + 0x7C, func_80063270(Pokemon_GetType1(arg2[0])));
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    if (func_8006397C(arg2[0]) != func_800639C0(arg2[0])) {
+    if (Pokemon_GetType1(arg2[0]) != Pokemon_GetType2(arg2[0])) {
         Font_Printf(arg0 + 0xA, arg1 + 0x90, Text_GetString(0xD, 0x13));
-        func_81602DA4(func_800639C0(arg2[0]));
-        Font_Printf(arg0 + 0x14, arg1 + 0xA4, func_80063270(func_800639C0(arg2[0])));
+        func_81602DA4(Pokemon_GetType2(arg2[0]));
+        Font_Printf(arg0 + 0x14, arg1 + 0xA4, func_80063270(Pokemon_GetType2(arg2[0])));
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     }
     if (arg2[1] > 0) {

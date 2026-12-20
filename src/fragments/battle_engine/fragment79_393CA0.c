@@ -155,7 +155,7 @@ void func_84124954(u8 arg0) {
         break;
     case 2:
         func_84136678(arg0, -1);
-        func_8004C54C(0x2A, func_800635E0(D_841951C6));
+        func_8004C54C(0x2A, Item_GetName(D_841951C6));
         func_84135B00(0x86);
         break;
     }
@@ -319,10 +319,10 @@ u8 func_84125170(void) {
     return D_84195180;
 }
 
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 extern s32 func_84124EFC(u8, u8 *);
 s32 func_8412517C(u8 arg0) {
-    return func_84124EFC((u8)func_80063660(arg0), D_8418549C);
+    return func_84124EFC((u8)Item_GetEffect(arg0), D_8418549C);
 }
 
 u8 func_841251B0(u8 arg0) {
@@ -478,7 +478,7 @@ s32 func_84125778(u8 arg0) {
     s32 kind;
     u8 flags;
 
-    kind = func_80063660(D_84195200[arg0][1]);
+    kind = Item_GetEffect(D_84195200[arg0][1]);
     flags = D_84195200[arg0][0x24];
     switch (kind) {
     case 10:
@@ -545,12 +545,12 @@ void func_841259D4(u8 arg0) {
     s32 result;
 
     if (D_84195208[arg0][0xF] & 0x80) {
-        result = func_80063660(D_84195200[arg0][1]);
+        result = Item_GetEffect(D_84195200[arg0][1]);
         if (result == 16 || result == 15) {
             D_84195208[arg0][0xF] &= ~0x80;
             func_84136678(arg0, -1);
             func_8004C54C(28, (s32)D_84195200[arg0] + 0x34);
-            func_8004C54C(42, func_800635E0(D_84195200[arg0][1]));
+            func_8004C54C(42, Item_GetName(D_84195200[arg0][1]));
             func_84135B00(95);
             func_84134CBC(arg0, 86);
             BattleRecord_AdvanceWriteSlot();
@@ -1414,7 +1414,7 @@ void func_84127B00(void) {
     func_841254E0();
 }
 
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 extern s32 func_84124EFC(u8 arg0, u8 *arg1);
 void BattleDamage_RollCriticalHit(void) {
     u8 stage;
@@ -1440,7 +1440,7 @@ void BattleDamage_RollCriticalHit(void) {
             if (func_84124EFC(D_841951BF, D_8418547C)) {
                 stage += 2;
             }
-            if (func_80063660(D_841951C5) == 73) {
+            if (Item_GetEffect(D_841951C5) == 73) {
                 stage++;
             }
             break;
@@ -1585,7 +1585,7 @@ void func_84128438(void) {
     }
 }
 
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 void func_841284A4(void) {
     unsigned short value;
     if ((D_841951C3 == 8 && !(D_84195200[D_841951BD][0x24] & 7)) || (D_84195208[D_841951BD][0xD] & 4) ||
@@ -1602,8 +1602,8 @@ void func_841284A4(void) {
     if (func_841283FC() != 0 || (D_84195208[D_841951BC][0x10] & 1) || D_841951C3 == 0x11 || D_84187020 != 0)
         return;
     func_84128438();
-    if (func_80063660(D_841951C6) == 0x4D) {
-        value = func_80063690(D_841951C6);
+    if (Item_GetEffect(D_841951C6) == 0x4D) {
+        value = Item_GetEffectParam(D_841951C6);
         if (D_841951C4 >= value)
             D_841951C4 -= value;
         else
@@ -1666,7 +1666,7 @@ void func_841288DC(void) {
 }
 
 extern void func_8412D8C8(void);
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 void func_84128954(void) {
     u8 chance;
 
@@ -1676,8 +1676,8 @@ void func_84128954(void) {
         if (D_841951D4 == 1) {
             D_841951E7 = 1;
         }
-    } else if (func_80063660(D_841951C6) == 0x4F) {
-        chance = func_80063690(D_841951C6);
+    } else if (Item_GetEffect(D_841951C6) == 0x4F) {
+        chance = Item_GetEffectParam(D_841951C6);
         if (func_84125080() < chance) {
             func_8412D8C8();
             if (D_841951D4 == 1) {
@@ -1809,7 +1809,7 @@ void BattleCommand_014(void) {
     if (func_84126390(D_841951BD, 3) != 0) {
         return;
     }
-    if (func_80063660(D_841951C6) == 20) {
+    if (Item_GetEffect(D_841951C6) == 20) {
         return;
     }
     if (D_841951D3 != 0) {
@@ -1830,7 +1830,7 @@ void BattleCommand_014(void) {
     func_84125778(D_841951BD);
 }
 
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 extern void func_841246AC(u8 arg0, u8 arg1);
 extern s32 func_84125778(u8 arg0);
 extern void func_84134CBC(u8, u8);
@@ -1847,7 +1847,7 @@ void BattleEffect_ApplySleep(void) {
     u8 choice;
     u8 next;
 
-    if (func_80063660(D_841951C6) == 23) {
+    if (Item_GetEffect(D_841951C6) == 23) {
         func_84136678(D_841951BD, -1);
         func_84135B00(71);
         func_841246AC(D_841951BD, D_841951BF);
@@ -1964,7 +1964,7 @@ void BattleCommand_018(void) {
         } else {
             if ((D_841951D5 & 0x7F) != 0 &&
                 ((u8)D_841951C1 == 0 || func_84126390(D_841951BD, (u8)D_841951C1) == 0) &&
-                func_80063660(D_841951C6) != 21 &&
+                Item_GetEffect(D_841951C6) != 21 &&
                 D_841951D3 == 0 &&
                 (((u8 *)D_841951F8[D_841951BD])[11] & 0x4) == 0) {
                 ((unk_D_84195208 *)D_84195208[D_841951BD])->unk_3C >>= 1;
@@ -2003,7 +2003,7 @@ void BattleCommand_019(void) {
     if ((u8)D_841951C1 != 0 && func_84126390(D_841951BD, (u8)D_841951C1) != 0) {
         return;
     }
-    if (func_80063660(D_841951C6) == 22) {
+    if (Item_GetEffect(D_841951C6) == 22) {
         return;
     }
     if (D_841951D3 != 0) {
@@ -2060,7 +2060,7 @@ void BattleCommand_020(void) {
     if ((D_84195208[D_841951BD][16] & 0x10) == 0 &&
         D_84195200[D_841951BD][36] == 0 &&
         (D_841951D5 & 0x7F) != 0 &&
-        func_80063660(D_841951C6) != 24 &&
+        Item_GetEffect(D_841951C6) != 24 &&
         D_841951D3 == 0 &&
         (((u8 *)D_841951F8[D_841951BD])[11] & 0x4) == 0) {
         D_84195200[D_841951BD][36] |= 0x40;
@@ -2452,7 +2452,7 @@ void BattleAnim_Table_84185F10_010(void) {
 
 void BattleCommand_035(void) {
     u8 type;
-    if (func_80063660(D_841951C6) == 25) {
+    if (Item_GetEffect(D_841951C6) == 25) {
         func_84136678(D_841951BD, -1);
         func_84135B00(71);
         func_841246AC(D_841951BD, D_841951BF);
@@ -2488,7 +2488,7 @@ void BattleCommand_035(void) {
                 func_84134E30(0);
             }
             BattleRecord_AdvanceWriteSlot();
-            type = func_80063660(D_841951C6);
+            type = Item_GetEffect(D_841951C6);
             if (type == 15 || type == 16) {
                 D_84195200[D_841951BD][1] = 0;
                 D_841951C6 = 0;
@@ -2503,7 +2503,7 @@ void BattleCommand_035(void) {
     }
 }
 
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 extern void func_84134CBC(u8, u8);
 extern void func_84134DD8(u8 arg0);
 extern void func_84135B00(u16);
@@ -2515,7 +2515,7 @@ extern void func_841366C4(u8 arg0, s16 arg1);
 extern void * D_841951F8[];
 void BattleEffect_ApplySecondaryConfusion(void) {
     u8 type;
-    if (func_80063660(D_841951C6) != 25 && D_841951D3 == 0 && !(((u8 *)D_841951F8[D_841951BD])[11] & 4) && !(D_84195208[D_841951BD][16] & 16) && !(D_84195208[D_841951BD][15] & 0x80)) {
+    if (Item_GetEffect(D_841951C6) != 25 && D_841951D3 == 0 && !(((u8 *)D_841951F8[D_841951BD])[11] & 4) && !(D_84195208[D_841951BD][16] & 16) && !(D_84195208[D_841951BD][15] & 0x80)) {
         D_84195208[D_841951BD][19] = (func_84125080() & 3) + 2;
         D_84195208[D_841951BD][15] |= 0x80;
         func_84136218(D_841951BC, 6);
@@ -2525,7 +2525,7 @@ void BattleEffect_ApplySecondaryConfusion(void) {
         if (func_84136124(D_841951BC, -2, 60, 6, 9) == 0) {
             func_84136124(D_841951BD, -2, 60, 5, 9);
         }
-        type = func_80063660(D_841951C6);
+        type = Item_GetEffect(D_841951C6);
         if (type == 15 || type == 16) {
             D_84195200[D_841951BD][1] = 0;
             D_841951C6 = 0;
@@ -2688,7 +2688,7 @@ void BattleCommand_040(void) {
         func_84135B00(150);
         func_841246AC(D_841951BD, D_841951BF);
         BattleRecord_AdvanceWriteSlot();
-    } else if (func_80063660(D_841951C6) == 20) {
+    } else if (Item_GetEffect(D_841951C6) == 20) {
         func_84136678(D_841951BD, -1);
         func_84135B00(71);
         func_841246AC(D_841951BD, D_841951BF);
@@ -2736,7 +2736,7 @@ void BattleCommand_041(void) {
         func_84135B00(110);
         func_841246AC(D_841951BD, D_841951BF);
         BattleRecord_AdvanceWriteSlot();
-    } else if (func_80063660(D_841951C6) == 24) {
+    } else if (Item_GetEffect(D_841951C6) == 24) {
         func_84136678(D_841951BD, -1);
         func_84135B00(71);
         func_841246AC(D_841951BD, D_841951BF);
@@ -3450,13 +3450,13 @@ void BattleEffect_ClearPartyStatus(void) {
     }
 }
 
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 void BattleAnim_Table_84185F10_044(void) {
     u8 limit;
     if ((D_841951D2 == 0) &&
-        (func_80063660(D_841951C5) == 0x4B) &&
+        (Item_GetEffect(D_841951C5) == 0x4B) &&
         !(((u8 *)D_84195208[D_841951BD])[0x10] & 0x10)) {
-        limit = func_80063690(D_841951C5);
+        limit = Item_GetEffectParam(D_841951C5);
         if (func_84125080() < limit) {
             ((u8 *)D_84195208[D_841951BD])[0x10] &= 0xFFDF;
             ((u8 *)D_84195208[D_841951BD])[0xF] |= 8;
@@ -3482,7 +3482,7 @@ void func_8412DC20(void) {
 
     if (D_84195200[D_841951BC][1] == 0) {
         value = D_84195200[D_841951BD][1];
-        if ((value != 0) && (func_80063754(value) == 0) && (D_841951D3 == 0)) {
+        if ((value != 0) && (Item_IsMail(value) == 0) && (D_841951D3 == 0)) {
             D_84195200[D_841951BC][1] = D_84195200[D_841951BD][1];
             D_84195200[D_841951BD][1] = 0;
             func_841366C4(D_841951BD, -1);
@@ -3917,8 +3917,8 @@ void BattleDamage_AccumulateBaseDamage(void) {
     if (D_841951CE == 0) D_841951CE++;
     if (((u8)D_841951C2) != 0) {
         damage = ((D_841951D0 * 2 / 5 + 2) * ((u8)D_841951C2) * D_841951CC / D_841951CE) / 50;
-        if (func_800636C0(D_841951C5, ((u8)D_841951C1)) != 0) {
-            damage *= func_80063690(D_841951C5) + 100;
+        if (Item_BoostsType(D_841951C5, ((u8)D_841951C1)) != 0) {
+            damage *= Item_GetEffectParam(D_841951C5) + 100;
             damage /= 100;
         }
         if (D_841951D1 == 1) {
@@ -4924,7 +4924,7 @@ void Battle_RunSideCommandSequence(u8 arg0) {
         D_841951C5 = D_84195200[D_841951BC][1];
         D_841951C6 = D_84195200[D_841951BD][1];
         func_84124E44(D_841951BC);
-        func_8004C54C(42, func_800635E0(D_84195200[D_841951BD][1]));
+        func_8004C54C(42, Item_GetName(D_84195200[D_841951BD][1]));
         D_841951D6 = 0;
         func_84136D84();
         BattleTurn_CheckMoveStatus();
@@ -4987,8 +4987,8 @@ void Battle_InitializeActivePokemon(u8 arg0, u8 arg1) {
     D_84195200[arg0] = rec;
     out[0] = rec[0];
     ((unk_D_84195200 *)out)->unk_2C = Pokemon_GetDisplaySpecies(rec);
-    out[1] = func_8006397C(rec[0]);
-    out[2] = func_800639C0(rec[0]);
+    out[1] = Pokemon_GetType1(rec[0]);
+    out[2] = Pokemon_GetType2(rec[0]);
     _bcopy(rec + 2, out + 5, 4);
     _bcopy(rec + 0x18, out + 9, 4);
     ((unk_D_84195200 *)out)->unk_2E = *(u16 *)(rec + 0x16);
@@ -5162,7 +5162,7 @@ s32 func_8413207C(void) {
     return 2;
 }
 
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 extern void * D_841951F8[];
 s32 Battle_SelectTurnOrder(void) {
     s32 quick[2];
@@ -5179,25 +5179,25 @@ s32 Battle_SelectTurnOrder(void) {
     if (!(action < 4 || invalidAction == action)) return 4;
     switch (func_8413202C()) {
     case 0:
-        quick[0] = func_80063660(D_84195200[0][1]) == 74;
-        quick[1] = func_80063660(((u8 *)D_84195204)[1]) == 74;
+        quick[0] = Item_GetEffect(D_84195200[0][1]) == 74;
+        quick[1] = Item_GetEffect(((u8 *)D_84195204)[1]) == 74;
         if (func_84125080() & 1) {
             if (quick[0]) {
-                chance = func_80063690(D_84195200[0][1]);
+                chance = Item_GetEffectParam(D_84195200[0][1]);
                 if (func_84125080() < chance) return 1;
             }
             if (quick[1]) {
-                chance = func_80063690(((u8 *)D_84195204)[1]);
+                chance = Item_GetEffectParam(((u8 *)D_84195204)[1]);
                 if (func_84125080() < chance) return 2;
             }
             return func_8413207C();
         } else {
             if (quick[1]) {
-                chance = func_80063690(((u8 *)D_84195204)[1]);
+                chance = Item_GetEffectParam(((u8 *)D_84195204)[1]);
                 if (func_84125080() < chance) return 2;
             }
             if (quick[0]) {
-                chance = func_80063690(D_84195200[0][1]);
+                chance = Item_GetEffectParam(D_84195200[0][1]);
                 if (func_84125080() < chance) return 1;
             }
             return func_8413207C();
@@ -5394,7 +5394,7 @@ void func_8413293C(void) {
 }
 
 /* mkdraft:func_84132A94 begin */
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 extern s32 func_841267B4(u8, u8);
 extern u16 func_84126850(u8, u16);
 extern void func_84136A9C(u8, s16, s16, u8);
@@ -5413,7 +5413,7 @@ void func_84132A94(void) {
     for (i = 0; i < 2; i++) {
         s32 result;
 
-        result = func_80063660(D_84195200[i][1]);
+        result = Item_GetEffect(D_84195200[i][1]);
         if (kind != result) {
             continue;
         }
@@ -5424,7 +5424,7 @@ void func_84132A94(void) {
         func_84136A9C(player, -1, (s16)func_84126850(player, (u16)func_841267B4(player, 4)), 1);
         func_84136678(player, -1);
         func_8004C54C(0x1C, (s32)(D_84195200[i] + 0x34));
-        func_8004C54C(0x2A, func_800635E0(D_84195200[i][1]));
+        func_8004C54C(0x2A, Item_GetName(D_84195200[i][1]));
         func_84135B00(0x40);
         func_84134CBC(player, 0x4A);
         func_84136CA8();
@@ -5433,7 +5433,7 @@ void func_84132A94(void) {
 /* mkdraft:func_84132A94 end */
 
 extern s32 func_8004C54C(s32, s32);
-extern u8 func_80063660(u8);
+extern u8 Item_GetEffect(u8);
 extern void func_84134CBC(u8, u8);
 extern void func_84135B00(u16);
 extern void func_84136678(u8, s16);
@@ -5441,7 +5441,7 @@ void Battle_ProcessPpRestoringHeldItems(void) {
     s32 side;
     s32 slot;
     for (side = 0; side < 2; side++) {
-        if (func_80063660(D_84195200[side][1]) == 6) {
+        if (Item_GetEffect(D_84195200[side][1]) == 6) {
             for (slot = 0; slot < 4; slot = (u8)(slot + 1)) {
                 if (D_84195208[side][slot + 5] == 0) break;
                 if ((D_84195208[side][slot + 9] & 0x3F) == 0) {
@@ -5453,7 +5453,7 @@ void Battle_ProcessPpRestoringHeldItems(void) {
                     }
                     func_84136678(side, -1);
                     func_8004C54C(26, (s32)(D_84195200[side] + 52));
-                    func_8004C54C(42, (s32)func_800635E0(D_84195200[side][1]));
+                    func_8004C54C(42, (s32)Item_GetName(D_84195200[side][1]));
                     func_84135B00(153);
                     func_84134CBC(side, 77);
                     BattleRecord_AdvanceWriteSlot();
@@ -5557,11 +5557,11 @@ void Battle_ProcessLowHpHeldItems(void) {
     i = 0;
     do {
         func_8004C54C(28, (s32)((*entry) + 52));
-        func_8004C54C(42, (s32)func_800635E0((*entry)[1]));
-        if (func_80063660((*entry)[1]) == 1) {
+        func_8004C54C(42, (s32)Item_GetName((*entry)[1]));
+        if (Item_GetEffect((*entry)[1]) == 1) {
             if (*(u16 *)((*entry) + 38) < (*(u16 *)((*entry) + 40) >> 1)) {
                 side = i;
-                func_84136A9C(side, -1, (s16)func_84126850(side, (u16)func_80063690((*entry)[1])), 1);
+                func_84136A9C(side, -1, (s16)func_84126850(side, (u16)Item_GetEffectParam((*entry)[1])), 1);
                 func_84136678(side, -1);
                 func_84135B00(72);
                 func_84134CBC(side, 74);

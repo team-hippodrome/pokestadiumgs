@@ -249,7 +249,7 @@ void func_88213E9C(void) {
         } else if (*(s16 *)(D_88234730 + 8) == 5) {
             entry = StorageList_GetEntry(1, *D_88234730);
             D_88234730[0x64] = 2;
-            func_88221034(0x140, 0xF0, D_882345F4 + 0x3C, func_800635E0(entry[0x75]));
+            func_88221034(0x140, 0xF0, D_882345F4 + 0x3C, Item_GetName(entry[0x75]));
             D_882345F4[9] = entry[0x75];
             *(s32 *)(*(u8 **)D_882345F4 + 0xC) = 1;
             switch ((**(u8 ***)D_882345F4)[8]) {
@@ -277,7 +277,7 @@ void func_88213E9C(void) {
         break;
     case 4:
         entry = func_8820137C(D_882345F4);
-        if (func_80063754(entry[0x75]) == 0) {
+        if (Item_IsMail(entry[0x75]) == 0) {
             entry[0x75] = D_882345F4[9];
         }
         func_88203BE4(entry, &D_88234630[*D_88234730 * 2] + 1,

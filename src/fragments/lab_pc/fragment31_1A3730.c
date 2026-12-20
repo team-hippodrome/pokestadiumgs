@@ -12,8 +12,8 @@ extern void LabPC_OpenMessageDialog(s8 *title, s16 x, s16 y, s32 style, u8 red, 
 
 extern s32 func_88903B00[];
 extern u8 *func_88002AA8(u8 *, s32, u8 **, u16, s32, s16, s16, s16, s16, s16, s16, s32, s16, void *);
-extern s32 func_800635E0(u8);
-extern s32 func_80063754(u8);
+extern s32 Item_GetName(u8);
+extern s32 Item_IsMail(u8);
 s32 func_882304B0(u8 *node, u8 index) {
     u32 i;
     s16 selection;
@@ -42,8 +42,8 @@ s32 func_882304B0(u8 *node, u8 index) {
         return 0;
     }
     func_88002AA8(node + 0x1C, 0, (u8 **)(node + 0x50), 3, 8, 1, 6, 0, 0, 0, 0, 0, selection, &mask);
-    func_8004C54C(0x19, func_800635E0(index));
-    *(void **)(node + 8) = Text_FormatString(node + 0x5F, 0x80, 0x23, func_80063754(index) ? 0x15 : 0x16);
+    func_8004C54C(0x19, Item_GetName(index));
+    *(void **)(node + 8) = Text_FormatString(node + 0x5F, 0x80, 0x23, Item_IsMail(index) ? 0x15 : 0x16);
     *(s32 *)(node + 4) = 0;
     *(s32 *)(node + 0xC) = 4;
     *(s16 *)(node + 0x10) = 1;

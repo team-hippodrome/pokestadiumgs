@@ -461,8 +461,8 @@ void MoveDamage_ComputeBase_fragment79(void *arg0) {
             ctx->defense++;
         }
         ctx->damage = (((ctx->level * 2 / 5 + 2) * ctx->power * ctx->attack) / ctx->defense) / 50;
-        if (func_800636C0(ctx->attacker[1], ctx->type)) {
-            ctx->damage *= func_80063690(ctx->attacker[1]) + 100;
+        if (Item_BoostsType(ctx->attacker[1], ctx->type)) {
+            ctx->damage *= Item_GetEffectParam(ctx->attacker[1]) + 100;
             ctx->damage /= 100;
         }
         if (ctx->damage >= 999) {
@@ -804,8 +804,8 @@ void func_84149FB8(u8 *arg0) {
         }
     }
     func_84149F74(arg0);
-    if (func_80063660(*(*(u8 **)(arg0 + 8) + 1)) == 0x4D) {
-        temp_v0_2 = func_80063690(*(*(u8 **)(arg0 + 8) + 1));
+    if (Item_GetEffect(*(*(u8 **)(arg0 + 8) + 1)) == 0x4D) {
+        temp_v0_2 = Item_GetEffectParam(*(*(u8 **)(arg0 + 8) + 1));
         temp_v1_2 = arg0[2];
         if ((s32)temp_v1_2 >= temp_v0_2) {
             arg0[2] = (temp_v1_2 - temp_v0_2) & 0xFF;

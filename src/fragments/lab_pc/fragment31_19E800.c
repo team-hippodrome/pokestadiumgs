@@ -133,14 +133,14 @@ void func_8822B9C4(void) {
     D_880068B8 = 0;
 }
 
-extern s32 *func_800635E0(u8);
+extern s32 *Item_GetName(u8);
 extern s32 func_8004C54C(s32, s32);
 extern void *Text_GetString(s32, s32);
 extern void func_88001900(void);
 
 void func_8822B9EC(void) {
     if (D_88234910->unk_190 != 0) {
-        func_8004C54C(24, (s32)func_800635E0(D_88234910->unk_189));
+        func_8004C54C(24, (s32)Item_GetName(D_88234910->unk_189));
         if (D_88234910->unk_194 == 4) {
             if (D_88234910->unk_18C != 0) {
                 func_8822B930(116);
@@ -167,7 +167,7 @@ void func_8822B9EC(void) {
 }
 
 /* mkdraft:func_8822BAF8 begin */
-extern s32 func_80063754(u8 arg0);
+extern s32 Item_IsMail(u8 arg0);
 extern s32 func_8800005C(void);
 
 
@@ -191,7 +191,7 @@ void func_8822BAF8(void) {
                     func_8822B80C();
                     break;
                 }
-            } else if (func_80063754(D_88234910->unk_189) != 0) {
+            } else if (Item_IsMail(D_88234910->unk_189) != 0) {
                 switch (*(s16 *)(base + 0x28)) {
                 case 0:
                 case 1:
@@ -220,7 +220,7 @@ extern s32 TextureFont_Begin(s32, s32);
 extern void TextureFont_SetSpacing(s32);
 extern s32 func_8800005C(void);
 extern s32 Font_MeasureString(s32, s32, const char *);
-extern s32 func_80063754(u8);
+extern s32 Item_IsMail(u8);
 extern void TextureFont_Printf(s32, s32, s32, const char *, ...);
 extern void func_8821D930(s32);
 
@@ -232,7 +232,7 @@ extern void func_8821D930(s32);
 // label's measured width: list 1 on names[0]'s row, list 3 on names[1]'s row.
 // menu+0/menu+2 is the box origin and menu+8 points at the two label strings.
 // When func_8800005C selects a fragment29 mode, only list 3's counts are
-// printed, on names[0]'s row; otherwise a Pokemon in func_80063754's set
+// printed, on names[0]'s row; otherwise a Pokemon in Item_IsMail's set
 // (species 0x9E or 0xB5-0xBD) also gets list 1's counts above it. The second
 // row's offset is the s16 at menu+0x16 plus 26.
 
@@ -249,7 +249,7 @@ void func_8822BC58(void) {
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[3].count,
                      ((LabPCStorageList *)D_88234630)[3].capacity);
-    } else if (func_80063754(D_88234910->unk_189) != 0) {
+    } else if (Item_IsMail(D_88234910->unk_189) != 0) {
         TextureFont_Printf(*(s16 *)(menu + 0) + Font_MeasureString(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[1].count,
@@ -294,7 +294,7 @@ void func_8822BE00(u8 arg0) {
     mask.unk_04 = (u8 *)(((u8 *)D_88234910) + 0xC4);
     _bzero(mask.unk_04, 5);
     if (func_8800005C() != 0) {
-        if (func_80063754(arg0) != 0) {
+        if (Item_IsMail(arg0) != 0) {
             rows.count = 2;
             rows.codes = D_88233910;
         } else {
@@ -303,7 +303,7 @@ void func_8822BE00(u8 arg0) {
                 sel = 1;
             }
         }
-    } else if (func_80063754(arg0) != 0) {
+    } else if (Item_IsMail(arg0) != 0) {
         rows.count = 5;
         rows.codes = D_88233914;
     } else {
@@ -337,20 +337,20 @@ void func_8822BE00(u8 arg0) {
     }
     if (limit == 1) {
         func_882026A4(D_882345F4, 4);
-        func_8004C54C(0x18, (s32)func_800635E0(arg0));
+        func_8004C54C(0x18, (s32)Item_GetName(arg0));
         func_8822B930(0x6C);
         Util_Free(D_88234910);
         return;
     }
     func_88002AA8((void *)(((u8 *)D_88234910) + 0x24), 0, (void *)(((u8 *)D_88234910) + 0xA8), rows.count, 8, 1, 6, 0, 0, 0, 0, 0,
                   sel, &mask);
-    func_8004C54C(0x18, (s32)func_800635E0(arg0));
+    func_8004C54C(0x18, (s32)Item_GetName(arg0));
     D_88234910->unk_10 = (s32)Text_FormatString((void *)(((u8 *)D_88234910) + 0xC9), 0x80, 0x25, 0x6D);
     D_88234910->unk_0C = 0;
     D_88234910->unk_14 = 4;
     D_88234910->unk_18 = 1;
     D_88234910->unk_1A = 4;
-    if (func_80063754(arg0) != 0) {
+    if (Item_IsMail(arg0) != 0) {
         for (i = 0; i < 2; i++) {
             ((s32 *)(((u8 *)D_88234910) + 0xBC))[i] = (s32)Text_GetString(0x25, i + 0x70);
         }

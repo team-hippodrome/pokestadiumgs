@@ -67,8 +67,8 @@ void func_8822128C(void) {
                     break;
                 case 1:
                     func_8821C2F4();
-                    D_8823475D = func_8006397C(D_882345F4[8]);
-                    D_8823475E = func_800639C0(D_882345F4[8]);
+                    D_8823475D = Pokemon_GetType1(D_882345F4[8]);
+                    D_8823475E = Pokemon_GetType2(D_882345F4[8]);
                     func_8821B980(8, D_88234820->unk_12C);
                     func_8821C0B0();
                     func_8822123C(1);
@@ -87,7 +87,7 @@ void func_8822128C(void) {
                     break;
                 case 5:
                     if (D_882345F4[9] != 0) {
-                        func_8004C54C(24, func_800635E0(D_882345F4[9]));
+                        func_8004C54C(24, Item_GetName(D_882345F4[9]));
                         LabPC_OpenMessageDialog(Text_FormatString((u8 *)D_88234820 + 0xA5, 128, 37, 102), 380, 287,
                                                 4, 255, 170, 140, 2, 1, (s32 *)(*(u8 **)D_88234820 + 0x2C), NULL,
                                                 (s32 *)func_88903B00, D_88000E4C);
@@ -159,8 +159,8 @@ void func_882215A8(u8 arg0, s16 arg1) {
     if (((D_882345F4[0x26] & 1) != 0) || (D_882345F4[8] == 0xFC)) {
         a3 = 0x1B;
     } else {
-        col = func_8006397C(arg0);
-        D_88234820->unk_12C = 1 - func_8821B81C(col, func_800639C0(arg0));
+        col = Pokemon_GetType1(arg0);
+        D_88234820->unk_12C = 1 - func_8821B81C(col, Pokemon_GetType2(arg0));
         if (D_88234820->unk_12C == 0) {
             a3 = 0x1C;
         } else {
@@ -197,7 +197,7 @@ void func_882215A8(u8 arg0, s16 arg1) {
             state.flags[1] = state.flags[4] = state.flags[5];
         }
     }
-    if (func_80063754(D_882345F4[9]) == 0) {
+    if (Item_IsMail(D_882345F4[9]) == 0) {
         state.enabled = 1;
         state.flags[8] = 1;
     }

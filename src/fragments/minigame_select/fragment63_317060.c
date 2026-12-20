@@ -272,7 +272,7 @@ void func_87E14480(u8 *resource, Fragment63MonSlot *slot, u8 *model, s32 arg3, s
         func_80041FA0(resource, Pokemon_GetDisplaySpecies(mon), slot->adjustment);
     } else {
         species = Pokemon_GetDisplaySpecies(mon);
-        PokeIcon_RequestFrameLoadWithVariant(resource, species, func_8003F5AC(mon), func_8006456C(*(u16 *)(mon + 0x16)));
+        PokeIcon_RequestFrameLoadWithVariant(resource, species, func_8003F5AC(mon), Pokemon_IsShinyDvs(*(u16 *)(mon + 0x16)));
     }
     PokeIcon_WaitFrameLoad(resource);
     func_8003F114(model, 0, 0, **(s32 **)(*(u8 **)(resource + 0x38) + 8));

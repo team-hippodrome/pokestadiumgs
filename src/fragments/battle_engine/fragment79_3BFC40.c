@@ -23,7 +23,7 @@ void BattlePlan_ScoreSleep(void *plan, u8 side, u8 chance) {
     if (*(u16 *)(other + 46) != 0) return;
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
-    if (func_80063660(other[9]) == 23) return;
+    if (Item_GetEffect(other[9]) == 23) return;
     if (func_84154B9C(1 - side, 7) != 0) return;
     *(u8 *)(u32)base |= 2;
     table = func_8414A3A0(side);
@@ -53,7 +53,7 @@ void BattlePlan_ScorePoison(u8 *plan, u8 side, u8 move, u8 chance) {
     if (*(u16 *)(other + 46) != 0) return;
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
-    if (func_80063660(other[9]) == 20) return;
+    if (Item_GetEffect(other[9]) == 20) return;
     cursor = other + 8;
     if (func_84155544(cursor, 3) != 0) return;
     if (func_84155574(cursor, move_type) == 0) return;
@@ -90,7 +90,7 @@ void BattlePlan_ScoreBurn(void *plan, u8 side, u8 move, u8 chance) {
     }
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
-    if (func_80063660(other[9]) == 21) return;
+    if (Item_GetEffect(other[9]) == 21) return;
     if (func_84155544(other + 8, move_type) != 0) return;
     if (func_84155574(other + 8, move_type) == 0) return;
     *(u8 *)(u32)base |= 2;
@@ -115,7 +115,7 @@ void BattlePlan_ScoreFreeze(void *plan, u8 side, u8 move, u8 chance) {
     if (*(u16 *)(other + 46) != 0) return;
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
-    if (func_80063660(other[9]) == 22) return;
+    if (Item_GetEffect(other[9]) == 22) return;
     if (func_84154B0C()[408] == 2) return;
     cursor = other + 8;
     if (func_84155544(cursor, move_type) != 0) return;
@@ -139,7 +139,7 @@ void BattlePlan_ScoreParalysis(void *plan, u8 side, u8 move, u8 chance) {
     if (*(u16 *)(other + 46) != 0) return;
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
-    if (func_80063660(other[9]) == 24) return;
+    if (Item_GetEffect(other[9]) == 24) return;
     if (func_84155574(other + 8, move_type) == 0) return;
     *(u8 *)(u32)base |= 2;
     *(u8 *)((u32)base + (u32)side + 8) = chance;
@@ -283,7 +283,7 @@ void BattlePlan_AddRampageBonus(u8 *plan, u8 side) {
     sub = state + 8;
     if ((state[3] & 4) == 0) {
         //!bug: Later comparisons test the stored Boolean, not the getter result.
-        value = func_80063660(sub[1]) != 25;
+        value = Item_GetEffect(sub[1]) != 25;
         if (value != 0 && value != 16 && value != 15) {
             *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
             amount = func_8414A2A0();
@@ -518,7 +518,7 @@ void func_84151B8C(s32 arg0, u8 arg1, u8 arg2) {
     state = func_84154B30((1 - (u32)arg1) & 0xFF);
     sub = state + 8;
     other = func_84154B64(arg1);
-    if (func_80063660(sub[1]) == 0x19) return;
+    if (Item_GetEffect(sub[1]) == 0x19) return;
     if (sub[0x17] & 0x80) return;
     if (sub[0x18] & 0x10) return;
     base = arg0 + 4;
@@ -799,7 +799,7 @@ void BattlePlan_AddStealableItemBonus(u8 *plan, u8 side) {
     own = func_84154B64(side);
     other = func_84154B64((1 - (u32)side) & 0xFF);
     base = (s32)(u32)plan + 4;
-    if (own[1] == 0 && other[1] != 0 && func_80063754(other[1]) == 0) {
+    if (own[1] == 0 && other[1] != 0 && Item_IsMail(other[1]) == 0) {
         *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(side);

@@ -29,8 +29,8 @@ void func_8AF166E0(u8* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5, u8
 }
 
 // Lists in D_8AF33DC0, terminated by -1, every species from func_80063804(1)
-// through func_80063804(251) whose first or second type (func_8006397C,
-// func_800639C0) maps through func_8AF01530 to arg0; D_8AF340BC counts them.
+// through func_80063804(251) whose first or second type (Pokemon_GetType1,
+// Pokemon_GetType2) maps through func_8AF01530 to arg0; D_8AF340BC counts them.
 //@src/641E0.c
 void func_8AF16774(u8 arg0) {
     s16 *entry = D_8AF33DC0;
@@ -42,8 +42,8 @@ void func_8AF16774(u8 arg0) {
     D_8AF340BC = 0;
     for (i = 1; i < 252; i++) {
         species = func_80063804(i);
-        type1 = func_8AF01530(func_8006397C(species));
-        type2 = func_8AF01530(func_800639C0(species));
+        type1 = func_8AF01530(Pokemon_GetType1(species));
+        type2 = func_8AF01530(Pokemon_GetType2(species));
         if (type1 == arg0 || type2 == arg0) {
             func_8004B7A4(species);
             *entry = species;
@@ -66,8 +66,8 @@ void func_8AF16878(u8 arg0, u8 arg1) {
     D_8AF340BC = 0;
     for (i = 1; i < 252; i++) {
         species = func_80063804(i);
-        type1 = func_8AF01530(func_8006397C(species));
-        type2 = func_8AF01530(func_800639C0(species));
+        type1 = func_8AF01530(Pokemon_GetType1(species));
+        type2 = func_8AF01530(Pokemon_GetType2(species));
         if (((type1 == arg0) && (type2 == arg1)) ||
             ((type1 == arg1) && (type2 == arg0))) {
             func_8004B7A4(species);

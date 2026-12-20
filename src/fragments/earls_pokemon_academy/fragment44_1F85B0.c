@@ -237,7 +237,7 @@ extern u8 D_8AF2D302[];
 /**
  * Fills D_8AF2D3D8[typeSlot] for all 17 attacking-type slots with the matchup
  * multiplier of that type against the species whose byte sits at D_8AF2D302[1].
- * func_8006397C/func_800639C0 are the species -> type 1 / type 2 converters
+ * Pokemon_GetType1/Pokemon_GetType2 are the species -> type 1 / type 2 converters
  * (see src/641E0.c:100), and func_80063454 is the matchup multiplier lookup
  * (see src/63CF0.c:105). The consumer func_8AF0B7BC below scans the filled
  * table and draws one icon per slot whose matchup equals its argument.
@@ -252,12 +252,12 @@ void func_8AF0AAF8(void)
     s16 *matchups = &D_8AF2D3D8;
 
     i = 1;
-    types[0] = func_8006397C(D_8AF2D302[i]);
+    types[0] = Pokemon_GetType1(D_8AF2D302[i]);
     species_offset = (u8) i;
     if (!species_offset) { // FAKE: empty if
     }
     species_byte = &D_8AF2D302[species_offset];
-    types[1] = func_800639C0(*species_byte);
+    types[1] = Pokemon_GetType2(*species_byte);
     for (i = 0; i < 17; i++) {
         matchups[i] = func_80063454((u8) Trade_GetSelectedBox(i), types[0], types[1], 0);
     }
@@ -412,8 +412,8 @@ void func_8AF0ACDC(void) {
     s1[10] = Pokemon_GetBaseStat(sp8, 4);
     s1[11] = Pokemon_GetBaseStat(sp8, 5);
     s1[12] = Pokemon_GetBaseStat(sp8, 6);
-    s1[0xD] = func_8AF01530(func_8006397C(sp8));
-    s1[0xE] = func_8AF01530(func_800639C0(sp8));
+    s1[0xD] = func_8AF01530(Pokemon_GetType1(sp8));
+    s1[0xE] = func_8AF01530(Pokemon_GetType2(sp8));
     D_8AF2D488 = func_8AC06D8C(page, 0x6162746E);
     func_8AC05E40(page, 0x6162746E, &D_8AF2D490);
     func_8AC06400(&D_8AF2D490, D_8AF2D488);

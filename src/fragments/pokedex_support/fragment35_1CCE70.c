@@ -158,8 +158,8 @@ void func_88600C38(u16 species, s32 mode) {
     if (func_886000F0(species) == 1) {
         func_88600860(19, 19, mode, 0);
     } else {
-        type1 = func_8006397C(species);
-        type2 = func_800639C0(species);
+        type1 = Pokemon_GetType1(species);
+        type2 = Pokemon_GetType2(species);
         func_88600860(type1, type2, mode, 0);
     }
 }
@@ -174,8 +174,8 @@ void func_88600CC8(u16 species) {
     if (func_886000F0(species) == 1) {
         func_88600860(19, 19, D_886018BC, D_886018C0);
     } else {
-        type1 = func_8006397C(species);
-        type2 = func_800639C0(species);
+        type1 = Pokemon_GetType1(species);
+        type2 = Pokemon_GetType2(species);
         func_88600860(type1, type2, D_886018BC, D_886018C0);
     }
 }

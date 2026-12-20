@@ -1022,7 +1022,7 @@ void func_88301C00(s32 arg0) {
             }
             if (func_886000F0((u16)s5) >= 2) {
                 s8 pair[2];
-                GW(0xE7000000, 0); GW(0xFB000000, -1); GW(0xE200001C, 0xF0A7008); s1 = (u8)s5; pair[0] = func_8006397C(s1); pair[1] = func_800639C0(s1);
+                GW(0xE7000000, 0); GW(0xFB000000, -1); GW(0xE200001C, 0xF0A7008); s1 = (u8)s5; pair[0] = Pokemon_GetType1(s1); pair[1] = Pokemon_GetType2(s1);
                 if (pair[0] == pair[1]) {
                     func_88600170(0xD5, 0x48, pair[0]);
                 } else {

@@ -278,7 +278,7 @@ s32 Fragment7_ClassifyHeldItem(u8 item) {
     case 106:
         return 0;
     default:
-        effect = func_80063660(item);
+        effect = Item_GetEffect(item);
         if (effect == 0) return 0;
         if (effect >= 50 && effect < 67) return 4;
         if (effect < 17) return 2;

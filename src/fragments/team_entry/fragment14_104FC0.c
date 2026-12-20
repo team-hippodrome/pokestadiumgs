@@ -448,16 +448,16 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
             Font_SetActive(4, 2);
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
             Font_Printf(x + 0x6E, y + 0x44, "%s%s", Text_GetString(0xD, 0x12), Text_GetString(0xD, 0x16));
-            func_81602DA4(func_8006397C(data[0]));
+            func_81602DA4(Pokemon_GetType1(data[0]));
             w = Font_MeasureTextExtent(4, 2, "%s%s", Text_GetString(0xD, 0x12), Text_GetString(0xD, 0x16));
-            Font_Printf(w + x + 0x6E, y + 0x44, func_80063270(func_8006397C(data[0])));
+            Font_Printf(w + x + 0x6E, y + 0x44, func_80063270(Pokemon_GetType1(data[0])));
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-            if (func_8006397C(data[0]) != func_800639C0(data[0])) {
+            if (Pokemon_GetType1(data[0]) != Pokemon_GetType2(data[0])) {
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
                 Font_Printf(x + 0x6E, y + 0x57, "%s%s", Text_GetString(0xD, 0x13), Text_GetString(0xD, 0x16));
-                func_81602DA4(func_800639C0(data[0]));
+                func_81602DA4(Pokemon_GetType2(data[0]));
                 w = Font_MeasureTextExtent(4, 2, "%s%s", Text_GetString(0xD, 0x13), Text_GetString(0xD, 0x16));
-                Font_Printf(w + x + 0x6E, y + 0x57, func_80063270(func_800639C0(data[0])));
+                Font_Printf(w + x + 0x6E, y + 0x57, func_80063270(Pokemon_GetType2(data[0])));
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
             }
             Font_DrawQueuedItems();

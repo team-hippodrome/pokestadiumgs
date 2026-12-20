@@ -179,7 +179,7 @@ void func_8822B2D8(void) {
 /* mkdraft:func_8822B2D8 end */
 
 s32 func_8004C54C(s32, s32);
-s32 func_800635E0(u8);
+s32 Item_GetName(u8);
 s32 func_88004804(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32 *, s32 *, s32 *, s32 *, s32, s32);
 s32 func_8820137C(s32);
 
@@ -189,7 +189,7 @@ void func_8822B43C(u8 arg0)
 {
   D_88234900 = Util_Malloc(0x48);
   *((s32 *) (((u8 *) D_88234900) + 4)) = func_8820137C(D_882345F4);
-  func_8004C54C(0x18, func_800635E0(arg0));
+  func_8004C54C(0x18, Item_GetName(arg0));
   Text_FormatString(((u8 *)D_88234900) + 8, 0x40, 0x25, 0x75);
   D_88234900->unk_00 = (void *) ((func_88004804(0, 3, 0xC7, 0xE0, 0, 1, 0xDC, 0xDC, 0xB4, &func_8822B284, &func_8822B2D8, &func_8822B240, &func_8822B24C, 2, 0) * 0x4C) + ((u8 *)&D_8800ED50));
   *((s16 *) (((u8 *) (D_88234900->unk_00)) + 0x10)) = 0x165;

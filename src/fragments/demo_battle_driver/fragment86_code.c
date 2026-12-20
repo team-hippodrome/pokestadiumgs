@@ -142,8 +142,8 @@ void MovePools_ClassifyCandidate_fragment86(u8 move, u8 *mon) {
 
     effect = func_80062D20(move);
     move_type = func_80062D98(move);
-    first_type = func_8006397C(mon[0]);
-    second_type = func_800639C0(mon[0]);
+    first_type = Pokemon_GetType1(mon[0]);
+    second_type = Pokemon_GetType2(mon[0]);
     effectiveness = func_80063454(move_type, first_type, second_type, 1);
     selected = 0;
     if (((1U << func_84400058(move)) & D_84400F30) == 0 && ByteList_FindIndex_fragment86(D_84401138, move) == 0) {

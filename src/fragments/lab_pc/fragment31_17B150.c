@@ -209,7 +209,7 @@ s32 func_88208B38(u8 *arg0) {
             if ((slot_a == 2) && (slot_b != 2) && (flag != 0) && (func_880007B0((u8 *)p) == 0)) {
                 result = 1;
             } else {
-                e = func_80063754(arg0[9]);
+                e = Item_IsMail(arg0[9]);
                 if ((flag == 0) && (e != 0) && (slot_b == 1)) {
                     result = 3;
                 } else if ((flag != 0) && (e != 0) && (slot_b != 2)) {
@@ -226,7 +226,7 @@ s32 func_88208B38(u8 *arg0) {
             if ((slot_a == 2) && (slot_b != 2) && (flag != 0) && (func_880007B0((u8 *)p) == 0)) {
                 result = 1;
             } else {
-                e = func_80063754(arg0[9]);
+                e = Item_IsMail(arg0[9]);
                 if ((flag == 0) && (e != 0) && (slot_b == 1)) {
                     result = 3;
                 } else if ((flag != 0) && (e != 0) && (slot_b != 2)) {
@@ -236,7 +236,7 @@ s32 func_88208B38(u8 *arg0) {
                 }
             }
         } else if ((D_882346F0 == 0) && (*(s16 *)((u8 *)D_88234700 + 8) == 5)) {
-            if (func_80063754(arg0[9]) != 0) {
+            if (Item_IsMail(arg0[9]) != 0) {
                 if (flag != 0) {
                     result = 2;
                 } else {
@@ -247,8 +247,8 @@ s32 func_88208B38(u8 *arg0) {
             if ((slot_a == 2) && (slot_b != 2) && (flag != 0) && (func_880007B0((u8 *)p) == 0)) {
                 result = 1;
             } else {
-                other = func_80063754(((u8 *)func_88207F18(1, (1 - D_88234700->index) & 0xFF))[9]);
-                e = func_80063754(arg0[9]);
+                other = Item_IsMail(((u8 *)func_88207F18(1, (1 - D_88234700->index) & 0xFF))[9]);
+                e = Item_IsMail(arg0[9]);
                 if ((flag == 0) && (e != 0) && (slot_b == 1)) {
                     result = 3;
                 } else if ((flag != 0) && (e != 0) && (slot_b != 2)) {
@@ -495,7 +495,7 @@ void func_88209278(void) {
                                 goto end;
                             }
                             if (D16(8) == 5) {
-                                if (func_80063754(((u8 *)obj)[9]) != 0) {
+                                if (Item_IsMail(((u8 *)obj)[9]) != 0) {
                                     func_88206508(Text_GetString(0x20, 0xF), DP + 0x68);
                                     goto end;
                                 }
@@ -1046,8 +1046,8 @@ void func_8820B124(void) {
             Font_PrintfAligned(0x8E, 0x16F, 0, "%s%s", Text_GetString(0x20, 0x14), Text_GetString(0xC, 9));
             y = 0x14F;
         } else {
-            genders[0] = func_8006397C(record[0]);
-            genders[1] = func_800639C0(record[0]);
+            genders[0] = Pokemon_GetType1(record[0]);
+            genders[1] = Pokemon_GetType2(record[0]);
             y = 0x16F;
             for (i = 0; i != 2; i++, y += 0x14) {
                 if (i == 1 && genders[0] == genders[1]) {
@@ -1074,7 +1074,7 @@ void func_8820B124(void) {
         Font_DrawString((u8 *)D_8800687C,
             *(s8 *)((u8 *)D_8800687C + 0x78) +
                 Font_MeasureString(0, *(s8 *)((u8 *)D_8800687C + 0x78), (const char *)tmp) + 0x4E, 0x19E,
-            (const char *)func_800635E0(record[1]), 1);
+            (const char *)Item_GetName(record[1]), 1);
         Font_SetLetterSpacing(1);
         for (; i != 5; i++, y += 0x14) {
             switch (i) {

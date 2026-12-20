@@ -186,14 +186,14 @@ s32 func_882025B4(u32 mode, u8 slot) {
     return result;
 }
 
-extern s32 func_80063754(s32);
+extern s32 Item_IsMail(s32);
 extern u8 *func_8820137C(u8 *);
 extern void func_88A017B4(u8, s16);
 
 void func_882026A4(u8 *arg0, s32 arg1) {
     u8 *obj = NULL;
 
-    if (func_80063754(arg0[9])) {
+    if (Item_IsMail(arg0[9])) {
         obj = func_8820137C(arg0);
         if (arg1 == 2 || arg1 == 3 || arg1 == 4) {
             func_88203A58(obj);
@@ -203,7 +203,7 @@ void func_882026A4(u8 *arg0, s32 arg1) {
         case 0:
         case 1:
             if (obj != NULL) {
-                if (!func_80063754(obj[0x75])) {
+                if (!Item_IsMail(obj[0x75])) {
                     obj[0x75] = arg0[9];
                 }
                 func_88203ED8(obj, (arg1 == 0) ? 1 : 3);

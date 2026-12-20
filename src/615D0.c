@@ -344,8 +344,8 @@ void GbMon_PackGen1Box(u8 *arg0, unk_func_80060FF8 *arg1) {
     func_80060A84(arg0 + 1, arg1->unk_26);
     arg0[3] = arg1->unk_1D;
     arg0[4] = arg1->unk_24;
-    arg0[5] = func_8006397C(arg1->unk_00);
-    arg0[6] = func_800639C0(arg1->unk_00);
+    arg0[5] = Pokemon_GetType1(arg1->unk_00);
+    arg0[6] = Pokemon_GetType2(arg1->unk_00);
     arg0[7] = arg1->unk_01;
     func_80060A84(arg0 + 0xC, arg1->unk_06);
     GbData_WriteU24BE(arg0 + 0xE, arg1->unk_08);
@@ -793,7 +793,7 @@ void GbMail_ImportRecord(u8 *dest, u8 *src) {
         ((unk_func_8006276C_arg1 *)dest)->unk_74 = 132;
     }
     ((unk_func_8006276C_arg1 *)dest)->unk_75 = ((unk_func_8006276C_arg0 *)src)->unk_2E;
-    if (!func_80063754(((unk_func_8006276C_arg1 *)dest)->unk_75)) {
+    if (!Item_IsMail(((unk_func_8006276C_arg1 *)dest)->unk_75)) {
         ((unk_func_8006276C_arg1 *)dest)->unk_75 = 186;
     }
 }

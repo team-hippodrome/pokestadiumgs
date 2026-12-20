@@ -54,8 +54,8 @@ void MoveDamage_ComputeBase_fragment80(void *arg0) {
             ctx->defense++;
         }
         ctx->damage = (((ctx->level * 2 / 5 + 2) * ctx->power * ctx->attack) / ctx->defense) / 50;
-        if (func_800636C0(ctx->attacker[1], ctx->type)) {
-            ctx->damage *= func_80063690(ctx->attacker[1]) + 100;
+        if (Item_BoostsType(ctx->attacker[1], ctx->type)) {
+            ctx->damage *= Item_GetEffectParam(ctx->attacker[1]) + 100;
             ctx->damage /= 100;
         }
         if (ctx->damage >= 999) {
@@ -71,8 +71,8 @@ void MoveDamage_ApplyTypeFactors_fragment80(void *arg0) {
     if (Species_HasType_fragment80(((Fragment80DamageContext *)arg0)->attacker, ((Fragment80DamageContext *)arg0)->type)) {
         ((Fragment80DamageContext *)arg0)->damage += ((Fragment80DamageContext *)arg0)->damage >> 1;
     }
-    first = func_8006397C(((Fragment80DamageContext *)arg0)->defender[0]);
-    second = func_800639C0(((Fragment80DamageContext *)arg0)->defender[0]);
+    first = Pokemon_GetType1(((Fragment80DamageContext *)arg0)->defender[0]);
+    second = Pokemon_GetType2(((Fragment80DamageContext *)arg0)->defender[0]);
     func_800632CC(&((Fragment80DamageContext *)arg0)->damage, ((Fragment80DamageContext *)arg0)->type, first, second, 0);
 }
 

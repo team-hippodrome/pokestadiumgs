@@ -71,7 +71,7 @@ void func_8822ABE8(u8 *arg0) {
     *(s16 *)(*(s32 *)D_882348E0 + 0x12) = 0x81;
     *(s32 *)(*(s32 *)D_882348E0 + 0x2C) = 0;
     func_8004C54C(0x1A, arg0 + 0x34);
-    func_8004C54C(0x1B, func_800635E0(arg0[1]));
+    func_8004C54C(0x1B, Item_GetName(arg0[1]));
     Text_FormatString((u8 *)D_882348E0 + 4, 0x200, 0x25, 0x49);
     D_880068B4 = 0;
     D_88234746 = 3;

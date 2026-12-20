@@ -704,7 +704,7 @@ typedef struct ResourceIconWork {
     s32 variant;
 } ResourceIconWork;
 /* Loads the menu icon of Pokemon mon (or of species id when mon is NULL) into destination,
- * applying its color tint and Unown form, and the alternate icon set when func_8006456C says so. */
+ * applying its color tint and Unown form, and the alternate icon set when Pokemon_IsShinyDvs says so. */
 u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
     u8* result = NULL;
     ResourceIconWork* selected;
@@ -721,7 +721,7 @@ u8* Icon_LoadForPokemon(u8* destination, s32 id, u8* mon) {
             if (id == 0xEB) {
                 work.variant = func_8003F954(((unk_func_8004D878 *)mon)->unk_16);
             }
-            if (func_8006456C(((unk_func_8004D878 *)mon)->unk_16) != 0) {
+            if (Pokemon_IsShinyDvs(((unk_func_8004D878 *)mon)->unk_16) != 0) {
                 work.mode = func_8004B98C(id);
                 switch (work.mode) {
                 case 1:

@@ -138,7 +138,7 @@ s32 ModelPreview_SetSelection(u8 *root, s32 from_record, s32 value, s32 load) {
         variant = 0;
         func_80042B20((u8 *)selection, from_record, value, &species, &adjustment.word);
         if (from_record != 0) {
-            variant = func_8006456C(((unk_func_80042D94 *)value)->unk_16);
+            variant = Pokemon_IsShinyDvs(((unk_func_80042D94 *)value)->unk_16);
         }
         if (load != 0) {
             result = PokeIcon_RequestFrameLoadWithVariant((s32)((ModelPreviewState *)root)->resource, (u16)species, adjustment, variant);

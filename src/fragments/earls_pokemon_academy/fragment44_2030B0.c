@@ -74,8 +74,8 @@ void func_8AF152A8(void) {
 
     _bzero(D_8AF33A30, sizeof(D_8AF33A30));
     for (i = 1; i < 252; i++) {
-        a = func_8AF01530(func_8006397C(i));
-        b = func_8AF01530(func_800639C0(i));
+        a = func_8AF01530(Pokemon_GetType1(i));
+        b = func_8AF01530(Pokemon_GetType2(i));
         D_8AF33A30[a][b]++;
         D_8AF33A30[b][a]++;
     }

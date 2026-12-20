@@ -247,7 +247,7 @@ s32 func_88210DC4(void *arg0) {
     i = 0;
     if (*(u8 *)((u8 *)arg0 + 0x15) != 0) {
         do {
-            if (func_80063754((*ptr)[9]) != 0) {
+            if (Item_IsMail((*ptr)[9]) != 0) {
                 result = 1;
                 break;
             }

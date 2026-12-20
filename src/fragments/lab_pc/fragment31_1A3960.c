@@ -48,7 +48,7 @@ void func_88230770(void) {
     if (pressed & A_BUTTON) {
         func_800226C0(93);
         func_88A017B4(*((u8 *)D_882349A0 + 0xE3), *(s16 *)(list + 0x28));
-        if (func_80063754(*((u8 *)D_882349A0 + 0xE3)) != 0) {
+        if (Item_IsMail(*((u8 *)D_882349A0 + 0xE3)) != 0) {
             func_8004C54C(26, Text_GetString(35, *(s16 *)(list + 0x28) + 18));
         }
         func_88004990(**(u8 **)D_882349A0, 0);
@@ -155,7 +155,7 @@ void func_88230B64(void) {
         Util_Free(D_882349B0);
         return;
     }
-    func_8004C54C(24, (s32)func_800635E0(*D_88234620));
+    func_8004C54C(24, (s32)Item_GetName(*D_88234620));
     D_882349B0->unk_120 = Text_FormatString((u8 *)D_882349B0 + 0x124, 256, 35, 23);
     func_88002AA8((u8 *)D_882349B0 + 0xEC, 0, (u8 **)(((u8 *)D_882349B0) + 0x120), 1, 8, 1, 6, 15, 18, 13, 16, 0, 0,
                   D_88006020);

@@ -73,7 +73,7 @@ void LabPC_DrawFieldSwapLabels(void) {
             field = motion->entries[i][9];
             if ((motion->entries[i][38] & 1) == 0 && field != 0) {
                 Font_DrawString(D_8800687C, x + 5, motion->rows[i] * 20 + 149,
-                    (const char *)func_800635E0(field), 1);
+                    (const char *)Item_GetName(field), 1);
             }
         }
     }

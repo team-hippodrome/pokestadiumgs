@@ -562,7 +562,7 @@ s32 func_8FB00FE8(void *arg0)
 
 
 
-extern u8 *func_800635E0(u8);
+extern u8 *Item_GetName(u8);
 
 extern s32 func_800643CC(s32,u8,s32);
 
@@ -618,7 +618,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 y = i * 20;
                 Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A64,func_80073570(*(s16 *)((u8 *)arg0 + 10) + i));
                 value = func_80073570(*(s16 *)((u8 *)arg0 + 10) + i);
-                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,func_800635E0(value),1);
+                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,Item_GetName(value),1);
                 break;
             }
         }
@@ -1301,7 +1301,7 @@ void func_8FB02A10(void *arg0, s32 arg1) {
         case 8:
             Font_PrintfAligned(*(u16 *)(ent + 4), *(u16 *)(ent + 6), 2, D_8FB03A88, ent + 0x12);
             if (mon[1] != 0) {
-                Font_DrawString(D_8FB03DF0, *(u16 *)(ent + 4), *(u16 *)(ent + 6), func_800635E0(mon[1]), 1);
+                Font_DrawString(D_8FB03DF0, *(u16 *)(ent + 4), *(u16 *)(ent + 6), Item_GetName(mon[1]), 1);
             }
             break;
         case 9:

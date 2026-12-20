@@ -191,8 +191,8 @@ void func_84154DF8(u8 *arg0, u8 arg1, u8 arg2) {
     arg0[0] = p[0];
     arg0[1] = p[1];
     ((unk_D_84195200 *)arg0)->unk_26 = p[0x24];
-    arg0[2] = func_8006397C(p[0]);
-    arg0[3] = func_800639C0(p[0]);
+    arg0[2] = Pokemon_GetType1(p[0]);
+    arg0[3] = Pokemon_GetType2(p[0]);
     arg0[4] = p[2];
     arg0[5] = p[3];
     arg0[6] = p[4];
@@ -261,8 +261,8 @@ s32 func_84154FC4(u8 *arg0, u8 arg1, u8 arg2) {
     side += 0x54;
     state += 0x18;
     ((unk_D_84195200 *)arg0)->unk_26 = state[0x24];
-    arg0[2] = func_8006397C(state[0]);
-    arg0[3] = func_800639C0(state[0]);
+    arg0[2] = Pokemon_GetType1(state[0]);
+    arg0[3] = Pokemon_GetType2(state[0]);
     arg0[4] = side[0];
     arg0[5] = side[1];
     arg0[6] = side[2];

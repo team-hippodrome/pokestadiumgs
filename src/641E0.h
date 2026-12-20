@@ -20,17 +20,17 @@ typedef struct unk_Pokemon_GetDisplaySpecies {
 
 
 /* Function prototypes */
-s32 * func_800635E0(u8 arg0);
+s32 * Item_GetName(u8 arg0);
 s32 * func_80063620(u8 arg0);
-u8 func_80063690(u8 arg0);
-s32 func_800636C0(u8 arg0, u8 arg1);
-s32 func_80063754(s32 arg0);
+u8 Item_GetEffectParam(u8 arg0);
+s32 Item_BoostsType(u8 arg0, u8 arg1);
+s32 Item_IsMail(s32 arg0);
 u8 func_8006378C(u8 arg0);
 u8 func_800637C0(u8 arg0);
 u8 func_80063804(u8 arg0);
 u8 Pokemon_GetBaseStat(u8 species, u8 stat);
-u8 func_8006397C(u8 arg0);
-u8 func_800639C0(u8 arg0);
+u8 Pokemon_GetType1(u8 arg0);
+u8 Pokemon_GetType2(u8 arg0);
 u8 func_80063A04(u8 arg0);
 u8 func_80063A48(u8 arg0);
 u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level);
@@ -48,8 +48,8 @@ s32 Pokemon_IsSmeargleMoveAllowed(u8 move);
 s32 func_800643CC(s32 arg0, s32 arg1, s32 arg2);
 s32 func_80064404(u8 arg0, u8 arg1, u8 arg2);
 s32 func_8006443C(u8 arg0, u8 arg1, u8 arg2);
-u8 func_80064520(u16 arg0);
-s32 func_8006456C(s32 arg0);
+u8 Unown_GetLetter(u16 arg0);
+s32 Pokemon_IsShinyDvs(s32 arg0);
 s32 func_80064590(u16 arg0, u16 arg1);
 s32 func_8006461C(s32 arg0);
 void func_800646C8(s32 arg0, s32 arg1);
@@ -60,7 +60,7 @@ s32 func_80064800(u8 arg0);
 s32 func_8006483C(u8 *arg0);
 
 
-u8 func_80063660(u8 arg0);
+u8 Item_GetEffect(u8 arg0);
 s32 Pokemon_CanLearnGen1Machine(u8 species, u8 machine);
 s32 func_80063F4C(u8 species, u8 move, u8 level, u8 mask, u8 flag);
 

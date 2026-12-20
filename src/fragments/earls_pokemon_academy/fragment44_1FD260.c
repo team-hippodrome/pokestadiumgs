@@ -36,8 +36,8 @@ s32 func_8AF0F040(s32 mode, void *record) {
         func_8004C54C(0x2C, (void *)Text_GetString(2, lookup));
         func_8004C54C(0x2D, (void *)Text_GetString(3, lookup));
         func_8004C54C(0x2E, (void *)Text_GetString(1, lookup));
-        first = func_8AF01530(func_8006397C(index));
-        second = func_8AF01530(func_800639C0(index));
+        first = func_8AF01530(Pokemon_GetType1(index));
+        second = func_8AF01530(Pokemon_GetType2(index));
         if (first == second) {
             func_8004C54C(0x2F, (void *)Text_GetString(0xC, D_8AF263C4[first]));
         } else {

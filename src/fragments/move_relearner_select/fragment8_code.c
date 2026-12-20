@@ -455,9 +455,9 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
                 Texture_Draw(x + 0xC, y + i * 26 + 0x70, (s32)func_82F00020(alpha), 0, 0);
             }
         }
-        Texture_Draw(x + 0x3E, y + 0x4E, (s32)func_82F00020(func_8006397C(mon[0])), 0, 0);
-        if ((type = func_8006397C(mon[0])) != func_800639C0(mon[0])) {
-            Texture_Draw(x + 0x56, y + 0x4E, (s32)func_82F00020(func_800639C0(mon[0])), 0, 0);
+        Texture_Draw(x + 0x3E, y + 0x4E, (s32)func_82F00020(Pokemon_GetType1(mon[0])), 0, 0);
+        if ((type = Pokemon_GetType1(mon[0])) != Pokemon_GetType2(mon[0])) {
+            Texture_Draw(x + 0x56, y + 0x4E, (s32)func_82F00020(Pokemon_GetType2(mon[0])), 0, 0);
         }
         Icon_Draw(x + 0xC, y + 0x24, (s32)arg1 + 0x248, 0, 1);
         gSPDisplayList(D_800D0510++, D_80094F50);

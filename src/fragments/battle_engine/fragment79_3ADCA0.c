@@ -1237,8 +1237,8 @@ void func_84141D1C(u8 *state)
     }
     else
     {
-        type[0] = func_8006397C(pokemon->unk_00[0]);
-        type[1] = func_800639C0(pokemon->unk_00[0]);
+        type[0] = Pokemon_GetType1(pokemon->unk_00[0]);
+        type[1] = Pokemon_GetType2(pokemon->unk_00[0]);
     }
     func_8413F640(((unk_3ADCA0 *)state)->unk_0A + D_84186D78[0], ((unk_3ADCA0 *)state)->unk_0C + D_84186D7C, type[0]);
     if (type[0] != type[1])
@@ -2039,7 +2039,7 @@ void func_84144634(u8 *state) {
     } else {
         name = pokemon->unk_00[0];
     }
-    image = func_800635E0(pokemon->unk_00[1]);
+    image = Item_GetName(pokemon->unk_00[1]);
     func_8004972C(20, 20, 20, 255);
     BattleUi_DrawNameLabel((((unk_3ADCA0 *)state)->unk_0A + D_84186DA0 + 1) & 0xFFFF,
                            (((unk_3ADCA0 *)state)->unk_0C + D_84186DA4 + 1) & 0xFFFF,

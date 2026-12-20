@@ -52,7 +52,7 @@ ColorAdjustment func_87F0ABA4(u8 *arg0, s32 mode) {
                          func_8004B920(*(u8 *)entry, 0)) << 6;
     } else {
         result = func_8003F5AC(entry);
-        if (func_8006456C(*(u16 *)(entry + 0x16)) != 0) {
+        if (Pokemon_IsShinyDvs(*(u16 *)(entry + 0x16)) != 0) {
             if (func_8004B98C(*(u8 *)entry) == 2) {
                 result = func_8004B9E0(*(u8 *)entry);
             }
@@ -84,7 +84,7 @@ ColorAdjustment func_87F0AD50(s32 arg0, s32 arg1, s32 arg2) {
 s32 func_87F0AD98(func_87F0AD98Row *arg0, s32 arg1, s32 arg2) {
     u8 *entry = arg0[arg2].entries[arg1];
     entry += 4;
-    return func_8006456C(*(u16 *)(entry + 0x16));
+    return Pokemon_IsShinyDvs(*(u16 *)(entry + 0x16));
 }
 
 extern void func_87F024F4(void *, u8 *, s32);

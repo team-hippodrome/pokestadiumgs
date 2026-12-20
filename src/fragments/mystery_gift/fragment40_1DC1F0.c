@@ -1033,7 +1033,7 @@ extern void func_8004C4B0(s32);
 extern void ResourceManager_LoadTextureFile(s32);
 extern s32 ResourceManager_GetTexture(s32, s32);
 extern s32 ResourceManager_LoadImage(s32);
-extern s32 func_800635E0(s32);
+extern s32 Item_GetName(s32);
 extern s32 func_800562B8(s32);
 extern s32 func_88B04ADC(u16);
 extern s32 func_88B04C38(u16);
@@ -1130,7 +1130,7 @@ void func_88B03B78(s32 arg0)
   *((s8 *) (((u8 *) D_88B05F60) + 0xB)) = 0;
   *((s32 *) (((u8 *) D_88B05F60) + 0x450)) = (s32) D_88B05810;
   func_8004C54C(0x15, D_8800686D);
-  func_8004C54C(0x46, (void *) func_800635E0(0xAD));
+  func_8004C54C(0x46, (void *) Item_GetName(0xAD));
   D_88B05F60->unk_454 = 1;
   D_88B05F60->unk_458 = 0x44;
   D_88B05F60->unk_45C = -1;

@@ -1340,7 +1340,7 @@ void func_88227A60(void) {
             result = func_88201F7C((void *)(D_882345F4 + 8));
             unk = *(u8 *)(*(s32 *)(*(s32 *)D_882345F4) + 8);
             if (D_88234880->unk_44 == 0) {
-                if (func_8800005C() != 0 && func_80063754(*(u8 *)(D_882345F4 + 9)) != 0) {
+                if (func_8800005C() != 0 && Item_IsMail(*(u8 *)(D_882345F4 + 9)) != 0) {
                     func_800226C0(0x47);
                     func_88227974((void *)0x10);
                 } else if (result == 0 && unk == 2) {
@@ -1351,17 +1351,17 @@ void func_88227A60(void) {
                 }
             } else {
                 func_800226C0(0x47);
-                if (func_8800005C() == 0 && func_80063754(*(u8 *)(D_882345F4 + 9)) != 0 &&
+                if (func_8800005C() == 0 && Item_IsMail(*(u8 *)(D_882345F4 + 9)) != 0 &&
                     D_88234880->unk_44 == 1) {
                     func_88227974((void *)0xF);
-                } else if (func_8800005C() != 0 && func_80063754(*(u8 *)(D_882345F4 + 9)) != 0 &&
+                } else if (func_8800005C() != 0 && Item_IsMail(*(u8 *)(D_882345F4 + 9)) != 0 &&
                     D_88234880->unk_44 != 2) {
                     func_88227974((void *)0x10);
                 } else if (result == 0 &&
                     ((D_88234880->unk_44 == 2 && unk != 2) ||
                      (D_88234880->unk_44 != 2 && unk == 2))) {
                     func_88227974((void *)0x12);
-                } else if (func_8800005C() == 0 && func_80063754(*(u8 *)(D_882345F4 + 9)) != 0 &&
+                } else if (func_8800005C() == 0 && Item_IsMail(*(u8 *)(D_882345F4 + 9)) != 0 &&
                     D_88234880->unk_44 == 2 && unk != 2 && func_88203FB4() == 0) {
                     func_88227974((void *)0x11);
                 } else {

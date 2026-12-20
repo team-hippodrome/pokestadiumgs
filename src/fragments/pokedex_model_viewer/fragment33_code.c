@@ -383,8 +383,8 @@ void func_88401364(s32 arg0) {
         species = 201;
     }
     table_index = species;
-    D_884017E0->unk_34 = func_8006397C(table_index);
-    D_884017E0->unk_35 = func_800639C0(table_index);
+    D_884017E0->unk_34 = Pokemon_GetType1(table_index);
+    D_884017E0->unk_35 = Pokemon_GetType2(table_index);
     D_884017E0->unk_38 = Text_GetString(40, 16);
     temp_v0 = Font_MeasureString(1, 0, D_884017E0->unk_38);
     D_884017E0->unk_3C = 283 - temp_v0;

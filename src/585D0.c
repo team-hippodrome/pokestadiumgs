@@ -3344,7 +3344,7 @@ void GbSave_SetSeenOwnedBits(s32 port, s32 species, u16 dvs, s32 discovery_state
             *(u8 *)(port_record + byte_index + 8) &= ~species_mask;
         }
         if ((species - 1) == 200) {
-            form_result = func_80064520((u16)dvs);
+            form_result = Unown_GetLetter((u16)dvs);
             unown_form = (u8)form_result;
             if (*first_unown_form == 0) {
                 *first_unown_form = form_result;

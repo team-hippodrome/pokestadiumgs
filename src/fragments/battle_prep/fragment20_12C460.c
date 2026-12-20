@@ -4174,7 +4174,7 @@ void func_8260F4E4(void *arg0) {
     }
 }
 
-extern s32 func_8006456C(s32);
+extern s32 Pokemon_IsShinyDvs(s32);
 extern s32 func_80064728(void *);
 extern s32 func_8003F970(s32, u16);
 s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
@@ -4193,7 +4193,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
     void *entry;
 
     result.value = -1;
-    temp_s5 = func_8006456C(*(u16 *)((u8 *)arg0 + 0x16));
+    temp_s5 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)arg0 + 0x16));
     temp_s6 = func_80064728(arg0);
     temp_s7 = func_8003F970(*(u8 *)arg0, *(u16 *)((u8 *)arg0 + 0x16));
     i = 0;
@@ -4201,7 +4201,7 @@ s32 func_8260F6C8(void *arg0, void **arg1, s32 arg2) {
         ptr = arg1;
 loop_2:
         entry = *ptr;
-        temp_s2 = func_8006456C(*(u16 *)((u8 *)entry + 0x16));
+        temp_s2 = Pokemon_IsShinyDvs(*(u16 *)((u8 *)entry + 0x16));
         temp_s3 = func_80064728(entry);
         temp_v0 = func_8003F970(*(u8 *)entry, *(u16 *)((u8 *)entry + 0x16));
         if ((temp_s6 == temp_s3) && (temp_s5 == temp_s2) && (temp_s7 == temp_v0)) {

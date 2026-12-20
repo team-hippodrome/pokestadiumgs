@@ -420,8 +420,8 @@ void func_883067C4(s32 arg0) {
             out = D_88601898;
             for (i = 1; i != 0xFC; i++) {
                 if (func_886000F0(i) >= 2) {
-                    ids[0] = func_8006397C(i);
-                    ids[1] = func_800639C0(i);
+                    ids[0] = Pokemon_GetType1(i);
+                    ids[1] = Pokemon_GetType2(i);
                     if (D_88601895 == 0 || bytes[0] == bytes[1]) {
                         match = (bytes[0] == ids[0]) || (bytes[0] == ids[1]);
                     } else {

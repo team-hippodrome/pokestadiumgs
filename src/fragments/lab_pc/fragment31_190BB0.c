@@ -475,12 +475,12 @@ void func_8821EC34(void) {
             func_88214330();
         }
     } else if (state == 2 && D_882347F0->unk_49C != 0) {
-        if (func_80063754(*(u8 *)D_88234620) != 0) {
+        if (Item_IsMail(*(u8 *)D_88234620) != 0) {
             func_88220E08(0);
         } else {
             func_88221034(0x17C, 0x11F,
                           (s32)(((u8 *)D_882345F4) + 0x3C),
-                          func_800635E0(*(u8 *)D_88234620));
+                          Item_GetName(*(u8 *)D_88234620));
             func_88202FA0((void *)D_882345F4, D_88234620);
         }
     } else {
@@ -722,7 +722,7 @@ void func_8821F01C(void) {
             if(type==0) {text=Text_GetString(35,type+32);Font_DrawString(D_8800687C,D_882347F0->text_x2,y,text,1);}
             else {text=Text_GetString(35,type+32);Font_PrintfAligned(D_882347F0->text_x2,y,0,"%s %d",text,(*(u8 **)*entry)[4]+1);}
             func_880006E0(&D_88005FA0);
-            text=(void *)func_800635E0((*entry)[9]);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
+            text=(void *)Item_GetName((*entry)[9]);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
         }break;
     }
     func_80006F70(&D_800D0510,0,0,640,480);
@@ -802,7 +802,7 @@ void func_88220050(s32 arg0, u8 *arg1) {
                     ok = ret & 0xFFFF;
                     break;
                 case 3:
-                    ret = func_80063754((s32) *entry);
+                    ret = Item_IsMail((s32) *entry);
                     ok = ret & 0xFFFF;
                     break;
                 }
@@ -839,7 +839,7 @@ s32 func_88220248(u8 *arg0) {
         ((func_8800005C() == 0 &&
           (*(u8 **)(*(u8 **)(arg0 + 0)))[8] == 0) ||
          ((*(u8 **)(*(u8 **)(arg0 + 0)))[8] == 2 &&
-          (func_80063754(arg0[9]) != 0 || func_88203FB4() != 0)))) {
+          (Item_IsMail(arg0[9]) != 0 || func_88203FB4() != 0)))) {
         result = 1;
     }
     return result;
@@ -879,7 +879,7 @@ s32 func_882202E8(u8 species, u8 item) {
     case 106:
         break;
     default:
-        if (func_80063660(species) != 0) {
+        if (Item_GetEffect(species) != 0) {
             result = 1;
         }
         break;
@@ -903,7 +903,7 @@ void func_88220400(s32 mode, u8 *list) {
                 ok = func_88220248(entry);
                 break;
             case 5:
-                ok = func_80063754(entry[9]);
+                ok = Item_IsMail(entry[9]);
                 break;
         }
         if (ok) {
@@ -941,7 +941,7 @@ void func_882204F8(s32 mode, u8 *list) {
             if (mode == 1) {
                 ok = func_88202FD4((void *)D_882345F4, *entry) == 0;
             } else {
-                ok = func_80063754(**entry) && func_88220248((u8 *)D_882345F4) == 0;
+                ok = Item_IsMail(**entry) && func_88220248((u8 *)D_882345F4) == 0;
             }
             if (ok) {
                 *flags = 1;

@@ -518,12 +518,12 @@ extern void func_88002CB8(s32, s32, s32, s32);
 extern u8 func_8006461C(u8);
 extern s32 Envelope_Advance(u8 *);
 extern void func_880008B0(s32, s32, s32);
-extern s32 func_8006397C(u8);
-extern s32 func_800639C0(u8);
+extern s32 Pokemon_GetType1(u8);
+extern s32 Pokemon_GetType2(u8);
 extern const char *func_800646C8(u16, u8);
 extern void func_88000308(u8 *, s16);
-extern s32 func_8006456C(u16);
-extern s32 func_80063754(u8);
+extern s32 Pokemon_IsShinyDvs(u16);
+extern s32 Item_IsMail(u8);
 extern s32 func_8006483C(u8 *);
 extern void func_88005F08(void);
 extern void func_880015F4(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -672,8 +672,8 @@ void func_88801554(void) {
                 Font_DrawString(D_8800687C, 311, 127, Text_GetString(12, 9), 1);
                 Font_PrintfAligned(281, 181, 0, "%s%s%s", str, Text_GetString(38, 7), str);
             } else {
-                DU8(0x28) = func_8006397C(BU8(0));
-                DU8(0x29) = func_800639C0(BU8(0));
+                DU8(0x28) = Pokemon_GetType1(BU8(0));
+                DU8(0x29) = Pokemon_GetType2(BU8(0));
                 func_880006E0(func_88000510(&col2, (s8)DU8(0x28)));
                 Font_DrawString(D_8800687C, 311, 127, (const char *)func_80063270(DU8(0x28)), 1);
                 if ((s8)DU8(0x28) != (s8)DU8(0x29)) {
@@ -756,7 +756,7 @@ void func_88801554(void) {
             case 3:
             case 4:
                 if (DS32(0x3B8) == 0 ||
-                    (DS32(0) == 3 && D_88804054 != 0 && DU8(0x2A) == 0 && func_80063754(BU8(1)) != 0)) {
+                    (DS32(0) == 3 && D_88804054 != 0 && DU8(0x2A) == 0 && Item_IsMail(BU8(1)) != 0)) {
                     Font_DrawString(D_8800687C, DS16(0x3BC), 413, DPTR(0x5D), 1);
                 }
                 break;
@@ -832,7 +832,7 @@ void func_88801554(void) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetAlphaCompare(D_800D0510++, G_AC_NONE);
         gDPSetRenderMode(D_800D0510++, 0x0F0A7008, 0);
-        if (func_8006456C(*(u16 *)(D_880068B0 + 22)) != 0) {
+        if (Pokemon_IsShinyDvs(*(u16 *)(D_880068B0 + 22)) != 0) {
             alpha = Envelope_Advance(D_88804050 + 56);
             gDPSetEnvColor(D_800D0510++, alpha, alpha, 0, 0xFF);
             Texture_Draw(80, 217, D_8800ECF4, 0, 0);
@@ -949,7 +949,7 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
         if (mode == 4) *(s16 *)(D_88804050 + 0x24) = 1;
         else *(s16 *)(D_88804050 + 0x24) = 0;
         D_88804050[0x11] = 1;
-        if (mode == 3 && D_88804054 && (D_88804050[0x2A] || func_80063754(pokemon[1]))) {
+        if (mode == 3 && D_88804054 && (D_88804050[0x2A] || Item_IsMail(pokemon[1]))) {
             *(s32 *)(D_88804050 + 0x3B8) = 1;
             if (D_88804050[0x2A] & 1) message = 34;
             else if (D_88804050[0x2A]) message = 35;
@@ -1026,7 +1026,7 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
             }
             Text_FormatString(D_88804050 + 0x29D, 64, 38, 17);
         }
-        sprintf((char *)D_88804050 + 0x2DD, "%s%s", Text_GetString(38, 18), func_800635E0(pokemon[1]));
+        sprintf((char *)D_88804050 + 0x2DD, "%s%s", Text_GetString(38, 18), Item_GetName(pokemon[1]));
     }
     if (!(pokemon[0x1E] & 1)) {
         *(s16 *)(D_88804050 + 0x346) = Font_MeasureString(16, 1, (s8 *)pokemon + 52) + 87;

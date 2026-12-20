@@ -417,8 +417,8 @@ void func_8AF0CA00(s16 arg0) {
     if (func_8AF00020() == 0) {
         flag = 7;
     }
-    D_8AF2ED00 = func_8006397C(arg0);
-    D_8AF2ED02 = func_800639C0(arg0);
+    D_8AF2ED00 = Pokemon_GetType1(arg0);
+    D_8AF2ED02 = Pokemon_GetType2(arg0);
     D_8AF2D594 = func_80064800(arg0);
     _bzero((s32 *)D_8AF2D5C8, 0x190);
     D_8AF2E89C = 0;
@@ -521,8 +521,8 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
         flag = 0x40;
     }
     Text_GetString(0, arg0 - 1);
-    D_8AF2ED00 = func_8006397C(D_8AF2D302[1]);
-    D_8AF2ED02 = func_800639C0(D_8AF2D302[1]);
+    D_8AF2ED00 = Pokemon_GetType1(D_8AF2D302[1]);
+    D_8AF2ED02 = Pokemon_GetType2(D_8AF2D302[1]);
     _bzero(D_8AF2D758, 0x190);
     D_8AF2E89E = 0;
     Text_GetString(0, arg1 - 1);
@@ -643,8 +643,8 @@ void func_8AF0D398(s16 arg0) {
     u8 id;
 
     id = arg0;
-    D_8AF2ED00 = func_8006397C(id);
-    D_8AF2ED02 = func_800639C0(id);
+    D_8AF2ED00 = Pokemon_GetType1(id);
+    D_8AF2ED02 = Pokemon_GetType2(id);
     _bzero((s32 *)D_8AF2D8E8, 0xFA0);
     D_8AF2E8A0 = 0;
     for (i = 1; i < 0x3A; i++) {
@@ -792,8 +792,8 @@ void func_8AF0D7C8(void) {
         *(u16 *)(D_8AF2E8D8 + 2) &= ~1;
     }
     Icon_LoadForPokemon((void *)D_8AF2ED08, *(s16 *)D_8AF2D302, 0);
-    D_8AF2ED00 = func_8006397C(D_8AF2D302[1]);
-    D_8AF2ED02 = func_800639C0(D_8AF2D302[1]);
+    D_8AF2ED00 = Pokemon_GetType1(D_8AF2D302[1]);
+    D_8AF2ED02 = Pokemon_GetType2(D_8AF2D302[1]);
     D_8AF2E898 = 0;
     D_8AF2E89A = 0;
     D_8AF2ECFA = 0;

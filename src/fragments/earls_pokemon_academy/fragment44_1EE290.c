@@ -682,7 +682,7 @@ void func_8AF0145C(void) {
         value = D_8AF263F0[t];
         for (i = 0; i != 0xFB; i++) {
             species = func_80063804(i + 1);
-            if (value == func_8006397C(species) || value == func_800639C0(species)) {
+            if (value == Pokemon_GetType1(species) || value == Pokemon_GetType2(species)) {
                 *out++ = species;
             }
         }

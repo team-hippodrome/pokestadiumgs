@@ -220,7 +220,7 @@ void func_81305C54(void *arg0, void *arg1, f32 arg2) {
                 continue;
             }
             value = *(u8 *)((u8 *)arg0 + value + 0x10);
-            text = func_800635E0(value);
+            text = Item_GetName(value);
             flags = func_81601FA0(value);
             valid = func_81601980((s32 *)((u8 *)arg0 + 0x54), value);
             if (value == 0) {

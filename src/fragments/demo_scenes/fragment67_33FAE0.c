@@ -105,7 +105,7 @@ void func_82903298(void *arg0) {
     *(u16 *)((u8 *)arg0 + 0x106C) = Pokemon_GetDisplaySpecies(D_82919C18);
     func_8003F1DC(model);
     func_8003F5AC(&adjustment, D_82919C18);
-    variant = func_8006456C(*(u16 *)(D_82919C18 + 0x16));
+    variant = Pokemon_IsShinyDvs(*(u16 *)(D_82919C18 + 0x16));
     PokeIcon_RequestFrameLoadWithVariant(*(s32 *)((u8 *)arg0 + 0), *(u16 *)((u8 *)arg0 + 0x106C), adjustment, variant);
     PokeIcon_WaitFrameLoad(*(s32 *)((u8 *)arg0 + 0));
     func_8003F114(model, 0, *(s16 *)((u8 *)arg0 + 0x106C),

@@ -69,7 +69,7 @@ u8 *arg0;
     return result;
 }
 
-extern void func_800635E0(u8, u8 *);
+extern void Item_GetName(u8, u8 *);
 extern void func_80063620(u8, u8 *);
 #ifdef CC_CHECK
 s32 func_88A008CC(u8 *);
@@ -86,7 +86,7 @@ void func_88A00938(u8 *arg0) {
         func_80063620(*arg0, arg0);
         return;
     }
-    func_800635E0(*arg0, arg0);
+    Item_GetName(*arg0, arg0);
 }
 
 extern void _bcopy(u8 *, u8 *, s32);

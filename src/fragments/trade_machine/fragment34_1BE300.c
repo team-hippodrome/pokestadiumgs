@@ -329,7 +329,7 @@ void func_88501570(void) {
                     next = -1;
                     if (func_8850130C(func_88500CF0(D_8850D6D0[0xA]), *((s8 *) (state + 0xC89)), id) != 0) {
                         next = 0x1D;
-                    } else if ((((D_8850D6D0[0xA] == 1) && (ready != 0)) && (D_8850E361 != 0)) && (func_80063754(func_88500CF0(1)[1]) != 0)) {
+                    } else if ((((D_8850D6D0[0xA] == 1) && (ready != 0)) && (D_8850E361 != 0)) && (Item_IsMail(func_88500CF0(1)[1]) != 0)) {
                         next = 0x1B;
                     } else if ((D_8850D6D0[0xA] == 1) && (func_88501380() != 0)) {
                         next = 0x1C;
@@ -516,7 +516,7 @@ void func_88501AE8(void) {
                         gDPPipeSync(D_800D0510++);
                         if (k >= rowp[col][0]) {
                             gDPSetFillColor(D_800D0510++, 0x09A909A9);
-                        } else if (func_880007B0(e) == 0 || func_80063754(e[1]) != 0) {
+                        } else if (func_880007B0(e) == 0 || Item_IsMail(e[1]) != 0) {
                             gDPSetFillColor(D_800D0510++, 0x50075007);
                         } else {
                             gDPSetFillColor(D_800D0510++, 0x09A909A9);
@@ -768,7 +768,7 @@ void func_88503644(void) {
     if (ready) {
         ready = (fragment29_main(id) == 0);
     }
-    if (D_8850D6D0[0xA] == 1 && ready && func_80063754(func_88500CF0(0)[1])) {
+    if (D_8850D6D0[0xA] == 1 && ready && Item_IsMail(func_88500CF0(0)[1])) {
         *(s32 *)(D_8850D6D0 + 0x84) = 0;
         next = 26;
     } else if (D_88804054 != 0 && fragment29_main(id) == 0) {
