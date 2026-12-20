@@ -49,8 +49,8 @@ void BattleMoveState_CopySelectedMoves(u8 side) {
 }
 
 void BattleMoveState_RecordMoveAgainstSlot(u8 side, u8 selected, u8 opposing, u8 move) {
-    if (func_80062D5C(move) != 0) {
-        switch (func_80062D20(move)) {
+    if (Move_GetPower(move) != 0) {
+        switch (Move_GetEffect(move)) {
             case 3:
             case 7:
             case 8:
@@ -75,7 +75,7 @@ void BattleMoveState_ApplySelectedMoveEffects(u8 side, u8 move) {
     u8 selected;
     u8 opposing;
 
-    effect = func_80062D20(move);
+    effect = Move_GetEffect(move);
     other = 1 - side;
     selected = D_841951F8[side][0xA];
     opposing = D_841951F8[other][0xA];
@@ -130,14 +130,14 @@ u8 BattleMoveState_FindStrongestMove(u8 side, u8 category) {
         if (move != 0xFF) {
             switch (category) {
                 case 0:
-                    if (func_800630C0(move) && best_power < func_80062D5C(move)) {
-                        best_power = func_80062D5C(move);
+                    if (func_800630C0(move) && best_power < Move_GetPower(move)) {
+                        best_power = Move_GetPower(move);
                         best_move = move;
                     }
                     break;
                 case 1:
-                    if (!func_800630C0(move) && best_power < func_80062D5C(move)) {
-                        best_power = func_80062D5C(move);
+                    if (!func_800630C0(move) && best_power < Move_GetPower(move)) {
+                        best_power = Move_GetPower(move);
                         best_move = move;
                     }
                     break;

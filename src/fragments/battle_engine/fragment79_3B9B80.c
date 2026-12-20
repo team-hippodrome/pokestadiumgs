@@ -188,10 +188,10 @@ void func_8414A59C(u8 *recp, u8 side) {
         if (sub->hA[1] >= hp[0]) {
             rec->u4 = A[1] * sub->c6[1] * f;
         }
-        if (func_80062D20(sub->b2[0]) == 7) {
+        if (Move_GetEffect(sub->b2[0]) == 7) {
             rec->u4 = 0xFF;
         }
-        if (func_80062D20(sub->b2[1]) == 7) {
+        if (Move_GetEffect(sub->b2[1]) == 7) {
             rec->u2 = 0xFF;
         }
 
@@ -485,7 +485,7 @@ void func_8414BEE8(void) {
 s32 func_8414BF10(u8 arg0, u8 arg1) {
     u8 temp_v0;
 
-    temp_v0 = func_80062D20(arg1);
+    temp_v0 = Move_GetEffect(arg1);
     if (D_841951F8[arg0][9] < 2) {
         if (temp_v0 == 7) return 0;
         if (temp_v0 == 0x62) return 0;
@@ -776,7 +776,7 @@ void func_8414C4AC(void) {
             best_index = func_8414C3BC();
         }
         move_slot = best_index % moves_per_slot;
-        func_84156800((s32) func_80062CE0(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) D_84195208) + side_offset))) + move_slot)) + 5))), 0);
+        func_84156800((s32) Move_GetName(*((u8 *) (((u8 *) ((*((u8 **) (((u8 *) D_84195208) + side_offset))) + move_slot)) + 5))), 0);
         roll = func_8003570C();
         command = D_84195248 + (side * 0x18);
         *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x20);
@@ -784,7 +784,7 @@ void func_8414C4AC(void) {
         return;
     }
     func_84156800((s32) ((u8 *) (&((u8 (*)[0x58]) record)[party_slot][0x4C])), 0);
-    func_84156800((s32) func_80062CE0(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
+    func_84156800((s32) Move_GetName(((u8 *) (&((u8 (*)[0x58]) (*record_ptr))[party_slot][(best_index % moves_per_slot) + 0x1A]))[0]), 0);
     roll = func_8003570C();
     command = D_84195248 + (side * 0x18);
     *((s8 *) (((u8 *) command) + 0x12)) = (s8) ((roll & 7) | 0x50);
@@ -793,7 +793,7 @@ void func_8414C4AC(void) {
 /* mkdraft:func_8414C4AC end */
 
 s32 func_8414C7D4(u8 arg0) {
-    switch (func_80062D20(arg0)) {
+    switch (Move_GetEffect(arg0)) {
         case 111:
         case 116:
             return 3;

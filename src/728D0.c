@@ -109,7 +109,7 @@ void func_80071E48(u8 *dst, u8 *src) {
 
     for (i = 0; i < 4; i++) {
         shift = 8 - i * 2;
-        ((unk_func_80071E48_arg0 *)dst)->unk_18[i] = func_80062EB0(((unk_func_80071E48_arg0 *)dst)->unk_02[i], (u8)((((unk_func_80071E48_arg1 *)src)->unk_08 & (3 << shift)) << 6));
+        ((unk_func_80071E48_arg0 *)dst)->unk_18[i] = Move_GetMaxPp(((unk_func_80071E48_arg0 *)dst)->unk_02[i], (u8)((((unk_func_80071E48_arg1 *)src)->unk_08 & (3 << shift)) << 6));
     }
 
     ((unk_func_80071E48_arg0 *)dst)->unk_26 = ((unk_func_80071E48_arg0 *)dst)->unk_28;

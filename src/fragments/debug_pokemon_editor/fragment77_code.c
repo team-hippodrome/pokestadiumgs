@@ -95,7 +95,7 @@ void func_8F8000D0(void *arg0, s32 arg1) {
             } else {
                 func_8004972C(0xFF, 0x64, 0x64, 0xFF);
             }
-            Font_Printf(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)func_80062CE0(value));
+            Font_Printf(*(u16 *)((u8 *)arg0 + 2), *(u16 *)((u8 *)arg0 + 4), (const char *)Move_GetName(value));
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
             break;
         case 9:
@@ -296,7 +296,7 @@ void func_8F800924(void) {
                     Font_PrintfAligned(state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row, 2,
                                   D_8F803944, pick);
                     Font_DrawString((u8 *)D_8F809FEC, state->numeric.geometry[0] + 0x50, state->numeric.geometry[1] + row,
-                                  (const char *)func_80062CE0(key), 1);
+                                  (const char *)Move_GetName(key), 1);
                     break;
                 }
                 case 4: {
@@ -601,7 +601,7 @@ void func_8F801988(void) {
         value = func_80073510(D_8F809FC9);
         if (!GbSave_IsGen1Cartridge(D_8F809F98) || value < 166) {
             *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] - 3) = value;
-            *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] + 0x13) = func_80062E10(func_80073510(D_8F809FC9));
+            *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] + 0x13) = Move_GetBasePp(func_80073510(D_8F809FC9));
         }
         break;
     case 9:

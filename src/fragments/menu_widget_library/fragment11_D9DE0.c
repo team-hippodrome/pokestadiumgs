@@ -749,7 +749,7 @@ void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     idx = (u8)arg4;
     if (idx == 0) {} // FAKE
     idx = (u8)arg4; // FAKE: repeat moves idx's spill slot below ratio's
-    val = func_80062D5C(idx);
+    val = Move_GetPower(idx);
     if (arg2 >= 0x10 && arg3 >= 0x10) {
         ratio = 1.0f - (f32)arg2 / 302.0f;
         func_816048E0(arg0, arg1, arg2, arg3, ratio);
@@ -757,11 +757,11 @@ void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             Fragment11_SetClippedScissor(&D_800D0510, arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13);
             Font_ResetDrawState();
             Font_SetActive(8, 0);
-            func_81602DA4(func_80062D98(idx));
-            Font_Printf(arg0 + 0xE, arg1 + 0xE, func_80062CE0(idx));
+            func_81602DA4(Move_GetType(idx));
+            Font_Printf(arg0 + 0xE, arg1 + 0xE, Move_GetName(idx));
             width = Font_MeasureTextExtent(4, 0, "%s%s", Text_GetString(0xD, 1), Text_GetString(0xD, 0x16));
             Font_SetActive(4, 0);
-            Font_Printf(arg0 + width + 0xA4, arg1 + 0x12, func_80063270(func_80062D98(idx)));
+            Font_Printf(arg0 + width + 0xA4, arg1 + 0x12, func_80063270(Move_GetType(idx)));
             Font_SetActive(4, 0);
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
             Font_Printf(arg0 + 0xA4, arg1 + 0x12, "%s%s", Text_GetString(0xD, 1), Text_GetString(0xD, 0x16));
@@ -770,7 +770,7 @@ void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
             } else {
                 Font_Printf(arg0 + 0xE, arg1 + 0x26, "%s%s%3d", Text_GetString(0xD, 0xF), Text_GetString(0xD, 0x16), val);
             }
-            pct = (f32)(u32)func_80062DD4(idx) * 100.0f / 255.0f;
+            pct = (f32)(u32)Move_GetAccuracy(idx) * 100.0f / 255.0f;
             Font_Printf(arg0 + 0x95, arg1 + 0x26, "%s%s%3.0f", Text_GetString(0xD, 0x10), Text_GetString(0xD, 0x16), (f64)pct);
             Font_SetLineHeight(0x14);
             Font_Printf(arg0 + 0xE, arg1 + 0x3E, Text_GetString(7, arg4 - 1));

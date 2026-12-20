@@ -1122,7 +1122,7 @@ extern u8 *Deck_Open(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 Deck_WriteEntries(u8 *, s32, u8 *);
 extern s32 Deck_Close(u8 *);
-extern u8 func_80062E10(u8);
+extern u8 Move_GetBasePp(u8);
 
 void func_8330309C(s32 arg0) {
     u8 buffer[30][0x58];
@@ -1150,7 +1150,7 @@ void func_8330309C(s32 arg0) {
         Deck_Close(handle);
     }
     buffer[D_83308E34[0x5E]][*(s32 *)((u8 *)&D_8330A2B0 + 0x50) + 2] = D_8330ABE0;
-    buffer[D_83308E34[0x5E]][*(s32 *)((u8 *)&D_8330A2B0 + 0x50) + 0x18] = func_80062E10(D_8330ABE0);
+    buffer[D_83308E34[0x5E]][*(s32 *)((u8 *)&D_8330A2B0 + 0x50) + 0x18] = Move_GetBasePp(D_8330ABE0);
 
     handle = Deck_Open(deckType, arg0, slot, 1);
     if (handle != 0) {

@@ -258,8 +258,8 @@ extern void TextureFont_Printf();
 extern void *Text_GetString();
 extern s32 Envelope_Advance();
 extern u8 *func_88000308(u8 *, s16);
-extern s32 func_80062D98(u8);
-extern s32 *func_80062CE0(u8);
+extern s32 Move_GetType(u8);
+extern s32 *Move_GetName(u8);
 
 // Menu state that D_88234860 points to.
 
@@ -372,13 +372,13 @@ void func_8822497C(void) {
     for (i = 0, y = 0xBE - MENU->scroll; i < rows; i++, y += 0x17) {
         entry = MENU->list[MENU->top + i];
         gDPPipeSync(D_800D0510++);
-        func_880006E0(func_88000510(color, func_80062D98(entry)));
+        func_880006E0(func_88000510(color, Move_GetType(entry)));
         if (entry >= 0xA6) {
             SET_COMBINE_ALT();
         } else {
             SET_COMBINE_DEFAULT();
         }
-        Font_DrawString(D_8800687C, 0x187, y, func_80062CE0(entry), 1);
+        Font_DrawString(D_8800687C, 0x187, y, Move_GetName(entry), 1);
     }
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
 
@@ -396,13 +396,13 @@ void func_8822497C(void) {
             func_80049064(0x104, y, 1, Text_GetString(0x25, 0x38));
         } else {
             entry = *((u8 *)D_88234860 + i + 0x36);
-            func_880006E0(func_88000510(color, func_80062D98(entry)));
+            func_880006E0(func_88000510(color, Move_GetType(entry)));
             if (entry >= 0xA6) {
                 SET_COMBINE_ALT();
             } else {
                 SET_COMBINE_DEFAULT();
             }
-            func_80049064(0x104, y, 1, func_80062CE0(entry));
+            func_80049064(0x104, y, 1, Move_GetName(entry));
         }
     }
     gDPPipeSync(D_800D0510++);

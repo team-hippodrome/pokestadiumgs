@@ -450,7 +450,7 @@ s32 BattleRecord_HasPoweredMoveOfType(u8 *record, u8 type) {
         if (move == 0) {
             return 0;
         }
-        if (type == func_80062D98((u8)move) && func_80062D5C((u8)move) >= 2) {
+        if (type == Move_GetType((u8)move) && Move_GetPower((u8)move) >= 2) {
             return 1;
         }
     }
@@ -487,7 +487,7 @@ s32 func_841556C4(u8 *arg0, u8 arg1)
 loop_1:
     temp_a0 = var_s1[4];
     if (temp_a0 != var_s4) {
-        if (var_s3 == func_80062D20(temp_a0)) {
+        if (var_s3 == Move_GetEffect(temp_a0)) {
             return 1;
         }
         var_s0 += 1;

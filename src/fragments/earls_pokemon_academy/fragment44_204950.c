@@ -261,7 +261,7 @@ void func_8AF16EF0(s16 arg0) {
     destination = (u8 *)D_8AF34818;
     for (index = 0; index < 250; index++) {
         id = D_8AF34C38[index];
-        mapped = func_8AF01530(func_80062D98(id));
+        mapped = func_8AF01530(Move_GetType(id));
         if (id == 0xA5) {
             continue;
         }
@@ -303,7 +303,7 @@ void func_8AF16EF0(s16 arg0) {
     D_8AF34D66 = 0;
     for (index = 0; index != 250; index++) {
         id = D_8AF34C38[index];
-        mapped = func_8AF01530(func_80062D98(id));
+        mapped = func_8AF01530(Move_GetType(id));
         if (id == 0xA5) {
             continue;
         }

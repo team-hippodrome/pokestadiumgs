@@ -49,7 +49,7 @@ void BattlePlan_ScorePoison(u8 *plan, u8 side, u8 move, u8 chance) {
     base = (s32)(u32)plan + 4;
     own = func_84154B64(side);
     other = func_84154B30((1 - (u32)side) & 0xFF);
-    move_type = func_80062D98(move);
+    move_type = Move_GetType(move);
     if (*(u16 *)(other + 46) != 0) return;
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
@@ -78,7 +78,7 @@ void BattlePlan_ScoreBurn(void *plan, u8 side, u8 move, u8 chance) {
     base = (s32)(u32)plan + 4;
     other = func_84154B30((1 - (u32)side) & 0xFF);
     own = func_84154B64(side);
-    move_type = func_80062D98(move);
+    move_type = Move_GetType(move);
     table = func_8414A3A0(side);
     amount = table[14] * func_8414A264() * chance / 255;
     if (*(u16 *)(other + 46) != 0) {
@@ -111,7 +111,7 @@ void BattlePlan_ScoreFreeze(void *plan, u8 side, u8 move, u8 chance) {
     base = (s32)(u32)plan + 4;
     other_side = (1 - (u32)side) & 0xFF;
     other = func_84154B30(other_side);
-    move_type = func_80062D98(move);
+    move_type = Move_GetType(move);
     if (*(u16 *)(other + 46) != 0) return;
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
@@ -135,7 +135,7 @@ void BattlePlan_ScoreParalysis(void *plan, u8 side, u8 move, u8 chance) {
     u8 amount;
     base = (s32)(u32)plan + 4;
     other = func_84154B30((1 - (u32)side) & 0xFF);
-    move_type = func_80062D98(move);
+    move_type = Move_GetType(move);
     if (*(u16 *)(other + 46) != 0) return;
     if ((other[3] & 4) != 0) return;
     if ((other[32] & 0x10) != 0) return;
@@ -211,8 +211,8 @@ void BattlePlan_ScoreStatReduction(u8 *plan, u8 side, u8 move, u8 chance, u8 sta
     if ((other[24] & 2) != 0) return;
     if (((BattlePlanStageRecord *)other)->stages[stage] < 2) return;
     if (stage < 5 && ((u16 *)(other + 54))[stage] < 2) return;
-    if (func_80062D5C(move) > 0) {
-        move_type = func_80062D98(move);
+    if (Move_GetPower(move) > 0) {
+        move_type = Move_GetType(move);
         if (func_84155574(other, move_type) == 0) return;
     }
     header->selected[side] = chance;
@@ -326,7 +326,7 @@ s32 func_84151420(u8 *arg0, u8 arg1) {
     u8 result;
     value = *(u8 *)((s32)(u32)arg0 + arg1 + 4);
     if (value == 0) return 0;
-    result = func_80062D98(value);
+    result = Move_GetType(value);
     if (result == 0x13) return 0;
     if (func_84155544(arg0, result) != 0) return 0;
     return 1;
@@ -353,7 +353,7 @@ u8 BattlePlan_CountResistingMoveSlots(u8 side, u8 target_type) {
     record = func_84154B64(side);
     for (i = 0; i < 4; i++) {
         if (func_84151420(record, i) != 0) {
-            move_type = func_80062D98(*(u8 *)((u32)record + (u32)i + 4));
+            move_type = Move_GetType(*(u8 *)((u32)record + (u32)i + 4));
             if (func_80063454(target_type, move_type, move_type, 0) < 10) {
                 count++;
             }
@@ -381,7 +381,7 @@ void BattlePlan_AddConversionBonus(u8 *plan, u8 side) {
         *(u8 *)((u32)base + (u32)side + 8) = 0xFF;
         amount = func_8414A2AC();
         table = func_8414A3A0(side);
-        incoming_type = func_80062D98(move);
+        incoming_type = Move_GetType(move);
         count = BattlePlan_CountResistingMoveSlots(side, incoming_type);
         ((u32 *)(u32)base)[(u32)side + 13] += count * table[48] * amount;
         *(u8 *)(u32)base |= 2;
@@ -695,7 +695,7 @@ void func_8415220C(void *arg0, u8 arg1) {
     ptr2 = func_84154B64((1 - index) & 0xFF);
     val1 = *(u8 *)((u8 *)ptr2 + 0x24);
     if (val1 != 0) {
-        val2 = func_80062D98(val1);
+        val2 = Move_GetType(val1);
         if ((val2 != 0x13) && (func_84155544(ptr1, val2) == 0)) {
             *(u8 *)((u8 *)(u32)base + index + 8) = 0xFF;
             ptr2 = func_8414A3A0(index);
@@ -952,9 +952,9 @@ s32 BattlePlan_HasOnlyNormalOrFightingMoves(u8 *state) {
         if (state[i + 4] == 0) {
             break;
         }
-        type = func_80062D98(state[i + 4]);
+        type = Move_GetType(state[i + 4]);
         //!bug The retail code tests the power getter address instead of calling it.
-        if (type != 0 && type != 1 && func_80062D5C != NULL) {
+        if (type != 0 && type != 1 && Move_GetPower != NULL) {
             return 0;
         }
     }
@@ -1203,7 +1203,7 @@ void BattlePlan_AddRainDanceBonus(u8 *plan, u8 side) {
         if (BattleRecord_HasPoweredMoveOfType(own, 21) != 0) {
             base->score[side] += amount;
         }
-        if (func_80062D98(func_84148C74((1 - (u32)side) & 0xFF)) == 20) {
+        if (Move_GetType(func_84148C74((1 - (u32)side) & 0xFF)) == 20) {
             base->score[side] += amount;
         }
         if (BattleRecord_HasMove(own, 87) != 0) {
@@ -1228,7 +1228,7 @@ void BattlePlan_AddSunnyDayBonus(u8 *plan, u8 side) {
         if (BattleRecord_HasPoweredMoveOfType(own, 20) != 0) {
             base->score[side] += amount;
         }
-        if (func_80062D98(func_84148C74((1 - (u32)side) & 0xFF)) == 21) {
+        if (Move_GetType(func_84148C74((1 - (u32)side) & 0xFF)) == 21) {
             base->score[side] += amount;
         }
         if (BattleRecord_HasMove(own, 76) != 0) {
@@ -1320,7 +1320,7 @@ void func_84153E28(void *arg0, u8 arg1) {
     if (selected_move == 0)
         return;
     if (func_84154B24() == arg1) {
-        effect = func_80062D20(selected_move);
+        effect = Move_GetEffect(selected_move);
         switch (effect) {
         case 1:
         BattlePlan_ScoreSleep(arg0, arg1, 0xFF);

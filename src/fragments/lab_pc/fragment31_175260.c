@@ -240,7 +240,7 @@ extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 // Draws the three-part readout for one record `arg0`: its first byte is a species id,
 // which func_88201FE0 resolves to the six-byte-stride table index used by the
 // func_80062D5x accessors. Rows are "%s%d" at (arg5, arg1), "%s%s" or "%s%d" at
-// (arg3, arg2), the 0-100 scaled func_80062DD4 byte at (arg6, arg2), then two icon
+// (arg3, arg2), the 0-100 scaled Move_GetAccuracy byte at (arg6, arg2), then two icon
 // strings via Font_DrawString.
 //@src/fragments/31/fragment31_175260.c
 
@@ -249,7 +249,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     // Stack slots follow the target with locals declared in this order: named slots
     // fill downward from 0x47, and the first free word after sp2C is 0x24 (0x28 stays
     // a hole). Declaring any further local takes 0x24 and moves the sp46 spill (the
-    // func_80062D5C result across the else-branch Text_GetString call) to 0x20.
+    // Move_GetPower result across the else-branch Text_GetString call) to 0x20.
     u8 sp47;
     u8 sp46;
     s8 sp45;
@@ -263,10 +263,10 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     sp47 = func_88201FE0(arg0);
     func_880006E0(&D_88005FA0);
     if (sp47 != 0) {
-        sp46 = func_80062D5C(sp47);
-        sp45 = func_80062D98(sp47);
+        sp46 = Move_GetPower(sp47);
+        sp45 = Move_GetType(sp47);
         sp30 = (s32) Text_GetString(0x1F, 0xB);
-        sp37 = func_80062E10(sp47);
+        sp37 = Move_GetBasePp(sp47);
         Font_PrintfAligned(arg5, arg1, 0, "%s%d", sp30, sp37);
         if ((sp46 == 0) || (sp46 == 1)) {
             sp2C = (s32) Text_GetString(0x1F, 0xC);
@@ -275,11 +275,11 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
             Font_PrintfAligned(arg3, arg2, 0, "%s%d", Text_GetString(0x1F, 0xC), sp46);
         }
         sp30 = (s32) Text_GetString(0x1F, 0xD);
-        sp37 = func_80062DD4(sp47);
+        sp37 = Move_GetAccuracy(sp47);
         // Both rounding operands are named f32 locals. uopt commutes add.s only when
         // one side is an interior expression node; with two leaves source order decides,
         // giving the bias first (add.s $ft2,$fv0,$ft1) as in the target.
-        if (((f32) (func_80062DD4(sp47) * 0x64) / 255.0f) > 0.0f) {
+        if (((f32) (Move_GetAccuracy(sp47) * 0x64) / 255.0f) > 0.0f) {
             var_fv0 = 0.5f;
         } else {
             var_fv0 = -0.5f;
@@ -287,7 +287,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
         var_fv1 = (f32) (sp37 * 0x64) / 255.0f;
         Font_PrintfAligned(arg6, arg2, 0, "%s%d", sp30, (s32) (var_fv0 + var_fv1));
         func_880006E0(func_88000510(&sp40, sp45));
-        Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) func_80062CE0(sp47), 1);
+        Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) Move_GetName(sp47), 1);
         Font_DrawString((u8 *) D_8800687C, arg4, arg1, (const char *) func_80063270(sp45), 1);
         func_880006E0(&D_88005FA0);
         return;

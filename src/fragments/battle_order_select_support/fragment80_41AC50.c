@@ -171,13 +171,13 @@ s32 TeamMember_ComputeMatchupValue_fragment80(u8 arg0, u8 arg1, u8 arg2, u8 arg3
             special = context.move.score;
             value = func_84203440() * context.move.accuracy * ratio * ((F80BattleParameters *)&D_84203A40)->damage_weight / 255;
             value += context.move.accuracy * special * ((F80BattleParameters *)&D_84203A40)->special_weight / 255;
-            if (func_80062D20(move) == 7) {
+            if (Move_GetEffect(move) == 7) {
                 threat = 255;
             } else {
                 threat = retaliation;
             }
             value -= threat * 255 * ((F80BattleParameters *)&D_84203A40)->threat_weight * func_8420344C() / 255;
-            func_842034B0((u8 *)func_80062CE0(context.move.move_id), 0);
+            func_842034B0((u8 *)Move_GetName(context.move.move_id), 0);
             total += value;
         }
     }
@@ -447,7 +447,7 @@ void func_84202BD0(F84202744State *state) {
         for (j = 0; j < 4; j++) {
             move = member->moves[j];
             if (move == 0) break;
-            if (func_80062D20(move) == 0x7F) {
+            if (Move_GetEffect(move) == 0x7F) {
                 entry->unk04 += D_842034C8 * D_84203A40.move_weight / 128;
             }
         }

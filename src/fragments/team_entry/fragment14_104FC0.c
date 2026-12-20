@@ -381,9 +381,9 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
                     break;
                 }
                 if (i == 0 || i == 3) {
-                    xo1 -= Font_MeasureTextExtent(4, 1, (const char *)func_80062CE0(data[2 + i]));
+                    xo1 -= Font_MeasureTextExtent(4, 1, (const char *)Move_GetName(data[2 + i]));
                 }
-                func_81603C84(x + xo1 - 0x17, D_813127D0[i] + y - 2, func_80062D98(data[2 + i]));
+                func_81603C84(x + xo1 - 0x17, D_813127D0[i] + y - 2, Move_GetType(data[2 + i]));
             }
             gSPDisplayList(D_800D0510++, D_80094F50);
             Font_ResetDrawState();
@@ -393,11 +393,11 @@ void func_8130DEB8(u8 *arg0, void *arg1) {
                 if (data[2 + i] <= 0) {
                     break;
                 }
-                name = func_80062CE0(data[2 + i]);
+                name = Move_GetName(data[2 + i]);
                 if (i == 0 || i == 3) {
                     xo -= Font_MeasureTextExtent(4, 1, name);
                 }
-                func_81602DA4(func_80062D98(data[2 + i]));
+                func_81602DA4(Move_GetType(data[2 + i]));
                 Font_Printf(x + xo, D_813127D0[i] + y, name);
             }
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);

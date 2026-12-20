@@ -456,7 +456,7 @@ s32 func_8FB00E40(u8* arg0, u8* arg1) {
         break;
     case 9: case 10: case 11: case 12:
         (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) - 7] = func_80073510(arg0[9]);
-        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) + 15] = func_80062E10(func_80073510(arg0[9]));
+        (*(u8**)(arg1 + 72))[**(u16**)(arg1 + 68) + 15] = Move_GetBasePp(func_80073510(arg0[9]));
         break;
     default:
         return 0;
@@ -612,7 +612,7 @@ void func_8FB011DC(void *arg0, void *arg1) {
                 }
                 y = i * 20;
                 Font_PrintfAligned(*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,2,D_8FB03A5C,pick);
-                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,func_80062CE0(key),1);
+                Font_DrawString(D_8FB03DF0,*(u16 *)((u8 *)arg0 + 0) + 80,*(u16 *)((u8 *)arg0 + 2) + y,Move_GetName(key),1);
                 break;
             case 8:
                 y = i * 20;
@@ -708,16 +708,16 @@ s32 func_8FB01634(void *arg0_, void *arg1_) {
         *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x1C) = *(s32 *)(arg0 + 0x14);
         break;
     case 21:
-        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x18) = (*(s32 *)(arg0 + 0x14) << 6) | func_80062EB0((*(u8 **)(arg1 + 0x48))[2], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
+        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x18) = (*(s32 *)(arg0 + 0x14) << 6) | Move_GetMaxPp((*(u8 **)(arg1 + 0x48))[2], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
         break;
     case 22:
-        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x19) = (*(s32 *)(arg0 + 0x14) << 6) | func_80062EB0((*(u8 **)(arg1 + 0x48))[3], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
+        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x19) = (*(s32 *)(arg0 + 0x14) << 6) | Move_GetMaxPp((*(u8 **)(arg1 + 0x48))[3], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
         break;
     case 23:
-        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x1a) = (*(s32 *)(arg0 + 0x14) << 6) | func_80062EB0((*(u8 **)(arg1 + 0x48))[4], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
+        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x1a) = (*(s32 *)(arg0 + 0x14) << 6) | Move_GetMaxPp((*(u8 **)(arg1 + 0x48))[4], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
         break;
     case 24:
-        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x1b) = (*(s32 *)(arg0 + 0x14) << 6) | func_80062EB0((*(u8 **)(arg1 + 0x48))[5], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
+        *(u8 *)(*(u8 **)(arg1 + 0x48) + 0x1b) = (*(s32 *)(arg0 + 0x14) << 6) | Move_GetMaxPp((*(u8 **)(arg1 + 0x48))[5], (*(s32 *)(arg0 + 0x14) << 6) & 0xFF);
         break;
     case 37:
         {
@@ -1318,7 +1318,7 @@ void func_8FB02A10(void *arg0, s32 arg1) {
                 } else {
                     func_8004972C(0xFF, 100, 100, 0xFF);
                 }
-                Font_Printf(*(u16 *)(ent + 4), *(u16 *)(ent + 6), func_80062CE0(key));
+                Font_Printf(*(u16 *)(ent + 4), *(u16 *)(ent + 6), Move_GetName(key));
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
             }
             break;

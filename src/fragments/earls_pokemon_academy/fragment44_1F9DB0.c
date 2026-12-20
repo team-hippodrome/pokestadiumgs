@@ -12,7 +12,7 @@ extern void _bzero(s32 *, s32);
 
 s32 func_8AF0BB40(s16 move) {
     s32 result = 1;
-    u8 type = func_80062D98(move);
+    u8 type = Move_GetType(move);
     u16 *table;
     u16 mask;
 
@@ -180,18 +180,18 @@ void func_8AF0C1D8(void *arg0) {
     D_8AF2E890->unk_30 = 7;
     D_8AF2E890->unk_32 = texture_index;
     // Move record fields at D_8009782A: power, PP, hit rate on a 0-255 scale
-    // and type, read through func_80062D5C, func_80062E10, func_80062DD4 and
-    // func_80062D98 respectively.
-    D_8AF2F989 = func_80062D5C(id);
-    pp = func_80062E10(id);
-    hit = func_80062DD4(id);
+    // and type, read through Move_GetPower, Move_GetBasePp, Move_GetAccuracy and
+    // Move_GetType respectively.
+    D_8AF2F989 = Move_GetPower(id);
+    pp = Move_GetBasePp(id);
+    hit = Move_GetAccuracy(id);
     // Round the hit rate percentage to the nearest integer for display.
-    if (((f32)func_80062DD4(id) * 100.0f) / 255.0f > 0.0f) {
+    if (((f32)Move_GetAccuracy(id) * 100.0f) / 255.0f > 0.0f) {
         rounding_bias = 0.5f;
     } else {
         rounding_bias = -0.5f;
     }
-    D_8AF2F988 = func_80062D98(id);
+    D_8AF2F988 = Move_GetType(id);
     sprintf(D_8AF26A20 + 0x100, &D_8AF292A0, pp);
     hit_percent = ((f32)hit * 100.0f) / 255.0f;
     sprintf(D_8AF26A20 + 0x200, &D_8AF292A4, (s32)(rounding_bias + hit_percent) & 0xFF);
@@ -429,7 +429,7 @@ void func_8AF0CA00(s16 arg0) {
         if (b0 == 0) {
             break;
         }
-        sp8C = func_80062D98(b1);
+        sp8C = Move_GetType(b1);
         D_8AF2E888 = D_8AF2D5C8;
         for (i = 0; i < 0x14; i++, D_8AF2E888 += 0x14) {
             if (b1 == D_8AF2E888[0] || D_8AF2E888[0] == 0) {
@@ -534,7 +534,7 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
         if (b0 == 0) {
             break;
         }
-        sp58 = func_80062D98(b1);
+        sp58 = Move_GetType(b1);
         if (func_8AF0C5BC(arg1, (s16)b1) != 0) {
             D_8AF2E888 = D_8AF2D758;
             for (i = 0; i < 0x14; i++, D_8AF2E888 += 0x14) {
@@ -542,7 +542,7 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
                     Text_GetString(6, b1 - 1);
                     if ((sp59 & flag) && b0 > 0) {
                         D_8AF2E888[0] = b1;
-                        D_8AF2E888[5] = func_8AF01530(func_80062D98(b1));
+                        D_8AF2E888[5] = func_8AF01530(Move_GetType(b1));
                         *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, b1 - 1);
                         if (func_8AF0BB40((s16)b1) != 0) {
                             if (sp58 == D_8AF2ED00 || sp58 == D_8AF2ED02) {
@@ -577,7 +577,7 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
             if (b0 == 0) {
                 break;
             }
-            sp58 = func_80062D98(b1);
+            sp58 = Move_GetType(b1);
                 if (func_8AF0C5BC(arg0, (s16)b1) != 0) {
                 D_8AF2E888 = D_8AF2D758;
                 for (i = 0; i < 0x14; i++, D_8AF2E888 += 0x14) {
@@ -585,7 +585,7 @@ void func_8AF0CE6C(s16 arg0, s16 arg1) {
                         Text_GetString(6, b1 - 1);
                         if ((sp59 & 0x10) && b0 > 0) {
                             D_8AF2E888[0] = b1;
-                            D_8AF2E888[5] = func_8AF01530(func_80062D98(b1));
+                            D_8AF2E888[5] = func_8AF01530(Move_GetType(b1));
                             *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, b1 - 1);
                             if (func_8AF0BB40((s16)b1) != 0) {
                                 if (sp58 == D_8AF2ED00 || sp58 == D_8AF2ED02) {
@@ -650,10 +650,10 @@ void func_8AF0D398(s16 arg0) {
     for (i = 1; i < 0x3A; i++) {
         if (func_80063CC4(id, i) != 0) {
             move = func_80063014(i);
-            type = func_80062D98(move);
+            type = Move_GetType(move);
             learnset = func_8AF0D29C(move);
             D_8AF2E888[0] = move;
-            D_8AF2E888[5] = func_8AF01530(func_80062D98(move));
+            D_8AF2E888[5] = func_8AF01530(Move_GetType(move));
             *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, move - 1);
             if (func_8AF0BB40(move) != 0 && (type == D_8AF2ED00 || type == D_8AF2ED02)) {
                 D_8AF2E888[0xA] = 1;
@@ -665,10 +665,10 @@ void func_8AF0D398(s16 arg0) {
         }
         if (Pokemon_CanLearnGen1Machine(id, i) != 0) {
             move = func_80063014(i);
-            type = func_80062D98(move);
+            type = Move_GetType(move);
             learnset = func_8AF0D29C(move);
             D_8AF2E888[0] = move;
-            D_8AF2E888[5] = func_8AF01530(func_80062D98(move));
+            D_8AF2E888[5] = func_8AF01530(Move_GetType(move));
             *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, move - 1);
             if (func_8AF0BB40(move) != 0 && (type == D_8AF2ED00 || type == D_8AF2ED02)) {
                 D_8AF2E888[0xA] = 1;
@@ -680,10 +680,10 @@ void func_8AF0D398(s16 arg0) {
         }
         if (func_80063BF4(id, i) != 0) {
             move = func_80062F68(i);
-            type = func_80062D98(move);
+            type = Move_GetType(move);
             learnset = func_8AF0D29C(move);
             D_8AF2E888[0] = move;
-            D_8AF2E888[5] = func_8AF01530(func_80062D98(move));
+            D_8AF2E888[5] = func_8AF01530(Move_GetType(move));
             *(s32 *)(D_8AF2E888 + 0xC) = Text_GetString(6, move - 1);
             if (func_8AF0BB40(move) != 0 && (type == D_8AF2ED00 || type == D_8AF2ED02)) {
                 D_8AF2E888[0xA] = 1;

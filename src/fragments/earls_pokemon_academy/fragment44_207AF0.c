@@ -423,10 +423,10 @@ void func_8AF1A2B8(void *arg0)
     D_8AF3518C->unk_02 = (u16) ((D_8AF3518C->unk_02) | 1);
     D_8AF35190->unk_02 = (u16) ((D_8AF35190->unk_02) | 2);
     D_8AF35194->unk_02 = (u16) ((D_8AF35194->unk_02) | 2);
-    *((u8 *) (((u8 *) (&D_8AF357B6)) + 0)) = func_80062D5C(vB);
-    *((u8 *) (((u8 *) (&D_8AF357B6)) + 1)) = func_80062E10(vB);
-    vC = func_80062DD4(vB);
-    if (((((f32) func_80062DD4(vB)) * 100.0f) / 255.0f) > 0.0f)
+    *((u8 *) (((u8 *) (&D_8AF357B6)) + 0)) = Move_GetPower(vB);
+    *((u8 *) (((u8 *) (&D_8AF357B6)) + 1)) = Move_GetBasePp(vB);
+    vC = Move_GetAccuracy(vB);
+    if (((((f32) Move_GetAccuracy(vB)) * 100.0f) / 255.0f) > 0.0f)
     {
       var_fv0 = 0.5f;
     }
@@ -447,7 +447,7 @@ void func_8AF1A2B8(void *arg0)
       sprintf(&D_8AF351A8, &D_8AF29DD8, D_8AF357B0);
     }
     func_8004C54C(0x30, (s32) (&D_8AF351A8));
-    func_8004C54C(0x2F, Text_GetString(0xC, (s32) D_8AF263C4[func_8AF01530(func_80062D98(vB))]));
+    func_8004C54C(0x2F, Text_GetString(0xC, (s32) D_8AF263C4[func_8AF01530(Move_GetType(vB))]));
   }
   switch (D_8AF35050)
   {

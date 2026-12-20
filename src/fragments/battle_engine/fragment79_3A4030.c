@@ -2941,7 +2941,7 @@ void func_8413D6D4(u8 *arg0, u8 *arg1) {
     *(ColorAdjustment *)(arg0 + 0x50) = func_8003F5AC(arg1);
 }
 
-extern u8 func_80062E10(u8);
+extern u8 Move_GetBasePp(u8);
 extern s32 Pokemon_ExpForLevel(s32, u16);
 extern s32 func_800647C8(u8);
 extern s8 *HAL_Strcpy(s8 *, s8 *);
@@ -2965,7 +2965,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
         D_84195200[arg0][0] = arg0 * 3 + i + 6;
         for (j = 0; j < 4; j++) {
             D_84195200[arg0][j + 2] = 251 - arg0 * 24 - i * 4 - j;
-            D_84195200[arg0][j + 24] = func_80062E10(D_84195200[arg0][j + 2]);
+            D_84195200[arg0][j + 24] = Move_GetBasePp(D_84195200[arg0][j + 2]);
         }
         D_84195200[arg0][29] = 100;
         ((unk_D_84195200 *)D_84195200[arg0])->unk_08 = Pokemon_ExpForLevel(D_84195200[arg0][0], D_84195200[arg0][29]);

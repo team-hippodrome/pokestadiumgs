@@ -1511,8 +1511,8 @@ void func_814057CC(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     for (; i < 4; i++) {
         if (arg2[i + 2] <= 0)
             break;
-        func_81602DA4(func_80062D98(arg2[i + 2]));
-        Font_Printf(arg0 + 0x6B, arg1 + 0x6A + i * 0x14, func_80062CE0(arg2[i + 2]));
+        func_81602DA4(Move_GetType(arg2[i + 2]));
+        Font_Printf(arg0 + 0x6B, arg1 + 0x6A + i * 0x14, Move_GetName(arg2[i + 2]));
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         Font_PrintfAligned(arg0 + 0xF7, arg1 + 0x6A + i * 0x14, 2, D_81407A80, arg2[i + 0x18] & 0x3F);
     }
@@ -1539,7 +1539,7 @@ void func_814057CC(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3) {
     gSPDisplayList(D_800D0510++, D_80094E38);
     for (i = 0; i != 4; i++) {
         if (arg2[i + 2] > 0)
-            func_81603C84(arg0 + 0x55, arg1 + 0x68 + i * 0x14, func_80062D98(arg2[i + 2]));
+            func_81603C84(arg0 + 0x55, arg1 + 0x68 + i * 0x14, Move_GetType(arg2[i + 2]));
     }
     Icon_Draw(arg0 + 0xA, arg1 + 0x1E, arg3, 0, 1);
     func_8160877C(arg0 + 0xA, arg1 + 0x43, arg2[1], 1, 1.0f);

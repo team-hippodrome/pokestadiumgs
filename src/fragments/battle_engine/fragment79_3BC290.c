@@ -232,7 +232,7 @@ void func_8414D198(void *state, u8 side) {
 
     move = *((u8 *)state + side + 6);
     if (move != 0) {
-        effect = func_80062D20(move);
+        effect = Move_GetEffect(move);
         switch (effect) {
         case 0:
         case 2:
@@ -390,7 +390,7 @@ void func_8414D51C(s32 arg0, u8 arg1) {
 
     value = func_84154B64(arg1);
     move = *((u8 *)(u32)arg0 + arg1 + 6);
-    switch (func_80062D20(move)) {
+    switch (Move_GetEffect(move)) {
     case 0x27:
     case 0x4B:
     case 0x97:
@@ -434,10 +434,10 @@ void func_8414D610(s32 arg0, u8 arg1) {
 }
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
 u8 *func_84154B30(u8 arg0);
-u8 func_80062D20(u8 arg0);
+u8 Move_GetEffect(u8 arg0);
 s32 func_84156618(u8 arg0, u8 arg1, u8 arg2);
 u8 *func_84154B30(u8 arg0);
-u8 func_80062D20(u8 arg0);
+u8 Move_GetEffect(u8 arg0);
 // Same layout as fragment79_3B9B80.c's Frag79Eval (entry + 4); [2] arrays are
 // indexed by side.
 
@@ -447,7 +447,7 @@ s32 func_8414D680(u8 arg0, u8 arg1) {
 
     sp1C = 0;
     if (func_84156618(arg0, *(u8 *)((u8 *)(func_84154B30(arg0)) + (1)), 0x10U) != 0) {
-        temp_v0 = func_80062D20(arg1);
+        temp_v0 = Move_GetEffect(arg1);
         switch (temp_v0) { /* irregular */
         case 0x27:
         case 0x4B:
@@ -523,7 +523,7 @@ void func_8414D9B8(void *state) {
     side = func_84154B24();
     other = 1 - side;
     view = (Fragment79EffectView *)((u8 *)state + 4);
-    switch (func_80062D20(*((u8 *)state + other + 6))) {
+    switch (Move_GetEffect(*((u8 *)state + other + 6))) {
     case 0x1A:
     case 0x27:
     case 0x4B:
@@ -549,7 +549,7 @@ void func_8414DA70(void *state) {
     mon = func_84154B64(side);
     func_84154B64(other);
     do { // FAKE
-        func_80062D20(*((u8 *)state + other + 6));
+        Move_GetEffect(*((u8 *)state + other + 6));
     } while (0);
     view->amount_1A[side] += view->amount_0A[other];
     if (((unk_D_84195200 *)mon)->unk_28 < view->amount_1A[side]) {
@@ -593,7 +593,7 @@ void func_8414DC58(s32 arg0, u8 arg1) {
     view = (Fragment79EffectView *)((u8 *)((u32)(arg0 & 0xFFFFFFFFu)) + 4);
 
     if (*(u16 *)(mon + 0x28) >= *(u16 *)(((u8 *)((u32)arg0) + (other * 2)) + 0xE)) {
-        switch (func_80062D20(view->moves[other])) {
+        switch (Move_GetEffect(view->moves[other])) {
         case 0x27:
         case 0x4B:
         case 0x91:
@@ -633,7 +633,7 @@ void func_8414DD94(void *state) {
     view = (Fragment79EffectView *)((u8 *)state + 4);
 
     if (view->selected_side == side) {
-        result = func_80062D20(view->moves[other]);
+        result = Move_GetEffect(view->moves[other]);
         switch (result) {
         case 0x92:
         case 0x95:
@@ -664,7 +664,7 @@ void func_8414DD94(void *state) {
             break;
         }
     } else {
-        result = func_80062D20(view->moves[other]);
+        result = Move_GetEffect(view->moves[other]);
         switch (result) {
         case 0x92:
         case 0x95:
@@ -867,7 +867,7 @@ void func_8414E880(s32 arg0) {
     other = 1 - side;
     func_84154B64(side);
     func_84154B64(other);
-    move = func_80062D20(*((u8 *)(u32)arg0 + side + 6));
+    move = Move_GetEffect(*((u8 *)(u32)arg0 + side + 6));
     switch (move) {
     case 0x9:
         BattleEffects_CopyOpposingMove((void *)arg0);
@@ -926,7 +926,7 @@ void func_8414E880(s32 arg0) {
 // move is the byte at +2 of view + side, with view at arg0 + 4; bits 0x40, 0x20 and 0x10 of
 // byte 0x17 in the record gate move groups EARTHQUAKE/FISSURE/MAGNITUDE, GUST/WHIRLWIND/THUNDER/TWISTER and all
 // other moves respectively. Byte arg0 + 5 is the active side; when side differs from it,
-// func_80062D20 runs the move and the guard bit 0x10 is tested against the other side.
+// Move_GetEffect runs the move and the guard bit 0x10 is tested against the other side.
 
 void func_8414EA4C(s32 arg0) {
     u8 side;
@@ -968,7 +968,7 @@ void func_8414EA4C(s32 arg0) {
             break;
         }
     } else {
-        func_80062D20(entry[2]);
+        Move_GetEffect(entry[2]);
         if (!(*(u8 *)(mon + 0x17) & 0x10)) {
             view->amount_0A[other] = 0;
         }
@@ -996,7 +996,7 @@ void func_8414EC18(s32 arg0) {
     other = 1 - current;
     func_84154B64(current);
     func_84154B64(other);
-    switch (func_80062D20(*((u8 *)(u32)arg0 + other + 6))) {
+    switch (Move_GetEffect(*((u8 *)(u32)arg0 + other + 6))) {
     case 0x6F:
         BattleEffects_ApplyOpposingByteWeight(arg0);
         break;

@@ -858,8 +858,8 @@ void func_841134A0(u8 *arg0) {
 void func_841134D8(u8 *arg0) {
     func_8411FEE8(0xFFFF);
     if (arg0[0x618] != 0xF8) {
-        if (func_80062D20(D_84193DD0[8]) != 0x4D &&
-            func_80062D20(D_84193DD0[8]) != 0x1D) {
+        if (Move_GetEffect(D_84193DD0[8]) != 0x4D &&
+            Move_GetEffect(D_84193DD0[8]) != 0x1D) {
             return;
         }
     }
@@ -2336,7 +2336,7 @@ void BattleAnim_InitializeCategoryAction(u8 *arg0) {
     }
     func_841126C8((s32)arg0);
     if (((unk_D_841911E0 *)D_841911E0)->unk_98 != 33) func_84111348((s32)arg0, 1);
-    if (func_80062D20(D_84193DD0[8]) == 77 || func_80062D20(D_84193DD0[8]) == 29 || D_84193DD0[8] == 251 || D_84193DD0[8] == 167) {
+    if (Move_GetEffect(D_84193DD0[8]) == 77 || Move_GetEffect(D_84193DD0[8]) == 29 || D_84193DD0[8] == 251 || D_84193DD0[8] == 167) {
         if (D_84193DD0[11] != D_84193DD0[10]) {
             if (D_84193DD0[11] != D_84193DD0[10]) arg0[1562] = 40;
         }

@@ -187,7 +187,7 @@ void func_84124A7C(void) {
     else if (D_841951E5 < 0xA) { func_84134E30(2); func_84134E7C(0, 2); }
     else { func_84134E30(0); func_84134E7C(0, 0); }
     if (D_841951BF == 0x14 || D_841951BF == 0x23 || D_841951BF == 0x84) { func_84134E30(5); func_84134E7C(0, 5); }
-    if (func_80062D20(D_841951BF) == 0x75) { func_84134E30(5); func_84134E7C(0, 5); }
+    if (Move_GetEffect(D_841951BF) == 0x75) { func_84134E30(5); func_84134E7C(0, 5); }
 }
 
 void func_84124BA0(u8 arg0) {
@@ -330,7 +330,7 @@ u8 func_841251B0(u8 arg0) {
 }
 
 s32 func_841251CC(u8 arg0) {
-    if (func_80062D98(arg0) < 0x14) return 0;
+    if (Move_GetType(arg0) < 0x14) return 0;
     return 1;
 }
 
@@ -355,11 +355,11 @@ void Battle_LoadMoveCommandStream(u8 move_id) {
     s32 i;
     D_841951BF = move_id;
     D_841951C0 = 0;
-    D_841951C1 = func_80062D98(D_841951BF);
-    D_841951C2 = func_80062D5C(D_841951BF);
-    D_841951C4 = func_80062DD4(D_841951BF);
-    D_841951C3 = func_80062D20(D_841951BF);
-    func_8004C54C(29, (s32)func_80062CE0(D_841951BF));
+    D_841951C1 = Move_GetType(D_841951BF);
+    D_841951C2 = Move_GetPower(D_841951BF);
+    D_841951C4 = Move_GetAccuracy(D_841951BF);
+    D_841951C3 = Move_GetEffect(D_841951BF);
+    func_8004C54C(29, (s32)Move_GetName(D_841951BF));
     i = 0;
     source = D_84195208[D_841951BC];
     do {
@@ -790,7 +790,7 @@ s32 func_841263D8(u8 arg0, u8 arg1) {
 }
 
 s32 func_84126440(u8 arg0) {
-    switch (func_80062D20(arg0)) {
+    switch (Move_GetEffect(arg0)) {
     case 0x91:
         return 1;
     case 0x27:
@@ -1067,7 +1067,7 @@ void BattleMove_ResolveSelectedMoves(void) {
             }
         }
         if (func_84126568(side) == 0) D_84195208[side][41] = 0;
-        effect = func_80062D20(((u8 *)D_841951F8[side])[1]);
+        effect = Move_GetEffect(((u8 *)D_841951F8[side])[1]);
         if (effect != 119) D_84195208[side][24] = 0;
         if ((u8)effect != 81) {
             D_84195208[side][16] &= ~0x40;
@@ -1318,7 +1318,7 @@ void BattleTurn_CheckMoveStatus(void) {
     if (((u8 *)D_841951F8[D_841951BC])[1] != 0 && ((u8 *)D_841951F8[D_841951BC])[1] == D_84195208[D_841951BC][37]) {
         D_84195208[D_841951BC][15] &= ~0x10;
         func_84136678(D_841951BC, -1);
-        func_8004C54C(29, (s32)func_80062CE0(((u8 *)D_841951F8[D_841951BC])[1]));
+        func_8004C54C(29, (s32)Move_GetName(((u8 *)D_841951F8[D_841951BC])[1]));
         func_84135B00(42);
         BattleRecord_AdvanceWriteSlot();
         func_841264F0(D_841951BC);
@@ -1361,7 +1361,7 @@ void BattleMove_AnnounceUse(void) {
     else if (func_84124EFC(D_841951BF, D_841854DC)) message = 184;
     else if (func_84124EFC(D_841951BF, D_841854E8)) message = 101;
     else message = 43;
-    func_8004C54C(29, (s32)func_80062CE0(D_841951BF));
+    func_8004C54C(29, (s32)Move_GetName(D_841951BF));
     if (D_84195208[D_841951BC][41] != 0) {
         func_841366C4(D_841951BC, -1);
         func_84135B40(message);
@@ -2122,7 +2122,7 @@ s32 func_84129C8C(u8 arg0) {
     if (value == 0) {
         return 0;
     }
-    value = func_80062D98(value);
+    value = Move_GetType(value);
     if (value == 0x13) {
         return 0;
     }
@@ -2159,7 +2159,7 @@ void BattleAnim_Table_84185F10_000(void) {
             var = func_84125080() & 3;
         } while (func_84129C8C(var) == 0);
 
-        var = func_80062D98(D_84195208[D_841951BC][var + 5]);
+        var = Move_GetType(D_84195208[D_841951BC][var + 5]);
         D_84195208[D_841951BC][1] = var;
         D_84195208[D_841951BC][2] = var;
         func_841366C4(D_841951BC, -1);
@@ -2382,7 +2382,7 @@ void BattleCommand_031(void) {
         D_841951E4 = 255;
         D_841951D2 = 1;
     } else {
-        u16 result = func_80062DD4(D_841951BF);
+        u16 result = Move_GetAccuracy(D_841951BF);
         result += (D_84195200[D_841951BC][29] - D_84195200[D_841951BD][29]) * 2;
         if (result >= 256) {
             result = 255;
@@ -2833,7 +2833,7 @@ s32 func_8412BD3C(void) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-s32 *func_80062CE0(u8);                              /* extern */
+s32 *Move_GetName(u8);                              /* extern */
 
 void func_8412BDF0(void) {
     M2C_FIELD(D_84195208[D_841951BC], s8 *, 0x26) = 0;
@@ -2842,7 +2842,7 @@ void func_8412BDF0(void) {
         M2C_FIELD(&D_84195208[D_841951BC][D_841951C0], u8 *, 5) = (u8) M2C_FIELD(D_84195208[D_841951BD], u8 *, 0x26);
         M2C_FIELD(&D_84195208[D_841951BC][D_841951C0], s8 *, 9) = 5;
         func_84136678(D_841951BC, -1);
-        func_8004C54C(0x1EU, (s32)func_80062CE0(M2C_FIELD(D_84195208[D_841951BD], u8 *, 0x26)));
+        func_8004C54C(0x1EU, (s32)Move_GetName(M2C_FIELD(D_84195208[D_841951BD], u8 *, 0x26)));
         func_84135B00(0x85U);
     } else {
         func_84136678(D_841951BC, -1);
@@ -2950,7 +2950,7 @@ void BattleCommand_048(void) {
         turns += func_841251B0(D_84195208[D_841951BD][4] + 1);
         D_84195208[D_841951BD][21] = turns;
         D_84195208[D_841951BD][37] = move;
-        func_8004C54C(30, (s32)func_80062CE0(move));
+        func_8004C54C(30, (s32)Move_GetName(move));
         func_84136218(D_841951BC, 6);
         func_84136218(D_841951BD, 5);
         func_84136678(D_841951BC, -1);
@@ -3124,7 +3124,7 @@ void BattleAnim_Table_84185F10_031(void) {
             D_841951E5 = 0;
             return;
         }
-        if (func_84126374() == 0 && func_80062D5C(field) != 0 && func_841251CC(field) != 1) {
+        if (func_84126374() == 0 && Move_GetPower(field) != 0 && func_841251CC(field) != 1) {
             if (D_841951C8 != 0) {
                 D_841951C8 *= 2;
                 if (D_841951C8 >= 0x10000)
@@ -3229,7 +3229,7 @@ extern void func_84135B40(u16);
 extern void func_841366C4(u8, s16);
 void BattleAnim_Table_84185F10_035(void) {
     u8 status = D_84195208[D_841951BD][0x26];
-    u8 result = func_80062D98(status);
+    u8 result = Move_GetType(status);
     if (status == 0 || result == 0x13) {
         func_841366C4(D_841951BC, -1);
         if (D_84195208[D_841951BD][0xD] & 4) func_84135B40(0xB6);
@@ -3373,7 +3373,7 @@ void func_8412D6C0(void) {
     }
     slot = (u8)(slot - 1);
     func_84136678(D_841951BC, -1);
-    raw_slot = (s32)func_80062CE0(D_84195208[D_841951BD][slot + 5]);
+    raw_slot = (s32)Move_GetName(D_84195208[D_841951BD][slot + 5]);
     func_8004C54C(0x1E, raw_slot);
     amount = (func_84125080() & 3) + 2;
     if ((D_84195208[D_841951BD][slot + 9] & 0x3F) < amount) {
@@ -4448,7 +4448,7 @@ void BattleAnim_Table_84186004_058(void) {
     if (func_84126374() != 0) {
         return;
     }
-    if (func_80062D5C(field) == 0) {
+    if (Move_GetPower(field) == 0) {
         return;
     }
     if (func_841251CC(field) != 0) {
@@ -5122,7 +5122,7 @@ void func_84131EAC(u8 arg0) {
 
 u8 BattleMove_GetCurrentPriority(u8 side) {
     u8 *table = D_8418545C;
-    s32 effect = func_80062D20(((u8 *)D_841951F8[side])[1]);
+    s32 effect = Move_GetEffect(((u8 *)D_841951F8[side])[1]);
     if (((u8 *)D_841951F8[side])[1] == 233) return 0;
     while (table[0] != 255) {
         if (effect == table[0]) return table[1];
@@ -5337,7 +5337,7 @@ void Battle_ApplyTrappingDamage(void) {
             side = i;
             func_84124E44(side);
             func_84136678(side, -1);
-            func_8004C54C(30, (s32)func_80062CE0(D_84195208[i][28]));
+            func_8004C54C(30, (s32)Move_GetName(D_84195208[i][28]));
             D_84195208[i][27]--;
             if (D_84195208[i][27] > 0) {
             func_84136A9C(side, -1, (s16)-func_84126804(side, func_8412676C(side, 4)), 1);
@@ -5616,7 +5616,7 @@ s32 func_84133304(u8 arg0) {
     if (((unk_D_84195200 *)D_84195200[arg0])->unk_26 == 0) {
         return 1;
     }
-    if (func_80062D20(((u8 *)D_841951F8[other])[1]) == 0x80) {
+    if (Move_GetEffect(((u8 *)D_841951F8[other])[1]) == 0x80) {
         Battle_RunSideCommandSequence(other);
         ((u8 *)D_841951F8[other])[1] = 0;
         if (((unk_D_84195200 *)D_84195200[arg0])->unk_26 == 0) {

@@ -583,7 +583,7 @@ void Pokemon_HealFully(unk_func_80060FF8 *arg0) {
     i = 0;
     do {
         if (p[2] != 0) {
-            p[0x18] = func_80062EB0(p[2], p[0x18]);
+            p[0x18] = Move_GetMaxPp(p[2], p[0x18]);
         }
         i++;
         p++;
@@ -855,7 +855,7 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
             break;
         }
         old_pp = p[0x18];
-        max_pp = func_80062EB0(p[2], old_pp);
+        max_pp = Move_GetMaxPp(p[2], old_pp);
         if ((max_pp & 0x3F) < (old_pp & 0x3F)) {
             p[0x18] = max_pp;
         }
@@ -865,7 +865,7 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     }
     if (mon[2] == 0) {
         mon[2] = ((u8 *)func_80064800(mon[0]))[1];
-        mon[0x18] = func_80062E10(mon[2]);
+        mon[0x18] = Move_GetBasePp(mon[2]);
     }
 }
 

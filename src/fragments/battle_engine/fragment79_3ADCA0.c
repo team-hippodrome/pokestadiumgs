@@ -1172,7 +1172,7 @@ void func_84141768(void *arg0) {
     }
 }
 
-extern s32 func_80062D98(u8);
+extern s32 Move_GetType(u8);
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern s32 Type_IdToChartIndex(s32);
 void func_84141BE0(u8 *arg0)
@@ -1193,7 +1193,7 @@ void func_84141BE0(u8 *arg0)
         move = D_84195208[index][i + 5];
         if ((move != 0) && (color != 0x12))
         {
-          color = Type_IdToChartIndex((u8) func_80062D98((u8) move));
+          color = Type_IdToChartIndex((u8) Move_GetType((u8) move));
         }
         else
         {
@@ -1211,7 +1211,7 @@ void func_84141BE0(u8 *arg0)
 extern u8 *D_841951F8;
 extern s16 D_84186D84;
 extern void func_8413F640(s16, s16, s32);
-extern s32 func_80062D98(u8);
+extern s32 Move_GetType(u8);
 
 // Layout of the Candidate84141D1CParty/Candidate84141D1CPokemon typedefs declared later in
 // this file for BattlePanel_DrawPartyLevelHpColumns; that block is not in scope
@@ -1256,7 +1256,7 @@ void func_84141D1C(u8 *state)
             move = pokemon->moves[i];
         }
         if (move == 0) break;
-        func_8413F640(((unk_3ADCA0 *)state)->unk_0A + D_84186D80, ((unk_3ADCA0 *)state)->unk_0C + D_84186D84 + row_offset, func_80062D98(move));
+        func_8413F640(((unk_3ADCA0 *)state)->unk_0A + D_84186D80, ((unk_3ADCA0 *)state)->unk_0C + D_84186D84 + row_offset, Move_GetType(move));
         row_offset = row_offset + 23;
     }
 }
@@ -1264,7 +1264,7 @@ void func_84141D1C(u8 *state)
 
 /* mkdraft:func_84141F20 begin */
 extern void func_84141D1C(u8 *);
-extern s32 func_80062D98(u8);
+extern s32 Move_GetType(u8);
 
 
 void func_84141F20(u8 *arg0)
@@ -1288,7 +1288,7 @@ void func_84141F20(u8 *arg0)
                     move = D_84195208[index][i + 5];
                     func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C44[i],
                                   ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C4C[i],
-                                  func_80062D98(move));
+                                  Move_GetType(move));
                 }
                 break;
 
@@ -1296,7 +1296,7 @@ void func_84141F20(u8 *arg0)
                 move = (((unk_3ADCA0 *)arg0)->unk_04 + D_84195208[index])[5];
                 func_8413F640(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C9C,
                               ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CA0,
-                              func_80062D98(move));
+                              Move_GetType(move));
                 break;
 
             case 13:
@@ -1572,7 +1572,7 @@ void func_84142F0C(u8 *arg0) {
     func_8413F390(((unk_3ADCA0 *)arg0)->unk_0A + D_84186BE8, var_s0, 0, *(u16 *)(sp20 + 8));
 }
 
-extern u8 func_80062EB0(u8, u8);
+extern u8 Move_GetMaxPp(u8, u8);
 extern void ParticleGfx_SetPrimColor_fragment79(u8 r, u8 g, u8 b, u8 a);
 extern void func_8413F32C(s16 arg0, s16 arg1, u8 arg2);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1600,16 +1600,16 @@ void func_841430D0(u8 *arg0) {
         sy = y;
         func_8413F498((s16)(((unk_3ADCA0 *)arg0)->unk_0A + *x1), sy, 0, (*table)[i + 9] & 0x3F);
         func_8413F32C((s16)(((unk_3ADCA0 *)arg0)->unk_0A + *x2), sy, 0xA);
-        func_8413F390((s16)(((unk_3ADCA0 *)arg0)->unk_0A + *x3), sy, 0, func_80062EB0(color, (*table)[i + 9]) & 0x3F);
+        func_8413F390((s16)(((unk_3ADCA0 *)arg0)->unk_0A + *x3), sy, 0, Move_GetMaxPp(color, (*table)[i + 9]) & 0x3F);
         ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
         i++;
     } while (i != 4);
 }
 
 /* mkdraft:func_8414327C begin */
-extern u8 func_80062D5C(u8);
-extern u8 func_80062DD4(u8);
-extern u8 func_80062EB0(u8, u8);
+extern u8 Move_GetPower(u8);
+extern u8 Move_GetAccuracy(u8);
+extern u8 Move_GetMaxPp(u8, u8);
 extern void ParticleGfx_SetPrimColor_fragment79(u8, u8, u8, u8);
 extern void func_8413F32C(s16, s16, u8);
 extern void func_8413F390(s16, s16, s16, u16);
@@ -1632,10 +1632,10 @@ void func_8414327C(u8 *arg0) {
     ParticleGfx_SetPrimColor_fragment79(D_84186F94[0], D_84186F94[1], D_84186F94[2], 0xFF);
     func_8413F498(((Unk8414327C *)arg0)->unkA + D_84186CA4, y, 0, pp & 0x3F);
     func_8413F32C(((Unk8414327C *)arg0)->unkA + D_84186CA8, y, 10);
-    func_8413F390(((Unk8414327C *)arg0)->unkA + D_84186CAC, y, 0, func_80062EB0(move, pp) & 0x3F);
+    func_8413F390(((Unk8414327C *)arg0)->unkA + D_84186CAC, y, 0, Move_GetMaxPp(move, pp) & 0x3F);
     ParticleGfx_SetPrimColor_fragment79(0xFF, 0xFF, 0xFF, 0xFF);
     x = ((Unk8414327C *)arg0)->unkA + D_84186CB0;
-    power = func_80062D5C(move);
+    power = Move_GetPower(move);
     if (power < 2) {
         func_8413F32C(x - 18, ((Unk8414327C *)arg0)->unkC + D_84186CB4, 12);
         func_8413F32C(x - 12, ((Unk8414327C *)arg0)->unkC + D_84186CB4, 12);
@@ -1643,7 +1643,7 @@ void func_8414327C(u8 *arg0) {
     } else {
         func_8413F498(x, ((Unk8414327C *)arg0)->unkC + D_84186CB4, 0, power);
     }
-    func_8413F498((s16)x, y, 0, func_8413E840((f32)func_80062DD4(move) * 100.0f / 255.0f));
+    func_8413F498((s16)x, y, 0, func_8413E840((f32)Move_GetAccuracy(move) * 100.0f / 255.0f));
 }
 /* mkdraft:func_8414327C end */
 
@@ -1719,7 +1719,7 @@ extern void func_8413F32C(s16,s16,u8);
 extern void func_8413F390(s16, s16, s16, u16);
 extern void func_8413F498(s16,s16,s16,u16);
 extern void ParticleGfx_SetPrimColor_fragment79(u8,u8,u8,u8);
-extern u8 func_80062EB0(u8,u8);
+extern u8 Move_GetMaxPp(u8,u8);
 void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
     u8 side;
     u16 y;
@@ -1751,7 +1751,7 @@ void BattlePanel_DrawSelectedLevelHpAndPp(u8 *state) {
         y = ((unk_3ADCA0 *)state)->unk_0C + D_84186D84 + row_offset;
         func_8413F498(((unk_3ADCA0 *)state)->unk_0A + D_84186D88, y, 0, move_pp & 63);
         func_8413F32C(((unk_3ADCA0 *)state)->unk_0A + D_84186D8C, y, 10);
-        func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D90, y, 0, func_80062EB0(move_id,move_pp) & 63);
+        func_8413F390(((unk_3ADCA0 *)state)->unk_0A + D_84186D90, y, 0, Move_GetMaxPp(move_id,move_pp) & 63);
         row_offset = row_offset + 23;
     }
     ParticleGfx_SetPrimColor_fragment79(255,255,255,255);
@@ -1889,7 +1889,7 @@ void func_841440B4(void *arg0) {
 }
 
 extern u8 *D_841951F8;
-extern s32 func_80062CE0(u8);
+extern s32 Move_GetName(u8);
 extern u8 *func_8413D29C(u8);
 
 
@@ -1915,12 +1915,12 @@ void func_84144118(u8 *arg0) {
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        Font_PrintfAligned(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C7C[i], ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C84[i], 1, func_80062CE0(move_id));
+        Font_PrintfAligned(((unk_3ADCA0 *)arg0)->unk_0A + D_84186C7C[i], ((unk_3ADCA0 *)arg0)->unk_0C + D_84186C84[i], 1, Move_GetName(move_id));
     }
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
 }
 
-extern s32 func_80062CE0(u8);
+extern s32 Move_GetName(u8);
 extern s32 func_8413E490(u8);
 extern void Font_DrawString(void *, s32, s32, s32, s32);
 void func_841442BC(void *arg0)
@@ -1931,7 +1931,7 @@ void func_841442BC(void *arg0)
 
     index = ((u8 *)arg0)[1];
     id = (((unk_3ADCA0 *)arg0)->unk_04 + D_84195208[index])[5];
-    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CB8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CBC, func_80062CE0(id), 1);
+    Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)arg0)->unk_0A + D_84186CB8, ((unk_3ADCA0 *)arg0)->unk_0C + D_84186CBC, Move_GetName(id), 1);
     Font_SetActive(1, 0);
     text = func_8413E490(id);
     Font_SetLineHeight(D_84186CD0);
@@ -2003,7 +2003,7 @@ void func_84144514(void *arg0) {
 /* mkdraft:func_84144634 begin */
 extern u8 *D_841951F8;
 extern void Font_DrawString(void *, s32, s32, s32, s32);
-extern s32 func_80062CE0(u8);
+extern s32 Move_GetName(u8);
 
 // Draws the selected party Pokemon panel: the text blob at pokemon+0x34, one
 // row per move slot, then the name label and image at +1,+1 in dark gray and
@@ -2030,7 +2030,7 @@ void func_84144634(u8 *state) {
         } else {
             move = pokemon->moves[i];
         }
-        Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)state)->unk_0A + D_84186DA8, ((unk_3ADCA0 *)state)->unk_0C + D_84186DAC + row, func_80062CE0(move), 1);
+        Font_DrawString(D_8419A0B0, ((unk_3ADCA0 *)state)->unk_0A + D_84186DA8, ((unk_3ADCA0 *)state)->unk_0C + D_84186DAC + row, Move_GetName(move), 1);
         row = row + 23;
     }
     Font_SetActive(1, 0);

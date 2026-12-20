@@ -222,9 +222,9 @@ extern s8 *Font_MeasureString(s32, s8, s8 *);
 extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 // Draws the move summary panel: the move name (Text_GetString table 0x26), a 0..100
-// value derived from func_80062DD4(move) * 100 / 255, a color that func_88000510
-// builds from func_80062D98(move) and func_880006E0 draws, and the effect string
-// from func_80062CE0(move). The move ID is read from the per-Pokemon move table
+// value derived from Move_GetAccuracy(move) * 100 / 255, a color that func_88000510
+// builds from Move_GetType(move) and func_880006E0 draws, and the effect string
+// from Move_GetName(move). The move ID is read from the per-Pokemon move table
 // (move IDs at +2, as in func_88800D34), indexed by the s8 at 0x26 of D_88804050
 // for state 1 and by the s16 at 0x24 for state 2.
 
@@ -254,7 +254,7 @@ void func_88800714(void) {
     //!bug: only state 1 and state 2 assign sp43. Any other state falls through and the
     // test below reads the uninitialized stack slot (retail `lbu t5,0x43(sp)`).
     if (((s32)sp43 > 0) && ((s32)sp43 < 252)) {
-        sp3E = func_80062D5C(sp43);
+        sp3E = Move_GetPower(sp43);
         Font_ResetDrawState();
         Font_SetLineHeight(0x14);
         func_880006BC(&D_88005FA0);
@@ -266,16 +266,16 @@ void func_88800714(void) {
             Font_PrintfAligned(0x12F, 0x117, 0, "%s%3d", Text_GetString(0x26, 0x16), (s32)sp3E);
         }
         Font_PrintfAligned(0x1AD, 0x117, 0, "%s%3d", Text_GetString(0x26, 0x17),
-            (s32)(((f32)(func_80062DD4(sp43) * 100) / 255.0f) +
-                (((f32)(func_80062DD4(sp43) * 100) / 255.0f) > 0.0f ? 0.5f : -0.5f)));
+            (s32)(((f32)(Move_GetAccuracy(sp43) * 100) / 255.0f) +
+                (((f32)(Move_GetAccuracy(sp43) * 100) / 255.0f) > 0.0f ? 0.5f : -0.5f)));
         Font_DrawString(D_8800687C, 0x12F, 0x12F, Text_GetString(7, (s32)sp43 - 1), 1);
-        sp3F = func_80062D98(sp43);
+        sp3F = Move_GetType(sp43);
         func_880006E0(func_88000510((struct Color88800DC0 *)&sp40, (s8)sp3F));
         // Message 0x1BB, plus the byte at 0x78 of D_8800687C twice: once through
         // Font_MeasureString and once directly.
         Font_DrawString(D_8800687C, (s32)(*(s8 *)(D_8800687C + 0x78) + Font_MeasureString(0, *(s8 *)(D_8800687C + 0x78), sp44)) + 0x1BB, 0x103, func_80063270(sp3F), 1);
         Font_SetActive(8, 0);
-        Font_DrawString(D_8800687C, 0x12F, 0xFF, func_80062CE0(sp43), 1);
+        Font_DrawString(D_8800687C, 0x12F, 0xFF, Move_GetName(sp43), 1);
         Font_DrawQueuedItems();
     }
 }
@@ -315,7 +315,7 @@ void func_88800D34(s8 slot) {
     // Byte arrays indexed by move slot: move IDs at +2, PP bytes at +0x18 (low 6 bits = current PP).
     if ((D_880068B0 + 2)[slot] != 252) {
         func_88000FC4(273, slot * 27 + 259, 1, 1, (D_880068B0 + 0x18)[slot] & 0x3F,
-                      func_80062EB0((D_880068B0 + 2)[slot], (D_880068B0 + 0x18)[slot]) & 0x3F);
+                      Move_GetMaxPp((D_880068B0 + 2)[slot], (D_880068B0 + 0x18)[slot]) & 0x3F);
     }
 }
 
@@ -331,13 +331,13 @@ void func_88800DC0(s8 index, u8 alpha) {
         return;
     }
     move = (D_880068B0 + 2)[index];
-    func_88000510(&color, move == 252 ? 0 : func_80062D98(move));
+    func_88000510(&color, move == 252 ? 0 : Move_GetType(move));
     if (alpha == 255) {
         func_880006E0(&color);
     } else {
         func_8004972C(color.red, color.green, color.blue, alpha);
     }
-    Font_DrawString(D_8800687C, 0x87, index * 27 + 0x100, move == 252 ? Text_GetString(0x26, 0x2A) : func_80062CE0(move), 1);
+    Font_DrawString(D_8800687C, 0x87, index * 27 + 0x100, move == 252 ? Text_GetString(0x26, 0x2A) : Move_GetName(move), 1);
 }
 
 void func_88800EC8(s8 arg0) {
@@ -348,7 +348,7 @@ void func_88800EC8(s8 arg0) {
     if (value == 252) {
         D_88804050[0x29] = 19;
     } else {
-        D_88804050[0x29] = func_80062D98(value);
+        D_88804050[0x29] = Move_GetType(value);
     }
 
     if (((s8 *)D_88804050)[0x28] != ((s8 *)D_88804050)[0x29]) {
@@ -986,7 +986,7 @@ void func_88802DCC(s32 mode, u8 *pokemon, void (*open)(void), void (*draw)(void)
         for (i = 0; i < 4; i++) {
             if (pokemon[i + 2] == 0) break;
             if (pokemon[i + 2] == 252) strings[i] = Text_GetString(38, 42);
-            else strings[i] = func_80062CE0(pokemon[i + 2]);
+            else strings[i] = Move_GetName(pokemon[i + 2]);
         }
         *(s16 *)(D_88804050 + 0x3B4) = func_88002958((u8 **)strings, i, 8, 1) + 24;
         *(void **)(D_88804050 + 0x58) = swap;

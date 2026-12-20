@@ -140,8 +140,8 @@ void MovePools_ClassifyCandidate_fragment86(u8 move, u8 *mon) {
     u8 effectiveness;
     u8 selected;
 
-    effect = func_80062D20(move);
-    move_type = func_80062D98(move);
+    effect = Move_GetEffect(move);
+    move_type = Move_GetType(move);
     first_type = Pokemon_GetType1(mon[0]);
     second_type = Pokemon_GetType2(mon[0]);
     effectiveness = func_80063454(move_type, first_type, second_type, 1);
@@ -316,7 +316,7 @@ void MoveSelection_AssignThree_fragment86(u8 *mon, u8 *other) {
     }
     p = mon;
     for (i = 0; i != 3; i++) {
-        result = func_80062E10(p[2]);
+        result = Move_GetBasePp(p[2]);
         p++;
         p[23] = result;
     }

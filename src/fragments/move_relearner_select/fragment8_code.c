@@ -19,7 +19,7 @@
 extern void _bzero(void *, s32);
 extern void _bzero(void *, s32);
 
-extern s32 func_80062CE0(u8);
+extern s32 Move_GetName(u8);
 
 s32 func_82F00020(u32 arg0) {
     switch (arg0) {
@@ -168,8 +168,8 @@ s32 func_82F00460(u8 *arg0) {
 
 void func_82F00580(u8 *arg0) {
     // FAKE: the comma expression puts arg0 second in the addu; diff score 10 without it.
-    func_8004C54C(65, func_80062CE0((arg0[0xECF] + (0, arg0))[0xED0]));
-    func_8004C54C(66, func_80062CE0(((u8(*)[0x58])arg0)[arg0[0xECE]][arg0[0xED0] - 31]));
+    func_8004C54C(65, Move_GetName((arg0[0xECF] + (0, arg0))[0xED0]));
+    func_8004C54C(66, Move_GetName(((u8(*)[0x58])arg0)[arg0[0xECE]][arg0[0xED0] - 31]));
 }
 
 void func_82F005F8(void *arg0, s32 arg1) {
@@ -420,7 +420,7 @@ u8 *func_82F00C2C(u8 *pokemon) {
 
 extern void WidgetResources_DrawRecords(s32, s32, s32);
 extern void WidgetResources_DrawSelection(s32, s32, s32);
-extern s32 func_80062D98(u8);
+extern s32 Move_GetType(u8);
 extern u8 *func_81602C68(s32);
 extern void func_818006FC(s32, s32, s32, f32);
 // FAKE: Icon_Draw is void in src/4CC20.c; an int-returning declaration keeps $v0 busy after
@@ -450,7 +450,7 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
         gSPDisplayList(D_800D0510++, D_80094E38);
         gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, (u32)(255.0f * fade));
         for (i = 0; i < 4; i++) {
-            alpha = func_80062D98(mon[2 + i]);
+            alpha = Move_GetType(mon[2 + i]);
             if (mon[2 + i] != 0) {
                 Texture_Draw(x + 0xC, y + i * 26 + 0x70, (s32)func_82F00020(alpha), 0, 0);
             }
@@ -473,13 +473,13 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
         Font_SetActive(4, 1);
         for (i = 0; i < 4; i++) {
             if (mon[2 + i] > 0) {
-                rgb = func_81602C68(func_80062D98(mon[2 + i]));
+                rgb = func_81602C68(Move_GetType(mon[2 + i]));
                 if (*(s32 *)(entry + 0x20) != 0 && (i + 1) == arg1[0xED0]) {
                     func_8004972C(0xFF, 0xFF, 0, alpha);
                 } else {
                     func_8004972C(rgb[0], rgb[1], rgb[2], alpha);
                 }
-                Font_Printf(x + 0x24, y + i * 26 + 0x72, func_80062CE0(mon[2 + i]));
+                Font_Printf(x + 0x24, y + i * 26 + 0x72, Move_GetName(mon[2 + i]));
             }
         }
         func_8004972C(0xFF, 0xFF, 0xFF, alpha);
@@ -536,13 +536,13 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
         if (!arg1) {}
         if (!arg1) {}
         if (move[3793] > 0) {
-            color = func_81602C68(func_80062D98(move[3793]));
+            color = func_81602C68(Move_GetType(move[3793]));
             if (*(s32 *)(entry + 32) && i + 1 == arg1[3791]) {
                 func_8004972C(255, 255, 0, (s32)((f32)255.0 * fade));
             } else {
                 func_8004972C(color[0], color[1], color[2], alpha);
             }
-            Font_Printf(x, y, func_80062CE0(move[3793]));
+            Font_Printf(x, y, Move_GetName(move[3793]));
         }
     }
     Font_DrawQueuedItems();
@@ -550,7 +550,7 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     gSPDisplayList((*display)++, D_80094E38);
     gDPSetEnvColor((*display)++, 255, 255, 255, (u32)alpha_float);
     for (i = 0, move = arg1; i != 14; i++, move++) {
-        type = func_80062D98(move[3793]);
+        type = Move_GetType(move[3793]);
         x = (i % 2) * 168;
         x += arg2[0] + 12;
         y = (i / 2) * 26;
@@ -563,8 +563,8 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     gSPDisplayList(D_800D0510++, D_80094F50);
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
-extern s32 func_80062D5C(u8);
-extern u32 func_80062DD4(u8);
+extern s32 Move_GetPower(u8);
+extern u32 Move_GetAccuracy(u8);
 void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     f32 pct;
     s32 level;
@@ -572,7 +572,7 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     u8 *rgb;
     s32 alpha;
 
-    level = func_80062D5C((u8)arg2);
+    level = Move_GetPower((u8)arg2);
 
     if (arg2 == 0) {
         return;
@@ -580,15 +580,15 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     if (arg3 < 0.01) {
         return;
     }
-    rgb = func_81602C68(func_80062D98((u8)arg2));
+    rgb = func_81602C68(Move_GetType((u8)arg2));
     Font_ResetDrawState();
     Font_SetActive(8, 0);
     alpha = 255.0f * arg3;
     func_8004972C(rgb[0], rgb[1], rgb[2], alpha);
-    Font_Printf(x + 0xB, y + 0xB, func_80062CE0((u8)arg2));
+    Font_Printf(x + 0xB, y + 0xB, Move_GetName((u8)arg2));
     Font_SetActive(4, 0);
     w = Font_MeasureTextExtent(4, 0, "%s%s", Text_GetString(0xD, 1), Text_GetString(0xD, 0x16));
-    Font_Printf(x + w + 0x97, y + 0xF, func_80063270(func_80062D98((u8)arg2)));
+    Font_Printf(x + w + 0x97, y + 0xF, func_80063270(Move_GetType((u8)arg2)));
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
     Font_Printf(x + 0x97, y + 0xF, "%s%s", Text_GetString(0xD, 1), Text_GetString(0xD, 0x16));
     if (level < 2) {
@@ -596,7 +596,7 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
     } else {
         Font_Printf(x + 0xB, y + 0x23, "%s%s%3d", Text_GetString(0xD, 0xF), Text_GetString(0xD, 0x16), level);
     }
-    pct = func_80062DD4((u8)arg2) * 100.0f / 255.0f;
+    pct = Move_GetAccuracy((u8)arg2) * 100.0f / 255.0f;
     Font_Printf(x + 0x89, y + 0x23, "%s%s%3.0f", Text_GetString(0xD, 0x10), Text_GetString(0xD, 0x16), pct);
     Font_SetLineHeight(0x14);
     Font_Printf(x + 0xB, y + 0x3B, Text_GetString(7, arg2 - 1));

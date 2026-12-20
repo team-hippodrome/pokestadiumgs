@@ -1028,9 +1028,9 @@ void func_8820B124(void) {
             } else {
                 func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);
             }
-            func_880006E0(func_88000510(color, entry[2] == 0xFC ? 0 : func_80062D98(entry[2])));
+            func_880006E0(func_88000510(color, entry[2] == 0xFC ? 0 : Move_GetType(entry[2])));
             Font_DrawString((u8 *)D_8800687C, 0x130, y,
-                entry[2] == 0xFC ? (const char *)Text_GetString(0x20, 0x17) : (const char *)func_80062CE0(entry[2]), 1);
+                entry[2] == 0xFC ? (const char *)Text_GetString(0x20, 0x17) : (const char *)Move_GetName(entry[2]), 1);
         }
         i = 0;
         func_88000488((s32 *)((u8 *)D_88234700 + 0x84), 0);

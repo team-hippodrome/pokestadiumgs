@@ -499,13 +499,13 @@ void func_88217F70(s16 x, s16 y, u8 move, u8 alpha) {
     if (alpha == 0 || move == 0) {
         return;
     }
-    func_88000510(&color, move == 252 ? 0 : func_80062D98(move));
+    func_88000510(&color, move == 252 ? 0 : Move_GetType(move));
     if (alpha == 255) {
         func_880006E0(&color);
     } else {
         func_8004972C(color.red, color.green, color.blue, alpha);
     }
-    Font_DrawString((u8 *)D_8800687C, x + 5, y + 2, (const char *)(move == 252 ? Text_GetString(0x45, 0x13) : func_80062CE0(move)), 1);
+    Font_DrawString((u8 *)D_8800687C, x + 5, y + 2, (const char *)(move == 252 ? Text_GetString(0x45, 0x13) : Move_GetName(move)), 1);
 }
 
 s32 func_88218064(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {

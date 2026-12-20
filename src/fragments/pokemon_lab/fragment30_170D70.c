@@ -75,7 +75,7 @@ void func_881038A0(void) {
         // advances the function's temp-register counter by one, which is what the target's
         // tail needs (li t3,0x7d0 ... lbu t6,0x1d ... li t7,0x7f); without it every tail
         // temporary shifts down one register (diff score 90).
-        mon[i + 0x18] = func_80062E10(mon[i + 2]) & 0xFF;
+        mon[i + 0x18] = Move_GetBasePp(mon[i + 2]) & 0xFF;
     }
     func_80035700(guRandom() + osGetCount());
     *(u16 *)(mon + 0x16) = func_8003570C();

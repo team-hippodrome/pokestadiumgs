@@ -99,9 +99,9 @@ u32 Announcer_EstimateMoveDamage(u8 arg0, u32 arg1) {
     own = D_800D1B88[arg0];
     other = D_800D1B88[arg0 ^ 1];
     arg1 = (u8)arg1;
-    effect = func_80062D20(arg1);
-    base_power = func_80062D5C(arg1);
-    type = func_80062D98(arg1);
+    effect = Move_GetEffect(arg1);
+    base_power = Move_GetPower(arg1);
+    type = Move_GetType(arg1);
     if (type >= 20) {
         special = 1;
     }
@@ -2882,7 +2882,7 @@ extern s16 D_80091B10;
 extern u8 D_800D1AD2;
 extern u8 D_80091DB4[], D_80091EA0[], D_80091E90[], D_80091DFC[];
 extern u8 D_80091E98[], D_80091DD0[], D_80091E04[], D_80092010[], D_80091F90[];
-u8 func_80062D20(u8 arg0);
+u8 Move_GetEffect(u8 arg0);
 
 
 /* Plays the move sound for move arg1 by species arg2 on side arg0 with sound kind arg3, and updates
@@ -2918,7 +2918,7 @@ void Announcer_CallMove(u8 arg0, s32 arg1, u32 arg2, u32 arg3) {
             } else {
                 percent = 0x64;
             }
-            ret = func_80062D20(arg1);
+            ret = Move_GetEffect(arg1);
             switch (ret) {
                 case 0x1D:
                 case 0x2C:

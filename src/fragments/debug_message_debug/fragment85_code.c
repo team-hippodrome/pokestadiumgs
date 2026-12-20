@@ -680,7 +680,7 @@ void func_8FD01B90(void) {
     best_i = 1;
     i = 1;
     while (i < 252) {
-        value = (s32)func_80062CE0(i);
+        value = (s32)Move_GetName(i);
         value = Font_MeasureTextExtent(2, -1, (const char *)value);
         if (best < value) {
             best = value;
@@ -689,9 +689,9 @@ void func_8FD01B90(void) {
         i += 1;
     }
     i = (u8)best_i;
-    value = (s32)func_80062CE0(i);
+    value = (s32)Move_GetName(i);
     func_8004C54C(29, value);
-    value = (s32)func_80062CE0(i);
+    value = (s32)Move_GetName(i);
     best_i = 1;
     func_8004C54C(30, value);
     i = 1;

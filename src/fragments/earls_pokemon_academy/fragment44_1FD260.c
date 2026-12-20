@@ -1256,7 +1256,7 @@ void func_8AF124A8(s16 category) {
         do { } while (0);
         if (id == -1) break;
         destination[0] = id;
-        destination[1] = func_8AF01530(func_80062D98((u8)id));
+        destination[1] = func_8AF01530(Move_GetType((u8)id));
         entry++;
         destination += 4;
         count++;
@@ -1289,7 +1289,7 @@ u8 *func_8AF125D0(s16 category) {
     for (index = 0; index != 250; index++) {
         id = D_8AF31C48[index];
         saved = id;
-        mapped = func_8AF01530(func_80062D98(id));
+        mapped = func_8AF01530(Move_GetType(id));
         if (id == 0xA5) {
             continue;
         }
@@ -1318,7 +1318,7 @@ u8 *func_8AF1271C(u8 *output, s16 *table, u16 mask) { \
         id = *entry;
         if (table[id - 1] & mask) {
             destination[0] = id;
-            destination[1] = func_8AF01530(func_80062D98(id));
+            destination[1] = func_8AF01530(Move_GetType(id));
             destination += 4;
             count++;
         }
@@ -1405,10 +1405,10 @@ void func_8AF12A4C(u8 *record) {
     D_8AF31178->unk_32 = texture_index;
     D_8AF3117C->unk_30 = 7;
     D_8AF3117C->unk_32 = texture_index;
-    D_8AF316B2[0] = func_80062D5C(id);
-    D_8AF316B2[1] = func_80062E10(id);
-    rate = func_80062DD4(id);
-    D_8AF316B4 = (s32)((((func_80062DD4(id) * 100.0f / 255.0f) > 0.0f) ? 0.5f : -0.5f) +
+    D_8AF316B2[0] = Move_GetPower(id);
+    D_8AF316B2[1] = Move_GetBasePp(id);
+    rate = Move_GetAccuracy(id);
+    D_8AF316B4 = (s32)((((Move_GetAccuracy(id) * 100.0f / 255.0f) > 0.0f) ? 0.5f : -0.5f) +
                       (rate * 100.0f / 255.0f));
     sprintf(D_8AF312A0, D_8AF29740, D_8AF316B2[1]);
     sprintf(D_8AF313A0, D_8AF29744, D_8AF316B4);

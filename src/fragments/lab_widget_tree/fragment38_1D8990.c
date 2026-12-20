@@ -86,8 +86,8 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     y = pane->y + 165;
     for (i = 0; i < pane->count; i++, y += 26) {
         move = pane->pokemon[i + 2];
-        func_880006E0(func_88000510(&color, move == 252 ? 0 : func_80062D98(move)));
-        names[i] = move == 252 ? Text_GetString(69, 19) : (const char *)func_80062CE0(move);
+        func_880006E0(func_88000510(&color, move == 252 ? 0 : Move_GetType(move)));
+        names[i] = move == 252 ? Text_GetString(69, 19) : (const char *)Move_GetName(move);
         Font_DrawString(D_8800687C, pane->x + 354, y, names[i], 1);
     }
     func_880006E0(&D_88005FA0);
@@ -97,7 +97,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     Font_DrawString(D_8800687C, x, y, header, 1);
     move = pane->pokemon[pane->selected + 2];
     if (move != 252) {
-        value = func_80062D5C(move);
+        value = Move_GetPower(move);
         y += 20;
         if (value == 0 || value == 1) {
             Font_PrintfAligned(x, y, 0, D_88904170, Text_GetString(69, 3), Text_GetString(69, 5));
@@ -106,9 +106,9 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
         }
         y += 20;
         Font_PrintfAligned(x, y, 0, D_88904180, Text_GetString(69, 4),
-            (s32)((func_80062DD4(move) * 100) / 255.0f +
-                (0.0f < (func_80062DD4(move) * 100) / 255.0f ? 0.5f : -0.5f)));
-        type = func_80062D98(move);
+            (s32)((Move_GetAccuracy(move) * 100) / 255.0f +
+                (0.0f < (Move_GetAccuracy(move) * 100) / 255.0f ? 0.5f : -0.5f)));
+        type = Move_GetType(move);
         func_880006E0(func_88000510(&color, type));
     }
     Font_DrawString(D_8800687C, x + *(s8 *)(D_8800687C + 120) + Font_MeasureString(0, *(s8 *)(D_8800687C + 120), header), pane->y + 277,
@@ -120,7 +120,7 @@ void LabPC_DrawMoveDetails(LabPCControllerMovePane *pane) {
     for (i = 0; i < pane->count; i++, y += 26) {
         if (pane->pokemon[i + 2] != 252) {
             TextureFont_Printf(pane->x + 494, y, 0, D_88904188,
-                func_80062EB0(pane->pokemon[i + 2], pane->pokemon[i + 24]) & 63);
+                Move_GetMaxPp(pane->pokemon[i + 2], pane->pokemon[i + 24]) & 63);
         }
     }
     func_880009A8(*(s32 *)(pane->window + 44), pane->x + 354,
