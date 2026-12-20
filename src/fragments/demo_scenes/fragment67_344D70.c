@@ -237,7 +237,7 @@ s32 func_82908A54(s32 arg0, s32 arg1) {
     main_pool_push_state(0x454E44);
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
-    func_80047588(6, 0);
+    Font_Init(6, 0);
     func_8004C09C(0x21);
     func_8004C8C0(0xC1);
     func_8004DDF4(0xA6);
@@ -544,26 +544,26 @@ void func_8290954C(void) {
         if (val > 0 && D_8291B880[i].unk_00 == 1) {
             if (i == 0) {} // FAKE: dead compare that fixes the loop register allocation; diff score 268 without it.
             str = func_8004B7A4(val);
-            halfW = func_80049148(4, 0, str) / 2;
-            func_800498C4();
-            func_800496A4(4, 0);
+            halfW = Font_MeasureTextExtent(4, 0, str) / 2;
+            Font_ResetDrawState();
+            Font_SetActive(4, 0);
             gSPDisplayList(D_800D0510++, D_82912F18);
             gDPPipeSync(D_800D0510++);
             gDPSetEnvColor(D_800D0510++, (u8)((f32 *)D_8291B880[i].unk_08)[4], (u8)((f32 *)D_8291B880[i].unk_08)[5], (u8)((f32 *)D_8291B880[i].unk_08)[6], 255);
             gDPSetPrimColor(D_800D0510++, 0, 0, (u8)((f32 *)D_8291B880[i].unk_08)[0], (u8)((f32 *)D_8291B880[i].unk_08)[1], (u8)((f32 *)D_8291B880[i].unk_08)[2], (u8)((f32 *)D_8291B880[i].unk_08)[3]);
-            func_800495BC(D_82913784[id][0] - halfW, D_82913784[id][1] - 8, "%s", str);
-            func_800499EC();
-            func_800498C4();
-            func_800496A4(4, 0);
+            Font_Printf(D_82913784[id][0] - halfW, D_82913784[id][1] - 8, "%s", str);
+            Font_DrawQueuedItems();
+            Font_ResetDrawState();
+            Font_SetActive(4, 0);
             gSPDisplayList(D_800D0510++, D_82912F48);
             gDPPipeSync(D_800D0510++);
             gDPSetEnvColor(D_800D0510++, (u8)((f32 *)D_8291B880[i].unk_08)[11], (u8)((f32 *)D_8291B880[i].unk_08)[12], (u8)((f32 *)D_8291B880[i].unk_08)[13], 255);
             gDPSetPrimColor(D_800D0510++, 0, 0, (u8)((f32 *)D_8291B880[i].unk_08)[7], (u8)((f32 *)D_8291B880[i].unk_08)[8], (u8)((f32 *)D_8291B880[i].unk_08)[9], (u8)((f32 *)D_8291B880[i].unk_08)[10]);
-            func_800495BC(D_82913784[id][0] - halfW - (s16)(D_8291B880[i].unk_04 * 1.2f), D_82913784[id][1] - 8, "%s", str);
-            func_800495BC(D_82913784[id][0] + (s16)(D_8291B880[i].unk_04 * 1.2f) - halfW, D_82913784[id][1] - 8, "%s", str);
-            func_800495BC(D_82913784[id][0] - halfW, D_82913784[id][1] - (s16)D_8291B880[i].unk_04 - 8, "%s", str);
-            func_800495BC(D_82913784[id][0] - halfW, D_82913784[id][1] + (s16)D_8291B880[i].unk_04 - 8, "%s", str);
-            func_800499EC();
+            Font_Printf(D_82913784[id][0] - halfW - (s16)(D_8291B880[i].unk_04 * 1.2f), D_82913784[id][1] - 8, "%s", str);
+            Font_Printf(D_82913784[id][0] + (s16)(D_8291B880[i].unk_04 * 1.2f) - halfW, D_82913784[id][1] - 8, "%s", str);
+            Font_Printf(D_82913784[id][0] - halfW, D_82913784[id][1] - (s16)D_8291B880[i].unk_04 - 8, "%s", str);
+            Font_Printf(D_82913784[id][0] - halfW, D_82913784[id][1] + (s16)D_8291B880[i].unk_04 - 8, "%s", str);
+            Font_DrawQueuedItems();
         }
     }
 }

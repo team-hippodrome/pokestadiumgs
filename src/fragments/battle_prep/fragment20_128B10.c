@@ -542,7 +542,7 @@ void RecordNames_LoadSelectedOrDefaultSlots(u8 *context) {
     } while (index != 2);
 }
 
-extern void func_80049C70(s32 *, s32 *, void *);
+extern void Text_GetFaceTagArgs(s32 *, s32 *, void *);
 void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
     s32 index;
     s32 width;
@@ -565,7 +565,7 @@ void RecordText_SelectAndMeasure(void *context, u8 records[][152]) {
         if (resource != 0) {
             *(s16 *)(cursor + 56) = text_id;
             dimensions = (u8 *)context + index * 4;
-            func_80049C70(&width, &height, resource);
+            Text_GetFaceTagArgs(&width, &height, resource);
             *(s16 *)(dimensions + 88) = width;
             *(s16 *)(dimensions + 90) = height;
         }
@@ -1113,7 +1113,7 @@ void func_82602E14(void *arg0) {
         resource = func_8004C874(record[3] + 0x4C, selection);
         if (resource != 0) {
             *(s16 *)((u8 *)arg0 + 0x38 + i * 2) = selection;
-            func_80049C70(&width, &height, resource);
+            Text_GetFaceTagArgs(&width, &height, resource);
             *(s16 *)((u8 *)arg0 + 0x58 + i * 4) = width;
             *(s16 *)((u8 *)arg0 + 0x5A + i * 4) = height;
         }

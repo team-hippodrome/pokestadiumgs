@@ -328,9 +328,9 @@ void func_8AF25028(void) {
  void *child3;
  void *eye;
  func_8004C8C0(190);func_8004C8C0(187);
- func_800476A0(D_8AF3A3A0,2);func_800476FC(D_8AF3A3A0,2);
- func_80047738(0,func_8004C990(190,0),0,0);
- func_80047738(1,func_8004C990(187,1),0,0);
+ Font_ClearItemGroups(D_8AF3A3A0,2);Font_SetItemGroups(D_8AF3A3A0,2);
+ Font_SetItemGroupAsset(0,func_8004C990(190,0),0,0);
+ Font_SetItemGroupAsset(1,func_8004C990(187,1),0,0);
  func_8AF00504(206);func_8AF00504(155);
  resource=func_8AF003A8(206);
  func_8AC04744(D_8AF3A6E8,resource,0x77696E5F,0x6D73675F);

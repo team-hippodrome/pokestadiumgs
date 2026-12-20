@@ -484,7 +484,7 @@ void func_841359D0(void) {
         return;
     }
 }
-extern s32 func_800472E0(u8 *);
+extern s32 Text_CountLines(u8 *);
 extern void *func_8004C8A0(void *, s32, s32, s32);
 void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
     u8 *part;
@@ -494,7 +494,7 @@ void BattleSnapshot_AppendText(u8 *snapshot, u16 text_id) {
     if (snapshot[0x1EA] + 1 < 4) {
         text = func_8004C874(0x10, text_id);
 
-        if (part[0x183] + (lines = func_800472E0(text)) < 4) {
+        if (part[0x183] + (lines = Text_CountLines(text)) < 4) {
             *(u16 *)(part + 0x184 + part[0x182] * 2) = text_id;
             func_8004C8A0(((u8(*)[0x80])part)[part[0x182]], 0x80, 0x10, text_id);
             part[0x182]++;
@@ -534,7 +534,7 @@ void func_84135BDC(void *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     u8 *s0 = (u8 *)arg0 + 0x1F6;
 
     func_8004C8A0(s0, 0x80, ((u8 *)D_841951F8[arg1])[0x49B] + 0x4C, arg4);
-    func_80049C70(&sp2C, &sp28, s0);
+    Text_GetFaceTagArgs(&sp2C, &sp28, s0);
     s0[0x80] = arg1;
     s0[0x81] = arg1;
     s0[0x82] = sp2C;
@@ -723,7 +723,7 @@ void func_84136354(u8 arg0) {
     func_841362E4(arg0, 7, 3, 0, 0x12);
 }
 
-extern void func_80049D9C(u8 *, u8 *, u8 *, u8 *);
+extern void Text_GetIconTagArgs(u8 *, u8 *, u8 *, u8 *);
 void BattleText_CollectEntriesForSide(u8 side) {
     s32 text_id;
     u8 code;
@@ -735,7 +735,7 @@ void BattleText_CollectEntriesForSide(u8 side) {
         parameter1 = 0;
         parameter0 = 0;
         code = 0;
-        func_80049D9C(&code, &parameter0, &parameter1, func_8004C874(((u8 *)D_841951F8[side])[1179] + 76, text_id));
+        Text_GetIconTagArgs(&code, &parameter0, &parameter1, func_8004C874(((u8 *)D_841951F8[side])[1179] + 76, text_id));
         if (code > 0) {
             ((BattleTextRecord *)D_8419A020)[side].mask |= 1 << code;
             entry = ((BattleTextRecord *)D_8419A020)[side].entries[((BattleTextRecord *)D_8419A020)[side].count];

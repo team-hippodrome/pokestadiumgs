@@ -68,15 +68,15 @@ void func_8F500130(void) {
     s32 i;
     s32 footerEntry;
 
-    func_800498C4();
+    Font_ResetDrawState();
     selected = &D_8F5009A8;
-    func_800496A4(16, 0);
+    Font_SetActive(16, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0, 0, 255, 255);
-    func_800497E4(255, 255, 255, 255);
-    func_800495F8(320, 120, 1, func_8004C874(0x42, 9));
+    Font_SetPrimColor(255, 255, 255, 255);
+    Font_PrintfAligned(320, 120, 1, func_8004C874(0x42, 9));
     Font_DisableTwoCycleTexturing();
-    func_800496A4(8, 0);
+    Font_SetActive(8, 0);
     func_8004C594(3, D_8F5009AC);
     for (i = 0, item = D_8F500980, y = 190; i < 2; i++, item++) {
         if (i == *selected) {
@@ -84,17 +84,17 @@ void func_8F500130(void) {
         } else {
             func_8004972C(255, 255, 255, 255);
         }
-        func_800495BC(160, y, func_8004C8A0(buffer, 64, 0x42, *item));
+        Font_Printf(160, y, func_8004C8A0(buffer, 64, 0x42, *item));
         y += 24;
     }
-    func_800496A4(8, 0);
+    Font_SetActive(8, 0);
     func_8004972C(255, 255, 255, 255);
     selected = &D_8F5009AA;
     func_8004C594(3, *selected);
-    func_8004989C(22);
+    Font_SetLineHeight(22);
     footerEntry = *selected != 0 ? 0x2A : 0x2B;
-    func_800495F8(320, 280, 3, func_8004C8A0(buffer, 64, 0x42, footerEntry));
-    func_800499EC();
+    Font_PrintfAligned(320, 280, 3, func_8004C8A0(buffer, 64, 0x42, footerEntry));
+    Font_DrawQueuedItems();
 }
 
 void func_8F5002F4(void) {
@@ -288,7 +288,7 @@ s32 fragment73_main(s32 arg0, s32 arg1) {
     func_8004C8C0(0x79);
     func_8004C4B0(0x42);
     D_8F5009A0 = func_8004D690(0x16);
-    func_80047588(0x18, 0);
+    Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F500020();
     func_80008514(configuration);

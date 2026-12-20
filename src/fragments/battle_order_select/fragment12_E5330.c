@@ -158,7 +158,7 @@ s32 func_81400398(void *arg0) {
 }
 
 extern void func_8004C09C(s32);
-extern void func_80047588(s32, s32);
+extern void Font_Init(s32, s32);
 extern void func_8004C8C0(s32);
 extern void func_8004C398(void);
 extern u8 D_1000000[];
@@ -174,7 +174,7 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(0x4F);
     D_81407BB0 = (u8 *)(u32)func_81400398(D_814077AC);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     func_8004C8C0(0x79);
     func_8160317C();
     func_814005B0();
@@ -209,9 +209,9 @@ s32 fragment12_main(s32 arg0, s32 arg1) {
 #define M2C_STRUCT_COPY(dst, src) ((dst) = (src))
 #endif
 
-M2C_UNK func_800476A0(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_800476FC(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_80047738(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK Font_ClearItemGroups(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK Font_SetItemGroups(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK Font_SetItemGroupAsset(M2C_UNK, u8 *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
 u8 *func_8004C990(M2C_UNK, M2C_UNK);                /* extern */
 extern M2C_UNK D_81420B20;
@@ -256,17 +256,17 @@ void func_814005B0(void) {
     D_81407828 = func_8004C990(0x33, 5);
     D_814077E0 = func_8004C990(0x32, 0);
     D_814077E4 = func_8004C990(0x32, 1);
-    func_800476A0(&D_81420B20, 1);
-    func_800476FC(&D_81420B20, 1);
-    func_80047738(0, func_8004C990(0x31, 0), 0, 0);
+    Font_ClearItemGroups(&D_81420B20, 1);
+    Font_SetItemGroups(&D_81420B20, 1);
+    Font_SetItemGroupAsset(0, func_8004C990(0x31, 0), 0, 0);
 }
 void Fragment11_DrawThickPanelFrame(s32, s32, s32, s32);
 void func_80006F70(Gfx **, s16, s16, s16, s16);
-void func_800498C4(void);
-void func_800499EC(void);
-void func_800496A4(s32, s32);
-void func_800495BC(s32, s32, const char *, ...);
-void func_800495F8(s32, s32, s32, const char *, ...);
+void Font_ResetDrawState(void);
+void Font_DrawQueuedItems(void);
+void Font_SetActive(s32, s32);
+void Font_Printf(s32, s32, const char *, ...);
+void Font_PrintfAligned(s32, s32, s32, const char *, ...);
 void *func_8004C874(s32, s32);
 
 // Draw two choice rows and their heading with the large font.
@@ -290,15 +290,15 @@ void Fragment12_DrawChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 transit
     }
     if (!(transition > 0.1f)) {
         func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
-        func_800498C4();
-        func_800496A4(16, 1);
+        Font_ResetDrawState();
+        Font_SetActive(16, 1);
         label_text = func_8004C874(17, 5);
         // The clipping bounds are no longer needed; reuse X for the label column.
         inner_x = x + 81;
-        func_800495BC(inner_x, y + 48, label_text);
-        func_800495BC(inner_x, y + 78, func_8004C874(17, 6));
-        func_800495F8(x + 129, y + 16, 3, func_8004C874(17, 4));
-        func_800499EC();
+        Font_Printf(inner_x, y + 48, label_text);
+        Font_Printf(inner_x, y + 78, func_8004C874(17, 6));
+        Font_PrintfAligned(x + 129, y + 16, 3, func_8004C874(17, 4));
+        Font_DrawQueuedItems();
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 30;
         func_81608918(x + 31, y + inner_y + 48, cursor_phase);
@@ -327,15 +327,15 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
     }
     if (!(transition > 0.1f)) {
         func_80006F70(&D_800D0510, (s16) inner_x, (s16) inner_y, (s16) inner_width, (s16) inner_height);
-        func_800498C4();
-        func_800496A4(8, 1);
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
         label_text = func_8004C874(17, 5);
         // The clipping bounds are no longer needed; reuse X for the label column.
         inner_x = x + 81;
-        func_800495BC(inner_x, y + 40, label_text);
-        func_800495BC(inner_x, y + 66, func_8004C874(17, 6));
-        func_800495F8(x + 14, y + 14, 0, func_8004C874(17, 4));
-        func_800499EC();
+        Font_Printf(inner_x, y + 40, label_text);
+        Font_Printf(inner_x, y + 66, func_8004C874(17, 6));
+        Font_PrintfAligned(x + 14, y + 14, 0, func_8004C874(17, 4));
+        Font_DrawQueuedItems();
         // Reuse Y for the selected row offset before advancing the cursor phase.
         inner_y = selected_row * 26;
         func_81608918(x + 31, y + inner_y + 40, cursor_phase);
@@ -343,8 +343,8 @@ void Fragment12_DrawCompactChoicePanel(s32 x, s32 y, s32 width, s32 height, f32 
     }
 }
 
-void func_8004989C(s32);
-s32 func_800472E0(u8 *);
+void Font_SetLineHeight(s32);
+s32 Text_CountLines(u8 *);
 s32 func_8004C594(s32, s32);
 void *func_8004C8A0(void *, s32, s32, s32);
 extern u8 D_81407870[];
@@ -357,7 +357,7 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
     s32 line_offset;
 
     message = func_8004C874(17, 8);
-    if (func_800472E0(message) >= 2) {
+    if (Text_CountLines(message) >= 2) {
         line_offset = 0;
     } else {
         line_offset = 15;
@@ -372,11 +372,11 @@ void Fragment12_DrawMessagePanel(s32 x, s32 y, s32 width, s32 height, f32 transi
     }
     if (!(transition > 0.1f)) {
         func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
-        func_800498C4();
-        func_800496A4(16, 1);
-        func_8004989C(30);
-        func_800495F8(x + 85, y + line_offset + 16, 3, (const char *)message);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(16, 1);
+        Font_SetLineHeight(30);
+        Font_PrintfAligned(x + 85, y + line_offset + 16, 3, (const char *)message);
+        Font_DrawQueuedItems();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -399,11 +399,11 @@ void Fragment12_DrawValueMessagePanel(s32 x, s32 y, s32 width, s32 height, s32 v
         func_8004C594(3, value);
         func_8004C8A0(formatted_text, 128, 17, 7);
         func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
-        func_800498C4();
-        func_800496A4(16, 1);
-        func_8004989C(30);
-        func_800495F8(x + 129, y + 16, 3, formatted_text);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(16, 1);
+        Font_SetLineHeight(30);
+        Font_PrintfAligned(x + 129, y + 16, 3, formatted_text);
+        Font_DrawQueuedItems();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -426,11 +426,11 @@ void Fragment12_DrawCompactValueMessagePanel(s32 x, s32 y, s32 width, s32 height
         func_8004C594(3, value);
         func_8004C8A0(formatted_text, 128, 17, 7);
         func_80006F70(&D_800D0510, (s16)(x + 8), (s16)(y + 8), (s16)(width - 19), (s16)(height - 19));
-        func_800498C4();
-        func_800496A4(8, 1);
-        func_8004989C(26);
-        func_800495F8((width / 2) + x, y + 14, 3, formatted_text);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(26);
+        Font_PrintfAligned((width / 2) + x, y + 14, 3, formatted_text);
+        Font_DrawQueuedItems();
         func_80006F70(&D_800D0510, 0, 0, 640, 480);
     }
 }
@@ -683,7 +683,7 @@ void func_814024B4(s32 x, s32 y, s32 index) {
     gSPDisplayList(D_800D0510++, D_80094F50);
 }
 
-s32 func_80049148(s32, s32, const char *, ...);
+s32 Font_MeasureTextExtent(s32, s32, const char *, ...);
 s32 func_8004D19C(s32, s32, s32, s32, s32);
 // Original footer format payloads, including the unused measurement debug string.
 const char D_814078D0[4] = "";
@@ -705,7 +705,7 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
         suffix = D_814078D0;
     }
     scroll_position += 2;
-    cycle_width = func_80049148(8, 1, D_814078D4, main_text, suffix);
+    cycle_width = Font_MeasureTextExtent(8, 1, D_814078D4, main_text, suffix);
     if (single_copy) {
         cycle_width += 286;
     }
@@ -721,17 +721,17 @@ void Fragment12_DrawScrollingFooter(s32 single_copy, s32 include_suffix) {
     func_8004D19C(54, 423, (s32)D_814077E0, 0, 0);
     func_8004D19C(146, 423, (s32)D_814077E4, 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_800495BC(80, 425, func_8004C874(17, 2));
-    func_800495BC(172, 425, func_8004C874(17, 3));
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_Printf(80, 425, func_8004C874(17, 2));
+    Font_Printf(172, 425, func_8004C874(17, 3));
     func_80006F70(&D_800D0510, 261, 425, 286, 20);
     if (single_copy) {
-        func_800495BC(547 - scroll_position, 425, D_814078E8, main_text, suffix);
+        Font_Printf(547 - scroll_position, 425, D_814078E8, main_text, suffix);
     } else {
-        func_800495BC(261 - scroll_position, 425, D_814078F0, main_text, suffix, main_text, suffix);
+        Font_Printf(261 - scroll_position, 425, D_814078F0, main_text, suffix, main_text, suffix);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_80006F70(&D_800D0510, 0, 0, 640, 480);
 }
 

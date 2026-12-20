@@ -424,7 +424,7 @@ u32 func_82700B84(s32 arg0, s32 arg1) {
     main_pool_push_state(0x4F50544E);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     temp_s0 = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_80055A34();
     func_8005487C(D_82703340);

@@ -886,12 +886,12 @@ void func_83302180(void *arg0) {
 }
 /* mkdraft:func_83302180 end */
 
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800496A4(s32, s32);
+extern void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...);
+extern void Font_SetActive(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
+extern void Font_SetPrimColor(s32, s32, s32, s32);
+extern void Font_ResetDrawState(void);
+extern void Font_DrawQueuedItems(void);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
 
@@ -918,91 +918,91 @@ void func_83302290(void) {
     if (D_833091F4 >= 21) {
         D_833091F4 = 0;
     }
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(255, 255, 255, 255);
-    func_800497E4(255, 255, 255, 255);
+    Font_SetPrimColor(255, 255, 255, 255);
     idx = D_8330A2CC;
-    func_800495F8(0xA0, 0x19, 1, "PAUSE");
+    Font_PrintfAligned(0xA0, 0x19, 1, "PAUSE");
     if (S32(0x10) >= 4) {
         if (S32(0x2C) != 13 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 40, 0, "offsety:%0.1f ", (f64)F32(0x5c));
+            Font_PrintfAligned(0x8C, 40, 0, "offsety:%0.1f ", (f64)F32(0x5c));
         }
         if (S32(0x2C) != 0 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 50, 0, "monsoffset x:%0.1f ", (f64)F32(0x94));
+            Font_PrintfAligned(0x8C, 50, 0, "monsoffset x:%0.1f ", (f64)F32(0x94));
         }
         if (S32(0x2C) != 1 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 60, 0, "monsoffset y:%0.1f ", (f64)F32(0x98));
+            Font_PrintfAligned(0x8C, 60, 0, "monsoffset y:%0.1f ", (f64)F32(0x98));
         }
         if (S32(0x2C) != 2 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 70, 0, "monsoffset z:%0.1f ", (f64)F32(0x9c));
+            Font_PrintfAligned(0x8C, 70, 0, "monsoffset z:%0.1f ", (f64)F32(0x9c));
         }
         if (S32(0x2C) != 3 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 80, 0, "cameraoffset x:%0.1f ", (f64)F32(0xb8));
+            Font_PrintfAligned(0x8C, 80, 0, "cameraoffset x:%0.1f ", (f64)F32(0xb8));
         }
         if (S32(0x2C) != 4 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 90, 0, "cameraoffset y:%0.1f ", (f64)F32(0xbc));
+            Font_PrintfAligned(0x8C, 90, 0, "cameraoffset y:%0.1f ", (f64)F32(0xbc));
         }
         if (S32(0x2C) != 5 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 100, 0, "cameraoffset z:%0.1f ", (f64)F32(0xc0));
+            Font_PrintfAligned(0x8C, 100, 0, "cameraoffset z:%0.1f ", (f64)F32(0xc0));
         }
         if (S32(0x2C) != 6 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 110, 0, "move speed:%0.2f", (f64)F32(0x60));
+            Font_PrintfAligned(0x8C, 110, 0, "move speed:%0.2f", (f64)F32(0x60));
         }
         if (S32(0x2C) != 7 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 120, 0, "move speed2:%0.2f", (f64)F32(0x64));
+            Font_PrintfAligned(0x8C, 120, 0, "move speed2:%0.2f", (f64)F32(0x64));
         }
         if (S32(0x2C) != 8 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 130, 0, "search null:%0.1f ", (f64)F32(0x68));
+            Font_PrintfAligned(0x8C, 130, 0, "search null:%0.1f ", (f64)F32(0x68));
         }
         if (S32(0x2C) != 9 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 140, 0, "search look:%0.1f ", (f64)F32(0x6c));
+            Font_PrintfAligned(0x8C, 140, 0, "search look:%0.1f ", (f64)F32(0x6c));
         }
         if (S32(0x2C) != 10 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 150, 0, "posx:%0.1f ", (f64)F32(0x70));
+            Font_PrintfAligned(0x8C, 150, 0, "posx:%0.1f ", (f64)F32(0x70));
         }
         if (S32(0x2C) != 11 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 160, 0, "posy:%0.1f ", (f64)F32(0x74));
+            Font_PrintfAligned(0x8C, 160, 0, "posy:%0.1f ", (f64)F32(0x74));
         }
         if (S32(0x2C) != 12 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 170, 0, "posz:%0.1f ", (f64)F32(0x78));
+            Font_PrintfAligned(0x8C, 170, 0, "posz:%0.1f ", (f64)F32(0x78));
         }
     } else {
         if (S32(0x18) != 0 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 0x32, 0, "camera near:%0.1f ", (f64)F32(0xDC));
+            Font_PrintfAligned(0x8C, 0x32, 0, "camera near:%0.1f ", (f64)F32(0xDC));
         }
         if (S32(0x18) != 1 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 0x3C, 0, "camera far :%0.1f ", (f64)F32(0xE0));
+            Font_PrintfAligned(0x8C, 0x3C, 0, "camera far :%0.1f ", (f64)F32(0xE0));
         }
         if (S32(0x18) != 2 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 0x46, 0, "lightno :%d", idx);
+            Font_PrintfAligned(0x8C, 0x46, 0, "lightno :%d", idx);
         }
-        func_800495F8(0xA0, 0x50, 0, "(a_x=%5x a_y=%5x)", *(s16 *)(LIGHT(idx) + 0xF4), *(s16 *)(LIGHT(idx) + 0xF6));
+        Font_PrintfAligned(0xA0, 0x50, 0, "(a_x=%5x a_y=%5x)", *(s16 *)(LIGHT(idx) + 0xF4), *(s16 *)(LIGHT(idx) + 0xF6));
         if (S32(0x18) != 3 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 90, 0, "diff_r :%d", *(u8 *)(LIGHT(idx) + 0xE4));
+            Font_PrintfAligned(0x8C, 90, 0, "diff_r :%d", *(u8 *)(LIGHT(idx) + 0xE4));
         }
         if (S32(0x18) != 4 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 100, 0, "diff_g :%d", *(u8 *)(LIGHT(idx) + 0xE5));
+            Font_PrintfAligned(0x8C, 100, 0, "diff_g :%d", *(u8 *)(LIGHT(idx) + 0xE5));
         }
         if (S32(0x18) != 5 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 110, 0, "diff_b :%d", *(u8 *)(LIGHT(idx) + 0xE6));
+            Font_PrintfAligned(0x8C, 110, 0, "diff_b :%d", *(u8 *)(LIGHT(idx) + 0xE6));
         }
         if (S32(0x18) != 6 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 120, 0, "ambient :%d", *(u8 *)(LIGHT(idx) + 0xE7));
+            Font_PrintfAligned(0x8C, 120, 0, "ambient :%d", *(u8 *)(LIGHT(idx) + 0xE7));
         }
         if (S32(0x18) != 7 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 130, 0, "ambient_r :%d", *(u8 *)((u8 *)&D_8330A2B0 + 0x10C));
+            Font_PrintfAligned(0x8C, 130, 0, "ambient_r :%d", *(u8 *)((u8 *)&D_8330A2B0 + 0x10C));
         }
         if (S32(0x18) != 8 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 140, 0, "ambient_g :%d", *(u8 *)((u8 *)&D_8330A2B0 + 0x10D));
+            Font_PrintfAligned(0x8C, 140, 0, "ambient_g :%d", *(u8 *)((u8 *)&D_8330A2B0 + 0x10D));
         }
         if (S32(0x18) != 9 || D_833091F4 >= 10) {
-            func_800495F8(0x8C, 150, 0, "ambient_b  :%d", *(u8 *)((u8 *)&D_8330A2B0 + 0x10E));
+            Font_PrintfAligned(0x8C, 150, 0, "ambient_b  :%d", *(u8 *)((u8 *)&D_8330A2B0 + 0x10E));
         }
     }
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 #undef LIGHT
@@ -1021,36 +1021,36 @@ extern f32 D_8330ACDC;
 // otherwise from D_8330A2B0's cameraPos and cameraAt; fovy is always D_8330ACDC.
 //@src/47580.c
 void func_83302AC8(void) {
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(20, 20, 0, "frame:%d", D_8330A2B0.frame);
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(20, 20, 0, "frame:%d", D_8330A2B0.frame);
     if (D_8330A2B0.unk_10 < 3) {
-        func_800495F8(20, 30, 0, "cam posx:%0.1f", D_8330AC5C);
-        func_800495F8(20, 40, 0, "cam posy:%0.1f", D_8330AC60);
-        func_800495F8(20, 50, 0, "cam posz:%0.1f", D_8330ACCC);
-        func_800495F8(20, 60, 0, "cam latx:%0.1f", D_8330ACD0);
-        func_800495F8(20, 70, 0, "cam laty:%0.1f", D_8330ACD4);
-        func_800495F8(20, 80, 0, "cam latz:%0.1f", D_8330ACD8);
-        func_800495F8(20, 90, 0, "cam fovy:%0.1f", D_8330ACDC);
+        Font_PrintfAligned(20, 30, 0, "cam posx:%0.1f", D_8330AC5C);
+        Font_PrintfAligned(20, 40, 0, "cam posy:%0.1f", D_8330AC60);
+        Font_PrintfAligned(20, 50, 0, "cam posz:%0.1f", D_8330ACCC);
+        Font_PrintfAligned(20, 60, 0, "cam latx:%0.1f", D_8330ACD0);
+        Font_PrintfAligned(20, 70, 0, "cam laty:%0.1f", D_8330ACD4);
+        Font_PrintfAligned(20, 80, 0, "cam latz:%0.1f", D_8330ACD8);
+        Font_PrintfAligned(20, 90, 0, "cam fovy:%0.1f", D_8330ACDC);
     } else {
-        func_800495F8(20, 30, 0, "cam posx:%0.1f", D_8330A2B0.cameraPos[0]);
-        func_800495F8(20, 40, 0, "cam posy:%0.1f", D_8330A2B0.cameraPos[1]);
-        func_800495F8(20, 50, 0, "cam posz:%0.1f", D_8330A2B0.cameraPos[2]);
-        func_800495F8(20, 60, 0, "cam latx:%0.1f", D_8330A2B0.cameraAt[0]);
-        func_800495F8(20, 70, 0, "cam laty:%0.1f", D_8330A2B0.cameraAt[1]);
-        func_800495F8(20, 80, 0, "cam latz:%0.1f", D_8330A2B0.cameraAt[2]);
-        func_800495F8(20, 90, 0, "cam fovy:%0.1f", D_8330ACDC);
+        Font_PrintfAligned(20, 30, 0, "cam posx:%0.1f", D_8330A2B0.cameraPos[0]);
+        Font_PrintfAligned(20, 40, 0, "cam posy:%0.1f", D_8330A2B0.cameraPos[1]);
+        Font_PrintfAligned(20, 50, 0, "cam posz:%0.1f", D_8330A2B0.cameraPos[2]);
+        Font_PrintfAligned(20, 60, 0, "cam latx:%0.1f", D_8330A2B0.cameraAt[0]);
+        Font_PrintfAligned(20, 70, 0, "cam laty:%0.1f", D_8330A2B0.cameraAt[1]);
+        Font_PrintfAligned(20, 80, 0, "cam latz:%0.1f", D_8330A2B0.cameraAt[2]);
+        Font_PrintfAligned(20, 90, 0, "cam fovy:%0.1f", D_8330ACDC);
     }
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 /* mkdraft:func_83302D8C begin */
 
-void func_8004989C(s32);
+void Font_SetLineHeight(s32);
 s32 func_8004C54C(s32, s32);
 void *func_8004C874(s32, s32);
 void *func_8004C8A0(void *, s32, s32, s32);
@@ -1080,13 +1080,13 @@ void func_83302D8C(void) {
         if (dialog->state != 0) {
             func_8330084C((s32 *)dialog);
         }
-        func_800498C4();
-        func_800496A4(2, 1);
+        Font_ResetDrawState();
+        Font_SetActive(2, 1);
         Font_EnableTwoCycleTexturing();
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_800497E4(0xFF, 0xFF, 0xFF, 0xC8);
+        Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xC8);
         line_y = dialog->draw_y + 0xE;
-        func_8004989C(0xE);
+        Font_SetLineHeight(0xE);
         if (dialog->phase == 1) {
             if (dialog->counting == 1) {
                 dialog->frame = dialog->frame + 1;
@@ -1097,23 +1097,23 @@ void func_83302D8C(void) {
             case 14:
                 func_8004C54C(0x19, (s32)func_8004C874(0, D_8330ABD8 - 1));
                 func_8004C54C(0x41, (s32)func_8004C874(6, D_8330ABDC - 1));
-                func_800495F8(dialog->draw_x + 0xE, line_y, 0, func_8004C8A0(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
+                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, func_8004C8A0(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
                 break;
             case 16:
                 func_8004C54C(0x19, (s32)func_8004C874(0, D_8330ABD8 - 1));
                 func_8004C54C(0x42, (s32)func_8004C874(6, D_8330ABE0 - 1));
-                func_800495F8(dialog->draw_x + 0xE, line_y, 0, func_8004C8A0(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
+                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, func_8004C8A0(text, sizeof(text), 0x49, D_83308E38[D_8330A2B8]));
                 break;
             default:
-                func_800495F8(dialog->draw_x + 0xE, line_y, 0, D_833094D4, func_8004C874(0x49, text_id));
+                Font_PrintfAligned(dialog->draw_x + 0xE, line_y, 0, D_833094D4, func_8004C874(0x49, text_id));
                 break;
             }
             if (D_833090AC == 1) {
-                func_800495F8(dialog->x, line_y - 0x14, 1, D_833094D8, D_8330ABD8);
+                Font_PrintfAligned(dialog->x, line_y - 0x14, 1, D_833094D8, D_8330ABD8);
             }
         }
         Font_DisableTwoCycleTexturing();
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
 }
 /* mkdraft:func_83302D8C end */
@@ -3969,7 +3969,7 @@ s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_80008514(s32);                         /* extern */
 s32 func_80008574();                            /* extern */
 s32 func_800086A4(s32);                     /* extern */
-s32 func_80047588(s32, s32);            /* extern */
+s32 Font_Init(s32, s32);            /* extern */
 s32 func_80047610();                            /* extern */
 s32 func_8004C09C(s32);                     /* extern */
 s32 func_8004C398();                            /* extern */
@@ -4018,7 +4018,7 @@ s32 func_8330853C(s32 arg0, u8 *arg1) {
     func_8004C8C0(0x4E);
     func_8004C8C0(0x164);
     func_8004C8C0(0x137);
-    func_80047588(0x13, 0);
+    Font_Init(0x13, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     GbSave_LoadAllBuffers(*(s8 *)(D_83308E34 + 0x5C) - 1);
     func_83301C60();

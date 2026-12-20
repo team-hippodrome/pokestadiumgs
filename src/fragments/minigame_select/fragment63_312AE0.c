@@ -857,17 +857,17 @@ void func_87E11148(void *arg0, s32 arg1) {
 }
 
 void func_87E11248(u8 *arg0) {
-    func_800476A0(arg0 + 0x22C, 9);
-    func_800476FC(arg0 + 0x22C, 9);
-    func_80047738(0, func_8004C990(356, D_87E1A5EC[0]), func_87E10F74, 0);
-    func_80047738(1, func_8004C990(357, D_87E1A684[0]), func_87E1102C, 0);
-    func_80047738(2, func_8004C990(357, D_87E1A6E8[0]), func_87E11088, 0);
-    func_80047738(3, func_8004C990(356, D_87E1A620[0]), func_87E10FD0, 0);
-    func_80047738(4, func_8004C990(369, 0), NULL, 0);
-    func_80047738(5, func_8004C990(437, 0), func_87E110E4, 0);
-    func_80047738(6, func_8004C990(440, 0), func_87E11148, 0);
-    func_80047738(7, func_8004C990(440, 1), func_87E11148, 1);
-    func_80047738(8, func_8004C990(440, 2), func_87E11148, 2);
+    Font_ClearItemGroups(arg0 + 0x22C, 9);
+    Font_SetItemGroups(arg0 + 0x22C, 9);
+    Font_SetItemGroupAsset(0, func_8004C990(356, D_87E1A5EC[0]), func_87E10F74, 0);
+    Font_SetItemGroupAsset(1, func_8004C990(357, D_87E1A684[0]), func_87E1102C, 0);
+    Font_SetItemGroupAsset(2, func_8004C990(357, D_87E1A6E8[0]), func_87E11088, 0);
+    Font_SetItemGroupAsset(3, func_8004C990(356, D_87E1A620[0]), func_87E10FD0, 0);
+    Font_SetItemGroupAsset(4, func_8004C990(369, 0), NULL, 0);
+    Font_SetItemGroupAsset(5, func_8004C990(437, 0), func_87E110E4, 0);
+    Font_SetItemGroupAsset(6, func_8004C990(440, 0), func_87E11148, 0);
+    Font_SetItemGroupAsset(7, func_8004C990(440, 1), func_87E11148, 1);
+    Font_SetItemGroupAsset(8, func_8004C990(440, 2), func_87E11148, 2);
 }
 
 void func_87E113C8(void) {

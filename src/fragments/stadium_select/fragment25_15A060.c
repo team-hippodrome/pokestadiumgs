@@ -243,14 +243,14 @@ s32 func_82100B2C(s32 a, void *p) {
 }
 
 extern s32 func_8004C874(s32, s32);
-extern s32 func_80049148(u16, s32, s32, void *);
+extern s32 Font_MeasureTextExtent(u16, s32, s32, void *);
 s32 func_82100B6C(s32 arg0, void *arg1) {
     if (arg0 == 1) {
         if (*(u8 *)arg1 == 4) {
             s32 value = func_8004C874(0x1C, *(s32 *)((u8 *)*(void **)((u8 *)D_8210418C->unk_04 + 8) + 0x10));
             *(s16 *)((u8 *)arg1 + 0xC) =
                 *(s32 *)((u8 *)arg1 + 0x20) +
-                func_80049148(*(u16 *)((u8 *)arg1 + 0x24), 0, value, arg1) + 0x1A;
+                Font_MeasureTextExtent(*(u16 *)((u8 *)arg1 + 0x24), 0, value, arg1) + 0x1A;
         }
         return func_82100514(arg0, arg1, *(void **)((u8 *)D_8210418C->unk_04 + 4));
     }
@@ -438,10 +438,10 @@ extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(void *, s32 *);
 extern s32 func_8004C8C0(s32);
 extern s32 func_8004C4B0(s32);
-extern void func_800476A0(void *, s32);
-extern s32 func_800476FC(s32, s32);
+extern void Font_ClearItemGroups(void *, s32);
+extern s32 Font_SetItemGroups(s32, s32);
 extern s32 func_8004C990(s32, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
+extern s32 Font_SetItemGroupAsset(s32, s32, s32, s32);
 extern s32 main_pool_get_available(void);
 extern void *MainPool_AllocState(s32, s32);
 extern s32 func_8004EB58(s32, s32);
@@ -498,9 +498,9 @@ void func_82101094(void *arg0, s32 arg1, s32 arg2) {
     func_8004C8C0(0x12E);
     func_8004C8C0(0x130);
     func_8004C4B0(0x1C);
-    func_800476A0(D_82104210, 1);
-    func_800476FC((s32)D_82104210, 1);
-    func_80047738(0, func_8004C990(0x11C, 0), 0, 0);
+    Font_ClearItemGroups(D_82104210, 1);
+    Font_SetItemGroups((s32)D_82104210, 1);
+    Font_SetItemGroupAsset(0, func_8004C990(0x11C, 0), 0, 0);
     state = MainPool_AllocState(main_pool_get_available(), 0);
     entry = (s32 *)*(s32 *)(D_82103D70 +
                             ((*(s32 *)((u8 *)arg0 + 0x34) << 3) +
@@ -590,7 +590,7 @@ extern s32 StageFade_StartFromOpaque(s32 duration);
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32 arg0);
 extern void func_800086A4(s32 frames);
-extern u8 *func_80047588(s32 flags, s32 side);
+extern u8 *Font_Init(s32 flags, s32 side);
 extern s32 func_80055948(s32 arg0);
 extern void func_80057944(u8 arg0);
 extern void main_pool_push_state(s32);
@@ -630,7 +630,7 @@ void func_8210144C(u8 *arg0, s32 arg1) {
     } while (var_s0 != 4);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), D_446E30, D_447D00, 0);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    func_80047588(8, 0);
+    Font_Init(8, 0);
     func_80008514(func_800082E0(1, 0, 2, 0, 2, 1));
     func_800086A4(2);
     StageFade_StartFromOpaque(8);

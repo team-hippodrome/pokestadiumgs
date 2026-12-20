@@ -171,9 +171,9 @@ void func_8840045C(s16 x, s16 y, s16 width, s16 height) {
 }
 
 extern s32 func_886000F0(s32);
-void func_800498C4(void);
-void func_800499EC(void);
-void func_800496A4(s32, s32);
+void Font_ResetDrawState(void);
+void Font_DrawQueuedItems(void);
+void Font_SetActive(s32, s32);
 void func_80049064(s32, s32, s32, const char *);
 void func_88600170(s32, s32, s8);
 void func_88400610(void) {
@@ -238,13 +238,13 @@ void func_88400610(void) {
     gDPSetRenderMode(D_800D0510++, G_RM_OPA_SURF, G_RM_OPA_SURF2);
     func_8004D19C(268, 22, func_8004C990(270, 1), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     species = D_884017E0->species;
     if (species >= 254) name_id = 201; else name_id = species;
     func_80049064(65, 29, 1, func_8004B7A4(name_id));
-    func_80048E30(D_8800687C, D_884017E0->unk_3C, 201, D_884017E0->unk_38, 1);
-    func_800499EC();
+    Font_DrawString(D_8800687C, D_884017E0->unk_3C, 201, D_884017E0->unk_38, 1);
+    Font_DrawQueuedItems();
     gDPPipeSync(D_800D0510++);
     gDPSetCycleType(D_800D0510++, G_CYC_1CYCLE);
     gDPSetCombineMode(D_800D0510++, G_CC_SHADE, G_CC_SHADE);
@@ -351,7 +351,7 @@ void func_88401200(void) {
 }
 
 extern void func_8004C4B0(s32);
-extern s32 func_80049290(s32, s32, s32);
+extern s32 Font_MeasureString(s32, s32, s32);
 extern void GeoCamera_SetViewport(void *, s16, s16, s16, s32);
 extern void GeoCamera_SetPerspective(void *, f32, f32, f32);
 // Allocates D_884017E0 for species `arg0`, fills its unk_34..unk_48 fields, and initializes its
@@ -386,7 +386,7 @@ void func_88401364(s32 arg0) {
     D_884017E0->unk_34 = func_8006397C(table_index);
     D_884017E0->unk_35 = func_800639C0(table_index);
     D_884017E0->unk_38 = func_8004C874(40, 16);
-    temp_v0 = func_80049290(1, 0, D_884017E0->unk_38);
+    temp_v0 = Font_MeasureString(1, 0, D_884017E0->unk_38);
     D_884017E0->unk_3C = 283 - temp_v0;
     D_884017E0->unk_3E = D_884017E0->unk_3C - 23;
     D_884017E0->unk_40 = temp_v0 + 32;
@@ -434,7 +434,7 @@ s32 fragment33_main(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
     func_8004C09C(3);
-    D_8800687C = func_80047588(1, 0);
+    D_8800687C = Font_Init(1, 0);
     Font_EnableLineBreak();
     func_88401364(arg1);
     func_80008514(sp24);

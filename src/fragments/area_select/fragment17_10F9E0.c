@@ -161,7 +161,7 @@ void AreaSelect_InitContext(s32 *arg0, s32 arg1) {
         func_8004DCFC(((AreaSelectContext *)arg0)->subMenuUiLayout, &scan_flags_4);
     }
     func_8004C8C0(0xE);
-    func_80047588(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
+    Font_Init(scan_flags_0 | 8 | scan_flags_1 | scan_flags_2 | scan_flags_3 | scan_flags_4, 0);
     pool_state = MainPool_AllocState(main_pool_get_available(), 0);
     ((AreaSelectContext *)arg0)->maikoUiTree =
         (void *)func_8004EB58((s32)pool_state, (s32)((AreaSelectContext *)arg0)->maikoLayout);

@@ -240,8 +240,8 @@ void func_8FA00724(void) {
     }
     func_8FA0069C();
     func_8FA00380();
-    func_800476A0(D_8FA02058, 2);
-    func_800476FC(D_8FA02058, 2);
+    Font_ClearItemGroups(D_8FA02058, 2);
+    Font_SetItemGroups(D_8FA02058, 2);
 }
 
 
@@ -258,13 +258,13 @@ void func_8FA00AC8(void) {
     s32 i;
 
     D_8FA02014 = D_8FA01D30[0];
-    func_800498C4();
-    func_800496A4(2, 0);
+    Font_ResetDrawState();
+    Font_SetActive(2, 0);
     func_8004972C(255, 255, 255, 255);
     // "モデル %dK" in EUC-JP (asm-processor no longer runs on this file to convert it).
-    func_800495BC(30, 190, "\xA5\xE2\xA5\xC7\xA5\xEB %dK", (u32)(*(s32 *)(D_8FA02014 + 0x2C) + 0x3FF) >> 10);
+    Font_Printf(30, 190, "\xA5\xE2\xA5\xC7\xA5\xEB %dK", (u32)(*(s32 *)(D_8FA02014 + 0x2C) + 0x3FF) >> 10);
     // "アニメ %dK" in EUC-JP.
-    func_800495BC(30, 210, "\xA5\xA2\xA5\xCB\xA5\xE1 %dK", (u32)(*(s32 *)(D_8FA02014 + 0x34) + 0x3FF) >> 10);
+    Font_Printf(30, 210, "\xA5\xA2\xA5\xCB\xA5\xE1 %dK", (u32)(*(s32 *)(D_8FA02014 + 0x34) + 0x3FF) >> 10);
     {
         u8 *p;
         for (i = 0, p = b5C; i < 16; i++) {
@@ -285,7 +285,7 @@ void func_8FA00AC8(void) {
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 60, "Ohanashi 0x%02X, 0x%02X, 0x%02X", D_8FA02020[0], D_8FA02021[0], D_8FA02022[0]);
     HAL_Printf(D_8FA01988 + 10, D_8FA0198C + 70, "MEDAL 0x%02X", D_8FA01990);
     HAL_Printf(D_8FA01988, D_8FA0198C + D_8FA01984 * 10, ">");
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 // Not referenced by code or data (debug format strings); they follow func_8FA00AC8's strings in .rodata.
@@ -666,7 +666,7 @@ s32 fragment75_main(s32 arg0, s32 arg1) {
     func_8004C09C(9);
     func_8004C8C0(0x99);
     D_8FA02028 = func_8004C990(0x99, 2);
-    func_80047588(3, 0);
+    Font_Init(3, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8FA00724();
     func_80008514(configuration);

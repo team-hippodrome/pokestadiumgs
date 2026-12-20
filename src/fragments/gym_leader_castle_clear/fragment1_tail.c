@@ -157,7 +157,7 @@ s32 func_83503918(s32 arg0, void *arg1) {
     func_8004C8C0(0x44);
     func_8004C8C0(0x35);
     D_835040D8 = func_87F08E3C(func_8004C990(0x136, 0), 0x0F000000);
-    func_80047588(0x10, 0);
+    Font_Init(0x10, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8350026C();
     func_87F0DBE0(D_83503F58, sp24);

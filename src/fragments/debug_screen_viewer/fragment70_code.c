@@ -94,7 +94,7 @@ void func_8F200258(void) {
     s32 y;
     s32 font;
 
-    func_800498C4();
+    Font_ResetDrawState();
     font = 16;
     x = 320;
     y = 40;
@@ -103,14 +103,14 @@ void func_8F200258(void) {
         x = 160;
         y = 20;
     }
-    func_800496A4(font, 0);
+    Font_SetActive(font, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(255, 255, 255, 255);
-    func_800497E4(0, 0, 255, 255);
+    Font_SetPrimColor(0, 0, 255, 255);
     if (func_8003514C() == 0) {
-        func_800495F8(x, y, 1, D_8F200880);
+        Font_PrintfAligned(x, y, 1, D_8F200880);
     } else {
-        func_800495F8(x, y, 1, D_8F200898);
+        Font_PrintfAligned(x, y, 1, D_8F200898);
     }
     Font_DisableTwoCycleTexturing();
     x = 40;
@@ -120,9 +120,9 @@ void func_8F200258(void) {
         y = 200;
     }
     if (func_8003514C() == 0) {
-        func_800495BC(x, y, D_8F2008A8, D_8F200904);
+        Font_Printf(x, y, D_8F2008A8, D_8F200904);
     } else {
-        func_800495BC(x, y, D_8F2008C0, D_8F200904);
+        Font_Printf(x, y, D_8F2008C0, D_8F200904);
     }
     x = 40;
     y = 430;
@@ -131,11 +131,11 @@ void func_8F200258(void) {
         y = 215;
     }
     if (func_8003514C() == 0) {
-        func_800495BC(x, y, D_8F2008D0, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
+        Font_Printf(x, y, D_8F2008D0, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
     } else {
-        func_800495BC(x, y, D_8F2008E4, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
+        Font_Printf(x, y, D_8F2008E4, *(s16*)((u8*)(u32)D_8F20090C + 8), *(s16*)((u8*)(u32)D_8F20090C + 0xA));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_8F200424(void) {
@@ -270,7 +270,7 @@ s32 fragment70_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x53435256);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     D_8F200900 = func_8004C09C(0x113);
-    func_80047588(0x3F, 0);
+    Font_Init(0x3F, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F200214();
     func_8F20063C();

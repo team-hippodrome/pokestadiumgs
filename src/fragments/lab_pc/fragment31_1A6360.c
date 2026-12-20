@@ -75,7 +75,7 @@ void LabPC_DrawStatChangeValues(void) {
     delta = D_8800EF50.limit - D_8800EF50.count;
     motion = (D_8800EF50.data);
     y = ((LabPCWindowCoordinates *)D_88006880)->y - delta;
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     func_80006F70(&D_800D0510, 0, ((LabPCWindowCoordinates *)D_88006880)->y, 640, 20);
     for (i = 0; i != 2; i++) {
         if (motion->fields[i] != -1) {

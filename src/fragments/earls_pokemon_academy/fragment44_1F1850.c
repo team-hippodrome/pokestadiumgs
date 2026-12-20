@@ -357,7 +357,7 @@ s32 func_8AF03F4C(s32 arg0, void *arg1) {
         break;
     case 1:
         width.i = *(s8 *)((u8 *)arg1 + 0x26);
-        value = func_800472E0(func_8004C874(*(u16 *)((u8 *)arg1 + 0x30), *(u16 *)((u8 *)arg1 + 0x32)));
+        value = Text_CountLines(func_8004C874(*(u16 *)((u8 *)arg1 + 0x30), *(u16 *)((u8 *)arg1 + 0x32)));
         D_8AF26470 = *(s16 *)((u8 *)arg1 + 0xA) + value * width.i - D_8AF2BF78 - width.i;
         if (D_8AF26470 <= 0) {
             D_8AF26470 = 1;
@@ -626,21 +626,21 @@ void func_8AF04894(s32 arg0, u8 *arg1) {
         func_800504BC(pos);
         pos[3] = *(s16 *)(arg1 + 8) + pos[0];
         pos[2] = *(s16 *)(arg1 + 0xA) + pos[1];
-        func_800498C4();
-        func_800496A4(8, 0);
+        Font_ResetDrawState();
+        Font_SetActive(8, 0);
         func_8004972C(0xFF, 0xFF, 5, 0xFF);
         switch (D_8AF2BA6C) {
         case 3:
-            func_800495F8(pos[3], pos[2], 1, D_8AF28A90, D_8AF2C584);
+            Font_PrintfAligned(pos[3], pos[2], 1, D_8AF28A90, D_8AF2C584);
         break;
         case 4:
-            func_800495F8(pos[3], pos[2], 1, D_8AF28A94, D_8AF2C588);
+            Font_PrintfAligned(pos[3], pos[2], 1, D_8AF28A94, D_8AF2C588);
         break;
         case 5:
-            func_800495F8(pos[3], pos[2], 1, D_8AF28A98, D_8AF2C58C);
+            Font_PrintfAligned(pos[3], pos[2], 1, D_8AF28A98, D_8AF2C58C);
         break;
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
         break;
     }
 }

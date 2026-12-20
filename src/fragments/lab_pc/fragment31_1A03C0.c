@@ -344,8 +344,8 @@ void LabPC_DrawListChoiceDialog(void) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     if (D_88234950->unk_10 == 1 || D_88234950->unk_10 == 2) {
         func_88002820(*(s16 *)(((u8 *)D_88234950->unk_08) + 12) + 24,
             *(s16 *)(((u8 *)D_88234950->unk_08) + 14) + 11, 0,
@@ -353,9 +353,9 @@ void LabPC_DrawListChoiceDialog(void) {
     }
     x = *(s16 *)(((u8 *)D_88234950->unk_04) + 12) + 15;
     y = *(s16 *)(((u8 *)D_88234950->unk_04) + 14) + 13;
-    func_800496A4(8, 1);
+    Font_SetActive(8, 1);
     func_88002820(x, y, 0, (u8 **)((u8 *)D_88234950 + 0x20), 3, 6, (F31TextMask *)((u8 *)D_88234950 + 20));
-    func_800499EC();
+    Font_DrawQueuedItems();
     cursor_y = y;
     func_880009A8(D_88234950->unk_0C, x, (cursor_y += 26 * D_88234950->unk_10),
         D_88234950->unk_2C, 20, 5, 5);
@@ -368,7 +368,7 @@ void LabPC_DrawListChoiceDialog(void) {
 }
 
 
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
     u32 i;
     u8 mode;
@@ -395,11 +395,11 @@ void func_8822E290(u8 arg0, LabPCBytePair *arg1, LabPCBytePair *arg2) {
     for (i = 0; i < 3; i++) {
         ((LabPCListChoiceState *)D_88234950)->unk_20[i] = func_8004C874(32, i + 16);
     }
-    label_width = func_80049290(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[0]);
+    label_width = Font_MeasureString(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[0]);
     ((LabPCListChoiceState *)D_88234950)->unk_2C = label_width + 34;
     for (i = 0; i < 2; i++) {
-        ((LabPCListChoiceState *)D_88234950)->unk_2C = func_80049290(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]) < ((LabPCListChoiceState *)D_88234950)->unk_2C ?
-            ((LabPCListChoiceState *)D_88234950)->unk_2C : func_80049290(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]);
+        ((LabPCListChoiceState *)D_88234950)->unk_2C = Font_MeasureString(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]) < ((LabPCListChoiceState *)D_88234950)->unk_2C ?
+            ((LabPCListChoiceState *)D_88234950)->unk_2C : Font_MeasureString(8, 1, ((LabPCListChoiceState *)D_88234950)->unk_20[i + 1]);
     }
     ((LabPCListChoiceState *)D_88234950)->unk_04 = (u8 *)D_8800ED50 + func_88004804(0, 3, 0, 0, 0, 1, 220, 220, 180,
         (s32 *)LabPC_UpdateListChoiceDialogInput, (s32 *)LabPC_DrawListChoiceDialog, (s32 *)func_8822DB00, (s32 *)LabPC_DestroyOwnedLists, 0, 0) * 76;

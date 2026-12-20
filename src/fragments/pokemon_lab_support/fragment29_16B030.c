@@ -116,7 +116,7 @@ void func_88005740(void) {
     strs[2] = func_8004C874(0x27, 11);
     strs[3] = func_8004C874(0x27, 12);
     for (i = 0; i < 4; i++) {
-        lens[i] = func_800472E0(strs[i]);
+        lens[i] = Text_CountLines(strs[i]);
     }
     n = MAX_88005740(lens[0], MAX_88005740(lens[1], lens[2]));
     count = lens[3] + n + 1;
@@ -138,9 +138,9 @@ void func_88005740(void) {
     func_88002BA0(0xFF, 0xAA, 0x8C);
     func_88002CB8(x, y, w, (s16)(count * 20 + count * 6 + 23));
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_8004989C(0x1A);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_SetLineHeight(0x1A);
     switch (D_8800EF40) {
         case 0:
             func_80049064(D_8800EF42, ys[0], 1, strs[0]);
@@ -155,6 +155,6 @@ void func_88005740(void) {
     if (D_8800EF40 != 0) {
         func_80049064(D_8800EF42, ys[3], 1, strs[3]);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 

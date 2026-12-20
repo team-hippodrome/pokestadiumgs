@@ -15,14 +15,14 @@ extern void _bzero(void *, s32);
 
 /* The 412-byte name-entry state allocated by func_88700364. */
 
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 /* Center one glyph within a 16-pixel keyboard cell. */
 void func_88700020(s32 x, s32 y, s32 character) {
     char text[2];
     s32 width;
     text[0] = character;
     text[1] = 0;
-    width = func_80049290(4, 0, text);
+    width = Font_MeasureString(4, 0, text);
     x += (16 - width) >> 1;
     func_80049628(x, y, character);
 }
@@ -177,7 +177,7 @@ void func_88700364(u32 mode, u8 *output, u32 callback) {
         }
     }
     D_88701E00->slide_offset = D_88701E00->keyboard_y + D_88701E00->keyboard_rows * 16 + D_88701E00->keyboard_rows * 6 + 11;
-    D_88701E00->indicator_x = 340 - func_80049290(4, 0, func_8004C874(36, 5));
+    D_88701E00->indicator_x = 340 - Font_MeasureString(4, 0, func_8004C874(36, 5));
     D_88701E00->label_x = D_88701E00->indicator_x - 18;
     D_88701E00->cursor = 0;
     _bzero(D_88701E00->characters, D_88701E00->capacity * 2);
@@ -463,8 +463,8 @@ void func_88701240(void) {
         }
         gDPFillRectangle(D_800D0510++, x, y, x + 0x167, y);
     }
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     switch (D_88701E00->mode) {
     case 2:
         mode = 1;
@@ -487,7 +487,7 @@ void func_88701240(void) {
             func_88700020(func_8870118C(i), func_887011E8(row), D_88701E00->keyboard[row * 15 + i]);
         }
     }
-    func_800496A4(8, 2);
+    Font_SetActive(8, 2);
     y = D_88701E00->entry_y;
     character = D_88701E00->characters;
     x = D_88701E00->entry_x;
@@ -502,7 +502,7 @@ void func_88701240(void) {
             func_88700020(x, y, *character);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0, 0xFF);
     func_8004D19C(D_88701E00->label_x + D_88701E00->panel_x, D_88701E00->slide_offset + D_88701E00->panel_y,
@@ -550,12 +550,12 @@ void func_88701240(void) {
     }
     if (D_88701E00->keyboard_row == D_88701E00->keyboard_rows) {
         if (D_88701E00->keyboard_column < 5) {
-            width = func_80049290(4, 1, func_8004C874(0x24, 3));
+            width = Font_MeasureString(4, 1, func_8004C874(0x24, 3));
             func_8004B314(D_88701E00->panel_x - (width >> 1) + 0x43,
                           D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
             return;
         }
-        width = func_80049290(4, 1, func_8004C874(0x24, 4));
+        width = Font_MeasureString(4, 1, func_8004C874(0x24, 4));
         func_8004B314(D_88701E00->panel_x - (width >> 1) + 0xB1,
                       D_88701E00->slide_offset + D_88701E00->panel_y - 8, width + 0x10, 0x20);
         return;

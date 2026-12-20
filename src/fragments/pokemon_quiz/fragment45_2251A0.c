@@ -579,7 +579,7 @@ void TextNumber_DrawCallback(s32 phase, void *record) {
     }
 }
 
-extern s32 func_80049668(s32);
+extern s32 Font_SetLetterSpacing(s32);
 s32 TextLabel_DrawCallback(s32 phase, void *record) {
     s16 x;
     s16 y;
@@ -602,22 +602,22 @@ s32 TextLabel_DrawCallback(s32 phase, void *record) {
         y = *(s16 *)(node + 10) + coordinates[1];
         foreground = *(TextCallbackColorBytes *)(node + 40);
         shadow = *(TextCallbackColorBytes *)(node + 44);
-        func_800498C4();
+        Font_ResetDrawState();
         Font_EnableTwoCycleTexturing();
-        func_800496A4(*(u16 *)(node + 36), 0);
-        func_80049668(1);
-        func_8004989C(32);
+        Font_SetActive(*(u16 *)(node + 36), 0);
+        Font_SetLetterSpacing(1);
+        Font_SetLineHeight(32);
         func_8004972C(foreground.bytes[0], foreground.bytes[1], foreground.bytes[2], foreground.bytes[3]);
-        func_800497E4(shadow.bytes[0], shadow.bytes[1], shadow.bytes[2], shadow.bytes[3]);
+        Font_SetPrimColor(shadow.bytes[0], shadow.bytes[1], shadow.bytes[2], shadow.bytes[3]);
         switch (node[39] & 0xF) {
         case 2: alignment = 0; break;
         case 1: alignment = 2; break;
         case 0: alignment = 1; break;
         default: alignment = 0; break;
         }
-        func_800495F8(x, y, alignment, text);
+        Font_PrintfAligned(x, y, alignment, text);
         Font_DisableTwoCycleTexturing();
-        func_800499EC();
+        Font_DrawQueuedItems();
         break;
     }
     return 0;
@@ -2101,7 +2101,7 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     func_8AB003A4(280);
     func_8AB003A4(51);
     func_8AB003A4(147);
-    func_80047588(24, 0);
+    Font_Init(24, 0);
     func_8AB003C4(58);
     func_8AB003C4(12);
     func_8AB003C4(0);
@@ -2120,23 +2120,23 @@ s32 TextInterface_Run(s32 arg0, u8 *configuration) {
     case 1:
     case 2:
     case 3:
-        func_800476A0(D_8AB16478, 1);
-        func_800476FC((s32)D_8AB16478, 1);
-        func_80047738(0, func_8004C990(187, 1), 0, 0);
+        Font_ClearItemGroups(D_8AB16478, 1);
+        Font_SetItemGroups((s32)D_8AB16478, 1);
+        Font_SetItemGroupAsset(0, func_8004C990(187, 1), 0, 0);
         break;
     default:
         func_8AB003A4(435);
-        func_800476A0(D_8AB16478, 9);
-        func_800476FC((s32)D_8AB16478, 9);
-        func_80047738(0, func_8004C990(51, 0), 0, 0);
-        func_80047738(1, func_8004C990(435, 5), 0, 0);
-        func_80047738(2, func_8004C990(435, 6), 0, 0);
-        func_80047738(3, func_8004C990(435, 7), 0, 0);
-        func_80047738(4, func_8004C990(435, 8), 0, 0);
-        func_80047738(5, func_8004C990(435, 1), 0, 0);
-        func_80047738(6, func_8004C990(435, 2), 0, 0);
-        func_80047738(7, func_8004C990(435, 3), 0, 0);
-        func_80047738(8, func_8004C990(435, 4), 0, 0);
+        Font_ClearItemGroups(D_8AB16478, 9);
+        Font_SetItemGroups((s32)D_8AB16478, 9);
+        Font_SetItemGroupAsset(0, func_8004C990(51, 0), 0, 0);
+        Font_SetItemGroupAsset(1, func_8004C990(435, 5), 0, 0);
+        Font_SetItemGroupAsset(2, func_8004C990(435, 6), 0, 0);
+        Font_SetItemGroupAsset(3, func_8004C990(435, 7), 0, 0);
+        Font_SetItemGroupAsset(4, func_8004C990(435, 8), 0, 0);
+        Font_SetItemGroupAsset(5, func_8004C990(435, 1), 0, 0);
+        Font_SetItemGroupAsset(6, func_8004C990(435, 2), 0, 0);
+        Font_SetItemGroupAsset(7, func_8004C990(435, 3), 0, 0);
+        Font_SetItemGroupAsset(8, func_8004C990(435, 4), 0, 0);
         break;
     case 11:
         break;

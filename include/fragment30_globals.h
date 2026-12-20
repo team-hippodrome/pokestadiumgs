@@ -17,7 +17,7 @@ extern s32 D_880068B8;
  * an s16 at +2 and byte +4, and fragment42_code.c writes the same three fields. */
 extern s8 D_88006868;
 
-/* Text handle passed to func_80048E30, pointer, and handles passed to func_8004D27C and friends. */
+/* Text handle passed to Font_DrawString, pointer, and handles passed to func_8004D27C and friends. */
 extern u8 *D_8800687C;
 extern void *D_8800EF54; // alias of D_8800EF50.data (offset +0x04 of F29Callbacks)
 extern u8 *D_8800ECC0;
@@ -25,7 +25,7 @@ extern u8 *D_8800ECC4;
 extern u8 *D_8800ECC8;
 
 /* Player-name string that follows D_88006868's 5-byte block; every use passes it to string
- * routines as a char pointer (HAL_Strcmp/HAL_Strcpy/func_80048E30/func_8004C54C/GbSave_GetPlayerName). */
+ * routines as a char pointer (HAL_Strcmp/HAL_Strcpy/Font_DrawString/func_8004C54C/GbSave_GetPlayerName). */
 extern s8 D_8800686D[];
 
 /* Fragment-30 byte read as a scalar by fragments 29-40 (passed to func_88000808/func_88000578/
@@ -114,7 +114,7 @@ extern s8 D_889041A0;
 extern u8 *D_8800ECF4;
 /* Window handle read as s16 words at +0/+2 in fragment31_189760.c. */
 extern u8 *D_8800ECF8;
-/* Window buffer passed to func_800476A0/func_800476FC in fragments 30/31/34. */
+/* Window buffer passed to Font_ClearItemGroups/Font_SetItemGroups in fragments 30/31/34. */
 extern u8 D_8800ED08[];
 extern s16 *D_8800ED00;
 #endif // FRAGMENT30_GLOBALS_H

@@ -93,13 +93,13 @@ void func_83200484(void *arg0, u8 *arg1, void *arg2) {
     func_83200078(WidgetTexture_GetDescriptor(&refs.refs[1]), *(s16 *)((u8 *)arg2 + 0) + 0x48, *(s16 *)((u8 *)arg2 + 2) + 0x34, ((((f32)*(u8 *)(arg1 + 0x44) / 60.0f) + (f32)*(u8 *)(arg1 + 0x43)) / 60.0f) * D_83200DA8, 1);
     func_83200078(WidgetTexture_GetDescriptor(&refs.refs[2]), *(s16 *)((u8 *)arg2 + 0) + 0x48, *(s16 *)((u8 *)arg2 + 2) + 0x34, ((f32)*(u8 *)(arg1 + 0x44) / 60.0f) * D_83200DAC, 0);
     WidgetResources_DrawRecords((s32)arg0, (s32)arg1, (s32)arg2);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     gDPSetCombine(D_800D0510++, 0xFC30FE61, 0x55FEF379);
     gDPSetPrimColor(D_800D0510++, 0xFF, 0xFF, 0x6E, 0x6E, 0x6E, 0xFF);
     gDPSetEnvColor(D_800D0510++, 0xBE, 0xBE, 0xD2, 0);
-    func_800495F8(*(s16 *)((u8 *)arg2 + 0) + 0x49, *(s16 *)((u8 *)arg2 + 2) + 0x6F, 1, func_8004C874(0x3D, (*(u16 *)(arg1 + 0x40) % 7) + 0xB));
-    func_800499EC();
+    Font_PrintfAligned(*(s16 *)((u8 *)arg2 + 0) + 0x49, *(s16 *)((u8 *)arg2 + 2) + 0x6F, 1, func_8004C874(0x3D, (*(u16 *)(arg1 + 0x40) % 7) + 0xB));
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_83200484 end */
 
@@ -188,7 +188,7 @@ void func_8320097C(s32 arg0, s32 arg1) {
     func_8004C4B0(0x3D);
     func_8004C4B0(0x3C);
     func_8004C8C0(0x151);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     func_83200744((Frag5Resource *) D_83200DB0, D_83200DF8);
     func_8004C54C(0x15, (s32) &D_83200D88);
     func_8004C54C(0x46, (s32) &D_83200D90);

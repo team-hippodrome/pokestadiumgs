@@ -283,18 +283,18 @@ void func_8F100594(Fragment69MenuState *arg0) {
     s32 yOffset;
     s16 *position;
 
-    func_800498C4();
-    func_800496A4(0x20, 0);
+    Font_ResetDrawState();
+    Font_SetActive(0x20, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
-    func_800497E4(0, 0xFF, 0, 0xFF);
+    Font_SetPrimColor(0, 0xFF, 0, 0xFF);
     if (func_8003514C() == 0) {
         text = D_8F1039E8;
     } else {
         text = D_8F103A04;
     }
     position = D_8F1039C8[((u8 *)arg0 - D_8F1DF270) / 6];
-    func_800495BC(position[0] + 0xA, position[1] + 4, text);
+    Font_Printf(position[0] + 0xA, position[1] + 4, text);
     Font_DisableTwoCycleTexturing();
     item = 0; tableOffset = 0; yOffset = 0; do {
         if (item == arg0->selected) {
@@ -307,12 +307,12 @@ void func_8F100594(Fragment69MenuState *arg0) {
         } else {
             itemText = *(void **)((u8 *)D_8F103A28 + tableOffset);
         }
-        func_800495BC(position[0] + 0xA, position[1] + yOffset + 0x28, itemText);
+        Font_Printf(position[0] + 0xA, position[1] + yOffset + 0x28, itemText);
         item++;
         tableOffset += 4;
         yOffset += 0xE;
     } while (item != 2);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern u8 D_8F103A30[];
@@ -325,18 +325,18 @@ void func_8F100740(Fragment69MenuState *arg0) {
     s32 yOffset;
     s16 *position;
 
-    func_800498C4();
-    func_800496A4(0x20, 0);
+    Font_ResetDrawState();
+    Font_SetActive(0x20, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
-    func_800497E4(0xFF, 0, 0, 0xFF);
+    Font_SetPrimColor(0xFF, 0, 0, 0xFF);
     if (func_8003514C() == 0) {
         text = D_8F103A30;
     } else {
         text = D_8F103A48;
     }
     position = D_8F1039C8[((u8 *)arg0 - D_8F1DF270) / 6];
-    func_800495BC(position[0] + 0xA, position[1] + 4, text);
+    Font_Printf(position[0] + 0xA, position[1] + 4, text);
     Font_DisableTwoCycleTexturing();
     item = 0; tableOffset = 0; yOffset = 0; do {
         if (item == arg0->selected) {
@@ -349,12 +349,12 @@ void func_8F100740(Fragment69MenuState *arg0) {
         } else {
             itemText = *(void **)((u8 *)D_8F103A28 + tableOffset);
         }
-        func_800495BC(position[0] + 0xA, position[1] + yOffset + 0x14, itemText);
+        Font_Printf(position[0] + 0xA, position[1] + yOffset + 0x14, itemText);
         item++;
         tableOffset += 4;
         yOffset += 0xC;
     } while (item != 2);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern s32 func_80073420(s32);
@@ -368,18 +368,18 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
     s32 species;
     void *name;
 
-    func_800498C4();
-    func_800496A4(0x20, 0);
+    Font_ResetDrawState();
+    Font_SetActive(0x20, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     Font_EnableTwoCycleTexturing();
-    func_800497E4(0, 0xFF, 0, 0xFF);
+    Font_SetPrimColor(0, 0xFF, 0, 0xFF);
     position = D_8F1039C8[((u8 *)arg0 - D_8F1DF270) / 6];
     if (func_8003514C() == 0) {
         title = D_8F103A5C[D_8F1DEE18];
     } else {
         title = D_8F103A64[D_8F1DEE18];
     }
-    func_800495BC(position[0] + 0xA, position[1] + 4, title);
+    Font_Printf(position[0] + 0xA, position[1] + 4, title);
     Font_DisableTwoCycleTexturing();
     for (i = 0, yOffset = 0; i < 10; i++, yOffset += 14) {
         index = D_8F1DEE1C + i;
@@ -401,11 +401,11 @@ void func_8F1008EC(Fragment69MenuState *arg0) {
                 name = D_8F103998;
             }
         }
-        func_800495BC(position[0] + 0xA, position[1] + yOffset + 0x10, D_8F103B2C, species, name);
+        Font_Printf(position[0] + 0xA, position[1] + yOffset + 0x10, D_8F103B2C, species, name);
     }
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495BC(position[0] + 0xA, position[1] + 0xA0, (func_8003514C() == 0) ? D_8F103B38 : D_8F103B50);
-    func_800499EC();
+    Font_Printf(position[0] + 0xA, position[1] + 0xA0, (func_8003514C() == 0) ? D_8F103B38 : D_8F103B50);
+    Font_DrawQueuedItems();
 }
 
 /* mkdraft:func_8F100B54 begin */
@@ -532,17 +532,17 @@ void func_8F100E78(void) {
         D_8F1DEE68[i].unk6 = -1;
     }
     cb = func_8F100DCC;
-    func_800476A0(D_8F1DF288, 0x10);
-    func_800476FC(D_8F1DF288, 0x10);
-    func_80047738(0, func_8004C990(0x33, 0), cb, 0);
-    func_80047738(1, func_8004C990(0x33, 1), cb, 0);
-    func_80047738(2, func_8004C990(0x33, 7), cb, 0);
-    func_80047738(3, func_8004C990(0x33, 4), cb, 0);
-    func_80047738(4, func_8004C990(0x33, 3), cb, 0);
-    func_80047738(5, func_8004C990(0x33, 5), cb, 0);
-    func_80047738(6, func_8004C990(0x33, 6), cb, 0);
-    func_80047738(7, func_8004C990(0x32, 1), cb, 0);
-    func_80047738(8, func_8004C990(0x32, 0), cb, 0);
+    Font_ClearItemGroups(D_8F1DF288, 0x10);
+    Font_SetItemGroups(D_8F1DF288, 0x10);
+    Font_SetItemGroupAsset(0, func_8004C990(0x33, 0), cb, 0);
+    Font_SetItemGroupAsset(1, func_8004C990(0x33, 1), cb, 0);
+    Font_SetItemGroupAsset(2, func_8004C990(0x33, 7), cb, 0);
+    Font_SetItemGroupAsset(3, func_8004C990(0x33, 4), cb, 0);
+    Font_SetItemGroupAsset(4, func_8004C990(0x33, 3), cb, 0);
+    Font_SetItemGroupAsset(5, func_8004C990(0x33, 5), cb, 0);
+    Font_SetItemGroupAsset(6, func_8004C990(0x33, 6), cb, 0);
+    Font_SetItemGroupAsset(7, func_8004C990(0x32, 1), cb, 0);
+    Font_SetItemGroupAsset(8, func_8004C990(0x32, 0), cb, 0);
     func_8F100160();
 }
 
@@ -600,18 +600,18 @@ void func_8F101318(void) {
     object = D_8F1DECB4;
     icon = (*(void *(**)(s32, s32))((u8 *)object + 0x2C))(0, 0);
     mode = func_8004B9E0(D_8F1DEE24);
-    func_800498C4();
-    func_8004989C(0xE);
-    func_800496A4(0x20, 0);
+    Font_ResetDrawState();
+    Font_SetLineHeight(0xE);
+    Font_SetActive(0x20, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0, 0xFF, 0xFF);
+    Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     if (func_8003514C() == 0) {
         text = D_8F103A6C[D_8F1DEE58];
     } else {
         text = D_8F103A9C[D_8F1DEE58];
     }
-    func_800495BC(0x1E, 0x1E, text);
+    Font_Printf(0x1E, 0x1E, text);
     Font_DisableTwoCycleTexturing();
     switch (D_8F1DEE58) {
     case 0:
@@ -619,25 +619,25 @@ void func_8F101318(void) {
         if (text == NULL) {
             text = D_8F10398C;
         }
-        func_800495BC(0x1E, 0x32, D_8F103CB0, D_8F1DEE24, text);
+        Font_Printf(0x1E, 0x32, D_8F103CB0, D_8F1DEE24, text);
         break;
     case 1:
         if (D_8F1DEE28 != -1) {
-            func_800495BC(0x14, 0x32, D_8F103CBC, D_8F1DEE2C,
+            Font_Printf(0x14, 0x32, D_8F103CBC, D_8F1DEE2C,
                           ModelAnim_AdvanceCurveFrame(D_8F1DECE8, D_80094904) >> 0x10);
             if ((D_8F1DECEC != NULL) && (*D_8F1DECEC & 8)) {
                 Font_EnableTwoCycleTexturing();
-                func_800497E4(0, 0xFF, 0xFF, 0xFF);
+                Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
                 if (func_8003514C() == 0) {
                     text = D_8F103CC8;
                 } else {
                     text = D_8F103CD8;
                 }
-                func_800495BC(0x14, 0x40, text);
+                Font_Printf(0x14, 0x40, text);
                 Font_DisableTwoCycleTexturing();
             }
         } else {
-            func_800495BC(0x14, 0x32, D_8F103CE4, D_8F1DEE2C);
+            Font_Printf(0x14, 0x32, D_8F103CE4, D_8F1DEE2C);
         }
         if (D_8F103988 == -1) {
             if (func_8003514C() == 0) {
@@ -645,40 +645,40 @@ void func_8F101318(void) {
             } else {
                 text = D_8F103D04;
             }
-            func_800495BC(0x14, 0x4E, text);
+            Font_Printf(0x14, 0x4E, text);
             if (func_8003514C() == 0) {
                 text = D_8F103D14;
             } else {
                 text = D_8F103D28;
             }
-            func_800495BC(0x14, 0x5C, text);
+            Font_Printf(0x14, 0x5C, text);
             if (func_8003514C() == 0) {
                 text = D_8F103D38;
             } else {
                 text = D_8F103D48;
             }
-            func_800495BC(0x14, 0x6A, text);
+            Font_Printf(0x14, 0x6A, text);
             if (func_8003514C() == 0) {
                 text = D_8F103D5C;
             } else {
                 text = "<TEX,8> With";
             }
-            func_800495BC(0x14, 0x78, text);
+            Font_Printf(0x14, 0x78, text);
         } else {
             if (func_8003514C() == 0) {
                 text = "<TEX,0> こまおくり";
             } else {
                 text = "<TEX,0> Slow-Motion";
             }
-            func_800495BC(0x14, 0x4E, text);
+            Font_Printf(0x14, 0x4E, text);
         }
         break;
     case 2:
         if ((D_8F1DEE38 != -1) && (((u8 *)icon)[5] > 0)) {
-            func_800495BC(0x14, 0x32, "%2d : %3d", D_8F1DEE3C,
+            Font_Printf(0x14, 0x32, "%2d : %3d", D_8F1DEE3C,
                           ModelAnim_AdvanceEventFrame(D_8F1DECFC, D_80094904));
         } else {
-            func_800495BC(0x14, 0x32, "%2d : ---", D_8F1DEE3C);
+            Font_Printf(0x14, 0x32, "%2d : ---", D_8F1DEE3C);
         }
         break;
     case 3:
@@ -690,7 +690,7 @@ void func_8F101318(void) {
                 text = D_8F103998;
             }
         }
-        func_800495BC(0x14, 0x32, "Sum %d : %s : %dK", D_8F1039A4, text, (u32)(D_8F1039B0 + 0x3FF) >> 0xA);
+        Font_Printf(0x14, 0x32, "Sum %d : %s : %dK", D_8F1039A4, text, (u32)(D_8F1039B0 + 0x3FF) >> 0xA);
         text = func_8004B7A4(D_8F1039B4);
         if (text == NULL) {
             if (func_8003514C() == 0) {
@@ -699,7 +699,7 @@ void func_8F101318(void) {
                 text = D_8F103998;
             }
         }
-        func_800495BC(0x14, 0x46, "Model %d : %s : %dK", D_8F1039B4, text, (u32)(D_8F1039BC + 0x3FF) >> 0xA);
+        Font_Printf(0x14, 0x46, "Model %d : %s : %dK", D_8F1039B4, text, (u32)(D_8F1039BC + 0x3FF) >> 0xA);
         text = func_8004B7A4(D_8F1039B8);
         if (text == NULL) {
             if (func_8003514C() == 0) {
@@ -708,36 +708,36 @@ void func_8F101318(void) {
                 text = D_8F103998;
             }
         }
-        func_800495BC(0x14, 0x5A, "Anime %d : %s : %dK", D_8F1039B8, text, (u32)(D_8F1039C0 + 0x3FF) >> 0xA);
+        Font_Printf(0x14, 0x5A, "Anime %d : %s : %dK", D_8F1039B8, text, (u32)(D_8F1039C0 + 0x3FF) >> 0xA);
         break;
     case 4:
-        func_800495BC(0x14, 0x32, "%3d", *(s16 *)D_8F1DEE48 >> 6);
-        func_800495BC(0x14, 0x40, "MIN %3d", hpCur);
-        func_800495BC(0x14, 0x4E, "MAX %3d", hpMax);
+        Font_Printf(0x14, 0x32, "%3d", *(s16 *)D_8F1DEE48 >> 6);
+        Font_Printf(0x14, 0x40, "MIN %3d", hpCur);
+        Font_Printf(0x14, 0x4E, "MAX %3d", hpMax);
         if (func_8003514C() == 0) {
             text = "<TEX,3>さいしょうちのセット";
         } else {
             text = "<TEX,3>Set MIN";
         }
-        func_800495BC(0x14, 0x5C, text);
+        Font_Printf(0x14, 0x5C, text);
         if (func_8003514C() == 0) {
             text = "<TEX,5>さいだいちのセット";
         } else {
             text = "<TEX,5>Set MAX";
         }
-        func_800495BC(0x14, 0x6A, text);
+        Font_Printf(0x14, 0x6A, text);
         if (func_8003514C() == 0) {
             text = "<TEX,0>レアポケモンのいろをセット";
         } else {
             text = "<TEX,0>Set Rare Pokemon Color";
         }
-        func_800495BC(0x14, 0x78, text);
+        Font_Printf(0x14, 0x78, text);
         break;
     case 5:
-        func_800495BC(0x14, 0x32, "%3d", D_8F1DEE4B);
+        Font_Printf(0x14, 0x32, "%3d", D_8F1DEE4B);
         break;
     case 6:
-        func_800495BC(0x14, 0x32, "%3d", D_8F1DEE4A);
+        Font_Printf(0x14, 0x32, "%3d", D_8F1DEE4A);
         break;
     case 7:
         i = 0;
@@ -749,9 +749,9 @@ void func_8F101318(void) {
                     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
                 }
                 if (i == 0) {
-                    func_800495BC(0x1E, i * 7 * 2 + 0x32, "X %4d", *(s16 *)((u8 *)D_80094BB0 + 0x1A));
+                    Font_Printf(0x1E, i * 7 * 2 + 0x32, "X %4d", *(s16 *)((u8 *)D_80094BB0 + 0x1A));
                 } else {
-                    func_800495BC(0x1E, 0x40, "Z %4d", *(s16 *)((u8 *)D_80094BB0 + 0x1C));
+                    Font_Printf(0x1E, 0x40, "Z %4d", *(s16 *)((u8 *)D_80094BB0 + 0x1C));
                 }
                 i++;
             } while (i != 2);
@@ -761,54 +761,54 @@ void func_8F101318(void) {
             } else {
                 text = "<TEX,3>Change X-Z";
             }
-            func_800495BC(0x1E, 0x4E, text);
+            Font_Printf(0x1E, 0x4E, text);
             if (func_8003514C() == 0) {
                 text = "<TEX,0>ぜんデータをロムにかきこむ";
             } else {
                 text = "<TEX,0>Write All Data to ROM";
             }
-            func_800495BC(0x1E, 0x5C, text);
+            Font_Printf(0x1E, 0x5C, text);
         } else {
             if (func_8003514C() == 0) {
                 text = "ちょうせいできません";
             } else {
                 text = "Can not Control";
             }
-            func_800495BC(0x1E, 0x32, text);
+            Font_Printf(0x1E, 0x32, text);
         }
         break;
     case 8:
-        func_800495BC(0x14, 0x32, "%3d", D_8F1DECC5);
+        Font_Printf(0x14, 0x32, "%3d", D_8F1DECC5);
         break;
     case 9:
-        func_800495BC(0x14, 0x32, "%d", D_8F1DECC4);
+        Font_Printf(0x14, 0x32, "%d", D_8F1DECC4);
         break;
     case 10:
-        func_800495BC(0x14, 0x32, "%d", D_8F1DEE5C);
-        func_800495BC(0x14, 0x40, "H %3d", mode.unk00 >> 6);
-        func_800495BC(0x14, 0x4E, "L %3d", mode.unk03);
-        func_800495BC(0x14, 0x5C, "S %3d", mode.unk02);
+        Font_Printf(0x14, 0x32, "%d", D_8F1DEE5C);
+        Font_Printf(0x14, 0x40, "H %3d", mode.unk00 >> 6);
+        Font_Printf(0x14, 0x4E, "L %3d", mode.unk03);
+        Font_Printf(0x14, 0x5C, "S %3d", mode.unk02);
         break;
     case 11:
-        func_800495BC(0x14, 0x32, "%d", D_8F1DED4E);
+        Font_Printf(0x14, 0x32, "%d", D_8F1DED4E);
         break;
     }
     total = D_8F1DECA0->unk2C + D_8F1DECA0->unk34;
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495BC(0x1E, 0xB4, "MODEL %3dK", (u32)(D_8F1DECA0->unk2C + 0x3FF) >> 0xA);
-    func_800495BC(0x1E, 0xC0, "ANIME %3dK", (u32)(D_8F1DECA0->unk34 + 0x3FF) >> 0xA);
+    Font_Printf(0x1E, 0xB4, "MODEL %3dK", (u32)(D_8F1DECA0->unk2C + 0x3FF) >> 0xA);
+    Font_Printf(0x1E, 0xC0, "ANIME %3dK", (u32)(D_8F1DECA0->unk34 + 0x3FF) >> 0xA);
     if (total >= 0x26001) {
-        func_800495BC(0x1E, 0xCC, "<COL1,PUSH,255,0,0,255>Sum %3dK/%3dK<COL1,POP>", (u32)(total + 0x3FF) >> 0xA, 0x98);
+        Font_Printf(0x1E, 0xCC, "<COL1,PUSH,255,0,0,255>Sum %3dK/%3dK<COL1,POP>", (u32)(total + 0x3FF) >> 0xA, 0x98);
     } else {
-        func_800495BC(0x1E, 0xCC, "Sum %3dK/%3dK", (u32)(total + 0x3FF) >> 0xA, (u32)D_8F1DECA0->unk20 >> 0xA);
+        Font_Printf(0x1E, 0xCC, "Sum %3dK/%3dK", (u32)(total + 0x3FF) >> 0xA, (u32)D_8F1DECA0->unk20 >> 0xA);
     }
     if (func_8003514C() == 0) {
         text = "<TEX,7>メッセージのオンオフ";
     } else {
         text = "<TEX,7>Message ON/OFF";
     }
-    func_800495BC(0x1E, 0xD8, text);
-    func_800499EC();
+    Font_Printf(0x1E, 0xD8, text);
+    Font_DrawQueuedItems();
 }
 
 extern s32 D_8F103988;
@@ -1679,7 +1679,7 @@ s32 func_8F1037C4(s32 arg0, s32 arg1) {
         var_s0++;
         var_s1 += 0xC80;
     } while (var_s0 != 280);
-    func_80047588(63, 0);
+    Font_Init(63, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8F100E78();
     func_80008514(sp34);

@@ -25,7 +25,7 @@ void func_88232860(void) {
 
 
 extern void func_88201A74(void *, void *);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 void LabPC_DrawFieldSwapHighlights(void) {
     s32 i;
@@ -57,7 +57,7 @@ void LabPC_DrawFieldSwapLabels(void) {
     x = func_88216D98(3, 5);
     motion = (D_8800EF50.data);
     func_88230D80(&half, &alpha);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     if (half >= D_8800EF50.count) {
         alpha *= -1;
         if (half == D_8800EF50.count) {
@@ -72,7 +72,7 @@ void LabPC_DrawFieldSwapLabels(void) {
         if (motion->rows[i] != -1) {
             field = motion->entries[i][9];
             if ((motion->entries[i][38] & 1) == 0 && field != 0) {
-                func_80048E30(D_8800687C, x + 5, motion->rows[i] * 20 + 149,
+                Font_DrawString(D_8800687C, x + 5, motion->rows[i] * 20 + 149,
                     (const char *)func_800635E0(field), 1);
             }
         }

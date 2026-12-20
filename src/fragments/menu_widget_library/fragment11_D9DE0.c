@@ -730,11 +730,11 @@ void func_8160615C(s32 arg0, s32 arg1, s32 arg2, f32 arg3) {
     gDPSetEnvColor(D_800D0510++, 255, 255, 255, 255.0f * arg3);
     func_8004D19C(arg0 + 0x11, arg1 - 0x13, (void *)func_8004C990(0x11B, 0), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(8, -4);
+    Font_ResetDrawState();
+    Font_SetActive(8, -4);
     func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * arg3));
-    func_800495BC(arg0 - 6, arg1 - 0x11, D_8160C0C0, arg2);
-    func_800499EC();
+    Font_Printf(arg0 - 6, arg1 - 0x11, D_8160C0C0, arg2);
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_8160615C end */
 
@@ -755,26 +755,26 @@ void func_81606304(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         func_816048E0(arg0, arg1, arg2, arg3, ratio);
         if (!(ratio > 0.1f) && arg4 != 0) {
             Fragment11_SetClippedScissor(&D_800D0510, arg0 + 8, arg1 + 8, arg2 - 0x13, arg3 - 0x13);
-            func_800498C4();
-            func_800496A4(8, 0);
+            Font_ResetDrawState();
+            Font_SetActive(8, 0);
             func_81602DA4(func_80062D98(idx));
-            func_800495BC(arg0 + 0xE, arg1 + 0xE, func_80062CE0(idx));
-            width = func_80049148(4, 0, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
-            func_800496A4(4, 0);
-            func_800495BC(arg0 + width + 0xA4, arg1 + 0x12, func_80063270(func_80062D98(idx)));
-            func_800496A4(4, 0);
+            Font_Printf(arg0 + 0xE, arg1 + 0xE, func_80062CE0(idx));
+            width = Font_MeasureTextExtent(4, 0, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
+            Font_SetActive(4, 0);
+            Font_Printf(arg0 + width + 0xA4, arg1 + 0x12, func_80063270(func_80062D98(idx)));
+            Font_SetActive(4, 0);
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_800495BC(arg0 + 0xA4, arg1 + 0x12, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
+            Font_Printf(arg0 + 0xA4, arg1 + 0x12, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
             if (val < 2) {
-                func_800495BC(arg0 + 0xE, arg1 + 0x26, "%s%s---", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16));
+                Font_Printf(arg0 + 0xE, arg1 + 0x26, "%s%s---", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16));
             } else {
-                func_800495BC(arg0 + 0xE, arg1 + 0x26, "%s%s%3d", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16), val);
+                Font_Printf(arg0 + 0xE, arg1 + 0x26, "%s%s%3d", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16), val);
             }
             pct = (f32)(u32)func_80062DD4(idx) * 100.0f / 255.0f;
-            func_800495BC(arg0 + 0x95, arg1 + 0x26, "%s%s%3.0f", func_8004C874(0xD, 0x10), func_8004C874(0xD, 0x16), (f64)pct);
-            func_8004989C(0x14);
-            func_800495BC(arg0 + 0xE, arg1 + 0x3E, func_8004C874(7, arg4 - 1));
-            func_800499EC();
+            Font_Printf(arg0 + 0x95, arg1 + 0x26, "%s%s%3.0f", func_8004C874(0xD, 0x10), func_8004C874(0xD, 0x16), (f64)pct);
+            Font_SetLineHeight(0x14);
+            Font_Printf(arg0 + 0xE, arg1 + 0x3E, func_8004C874(7, arg4 - 1));
+            Font_DrawQueuedItems();
             Fragment11_SetClippedScissor(&D_800D0510, 0, 0, 0x280, 0x1E0);
         }
     }
@@ -1119,13 +1119,13 @@ extern s32 func_8004C990(s32, s32);
 extern s32 func_8004D19C(s32, s32, void *, s32, s32);
 
 // Draws one string row of a HUD element: formats the text with font 15, measures
-// it (func_80049148 with the "%s%s" format at D_8160C110), and when arg2 is set
+// it (Font_MeasureTextExtent with the "%s%s" format at D_8160C110), and when arg2 is set
 // appends a display-list pair for the row before the text is drawn. The two
 // "%s%s" objects are block-scope statics because the function's own rodata must
 // sit right after D_8160C0F0: that is where the assembly stub carried them
 // (0x8160C110 and 0x8160C118). The externs above use empty parameter lists so
 // their types stay compatible with the prototyped declarations these same
-// callees carry further down this file (func_80049148 is variadic in use).
+// callees carry further down this file (Font_MeasureTextExtent is variadic in use).
 
 
 void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
@@ -1160,7 +1160,7 @@ void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     func_8004C54C(0x14, text);
     func_8004C8A0(buf, 0x80, 0xF, 0x5B);
-    width = func_80049148(4, 1, D_8160C110, format, buf);
+    width = Font_MeasureTextExtent(4, 1, D_8160C110, format, buf);
     offset = -(((arg2 != 0) ? 0x10 : 0) + width) / 2;
     if (arg2 != 0) {
         gSPDisplayList(D_800D0510++, D_80094E38);
@@ -1168,11 +1168,11 @@ void func_816078C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
         func_8004D19C(arg0 + offset + width, arg1, (void *)func_8004C990(0x2F, 1), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     gDPSetRenderMode(D_800D0510++, 0, 0x0F0A7008);
-    func_800495F8(arg0 + offset, arg1, 0, D_8160C118, format, buf);
-    func_800499EC();
+    Font_PrintfAligned(arg0 + offset, arg1, 0, D_8160C118, format, buf);
+    Font_DrawQueuedItems();
 }
 
 /* mkdraft:func_81607B1C begin */
@@ -1341,10 +1341,10 @@ void func_81608890(s32 arg0, s32 arg1, u8 *arg2) {
     case 0:
         return;
     case 1:
-        func_800495BC(arg0, arg1, func_8004C874(0xD, 0x1D));
+        Font_Printf(arg0, arg1, func_8004C874(0xD, 0x1D));
         break;
     case 2:
-        func_800495BC(arg0, arg1, func_8004C874(0xD, 0x1E));
+        Font_Printf(arg0, arg1, func_8004C874(0xD, 0x1E));
         break;
     }
 }
@@ -1436,16 +1436,16 @@ void func_81609170(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s
     s32 temp_v0;
     s32 temp_v1;
 
-    temp_t0 = func_80049148(arg2, arg3, arg8) + (arg5 * 2);
-    temp_v0 = func_800472E0(arg8);
+    temp_t0 = Font_MeasureTextExtent(arg2, arg3, arg8) + (arg5 * 2);
+    temp_v0 = Text_CountLines(arg8);
     temp_v1 = (arg6 * 2) + (arg4 * temp_v0);
     func_81607B1C((s32) ((f32) arg0 - ((f32) (temp_t0 / 2) * arg7)), (s32) ((f32) arg1 + ((f32) (temp_v1 / 2) * arg7)), (s32) ((f32) temp_t0 * arg7), (s32) ((f32) temp_v1 * arg7), 1.0f - arg7, &D_8160BE84, &D_8160BE87);
     if (0.1f < arg7) {
-        func_800498C4();
-        func_800496A4(arg2, arg3);
-        func_8004989C(arg4);
-        func_800495F8(arg0, arg1 + arg6, 1, arg8);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(arg2, arg3);
+        Font_SetLineHeight(arg4);
+        Font_PrintfAligned(arg0, arg1 + arg6, 1, arg8);
+        Font_DrawQueuedItems();
     }
 }
 /* mkdraft:func_81609170 end */
@@ -1501,11 +1501,11 @@ void func_8160955C(s32 arg0, s32 arg1, s32 arg2) {
         elapsed[0] -= pb[0];
     }
     text = func_8004C874(0xF, arg2 + 0x25);
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(color[0], color[1], color[2], 0xFF);
-    func_800495F8(arg0, arg1 - 0xA, 1, text);
-    func_800499EC();
+    Font_PrintfAligned(arg0, arg1 - 0xA, 1, text);
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_8160955C end */
 

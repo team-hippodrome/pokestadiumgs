@@ -327,7 +327,7 @@ void func_82504628(s32 arg0, u8 *arg1) {
     main_pool_push_state(0x47594D4C); // 'GYML'
     Gfx_InitDisplayListBuffers(0x10000, 0);
     config = func_800082E0(1, 0, 2, 0, 2, 1);
-    func_80047588(28, 0);
+    Font_Init(28, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_80055948(3);
     func_82502854(state);

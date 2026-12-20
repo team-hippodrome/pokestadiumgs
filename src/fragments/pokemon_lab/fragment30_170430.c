@@ -163,7 +163,7 @@ void func_881030F4(void) {
 /* mkdraft:func_881030F4 end */
 
 
-extern s32 func_80048E30(s32, s32, s32, void *, s32);
+extern s32 Font_DrawString(s32, s32, s32, void *, s32);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
 
 void func_881033FC(void) {
@@ -180,30 +180,30 @@ void func_881033FC(void) {
     struct { u8 pad[8]; u8 data[0x100]; } sp38;
     s32 sp34;
 
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     if (((State *)D_88104E90)->d0 != 0) {
         func_80049064(0x13F, 0xCB, 1, (s32)func_8004C874(0x1E, 0x1B));
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     }
     if (((State *)D_88104E90)->c8 != 0) {
-        sp34 = (func_800472E0((s32)func_8004C874(0x1E, 0x14)) * 0x1A) - 6;
-        func_8004989C(0x1A);
+        sp34 = (Text_CountLines((s32)func_8004C874(0x1E, 0x14)) * 0x1A) - 6;
+        Font_SetLineHeight(0x1A);
         func_8004C54C(0x2A, (s32)func_800635E0(D_88104E90->unk_C7));
         func_8004C54C(0x4A, ((TableState *)D_88104E90)->entries[D_88104E90->unk_2C]);
         func_80049064(0x13F, 0xD5 - (sp34 >> 1), 1,
                        (s32)func_8004C8A0(sp38.data, 0x100, 0x1E, 0x14));
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     }
-    func_80048E30(D_8800687C, 0x65, 0x9D, (u8 *)D_88104E90 + 0x38, 1);
+    Font_DrawString(D_8800687C, 0x65, 0x9D, (u8 *)D_88104E90 + 0x38, 1);
     func_88002820(0x8B, 0xC5, 0,
                    D_88104E90->unk_0C,
                    D_88104E90->unk_10,
                    D_88104E90->unk_1A,
                    (u8 *)D_88104E90 + 0x30);
-    func_800499EC();
+    Font_DrawQueuedItems();
     Ui_DrawAnimatedTextureMarker(0x65,
                    (s16)(D_88104E90->unk_2C * 0x1A + 0xC5));
 }

@@ -679,34 +679,34 @@ void AreaSelect_DrawPromptTextNode(void) {
     position = first_rect;
     second_rect = obj + 0x2C;
     same = 0;
-    func_800498C4();
-    func_800496A4(*(u16 *)(obj + 0x24), 0);
+    Font_ResetDrawState();
+    Font_SetActive(*(u16 *)(obj + 0x24), 0);
     func_8004972C(position[0], position[1], position[2], position[3]);
     if (*(u32 *)second_rect != *(u32 *)position) {
         same = 1;
         Font_EnableTwoCycleTexturing();
-        func_800497E4(second_rect[0], second_rect[1], second_rect[2], second_rect[3]);
+        Font_SetPrimColor(second_rect[0], second_rect[1], second_rect[2], second_rect[3]);
     }
 
     if (result) {
         switch (func_80050518(obj[0x27])) {
             case 2:
-                func_800495BC(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), result);
+                Font_Printf(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), result);
                 break;
             case 0:
-                func_800495F8(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 1, result);
+                Font_PrintfAligned(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 1, result);
                 break;
             case 1:
-                func_800495F8(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 2, result);
+                Font_PrintfAligned(*(s16 *)(obj + 8), *(s16 *)(obj + 0xA), 2, result);
                 break;
         }
     }
     if (same) {
         Font_DisableTwoCycleTexturing();
     }
-    func_800496A4(8, 0);
+    Font_SetActive(8, 0);
     func_8004972C(0, 0xFF, 0xFF, 0xFF);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:AreaSelect_DrawPromptTextNode end */
 

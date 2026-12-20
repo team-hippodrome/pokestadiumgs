@@ -374,15 +374,15 @@ void func_8AF14648(void) {
     func_8004C8C0(0x37U);
     func_8004C8C0(0x38U);
     func_8004C8C0(0x143U);
-    func_800476A0(&D_8AF31E10, 3);
-    func_800476FC((s32) &D_8AF31E10, 3);
-    func_80047738(0, func_8004C990(0x37, 0), 0, 0);
+    Font_ClearItemGroups(&D_8AF31E10, 3);
+    Font_SetItemGroups((s32) &D_8AF31E10, 3);
+    Font_SetItemGroupAsset(0, func_8004C990(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
-        func_80047738(1, func_8004C990(0x37, 1), 0, 0);
+        Font_SetItemGroupAsset(1, func_8004C990(0x37, 1), 0, 0);
     } else {
-        func_80047738(1, func_8004C990(0x143, 0), 0, 0);
+        Font_SetItemGroupAsset(1, func_8004C990(0x143, 0), 0, 0);
     }
-    func_80047738(2, func_8004C990(0x38, 2), 0, 0);
+    Font_SetItemGroupAsset(2, func_8004C990(0x38, 2), 0, 0);
     func_8AF00504(0x62);
     temp_v0 = (s32)(func_8AF003A8(0x62));
     func_8AC06E98(((void *)temp_v0));

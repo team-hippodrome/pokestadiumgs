@@ -116,9 +116,9 @@ void func_88500460(s32 arg0) {
 M2C_UNK func_80008648();                            /* extern */
 M2C_UNK func_800088DC();                            /* extern */
 M2C_UNK func_80049064(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800498C4();                            /* extern */
-M2C_UNK func_800499EC();                            /* extern */
+M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK Font_ResetDrawState();                            /* extern */
+M2C_UNK Font_DrawQueuedItems();                            /* extern */
 s32 func_8004C874(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_88004180();                            /* extern */
 M2C_UNK func_8850C998();                            /* extern */
@@ -128,10 +128,10 @@ void func_88500494(void) {
     if (D_880068B8 != 0) {
         func_8850C998();
         if (D_8850D670 == 1) {
-            func_800498C4();
-            func_800496A4(0x10, 2);
+            Font_ResetDrawState();
+            Font_SetActive(0x10, 2);
             func_80049064(0x140, 0x168, 1, func_8004C874(0x34, 0));
-            func_800499EC();
+            Font_DrawQueuedItems();
         }
     }
     func_88004180();
@@ -292,8 +292,8 @@ s32 func_8850089C(void) {
 extern s32 D_8850D674;
 
 s32 func_80041C98(s32);          /* extern */
-s32 func_800476A0(s32 *, s32);   /* extern */
-s32 func_800476FC(s32 *, s32);   /* extern */
+s32 Font_ClearItemGroups(s32 *, s32);   /* extern */
+s32 Font_SetItemGroups(s32 *, s32);   /* extern */
 s32 func_8004C4B0(s32);          /* extern */
 s32 func_8004C8C0(s32);          /* extern */
 s32 func_8004C990(s32, s32);     /* extern */
@@ -329,8 +329,8 @@ s32 func_885009D0(void) {
     func_8004C8C0(0xBF);
     D_8800ECF4 = func_8004C990(0xBF, 5);
     D_8800ECF8 = (u8 *)func_8004C990(0xBF, 4);
-    func_800476A0((s32 *)&D_8800ED08, 1);
-    func_800476FC((s32 *)&D_8800ED08, 1);
+    Font_ClearItemGroups((s32 *)&D_8800ED08, 1);
+    Font_SetItemGroups((s32 *)&D_8800ED08, 1);
     func_8004C8C0(0x147);
     func_8004C8C0(0x148);
     func_8004C8C0(0x146);
@@ -383,7 +383,7 @@ s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
 M2C_UNK func_800086A4(M2C_UNK);                     /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
@@ -400,7 +400,7 @@ s32 func_88500C10(s32 arg0, M2C_UNK arg1) {
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     func_8004C09C(0xB);
-    D_8800687C = func_80047588(0x1C, 0);
+    D_8800687C = Font_Init(0x1C, 0);
     Font_EnableLineBreak();
     func_885009D0();
     func_80008514(sp24);

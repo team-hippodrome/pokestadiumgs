@@ -929,9 +929,9 @@ void func_8AF22608(s16 arg0) {
 
 extern void func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
-extern void func_800476A0(u8 *, s32);
-extern void func_800476FC(u8 *, s32);
-extern void func_80047738(s32, s32, s32, s32);
+extern void Font_ClearItemGroups(u8 *, s32);
+extern void Font_SetItemGroups(u8 *, s32);
+extern void Font_SetItemGroupAsset(s32, s32, s32, s32);
 extern void func_8AC07A8C(void);
 extern u8 *func_8AC06D8C(s32, s32);
 extern void func_8AC05E40(s32, s32, u8 *);
@@ -966,11 +966,11 @@ void func_8AF233B4(void) {
     func_8AC07A8C();
     func_8004C8C0(187);
     func_8004C8C0(50);
-    func_800476A0(D_8AF3A050, 3);
-    func_800476FC(D_8AF3A050, 3);
-    func_80047738(0, func_8004C990(187, 0), 0, 0);
-    func_80047738(1, func_8004C990(187, 1), 0, 0);
-    func_80047738(2, func_8004C990(50, 1), 0, 0);
+    Font_ClearItemGroups(D_8AF3A050, 3);
+    Font_SetItemGroups(D_8AF3A050, 3);
+    Font_SetItemGroupAsset(0, func_8004C990(187, 0), 0, 0);
+    Font_SetItemGroupAsset(1, func_8004C990(187, 1), 0, 0);
+    Font_SetItemGroupAsset(2, func_8004C990(50, 1), 0, 0);
     archive = func_8AF220E8();
     D_8AF3A08C = func_8AC06D8C(archive, 'msg1');
     *(s16 *)(D_8AF3A08C + 0x30) = 56;
@@ -1416,8 +1416,8 @@ label_1:
   return var_v0;
 }
 
-extern void func_800498C4();
-extern void func_800499EC();
+extern void Font_ResetDrawState();
+extern void Font_DrawQueuedItems();
 extern void func_8AC005D8();
 extern void func_8AC075A8();
 void func_8AF2447C(void) {
@@ -1426,6 +1426,6 @@ void func_8AF2447C(void) {
         func_8AC005D8();
         func_8AC075A8();
     }
-    func_800498C4();
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_DrawQueuedItems();
 }

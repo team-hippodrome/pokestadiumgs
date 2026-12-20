@@ -198,7 +198,7 @@ void func_882235CC(void) {
 
 
 extern void func_80006F70(Gfx **, s16, s16, s16, s16);
-extern void func_80048E30(void *, s32, s32, s32, s32);
+extern void Font_DrawString(void *, s32, s32, s32, s32);
 #define ST ((u8 *)D_88234850)
 #define F(o, t) (*(t *)(ST + (o)))
 #define SELECTED(i) D_882338E0[F(0xE, s16) + (i)]
@@ -295,20 +295,20 @@ void func_88223850(void) {
     for (i = 0; i < n; i++, y += 0x17) {
         func_8004D5B8(0x13C, y, 2, "%d", i - (-1 - F(0xE, s16)));
     }
-    func_800498C4();
+    Font_ResetDrawState();
     func_880006BC(&D_88005FA0);
-    func_800496A4(4, 2);
+    Font_SetActive(4, 2);
     y = 0xD4 - F(0x26, s16);
     for (i = 0; i < n; i++, y += 0x17) {
         c = SELECTED(i);
         func_880006E0(func_88000510(buf, c));
-        func_80048E30(D_8800687C, 0x145, y, func_80063270(c), 1);
+        Font_DrawString(D_8800687C, 0x145, y, func_80063270(c), 1);
     }
     func_80006F70(&D_800D0510, 0, 0, 0x280, 0x1E0);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     func_880006E0(&D_88005FA0);
-    func_80048E30(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x34), 1);
-    func_800496A4(8, 1);
+    Font_DrawString(D_8800687C, 0xB2, 0x9D, func_8004C874(0x25, 0x34), 1);
+    Font_SetActive(8, 1);
     y = 0xC3;
     for (i = 0; i < 2; i++, y += 0x26) {
         if (((s8 *)(ST + 0x36))[i] == -1) {
@@ -327,7 +327,7 @@ void func_88223850(void) {
             func_8004972C(0xFF, 0xFF, 0xFF, 0x64);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (F(0x30, s32) != 0) {
         s16 v = F(0x34, s16);
         if (v >= 2) {

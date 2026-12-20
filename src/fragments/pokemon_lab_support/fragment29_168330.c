@@ -14,7 +14,7 @@
 
 
 extern s32 func_88002958(u8 **, u16, s32, s16);
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 
 extern u8 D_8800ED40; extern u8 D_8800ED41;
 void func_880022F0(void) { D_8800ED40 = 10; D_8800ED41 = 1; }
@@ -192,7 +192,7 @@ void func_88002820(s16 x, s16 y, s8 style, u8 **text, u16 count,
                    s16 spacing, F29TextMask *mask) {
     s32 row;
     u8 **cursor;
-    s16 step = func_800472B8(0) + spacing;
+    s16 step = Font_GetHeight(0) + spacing;
     row = 0;
     if (count != 0) {
         cursor = text;
@@ -219,9 +219,9 @@ s32 func_88002958(u8 **strings, u16 count, s32 font, s16 style) {
     if (count != 0) {
         text = strings;
         do {
-            width = (func_80049290(font, style, (const char *)*text) < width
+            width = (Font_MeasureString(font, style, (const char *)*text) < width
                          ? width
-                         : func_80049290(font, style, (const char *)*text));
+                         : Font_MeasureString(font, style, (const char *)*text));
             i++;
             text++;
         } while (i != count);
@@ -243,14 +243,14 @@ s32 func_88002A08(u8 **arg0, u16 arg1, s32 arg2, s16 arg3) {
     if (temp_s3 != 0) {
         var_s1 = arg0;
         do {
-            temp_s2 = func_800472E0(*var_s1);
+            temp_s2 = Text_CountLines(*var_s1);
             var_s0 += 1;
             var_s2 += temp_s2;
             var_s1 += 1;
             var_s2 &= 0xFFFF;
         } while (var_s0 != temp_s3);
     }
-    result = func_800472B8(arg2);
+    result = Font_GetHeight(arg2);
     return (result * var_s2 + (arg3 * (var_s2 - 1))) & 0xFFFF;
 }
 
@@ -473,9 +473,9 @@ void func_88003858(F29Rect *rect, u8 *data) {
     headingHeight = func_88002A08((u8 **)(data + 8), 1, *(s32 *)(data + 12), *(s16 *)(data + 18));
     text = (F29TextLayout *)(data + 0x1C);
     text->width = func_88002958(text->strings, text->count, text->font, text->spacingX);
-    rect->width = (func_80049290(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8)) < text->width + 8
+    rect->width = (Font_MeasureString(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8)) < text->width + 8
                        ? text->width + 8
-                       : func_80049290(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8))) + 25;
+                       : Font_MeasureString(*(s32 *)(data + 12), *(s16 *)(data + 16), *(u8 **)(data + 8))) + 25;
     rect->height = func_88002A08(text->strings, text->count, text->font, text->spacingY) + headingHeight + 43;
     func_88003480(rect->anchor, rect->width, rect->height, &rect->x, &rect->y);
     *(s16 *)data = rect->x + 11;

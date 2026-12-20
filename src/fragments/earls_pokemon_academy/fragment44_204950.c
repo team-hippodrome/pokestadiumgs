@@ -491,8 +491,8 @@ void func_8AF176C4(void) {
     bottom = *(s16 *)(((u8 *)D_8AF342E8) + 0xE) + *(s16 *)(((u8 *)D_8AF342E8) + 0xA);
     func_8AC04418(*(s16 *)(((u8 *)D_8AF342E8) + 0x8), y, right, bottom);
     func_8AC0077C(x, y, right, bottom);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     entry = D_8AF34818[0];
     for (i = 0; i < rows + 1; i++) {
         for (j = 0; j < 4; j++, entry += 3) {
@@ -506,17 +506,17 @@ void func_8AF176C4(void) {
             if (py > y - 20 && py < bottom + 20) {
                 if (D_8AF34D66 > 0 && id == 0xFE) {
                     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-                    func_800495BC(px, py, func_8004C874(0x3B, 0xC6));
+                    Font_Printf(px, py, func_8004C874(0x3B, 0xC6));
                 } else if (id != 0xFF) {
                     alpha = (entry[2] == 0) ? 0xFF : 0xA0;
                     color = &D_8AC081B0[entry[1]];
                     func_8004972C(color[0], color[1], color[2], alpha);
-                    func_800495BC(px, py, func_8004C874(6, id - 1));
+                    Font_Printf(px, py, func_8004C874(6, id - 1));
                 }
             }
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_8AC00738();
     if (func_8AC0665C(&D_8AF34808, D_8AF347F6) != 0) {
         func_8AC05F00(&D_8AF341F0);

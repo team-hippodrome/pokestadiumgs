@@ -233,7 +233,7 @@ void func_882026A4(u8 *arg0, s32 arg1) {
 //@src/fragments/31/fragment31_189760.c
 
 extern s32 func_88A008CC(u8 *);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 
 
@@ -241,7 +241,7 @@ extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
 // which func_88201FE0 resolves to the six-byte-stride table index used by the
 // func_80062D5x accessors. Rows are "%s%d" at (arg5, arg1), "%s%s" or "%s%d" at
 // (arg3, arg2), the 0-100 scaled func_80062DD4 byte at (arg6, arg2), then two icon
-// strings via func_80048E30.
+// strings via Font_DrawString.
 //@src/fragments/31/fragment31_175260.c
 
 
@@ -267,12 +267,12 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
         sp45 = func_80062D98(sp47);
         sp30 = (s32) func_8004C874(0x1F, 0xB);
         sp37 = func_80062E10(sp47);
-        func_800495F8(arg5, arg1, 0, "%s%d", sp30, sp37);
+        Font_PrintfAligned(arg5, arg1, 0, "%s%d", sp30, sp37);
         if ((sp46 == 0) || (sp46 == 1)) {
             sp2C = (s32) func_8004C874(0x1F, 0xC);
-            func_800495F8(arg3, arg2, 0, "%s%s", sp2C, func_8004C874(0x1F, 0xE));
+            Font_PrintfAligned(arg3, arg2, 0, "%s%s", sp2C, func_8004C874(0x1F, 0xE));
         } else {
-            func_800495F8(arg3, arg2, 0, "%s%d", func_8004C874(0x1F, 0xC), sp46);
+            Font_PrintfAligned(arg3, arg2, 0, "%s%d", func_8004C874(0x1F, 0xC), sp46);
         }
         sp30 = (s32) func_8004C874(0x1F, 0xD);
         sp37 = func_80062DD4(sp47);
@@ -285,10 +285,10 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
             var_fv0 = -0.5f;
         }
         var_fv1 = (f32) (sp37 * 0x64) / 255.0f;
-        func_800495F8(arg6, arg2, 0, "%s%d", sp30, (s32) (var_fv0 + var_fv1));
+        Font_PrintfAligned(arg6, arg2, 0, "%s%d", sp30, (s32) (var_fv0 + var_fv1));
         func_880006E0(func_88000510(&sp40, sp45));
-        func_80048E30((u8 *) D_8800687C, arg3, arg1, (const char *) func_80062CE0(sp47), 1);
-        func_80048E30((u8 *) D_8800687C, arg4, arg1, (const char *) func_80063270(sp45), 1);
+        Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) func_80062CE0(sp47), 1);
+        Font_DrawString((u8 *) D_8800687C, arg4, arg1, (const char *) func_80063270(sp45), 1);
         func_880006E0(&D_88005FA0);
         return;
     }
@@ -296,7 +296,7 @@ void func_882027F0(u8 *arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s
     // call result spill instead of staying in $v0 for the beqz/or pair.
     sp30 = (s32) func_8004C874(func_88A008CC(arg0) != 0 ? 0xB : 9, *arg0 - 1);
     if (sp30 != 0) {
-        func_80048E30((u8 *) D_8800687C, arg3, arg1, (const char *) sp30, 1);
+        Font_DrawString((u8 *) D_8800687C, arg3, arg1, (const char *) sp30, 1);
     }
 }
 /* mkdraft:func_882027F0 end */

@@ -568,8 +568,8 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     for (i = 0; i < 4; i++) {
         if (sx <= x1 + 0x224 && sx + 0x80 >= x1) {
             if (arg5[i].species != 0) {
@@ -581,16 +581,16 @@ void func_81308078(u8 *arg0, s16 x0, s16 y, s16 x1, s16 y1, F14Mon *arg5) {
                     } else {
                         func_8004972C(0x96, 0x96, 0x96, (s32)(SCALE * 255.000f / 16));
                     }
-                    func_800496A4(4, 1);
-                    func_800495BC(sx + 0x29, y + 2, arg5[i].name);
-                    func_800496A4(4, -1);
+                    Font_SetActive(4, 1);
+                    Font_Printf(sx + 0x29, y + 2, arg5[i].name);
+                    Font_SetActive(4, -1);
                     sprintf(buf, "%s %d", func_8004C874(0xD, 0x15), arg5[i].level);
-                    func_800495BC(sx + 0x29, y + 0x16, buf);
+                    Font_Printf(sx + 0x29, y + 0x16, buf);
                 }
             }
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094E38);
     gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, SCALE * 255.0000f / 16);
     func_8160852C();

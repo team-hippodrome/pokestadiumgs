@@ -192,7 +192,7 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
     func_8004C09C(0x107);
     func_816031AC();
     func_8004C8C0(0x154);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82800020(D_828029A0, arg1, arg0);
     if ((*(s32 *)(arg1 + 2) << 5) < 0) {

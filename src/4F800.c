@@ -502,7 +502,7 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
         text = func_8004C8A0(buffer, 512, archive_key[0], ((unk_func_800501F0 *)node)->unk_32);
         font_id = ((unk_func_800501F0 *)node)->unk_24;
         if (font_id != 0 && text != NULL) {
-            text_width = func_80049148(font_id, 0, text);
+            text_width = Font_MeasureTextExtent(font_id, 0, text);
             alignment = func_80050518(((unk_func_800501F0 *)node)->unk_27);
             switch (alignment) {
                 case 0:
@@ -513,23 +513,23 @@ void UiTextNode_Draw(u8 *node, s32 x, s32 y) {
                     break;
             }
             if (func_8004EC7C((s16)draw_x, (s16)y) != 0) {
-                func_800498C4();
+                Font_ResetDrawState();
                 secondary_color = &((unk_func_800501F0 *)node)->unk_2C;
-                func_800496A4(((unk_func_800501F0 *)node)->unk_24, 0);
-                func_8004989C(((unk_func_800501F0 *)node)->unk_26);
+                Font_SetActive(((unk_func_800501F0 *)node)->unk_24, 0);
+                Font_SetLineHeight(((unk_func_800501F0 *)node)->unk_26);
                 primary_color = &((unk_func_800501F0 *)node)->unk_28;
                 func_8004972C(primary_color->rgba[0], primary_color->rgba[1], primary_color->rgba[2], primary_color->rgba[3]);
                 if (((unk_func_800501F0 *)node)->unk_28.packed != secondary_color->packed) {
                     two_colors = 1;
                     Font_EnableTwoCycleTexturing();
-                    func_800497E4(secondary_color->rgba[0], secondary_color->rgba[1],
+                    Font_SetPrimColor(secondary_color->rgba[0], secondary_color->rgba[1],
                                       secondary_color->rgba[2], secondary_color->rgba[3]);
                 }
-                func_800495BC(draw_x, y, text);
+                Font_Printf(draw_x, y, text);
                 if (two_colors) {
                     Font_DisableTwoCycleTexturing();
                 }
-                func_800499EC();
+                Font_DrawQueuedItems();
             }
         }
     }
@@ -759,7 +759,7 @@ extern void Fragment_Load(s32, void *, void *);
 // Same code as Pokemon Stadium's GbTower_Start (src/gb_tower_audio.c): allocates the
 // emulator state (D_801281B0) and audio thread (D_801281B4), loads the fragment at
 // 0x81500000, and starts both threads. GS takes both fonts from the archive returned
-// by func_80047524, stores GbTower_LoadPartyIcons's result at 0x2204, and keeps the poll mask
+// by Font_OpenArchive, stores GbTower_LoadPartyIcons's result at 0x2204, and keeps the poll mask
 // in D_801281B8.
 void func_80050994(void *arg0) {
     s32 archive;
@@ -768,7 +768,7 @@ void func_80050994(void *arg0) {
     D_801281B0 = main_pool_alloc(0x2210, 0);
     D_801281B4 = main_pool_alloc(0x21E0, 0);
     Fragment_Load((((u32)D_81500000 & 0x0FF00000) >> 20) - 0x10, D_15877A0, D_15B9B60);
-    archive = func_80047524();
+    archive = Font_OpenArchive();
     ((unk_D_801281B0 *)D_801281B0)->unk_21FC = func_80047558(archive, 1);
     ((unk_D_801281B0 *)D_801281B0)->unk_2200 = func_80047558(archive, 2);
     ((unk_D_801281B0 *)D_801281B0)->unk_2204 = GbTower_LoadPartyIcons();

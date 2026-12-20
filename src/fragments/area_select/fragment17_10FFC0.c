@@ -1371,9 +1371,9 @@ void AreaSelect_InitGbCheckScreen(void *arg0)
   func_8004E308(func_8005049C(sGbCheckUiTree, 0x4E363452), AreaSelect_N64ConsoleNodeCb, (s32) 1);
   node = func_8005049C(sGbCheckUiTree, 0x4142544E);
   func_8004E308((s32) node, AreaSelect_AButtonPromptNodeCb, 0);
- func_8005053C(node, &sAButtonAnimCursor); func_80050578(node, (s32) (&sAButtonAnimData)); index = 0; do { func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x504C4731), AreaSelect_ControllerPlugNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x47425531), AreaSelect_GbCartridgeNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x47424431), AreaSelect_GbCartridgeNodeCb, index + 0x80); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x434E5431), AreaSelect_ControllerNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x53445731), AreaSelect_ControllerShadowNodeCb, index); index++; } while (index < 4); func_8004E308(func_8005049C(sGbCheckUiTree, 0x57494E31), AreaSelect_MessageWindowNodeCb, (s32) 1); func_8004E308(func_8005049C(sGbCheckUiTree, 0x4D534730), AreaSelect_MessageTextNodeCb, 0); func_8004E308(func_8005049C(sGbCheckUiTree, 0x4D534731), AreaSelect_MessageTextNodeCb, (s32) 1); index = 0; do { func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x4E414D30), AreaSelect_TrainerNameNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x49443030), AreaSelect_TrainerIdNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x45525230), AreaSelect_PortErrorNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x57415030), AreaSelect_Gen1WarpLabelNodeCb, index); index++; } while (index != 4); AreaSelect_ResetBgClipRect(); func_8004C8C0(0x142); func_800476A0(&sGbCheckFontGroups, 4);
-  func_800476FC((s32) (&sGbCheckFontGroups), 4);
-  func_80047738(0, func_8004C990(0x142, 1), (s32) AreaSelect_SetFontGroupYellowEnv, 0);
+ func_8005053C(node, &sAButtonAnimCursor); func_80050578(node, (s32) (&sAButtonAnimData)); index = 0; do { func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x504C4731), AreaSelect_ControllerPlugNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x47425531), AreaSelect_GbCartridgeNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x47424431), AreaSelect_GbCartridgeNodeCb, index + 0x80); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x434E5431), AreaSelect_ControllerNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x53445731), AreaSelect_ControllerShadowNodeCb, index); index++; } while (index < 4); func_8004E308(func_8005049C(sGbCheckUiTree, 0x57494E31), AreaSelect_MessageWindowNodeCb, (s32) 1); func_8004E308(func_8005049C(sGbCheckUiTree, 0x4D534730), AreaSelect_MessageTextNodeCb, 0); func_8004E308(func_8005049C(sGbCheckUiTree, 0x4D534731), AreaSelect_MessageTextNodeCb, (s32) 1); index = 0; do { func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x4E414D30), AreaSelect_TrainerNameNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x49443030), AreaSelect_TrainerIdNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x45525230), AreaSelect_PortErrorNodeCb, index); func_8004E308(func_8005049C(sGbCheckUiTree, index + 0x57415030), AreaSelect_Gen1WarpLabelNodeCb, index); index++; } while (index != 4); AreaSelect_ResetBgClipRect(); func_8004C8C0(0x142); Font_ClearItemGroups(&sGbCheckFontGroups, 4);
+  Font_SetItemGroups((s32) (&sGbCheckFontGroups), 4);
+  Font_SetItemGroupAsset(0, func_8004C990(0x142, 1), (s32) AreaSelect_SetFontGroupYellowEnv, 0);
 }
 
 /* mkdraft:AreaSelect_DrawPortErrorTexts begin */
@@ -1394,7 +1394,7 @@ void AreaSelect_DrawPortErrorTexts(void) {
     if (((*(u16 *)((u8 *)&sGbCheckUiFlags)) & 8) == 0) {
         return;
     }
-    func_800498C4();
+    Font_ResetDrawState();
     record = sGbPortEntries; slot = sPortErrorNodes;
     do {
         text = *slot;
@@ -1411,25 +1411,25 @@ void AreaSelect_DrawPortErrorTexts(void) {
         }
         if (font_id != 0) {
             Font_EnableTwoCycleTexturing();
-            func_800496A4(*(u16 *)(text + 0x24), 1);
-            func_8004989C(*(s8 *)(text + 0x26));
+            Font_SetActive(*(u16 *)(text + 0x24), 1);
+            Font_SetLineHeight(*(s8 *)(text + 0x26));
             func_8004972C(new_color[0], new_color[1], new_color[2], new_color[3]);
             if (*(u32 *)old_color != *(u32 *)new_color) {
                 dirty = 1;
                 Font_EnableTwoCycleTexturing();
-                func_800497E4(old_color[0], old_color[1], old_color[2], old_color[3]);
+                Font_SetPrimColor(old_color[0], old_color[1], old_color[2], old_color[3]);
             }
             if (font_id != 0) {
                 result = func_80050518(text[0x27]);
                 switch (result) {
                 case 2:
-                    func_800495BC(*(s16 *)(text + 8), *(s16 *)(text + 0xA), font_id);
+                    Font_Printf(*(s16 *)(text + 8), *(s16 *)(text + 0xA), font_id);
                     break;
                 case 0:
-                    func_800495F8(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 1, font_id);
+                    Font_PrintfAligned(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 1, font_id);
                     break;
                 case 1:
-                    func_800495F8(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 2, font_id);
+                    Font_PrintfAligned(*(s16 *)(text + 8), *(s16 *)(text + 0xA), 2, font_id);
                     break;
                 }
             }
@@ -1439,7 +1439,7 @@ void AreaSelect_DrawPortErrorTexts(void) {
         }
         record += 0x14;
     } while (++slot != (u8 **)&sGbGlowEffects);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:AreaSelect_DrawPortErrorTexts end */
 

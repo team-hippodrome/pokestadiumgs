@@ -159,7 +159,7 @@ void func_8FC0082C(u8 *item) {
         if ((&D_8FC02830)[0] == 1 && item == &D_8FC0244C + (&D_8FC02830)[2] * 16) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         }
-        func_800495BC(*(u16 *)(item + 4), *(u16 *)(item + 6), "%s %3d", func_8004C874(0x4B, item[1]), **(u8 **)(item + 0xC));
+        Font_Printf(*(u16 *)(item + 4), *(u16 *)(item + 6), "%s %3d", func_8004C874(0x4B, item[1]), **(u8 **)(item + 0xC));
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         break;
     }
@@ -175,7 +175,7 @@ void func_8FC009C4(void) {
     u8 *names;
 
     // FAKE: the preheader assignments and the loop must share one source line; with the loop on separate lines IDO emits the "%d" address addiu last instead of first, moving four prologue addiu instructions (diff score 55)
-    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { func_80049064(*ids + 0x1E, 0x136, 0, (s32)names); for (j = 0; j < 3; j++) { func_800495BC(*ids + *(u8 *)(records + 0x1D4 + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += 0x1DC; ids++; names += 0x4D40; } while (names != &D_8FC0C2D9); }
+    if (D_8FC0C6FB > 0) { records = (u8 *)&D_8FC0C2D8; ids = D_8FC02448; names = D_8FC02859; do { func_80049064(*ids + 0x1E, 0x136, 0, (s32)names); for (j = 0; j < 3; j++) { Font_Printf(*ids + *(u8 *)(records + 0x1D4 + j) * 0x26 + 0x19, 0x17C, "%d", j + 1); } records += 0x1DC; ids++; names += 0x4D40; } while (names != &D_8FC0C2D9); }
 }
 /* mkdraft:func_8FC009C4 end */
 
@@ -184,16 +184,16 @@ void func_8FC00AC4(void) {
     u8 *var_s0;
     u8 *var_s1;
 
-    func_800498C4();
-    func_800496A4(16, 0);
+    Font_ResetDrawState();
+    Font_SetActive(16, 0);
     temp_v0 = func_8004C874(75, 0);
     func_80049064(320, 45, 1, temp_v0);
     func_8FC009C4();
-    func_800496A4(8, -1);
-    func_8004989C(22);
+    Font_SetActive(8, -1);
+    Font_SetLineHeight(22);
     // FAKE: the loops and their do-while(0) wrapper must stay on one source line; split over lines it does not match (diff score 30)
     do { func_8FC007E0(); var_s0 = &D_8FC0244C; var_s1 = D_8FC024DC; do { func_8FC0082C(var_s0); var_s0 += 0x10; } while (var_s0 != var_s1); } while (0);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 
@@ -226,8 +226,8 @@ void func_8FC00B68(void) {
     }
     func_8FC00138(state->x + count * step, state->y + 20, 20);
     func_8FC00138(state->x + state->column * 20 + (state->column / 5) * 5 - 15, state->y + state->row * 20 + 46, 16);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(255, 255, 255, 255);
     count = 0;
     i = 0;
@@ -250,13 +250,13 @@ void func_8FC00B68(void) {
         }
         count++;
     }
-    func_800496A4(4, 0);
+    Font_SetActive(4, 0);
     for (table = D_8FC025C0[0], table_end = &D_8FC025C0[14][0], row = 0; table != table_end; table += 15, row++) {
         for (column = 0; column < 15; column++) {
             func_80049628(state->x + column * 20 + (column / 5) * 5 - 15, state->y + row * 20 + 30, table[column]);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern void func_8FC003F8(s16, s16, u16, u16, u8, u8, u8);
@@ -923,7 +923,7 @@ s32 fragment84_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x52434544);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     Gfx_InitDisplayListBuffers(0x10000, 0);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     func_8004C09C(0xB);
     func_8FC0231C(0);
     func_80008514(sp24);

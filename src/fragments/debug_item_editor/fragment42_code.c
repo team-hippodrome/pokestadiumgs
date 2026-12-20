@@ -68,11 +68,11 @@ M2C_UNK GfxImage_FillCurrent(M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK func_80007444(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008648();                            /* extern */
 M2C_UNK func_800088DC();                            /* extern */
-M2C_UNK func_800495F8(); /* extern */
-M2C_UNK func_800496A4(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK Font_PrintfAligned(); /* extern */
+M2C_UNK Font_SetActive(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004972C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800498C4();                            /* extern */
-M2C_UNK func_800499EC();                            /* extern */
+M2C_UNK Font_ResetDrawState();                            /* extern */
+M2C_UNK Font_DrawQueuedItems();                            /* extern */
 extern M2C_UNK D_88D00940;
 extern M2C_UNK D_88D0094C;
 extern M2C_UNK D_88D00984;
@@ -89,26 +89,26 @@ void func_88D00178(void) {
     func_800088DC();
     GfxImage_FillCurrent(&D_800D0510, 1);
     func_80007444(&D_800D0510, 0x32, 0x5A, 0x136, 0x67, 0x7C67);
-    func_800498C4();
-    func_800496A4(0x10, 2);
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 2);
     func_8004972C(0x32, 0x80, 0xFF, 0xFF);
-    func_800495F8(0x3C, 0x64, 0, &D_88D00940);
+    Font_PrintfAligned(0x3C, 0x64, 0, &D_88D00940);
     func_8004972C(0xFF, 0xC8, 0xC8, 0xFF);
-    func_800495F8(0x32, 0xD2, 0, &D_88D0094C);
-    func_800495F8(0x32, 0xF0, 0, &D_88D00984);
-    func_800495F8(0x32, 0x10E, 0, &D_88D00990);
+    Font_PrintfAligned(0x32, 0xD2, 0, &D_88D0094C);
+    Font_PrintfAligned(0x32, 0xF0, 0, &D_88D00984);
+    Font_PrintfAligned(0x32, 0x10E, 0, &D_88D00990);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(0x32, 0x136, 0, &D_88D009BC);
+    Font_PrintfAligned(0x32, 0x136, 0, &D_88D009BC);
     func_8004972C(0xFF, 0x64, 0x64, 0xFF);
-    func_800495F8(0x32, 0x168, 0, &D_88D009EC);
-    func_800495F8(0x32, 0x186, 0, &D_88D00A20);
-    func_800496A4(8, 1);
+    Font_PrintfAligned(0x32, 0x168, 0, &D_88D009EC);
+    Font_PrintfAligned(0x32, 0x186, 0, &D_88D00A20);
+    Font_SetActive(8, 1);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(0x3C, 0x8C, 0, &D_88D00A44);
-    func_800495F8(0x3C, 0xA5, 0, &D_88D00A50);
-    func_800495F8(0x15E, 0x8C, 2, &D_88D00A5C, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xF4));
-    func_800495F8(0x15E, 0xA5, 2, &D_88D00A68, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xFC));
-    func_800499EC();
+    Font_PrintfAligned(0x3C, 0x8C, 0, &D_88D00A44);
+    Font_PrintfAligned(0x3C, 0xA5, 0, &D_88D00A50);
+    Font_PrintfAligned(0x15E, 0x8C, 2, &D_88D00A5C, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xF4));
+    Font_PrintfAligned(0x15E, 0xA5, 2, &D_88D00A68, (s32) M2C_FIELD(D_88A01C64, u8 *, 0xFC));
+    Font_DrawQueuedItems();
     func_80008648();
 }
 /* mkdraft:func_88D0038C begin */
@@ -176,7 +176,7 @@ void func_88D005CC(void) {
     func_88A00D0C(pool);
 }
 
-extern s32 func_80047588(s32 arg0, s32 arg1);
+extern s32 Font_Init(s32 arg0, s32 arg1);
 
 extern void func_80047610(void);
 extern void func_8004C398(void);
@@ -186,7 +186,7 @@ s32 fragment42_main(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     stage = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(3);
-    D_8800687C = func_80047588(0x18, 0);
+    D_8800687C = Font_Init(0x18, 0);
     func_88D005CC();
     func_80008514(stage);
     func_88D0038C();

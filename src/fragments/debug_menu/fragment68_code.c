@@ -51,12 +51,12 @@ void func_8F000098(void) {
     if (D_80087200->buttonsPressed & U_CBUTTONS) {
         (*D_8F000914_ptr) ^= 1;
     }
-    func_800498C4();
-    func_800496A4(16, 0);
+    Font_ResetDrawState();
+    Font_SetActive(16, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0, 0xFF, 0xFF);
-    func_800495F8(320, 40, 1, func_8004C874(0x42, 0));
+    Font_SetPrimColor(0, 0, 0xFF, 0xFF);
+    Font_PrintfAligned(320, 40, 1, func_8004C874(0x42, 0));
     Font_DisableTwoCycleTexturing();
     for (index = 0, entry_id = &D_8F0008F0; index != 16; index++, entry_id++) {
         text = func_8004C874(0x42, *entry_id);
@@ -67,7 +67,7 @@ void func_8F000098(void) {
         }
         func_80049064(((index / 10) * 320) + 160, ((index % 10) * 26) + 70, 1, text);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_8F000098 end */
 
@@ -223,7 +223,7 @@ s32 fragment68_main(s32 selection, s32 unused) {
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(3);
     func_8004C4B0(0x42);
-    func_80047588(0x1B, 0);
+    Font_Init(0x1B, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_80006148(D_80087200);
     func_8F000020(selection);

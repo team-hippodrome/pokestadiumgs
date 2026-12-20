@@ -1185,78 +1185,78 @@ extern void func_87F09040(void);
 void func_86802EE8(void) {
     static s32 page = 0;
     func_87F09040();
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     page++;
     if (page >= 21) {
         page = 0;
     }
-    func_800495F8(120, 50, 0, "R:もどる");
-    func_800495F8(120, 70, 0, "カメラZ:");
+    Font_PrintfAligned(120, 50, 0, "R:もどる");
+    Font_PrintfAligned(120, 70, 0, "カメラZ:");
     if ((page >= 10) || (D_8682F2BC != 1)) {
-        func_800495F8(230, 70, 0, "%0.1f", (f64) D_86807CB0);
+        Font_PrintfAligned(230, 70, 0, "%0.1f", (f64) D_86807CB0);
     }
-    func_800495F8(120, 80, 0, "らっかかそくど");
+    Font_PrintfAligned(120, 80, 0, "らっかかそくど");
     if ((page >= 10) || (D_8682F2BC != 2)) {
-        func_800495F8(230, 80, 0, "%0.2f", (f64) D_86807C60);
+        Font_PrintfAligned(230, 80, 0, "%0.2f", (f64) D_86807C60);
     }
-    func_800495F8(120, 90, 0, "びりりけしりつ:");
+    Font_PrintfAligned(120, 90, 0, "びりりけしりつ:");
     if ((page >= 10) || (D_8682F2BC != 3)) {
-        func_800495F8(230, 90, 0, "%d", D_86807C6C);
+        Font_PrintfAligned(230, 90, 0, "%d", D_86807C6C);
     }
-    func_800495F8(120, 100, 0, "きほんかんかく:");
+    Font_PrintfAligned(120, 100, 0, "きほんかんかく:");
     if ((page >= 10) || (D_8682F2BC != 4)) {
-        func_800495F8(230, 100, 0, "%0.1f", (f64) D_86807C54);
+        Font_PrintfAligned(230, 100, 0, "%0.1f", (f64) D_86807C54);
     }
-    func_800495F8(120, 110, 0, "ビリリかいひりつ:");
+    Font_PrintfAligned(120, 110, 0, "ビリリかいひりつ:");
     if ((page >= 10) || (D_8682F2BC != 5)) {
-        func_800495F8(230, 110, 0, "%d", D_86807C70);
+        Font_PrintfAligned(230, 110, 0, "%d", D_86807C70);
     }
-    func_800495F8(120, 120, 0, "しぶきいち:");
+    Font_PrintfAligned(120, 120, 0, "しぶきいち:");
     if ((page >= 10) || (D_8682F2BC != 6)) {
-        func_800495F8(230, 120, 0, "%d", D_86807CB8);
+        Font_PrintfAligned(230, 120, 0, "%d", D_86807CB8);
     }
-    func_800495F8(120, 130, 0, "しぶきいち（ミス）:");
+    Font_PrintfAligned(120, 130, 0, "しぶきいち（ミス）:");
     if ((page >= 10) || (D_8682F2BC != 7)) {
-        func_800495F8(230, 130, 0, "%d", D_86807CBC);
+        Font_PrintfAligned(230, 130, 0, "%d", D_86807CBC);
     }
-    func_800495F8(120, 140, 0, "キャッチはんい:");
+    Font_PrintfAligned(120, 140, 0, "キャッチはんい:");
     if ((page >= 10) || (D_8682F2BC != 8)) {
-        func_800495F8(230, 140, 0, "%d", D_86807C78);
+        Font_PrintfAligned(230, 140, 0, "%d", D_86807C78);
     }
-    func_800495F8(120, 150, 0, "ほかんアニメーション:");
+    Font_PrintfAligned(120, 150, 0, "ほかんアニメーション:");
     if ((page >= 10) || (D_8682F2BC != 9)) {
         if (D_86807C80 == 0) {
-            func_800495F8(230, 150, 0, "なし");
+            Font_PrintfAligned(230, 150, 0, "なし");
         } else {
-            func_800495F8(230, 150, 0, "あり");
+            Font_PrintfAligned(230, 150, 0, "あり");
         }
     }
-    func_800495F8(120, 160, 0, "らっかパターン:");
+    Font_PrintfAligned(120, 160, 0, "らっかパターン:");
     if ((page >= 10) || (D_8682F2BC != 10)) {
         if (D_86807C88 == 0) {
-            func_800495F8(230, 160, 0, "ぜんもうら");
+            Font_PrintfAligned(230, 160, 0, "ぜんもうら");
         } else {
-            func_800495F8(230, 160, 0, "ランダム");
+            Font_PrintfAligned(230, 160, 0, "ランダム");
         }
     }
-    func_800495F8(120, 170, 0, "らっかかんかく:");
+    Font_PrintfAligned(120, 170, 0, "らっかかんかく:");
     if ((page >= 10) || (D_8682F2BC != 11)) {
-        func_800495F8(230, 170, 0, "%0.2f", (f64) D_86807C98);
+        Font_PrintfAligned(230, 170, 0, "%0.2f", (f64) D_86807C98);
     }
-    func_800495F8(120, 180, 0, "いち:");
+    Font_PrintfAligned(120, 180, 0, "いち:");
     if ((page >= 10) || (D_8682F2BC != 12)) {
-        func_800495F8(230, 180, 0, "%d", D_86807C4C);
+        Font_PrintfAligned(230, 180, 0, "%d", D_86807C4C);
     }
-    func_800495F8(120, 190, 0, "ぱたーんかんかく:");
+    Font_PrintfAligned(120, 190, 0, "ぱたーんかんかく:");
     if ((page >= 10) || (D_8682F2BC != 13)) {
-        func_800495F8(230, 190, 0, "%d", D_86807CA8);
+        Font_PrintfAligned(230, 190, 0, "%d", D_86807CA8);
     }
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_86802EE8 end */
 
@@ -1380,16 +1380,16 @@ void func_868039F8(void) {
         func_8680349C(D_86807C48);
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0, 0xFF, 0xFF);
+    Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     if (*(s32 *)((u8 *)&D_8682F2A8 + 0x48) == 1) {
         D_86807F08 = 1;
     }
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 #undef GROUP_I
 
@@ -2879,7 +2879,7 @@ s32 func_8680729C(s32 arg0, void *arg1) {
     D_8680863C = func_87F08E3C(func_8004C990(0x98, 0), 0xF000000);
     D_868086C0[0] = func_8004D690(0x13);
     func_87F06EAC(0x6E, &D_86808558, D_86808590);
-    func_80047588((D_86808560 | 5) | D_86808510, 0);
+    Font_Init((D_86808560 | 5) | D_86808510, 0);
     Asset_LoadToSegment((((u32)&D_1000000 & 0x0F000000) >> 24), &D_446E30, D_447D00, 0);
     func_87F00030(); func_87F01F34(D_86808590); func_86802740(); func_80008514(sp24); Fragment56_RunSceneLoop();
     func_80008574(); func_80047610(); func_8004C398(); Gfx_FreeDisplayListBuffers();

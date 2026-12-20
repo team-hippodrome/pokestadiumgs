@@ -46,8 +46,8 @@ void func_882311B8(void) {
     for (i = 0; i < 2; i++) {
         func_88800D34(((s8 *)D_882349D0)[i]);
     }
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_880006BC(&D_88005FA0);
     for (i = 0; i != 2; i++) {
         func_88800DC0(((s8 *)D_882349D0)[i], alpha);

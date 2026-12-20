@@ -591,19 +591,19 @@ void func_87F0785C(u8 *arg0) {
         y += 0xE;
     }
 
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     for (i = 0, node = arg0; i < 4; i++) {
         if (*(s32 *) (node + 0x14) != 0) {
             y = i * 0xE + 0x28;
             func_8004972C(0, 0, 0, 0xAA);
-            func_800495F8(0xF9, y, 1, *(s32 *) (node + 0x14));
+            Font_PrintfAligned(0xF9, y, 1, *(s32 *) (node + 0x14));
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-            func_800495F8(0xF8, y, 1, *(s32 *) (node + 0x14));
+            Font_PrintfAligned(0xF8, y, 1, *(s32 *) (node + 0x14));
         }
         node += 4;
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 /* mkdraft:func_87F07FE8 begin */

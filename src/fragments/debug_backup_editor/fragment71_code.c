@@ -17,9 +17,9 @@ void func_8F300020(void) {
     *(s16 *)D_8F300F20 = 0;
     *(s16 *)(D_8F300F20 + 2) = 0;
     *(s32 *)(D_8F300F20 + 4) = 0;
-    func_800476A0(D_8F300F78, 0x10);
-    func_800476FC(D_8F300F78, 0x10);
-    func_80047738(0, func_8004C990(0x33, 5), 0, 0);
+    Font_ClearItemGroups(D_8F300F78, 0x10);
+    Font_SetItemGroups(D_8F300F78, 0x10);
+    Font_SetItemGroupAsset(0, func_8004C990(0x33, 5), 0, 0);
     *(s32 *)D_8F300E10 = 0;
     *(s32 *)D_8F300E14 = 0;
     func_80054210(D_8F300F28);
@@ -53,17 +53,17 @@ void func_8F3000E8(void) {
     s32 y;
     u8 *record;
 
-    func_800498C4();
+    Font_ResetDrawState();
     Font_EnableTwoCycleTexturing();
     func_8004972C(0, 0, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800496A4(8, 0);
-    func_800495F8(0x140, 0x28, 1, func_8004C874(0x42, 0x4B));
-    func_800495F8(0x3C, 0x3C, 0, func_8004C874(0x42, 0x5C));
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetActive(8, 0);
+    Font_PrintfAligned(0x140, 0x28, 1, func_8004C874(0x42, 0x4B));
+    Font_PrintfAligned(0x3C, 0x3C, 0, func_8004C874(0x42, 0x5C));
     Font_DisableTwoCycleTexturing();
-    func_800496A4(4, 0);
+    Font_SetActive(4, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(0x140, 0x64, 0, func_8004C874(0x42, D_8F300EAC[*(s32 *)D_8F300E14]));
+    Font_PrintfAligned(0x140, 0x64, 0, func_8004C874(0x42, D_8F300EAC[*(s32 *)D_8F300E14]));
     i = 0;
     do {
         record = D_8F300F48 + *(s32 *)D_8F300E14 * 0x18;
@@ -75,78 +75,78 @@ void func_8F3000E8(void) {
         switch (i) {
         case 0:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x4C));
-            func_800495F8(0x140, y, 0, &D_8F300E3C, D_8F300F28[0]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x4C));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E3C, D_8F300F28[0]);
             break;
         case 1:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x4D));
-            func_800495F8(0x140, y, 0, &D_8F300E44, D_8F300F29);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x4D));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E44, D_8F300F29);
             break;
         case 2:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x5B));
-            func_800495F8(0x140, y, 0, &D_8F300E4C, (*(u16 *)D_8F300F40 & 4) != 0);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x5B));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E4C, (*(u16 *)D_8F300F40 & 4) != 0);
             break;
         case 3:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x50));
-            func_800495F8(0x140, y, 0, &D_8F300E54, record[0xB]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x50));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E54, record[0xB]);
             break;
         case 4:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x51));
-            func_800495F8(0x140, y, 0, &D_8F300E5C, record[0xA]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x51));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E5C, record[0xA]);
             break;
         case 5:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x52));
-            func_800495F8(0x140, y, 0, &D_8F300E64, record[6]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x52));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E64, record[6]);
             break;
         case 6:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x53));
-            func_800495F8(0x140, y, 0, &D_8F300E6C, record[7]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x53));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E6C, record[7]);
             break;
         case 7:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x54));
-            func_800495F8(0x140, y, 0, &D_8F300E74, record[8]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x54));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E74, record[8]);
             break;
         case 8:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x55));
-            func_800495F8(0x140, y, 0, &D_8F300E7C, record[9]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x55));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E7C, record[9]);
             break;
         case 9:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x56));
-            func_800495F8(0x140, y, 0, &D_8F300E84, *(u16 *)record);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x56));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E84, *(u16 *)record);
             break;
         case 10:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x57));
-            func_800495F8(0x140, y, 0, &D_8F300E8C, *(u16 *)(record + 2));
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x57));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E8C, *(u16 *)(record + 2));
             break;
         case 11:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x58));
-            func_800495F8(0x140, y, 0, &D_8F300E94, *(u16 *)(record + 4));
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x58));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E94, *(u16 *)(record + 4));
             break;
         case 12:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x59));
-            func_800495F8(0x140, y, 0, &D_8F300E9C, record[0xC]);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x59));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300E9C, record[0xC]);
             break;
         case 13:
             y = (i * 0x14) + 0x78;
-            func_800495F8(0x140, y, 2, func_8004C874(0x42, 0x5A));
-            func_800495F8(0x140, y, 0, &D_8F300EA4, (D_8F300F32 & 4) != 0);
+            Font_PrintfAligned(0x140, y, 2, func_8004C874(0x42, 0x5A));
+            Font_PrintfAligned(0x140, y, 0, &D_8F300EA4, (D_8F300F32 & 4) != 0);
             break;
         }
         i += 1;
     } while (i != 0xE);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_8F3000E8 end */
 
@@ -429,7 +429,7 @@ s32 fragment71_main(s32 arg0, s32 arg1) {
     func_8004C09C(3);
     func_8004C4B0(0x42);
     func_8004C8C0(0x33);
-    func_80047588(0xD, 0);
+    Font_Init(0xD, 0);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
     func_80055A34();
     func_8F300020();

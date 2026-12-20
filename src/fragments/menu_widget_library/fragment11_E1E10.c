@@ -346,30 +346,30 @@ void func_8160ABF0(s32 arg0, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(0xFF, 0xFF, 0xFF, (s32)a);
     for (i = 0; i < 6; i++) {
         u8 *rec = (u8 *)arg2 + i * 0xCE8;
         if (*rec != 0) {
             s4 = D_8160C2E4;
-            func_80049148(4, 1, (char *)rec + 0x34);
+            Font_MeasureTextExtent(4, 1, (char *)rec + 0x34);
             if (rec[1] != 0) {
                 s4 = func_8004C874(8, rec[1] - 1);
             }
-            func_800496A4(4, -1);
+            Font_SetActive(4, -1);
             y = func_8160A2E8(i);
             x = func_8160A31C(i);
-            func_800495BC(y + arg0 + 0x29, x + arg1 + 0x16, D_8160C2E8, func_8004C874(0xD, 0x15), rec[0x1D]);
-            func_800496A4(4, 1);
+            Font_Printf(y + arg0 + 0x29, x + arg1 + 0x16, D_8160C2E8, func_8004C874(0xD, 0x15), rec[0x1D]);
+            Font_SetActive(4, 1);
             x = func_8160A2E8(i);
-            func_800495BC(x + arg0 + 0x14, func_8160A31C(i) + arg1 + 0x29, s4);
-            func_800496A4(4, 1);
+            Font_Printf(x + arg0 + 0x14, func_8160A31C(i) + arg1 + 0x29, s4);
+            Font_SetActive(4, 1);
             y = func_8160A2E8(i);
             x = func_8160A31C(i);
-            func_800495BC(y + arg0 + 0x29, x + arg1 + 2, D_8160C2F0, (char *)rec + 0x34, func_816087C8(rec));
+            Font_Printf(y + arg0 + 0x29, x + arg1 + 2, D_8160C2F0, (char *)rec + 0x34, func_816087C8(rec));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_81608A38(arg0, arg1, 7, arg6);
     if (arg7 != 0) {
         func_81607408();
@@ -400,19 +400,19 @@ void func_8160B128(s32 x, s32 y, s32 arg2, s32 arg3, s32 arg4, s8 *arg5, u16 arg
         func_8004D19C(x + 0x12E, y - 0x11, func_8004C990(0x30, 0), 0, 0);
         gSPDisplayList(D_800D0510++, D_80094F50);
     }
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(0xFF, 0xFF, 0xFF, (s32)(255.0f * scale));
     if (arg5[0] != 0) {
-        func_800496A4(8, 1);
-        func_800495BC(x + 0x34, y - 0x11, (char *)arg5);
-        func_800496A4(4, 0);
-        func_800495BC(x + 0x9F, y - 0xD, D_8160C2F8, func_8004C874(0xD, 9), arg6);
+        Font_SetActive(8, 1);
+        Font_Printf(x + 0x34, y - 0x11, (char *)arg5);
+        Font_SetActive(4, 0);
+        Font_Printf(x + 0x9F, y - 0xD, D_8160C2F8, func_8004C874(0xD, 9), arg6);
     }
     if (cond) {
-        func_800496A4(4, 0);
-        func_800495BC(x + 0x142, y - 0xF, func_8004C874(0xF, arg7 + 0x3A));
+        Font_SetActive(4, 0);
+        Font_Printf(x + 0x142, y - 0xF, func_8004C874(0xF, arg7 + 0x3A));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (rect != 0) {
         func_81607408();
     }

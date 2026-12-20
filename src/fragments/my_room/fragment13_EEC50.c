@@ -183,10 +183,10 @@ void Fragment13_DrawColoredPanelFill(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 
 void func_82401DD4(s32 arg0) {
     s32 temp[32];
     s32 value;
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     func_8004C54C(0x14, arg0);
     value = func_8004C8A0(temp, 0x40, 0x3C, 0);
-    func_800495F8(0xA0, 0x12, 1, (const char *)(u32)value);
+    Font_PrintfAligned(0xA0, 0x12, 1, (const char *)(u32)value);
 }
 
 void func_82401E30(s32 arg0, s32 arg1) {
@@ -211,9 +211,9 @@ void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
     Gfx *packet;
 
     if (arg0) {
-        func_800498C4();
+        Font_ResetDrawState();
         func_82401DD4(arg1);
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     }
     packet = D_800D0510++;
@@ -222,29 +222,29 @@ void Fragment13_DrawSelectionFooter(s32 arg0, s32 arg1) {
     func_82401F08(240, 207);
     packet = D_800D0510++;
     gSPDisplayList(packet, D_80094F50);
-    func_800498C4();
-    func_800496A4(2, 1);
-    func_800495BC(44, 209, func_8004C874(60, 3));
-    func_800495BC(256, 209, func_8004C874(60, 5));
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_SetActive(2, 1);
+    Font_Printf(44, 209, func_8004C874(60, 3));
+    Font_Printf(256, 209, func_8004C874(60, 5));
+    Font_DrawQueuedItems();
 }
 
 extern void func_82401DD4(s32);
 extern void func_82401F08(s32, s32);
 void func_824021AC(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
-        func_800498C4();
+        Font_ResetDrawState();
         func_82401DD4(arg1);
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_82401F08(0xF0, 0xCF);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(2, 1);
-    func_800495BC(0x100, 0xD1, func_8004C874(0x3C, 5));
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_SetActive(2, 1);
+    Font_Printf(0x100, 0xD1, func_8004C874(0x3C, 5));
+    Font_DrawQueuedItems();
 }
 
 extern void func_82401DD4(s32);
@@ -253,9 +253,9 @@ extern void func_82401E30(s32, s32);
 extern void func_82401F08(s32, s32);
 void func_8240227C(s32 arg0, s32 arg1) {
     if (arg0 != 0) {
-        func_800498C4();
+        Font_ResetDrawState();
         func_82401DD4(arg1);
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     }
     gSPDisplayList(D_800D0510++, D_80094E38);
@@ -263,12 +263,12 @@ void func_8240227C(s32 arg0, s32 arg1) {
     func_82401E30(0x92, 0xCF);
     func_82401F08(0xF2, 0xCF);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(2, 1);
-    func_800495BC(0x35, 0xD1, func_8004C874(0x3C, 1));
-    func_800495BC(0xA2, 0xD1, func_8004C874(0x3C, 2));
-    func_800495BC(0x102, 0xD1, func_8004C874(0x3C, 0x41));
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_SetActive(2, 1);
+    Font_Printf(0x35, 0xD1, func_8004C874(0x3C, 1));
+    Font_Printf(0xA2, 0xD1, func_8004C874(0x3C, 2));
+    Font_Printf(0x102, 0xD1, func_8004C874(0x3C, 0x41));
+    Font_DrawQueuedItems();
 }
 
 void Fragment13_DrawTintedPanel(void *context, s32 x_center, s32 y_center, u16 *size, void *selector, f32 amount, u8 *color) {
@@ -338,12 +338,12 @@ void Fragment13_DrawSelectionHeader(s32 arg0, s32 arg1) {
     func_82401F08(241, 20);
     packet = D_800D0510++;
     gSPDisplayList(packet, D_80094F50);
-    func_800498C4();
+    Font_ResetDrawState();
     func_82401DD4(arg1);
-    func_800496A4(2, 1);
-    func_800495BC(47, 22, func_8004C874(60, 4));
-    func_800495BC(257, 22, func_8004C874(60, 5));
-    func_800499EC();
+    Font_SetActive(2, 1);
+    Font_Printf(47, 22, func_8004C874(60, 4));
+    Font_Printf(257, 22, func_8004C874(60, 5));
+    Font_DrawQueuedItems();
 }
 
 s32 func_824029E4(s32 arg0, s16 arg1) {
@@ -426,14 +426,14 @@ void Fragment13_DrawScrollingLabelPanel(s32 context, void *list, f32 selection, 
             if (clip_y < 240 && clip_height >= 2) {
                 Fragment13_DrawColoredPanelFill(92, clip_y, 134, 16, D_82407874);
                 func_80006F70(&D_800D0510, 92, clip_y, 134, clip_height);
-                func_800498C4();
-                func_800496A4(2, 1);
+                Font_ResetDrawState();
+                Font_SetActive(2, 1);
                 text_y = y + 4;
-                func_800495F8((s32)(160.0f - 140.0f * fraction), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)index));
+                Font_PrintfAligned((s32)(160.0f - 140.0f * fraction), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)index));
                 if (index < func_824029E4((s32)list, group)) {
-                    func_800495F8((s32)((1.0f - fraction) * 140.0f + 160.0f), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)(index + 1)));
+                    Font_PrintfAligned((s32)((1.0f - fraction) * 140.0f + 160.0f), text_y, 1, (const char *)(u32)Fragment13_GetGroupedItemLabel(list, group, (s16)(index + 1)));
                 }
-                func_800499EC();
+                Font_DrawQueuedItems();
                 func_80006F70(&D_800D0510, 0, 0, 320, 240);
             }
         }
@@ -674,8 +674,8 @@ void func_8240429C(u8 *arg0) {
     *(s32 *)(arg0 + 8) = func_8004C874(0x3C, 0x3E);
     *(s32 *)(arg0 + 0xC) = func_8004C874(0x3C, 0x3F);
     *(s32 *)(arg0 + 0x10) = func_8004C874(0x3C, 0x40);
-    func_800472E0(*(s32 *)(arg0 + 8));
-    *(s16 *)(arg0 + 4) = func_80049148(2, 1, *(s32 *)(arg0 + 8));
+    Text_CountLines(*(s32 *)(arg0 + 8));
+    *(s16 *)(arg0 + 4) = Font_MeasureTextExtent(2, 1, *(s32 *)(arg0 + 8));
     *(s32 *)(arg0 + 0x14) = func_8004C990(0x12, 3);
     *(s32 *)(arg0 + 0x18) = func_8004C990(0x12, 2);
     *(s16 *)(arg0 + 4) = 0xAF;
@@ -822,13 +822,13 @@ void Fragment13_DrawConfirmationDialog(struct Fragment13DialogView *arg0, void *
             func_8004D19C(x + 25, y + 54, arg0->selected == 0 ? arg0->leftImage : arg0->rightImage, 0, 0);
             func_8004D19C(x + 102, y + 54, arg0->selected == 0 ? arg0->rightImage : arg0->leftImage, 0, 0);
             gSPDisplayList(D_800D0510++, D_80094F50);
-            func_800498C4();
-            func_800496A4(2, 0);
-            func_8004989C(14);
-            func_800495BC(x + 10, y + 8, arg0->title);
-            func_800495BC(x + 43, y + 56, arg0->leftLabel);
-            func_800495BC(x + 120, y + 56, arg0->rightLabel);
-            func_800499EC();
+            Font_ResetDrawState();
+            Font_SetActive(2, 0);
+            Font_SetLineHeight(14);
+            Font_Printf(x + 10, y + 8, arg0->title);
+            Font_Printf(x + 43, y + 56, arg0->leftLabel);
+            Font_Printf(x + 120, y + 56, arg0->rightLabel);
+            Font_DrawQueuedItems();
             func_80006F70(&D_800D0510, 0, 0, 320, 240);
         }
     }

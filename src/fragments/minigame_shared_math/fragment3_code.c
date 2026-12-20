@@ -163,16 +163,16 @@ void func_81A0022C(void *arg0) {
     lines[1] = func_8004C8A0(buf, 128, 39, 10);
     lines[2] = func_8004C874(39, 11);
     lines[3] = func_8004C874(39, 12);
-    func_800498C4();
+    Font_ResetDrawState();
     if (StageContext_IsHighResolution()) {
-        func_800496A4(8, 0);
-        func_8004989C(26);
+        Font_SetActive(8, 0);
+        Font_SetLineHeight(26);
         textX = 320;
         lineY[0] = lineY[1] = lineY[2] = y + 8;
         lineY[3] = y + 52;
     } else {
-        func_800496A4(1, 0);
-        func_8004989C(13);
+        Font_SetActive(1, 0);
+        Font_SetLineHeight(13);
         textX = 160;
         lineY[0] = lineY[1] = lineY[2] = y + 4;
         lineY[3] = y + 26;
@@ -195,7 +195,7 @@ void func_81A0022C(void *arg0) {
             func_80049064(textX, lineY[3], 1, lines[3]);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 

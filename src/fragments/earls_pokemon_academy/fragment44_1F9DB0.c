@@ -1136,8 +1136,8 @@ void func_8AF0E838(void) {
     y2 = *(s16 *)(base + 0xE) + *(s16 *)(base + 0xA);
     func_8AC04418(x, y, x2, y2);
     func_8AC0077C(x, y, x2, y2);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     D_8AF2E888 = D_8AF2D5C8;
     for (i = 0; i < 0x14; i++, D_8AF2E888 += 0x14) {
         if (D_8AF2E888[0] == 0) {
@@ -1150,10 +1150,10 @@ void func_8AF0E838(void) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
             col = &D_8AC081B0[D_8AF2E888[5]];
             func_8004972C(col[0], col[1], col[2], a);
-            func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
+            Font_Printf(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_8AC00738();
 
     base = D_8AF2E8A8;
@@ -1163,8 +1163,8 @@ void func_8AF0E838(void) {
     y2 = *(s16 *)(base + 0xE) + *(s16 *)(base + 0xA);
     func_8AC04418(x, y, x2, y2);
     func_8AC0077C(x, y, x2, y2);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     D_8AF2E888 = D_8AF2D758;
     for (i = 0; i < 0x14; i++, D_8AF2E888 += 0x14) {
         if (D_8AF2E888[0] == 0) {
@@ -1176,12 +1176,12 @@ void func_8AF0E838(void) {
             a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
             col = &D_8AC081B0[D_8AF2E888[5]];
             func_8004972C(col[0], col[1], col[2], a);
-            func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
+            Font_Printf(px, py, *(s32 *)(D_8AF2E888 + 0xC));
         }
     }
     i = 0;
     func_8AC00738();
-    func_800499EC();
+    Font_DrawQueuedItems();
 
     base = D_8AF2E8AC;
     x = *(s16 *)(base + 8) - 3;
@@ -1190,8 +1190,8 @@ void func_8AF0E838(void) {
     y2 = *(s16 *)(base + 0xE) + *(s16 *)(base + 0xA);
     func_8AC04418(x, y, x2, y2);
     func_8AC0077C(x, y, x2, y2);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     D_8AF2E888 = D_8AF2D8E8;
     done = 0;
     c = 0;
@@ -1207,14 +1207,14 @@ void func_8AF0E838(void) {
                 a = (D_8AF2E888[0xA] == 1) ? alpha : 0xFF;
                 col = &D_8AC081B0[D_8AF2E888[5]];
                 func_8004972C(col[0], col[1], col[2], a);
-                func_800495BC(px, py, *(s32 *)(D_8AF2E888 + 0xC));
+                Font_Printf(px, py, *(s32 *)(D_8AF2E888 + 0xC));
             }
             D_8AF2E888 += 0x14;
         }
         i++;
     } while (done == 0 && i != 0xC8);
     func_8AC00738();
-    func_800499EC();
+    Font_DrawQueuedItems();
 
     off = 0xE;
     func_8AC04418(*(s16 *)(D_8AF2E8C0 + 8), *(s16 *)(D_8AF2E8C0 + 0xA),

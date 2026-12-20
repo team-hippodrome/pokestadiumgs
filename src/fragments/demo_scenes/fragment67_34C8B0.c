@@ -67,7 +67,7 @@ void func_8290FE04(s16 arg0) {
     D_8291BE98.foreground[0] = foreground[0];
     D_8291BE98.foreground[1] = foreground[1];
     D_8291BE98.foreground[2] = foreground[2];
-    func_800476A0(D_8291BEB0, 4);
+    Font_ClearItemGroups(D_8291BEB0, 4);
     func_8290FDB0(arg0);
 }
 
@@ -313,18 +313,18 @@ const char D_829177C4[] = "%s";
 const char D_829177C8[] = "%s";
 
 void func_82911418(void) {
-    func_800476FC((s32)D_8291BEB0, 4);
-    func_80047738(0, func_8004C990(0x38, 5), 0, 0);
-    func_80047738(1, func_8004C990(0x38, 1), 0, 0);
-    func_80047738(2, func_8004C990(0x38, 7), 0, 0);
-    func_80047738(3, func_8004C990(0x33, 5), 0, 0);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_SetItemGroups((s32)D_8291BEB0, 4);
+    Font_SetItemGroupAsset(0, func_8004C990(0x38, 5), 0, 0);
+    Font_SetItemGroupAsset(1, func_8004C990(0x38, 1), 0, 0);
+    Font_SetItemGroupAsset(2, func_8004C990(0x38, 7), 0, 0);
+    Font_SetItemGroupAsset(3, func_8004C990(0x33, 5), 0, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(255, 255, 255, 255);
-    func_800495F8(D_8291BE98.x + 0xCE, D_8291BE98.y + 0xC, 1, D_829177C0, func_8004C874(0x1C, D_829172F8[D_8291BE80.selection].id));
-    func_800495F8(D_8291BE80.x + 0x116, D_8291BE80.y + 0x26, 1, D_829177C4, func_8004C874(0x1C, D_829172FC[D_8291BE80.selection].id));
-    func_800495F8(D_8291BE80.x + 0x114, D_8291BE80.y + 0x4E, 1, D_829177C8, func_8004C874(0x1C, D_82917300[D_8291BE80.selection].id));
-    func_800499EC();
+    Font_PrintfAligned(D_8291BE98.x + 0xCE, D_8291BE98.y + 0xC, 1, D_829177C0, func_8004C874(0x1C, D_829172F8[D_8291BE80.selection].id));
+    Font_PrintfAligned(D_8291BE80.x + 0x116, D_8291BE80.y + 0x26, 1, D_829177C4, func_8004C874(0x1C, D_829172FC[D_8291BE80.selection].id));
+    Font_PrintfAligned(D_8291BE80.x + 0x114, D_8291BE80.y + 0x4E, 1, D_829177C8, func_8004C874(0x1C, D_82917300[D_8291BE80.selection].id));
+    Font_DrawQueuedItems();
 }
 
 void func_829115E0(void) {
@@ -404,7 +404,7 @@ s32 func_8291199C(s32 arg0, s32 selection) {
     main_pool_push_state(0x474244);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     configuration = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_80047588(12, 0);
+    Font_Init(12, 0);
     func_8004C09C(7);
     D_8291BE74 = func_8004D690(2);
     func_8004C8C0(0x52);

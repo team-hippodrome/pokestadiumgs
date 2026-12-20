@@ -343,11 +343,11 @@ void func_82901A6C(void) {
 
 /* mkdraft:func_82901AE0 begin */
 extern void *func_8004C874(s32 arg0, s32 arg1);
-extern s32 func_80049148(s32 font, s32 flags, const char *format, ...);
-extern void func_800498C4(void);
-extern void func_800496A4(s32 a0, s32 a1);
-extern void func_800499EC(void);
-extern void func_800495BC(s32 arg0, s32 arg1, const char *arg2, ...);
+extern s32 Font_MeasureTextExtent(s32 font, s32 flags, const char *format, ...);
+extern void Font_ResetDrawState(void);
+extern void Font_SetActive(s32 a0, s32 a1);
+extern void Font_DrawQueuedItems(void);
+extern void Font_Printf(s32 arg0, s32 arg1, const char *arg2, ...);
 
 
 void func_82901AE0(void) {
@@ -360,15 +360,15 @@ void func_82901AE0(void) {
 
     if (func_800061EC() == 0) {
         text = func_8004C874(22, 0);
-        width = func_80049148(16, 0, text);
+        width = Font_MeasureTextExtent(16, 0, text);
         pos = *scroll;
         saved_width = width;
-        func_800498C4();
-        func_800496A4(16, 0);
-        func_800495BC(pos, 400, text);
+        Font_ResetDrawState();
+        Font_SetActive(16, 0);
+        Font_Printf(pos, 400, text);
         pos = pos + saved_width;
-        func_800495BC(pos + 120, 400, text);
-        func_800499EC();
+        Font_Printf(pos + 120, 400, text);
+        Font_DrawQueuedItems();
         next_pos = (*scroll -= 2);
         if (-saved_width >= next_pos) {
             *scroll = *scroll + saved_width + 120;
@@ -746,7 +746,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-M2C_UNK func_80047588(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
 M2C_UNK func_8004C4B0(M2C_UNK);                     /* extern */
@@ -769,7 +769,7 @@ s32 func_82902808(s32 arg0, M2C_UNK arg1) {
     func_8004C4B0(0x16);
     func_8004C8C0(0x158);
     func_82902920();
-    func_80047588(0x10, 0);
+    Font_Init(0x10, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8290277C();
     func_80008514(sp24);

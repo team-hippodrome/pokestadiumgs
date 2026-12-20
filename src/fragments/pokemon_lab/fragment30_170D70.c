@@ -329,8 +329,8 @@ void func_88103DC8(void) {
 }
 
 /* mkdraft:func_88104214 begin */
-extern s32 func_80048E30(u8 *state, s32 x, s32 y, const char *text, s32 draw);
-extern s32 func_80049290(s32 font, s32 flags, const char *text);
+extern s32 Font_DrawString(u8 *state, s32 x, s32 y, const char *text, s32 draw);
+extern s32 Font_MeasureString(s32 font, s32 flags, const char *text);
 extern void func_88002820(s32, s32, s32, s32, s32, s32, void *);
 
 
@@ -348,10 +348,10 @@ void func_88104214(void)
     u8 sp48[0x100];
 
     if (*(u8 *)((u8 *)D_88104EA0 + 0x16C) != 0) {
-        func_800498C4();
-        func_800496A4(8, 1);
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
         func_80049064(0xA9, 0xC1, 1, func_8004C874(0x1E, 0x1B));
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
@@ -369,7 +369,7 @@ void func_88104214(void)
     func_8004D334(0xEF, 0);
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0 && func_8800005C() == 0) {
         func_8004D40C(2);
-        func_8004D5B8(func_80049290(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
+        func_8004D5B8(Font_MeasureString(8, 1, *(s32 *)((u8 *)D_88104EA0 + 0x54)) + 0x50,
             0xC9, 0, (const char *)D_88104E70, D_88A01C34->count, D_88A01C34->unk_14);
     }
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
@@ -385,8 +385,8 @@ void func_88104214(void)
         break;
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
     switch (*(s16 *)((u8 *)D_88104EA0 + 0x44)) {
     case 1:
     case 2:
@@ -394,24 +394,24 @@ void func_88104214(void)
             *(s16 *)((u8 *)D_88104EA0 + 0x32), list + 8);
         break;
     }
-    func_800496A4(8, 1);
+    Font_SetActive(8, 1);
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) != 0) {
-        var = func_800472E0(func_8004C874(0x1E, 0x19));
+        var = Text_CountLines(func_8004C874(0x1E, 0x19));
         var = var * 0x1A - 6;
-        func_8004989C(0x1A);
+        Font_SetLineHeight(0x1A);
         func_8004C54C(0x19, func_8004B7A4(*(u8 *)((u8 *)D_88104EA0 + 0xA3)));
         func_8004C54C(0x4B, ((s32 *)((u8 *)D_88104EA0 + 0x54))[*(s16 *)((u8 *)D_88104EA0 + 0x44)]);
         func_80049064(0xA9, 0xCB - (var >> 1), 1, func_8004C8A0(sp48, 0x100, 0x1E, 0x19));
     } else {
-        func_8004989C(0x1A);
-        func_80048E30(D_8800687C, 0x4A, 0x81, (u8 *)D_88104EA0 + 0x62, 1);
+        Font_SetLineHeight(0x1A);
+        Font_DrawString(D_8800687C, 0x4A, 0x81, (u8 *)D_88104EA0 + 0x62, 1);
         if (func_8800005C() != 0) {
-            func_80048E30(D_8800687C, 0x4A, 0xF7, *(u8 **)((u8 *)D_88104EA0 + 0x5C), 1);
+            Font_DrawString(D_8800687C, 0x4A, 0xF7, *(u8 **)((u8 *)D_88104EA0 + 0x5C), 1);
         } else {
             func_88002820(0x4A, 0xC3, 0, (u8 *)D_88104EA0 + 0x54, 3, 6, (u8 *)D_88104EA0 + 0x48);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (*(s32 *)((u8 *)D_88104EA0 + 0x164) == 0) {
         func_880009A8(*(s32 *)((u8 *)D_88104EA0 + 0x40), 0x4A,
             *(s16 *)((u8 *)D_88104EA0 + 0x44) * 0x1A + 0xC3,
@@ -545,17 +545,17 @@ s32 func_88104730(u8 arg0) {
         *(s32 *)((u8 *)D_88104EA0 + 0x54 + j * 4) = func_8004C874(0x1E, j + 0x16);
     }
     if (func_8800005C() != 0) {
-        *(u16 *)((u8 *)D_88104EA0 + 0x60) = func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x5C));
+        *(u16 *)((u8 *)D_88104EA0 + 0x60) = Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x5C));
     } else {
-        *(u16 *)((u8 *)D_88104EA0 + 0x60) = func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x54)) + 0x22;
+        *(u16 *)((u8 *)D_88104EA0 + 0x60) = Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x54)) + 0x22;
         j = 0;
         /* FAKE: keeps the max-loop counter web on s0/s1 (score without: 40). */
         off = j;
         do {
             *(u16 *)((u8 *)D_88104EA0 + 0x60) =
-                (func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off)) < *(u16 *)((u8 *)D_88104EA0 + 0x60))
+                (Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off)) < *(u16 *)((u8 *)D_88104EA0 + 0x60))
                     ? *(u16 *)((u8 *)D_88104EA0 + 0x60)
-                    : func_80049290(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off));
+                    : Font_MeasureString(8, 1, *(void **)((u8 *)D_88104EA0 + 0x58 + off));
             off += 4;
         } while (off != 8);
     }

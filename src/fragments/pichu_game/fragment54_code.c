@@ -1439,85 +1439,85 @@ extern s32 D_86606E20;
 
 void func_86603108(void) {
     func_87F09040();
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     D_86606E20 = D_86606E20 + 1;
     if (D_86606E20 >= 0x15) {
         D_86606E20 = 0;
     }
     // These string literals are this file's ordinary .rodata, 0x2A0800-0x2A0943;
     // IDO emits them in first-use order, so the call order fixes their addresses.
-    func_800495F8(0x5A, 0x3C, 0, "R:もどる");
-    func_800495F8(0x5A, 0x46, 0, "しゅうりょうスコア:");
+    Font_PrintfAligned(0x5A, 0x3C, 0, "R:もどる");
+    Font_PrintfAligned(0x5A, 0x46, 0, "しゅうりょうスコア:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 1)) {
-        func_800495F8(0xE6, 0x46, 0, "%d", D_86606720);
+        Font_PrintfAligned(0xE6, 0x46, 0, "%d", D_86606720);
     }
-    func_800495F8(0x5A, 0x50, 0, "にゅうりょくボタン:");
+    Font_PrintfAligned(0x5A, 0x50, 0, "にゅうりょくボタン:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 2)) {
         switch (D_866066F0) {
         case 0:
-            func_800495F8(0xE6, 0x50, 0, "J+ABくべつ");
+            Font_PrintfAligned(0xE6, 0x50, 0, "J+ABくべつ");
             break;
         case 1:
-            func_800495F8(0xE6, 0x50, 0, "J+ABきょうつう");
+            Font_PrintfAligned(0xE6, 0x50, 0, "J+ABきょうつう");
             break;
         case 2:
-            func_800495F8(0xE6, 0x50, 0, "Cボタン");
+            Font_PrintfAligned(0xE6, 0x50, 0, "Cボタン");
             break;
         }
     }
-    func_800495F8(0x5A, 0x5A, 0, "ランダムタイプ:");
+    Font_PrintfAligned(0x5A, 0x5A, 0, "ランダムタイプ:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 3)) {
         if (D_866066EC != 0) {
-            func_800495F8(0xE6, 0x5A, 0, "せいせい");
+            Font_PrintfAligned(0xE6, 0x5A, 0, "せいせい");
         } else {
-            func_800495F8(0xE6, 0x5A, 0, "パターン");
+            Font_PrintfAligned(0xE6, 0x5A, 0, "パターン");
         }
     }
-    func_800495F8(0x5A, 0x64, 0, "かさなりじかん:");
+    Font_PrintfAligned(0x5A, 0x64, 0, "かさなりじかん:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 4)) {
-        func_800495F8(0xE6, 0x64, 0, "%d", D_86606724);
+        Font_PrintfAligned(0xE6, 0x64, 0, "%d", D_86606724);
     }
-    func_800495F8(0x5A, 0x6E, 0, "デモまちじかん:");
+    Font_PrintfAligned(0x5A, 0x6E, 0, "デモまちじかん:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 5)) {
-        func_800495F8(0xE6, 0x6E, 0, "%d", D_86606728);
+        Font_PrintfAligned(0xE6, 0x6E, 0, "%d", D_86606728);
     }
-    func_800495F8(0x5A, 0x78, 0, "きりかえじかん:");
+    Font_PrintfAligned(0x5A, 0x78, 0, "きりかえじかん:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 6)) {
-        func_800495F8(0xE6, 0x78, 0, "%d", D_8660722C);
+        Font_PrintfAligned(0xE6, 0x78, 0, "%d", D_8660722C);
     }
-    func_800495F8(0x5A, 0x82, 0, "ピカチュウスケール:");
+    Font_PrintfAligned(0x5A, 0x82, 0, "ピカチュウスケール:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 7)) {
-        func_800495F8(0xE6, 0x82, 0, "%0.2f", (f64) D_86606750);
+        Font_PrintfAligned(0xE6, 0x82, 0, "%0.2f", (f64) D_86606750);
     }
-    func_800495F8(0x5A, 0x8C, 0, "ミスアニメーション:");
+    Font_PrintfAligned(0x5A, 0x8C, 0, "ミスアニメーション:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 8)) {
         if (D_86606748 == 1) {
-            func_800495F8(0xE6, 0x8C, 0, "ほかんあり");
+            Font_PrintfAligned(0xE6, 0x8C, 0, "ほかんあり");
         } else {
-            func_800495F8(0xE6, 0x8C, 0, "ほかんなし");
+            Font_PrintfAligned(0xE6, 0x8C, 0, "ほかんなし");
         }
     }
-    func_800495F8(0x5A, 0x96, 0, "いどうオブジェ:");
+    Font_PrintfAligned(0x5A, 0x96, 0, "いどうオブジェ:");
     if ((D_86606E20 >= 0xA) || (D_86606790 != 9)) {
         switch (D_86606738) {
         case 0:
-            func_800495F8(0xE6, 0x96, 0, "なし");
+            Font_PrintfAligned(0xE6, 0x96, 0, "なし");
             break;
         case 1:
-            func_800495F8(0xE6, 0x96, 0, "カメラいち");
+            Font_PrintfAligned(0xE6, 0x96, 0, "カメラいち");
             break;
         case 2:
-            func_800495F8(0xE6, 0x96, 0, "カメラちゅうしてん");
+            Font_PrintfAligned(0xE6, 0x96, 0, "カメラちゅうしてん");
             break;
         }
     }
     func_86600E00();
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_86603108 end */
 
@@ -1682,22 +1682,22 @@ void func_86603604(void) {
             }
         }
     }
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0, 0xFF, 0xFF);
-    func_800496A4(4, 0);
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetPrimColor(0, 0, 0xFF, 0xFF);
+    Font_SetActive(4, 0);
     if (D_86606730 != 0) {
-        func_800496A4(1, 0);
-        func_800497E4(0xFF, 0, 0, 0xFF);
+        Font_SetActive(1, 0);
+        Font_SetPrimColor(0xFF, 0, 0, 0xFF);
         for (i = 0; i < 4; i++) {
-            func_800495F8(D_86606E2C[i] + 0x19, D_86606E3C[i] - 0x19, 1, "%d", F54REC(D_8660A990 + i * 0x58, 0x18));
+            Font_PrintfAligned(D_86606E2C[i] + 0x19, D_86606E3C[i] - 0x19, 1, "%d", F54REC(D_8660A990 + i * 0x58, 0x18));
         }
     }
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 #undef F54REC
 
@@ -2800,7 +2800,7 @@ s32 fragment54_main(s32 arg0, void *arg1) {
     func_8004C8C0(0x1B2);
     func_8004C8C0(0x19A);
     func_8004C8C0(0x199);
-    func_80047588(D_86607328 | 5 | D_86607378, 0);
+    Font_Init(D_86607328 | 5 | D_86607378, 0);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_87F00030();
     func_87F0C980();

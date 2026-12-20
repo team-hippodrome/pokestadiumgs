@@ -164,7 +164,7 @@ s32 func_826003BC(s32 arg0, void *arg1) {
     func_8004C4B0(0x12);
     func_8004C4B0(0x46);
     func_8004C4B0(0x47);
-    func_80047588(0xC, 0);
+    Font_Init(0xC, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_80055948(3);
     func_82600020(&D_82615A80);

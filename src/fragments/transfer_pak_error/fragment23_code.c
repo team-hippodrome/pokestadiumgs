@@ -223,7 +223,7 @@ s32 func_82A0083C(s32 arg0, void *arg1) {
 }
 
 // Widget callback. Mode 0 saves the position at +0x8 and stores
-// func_800472B8(+0x24) + D_82A018B4 at +0x26. Mode 1 sets flag 2 while
+// Font_GetHeight(+0x24) + D_82A018B4 at +0x26. Mode 1 sets flag 2 while
 // D_82A01994 is positive: it formats the text for +0x30 and D_82A01994 - 1, then
 // restores x and offsets y by half of (+0x26 * text width - D_82A018B4).
 // Otherwise it clears flag 2.
@@ -240,7 +240,7 @@ s32 func_82A0089C(s32 arg0, u8 *arg1) {
         case 0:
             sTextOrigin.x = *(s16 *)(arg1 + 8);
             sTextOrigin.y = *(s16 *)(arg1 + 0xA);
-            *(s8 *)(arg1 + 0x26) = func_800472B8(*(u16 *)(arg1 + 0x24)) + D_82A018B4;
+            *(s8 *)(arg1 + 0x26) = Font_GetHeight(*(u16 *)(arg1 + 0x24)) + D_82A018B4;
             break;
         case 1:
             if (D_82A01994 > 0) {
@@ -248,7 +248,7 @@ s32 func_82A0089C(s32 arg0, u8 *arg1) {
                 // FAKE: D_82A01994 read through D_82A01990 so IDO reloads its address.
                 *(u16 *)(arg1 + 0x32) = *(s32 *)(D_82A01990 + 4) - 1;
                 func_8004C8A0(buffer, 0x200, *(u16 *)(arg1 + 0x30), *(u16 *)(arg1 + 0x32));
-                width = func_800472E0(buffer);
+                width = Text_CountLines(buffer);
                 diff = *(s8 *)(arg1 + 0x26) * width - D_82A018B4;
                 *(s16 *)(arg1 + 8) = sTextOrigin.x;
                 *(s16 *)(arg1 + 0xA) = sTextOrigin.y - diff / 2;
@@ -623,7 +623,7 @@ s32 fragment23_main(s32 arg0, s32 arg1) {
     func_8004C8C0(0x73);
     func_8004C8C0(0x74);
     func_8004C8C0(0xE);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment((s32) ((u32) ((s32) D_1000000 & 0x0F000000) >> 0x18), &D_446E30, D_447D00, 0);
     func_82A00C84(arg0, arg1);
     func_80008514(sp24);

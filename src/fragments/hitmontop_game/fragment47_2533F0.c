@@ -110,7 +110,7 @@ s32 func_8600CFDC(s32 arg0, void *arg1) {
     func_8004C8C0(0x97);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_8600CDD0((s32)arg1);
-    func_80047588(D_8601569C | 0xC, 0);
+    Font_Init(D_8601569C | 0xC, 0);
     func_80008514(sp20);
     func_8600CF80();
     func_80008574();

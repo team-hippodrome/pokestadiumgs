@@ -98,9 +98,9 @@ void Fragment16_DrawVersionStamp(void) {
     hour[2] = 0;
     _bcopy((u8 *)(u32)D_82001CD4 + 6, minute, 2);
     minute[2] = 0;
-    func_800496A4(0x10, 0);
+    Font_SetActive(0x10, 0);
     func_8004972C(255, 255, 255, 255);
-    func_800495F8(600, 50, 2, D_82001D10, month, day, hour, minute);
+    Font_PrintfAligned(600, 50, 2, D_82001D10, month, day, hour, minute);
 }
 
 void Fragment16_DrawSelectionList(void) {
@@ -111,17 +111,17 @@ void Fragment16_DrawSelectionList(void) {
     s32 y;
 
     Ui_DrawGradientPanel(100, 30, 300, 420, (s32)&top, (s32)&bottom);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     for (i = 0, entry = D_82001C10, y = 50; i < 19; i++, entry++, y += 20) {
         if (i == D_82001EAC) {
             func_8004972C(255, 255, 0, 255);
         } else {
             func_8004972C(255, 255, 255, 255);
         }
-        func_800495BC(120, y, func_8004C874(0x42, *entry));
+        Font_Printf(120, y, func_8004C874(0x42, *entry));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void Fragment16_DrawSelectionPopup(void) {
@@ -138,26 +138,26 @@ void Fragment16_DrawSelectionPopup(void) {
         } else {
             sprintf(buffer, D_82001D2C, D_82001EB0);
         }
-        width = func_80049148(8, 0, buffer);
+        width = Font_MeasureTextExtent(8, 0, buffer);
         Ui_DrawGradientPanel(140, 140, width + 40, 60, (s32)&top, (s32)&bottom);
-        func_800498C4();
-        func_800496A4(8, 0);
+        Font_ResetDrawState();
+        Font_SetActive(8, 0);
         func_8004972C(255, 255, 255, 255);
         if (name != NULL) {
-            func_800495BC(160, 160, buffer);
+            Font_Printf(160, 160, buffer);
         } else {
-            func_800495BC(160, 160, buffer);
+            Font_Printf(160, 160, buffer);
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
 }
 
 void func_82001304(void) {
-    func_800498C4();
+    Font_ResetDrawState();
     if (D_82001CD4 != 0) {
         Fragment16_DrawVersionStamp();
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern void func_80007444(void *, s32, s32, s32, s32, s32);
@@ -175,7 +175,7 @@ void func_82001344(void) {
         return;
     }
     text = func_8004C874(0x16, 0);
-    w = func_80049148(0x10, 0, text);
+    w = Font_MeasureTextExtent(0x10, 0, text);
     x = sTickerX;
     flag = 0;
     if (D_82001EBC > 0 && D_82001EBE > 0) {
@@ -183,12 +183,12 @@ void func_82001344(void) {
         flag = 1;
         func_80006F70(&D_800D0510, *(s16 *)&D_82001EB8, *(s16 *)(&D_82001EB8 + 2), D_82001EBC, D_82001EBE);
     }
-    func_800498C4();
-    func_800496A4(0x10, 0);
-    func_800495BC(x, D_82001EC0, text);
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 0);
+    Font_Printf(x, D_82001EC0, text);
     x += w + 0x78;
-    func_800495BC(x, D_82001EC0, text);
-    func_800499EC();
+    Font_Printf(x, D_82001EC0, text);
+    Font_DrawQueuedItems();
     sTickerX -= 2;
     if (sTickerX <= -w) {
         sTickerX += w + 0x78;
@@ -452,7 +452,7 @@ s32 fragment16_main(s32 arg0, s32 arg1) {
     func_8004C4B0(0x41);
     func_8004C4B0(0x42);
     func_8004C8C0(0x13D);
-    func_80047588(0x18, 0);
+    Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82000DE8();
     func_80008514(context);

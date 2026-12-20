@@ -709,12 +709,12 @@ extern void func_800088DC(void);
 extern void func_88B010A0(f32, s32);
 extern void func_88B01824(s32, s32, s32, s32);
 extern s32 func_8004D19C(s32, s32, s32, s32, s32);
-extern s32 func_80048E30(s32, s32, s32, s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, s32);
-extern void func_800496A4(s32, s32);
-extern void func_8004989C(s32);
-extern void func_800499EC(void);
-extern void func_800498C4(void);
+extern s32 Font_DrawString(s32, s32, s32, s32, s32);
+extern void Font_PrintfAligned(s32, s32, s32, void *, s32);
+extern void Font_SetActive(s32, s32);
+extern void Font_SetLineHeight(s32);
+extern void Font_DrawQueuedItems(void);
+extern void Font_ResetDrawState(void);
 extern void func_88005740(void);
 extern s32 func_80008648(void);
 extern s32 func_8004C594(s32, s32);
@@ -942,22 +942,22 @@ after_timers:
             }
         }
         gSPDisplayList(D_800D0510++, D_80094F50);
-        func_800498C4();
-        func_800496A4(8, 3);
+        Font_ResetDrawState();
+        Font_SetActive(8, 3);
         func_8004C594(1, D_88006868 + 1);
         {
             u8 buf[0x20];
 
-            func_80048E30(D_8800687C, 88, 51, (s32)func_8004C8A0(buf, 0x10, 61, 0), 1);
+            Font_DrawString(D_8800687C, 88, 51, (s32)func_8004C8A0(buf, 0x10, 61, 0), 1);
         }
-        func_80048E30(D_8800687C, 134, 50, (s32)D_8800686D, 1);
-        func_800496A4(4, 3);
-        func_80048E30(D_8800687C, 248, 53, (s32)func_8004C874(61, 1), 1);
-        func_800495F8(285, 53, 0, "%05d", D_8800686A);
-        func_800496A4(0x10, 1);
-        func_8004989C(0x20);
-        func_80048E30(D_8800687C, 112, 337, (s32)(R2_S + 0x30), 1);
-        func_800499EC();
+        Font_DrawString(D_8800687C, 134, 50, (s32)D_8800686D, 1);
+        Font_SetActive(4, 3);
+        Font_DrawString(D_8800687C, 248, 53, (s32)func_8004C874(61, 1), 1);
+        Font_PrintfAligned(285, 53, 0, "%05d", D_8800686A);
+        Font_SetActive(0x10, 1);
+        Font_SetLineHeight(0x20);
+        Font_DrawString(D_8800687C, 112, 337, (s32)(R2_S + 0x30), 1);
+        Font_DrawQueuedItems();
     }
     if (D_8800EF40 != -1) {
         func_88005740();
@@ -1155,7 +1155,7 @@ extern void main_pool_push_state(s32);
 extern void main_pool_pop_state(s32);
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_8004C09C(s32);
-extern s32 func_80047588(s32, s32);
+extern s32 Font_Init(s32, s32);
 extern void func_88B03B78(s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
@@ -1175,7 +1175,7 @@ s32 fragment40_main(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x14000, 0);
     temp_s0 = StageContext_Allocate(1, 0, 2, 0, 3, 1);
     func_8004C09C(7);
-    D_8800687C = func_80047588(0x1C, 0);
+    D_8800687C = Font_Init(0x1C, 0);
     func_88B03B78(arg0);
     func_80008514(temp_s0);
     func_88B038E8();

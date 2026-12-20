@@ -500,11 +500,11 @@ extern s32 func_8800005C(void),GbSave_CountOwnedSpecies(s32);
 
 extern void func_88000808(s32,s32,s32,s32,s32),func_880009A8(s32,s16,s16,s16,s32,s32,s32);
 
-extern void func_800498C4(void),func_800496A4(s32,s32),func_8004989C(s32),func_800499EC(void);
+extern void Font_ResetDrawState(void),Font_SetActive(s32,s32),Font_SetLineHeight(s32),Font_DrawQueuedItems(void);
 
 extern void *func_8004C874(s32,s32),*func_8004C8A0(void *,s32,s32,s32);
 
-extern void func_80048E30(s32,s32,s32,void *,s32),func_800495F8(s32,s32,s32,void *,...);
+extern void Font_DrawString(s32,s32,s32,void *,s32),Font_PrintfAligned(s32,s32,s32,void *,...);
 
 extern void func_8004C594(s32,s32);
 
@@ -569,9 +569,9 @@ void func_8810179C(s32 arg0) {
             func_88000808(D_8800686C,60,49,0,0x200000);
             func_8004D19C(443,296,func_8004C990(245,0),0,0x200000);
             gSPDisplayList(D_800D0510++,D_80094F50);
-            func_800498C4();
-            func_800496A4(8,3);
-            func_8004989C(26);
+            Font_ResetDrawState();
+            Font_SetActive(8,3);
+            Font_SetLineHeight(26);
             message=-1;
             if (*(s8 *)(D_88104E80+8)!=0) {
                 if (D_88104E80[4] && (D_88104E80[5] || D_88104E80[6])) message=14;
@@ -588,17 +588,17 @@ void func_8810179C(s32 arg0) {
                 else if (*(s16 *)D_88104E80==3 && func_8800005C()) message=9;
                 else message=*(s16 *)D_88104E80+2;
             }
-            if (message!=-1) func_80048E30(D_8800687C,72,360,func_8004C874(30,message),1);
+            if (message!=-1) Font_DrawString(D_8800687C,72,360,func_8004C874(30,message),1);
             {
             u8 text[16];
             func_8004C594(1,D_88006868 + 1);
-            func_80048E30(D_8800687C,88,51,func_8004C8A0(text,16,30,0),1);
+            Font_DrawString(D_8800687C,88,51,func_8004C8A0(text,16,30,0),1);
             }
-            func_80048E30(D_8800687C,134,50,D_8800686D,1);
-            func_800496A4(4,3);
-            func_80048E30(D_8800687C,248,53,func_8004C874(30,1),1);
-            func_800495F8(285,53,0,D_88104E60,D_8800686A);
-            func_800499EC();
+            Font_DrawString(D_8800687C,134,50,D_8800686D,1);
+            Font_SetActive(4,3);
+            Font_DrawString(D_8800687C,248,53,func_8004C874(30,1),1);
+            Font_PrintfAligned(285,53,0,D_88104E60,D_8800686A);
+            Font_DrawQueuedItems();
         }
         if (*(s8 *)(D_88104E80+8)==0 && D_88006860!=8) {
             s32 active;
@@ -731,16 +731,16 @@ s32 func_881024F8(s32 arg0) {
     D_8800ECC4 = func_8004C990(0x11, 0);
     func_80055948(3);
     func_8004C8C0(0x37);
-    func_800476A0(D_8800ED08, 2);
-    func_800476FC(D_8800ED08, 2);
+    Font_ClearItemGroups(D_8800ED08, 2);
+    Font_SetItemGroups(D_8800ED08, 2);
     func_8005487C(buf);
     if (!(*(u16 *)(buf + 2) & 0x100)) {
         func_8004C8C0(0x143);
-        func_80047738(0, func_8004C990(0x143, 0), 0, 0);
+        Font_SetItemGroupAsset(0, func_8004C990(0x143, 0), 0, 0);
     } else {
-        func_80047738(0, func_8004C990(0x37, 1), 0, 0);
+        Font_SetItemGroupAsset(0, func_8004C990(0x37, 1), 0, 0);
     }
-    func_80047738(1, func_8004C990(0x37, 0), 0, 0);
+    Font_SetItemGroupAsset(1, func_8004C990(0x37, 0), 0, 0);
     func_8004C4B0(0x1E);
     func_8004C4B0(8);
     func_8004C4B0(0x27);
@@ -850,7 +850,7 @@ M2C_UNK Util_Free(u8 *);                            /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
@@ -866,7 +866,7 @@ s32 func_88102E78(s32 arg0, M2C_UNK arg1) {
     Gfx_InitDisplayListBuffers(0x14000, 0);
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     func_8004C09C(7);
-    D_8800687C = func_80047588(0xC, 0);
+    D_8800687C = Font_Init(0xC, 0);
     func_881024F8(arg0);
     func_80008514(sp24);
     func_88102234();

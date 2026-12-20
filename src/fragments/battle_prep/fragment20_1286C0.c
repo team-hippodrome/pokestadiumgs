@@ -21,8 +21,8 @@ void func_826005FC(void) {
     s32 highlighted;
 
     Ui_DrawGradientPanel(100, 120, 320, 280, (s32)&top, (s32)&bottom);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(255, 255, 255, 255);
     if (*(u16 *)(*(u8 **)D_82615330 + 8) != 0x500) {
         for (i = 0; i < *(s16 *)((u8 *)D_82615330 + 0x14); i++) {
@@ -36,12 +36,12 @@ void func_826005FC(void) {
             } else {
                 func_8004972C(255, 255, 0, 255);
             }
-            func_800495BC(120, i * 20 + 220, D_826157D0, func_8004C874(0x29, entry[0] - 1), func_8004C874(0x2A, entry[1] - 1));
+            Font_Printf(120, i * 20 + 220, D_826157D0, func_8004C874(0x29, entry[0] - 1), func_8004C874(0x2A, entry[1] - 1));
         }
     } else {
-        func_800495BC(120, 220, D_826157D8, *(s32 *)((u8 *)D_82615330 + 0x98));
+        Font_Printf(120, 220, D_826157D8, *(s32 *)((u8 *)D_82615330 + 0x98));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern void func_82602710(s32);

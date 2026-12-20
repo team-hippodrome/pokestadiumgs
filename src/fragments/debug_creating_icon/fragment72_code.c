@@ -550,61 +550,61 @@ void func_8F400E74(s32 arg0, s32 arg1, s32 arg2) {
 // model is loaded (D_8F4020CC), it lists eight rows, labels 23-31, with their current
 // values. func_8F400E74 brightens the row selected by D_8F4020E8 before each pair.
 void func_8F400EE0(s32 arg0, s32 arg1) {
-    func_800498C4();
+    Font_ResetDrawState();
     Font_EnableTwoCycleTexturing();
     func_8004972C(0, 0, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800496A4(16, 0);
-    func_800495F8(320, 40, 1, func_8004C874(66, 8));
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetActive(16, 0);
+    Font_PrintfAligned(320, 40, 1, func_8004C874(66, 8));
     if (arg0 != 0) {
         func_8004972C(0, 0, 0xFF, 0xFF);
-        func_800497E4(0, 0xFF, 0xFF, 0xFF);
-        func_800496A4(8, 0);
-        func_800495F8(320, 64, 1, func_8004C874(66, D_8F402030[*(s16 *)&D_8F4020C0]));
+        Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
+        Font_SetActive(8, 0);
+        Font_PrintfAligned(320, 64, 1, func_8004C874(66, D_8F402030[*(s16 *)&D_8F4020C0]));
     }
     if (arg1 != 0) {
         func_8004972C(0, 0, 0xFF, 0xFF);
-        func_800497E4(0, 0xFF, 0xFF, 0xFF);
-        func_800496A4(8, 0);
-        func_800495F8(320, 64, 1, "%03d:%s", D_8F402100, func_8004B7A4(D_8F402100));
+        Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
+        Font_SetActive(8, 0);
+        Font_PrintfAligned(320, 64, 1, "%03d:%s", D_8F402100, func_8004B7A4(D_8F402100));
     }
     Font_DisableTwoCycleTexturing();
     if (D_8F4020CC != NULL) {
-        func_800496A4(8, 0);
+        Font_SetActive(8, 0);
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
-        func_800495F8(400, 100, 2, func_8004C874(66, 23));
-        func_800495F8(400, 120, 2, func_8004C874(66, 24));
+        Font_PrintfAligned(400, 100, 2, func_8004C874(66, 23));
+        Font_PrintfAligned(400, 120, 2, func_8004C874(66, 24));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
-        func_800495F8(400, 140, 2, func_8004C874(66, 25));
+        Font_PrintfAligned(400, 140, 2, func_8004C874(66, 25));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
-        func_800495F8(400, 160, 2, func_8004C874(66, 26));
+        Font_PrintfAligned(400, 160, 2, func_8004C874(66, 26));
         func_8F400E74(D_8F4020E8, 3, D_8F4020F2);
-        func_800495F8(400, 180, 2, func_8004C874(66, 27));
+        Font_PrintfAligned(400, 180, 2, func_8004C874(66, 27));
         func_8F400E74(D_8F4020E8, 4, D_8F4020F4);
-        func_800495F8(400, 200, 2, func_8004C874(66, 28));
+        Font_PrintfAligned(400, 200, 2, func_8004C874(66, 28));
         func_8F400E74(D_8F4020E8, 5, D_8F4020F6);
-        func_800495F8(400, 220, 2, func_8004C874(66, 29));
+        Font_PrintfAligned(400, 220, 2, func_8004C874(66, 29));
         func_8F400E74(D_8F4020E8, 6, D_8F4020F8);
-        func_800495F8(400, 240, 2, func_8004C874(66, 30));
+        Font_PrintfAligned(400, 240, 2, func_8004C874(66, 30));
         func_8F400E74(D_8F4020E8, 7, D_8F4020FA);
-        func_800495F8(400, 260, 1, func_8004C874(66, 31));
+        Font_PrintfAligned(400, 260, 1, func_8004C874(66, 31));
         func_8F400E74(D_8F4020E8, 0, D_8F4020EC);
-        func_800495F8(400, 100, 0, "%03d", D_8F4020C2);
-        func_800495F8(400, 120, 0, "%s", func_8004B7A4(D_8F4020C2));
+        Font_PrintfAligned(400, 100, 0, "%03d", D_8F4020C2);
+        Font_PrintfAligned(400, 120, 0, "%s", func_8004B7A4(D_8F4020C2));
         func_8F400E74(D_8F4020E8, 1, D_8F4020EE);
-        func_800495F8(400, 140, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x24));
+        Font_PrintfAligned(400, 140, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x24));
         func_8F400E74(D_8F4020E8, 2, D_8F4020F0);
-        func_800495F8(400, 160, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x28));
+        Font_PrintfAligned(400, 160, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x28));
         func_8F400E74(D_8F4020E8, 3, D_8F4020F2);
-        func_800495F8(400, 180, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x2C));
+        Font_PrintfAligned(400, 180, 0, "%4d", (s32)*(f32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x2C));
         func_8F400E74(D_8F4020E8, 4, D_8F4020F4);
-        func_800495F8(400, 200, 0, "%04X", *(u16 *)(((u8 *)D_8F4020CC->unk_1C) + 0x20));
+        Font_PrintfAligned(400, 200, 0, "%04X", *(u16 *)(((u8 *)D_8F4020CC->unk_1C) + 0x20));
         func_8F400E74(D_8F4020E8, 5, D_8F4020F6);
-        func_800495F8(400, 220, 0, "%5.2f", D_8F4020CC->unk_10);
+        Font_PrintfAligned(400, 220, 0, "%5.2f", D_8F4020CC->unk_10);
         func_8F400E74(D_8F4020E8, 6, D_8F4020F8);
-        func_800495F8(400, 240, 0, "%3d", *(s32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x48) >> 16);
+        Font_PrintfAligned(400, 240, 0, "%3d", *(s32 *)(((u8 *)D_8F4020CC->unk_1C) + 0x48) >> 16);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_8F401464(void) {
@@ -614,12 +614,12 @@ void func_8F401464(void) {
     s16 *extra; // FAKE: reads D_8F4020FC through a local pointer; diff score 940 without it.
 
     Ui_DrawGradientPanel(120, 120, 400, 180, D_8F402040, D_8F402044);
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0xFF, 0xFF, 0xFF);
-    func_800495BC(140, 140, func_8004C874(66, 19));
+    Font_SetPrimColor(0, 0xFF, 0xFF, 0xFF);
+    Font_Printf(140, 140, func_8004C874(66, 19));
     Font_DisableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     selection = (s16 *)&D_8F4020C0;
@@ -630,12 +630,12 @@ void func_8F401464(void) {
         } else {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         }
-        func_800495BC(140, y, func_8004C874(66, D_8F402030[i]));
+        Font_Printf(140, y, func_8004C874(66, D_8F402030[i]));
         if (i == 4) {
-            func_800495F8(500, y, 2, func_8004C874(66, *extra + 34));
+            Font_PrintfAligned(500, y, 2, func_8004C874(66, *extra + 34));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 // Close to fragment20's func_82609938; also skips drawing when arg5 is not positive.
@@ -952,7 +952,7 @@ s32 fragment72_main(s32 arg0, s32 arg1) {
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(3);
     func_8004C4B0(0x42);
-    func_80047588(0x18, 0);
+    Font_Init(0x18, 0);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
     func_8F400DE8();
     func_80008514(sp24);

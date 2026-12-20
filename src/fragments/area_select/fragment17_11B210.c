@@ -582,12 +582,12 @@ void AreaSelect_DrawSuspendPanelInnerFrames(AreaSelectSuspendPanel *panel) {
 }
 
 extern s32 func_8004C594(s32, s32);
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
+extern void Font_PrintfAligned(s32, s32, s32, s32);
+extern void Font_SetActive(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8004989C(s32);
-extern void func_800498C4(void);
-extern s32 func_800499EC(void);
+extern void Font_SetLineHeight(s32);
+extern void Font_ResetDrawState(void);
+extern s32 Font_DrawQueuedItems(void);
 
 /* Draws panel 0 contents: two #000000 boxes, inner frames, header/footer text ('Suspended battle data exists.', 'CONTINUE?'), 3 options (selected #FFFF00FF, else #FFFFFFFF), hand cursor, and crimson (#D20000FF) suspended-battle details. */
 s32 AreaSelect_DrawSuspendPromptContents(AreaSelectSuspendPanel *panel, s32 arg1) {
@@ -612,43 +612,43 @@ s32 AreaSelect_DrawSuspendPromptContents(AreaSelectSuspendPanel *panel, s32 arg1
     if (arg1 != 0) {
         Ui_DrawAnimatedTextureMarker(position.x + 0x3C, position.y + sSuspendPromptSelection * 0x16 + 0xB5);
     }
-    func_800498C4();
-    func_800496A4(8, 0);
-    func_8004989C(0x18);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
+    Font_SetLineHeight(0x18);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(position.x + 0x36, position.y + 0xA, 0, func_8004C874(0x17, 0x22));
-    func_800495F8(position.x + 0x36, position.y + 0x92, 0, func_8004C874(0x17, 0x23));
-    func_800495F8(position.x + panel->size.x / 2, position.y + 0x105, 1, func_8004C874(0x17, 0x27));
+    Font_PrintfAligned(position.x + 0x36, position.y + 0xA, 0, func_8004C874(0x17, 0x22));
+    Font_PrintfAligned(position.x + 0x36, position.y + 0x92, 0, func_8004C874(0x17, 0x23));
+    Font_PrintfAligned(position.x + panel->size.x / 2, position.y + 0x105, 1, func_8004C874(0x17, 0x27));
     for (i = 0; i != 3; i++) {
         if (i == sSuspendPromptSelection) {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        func_800495F8(position.x + 0x66, position.y + 0xB4 + i * 0x16, 0, func_8004C874(0x17, sSuspendPromptOptionMsgIds[i]));
+        Font_PrintfAligned(position.x + 0x66, position.y + 0xB4 + i * 0x16, 0, func_8004C874(0x17, sSuspendPromptOptionMsgIds[i]));
     }
     func_8004972C(0xD2, 0, 0 /* #D20000 */, 0xFF);
-    func_800495F8(position.x + 0x5C, position.y + 0x2A, 0, func_8004C874(0x12, func_8006CEE8(*(u16 *)data)));
-    func_800495F8(position.x + 0x5C, position.y + 0x40, 0, func_8004C874(0x12, func_8006CF70(*(s16 *)(data + 2))));
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x2A, 0, func_8004C874(0x12, func_8006CEE8(*(u16 *)data)));
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x40, 0, func_8004C874(0x12, func_8006CF70(*(s16 *)(data + 2))));
     text = buf;
     func_8006D068(text, 0x80, *(u16 *)data, *(s16 *)(data + 2), data[5], data[7]);
-    func_800495F8(position.x + 0x5C, position.y + 0x56, 0, (s32)text);
+    Font_PrintfAligned(position.x + 0x5C, position.y + 0x56, 0, (s32)text);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     if ((*(u16 *)data & 0xFF00) == 0) {
         func_8004C594(1, data[6]);
         func_8004C8A0(text, 0x80, 0x17, 0x28);
-        func_800495F8(position.x + 0x139, position.y + 0x6C, 2, (s32)text);
+        Font_PrintfAligned(position.x + 0x139, position.y + 0x6C, 2, (s32)text);
     }
-    return func_800499EC();
+    return Font_DrawQueuedItems();
 }
 
 /* mkdraft:AreaSelect_DrawSuspendDeleteConfirmContents begin */
-extern void func_800495F8(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
+extern void Font_PrintfAligned(s32, s32, s32, s32);
+extern void Font_SetActive(s32, s32);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_8004989C(s32);
-extern void func_800498C4(void);
-extern s32 func_800499EC(void);
+extern void Font_SetLineHeight(s32);
+extern void Font_ResetDrawState(void);
+extern s32 Font_DrawQueuedItems(void);
 
 
 /* Draws panel 1 contents: hand cursor marker (when active), 'Suspended battle data will be deleted. Is this OK?' (archive 0x17:0x1E), and 'Yes'/'No' options. */
@@ -664,11 +664,11 @@ s32 AreaSelect_DrawSuspendDeleteConfirmContents(AreaSelectSuspendPanel *panel, s
     if (arg1 != 0) {
         Ui_DrawAnimatedTextureMarker(position.x + 0xC0, position.y + sSuspendDeleteSelection * 0x1B + 0x4E);
     }
-    func_800498C4();
-    func_800496A4(8, 0);
-    func_8004989C(0x18);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
+    Font_SetLineHeight(0x18);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(position.x + panel->size.x / 2, position.y + 0x11, 1,
+    Font_PrintfAligned(position.x + panel->size.x / 2, position.y + 0x11, 1,
                   func_8004C874(0x17, 0x1E));
     for (var_s1 = &sSuspendDeleteOptionMsgIds, var_s0 = 0, var_s2 = position.y + 0x4A;
          var_s0 != 2;
@@ -678,9 +678,9 @@ s32 AreaSelect_DrawSuspendDeleteConfirmContents(AreaSelectSuspendPanel *panel, s
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
         }
-        func_800495F8(position.x + 0xEA, var_s2, 0, func_8004C874(0x17, *var_s1));
+        Font_PrintfAligned(position.x + 0xEA, var_s2, 0, func_8004C874(0x17, *var_s1));
     }
-    return func_800499EC();
+    return Font_DrawQueuedItems();
 }
 /* mkdraft:AreaSelect_DrawSuspendDeleteConfirmContents end */
 

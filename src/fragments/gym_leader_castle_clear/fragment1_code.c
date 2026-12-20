@@ -675,8 +675,8 @@ void func_83502BFC(void)
   s32 timer;
   s32 table[4];
   *((Quad800548C4 *) table) = *((Quad800548C4 *) D_83503D34);
-  func_800498C4();
-  func_800496A4(0x10, 1);
+  Font_ResetDrawState();
+  Font_SetActive(0x10, 1);
   Font_EnableTwoCycleTexturing();
   *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)) += (*((s32 *) (((u8 *) (&D_83503BA8)) + 0x2C))) * 10;
   if ((*((s32 *) (((u8 *) (&D_83503BA8)) + 0x28))) < 0)
@@ -691,26 +691,26 @@ void func_83502BFC(void)
     *((s32 *) (((u8 *) (&D_83503BA8)) + 0x2C)) = 0;
   }
   func_8004972C(0xFF, 0xFF, 0xFF, *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)));
-  func_800497E4(0xFF, 0xFF, 0xFF, *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)));
+  Font_SetPrimColor(0xFF, 0xFF, 0xFF, *((s32 *) (((u8 *) (&D_83503BA8)) + 0x28)));
   if (0) { } // FAKE: diff score 570 without it; the switch scrutinee lands in v0, not retail v1.
   switch (*((s32 *) (((u8 *) (&D_83503BA8)) + 4)))
   {
     case 0:
-      func_800495F8(0x140, 0x145, 1, "%s", func_8004C874(0x49, 0));
+      Font_PrintfAligned(0x140, 0x145, 1, "%s", func_8004C874(0x49, 0));
       break;
 
     case 1:
-      func_800495F8(0x140, 0x145, 1, "%s", func_8004C874(0x49, 1));
+      Font_PrintfAligned(0x140, 0x145, 1, "%s", func_8004C874(0x49, 1));
       break;
 
     case 2:
-      func_800495F8(0x140, 0x145, 1, "%s", func_8004C874(0x49, 2));
+      Font_PrintfAligned(0x140, 0x145, 1, "%s", func_8004C874(0x49, 2));
       break;
 
   }
 
   Font_DisableTwoCycleTexturing();
-  func_800499EC();
+  Font_DrawQueuedItems();
   if (0) { } // FAKE: diff score 30 without it; the 0xFF clamp constant lands in a0, not retail a1.
   gSPDisplayList(D_800D0510++, D_80094E38);
   gDPPipeSync(D_800D0510++);

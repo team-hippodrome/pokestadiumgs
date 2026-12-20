@@ -270,13 +270,13 @@ void func_8AF181F4(void) {
     func_8004C4B0(7);
     func_8004C8C0(0x37U);
     func_8004C8C0(0x143U);
-    func_800476A0(&D_8AF35030, 2);
-    func_800476FC((s32) &D_8AF35030, 2);
-    func_80047738(0, func_8004C990(0x37, 0), 0, 0);
+    Font_ClearItemGroups(&D_8AF35030, 2);
+    Font_SetItemGroups((s32) &D_8AF35030, 2);
+    Font_SetItemGroupAsset(0, func_8004C990(0x37, 0), 0, 0);
     if (func_8AF00020() != 0) {
-        func_80047738(1, func_8004C990(0x37, 1), 0, 0);
+        Font_SetItemGroupAsset(1, func_8004C990(0x37, 1), 0, 0);
     } else {
-        func_80047738(1, func_8004C990(0x143, 0), 0, 0);
+        Font_SetItemGroupAsset(1, func_8004C990(0x143, 0), 0, 0);
     }
     func_8AF00504(0x78);
     func_8AF00504(0x35);
@@ -623,6 +623,6 @@ s16 func_8AF18888(void) {
     return result;
 }
 void func_8AF19850(void) {
-    func_800498C4();
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_DrawQueuedItems();
 }

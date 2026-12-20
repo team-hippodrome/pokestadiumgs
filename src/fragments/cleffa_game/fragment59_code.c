@@ -1082,7 +1082,7 @@ extern void func_87F09EBC(void *, void *);
 extern void func_8004DDF4(s32);
 extern s32 func_8004DC6C(s32);
 extern void func_8004DCFC(s32, s32 *);
-extern void func_80047588(s32, s32);
+extern void Font_Init(s32, s32);
 extern void Asset_LoadToSegment(s32, void *, void *, s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
@@ -1160,7 +1160,7 @@ s32 func_86902134(s32 arg0, s32 arg1) {
     if (temp_v0 != 0) {
         func_8004DCFC(D_8690FAD0[3], &flags);
     }
-    func_80047588(D_8690F9F0 | 0x29 | D_8690FA40 | flags, 0);
+    Font_Init(D_8690F9F0 | 0x29 | D_8690FA40 | flags, 0);
     Asset_LoadToSegment((u32)((s32)&D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     var_s0 = D_800CE060;
     do {

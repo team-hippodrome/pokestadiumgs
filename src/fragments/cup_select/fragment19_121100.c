@@ -1215,10 +1215,10 @@ void func_82302320(s32 arg0, s32 arg1) {
 }
 
 void func_82302B44(void) {
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(0, 0xFF, 0xFF, 0xFF);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_82302B8C(s32 x, s32 y, s32 width, s32 height, Color_RGB8 *color, s32 flip) {
@@ -1698,7 +1698,7 @@ void func_82303B94(s32 arg0, s8 *arg1) {
     var_s3 = 1;
     D_82305A70 = arg1;
     main_pool_push_state(0x4350534C);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_80055948(3);
     var_a1 = 0;

@@ -308,7 +308,7 @@ void func_8822C93C(void)
 /* mkdraft:func_8822C93C end */
 
 
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 void func_8822CC50(void) {
     s32 x;
@@ -321,9 +321,9 @@ void func_8822CC50(void) {
 
     shade = (s8)(D_80087E50[(*(u16 *)((u8 *)D_88234930 + 0x10)) >> 4] * 2);
     y = *(s16 *)(*(u8 **)((u8 *)D_88234930 + 0) + 0xE);
-    func_800498C4();
-    func_800496A4(8, 1);
-    func_80048E30(D_8800687C, D_88234930->unk_08, y + 19,
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
+    Font_DrawString(D_8800687C, D_88234930->unk_08, y + 19,
                   func_8004C874(33, 30), 1);
     func_88000EC0(digits, D_88234930->unk_04, 1);
     i = 2;
@@ -333,7 +333,7 @@ void func_8822CC50(void) {
         digit -= 1;
         i -= 2;
     } while ((u32)digit >= (u32)digits);
-    func_800499EC();
+    Font_DrawQueuedItems();
     { Gfx *_g = (Gfx *)(D_800D0510++); _g->words.w0 = 0xDE000000; _g->words.w1 = (u32)D_80094E38; }
     switch (D_88234718) {
     case 1:
@@ -353,7 +353,7 @@ void func_8822CC50(void) {
     }
 }
 
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 
 u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     s32 i;
@@ -366,8 +366,8 @@ u8 *func_8822CED0(u8 arg0, s16 arg1, u8 arg2, void (*arg3)(void)) {
     u8 label_width;
     u8 slot;
 
-    digit_width = func_80049290(8, 1, "9");
-    label_width = func_80049290(8, 1, func_8004C874(33, 30));
+    digit_width = Font_MeasureString(8, 1, "9");
+    label_width = Font_MeasureString(8, 1, func_8004C874(33, 30));
     D_88234930 = (s32)Util_Malloc(24);
     text_width = label_width;
     text_width += digit_width * 2;

@@ -16,7 +16,7 @@
 extern void _bzero(void *, s32);
 extern void func_80006F70(Gfx **,s16,s16,s16,s16);
 extern void *func_88A00938(void *);
-extern s32 func_80048E30(u8 *,s32,s32,const char *,s32);
+extern s32 Font_DrawString(u8 *,s32,s32,const char *,s32);
 extern void func_882027F0(void *,s16,s16,s16,s32,s32,s32);
 extern s32 func_88203FB4(void);
 
@@ -34,15 +34,15 @@ void func_8821D930(u8 *arg0) {
 
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(*(s16 *)(arg0 + 0x14), *(s16 *)(arg0 + 0x16), *(s16 *)(arg0 + 0x18));
-    func_800498C4();
-    func_8004989C(0x14);
-    func_800496A4(*(u32 *)(arg0 + 0xC), *(s16 *)(arg0 + 0x10));
-    func_800495F8(*(s16 *)arg0, *(s16 *)(arg0 + 2), *(u32 *)(arg0 + 4), (const char *)(*(u32 *)(arg0 + 8)));
-    func_800496A4(*(u32 *)(entry + 0x10), *(s16 *)(entry + 0x14));
+    Font_ResetDrawState();
+    Font_SetLineHeight(0x14);
+    Font_SetActive(*(u32 *)(arg0 + 0xC), *(s16 *)(arg0 + 0x10));
+    Font_PrintfAligned(*(s16 *)arg0, *(s16 *)(arg0 + 2), *(u32 *)(arg0 + 4), (const char *)(*(u32 *)(arg0 + 8)));
+    Font_SetActive(*(u32 *)(entry + 0x10), *(s16 *)(entry + 0x14));
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     func_88002820(*(s16 *)entry, *(s16 *)(entry + 2), *(s8 *)(entry + 7), *(u8 **)(entry + 8),
                   *(u16 *)(entry + 0xC), *(s16 *)(entry + 0x16), entry + 0x2C);
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_880009A8(*(s32 *)(entry + 0x24) == 1, *(s16 *)entry,
                   26 * *(s16 *)(entry + 0x28) + *(s16 *)(entry + 2), *(s16 *)(entry + 0xE), 0x14, 6, 6);
 }
@@ -645,9 +645,9 @@ void func_8821F01C(void) {
     upper=((*(s16 *)(((u8 *)D_882347F0->unk_10) + 10))==0 && (*(s16 *)(((u8 *)D_882347F0->unk_10) + 34))==0)?0:1;
     highlight=((*(u16 *)(((u8 *)D_882347F0->unk_10) + 12))-(*(u8 *)(((u8 *)D_882347F0->unk_10)+14))==(*(s16 *)(((u8 *)D_882347F0->unk_10) + 10)))?0:1;
     func_88000C2C(upper,D_882347F0->x+143,D_882347F0->y+73,D_882347F0->x+161,D_882347F0->y+73,highlight,D_882347F0->x+161,D_882347F0->y+250,D_882347F0->x+181,D_882347F0->y+250);
-    func_800498C4(); func_8004989C(20); func_880006BC(&D_88005FA0);
+    Font_ResetDrawState(); Font_SetLineHeight(20); func_880006BC(&D_88005FA0);
     if(count>=(*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4))) count=(*(s16 *)(((u8 *)D_882347F0->unk_0C) + 4));
-    func_800496A4(8,1);
+    Font_SetActive(8,1);
     x=D_882347F0->x+15;
     y=D_882347F0->y+11;
     switch(D_882347F0->unk_00) {
@@ -659,8 +659,8 @@ void func_8821F01C(void) {
     case 4: title=func_8004C874(35,30);break;
     case 5: title=func_8004C874(35,28);break;
     }
-    func_80048E30(D_8800687C,x,y,title,1);
-    func_800496A4(4,1);
+    Font_DrawString(D_8800687C,x,y,title,1);
+    Font_SetActive(4,1);
     x=D_882347F0->x+168;
     y=D_882347F0->y+46;
     switch(D_882347F0->unk_00) {
@@ -685,7 +685,7 @@ void func_8821F01C(void) {
     case 4:
         func_8004C594(4,func_88203FB4());
         title=func_8004C8A0(buffer,256,35,35);
-        func_80048E30(D_8800687C,x,y,title,1);break;
+        Font_DrawString(D_8800687C,x,y,title,1);break;
     }
     func_80006F70(&D_800D0510,left,top,303,height);
     switch(D_882347F0->unk_00) {
@@ -699,34 +699,34 @@ void func_8821F01C(void) {
             case 1:func_880006E0(Color_SetRGB(color,150,150,150));break;
             case 2:func_880006E0(Color_SetRGB(color,255,200,50));break;
             }
-            func_800496A4(4,2);
-            text=func_88A00938(*entry);func_80048E30(D_8800687C,D_882347F0->text_x,y,text,1);
-            func_800496A4(4,1);
+            Font_SetActive(4,2);
+            text=func_88A00938(*entry);Font_DrawString(D_8800687C,D_882347F0->text_x,y,text,1);
+            Font_SetActive(4,1);
             if((D_882347F0->unk_00!=0 && D_882347F0->unk_00!=1) || !func_88202158(*entry,1)) {
-                text=func_8004C874(31,21);func_800495F8(D_882347F0->text_x2,y,0,"%s%02d",text,(*entry)[1]);
+                text=func_8004C874(31,21);Font_PrintfAligned(D_882347F0->text_x2,y,0,"%s%02d",text,(*entry)[1]);
             }
             switch(func_88A0083C(*entry)) {
             case 0:if(func_8800005C())text_id=22;else text_id=23;break;
             case 1:text_id=24;break;case 2:text_id=25;break;case 3:text_id=26;break;
             }
-            text=func_8004C874(31,text_id);func_80048E30(D_8800687C,D_882347F0->text_x3,y,text,1);
+            text=func_8004C874(31,text_id);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
         }break;
     case 4:case 5:
         entry=(*(s16 *)(((u8 *)D_882347F0->unk_10) + 10))+(*(u8 ***)((u8 *)D_882347F0->unk_0C));
         y=D_882347F0->text_y-(*(s16 *)(((u8 *)D_882347F0->unk_10) + 34));
         for(i=0;i<count;i++,y+=23,entry++) {
-            func_800496A4(4,2);func_80048E30(D_8800687C,D_882347F0->text_x,y,*entry+60,1);
-            func_800496A4(4,1);
+            Font_SetActive(4,2);Font_DrawString(D_8800687C,D_882347F0->text_x,y,*entry+60,1);
+            Font_SetActive(4,1);
             type=(*(u8 **)(*(u8 **)*entry))[8];
             func_880006E0(&D_88233700[type]);
-            if(type==0) {text=func_8004C874(35,type+32);func_80048E30(D_8800687C,D_882347F0->text_x2,y,text,1);}
-            else {text=func_8004C874(35,type+32);func_800495F8(D_882347F0->text_x2,y,0,"%s %d",text,(*(u8 **)*entry)[4]+1);}
+            if(type==0) {text=func_8004C874(35,type+32);Font_DrawString(D_8800687C,D_882347F0->text_x2,y,text,1);}
+            else {text=func_8004C874(35,type+32);Font_PrintfAligned(D_882347F0->text_x2,y,0,"%s %d",text,(*(u8 **)*entry)[4]+1);}
             func_880006E0(&D_88005FA0);
-            text=(void *)func_800635E0((*entry)[9]);func_80048E30(D_8800687C,D_882347F0->text_x3,y,text,1);
+            text=(void *)func_800635E0((*entry)[9]);Font_DrawString(D_8800687C,D_882347F0->text_x3,y,text,1);
         }break;
     }
     func_80006F70(&D_800D0510,0,0,640,480);
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_880009A8(*(s32 *)(((u8 *)D_882347F0->unk_08)+44),left,(*(s16 *)(((u8 *)D_882347F0->unk_10) + 16)),303,D_882347F0->row_height,3,3);
     if(D_882347F0->delay!=0) {
         D_882347F0->delay = D_882347F0->delay - 1;

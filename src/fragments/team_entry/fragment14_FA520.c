@@ -240,7 +240,7 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     }
     func_8004C09C(0xF);
     D_81331970 = func_81302920(D_8133197C);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     func_816031F4();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_8130251C();

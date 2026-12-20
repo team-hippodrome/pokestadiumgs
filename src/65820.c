@@ -138,7 +138,7 @@ void Game_ThreadInit(void) {
     func_80035140(1);
     func_80035620();
     func_8004C020();
-    func_80046980();
+    Font_LoadAnkTables();
     PokeIcon_StartThread();
     func_8006D240();
     Game_SetState(0x11);

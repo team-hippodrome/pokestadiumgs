@@ -818,7 +818,7 @@ void func_82502634(s32 arg0, u16 arg1, u8 arg2, void *arg3, u8 *arg4, s32 arg5) 
                     func_8004C4B0(sub->id + 0x4C);
                     ret = func_8004C874(sub->id + 0x4C, 0);
                     if (ret != NULL) {
-                        func_80049C70(&a, &b, ret);
+                        Text_GetFaceTagArgs(&a, &b, ret);
                     }
                     main_pool_pop_state(0x746D7367); // 'tmsg'
                     if (a != -1 && b != -1) {

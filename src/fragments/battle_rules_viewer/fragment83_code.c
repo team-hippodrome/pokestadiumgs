@@ -189,9 +189,9 @@ void func_82C00C78(void) {
 
 extern void func_8004D878(void *, s32, s32);
 extern void func_8004D998(s32, s32, void *, s32, s32);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_800496A4(s32, s32);
+extern void Font_ResetDrawState(void);
+extern void Font_DrawQueuedItems(void);
+extern void Font_SetActive(s32, s32);
 extern s32 func_800647C8(s32);
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
 
@@ -285,8 +285,8 @@ void func_82C00F20(void) {
                 page = 0;
             }
         }
-        func_800498C4();
-        func_800496A4(4, 0);
+        Font_ResetDrawState();
+        Font_SetActive(4, 0);
         page = D_82C05E80.unk_002;
         for (row = 0; row < 6; row++) {
             grid_page = FRAGMENT83_GRID_PAGE(page);
@@ -302,7 +302,7 @@ void func_82C00F20(void) {
                 page = 0;
             }
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
     if (D_82C04C39 == 5 || D_82C04C39 == 6 || D_82C04C39 == 7) {
         gSPDisplayList(D_800D0510++, D_82C049A0);
@@ -446,11 +446,11 @@ void func_82C01FE4(void) {
 /* mkdraft:func_82C02078 begin */
 extern s8 * func_8004C874(s32, s32);
 extern void func_80049064(s32 arg0, s32 arg1, s32 arg2, s8 *text);
-extern void func_800496A4(s32 arg0, s32 arg1);
+extern void Font_SetActive(s32 arg0, s32 arg1);
 extern void func_8004972C(u8 r, u8 g, u8 b, u8 a);
-extern void func_8004989C(s32 arg0);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
+extern void Font_SetLineHeight(s32 arg0);
+extern void Font_ResetDrawState(void);
+extern void Font_DrawQueuedItems(void);
 
 // Draws the current page of the menu at D_82C04C38: the panel at
 // D_82C04C44/D_82C04C46 plus one text row per entry. Modes 1, 2 and 4 print the
@@ -478,9 +478,9 @@ void func_82C02078(void) {
     case 1:
     case 2:
     case 4:
-        func_800498C4();
-        func_800496A4(8, 1);
-        func_8004989C(0x1A);
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(0x1A);
         func_80049064(((unk_D_82C04C38 *)&D_82C04C38)->panelRect.x + 0x14, ((unk_D_82C04C38 *)&D_82C04C38)->panelRect.y + 0xE, 0, (s8 *)&D_82C04C54);
         func_80049064(*panel_x + 0x30, *panel_y + 0x13F, 0, func_8004C874(0x15, 0));
         i = 0;
@@ -495,7 +495,7 @@ void func_82C02078(void) {
                 i++;
             } while (i < ((unk_D_82C04C38 *)&D_82C04C38)->unk_003[0]);
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     case 3:
         // The record base and the string block at 0x50 of it are addressed
@@ -506,21 +506,21 @@ void func_82C02078(void) {
         // FAKE: dead store of the record base; without it the row base lands in
         // a saved register instead of 0x214/0x50 offsets from it, diff score 670.
         record = 0;
-        func_800498C4();
-        func_800496A4(4, 1);
+        Font_ResetDrawState();
+        Font_SetActive(4, 1);
         func_80049064(rect->x + 0x14, rect->y + 0xE, 0, (s8 *)(text + 4));
-        func_800496A4(8, 0);
-        func_8004989C(0x1A);
+        Font_SetActive(8, 0);
+        Font_SetLineHeight(0x1A);
         func_80049064(rect->x + 0x14, rect->y + 0x2D, 0, (s8 *)(text + 0x54));
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     case 5:
         if (*(s8 *)((u8 *)&D_82C04C38 + 0xA) < 3) {
-            func_800498C4();
-            func_800496A4(8, 1);
+            Font_ResetDrawState();
+            Font_SetActive(8, 1);
             func_80049064(*panel_x + 0x14, *panel_y + 0xE, 0, func_8004C874(0x15, 3));
             func_80049064(*panel_x + 0x1FE, *panel_y + 0xE, 2, (s8 *)&D_82C05E90);
-            func_800499EC();
+            Font_DrawQueuedItems();
         }
         /* fallthrough */
     default:
@@ -1463,7 +1463,7 @@ s32 func_82C041CC(s32 arg0, s32 arg1, s32 arg2) {
     return var_v1;
 }
 
-extern s32 func_800472E0(void *);
+extern s32 Text_CountLines(void *);
 void func_82C0423C(void) {
     typedef struct { u8 b[8]; } Blob;
     typedef struct { u8 pad0[0x50]; s32 active; u8 pad1[0x168]; Blob src; Blob dst; u8 pad2[0x40]; s16 x; s16 y; s16 w; s16 h; } Rec;
@@ -1474,7 +1474,7 @@ void func_82C0423C(void) {
         do {
             s3 = s2; s0 = (s16 *)((u8 *)s1 + 0x20C);
             if (*(s32 *)((u8 *)s1 + 0x50) == 0) {
-                s0[0] = s5; s0[2] = s6; s0[3] = (s16)(func_800472E0((u8 *)s2 + 0x54) * s7 + 0x3A); s0[1] = (s16)(fp - s0[3] / 2);
+                s0[0] = s5; s0[2] = s6; s0[3] = (s16)(Text_CountLines((u8 *)s2 + 0x54) * s7 + 0x3A); s0[1] = (s16)(fp - s0[3] / 2);
             }
             s3->dst = s3->src; s4++; s1 = (Rec *)((u8 *)s1 + 0x1CC); s2 = (Rec *)((u8 *)s2 + 0x1CC);
         } while (s4 < (s32)D_82C04C3B);

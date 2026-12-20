@@ -424,7 +424,7 @@ extern void func_8004D5B8(s32, s32, s32, char *, s32);
 extern void func_8004D998(s32, s32, u8 *, s32, s32);
 extern u8 *func_88000308(Color_RGBA8 *, s16);
 extern void func_88000488(u8 *, s32);
-extern s32 func_80048E30(s32, s32, s32, u8 *, s32);
+extern s32 Font_DrawString(s32, s32, s32, u8 *, s32);
 extern s32 func_80064474(s32, s32);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
 
@@ -692,7 +692,7 @@ void func_88501AE8(void) {
     }
 
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
+    Font_ResetDrawState();
     STW(0x60) = 0;
     if (STW(0x64) == 0) {
         func_880002F4(ST + 0x68, (s16)(FRAMES_AT_60HZ(5) +
@@ -702,7 +702,7 @@ void func_88501AE8(void) {
     }
     func_88000308(&color, (s16)Envelope_Advance(ST + 0x68));
     gDPSetPrimColor(D_800D0510++, 0, 0, color.r, color.g, color.b, 255);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
 
     for (col = 0, xoff = 0; col != nrows; col++, xoff += 527) {
         k = 0;
@@ -719,13 +719,13 @@ void func_88501AE8(void) {
                     if (func_880007B0(e) == 0) {
                         func_88000488(ST + 0x60, 1);
                     }
-                    func_80048E30(D_8800687C, x, y, e + 0x34, 1);
+                    Font_DrawString(D_8800687C, x, y, e + 0x34, 1);
                     func_88000488(ST + 0x60, 0);
                     if ((e[0x1E] & 1) == 0 && e[0] != 0xFC) {
                         v = func_80064474(e[0], *(u16 *)(e + 0x16));
                         if (v != 0) {
                             v &= 0xFF;
-                            func_80048E30(D_8800687C, x + 1, y - 35, (u8 *)func_8004C874(38, v - 1), 1);
+                            Font_DrawString(D_8800687C, x + 1, y - 35, (u8 *)func_8004C874(38, v - 1), 1);
                         }
                     }
                 }
@@ -737,15 +737,15 @@ void func_88501AE8(void) {
 
     func_80006F70(&D_800D0510, 0, 0, 640, 480);
     if (STH(0x56) == 0) {
-        func_800495F8(STH(0xA2), 87, 1, (char *)base->rows[CUR_SEL].name);
+        Font_PrintfAligned(STH(0xA2), 87, 1, (char *)base->rows[CUR_SEL].name);
     }
     if (STB(9) != 0) {
-        func_800495F8(STB(0xA) * 273 + 190, 47, 0, "%s %05d", (s32)func_8004C874(13, 9),
+        Font_PrintfAligned(STB(0xA) * 273 + 190, 47, 0, "%s %05d", (s32)func_8004C874(13, 9),
                       *(u16 *)(D_8850D67C + base->id * 20));
-        func_800496A4(8, 1);
-        func_80048E30(D_8800687C, STB(0xA) * 273 + 88, 43, &D_8850D678[base->id * 20 + 6], 1);
+        Font_SetActive(8, 1);
+        Font_DrawString(D_8800687C, STB(0xA) * 273 + 88, 43, &D_8850D678[base->id * 20 + 6], 1);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (STH(0x56) == 0) {
         func_880009A8(*(s32 *)(*(u8 **)(ST + 4) + 0x2C), STH(0xC) * 87 + 59, STH(0xE) * 66 + 115, 86, 65, 0, 0);
     }
@@ -758,7 +758,7 @@ extern s32 func_8004C990(s32, s32);
 // Picks the value passed to func_88501274: 26 after clearing the word at
 // D_8850D6D0 + 0x84, or 25 after passing a value mapped from the byte
 // D_8850D679[func_88504E94(1 - D_8850D6D0[0xA]) * 20] to func_8004C990 and
-// func_80047738; otherwise calls func_8000612C. Always clears D_880068B8.
+// Font_SetItemGroupAsset; otherwise calls func_8000612C. Always clears D_880068B8.
 void func_88503644(void) {
     s16 next = -1;
     u8 id = D_8850D679[func_88504E94(D_8850D6D0[0xA]) * 20];
@@ -795,7 +795,7 @@ void func_88503644(void) {
                 param = 2;
                 break;
         }
-        func_80047738(0, func_8004C990(56, param), 0, 0);
+        Font_SetItemGroupAsset(0, func_8004C990(56, param), 0, 0);
         next = 25;
     } else {
         func_8000612C();

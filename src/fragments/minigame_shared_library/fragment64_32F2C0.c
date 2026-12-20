@@ -65,15 +65,15 @@ void func_87F0C7B0(FadeTimer* unused) {
     s32 width;
     if (func_800061EC() == 0) {
         text = (const char*)func_8004C874(0x16, 0);
-        width = func_80049148(2, 0, text);
+        width = Font_MeasureTextExtent(2, 0, text);
         scrollPosition = scrollPosition - 1;
         if (scrollPosition < -width) scrollPosition = scrollPosition + width + 0x3C;
-        func_800498C4();
-        func_800496A4(2, 0);
+        Font_ResetDrawState();
+        Font_SetActive(2, 0);
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-        func_800495BC(scrollPosition, 0xAA, text);
-        func_800495BC(width + scrollPosition + 0x3C, 0xAA, text);
-        func_800499EC();
+        Font_Printf(scrollPosition, 0xAA, text);
+        Font_Printf(width + scrollPosition + 0x3C, 0xAA, text);
+        Font_DrawQueuedItems();
     }
 }
 void func_87F0C88C(FadeTimer* timer) {

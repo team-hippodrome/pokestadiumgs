@@ -164,54 +164,54 @@ s32 func_88C00084(void) {
 
 void func_88C006B8(void) {
     func_80007444(&D_800D0510, 50, 90, 293, 155, 0x7C67);
-    func_800498C4();
-    func_800496A4(16, 2);
+    Font_ResetDrawState();
+    Font_SetActive(16, 2);
     func_8004972C(0x32, 0x80, 0xFF, 0xFF);
-    func_800495F8(60, 100, 0, D_88C01924);
+    Font_PrintfAligned(60, 100, 0, D_88C01924);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(40, 260, 0, D_88C01934);
-    func_800495F8(40, 290, 0, D_88C01964, D_88C01A60->unk2E);
-    func_800495F8(40, 320, 0, D_88C01988);
+    Font_PrintfAligned(40, 260, 0, D_88C01934);
+    Font_PrintfAligned(40, 290, 0, D_88C01964, D_88C01A60->unk2E);
+    Font_PrintfAligned(40, 320, 0, D_88C01988);
     func_8004972C(0xFF, 0x64, 0x64, 0xFF);
-    func_800495F8(50, 360, 0, D_88C019C4);
-    func_800495F8(50, 390, 0, D_88C019F4);
-    func_800496A4(8, 1);
+    Font_PrintfAligned(50, 360, 0, D_88C019C4);
+    Font_PrintfAligned(50, 390, 0, D_88C019F4);
+    Font_SetActive(8, 1);
     if (D_88C01A60->unk28 == 2) {
         func_8004972C(0xFF, 0, 0, 0xFF);
-        func_800495F8(590, 200, 2, D_88C019F8);
-        func_800495F8(590, 220, 2, D_88C01A08);
+        Font_PrintfAligned(590, 200, 2, D_88C019F8);
+        Font_PrintfAligned(590, 220, 2, D_88C01A08);
     }
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(60, 140, 0, D_88C01A1C);
-    func_800495F8(60, 165, 0, D_88C01A20);
-    func_800495F8(60, 190, 0, D_88C01A28);
-    func_800495F8(60, 215, 0, D_88C01A30);
+    Font_PrintfAligned(60, 140, 0, D_88C01A1C);
+    Font_PrintfAligned(60, 165, 0, D_88C01A20);
+    Font_PrintfAligned(60, 190, 0, D_88C01A28);
+    Font_PrintfAligned(60, 215, 0, D_88C01A30);
     if (D_88C01A60->unk26 == 0) {
         func_8004972C(0xFF, 0xFF, 0, 0xFF);
     } else {
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 140, 2, D_88C01A38, D_88C01A60->unk20);
-    func_800495F8(200, 140, 0, D_88C01830[D_88C01A60->unk20 % 7]);
+    Font_PrintfAligned(190, 140, 2, D_88C01A38, D_88C01A60->unk20);
+    Font_PrintfAligned(200, 140, 0, D_88C01830[D_88C01A60->unk20 % 7]);
     if (D_88C01A60->unk26 == 1) {
         func_8004972C(0xFF, 0xFF, 0, 0xFF);
     } else {
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 165, 2, D_88C01A3C, D_88C01A60->unk22);
+    Font_PrintfAligned(190, 165, 2, D_88C01A3C, D_88C01A60->unk22);
     if (D_88C01A60->unk26 == 2) {
         func_8004972C(0xFF, 0xFF, 0, 0xFF);
     } else {
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 190, 2, D_88C01A40, D_88C01A60->unk23);
+    Font_PrintfAligned(190, 190, 2, D_88C01A40, D_88C01A60->unk23);
     if (D_88C01A60->unk26 == 3) {
         func_8004972C(0xFF, 0xFF, 0, 0xFF);
     } else {
         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     }
-    func_800495F8(190, 215, 2, D_88C01A44, D_88C01A60->unk24);
-    func_800499EC();
+    Font_PrintfAligned(190, 215, 2, D_88C01A44, D_88C01A60->unk24);
+    Font_DrawQueuedItems();
 }
 
 /* mkdraft:func_88C00AB0 begin */
@@ -493,7 +493,7 @@ s32 fragment41_main(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
     func_8004C09C(3);
-    func_80047588(0x18, 0);
+    Font_Init(0x18, 0);
     func_88C015DC();
     func_80008514(sp24);
     func_88C01398();

@@ -1445,7 +1445,7 @@ s32 Fragment51_Run(s32 arg0, void *arg1) {
     func_8004C8C0(434);
     func_8004C8C0(415);
     func_87F061D0();
-    func_80047588(D_863075D8->unk_4C | 8, 0);
+    Font_Init(D_863075D8->unk_4C | 8, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     controller = D_800CE060; controllers_end = &D_800CE060[4];
     do {

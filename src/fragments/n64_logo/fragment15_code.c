@@ -117,7 +117,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-M2C_UNK func_80047588(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK Font_Init(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
@@ -136,7 +136,7 @@ s32 func_83F002F4(s32 arg0, M2C_UNK arg1) {
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     func_8004C09C(3);
     func_8004C8C0(0xED);
-    func_80047588(0x18, 0);
+    Font_Init(0x18, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_83F00020();
     func_80008514(sp24);

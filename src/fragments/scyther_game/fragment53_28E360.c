@@ -497,100 +497,100 @@ extern s32 D_8650D2E8;
 
 void func_865064B0(void) {
     func_87F09040();
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     D_8650D2E8++;
     if (D_8650D2E8 >= 0x15) {
         D_8650D2E8 = 0;
     }
-    func_800495F8(0x78, 0x32, 0, &D_8650D490);
-    func_800495F8(0x78, 0x3C, 0, &D_8650D49C, D_8650D9D4);
-    func_800495F8(0x78, 0x46, 0, &D_8650D4A8);
+    Font_PrintfAligned(0x78, 0x32, 0, &D_8650D490);
+    Font_PrintfAligned(0x78, 0x3C, 0, &D_8650D49C, D_8650D9D4);
+    Font_PrintfAligned(0x78, 0x46, 0, &D_8650D4A8);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 1)) {
-        func_800495F8(0xE6, 0x46, 0, &D_8650D4B4, D_8650C4AC);
+        Font_PrintfAligned(0xE6, 0x46, 0, &D_8650D4B4, D_8650C4AC);
     }
-    func_800495F8(0x78, 0x50, 0, &D_8650D4B8);
+    Font_PrintfAligned(0x78, 0x50, 0, &D_8650D4B8);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 2)) {
-        func_800495F8(0xE6, 0x50, 0, &D_8650D4C8, D_8650C4CC);
+        Font_PrintfAligned(0xE6, 0x50, 0, &D_8650D4C8, D_8650C4CC);
     }
-    func_800495F8(0x78, 0x5A, 0, &D_8650D4CC);
+    Font_PrintfAligned(0x78, 0x5A, 0, &D_8650D4CC);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 3)) {
-        func_800495F8(0xE6, 0x5A, 0, &D_8650D4DC, (f64) D_8650C4B8);
+        Font_PrintfAligned(0xE6, 0x5A, 0, &D_8650D4DC, (f64) D_8650C4B8);
     }
-    func_800495F8(0x78, 0x64, 0, &D_8650D4E4);
+    Font_PrintfAligned(0x78, 0x64, 0, &D_8650D4E4);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 4)) {
-        func_800495F8(0xE6, 0x64, 0, &D_8650D4F4, D_8650C4BC);
+        Font_PrintfAligned(0xE6, 0x64, 0, &D_8650D4F4, D_8650C4BC);
     }
-    func_800495F8(0x78, 0x6E, 0, &D_8650D4F8);
+    Font_PrintfAligned(0x78, 0x6E, 0, &D_8650D4F8);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 5)) {
-        func_800495F8(0xE6, 0x6E, 0, &D_8650D508, D_8650C4B0);
+        Font_PrintfAligned(0xE6, 0x6E, 0, &D_8650D508, D_8650C4B0);
     }
-    func_800495F8(0x78, 0x78, 0, &D_8650D50C);
+    Font_PrintfAligned(0x78, 0x78, 0, &D_8650D50C);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 6)) {
         switch (D_8650C4C0) {                       /* switch 1; irregular */
         case 0:                                     /* switch 1 */
-            func_800495F8(0xE6, 0x78, 0, &D_8650D520);
+            Font_PrintfAligned(0xE6, 0x78, 0, &D_8650D520);
             break;
         case 1:                                     /* switch 1 */
-            func_800495F8(0xE6, 0x78, 0, &D_8650D528);
+            Font_PrintfAligned(0xE6, 0x78, 0, &D_8650D528);
             break;
         case 2:                                     /* switch 1 */
-            func_800495F8(0xE6, 0x78, 0, &D_8650D530);
+            Font_PrintfAligned(0xE6, 0x78, 0, &D_8650D530);
             break;
         }
     }
-    func_800495F8(0x78, 0x82, 0, &D_8650D540);
+    Font_PrintfAligned(0x78, 0x82, 0, &D_8650D540);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 7)) {
-        func_800495F8(0xE6, 0x82, 0, &D_8650D554, (f64) D_8650C4F4);
+        Font_PrintfAligned(0xE6, 0x82, 0, &D_8650D554, (f64) D_8650C4F4);
     }
-    func_800495F8(0x78, 0x8C, 0, &D_8650D55C);
+    Font_PrintfAligned(0x78, 0x8C, 0, &D_8650D55C);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 8)) {
         switch (D_8650C470) {                       /* switch 2; irregular */
         case 0:                                     /* switch 2 */
-            func_800495F8(0xE6, 0x8C, 0, &D_8650D56C);
+            Font_PrintfAligned(0xE6, 0x8C, 0, &D_8650D56C);
             break;
         case 1:                                     /* switch 2 */
-            func_800495F8(0xE6, 0x8C, 0, &D_8650D578);
+            Font_PrintfAligned(0xE6, 0x8C, 0, &D_8650D578);
             break;
         case 2:                                     /* switch 2 */
-            func_800495F8(0xE6, 0x8C, 0, &D_8650D588);
+            Font_PrintfAligned(0xE6, 0x8C, 0, &D_8650D588);
             break;
         case 3:                                     /* switch 2 */
-            func_800495F8(0xE6, 0x8C, 0, &D_8650D594);
+            Font_PrintfAligned(0xE6, 0x8C, 0, &D_8650D594);
             break;
         }
     }
-    func_800495F8(0x78, 0x96, 0, &D_8650D5A0);
+    Font_PrintfAligned(0x78, 0x96, 0, &D_8650D5A0);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 9)) {
         if (D_8650C4F0 == 1) {
-            func_800495F8(0xE6, 0x96, 0, &D_8650D5B0);
+            Font_PrintfAligned(0xE6, 0x96, 0, &D_8650D5B0);
         } else {
-            func_800495F8(0xE6, 0x96, 0, &D_8650D5BC);
+            Font_PrintfAligned(0xE6, 0x96, 0, &D_8650D5BC);
         }
     }
-    func_800495F8(0x78, 0xA0, 0, &D_8650D5C8);
+    Font_PrintfAligned(0x78, 0xA0, 0, &D_8650D5C8);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 0xA)) {
         if (D_8650C500 == 0) {
-            func_800495F8(0xE6, 0xA0, 0, &D_8650D5DC, (f64) D_8650C4F8);
+            Font_PrintfAligned(0xE6, 0xA0, 0, &D_8650D5DC, (f64) D_8650C4F8);
         } else {
-            func_800495F8(0xE6, 0xA0, 0, &D_8650D5E8, (f64) D_8650C4FC);
+            Font_PrintfAligned(0xE6, 0xA0, 0, &D_8650D5E8, (f64) D_8650C4FC);
         }
     }
-    func_800495F8(0x78, 0xAA, 0, &D_8650D5F8);
+    Font_PrintfAligned(0x78, 0xAA, 0, &D_8650D5F8);
     if ((D_8650D2E8 >= 0xA) || (D_8650C5FC != 0xB)) {
         if (D_8650C504 == 0) {
-            func_800495F8(0xE6, 0xAA, 0, &D_8650D60C);
+            Font_PrintfAligned(0xE6, 0xAA, 0, &D_8650D60C);
         } else {
-            func_800495F8(0xE6, 0xAA, 0, &D_8650D618);
+            Font_PrintfAligned(0xE6, 0xAA, 0, &D_8650D618);
         }
     }
-    func_800495F8(0x78, 0xB4, 0, &D_8650D624);
-    func_800495F8(0xE6, 0xB4, 0, &D_8650D634, D_8650C4D4);
+    Font_PrintfAligned(0x78, 0xB4, 0, &D_8650D624);
+    Font_PrintfAligned(0xE6, 0xB4, 0, &D_8650D634, D_8650C4D4);
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_865064B0 end */
 
@@ -897,21 +897,21 @@ void func_86507AFC(void) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0, 0, 0xFF, 0xFF);
+    Font_SetPrimColor(0, 0, 0xFF, 0xFF);
     if (D_8650D0A4 != D_8650D3E0 && F53_CTRL(0x54) == 0 && saved < D_8650C4B0) {
         D_8650D3E0 = D_8650D0A4;
         D_8650D3DC = 30;
     }
     if (D_8650D3DC > 0) {
         D_8650D3DC--;
-        func_800495F8(0xA0, 0x64, 1, D_8650D638);
+        Font_PrintfAligned(0xA0, 0x64, 1, D_8650D638);
     }
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 s32 D_8650D3E4[5] = { 0, 1, 2, 3, 4 };
@@ -1956,7 +1956,7 @@ s32 Fragment53_RunScene(s32 arg0, void *context) {
     func_8004C8C0(0x18E);
     D_8650DB18 = func_8004DEF8(0x3B);
     D_8650DB1C = (void *)func_8004D690(15);
-    func_80047588(D_8650DAE0 | 5 | D_8650DA90, 0);
+    Font_Init(D_8650DAE0 | 5 | D_8650DA90, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_87F00030();
     func_87F01F34(D_8650DB10);

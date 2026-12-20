@@ -98,18 +98,18 @@ void func_8F60028C(void) {
     s16* mode;
     s32 font;
 
-    func_800498C4();
+    Font_ResetDrawState();
     mode = &D_8F600BFE;
     font = *mode == 1 ? 16 : 2;
-    func_800496A4(font, 0);
+    Font_SetActive(font, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(255, 255, 255, 255);
-    func_800497E4(0, 0, 255, 255);
+    Font_SetPrimColor(0, 0, 255, 255);
     func_8F60009C(coordinates, 320, 40);
-    func_800495F8(coordinates[0], coordinates[1], 1, func_8004C874(0x42, 10));
+    Font_PrintfAligned(coordinates[0], coordinates[1], 1, func_8004C874(0x42, 10));
     Font_DisableTwoCycleTexturing();
     font = *mode == 1 ? 8 : 1;
-    func_800496A4(font, 0);
+    Font_SetActive(font, 0);
     for (i = 0, y = 70, label = D_8F600BC0; i < 3; i++, y += 22, label++) {
         if (i != D_8F600BF6) {
             func_8004972C(255, 255, 255, 255);
@@ -117,20 +117,20 @@ void func_8F60028C(void) {
             func_8004972C(255, 255, 0, 255);
         }
         func_8F60009C(coordinates, 320, y);
-        func_800495F8(coordinates[0], coordinates[1], 2, func_8004C874(0x42, *label));
+        Font_PrintfAligned(coordinates[0], coordinates[1], 2, func_8004C874(0x42, *label));
         switch (i) {
         case 0:
-            func_800495F8(coordinates[0], coordinates[1], 0, func_8004C874(0x42, D_8F600BC8[D_8F600BF4]));
+            Font_PrintfAligned(coordinates[0], coordinates[1], 0, func_8004C874(0x42, D_8F600BC8[D_8F600BF4]));
             break;
         case 1:
-            func_800495F8(coordinates[0], coordinates[1], 0, D_8F600BD0, D_8F600BFA, D_8F600C04 - 1);
+            Font_PrintfAligned(coordinates[0], coordinates[1], 0, D_8F600BD0, D_8F600BFA, D_8F600C04 - 1);
             break;
         case 2:
-            func_800495F8(coordinates[0], coordinates[1], 0, D_8F600BDC, D_8F600BFC, D_8F600C06 - 1);
+            Font_PrintfAligned(coordinates[0], coordinates[1], 0, D_8F600BDC, D_8F600BFC, D_8F600C06 - 1);
             break;
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_8F6004D4(void) {
@@ -339,7 +339,7 @@ s32 fragment74_main(s32 arg0, s32 arg1) {
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp1C = func_8004C09C(0x43);
     func_8004C4B0(0x42);
-    func_80047588(0x3F, 0);
+    Font_Init(0x3F, 0);
     Asset_LoadToSegment((((u32)&D_1000000) & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
     func_8F600020(sp1C);
     func_8F6009F0();

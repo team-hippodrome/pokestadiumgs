@@ -1117,7 +1117,7 @@ s32 func_8AF02208(s32 arg0, s32 arg1) {
     for (i = 0; i != 14; i++) {
         D_8AF2BA90[i] = BinArchive_GetFile((s32)archive, i);
     }
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     func_8004C4B0(0x36);
     func_8004C4B0(0x3B);
     func_8004C4B0(0xC);

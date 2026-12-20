@@ -219,7 +219,7 @@ extern void func_88002BA0(u8, u8, u8);
 extern s32 func_8004D334(s32, s32);
 extern void func_8004D40C(s32);
 extern s32 func_8800005C(void);
-extern s32 func_80049290(s32, s32, const char *);
+extern s32 Font_MeasureString(s32, s32, const char *);
 extern s32 func_80063754(u8);
 extern void func_8004D5B8(s32, s32, s32, const char *, ...);
 extern void func_8821D930(s32);
@@ -245,16 +245,16 @@ void func_8822BC58(void) {
     func_8004D334(239, 0);
     func_8004D40C(1);
     if (func_8800005C() != 0) {
-        func_8004D5B8(*(s16 *)(menu + 0) + func_80049290(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
+        func_8004D5B8(*(s16 *)(menu + 0) + Font_MeasureString(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[3].count,
                      ((LabPCStorageList *)D_88234630)[3].capacity);
     } else if (func_80063754(D_88234910->unk_189) != 0) {
-        func_8004D5B8(*(s16 *)(menu + 0) + func_80049290(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
+        func_8004D5B8(*(s16 *)(menu + 0) + Font_MeasureString(8, 1, *(char **)(*(u8 **)(menu + 8))) + 6,
                      *(s16 *)(menu + 2) + 6, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[1].count,
                      ((LabPCStorageList *)D_88234630)[1].capacity);
-        func_8004D5B8(*(s16 *)(menu + 0) + func_80049290(8, 1, *(char **)(*(u8 **)(menu + 8) + 4)) + 6,
+        func_8004D5B8(*(s16 *)(menu + 0) + Font_MeasureString(8, 1, *(char **)(*(u8 **)(menu + 8) + 4)) + 6,
                      *(s16 *)(menu + 0x16) + *(s16 *)(menu + 2) + 26, 0, "%d/%d",
                      ((LabPCStorageList *)D_88234630)[3].count,
                      ((LabPCStorageList *)D_88234630)[3].capacity);

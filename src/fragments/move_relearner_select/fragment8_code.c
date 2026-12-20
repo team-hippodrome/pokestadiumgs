@@ -282,8 +282,8 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
     fade = func_818055E0(arg0, base);
     entry = func_818054D0(arg0, *(u8 *)(base + 0x1F));
     func_818057D0(arg0, base, arg2);
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     alpha = (s32)(255.0f * fade);
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
     for (i = 0; i != 6; i++) {
@@ -294,14 +294,14 @@ void func_82F00860(s32 arg0, void *arg1, void *arg2) {
         if ((*(s32 *)((u8 *)entry + 0x20) != 0) && ((i + 1) == *(u8 *)(base + 0xECE))) {
             func_8004972C(0xFF, 0xFF, 0, alpha);
         }
-        func_800495BC(*(s16 *)((u8 *)arg2 + 0) + ((i % 2) * 0x6C) + 0xC,
+        Font_Printf(*(s16 *)((u8 *)arg2 + 0) + ((i % 2) * 0x6C) + 0xC,
                       *(s16 *)((u8 *)arg2 + 2) + ((i / 2) * 0x1A) + 0xA,
                       text);
         if ((*(s32 *)((u8 *)entry + 0x20) != 0) && ((i + 1) == *(u8 *)(base + 0xECE))) {
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_8180567C(arg0, base, arg2);
 }
 /* mkdraft:func_82F00860 end */
@@ -461,16 +461,16 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
         }
         func_8004D998(x + 0xC, y + 0x24, (s32)arg1 + 0x248, 0, 1);
         gSPDisplayList(D_800D0510++, D_80094F50);
-        func_800498C4();
+        Font_ResetDrawState();
         alpha = 255.0f * fade;
         func_8004972C(0xFF, 0xFF, 0xFF, alpha);
-        func_800496A4(8, 1);
-        func_800495BC(x + 0xC, y + 0xA, "%s%s", mon + 0x34, func_82F00C2C(mon));
-        func_800496A4(4, -1);
-        func_800495BC(x + 0x36, y + 0x26, "%s%d", func_8004C874(13, 0x15), mon[0x1D]);
-        func_800496A4(4, 0);
-        func_800495BC(x + 0x56, y + 0x3A, "%d", *(u16 *)(mon + 0x28));
-        func_800496A4(4, 1);
+        Font_SetActive(8, 1);
+        Font_Printf(x + 0xC, y + 0xA, "%s%s", mon + 0x34, func_82F00C2C(mon));
+        Font_SetActive(4, -1);
+        Font_Printf(x + 0x36, y + 0x26, "%s%d", func_8004C874(13, 0x15), mon[0x1D]);
+        Font_SetActive(4, 0);
+        Font_Printf(x + 0x56, y + 0x3A, "%d", *(u16 *)(mon + 0x28));
+        Font_SetActive(4, 1);
         for (i = 0; i < 4; i++) {
             if (mon[2 + i] > 0) {
                 rgb = func_81602C68(func_80062D98(mon[2 + i]));
@@ -479,17 +479,17 @@ void func_82F00CF4(s32 arg0, u8 *arg1, s16 *arg2) {
                 } else {
                     func_8004972C(rgb[0], rgb[1], rgb[2], alpha);
                 }
-                func_800495BC(x + 0x24, y + i * 26 + 0x72, func_80062CE0(mon[2 + i]));
+                Font_Printf(x + 0x24, y + i * 26 + 0x72, func_80062CE0(mon[2 + i]));
             }
         }
         func_8004972C(0xFF, 0xFF, 0xFF, alpha);
-        func_800496A4(4, 1);
-        func_800495F8(x + 0x7A, y + 0xE0, 2, "%d", *(u16 *)(mon + 0x2A));
-        func_800495F8(x + 0x7A, y + 0xF4, 2, "%d", *(u16 *)(mon + 0x2C));
-        func_800495F8(x + 0x7A, y + 0x108, 2, "%d", *(u16 *)(mon + 0x30));
-        func_800495F8(x + 0x7A, y + 0x11C, 2, "%d", *(u16 *)(mon + 0x32));
-        func_800495F8(x + 0x7A, y + 0x130, 2, "%d", *(u16 *)(mon + 0x2E));
-        func_800499EC();
+        Font_SetActive(4, 1);
+        Font_PrintfAligned(x + 0x7A, y + 0xE0, 2, "%d", *(u16 *)(mon + 0x2A));
+        Font_PrintfAligned(x + 0x7A, y + 0xF4, 2, "%d", *(u16 *)(mon + 0x2C));
+        Font_PrintfAligned(x + 0x7A, y + 0x108, 2, "%d", *(u16 *)(mon + 0x30));
+        Font_PrintfAligned(x + 0x7A, y + 0x11C, 2, "%d", *(u16 *)(mon + 0x32));
+        Font_PrintfAligned(x + 0x7A, y + 0x130, 2, "%d", *(u16 *)(mon + 0x2E));
+        Font_DrawQueuedItems();
     }
     WidgetResources_DrawSelection(arg0, (s32)arg1, (s32)arg2);
 }
@@ -523,8 +523,8 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
     fade = func_818055E0((void *)arg0, arg1);
     WidgetResources_DrawRecords(arg0, (s32)arg1, (s32)arg2);
     func_818006FC(arg2[0] + 12, arg2[1] + 32, 326, fade);
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     alpha_float = 255.0f * fade;
     alpha = (s32)alpha_float;
     func_8004972C(255, 255, 255, alpha);
@@ -542,10 +542,10 @@ void func_82F012AC(s32 arg0, u8 *arg1, s16 *arg2) {
             } else {
                 func_8004972C(color[0], color[1], color[2], alpha);
             }
-            func_800495BC(x, y, func_80062CE0(move[3793]));
+            Font_Printf(x, y, func_80062CE0(move[3793]));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     display = (Gfx **)&D_800D0510;
     gSPDisplayList((*display)++, D_80094E38);
     gDPSetEnvColor((*display)++, 255, 255, 255, (u32)alpha_float);
@@ -581,26 +581,26 @@ void func_82F01658(s32 x, s32 y, s32 arg2, f32 arg3) {
         return;
     }
     rgb = func_81602C68(func_80062D98((u8)arg2));
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     alpha = 255.0f * arg3;
     func_8004972C(rgb[0], rgb[1], rgb[2], alpha);
-    func_800495BC(x + 0xB, y + 0xB, func_80062CE0((u8)arg2));
-    func_800496A4(4, 0);
-    w = func_80049148(4, 0, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
-    func_800495BC(x + w + 0x97, y + 0xF, func_80063270(func_80062D98((u8)arg2)));
+    Font_Printf(x + 0xB, y + 0xB, func_80062CE0((u8)arg2));
+    Font_SetActive(4, 0);
+    w = Font_MeasureTextExtent(4, 0, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
+    Font_Printf(x + w + 0x97, y + 0xF, func_80063270(func_80062D98((u8)arg2)));
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
-    func_800495BC(x + 0x97, y + 0xF, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
+    Font_Printf(x + 0x97, y + 0xF, "%s%s", func_8004C874(0xD, 1), func_8004C874(0xD, 0x16));
     if (level < 2) {
-        func_800495BC(x + 0xB, y + 0x23, "%s%s---", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16));
+        Font_Printf(x + 0xB, y + 0x23, "%s%s---", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16));
     } else {
-        func_800495BC(x + 0xB, y + 0x23, "%s%s%3d", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16), level);
+        Font_Printf(x + 0xB, y + 0x23, "%s%s%3d", func_8004C874(0xD, 0xF), func_8004C874(0xD, 0x16), level);
     }
     pct = func_80062DD4((u8)arg2) * 100.0f / 255.0f;
-    func_800495BC(x + 0x89, y + 0x23, "%s%s%3.0f", func_8004C874(0xD, 0x10), func_8004C874(0xD, 0x16), pct);
-    func_8004989C(0x14);
-    func_800495BC(x + 0xB, y + 0x3B, func_8004C874(7, arg2 - 1));
-    func_800499EC();
+    Font_Printf(x + 0x89, y + 0x23, "%s%s%3.0f", func_8004C874(0xD, 0x10), func_8004C874(0xD, 0x16), pct);
+    Font_SetLineHeight(0x14);
+    Font_Printf(x + 0xB, y + 0x3B, func_8004C874(7, arg2 - 1));
+    Font_DrawQueuedItems();
 }
 
 extern void WidgetResources_DrawRecords(s32, s32, s32);
@@ -788,7 +788,7 @@ void func_82F01DC4(s32 arg0, s32 arg1) {
     func_8004C4B0(0xD);
     WidgetTree_OpenMessagePanel_fragment4(&D_82F032C0);
     func_81801F60(&D_82F031C8);
-    func_80047588(0xC, 0);
+    Font_Init(0xC, 0);
     func_80008514(sp24);
     func_800086A4(2);
     StageFade_StartFromOpaque(1);

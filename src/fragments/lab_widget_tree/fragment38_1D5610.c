@@ -529,7 +529,7 @@ extern s32 func_8004CA10(u8 *);
 extern void func_88002CB8(s16, s16, s32, s32);
 extern void func_88002EC0(s16, s16, s32, s32, s32);
 
-extern void func_80048E30(u8 *, s32, s32, void *, s32);
+extern void Font_DrawString(u8 *, s32, s32, void *, s32);
 extern void func_80006F70(Gfx **, s16, s16, s32, s32);
 extern void func_880015F4(s16, s16, s32, s32, s32, s32, s32, s32);
 
@@ -601,9 +601,9 @@ void func_88901A24(void) {
     if (*(s32 *)(((u8 *)D_88904190) + 0x120) != 0) {
         char buf[0x100];
 
-        func_800498C4();
-        func_800496A4(8, 1);
-        func_8004989C(0x1A);
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(0x1A);
         if (func_88900528(*(s32 *)(((u8 *)D_88904190) + 0x120)) != 0) {
             func_8004C54C(0x1A, *(u8 **)(((u8 *)D_88904190) + 0x68) + 0x34);
             switch (*(s32 *)(((u8 *)D_88904190) + 0x120)) {
@@ -651,9 +651,9 @@ void func_88901A24(void) {
             case 13: strId = 17; break;
             case 14: strId = 18; break;
         }
-        func_80048E30(D_8800687C, *(s8 *)(((u8 *)D_88904190) + 0x12D) + 0xAE, *(s8 *)(((u8 *)D_88904190) + 0x12E) + 0x14F,
+        Font_DrawString(D_8800687C, *(s8 *)(((u8 *)D_88904190) + 0x12D) + 0xAE, *(s8 *)(((u8 *)D_88904190) + 0x12E) + 0x14F,
                       func_8004C8A0(buf, 0x100, 0x45, strId), 1);
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
     switch (*(s32 *)(((u8 *)D_88904190) + 0x120)) {
         case 1:

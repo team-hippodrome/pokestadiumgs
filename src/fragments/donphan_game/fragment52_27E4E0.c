@@ -2629,7 +2629,7 @@ extern void func_86406C6C(void);
 // Same code as fragment50's func_86205308 on this fragment's state D_86409CB8 (stage
 // context at 0x70); GS loads different resources (291; 150, 159, 434, 385-387),
 // passes 100 to func_87F06EAC, passes the word at 0xB0 with bit 2 set to
-// func_80047588, and returns the word at 0xCEB4.
+// Font_Init, and returns the word at 0xCEB4.
 //@src/fragments/50/fragment50_266A60.c
 s32 func_86406CF8(s32 arg0, s32 arg1) {
     u8 *var_v0;
@@ -2654,7 +2654,7 @@ s32 func_86406CF8(s32 arg0, s32 arg1) {
     func_8004C8C0(386);
     func_8004C8C0(387);
     func_87F061D0();
-    func_80047588(*(s32 *)((u8 *)D_86416C00 + 0xB0) | 2, 0);
+    Font_Init(*(s32 *)((u8 *)D_86416C00 + 0xB0) | 2, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     // FAKE: both assignments share one source line, as in func_86205308; diff score 30
     // without it.

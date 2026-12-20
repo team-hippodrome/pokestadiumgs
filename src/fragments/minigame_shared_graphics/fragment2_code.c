@@ -107,23 +107,23 @@ void func_8190037C(s32 arg0) {
         }
     }
     if (any) {
-        func_800498C4();
+        Font_ResetDrawState();
         sBlinkTimer++;
         if (sBlinkTimer > 20) {
             sBlinkTimer = 0;
         }
-        func_800496A4(1, 0);
+        Font_SetActive(1, 0);
         func_8004972C(255, 255, 255, 255);
         if (D_81900DF8 != 0 || sBlinkTimer >= 10) {
-            func_800495F8(100, 40, 1, D_81900800, D_81900710);
+            Font_PrintfAligned(100, 40, 1, D_81900800, D_81900710);
         }
         if (D_81900DF8 != 1 || sBlinkTimer >= 10) {
-            func_800495F8(100, 50, 1, D_8190080C, D_81900820.scale);
+            Font_PrintfAligned(100, 50, 1, D_8190080C, D_81900820.scale);
         }
         if (D_81900DF8 != 2 || sBlinkTimer >= 10) {
-            func_800495F8(100, 60, 1, D_81900818, D_81900714);
+            Font_PrintfAligned(100, 60, 1, D_81900818, D_81900714);
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
 }
 

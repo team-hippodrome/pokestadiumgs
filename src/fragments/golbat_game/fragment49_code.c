@@ -3307,7 +3307,7 @@ s32 fragment49_main(s32 arg0, s32 arg1) {
     func_8004C8C0(0xDD);
     func_8004C8C0(0xDE);
     func_87F061D0();
-    func_80047588(*(s32 *)((u8 *)D_8610AD20 + 0x9724) | (*(s32 *)((u8 *)D_8610AD20 + 0x4C) | 0x28), 0);
+    Font_Init(*(s32 *)((u8 *)D_8610AD20 + 0x9724) | (*(s32 *)((u8 *)D_8610AD20 + 0x4C) | 0x28), 0);
     Asset_LoadToSegment(((u32)&D_1000000 & 0x0F000000) >> 24, &D_446E30, D_447D00, 0);
     func_86107A20();
     func_80008514(stage);

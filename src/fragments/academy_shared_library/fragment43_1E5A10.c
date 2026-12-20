@@ -494,7 +494,7 @@ s16 func_8AC01354(unk_func_8AC01354 *arg0, s32 arg1) {
     count = 0;
     for (i = 0; i < arg1; i++) {
         arg0->unk_10 = func_8004C874(arg0->unk_08, arg0->unk_0C);
-        arg0->unk_14 = func_80049148(8, 0, arg0->unk_10);
+        arg0->unk_14 = Font_MeasureTextExtent(8, 0, arg0->unk_10);
         comparison = HAL_Strcmp((const s8 *)arg0->unk_10, D_8AC07F28);
         arg0++;
         if (comparison == 0) {
@@ -523,8 +523,8 @@ s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4)
     s32 i;
     D_8AC099B8 = 0;
     D_8AC099BA = 0;
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     for (i = 0; i < arg3; i++, arg2 += sizeof(TextEntry)) {
         if (arg4 == i) {
             D_8AC099B8 = arg0 + ((TextEntry *)arg2)->x - 10;
@@ -533,16 +533,16 @@ s32 Fragment43_DrawTextEntries(s16 arg0, s16 arg1, s32 arg2, s32 arg3, s16 arg4)
         if (((TextEntry *)arg2)->state > 0) {
             if (arg4 == i) {
                 ((TextEntry *)arg2)->state = 2;
-                width = func_80049148(8, 0, ((TextEntry *)arg2)->text) + 20;
+                width = Font_MeasureTextExtent(8, 0, ((TextEntry *)arg2)->text) + 20;
                 func_8004972C(((TextEntry *)arg2)->selected[0], ((TextEntry *)arg2)->selected[1], ((TextEntry *)arg2)->selected[2], ((TextEntry *)arg2)->selected[3]);
             } else {
                 ((TextEntry *)arg2)->state = 1;
                 func_8004972C(((TextEntry *)arg2)->normal[0], ((TextEntry *)arg2)->normal[1], ((TextEntry *)arg2)->normal[2], ((TextEntry *)arg2)->normal[3]);
             }
-            func_800495BC(arg0 + ((TextEntry *)arg2)->x, arg1 + ((TextEntry *)arg2)->y, ((TextEntry *)arg2)->text);
+            Font_Printf(arg0 + ((TextEntry *)arg2)->x, arg1 + ((TextEntry *)arg2)->y, ((TextEntry *)arg2)->text);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     return width;
 }
 
@@ -946,7 +946,7 @@ void func_8AC02830(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     (*(u8 *)((u8 *)(v0) + (0x28))) = 2;
 }
 
-extern s32 func_80049668(s32);
+extern s32 Font_SetLetterSpacing(s32);
 // Draws the string in a text node's user data with the node's font and colors.
 s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
     s16 sp3E; s16 sp3C; s16 sp3A; s16 sp38; s32 sp34; u8 padding[8]; struct Fragment43PackedWord sp28; struct Fragment43PackedWord sp24;
@@ -961,14 +961,14 @@ s32 func_8AC02898(s32 arg0, struct Fragment43RenderState *arg1) {
         sp3C = sp3A + arg1->y;
         sp28 = *(struct Fragment43PackedWord *)((u8 *)arg1 + 0x28);
         sp24 = *(struct Fragment43PackedWord *)((u8 *)arg1 + 0x2C);
-        func_800498C4();
-        func_800496A4(arg1->mode, 0);
+        Font_ResetDrawState();
+        Font_SetActive(arg1->mode, 0);
         func_8004972C(((u8 *)&sp28)[0], ((u8 *)&sp28)[1], ((u8 *)&sp28)[2], ((u8 *)&sp28)[3]);
-        func_800497E4(((u8 *)&sp24)[0], ((u8 *)&sp24)[1], ((u8 *)&sp24)[2], ((u8 *)&sp24)[3]);
-        func_80049668(0);
-        func_8004989C(arg1->shade);
-        func_800495F8(sp3E, sp3C, arg1->alpha, sp34);
-        func_800499EC();
+        Font_SetPrimColor(((u8 *)&sp24)[0], ((u8 *)&sp24)[1], ((u8 *)&sp24)[2], ((u8 *)&sp24)[3]);
+        Font_SetLetterSpacing(0);
+        Font_SetLineHeight(arg1->shade);
+        Font_PrintfAligned(sp3E, sp3C, arg1->alpha, sp34);
+        Font_DrawQueuedItems();
         break;
     }
     return 0;
@@ -2106,7 +2106,7 @@ void func_8AC06A94(F43A94State *a, F43A94Owner *b, F43A94Node *c, void *arg3)
         h = (u16 *)func_8004C990(b->node->id, b->node->index);
         r = func_8004C874(c->id30, c->id32);
         p->owner = b;
-        p->target = *h + func_80049148(c->id, 0, r);
+        p->target = *h + Font_MeasureTextExtent(c->id, 0, r);
         p->current = *h;
         p->zeroA = 0;
         p->step = (p->target - p->current) / 6;

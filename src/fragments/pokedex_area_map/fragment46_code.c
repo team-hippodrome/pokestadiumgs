@@ -68,12 +68,12 @@ extern void Fragment46_PlaySound(s32 sound);
 void func_8AE001D4(void) {
     D_8AE09B54 = 1;
     D_8AE09B44 = func_8004C874(0x2B, 6);
-    D_8AE09B48 = func_80049148(1, 0, D_8AE09B44);
+    D_8AE09B48 = Font_MeasureTextExtent(1, 0, D_8AE09B44);
     Fragment46_PlaySound(0x47);
 }
 
 extern void Fragment46_PlaySound(s32 sound);
-void func_8AE00230(s32 arg0) { if (arg0 != 0) { if ((D_8AE084EC != 1) && (D_8AE09B54 == 1)) { Fragment46_PlaySound(0x48); } } D_8AE09B54 = 0; D_8AE09B44 = func_8004C874(0x2B, 5); D_8AE09B48 = func_80049148(1, 0, D_8AE09B44); }
+void func_8AE00230(s32 arg0) { if (arg0 != 0) { if ((D_8AE084EC != 1) && (D_8AE09B54 == 1)) { Fragment46_PlaySound(0x48); } } D_8AE09B54 = 0; D_8AE09B44 = func_8004C874(0x2B, 5); D_8AE09B48 = Font_MeasureTextExtent(1, 0, D_8AE09B44); }
 
 extern void func_80037120(S1_Vec3f *, S1_Vec3f *, s32 *, s16 *, s16 *);
 s32 func_8AE002AC(s32 arg0, SceneDirectionalLight *arg1) { u8 out[12]; if (arg0 == 2) { func_80037120(&D_80094908->unk_60.at, &D_80094908->unk_60.eye, (s32 *)(out + 4), (s16 *)(out + 2), (s16 *)out); arg1->pitch = *(s16 *)(out + 2) + DEG_TO_BINANG(45); arg1->yaw = *(s16 *)out - DEG_TO_BINANG(45); } return 0; }
@@ -1149,13 +1149,13 @@ void func_8AE029D0(void) {
     func_8004C54C(0x19, func_8004B7A4(D_8AE0A15C));
     func_8004C8A0(D_8AE099B8, 0x100, 0x2B, 4);
     sprintf(D_8AE09950, D_8AE099B8);
-    D_8AE09B40 = func_80049148(1, 0, (s32)D_8AE09950);
+    D_8AE09B40 = Font_MeasureTextExtent(1, 0, (s32)D_8AE09950);
     D_8AE09AFC = func_8004C874(0x2B, 2);
     D_8AE09B00 = func_8004C874(0x2B, 3);
     D_8AE09B08 = func_8004C874(0x2B, 7);
-    D_8AE09B0C = func_80049148(1, 0, D_8AE09B08);
+    D_8AE09B0C = Font_MeasureTextExtent(1, 0, D_8AE09B08);
     D_8AE09B44 = func_8004C874(0x2B, 5);
-    D_8AE09B48 = func_80049148(1, 0, D_8AE09B44);
+    D_8AE09B48 = Font_MeasureTextExtent(1, 0, D_8AE09B44);
     D_8AE09AB8 = func_8004C874(0x2B, 9);
     D_8AE09ABC = (char *)func_8004C874(0x2B, 0x11);
     D_8AE09AC4 = (char *)func_8004C874(0x2B, 0x12);
@@ -1167,23 +1167,23 @@ void func_8AE029D0(void) {
     D_8AE09AF0 = (char *)func_8004C874(0x2B, 0xB);
     D_8AE09AF4 = (char *)func_8004C874(0x2B, 0xC);
     D_8AE09AF8 = (char *)func_8004C874(0x2B, 0xD);
-    func_800476A0(&D_8AE0A0B8, 9);
-    func_800476FC((s32)&D_8AE0A0B8, 9);
+    Font_ClearItemGroups(&D_8AE0A0B8, 9);
+    Font_SetItemGroups((s32)&D_8AE0A0B8, 9);
     if ((D_8AE09E68 == 1) || (D_8AE09E68 == 0) || (D_8AE09E68 == 6)) {
-        func_80047738(0, func_8004C990(0x135, 0), 0, 0);
-        func_80047738(1, func_8004C990(0x134, 0), 0, 0);
-        func_80047738(2, func_8004C990(0xE6, 1), 0, 0);
+        Font_SetItemGroupAsset(0, func_8004C990(0x135, 0), 0, 0);
+        Font_SetItemGroupAsset(1, func_8004C990(0x134, 0), 0, 0);
+        Font_SetItemGroupAsset(2, func_8004C990(0xE6, 1), 0, 0);
     } else {
-        func_80047738(0, 0, 0, 0);
-        func_80047738(1, 0, 0, 0);
-        func_80047738(2, 0, 0, 0);
+        Font_SetItemGroupAsset(0, 0, 0, 0);
+        Font_SetItemGroupAsset(1, 0, 0, 0);
+        Font_SetItemGroupAsset(2, 0, 0, 0);
     }
-    func_80047738(3, func_8004C990(0xE6, 0), 0, 0);
-    func_80047738(4, func_8004C990(0x2D, 5), 0, 0);
-    func_80047738(5, func_8004C990(0x2D, 1), 0, 0);
-    func_80047738(6, func_8004C990(0x2D, 2), 0, 0);
-    func_80047738(7, func_8004C990(0x2D, 3), 0, 0);
-    func_80047738(8, func_8004C990(0x2D, 4), 0, 0);
+    Font_SetItemGroupAsset(3, func_8004C990(0xE6, 0), 0, 0);
+    Font_SetItemGroupAsset(4, func_8004C990(0x2D, 5), 0, 0);
+    Font_SetItemGroupAsset(5, func_8004C990(0x2D, 1), 0, 0);
+    Font_SetItemGroupAsset(6, func_8004C990(0x2D, 2), 0, 0);
+    Font_SetItemGroupAsset(7, func_8004C990(0x2D, 3), 0, 0);
+    Font_SetItemGroupAsset(8, func_8004C990(0x2D, 4), 0, 0);
 }
 /* mkdraft:func_8AE029D0 end */
 
@@ -1249,8 +1249,8 @@ void Fragment46_DrawVariantDetails(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
             break;
         }
     } else upper = arg2[3];
-    if (D_8AE09E64 >= 4) func_800495BC(arg0, arg1, label);
-    text_width = func_80049148(0, 0, (s32)label);
+    if (D_8AE09E64 >= 4) Font_Printf(arg0, arg1, label);
+    text_width = Font_MeasureTextExtent(0, 0, (s32)label);
     width = text_width + 10;
     if (D_8AE09B5C < width) D_8AE09B5C = width;
     if (upper == arg2[2]) {
@@ -1261,11 +1261,11 @@ void Fragment46_DrawVariantDetails(s32 arg0, s32 arg1, u8 *arg2, s32 arg3) {
         func_8004C54C(53, func_8AE032C8(upper, 1));
         func_8004C8A0(value, 256, 43, 10);
     }
-    if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C, arg1, value);
-    text_width = func_80049148(0, 0, (s32)value);
+    if (D_8AE09E64 >= 4) Font_Printf(arg0 + D_8AE09B5C, arg1, value);
+    text_width = Font_MeasureTextExtent(0, 0, (s32)value);
     width = text_width + 10;
     if (D_8AE09E60 < width) D_8AE09E60 = width;
-    if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[4]));
+    if (D_8AE09E64 >= 4) Font_Printf(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[4]));
 }
 
 extern s32 func_8AE032C8();
@@ -1313,9 +1313,9 @@ void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
         }
     }
     if (D_8AE09E64 >= 4) {
-        func_800495BC(arg0, arg1, (sp20 - 8));
+        Font_Printf(arg0, arg1, (sp20 - 8));
     }
-    temp = func_80049148(0, 0, (s32)(sp20 - 8)) + 0xA;
+    temp = Font_MeasureTextExtent(0, 0, (s32)(sp20 - 8)) + 0xA;
     if (D_8AE09B5C < temp) {
         D_8AE09B5C = temp;
     }
@@ -1328,14 +1328,14 @@ void func_8AE035BC(s32 arg0, s32 arg1, u8 *arg2) {
         func_8004C8A0((sp120 - 8), 0x100, 0x2B, 10);
     }
     if (D_8AE09E64 >= 4) {
-        func_800495BC(arg0 + D_8AE09B5C, arg1, (sp120 - 8));
+        Font_Printf(arg0 + D_8AE09B5C, arg1, (sp120 - 8));
     }
-    temp = func_80049148(0, 0, (s32)(sp120 - 8)) + 0xA;
+    temp = Font_MeasureTextExtent(0, 0, (s32)(sp120 - 8)) + 0xA;
     if (D_8AE09E60 < temp) {
         D_8AE09E60 = temp;
     }
     if (D_8AE09E64 >= 4) {
-        func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, func_8AE03214(arg2[5]));
+        Font_Printf(arg0 + D_8AE09B5C + D_8AE09E60, arg1, func_8AE03214(arg2[5]));
     }
 }
 
@@ -1347,7 +1347,7 @@ void func_8AE038DC(s32 arg0, s32 arg1, void *arg2) {
     func_8004C54C(0x33, func_8AE032C8(*(u8 *)((u8 *)arg2 + 2), 0));
     func_8004C8A0(sp28, 0x100, 0x2B, 9);
     if (D_8AE09E64 >= 4) {
-        func_800495BC(arg0, arg1, "%s %s", D_8AE09AE4, sp28);
+        Font_Printf(arg0, arg1, "%s %s", D_8AE09AE4, sp28);
     }
 }
 
@@ -1375,17 +1375,17 @@ void Fragment46_DrawCategoryDetails(s32 arg0, s32 arg1, u8 *arg2) {
             else sprintf(label, "%s%s", label, D_8AE09ACC);
         }
     }
-    if (D_8AE09E64 >= 4) func_800495BC(arg0, arg1, label);
-    text_width = func_80049148(0, 0, (s32)label);
+    if (D_8AE09E64 >= 4) Font_Printf(arg0, arg1, label);
+    text_width = Font_MeasureTextExtent(0, 0, (s32)label);
     width = text_width + 10;
     if (D_8AE09B5C < width) D_8AE09B5C = width;
     func_8004C54C(51, func_8AE032C8(arg2[2], 0));
     func_8004C8A0(value, 256, 43, 9);
-    if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C, arg1, value);
-    text_width = func_80049148(0, 0, (s32)value);
+    if (D_8AE09E64 >= 4) Font_Printf(arg0 + D_8AE09B5C, arg1, value);
+    text_width = Font_MeasureTextExtent(0, 0, (s32)value);
     width = text_width + 10;
     if (D_8AE09E60 < width) D_8AE09E60 = width;
-    if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[3]));
+    if (D_8AE09E64 >= 4) Font_Printf(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[3]));
 }
 
 extern void _bzero(void *, s32);
@@ -1397,8 +1397,8 @@ void Fragment46_DrawRecordRange(s32 arg0, s32 arg1, u8 *arg2) {
     char scratch[256];
     _bzero(text, 256);
     _bzero(scratch, 256);
-    if (D_8AE09E64 >= 4) func_800495BC(arg0, arg1, (const char *)D_8AE09AEC);
-    text_width = func_80049148(0, 0, D_8AE09AEC);
+    if (D_8AE09E64 >= 4) Font_Printf(arg0, arg1, (const char *)D_8AE09AEC);
+    text_width = Font_MeasureTextExtent(0, 0, D_8AE09AEC);
     width = text_width + 10;
     if (D_8AE09B5C < width) D_8AE09B5C = width;
     if (arg2[2] == arg2[1]) {
@@ -1409,11 +1409,11 @@ void Fragment46_DrawRecordRange(s32 arg0, s32 arg1, u8 *arg2) {
         func_8004C54C(53, func_8AE032C8(arg2[2], 1));
         func_8004C8A0(text, 256, 43, 10);
     }
-    if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C, arg1, text);
-    text_width = func_80049148(0, 0, (s32)text);
+    if (D_8AE09E64 >= 4) Font_Printf(arg0 + D_8AE09B5C, arg1, text);
+    text_width = Font_MeasureTextExtent(0, 0, (s32)text);
     width = text_width + 10;
     if (D_8AE09E60 < width) D_8AE09E60 = width;
-    if (D_8AE09E64 >= 4) func_800495BC(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[3]));
+    if (D_8AE09E64 >= 4) Font_Printf(arg0 + D_8AE09B5C + D_8AE09E60, arg1, (const char *)func_8AE03214(arg2[3]));
 }
 
 extern s16 D_8AE084F8;
@@ -1422,7 +1422,7 @@ extern s16 D_8AE084FA;
 // func_8AE03D94.s's .rodata, so replacing the GLOBAL_ASM block requires defining
 // it here to keep the fragment rodata layout (0x8AE0840C..0x8AE08413).
 const u8 D_8AE0840C[8] = "ERR!";
-extern void func_80049668(s32);
+extern void Font_SetLetterSpacing(s32);
 extern void *func_8AE01564(s16, s16);
 extern void func_8AE035BC(s32, s32, u8 *);
 extern void Fragment46_DrawVariantDetails(s32, s32, u8 *, s32);
@@ -1442,10 +1442,10 @@ void func_8AE03D94(void) {
     s8 *var_s0;
     u8 *var_v0;
 
-    func_800498C4();
-    func_80049668(0);
-    func_800496A4(1, 0);
-    func_800495F8((s32) (*(s16 *) ((u8 *) &D_8AE09E78 + 0xE) + D_8AE09EB6 + 0x10) / 2, *(s16 *) ((u8 *) &D_8AE09E78 + 0x10) + 5, 1, (const char *) D_8AE09950);
+    Font_ResetDrawState();
+    Font_SetLetterSpacing(0);
+    Font_SetActive(1, 0);
+    Font_PrintfAligned((s32) (*(s16 *) ((u8 *) &D_8AE09E78 + 0xE) + D_8AE09EB6 + 0x10) / 2, *(s16 *) ((u8 *) &D_8AE09E78 + 0x10) + 5, 1, (const char *) D_8AE09950);
     switch (D_8AE098B0) {
     default:
         var_s0 = (s8 *) &D_8AE0840C;
@@ -1458,10 +1458,10 @@ void func_8AE03D94(void) {
         var_s0 = (s8 *) D_8AE09B00;
         break;
     }
-    D_8AE09B04 = func_80049148(1, 0, (const char *) var_s0);
-    func_800495F8((s32) (*(s16 *) ((u8 *) &D_8AE09ED8 + 0xE) + D_8AE09F16 + 0x10) / 2, *(s16 *) ((u8 *) &D_8AE09ED8 + 0x10) + 5, 1, (const char *) var_s0);
+    D_8AE09B04 = Font_MeasureTextExtent(1, 0, (const char *) var_s0);
+    Font_PrintfAligned((s32) (*(s16 *) ((u8 *) &D_8AE09ED8 + 0xE) + D_8AE09F16 + 0x10) / 2, *(s16 *) ((u8 *) &D_8AE09ED8 + 0x10) + 5, 1, (const char *) var_s0);
     if (D_8AE08504 > 0) {
-        func_800495BC(*(s16 *) ((u8 *) &D_8AE09F98 + 0xE) + 0x1A, *(s16 *) ((u8 *) &D_8AE09F98 + 0x10) + 4, (const char *) D_8AE09B44);
+        Font_Printf(*(s16 *) ((u8 *) &D_8AE09F98 + 0xE) + 0x1A, *(s16 *) ((u8 *) &D_8AE09F98 + 0x10) + 4, (const char *) D_8AE09B44);
         var_v1 = D_8AE098B0;
         switch (var_v1) {
         case 0:
@@ -1478,11 +1478,11 @@ void func_8AE03D94(void) {
             break;
         }
         if (var_v1 == 2) {
-            func_800495F8(*(s16 *) ((u8 *) &D_8AE09F38 + 0xE) + 0x30, *(s16 *) ((u8 *) &D_8AE09F38 + 0x10) + 7, 0, (const char *) D_8AE09B4C);
+            Font_PrintfAligned(*(s16 *) ((u8 *) &D_8AE09F38 + 0xE) + 0x30, *(s16 *) ((u8 *) &D_8AE09F38 + 0x10) + 7, 0, (const char *) D_8AE09B4C);
         } else {
-            func_800495F8(*(s16 *) ((u8 *) &D_8AE09F38 + 0xE) + 0x38, *(s16 *) ((u8 *) &D_8AE09F38 + 0x10) + 7, 0, (const char *) D_8AE09B4C);
+            Font_PrintfAligned(*(s16 *) ((u8 *) &D_8AE09F38 + 0xE) + 0x38, *(s16 *) ((u8 *) &D_8AE09F38 + 0x10) + 7, 0, (const char *) D_8AE09B4C);
         }
-        D_8AE09B50 = func_80049148(1, 0, (const char *) D_8AE09B4C);
+        D_8AE09B50 = Font_MeasureTextExtent(1, 0, (const char *) D_8AE09B4C);
         if (D_8AE084F8 == 1) {
             sp40 = D_8AE084FC + 0xA;
             var_s0_2 = D_8AE084FE + 8;
@@ -1498,7 +1498,7 @@ void func_8AE03D94(void) {
             }
             if ((sSelectedRecord != 0) && (func_8AE01564(D_8AE084E0, 1) != NULL)) {
                 if (D_8AE09E64 >= 4) {
-                    func_800495BC(D_8AE084FC + 8, D_8AE084FE + 8, (const char *) func_8004C874(0x2B, *(s32 *) ((u8 *) sSelectedRecord + 0x24)));
+                    Font_Printf(D_8AE084FC + 8, D_8AE084FE + 8, (const char *) func_8004C874(0x2B, *(s32 *) ((u8 *) sSelectedRecord + 0x24)));
                 }
                 var_s0_2 += 0xC;
             }
@@ -1604,9 +1604,9 @@ block_77: ;
             D_8AE084FE = 0xBA - D_8AE08502;
         }
     } else if (D_8AE09E6A == 1) {
-        func_800495F8(0xA0, 0x64, 1, (const char *) D_8AE09B08);
+        Font_PrintfAligned(0xA0, 0x64, 1, (const char *) D_8AE09B08);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 // The retail func_8AE03D94 symbol runs to 0x8AE04477: 8 bytes past its epilogue
@@ -2322,7 +2322,7 @@ s32 func_8AE0626C(s32 arg0, s32 arg1) {
             break;
         }
     }
-    func_80047588(1, 0);
+    Font_Init(1, 0);
     Asset_LoadToSegment((((u32)D_1000000 & 0x0F000000) >> 24), D_446E30, D_447D00, 0);
     Fragment_Load(((((u32)D_81000000 & 0x0FF00000) >> 20) - 0x10), fragment26_ROM_START, fragment27_ROM_START);
     func_8AE029D0();

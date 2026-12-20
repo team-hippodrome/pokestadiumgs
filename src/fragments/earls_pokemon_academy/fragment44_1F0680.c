@@ -28,12 +28,12 @@ void Fragment44_RenderScrollRecord(u8 *buffer, void *record, s16 code, s16 index
     cursor = D_800D0510++;
     gSPDisplayList(cursor, D_80094E38);
     func_8004D998((s32)*(u16 *)(image + 4) / 2, 4, buffer, 1, 0);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     func_8004972C(255, 255, 255, 200);
-    font_height = func_800472B8(4);
-    func_800495F8((s32)*(u16 *)(image + 4) / 2, *(u16 *)(image + 6) - font_height, 1, D_8AF28940, (char *)func_8004B7A4((s16)code));
-    func_800499EC();
+    font_height = Font_GetHeight(4);
+    Font_PrintfAligned((s32)*(u16 *)(image + 4) / 2, *(u16 *)(image + 6) - font_height, 1, D_8AF28940, (char *)func_8004B7A4((s16)code));
+    Font_DrawQueuedItems();
 }
 
 

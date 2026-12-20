@@ -184,7 +184,7 @@ s32 func_8170031C(u8 *arg0) {
         func_8004D1FC((u8 *)capRight);
         GfxRect_DrawTextured(x, *(s16 *)(arg0 + 2) + 2, *(s16 *)(arg0 + 0x10), 0xE, tile, 0, step, 0x400, 0);
         if (*(s16 *)(arg0 + 0x14) == *(s16 *)(arg0 + 0x10)) {
-            s32 offset = 0xC - func_800472B8(*(s16 *)(arg0 + 6));
+            s32 offset = 0xC - Font_GetHeight(*(s16 *)(arg0 + 6));
 
             if (mid != NULL) {
                 s32 unused1 = 0xE - mid[1];
@@ -193,13 +193,13 @@ s32 func_8170031C(u8 *arg0) {
                 gDPSetEnvColor(D_800D0510++, 0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
                 func_8004D19C(innerX, *(s16 *)(arg0 + 2) + unused1, mid, 0, 0);
             }
-            func_800498C4();
-            func_800496A4(*(s16 *)(arg0 + 6), 0);
+            Font_ResetDrawState();
+            Font_SetActive(*(s16 *)(arg0 + 6), 0);
             func_8004972C(0, 0, 0, *(s16 *)(arg0 + 0x1C));
-            func_800495F8(textX + 2, *(s16 *)(arg0 + 2) + offset + 2, alignment, *(s32 *)(arg0 + 8));
+            Font_PrintfAligned(textX + 2, *(s16 *)(arg0 + 2) + offset + 2, alignment, *(s32 *)(arg0 + 8));
             func_8004972C(0xFF, 0xFF, 0xFF, *(s16 *)(arg0 + 0x1C));
-            func_800495F8(textX, *(s16 *)(arg0 + 2) + offset, alignment, *(s32 *)(arg0 + 8));
-            func_800499EC();
+            Font_PrintfAligned(textX, *(s16 *)(arg0 + 2) + offset, alignment, *(s32 *)(arg0 + 8));
+            Font_DrawQueuedItems();
         }
     }
 }
@@ -224,7 +224,7 @@ s32 func_81700908(void)
 // separate u8 stores give the same instructions but a different allocation).
 // The s16 at +0x18 is 0 when arg7 == 0, else 2 for arg3 == 0x10 and 1 otherwise;
 // the two non-zero arms call func_8004C990(0x11C, 1 or 0) and keep its result as a
-// u16 pointer. When arg4 != 0, +0x12 is func_80049148(arg3, 0, arg4) and +0x14 is
+// u16 pointer. When arg4 != 0, +0x12 is Font_MeasureTextExtent(arg3, 0, arg4) and +0x14 is
 // that value plus 0x4B, plus *lookup + 2 when lookup is non-NULL; when arg4 == 0,
 // +0x14 is 0. Bit 0 of the u16 at +0x0C is always set, and bit 1 of it as well
 // when arg0 is odd.
@@ -267,7 +267,7 @@ s32 func_81700974(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 *arg5,
                 *((s16 *) (entry + 0x18)) = 0;
             }
             if (arg4 != 0) {
-                *((s16 *) (new_var + 0x12)) = func_80049148(arg3, 0, arg4);
+                *((s16 *) (new_var + 0x12)) = Font_MeasureTextExtent(arg3, 0, arg4);
                 *((s16 *) (entry + 0x14)) = (*((s16 *) (entry + 0x12))) + 0x4B;
                 if (lookup != 0) {
                     *((s16 *) (entry + 0x14)) += (*lookup) + 2;
@@ -309,7 +309,7 @@ s32 func_81700B8C(s32 arg0, const char *arg1) {
     if (arg0 < 4 && arg1 != NULL) {
         if (entry->text != arg1) {
             entry->text = arg1;
-            entry->width = func_80049148(entry->font, 0, arg1);
+            entry->width = Font_MeasureTextExtent(entry->font, 0, arg1);
             entry->width_with_margin = entry->width + 75;
             result = 1;
         }

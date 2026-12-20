@@ -393,6 +393,6 @@ s16 func_8AF087D4(void) {
 /* mkdraft:func_8AF087D4 end */
 
 void func_8AF0894C(void) {
-    func_800498C4();
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_DrawQueuedItems();
 }

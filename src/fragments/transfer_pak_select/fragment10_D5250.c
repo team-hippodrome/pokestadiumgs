@@ -107,12 +107,12 @@ void func_82800BC8(s32 arg0, f32 arg1) {
     label_a = func_8004C874(0x19, 9);
     label_b = func_8004C874(0x19, 0xA);
     label_c = func_8004C874(0x19, 0xB);
-    width_a = func_80049148(8, 1, label_a);
-    width_b = func_80049148(8, 1, label_b);
-    width_c = func_80049148(8, 1, label_c);
+    width_a = Font_MeasureTextExtent(8, 1, label_a);
+    width_b = Font_MeasureTextExtent(8, 1, label_b);
+    width_c = Font_MeasureTextExtent(8, 1, label_c);
     // Retail issues these two measurement calls and discards the results.
-    func_80049148(4, 1, label_b);
-    func_80049148(4, 1, label_c);
+    Font_MeasureTextExtent(4, 1, label_b);
+    Font_MeasureTextExtent(4, 1, label_c);
     // The label block is as wide as its widest column.
     max_width = (width_c < width_b) ? width_b : width_c;
     // Panel interior width: entry texture plus the leading label column plus
@@ -128,26 +128,26 @@ void func_82800BC8(s32 arg0, f32 arg1) {
     // Advance past the entry texture plus 6 px of spacing. The compound
     // assignment keeps the accumulator as the left operand of the addu.
     cursor += func_8004CA10(texture) + 6;
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495BC(cursor, 0x162, label_a);
+    Font_Printf(cursor, 0x162, label_a);
     cursor = cursor + width_a + 0x1E;
     // The selected row is drawn white first; the other row is dimmed to 0xAA.
     if (arg0 != 0) {
-        func_800496A4(8, 1);
-        func_800495BC(cursor, 0x157, label_b);
+        Font_SetActive(8, 1);
+        Font_Printf(cursor, 0x157, label_b);
         func_8004972C(0xAA, 0xAA, 0xAA, 0xAA);
-        func_800496A4(4, 1);
-        func_800495BC(cursor, 0x171, label_c);
+        Font_SetActive(4, 1);
+        Font_Printf(cursor, 0x171, label_c);
     } else {
-        func_800496A4(8, 1);
-        func_800495BC(cursor, 0x16D, label_c);
+        Font_SetActive(8, 1);
+        Font_Printf(cursor, 0x16D, label_c);
         func_8004972C(0xAA, 0xAA, 0xAA, 0xAA);
-        func_800496A4(4, 1);
-        func_800495BC(cursor, 0x157, label_b);
+        Font_SetActive(4, 1);
+        Font_Printf(cursor, 0x157, label_b);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_82800BC8 end */
 
@@ -199,13 +199,13 @@ void func_82801144(void) {
     result1 = func_8004C874(0x19, 0xE);
     result2 = func_8004C874(0x19, 0x12);
     Fragment11_DrawBorderedPanelFill(0x63, 0xDC, 0x1BC, 0x92, 1, D_82802838);
-    func_800498C4();
-    func_800496A4(0x10, 1);
-    func_8004989C(0x20);
-    func_800495BC(0x70, 0xE7, result1);
-    func_800496A4(8, 1);
-    func_800495F8(0x20E, 0x14B, 2, result2);
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 1);
+    Font_SetLineHeight(0x20);
+    Font_Printf(0x70, 0xE7, result1);
+    Font_SetActive(8, 1);
+    Font_PrintfAligned(0x20E, 0x14B, 2, result2);
+    Font_DrawQueuedItems();
 }
 
 s32 func_828011F8(s32 arg0) {
@@ -657,8 +657,8 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     s32 start;
 
     text = func_8004C874(0x19, func_82800B94(arg0) != 0 ? 0 : 0xC);
-    width = func_80049148(0x10, 1, text) + 0x16;
-    lines = func_800472E0(text);
+    width = Font_MeasureTextExtent(0x10, 1, text) + 0x16;
+    lines = Text_CountLines(text);
     height = lines * 0x18 + 0x12;
     if (func_82800BB4(arg0) != 0) {
         ratio = 1.0f;
@@ -673,11 +673,11 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
     start = -width;
     Fragment11_DrawBorderedPanelFill((s16)((f32)(arg1 - width / 2 - start) * ratio + (f32)start), (s16)arg2, (s16)(f32)width, (s16)(f32)height, 1, D_82802A60 = color);
     if (ratio > 0.99f) {
-        func_800498C4();
-        func_800496A4(0x10, 1);
-        func_8004989C(0x14);
-        func_800495F8(arg1, (s16)arg2 + 7, 1, text);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(0x10, 1);
+        Font_SetLineHeight(0x14);
+        Font_PrintfAligned(arg1, (s16)arg2 + 7, 1, text);
+        Font_DrawQueuedItems();
     }
     func_81607408();
 }
@@ -689,7 +689,7 @@ void func_82801D7C(u8 *arg0, s32 arg1, s32 arg2) {
 // filled with D_8280284C[flag] where flag is the entry's byte at 0x18. The entry's
 // font string is drawn into it once the scale factor (entry + 4 over 12) passes 0.99.
 // func_8004C874 returns a pointer to that font string; this file's prototypes carry
-// these strings as s32 (see the func_800495BC declaration above), and the s32 text
+// these strings as s32 (see the Font_Printf declaration above), and the s32 text
 // local follows them.
 //@src/47580.c
 
@@ -703,18 +703,18 @@ void func_82801F88(u8 *arg0, s32 arg1) {
 
     if (((s32 *)(arg0 + 0x74))[arg1] >= 0) {
         text = func_8004C874(0x19, ((s32 *)(arg0 + 0x74))[arg1]);
-        lines = func_800472E0(text);
+        lines = Text_CountLines(text);
         height = (lines * 20) + 14;
         ratio = D_8160BD08(*(f32 *)(arg0 + 4) / 12.0f);
         func_8280105C(arg0, position, arg1);
         Fragment11_DrawBorderedPanelFill(position[0], position[1], 122, height, 1,
             D_8280284C[*(u8 *)(arg0 + arg1 + 0x18) == 0]);
         if (ratio > 0.99f) {
-            func_800498C4();
-            func_800496A4(4, 1);
-            func_8004989C(20);
-            func_800495BC(position[0] + 7, position[1] + 7, text);
-            func_800499EC();
+            Font_ResetDrawState();
+            Font_SetActive(4, 1);
+            Font_SetLineHeight(20);
+            Font_Printf(position[0] + 7, position[1] + 7, text);
+            Font_DrawQueuedItems();
         }
         func_81607408();
     }
@@ -850,23 +850,23 @@ void func_82802224(u8 *arg0, void *arg1) {
             }
             if ((scale > 0.99f && kind[24] != 2) ||
                 ((arg0[12] == 3 || arg0[12] == 0) && i == *(s32 *)(arg0 + 16))) {
-                func_800498C4();
-                func_800496A4(8, 1);
+                Font_ResetDrawState();
+                Font_SetActive(8, 1);
                 if (arg0[144] & (1 << i)) {
                     scale = func_818014A8();
                     value = 128.0f * scale + 127.0f;
                     func_8004972C(value, value, 127, 255);
                 }
-                func_800495F8(rect[2] / 2 + rect[0], rect[1] + 7, 1, (s32)(arg0 + 28 + i * 12));
-                func_800496A4(4, 0);
+                Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 7, 1, (s32)(arg0 + 28 + i * 12));
+                Font_SetActive(4, 0);
                 if (((s32 *)(arg0 + 84))[i] >= 0) {
                     value = func_8004C874(13, 9);
-                    func_800495F8(rect[2] / 2 + rect[0], rect[1] + 31, 1, D_82802918, value, ((s32 *)(arg0 + 84))[i]);
+                    Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 31, 1, D_82802918, value, ((s32 *)(arg0 + 84))[i]);
                 } else if (((s32 *)(arg0 + 84))[i] == -2) {
                     value = func_8004C874(13, 9);
-                    func_800495F8(rect[2] / 2 + rect[0], rect[1] + 31, 1, "%s %s", value, func_8004C874(23, 65));
+                    Font_PrintfAligned(rect[2] / 2 + rect[0], rect[1] + 31, 1, "%s %s", value, func_8004C874(23, 65));
                 }
-                func_800499EC();
+                Font_DrawQueuedItems();
             }
             if (!func_82800BB4(arg0) || kind[24] != 2) {
                 func_82801F88(arg0, i);

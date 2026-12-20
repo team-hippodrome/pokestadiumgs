@@ -544,15 +544,15 @@ s32 func_83401454(Fragment58State *arg0) {
 }
 /* mkdraft:func_83401454 end */
 
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
+extern void Font_ResetDrawState(void);
+extern void Font_SetActive(s32, s32);
 extern void Font_EnableTwoCycleTexturing(void);
 extern void Font_DisableTwoCycleTexturing(void);
 extern void func_8004972C(s32, s32, s32, s32);
-extern void func_800497E4(s32, s32, s32, s32);
-extern void func_800495F8(s32 x, s32 y, s32 mode, const char *format, ...);
-extern void func_800499EC(void);
-extern void func_8004989C(s32);
+extern void Font_SetPrimColor(s32, s32, s32, s32);
+extern void Font_PrintfAligned(s32 x, s32 y, s32 mode, const char *format, ...);
+extern void Font_DrawQueuedItems(void);
+extern void Font_SetLineHeight(s32);
 extern void func_8004C54C(s32, s32);
 extern s32 func_8004C874();
 extern s32 func_8004C8A0(void *, s32, s32, s32);
@@ -581,11 +581,11 @@ void func_8340156C(void) {
         if ((&D_83404888)[z].unk18 != 0) {
             func_8340010C(&D_83404888);
         }
-        func_800498C4();
-        func_800496A4(2, 1);
+        Font_ResetDrawState();
+        Font_SetActive(2, 1);
         Font_EnableTwoCycleTexturing();
         func_8004972C(0xFF, 0xFF, 0xFF, (&D_83404888)[z].unk2C);
-        func_800497E4(0xFF, 0xFF, 0xFF, (&D_83404888)[z].unk30);
+        Font_SetPrimColor(0xFF, 0xFF, 0xFF, (&D_83404888)[z].unk30);
         if ((&D_83404888)[z].unk1C == 1) {
             (&D_83404888)[z].unk2C += (&D_83404888)[z].unk34 * 20;
         }
@@ -624,7 +624,7 @@ void func_8340156C(void) {
             break;
         }
         y = (&D_83404888)[z].unk0C + 10;
-        func_8004989C(0xE);
+        Font_SetLineHeight(0xE);
         if ((&D_83404888)[z].unk1C == 1) {
             if ((&D_83404888)[z].unk28 == 1) {
                 (&D_83404888)[z].unk20++;
@@ -640,13 +640,13 @@ void func_8340156C(void) {
                     p += 3;
                 }
                 func_8004C54C(0x1F, func_8004C874(0, D_834047F0 - 1));
-                func_800495F8((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)func_8004C8A0(buf, 100, 20, *p));
+                Font_PrintfAligned((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)func_8004C8A0(buf, 100, 20, *p));
             } else {
-                func_800495F8((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)func_8004C874(0x14, *p));
+                Font_PrintfAligned((&D_83404888)[z].unk08 + 0xE, y, 0, (const char *)func_8004C874(0x14, *p));
             }
         }
         Font_DisableTwoCycleTexturing();
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
 }
 
@@ -661,21 +661,21 @@ extern f32 D_834048DC;
 // camera's eye x/y/z, look-at x/y/z and fovy, per the format strings above
 // (asm/us/data/fragments/58/fragment58_data.data.s).
 void func_83401904(void) {
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800495F8(20, 20, 0, "frame:%d", D_83404194);
-    func_800495F8(20, 30, 0, "cam posx:%0.1f", D_834048C4);
-    func_800495F8(20, 40, 0, "cam posy:%0.1f", D_834048C8);
-    func_800495F8(20, 50, 0, "cam posz:%0.1f", D_834048CC);
-    func_800495F8(20, 60, 0, "cam latx:%0.1f", D_834048D0);
-    func_800495F8(20, 70, 0, "cam laty:%0.1f", D_834048D4);
-    func_800495F8(20, 80, 0, "cam latz:%0.1f", D_834048D8);
-    func_800495F8(20, 90, 0, "cam fovy:%0.1f", D_834048DC);
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_PrintfAligned(20, 20, 0, "frame:%d", D_83404194);
+    Font_PrintfAligned(20, 30, 0, "cam posx:%0.1f", D_834048C4);
+    Font_PrintfAligned(20, 40, 0, "cam posy:%0.1f", D_834048C8);
+    Font_PrintfAligned(20, 50, 0, "cam posz:%0.1f", D_834048CC);
+    Font_PrintfAligned(20, 60, 0, "cam latx:%0.1f", D_834048D0);
+    Font_PrintfAligned(20, 70, 0, "cam laty:%0.1f", D_834048D4);
+    Font_PrintfAligned(20, 80, 0, "cam latz:%0.1f", D_834048D8);
+    Font_PrintfAligned(20, 90, 0, "cam fovy:%0.1f", D_834048DC);
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 // 20-byte light records start at D_83404188 + 0x78 (color) / + 0x88 (direction).
@@ -693,46 +693,46 @@ void func_83401AAC(void) {
     if (++D_83403F28 >= 0x15) {
         D_83403F28 = 0;
     }
-    func_800498C4();
-    func_800496A4(1, 0);
+    Font_ResetDrawState();
+    Font_SetActive(1, 0);
     Font_EnableTwoCycleTexturing();
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
-    func_800497E4(0xFF, 0xFF, 0xFF, 0xFF);
+    Font_SetPrimColor(0xFF, 0xFF, 0xFF, 0xFF);
     idx = D_834041AC;
-    func_800495F8(0xA0, 0x19, 1, "PAUSE");
+    Font_PrintfAligned(0xA0, 0x19, 1, "PAUSE");
     if (D_834041A8 != 0 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x32, 0, "camera near:%0.1f ", D_834041F8);
+        Font_PrintfAligned(0x8C, 0x32, 0, "camera near:%0.1f ", D_834041F8);
     }
     if (D_834041A8 != 1 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x3C, 0, "camera far :%0.1f ", D_834041FC);
+        Font_PrintfAligned(0x8C, 0x3C, 0, "camera far :%0.1f ", D_834041FC);
     }
     if (D_834041A8 != 2 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x46, 0, "lightno :%d", idx);
+        Font_PrintfAligned(0x8C, 0x46, 0, "lightno :%d", idx);
     }
-    func_800495F8(0xA0, 0x50, 0, "(a_x=%5x a_y=%5x)", *(s16 *)(LIGHT(idx) + 0x88), *(s16 *)(LIGHT(idx) + 0x8A));
+    Font_PrintfAligned(0xA0, 0x50, 0, "(a_x=%5x a_y=%5x)", *(s16 *)(LIGHT(idx) + 0x88), *(s16 *)(LIGHT(idx) + 0x8A));
     if (D_834041A8 != 3 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x5A, 0, "diff_r :%d", LIGHT(idx)[0x78]);
+        Font_PrintfAligned(0x8C, 0x5A, 0, "diff_r :%d", LIGHT(idx)[0x78]);
     }
     if (D_834041A8 != 4 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x64, 0, "diff_g :%d", LIGHT(idx)[0x79]);
+        Font_PrintfAligned(0x8C, 0x64, 0, "diff_g :%d", LIGHT(idx)[0x79]);
     }
     if (D_834041A8 != 5 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x6E, 0, "diff_b :%d", LIGHT(idx)[0x7A]);
+        Font_PrintfAligned(0x8C, 0x6E, 0, "diff_b :%d", LIGHT(idx)[0x7A]);
     }
     if (D_834041A8 != 6 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x78, 0, "ambient :%d", LIGHT(idx)[0x7B]);
+        Font_PrintfAligned(0x8C, 0x78, 0, "ambient :%d", LIGHT(idx)[0x7B]);
     }
     if (D_834041A8 != 7 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x82, 0, "ambient_r :%d", D_83404228);
+        Font_PrintfAligned(0x8C, 0x82, 0, "ambient_r :%d", D_83404228);
     }
     if (D_834041A8 != 8 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x8C, 0, "ambient_g :%d", D_83404229);
+        Font_PrintfAligned(0x8C, 0x8C, 0, "ambient_g :%d", D_83404229);
     }
     if (D_834041A8 != 9 || D_83403F28 >= 0xA) {
-        func_800495F8(0x8C, 0x96, 0, "ambient_b  :%d", D_8340422A);
+        Font_PrintfAligned(0x8C, 0x96, 0, "ambient_b  :%d", D_8340422A);
     }
     Font_DisableTwoCycleTexturing();
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 // Target x/y position for func_834022F8's sliding sprites.
@@ -1405,7 +1405,7 @@ s32 func_80001FF0(void);                        /* extern */
 s32 func_800082E0(s32, s32, s32, s32, s32, s32); /* extern */
 void func_80008514(s32);                        /* extern */
 void func_80008574(void);                       /* extern */
-s32 func_80047588(s32, s32);                    /* extern */
+s32 Font_Init(s32, s32);                    /* extern */
 s32 func_80047610(void);                        /* extern */
 s32 func_8004C09C(s32);                         /* extern */
 s32 func_8004C398(void);                        /* extern */
@@ -1454,7 +1454,7 @@ s32 func_83403560(s32 arg0, s16 *arg1) {
     func_8004C8C0(0x4E);
     func_8004C8C0(0xF9);
     func_8004C8C0(0xF8);
-    func_80047588(0x13, 0);
+    Font_Init(0x13, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_83400B98();
     func_80008514(sp4C);

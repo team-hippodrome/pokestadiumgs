@@ -41,11 +41,11 @@ void func_87E1921C(F87E1921C_State *state) {
                           ENVIRONMENT);
         gDPSetEnvColor(D_800D0510++, 0, 0, 0, 200);
         gSPTextureRectangle(D_800D0510++, 0, 0, 320 << 2, 240 << 2, G_TX_RENDERTILE, 0, 0, 1024, 1024);
-        func_800498C4();
-        func_800496A4(1, 0);
+        Font_ResetDrawState();
+        Font_SetActive(1, 0);
         func_8004972C(255, 255, 255, 255);
-        func_800495BC(20, 10, D_87E1B980);
-        func_800495BC(20, 20, D_87E1B99C);
+        Font_Printf(20, 10, D_87E1B980);
+        Font_Printf(20, 20, D_87E1B99C);
         for (i = 0; i < 4; i++) {
             switch (i) {
                 case 0:
@@ -62,9 +62,9 @@ void func_87E1921C(F87E1921C_State *state) {
                     break;
             }
             if (func_8005DED8(i) && state->players[i].active) {
-                func_800495BC(60 + i * 50, 20, D_87E1B9A4, func_80060368(i));
+                Font_Printf(60 + i * 50, 20, D_87E1B9A4, func_80060368(i));
             } else {
-                func_800495BC(60 + i * 50, 20, D_87E1B9AC);
+                Font_Printf(60 + i * 50, 20, D_87E1B9AC);
             }
             for (j = 0; j < 18; j++) {
                 // Block-scoped so the GBI macro homes above sit higher than
@@ -98,15 +98,15 @@ void func_87E1921C(F87E1921C_State *state) {
                         buf[k] = '\0';
                     }
                 } while (buf[k] != '\0');
-                func_800495BC(20 + i * 70, j * 10 + 30, D_87E1B9B4, (char *)buf);
+                Font_Printf(20 + i * 70, j * 10 + 30, D_87E1B9B4, (char *)buf);
                 if (e->used == 0) {
-                    func_800495BC(67 + i * 70, j * 10 + 30, D_87E1B9B8);
+                    Font_Printf(67 + i * 70, j * 10 + 30, D_87E1B9B8);
                 } else {
-                    func_800495BC(67 + i * 70, j * 10 + 30, D_87E1B9BC, e->level);
+                    Font_Printf(67 + i * 70, j * 10 + 30, D_87E1B9BC, e->level);
                 }
             }
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
 }
 

@@ -547,8 +547,8 @@ void WidgetFrame_DrawNineSlice(WidgetFrameNineSlicePrefix *record, s32 x, s32 y,
 }
 
 void func_8180351C(void *arg0) {
-    func_8004989C((s32) (*(s8 *)((u8 *)(arg0) + (6))));
-    func_800496A4((s32) (*(s8 *)((u8 *)(arg0) + (4))), (*(s8 *)((u8 *)(arg0) + (5))) + 2);
+    Font_SetLineHeight((s32) (*(s8 *)((u8 *)(arg0) + (6))));
+    Font_SetActive((s32) (*(s8 *)((u8 *)(arg0) + (4))), (*(s8 *)((u8 *)(arg0) + (5))) + 2);
 }
 
 extern void func_81802754(void *, void *, f32);
@@ -563,7 +563,7 @@ void WidgetText_DrawRecord(void *arg0, void *arg1, f32 weight, s32 variant) {
     }
     func_8180351C(record->text_settings);
     text = WidgetText_GetBufferedString(record);
-    func_800495F8(((s16 *)arg1)[0] + record->x, ((s16 *)arg1)[1] + record->y,
+    Font_PrintfAligned(((s16 *)arg1)[0] + record->x, ((s16 *)arg1)[1] + record->y,
                  *(s32 *)record->text_settings, (const char *)text);
 }
 
@@ -575,18 +575,18 @@ void WidgetText_DrawRecordList(u8 *record, void *origin, f32 weight, s32 variant
 }
 
 void WidgetText_DrawRecordWithSetup(void *record, void *origin, f32 weight, s32 variant) {
-    func_800498C4();
+    Font_ResetDrawState();
     WidgetText_DrawRecord(record, origin, weight, variant);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void WidgetText_DrawRecordListWithSetup(u8 *record, void *origin, f32 weight, s32 variant) {
-    func_800498C4();
+    Font_ResetDrawState();
     while (*(s16 *)record >= 0) {
         WidgetText_DrawRecordWithSetup(record, origin, weight, variant);
         record += 32;
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_818037A0(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
@@ -975,7 +975,7 @@ void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4) {
                 func_81803A74(temp_a0_2, arg1, arg3, 1);
             }
         }
-        func_800498C4();
+        Font_ResetDrawState();
         func_8004972C(0xFF, 0xFF, 0xFF, (s32) (255.0f * arg3));
         if (var_s1_2) {
             // karodo
@@ -1005,7 +1005,7 @@ void func_818042E4(void *arg0, u8 *arg1, void *arg2, f32 arg3, s32 arg4) {
                 WidgetText_DrawRecordList(temp_a0_4, arg1, arg3, 1);
             }
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
 }
 /* mkdraft:func_818042E4 end */

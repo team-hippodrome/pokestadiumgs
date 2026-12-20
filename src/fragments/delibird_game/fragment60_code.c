@@ -818,7 +818,7 @@ s32 func_86A01CC4(s32 arg0, s32 arg1) {
     func_8004DDF4(148);
     func_8004DDF4(147);
     //!bug: flags is never assigned; this ORs whatever the stack slot holds.
-    func_80047588(D_86A0F8F0 | 0x2D | D_86A0F940 | flags, 0);
+    Font_Init(D_86A0F8F0 | 0x2D | D_86A0F940 | flags, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_86A004B4();
     func_80008514(stage);

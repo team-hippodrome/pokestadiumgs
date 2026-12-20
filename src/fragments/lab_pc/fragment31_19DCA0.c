@@ -42,16 +42,16 @@ void func_8822AA9C(s32 arg0) {
 
 
 extern void *func_8004C874(s32, s32);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 
 void func_8822AB28(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(178, 179, 204);
-    func_800498C4();
-    func_800496A4(4, 1);
-    func_80048E30(D_8800687C, 178, 157, func_8004C874(37, 72), 1);
-    func_80048E30(D_8800687C, 182, 189, (const char *)(u32)D_882348E0 + 4, 1);
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
+    Font_DrawString(D_8800687C, 178, 157, func_8004C874(37, 72), 1);
+    Font_DrawString(D_8800687C, 182, 189, (const char *)(u32)D_882348E0 + 4, 1);
+    Font_DrawQueuedItems();
 }
 extern s32 func_88004804(s32, s32, s16, s16, s32, s32, s32, s32, s32,
                          void (*)(void), void (*)(void), void (*)(void),

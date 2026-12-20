@@ -16,9 +16,9 @@ extern s32 func_8004C8C0(s32);
 extern s32 func_8004C990(s32, s32);
 extern s32 func_8004C4B0(s32);
 extern s32 func_8004C874(s32, s32);
-extern s32 func_800476A0(s32 *, s32);
-extern s32 func_800476FC(s32 *, s32);
-extern s32 func_80047738(s32, s32, s32, s32);
+extern s32 Font_ClearItemGroups(s32 *, s32);
+extern s32 Font_SetItemGroups(s32 *, s32);
+extern s32 Font_SetItemGroupAsset(s32, s32, s32, s32);
 extern void func_8005487C(Quad8821CE40 *);
 extern s32 func_80041C98(s32);
 extern void func_88200020(s32);
@@ -83,16 +83,16 @@ void func_8821CE40(s32 arg0) {
         D_8823457C = func_8004C990(0x151, 1);
         D_88234580 = func_8004C990(0x151, 0);
         func_8004C8C0(0x37);
-        func_800476A0((s32 *)&D_8800ED08, 2);
-        func_800476FC((s32 *)&D_8800ED08, 2);
+        Font_ClearItemGroups((s32 *)&D_8800ED08, 2);
+        Font_SetItemGroups((s32 *)&D_8800ED08, 2);
         func_8005487C(&sp3C);
         if (!(sp3C.flags & 0x100)) {
             func_8004C8C0(0x143);
-            func_80047738(0, func_8004C990(0x143, 0), 0, 0);
+            Font_SetItemGroupAsset(0, func_8004C990(0x143, 0), 0, 0);
         } else {
-            func_80047738(0, func_8004C990(0x37, 1), 0, 0);
+            Font_SetItemGroupAsset(0, func_8004C990(0x37, 1), 0, 0);
         }
-        func_80047738(1, func_8004C990(0x37, 0), 0, 0);
+        Font_SetItemGroupAsset(1, func_8004C990(0x37, 0), 0, 0);
         func_8004C4B0(0xD);
         func_8004C4B0(0x1F);
         func_8004C4B0(6);
@@ -277,7 +277,7 @@ M2C_UNK Gfx_InitDisplayListBuffers(M2C_UNK, M2C_UNK); /* extern */
 s32 func_800082E0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80008514(s32);                         /* extern */
 M2C_UNK func_80008574();                            /* extern */
-s32 func_80047588(M2C_UNK, M2C_UNK);                /* extern */
+s32 Font_Init(M2C_UNK, M2C_UNK);                /* extern */
 M2C_UNK func_80047610();                            /* extern */
 M2C_UNK func_8004C09C(M2C_UNK);                     /* extern */
 M2C_UNK func_8004C398();                            /* extern */
@@ -293,7 +293,7 @@ s32 func_8821D848(s32 arg0, M2C_UNK arg1) {
     Gfx_InitDisplayListBuffers(0x1A000, 0);
     sp24 = func_800082E0(1, 0, 2, 0, 2, 1);
     func_8004C09C(0xB);
-    D_8800687C = func_80047588(0x1C, 0);
+    D_8800687C = Font_Init(0x1C, 0);
     Font_EnableLineBreak();
     func_8821CE40(6);
     func_80008514(sp24);

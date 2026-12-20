@@ -538,13 +538,13 @@ void WidgetResources_DrawRecords(s32 arg0, s32 arg1, s32 arg2) {
         func_81801E3C((u8 *)arg2, (u8 *)resource->unk_1C + 72);
     }
     if (first != NULL) {
-        func_800498C4();
+        Font_ResetDrawState();
         func_8004972C(255, 255, 255, (s32)(255.0f * weight));
         while (*(s16 *)first >= 0) {
             func_81803558(first, (u8 *)arg2, weight, 0);
             first += 32;
         }
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
     if (second != NULL) {
         while (*(s16 *)second >= 0) {

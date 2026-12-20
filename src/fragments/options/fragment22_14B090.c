@@ -961,14 +961,14 @@ void func_82702954(void *record, s32 selected) {
 
     text = func_8004C874(26, 4);
     alpha = (*(s16 *)((u8 *)record + 12) * 255) / 255;
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(255, 255, 255, alpha);
     if (text != NULL) {
-        func_800496A4(8, 0);
-        func_800495F8(*(s16 *)((u8 *)record + 18) + 30,
+        Font_SetActive(8, 0);
+        Font_PrintfAligned(*(s16 *)((u8 *)record + 18) + 30,
                      *(s16 *)((u8 *)record + 20) + 6, 0, text);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 /* mkdraft:func_82702A2C begin */
@@ -993,25 +993,25 @@ void func_82702A2C(void *arg0, s32 arg1) {
         sp34 = D_827032D4;
     }
     panel = (struct Panel *)((u8 *)arg0 + 0x20);
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(sp34[0], sp34[1], sp34[2], sp30);
     if (((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
             func_8004C874(0x1A, ((s16 *)&sp38)[*(s16 *)((u8 *)arg0 + 2)]));
     }
     if (panel->data != 0 && ((s16 *)panel->data)[panel->index] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x126,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             2,
             func_8004C874(0x1A, ((s16 *)panel->data)[panel->index]));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 /* mkdraft:func_82702A2C end */
 
@@ -1031,17 +1031,17 @@ s32 arg1;
     } else {
         sp24 = D_827032D4;
     }
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(sp24[0], sp24[1], sp24[2], sp28);
     if (((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
             func_8004C874(0x1A, ((s16 *)&sp2C)[*(s16 *)((u8 *)arg0 + 2)]));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern struct IDs { s16 a, b, c; } D_827032E8;
@@ -1058,17 +1058,17 @@ void func_82702CD8(arg0, arg1) void *arg0; s32 arg1; {
     } else {
         sp28 = D_827032D4;
     }
-    func_800498C4();
+    Font_ResetDrawState();
     func_8004972C(sp28[0], sp28[1], sp28[2], sp2C);
     if (((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)] >= 0) {
-        func_800496A4(0x10, 0);
-        func_800495F8(
+        Font_SetActive(0x10, 0);
+        Font_PrintfAligned(
             *(s16 *)((u8 *)arg0 + 0x12) + 0x40,
             *(s16 *)((u8 *)arg0 + 0x14) + 4,
             0,
             func_8004C874(0x1A, ((s16 *)&sp30)[*(s16 *)((u8 *)arg0 + 2)]));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern void func_82702954(void *, s32);
@@ -1101,24 +1101,24 @@ void func_82702E78(void *record) {
     Fragment22Menu *menu = record;
     s32 alpha;
 
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     alpha = menu->unk_12;
     if (alpha > 0) {
         func_8004972C(255, 255, 0, alpha);
-        func_8004989C(26);
+        Font_SetLineHeight(26);
         if (menu->unk_10 == 1) {
-            func_800495F8(581, 300, 2, func_8004C874(26, 18));
+            Font_PrintfAligned(581, 300, 2, func_8004C874(26, 18));
         } else {
-            func_800495F8(581, 300, 2, func_8004C874(26, 9));
+            Font_PrintfAligned(581, 300, 2, func_8004C874(26, 9));
         }
     }
     alpha = menu->alpha;
     if (alpha > 0) {
         func_8004972C(255, 255, 0, alpha);
-        func_800495F8(581, 282, 2, func_8004C874(26, 19));
+        Font_PrintfAligned(581, 282, 2, func_8004C874(26, 19));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 /* mkdraft:func_82702F70 begin */

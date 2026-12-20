@@ -34,7 +34,7 @@ extern u16 D_81510AE4[16];
 extern u16 D_81510B04[16];
 extern u16 D_81510B24[16];
 extern u16 D_81510B44[16];
-extern u8* D_8152EA70; // from func_80046980
+extern u8* D_8152EA70; // from Font_LoadAnkTables
 extern u8 D_8152FC87; // text draw mode: 0 draw, 1 measure only, 2 additive blend
 extern u8 D_8152FC88; // palette swapped in by the \\R escape
 extern u8* D_8153107C; // glyph widths, 10-pixel font
@@ -127,7 +127,7 @@ extern u8 D_8152FC60;
 extern u8 D_8152FC68;
 extern u8 D_8152FC7C;
 s32 func_8003514C(void);
-u8* func_80046980(void);
+u8* Font_LoadAnkTables(void);
 void func_81503F90(s32 tvType, s32 port, OSId thread_id, s32 thread_priority, OSMesgQueue* si_event_queue,
                    u16 (*party_icons)[6][0x640]);
 void func_81502E1C(s32 overlay_index, s32 text_offset);
@@ -3797,7 +3797,7 @@ void func_81509440(GbEmuClient* client) {
     D_8152FC7E[0] = (client->buttonBindings & 0xFF00) >> 8;
     D_8152FC7E[1] = (client->buttonBindings + 1) & 0xFF;
     func_815048A0();
-    D_8152EA70 = func_80046980();
+    D_8152EA70 = Font_LoadAnkTables();
     D_8153107C = client->font1;
     D_81531080 = client->font2;
     if (*D_8152EA70 == 0) {

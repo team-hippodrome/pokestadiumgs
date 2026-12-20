@@ -172,7 +172,7 @@ extern s16 Envelope_Advance(void *);
 extern void func_88000308(u8 *, s16);
 extern s32 func_880007B0(u8 *);
 extern void func_88000488(s32 *, s32);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 extern s32 func_80064474(u8, u16);
 extern void *func_8004C874(s32, s32);
 extern void func_880009A8(s32, s16, s16, s16, s16, s16, s16);
@@ -274,7 +274,7 @@ void func_8822EDA8(void) {
     func_8004D1FC(D_8800ECC4);
     GfxRect_DrawTextured(0x38, 0x4E, 0x20F, 0x22, 0, 0, SCALE_ROUND(1024.0f, func_8004CA10(D_8800ECC4), 527.0f), 0, 0);
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
+    Font_ResetDrawState();
     GW(GRID, 0x2C) = 0;
     if (GW(GP(GRID, 0), 0x2C) == 0) {
         func_880002F4(GRID + 0x1E, (s16)((s32)RAND_OFFSET(5) + (s32)RAND_OFFSET(8) + (s32)RAND_OFFSET(30)));
@@ -285,7 +285,7 @@ void func_8822EDA8(void) {
         g->words.w0 = 0xFA000000;
         g->words.w1 = _SHIFTL(col[1], 16, 8) | _SHIFTL(col[2], 8, 8) | _SHIFTL(col[0], 24, 8) | _SHIFTL(0xFF, 0, 8);
     }
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     o = 0;
     ent = *(u8 ***)(GP(GRID, 8) + 0x10);
     for (y = 0xA0; o < 5; o++, y += 0x42) {
@@ -297,20 +297,20 @@ void func_8822EDA8(void) {
             if (func_880007B0(*ent + 8) == 0) {
                 func_88000488((s32 *)(GRID + 0x2C), 1);
             }
-            func_80048E30(D_8800687C, x, y, (const char *)(*ent + 0x3C), 1);
+            Font_DrawString(D_8800687C, x, y, (const char *)(*ent + 0x3C), 1);
             func_88000488((s32 *)(GRID + 0x2C), 0);
             if (!(G8(*ent, 0x26) & 1) && G8(*ent, 8) != 0xFC) {
                 l = func_80064474(G8(*ent, 8), *(u16 *)(*ent + 0x1E));
                 g = l;
                 if (l != 0) {
-                    func_80048E30(D_8800687C, x + 1, y - 0x23, func_8004C874(0x26, g - 1), 1);
+                    Font_DrawString(D_8800687C, x + 1, y - 0x23, func_8004C874(0x26, g - 1), 1);
                 }
             }
         }
     }
-    func_800496A4(0x10, 1);
+    Font_SetActive(0x10, 1);
     func_80049064(0x13F, 0x53, 1, D_8823466C[G8(GP(GP(GRID, 8), 0), 8)][G8(GP(GRID, 8), 4)]);
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_880009A8(GW(GP(GRID, 0), 0x2C), GH(GRID, 4) * 87 + 0x3B, GH(GRID, 6) * 66 + 0x73, 0x56, 0x41, 0, 0);
 }
 

@@ -35,8 +35,8 @@ void func_8F9000D0(void) {
     F78EditorState *state = &D_8F911650;
 
     func_80007444(&D_800D0510, state->numeric.geometry[0], state->numeric.geometry[1], 0x20, 0x16, 1);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     for (index = state->numeric.last; index >= 0; index--) {
         if (state->numeric.digits[index] < 10) {
             func_80049628(state->numeric.geometry[0] + (state->numeric.last - index) * 16,
@@ -46,7 +46,7 @@ void func_8F9000D0(void) {
                           state->numeric.geometry[1], state->numeric.digits[index] + 0x37);
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_8F900020(state->numeric.geometry[0] + (state->numeric.last - state->numeric.selected) * 16,
                   state->numeric.geometry[1] + 18, 16);
 }
@@ -61,7 +61,7 @@ void func_8F900200(u8 *arg0, s32 arg1) {
     }
     temp_v0 = *(u16 *)(arg0 + 0);
     if ((temp_v0 == 0) || (temp_v0 == 2) || (temp_v0 == 3)) {
-        func_800495BC(*(u16 *)(arg0 + 2), *(u16 *)(arg0 + 4), (s32 *)(arg0 + 0x10));
+        Font_Printf(*(u16 *)(arg0 + 2), *(u16 *)(arg0 + 4), (s32 *)(arg0 + 0x10));
     }
 }
 
@@ -90,13 +90,13 @@ void func_8F900284(void)
   u8 *cell;
   s32 *fmt;
   func_800088DC();
- GfxImage_FillCurrent(&D_800D0510, 1U); func_800498C4(); func_800496A4(0x10, 0); func_800495F8(0x140, 0x1E, 1, &D_8F9015B0); func_800496A4(4, 0); walk = D_8F901534; var_s0 = 0; do { func_8F900200((u8 *) walk, var_s0 == D_8F911644); var_s0 += 1; walk += 1; } while (var_s0 != 3); func_8004972C(0xFF, 0xFF, 0xFF, 0xFF); func_800495BC(0x46, 0x4B, &D_8F9015BC, D_8F91163C); fmt = &D_8F9015C4; n = 0; col = 0; do { func_800495BC((col * 0x22) + 0xB4, 0x4B, fmt, col); n++; col = n; } while (n < 8); var_fp = 0; var_v0 = 0; do { temp_s0 = (var_v0 * 8) + D_8F911638;
-    temp_s3 = (var_v0 * 0x16) + 0x69; func_800495BC(0x46, temp_s3, &D_8F9015C8, temp_s0); cell = &D_8F901630 + temp_s0; n = 0; col = 0; do { func_800495BC((col * 0x22) + 0xB4, temp_s3, &D_8F9015D0, (s32) cell[col]); if (D_8F901530 != 0) { func_80049628((col * 0x10) + 0x1CC, temp_s3, func_80060AAC(cell[col])); } else { func_80049628((col * 0x10) + 0x1CC, temp_s3, (s32) cell[col]); } n++; col = n; } while (n < 8); if (col) { } //karodo
+ GfxImage_FillCurrent(&D_800D0510, 1U); Font_ResetDrawState(); Font_SetActive(0x10, 0); Font_PrintfAligned(0x140, 0x1E, 1, &D_8F9015B0); Font_SetActive(4, 0); walk = D_8F901534; var_s0 = 0; do { func_8F900200((u8 *) walk, var_s0 == D_8F911644); var_s0 += 1; walk += 1; } while (var_s0 != 3); func_8004972C(0xFF, 0xFF, 0xFF, 0xFF); Font_Printf(0x46, 0x4B, &D_8F9015BC, D_8F91163C); fmt = &D_8F9015C4; n = 0; col = 0; do { Font_Printf((col * 0x22) + 0xB4, 0x4B, fmt, col); n++; col = n; } while (n < 8); var_fp = 0; var_v0 = 0; do { temp_s0 = (var_v0 * 8) + D_8F911638;
+    temp_s3 = (var_v0 * 0x16) + 0x69; Font_Printf(0x46, temp_s3, &D_8F9015C8, temp_s0); cell = &D_8F901630 + temp_s0; n = 0; col = 0; do { Font_Printf((col * 0x22) + 0xB4, temp_s3, &D_8F9015D0, (s32) cell[col]); if (D_8F901530 != 0) { func_80049628((col * 0x10) + 0x1CC, temp_s3, func_80060AAC(cell[col])); } else { func_80049628((col * 0x10) + 0x1CC, temp_s3, (s32) cell[col]); } n++; col = n; } while (n < 8); if (col) { } //karodo
     var_fp++;
     var_v0 = var_fp;
   }
   while (var_fp < 0x10);
-  func_800499EC();
+  Font_DrawQueuedItems();
   if (D_8F911648 != 0)
   {
     if (D_8F911648 == 1)
@@ -600,7 +600,7 @@ s32 fragment78_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x53524544);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     var_v0 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Asset_LoadToSegment((((u32)&D_1000000) & 0x0F000000) >> 24, &D_446E30, &D_447D00, 0);
     func_8F9013E4(0);
     func_80008514(var_v0);

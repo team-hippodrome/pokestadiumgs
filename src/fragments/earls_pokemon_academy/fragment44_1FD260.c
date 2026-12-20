@@ -140,10 +140,10 @@ void func_8AF0F2EC(void) {
     func_8004C4B0(3);
     func_8004C4B0(1);
     func_8004C8C0(0x138);
-    func_800476A0(D_8AF2FF18, 2);
-    func_800476FC(D_8AF2FF18, 2);
-    func_80047738(0, func_8004C990(0x138, 0), 0, 0);
-    func_80047738(1, func_8004C990(0x138, 1), 0, 0);
+    Font_ClearItemGroups(D_8AF2FF18, 2);
+    Font_SetItemGroups(D_8AF2FF18, 2);
+    Font_SetItemGroupAsset(0, func_8004C990(0x138, 0), 0, 0);
+    Font_SetItemGroupAsset(1, func_8004C990(0x138, 1), 0, 0);
 
     p = D_8AF2BAB4;
     p += D_8AF2D302;
@@ -1182,8 +1182,8 @@ s16 func_8AF113D8(void) {
 
 
 void func_8AF12398(void) {
-    func_800498C4();
-    func_800499EC();
+    Font_ResetDrawState();
+    Font_DrawQueuedItems();
 }
 
 void func_8AF123C0(void) {
@@ -1704,8 +1704,8 @@ void func_8AF13718(void) {
     func_8AC0077C(x, y, x2, y2);
     D_8AF3118C->unk_02 &= 0xFFFD;
     D_8AF31190->unk_02 &= 0xFFFD;
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     entry = D_8AF316C8;
     for (row = 0; row < rows; row++) {
         for (col = 0; col < 4; col++, entry++) {
@@ -1740,12 +1740,12 @@ void func_8AF13718(void) {
                         D_8AF3118C->unk_02 |= 2;
                         D_8AF31190->unk_02 |= 2;
                     }
-                    func_800495BC(px, py, func_8004C874(6, kind - 1));
+                    Font_Printf(px, py, func_8004C874(6, kind - 1));
                 }
             }
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_8AC00738();
     if (func_8AC0665C(&D_8AF316B8, D_8AF316A6)) {
         func_8AC05F00(D_8AF31088);

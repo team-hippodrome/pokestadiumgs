@@ -783,7 +783,7 @@ void func_8820E6A4(void) {
 }
 
 
-extern void func_80048E30(void*, s16, s16, void*, s32);
+extern void Font_DrawString(void*, s16, s16, void*, s32);
 void func_8820E9BC(void) {
     u8 color[4];
     s32 category;
@@ -804,8 +804,8 @@ void func_8820E9BC(void) {
             func_880006E0(Color_SetRGB(color, 255, 140, 210));
             break;
         }
-        func_800496A4(4, 1);
-        func_80048E30(D_8800687C, 111, 402, func_8004C874(0x21, category + 0x20), 1);
+        Font_SetActive(4, 1);
+        Font_DrawString(D_8800687C, 111, 402, func_8004C874(0x21, category + 0x20), 1);
     }
 }
 
@@ -1147,11 +1147,11 @@ void func_8820ED44(u8 slot, u8 arg1)
 extern void *func_88A00938(u8 *);
 void func_8820F74C(s16 arg0, s16 arg1, u8 *arg2, u8 arg3) {
     if (func_88202158(arg2, 1) == 0) {
-        func_800496A4(4, 1);
-        func_800495F8((s32)arg0 + 0xD3, (s32)arg1 + 4, 2, "%d", (s32)arg3);
+        Font_SetActive(4, 1);
+        Font_PrintfAligned((s32)arg0 + 0xD3, (s32)arg1 + 4, 2, "%d", (s32)arg3);
     }
-    func_800496A4(8, 2);
-    func_80048E30(D_8800687C, arg0, arg1, func_88A00938(arg2), 1);
+    Font_SetActive(8, 2);
+    Font_DrawString(D_8800687C, arg0, arg1, func_88A00938(arg2), 1);
 }
 
 
@@ -1244,9 +1244,9 @@ void func_8820FD58(void) { func_8820FC78(0); func_8820FC78(1); }
 
 
 void func_8820FD80(void) {
-    func_800496A4(4, 2);
+    Font_SetActive(4, 2);
     func_80049064(0x140, 0x1A4, 1, func_8004C874(0x21, 0x1F));
-    func_800496A4(0x10, 2);
+    Font_SetActive(0x10, 2);
     func_80049064(0x140, 0x183, 1, func_8004C874(0x21, (D_88234710->unk_08)));
 }
 
@@ -1278,19 +1278,19 @@ void func_8820FDF8(void) {
                                        (((f32)func_8004CA10(D_8800ECC4) * 1024.0f / 540.0f > 0.0f) ? 0.5f : -0.5f)),
                                  0, 0);
             gSPDisplayList(D_800D0510++, D_80094F50);
-            func_800498C4();
-            func_800496A4(8, 1);
-            func_8004989C(0x1A);
+            Font_ResetDrawState();
+            Font_SetActive(8, 1);
+            Font_SetLineHeight(0x1A);
             func_8822C4A0();
-            func_800499EC();
+            Font_DrawQueuedItems();
         }
     } else if (*(s32 *)((u8 *)D_88234564 + 0x1C) != 2) {
         func_88206668();
     } else if (*(s32 *)((u8 *)D_88234564 + 0xA4) != 2) {
         func_88206714(D_882337E0, *(u8 *)D_88234710);
-        func_800498C4();
+        Font_ResetDrawState();
         func_8820FD80();
-        func_800499EC();
+        Font_DrawQueuedItems();
     } else {
         u8 *str;
 
@@ -1326,9 +1326,9 @@ void func_8820FDF8(void) {
         }
     }
     gSPDisplayList(D_800D0510++, D_80094F50);
-    func_800498C4();
+    Font_ResetDrawState();
     func_880006BC(&D_88005FA0);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     j = 0;
     for (i = 0; i < 2; i++) {
         switch (*(s32 *)((u8 *)D_88234710 + j * 4 + 0xC)) {
@@ -1367,13 +1367,13 @@ void func_8820FDF8(void) {
         func_8820E9BC();
         if (D_8800EF58 == 0 && ((F31SelectionState *)D_88234710)->enabled[*(u8 *)D_88234710] == 0
             && func_88A007BC(((F31SelectionState *)D_88234710)->list[*(u8 *)D_88234710]) != 0) {
-            func_800496A4(8, 2);
-            func_8004989C(0x1A);
+            Font_SetActive(8, 2);
+            Font_SetLineHeight(0x1A);
             func_882027F0((u8 *)func_8820C040(1, *(u8 *)D_88234710), 0x183, 0x19D, 0xC8, 0x168, 0x1CC, 0x17C);
         }
     }
     func_88005F08();
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_88207D80(*(u8 *)D_88234710, D_88234710->unk_04, D_88234710->unk_08,
                   (u8 *)D_88234710 + 0x14, (u8 *)D_88234710 + 0x40, !func_880032C4() || D_88234718 == 2);
     }

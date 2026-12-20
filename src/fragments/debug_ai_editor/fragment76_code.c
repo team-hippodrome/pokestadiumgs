@@ -25,34 +25,34 @@ void func_8F700028(void* opaque) {
     if (D_8F7023B0 == entry->bank) {
         switch (entry->kind) {
         case 0:
-            func_800495F8((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
+            Font_PrintfAligned((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
             break;
         case 1: case 2: case 3: case 4:
-            func_800495F8((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
-            func_800495BC(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022A0, *(u8*)entry->value);
+            Font_PrintfAligned((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
+            Font_Printf(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022A0, *(u8*)entry->value);
             break;
         case 5:
-            func_800495F8((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
+            Font_PrintfAligned((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
             if ((*(s32*)entry->value & entry->maximum) != 0) {
-                func_800495BC(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022A4);
+                Font_Printf(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022A4);
             } else {
-                func_800495BC(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022AC);
+                Font_Printf(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022AC);
             }
             break;
         case 6:
-            func_800495F8((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
+            Font_PrintfAligned((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
             if ((*(s32*)entry->value & entry->maximum) != 0) {
-                func_800495BC(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022B4);
+                Font_Printf(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022B4);
             } else {
-                func_800495BC(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022BC);
+                Font_Printf(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022BC);
             }
             break;
         case 7:
-            func_800495F8((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
+            Font_PrintfAligned((entry->column - 1) * D_8F702288, entry->row * D_8F70228C, 2, entry->label);
             if ((*(s32*)entry->value & entry->maximum) == 0) {
-                func_800495BC(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022C4);
+                Font_Printf(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022C4);
             } else {
-                func_800495BC(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022CC);
+                Font_Printf(entry->column * D_8F702288, entry->row * D_8F70228C, D_8F7022CC);
             }
             break;
         }
@@ -65,10 +65,10 @@ void func_8F700420(void) {
     s32 index;
 
     Ui_DrawGradientPanel(0, 0, 640, 480, (s32)&D_8F701350, (s32)&D_8F701354);
-    func_800498C4();
-    func_800496A4(16, 0);
-    func_800495F8(320, 40, 1, D_8F7022D4);
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(16, 0);
+    Font_PrintfAligned(320, 40, 1, D_8F7022D4);
+    Font_SetActive(4, 0);
     index = 0;
     if (D_8F701358->kind != 8) {
         do {
@@ -81,7 +81,7 @@ void func_8F700420(void) {
             index++;
         } while (D_8F701358[index].kind != 8);
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 
@@ -543,7 +543,7 @@ s32 fragment76_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x41494544);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 1, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     func_8004C09C(3);
     func_8F701224();
     func_80008514(sp24);

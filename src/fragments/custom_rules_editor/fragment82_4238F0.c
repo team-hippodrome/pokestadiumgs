@@ -237,14 +237,14 @@ void func_82D03BEC(s16 arg0, s16 arg1, u16 arg2) {
 }
 
 extern void func_80049064(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_800498C4(void);
+extern void Font_SetActive(s32, s32);
+extern void Font_ResetDrawState(void);
 extern s32 func_8004C874(s32, s32);
-extern void func_800499EC(void);
+extern void Font_DrawQueuedItems(void);
 extern void func_8004972C(s32, s32, s32, s32);
 extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
 extern u8 D_82D07310[], D_82D07318[], D_82D07320[], D_82D07324[];
-extern void func_800495BC(s32, s32, s32, s32);
+extern void Font_Printf(s32, s32, s32, s32);
 extern s32 func_8004C594(s32, s32);
 extern void func_8004C8A0(u8 *, s32, s32, s32);
 extern void func_82D03BEC(s16, s16, u16);
@@ -298,13 +298,13 @@ body:
             v += 0x34;
         } while (v != 0xB6);
 skip:
-    func_800498C4();
+    Font_ResetDrawState();
     switch (data[0]) {
     case 0:
     case 1:
     case 2:
     case 3:
-        func_800496A4(8, 1);
+        Font_SetActive(8, 1);
         for (i = 0; i < data[7]; i++) {
             func_80049064(x + 0xF, y + 0xD + i * 0x1A, 0, (s32)data + 8 + i * 0x14);
         }
@@ -314,7 +314,7 @@ skip:
         alpha = 0x80;
     case 4:
     case 6:
-        func_800496A4(8, 1);
+        Font_SetActive(8, 1);
         for (i = 0; i < 4; i++) {
             if (i == (s8)data[1]) {
                 func_8004972C(0xFF, 0xFF, 0, 0xFF);
@@ -362,12 +362,12 @@ skip:
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
-        func_800496A4(8, 3);
-        func_800495BC(x + 0x18C, y + 0x5C, (s32)D_82D07310, data[0xF6]);
-        func_800495BC(x + 0x1BB, y + 0x5C, (s32)D_82D07318, data[0xF7]);
-        func_800496A4(4, 1);
+        Font_SetActive(8, 3);
+        Font_Printf(x + 0x18C, y + 0x5C, (s32)D_82D07310, data[0xF6]);
+        Font_Printf(x + 0x1BB, y + 0x5C, (s32)D_82D07318, data[0xF7]);
+        Font_SetActive(4, 1);
         func_80049064(x + 0x1AE, y + 0x5E, 0, (s32)D_82D07320);
-        func_800496A4(8, 3);
+        Font_SetActive(8, 3);
         if ((s8)data[1] == 3) {
             if (data[0] == 8) {
                 func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -377,11 +377,11 @@ skip:
         } else {
             func_8004972C(0xFF, 0xFF, 0xFF, alpha);
         }
-        func_800495BC(x + D_82D23D90, y + 0x7A, (s32)D_82D07324, *(u16 *)(data + 0xF8));
-        func_800496A4(4, 1);
+        Font_Printf(x + D_82D23D90, y + 0x7A, (s32)D_82D07324, *(u16 *)(data + 0xF8));
+        Font_SetActive(4, 1);
         func_80049064(x + D_82D23D92, y + 0x7E, 0, func_8004C874(0x43, 0xF));
         func_80049064(x + D_82D23D94, y + 0x7E, 0, func_8004C874(0x43, 0x10));
-        func_800496A4(8, 1);
+        Font_SetActive(8, 1);
         if (!(*(u16 *)(data + 0xF8) < data[0xF7] * 3)) {
             func_80049064(x + 0x1DA, y + 0x98, 2, func_8004C874(0x43, 0xE));
         }
@@ -407,7 +407,7 @@ skip:
     case 5:
         break;
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     switch (data[0]) {
     case 1:
         func_8004B314(x + 0xA, y - (-9 - (s8)data[1] * 26), 0xB2, 0x20);
@@ -452,10 +452,10 @@ skip:
 }
 
 extern u16 D_82D23D98[2], D_82D23D9A;
-extern void func_8004989C(s32);
+extern void Font_SetLineHeight(s32);
 extern void func_80049064(s32, s32, s32, s32);
-extern void func_800496A4(s32, s32);
-extern void func_800498C4(void);
+extern void Font_SetActive(s32, s32);
+extern void Font_ResetDrawState(void);
 extern s32 func_8004C874(s32, s32);
 void func_82D049A0(void *arg0) {
     Fragment82MenuRow *row = arg0;
@@ -464,9 +464,9 @@ void func_82D049A0(void *arg0) {
     ParticleGfx_SetPrimColor_fragment82(row->primary.r, row->primary.g, row->primary.b, row->primary.a);
     func_82D03380(row->x, row->y, row->width);
     if (row->phase == 0) {
-        func_800498C4();
-        func_800496A4(8, 1);
-        func_8004989C(26);
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(26);
         switch (labels->kind) {
         case 0:
             func_80049064(row->x + 76, row->y + 8, 0, func_8004C874(0x43, labels->first_text));
@@ -484,7 +484,7 @@ void func_82D049A0(void *arg0) {
     }
 }
 
-extern void func_800499EC(void);
+extern void Font_DrawQueuedItems(void);
 void func_82D04B84(void *arg0) {
     gSPDisplayList(D_800D0510++, D_82D071D8);
     ParticleGfx_SetPrimColor_fragment82(
@@ -497,14 +497,14 @@ void func_82D04B84(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0x14),
         *(s16 *)((u8 *)arg0 + 0x16),
         *(u16 *)((u8 *)arg0 + 0x18));
-    func_800498C4();
-    func_800496A4(0x10, 0);
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 0);
     func_80049064(
         *(s16 *)((u8 *)arg0 + 0x14) + 0x40,
         *(s16 *)((u8 *)arg0 + 0x16) + 4,
         0,
         func_8004C874(0x43, 0));
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 extern void func_8004972C(s32, s32, s32, s32);
@@ -523,8 +523,8 @@ void func_82D04C44(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0x14),
         *(s16 *)((u8 *)arg0 + 0x16),
         *(u16 *)((u8 *)arg0 + 0x18));
-    func_800498C4();
-    func_800496A4(0x10, 0);
+    Font_ResetDrawState();
+    Font_SetActive(0x10, 0);
     if (sp24[0] == 0) {
         if (*(s8 *)(sp24 + 1) == *(u8 *)((u8 *)arg0 + 1)) {
             func_8004972C(0xFF, 0xFF, 0, *(u8 *)((u8 *)arg0 + 0x27));
@@ -539,7 +539,7 @@ void func_82D04C44(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0x16) + 4,
         0,
         func_8004C874(0x43, *(u8 *)((u8 *)arg0 + 1) + 1));
-    func_800499EC();
+    Font_DrawQueuedItems();
     if (*(u8 *)((u8 *)arg0 + 0xB) == 0 &&
         *(s8 *)(sp24 + 1) == *(u8 *)((u8 *)arg0 + 1) &&
         sp24[0] == 0) {
@@ -651,8 +651,8 @@ void func_82D04DC8(Fragment82MenuRow *row) {
             i = 0;
         }
     }
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     i = data->start;
     for (k = 0; k != 6; k++) {
         grp = &data->groups[i];
@@ -668,7 +668,7 @@ void func_82D04DC8(Fragment82MenuRow *row) {
             i = 0;
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_8004B314(row->x + data->col * 0x53 + 0x1A,
                   row->y + (data->row - data->top) * 0x3D + data->scroll + 0x29,
                   0x52, 0x3C);
@@ -683,12 +683,12 @@ void func_82D04DC8(Fragment82MenuRow *row) {
     func_82D03144(row->x, row->y, row->width, row->height);
     gSPDisplayList(D_800D0510++, D_80094E38);
     func_82D02D5C(row->x + 0x131, row->y + 0xB, 0x33, 0);
-    func_800498C4();
-    func_800496A4(4, 0);
+    Font_ResetDrawState();
+    Font_SetActive(4, 0);
     func_80049064(row->x + 0x14, row->y + 0xF, 0, func_8004C874(0x43, 0x15));
-    func_800496A4(8, 0);
+    Font_SetActive(8, 0);
     func_80049064(row->x + 0x14D, row->y + 0xD, 0, func_8004C874(0x43, 0x16));
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_82D02B44(D_82D07198.x, D_82D07198.y, D_82D07198.width, D_82D07198.height);
 }
 
@@ -706,12 +706,12 @@ void func_82D0599C(void *arg0) {
     if (row->phase == 0) {
         ParticleGfx_SetPrimColor_fragment82(255, 255, 100, 255);
         func_82D02D5C(304, (s16)(row->y + 16), 0xAF, 0);
-        func_800498C4();
-        func_800496A4(8, 1);
-        func_8004989C(26);
+        Font_ResetDrawState();
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(26);
         func_8004972C(255, 255, 255, 255);
         func_80049064(row->x + 16, row->y + 56, 0, func_8004C874(0x43, 0x23));
-        func_800499EC();
+        Font_DrawQueuedItems();
     }
     func_82D02B44(D_82D07198.x, D_82D07198.y, D_82D07198.width, D_82D07198.height);
 }
@@ -1138,8 +1138,8 @@ void func_82D06CC0(Fragment82MenuRow *row) {
 }
 
 extern u16 D_82D23D90, D_82D23D92, D_82D23D94;
-extern s32 func_80049148(s32, s32, void *);
-extern s32 func_800472E0(void *);
+extern s32 Font_MeasureTextExtent(s32, s32, void *);
+extern s32 Text_CountLines(void *);
 extern void func_8004C09C(s32);
 void func_82D06D50(void) {
     s32 width, height;
@@ -1148,19 +1148,19 @@ void func_82D06D50(void) {
     func_8004C09C(11);
     func_82D02C98();
     func_82D02D00();
-    D_82D23D94 = 474 - func_80049148(4, 1, (void *)func_8004C874(0x43, 0x10));
-    D_82D23D90 = D_82D23D94 - func_80049148(8, 3, D_82D0732C) - 4;
+    D_82D23D94 = 474 - Font_MeasureTextExtent(4, 1, (void *)func_8004C874(0x43, 0x10));
+    D_82D23D90 = D_82D23D94 - Font_MeasureTextExtent(8, 3, D_82D0732C) - 4;
     if (D_82D23D94 == 474) D_82D23D90 += 4;
-    D_82D23D92 = D_82D23D90 - func_80049148(4, 1, (void *)func_8004C874(0x43, 0xF)) - 4;
-    width = func_80049148(8, 1, (void *)func_8004C874(0x43, 0x23)) + 32;
-    height = func_800472E0((void *)func_8004C874(0x43, 0x23)) * 26;
+    D_82D23D92 = D_82D23D90 - Font_MeasureTextExtent(4, 1, (void *)func_8004C874(0x43, 0xF)) - 4;
+    width = Font_MeasureTextExtent(8, 1, (void *)func_8004C874(0x43, 0x23)) + 32;
+    height = Text_CountLines((void *)func_8004C874(0x43, 0x23)) * 26;
     rows = D_82D06FB4;
     rows[10].start_x = (640 - width) / 2;
     rows[10].start_y = (408 - height) / 2;
     rows[10].delta_x = width;
     rows[10].delta_y = height + 72;
     D_82D23D98[0] = 116;
-    D_82D23D9A = func_80049148(8, 1, (void *)func_8004C874(0x43, 0x20)) + 176;
+    D_82D23D9A = Font_MeasureTextExtent(8, 1, (void *)func_8004C874(0x43, 0x20)) + 176;
     index = 0;
     do {
         func_82D06CC0(&D_82D06FB4[index]);

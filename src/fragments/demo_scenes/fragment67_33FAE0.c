@@ -380,24 +380,24 @@ void func_82903F54(void *arg0) {
 
 extern void func_8004C594(s32, s32);
 extern s32 func_8004C8A0(void *, s32, s32, s32);
-extern s32 func_80049148(s32, s32, s32);
+extern s32 Font_MeasureTextExtent(s32, s32, s32);
 extern void func_82903808(s32, s32, s32, s32, u8);
-extern void func_800498C4(void);
-extern void func_800496A4(s32, s32);
-extern void func_800495F8(s32, s32, s32, void *, void *);
-extern void func_800499EC(void);
+extern void Font_ResetDrawState(void);
+extern void Font_SetActive(s32, s32);
+extern void Font_PrintfAligned(s32, s32, s32, void *, void *);
+extern void Font_DrawQueuedItems(void);
 void func_82904070(void) {
     s32 buffer[16];
     s32 value;
     if (*(u16 *)D_82919C14 == 2) {
         func_8004C594(3, D_82919D10);
-        value = func_80049148(1, 0, func_8004C8A0(buffer, 0x40, 0x33, 0)) + 0xA;
+        value = Font_MeasureTextExtent(1, 0, func_8004C8A0(buffer, 0x40, 0x33, 0)) + 0xA;
         func_82903808(0xA0 - (value / 2), 0xD0, value, 0x10, 0x32);
-        func_800498C4();
-        func_800496A4(1, 0);
-        func_80049148(1, 0, func_8004C8A0(buffer, 0x40, 0x33, 0));
-        func_800495F8(0xA0, 0xD3, 1, D_82917430, buffer);
-        func_800499EC();
+        Font_ResetDrawState();
+        Font_SetActive(1, 0);
+        Font_MeasureTextExtent(1, 0, func_8004C8A0(buffer, 0x40, 0x33, 0));
+        Font_PrintfAligned(0xA0, 0xD3, 1, D_82917430, buffer);
+        Font_DrawQueuedItems();
     }
 }
 
@@ -1001,7 +1001,7 @@ void func_829054F8(void) {
 extern s32 StageContext_Allocate(s32, s32, s32, s32, s32, s32);
 extern void func_80008514(s32);
 extern void func_80008574(void);
-extern void func_80047588(s32, s32);
+extern void Font_Init(s32, s32);
 extern s32 BinArchive_Open(s32, s32, s32, s32);
 extern void func_8004C09C(s32);
 extern void func_8004C8C0(s32);
@@ -1018,7 +1018,7 @@ s32 func_829056A4(void *arg0, void *arg1) {
     main_pool_push_state(0x434150);
     Gfx_InitDisplayListBuffers(0x18000, 0);
     sp24 = StageContext_Allocate(0, 1, 3, 1, 2, 1);
-    func_80047588(0x13, 0);
+    Font_Init(0x13, 0);
     sBinArchive = BinArchive_Open(func_800356CC(0x10), 0, 1, 1);
     D_82919C14 = (void *)arg1;
     func_8004C09C(0x23);

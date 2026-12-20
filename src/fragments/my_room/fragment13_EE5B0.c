@@ -212,7 +212,7 @@ s32 func_82400A9C(s32 arg0, s32 arg1) {
     func_8004C09C(0x23);
     _bzero(D_824090A0, 0x268);
     fragment3_main(D_824092EC);
-    func_80047588(0xF, 0);
+    Font_Init(0xF, 0);
     func_82401000();
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, D_446E30, D_447D00, 0);
     func_80057908((u8)arg0);

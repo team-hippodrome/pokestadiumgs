@@ -776,8 +776,8 @@ s8 *Text_CopyCharacterPrefix(s8 *output, s8 *input, s32 limit) {
     return output;
 }
 
-extern void func_800496A4(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 func_80048E30(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
-void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { func_800496A4(4, 1); func_80049064(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (func_8003514C() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); func_800496A4(8, 2); func_80047634(1); func_80048E30((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
+extern void Font_SetActive(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s32 func_8003514C(void); extern void func_80047634(s32); extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32); extern void func_80047650(s32);
+void func_882158E4(s16 arg0, s16 arg1, s8 *arg2) { s8 temp[0x44]; s32 count; if (arg2[0x66] != 0) { Font_SetActive(4, 1); func_80049064(arg0 + 0xD3, arg1 + 4, 2, arg2 + 0x66); if (func_8003514C() == 0) count = 6; else count = 0xC; Text_CopyCharacterPrefix(temp + 4, arg2, count); Font_SetActive(8, 2); func_80047634(1); Font_DrawString((u8 *)D_8800687C, arg0, arg1, (const char *)(temp + 4), 1); func_80047650(1); } }
 
 extern void func_880006E0(Color88217F70 *);
 
@@ -839,8 +839,8 @@ void func_88215BCC(void) {
                       ((LabPCStorageList *)D_88234630)[i * 2 + 1].capacity);
     }
 }
-extern void func_800496A4(s32, s32); extern void *func_8004C874(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s16 D_8800EF58; extern s32 D_882346F0; extern u8 *D_88234730;
-void func_88215C4C(void) { if (D_8800EF58 == 0) { if (D_882346F0 == 0) { func_800496A4(4, 2); func_80049064(0x140, 0x198, 1, func_8004C874(0x23, 7)); } } func_800496A4(0x10, 2); func_80049064(0x140, 0x15F, 1, func_8004C874(0x23, *(s16 *)(D_88234730 + 8))); }
+extern void Font_SetActive(s32, s32); extern void *func_8004C874(s32, s32); extern void func_80049064(s32, s32, s32, s32); extern s16 D_8800EF58; extern s32 D_882346F0; extern u8 *D_88234730;
+void func_88215C4C(void) { if (D_8800EF58 == 0) { if (D_882346F0 == 0) { Font_SetActive(4, 2); func_80049064(0x140, 0x198, 1, func_8004C874(0x23, 7)); } } Font_SetActive(0x10, 2); func_80049064(0x140, 0x15F, 1, func_8004C874(0x23, *(s16 *)(D_88234730 + 8))); }
 
 s32 func_88215CE0(void) {
     u8 *var_v0 = D_88234730;
@@ -858,12 +858,12 @@ s32 func_88215CE0(void) {
     return var_v1;
 }
 
-extern u8 *StorageList_GetEntry(s32, u8); extern void func_8004989C(s32); extern void func_80049668(s32); extern void func_800495F8(s32, s32, s32, const char *, ...); extern void func_80047634(s32);
+extern u8 *StorageList_GetEntry(s32, u8); extern void Font_SetLineHeight(s32); extern void Font_SetLetterSpacing(s32); extern void Font_PrintfAligned(s32, s32, s32, const char *, ...); extern void func_80047634(s32);
 extern void func_80047650(s32);
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
 extern void func_80049064(s32, s32, s32, s32);
 extern void *func_8004C874(s32, s32);
-void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { func_8004989C(0x20); func_800496A4(0x10, 2); func_80047634(1); func_80049064(0x13F, 0x154, 1, (s32)p); func_80047650(1); func_800496A4(8, 1); func_80048E30((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); func_800496A4(4, 1); func_80048E30((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)func_8004C874(0xD, 9), 1); func_80049668(0); func_800495F8(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
+void func_88215D4C(void) { u8 *p; p = StorageList_GetEntry(1, *D_88234730); if (((s8 *)p)[0x66] != 0) { Font_SetLineHeight(0x20); Font_SetActive(0x10, 2); func_80047634(1); func_80049064(0x13F, 0x154, 1, (s32)p); func_80047650(1); Font_SetActive(8, 1); Font_DrawString((u8 *)D_8800687C, 0xD5, 0x196, (const char *)(p + 0x66), 1); Font_SetActive(4, 1); Font_DrawString((u8 *)D_8800687C, 0x13E, 0x19A, (const char *)func_8004C874(0xD, 9), 1); Font_SetLetterSpacing(0); Font_PrintfAligned(0x161, 0x19A, 0, "%05d", *(u16 *)(p + 0x72)); } }
 
 /* mkdraft:func_88215E54 begin */
 extern s32 func_8004D1FC(u8 *arg0);
@@ -972,9 +972,9 @@ extern void func_88215E54(void);
 extern void func_88215420(u8, u8);
 extern void func_88206CC0(u8 *, u8, s32, s16, u8 *, u8 *, void *);
 extern void StorageList_DrawRows(u8, u8);
-extern void func_800498C4(void);
-extern void func_800499EC(void);
-extern void func_800496A4(s32, s32);
+extern void Font_ResetDrawState(void);
+extern void Font_DrawQueuedItems(void);
+extern void Font_SetActive(s32, s32);
 extern void func_80049064(s32, s32, s32, s32);
 extern void *func_8004C874(s32, s32);
 extern void func_88000808(u8, s32, s32, s32, s32);
@@ -1005,9 +1005,9 @@ void func_882160F8(void) {
 
     if (*(s32 *)(D_88234564 + 0xA4) != 2) {
         func_88206714(D_88233880, D_88234730[0]);
-        func_800498C4();
+        Font_ResetDrawState();
         func_88215C4C();
-        func_800499EC();
+        Font_DrawQueuedItems();
         return;
     }
 
@@ -1038,9 +1038,9 @@ void func_882160F8(void) {
     func_88000808(D_8800686C, 0x46, 0x50, 1, 0x200000);
     func_8004D19C(0x238, 0x50, D_882345C8, 1, 0x200000);
     gfx = D_800D0510++; gfx->words.w0 = 0xDE000000; gfx->words.w1 = (u32)D_80094F50; if ((!modes) && (!modes)) { } // FAKE: emits no code; the test only shifts ugen temp allocation so this group's &D_800D0510 address lands in $a1 (without it: $a0, diff score 25).
-    func_800498C4();
+    Font_ResetDrawState();
     func_880006BC(&D_88005FA0);
-    func_800496A4(4, 1);
+    Font_SetActive(4, 1);
     func_80049064(0xA9, 0x53, 1, func_8004C874(0x23, 8));
     func_80049064(0x1D5, 0x53, 1, func_8004C874(0x23, 9));
     func_80006F70(&D_800D0510, 0x34, 0x7D, 0xDF, 0xA1);
@@ -1055,14 +1055,14 @@ void func_882160F8(void) {
     } else if (alternate_mode != 0) {
         func_88215D4C();
     } else if (D_882346F0 == 4 && D_8800EF58 == 0) {
-        func_800496A4(4, 2);
+        Font_SetActive(4, 2);
         func_80049064(0x140, 0x198, 1, func_8004C874(0x23, 7));
-        func_800496A4(0x10, 2);
+        Font_SetActive(0x10, 2);
         func_80049064(0x140, 0x15F, 1, func_8004C874(0x23, 0x19));
     }
 
     func_88005F08();
-    func_800499EC();
+    Font_DrawQueuedItems();
     func_88207D80(D_88234730[0], *(s32 *)(D_88234730 + 4),
                   *(s16 *)(D_88234730 + 8), D_88234730 + 0xC,
                   D_88234730 + 0x38, func_880032C4() == 0);

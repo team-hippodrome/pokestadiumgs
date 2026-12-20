@@ -256,16 +256,16 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         *(u16 *)(event + 2) &= 0xFFFE;
         break;
     case 1:
-        func_800498C4();
+        Font_ResetDrawState();
         Font_EnableTwoCycleTexturing();
         if (D_82E08110[*(s32 *)(event + 0x20)] != 2) {
         switch (D_82E06168[0xFB0 / 4]) {
         case 0x14:
-            func_800496A4(8, 0);
+            Font_SetActive(8, 0);
             step = D_82E06168[0xFB8 / 4];
             break;
         case 0x18:
-            func_800496A4(0x10, 0);
+            Font_SetActive(0x10, 0);
             step = D_82E06168[0xFBC / 4];
             break;
         }
@@ -273,10 +273,10 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         func_80049828(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
-            func_800495F8(D_82E06168[0xFA4 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 2, "%s", D_82E06168[i]);
+            Font_PrintfAligned(D_82E06168[0xFA4 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 2, "%s", D_82E06168[i]);
             i++;
             if (i <= D_82E08430[*(s32 *)(event + 0x20)]) {
-                func_800495F8(D_82E06168[0xFAC / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 0, "%s", D_82E06168[i]);
+                Font_PrintfAligned(D_82E06168[0xFAC / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 0, "%s", D_82E06168[i]);
             }
             i++;
             count++;
@@ -301,11 +301,11 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         } else {
         switch (D_82E06168[0xFB4 / 4]) {
         case 0x14:
-            func_800496A4(8, 0);
+            Font_SetActive(8, 0);
             step = D_82E06168[0xFB8 / 4];
             break;
         case 0x18:
-            func_800496A4(0x10, 0);
+            Font_SetActive(0x10, 0);
             step = D_82E06168[0xFBC / 4];
             break;
         }
@@ -313,7 +313,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         func_80049828(0, 0xFF, 0xFF, 0xFF, 0xFF);
         count = 0;
         for (i = D_82E082A0[*(s32 *)(event + 0x20)]; i <= D_82E08430[*(s32 *)(event + 0x20)]; ) {
-            func_800495F8(D_82E06168[0xFA8 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 1, "%s", D_82E06168[i]);
+            Font_PrintfAligned(D_82E06168[0xFA8 / 4], 480 - (D_82E06168[0xFA0 / 4] * D_82E08750[*(s32 *)(event + 0x20)]) / 10 + step * count, 1, "%s", D_82E06168[i]);
             i++;
             count++;
         }
@@ -336,7 +336,7 @@ s32 func_82E00E5C(s32 kind, u8 *event) {
         }
         }
         Font_DisableTwoCycleTexturing();
-        func_800499EC();
+        Font_DrawQueuedItems();
         D_82E08750[*(s32 *)(event + 0x20)]++;
         break;
     }
@@ -855,7 +855,7 @@ s32 func_82E0292C(s32 arg0, s16 *arg1) {
     configuration = func_800082E0(1, 1, 2, 0, 2, 1);
     func_8004C09C(0x107);
     func_8004C4B0(0x35);
-    D_82E05930 = func_80047588(0x3F, 0);
+    D_82E05930 = Font_Init(0x3F, 0);
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82E02508();
     func_80008514(configuration);

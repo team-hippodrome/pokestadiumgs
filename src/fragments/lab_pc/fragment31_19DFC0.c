@@ -147,8 +147,8 @@ void func_8822B284(void) {
 
 /* mkdraft:func_8822B2D8 begin */
 
-extern s32 func_80048E30(u8 *, s32, s32, const char *, s32);
-extern void func_80049668(s32);
+extern s32 Font_DrawString(u8 *, s32, s32, const char *, s32);
+extern void Font_SetLetterSpacing(s32);
 extern void func_80047650(s32);
 
 // Storage entry at D_88234900+4: byte 0x66 is the entry's name, halfword 0x72 its
@@ -159,18 +159,18 @@ extern void func_80047650(s32);
 void func_8822B2D8(void) {
     gSPDisplayList(D_800D0510++, D_80094DE0);
     func_880008B0(210, 257, 332);
-    func_800498C4();
-    func_800496A4(4, 1);
-    func_80048E30(D_8800687C, 210, 235, (const char *)(((u8 *)D_88234900) + 8), 1);
+    Font_ResetDrawState();
+    Font_SetActive(4, 1);
+    Font_DrawString(D_8800687C, 210, 235, (const char *)(((u8 *)D_88234900) + 8), 1);
     if (*(s8 *)(((u8 *)D_88234900->unk_04) + 0x66) != 0) {
-        func_80048E30(D_8800687C, 280, 321,
+        Font_DrawString(D_8800687C, 280, 321,
                       (const char *)(((u8 *)D_88234900->unk_04) + 0x66), 1);
-        func_80048E30(D_8800687C, 365, 321, (const char *)func_8004C874(13, 9), 1);
-        func_80049668(0);
-        func_800495F8(400, 321, 0, D_882344F0,
+        Font_DrawString(D_8800687C, 365, 321, (const char *)func_8004C874(13, 9), 1);
+        Font_SetLetterSpacing(0);
+        Font_PrintfAligned(400, 321, 0, D_882344F0,
                       *(u16 *)(((u8 *)D_88234900->unk_04) + 0x72));
-        func_800496A4(8, 1);
-        func_8004989C(26);
+        Font_SetActive(8, 1);
+        Font_SetLineHeight(26);
         func_80047634(1);
         func_80049064(376, 267, 1, (s32)((u8 *)D_88234900->unk_04));
         func_80047650(1);

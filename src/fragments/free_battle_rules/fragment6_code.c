@@ -608,8 +608,8 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     gSPDisplayList(D_800D0510++, D_80094DB8);
     Gfx_FillRectRgba((s16)(origin[0] + 54), (s16)(origin[1] + 54), 253, 286, 0, 0, 0, (u8)(100.0f * weight));
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < 10; i++) {
         scroll = state[67];
@@ -633,9 +633,9 @@ void Fragment6_DrawAvailableEntryList(void *definition, u8 *state, s16 *origin) 
         } else {
             func_8004972C(255, 255, 255, (s32)(255.0f * weight));
         }
-        func_800495BC(origin[0] + 111, origin[1] + row_y + 70, func_8004C874(44, label));
+        Font_Printf(origin[0] + 111, origin[1] + row_y + 70, func_8004C874(44, label));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     scroll = state[67];
     if (scroll > 0) {
         func_81803964(D_83103208, origin, weight, 0);
@@ -691,19 +691,19 @@ void Fragment6_DrawSavedEntryList(void *definition, u8 *state, s16 *origin) {
     WidgetResources_DrawRecords((s32)definition, (s32)state, (s32)origin);
     WidgetTexture_DrawRecord(D_831034C4, (u8 *)origin, weight, has_entries ? 0 : 2);
     WidgetText_DrawRecordWithSetup(D_83103504, origin, weight, has_entries ? 0 : 2);
-    func_800498C4();
-    func_800496A4(8, 1);
+    Font_ResetDrawState();
+    Font_SetActive(8, 1);
     func_8004972C(255, 255, 255, (s32)(255.0f * weight));
     for (i = 0; i < list->count; i++) {
         if (i + 1 == list->selected) {
             func_8004972C(255, 255, 0, (s32)(255.0f * weight));
         }
-        func_800495BC(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
+        Font_Printf(origin[0] + 59, origin[1] + i * 26 + 39, list->entries[i]);
         if (i + 1 == list->selected) {
             func_8004972C(255, 255, 255, (s32)(255.0f * weight));
         }
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
     gSPDisplayList(D_800D0510++, D_80094DB8);
     for (i = 1; i != 8; i++) {
         Gfx_FillRectRgba((s16)(origin[0] + 49), (s16)(origin[1] + i * 26 + 35), 172, 1, 70, 120, 70, (u8)(255.0f * weight));
@@ -909,7 +909,7 @@ void func_831020D0(s32 arg0, s32 arg1) {
     MainPool_FinalizeAllocation(sp20);
     Gfx_InitDisplayListBuffers(0x10000, 0);
     sp24 = StageContext_Allocate(1, 0, 2, 0, 2, 1);
-    func_80047588(0x1C, 0);
+    Font_Init(0x1C, 0);
     Fragment6_InitializeSelectionState(D_831039B0, D_83103CA4, arg1);
     func_83101D74(D_831039B0);
     func_80008514(sp24);

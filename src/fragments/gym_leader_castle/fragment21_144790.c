@@ -29,8 +29,8 @@ void func_8250483C(void) {
     s32 var_s0;
 
     temp_s4 = D_825087F0;
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
     var_s0 = 0;
     do {
@@ -39,10 +39,10 @@ void func_8250483C(void) {
         } else {
             func_8004972C(0xFF, 0xFF, 0, 0xFF);
         }
-        func_800495BC(((var_s0 / 11) * 0xA0) + 0x64, ((var_s0 % 11) * 0x14) + 0x64, func_8004C874(0x31, var_s0 + 0x10));
+        Font_Printf(((var_s0 / 11) * 0xA0) + 0x64, ((var_s0 % 11) * 0x14) + 0x64, func_8004C874(0x31, var_s0 + 0x10));
         var_s0++;
     } while (var_s0 != 0x14);
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_8250498C(void) {
@@ -529,19 +529,19 @@ void func_8250610C(Fragment21PoolNode *arg0) {
     if (arg0->unk_30 != -1) {
         func_8004C54C(0x23, func_8004C874(0x31, arg0->unk_30));
     }
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     alpha = arg0->opacity;
     if (arg0->unk_2C == arg0->unk_5A) {
         alpha = 0xFF;
     }
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
     tx = x + p->x0 + (arg0->width - p->x0) / 2;
-    func_800495F8(tx, y + p->y0, 1, func_8004C8A0(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
+    Font_PrintfAligned(tx, y + p->y0, 1, func_8004C8A0(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
     rem = 0xFF - alpha;
     if (rem > 0) {
         func_8004972C(0xFF, 0xFF, 0xFF, rem);
-        func_800495F8(tx, y + p->y0, 1, func_8004C8A0(buf, 0x80, arg0->unk_58, arg0->unk_5A));
+        Font_PrintfAligned(tx, y + p->y0, 1, func_8004C8A0(buf, 0x80, arg0->unk_58, arg0->unk_5A));
     }
     alpha = arg0->opacity;
     if (arg0->unk_2E == arg0->unk_5C) {
@@ -549,13 +549,13 @@ void func_8250610C(Fragment21PoolNode *arg0) {
     }
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
     tx = x + p->x1 + (arg0->width - p->x1) / 2;
-    func_800495F8(tx, y + p->y1, 1, func_8004C874(0x2A, arg0->unk_2E));
+    Font_PrintfAligned(tx, y + p->y1, 1, func_8004C874(0x2A, arg0->unk_2E));
     rem = 0xFF - alpha;
     if (rem > 0) {
         func_8004972C(0xFF, 0xFF, 0xFF, rem);
-        func_800495F8(tx, y + p->y1, 1, func_8004C874(0x2A, arg0->unk_5C));
+        Font_PrintfAligned(tx, y + p->y1, 1, func_8004C874(0x2A, arg0->unk_5C));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_825064A4(Fragment21PoolNode *arg0) {
@@ -594,20 +594,20 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     if (arg0->unk_30 != -1) {
         func_8004C54C(0x23, func_8004C874(0x31, arg0->unk_30));
     }
-    func_800498C4();
-    func_800496A4(8, 0);
+    Font_ResetDrawState();
+    Font_SetActive(8, 0);
     alpha = arg0->opacity;
     if (arg0->unk_2C == arg0->unk_5A) {
         alpha = 0xFF;
     }
     func_8004972C(0xFF, 0xFF, 0xFF, alpha);
     tx = x + arg0->width / 2;
-    func_800495F8(tx, y + D_8250902A, 1, func_8004C8A0(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
+    Font_PrintfAligned(tx, y + D_8250902A, 1, func_8004C8A0(buf, 0x80, arg0->unk_2A, arg0->unk_2C));
     rem = 0xFF - alpha;
     if (rem > 0) {
         func_8004972C(0xFF, 0xFF, 0xFF, rem);
         tx = x + p->x0 + (arg0->width - p->x0) / 2;
-        func_800495F8(tx, y + p->y0, 1, func_8004C8A0(buf, 0x80, arg0->unk_58, arg0->unk_5A));
+        Font_PrintfAligned(tx, y + p->y0, 1, func_8004C8A0(buf, 0x80, arg0->unk_58, arg0->unk_5A));
     }
     alpha = arg0->opacity;
     if (arg0->unk_2E == arg0->unk_5C) {
@@ -618,9 +618,9 @@ void func_825064A4(Fragment21PoolNode *arg0) {
     tx = x + p->x1 + (arg0->width - p->x1) / 2;
     if (rem > 0) {
         func_8004972C(0xFF, 0xFF, 0xFF, rem);
-        func_800495F8(tx, y + p->y1, 1, func_8004C874(0x2A, arg0->unk_5C));
+        Font_PrintfAligned(tx, y + p->y1, 1, func_8004C874(0x2A, arg0->unk_5C));
     }
-    func_800499EC();
+    Font_DrawQueuedItems();
 }
 
 void func_8250684C(void) {
