@@ -72,15 +72,25 @@ s32 Item_IsMail(s32 arg0) { s32 *value = &arg0; arg0 &= 0xFF; if (arg0 == 0x9E |
 u8 func_8006378C(u8 arg0) { return arg0 == 0 ? 1 : D_80097FEF[arg0 * 3]; }
 
 /**
- * Returns byte 0 of the species record (22 bytes per species id from D_8009830A, 0 for ids outside 1..0xFB): the Johto Pokedex number (Chikorita 1, Pikachu 22, Bulbasaur 226, Mew 250). Used as the sort key for Pokedex-order listings.
- * Called by func_8821C820 (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_88306D00 (//@src/fragments/pokedex/fragment32_1B8010.c). Address taken by func_8130A88C (//@src/fragments/team_entry/fragment14_1025F0.c:140).
+ * Returns byte 0 of the species record (22 bytes per species id from D_8009830A, 0 for ids outside 1..0xFB): the Johto
+ * Pokedex number (Chikorita 1, Pikachu 22, Bulbasaur 226, Mew 250). Used as the sort key for Pokedex-order listings.
+ * Called by func_8821C820 (//@src/fragments/lab_pc/fragment31_18F6D0.c), func_88306D00
+ * (//@src/fragments/pokedex/fragment32_1B8010.c). Address taken by func_8130A88C
+ * (//@src/fragments/team_entry/fragment14_1025F0.c:140).
+ * Checked against pret pokecrystal: decoding the 22-byte records at D_8009830A for all 251 species, byte 0 equals the
+ * species' rank in pret data/pokemon/dex_order_new.asm for every species.
  */
 u8 Pokemon_GetJohtoDexNumber(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009830A[index * 22]; return 0; }
 
 /**
- * Inverse of Pokemon_GetJohtoDexNumber: returns the species id at a given Johto Pokedex rank through table D_80099E03 (rank 1 gives Chikorita, 152). Used to build the Pokedex-order species lists (func_82C02834 mode 1, //@src/fragments/earls_pokemon_academy/fragment44_204950.c).
+ * Inverse of Pokemon_GetJohtoDexNumber: returns the species id at a given Johto Pokedex rank through table D_80099E03
+ * (rank 1 gives Chikorita, 152). Used to build the Pokedex-order species lists (func_82C02834 mode 1,
+ * //@src/fragments/earls_pokemon_academy/fragment44_204950.c).
  * The range check is written with || so it is always true.
- * Called by 12 functions: func_82D00590 in //@src/fragments/custom_rules_editor/; func_883064C8, func_88308080 in //@src/fragments/pokedex/; func_8AF0145C, func_8AF14648, func_8AF166E0 (+6 more) in //@src/fragments/earls_pokemon_academy/.
+ * Called by 12 functions: func_82D00590 in //@src/fragments/custom_rules_editor/; func_883064C8, func_88308080 in
+ * //@src/fragments/pokedex/; func_8AF0145C, func_8AF14648, func_8AF166E0 (+6 more) in
+ * //@src/fragments/earls_pokemon_academy/.
+ * Checked in pj64 RAM: for every rank 1-251 the species from D_80099E03 has that rank in byte 0 of its species record.
  */
 //!bug: || makes the rank check always true; rank 0 and ranks >= 0xFC index outside the table
 u8 Pokemon_GetSpeciesByJohtoDexNumber(u8 arg0) { s32 index = arg0; if ((arg0 > 0) || (arg0 < 0xFC)) return D_80099E03[index]; return 0; }
@@ -120,14 +130,20 @@ u8 Pokemon_GetType1(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)
 u8 Pokemon_GetType2(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098312[index * 22]; return 0; }
 
 /**
- * Returns the growth rate id from the species record (byte 12; 0 = medium fast, 3 = medium slow, ...). Pokemon_ExpForLevel selects its experience curve formula from it.
+ * Returns the growth rate id from the species record (byte 12; 0 = medium fast, 3 = medium slow, ...).
+ * Pokemon_ExpForLevel selects its experience curve formula from it.
  * Called by Pokemon_ExpForLevel (//@src/615D0.c).
+ * Checked against pret pokecrystal: decoding the 22-byte records at D_8009830A for all 251 species, byte 12 equals the
+ * GROWTH_* value of pret data/pokemon/base_stats for every species. Called by Pokemon_ExpForLevel at runtime.
  */
 u8 Pokemon_GetGrowthRate(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098316[index * 22]; return 0; }
 
 /**
- * Returns the egg group byte from the species record (byte 13; two nibbles, e.g. Bulbasaur 0x17 = Monster and Plant, Mew 0xFF = undiscovered). func_8AF01654 compares the nibbles against 0xD and 0xF.
+ * Returns the egg group byte from the species record (byte 13; two nibbles, e.g. Bulbasaur 0x17 = Monster and Plant,
+ * Mew 0xFF = undiscovered). func_8AF01654 compares the nibbles against 0xD and 0xF.
  * Called by func_8AF01654 (//@src/fragments/earls_pokemon_academy/fragment44_1EE290.c).
+ * Checked against pret pokecrystal: decoding the 22-byte records at D_8009830A for all 251 species, byte 13 equals the
+ * two egg-group nibbles of pret data/pokemon/base_stats for every species.
  */
 u8 Pokemon_GetEggGroups(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_80098317[index * 22]; return 0; }
 
@@ -166,8 +182,11 @@ u8 Pokemon_FindEvolutionMethod(u8 species, u8 target, u8 level) {
 }
 
 /**
- * Returns the species this one evolves from (byte 0 of the 12-byte evolution record at D_8009D278), or 0 for a base form. func_8AC00FAC follows it repeatedly to find the first evolution stage.
+ * Returns the species this one evolves from (byte 0 of the 12-byte evolution record at D_8009D278), or 0 for a base
+ * form. func_8AC00FAC follows it repeatedly to find the first evolution stage.
  * Called by func_8AC00FAC (//@src/fragments/academy_shared_library/fragment43_1E5A10.c).
+ * Checked against pret pokecrystal data/pokemon/evos_attacks.asm: byte 0 of each record is the species that evolves
+ * into it (0 for none) for every species.
  */
 u8 Pokemon_GetPreEvolution(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return D_8009D278[index * 12]; return 0; }
 
@@ -176,14 +195,22 @@ u8 Pokemon_GetPreEvolution(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 
 s32 Pokemon_GetEvolutions(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D27C + index * 12); return 0; }
 
 /**
- * Tests the Gen 2 TM/HM compatibility bit for a species: bit (machine - 1) of the 8 bytes at species record offset 14 (D_80098318), for machine numbers 1..57 (50 TMs and 7 HMs). Used by Pokemon_IsMoveLegal's helper Pokemon_CanLearnGen2MachineMove.
- * Called by Pokemon_CanLearnGen2MachineMove (//@src/641E0.c), func_8AF0D398 (//@src/fragments/earls_pokemon_academy/fragment44_1F9DB0.c), func_8AF141E8 (//@src/fragments/earls_pokemon_academy/fragment44_201DA0.c).
+ * Tests the Gen 2 TM/HM compatibility bit for a species: bit (machine - 1) of the 8 bytes at species record offset 14
+ * (D_80098318), for machine numbers 1..57 (50 TMs and 7 HMs). Used by Pokemon_IsMoveLegal's helper
+ * Pokemon_CanLearnGen2MachineMove.
+ * Called by Pokemon_CanLearnGen2MachineMove (//@src/641E0.c), func_8AF0D398
+ * (//@src/fragments/earls_pokemon_academy/fragment44_1F9DB0.c), func_8AF141E8
+ * (//@src/fragments/earls_pokemon_academy/fragment44_201DA0.c).
+ * Checked against pret pokecrystal: decoding the 22-byte records at D_8009830A for all 251 species, bytes 14-21 equal
+ * the tmhm bits of pret data/pokemon/base_stats (TM01-TM50 then HM01-HM07) for every species.
  */
 s32 Pokemon_CanLearnGen2Machine(u8 arg0, u8 arg1) { s32 index = arg0; s32 bit_index; if ((arg0 > 0) && (arg0 < 0xFC) && (arg1 > 0) && (arg1 < 0x3A)) { bit_index = arg1 - 1; return (D_80098318[index * 22 + (bit_index / 8)] & (1 << (bit_index % 8))) != 0; } return 0; }
 
 /**
- * Tests whether a species can learn a move from a Gen 2 TM/HM: converts the move id to its machine number with func_80062F98 and then calls Pokemon_CanLearnGen2Machine.
+ * Tests whether a species can learn a move from a Gen 2 TM/HM: converts the move id to its machine number with
+ * func_80062F98 and then calls Pokemon_CanLearnGen2Machine.
  * Called by - (//@src/641E0.c), func_88202FD4 (//@src/fragments/lab_pc/fragment31_175260.c).
+ * Seen at runtime called from func_80064248, the move legality check.
  */
 s32 Pokemon_CanLearnGen2MachineMove(u8 arg0, u8 arg1) {
     u8 a = arg0;
@@ -318,16 +345,22 @@ s32 Pokemon_FindLevelUpMoveLevel(u8 species, u8 move, u8 level, u8 mask, u8 flag
 }
 
 /**
- * Returns nonzero if the species learns the move by level-up at or below the given level in any version's learnset (mask 0xF, flag 1).
+ * Returns nonzero if the species learns the move by level-up at or below the given level in any version's learnset
+ * (mask 0xF, flag 1).
  * No caller in code or data found statically.
+ * Mask bits checked against pret: entries with bit 4 set equal pokegold's level-up learnsets and bit 8 pokecrystal's
+ * (249 of 251 species each), so 0xF covers every version.
  */
 s32 Pokemon_CanLearnByLevelAnyVersion(u8 arg0, u8 arg1, u8 arg2) {
     return Pokemon_FindLevelUpMoveLevel(arg0, arg1, arg2, 0xF, 1) != 0;
 }
 
 /**
- * Returns nonzero if the species learns the move by level-up at or below the given level in the Gold/Silver learnset (mask 4: Pokemon_GetMoveLearnLevelForVersion maps versions 5 and 6 to mask 4).
+ * Returns nonzero if the species learns the move by level-up at or below the given level in the Gold/Silver learnset
+ * (mask 4: Pokemon_GetMoveLearnLevelForVersion maps versions 5 and 6 to mask 4).
  * No caller in code or data found statically.
+ * Mask 4 checked against pret: the entries with bit 4 set equal pokegold's level-up learnsets for 249 of 251 species,
+ * while the 17 species Crystal changed (such as Suicune and Sneasel) match pokecrystal only under bit 8.
  */
 s32 Pokemon_CanLearnByLevelGoldSilver(u8 arg0, u8 arg1, u8 arg2) {
     return Pokemon_FindLevelUpMoveLevel(arg0, arg1, arg2, 4, 1) != 0;
@@ -437,8 +470,11 @@ s32 Pokemon_IsMoveLegal(s32 arg0, s32 arg1, s32 arg2) {
 
 
 /**
- * Move legality check (func_80064248) with mask 4 (the Gold/Silver learnset), also accepting machines and the evolution chain.
+ * Move legality check (func_80064248) with mask 4 (the Gold/Silver learnset), also accepting machines and the
+ * evolution chain.
  * Called by func_84301838 (//@src/fragments/battle_preview_ai/fragment81_code.c).
+ * Mask 4 is the Gold/Silver learnset: the entries with bit 4 set equal pret pokegold's level-up learnsets for 249 of
+ * 251 species.
  */
 s32 Pokemon_IsMoveLegalGoldSilver(u8 arg0, u8 arg1, u8 arg2) {
     return func_80064248(arg0, arg1, arg2, 4);
@@ -446,8 +482,10 @@ s32 Pokemon_IsMoveLegalGoldSilver(u8 arg0, u8 arg1, u8 arg2) {
 
 
 /**
- * Move legality check (func_80064248) with mask 0x7F, accepting any version's learnset, machines and the evolution chain.
+ * Move legality check (func_80064248) with mask 0x7F, accepting any version's learnset, machines and the evolution
+ * chain.
  * Called by func_84301838 (//@src/fragments/battle_preview_ai/fragment81_code.c).
+ * Mask bits 4 and 8 were checked against pret pokegold and pokecrystal learnsets, so 0x7F takes every version.
  */
 s32 Pokemon_IsMoveLegalAnyVersion(u8 arg0, u8 arg1, u8 arg2) {
     return func_80064248(arg0, arg1, arg2, 0x7F);
@@ -468,8 +506,12 @@ u8 Unown_GetLetter(u16 arg0) {
 s32 Pokemon_IsShinyDvs(s32 arg0) { s32 *value = &arg0; if (((*value) & 0x2FFF) == 0x2AAA) return 1; return 0; }
 
 /**
- * Classifies an HP bar color from current HP (arg0) and max HP (arg1): scales to a 48-pixel bar; 0 HP gives 3, 24 or more pixels gives 0, 10 or more gives 1, otherwise 2. Matches the Game Boy bar thresholds (green, yellow, red).
- * Called by func_8260BEF4 (//@src/fragments/battle_prep/fragment20_12C460.c), func_8413E514 (//@src/fragments/battle_engine/fragment79_3ADCA0.c).
+ * Classifies an HP bar color from current HP (arg0) and max HP (arg1): scales to a 48-pixel bar; 0 HP gives 3, 24 or
+ * more pixels gives 0, 10 or more gives 1, otherwise 2. Matches the Game Boy bar thresholds (green, yellow, red).
+ * Called by func_8260BEF4 (//@src/fragments/battle_prep/fragment20_12C460.c), func_8413E514
+ * (//@src/fragments/battle_engine/fragment79_3ADCA0.c).
+ * Same thresholds as pret pokecrystal GetHPPal (home/tilemap.asm, 48-pixel bar). Seen at runtime called from the
+ * battle engine.
  */
 s32 HpBar_GetColorClass(u16 arg0, u16 arg1) { s32 value; if (arg0 == 0) return 3; value = ((s32)(arg0 * 0x30) / (s32)arg1) & 0xFFFF; if (value >= 0x18) return 0; if (value >= 0xA) return 1; return 2; }
 
@@ -481,7 +523,11 @@ s32 func_80064650(arg0, arg1) u16 arg0; u8 arg1; { s32 value = arg1; if (arg0 ==
 
 s32 func_80064650();
 /**
- * Looks up the status condition text for a Pokemon from its HP and status byte: func_80064650 maps (HP == 0: fainted, bits 0-2 sleep, 3 poison, 4 burn, 5 freeze, else paralysis) to an index into text bank 0xE via Text_GetString. The string is discarded (void return).
+ * Returns the status condition name for a Pokemon from its HP and status byte: func_80064650 maps HP == 0 to fainted,
+ * bits 0-2 to sleep, 3 poison, 4 burn, 5 freeze, else paralysis (0 = OK), and the result indexes text bank 0xE through
+ * Text_GetString. Declared void here, but the caller in lab_ui_support uses the returned string. The loaded status
+ * strings in pj64 RAM are "OK", "FAINTED", "SLEEP", "POISON", "BURN", "ICE", "PARALYZE", in the order of
+ * func_80064650's results 0-6.
  * Called by func_88801554 (//@src/fragments/lab_ui_support/fragment37_code.c).
  */
 void Pokemon_GetStatusText(s32 arg0, s32 arg1) { s32 *p0 = &arg0; s32 *p1 = &arg1; Text_GetString(0xE, func_80064650((*p0) & 0xFFFF, (*p1) & 0xFF)); }
@@ -545,7 +591,11 @@ s32 Pokemon_GetSpeciesName(u8 arg0) {
 s32 Pokemon_GetLearnset(u8 arg0) { s32 index = arg0; if ((arg0 > 0) && (arg0 < 0xFC)) return *(s32 *)(D_8009D280 + index * 12); return 0; }
 
 /**
- * Egg hatch-time category from the Game Boy hatch counter (byte 0x1C of the in-memory Pokemon): 0 if the Pokemon is not an egg (unk_1E bit 0), otherwise 1 for counters below 6, 2 below 11, 3 below 41, else 4.
+ * Egg hatch-time category from the Game Boy hatch counter (byte 0x1C of the in-memory Pokemon): 0 if the Pokemon is
+ * not an egg (unk_1E bit 0), otherwise 1 for counters below 6, 2 below 11, 3 below 41, else 4.
  * Called by func_88801554 (//@src/fragments/lab_ui_support/fragment37_code.c).
+ * Same thresholds as pret pokecrystal EggStatsScreen (engine/pokemon/stats_screen.asm), which picks "It's making
+ * sounds inside", "It moves around inside", "Wonder what's inside?" or "This EGG needs a lot more time". The caller
+ * draws text 38 entry category + 37.
  */
 s32 Pokemon_GetEggHatchCategory(u8 *arg0) { s32 value; if (!(arg0[0x1E] & 1)) return 0; value = arg0[0x1C]; if (value < 6) return 1; if (value < 0xB) return 2; if (value < 0x29) return 3; return 4; }
