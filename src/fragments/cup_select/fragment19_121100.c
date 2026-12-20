@@ -1472,7 +1472,7 @@ s32 func_82303308(void)
 
 s32 func_82303488(void) { s32 result = 0; s16 *counter = D_82305E68; if (func_82300AB4()) result = 1; if (func_82300F4C()) result |= 2; if (result == 3) { if (++counter[0] < 2) result = 0; } else result = 0; return result; }
 
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern void func_800225C4(s32);
 
 s32 func_82303508(void) {
@@ -1494,7 +1494,7 @@ s32 func_82303508(void) {
             main_pool_pop_state(0x63776C70);
             D_82305E98 = ResourceManager_LoadImage(*(s16 *)(entry + 8));
             main_pool_push_state(0x63776C70);
-            func_80008624();
+            StageLoader_EmitSegments();
             func_82300020(0);
             counter[0] = 0;
         }
@@ -1641,7 +1641,7 @@ s32 func_82303A04(s32 arg0, s32 arg1) {
     main_pool_push_state(0x63776C70);
     entry = (u8 *)&D_82305A74[D_82305E6A];
     D_82305E98 = ResourceManager_LoadImage(*(s16 *)(entry + 8));
-    func_80008624();
+    StageLoader_EmitSegments();
     if (StageContext_GetFadeMode() != 0) {
         StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);
@@ -1678,7 +1678,7 @@ extern s32 Fragment_LoadAndCall(s32, u8 *, u8 *, s32, s32);
 extern void func_80047610(void);
 extern void func_8004C398(void);
 extern void Save_EnsureBankLoaded(s32);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern u8 D_1000000;
 extern u8 D_446E30;
 extern u8 D_447D00;
@@ -1709,7 +1709,7 @@ void func_82303B94(s32 arg0, s8 *arg1) {
         var_a1 = 0;
     }
     func_80055EF0(D_82305D70, var_a1);
-    func_80008624();
+    StageLoader_EmitSegments();
     do {
         main_pool_push_state(0x6C6F6F70);
         // FAKE: the (s32) dispatch keeps the case constants from being CSE'd with ``var_s0 = 1'' below (uncast switch gives move s0,s4); 200 without

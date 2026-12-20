@@ -1146,13 +1146,13 @@ void func_82D028B8(void) {
     D_82D23837 = D_82D23938;
 }
 
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern s32 _bcmp(const void *, const void *, s32);
 s32 fragment82_main(s32 arg0, s32 arg1) {
     main_pool_push_state(0x524C4544);
     func_82D028B8();
     func_82D06D50();
-    func_80008624();
+    StageLoader_EmitSegments();
     func_82D0284C();
     StageLoader_WaitForRetrace();
     main_pool_pop_state(0x524C4544);

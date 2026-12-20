@@ -216,7 +216,7 @@ end:
 
 extern void func_8004C4B0();
 extern void func_8004C398();
-extern void func_80008624();
+extern void StageLoader_EmitSegments();
 extern void func_825075B0();
 s32 func_825043AC(s32 arg0, s32 arg1) {
     s32 state = 0;
@@ -227,7 +227,7 @@ s32 func_825043AC(s32 arg0, s32 arg1) {
     func_8004C4B0(0x29);
     func_8004C4B0(0x2A);
     func_82502EBC(arg0, arg1);
-    func_80008624();
+    StageLoader_EmitSegments();
     if (StageContext_GetFadeMode() != 0) {
         StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);

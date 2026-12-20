@@ -2992,7 +2992,7 @@ void func_8300A208(void) {
     extern void func_81805308(s32 *);
     extern void func_8004C398(void);
     extern void Fragment7_OpenRecordPanel(Fragment7PanelOpenState *, s32);
-    extern void func_80008624(void);
+    extern void StageLoader_EmitSegments(void);
     struct State { u8 pad[0xFEC8]; s32 argument; u8 gap[0x64]; s32 clear; };
     struct State *p;
     BgStage_DrawFrame();
@@ -3006,7 +3006,7 @@ void func_8300A208(void) {
     p->clear = 0;
     Fragment_LoadAndCall((((u32)D_82C00000 & 0x0FF00000) >> 20) - 0x10, fragment83_ROM_START, fragment84_ROM_START, p->argument, D_8304FB84);
     Fragment7_OpenRecordPanel(&D_8300FD00, 0xC7);
-    func_80008624();
+    StageLoader_EmitSegments();
     D_8304FBCC = 0;
 }
 
@@ -3116,7 +3116,7 @@ extern u8 D_446E30[];
 extern u8 D_447D00[];
 extern void Save_EnsureBankLoaded(s32);
 extern void Fragment7_InitializeRecordPanel(void *, s32, void *, s32);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern void func_81801794(void);
 void func_8300A50C(arg0, arg1, arg2)
 s32 arg0;
@@ -3129,7 +3129,7 @@ s32 arg2;
     Font_Init(0x1C, 0);
     Fragment7_InitializeRecordPanel(&D_8300FD00, 0, (void *)(u32)arg1, arg2);
     Fragment7_OpenRecordPanel(&D_8300FD00, 0xC7);
-    func_80008624();
+    StageLoader_EmitSegments();
     func_81801794();
 }
 

@@ -491,7 +491,7 @@ u32 func_82B00B78(void) {
 
 /* mkdraft:func_82B00BE0 begin */
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern void func_8004C398(void);
 extern void func_80047610(void);
 extern s32 Save_EnsureBankLoaded(s32);
@@ -538,7 +538,7 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
         main_pool_push_state(0x6C6F6F70);
         switch (state) {
         case 0:
-            func_80008624();
+            StageLoader_EmitSegments();
             func_82B002B8(arg0, first_frame, var_s3, var_s4);
             state = func_82B00914(first_frame);
             first_frame = 0;

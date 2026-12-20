@@ -173,7 +173,7 @@ s32 func_828001FC(u8 *arg0)
 extern s32 func_800082E0(s32, s32, s32, s32, s32, s32);
 extern u8 D_1000000[], D_446E30[], D_447D00[];
 extern void StageContext_Activate(s32);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern void StageLoader_RunFrames(s32);
 extern void StageLoader_WaitForRetrace(void);
 extern void StageContext_Deactivate(void);
@@ -196,7 +196,7 @@ s32 fragment10_main(s32 arg0, s16 *arg1) {
     Asset_LoadToSegment(((u32)D_1000000 & 0x0F000000) >> 24, D_446E30, D_447D00, 0);
     func_82800020(D_828029A0, arg1, arg0);
     if ((*(s32 *)(arg1 + 2) << 5) < 0) {
-        func_80008624();
+        StageLoader_EmitSegments();
     } else {
         StageContext_Activate(configuration);
     }

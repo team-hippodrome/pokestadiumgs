@@ -821,7 +821,7 @@ extern void func_818017A8(void);
 extern void func_81805308(void *);
 extern void func_8004C398();
 extern s32 Fragment_LoadAndCall(s32, void *, void *, s32, void *);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern u8 fragment83_ROM_START[];
 extern u8 fragment84_ROM_START[];
 void func_83101EB0(void) {
@@ -834,7 +834,7 @@ void func_83101EB0(void) {
     main_pool_pop_state(0x46425352);
     Fragment_LoadAndCall((((u32)&D_82C00000 & 0x0FF00000) >> 20) - 0x10, fragment83_ROM_START, fragment84_ROM_START, 0x200, D_83103A18);
     func_83101D74(D_831039B0);
-    func_80008624();
+    StageLoader_EmitSegments();
     D_83103A14 = 0;
 }
 

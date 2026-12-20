@@ -217,7 +217,7 @@ void Fragment14_PreloadSelectionResource(u8 *arg0) {
 /* mkdraft:func_813029F0 begin */
 s32 _bzero(s32 *, s32);
 s32 func_800082E0(s32, s32, s32, s32, s32, s32);
-s32 func_80008624();
+s32 StageLoader_EmitSegments();
 s32 func_8004C398();
 s32 func_81302920(s32);
 extern s32 D_1000000;
@@ -247,7 +247,7 @@ s32 func_813029F0(s32 arg0, s32 arg1) {
     if (D_81311D50 != 0) {
         StageContext_Activate(sp24);
     } else {
-        func_80008624();
+        StageLoader_EmitSegments();
     }
     func_81302854();
     if (D_81311D50 != 0) {

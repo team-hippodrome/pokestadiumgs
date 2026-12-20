@@ -144,7 +144,7 @@ s32 func_82504BA0(s32 *arg0, s32 arg1) {
     ResourceManager_Init(0x107);
     func_8004C4B0(0x31);
     func_82504810();
-    func_80008624();
+    StageLoader_EmitSegments();
     if (StageContext_GetFadeMode() != 0) {
         StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);

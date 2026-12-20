@@ -372,7 +372,7 @@ s32 func_82700998(s32 state) {
     return next_state;
 }
 
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern s32 StageContext_GetFadeMode(void);
 extern void StageLoader_RunFrames(s32);
 extern void StageFade_StartFromOpaque(s32);
@@ -384,7 +384,7 @@ void func_82700AF4(void) {
 
     var_s0 = 0;
     func_82700604();
-    func_80008624();
+    StageLoader_EmitSegments();
     if (StageContext_GetFadeMode() != 0) {
         StageLoader_RunFrames(2);
         StageFade_StartFromOpaque(5);

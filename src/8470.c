@@ -290,7 +290,9 @@ void StageLoader_WaitForRetrace(void) {
     }
 }
 
-void func_80008624(void) { func_80002178(&D_800D0510); }
+/* Emits the segment table into the current display list, like Stadium 1's
+ * StageLoader_UpdateSegments (that name is taken by a minigame fragment's copy). */
+void StageLoader_EmitSegments(void) { func_80002178(&D_800D0510); }
 
 /* Sends the frame's display list, waits for it and starts the next one.
  * Returns the stage's display status. Same as Stadium 1's BgStage_AdvanceFrame. */

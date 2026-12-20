@@ -1632,7 +1632,7 @@ s32 func_82C047C4(s32 arg0, s32 arg1) {
 }
 
 extern s32 func_82C047C4(s32, s32);
-extern void func_80008624(void);
+extern void StageLoader_EmitSegments(void);
 extern void StageLoader_WaitForRetrace(void);
 extern void func_800226C0(s32);
 s32 fragment83_main(void *arg0, s32 arg1) {
@@ -1641,7 +1641,7 @@ s32 fragment83_main(void *arg0, s32 arg1) {
     }
     main_pool_push_state(0x524C5649);
     func_82C047C4((s32)arg0, arg1);
-    func_80008624();
+    StageLoader_EmitSegments();
     func_800226C0(4);
     func_82C034C8();
     StageLoader_WaitForRetrace();
