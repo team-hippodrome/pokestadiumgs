@@ -54,6 +54,10 @@ void func_80064CB8(s32 arg0) {
 }
 
 
+/*
+ * Returns the s16 global D_80128BE8.
+ * Called by func_80069370 (//@src/69F70.c) and func_8006BF78 (//@src/6AA80.c).
+ */
 s16 func_80064CC4(void) {
     return D_80128BE8;
 }
@@ -64,6 +68,10 @@ void func_80064CD0(s32 arg0) {
 }
 
 
+/*
+ * Returns the s16 global D_80128BEA.
+ * Called by func_8006BF78 (//@src/6AA80.c).
+ */
 s16 func_80064CDC(void) {
     return D_80128BEA;
 }
@@ -191,4 +199,7 @@ loop:
     goto loop;
 }
 
+/*
+ * Empty function. No caller found in code or data statically.
+ */
 void func_80065210(s32 arg0) { }
