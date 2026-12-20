@@ -225,7 +225,7 @@ extern u8 func_8005D92C(s32);
 s32 func_8F9008D0(s32 arg0) {
     s32 result;
 
-    func_8005B140(arg0);
+    GbSave_RequirePakValid(arg0);
     if (func_8005D92C(arg0) == 7) {
         result = GbPak_ReadCommand(arg0, &D_8F901630, 0, 0x10000);
         D_8F911640 = 0xFF80;
@@ -240,7 +240,7 @@ s32 func_8F9008D0(s32 arg0) {
 s32 func_8F900968(s32 arg0) {
     s32 result;
 
-    func_8005B140(arg0);
+    GbSave_RequirePakValid(arg0);
     if (func_8005D92C(arg0) == 7) {
         result = GbPak_WriteCommand(arg0, &D_8F901630, 0, 0x10000);
     } else {

@@ -330,7 +330,7 @@ s32 AreaSelect_IsGbPortVisible(void *arg0) {
 
 // Game Boy save entry per controller port, 0x14 bytes each; AreaSelect_ScanGbPorts fills them.
 extern u8 func_800060E8(void);
-extern void func_8005D9E0(s32, void *);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 extern u8 func_8005D8CC(s32);
 extern u8 func_8005D92C(s32);
 extern u8 func_8005D948(s32);
@@ -338,7 +338,7 @@ extern s32 func_8005DDD4(s32);
 
 // Same code as Pokemon Stadium's TransferPak_ScanAllPorts
 // (src/fragments/transfer_pak_select/transfer_pak_select.c), refreshing the four
-// entries at sGbPortEntries from func_8005D9E0's buffer and the per-port getters; GS also
+// entries at sGbPortEntries from GbSave_GetTrainerIdAndName's buffer and the per-port getters; GS also
 // stores AreaSelect_GetGbPortStatus's status and returns how many entries AreaSelect_IsGbPortVisible accepts.
 /* Polls all 4 controller ports via func_800060E8 and Transfer Pak getters into sGbPortEntries[4], copies trainer ID and name, classifies status, and returns the count of visible cartridge ports. */
 s32 AreaSelect_ScanGbPorts(void) {
@@ -356,7 +356,7 @@ s32 AreaSelect_ScanGbPorts(void) {
 
     for (i = 0; i < 4; i++) {
         entry = (AreaSelectGbPortEntry *)(sGbPortEntries + i * 0x14);
-        func_8005D9E0(i, &buffer);
+        GbSave_GetTrainerIdAndName(i, &buffer);
         entry->saveState = func_8005D8CC(i);
         entry->gameId = func_8005D92C(i);
         entry->partyCount = func_8005D948(i);

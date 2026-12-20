@@ -255,7 +255,7 @@ extern u8 GbSave_GetMysteryGiftPartnerCount(s32);
 extern s32 func_88B04A08(u16);
 extern s32 func_88B0552C(u16, s32, s32, s32);
 extern s32 func_88B04BB4(void);
-extern s32 func_8005F9A4(s32, u16);
+extern s32 GbSave_TestEventFlag(s32, u16);
 extern s32 func_88B048C4(void);
 
 #define ST(t, o) (*(t *)((u8 *)D_88B05F60 + (o)))
@@ -478,7 +478,7 @@ void func_88B007A0(void) {
                     sp3E = 0xA;
                     break;
                 case 23:
-                    if (func_8005F9A4(D_88006868, 0x2C8) != 0) {
+                    if (GbSave_TestEventFlag(D_88006868, 0x2C8) != 0) {
                         sp3E = 0x2E;
                     } else if (func_88B048C4() >= 10) {
                         sp3E = 0x18;
@@ -1022,12 +1022,12 @@ void func_88B03A70(void) {
 extern s32 D_88B05F64;
 extern s16 D_88B05F6C;
 extern s16 D_88B05F6E;
-extern void func_8005A014(s32);
+extern void GbSave_LoadMainSaveBuffer(s32);
 extern void GbSave_LoadMailAndGiftBlock(s32);
 extern void func_80055948(s32);
 extern s32 GbSave_GetTrainerId(s32);
 extern s32 func_8005D92C(s32);
-extern void func_8005DC48(s32, u8 *);
+extern void GbSave_GetPlayerName(s32, u8 *);
 extern s32 func_8005F37C(u8, void *, void *, void *, void *);
 extern void func_8004C4B0(s32);
 extern void func_8004C8C0(s32);
@@ -1052,14 +1052,14 @@ void func_88B03B78(s32 arg0)
   f32 var_fv0;
   u8 *temp_s0;
   func_80057908(arg0 & 0xFF);
-  func_8005A014(arg0);
+  GbSave_LoadMainSaveBuffer(arg0);
   GbSave_LoadMailAndGiftBlock(arg0);
   func_80055948(3);
   D_88B05F60 = Util_Malloc(0x470);
   D_88006868 = (s8) arg0;
   *((s16 *) (((u8 *) (&D_88006868)) + 2)) = GbSave_GetTrainerId(D_88006868);
   *((u8 *) (((u8 *) (&D_88006868)) + 4)) = func_8005D92C(D_88006868);
-  func_8005DC48(D_88006868, D_8800686D);
+  GbSave_GetPlayerName(D_88006868, D_8800686D);
   func_8004C8C0(0x38);
   func_8004C8C0(0x1C4);
   func_8004C8C0(0x150);

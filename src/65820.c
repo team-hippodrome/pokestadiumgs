@@ -153,7 +153,7 @@ void func_80064F54(void) {
         func_8004B6E0();
         func_80050BE0();
         main_pool_push_state(0x4750414B);
-        func_8005AEA0();
+        GbSave_ScanAllPorts();
         main_pool_pop_state(0x4750414B);
     }
 }

@@ -380,7 +380,7 @@ s32 func_81603404(s32 arg0, s32 arg1)
     if ((arg1 & 2) && (func_8005D92C(arg0) != 7)) {
         return 5;
     }
-    if ((arg1 & 1) && func_80057A80(arg0)) {
+    if ((arg1 & 1) && GbSave_IsGen1Cartridge(arg0)) {
         return 4;
     }
     if ((arg1 & 4) && ((new_var == 3) || (new_var == 5))) {

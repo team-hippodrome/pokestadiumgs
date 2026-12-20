@@ -713,7 +713,7 @@ s32 func_881024F8(s32 arg0) {
     D_88006868 = func_80064C88();
     *(s16 *)(&D_88006868 + 2) = GbSave_GetTrainerId(D_88006868);
     *(&D_88006868 + 4) = func_8005D92C(D_88006868);
-    func_8005DC48(D_88006868, D_8800686D);
+    GbSave_GetPlayerName(D_88006868, D_8800686D);
     func_8004C8C0(0x1B);
     func_8004C8C0(0xEF);
     func_8004C8C0(0x79);

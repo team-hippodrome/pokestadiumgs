@@ -788,7 +788,7 @@ void func_8FC01FC4(u8 *arg0) {
         func_8FC01408();
         return;
     case 0:
-        func_80060250(0);
+        GbSave_FormatCarrierCartridge(0);
         func_8FC01288();
         func_800226C0(2);
         return;

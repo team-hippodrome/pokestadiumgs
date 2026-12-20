@@ -179,7 +179,7 @@ void func_8130FA0C(u8 *arg0) {
         arg0[0x8C + i] = status;
         switch (status) {
             case 0:
-                func_8005D9E0(i, &entry);
+                GbSave_GetTrainerIdAndName(i, &entry);
                 HAL_Strcpy(arg0 + 0x54 + i * 12, entry.name);
                 *(u16 *)(arg0 + 0x84 + i * 2) = entry.id;
             case 6:

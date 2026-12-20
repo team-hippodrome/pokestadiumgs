@@ -25,7 +25,7 @@ extern u8 *D_8800ECC4;
 extern u8 *D_8800ECC8;
 
 /* Player-name string that follows D_88006868's 5-byte block; every use passes it to string
- * routines as a char pointer (HAL_Strcmp/HAL_Strcpy/func_80048E30/func_8004C54C/func_8005DC48). */
+ * routines as a char pointer (HAL_Strcmp/HAL_Strcpy/func_80048E30/func_8004C54C/GbSave_GetPlayerName). */
 extern s8 D_8800686D[];
 
 /* Fragment-30 byte read as a scalar by fragments 29-40 (passed to func_88000808/func_88000578/

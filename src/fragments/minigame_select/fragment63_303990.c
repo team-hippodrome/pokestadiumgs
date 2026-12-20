@@ -382,7 +382,7 @@ void func_87E00D54(void) {
     u8 *state;
     u8 *base;
 
-    buttons = func_8005D8C0();
+    buttons = GbSave_GetPresentPortMask();
     state = ((u8 *)D_87E1BA20->unk_00);
     base = state;
     result = 0;

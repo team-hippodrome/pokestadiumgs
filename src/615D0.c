@@ -598,7 +598,7 @@ void func_80062054(S1_DeckHandle *arg0) {
 
 extern s32 func_8005CBA0(s32);
 extern s32 func_8005CAA4(s32);
-extern s32 func_8005CF20(s32, s32, s32);
+extern s32 GbSave_GetRecordCount(s32, s32, s32);
 void func_800620E8(S1_DeckHandle *arg0) {
     S1_DeckHandle *s0;
     s0 = arg0;
@@ -610,7 +610,7 @@ void func_800620E8(S1_DeckHandle *arg0) {
     }
     s0->count = func_8005CBA0(s0->deckType);
     s0->capacity = func_8005CAA4(s0->deckType);
-    s0->recordSize = func_8005CF20(s0->deckType, s0->port, s0->slot);
+    s0->recordSize = GbSave_GetRecordCount(s0->deckType, s0->port, s0->slot);
     if (s0->mode == 2) {
         s0->cursor = s0->recordSize;
     } else {
@@ -696,7 +696,7 @@ s32 Deck_ReadEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
 
 extern s32 func_80053F04(s32, s32, s32, u8 *);
 extern s32 func_8005D778(s32, s32, s32, s32, u8 *);
-extern s32 func_8005CF20(s32, s32, s32);
+extern s32 GbSave_GetRecordCount(s32, s32, s32);
 s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
     s32 cursor;
     s32 success;
@@ -710,7 +710,7 @@ s32 Deck_WriteEntries(u8 *buffer, s32 remaining, S1_DeckHandle *handle) {
             break;
         case 0x20:
             success = func_8005D778(handle->deckType, handle->port, handle->slot, cursor, buffer);
-            handle->recordSize = func_8005CF20(handle->deckType, handle->port, handle->slot);
+            handle->recordSize = GbSave_GetRecordCount(handle->deckType, handle->port, handle->slot);
             break;
         }
         if (success == 0) {
@@ -787,13 +787,13 @@ void func_800627F0(s32 arg0, s32 arg1) {}
 
 void func_800627FC(s32 arg0, s32 arg1) {}
 
-extern s32 func_80057A80(s32);
+extern s32 GbSave_IsGen1Cartridge(s32);
 void Pokemon_ValidateSpeciesForGbPort(void *record, u8 port) {
     u8 *mon = record;
     s32 limit;
     s32 species;
     s32 i;
-    if (func_80057A80(port)) {
+    if (GbSave_IsGen1Cartridge(port)) {
         limit = 151;
     } else {
         limit = 251;
@@ -815,7 +815,7 @@ void Pokemon_ValidateMovesForGbPort(void *record, u8 port) {
     s32 limit;
     u8 old_pp;
     u8 max_pp;
-    if (func_80057A80(port)) {
+    if (GbSave_IsGen1Cartridge(port)) {
         limit = 165;
     } else {
         limit = 251;

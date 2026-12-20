@@ -281,18 +281,18 @@ void func_87F0EDDC(void *arg0, u8 arg1) {
     func_87F0E660(arg0);
 }
 
-extern s32 func_8005D8C0(void);
-extern void func_8005D9E0(s32, void *);
+extern s32 GbSave_GetPresentPortMask(void);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 void func_87F0EE0C(unk_func_87F0EE0C *arg0) {
     s32 mask;
     s32 i;
     u8 *entry;
 
-    mask = func_8005D8C0();
+    mask = GbSave_GetPresentPortMask();
     for (i = 0; i < 4; i++) {
         arg0[i].unk_6B8_7 = ((1 << i) & mask) > 0;
         arg0[i].unk_6B8_6 = 0;
-        func_8005D9E0(i, arg0[i].unk_6A8);
+        GbSave_GetTrainerIdAndName(i, arg0[i].unk_6A8);
     }
     entry = (u8 *)(arg0 + 4);
     for (i = 0; i < 18; i++) {
@@ -313,7 +313,7 @@ void func_87F0EEFC(void *arg0, s32 arg1) {
     *((u8 *)arg0 + (u32)arg1 * 0x6C0 + 0x6B8) &= 0xFF7F; // FAKE: recomputes base; 0xFF7F on a byte clears bit 7
     index = arg1 & -1 & -1 & -1; // FAKE: arithmetic no-op that keeps arg1 in another register
     i = 0x6A8; // FAKE: the offset goes through the loop counter
-    func_8005D9E0(arg1, base + i);
+    GbSave_GetTrainerIdAndName(arg1, base + i);
     base = (u8 *)arg0 + index * 0x6C0;
     ptr = base + 0x30;
     for (i = 0; i < 18; i++) {

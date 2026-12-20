@@ -295,7 +295,7 @@ void func_82801278(u8 *arg0, s32 arg1)
       }
       else
       {
-        func_8005D9E0(i, &entry);
+        GbSave_GetTrainerIdAndName(i, &entry);
         HAL_Strcpy((char *) name, entry.name);
         *((s32 *) ((arg0 + 0x54) + (i * 4))) = entry.id;
         // The shift is evaluated here, not in the call's argument list below:

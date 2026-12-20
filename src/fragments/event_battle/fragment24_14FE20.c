@@ -71,7 +71,7 @@ void func_82B00098(void) {
         // which fixes the loop prologue's register order; inline, this scores 90.
         j = (controller_bits & (1 << i)) != 0;
         entry = &D_82B087C0[i];
-        func_8005D9E0(i, &buffer);
+        GbSave_GetTrainerIdAndName(i, &buffer);
         entry->unk_00 = func_8005D8CC(i);
         entry->unk_01 = func_8005D92C(i);
         entry->unk_02 = func_8005D948(i);
@@ -530,8 +530,8 @@ u32 func_82B00BE0(u32 arg0, s32 arg1) {
     func_80047588(0x1C, 0);
     Asset_LoadToSegment((u32) ((s32) &D_1000000 & 0x0F000000) >> 0x18, &D_446E30, &D_447D00, 0);
     func_80055948(3);
-    func_8005A014(0);
-    func_8005A014(1);
+    GbSave_LoadMainSaveBuffer(0);
+    GbSave_LoadMainSaveBuffer(1);
     D_82B0852C = -1;
     func_80008514(configuration);
     do {

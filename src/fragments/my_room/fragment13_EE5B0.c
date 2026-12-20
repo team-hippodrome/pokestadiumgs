@@ -102,7 +102,7 @@ void func_82400704(s32 arg0) {
     s32 temp_v0;
     s32 sp20;
     s32 s0;
-    func_8005A134(arg0);
+    GbSave_LoadAllBuffers(arg0);
     s0 = (s32)&D_82409FC0;
     func_80071940(0, s0);
     func_80071A40(s0, &D_82408BE0);

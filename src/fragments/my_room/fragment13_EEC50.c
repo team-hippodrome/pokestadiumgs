@@ -889,7 +889,7 @@ void Fragment13_InitAvailableGroupedList(struct Fragment13GroupedList *arg0, s32
         arg0->starts[group] = cursor;
         for (item = 0; item < D_82407370[group].count; item++) {
             entry = &D_82407370[group].items[item];
-            if (entry->id == 0x2A4 || entry->id == 0x2AF || func_8005F9A4(handle, (u16)entry->id)) {
+            if (entry->id == 0x2A4 || entry->id == 0x2AF || GbSave_TestEventFlag(handle, (u16)entry->id)) {
                 arg0->entries[cursor] = item;
                 cursor++;
                 arg0->counts[group]++;
@@ -947,7 +947,7 @@ void Fragment13_ApplyGroupSelections(struct Fragment13GroupSelection *arg0) {
         if (arg0->current[group] >= 0) {
             itemIndex = (arg0->list.entries + arg0->current[group])[arg0->list.starts[group]];
             entry = &D_82407370[group].items[itemIndex];
-            if (func_8005F9A4(arg0->handle, (u16)entry->id)) {
+            if (GbSave_TestEventFlag(arg0->handle, (u16)entry->id)) {
                 value = entry->value;
             } else if (key == 0 && entry->value == 2) {
                 value = entry->value;
@@ -1262,7 +1262,7 @@ void Fragment13_InitGroupState(struct Fragment13GroupState *arg0, s32 handle, s3
     arg0->eye = D_82408F20;
     target = &arg0->target;
     *target = D_82408F2C;
-    func_8005D9E0(handle, (s32 *)info);
+    GbSave_GetTrainerIdAndName(handle, (s32 *)info);
     HAL_Strcpy(arg0->name, (s8 *)info + 2);
     position = *target;
     arg0->group = arg0->previousGroup = Fragment13_FindNearestGroup(&position);

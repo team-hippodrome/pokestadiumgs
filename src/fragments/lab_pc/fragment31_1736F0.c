@@ -74,7 +74,7 @@ void func_88200470(s32 arg0, u8 arg1) {
 }
 /* mkdraft:func_88200470 end */
 
-extern s32 func_8005CF20(s32, s32, s32);
+extern s32 GbSave_GetRecordCount(s32, s32, s32);
 
 s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
     s32 result = 0;
@@ -86,7 +86,7 @@ s32 func_88200598(s32 arg0, s32 arg1, s32 arg2) {
         case 35:
         case 36:
         case 37:
-            result = func_8005CF20(arg0, arg1, arg2);
+            result = GbSave_GetRecordCount(arg0, arg1, arg2);
             break;
         case 16:
         case 17:

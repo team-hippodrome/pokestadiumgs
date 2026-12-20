@@ -406,7 +406,7 @@ void Fragment7_LoadTeamVisualResources(Fragment7TeamVisualState *state) {
 }
 
 extern u8 func_8005D8CC(s32);
-extern void func_8005D9E0(s32, void *);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
     s32 count;
     s32 loaded;
@@ -447,7 +447,7 @@ void Fragment7_LoadControllerDeck(Fragment7DeckReadState *state) {
         } while ((u8 *)visual != end);
     }
     if (controller >= 0 && controller < 4) {
-        func_8005D9E0(controller, state->identity);
+        GbSave_GetTrainerIdAndName(controller, state->identity);
     } else {
         _bzero(state->identity, 16);
     }
@@ -2211,7 +2211,7 @@ void Fragment7_HandleTeamActions(Fragment7TeamActionState *state, s32 selection)
 }
 
 extern s32 GbSave_GetTrainerId(s32);
-extern s32 func_8005DC48(s32, s32);
+extern s32 GbSave_GetPlayerName(s32, s32);
 extern void func_80051864(s32, s32);
 void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7ExportSource *source, void *unused_rule) {
     s8 name[11];
@@ -2221,7 +2221,7 @@ void Fragment7_BuildControllerTeam(Fragment7ExportTeam *destination, Fragment7Ex
     controller = source->controller;
     if (controller >= 0 && controller < 4) {
         destination->trainer_id = GbSave_GetTrainerId(controller);
-        func_80060D70(destination->name, (s8 *)func_8005DC48(source->controller, (s32)name));
+        func_80060D70(destination->name, (s8 *)GbSave_GetPlayerName(source->controller, (s32)name));
     } else {
         destination->trainer_id = 0;
         func_80060D70(destination->name, D_8300F920);
@@ -2429,7 +2429,7 @@ void func_83008290(void *arg0v, void *arg1v) {
     }
     if ((selection >= 0) && (selection < 4)) {
         *(s16 *)((u8 *)arg0v + 0xC) = GbSave_GetTrainerId(selection);
-        func_8005DC48(selection, (s32)arg0v);
+        GbSave_GetPlayerName(selection, (s32)arg0v);
     } else {
         *(s16 *)((u8 *)arg0v + 0xC) = 0;
         // FAKE: a plain u8 assignment loads D_8300F924 through a fresh address
@@ -2778,11 +2778,11 @@ void Fragment7_SelectOtherRecord(void *memory, s32 selected) {
     }
 }
 
-extern s32 func_8005A134(s32);
-extern void func_8005A094(s32);
-extern void func_8005A074(s32);
+extern s32 GbSave_LoadAllBuffers(s32);
+extern void GbSave_LoadRequestedBuffersFlag10(s32);
+extern void GbSave_LoadRequestedBuffersFlag08(s32);
 extern u8 func_8005D92C(s32);
-extern u8 *func_800606D8(u8 *);
+extern u8 *GbSave_GetEmptyText(u8 *);
 extern u8 func_800606F4(s32);
 extern void func_8300AEEC(void *, s32, s32);
 extern void func_8300B284(void *);
@@ -2798,13 +2798,13 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
     state->title = D_8300F950;
     state->parent->flag = 0;
     if (controller >= 0 && controller < 4) {
-        func_8005A134(state->controller);
-        func_8005A094(state->controller);
-        func_8005A074(state->controller);
+        GbSave_LoadAllBuffers(state->controller);
+        GbSave_LoadRequestedBuffersFlag10(state->controller);
+        GbSave_LoadRequestedBuffersFlag08(state->controller);
         if (func_8005D92C(controller) == 7 && func_800606F4(controller) > 0) {
             state->parent->flag = 1;
         }
-        first = func_800606D8((u8 *)(u32)controller);
+        first = GbSave_GetEmptyText((u8 *)(u32)controller);
         if (first != NULL) {
             state->title = first;
         } else {
@@ -2830,7 +2830,7 @@ void Fragment7_InitializeRecordCollections(Fragment7RecordInitializeState *state
 }
 
 extern s32 GbSave_IsGoldSilver(s32 arg0);
-extern s32 func_80057A80(s32);
+extern s32 GbSave_IsGen1Cartridge(s32);
 extern s32 GbSave_IsGoldSilver(s32);
 extern void WidgetState_Initialize(void *, s32, s32, void *, s32);
 extern u8 D_8300F6C8[], D_8300F738[];
@@ -2841,7 +2841,7 @@ void Fragment7_InitializeRecordPanel(void *memory, s32 parent, void *panel_memor
     state = memory;
     panel = panel_memory;
     _bzero(state, sizeof(*state));
-    if (!(controller >= 0 && controller < 4 && func_80057A80(controller) == 0 && GbSave_IsGoldSilver(controller) == 0)) {
+    if (!(controller >= 0 && controller < 4 && GbSave_IsGen1Cartridge(controller) == 0 && GbSave_IsGoldSilver(controller) == 0)) {
         state->invalid_controller = 1;
         state->controller_mask = 7;
         state->controller_flags = 1;

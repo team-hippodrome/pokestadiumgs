@@ -558,9 +558,9 @@ void GbPak_PollConnection(void) {
                 D_80128555 &= ~(1 << s_poll_port);
                 if ((status & OS_GBPAK_GBCART_PULL) == 0) {
                     D_80128554 &= ~(1 << s_poll_port);
-                    func_8005F04C((u8)s_poll_port);
+                    GbSave_ClearPortPakState((u8)s_poll_port);
                 }
-                func_8005F0B8((u8)s_poll_port);
+                GbSave_ClearPortCartridgeState((u8)s_poll_port);
                 GbSave_ResetPortState((u8)s_poll_port);
             }
         }

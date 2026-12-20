@@ -169,8 +169,8 @@ void func_88D005CC(void) {
     D_88006868 = 0;
     *(s16 *)(&D_88006868 + 2) = GbSave_GetTrainerId(D_88006868);
     *(&D_88006868 + 4) = func_8005D92C(D_88006868);
-    func_8005DC48(D_88006868, D_8800686D);
-    func_8005A014(0);
+    GbSave_GetPlayerName(D_88006868, D_8800686D);
+    GbSave_LoadMainSaveBuffer(0);
     GbSave_LoadMailAndGiftBlock(0);
     func_80055948(3);
     func_88A00D0C(pool);

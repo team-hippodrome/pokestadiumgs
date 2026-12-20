@@ -421,7 +421,7 @@ void func_88C014D8(void) {
 }
 
 /* mkdraft:func_88C015DC begin */
-extern void func_8005A014(s32);
+extern void GbSave_LoadMainSaveBuffer(s32);
 extern void GbSave_LoadMailAndGiftBlock(s32);
 extern s32 func_8005D92C(s32);
 extern s32 GbSave_ReadRtcTimeWithSavedOffset(u8, u16 *, u8 *, u8 *, u8 *);
@@ -443,7 +443,7 @@ void func_88C015DC(void) {
     s32 status;
 
     func_80057908(0);
-    func_8005A014(0);
+    GbSave_LoadMainSaveBuffer(0);
     GbSave_LoadMailAndGiftBlock(0);
     D_88C01A60 = Util_Malloc(0x30);
     func_8004C8C0(0x1C3);

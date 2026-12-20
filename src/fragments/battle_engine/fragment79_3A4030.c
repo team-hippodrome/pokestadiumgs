@@ -2986,7 +2986,7 @@ void BattleParty_InitializeFallbackTeam(u8 arg0) {
     D_84195200[arg0] = data + 24;
     D_84195208[arg0] = data + 1080;
 }
-extern void func_8005A014(s32);
+extern void GbSave_LoadMainSaveBuffer(s32);
 extern u8 *func_8006218C(s32, s32, s32, s32);
 extern s32 Deck_ReadEntries(u8 *, s32, u8 *);
 extern s32 func_80062304(u8 *);
@@ -3003,7 +3003,7 @@ void Battle_LoadPlayerDeck(u8 arg0) {
     D_841951F8[arg0] = ((struct Team *)D_841951F0)[arg0].bytes;
     D_84195200[arg0] = (u8 *)D_841951F8[arg0] + 24;
     D_84195208[arg0] = (u8 *)D_841951F8[arg0] + 1080;
-    func_8005A014(value);
+    GbSave_LoadMainSaveBuffer(value);
     handle = func_8006218C(32, value, 0, 0);
     ((u8 *)D_841951F8[arg0])[2] = 1;
     value = Deck_ReadEntries((u8 *)D_841951F8[arg0] + 24, 6, handle);
@@ -3075,7 +3075,7 @@ void BattleSnapshot_InitializeBuffer(void) {
     }
 }
 extern struct unk_D_84195248 D_84195248[2];
-extern s32 func_8005D8C0(void);
+extern s32 GbSave_GetPresentPortMask(void);
 extern void Battle_LoadPlayerDeck(u8);
 extern void BattleParty_InitializeFallbackTeam(u8);
 extern void func_84138530(u8, u8 *);
@@ -3114,7 +3114,7 @@ void Battle_InitState(s32 arg0, u8 *arg1) {
             } else {
                 main_pool_push_state(0x504D4C44);
                 for (i = 0; i < 2; i++) {
-                    if (func_8005D8C0() & (1 << i)) {
+                    if (GbSave_GetPresentPortMask() & (1 << i)) {
                         Battle_LoadPlayerDeck(i);
                     } else {
                         BattleParty_InitializeFallbackTeam(i);

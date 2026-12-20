@@ -62,7 +62,7 @@ extern s32 GbSave_CommitMailAndGiftBlock(s32);
 extern s32 GbSave_CommitMainSave(s32);
 extern void GbSave_RequirePakPresent(s32);
 extern void func_8005ADD8(s32);
-extern void func_8005B140(s32);
+extern void GbSave_RequirePakValid(s32);
 extern void GbSave_SetSeenOwnedBits(s32, s32, u16, s32);
 
 s32 func_88506B2C(void) {
@@ -166,7 +166,7 @@ s32 func_88506B2C(void) {
             }
         }
         for (i = 0; i != 2; i++) {
-            func_8005B140(((s8 *)&D_8850D6D8)[i * 0xA960]);
+            GbSave_RequirePakValid(((s8 *)&D_8850D6D8)[i * 0xA960]);
         }
     }
     if (*(s16 *)((u8 *)D_88523010 + 0x24) < 2) {

@@ -85,10 +85,10 @@ void RoomDecor_SetPoster_fragment87(u8 slot, u8 decoration, s32 update_map) {
     save_index = slot;
     decorations = func_8005FA1C(save_index);
     if (decoration >= 16 && decoration < 20) {
-        func_8005F9CC(save_index, 716);
+        GbSave_SetEventFlag(save_index, 716);
     } else {
         decoration = 0;
-        func_8005F9F4(save_index, 716);
+        GbSave_ClearEventFlag(save_index, 716);
     }
     decorations[3] = decoration;
     if (update_map != 0) {
@@ -120,7 +120,7 @@ void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 21) && ((s32) arg1 < 25)) {
         sp2C[4] = arg1;
-        func_8005F9F4(temp_s0, 1857);
+        GbSave_ClearEventFlag(temp_s0, 1857);
         if (arg2 != 0) {
             sp28[0] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -128,7 +128,7 @@ void func_81B002EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[4] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1857);
+        GbSave_SetEventFlag(temp_s0, 1857);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }
@@ -151,7 +151,7 @@ void func_81B003EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 30) && ((s32) arg1 < 53)) {
         sp2C[5] = arg1;
-        func_8005F9F4(temp_s0, 1858);
+        GbSave_ClearEventFlag(temp_s0, 1858);
         if (arg2 != 0) {
             sp28[1] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -159,7 +159,7 @@ void func_81B003EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[5] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1858);
+        GbSave_SetEventFlag(temp_s0, 1858);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }
@@ -182,7 +182,7 @@ void func_81B004EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 30) && ((s32) arg1 < 53)) {
         sp2C[6] = arg1;
-        func_8005F9F4(temp_s0, 1859);
+        GbSave_ClearEventFlag(temp_s0, 1859);
         if (arg2 != 0) {
             sp28[2] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -190,7 +190,7 @@ void func_81B004EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[6] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1859);
+        GbSave_SetEventFlag(temp_s0, 1859);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }
@@ -213,7 +213,7 @@ void func_81B005EC(u8 arg0, u8 arg1, s32 arg2) {
     }
     if (((s32) arg1 >= 26) && ((s32) arg1 < 29)) {
         sp2C[7] = arg1;
-        func_8005F9F4(temp_s0, 1860);
+        GbSave_ClearEventFlag(temp_s0, 1860);
         if (arg2 != 0) {
             sp28[3] = func_800648A0(arg1);
             func_8005FDB0(temp_s0, sp27, 0);
@@ -221,7 +221,7 @@ void func_81B005EC(u8 arg0, u8 arg1, s32 arg2) {
     } else {
         sp2C[7] = 0;
         if ((!arg1) && (!arg1)) { } // FAKE: redundant empty condition.
-        func_8005F9CC(temp_s0, 1860);
+        GbSave_SetEventFlag(temp_s0, 1860);
         if (arg2 != 0) {
             func_8005FDB0(temp_s0, sp27 & 0xFF, 0xFF);
         }

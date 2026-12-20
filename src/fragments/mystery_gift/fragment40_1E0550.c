@@ -168,14 +168,14 @@ void func_88B04724(void) {
 }
 
 
-extern s32 func_8005F9A4(s32, u16);
+extern s32 GbSave_TestEventFlag(s32, u16);
 s32 func_88B048C4(void)
 {
   s32 result;
   u16 *ptr;
   s32 i;
   result = 0;
- do { ptr = &D_88B05D1C; i = 0; do { if (func_8005F9A4(D_88006868, *ptr) != 0) { func_88B043EC(i); result = (result + 1) & 0xFF; } i += 1; ptr += 1; } while (i != 0x24); return result; } while (0);
+ do { ptr = &D_88B05D1C; i = 0; do { if (GbSave_TestEventFlag(D_88006868, *ptr) != 0) { func_88B043EC(i); result = (result + 1) & 0xFF; } i += 1; ptr += 1; } while (i != 0x24); return result; } while (0);
 }
 
 

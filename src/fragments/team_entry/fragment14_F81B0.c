@@ -154,7 +154,7 @@ void func_81300350(void) {
 
 extern void *func_81609530(s32);
 extern void func_81307DC0(void *, s32, s32, s32, void *);
-extern void func_8005D9E0(s32, void *);
+extern void GbSave_GetTrainerIdAndName(s32, void *);
 extern void func_81302EE4(void *, void *, void *, s32, void *, void *);
 extern s32 func_8130A460(void *, s32, s32, void *);
 extern s32 func_81304178(u8 *, s32, s32, s32);
@@ -177,7 +177,7 @@ void Fragment14_ConfigureControllerSelection(void *arg0, s32 arg1, s32 arg2, s32
     id = 0;
     name[0] = D_81312180;
     if (arg2 < 4 && arg2 >= 0) {
-        func_8005D9E0(arg2, (s32 *)info);
+        GbSave_GetTrainerIdAndName(arg2, (s32 *)info);
         HAL_Strcpy((s8 *)name, (s8 *)info + 2);
         id = *(u16 *)info;
         if (func_81300064(arg2) != 0) {

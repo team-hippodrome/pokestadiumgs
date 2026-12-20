@@ -790,7 +790,7 @@ u8 LabPC_OpenEvolutionView(s32 kind, u8 *pokemon, s8 slot, s32 context,
     D_88904190->unk_11C = context;
     *(void (**)(void))(((u8 *)D_88904190) + 304) = done;
     HAL_Strcpy((s8 *)(((u8 *)D_88904190) + 108), (s8 *)(pokemon + 52));
-    func_8005DC48(slot, (s32)(((u8 *)D_88904190) + 140));
+    GbSave_GetPlayerName(slot, (s32)(((u8 *)D_88904190) + 140));
     func_88902624(kind, pokemon, slot);
     D_88904190->unk_12C = 3;
     D_88904190->unk_128 = 0;

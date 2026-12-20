@@ -263,7 +263,7 @@ void func_8F800924(void) {
                 case 3: {
                     s32 row = index * 20;
                     value = func_80073420(*(s16 *)((u8 *)state + 0xA) + index);
-                    if (value >= 0x98 && func_80057A80(D_8F809F98) != 0) {
+                    if (value >= 0x98 && GbSave_IsGen1Cartridge(D_8F809F98) != 0) {
                         func_8004972C(100, 100, 100, 0xFF);
                     } else {
                         func_8004972C(0xFF, 0xFF, 0xFF, 0xFF);
@@ -280,7 +280,7 @@ void func_8F800924(void) {
                 case 8: {
                     s32 row = index * 20;
                     s32 pick = func_80073510(*(s16 *)((u8 *)state + 0xA) + index);
-                    if (func_80057A80(D_8F809F98) != 0 && pick >= 0xA6) {
+                    if (GbSave_IsGen1Cartridge(D_8F809F98) != 0 && pick >= 0xA6) {
                         key = pick;
                         func_8004972C(100, 100, 100, 0xFF);
                     } else {
@@ -383,7 +383,7 @@ void func_8F8010E4(void) {
                   D_8F809F9C ? (char*)&D_8F803E08 + D_8F809F9C * 0x6F8 - 0x14 : D_8F80396C,
                   D_8F809FA4 + 1);
     func_800495BC(100, 375, D_8F803974, (char*)D_8F803478 + func_8005D92C(D_8F809F98) * 12 - 12);
-    if (!func_80057A80(D_8F809F98)) {
+    if (!GbSave_IsGen1Cartridge(D_8F809F98)) {
         func_800495BC(100, 350, D_8F80397C, (char*)D_8F803848 + (D_8F809FE6 % 7) * 12,
                       D_8F809FE8, D_8F809FE9, D_8F809FEA, D_8F809FE4 * 2);
     }
@@ -583,7 +583,7 @@ void func_8F801988(void) {
         break;
     case 3:
         value = func_80073420(D_8F809FC9);
-        if (value < 252 && (!func_80057A80(D_8F809F98) || value < 152)) {
+        if (value < 252 && (!GbSave_IsGen1Cartridge(D_8F809F98) || value < 152)) {
             D_8F809FB0->unk_00 = value;
             D_8F809FB0->unk_08 = func_80061B88(D_8F809FB0->unk_00, D_8F809FB0->unk_1D);
             func_800619E8(D_8F809FB0);
@@ -599,7 +599,7 @@ void func_8F801988(void) {
     case 7:
     case 8:
         value = func_80073510(D_8F809FC9);
-        if (!func_80057A80(D_8F809F98) || value < 166) {
+        if (!GbSave_IsGen1Cartridge(D_8F809F98) || value < 166) {
             *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] - 3) = value;
             *(((u8 *)D_8F809FB0) + D_8F8034CC[D_8F809FB4][0] + 0x13) = func_80062E10(func_80073510(D_8F809FC9));
         }
@@ -1229,7 +1229,7 @@ void func_8F8031F8(s32 id) {
     D_8F809FB0 = D_8F809FA8 + D_8F809FA4 * 0x58;
     D_8F809FB8 = 0;
     Input_SetRepeatController(D_80087200);
-    func_8005A134(D_8F809F98);
+    GbSave_LoadAllBuffers(D_8F809F98);
     func_8005F37C((u8)D_8F809F98, (s32)&D_8F809FE6, (s32)&D_8F809FE8, (s32)&D_8F809FE9, (s32)&D_8F809FEA);
     D_8F809FE4 = 0;
     func_8F8012C0((u8)D_8F809F9C);
@@ -1249,7 +1249,7 @@ s32 fragment77_main(s32 arg0, s32 arg1) {
     s32 sp24;
 
     main_pool_push_state(0x504D4544);
-    if (!(func_8005D8C0() & 1)) {
+    if (!(GbSave_GetPresentPortMask() & 1)) {
         return 0;
     }
     Gfx_InitDisplayListBuffers(0x10000, 0);
